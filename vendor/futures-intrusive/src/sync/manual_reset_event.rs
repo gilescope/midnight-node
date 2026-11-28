@@ -34,12 +34,12 @@ struct WaitQueueEntry {
 
 impl WaitQueueEntry {
     /// Creates a new WaitQueueEntry
-    fn new() -> WaitQueueEntry {
-        WaitQueueEntry {
-            task: None,
-            state: PollState::New,
-        }
-    }
+    fn new() -> WaitQueueEntry { unreachable!() 
+
+
+
+
+}
 }
 
 /// Internal state of the `ManualResetEvent` pair above
@@ -49,43 +49,43 @@ struct EventState {
 }
 
 impl EventState {
-    fn new(is_set: bool) -> EventState {
-        EventState {
-            is_set,
-            waiters: LinkedList::new(),
-        }
-    }
+    fn new(is_set: bool) -> EventState { unreachable!() 
 
-    fn reset(&mut self) {
-        self.is_set = false;
-    }
 
-    fn set(&mut self) {
-        if self.is_set != true {
-            self.is_set = true;
 
-            // Wakeup all waiters
-            // This happens inside the lock to make cancellation reliable
-            // If we would access waiters outside of the lock, the pointers
-            // may no longer be valid.
-            // Typically this shouldn't be an issue, since waking a task should
-            // only move it from the blocked into the ready state and not have
-            // further side effects.
 
-            // Use a reverse iterator, so that the oldest waiter gets
-            // scheduled first
-            self.waiters.reverse_drain(|waiter| {
-                if let Some(handle) = waiter.task.take() {
-                    handle.wake();
-                }
-                waiter.state = PollState::Done;
-            });
-        }
-    }
+}
 
-    fn is_set(&self) -> bool {
-        self.is_set
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn set(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_set(&self) -> bool { unreachable!() 
+
+}
 
     /// Checks if the event is set. If it is this returns immediately.
     /// If the event isn't set, the WaitForEventFuture gets added to the wait
@@ -96,52 +96,52 @@ impl EventState {
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        match wait_node.state {
-            PollState::New => {
-                if self.is_set {
-                    // The event is already signaled
-                    wait_node.state = PollState::Done;
-                    Poll::Ready(())
-                } else {
-                    // Added the task to the wait queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Waiting;
-                    self.waiters.add_front(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Waiting => {
-                // The WaitForEventFuture is already in the queue.
-                // The event can't have been set, since this would change the
-                // waitstate inside the mutex. However the caller might have
-                // passed a different `Waker`. In this case we need to update it.
-                update_waker_ref(&mut wait_node.task, cx);
-                Poll::Pending
-            }
-            PollState::Done => {
-                // We have been woken up by the event.
-                // This does not guarantee that the event is still set. It could
-                // have been reset it in the meantime.
-                Poll::Ready(())
-            }
-        }
-    }
+    ) -> Poll<()> { unreachable!() 
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<WaitQueueEntry>) {
-        // WaitForEventFuture only needs to get removed if it has been added to
-        // the wait queue of the Event. This has happened in the PollState::Waiting case.
-        if let PollState::Waiting = wait_node.state {
-            // Safety: Due to the state, we know that the node must be part
-            // of the waiter list
-            if !unsafe { self.waiters.remove(wait_node) } {
-                // Panic if the address isn't found. This can only happen if the contract was
-                // violated, e.g. the WaitQueueEntry got moved after the initial poll.
-                panic!("Future could not be removed from wait queue");
-            }
-            wait_node.state = PollState::Done;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remove_waiter(&mut self, wait_node: &mut ListNode<WaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A synchronization primitive which can be either in the set or reset state.
@@ -166,55 +166,55 @@ unsafe impl<MutexType: RawMutex + Sync> Sync
 impl<MutexType: RawMutex> core::fmt::Debug
     for GenericManualResetEvent<MutexType>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ManualResetEvent").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex> GenericManualResetEvent<MutexType> {
     /// Creates a new ManualResetEvent in the given state
-    pub fn new(is_set: bool) -> GenericManualResetEvent<MutexType> {
-        GenericManualResetEvent {
-            inner: Mutex::<MutexType, EventState>::new(EventState::new(is_set)),
-        }
-    }
+    pub fn new(is_set: bool) -> GenericManualResetEvent<MutexType> { unreachable!() 
+
+
+
+}
 
     /// Sets the event.
     ///
     /// Setting the event will notify all pending waiters.
-    pub fn set(&self) {
-        self.inner.lock().set()
-    }
+    pub fn set(&self) { unreachable!() 
+
+}
 
     /// Resets the event.
-    pub fn reset(&self) {
-        self.inner.lock().reset()
-    }
+    pub fn reset(&self) { unreachable!() 
+
+}
 
     /// Returns whether the event is set
-    pub fn is_set(&self) -> bool {
-        self.inner.lock().is_set()
-    }
+    pub fn is_set(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a future that gets fulfilled when the event is set.
-    pub fn wait(&self) -> GenericWaitForEventFuture<MutexType> {
-        GenericWaitForEventFuture {
-            event: Some(self),
-            wait_node: ListNode::new(WaitQueueEntry::new()),
-        }
-    }
+    pub fn wait(&self) -> GenericWaitForEventFuture<MutexType> { unreachable!() 
+
+
+
+
+}
 
     unsafe fn try_wait(
         &self,
         wait_node: &mut ListNode<WaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        self.inner.lock().try_wait(wait_node, cx)
-    }
+    ) -> Poll<()> { unreachable!() 
 
-    fn remove_waiter(&self, wait_node: &mut ListNode<WaitQueueEntry>) {
-        self.inner.lock().remove_waiter(wait_node)
-    }
+}
+
+    fn remove_waiter(&self, wait_node: &mut ListNode<WaitQueueEntry>) { unreachable!() 
+
+}
 }
 
 /// A Future that is resolved once the corresponding ManualResetEvent has been set
@@ -237,9 +237,9 @@ unsafe impl<'a, MutexType: RawMutex + Sync> Send
 impl<'a, MutexType: RawMutex> core::fmt::Debug
     for GenericWaitForEventFuture<'a, MutexType>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericWaitForEventFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex> Future
@@ -247,50 +247,50 @@ impl<'a, MutexType: RawMutex> Future
 {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-        // However this didn't seem to work for some borrow checker reasons
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside MutexLocalFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut GenericWaitForEventFuture<MutexType> =
-            unsafe { Pin::get_unchecked_mut(self) };
 
-        let event = mut_self
-            .event
-            .expect("polled WaitForEventFuture after completion");
 
-        let poll_res = unsafe { event.try_wait(&mut mut_self.wait_node, cx) };
 
-        if let Poll::Ready(()) = poll_res {
-            // The event was set
-            mut_self.event = None;
-        }
 
-        poll_res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType: RawMutex> FusedFuture
     for GenericWaitForEventFuture<'a, MutexType>
 {
-    fn is_terminated(&self) -> bool {
-        self.event.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex> Drop
     for GenericWaitForEventFuture<'a, MutexType>
 {
-    fn drop(&mut self) {
-        // If this WaitForEventFuture has been polled and it was added to the
-        // wait queue at the event, it must be removed before dropping.
-        // Otherwise the event would access invalid memory.
-        if let Some(ev) = self.event {
-            ev.remove_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Export a non thread-safe version using NoopLock

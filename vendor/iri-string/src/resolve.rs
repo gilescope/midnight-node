@@ -136,17 +136,17 @@ impl<'a, S: Spec> FixedBaseResolver<'a, S> {
     /// # Ok::<_, iri_string::validate::Error>(())
     /// ```
     #[must_use]
-    pub fn base(&self) -> &'a RiAbsoluteStr<S> {
-        // SAFETY: `base_components` can only be created from `&RiAbsoluteStr<S>`,
-        // and the type of `base_components` does not allow modification of the
-        // content after it is created.
-        unsafe {
-            RiAbsoluteStr::new_unchecked_justified(
-                self.base_components.iri().as_str(),
-                "already validated on `FixedBaseResolver` creation",
-            )
-        }
-    }
+    pub fn base(&self) -> &'a RiAbsoluteStr<S> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Components getters.
@@ -173,11 +173,11 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn scheme_str(&self) -> &str {
-        self.base_components
-            .scheme_str()
-            .expect("absolute IRI should have the scheme part")
-    }
+    pub fn scheme_str(&self) -> &str { unreachable!() 
+
+
+
+}
 
     /// Returns the authority.
     ///
@@ -199,9 +199,9 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn authority_str(&self) -> Option<&str> {
-        self.base_components.authority_str()
-    }
+    pub fn authority_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the path.
     ///
@@ -221,9 +221,9 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn path_str(&self) -> &str {
-        self.base_components.path_str()
-    }
+    pub fn path_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the query.
     ///
@@ -246,18 +246,18 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn query(&self) -> Option<&RiQueryStr<S>> {
-        let query_raw = self.query_str()?;
-        // SAFETY: `RiAbsoluteStr` must have already validated the string
-        // including the query, so the query must be valid.
-        let query = unsafe {
-            RiQueryStr::<S>::new_unchecked_justified(
-                query_raw,
-                "must be a valid query if present in an absolute-IRI",
-            )
-        };
-        Some(query)
-    }
+    pub fn query(&self) -> Option<&RiQueryStr<S>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the query in a raw string slice.
     ///
@@ -279,9 +279,9 @@ impl<S: Spec> FixedBaseResolver<'_, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn query_str(&self) -> Option<&str> {
-        self.base_components.query_str()
-    }
+    pub fn query_str(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> FixedBaseResolver<'a, S> {

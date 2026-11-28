@@ -71,17 +71,17 @@ impl<T: AsRef<[u8]>> Read for Cursor<T> {
 
 #[cfg(not(feature = "std"))]
 impl Write for alloc::vec::Vec<u8> {
-	fn write(&mut self, buf: &[u8]) -> Result<()> {
-		self.extend(buf);
-		Ok(())
-	}
+	fn write(&mut self, buf: &[u8]) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<T: io::Read> Read for T {
-	fn read(&mut self, buf: &mut [u8]) -> Result<()> {
-		self.read_exact(buf).map_err(Error::Io)
-	}
+	fn read(&mut self, buf: &mut [u8]) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -75,13 +75,13 @@ where
 
     type C = T::C;
 
-    fn writer(&mut self) -> &mut Self::W {
-        T::writer(self)
-    }
+    fn writer(&mut self) -> &mut Self::W { unreachable!() 
 
-    fn config(&self) -> &Self::C {
-        T::config(self)
-    }
+}
+
+    fn config(&self) -> &Self::C { unreachable!() 
+
+}
 }
 
 /// Encode the variant of the given option. Will not encode the option itself.
@@ -89,15 +89,15 @@ where
 pub(crate) fn encode_option_variant<E: Encoder, T>(
     encoder: &mut E,
     value: &Option<T>,
-) -> Result<(), EncodeError> {
-    match value {
-        None => 0u8.encode(encoder),
-        Some(_) => 1u8.encode(encoder),
-    }
+) -> Result<(), EncodeError> { unreachable!() 
+
+
+
+
 }
 
 /// Encodes the length of any slice, container, etc into the given encoder
 #[inline]
-pub(crate) fn encode_slice_len<E: Encoder>(encoder: &mut E, len: usize) -> Result<(), EncodeError> {
-    (len as u64).encode(encoder)
+pub(crate) fn encode_slice_len<E: Encoder>(encoder: &mut E, len: usize) -> Result<(), EncodeError> { unreachable!() 
+
 }

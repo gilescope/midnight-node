@@ -58,30 +58,30 @@ impl fmt::Display for ComponentRange {
 
 impl From<ComponentRange> for crate::Error {
     #[inline]
-    fn from(original: ComponentRange) -> Self {
-        Self::ComponentRange(original)
-    }
+    fn from(original: ComponentRange) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<crate::Error> for ComponentRange {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::ComponentRange(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// **This trait implementation is deprecated and will be removed in a future breaking release.**
 #[cfg(feature = "serde")]
 impl serde_core::de::Expected for ComponentRange {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("an in-range value")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -91,12 +91,12 @@ impl ComponentRange {
     pub(crate) fn into_de_error<E>(self) -> E
     where
         E: serde_core::de::Error,
-    {
-        serde_core::de::Error::custom(format_args!(
-            "invalid {}, expected an in-range value",
-            self.name
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::error::Error for ComponentRange {}

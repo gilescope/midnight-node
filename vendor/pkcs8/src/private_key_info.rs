@@ -108,24 +108,24 @@ impl<Params, Key, PubKey> PrivateKeyInfo<Params, Key, PubKey> {
     ///
     /// This is a helper method which initializes `attributes` and `public_key`
     /// to `None`, helpful if you aren't using those.
-    pub fn new(algorithm: AlgorithmIdentifier<Params>, private_key: Key) -> Self {
-        Self {
-            algorithm,
-            private_key,
-            public_key: None,
-        }
-    }
+    pub fn new(algorithm: AlgorithmIdentifier<Params>, private_key: Key) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the PKCS#8 [`Version`] for this structure.
     ///
     /// [`Version::V1`] if `public_key` is `None`, [`Version::V2`] if `Some`.
-    pub fn version(&self) -> Version {
-        if self.public_key.is_some() {
-            Version::V2
-        } else {
-            Version::V1
-        }
-    }
+    pub fn version(&self) -> Version { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, Params, Key, PubKey> PrivateKeyInfo<Params, Key, PubKey>
@@ -149,10 +149,10 @@ where
     /// - Propagates errors from calling [`Encode::to_der`] on `Self`.
     /// - Returns errors in the event encryption failed.
     #[cfg(feature = "getrandom")]
-    pub fn encrypt(&self, password: impl AsRef<[u8]>) -> Result<SecretDocument> {
-        let der = Zeroizing::new(self.to_der()?);
-        EncryptedPrivateKeyInfoRef::encrypt(password, der.as_ref())
-    }
+    pub fn encrypt(&self, password: impl AsRef<[u8]>) -> Result<SecretDocument> { unreachable!() 
+
+
+}
 
     /// Encrypt this private key using an encryption key derived from the provided password.
     ///
@@ -166,10 +166,10 @@ where
         &self,
         rng: &mut R,
         password: impl AsRef<[u8]>,
-    ) -> Result<SecretDocument> {
-        let der = Zeroizing::new(self.to_der()?);
-        EncryptedPrivateKeyInfoRef::encrypt_with_rng(rng, password, der.as_ref())
-    }
+    ) -> Result<SecretDocument> { unreachable!() 
+
+
+}
 
     /// Encrypt this private key using a symmetric encryption key derived from the provided password
     /// and [`pbes2::Parameters`].
@@ -182,10 +182,10 @@ where
         &self,
         pbes2_params: pbes2::Parameters,
         password: impl AsRef<[u8]>,
-    ) -> Result<SecretDocument> {
-        let der = Zeroizing::new(self.to_der()?);
-        EncryptedPrivateKeyInfoRef::encrypt_with_params(pbes2_params, password, der.as_ref())
-    }
+    ) -> Result<SecretDocument> { unreachable!() 
+
+
+}
 }
 
 impl<'a, Params, Key, PubKey> PrivateKeyInfo<Params, Key, PubKey>
@@ -194,16 +194,16 @@ where
     PubKey: BitStringLike,
 {
     /// Get a `BIT STRING` representation of the public key, if present.
-    fn public_key_bit_string(&self) -> Option<ContextSpecific<BitStringRef<'_>>> {
-        self.public_key.as_ref().map(|pk| {
-            let value = pk.as_bit_string();
-            ContextSpecific {
-                tag_number: PUBLIC_KEY_TAG,
-                tag_mode: TagMode::Implicit,
-                value,
-            }
-        })
-    }
+    fn public_key_bit_string(&self) -> Option<ContextSpecific<BitStringRef<'_>>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, Params, Key, PubKey> DecodeValue<'a> for PrivateKeyInfo<Params, Key, PubKey>
@@ -214,38 +214,38 @@ where
 {
     type Error = der::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> {
-        // Parse and validate `version` INTEGER.
-        let version = Version::decode(reader)?;
-        let algorithm = reader.decode()?;
-        let private_key = Key::decode(reader)?;
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> { unreachable!() 
 
-        let _attributes =
-            reader.context_specific::<&SequenceRef>(ATTRIBUTES_TAG, TagMode::Implicit)?;
 
-        let public_key = reader.context_specific::<PubKey>(PUBLIC_KEY_TAG, TagMode::Implicit)?;
 
-        if version.has_public_key() != public_key.is_some() {
-            return Err(reader.error(
-                der::Tag::ContextSpecific {
-                    constructed: true,
-                    number: PUBLIC_KEY_TAG,
-                }
-                .value_error(),
-            ));
-        }
 
-        // Ignore any remaining extension fields
-        while !reader.is_finished() {
-            reader.decode::<ContextSpecific<AnyRef<'_>>>()?;
-        }
 
-        Ok(Self {
-            algorithm,
-            private_key,
-            public_key,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, Params, Key, PubKey> EncodeValue for PrivateKeyInfo<Params, Key, PubKey>
@@ -254,20 +254,20 @@ where
     Key: EncodeValue + FixedTag,
     PubKey: BitStringLike,
 {
-    fn value_len(&self) -> der::Result<Length> {
-        self.version().encoded_len()?
-            + self.algorithm.encoded_len()?
-            + self.private_key.encoded_len()?
-            + self.public_key_bit_string().encoded_len()?
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> {
-        self.version().encode(writer)?;
-        self.algorithm.encode(writer)?;
-        self.private_key.encode(writer)?;
-        self.public_key_bit_string().encode(writer)?;
-        Ok(())
-    }
+
+
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, Params, Key, PubKey> Sequence<'a> for PrivateKeyInfo<Params, Key, PubKey>
@@ -290,9 +290,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<Self> {
-        Ok(Self::from_der(bytes)?)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<Params, Key, PubKey> fmt::Debug for PrivateKeyInfo<Params, Key, PubKey>
@@ -300,13 +300,13 @@ where
     Params: fmt::Debug,
     PubKey: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("PrivateKeyInfo")
-            .field("version", &self.version())
-            .field("algorithm", &self.algorithm)
-            .field("public_key", &self.public_key)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -320,9 +320,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(private_key: PrivateKeyInfo<Params, Key, PubKey>) -> Result<SecretDocument> {
-        SecretDocument::try_from(&private_key)
-    }
+    fn try_from(private_key: PrivateKeyInfo<Params, Key, PubKey>) -> Result<SecretDocument> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -336,9 +336,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(private_key: &PrivateKeyInfo<Params, Key, PubKey>) -> Result<SecretDocument> {
-        Ok(Self::encode_msg(private_key)?)
-    }
+    fn try_from(private_key: &PrivateKeyInfo<Params, Key, PubKey>) -> Result<SecretDocument> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -353,14 +353,14 @@ where
     Key: PartialEq + AsRef<[u8]>,
     PubKey: PartialEq,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        // NOTE: public fields are not compared in constant time
-        let public_fields_eq =
-            self.algorithm == other.algorithm && self.public_key == other.public_key;
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        self.private_key.as_ref().ct_eq(other.private_key.as_ref())
-            & Choice::from(u8::from(public_fields_eq))
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "ctutils")]
@@ -379,9 +379,9 @@ where
     Key: PartialEq + AsRef<[u8]>,
     PubKey: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// [`PrivateKeyInfo`] with [`AnyRef`] algorithm parameters, and `&[u8]` key.
@@ -396,9 +396,9 @@ pub trait BitStringLike {
 }
 
 impl BitStringLike for BitStringRef<'_> {
-    fn as_bit_string(&self) -> BitStringRef<'_> {
-        BitStringRef::from(self)
-    }
+    fn as_bit_string(&self) -> BitStringRef<'_> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -416,53 +416,53 @@ pub(crate) mod allocating {
     pub type PrivateKeyInfoOwned = PrivateKeyInfo<Any, OctetString, BitString>;
 
     impl DecodePrivateKey for PrivateKeyInfoOwned {
-        fn from_pkcs8_der(bytes: &[u8]) -> Result<Self> {
-            Ok(Self::from_der(bytes)?)
-        }
+        fn from_pkcs8_der(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 
         #[cfg(feature = "pem")]
-        fn from_pkcs8_pem(pem: &str) -> Result<Self> {
-            Ok(Self::from_pem(pem)?)
-        }
+        fn from_pkcs8_pem(pem: &str) -> Result<Self> { unreachable!() 
+
+}
     }
 
     impl EncodePrivateKey for PrivateKeyInfoOwned {
-        fn to_pkcs8_der(&self) -> Result<SecretDocument> {
-            self.try_into()
-        }
+        fn to_pkcs8_der(&self) -> Result<SecretDocument> { unreachable!() 
+
+}
     }
 
     impl EncodePrivateKey for PrivateKeyInfoRef<'_> {
-        fn to_pkcs8_der(&self) -> Result<SecretDocument> {
-            self.try_into()
-        }
+        fn to_pkcs8_der(&self) -> Result<SecretDocument> { unreachable!() 
+
+}
     }
 
     impl<'a> RefToOwned<'a> for PrivateKeyInfoRef<'a> {
         type Owned = PrivateKeyInfoOwned;
-        fn ref_to_owned(&self) -> Self::Owned {
-            PrivateKeyInfoOwned {
-                algorithm: self.algorithm.ref_to_owned(),
-                private_key: self.private_key.to_owned(),
-                public_key: self.public_key.ref_to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl OwnedToRef for PrivateKeyInfoOwned {
         type Borrowed<'a> = PrivateKeyInfoRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            PrivateKeyInfoRef {
-                algorithm: self.algorithm.owned_to_ref(),
-                private_key: self.private_key.borrow(),
-                public_key: self.public_key.owned_to_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl BitStringLike for BitString {
-        fn as_bit_string(&self) -> BitStringRef<'_> {
-            BitStringRef::from(self)
-        }
+        fn as_bit_string(&self) -> BitStringRef<'_> { unreachable!() 
+
+}
     }
 }

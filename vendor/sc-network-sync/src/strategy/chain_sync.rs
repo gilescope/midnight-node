@@ -979,9 +979,9 @@ where
 		self.status().state.is_major_syncing()
 	}
 
-	fn num_peers(&self) -> usize {
-		self.peers.len()
-	}
+	fn num_peers(&self) -> usize { unreachable!() 
+
+}
 
 	fn status(&self) -> SyncStatus<B> {
 		let median_seen = self.median_seen();

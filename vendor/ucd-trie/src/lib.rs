@@ -66,28 +66,28 @@ pub struct TrieSetSlice<'a> {
 }
 
 impl<'a> fmt::Debug for TrieSetSlice<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "TrieSetSlice(...)")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> TrieSetSlice<'a> {
     /// Returns true if and only if the given Unicode scalar value is in this
     /// set.
-    pub fn contains_char(&self, c: char) -> bool {
-        self.contains(c as usize)
-    }
+    pub fn contains_char(&self, c: char) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if the given codepoint is in this set.
     ///
     /// If the given value exceeds the codepoint range (i.e., it's greater
     /// than `0x10FFFF`), then this returns false.
-    pub fn contains_u32(&self, cp: u32) -> bool {
-        if cp > 0x10FFFF {
-            return false;
-        }
-        self.contains(cp as usize)
-    }
+    pub fn contains_u32(&self, cp: u32) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline(always)]
     fn contains(&self, cp: usize) -> bool {

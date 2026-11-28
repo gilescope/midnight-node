@@ -128,19 +128,19 @@ pub enum Error {
 impl StdError for Box<dyn DatabaseError> {}
 
 impl Error {
-    pub fn into_database_error(self) -> Option<Box<dyn DatabaseError + 'static>> {
-        match self {
-            Error::Database(err) => Some(err),
-            _ => None,
-        }
-    }
+    pub fn into_database_error(self) -> Option<Box<dyn DatabaseError + 'static>> { unreachable!() 
 
-    pub fn as_database_error(&self) -> Option<&(dyn DatabaseError + 'static)> {
-        match self {
-            Error::Database(err) => Some(&**err),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    pub fn as_database_error(&self) -> Option<&(dyn DatabaseError + 'static)> { unreachable!() 
+
+
+
+
+}
 
     #[doc(hidden)]
     #[inline]
@@ -150,9 +150,9 @@ impl Error {
 
     #[doc(hidden)]
     #[inline]
-    pub fn database(err: impl DatabaseError) -> Self {
-        Error::Database(Box::new(err))
-    }
+    pub fn database(err: impl DatabaseError) -> Self { unreachable!() 
+
+}
 
     #[doc(hidden)]
     #[inline]
@@ -166,9 +166,9 @@ impl Error {
 
     #[doc(hidden)]
     #[inline]
-    pub fn decode(err: impl Into<Box<dyn StdError + Send + Sync + 'static>>) -> Self {
-        Error::Decode(err.into())
-    }
+    pub fn decode(err: impl Into<Box<dyn StdError + Send + Sync + 'static>>) -> Self { unreachable!() 
+
+}
 }
 
 pub fn mismatched_types<DB: Database, T: Type<DB>>(ty: &DB::TypeInfo) -> BoxDynError {
@@ -207,9 +207,9 @@ pub trait DatabaseError: 'static + Send + Sync + StdError {
     fn message(&self) -> &str;
 
     /// The (SQLSTATE) code for the error.
-    fn code(&self) -> Option<Cow<'_, str>> {
-        None
-    }
+    fn code(&self) -> Option<Cow<'_, str>> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     fn as_error(&self) -> &(dyn StdError + Send + Sync + 'static);
@@ -221,26 +221,26 @@ pub trait DatabaseError: 'static + Send + Sync + StdError {
     fn into_error(self: Box<Self>) -> Box<dyn StdError + Send + Sync + 'static>;
 
     #[doc(hidden)]
-    fn is_transient_in_connect_phase(&self) -> bool {
-        false
-    }
+    fn is_transient_in_connect_phase(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the name of the constraint that triggered the error, if applicable.
     /// If the error was caused by a conflict of a unique index, this will be the index name.
     ///
     /// ### Note
     /// Currently only populated by the Postgres driver.
-    fn constraint(&self) -> Option<&str> {
-        None
-    }
+    fn constraint(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the name of the table that was affected by the error, if applicable.
     ///
     /// ### Note
     /// Currently only populated by the Postgres driver.
-    fn table(&self) -> Option<&str> {
-        None
-    }
+    fn table(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the kind of the error, if supported.
     ///
@@ -273,11 +273,11 @@ impl dyn DatabaseError {
     /// Panics if the database error type is not `E`. This is a deliberate contrast from
     /// `Error::downcast_ref` which returns `Option<&E>`. In normal usage, you should know the
     /// specific error type. In other cases, use `try_downcast_ref`.
-    pub fn downcast_ref<E: DatabaseError>(&self) -> &E {
-        self.try_downcast_ref().unwrap_or_else(|| {
-            panic!("downcast to wrong DatabaseError type; original error: {self}")
-        })
-    }
+    pub fn downcast_ref<E: DatabaseError>(&self) -> &E { unreachable!() 
+
+
+
+}
 
     /// Downcast this generic database error to a specific database error type.
     ///
@@ -286,27 +286,27 @@ impl dyn DatabaseError {
     /// Panics if the database error type is not `E`. This is a deliberate contrast from
     /// `Error::downcast` which returns `Option<E>`. In normal usage, you should know the
     /// specific error type. In other cases, use `try_downcast`.
-    pub fn downcast<E: DatabaseError>(self: Box<Self>) -> Box<E> {
-        self.try_downcast()
-            .unwrap_or_else(|e| panic!("downcast to wrong DatabaseError type; original error: {e}"))
-    }
+    pub fn downcast<E: DatabaseError>(self: Box<Self>) -> Box<E> { unreachable!() 
+
+
+}
 
     /// Downcast a reference to this generic database error to a specific
     /// database error type.
     #[inline]
-    pub fn try_downcast_ref<E: DatabaseError>(&self) -> Option<&E> {
-        self.as_error().downcast_ref()
-    }
+    pub fn try_downcast_ref<E: DatabaseError>(&self) -> Option<&E> { unreachable!() 
+
+}
 
     /// Downcast this generic database error to a specific database error type.
     #[inline]
-    pub fn try_downcast<E: DatabaseError>(self: Box<Self>) -> Result<Box<E>, Box<Self>> {
-        if self.as_error().is::<E>() {
-            Ok(self.into_error().downcast().unwrap())
-        } else {
-            Err(self)
-        }
-    }
+    pub fn try_downcast<E: DatabaseError>(self: Box<Self>) -> Result<Box<E>, Box<Self>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<E> From<E> for Error
@@ -322,9 +322,9 @@ where
 #[cfg(feature = "migrate")]
 impl From<crate::migrate::MigrateError> for Error {
     #[inline]
-    fn from(error: crate::migrate::MigrateError) -> Self {
-        Error::Migrate(Box::new(error))
-    }
+    fn from(error: crate::migrate::MigrateError) -> Self { unreachable!() 
+
+}
 }
 
 /// Format an error message as a `Protocol` error

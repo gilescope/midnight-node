@@ -41,46 +41,46 @@ impl<'de> Deserialize<'de> for Value<()> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let value = deserializer.deserialize_any(ValueDefVisitor)?;
-        Ok(Value { value, context: () })
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for ValueDef<()> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(ValueDefVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Primitive {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(PrimitiveVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Composite<()> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(CompositeVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Variant<()> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_any(VariantVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct PrimitiveVisitor;
@@ -99,9 +99,9 @@ macro_rules! visit_prim {
 impl<'de> Visitor<'de> for PrimitiveVisitor {
     type Value = Primitive;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        formatter.write_str("a type that can be decoded into a Primitive value")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     visit_prim!(visit_bool bool Bool);
     visit_prim!(visit_i8 i8 I128);
@@ -119,41 +119,41 @@ impl<'de> Visitor<'de> for PrimitiveVisitor {
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Primitive::String(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Primitive::String(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        let val = v
-            .try_into()
-            .map_err(|_| serde::de::Error::invalid_type(serde::de::Unexpected::Bytes(v), &self))?;
-        Ok(Primitive::U256(val))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::SeqAccess<'de>,
-    {
-        let mut vals = Vec::new();
-        while let Some(el) = seq.next_element()? {
-            vals.push(el)
-        }
-        let len = vals.len();
-        let arr = vals
-            .try_into()
-            .map_err(|_| serde::de::Error::invalid_length(len, &"exactly 32 bytes"))?;
-        Ok(Primitive::U256(arr))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct CompositeVisitor;
@@ -161,53 +161,53 @@ struct CompositeVisitor;
 impl<'de> Visitor<'de> for CompositeVisitor {
     type Value = Composite<()>;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        formatter.write_str("a type that can be decoded into a Composite value")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        let byte_values = v.iter().map(|&b| Value::u128(b as u128)).collect();
-        Ok(Composite::Unnamed(byte_values))
-    }
+    { unreachable!() 
+
+
+}
 
     fn visit_unit<E>(self) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Composite::Unnamed(Vec::new()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Composite::deserialize(deserializer)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::SeqAccess<'de>,
-    {
-        let mut values = Vec::with_capacity(seq.size_hint().unwrap_or(0));
-        while let Some(value) = seq.next_element()? {
-            values.push(value);
-        }
-        Ok(Composite::Unnamed(values))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::MapAccess<'de>,
-    {
-        let mut values = Vec::with_capacity(map.size_hint().unwrap_or(0));
-        while let Some(key_val) = map.next_entry()? {
-            values.push(key_val);
-        }
-        Ok(Composite::Named(values))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct VariantVisitor;
@@ -215,75 +215,75 @@ struct VariantVisitor;
 impl<'de> Visitor<'de> for VariantVisitor {
     type Value = Variant<()>;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        formatter.write_str("a type that can be decoded into an enum Variant")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::EnumAccess<'de>,
-    {
-        data.variant().and_then(|(name, variant_access)| {
-            use serde::de::VariantAccess;
-            // We have to ask for a particular enum type, but we don't know what type
-            // of enum to expect (we support anything!). So, we just call the visitor method
-            // that doesn't require any extra fields, and we know that this will just give back
-            // whatever it can based on our impl (who knows about other impls though).
-            let values = variant_access.newtype_variant()?;
-            Ok(Variant { name, values })
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        // Wrap "Some"-like things in a Some variant.
-        // This aligns with how we serialize these back to optionals.
-        let inner = Value::deserialize(deserializer)?;
-        Ok(Variant { name: "Some".to_string(), values: Composite::Unnamed(vec![inner]) })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn visit_none<E>(self) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        // If the thing is "none", wrap it in a None variant.
-        // This aligns with how we serialize these back to optionals.
-        Ok(Variant { name: "None".to_string(), values: Composite::Unnamed(Vec::new()) })
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::MapAccess<'de>,
-    {
-        // We support deserializing from a map that looks like
-        // { name: "VariantName", values: [1,2,3] } into Variant + Composite::Unnamed, or
-        // { name: "VariantName", values: { "a": 1, "b": 2 }} into Variant + Composite::Named
-        // to line up with our Serialize impl for the Value types.
-        let mut name = None;
-        let mut values = None;
+    { unreachable!() 
 
-        while let Some(k) = map.next_key::<String>()? {
-            match &*k {
-                "name" => {
-                    name = Some(map.next_value()?);
-                }
-                "values" => {
-                    values = Some(map.next_value()?);
-                }
-                other => return Err(A::Error::unknown_field(other, &["name", "values"])),
-            }
-        }
 
-        if let (Some(name), Some(values)) = (name, values) {
-            Ok(Variant { name, values })
-        } else {
-            Err(A::Error::custom(
-                "map must contain 'name' and 'values' to deserialize to a Variant",
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ValueDefVisitor;
@@ -307,9 +307,9 @@ macro_rules! delegate_visitor_fn {
 impl<'de> Visitor<'de> for ValueDefVisitor {
     type Value = ValueDef<()>;
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-        formatter.write_str("a type that can be decoded into a Value")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 
     delegate_visitor_fn!(
         PrimitiveVisitor ValueDef::Primitive,
@@ -338,45 +338,45 @@ impl<'de> Visitor<'de> for ValueDefVisitor {
     fn visit_none<E>(self) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        VariantVisitor.visit_none().map(ValueDef::Variant)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        VariantVisitor.visit_some(deserializer).map(ValueDef::Variant)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        ValueDef::deserialize(deserializer)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, seq: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::SeqAccess<'de>,
-    {
-        CompositeVisitor.visit_seq(seq).map(ValueDef::Composite)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::MapAccess<'de>,
-    {
-        // Return a bitvec or a composite type depending on the map values.
-        bitvec_helpers::MapOrBitSeqVisitor.visit_map(map)
-    }
+    { unreachable!() 
+
+
+}
 
     fn visit_enum<A>(self, data: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::EnumAccess<'de>,
-    {
-        VariantVisitor.visit_enum(data).map(ValueDef::Variant)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

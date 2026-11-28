@@ -46,9 +46,9 @@ pub struct ParseError {
 }
 
 impl Display for ParseError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "error parsing logger filter: {}", self.details)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for ParseError {}

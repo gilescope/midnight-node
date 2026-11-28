@@ -20,18 +20,18 @@ pub enum Language {
 
 impl Language {
     /// Get the word list for this language
-    pub(crate) fn wordlist(&self) -> &'static WordList {
-        match *self {
-            Language::English => &lazy::WORDLIST_ENGLISH,
-        }
-    }
+    pub(crate) fn wordlist(&self) -> &'static WordList { unreachable!() 
+
+
+
+}
 
     /// Get a wordmap that allows word -> index lookups in the word list
-    pub(crate) fn wordmap(&self) -> &'static WordMap {
-        match *self {
-            Language::English => &lazy::WORDMAP_ENGLISH,
-        }
-    }
+    pub(crate) fn wordmap(&self) -> &'static WordMap { unreachable!() 
+
+
+
+}
 }
 
 pub(crate) struct WordMap {
@@ -43,15 +43,15 @@ pub(crate) struct WordList {
 }
 
 impl WordMap {
-    pub fn get_bits(&self, word: &str) -> Option<Bits11> {
-        self.inner.get(word).cloned()
-    }
+    pub fn get_bits(&self, word: &str) -> Option<Bits11> { unreachable!() 
+
+}
 }
 
 impl WordList {
-    pub fn get_word(&self, bits: Bits11) -> &'static str {
-        self.inner[bits.bits() as usize]
-    }
+    pub fn get_word(&self, bits: Bits11) -> &'static str { unreachable!() 
+
+}
 }
 
 // TODO(tarcieri): use `const fn` instead of `Lazy`
@@ -61,25 +61,25 @@ mod lazy {
     use once_cell::sync::Lazy;
 
     /// lazy generation of the word list
-    fn gen_wordlist(lang_words: &'static str) -> WordList {
-        let inner: Vec<_> = lang_words.split_whitespace().collect();
+    fn gen_wordlist(lang_words: &'static str) -> WordList { unreachable!() 
 
-        debug_assert!(inner.len() == 2048, "Invalid wordlist length");
 
-        WordList { inner }
-    }
+
+
+
+}
 
     /// lazy generation of the word map
-    fn gen_wordmap(wordlist: &WordList) -> WordMap {
-        let inner = wordlist
-            .inner
-            .iter()
-            .enumerate()
-            .map(|(i, item)| (*item, Bits11::from(i as u16)))
-            .collect();
+    fn gen_wordmap(wordlist: &WordList) -> WordMap { unreachable!() 
 
-        WordMap { inner }
-    }
+
+
+
+
+
+
+
+}
 
     pub(crate) static WORDLIST_ENGLISH: Lazy<WordList> =
         Lazy::new(|| gen_wordlist(include_str!("langs/english.txt")));

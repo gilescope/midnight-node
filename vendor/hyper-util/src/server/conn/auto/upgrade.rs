@@ -22,29 +22,29 @@ use crate::common::rewind::Rewind;
 pub fn downcast<T>(upgraded: Upgraded) -> Result<Parts<T>, Upgraded>
 where
     T: Read + Write + Unpin + 'static,
-{
-    let hyper::upgrade::Parts {
-        io: rewind,
-        mut read_buf,
-        ..
-    } = upgraded.downcast::<Rewind<T>>()?;
+{ unreachable!() 
 
-    if let Some(pre) = rewind.pre {
-        read_buf = if read_buf.is_empty() {
-            pre
-        } else {
-            let mut buf = BytesMut::from(read_buf);
 
-            buf.extend_from_slice(&pre);
 
-            buf.freeze()
-        };
-    }
 
-    Ok(Parts {
-        io: rewind.inner,
-        read_buf,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The deconstructed parts of an [`Upgraded`] type.

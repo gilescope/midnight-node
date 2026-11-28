@@ -126,20 +126,20 @@ impl<B: BlockT> StateStrategy<B> {
 		state_sync_provider: Box<dyn StateSyncProvider<B>>,
 		initial_peers: impl Iterator<Item = (PeerId, NumberFor<B>)>,
 		protocol_name: ProtocolName,
-	) -> Self {
-		Self {
-			state_sync: state_sync_provider,
-			peers: initial_peers
-				.map(|(peer_id, best_number)| {
-					(peer_id, Peer { best_number, state: PeerState::Available })
-				})
-				.collect(),
-			disconnected_peers: DisconnectedPeers::new(),
-			actions: Vec::new(),
-			protocol_name,
-			succeeded: false,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Notify that a new peer has connected.
 	pub fn add_peer(&mut self, peer_id: PeerId, _best_hash: B::Hash, best_number: NumberFor<B>) {

@@ -121,15 +121,15 @@ pub trait IsMatch: Sized {
 // true means we found a match, and false means keep
 // looking.
 impl IsMatch for bool {
-    fn into_match(self) -> Option<Self> {
-        match self {
-            true => Some(true),
-            false => None,
-        }
-    }
-    fn match_failure() -> Self {
-        false
-    }
+    fn into_match(self) -> Option<Self> { unreachable!() 
+
+
+
+
+}
+    fn match_failure() -> Self { unreachable!() 
+
+}
 }
 
 // one_of can work with Options; Some(item) means

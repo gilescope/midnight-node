@@ -43,14 +43,14 @@ pub fn read(cursor: &mut Cursor<&[u8]>) -> Result<u64, Error> {
     }
 }
 
-pub fn write(cursor: &mut Cursor<Vec<u8>>, mut num: u64) {
-    let mut output = vec![num as u8 & 0x7F];
-    num /= 128;
-    while num > 0 {
-        output.push((num & 0x7F) as u8 | 0x80);
-        num /= 128;
-    }
-    output.reverse();
+pub fn write(cursor: &mut Cursor<Vec<u8>>, mut num: u64) { unreachable!() 
 
-    cursor.write_all(&output).unwrap();
+
+
+
+
+
+
+
+
 }

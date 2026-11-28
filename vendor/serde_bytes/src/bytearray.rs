@@ -52,45 +52,45 @@ impl<const N: usize> ByteArray<N> {
         self.bytes
     }
 
-    fn from_ref(bytes: &[u8; N]) -> &Self {
-        unsafe { &*(bytes as *const [u8; N] as *const ByteArray<N>) }
-    }
+    fn from_ref(bytes: &[u8; N]) -> &Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Debug for ByteArray<N> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.bytes, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Default for ByteArray<N> {
-    fn default() -> Self {
-        ByteArray { bytes: [0; N] }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> AsRef<[u8; N]> for ByteArray<N> {
-    fn as_ref(&self) -> &[u8; N] {
-        &self.bytes
-    }
+    fn as_ref(&self) -> &[u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize> AsMut<[u8; N]> for ByteArray<N> {
-    fn as_mut(&mut self) -> &mut [u8; N] {
-        &mut self.bytes
-    }
+    fn as_mut(&mut self) -> &mut [u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Borrow<[u8; N]> for ByteArray<N> {
-    fn borrow(&self) -> &[u8; N] {
-        &self.bytes
-    }
+    fn borrow(&self) -> &[u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize> BorrowMut<[u8; N]> for ByteArray<N> {
-    fn borrow_mut(&mut self) -> &mut [u8; N] {
-        &mut self.bytes
-    }
+    fn borrow_mut(&mut self) -> &mut [u8; N] { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Deref for ByteArray<N> {
@@ -102,87 +102,87 @@ impl<const N: usize> Deref for ByteArray<N> {
 }
 
 impl<const N: usize> DerefMut for ByteArray<N> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.bytes
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Borrow<Bytes> for ByteArray<N> {
-    fn borrow(&self) -> &Bytes {
-        Bytes::new(&self.bytes)
-    }
+    fn borrow(&self) -> &Bytes { unreachable!() 
+
+}
 }
 
 impl<const N: usize> BorrowMut<Bytes> for ByteArray<N> {
-    fn borrow_mut(&mut self) -> &mut Bytes {
-        unsafe { &mut *(&mut self.bytes as &mut [u8] as *mut [u8] as *mut Bytes) }
-    }
+    fn borrow_mut(&mut self) -> &mut Bytes { unreachable!() 
+
+}
 }
 
 impl<const N: usize> From<[u8; N]> for ByteArray<N> {
-    fn from(bytes: [u8; N]) -> Self {
-        ByteArray { bytes }
-    }
+    fn from(bytes: [u8; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<Rhs, const N: usize> PartialEq<Rhs> for ByteArray<N>
 where
     Rhs: ?Sized + Borrow<[u8; N]>,
 {
-    fn eq(&self, other: &Rhs) -> bool {
-        self.as_ref().eq(other.borrow())
-    }
+    fn eq(&self, other: &Rhs) -> bool { unreachable!() 
+
+}
 }
 
 impl<Rhs, const N: usize> PartialOrd<Rhs> for ByteArray<N>
 where
     Rhs: ?Sized + Borrow<[u8; N]>,
 {
-    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> {
-        self.as_ref().partial_cmp(other.borrow())
-    }
+    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Hash for ByteArray<N> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.bytes.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<const N: usize> IntoIterator for ByteArray<N> {
     type Item = u8;
     type IntoIter = <[u8; N] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIterator::into_iter(self.bytes)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, const N: usize> IntoIterator for &'a ByteArray<N> {
     type Item = &'a u8;
     type IntoIter = <&'a [u8; N] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, const N: usize> IntoIterator for &'a mut ByteArray<N> {
     type Item = &'a mut u8;
     type IntoIter = <&'a mut [u8; N] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Serialize for ByteArray<N> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&self.bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct ByteArrayVisitor<const N: usize>;
@@ -197,17 +197,17 @@ impl<'de, const N: usize> Visitor<'de> for ByteArrayVisitor<N> {
     fn visit_seq<V>(self, mut seq: V) -> Result<ByteArray<N>, V::Error>
     where
         V: SeqAccess<'de>,
-    {
-        let mut bytes = [0; N];
+    { unreachable!() 
 
-        for (idx, byte) in bytes.iter_mut().enumerate() {
-            *byte = seq
-                .next_element()?
-                .ok_or_else(|| V::Error::invalid_length(idx, &self))?;
-        }
 
-        Ok(ByteArray::new(bytes))
-    }
+
+
+
+
+
+
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<ByteArray<N>, E>
     where
@@ -223,9 +223,9 @@ impl<'de, const N: usize> Visitor<'de> for ByteArrayVisitor<N> {
     fn visit_str<E>(self, v: &str) -> Result<ByteArray<N>, E>
     where
         E: Error,
-    {
-        self.visit_bytes(v.as_bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, const N: usize> Deserialize<'de> for ByteArray<N> {
@@ -242,33 +242,33 @@ struct BorrowedByteArrayVisitor<const N: usize>;
 impl<'de, const N: usize> Visitor<'de> for BorrowedByteArrayVisitor<N> {
     type Value = &'de ByteArray<N>;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "a borrowed byte array of length {N}")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_borrowed_bytes<E>(self, v: &'de [u8]) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        let borrowed_byte_array: &'de [u8; N] = v
-            .try_into()
-            .map_err(|_| E::invalid_length(v.len(), &self))?;
-        Ok(ByteArray::from_ref(borrowed_byte_array))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        self.visit_borrowed_bytes(v.as_bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, 'de: 'a, const N: usize> Deserialize<'de> for &'a ByteArray<N> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_bytes(BorrowedByteArrayVisitor::<N>)
-    }
+    { unreachable!() 
+
+}
 }

@@ -138,9 +138,9 @@ struct EyepatchHackVector<U> {
 impl<U> EyepatchHackVector<U> {
     // Return a slice to the inner data for an arbitrary caller-specified lifetime
     #[inline]
-    unsafe fn as_arbitrary_slice<'a>(&self) -> &'a [U] {
-        self.buf.as_ref()
-    }
+    unsafe fn as_arbitrary_slice<'a>(&self) -> &'a [U] { unreachable!() 
+
+}
     // Return a slice to the inner data
     #[inline]
     const fn as_slice<'a>(&'a self) -> &'a [U] {
@@ -157,42 +157,42 @@ impl<U> EyepatchHackVector<U> {
     ///
     /// (this does not simply take `self` since then it wouldn't be usable from the Drop impl)
     #[cfg(feature = "alloc")]
-    unsafe fn get_vec(&self) -> Vec<U> {
-        debug_assert!(self.capacity != 0);
-        let slice: &[U] = self.as_slice();
-        let len = slice.len();
-        // Safety: we are assuming owned, and in owned cases
-        // this always represents a valid vector
-        Vec::from_raw_parts(self.buf.as_ptr() as *mut U, len, self.capacity)
-    }
+    unsafe fn get_vec(&self) -> Vec<U> { unreachable!() 
 
-    fn truncate(&mut self, max: usize) {
-        // SAFETY:
-        // - The elements in buf are `ULE`, so they don't need to be dropped even if we own them.
-        // - self.buf is a valid, nonnull slice pointer, since it comes from a NonNull and the struct
-        //   invariant requires validity.
-        // - Because of the `min`, we are guaranteed to be constructing a slice of the same length or
-        //   smaller, from the same pointer, so it will be valid as well, and similarly non-null.
-        self.buf = unsafe {
-            NonNull::new_unchecked(core::ptr::slice_from_raw_parts_mut(
-                self.buf.as_mut().as_mut_ptr(),
-                core::cmp::min(max, self.buf.as_ref().len()),
-            ))
-        };
-    }
+
+
+
+
+
+}
+
+    fn truncate(&mut self, max: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<U> Drop for EyepatchHackVector<U> {
     #[inline]
-    fn drop(&mut self) {
-        if self.capacity != 0 {
-            unsafe {
-                // we don't need to clean up self here since we're already in a Drop impl
-                let _ = self.get_vec();
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: AsULE> Clone for ZeroVec<'a, T> {
@@ -214,27 +214,27 @@ impl<'a, T: AsULE> Clone for ZeroVec<'a, T> {
 }
 
 impl<'a, T: AsULE> AsRef<ZeroSlice<T>> for ZeroVec<'a, T> {
-    fn as_ref(&self) -> &ZeroSlice<T> {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &ZeroSlice<T> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for ZeroVec<'_, T>
 where
     T: AsULE + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ZeroVec([")?;
-        let mut first = true;
-        for el in self.iter() {
-            if !first {
-                write!(f, ", ")?;
-            }
-            write!(f, "{el:?}")?;
-            first = false;
-        }
-        write!(f, "])")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Eq for ZeroVec<'_, T> where T: AsULE + Eq {}
@@ -244,10 +244,10 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &ZeroVec<'b, T>) -> bool {
-        // Note: T implements PartialEq but not T::ULE
-        self.iter().eq(other.iter())
-    }
+    fn eq(&self, other: &ZeroVec<'b, T>) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T> PartialEq<&[T]> for ZeroVec<'_, T>
@@ -255,9 +255,9 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &&[T]) -> bool {
-        self.iter().eq(other.iter().copied())
-    }
+    fn eq(&self, other: &&[T]) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> PartialEq<[T; N]> for ZeroVec<'_, T>
@@ -265,47 +265,47 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &[T; N]) -> bool {
-        self.iter().eq(other.iter().copied())
-    }
+    fn eq(&self, other: &[T; N]) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE> Default for ZeroVec<'a, T> {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE + PartialOrd> PartialOrd for ZeroVec<'a, T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE + Ord> Ord for ZeroVec<'a, T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE> AsRef<[T::ULE]> for ZeroVec<'a, T> {
-    fn as_ref(&self) -> &[T::ULE] {
-        self.as_ule_slice()
-    }
+    fn as_ref(&self) -> &[T::ULE] { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE> From<&'a [T::ULE]> for ZeroVec<'a, T> {
-    fn from(other: &'a [T::ULE]) -> Self {
-        ZeroVec::new_borrowed(other)
-    }
+    fn from(other: &'a [T::ULE]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, T: AsULE> From<Vec<T::ULE>> for ZeroVec<'a, T> {
-    fn from(other: Vec<T::ULE>) -> Self {
-        ZeroVec::new_owned(other)
-    }
+    fn from(other: Vec<T::ULE>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE> ZeroVec<'a, T> {
@@ -338,24 +338,24 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn new_owned(vec: Vec<T::ULE>) -> Self {
-        // Deconstruct the vector into parts
-        // This is the only part of the code that goes from Vec
-        // to ZeroVec, all other such operations should use this function
-        let capacity = vec.capacity();
-        let len = vec.len();
-        let ptr = core::mem::ManuallyDrop::new(vec).as_mut_ptr();
-        // Safety: `ptr` comes from Vec::as_mut_ptr, which says:
-        // "Returns an unsafe mutable pointer to the vector’s buffer,
-        // or a dangling raw pointer valid for zero sized reads"
-        let ptr = unsafe { NonNull::new_unchecked(ptr) };
-        let buf = NonNull::slice_from_raw_parts(ptr, len);
-        Self {
-            vector: EyepatchHackVector { buf, capacity },
-            marker1: PhantomData,
-            marker2: PhantomData,
-        }
-    }
+    pub fn new_owned(vec: Vec<T::ULE>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new borrowed [`ZeroVec`] using an existing
     /// backing buffer
@@ -381,9 +381,9 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self::new_owned(Vec::with_capacity(capacity))
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     /// Parses a `&[u8]` buffer into a `ZeroVec<T>`.
     ///
@@ -409,10 +409,10 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// assert!(!zerovec.is_owned());
     /// assert_eq!(zerovec.get(2), Some(421));
     /// ```
-    pub fn parse_bytes(bytes: &'a [u8]) -> Result<Self, UleError> {
-        let slice: &'a [T::ULE] = T::ULE::parse_bytes_to_slice(bytes)?;
-        Ok(Self::new_borrowed(slice))
-    }
+    pub fn parse_bytes(bytes: &'a [u8]) -> Result<Self, UleError> { unreachable!() 
+
+
+}
 
     /// Uses a `&[u8]` buffer as a `ZeroVec<T>` without any verification.
     ///
@@ -462,19 +462,19 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// assert_eq!(zv_bytes.get(0), Some(0xD3));
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn into_bytes(self) -> ZeroVec<'a, u8> {
-        use alloc::borrow::Cow;
-        match self.into_cow() {
-            Cow::Borrowed(slice) => {
-                let bytes: &'a [u8] = T::ULE::slice_as_bytes(slice);
-                ZeroVec::new_borrowed(bytes)
-            }
-            Cow::Owned(vec) => {
-                let bytes = Vec::from(T::ULE::slice_as_bytes(&vec));
-                ZeroVec::new_owned(bytes)
-            }
-        }
-    }
+    pub fn into_bytes(self) -> ZeroVec<'a, u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns this [`ZeroVec`] as a [`ZeroSlice`].
     ///
@@ -513,12 +513,12 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     pub fn cast<P>(self) -> ZeroVec<'a, P>
     where
         P: AsULE<ULE = T::ULE>,
-    {
-        match self.into_cow() {
-            Cow::Owned(v) => ZeroVec::new_owned(v),
-            Cow::Borrowed(v) => ZeroVec::new_borrowed(v),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Converts a `ZeroVec<T>` into a `ZeroVec<P>`, retaining the current ownership model.
     ///
@@ -589,49 +589,49 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// assert_eq!(zv_u16.get(0), Some(0xF37F));
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn try_into_converted<P: AsULE>(self) -> Result<ZeroVec<'a, P>, UleError> {
-        assert_eq!(
-            size_of::<<T as AsULE>::ULE>(),
-            size_of::<<P as AsULE>::ULE>()
-        );
-        match self.into_cow() {
-            Cow::Borrowed(old_slice) => {
-                let bytes: &'a [u8] = T::ULE::slice_as_bytes(old_slice);
-                let new_slice = P::ULE::parse_bytes_to_slice(bytes)?;
-                Ok(ZeroVec::new_borrowed(new_slice))
-            }
-            Cow::Owned(old_vec) => {
-                let bytes: &[u8] = T::ULE::slice_as_bytes(&old_vec);
-                P::ULE::validate_bytes(bytes)?;
-                // Feature "vec_into_raw_parts" is not yet stable (#65816). Polyfill:
-                let (ptr, len, cap) = {
-                    // Take ownership of the pointer
-                    let mut v = core::mem::ManuallyDrop::new(old_vec);
-                    // Fetch the pointer, length, and capacity
-                    (v.as_mut_ptr(), v.len(), v.capacity())
-                };
-                // Safety checklist for Vec::from_raw_parts:
-                // 1. ptr came from a Vec<T>
-                // 2. P and T are asserted above to be the same size
-                // 3. length is what it was before
-                // 4. capacity is what it was before
-                let new_vec = unsafe {
-                    let ptr = ptr as *mut P::ULE;
-                    Vec::from_raw_parts(ptr, len, cap)
-                };
-                Ok(ZeroVec::new_owned(new_vec))
-            }
-        }
-    }
+    pub fn try_into_converted<P: AsULE>(self) -> Result<ZeroVec<'a, P>, UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Check if this type is fully owned
     #[inline]
-    pub fn is_owned(&self) -> bool {
-        #[cfg(feature = "alloc")]
-        return self.vector.capacity != 0;
-        #[cfg(not(feature = "alloc"))]
-        return false;
-    }
+    pub fn is_owned(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If this is a borrowed [`ZeroVec`], return it as a slice that covers
     /// its lifetime parameter.
@@ -639,16 +639,16 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// To infallibly get a [`ZeroSlice`] with a shorter lifetime, use
     /// [`ZeroVec::as_slice`].
     #[inline]
-    pub fn as_maybe_borrowed(&self) -> Option<&'a ZeroSlice<T>> {
-        if self.is_owned() {
-            None
-        } else {
-            // We can extend the lifetime of the slice to 'a
-            // since we know it is borrowed
-            let ule_slice = unsafe { self.vector.as_arbitrary_slice() };
-            Some(ZeroSlice::from_ule_slice(ule_slice))
-        }
-    }
+    pub fn as_maybe_borrowed(&self) -> Option<&'a ZeroSlice<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// If the [`ZeroVec`] is owned, returns the capacity of the vector.
     ///
@@ -674,12 +674,12 @@ impl<'a, T: AsULE> ZeroVec<'a, T> {
     /// assert_eq!(zv.owned_capacity(), Some(8.try_into().unwrap()));
     /// ```
     #[inline]
-    pub fn owned_capacity(&self) -> Option<NonZeroUsize> {
-        #[cfg(feature = "alloc")]
-        return NonZeroUsize::try_from(self.vector.capacity).ok();
-        #[cfg(not(feature = "alloc"))]
-        return None;
-    }
+    pub fn owned_capacity(&self) -> Option<NonZeroUsize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> ZeroVec<'a, u8> {
@@ -717,18 +717,18 @@ impl<'a> ZeroVec<'a, u8> {
     /// assert_eq!(zerovec.get(0), Some(211));
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn try_into_parsed<T: AsULE>(self) -> Result<ZeroVec<'a, T>, UleError> {
-        match self.into_cow() {
-            Cow::Borrowed(bytes) => {
-                let slice: &'a [T::ULE] = T::ULE::parse_bytes_to_slice(bytes)?;
-                Ok(ZeroVec::new_borrowed(slice))
-            }
-            Cow::Owned(vec) => {
-                let slice = Vec::from(T::ULE::parse_bytes_to_slice(&vec)?);
-                Ok(ZeroVec::new_owned(slice))
-            }
-        }
-    }
+    pub fn try_into_parsed<T: AsULE>(self) -> Result<ZeroVec<'a, T>, UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> ZeroVec<'a, T>
@@ -757,9 +757,9 @@ where
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn alloc_from_slice(other: &[T]) -> Self {
-        Self::new_owned(other.iter().copied().map(T::to_unaligned).collect())
-    }
+    pub fn alloc_from_slice(other: &[T]) -> Self { unreachable!() 
+
+}
 
     /// Creates a `Vec<T>` from a `ZeroVec<T>`.
     ///
@@ -777,9 +777,9 @@ where
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn to_vec(&self) -> Vec<T> {
-        self.iter().collect()
-    }
+    pub fn to_vec(&self) -> Vec<T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ZeroVec<'a, T>
@@ -805,9 +805,9 @@ where
     /// }
     /// ```
     #[inline]
-    pub fn try_from_slice(slice: &'a [T]) -> Option<Self> {
-        T::slice_to_unaligned(slice).map(|ule_slice| Self::new_borrowed(ule_slice))
-    }
+    pub fn try_from_slice(slice: &'a [T]) -> Option<Self> { unreachable!() 
+
+}
 
     /// Creates a `ZeroVec<'a, T>` from a `&'a [T]`, either by borrowing the argument or by
     /// allocating a new vector.
@@ -833,9 +833,9 @@ where
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn from_slice_or_alloc(slice: &'a [T]) -> Self {
-        Self::try_from_slice(slice).unwrap_or_else(|| Self::alloc_from_slice(slice))
-    }
+    pub fn from_slice_or_alloc(slice: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> ZeroVec<'a, T>
@@ -866,13 +866,13 @@ where
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut T)) {
-        self.to_mut_slice().iter_mut().for_each(|item| {
-            let mut aligned = T::from_unaligned(*item);
-            f(&mut aligned);
-            *item = aligned.to_unaligned()
-        })
-    }
+    pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut T)) { unreachable!() 
+
+
+
+
+
+}
 
     /// Same as [`ZeroVec::for_each_mut()`], but bubbles up errors.
     ///
@@ -901,14 +901,14 @@ where
     pub fn try_for_each_mut<E>(
         &mut self,
         mut f: impl FnMut(&mut T) -> Result<(), E>,
-    ) -> Result<(), E> {
-        self.to_mut_slice().iter_mut().try_for_each(|item| {
-            let mut aligned = T::from_unaligned(*item);
-            f(&mut aligned)?;
-            *item = aligned.to_unaligned();
-            Ok(())
-        })
-    }
+    ) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts a borrowed [`ZeroVec`] to an owned [`ZeroVec`]. No-op if already owned.
     ///
@@ -928,13 +928,13 @@ where
     /// assert!(owned.is_owned());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn into_owned(self) -> ZeroVec<'static, T> {
-        use alloc::borrow::Cow;
-        match self.into_cow() {
-            Cow::Owned(vec) => ZeroVec::new_owned(vec),
-            Cow::Borrowed(b) => ZeroVec::new_owned(b.into()),
-        }
-    }
+    pub fn into_owned(self) -> ZeroVec<'static, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Allows the [`ZeroVec`] to be mutated by converting it to an owned variant, and producing
     /// a mutable vector of ULEs. If you only need a mutable slice, consider using [`Self::to_mut_slice()`]
@@ -957,19 +957,19 @@ where
     /// assert!(zerovec.is_owned());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn with_mut<R>(&mut self, f: impl FnOnce(&mut Vec<T::ULE>) -> R) -> R {
-        use alloc::borrow::Cow;
-        // We're in danger if f() panics whilst we've moved a vector out of self;
-        // replace it with an empty dummy vector for now
-        let this = core::mem::take(self);
-        let mut vec = match this.into_cow() {
-            Cow::Owned(v) => v,
-            Cow::Borrowed(s) => s.into(),
-        };
-        let ret = f(&mut vec);
-        *self = Self::new_owned(vec);
-        ret
-    }
+    pub fn with_mut<R>(&mut self, f: impl FnOnce(&mut Vec<T::ULE>) -> R) -> R { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Allows the [`ZeroVec`] to be mutated by converting it to an owned variant (if necessary)
     /// and returning a slice to its backing buffer. [`Self::with_mut()`] allows for mutation
@@ -992,19 +992,19 @@ where
     /// assert!(zerovec.is_owned());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn to_mut_slice(&mut self) -> &mut [T::ULE] {
-        if !self.is_owned() {
-            // `buf` is either a valid vector or slice of `T::ULE`s, either
-            // way it's always valid
-            let slice = self.vector.as_slice();
-            *self = ZeroVec::new_owned(slice.into());
-        }
-        unsafe { self.vector.buf.as_mut() }
-    }
+    pub fn to_mut_slice(&mut self) -> &mut [T::ULE] { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Remove all elements from this [`ZeroVec`] and reset it to an empty borrowed state.
-    pub fn clear(&mut self) {
-        *self = Self::new_borrowed(&[])
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Removes the first element of the [`ZeroVec`]. The [`ZeroVec`] remains in the same
     /// borrowed or owned state.
@@ -1033,25 +1033,25 @@ where
     /// assert!(zerovec.is_owned());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn take_first(&mut self) -> Option<T> {
-        match core::mem::take(self).into_cow() {
-            Cow::Owned(mut vec) => {
-                if vec.is_empty() {
-                    return None;
-                }
-                let ule = vec.remove(0);
-                let rv = T::from_unaligned(ule);
-                *self = ZeroVec::new_owned(vec);
-                Some(rv)
-            }
-            Cow::Borrowed(b) => {
-                let (ule, remainder) = b.split_first()?;
-                let rv = T::from_unaligned(*ule);
-                *self = ZeroVec::new_borrowed(remainder);
-                Some(rv)
-            }
-        }
-    }
+    pub fn take_first(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the last element of the [`ZeroVec`]. The [`ZeroVec`] remains in the same
     /// borrowed or owned state.
@@ -1080,22 +1080,22 @@ where
     /// assert!(zerovec.is_owned());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn take_last(&mut self) -> Option<T> {
-        match core::mem::take(self).into_cow() {
-            Cow::Owned(mut vec) => {
-                let ule = vec.pop()?;
-                let rv = T::from_unaligned(ule);
-                *self = ZeroVec::new_owned(vec);
-                Some(rv)
-            }
-            Cow::Borrowed(b) => {
-                let (ule, remainder) = b.split_last()?;
-                let rv = T::from_unaligned(*ule);
-                *self = ZeroVec::new_borrowed(remainder);
-                Some(rv)
-            }
-        }
-    }
+    pub fn take_last(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts the type into a `Cow<'a, [T::ULE]>`, which is
     /// the logical equivalent of this type's internal representation
@@ -1103,29 +1103,29 @@ where
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn into_cow(self) -> Cow<'a, [T::ULE]> {
-        let this = core::mem::ManuallyDrop::new(self);
-        if this.is_owned() {
-            let vec = unsafe {
-                // safe to call: we know it's owned,
-                // and `self`/`this` are thenceforth no longer used or dropped
-                { this }.vector.get_vec()
-            };
-            Cow::Owned(vec)
-        } else {
-            // We can extend the lifetime of the slice to 'a
-            // since we know it is borrowed
-            let slice = unsafe { { this }.vector.as_arbitrary_slice() };
-            Cow::Borrowed(slice)
-        }
-    }
+    pub fn into_cow(self) -> Cow<'a, [T::ULE]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Truncates this vector to `min(self.len(), max)`.
     #[inline]
-    pub fn truncated(mut self, max: usize) -> Self {
-        self.vector.truncate(max);
-        self
-    }
+    pub fn truncated(mut self, max: usize) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1134,9 +1134,9 @@ impl<T: AsULE> FromIterator<T> for ZeroVec<'_, T> {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        ZeroVec::new_owned(iter.into_iter().map(|t| t.to_unaligned()).collect())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Convenience wrapper for [`ZeroSlice::from_ule_slice`]. The value will be created at compile-time,

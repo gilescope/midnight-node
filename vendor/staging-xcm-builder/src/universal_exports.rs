@@ -34,20 +34,20 @@ use SendError::*;
 pub fn ensure_is_remote(
 	universal_local: impl Into<InteriorLocation>,
 	dest: impl Into<Location>,
-) -> Result<(NetworkId, InteriorLocation), Location> {
-	let dest = dest.into();
-	let universal_local = universal_local.into();
-	let Ok(local_net) = universal_local.global_consensus() else { return Err(dest) };
-	let universal_destination: InteriorLocation = universal_local
-		.into_location()
-		.appended_with(dest.clone())
-		.map_err(|x| x.1)?
-		.try_into()?;
-	let (remote_dest, remote_net) = match universal_destination.split_first() {
-		(d, Some(GlobalConsensus(n))) if n != local_net => (d, n),
-		_ => return Err(dest),
-	};
-	Ok((remote_net, remote_dest))
+) -> Result<(NetworkId, InteriorLocation), Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Implementation of `SendXcm` which uses the given `ExportXcm` implementation in order to forward
@@ -63,39 +63,39 @@ impl<Exporter: ExportXcm, UniversalLocation: Get<InteriorLocation>> SendXcm
 	fn validate(
 		dest: &mut Option<Location>,
 		msg: &mut Option<Xcm<()>>,
-	) -> SendResult<Exporter::Ticket> {
-		// This `clone` ensures that `dest` is not consumed in any case.
-		let d = dest.clone().ok_or(MissingArgument)?;
-		let universal_source = UniversalLocation::get();
-		let devolved = ensure_is_remote(universal_source.clone(), d).map_err(|error| {
-			tracing::debug!(target: "xcm::universal_exports", ?error, "Failed to devolve location");
-			NotApplicable
-		})?;
-		let (remote_network, remote_location) = devolved;
-		let xcm = msg.take().ok_or(MissingArgument)?;
+	) -> SendResult<Exporter::Ticket> { unreachable!() 
 
-		let hash =
-			(Some(Location::here()), &remote_location).using_encoded(sp_io::hashing::blake2_128);
-		let channel = u32::decode(&mut hash.as_ref()).unwrap_or(0);
 
-		validate_export::<Exporter>(
-			remote_network,
-			channel,
-			universal_source,
-			remote_location,
-			xcm.clone(),
-		)
-		.inspect_err(|err| {
-			if let NotApplicable = err {
-				// We need to make sure that msg is not consumed in case of `NotApplicable`.
-				*msg = Some(xcm);
-			}
-		})
-	}
 
-	fn deliver(ticket: Exporter::Ticket) -> Result<XcmHash, SendError> {
-		Exporter::deliver(ticket)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(ticket: Exporter::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful_delivery(_: Option<Location>) {}
@@ -154,9 +154,9 @@ impl NetworkExportTableItem {
 		remote_location_filter: Option<Vec<InteriorLocation>>,
 		bridge: Location,
 		payment: Option<Asset>,
-	) -> Self {
-		Self { remote_network, remote_location_filter, bridge, payment }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// An adapter for the implementation of `ExporterFor`, which attempts to find the
@@ -168,18 +168,18 @@ impl<T: Get<Vec<NetworkExportTableItem>>> ExporterFor for NetworkExportTable<T> 
 		network: &NetworkId,
 		remote_location: &InteriorLocation,
 		_: &Xcm<()>,
-	) -> Option<(Location, Option<Asset>)> {
-		T::get()
-			.into_iter()
-			.find(|item| {
-				&item.remote_network == network &&
-					item.remote_location_filter
-						.as_ref()
-						.map(|filters| filters.iter().any(|filter| filter == remote_location))
-						.unwrap_or(true)
-			})
-			.map(|item| (item.bridge, item.payment))
-	}
+	) -> Option<(Location, Option<Asset>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of `SendXcm` which wraps the message inside an `ExportMessage` instruction
@@ -212,66 +212,66 @@ impl<Bridges: ExporterFor, Router: SendXcm, UniversalLocation: Get<InteriorLocat
 	fn validate(
 		dest: &mut Option<Location>,
 		msg: &mut Option<Xcm<()>>,
-	) -> SendResult<Router::Ticket> {
-		// This `clone` ensures that `dest` is not consumed in any case.
-		let d = dest.clone().ok_or(MissingArgument)?;
-		let devolved = ensure_is_remote(UniversalLocation::get(), d).map_err(|error| {
-			tracing::debug!(target: "xcm::universal_exports", ?error, "Failed to devolve location");
-			NotApplicable
-		})?;
-		let (remote_network, remote_location) = devolved;
-		let xcm = msg.take().ok_or(MissingArgument)?;
+	) -> SendResult<Router::Ticket> { unreachable!() 
 
-		// find exporter
-		let Some((bridge, maybe_payment)) =
-			Bridges::exporter_for(&remote_network, &remote_location, &xcm)
-		else {
-			// We need to make sure that msg is not consumed in case of `NotApplicable`.
-			*msg = Some(xcm);
-			return Err(NotApplicable);
-		};
 
-		// `xcm` should already end with `SetTopic` - if it does, then extract and derive into
-		// an onward topic ID.
-		let maybe_forward_id = match xcm.last() {
-			Some(SetTopic(t)) => Some(*t),
-			_ => None,
-		};
 
-		// We then send a normal message to the bridge asking it to export the prepended
-		// message to the remote chain. This will only work if the bridge will do the message
-		// export for free. Common-good chains will typically be afforded this.
-		let mut message = Xcm(vec![
-			UnpaidExecution { weight_limit: Unlimited, check_origin: None },
-			ExportMessage {
-				network: remote_network,
-				destination: remote_location,
-				xcm: xcm.clone(),
-			},
-		]);
-		if let Some(forward_id) = maybe_forward_id {
-			message.0.push(SetTopic(forward_id));
-		}
-		let (v, mut cost) = validate_send::<Router>(bridge, message).inspect_err(|err| {
-			if let NotApplicable = err {
-				// We need to make sure that msg is not consumed in case of `NotApplicable`.
-				*msg = Some(xcm);
-			}
-		})?;
-		if let Some(bridge_payment) = maybe_payment {
-			cost.push(bridge_payment);
-		}
-		Ok((v, cost))
-	}
 
-	fn deliver(validation: Self::Ticket) -> Result<XcmHash, SendError> {
-		Router::deliver(validation)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(validation: Self::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful_delivery(location: Option<Location>) {
-		Router::ensure_successful_delivery(location);
-	}
+	fn ensure_successful_delivery(location: Option<Location>) { unreachable!() 
+
+}
 }
 
 impl<Bridges, Router, UniversalLocation> InspectMessageQueues
@@ -281,9 +281,9 @@ impl<Bridges, Router, UniversalLocation> InspectMessageQueues
 
 	/// This router needs to implement `InspectMessageQueues` but doesn't have to
 	/// return any messages, since it just reuses the `XcmpQueue` router.
-	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> {
-		Vec::new()
-	}
+	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> { unreachable!() 
+
+}
 }
 
 /// Implementation of `SendXcm` which wraps the message inside an `ExportMessage` instruction
@@ -312,89 +312,89 @@ impl<Bridges: ExporterFor, Router: SendXcm, UniversalLocation: Get<InteriorLocat
 	fn validate(
 		dest: &mut Option<Location>,
 		msg: &mut Option<Xcm<()>>,
-	) -> SendResult<Router::Ticket> {
-		// This `clone` ensures that `dest` is not consumed in any case.
-		let d = dest.clone().ok_or(MissingArgument)?;
-		let devolved = ensure_is_remote(UniversalLocation::get(), d).map_err(|error| {
-			tracing::debug!(target: "xcm::universal_exports", ?error, "Failed to devolve location");
-			NotApplicable
-		})?;
-		let (remote_network, remote_location) = devolved;
-		let xcm = msg.take().ok_or(MissingArgument)?;
+	) -> SendResult<Router::Ticket> { unreachable!() 
 
-		// find exporter
-		let Some((bridge, maybe_payment)) =
-			Bridges::exporter_for(&remote_network, &remote_location, &xcm)
-		else {
-			// We need to make sure that msg is not consumed in case of `NotApplicable`.
-			*msg = Some(xcm);
-			return Err(NotApplicable);
-		};
 
-		// `xcm` should already end with `SetTopic` - if it does, then extract and derive into
-		// an onward topic ID.
-		let maybe_forward_id = match xcm.last() {
-			Some(SetTopic(t)) => Some(*t),
-			_ => None,
-		};
 
-		let local_from_bridge = UniversalLocation::get().invert_target(&bridge).map_err(|_| {
-			tracing::debug!(target: "xcm::universal_exports", "Failed to invert bridge location");
-			Unroutable
-		})?;
-		let export_instruction = ExportMessage {
-			network: remote_network,
-			destination: remote_location,
-			xcm: xcm.clone(),
-		};
 
-		let mut message = Xcm(if let Some(ref payment) = maybe_payment {
-			let fees =
-				payment.clone().reanchored(&bridge, &UniversalLocation::get()).map_err(|_| {
-					tracing::debug!(target: "xcm::universal_exports", "Failed to reanchor payment");
-					Unroutable
-				})?;
-			vec![
-				WithdrawAsset(fees.clone().into()),
-				BuyExecution { fees, weight_limit: Unlimited },
-				// `SetAppendix` ensures that `fees` are not trapped in any case, for example, when
-				// `ExportXcm::validate` encounters an error during the processing of
-				// `ExportMessage`.
-				SetAppendix(Xcm(vec![DepositAsset {
-					assets: AllCounted(1).into(),
-					beneficiary: local_from_bridge,
-				}])),
-				export_instruction,
-			]
-		} else {
-			vec![export_instruction]
-		});
-		if let Some(forward_id) = maybe_forward_id {
-			message.0.push(SetTopic(forward_id));
-		}
 
-		// We then send a normal message to the bridge asking it to export the prepended
-		// message to the remote chain.
-		let (v, mut cost) = validate_send::<Router>(bridge, message).inspect_err(|err| {
-			if let NotApplicable = err {
-				// We need to make sure that msg is not consumed in case of `NotApplicable`.
-				*msg = Some(xcm);
-			}
-		})?;
-		if let Some(bridge_payment) = maybe_payment {
-			cost.push(bridge_payment);
-		}
-		Ok((v, cost))
-	}
 
-	fn deliver(ticket: Router::Ticket) -> Result<XcmHash, SendError> {
-		Router::deliver(ticket)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(ticket: Router::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful_delivery(location: Option<Location>) {
-		Router::ensure_successful_delivery(location);
-	}
+	fn ensure_successful_delivery(location: Option<Location>) { unreachable!() 
+
+}
 }
 
 impl<Bridges, Router, UniversalLocation> InspectMessageQueues
@@ -404,9 +404,9 @@ impl<Bridges, Router, UniversalLocation> InspectMessageQueues
 
 	/// This router needs to implement `InspectMessageQueues` but doesn't have to
 	/// return any messages, since it just reuses the `XcmpQueue` router.
-	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> {
-		Vec::new()
-	}
+	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> { unreachable!() 
+
+}
 }
 
 pub trait DispatchBlob {
@@ -435,11 +435,11 @@ pub enum HaulBlobError {
 }
 
 impl From<HaulBlobError> for SendError {
-	fn from(err: HaulBlobError) -> Self {
-		match err {
-			HaulBlobError::Transport(reason) => SendError::Transport(reason),
-		}
-	}
+	fn from(err: HaulBlobError) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone, Encode, Decode)]
@@ -471,49 +471,49 @@ impl<
 		OurPlaceBridgeInstance: Get<Option<InteriorLocation>>,
 	> DispatchBlob for BridgeBlobDispatcher<Router, OurPlace, OurPlaceBridgeInstance>
 {
-	fn dispatch_blob(blob: Vec<u8>) -> Result<(), DispatchBlobError> {
-		let our_universal = OurPlace::get();
-		let our_global = our_universal.global_consensus().map_err(|()| {
-			tracing::debug!(target: "xcm::universal_exports", "Failed to get global consensus");
-			DispatchBlobError::Unbridgable
-		})?;
-		let BridgeMessage { universal_dest, message } =
-			Decode::decode(&mut &blob[..]).map_err(|error| {
-				tracing::debug!(target: "xcm::universal_exports", ?error, "Failed to decode blob");
-				DispatchBlobError::InvalidEncoding
-			})?;
-		let universal_dest: InteriorLocation = universal_dest.try_into().map_err(|_| {
-			tracing::debug!(target: "xcm::universal_exports", "Failed to convert universal destination");
-			DispatchBlobError::UnsupportedLocationVersion
-		})?;
-		// `universal_dest` is the desired destination within the universe: first we need to check
-		// we're in the right global consensus.
-		let intended_global = universal_dest
-			.global_consensus()
-			.map_err(|()| {
-				tracing::debug!(target: "xcm::universal_exports", "Failed to get global consensus from universal destination");
-				DispatchBlobError::NonUniversalDestination })?;
-		ensure!(intended_global == our_global, DispatchBlobError::WrongGlobal);
-		let dest = universal_dest.relative_to(&our_universal);
-		let mut message: Xcm<()> = message.try_into().map_err(|_| {
-			tracing::debug!(target: "xcm::universal_exports", "Failed to convert message");
-			DispatchBlobError::UnsupportedXcmVersion
-		})?;
+	fn dispatch_blob(blob: Vec<u8>) -> Result<(), DispatchBlobError> { unreachable!() 
 
-		// Prepend our bridge instance discriminator.
-		// Can be used for fine-grained control of origin on destination in case of multiple bridge
-		// instances, e.g. restrict `type UniversalAliases` and `UniversalOrigin` instruction to
-		// trust just particular bridge instance for `NetworkId`.
-		if let Some(bridge_instance) = OurPlaceBridgeInstance::get() {
-			message.0.insert(0, DescendOrigin(bridge_instance));
-		}
 
-		send_xcm::<Router>(dest, message).map_err(|error| {
-			tracing::debug!(target: "xcm::universal_exports", ?error, "Failed to send XCM");
-			DispatchBlobError::RoutingError
-		})?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct HaulBlobExporter<Bridge, BridgedNetwork, DestinationVersion, Price>(
@@ -544,76 +544,76 @@ impl<
 		universal_source: &mut Option<InteriorLocation>,
 		destination: &mut Option<InteriorLocation>,
 		message: &mut Option<Xcm<()>>,
-	) -> Result<((Vec<u8>, XcmHash), Assets), SendError> {
-		let (bridged_network, bridged_network_location_parents) = {
-			let Location { parents, interior: mut junctions } = BridgedNetwork::get();
-			match junctions.take_first() {
-				Some(GlobalConsensus(network)) => (network, parents),
-				_ => return Err(NotApplicable),
-			}
-		};
-		ensure!(&network == &bridged_network, NotApplicable);
-		// We don't/can't use the `channel` for this adapter.
-		let dest = destination.take().ok_or(SendError::MissingArgument)?;
+	) -> Result<((Vec<u8>, XcmHash), Assets), SendError> { unreachable!() 
 
-		// Let's resolve the known/supported XCM version for the destination because we don't know
-		// if it supports the same/latest version.
-		let (universal_dest, version) =
-			match dest.pushed_front_with(GlobalConsensus(bridged_network)) {
-				Ok(d) => {
-					let version = DestinationVersion::get_version_for(&Location::from(
-						AncestorThen(bridged_network_location_parents, d.clone()),
-					))
-					.ok_or(SendError::DestinationUnsupported)?;
-					(d, version)
-				},
-				Err((dest, _)) => {
-					*destination = Some(dest);
-					return Err(NotApplicable);
-				},
-			};
 
-		// Let's adjust XCM with `UniversalOrigin`, `DescendOrigin` and`SetTopic`.
-		let (local_net, local_sub) = universal_source
-			.take()
-			.ok_or(SendError::MissingArgument)?
-			.split_global()
-			.map_err(|()| {
-				tracing::debug!(target: "xcm::universal_exports", "Failed to split global consensus");
-				SendError::Unroutable
-			})?;
-		let mut message = message.take().ok_or(SendError::MissingArgument)?;
-		let maybe_id = match message.last() {
-			Some(SetTopic(t)) => Some(*t),
-			_ => None,
-		};
-		message.0.insert(0, UniversalOrigin(GlobalConsensus(local_net)));
-		if local_sub != Here {
-			message.0.insert(1, DescendOrigin(local_sub));
-		}
 
-		// We cannot use the latest `Versioned` because we don't know if the target chain already
-		// supports the same version. Therefore, we better control the destination version with best
-		// efforts.
-		let message = VersionedXcm::from(message).into_version(version).map_err(|()| {
-			tracing::debug!(target: "xcm::universal_exports", "Failed to convert message to versioned XCM");
-			SendError::DestinationUnsupported
-		})?;
-		let universal_dest = VersionedInteriorLocation::from(universal_dest)
-			.into_version(version)
-			.map_err(|()| {
-				tracing::debug!(target: "xcm::universal_exports", "Failed to convert destination to versioned location");
-				SendError::DestinationUnsupported })?;
 
-		let id = maybe_id.unwrap_or_else(|| message.using_encoded(sp_io::hashing::blake2_256));
-		let blob = BridgeMessage { universal_dest, message }.encode();
-		Ok(((blob, id), Price::get()))
-	}
 
-	fn deliver((blob, id): (Vec<u8>, XcmHash)) -> Result<XcmHash, SendError> {
-		Bridge::haul_blob(blob)?;
-		Ok(id)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver((blob, id): (Vec<u8>, XcmHash)) -> Result<XcmHash, SendError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

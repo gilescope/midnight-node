@@ -23,18 +23,18 @@ mod ext {
         fn ext_report<D>(self, msg: D) -> Report
         where
             D: Display + Send + Sync + 'static,
-        {
-            Report::from_msg(msg, self)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl Diag for Report {
         fn ext_report<D>(self, msg: D) -> Report
         where
             D: Display + Send + Sync + 'static,
-        {
-            self.wrap_err(msg)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -45,38 +45,38 @@ where
     fn wrap_err<D>(self, msg: D) -> Result<T, Report>
     where
         D: Display + Send + Sync + 'static,
-    {
-        match self {
-            Ok(t) => Ok(t),
-            Err(e) => Err(e.ext_report(msg)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn wrap_err_with<D, F>(self, msg: F) -> Result<T, Report>
     where
         D: Display + Send + Sync + 'static,
         F: FnOnce() -> D,
-    {
-        match self {
-            Ok(t) => Ok(t),
-            Err(e) => Err(e.ext_report(msg())),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn context<D>(self, msg: D) -> Result<T, Report>
     where
         D: Display + Send + Sync + 'static,
-    {
-        self.wrap_err(msg)
-    }
+    { unreachable!() 
+
+}
 
     fn with_context<D, F>(self, msg: F) -> Result<T, Report>
     where
         D: Display + Send + Sync + 'static,
         F: FnOnce() -> D,
-    {
-        self.wrap_err_with(msg)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<D, E> Debug for ContextError<D, E>
@@ -84,21 +84,21 @@ where
     D: Display,
     E: Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Error")
-            .field("msg", &Quoted(&self.msg))
-            .field("source", &self.error)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D, E> Display for ContextError<D, E>
 where
     D: Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.msg, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<D, E> StdError for ContextError<D, E>
@@ -106,18 +106,18 @@ where
     D: Display,
     E: StdError + 'static,
 {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        Some(&self.error)
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 impl<D> StdError for ContextError<D, Report>
 where
     D: Display,
 {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        unsafe { Some(ErrorImpl::error(self.error.inner.by_ref())) }
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 impl<D, E> Diagnostic for ContextError<D, E>
@@ -125,66 +125,66 @@ where
     D: Display,
     E: Diagnostic + 'static,
 {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.code()
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<crate::Severity> {
-        self.error.severity()
-    }
+}
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.help()
-    }
+    fn severity(&self) -> Option<crate::Severity> { unreachable!() 
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.url()
-    }
+}
 
-    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> {
-        self.error.labels()
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn source_code(&self) -> Option<&dyn crate::SourceCode> {
-        self.error.source_code()
-    }
+}
 
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        self.error.related()
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+}
+
+    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> { unreachable!() 
+
+}
+
+    fn source_code(&self) -> Option<&dyn crate::SourceCode> { unreachable!() 
+
+}
+
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
 }
 
 impl<D> Diagnostic for ContextError<D, Report>
 where
     D: Display,
 {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        unsafe { ErrorImpl::diagnostic(self.error.inner.by_ref()).code() }
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<crate::Severity> {
-        unsafe { ErrorImpl::diagnostic(self.error.inner.by_ref()).severity() }
-    }
+}
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        unsafe { ErrorImpl::diagnostic(self.error.inner.by_ref()).help() }
-    }
+    fn severity(&self) -> Option<crate::Severity> { unreachable!() 
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        unsafe { ErrorImpl::diagnostic(self.error.inner.by_ref()).url() }
-    }
+}
 
-    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> {
-        unsafe { ErrorImpl::diagnostic(self.error.inner.by_ref()).labels() }
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn source_code(&self) -> Option<&dyn crate::SourceCode> {
-        self.error.source_code()
-    }
+}
 
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        self.error.related()
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+}
+
+    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> { unreachable!() 
+
+}
+
+    fn source_code(&self) -> Option<&dyn crate::SourceCode> { unreachable!() 
+
+}
+
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
 }
 
 struct Quoted<D>(D);
@@ -193,18 +193,18 @@ impl<D> Debug for Quoted<D>
 where
     D: Display,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_char('"')?;
-        Quoted(&mut *formatter).write_fmt(format_args!("{}", self.0))?;
-        formatter.write_char('"')?;
-        Ok(())
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Write for Quoted<&mut fmt::Formatter<'_>> {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        Display::fmt(&s.escape_debug(), self.0)
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) mod private {

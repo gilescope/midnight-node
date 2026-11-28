@@ -23,14 +23,14 @@ use sc_network_types::PeerId;
 ///
 /// This will succeed only if `peer_id` is an Ed25519 public key ("hashed" using the identity
 /// hasher). Returns `None` on failure.
-pub fn to_core_peer_id(peer_id: &PeerId) -> Option<CorePeerId> {
-	peer_id.into_ed25519()
+pub fn to_core_peer_id(peer_id: &PeerId) -> Option<CorePeerId> { unreachable!() 
+
 }
 
 /// Convert a mixnet core [`PeerId`](CorePeerId) into a libp2p [`PeerId`].
 ///
 /// This will succeed only if `peer_id` represents a point on the Ed25519 curve. Returns `None` on
 /// failure.
-pub fn from_core_peer_id(core_peer_id: &CorePeerId) -> Option<PeerId> {
-	PeerId::from_ed25519(core_peer_id)
+pub fn from_core_peer_id(core_peer_id: &CorePeerId) -> Option<PeerId> { unreachable!() 
+
 }

@@ -11,33 +11,33 @@ pub(crate) struct Wildcard {}
 impl<'a> Path<'a> for Wildcard {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        data.flat_map_slice(|data, pref| {
-            let res = match data {
-                Array(elems) => {
-                    let mut res = vec![];
-                    for (idx, el) in elems.iter().enumerate() {
-                        res.push(Slice(el, jsp_idx(&pref, idx)));
-                    }
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
 
-                    res
-                }
-                Object(elems) => {
-                    let mut res = vec![];
-                    for (key, el) in elems.into_iter() {
-                        res.push(Slice(el, jsp_obj(&pref, key)));
-                    }
-                    res
-                }
-                _ => vec![],
-            };
-            if res.is_empty() {
-                vec![NoValue]
-            } else {
-                res
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// empty path. Returns incoming data.
@@ -46,9 +46,9 @@ pub(crate) struct IdentityPath {}
 impl<'a> Path<'a> for IdentityPath {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        vec![data]
-    }
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+}
 }
 
 pub(crate) struct EmptyPath {}
@@ -56,9 +56,9 @@ pub(crate) struct EmptyPath {}
 impl<'a> Path<'a> for EmptyPath {
     type Data = Value;
 
-    fn find(&self, _data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        vec![]
-    }
+    fn find(&self, _data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+}
 }
 
 /// process $ element
@@ -67,17 +67,17 @@ pub(crate) struct RootPointer<'a, T> {
 }
 
 impl<'a, T> RootPointer<'a, T> {
-    pub(crate) fn new(root: &'a T) -> RootPointer<'a, T> {
-        RootPointer { root }
-    }
+    pub(crate) fn new(root: &'a T) -> RootPointer<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a> Path<'a> for RootPointer<'a, Value> {
     type Data = Value;
 
-    fn find(&self, _data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        vec![JsonPathValue::from_root(self.root)]
-    }
+    fn find(&self, _data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+}
 }
 
 /// process object fields like ['key'] or .key
@@ -86,15 +86,15 @@ pub(crate) struct ObjectField<'a> {
 }
 
 impl<'a> ObjectField<'a> {
-    pub(crate) fn new(key: &'a str) -> ObjectField<'a> {
-        ObjectField { key }
-    }
+    pub(crate) fn new(key: &'a str) -> ObjectField<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> Clone for ObjectField<'a> {
-    fn clone(&self) -> Self {
-        ObjectField::new(self.key)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Path<'a> for FnPath {
@@ -104,34 +104,34 @@ impl<'a> Path<'a> for FnPath {
         &self,
         input: Vec<JsonPathValue<'a, Self::Data>>,
         is_search_length: bool,
-    ) -> Vec<JsonPathValue<'a, Self::Data>> {
-        // todo rewrite
-        if JsonPathValue::only_no_value(&input) {
-            return vec![NoValue];
-        }
-        let res = if is_search_length {
-            NewValue(json!(input.iter().filter(|v| v.has_value()).count()))
-        } else {
-            let take_len = |v: &Value| match v {
-                Array(elems) => NewValue(json!(elems.len())),
-                _ => NoValue,
-            };
+    ) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
 
-            match input.get(0) {
-                Some(v) => match v {
-                    NewValue(d) => take_len(d),
-                    Slice(s, _) => take_len(s),
-                    NoValue => NoValue,
-                },
-                None => NoValue,
-            }
-        };
-        vec![res]
-    }
 
-    fn needs_all(&self) -> bool {
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn needs_all(&self) -> bool { unreachable!() 
+
+}
 }
 
 pub(crate) enum FnPath {
@@ -141,20 +141,20 @@ pub(crate) enum FnPath {
 impl<'a> Path<'a> for ObjectField<'a> {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        let take_field = |v: &'a Value| match v {
-            Object(fields) => fields.get(self.key),
-            _ => None,
-        };
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
 
-        let res = match data {
-            Slice(js, p) => take_field(js)
-                .map(|v| JsonPathValue::new_slice(v, jsp_obj(&p, self.key)))
-                .unwrap_or_else(|| NoValue),
-            _ => NoValue,
-        };
-        vec![res]
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 /// the top method of the processing ..*
 pub(crate) struct DescentWildcard;
@@ -162,32 +162,32 @@ pub(crate) struct DescentWildcard;
 impl<'a> Path<'a> for DescentWildcard {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        data.map_slice(deep_flatten)
-    }
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+}
 }
 
 // todo rewrite to tail rec
-fn deep_flatten(data: &Value, pref: JsPathStr) -> Vec<(&Value, JsPathStr)> {
-    let mut acc = vec![];
-    match data {
-        Object(elems) => {
-            for (f, v) in elems.into_iter() {
-                let pref = jsp_obj(&pref, f);
-                acc.push((v, pref.clone()));
-                acc.append(&mut deep_flatten(v, pref));
-            }
-        }
-        Array(elems) => {
-            for (i, v) in elems.iter().enumerate() {
-                let pref = jsp_idx(&pref, i);
-                acc.push((v, pref.clone()));
-                acc.append(&mut deep_flatten(v, pref));
-            }
-        }
-        _ => (),
-    }
-    acc
+fn deep_flatten(data: &Value, pref: JsPathStr) -> Vec<(&Value, JsPathStr)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // todo rewrite to tail rec
@@ -195,29 +195,29 @@ fn deep_path_by_key<'a>(
     data: &'a Value,
     key: ObjectField<'a>,
     pref: JsPathStr,
-) -> Vec<(&'a Value, JsPathStr)> {
-    let mut result: Vec<(&'a Value, JsPathStr)> =
-        JsonPathValue::vec_as_pair(key.find(JsonPathValue::new_slice(data, pref.clone())));
-    match data {
-        Object(elems) => {
-            let mut next_levels: Vec<(&'a Value, JsPathStr)> = elems
-                .into_iter()
-                .flat_map(|(k, v)| deep_path_by_key(v, key.clone(), jsp_obj(&pref, k)))
-                .collect();
-            result.append(&mut next_levels);
-            result
-        }
-        Array(elems) => {
-            let mut next_levels: Vec<(&'a Value, JsPathStr)> = elems
-                .iter()
-                .enumerate()
-                .flat_map(|(i, v)| deep_path_by_key(v, key.clone(), jsp_idx(&pref, i)))
-                .collect();
-            result.append(&mut next_levels);
-            result
-        }
-        _ => result,
-    }
+) -> Vec<(&'a Value, JsPathStr)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// processes decent object like ..
@@ -228,22 +228,22 @@ pub(crate) struct DescentObject<'a> {
 impl<'a> Path<'a> for DescentObject<'a> {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        data.flat_map_slice(|data, pref| {
-            let res_col = deep_path_by_key(data, ObjectField::new(self.key), pref.clone());
-            if res_col.is_empty() {
-                vec![NoValue]
-            } else {
-                JsonPathValue::map_vec(res_col)
-            }
-        })
-    }
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> DescentObject<'a> {
-    pub fn new(key: &'a str) -> Self {
-        DescentObject { key }
-    }
+    pub fn new(key: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 /// the top method of the processing representing the chain of other operators
@@ -253,73 +253,73 @@ pub(crate) struct Chain<'a> {
 }
 
 impl<'a> Chain<'a> {
-    pub fn new(chain: Vec<PathInstance<'a>>, is_search_length: bool) -> Self {
-        Chain {
-            chain,
-            is_search_length,
-        }
-    }
-    pub fn from(chain: &'a [JsonPath], root: &'a Value) -> Self {
-        let chain_len = chain.len();
-        let is_search_length = if chain_len > 2 {
-            let mut res = false;
-            // if the result of the slice expected to be a slice, union or filter -
-            // length should return length of resulted array
-            // In all other cases, including single index, we should fetch item from resulting array
-            // and return length of that item
-            res = match chain.get(chain_len - 1).expect("chain element disappeared") {
-                JsonPath::Fn(Function::Length) => {
-                    for item in chain.iter() {
-                        match (item, res) {
-                            // if we found union, slice, filter or wildcard - set search to true
-                            (
-                                JsonPath::Index(JsonPathIndex::UnionIndex(_))
-                                | JsonPath::Index(JsonPathIndex::UnionKeys(_))
-                                | JsonPath::Index(JsonPathIndex::Slice(_, _, _))
-                                | JsonPath::Index(JsonPathIndex::Filter(_))
-                                | JsonPath::Wildcard,
-                                false,
-                            ) => {
-                                res = true;
-                            }
-                            // if we found a fetching of single index - reset search to false
-                            (JsonPath::Index(JsonPathIndex::Single(_)), true) => {
-                                res = false;
-                            }
-                            (_, _) => {}
-                        }
-                    }
-                    res
-                }
-                _ => false,
-            };
-            res
-        } else {
-            false
-        };
+    pub fn new(chain: Vec<PathInstance<'a>>, is_search_length: bool) -> Self { unreachable!() 
 
-        Chain::new(
-            chain.iter().map(|p| json_path_instance(p, root)).collect(),
-            is_search_length,
-        )
-    }
+
+
+
+}
+    pub fn from(chain: &'a [JsonPath], root: &'a Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Path<'a> for Chain<'a> {
     type Data = Value;
 
-    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        let mut res = vec![data];
+    fn find(&self, data: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
 
-        for inst in self.chain.iter() {
-            if inst.needs_all() {
-                res = inst.flat_find(res, self.is_search_length)
-            } else {
-                res = res.into_iter().flat_map(|d| inst.find(d)).collect()
-            }
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

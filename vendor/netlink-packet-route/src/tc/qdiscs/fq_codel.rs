@@ -129,9 +129,9 @@ impl<T: AsRef<[u8]>> Parseable<TcFqCodelQdStatsBuffer<T>> for TcFqCodelQdStats {
 }
 
 impl Emitable for TcFqCodelQdStats {
-    fn buffer_len(&self) -> usize {
-        TC_FQ_CODEL_QD_STATS_LEN + std::mem::size_of::<u32>()
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut buffer = TcFqCodelQdStatsBuffer::new(buffer);
@@ -181,9 +181,9 @@ impl<T: AsRef<[u8]>> Parseable<TcFqCodelClStatsBuffer<T>> for TcFqCodelClStats {
 }
 
 impl Emitable for TcFqCodelClStats {
-    fn buffer_len(&self) -> usize {
-        TC_FQ_CODEL_CL_STATS_LEN + std::mem::size_of::<u32>()
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut buffer = TcFqCodelClStatsBuffer::new(buffer);

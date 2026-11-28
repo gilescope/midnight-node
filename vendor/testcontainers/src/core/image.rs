@@ -68,9 +68,9 @@ where
     }
 
     /// Returns the [entrypoint](`https://docs.docker.com/reference/dockerfile/#entrypoint`) this image needs to be created with.
-    fn entrypoint(&self) -> Option<&str> {
-        None
-    }
+    fn entrypoint(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the [`CMD`](https://docs.docker.com/reference/dockerfile/#cmd) this image needs to be created with.
     fn cmd(&self) -> impl IntoIterator<Item = impl Into<Cow<'_, str>>> {
@@ -81,9 +81,9 @@ where
     ///
     /// This method is useful when there is a need to expose some ports, but there is
     /// no `EXPOSE` instruction in the Dockerfile of an image.
-    fn expose_ports(&self) -> &[ContainerPort] {
-        &[]
-    }
+    fn expose_ports(&self) -> &[ContainerPort] { unreachable!() 
+
+}
 
     /// Returns the commands that needs to be executed after a container is started i.e. commands
     /// to be run in a running container.
@@ -128,31 +128,31 @@ impl ContainerState {
         })
     }
 
-    pub fn host(&self) -> &Host {
-        &self.host
-    }
+    pub fn host(&self) -> &Host { unreachable!() 
+
+}
 
     /// Returns the host port for the given internal container's port (`IPv4`).
     ///
     /// Results in an error ([`TestcontainersError::PortNotExposed`]) if the port is not exposed.
-    pub fn host_port_ipv4(&self, internal_port: ContainerPort) -> Result<u16> {
-        self.ports
-            .map_to_host_port_ipv4(internal_port)
-            .ok_or_else(|| TestcontainersError::PortNotExposed {
-                id: self.id.clone(),
-                port: internal_port,
-            })
-    }
+    pub fn host_port_ipv4(&self, internal_port: ContainerPort) -> Result<u16> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the host port for the given internal container's port (`IPv6`).
     ///
     /// Results in an error ([`TestcontainersError::PortNotExposed`]) if the port is not exposed.
-    pub fn host_port_ipv6(&self, internal_port: ContainerPort) -> Result<u16> {
-        self.ports
-            .map_to_host_port_ipv6(internal_port)
-            .ok_or_else(|| TestcontainersError::PortNotExposed {
-                id: self.id.clone(),
-                port: internal_port,
-            })
-    }
+    pub fn host_port_ipv6(&self, internal_port: ContainerPort) -> Result<u16> { unreachable!() 
+
+
+
+
+
+
+}
 }

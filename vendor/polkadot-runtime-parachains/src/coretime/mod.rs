@@ -59,21 +59,21 @@ pub trait WeightInfo {
 pub struct TestWeightInfo;
 
 impl WeightInfo for TestWeightInfo {
-	fn request_core_count() -> Weight {
-		Weight::MAX
-	}
-	fn request_revenue_at() -> Weight {
-		Weight::MAX
-	}
-	fn credit_account() -> Weight {
-		Weight::MAX
-	}
-	fn assign_core(_s: u32) -> Weight {
-		Weight::MAX
-	}
-	fn queue_on_demand_batch(_s: u32) -> Weight {
-		Weight::MAX
-	}
+	fn request_core_count() -> Weight { unreachable!() 
+
+}
+	fn request_revenue_at() -> Weight { unreachable!() 
+
+}
+	fn credit_account() -> Weight { unreachable!() 
+
+}
+	fn assign_core(_s: u32) -> Weight { unreachable!() 
+
+}
+	fn queue_on_demand_batch(_s: u32) -> Weight { unreachable!() 
+
+}
 }
 
 /// Shorthand for the Balance type the runtime is using.
@@ -171,9 +171,9 @@ pub mod pallet {
 	impl<T: Config> Hooks<BlockNumberFor<T>> for Pallet<T> {}
 
 	impl<T: Config> OnNewSession<BlockNumberFor<T>> for Pallet<T> {
-		fn on_new_session(notification: &SessionChangeNotification<BlockNumberFor<T>>) {
-			Self::initializer_on_new_session(notification);
-		}
+		fn on_new_session(notification: &SessionChangeNotification<BlockNumberFor<T>>) { unreachable!() 
+
+}
 	}
 
 	#[pallet::call]
@@ -280,38 +280,38 @@ impl<T: Config> Pallet<T> {
 	fn ensure_root_or_para(
 		origin: <T as frame_system::Config>::RuntimeOrigin,
 		id: ParaId,
-	) -> DispatchResult {
-		if let Ok(caller_id) = ensure_parachain(<T as Config>::RuntimeOrigin::from(origin.clone()))
-		{
-			// Check if matching para id...
-			ensure!(caller_id == id, Error::<T>::NotBroker);
-		} else {
-			// Check if root...
-			ensure_root(origin.clone())?;
-		}
-		Ok(())
-	}
+	) -> DispatchResult { unreachable!() 
 
-	pub fn initializer_on_new_session(notification: &SessionChangeNotification<BlockNumberFor<T>>) {
-		let old_core_count = notification.prev_config.scheduler_params.num_cores;
-		let new_core_count = notification.new_config.scheduler_params.num_cores;
-		if new_core_count != old_core_count {
-			let core_count: u16 = new_core_count.saturated_into();
-			let message = Xcm(vec![
-				Instruction::UnpaidExecution {
-					weight_limit: WeightLimit::Unlimited,
-					check_origin: None,
-				},
-				mk_coretime_call::<T>(crate::coretime::CoretimeCalls::NotifyCoreCount(core_count)),
-			]);
-			if let Err(err) = send_xcm::<T::SendXcm>(
-				Location::new(0, [Junction::Parachain(T::BrokerId::get())]),
-				message,
-			) {
-				log::error!(target: LOG_TARGET, "Sending `NotifyCoreCount` to coretime chain failed: {:?}", err);
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+}
+
+	pub fn initializer_on_new_session(notification: &SessionChangeNotification<BlockNumberFor<T>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Provide the amount of revenue accumulated from Instantaneous Coretime Sales from Relay-chain
 	/// block number last_until to until, not including until itself. last_until is defined as being
@@ -322,106 +322,106 @@ impl<T: Config> Pallet<T> {
 	///
 	/// The Relay-chain must be configured to ensure that only a single revenue information
 	/// destination exists.
-	pub fn notify_revenue(until: BlockNumber) -> DispatchResult {
-		let now = <frame_system::Pallet<T>>::block_number();
-		let until_bnf: BlockNumberFor<T> = until.into();
+	pub fn notify_revenue(until: BlockNumber) -> DispatchResult { unreachable!() 
 
-		// When cannot be in the future.
-		ensure!(until_bnf <= now, Error::<T>::RequestedFutureRevenue);
 
-		let amount = <on_demand::Pallet<T>>::claim_revenue_until(until_bnf);
-		log::debug!(target: LOG_TARGET, "Revenue info requested: {:?}", amount);
 
-		let raw_revenue: Balance = amount.try_into().map_err(|_| {
-			log::error!(target: LOG_TARGET, "Converting on demand revenue for `NotifyRevenue` failed");
-			Error::<T>::AssetTransferFailed
-		})?;
 
-		do_notify_revenue::<T>(until, raw_revenue).map_err(|err| {
-			log::error!(target: LOG_TARGET, "notify_revenue failed: {err:?}");
-			Error::<T>::AssetTransferFailed
-		})?;
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Handle legacy swaps in coretime. Notifies coretime chain that a lease swap has occurred via
 	// XCM message. This function is meant to be used in an implementation of `OnSwap` trait.
-	pub fn on_legacy_lease_swap(one: ParaId, other: ParaId) {
-		let message = Xcm(vec![
-			Instruction::UnpaidExecution {
-				weight_limit: WeightLimit::Unlimited,
-				check_origin: None,
-			},
-			mk_coretime_call::<T>(crate::coretime::CoretimeCalls::SwapLeases(one, other)),
-		]);
-		if let Err(err) = send_xcm::<T::SendXcm>(
-			Location::new(0, [Junction::Parachain(T::BrokerId::get())]),
-			message,
-		) {
-			log::error!(target: LOG_TARGET, "Sending `SwapLeases` to coretime chain failed: {:?}", err);
-		}
-	}
+	pub fn on_legacy_lease_swap(one: ParaId, other: ParaId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn mk_coretime_call<T: Config>(call: crate::coretime::CoretimeCalls) -> Instruction<()> {
-	Instruction::Transact {
-		origin_kind: OriginKind::Superuser,
-		fallback_max_weight: Some(T::MaxXcmTransactWeight::get()),
-		call: BrokerRuntimePallets::Broker(call).encode().into(),
-	}
+fn mk_coretime_call<T: Config>(call: crate::coretime::CoretimeCalls) -> Instruction<()> { unreachable!() 
+
+
+
+
+
 }
 
-fn do_notify_revenue<T: Config>(when: BlockNumber, raw_revenue: Balance) -> Result<(), XcmError> {
-	let dest = Junction::Parachain(T::BrokerId::get()).into_location();
-	let mut message = vec![Instruction::UnpaidExecution {
-		weight_limit: WeightLimit::Unlimited,
-		check_origin: None,
-	}];
-	let asset = Asset { id: Location::here().into(), fun: Fungible(raw_revenue) };
-	let dummy_xcm_context = XcmContext { origin: None, message_id: [0; 32], topic: None };
+fn do_notify_revenue<T: Config>(when: BlockNumber, raw_revenue: Balance) -> Result<(), XcmError> { unreachable!() 
 
-	if raw_revenue > 0 {
-		let on_demand_pot =
-			T::AccountToLocation::try_convert(&<on_demand::Pallet<T>>::account_id()).map_err(
-				|err| {
-					log::error!(
-						target: LOG_TARGET,
-						"Failed to convert on-demand pot account to XCM location: {err:?}",
-					);
-					XcmError::InvalidLocation
-				},
-			)?;
 
-		let withdrawn = T::AssetTransactor::withdraw_asset(&asset, &on_demand_pot, None)?;
 
-		T::AssetTransactor::can_check_out(&dest, &asset, &dummy_xcm_context)?;
 
-		// dropping `withdrawn` effectively burns the inner imbalance
-		let assets: Vec<Asset> = withdrawn.into_assets_iter().collect();
-		let assets_reanchored = Into::<Assets>::into(assets)
-			.reanchored(&dest, &Here.into())
-			.defensive_map_err(|_| XcmError::ReanchorFailed)?;
 
-		message.extend(
-			[
-				ReceiveTeleportedAsset(assets_reanchored),
-				DepositAsset {
-					assets: Wild(AllCounted(1)),
-					beneficiary: T::BrokerPotLocation::get().into_location(),
-				},
-			]
-			.into_iter(),
-		);
-	}
 
-	message.push(mk_coretime_call::<T>(CoretimeCalls::NotifyRevenue((when, raw_revenue))));
 
-	send_xcm::<T::SendXcm>(dest.clone(), Xcm(message))?;
 
-	if raw_revenue > 0 {
-		T::AssetTransactor::check_out(&dest, &asset, &dummy_xcm_context);
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

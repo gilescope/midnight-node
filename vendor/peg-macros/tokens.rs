@@ -106,9 +106,9 @@ impl FlatTokenStream {
 pub struct Sp(pub Span, pub usize);
 
 impl ::std::fmt::Display for Sp {
-    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> Result<(), ::std::fmt::Error> {
-        write!(fmt, "{:?} ({})", self.0, self.1)
-    }
+    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> Result<(), ::std::fmt::Error> { unreachable!() 
+
+}
 }
 
 impl Parse for FlatTokenStream {
@@ -134,12 +134,12 @@ impl Parse for FlatTokenStream {
 impl<'input> ParseElem<'input> for FlatTokenStream {
     type Element = &'input Token;
 
-    fn parse_elem(&'input self, pos: usize) -> RuleResult<&'input Token> {
-        match self.tokens.get(pos) {
-            Some(c) => RuleResult::Matched(pos + 1, c),
-            None => RuleResult::Failed,
-        }
-    }
+    fn parse_elem(&'input self, pos: usize) -> RuleResult<&'input Token> { unreachable!() 
+
+
+
+
+}
 }
 
 fn delimiter_start(d: Delimiter) -> &'static str {

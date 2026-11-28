@@ -88,9 +88,9 @@ pub struct StaticTracker<DataProvider> {
 }
 
 impl<DataProvider> Default for StaticTracker<DataProvider> {
-	fn default() -> Self {
-		Self { size: 0, counter: 0, _marker: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<DataProvider> StaticTracker<DataProvider>
@@ -105,31 +105,31 @@ where
 		&mut self,
 		voter: &VoterOf<DataProvider>,
 		bounds: &DataProviderBounds,
-	) -> Result<(), ()> {
-		let tracker_size_after = {
-			let voter_hint = Self::voter_size_hint(voter);
-			Self::final_byte_size_of(self.counter + 1, self.size.saturating_add(voter_hint))
-		};
+	) -> Result<(), ()> { unreachable!() 
 
-		match bounds.size_exhausted(SizeBound(tracker_size_after as u32)) {
-			true => Err(()),
-			false => {
-				self.size = tracker_size_after;
-				self.counter += 1;
-				Ok(())
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Calculates the size of the voter to register based on [`Encode::size_hint`].
-	fn voter_size_hint(voter: &VoterOf<DataProvider>) -> usize {
-		let (voter_account, vote_weight, targets) = voter;
+	fn voter_size_hint(voter: &VoterOf<DataProvider>) -> usize { unreachable!() 
 
-		voter_account
-			.size_hint()
-			.saturating_add(vote_weight.size_hint())
-			.saturating_add(voter_account.size_hint().saturating_mul(targets.len()))
-	}
+
+
+
+
+
+}
 
 	/// Tries to register a new target.
 	///
@@ -139,33 +139,33 @@ where
 		&mut self,
 		target: DataProvider::AccountId,
 		bounds: &DataProviderBounds,
-	) -> Result<(), ()> {
-		let tracker_size_after = Self::final_byte_size_of(
-			self.counter + 1,
-			self.size.saturating_add(target.size_hint()),
-		);
+	) -> Result<(), ()> { unreachable!() 
 
-		match bounds.size_exhausted(SizeBound(tracker_size_after as u32)) {
-			true => Err(()),
-			false => {
-				self.size = tracker_size_after;
-				self.counter += 1;
-				Ok(())
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Size of the SCALE encoded prefix with a given length.
 	#[inline]
-	fn length_prefix(len: usize) -> usize {
-		use codec::{Compact, CompactLen};
-		Compact::<u32>::compact_len(&(len as u32))
-	}
+	fn length_prefix(len: usize) -> usize { unreachable!() 
+
+
+}
 
 	/// Calculates the final size in bytes of the SCALE encoded snapshot voter struct.
-	fn final_byte_size_of(num_voters: usize, size: usize) -> usize {
-		Self::length_prefix(num_voters).saturating_add(size)
-	}
+	fn final_byte_size_of(num_voters: usize, size: usize) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

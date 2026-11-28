@@ -10,9 +10,9 @@ use crate::value::{Dict, Map};
 pub struct Profile(Uncased<'static>);
 
 impl Default for Profile {
-    fn default() -> Self {
-        Profile::Default
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// 2-bit tags used by the top bits of `Tag`.
@@ -76,9 +76,9 @@ impl Profile {
     /// assert_eq!(profile, "staging");
     /// assert_eq!(profile, "STAGING");
     /// ```
-    pub fn new(name: &str) -> Profile {
-        Profile(name.to_string().into())
-    }
+    pub fn new(name: &str) -> Profile { unreachable!() 
+
+}
 
     /// A `const` to construct a profile with the name `name`.
     ///
@@ -114,16 +114,16 @@ impl Profile {
     ///     Ok(())
     /// });
     /// ```
-    pub fn from_env(key: &str) -> Option<Self> {
-        for (env_key, val) in std::env::vars_os() {
-            let env_key = env_key.to_string_lossy();
-            if uncased::eq(env_key.trim(), key) {
-                return Some(Profile::new(&val.to_string_lossy()));
-            }
-        }
+    pub fn from_env(key: &str) -> Option<Self> { unreachable!() 
 
-        None
-    }
+
+
+
+
+
+
+
+}
 
     /// Constructs a profile from the value of the environment variable with
     /// name `var`, if one is present, or `default` if one is not. The search
@@ -143,9 +143,9 @@ impl Profile {
     ///     Ok(())
     /// });
     /// ```
-    pub fn from_env_or<P: Into<Profile>>(var: &str, default: P) -> Self {
-        Profile::from_env(var).unwrap_or_else(|| default.into())
-    }
+    pub fn from_env_or<P: Into<Profile>>(var: &str, default: P) -> Self { unreachable!() 
+
+}
 
     /// Converts `self` into an `&UncasedStr`.
     ///
@@ -173,9 +173,9 @@ impl Profile {
     /// assert!(profile.starts_with("stat"));
     /// assert!(profile.starts_with("static"));
     /// ```
-    pub fn starts_with(&self, prefix: &str) -> bool {
-        self.as_str().starts_with(prefix)
-    }
+    pub fn starts_with(&self, prefix: &str) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` iff `self` is neither "default" nor "global".
     ///
@@ -212,23 +212,23 @@ impl Profile {
 }
 
 impl<T: AsRef<str>> From<T> for Profile {
-    fn from(string: T) -> Profile {
-        Profile::new(string.as_ref())
-    }
+    fn from(string: T) -> Profile { unreachable!() 
+
+}
 }
 
 impl From<Profile> for String {
-    fn from(profile: Profile) -> String {
-        profile.0.to_string()
-    }
+    fn from(profile: Profile) -> String { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for Profile {
     type Target = UncasedStr;
 
-    fn deref(&self) -> &UncasedStr {
-        self.as_str()
-    }
+    fn deref(&self) -> &UncasedStr { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Profile {
@@ -238,27 +238,27 @@ impl std::fmt::Display for Profile {
 }
 
 impl PartialEq<str> for Profile {
-    fn eq(&self, other: &str) -> bool {
-        self.as_str() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&str> for Profile {
-    fn eq(&self, other: &&str) -> bool {
-        self.as_str() == other
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Profile> for str {
-    fn eq(&self, other: &Profile) -> bool {
-        self == other.as_str()
-    }
+    fn eq(&self, other: &Profile) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Profile> for &str {
-    fn eq(&self, other: &Profile) -> bool {
-        self == other.as_str()
-    }
+    fn eq(&self, other: &Profile) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Profile> for &Profile {
@@ -268,35 +268,35 @@ impl PartialEq<Profile> for &Profile {
 }
 
 impl PartialEq<&Profile> for Profile {
-    fn eq(&self, other: &&Profile) -> bool {
-        self.as_str() == other.as_str()
-    }
+    fn eq(&self, other: &&Profile) -> bool { unreachable!() 
+
+}
 }
 
 impl<'de> de::Deserialize<'de> for Profile {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where D: serde::Deserializer<'de>
-    {
-        struct Visitor;
+    { unreachable!() 
 
-        impl<'de> de::Visitor<'de> for Visitor {
-            type Value = Profile;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-                formatter.write_str("a string")
-            }
 
-            fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
-                Ok(Profile::from(v))
-            }
-        }
 
-        deserializer.deserialize_str(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ser::Serialize for Profile {
-    fn serialize<S: ser::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        s.serialize_str(self.as_str().as_str())
-    }
+    fn serialize<S: ser::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }

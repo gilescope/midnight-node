@@ -50,18 +50,18 @@ impl Docker {
     pub async fn list_services(
         &self,
         options: Option<crate::query_parameters::ListServicesOptions>,
-    ) -> Result<Vec<Service>, Error> {
-        let url = "/services";
+    ) -> Result<Vec<Service>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -119,21 +119,21 @@ impl Docker {
         &self,
         service_spec: ServiceSpec,
         credentials: Option<DockerCredentials>,
-    ) -> Result<ServiceCreateResponse, Error> {
-        let url = "/services/create";
+    ) -> Result<ServiceCreateResponse, Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            url,
-            Builder::new()
-                .method(Method::POST)
-                .header(CONTENT_TYPE, "application/json"),
-            None::<String>,
-            Docker::serialize_payload(Some(service_spec)),
-            DockerCredentialsHeader::Auth(credentials),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -167,18 +167,18 @@ impl Docker {
         &self,
         service_name: &str,
         options: Option<crate::query_parameters::InspectServiceOptions>,
-    ) -> Result<Service, Error> {
-        let url = format!("/services/{service_name}");
+    ) -> Result<Service, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -202,18 +202,18 @@ impl Docker {
     ///
     /// docker.delete_service("my-service");
     /// ```
-    pub async fn delete_service(&self, service_name: &str) -> Result<(), Error> {
-        let url = format!("/services/{service_name}");
+    pub async fn delete_service(&self, service_name: &str) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -278,21 +278,21 @@ impl Docker {
         service_spec: ServiceSpec,
         options: crate::query_parameters::UpdateServiceOptions,
         credentials: Option<DockerCredentials>,
-    ) -> Result<ServiceUpdateResponse, Error> {
-        let url = format!("/services/{service_name}/update");
+    ) -> Result<ServiceUpdateResponse, Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            &url,
-            Builder::new()
-                .method(Method::POST)
-                .header(CONTENT_TYPE, "application/json"),
-            Some(options),
-            Docker::serialize_payload(Some(service_spec)),
-            DockerCredentialsHeader::Auth(credentials),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///

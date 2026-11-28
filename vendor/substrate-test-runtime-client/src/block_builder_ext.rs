@@ -53,22 +53,22 @@ where
 	fn push_transfer(
 		&mut self,
 		transfer: substrate_test_runtime::Transfer,
-	) -> Result<(), sp_blockchain::Error> {
-		self.push(transfer.into_unchecked_extrinsic())
-	}
+	) -> Result<(), sp_blockchain::Error> { unreachable!() 
+
+}
 
 	fn push_storage_change(
 		&mut self,
 		key: Vec<u8>,
 		value: Option<Vec<u8>>,
-	) -> Result<(), sp_blockchain::Error> {
-		self.push(ExtrinsicBuilder::new_storage_change(key, value).build())
-	}
+	) -> Result<(), sp_blockchain::Error> { unreachable!() 
+
+}
 
 	fn push_deposit_log_digest_item(
 		&mut self,
 		log: sp_runtime::generic::DigestItem,
-	) -> Result<(), sp_blockchain::Error> {
-		self.push(ExtrinsicBuilder::new_deposit_log_digest_item(log).build())
-	}
+	) -> Result<(), sp_blockchain::Error> { unreachable!() 
+
+}
 }

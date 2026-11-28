@@ -50,9 +50,9 @@ fn qc_min_tests_passed() -> u64 {
 }
 
 impl Default for QuickCheck {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl QuickCheck {
@@ -75,9 +75,9 @@ impl QuickCheck {
     }
 
     /// Set the random number generator to be used by `QuickCheck`.
-    pub fn rng(self, rng: Gen) -> QuickCheck {
-        QuickCheck { rng, ..self }
-    }
+    pub fn rng(self, rng: Gen) -> QuickCheck { unreachable!() 
+
+}
 
     /// Set the random number generator to be used by `QuickCheck`.
     ///
@@ -85,9 +85,9 @@ impl QuickCheck {
     /// requires the raw identifier syntax because `gen` is now a keyword.
     /// Instead, prefer the [`QuickCheck::rng`] method.
     #[deprecated(since = "1.1.0", note = "use `set_rng` instead")]
-    pub fn r#gen(self, rng: Gen) -> QuickCheck {
-        self.rng(rng)
-    }
+    pub fn r#gen(self, rng: Gen) -> QuickCheck { unreachable!() 
+
+}
 
     /// Set the number of tests to run.
     ///
@@ -95,29 +95,29 @@ impl QuickCheck {
     /// can occur. Namely, if a test causes a failure, future testing on that
     /// property stops. Additionally, if tests are discarded, there may be
     /// fewer than `tests` passed.
-    pub fn tests(mut self, tests: u64) -> QuickCheck {
-        self.tests = tests;
-        self
-    }
+    pub fn tests(mut self, tests: u64) -> QuickCheck { unreachable!() 
+
+
+}
 
     /// Set the maximum number of tests to run.
     ///
     /// The number of invocations of a property will never exceed this number.
     /// This is necessary to cap the number of tests because `QuickCheck`
     /// properties can discard tests.
-    pub fn max_tests(mut self, max_tests: u64) -> QuickCheck {
-        self.max_tests = max_tests;
-        self
-    }
+    pub fn max_tests(mut self, max_tests: u64) -> QuickCheck { unreachable!() 
+
+
+}
 
     /// Set the minimum number of tests that needs to pass.
     ///
     /// This actually refers to the minimum number of *valid* *passed* tests
     /// that needs to pass for the property to be considered successful.
-    pub fn min_tests_passed(mut self, min_tests_passed: u64) -> QuickCheck {
-        self.min_tests_passed = min_tests_passed;
-        self
-    }
+    pub fn min_tests_passed(mut self, min_tests_passed: u64) -> QuickCheck { unreachable!() 
+
+
+}
 
     /// Tests a property and returns the result.
     ///
@@ -225,9 +225,9 @@ impl TestResult {
     }
 
     /// Produces a test result that indicates the current test has failed.
-    pub fn failed() -> TestResult {
-        TestResult::from_bool(false)
-    }
+    pub fn failed() -> TestResult { unreachable!() 
+
+}
 
     /// Produces a test result that indicates failure from a runtime error.
     pub fn error<S: Into<String>>(msg: S) -> TestResult {
@@ -262,10 +262,10 @@ impl TestResult {
         F: FnOnce() -> T,
         F: 'static,
         T: 'static,
-    {
-        let f = panic::AssertUnwindSafe(f);
-        TestResult::from_bool(panic::catch_unwind(f).is_err())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns `true` if and only if this test result describes a failing
     /// test.
@@ -278,9 +278,9 @@ impl TestResult {
 
     /// Returns `true` if and only if this test result describes a failing
     /// test as a result of a run time error.
-    pub fn is_error(&self) -> bool {
-        self.is_failure() && self.err.is_some()
-    }
+    pub fn is_error(&self) -> bool { unreachable!() 
+
+}
 
     fn failed_msg(&self) -> String {
         let arguments_msg = match self.arguments {
@@ -307,9 +307,9 @@ impl TestResult {
 /// assert!(!result.is_failure());
 /// ```
 impl From<bool> for TestResult {
-    fn from(b: bool) -> TestResult {
-        TestResult::from_bool(b)
-    }
+    fn from(b: bool) -> TestResult { unreachable!() 
+
+}
 }
 
 /// `Testable` describes types (e.g., a function) whose values can be
@@ -328,9 +328,9 @@ pub trait Testable: 'static {
 }
 
 impl Testable for bool {
-    fn result(&self, _: &mut Gen) -> TestResult {
-        TestResult::from_bool(*self)
-    }
+    fn result(&self, _: &mut Gen) -> TestResult { unreachable!() 
+
+}
 }
 
 impl Testable for () {

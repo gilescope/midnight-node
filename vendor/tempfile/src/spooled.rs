@@ -64,8 +64,8 @@ pub struct SpooledTempFile {
 /// # Ok::<(), std::io::Error>(())
 /// ```
 #[inline]
-pub fn spooled_tempfile(max_size: usize) -> SpooledTempFile {
-    SpooledTempFile::new(max_size)
+pub fn spooled_tempfile(max_size: usize) -> SpooledTempFile { unreachable!() 
+
 }
 
 /// Construct a new [`SpooledTempFile`], backed by a file in the specified directory. Use this when,
@@ -76,174 +76,174 @@ pub fn spooled_tempfile(max_size: usize) -> SpooledTempFile {
 /// temporary file. If the specified directory isn't writable, writes to the temporary file will
 /// fail once the `max_size` is reached.
 #[inline]
-pub fn spooled_tempfile_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTempFile {
-    SpooledTempFile::new_in(max_size, dir)
+pub fn spooled_tempfile_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTempFile { unreachable!() 
+
 }
 
 /// Write a cursor into a temporary file, returning the temporary file.
-fn cursor_to_tempfile(cursor: &Cursor<Vec<u8>>, p: &Option<PathBuf>) -> io::Result<File> {
-    let mut file = match p {
-        Some(p) => tempfile_in(p)?,
-        None => tempfile()?,
-    };
-    file.write_all(cursor.get_ref())?;
-    file.seek(SeekFrom::Start(cursor.position()))?;
-    Ok(file)
+fn cursor_to_tempfile(cursor: &Cursor<Vec<u8>>, p: &Option<PathBuf>) -> io::Result<File> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl SpooledTempFile {
     /// Construct a new [`SpooledTempFile`].
     #[must_use]
-    pub fn new(max_size: usize) -> SpooledTempFile {
-        SpooledTempFile {
-            max_size,
-            dir: None,
-            inner: SpooledData::InMemory(Cursor::new(Vec::new())),
-        }
-    }
+    pub fn new(max_size: usize) -> SpooledTempFile { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct a new [`SpooledTempFile`], backed by a file in the specified directory.
     #[must_use]
-    pub fn new_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTempFile {
-        SpooledTempFile {
-            max_size,
-            dir: Some(dir.as_ref().to_owned()),
-            inner: SpooledData::InMemory(Cursor::new(Vec::new())),
-        }
-    }
+    pub fn new_in<P: AsRef<Path>>(max_size: usize, dir: P) -> SpooledTempFile { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the file has been rolled over to disk.
     #[must_use]
-    pub fn is_rolled(&self) -> bool {
-        match self.inner {
-            SpooledData::InMemory(_) => false,
-            SpooledData::OnDisk(_) => true,
-        }
-    }
+    pub fn is_rolled(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Rolls over to a file on disk, regardless of current size. Does nothing
     /// if already rolled over.
-    pub fn roll(&mut self) -> io::Result<()> {
-        if let SpooledData::InMemory(cursor) = &mut self.inner {
-            self.inner = SpooledData::OnDisk(cursor_to_tempfile(cursor, &self.dir)?);
-        }
-        Ok(())
-    }
+    pub fn roll(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Truncate the file to the specified size.
-    pub fn set_len(&mut self, size: u64) -> Result<(), io::Error> {
-        if size > self.max_size as u64 {
-            self.roll()?; // does nothing if already rolled over
-        }
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => {
-                cursor.get_mut().resize(size as usize, 0);
-                Ok(())
-            }
-            SpooledData::OnDisk(file) => file.set_len(size),
-        }
-    }
+    pub fn set_len(&mut self, size: u64) -> Result<(), io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consumes and returns the inner `SpooledData` type.
     #[must_use]
-    pub fn into_inner(self) -> SpooledData {
-        self.inner
-    }
+    pub fn into_inner(self) -> SpooledData { unreachable!() 
+
+}
 
     /// Convert into a regular unnamed temporary file, writing it to disk if necessary.
-    pub fn into_file(self) -> io::Result<File> {
-        match self.inner {
-            SpooledData::InMemory(cursor) => cursor_to_tempfile(&cursor, &self.dir),
-            SpooledData::OnDisk(file) => Ok(file),
-        }
-    }
+    pub fn into_file(self) -> io::Result<File> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Read for SpooledTempFile {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.read(buf),
-            SpooledData::OnDisk(file) => file.read(buf),
-        }
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.read_vectored(bufs),
-            SpooledData::OnDisk(file) => file.read_vectored(bufs),
-        }
-    }
 
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.read_to_end(buf),
-            SpooledData::OnDisk(file) => file.read_to_end(buf),
-        }
-    }
 
-    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.read_to_string(buf),
-            SpooledData::OnDisk(file) => file.read_to_string(buf),
-        }
-    }
 
-    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.read_exact(buf),
-            SpooledData::OnDisk(file) => file.read_exact(buf),
-        }
-    }
+}
+
+    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
+
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
+
+    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
+
+    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Write for SpooledTempFile {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        // roll over to file if necessary
-        if matches! {
-            &self.inner, SpooledData::InMemory(cursor)
-            if cursor.position().saturating_add(buf.len() as u64) > self.max_size as u64
-        } {
-            self.roll()?;
-        }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-        // write the bytes
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.write(buf),
-            SpooledData::OnDisk(file) => file.write(buf),
-        }
-    }
 
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        if matches! {
-            &self.inner, SpooledData::InMemory(cursor)
-            // Borrowed from the rust standard library.
-            if bufs
-                .iter()
-                .fold(cursor.position(), |a, b| a.saturating_add(b.len() as u64))
-                > self.max_size as u64
-        } {
-            self.roll()?;
-        }
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.write_vectored(bufs),
-            SpooledData::OnDisk(file) => file.write_vectored(bufs),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.flush(),
-            SpooledData::OnDisk(file) => file.flush(),
-        }
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Seek for SpooledTempFile {
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
-        match &mut self.inner {
-            SpooledData::InMemory(cursor) => cursor.seek(pos),
-            SpooledData::OnDisk(file) => file.seek(pos),
-        }
-    }
+    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
+
+
+
+
+}
 }

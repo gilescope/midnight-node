@@ -3,65 +3,65 @@ pub struct Parameters {
 }
 
 impl Default for Parameters {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Parameters {
-    pub fn new() -> Self {
-        Parameters { params: Vec::new() }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn format(&self) -> String {
-        if self.params.is_empty() {
-            String::new()
-        } else {
-            format!("?{}", self.params.join("&"))
-        }
-    }
+}
 
-    pub fn count(&mut self, amount: i32) {
-        self.params.push(format!("count={}", amount));
-    }
+    pub fn format(&self) -> String { unreachable!() 
 
-    pub fn cursor(&mut self, cursor: &str) {
-        self.params.push(format!("cursor={}", cursor));
-    }
 
-    pub fn policy(&mut self, policy: &str) {
-        self.params.push(format!("policy={}", policy));
-    }
 
-    pub fn epoch_no(&mut self, epoch_no: i64) {
-        self.params.push(format!("epoch_no={}", epoch_no));
-    }
 
-    pub fn from(&mut self, from: i64) {
-        self.params.push(format!("from={}", from));
-    }
 
-    pub fn to(&mut self, to: i64) {
-        self.params.push(format!("to={}", to));
-    }
+}
 
-    pub fn set_asc_order(&mut self) {
-        self.params.push("order=asc".to_string());
-    }
+    pub fn count(&mut self, amount: i32) { unreachable!() 
 
-    pub fn set_desc_order(&mut self) {
-        self.params.push("order=desc".to_string());
-    }
+}
 
-    pub fn with_cbor(&mut self) {
-        self.params.push("with_cbor=true".to_string());
-    }
+    pub fn cursor(&mut self, cursor: &str) { unreachable!() 
 
-    pub fn resolve_datums(&mut self) {
-        self.params.push("resolve_datums=true".to_string());
-    }
+}
 
-    pub fn from_height(&mut self, height: i64) {
-        self.params.push(format!("from_height={}", height));
-    }
+    pub fn policy(&mut self, policy: &str) { unreachable!() 
+
+}
+
+    pub fn epoch_no(&mut self, epoch_no: i64) { unreachable!() 
+
+}
+
+    pub fn from(&mut self, from: i64) { unreachable!() 
+
+}
+
+    pub fn to(&mut self, to: i64) { unreachable!() 
+
+}
+
+    pub fn set_asc_order(&mut self) { unreachable!() 
+
+}
+
+    pub fn set_desc_order(&mut self) { unreachable!() 
+
+}
+
+    pub fn with_cbor(&mut self) { unreachable!() 
+
+}
+
+    pub fn resolve_datums(&mut self) { unreachable!() 
+
+}
+
+    pub fn from_height(&mut self, height: i64) { unreachable!() 
+
+}
 }

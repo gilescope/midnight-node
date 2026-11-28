@@ -12,55 +12,55 @@ use std::{ops::Neg, rc::Rc, str::FromStr};
 pub mod interner;
 
 /// Parse a `Program` from a str.
-pub fn program(src: &str) -> Result<Program<Name>, ParseError<LineCol>> {
-    // initialize the string interner to get unique name
-    let mut interner = Interner::new();
+pub fn program(src: &str) -> Result<Program<Name>, ParseError<LineCol>> { unreachable!() 
 
-    // run the generated parser
-    let program = uplc::program(src, &mut interner)?;
 
-    Ok(program)
+
+
+
+
+
 }
 
-pub fn term(src: &str) -> Result<Term<Name>, ParseError<LineCol>> {
-    // initialize the string interner to get unique name
-    let mut interner = Interner::new();
+pub fn term(src: &str) -> Result<Term<Name>, ParseError<LineCol>> { unreachable!() 
 
-    // run the generated parser
-    let term = uplc::term(src, &mut interner)?;
 
-    Ok(term)
+
+
+
+
+
 }
 
 // Returns the inner type of a list, provided that the given type is a list.
-fn list_sub_type(type_info: Option<&Type>) -> Option<&Type> {
-    match type_info {
-        Some(Type::List(t)) => Some(t),
-        _ => None,
-    }
+fn list_sub_type(type_info: Option<&Type>) -> Option<&Type> { unreachable!() 
+
+
+
+
 }
 
 // Returns the left and right types of a pair, provided that the given type is a pair.
-fn pair_sub_type(type_info: Option<&Type>) -> Option<(&Type, &Type)> {
-    match type_info {
-        Some(Type::Pair(l, r)) => Some((l, r)),
-        _ => None,
-    }
+fn pair_sub_type(type_info: Option<&Type>) -> Option<(&Type, &Type)> { unreachable!() 
+
+
+
+
 }
 
-pub fn escape(string: &str) -> String {
-    string
-        .chars()
-        .flat_map(|c| match c {
-            '\n' => vec!['\\', c],
-            '\r' => vec!['\\', c],
-            '\t' => vec!['\\', c],
-            '\'' => vec!['\\', c],
-            '\\' => vec!['\\', c],
-            '"' => vec!['\\', c],
-            _ => vec![c],
-        })
-        .collect::<String>()
+pub fn escape(string: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 peg::parser! {

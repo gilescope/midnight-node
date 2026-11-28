@@ -39,50 +39,50 @@ where
     ShapeConstraint: SameNumberOfRows<R1, R2> + SameNumberOfColumns<C1, C2>,
 {
     #[inline]
-    fn to_superset(&self) -> OMatrix<T2, R2, C2> {
-        let (nrows, ncols) = self.shape();
-        let nrows2 = R2::from_usize(nrows);
-        let ncols2 = C2::from_usize(ncols);
-        let mut res = Matrix::uninit(nrows2, ncols2);
+    fn to_superset(&self) -> OMatrix<T2, R2, C2> { unreachable!() 
 
-        for i in 0..nrows {
-            for j in 0..ncols {
-                // Safety: all indices are in range.
-                unsafe {
-                    *res.get_unchecked_mut((i, j)) =
-                        MaybeUninit::new(T2::from_subset(self.get_unchecked((i, j))));
-                }
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
 
-    #[inline]
-    fn is_in_subset(m: &OMatrix<T2, R2, C2>) -> bool {
-        m.iter().all(|e| e.is_in_subset())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn from_superset_unchecked(m: &OMatrix<T2, R2, C2>) -> Self {
-        let (nrows2, ncols2) = m.shape();
-        let nrows = R1::from_usize(nrows2);
-        let ncols = C1::from_usize(ncols2);
-        let mut res = Matrix::uninit(nrows, ncols);
+    fn is_in_subset(m: &OMatrix<T2, R2, C2>) -> bool { unreachable!() 
 
-        for i in 0..nrows2 {
-            for j in 0..ncols2 {
-                // Safety: all indices are in range.
-                unsafe {
-                    *res.get_unchecked_mut((i, j)) =
-                        MaybeUninit::new(m.get_unchecked((i, j)).to_subset_unchecked())
-                }
-            }
-        }
+}
 
-        unsafe { res.assume_init() }
-    }
+    #[inline]
+    fn from_superset_unchecked(m: &OMatrix<T2, R2, C2>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> IntoIterator
@@ -92,9 +92,9 @@ impl<'a, T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> IntoIterator
     type IntoIter = MatrixIter<'a, T, R, C, S>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim> IntoIterator
@@ -104,9 +104,9 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim> IntoIterator
     type IntoIter = MatrixIter<'a, T, R, C, ViewStorage<'a, T, R, C, RStride, CStride>>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        MatrixIter::new_owned(self.data)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> IntoIterator
@@ -116,9 +116,9 @@ impl<'a, T: Scalar, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> IntoIterator
     type IntoIter = MatrixIterMut<'a, T, R, C, S>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim> IntoIterator
@@ -128,42 +128,42 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim> IntoIterator
     type IntoIter = MatrixIterMut<'a, T, R, C, ViewStorageMut<'a, T, R, C, RStride, CStride>>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        MatrixIterMut::new_owned_mut(self.data)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<[T; D]> for SVector<T, D> {
     #[inline]
-    fn from(arr: [T; D]) -> Self {
-        unsafe { Self::from_data_statically_unchecked(ArrayStorage([arr; 1])) }
-    }
+    fn from(arr: [T; D]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<SVector<T, D>> for [T; D] {
     #[inline]
-    fn from(vec: SVector<T, D>) -> Self {
-        // TODO: unfortunately, we must clone because we can move out of an array.
-        vec.data.0[0].clone()
-    }
+    fn from(vec: SVector<T, D>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: Scalar, RStride: Dim, CStride: Dim, const D: usize>
     From<VectorView<'a, T, Const<D>, RStride, CStride>> for [T; D]
 {
     #[inline]
-    fn from(vec: VectorView<'a, T, Const<D>, RStride, CStride>) -> Self {
-        vec.into_owned().into()
-    }
+    fn from(vec: VectorView<'a, T, Const<D>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, RStride: Dim, CStride: Dim, const D: usize>
     From<VectorViewMut<'a, T, Const<D>, RStride, CStride>> for [T; D]
 {
     #[inline]
-    fn from(vec: VectorViewMut<'a, T, Const<D>, RStride, CStride>) -> Self {
-        vec.into_owned().into()
-    }
+    fn from(vec: VectorViewMut<'a, T, Const<D>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<[T; D]> for RowSVector<T, D>
@@ -171,9 +171,9 @@ where
     Const<D>: IsNotStaticOne,
 {
     #[inline]
-    fn from(arr: [T; D]) -> Self {
-        SVector::<T, D>::from(arr).transpose()
-    }
+    fn from(arr: [T; D]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<RowSVector<T, D>> for [T; D]
@@ -181,9 +181,9 @@ where
     Const<D>: IsNotStaticOne,
 {
     #[inline]
-    fn from(vec: RowSVector<T, D>) -> [T; D] {
-        vec.transpose().into()
-    }
+    fn from(vec: RowSVector<T, D>) -> [T; D] { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from_into_asref_1D(
@@ -231,34 +231,34 @@ impl_from_into_asref_1D!(
 
 impl<T: Scalar, const R: usize, const C: usize> From<[[T; R]; C]> for SMatrix<T, R, C> {
     #[inline]
-    fn from(arr: [[T; R]; C]) -> Self {
-        unsafe { Self::from_data_statically_unchecked(ArrayStorage(arr)) }
-    }
+    fn from(arr: [[T; R]; C]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const R: usize, const C: usize> From<SMatrix<T, R, C>> for [[T; R]; C] {
     #[inline]
-    fn from(mat: SMatrix<T, R, C>) -> Self {
-        mat.data.0
-    }
+    fn from(mat: SMatrix<T, R, C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, RStride: Dim, CStride: Dim, const R: usize, const C: usize>
     From<MatrixView<'a, T, Const<R>, Const<C>, RStride, CStride>> for [[T; R]; C]
 {
     #[inline]
-    fn from(mat: MatrixView<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self {
-        mat.into_owned().into()
-    }
+    fn from(mat: MatrixView<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, RStride: Dim, CStride: Dim, const R: usize, const C: usize>
     From<MatrixViewMut<'a, T, Const<R>, Const<C>, RStride, CStride>> for [[T; R]; C]
 {
     #[inline]
-    fn from(mat: MatrixViewMut<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self {
-        mat.into_owned().into()
-    }
+    fn from(mat: MatrixViewMut<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from_into_asref_borrow_2D(
@@ -319,9 +319,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixView<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixView<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -333,9 +333,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixView<'a, T, Dyn, C, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixView<'a, T, Dyn, C, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -347,9 +347,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixView<'a, T, R, Dyn, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixView<'a, T, R, Dyn, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, RStride, CStride, const R: usize, const C: usize>
@@ -360,9 +360,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixViewMut<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixViewMut<'a, T, Const<R>, Const<C>, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -374,9 +374,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixViewMut<'a, T, Dyn, C, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixViewMut<'a, T, Dyn, C, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -388,9 +388,9 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(matrix_view: MatrixViewMut<'a, T, R, Dyn, RStride, CStride>) -> Self {
-        matrix_view.into_owned()
-    }
+    fn from(matrix_view: MatrixViewMut<'a, T, R, Dyn, RStride, CStride>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, R, C, RView, CView, RStride, CStride, S> From<&'a Matrix<T, R, C, S>>
@@ -406,25 +406,25 @@ where
     ShapeConstraint:
         DimEq<R, RView> + DimEq<C, CView> + DimEq<RStride, S::RStride> + DimEq<CStride, S::CStride>,
 {
-    fn from(m: &'a Matrix<T, R, C, S>) -> Self {
-        let (row, col) = m.shape_generic();
-        let rows_result = RView::from_usize(row.value());
-        let cols_result = CView::from_usize(col.value());
+    fn from(m: &'a Matrix<T, R, C, S>) -> Self { unreachable!() 
 
-        let (rstride, cstride) = m.strides();
 
-        let rstride_result = RStride::from_usize(rstride);
-        let cstride_result = CStride::from_usize(cstride);
 
-        unsafe {
-            let data = ViewStorage::from_raw_parts(
-                m.data.ptr(),
-                (rows_result, cols_result),
-                (rstride_result, cstride_result),
-            );
-            Matrix::from_data_statically_unchecked(data)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, R, C, RView, CView, RStride, CStride, S> From<&'a mut Matrix<T, R, C, S>>
@@ -440,25 +440,25 @@ where
     ShapeConstraint:
         DimEq<R, RView> + DimEq<C, CView> + DimEq<RStride, S::RStride> + DimEq<CStride, S::CStride>,
 {
-    fn from(m: &'a mut Matrix<T, R, C, S>) -> Self {
-        let (row, col) = m.shape_generic();
-        let rows_result = RView::from_usize(row.value());
-        let cols_result = CView::from_usize(col.value());
+    fn from(m: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
 
-        let (rstride, cstride) = m.strides();
 
-        let rstride_result = RStride::from_usize(rstride);
-        let cstride_result = CStride::from_usize(cstride);
 
-        unsafe {
-            let data = ViewStorage::from_raw_parts(
-                m.data.ptr(),
-                (rows_result, cols_result),
-                (rstride_result, cstride_result),
-            );
-            Matrix::from_data_statically_unchecked(data)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, R, C, RView, CView, RStride, CStride, S> From<&'a mut Matrix<T, R, C, S>>
@@ -474,85 +474,85 @@ where
     ShapeConstraint:
         DimEq<R, RView> + DimEq<C, CView> + DimEq<RStride, S::RStride> + DimEq<CStride, S::CStride>,
 {
-    fn from(m: &'a mut Matrix<T, R, C, S>) -> Self {
-        let (row, col) = m.shape_generic();
-        let rows_result = RView::from_usize(row.value());
-        let cols_result = CView::from_usize(col.value());
+    fn from(m: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
 
-        let (rstride, cstride) = m.strides();
 
-        let rstride_result = RStride::from_usize(rstride);
-        let cstride_result = CStride::from_usize(cstride);
 
-        unsafe {
-            let data = ViewStorageMut::from_raw_parts(
-                m.data.ptr_mut(),
-                (rows_result, cols_result),
-                (rstride_result, cstride_result),
-            );
-            Matrix::from_data_statically_unchecked(data)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<T: Scalar> From<Vec<T>> for DVector<T> {
     #[inline]
-    fn from(vec: Vec<T>) -> Self {
-        Self::from_vec(vec)
-    }
+    fn from(vec: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl<T: Scalar> From<Vec<T>> for RowDVector<T> {
     #[inline]
-    fn from(vec: Vec<T>) -> Self {
-        Self::from_vec(vec)
-    }
+    fn from(vec: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar + Copy, R: Dim, C: Dim, S: RawStorage<T, R, C> + IsContiguous>
     From<&'a Matrix<T, R, C, S>> for &'a [T]
 {
     #[inline]
-    fn from(matrix: &'a Matrix<T, R, C, S>) -> Self {
-        matrix.as_slice()
-    }
+    fn from(matrix: &'a Matrix<T, R, C, S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar + Copy, R: Dim, C: Dim, S: RawStorageMut<T, R, C> + IsContiguous>
     From<&'a mut Matrix<T, R, C, S>> for &'a mut [T]
 {
     #[inline]
-    fn from(matrix: &'a mut Matrix<T, R, C, S>) -> Self {
-        matrix.as_mut_slice()
-    }
+    fn from(matrix: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar + Copy> From<&'a [T]> for DVectorView<'a, T> {
     #[inline]
-    fn from(slice: &'a [T]) -> Self {
-        Self::from_slice(slice, slice.len())
-    }
+    fn from(slice: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar> From<DVectorView<'a, T>> for &'a [T] {
-    fn from(vec: DVectorView<'a, T>) -> &'a [T] {
-        vec.data.into_slice()
-    }
+    fn from(vec: DVectorView<'a, T>) -> &'a [T] { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar + Copy> From<&'a mut [T]> for DVectorViewMut<'a, T> {
     #[inline]
-    fn from(slice: &'a mut [T]) -> Self {
-        Self::from_slice(slice, slice.len())
-    }
+    fn from(slice: &'a mut [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar> From<DVectorViewMut<'a, T>> for &'a mut [T] {
-    fn from(vec: DVectorViewMut<'a, T>) -> &'a mut [T] {
-        vec.data.into_slice_mut()
-    }
+    fn from(vec: DVectorViewMut<'a, T>) -> &'a mut [T] { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + PrimitiveSimdValue, R: Dim, C: Dim> From<[OMatrix<T::Element, R, C>; 2]>
@@ -563,13 +563,13 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [OMatrix<T::Element, R, C>; 2]) -> Self {
-        let (nrows, ncols) = arr[0].shape_generic();
+    fn from(arr: [OMatrix<T::Element, R, C>; 2]) -> Self { unreachable!() 
 
-        Self::from_fn_generic(nrows, ncols, |i, j| {
-            [arr[0][(i, j)].clone(), arr[1][(i, j)].clone()].into()
-        })
-    }
+
+
+
+
+}
 }
 
 impl<T: Scalar + PrimitiveSimdValue, R: Dim, C: Dim> From<[OMatrix<T::Element, R, C>; 4]>
@@ -580,19 +580,19 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [OMatrix<T::Element, R, C>; 4]) -> Self {
-        let (nrows, ncols) = arr[0].shape_generic();
+    fn from(arr: [OMatrix<T::Element, R, C>; 4]) -> Self { unreachable!() 
 
-        Self::from_fn_generic(nrows, ncols, |i, j| {
-            [
-                arr[0][(i, j)].clone(),
-                arr[1][(i, j)].clone(),
-                arr[2][(i, j)].clone(),
-                arr[3][(i, j)].clone(),
-            ]
-            .into()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + PrimitiveSimdValue, R: Dim, C: Dim> From<[OMatrix<T::Element, R, C>; 8]>
@@ -603,23 +603,23 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [OMatrix<T::Element, R, C>; 8]) -> Self {
-        let (nrows, ncols) = arr[0].shape_generic();
+    fn from(arr: [OMatrix<T::Element, R, C>; 8]) -> Self { unreachable!() 
 
-        Self::from_fn_generic(nrows, ncols, |i, j| {
-            [
-                arr[0][(i, j)].clone(),
-                arr[1][(i, j)].clone(),
-                arr[2][(i, j)].clone(),
-                arr[3][(i, j)].clone(),
-                arr[4][(i, j)].clone(),
-                arr[5][(i, j)].clone(),
-                arr[6][(i, j)].clone(),
-                arr[7][(i, j)].clone(),
-            ]
-            .into()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + PrimitiveSimdValue, R: Dim, C: Dim> From<[OMatrix<T::Element, R, C>; 16]>
@@ -629,29 +629,29 @@ where
     T::Element: Scalar + SimdValue,
     DefaultAllocator: Allocator<R, C>,
 {
-    fn from(arr: [OMatrix<T::Element, R, C>; 16]) -> Self {
-        let (nrows, ncols) = arr[0].shape_generic();
+    fn from(arr: [OMatrix<T::Element, R, C>; 16]) -> Self { unreachable!() 
 
-        Self::from_fn_generic(nrows, ncols, |i, j| {
-            [
-                arr[0][(i, j)].clone(),
-                arr[1][(i, j)].clone(),
-                arr[2][(i, j)].clone(),
-                arr[3][(i, j)].clone(),
-                arr[4][(i, j)].clone(),
-                arr[5][(i, j)].clone(),
-                arr[6][(i, j)].clone(),
-                arr[7][(i, j)].clone(),
-                arr[8][(i, j)].clone(),
-                arr[9][(i, j)].clone(),
-                arr[10][(i, j)].clone(),
-                arr[11][(i, j)].clone(),
-                arr[12][(i, j)].clone(),
-                arr[13][(i, j)].clone(),
-                arr[14][(i, j)].clone(),
-                arr[15][(i, j)].clone(),
-            ]
-            .into()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

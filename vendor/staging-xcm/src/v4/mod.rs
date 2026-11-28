@@ -76,41 +76,41 @@ impl<Call> Decode for Xcm<Call>
 where
 	Call: Decode,
 {
-	fn decode<I: CodecInput>(input: &mut I) -> core::result::Result<Self, CodecError> {
-		Ok(Xcm(decode_xcm_instructions(input)?))
-	}
+	fn decode<I: CodecInput>(input: &mut I) -> core::result::Result<Self, CodecError> { unreachable!() 
+
+}
 }
 
 impl<Call> Xcm<Call> {
 	/// Create an empty instance.
-	pub fn new() -> Self {
-		Self(vec![])
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Return `true` if no instructions are held in `self`.
-	pub fn is_empty(&self) -> bool {
-		self.0.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Return the number of instructions held in `self`.
-	pub fn len(&self) -> usize {
-		self.0.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Return a reference to the inner value.
-	pub fn inner(&self) -> &[Instruction<Call>] {
-		&self.0
-	}
+	pub fn inner(&self) -> &[Instruction<Call>] { unreachable!() 
+
+}
 
 	/// Return a mutable reference to the inner value.
-	pub fn inner_mut(&mut self) -> &mut Vec<Instruction<Call>> {
-		&mut self.0
-	}
+	pub fn inner_mut(&mut self) -> &mut Vec<Instruction<Call>> { unreachable!() 
+
+}
 
 	/// Consume and return the inner value.
-	pub fn into_inner(self) -> Vec<Instruction<Call>> {
-		self.0
-	}
+	pub fn into_inner(self) -> Vec<Instruction<Call>> { unreachable!() 
+
+}
 
 	/// Return an iterator over references to the items.
 	pub fn iter(&self) -> impl Iterator<Item = &Instruction<Call>> {
@@ -129,54 +129,54 @@ impl<Call> Xcm<Call> {
 
 	/// Consume and either return `self` if it contains some instructions, or if it's empty, then
 	/// instead return the result of `f`.
-	pub fn or_else(self, f: impl FnOnce() -> Self) -> Self {
-		if self.0.is_empty() {
-			f()
-		} else {
-			self
-		}
-	}
+	pub fn or_else(self, f: impl FnOnce() -> Self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return the first instruction, if any.
-	pub fn first(&self) -> Option<&Instruction<Call>> {
-		self.0.first()
-	}
+	pub fn first(&self) -> Option<&Instruction<Call>> { unreachable!() 
+
+}
 
 	/// Return the last instruction, if any.
-	pub fn last(&self) -> Option<&Instruction<Call>> {
-		self.0.last()
-	}
+	pub fn last(&self) -> Option<&Instruction<Call>> { unreachable!() 
+
+}
 
 	/// Return the only instruction, contained in `Self`, iff only one exists (`None` otherwise).
-	pub fn only(&self) -> Option<&Instruction<Call>> {
-		if self.0.len() == 1 {
-			self.0.first()
-		} else {
-			None
-		}
-	}
+	pub fn only(&self) -> Option<&Instruction<Call>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return the only instruction, contained in `Self`, iff only one exists (returns `self`
 	/// otherwise).
-	pub fn into_only(mut self) -> core::result::Result<Instruction<Call>, Self> {
-		if self.0.len() == 1 {
-			self.0.pop().ok_or(self)
-		} else {
-			Err(self)
-		}
-	}
+	pub fn into_only(mut self) -> core::result::Result<Instruction<Call>, Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Call> From<Vec<Instruction<Call>>> for Xcm<Call> {
-	fn from(c: Vec<Instruction<Call>>) -> Self {
-		Self(c)
-	}
+	fn from(c: Vec<Instruction<Call>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Call> From<Xcm<Call>> for Vec<Instruction<Call>> {
-	fn from(c: Xcm<Call>) -> Self {
-		c.0
-	}
+	fn from(c: Xcm<Call>) -> Self { unreachable!() 
+
+}
 }
 
 /// A prelude for importing all types typically used when interacting with XCM messages.
@@ -238,33 +238,33 @@ pub struct PalletInfo {
 impl TryInto<OldPalletInfo> for PalletInfo {
 	type Error = ();
 
-	fn try_into(self) -> result::Result<OldPalletInfo, Self::Error> {
-		OldPalletInfo::new(
-			self.index,
-			self.name.into_inner(),
-			self.module_name.into_inner(),
-			self.major,
-			self.minor,
-			self.patch,
-		)
-		.map_err(|_| ())
-	}
+	fn try_into(self) -> result::Result<OldPalletInfo, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryInto<NewPalletInfo> for PalletInfo {
 	type Error = ();
 
-	fn try_into(self) -> result::Result<NewPalletInfo, Self::Error> {
-		NewPalletInfo::new(
-			self.index,
-			self.name.into_inner(),
-			self.module_name.into_inner(),
-			self.major,
-			self.minor,
-			self.patch,
-		)
-		.map_err(|_| ())
-	}
+	fn try_into(self) -> result::Result<NewPalletInfo, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PalletInfo {
@@ -275,12 +275,12 @@ impl PalletInfo {
 		major: u32,
 		minor: u32,
 		patch: u32,
-	) -> result::Result<Self, Error> {
-		let name = BoundedVec::try_from(name).map_err(|_| Error::Overflow)?;
-		let module_name = BoundedVec::try_from(module_name).map_err(|_| Error::Overflow)?;
+	) -> result::Result<Self, Error> { unreachable!() 
 
-		Ok(Self { index, name, module_name, major, minor, patch })
-	}
+
+
+
+}
 }
 
 /// Response data to a query.
@@ -303,66 +303,66 @@ pub enum Response {
 }
 
 impl Default for Response {
-	fn default() -> Self {
-		Self::Null
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<OldResponse> for Response {
 	type Error = ();
 
-	fn try_from(old: OldResponse) -> result::Result<Self, Self::Error> {
-		use OldResponse::*;
-		Ok(match old {
-			Null => Self::Null,
-			Assets(assets) => Self::Assets(assets.try_into()?),
-			ExecutionResult(result) => {
-				Self::ExecutionResult(result.map(|(num, old_error)| (num, old_error.into())))
-			},
-			Version(version) => Self::Version(version),
-			PalletsInfo(pallet_info) => {
-				let inner = pallet_info
-					.into_iter()
-					.map(TryInto::try_into)
-					.collect::<result::Result<Vec<_>, _>>()?;
-				Self::PalletsInfo(
-					BoundedVec::<PalletInfo, MaxPalletsInfo>::try_from(inner).map_err(|_| ())?,
-				)
-			},
-			DispatchResult(maybe_error) => Self::DispatchResult(maybe_error),
-		})
-	}
+	fn try_from(old: OldResponse) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<NewResponse> for Response {
 	type Error = ();
 
-	fn try_from(new: NewResponse) -> result::Result<Self, Self::Error> {
-		use NewResponse::*;
-		Ok(match new {
-			Null => Self::Null,
-			Assets(assets) => Self::Assets(assets.try_into()?),
-			ExecutionResult(result) => Self::ExecutionResult(
-				result
-					.map(|(num, new_error)| (num, new_error.try_into()))
-					.map(|(num, result)| result.map(|inner| (num, inner)))
-					.transpose()?,
-			),
-			Version(version) => Self::Version(version),
-			PalletsInfo(pallet_info) => {
-				let inner = pallet_info
-					.into_iter()
-					.map(TryInto::try_into)
-					.collect::<result::Result<Vec<_>, _>>()?;
-				Self::PalletsInfo(
-					BoundedVec::<PalletInfo, MaxPalletsInfo>::try_from(inner).map_err(|_| ())?,
-				)
-			},
-			DispatchResult(maybe_error) => {
-				Self::DispatchResult(maybe_error.try_into().map_err(|_| ())?)
-			},
-		})
-	}
+	fn try_from(new: NewResponse) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Information regarding the composition of a query response.
@@ -380,25 +380,25 @@ pub struct QueryResponseInfo {
 impl TryFrom<NewQueryResponseInfo> for QueryResponseInfo {
 	type Error = ();
 
-	fn try_from(new: NewQueryResponseInfo) -> result::Result<Self, Self::Error> {
-		Ok(Self {
-			destination: new.destination.try_into()?,
-			query_id: new.query_id,
-			max_weight: new.max_weight,
-		})
-	}
+	fn try_from(new: NewQueryResponseInfo) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<OldQueryResponseInfo> for QueryResponseInfo {
 	type Error = ();
 
-	fn try_from(old: OldQueryResponseInfo) -> result::Result<Self, Self::Error> {
-		Ok(Self {
-			destination: old.destination.try_into()?,
-			query_id: old.query_id,
-			max_weight: old.max_weight,
-		})
-	}
+	fn try_from(old: OldQueryResponseInfo) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Contextual data pertaining to a specific list of XCM instructions.
@@ -416,9 +416,9 @@ pub struct XcmContext {
 impl XcmContext {
 	/// Constructor which sets the message ID to the supplied parameter and leaves the origin and
 	/// topic unset.
-	pub fn with_message_id(message_id: XcmHash) -> XcmContext {
-		XcmContext { origin: None, message_id, topic: None }
-	}
+	pub fn with_message_id(message_id: XcmHash) -> XcmContext { unreachable!() 
+
+}
 }
 
 /// Cross-Consensus Message: A message from one consensus system to another.
@@ -1098,174 +1098,174 @@ pub enum Instruction<Call> {
 }
 
 impl<Call> Xcm<Call> {
-	pub fn into<C>(self) -> Xcm<C> {
-		Xcm::from(self)
-	}
-	pub fn from<C>(xcm: Xcm<C>) -> Self {
-		Self(xcm.0.into_iter().map(Instruction::<Call>::from).collect())
-	}
+	pub fn into<C>(self) -> Xcm<C> { unreachable!() 
+
+}
+	pub fn from<C>(xcm: Xcm<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Call> Instruction<Call> {
-	pub fn into<C>(self) -> Instruction<C> {
-		Instruction::from(self)
-	}
-	pub fn from<C>(xcm: Instruction<C>) -> Self {
-		use Instruction::*;
-		match xcm {
-			WithdrawAsset(assets) => WithdrawAsset(assets),
-			ReserveAssetDeposited(assets) => ReserveAssetDeposited(assets),
-			ReceiveTeleportedAsset(assets) => ReceiveTeleportedAsset(assets),
-			QueryResponse { query_id, response, max_weight, querier } => {
-				QueryResponse { query_id, response, max_weight, querier }
-			},
-			TransferAsset { assets, beneficiary } => TransferAsset { assets, beneficiary },
-			TransferReserveAsset { assets, dest, xcm } => {
-				TransferReserveAsset { assets, dest, xcm }
-			},
-			HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity } => {
-				HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity }
-			},
-			HrmpChannelAccepted { recipient } => HrmpChannelAccepted { recipient },
-			HrmpChannelClosing { initiator, sender, recipient } => {
-				HrmpChannelClosing { initiator, sender, recipient }
-			},
-			Transact { origin_kind, require_weight_at_most, call } => {
-				Transact { origin_kind, require_weight_at_most, call: call.transmute_encoded() }
-			},
-			ReportError(response_info) => ReportError(response_info),
-			DepositAsset { assets, beneficiary } => DepositAsset { assets, beneficiary },
-			DepositReserveAsset { assets, dest, xcm } => DepositReserveAsset { assets, dest, xcm },
-			ExchangeAsset { give, want, maximal } => ExchangeAsset { give, want, maximal },
-			InitiateReserveWithdraw { assets, reserve, xcm } => {
-				InitiateReserveWithdraw { assets, reserve, xcm }
-			},
-			InitiateTeleport { assets, dest, xcm } => InitiateTeleport { assets, dest, xcm },
-			ReportHolding { response_info, assets } => ReportHolding { response_info, assets },
-			BuyExecution { fees, weight_limit } => BuyExecution { fees, weight_limit },
-			ClearOrigin => ClearOrigin,
-			DescendOrigin(who) => DescendOrigin(who),
-			RefundSurplus => RefundSurplus,
-			SetErrorHandler(xcm) => SetErrorHandler(xcm.into()),
-			SetAppendix(xcm) => SetAppendix(xcm.into()),
-			ClearError => ClearError,
-			ClaimAsset { assets, ticket } => ClaimAsset { assets, ticket },
-			Trap(code) => Trap(code),
-			SubscribeVersion { query_id, max_response_weight } => {
-				SubscribeVersion { query_id, max_response_weight }
-			},
-			UnsubscribeVersion => UnsubscribeVersion,
-			BurnAsset(assets) => BurnAsset(assets),
-			ExpectAsset(assets) => ExpectAsset(assets),
-			ExpectOrigin(origin) => ExpectOrigin(origin),
-			ExpectError(error) => ExpectError(error),
-			ExpectTransactStatus(transact_status) => ExpectTransactStatus(transact_status),
-			QueryPallet { module_name, response_info } => {
-				QueryPallet { module_name, response_info }
-			},
-			ExpectPallet { index, name, module_name, crate_major, min_crate_minor } => {
-				ExpectPallet { index, name, module_name, crate_major, min_crate_minor }
-			},
-			ReportTransactStatus(response_info) => ReportTransactStatus(response_info),
-			ClearTransactStatus => ClearTransactStatus,
-			UniversalOrigin(j) => UniversalOrigin(j),
-			ExportMessage { network, destination, xcm } => {
-				ExportMessage { network, destination, xcm }
-			},
-			LockAsset { asset, unlocker } => LockAsset { asset, unlocker },
-			UnlockAsset { asset, target } => UnlockAsset { asset, target },
-			NoteUnlockable { asset, owner } => NoteUnlockable { asset, owner },
-			RequestUnlock { asset, locker } => RequestUnlock { asset, locker },
-			SetFeesMode { jit_withdraw } => SetFeesMode { jit_withdraw },
-			SetTopic(topic) => SetTopic(topic),
-			ClearTopic => ClearTopic,
-			AliasOrigin(location) => AliasOrigin(location),
-			UnpaidExecution { weight_limit, check_origin } => {
-				UnpaidExecution { weight_limit, check_origin }
-			},
-		}
-	}
+	pub fn into<C>(self) -> Instruction<C> { unreachable!() 
+
+}
+	pub fn from<C>(xcm: Instruction<C>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // TODO: Automate Generation
 impl<Call, W: XcmWeightInfo<Call>> GetWeight<W> for Instruction<Call> {
-	fn weight(&self) -> Weight {
-		use Instruction::*;
-		match self {
-			WithdrawAsset(assets) => W::withdraw_asset(assets),
-			ReserveAssetDeposited(assets) => W::reserve_asset_deposited(assets),
-			ReceiveTeleportedAsset(assets) => W::receive_teleported_asset(assets),
-			QueryResponse { query_id, response, max_weight, querier } => {
-				W::query_response(query_id, response, max_weight, querier)
-			},
-			TransferAsset { assets, beneficiary } => W::transfer_asset(assets, beneficiary),
-			TransferReserveAsset { assets, dest, xcm } => {
-				W::transfer_reserve_asset(&assets, dest, xcm)
-			},
-			Transact { origin_kind, require_weight_at_most, call } => {
-				W::transact(origin_kind, require_weight_at_most, call)
-			},
-			HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity } => {
-				W::hrmp_new_channel_open_request(sender, max_message_size, max_capacity)
-			},
-			HrmpChannelAccepted { recipient } => W::hrmp_channel_accepted(recipient),
-			HrmpChannelClosing { initiator, sender, recipient } => {
-				W::hrmp_channel_closing(initiator, sender, recipient)
-			},
-			ClearOrigin => W::clear_origin(),
-			DescendOrigin(who) => W::descend_origin(who),
-			ReportError(response_info) => W::report_error(&response_info),
-			DepositAsset { assets, beneficiary } => W::deposit_asset(assets, beneficiary),
-			DepositReserveAsset { assets, dest, xcm } => {
-				W::deposit_reserve_asset(assets, dest, xcm)
-			},
-			ExchangeAsset { give, want, maximal } => W::exchange_asset(give, want, maximal),
-			InitiateReserveWithdraw { assets, reserve, xcm } => {
-				W::initiate_reserve_withdraw(assets, reserve, xcm)
-			},
-			InitiateTeleport { assets, dest, xcm } => W::initiate_teleport(assets, dest, xcm),
-			ReportHolding { response_info, assets } => W::report_holding(&response_info, &assets),
-			BuyExecution { fees, weight_limit } => W::buy_execution(fees, weight_limit),
-			RefundSurplus => W::refund_surplus(),
-			SetErrorHandler(xcm) => W::set_error_handler(xcm),
-			SetAppendix(xcm) => W::set_appendix(xcm),
-			ClearError => W::clear_error(),
-			ClaimAsset { assets, ticket } => W::claim_asset(assets, ticket),
-			Trap(code) => W::trap(code),
-			SubscribeVersion { query_id, max_response_weight } => {
-				W::subscribe_version(query_id, max_response_weight)
-			},
-			UnsubscribeVersion => W::unsubscribe_version(),
-			BurnAsset(assets) => W::burn_asset(assets),
-			ExpectAsset(assets) => W::expect_asset(assets),
-			ExpectOrigin(origin) => W::expect_origin(origin),
-			ExpectError(error) => W::expect_error(error),
-			ExpectTransactStatus(transact_status) => W::expect_transact_status(transact_status),
-			QueryPallet { module_name, response_info } => {
-				W::query_pallet(module_name, response_info)
-			},
-			ExpectPallet { index, name, module_name, crate_major, min_crate_minor } => {
-				W::expect_pallet(index, name, module_name, crate_major, min_crate_minor)
-			},
-			ReportTransactStatus(response_info) => W::report_transact_status(response_info),
-			ClearTransactStatus => W::clear_transact_status(),
-			UniversalOrigin(j) => W::universal_origin(j),
-			ExportMessage { network, destination, xcm } => {
-				W::export_message(network, destination, xcm)
-			},
-			LockAsset { asset, unlocker } => W::lock_asset(asset, unlocker),
-			UnlockAsset { asset, target } => W::unlock_asset(asset, target),
-			NoteUnlockable { asset, owner } => W::note_unlockable(asset, owner),
-			RequestUnlock { asset, locker } => W::request_unlock(asset, locker),
-			SetFeesMode { jit_withdraw } => W::set_fees_mode(jit_withdraw),
-			SetTopic(topic) => W::set_topic(topic),
-			ClearTopic => W::clear_topic(),
-			AliasOrigin(location) => W::alias_origin(location),
-			UnpaidExecution { weight_limit, check_origin } => {
-				W::unpaid_execution(weight_limit, check_origin)
-			},
-		}
-	}
+	fn weight(&self) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub mod opaque {
@@ -1281,364 +1281,364 @@ pub mod opaque {
 // Convert from a v3 XCM to a v4 XCM
 impl<Call> TryFrom<OldXcm<Call>> for Xcm<Call> {
 	type Error = ();
-	fn try_from(old_xcm: OldXcm<Call>) -> result::Result<Self, Self::Error> {
-		Ok(Xcm(old_xcm.0.into_iter().map(TryInto::try_into).collect::<result::Result<_, _>>()?))
-	}
+	fn try_from(old_xcm: OldXcm<Call>) -> result::Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 // Convert from a v5 XCM to a v4 XCM.
 impl<Call: Decode + GetDispatchInfo> TryFrom<NewXcm<Call>> for Xcm<Call> {
 	type Error = ();
-	fn try_from(new_xcm: NewXcm<Call>) -> result::Result<Self, Self::Error> {
-		Ok(Xcm(new_xcm.0.into_iter().map(TryInto::try_into).collect::<result::Result<_, _>>()?))
-	}
+	fn try_from(new_xcm: NewXcm<Call>) -> result::Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 // Convert from a v5 instruction to a v4 instruction.
 impl<Call: Decode + GetDispatchInfo> TryFrom<NewInstruction<Call>> for Instruction<Call> {
 	type Error = ();
-	fn try_from(new_instruction: NewInstruction<Call>) -> result::Result<Self, Self::Error> {
-		use NewInstruction::*;
-		Ok(match new_instruction {
-			WithdrawAsset(assets) => Self::WithdrawAsset(assets.try_into()?),
-			ReserveAssetDeposited(assets) => Self::ReserveAssetDeposited(assets.try_into()?),
-			ReceiveTeleportedAsset(assets) => Self::ReceiveTeleportedAsset(assets.try_into()?),
-			QueryResponse { query_id, response, max_weight, querier: Some(querier) } => {
-				Self::QueryResponse {
-					query_id,
-					querier: querier.try_into()?,
-					response: response.try_into()?,
-					max_weight,
-				}
-			},
-			QueryResponse { query_id, response, max_weight, querier: None } => {
-				Self::QueryResponse {
-					query_id,
-					querier: None,
-					response: response.try_into()?,
-					max_weight,
-				}
-			},
-			TransferAsset { assets, beneficiary } => Self::TransferAsset {
-				assets: assets.try_into()?,
-				beneficiary: beneficiary.try_into()?,
-			},
-			TransferReserveAsset { assets, dest, xcm } => Self::TransferReserveAsset {
-				assets: assets.try_into()?,
-				dest: dest.try_into()?,
-				xcm: xcm.try_into()?,
-			},
-			HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity } => {
-				Self::HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity }
-			},
-			HrmpChannelAccepted { recipient } => Self::HrmpChannelAccepted { recipient },
-			HrmpChannelClosing { initiator, sender, recipient } => {
-				Self::HrmpChannelClosing { initiator, sender, recipient }
-			},
-			Transact { origin_kind, mut call, fallback_max_weight } => {
-				// We first try to decode the call, if we can't, we use the fallback weight,
-				// if there's no fallback, we just return `Weight::MAX`.
-				let require_weight_at_most = match call.ensure_decoded() {
-					Ok(decoded) => decoded.get_dispatch_info().call_weight,
-					Err(error) => {
-						let fallback_weight = fallback_max_weight.unwrap_or(Weight::MAX);
-						tracing::debug!(
-							target: "xcm::versions::v5Tov4",
-							?error,
-							?fallback_weight,
-							"Couldn't decode call in Transact"
-						);
-						fallback_weight
-					},
-				};
-				Self::Transact { origin_kind, require_weight_at_most, call }
-			},
-			ReportError(response_info) => Self::ReportError(QueryResponseInfo {
-				query_id: response_info.query_id,
-				destination: response_info.destination.try_into().map_err(|_| ())?,
-				max_weight: response_info.max_weight,
-			}),
-			DepositAsset { assets, beneficiary } => {
-				let beneficiary = beneficiary.try_into()?;
-				let assets = assets.try_into()?;
-				Self::DepositAsset { assets, beneficiary }
-			},
-			DepositReserveAsset { assets, dest, xcm } => {
-				let dest = dest.try_into()?;
-				let xcm = xcm.try_into()?;
-				let assets = assets.try_into()?;
-				Self::DepositReserveAsset { assets, dest, xcm }
-			},
-			ExchangeAsset { give, want, maximal } => {
-				let give = give.try_into()?;
-				let want = want.try_into()?;
-				Self::ExchangeAsset { give, want, maximal }
-			},
-			InitiateReserveWithdraw { assets, reserve, xcm } => {
-				// No `max_assets` here, so if there's a connt, then we cannot translate.
-				let assets = assets.try_into()?;
-				let reserve = reserve.try_into()?;
-				let xcm = xcm.try_into()?;
-				Self::InitiateReserveWithdraw { assets, reserve, xcm }
-			},
-			InitiateTeleport { assets, dest, xcm } => {
-				// No `max_assets` here, so if there's a connt, then we cannot translate.
-				let assets = assets.try_into()?;
-				let dest = dest.try_into()?;
-				let xcm = xcm.try_into()?;
-				Self::InitiateTeleport { assets, dest, xcm }
-			},
-			ReportHolding { response_info, assets } => {
-				let response_info = QueryResponseInfo {
-					destination: response_info.destination.try_into().map_err(|_| ())?,
-					query_id: response_info.query_id,
-					max_weight: response_info.max_weight,
-				};
-				Self::ReportHolding { response_info, assets: assets.try_into()? }
-			},
-			BuyExecution { fees, weight_limit } => {
-				let fees = fees.try_into()?;
-				let weight_limit = weight_limit.into();
-				Self::BuyExecution { fees, weight_limit }
-			},
-			ClearOrigin => Self::ClearOrigin,
-			DescendOrigin(who) => Self::DescendOrigin(who.try_into()?),
-			RefundSurplus => Self::RefundSurplus,
-			SetErrorHandler(xcm) => Self::SetErrorHandler(xcm.try_into()?),
-			SetAppendix(xcm) => Self::SetAppendix(xcm.try_into()?),
-			ClearError => Self::ClearError,
-			ClaimAsset { assets, ticket } => {
-				let assets = assets.try_into()?;
-				let ticket = ticket.try_into()?;
-				Self::ClaimAsset { assets, ticket }
-			},
-			Trap(code) => Self::Trap(code),
-			SubscribeVersion { query_id, max_response_weight } => {
-				Self::SubscribeVersion { query_id, max_response_weight }
-			},
-			UnsubscribeVersion => Self::UnsubscribeVersion,
-			BurnAsset(assets) => Self::BurnAsset(assets.try_into()?),
-			ExpectAsset(assets) => Self::ExpectAsset(assets.try_into()?),
-			ExpectOrigin(maybe_origin) => {
-				Self::ExpectOrigin(maybe_origin.map(|origin| origin.try_into()).transpose()?)
-			},
-			ExpectError(maybe_error) => Self::ExpectError(
-				maybe_error
-					.map(|(num, new_error)| (num, new_error.try_into()))
-					.map(|(num, result)| result.map(|inner| (num, inner)))
-					.transpose()?,
-			),
-			ExpectTransactStatus(maybe_error_code) => Self::ExpectTransactStatus(maybe_error_code),
-			QueryPallet { module_name, response_info } => {
-				Self::QueryPallet { module_name, response_info: response_info.try_into()? }
-			},
-			ExpectPallet { index, name, module_name, crate_major, min_crate_minor } => {
-				Self::ExpectPallet { index, name, module_name, crate_major, min_crate_minor }
-			},
-			ReportTransactStatus(response_info) => {
-				Self::ReportTransactStatus(response_info.try_into()?)
-			},
-			ClearTransactStatus => Self::ClearTransactStatus,
-			UniversalOrigin(junction) => Self::UniversalOrigin(junction.try_into()?),
-			ExportMessage { network, destination, xcm } => Self::ExportMessage {
-				network: network.into(),
-				destination: destination.try_into()?,
-				xcm: xcm.try_into()?,
-			},
-			LockAsset { asset, unlocker } => {
-				Self::LockAsset { asset: asset.try_into()?, unlocker: unlocker.try_into()? }
-			},
-			UnlockAsset { asset, target } => {
-				Self::UnlockAsset { asset: asset.try_into()?, target: target.try_into()? }
-			},
-			NoteUnlockable { asset, owner } => {
-				Self::NoteUnlockable { asset: asset.try_into()?, owner: owner.try_into()? }
-			},
-			RequestUnlock { asset, locker } => {
-				Self::RequestUnlock { asset: asset.try_into()?, locker: locker.try_into()? }
-			},
-			SetFeesMode { jit_withdraw } => Self::SetFeesMode { jit_withdraw },
-			SetTopic(topic) => Self::SetTopic(topic),
-			ClearTopic => Self::ClearTopic,
-			AliasOrigin(location) => Self::AliasOrigin(location.try_into()?),
-			UnpaidExecution { weight_limit, check_origin } => Self::UnpaidExecution {
-				weight_limit,
-				check_origin: check_origin.map(|origin| origin.try_into()).transpose()?,
-			},
-			InitiateTransfer { .. } |
-			PayFees { .. } |
-			SetHints { .. } |
-			ExecuteWithOrigin { .. } => {
-				tracing::debug!(target: "xcm::versions::v5tov4", ?new_instruction, "not supported by v4");
-				return Err(());
-			},
-		})
-	}
+	fn try_from(new_instruction: NewInstruction<Call>) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Convert from a v3 instruction to a v4 instruction
 impl<Call> TryFrom<OldInstruction<Call>> for Instruction<Call> {
 	type Error = ();
-	fn try_from(old_instruction: OldInstruction<Call>) -> result::Result<Self, Self::Error> {
-		use OldInstruction::*;
-		Ok(match old_instruction {
-			WithdrawAsset(assets) => Self::WithdrawAsset(assets.try_into()?),
-			ReserveAssetDeposited(assets) => Self::ReserveAssetDeposited(assets.try_into()?),
-			ReceiveTeleportedAsset(assets) => Self::ReceiveTeleportedAsset(assets.try_into()?),
-			QueryResponse { query_id, response, max_weight, querier: Some(querier) } => {
-				Self::QueryResponse {
-					query_id,
-					querier: querier.try_into()?,
-					response: response.try_into()?,
-					max_weight,
-				}
-			},
-			QueryResponse { query_id, response, max_weight, querier: None } => {
-				Self::QueryResponse {
-					query_id,
-					querier: None,
-					response: response.try_into()?,
-					max_weight,
-				}
-			},
-			TransferAsset { assets, beneficiary } => Self::TransferAsset {
-				assets: assets.try_into()?,
-				beneficiary: beneficiary.try_into()?,
-			},
-			TransferReserveAsset { assets, dest, xcm } => Self::TransferReserveAsset {
-				assets: assets.try_into()?,
-				dest: dest.try_into()?,
-				xcm: xcm.try_into()?,
-			},
-			HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity } => {
-				Self::HrmpNewChannelOpenRequest { sender, max_message_size, max_capacity }
-			},
-			HrmpChannelAccepted { recipient } => Self::HrmpChannelAccepted { recipient },
-			HrmpChannelClosing { initiator, sender, recipient } => {
-				Self::HrmpChannelClosing { initiator, sender, recipient }
-			},
-			Transact { origin_kind, require_weight_at_most, call } => {
-				Self::Transact { origin_kind, require_weight_at_most, call: call.into() }
-			},
-			ReportError(response_info) => Self::ReportError(QueryResponseInfo {
-				query_id: response_info.query_id,
-				destination: response_info.destination.try_into().map_err(|_| ())?,
-				max_weight: response_info.max_weight,
-			}),
-			DepositAsset { assets, beneficiary } => {
-				let beneficiary = beneficiary.try_into()?;
-				let assets = assets.try_into()?;
-				Self::DepositAsset { assets, beneficiary }
-			},
-			DepositReserveAsset { assets, dest, xcm } => {
-				let dest = dest.try_into()?;
-				let xcm = xcm.try_into()?;
-				let assets = assets.try_into()?;
-				Self::DepositReserveAsset { assets, dest, xcm }
-			},
-			ExchangeAsset { give, want, maximal } => {
-				let give = give.try_into()?;
-				let want = want.try_into()?;
-				Self::ExchangeAsset { give, want, maximal }
-			},
-			InitiateReserveWithdraw { assets, reserve, xcm } => {
-				let assets = assets.try_into()?;
-				let reserve = reserve.try_into()?;
-				let xcm = xcm.try_into()?;
-				Self::InitiateReserveWithdraw { assets, reserve, xcm }
-			},
-			InitiateTeleport { assets, dest, xcm } => {
-				let assets = assets.try_into()?;
-				let dest = dest.try_into()?;
-				let xcm = xcm.try_into()?;
-				Self::InitiateTeleport { assets, dest, xcm }
-			},
-			ReportHolding { response_info, assets } => {
-				let response_info = QueryResponseInfo {
-					destination: response_info.destination.try_into().map_err(|_| ())?,
-					query_id: response_info.query_id,
-					max_weight: response_info.max_weight,
-				};
-				Self::ReportHolding { response_info, assets: assets.try_into()? }
-			},
-			BuyExecution { fees, weight_limit } => {
-				let fees = fees.try_into()?;
-				let weight_limit = weight_limit.into();
-				Self::BuyExecution { fees, weight_limit }
-			},
-			ClearOrigin => Self::ClearOrigin,
-			DescendOrigin(who) => Self::DescendOrigin(who.try_into()?),
-			RefundSurplus => Self::RefundSurplus,
-			SetErrorHandler(xcm) => Self::SetErrorHandler(xcm.try_into()?),
-			SetAppendix(xcm) => Self::SetAppendix(xcm.try_into()?),
-			ClearError => Self::ClearError,
-			ClaimAsset { assets, ticket } => {
-				let assets = assets.try_into()?;
-				let ticket = ticket.try_into()?;
-				Self::ClaimAsset { assets, ticket }
-			},
-			Trap(code) => Self::Trap(code),
-			SubscribeVersion { query_id, max_response_weight } => {
-				Self::SubscribeVersion { query_id, max_response_weight }
-			},
-			UnsubscribeVersion => Self::UnsubscribeVersion,
-			BurnAsset(assets) => Self::BurnAsset(assets.try_into()?),
-			ExpectAsset(assets) => Self::ExpectAsset(assets.try_into()?),
-			ExpectOrigin(maybe_location) => Self::ExpectOrigin(
-				maybe_location.map(|location| location.try_into()).transpose().map_err(|_| ())?,
-			),
-			ExpectError(maybe_error) => Self::ExpectError(
-				maybe_error.map(|error| error.try_into()).transpose().map_err(|_| ())?,
-			),
-			ExpectTransactStatus(maybe_error_code) => Self::ExpectTransactStatus(maybe_error_code),
-			QueryPallet { module_name, response_info } => Self::QueryPallet {
-				module_name,
-				response_info: response_info.try_into().map_err(|_| ())?,
-			},
-			ExpectPallet { index, name, module_name, crate_major, min_crate_minor } => {
-				Self::ExpectPallet { index, name, module_name, crate_major, min_crate_minor }
-			},
-			ReportTransactStatus(response_info) => {
-				Self::ReportTransactStatus(response_info.try_into().map_err(|_| ())?)
-			},
-			ClearTransactStatus => Self::ClearTransactStatus,
-			UniversalOrigin(junction) => {
-				Self::UniversalOrigin(junction.try_into().map_err(|_| ())?)
-			},
-			ExportMessage { network, destination, xcm } => Self::ExportMessage {
-				network: network.into(),
-				destination: destination.try_into().map_err(|_| ())?,
-				xcm: xcm.try_into().map_err(|_| ())?,
-			},
-			LockAsset { asset, unlocker } => Self::LockAsset {
-				asset: asset.try_into().map_err(|_| ())?,
-				unlocker: unlocker.try_into().map_err(|_| ())?,
-			},
-			UnlockAsset { asset, target } => Self::UnlockAsset {
-				asset: asset.try_into().map_err(|_| ())?,
-				target: target.try_into().map_err(|_| ())?,
-			},
-			NoteUnlockable { asset, owner } => Self::NoteUnlockable {
-				asset: asset.try_into().map_err(|_| ())?,
-				owner: owner.try_into().map_err(|_| ())?,
-			},
-			RequestUnlock { asset, locker } => Self::RequestUnlock {
-				asset: asset.try_into().map_err(|_| ())?,
-				locker: locker.try_into().map_err(|_| ())?,
-			},
-			SetFeesMode { jit_withdraw } => Self::SetFeesMode { jit_withdraw },
-			SetTopic(topic) => Self::SetTopic(topic),
-			ClearTopic => Self::ClearTopic,
-			AliasOrigin(location) => Self::AliasOrigin(location.try_into().map_err(|_| ())?),
-			UnpaidExecution { weight_limit, check_origin } => Self::UnpaidExecution {
-				weight_limit,
-				check_origin: check_origin
-					.map(|location| location.try_into())
-					.transpose()
-					.map_err(|_| ())?,
-			},
-		})
-	}
+	fn try_from(old_instruction: OldInstruction<Call>) -> result::Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

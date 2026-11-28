@@ -60,31 +60,31 @@ impl GracefulShutdown {
     ///
     /// This returns a `Future` which will complete once all watched
     /// connections have shutdown.
-    pub async fn shutdown(self) {
-        let Self { tx } = self;
+    pub async fn shutdown(self) { unreachable!() 
 
-        // signal all the watched futures about the change
-        let _ = tx.send(());
-        // and then wait for all of them to complete
-        tx.closed().await;
-    }
+
+
+
+
+
+}
 
     /// Returns the number of the watching connections.
-    pub fn count(&self) -> usize {
-        self.tx.receiver_count()
-    }
+    pub fn count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Debug for GracefulShutdown {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("GracefulShutdown").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Default for GracefulShutdown {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Watcher {
@@ -100,9 +100,9 @@ impl Watcher {
 }
 
 impl Debug for Watcher {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("GracefulWatcher").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -128,9 +128,9 @@ impl<C, F: Future> GracefulConnectionFuture<C, F> {
 }
 
 impl<C, F: Future> Debug for GracefulConnectionFuture<C, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("GracefulConnectionFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C, F> Future for GracefulConnectionFuture<C, F>
@@ -173,9 +173,9 @@ where
 {
     type Error = hyper::Error;
 
-    fn graceful_shutdown(self: Pin<&mut Self>) {
-        hyper::server::conn::http1::Connection::graceful_shutdown(self);
-    }
+    fn graceful_shutdown(self: Pin<&mut Self>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "http2")]
@@ -190,9 +190,9 @@ where
 {
     type Error = hyper::Error;
 
-    fn graceful_shutdown(self: Pin<&mut Self>) {
-        hyper::server::conn::http2::Connection::graceful_shutdown(self);
-    }
+    fn graceful_shutdown(self: Pin<&mut Self>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "server-auto")]
@@ -208,9 +208,9 @@ where
 {
     type Error = Box<dyn std::error::Error + Send + Sync>;
 
-    fn graceful_shutdown(self: Pin<&mut Self>) {
-        crate::server::conn::auto::Connection::graceful_shutdown(self);
-    }
+    fn graceful_shutdown(self: Pin<&mut Self>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "server-auto")]

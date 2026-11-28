@@ -62,10 +62,10 @@ pub trait BatchNormalize<Points: ?Sized> {
     /// This should NOT be used on points which represent secrets!
     ///
     /// </div>
-    fn batch_normalize_vartime(points: &Points) -> Self::Output {
-        // Call the constant-time implementation by default
-        Self::batch_normalize(points)
-    }
+    fn batch_normalize_vartime(points: &Points) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 /// Decompress an elliptic curve point.

@@ -39,31 +39,31 @@ impl LinkMacVtap {
         name: &str,
         base_iface_index: u32,
         mode: MacVtapMode,
-    ) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkMacVtap>::new(name)
-            .link(base_iface_index)
-            .mode(mode)
-    }
+    ) -> LinkMessageBuilder<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl LinkMessageBuilder<LinkMacVtap> {
     /// Create [LinkMessageBuilder] for Mac VTAP interface
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkMacVtap>::new_with_info_kind(InfoKind::MacVtap)
-            .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
 
-    pub fn append_info_data(mut self, info: InfoMacVtap) -> Self {
-        if let InfoData::MacVtap(infos) = self
-            .info_data
-            .get_or_insert_with(|| InfoData::MacVtap(Vec::new()))
-        {
-            infos.push(info);
-        }
-        self
-    }
 
-    pub fn mode(self, mode: MacVtapMode) -> Self {
-        self.append_info_data(InfoMacVtap::Mode(mode))
-    }
+}
+
+    pub fn append_info_data(mut self, info: InfoMacVtap) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn mode(self, mode: MacVtapMode) -> Self { unreachable!() 
+
+}
 }

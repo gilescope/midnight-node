@@ -90,20 +90,20 @@ impl<B: BlockT> SyncingService<B> {
 	}
 
 	/// Get the number of active peers.
-	pub async fn num_active_peers(&self) -> Result<usize, oneshot::Canceled> {
-		let (tx, rx) = oneshot::channel();
-		let _ = self.tx.unbounded_send(ToServiceCommand::NumActivePeers(tx));
+	pub async fn num_active_peers(&self) -> Result<usize, oneshot::Canceled> { unreachable!() 
 
-		rx.await
-	}
+
+
+
+}
 
 	/// Get the number of downloaded blocks.
-	pub async fn num_downloaded_blocks(&self) -> Result<usize, oneshot::Canceled> {
-		let (tx, rx) = oneshot::channel();
-		let _ = self.tx.unbounded_send(ToServiceCommand::NumDownloadedBlocks(tx));
+	pub async fn num_downloaded_blocks(&self) -> Result<usize, oneshot::Canceled> { unreachable!() 
 
-		rx.await
-	}
+
+
+
+}
 
 	/// Get the number of sync requests.
 	pub async fn num_sync_requests(&self) -> Result<usize, oneshot::Canceled> {
@@ -144,9 +144,9 @@ impl<B: BlockT> SyncingService<B> {
 	/// Callers that maintain a dynamic reserved-peer relationship (e.g. parachain
 	/// collator-discovery) must call this in lockstep with `set_reserved_peers` using the same
 	/// peer set, so the two layers stay in sync.
-	pub fn set_no_slot_peers(&self, peers: HashSet<PeerId>) {
-		let _ = self.tx.unbounded_send(ToServiceCommand::SetNoSlotPeers(peers));
-	}
+	pub fn set_no_slot_peers(&self, peers: HashSet<PeerId>) { unreachable!() 
+
+}
 
 	/// Get sync status
 	///

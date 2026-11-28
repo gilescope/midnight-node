@@ -14,11 +14,11 @@ impl<F> LogConsumer for F
 where
     F: Fn(&LogFrame) + Send + Sync,
 {
-    fn accept<'a>(&'a self, record: &'a LogFrame) -> BoxFuture<'a, ()> {
-        // preferably to spawn blocking task
-        async move {
-            self(record);
-        }
-        .boxed()
-    }
+    fn accept<'a>(&'a self, record: &'a LogFrame) -> BoxFuture<'a, ()> { unreachable!() 
+
+
+
+
+
+}
 }

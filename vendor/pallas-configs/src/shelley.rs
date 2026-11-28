@@ -9,17 +9,17 @@ fn deserialize_rational<'de, D>(
 ) -> Result<pallas_primitives::alonzo::RationalNumber, D::Error>
 where
     D: Deserializer<'de>,
-{
-    let s = f32::deserialize(deserializer)?;
-    let r = BigRational::from_float(s)
-        .ok_or(serde::de::Error::custom("can't turn float into rational"))?;
+{ unreachable!() 
 
-    let r = pallas_primitives::alonzo::RationalNumber {
-        numerator: r.numer().try_into().map_err(serde::de::Error::custom)?,
-        denominator: r.denom().try_into().map_err(serde::de::Error::custom)?,
-    };
 
-    Ok(r)
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -37,9 +37,9 @@ pub struct ProtocolVersion {
 }
 
 impl From<ProtocolVersion> for pallas_primitives::alonzo::ProtocolVersion {
-    fn from(value: ProtocolVersion) -> Self {
-        (value.major, value.minor)
-    }
+    fn from(value: ProtocolVersion) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -49,12 +49,12 @@ pub enum NonceVariant {
 }
 
 impl From<NonceVariant> for pallas_primitives::alonzo::NonceVariant {
-    fn from(value: NonceVariant) -> Self {
-        match value {
-            NonceVariant::NeutralNonce => Self::NeutralNonce,
-            NonceVariant::Nonce => Self::Nonce,
-        }
-    }
+    fn from(value: NonceVariant) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -65,14 +65,14 @@ pub struct ExtraEntropy {
 }
 
 impl From<ExtraEntropy> for pallas_primitives::alonzo::Nonce {
-    fn from(value: ExtraEntropy) -> Self {
-        Self {
-            variant: value.tag.into(),
-            hash: value
-                .hash
-                .map(|x| Hash::<32>::from_str(&x).expect("invalid nonce hash value")),
-        }
-    }
+    fn from(value: ExtraEntropy) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Deserialize, Clone)]
@@ -133,12 +133,12 @@ pub struct GenesisFile {
     pub update_quorum: Option<u32>,
 }
 
-pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> {
-    let file = std::fs::File::open(path)?;
-    let reader = std::io::BufReader::new(file);
-    let parsed: GenesisFile = serde_json::from_reader(reader)?;
+pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> { unreachable!() 
 
-    Ok(parsed)
+
+
+
+
 }
 
 #[cfg(test)]

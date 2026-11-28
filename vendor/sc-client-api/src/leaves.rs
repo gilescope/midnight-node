@@ -76,9 +76,9 @@ where
 	N: std::fmt::Debug + Copy + AtLeast32Bit + Decode + Encode,
 {
 	/// Construct a new, blank leaf set.
-	pub fn new() -> Self {
-		Self { storage: BTreeMap::new() }
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Read the leaf list from the DB, using given prefix for keys.
 	pub fn read_from_db(db: &dyn Database<DbHash>, column: u32, prefix: &[u8]) -> Result<Self> {
@@ -128,25 +128,25 @@ where
 		hash: H,
 		number: N,
 		parent_hash: Option<H>,
-	) -> Option<RemoveOutcome<H, N>> {
-		let number = Reverse(number);
+	) -> Option<RemoveOutcome<H, N>> { unreachable!() 
 
-		if !self.remove_leaf(&number, &hash) {
-			return None;
-		}
 
-		let inserted = parent_hash.and_then(|parent_hash| {
-			if number.0 != N::zero() {
-				let parent_number = Reverse(number.0 - N::one());
-				self.insert_leaf(parent_number, parent_hash.clone());
-				Some(parent_hash)
-			} else {
-				None
-			}
-		});
 
-		Some(RemoveOutcome { inserted, removed: LeafSetItem { hash, number } })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove all leaves displaced by the last block finalization.
 	pub fn remove_displaced_leaves<I>(&mut self, displaced_leaves: FinalizationOutcome<I, H, N>)
@@ -164,9 +164,9 @@ where
 	/// `Displaced` objects that have returned by previous method calls
 	/// should be passed to via the appropriate methods. Otherwise,
 	/// the on-disk state may get out of sync with in-memory state.
-	pub fn undo(&mut self) -> Undo<'_, H, N> {
-		Undo { inner: self }
-	}
+	pub fn undo(&mut self) -> Undo<'_, H, N> { unreachable!() 
+
+}
 
 	/// Revert to the given block height by dropping all leaves in the leaf set
 	/// with a block number higher than the target.
@@ -226,11 +226,11 @@ where
 	}
 
 	/// Check if given block is a leaf.
-	pub fn contains(&self, number: N, hash: H) -> bool {
-		self.storage
-			.get(&Reverse(number))
-			.map_or(false, |hashes| hashes.contains(&hash))
-	}
+	pub fn contains(&self, number: N, hash: H) -> bool { unreachable!() 
+
+
+
+}
 
 	fn insert_leaf(&mut self, number: Reverse<N>, hash: H) {
 		self.storage.entry(number).or_insert_with(Vec::new).push(hash);
@@ -282,34 +282,34 @@ where
 {
 	/// Undo an imported block by providing the import operation outcome.
 	/// No additional operations should be performed between import and undo.
-	pub fn undo_import(&mut self, outcome: ImportOutcome<H, N>) {
-		if let Some(removed_hash) = outcome.removed {
-			let removed_number = Reverse(outcome.inserted.number.0 - N::one());
-			self.inner.insert_leaf(removed_number, removed_hash);
-		}
-		self.inner.remove_leaf(&outcome.inserted.number, &outcome.inserted.hash);
-	}
+	pub fn undo_import(&mut self, outcome: ImportOutcome<H, N>) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Undo a removed block by providing the displaced leaf.
 	/// No additional operations should be performed between remove and undo.
-	pub fn undo_remove(&mut self, outcome: RemoveOutcome<H, N>) {
-		if let Some(inserted_hash) = outcome.inserted {
-			let inserted_number = Reverse(outcome.removed.number.0 - N::one());
-			self.inner.remove_leaf(&inserted_number, &inserted_hash);
-		}
-		self.inner.insert_leaf(outcome.removed.number, outcome.removed.hash);
-	}
+	pub fn undo_remove(&mut self, outcome: RemoveOutcome<H, N>) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Undo a finalization operation by providing the displaced leaves.
 	/// No additional operations should be performed between finalization and undo.
 	pub fn undo_finalization<I>(&mut self, outcome: FinalizationOutcome<I, H, N>)
 	where
 		I: Iterator<Item = (N, H)>,
-	{
-		for (number, hash) in outcome.removed {
-			self.inner.storage.entry(Reverse(number)).or_default().push(hash);
-		}
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

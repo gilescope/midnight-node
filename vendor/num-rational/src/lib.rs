@@ -83,9 +83,9 @@ impl<T> Ratio<T> {
 
     /// Deconstructs a `Ratio` into its numerator and denominator.
     #[inline]
-    pub fn into_raw(self) -> (T, T) {
-        (self.numer, self.denom)
-    }
+    pub fn into_raw(self) -> (T, T) { unreachable!() 
+
+}
 
     /// Gets an immutable reference to the numerator.
     #[inline]
@@ -119,15 +119,15 @@ impl<T: Clone + Integer> Ratio<T> {
 
     /// Converts to an integer, rounding towards zero.
     #[inline]
-    pub fn to_integer(&self) -> T {
-        self.trunc().numer
-    }
+    pub fn to_integer(&self) -> T { unreachable!() 
+
+}
 
     /// Returns true if the rational number is an integer (denominator is 1).
     #[inline]
-    pub fn is_integer(&self) -> bool {
-        self.denom.is_one()
-    }
+    pub fn is_integer(&self) -> bool { unreachable!() 
+
+}
 
     /// Puts self into lowest terms, with `denom` > 0.
     ///
@@ -174,111 +174,111 @@ impl<T: Clone + Integer> Ratio<T> {
     /// method of procuring a non-reduced fraction is through `new_raw`.
     ///
     /// **Panics if `denom` is zero.**
-    pub fn reduced(&self) -> Ratio<T> {
-        let mut ret = self.clone();
-        ret.reduce();
-        ret
-    }
+    pub fn reduced(&self) -> Ratio<T> { unreachable!() 
+
+
+
+}
 
     /// Returns the reciprocal.
     ///
     /// **Panics if the `Ratio` is zero.**
     #[inline]
-    pub fn recip(&self) -> Ratio<T> {
-        self.clone().into_recip()
-    }
+    pub fn recip(&self) -> Ratio<T> { unreachable!() 
+
+}
 
     #[inline]
-    fn into_recip(self) -> Ratio<T> {
-        match self.numer.cmp(&T::zero()) {
-            cmp::Ordering::Equal => panic!("division by zero"),
-            cmp::Ordering::Greater => Ratio::new_raw(self.denom, self.numer),
-            cmp::Ordering::Less => Ratio::new_raw(T::zero() - self.denom, T::zero() - self.numer),
-        }
-    }
+    fn into_recip(self) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Rounds towards minus infinity.
     #[inline]
-    pub fn floor(&self) -> Ratio<T> {
-        if *self < Zero::zero() {
-            let one: T = One::one();
-            Ratio::from_integer(
-                (self.numer.clone() - self.denom.clone() + one) / self.denom.clone(),
-            )
-        } else {
-            Ratio::from_integer(self.numer.clone() / self.denom.clone())
-        }
-    }
+    pub fn floor(&self) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Rounds towards plus infinity.
     #[inline]
-    pub fn ceil(&self) -> Ratio<T> {
-        if *self < Zero::zero() {
-            Ratio::from_integer(self.numer.clone() / self.denom.clone())
-        } else {
-            let one: T = One::one();
-            Ratio::from_integer(
-                (self.numer.clone() + self.denom.clone() - one) / self.denom.clone(),
-            )
-        }
-    }
+    pub fn ceil(&self) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Rounds to the nearest integer. Rounds half-way cases away from zero.
     #[inline]
-    pub fn round(&self) -> Ratio<T> {
-        let zero: Ratio<T> = Zero::zero();
-        let one: T = One::one();
-        let two: T = one.clone() + one.clone();
+    pub fn round(&self) -> Ratio<T> { unreachable!() 
 
-        // Find unsigned fractional part of rational number
-        let mut fractional = self.fract();
-        if fractional < zero {
-            fractional = zero - fractional
-        };
 
-        // The algorithm compares the unsigned fractional part with 1/2, that
-        // is, a/b >= 1/2, or a >= b/2. For odd denominators, we use
-        // a >= (b/2)+1. This avoids overflow issues.
-        let half_or_larger = if fractional.denom.is_even() {
-            fractional.numer >= fractional.denom / two
-        } else {
-            fractional.numer >= (fractional.denom / two) + one
-        };
 
-        if half_or_larger {
-            let one: Ratio<T> = One::one();
-            if *self >= Zero::zero() {
-                self.trunc() + one
-            } else {
-                self.trunc() - one
-            }
-        } else {
-            self.trunc()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Rounds towards zero.
     #[inline]
-    pub fn trunc(&self) -> Ratio<T> {
-        Ratio::from_integer(self.numer.clone() / self.denom.clone())
-    }
+    pub fn trunc(&self) -> Ratio<T> { unreachable!() 
+
+}
 
     /// Returns the fractional part of a number, with division rounded towards zero.
     ///
     /// Satisfies `self == self.trunc() + self.fract()`.
     #[inline]
-    pub fn fract(&self) -> Ratio<T> {
-        Ratio::new_raw(self.numer.clone() % self.denom.clone(), self.denom.clone())
-    }
+    pub fn fract(&self) -> Ratio<T> { unreachable!() 
+
+}
 
     /// Raises the `Ratio` to the power of an exponent.
     #[inline]
     pub fn pow(&self, expon: i32) -> Ratio<T>
     where
         for<'a> &'a T: Pow<u32, Output = T>,
-    {
-        Pow::pow(self, expon)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "num-bigint")]
@@ -308,9 +308,9 @@ impl Ratio<BigInt> {
 
 impl<T: Clone + Integer> Default for Ratio<T> {
     /// Returns zero
-    fn default() -> Self {
-        Ratio::zero()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // From integer
@@ -318,9 +318,9 @@ impl<T> From<T> for Ratio<T>
 where
     T: Clone + Integer,
 {
-    fn from(x: T) -> Ratio<T> {
-        Ratio::from_integer(x)
-    }
+    fn from(x: T) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 // From pair (through the `new` constructor)
@@ -328,9 +328,9 @@ impl<T> From<(T, T)> for Ratio<T>
 where
     T: Clone + Integer,
 {
-    fn from(pair: (T, T)) -> Ratio<T> {
-        Ratio::new(pair.0, pair.1)
-    }
+    fn from(pair: (T, T)) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 // Comparisons
@@ -393,9 +393,9 @@ impl<T: Clone + Integer> Ord for Ratio<T> {
 
 impl<T: Clone + Integer> PartialOrd for Ratio<T> {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Integer> PartialEq for Ratio<T> {
@@ -410,19 +410,19 @@ impl<T: Clone + Integer> Eq for Ratio<T> {}
 // NB: We can't just `#[derive(Hash)]`, because it needs to agree
 // with `Eq` even for non-reduced ratios.
 impl<T: Clone + Integer + Hash> Hash for Ratio<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        recurse(&self.numer, &self.denom, state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        fn recurse<T: Integer + Hash, H: Hasher>(numer: &T, denom: &T, state: &mut H) {
-            if !denom.is_zero() {
-                let (int, rem) = numer.div_mod_floor(denom);
-                int.hash(state);
-                recurse(denom, &rem, state);
-            } else {
-                denom.hash(state);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod iter_sum_product {
@@ -435,36 +435,36 @@ mod iter_sum_product {
         fn sum<I>(iter: I) -> Self
         where
             I: Iterator<Item = Ratio<T>>,
-        {
-            iter.fold(Self::zero(), |sum, num| sum + num)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'a, T: Integer + Clone> Sum<&'a Ratio<T>> for Ratio<T> {
         fn sum<I>(iter: I) -> Self
         where
             I: Iterator<Item = &'a Ratio<T>>,
-        {
-            iter.fold(Self::zero(), |sum, num| sum + num)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<T: Integer + Clone> Product for Ratio<T> {
         fn product<I>(iter: I) -> Self
         where
             I: Iterator<Item = Ratio<T>>,
-        {
-            iter.fold(Self::one(), |prod, num| prod * num)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'a, T: Integer + Clone> Product<&'a Ratio<T>> for Ratio<T> {
         fn product<I>(iter: I) -> Self
         where
             I: Iterator<Item = &'a Ratio<T>>,
-        {
-            iter.fold(Self::one(), |prod, num| prod * num)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -476,116 +476,116 @@ mod opassign {
     use num_traits::NumAssign;
 
     impl<T: Clone + Integer + NumAssign> AddAssign for Ratio<T> {
-        fn add_assign(&mut self, other: Ratio<T>) {
-            if self.denom == other.denom {
-                self.numer += other.numer
-            } else {
-                let lcm = self.denom.lcm(&other.denom);
-                let lhs_numer = self.numer.clone() * (lcm.clone() / self.denom.clone());
-                let rhs_numer = other.numer * (lcm.clone() / other.denom);
-                self.numer = lhs_numer + rhs_numer;
-                self.denom = lcm;
-            }
-            self.reduce();
-        }
+        fn add_assign(&mut self, other: Ratio<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     // (a/b) / (c/d) = (a/gcd_ac)*(d/gcd_bd) / ((c/gcd_ac)*(b/gcd_bd))
     impl<T: Clone + Integer + NumAssign> DivAssign for Ratio<T> {
-        fn div_assign(&mut self, other: Ratio<T>) {
-            let gcd_ac = self.numer.gcd(&other.numer);
-            let gcd_bd = self.denom.gcd(&other.denom);
-            self.numer /= gcd_ac.clone();
-            self.numer *= other.denom / gcd_bd.clone();
-            self.denom /= gcd_bd;
-            self.denom *= other.numer / gcd_ac;
-            self.reduce(); // TODO: remove this line. see #8.
-        }
+        fn div_assign(&mut self, other: Ratio<T>) { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     // a/b * c/d = (a/gcd_ad)*(c/gcd_bc) / ((d/gcd_ad)*(b/gcd_bc))
     impl<T: Clone + Integer + NumAssign> MulAssign for Ratio<T> {
-        fn mul_assign(&mut self, other: Ratio<T>) {
-            let gcd_ad = self.numer.gcd(&other.denom);
-            let gcd_bc = self.denom.gcd(&other.numer);
-            self.numer /= gcd_ad.clone();
-            self.numer *= other.numer / gcd_bc.clone();
-            self.denom /= gcd_bc;
-            self.denom *= other.denom / gcd_ad;
-            self.reduce(); // TODO: remove this line. see #8.
-        }
+        fn mul_assign(&mut self, other: Ratio<T>) { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl<T: Clone + Integer + NumAssign> RemAssign for Ratio<T> {
-        fn rem_assign(&mut self, other: Ratio<T>) {
-            if self.denom == other.denom {
-                self.numer %= other.numer
-            } else {
-                let lcm = self.denom.lcm(&other.denom);
-                let lhs_numer = self.numer.clone() * (lcm.clone() / self.denom.clone());
-                let rhs_numer = other.numer * (lcm.clone() / other.denom);
-                self.numer = lhs_numer % rhs_numer;
-                self.denom = lcm;
-            }
-            self.reduce();
-        }
+        fn rem_assign(&mut self, other: Ratio<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<T: Clone + Integer + NumAssign> SubAssign for Ratio<T> {
-        fn sub_assign(&mut self, other: Ratio<T>) {
-            if self.denom == other.denom {
-                self.numer -= other.numer
-            } else {
-                let lcm = self.denom.lcm(&other.denom);
-                let lhs_numer = self.numer.clone() * (lcm.clone() / self.denom.clone());
-                let rhs_numer = other.numer * (lcm.clone() / other.denom);
-                self.numer = lhs_numer - rhs_numer;
-                self.denom = lcm;
-            }
-            self.reduce();
-        }
+        fn sub_assign(&mut self, other: Ratio<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     // a/b + c/1 = (a*1 + b*c) / (b*1) = (a + b*c) / b
     impl<T: Clone + Integer + NumAssign> AddAssign<T> for Ratio<T> {
-        fn add_assign(&mut self, other: T) {
-            self.numer += self.denom.clone() * other;
-            self.reduce();
-        }
+        fn add_assign(&mut self, other: T) { unreachable!() 
+
+
+}
     }
 
     impl<T: Clone + Integer + NumAssign> DivAssign<T> for Ratio<T> {
-        fn div_assign(&mut self, other: T) {
-            let gcd = self.numer.gcd(&other);
-            self.numer /= gcd.clone();
-            self.denom *= other / gcd;
-            self.reduce(); // TODO: remove this line. see #8.
-        }
+        fn div_assign(&mut self, other: T) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T: Clone + Integer + NumAssign> MulAssign<T> for Ratio<T> {
-        fn mul_assign(&mut self, other: T) {
-            let gcd = self.denom.gcd(&other);
-            self.denom /= gcd.clone();
-            self.numer *= other / gcd;
-            self.reduce(); // TODO: remove this line. see #8.
-        }
+        fn mul_assign(&mut self, other: T) { unreachable!() 
+
+
+
+
+}
     }
 
     // a/b % c/1 = (a*1 % b*c) / (b*1) = (a % b*c) / b
     impl<T: Clone + Integer + NumAssign> RemAssign<T> for Ratio<T> {
-        fn rem_assign(&mut self, other: T) {
-            self.numer %= self.denom.clone() * other;
-            self.reduce();
-        }
+        fn rem_assign(&mut self, other: T) { unreachable!() 
+
+
+}
     }
 
     // a/b - c/1 = (a*1 - b*c) / (b*1) = (a - b*c) / b
     impl<T: Clone + Integer + NumAssign> SubAssign<T> for Ratio<T> {
-        fn sub_assign(&mut self, other: T) {
-            self.numer -= self.denom.clone() * other;
-            self.reduce();
-        }
+        fn sub_assign(&mut self, other: T) { unreachable!() 
+
+
+}
     }
 
     macro_rules! forward_op_assign {
@@ -704,14 +704,14 @@ where
 {
     type Output = Ratio<T>;
     #[inline]
-    fn mul(self, rhs: Ratio<T>) -> Ratio<T> {
-        let gcd_ad = self.numer.gcd(&rhs.denom);
-        let gcd_bc = self.denom.gcd(&rhs.numer);
-        Ratio::new(
-            self.numer / gcd_ad.clone() * (rhs.numer / gcd_bc.clone()),
-            self.denom / gcd_bc * (rhs.denom / gcd_ad),
-        )
-    }
+    fn mul(self, rhs: Ratio<T>) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 // a/b * c/1 = (a*c) / (b*1) = (a*c) / b
 impl<T> Mul<T> for Ratio<T>
@@ -720,10 +720,10 @@ where
 {
     type Output = Ratio<T>;
     #[inline]
-    fn mul(self, rhs: T) -> Ratio<T> {
-        let gcd = self.denom.gcd(&rhs);
-        Ratio::new(self.numer * (rhs / gcd.clone()), self.denom / gcd)
-    }
+    fn mul(self, rhs: T) -> Ratio<T> { unreachable!() 
+
+
+}
 }
 
 forward_all_binop!(impl Div, div);
@@ -735,14 +735,14 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn div(self, rhs: Ratio<T>) -> Ratio<T> {
-        let gcd_ac = self.numer.gcd(&rhs.numer);
-        let gcd_bd = self.denom.gcd(&rhs.denom);
-        Ratio::new(
-            self.numer / gcd_ac.clone() * (rhs.denom / gcd_bd.clone()),
-            self.denom / gcd_bd * (rhs.numer / gcd_ac),
-        )
-    }
+    fn div(self, rhs: Ratio<T>) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+
+}
 }
 // (a/b) / (c/1) = (a*1) / (b*c) = a / (b*c)
 impl<T> Div<T> for Ratio<T>
@@ -752,10 +752,10 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn div(self, rhs: T) -> Ratio<T> {
-        let gcd = self.numer.gcd(&rhs);
-        Ratio::new(self.numer / gcd.clone(), self.denom * (rhs / gcd))
-    }
+    fn div(self, rhs: T) -> Ratio<T> { unreachable!() 
+
+
+}
 }
 
 macro_rules! arith_impl {
@@ -796,15 +796,15 @@ where
     T: Clone + Integer + CheckedMul,
 {
     #[inline]
-    fn checked_mul(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> {
-        let gcd_ad = self.numer.gcd(&rhs.denom);
-        let gcd_bc = self.denom.gcd(&rhs.numer);
-        Some(Ratio::new(
-            (self.numer.clone() / gcd_ad.clone())
-                .checked_mul(&(rhs.numer.clone() / gcd_bc.clone()))?,
-            (self.denom.clone() / gcd_bc).checked_mul(&(rhs.denom.clone() / gcd_ad))?,
-        ))
-    }
+    fn checked_mul(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // (a/b) / (c/d) = (a*d)/(b*c)
@@ -813,45 +813,45 @@ where
     T: Clone + Integer + CheckedMul,
 {
     #[inline]
-    fn checked_div(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> {
-        if rhs.is_zero() {
-            return None;
-        }
-        let (numer, denom) = if self.denom == rhs.denom {
-            (self.numer.clone(), rhs.numer.clone())
-        } else if self.numer == rhs.numer {
-            (rhs.denom.clone(), self.denom.clone())
-        } else {
-            let gcd_ac = self.numer.gcd(&rhs.numer);
-            let gcd_bd = self.denom.gcd(&rhs.denom);
-            (
-                (self.numer.clone() / gcd_ac.clone())
-                    .checked_mul(&(rhs.denom.clone() / gcd_bd.clone()))?,
-                (self.denom.clone() / gcd_bd).checked_mul(&(rhs.numer.clone() / gcd_ac))?,
-            )
-        };
-        // Manual `reduce()`, avoiding sharp edges
-        if denom.is_zero() {
-            None
-        } else if numer.is_zero() {
-            Some(Self::zero())
-        } else if numer == denom {
-            Some(Self::one())
-        } else {
-            let g = numer.gcd(&denom);
-            let numer = numer / g.clone();
-            let denom = denom / g;
-            let raw = if denom < T::zero() {
-                // We need to keep denom positive, but 2's-complement MIN may
-                // overflow negation -- instead we can check multiplying -1.
-                let n1 = T::zero() - T::one();
-                Ratio::new_raw(numer.checked_mul(&n1)?, denom.checked_mul(&n1)?)
-            } else {
-                Ratio::new_raw(numer, denom)
-            };
-            Some(raw)
-        }
-    }
+    fn checked_div(&self, rhs: &Ratio<T>) -> Option<Ratio<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // As arith_impl! but for Checked{Add,Sub} traits
@@ -883,9 +883,9 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn neg(self) -> Ratio<T> {
-        Ratio::new_raw(-self.numer, self.denom)
-    }
+    fn neg(self) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Neg for &'a Ratio<T>
@@ -895,9 +895,9 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn neg(self) -> Ratio<T> {
-        -self.clone()
-    }
+    fn neg(self) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 impl<T> Inv for Ratio<T>
@@ -907,9 +907,9 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn inv(self) -> Ratio<T> {
-        self.recip()
-    }
+    fn inv(self) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Inv for &'a Ratio<T>
@@ -919,9 +919,9 @@ where
     type Output = Ratio<T>;
 
     #[inline]
-    fn inv(self) -> Ratio<T> {
-        self.recip()
-    }
+    fn inv(self) -> Ratio<T> { unreachable!() 
+
+}
 }
 
 // Constants
@@ -936,9 +936,9 @@ impl<T: Clone + Integer + ConstZero + ConstOne> ConstZero for Ratio<T> {
 
 impl<T: Clone + Integer> Zero for Ratio<T> {
     #[inline]
-    fn zero() -> Ratio<T> {
-        Ratio::new_raw(Zero::zero(), One::one())
-    }
+    fn zero() -> Ratio<T> { unreachable!() 
+
+}
 
     #[inline]
     fn is_zero(&self) -> bool {
@@ -946,10 +946,10 @@ impl<T: Clone + Integer> Zero for Ratio<T> {
     }
 
     #[inline]
-    fn set_zero(&mut self) {
-        self.numer.set_zero();
-        self.denom.set_one();
-    }
+    fn set_zero(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T: ConstOne> Ratio<T> {
@@ -963,14 +963,14 @@ impl<T: Clone + Integer + ConstOne> ConstOne for Ratio<T> {
 
 impl<T: Clone + Integer> One for Ratio<T> {
     #[inline]
-    fn one() -> Ratio<T> {
-        Ratio::new_raw(One::one(), One::one())
-    }
+    fn one() -> Ratio<T> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_one(&self) -> bool {
-        self.numer == self.denom
-    }
+    fn is_one(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn set_one(&mut self) {
@@ -983,71 +983,71 @@ impl<T: Clone + Integer> Num for Ratio<T> {
     type FromStrRadixErr = ParseRatioError;
 
     /// Parses `numer/denom` where the numbers are in base `radix`.
-    fn from_str_radix(s: &str, radix: u32) -> Result<Ratio<T>, ParseRatioError> {
-        if s.splitn(2, '/').count() == 2 {
-            let mut parts = s.splitn(2, '/').map(|ss| {
-                T::from_str_radix(ss, radix).map_err(|_| ParseRatioError {
-                    kind: RatioErrorKind::ParseError,
-                })
-            });
-            let numer: T = parts.next().unwrap()?;
-            let denom: T = parts.next().unwrap()?;
-            if denom.is_zero() {
-                Err(ParseRatioError {
-                    kind: RatioErrorKind::ZeroDenominator,
-                })
-            } else {
-                Ok(Ratio::new(numer, denom))
-            }
-        } else {
-            Err(ParseRatioError {
-                kind: RatioErrorKind::ParseError,
-            })
-        }
-    }
+    fn from_str_radix(s: &str, radix: u32) -> Result<Ratio<T>, ParseRatioError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer + Signed> Signed for Ratio<T> {
     #[inline]
-    fn abs(&self) -> Ratio<T> {
-        if self.is_negative() {
-            -self.clone()
-        } else {
-            self.clone()
-        }
-    }
+    fn abs(&self) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn abs_sub(&self, other: &Ratio<T>) -> Ratio<T> {
-        if *self <= *other {
-            Zero::zero()
-        } else {
-            self - other
-        }
-    }
+    fn abs_sub(&self, other: &Ratio<T>) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn signum(&self) -> Ratio<T> {
-        if self.is_positive() {
-            Self::one()
-        } else if self.is_zero() {
-            Self::zero()
-        } else {
-            -Self::one()
-        }
-    }
+    fn signum(&self) -> Ratio<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_positive(&self) -> bool {
-        (self.numer.is_positive() && self.denom.is_positive())
-            || (self.numer.is_negative() && self.denom.is_negative())
-    }
+    fn is_positive(&self) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_negative(&self) -> bool {
-        (self.numer.is_negative() && self.denom.is_positive())
-            || (self.numer.is_positive() && self.denom.is_negative())
-    }
+    fn is_negative(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 // String conversions
@@ -1142,9 +1142,9 @@ impl<T: FromStr + Clone + Integer> FromStr for Ratio<T> {
 }
 
 impl<T> From<Ratio<T>> for (T, T) {
-    fn from(val: Ratio<T>) -> Self {
-        (val.numer, val.denom)
-    }
+    fn from(val: Ratio<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1155,9 +1155,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        (self.numer(), self.denom()).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -1168,19 +1168,19 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        use serde::de::Error;
-        use serde::de::Unexpected;
-        let (numer, denom): (T, T) = serde::Deserialize::deserialize(deserializer)?;
-        if denom.is_zero() {
-            Err(Error::invalid_value(
-                Unexpected::Signed(0),
-                &"a ratio with non-zero denominator",
-            ))
-        } else {
-            Ok(Ratio::new_raw(numer, denom))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // FIXME: Bubble up specific errors
@@ -1204,9 +1204,9 @@ impl fmt::Display for ParseRatioError {
 #[cfg(feature = "std")]
 impl Error for ParseRatioError {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        self.kind.description()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl RatioErrorKind {
@@ -1220,29 +1220,29 @@ impl RatioErrorKind {
 
 #[cfg(feature = "num-bigint")]
 impl FromPrimitive for Ratio<BigInt> {
-    fn from_i64(n: i64) -> Option<Self> {
-        Some(Ratio::from_integer(n.into()))
-    }
+    fn from_i64(n: i64) -> Option<Self> { unreachable!() 
 
-    fn from_i128(n: i128) -> Option<Self> {
-        Some(Ratio::from_integer(n.into()))
-    }
+}
 
-    fn from_u64(n: u64) -> Option<Self> {
-        Some(Ratio::from_integer(n.into()))
-    }
+    fn from_i128(n: i128) -> Option<Self> { unreachable!() 
 
-    fn from_u128(n: u128) -> Option<Self> {
-        Some(Ratio::from_integer(n.into()))
-    }
+}
 
-    fn from_f32(n: f32) -> Option<Self> {
-        Ratio::from_float(n)
-    }
+    fn from_u64(n: u64) -> Option<Self> { unreachable!() 
 
-    fn from_f64(n: f64) -> Option<Self> {
-        Ratio::from_float(n)
-    }
+}
+
+    fn from_u128(n: u128) -> Option<Self> { unreachable!() 
+
+}
+
+    fn from_f32(n: f32) -> Option<Self> { unreachable!() 
+
+}
+
+    fn from_f64(n: f64) -> Option<Self> { unreachable!() 
+
+}
 }
 
 macro_rules! from_primitive_integer {
@@ -1290,37 +1290,37 @@ from_primitive_integer!(u128, approximate_float_unsigned);
 from_primitive_integer!(usize, approximate_float_unsigned);
 
 impl<T: Integer + Signed + Bounded + NumCast + Clone> Ratio<T> {
-    pub fn approximate_float<F: FloatCore + NumCast>(f: F) -> Option<Ratio<T>> {
-        // 1/10e-20 < 1/2**32 which seems like a good default, and 30 seems
-        // to work well. Might want to choose something based on the types in the future, e.g.
-        // T::max().recip() and T::bits() or something similar.
-        let epsilon = <F as NumCast>::from(10e-20).expect("Can't convert 10e-20");
-        approximate_float(f, epsilon, 30)
-    }
+    pub fn approximate_float<F: FloatCore + NumCast>(f: F) -> Option<Ratio<T>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Integer + Unsigned + Bounded + NumCast + Clone> Ratio<T> {
-    pub fn approximate_float_unsigned<F: FloatCore + NumCast>(f: F) -> Option<Ratio<T>> {
-        // 1/10e-20 < 1/2**32 which seems like a good default, and 30 seems
-        // to work well. Might want to choose something based on the types in the future, e.g.
-        // T::max().recip() and T::bits() or something similar.
-        let epsilon = <F as NumCast>::from(10e-20).expect("Can't convert 10e-20");
-        approximate_float_unsigned(f, epsilon, 30)
-    }
+    pub fn approximate_float_unsigned<F: FloatCore + NumCast>(f: F) -> Option<Ratio<T>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn approximate_float<T, F>(val: F, max_error: F, max_iterations: usize) -> Option<Ratio<T>>
 where
     T: Integer + Signed + Bounded + NumCast + Clone,
     F: FloatCore + NumCast,
-{
-    let negative = val.is_sign_negative();
-    let abs_val = val.abs();
+{ unreachable!() 
 
-    let r = approximate_float_unsigned(abs_val, max_error, max_iterations)?;
 
-    // Make negative again if needed
-    Some(if negative { r.neg() } else { r })
+
+
+
+
+
 }
 
 // No Unsigned constraint because this also works on positive integers and is called
@@ -1329,91 +1329,91 @@ fn approximate_float_unsigned<T, F>(val: F, max_error: F, max_iterations: usize)
 where
     T: Integer + Bounded + NumCast + Clone,
     F: FloatCore + NumCast,
-{
-    // Continued fractions algorithm
-    // https://web.archive.org/web/20200629111319/http://mathforum.org:80/dr.math/faq/faq.fractions.html#decfrac
+{ unreachable!() 
 
-    if val < F::zero() || val.is_nan() {
-        return None;
-    }
 
-    let mut q = val;
-    let mut n0 = T::zero();
-    let mut d0 = T::one();
-    let mut n1 = T::one();
-    let mut d1 = T::zero();
 
-    let t_max = T::max_value();
-    let t_max_f = <F as NumCast>::from(t_max.clone())?;
 
-    // 1/epsilon > T::MAX
-    let epsilon = t_max_f.recip();
 
-    // Overflow
-    if q > t_max_f {
-        return None;
-    }
 
-    for _ in 0..max_iterations {
-        let a = match <T as NumCast>::from(q) {
-            None => break,
-            Some(a) => a,
-        };
 
-        let a_f = match <F as NumCast>::from(a.clone()) {
-            None => break,
-            Some(a_f) => a_f,
-        };
-        let f = q - a_f;
 
-        // Prevent overflow
-        if !a.is_zero()
-            && (n1 > t_max.clone() / a.clone()
-                || d1 > t_max.clone() / a.clone()
-                || a.clone() * n1.clone() > t_max.clone() - n0.clone()
-                || a.clone() * d1.clone() > t_max.clone() - d0.clone())
-        {
-            break;
-        }
 
-        let n = a.clone() * n1.clone() + n0.clone();
-        let d = a.clone() * d1.clone() + d0.clone();
 
-        n0 = n1;
-        d0 = d1;
-        n1 = n.clone();
-        d1 = d.clone();
 
-        // Simplify fraction. Doing so here instead of at the end
-        // allows us to get closer to the target value without overflows
-        let g = Integer::gcd(&n1, &d1);
-        if !g.is_zero() {
-            n1 = n1 / g.clone();
-            d1 = d1 / g.clone();
-        }
 
-        // Close enough?
-        let (n_f, d_f) = match (<F as NumCast>::from(n), <F as NumCast>::from(d)) {
-            (Some(n_f), Some(d_f)) => (n_f, d_f),
-            _ => break,
-        };
-        if (n_f / d_f - val).abs() < max_error {
-            break;
-        }
 
-        // Prevent division by ~0
-        if f < epsilon {
-            break;
-        }
-        q = f.recip();
-    }
 
-    // Overflow
-    if d1.is_zero() {
-        return None;
-    }
 
-    Some(Ratio::new(n1, d1))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "num-bigint"))]
@@ -1497,40 +1497,40 @@ to_primitive_64!(usize isize);
 
 #[cfg(feature = "num-bigint")]
 impl<T: Clone + Integer + ToPrimitive + ToBigInt> ToPrimitive for Ratio<T> {
-    fn to_i64(&self) -> Option<i64> {
-        self.to_integer().to_i64()
-    }
+    fn to_i64(&self) -> Option<i64> { unreachable!() 
 
-    fn to_i128(&self) -> Option<i128> {
-        self.to_integer().to_i128()
-    }
+}
 
-    fn to_u64(&self) -> Option<u64> {
-        self.to_integer().to_u64()
-    }
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
 
-    fn to_u128(&self) -> Option<u128> {
-        self.to_integer().to_u128()
-    }
+}
 
-    fn to_f64(&self) -> Option<f64> {
-        let float = match (self.numer.to_i64(), self.denom.to_i64()) {
-            (Some(numer), Some(denom)) => ratio_to_f64(
-                <i128 as From<_>>::from(numer),
-                <i128 as From<_>>::from(denom),
-            ),
-            _ => {
-                let numer: BigInt = self.numer.to_bigint()?;
-                let denom: BigInt = self.denom.to_bigint()?;
-                ratio_to_f64(numer, denom)
-            }
-        };
-        if float.is_nan() {
-            None
-        } else {
-            Some(float)
-        }
-    }
+    fn to_u64(&self) -> Option<u64> { unreachable!() 
+
+}
+
+    fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+}
+
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 trait Bits {
@@ -1539,15 +1539,15 @@ trait Bits {
 
 #[cfg(feature = "num-bigint")]
 impl Bits for BigInt {
-    fn bits(&self) -> u64 {
-        self.bits()
-    }
+    fn bits(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Bits for i128 {
-    fn bits(&self) -> u64 {
-        (128 - self.wrapping_abs().leading_zeros()).into()
-    }
+    fn bits(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// Converts a ratio of `T` to an f64.
@@ -1557,161 +1557,161 @@ impl Bits for i128 {
 fn ratio_to_f64<T: Bits + Clone + Integer + Signed + ShlAssign<usize> + ToPrimitive>(
     numer: T,
     denom: T,
-) -> f64 {
-    use core::f64::{INFINITY, MANTISSA_DIGITS, MAX_EXP, MIN_EXP, RADIX};
+) -> f64 { unreachable!() 
 
-    assert_eq!(
-        RADIX, 2,
-        "only floating point implementations with radix 2 are supported"
-    );
 
-    // Inclusive upper and lower bounds to the range of exactly-representable ints in an f64.
-    const MAX_EXACT_INT: i64 = 1i64 << MANTISSA_DIGITS;
-    const MIN_EXACT_INT: i64 = -MAX_EXACT_INT;
 
-    let flo_sign = numer.signum().to_f64().unwrap() / denom.signum().to_f64().unwrap();
-    if !flo_sign.is_normal() {
-        return flo_sign;
-    }
 
-    // Fast track: both sides can losslessly be converted to f64s. In this case, letting the
-    // FPU do the job is faster and easier. In any other case, converting to f64s may lead
-    // to an inexact result: https://stackoverflow.com/questions/56641441/.
-    if let (Some(n), Some(d)) = (numer.to_i64(), denom.to_i64()) {
-        let exact = MIN_EXACT_INT..=MAX_EXACT_INT;
-        if exact.contains(&n) && exact.contains(&d) {
-            return n.to_f64().unwrap() / d.to_f64().unwrap();
-        }
-    }
 
-    // Otherwise, the goal is to obtain a quotient with at least 55 bits. 53 of these bits will
-    // be used as the mantissa of the resulting float, and the remaining two are for rounding.
-    // There's an error of up to 1 on the number of resulting bits, so we may get either 55 or
-    // 56 bits.
-    let mut numer = numer.abs();
-    let mut denom = denom.abs();
-    let (is_diff_positive, absolute_diff) = match numer.bits().checked_sub(denom.bits()) {
-        Some(diff) => (true, diff),
-        None => (false, denom.bits() - numer.bits()),
-    };
 
-    // Filter out overflows and underflows. After this step, the signed difference fits in an
-    // isize.
-    if is_diff_positive && absolute_diff > MAX_EXP as u64 {
-        return INFINITY * flo_sign;
-    }
-    if !is_diff_positive && absolute_diff > -MIN_EXP as u64 + MANTISSA_DIGITS as u64 + 1 {
-        return 0.0 * flo_sign;
-    }
-    let diff = if is_diff_positive {
-        absolute_diff.to_isize().unwrap()
-    } else {
-        -absolute_diff.to_isize().unwrap()
-    };
 
-    // Shift is chosen so that the quotient will have 55 or 56 bits. The exception is if the
-    // quotient is going to be subnormal, in which case it may have fewer bits.
-    let shift: isize = diff.max(MIN_EXP as isize) - MANTISSA_DIGITS as isize - 2;
-    if shift >= 0 {
-        denom <<= shift as usize
-    } else {
-        numer <<= -shift as usize
-    };
 
-    let (quotient, remainder) = numer.div_rem(&denom);
 
-    // This is guaranteed to fit since we've set up quotient to be at most 56 bits.
-    let mut quotient = quotient.to_u64().unwrap();
-    let n_rounding_bits = {
-        let quotient_bits = 64 - quotient.leading_zeros() as isize;
-        let subnormal_bits = MIN_EXP as isize - shift;
-        quotient_bits.max(subnormal_bits) - MANTISSA_DIGITS as isize
-    } as usize;
-    debug_assert!(n_rounding_bits == 2 || n_rounding_bits == 3);
-    let rounding_bit_mask = (1u64 << n_rounding_bits) - 1;
 
-    // Round to 53 bits with round-to-even. For rounding, we need to take into account both
-    // our rounding bits and the division's remainder.
-    let ls_bit = quotient & (1u64 << n_rounding_bits) != 0;
-    let ms_rounding_bit = quotient & (1u64 << (n_rounding_bits - 1)) != 0;
-    let ls_rounding_bits = quotient & (rounding_bit_mask >> 1) != 0;
-    if ms_rounding_bit && (ls_bit || ls_rounding_bits || !remainder.is_zero()) {
-        quotient += 1u64 << n_rounding_bits;
-    }
-    quotient &= !rounding_bit_mask;
 
-    // The quotient is guaranteed to be exactly representable as it's now 53 bits + 2 or 3
-    // trailing zeros, so there is no risk of a rounding error here.
-    let q_float = quotient as f64 * flo_sign;
-    ldexp(q_float, shift as i32)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Multiply `x` by 2 to the power of `exp`. Returns an accurate result even if `2^exp` is not
 /// representable.
-fn ldexp(x: f64, exp: i32) -> f64 {
-    use core::f64::{INFINITY, MANTISSA_DIGITS, MAX_EXP, RADIX};
+fn ldexp(x: f64, exp: i32) -> f64 { unreachable!() 
 
-    assert_eq!(
-        RADIX, 2,
-        "only floating point implementations with radix 2 are supported"
-    );
 
-    const EXPONENT_MASK: u64 = 0x7ff << 52;
-    const MAX_UNSIGNED_EXPONENT: i32 = 0x7fe;
-    const MIN_SUBNORMAL_POWER: i32 = MANTISSA_DIGITS as i32;
 
-    if x.is_zero() || x.is_infinite() || x.is_nan() {
-        return x;
-    }
 
-    // Filter out obvious over / underflows to make sure the resulting exponent fits in an isize.
-    if exp > 3 * MAX_EXP {
-        return INFINITY * x.signum();
-    } else if exp < -3 * MAX_EXP {
-        return 0.0 * x.signum();
-    }
 
-    // curr_exp is the x's *biased* exponent, and is in the [-54, MAX_UNSIGNED_EXPONENT] range.
-    let (bits, curr_exp) = if !x.is_normal() {
-        // If x is subnormal, we make it normal by multiplying by 2^53. This causes no loss of
-        // precision or rounding.
-        let normal_x = x * 2f64.powi(MIN_SUBNORMAL_POWER);
-        let bits = normal_x.to_bits();
-        // This cast is safe because the exponent is at most 0x7fe, which fits in an i32.
-        (
-            bits,
-            ((bits & EXPONENT_MASK) >> 52) as i32 - MIN_SUBNORMAL_POWER,
-        )
-    } else {
-        let bits = x.to_bits();
-        let curr_exp = (bits & EXPONENT_MASK) >> 52;
-        // This cast is safe because the exponent is at most 0x7fe, which fits in an i32.
-        (bits, curr_exp as i32)
-    };
 
-    // The addition can't overflow because exponent is between 0 and 0x7fe, and exp is between
-    // -2*MAX_EXP and 2*MAX_EXP.
-    let new_exp = curr_exp + exp;
 
-    if new_exp > MAX_UNSIGNED_EXPONENT {
-        INFINITY * x.signum()
-    } else if new_exp > 0 {
-        // Normal case: exponent is not too large nor subnormal.
-        let new_bits = (bits & !EXPONENT_MASK) | ((new_exp as u64) << 52);
-        f64::from_bits(new_bits)
-    } else if new_exp >= -(MANTISSA_DIGITS as i32) {
-        // Result is subnormal but may not be zero.
-        // In this case, we increase the exponent by 54 to make it normal, then multiply the end
-        // result by 2^-53. This results in a single multiplication with no prior rounding error,
-        // so there is no risk of double rounding.
-        let new_exp = new_exp + MIN_SUBNORMAL_POWER;
-        debug_assert!(new_exp >= 0);
-        let new_bits = (bits & !EXPONENT_MASK) | ((new_exp as u64) << 52);
-        f64::from_bits(new_bits) * 2f64.powi(-MIN_SUBNORMAL_POWER)
-    } else {
-        // Result is zero.
-        return 0.0 * x.signum();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

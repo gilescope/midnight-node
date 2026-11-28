@@ -85,9 +85,9 @@ impl<'a, B: Flags> fmt::Display for AsDisplay<'a, B>
 where
     B::Bits: WriteHex,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        to_writer(self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /**
@@ -99,41 +99,41 @@ Unknown bits will be retained.
 pub fn from_str<B: Flags>(input: &str) -> Result<B, ParseError>
 where
     B::Bits: ParseHex,
-{
-    let mut parsed_flags = B::empty();
+{ unreachable!() 
 
-    // If the input is empty then return an empty set of flags
-    if input.trim().is_empty() {
-        return Ok(parsed_flags);
-    }
 
-    for flag in input.split('|') {
-        let flag = flag.trim();
 
-        // If the flag is empty then we've got missing input
-        if flag.is_empty() {
-            return Err(ParseError::empty_flag());
-        }
 
-        // If the flag starts with `0x` then it's a hex number
-        // Parse it directly to the underlying bits type
-        let parsed_flag = if let Some(flag) = flag.strip_prefix("0x") {
-            let bits =
-                <B::Bits>::parse_hex(flag).map_err(|_| ParseError::invalid_hex_flag(flag))?;
 
-            B::from_bits_retain(bits)
-        }
-        // Otherwise the flag is a name
-        // The generated flags type will determine whether
-        // or not it's a valid identifier
-        else {
-            B::from_name(flag).ok_or_else(|| ParseError::invalid_named_flag(flag))?
-        };
 
-        parsed_flags.insert(parsed_flag);
-    }
 
-    Ok(parsed_flags)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /**
@@ -142,8 +142,8 @@ Write a flags value as text, ignoring any unknown bits.
 pub fn to_writer_truncate<B: Flags>(flags: &B, writer: impl Write) -> Result<(), fmt::Error>
 where
     B::Bits: WriteHex,
-{
-    to_writer(&B::from_bits_truncate(flags.bits()), writer)
+{ unreachable!() 
+
 }
 
 /**
@@ -155,29 +155,29 @@ Unknown bits will be ignored.
 pub fn from_str_truncate<B: Flags>(input: &str) -> Result<B, ParseError>
 where
     B::Bits: ParseHex,
-{
-    Ok(B::from_bits_truncate(from_str::<B>(input)?.bits()))
+{ unreachable!() 
+
 }
 
 /**
 Write only the contained, defined, named flags in a flags value as text.
 */
-pub fn to_writer_strict<B: Flags>(flags: &B, mut writer: impl Write) -> Result<(), fmt::Error> {
-    // This is a simplified version of `to_writer` that ignores
-    // any bits not corresponding to a named flag
+pub fn to_writer_strict<B: Flags>(flags: &B, mut writer: impl Write) -> Result<(), fmt::Error> { unreachable!() 
 
-    let mut first = true;
-    let mut iter = flags.iter_names();
-    for (name, _) in &mut iter {
-        if !first {
-            writer.write_str(" | ")?;
-        }
 
-        first = false;
-        writer.write_str(name)?;
-    }
 
-    fmt::Result::Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /**
@@ -186,37 +186,37 @@ Parse a flags value from text.
 This function will fail on any names that don't correspond to defined flags.
 This function will fail to parse hex values.
 */
-pub fn from_str_strict<B: Flags>(input: &str) -> Result<B, ParseError> {
-    // This is a simplified version of `from_str` that ignores
-    // any bits not corresponding to a named flag
+pub fn from_str_strict<B: Flags>(input: &str) -> Result<B, ParseError> { unreachable!() 
 
-    let mut parsed_flags = B::empty();
 
-    // If the input is empty then return an empty set of flags
-    if input.trim().is_empty() {
-        return Ok(parsed_flags);
-    }
 
-    for flag in input.split('|') {
-        let flag = flag.trim();
 
-        // If the flag is empty then we've got missing input
-        if flag.is_empty() {
-            return Err(ParseError::empty_flag());
-        }
 
-        // If the flag starts with `0x` then it's a hex number
-        // These aren't supported in the strict parser
-        if flag.starts_with("0x") {
-            return Err(ParseError::invalid_hex_flag("unsupported hex flag value"));
-        }
 
-        let parsed_flag = B::from_name(flag).ok_or_else(|| ParseError::invalid_named_flag(flag))?;
 
-        parsed_flags.insert(parsed_flag);
-    }
 
-    Ok(parsed_flags)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /**
@@ -263,32 +263,32 @@ enum ParseErrorKind {
 
 impl ParseError {
     /// An invalid hex flag was encountered.
-    pub fn invalid_hex_flag(flag: impl fmt::Display) -> Self {
-        let _flag = flag;
+    pub fn invalid_hex_flag(flag: impl fmt::Display) -> Self { unreachable!() 
 
-        let got = {
-            #[cfg(feature = "std")]
-            {
-                _flag.to_string()
-            }
-        };
 
-        ParseError(ParseErrorKind::InvalidHexFlag { got })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// A named flag that doesn't correspond to any on the flags type was encountered.
-    pub fn invalid_named_flag(flag: impl fmt::Display) -> Self {
-        let _flag = flag;
+    pub fn invalid_named_flag(flag: impl fmt::Display) -> Self { unreachable!() 
 
-        let got = {
-            #[cfg(feature = "std")]
-            {
-                _flag.to_string()
-            }
-        };
 
-        ParseError(ParseErrorKind::InvalidNamedFlag { got })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// A hex or named flag wasn't found between separators.
     pub const fn empty_flag() -> Self {
@@ -297,35 +297,35 @@ impl ParseError {
 }
 
 impl fmt::Display for ParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            ParseErrorKind::InvalidNamedFlag { got } => {
-                let _got = got;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                write!(f, "unrecognized named flag")?;
 
-                #[cfg(feature = "std")]
-                {
-                    write!(f, " `{}`", _got)?;
-                }
-            }
-            ParseErrorKind::InvalidHexFlag { got } => {
-                let _got = got;
 
-                write!(f, "invalid hex flag")?;
 
-                #[cfg(feature = "std")]
-                {
-                    write!(f, " `{}`", _got)?;
-                }
-            }
-            ParseErrorKind::EmptyFlag => {
-                write!(f, "encountered empty flag")?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

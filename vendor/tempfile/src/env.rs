@@ -22,17 +22,17 @@ static DEFAULT_TEMPDIR: OnceLock<PathBuf> = OnceLock::new();
 /// where `path` is previously set default temporary directory override.
 ///
 /// **NOTE:** This function does not check if the specified directory exists and/or is writable.
-pub fn override_temp_dir(path: &Path) -> Result<(), PathBuf> {
-    let mut we_set = false;
-    let val = DEFAULT_TEMPDIR.get_or_init(|| {
-        we_set = true;
-        path.to_path_buf()
-    });
-    if we_set {
-        Ok(())
-    } else {
-        Err(val.to_owned())
-    }
+pub fn override_temp_dir(path: &Path) -> Result<(), PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the default temporary directory, used for both temporary directories and files if no

@@ -46,9 +46,9 @@ pub trait Visitor {
     /// Override this method to modify a [`SchemaObject`] and (optionally) its subschemas.
     ///
     /// When overriding this method, you will usually want to call the [`visit_schema_object`] function to visit subschemas.
-    fn visit_schema_object(&mut self, schema: &mut SchemaObject) {
-        visit_schema_object(self, schema)
-    }
+    fn visit_schema_object(&mut self, schema: &mut SchemaObject) { unreachable!() 
+
+}
 }
 
 /// Visits all subschemas of the [`RootSchema`].
@@ -132,31 +132,31 @@ pub struct ReplaceBoolSchemas {
 }
 
 impl Visitor for ReplaceBoolSchemas {
-    fn visit_schema(&mut self, schema: &mut Schema) {
-        visit_schema(self, schema);
+    fn visit_schema(&mut self, schema: &mut Schema) { unreachable!() 
 
-        if let Schema::Bool(b) = *schema {
-            *schema = Schema::Bool(b).into_object().into()
-        }
-    }
 
-    fn visit_schema_object(&mut self, schema: &mut SchemaObject) {
-        if self.skip_additional_properties {
-            if let Some(obj) = &mut schema.object {
-                if let Some(ap) = &obj.additional_properties {
-                    if let Schema::Bool(_) = ap.as_ref() {
-                        let additional_properties = obj.additional_properties.take();
-                        visit_schema_object(self, schema);
-                        schema.object().additional_properties = additional_properties;
 
-                        return;
-                    }
-                }
-            }
-        }
 
-        visit_schema_object(self, schema);
-    }
+
+}
+
+    fn visit_schema_object(&mut self, schema: &mut SchemaObject) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This visitor will restructure JSON Schema objects so that the `$ref` property will never appear alongside any other properties.
@@ -194,19 +194,19 @@ pub struct SetSingleExample {
 }
 
 impl Visitor for SetSingleExample {
-    fn visit_schema_object(&mut self, schema: &mut SchemaObject) {
-        visit_schema_object(self, schema);
+    fn visit_schema_object(&mut self, schema: &mut SchemaObject) { unreachable!() 
 
-        let first_example = schema.metadata.as_mut().and_then(|m| {
-            if self.retain_examples {
-                m.examples.first().cloned()
-            } else {
-                m.examples.drain(..).next()
-            }
-        });
 
-        if let Some(example) = first_example {
-            schema.extensions.insert("example".to_owned(), example);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }

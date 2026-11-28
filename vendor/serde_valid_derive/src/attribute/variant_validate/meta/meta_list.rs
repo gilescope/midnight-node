@@ -7,6 +7,6 @@ pub fn extract_variant_validator_from_meta_list(
     validation_type: MetaListStructValidation,
     _validation: &syn::MetaList,
     _message_format: MessageFormat,
-) -> Result<WithWarnings<Validator>, crate::Errors> {
-    match validation_type {}
+) -> Result<WithWarnings<Validator>, crate::Errors> { unreachable!() 
+
 }

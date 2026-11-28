@@ -184,19 +184,19 @@ impl Write for Formatter {
         self.buf.borrow_mut().write(buf)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.buf.borrow_mut().flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Formatter {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let buf = self.buf.borrow();
-        f.debug_struct("Formatter")
-            .field("buf", &buf)
-            .field("write_style", &self.write_style)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) trait RecordFormat {
@@ -207,9 +207,9 @@ impl<F> RecordFormat for F
 where
     F: Fn(&mut Formatter, &Record<'_>) -> io::Result<()>,
 {
-    fn format(&self, formatter: &mut Formatter, record: &Record<'_>) -> io::Result<()> {
-        (self)(formatter, record)
-    }
+    fn format(&self, formatter: &mut Formatter, record: &Record<'_>) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 pub(crate) type FormatFn = Box<dyn RecordFormat + Sync + Send>;
@@ -305,55 +305,55 @@ impl ConfigurableFormat {
 
 impl ConfigurableFormat {
     /// Whether or not to write the level in the default format.
-    pub fn level(&mut self, write: bool) -> &mut Self {
-        self.level = write;
-        self
-    }
+    pub fn level(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the source file path in the default format.
-    pub fn file(&mut self, write: bool) -> &mut Self {
-        self.source_file = write;
-        self
-    }
+    pub fn file(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the source line number path in the default format.
     ///
     /// Only has effect if `format_file` is also enabled
-    pub fn line_number(&mut self, write: bool) -> &mut Self {
-        self.source_line_number = write;
-        self
-    }
+    pub fn line_number(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the module path in the default format.
-    pub fn module_path(&mut self, write: bool) -> &mut Self {
-        self.module_path = write;
-        self
-    }
+    pub fn module_path(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the target in the default format.
-    pub fn target(&mut self, write: bool) -> &mut Self {
-        self.target = write;
-        self
-    }
+    pub fn target(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the amount of spaces to use to indent multiline log records.
     /// A value of `None` disables any kind of indentation.
-    pub fn indent(&mut self, indent: Option<usize>) -> &mut Self {
-        self.indent = indent;
-        self
-    }
+    pub fn indent(&mut self, indent: Option<usize>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures if timestamp should be included and in what precision.
-    pub fn timestamp(&mut self, timestamp: Option<TimestampPrecision>) -> &mut Self {
-        self.timestamp = timestamp;
-        self
-    }
+    pub fn timestamp(&mut self, timestamp: Option<TimestampPrecision>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the end of line suffix.
-    pub fn suffix(&mut self, suffix: &'static str) -> &mut Self {
-        self.suffix = suffix;
-        self
-    }
+    pub fn suffix(&mut self, suffix: &'static str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the format for structured key/value pairs in the log record
     ///
@@ -369,10 +369,10 @@ impl ConfigurableFormat {
     pub fn key_values<F>(&mut self, format: F) -> &mut Self
     where
         F: Fn(&mut Formatter, &dyn log::kv::Source) -> io::Result<()> + Sync + Send + 'static,
-    {
-        self.kv_format = Some(Box::new(format));
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl Default for ConfigurableFormat {
@@ -605,14 +605,14 @@ impl ConfigurableFormatWriter<'_> {
     }
 
     #[cfg(feature = "kv")]
-    fn write_kv(&mut self, record: &Record<'_>) -> io::Result<()> {
-        let format = self
-            .format
-            .kv_format
-            .as_deref()
-            .unwrap_or(&default_kv_format);
-        format(self.buf, record.key_values())
-    }
+    fn write_kv(&mut self, record: &Record<'_>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

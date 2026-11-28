@@ -53,13 +53,13 @@ impl Number {
     /// ```
     #[inline]
     #[allow(clippy::cast_sign_loss)]
-    pub fn is_i64(&self) -> bool {
-        match self.n {
-            N::PosInt(v) => v <= i64::max_value() as u64,
-            N::NegInt(_) => true,
-            N::Float(_) => false,
-        }
-    }
+    pub fn is_i64(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the `Number` is an integer between zero and `u64::MAX`.
     ///
@@ -85,12 +85,12 @@ impl Number {
     /// # }
     /// ```
     #[inline]
-    pub fn is_u64(&self) -> bool {
-        match self.n {
-            N::PosInt(_) => true,
-            N::NegInt(_) | N::Float(_) => false,
-        }
-    }
+    pub fn is_u64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Number` can be represented by f64.
     ///
@@ -117,12 +117,12 @@ impl Number {
     /// # }
     /// ```
     #[inline]
-    pub fn is_f64(&self) -> bool {
-        match self.n {
-            N::Float(_) => true,
-            N::PosInt(_) | N::NegInt(_) => false,
-        }
-    }
+    pub fn is_f64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If the `Number` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -143,19 +143,19 @@ impl Number {
     /// # }
     /// ```
     #[inline]
-    pub fn as_i64(&self) -> Option<i64> {
-        match self.n {
-            N::PosInt(n) => {
-                if n <= i64::max_value() as u64 {
-                    Some(n as i64)
-                } else {
-                    None
-                }
-            }
-            N::NegInt(n) => Some(n),
-            N::Float(_) => None,
-        }
-    }
+    pub fn as_i64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If the `Number` is an integer, represent it as u64 if possible. Returns
     /// None otherwise.
@@ -175,12 +175,12 @@ impl Number {
     /// # }
     /// ```
     #[inline]
-    pub fn as_u64(&self) -> Option<u64> {
-        match self.n {
-            N::PosInt(n) => Some(n),
-            N::NegInt(_) | N::Float(_) => None,
-        }
-    }
+    pub fn as_u64(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
 
     /// Represents the number as f64 if possible. Returns None otherwise.
     ///
@@ -213,13 +213,13 @@ impl Number {
     /// # }
     /// ```
     #[inline]
-    pub fn as_f64(&self) -> Option<f64> {
-        match self.n {
-            N::PosInt(n) => Some(n as f64),
-            N::NegInt(n) => Some(n as f64),
-            N::Float(n) => Some(n),
-        }
-    }
+    pub fn as_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if this value is NaN and false otherwise.
     ///
@@ -237,12 +237,12 @@ impl Number {
     /// assert!(!Number::from(1).is_nan());
     /// ```
     #[inline]
-    pub fn is_nan(&self) -> bool {
-        match self.n {
-            N::PosInt(_) | N::NegInt(_) => false,
-            N::Float(f) => f.is_nan(),
-        }
-    }
+    pub fn is_nan(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if this value is positive infinity or negative infinity and
     /// false otherwise.
@@ -261,12 +261,12 @@ impl Number {
     /// assert!(!Number::from(1).is_infinite());
     /// ```
     #[inline]
-    pub fn is_infinite(&self) -> bool {
-        match self.n {
-            N::PosInt(_) | N::NegInt(_) => false,
-            N::Float(f) => f.is_infinite(),
-        }
-    }
+    pub fn is_infinite(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if this number is neither infinite nor NaN.
     ///
@@ -284,113 +284,113 @@ impl Number {
     /// assert!(Number::from(1).is_finite());
     /// ```
     #[inline]
-    pub fn is_finite(&self) -> bool {
-        match self.n {
-            N::PosInt(_) | N::NegInt(_) => true,
-            N::Float(f) => f.is_finite(),
-        }
-    }
+    pub fn is_finite(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl Display for Number {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.n {
-            N::PosInt(i) => formatter.write_str(itoa::Buffer::new().format(i)),
-            N::NegInt(i) => formatter.write_str(itoa::Buffer::new().format(i)),
-            N::Float(f) if f.is_nan() => formatter.write_str(".nan"),
-            N::Float(f) if f.is_infinite() => {
-                if f.is_sign_negative() {
-                    formatter.write_str("-.inf")
-                } else {
-                    formatter.write_str(".inf")
-                }
-            }
-            N::Float(f) => formatter.write_str(ryu::Buffer::new().format_finite(f)),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for Number {
     type Err = Error;
 
-    fn from_str(repr: &str) -> Result<Self, Self::Err> {
-        if let Ok(result) = de::visit_int(NumberVisitor, repr) {
-            return result;
-        }
-        if !de::digits_but_not_number(repr) {
-            if let Some(float) = de::parse_f64(repr) {
-                return Ok(float.into());
-            }
-        }
-        Err(error::new(ErrorImpl::FailedToParseNumber))
-    }
+    fn from_str(repr: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for N {
-    fn eq(&self, other: &N) -> bool {
-        match (*self, *other) {
-            (N::PosInt(a), N::PosInt(b)) => a == b,
-            (N::NegInt(a), N::NegInt(b)) => a == b,
-            (N::Float(a), N::Float(b)) => {
-                if a.is_nan() && b.is_nan() {
-                    // YAML only has one NaN;
-                    // the bit representation isn't preserved
-                    true
-                } else {
-                    a == b
-                }
-            }
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &N) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for N {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        match (*self, *other) {
-            (N::Float(a), N::Float(b)) => {
-                if a.is_nan() && b.is_nan() {
-                    // YAML only has one NaN
-                    Some(Ordering::Equal)
-                } else {
-                    a.partial_cmp(&b)
-                }
-            }
-            _ => Some(self.total_cmp(other)),
-        }
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl N {
-    fn total_cmp(&self, other: &Self) -> Ordering {
-        match (*self, *other) {
-            (N::PosInt(a), N::PosInt(b)) => a.cmp(&b),
-            (N::NegInt(a), N::NegInt(b)) => a.cmp(&b),
-            // negint is always less than zero
-            (N::NegInt(_), N::PosInt(_)) => Ordering::Less,
-            (N::PosInt(_), N::NegInt(_)) => Ordering::Greater,
-            (N::Float(a), N::Float(b)) => a.partial_cmp(&b).unwrap_or_else(|| {
-                // arbitrarily sort the NaN last
-                if !a.is_nan() {
-                    Ordering::Less
-                } else if !b.is_nan() {
-                    Ordering::Greater
-                } else {
-                    Ordering::Equal
-                }
-            }),
-            // arbitrarily sort integers below floats
-            // FIXME: maybe something more sensible?
-            (_, N::Float(_)) => Ordering::Less,
-            (N::Float(_), _) => Ordering::Greater,
-        }
-    }
+    fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Number {
-    pub(crate) fn total_cmp(&self, other: &Self) -> Ordering {
-        self.n.total_cmp(&other.n)
-    }
+    pub(crate) fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Serialize for Number {
@@ -398,13 +398,13 @@ impl Serialize for Number {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self.n {
-            N::PosInt(i) => serializer.serialize_u64(i),
-            N::NegInt(i) => serializer.serialize_i64(i),
-            N::Float(f) => serializer.serialize_f64(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct NumberVisitor;
@@ -412,24 +412,24 @@ struct NumberVisitor;
 impl<'de> Visitor<'de> for NumberVisitor {
     type Value = Number;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a number")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_i64<E>(self, value: i64) -> Result<Number, E> {
-        Ok(value.into())
-    }
+    fn visit_i64<E>(self, value: i64) -> Result<Number, E> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_u64<E>(self, value: u64) -> Result<Number, E> {
-        Ok(value.into())
-    }
+    fn visit_u64<E>(self, value: u64) -> Result<Number, E> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_f64<E>(self, value: f64) -> Result<Number, E> {
-        Ok(value.into())
-    }
+    fn visit_f64<E>(self, value: f64) -> Result<Number, E> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Number {
@@ -437,9 +437,9 @@ impl<'de> Deserialize<'de> for Number {
     fn deserialize<D>(deserializer: D) -> Result<Number, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_any(NumberVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserializer<'de> for Number {
@@ -449,13 +449,13 @@ impl<'de> Deserializer<'de> for Number {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.n {
-            N::PosInt(i) => visitor.visit_u64(i),
-            N::NegInt(i) => visitor.visit_i64(i),
-            N::Float(f) => visitor.visit_f64(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -471,13 +471,13 @@ impl<'de, 'a> Deserializer<'de> for &'a Number {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.n {
-            N::PosInt(i) => visitor.visit_u64(i),
-            N::NegInt(i) => visitor.visit_i64(i),
-            N::Float(f) => visitor.visit_f64(f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -521,41 +521,41 @@ from_signed!(i8 i16 i32 i64 isize);
 from_unsigned!(u8 u16 u32 u64 usize);
 
 impl From<f32> for Number {
-    fn from(f: f32) -> Self {
-        Number::from(f as f64)
-    }
+    fn from(f: f32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Number {
-    fn from(mut f: f64) -> Self {
-        if f.is_nan() {
-            // Destroy NaN sign, signaling, and payload. YAML only has one NaN.
-            f = f64::NAN.copysign(1.0);
-        }
-        Number { n: N::Float(f) }
-    }
+    fn from(mut f: f64) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // This is fine, because we don't _really_ implement hash for floats
 // all other hash functions should work as expected
 #[allow(clippy::derived_hash_with_manual_eq)]
 impl Hash for Number {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        match self.n {
-            N::Float(_) => {
-                // you should feel bad for using f64 as a map key
-                3.hash(state);
-            }
-            N::PosInt(u) => u.hash(state),
-            N::NegInt(i) => i.hash(state),
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
-pub(crate) fn unexpected(number: &Number) -> Unexpected {
-    match number.n {
-        N::PosInt(u) => Unexpected::Unsigned(u),
-        N::NegInt(i) => Unexpected::Signed(i),
-        N::Float(f) => Unexpected::Float(f),
-    }
+pub(crate) fn unexpected(number: &Number) -> Unexpected { unreachable!() 
+
+
+
+
+
 }

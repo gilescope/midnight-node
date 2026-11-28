@@ -15,12 +15,12 @@ pub trait TypeInfo: Debug + Display + Clone + PartialEq<Self> + Send + Sync {
     fn type_compatible(&self, other: &Self) -> bool
     where
         Self: Sized,
-    {
-        self == other
-    }
+    { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    fn is_void(&self) -> bool {
-        false
-    }
+    fn is_void(&self) -> bool { unreachable!() 
+
+}
 }

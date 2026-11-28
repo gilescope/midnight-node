@@ -84,9 +84,9 @@ impl<F: CircuitField> Chip<F> for Pow2RangeChip<F> {
     fn config(&self) -> &Self::Config {
         &self.config
     }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> Pow2RangeChip<F> {
@@ -120,38 +120,38 @@ impl<F: CircuitField> Pow2RangeInstructions<F> for Pow2RangeChip<F> {
         layouter: &mut impl Layouter<F>,
         values: &[AssignedNative<F>],
         n: usize,
-    ) -> Result<(), Error> {
-        let nr_range_check_cols = self.config.val_cols.len();
-        for chunk in values.chunks(nr_range_check_cols) {
-            layouter.assign_region(
-                || "Assign values",
-                |mut region| {
-                    // Assign the chunk of values at the current offset.
-                    for (assigned, col) in chunk.iter().zip(self.config.val_cols.iter()) {
-                        let x = region.assign_advice(
-                            || "pow2range val",
-                            *col,
-                            0,
-                            || assigned.value().copied(),
-                        )?;
-                        region.constrain_equal(x.cell(), assigned.cell())?
-                    }
-                    // Assign zeros in the unassigned lookup columns in case |chunk| <
-                    // ZkStdLibArch::nr_pow2range_cols.
-                    for i in chunk.len()..nr_range_check_cols {
-                        region.assign_advice(
-                            || "pow2range zero",
-                            self.config.val_cols[i],
-                            0,
-                            || Value::known(F::ZERO),
-                        )?;
-                    }
-                    self.assert_row_lower_than_2_pow_n(&mut region, n, 0)
-                },
-            )?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> Pow2RangeChip<F> {
@@ -167,9 +167,9 @@ impl<F: CircuitField> Pow2RangeChip<F> {
     }
 
     /// Returns the max_bit_len of the chip
-    pub fn max_bit_len(&self) -> usize {
-        self.max_bit_len
-    }
+    pub fn max_bit_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Creates a Pow2RangeConfig given a constraint system and a set of
     /// available advice columns.

@@ -91,46 +91,46 @@ impl<S: SelfEmulation> Accumulator<S> {
         dual_msm: DualMSM<S::Engine>,
         prefix: &str,
         fixed_bases: &BTreeMap<String, S::C>,
-    ) -> Self {
-        let (lhs, rhs) = dual_msm.split();
+    ) -> Self { unreachable!() 
 
-        let process_msm = |msm: Vec<(&CommitmentLabel, &S::F, &S::C)>| {
-            let mut bases = Vec::with_capacity(msm.len());
-            let mut scalars = Vec::with_capacity(msm.len());
-            let mut fixed_base_scalars = BTreeMap::new();
-            for (label, scalar, base) in msm {
-                match label {
-                    CommitmentLabel::Fixed(i) => {
-                        let name = fixed_commitment_name(prefix, *i);
-                        assert_eq!(fixed_bases.get(&name), Some(base));
-                        fixed_base_scalars.insert(name, *scalar);
-                    }
-                    CommitmentLabel::Permutation(i) => {
-                        let name = perm_commitment_name(prefix, *i);
-                        assert_eq!(fixed_bases.get(&name), Some(base));
-                        fixed_base_scalars.insert(name, *scalar);
-                    }
-                    CommitmentLabel::Custom(s) if s == "-G" => {
-                        assert_eq!(fixed_bases.get(s), Some(base));
-                        fixed_base_scalars.insert("-G".into(), *scalar);
-                    }
-                    _ => {
-                        bases.push(*base);
-                        scalars.push(*scalar);
-                    }
-                }
-            }
-            (bases, scalars, fixed_base_scalars)
-        };
 
-        let (lhs_bases, lhs_scalars, lhs_fixed_base_scalars) = process_msm(lhs);
-        let (rhs_bases, rhs_scalars, rhs_fixed_base_scalars) = process_msm(rhs);
 
-        Accumulator {
-            lhs: Msm::new(&lhs_bases, &lhs_scalars, &lhs_fixed_base_scalars),
-            rhs: Msm::new(&rhs_bases, &rhs_scalars, &rhs_fixed_base_scalars),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks whether the accumulator, when evaluated with the provided
     /// fixed-bases, satisfies the pairing invariant w.r.t. the SRS verifier
@@ -139,11 +139,11 @@ impl<S: SelfEmulation> Accumulator<S> {
         &self,
         params: &ParamsVerifierKZG<S::Engine>,
         fixed_bases: &BTreeMap<String, S::C>,
-    ) -> bool {
-        let lhs = MSMKZG::<S::Engine>::from_base(&self.lhs.eval(fixed_bases));
-        let rhs = MSMKZG::<S::Engine>::from_base(&self.rhs.eval(fixed_bases));
-        DualMSM::new(lhs, rhs).check(params)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns a trivial accumulator that satisfies the pairing invariant.
     ///
@@ -152,28 +152,28 @@ impl<S: SelfEmulation> Accumulator<S> {
     /// base with scalar 1). The base is the identity point and all
     /// fixed-base scalars are zero, so both sides evaluate to the identity
     /// regardless.
-    pub fn trivial(fixed_base_names: &[String]) -> Self {
-        let zero_fixed = fixed_base_names.iter().map(|n| (n.clone(), S::F::ZERO)).collect();
-        Accumulator {
-            lhs: Msm::new(&[S::C::identity()], &[S::F::ONE], &BTreeMap::new()),
-            rhs: Msm::new(&[S::C::identity()], &[S::F::ONE], &zero_fixed),
-        }
-    }
+    pub fn trivial(fixed_base_names: &[String]) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// An accumulator a given lhs and rhs terms respectively.
-    pub fn new(lhs: Msm<S>, rhs: Msm<S>) -> Self {
-        Accumulator { lhs, rhs }
-    }
+    pub fn new(lhs: Msm<S>, rhs: Msm<S>) -> Self { unreachable!() 
+
+}
 
     /// The left-hand side of this accumulator.
-    pub fn lhs(&self) -> Msm<S> {
-        self.lhs.clone()
-    }
+    pub fn lhs(&self) -> Msm<S> { unreachable!() 
+
+}
 
     /// The right-hand side of this accumulator.
-    pub fn rhs(&self) -> Msm<S> {
-        self.rhs.clone()
-    }
+    pub fn rhs(&self) -> Msm<S> { unreachable!() 
+
+}
 
     /// Given the actual fixed bases, resolves the fixed-base part of the
     /// internal MSMs by pairing each named scalar with its base and moving
@@ -186,68 +186,68 @@ impl<S: SelfEmulation> Accumulator<S> {
     ///
     /// If some of the keys in `fixed_base_scalars` from the internal MSMs do
     /// not appear in the provided `fixed_bases` map.
-    pub fn resolve_fixed_bases(&mut self, fixed_bases: &BTreeMap<String, S::C>) {
-        self.lhs.resolve_fixed_bases(fixed_bases);
-        self.rhs.resolve_fixed_bases(fixed_bases);
-    }
+    pub fn resolve_fixed_bases(&mut self, fixed_bases: &BTreeMap<String, S::C>) { unreachable!() 
+
+
+}
 
     /// Evaluates the variable part of the Accumulator collapsing each
     /// side to a single point (and a scalar of 1), leaving the fixed-base part
     /// of both sides intact.
     ///
     /// This function mutates self.
-    pub fn collapse(&mut self) {
-        self.lhs.collapse();
-        self.rhs.collapse();
-    }
+    pub fn collapse(&mut self) { unreachable!() 
+
+
+}
 
     /// Accumulates several accumulators together. The resulting acc will
     /// satisfy the invariant iff all the accumulators individually do.
-    pub fn accumulate(accs: &[Self]) -> Self {
-        let hash_input =
-            accs.iter().flat_map(AssignedAccumulator::as_public_input).collect::<Vec<_>>();
+    pub fn accumulate(accs: &[Self]) -> Self { unreachable!() 
 
-        let r = <S::SpongeChip as HashCPU<S::F, S::F>>::hash(&hash_input);
-        let rs = (0..accs.len()).map(|i| r.pow([i as u64]));
-        #[cfg(feature = "truncated-challenges")]
-        let rs = rs.map(truncate_off_circuit).collect::<Vec<_>>();
 
-        let mut acc = accs[0].clone();
-        for (other, ri) in accs.iter().zip(rs).skip(1) {
-            acc.lhs = acc.lhs.accumulate_with_r(&other.lhs, ri);
-            acc.rhs = acc.rhs.accumulate_with_r(&other.rhs, ri);
-        }
 
-        acc
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> InnerValue for AssignedAccumulator<S> {
     type Element = Accumulator<S>;
 
-    fn value(&self) -> Value<Accumulator<S>> {
-        (self.lhs.value())
-            .zip(self.rhs.value())
-            .map(|(lhs, rhs)| Accumulator { lhs, rhs })
-    }
+    fn value(&self) -> Value<Accumulator<S>> { unreachable!() 
+
+
+
+}
 }
 
 impl<S: SelfEmulation> Instantiable<S::F> for AssignedAccumulator<S> {
-    fn as_public_input(acc: &Accumulator<S>) -> Vec<S::F> {
-        [
-            AssignedMsm::as_public_input(&acc.lhs),
-            AssignedMsm::as_public_input(&acc.rhs),
-        ]
-        .into_iter()
-        .flatten()
-        .collect()
-    }
+    fn as_public_input(acc: &Accumulator<S>) -> Vec<S::F> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Always returns `None`: the encoding is not invertible, since the size of
     /// the inner MSMs cannot be known from the public input format.
-    fn from_public_input(_fields: &[S::F]) -> Option<Accumulator<S>> {
-        None
-    }
+    fn from_public_input(_fields: &[S::F]) -> Option<Accumulator<S>> { unreachable!() 
+
+}
 }
 
 impl<S: SelfEmulation> AssignedAccumulator<S> {
@@ -257,17 +257,17 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
     ///
     /// The committed instance part corresponds to the MSM (fixed and non-fixed)
     /// scalars of the accumulator RHS.
-    pub fn as_public_input_with_committed_scalars(acc: &Accumulator<S>) -> (Vec<S::F>, Vec<S::F>) {
-        let (rhs_scalars, rhs_committed_scalars) =
-            AssignedMsm::as_public_input_with_committed_scalars(&acc.rhs);
+    pub fn as_public_input_with_committed_scalars(acc: &Accumulator<S>) -> (Vec<S::F>, Vec<S::F>) { unreachable!() 
 
-        let normal_instance = [AssignedMsm::as_public_input(&acc.lhs), rhs_scalars]
-            .into_iter()
-            .flatten()
-            .collect();
 
-        (normal_instance, rhs_committed_scalars)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> AssignedAccumulator<S> {
@@ -286,32 +286,32 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
         lhs_fixed_base_names: &[String],
         rhs_fixed_base_names: &[String],
         acc_val: Value<Accumulator<S>>,
-    ) -> Result<Self, Error> {
-        let (acc_lhs_val, acc_rhs_val) = acc_val.map(|acc| (acc.lhs, acc.rhs)).unzip();
-        Ok(AssignedAccumulator::new(
-            AssignedMsm::<S>::assign(
-                layouter,
-                curve_chip,
-                scalar_chip,
-                lhs_len,
-                lhs_fixed_base_names,
-                acc_lhs_val,
-            )?,
-            AssignedMsm::<S>::assign(
-                layouter,
-                curve_chip,
-                scalar_chip,
-                rhs_len,
-                rhs_fixed_base_names,
-                acc_rhs_val,
-            )?,
-        ))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// An `AssignedAccumulator` a given lhs and rhs terms respectively.
-    pub fn new(lhs: AssignedMsm<S>, rhs: AssignedMsm<S>) -> Self {
-        Self { lhs, rhs }
-    }
+    pub fn new(lhs: AssignedMsm<S>, rhs: AssignedMsm<S>) -> Self { unreachable!() 
+
+}
 
     /// Scales the given acc by the given assigned bit.
     ///
@@ -321,14 +321,14 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
         scalar_chip: &S::ScalarChip,
         cond: &AssignedBit<S::F>,
         acc: &mut Self,
-    ) -> Result<(), Error> {
-        let cond_as_bounded = AssignedBoundedScalar {
-            scalar: cond.clone().into(),
-            bound: BigUint::one(),
-        };
-        acc.lhs.scale(layouter, scalar_chip, &cond_as_bounded)?;
-        acc.rhs.scale(layouter, scalar_chip, &cond_as_bounded)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Evaluates the variable part of the AssignedAccumulator collapsing each
     /// side to a single point (and a scalar of 1), leaving the fixed-base part
@@ -348,16 +348,16 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
         layouter: &mut impl Layouter<S::F>,
         curve_chip: &S::CurveChip,
         scalar_chip: &S::ScalarChip,
-    ) -> Result<(), Error> {
-        self.lhs.collapse(layouter, curve_chip, scalar_chip)?;
-        self.rhs.collapse(layouter, curve_chip, scalar_chip)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Whether both sides are collapsed and fixed-base-resolved; see
     /// [`AssignedMsm::is_collapsed`].
-    pub fn is_collapsed(&self) -> bool {
-        self.lhs.is_collapsed() && self.rhs.is_collapsed()
-    }
+    pub fn is_collapsed(&self) -> bool { unreachable!() 
+
+}
 
     /// Given the actual fixed bases, resolves the fixed-base part of the
     /// internal MSMs by pairing each named scalar with its base and moving
@@ -370,10 +370,10 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
     ///
     /// If some of the keys in `fixed_base_scalars` from the internal MSMs do
     /// not appear in the provided `fixed_bases` map.
-    pub fn resolve_fixed_bases(&mut self, fixed_bases: &BTreeMap<String, S::AssignedPoint>) {
-        self.lhs.resolve_fixed_bases(fixed_bases);
-        self.rhs.resolve_fixed_bases(fixed_bases);
-    }
+    pub fn resolve_fixed_bases(&mut self, fixed_bases: &BTreeMap<String, S::AssignedPoint>) { unreachable!() 
+
+
+}
 
     /// Accumulates several accumulators together. The resulting acc will
     /// satisfy the invariant iff all the accumulators individually do.
@@ -383,30 +383,30 @@ impl<S: SelfEmulation> AssignedAccumulator<S> {
         scalar_chip: &S::ScalarChip,
         sponge_chip: &S::SpongeChip,
         accs: &[Self],
-    ) -> Result<Self, Error> {
-        let hash_input = accs
-            .iter()
-            .map(|acc| acc_pi_chip.as_public_input(layouter, acc))
-            .collect::<Result<Vec<_>, Error>>()?
-            .into_iter()
-            .flatten()
-            .collect::<Vec<_>>();
+    ) -> Result<Self, Error> { unreachable!() 
 
-        let r = sponge_chip.hash(layouter, &hash_input)?;
-        #[cfg(feature = "truncated-challenges")]
-        let rs = truncated_powers::<S::F>(layouter, scalar_chip, &r, accs.len())?;
-        #[cfg(not(feature = "truncated-challenges"))]
-        let rs = powers::<S::F>(layouter, scalar_chip, &r, accs.len())?
-            .iter()
-            .map(|ri| AssignedBoundedScalar::new(ri, None))
-            .collect::<Vec<_>>();
 
-        let mut acc = accs[0].clone();
-        for (other, ri) in accs.iter().zip(rs).skip(1) {
-            acc.lhs = acc.lhs.accumulate_with_r(layouter, scalar_chip, &other.lhs, &ri)?;
-            acc.rhs = acc.rhs.accumulate_with_r(layouter, scalar_chip, &other.rhs, &ri)?;
-        }
 
-        Ok(acc)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

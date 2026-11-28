@@ -155,34 +155,34 @@ pub struct ValidatorIndex(pub u32);
 pub struct ChunkIndex(pub u32);
 
 impl From<ChunkIndex> for ValidatorIndex {
-	fn from(c_index: ChunkIndex) -> Self {
-		ValidatorIndex(c_index.0)
-	}
+	fn from(c_index: ChunkIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ValidatorIndex> for ChunkIndex {
-	fn from(v_index: ValidatorIndex) -> Self {
-		ChunkIndex(v_index.0)
-	}
+	fn from(v_index: ValidatorIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for ChunkIndex {
-	fn from(n: u32) -> Self {
-		ChunkIndex(n)
-	}
+	fn from(n: u32) -> Self { unreachable!() 
+
+}
 }
 
 // We should really get https://github.com/paritytech/polkadot/issues/2403 going ..
 impl From<u32> for ValidatorIndex {
-	fn from(n: u32) -> Self {
-		ValidatorIndex(n)
-	}
+	fn from(n: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl TypeIndex for ValidatorIndex {
-	fn type_index(&self) -> usize {
-		self.0 as usize
-	}
+	fn type_index(&self) -> usize { unreachable!() 
+
+}
 }
 
 sp_application_crypto::with_pair! {
@@ -269,19 +269,19 @@ pub mod well_known_keys {
 	/// Hash of the committed head data for a given registered para.
 	///
 	/// The storage entry stores wrapped `HeadData(Vec<u8>)`.
-	pub fn para_head(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["cd710b30bd2eab0352ddcc26417aa1941b3c252fcb29d88eff4f3de5de4476c3"];
+	pub fn para_head(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The upward message dispatch queue for the given para id.
 	///
@@ -290,26 +290,26 @@ pub mod well_known_keys {
 	/// - `count: u32`, the number of messages currently in the queue for given para,
 	/// - `total_size: u32`, the total size of all messages in the queue.
 	#[deprecated = "Use `relay_dispatch_queue_remaining_capacity` instead"]
-	pub fn relay_dispatch_queue_size(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["f5207f03cfdce586301014700e2c2593fad157e461d71fd4c1f936839a5f1f3e"];
+	pub fn relay_dispatch_queue_size(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Type safe version of `relay_dispatch_queue_size`.
 	#[deprecated = "Use `relay_dispatch_queue_remaining_capacity` instead"]
-	pub fn relay_dispatch_queue_size_typed(para: Id) -> WellKnownKey<(u32, u32)> {
-		#[allow(deprecated)]
-		relay_dispatch_queue_size(para).into()
-	}
+	pub fn relay_dispatch_queue_size_typed(para: Id) -> WellKnownKey<(u32, u32)> { unreachable!() 
+
+
+}
 
 	/// The upward message dispatch queue remaining capacity for the given para id.
 	///
@@ -318,114 +318,114 @@ pub mod well_known_keys {
 	/// - `count: u32`, the number of additional messages which may be enqueued for the given para,
 	/// - `total_size: u32`, the total size of additional messages which may be enqueued for the
 	/// given para.
-	pub fn relay_dispatch_queue_remaining_capacity(para_id: Id) -> WellKnownKey<(u32, u32)> {
-		(b":relay_dispatch_queue_remaining_capacity", para_id).encode().into()
-	}
+	pub fn relay_dispatch_queue_remaining_capacity(para_id: Id) -> WellKnownKey<(u32, u32)> { unreachable!() 
+
+}
 
 	/// The HRMP channel for the given identifier.
 	///
 	/// The storage entry should be accessed as an `AbridgedHrmpChannel` encoded value.
-	pub fn hrmp_channels(channel: HrmpChannelId) -> Vec<u8> {
-		let prefix = hex!["6a0da05ca59913bc38a8630590f2627cb6604cff828a6e3f579ca6c59ace013d"];
+	pub fn hrmp_channels(channel: HrmpChannelId) -> Vec<u8> { unreachable!() 
 
-		channel.using_encoded(|channel: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(channel).iter())
-				.chain(channel.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The list of inbound channels for the given para.
 	///
 	/// The storage entry stores a `Vec<ParaId>`
-	pub fn hrmp_ingress_channel_index(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["6a0da05ca59913bc38a8630590f2627c1d3719f5b0b12c7105c073c507445948"];
+	pub fn hrmp_ingress_channel_index(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The list of outbound channels for the given para.
 	///
 	/// The storage entry stores a `Vec<ParaId>`
-	pub fn hrmp_egress_channel_index(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["6a0da05ca59913bc38a8630590f2627cf12b746dcf32e843354583c9702cc020"];
+	pub fn hrmp_egress_channel_index(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The MQC head for the downward message queue of the given para. See more in the `Dmp` module.
 	///
 	/// The storage entry stores a `Hash`. This is polkadot hash which is at the moment
 	/// `blake2b-256`.
-	pub fn dmq_mqc_head(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["63f78c98723ddc9073523ef3beefda0c4d7fefc408aac59dbfe80a72ac8e3ce5"];
+	pub fn dmq_mqc_head(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The signal that indicates whether the parachain should go-ahead with the proposed validation
 	/// code upgrade.
 	///
 	/// The storage entry stores a value of `UpgradeGoAhead` type.
-	pub fn upgrade_go_ahead_signal(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["cd710b30bd2eab0352ddcc26417aa1949e94c040f5e73d9b7addd6cb603d15d3"];
+	pub fn upgrade_go_ahead_signal(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The signal that indicates whether the parachain is disallowed to signal an upgrade at this
 	/// relay-parent.
 	///
 	/// The storage entry stores a value of `UpgradeRestriction` type.
-	pub fn upgrade_restriction_signal(para_id: Id) -> Vec<u8> {
-		let prefix = hex!["cd710b30bd2eab0352ddcc26417aa194f27bbb460270642b5bcaf032ea04d56a"];
+	pub fn upgrade_restriction_signal(para_id: Id) -> Vec<u8> { unreachable!() 
 
-		para_id.using_encoded(|para_id: &[u8]| {
-			prefix
-				.as_ref()
-				.iter()
-				.chain(twox_64(para_id).iter())
-				.chain(para_id.iter())
-				.cloned()
-				.collect()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Relay chain slot duration in milliseconds, which is the same
@@ -541,9 +541,9 @@ pub struct PersistedValidationData<H = Hash, N = BlockNumber> {
 
 impl<H: Encode, N: Encode> PersistedValidationData<H, N> {
 	/// Compute the blake2-256 hash of the persisted validation data.
-	pub fn hash(&self) -> Hash {
-		BlakeTwo256::hash_of(self)
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+}
 }
 
 /// Commitments made in a `CandidateReceipt`. Many of these are outputs of validation.
@@ -567,9 +567,9 @@ pub struct CandidateCommitments<N = BlockNumber> {
 
 impl CandidateCommitments {
 	/// Compute the blake2-256 hash of the commitments.
-	pub fn hash(&self) -> Hash {
-		BlakeTwo256::hash_of(self)
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+}
 }
 
 /// A bitfield concerning availability of backed candidates.
@@ -579,9 +579,9 @@ impl CandidateCommitments {
 pub struct AvailabilityBitfield(pub BitVec<u8, bitvec::order::Lsb0>);
 
 impl From<BitVec<u8, bitvec::order::Lsb0>> for AvailabilityBitfield {
-	fn from(inner: BitVec<u8, bitvec::order::Lsb0>) -> Self {
-		AvailabilityBitfield(inner)
-	}
+	fn from(inner: BitVec<u8, bitvec::order::Lsb0>) -> Self { unreachable!() 
+
+}
 }
 
 /// A signed compact statement, suitable to be sent to the chain.
@@ -617,62 +617,62 @@ pub fn check_candidate_backing<H: AsRef<[u8]> + Clone + Encode + core::fmt::Debu
 	signing_context: &SigningContext<H>,
 	group_len: usize,
 	validator_lookup: impl Fn(usize) -> Option<ValidatorId>,
-) -> Result<usize, ()> {
-	if validator_indices.len() != group_len {
-		log::debug!(
-			target: LOG_TARGET,
-			"Check candidate backing: indices mismatch: group_len = {} , indices_len = {}",
-			group_len,
-			validator_indices.len(),
-		);
-		return Err(());
-	}
+) -> Result<usize, ()> { unreachable!() 
 
-	if validity_votes.len() > group_len {
-		log::debug!(
-			target: LOG_TARGET,
-			"Check candidate backing: Too many votes, expected: {}, found: {}",
-			group_len,
-			validity_votes.len(),
-		);
-		return Err(());
-	}
 
-	let mut signed = 0;
-	for ((val_in_group_idx, _), attestation) in validator_indices
-		.iter()
-		.enumerate()
-		.filter(|(_, signed)| **signed)
-		.zip(validity_votes.iter())
-	{
-		let validator_id = validator_lookup(val_in_group_idx).ok_or(())?;
-		let payload = attestation.signed_payload(candidate_hash, signing_context);
-		let sig = attestation.signature();
 
-		if sig.verify(&payload[..], &validator_id) {
-			signed += 1;
-		} else {
-			log::debug!(
-				target: LOG_TARGET,
-				"Check candidate backing: Invalid signature. validator_id = {:?}, validator_index = {} ",
-				validator_id,
-				val_in_group_idx,
-			);
-			return Err(());
-		}
-	}
 
-	if signed != validity_votes.len() {
-		log::error!(
-			target: LOG_TARGET,
-			"Check candidate backing: Too many signatures, expected = {}, found = {}",
-			validity_votes.len(),
-			signed,
-		);
-		return Err(());
-	}
 
-	Ok(signed)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The unique (during session) index of a core.
@@ -694,15 +694,15 @@ pub fn check_candidate_backing<H: AsRef<[u8]> + Clone + Encode + core::fmt::Debu
 pub struct CoreIndex(pub u32);
 
 impl From<u32> for CoreIndex {
-	fn from(i: u32) -> CoreIndex {
-		CoreIndex(i)
-	}
+	fn from(i: u32) -> CoreIndex { unreachable!() 
+
+}
 }
 
 impl TypeIndex for CoreIndex {
-	fn type_index(&self) -> usize {
-		self.0 as usize
-	}
+	fn type_index(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// The unique (during session) index of a validator group.
@@ -724,15 +724,15 @@ impl TypeIndex for CoreIndex {
 pub struct GroupIndex(pub u32);
 
 impl From<u32> for GroupIndex {
-	fn from(i: u32) -> GroupIndex {
-		GroupIndex(i)
-	}
+	fn from(i: u32) -> GroupIndex { unreachable!() 
+
+}
 }
 
 impl TypeIndex for GroupIndex {
-	fn type_index(&self) -> usize {
-		self.0 as usize
-	}
+	fn type_index(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// A claim on authoring the next block for a given parathread (on-demand parachain).
@@ -765,75 +765,75 @@ impl GroupRotationInfo {
 	/// the given number of cores.
 	///
 	/// `core_index` should be less than `cores`, which is capped at `u32::max()`.
-	pub fn group_for_core(&self, core_index: CoreIndex, cores: usize) -> GroupIndex {
-		if self.group_rotation_frequency == 0 {
-			return GroupIndex(core_index.0);
-		}
-		if cores == 0 {
-			return GroupIndex(0);
-		}
+	pub fn group_for_core(&self, core_index: CoreIndex, cores: usize) -> GroupIndex { unreachable!() 
 
-		let cores = core::cmp::min(cores, u32::MAX as usize);
-		let blocks_since_start = self.now.saturating_sub(self.session_start_block);
-		let rotations = blocks_since_start / self.group_rotation_frequency;
 
-		// g = c + r mod cores
 
-		let idx = (core_index.0 as usize + rotations as usize) % cores;
-		GroupIndex(idx as u32)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the index of the group assigned to the given core. This does no checking or
 	/// whether the group index is in-bounds.
 	///
 	/// `core_index` should be less than `cores`, which is capped at `u32::max()`.
-	pub fn core_for_group(&self, group_index: GroupIndex, cores: usize) -> CoreIndex {
-		if self.group_rotation_frequency == 0 {
-			return CoreIndex(group_index.0);
-		}
-		if cores == 0 {
-			return CoreIndex(0);
-		}
+	pub fn core_for_group(&self, group_index: GroupIndex, cores: usize) -> CoreIndex { unreachable!() 
 
-		let cores = core::cmp::min(cores, u32::MAX as usize);
-		let blocks_since_start = self.now.saturating_sub(self.session_start_block);
-		let rotations = blocks_since_start / self.group_rotation_frequency;
-		let rotations = rotations % cores as u32;
 
-		// g = c + r mod cores
-		// c = g - r mod cores
-		// x = x + cores mod cores
-		// c = (g + cores) - r mod cores
 
-		let idx = (group_index.0 as usize + cores - rotations as usize) % cores;
-		CoreIndex(idx as u32)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create a new `GroupRotationInfo` with one further rotation applied.
-	pub fn bump_rotation(&self) -> Self {
-		GroupRotationInfo {
-			session_start_block: self.session_start_block,
-			group_rotation_frequency: self.group_rotation_frequency,
-			now: self.next_rotation_at(),
-		}
-	}
+	pub fn bump_rotation(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<N: Saturating + BaseArithmetic + Copy> GroupRotationInfo<N> {
 	/// Returns the block number of the next rotation after the current block. If the current block
 	/// is 10 and the rotation frequency is 5, this should return 15.
-	pub fn next_rotation_at(&self) -> N {
-		let cycle_once = self.now + self.group_rotation_frequency;
-		cycle_once -
-			(cycle_once.saturating_sub(self.session_start_block) % self.group_rotation_frequency)
-	}
+	pub fn next_rotation_at(&self) -> N { unreachable!() 
+
+
+
+}
 
 	/// Returns the block number of the last rotation before or including the current block. If the
 	/// current block is 10 and the rotation frequency is 5, this should return 10.
-	pub fn last_rotation_at(&self) -> N {
-		self.now -
-			(self.now.saturating_sub(self.session_start_block) % self.group_rotation_frequency)
-	}
+	pub fn last_rotation_at(&self) -> N { unreachable!() 
+
+
+}
 }
 
 /// Information about a core which is currently occupied.
@@ -869,11 +869,11 @@ pub struct ApprovalVote(pub CandidateHash);
 
 impl ApprovalVote {
 	/// Yields the signing payload for this approval vote.
-	pub fn signing_payload(&self, session_index: SessionIndex) -> Vec<u8> {
-		const MAGIC: [u8; 4] = *b"APPR";
+	pub fn signing_payload(&self, session_index: SessionIndex) -> Vec<u8> { unreachable!() 
 
-		(MAGIC, &self.0, session_index).encode()
-	}
+
+
+}
 }
 
 /// A vote of approval for multiple candidates.
@@ -882,18 +882,18 @@ pub struct ApprovalVoteMultipleCandidates<'a>(pub &'a [CandidateHash]);
 
 impl<'a> ApprovalVoteMultipleCandidates<'a> {
 	/// Yields the signing payload for this approval vote.
-	pub fn signing_payload(&self, session_index: SessionIndex) -> Vec<u8> {
-		const MAGIC: [u8; 4] = *b"APPR";
-		// Make this backwards compatible with `ApprovalVote` so if we have just on candidate the
-		// signature will look the same.
-		// This gives us the nice benefit that old nodes can still check signatures when len is 1
-		// and the new node can check the signature coming from old nodes.
-		if self.0.len() == 1 {
-			(MAGIC, self.0.first().expect("QED: we just checked"), session_index).encode()
-		} else {
-			(MAGIC, &self.0, session_index).encode()
-		}
-	}
+	pub fn signing_payload(&self, session_index: SessionIndex) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Approval voting configuration parameters
@@ -918,9 +918,9 @@ pub struct ApprovalVotingParams {
 }
 
 impl Default for ApprovalVotingParams {
-	fn default() -> Self {
-		Self { max_approval_coalesce_count: 1 }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Custom validity errors used in Polkadot while validating transactions.
@@ -937,9 +937,9 @@ pub enum ValidityError {
 }
 
 impl From<ValidityError> for u8 {
-	fn from(err: ValidityError) -> Self {
-		err as u8
-	}
+	fn from(err: ValidityError) -> Self { unreachable!() 
+
+}
 }
 
 /// Abridged version of `HostConfiguration` (from the `Configuration` parachains host runtime
@@ -1069,20 +1069,20 @@ impl ConsensusLog {
 	/// Attempt to convert a reference to a generic digest item into a consensus log.
 	pub fn from_digest_item(
 		digest_item: &sp_runtime::DigestItem,
-	) -> Result<Option<Self>, codec::Error> {
-		match digest_item {
-			sp_runtime::DigestItem::Consensus(id, encoded) if id == &POLKADOT_ENGINE_ID => {
-				Ok(Some(Self::decode(&mut &encoded[..])?))
-			},
-			_ => Ok(None),
-		}
-	}
+	) -> Result<Option<Self>, codec::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<ConsensusLog> for sp_runtime::DigestItem {
-	fn from(c: ConsensusLog) -> sp_runtime::DigestItem {
-		Self::Consensus(POLKADOT_ENGINE_ID, c.encode())
-	}
+	fn from(c: ConsensusLog) -> sp_runtime::DigestItem { unreachable!() 
+
+}
 }
 
 /// A statement about a candidate, to be used within the dispute resolution process.
@@ -1107,42 +1107,42 @@ impl DisputeStatement {
 		&self,
 		candidate_hash: CandidateHash,
 		session: SessionIndex,
-	) -> Result<Vec<u8>, ()> {
-		match self {
-			DisputeStatement::Valid(ValidDisputeStatementKind::Explicit) => {
-				Ok(ExplicitDisputeStatement { valid: true, candidate_hash, session }
-					.signing_payload())
-			},
-			DisputeStatement::Valid(ValidDisputeStatementKind::BackingSeconded(
-				inclusion_parent,
-			)) => Ok(CompactStatement::Seconded(candidate_hash).signing_payload(&SigningContext {
-				session_index: session,
-				parent_hash: *inclusion_parent,
-			})),
-			DisputeStatement::Valid(ValidDisputeStatementKind::BackingValid(inclusion_parent)) => {
-				Ok(CompactStatement::Valid(candidate_hash).signing_payload(&SigningContext {
-					session_index: session,
-					parent_hash: *inclusion_parent,
-				}))
-			},
-			DisputeStatement::Valid(ValidDisputeStatementKind::ApprovalChecking) => {
-				Ok(ApprovalVote(candidate_hash).signing_payload(session))
-			},
-			DisputeStatement::Valid(
-				ValidDisputeStatementKind::ApprovalCheckingMultipleCandidates(candidate_hashes),
-			) => {
-				if candidate_hashes.contains(&candidate_hash) {
-					Ok(ApprovalVoteMultipleCandidates(candidate_hashes).signing_payload(session))
-				} else {
-					Err(())
-				}
-			},
-			DisputeStatement::Invalid(InvalidDisputeStatementKind::Explicit) => {
-				Ok(ExplicitDisputeStatement { valid: false, candidate_hash, session }
-					.signing_payload())
-			},
-		}
-	}
+	) -> Result<Vec<u8>, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Check the signature on a dispute statement.
 	pub fn check_signature(
@@ -1151,39 +1151,39 @@ impl DisputeStatement {
 		candidate_hash: CandidateHash,
 		session: SessionIndex,
 		validator_signature: &ValidatorSignature,
-	) -> Result<(), ()> {
-		let payload = self.payload_data(candidate_hash, session)?;
+	) -> Result<(), ()> { unreachable!() 
 
-		if validator_signature.verify(&payload[..], &validator_public) {
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+
+
+
+
+
+
+}
 
 	/// Whether the statement indicates validity.
-	pub fn indicates_validity(&self) -> bool {
-		match *self {
-			DisputeStatement::Valid(_) => true,
-			DisputeStatement::Invalid(_) => false,
-		}
-	}
+	pub fn indicates_validity(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Whether the statement indicates invalidity.
-	pub fn indicates_invalidity(&self) -> bool {
-		match *self {
-			DisputeStatement::Valid(_) => false,
-			DisputeStatement::Invalid(_) => true,
-		}
-	}
+	pub fn indicates_invalidity(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Statement is backing statement.
-	pub fn is_backing(&self) -> bool {
-		match self {
-			Self::Valid(s) => s.is_backing(),
-			Self::Invalid(_) => false,
-		}
-	}
+	pub fn is_backing(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// The maximum number of candidate approvals that can be coalesced into a single
@@ -1230,15 +1230,15 @@ pub enum ValidDisputeStatementKind {
 
 impl ValidDisputeStatementKind {
 	/// Whether the statement is from the backing phase.
-	pub fn is_backing(&self) -> bool {
-		match self {
-			ValidDisputeStatementKind::BackingSeconded(_) |
-			ValidDisputeStatementKind::BackingValid(_) => true,
-			ValidDisputeStatementKind::Explicit |
-			ValidDisputeStatementKind::ApprovalChecking |
-			ValidDisputeStatementKind::ApprovalCheckingMultipleCandidates(_) => false,
-		}
-	}
+	pub fn is_backing(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Different kinds of statements of invalidity on a candidate.
@@ -1262,11 +1262,11 @@ pub struct ExplicitDisputeStatement {
 
 impl ExplicitDisputeStatement {
 	/// Produce the payload used for signing this type of statement.
-	pub fn signing_payload(&self) -> Vec<u8> {
-		const MAGIC: [u8; 4] = *b"DISP";
+	pub fn signing_payload(&self) -> Vec<u8> { unreachable!() 
 
-		(MAGIC, self.valid, self.candidate_hash, self.session).encode()
-	}
+
+
+}
 }
 
 /// A set of statements about a specific candidate.
@@ -1281,15 +1281,15 @@ pub struct DisputeStatementSet {
 }
 
 impl From<CheckedDisputeStatementSet> for DisputeStatementSet {
-	fn from(other: CheckedDisputeStatementSet) -> Self {
-		other.0
-	}
+	fn from(other: CheckedDisputeStatementSet) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<DisputeStatementSet> for DisputeStatementSet {
-	fn as_ref(&self) -> &DisputeStatementSet {
-		&self
-	}
+	fn as_ref(&self) -> &DisputeStatementSet { unreachable!() 
+
+}
 }
 
 /// A set of dispute statements.
@@ -1300,23 +1300,23 @@ pub type MultiDisputeStatementSet = Vec<DisputeStatementSet>;
 pub struct CheckedDisputeStatementSet(DisputeStatementSet);
 
 impl AsRef<DisputeStatementSet> for CheckedDisputeStatementSet {
-	fn as_ref(&self) -> &DisputeStatementSet {
-		&self.0
-	}
+	fn as_ref(&self) -> &DisputeStatementSet { unreachable!() 
+
+}
 }
 
 impl core::cmp::PartialEq<DisputeStatementSet> for CheckedDisputeStatementSet {
-	fn eq(&self, other: &DisputeStatementSet) -> bool {
-		self.0.eq(other)
-	}
+	fn eq(&self, other: &DisputeStatementSet) -> bool { unreachable!() 
+
+}
 }
 
 impl CheckedDisputeStatementSet {
 	/// Convert from an unchecked, the verification of correctness of the `unchecked` statement set
 	/// _must_ be done before calling this function!
-	pub fn unchecked_from_unchecked(unchecked: DisputeStatementSet) -> Self {
-		Self(unchecked)
-	}
+	pub fn unchecked_from_unchecked(unchecked: DisputeStatementSet) -> Self { unreachable!() 
+
+}
 }
 
 /// A set of _checked_ dispute statements.
@@ -1352,23 +1352,23 @@ pub enum ValidityAttestation {
 impl ValidityAttestation {
 	/// Produce the underlying signed payload of the attestation, given the hash of the candidate,
 	/// which should be known in context.
-	pub fn to_compact_statement(&self, candidate_hash: CandidateHash) -> CompactStatement {
-		// Explicit and implicit map directly from
-		// `ValidityVote::Valid` and `ValidityVote::Issued`, and hence there is a
-		// `1:1` relationship which enables the conversion.
-		match *self {
-			ValidityAttestation::Implicit(_) => CompactStatement::Seconded(candidate_hash),
-			ValidityAttestation::Explicit(_) => CompactStatement::Valid(candidate_hash),
-		}
-	}
+	pub fn to_compact_statement(&self, candidate_hash: CandidateHash) -> CompactStatement { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Get a reference to the signature.
-	pub fn signature(&self) -> &ValidatorSignature {
-		match *self {
-			ValidityAttestation::Implicit(ref sig) => sig,
-			ValidityAttestation::Explicit(ref sig) => sig,
-		}
-	}
+	pub fn signature(&self) -> &ValidatorSignature { unreachable!() 
+
+
+
+
+}
 
 	/// Produce the underlying signed payload of the attestation, given the hash of the candidate,
 	/// which should be known in context.
@@ -1376,16 +1376,16 @@ impl ValidityAttestation {
 		&self,
 		candidate_hash: CandidateHash,
 		signing_context: &SigningContext<H>,
-	) -> Vec<u8> {
-		match *self {
-			ValidityAttestation::Implicit(_) => {
-				(CompactStatement::Seconded(candidate_hash), signing_context).encode()
-			},
-			ValidityAttestation::Explicit(_) => {
-				(CompactStatement::Valid(candidate_hash), signing_context).encode()
-			},
-		}
-	}
+	) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A type returned by runtime with current session index and a parent hash.
@@ -1413,16 +1413,16 @@ pub enum CompactStatement {
 impl CompactStatement {
 	/// Yields the payload used for validator signatures on this kind
 	/// of statement.
-	pub fn signing_payload(&self, context: &SigningContext) -> Vec<u8> {
-		(self, context).encode()
-	}
+	pub fn signing_payload(&self, context: &SigningContext) -> Vec<u8> { unreachable!() 
+
+}
 
 	/// Get the underlying candidate hash this references.
-	pub fn candidate_hash(&self) -> &CandidateHash {
-		match *self {
-			CompactStatement::Seconded(ref h) | CompactStatement::Valid(ref h) => h,
-		}
-	}
+	pub fn candidate_hash(&self) -> &CandidateHash { unreachable!() 
+
+
+
+}
 }
 
 // Inner helper for codec on `CompactStatement`.
@@ -1435,38 +1435,38 @@ enum CompactStatementInner {
 }
 
 impl From<CompactStatement> for CompactStatementInner {
-	fn from(s: CompactStatement) -> Self {
-		match s {
-			CompactStatement::Seconded(h) => CompactStatementInner::Seconded(h),
-			CompactStatement::Valid(h) => CompactStatementInner::Valid(h),
-		}
-	}
+	fn from(s: CompactStatement) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl codec::Encode for CompactStatement {
-	fn size_hint(&self) -> usize {
-		// magic + discriminant + payload
-		4 + 1 + 32
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) {
-		dest.write(&BACKING_STATEMENT_MAGIC);
-		CompactStatementInner::from(self.clone()).encode_to(dest)
-	}
+
+}
+
+	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) { unreachable!() 
+
+
+}
 }
 
 impl codec::Decode for CompactStatement {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let maybe_magic = <[u8; 4]>::decode(input)?;
-		if maybe_magic != BACKING_STATEMENT_MAGIC {
-			return Err(codec::Error::from("invalid magic string"));
-		}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-		Ok(match CompactStatementInner::decode(input)? {
-			CompactStatementInner::Seconded(h) => CompactStatement::Seconded(h),
-			CompactStatementInner::Valid(h) => CompactStatement::Valid(h),
-		})
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 /// `IndexedVec` struct indexed by type specific indices.
@@ -1475,21 +1475,21 @@ impl codec::Decode for CompactStatement {
 pub struct IndexedVec<K, V>(Vec<V>, PhantomData<fn(K) -> K>);
 
 impl<K, V> Default for IndexedVec<K, V> {
-	fn default() -> Self {
-		Self(vec![], PhantomData)
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V> From<Vec<V>> for IndexedVec<K, V> {
-	fn from(validators: Vec<V>) -> Self {
-		Self(validators, PhantomData)
-	}
+	fn from(validators: Vec<V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V> FromIterator<V> for IndexedVec<K, V> {
-	fn from_iter<T: IntoIterator<Item = V>>(iter: T) -> Self {
-		Self(Vec::from_iter(iter), PhantomData)
-	}
+	fn from_iter<T: IntoIterator<Item = V>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V> IndexedVec<K, V>
@@ -1500,47 +1500,47 @@ where
 	pub fn get(&self, index: K) -> Option<&V>
 	where
 		K: TypeIndex,
-	{
-		self.0.get(index.type_index())
-	}
+	{ unreachable!() 
+
+}
 
 	/// Returns a mutable reference to an element indexed using `K`.
 	pub fn get_mut(&mut self, index: K) -> Option<&mut V>
 	where
 		K: TypeIndex,
-	{
-		self.0.get_mut(index.type_index())
-	}
+	{ unreachable!() 
+
+}
 
 	/// Returns number of elements in vector.
-	pub fn len(&self) -> usize {
-		self.0.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns contained vector.
-	pub fn to_vec(&self) -> Vec<V> {
-		self.0.clone()
-	}
+	pub fn to_vec(&self) -> Vec<V> { unreachable!() 
+
+}
 
 	/// Returns an iterator over the underlying vector.
-	pub fn iter(&self) -> Iter<'_, V> {
-		self.0.iter()
-	}
+	pub fn iter(&self) -> Iter<'_, V> { unreachable!() 
+
+}
 
 	/// Returns a mutable iterator over the underlying vector.
-	pub fn iter_mut(&mut self) -> IterMut<'_, V> {
-		self.0.iter_mut()
-	}
+	pub fn iter_mut(&mut self) -> IterMut<'_, V> { unreachable!() 
+
+}
 
 	/// Creates a consuming iterator.
-	pub fn into_iter(self) -> IntoIter<V> {
-		self.0.into_iter()
-	}
+	pub fn into_iter(self) -> IntoIter<V> { unreachable!() 
+
+}
 
 	/// Returns true if the underlying container is empty.
-	pub fn is_empty(&self) -> bool {
-		self.0.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The maximum number of validators `f` which may safely be faulty.
@@ -1560,8 +1560,8 @@ pub const fn supermajority_threshold(n: usize) -> usize {
 pub fn effective_minimum_backing_votes(
 	group_len: usize,
 	configured_minimum_backing_votes: u32,
-) -> usize {
-	core::cmp::min(group_len, configured_minimum_backing_votes as usize)
+) -> usize { unreachable!() 
+
 }
 
 /// Information about validator sets of a session.
@@ -1645,10 +1645,10 @@ impl PvfCheckStatement {
 	///
 	/// It is expected that it will be signed by the validator at `validator_index` in the
 	/// `session_index`.
-	pub fn signing_payload(&self) -> Vec<u8> {
-		const MAGIC: [u8; 4] = *b"VCPC"; // for "validation code pre-checking"
-		(MAGIC, self.accept, self.subject, self.session_index, self.validator_index).encode()
-	}
+	pub fn signing_payload(&self) -> Vec<u8> { unreachable!() 
+
+
+}
 }
 
 /// A well-known and typed storage key.
@@ -1661,30 +1661,30 @@ pub struct WellKnownKey<T> {
 }
 
 impl<T> From<Vec<u8>> for WellKnownKey<T> {
-	fn from(key: Vec<u8>) -> Self {
-		Self { key, _p: Default::default() }
-	}
+	fn from(key: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<[u8]> for WellKnownKey<T> {
-	fn as_ref(&self) -> &[u8] {
-		self.key.as_ref()
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T: Decode> WellKnownKey<T> {
 	/// Gets the value or `None` if it does not exist or decoding failed.
-	pub fn get(&self) -> Option<T> {
-		sp_io::storage::get(&self.key)
-			.and_then(|raw| codec::DecodeAll::decode_all(&mut raw.as_ref()).ok())
-	}
+	pub fn get(&self) -> Option<T> { unreachable!() 
+
+
+}
 }
 
 impl<T: Encode> WellKnownKey<T> {
 	/// Sets the value.
-	pub fn set(&self, value: T) {
-		sp_io::storage::set(&self.key, &value.encode());
-	}
+	pub fn set(&self, value: T) { unreachable!() 
+
+}
 }
 
 /// Type discriminator for PVF preparation.
@@ -1769,9 +1769,9 @@ pub mod node_features {
 
 	impl FeatureIndex {
 		/// Check wheter the feature is enabled.
-		pub fn is_set(self, node_features: &NodeFeatures) -> bool {
-			node_features.get(self as usize).map(|v| *v).unwrap_or(false)
-		}
+		pub fn is_set(self, node_features: &NodeFeatures) -> bool { unreachable!() 
+
+}
 	}
 }
 
@@ -1837,21 +1837,21 @@ pub struct SchedulerParams<BlockNumber> {
 
 impl<BlockNumber: Default + From<u32>> Default for SchedulerParams<BlockNumber> {
 	#[allow(deprecated)]
-	fn default() -> Self {
-		Self {
-			group_rotation_frequency: 1u32.into(),
-			paras_availability_period: 1u32.into(),
-			max_validators_per_core: Default::default(),
-			lookahead: 1,
-			num_cores: Default::default(),
-			max_availability_timeouts: Default::default(),
-			on_demand_queue_max_size: ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
-			on_demand_target_queue_utilization: Perbill::from_percent(25),
-			on_demand_fee_variability: Perbill::from_percent(3),
-			on_demand_base_fee: 10_000_000u128,
-			ttl: 5u32.into(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A type representing the version of the candidate descriptor.
@@ -1888,14 +1888,14 @@ pub enum CandidateDescriptorVersionCheckError {
 // Manual Display impl required because this type is used in `no_std` runtime
 // code (paras_inherent) where thiserror::Error is not available.
 impl core::fmt::Display for CandidateDescriptorVersionCheckError {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		match self {
-			Self::Inconsistency => {
-				write!(f, "Descriptor version detection inconsistency (old vs new rules disagree)")
-			},
-			Self::V3NotEnabled => write!(f, "V3 candidate descriptor but V3 feature not enabled"),
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A unique descriptor of the candidate receipt.
@@ -2003,9 +2003,9 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 	/// directly. This ensures they match old backer semantics before the V3
 	/// node feature is confirmed enabled. See those methods for the full
 	/// safety argument.
-	pub fn version(&self) -> CandidateDescriptorVersion {
-		self.v3_version()
-	}
+	pub fn version(&self) -> CandidateDescriptorVersion { unreachable!() 
+
+}
 
 	/// Detect the version using the pre-V3 (stricter) rules.
 	///
@@ -2017,9 +2017,9 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 	/// Used together with `version()` in consistency checks: if the two
 	/// methods disagree, the candidate is ambiguous and must be rejected
 	/// when V3 is not enabled.
-	pub fn version_old_rules(&self) -> CandidateDescriptorVersion {
-		self.v2_version()
-	}
+	pub fn version_old_rules(&self) -> CandidateDescriptorVersion { unreachable!() 
+
+}
 
 	/// Returns `true` if the old-style and new-style version detection agree.
 	///
@@ -2027,9 +2027,9 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 	/// where this returns `false`, preventing ambiguous candidates from landing
 	/// on-chain. Once V3 is enabled, disagreement is expected for V3 candidates
 	/// (old rules see V1, new rules see V3) and this check is skipped.
-	pub fn check_version_consistency(&self) -> bool {
-		self.version() == self.version_old_rules()
-	}
+	pub fn check_version_consistency(&self) -> bool { unreachable!() 
+
+}
 
 	/// Validates that the descriptor version is acceptable given whether V3 is enabled.
 	///
@@ -2050,65 +2050,65 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 	pub fn check_version_acceptance(
 		&self,
 		v3_enabled: bool,
-	) -> Result<(), CandidateDescriptorVersionCheckError> {
-		let version = self.version();
+	) -> Result<(), CandidateDescriptorVersionCheckError> { unreachable!() 
 
-		// Version consistency: old and new detection must agree, unless this is the
-		// expected V3 disagreement (old rules → V1, new rules → V3) with V3 enabled.
-		let is_expected_v3_disagreement = version == CandidateDescriptorVersion::V3 && v3_enabled;
-		if !self.check_version_consistency() && !is_expected_v3_disagreement {
-			return Err(CandidateDescriptorVersionCheckError::Inconsistency);
-		}
 
-		// V3 gating: reject V3 candidates before the feature is enabled.
-		if version == CandidateDescriptorVersion::V3 && !v3_enabled {
-			return Err(CandidateDescriptorVersionCheckError::V3NotEnabled);
-		}
 
-		Ok(())
-	}
 
-	fn v2_version(&self) -> CandidateDescriptorVersion {
-		// V1 detected using the pre-v3 (stricter) check: all reserved and new
-		// fields must be zero. Once v3 is enabled, the v1 check is relaxed in
-		// `v3_version()` to free up more bytes for future use.
-		let old_v1_detected = self.reserved2 != [0u8; 32] ||
-			self.reserved1 != [0u8; 24] ||
-			self.scheduling_session_offset != 0 ||
-			self.scheduling_parent.as_ref() != &[0u8; 32];
 
-		if old_v1_detected {
-			return CandidateDescriptorVersion::V1;
-		}
 
-		match self.version {
-			0 => CandidateDescriptorVersion::V2,
-			_ => CandidateDescriptorVersion::Unknown(self.version),
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
+
+	fn v2_version(&self) -> CandidateDescriptorVersion { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H> CandidateDescriptorV2<H> {
-	fn v3_version(&self) -> CandidateDescriptorVersion {
-		// Reduce checked bits for v1 significantly to make more bytes easier
-		// usable in future upgrades. 16 bytes is 32 hexadecimal digits which
-		// must all be 0 by accident to cause any issues. Bitcoin hardest
-		// difficulty so far has been 24 digits/12 bytes
-		//
-		// Impact if it still happened would also be fairly minimal: We would
-		// drop a parachain block, which is not a big deal on v1, where we are
-		// not aiming for perfect block confidence.
-		let new_v1_detected = self.reserved1[0..16] != [0u8; 16];
+	fn v3_version(&self) -> CandidateDescriptorVersion { unreachable!() 
 
-		if new_v1_detected {
-			return CandidateDescriptorVersion::V1;
-		}
-		match self.version {
-			0 => CandidateDescriptorVersion::V2,
-			1 => CandidateDescriptorVersion::V3,
-			_ => CandidateDescriptorVersion::Unknown(self.version),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_getter {
@@ -2188,36 +2188,36 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	}
 
 	/// Returns the `core_index` of `V2` and `V3` candidate descriptors, `None` for `V1`.
-	pub fn core_index(&self) -> Option<CoreIndex> {
-		if self.version() == CandidateDescriptorVersion::V1 {
-			return None;
-		}
+	pub fn core_index(&self) -> Option<CoreIndex> { unreachable!() 
 
-		Some(CoreIndex(self.core_index as u32))
-	}
+
+
+
+
+}
 
 	/// Returns the `session_index` of `V2` and `V3` candidate descriptors, `None` for `V1`.
-	pub fn session_index(&self) -> Option<SessionIndex> {
-		if self.version() == CandidateDescriptorVersion::V1 {
-			return None;
-		}
+	pub fn session_index(&self) -> Option<SessionIndex> { unreachable!() 
 
-		Some(self.session_index)
-	}
+
+
+
+
+}
 
 	/// Return the scheduling parent of the descriptor.
 	///
 	///
 	/// On v1 and v2 this function will return the relay parent as under these versions the relay
 	/// parent is also the scheduling parent.
-	pub fn scheduling_parent(&self) -> H {
-		match self.version() {
-			CandidateDescriptorVersion::V1 => self.relay_parent,
-			CandidateDescriptorVersion::V2 => self.relay_parent,
-			CandidateDescriptorVersion::V3 => self.scheduling_parent,
-			CandidateDescriptorVersion::Unknown(_) => self.relay_parent,
-		}
-	}
+	pub fn scheduling_parent(&self) -> H { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Return the scheduling session index of the descriptor.
 	///
@@ -2225,16 +2225,16 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	/// On v1: Return None.
 	/// On v2: Return the session index as it equals the scheduling session on v2.
 	/// On v3: Return the provided scheduling session index.
-	pub fn scheduling_session(&self) -> Option<SessionIndex> {
-		match self.version() {
-			CandidateDescriptorVersion::V1 => None,
-			CandidateDescriptorVersion::V2 => Some(self.session_index),
-			CandidateDescriptorVersion::V3 => {
-				Some(self.session_index.saturating_add(self.scheduling_session_offset as _))
-			},
-			CandidateDescriptorVersion::Unknown(_) => None,
-		}
-	}
+	pub fn scheduling_session(&self) -> Option<SessionIndex> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Version for use in candidate validation during the V3 transition period.
 	///
@@ -2257,13 +2257,13 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	pub fn version_for_candidate_validation(
 		&self,
 		v3_ever_seen: bool,
-	) -> CandidateDescriptorVersion {
-		if v3_ever_seen {
-			self.version()
-		} else {
-			self.version_old_rules()
-		}
-	}
+	) -> CandidateDescriptorVersion { unreachable!() 
+
+
+
+
+
+}
 
 	/// Scheduling parent for use in candidate validation.
 	///
@@ -2271,12 +2271,12 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	pub fn scheduling_parent_for_candidate_validation(&self, v3_ever_seen: bool) -> H
 	where
 		H: Copy,
-	{
-		match self.version_for_candidate_validation(v3_ever_seen) {
-			CandidateDescriptorVersion::V3 => self.scheduling_parent,
-			_ => self.relay_parent,
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Scheduling session for candidate validation.
 	///
@@ -2284,16 +2284,16 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	pub fn scheduling_session_for_candidate_validation(
 		&self,
 		v3_ever_seen: bool,
-	) -> Option<SessionIndex> {
-		match self.version_for_candidate_validation(v3_ever_seen) {
-			CandidateDescriptorVersion::V1 => None,
-			CandidateDescriptorVersion::V2 => Some(self.session_index),
-			CandidateDescriptorVersion::V3 => {
-				Some(self.session_index.saturating_add(self.scheduling_session_offset as _))
-			},
-			CandidateDescriptorVersion::Unknown(_) => None,
-		}
-	}
+	) -> Option<SessionIndex> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Session index (relay parent session) for candidate validation.
 	///
@@ -2301,65 +2301,65 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	pub fn session_index_for_candidate_validation(
 		&self,
 		v3_ever_seen: bool,
-	) -> Option<SessionIndex> {
-		match self.version_for_candidate_validation(v3_ever_seen) {
-			CandidateDescriptorVersion::V1 | CandidateDescriptorVersion::Unknown(_) => None,
-			CandidateDescriptorVersion::V2 | CandidateDescriptorVersion::V3 => {
-				Some(self.session_index)
-			},
-		}
-	}
+	) -> Option<SessionIndex> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<H> core::fmt::Debug for CandidateDescriptorV2<H>
 where
 	H: core::fmt::Debug,
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		// A bit imprecise, but should not matter in practice for debug output. (Keeps trait bounds
-		// sane.)
-		match self.v3_version() {
-			CandidateDescriptorVersion::V1 => f
-				.debug_struct("CandidateDescriptorV1")
-				.field("para_id", &self.para_id)
-				.field("relay_parent", &self.relay_parent)
-				.field("persisted_validation_hash", &self.persisted_validation_data_hash)
-				.field("pov_hash", &self.pov_hash)
-				.field("erasure_root", &self.erasure_root)
-				.field("para_head", &self.para_head)
-				.field("validation_code_hash", &self.validation_code_hash)
-				.finish(),
-			CandidateDescriptorVersion::V2 => f
-				.debug_struct("CandidateDescriptorV2")
-				.field("para_id", &self.para_id)
-				.field("relay_parent", &self.relay_parent)
-				.field("core_index", &self.core_index)
-				.field("session_index", &self.session_index)
-				.field("persisted_validation_data_hash", &self.persisted_validation_data_hash)
-				.field("pov_hash", &self.pov_hash)
-				.field("erasure_root", &self.erasure_root)
-				.field("para_head", &self.para_head)
-				.field("validation_code_hash", &self.validation_code_hash)
-				.finish(),
-			CandidateDescriptorVersion::V3 => f
-				.debug_struct("CandidateDescriptorV3")
-				.field("para_id", &self.para_id)
-				.field("relay_parent", &self.relay_parent)
-				.field("core_index", &self.core_index)
-				.field("session_index", &self.session_index)
-				.field("scheduling_session_offset", &self.scheduling_session_offset)
-				.field("persisted_validation_data_hash", &self.persisted_validation_data_hash)
-				.field("pov_hash", &self.pov_hash)
-				.field("erasure_root", &self.erasure_root)
-				.field("scheduling_parent", &self.scheduling_parent)
-				.field("para_head", &self.para_head)
-				.field("validation_code_hash", &self.validation_code_hash)
-				.finish(),
-			CandidateDescriptorVersion::Unknown(raw_version) => {
-				write!(f, "CandidateDescriptorV2(unknown version={})", raw_version)
-			},
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
@@ -2377,24 +2377,24 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	) -> Self
 	where
 		H: Default,
-	{
-		Self {
-			para_id,
-			relay_parent,
-			version: 0,
-			core_index: core_index.0 as u16,
-			session_index,
-			scheduling_session_offset: 0,
-			reserved1: [0; 24],
-			persisted_validation_data_hash,
-			pov_hash,
-			erasure_root,
-			scheduling_parent: H::default(),
-			reserved2: [0; 32],
-			para_head,
-			validation_code_hash,
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Constructor for V3 candidate descriptor with explicit scheduling_parent.
 	///
@@ -2413,27 +2413,27 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 		para_head: Hash,
 		validation_code_hash: ValidationCodeHash,
 		scheduling_parent: H,
-	) -> Self {
-		Self {
-			para_id,
-			relay_parent,
-			version: 1,
-			core_index: core_index.0 as u16,
-			session_index,
-			scheduling_session_offset: scheduling_session_index
-				.saturating_sub(session_index)
-				.try_into()
-				.expect("scheduling session offset should fit in u8"),
-			reserved1: [0; 24],
-			persisted_validation_data_hash,
-			pov_hash,
-			erasure_root,
-			scheduling_parent,
-			reserved2: [0; 32],
-			para_head,
-			validation_code_hash,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Constructor for a V1-like candidate descriptor with non-zero collator
 	/// fields so that `version()` returns [`CandidateDescriptorVersion::V1`].
@@ -2448,24 +2448,24 @@ impl<H: Copy + AsRef<[u8]>> CandidateDescriptorV2<H> {
 	) -> Self
 	where
 		H: Default,
-	{
-		Self {
-			para_id,
-			relay_parent,
-			version: 0,
-			core_index: 0,
-			session_index: 0,
-			scheduling_session_offset: 0,
-			reserved1: [1u8; 24],
-			persisted_validation_data_hash,
-			pov_hash,
-			erasure_root,
-			scheduling_parent: H::default(),
-			reserved2: [1u8; 32],
-			para_head,
-			validation_code_hash,
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "test")]
 	#[doc(hidden)]
@@ -2629,27 +2629,27 @@ pub enum CandidateEvent<H = Hash> {
 
 impl<H> CandidateReceiptV2<H> {
 	/// Get a reference to the candidate descriptor.
-	pub fn descriptor(&self) -> &CandidateDescriptorV2<H> {
-		&self.descriptor
-	}
+	pub fn descriptor(&self) -> &CandidateDescriptorV2<H> { unreachable!() 
+
+}
 
 	/// Computes the blake2-256 hash of the receipt.
 	pub fn hash(&self) -> CandidateHash
 	where
 		H: Encode,
-	{
-		CandidateHash(BlakeTwo256::hash_of(self))
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<H: Clone> CommittedCandidateReceiptV2<H> {
 	/// Transforms this into a plain `CandidateReceipt`.
-	pub fn to_plain(&self) -> CandidateReceiptV2<H> {
-		CandidateReceiptV2 {
-			descriptor: self.descriptor.clone(),
-			commitments_hash: self.commitments.hash(),
-		}
-	}
+	pub fn to_plain(&self) -> CandidateReceiptV2<H> { unreachable!() 
+
+
+
+
+}
 
 	/// Computes the hash of the committed candidate receipt.
 	///
@@ -2658,32 +2658,32 @@ impl<H: Clone> CommittedCandidateReceiptV2<H> {
 	pub fn hash(&self) -> CandidateHash
 	where
 		H: Encode,
-	{
-		self.to_plain().hash()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Does this committed candidate receipt corresponds to the given [`CandidateReceiptV2`]?
 	pub fn corresponds_to(&self, receipt: &CandidateReceiptV2<H>) -> bool
 	where
 		H: PartialEq,
-	{
-		receipt.descriptor == self.descriptor && receipt.commitments_hash == self.commitments.hash()
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl PartialOrd for CommittedCandidateReceiptV2 {
-	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for CommittedCandidateReceiptV2 {
-	fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-		self.descriptor
-			.para_id
-			.cmp(&other.descriptor.para_id)
-			.then_with(|| self.commitments.head_data.cmp(&other.commitments.head_data))
-	}
+	fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+
+
+
+}
 }
 
 /// A strictly increasing sequence number, typically this would be the least significant byte of the
@@ -2692,9 +2692,9 @@ impl Ord for CommittedCandidateReceiptV2 {
 pub struct CoreSelector(pub u8);
 
 impl From<u8> for CoreSelector {
-	fn from(value: u8) -> Self {
-		Self(value)
-	}
+	fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// An offset in the relay chain claim queue.
@@ -2702,9 +2702,9 @@ impl From<u8> for CoreSelector {
 pub struct ClaimQueueOffset(pub u8);
 
 impl From<u8> for ClaimQueueOffset {
-	fn from(value: u8) -> Self {
-		Self(value)
-	}
+	fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 /// Signals that a parachain can send to the relay chain via the UMP queue.
@@ -2736,41 +2736,41 @@ pub struct CandidateUMPSignals {
 
 impl CandidateUMPSignals {
 	/// Get the core selector UMP signal.
-	pub fn core_selector(&self) -> Option<(CoreSelector, ClaimQueueOffset)> {
-		self.select_core
-	}
+	pub fn core_selector(&self) -> Option<(CoreSelector, ClaimQueueOffset)> { unreachable!() 
+
+}
 
 	/// Get a reference to the approved peer UMP signal.
-	pub fn approved_peer(&self) -> Option<&ApprovedPeerId> {
-		self.approved_peer.as_ref()
-	}
+	pub fn approved_peer(&self) -> Option<&ApprovedPeerId> { unreachable!() 
+
+}
 
 	/// Returns `true` if UMP signals are empty.
-	pub fn is_empty(&self) -> bool {
-		self.select_core.is_none() && self.approved_peer.is_none()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	fn try_decode_signal(
 		&mut self,
 		buffer: &mut impl codec::Input,
-	) -> Result<(), CommittedCandidateReceiptError> {
-		match UMPSignal::decode(buffer)
-			.map_err(|_| CommittedCandidateReceiptError::UmpSignalDecode)?
-		{
-			UMPSignal::ApprovedPeer(approved_peer_id) if self.approved_peer.is_none() => {
-				self.approved_peer = Some(approved_peer_id);
-			},
-			UMPSignal::SelectCore(core_selector, cq_offset) if self.select_core.is_none() => {
-				self.select_core = Some((core_selector, cq_offset));
-			},
-			_ => {
-				// This means that we got duplicate UMP signals.
-				return Err(CommittedCandidateReceiptError::DuplicateUMPSignal);
-			},
-		};
+	) -> Result<(), CommittedCandidateReceiptError> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "test")]
 	#[doc(hidden)]
@@ -2795,32 +2795,32 @@ pub fn skip_ump_signals<'a>(
 impl CandidateCommitments {
 	/// Returns the ump signals of this candidate, if any, or an error if they violate the expected
 	/// format.
-	pub fn ump_signals(&self) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> {
-		let mut res = CandidateUMPSignals::default();
+	pub fn ump_signals(&self) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> { unreachable!() 
 
-		let mut signals_iter =
-			self.upward_messages.iter().skip_while(|message| *message != &UMP_SEPARATOR);
 
-		if signals_iter.next().is_none() {
-			// No UMP separator
-			return Ok(res);
-		}
 
-		// Process first signal
-		let Some(first_signal) = signals_iter.next() else { return Ok(res) };
-		res.try_decode_signal(&mut first_signal.as_slice())?;
 
-		// Process second signal
-		let Some(second_signal) = signals_iter.next() else { return Ok(res) };
-		res.try_decode_signal(&mut second_signal.as_slice())?;
 
-		// At most two signals are allowed
-		if signals_iter.next().is_some() {
-			return Err(CommittedCandidateReceiptError::TooManyUMPSignals);
-		}
 
-		Ok(res)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// CommittedCandidateReceiptError construction errors.
@@ -2898,15 +2898,15 @@ impl<H: Copy + AsRef<[u8]>> CommittedCandidateReceiptV2<H> {
 	pub fn parse_ump_signals(
 		&self,
 		cores_per_para: &TransposedClaimQueue,
-	) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> {
-		parse_ump_signals_for_commitments(
-			&self.commitments,
-			self.descriptor.version(),
-			cores_per_para,
-			self.descriptor.para_id(),
-			CoreIndex(self.descriptor.core_index as u32),
-		)
-	}
+	) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Performs the UMP-signal checks and returns the signals.
@@ -2921,42 +2921,42 @@ pub fn parse_ump_signals_for_commitments(
 	cores_per_para: &TransposedClaimQueue,
 	para_id: Id,
 	core_index: CoreIndex,
-) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> {
-	let signals = commitments.ump_signals()?;
+) -> Result<CandidateUMPSignals, CommittedCandidateReceiptError> { unreachable!() 
 
-	match version {
-		CandidateDescriptorVersion::V1 => {
-			// If the parachain runtime started sending ump signals, v1 descriptors are no
-			// longer allowed.
-			if !signals.is_empty() {
-				return Err(CommittedCandidateReceiptError::UMPSignalWithV1Descriptor);
-			}
 
-			// Nothing else to check for v1 descriptors.
-			return Ok(CandidateUMPSignals::default());
-		},
-		CandidateDescriptorVersion::V2 => {},
-		CandidateDescriptorVersion::Unknown(version_raw) => {
-			return Err(CommittedCandidateReceiptError::UnknownVersion(version_raw))
-		},
-		_ if signals.is_empty() => {
-			// V3 and above require UMP signals.
-			return Err(CommittedCandidateReceiptError::NoUMPSignalWithV3Descriptor);
-		},
-		_ => {},
-	}
 
-	// Check the core index
-	let (maybe_core_index_selector, cq_offset) = signals
-		.core_selector()
-		.map(|(selector, offset)| (Some(selector), offset))
-		.unwrap_or_else(|| (None, ClaimQueueOffset(DEFAULT_CLAIM_QUEUE_OFFSET)));
 
-	check_core_index(cores_per_para, maybe_core_index_selector, cq_offset, para_id, core_index)?;
 
-	// Nothing to further check for the approved peer. If everything passed so far, return the
-	// signals.
-	Ok(signals)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Checks if descriptor core index is equal to the committed core index.
@@ -2968,49 +2968,49 @@ fn check_core_index(
 	cq_offset: ClaimQueueOffset,
 	para_id: Id,
 	descriptor_core_index: CoreIndex,
-) -> Result<(), CommittedCandidateReceiptError> {
-	let assigned_cores = cores_per_para
-		.get(&para_id)
-		.ok_or(CommittedCandidateReceiptError::NoAssignment)?
-		.get(&cq_offset.0)
-		.ok_or(CommittedCandidateReceiptError::NoAssignment)?;
+) -> Result<(), CommittedCandidateReceiptError> { unreachable!() 
 
-	if assigned_cores.is_empty() {
-		return Err(CommittedCandidateReceiptError::NoAssignment);
-	}
 
-	let core_index_selector = if let Some(core_index_selector) = maybe_core_index_selector {
-		// We have a committed core selector, we can use it.
-		core_index_selector
-	} else if assigned_cores.len() > 1 {
-		// We got more than one assigned core and no core selector. Special care is needed.
-		if !assigned_cores.contains(&descriptor_core_index) {
-			// core index in the descriptor is not assigned to the para. Error.
-			return Err(CommittedCandidateReceiptError::InvalidCoreIndex);
-		} else {
-			// the descriptor core index is indeed assigned to the para. This is the most we can
-			// check for now
-			return Ok(());
-		}
-	} else {
-		// No core selector but there's only one assigned core, use it.
-		CoreSelector(0)
-	};
 
-	let core_index = assigned_cores
-		.iter()
-		.nth(core_index_selector.0 as usize % assigned_cores.len())
-		.ok_or(CommittedCandidateReceiptError::InvalidSelectedCore)
-		.copied()?;
 
-	if core_index != descriptor_core_index {
-		return Err(CommittedCandidateReceiptError::CoreIndexMismatch {
-			descriptor: descriptor_core_index,
-			commitments: core_index,
-		});
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A backed (or backable, depending on context) candidate.
@@ -3046,16 +3046,16 @@ impl<H> BackedCandidate<H> {
 		validity_votes: Vec<ValidityAttestation>,
 		validator_indices: BitVec<u8, bitvec::order::Lsb0>,
 		core_index: CoreIndex,
-	) -> Self {
-		let mut instance = Self { candidate, validity_votes, validator_indices };
-		instance.inject_core_index(core_index);
-		instance
-	}
+	) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Get a reference to the committed candidate receipt of the candidate.
-	pub fn candidate(&self) -> &CommittedCandidateReceiptV2<H> {
-		&self.candidate
-	}
+	pub fn candidate(&self) -> &CommittedCandidateReceiptV2<H> { unreachable!() 
+
+}
 
 	/// Get a mutable reference to the committed candidate receipt of the candidate.
 	/// Only for testing.
@@ -3064,9 +3064,9 @@ impl<H> BackedCandidate<H> {
 		&mut self.candidate
 	}
 	/// Get a reference to the descriptor of the candidate.
-	pub fn descriptor(&self) -> &CandidateDescriptorV2<H> {
-		&self.candidate.descriptor
-	}
+	pub fn descriptor(&self) -> &CandidateDescriptorV2<H> { unreachable!() 
+
+}
 
 	/// Get a mutable reference to the descriptor of the candidate. Only for testing.
 	#[cfg(feature = "test")]
@@ -3075,30 +3075,30 @@ impl<H> BackedCandidate<H> {
 	}
 
 	/// Get a reference to the validity votes of the candidate.
-	pub fn validity_votes(&self) -> &[ValidityAttestation] {
-		&self.validity_votes
-	}
+	pub fn validity_votes(&self) -> &[ValidityAttestation] { unreachable!() 
+
+}
 
 	/// Get a mutable reference to validity votes of the para.
-	pub fn validity_votes_mut(&mut self) -> &mut Vec<ValidityAttestation> {
-		&mut self.validity_votes
-	}
+	pub fn validity_votes_mut(&mut self) -> &mut Vec<ValidityAttestation> { unreachable!() 
+
+}
 
 	/// Compute this candidate's hash.
 	pub fn hash(&self) -> CandidateHash
 	where
 		H: Clone + Encode,
-	{
-		self.candidate.to_plain().hash()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Get this candidate's receipt.
 	pub fn receipt(&self) -> CandidateReceiptV2<H>
 	where
 		H: Clone,
-	{
-		self.candidate.to_plain()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Get a copy of the raw validator indices.
 	#[cfg(feature = "test")]
@@ -3109,37 +3109,37 @@ impl<H> BackedCandidate<H> {
 	/// Get a copy of the validator indices and the assumed core index, if any.
 	pub fn validator_indices_and_core_index(
 		&self,
-	) -> (&BitSlice<u8, bitvec::order::Lsb0>, Option<CoreIndex>) {
-		// `BackedCandidate::validity_indices` are extended to store a 8 bit core index.
-		let core_idx_offset = self.validator_indices.len().saturating_sub(8);
-		if core_idx_offset > 0 {
-			let (validator_indices_slice, core_idx_slice) =
-				self.validator_indices.split_at(core_idx_offset);
-			return (validator_indices_slice, Some(CoreIndex(core_idx_slice.load::<u8>() as u32)));
-		}
+	) -> (&BitSlice<u8, bitvec::order::Lsb0>, Option<CoreIndex>) { unreachable!() 
 
-		(&self.validator_indices, None)
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Inject a core index in the validator_indices bitvec.
-	fn inject_core_index(&mut self, core_index: CoreIndex) {
-		let core_index_to_inject: BitVec<u8, bitvec::order::Lsb0> =
-			BitVec::from_vec(vec![core_index.0 as u8]);
-		self.validator_indices.extend(core_index_to_inject);
-	}
+	fn inject_core_index(&mut self, core_index: CoreIndex) { unreachable!() 
+
+
+
+}
 
 	/// Update the validator indices and core index in the candidate.
 	pub fn set_validator_indices_and_core_index(
 		&mut self,
 		new_indices: BitVec<u8, bitvec::order::Lsb0>,
 		maybe_core_index: Option<CoreIndex>,
-	) {
-		self.validator_indices = new_indices;
+	) { unreachable!() 
 
-		if let Some(core_index) = maybe_core_index {
-			self.inject_core_index(core_index);
-		}
-	}
+
+
+
+
+}
 }
 
 /// Scraped runtime backing votes and resolved disputes.
@@ -3188,9 +3188,9 @@ pub struct OccupiedCore<H = Hash, N = BlockNumber> {
 
 impl<H, N> OccupiedCore<H, N> {
 	/// Get the Para currently occupying this core.
-	pub fn para_id(&self) -> Id {
-		self.candidate_descriptor.para_id
-	}
+	pub fn para_id(&self) -> Id { unreachable!() 
+
+}
 }
 
 /// The state of a particular availability core.
@@ -3222,18 +3222,18 @@ impl<N> CoreState<N> {
 	#[deprecated(
 		note = "`para_id` will be removed. Use `ClaimQueue` to query the scheduled `para_id` instead."
 	)]
-	pub fn para_id(&self) -> Option<Id> {
-		match self {
-			Self::Occupied(ref core) => core.next_up_on_available.as_ref().map(|n| n.para_id),
-			Self::Scheduled(core) => Some(core.para_id),
-			Self::Free => None,
-		}
-	}
+	pub fn para_id(&self) -> Option<Id> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Is this core state `Self::Occupied`?
-	pub fn is_occupied(&self) -> bool {
-		matches!(self, Self::Occupied(_))
-	}
+	pub fn is_occupied(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The claim queue mapped by parachain id.
@@ -3243,20 +3243,20 @@ pub type TransposedClaimQueue = BTreeMap<ParaId, BTreeMap<u8, BTreeSet<CoreIndex
 /// depths in the claim queue.
 pub fn transpose_claim_queue(
 	claim_queue: BTreeMap<CoreIndex, VecDeque<Id>>,
-) -> TransposedClaimQueue {
-	let mut per_para_claim_queue = BTreeMap::new();
+) -> TransposedClaimQueue { unreachable!() 
 
-	for (core, paras) in claim_queue {
-		// Iterate paras assigned to this core at each depth.
-		for (depth, para) in paras.into_iter().enumerate() {
-			let depths: &mut BTreeMap<u8, BTreeSet<CoreIndex>> =
-				per_para_claim_queue.entry(para).or_insert_with(|| Default::default());
 
-			depths.entry(depth as u8).or_default().insert(core);
-		}
-	}
 
-	per_para_claim_queue
+
+
+
+
+
+
+
+
+
+
 }
 
 // Approval Slashes primitives
@@ -3281,25 +3281,25 @@ pub enum DisputeOffenceKind {
 /// This creates DisputeOffenceKind that never contains ForInvalidApproved since it was not
 /// supported in the past
 impl From<super::v9::slashing::SlashingOffenceKind> for DisputeOffenceKind {
-	fn from(value: super::v9::slashing::SlashingOffenceKind) -> Self {
-		match value {
-			super::v9::slashing::SlashingOffenceKind::ForInvalid => Self::ForInvalidBacked,
-			super::v9::slashing::SlashingOffenceKind::AgainstValid => Self::AgainstValid,
-		}
-	}
+	fn from(value: super::v9::slashing::SlashingOffenceKind) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// impl for a tryFrom conversion from DisputeOffenceKind to SlashingOffenceKind
 impl TryFrom<DisputeOffenceKind> for super::v9::slashing::SlashingOffenceKind {
 	type Error = ();
 
-	fn try_from(value: DisputeOffenceKind) -> Result<Self, Self::Error> {
-		match value {
-			DisputeOffenceKind::ForInvalidBacked => Ok(Self::ForInvalid),
-			DisputeOffenceKind::AgainstValid => Ok(Self::AgainstValid),
-			DisputeOffenceKind::ForInvalidApproved => Err(()),
-		}
-	}
+	fn try_from(value: DisputeOffenceKind) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

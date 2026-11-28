@@ -137,35 +137,35 @@ pub trait Flags: Sized + 'static {
     type Bits: Bits;
 
     /// Get a flags value with all bits unset.
-    fn empty() -> Self {
-        Self::from_bits_retain(Self::Bits::EMPTY)
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 
     /// Get a flags value with all known bits set.
-    fn all() -> Self {
-        let mut truncated = Self::Bits::EMPTY;
+    fn all() -> Self { unreachable!() 
 
-        for flag in Self::FLAGS.iter() {
-            truncated = truncated | flag.value().bits();
-        }
 
-        Self::from_bits_retain(truncated)
-    }
+
+
+
+
+
+}
 
     /// Get the known bits from a flags value.
-    fn known_bits(&self) -> Self::Bits {
-        self.bits() & Self::all().bits()
-    }
+    fn known_bits(&self) -> Self::Bits { unreachable!() 
+
+}
 
     /// Get the unknown bits from a flags value.
-    fn unknown_bits(&self) -> Self::Bits {
-        self.bits() & !Self::all().bits()
-    }
+    fn unknown_bits(&self) -> Self::Bits { unreachable!() 
+
+}
 
     /// This method will return `true` if any unknown bits are set.
-    fn contains_unknown_bits(&self) -> bool {
-        self.unknown_bits() != Self::Bits::EMPTY
-    }
+    fn contains_unknown_bits(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying bits value.
     ///
@@ -175,20 +175,20 @@ pub trait Flags: Sized + 'static {
     /// Convert from a bits value.
     ///
     /// This method will return `None` if any unknown bits are set.
-    fn from_bits(bits: Self::Bits) -> Option<Self> {
-        let truncated = Self::from_bits_truncate(bits);
+    fn from_bits(bits: Self::Bits) -> Option<Self> { unreachable!() 
 
-        if truncated.bits() == bits {
-            Some(truncated)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Convert from a bits value, unsetting any unknown bits.
-    fn from_bits_truncate(bits: Self::Bits) -> Self {
-        Self::from_bits_retain(bits & Self::all().bits())
-    }
+    fn from_bits_truncate(bits: Self::Bits) -> Self { unreachable!() 
+
+}
 
     /// Convert from a bits value exactly.
     fn from_bits_retain(bits: Self::Bits) -> Self;
@@ -197,28 +197,28 @@ pub trait Flags: Sized + 'static {
     ///
     /// This method will return `None` if `name` is empty or doesn't
     /// correspond to any named flag.
-    fn from_name(name: &str) -> Option<Self> {
-        // Don't parse empty names as empty flags
-        if name.is_empty() {
-            return None;
-        }
+    fn from_name(name: &str) -> Option<Self> { unreachable!() 
 
-        for flag in Self::FLAGS {
-            if flag.name() == name {
-                return Some(Self::from_bits_retain(flag.value().bits()));
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Yield a set of contained flags values.
     ///
     /// Each yielded flags value will correspond to a defined named flag. Any unknown bits
     /// will be yielded together as a final flags value.
-    fn iter(&self) -> iter::Iter<Self> {
-        iter::Iter::new(self)
-    }
+    fn iter(&self) -> iter::Iter<Self> { unreachable!() 
+
+}
 
     /// Yield a set of contained named flags values.
     ///
@@ -229,9 +229,9 @@ pub trait Flags: Sized + 'static {
     }
 
     /// Yield a set of all named flags defined by [`Self::FLAGS`].
-    fn iter_defined_names() -> iter::IterDefinedNames<Self> {
-        iter::IterDefinedNames::new()
-    }
+    fn iter_defined_names() -> iter::IterDefinedNames<Self> { unreachable!() 
+
+}
 
     /// Whether all bits in this flags value are unset.
     fn is_empty(&self) -> bool {
@@ -239,11 +239,11 @@ pub trait Flags: Sized + 'static {
     }
 
     /// Whether all known bits in this flags value are set.
-    fn is_all(&self) -> bool {
-        // NOTE: We check against `Self::all` here, not `Self::Bits::ALL`
-        // because the set of all flags may not use all bits
-        Self::all().bits() | self.bits() == self.bits()
-    }
+    fn is_all(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Whether any set bits in a source flags value are also set in a target flags value.
     fn intersects(&self, other: Self) -> bool
@@ -265,17 +265,17 @@ pub trait Flags: Sized + 'static {
     fn truncate(&mut self)
     where
         Self: Sized,
-    {
-        *self = Self::from_bits_truncate(self.bits());
-    }
+    { unreachable!() 
+
+}
 
     /// The bitwise or (`|`) of the bits in two flags values.
     fn insert(&mut self, other: Self)
     where
         Self: Sized,
-    {
-        *self = Self::from_bits_retain(self.bits()).union(other);
-    }
+    { unreachable!() 
+
+}
 
     /// The intersection of a source flags value with the complement of a target flags value (`&!`).
     ///
@@ -292,41 +292,41 @@ pub trait Flags: Sized + 'static {
     fn toggle(&mut self, other: Self)
     where
         Self: Sized,
-    {
-        *self = Self::from_bits_retain(self.bits()).symmetric_difference(other);
-    }
+    { unreachable!() 
+
+}
 
     /// Call [`Flags::insert`] when `value` is `true` or [`Flags::remove`] when `value` is `false`.
     fn set(&mut self, other: Self, value: bool)
     where
         Self: Sized,
-    {
-        if value {
-            self.insert(other);
-        } else {
-            self.remove(other);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Unsets all bits in the flags.
     fn clear(&mut self)
     where
         Self: Sized,
-    {
-        *self = Self::empty();
-    }
+    { unreachable!() 
+
+}
 
     /// The bitwise and (`&`) of the bits in two flags values.
     #[must_use]
-    fn intersection(self, other: Self) -> Self {
-        Self::from_bits_retain(self.bits() & other.bits())
-    }
+    fn intersection(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// The bitwise or (`|`) of the bits in two flags values.
     #[must_use]
-    fn union(self, other: Self) -> Self {
-        Self::from_bits_retain(self.bits() | other.bits())
-    }
+    fn union(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// The intersection of a source flags value with the complement of a target flags value (`&!`).
     ///
@@ -339,15 +339,15 @@ pub trait Flags: Sized + 'static {
 
     /// The bitwise exclusive-or (`^`) of the bits in two flags values.
     #[must_use]
-    fn symmetric_difference(self, other: Self) -> Self {
-        Self::from_bits_retain(self.bits() ^ other.bits())
-    }
+    fn symmetric_difference(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// The bitwise negation (`!`) of the bits in a flags value, truncating the result.
     #[must_use]
-    fn complement(self) -> Self {
-        Self::from_bits_truncate(!self.bits())
-    }
+    fn complement(self) -> Self { unreachable!() 
+
+}
 }
 
 /**

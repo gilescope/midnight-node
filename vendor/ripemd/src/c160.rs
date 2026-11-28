@@ -112,190 +112,190 @@ macro_rules! process_block(
     });
 );
 
-pub(super) fn compress(h: &mut [u32; DIGEST_BUF_LEN], data: &[u8; 64]) {
-    let mut w = [0u32; WORK_BUF_LEN];
-    for (o, chunk) in w.iter_mut().zip(data.chunks_exact(4)) {
-        *o = u32::from_le_bytes(chunk.try_into().unwrap());
-    }
-    process_block!(h, w[..],
-    // Round 1
-        round1: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 11
-        round1: h_ordering 4, 0, 1, 2, 3; data_index  1; roll_shift 14
-        round1: h_ordering 3, 4, 0, 1, 2; data_index  2; roll_shift 15
-        round1: h_ordering 2, 3, 4, 0, 1; data_index  3; roll_shift 12
-        round1: h_ordering 1, 2, 3, 4, 0; data_index  4; roll_shift  5
-        round1: h_ordering 0, 1, 2, 3, 4; data_index  5; roll_shift  8
-        round1: h_ordering 4, 0, 1, 2, 3; data_index  6; roll_shift  7
-        round1: h_ordering 3, 4, 0, 1, 2; data_index  7; roll_shift  9
-        round1: h_ordering 2, 3, 4, 0, 1; data_index  8; roll_shift 11
-        round1: h_ordering 1, 2, 3, 4, 0; data_index  9; roll_shift 13
-        round1: h_ordering 0, 1, 2, 3, 4; data_index 10; roll_shift 14
-        round1: h_ordering 4, 0, 1, 2, 3; data_index 11; roll_shift 15
-        round1: h_ordering 3, 4, 0, 1, 2; data_index 12; roll_shift  6
-        round1: h_ordering 2, 3, 4, 0, 1; data_index 13; roll_shift  7
-        round1: h_ordering 1, 2, 3, 4, 0; data_index 14; roll_shift  9
-        round1: h_ordering 0, 1, 2, 3, 4; data_index 15; roll_shift  8;
+pub(super) fn compress(h: &mut [u32; DIGEST_BUF_LEN], data: &[u8; 64]) { unreachable!() 
 
-    // Round 2
-        round2: h_ordering 4, 0, 1, 2, 3; data_index  7; roll_shift  7
-        round2: h_ordering 3, 4, 0, 1, 2; data_index  4; roll_shift  6
-        round2: h_ordering 2, 3, 4, 0, 1; data_index 13; roll_shift  8
-        round2: h_ordering 1, 2, 3, 4, 0; data_index  1; roll_shift 13
-        round2: h_ordering 0, 1, 2, 3, 4; data_index 10; roll_shift 11
-        round2: h_ordering 4, 0, 1, 2, 3; data_index  6; roll_shift  9
-        round2: h_ordering 3, 4, 0, 1, 2; data_index 15; roll_shift  7
-        round2: h_ordering 2, 3, 4, 0, 1; data_index  3; roll_shift 15
-        round2: h_ordering 1, 2, 3, 4, 0; data_index 12; roll_shift  7
-        round2: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 12
-        round2: h_ordering 4, 0, 1, 2, 3; data_index  9; roll_shift 15
-        round2: h_ordering 3, 4, 0, 1, 2; data_index  5; roll_shift  9
-        round2: h_ordering 2, 3, 4, 0, 1; data_index  2; roll_shift 11
-        round2: h_ordering 1, 2, 3, 4, 0; data_index 14; roll_shift  7
-        round2: h_ordering 0, 1, 2, 3, 4; data_index 11; roll_shift 13
-        round2: h_ordering 4, 0, 1, 2, 3; data_index  8; roll_shift 12;
 
-    // Round 3
-        round3: h_ordering 3, 4, 0, 1, 2; data_index  3; roll_shift 11
-        round3: h_ordering 2, 3, 4, 0, 1; data_index 10; roll_shift 13
-        round3: h_ordering 1, 2, 3, 4, 0; data_index 14; roll_shift  6
-        round3: h_ordering 0, 1, 2, 3, 4; data_index  4; roll_shift  7
-        round3: h_ordering 4, 0, 1, 2, 3; data_index  9; roll_shift 14
-        round3: h_ordering 3, 4, 0, 1, 2; data_index 15; roll_shift  9
-        round3: h_ordering 2, 3, 4, 0, 1; data_index  8; roll_shift 13
-        round3: h_ordering 1, 2, 3, 4, 0; data_index  1; roll_shift 15
-        round3: h_ordering 0, 1, 2, 3, 4; data_index  2; roll_shift 14
-        round3: h_ordering 4, 0, 1, 2, 3; data_index  7; roll_shift  8
-        round3: h_ordering 3, 4, 0, 1, 2; data_index  0; roll_shift 13
-        round3: h_ordering 2, 3, 4, 0, 1; data_index  6; roll_shift  6
-        round3: h_ordering 1, 2, 3, 4, 0; data_index 13; roll_shift  5
-        round3: h_ordering 0, 1, 2, 3, 4; data_index 11; roll_shift 12
-        round3: h_ordering 4, 0, 1, 2, 3; data_index  5; roll_shift  7
-        round3: h_ordering 3, 4, 0, 1, 2; data_index 12; roll_shift  5;
 
-    // Round 4
-        round4: h_ordering 2, 3, 4, 0, 1; data_index  1; roll_shift 11
-        round4: h_ordering 1, 2, 3, 4, 0; data_index  9; roll_shift 12
-        round4: h_ordering 0, 1, 2, 3, 4; data_index 11; roll_shift 14
-        round4: h_ordering 4, 0, 1, 2, 3; data_index 10; roll_shift 15
-        round4: h_ordering 3, 4, 0, 1, 2; data_index  0; roll_shift 14
-        round4: h_ordering 2, 3, 4, 0, 1; data_index  8; roll_shift 15
-        round4: h_ordering 1, 2, 3, 4, 0; data_index 12; roll_shift  9
-        round4: h_ordering 0, 1, 2, 3, 4; data_index  4; roll_shift  8
-        round4: h_ordering 4, 0, 1, 2, 3; data_index 13; roll_shift  9
-        round4: h_ordering 3, 4, 0, 1, 2; data_index  3; roll_shift 14
-        round4: h_ordering 2, 3, 4, 0, 1; data_index  7; roll_shift  5
-        round4: h_ordering 1, 2, 3, 4, 0; data_index 15; roll_shift  6
-        round4: h_ordering 0, 1, 2, 3, 4; data_index 14; roll_shift  8
-        round4: h_ordering 4, 0, 1, 2, 3; data_index  5; roll_shift  6
-        round4: h_ordering 3, 4, 0, 1, 2; data_index  6; roll_shift  5
-        round4: h_ordering 2, 3, 4, 0, 1; data_index  2; roll_shift 12;
 
-    // Round 5
-        round5: h_ordering 1, 2, 3, 4, 0; data_index  4; roll_shift  9
-        round5: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 15
-        round5: h_ordering 4, 0, 1, 2, 3; data_index  5; roll_shift  5
-        round5: h_ordering 3, 4, 0, 1, 2; data_index  9; roll_shift 11
-        round5: h_ordering 2, 3, 4, 0, 1; data_index  7; roll_shift  6
-        round5: h_ordering 1, 2, 3, 4, 0; data_index 12; roll_shift  8
-        round5: h_ordering 0, 1, 2, 3, 4; data_index  2; roll_shift 13
-        round5: h_ordering 4, 0, 1, 2, 3; data_index 10; roll_shift 12
-        round5: h_ordering 3, 4, 0, 1, 2; data_index 14; roll_shift  5
-        round5: h_ordering 2, 3, 4, 0, 1; data_index  1; roll_shift 12
-        round5: h_ordering 1, 2, 3, 4, 0; data_index  3; roll_shift 13
-        round5: h_ordering 0, 1, 2, 3, 4; data_index  8; roll_shift 14
-        round5: h_ordering 4, 0, 1, 2, 3; data_index 11; roll_shift 11
-        round5: h_ordering 3, 4, 0, 1, 2; data_index  6; roll_shift  8
-        round5: h_ordering 2, 3, 4, 0, 1; data_index 15; roll_shift  5
-        round5: h_ordering 1, 2, 3, 4, 0; data_index 13; roll_shift  6;
 
-    // Parallel Round 1
-        par_round1: h_ordering 0, 1, 2, 3, 4; data_index  5; roll_shift  8
-        par_round1: h_ordering 4, 0, 1, 2, 3; data_index 14; roll_shift  9
-        par_round1: h_ordering 3, 4, 0, 1, 2; data_index  7; roll_shift  9
-        par_round1: h_ordering 2, 3, 4, 0, 1; data_index  0; roll_shift 11
-        par_round1: h_ordering 1, 2, 3, 4, 0; data_index  9; roll_shift 13
-        par_round1: h_ordering 0, 1, 2, 3, 4; data_index  2; roll_shift 15
-        par_round1: h_ordering 4, 0, 1, 2, 3; data_index 11; roll_shift 15
-        par_round1: h_ordering 3, 4, 0, 1, 2; data_index  4; roll_shift  5
-        par_round1: h_ordering 2, 3, 4, 0, 1; data_index 13; roll_shift  7
-        par_round1: h_ordering 1, 2, 3, 4, 0; data_index  6; roll_shift  7
-        par_round1: h_ordering 0, 1, 2, 3, 4; data_index 15; roll_shift  8
-        par_round1: h_ordering 4, 0, 1, 2, 3; data_index  8; roll_shift 11
-        par_round1: h_ordering 3, 4, 0, 1, 2; data_index  1; roll_shift 14
-        par_round1: h_ordering 2, 3, 4, 0, 1; data_index 10; roll_shift 14
-        par_round1: h_ordering 1, 2, 3, 4, 0; data_index  3; roll_shift 12
-        par_round1: h_ordering 0, 1, 2, 3, 4; data_index 12; roll_shift  6;
 
-    // Parallel Round 2
-        par_round2: h_ordering 4, 0, 1, 2, 3; data_index  6; roll_shift  9
-        par_round2: h_ordering 3, 4, 0, 1, 2; data_index 11; roll_shift 13
-        par_round2: h_ordering 2, 3, 4, 0, 1; data_index  3; roll_shift 15
-        par_round2: h_ordering 1, 2, 3, 4, 0; data_index  7; roll_shift  7
-        par_round2: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 12
-        par_round2: h_ordering 4, 0, 1, 2, 3; data_index 13; roll_shift  8
-        par_round2: h_ordering 3, 4, 0, 1, 2; data_index  5; roll_shift  9
-        par_round2: h_ordering 2, 3, 4, 0, 1; data_index 10; roll_shift 11
-        par_round2: h_ordering 1, 2, 3, 4, 0; data_index 14; roll_shift  7
-        par_round2: h_ordering 0, 1, 2, 3, 4; data_index 15; roll_shift  7
-        par_round2: h_ordering 4, 0, 1, 2, 3; data_index  8; roll_shift 12
-        par_round2: h_ordering 3, 4, 0, 1, 2; data_index 12; roll_shift  7
-        par_round2: h_ordering 2, 3, 4, 0, 1; data_index  4; roll_shift  6
-        par_round2: h_ordering 1, 2, 3, 4, 0; data_index  9; roll_shift 15
-        par_round2: h_ordering 0, 1, 2, 3, 4; data_index  1; roll_shift 13
-        par_round2: h_ordering 4, 0, 1, 2, 3; data_index  2; roll_shift 11;
 
-    // Parallel Round 3
-        par_round3: h_ordering 3, 4, 0, 1, 2; data_index 15; roll_shift  9
-        par_round3: h_ordering 2, 3, 4, 0, 1; data_index  5; roll_shift  7
-        par_round3: h_ordering 1, 2, 3, 4, 0; data_index  1; roll_shift 15
-        par_round3: h_ordering 0, 1, 2, 3, 4; data_index  3; roll_shift 11
-        par_round3: h_ordering 4, 0, 1, 2, 3; data_index  7; roll_shift  8
-        par_round3: h_ordering 3, 4, 0, 1, 2; data_index 14; roll_shift  6
-        par_round3: h_ordering 2, 3, 4, 0, 1; data_index  6; roll_shift  6
-        par_round3: h_ordering 1, 2, 3, 4, 0; data_index  9; roll_shift 14
-        par_round3: h_ordering 0, 1, 2, 3, 4; data_index 11; roll_shift 12
-        par_round3: h_ordering 4, 0, 1, 2, 3; data_index  8; roll_shift 13
-        par_round3: h_ordering 3, 4, 0, 1, 2; data_index 12; roll_shift  5
-        par_round3: h_ordering 2, 3, 4, 0, 1; data_index  2; roll_shift 14
-        par_round3: h_ordering 1, 2, 3, 4, 0; data_index 10; roll_shift 13
-        par_round3: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 13
-        par_round3: h_ordering 4, 0, 1, 2, 3; data_index  4; roll_shift  7
-        par_round3: h_ordering 3, 4, 0, 1, 2; data_index 13; roll_shift  5;
 
-    // Parallel Round 4
-        par_round4: h_ordering 2, 3, 4, 0, 1; data_index  8; roll_shift 15
-        par_round4: h_ordering 1, 2, 3, 4, 0; data_index  6; roll_shift  5
-        par_round4: h_ordering 0, 1, 2, 3, 4; data_index  4; roll_shift  8
-        par_round4: h_ordering 4, 0, 1, 2, 3; data_index  1; roll_shift 11
-        par_round4: h_ordering 3, 4, 0, 1, 2; data_index  3; roll_shift 14
-        par_round4: h_ordering 2, 3, 4, 0, 1; data_index 11; roll_shift 14
-        par_round4: h_ordering 1, 2, 3, 4, 0; data_index 15; roll_shift  6
-        par_round4: h_ordering 0, 1, 2, 3, 4; data_index  0; roll_shift 14
-        par_round4: h_ordering 4, 0, 1, 2, 3; data_index  5; roll_shift  6
-        par_round4: h_ordering 3, 4, 0, 1, 2; data_index 12; roll_shift  9
-        par_round4: h_ordering 2, 3, 4, 0, 1; data_index  2; roll_shift 12
-        par_round4: h_ordering 1, 2, 3, 4, 0; data_index 13; roll_shift  9
-        par_round4: h_ordering 0, 1, 2, 3, 4; data_index  9; roll_shift 12
-        par_round4: h_ordering 4, 0, 1, 2, 3; data_index  7; roll_shift  5
-        par_round4: h_ordering 3, 4, 0, 1, 2; data_index 10; roll_shift 15
-        par_round4: h_ordering 2, 3, 4, 0, 1; data_index 14; roll_shift  8;
 
-    // Parallel Round 5
-        par_round5: h_ordering 1, 2, 3, 4, 0; data_index 12; roll_shift  8
-        par_round5: h_ordering 0, 1, 2, 3, 4; data_index 15; roll_shift  5
-        par_round5: h_ordering 4, 0, 1, 2, 3; data_index 10; roll_shift 12
-        par_round5: h_ordering 3, 4, 0, 1, 2; data_index  4; roll_shift  9
-        par_round5: h_ordering 2, 3, 4, 0, 1; data_index  1; roll_shift 12
-        par_round5: h_ordering 1, 2, 3, 4, 0; data_index  5; roll_shift  5
-        par_round5: h_ordering 0, 1, 2, 3, 4; data_index  8; roll_shift 14
-        par_round5: h_ordering 4, 0, 1, 2, 3; data_index  7; roll_shift  6
-        par_round5: h_ordering 3, 4, 0, 1, 2; data_index  6; roll_shift  8
-        par_round5: h_ordering 2, 3, 4, 0, 1; data_index  2; roll_shift 13
-        par_round5: h_ordering 1, 2, 3, 4, 0; data_index 13; roll_shift  6
-        par_round5: h_ordering 0, 1, 2, 3, 4; data_index 14; roll_shift  5
-        par_round5: h_ordering 4, 0, 1, 2, 3; data_index  0; roll_shift 15
-        par_round5: h_ordering 3, 4, 0, 1, 2; data_index  3; roll_shift 13
-        par_round5: h_ordering 2, 3, 4, 0, 1; data_index  9; roll_shift 11
-        par_round5: h_ordering 1, 2, 3, 4, 0; data_index 11; roll_shift 11;
-    );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

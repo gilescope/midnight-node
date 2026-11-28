@@ -17,57 +17,57 @@ where
 {
     type Item = S;
 
-    fn split(mut self) -> (Self, Option<Self>) {
-        // explore while front is of size one.
-        while self.to_explore.len() == 1 {
-            let front_node = self.to_explore.pop().unwrap();
-            self.to_explore
-                .extend((self.children_of)(&front_node).into_iter().rev());
-            self.seen.push(front_node);
-        }
-        // now take half of the front.
-        let right_children = split_vec(&mut self.to_explore);
-        let right = right_children
-            .map(|mut c| {
-                std::mem::swap(&mut c, &mut self.to_explore);
-                WalkTreePrefixProducer {
-                    to_explore: c,
-                    seen: Vec::new(),
-                    children_of: self.children_of,
-                }
-            })
-            .or_else(|| {
-                // we can still try to divide 'seen'
-                let right_seen = split_vec(&mut self.seen);
-                right_seen.map(|s| WalkTreePrefixProducer {
-                    to_explore: Default::default(),
-                    seen: s,
-                    children_of: self.children_of,
-                })
-            });
-        (self, right)
-    }
+    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(mut self, mut folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        // start by consuming everything seen
-        folder = folder.consume_iter(self.seen);
-        if folder.full() {
-            return folder;
-        }
-        // now do all remaining explorations
-        while let Some(e) = self.to_explore.pop() {
-            self.to_explore
-                .extend((self.children_of)(&e).into_iter().rev());
-            folder = folder.consume(e);
-            if folder.full() {
-                return folder;
-            }
-        }
-        folder
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// ParallelIterator for arbitrary tree-shaped patterns.
@@ -89,14 +89,14 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = WalkTreePrefixProducer {
-            to_explore: once(self.initial_state).collect(),
-            seen: Vec::new(),
-            children_of: &self.children_of,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Create a tree-like prefix parallel iterator from an initial root node.
@@ -206,11 +206,11 @@ where
     S: Send,
     B: Fn(&S) -> I + Send + Sync,
     I: IntoIterator<Item = S, IntoIter: DoubleEndedIterator>,
-{
-    WalkTreePrefix {
-        initial_state: root,
-        children_of,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 // post fix
@@ -230,54 +230,54 @@ where
 {
     type Item = S;
 
-    fn split(mut self) -> (Self, Option<Self>) {
-        // explore while front is of size one.
-        while self.to_explore.len() == 1 {
-            let front_node = self.to_explore.pop().unwrap();
-            self.to_explore
-                .extend((self.children_of)(&front_node).into_iter());
-            self.seen.push(front_node);
-        }
-        // now take half of the front.
-        let right_children = split_vec(&mut self.to_explore);
-        let right = right_children
-            .map(|c| {
-                let right_seen = std::mem::take(&mut self.seen); // postfix -> upper nodes are processed last
-                WalkTreePostfixProducer {
-                    to_explore: c,
-                    seen: right_seen,
-                    children_of: self.children_of,
-                }
-            })
-            .or_else(|| {
-                // we can still try to divide 'seen'
-                let right_seen = split_vec(&mut self.seen);
-                right_seen.map(|mut s| {
-                    std::mem::swap(&mut self.seen, &mut s);
-                    WalkTreePostfixProducer {
-                        to_explore: Default::default(),
-                        seen: s,
-                        children_of: self.children_of,
-                    }
-                })
-            });
-        (self, right)
-    }
+    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, mut folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        // now do all remaining explorations
-        for e in self.to_explore {
-            folder = consume_rec_postfix(&self.children_of, e, folder);
-            if folder.full() {
-                return folder;
-            }
-        }
-        // end by consuming everything seen
-        folder.consume_iter(self.seen.into_iter().rev())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn consume_rec_postfix<F, S, B, I>(children_of: &B, s: S, mut folder: F) -> F
@@ -285,15 +285,15 @@ where
     F: Folder<S>,
     B: Fn(&S) -> I,
     I: IntoIterator<Item = S>,
-{
-    let children = (children_of)(&s).into_iter();
-    for child in children {
-        folder = consume_rec_postfix(children_of, child, folder);
-        if folder.full() {
-            return folder;
-        }
-    }
-    folder.consume(s)
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// ParallelIterator for arbitrary tree-shaped patterns.
@@ -315,26 +315,26 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = WalkTreePostfixProducer {
-            to_explore: once(self.initial_state).collect(),
-            seen: Vec::new(),
-            children_of: &self.children_of,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Divide given vector in two equally sized vectors.
 /// Return `None` if initial size is <=1.
 /// We return the first half and keep the last half in `v`.
-fn split_vec<T>(v: &mut Vec<T>) -> Option<Vec<T>> {
-    if v.len() <= 1 {
-        None
-    } else {
-        let n = v.len() / 2;
-        Some(v.split_off(n))
-    }
+fn split_vec<T>(v: &mut Vec<T>) -> Option<Vec<T>> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Create a tree like postfix parallel iterator from an initial root node.
@@ -446,11 +446,11 @@ where
     S: Send,
     B: Fn(&S) -> I + Send + Sync,
     I: IntoIterator<Item = S>,
-{
-    WalkTreePostfix {
-        initial_state: root,
-        children_of,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 /// ParallelIterator for arbitrary tree-shaped patterns.
@@ -499,12 +499,12 @@ where
     S: Send,
     B: Fn(&S) -> I + Send + Sync,
     I: IntoIterator<Item = S, IntoIter: DoubleEndedIterator>,
-{
-    let walker = WalkTreePostfix {
-        initial_state: root,
-        children_of,
-    };
-    WalkTree(walker)
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<S, B, I> ParallelIterator for WalkTree<S, B>
@@ -518,7 +518,7 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.0.drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+}
 }

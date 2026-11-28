@@ -67,22 +67,22 @@ impl Config {
     }
 
     /// Sets the ping timeout.
-    pub fn with_timeout(mut self, d: Duration) -> Self {
-        self.timeout = d;
-        self
-    }
+    pub fn with_timeout(mut self, d: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the ping interval.
-    pub fn with_interval(mut self, d: Duration) -> Self {
-        self.interval = d;
-        self
-    }
+    pub fn with_interval(mut self, d: Duration) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for Config {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// An outbound ping failure.
@@ -106,23 +106,23 @@ impl Failure {
 }
 
 impl fmt::Display for Failure {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Failure::Timeout => f.write_str("Ping timeout"),
-            Failure::Other { error } => write!(f, "Ping error: {error}"),
-            Failure::Unsupported => write!(f, "Ping protocol not supported"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Error for Failure {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match self {
-            Failure::Timeout => None,
-            Failure::Other { error } => Some(&**error),
-            Failure::Unsupported => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Protocol handler that handles pinging the remote at a regular period

@@ -77,9 +77,9 @@ pub struct Base64Vec<F: PrimeField, const M: usize, const A: usize>(
 impl<F: PrimeField, const M: usize, const A: usize> From<Base64Vec<F, M, A>>
     for AssignedVector<F, AssignedByte<F>, M, A>
 {
-    fn from(value: Base64Vec<F, M, A>) -> Self {
-        value.0
-    }
+    fn from(value: Base64Vec<F, M, A>) -> Self { unreachable!() 
+
+}
 }
 
 /// Equivalent to Base64Instructions for variable-length inputs.

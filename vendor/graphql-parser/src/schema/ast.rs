@@ -13,22 +13,22 @@ pub struct Document<'a, T: Text<'a>>
 }
 
 impl<'a> Document<'a, String> {
-    pub fn into_static(self) -> Document<'static, String> {
-        // To support both reference and owned values in the AST,
-        // all string data is represented with the ::common::Str<'a, T: Text<'a>>
-        // wrapper type.
-        // This type must carry the liftetime of the schema string,
-        // and is stored in a PhantomData value on the Str type.
-        // When using owned String types, the actual lifetime of
-        // the Ast nodes is 'static, since no references are kept,
-        // but the nodes will still carry the input lifetime.
-        // To continue working with Document<String> in a owned fasion
-        // the lifetime needs to be transmuted to 'static.
-        //
-        // This is safe because no references are present.
-        // Just the PhantomData lifetime reference is transmuted away.
-        unsafe { std::mem::transmute::<_, Document<'static, String>>(self) }
-    }
+    pub fn into_static(self) -> Document<'static, String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 
@@ -80,14 +80,14 @@ pub struct ScalarType<'a, T: Text<'a>> {
 impl<'a, T> ScalarType<'a, T>
     where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            directives: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -100,13 +100,13 @@ pub struct ScalarTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> ScalarTypeExtension<'a, T>
     where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            directives: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -122,16 +122,16 @@ pub struct ObjectType<'a, T: Text<'a>> {
 impl<'a, T> ObjectType<'a, T>
     where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            implements_interfaces: vec![],
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -146,15 +146,15 @@ pub struct ObjectTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> ObjectTypeExtension<'a, T>
     where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            implements_interfaces: vec![],
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -190,16 +190,16 @@ pub struct InterfaceType<'a, T: Text<'a>> {
 impl<'a, T> InterfaceType<'a, T>
     where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            implements_interfaces: vec![],
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -214,15 +214,15 @@ pub struct InterfaceTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> InterfaceTypeExtension<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            implements_interfaces: vec![],
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -237,15 +237,15 @@ pub struct UnionType<'a, T: Text<'a>> {
 impl<'a, T> UnionType<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            directives: vec![],
-            types: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -259,14 +259,14 @@ pub struct UnionTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> UnionTypeExtension<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            directives: vec![],
-            types: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -281,15 +281,15 @@ pub struct EnumType<'a, T: Text<'a>> {
 impl<'a, T> EnumType<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            directives: vec![],
-            values: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -303,14 +303,14 @@ pub struct EnumValue<'a, T: Text<'a>> {
 impl<'a, T> EnumValue<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            directives: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -324,14 +324,14 @@ pub struct EnumTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> EnumTypeExtension<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            directives: vec![],
-            values: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -346,15 +346,15 @@ pub struct InputObjectType<'a, T: Text<'a>> {
 impl<'a, T> InputObjectType<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -368,14 +368,14 @@ pub struct InputObjectTypeExtension<'a, T: Text<'a>> {
 impl<'a, T> InputObjectTypeExtension<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            name,
-            directives: vec![],
-            fields: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -417,78 +417,78 @@ pub struct DirectiveDefinition<'a, T: Text<'a>> {
 impl<'a, T> DirectiveDefinition<'a, T>
 where T: Text<'a>
 {
-    pub fn new(name: T::Value) -> Self {
-        Self {
-            position: Pos::default(),
-            description: None,
-            name,
-            arguments: vec![],
-            repeatable: false,
-            locations: vec![],
-        }
-    }
+    pub fn new(name: T::Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl DirectiveLocation {
     /// Returns GraphQL syntax compatible name of the directive
-    pub fn as_str(&self) -> &'static str {
-        use self::DirectiveLocation::*;
-        match *self {
-            Query => "QUERY",
-            Mutation => "MUTATION",
-            Subscription => "SUBSCRIPTION",
-            Field => "FIELD",
-            FragmentDefinition => "FRAGMENT_DEFINITION",
-            FragmentSpread => "FRAGMENT_SPREAD",
-            InlineFragment => "INLINE_FRAGMENT",
-            Schema => "SCHEMA",
-            Scalar => "SCALAR",
-            Object => "OBJECT",
-            FieldDefinition => "FIELD_DEFINITION",
-            ArgumentDefinition => "ARGUMENT_DEFINITION",
-            Interface => "INTERFACE",
-            Union => "UNION",
-            Enum => "ENUM",
-            EnumValue => "ENUM_VALUE",
-            InputObject => "INPUT_OBJECT",
-            InputFieldDefinition => "INPUT_FIELD_DEFINITION",
-            VariableDefinition => "VARIABLE_DEFINITION",
-        }
-    }
+    pub fn as_str(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if this location is for queries (execution)
-    pub fn is_query(&self) -> bool {
-        use self::DirectiveLocation::*;
-        match *self {
-            Query
-            | Mutation
-            | Subscription
-            | Field
-            | FragmentDefinition
-            | FragmentSpread
-            | InlineFragment
-                => true,
+    pub fn is_query(&self) -> bool { unreachable!() 
 
-            Schema
-            | Scalar
-            | Object
-            | FieldDefinition
-            | ArgumentDefinition
-            | Interface
-            | Union
-            | Enum
-            | EnumValue
-            | InputObject
-            | InputFieldDefinition
-            | VariableDefinition
-                => false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if this location is for schema
-    pub fn is_schema(&self) -> bool {
-        !self.is_query()
-    }
+    pub fn is_schema(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Error)]

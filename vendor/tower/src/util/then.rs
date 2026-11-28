@@ -20,12 +20,12 @@ impl<S, F> fmt::Debug for Then<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Then")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A [`Layer`] that produces a [`Then`] service.
@@ -47,9 +47,9 @@ impl<S, F> Then<S, F> {
     /// This is a convenience function that simply calls [`ThenLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> ThenLayer<F> {
-        ThenLayer { f }
-    }
+    pub fn layer(f: F) -> ThenLayer<F> { unreachable!() 
+
+}
 }
 
 opaque_future! {
@@ -71,14 +71,14 @@ where
     type Future = ThenFuture<S::Future, Fut, F>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx).map_err(Into::into)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, request: Request) -> Self::Future {
-        ThenFuture::new(self.inner.call(request).then(self.f.clone()))
-    }
+    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<F> ThenLayer<F> {
@@ -94,10 +94,10 @@ where
 {
     type Service = Then<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        Then {
-            f: self.f.clone(),
-            inner,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }

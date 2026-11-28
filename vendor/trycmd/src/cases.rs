@@ -25,57 +25,57 @@ impl TestCases {
     }
 
     /// Overwrite expected status for a test
-    pub fn pass(&self, glob: impl AsRef<std::path::Path>) -> &Self {
-        self.runner
-            .borrow_mut()
-            .case(glob.as_ref(), Some(crate::schema::CommandStatus::Success));
-        self
-    }
+    pub fn pass(&self, glob: impl AsRef<std::path::Path>) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Overwrite expected status for a test
-    pub fn fail(&self, glob: impl AsRef<std::path::Path>) -> &Self {
-        self.runner
-            .borrow_mut()
-            .case(glob.as_ref(), Some(crate::schema::CommandStatus::Failed));
-        self
-    }
+    pub fn fail(&self, glob: impl AsRef<std::path::Path>) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Overwrite expected status for a test
-    pub fn interrupted(&self, glob: impl AsRef<std::path::Path>) -> &Self {
-        self.runner.borrow_mut().case(
-            glob.as_ref(),
-            Some(crate::schema::CommandStatus::Interrupted),
-        );
-        self
-    }
+    pub fn interrupted(&self, glob: impl AsRef<std::path::Path>) -> &Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Overwrite expected status for a test
-    pub fn skip(&self, glob: impl AsRef<std::path::Path>) -> &Self {
-        self.runner
-            .borrow_mut()
-            .case(glob.as_ref(), Some(crate::schema::CommandStatus::Skipped));
-        self
-    }
+    pub fn skip(&self, glob: impl AsRef<std::path::Path>) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Set default bin, by path, for commands
-    pub fn default_bin_path(&self, path: impl AsRef<std::path::Path>) -> &Self {
-        let bin = Some(crate::schema::Bin::Path(path.as_ref().into()));
-        self.runner.borrow_mut().default_bin(bin);
-        self
-    }
+    pub fn default_bin_path(&self, path: impl AsRef<std::path::Path>) -> &Self { unreachable!() 
+
+
+
+}
 
     /// Set default bin, by name, for commands
-    pub fn default_bin_name(&self, name: impl AsRef<str>) -> &Self {
-        let bin = Some(crate::schema::Bin::Name(name.as_ref().into()));
-        self.runner.borrow_mut().default_bin(bin);
-        self
-    }
+    pub fn default_bin_name(&self, name: impl AsRef<str>) -> &Self { unreachable!() 
+
+
+
+}
 
     /// Set default timeout for commands
-    pub fn timeout(&self, time: std::time::Duration) -> &Self {
-        self.runner.borrow_mut().timeout(Some(time));
-        self
-    }
+    pub fn timeout(&self, time: std::time::Duration) -> &Self { unreachable!() 
+
+
+}
 
     /// Set default environment variable
     pub fn env(&self, key: impl Into<String>, value: impl Into<String>) -> &Self {
@@ -88,23 +88,23 @@ impl TestCases {
         &self,
         name: impl Into<String>,
         path: impl Into<crate::schema::Bin>,
-    ) -> &Self {
-        self.bins
-            .borrow_mut()
-            .register_bin(name.into(), path.into());
-        self
-    }
+    ) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Add a series of bins to the "PATH" for cases to use
     pub fn register_bins<N: Into<String>, B: Into<crate::schema::Bin>>(
         &self,
         bins: impl IntoIterator<Item = (N, B)>,
-    ) -> &Self {
-        self.bins
-            .borrow_mut()
-            .register_bins(bins.into_iter().map(|(n, b)| (n.into(), b.into())));
-        self
-    }
+    ) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Add a variable for normalizing output
     ///
@@ -136,12 +136,12 @@ impl TestCases {
         &self,
         var: &'static str,
         value: impl Into<Cow<'static, str>>,
-    ) -> Result<&Self, crate::Error> {
-        let value = value.into();
-        let value = snapbox::filter::normalize_paths(&snapbox::filter::normalize_lines(&value));
-        self.substitutions.borrow_mut().insert(var, value)?;
-        Ok(self)
-    }
+    ) -> Result<&Self, crate::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Batch add variables for normalizing output
     ///
@@ -149,25 +149,25 @@ impl TestCases {
     pub fn extend_vars(
         &self,
         vars: impl IntoIterator<Item = (&'static str, impl Into<Cow<'static, str>>)>,
-    ) -> Result<&Self, crate::Error> {
-        self.substitutions
-            .borrow_mut()
-            .extend(vars.into_iter().map(|(var, value)| {
-                let value = value.into();
-                let value =
-                    snapbox::filter::normalize_paths(&snapbox::filter::normalize_lines(&value));
-                (var, value)
-            }))?;
-        Ok(self)
-    }
+    ) -> Result<&Self, crate::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove an existing var values
     ///
     /// See [`TestCases::insert_var`].
-    pub fn clear_var(&self, var: &'static str) -> Result<&Self, crate::Error> {
-        self.substitutions.borrow_mut().remove(var)?;
-        Ok(self)
-    }
+    pub fn clear_var(&self, var: &'static str) -> Result<&Self, crate::Error> { unreachable!() 
+
+
+}
 
     /// Run tests
     ///

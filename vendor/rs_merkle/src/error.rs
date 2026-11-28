@@ -47,54 +47,54 @@ impl Error {
         )
     }
 
-    pub fn wrong_proof_size(proof_len: usize, hash_size: usize) -> Self {
-        Self::new(
-            ErrorKind::SerializedProofSizeIsIncorrect,
-            format!(
-                "proof of size {} bytes can not be divided into chunks of {} bytes",
-                proof_len, hash_size,
-            ),
-        )
-    }
+    pub fn wrong_proof_size(proof_len: usize, hash_size: usize) -> Self { unreachable!() 
 
-    pub fn vec_to_hash_conversion_error() -> Self {
-        Self::new(
-            ErrorKind::HashConversionError,
-            "couldn't convert proof hash data into Hasher::Hash".to_string(),
-        )
-    }
 
-    pub fn not_enough_hashes_to_calculate_root() -> Self {
-        Self::new(
-            ErrorKind::NotEnoughHashesToCalculateRoot,
-            "proof doesn't contain enough data to extract the root".to_string(),
-        )
-    }
 
-    pub fn leaves_indices_count_mismatch(indices_len: usize, leaves_len: usize) -> Self {
-        Self::new(
-            ErrorKind::LeavesIndicesCountMismatch,
-            format!(
-                "leaves indices count doesn't match leaves count: {} and {}",
-                indices_len, leaves_len
-            ),
-        )
-    }
 
-    pub fn kind(&self) -> ErrorKind {
-        self.kind
-    }
 
-    pub fn message(&self) -> &str {
-        &self.message
-    }
+
+
+}
+
+    pub fn vec_to_hash_conversion_error() -> Self { unreachable!() 
+
+
+
+
+}
+
+    pub fn not_enough_hashes_to_calculate_root() -> Self { unreachable!() 
+
+
+
+
+}
+
+    pub fn leaves_indices_count_mismatch(indices_len: usize, leaves_len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn kind(&self) -> ErrorKind { unreachable!() 
+
+}
+
+    pub fn message(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {}
 
 impl Display for Error {
-    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{}", self.message)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }

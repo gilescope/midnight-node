@@ -19,15 +19,15 @@ pub struct SignatureBuilder<F = Identity> {
 
 impl SignatureBuilder {
 	/// New signature builder
-	pub fn new() -> Self {
-		SignatureBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for SignatureBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 impl<F> SignatureBuilder<F>
 where
@@ -39,10 +39,10 @@ where
 	}
 
 	/// Add argument to signature builder
-	pub fn with_param(mut self, value_type: elements::ValueType) -> Self {
-		self.signature.params_mut().push(value_type);
-		self
-	}
+	pub fn with_param(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
+
+
+}
 
 	/// Add multiple arguments to signature builder
 	pub fn with_params<I>(mut self, value_types: I) -> Self
@@ -54,20 +54,20 @@ where
 	}
 
 	/// Start build new argument
-	pub fn param(self) -> ValueTypeBuilder<Self> {
-		ValueTypeBuilder::with_callback(self)
-	}
+	pub fn param(self) -> ValueTypeBuilder<Self> { unreachable!() 
+
+}
 
 	/// Start build multiple arguments
-	pub fn params(self) -> ValueTypesBuilder<Self> {
-		ValueTypesBuilder::with_callback(self)
-	}
+	pub fn params(self) -> ValueTypesBuilder<Self> { unreachable!() 
+
+}
 
 	/// Add result to signature builder
-	pub fn with_result(mut self, value_type: elements::ValueType) -> Self {
-		self.signature.results_mut().push(value_type);
-		self
-	}
+	pub fn with_result(mut self, value_type: elements::ValueType) -> Self { unreachable!() 
+
+
+}
 
 	/// Add multiple results to signature builder
 	pub fn with_results<I>(mut self, value_types: I) -> Self
@@ -79,14 +79,14 @@ where
 	}
 
 	/// Start building new result
-	pub fn result(self) -> ValueTypeBuilder<Self> {
-		ValueTypeBuilder::with_callback(self)
-	}
+	pub fn result(self) -> ValueTypeBuilder<Self> { unreachable!() 
+
+}
 
 	/// Start building multiple results
-	pub fn results(self) -> ValueTypeBuilder<Self> {
-		ValueTypeBuilder::with_callback(self)
-	}
+	pub fn results(self) -> ValueTypeBuilder<Self> { unreachable!() 
+
+}
 
 	/// Finish current builder
 	pub fn build(self) -> F::Result {
@@ -94,9 +94,9 @@ where
 	}
 
 	/// Finish current builder returning intermediate `Signature` struct
-	pub fn build_sig(self) -> Signature {
-		Signature::Inline(self.signature)
-	}
+	pub fn build_sig(self) -> Signature { unreachable!() 
+
+}
 }
 
 impl<F, I> Invoke<I> for SignatureBuilder<F>
@@ -106,9 +106,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, args: I) -> Self {
-		self.with_params(args)
-	}
+	fn invoke(self, args: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::ValueType> for SignatureBuilder<F>
@@ -117,9 +117,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, arg: elements::ValueType) -> Self {
-		self.with_result(arg)
-	}
+	fn invoke(self, arg: elements::ValueType) -> Self { unreachable!() 
+
+}
 }
 
 /// Type (signature) reference builder (for function/import/indirect call)
@@ -133,20 +133,20 @@ where
 	F: Invoke<u32>,
 {
 	/// New builder chained with specified callback
-	pub fn with_callback(callback: F) -> Self {
-		TypeRefBuilder { callback, type_ref: 0 }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Set/override of type reference
-	pub fn val(mut self, val: u32) -> Self {
-		self.type_ref = val;
-		self
-	}
+	pub fn val(mut self, val: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Finish current builder
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.type_ref)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 /// Multiple signatures builder
@@ -157,33 +157,33 @@ pub struct SignaturesBuilder<F = Identity> {
 
 impl SignaturesBuilder {
 	/// New empty functions section builder
-	pub fn new() -> Self {
-		SignaturesBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for SignaturesBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> SignaturesBuilder<F> {
 	/// New builder chained with specified callback
-	pub fn with_callback(callback: F) -> Self {
-		SignaturesBuilder { callback, section: Vec::new() }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Push new signature into the builder output
-	pub fn with_signature(mut self, signature: Signature) -> Self {
-		self.section.push(signature);
-		self
-	}
+	pub fn with_signature(mut self, signature: Signature) -> Self { unreachable!() 
+
+
+}
 
 	/// Start building new signature with `TypeRefBuilder`
-	pub fn type_ref(self) -> TypeRefBuilder<Self> {
-		TypeRefBuilder::with_callback(self)
-	}
+	pub fn type_ref(self) -> TypeRefBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl<F> SignaturesBuilder<F>
@@ -191,25 +191,25 @@ where
 	F: Invoke<SignatureBindings>,
 {
 	/// Start building new signature with dedicated builder
-	pub fn signature(self) -> SignatureBuilder<Self> {
-		SignatureBuilder::with_callback(self)
-	}
+	pub fn signature(self) -> SignatureBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::FunctionType> for SignaturesBuilder<F> {
 	type Result = Self;
 
-	fn invoke(self, signature: elements::FunctionType) -> Self {
-		self.with_signature(Signature::Inline(signature))
-	}
+	fn invoke(self, signature: elements::FunctionType) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<u32> for SignaturesBuilder<F> {
 	type Result = Self;
 
-	fn invoke(self, type_ref: u32) -> Self {
-		self.with_signature(Signature::TypeReference(type_ref))
-	}
+	fn invoke(self, type_ref: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> SignaturesBuilder<F>
@@ -217,17 +217,17 @@ where
 	F: Invoke<elements::FunctionSection>,
 {
 	/// Finalize builder spawning element
-	pub fn build(self) -> F::Result {
-		let mut result = elements::FunctionSection::default();
-		for f in self.section.into_iter() {
-			if let Signature::TypeReference(type_ref) = f {
-				result.entries_mut().push(elements::Func::new(type_ref));
-			} else {
-				unreachable!(); // never possible with current generics impl-s
-			}
-		}
-		self.callback.invoke(result)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Signature bindings
@@ -238,9 +238,9 @@ where
 	F: Invoke<SignatureBindings>,
 {
 	/// Bind signature list
-	pub fn bind(self) -> F::Result {
-		self.callback.invoke(self.section)
-	}
+	pub fn bind(self) -> F::Result { unreachable!() 
+
+}
 }
 
 /// Function body (code) builder
@@ -264,19 +264,19 @@ where
 	F: Invoke<elements::FuncBody>,
 {
 	/// Set/override entirely with FuncBody struct
-	pub fn with_func(mut self, func: elements::FuncBody) -> Self {
-		self.body = func;
-		self
-	}
+	pub fn with_func(mut self, func: elements::FuncBody) -> Self { unreachable!() 
+
+
+}
 
 	/// Extend function local list with new entries
 	pub fn with_locals<I>(mut self, locals: I) -> Self
 	where
 		I: IntoIterator<Item = elements::Local>,
-	{
-		self.body.locals_mut().extend(locals);
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Set code of the function
 	pub fn with_instructions(mut self, instructions: elements::Instructions) -> Self {
@@ -318,15 +318,15 @@ pub struct FunctionBuilder<F = Identity> {
 
 impl FunctionBuilder {
 	/// New function builder
-	pub fn new() -> Self {
-		FunctionBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for FunctionBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> FunctionBuilder<F>
@@ -339,10 +339,10 @@ where
 	}
 
 	/// Set that this function is main entry point
-	pub fn main(mut self) -> Self {
-		self.func.is_main = true;
-		self
-	}
+	pub fn main(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Start signature builder of the function
 	pub fn signature(self) -> SignatureBuilder<Self> {
@@ -389,9 +389,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, type_ref: u32) -> Self {
-		self.with_signature(Signature::TypeReference(type_ref))
-	}
+	fn invoke(self, type_ref: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::FuncBody> for FunctionBuilder<F>
@@ -406,18 +406,18 @@ where
 }
 
 /// New builder of signature list
-pub fn signatures() -> SignaturesBuilder {
-	SignaturesBuilder::new()
+pub fn signatures() -> SignaturesBuilder { unreachable!() 
+
 }
 
 /// New signature builder
-pub fn signature() -> SignatureBuilder {
-	SignatureBuilder::new()
+pub fn signature() -> SignatureBuilder { unreachable!() 
+
 }
 
 /// New builder of function (signature & body)
-pub fn function() -> FunctionBuilder {
-	FunctionBuilder::new()
+pub fn function() -> FunctionBuilder { unreachable!() 
+
 }
 
 #[cfg(test)]

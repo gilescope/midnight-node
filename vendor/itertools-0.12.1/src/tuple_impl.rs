@@ -33,9 +33,9 @@ impl<T> TupleBuffer<T>
 where
     T: HomogeneousTuple,
 {
-    fn new(buf: T::Buffer) -> Self {
-        Self { cur: 0, buf }
-    }
+    fn new(buf: T::Buffer) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Iterator for TupleBuffer<T>
@@ -44,28 +44,28 @@ where
 {
     type Item = T::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let s = self.buf.as_mut();
-        if let Some(ref mut item) = s.get_mut(self.cur) {
-            self.cur += 1;
-            item.take()
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let buffer = &self.buf.as_ref()[self.cur..];
-        let len = if buffer.is_empty() {
-            0
-        } else {
-            buffer
-                .iter()
-                .position(|x| x.is_none())
-                .unwrap_or(buffer.len())
-        };
-        (len, Some(len))
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ExactSizeIterator for TupleBuffer<T> where T: HomogeneousTuple {}
@@ -89,11 +89,11 @@ pub fn tuples<I, T>(iter: I) -> Tuples<I, T>
 where
     I: Iterator<Item = T::Item>,
     T: HomogeneousTuple,
-{
-    Tuples {
-        iter: iter.fuse(),
-        buf: Default::default(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I, T> Iterator for Tuples<I, T>
@@ -103,31 +103,31 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        T::collect_from_iter(&mut self.iter, &mut self.buf)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // The number of elts we've drawn from the underlying iterator, but have
-        // not yet produced as a tuple.
-        let buffered = T::buffer_len(&self.buf);
-        // To that, we must add the size estimates of the underlying iterator.
-        let (unbuffered_lo, unbuffered_hi) = self.iter.size_hint();
-        // The total low estimate is the sum of the already-buffered elements,
-        // plus the low estimate of remaining unbuffered elements, divided by
-        // the tuple size.
-        let total_lo = add_then_div(unbuffered_lo, buffered, T::num_items()).unwrap_or(usize::MAX);
-        // And likewise for the total high estimate, but using the high estimate
-        // of the remaining unbuffered elements.
-        let total_hi = unbuffered_hi.and_then(|hi| add_then_div(hi, buffered, T::num_items()));
-        (total_lo, total_hi)
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `(n + a) / d` avoiding overflow when possible, returns `None` if it overflows.
-fn add_then_div(n: usize, a: usize, d: usize) -> Option<usize> {
-    debug_assert_ne!(d, 0);
-    (n / d).checked_add(a / d)?.checked_add((n % d + a % d) / d)
+fn add_then_div(n: usize, a: usize, d: usize) -> Option<usize> { unreachable!() 
+
+
 }
 
 impl<I, T> ExactSizeIterator for Tuples<I, T>
@@ -152,9 +152,9 @@ where
     /// assert_eq!(None, iter.next());
     /// itertools::assert_equal(vec![3, 4], iter.into_buffer());
     /// ```
-    pub fn into_buffer(self) -> TupleBuffer<T> {
-        TupleBuffer::new(self.buf)
-    }
+    pub fn into_buffer(self) -> TupleBuffer<T> { unreachable!() 
+
+}
 }
 
 /// An iterator over all contiguous windows that produces tuples of a specific size.
@@ -178,8 +178,8 @@ where
     I: Iterator<Item = T::Item>,
     T: HomogeneousTuple,
     T::Item: Clone,
-{
-    TupleWindows { last: None, iter }
+{ unreachable!() 
+
 }
 
 impl<I, T> Iterator for TupleWindows<I, T>
@@ -190,34 +190,34 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if T::num_items() == 1 {
-            return T::collect_from_iter_no_buf(&mut self.iter);
-        }
-        if let Some(new) = self.iter.next() {
-            if let Some(ref mut last) = self.last {
-                last.left_shift_push(new);
-                Some(last.clone())
-            } else {
-                use std::iter::once;
-                let iter = once(new).chain(&mut self.iter);
-                self.last = T::collect_from_iter_no_buf(iter);
-                self.last.clone()
-            }
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let mut sh = self.iter.size_hint();
-        // Adjust the size hint at the beginning
-        // OR when `num_items == 1` (but it does not change the size hint).
-        if self.last.is_none() {
-            sh = size_hint::sub_scalar(sh, T::num_items() - 1);
-        }
-        sh
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, T> ExactSizeIterator for TupleWindows<I, T>
@@ -258,11 +258,11 @@ where
     I: Iterator<Item = T::Item> + Clone + ExactSizeIterator,
     T: TupleCollect + Clone,
     T::Item: Clone,
-{
-    let len = iter.len();
-    let iter = tuple_windows(iter.cycle());
+{ unreachable!() 
 
-    CircularTupleWindows { iter, len }
+
+
+
 }
 
 impl<I, T> Iterator for CircularTupleWindows<I, T>
@@ -273,18 +273,18 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.len != 0 {
-            self.len -= 1;
-            self.iter.next()
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I, T> ExactSizeIterator for CircularTupleWindows<I, T>
@@ -307,10 +307,10 @@ pub trait TupleCollect: Sized {
     type Item;
     type Buffer: Default + AsRef<[Option<Self::Item>]> + AsMut<[Option<Self::Item>]>;
 
-    fn buffer_len(buf: &Self::Buffer) -> usize {
-        let s = buf.as_ref();
-        s.iter().position(Option::is_none).unwrap_or(s.len())
-    }
+    fn buffer_len(buf: &Self::Buffer) -> usize { unreachable!() 
+
+
+}
 
     fn collect_from_iter<I>(iter: I, buf: &mut Self::Buffer) -> Option<Self>
     where

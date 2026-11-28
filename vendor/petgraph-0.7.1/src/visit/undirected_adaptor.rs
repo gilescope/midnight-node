@@ -16,11 +16,11 @@ where
     G: IntoNeighborsDirected,
 {
     type Neighbors = std::iter::Chain<G::NeighborsDirected, G::NeighborsDirected>;
-    fn neighbors(self, n: G::NodeId) -> Self::Neighbors {
-        self.0
-            .neighbors_directed(n, Direction::Incoming)
-            .chain(self.0.neighbors_directed(n, Direction::Outgoing))
-    }
+    fn neighbors(self, n: G::NodeId) -> Self::Neighbors { unreachable!() 
+
+
+
+}
 }
 
 impl<G> IntoEdges for UndirectedAdaptor<G>
@@ -28,11 +28,11 @@ where
     G: IntoEdgesDirected,
 {
     type Edges = std::iter::Chain<G::EdgesDirected, G::EdgesDirected>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        self.0
-            .edges_directed(a, Direction::Incoming)
-            .chain(self.0.edges_directed(a, Direction::Outgoing))
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+
+
+}
 }
 
 impl<G> GraphProp for UndirectedAdaptor<G>
@@ -41,9 +41,9 @@ where
 {
     type EdgeType = crate::Undirected;
 
-    fn is_directed(&self) -> bool {
-        false
-    }
+    fn is_directed(&self) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! access0 {

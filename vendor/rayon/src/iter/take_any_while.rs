@@ -16,18 +16,18 @@ pub struct TakeAnyWhile<I, P> {
 }
 
 impl<I: fmt::Debug, P> fmt::Debug for TakeAnyWhile<I, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TakeAnyWhile")
-            .field("base", &self.base)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<I, P> TakeAnyWhile<I, P> {
     /// Creates a new `TakeAnyWhile` iterator.
-    pub(super) fn new(base: I, predicate: P) -> Self {
-        TakeAnyWhile { base, predicate }
-    }
+    pub(super) fn new(base: I, predicate: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, P> ParallelIterator for TakeAnyWhile<I, P>
@@ -40,14 +40,14 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer1 = TakeAnyWhileConsumer {
-            base: consumer,
-            predicate: &self.predicate,
-            taking: &AtomicBool::new(true),
-        };
-        self.base.drive_unindexed(consumer1)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -68,29 +68,29 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            TakeAnyWhileConsumer { base: left, ..self },
-            TakeAnyWhileConsumer {
-                base: right,
-                ..self
-            },
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        TakeAnyWhileFolder {
-            base: self.base.into_folder(),
-            predicate: self.predicate,
-            taking: self.taking,
-        }
-    }
 
-    fn full(&self) -> bool {
-        !self.taking.load(Ordering::Relaxed) || self.base.full()
-    }
+
+
+
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'p, T, C, P> UnindexedConsumer<T> for TakeAnyWhileConsumer<'p, C, P>
@@ -98,16 +98,16 @@ where
     C: UnindexedConsumer<T>,
     P: Fn(&T) -> bool + Sync,
 {
-    fn split_off_left(&self) -> Self {
-        TakeAnyWhileConsumer {
-            base: self.base.split_off_left(),
-            ..*self
-        }
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct TakeAnyWhileFolder<'p, C, P> {
@@ -116,15 +116,15 @@ struct TakeAnyWhileFolder<'p, C, P> {
     taking: &'p AtomicBool,
 }
 
-fn take<T>(item: &T, taking: &AtomicBool, predicate: &impl Fn(&T) -> bool) -> bool {
-    if !taking.load(Ordering::Relaxed) {
-        return false;
-    }
-    if predicate(item) {
-        return true;
-    }
-    taking.store(false, Ordering::Relaxed);
-    false
+fn take<T>(item: &T, taking: &AtomicBool, predicate: &impl Fn(&T) -> bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 impl<'p, T, C, P> Folder<T> for TakeAnyWhileFolder<'p, C, P>
@@ -134,29 +134,29 @@ where
 {
     type Result = C::Result;
 
-    fn consume(mut self, item: T) -> Self {
-        if take(&item, self.taking, self.predicate) {
-            self.base = self.base.consume(item);
-        }
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        self.base = self.base.consume_iter(
-            iter.into_iter()
-                .take_while(move |x| take(x, self.taking, self.predicate)),
-        );
-        self
-    }
+    { unreachable!() 
 
-    fn complete(self) -> C::Result {
-        self.base.complete()
-    }
 
-    fn full(&self) -> bool {
-        !self.taking.load(Ordering::Relaxed) || self.base.full()
-    }
+
+
+
+}
+
+    fn complete(self) -> C::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

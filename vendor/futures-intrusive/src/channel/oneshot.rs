@@ -13,17 +13,17 @@ use core::marker::PhantomData;
 use futures_core::task::{Context, Poll};
 use lock_api::{Mutex, RawMutex};
 
-fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) {
-    // Remove all waiters from the waiting list in reverse order and wake them.
-    // We reverse the waiter list, so that the oldest waker (which is
-    // at the end of the list), gets woken first and has the best
-    // chance to grab the channel value.
-    waiters.reverse_drain(|waiter| {
-        if let Some(handle) = waiter.task.take() {
-            handle.wake();
-        }
-        waiter.state = RecvPollState::Unregistered;
-    });
+fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Internal state of the oneshot channel
@@ -37,41 +37,41 @@ struct ChannelState<T> {
 }
 
 impl<T> ChannelState<T> {
-    fn new() -> ChannelState<T> {
-        ChannelState::<T> {
-            is_fulfilled: false,
-            value: None,
-            waiters: LinkedList::new(),
-        }
-    }
+    fn new() -> ChannelState<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Writes a single value to the channel.
     /// If a value had been written to the channel before, the new value will be rejected.
-    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> {
-        if self.is_fulfilled {
-            return Err(ChannelSendError(value));
-        }
+    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
 
-        self.value = Some(value);
-        self.is_fulfilled = true;
 
-        // Wakeup all waiters
-        wake_waiters(&mut self.waiters);
 
-        Ok(())
-    }
 
-    fn close(&mut self) -> CloseStatus {
-        if self.is_fulfilled {
-            return CloseStatus::AlreadyClosed;
-        }
-        self.is_fulfilled = true;
 
-        // Wakeup all waiters
-        wake_waiters(&mut self.waiters);
 
-        CloseStatus::NewlyClosed
-    }
+
+
+
+
+
+}
+
+    fn close(&mut self) -> CloseStatus { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to read the value from the channel.
     /// If the value isn't available yet, the ChannelReceiveFuture gets added to the
@@ -82,58 +82,58 @@ impl<T> ChannelState<T> {
         &mut self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<T>> {
-        match wait_node.state {
-            RecvPollState::Unregistered => {
-                let maybe_val = self.value.take();
-                match maybe_val {
-                    Some(v) => {
-                        // A value was available inside the channel and was fetched
-                        Poll::Ready(Some(v))
-                    }
-                    None => {
-                        // Check if something was written into the channel before
-                        // or the channel was closed.
-                        if self.is_fulfilled {
-                            Poll::Ready(None)
-                        } else {
-                            // Added the task to the wait queue
-                            wait_node.task = Some(cx.waker().clone());
-                            wait_node.state = RecvPollState::Registered;
-                            self.waiters.add_front(wait_node);
-                            Poll::Pending
-                        }
-                    }
-                }
-            }
-            RecvPollState::Registered => {
-                // Since the channel wakes up all waiters and moves their states
-                // to unregistered there can't be any value in the channel in this state.
-                // However the caller might have passed a different `Waker`.
-                // In this case we need to update it.
-                update_waker_ref(&mut wait_node.task, cx);
-                Poll::Pending
-            }
-            RecvPollState::Notified => {
-                unreachable!("Not possible for Oneshot");
-            }
-        }
-    }
+    ) -> Poll<Option<T>> { unreachable!() 
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) {
-        // ChannelReceiveFuture only needs to get removed if it had been added to
-        // the wait queue of the channel. This has happened in the RecvPollState::Waiting case.
-        if let RecvPollState::Registered = wait_node.state {
-            // Safety: Due to the state, we know that the node must be part
-            // of the waiter list
-            if !unsafe { self.waiters.remove(wait_node) } {
-                // Panic if the address isn't found. This can only happen if the contract was
-                // violated, e.g. the RecvWaitQueueEntry got moved after the initial poll.
-                panic!("Future could not be removed from wait queue");
-            }
-            wait_node.state = RecvPollState::Unregistered;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A channel which can be used to exchange a single value between two
@@ -164,18 +164,18 @@ unsafe impl<MutexType: RawMutex + Sync, T: Send> Sync
 impl<MutexType: RawMutex, T> core::fmt::Debug
     for GenericOneshotChannel<MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericOneshotChannel").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex, T> GenericOneshotChannel<MutexType, T> {
     /// Creates a new OneshotChannel in the given state
-    pub fn new() -> GenericOneshotChannel<MutexType, T> {
-        GenericOneshotChannel {
-            inner: Mutex::new(ChannelState::new()),
-        }
-    }
+    pub fn new() -> GenericOneshotChannel<MutexType, T> { unreachable!() 
+
+
+
+}
 
     /// Writes a single value to the channel.
     ///
@@ -183,9 +183,9 @@ impl<MutexType: RawMutex, T> GenericOneshotChannel<MutexType, T> {
     /// If a value had been written to the channel before, or if the
     /// channel is closed, the new value will be rejected and
     /// returned inside the error variant.
-    pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> {
-        self.inner.lock().send(value)
-    }
+    pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
+
+}
 
     /// Closes the channel.
     ///
@@ -193,19 +193,19 @@ impl<MutexType: RawMutex, T> GenericOneshotChannel<MutexType, T> {
     /// with `None`.
     /// `send(value)` attempts which follow this call will fail with a
     /// [`ChannelSendError`].
-    pub fn close(&self) -> CloseStatus {
-        self.inner.lock().close()
-    }
+    pub fn close(&self) -> CloseStatus { unreachable!() 
+
+}
 
     /// Returns a future that gets fulfilled when a value is written to the channel
     /// or the channel is closed.
-    pub fn receive(&self) -> ChannelReceiveFuture<MutexType, T> {
-        ChannelReceiveFuture {
-            channel: Some(self),
-            wait_node: ListNode::new(RecvWaitQueueEntry::new()),
-            _phantom: PhantomData,
-        }
-    }
+    pub fn receive(&self) -> ChannelReceiveFuture<MutexType, T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<MutexType: RawMutex, T> ChannelReceiveAccess<T>
@@ -215,16 +215,16 @@ impl<MutexType: RawMutex, T> ChannelReceiveAccess<T>
         &self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<T>> {
-        self.inner.lock().try_receive(wait_node, cx)
-    }
+    ) -> Poll<Option<T>> { unreachable!() 
+
+}
 
     fn remove_receive_waiter(
         &self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
-    ) {
-        self.inner.lock().remove_waiter(wait_node)
-    }
+    ) { unreachable!() 
+
+}
 }
 
 // Export a non thread-safe version using NoopLock
@@ -272,16 +272,16 @@ mod if_alloc {
                 &self,
                 wait_node: &mut ListNode<RecvWaitQueueEntry>,
                 cx: &mut Context<'_>,
-            ) -> Poll<Option<T>> {
-                self.channel.receive_or_register(wait_node, cx)
-            }
+            ) -> Poll<Option<T>> { unreachable!() 
+
+}
 
             fn remove_receive_waiter(
                 &self,
                 wait_node: &mut ListNode<RecvWaitQueueEntry>,
-            ) {
-                self.channel.remove_receive_waiter(wait_node)
-            }
+            ) { unreachable!() 
+
+}
         }
 
         /// The sending side of a channel which can be used to exchange values
@@ -317,40 +317,40 @@ mod if_alloc {
         where
             MutexType: RawMutex,
         {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("OneshotSender").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> core::fmt::Debug for GenericOneshotReceiver<MutexType, T>
         where
             MutexType: RawMutex,
         {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("OneshotReceiver").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Drop for GenericOneshotSender<MutexType, T>
         where
             MutexType: RawMutex,
         {
-            fn drop(&mut self) {
-                // Close the channel, before last sender gets destroyed
-                // TODO: We could potentially avoid this, if no receiver is left
-                self.inner.channel.close();
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+}
         }
 
         impl<MutexType, T> Drop for GenericOneshotReceiver<MutexType, T>
         where
             MutexType: RawMutex,
         {
-            fn drop(&mut self) {
-                // Close the channel, before last receiver gets destroyed
-                // TODO: We could potentially avoid this, if no sender is left
-                self.inner.channel.close();
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+}
         }
 
         /// Creates a new oneshot channel which can be used to exchange values
@@ -367,19 +367,19 @@ mod if_alloc {
         where
             MutexType: RawMutex,
             T: Send,
-        {
-            let inner =
-                alloc::sync::Arc::new(GenericOneshotChannelSharedState {
-                    channel: GenericOneshotChannel::new(),
-                });
+        { unreachable!() 
 
-            let sender = GenericOneshotSender {
-                inner: inner.clone(),
-            };
-            let receiver = GenericOneshotReceiver { inner };
 
-            (sender, receiver)
-        }
+
+
+
+
+
+
+
+
+
+}
 
         impl<MutexType, T> GenericOneshotSender<MutexType, T>
         where
@@ -391,9 +391,9 @@ mod if_alloc {
             /// If a value had been written to the channel before, or if the
             /// channel is closed, the new value will be rejected and
             /// returned inside the error variant.
-            pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> {
-                self.inner.channel.send(value)
-            }
+            pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> GenericOneshotReceiver<MutexType, T>
@@ -402,13 +402,13 @@ mod if_alloc {
         {
             /// Returns a future that gets fulfilled when a value is written to the channel.
             /// If the channels gets closed, the future will resolve to `None`.
-            pub fn receive(&self) -> ChannelReceiveFuture<MutexType, T> {
-                ChannelReceiveFuture {
-                    channel: Some(self.inner.clone()),
-                    wait_node: ListNode::new(RecvWaitQueueEntry::new()),
-                    _phantom: PhantomData,
-                }
-            }
+            pub fn receive(&self) -> ChannelReceiveFuture<MutexType, T> { unreachable!() 
+
+
+
+
+
+}
         }
 
         // Export parking_lot based shared channels in std mode
@@ -436,9 +436,9 @@ mod if_alloc {
             pub fn oneshot_channel<T>() -> (OneshotSender<T>, OneshotReceiver<T>)
             where
                 T: Send,
-            {
-                generic_oneshot_channel::<parking_lot::RawMutex, T>()
-            }
+            { unreachable!() 
+
+}
         }
 
         #[cfg(feature = "std")]

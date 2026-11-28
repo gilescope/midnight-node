@@ -72,10 +72,10 @@ impl ParseOptions {
     /// allow pathological symbols to overflow the stack during parsing.
     /// The default value is 96, which will not overflow the stack even in
     /// a debug build.
-    pub fn recursion_limit(mut self, limit: u32) -> Self {
-        self.recursion_limit = Some(NonZeroU32::new(limit).expect("Recursion limit must be > 0"));
-        self
-    }
+    pub fn recursion_limit(mut self, limit: u32) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Options to control the demangling process.
@@ -90,39 +90,39 @@ pub struct DemangleOptions {
 
 impl DemangleOptions {
     /// Construct a new `DemangleOptions` with the default values.
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Do not display function arguments.
-    pub fn no_params(mut self) -> Self {
-        self.no_params = true;
-        self
-    }
+    pub fn no_params(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Do not display the function return type.
-    pub fn no_return_type(mut self) -> Self {
-        self.no_return_type = true;
-        self
-    }
+    pub fn no_return_type(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Hide type annotations in template value parameters.
     /// These are not needed to distinguish template instances
     /// so this can make it easier to match user-provided
     /// template instance names.
-    pub fn hide_expression_literal_types(mut self) -> Self {
-        self.hide_expression_literal_types = true;
-        self
-    }
+    pub fn hide_expression_literal_types(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set the limit on recursion depth during the demangling phase. A low
     /// limit will cause valid symbols to be rejected, but a high limit may
     /// allow pathological symbols to overflow the stack during demangling.
     /// The default value is 128.
-    pub fn recursion_limit(mut self, limit: u32) -> Self {
-        self.recursion_limit = Some(NonZeroU32::new(limit).expect("Recursion limit must be > 0"));
-        self
-    }
+    pub fn recursion_limit(mut self, limit: u32) -> Self { unreachable!() 
+
+
+}
 }
 
 /// A `Symbol` which owns the underlying storage for the mangled name.
@@ -297,11 +297,11 @@ substitutions = {:#?}",
         &self,
         out: &mut W,
         options: &DemangleOptions,
-    ) -> fmt::Result {
-        let mut ctx =
-            ast::DemangleContext::new(&self.substitutions, self.raw.as_ref(), *options, out);
-        self.parsed.demangle(&mut ctx, None)
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// The type of a demangled AST node.
@@ -374,9 +374,9 @@ where
     /// assert_eq!(demangled, "space::foo(int, bool, char)");
     /// ```
     #[inline]
-    pub fn with_tail(input: &'a T) -> Result<(BorrowedSymbol<'a>, &'a [u8])> {
-        Self::with_tail_and_options(input, &Default::default())
-    }
+    pub fn with_tail(input: &'a T) -> Result<(BorrowedSymbol<'a>, &'a [u8])> { unreachable!() 
+
+}
 
     /// Parse a mangled symbol from input and return it and the trailing tail of
     /// bytes that come after the symbol.
@@ -405,54 +405,54 @@ where
     pub fn with_tail_and_options(
         input: &'a T,
         options: &ParseOptions,
-    ) -> Result<(BorrowedSymbol<'a>, &'a [u8])> {
-        let mut substitutions = subs::SubstitutionTable::new();
+    ) -> Result<(BorrowedSymbol<'a>, &'a [u8])> { unreachable!() 
 
-        let ctx = ParseContext::new(*options);
-        let idx_str = IndexStr::new(input.as_ref());
-        let (parsed, tail) = ast::MangledName::parse(&ctx, &mut substitutions, idx_str)?;
-        debug_assert!(ctx.recursion_level() == 0);
 
-        let symbol = Symbol {
-            raw: input.as_ref(),
-            substitutions: substitutions,
-            parsed: parsed,
-        };
 
-        log!(
-            "Successfully parsed '{}' as
 
-AST = {:#?}
 
-substitutions = {:#?}",
-            String::from_utf8_lossy(symbol.raw),
-            symbol.parsed,
-            symbol.substitutions
-        );
 
-        Ok((symbol, tail.into()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for Symbol<T>
 where
     T: AsRef<[u8]>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut out = String::new();
-        {
-            let options = DemangleOptions::default();
-            let mut ctx = ast::DemangleContext::new(
-                &self.substitutions,
-                self.raw.as_ref(),
-                options,
-                &mut out,
-            );
-            self.parsed.demangle(&mut ctx, None).map_err(|err| {
-                log!("Demangling error: {:#?}", err);
-                fmt::Error
-            })?;
-        }
-        write!(f, "{}", &out)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -27,9 +27,9 @@ impl Default for ZeroToken {
 }
 
 impl fmt::Debug for ZeroToken {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&(self.0 as usize), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A slot for passing one message from a sender to a receiver.
@@ -46,31 +46,31 @@ struct Packet<T> {
 
 impl<T> Packet<T> {
     /// Creates an empty packet on the stack.
-    fn empty_on_stack() -> Packet<T> {
-        Packet {
-            on_stack: true,
-            ready: AtomicBool::new(false),
-            msg: UnsafeCell::new(None),
-        }
-    }
+    fn empty_on_stack() -> Packet<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates an empty packet on the heap.
-    fn empty_on_heap() -> Box<Packet<T>> {
-        Box::new(Packet {
-            on_stack: false,
-            ready: AtomicBool::new(false),
-            msg: UnsafeCell::new(None),
-        })
-    }
+    fn empty_on_heap() -> Box<Packet<T>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a packet on the stack, containing a message.
-    fn message_on_stack(msg: T) -> Packet<T> {
-        Packet {
-            on_stack: true,
-            ready: AtomicBool::new(false),
-            msg: UnsafeCell::new(Some(msg)),
-        }
-    }
+    fn message_on_stack(msg: T) -> Packet<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Waits until the packet becomes ready for reading or writing.
     fn wait_ready(&self) {
@@ -116,30 +116,30 @@ impl<T> Channel<T> {
     }
 
     /// Returns a receiver handle to the channel.
-    pub(crate) fn receiver(&self) -> Receiver<'_, T> {
-        Receiver(self)
-    }
+    pub(crate) fn receiver(&self) -> Receiver<'_, T> { unreachable!() 
+
+}
 
     /// Returns a sender handle to the channel.
-    pub(crate) fn sender(&self) -> Sender<'_, T> {
-        Sender(self)
-    }
+    pub(crate) fn sender(&self) -> Sender<'_, T> { unreachable!() 
+
+}
 
     /// Attempts to reserve a slot for sending a message.
-    fn start_send(&self, token: &mut Token) -> bool {
-        let mut inner = self.inner.lock().unwrap();
+    fn start_send(&self, token: &mut Token) -> bool { unreachable!() 
 
-        // If there's a waiting receiver, pair up with it.
-        if let Some(operation) = inner.receivers.try_select() {
-            token.zero.0 = operation.packet;
-            true
-        } else if inner.is_disconnected {
-            token.zero.0 = ptr::null_mut();
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes a message into the packet.
     pub(crate) unsafe fn write(&self, token: &mut Token, msg: T) -> Result<(), T> {
@@ -155,20 +155,20 @@ impl<T> Channel<T> {
     }
 
     /// Attempts to pair up with a sender.
-    fn start_recv(&self, token: &mut Token) -> bool {
-        let mut inner = self.inner.lock().unwrap();
+    fn start_recv(&self, token: &mut Token) -> bool { unreachable!() 
 
-        // If there's a waiting sender, pair up with it.
-        if let Some(operation) = inner.senders.try_select() {
-            token.zero.0 = operation.packet;
-            true
-        } else if inner.is_disconnected {
-            token.zero.0 = ptr::null_mut();
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads a message from the packet.
     pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<T, ()> {
@@ -221,57 +221,57 @@ impl<T> Channel<T> {
         &self,
         msg: T,
         deadline: Option<Instant>,
-    ) -> Result<(), SendTimeoutError<T>> {
-        let token = &mut Token::default();
-        let mut inner = self.inner.lock().unwrap();
+    ) -> Result<(), SendTimeoutError<T>> { unreachable!() 
 
-        // If there's a waiting receiver, pair up with it.
-        if let Some(operation) = inner.receivers.try_select() {
-            token.zero.0 = operation.packet;
-            drop(inner);
-            unsafe {
-                self.write(token, msg).ok().unwrap();
-            }
-            return Ok(());
-        }
 
-        if inner.is_disconnected {
-            return Err(SendTimeoutError::Disconnected(msg));
-        }
 
-        Context::with(|cx| {
-            // Prepare for blocking until a receiver wakes us up.
-            let oper = Operation::hook(token);
-            let mut packet = Packet::<T>::message_on_stack(msg);
-            inner
-                .senders
-                .register_with_packet(oper, &mut packet as *mut Packet<T> as *mut (), cx);
-            inner.receivers.notify();
-            drop(inner);
 
-            // Block the current thread.
-            let sel = cx.wait_until(deadline);
 
-            match sel {
-                Selected::Waiting => unreachable!(),
-                Selected::Aborted => {
-                    self.inner.lock().unwrap().senders.unregister(oper).unwrap();
-                    let msg = unsafe { packet.msg.get().replace(None).unwrap() };
-                    Err(SendTimeoutError::Timeout(msg))
-                }
-                Selected::Disconnected => {
-                    self.inner.lock().unwrap().senders.unregister(oper).unwrap();
-                    let msg = unsafe { packet.msg.get().replace(None).unwrap() };
-                    Err(SendTimeoutError::Disconnected(msg))
-                }
-                Selected::Operation(_) => {
-                    // Wait until the message is read, then drop the packet.
-                    packet.wait_ready();
-                    Ok(())
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to receive a message without blocking.
     pub(crate) fn try_recv(&self) -> Result<T, TryRecvError> {
@@ -291,66 +291,66 @@ impl<T> Channel<T> {
     }
 
     /// Receives a message from the channel.
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<T, RecvTimeoutError> {
-        let token = &mut Token::default();
-        let mut inner = self.inner.lock().unwrap();
+    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<T, RecvTimeoutError> { unreachable!() 
 
-        // If there's a waiting sender, pair up with it.
-        if let Some(operation) = inner.senders.try_select() {
-            token.zero.0 = operation.packet;
-            drop(inner);
-            unsafe {
-                return self.read(token).map_err(|_| RecvTimeoutError::Disconnected);
-            }
-        }
 
-        if inner.is_disconnected {
-            return Err(RecvTimeoutError::Disconnected);
-        }
 
-        Context::with(|cx| {
-            // Prepare for blocking until a sender wakes us up.
-            let oper = Operation::hook(token);
-            let mut packet = Packet::<T>::empty_on_stack();
-            inner.receivers.register_with_packet(
-                oper,
-                &mut packet as *mut Packet<T> as *mut (),
-                cx,
-            );
-            inner.senders.notify();
-            drop(inner);
 
-            // Block the current thread.
-            let sel = cx.wait_until(deadline);
 
-            match sel {
-                Selected::Waiting => unreachable!(),
-                Selected::Aborted => {
-                    self.inner
-                        .lock()
-                        .unwrap()
-                        .receivers
-                        .unregister(oper)
-                        .unwrap();
-                    Err(RecvTimeoutError::Timeout)
-                }
-                Selected::Disconnected => {
-                    self.inner
-                        .lock()
-                        .unwrap()
-                        .receivers
-                        .unregister(oper)
-                        .unwrap();
-                    Err(RecvTimeoutError::Disconnected)
-                }
-                Selected::Operation(_) => {
-                    // Wait until the message is provided, then read it.
-                    packet.wait_ready();
-                    unsafe { Ok(packet.msg.get().replace(None).unwrap()) }
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Disconnects the channel and wakes up all blocked senders and receivers.
     ///
@@ -374,19 +374,19 @@ impl<T> Channel<T> {
     }
 
     /// Returns the capacity of the channel.
-    pub(crate) fn capacity(&self) -> Option<usize> {
-        Some(0)
-    }
+    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
-    pub(crate) fn is_empty(&self) -> bool {
-        true
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is full.
-    pub(crate) fn is_full(&self) -> bool {
-        true
-    }
+    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Receiver handle to a channel.
@@ -396,101 +396,101 @@ pub(crate) struct Receiver<'a, T>(&'a Channel<T>);
 pub(crate) struct Sender<'a, T>(&'a Channel<T>);
 
 impl<T> SelectHandle for Receiver<'_, T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        self.0.start_recv(token)
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        None
-    }
+}
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        let packet = Box::into_raw(Packet::<T>::empty_on_heap());
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
 
-        let mut inner = self.0.inner.lock().unwrap();
-        inner
-            .receivers
-            .register_with_packet(oper, packet.cast::<()>(), cx);
-        inner.senders.notify();
-        inner.senders.can_select() || inner.is_disconnected
-    }
+}
 
-    fn unregister(&self, oper: Operation) {
-        if let Some(operation) = self.0.inner.lock().unwrap().receivers.unregister(oper) {
-            unsafe {
-                drop(Box::from_raw(operation.packet.cast::<Packet<T>>()));
-            }
-        }
-    }
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
 
-    fn accept(&self, token: &mut Token, cx: &Context) -> bool {
-        token.zero.0 = cx.wait_packet();
-        true
-    }
 
-    fn is_ready(&self) -> bool {
-        let inner = self.0.inner.lock().unwrap();
-        inner.senders.can_select() || inner.is_disconnected
-    }
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        let mut inner = self.0.inner.lock().unwrap();
-        inner.receivers.watch(oper, cx);
-        inner.senders.can_select() || inner.is_disconnected
-    }
 
-    fn unwatch(&self, oper: Operation) {
-        let mut inner = self.0.inner.lock().unwrap();
-        inner.receivers.unwatch(oper);
-    }
+
+
+
+
+}
+
+    fn unregister(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+}
+
+    fn accept(&self, token: &mut Token, cx: &Context) -> bool { unreachable!() 
+
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+
+}
 }
 
 impl<T> SelectHandle for Sender<'_, T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        self.0.start_send(token)
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        None
-    }
+}
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        let packet = Box::into_raw(Packet::<T>::empty_on_heap());
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
 
-        let mut inner = self.0.inner.lock().unwrap();
-        inner
-            .senders
-            .register_with_packet(oper, packet.cast::<()>(), cx);
-        inner.receivers.notify();
-        inner.receivers.can_select() || inner.is_disconnected
-    }
+}
 
-    fn unregister(&self, oper: Operation) {
-        if let Some(operation) = self.0.inner.lock().unwrap().senders.unregister(oper) {
-            unsafe {
-                drop(Box::from_raw(operation.packet.cast::<Packet<T>>()));
-            }
-        }
-    }
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
 
-    fn accept(&self, token: &mut Token, cx: &Context) -> bool {
-        token.zero.0 = cx.wait_packet();
-        true
-    }
 
-    fn is_ready(&self) -> bool {
-        let inner = self.0.inner.lock().unwrap();
-        inner.receivers.can_select() || inner.is_disconnected
-    }
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        let mut inner = self.0.inner.lock().unwrap();
-        inner.senders.watch(oper, cx);
-        inner.receivers.can_select() || inner.is_disconnected
-    }
 
-    fn unwatch(&self, oper: Operation) {
-        let mut inner = self.0.inner.lock().unwrap();
-        inner.senders.unwatch(oper);
-    }
+
+
+
+
+}
+
+    fn unregister(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+}
+
+    fn accept(&self, token: &mut Token, cx: &Context) -> bool { unreachable!() 
+
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+
+}
 }

@@ -80,55 +80,55 @@ pub struct V8HostConfiguration<BlockNumber> {
 }
 
 impl<BlockNumber: Default + From<u32>> Default for V8HostConfiguration<BlockNumber> {
-	fn default() -> Self {
-		Self {
-			async_backing_params: AsyncBackingParams {
-				max_candidate_depth: 0,
-				allowed_ancestry_len: 0,
-			},
-			group_rotation_frequency: 1u32.into(),
-			paras_availability_period: 1u32.into(),
-			no_show_slots: 1u32.into(),
-			validation_upgrade_cooldown: Default::default(),
-			validation_upgrade_delay: 2u32.into(),
-			code_retention_period: Default::default(),
-			max_code_size: Default::default(),
-			max_pov_size: Default::default(),
-			max_head_data_size: Default::default(),
-			on_demand_cores: Default::default(),
-			on_demand_retries: Default::default(),
-			scheduling_lookahead: 1,
-			max_validators_per_core: Default::default(),
-			max_validators: None,
-			dispute_period: 6,
-			dispute_post_conclusion_acceptance_period: 100.into(),
-			n_delay_tranches: Default::default(),
-			zeroth_delay_tranche_width: Default::default(),
-			needed_approvals: Default::default(),
-			relay_vrf_modulo_samples: Default::default(),
-			max_upward_queue_count: Default::default(),
-			max_upward_queue_size: Default::default(),
-			max_downward_message_size: Default::default(),
-			max_upward_message_size: Default::default(),
-			max_upward_message_num_per_candidate: Default::default(),
-			hrmp_sender_deposit: Default::default(),
-			hrmp_recipient_deposit: Default::default(),
-			hrmp_channel_max_capacity: Default::default(),
-			hrmp_channel_max_total_size: Default::default(),
-			hrmp_max_parachain_inbound_channels: Default::default(),
-			hrmp_channel_max_message_size: Default::default(),
-			hrmp_max_parachain_outbound_channels: Default::default(),
-			hrmp_max_message_num_per_candidate: Default::default(),
-			pvf_voting_ttl: 2u32.into(),
-			minimum_validation_upgrade_delay: 2.into(),
-			executor_params: Default::default(),
-			on_demand_queue_max_size: ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
-			on_demand_base_fee: 10_000_000u128,
-			on_demand_fee_variability: Perbill::from_percent(3),
-			on_demand_target_queue_utilization: Perbill::from_percent(25),
-			on_demand_ttl: 5u32.into(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod v7 {
@@ -164,112 +164,112 @@ mod v8 {
 pub struct MigrateToV8<T>(core::marker::PhantomData<T>);
 impl<T: Config> OnRuntimeUpgrade for MigrateToV8<T> {
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running pre_upgrade() for HostConfiguration MigrateToV8");
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-	fn on_runtime_upgrade() -> Weight {
-		log::info!(target: configuration::LOG_TARGET, "HostConfiguration MigrateToV8 started");
-		if StorageVersion::get::<Pallet<T>>() == 7 {
-			let weight_consumed = migrate_to_v8::<T>();
 
-			log::info!(target: configuration::LOG_TARGET, "HostConfiguration MigrateToV8 executed successfully");
-			StorageVersion::new(8).put::<Pallet<T>>();
-
-			weight_consumed
-		} else {
-			log::warn!(target: configuration::LOG_TARGET, "HostConfiguration MigrateToV8 should be removed.");
-			T::DbWeight::get().reads(1)
-		}
-	}
-
-	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running post_upgrade() for HostConfiguration MigrateToV8");
-		ensure!(
-			StorageVersion::get::<Pallet<T>>() >= 8,
-			"Storage version should be >= 8 after the migration"
-		);
-
-		Ok(())
-	}
 }
 
-fn migrate_to_v8<T: Config>() -> Weight {
-	// Unusual formatting is justified:
-	// - make it easier to verify that fields assign what they supposed to assign.
-	// - this code is transient and will be removed after all migrations are done.
-	// - this code is important enough to optimize for legibility sacrificing consistency.
-	#[rustfmt::skip]
-	let translate =
-		|pre: V7HostConfiguration<BlockNumberFor<T>>| ->
-		V8HostConfiguration<BlockNumberFor<T>>
-	{
-		V8HostConfiguration {
-max_code_size                            : pre.max_code_size,
-max_head_data_size                       : pre.max_head_data_size,
-max_upward_queue_count                   : pre.max_upward_queue_count,
-max_upward_queue_size                    : pre.max_upward_queue_size,
-max_upward_message_size                  : pre.max_upward_message_size,
-max_upward_message_num_per_candidate     : pre.max_upward_message_num_per_candidate,
-hrmp_max_message_num_per_candidate       : pre.hrmp_max_message_num_per_candidate,
-validation_upgrade_cooldown              : pre.validation_upgrade_cooldown,
-validation_upgrade_delay                 : pre.validation_upgrade_delay,
-max_pov_size                             : pre.max_pov_size,
-max_downward_message_size                : pre.max_downward_message_size,
-hrmp_sender_deposit                      : pre.hrmp_sender_deposit,
-hrmp_recipient_deposit                   : pre.hrmp_recipient_deposit,
-hrmp_channel_max_capacity                : pre.hrmp_channel_max_capacity,
-hrmp_channel_max_total_size              : pre.hrmp_channel_max_total_size,
-hrmp_max_parachain_inbound_channels      : pre.hrmp_max_parachain_inbound_channels,
-hrmp_max_parachain_outbound_channels     : pre.hrmp_max_parachain_outbound_channels,
-hrmp_channel_max_message_size            : pre.hrmp_channel_max_message_size,
-code_retention_period                    : pre.code_retention_period,
-on_demand_cores                          : pre.parathread_cores,
-on_demand_retries                        : pre.parathread_retries,
-group_rotation_frequency                 : pre.group_rotation_frequency,
-paras_availability_period                : pre.chain_availability_period,
-scheduling_lookahead                     : pre.scheduling_lookahead,
-max_validators_per_core                  : pre.max_validators_per_core,
-max_validators                           : pre.max_validators,
-dispute_period                           : pre.dispute_period,
-dispute_post_conclusion_acceptance_period: pre.dispute_post_conclusion_acceptance_period,
-no_show_slots                            : pre.no_show_slots,
-n_delay_tranches                         : pre.n_delay_tranches,
-zeroth_delay_tranche_width               : pre.zeroth_delay_tranche_width,
-needed_approvals                         : pre.needed_approvals,
-relay_vrf_modulo_samples                 : pre.relay_vrf_modulo_samples,
-pvf_voting_ttl                           : pre.pvf_voting_ttl,
-minimum_validation_upgrade_delay         : pre.minimum_validation_upgrade_delay,
-async_backing_params                     : pre.async_backing_params,
-executor_params                          : pre.executor_params,
-on_demand_queue_max_size                 : 10_000u32,
-on_demand_base_fee                       : 10_000_000u128,
-on_demand_fee_variability                : Perbill::from_percent(3),
-on_demand_target_queue_utilization       : Perbill::from_percent(25),
-on_demand_ttl                            : 5u32.into(),
-		}
-};
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-	let v7 = v7::ActiveConfig::<T>::get()
-		.defensive_proof("Could not decode old config")
-		.unwrap_or_default();
-	let v8 = translate(v7);
-	v8::ActiveConfig::<T>::set(Some(v8));
 
-	// Allowed to be empty.
-	let pending_v7 = v7::PendingConfigs::<T>::get().unwrap_or_default();
-	let mut pending_v8 = Vec::new();
 
-	for (session, v7) in pending_v7.into_iter() {
-		let v8 = translate(v7);
-		pending_v8.push((session, v8));
-	}
-	v8::PendingConfigs::<T>::set(Some(pending_v8.clone()));
 
-	let num_configs = (pending_v8.len() + 1) as u64;
-	T::DbWeight::get().reads_writes(num_configs, num_configs)
+
+
+
+
+
+
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+}
+}
+
+fn migrate_to_v8<T: Config>() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

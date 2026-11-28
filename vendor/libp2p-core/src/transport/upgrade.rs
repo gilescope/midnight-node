@@ -212,12 +212,12 @@ where
         U: InboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E>,
         U: OutboundConnectionUpgrade<Negotiated<C>, Output = D, Error = E> + Clone,
         E: Error + 'static,
-    {
-        Authenticated(Builder::new(
-            Upgrade::new(self.0.inner, upgrade),
-            self.0.version,
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Upgrades the transport with a (sub)stream multiplexer.
     ///
@@ -316,15 +316,15 @@ impl<T> Multiplexed<T> {
 
     /// Adds a timeout to the setup and protocol upgrade process for all
     /// outbound connections established through the transport.
-    pub fn outbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> {
-        Multiplexed(TransportTimeout::with_outgoing_timeout(self.0, timeout))
-    }
+    pub fn outbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> { unreachable!() 
+
+}
 
     /// Adds a timeout to the setup and protocol upgrade process for all
     /// inbound connections established through the transport.
-    pub fn inbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> {
-        Multiplexed(TransportTimeout::with_ingoing_timeout(self.0, timeout))
-    }
+    pub fn inbound_timeout(self, timeout: Duration) -> Multiplexed<TransportTimeout<T>> { unreachable!() 
+
+}
 }
 
 impl<T> Transport for Multiplexed<T>
@@ -379,9 +379,9 @@ pub struct Upgrade<T, U> {
 }
 
 impl<T, U> Upgrade<T, U> {
-    pub fn new(inner: T, upgrade: U) -> Self {
-        Upgrade { inner, upgrade }
-    }
+    pub fn new(inner: T, upgrade: U) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, C, D, U, E> Transport for Upgrade<T, U>
@@ -402,46 +402,46 @@ where
         &mut self,
         addr: Multiaddr,
         opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> {
-        let future = self
-            .inner
-            .dial(addr, opts)
-            .map_err(|err| err.map(TransportUpgradeError::Transport))?;
-        Ok(DialUpgradeFuture {
-            future: Box::pin(future),
-            upgrade: future::Either::Left(Some(self.upgrade.clone())),
-        })
-    }
+    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
 
-    fn remove_listener(&mut self, id: ListenerId) -> bool {
-        self.inner.remove_listener(id)
-    }
+
+
+
+
+
+
+
+}
+
+    fn remove_listener(&mut self, id: ListenerId) -> bool { unreachable!() 
+
+}
 
     fn listen_on(
         &mut self,
         id: ListenerId,
         addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> {
-        self.inner
-            .listen_on(id, addr)
-            .map_err(|err| err.map(TransportUpgradeError::Transport))
-    }
+    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
+
+
+
+}
 
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> {
-        let this = self.project();
-        let upgrade = this.upgrade.clone();
-        this.inner.poll(cx).map(|event| {
-            event
-                .map_upgrade(move |future| ListenerUpgradeFuture {
-                    future: Box::pin(future),
-                    upgrade: future::Either::Left(Some(upgrade)),
-                })
-                .map_err(TransportUpgradeError::Transport)
-        })
-    }
+    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Errors produced by a transport upgrade.
@@ -458,12 +458,12 @@ where
     T: fmt::Display,
     U: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            TransportUpgradeError::Transport(e) => write!(f, "Transport error: {e}"),
-            TransportUpgradeError::Upgrade(e) => write!(f, "Upgrade error: {e}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, U> Error for TransportUpgradeError<T, U>
@@ -471,12 +471,12 @@ where
     T: Error + 'static,
     U: Error + 'static,
 {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match self {
-            TransportUpgradeError::Transport(e) => Some(e),
-            TransportUpgradeError::Upgrade(e) => Some(e),
-        }
-    }
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 /// The [`Transport::Dial`] future of an [`Upgrade`]d transport.
@@ -498,37 +498,37 @@ where
 {
     type Output = Result<(PeerId, D), TransportUpgradeError<F::Error, U::Error>>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // We use a `this` variable because the compiler can't mutably borrow multiple times
-        // across a `Deref`.
-        let this = &mut *self;
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        loop {
-            this.upgrade = match this.upgrade {
-                future::Either::Left(ref mut up) => {
-                    let (i, c) = match ready!(TryFuture::try_poll(this.future.as_mut(), cx)
-                        .map_err(TransportUpgradeError::Transport))
-                    {
-                        Ok(v) => v,
-                        Err(err) => return Poll::Ready(Err(err)),
-                    };
-                    let u = up
-                        .take()
-                        .expect("DialUpgradeFuture is constructed with Either::Left(Some).");
-                    future::Either::Right((i, apply_outbound(c, u, upgrade::Version::V1)))
-                }
-                future::Either::Right((i, ref mut up)) => {
-                    let d = match ready!(
-                        Future::poll(Pin::new(up), cx).map_err(TransportUpgradeError::Upgrade)
-                    ) {
-                        Ok(d) => d,
-                        Err(err) => return Poll::Ready(Err(err)),
-                    };
-                    return Poll::Ready(Ok((i, d)));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, U, C> Unpin for DialUpgradeFuture<F, U, C>
@@ -557,37 +557,37 @@ where
 {
     type Output = Result<(PeerId, D), TransportUpgradeError<F::Error, U::Error>>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // We use a `this` variable because the compiler can't mutably borrow multiple times
-        // across a `Deref`.
-        let this = &mut *self;
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        loop {
-            this.upgrade = match this.upgrade {
-                future::Either::Left(ref mut up) => {
-                    let (i, c) = match ready!(TryFuture::try_poll(this.future.as_mut(), cx)
-                        .map_err(TransportUpgradeError::Transport))
-                    {
-                        Ok(v) => v,
-                        Err(err) => return Poll::Ready(Err(err)),
-                    };
-                    let u = up
-                        .take()
-                        .expect("ListenerUpgradeFuture is constructed with Either::Left(Some).");
-                    future::Either::Right((i, apply_inbound(c, u)))
-                }
-                future::Either::Right((i, ref mut up)) => {
-                    let d = match ready!(TryFuture::try_poll(Pin::new(up), cx)
-                        .map_err(TransportUpgradeError::Upgrade))
-                    {
-                        Ok(v) => v,
-                        Err(err) => return Poll::Ready(Err(err)),
-                    };
-                    return Poll::Ready(Ok((i, d)));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, U, C> Unpin for ListenerUpgradeFuture<F, U, C>

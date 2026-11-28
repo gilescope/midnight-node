@@ -33,11 +33,11 @@ impl<I> Unpin for Iter<I> {}
 pub fn iter<I>(i: I) -> Iter<I::IntoIter>
 where
     I: IntoIterator,
-{
-    Iter {
-        iter: i.into_iter(),
-        yield_amt: 0,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I> Stream for Iter<I>
@@ -46,22 +46,22 @@ where
 {
     type Item = I::Item;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<I::Item>> {
-        // TODO: add coop back
-        if self.yield_amt >= 32 {
-            self.yield_amt = 0;
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<I::Item>> { unreachable!() 
 
-            cx.waker().wake_by_ref();
 
-            Poll::Pending
-        } else {
-            self.yield_amt += 1;
 
-            Poll::Ready(self.iter.next())
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

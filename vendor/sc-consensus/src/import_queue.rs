@@ -191,12 +191,12 @@ pub enum BlockImportStatus<BlockNumber: fmt::Debug + PartialEq> {
 
 impl<BlockNumber: fmt::Debug + PartialEq> BlockImportStatus<BlockNumber> {
 	/// Returns the imported block number.
-	pub fn number(&self) -> &BlockNumber {
-		match self {
-			BlockImportStatus::ImportedKnown(n, _) |
-			BlockImportStatus::ImportedUnknown(n, _, _) => n,
-		}
-	}
+	pub fn number(&self) -> &BlockNumber { unreachable!() 
+
+
+
+
+}
 }
 
 /// Block import error.
@@ -239,13 +239,13 @@ pub async fn import_single_block<B: BlockT, V: Verifier<B>>(
 	block_origin: BlockOrigin,
 	block: IncomingBlock<B>,
 	verifier: &V,
-) -> BlockImportResult<B> {
-	match verify_single_block_metered(import_handle, block_origin, block, verifier, None).await? {
-		SingleBlockVerificationOutcome::Imported(import_status) => Ok(import_status),
-		SingleBlockVerificationOutcome::Verified(import_parameters) => {
-			import_single_block_metered(import_handle, import_parameters, None).await
-		},
-	}
+) -> BlockImportResult<B> { unreachable!() 
+
+
+
+
+
+
 }
 
 fn import_handler<Block>(

@@ -36,19 +36,19 @@ where
     T: Reader,
 {
     #[inline]
-    fn read(&mut self, bytes: &mut [u8]) -> Result<(), DecodeError> {
-        (**self).read(bytes)
-    }
+    fn read(&mut self, bytes: &mut [u8]) -> Result<(), DecodeError> { unreachable!() 
+
+}
 
     #[inline]
-    fn peek_read(&mut self, n: usize) -> Option<&[u8]> {
-        (**self).peek_read(n)
-    }
+    fn peek_read(&mut self, n: usize) -> Option<&[u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn consume(&mut self, n: usize) {
-        (*self).consume(n)
-    }
+    fn consume(&mut self, n: usize) { unreachable!() 
+
+}
 }
 
 /// A reader for borrowed data. Implementors of this must also implement the [Reader] trait. See the module documentation for more information.
@@ -87,14 +87,14 @@ impl<'storage> Reader for SliceReader<'storage> {
     }
 
     #[inline]
-    fn peek_read(&mut self, n: usize) -> Option<&'storage [u8]> {
-        self.slice.get(..n)
-    }
+    fn peek_read(&mut self, n: usize) -> Option<&'storage [u8]> { unreachable!() 
+
+}
 
     #[inline]
-    fn consume(&mut self, n: usize) {
-        self.slice = self.slice.get(n..).unwrap_or_default();
-    }
+    fn consume(&mut self, n: usize) { unreachable!() 
+
+}
 }
 
 impl<'storage> BorrowReader<'storage> for SliceReader<'storage> {

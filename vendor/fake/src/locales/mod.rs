@@ -85,121 +85,121 @@ pub trait Data {
 
     const ISBN_EAN: &'static str = "978";
 
-    fn isbn_rules() -> Box<BTreeMap<&'static str, Vec<RegistrantRule>>> {
-        let mut map = BTreeMap::new();
-        map.insert(
-            "0",
-            vec![
-                RegistrantRule {
-                    min: "0000000",
-                    max: "1999999",
-                    registrant_len: 2
-                },
-                RegistrantRule {
-                    min: "2000000",
-                    max: "2279999",
-                    registrant_len: 3
-                },
-                RegistrantRule {
-                    min: "2280000",
-                    max: "2289999",
-                    registrant_len: 4
-                },
-                RegistrantRule {
-                    min: "2290000",
-                    max: "6479999",
-                    registrant_len: 3
-                },
-                RegistrantRule {
-                    min: "6480000",
-                    max: "6489999",
-                    registrant_len: 7
-                },
-                RegistrantRule {
-                    min: "6490000",
-                    max: "6999999",
-                    registrant_len: 3
-                },
-                RegistrantRule {
-                    min: "7000000",
-                    max: "8499999",
-                    registrant_len: 4
-                },
-                RegistrantRule {
-                    min: "8500000",
-                    max: "8999999",
-                    registrant_len: 5
-                },
-                RegistrantRule {
-                    min: "9000000",
-                    max: "9499999",
-                    registrant_len: 6
-                },
-                RegistrantRule {
-                    min: "9500000",
-                    max: "9999999",
-                    registrant_len: 7
-                }
-            ]
-        );
-        map.insert(
-            "1",
-            vec![
-                RegistrantRule {
-                    min: "0000000",
-                    max: "0999999",
-                    registrant_len: 2
-                },
-                RegistrantRule {
-                    min: "20100000000000",
-                    max: "3999999",
-                    registrant_len: 3
-                },
-                RegistrantRule {
-                    min: "4000000",
-                    max: "5499999",
-                    registrant_len: 4
-                },
-                RegistrantRule {
-                    min: "5500000",
-                    max: "7319999",
-                    registrant_len: 5
-                },
-                RegistrantRule {
-                    min: "7320000",
-                    max: "7399999",
-                    registrant_len: 7
-                },
-                RegistrantRule {
-                    min: "7400000",
-                    max: "8697999",
-                    registrant_len: 5
-                },
+    fn isbn_rules() -> Box<BTreeMap<&'static str, Vec<RegistrantRule>>> { unreachable!() 
 
-                RegistrantRule {
-                    min: "8698000",
-                    max: "9729999",
-                    registrant_len: 6
-                },
-                RegistrantRule {
-                    min: "9730000",
-                    max: "9877999",
-                    registrant_len: 4
-                },
-                RegistrantRule {
-                    min: "9878000",
-                    max: "9989999",
-                    registrant_len: 6
-                },
-                RegistrantRule {
-                    min: "9990000",
-                    max: "9999999",
-                    registrant_len: 7
-                }
-            ]
-        );
-        Box::new(map)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod en;

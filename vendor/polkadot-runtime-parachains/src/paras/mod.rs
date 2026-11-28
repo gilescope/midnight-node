@@ -205,61 +205,61 @@ impl ParaLifecycle {
 	/// Returns true if parachain is currently onboarding. To learn if the
 	/// parachain is onboarding as a lease holding or on-demand parachain, look at the
 	/// `UpcomingGenesis` storage item.
-	pub fn is_onboarding(&self) -> bool {
-		matches!(self, ParaLifecycle::Onboarding)
-	}
+	pub fn is_onboarding(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns true if para is in a stable state, i.e. it is currently
 	/// a lease holding or on-demand parachain, and not in any transition state.
-	pub fn is_stable(&self) -> bool {
-		matches!(self, ParaLifecycle::Parathread | ParaLifecycle::Parachain)
-	}
+	pub fn is_stable(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns true if para is currently treated as a parachain.
 	/// This also includes transitioning states, so you may want to combine
 	/// this check with `is_stable` if you specifically want `Paralifecycle::Parachain`.
-	pub fn is_parachain(&self) -> bool {
-		matches!(
-			self,
-			ParaLifecycle::Parachain |
-				ParaLifecycle::DowngradingParachain |
-				ParaLifecycle::OffboardingParachain
-		)
-	}
+	pub fn is_parachain(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns true if para is currently treated as a parathread (on-demand parachain).
 	/// This also includes transitioning states, so you may want to combine
 	/// this check with `is_stable` if you specifically want `Paralifecycle::Parathread`.
-	pub fn is_parathread(&self) -> bool {
-		matches!(
-			self,
-			ParaLifecycle::Parathread |
-				ParaLifecycle::UpgradingParathread |
-				ParaLifecycle::OffboardingParathread
-		)
-	}
+	pub fn is_parathread(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns true if para is currently offboarding.
-	pub fn is_offboarding(&self) -> bool {
-		matches!(self, ParaLifecycle::OffboardingParathread | ParaLifecycle::OffboardingParachain)
-	}
+	pub fn is_offboarding(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns true if para is in any transitionary state.
-	pub fn is_transitioning(&self) -> bool {
-		!Self::is_stable(self)
-	}
+	pub fn is_transitioning(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<N: Ord + Copy + PartialEq> ParaPastCodeMeta<N> {
 	// note a replacement has occurred at a given block number.
-	pub(crate) fn note_replacement(&mut self, expected_at: N, activated_at: N) {
-		self.upgrade_times.push(ReplacementTimes { expected_at, activated_at })
-	}
+	pub(crate) fn note_replacement(&mut self, expected_at: N, activated_at: N) { unreachable!() 
+
+}
 
 	/// Returns `true` if the upgrade logs list is empty.
-	fn is_empty(&self) -> bool {
-		self.upgrade_times.is_empty()
-	}
+	fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	// The block at which the most recently tracked code change occurred, from the perspective
 	// of the para.
@@ -327,57 +327,57 @@ impl Serialize for ParaKind {
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer,
-	{
-		match self {
-			ParaKind::Parachain => serializer.serialize_bool(true),
-			ParaKind::Parathread => serializer.serialize_bool(false),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for ParaKind {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>,
-	{
-		match serde::de::Deserialize::deserialize(deserializer) {
-			Ok(true) => Ok(ParaKind::Parachain),
-			Ok(false) => Ok(ParaKind::Parathread),
-			_ => Err(serde::de::Error::custom("invalid ParaKind serde representation")),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 }
 
 // Manual encoding, decoding, and TypeInfo as the parakind field in ParaGenesisArgs used to be a
 // bool
 impl Encode for ParaKind {
-	fn size_hint(&self) -> usize {
-		true.size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		match self {
-			ParaKind::Parachain => true.using_encoded(f),
-			ParaKind::Parathread => false.using_encoded(f),
-		}
-	}
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+
+}
 }
 
 impl Decode for ParaKind {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		match bool::decode(input) {
-			Ok(true) => Ok(ParaKind::Parachain),
-			Ok(false) => Ok(ParaKind::Parathread),
-			_ => Err("Invalid ParaKind representation".into()),
-		}
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TypeInfo for ParaKind {
 	type Identity = bool;
-	fn type_info() -> Type {
-		bool::type_info()
-	}
+	fn type_info() -> Type { unreachable!() 
+
+}
 }
 
 /// This enum describes a reason why a particular PVF pre-checking vote was initiated. When the
@@ -430,12 +430,12 @@ pub enum UpgradeStrategy {
 
 impl<BlockNumber> PvfCheckCause<BlockNumber> {
 	/// Returns the ID of the para that initiated or subscribed to the pre-checking vote.
-	fn para_id(&self) -> ParaId {
-		match *self {
-			PvfCheckCause::Onboarding(id) => id,
-			PvfCheckCause::Upgrade { id, .. } => id,
-		}
-	}
+	fn para_id(&self) -> ParaId { unreachable!() 
+
+
+
+
+}
 }
 
 /// Specifies what was the outcome of a PVF pre-checking vote.
@@ -468,51 +468,51 @@ pub(crate) struct PvfCheckActiveVoteState<BlockNumber> {
 impl<BlockNumber> PvfCheckActiveVoteState<BlockNumber> {
 	/// Returns a new instance of vote state, started at the specified block `now`, with the
 	/// number of validators in the current session `n_validators` and the originating `cause`.
-	fn new(now: BlockNumber, n_validators: usize, cause: PvfCheckCause<BlockNumber>) -> Self {
-		let mut causes = Vec::with_capacity(1);
-		causes.push(cause);
-		Self {
-			created_at: now,
-			votes_accept: bitvec::bitvec![u8, BitOrderLsb0; 0; n_validators],
-			votes_reject: bitvec::bitvec![u8, BitOrderLsb0; 0; n_validators],
-			age: 0,
-			causes,
-		}
-	}
+	fn new(now: BlockNumber, n_validators: usize, cause: PvfCheckCause<BlockNumber>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Resets all votes and resizes the votes vectors corresponding to the number of validators
 	/// in the new session.
-	fn reinitialize_ballots(&mut self, n_validators: usize) {
-		let clear_and_resize = |v: &mut BitVec<_, _>| {
-			v.clear();
-			v.resize(n_validators, false);
-		};
-		clear_and_resize(&mut self.votes_accept);
-		clear_and_resize(&mut self.votes_reject);
-	}
+	fn reinitialize_ballots(&mut self, n_validators: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns `Some(true)` if the validator at the given index has already cast their vote within
 	/// the ongoing session. Returns `None` in case the index is out of bounds.
-	fn has_vote(&self, validator_index: usize) -> Option<bool> {
-		let accept_vote = self.votes_accept.get(validator_index)?;
-		let reject_vote = self.votes_reject.get(validator_index)?;
-		Some(*accept_vote || *reject_vote)
-	}
+	fn has_vote(&self, validator_index: usize) -> Option<bool> { unreachable!() 
+
+
+
+}
 
 	/// Returns `None` if the quorum is not reached, or the direction of the decision.
-	fn quorum(&self, n_validators: usize) -> Option<PvfCheckOutcome> {
-		let accept_threshold = polkadot_primitives::supermajority_threshold(n_validators);
-		// At this threshold, a supermajority is no longer possible, so we reject.
-		let reject_threshold = n_validators - accept_threshold;
+	fn quorum(&self, n_validators: usize) -> Option<PvfCheckOutcome> { unreachable!() 
 
-		if self.votes_accept.count_ones() >= accept_threshold {
-			Some(PvfCheckOutcome::Accepted)
-		} else if self.votes_reject.count_ones() > reject_threshold {
-			Some(PvfCheckOutcome::Rejected)
-		} else {
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	pub(crate) fn causes(&self) -> &[PvfCheckCause<BlockNumber>] {
@@ -546,9 +546,9 @@ pub trait AssignCoretime {
 }
 
 impl AssignCoretime for () {
-	fn assign_coretime(_: ParaId) -> DispatchResult {
-		Ok(())
-	}
+	fn assign_coretime(_: ParaId) -> DispatchResult { unreachable!() 
+
+}
 }
 
 /// Holds an authorized validation code hash along with its expiry timestamp.
@@ -559,9 +559,9 @@ pub struct AuthorizedCodeHashAndExpiry<T> {
 	expire_at: T,
 }
 impl<T> From<(ValidationCodeHash, T)> for AuthorizedCodeHashAndExpiry<T> {
-	fn from(value: (ValidationCodeHash, T)) -> Self {
-		AuthorizedCodeHashAndExpiry { code_hash: value.0, expire_at: value.1 }
-	}
+	fn from(value: (ValidationCodeHash, T)) -> Self { unreachable!() 
+
+}
 }
 
 pub trait WeightInfo {
@@ -586,56 +586,56 @@ pub trait WeightInfo {
 
 pub struct TestWeightInfo;
 impl WeightInfo for TestWeightInfo {
-	fn force_set_current_code(_c: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_set_current_head(_s: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_set_most_recent_context() -> Weight {
-		Weight::MAX
-	}
-	fn force_schedule_code_upgrade(_c: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_note_new_head(_s: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_queue_action() -> Weight {
-		Weight::MAX
-	}
-	fn add_trusted_validation_code(_c: u32) -> Weight {
-		// Called during integration tests for para initialization.
-		Weight::zero()
-	}
-	fn poke_unused_validation_code() -> Weight {
-		Weight::MAX
-	}
-	fn include_pvf_check_statement_finalize_upgrade_accept() -> Weight {
-		Weight::MAX
-	}
-	fn include_pvf_check_statement_finalize_upgrade_reject() -> Weight {
-		Weight::MAX
-	}
-	fn include_pvf_check_statement_finalize_onboarding_accept() -> Weight {
-		Weight::MAX
-	}
-	fn include_pvf_check_statement_finalize_onboarding_reject() -> Weight {
-		Weight::MAX
-	}
-	fn include_pvf_check_statement() -> Weight {
-		// This special value is to distinguish from the finalizing variants above in tests.
-		Weight::MAX - Weight::from_parts(1, 1)
-	}
-	fn remove_upgrade_cooldown() -> Weight {
-		Weight::MAX
-	}
-	fn authorize_force_set_current_code_hash() -> Weight {
-		Weight::MAX
-	}
-	fn apply_authorized_force_set_current_code(_c: u32) -> Weight {
-		Weight::MAX
-	}
+	fn force_set_current_code(_c: u32) -> Weight { unreachable!() 
+
+}
+	fn force_set_current_head(_s: u32) -> Weight { unreachable!() 
+
+}
+	fn force_set_most_recent_context() -> Weight { unreachable!() 
+
+}
+	fn force_schedule_code_upgrade(_c: u32) -> Weight { unreachable!() 
+
+}
+	fn force_note_new_head(_s: u32) -> Weight { unreachable!() 
+
+}
+	fn force_queue_action() -> Weight { unreachable!() 
+
+}
+	fn add_trusted_validation_code(_c: u32) -> Weight { unreachable!() 
+
+
+}
+	fn poke_unused_validation_code() -> Weight { unreachable!() 
+
+}
+	fn include_pvf_check_statement_finalize_upgrade_accept() -> Weight { unreachable!() 
+
+}
+	fn include_pvf_check_statement_finalize_upgrade_reject() -> Weight { unreachable!() 
+
+}
+	fn include_pvf_check_statement_finalize_onboarding_accept() -> Weight { unreachable!() 
+
+}
+	fn include_pvf_check_statement_finalize_onboarding_reject() -> Weight { unreachable!() 
+
+}
+	fn include_pvf_check_statement() -> Weight { unreachable!() 
+
+
+}
+	fn remove_upgrade_cooldown() -> Weight { unreachable!() 
+
+}
+	fn authorize_force_set_current_code_hash() -> Weight { unreachable!() 
+
+}
+	fn apply_authorized_force_set_current_code(_c: u32) -> Weight { unreachable!() 
+
+}
 }
 
 #[frame_support::pallet]
@@ -1345,12 +1345,12 @@ pub mod pallet {
 	impl<T: Config> Pallet<T> {
 		pub(crate) fn calculate_remove_upgrade_cooldown_cost(
 			cooldown_until: BlockNumberFor<T>,
-		) -> BalanceOf<T> {
-			let time_left =
-				cooldown_until.saturating_sub(frame_system::Pallet::<T>::block_number());
+		) -> BalanceOf<T> { unreachable!() 
 
-			BalanceOf::<T>::from(time_left).saturating_mul(T::CooldownRemovalMultiplier::get())
-		}
+
+
+
+}
 	}
 
 	#[pallet::view_functions]
@@ -1485,79 +1485,79 @@ impl<T: Config> Pallet<T> {
 		id: ParaId,
 		new_code: ValidationCode,
 		upgrade_strategy: UpgradeStrategy,
-	) -> DispatchResult {
-		// Check that we can schedule an upgrade at all.
-		ensure!(Self::can_upgrade_validation_code(id), Error::<T>::CannotUpgradeCode);
-		let config = configuration::ActiveConfig::<T>::get();
-		// Validation code sanity checks:
-		ensure!(new_code.0.len() >= MIN_CODE_SIZE as usize, Error::<T>::InvalidCode);
-		ensure!(new_code.0.len() <= config.max_code_size as usize, Error::<T>::InvalidCode);
+	) -> DispatchResult { unreachable!() 
 
-		let current_block = frame_system::Pallet::<T>::block_number();
-		// Schedule the upgrade with a delay just like if a parachain triggered the upgrade.
-		let upgrade_block = current_block.saturating_add(config.validation_upgrade_delay);
-		Self::schedule_code_upgrade(id, new_code, upgrade_block, &config, upgrade_strategy);
-		Self::deposit_event(Event::CodeUpgradeScheduled(id));
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Set the current head of a parachain.
-	pub(crate) fn set_current_head(para: ParaId, new_head: HeadData) {
-		Heads::<T>::insert(&para, new_head);
-		Self::deposit_event(Event::CurrentHeadUpdated(para));
-	}
+	pub(crate) fn set_current_head(para: ParaId, new_head: HeadData) { unreachable!() 
+
+
+}
 
 	/// Called by the initializer to initialize the paras pallet.
-	pub(crate) fn initializer_initialize(now: BlockNumberFor<T>) -> Weight {
-		Self::prune_old_code(now) +
-			Self::process_scheduled_upgrade_changes(now) +
-			Self::process_future_code_upgrades_at(now) +
-			Self::prune_expired_authorizations(now)
-	}
+	pub(crate) fn initializer_initialize(now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+
+
+
+}
 
 	/// Called by the initializer to finalize the paras pallet.
-	pub(crate) fn initializer_finalize(now: BlockNumberFor<T>) {
-		Self::process_scheduled_upgrade_cooldowns(now);
-	}
+	pub(crate) fn initializer_finalize(now: BlockNumberFor<T>) { unreachable!() 
+
+}
 
 	/// Called by the initializer to note that a new session has started.
 	///
 	/// Returns the list of outgoing paras from the actions queue.
 	pub(crate) fn initializer_on_new_session(
 		notification: &SessionChangeNotification<BlockNumberFor<T>>,
-	) -> Vec<ParaId> {
-		let outgoing_paras = Self::apply_actions_queue(notification.session_index);
-		Self::groom_ongoing_pvf_votes(&notification.new_config, notification.validators.len());
-		outgoing_paras
-	}
+	) -> Vec<ParaId> { unreachable!() 
+
+
+
+}
 
 	/// The validation code of live para.
-	pub(crate) fn current_code(para_id: &ParaId) -> Option<ValidationCode> {
-		CurrentCodeHash::<T>::get(para_id).and_then(|code_hash| {
-			let code = CodeByHash::<T>::get(&code_hash);
-			if code.is_none() {
-				log::error!(
-					"Pallet paras storage is inconsistent, code not found for hash {}",
-					code_hash,
-				);
-				debug_assert!(false, "inconsistent paras storages");
-			}
-			code
-		})
-	}
+	pub(crate) fn current_code(para_id: &ParaId) -> Option<ValidationCode> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get a list of the first [`MAX_PARA_HEADS`] para heads sorted by para_id.
 	/// This method is likely to be removed in the future.
-	pub fn sorted_para_heads() -> Vec<(u32, Vec<u8>)> {
-		let mut heads: Vec<(u32, Vec<u8>)> = Heads::<T>::iter()
-			.map(|(id, head)| (id.into(), head.0))
-			// Skip undersized heads; see `MIN_PARA_HEAD_LEN`.
-			.filter(|(_id, head_data)| head_data.len() >= MIN_PARA_HEAD_LEN)
-			.collect();
-		heads.sort_by_key(|(id, _)| *id);
-		heads.truncate(MAX_PARA_HEADS);
-		heads
-	}
+	pub fn sorted_para_heads() -> Vec<(u32, Vec<u8>)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	// Apply all para actions queued for the given session index.
 	//
@@ -1567,82 +1567,82 @@ impl<T: Config> Pallet<T> {
 	// lease holding parachain, on-demand parachain, or not registered. (stable states)
 	//
 	// Returns the list of outgoing paras from the actions queue.
-	fn apply_actions_queue(session: SessionIndex) -> Vec<ParaId> {
-		let actions = ActionsQueue::<T>::take(session);
-		let mut parachains = ParachainsCache::new();
-		let now = frame_system::Pallet::<T>::block_number();
-		let mut outgoing = Vec::new();
+	fn apply_actions_queue(session: SessionIndex) -> Vec<ParaId> { unreachable!() 
 
-		for para in actions {
-			let lifecycle = ParaLifecycles::<T>::get(&para);
-			match lifecycle {
-				None | Some(ParaLifecycle::Parathread) | Some(ParaLifecycle::Parachain) => { // Nothing to do...
-				},
-				Some(ParaLifecycle::Onboarding) => {
-					if let Some(genesis_data) = UpcomingParasGenesis::<T>::take(&para) {
-						Self::initialize_para_now(&mut parachains, para, &genesis_data);
-					}
-				},
-				// Upgrade an on-demand parachain to a lease holding parachain
-				Some(ParaLifecycle::UpgradingParathread) => {
-					parachains.add(para);
-					ParaLifecycles::<T>::insert(&para, ParaLifecycle::Parachain);
-				},
-				// Downgrade a lease holding parachain to an on-demand parachain
-				Some(ParaLifecycle::DowngradingParachain) => {
-					parachains.remove(para);
-					ParaLifecycles::<T>::insert(&para, ParaLifecycle::Parathread);
-				},
-				// Offboard a lease holding or on-demand parachain from the system
-				Some(ParaLifecycle::OffboardingParachain) |
-				Some(ParaLifecycle::OffboardingParathread) => {
-					parachains.remove(para);
 
-					Heads::<T>::remove(&para);
-					MostRecentContext::<T>::remove(&para);
-					FutureCodeUpgrades::<T>::remove(&para);
-					UpgradeGoAheadSignal::<T>::remove(&para);
-					UpgradeRestrictionSignal::<T>::remove(&para);
-					ParaLifecycles::<T>::remove(&para);
-					AuthorizedCodeHash::<T>::remove(&para);
-					let removed_future_code_hash = FutureCodeHash::<T>::take(&para);
-					if let Some(removed_future_code_hash) = removed_future_code_hash {
-						Self::decrease_code_ref(&removed_future_code_hash);
-					}
 
-					let removed_code_hash = CurrentCodeHash::<T>::take(&para);
-					if let Some(removed_code_hash) = removed_code_hash {
-						Self::note_past_code(para, now, now, removed_code_hash);
-					}
 
-					outgoing.push(para);
-				},
-			}
-		}
 
-		if !outgoing.is_empty() {
-			// Filter offboarded parachains from the upcoming upgrades and upgrade cooldowns list.
-			//
-			// We do it after the offboarding to get away with only a single read/write per list.
-			//
-			// NOTE both of those iterates over the list and the outgoing. We do not expect either
-			//      of these to be large. Thus should be fine.
-			UpcomingUpgrades::<T>::mutate(|upcoming_upgrades| {
-				upcoming_upgrades.retain(|(para, _)| !outgoing.contains(para));
-			});
-			UpgradeCooldowns::<T>::mutate(|upgrade_cooldowns| {
-				upgrade_cooldowns.retain(|(para, _)| !outgoing.contains(para));
-			});
-			FutureCodeUpgradesAt::<T>::mutate(|future_upgrades| {
-				future_upgrades.retain(|(para, _)| !outgoing.contains(para));
-			});
-		}
 
-		// Persist parachains into the storage explicitly.
-		drop(parachains);
 
-		outgoing
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// note replacement of the code of para with given `id`, which occurred in the
 	// context of the given relay-chain block number. provide the replaced code.
@@ -1655,236 +1655,236 @@ impl<T: Config> Pallet<T> {
 		at: BlockNumberFor<T>,
 		now: BlockNumberFor<T>,
 		old_code_hash: ValidationCodeHash,
-	) -> Weight {
-		PastCodeMeta::<T>::mutate(&id, |past_meta| {
-			past_meta.note_replacement(at, now);
-		});
+	) -> Weight { unreachable!() 
 
-		PastCodeHash::<T>::insert(&(id, at), old_code_hash);
 
-		// Schedule pruning for this past-code to be removed as soon as it
-		// exits the slashing window.
-		PastCodePruning::<T>::mutate(|pruning| {
-			let insert_idx =
-				pruning.binary_search_by_key(&now, |&(_, b)| b).unwrap_or_else(|idx| idx);
-			pruning.insert(insert_idx, (id, now));
-		});
 
-		T::DbWeight::get().reads_writes(2, 3)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// looks at old code metadata, compares them to the current acceptance window, and prunes those
 	// that are too old.
-	fn prune_old_code(now: BlockNumberFor<T>) -> Weight {
-		let config = configuration::ActiveConfig::<T>::get();
-		let code_retention_period = config.code_retention_period;
-		if now <= code_retention_period {
-			let weight = T::DbWeight::get().reads_writes(1, 0);
-			return weight;
-		}
+	fn prune_old_code(now: BlockNumberFor<T>) -> Weight { unreachable!() 
 
-		// The height of any changes we no longer should keep around.
-		let pruning_height = now - (code_retention_period + One::one());
 
-		let pruning_tasks_done =
-			PastCodePruning::<T>::mutate(|pruning_tasks: &mut Vec<(_, BlockNumberFor<T>)>| {
-				let (pruning_tasks_done, pruning_tasks_to_do) = {
-					// find all past code that has just exited the pruning window.
-					let up_to_idx =
-						pruning_tasks.iter().take_while(|&(_, at)| at <= &pruning_height).count();
-					(up_to_idx, pruning_tasks.drain(..up_to_idx))
-				};
 
-				for (para_id, _) in pruning_tasks_to_do {
-					let full_deactivate = PastCodeMeta::<T>::mutate(&para_id, |meta| {
-						for pruned_repl_at in meta.prune_up_to(pruning_height) {
-							let removed_code_hash =
-								PastCodeHash::<T>::take(&(para_id, pruned_repl_at));
 
-							if let Some(removed_code_hash) = removed_code_hash {
-								Self::decrease_code_ref(&removed_code_hash);
-							} else {
-								log::warn!(
-									target: LOG_TARGET,
-									"Missing code for removed hash {:?}",
-									removed_code_hash,
-								);
-							}
-						}
 
-						meta.is_empty() && Heads::<T>::get(&para_id).is_none()
-					});
 
-					// This parachain has been removed and now the vestigial code
-					// has been removed from the state. clean up meta as well.
-					if full_deactivate {
-						PastCodeMeta::<T>::remove(&para_id);
-					}
-				}
 
-				pruning_tasks_done as u64
-			});
 
-		// 1 read for the meta for each pruning task, 1 read for the config
-		// 2 writes: updating the meta and pruning the code
-		T::DbWeight::get().reads_writes(1 + pruning_tasks_done, 2 * pruning_tasks_done)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// This function removes authorizations that have expired,
 	/// meaning their `expire_at` block is less than or equal to the current block (`now`).
-	fn prune_expired_authorizations(now: BlockNumberFor<T>) -> Weight {
-		let mut weight = T::DbWeight::get().reads(1);
-		let to_remove = AuthorizedCodeHash::<T>::iter().filter_map(
-			|(para, AuthorizedCodeHashAndExpiry { expire_at, .. })| {
-				if expire_at <= now {
-					Some(para)
-				} else {
-					None
-				}
-			},
-		);
-		for para in to_remove {
-			AuthorizedCodeHash::<T>::remove(&para);
-			weight.saturating_accrue(T::DbWeight::get().writes(1));
-		}
+	fn prune_expired_authorizations(now: BlockNumberFor<T>) -> Weight { unreachable!() 
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process the future code upgrades that should be applied directly.
 	///
 	/// Upgrades that should not be applied directly are being processed in
 	/// [`Self::process_scheduled_upgrade_changes`].
-	fn process_future_code_upgrades_at(now: BlockNumberFor<T>) -> Weight {
-		// account weight for `FutureCodeUpgradeAt::mutate`.
-		let mut weight = T::DbWeight::get().reads_writes(1, 1);
-		FutureCodeUpgradesAt::<T>::mutate(
-			|upcoming_upgrades: &mut Vec<(ParaId, BlockNumberFor<T>)>| {
-				let num = upcoming_upgrades.iter().take_while(|&(_, at)| at <= &now).count();
-				for (id, expected_at) in upcoming_upgrades.drain(..num) {
-					weight += T::DbWeight::get().reads_writes(1, 1);
+	fn process_future_code_upgrades_at(now: BlockNumberFor<T>) -> Weight { unreachable!() 
 
-					// Both should always be `Some` in this case, since a code upgrade is scheduled.
-					let new_code_hash = if let Some(new_code_hash) = FutureCodeHash::<T>::take(&id)
-					{
-						new_code_hash
-					} else {
-						log::error!(target: LOG_TARGET, "Missing future code hash for {:?}", &id);
-						continue;
-					};
 
-					weight += Self::set_current_code(id, new_code_hash, expected_at);
-				}
-				num
-			},
-		);
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process the timers related to upgrades. Specifically, the upgrade go ahead signals toggle
 	/// and the upgrade cooldown restrictions. However, this function does not actually unset
 	/// the upgrade restriction, that will happen in the `initializer_finalize` function. However,
 	/// this function does count the number of cooldown timers expired so that we can reserve weight
 	/// for the `initializer_finalize` function.
-	fn process_scheduled_upgrade_changes(now: BlockNumberFor<T>) -> Weight {
-		// account weight for `UpcomingUpgrades::mutate`.
-		let mut weight = T::DbWeight::get().reads_writes(1, 1);
-		let upgrades_signaled = UpcomingUpgrades::<T>::mutate(
-			|upcoming_upgrades: &mut Vec<(ParaId, BlockNumberFor<T>)>| {
-				let num = upcoming_upgrades.iter().take_while(|&(_, at)| at <= &now).count();
-				for (para, _) in upcoming_upgrades.drain(..num) {
-					UpgradeGoAheadSignal::<T>::insert(&para, UpgradeGoAhead::GoAhead);
-				}
-				num
-			},
-		);
-		weight += T::DbWeight::get().writes(upgrades_signaled as u64);
+	fn process_scheduled_upgrade_changes(now: BlockNumberFor<T>) -> Weight { unreachable!() 
 
-		// account weight for `UpgradeCooldowns::get`.
-		weight += T::DbWeight::get().reads(1);
-		let cooldowns_expired =
-			UpgradeCooldowns::<T>::get().iter().take_while(|&(_, at)| at <= &now).count();
 
-		// reserve weight for `initializer_finalize`:
-		// - 1 read and 1 write for `UpgradeCooldowns::mutate`.
-		// - 1 write per expired cooldown.
-		weight += T::DbWeight::get().reads_writes(1, 1);
-		weight += T::DbWeight::get().reads(cooldowns_expired as u64);
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Actually perform unsetting the expired upgrade restrictions.
 	///
 	/// See `process_scheduled_upgrade_changes` for more details.
-	fn process_scheduled_upgrade_cooldowns(now: BlockNumberFor<T>) {
-		UpgradeCooldowns::<T>::mutate(
-			|upgrade_cooldowns: &mut Vec<(ParaId, BlockNumberFor<T>)>| {
-				// Remove all expired signals and also prune the cooldowns.
-				upgrade_cooldowns.retain(|(para, at)| {
-					if at <= &now {
-						UpgradeRestrictionSignal::<T>::remove(&para);
-						false
-					} else {
-						true
-					}
-				});
-			},
-		);
-	}
+	fn process_scheduled_upgrade_cooldowns(now: BlockNumberFor<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Goes over all PVF votes in progress, reinitializes ballots, increments ages and prunes the
 	/// active votes that reached their time-to-live.
 	fn groom_ongoing_pvf_votes(
 		cfg: &configuration::HostConfiguration<BlockNumberFor<T>>,
 		new_n_validators: usize,
-	) -> Weight {
-		let mut weight = T::DbWeight::get().reads(1);
+	) -> Weight { unreachable!() 
 
-		let potentially_active_votes = PvfActiveVoteList::<T>::get();
 
-		// Initially empty list which contains all the PVF active votes that made it through this
-		// session change.
-		//
-		// **Ordered** as well as `PvfActiveVoteList`.
-		let mut actually_active_votes = Vec::with_capacity(potentially_active_votes.len());
 
-		for vote_subject in potentially_active_votes {
-			let mut vote_state = match PvfActiveVoteMap::<T>::take(&vote_subject) {
-				Some(v) => v,
-				None => {
-					// This branch should never be reached. This is due to the fact that the set of
-					// `PvfActiveVoteMap`'s keys is always equal to the set of items found in
-					// `PvfActiveVoteList`.
-					log::warn!(
-						target: LOG_TARGET,
-						"The PvfActiveVoteMap is out of sync with PvfActiveVoteList!",
-					);
-					debug_assert!(false);
-					continue;
-				},
-			};
 
-			vote_state.age += 1;
-			if vote_state.age < cfg.pvf_voting_ttl {
-				weight += T::DbWeight::get().writes(1);
-				vote_state.reinitialize_ballots(new_n_validators);
-				PvfActiveVoteMap::<T>::insert(&vote_subject, vote_state);
 
-				// push maintaining the original order.
-				actually_active_votes.push(vote_subject);
-			} else {
-				// TTL is reached. Reject.
-				weight += Self::enact_pvf_rejected(&vote_subject, vote_state.causes);
-			}
-		}
 
-		weight += T::DbWeight::get().writes(1);
-		PvfActiveVoteList::<T>::put(actually_active_votes);
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn enact_pvf_accepted(
 		now: BlockNumberFor<T>,
@@ -1892,50 +1892,50 @@ impl<T: Config> Pallet<T> {
 		causes: &[PvfCheckCause<BlockNumberFor<T>>],
 		sessions_observed: SessionIndex,
 		cfg: &configuration::HostConfiguration<BlockNumberFor<T>>,
-	) -> Weight {
-		let mut weight = Weight::zero();
-		for cause in causes {
-			weight += T::DbWeight::get().reads_writes(3, 2);
-			Self::deposit_event(Event::PvfCheckAccepted(*code_hash, cause.para_id()));
+	) -> Weight { unreachable!() 
 
-			match cause {
-				PvfCheckCause::Onboarding(id) => {
-					weight += Self::proceed_with_onboarding(*id, sessions_observed);
-				},
-				PvfCheckCause::Upgrade { id, included_at, upgrade_strategy } => {
-					weight += Self::proceed_with_upgrade(
-						*id,
-						code_hash,
-						now,
-						*included_at,
-						cfg,
-						*upgrade_strategy,
-					);
-				},
-			}
-		}
-		weight
-	}
 
-	fn proceed_with_onboarding(id: ParaId, sessions_observed: SessionIndex) -> Weight {
-		let weight = T::DbWeight::get().reads_writes(2, 1);
 
-		// we should onboard only after `SESSION_DELAY` sessions but we should take
-		// into account the number of sessions the PVF pre-checking occupied.
-		//
-		// we cannot onboard at the current session, so it must be at least one
-		// session ahead.
-		let onboard_at: SessionIndex = shared::CurrentSessionIndex::<T>::get() +
-			cmp::max(shared::SESSION_DELAY.saturating_sub(sessions_observed), 1);
 
-		ActionsQueue::<T>::mutate(onboard_at, |v| {
-			if let Err(i) = v.binary_search(&id) {
-				v.insert(i, id);
-			}
-		});
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn proceed_with_onboarding(id: ParaId, sessions_observed: SessionIndex) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn proceed_with_upgrade(
 		id: ParaId,
@@ -1944,101 +1944,101 @@ impl<T: Config> Pallet<T> {
 		relay_parent_number: BlockNumberFor<T>,
 		cfg: &configuration::HostConfiguration<BlockNumberFor<T>>,
 		upgrade_strategy: UpgradeStrategy,
-	) -> Weight {
-		let mut weight = Weight::zero();
+	) -> Weight { unreachable!() 
 
-		// Compute the relay-chain block number starting at which the code upgrade is ready to
-		// be applied.
-		//
-		// The first parablock that has a relay-parent higher or at the same height of
-		// `expected_at` will trigger the code upgrade. The parablock that comes after that will
-		// be validated against the new validation code.
-		//
-		// Here we are trying to choose the block number that will have
-		// `validation_upgrade_delay` blocks from the relay-parent of inclusion of the the block
-		// that scheduled code upgrade but no less than `minimum_validation_upgrade_delay`. We
-		// want this delay out of caution so that when the last vote for pre-checking comes the
-		// parachain will have some time until the upgrade finally takes place.
-		let expected_at = cmp::max(
-			relay_parent_number + cfg.validation_upgrade_delay,
-			now + cfg.minimum_validation_upgrade_delay,
-		);
 
-		match upgrade_strategy {
-			UpgradeStrategy::ApplyAtExpectedBlock => {
-				FutureCodeUpgradesAt::<T>::mutate(|future_upgrades| {
-					let insert_idx = future_upgrades
-						.binary_search_by_key(&expected_at, |&(_, b)| b)
-						.unwrap_or_else(|idx| idx);
-					future_upgrades.insert(insert_idx, (id, expected_at));
-				});
 
-				weight += T::DbWeight::get().reads_writes(0, 2);
-			},
-			UpgradeStrategy::SetGoAheadSignal => {
-				FutureCodeUpgrades::<T>::insert(&id, expected_at);
 
-				UpcomingUpgrades::<T>::mutate(|upcoming_upgrades| {
-					let insert_idx = upcoming_upgrades
-						.binary_search_by_key(&expected_at, |&(_, b)| b)
-						.unwrap_or_else(|idx| idx);
-					upcoming_upgrades.insert(insert_idx, (id, expected_at));
-				});
 
-				weight += T::DbWeight::get().reads_writes(1, 3);
-			},
-		}
 
-		let expected_at = expected_at.saturated_into();
-		let log = ConsensusLog::ParaScheduleUpgradeCode(id, *code_hash, expected_at);
-		frame_system::Pallet::<T>::deposit_log(log.into());
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn enact_pvf_rejected(
 		code_hash: &ValidationCodeHash,
 		causes: Vec<PvfCheckCause<BlockNumberFor<T>>>,
-	) -> Weight {
-		let mut weight = Weight::zero();
+	) -> Weight { unreachable!() 
 
-		for cause in causes {
-			// Whenever PVF pre-checking is started or a new cause is added to it, the RC is bumped.
-			// Now we need to unbump it.
-			weight += Self::decrease_code_ref(code_hash);
 
-			weight += T::DbWeight::get().reads_writes(3, 2);
-			Self::deposit_event(Event::PvfCheckRejected(*code_hash, cause.para_id()));
 
-			match cause {
-				PvfCheckCause::Onboarding(id) => {
-					// Here we need to undo everything that was done during
-					// `schedule_para_initialize`. Essentially, the logic is similar to offboarding,
-					// with exception that before actual onboarding the parachain did not have a
-					// chance to reach to upgrades. Therefore we can skip all the upgrade related
-					// storage items here.
-					weight += T::DbWeight::get().writes(3);
-					UpcomingParasGenesis::<T>::remove(&id);
-					CurrentCodeHash::<T>::remove(&id);
-					ParaLifecycles::<T>::remove(&id);
-				},
-				PvfCheckCause::Upgrade { id, .. } => {
-					weight += T::DbWeight::get().writes(2);
-					UpgradeGoAheadSignal::<T>::insert(&id, UpgradeGoAhead::Abort);
-					FutureCodeHash::<T>::remove(&id);
-				},
-			}
-		}
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Verify that `schedule_para_initialize` can be called successfully.
 	///
 	/// Returns false if para is already registered in the system.
-	pub fn can_schedule_para_initialize(id: &ParaId) -> bool {
-		ParaLifecycles::<T>::get(id).is_none()
-	}
+	pub fn can_schedule_para_initialize(id: &ParaId) -> bool { unreachable!() 
+
+}
 
 	/// Schedule a para to be initialized. If the validation code is not already stored in the
 	/// code storage, then a PVF pre-checking process will be initiated.
@@ -2053,62 +2053,62 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn schedule_para_initialize(
 		id: ParaId,
 		mut genesis_data: ParaGenesisArgs,
-	) -> DispatchResult {
-		// Make sure parachain isn't already in our system and that the onboarding parameters are
-		// valid.
-		ensure!(Self::can_schedule_para_initialize(&id), Error::<T>::CannotOnboard);
-		ensure!(!genesis_data.validation_code.0.is_empty(), Error::<T>::CannotOnboard);
-		ParaLifecycles::<T>::insert(&id, ParaLifecycle::Onboarding);
+	) -> DispatchResult { unreachable!() 
 
-		// HACK: here we are doing something nasty.
-		//
-		// In order to fix the [soaking issue] we insert the code eagerly here. When the onboarding
-		// is finally enacted, we do not need to insert the code anymore. Therefore, there is no
-		// reason for the validation code to be copied into the `ParaGenesisArgs`. We also do not
-		// want to risk it by copying the validation code needlessly to not risk adding more
-		// memory pressure.
-		//
-		// That said, we also want to preserve `ParaGenesisArgs` as it is, for now. There are two
-		// reasons:
-		//
-		// - Doing it within the context of the PR that introduces this change is undesirable, since
-		//   it is already a big change, and that change would require a migration. Moreover, if we
-		//   run the new version of the runtime, there will be less things to worry about during the
-		//   eventual proper migration.
-		//
-		// - This data type already is used for generating genesis, and changing it will probably
-		//   introduce some unnecessary burden.
-		//
-		// So instead of going through it right now, we will do something sneaky. Specifically:
-		//
-		// - Insert the `CurrentCodeHash` now, instead during the onboarding. That would allow to
-		//   get rid of hashing of the validation code when onboarding.
-		//
-		// - Replace `validation_code` with a sentinel value: an empty vector. This should be fine
-		//   as long we do not allow registering parachains with empty code. At the moment of
-		//   writing this should already be the case.
-		//
-		// - Empty value is treated as the current code is already inserted during the onboarding.
-		//
-		// This is only an intermediate solution and should be fixed in foreseeable future.
-		//
-		// [soaking issue]: https://github.com/paritytech/polkadot/issues/3918
-		let validation_code =
-			mem::replace(&mut genesis_data.validation_code, ValidationCode(Vec::new()));
-		UpcomingParasGenesis::<T>::insert(&id, genesis_data);
-		let validation_code_hash = validation_code.hash();
-		CurrentCodeHash::<T>::insert(&id, validation_code_hash);
 
-		let cfg = configuration::ActiveConfig::<T>::get();
-		Self::kick_off_pvf_check(
-			PvfCheckCause::Onboarding(id),
-			validation_code_hash,
-			validation_code,
-			&cfg,
-		);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Schedule a para to be cleaned up at the start of the next session.
 	///
@@ -2119,89 +2119,89 @@ impl<T: Config> Pallet<T> {
 	/// - para has unprocessed messages in its UMP queue.
 	///
 	/// No-op if para is not registered at all.
-	pub(crate) fn schedule_para_cleanup(id: ParaId) -> DispatchResult {
-		// Disallow offboarding in case there is a PVF pre-checking in progress.
-		//
-		// This is not a fundamental limitation but rather simplification: it allows us to get
-		// away without introducing additional logic for pruning and, more importantly, enacting
-		// ongoing PVF pre-checking votes. It also removes some nasty edge cases.
-		//
-		// However, an upcoming upgrade on its own imposes no restrictions. An upgrade is enacted
-		// with a new para head, so if a para never progresses we still should be able to offboard
-		// it.
-		//
-		// This implicitly assumes that the given para exists, i.e. it's lifecycle != None.
-		if let Some(future_code_hash) = FutureCodeHash::<T>::get(&id) {
-			let active_prechecking = PvfActiveVoteList::<T>::get();
-			if active_prechecking.contains(&future_code_hash) {
-				return Err(Error::<T>::CannotOffboard.into());
-			}
-		}
+	pub(crate) fn schedule_para_cleanup(id: ParaId) -> DispatchResult { unreachable!() 
 
-		let lifecycle = ParaLifecycles::<T>::get(&id);
-		match lifecycle {
-			// If para is not registered, nothing to do!
-			None => return Ok(()),
-			Some(ParaLifecycle::Parathread) => {
-				ParaLifecycles::<T>::insert(&id, ParaLifecycle::OffboardingParathread);
-			},
-			Some(ParaLifecycle::Parachain) => {
-				ParaLifecycles::<T>::insert(&id, ParaLifecycle::OffboardingParachain);
-			},
-			_ => return Err(Error::<T>::CannotOffboard.into()),
-		}
 
-		let scheduled_session = Self::scheduled_session();
-		ActionsQueue::<T>::mutate(scheduled_session, |v| {
-			if let Err(i) = v.binary_search(&id) {
-				v.insert(i, id);
-			}
-		});
 
-		if <T as Config>::QueueFootprinter::message_count(UmpQueueId::Para(id)) != 0 {
-			return Err(Error::<T>::CannotOffboard.into());
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Schedule a parathread (on-demand parachain) to be upgraded to a lease holding parachain.
 	///
 	/// Will return error if `ParaLifecycle` is not `Parathread`.
-	pub(crate) fn schedule_parathread_upgrade(id: ParaId) -> DispatchResult {
-		let scheduled_session = Self::scheduled_session();
-		let lifecycle = ParaLifecycles::<T>::get(&id).ok_or(Error::<T>::NotRegistered)?;
+	pub(crate) fn schedule_parathread_upgrade(id: ParaId) -> DispatchResult { unreachable!() 
 
-		ensure!(lifecycle == ParaLifecycle::Parathread, Error::<T>::CannotUpgrade);
 
-		ParaLifecycles::<T>::insert(&id, ParaLifecycle::UpgradingParathread);
-		ActionsQueue::<T>::mutate(scheduled_session, |v| {
-			if let Err(i) = v.binary_search(&id) {
-				v.insert(i, id);
-			}
-		});
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Schedule a lease holding parachain to be downgraded to an on-demand parachain.
 	///
 	/// Noop if `ParaLifecycle` is not `Parachain`.
-	pub(crate) fn schedule_parachain_downgrade(id: ParaId) -> DispatchResult {
-		let scheduled_session = Self::scheduled_session();
-		let lifecycle = ParaLifecycles::<T>::get(&id).ok_or(Error::<T>::NotRegistered)?;
+	pub(crate) fn schedule_parachain_downgrade(id: ParaId) -> DispatchResult { unreachable!() 
 
-		ensure!(lifecycle == ParaLifecycle::Parachain, Error::<T>::CannotDowngrade);
 
-		ParaLifecycles::<T>::insert(&id, ParaLifecycle::DowngradingParachain);
-		ActionsQueue::<T>::mutate(scheduled_session, |v| {
-			if let Err(i) = v.binary_search(&id) {
-				v.insert(i, id);
-			}
-		});
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Schedule a future code upgrade of the given parachain.
 	///
@@ -2227,63 +2227,63 @@ impl<T: Config> Pallet<T> {
 		inclusion_block_number: BlockNumberFor<T>,
 		cfg: &configuration::HostConfiguration<BlockNumberFor<T>>,
 		upgrade_strategy: UpgradeStrategy,
-	) {
-		// Should be prevented by checks in `schedule_code_upgrade_external`
-		let new_code_len = new_code.0.len();
-		if new_code_len < MIN_CODE_SIZE as usize || new_code_len > cfg.max_code_size as usize {
-			log::warn!(target: LOG_TARGET, "attempted to schedule an upgrade with invalid new validation code",);
-			return;
-		}
+	) { unreachable!() 
 
-		// Enacting this should be prevented by the `can_upgrade_validation_code`
-		if FutureCodeHash::<T>::contains_key(&id) {
-			// This branch should never be reached. Signalling an upgrade is disallowed for a para
-			// that already has one upgrade scheduled.
-			//
-			// Any candidate that attempts to do that should be rejected by
-			// `can_upgrade_validation_code`.
-			//
-			// NOTE: we cannot set `UpgradeGoAheadSignal` signal here since this will be reset by
-			//       the following call `note_new_head`
-			log::warn!(target: LOG_TARGET, "ended up scheduling an upgrade while one is pending",);
-			return;
-		}
 
-		let code_hash = new_code.hash();
 
-		// para signals an update to the same code? This does not make a lot of sense, so abort the
-		// process right away.
-		//
-		// We do not want to allow this since it will mess with the code reference counting.
-		if CurrentCodeHash::<T>::get(&id) == Some(code_hash) {
-			// NOTE: we cannot set `UpgradeGoAheadSignal` signal here since this will be reset by
-			//       the following call `note_new_head`
-			log::warn!(
-				target: LOG_TARGET,
-				"para tried to upgrade to the same code. Abort the upgrade",
-			);
-			return;
-		}
 
-		// This is the start of the upgrade process. Prevent any further attempts at upgrading.
-		FutureCodeHash::<T>::insert(&id, &code_hash);
-		UpgradeRestrictionSignal::<T>::insert(&id, UpgradeRestriction::Present);
 
-		let next_possible_upgrade_at = inclusion_block_number + cfg.validation_upgrade_cooldown;
-		UpgradeCooldowns::<T>::mutate(|upgrade_cooldowns| {
-			let insert_idx = upgrade_cooldowns
-				.binary_search_by_key(&next_possible_upgrade_at, |&(_, b)| b)
-				.unwrap_or_else(|idx| idx);
-			upgrade_cooldowns.insert(insert_idx, (id, next_possible_upgrade_at));
-		});
 
-		Self::kick_off_pvf_check(
-			PvfCheckCause::Upgrade { id, included_at: inclusion_block_number, upgrade_strategy },
-			code_hash,
-			new_code,
-			cfg,
-		);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Makes sure that the given code hash has passed pre-checking.
 	///
@@ -2303,67 +2303,67 @@ impl<T: Config> Pallet<T> {
 		code_hash: ValidationCodeHash,
 		code: ValidationCode,
 		cfg: &configuration::HostConfiguration<BlockNumberFor<T>>,
-	) -> Weight {
-		let mut weight = Weight::zero();
+	) -> Weight { unreachable!() 
 
-		weight += T::DbWeight::get().reads_writes(3, 2);
-		Self::deposit_event(Event::PvfCheckStarted(code_hash, cause.para_id()));
 
-		weight += T::DbWeight::get().reads(1);
-		match PvfActiveVoteMap::<T>::get(&code_hash) {
-			None => {
-				// We deliberately are using `CodeByHash` here instead of the `CodeByHashRefs`. This
-				// is because the code may have been added by `add_trusted_validation_code`.
-				let known_code = CodeByHash::<T>::contains_key(&code_hash);
-				weight += T::DbWeight::get().reads(1);
 
-				if known_code {
-					// The code is known and there is no active PVF vote for it meaning it is
-					// already checked -- fast track the PVF checking into the accepted state.
-					weight += T::DbWeight::get().reads(1);
-					let now = frame_system::Pallet::<T>::block_number();
-					weight += Self::enact_pvf_accepted(now, &code_hash, &[cause], 0, cfg);
-				} else {
-					// PVF is not being pre-checked and it is not known. Start a new pre-checking
-					// process.
-					weight += T::DbWeight::get().reads_writes(3, 2);
-					let now = frame_system::Pallet::<T>::block_number();
-					let n_validators = shared::ActiveValidatorKeys::<T>::get().len();
-					PvfActiveVoteMap::<T>::insert(
-						&code_hash,
-						PvfCheckActiveVoteState::new(now, n_validators, cause),
-					);
-					PvfActiveVoteList::<T>::mutate(|l| {
-						if let Err(idx) = l.binary_search(&code_hash) {
-							l.insert(idx, code_hash);
-						}
-					});
-				}
-			},
-			Some(mut vote_state) => {
-				// Coalescing: the PVF is already being pre-checked so we just need to piggy back
-				// on it.
-				weight += T::DbWeight::get().writes(1);
-				vote_state.causes.push(cause);
-				PvfActiveVoteMap::<T>::insert(&code_hash, vote_state);
-			},
-		}
 
-		// We increase the code RC here in any case. Intuitively the parachain that requested this
-		// action is now a user of that PVF.
-		//
-		// If the result of the pre-checking is reject, then we would decrease the RC for each
-		// cause, including the current.
-		//
-		// If the result of the pre-checking is accept, then we do nothing to the RC because the PVF
-		// will continue be used by the same users.
-		//
-		// If the PVF was fast-tracked (i.e. there is already non zero RC) and there is no
-		// pre-checking, we also do not change the RC then.
-		weight += Self::increase_code_ref(&code_hash, &code);
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Note that a para has progressed to a new head, where the new head was executed in the
 	/// context of a relay-chain block with given number. This will apply pending code upgrades
@@ -2372,35 +2372,35 @@ impl<T: Config> Pallet<T> {
 		id: ParaId,
 		new_head: HeadData,
 		execution_context: BlockNumberFor<T>,
-	) {
-		Heads::<T>::insert(&id, &new_head);
-		MostRecentContext::<T>::insert(&id, execution_context);
+	) { unreachable!() 
 
-		if let Some(expected_at) = FutureCodeUpgrades::<T>::get(&id) {
-			if expected_at <= execution_context {
-				FutureCodeUpgrades::<T>::remove(&id);
-				UpgradeGoAheadSignal::<T>::remove(&id);
 
-				// Both should always be `Some` in this case, since a code upgrade is scheduled.
-				let new_code_hash = if let Some(new_code_hash) = FutureCodeHash::<T>::take(&id) {
-					new_code_hash
-				} else {
-					log::error!(target: LOG_TARGET, "Missing future code hash for {:?}", &id);
-					return;
-				};
 
-				Self::set_current_code(id, new_code_hash, expected_at);
-			}
-		} else {
-			// This means there is no upgrade scheduled.
-			//
-			// In case the upgrade was aborted by the relay-chain we should reset
-			// the `Abort` signal.
-			UpgradeGoAheadSignal::<T>::remove(&id);
-		};
 
-		T::OnNewHead::on_new_head(id, &new_head);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Set the current code for the given parachain.
 	// `at` for para-triggered replacement is the block number of the relay-chain
@@ -2410,39 +2410,39 @@ impl<T: Config> Pallet<T> {
 		id: ParaId,
 		new_code_hash: ValidationCodeHash,
 		at: BlockNumberFor<T>,
-	) -> Weight {
-		let maybe_prior_code_hash = CurrentCodeHash::<T>::get(&id);
-		CurrentCodeHash::<T>::insert(&id, &new_code_hash);
+	) -> Weight { unreachable!() 
 
-		let log = ConsensusLog::ParaUpgradeCode(id, new_code_hash);
-		<frame_system::Pallet<T>>::deposit_log(log.into());
 
-		// `now` is only used for registering pruning as part of `fn note_past_code`
-		let now = <frame_system::Pallet<T>>::block_number();
 
-		let weight = if let Some(prior_code_hash) = maybe_prior_code_hash {
-			Self::note_past_code(id, at, now, prior_code_hash)
-		} else {
-			log::error!(target: LOG_TARGET, "Missing prior code hash for para {:?}", &id);
-			Weight::zero()
-		};
 
-		weight + T::DbWeight::get().writes(1)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Force set the current code for the given parachain.
-	fn do_force_set_current_code_update(para: ParaId, new_code: ValidationCode) {
-		let new_code_hash = new_code.hash();
-		Self::increase_code_ref(&new_code_hash, &new_code);
-		Self::set_current_code(para, new_code_hash, frame_system::Pallet::<T>::block_number());
-		Self::deposit_event(Event::CurrentCodeUpdated(para));
-	}
+	fn do_force_set_current_code_update(para: ParaId, new_code: ValidationCode) { unreachable!() 
+
+
+
+
+}
 
 	/// Returns the list of PVFs (aka validation code) that require casting a vote by a validator in
 	/// the active validator set.
-	pub(crate) fn pvfs_require_precheck() -> Vec<ValidationCodeHash> {
-		PvfActiveVoteList::<T>::get()
-	}
+	pub(crate) fn pvfs_require_precheck() -> Vec<ValidationCodeHash> { unreachable!() 
+
+}
 
 	/// Submits a given PVF check statement with corresponding signature as an unsigned transaction
 	/// into the memory pool. Ultimately, that disseminates the transaction across the network.
@@ -2453,108 +2453,108 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn submit_pvf_check_statement(
 		stmt: PvfCheckStatement,
 		signature: ValidatorSignature,
-	) {
-		use frame_system::offchain::SubmitTransaction;
+	) { unreachable!() 
 
-		let xt = T::create_bare(Call::include_pvf_check_statement { stmt, signature }.into());
-		if let Err(e) = SubmitTransaction::<T, Call<T>>::submit_transaction(xt) {
-			log::error!(target: LOG_TARGET, "Error submitting pvf check statement: {:?}", e,);
-		}
-	}
+
+
+
+
+
+}
 
 	/// Returns the current lifecycle state of the para.
-	pub fn lifecycle(id: ParaId) -> Option<ParaLifecycle> {
-		ParaLifecycles::<T>::get(&id)
-	}
+	pub fn lifecycle(id: ParaId) -> Option<ParaLifecycle> { unreachable!() 
+
+}
 
 	/// Returns whether the given ID refers to a valid para.
 	///
 	/// Paras that are onboarding or offboarding are not included.
-	pub fn is_valid_para(id: ParaId) -> bool {
-		if let Some(state) = ParaLifecycles::<T>::get(&id) {
-			!state.is_onboarding() && !state.is_offboarding()
-		} else {
-			false
-		}
-	}
+	pub fn is_valid_para(id: ParaId) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns whether the given ID refers to a para that is offboarding.
 	///
 	/// An invalid or non-offboarding para ID will return `false`.
-	pub fn is_offboarding(id: ParaId) -> bool {
-		ParaLifecycles::<T>::get(&id).map_or(false, |state| state.is_offboarding())
-	}
+	pub fn is_offboarding(id: ParaId) -> bool { unreachable!() 
+
+}
 
 	/// Whether a para ID corresponds to any live lease holding parachain.
 	///
 	/// Includes lease holding parachains which will downgrade to a on-demand parachains in the
 	/// future.
-	pub fn is_parachain(id: ParaId) -> bool {
-		if let Some(state) = ParaLifecycles::<T>::get(&id) {
-			state.is_parachain()
-		} else {
-			false
-		}
-	}
+	pub fn is_parachain(id: ParaId) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Whether a para ID corresponds to any live parathread (on-demand parachain).
 	///
 	/// Includes on-demand parachains which will upgrade to lease holding parachains in the future.
-	pub fn is_parathread(id: ParaId) -> bool {
-		if let Some(state) = ParaLifecycles::<T>::get(&id) {
-			state.is_parathread()
-		} else {
-			false
-		}
-	}
+	pub fn is_parathread(id: ParaId) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// If a candidate from the specified parachain were submitted at the current block, this
 	/// function returns if that candidate passes the acceptance criteria.
-	pub(crate) fn can_upgrade_validation_code(id: ParaId) -> bool {
-		FutureCodeHash::<T>::get(&id).is_none() && UpgradeRestrictionSignal::<T>::get(&id).is_none()
-	}
+	pub(crate) fn can_upgrade_validation_code(id: ParaId) -> bool { unreachable!() 
+
+}
 
 	/// Return the session index that should be used for any future scheduled changes.
-	fn scheduled_session() -> SessionIndex {
-		shared::Pallet::<T>::scheduled_session()
-	}
+	fn scheduled_session() -> SessionIndex { unreachable!() 
+
+}
 
 	/// Store the validation code if not already stored, and increase the number of reference.
 	///
 	/// Returns the weight consumed.
-	fn increase_code_ref(code_hash: &ValidationCodeHash, code: &ValidationCode) -> Weight {
-		let mut weight = T::DbWeight::get().reads_writes(1, 1);
-		CodeByHashRefs::<T>::mutate(code_hash, |refs| {
-			if *refs == 0 {
-				weight += T::DbWeight::get().writes(1);
-				CodeByHash::<T>::insert(code_hash, code);
-			}
-			*refs += 1;
-		});
-		weight
-	}
+	fn increase_code_ref(code_hash: &ValidationCodeHash, code: &ValidationCode) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Decrease the number of reference of the validation code and remove it from storage if zero
 	/// is reached.
 	///
 	/// Returns the weight consumed.
-	fn decrease_code_ref(code_hash: &ValidationCodeHash) -> Weight {
-		let mut weight = T::DbWeight::get().reads(1);
-		let refs = CodeByHashRefs::<T>::get(code_hash);
-		if refs == 0 {
-			log::error!(target: LOG_TARGET, "Code refs is already zero for {:?}", code_hash);
-			return weight;
-		}
-		if refs <= 1 {
-			weight += T::DbWeight::get().writes(2);
-			CodeByHash::<T>::remove(code_hash);
-			CodeByHashRefs::<T>::remove(code_hash);
-		} else {
-			weight += T::DbWeight::get().writes(1);
-			CodeByHashRefs::<T>::insert(code_hash, refs - 1);
-		}
-		weight
-	}
+	fn decrease_code_ref(code_hash: &ValidationCodeHash) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Test function for triggering a new session in this pallet.
 	#[cfg(any(feature = "std", feature = "runtime-benchmarks", test))]
@@ -2575,29 +2575,29 @@ impl<T: Config> Pallet<T> {
 		parachains: &mut ParachainsCache<T>,
 		id: ParaId,
 		genesis_data: &ParaGenesisArgs,
-	) {
-		match genesis_data.para_kind {
-			ParaKind::Parachain => {
-				parachains.add(id);
-				ParaLifecycles::<T>::insert(&id, ParaLifecycle::Parachain);
-			},
-			ParaKind::Parathread => ParaLifecycles::<T>::insert(&id, ParaLifecycle::Parathread),
-		}
+	) { unreachable!() 
 
-		// HACK: see the notice in `schedule_para_initialize`.
-		//
-		// Apparently, this is left over from a prior version of the runtime.
-		// To handle this we just insert the code and link the current code hash
-		// to it.
-		if !genesis_data.validation_code.0.is_empty() {
-			let code_hash = genesis_data.validation_code.hash();
-			Self::increase_code_ref(&code_hash, &genesis_data.validation_code);
-			CurrentCodeHash::<T>::insert(&id, code_hash);
-		}
 
-		Heads::<T>::insert(&id, &genesis_data.genesis_head);
-		MostRecentContext::<T>::insert(&id, BlockNumberFor::<T>::from(0u32));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	pub(crate) fn active_vote_state(
@@ -2613,13 +2613,13 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn validate_code_is_authorized(
 		code: &ValidationCode,
 		para: &ParaId,
-	) -> Result<AuthorizedCodeHashAndExpiry<BlockNumberFor<T>>, Error<T>> {
-		let authorized = AuthorizedCodeHash::<T>::get(para).ok_or(Error::<T>::NothingAuthorized)?;
-		let now = frame_system::Pallet::<T>::block_number();
-		ensure!(authorized.expire_at > now, Error::<T>::InvalidBlockNumber);
-		ensure!(authorized.code_hash == code.hash(), Error::<T>::Unauthorized);
-		Ok(authorized)
-	}
+	) -> Result<AuthorizedCodeHashAndExpiry<BlockNumberFor<T>>, Error<T>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An overlay over the `Parachains` storage entry that provides a convenient interface for adding
@@ -2631,33 +2631,33 @@ pub(crate) struct ParachainsCache<T: Config> {
 }
 
 impl<T: Config> ParachainsCache<T> {
-	pub fn new() -> Self {
-		Self { parachains: None, _config: PhantomData }
-	}
+	pub fn new() -> Self { unreachable!() 
 
-	fn ensure_initialized(&mut self) -> &mut BTreeSet<ParaId> {
-		self.parachains
-			.get_or_insert_with(|| Parachains::<T>::get().into_iter().collect())
-	}
+}
+
+	fn ensure_initialized(&mut self) -> &mut BTreeSet<ParaId> { unreachable!() 
+
+
+}
 
 	/// Adds the given para id to the list.
-	pub fn add(&mut self, id: ParaId) {
-		let parachains = self.ensure_initialized();
-		parachains.insert(id);
-	}
+	pub fn add(&mut self, id: ParaId) { unreachable!() 
+
+
+}
 
 	/// Removes the given para id from the list of parachains. Does nothing if the id is not in the
 	/// list.
-	pub fn remove(&mut self, id: ParaId) {
-		let parachains = self.ensure_initialized();
-		parachains.remove(&id);
-	}
+	pub fn remove(&mut self, id: ParaId) { unreachable!() 
+
+
+}
 }
 
 impl<T: Config> Drop for ParachainsCache<T> {
-	fn drop(&mut self) {
-		if let Some(parachains) = self.parachains.take() {
-			Parachains::<T>::put(parachains.into_iter().collect::<Vec<ParaId>>());
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }

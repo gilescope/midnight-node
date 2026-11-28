@@ -92,9 +92,9 @@ impl TryFrom<Bytes> for Protocol {
 impl TryFrom<&[u8]> for Protocol {
     type Error = ProtocolError;
 
-    fn try_from(value: &[u8]) -> Result<Self, Self::Error> {
-        Self::try_from(Bytes::copy_from_slice(value))
-    }
+    fn try_from(value: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&str> for Protocol {
@@ -300,9 +300,9 @@ where
         self.project().inner.poll_flush(cx).map_err(From::from)
     }
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_close(cx).map_err(From::from)
-    }
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 impl<R> Stream for MessageIO<R>
@@ -382,9 +382,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        self.project().inner.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
+
+}
 }
 
 fn poll_stream<S>(

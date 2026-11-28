@@ -46,9 +46,9 @@ impl Color {
     }
 
     /// Should use ANSI truecolor?
-    pub fn truecolor(&self) -> bool {
-        self.ansi_color() && self.flags.contains(InternalFlags::TRUECOLOR)
-    }
+    pub fn truecolor(&self) -> bool { unreachable!() 
+
+}
 }
 
 static FLAGS: lazy::Lazy = lazy::Lazy::new();
@@ -74,14 +74,14 @@ pub fn get(stream: crate::Stream) -> Color {
 
 /// Override the detected [`ColorChoice`][crate::ColorChoice]
 #[cfg(feature = "api")]
-pub fn set(choice: crate::ColorChoice) {
-    let choice = match choice {
-        crate::ColorChoice::Auto => concolor_override::ColorChoice::Auto,
-        crate::ColorChoice::AlwaysAnsi => concolor_override::ColorChoice::AlwaysAnsi,
-        crate::ColorChoice::Always => concolor_override::ColorChoice::Always,
-        crate::ColorChoice::Never => concolor_override::ColorChoice::Never,
-    };
-    concolor_override::set(choice)
+pub fn set(choice: crate::ColorChoice) { unreachable!() 
+
+
+
+
+
+
+
 }
 
 fn init() -> usize {
@@ -182,14 +182,14 @@ impl InternalFlags {
             || self.contains(Self::CLICOLOR_FORCE)
     }
 
-    fn ansi_color(self, stream: crate::Stream) -> bool {
-        (self.is_interactive(stream)
-            && self.contains(Self::TERM_SUPPORT)
-            && self.intersects(Self::ANSI_ANY)
-            && self.contains(Self::CLICOLOR)
-            && !self.contains(Self::NO_COLOR))
-            || self.contains(Self::CLICOLOR_FORCE)
-    }
+    fn ansi_color(self, stream: crate::Stream) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     fn is_interactive(self, stream: crate::Stream) -> bool {
         self.contains(stream.flags())

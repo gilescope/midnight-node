@@ -25,13 +25,13 @@ pub enum ReuseDirective {
 
 #[cfg(feature = "reusable-containers")]
 impl std::fmt::Display for ReuseDirective {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str(match self {
-            Self::Never => "never",
-            Self::Always => "always",
-            Self::CurrentSession => "current-session",
-        })
-    }
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Represents an extension for the [`Image`] trait.
@@ -309,21 +309,21 @@ impl<RI: Into<ContainerRequest<I>>, I: Image> ImageExt<I> for RI {
         }
     }
 
-    fn with_name(self, name: impl Into<String>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            image_name: Some(name.into()),
-            ..container_req
-        }
-    }
+    fn with_name(self, name: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_tag(self, tag: impl Into<String>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            image_tag: Some(tag.into()),
-            ..container_req
-        }
-    }
+
+
+
+
+}
+
+    fn with_tag(self, tag: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
 
     fn with_container_name(self, name: impl Into<String>) -> ContainerRequest<I> {
         let container_req = self.into();
@@ -334,14 +334,14 @@ impl<RI: Into<ContainerRequest<I>>, I: Image> ImageExt<I> for RI {
         }
     }
 
-    fn with_platform(self, platform: impl Into<String>) -> ContainerRequest<I> {
-        let container_req = self.into();
+    fn with_platform(self, platform: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
 
-        ContainerRequest {
-            platform: Some(platform.into()),
-            ..container_req
-        }
-    }
+
+
+
+
+
+}
 
     fn with_network(self, network: impl Into<String>) -> ContainerRequest<I> {
         let container_req = self.into();
@@ -351,28 +351,28 @@ impl<RI: Into<ContainerRequest<I>>, I: Image> ImageExt<I> for RI {
         }
     }
 
-    fn with_label(self, key: impl Into<String>, value: impl Into<String>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
+    fn with_label(self, key: impl Into<String>, value: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
 
-        container_req.labels.insert(key.into(), value.into());
 
-        container_req
-    }
+
+
+
+}
 
     fn with_labels(
         self,
         labels: impl IntoIterator<Item = (impl Into<String>, impl Into<String>)>,
-    ) -> ContainerRequest<I> {
-        let mut container_req = self.into();
+    ) -> ContainerRequest<I> { unreachable!() 
 
-        container_req.labels.extend(
-            labels
-                .into_iter()
-                .map(|(key, value)| (key.into(), value.into())),
-        );
 
-        container_req
-    }
+
+
+
+
+
+
+
+}
 
     fn with_env_var(
         self,
@@ -384,17 +384,17 @@ impl<RI: Into<ContainerRequest<I>>, I: Image> ImageExt<I> for RI {
         container_req
     }
 
-    fn with_host(self, key: impl Into<String>, value: impl Into<Host>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.hosts.insert(key.into(), value.into());
-        container_req
-    }
+    fn with_host(self, key: impl Into<String>, value: impl Into<Host>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_hostname(self, hostname: impl Into<String>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.hostname = Some(hostname.into());
-        container_req
-    }
+
+
+}
+
+    fn with_hostname(self, hostname: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+}
 
     fn with_mount(self, mount: impl Into<Mount>) -> ContainerRequest<I> {
         let mut container_req = self.into();
@@ -419,196 +419,196 @@ impl<RI: Into<ContainerRequest<I>>, I: Image> ImageExt<I> for RI {
         self,
         host_port: u16,
         container_port: ContainerPort,
-    ) -> ContainerRequest<I> {
-        let container_req = self.into();
-        let mut ports = container_req.ports.unwrap_or_default();
-        ports.push(PortMapping::new(host_port, container_port));
+    ) -> ContainerRequest<I> { unreachable!() 
 
-        ContainerRequest {
-            ports: Some(ports),
-            ..container_req
-        }
-    }
 
-    #[cfg(feature = "host-port-exposure")]
-    fn with_exposed_host_port(self, port: u16) -> ContainerRequest<I> {
-        self.with_exposed_host_ports([port])
-    }
+
+
+
+
+
+
+}
 
     #[cfg(feature = "host-port-exposure")]
-    fn with_exposed_host_ports(self, ports: impl IntoIterator<Item = u16>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        let exposures = container_req
-            .host_port_exposures
-            .get_or_insert_with(Vec::new);
+    fn with_exposed_host_port(self, port: u16) -> ContainerRequest<I> { unreachable!() 
 
-        exposures.extend(ports);
-        exposures.sort_unstable();
-        exposures.dedup();
+}
 
-        container_req
-    }
+    #[cfg(feature = "host-port-exposure")]
+    fn with_exposed_host_ports(self, ports: impl IntoIterator<Item = u16>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_ulimit(self, name: &str, soft: i64, hard: Option<i64>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        let mut ulimits = container_req.ulimits.unwrap_or_default();
-        ulimits.push(ResourcesUlimits {
-            name: Some(name.into()),
-            soft: Some(soft),
-            hard,
-        });
 
-        ContainerRequest {
-            ulimits: Some(ulimits),
-            ..container_req
-        }
-    }
 
-    fn with_privileged(self, privileged: bool) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            privileged,
-            ..container_req
-        }
-    }
 
-    fn with_cap_add(self, capability: impl Into<String>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req
-            .cap_add
-            .get_or_insert_with(Vec::new)
-            .push(capability.into());
 
-        container_req
-    }
 
-    fn with_cap_drop(self, capability: impl Into<String>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req
-            .cap_drop
-            .get_or_insert_with(Vec::new)
-            .push(capability.into());
 
-        container_req
-    }
 
-    fn with_cgroupns_mode(self, cgroupns_mode: CgroupnsMode) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            cgroupns_mode: Some(cgroupns_mode),
-            ..container_req
-        }
-    }
 
-    fn with_userns_mode(self, userns_mode: &str) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            userns_mode: Some(String::from(userns_mode)),
-            ..container_req
-        }
-    }
 
-    fn with_shm_size(self, bytes: u64) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            shm_size: Some(bytes),
-            ..container_req
-        }
-    }
+}
 
-    fn with_startup_timeout(self, timeout: Duration) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            startup_timeout: Some(timeout),
-            ..container_req
-        }
-    }
+    fn with_ulimit(self, name: &str, soft: i64, hard: Option<i64>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_working_dir(self, working_dir: impl Into<String>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            working_dir: Some(working_dir.into()),
-            ..container_req
-        }
-    }
 
-    fn with_log_consumer(self, log_consumer: impl LogConsumer + 'static) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.log_consumers.push(Box::new(log_consumer));
-        container_req
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn with_privileged(self, privileged: bool) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_cap_add(self, capability: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn with_cap_drop(self, capability: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn with_cgroupns_mode(self, cgroupns_mode: CgroupnsMode) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_userns_mode(self, userns_mode: &str) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_shm_size(self, bytes: u64) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_startup_timeout(self, timeout: Duration) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_working_dir(self, working_dir: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_log_consumer(self, log_consumer: impl LogConsumer + 'static) -> ContainerRequest<I> { unreachable!() 
+
+
+
+}
 
     fn with_host_config_modifier(
         self,
         modifier: impl Fn(&mut HostConfig) + Send + Sync + 'static,
-    ) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            host_config_modifier: Some(Arc::new(modifier)),
-            ..container_req
-        }
-    }
+    ) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "reusable-containers")]
-    fn with_reuse(self, reuse: ReuseDirective) -> ContainerRequest<I> {
-        ContainerRequest {
-            reuse,
-            ..self.into()
-        }
-    }
+    fn with_reuse(self, reuse: ReuseDirective) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_user(self, user: impl Into<String>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            user: Some(user.into()),
-            ..container_req
-        }
-    }
 
-    fn with_readonly_rootfs(self, readonly_rootfs: bool) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            readonly_rootfs,
-            ..container_req
-        }
-    }
 
-    fn with_security_opt(self, security_opt: impl Into<String>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req
-            .security_opts
-            .get_or_insert_with(Vec::new)
-            .push(security_opt.into());
 
-        container_req
-    }
+}
 
-    fn with_ready_conditions(self, ready_conditions: Vec<WaitFor>) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.ready_conditions = Some(ready_conditions);
-        container_req
-    }
+    fn with_user(self, user: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_health_check(self, health_check: Healthcheck) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.health_check = Some(health_check);
-        container_req
-    }
+
+
+
+
+}
+
+    fn with_readonly_rootfs(self, readonly_rootfs: bool) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+}
+
+    fn with_security_opt(self, security_opt: impl Into<String>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn with_ready_conditions(self, ready_conditions: Vec<WaitFor>) -> ContainerRequest<I> { unreachable!() 
+
+
+
+}
+
+    fn with_health_check(self, health_check: Healthcheck) -> ContainerRequest<I> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "device-requests")]
-    fn with_device_requests(self, device_requests: Vec<DeviceRequest>) -> ContainerRequest<I> {
-        let container_req = self.into();
-        ContainerRequest {
-            device_requests: Some(device_requests),
-            ..container_req
-        }
-    }
+    fn with_device_requests(self, device_requests: Vec<DeviceRequest>) -> ContainerRequest<I> { unreachable!() 
 
-    fn with_open_stdin(self, open_stdin: bool) -> ContainerRequest<I> {
-        let mut container_req = self.into();
-        container_req.open_stdin = Some(open_stdin);
-        container_req
-    }
+
+
+
+
+}
+
+    fn with_open_stdin(self, open_stdin: bool) -> ContainerRequest<I> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "host-port-exposure"))]

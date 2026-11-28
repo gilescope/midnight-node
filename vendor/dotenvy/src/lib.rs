@@ -37,11 +37,11 @@ static START: Once = Once::new();
 /// #     Ok(())
 /// # }
 /// ```
-pub fn var<K: AsRef<OsStr>>(key: K) -> Result<String> {
-    START.call_once(|| {
-        dotenv().ok();
-    });
-    env::var(key).map_err(Error::EnvVar)
+pub fn var<K: AsRef<OsStr>>(key: K) -> Result<String> { unreachable!() 
+
+
+
+
 }
 
 /// Returns an iterator of `(key, value)` pairs for all environment variables of the current process.
@@ -54,11 +54,11 @@ pub fn var<K: AsRef<OsStr>>(key: K) -> Result<String> {
 ///
 /// let result: Vec<(String, String)> = dotenvy::vars().collect();
 /// ```
-pub fn vars() -> Vars {
-    START.call_once(|| {
-        dotenv().ok();
-    });
-    env::vars()
+pub fn vars() -> Vars { unreachable!() 
+
+
+
+
 }
 
 /// Loads environment variables from the specified path.
@@ -82,9 +82,9 @@ pub fn vars() -> Vars {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_path<P: AsRef<Path>>(path: P) -> Result<()> {
-    let iter = Iter::new(File::open(path).map_err(Error::Io)?);
-    iter.load()
+pub fn from_path<P: AsRef<Path>>(path: P) -> Result<()> { unreachable!() 
+
+
 }
 
 /// Loads environment variables from the specified path,
@@ -107,9 +107,9 @@ pub fn from_path<P: AsRef<Path>>(path: P) -> Result<()> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_path_override<P: AsRef<Path>>(path: P) -> Result<()> {
-    let iter = Iter::new(File::open(path).map_err(Error::Io)?);
-    iter.load_override()
+pub fn from_path_override<P: AsRef<Path>>(path: P) -> Result<()> { unreachable!() 
+
+
 }
 
 /// Returns an iterator over environment variables from the specified path.
@@ -158,10 +158,10 @@ pub fn from_path_iter<P: AsRef<Path>>(path: P) -> Result<Iter<File>> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_filename<P: AsRef<Path>>(filename: P) -> Result<PathBuf> {
-    let (path, iter) = Finder::new().filename(filename.as_ref()).find()?;
-    iter.load()?;
-    Ok(path)
+pub fn from_filename<P: AsRef<Path>>(filename: P) -> Result<PathBuf> { unreachable!() 
+
+
+
 }
 
 /// Loads environment variables from the specified file,
@@ -190,10 +190,10 @@ pub fn from_filename<P: AsRef<Path>>(filename: P) -> Result<PathBuf> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_filename_override<P: AsRef<Path>>(filename: P) -> Result<PathBuf> {
-    let (path, iter) = Finder::new().filename(filename.as_ref()).find()?;
-    iter.load_override()?;
-    Ok(path)
+pub fn from_filename_override<P: AsRef<Path>>(filename: P) -> Result<PathBuf> { unreachable!() 
+
+
+
 }
 
 ///  Returns an iterator over environment variables from the specified file.
@@ -210,9 +210,9 @@ pub fn from_filename_override<P: AsRef<Path>>(filename: P) -> Result<PathBuf> {
 /// # }
 /// ```
 
-pub fn from_filename_iter<P: AsRef<Path>>(filename: P) -> Result<Iter<File>> {
-    let (_, iter) = Finder::new().filename(filename.as_ref()).find()?;
-    Ok(iter)
+pub fn from_filename_iter<P: AsRef<Path>>(filename: P) -> Result<Iter<File>> { unreachable!() 
+
+
 }
 
 /// Loads environment variables from [`io::Read`](std::io::Read).
@@ -243,10 +243,10 @@ pub fn from_filename_iter<P: AsRef<Path>>(filename: P) -> Result<Iter<File>> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_read<R: io::Read>(reader: R) -> Result<()> {
-    let iter = Iter::new(reader);
-    iter.load()?;
-    Ok(())
+pub fn from_read<R: io::Read>(reader: R) -> Result<()> { unreachable!() 
+
+
+
 }
 
 /// Loads environment variables from [`io::Read`](std::io::Read),
@@ -275,10 +275,10 @@ pub fn from_read<R: io::Read>(reader: R) -> Result<()> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_read_override<R: io::Read>(reader: R) -> Result<()> {
-    let iter = Iter::new(reader);
-    iter.load_override()?;
-    Ok(())
+pub fn from_read_override<R: io::Read>(reader: R) -> Result<()> { unreachable!() 
+
+
+
 }
 
 /// Returns an iterator over environment variables from [`io::Read`](std::io::Read).
@@ -300,8 +300,8 @@ pub fn from_read_override<R: io::Read>(reader: R) -> Result<()> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn from_read_iter<R: io::Read>(reader: R) -> Iter<R> {
-    Iter::new(reader)
+pub fn from_read_iter<R: io::Read>(reader: R) -> Iter<R> { unreachable!() 
+
 }
 
 /// Loads the *.env* file from the current directory or parents. This is typically what you want.
@@ -325,10 +325,10 @@ pub fn from_read_iter<R: io::Read>(reader: R) -> Iter<R> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn dotenv() -> Result<PathBuf> {
-    let (path, iter) = Finder::new().find()?;
-    iter.load()?;
-    Ok(path)
+pub fn dotenv() -> Result<PathBuf> { unreachable!() 
+
+
+
 }
 
 /// Loads all variables found in the `reader` into the environment,
@@ -348,10 +348,10 @@ pub fn dotenv() -> Result<PathBuf> {
 /// #     Ok(())
 /// # }
 /// ```
-pub fn dotenv_override() -> Result<PathBuf> {
-    let (path, iter) = Finder::new().find()?;
-    iter.load_override()?;
-    Ok(path)
+pub fn dotenv_override() -> Result<PathBuf> { unreachable!() 
+
+
+
 }
 
 /// Returns an iterator over environment variables.

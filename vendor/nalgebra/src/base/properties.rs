@@ -61,22 +61,22 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Zero + One + RelativeEq,
         T::Epsilon: Clone,
-    {
-        let (nrows, ncols) = self.shape();
+    { unreachable!() 
 
-        for j in 0..ncols {
-            for i in 0..nrows {
-                let el = unsafe { self.get_unchecked((i, j)) };
-                if (i == j && !relative_eq!(*el, T::one(), epsilon = eps.clone()))
-                    || (i != j && !relative_eq!(*el, T::zero(), epsilon = eps.clone()))
-                {
-                    return false;
-                }
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
@@ -92,9 +92,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         S: Storage<T, R, C>,
         T::Epsilon: Clone,
         DefaultAllocator: Allocator<R, C> + Allocator<C, C>,
-    {
-        (self.ad_mul(self)).is_identity(eps)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: RealField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S>
@@ -108,15 +108,15 @@ where
     where
         D: DimMin<D, Output = D>,
         DefaultAllocator: Allocator<D>,
-    {
-        self.is_square() && self.is_orthogonal(eps) && self.determinant() > T::zero()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if this matrix is invertible.
     #[inline]
     #[must_use]
-    pub fn is_invertible(&self) -> bool {
-        // TODO: improve this?
-        self.clone_owned().try_inverse().is_some()
-    }
+    pub fn is_invertible(&self) -> bool { unreachable!() 
+
+
+}
 }

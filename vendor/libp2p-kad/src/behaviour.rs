@@ -191,9 +191,9 @@ impl Default for Config {
     /// Returns the default configuration.
     ///
     /// Deprecated: use `Config::new` instead.
-    fn default() -> Self {
-        Self::new(protocol::DEFAULT_PROTO_NAME)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// The configuration for Kademlia "write-back" caching after successful
@@ -234,9 +234,9 @@ impl Config {
     /// Returns the default configuration.
     #[deprecated(note = "Use `Config::new` instead")]
     #[allow(clippy::should_implement_trait)]
-    pub fn default() -> Self {
-        Default::default()
-    }
+    pub fn default() -> Self { unreachable!() 
+
+}
 
     /// Sets custom protocol names.
     ///
@@ -249,10 +249,10 @@ impl Config {
     /// Multiple names must be used with caution to avoid network partitioning.
     #[deprecated(note = "Use `Config::new` instead")]
     #[allow(deprecated)]
-    pub fn set_protocol_names(&mut self, names: Vec<StreamProtocol>) -> &mut Self {
-        self.protocol_config.set_protocol_names(names);
-        self
-    }
+    pub fn set_protocol_names(&mut self, names: Vec<StreamProtocol>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the timeout for a single query.
     ///
@@ -286,10 +286,10 @@ impl Config {
     ///
     /// When used with [`Config::disjoint_query_paths`] it equals
     /// the amount of disjoint paths used.
-    pub fn set_parallelism(&mut self, parallelism: NonZeroUsize) -> &mut Self {
-        self.query_config.parallelism = parallelism;
-        self
-    }
+    pub fn set_parallelism(&mut self, parallelism: NonZeroUsize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Require iterative queries to use disjoint paths for increased resiliency
     /// in the presence of potentially adversarial nodes.
@@ -313,10 +313,10 @@ impl Config {
     /// `None` means records never expire.
     ///
     /// Does not apply to provider records.
-    pub fn set_record_ttl(&mut self, record_ttl: Option<Duration>) -> &mut Self {
-        self.record_ttl = record_ttl;
-        self
-    }
+    pub fn set_record_ttl(&mut self, record_ttl: Option<Duration>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets whether or not records should be filtered before being stored.
     ///
@@ -344,10 +344,10 @@ impl Config {
     /// `None` means that stored records are never re-replicated.
     ///
     /// Does not apply to provider records.
-    pub fn set_replication_interval(&mut self, interval: Option<Duration>) -> &mut Self {
-        self.record_replication_interval = interval;
-        self
-    }
+    pub fn set_replication_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the (re-)publication interval of stored records.
     ///
@@ -362,10 +362,10 @@ impl Config {
     /// `None` means that stored records are never automatically re-published.
     ///
     /// Does not apply to provider records.
-    pub fn set_publication_interval(&mut self, interval: Option<Duration>) -> &mut Self {
-        self.record_publication_interval = interval;
-        self
-    }
+    pub fn set_publication_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the TTL for provider records.
     ///
@@ -393,10 +393,10 @@ impl Config {
     ///
     /// It might be necessary to increase this value if trying to put large
     /// records.
-    pub fn set_max_packet_size(&mut self, size: usize) -> &mut Self {
-        self.protocol_config.set_max_packet_size(size);
-        self
-    }
+    pub fn set_max_packet_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the k-bucket insertion strategy for the Kademlia routing table.
     pub fn set_kbucket_inserts(&mut self, inserts: BucketInserts) -> &mut Self {
@@ -410,37 +410,37 @@ impl Config {
     /// Hence, with default settings and a lookup quorum of 1, a successful lookup
     /// will result in the record being cached at the closest node to the key that
     /// did not return the record, i.e. the standard Kademlia behaviour.
-    pub fn set_caching(&mut self, c: Caching) -> &mut Self {
-        self.caching = c;
-        self
-    }
+    pub fn set_caching(&mut self, c: Caching) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the interval on which [`Behaviour::bootstrap`] is called periodically.
     ///
     /// * Default to `5` minutes.
     /// * Set to `None` to disable periodic bootstrap.
-    pub fn set_periodic_bootstrap_interval(&mut self, interval: Option<Duration>) -> &mut Self {
-        self.periodic_bootstrap_interval = interval;
-        self
-    }
+    pub fn set_periodic_bootstrap_interval(&mut self, interval: Option<Duration>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the configuration for the k-buckets.
     ///
     /// * Default to K_VALUE.
-    pub fn set_kbucket_size(&mut self, size: NonZeroUsize) -> &mut Self {
-        self.kbucket_config.set_bucket_size(size);
-        self
-    }
+    pub fn set_kbucket_size(&mut self, size: NonZeroUsize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the timeout duration after creation of a pending entry after which
     /// it becomes eligible for insertion into a full bucket, replacing the
     /// least-recently (dis)connected node.
     ///
     /// * Default to `60` s.
-    pub fn set_kbucket_pending_timeout(&mut self, timeout: Duration) -> &mut Self {
-        self.kbucket_config.set_pending_timeout(timeout);
-        self
-    }
+    pub fn set_kbucket_pending_timeout(&mut self, timeout: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the time to wait before calling [`Behaviour::bootstrap`] after a new peer is inserted in the routing table.
     /// This prevent cascading bootstrap requests when multiple peers are inserted into the routing table "at the same time".
@@ -467,14 +467,14 @@ where
     TStore: RecordStore + Send + 'static,
 {
     /// Creates a new `Kademlia` network behaviour with a default configuration.
-    pub fn new(id: PeerId, store: TStore) -> Self {
-        Self::with_config(id, store, Default::default())
-    }
+    pub fn new(id: PeerId, store: TStore) -> Self { unreachable!() 
+
+}
 
     /// Get the protocol name of this kademlia instance.
-    pub fn protocol_names(&self) -> &[StreamProtocol] {
-        self.protocol_config.protocol_names()
-    }
+    pub fn protocol_names(&self) -> &[StreamProtocol] { unreachable!() 
+
+}
 
     /// Creates a new `Kademlia` network behaviour with the given configuration.
     pub fn with_config(id: PeerId, store: TStore, config: Config) -> Self {
@@ -547,15 +547,15 @@ where
     }
 
     /// Gets an immutable reference to a running query, if it exists.
-    pub fn query(&self, id: &QueryId) -> Option<QueryRef<'_>> {
-        self.queries.get(id).and_then(|query| {
-            if !query.is_finished() {
-                Some(QueryRef { query })
-            } else {
-                None
-            }
-        })
-    }
+    pub fn query(&self, id: &QueryId) -> Option<QueryRef<'_>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Gets a mutable reference to a running query, if it exists.
     pub fn query_mut<'a>(&'a mut self, id: &QueryId) -> Option<QueryMut<'a>> {
@@ -669,27 +669,27 @@ where
         &mut self,
         peer: &PeerId,
         address: &Multiaddr,
-    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> {
-        let address = &address.to_owned().with_p2p(*peer).ok()?;
-        let key = kbucket::Key::from(*peer);
-        match self.kbuckets.entry(&key)? {
-            kbucket::Entry::Present(mut entry, _) => {
-                if entry.value().remove(address).is_err() {
-                    Some(entry.remove()) // it is the last address, thus remove the peer.
-                } else {
-                    None
-                }
-            }
-            kbucket::Entry::Pending(mut entry, _) => {
-                if entry.value().remove(address).is_err() {
-                    Some(entry.remove()) // it is the last address, thus remove the peer.
-                } else {
-                    None
-                }
-            }
-            kbucket::Entry::Absent(..) => None,
-        }
-    }
+    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes a peer from the routing table.
     ///
@@ -698,14 +698,14 @@ where
     pub fn remove_peer(
         &mut self,
         peer: &PeerId,
-    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> {
-        let key = kbucket::Key::from(*peer);
-        match self.kbuckets.entry(&key)? {
-            kbucket::Entry::Present(entry, _) => Some(entry.remove()),
-            kbucket::Entry::Pending(entry, _) => Some(entry.remove()),
-            kbucket::Entry::Absent(..) => None,
-        }
-    }
+    ) -> Option<kbucket::EntryView<kbucket::Key<PeerId>, Addresses>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns an iterator over all non-empty buckets in the routing table.
     pub fn kbuckets(
@@ -723,9 +723,9 @@ where
     ) -> Option<kbucket::KBucketRef<'_, kbucket::Key<PeerId>, Addresses>>
     where
         K: Into<kbucket::Key<K>> + Clone,
-    {
-        self.kbuckets.bucket(&key.into())
-    }
+    { unreachable!() 
+
+}
 
     /// Initiates an iterative query for the closest peers to the given key.
     ///
@@ -904,13 +904,13 @@ where
     /// This is a _local_ operation. However, it also has the effect that
     /// the record will no longer be periodically re-published, allowing the
     /// record to eventually expire throughout the DHT.
-    pub fn remove_record(&mut self, key: &record::Key) {
-        if let Some(r) = self.store.get(key) {
-            if r.publisher.as_ref() == Some(self.kbuckets.local_key().preimage()) {
-                self.store.remove(key)
-            }
-        }
-    }
+    pub fn remove_record(&mut self, key: &record::Key) { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets a mutable reference to the record store.
     pub fn store_mut(&mut self) -> &mut TStore {
@@ -2924,13 +2924,13 @@ pub enum GetRecordError {
 
 impl GetRecordError {
     /// Gets the key of the record for which the operation failed.
-    pub fn key(&self) -> &record::Key {
-        match self {
-            GetRecordError::QuorumFailed { key, .. } => key,
-            GetRecordError::Timeout { key, .. } => key,
-            GetRecordError::NotFound { key, .. } => key,
-        }
-    }
+    pub fn key(&self) -> &record::Key { unreachable!() 
+
+
+
+
+
+}
 
     /// Extracts the key of the record for which the operation failed,
     /// consuming the error.
@@ -3029,19 +3029,19 @@ pub enum GetClosestPeersError {
 
 impl GetClosestPeersError {
     /// Gets the key for which the operation failed.
-    pub fn key(&self) -> &Vec<u8> {
-        match self {
-            GetClosestPeersError::Timeout { key, .. } => key,
-        }
-    }
+    pub fn key(&self) -> &Vec<u8> { unreachable!() 
+
+
+
+}
 
     /// Extracts the key for which the operation failed,
     /// consuming the error.
-    pub fn into_key(self) -> Vec<u8> {
-        match self {
-            GetClosestPeersError::Timeout { key, .. } => key,
-        }
-    }
+    pub fn into_key(self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 /// The result of [`Behaviour::get_providers`].
@@ -3072,19 +3072,19 @@ pub enum GetProvidersError {
 
 impl GetProvidersError {
     /// Gets the key for which the operation failed.
-    pub fn key(&self) -> &record::Key {
-        match self {
-            GetProvidersError::Timeout { key, .. } => key,
-        }
-    }
+    pub fn key(&self) -> &record::Key { unreachable!() 
+
+
+
+}
 
     /// Extracts the key for which the operation failed,
     /// consuming the error.
-    pub fn into_key(self) -> record::Key {
-        match self {
-            GetProvidersError::Timeout { key, .. } => key,
-        }
-    }
+    pub fn into_key(self) -> record::Key { unreachable!() 
+
+
+
+}
 }
 
 /// The result of publishing a provider record.
@@ -3321,22 +3321,22 @@ pub struct QueryMut<'a> {
 }
 
 impl<'a> QueryMut<'a> {
-    pub fn id(&self) -> QueryId {
-        self.query.id()
-    }
+    pub fn id(&self) -> QueryId { unreachable!() 
+
+}
 
     /// Gets information about the type and state of the query.
-    pub fn info(&self) -> &QueryInfo {
-        &self.query.info
-    }
+    pub fn info(&self) -> &QueryInfo { unreachable!() 
+
+}
 
     /// Gets execution statistics about the query.
     ///
     /// For a multi-phase query such as `put_record`, these are the
     /// statistics of the current phase.
-    pub fn stats(&self) -> &QueryStats {
-        self.query.stats()
-    }
+    pub fn stats(&self) -> &QueryStats { unreachable!() 
+
+}
 
     /// Finishes the query asap, without waiting for the
     /// regular termination conditions.
@@ -3351,22 +3351,22 @@ pub struct QueryRef<'a> {
 }
 
 impl<'a> QueryRef<'a> {
-    pub fn id(&self) -> QueryId {
-        self.query.id()
-    }
+    pub fn id(&self) -> QueryId { unreachable!() 
+
+}
 
     /// Gets information about the type and state of the query.
-    pub fn info(&self) -> &QueryInfo {
-        &self.query.info
-    }
+    pub fn info(&self) -> &QueryInfo { unreachable!() 
+
+}
 
     /// Gets execution statistics about the query.
     ///
     /// For a multi-phase query such as `put_record`, these are the
     /// statistics of the current phase.
-    pub fn stats(&self) -> &QueryStats {
-        self.query.stats()
-    }
+    pub fn stats(&self) -> &QueryStats { unreachable!() 
+
+}
 }
 
 /// An operation failed to due no known peers in the routing table.

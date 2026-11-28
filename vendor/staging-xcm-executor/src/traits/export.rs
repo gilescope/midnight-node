@@ -115,8 +115,8 @@ pub fn validate_export<T: ExportXcm>(
 	universal_source: InteriorLocation,
 	dest: InteriorLocation,
 	msg: Xcm<()>,
-) -> SendResult<T::Ticket> {
-	T::validate(network, channel, &mut Some(universal_source), &mut Some(dest), &mut Some(msg))
+) -> SendResult<T::Ticket> { unreachable!() 
+
 }
 
 /// Convenience function for using a `SendXcm` implementation. Just interprets the `dest` and wraps
@@ -133,14 +133,14 @@ pub fn export_xcm<T: ExportXcm>(
 	universal_source: InteriorLocation,
 	dest: InteriorLocation,
 	msg: Xcm<()>,
-) -> Result<(XcmHash, Assets), SendError> {
-	let (ticket, price) = T::validate(
-		network,
-		channel,
-		&mut Some(universal_source),
-		&mut Some(dest),
-		&mut Some(msg),
-	)?;
-	let hash = T::deliver(ticket)?;
-	Ok((hash, price))
+) -> Result<(XcmHash, Assets), SendError> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }

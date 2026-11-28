@@ -41,24 +41,24 @@ impl<F: CircuitField> AssignedBoundedScalar<F> {
     /// Creates a new `AssignedBoundedScalar` from an assigned scalar and an
     /// inclusive bound on its value. The bound will default to maximum possible
     /// value of a field element when not provided.
-    pub(crate) fn new(scalar: &AssignedNative<F>, bound_opt: Option<BigUint>) -> Self {
-        Self {
-            scalar: scalar.clone(),
-            bound: bound_opt.unwrap_or(F::modulus() - BigUint::one()),
-        }
-    }
+    pub(crate) fn new(scalar: &AssignedNative<F>, bound_opt: Option<BigUint>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// An `AssignedBoundedScalar` with a fixed value of 1.
     pub(crate) fn one(
         layouter: &mut impl Layouter<F>,
         scalar_chip: &impl AssignmentInstructions<F, AssignedNative<F>>,
-    ) -> Result<AssignedBoundedScalar<F>, Error> {
-        let one = scalar_chip.assign_fixed(layouter, F::ONE)?;
-        Ok(AssignedBoundedScalar {
-            scalar: one,
-            bound: BigUint::one(),
-        })
-    }
+    ) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Assigns a slice of scalars, producing a vector of assigned bounded scalars
@@ -67,12 +67,12 @@ pub(crate) fn assign_bounded_scalars<F: CircuitField>(
     layouter: &mut impl Layouter<F>,
     scalar_chip: &impl AssignmentInstructions<F, AssignedNative<F>>,
     values: &[Value<F>],
-) -> Result<Vec<AssignedBoundedScalar<F>>, Error> {
-    Ok(scalar_chip
-        .assign_many(layouter, values)?
-        .iter()
-        .map(|s| AssignedBoundedScalar::new(s, None))
-        .collect())
+) -> Result<Vec<AssignedBoundedScalar<F>>, Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Adds the given assigned bounded scalars, updating the bound.
@@ -81,14 +81,14 @@ pub(crate) fn add_bounded_scalars<F: CircuitField>(
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     x1: &AssignedBoundedScalar<F>,
     x2: &AssignedBoundedScalar<F>,
-) -> Result<AssignedBoundedScalar<F>, Error> {
-    Ok(AssignedBoundedScalar {
-        scalar: scalar_chip.add(layouter, &x1.scalar, &x2.scalar)?,
-        bound: min(
-            x1.bound.clone() + x2.bound.clone(),
-            F::modulus() - BigUint::one(),
-        ),
-    })
+) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Multiplies the given assigned bounded scalars, updating the bound.
@@ -97,26 +97,26 @@ pub fn mul_bounded_scalars<F: CircuitField>(
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     x1: &AssignedBoundedScalar<F>,
     x2: &AssignedBoundedScalar<F>,
-) -> Result<AssignedBoundedScalar<F>, Error> {
-    Ok(AssignedBoundedScalar {
-        scalar: scalar_chip.mul(layouter, &x1.scalar, &x2.scalar, None)?,
-        bound: min(
-            x1.bound.clone() * x2.bound.clone(),
-            F::modulus() - BigUint::one(),
-        ),
-    })
+) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Truncates a field element by removing its most-significative half.
 /// This function is supposed to perform the exact same truncation that
 /// halo2 does when `feature = "truncated-challenges"` is enabled.
 #[cfg(feature = "truncated-challenges")]
-pub(crate) fn truncate_off_circuit<F: CircuitField>(scalar: F) -> F {
-    let nb_bytes = F::NUM_BITS.div_ceil(8).div_ceil(2) as usize;
-    let bytes = scalar.to_bytes_le();
-    let mut buffer = vec![0u8; F::NUM_BITS.div_ceil(8) as usize];
-    buffer[..nb_bytes].copy_from_slice(&bytes[..nb_bytes]);
-    F::from_bytes_le(&buffer).unwrap()
+pub(crate) fn truncate_off_circuit<F: CircuitField>(scalar: F) -> F { unreachable!() 
+
+
+
+
+
 }
 
 /// In-circuit analog of [truncate].
@@ -125,19 +125,19 @@ pub(crate) fn truncate<F: CircuitField>(
     layouter: &mut impl Layouter<F>,
     scalar_chip: &impl NativeInstructions<F>,
     x: &AssignedNative<F>,
-) -> Result<AssignedBoundedScalar<F>, Error> {
-    // TODO: This could be optimized by splitting in bigger chunks, but it is
-    // a bit tricky to maintain consistency with upstream.
-    // Also, enforcing canonicity when dividing into bigger chunks is a challenge.
-    //
-    // TODO: We are dividing into chunks when truncating and then again for the
-    // msm. This computation is not being reused. It is hard to combine
-    // elegantly though.
-    let bits = scalar_chip.assigned_to_le_bits(layouter, x, None, true)?;
-    let nb_half_bits = 8 * (F::NUM_BITS.div_ceil(8).div_ceil(2) as usize);
-    let scalar = scalar_chip.assigned_from_le_bits(layouter, &bits[..nb_half_bits])?;
-    let bound = (BigUint::one() << nb_half_bits) - BigUint::one();
-    Ok(AssignedBoundedScalar::new(&scalar, Some(bound)))
+) -> Result<AssignedBoundedScalar<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Evaluates the i-th Lagrange polynomial (with respect to n-root of unity w)
@@ -155,23 +155,23 @@ pub fn evaluate_lagrange_polynomials<F: CircuitField>(
     w: F,
     i_indices: Range<i32>,
     x: &AssignedNative<F>,
-) -> Result<Vec<AssignedNative<F>>, Error> {
-    // For every i, Li(X) := (w^i / n) * (X^n - 1) / (X - w^i).
+) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-    let n_inv = F::from(n).invert().unwrap();
-    let xn = scalar_chip.pow(layouter, x, n)?;
-    let xn_minus_one = scalar_chip.add_constant(layouter, &xn, -F::ONE)?;
 
-    i_indices
-        .map(|i| {
-            assert!(-(n as i32) <= i);
-            let i = if i < 0 { n as i32 + i } else { i };
-            let wi = w.pow([i as u64, 0, 0, 0]);
-            let x_minus_wi = scalar_chip.add_constant(layouter, x, -wi)?;
-            let quotient = scalar_chip.div(layouter, &xn_minus_one, &x_minus_wi)?;
-            scalar_chip.mul_by_constant(layouter, &quotient, wi * n_inv)
-        })
-        .collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given n evaluation points {x_i}_i and n evaluations {y_i}_i, returns the
@@ -185,41 +185,41 @@ pub fn evaluate_interpolated_polynomial<F: CircuitField>(
     points: &[AssignedNative<F>],
     evals: &[AssignedNative<F>],
     x: &AssignedNative<F>,
-) -> Result<AssignedNative<F>, Error> {
-    assert_eq!(points.len(), evals.len());
+) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-    // Assert that the points are pair-wise different.
-    for i in 0..points.len() {
-        for j in (i + 1)..points.len() {
-            scalar_chip.assert_not_equal(layouter, &points[i], &points[j])?;
-        }
-    }
 
-    if points.len() == 1 {
-        return Ok(evals[0].clone());
-    }
 
-    // Compute the Lagrange bases L_j evaluated at x.
-    let mut lj_s = vec![];
-    let x_minus_xs = points
-        .iter()
-        .map(|xi| scalar_chip.sub(layouter, x, xi))
-        .collect::<Result<Vec<_>, Error>>()?;
-    for (j, xj) in points.iter().enumerate() {
-        let mut num_terms = vec![];
-        let mut den_terms = vec![];
-        for (i, xi) in points.iter().enumerate() {
-            if i != j {
-                num_terms.push(x_minus_xs[i].clone());
-                den_terms.push(scalar_chip.sub(layouter, xj, xi)?);
-            }
-        }
-        let num = prod::<F>(layouter, scalar_chip, &num_terms)?;
-        let den = prod::<F>(layouter, scalar_chip, &den_terms)?;
-        lj_s.push(scalar_chip.div(layouter, &num, &den)?);
-    }
 
-    inner_product(layouter, scalar_chip, &lj_s, evals)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the addition of all the given scalars.
@@ -227,9 +227,9 @@ pub(crate) fn sum<F: CircuitField>(
     layouter: &mut impl Layouter<F>,
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     terms: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> {
-    let terms = terms.iter().map(|t| (F::ONE, t.clone())).collect::<Vec<_>>();
-    scalar_chip.linear_combination(layouter, &terms, F::ZERO)
+) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
 }
 
 /// Computes the product of all the given scalars.
@@ -237,12 +237,12 @@ pub(crate) fn prod<F: CircuitField>(
     layouter: &mut impl Layouter<F>,
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     terms: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> {
-    let mut res = terms[0].clone();
-    for term in terms.iter().skip(1) {
-        res = scalar_chip.mul(layouter, &res, term, None)?;
-    }
-    Ok(res)
+) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Computes the inner product between terms1 and terms2.
@@ -255,15 +255,15 @@ pub(crate) fn inner_product<F: CircuitField>(
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     terms1: &[AssignedNative<F>],
     terms2: &[AssignedNative<F>],
-) -> Result<AssignedNative<F>, Error> {
-    assert_eq!(terms1.len(), terms2.len());
+) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-    let mut iter = terms1.iter().zip(terms2.iter());
-    let (x0, y0) = iter.next().expect("inner_product received an empty input");
-    let init = scalar_chip.mul(layouter, x0, y0, None)?;
-    iter.try_fold(init, |acc, (xi, yi)| {
-        mul_add(layouter, scalar_chip, xi, yi, &acc)
-    })
+
+
+
+
+
+
+
 }
 
 /// Computes n powers of the given scalar x, starting from the 0-th power: 1.
@@ -272,19 +272,19 @@ pub(crate) fn powers<F: CircuitField>(
     scalar_chip: &impl ArithInstructions<F, AssignedNative<F>>,
     x: &AssignedNative<F>,
     n: usize,
-) -> Result<Vec<AssignedNative<F>>, Error> {
-    let one = scalar_chip.assign_fixed(layouter, F::ONE)?;
-    let mut powers = vec![one];
+) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-    let mut acc = x.clone();
-    for i in 1..n {
-        powers.push(acc.clone());
-        if i < n - 1 {
-            acc = scalar_chip.mul(layouter, &acc, x, None)?;
-        }
-    }
 
-    Ok(powers)
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes n powers of the given scalar x, starting from the 0-th power: 1.
@@ -298,22 +298,22 @@ pub(crate) fn truncated_powers<F: CircuitField>(
     >,
     x: &AssignedNative<F>,
     n: usize,
-) -> Result<Vec<AssignedBoundedScalar<F>>, Error> {
-    powers::<F>(layouter, scalar_chip, x, n)?
-        .iter()
-        .enumerate()
-        .map(|(i, p)| {
-            // The first power is known to be 1.
-            if i == 0 {
-                scalar_chip.assert_equal_to_fixed(layouter, p, F::ONE)?;
-                return Ok(AssignedBoundedScalar::new(p, Some(BigUint::one())));
-            }
-            #[cfg(feature = "truncated-challenges")]
-            return truncate::<F>(layouter, scalar_chip, p);
-            #[cfg(not(feature = "truncated-challenges"))]
-            return Ok(AssignedBoundedScalar::new(p, None));
-        })
-        .collect()
+) -> Result<Vec<AssignedBoundedScalar<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The "try" analog of `reduce` (just like `try_fold` and `fold`). This has
@@ -325,12 +325,12 @@ pub(crate) fn truncated_powers<F: CircuitField>(
 pub(crate) fn try_reduce<T, F>(iter: impl IntoIterator<Item = T>, f: F) -> Result<T, Error>
 where
     F: FnMut(T, T) -> Result<T, Error>,
-{
-    let mut iterator = iter.into_iter();
-    let first = iterator.next().ok_or(Error::Synthesis(
-        "try_reduced: iterator must not be empty".into(),
-    ))?;
-    iterator.try_fold(first, f)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Computes `x * y + z`.
@@ -340,13 +340,13 @@ pub(crate) fn mul_add<F: CircuitField>(
     x: &AssignedNative<F>,
     y: &AssignedNative<F>,
     z: &AssignedNative<F>,
-) -> Result<AssignedNative<F>, Error> {
-    scalar_chip.add_and_mul(
-        layouter,
-        (F::ZERO, x),
-        (F::ZERO, y),
-        (F::ONE, z),
-        F::ZERO,
-        F::ONE,
-    )
+) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
 }

@@ -30,52 +30,52 @@ impl<Val> TraceDecodingError<Val> {
     pub(crate) fn map_decoded_so_far<NewVal>(
         self,
         f: impl FnOnce(Val) -> NewVal,
-    ) -> TraceDecodingError<NewVal> {
-        match self.inner {
-            TraceDecodingErrorInner::FromDecodeError(e) => {
-                TraceDecodingErrorInner::FromDecodeError(e).into()
-            }
-            TraceDecodingErrorInner::FromVisitor(e) => {
-                TraceDecodingErrorInner::FromVisitor(VisitorError {
-                    at: e.at,
-                    decode_error: e.decode_error,
-                    decoded_so_far: f(e.decoded_so_far),
-                })
-                .into()
-            }
-        }
-    }
+    ) -> TraceDecodingError<NewVal> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     pub(crate) fn with_outer_context<NewVal>(
         self,
         outer_path: impl FnOnce() -> Path,
         default_outer_value: impl FnOnce() -> NewVal,
         into_outer_value: impl FnOnce(Val) -> NewVal,
-    ) -> TraceDecodingError<NewVal> {
-        match self.inner {
-            TraceDecodingErrorInner::FromDecodeError(e) => {
-                TraceDecodingErrorInner::FromVisitor(VisitorError {
-                    at: outer_path(),
-                    decoded_so_far: default_outer_value(),
-                    decode_error: e,
-                })
-                .into()
-            }
-            TraceDecodingErrorInner::FromVisitor(e) => {
-                TraceDecodingErrorInner::FromVisitor(VisitorError {
-                    at: e.at,
-                    decoded_so_far: into_outer_value(e.decoded_so_far),
-                    decode_error: e.decode_error,
-                })
-                .into()
-            }
-        }
-    }
+    ) -> TraceDecodingError<NewVal> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Val> From<TraceDecodingErrorInner<Val>> for TraceDecodingError<Val> {
-    fn from(value: TraceDecodingErrorInner<Val>) -> Self {
-        TraceDecodingError { inner: value }
-    }
+    fn from(value: TraceDecodingErrorInner<Val>) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -92,46 +92,46 @@ struct VisitorError<Val> {
 }
 
 impl<Ctx: core::fmt::Debug> core::fmt::Display for TraceDecodingError<Value<Ctx>> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match &self.inner {
-            TraceDecodingErrorInner::FromDecodeError(e) => {
-                write!(f, "Error decoding value: {e}")
-            }
-            TraceDecodingErrorInner::FromVisitor(e) => {
-                write!(
-                    f,
-                    "Error decoding value at {}: {}\nDecoded so far:\n\n",
-                    e.at, e.decode_error,
-                )?;
-                display_value_with_typeid(f, &e.decoded_so_far)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Ctx: core::fmt::Debug> core::error::Error for TraceDecodingError<Value<Ctx>> {}
 
 impl<TypeId> From<DecodeError> for TraceDecodingError<TypeId> {
-    fn from(value: DecodeError) -> Self {
-        TraceDecodingErrorInner::FromDecodeError(value).into()
-    }
+    fn from(value: DecodeError) -> Self { unreachable!() 
+
+}
 }
 
 impl<TypeId> From<codec::Error> for TraceDecodingError<TypeId> {
-    fn from(value: codec::Error) -> Self {
-        TraceDecodingErrorInner::FromDecodeError(value.into()).into()
-    }
+    fn from(value: codec::Error) -> Self { unreachable!() 
+
+}
 }
 
 fn display_value_with_typeid<Id: core::fmt::Debug>(
     f: &mut core::fmt::Formatter<'_>,
     value: &Value<Id>,
-) -> core::fmt::Result {
-    crate::string_impls::ToWriterBuilder::new()
-        .pretty()
-        .format_context(|type_id, writer: &mut &mut core::fmt::Formatter| {
-            write!(writer, "{type_id:?}")
-        })
-        .add_custom_formatter(|value, writer| format_hex(value, writer))
-        .write(value, f)
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
 }

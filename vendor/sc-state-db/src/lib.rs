@@ -450,14 +450,14 @@ impl<BlockHash: Hash, Key: Hash, D: MetaDb> StateDbSync<BlockHash, Key, D> {
 		}
 	}
 
-	fn remove(&mut self, hash: &BlockHash) -> Option<CommitSet<Key>> {
-		match self.mode {
-			PruningMode::ArchiveAll => Some(CommitSet::default()),
-			PruningMode::ArchiveCanonical | PruningMode::Constrained(_) => {
-				self.non_canonical.remove(hash)
-			},
-		}
-	}
+	fn remove(&mut self, hash: &BlockHash) -> Option<CommitSet<Key>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn pin<F>(&mut self, hash: &BlockHash, number: u64, hint: F) -> Result<(), PinError>
 	where
@@ -643,9 +643,9 @@ impl<BlockHash: Hash, Key: Hash, D: MetaDb> StateDb<BlockHash, Key, D> {
 
 	/// Remove specified non-canonical block.
 	/// Returns a database commit or `None` if not possible.
-	pub fn remove(&self, hash: &BlockHash) -> Option<CommitSet<Key>> {
-		self.db.write().remove(hash)
-	}
+	pub fn remove(&self, hash: &BlockHash) -> Option<CommitSet<Key>> { unreachable!() 
+
+}
 
 	/// Returns last canonicalized block.
 	pub fn last_canonicalized(&self) -> LastCanonicalized {

@@ -27,53 +27,53 @@ where
     pub fn new<P>(inner: P) -> BoxPredicate<Item>
     where
         P: Predicate<Item> + Send + Sync + 'static,
-    {
-        BoxPredicate(Box::new(inner))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<Item> fmt::Debug for BoxPredicate<Item>
 where
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BoxPredicate").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Item> reflection::PredicateReflection for BoxPredicate<Item>
 where
     Item: ?Sized,
 {
-    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> {
-        self.0.parameters()
-    }
+    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> { unreachable!() 
 
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        self.0.children()
-    }
+}
+
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+}
 }
 
 impl<Item> fmt::Display for BoxPredicate<Item>
 where
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Item> Predicate<Item> for BoxPredicate<Item>
 where
     Item: ?Sized,
 {
-    fn eval(&self, variable: &Item) -> bool {
-        self.0.eval(variable)
-    }
+    fn eval(&self, variable: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        self.0.find_case(expected, variable)
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+}
 }
 
 /// `Predicate` extension for boxing a `Predicate`.
@@ -108,9 +108,9 @@ where
     fn boxed(self) -> BoxPredicate<Item>
     where
         Self: Sized + Send + Sync + 'static,
-    {
-        BoxPredicate::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<P, Item: ?Sized> PredicateBoxExt<Item> for P where P: Predicate<Item> {}

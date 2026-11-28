@@ -84,39 +84,39 @@ pub(crate) struct WildcardDnsNameRef<'a>(&'a [u8]);
 impl<'a> WildcardDnsNameRef<'a> {
     /// Constructs a `WildcardDnsNameRef` from the given input if the input is a
     /// syntactically-valid DNS name.
-    pub(crate) fn try_from_ascii(dns_name: &'a [u8]) -> Result<Self, InvalidDnsNameError> {
-        if !is_valid_dns_id(
-            untrusted::Input::from(dns_name),
-            IdRole::Reference,
-            Wildcards::Allow,
-        ) {
-            return Err(InvalidDnsNameError);
-        }
+    pub(crate) fn try_from_ascii(dns_name: &'a [u8]) -> Result<Self, InvalidDnsNameError> { unreachable!() 
 
-        Ok(Self(dns_name))
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Yields a reference to the DNS name as a `&str`.
-    pub(crate) fn as_str(&self) -> &'a str {
-        // The unwrap won't fail because a `WildcardDnsNameRef` is guaranteed to be ASCII and
-        // ASCII is a subset of UTF-8.
-        core::str::from_utf8(self.0).unwrap()
-    }
+    pub(crate) fn as_str(&self) -> &'a str { unreachable!() 
+
+
+
+}
 }
 
 impl core::fmt::Debug for WildcardDnsNameRef<'_> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> {
-        f.write_str("WildcardDnsNameRef(\"")?;
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> Result<(), core::fmt::Error> { unreachable!() 
 
-        // Convert each byte of the underlying ASCII string to a `char` and
-        // downcase it prior to formatting it. We avoid self.to_owned() since
-        // it requires allocation.
-        for &ch in self.0 {
-            f.write_char(char::from(ch).to_ascii_lowercase())?;
-        }
 
-        f.write_str("\")")
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 // We assume that both presented_dns_id and reference_dns_id are encoded in

@@ -250,13 +250,13 @@ impl Formatter {
 }
 
 /// Compute the indentation of s, or None of an empty line.
-fn _indent(s: &str) -> Option<usize> {
-    if s.is_empty() {
-        None
-    } else {
-        let t = s.trim_start();
-        Some(s.len() - t.len())
-    }
+fn _indent(s: &str) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Given a multi-line string, split it into a sequence of lines after

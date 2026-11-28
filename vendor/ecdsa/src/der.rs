@@ -87,70 +87,70 @@ where
     ///
     /// # Errors
     /// Returns [`Error`] if `input` failed to parse as an ASN.1 DER-encoded ECDSA signature.
-    pub fn from_bytes(input: &[u8]) -> Result<Self> {
-        let SignatureRef { r, s } = SignatureRef::from_der(input).map_err(|_| Error::new())?;
+    pub fn from_bytes(input: &[u8]) -> Result<Self> { unreachable!() 
 
-        if r.as_bytes().len() > C::FieldBytesSize::USIZE
-            || s.as_bytes().len() > C::FieldBytesSize::USIZE
-        {
-            return Err(Error::new());
-        }
 
-        let r_range = find_scalar_range(input, r.as_bytes())?;
-        let s_range = find_scalar_range(input, s.as_bytes())?;
 
-        if s_range.end != input.len() {
-            return Err(Error::new());
-        }
 
-        let mut bytes = SignatureBytes::<C>::default();
-        bytes[..s_range.end].copy_from_slice(input);
 
-        Ok(Signature {
-            bytes,
-            r_range,
-            s_range,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create an ASN.1 DER encoded signature from big endian `r` and `s` scalar components.
-    pub(crate) fn from_components(r: &[u8], s: &[u8]) -> der::Result<Self> {
-        let sig = SignatureRef {
-            r: UintRef::new(r)?,
-            s: UintRef::new(s)?,
-        };
-        let mut bytes = SignatureBytes::<C>::default();
+    pub(crate) fn from_components(r: &[u8], s: &[u8]) -> der::Result<Self> { unreachable!() 
 
-        sig.encode_to_slice(&mut bytes)?
-            .try_into()
-            .map_err(|_| Tag::Sequence.value_error().into())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Borrow this signature as a byte slice
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes.as_slice()[..self.len()]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Serialize this signature as a boxed byte slice
     #[cfg(feature = "alloc")]
-    pub fn to_bytes(&self) -> Box<[u8]> {
-        self.as_bytes().to_vec().into_boxed_slice()
-    }
+    pub fn to_bytes(&self) -> Box<[u8]> { unreachable!() 
+
+}
 
     /// Get the length of the signature in bytes
-    pub fn len(&self) -> usize {
-        self.s_range.end
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the `r` component of the signature (leading zeros removed)
-    pub(crate) fn r(&self) -> &[u8] {
-        &self.bytes[self.r_range.clone()]
-    }
+    pub(crate) fn r(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the `s` component of the signature (leading zeros removed)
-    pub(crate) fn s(&self) -> &[u8] {
-        &self.bytes[self.s_range.clone()]
-    }
+    pub(crate) fn s(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<C> core::hash::Hash for Signature<C>
@@ -159,9 +159,9 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<C> AsRef<[u8]> for Signature<C>
@@ -170,9 +170,9 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<C> Clone for Signature<C>
@@ -181,13 +181,13 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn clone(&self) -> Self {
-        Self {
-            bytes: self.bytes.clone(),
-            r_range: self.r_range.clone(),
-            s_range: self.s_range.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Debug for Signature<C>
@@ -196,15 +196,15 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ecdsa::der::Signature<{:?}>(", C::default())?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for &byte in self.as_ref() {
-            write!(f, "{byte:02X}")?;
-        }
 
-        write!(f, ")")
-    }
+
+
+
+
+
+}
 }
 
 impl<'a, C> Decode<'a> for Signature<C>
@@ -215,19 +215,19 @@ where
 {
     type Error = der::Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> der::Result<Self> {
-        let header = Header::peek(reader)?;
-        header.tag().assert_eq(Tag::Sequence)?;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> der::Result<Self> { unreachable!() 
 
-        let mut buf = SignatureBytes::<C>::default();
-        let len = (header.encoded_len()? + header.length())?;
-        let slice = buf
-            .get_mut(..usize::try_from(len)?)
-            .ok_or_else(|| reader.error(Tag::Sequence.length_error()))?;
 
-        reader.read_into(slice)?;
-        Self::from_bytes(slice).map_err(|_| reader.error(Tag::Integer.value_error()))
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> Encode for Signature<C>
@@ -236,13 +236,13 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn encoded_len(&self) -> der::Result<Length> {
-        Length::try_from(self.len())
-    }
+    fn encoded_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> der::Result<()> {
-        writer.write(self.as_bytes())
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+}
 }
 
 impl<C> FixedTag for Signature<C>
@@ -260,9 +260,9 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn from(sig: crate::Signature<C>) -> Signature<C> {
-        sig.to_der()
-    }
+    fn from(sig: crate::Signature<C>) -> Signature<C> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&[u8]> for Signature<C>
@@ -273,9 +273,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(input: &[u8]) -> Result<Self> {
-        Self::from_bytes(input)
-    }
+    fn try_from(input: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<Signature<C>> for crate::Signature<C>
@@ -286,14 +286,14 @@ where
 {
     type Error = Error;
 
-    fn try_from(sig: Signature<C>) -> Result<super::Signature<C>> {
-        let mut bytes = super::SignatureBytes::<C>::default();
-        let r_begin = C::FieldBytesSize::USIZE.saturating_sub(sig.r().len());
-        let s_begin = bytes.len().saturating_sub(sig.s().len());
-        bytes[r_begin..C::FieldBytesSize::USIZE].copy_from_slice(sig.r());
-        bytes[s_begin..].copy_from_slice(sig.s());
-        Self::try_from(bytes.as_slice())
-    }
+    fn try_from(sig: Signature<C>) -> Result<super::Signature<C>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -303,9 +303,9 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn from(signature: Signature<C>) -> Box<[u8]> {
-        signature.to_vec().into_boxed_slice()
-    }
+    fn from(signature: Signature<C>) -> Box<[u8]> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -317,9 +317,9 @@ where
 {
     type Repr = Box<[u8]>;
 
-    fn to_vec(&self) -> Vec<u8> {
-        self.as_bytes().into()
-    }
+    fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -329,9 +329,9 @@ where
     MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<MaxOverhead> + ArraySize,
 {
-    fn to_bitstring(&self) -> der::Result<BitString> {
-        BitString::new(0, self.to_vec())
-    }
+    fn to_bitstring(&self) -> der::Result<BitString> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -344,9 +344,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serdect::slice::serialize_hex_upper_or_bin(&self.as_bytes(), serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -359,11 +359,11 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let mut buf = SignatureBytes::<C>::default();
-        let slice = serdect::slice::deserialize_hex_or_bin(&mut buf, deserializer)?;
-        Self::try_from(slice).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 struct SignatureRef<'a> {
@@ -372,39 +372,39 @@ struct SignatureRef<'a> {
 }
 
 impl EncodeValue for SignatureRef<'_> {
-    fn value_len(&self) -> der::Result<Length> {
-        self.r.encoded_len()? + self.s.encoded_len()?
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, encoder: &mut impl Writer) -> der::Result<()> {
-        self.r.encode(encoder)?;
-        self.s.encode(encoder)?;
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, encoder: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> DecodeValue<'a> for SignatureRef<'a> {
     type Error = der::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> {
-        Ok(Self {
-            r: UintRef::decode(reader)?,
-            s: UintRef::decode(reader)?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 impl<'a> Sequence<'a> for SignatureRef<'a> {}
 
 /// Locate the range within a slice at which a particular subslice is located
 #[allow(clippy::as_conversions)]
-fn find_scalar_range(outer: &[u8], inner: &[u8]) -> Result<Range<usize>> {
-    let outer_start = outer.as_ptr() as usize;
-    let inner_start = inner.as_ptr() as usize;
-    let start = inner_start
-        .checked_sub(outer_start)
-        .ok_or_else(Error::new)?;
-    let end = start.checked_add(inner.len()).ok_or_else(Error::new)?;
-    Ok(Range { start, end })
+fn find_scalar_range(outer: &[u8], inner: &[u8]) -> Result<Range<usize>> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(all(test, feature = "algorithm"))]

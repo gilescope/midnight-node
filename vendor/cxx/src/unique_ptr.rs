@@ -35,37 +35,37 @@ where
     /// Makes a new UniquePtr wrapping a null pointer.
     ///
     /// Matches the behavior of default-constructing a std::unique\_ptr.
-    pub fn null() -> Self {
-        UniquePtr {
-            repr: T::__null(),
-            ty: PhantomData,
-        }
-    }
+    pub fn null() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Allocates memory on the heap and makes a UniquePtr pointing to it.
     pub fn new(value: T) -> Self
     where
         T: ExternType<Kind = Trivial>,
-    {
-        UniquePtr {
-            repr: T::__new(value),
-            ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Checks whether the UniquePtr does not own an object.
     ///
     /// This is the opposite of [std::unique_ptr\<T\>::operator bool](https://en.cppreference.com/w/cpp/memory/unique_ptr/operator_bool).
-    pub fn is_null(&self) -> bool {
-        self.as_ptr().is_null()
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a reference to the object owned by this UniquePtr if any,
     /// otherwise None.
-    pub fn as_ref(&self) -> Option<&T> {
-        let ptr = self.as_ptr();
-        unsafe { ptr.as_ref() }
-    }
+    pub fn as_ref(&self) -> Option<&T> { unreachable!() 
+
+
+}
 
     /// Returns a mutable pinned reference to the object owned by this UniquePtr
     /// if any, otherwise None.
@@ -157,63 +157,63 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        match self.as_ref() {
-            Some(target) => target,
-            None => panic!(
-                "called deref on a null UniquePtr<{}>",
-                display(T::__typename),
-            ),
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DerefMut for UniquePtr<T>
 where
     T: UniquePtrTarget + Unpin,
 {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        match self.as_mut() {
-            Some(target) => Pin::into_inner(target),
-            None => panic!(
-                "called deref_mut on a null UniquePtr<{}>",
-                display(T::__typename),
-            ),
-        }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Debug for UniquePtr<T>
 where
     T: Debug + UniquePtrTarget,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.as_ref() {
-            None => formatter.write_str("nullptr"),
-            Some(value) => Debug::fmt(value, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Display for UniquePtr<T>
 where
     T: Display + UniquePtrTarget,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.as_ref() {
-            None => formatter.write_str("nullptr"),
-            Some(value) => Display::fmt(value, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> PartialEq for UniquePtr<T>
 where
     T: PartialEq + UniquePtrTarget,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_ref() == other.as_ref()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Eq for UniquePtr<T> where T: Eq + UniquePtrTarget {}
@@ -222,18 +222,18 @@ impl<T> PartialOrd for UniquePtr<T>
 where
     T: PartialOrd + UniquePtrTarget,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        PartialOrd::partial_cmp(&self.as_ref(), &other.as_ref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T> Ord for UniquePtr<T>
 where
     T: Ord + UniquePtrTarget,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        Ord::cmp(&self.as_ref(), &other.as_ref())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T> Hash for UniquePtr<T>
@@ -243,9 +243,9 @@ where
     fn hash<H>(&self, hasher: &mut H)
     where
         H: Hasher,
-    {
-        self.as_ref().hash(hasher);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Forwarding `Read` trait implementation in a manner similar to `Box<T>`.
@@ -258,24 +258,24 @@ where
     T: UniquePtrTarget,
 {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.pin_mut().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        self.pin_mut().read_to_end(buf)
-    }
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> {
-        self.pin_mut().read_to_string(buf)
-    }
+    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> {
-        self.pin_mut().read_exact(buf)
-    }
+    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> { unreachable!() 
+
+}
 
     // TODO: Foward other `Read` trait methods when they get stabilized (e.g.
     // `read_buf` and/or `is_read_vectored`).
@@ -291,24 +291,24 @@ where
     T: UniquePtrTarget,
 {
     #[inline]
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
-        self.pin_mut().seek(pos)
-    }
+    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
+
+}
 
     #[inline]
-    fn rewind(&mut self) -> io::Result<()> {
-        self.pin_mut().rewind()
-    }
+    fn rewind(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn stream_position(&mut self) -> io::Result<u64> {
-        self.pin_mut().stream_position()
-    }
+    fn stream_position(&mut self) -> io::Result<u64> { unreachable!() 
+
+}
 
     #[inline]
-    fn seek_relative(&mut self, offset: i64) -> io::Result<()> {
-        self.pin_mut().seek_relative(offset)
-    }
+    fn seek_relative(&mut self, offset: i64) -> io::Result<()> { unreachable!() 
+
+}
 
     // TODO: Foward other `Seek` trait methods if/when possible:
     // * `stream_len`: If/when stabilized
@@ -324,29 +324,29 @@ where
     T: UniquePtrTarget,
 {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.pin_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_vectored(&mut self, bufs: &[IoSlice]) -> io::Result<usize> {
-        self.pin_mut().write_vectored(bufs)
-    }
+    fn write_vectored(&mut self, bufs: &[IoSlice]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.pin_mut().flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        self.pin_mut().write_all(buf)
-    }
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn write_fmt(&mut self, fmt: fmt::Arguments) -> io::Result<()> {
-        self.pin_mut().write_fmt(fmt)
-    }
+    fn write_fmt(&mut self, fmt: fmt::Arguments) -> io::Result<()> { unreachable!() 
+
+}
 
     // TODO: Foward other `Write` trait methods when they get stabilized (e.g.
     // `write_all_vectored` and/or `is_write_vectored`).
@@ -386,12 +386,12 @@ pub unsafe trait UniquePtrTarget {
     fn __new(value: Self) -> MaybeUninit<*mut c_void>
     where
         Self: Sized,
-    {
-        // Opaque C types do not get this method because they can never exist by
-        // value on the Rust side of the bridge.
-        let _ = value;
-        unreachable!()
-    }
+    { unreachable!() 
+
+
+
+
+}
     #[doc(hidden)]
     unsafe fn __raw(raw: *mut Self) -> MaybeUninit<*mut c_void>;
     #[doc(hidden)]
@@ -416,52 +416,52 @@ extern "C" {
 }
 
 unsafe impl UniquePtrTarget for CxxString {
-    fn __typename(f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("CxxString")
-    }
-    fn __null() -> MaybeUninit<*mut c_void> {
-        let mut repr = MaybeUninit::uninit();
-        unsafe {
-            unique_ptr_std_string_null(&raw mut repr);
-        }
-        repr
-    }
-    unsafe fn __raw(raw: *mut Self) -> MaybeUninit<*mut c_void> {
-        let mut repr = MaybeUninit::uninit();
-        unsafe { unique_ptr_std_string_raw(&raw mut repr, raw) }
-        repr
-    }
-    unsafe fn __get(repr: MaybeUninit<*mut c_void>) -> *const Self {
-        unsafe { unique_ptr_std_string_get(&raw const repr) }
-    }
-    unsafe fn __release(mut repr: MaybeUninit<*mut c_void>) -> *mut Self {
-        unsafe { unique_ptr_std_string_release(&raw mut repr) }
-    }
-    unsafe fn __drop(mut repr: MaybeUninit<*mut c_void>) {
-        unsafe { unique_ptr_std_string_drop(&raw mut repr) }
-    }
+    fn __typename(f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
+    fn __null() -> MaybeUninit<*mut c_void> { unreachable!() 
+
+
+
+
+
+}
+    unsafe fn __raw(raw: *mut Self) -> MaybeUninit<*mut c_void> { unreachable!() 
+
+
+
+}
+    unsafe fn __get(repr: MaybeUninit<*mut c_void>) -> *const Self { unreachable!() 
+
+}
+    unsafe fn __release(mut repr: MaybeUninit<*mut c_void>) -> *mut Self { unreachable!() 
+
+}
+    unsafe fn __drop(mut repr: MaybeUninit<*mut c_void>) { unreachable!() 
+
+}
 }
 
 unsafe impl<T> UniquePtrTarget for CxxVector<T>
 where
     T: VectorElement,
 {
-    fn __typename(f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "CxxVector<{}>", display(T::__typename))
-    }
-    fn __null() -> MaybeUninit<*mut c_void> {
-        T::__unique_ptr_null()
-    }
-    unsafe fn __raw(raw: *mut Self) -> MaybeUninit<*mut c_void> {
-        unsafe { T::__unique_ptr_raw(raw) }
-    }
-    unsafe fn __get(repr: MaybeUninit<*mut c_void>) -> *const Self {
-        unsafe { T::__unique_ptr_get(repr) }
-    }
-    unsafe fn __release(repr: MaybeUninit<*mut c_void>) -> *mut Self {
-        unsafe { T::__unique_ptr_release(repr) }
-    }
-    unsafe fn __drop(repr: MaybeUninit<*mut c_void>) {
-        unsafe { T::__unique_ptr_drop(repr) }
-    }
+    fn __typename(f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
+    fn __null() -> MaybeUninit<*mut c_void> { unreachable!() 
+
+}
+    unsafe fn __raw(raw: *mut Self) -> MaybeUninit<*mut c_void> { unreachable!() 
+
+}
+    unsafe fn __get(repr: MaybeUninit<*mut c_void>) -> *const Self { unreachable!() 
+
+}
+    unsafe fn __release(repr: MaybeUninit<*mut c_void>) -> *mut Self { unreachable!() 
+
+}
+    unsafe fn __drop(repr: MaybeUninit<*mut c_void>) { unreachable!() 
+
+}
 }

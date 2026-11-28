@@ -30,9 +30,9 @@ pub struct ThreadBuilder {
 
 impl ThreadBuilder {
     /// Gets the index of this thread in the pool, within `0..num_threads`.
-    pub fn index(&self) -> usize {
-        self.index
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// Gets the string that was specified by `ThreadPoolBuilder::name()`.
     pub fn name(&self) -> Option<&str> {
@@ -52,14 +52,14 @@ impl ThreadBuilder {
 }
 
 impl fmt::Debug for ThreadBuilder {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ThreadBuilder")
-            .field("pool", &self.registry.id())
-            .field("index", &self.index)
-            .field("name", &self.name)
-            .field("stack_size", &self.stack_size)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Generalized trait for spawning a thread in the `Registry`.
@@ -108,9 +108,9 @@ impl<F> CustomSpawn<F>
 where
     F: FnMut(ThreadBuilder) -> io::Result<()>,
 {
-    pub(super) fn new(spawn: F) -> Self {
-        CustomSpawn(spawn)
-    }
+    pub(super) fn new(spawn: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ThreadSpawn for CustomSpawn<F>
@@ -120,9 +120,9 @@ where
     private_impl! {}
 
     #[inline]
-    fn spawn(&mut self, thread: ThreadBuilder) -> io::Result<()> {
-        (self.0)(thread)
-    }
+    fn spawn(&mut self, thread: ThreadBuilder) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 pub(super) struct Registry {
@@ -321,17 +321,17 @@ impl Registry {
         Ok(registry)
     }
 
-    pub(super) fn current() -> Arc<Registry> {
-        unsafe {
-            let worker_thread = WorkerThread::current();
-            let registry = if worker_thread.is_null() {
-                global_registry()
-            } else {
-                &(*worker_thread).registry
-            };
-            Arc::clone(registry)
-        }
-    }
+    pub(super) fn current() -> Arc<Registry> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of threads in the current registry.  This
     /// is better than `Registry::current().num_threads()` because it
@@ -348,16 +348,16 @@ impl Registry {
     }
 
     /// Returns the current `WorkerThread` if it's part of this `Registry`.
-    pub(super) fn current_thread(&self) -> Option<&WorkerThread> {
-        unsafe {
-            let worker = WorkerThread::current().as_ref()?;
-            if worker.registry().id() == self.id() {
-                Some(worker)
-            } else {
-                None
-            }
-        }
-    }
+    pub(super) fn current_thread(&self) -> Option<&WorkerThread> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns an opaque identifier for this registry.
     pub(super) fn id(&self) -> RegistryId {
@@ -462,31 +462,31 @@ impl Registry {
     /// before it tries to steal other work.
     ///
     /// **Panics** if not given exactly as many jobs as there are threads.
-    pub(super) fn inject_broadcast(&self, injected_jobs: impl ExactSizeIterator<Item = JobRef>) {
-        assert_eq!(self.num_threads(), injected_jobs.len());
-        {
-            let broadcasts = self.broadcasts.lock().unwrap();
+    pub(super) fn inject_broadcast(&self, injected_jobs: impl ExactSizeIterator<Item = JobRef>) { unreachable!() 
 
-            // It should not be possible for `state.terminate` to be true
-            // here. It is only set to true when the user creates (and
-            // drops) a `ThreadPool`; and, in that case, they cannot be
-            // calling `inject_broadcast()` later, since they dropped their
-            // `ThreadPool`.
-            debug_assert_ne!(
-                self.terminate_count.load(Ordering::Acquire),
-                0,
-                "inject_broadcast() sees state.terminate as true"
-            );
 
-            assert_eq!(broadcasts.len(), injected_jobs.len());
-            for (worker, job_ref) in broadcasts.iter().zip(injected_jobs) {
-                worker.push(job_ref);
-            }
-        }
-        for i in 0..self.num_threads() {
-            self.sleep.notify_worker_latch_is_set(i);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If already in a worker-thread of this registry, just execute `op`.
     /// Otherwise, inject `op` in this thread pool. Either way, block until `op`
@@ -582,11 +582,11 @@ impl Registry {
     /// of any blocking scope. In that case, the job itself holds a
     /// terminate count and is responsible for invoking `terminate()`
     /// when finished.
-    pub(super) fn increment_terminate_count(&self) {
-        let previous = self.terminate_count.fetch_add(1, Ordering::AcqRel);
-        debug_assert!(previous != 0, "registry ref count incremented from zero");
-        assert!(previous != usize::MAX, "overflow in registry ref count");
-    }
+    pub(super) fn increment_terminate_count(&self) { unreachable!() 
+
+
+
+}
 
     /// Signals that the thread pool which owns this registry has been
     /// dropped. The worker threads will gradually terminate, once any
@@ -732,9 +732,9 @@ impl WorkerThread {
     }
 
     #[inline]
-    pub(super) unsafe fn push_fifo(&self, job: JobRef) {
-        self.push(self.fifo.push(job));
-    }
+    pub(super) unsafe fn push_fifo(&self, job: JobRef) { unreachable!() 
+
+}
 
     #[inline]
     pub(super) fn local_deque_is_empty(&self) -> bool {
@@ -841,25 +841,25 @@ impl WorkerThread {
             .or_else(|| self.registry.pop_injected_job())
     }
 
-    pub(super) fn yield_now(&self) -> Yield {
-        match self.find_work() {
-            Some(job) => unsafe {
-                self.execute(job);
-                Yield::Executed
-            },
-            None => Yield::Idle,
-        }
-    }
+    pub(super) fn yield_now(&self) -> Yield { unreachable!() 
 
-    pub(super) fn yield_local(&self) -> Yield {
-        match self.take_local_job() {
-            Some(job) => unsafe {
-                self.execute(job);
-                Yield::Executed
-            },
-            None => Yield::Idle,
-        }
-    }
+
+
+
+
+
+
+}
+
+    pub(super) fn yield_local(&self) -> Yield { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(super) unsafe fn execute(&self, job: JobRef) {

@@ -1,57 +1,57 @@
 use crate::ListValue;
 
 impl From<Vec<crate::Value>> for ListValue {
-    fn from(values: Vec<crate::Value>) -> Self {
-        Self { values }
-    }
+    fn from(values: Vec<crate::Value>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> From<[crate::Value; N]> for ListValue {
-    fn from(values: [crate::Value; N]) -> Self {
-        Self {
-            values: values.into(),
-        }
-    }
+    fn from(values: [crate::Value; N]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl FromIterator<crate::value::Kind> for ListValue {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = crate::value::Kind>,
-    {
-        Self {
-            values: iter.into_iter().map(Into::into).collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl FromIterator<crate::Value> for ListValue {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = crate::Value>,
-    {
-        Self {
-            values: iter.into_iter().collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl serde::Serialize for ListValue {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.values.serialize(ser)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for ListValue {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_seq(ListValueVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct ListValueVisitor;
@@ -59,22 +59,22 @@ struct ListValueVisitor;
 impl<'de> serde::de::Visitor<'de> for ListValueVisitor {
     type Value = ListValue;
 
-    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("google.protobuf.ListValue")
-    }
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::SeqAccess<'de>,
-    {
-        let mut list = Vec::new();
+    { unreachable!() 
 
-        while let Some(value) = seq.next_element()? {
-            list.push(value);
-        }
 
-        Ok(list.into())
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

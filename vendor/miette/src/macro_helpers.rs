@@ -10,9 +10,9 @@ impl<T> IsOption for Option<T> {}
 pub struct OptionalWrapper<T>(pub core::marker::PhantomData<T>);
 
 impl<T> OptionalWrapper<T> {
-    pub fn new() -> Self {
-        Self(core::marker::PhantomData)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -26,13 +26,13 @@ where
     T: IsOption,
 {
     #[doc(hidden)]
-    pub fn to_option(self, value: &T) -> &T {
-        value
-    }
+    pub fn to_option(self, value: &T) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> ToOption for &OptionalWrapper<T> {
-    fn to_option<U>(self, value: U) -> Option<U> {
-        Some(value)
-    }
+    fn to_option<U>(self, value: U) -> Option<U> { unreachable!() 
+
+}
 }

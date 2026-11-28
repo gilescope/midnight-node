@@ -22,19 +22,19 @@ pub struct Base64Display<'a, 'e, E: Engine> {
 
 impl<'a, 'e, E: Engine> Base64Display<'a, 'e, E> {
     /// Create a `Base64Display` with the provided engine.
-    pub fn new(bytes: &'a [u8], engine: &'e E) -> Base64Display<'a, 'e, E> {
-        Base64Display {
-            bytes,
-            chunked_encoder: ChunkedEncoder::new(engine),
-        }
-    }
+    pub fn new(bytes: &'a [u8], engine: &'e E) -> Base64Display<'a, 'e, E> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'e, E: Engine> Display for Base64Display<'a, 'e, E> {
-    fn fmt(&self, formatter: &mut Formatter) -> Result<(), fmt::Error> {
-        let mut sink = FormatterSink { f: formatter };
-        self.chunked_encoder.encode(self.bytes, &mut sink)
-    }
+    fn fmt(&self, formatter: &mut Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+}
 }
 
 struct FormatterSink<'a, 'b: 'a> {
@@ -44,12 +44,12 @@ struct FormatterSink<'a, 'b: 'a> {
 impl<'a, 'b: 'a> super::chunked_encoder::Sink for FormatterSink<'a, 'b> {
     type Error = fmt::Error;
 
-    fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error> {
-        // Avoid unsafe. If max performance is needed, write your own display wrapper that uses
-        // unsafe here to gain about 10-15%.
-        self.f
-            .write_str(str::from_utf8(encoded).expect("base64 data was not utf8"))
-    }
+    fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

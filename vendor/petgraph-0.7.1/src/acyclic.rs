@@ -91,9 +91,9 @@ pub enum AcyclicEdgeError<N> {
 }
 
 impl<N> From<Cycle<N>> for AcyclicEdgeError<N> {
-    fn from(cycle: Cycle<N>) -> Self {
-        AcyclicEdgeError::Cycle(cycle)
-    }
+    fn from(cycle: Cycle<N>) -> Self { unreachable!() 
+
+}
 }
 
 impl<G: Visitable> Acyclic<G> {
@@ -101,9 +101,9 @@ impl<G: Visitable> Acyclic<G> {
     pub fn new() -> Self
     where
         G: Default,
-    {
-        Default::default()
-    }
+    { unreachable!() 
+
+}
 
     /// Get an iterator over the nodes, ordered by their position.
     pub fn nodes_iter(&self) -> impl Iterator<Item = G::NodeId> + '_ {
@@ -121,21 +121,21 @@ impl<G: Visitable> Acyclic<G> {
     }
 
     /// Get the underlying graph.
-    pub fn inner(&self) -> &G {
-        &self.graph
-    }
+    pub fn inner(&self) -> &G { unreachable!() 
+
+}
 
     /// Get the underlying graph mutably.
     ///
     /// This cannot be public because it might break the acyclicity invariant.
-    fn inner_mut(&mut self) -> &mut G {
-        &mut self.graph
-    }
+    fn inner_mut(&mut self) -> &mut G { unreachable!() 
+
+}
 
     /// Consume the `Acyclic` wrapper and return the underlying graph.
-    pub fn into_inner(self) -> G {
-        self.graph
-    }
+    pub fn into_inner(self) -> G { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + NodeIndexable> Acyclic<G>
@@ -147,17 +147,17 @@ where
     /// The graph types [`DiGraph`] and [`StableDiGraph`] also implement
     /// [`TryFrom`], which can be used instead of this method and have looser
     /// type bounds.
-    pub fn try_from_graph(graph: G) -> Result<Self, Cycle<G::NodeId>> {
-        let order_map = OrderMap::try_from_graph(&graph)?;
-        let discovered = RefCell::new(FixedBitSet::with_capacity(graph.node_bound()));
-        let finished = RefCell::new(FixedBitSet::with_capacity(graph.node_bound()));
-        Ok(Self {
-            graph,
-            order_map,
-            discovered,
-            finished,
-        })
-    }
+    pub fn try_from_graph(graph: G) -> Result<Self, Cycle<G::NodeId>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Add an edge to the graph using [`Build::add_edge`].
     ///
@@ -178,16 +178,16 @@ where
     where
         G: Build,
         G::NodeId: IndexType,
-    {
-        if a == b {
-            // No self-loops allowed
-            return Err(AcyclicEdgeError::SelfLoop);
-        }
-        self.update_ordering(a, b)?;
-        self.graph
-            .add_edge(a, b, weight)
-            .ok_or(AcyclicEdgeError::InvalidEdge)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Update an edge in a graph using [`Build::update_edge`].
     ///
@@ -206,30 +206,30 @@ where
     where
         G: Build,
         G::NodeId: IndexType,
-    {
-        if a == b {
-            // No self-loops allowed
-            return Err(AcyclicEdgeError::SelfLoop);
-        }
-        self.update_ordering(a, b)?;
-        Ok(self.graph.update_edge(a, b, weight))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Check if an edge would be valid, i.e. adding it would not create a cycle.
     pub fn is_valid_edge(&self, a: G::NodeId, b: G::NodeId) -> bool
     where
         G::NodeId: IndexType,
-    {
-        if a == b {
-            false // No self-loops
-        } else if self.get_position(a) < self.get_position(b) {
-            true // valid edge in the current topological order
-        } else {
-            // Check if the future of `b` is disjoint from the past of `a`
-            // (in which case the topological order could be adjusted)
-            self.causal_cones(b, a).is_ok()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Update the ordering of the nodes in the order map resulting from adding an
     /// edge a -> b.
@@ -240,31 +240,31 @@ where
     fn update_ordering(&mut self, a: G::NodeId, b: G::NodeId) -> Result<(), Cycle<G::NodeId>>
     where
         G::NodeId: IndexType,
-    {
-        let min_order = self.get_position(b);
-        let max_order = self.get_position(a);
-        if min_order >= max_order {
-            // Order is already correct
-            return Ok(());
-        }
+    { unreachable!() 
 
-        // Get the nodes reachable from `b` and the nodes that can reach `a`
-        // between `min_order` and `max_order`
-        let (b_fut, a_past) = self.causal_cones(b, a)?;
 
-        // Now reorder of nodes in a_past and b_fut such that
-        //  i) within each vec, the nodes are in topological order,
-        // ii) all elements of b_fut come before all elements of a_past in the new order.
-        let all_positions: BTreeSet<_> = b_fut.keys().chain(a_past.keys()).copied().collect();
-        let all_nodes = a_past.values().chain(b_fut.values()).copied();
 
-        debug_assert_eq!(all_positions.len(), b_fut.len() + a_past.len());
 
-        for (pos, node) in all_positions.into_iter().zip(all_nodes) {
-            self.order_map.set_position(node, pos, &self.graph);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use DFS to find the future causal cone of `min_node` and the past causal
     /// cone of `max_node`.
@@ -288,54 +288,54 @@ where
     >
     where
         G::NodeId: IndexType,
-    {
-        debug_assert!(self.discovered.borrow().is_clear());
-        debug_assert!(self.finished.borrow().is_clear());
+    { unreachable!() 
 
-        let min_order = self.get_position(min_node);
-        let max_order = self.get_position(max_node);
 
-        // Prepare DFS scratch space: make sure the maps have enough capacity
-        if self.discovered.borrow().len() < self.graph.node_bound() {
-            self.discovered.borrow_mut().grow(self.graph.node_bound());
-            self.finished.borrow_mut().grow(self.graph.node_bound());
-        }
 
-        // Get all nodes reachable from b with min_order <= order < max_order
-        let mut forward_cone = BTreeMap::new();
-        let mut backward_cone = BTreeMap::new();
 
-        // The main logic: run DFS twice. We run this in a closure to catch
-        // errors and reset the maps properly at the end.
-        let mut run_dfs = || {
-            // Get all nodes reachable from min_node with min_order < order <= max_order
-            self.future_cone(min_node, min_order, max_order, &mut forward_cone)?;
 
-            // Get all nodes that can reach a with min_order < order <= max_order
-            // These are disjoint from the nodes in the forward cone, otherwise
-            // we would have a cycle.
-            self.past_cone(max_node, min_order, max_order, &mut backward_cone)
-                .expect("cycles already detected in future_cone");
 
-            Ok(())
-        };
 
-        let success = run_dfs();
 
-        // Cleanup: reset map to 0. This is faster than a full reset, especially
-        // on large sparse graphs.
-        for &v in forward_cone.values().chain(backward_cone.values()) {
-            self.discovered.borrow_mut().set(v.index(), false);
-            self.finished.borrow_mut().set(v.index(), false);
-        }
-        debug_assert!(self.discovered.borrow().is_clear());
-        debug_assert!(self.finished.borrow().is_clear());
 
-        match success {
-            Ok(()) => Ok((forward_cone, backward_cone)),
-            Err(cycle) => Err(cycle),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn future_cone(
         &self,
@@ -346,24 +346,24 @@ where
     ) -> Result<(), Cycle<G::NodeId>>
     where
         G::NodeId: IndexType,
-    {
-        dfs(
-            &self.graph,
-            start,
-            &self.order_map,
-            |order| {
-                debug_assert!(order >= min_position, "invalid topological order");
-                match order.cmp(&max_position) {
-                    Ordering::Less => Ok(true),           // node within [min_node, max_node]
-                    Ordering::Equal => Err(Cycle(start)), // cycle!
-                    Ordering::Greater => Ok(false),       // node beyond [min_node, max_node]
-                }
-            },
-            res,
-            &mut self.discovered.borrow_mut(),
-            &mut self.finished.borrow_mut(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn past_cone(
         &self,
@@ -374,24 +374,24 @@ where
     ) -> Result<(), Cycle<G::NodeId>>
     where
         G::NodeId: IndexType,
-    {
-        dfs(
-            Reversed(&self.graph),
-            start,
-            &self.order_map,
-            |order| {
-                debug_assert!(order <= max_position, "invalid topological order");
-                match order.cmp(&min_position) {
-                    Ordering::Less => Ok(false), // node beyond [min_node, max_node]
-                    Ordering::Equal => panic!("found by future_cone"), // cycle!
-                    Ordering::Greater => Ok(true), // node within [min_node, max_node]
-                }
-            },
-            res,
-            &mut self.discovered.borrow_mut(),
-            &mut self.finished.borrow_mut(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<G: Visitable> GraphBase for Acyclic<G> {
@@ -400,18 +400,18 @@ impl<G: Visitable> GraphBase for Acyclic<G> {
 }
 
 impl<G: Default + Visitable> Default for Acyclic<G> {
-    fn default() -> Self {
-        let graph: G = Default::default();
-        let order_map = Default::default();
-        let discovered = RefCell::new(FixedBitSet::default());
-        let finished = RefCell::new(FixedBitSet::default());
-        Self {
-            graph,
-            order_map,
-            discovered,
-            finished,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<G: Build + Visitable + NodeIndexable> Build for Acyclic<G>
@@ -422,29 +422,29 @@ where
         + GraphBase<NodeId = G::NodeId>,
     G::NodeId: IndexType,
 {
-    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId {
-        let n = self.graph.add_node(weight);
-        self.order_map.add_node(n, &self.graph);
-        n
-    }
+    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId { unreachable!() 
+
+
+
+}
 
     fn add_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        self.try_add_edge(a, b, weight).ok()
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+}
 
     fn update_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Self::EdgeId {
-        self.try_update_edge(a, b, weight).unwrap()
-    }
+    ) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<G: Create + Visitable + NodeIndexable> Create for Acyclic<G>
@@ -455,26 +455,26 @@ where
         + GraphBase<NodeId = G::NodeId>,
     G::NodeId: IndexType,
 {
-    fn with_capacity(nodes: usize, edges: usize) -> Self {
-        let graph = G::with_capacity(nodes, edges);
-        let order_map = OrderMap::with_capacity(nodes);
-        let discovered = FixedBitSet::with_capacity(nodes);
-        let finished = FixedBitSet::with_capacity(nodes);
-        Self {
-            graph,
-            order_map,
-            discovered: RefCell::new(discovered),
-            finished: RefCell::new(finished),
-        }
-    }
+    fn with_capacity(nodes: usize, edges: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<G: Visitable> Deref for Acyclic<G> {
     type Target = G;
 
-    fn deref(&self) -> &Self::Target {
-        &self.graph
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Traverse nodes in `graph` in DFS order, starting from `start`, for as long
@@ -492,36 +492,36 @@ fn dfs<G: NodeIndexable + IntoNeighborsDirected + IntoNodeIdentifiers + Visitabl
 ) -> Result<(), Cycle<G::NodeId>>
 where
     G::NodeId: IndexType,
-{
-    dfs_visitor(
-        graph,
-        start,
-        &mut |ev| -> Result<Control<()>, Cycle<G::NodeId>> {
-            match ev {
-                DfsEvent::Discover(u, _) => {
-                    // We are visiting u
-                    let order = order_map.get_position(u, &graph);
-                    res.insert(order, u);
-                    Ok(Control::Continue)
-                }
-                DfsEvent::TreeEdge(_, u) => {
-                    // Should we visit u?
-                    let order = order_map.get_position(u, &graph);
-                    match valid_order(order) {
-                        Ok(true) => Ok(Control::Continue),
-                        Ok(false) => Ok(Control::Prune),
-                        Err(cycle) => Err(cycle),
-                    }
-                }
-                _ => Ok(Control::Continue),
-            }
-        },
-        discovered,
-        finished,
-        &mut Time::default(),
-    )?;
+{ unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /////////////////////// Pass-through graph traits ///////////////////////
@@ -556,55 +556,55 @@ impl<G: Visitable + Data> Data for Acyclic<G> {
 }
 
 impl<G: Visitable + DataMap> DataMap for Acyclic<G> {
-    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> {
-        self.inner().node_weight(id)
-    }
+    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> { unreachable!() 
 
-    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> {
-        self.inner().edge_weight(id)
-    }
+}
+
+    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + DataMapMut> DataMapMut for Acyclic<G> {
-    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> {
-        self.inner_mut().node_weight_mut(id)
-    }
+    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> { unreachable!() 
 
-    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> {
-        self.inner_mut().edge_weight_mut(id)
-    }
+}
+
+    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + EdgeCount> EdgeCount for Acyclic<G> {
-    fn edge_count(&self) -> usize {
-        self.inner().edge_count()
-    }
+    fn edge_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + EdgeIndexable> EdgeIndexable for Acyclic<G> {
-    fn edge_bound(&self) -> usize {
-        self.inner().edge_bound()
-    }
+    fn edge_bound(&self) -> usize { unreachable!() 
 
-    fn to_index(&self, a: Self::EdgeId) -> usize {
-        self.inner().to_index(a)
-    }
+}
 
-    fn from_index(&self, i: usize) -> Self::EdgeId {
-        self.inner().from_index(i)
-    }
+    fn to_index(&self, a: Self::EdgeId) -> usize { unreachable!() 
+
+}
+
+    fn from_index(&self, i: usize) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + GetAdjacencyMatrix> GetAdjacencyMatrix for Acyclic<G> {
     type AdjMatrix = G::AdjMatrix;
 
-    fn adjacency_matrix(&self) -> Self::AdjMatrix {
-        self.inner().adjacency_matrix()
-    }
+    fn adjacency_matrix(&self) -> Self::AdjMatrix { unreachable!() 
 
-    fn is_adjacent(&self, matrix: &Self::AdjMatrix, a: Self::NodeId, b: Self::NodeId) -> bool {
-        self.inner().is_adjacent(matrix, a, b)
-    }
+}
+
+    fn is_adjacent(&self, matrix: &Self::AdjMatrix, a: Self::NodeId, b: Self::NodeId) -> bool { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + GraphProp> GraphProp for Acyclic<G> {
@@ -614,35 +614,35 @@ impl<G: Visitable + GraphProp> GraphProp for Acyclic<G> {
 impl<G: Visitable + NodeCompactIndexable> NodeCompactIndexable for Acyclic<G> {}
 
 impl<G: Visitable + NodeCount> NodeCount for Acyclic<G> {
-    fn node_count(&self) -> usize {
-        self.inner().node_count()
-    }
+    fn node_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<G: Visitable + NodeIndexable> NodeIndexable for Acyclic<G> {
-    fn node_bound(&self) -> usize {
-        self.inner().node_bound()
-    }
+    fn node_bound(&self) -> usize { unreachable!() 
 
-    fn to_index(&self, a: Self::NodeId) -> usize {
-        self.inner().to_index(a)
-    }
+}
 
-    fn from_index(&self, i: usize) -> Self::NodeId {
-        self.inner().from_index(i)
-    }
+    fn to_index(&self, a: Self::NodeId) -> usize { unreachable!() 
+
+}
+
+    fn from_index(&self, i: usize) -> Self::NodeId { unreachable!() 
+
+}
 }
 
 impl<G: Visitable> Visitable for Acyclic<G> {
     type Map = G::Map;
 
-    fn visit_map(&self) -> Self::Map {
-        self.inner().visit_map()
-    }
+    fn visit_map(&self) -> Self::Map { unreachable!() 
 
-    fn reset_map(&self, map: &mut Self::Map) {
-        self.inner().reset_map(map)
-    }
+}
+
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+}
 }
 
 macro_rules! impl_graph_traits {

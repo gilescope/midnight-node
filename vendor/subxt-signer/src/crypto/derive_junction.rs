@@ -24,9 +24,9 @@ pub enum DeriveJunction {
 
 impl DeriveJunction {
     /// Consume self to return a soft derive junction with the same chain code.
-    pub fn soften(self) -> Self {
-        DeriveJunction::Soft(self.into_inner())
-    }
+    pub fn soften(self) -> Self { unreachable!() 
+
+}
 
     /// Consume self to return a hard derive junction with the same chain code.
     pub fn harden(self) -> Self {
@@ -51,9 +51,9 @@ impl DeriveJunction {
     /// Create a new hard (hardened) DeriveJunction from a given, encodable, value.
     ///
     /// If you need a soft junction, use `soft()`.
-    pub fn hard<T: Encode>(index: T) -> Self {
-        Self::soft(index).harden()
-    }
+    pub fn hard<T: Encode>(index: T) -> Self { unreachable!() 
+
+}
 
     /// Consume self to return the chain code.
     pub fn into_inner(self) -> [u8; JUNCTION_ID_LEN] {
@@ -63,21 +63,21 @@ impl DeriveJunction {
     }
 
     /// Get a reference to the inner junction id.
-    pub fn inner(&self) -> &[u8; JUNCTION_ID_LEN] {
-        match self {
-            DeriveJunction::Hard(c) | DeriveJunction::Soft(c) => c,
-        }
-    }
+    pub fn inner(&self) -> &[u8; JUNCTION_ID_LEN] { unreachable!() 
+
+
+
+}
 
     /// Return `true` if the junction is soft.
-    pub fn is_soft(&self) -> bool {
-        matches!(*self, DeriveJunction::Soft(_))
-    }
+    pub fn is_soft(&self) -> bool { unreachable!() 
+
+}
 
     /// Return `true` if the junction is hard.
-    pub fn is_hard(&self) -> bool {
-        matches!(*self, DeriveJunction::Hard(_))
-    }
+    pub fn is_hard(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: AsRef<str>> From<T> for DeriveJunction {

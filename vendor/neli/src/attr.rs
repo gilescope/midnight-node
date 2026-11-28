@@ -53,12 +53,12 @@ pub trait Attribute<T> {
     fn get_payload_as_with_len<R>(&self) -> Result<R, DeError>
     where
         R: FromBytesWithInput<Input = usize>,
-    {
-        R::from_bytes_with_input(
-            &mut Cursor::new(self.payload().as_ref()),
-            self.payload().len(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Get an [`Nlattr`][crate::genl::Nlattr] payload as the
     /// provided type parameter, `R`. This method borrows the data instead
@@ -66,12 +66,12 @@ pub trait Attribute<T> {
     fn get_payload_as_with_len_borrowed<'a, R>(&'a self) -> Result<R, DeError>
     where
         R: FromBytesWithInputBorrowed<'a, Input = usize>,
-    {
-        R::from_bytes_with_input(
-            &mut Cursor::new(self.payload().as_ref()),
-            self.payload().len(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Handle returned for traversing nested attribute structures
@@ -87,25 +87,25 @@ where
     O: AsRef<[I]>,
 {
     /// Create new [`AttrHandle`]
-    pub fn new(owned: O) -> Self {
-        AttrHandle::Owned(owned)
-    }
+    pub fn new(owned: O) -> Self { unreachable!() 
+
+}
 
     /// Create new borrowed [`AttrHandle`]
-    pub fn new_borrowed(borrowed: &'a [I]) -> Self {
-        AttrHandle::Borrowed(borrowed)
-    }
+    pub fn new_borrowed(borrowed: &'a [I]) -> Self { unreachable!() 
+
+}
 
     /// Pass back iterator over attributes
-    pub fn iter(&self) -> Iter<'_, I> {
-        self.get_attrs().iter()
-    }
+    pub fn iter(&self) -> Iter<'_, I> { unreachable!() 
+
+}
 
     /// Get the underlying owned value as a reference
-    pub fn get_attrs(&self) -> &[I] {
-        match *self {
-            AttrHandle::Owned(ref o) => o.as_ref(),
-            AttrHandle::Borrowed(b) => b,
-        }
-    }
+    pub fn get_attrs(&self) -> &[I] { unreachable!() 
+
+
+
+
+}
 }

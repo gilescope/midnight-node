@@ -46,9 +46,9 @@ impl Ops for Compress {
         input: &[u8],
         output: &mut [u8],
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        self.compress(input, output, flush)
-    }
+    ) -> Result<Status, CompressError> { unreachable!() 
+
+}
     fn run_vec(
         &mut self,
         input: &[u8],
@@ -81,9 +81,9 @@ impl Ops for Decompress {
         input: &[u8],
         output: &mut Vec<u8>,
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        self.decompress_vec(input, output, flush)
-    }
+    ) -> Result<Status, DecompressError> { unreachable!() 
+
+}
 }
 
 pub trait Flush {
@@ -97,9 +97,9 @@ impl Flush for FlushCompress {
         FlushCompress::None
     }
 
-    fn sync() -> Self {
-        FlushCompress::Sync
-    }
+    fn sync() -> Self { unreachable!() 
+
+}
 
     fn finish() -> Self {
         FlushCompress::Finish
@@ -111,9 +111,9 @@ impl Flush for FlushDecompress {
         FlushDecompress::None
     }
 
-    fn sync() -> Self {
-        FlushDecompress::Sync
-    }
+    fn sync() -> Self { unreachable!() 
+
+}
 
     fn finish() -> Self {
         FlushDecompress::Finish
@@ -184,14 +184,14 @@ impl<W: Write, D: Ops> Writer<W, D> {
         }
     }
 
-    pub fn replace(&mut self, w: W) -> W {
-        self.buf.truncate(0);
-        mem::replace(self.get_mut(), w)
-    }
+    pub fn replace(&mut self, w: W) -> W { unreachable!() 
 
-    pub fn get_ref(&self) -> &W {
-        self.obj.as_ref().unwrap()
-    }
+
+}
+
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     pub fn get_mut(&mut self) -> &mut W {
         self.obj.as_mut().unwrap()
@@ -201,9 +201,9 @@ impl<W: Write, D: Ops> Writer<W, D> {
     // to be consumed!
     //
     // (e.g. an implementation of `into_inner`)
-    pub fn take_inner(&mut self) -> W {
-        self.obj.take().unwrap()
-    }
+    pub fn take_inner(&mut self) -> W { unreachable!() 
+
+}
 
     pub fn is_present(&self) -> bool {
         self.obj.is_some()
@@ -259,29 +259,29 @@ impl<W: Write, D: Ops> Write for Writer<W, D> {
         self.write_with_status(buf).map(|res| res.0)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.data
-            .run_vec(&[], &mut self.buf, Flush::sync())
-            .map_err(Into::into)?;
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
-        // Unfortunately miniz doesn't actually tell us when we're done with
-        // pulling out all the data from the internal stream. To remedy this we
-        // have to continually ask the stream for more memory until it doesn't
-        // give us a chunk of memory the same size as our own internal buffer,
-        // at which point we assume it's reached the end.
-        loop {
-            self.dump()?;
-            let before = self.data.total_out();
-            self.data
-                .run_vec(&[], &mut self.buf, Flush::none())
-                .map_err(Into::into)?;
-            if before == self.data.total_out() {
-                break;
-            }
-        }
 
-        self.obj.as_mut().unwrap().flush()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<W: Write, D: Ops> Drop for Writer<W, D> {

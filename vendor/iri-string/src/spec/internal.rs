@@ -31,18 +31,18 @@ pub trait SpecInternal: Sized {
 
 impl SpecInternal for IriSpec {
     #[inline]
-    fn is_nonascii_char_unreserved(c: char) -> bool {
-        is_ucschar(c)
-    }
+    fn is_nonascii_char_unreserved(c: char) -> bool { unreachable!() 
 
-    fn is_nonascii_char_private(c: char) -> bool {
-        matches!(
-            u32::from(c),
-            0xE000..=0xF8FF |
-            0xF_0000..=0xF_FFFD |
-            0x10_0000..=0x10_FFFD
-        )
-    }
+}
+
+    fn is_nonascii_char_private(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl SpecInternal for UriSpec {

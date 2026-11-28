@@ -59,9 +59,9 @@ impl DnsRequest {
     }
 
     /// Get the set of request options associated with this request
-    pub fn options(&self) -> &DnsRequestOptions {
-        &self.options
-    }
+    pub fn options(&self) -> &DnsRequestOptions { unreachable!() 
+
+}
 
     /// Unwraps the raw message
     pub fn into_parts(self) -> (Message, DnsRequestOptions) {
@@ -83,7 +83,7 @@ impl DerefMut for DnsRequest {
 }
 
 impl From<Message> for DnsRequest {
-    fn from(message: Message) -> Self {
-        Self::new(message, DnsRequestOptions::default())
-    }
+    fn from(message: Message) -> Self { unreachable!() 
+
+}
 }

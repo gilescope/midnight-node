@@ -127,9 +127,9 @@ where
 		Ok(best_hash)
 	}
 
-	fn leaves(&self) -> Result<Vec<<Block as BlockT>::Hash>, sp_blockchain::Error> {
-		self.backend.blockchain().leaves()
-	}
+	fn leaves(&self) -> Result<Vec<<Block as BlockT>::Hash>, sp_blockchain::Error> { unreachable!() 
+
+}
 }
 
 #[async_trait::async_trait]

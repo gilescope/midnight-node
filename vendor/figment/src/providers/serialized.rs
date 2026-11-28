@@ -74,14 +74,14 @@ impl<T> Serialized<T> {
     /// });
     /// ```
     #[track_caller]
-    pub fn from<P: Into<Profile>>(value: T, profile: P) -> Serialized<T> {
-        Serialized {
-            value,
-            key: None,
-            profile: profile.into(),
-            loc: Location::caller()
-        }
-    }
+    pub fn from<P: Into<Profile>>(value: T, profile: P) -> Serialized<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Emits `value`, which must serialize to a [`Dict`], to the `Default`
     /// profile.
@@ -90,9 +90,9 @@ impl<T> Serialized<T> {
     ///
     /// See [`Serialized::from()`].
     #[track_caller]
-    pub fn defaults(value: T) -> Serialized<T> {
-        Self::from(value, Profile::Default)
-    }
+    pub fn defaults(value: T) -> Serialized<T> { unreachable!() 
+
+}
 
     /// Emits `value`, which must serialize to a [`Dict`], to the `Global`
     /// profile.
@@ -101,9 +101,9 @@ impl<T> Serialized<T> {
     ///
     /// See [`Serialized::from()`].
     #[track_caller]
-    pub fn globals(value: T) -> Serialized<T> {
-        Self::from(value, Profile::Global)
-    }
+    pub fn globals(value: T) -> Serialized<T> { unreachable!() 
+
+}
 
     /// Emits a nested dictionary to the `Default` profile keyed by `key`
     /// key path with the final key mapping to `value`.
@@ -114,9 +114,9 @@ impl<T> Serialized<T> {
     ///
     /// See [`Serialized::from()`] and [`Serialized::key()`].
     #[track_caller]
-    pub fn default(key: &str, value: T) -> Serialized<T> {
-        Self::from(value, Profile::Default).key(key)
-    }
+    pub fn default(key: &str, value: T) -> Serialized<T> { unreachable!() 
+
+}
 
     /// Emits a nested dictionary to the `Global` profile keyed by `key` with
     /// the final key mapping to `value`.
@@ -127,9 +127,9 @@ impl<T> Serialized<T> {
     ///
     /// See [`Serialized::from()`] and [`Serialized::key()`].
     #[track_caller]
-    pub fn global(key: &str, value: T) -> Serialized<T> {
-        Self::from(value, Profile::Global).key(key)
-    }
+    pub fn global(key: &str, value: T) -> Serialized<T> { unreachable!() 
+
+}
 
     /// Sets the profile to emit the serialized value to.
     ///
@@ -151,10 +151,10 @@ impl<T> Serialized<T> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self {
-        self.profile = profile.into();
-        self
-    }
+    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the key path to emit the serialized value to.
     ///
@@ -178,25 +178,25 @@ impl<T> Serialized<T> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn key(mut self, key: &str) -> Self {
-        self.key = Some(key.into());
-        self
-    }
+    pub fn key(mut self, key: &str) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Serialize> Provider for Serialized<T> {
-    fn metadata(&self) -> Metadata {
-        Metadata::from(std::any::type_name::<T>(), self.loc)
-    }
+    fn metadata(&self) -> Metadata { unreachable!() 
 
-    fn data(&self) -> Result<Map<Profile, Dict>, Error> {
-        let value = Value::serialize(&self.value)?;
-        let error = InvalidType(value.to_actual(), "map".into());
-        let dict = match &self.key {
-            Some(key) => crate::util::nest(key, value).into_dict().ok_or(error)?,
-            None => value.into_dict().ok_or(error)?,
-        };
+}
 
-        Ok(self.profile.clone().collect(dict))
-    }
+    fn data(&self) -> Result<Map<Profile, Dict>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

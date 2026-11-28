@@ -163,9 +163,9 @@ impl QueryPool {
     }
 
     /// Returns a reference to a query with the given ID, if it is in the pool.
-    pub(crate) fn get(&self, id: &QueryId) -> Option<&Query> {
-        self.queries.get(id)
-    }
+    pub(crate) fn get(&self, id: &QueryId) -> Option<&Query> { unreachable!() 
+
+}
 
     /// Returns a mutablereference to a query with the given ID, if it is in the pool.
     pub(crate) fn get_mut(&mut self, id: &QueryId) -> Option<&mut Query> {
@@ -230,9 +230,9 @@ impl QueryPool {
 pub struct QueryId(usize);
 
 impl std::fmt::Display for QueryId {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// The configuration for queries in a `QueryPool`.
@@ -474,9 +474,9 @@ impl QueryStats {
     }
 
     /// Gets the total number of requests initiated by the query.
-    pub fn num_requests(&self) -> u32 {
-        self.requests
-    }
+    pub fn num_requests(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of successful requests.
     pub fn num_successes(&self) -> u32 {
@@ -484,17 +484,17 @@ impl QueryStats {
     }
 
     /// Gets the number of failed requests.
-    pub fn num_failures(&self) -> u32 {
-        self.failure
-    }
+    pub fn num_failures(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of pending requests.
     ///
     /// > **Note**: A query can finish while still having pending
     /// > requests, if the termination conditions are already met.
-    pub fn num_pending(&self) -> u32 {
-        self.requests - (self.success + self.failure)
-    }
+    pub fn num_pending(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the duration of the query.
     ///

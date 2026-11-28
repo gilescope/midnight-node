@@ -111,42 +111,42 @@ where
     A: AsULE + 'static,
     V: VarULE + ?Sized,
 {
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        let (sized_chunk, variable_chunk) = bytes
-            .split_at_checked(size_of::<A::ULE>())
-            .ok_or_else(|| UleError::length::<Self>(bytes.len()))?;
-        A::ULE::validate_bytes(sized_chunk)?;
-        V::validate_bytes(variable_chunk)?;
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
 
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        let (_sized_chunk, variable_chunk) = bytes.split_at_unchecked(size_of::<A::ULE>());
-        // Safety: variable_chunk is a valid V because of this function's precondition: bytes is a valid Self,
-        // and a valid Self contains a valid V after the space needed for A::ULE.
-        let variable_ref = V::from_bytes_unchecked(variable_chunk);
-        let variable_ptr: *const V = variable_ref;
 
-        // Safety: The DST of VarTupleULE is a pointer to the `sized` element and has a metadata
-        // equal to the metadata of the `variable` field (see "Representation" comments on the impl).
 
-        // We should use the pointer metadata APIs here when they are stable: https://github.com/rust-lang/rust/issues/81513
-        // For now we rely on all DST metadata being a usize.
 
-        // Extract metadata from V's DST
-        // Rust doesn't know that `&V` is a fat pointer so we have to use transmute_copy
-        assert_eq!(size_of::<*const V>(), size_of::<(*const u8, usize)>());
-        // Safety: We have asserted that the transmute Src and Dst are the same size. Furthermore,
-        // DST pointers are a pointer and usize length metadata
-        let (_v_ptr, metadata) = transmute_copy::<*const V, (*const u8, usize)>(&variable_ptr);
 
-        // Construct a new DST with the same metadata as V
-        assert_eq!(size_of::<*const Self>(), size_of::<(*const u8, usize)>());
-        // Safety: Same as above but in the other direction.
-        let composed_ptr =
-            transmute_copy::<(*const u8, usize), *const Self>(&(bytes.as_ptr(), metadata));
-        &*(composed_ptr)
-    }
+
+}
+
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // # Safety
@@ -160,23 +160,23 @@ where
     B: EncodeAsVarULE<V>,
     V: VarULE + ?Sized,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        size_of::<A::ULE>() + self.variable.encode_var_ule_len()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        // TODO: use split_first_chunk_mut in 1.77
-        let (sized_chunk, variable_chunk) = dst.split_at_mut(size_of::<A::ULE>());
-        sized_chunk.clone_from_slice([self.sized.to_unaligned()].as_bytes());
-        self.variable.encode_var_ule_write(variable_chunk);
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -186,9 +186,9 @@ where
     V: VarULE + ?Sized,
 {
     type Owned = Box<Self>;
-    fn to_owned(&self) -> Self::Owned {
-        crate::ule::encode_varule_to_box(self)
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 impl<'a, A, B, V> ZeroFrom<'a, VarTupleULE<A, V>> for VarTuple<A, B>
@@ -197,12 +197,12 @@ where
     V: VarULE + ?Sized,
     B: ZeroFrom<'a, V>,
 {
-    fn zero_from(other: &'a VarTupleULE<A, V>) -> Self {
-        VarTuple {
-            sized: AsULE::from_unaligned(other.sized),
-            variable: B::zero_from(&other.variable),
-        }
-    }
+    fn zero_from(other: &'a VarTupleULE<A, V>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -216,17 +216,17 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        if serializer.is_human_readable() {
-            let this = VarTuple {
-                sized: A::from_unaligned(self.sized),
-                variable: &self.variable,
-            };
-            this.serialize(serializer)
-        } else {
-            serializer.serialize_bytes(self.as_bytes())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -239,16 +239,16 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: serde::Deserializer<'de>,
-    {
-        if !deserializer.is_human_readable() {
-            let bytes = <&[u8]>::deserialize(deserializer)?;
-            VarTupleULE::<A, V>::parse_bytes(bytes).map_err(serde::de::Error::custom)
-        } else {
-            Err(serde::de::Error::custom(
-                "&VarTupleULE can only deserialize in zero-copy ways",
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "serde", feature = "alloc"))]
@@ -262,17 +262,17 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: serde::Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            let this = VarTuple::<A, Box<V>>::deserialize(deserializer)?;
-            Ok(crate::ule::encode_varule_to_box(&this))
-        } else {
-            // This branch should usually not be hit, since Cow-like use cases will hit the Deserialize impl for &'a TupleNVarULE instead.
+    { unreachable!() 
 
-            let deserialized = <&VarTupleULE<A, V>>::deserialize(deserializer)?;
-            Ok(deserialized.to_boxed())
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

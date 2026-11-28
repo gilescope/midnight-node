@@ -53,32 +53,32 @@ pub struct CoreDumpSection {
 
 impl CoreDumpSection {
     /// Create a new core dump section encoder
-    pub fn new(name: impl Into<String>) -> Self {
-        let name = name.into();
-        CoreDumpSection { name }
-    }
+    pub fn new(name: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// View the encoded section as a CustomSection.
-    fn as_custom<'a>(&'a self) -> CustomSection<'a> {
-        let mut data = vec![0];
-        self.name.encode(&mut data);
-        CustomSection {
-            name: "core".into(),
-            data: Cow::Owned(data),
-        }
-    }
+    fn as_custom<'a>(&'a self) -> CustomSection<'a> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Encode for CoreDumpSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.as_custom().encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for CoreDumpSection {
-    fn id(&self) -> u8 {
-        crate::core::SectionId::Custom as u8
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// The "coremodules" custom section for coredumps which lists the names of the
@@ -101,48 +101,48 @@ pub struct CoreDumpModulesSection {
 
 impl CoreDumpModulesSection {
     /// Create a new core dump modules section encoder.
-    pub fn new() -> Self {
-        CoreDumpModulesSection {
-            bytes: vec![],
-            num_added: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// View the encoded section as a CustomSection.
-    pub fn as_custom(&self) -> CustomSection<'_> {
-        let mut data = vec![];
-        self.num_added.encode(&mut data);
-        data.extend(self.bytes.iter().copied());
-        CustomSection {
-            name: "coremodules".into(),
-            data: Cow::Owned(data),
-        }
-    }
+    pub fn as_custom(&self) -> CustomSection<'_> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encode a module name into the section's bytes.
-    pub fn module(&mut self, module_name: impl AsRef<str>) -> &mut Self {
-        self.bytes.push(0x0);
-        module_name.as_ref().encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn module(&mut self, module_name: impl AsRef<str>) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// The number of modules that are encoded in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for CoreDumpModulesSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.as_custom().encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for CoreDumpModulesSection {
-    fn id(&self) -> u8 {
-        crate::core::SectionId::Custom as u8
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// The "coreinstances" section for the core dump
@@ -154,23 +154,23 @@ pub struct CoreDumpInstancesSection {
 
 impl CoreDumpInstancesSection {
     /// Create a new core dump instances section encoder.
-    pub fn new() -> Self {
-        CoreDumpInstancesSection {
-            bytes: vec![],
-            num_added: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// View the encoded section as a CustomSection.
-    pub fn as_custom(&self) -> CustomSection<'_> {
-        let mut data = vec![];
-        self.num_added.encode(&mut data);
-        data.extend(self.bytes.iter().copied());
-        CustomSection {
-            name: "coreinstances".into(),
-            data: Cow::Owned(data),
-        }
-    }
+    pub fn as_custom(&self) -> CustomSection<'_> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Encode an instance into the section's bytes.
     pub fn instance<M, G>(&mut self, module_index: u32, memories: M, globals: G) -> &mut Self
@@ -179,31 +179,31 @@ impl CoreDumpInstancesSection {
         <M as IntoIterator>::IntoIter: ExactSizeIterator,
         G: IntoIterator<Item = u32>,
         <G as IntoIterator>::IntoIter: ExactSizeIterator,
-    {
-        self.bytes.push(0x0);
-        module_index.encode(&mut self.bytes);
-        crate::encode_vec(memories, &mut self.bytes);
-        crate::encode_vec(globals, &mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The number of modules that are encoded in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for CoreDumpInstancesSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.as_custom().encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for CoreDumpInstancesSection {
-    fn id(&self) -> u8 {
-        crate::core::SectionId::Custom as u8
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A "corestack" custom section as described in the [tool-conventions
@@ -234,14 +234,14 @@ pub struct CoreDumpStackSection {
 
 impl CoreDumpStackSection {
     /// Create a new core dump stack section encoder.
-    pub fn new(name: impl Into<String>) -> Self {
-        let name = name.into();
-        CoreDumpStackSection {
-            frame_bytes: Vec::new(),
-            count: 0,
-            name,
-        }
-    }
+    pub fn new(name: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add a stack frame to this coredump stack section.
     pub fn frame<L, S>(
@@ -257,40 +257,40 @@ impl CoreDumpStackSection {
         <L as IntoIterator>::IntoIter: ExactSizeIterator,
         S: IntoIterator<Item = CoreDumpValue>,
         <S as IntoIterator>::IntoIter: ExactSizeIterator,
-    {
-        self.count += 1;
-        self.frame_bytes.push(0);
-        instanceidx.encode(&mut self.frame_bytes);
-        funcidx.encode(&mut self.frame_bytes);
-        codeoffset.encode(&mut self.frame_bytes);
-        crate::encode_vec(locals, &mut self.frame_bytes);
-        crate::encode_vec(stack, &mut self.frame_bytes);
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// View the encoded section as a CustomSection.
-    pub fn as_custom<'a>(&'a self) -> CustomSection<'a> {
-        let mut data = vec![0];
-        self.name.encode(&mut data);
-        self.count.encode(&mut data);
-        data.extend(&self.frame_bytes);
-        CustomSection {
-            name: "corestack".into(),
-            data: Cow::Owned(data),
-        }
-    }
+    pub fn as_custom<'a>(&'a self) -> CustomSection<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for CoreDumpStackSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.as_custom().encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for CoreDumpStackSection {
-    fn id(&self) -> u8 {
-        crate::core::SectionId::Custom as u8
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Local and stack values are encoded using one byte for the type (similar to
@@ -311,27 +311,27 @@ pub enum CoreDumpValue {
 }
 
 impl Encode for CoreDumpValue {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            CoreDumpValue::Missing => sink.push(0x01),
-            CoreDumpValue::I32(x) => {
-                sink.push(0x7F);
-                x.encode(sink);
-            }
-            CoreDumpValue::I64(x) => {
-                sink.push(0x7E);
-                x.encode(sink);
-            }
-            CoreDumpValue::F32(x) => {
-                sink.push(0x7D);
-                x.encode(sink);
-            }
-            CoreDumpValue::F64(x) => {
-                sink.push(0x7C);
-                x.encode(sink);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

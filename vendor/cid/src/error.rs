@@ -71,9 +71,9 @@ impl From<multihash::Error> for Error {
 }
 
 impl From<unsigned_varint::decode::Error> for Error {
-    fn from(_: unsigned_varint::decode::Error) -> Self {
-        Error::VarIntDecodeError
-    }
+    fn from(_: unsigned_varint::decode::Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

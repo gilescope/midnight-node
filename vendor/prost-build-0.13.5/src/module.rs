@@ -14,11 +14,11 @@ impl Module {
     where
         I: IntoIterator,
         I::Item: Into<String>,
-    {
-        Self {
-            components: parts.into_iter().map(|s| s.into()).collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Construct a module path from a Protobuf package name.
     ///
@@ -69,9 +69,9 @@ impl Module {
     }
 
     /// Whether the module's path contains any components.
-    pub fn is_empty(&self) -> bool {
-        self.components.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn part(&self, idx: usize) -> &str {
         self.components[idx].as_str()
@@ -79,15 +79,15 @@ impl Module {
 }
 
 impl fmt::Display for Module {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let mut parts = self.parts();
-        if let Some(first) = parts.next() {
-            f.write_str(first)?;
-        }
-        for part in parts {
-            f.write_str("::")?;
-            f.write_str(part)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

@@ -10,8 +10,8 @@ pub enum Result<T> {
 }
 
 /// Computes the diff between two slices.
-pub fn slice<'a, T: PartialEq>(left: &'a [T], right: &'a [T]) -> Vec<Result<&'a T>> {
-    do_diff(left, right, |t| t)
+pub fn slice<'a, T: PartialEq>(left: &'a [T], right: &'a [T]) -> Vec<Result<&'a T>> { unreachable!() 
+
 }
 
 /// Computes the diff between the lines of two strings.

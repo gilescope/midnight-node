@@ -37,9 +37,9 @@ impl CounterVec {
 		CounterVec
 	}
 	/// Sets label values, implementation is a `no op`.
-	pub fn with_label_values(&self, _label_values: &[&'static str]) -> &Self {
-		self
-	}
+	pub fn with_label_values(&self, _label_values: &[&'static str]) -> &Self { unreachable!() 
+
+}
 	/// Increment counter by value, implementation is a `no op`.
 	pub fn inc_by(&self, _: u64) {}
 	/// Increment counter, implementation is a `no op`.
@@ -71,6 +71,6 @@ impl Histogram {
 }
 
 /// Dummy implementation - always 0
-pub fn get_current_time() -> u128 {
-	0
+pub fn get_current_time() -> u128 { unreachable!() 
+
 }

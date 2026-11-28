@@ -20,33 +20,33 @@ impl Maestro {
     pub async fn lock_assets(
         &self,
         lock_body: LockBody,
-    ) -> Result<LockTransaction, Box<dyn Error>> {
-        let url = "/contracts/vesting/lock";
-        let resp = self.post(url, lock_body).await?;
-        let lock_transaction =
-            serde_json::from_str(&resp).map_err(|e| Box::new(e) as Box<dyn Error>)?;
-        Ok(lock_transaction)
-    }
+    ) -> Result<LockTransaction, Box<dyn Error>> { unreachable!() 
+
+
+
+
+
+}
 
     pub async fn state_of_vesting_assets(
         &self,
         beneficiary: &str,
-    ) -> Result<Vec<VestingState>, Box<dyn Error>> {
-        let url = format!("/contracts/vesting/state/{}", beneficiary);
-        let resp = self.get(&url).await?;
-        let vesting_states =
-            serde_json::from_str(&resp).map_err(|e| Box::new(e) as Box<dyn Error>)?;
-        Ok(vesting_states)
-    }
+    ) -> Result<Vec<VestingState>, Box<dyn Error>> { unreachable!() 
+
+
+
+
+
+}
 
     pub async fn collect_assets(
         &self,
         beneficiary: &str,
-    ) -> Result<CollectTransaction, Box<dyn Error>> {
-        let url = format!("/contracts/vesting/collect/{}", beneficiary);
-        let resp = self.post(&url, beneficiary).await?;
-        let collect_transaction =
-            serde_json::from_str(&resp).map_err(|e| Box::new(e) as Box<dyn Error>)?;
-        Ok(collect_transaction)
-    }
+    ) -> Result<CollectTransaction, Box<dyn Error>> { unreachable!() 
+
+
+
+
+
+}
 }

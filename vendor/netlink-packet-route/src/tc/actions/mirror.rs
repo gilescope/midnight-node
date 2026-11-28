@@ -102,9 +102,9 @@ buffer!(TcMirrorBuffer(TC_MIRRED_BUF_LEN) {
 });
 
 impl Emitable for TcMirror {
-    fn buffer_len(&self) -> usize {
-        TC_MIRRED_BUF_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut packet = TcMirrorBuffer::new(buffer);

@@ -21,21 +21,21 @@ pub struct DashSet<K, S = RandomState> {
 }
 
 impl<K: Eq + Hash + fmt::Debug, S: BuildHasher + Clone> fmt::Debug for DashSet<K, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&self.inner, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash + Clone, S: Clone> Clone for DashSet<K, S> {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, source: &Self) {
-        self.inner.clone_from(&source.inner)
-    }
+
+
+}
+
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+}
 }
 
 impl<K, S> Default for DashSet<K, S>
@@ -43,9 +43,9 @@ where
     K: Eq + Hash,
     S: Default + BuildHasher + Clone,
 {
-    fn default() -> Self {
-        Self::with_hasher(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash> DashSet<K, RandomState> {
@@ -59,9 +59,9 @@ impl<'a, K: 'a + Eq + Hash> DashSet<K, RandomState> {
     /// let games = DashSet::new();
     /// games.insert("Veloren");
     /// ```
-    pub fn new() -> Self {
-        Self::with_hasher(RandomState::default())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified starting capacity.
     ///
@@ -74,9 +74,9 @@ impl<'a, K: 'a + Eq + Hash> DashSet<K, RandomState> {
     /// numbers.insert(2);
     /// numbers.insert(8);
     /// ```
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self::with_capacity_and_hasher(capacity, RandomState::default())
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
@@ -92,9 +92,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// let games = DashSet::with_hasher(s);
     /// games.insert("Veloren");
     /// ```
-    pub fn with_hasher(hasher: S) -> Self {
-        Self::with_capacity_and_hasher(0, hasher)
-    }
+    pub fn with_hasher(hasher: S) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified starting capacity and hasher.
     ///
@@ -109,17 +109,17 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// numbers.insert(2);
     /// numbers.insert(8);
     /// ```
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self {
-        Self {
-            inner: DashMap::with_capacity_and_hasher(capacity, hasher),
-        }
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self { unreachable!() 
+
+
+
+}
 
     /// Hash a given item to produce a usize.
     /// Uses the provided or default HashBuilder.
-    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize {
-        self.inner.hash_usize(item)
-    }
+    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize { unreachable!() 
+
+}
 
     cfg_if! {
         if #[cfg(feature = "raw-api")] {
@@ -201,9 +201,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// let set = DashSet::new();
     /// set.insert("I am the key!");
     /// ```
-    pub fn insert(&self, key: K) -> bool {
-        self.inner.insert(key, ()).is_none()
-    }
+    pub fn insert(&self, key: K) -> bool { unreachable!() 
+
+}
 
     /// Removes an entry from the map, returning the key if it existed in the map.
     ///
@@ -220,9 +220,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.inner.remove(key).map(|(k, _)| k)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes an entry from the set, returning the key
     /// if the entry existed and the provided conditional function returned true.
@@ -247,10 +247,10 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        // TODO: Don't create another closure around f
-        self.inner.remove_if(key, |k, _| f(k)).map(|(k, _)| k)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Creates an iterator over a DashMap yielding immutable references.
     ///
@@ -263,11 +263,11 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// words.insert("hello");
     /// assert_eq!(words.iter().count(), 1);
     /// ```
-    pub fn iter(&'a self) -> Iter<'a, K, S, DashMap<K, (), S>> {
-        let iter = self.inner.iter();
+    pub fn iter(&'a self) -> Iter<'a, K, S, DashMap<K, (), S>> { unreachable!() 
 
-        Iter::new(iter)
-    }
+
+
+}
 
     /// Get a reference to an entry in the set
     ///
@@ -284,14 +284,14 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.inner.get(key).map(Ref::new)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove excess capacity to reduce memory usage.
-    pub fn shrink_to_fit(&self) {
-        self.inner.shrink_to_fit()
-    }
+    pub fn shrink_to_fit(&self) { unreachable!() 
+
+}
 
     /// Retain elements that whose predicates return true
     /// and discard elements whose predicates return false.
@@ -308,9 +308,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// people.retain(|name| name.contains('i'));
     /// assert_eq!(people.len(), 2);
     /// ```
-    pub fn retain(&self, mut f: impl FnMut(&K) -> bool) {
-        self.inner.retain(|k, _| f(k))
-    }
+    pub fn retain(&self, mut f: impl FnMut(&K) -> bool) { unreachable!() 
+
+}
 
     /// Fetches the total number of keys stored in the set.
     ///
@@ -325,9 +325,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// people.insert("Charlie");
     /// assert_eq!(people.len(), 3);
     /// ```
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Checks if the set is empty or not.
     ///
@@ -339,9 +339,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// let map = DashSet::<()>::new();
     /// assert!(map.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Removes all keys in the set.
     ///
@@ -356,14 +356,14 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     /// people.clear();
     /// assert!(people.is_empty());
     /// ```
-    pub fn clear(&self) {
-        self.inner.clear()
-    }
+    pub fn clear(&self) { unreachable!() 
+
+}
 
     /// Returns how many keys the set can store without reallocating.
-    pub fn capacity(&self) -> usize {
-        self.inner.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Checks if the set contains a specific key.
     ///
@@ -380,9 +380,9 @@ impl<'a, K: 'a + Eq + Hash, S: BuildHasher + Clone> DashSet<K, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.inner.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> IntoIterator for DashSet<K, S> {
@@ -390,27 +390,27 @@ impl<K: Eq + Hash, S: BuildHasher + Clone> IntoIterator for DashSet<K, S> {
 
     type IntoIter = OwningIter<K, S>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        OwningIter::new(self.inner.into_iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> Extend<K> for DashSet<K, S> {
-    fn extend<T: IntoIterator<Item = K>>(&mut self, iter: T) {
-        let iter = iter.into_iter().map(|k| (k, ()));
+    fn extend<T: IntoIterator<Item = K>>(&mut self, iter: T) { unreachable!() 
 
-        self.inner.extend(iter)
-    }
+
+
+}
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone + Default> FromIterator<K> for DashSet<K, S> {
-    fn from_iter<I: IntoIterator<Item = K>>(iter: I) -> Self {
-        let mut set = DashSet::default();
+    fn from_iter<I: IntoIterator<Item = K>>(iter: I) -> Self { unreachable!() 
 
-        set.extend(iter);
 
-        set
-    }
+
+
+
+}
 }
 
 #[cfg(test)]

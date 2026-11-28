@@ -14,9 +14,9 @@ where
     S: Positioned,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        self.stream.position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<S, U> ResetStream for Stream<S, U>
@@ -26,14 +26,14 @@ where
     type Checkpoint = S::Checkpoint;
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.stream.checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        self.stream.reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }
 
 impl<S, U> StreamOnce for Stream<S, U>
@@ -46,13 +46,13 @@ where
     type Error = S::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> {
-        self.stream.uncons()
-    }
+    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        self.stream.is_partial()
-    }
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S, U> RangeStreamOnce for Stream<S, U>
@@ -60,32 +60,32 @@ where
     S: RangeStreamOnce,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.stream.uncons_range(size)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.stream.uncons_while(f)
-    }
+    { unreachable!() 
+
+}
 
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.stream.uncons_while1(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.stream.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn range(&self) -> Self::Range {
-        self.stream.range()
-    }
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }

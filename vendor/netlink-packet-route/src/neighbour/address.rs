@@ -52,22 +52,22 @@ impl Emitable for NeighbourAddress {
 }
 
 impl From<IpAddr> for NeighbourAddress {
-    fn from(v: IpAddr) -> Self {
-        match v {
-            IpAddr::V4(a) => a.into(),
-            IpAddr::V6(a) => a.into(),
-        }
-    }
+    fn from(v: IpAddr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Ipv4Addr> for NeighbourAddress {
-    fn from(v: Ipv4Addr) -> Self {
-        Self::Inet(v)
-    }
+    fn from(v: Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for NeighbourAddress {
-    fn from(v: Ipv6Addr) -> Self {
-        Self::Inet6(v)
-    }
+    fn from(v: Ipv6Addr) -> Self { unreachable!() 
+
+}
 }

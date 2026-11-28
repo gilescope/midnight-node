@@ -18,13 +18,13 @@ pub struct RingResolver;
 
 #[cfg(feature = "ring")]
 impl CryptoResolver for RingResolver {
-    fn resolve_rng(&self) -> Option<Box<dyn Random>> {
-        Some(Box::new(RingRng::default()))
-    }
+    fn resolve_rng(&self) -> Option<Box<dyn Random>> { unreachable!() 
 
-    fn resolve_dh(&self, _choice: &DHChoice) -> Option<Box<dyn Dh>> {
-        None
-    }
+}
+
+    fn resolve_dh(&self, _choice: &DHChoice) -> Option<Box<dyn Dh>> { unreachable!() 
+
+}
 
     fn resolve_hash(&self, choice: &HashChoice) -> Option<Box<dyn Hash>> {
         match *choice {
@@ -49,27 +49,27 @@ struct RingRng {
 }
 
 impl Default for RingRng {
-    fn default() -> Self {
-        Self { rng: SystemRandom::new() }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl rand_core::RngCore for RingRng {
-    fn next_u32(&mut self) -> u32 {
-        rand_core::impls::next_u32_via_fill(self)
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
 
-    fn next_u64(&mut self) -> u64 {
-        rand_core::impls::next_u64_via_fill(self)
-    }
+}
 
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        self.try_fill_bytes(dest).unwrap();
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
 
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> {
-        self.rng.fill(dest).map_err(|e| rand_core::Error::new(e))
-    }
+}
+
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
+
+}
+
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> { unreachable!() 
+
+}
 }
 
 impl rand_core::CryptoRng for RingRng {}

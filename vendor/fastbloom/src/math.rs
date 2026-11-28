@@ -1,47 +1,47 @@
 #[cfg(feature = "std")]
 #[inline]
-pub(crate) fn ln(x: f64) -> f64 {
-    x.ln()
+pub(crate) fn ln(x: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(not(feature = "std"))]
 #[inline]
-pub(crate) fn ln(x: f64) -> f64 {
-    libm::log(x)
+pub(crate) fn ln(x: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(feature = "std")]
 #[inline]
-pub(crate) fn ceil(x: f64) -> f64 {
-    x.ceil()
+pub(crate) fn ceil(x: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(not(feature = "std"))]
 #[inline]
-pub(crate) fn ceil(x: f64) -> f64 {
-    libm::ceil(x)
+pub(crate) fn ceil(x: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(feature = "std")]
 #[inline]
-pub(crate) fn pow(b: f64, p: f64) -> f64 {
-    b.powf(p)
+pub(crate) fn pow(b: f64, p: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(not(feature = "std"))]
 #[inline]
-pub(crate) fn pow(b: f64, p: f64) -> f64 {
-    libm::pow(b, p)
+pub(crate) fn pow(b: f64, p: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(feature = "std")]
 #[inline]
-pub(crate) fn round(x: f64) -> f64 {
-    x.round()
+pub(crate) fn round(x: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(not(feature = "std"))]
 #[inline]
-pub(crate) fn round(x: f64) -> f64 {
-    libm::round(x)
+pub(crate) fn round(x: f64) -> f64 { unreachable!() 
+
 }

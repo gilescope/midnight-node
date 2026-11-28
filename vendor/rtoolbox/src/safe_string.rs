@@ -58,7 +58,7 @@ impl Into<SafeString> for String {
 }
 
 impl<'a> Into<SafeString> for &'a str {
-    fn into(self) -> SafeString {
-        self.to_string().into()
-    }
+    fn into(self) -> SafeString { unreachable!() 
+
+}
 }

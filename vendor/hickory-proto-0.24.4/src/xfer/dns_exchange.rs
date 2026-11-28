@@ -44,12 +44,12 @@ impl DnsExchange {
     pub fn from_stream<S, TE>(stream: S) -> (Self, DnsExchangeBackground<S, TE>)
     where
         S: DnsRequestSender + 'static + Send + Unpin,
-    {
-        let (sender, outbound_messages) = mpsc::channel(CHANNEL_BUFFER_SIZE);
-        let message_sender = BufDnsRequestStreamHandle { sender };
+    { unreachable!() 
 
-        Self::from_stream_with_receiver(stream, outbound_messages, message_sender)
-    }
+
+
+
+}
 
     /// Wraps a stream where a sender and receiver have already been established
     pub fn from_stream_with_receiver<S, TE>(
@@ -90,9 +90,9 @@ impl DnsExchange {
         F: Future<Output = Result<S, ProtoError>> + 'static + Send + Unpin,
         S: DnsRequestSender + 'static + Send + Unpin,
         TE: Time + Unpin,
-    {
-        DnsExchangeConnect(DnsExchangeConnectInner::Error(error))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Clone for DnsExchange {

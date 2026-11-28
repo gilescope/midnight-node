@@ -22,10 +22,10 @@ pub struct AuthorityComponents<'a> {
 
 impl<'a> AuthorityComponents<'a> {
     /// Creates a new `AuthorityComponents` from the IRI.
-    pub fn from_iri<S: Spec>(iri: &'a RiReferenceStr<S>) -> Option<Self> {
-        iri.authority_str()
-            .map(trusted_parser::authority::decompose_authority)
-    }
+    pub fn from_iri<S: Spec>(iri: &'a RiReferenceStr<S>) -> Option<Self> { unreachable!() 
+
+
+}
 
     /// Creates a new `AuthorityComponents` from the IRI, and return it with authority offset.
     ///
@@ -36,50 +36,50 @@ impl<'a> AuthorityComponents<'a> {
     /// cause undefined behavior).
     #[cfg(feature = "alloc")]
     #[must_use]
-    pub(crate) fn from_iri_get_offset(iri: &'a str) -> Option<(Self, usize)> {
-        let (authority_str, offset) = trusted_parser::extract_authority_and_offset(iri)?;
-        let components = trusted_parser::authority::decompose_authority(authority_str);
-        Some((components, offset))
-    }
+    pub(crate) fn from_iri_get_offset(iri: &'a str) -> Option<(Self, usize)> { unreachable!() 
+
+
+
+}
 
     /// Returns the `userinfo` part, excluding the following `@`.
     #[must_use]
-    pub fn userinfo(&self) -> Option<&'a str> {
-        let userinfo_at = self.host_start.checked_sub(1)?;
-        debug_assert_eq!(self.authority.as_bytes()[userinfo_at], b'@');
-        Some(&self.authority[..userinfo_at])
-    }
+    pub fn userinfo(&self) -> Option<&'a str> { unreachable!() 
+
+
+
+}
 
     /// Returns the `host` part.
     #[inline]
     #[must_use]
-    pub fn host(&self) -> &'a str {
-        // NOTE: RFC 6874 support may need the internal logic to change.
-        &self.authority[self.host_start..self.host_end]
-    }
+    pub fn host(&self) -> &'a str { unreachable!() 
+
+
+}
 
     /// Returns the `host` part if it matches `reg-name` (i.e., looks like a domain name).
     #[inline]
     #[must_use]
-    pub fn reg_name(&self) -> Option<&'a str> {
-        let host = self.host();
-        if trusted_parser::authority::is_host_reg_name(host) {
-            Some(host)
-        } else {
-            None
-        }
-    }
+    pub fn reg_name(&self) -> Option<&'a str> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the `port` part, excluding the leading `:`.
     #[must_use]
-    pub fn port(&self) -> Option<&'a str> {
-        if self.host_end == self.authority.len() {
-            return None;
-        }
-        let port_colon = self.host_end;
-        debug_assert_eq!(self.authority.as_bytes()[port_colon], b':');
-        Some(&self.authority[(port_colon + 1)..])
-    }
+    pub fn port(&self) -> Option<&'a str> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

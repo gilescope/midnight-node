@@ -45,23 +45,23 @@ where
 	L: for<'a> tower::Layer<RpcService>,
 	<L as tower::Layer<RpcService>>::Service: Send + Sync + 'static,
 	for<'a> <L as tower::Layer<RpcService>>::Service: RpcServiceT<'a>,
-{
-	let ServerConfig { max_response_body_size, batch_requests_config, max_request_body_size, .. } = server_cfg;
+{ unreachable!() 
 
-	let rpc_service = rpc_service.service(RpcService::new(
-		methods.into(),
-		max_response_body_size as usize,
-		conn.conn_id.into(),
-		RpcServiceCfg::OnlyCalls,
-	));
 
-	let rp =
-		call_with_service(request, batch_requests_config, max_request_body_size, rpc_service, max_response_body_size)
-			.await;
 
-	drop(conn);
 
-	rp
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Make JSON-RPC HTTP call with a service [`RpcServiceT`]

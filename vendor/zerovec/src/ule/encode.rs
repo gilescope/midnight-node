@@ -69,59 +69,59 @@ pub unsafe trait EncodeAsVarULE<T: VarULE + ?Sized> {
     fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R;
 
     /// Return the length, in bytes, of the corresponding [`VarULE`] type
-    fn encode_var_ule_len(&self) -> usize {
-        self.encode_var_ule_as_slices(|slices| slices.iter().map(|s| s.len()).sum())
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Write the corresponding [`VarULE`] type to the `dst` buffer. `dst` should
     /// be the size of [`Self::encode_var_ule_len()`]
-    fn encode_var_ule_write(&self, mut dst: &mut [u8]) {
-        debug_assert_eq!(self.encode_var_ule_len(), dst.len());
-        self.encode_var_ule_as_slices(move |slices| {
-            #[expect(clippy::indexing_slicing)] // by debug_assert
-            for slice in slices {
-                dst[..slice.len()].copy_from_slice(slice);
-                dst = &mut dst[slice.len()..];
-            }
-        });
-    }
+    fn encode_var_ule_write(&self, mut dst: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Given an [`EncodeAsVarULE`] type `S`, encode it into a `Box<T>`
 ///
 /// This is primarily useful for generating `Deserialize` impls for [`VarULE`] types
 #[cfg(feature = "alloc")]
-pub fn encode_varule_to_box<S: EncodeAsVarULE<T> + ?Sized, T: VarULE + ?Sized>(x: &S) -> Box<T> {
-    // zero-fill the vector to avoid uninitialized data UB
-    let mut vec: Vec<u8> = vec![0; x.encode_var_ule_len()];
-    x.encode_var_ule_write(&mut vec);
-    let boxed = core::mem::ManuallyDrop::new(vec.into_boxed_slice());
-    unsafe {
-        // Safety: `ptr` is a box, and `T` is a VarULE which guarantees it has the same memory layout as `[u8]`
-        // and can be recouped via from_bytes_unchecked()
-        let ptr: *mut T = T::from_bytes_unchecked(&boxed) as *const T as *mut T;
+pub fn encode_varule_to_box<S: EncodeAsVarULE<T> + ?Sized, T: VarULE + ?Sized>(x: &S) -> Box<T> { unreachable!() 
 
-        // Safety: we can construct an owned version since we have mem::forgotten the older owner
-        Box::from_raw(ptr)
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for T {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for &'_ T {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for &'_ &'_ T {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -129,37 +129,37 @@ unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for Cow<'_, T>
 where
     T: ToOwned,
 {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self.as_ref())])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for Box<T> {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 unsafe impl<T: VarULE + ?Sized> EncodeAsVarULE<T> for &'_ Box<T> {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[T::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 unsafe impl EncodeAsVarULE<str> for String {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[self.as_bytes()])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 unsafe impl EncodeAsVarULE<str> for &'_ String {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[self.as_bytes()])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 // Note: This impl could technically use `T: AsULE`, but we want users to prefer `ZeroSlice<T>`
@@ -169,34 +169,34 @@ unsafe impl<T> EncodeAsVarULE<[T]> for Vec<T>
 where
     T: ULE,
 {
-    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R {
-        cb(&[<[T] as VarULE>::as_bytes(self)])
-    }
+    fn encode_var_ule_as_slices<R>(&self, cb: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+}
 }
 
 unsafe impl<T> EncodeAsVarULE<ZeroSlice<T>> for &'_ [T]
 where
     T: AsULE + 'static,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.len() * size_of::<T::ULE>()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
 
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        #[allow(non_snake_case)]
-        let S = size_of::<T::ULE>();
-        debug_assert_eq!(self.len() * S, dst.len());
-        for (item, ref mut chunk) in self.iter().zip(dst.chunks_mut(S)) {
-            let ule = item.to_unaligned();
-            chunk.copy_from_slice(ULE::slice_as_bytes(slice::from_ref(&ule)));
-        }
-    }
+}
+
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -204,40 +204,40 @@ unsafe impl<T> EncodeAsVarULE<ZeroSlice<T>> for Vec<T>
 where
     T: AsULE + 'static,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.as_slice().encode_var_ule_len()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        self.as_slice().encode_var_ule_write(dst)
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 unsafe impl<T> EncodeAsVarULE<ZeroSlice<T>> for ZeroVec<'_, T>
 where
     T: AsULE + 'static,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.as_bytes().len()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
 
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        debug_assert_eq!(self.as_bytes().len(), dst.len());
-        dst.copy_from_slice(self.as_bytes());
-    }
+}
+
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+
+}
 }
 
 unsafe impl<T, E, F> EncodeAsVarULE<VarZeroSlice<T, F>> for &'_ [E]
@@ -246,19 +246,19 @@ where
     E: EncodeAsVarULE<T>,
     F: VarZeroVecFormat,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unimplemented!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[expect(clippy::unwrap_used)] // TODO(#1410): Rethink length errors in VZV.
-    fn encode_var_ule_len(&self) -> usize {
-        crate::varzerovec::components::compute_serializable_len::<T, E, F>(self).unwrap() as usize
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
 
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        crate::varzerovec::components::write_serializable_bytes::<T, E, F>(self, dst)
-    }
+}
+
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -268,20 +268,20 @@ where
     E: EncodeAsVarULE<T>,
     F: VarZeroVecFormat,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        <_ as EncodeAsVarULE<VarZeroSlice<T, F>>>::encode_var_ule_len(&self.as_slice())
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        <_ as EncodeAsVarULE<VarZeroSlice<T, F>>>::encode_var_ule_write(&self.as_slice(), dst)
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 unsafe impl<T, F> EncodeAsVarULE<VarZeroSlice<T, F>> for VarZeroVec<'_, T, F>
@@ -289,21 +289,21 @@ where
     T: VarULE + ?Sized,
     F: VarZeroVecFormat,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.as_bytes().len()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        debug_assert_eq!(self.as_bytes().len(), dst.len());
-        dst.copy_from_slice(self.as_bytes());
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

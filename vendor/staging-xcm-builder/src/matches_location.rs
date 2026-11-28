@@ -26,21 +26,21 @@ use xcm::latest::{InteriorLocation, Location, NetworkId};
 /// `InteriorLocation` if starts with the provided type `T`.
 pub struct StartsWith<T, L = Location>(core::marker::PhantomData<(T, L)>);
 impl<T: Get<L>, L: TryInto<Location> + Clone> Contains<L> for StartsWith<T, L> {
-	fn contains(location: &L) -> bool {
-		let latest_location: Location = if let Ok(location) = (*location).clone().try_into() {
-			location
-		} else {
-			return false;
-		};
-		let latest_t =
-			if let Ok(location) = T::get().try_into() { location } else { return false };
-		latest_location.starts_with(&latest_t)
-	}
+	fn contains(location: &L) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 impl<T: Get<InteriorLocation>> Contains<InteriorLocation> for StartsWith<T> {
-	fn contains(t: &InteriorLocation) -> bool {
-		t.starts_with(&T::get())
-	}
+	fn contains(t: &InteriorLocation) -> bool { unreachable!() 
+
+}
 }
 
 /// An implementation of `Contains` that checks for `Location` or
@@ -48,14 +48,14 @@ impl<T: Get<InteriorLocation>> Contains<InteriorLocation> for StartsWith<T> {
 /// `T`.
 pub struct StartsWithExplicitGlobalConsensus<T>(core::marker::PhantomData<T>);
 impl<T: Get<NetworkId>> Contains<Location> for StartsWithExplicitGlobalConsensus<T> {
-	fn contains(location: &Location) -> bool {
-		matches!(location.interior().global_consensus(), Ok(requested_network) if requested_network.eq(&T::get()))
-	}
+	fn contains(location: &Location) -> bool { unreachable!() 
+
+}
 }
 impl<T: Get<NetworkId>> Contains<InteriorLocation> for StartsWithExplicitGlobalConsensus<T> {
-	fn contains(location: &InteriorLocation) -> bool {
-		matches!(location.global_consensus(), Ok(requested_network) if requested_network.eq(&T::get()))
-	}
+	fn contains(location: &InteriorLocation) -> bool { unreachable!() 
+
+}
 }
 
 /// An adapter implementation of `MaybeEquivalence` which can convert between the latest `Location`
@@ -64,11 +64,11 @@ pub struct WithLatestLocationConverter<Target>(PhantomData<Target>);
 impl<Target: TryInto<Location> + TryFrom<Location> + Clone> MaybeEquivalence<Location, Target>
 	for WithLatestLocationConverter<Target>
 {
-	fn convert(old: &Location) -> Option<Target> {
-		(*old).clone().try_into().ok()
-	}
+	fn convert(old: &Location) -> Option<Target> { unreachable!() 
 
-	fn convert_back(new: &Target) -> Option<Location> {
-		new.clone().try_into().ok()
-	}
+}
+
+	fn convert_back(new: &Target) -> Option<Location> { unreachable!() 
+
+}
 }

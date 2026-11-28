@@ -366,20 +366,20 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        // `this` here designates the `LengthDelimited`.
-        let mut this = self.project().inner;
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-        // We need to flush any data previously written with the `LengthDelimited`.
-        match LengthDelimited::poll_write_buffer(this.as_mut(), cx) {
-            Poll::Ready(Ok(())) => {}
-            Poll::Ready(Err(err)) => return Poll::Ready(Err(err)),
-            Poll::Pending => return Poll::Pending,
-        }
-        debug_assert!(this.write_buffer.is_empty());
 
-        this.project().inner.poll_write_vectored(cx, bufs)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

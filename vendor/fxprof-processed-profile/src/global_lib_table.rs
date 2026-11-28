@@ -17,47 +17,47 @@ pub struct GlobalLibTable {
 }
 
 impl GlobalLibTable {
-    pub fn new() -> Self {
-        Self {
-            all_libs: Vec::new(),
-            used_libs: Vec::new(),
-            lib_map: FastHashMap::default(),
-            used_lib_map: FastHashMap::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn handle_for_lib(&mut self, lib: LibraryInfo) -> LibraryHandle {
-        let all_libs = &mut self.all_libs;
-        *self.lib_map.entry(lib.clone()).or_insert_with(|| {
-            let handle = LibraryHandle(all_libs.len());
-            all_libs.push(lib);
-            handle
-        })
-    }
 
-    pub fn set_lib_symbol_table(&mut self, library: LibraryHandle, symbol_table: Arc<SymbolTable>) {
-        self.all_libs[library.0].symbol_table = Some(symbol_table);
-    }
 
-    pub fn index_for_used_lib(&mut self, lib_handle: LibraryHandle) -> GlobalLibIndex {
-        let used_libs = &mut self.used_libs;
-        *self.used_lib_map.entry(lib_handle).or_insert_with(|| {
-            let index = GlobalLibIndex(used_libs.len());
-            used_libs.push(lib_handle);
-            index
-        })
-    }
 
-    pub fn get_lib(&self, index: GlobalLibIndex) -> Option<&LibraryInfo> {
-        let handle = self.used_libs.get(index.0)?;
-        self.all_libs.get(handle.0)
-    }
+
+
+}
+
+    pub fn handle_for_lib(&mut self, lib: LibraryInfo) -> LibraryHandle { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn set_lib_symbol_table(&mut self, library: LibraryHandle, symbol_table: Arc<SymbolTable>) { unreachable!() 
+
+}
+
+    pub fn index_for_used_lib(&mut self, lib_handle: LibraryHandle) -> GlobalLibIndex { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn get_lib(&self, index: GlobalLibIndex) -> Option<&LibraryInfo> { unreachable!() 
+
+
+}
 }
 
 impl Serialize for GlobalLibTable {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.collect_seq(self.used_libs.iter().map(|handle| &self.all_libs[handle.0]))
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 /// An index for a *used* library, i.e. a library for which there exists at
@@ -66,9 +66,9 @@ impl Serialize for GlobalLibTable {
 pub struct GlobalLibIndex(usize);
 
 impl Serialize for GlobalLibIndex {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_u32(self.0 as u32)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 /// The handle for a library, obtained from [`Profile::add_lib`](crate::Profile::add_lib).

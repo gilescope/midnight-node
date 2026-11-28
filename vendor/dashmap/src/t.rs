@@ -116,19 +116,19 @@ pub trait Map<'a, K: 'a + Eq + Hash, V: 'a, S: 'a + Clone + BuildHasher> {
     fn _hasher(&self) -> S;
 
     // provided
-    fn _clear(&self) {
-        self._retain(|_, _| false)
-    }
+    fn _clear(&self) { unreachable!() 
+
+}
 
     fn _contains_key<Q>(&'a self, key: &Q) -> bool
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._get(key).is_some()
-    }
+    { unreachable!() 
 
-    fn _is_empty(&self) -> bool {
-        self._len() == 0
-    }
+}
+
+    fn _is_empty(&self) -> bool { unreachable!() 
+
+}
 }

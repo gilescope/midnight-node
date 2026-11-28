@@ -116,12 +116,12 @@ impl_primitive_trie_value!(char, CharTryFromError);
 /// stops short of that functionality, and instead leaves the non-null trie value
 /// untouched. This is equivalent to having a `ValueFilter` function that is the
 /// identity function.
-fn maybe_filter_value<T: TrieValue>(value: T, trie_null_value: T, null_value: T) -> T {
-    if value == trie_null_value {
-        null_value
-    } else {
-        value
-    }
+fn maybe_filter_value<T: TrieValue>(value: T, trie_null_value: T, null_value: T) -> T { unreachable!() 
+
+
+
+
+
 }
 
 /// This struct represents a de-serialized [`CodePointTrie`] that was exported from
@@ -215,15 +215,15 @@ pub struct CodePointTrieHeader {
 impl TryFrom<u8> for TrieType {
     type Error = Error;
 
-    fn try_from(trie_type_int: u8) -> Result<TrieType, Error> {
-        match trie_type_int {
-            0 => Ok(TrieType::Fast),
-            1 => Ok(TrieType::Small),
-            _ => Err(Error::FromDeserialized {
-                reason: "Cannot parse value for trie_type",
-            }),
-        }
-    }
+    fn try_from(trie_type_int: u8) -> Result<TrieType, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // Helper macro that turns arithmetic into wrapping-in-release, checked-in-debug arithmetic
@@ -297,17 +297,17 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
         header: CodePointTrieHeader,
         index: ZeroVec<'trie, u16>,
         data: ZeroVec<'trie, T>,
-    ) -> Result<CodePointTrie<'trie, T>, Error> {
-        let error_value = Self::validate_fields(&header, &index, &data)?;
-        // Field invariants upheld: Checked by `validate_fields` above.
-        let trie: CodePointTrie<'trie, T> = CodePointTrie {
-            header,
-            index,
-            data,
-            error_value,
-        };
-        Ok(trie)
-    }
+    ) -> Result<CodePointTrie<'trie, T>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks the invariant on the fields that fast-path access relies on for
     /// safety in order to omit slice bound checks and upon success returns the
@@ -322,103 +322,103 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
         header: &CodePointTrieHeader,
         index: &ZeroSlice<u16>,
         data: &ZeroSlice<T>,
-    ) -> Result<T, Error> {
-        let error_value = data.last().ok_or(Error::EmptyDataVector)?;
+    ) -> Result<T, Error> { unreachable!() 
 
-        // `CodePointTrie` lookup has two stages: fast and small (the trie types
-        // are also fast and small; they affect where the boundary between fast
-        // and small lookups is).
-        //
-        // The length requirements for `index` and `data` are checked here only
-        // for the fast lookup case so that the fast lookup can omit bound checks
-        // at the time of access. In the small lookup case, bounds are checked at
-        // the time of access.
-        //
-        // The fast lookup happens on the prefixes of `index` and `data` with
-        // more items for the small lookup case afterwards. The check here
-        // only looks at the prefixes relevant to the fast case.
-        //
-        // In the fast lookup case, the bits of the of the code point are
-        // partitioned into a bit prefix and a bit suffix. First, a value
-        // is read from `index` by indexing into it using the bit prefix.
-        // Then `data` is accessed by the value just read from `index` plus
-        // the bit suffix.
-        //
-        // Therefore, the length of `index` needs to accommodate access
-        // by the maximum possible bit prefix, and the length of `data`
-        // needs to accommodate access by the largest value stored in the part
-        // of `data` reachable by the bit prefix plus the maximum possible bit
-        // suffix.
-        //
-        // The maximum possible bit prefix depends on the trie type.
 
-        // The maximum code point that can be used for fast-path access:
-        let fast_max = match header.trie_type {
-            TrieType::Fast => FAST_TYPE_FAST_INDEXING_MAX,
-            TrieType::Small => SMALL_TYPE_FAST_INDEXING_MAX,
-        };
-        // Keep only the prefix bits:
-        let max_bit_prefix = fast_max >> FAST_TYPE_SHIFT;
-        // Attempt slice the part of `index` that the fast path can index into.
-        // Since `max_bit_prefix` is the largest possible value used for
-        // indexing (inclusive bound), we need to add one to get the exclusive
-        // bound, which is what `get_subslice` wants.
-        let fast_index = index
-            .get_subslice(0..(max_bit_prefix as usize) + 1)
-            .ok_or(Error::IndexTooShortForFastAccess)?;
-        // Invariant upheld for `index`: If we got this far, the length of `index`
-        // satisfies its length invariant on the assumption that `header.trie_type`
-        // will not change subsequently.
 
-        // Now find the largest offset in the part of `index` reachable by the
-        // bit prefix. `max` can never actually return `None`, since we already
-        // know the slice isn't empty. Hence, reusing the error kind instead of
-        // minting a new one for this check.
-        let max_offset = fast_index
-            .iter()
-            .max()
-            .ok_or(Error::IndexTooShortForFastAccess)?;
-        // `FAST_TYPE_DATA_MASK` is the maximum possible bit suffix, since the
-        // maximum is when all the bits in the suffix are set, and the mask
-        // has that many bits set.
-        if (max_offset) as usize + (FAST_TYPE_DATA_MASK as usize) >= data.len() {
-            return Err(Error::DataTooShortForFastAccess);
-        }
 
-        // Invariant upheld for `data`: If we got this far, the length of `data`
-        // satisfies `data`'s length invariant on the assumption that the contents
-        // of `fast_index` subslice of `index` and `header.trie_type` will not
-        // change subsequently.
 
-        Ok(error_value)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Turns this trie into a version whose trie type is encoded in the Rust type.
     #[inline]
-    pub fn to_typed(self) -> Typed<FastCodePointTrie<'trie, T>, SmallCodePointTrie<'trie, T>> {
-        match self.header.trie_type {
-            TrieType::Fast => Typed::Fast(FastCodePointTrie { inner: self }),
-            TrieType::Small => Typed::Small(SmallCodePointTrie { inner: self }),
-        }
-    }
+    pub fn to_typed(self) -> Typed<FastCodePointTrie<'trie, T>, SmallCodePointTrie<'trie, T>> { unreachable!() 
+
+
+
+
+}
 
     /// Obtains a reference to this trie as a Rust type that encodes the trie type in the Rust type.
     #[inline]
     pub fn as_typed_ref(
         &self,
-    ) -> Typed<&FastCodePointTrie<'trie, T>, &SmallCodePointTrie<'trie, T>> {
-        // SAFETY: `FastCodePointTrie` and `SmallCodePointTrie` are `repr(transparent)`
-        // with `CodePointTrie`, so transmuting between the references is OK when the
-        // actual trie type agrees with the semantics of the typed wrapper.
-        match self.header.trie_type {
-            TrieType::Fast => Typed::Fast(unsafe {
-                &*(self as *const CodePointTrie<'trie, T> as *const FastCodePointTrie<'trie, T>)
-            }),
-            TrieType::Small => Typed::Small(unsafe {
-                &*(self as *const CodePointTrie<'trie, T> as *const SmallCodePointTrie<'trie, T>)
-            }),
-        }
-    }
+    ) -> Typed<&FastCodePointTrie<'trie, T>, &SmallCodePointTrie<'trie, T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the position in the data array containing the trie's stored
     /// error value.
@@ -520,19 +520,19 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     /// array for each block of code points in [0, `fastMax`), which in
     /// turn guarantees that those code points are represented and only need 1
     /// lookup.
-    fn fast_index(&self, code_point: u32) -> u32 {
-        let index_array_pos: u32 = code_point >> FAST_TYPE_SHIFT;
-        let index_array_val: u16 =
-            if let Some(index_array_val) = self.index.get(index_array_pos as usize) {
-                index_array_val
-            } else {
-                return self.trie_error_val_index();
-            };
-        let masked_cp = code_point & FAST_TYPE_DATA_MASK;
-        let index_array_val = index_array_val as u32;
-        let fast_index_val: u32 = w!(index_array_val + masked_cp);
-        fast_index_val
-    }
+    fn fast_index(&self, code_point: u32) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value that is associated with `code_point` in this [`CodePointTrie`]
     /// if `code_point` uses fast-path lookup or `None` if `code_point`
@@ -772,22 +772,22 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     pub fn try_into_converted<P>(self) -> Result<CodePointTrie<'trie, P>, UleError>
     where
         P: TrieValue,
-    {
-        let converted_data = self.data.try_into_converted()?;
-        let error_ule = self.error_value.to_unaligned();
-        let slice = &[error_ule];
-        let error_vec = ZeroVec::<T>::new_borrowed(slice);
-        let error_converted = error_vec.try_into_converted::<P>()?;
-        #[expect(clippy::expect_used)] // we know this cannot fail
-        Ok(CodePointTrie {
-            header: self.header,
-            index: self.index,
-            data: converted_data,
-            error_value: error_converted
-                .get(0)
-                .expect("vector known to have one element"),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Maps the [`CodePointTrie`] into one that returns a different type.
     ///
@@ -818,16 +818,16 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     ) -> Result<CodePointTrie<'trie, P>, E>
     where
         P: TrieValue,
-    {
-        let error_converted = f(self.error_value)?;
-        let converted_data = self.data.iter().map(f).collect::<Result<ZeroVec<P>, E>>()?;
-        Ok(CodePointTrie {
-            header: self.header,
-            index: self.index.clone(),
-            data: converted_data,
-            error_value: error_converted,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns a [`CodePointMapRange`] struct which represents a range of code
     /// points associated with the same trie value. The returned range will be
@@ -882,304 +882,304 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     /// assert_eq!(submaximal_2.range.end(), &0x1_ffff);
     /// assert_eq!(submaximal_2.value, start_val);
     /// ```
-    pub fn get_range(&self, start: u32) -> Option<CodePointMapRange<T>> {
-        // Exit early if the start code point is out of range, or if it is
-        // in the last range of code points in high_start..=CODE_POINT_MAX
-        // (start- and end-inclusive) that all share the same trie value.
-        if CODE_POINT_MAX < start {
-            return None;
-        }
-        if start >= self.header.high_start {
-            let di: usize = self.data.len() - (HIGH_VALUE_NEG_DATA_OFFSET as usize);
-            let value: T = self.data.get(di)?;
-            return Some(CodePointMapRange {
-                range: start..=CODE_POINT_MAX,
-                value,
-            });
-        }
+    pub fn get_range(&self, start: u32) -> Option<CodePointMapRange<T>> { unreachable!() 
 
-        let null_value: T = T::try_from_u32(self.header.null_value).ok()?;
 
-        let mut prev_i3_block: u32 = u32::MAX; // using u32::MAX (instead of -1 as an i32 in ICU)
-        let mut prev_block: u32 = u32::MAX; // using u32::MAX (instead of -1 as an i32 in ICU)
-        let mut c: u32 = start;
-        let mut trie_value: T = self.error_value();
-        let mut value: T = self.error_value();
-        let mut have_value: bool = false;
 
-        loop {
-            let i3_block: u32;
-            let mut i3: u32;
-            let i3_block_length: u32;
-            let data_block_length: u32;
 
-            // Initialize values before beginning the iteration in the subsequent
-            // `loop` block. In particular, use the "i3*" local variables
-            // (representing the `index` array position's offset + increment
-            // for a 3rd-level trie lookup) to help initialize the data block
-            // variable `block` in the loop for the `data` array.
-            //
-            // When a lookup code point is <= the trie's *_FAST_INDEXING_MAX that
-            // corresponds to its `trie_type`, the lookup only takes 2 steps
-            // (once into the `index`, once into the `data` array); otherwise,
-            // takes 4 steps (3 iterative lookups into the `index`, once more
-            // into the `data` array). So for convenience's sake, when we have the
-            // 2-stage lookup, reuse the "i3*" variable names for the first lookup.
-            if c <= 0xffff
-                && (self.header.trie_type == TrieType::Fast || c <= SMALL_TYPE_FAST_INDEXING_MAX)
-            {
-                i3_block = 0;
-                i3 = c >> FAST_TYPE_SHIFT;
-                i3_block_length = if self.header.trie_type == TrieType::Fast {
-                    BMP_INDEX_LENGTH
-                } else {
-                    SMALL_INDEX_LENGTH
-                };
-                data_block_length = FAST_TYPE_DATA_BLOCK_LENGTH;
-            } else {
-                // Use the multi-stage index.
-                let mut i1: u32 = c >> SHIFT_1;
-                if self.header.trie_type == TrieType::Fast {
-                    debug_assert!(0xffff < c && c < self.header.high_start);
-                    i1 = i1 + BMP_INDEX_LENGTH - OMITTED_BMP_INDEX_1_LENGTH;
-                } else {
-                    debug_assert!(
-                        c < self.header.high_start && self.header.high_start > SMALL_LIMIT
-                    );
-                    i1 += SMALL_INDEX_LENGTH;
-                }
-                let i2: u16 = self.index.get(i1 as usize)?;
-                let i3_block_idx: u32 = (i2 as u32) + ((c >> SHIFT_2) & INDEX_2_MASK);
-                i3_block = if let Some(i3b) = self.index.get(i3_block_idx as usize) {
-                    i3b as u32
-                } else {
-                    return None;
-                };
-                if i3_block == prev_i3_block && (c - start) >= CP_PER_INDEX_2_ENTRY {
-                    // The index-3 block is the same as the previous one, and filled with value.
-                    debug_assert!((c & (CP_PER_INDEX_2_ENTRY - 1)) == 0);
-                    c += CP_PER_INDEX_2_ENTRY;
 
-                    if c >= self.header.high_start {
-                        break;
-                    } else {
-                        continue;
-                    }
-                }
-                prev_i3_block = i3_block;
-                if i3_block == self.header.index3_null_offset as u32 {
-                    // This is the index-3 null block.
-                    // All of the `data` array blocks pointed to by the values
-                    // in this block of the `index` 3rd-stage subarray will
-                    // contain this trie's null_value. So if we are in the middle
-                    // of a range, end it and return early, otherwise start a new
-                    // range of null values.
-                    if have_value {
-                        if null_value != value {
-                            return Some(CodePointMapRange {
-                                range: start..=(c - 1),
-                                value,
-                            });
-                        }
-                    } else {
-                        trie_value = T::try_from_u32(self.header.null_value).ok()?;
-                        value = null_value;
-                        have_value = true;
-                    }
-                    prev_block = self.header.data_null_offset;
-                    c = (c + CP_PER_INDEX_2_ENTRY) & !(CP_PER_INDEX_2_ENTRY - 1);
 
-                    if c >= self.header.high_start {
-                        break;
-                    } else {
-                        continue;
-                    }
-                }
-                i3 = (c >> SHIFT_3) & INDEX_3_MASK;
-                i3_block_length = INDEX_3_BLOCK_LENGTH;
-                data_block_length = SMALL_DATA_BLOCK_LENGTH;
-            }
 
-            // Enumerate data blocks for one index-3 block.
-            loop {
-                let mut block: u32;
-                if (i3_block & 0x8000) == 0 {
-                    block = if let Some(b) = self.index.get((i3_block + i3) as usize) {
-                        b as u32
-                    } else {
-                        return None;
-                    };
-                } else {
-                    // 18-bit indexes stored in groups of 9 entries per 8 indexes.
-                    let mut group: u32 = (i3_block & 0x7fff) + (i3 & !7) + (i3 >> 3);
-                    let gi: u32 = i3 & 7;
-                    let gi_val: u32 = if let Some(giv) = self.index.get(group as usize) {
-                        giv.into()
-                    } else {
-                        return None;
-                    };
-                    block = (gi_val << (2 + (2 * gi))) & 0x30000;
-                    group += 1;
-                    let ggi_val: u32 = if let Some(ggiv) = self.index.get((group + gi) as usize) {
-                        ggiv as u32
-                    } else {
-                        return None;
-                    };
-                    block |= ggi_val;
-                }
 
-                // If our previous and current return values of the 3rd-stage `index`
-                // lookup yield the same `data` block offset, and if we already know that
-                // the entire `data` block / subarray starting at that offset stores
-                // `value` and nothing else, then we can extend our range by the length
-                // of a data block and continue.
-                // Otherwise, we have to iterate over the values stored in the
-                // new data block to see if they differ from `value`.
-                if block == prev_block && (c - start) >= data_block_length {
-                    // The block is the same as the previous one, and filled with value.
-                    debug_assert!((c & (data_block_length - 1)) == 0);
-                    c += data_block_length;
-                } else {
-                    let data_mask: u32 = data_block_length - 1;
-                    prev_block = block;
-                    if block == self.header.data_null_offset {
-                        // This is the data null block.
-                        // If we are in the middle of a range, end it and
-                        // return early, otherwise start a new range of null
-                        // values.
-                        if have_value {
-                            if null_value != value {
-                                return Some(CodePointMapRange {
-                                    range: start..=(c - 1),
-                                    value,
-                                });
-                            }
-                        } else {
-                            trie_value = T::try_from_u32(self.header.null_value).ok()?;
-                            value = null_value;
-                            have_value = true;
-                        }
-                        c = (c + data_block_length) & !data_mask;
-                    } else {
-                        let mut di: u32 = block + (c & data_mask);
-                        let mut trie_value_2: T = self.data.get(di as usize)?;
-                        if have_value {
-                            if trie_value_2 != trie_value {
-                                if maybe_filter_value(
-                                    trie_value_2,
-                                    T::try_from_u32(self.header.null_value).ok()?,
-                                    null_value,
-                                ) != value
-                                {
-                                    return Some(CodePointMapRange {
-                                        range: start..=(c - 1),
-                                        value,
-                                    });
-                                }
-                                // `trie_value` stores the previous value that was retrieved
-                                // from the trie.
-                                // `value` stores the value associated for the range (return
-                                // value) that we are currently building, which is computed
-                                // as a transformation by applying maybe_filter_value()
-                                // to the trie value.
-                                // The current trie value `trie_value_2` within this data block
-                                // differs here from the previous value in `trie_value`.
-                                // But both map to `value` after applying `maybe_filter_value`.
-                                // It is not clear whether the previous or the current trie value
-                                // (or neither) is more likely to match potential subsequent trie
-                                // values that would extend the range by mapping to `value`.
-                                // On the assumption of locality -- often times consecutive
-                                // characters map to the same trie values -- remembering the new
-                                // one might make it faster to extend this range further
-                                // (by increasing the chance that the next `trie_value_2 !=
-                                // trie_value` test will be false).
-                                trie_value = trie_value_2; // may or may not help
-                            }
-                        } else {
-                            trie_value = trie_value_2;
-                            value = maybe_filter_value(
-                                trie_value_2,
-                                T::try_from_u32(self.header.null_value).ok()?,
-                                null_value,
-                            );
-                            have_value = true;
-                        }
 
-                        c += 1;
-                        while (c & data_mask) != 0 {
-                            di += 1;
-                            trie_value_2 = self.data.get(di as usize)?;
-                            if trie_value_2 != trie_value {
-                                if maybe_filter_value(
-                                    trie_value_2,
-                                    T::try_from_u32(self.header.null_value).ok()?,
-                                    null_value,
-                                ) != value
-                                {
-                                    return Some(CodePointMapRange {
-                                        range: start..=(c - 1),
-                                        value,
-                                    });
-                                }
-                                // `trie_value` stores the previous value that was retrieved
-                                // from the trie.
-                                // `value` stores the value associated for the range (return
-                                // value) that we are currently building, which is computed
-                                // as a transformation by applying maybe_filter_value()
-                                // to the trie value.
-                                // The current trie value `trie_value_2` within this data block
-                                // differs here from the previous value in `trie_value`.
-                                // But both map to `value` after applying `maybe_filter_value`.
-                                // It is not clear whether the previous or the current trie value
-                                // (or neither) is more likely to match potential subsequent trie
-                                // values that would extend the range by mapping to `value`.
-                                // On the assumption of locality -- often times consecutive
-                                // characters map to the same trie values -- remembering the new
-                                // one might make it faster to extend this range further
-                                // (by increasing the chance that the next `trie_value_2 !=
-                                // trie_value` test will be false).
-                                trie_value = trie_value_2; // may or may not help
-                            }
 
-                            c += 1;
-                        }
-                    }
-                }
 
-                i3 += 1;
-                if i3 >= i3_block_length {
-                    break;
-                }
-            }
 
-            if c >= self.header.high_start {
-                break;
-            }
-        }
 
-        debug_assert!(have_value);
 
-        // Now that c >= high_start, compare `value` to `high_value` to see
-        // if we can merge our current range with the high_value range
-        // high_start..=CODE_POINT_MAX (start- and end-inclusive), otherwise
-        // stop at high_start - 1.
-        let di: u32 = self.data.len() as u32 - HIGH_VALUE_NEG_DATA_OFFSET;
-        let high_value: T = self.data.get(di as usize)?;
-        if maybe_filter_value(
-            high_value,
-            T::try_from_u32(self.header.null_value).ok()?,
-            null_value,
-        ) != value
-        {
-            c -= 1;
-        } else {
-            c = CODE_POINT_MAX;
-        }
-        Some(CodePointMapRange {
-            range: start..=c,
-            value,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Yields an [`Iterator`] returning ranges of consecutive code points that
     /// share the same value in the [`CodePointTrie`], as given by
@@ -1213,16 +1213,16 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     /// assert_eq!(ranges.next(), None);
     /// assert_eq!(ranges.next(), None);
     /// ```
-    pub fn iter_ranges(&self) -> CodePointMapRangeIterator<'_, T> {
-        let init_range = Some(CodePointMapRange {
-            range: u32::MAX..=u32::MAX,
-            value: self.error_value(),
-        });
-        CodePointMapRangeIterator::<T> {
-            cpt: self,
-            cpm_range: init_range,
-        }
-    }
+    pub fn iter_ranges(&self) -> CodePointMapRangeIterator<'_, T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Yields an [`Iterator`] returning the ranges of the code points whose values
     /// match `value` in the [`CodePointTrie`].
@@ -1311,34 +1311,34 @@ impl<'trie, T: TrieValue> CodePointTrie<'trie, T> {
     /// assert!(!sip.contains32(end + 1));
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn get_set_for_value(&self, value: T) -> CodePointInversionList<'static> {
-        let value_ranges = self.iter_ranges_for_value(value);
-        CodePointInversionList::from_iter(value_ranges)
-    }
+    pub fn get_set_for_value(&self, value: T) -> CodePointInversionList<'static> { unreachable!() 
+
+
+}
 
     /// Returns the value used as an error value for this trie
     #[inline]
-    pub fn error_value(&self) -> T {
-        self.error_value
-    }
+    pub fn error_value(&self) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl<T: TrieValue + databake::Bake> databake::Bake for CodePointTrie<'_, T> {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        let header = self.header.bake(env);
-        let index = self.index.bake(env);
-        let data = self.data.bake(env);
-        let error_value = self.error_value.bake(env);
-        databake::quote! { unsafe { icu_collections::codepointtrie::CodePointTrie::from_parts_unstable_unchecked_v1(#header, #index, #data, #error_value) } }
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl<T: TrieValue + databake::Bake> databake::BakeSize for CodePointTrie<'_, T> {
-    fn borrows_size(&self) -> usize {
-        self.header.borrows_size() + self.index.borrows_size() + self.data.borrows_size()
-    }
+    fn borrows_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T: TrieValue + Into<u32>> CodePointTrie<'_, T> {
@@ -1368,14 +1368,14 @@ impl<T: TrieValue> Clone for CodePointTrie<'_, T>
 where
     <T as AsULE>::ULE: Clone,
 {
-    fn clone(&self) -> Self {
-        CodePointTrie {
-            header: self.header,
-            index: self.index.clone(),
-            data: self.data.clone(),
-            error_value: self.error_value,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Represents a range of consecutive code points sharing the same value in a
@@ -1409,20 +1409,20 @@ pub struct CodePointMapRangeIterator<'a, T: TrieValue> {
 impl<T: TrieValue> Iterator for CodePointMapRangeIterator<'_, T> {
     type Item = CodePointMapRange<T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.cpm_range = match &self.cpm_range {
-            Some(cpmr) => {
-                if *cpmr.range.start() == u32::MAX {
-                    self.cpt.get_range(0)
-                } else {
-                    self.cpt.get_range(cpmr.range.end() + 1)
-                }
-            }
-            None => None,
-        };
-        // Note: Clone is cheap. We can't Copy because RangeInclusive does not impl Copy.
-        self.cpm_range.clone()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// For sealing `TypedCodePointTrie`
@@ -1584,12 +1584,12 @@ impl<'trie, T: TrieValue> TryFrom<&'trie CodePointTrie<'trie, T>>
 
     fn try_from(
         reference: &'trie CodePointTrie<'trie, T>,
-    ) -> Result<&'trie FastCodePointTrie<'trie, T>, TypedCodePointTrieError> {
-        match reference.as_typed_ref() {
-            Typed::Fast(trie) => Ok(trie),
-            Typed::Small(_) => Err(TypedCodePointTrieError),
-        }
-    }
+    ) -> Result<&'trie FastCodePointTrie<'trie, T>, TypedCodePointTrieError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'trie, T: TrieValue> TryFrom<CodePointTrie<'trie, T>> for FastCodePointTrie<'trie, T> {
@@ -1597,12 +1597,12 @@ impl<'trie, T: TrieValue> TryFrom<CodePointTrie<'trie, T>> for FastCodePointTrie
 
     fn try_from(
         value: CodePointTrie<'trie, T>,
-    ) -> Result<FastCodePointTrie<'trie, T>, TypedCodePointTrieError> {
-        match value.to_typed() {
-            Typed::Fast(trie) => Ok(trie),
-            Typed::Small(_) => Err(TypedCodePointTrieError),
-        }
-    }
+    ) -> Result<FastCodePointTrie<'trie, T>, TypedCodePointTrieError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Type-safe wrapper for a small trie guaranteeing
@@ -1638,12 +1638,12 @@ impl<'trie, T: TrieValue> TryFrom<&'trie CodePointTrie<'trie, T>>
 
     fn try_from(
         reference: &'trie CodePointTrie<'trie, T>,
-    ) -> Result<&'trie SmallCodePointTrie<'trie, T>, TypedCodePointTrieError> {
-        match reference.as_typed_ref() {
-            Typed::Fast(_) => Err(TypedCodePointTrieError),
-            Typed::Small(trie) => Ok(trie),
-        }
-    }
+    ) -> Result<&'trie SmallCodePointTrie<'trie, T>, TypedCodePointTrieError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'trie, T: TrieValue> TryFrom<CodePointTrie<'trie, T>> for SmallCodePointTrie<'trie, T> {
@@ -1651,12 +1651,12 @@ impl<'trie, T: TrieValue> TryFrom<CodePointTrie<'trie, T>> for SmallCodePointTri
 
     fn try_from(
         value: CodePointTrie<'trie, T>,
-    ) -> Result<SmallCodePointTrie<'trie, T>, TypedCodePointTrieError> {
-        match value.to_typed() {
-            Typed::Fast(_) => Err(TypedCodePointTrieError),
-            Typed::Small(trie) => Ok(trie),
-        }
-    }
+    ) -> Result<SmallCodePointTrie<'trie, T>, TypedCodePointTrieError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Error indicating that the `TrieType` of an untyped trie

@@ -86,9 +86,9 @@ impl Server<Identity, Identity> {
 }
 
 impl<RpcMiddleware, HttpMiddleware> std::fmt::Debug for Server<RpcMiddleware, HttpMiddleware> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		f.debug_struct("Server").field("listener", &self.listener).field("server_cfg", &self.server_cfg).finish()
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<RpcMiddleware, HttpMiddleware> Server<RpcMiddleware, HttpMiddleware> {
@@ -356,103 +356,103 @@ impl Default for ServerConfig {
 
 impl ServerConfig {
 	/// Create a new builder for the [`ServerConfig`].
-	pub fn builder() -> ServerConfigBuilder {
-		ServerConfigBuilder::default()
-	}
+	pub fn builder() -> ServerConfigBuilder { unreachable!() 
+
+}
 }
 
 impl Default for ServerConfigBuilder {
-	fn default() -> Self {
-		let this = ServerConfig::default();
+	fn default() -> Self { unreachable!() 
 
-		ServerConfigBuilder {
-			max_request_body_size: this.max_request_body_size,
-			max_response_body_size: this.max_response_body_size,
-			max_connections: this.max_connections,
-			max_subscriptions_per_connection: this.max_subscriptions_per_connection,
-			batch_requests_config: this.batch_requests_config,
-			enable_http: this.enable_http,
-			enable_ws: this.enable_ws,
-			message_buffer_capacity: this.message_buffer_capacity,
-			ping_config: this.ping_config,
-			id_provider: this.id_provider,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ServerConfigBuilder {
 	/// Create a new [`ServerConfigBuilder`].
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// See [`Builder::max_request_body_size`] for documentation.
-	pub fn max_request_body_size(mut self, size: u32) -> Self {
-		self.max_request_body_size = size;
-		self
-	}
+	pub fn max_request_body_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::max_response_body_size`] for documentation.
-	pub fn max_response_body_size(mut self, size: u32) -> Self {
-		self.max_response_body_size = size;
-		self
-	}
+	pub fn max_response_body_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::max_connections`] for documentation.
-	pub fn max_connections(mut self, max: u32) -> Self {
-		self.max_connections = max;
-		self
-	}
+	pub fn max_connections(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::set_batch_request_config`] for documentation.
-	pub fn set_batch_request_config(mut self, cfg: BatchRequestConfig) -> Self {
-		self.batch_requests_config = cfg;
-		self
-	}
+	pub fn set_batch_request_config(mut self, cfg: BatchRequestConfig) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::max_subscriptions_per_connection`] for documentation.
-	pub fn max_subscriptions_per_connection(mut self, max: u32) -> Self {
-		self.max_subscriptions_per_connection = max;
-		self
-	}
+	pub fn max_subscriptions_per_connection(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::http_only`] for documentation.
-	pub fn http_only(mut self) -> Self {
-		self.enable_http = true;
-		self.enable_ws = false;
-		self
-	}
+	pub fn http_only(mut self) -> Self { unreachable!() 
+
+
+
+}
 
 	/// See [`Builder::ws_only`] for documentation.
-	pub fn ws_only(mut self) -> Self {
-		self.enable_http = false;
-		self.enable_ws = true;
-		self
-	}
+	pub fn ws_only(mut self) -> Self { unreachable!() 
+
+
+
+}
 
 	/// See [`Builder::set_message_buffer_capacity`] for documentation.
-	pub fn set_message_buffer_capacity(mut self, c: u32) -> Self {
-		self.message_buffer_capacity = c;
-		self
-	}
+	pub fn set_message_buffer_capacity(mut self, c: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::enable_ws_ping`] for documentation.
-	pub fn enable_ws_ping(mut self, config: PingConfig) -> Self {
-		self.ping_config = Some(config);
-		self
-	}
+	pub fn enable_ws_ping(mut self, config: PingConfig) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::disable_ws_ping`] for documentation.
-	pub fn disable_ws_ping(mut self) -> Self {
-		self.ping_config = None;
-		self
-	}
+	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// See [`Builder::set_id_provider`] for documentation.
-	pub fn set_id_provider<I: IdProvider + 'static>(mut self, id_provider: I) -> Self {
-		self.id_provider = Arc::new(id_provider);
-		self
-	}
+	pub fn set_id_provider<I: IdProvider + 'static>(mut self, id_provider: I) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Builder to configure and create a JSON-RPC server
@@ -507,16 +507,16 @@ impl<RpcMiddleware, HttpMiddleware> TowerServiceBuilder<RpcMiddleware, HttpMiddl
 	/// Configure the connection id.
 	///
 	/// This is incremented every time `build` is called.
-	pub fn connection_id(mut self, id: u32) -> Self {
-		self.conn_id = Arc::new(AtomicU32::new(id));
-		self
-	}
+	pub fn connection_id(mut self, id: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure the max allowed connections on the server.
-	pub fn max_connections(mut self, limit: u32) -> Self {
-		self.conn_guard = ConnectionGuard::new(limit as usize);
-		self
-	}
+	pub fn max_connections(mut self, limit: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure rpc middleware.
 	pub fn set_rpc_middleware<T>(self, rpc_middleware: RpcServiceBuilder<T>) -> TowerServiceBuilder<T, HttpMiddleware> {
@@ -533,15 +533,15 @@ impl<RpcMiddleware, HttpMiddleware> TowerServiceBuilder<RpcMiddleware, HttpMiddl
 	pub fn set_http_middleware<T>(
 		self,
 		http_middleware: tower::ServiceBuilder<T>,
-	) -> TowerServiceBuilder<RpcMiddleware, T> {
-		TowerServiceBuilder {
-			server_cfg: self.server_cfg,
-			rpc_middleware: self.rpc_middleware,
-			http_middleware,
-			conn_id: self.conn_id,
-			conn_guard: self.conn_guard,
-		}
-	}
+	) -> TowerServiceBuilder<RpcMiddleware, T> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
@@ -636,9 +636,9 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 	/// let m = RpcServiceBuilder::new().layer_fn(move |service: ()| MyMiddleware { service, count: Arc::new(AtomicUsize::new(0)) });
 	/// let builder = ServerBuilder::default().set_rpc_middleware(m);
 	/// ```
-	pub fn set_rpc_middleware<T>(self, rpc_middleware: RpcServiceBuilder<T>) -> Builder<HttpMiddleware, T> {
-		Builder { server_cfg: self.server_cfg, rpc_middleware, http_middleware: self.http_middleware }
-	}
+	pub fn set_rpc_middleware<T>(self, rpc_middleware: RpcServiceBuilder<T>) -> Builder<HttpMiddleware, T> { unreachable!() 
+
+}
 
 	/// Configure a custom [`tokio::runtime::Handle`] to run the server on.
 	///
@@ -670,10 +670,10 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 	/// Disable WebSocket ping/pong on the server.
 	///
 	/// Default: pings are disabled.
-	pub fn disable_ws_ping(mut self) -> Self {
-		self.server_cfg.ping_config = None;
-		self
-	}
+	pub fn disable_ws_ping(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure custom `subscription ID` provider for the server to use
 	/// to when getting new subscription calls.
@@ -729,30 +729,30 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
 	///
 	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self {
-		self.server_cfg.tcp_no_delay = no_delay;
-		self
-	}
+	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure the server to only serve JSON-RPC HTTP requests.
 	///
 	/// Default: both http and ws are enabled.
-	pub fn http_only(mut self) -> Self {
-		self.server_cfg.enable_http = true;
-		self.server_cfg.enable_ws = false;
-		self
-	}
+	pub fn http_only(mut self) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Configure the server to only serve JSON-RPC WebSocket requests.
 	///
 	/// That implies that server just denies HTTP requests which isn't a WebSocket upgrade request
 	///
 	/// Default: both http and ws are enabled.
-	pub fn ws_only(mut self) -> Self {
-		self.server_cfg.enable_http = false;
-		self.server_cfg.enable_ws = true;
-		self
-	}
+	pub fn ws_only(mut self) -> Self { unreachable!() 
+
+
+
+}
 
 	/// The server enforces backpressure which means that
 	/// `n` messages can be buffered and if the client
@@ -915,16 +915,16 @@ impl<HttpMiddleware, RpcMiddleware> Builder<HttpMiddleware, RpcMiddleware> {
 	pub fn build_from_tcp(
 		self,
 		listener: impl Into<StdTcpListener>,
-	) -> std::io::Result<Server<HttpMiddleware, RpcMiddleware>> {
-		let listener = TcpListener::from_std(listener.into())?;
+	) -> std::io::Result<Server<HttpMiddleware, RpcMiddleware>> { unreachable!() 
 
-		Ok(Server {
-			listener,
-			server_cfg: self.server_cfg,
-			rpc_middleware: self.rpc_middleware,
-			http_middleware: self.http_middleware,
-		})
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// Data required by the server to handle requests.
@@ -987,9 +987,9 @@ where
 	type Error = BoxError;
 	type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-	fn poll_ready(&mut self, _cx: &mut std::task::Context<'_>) -> Poll<Result<(), Self::Error>> {
-		Poll::Ready(Ok(()))
-	}
+	fn poll_ready(&mut self, _cx: &mut std::task::Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
 	fn call(&mut self, request: HttpRequest<RequestBody>) -> Self::Future {
 		Box::pin(self.http_middleware.service(self.rpc_middleware.clone()).call(request))

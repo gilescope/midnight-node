@@ -11,14 +11,14 @@ where
     R: Fn(T::Output, T::Output) -> T + Sync,
     ID: Fn() -> T::Output + Sync,
     T: Try + Send,
-{
-    let full = AtomicBool::new(false);
-    let consumer = TryReduceConsumer {
-        identity: &identity,
-        reduce_op: &reduce_op,
-        full: &full,
-    };
-    pi.drive_unindexed(consumer)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 struct TryReduceConsumer<'r, R, ID> {
@@ -30,9 +30,9 @@ struct TryReduceConsumer<'r, R, ID> {
 impl<'r, R, ID> Copy for TryReduceConsumer<'r, R, ID> {}
 
 impl<'r, R, ID> Clone for TryReduceConsumer<'r, R, ID> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> Consumer<T> for TryReduceConsumer<'r, R, ID>
@@ -45,21 +45,21 @@ where
     type Reducer = Self;
     type Result = T;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self) {
-        (self, self, self)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        TryReduceFolder {
-            reduce_op: self.reduce_op,
-            control: Continue((self.identity)()),
-            full: self.full,
-        }
-    }
+}
 
-    fn full(&self) -> bool {
-        self.full.load(Ordering::Relaxed)
-    }
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> UnindexedConsumer<T> for TryReduceConsumer<'r, R, ID>
@@ -68,13 +68,13 @@ where
     ID: Fn() -> T::Output + Sync,
     T: Try + Send,
 {
-    fn split_off_left(&self) -> Self {
-        *self
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        *self
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> Reducer<T> for TryReduceConsumer<'r, R, ID>
@@ -82,12 +82,12 @@ where
     R: Fn(T::Output, T::Output) -> T + Sync,
     T: Try,
 {
-    fn reduce(self, left: T, right: T) -> T {
-        match (left.branch(), right.branch()) {
-            (Continue(left), Continue(right)) => (self.reduce_op)(left, right),
-            (Break(r), _) | (_, Break(r)) => T::from_residual(r),
-        }
-    }
+    fn reduce(self, left: T, right: T) -> T { unreachable!() 
+
+
+
+
+}
 }
 
 struct TryReduceFolder<'r, R, T: Try> {
@@ -103,29 +103,29 @@ where
 {
     type Result = T;
 
-    fn consume(mut self, item: T) -> Self {
-        let reduce_op = self.reduce_op;
-        self.control = match (self.control, item.branch()) {
-            (Continue(left), Continue(right)) => reduce_op(left, right).branch(),
-            (control @ Break(_), _) | (_, control @ Break(_)) => control,
-        };
-        if let Break(_) = self.control {
-            self.full.store(true, Ordering::Relaxed);
-        }
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
 
-    fn complete(self) -> T {
-        match self.control {
-            Continue(c) => T::from_output(c),
-            Break(r) => T::from_residual(r),
-        }
-    }
 
-    fn full(&self) -> bool {
-        match self.control {
-            Break(_) => true,
-            _ => self.full.load(Ordering::Relaxed),
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> T { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }

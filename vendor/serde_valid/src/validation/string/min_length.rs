@@ -50,13 +50,13 @@ impl<T> ValidateMinLength for T
 where
     T: Length + ?Sized,
 {
-    fn validate_min_length(&self, min_length: usize) -> Result<(), MinLengthError> {
-        if min_length <= self.length() {
-            Ok(())
-        } else {
-            Err(MinLengthError::new(min_length))
-        }
-    }
+    fn validate_min_length(&self, min_length: usize) -> Result<(), MinLengthError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

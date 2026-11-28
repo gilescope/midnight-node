@@ -42,9 +42,9 @@ pub trait DnsHandle: 'static + Clone + Send + Sync + Unpin {
     }
 
     /// Allow for disabling EDNS
-    fn is_using_edns(&self) -> bool {
-        true
-    }
+    fn is_using_edns(&self) -> bool { unreachable!() 
+
+}
 
     /// Send a message via the channel in the client
     ///

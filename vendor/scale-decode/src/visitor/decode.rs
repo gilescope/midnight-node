@@ -116,13 +116,13 @@ impl<'temp, 'scale, 'resolver, V: Visitor> ResolvedTypeVisitor<'resolver>
     type TypeId = TypeIdFor<V>;
     type Value = Result<V::Value<'scale, 'resolver>, V::Error>;
 
-    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value {
-        let type_id = self.type_id;
-        Err(DecodeError::TypeIdNotFound(format!(
-            "Kind {kind:?} (type ID {type_id:?}) has not been properly handled"
-        ))
-        .into())
-    }
+    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_not_found(self) -> Self::Value {
         let type_id = self.type_id;

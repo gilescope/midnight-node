@@ -114,12 +114,12 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
 
     /// Obtain a [`VarZeroVecComponents`] borrowing from the internal buffer
     #[inline]
-    pub(crate) fn as_components<'a>(&'a self) -> VarZeroVecComponents<'a, T, F> {
-        unsafe {
-            // safety: VarZeroSlice is guaranteed to parse here
-            VarZeroVecComponents::from_bytes_unchecked(&self.entire_slice)
-        }
-    }
+    pub(crate) fn as_components<'a>(&'a self) -> VarZeroVecComponents<'a, T, F> { unreachable!() 
+
+
+
+
+}
 
     /// Uses a `&[u8]` buffer as a `VarZeroSlice<T>` without any verification.
     ///
@@ -143,9 +143,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     ///
     /// assert_eq!(vec.len(), 4);
     /// ```
-    pub fn len(&self) -> usize {
-        self.as_components().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the slice contains no elements.
     ///
@@ -159,9 +159,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     ///
     /// assert!(vec.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.as_components().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Obtain an iterator over this slice's elements
     ///
@@ -179,9 +179,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     /// assert_eq!(iter_results[2], "baz");
     /// assert_eq!(iter_results[3], "quux");
     /// ```
-    pub fn iter<'b>(&'b self) -> VarZeroSliceIter<'b, T, F> {
-        self.as_components().iter()
-    }
+    pub fn iter<'b>(&'b self) -> VarZeroSliceIter<'b, T, F> { unreachable!() 
+
+}
 
     /// Get one of this slice's elements, returning `None` if the index is out of bounds
     ///
@@ -200,9 +200,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     /// assert_eq!(vec.get(3), Some("quux"));
     /// assert_eq!(vec.get(4), None);
     /// ```
-    pub fn get(&self, idx: usize) -> Option<&T> {
-        self.as_components().get(idx)
-    }
+    pub fn get(&self, idx: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Get one of this slice's elements
     ///
@@ -226,17 +226,17 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     ///     assert_eq!(vec.get_unchecked(3), "quux");
     /// }
     /// ```
-    pub unsafe fn get_unchecked(&self, idx: usize) -> &T {
-        self.as_components().get_unchecked(idx)
-    }
+    pub unsafe fn get_unchecked(&self, idx: usize) -> &T { unreachable!() 
+
+}
 
     /// Obtain an owned `Vec<Box<T>>` out of this
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn to_vec(&self) -> Vec<Box<T>> {
-        self.as_components().to_vec()
-    }
+    pub fn to_vec(&self) -> Vec<Box<T>> { unreachable!() 
+
+}
 
     /// Get a reference to the entire encoded backing buffer of this slice
     ///
@@ -270,9 +270,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroSlice<T, F> {
     /// Parse a [`VarZeroSlice`] from a slice of the appropriate format
     ///
     /// Slices of the right format can be obtained via [`VarZeroSlice::as_bytes()`]
-    pub fn parse_bytes<'a>(slice: &'a [u8]) -> Result<&'a Self, UleError> {
-        <Self as VarULE>::parse_bytes(slice)
-    }
+    pub fn parse_bytes<'a>(slice: &'a [u8]) -> Result<&'a Self, UleError> { unreachable!() 
+
+}
 }
 
 impl<T, F> VarZeroSlice<T, F>
@@ -299,9 +299,9 @@ where
     ///
     /// [`binary_search`]: https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search
     #[inline]
-    pub fn binary_search(&self, x: &T) -> Result<usize, usize> {
-        self.as_components().binary_search(x)
-    }
+    pub fn binary_search(&self, x: &T) -> Result<usize, usize> { unreachable!() 
+
+}
 
     /// Binary searches a `VarZeroVec<T>` for the given element within a certain sorted range.
     ///
@@ -340,9 +340,9 @@ where
         &self,
         x: &T,
         range: Range<usize>,
-    ) -> Option<Result<usize, usize>> {
-        self.as_components().binary_search_in_range(x, range)
-    }
+    ) -> Option<Result<usize, usize>> { unreachable!() 
+
+}
 }
 
 impl<T, F> VarZeroSlice<T, F>
@@ -367,9 +367,9 @@ where
     ///
     /// [`binary_search_by`]: https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search_by
     #[inline]
-    pub fn binary_search_by(&self, predicate: impl FnMut(&T) -> Ordering) -> Result<usize, usize> {
-        self.as_components().binary_search_by(predicate)
-    }
+    pub fn binary_search_by(&self, predicate: impl FnMut(&T) -> Ordering) -> Result<usize, usize> { unreachable!() 
+
+}
 
     /// Binary searches a `VarZeroVec<T>` for the given predicate within a certain sorted range.
     ///
@@ -428,10 +428,10 @@ where
         &self,
         predicate: impl FnMut(&T) -> Ordering,
         range: Range<usize>,
-    ) -> Option<Result<usize, usize>> {
-        self.as_components()
-            .binary_search_in_range_by(predicate, range)
-    }
+    ) -> Option<Result<usize, usize>> { unreachable!() 
+
+
+}
 }
 // Safety (based on the safety checklist on the VarULE trait):
 //  1. VarZeroSlice does not include any uninitialized or padding bytes (achieved by `#[repr(transparent)]` on a
@@ -444,34 +444,34 @@ where
 //  6. `as_bytes()` is equivalent to a regular transmute of the underlying data
 //  7. VarZeroSlice byte equality is semantic equality (relying on the guideline of the underlying VarULE type)
 unsafe impl<T: VarULE + ?Sized + 'static, F: VarZeroVecFormat> VarULE for VarZeroSlice<T, F> {
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        let _ = VarZeroVecComponents::<T, F>::parse_bytes(bytes)
-            .map_err(|_| UleError::parse::<Self>())?;
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
 
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        // self is really just a wrapper around a byte slice
-        &*(bytes as *const [u8] as *const Self)
-    }
 
-    fn as_bytes(&self) -> &[u8] {
-        &self.entire_slice
-    }
+
+}
+
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+}
+
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<T: VarULE + ?Sized, F: VarZeroVecFormat> Index<usize> for VarZeroSlice<T, F> {
     type Output = T;
-    fn index(&self, index: usize) -> &Self::Output {
-        #[expect(clippy::panic)] // documented
-        match self.get(index) {
-            Some(x) => x,
-            None => panic!(
-                "index out of bounds: the len is {} but the index is {index}",
-                self.len()
-            ),
-        }
-    }
+    fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, F> PartialEq<VarZeroSlice<T, F>> for VarZeroSlice<T, F>
@@ -482,11 +482,11 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn eq(&self, other: &VarZeroSlice<T, F>) -> bool {
-        // VarULE has an API guarantee that this is equivalent
-        // to `T::VarULE::eq()`
-        self.entire_slice.eq(&other.entire_slice)
-    }
+    fn eq(&self, other: &VarZeroSlice<T, F>) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T, F> Eq for VarZeroSlice<T, F>
@@ -500,29 +500,29 @@ where
 
 impl<T: VarULE + ?Sized + PartialOrd, F: VarZeroVecFormat> PartialOrd for VarZeroSlice<T, F> {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: VarULE + ?Sized + Ord, F: VarZeroVecFormat> Ord for VarZeroSlice<T, F> {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: VarULE + ?Sized, F: VarZeroVecFormat> fmt::Debug for VarZeroSlice<T, F>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized, F: VarZeroVecFormat> AsRef<VarZeroSlice<T, F>> for VarZeroSlice<T, F> {
-    fn as_ref(&self) -> &VarZeroSlice<T, F> {
-        self
-    }
+    fn as_ref(&self) -> &VarZeroSlice<T, F> { unreachable!() 
+
+}
 }

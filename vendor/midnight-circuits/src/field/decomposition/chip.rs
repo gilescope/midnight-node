@@ -56,31 +56,31 @@ impl P2RDecompositionConfig {
     /// # Panics
     ///
     /// If the above condition does not hold.
-    pub fn new(native_config: &NativeConfig, pow2range_config: &Pow2RangeConfig) -> Self {
-        #[cfg(not(test))]
-        assert!(
-            native_config.value_cols[1..]
-                .iter()
-                .zip(pow2range_config.val_cols.iter())
-                .all(|(n_col, p2r_col)| n_col == p2r_col),
-            "DecompositionChip: Native and Pow2Range configs do not agree on the first {} columns",
-            pow2range_config.val_cols.len()
-        );
-        Self {
-            native_config: native_config.clone(),
-            pow2range_config: pow2range_config.clone(),
-        }
-    }
+    pub fn new(native_config: &NativeConfig, pow2range_config: &Pow2RangeConfig) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the native config used for the decomposition config
-    pub fn native_config(&self) -> &NativeConfig {
-        &self.native_config
-    }
+    pub fn native_config(&self) -> &NativeConfig { unreachable!() 
+
+}
 
     /// Returns the pow2range config used for the decomposition config
-    pub fn pow2range_config(&self) -> &Pow2RangeConfig {
-        &self.pow2range_config
-    }
+    pub fn pow2range_config(&self) -> &Pow2RangeConfig { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -103,13 +103,13 @@ impl<F: CircuitField> Chip<F> for P2RDecompositionChip<F> {
     type Config = P2RDecompositionConfig;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+}
+
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> ComposableChip<F> for P2RDecompositionChip<F> {

@@ -37,10 +37,10 @@ impl<'rc> ScopedJson<'rc> {
         matches!(self, ScopedJson::Missing)
     }
 
-    pub fn into_derived(self) -> ScopedJson<'rc> {
-        let v = self.as_json();
-        ScopedJson::Derived(v.clone())
-    }
+    pub fn into_derived(self) -> ScopedJson<'rc> { unreachable!() 
+
+
+}
 
     pub fn context_path(&self) -> Option<&Vec<String>> {
         match self {
@@ -93,9 +93,9 @@ impl<'rc> PathAndJson<'rc> {
         self.value.is_missing()
     }
 
-    pub fn render(&self) -> String {
-        self.value.render()
-    }
+    pub fn render(&self) -> String { unreachable!() 
+
+}
 }
 
 /// Render Json data with default format
@@ -140,8 +140,8 @@ where
     to_value(src).unwrap_or_default()
 }
 
-pub fn as_string(src: &Json) -> Option<&str> {
-    src.as_str()
+pub fn as_string(src: &Json) -> Option<&str> { unreachable!() 
+
 }
 
 impl JsonTruthy for Json {

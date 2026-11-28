@@ -233,53 +233,53 @@ pub struct HostConfiguration<BlockNumber> {
 }
 
 impl<BlockNumber: Default + From<u32>> Default for HostConfiguration<BlockNumber> {
-	fn default() -> Self {
-		let ret = Self {
-			async_backing_params: AsyncBackingParams {
-				max_candidate_depth: 0,
-				allowed_ancestry_len: 0,
-			},
-			no_show_slots: 1u32.into(),
-			validation_upgrade_cooldown: Default::default(),
-			validation_upgrade_delay: 2u32.into(),
-			code_retention_period: Default::default(),
-			max_code_size: MAX_CODE_SIZE,
-			max_pov_size: Default::default(),
-			max_head_data_size: Default::default(),
-			max_validators: None,
-			dispute_period: 6,
-			dispute_post_conclusion_acceptance_period: 100.into(),
-			n_delay_tranches: 1,
-			zeroth_delay_tranche_width: Default::default(),
-			needed_approvals: Default::default(),
-			relay_vrf_modulo_samples: Default::default(),
-			max_upward_queue_count: Default::default(),
-			max_upward_queue_size: Default::default(),
-			max_downward_message_size: Default::default(),
-			max_upward_message_size: Default::default(),
-			max_upward_message_num_per_candidate: Default::default(),
-			hrmp_sender_deposit: Default::default(),
-			hrmp_recipient_deposit: Default::default(),
-			hrmp_channel_max_capacity: Default::default(),
-			hrmp_channel_max_total_size: Default::default(),
-			hrmp_max_parachain_inbound_channels: Default::default(),
-			hrmp_channel_max_message_size: Default::default(),
-			hrmp_max_parachain_outbound_channels: Default::default(),
-			hrmp_max_message_num_per_candidate: Default::default(),
-			pvf_voting_ttl: 2u32.into(),
-			minimum_validation_upgrade_delay: 2.into(),
-			executor_params: Default::default(),
-			approval_voting_params: ApprovalVotingParams { max_approval_coalesce_count: 1 },
-			minimum_backing_votes: LEGACY_MIN_BACKING_VOTES,
-			node_features: NodeFeatures::EMPTY,
-			scheduler_params: Default::default(),
-			max_relay_parent_session_age: 0,
-		};
+	fn default() -> Self { unreachable!() 
 
-		#[cfg(feature = "runtime-benchmarks")]
-		let ret = ret.with_benchmarking_default();
-		ret
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "runtime-benchmarks")]
@@ -288,17 +288,17 @@ impl<BlockNumber: Default + From<u32>> HostConfiguration<BlockNumber> {
 	///
 	/// The values do not need to be worst-case, since the benchmarking logic extrapolates. They
 	/// should be a bit more than usually expected.
-	fn with_benchmarking_default(mut self) -> Self {
-		self.max_head_data_size = self.max_head_data_size.max(1 << 20);
-		self.max_downward_message_size = self.max_downward_message_size.max(1 << 16);
-		self.hrmp_channel_max_capacity = self.hrmp_channel_max_capacity.max(1000);
-		self.hrmp_channel_max_message_size = self.hrmp_channel_max_message_size.max(1 << 16);
-		self.hrmp_max_parachain_inbound_channels =
-			self.hrmp_max_parachain_inbound_channels.max(100);
-		self.hrmp_max_parachain_outbound_channels =
-			self.hrmp_max_parachain_outbound_channels.max(100);
-		self
-	}
+	fn with_benchmarking_default(mut self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Enumerates the possible inconsistencies of `HostConfiguration`.
@@ -359,117 +359,117 @@ where
 	/// # Errors
 	///
 	/// This function returns an error if the configuration is inconsistent.
-	pub fn check_consistency(&self) -> Result<(), InconsistentError<BlockNumber>> {
-		use InconsistentError::*;
+	pub fn check_consistency(&self) -> Result<(), InconsistentError<BlockNumber>> { unreachable!() 
 
-		if self.scheduler_params.group_rotation_frequency.is_zero() {
-			return Err(ZeroGroupRotationFrequency);
-		}
 
-		if self.scheduler_params.paras_availability_period.is_zero() {
-			return Err(ZeroParasAvailabilityPeriod);
-		}
 
-		if self.no_show_slots.is_zero() {
-			return Err(ZeroNoShowSlots);
-		}
 
-		if self.max_code_size > MAX_CODE_SIZE {
-			return Err(MaxCodeSizeExceedHardLimit { max_code_size: self.max_code_size });
-		}
 
-		if self.max_head_data_size > MAX_HEAD_DATA_SIZE {
-			return Err(MaxHeadDataSizeExceedHardLimit {
-				max_head_data_size: self.max_head_data_size,
-			});
-		}
 
-		if self.max_pov_size > POV_SIZE_HARD_LIMIT {
-			return Err(MaxPovSizeExceedHardLimit { max_pov_size: self.max_pov_size });
-		}
 
-		if self.approval_voting_params.max_approval_coalesce_count > MAX_COALESCE_APPROVALS {
-			return Err(MaxApprovalCoalesceCountExceedHardLimit {
-				max_approval_coalesce_count: self
-					.approval_voting_params
-					.max_approval_coalesce_count,
-			});
-		}
 
-		if self.minimum_validation_upgrade_delay <= self.scheduler_params.paras_availability_period
-		{
-			return Err(MinimumValidationUpgradeDelayLessThanChainAvailabilityPeriod {
-				minimum_validation_upgrade_delay: self.minimum_validation_upgrade_delay.clone(),
-				paras_availability_period: self.scheduler_params.paras_availability_period.clone(),
-			});
-		}
 
-		if self.validation_upgrade_delay <= 1.into() {
-			return Err(ValidationUpgradeDelayIsTooLow {
-				validation_upgrade_delay: self.validation_upgrade_delay.clone(),
-			});
-		}
 
-		if self.max_upward_message_size > crate::inclusion::MAX_UPWARD_MESSAGE_SIZE_BOUND {
-			return Err(MaxUpwardMessageSizeExceeded {
-				max_message_size: self.max_upward_message_size,
-			});
-		}
 
-		if self.hrmp_max_message_num_per_candidate > MAX_HORIZONTAL_MESSAGE_NUM {
-			return Err(MaxHorizontalMessageNumExceeded {
-				max_message_num: self.hrmp_max_message_num_per_candidate,
-			});
-		}
 
-		if self.max_upward_message_num_per_candidate > MAX_UPWARD_MESSAGE_NUM {
-			return Err(MaxUpwardMessageNumExceeded {
-				max_message_num: self.max_upward_message_num_per_candidate,
-			});
-		}
 
-		if self.hrmp_max_parachain_outbound_channels > crate::hrmp::HRMP_MAX_OUTBOUND_CHANNELS_BOUND
-		{
-			return Err(MaxHrmpOutboundChannelsExceeded);
-		}
 
-		if self.hrmp_max_parachain_inbound_channels > crate::hrmp::HRMP_MAX_INBOUND_CHANNELS_BOUND {
-			return Err(MaxHrmpInboundChannelsExceeded);
-		}
 
-		if self.minimum_backing_votes.is_zero() {
-			return Err(ZeroMinimumBackingVotes);
-		}
 
-		if let Err(inner) = self.executor_params.check_consistency() {
-			return Err(InconsistentExecutorParams { inner });
-		}
 
-		if self.scheduler_params.lookahead == 0 {
-			return Err(LookaheadZero);
-		}
 
-		if self.scheduler_params.on_demand_queue_max_size > ON_DEMAND_MAX_QUEUE_MAX_SIZE {
-			return Err(OnDemandQueueSizeTooLarge);
-		}
 
-		if self.n_delay_tranches.is_zero() {
-			return Err(ZeroDelayTranches);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Checks that this instance is consistent with the requirements on each individual member.
 	///
 	/// # Panics
 	///
 	/// This function panics if the configuration is inconsistent.
-	pub fn panic_if_not_consistent(&self) {
-		if let Err(err) = self.check_consistency() {
-			panic!("Host configuration is inconsistent: {:?}\nCfg:\n{:#?}", err, self);
-		}
-	}
+	pub fn panic_if_not_consistent(&self) { unreachable!() 
+
+
+
+}
 }
 
 pub trait WeightInfo {
@@ -486,33 +486,33 @@ pub trait WeightInfo {
 
 pub struct TestWeightInfo;
 impl WeightInfo for TestWeightInfo {
-	fn set_config_with_block_number() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_u32() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_option_u32() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_balance() -> Weight {
-		Weight::MAX
-	}
-	fn set_hrmp_open_request_ttl() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_executor_params() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_perbill() -> Weight {
-		Weight::MAX
-	}
-	fn set_node_feature() -> Weight {
-		Weight::MAX
-	}
-	fn set_config_with_scheduler_params() -> Weight {
-		Weight::MAX
-	}
+	fn set_config_with_block_number() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_u32() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_option_u32() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_balance() -> Weight { unreachable!() 
+
+}
+	fn set_hrmp_open_request_ttl() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_executor_params() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_perbill() -> Weight { unreachable!() 
+
+}
+	fn set_node_feature() -> Weight { unreachable!() 
+
+}
+	fn set_config_with_scheduler_params() -> Weight { unreachable!() 
+
+}
 }
 
 #[frame_support::pallet]
@@ -1273,11 +1273,11 @@ pub mod pallet {
 		/// Set coretime cores.
 		///
 		/// To be used if authorization is checked otherwise.
-		pub fn set_coretime_cores_unchecked(new: u32) -> DispatchResult {
-			Self::schedule_config_update(|config| {
-				config.scheduler_params.num_cores = new;
-			})
-		}
+		pub fn set_coretime_cores_unchecked(new: u32) -> DispatchResult { unreachable!() 
+
+
+
+}
 	}
 
 	#[pallet::hooks]
@@ -1304,9 +1304,9 @@ pub struct SessionChangeOutcome<BlockNumber> {
 
 impl<T: Config> Pallet<T> {
 	/// Called by the initializer to initialize the configuration pallet.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Called by the initializer to finalize the configuration pallet.
 	pub(crate) fn initializer_finalize() {}
@@ -1318,50 +1318,50 @@ impl<T: Config> Pallet<T> {
 	/// be the same.
 	pub(crate) fn initializer_on_new_session(
 		session_index: &SessionIndex,
-	) -> SessionChangeOutcome<BlockNumberFor<T>> {
-		let pending_configs = PendingConfigs::<T>::get();
-		let prev_config = ActiveConfig::<T>::get();
+	) -> SessionChangeOutcome<BlockNumberFor<T>> { unreachable!() 
 
-		// No pending configuration changes, so we're done.
-		if pending_configs.is_empty() {
-			return SessionChangeOutcome { prev_config, new_config: None };
-		}
 
-		let (mut past_and_present, future) = pending_configs
-			.into_iter()
-			.partition::<Vec<_>, _>(|&(apply_at_session, _)| apply_at_session <= *session_index);
 
-		if past_and_present.len() > 1 {
-			// This should never happen since we schedule configuration changes only into the future
-			// sessions and this handler called for each session change.
-			log::error!(
-				target: LOG_TARGET,
-				"Skipping applying configuration changes scheduled sessions in the past",
-			);
-		}
 
-		let new_config = past_and_present.pop().map(|(_, config)| config);
-		if let Some(ref new_config) = new_config {
-			// Apply the new configuration.
-			ActiveConfig::<T>::put(new_config);
-		}
 
-		PendingConfigs::<T>::put(future);
 
-		SessionChangeOutcome { prev_config, new_config }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the session index that should be used for any future scheduled changes.
-	fn scheduled_session() -> SessionIndex {
-		shared::Pallet::<T>::scheduled_session()
-	}
+	fn scheduled_session() -> SessionIndex { unreachable!() 
+
+}
 
 	/// Forcibly set the active config. This should be used with extreme care, and typically
 	/// only when enabling parachains runtime pallets for the first time on a chain which has
 	/// been running without them.
-	pub fn force_set_active_config(config: HostConfiguration<BlockNumberFor<T>>) {
-		ActiveConfig::<T>::set(config);
-	}
+	pub fn force_set_active_config(config: HostConfiguration<BlockNumberFor<T>>) { unreachable!() 
+
+}
 
 	/// This function should be used to update members of the configuration.
 	///
@@ -1383,94 +1383,94 @@ impl<T: Config> Pallet<T> {
 	#[inline(never)]
 	pub(crate) fn schedule_config_update(
 		updater: impl FnOnce(&mut HostConfiguration<BlockNumberFor<T>>),
-	) -> DispatchResult {
-		let mut pending_configs = PendingConfigs::<T>::get();
+	) -> DispatchResult { unreachable!() 
 
-		// 1. pending_configs = [] No pending configuration changes.
-		//
-		//    That means we should use the active config as the base configuration. We will insert
-		//    the new pending configuration as (cur+2, new_config) into the list.
-		//
-		// 2. pending_configs = [(cur+2, X)] There is a configuration that is pending for the
-		//    scheduled session.
-		//
-		//    We will use X as the base configuration. We can update the pending configuration X
-		//    directly.
-		//
-		// 3. pending_configs = [(cur+1, X)] There is a pending configuration scheduled and it will
-		//    be applied in the next session.
-		//
-		//    We will use X as the base configuration. We need to schedule a new configuration
-		// change    for the `scheduled_session` and use X as the base for the new configuration.
-		//
-		// 4. pending_configs = [(cur+1, X), (cur+2, Y)] There is a pending configuration change in
-		//    the next session and for the scheduled session. Due to case №3, we can be sure that Y
-		//    is based on top of X. This means we can use Y as the base configuration and update Y
-		//    directly.
-		//
-		// There cannot be (cur, X) because those are applied in the session change handler for the
-		// current session.
 
-		// First, we need to decide what we should use as the base configuration.
-		let mut base_config = pending_configs
-			.last()
-			.map(|(_, config)| config.clone())
-			.unwrap_or_else(ActiveConfig::<T>::get);
-		let base_config_consistent = base_config.check_consistency().is_ok();
 
-		// Now, we need to decide what the new configuration should be.
-		// We also move the `base_config` to `new_config` to emphasize that the base config was
-		// destroyed by the `updater`.
-		updater(&mut base_config);
-		let new_config = base_config;
 
-		if BypassConsistencyCheck::<T>::get() {
-			// This will emit a warning each configuration update if the consistency check is
-			// bypassed. This is an attempt to make sure the bypass is not accidentally left on.
-			log::warn!(
-				target: LOG_TARGET,
-				"Bypassing the consistency check for the configuration change!",
-			);
-		} else if let Err(e) = new_config.check_consistency() {
-			if base_config_consistent {
-				// Base configuration is consistent and the new configuration is inconsistent.
-				// This means that the value set by the `updater` is invalid and we can return
-				// it as an error.
-				log::warn!(
-					target: LOG_TARGET,
-					"Configuration change rejected due to invalid configuration: {:?}",
-					e,
-				);
-				return Err(Error::<T>::InvalidNewValue.into());
-			} else {
-				// The configuration was already broken, so we can as well proceed with the update.
-				// You cannot break something that is already broken.
-				//
-				// That will allow to call several functions and ultimately return the configuration
-				// into consistent state.
-				log::warn!(
-					target: LOG_TARGET,
-					"The new configuration is broken but the old is broken as well. Proceeding",
-				);
-			}
-		}
 
-		let scheduled_session = Self::scheduled_session();
 
-		if let Some(&mut (_, ref mut config)) = pending_configs
-			.iter_mut()
-			.find(|&&mut (apply_at_session, _)| apply_at_session >= scheduled_session)
-		{
-			*config = new_config;
-		} else {
-			// We are scheduling a new configuration change for the scheduled session.
-			pending_configs.push((scheduled_session, new_config));
-		}
 
-		PendingConfigs::<T>::put(pending_configs);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The implementation of `Get<(u32, u32)>` which reads `ActiveConfig` and returns `P` percent of
@@ -1479,9 +1479,9 @@ pub struct ActiveConfigHrmpChannelSizeAndCapacityRatio<T, P>(core::marker::Phant
 impl<T: crate::hrmp::pallet::Config, P: Get<Percent>> Get<(u32, u32)>
 	for ActiveConfigHrmpChannelSizeAndCapacityRatio<T, P>
 {
-	fn get() -> (u32, u32) {
-		let config = ActiveConfig::<T>::get();
-		let percent = P::get();
-		(percent * config.hrmp_channel_max_message_size, percent * config.hrmp_channel_max_capacity)
-	}
+	fn get() -> (u32, u32) { unreachable!() 
+
+
+
+}
 }

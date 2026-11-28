@@ -17,34 +17,34 @@ use crate::prelude::*;
 
 /// Return the escape code for a given char, or None
 /// if there is no escape code for it.
-pub fn to_escape_code(c: char) -> Option<char> {
-    let escaped = match c {
-        '\n' => 'n',
-        '\t' => 't',
-        '"' => '"',
-        '\'' => '\'',
-        '\r' => 'r',
-        '\\' => '\\',
-        '\0' => '0',
-        _ => return None,
-    };
-    Some(escaped)
+pub fn to_escape_code(c: char) -> Option<char> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given some escape code (char following a '\'), return the
 /// unescaped char that it represents, or None if it is not a
 /// valid escape code.
 #[cfg(feature = "from-string")]
-pub fn from_escape_code(c: char) -> Option<char> {
-    let unescaped = match c {
-        'n' => '\n',
-        't' => '\t',
-        '"' => '"',
-        '\'' => '\'',
-        'r' => '\r',
-        '\\' => '\\',
-        '0' => '\0',
-        _ => return None,
-    };
-    Some(unescaped)
+pub fn from_escape_code(c: char) -> Option<char> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }

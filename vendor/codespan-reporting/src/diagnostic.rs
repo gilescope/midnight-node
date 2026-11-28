@@ -85,16 +85,16 @@ impl<FileId> Label<FileId> {
     /// Create a new label with a style of [`LabelStyle::Secondary`].
     ///
     /// [`LabelStyle::Secondary`]: LabelStyle::Secondary
-    pub fn secondary(file_id: FileId, range: impl Into<Range<usize>>) -> Label<FileId> {
-        Label::new(LabelStyle::Secondary, file_id, range)
-    }
+    pub fn secondary(file_id: FileId, range: impl Into<Range<usize>>) -> Label<FileId> { unreachable!() 
+
+}
 
     /// Add a message to the diagnostic.
     #[must_use]
-    pub fn with_message(mut self, message: impl Display) -> Label<FileId> {
-        self.message = message.to_string();
-        self
-    }
+    pub fn with_message(mut self, message: impl Display) -> Label<FileId> { unreachable!() 
+
+
+}
 }
 
 /// Represents a diagnostic message that can provide information like errors and
@@ -139,9 +139,9 @@ impl<FileId> Diagnostic<FileId> {
     ///
     /// [`Severity::Bug`]: Severity::Bug
     #[must_use]
-    pub fn bug() -> Diagnostic<FileId> {
-        Diagnostic::new(Severity::Bug)
-    }
+    pub fn bug() -> Diagnostic<FileId> { unreachable!() 
+
+}
 
     /// Create a new diagnostic with a severity of [`Severity::Error`].
     ///
@@ -155,32 +155,32 @@ impl<FileId> Diagnostic<FileId> {
     ///
     /// [`Severity::Warning`]: Severity::Warning
     #[must_use]
-    pub fn warning() -> Diagnostic<FileId> {
-        Diagnostic::new(Severity::Warning)
-    }
+    pub fn warning() -> Diagnostic<FileId> { unreachable!() 
+
+}
 
     /// Create a new diagnostic with a severity of [`Severity::Note`].
     ///
     /// [`Severity::Note`]: Severity::Note
     #[must_use]
-    pub fn note() -> Diagnostic<FileId> {
-        Diagnostic::new(Severity::Note)
-    }
+    pub fn note() -> Diagnostic<FileId> { unreachable!() 
+
+}
 
     /// Create a new diagnostic with a severity of [`Severity::Help`].
     ///
     /// [`Severity::Help`]: Severity::Help
     #[must_use]
-    pub fn help() -> Diagnostic<FileId> {
-        Diagnostic::new(Severity::Help)
-    }
+    pub fn help() -> Diagnostic<FileId> { unreachable!() 
+
+}
 
     /// Set the error code of the diagnostic.
     #[must_use]
-    pub fn with_code(mut self, code: impl Display) -> Diagnostic<FileId> {
-        self.code = Some(code.to_string());
-        self
-    }
+    pub fn with_code(mut self, code: impl Display) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Set the message of the diagnostic.
     #[must_use]
@@ -191,50 +191,50 @@ impl<FileId> Diagnostic<FileId> {
 
     /// Add a label to the diagnostic.
     #[must_use]
-    pub fn with_label(mut self, label: Label<FileId>) -> Diagnostic<FileId> {
-        self.labels.push(label);
-        self
-    }
+    pub fn with_label(mut self, label: Label<FileId>) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Add some labels to the diagnostic.
     #[must_use]
-    pub fn with_labels(mut self, mut labels: Vec<Label<FileId>>) -> Diagnostic<FileId> {
-        self.labels.append(&mut labels);
-        self
-    }
+    pub fn with_labels(mut self, mut labels: Vec<Label<FileId>>) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Add some labels to the diagnostic.
     #[must_use]
     pub fn with_labels_iter(
         mut self,
         labels: impl IntoIterator<Item = Label<FileId>>,
-    ) -> Diagnostic<FileId> {
-        self.labels.extend(labels);
-        self
-    }
+    ) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Add a note to the diagnostic.
     #[allow(clippy::needless_pass_by_value)]
     #[must_use]
-    pub fn with_note(mut self, note: impl ToString) -> Diagnostic<FileId> {
-        self.notes.push(note.to_string());
-        self
-    }
+    pub fn with_note(mut self, note: impl ToString) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Add some notes to the diagnostic.
     #[must_use]
-    pub fn with_notes(mut self, mut notes: Vec<String>) -> Diagnostic<FileId> {
-        self.notes.append(&mut notes);
-        self
-    }
+    pub fn with_notes(mut self, mut notes: Vec<String>) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 
     /// Add some notes to the diagnostic.
     #[must_use]
     pub fn with_notes_iter(
         mut self,
         notes: impl IntoIterator<Item = String>,
-    ) -> Diagnostic<FileId> {
-        self.notes.extend(notes);
-        self
-    }
+    ) -> Diagnostic<FileId> { unreachable!() 
+
+
+}
 }

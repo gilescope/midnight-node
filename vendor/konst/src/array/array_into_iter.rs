@@ -428,39 +428,39 @@ impl<T, const N: usize, D: DropFlavor> IntoIter<T, N, D> {
 }
 
 impl<T: Debug, const N: usize, D: DropFlavor> Debug for IntoIter<T, N, D> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(self.as_slice(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Clone, const N: usize, D: DropFlavor> Clone for IntoIter<T, N, D> {
-    fn clone(&self) -> Self {
-        let mut this = IntoIterInner {
-            array: crate::maybe_uninit::uninit_array(),
-            taken_front: 0,
-            taken_back: N,
-        };
+    fn clone(&self) -> Self { unreachable!() 
 
-        for (i, elem) in self.as_slice().iter().cloned().enumerate() {
-            this.array[i] = MaybeUninit::new(elem);
-            this.taken_back -= 1;
-        }
 
-        this.into_ii()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> Drop for IntoIterInner<T, N> {
-    fn drop(&mut self) {
-        unsafe {
-            let slice_len = self.slice_len();
+    fn drop(&mut self) { unreachable!() 
 
-            let ptr = self.array.as_mut_ptr().cast::<T>();
 
-            core::ptr::slice_from_raw_parts_mut(ptr.add(self.taken_front), slice_len)
-                .drop_in_place();
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]
@@ -526,13 +526,13 @@ impl<T, const N: usize, D: DropFlavor> IntoIterRev<T, N, D> {
 }
 
 impl<T: Debug, const N: usize, D: DropFlavor> Debug for IntoIterRev<T, N, D> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(self.as_slice(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Clone, const N: usize, D: DropFlavor> Clone for IntoIterRev<T, N, D> {
-    fn clone(&self) -> Self {
-        Self(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

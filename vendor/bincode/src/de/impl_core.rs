@@ -22,70 +22,70 @@ use core::mem::{self, MaybeUninit};
 pub fn collect_into_array<E, I, T, const N: usize>(iter: &mut I) -> Option<Result<[T; N], E>>
 where
     I: Iterator<Item = Result<T, E>>,
-{
-    if N == 0 {
-        // SAFETY: An empty array is always inhabited and has no validity invariants.
-        return unsafe { Some(Ok(mem::zeroed())) };
-    }
+{ unreachable!() 
 
-    struct Guard<'a, T, const N: usize> {
-        array_mut: &'a mut [MaybeUninit<T>; N],
-        initialized: usize,
-    }
 
-    impl<T, const N: usize> Drop for Guard<'_, T, N> {
-        fn drop(&mut self) {
-            debug_assert!(self.initialized <= N);
 
-            // SAFETY: this slice will contain only initialized objects.
-            unsafe {
-                core::ptr::drop_in_place(slice_assume_init_mut(
-                    self.array_mut.get_unchecked_mut(..self.initialized),
-                ));
-            }
-        }
-    }
 
-    let mut array = uninit_array::<T, N>();
-    let mut guard = Guard {
-        array_mut: &mut array,
-        initialized: 0,
-    };
 
-    while let Some(item_rslt) = iter.next() {
-        let item = match item_rslt {
-            Err(err) => {
-                return Some(Err(err));
-            }
-            Ok(elem) => elem,
-        };
 
-        // SAFETY: `guard.initialized` starts at 0, is increased by one in the
-        // loop and the loop is aborted once it reaches N (which is
-        // `array.len()`).
-        unsafe {
-            guard
-                .array_mut
-                .get_unchecked_mut(guard.initialized)
-                .write(item);
-        }
-        guard.initialized += 1;
 
-        // Check if the whole array was initialized.
-        if guard.initialized == N {
-            mem::forget(guard);
 
-            // SAFETY: the condition above asserts that all elements are
-            // initialized.
-            let out = unsafe { array_assume_init(array) };
-            return Some(Ok(out));
-        }
-    }
 
-    // This is only reached if the iterator is exhausted before
-    // `guard.initialized` reaches `N`. Also note that `guard` is dropped here,
-    // dropping all already initialized elements.
-    None
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Assuming all the elements are initialized, get a mutable slice to them.

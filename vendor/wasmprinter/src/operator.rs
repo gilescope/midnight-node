@@ -17,15 +17,15 @@ pub struct OperatorState {
 }
 
 impl OperatorState {
-    pub fn new(printer: &Printer, sep: OperatorSeparator) -> Self {
-        OperatorState {
-            op_offset: 0,
-            nesting_start: printer.nesting,
-            label: 0,
-            label_indices: Vec::new(),
-            sep,
-        }
-    }
+    pub fn new(printer: &Printer, sep: OperatorSeparator) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct PrintOperator<'printer, 'state, 'a, 'b> {
@@ -73,429 +73,429 @@ impl<'printer, 'state, 'a, 'b> PrintOperator<'printer, 'state, 'a, 'b> {
         printer: &'printer mut Printer<'a, 'b>,
         state: &'state mut State,
         operator_state: &'printer mut OperatorState,
-    ) -> Self {
-        PrintOperator {
-            printer,
-            state,
-            operator_state,
-        }
-    }
+    ) -> Self { unreachable!() 
 
-    fn push_str(&mut self, s: &str) -> Result<()> {
-        self.printer.result.write_str(s)?;
-        Ok(())
-    }
 
-    fn result(&mut self) -> &mut dyn Print {
-        self.printer.result
-    }
 
-    fn separator(&mut self) -> Result<()> {
-        match self.operator_state.sep {
-            OperatorSeparator::Newline => self.printer.newline(self.operator_state.op_offset),
-            OperatorSeparator::None => Ok(()),
-            OperatorSeparator::NoneThenSpace => {
-                self.operator_state.sep = OperatorSeparator::Space;
-                Ok(())
-            }
-            OperatorSeparator::Space => self.push_str(" "),
-        }
-    }
+
+
+}
+
+    fn push_str(&mut self, s: &str) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn result(&mut self) -> &mut dyn Print { unreachable!() 
+
+}
+
+    fn separator(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Called just before an instruction that introduces a block such as
     /// `block`, `if`, `loop`, etc.
-    fn block_start(&mut self) -> Result<()> {
-        self.separator()?;
-        self.printer.nesting += 1;
-        self.operator_state
-            .label_indices
-            .push(self.operator_state.label);
-        Ok(())
-    }
+    fn block_start(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Used for `else` and `delegate`
-    fn block_mid(&mut self) -> Result<()> {
-        self.printer.nesting -= 1;
-        self.separator()?;
-        self.printer.nesting += 1;
-        Ok(())
-    }
+    fn block_mid(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Used for `end` to terminate the prior block.
-    fn block_end(&mut self) -> Result<()> {
-        if self.printer.nesting > self.operator_state.nesting_start {
-            self.printer.nesting -= 1;
-        }
-        self.separator()?;
-        Ok(())
-    }
+    fn block_end(&mut self) -> Result<()> { unreachable!() 
 
-    fn blockty(&mut self, ty: BlockType) -> Result<()> {
-        let has_name = self.blockty_without_label_comment(ty)?;
-        self.maybe_blockty_label_comment(has_name)
-    }
 
-    fn blockty_without_label_comment(&mut self, ty: BlockType) -> Result<bool> {
-        let key = (self.state.core.funcs, self.operator_state.label);
-        let has_name = match self.state.core.label_names.index_to_name.get(&key) {
-            Some(name) => {
-                write!(self.printer.result, " ")?;
-                name.write(self.printer)?;
-                true
-            }
-            None if self.printer.config.name_unnamed => {
-                // Subtract one from the depth here because the label was
-                // already pushed onto our stack when the instruction was
-                // entered so its own label is one less.
-                let depth = self.cur_depth() - 1;
-                write!(self.result(), " $#label{depth}")?;
-                true
-            }
-            None => false,
-        };
-        match ty {
-            BlockType::Empty => {}
-            BlockType::Type(t) => {
-                self.push_str(" ")?;
-                self.printer.start_group("result ")?;
-                self.printer.print_valtype(self.state, t)?;
-                self.printer.end_group()?;
-            }
-            BlockType::FuncType(idx) => {
-                self.push_str(" ")?;
-                self.printer
-                    .print_core_functype_idx(self.state, idx, None)?;
-            }
-        }
-        Ok(has_name)
-    }
 
-    fn maybe_blockty_label_comment(&mut self, has_name: bool) -> Result<()> {
-        if !has_name {
-            let depth = self.cur_depth();
-            self.push_str(" ")?;
-            self.result().start_comment()?;
-            match self.operator_state.sep {
-                OperatorSeparator::Newline | OperatorSeparator::None => {
-                    write!(self.result(), ";; label = @{depth}")
-                }
-                _ => write!(self.result(), " (; label = @{depth} ;)"),
-            }?;
-            self.result().reset_color()?;
-        }
 
-        self.operator_state.label += 1;
-        Ok(())
-    }
 
-    fn cur_depth(&self) -> u32 {
-        self.printer.nesting - self.operator_state.nesting_start
-    }
+}
 
-    fn tag_index(&mut self, index: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.tag_names, index)?;
-        Ok(())
-    }
+    fn blockty(&mut self, ty: BlockType) -> Result<()> { unreachable!() 
 
-    fn relative_depth(&mut self, depth: u32) -> Result<()> {
-        self.push_str(" ")?;
-        match self.cur_depth().checked_sub(depth) {
-            // If this relative depth is in-range relative to the current depth,
-            // then try to print a name for this label. Label names are tracked
-            // as a stack where the depth matches `cur_depth` roughly, but label
-            // names don't account for the function name so offset by one more
-            // here.
-            Some(i) => {
-                let name = i
-                    .checked_sub(1)
-                    .and_then(|idx| self.operator_state.label_indices.get(idx as usize).copied())
-                    .and_then(|label_idx| {
-                        let key = (self.state.core.funcs, label_idx);
-                        self.state.core.label_names.index_to_name.get(&key)
-                    });
 
-                // This is a bit tricky, but if there's a shallower label than
-                // this target which shares the same name then we can't print
-                // the name-based version. Names resolve to the nearest label
-                // in the case of shadowing, which would be the wrong behavior
-                // here. All that can be done is to print the index down below
-                // instead.
-                let name_conflict = name.is_some()
-                    && self.operator_state.label_indices[i as usize..]
-                        .iter()
-                        .any(|other_label| {
-                            let key = (self.state.core.funcs, *other_label);
-                            if let Some(other) = self.state.core.label_names.index_to_name.get(&key)
-                            {
-                                if name.unwrap().name == other.name {
-                                    return true;
-                                }
-                            }
-                            false
-                        });
+}
 
-                match name {
-                    // Only print the name if one is found and there's also no
-                    // name conflict.
-                    Some(name) if !name_conflict => name.write(self.printer)?,
+    fn blockty_without_label_comment(&mut self, ty: BlockType) -> Result<bool> { unreachable!() 
 
-                    // If there's no name conflict, and we're synthesizing
-                    // names, and this isn't targeting the function itself then
-                    // print a synthesized names.
-                    //
-                    // Note that synthesized label names don't handle the
-                    // function itself, so i==0, branching to a function label,
-                    // is not supported and otherwise labels are offset by 1.
-                    None if !name_conflict && self.printer.config.name_unnamed && i > 0 => {
-                        self.result().start_name()?;
-                        write!(self.result(), "$#label{}", i - 1)?;
-                        self.result().reset_color()?;
-                    }
 
-                    _ => {
-                        // Last-ditch resort, we gotta print the index.
-                        self.result().start_name()?;
-                        write!(self.result(), "{depth}")?;
-                        self.result().reset_color()?;
 
-                        // Unnamed labels have helpful `@N` labels printed for
-                        // them so also try to print where this index is going
-                        // (label-wise). Don't do this for a name conflict
-                        // though because we wouldn't have printed the numbered
-                        // label, and also don't do it for the function itself
-                        // since the function has no label we can synthesize.
-                        if !name_conflict && i > 0 {
-                            self.result().start_comment()?;
-                            write!(self.result(), " (;@{i};)")?;
-                            self.result().reset_color()?;
-                        }
-                    }
-                }
-            }
 
-            // This branch is out of range. Print the raw integer and then leave
-            // a hopefully-helpful comment indicating that it's going nowhere.
-            None => write!(self.result(), "{depth} (; INVALID ;)")?,
-        }
-        Ok(())
-    }
 
-    fn targets(&mut self, targets: BrTable<'_>) -> Result<()> {
-        for item in targets.targets().chain([Ok(targets.default())]) {
-            self.relative_depth(item?)?;
-        }
-        Ok(())
-    }
 
-    fn function_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.func_names, idx)
-    }
 
-    fn local_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer
-            .print_local_idx(self.state, self.state.core.funcs, idx)
-    }
 
-    fn global_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.global_names, idx)
-    }
 
-    fn table_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.table_names, idx)
-    }
 
-    fn table(&mut self, idx: u32) -> Result<()> {
-        self.table_index(idx)
-    }
 
-    fn memory_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.memory_names, idx)
-    }
 
-    fn type_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_core_type_ref(self.state, idx)
-    }
 
-    fn cont_type_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.type_names, idx)
-    }
 
-    fn argument_index(&mut self, idx: u32) -> Result<()> {
-        self.cont_type_index(idx)
-    }
 
-    fn result_index(&mut self, idx: u32) -> Result<()> {
-        self.cont_type_index(idx)
-    }
 
-    fn array_type_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.type_names, idx)
-    }
 
-    fn array_type_index_dst(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.type_names, idx)
-    }
 
-    fn array_type_index_src(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.type_names, idx)
-    }
 
-    fn array_size(&mut self, array_size: u32) -> Result<()> {
-        write!(&mut self.printer.result, " {array_size}")?;
-        Ok(())
-    }
 
-    fn struct_type_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.type_names, idx)
-    }
 
-    fn from_ref_type(&mut self, ref_ty: RefType) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_reftype(self.state, ref_ty)
-    }
 
-    fn to_ref_type(&mut self, ref_ty: RefType) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_reftype(self.state, ref_ty)
-    }
 
-    fn data_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.data_names, idx)
-    }
 
-    fn array_data_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.data_names, idx)
-    }
 
-    fn elem_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.element_names, idx)
-    }
 
-    fn array_elem_index(&mut self, idx: u32) -> Result<()> {
-        self.push_str(" ")?;
-        self.printer.print_idx(&self.state.core.element_names, idx)
-    }
 
-    fn lane(&mut self, lane: u8) -> Result<()> {
-        write!(self.result(), " {lane}")?;
-        Ok(())
-    }
 
-    fn lanes(&mut self, lanes: [u8; 16]) -> Result<()> {
-        for lane in lanes.iter() {
-            write!(self.result(), " {lane}")?;
-        }
-        Ok(())
-    }
 
-    fn memarg(&mut self, memarg: MemArg) -> Result<()> {
-        if memarg.memory != 0 {
-            self.memory_index(memarg.memory)?;
-        }
-        if memarg.offset != 0 {
-            write!(self.result(), " offset={}", memarg.offset)?;
-        }
-        if memarg.align != memarg.max_align {
-            let align = 1_u64 << memarg.align;
-            write!(self.result(), " align={align}")?;
-        }
-        Ok(())
-    }
 
-    fn ordering(&mut self, ordering: Ordering) -> Result<()> {
-        write!(
-            self.result(),
-            " {}",
-            match ordering {
-                Ordering::SeqCst => "seq_cst",
-                Ordering::AcqRel => "acq_rel",
-            }
-        )?;
-        Ok(())
-    }
 
-    fn try_table(&mut self, table: TryTable) -> Result<()> {
-        let has_name = self.blockty_without_label_comment(table.ty)?;
 
-        // Nesting has already been incremented but labels for catch start above
-        // this `try_table` not at the `try_table`. Temporarily decrement this
-        // nesting count and increase it below after printing catch clauses.
-        self.printer.nesting -= 2;
-        let try_table_label = self.operator_state.label_indices.pop().unwrap();
+}
 
-        for catch in table.catches {
-            self.result().write_str(" ")?;
-            match catch {
-                Catch::One { tag, label } => {
-                    self.printer.start_group("catch")?;
-                    self.tag_index(tag)?;
-                    self.relative_depth(label)?;
-                    self.printer.end_group()?;
-                }
-                Catch::OneRef { tag, label } => {
-                    self.printer.start_group("catch_ref")?;
-                    self.tag_index(tag)?;
-                    self.relative_depth(label)?;
-                    self.printer.end_group()?;
-                }
-                Catch::All { label } => {
-                    self.printer.start_group("catch_all")?;
-                    self.relative_depth(label)?;
-                    self.printer.end_group()?;
-                }
-                Catch::AllRef { label } => {
-                    self.printer.start_group("catch_all_ref")?;
-                    self.relative_depth(label)?;
-                    self.printer.end_group()?;
-                }
-            }
-        }
-        self.operator_state.label_indices.push(try_table_label);
-        self.printer.nesting += 2;
-        self.maybe_blockty_label_comment(has_name)?;
-        Ok(())
-    }
+    fn maybe_blockty_label_comment(&mut self, has_name: bool) -> Result<()> { unreachable!() 
 
-    fn resume_table(&mut self, table: ResumeTable) -> Result<()> {
-        // The start_group("resume/resume_throw") have already
-        // increased the nesting depth, but the labels are defined
-        // above this `resume` or `resume_throw`. Therefore we
-        // temporarily decrement this nesting count and increase it
-        // below after printing the on clauses.
-        self.printer.nesting -= 1;
-        for handle in table.handlers {
-            self.result().write_str(" ")?;
-            self.printer.start_group("on")?;
-            match handle {
-                Handle::OnLabel { tag, label } => {
-                    self.tag_index(tag)?;
-                    self.relative_depth(label)?;
-                }
-                Handle::OnSwitch { tag } => {
-                    self.tag_index(tag)?;
-                    self.result().write_str(" switch")?;
-                }
-            }
-            self.printer.end_group()?;
-        }
-        self.printer.nesting += 1;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn cur_depth(&self) -> u32 { unreachable!() 
+
+}
+
+    fn tag_index(&mut self, index: u32) -> Result<()> { unreachable!() 
+
+
+
+}
+
+    fn relative_depth(&mut self, depth: u32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn targets(&mut self, targets: BrTable<'_>) -> Result<()> { unreachable!() 
+
+
+
+
+}
+
+    fn function_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn local_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+
+}
+
+    fn global_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn table_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn table(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+}
+
+    fn memory_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn type_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn cont_type_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn argument_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+}
+
+    fn result_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+}
+
+    fn array_type_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn array_type_index_dst(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn array_type_index_src(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn array_size(&mut self, array_size: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn struct_type_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn from_ref_type(&mut self, ref_ty: RefType) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn to_ref_type(&mut self, ref_ty: RefType) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn data_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn array_data_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn elem_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn array_elem_index(&mut self, idx: u32) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn lane(&mut self, lane: u8) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn lanes(&mut self, lanes: [u8; 16]) -> Result<()> { unreachable!() 
+
+
+
+
+}
+
+    fn memarg(&mut self, memarg: MemArg) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn ordering(&mut self, ordering: Ordering) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_table(&mut self, table: TryTable) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn resume_table(&mut self, table: ResumeTable) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! define_visit {
@@ -1393,9 +1393,9 @@ macro_rules! define_visit {
 impl<'a> VisitOperator<'a> for PrintOperator<'_, '_, '_, '_> {
     type Output = Result<()>;
 
-    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> {
-        Some(self)
-    }
+    fn simd_visitor(&mut self) -> Option<&mut dyn VisitSimdOperator<'a, Output = Self::Output>> { unreachable!() 
+
+}
 
     wasmparser::for_each_visit_operator!(define_visit);
 }
@@ -1417,205 +1417,205 @@ pub trait OpPrinter {
 }
 
 impl OpPrinter for PrintOperator<'_, '_, '_, '_> {
-    fn branch_hint(&mut self, offset: usize, taken: bool) -> Result<()> {
-        self.printer.newline(offset)?;
-        let desc = if taken { "\"\\01\"" } else { "\"\\00\"" };
-        self.printer.result.start_comment()?;
-        write!(self.printer.result, "(@metadata.code.branch_hint {desc})")?;
-        self.printer.result.reset_color()?;
-        Ok(())
-    }
+    fn branch_hint(&mut self, offset: usize, taken: bool) -> Result<()> { unreachable!() 
 
-    fn set_offset(&mut self, offset: usize) {
-        self.operator_state.op_offset = offset;
-    }
+
+
+
+
+
+}
+
+    fn set_offset(&mut self, offset: usize) { unreachable!() 
+
+}
 
     fn visit_operator(
         &mut self,
         reader: &mut OperatorsReader<'_>,
         annotation: Option<&str>,
-    ) -> Result<()> {
-        reader.visit_operator(self)??;
-        if let Some(s) = annotation {
-            self.printer.newline_unknown_pos()?;
-            self.result().start_comment()?;
-            write!(self.result(), ";; {s}")?;
-            self.result().reset_color()?;
-        }
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn finalize(&mut self, annotation: Option<&str>) -> Result<()> {
-        if let Some(s) = annotation {
-            self.printer.newline_unknown_pos()?;
-            self.result().start_comment()?;
-            write!(self.printer.result, ";; {s}")?;
-            self.result().reset_color()?;
-        }
-        Ok(())
-    }
 
-    fn use_color(&self) -> bool {
-        self.printer.result.supports_async_color()
-    }
+
+
+
+
+
+
+}
+
+    fn finalize(&mut self, annotation: Option<&str>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn use_color(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl OpPrinter for PrintOperatorFolded<'_, '_, '_, '_> {
-    fn branch_hint(&mut self, offset: usize, taken: bool) -> Result<()> {
-        let mut hint = String::new();
-        hint.push_str("@metadata.code.branch_hint ");
-        hint.push_str(if taken { "\"\\01\"" } else { "\"\\00\"" });
-        self.branch_hint = Some(FoldedInstruction {
-            plain: hint,
-            folded: Vec::new(),
-            results: 0,
-            offset,
-        });
-        Ok(())
-    }
+    fn branch_hint(&mut self, offset: usize, taken: bool) -> Result<()> { unreachable!() 
 
-    fn set_offset(&mut self, offset: usize) {
-        self.operator_state.op_offset = offset;
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn set_offset(&mut self, offset: usize) { unreachable!() 
+
+}
 
     fn visit_operator(
         &mut self,
         reader: &mut OperatorsReader<'_>,
         annotation: Option<&str>,
-    ) -> Result<()> {
-        let operator = reader.clone().read()?;
-        let (params, results) = operator.operator_arity(self).unwrap_or((0, 0));
-        let mut buf_color = PrintTermcolor(Ansi::new(Vec::new()));
-        let mut buf_nocolor = PrintTermcolor(NoColor::new(Vec::new()));
-        let internal_config = Config {
-            name_unnamed: self.printer.config.name_unnamed,
-            ..Default::default()
-        };
-        let mut internal_printer = Printer {
-            config: &internal_config,
-            result: if self.use_color() {
-                &mut buf_color
-            } else {
-                &mut buf_nocolor
-            },
-            nesting: self.printer.nesting,
-            line: self.printer.line,
-            group_lines: Vec::new(),
-            code_section_hints: Vec::new(),
-        };
+    ) -> Result<()> { unreachable!() 
 
-        let mut op_printer =
-            PrintOperator::new(&mut internal_printer, self.state, self.operator_state);
-        reader.visit_operator(&mut op_printer)??;
-        if let Some(s) = annotation {
-            internal_printer.result.start_comment()?;
-            write!(internal_printer.result, " (; {s}")?;
-            internal_printer.result.start_comment()?;
-            write!(internal_printer.result, " ;)")?;
-            internal_printer.result.reset_color()?;
-        }
 
-        self.printer.nesting = internal_printer.nesting;
-        self.printer.line = internal_printer.line;
 
-        let inst = String::from_utf8(if self.use_color() {
-            buf_color.0.into_inner()
-        } else {
-            buf_nocolor.0.into_inner()
-        })
-        .expect("invalid UTF-8");
 
-        match operator {
-            Operator::Loop { blockty } => self.push_block(blockty, FrameKind::Loop, inst),
-            Operator::Block { blockty } => self.push_block(blockty, FrameKind::Block, inst),
-            Operator::TryTable { try_table } => {
-                self.push_block(try_table.ty, FrameKind::TryTable, inst)
-            }
-            Operator::If { blockty } => self.push_if(blockty, inst),
-            Operator::Else => self.handle_else(),
-            Operator::End => self.handle_end(results),
 
-            Operator::Try { .. }
-            | Operator::Catch { .. }
-            | Operator::CatchAll { .. }
-            | Operator::Delegate { .. } => {
-                bail!("legacy-exceptions not supported")
-            }
-            _ => self.handle_plain(inst, params, results),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Recurse through the stack and print each folded instruction.
-    fn finalize(&mut self, annotation: Option<&str>) -> Result<()> {
-        if self.control.len() != 1 {
-            bail!("instruction sequence not closed");
-        }
-        for inst in &self.control.last().unwrap().folded {
-            PrintOperatorFolded::print(&mut self.printer, &mut self.original_separator, &inst)?;
-        }
-        if let Some(s) = annotation {
-            self.printer.newline_unknown_pos()?;
-            self.printer.result.start_comment()?;
-            write!(self.printer.result, ";; {s}")?;
-            self.printer.result.reset_color()?;
-        }
-        Ok(())
-    }
+    fn finalize(&mut self, annotation: Option<&str>) -> Result<()> { unreachable!() 
 
-    fn use_color(&self) -> bool {
-        self.printer.result.supports_async_color()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn use_color(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl ModuleArity for PrintOperatorFolded<'_, '_, '_, '_> {
-    fn tag_type_arity(&self, tag_idx: u32) -> Option<(u32, u32)> {
-        self.sub_type_arity(
-            self.sub_type_at(
-                *self
-                    .state
-                    .core
-                    .tag_to_type
-                    .get(tag_idx as usize)?
-                    .as_ref()?,
-            )?,
-        )
-    }
+    fn tag_type_arity(&self, tag_idx: u32) -> Option<(u32, u32)> { unreachable!() 
 
-    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> {
-        *self.state.core.func_to_type.get(func_idx as usize)?
-    }
 
-    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> {
-        self.state.core.types.get(type_idx as usize)?.as_ref()
-    }
 
-    fn func_type_of_cont_type(&self, c: &ContType) -> Option<&FuncType> {
-        let st = self.sub_type_at(c.0.unpack().as_module_index()?)?;
-        if let CompositeInnerType::Func(ft) = &st.composite_type.inner {
-            Some(ft)
-        } else {
-            None
-        }
-    }
 
-    fn sub_type_of_ref_type(&self, rt: &RefType) -> Option<&SubType> {
-        self.sub_type_at(rt.type_index()?.as_module_index()?)
-    }
 
-    fn control_stack_height(&self) -> u32 {
-        self.control.len() as u32
-    }
 
-    fn label_block(&self, depth: u32) -> Option<(BlockType, FrameKind)> {
-        let cur_depth = self.printer.nesting - self.operator_state.nesting_start;
-        if self.control.len() != cur_depth as usize + 1 {
-            return None;
-        }
-        match (self.control.len() - 1).checked_sub(depth as usize) {
-            Some(i) => Some((self.control[i].ty, self.control[i].kind)),
-            None => None,
-        }
-    }
+
+
+
+
+}
+
+    fn type_index_of_function(&self, func_idx: u32) -> Option<u32> { unreachable!() 
+
+}
+
+    fn sub_type_at(&self, type_idx: u32) -> Option<&SubType> { unreachable!() 
+
+}
+
+    fn func_type_of_cont_type(&self, c: &ContType) -> Option<&FuncType> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn sub_type_of_ref_type(&self, rt: &RefType) -> Option<&SubType> { unreachable!() 
+
+}
+
+    fn control_stack_height(&self) -> u32 { unreachable!() 
+
+}
+
+    fn label_block(&self, depth: u32) -> Option<(BlockType, FrameKind)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'printer, 'state, 'a, 'b> PrintOperatorFolded<'printer, 'state, 'a, 'b> {
@@ -1623,91 +1623,91 @@ impl<'printer, 'state, 'a, 'b> PrintOperatorFolded<'printer, 'state, 'a, 'b> {
         printer: &'printer mut Printer<'a, 'b>,
         state: &'state mut State,
         operator_state: &'printer mut OperatorState,
-    ) -> Self {
-        let original_separator = operator_state.sep;
-        operator_state.sep = OperatorSeparator::None;
+    ) -> Self { unreachable!() 
 
-        PrintOperatorFolded {
-            printer,
-            state,
-            operator_state,
-            control: Vec::new(),
-            branch_hint: None,
-            original_separator,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     // Set up the outermost block, representing the unnamed function label.
-    pub fn begin_function(&mut self, func_idx: u32) -> Result<()> {
-        match self.state.core.func_to_type.get(func_idx as usize) {
-            Some(Some(type_idx)) => self.control.push(Block {
-                ty: BlockType::FuncType(*type_idx),
-                kind: FrameKind::Block,
-                plain: String::new(),
-                folded: Vec::new(),
-                predicate: None,
-                consequent: None,
-                offset: self.operator_state.op_offset,
-            }),
-            _ => bail!("invalid func_idx"),
-        }
+    pub fn begin_function(&mut self, func_idx: u32) -> Result<()> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Set up a catch-all block to represent the constant expression's operand stack.
-    pub fn begin_const_expr(&mut self) {
-        self.control.push(Block {
-            ty: BlockType::Empty,
-            kind: FrameKind::Block,
-            plain: String::new(),
-            folded: Vec::new(),
-            predicate: None,
-            consequent: None,
-            offset: 0,
-        });
-    }
+    pub fn begin_const_expr(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // Handle a "plain" (non-block) instruction. The behavior resembles WABT's WatWriter::PushExpr().
     // Each instruction will pop some number of operands off the stack to become the "children"
     // of the foldedinst phrase. In the presence of multi-value instructions with more than 1 result,
     // it may not be possible to hit the params target exactly. This doesn't necessarily mean the
     // Wasm is invalid, but it can't be represented sensibly in folded form.
-    fn handle_plain(&mut self, plain: String, params: u32, mut results: u32) -> Result<()> {
-        let stack = match self.control.last_mut() {
-            Some(stack) => stack,
-            None => bail!("instruction without enclosing block"),
-        };
+    fn handle_plain(&mut self, plain: String, params: u32, mut results: u32) -> Result<()> { unreachable!() 
 
-        let mut first_param = stack.folded.len();
-        let mut param_count: u32 = 0;
-        if params > 0 {
-            for (pos, inst) in stack.folded.iter().enumerate().rev() {
-                param_count = param_count.saturating_add(inst.results);
-                if param_count == params {
-                    first_param = pos;
-                    break;
-                } else if param_count > params {
-                    // unfoldable instruction
-                    results = u32::MAX;
-                    break;
-                }
-            }
-        }
 
-        let mut inst = FoldedInstruction {
-            plain,
-            folded: stack.folded.drain(first_param..).collect(),
-            results,
-            offset: self.operator_state.op_offset,
-        };
-        if let Some(hint) = self.branch_hint.take() {
-            inst.folded.push(hint);
-        }
-        stack.folded.push(inst);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Print a folded instruction to the "real" printer. First print the "plain"
     // instruction, then recursively print each instruction that was folded in to the
@@ -1716,185 +1716,185 @@ impl<'printer, 'state, 'a, 'b> PrintOperatorFolded<'printer, 'state, 'a, 'b> {
         printer: &mut Printer,
         sep: &mut OperatorSeparator,
         inst: &FoldedInstruction,
-    ) -> Result<()> {
-        match sep {
-            OperatorSeparator::Newline => printer.newline(inst.offset)?,
-            OperatorSeparator::None => (),
-            OperatorSeparator::NoneThenSpace => *sep = OperatorSeparator::Space,
-            OperatorSeparator::Space => printer.result.write_str(" ")?,
-        }
+    ) -> Result<()> { unreachable!() 
 
-        printer.result.write_str("(")?;
-        printer.result.write_str(&inst.plain)?;
-        if inst.folded.is_empty() && inst.plain.contains(";;") {
-            // Wasm line comment (e.g. label annotation) shouldn't comment out the closing parenthesis
-            printer.newline(inst.offset)?;
-        }
-        printer.nesting += 1;
-        for fi in &inst.folded {
-            PrintOperatorFolded::print(printer, sep, &fi)?;
-        }
-        printer.nesting -= 1;
-        printer.result.write_str(")")?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // The folding printer doesn't try to handle branch hints attached to blocks other than `if`.
-    fn reject_branch_hint(&mut self) -> Result<()> {
-        if self.branch_hint.is_some() {
-            bail!("branch hints are only supported on an `if` or a plain instructions");
-        }
-        Ok(())
-    }
+    fn reject_branch_hint(&mut self) -> Result<()> { unreachable!() 
 
-    fn push_block(&mut self, ty: BlockType, kind: FrameKind, plain: String) -> Result<()> {
-        self.reject_branch_hint()?;
-        self.control.push(Block {
-            ty,
-            kind,
-            plain,
-            folded: Vec::new(),
-            predicate: None,
-            consequent: None,
-            offset: self.operator_state.op_offset,
-        });
-        Ok(())
-    }
 
-    fn push_if(&mut self, ty: BlockType, plain: String) -> Result<()> {
-        let mut predicate = Vec::new();
-        if let Some(phrase) = self
-            .control
-            .last_mut()
-            .ok_or_else(|| anyhow!("no enclosing block"))?
-            .folded
-            .pop()
-        {
-            predicate.push(phrase)
-        }
-        if let Some(hint) = self.branch_hint.take() {
-            predicate.push(hint);
-        }
-        self.control.push(Block {
-            ty,
-            kind: FrameKind::If,
-            plain,
-            folded: Vec::new(),
-            predicate: Some(predicate),
-            consequent: None,
-            offset: self.operator_state.op_offset,
-        });
-        Ok(())
-    }
 
-    fn handle_else(&mut self) -> Result<()> {
-        self.reject_branch_hint()?;
-        match self.control.pop() {
-            Some(Block {
-                ty,
-                kind: FrameKind::If,
-                plain,
-                predicate,
-                folded,
-                offset,
-                ..
-            }) => self.control.push(Block {
-                ty,
-                kind: FrameKind::Else,
-                plain,
-                folded: Vec::new(),
-                predicate,
-                consequent: Some((folded, offset)),
-                offset: self.operator_state.op_offset,
-            }),
-            _ => bail!("no enclosing if block"),
-        }
 
-        Ok(())
-    }
+}
+
+    fn push_block(&mut self, ty: BlockType, kind: FrameKind, plain: String) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn push_if(&mut self, ty: BlockType, plain: String) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn handle_else(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // The end instruction closes the current block and transforms it to the
     // corresponding form of foldedinst belonging to the parent block. This reuses/abuses
     // the "plain" nomenclature to also represent the opening delimiters
     // of block instructions and other block-like clauses (e.g. "then", "else").
-    fn handle_end(&mut self, results: u32) -> Result<()> {
-        self.reject_branch_hint()?;
-        let frame = self.control.pop();
-        let inst = match frame {
-            Some(Block {
-                kind: FrameKind::Block | FrameKind::Loop | FrameKind::TryTable,
-                plain,
-                folded,
-                offset,
-                ..
-            }) => FoldedInstruction {
-                plain,
-                folded,
-                results,
-                offset,
-            },
-            Some(Block {
-                kind: FrameKind::If,
-                plain,
-                folded,
-                predicate: Some(predicate),
-                offset,
-                ..
-            }) => {
-                let then_clause = FoldedInstruction {
-                    plain: String::from("then"),
-                    folded,
-                    results,
-                    offset,
-                };
-                let mut folded = predicate;
-                folded.push(then_clause);
-                FoldedInstruction {
-                    plain,
-                    folded,
-                    results,
-                    offset,
-                }
-            }
-            Some(Block {
-                kind: FrameKind::Else,
-                plain,
-                folded,
-                predicate: Some(predicate),
-                consequent: Some((consequent, if_offset)),
-                offset,
-                ..
-            }) => {
-                let then_clause = FoldedInstruction {
-                    plain: String::from("then"),
-                    folded: consequent,
-                    results,
-                    offset: if_offset,
-                };
-                let else_clause = FoldedInstruction {
-                    plain: String::from("else"),
-                    folded,
-                    results,
-                    offset,
-                };
-                let mut folded = predicate;
-                folded.push(then_clause);
-                folded.push(else_clause);
-                FoldedInstruction {
-                    plain,
-                    folded,
-                    results,
-                    offset: if_offset,
-                }
-            }
-            _ => bail!("unhandled frame kind"),
-        };
+    fn handle_end(&mut self, results: u32) -> Result<()> { unreachable!() 
 
-        self.control
-            .last_mut()
-            .ok_or_else(|| anyhow!("end without outer block"))?
-            .folded
-            .push(inst);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

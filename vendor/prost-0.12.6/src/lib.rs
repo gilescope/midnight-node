@@ -39,23 +39,23 @@ const RECURSION_LIMIT: u32 = 100;
 pub fn encode_length_delimiter<B>(length: usize, buf: &mut B) -> Result<(), EncodeError>
 where
     B: BufMut,
-{
-    let length = length as u64;
-    let required = encoded_len_varint(length);
-    let remaining = buf.remaining_mut();
-    if required > remaining {
-        return Err(EncodeError::new(required, remaining));
-    }
-    encode_varint(length, buf);
-    Ok(())
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Returns the encoded length of a length delimiter.
 ///
 /// Applications may use this method to ensure sufficient buffer capacity before calling
 /// `encode_length_delimiter`. The returned size will be between 1 and 10, inclusive.
-pub fn length_delimiter_len(length: usize) -> usize {
-    encoded_len_varint(length as u64)
+pub fn length_delimiter_len(length: usize) -> usize { unreachable!() 
+
 }
 
 /// Decodes a length delimiter from the buffer.
@@ -72,14 +72,14 @@ pub fn length_delimiter_len(length: usize) -> usize {
 pub fn decode_length_delimiter<B>(mut buf: B) -> Result<usize, DecodeError>
 where
     B: Buf,
-{
-    let length = decode_varint(&mut buf)?;
-    if length > usize::max_value() as u64 {
-        return Err(DecodeError::new(
-            "length delimiter exceeds maximum usize value",
-        ));
-    }
-    Ok(length as usize)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 // Re-export #[derive(Message, Enumeration, Oneof)].

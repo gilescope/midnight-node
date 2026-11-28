@@ -33,13 +33,13 @@ pub struct MapInEvent<TConnectionHandler, TNewIn, TMap> {
 
 impl<TConnectionHandler, TMap, TNewIn> MapInEvent<TConnectionHandler, TNewIn, TMap> {
     /// Creates a `MapInEvent`.
-    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self {
-        MapInEvent {
-            inner,
-            map,
-            marker: PhantomData,
-        }
-    }
+    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<TConnectionHandler, TMap, TNewIn> ConnectionHandler
@@ -57,32 +57,32 @@ where
     type InboundOpenInfo = TConnectionHandler::InboundOpenInfo;
     type OutboundOpenInfo = TConnectionHandler::OutboundOpenInfo;
 
-    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> {
-        self.inner.listen_protocol()
-    }
+    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> { unreachable!() 
 
-    fn on_behaviour_event(&mut self, event: TNewIn) {
-        if let Some(event) = (self.map)(event) {
-            self.inner.on_behaviour_event(event);
-        }
-    }
+}
 
-    fn connection_keep_alive(&self) -> bool {
-        self.inner.connection_keep_alive()
-    }
+    fn on_behaviour_event(&mut self, event: TNewIn) { unreachable!() 
+
+
+
+}
+
+    fn connection_keep_alive(&self) -> bool { unreachable!() 
+
+}
 
     fn poll(
         &mut self,
         cx: &mut Context<'_>,
     ) -> Poll<
         ConnectionHandlerEvent<Self::OutboundProtocol, Self::OutboundOpenInfo, Self::ToBehaviour>,
-    > {
-        self.inner.poll(cx)
-    }
+    > { unreachable!() 
 
-    fn poll_close(&mut self, cx: &mut Context<'_>) -> Poll<Option<Self::ToBehaviour>> {
-        self.inner.poll_close(cx)
-    }
+}
+
+    fn poll_close(&mut self, cx: &mut Context<'_>) -> Poll<Option<Self::ToBehaviour>> { unreachable!() 
+
+}
 
     fn on_connection_event(
         &mut self,
@@ -92,7 +92,7 @@ where
             Self::InboundOpenInfo,
             Self::OutboundOpenInfo,
         >,
-    ) {
-        self.inner.on_connection_event(event);
-    }
+    ) { unreachable!() 
+
+}
 }

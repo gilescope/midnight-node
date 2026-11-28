@@ -190,12 +190,12 @@ pub enum Direction {
 impl Direction {
     /// Return the opposite `Direction`.
     #[inline]
-    pub fn opposite(self) -> Direction {
-        match self {
-            Outgoing => Incoming,
-            Incoming => Outgoing,
-        }
-    }
+    pub fn opposite(self) -> Direction { unreachable!() 
+
+
+
+
+}
 
     /// Return `0` for `Outgoing` and `1` for `Incoming`.
     #[inline]
@@ -237,9 +237,9 @@ impl EdgeType for Directed {
 
 impl EdgeType for Undirected {
     #[inline]
-    fn is_directed() -> bool {
-        false
-    }
+    fn is_directed() -> bool { unreachable!() 
+
+}
 }
 
 /// Convert an element like `(i, j)` or `(i, j, w)` into
@@ -257,17 +257,17 @@ where
 {
     type NodeId = Ix;
 
-    fn into_weighted_edge(self) -> (Ix, Ix, E) {
-        let (s, t) = self;
-        (s, t, E::default())
-    }
+    fn into_weighted_edge(self) -> (Ix, Ix, E) { unreachable!() 
+
+
+}
 }
 
 impl<Ix, E> IntoWeightedEdge<E> for (Ix, Ix, E) {
     type NodeId = Ix;
-    fn into_weighted_edge(self) -> (Ix, Ix, E) {
-        self
-    }
+    fn into_weighted_edge(self) -> (Ix, Ix, E) { unreachable!() 
+
+}
 }
 
 impl<Ix, E> IntoWeightedEdge<E> for (Ix, Ix, &E)
@@ -275,10 +275,10 @@ where
     E: Clone,
 {
     type NodeId = Ix;
-    fn into_weighted_edge(self) -> (Ix, Ix, E) {
-        let (a, b, c) = self;
-        (a, b, c.clone())
-    }
+    fn into_weighted_edge(self) -> (Ix, Ix, E) { unreachable!() 
+
+
+}
 }
 
 impl<Ix, E> IntoWeightedEdge<E> for &(Ix, Ix)
@@ -287,10 +287,10 @@ where
     E: Default,
 {
     type NodeId = Ix;
-    fn into_weighted_edge(self) -> (Ix, Ix, E) {
-        let (s, t) = *self;
-        (s, t, E::default())
-    }
+    fn into_weighted_edge(self) -> (Ix, Ix, E) { unreachable!() 
+
+
+}
 }
 
 impl<Ix, E> IntoWeightedEdge<E> for &(Ix, Ix, E)
@@ -299,7 +299,7 @@ where
     E: Clone,
 {
     type NodeId = Ix;
-    fn into_weighted_edge(self) -> (Ix, Ix, E) {
-        self.clone()
-    }
+    fn into_weighted_edge(self) -> (Ix, Ix, E) { unreachable!() 
+
+}
 }

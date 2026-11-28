@@ -65,38 +65,38 @@ pub struct RelayStateSproofBuilder {
 }
 
 impl Default for RelayStateSproofBuilder {
-	fn default() -> Self {
-		RelayStateSproofBuilder {
-			para_id: ParaId::from(200),
-			host_config: cumulus_primitives_core::AbridgedHostConfiguration {
-				max_code_size: 2 * 1024 * 1024,
-				max_head_data_size: 1024 * 1024,
-				max_upward_queue_count: 8,
-				max_upward_queue_size: 1024,
-				max_upward_message_size: 256,
-				max_upward_message_num_per_candidate: 5,
-				hrmp_max_message_num_per_candidate: 5,
-				validation_upgrade_cooldown: 6,
-				validation_upgrade_delay: 6,
-				async_backing_params: relay_chain::AsyncBackingParams {
-					allowed_ancestry_len: 0,
-					max_candidate_depth: 0,
-				},
-			},
-			dmq_mqc_head: None,
-			upgrade_go_ahead: None,
-			relay_dispatch_queue_remaining_capacity: None,
-			hrmp_ingress_channel_index: None,
-			hrmp_egress_channel_index: None,
-			hrmp_channels: BTreeMap::new(),
-			current_slot: 0.into(),
-			current_epoch: 0u64,
-			randomness: relay_chain::Hash::default(),
-			additional_key_values: vec![],
-			included_para_head: None,
-			num_authorities: 1,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RelayStateSproofBuilder {
@@ -106,14 +106,14 @@ impl RelayStateSproofBuilder {
 	/// If there is no channel, a new default one is created.
 	///
 	/// It also updates the `hrmp_ingress_channel_index`, creating it if needed.
-	pub fn upsert_inbound_channel(&mut self, sender: ParaId) -> &mut AbridgedHrmpChannel {
-		let in_index = self.hrmp_ingress_channel_index.get_or_insert_with(Vec::new);
-		if let Err(idx) = in_index.binary_search(&sender) {
-			in_index.insert(idx, sender);
-		}
+	pub fn upsert_inbound_channel(&mut self, sender: ParaId) -> &mut AbridgedHrmpChannel { unreachable!() 
 
-		self.upsert_channel(relay_chain::HrmpChannelId { sender, recipient: self.para_id })
-	}
+
+
+
+
+
+}
 
 	/// Returns a mutable reference to HRMP channel metadata for a channel (`self.para_id`,
 	/// `recipient`).
@@ -121,27 +121,27 @@ impl RelayStateSproofBuilder {
 	/// If there is no channel, a new default one is created.
 	///
 	/// It also updates the `hrmp_egress_channel_index`, creating it if needed.
-	pub fn upsert_outbound_channel(&mut self, recipient: ParaId) -> &mut AbridgedHrmpChannel {
-		let in_index = self.hrmp_egress_channel_index.get_or_insert_with(Vec::new);
-		if let Err(idx) = in_index.binary_search(&recipient) {
-			in_index.insert(idx, recipient);
-		}
+	pub fn upsert_outbound_channel(&mut self, recipient: ParaId) -> &mut AbridgedHrmpChannel { unreachable!() 
 
-		self.upsert_channel(relay_chain::HrmpChannelId { sender: self.para_id, recipient })
-	}
+
+
+
+
+
+}
 
 	/// Creates a new default entry in the hrmp channels mapping if not exists, and returns mutable
 	/// reference to it.
-	fn upsert_channel(&mut self, id: relay_chain::HrmpChannelId) -> &mut AbridgedHrmpChannel {
-		self.hrmp_channels.entry(id).or_insert_with(|| AbridgedHrmpChannel {
-			max_capacity: 0,
-			max_total_size: 0,
-			max_message_size: 0,
-			msg_count: 0,
-			total_size: 0,
-			mqc_head: None,
-		})
-	}
+	fn upsert_channel(&mut self, id: relay_chain::HrmpChannelId) -> &mut AbridgedHrmpChannel { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Build sproof and generate relay parent descendants with the configured authorities.
 	///
@@ -149,151 +149,151 @@ impl RelayStateSproofBuilder {
 	pub fn into_state_root_proof_and_descendants(
 		self,
 		relay_parent_offset: u64,
-	) -> (polkadot_primitives::Hash, sp_state_machine::StorageProof, Vec<Header>) {
-		let authorities = generate_authority_pairs(self.num_authorities);
-		let (state_root, proof) = self.into_state_root_and_proof();
-		let descendants =
-			build_relay_parent_descendants(relay_parent_offset + 1, state_root.into(), authorities);
-		(state_root, proof, descendants)
-	}
+	) -> (polkadot_primitives::Hash, sp_state_machine::StorageProof, Vec<Header>) { unreachable!() 
+
+
+
+
+
+}
 
 	pub fn into_state_root_and_proof(
 		mut self,
-	) -> (polkadot_primitives::Hash, sp_state_machine::StorageProof) {
-		// Generate and add authorities if num_authorities is set
-		if self.num_authorities > 0 {
-			let authorities = generate_authority_pairs(self.num_authorities);
-			let auth_pair = convert_to_authority_weight_pair(&authorities);
+	) -> (polkadot_primitives::Hash, sp_state_machine::StorageProof) { unreachable!() 
 
-			// Add authorities to the sproof builder
-			self.additional_key_values.push((
-				relay_chain::well_known_keys::AUTHORITIES.to_vec(),
-				auth_pair.clone().encode(),
-			));
-			self.additional_key_values.push((
-				relay_chain::well_known_keys::NEXT_AUTHORITIES.to_vec(),
-				auth_pair.encode(),
-			));
-		}
 
-		let (db, root) =
-			PrefixedMemoryDB::<HashingFor<polkadot_primitives::Block>>::default_with_root();
-		let state_version = Default::default(); // for test using default.
-		let mut backend = sp_state_machine::TrieBackendBuilder::new(db, root).build();
 
-		let mut relevant_keys = Vec::new();
-		{
-			use codec::Encode as _;
 
-			let mut insert = |key: Vec<u8>, value: Vec<u8>| {
-				relevant_keys.push(key.clone());
-				backend.insert(vec![(None, vec![(key, Some(value))])], state_version);
-			};
 
-			insert(relay_chain::well_known_keys::ACTIVE_CONFIG.to_vec(), self.host_config.encode());
-			if let Some(dmq_mqc_head) = self.dmq_mqc_head {
-				insert(
-					relay_chain::well_known_keys::dmq_mqc_head(self.para_id),
-					dmq_mqc_head.encode(),
-				);
-			}
-			if let Some(para_head) = self.included_para_head {
-				insert(relay_chain::well_known_keys::para_head(self.para_id), para_head.encode());
-			}
-			if let Some(relay_dispatch_queue_remaining_capacity) =
-				self.relay_dispatch_queue_remaining_capacity
-			{
-				insert(
-					relay_chain::well_known_keys::relay_dispatch_queue_remaining_capacity(
-						self.para_id,
-					)
-					.key,
-					relay_dispatch_queue_remaining_capacity.encode(),
-				);
-			}
-			if let Some(upgrade_go_ahead) = self.upgrade_go_ahead {
-				insert(
-					relay_chain::well_known_keys::upgrade_go_ahead_signal(self.para_id),
-					upgrade_go_ahead.encode(),
-				);
-			}
-			if let Some(hrmp_ingress_channel_index) = self.hrmp_ingress_channel_index {
-				let mut sorted = hrmp_ingress_channel_index.clone();
-				sorted.sort();
-				assert_eq!(sorted, hrmp_ingress_channel_index);
 
-				insert(
-					relay_chain::well_known_keys::hrmp_ingress_channel_index(self.para_id),
-					hrmp_ingress_channel_index.encode(),
-				);
-			}
-			if let Some(hrmp_egress_channel_index) = self.hrmp_egress_channel_index {
-				let mut sorted = hrmp_egress_channel_index.clone();
-				sorted.sort();
-				assert_eq!(sorted, hrmp_egress_channel_index);
 
-				insert(
-					relay_chain::well_known_keys::hrmp_egress_channel_index(self.para_id),
-					hrmp_egress_channel_index.encode(),
-				);
-			}
-			for (channel, metadata) in self.hrmp_channels {
-				insert(relay_chain::well_known_keys::hrmp_channels(channel), metadata.encode());
-			}
-			insert(relay_chain::well_known_keys::EPOCH_INDEX.to_vec(), self.current_epoch.encode());
-			insert(
-				relay_chain::well_known_keys::ONE_EPOCH_AGO_RANDOMNESS.to_vec(),
-				self.randomness.encode(),
-			);
-			insert(relay_chain::well_known_keys::CURRENT_SLOT.to_vec(), self.current_slot.encode());
 
-			for (key, value) in self.additional_key_values {
-				insert(key, value);
-			}
-		}
 
-		let root = *backend.root();
-		let proof = sp_state_machine::prove_read(backend, relevant_keys).expect("prove read");
-		(root, proof)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Generate a vector of AuthorityPairs
-pub fn generate_authority_pairs(num_authorities: u64) -> Vec<AuthorityPair> {
-	(0..num_authorities).map(|i| AuthorityPair::from_seed(&[i as u8; 32])).collect()
+pub fn generate_authority_pairs(num_authorities: u64) -> Vec<AuthorityPair> { unreachable!() 
+
 }
 
 /// Convert AuthorityPair to (AuthorityId, BabeAuthorityWeight)
 fn convert_to_authority_weight_pair(
 	authorities: &[AuthorityPair],
-) -> Vec<(AuthorityId, BabeAuthorityWeight)> {
-	authorities
-		.iter()
-		.map(|auth| (auth.public().into(), Default::default()))
-		.collect()
+) -> Vec<(AuthorityId, BabeAuthorityWeight)> { unreachable!() 
+
+
+
+
 }
 
 /// Add a BABE pre-digest to a generic header
-fn add_babe_pre_digest(header: &mut Header, authority_index: u32, block_number: u64) {
-	/// This method generates some vrf data, but only to make the compiler happy
-	fn generate_testing_vrf() -> VrfSignature {
-		let vrf_proof_bytes = [0u8; 64];
-		let proof: VrfProof = VrfProof::decode(&mut vrf_proof_bytes.as_slice()).unwrap();
-		let vrf_pre_out_bytes = [0u8; 32];
-		let pre_output: VrfPreOutput =
-			VrfPreOutput::decode(&mut vrf_pre_out_bytes.as_slice()).unwrap();
-		VrfSignature { pre_output, proof }
-	}
+fn add_babe_pre_digest(header: &mut Header, authority_index: u32, block_number: u64) { unreachable!() 
 
-	let pre_digest = PrimaryPreDigest {
-		authority_index,
-		slot: block_number.into(),
-		vrf_signature: generate_testing_vrf(),
-	};
 
-	header
-		.digest_mut()
-		.push(DigestItem::babe_pre_digest(PreDigest::Primary(pre_digest)));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create a mock chain of relay headers as descendants of the relay parent
@@ -301,33 +301,33 @@ pub fn build_relay_parent_descendants(
 	num_headers: u64,
 	state_root: H256,
 	authorities: Vec<AuthorityPair>,
-) -> Vec<Header> {
-	let mut headers = Vec::with_capacity(num_headers as usize);
+) -> Vec<Header> { unreachable!() 
 
-	let mut previous_hash = None;
 
-	for block_number in 0..num_headers as u32 {
-		let mut header = Header {
-			number: block_number,
-			parent_hash: previous_hash.unwrap_or_default(),
-			state_root,
-			extrinsics_root: H256::default(),
-			digest: Digest::default(),
-		};
-		let authority_index = block_number % (authorities.len() as u32);
 
-		// Add pre-digest
-		add_babe_pre_digest(&mut header, authority_index, block_number as u64);
 
-		// Sign and seal the header
-		let signature = authorities[authority_index as usize].sign(header.hash().as_bytes());
-		header.digest_mut().push(DigestItem::babe_seal(signature.into()));
 
-		previous_hash = Some(header.hash());
-		headers.push(header);
-	}
 
-	headers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

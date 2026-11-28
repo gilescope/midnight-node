@@ -312,34 +312,34 @@ impl TLSA {
         selector: Selector,
         matching: Matching,
         cert_data: Vec<u8>,
-    ) -> Self {
-        Self {
-            cert_usage,
-            selector,
-            matching,
-            cert_data,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Specifies the provided association that will be used to match the certificate presented in the TLS handshake
-    pub fn cert_usage(&self) -> CertUsage {
-        self.cert_usage
-    }
+    pub fn cert_usage(&self) -> CertUsage { unreachable!() 
+
+}
 
     /// Specifies which part of the TLS certificate presented by the server will be matched against the association data
-    pub fn selector(&self) -> Selector {
-        self.selector
-    }
+    pub fn selector(&self) -> Selector { unreachable!() 
+
+}
 
     /// Specifies how the certificate association is presented
-    pub fn matching(&self) -> Matching {
-        self.matching
-    }
+    pub fn matching(&self) -> Matching { unreachable!() 
+
+}
 
     /// Binary data for validating the cert, see other members to understand format
-    pub fn cert_data(&self) -> &[u8] {
-        &self.cert_data
-    }
+    pub fn cert_data(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl BinEncodable for TLSA {
@@ -389,27 +389,27 @@ impl RecordDataDecodable<'_> for TLSA {
 }
 
 impl RecordData for TLSA {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::TLSA(data) => Ok(data),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::TLSA(data) => Some(data),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::TLSA
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::TLSA(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [RFC 6698, DNS-Based Authentication for TLS](https://tools.ietf.org/html/rfc6698#section-2.2)

@@ -7,13 +7,13 @@ pub trait FromGenericParam: Sized {
 }
 
 impl FromGenericParam for () {
-    fn from_generic_param(_param: &syn::GenericParam) -> Result<Self> {
-        Ok(())
-    }
+    fn from_generic_param(_param: &syn::GenericParam) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromGenericParam for syn::GenericParam {
-    fn from_generic_param(param: &syn::GenericParam) -> Result<Self> {
-        Ok(param.clone())
-    }
+    fn from_generic_param(param: &syn::GenericParam) -> Result<Self> { unreachable!() 
+
+}
 }

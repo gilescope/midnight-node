@@ -143,15 +143,15 @@ where
   T: Slice<Range<usize>> + Slice<RangeFrom<usize>>,
   T: InputIter,
   T: Compare<&'static str>,
-{
-  match input.compare("\r\n") {
-    //FIXME: is this the right index?
-    CompareResult::Ok => Ok((input.slice(2..), input.slice(0..2))),
-    _ => {
-      let e: ErrorKind = ErrorKind::CrLf;
-      Err(Err::Error(E::from_error_kind(input, e)))
-    }
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 //FIXME: there's still an incomplete
@@ -181,31 +181,31 @@ where
   T: Compare<&'static str>,
   <T as InputIter>::Item: AsChar,
   <T as InputIter>::Item: AsChar,
-{
-  match input.position(|item| {
-    let c = item.as_char();
-    c == '\r' || c == '\n'
-  }) {
-    None => Ok((input.slice(input.input_len()..), input)),
-    Some(index) => {
-      let mut it = input.slice(index..).iter_elements();
-      let nth = it.next().unwrap().as_char();
-      if nth == '\r' {
-        let sliced = input.slice(index..);
-        let comp = sliced.compare("\r\n");
-        match comp {
-          //FIXME: calculate the right index
-          CompareResult::Ok => Ok((input.slice(index..), input.slice(..index))),
-          _ => {
-            let e: ErrorKind = ErrorKind::Tag;
-            Err(Err::Error(E::from_error_kind(input, e)))
-          }
-        }
-      } else {
-        Ok((input.slice(index..), input.slice(..index)))
-      }
-    }
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an end of line (both '\n' and '\r\n').
@@ -229,18 +229,18 @@ where
   T: Slice<Range<usize>> + Slice<RangeFrom<usize>> + Slice<RangeTo<usize>>,
   T: InputIter + InputLength,
   T: Compare<&'static str>,
-{
-  match input.compare("\n") {
-    CompareResult::Ok => Ok((input.slice(1..), input.slice(0..1))),
-    CompareResult::Incomplete => Err(Err::Error(E::from_error_kind(input, ErrorKind::CrLf))),
-    CompareResult::Error => {
-      match input.compare("\r\n") {
-        //FIXME: is this the right index?
-        CompareResult::Ok => Ok((input.slice(2..), input.slice(0..2))),
-        _ => Err(Err::Error(E::from_error_kind(input, ErrorKind::CrLf))),
-      }
-    }
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Matches a newline character '\n'.
@@ -263,8 +263,8 @@ pub fn newline<I, Error: ParseError<I>>(input: I) -> IResult<I, char, Error>
 where
   I: Slice<RangeFrom<usize>> + InputIter,
   <I as InputIter>::Item: AsChar,
-{
-  char('\n')(input)
+{ unreachable!() 
+
 }
 
 /// Matches a tab character '\t'.
@@ -287,8 +287,8 @@ pub fn tab<I, Error: ParseError<I>>(input: I) -> IResult<I, char, Error>
 where
   I: Slice<RangeFrom<usize>> + InputIter,
   <I as InputIter>::Item: AsChar,
-{
-  char('\t')(input)
+{ unreachable!() 
+
 }
 
 /// Matches one byte as a character. Note that the input type will
@@ -310,15 +310,15 @@ pub fn anychar<T, E: ParseError<T>>(input: T) -> IResult<T, char, E>
 where
   T: InputIter + InputLength + Slice<RangeFrom<usize>>,
   <T as InputIter>::Item: AsChar,
-{
-  let mut it = input.iter_indices();
-  match it.next() {
-    None => Err(Err::Error(E::from_error_kind(input, ErrorKind::Eof))),
-    Some((_, c)) => match it.next() {
-      None => Ok((input.slice(input.input_len()..), c.as_char())),
-      Some((idx, _)) => Ok((input.slice(idx..), c.as_char())),
-    },
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes zero or more lowercase and uppercase ASCII alphabetic characters: a-z, A-Z
@@ -342,8 +342,8 @@ pub fn alpha0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position_complete(|item| !item.is_alpha())
+{ unreachable!() 
+
 }
 
 /// Recognizes one or more lowercase and uppercase ASCII alphabetic characters: a-z, A-Z
@@ -367,8 +367,8 @@ pub fn alpha1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position1_complete(|item| !item.is_alpha(), ErrorKind::Alpha)
+{ unreachable!() 
+
 }
 
 /// Recognizes zero or more ASCII numerical characters: 0-9
@@ -393,8 +393,8 @@ pub fn digit0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position_complete(|item| !item.is_dec_digit())
+{ unreachable!() 
+
 }
 
 /// Recognizes one or more ASCII numerical characters: 0-9
@@ -460,8 +460,8 @@ pub fn hex_digit0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position_complete(|item| !item.is_hex_digit())
+{ unreachable!() 
+
 }
 /// Recognizes one or more ASCII hexadecimal numerical characters: 0-9, A-F, a-f
 ///
@@ -484,8 +484,8 @@ pub fn hex_digit1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position1_complete(|item| !item.is_hex_digit(), ErrorKind::HexDigit)
+{ unreachable!() 
+
 }
 
 /// Recognizes zero or more octal characters: 0-7
@@ -509,8 +509,8 @@ pub fn oct_digit0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position_complete(|item| !item.is_oct_digit())
+{ unreachable!() 
+
 }
 
 /// Recognizes one or more octal characters: 0-7
@@ -534,8 +534,8 @@ pub fn oct_digit1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position1_complete(|item| !item.is_oct_digit(), ErrorKind::OctDigit)
+{ unreachable!() 
+
 }
 
 /// Recognizes zero or more ASCII numerical and alphabetic characters: 0-9, a-z, A-Z
@@ -559,8 +559,8 @@ pub fn alphanumeric0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position_complete(|item| !item.is_alphanum())
+{ unreachable!() 
+
 }
 
 /// Recognizes one or more ASCII numerical and alphabetic characters: 0-9, a-z, A-Z
@@ -584,8 +584,8 @@ pub fn alphanumeric1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  input.split_at_position1_complete(|item| !item.is_alphanum(), ErrorKind::AlphaNumeric)
+{ unreachable!() 
+
 }
 
 /// Recognizes zero or more spaces and tabs.
@@ -637,14 +637,14 @@ pub fn space1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar + Clone,
-{
-  input.split_at_position1_complete(
-    |item| {
-      let c = item.as_char();
-      !(c == ' ' || c == '\t')
-    },
-    ErrorKind::Space,
-  )
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Recognizes zero or more spaces, tabs, carriage returns and line feeds.
@@ -668,11 +668,11 @@ pub fn multispace0<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar + Clone,
-{
-  input.split_at_position_complete(|item| {
-    let c = item.as_char();
-    !(c == ' ' || c == '\t' || c == '\r' || c == '\n')
-  })
+{ unreachable!() 
+
+
+
+
 }
 
 /// Recognizes one or more spaces, tabs, carriage returns and line feeds.
@@ -696,31 +696,31 @@ pub fn multispace1<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar + Clone,
-{
-  input.split_at_position1_complete(
-    |item| {
-      let c = item.as_char();
-      !(c == ' ' || c == '\t' || c == '\r' || c == '\n')
-    },
-    ErrorKind::MultiSpace,
-  )
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub(crate) fn sign<T, E: ParseError<T>>(input: T) -> IResult<T, bool, E>
 where
   T: Clone + InputTake,
   T: for<'a> Compare<&'a [u8]>,
-{
-  use crate::bytes::complete::tag;
-  use crate::combinator::value;
+{ unreachable!() 
 
-  let (i, opt_sign) = opt(alt((
-    value(false, tag(&b"-"[..])),
-    value(true, tag(&b"+"[..])),
-  )))(input)?;
-  let sign = opt_sign.unwrap_or(true);
 
-  Ok((i, sign))
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]

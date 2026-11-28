@@ -247,64 +247,64 @@ where
 {
     type Output = Cow<'a, T>;
     #[inline]
-    fn transform(&'a self) -> &'a Cow<'a, T> {
-        // Doesn't need unsafe: `'a` is covariant so this lifetime cast is always safe
-        self
-    }
+    fn transform(&'a self) -> &'a Cow<'a, T> { unreachable!() 
+
+
+}
     #[inline]
-    fn transform_owned(self) -> Cow<'a, T> {
-        // Doesn't need unsafe: `'a` is covariant so this lifetime cast is always safe
-        self
-    }
+    fn transform_owned(self) -> Cow<'a, T> { unreachable!() 
+
+
+}
     #[inline]
-    unsafe fn make(from: Cow<'a, T>) -> Self {
-        core::mem::transmute::<Self::Output, Self>(from)
-    }
+    unsafe fn make(from: Cow<'a, T>) -> Self { unreachable!() 
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        // Cast away the lifetime of Self
-        // Safety: this is equivalent to f(transmute(self)), and the documentation of the trait
-        // method explains why doing so is sound.
-        #[allow(clippy::unnecessary_cast)] // false positive, lifetimes differ
-        let y = unsafe { &mut *(self as *mut Self as *mut Self::Output) };
-        f(y)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Safety: &'a T is covariant in 'a.
 unsafe impl<'a, T: 'static + ?Sized> Yokeable<'a> for &'static T {
     type Output = &'a T;
     #[inline]
-    fn transform(&'a self) -> &'a &'a T {
-        // Doesn't need unsafe: `'a` is covariant so this lifetime cast is always safe
-        self
-    }
+    fn transform(&'a self) -> &'a &'a T { unreachable!() 
+
+
+}
     #[inline]
-    fn transform_owned(self) -> &'a T {
-        // Doesn't need unsafe: `'a` is covariant so this lifetime cast is always safe
-        self
-    }
+    fn transform_owned(self) -> &'a T { unreachable!() 
+
+
+}
     #[inline]
-    unsafe fn make(from: &'a T) -> Self {
-        // Safety: function safety invariant guarantees that the returned reference
-        // will never be used beyond its original lifetime.
-        &*(from as *const T)
-    }
+    unsafe fn make(from: &'a T) -> Self { unreachable!() 
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        // Cast away the lifetime of Self
-        // Safety: this is equivalent to f(transmute(self)), and the documentation of the trait
-        // method explains why doing so is sound.
-        #[allow(clippy::unnecessary_cast)] // false positive, lifetimes differ
-        let y = unsafe { &mut *(self as *mut Self as *mut Self::Output) };
-        f(y)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -312,47 +312,47 @@ unsafe impl<'a, T: 'static + ?Sized> Yokeable<'a> for &'static T {
 unsafe impl<'a, T: 'static> Yokeable<'a> for alloc::vec::Vec<T> {
     type Output = alloc::vec::Vec<T>;
     #[inline]
-    fn transform(&'a self) -> &'a alloc::vec::Vec<T> {
-        self
-    }
+    fn transform(&'a self) -> &'a alloc::vec::Vec<T> { unreachable!() 
+
+}
     #[inline]
-    fn transform_owned(self) -> alloc::vec::Vec<T> {
-        self
-    }
+    fn transform_owned(self) -> alloc::vec::Vec<T> { unreachable!() 
+
+}
     #[inline]
-    unsafe fn make(from: alloc::vec::Vec<T>) -> Self {
-        from
-    }
+    unsafe fn make(from: alloc::vec::Vec<T>) -> Self { unreachable!() 
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        f(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // Safety: PhantomData is a ZST.
 unsafe impl<'a, T: ?Sized + 'static> Yokeable<'a> for PhantomData<T> {
     type Output = PhantomData<T>;
 
-    fn transform(&'a self) -> &'a Self::Output {
-        self
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
 
-    fn transform_owned(self) -> Self::Output {
-        self
-    }
+}
 
-    unsafe fn make(from: Self::Output) -> Self {
-        from
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+}
+
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+}
 
     fn transform_mut<F>(&'a mut self, f: F)
     where
         // be VERY CAREFUL changing this signature, it is very nuanced (see above)
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        f(self)
-    }
+    { unreachable!() 
+
+}
 }

@@ -50,13 +50,13 @@ where
             }
         }
     }
-    fn location(&self) -> Self::Location {
-        self.tokens.location()
-    }
-    fn set_location(&mut self, location: Self::Location) {
-        self.tokens.set_location(location)
-    }
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.tokens.is_at_location(location)
-    }
+    fn location(&self) -> Self::Location { unreachable!() 
+
+}
+    fn set_location(&mut self, location: Self::Location) { unreachable!() 
+
+}
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 }

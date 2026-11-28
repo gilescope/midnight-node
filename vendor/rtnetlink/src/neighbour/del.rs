@@ -14,30 +14,30 @@ pub struct NeighbourDelRequest {
 }
 
 impl NeighbourDelRequest {
-    pub(crate) fn new(handle: Handle, message: NeighbourMessage) -> Self {
-        NeighbourDelRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: NeighbourMessage) -> Self { unreachable!() 
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let NeighbourDelRequest {
-            mut handle,
-            message,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::DelNeighbour(message));
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK;
-        let mut response = handle.request(req)?;
-        while let Some(msg) = response.next().await {
-            if let NetlinkPayload::Error(e) = msg.payload {
-                return Err(Error::NetlinkError(e));
-            }
-        }
-        Ok(())
-    }
 
-    pub fn message_mut(&mut self) -> &mut NeighbourMessage {
-        &mut self.message
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut NeighbourMessage { unreachable!() 
+
+}
 }

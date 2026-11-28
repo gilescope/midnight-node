@@ -30,12 +30,12 @@ pub type NonFungibleAsset = (AssetId, AssetInstance);
 /// Gets the XCM [AssetId] (i.e., extracts the NFT collection ID) from the [NonFungibleAsset].
 pub struct ExtractAssetId;
 impl Convert<NonFungibleAsset, AssetId> for ExtractAssetId {
-	fn convert((asset_id, _): NonFungibleAsset) -> AssetId {
-		asset_id
-	}
+	fn convert((asset_id, _): NonFungibleAsset) -> AssetId { unreachable!() 
+
+}
 }
 impl Convert<NonFungibleAsset, Result<AssetId, DispatchError>> for ExtractAssetId {
-	fn convert((asset_id, _): NonFungibleAsset) -> Result<AssetId, DispatchError> {
-		Ok(asset_id)
-	}
+	fn convert((asset_id, _): NonFungibleAsset) -> Result<AssetId, DispatchError> { unreachable!() 
+
+}
 }

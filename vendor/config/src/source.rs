@@ -73,9 +73,9 @@ pub trait AsyncSource: Debug + Sync {
 
 #[cfg(feature = "async")]
 impl Clone for Box<dyn AsyncSource + Send + Sync> {
-    fn clone(&self) -> Self {
-        self.to_owned()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Clone for Box<dyn Source + Send + Sync> {
@@ -85,29 +85,29 @@ impl Clone for Box<dyn Source + Send + Sync> {
 }
 
 impl Source for Vec<Box<dyn Source + Send + Sync>> {
-    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> {
-        Box::new((*self).clone())
-    }
+    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> { unreachable!() 
 
-    fn collect(&self) -> Result<Map<String, Value>> {
-        let mut cache: Value = Map::<String, Value>::new().into();
+}
 
-        for source in self {
-            source.collect_to(&mut cache)?;
-        }
+    fn collect(&self) -> Result<Map<String, Value>> { unreachable!() 
 
-        if let ValueKind::Table(table) = cache.kind {
-            Ok(table)
-        } else {
-            unreachable!();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Source for [Box<dyn Source + Send + Sync>] {
-    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> {
-        Box::new(self.to_owned())
-    }
+    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> { unreachable!() 
+
+}
 
     fn collect(&self) -> Result<Map<String, Value>> {
         let mut cache: Value = Map::<String, Value>::new().into();
@@ -128,21 +128,21 @@ impl<T> Source for Vec<T>
 where
     T: Source + Sync + Send + Clone + 'static,
 {
-    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> {
-        Box::new((*self).clone())
-    }
+    fn clone_into_box(&self) -> Box<dyn Source + Send + Sync> { unreachable!() 
 
-    fn collect(&self) -> Result<Map<String, Value>> {
-        let mut cache: Value = Map::<String, Value>::new().into();
+}
 
-        for source in self {
-            source.collect_to(&mut cache)?;
-        }
+    fn collect(&self) -> Result<Map<String, Value>> { unreachable!() 
 
-        if let ValueKind::Table(table) = cache.kind {
-            Ok(table)
-        } else {
-            unreachable!();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }

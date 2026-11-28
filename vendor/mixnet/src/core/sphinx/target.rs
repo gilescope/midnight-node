@@ -30,35 +30,35 @@ pub struct MixnodeIndex(RawMixnodeIndex);
 
 impl MixnodeIndex {
 	/// Get the raw index out. This will always be <= [`MAX_MIXNODE_INDEX`].
-	pub fn get(self) -> RawMixnodeIndex {
-		self.0
-	}
+	pub fn get(self) -> RawMixnodeIndex { unreachable!() 
+
+}
 }
 
 impl TryFrom<usize> for MixnodeIndex {
 	type Error = ();
 
-	fn try_from(index: usize) -> Result<Self, Self::Error> {
-		if index <= MAX_MIXNODE_INDEX as usize {
-			Ok(Self(index as RawMixnodeIndex))
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(index: usize) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<RawMixnodeIndex> for MixnodeIndex {
 	type Error = ();
 
-	fn try_from(index: RawMixnodeIndex) -> Result<Self, Self::Error> {
-		(index as usize).try_into()
-	}
+	fn try_from(index: RawMixnodeIndex) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for MixnodeIndex {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		self.0.fmt(fmt)
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq)]

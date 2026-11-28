@@ -435,8 +435,8 @@ impl Pass {
     }
 
     /// Get Binaryen's description of the pass.
-    pub fn description(&self) -> String {
-        // NB: This will abort if the name is invalid
-        pass_registry::get_pass_description(self.name())
-    }
+    pub fn description(&self) -> String { unreachable!() 
+
+
+}
 }

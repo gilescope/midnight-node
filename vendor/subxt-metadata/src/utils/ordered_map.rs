@@ -33,9 +33,9 @@ where
 
     /// Number of entries in the map.
     #[allow(dead_code)]
-    pub fn len(&self) -> usize {
-        self.values.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Is the map empty.
     #[allow(dead_code)]

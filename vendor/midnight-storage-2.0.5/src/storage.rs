@@ -68,12 +68,12 @@ impl<
     A: Storable<D> + Annotation<(Sp<K, D>, Sp<V, D>)> + Tagged,
 > Tagged for HashMap<K, V, D, A>
 {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        format!("hash-map({},{},{})", K::tag(), V::tag(), A::tag()).into()
-    }
-    fn tag_unique_factor() -> String {
-        <Map<ArenaHash<D::Hasher>, (Sp<K, D>, Sp<V, D>), D, A>>::tag_unique_factor()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(HashMap<(), ()>);
 
@@ -84,9 +84,9 @@ impl<
     A: Storable<D> + Annotation<(Sp<K, D>, Sp<V, D>)>,
 > Hash for HashMap<K, V, D, A>
 {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.0.hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<
@@ -96,9 +96,9 @@ impl<
     A: Storable<D> + PartialOrd + Annotation<(Sp<K, D>, Sp<V, D>)>,
 > PartialOrd for HashMap<K, V, D, A>
 {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.0.partial_cmp(&other.0)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<
@@ -154,16 +154,16 @@ impl<
 where
     Standard: Distribution<V> + Distribution<K>,
 {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashMap<K, V, D, A> {
-        let mut map = HashMap::new();
-        let size: usize = rng.gen_range(0..8);
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashMap<K, V, D, A> { unreachable!() 
 
-        for _ in 0..size {
-            map = map.insert(rng.r#gen(), rng.r#gen())
-        }
 
-        map
-    }
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -173,12 +173,12 @@ impl<
     A: Storable<D> + Annotation<(Sp<K, D>, Sp<V, D>)>,
 > serde::Serialize for HashMap<K, V, D, A>
 {
-    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.collect_map(
-            self.iter()
-                .map(|kv| (kv.0.deref().clone(), kv.1.deref().clone())),
-        )
-    }
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 struct HashMapVisitor<K, V, D, A>(PhantomData<(K, V, D, A)>);
@@ -193,16 +193,16 @@ impl<
 {
     type Value = HashMap<K, V, D, A>;
 
-    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result {
-        write!(formatter, "a hashmap")
-    }
+    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<ACC: serde::de::MapAccess<'de>>(
         self,
         mut seq: ACC,
-    ) -> Result<HashMap<K, V, D, A>, ACC::Error> {
-        std::iter::from_fn(|| seq.next_entry::<K, V>().transpose()).collect()
-    }
+    ) -> Result<HashMap<K, V, D, A>, ACC::Error> { unreachable!() 
+
+}
 }
 
 impl<
@@ -213,9 +213,9 @@ impl<
     A: Storable<D1> + Annotation<(Sp<K, D1>, Sp<V, D1>)>,
 > serde::Deserialize<'de> for HashMap<K, V, D1, A>
 {
-    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-        de.deserialize_map(HashMapVisitor(PhantomData))
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 impl<
@@ -320,9 +320,9 @@ impl<
     }
 
     /// Returns true if empty
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns keys
     pub fn keys(&self) -> impl Iterator<Item = K> + use<'_, K, V, D, A> + '_ {
@@ -360,15 +360,15 @@ impl<
     A: Storable<D> + Annotation<(Sp<K, D>, Sp<V, D>)> + Annotation<V>,
 > From<Map<K, V, D, A>> for HashMap<K, V, D, A>
 {
-    fn from(value: Map<K, V, D, A>) -> Self {
-        let mut hashmap = HashMap::new();
+    fn from(value: Map<K, V, D, A>) -> Self { unreachable!() 
 
-        for (k, v) in value.iter() {
-            hashmap = hashmap.insert(k, v.deref().clone());
-        }
 
-        hashmap
-    }
+
+
+
+
+
+}
 }
 
 /// Iterator type
@@ -430,9 +430,9 @@ impl<
     A: Storable<D> + Annotation<(Sp<V, D>, Sp<(), D>)>,
 > serde::Serialize for HashSet<V, D, A>
 {
-    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.collect_seq(self.iter().map(|v| (**v).clone()))
-    }
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>, Sp<(), D>)>>
@@ -452,9 +452,9 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
 
     /// Remove object
     #[must_use]
-    pub fn remove(&self, value: &V) -> Self {
-        HashSet(self.0.remove(value))
-    }
+    pub fn remove(&self, value: &V) -> Self { unreachable!() 
+
+}
 
     /// Check if the set contains a value.
     pub fn member(&self, value: &V) -> bool {
@@ -462,9 +462,9 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
     }
 
     /// Check if a `HashSet` is the subset of another `HashSet`.
-    pub fn is_subset(&self, other: &HashSet<V, D, A>) -> bool {
-        self.iter().all(|x| other.member(&x))
-    }
+    pub fn is_subset(&self, other: &HashSet<V, D, A>) -> bool { unreachable!() 
+
+}
 
     /// Union with another set
     pub fn union(&self, other: &HashSet<V, D, A>) -> HashSet<V, D, A>
@@ -490,14 +490,14 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
     }
 
     /// Returns true if empty
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Retrieve the annotation on the root of the trie
-    pub fn ann(&self) -> A {
-        self.0.ann()
-    }
+    pub fn ann(&self) -> A { unreachable!() 
+
+}
 }
 
 impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>, Sp<(), D>)>>
@@ -541,16 +541,16 @@ impl<V: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<V, D>
 where
     Standard: Distribution<V>,
 {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashSet<V, D, A> {
-        let mut set = HashSet::new();
-        let size: usize = rng.gen_range(0..8);
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> HashSet<V, D, A> { unreachable!() 
 
-        for _ in 0..size {
-            set = set.insert(rng.r#gen())
-        }
 
-        set
-    }
+
+
+
+
+
+
+}
 }
 
 impl<V, D, A> FromIterator<V> for HashSet<V, D, A>
@@ -588,9 +588,9 @@ impl<V: Storable<D> + Debug, D: DB> Debug for Array<V, D> {
 }
 
 impl<V: Storable<D>, D: DB> From<&std::vec::Vec<V>> for Array<V, D> {
-    fn from(value: &std::vec::Vec<V>) -> Self {
-        value.clone().into()
-    }
+    fn from(value: &std::vec::Vec<V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, V: Storable<D>, D: DB> From<[V; N]> for Array<V, D> {
@@ -631,14 +631,14 @@ impl<V: Storable<D>, D: DB> Distribution<Array<V, D>> for Standard
 where
     Standard: Distribution<V>,
 {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Array<V, D> {
-        let mut array = Array::new();
-        let len = rng.r#gen::<u8>();
-        for _ in 0..len {
-            array = array.push(rng.r#gen())
-        }
-        array
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Array<V, D> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -663,9 +663,9 @@ impl<V: Storable<D> + PartialEq, D: DB> PartialEq for Array<V, D> {
 impl<V: Storable<D> + Eq, D: DB> Eq for Array<V, D> {}
 
 impl<V: Storable<D> + PartialOrd, D: DB> PartialOrd for Array<V, D> {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.0.partial_cmp(&other.0)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<V: Storable<D> + Ord, D: DB> Ord for Array<V, D> {
@@ -675,9 +675,9 @@ impl<V: Storable<D> + Ord, D: DB> Ord for Array<V, D> {
 }
 
 impl<V: Storable<D>, D: DB> Hash for Array<V, D> {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.0.deref().hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<V: Storable<D>, D: DB> Default for Array<V, D> {
@@ -805,9 +805,9 @@ impl<V: Storable<D>, D: DB> Array<V, D> {
 }
 
 impl<V: Storable<D> + serde::Serialize, D: DB> serde::Serialize for Array<V, D> {
-    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.collect_seq(self.iter().map(|v| v.deref().clone()))
-    }
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 struct ArrayVisitor<V, D>(PhantomData<(V, D)>);
@@ -817,24 +817,24 @@ impl<'de, V: Storable<D> + serde::Deserialize<'de>, D: DB> serde::de::Visitor<'d
 {
     type Value = Array<V, D>;
 
-    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result {
-        write!(formatter, "an array")
-    }
+    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result { unreachable!() 
 
-    fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut seq: A) -> Result<Array<V, D>, A::Error> {
-        Ok(Array::<V, D>::from(
-            &std::iter::from_fn(|| seq.next_element::<V>().transpose())
-                .collect::<Result<std::vec::Vec<V>, A::Error>>()?,
-        ))
-    }
+}
+
+    fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut seq: A) -> Result<Array<V, D>, A::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de, V: Storable<D1> + serde::Deserialize<'de>, D1: DB> serde::Deserialize<'de>
     for Array<V, D1>
 {
-    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-        de.deserialize_seq(ArrayVisitor(PhantomData))
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 /// An iterator over `in_memory::Array`
@@ -879,9 +879,9 @@ pub struct MultiSet<V: Serializable + Storable<D>, D: DB> {
 tag_enforcement_test!(MultiSet<(), DefaultDB>);
 
 impl<V: Serializable + Storable<D>, D: DB> Default for MultiSet<V, D> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<V: Serializable + Storable<D>, D: DB> MultiSet<V, D> {
@@ -933,23 +933,23 @@ impl<V: Serializable + Storable<D>, D: DB> MultiSet<V, D> {
     }
 
     /// How many of a given element are in the structure? Returns 0 when the element isn't present
-    pub fn count(&self, element: &V) -> u32 {
-        match self.elements.get(element) {
-            Some(i) => *i.deref(),
-            None => 0,
-        }
-    }
+    pub fn count(&self, element: &V) -> u32 { unreachable!() 
+
+
+
+
+}
 
     /// Check if a `MutliSet` is the subset of another `MutliSet`.
-    pub fn has_subset(&self, other: &MultiSet<V, D>) -> bool {
-        for element_x_other_count in other.elements.iter() {
-            let self_count = self.count(element_x_other_count.0.deref());
-            if self_count < *element_x_other_count.1.deref() {
-                return false;
-            }
-        }
-        true
-    }
+    pub fn has_subset(&self, other: &MultiSet<V, D>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Check if the set contains a value.
     pub fn member(&self, element: &V) -> bool {
@@ -984,28 +984,28 @@ impl<V: Storable<D>, D: DB> Storable<D> for Identity<V> {
 }
 
 impl<V: Tagged> Tagged for Identity<V> {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        V::tag()
-    }
-    fn tag_unique_factor() -> String {
-        V::tag_unique_factor()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 impl<V> Distribution<Identity<V>> for Standard
 where
     Standard: Distribution<V>,
 {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Identity<V> {
-        let v = <Standard as Distribution<V>>::sample(self, rng);
-        Identity(v)
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Identity<V> { unreachable!() 
+
+
+}
 }
 
 impl<V> From<V> for Identity<V> {
-    fn from(v: V) -> Self {
-        Identity(v)
-    }
+    fn from(v: V) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Storable<D> + Serializable, D: DB, A: Storable<D> + Annotation<(Sp<T, D>, Sp<(), D>)>>
@@ -1067,9 +1067,9 @@ impl Serializable for BigEndianU64 {
     fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> {
         writer.write_all(&self.0.to_be_bytes())
     }
-    fn serialized_size(&self) -> usize {
-        8
-    }
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Deserializable for BigEndianU64 {
@@ -1109,16 +1109,16 @@ where
     C: Container<D> + Serializable + Storable<D> + Tagged,
     <C as Container<D>>::Item: Serializable + Storable<D> + Tagged,
 {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        format!("time-filter-map[v1]({})", C::tag()).into()
-    }
-    fn tag_unique_factor() -> String {
-        format!(
-            "({},{})",
-            C::tag(),
-            <MultiSet<<C as Container<D>>::Item, D>>::tag()
-        )
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+
+
+
+
+}
 }
 tag_enforcement_test!(TimeFilterMap<Identity<()>, DefaultDB>);
 
@@ -1135,9 +1135,9 @@ impl<C: Container<D> + Debug + Storable<D> + Serializable, D: DB> Default for Ti
 where
     <C as Container<D>>::Item: Serializable,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<C: Container<D> + Storable<D> + Serializable, D: DB> TimeFilterMap<C, D>
@@ -1231,9 +1231,9 @@ where
     }
 
     /// Check if `TimeFilterMap` contains all values in a `Container`
-    pub fn contains_all(&self, v: C) -> bool {
-        v.iter_items().all(|val| self.set.member(&val))
-    }
+    pub fn contains_all(&self, v: C) -> bool { unreachable!() 
+
+}
 
     /// Removes all entries with keys before the `cutoff_timestamp`
     #[must_use]
@@ -1274,12 +1274,12 @@ pub struct Map<K, V: Storable<D>, D: DB = DefaultDB, A: Storable<D> + Annotation
 impl<K: Tagged, V: Storable<D> + Tagged, D: DB, A: Storable<D> + Annotation<V> + Tagged> Tagged
     for Map<K, V, D, A>
 {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        format!("mpt-map({},{},{})", K::tag(), V::tag(), A::tag()).into()
-    }
-    fn tag_unique_factor() -> String {
-        <MerklePatriciaTrie<V, D, A>>::tag_unique_factor()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Map<(), ()>);
 
@@ -1332,12 +1332,12 @@ impl<
     A: Storable<D> + Annotation<V>,
 > Serializable for Map<K, V, D, A>
 {
-    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> {
-        Sp::new(self.clone()).serialize(writer)
-    }
-    fn serialized_size(&self) -> usize {
-        Sp::new(self.clone()).serialized_size()
-    }
+    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+}
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<
@@ -1347,10 +1347,10 @@ impl<
     A: Storable<D> + Annotation<V>,
 > Deserializable for Map<K, V, D, A>
 {
-    fn deserialize(reader: &mut impl std::io::Read, recursion_depth: u32) -> std::io::Result<Self> {
-        <Sp<Map<K, V, D, A>, D> as Deserializable>::deserialize(reader, recursion_depth)
-            .map(|s| (*s).clone())
-    }
+    fn deserialize(reader: &mut impl std::io::Read, recursion_depth: u32) -> std::io::Result<Self> { unreachable!() 
+
+
+}
 }
 
 impl<K, V, D, A> FromIterator<(K, V)> for Map<K, V, D, A>
@@ -1389,15 +1389,15 @@ impl<K: Serializable + Deserializable, V: Storable<D>, D: DB, A: Storable<D> + A
 where
     Standard: Distribution<V> + Distribution<K>,
 {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Map<K, V, D, A> {
-        let mut map = Map::new();
-        let size: usize = rng.gen_range(0..8);
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Map<K, V, D, A> { unreachable!() 
 
-        for _ in 0..size {
-            map = map.insert(rng.r#gen(), rng.r#gen());
-        }
-        map
-    }
+
+
+
+
+
+
+}
 }
 
 impl<
@@ -1407,9 +1407,9 @@ impl<
     A: Storable<D> + Annotation<V>,
 > serde::Serialize for Map<K, V, D, A>
 {
-    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.collect_map(self.iter().map(|kv| (kv.0, kv.1.deref().clone())))
-    }
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 struct MapVisitor<K, V, D, A>(PhantomData<(K, V, D, A)>);
@@ -1424,16 +1424,16 @@ impl<
 {
     type Value = Map<K, V, D, A>;
 
-    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result {
-        write!(formatter, "a map")
-    }
+    fn expecting(&self, formatter: &mut Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<ACC: serde::de::MapAccess<'de>>(
         self,
         mut seq: ACC,
-    ) -> Result<Map<K, V, D, A>, ACC::Error> {
-        std::iter::from_fn(|| seq.next_entry::<K, V>().transpose()).collect()
-    }
+    ) -> Result<Map<K, V, D, A>, ACC::Error> { unreachable!() 
+
+}
 }
 
 impl<
@@ -1444,9 +1444,9 @@ impl<
     A: Storable<D1> + Annotation<V>,
 > serde::Deserialize<'de> for Map<K, V, D1, A>
 {
-    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-        de.deserialize_map(MapVisitor(PhantomData))
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 fn to_nibbles<T: Serializable>(value: &T) -> std::vec::Vec<u8> {
@@ -1568,26 +1568,26 @@ impl<K: Serializable + Deserializable, V: Storable<D>, D: DB, A: Storable<D> + A
     pub fn lookup_sp<Q>(&self, key: &Q) -> Option<Sp<V, D>>
     where
         Q: Serializable,
-    {
-        self.mpt.lookup_sp(&to_nibbles(key))
-    }
+    { unreachable!() 
+
+}
 
     /// Check if the map is empty. Must be O(1).
-    pub fn is_empty(&self) -> bool {
-        self.mpt.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Retrieve the number of key-value pairs in the map. Must be O(1).
     pub fn size(&self) -> usize {
         self.mpt.deref().clone().size()
     }
 
-    fn build_from_mpt(&self, mpt: MerklePatriciaTrie<V, D, A>) -> Self {
-        Self {
-            mpt: Sp::new(mpt),
-            key_type: self.key_type,
-        }
-    }
+    fn build_from_mpt(&self, mpt: MerklePatriciaTrie<V, D, A>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Retrieve the annotation on the root of the trie
     pub fn ann(&self) -> A {
@@ -1612,10 +1612,10 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> Map<BigEndianU64, V,
     ///
     /// If any values in `target_path` are not `u4` nibbles, i.e. larger than
     /// 15.
-    pub fn prune(&self, target_path: &[u8]) -> (Self, std::vec::Vec<Sp<V, D>>) {
-        let (mpt, removed) = self.mpt.prune(target_path);
-        (self.build_from_mpt(mpt), removed)
-    }
+    pub fn prune(&self, target_path: &[u8]) -> (Self, std::vec::Vec<Sp<V, D>>) { unreachable!() 
+
+
+}
 }
 
 enum Decodable<T> {

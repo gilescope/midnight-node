@@ -52,11 +52,11 @@ impl<Balance: AtLeast32BitUnsigned + Copy> InclusionFee<Balance> {
 	/// ```ignore
 	/// inclusion_fee = base_fee + len_fee + adjusted_weight_fee
 	/// ```
-	pub fn inclusion_fee(&self) -> Balance {
-		self.base_fee
-			.saturating_add(self.len_fee)
-			.saturating_add(self.adjusted_weight_fee)
-	}
+	pub fn inclusion_fee(&self) -> Balance { unreachable!() 
+
+
+
+}
 }
 
 /// The `FeeDetails` is composed of:
@@ -80,13 +80,13 @@ impl<Balance: AtLeast32BitUnsigned + Copy> FeeDetails<Balance> {
 	/// ```ignore
 	/// final_fee = inclusion_fee + tip;
 	/// ```
-	pub fn final_fee(&self) -> Balance {
-		self.inclusion_fee
-			.as_ref()
-			.map(|i| i.inclusion_fee())
-			.unwrap_or_else(|| Zero::zero())
-			.saturating_add(self.tip)
-	}
+	pub fn final_fee(&self) -> Balance { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Information related to a dispatchable's class, weight, and fee that can be queried from the
@@ -122,16 +122,16 @@ mod serde_balance {
 	pub fn serialize<S: Serializer, T: std::fmt::Display>(
 		t: &T,
 		serializer: S,
-	) -> Result<S::Ok, S::Error> {
-		serializer.serialize_str(&t.to_string())
-	}
+	) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 
 	pub fn deserialize<'de, D: Deserializer<'de>, T: std::str::FromStr>(
 		deserializer: D,
-	) -> Result<T, D::Error> {
-		let s = String::deserialize(deserializer)?;
-		s.parse::<T>().map_err(|_| serde::de::Error::custom("Parse from string failed"))
-	}
+	) -> Result<T, D::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

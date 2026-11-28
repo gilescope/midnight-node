@@ -9,25 +9,25 @@ pub struct SameOrigin {
 
 impl SameOrigin {
     /// Create a new [`SameOrigin`].
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for SameOrigin {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SameOrigin").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<B, E> Policy<B, E> for SameOrigin {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        if eq_origin(attempt.previous(), attempt.location()) {
-            Ok(Action::Follow)
-        } else {
-            Ok(Action::Stop)
-        }
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

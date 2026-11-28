@@ -25,9 +25,9 @@ impl<'a> AsDisplay<'a> for Path {
     type Target = path::Display<'a>;
 
     #[inline]
-    fn as_display(&'a self) -> Self::Target {
-        self.display()
-    }
+    fn as_display(&'a self) -> Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> AsDisplay<'a> for PathBuf {

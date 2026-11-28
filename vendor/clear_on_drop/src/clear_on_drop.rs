@@ -55,9 +55,9 @@ where
     /// contents won't be cleared in that case. If you need the place
     /// back, use `ClearOnDrop::into_place(...)` instead of a borrow.
     #[inline]
-    pub fn new(place: P) -> Self {
-        ClearOnDrop { _place: place }
-    }
+    pub fn new(place: P) -> Self { unreachable!() 
+
+}
 
     /// Consumes the `ClearOnDrop`, returning the `place` after clearing.
     ///
@@ -66,10 +66,10 @@ where
     /// `c.into_place()`. This is so that there is no conflict with a
     /// method on the inner type.
     #[inline]
-    pub fn into_place(mut c: Self) -> P {
-        c.clear();
-        Self::into_uncleared_place(c)
-    }
+    pub fn into_place(mut c: Self) -> P { unreachable!() 
+
+
+}
 
     /// Consumes the `ClearOnDrop`, returning the `place` without clearing.
     ///
@@ -78,13 +78,13 @@ where
     /// `c.into_uncleared_place()`. This is so that there is no conflict
     /// with a method on the inner type.
     #[inline]
-    pub fn into_uncleared_place(c: Self) -> P {
-        unsafe {
-            let place = ptr::read(&c._place);
-            mem::forget(c);
-            place
-        }
-    }
+    pub fn into_uncleared_place(c: Self) -> P { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<P> Clone for ClearOnDrop<P>
@@ -93,17 +93,17 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn clone(&self) -> Self {
-        ClearOnDrop {
-            _place: Clone::clone(&self._place),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn clone_from(&mut self, source: &Self) {
-        self.clear();
-        Clone::clone_from(&mut self._place, &source._place)
-    }
+    fn clone_from(&mut self, source: &Self) { unreachable!() 
+
+
+}
 }
 
 impl<P> fmt::Debug for ClearOnDrop<P>
@@ -112,9 +112,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self._place, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<P> Deref for ClearOnDrop<P>
@@ -125,9 +125,9 @@ where
     type Target = P::Target;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        Deref::deref(&self._place)
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<P> DerefMut for ClearOnDrop<P>
@@ -136,9 +136,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        DerefMut::deref_mut(&mut self._place)
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<P> Drop for ClearOnDrop<P>
@@ -147,9 +147,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn drop(&mut self) {
-        self.clear();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 // core::convert traits
@@ -160,9 +160,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn as_ref(&self) -> &T {
-        AsRef::as_ref(&self._place)
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<P, T: ?Sized> AsMut<T> for ClearOnDrop<P>
@@ -171,9 +171,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn as_mut(&mut self) -> &mut T {
-        AsMut::as_mut(&mut self._place)
-    }
+    fn as_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // core::borrow traits
@@ -189,9 +189,9 @@ where
     T: Clear,
 {
     #[inline]
-    fn borrow(&self) -> &T {
-        Borrow::borrow(&self._place)
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<P, T: ?Sized> BorrowMut<T> for ClearOnDrop<P>
@@ -201,9 +201,9 @@ where
     T: Clear,
 {
     #[inline]
-    fn borrow_mut(&mut self) -> &mut T {
-        BorrowMut::borrow_mut(&mut self._place)
-    }
+    fn borrow_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // core::hash traits
@@ -214,9 +214,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        Hash::hash(&self._place, state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 // core::cmp traits
@@ -229,14 +229,14 @@ where
     Q::Target: Clear,
 {
     #[inline]
-    fn eq(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialEq::eq(&self._place, &other._place)
-    }
+    fn eq(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ne(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialEq::ne(&self._place, &other._place)
-    }
+    fn ne(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 }
 
 impl<P> Eq for ClearOnDrop<P>
@@ -254,29 +254,29 @@ where
     Q::Target: Clear,
 {
     #[inline]
-    fn partial_cmp(&self, other: &ClearOnDrop<Q>) -> Option<Ordering> {
-        PartialOrd::partial_cmp(&self._place, &other._place)
-    }
+    fn partial_cmp(&self, other: &ClearOnDrop<Q>) -> Option<Ordering> { unreachable!() 
+
+}
 
     #[inline]
-    fn lt(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialOrd::lt(&self._place, &other._place)
-    }
+    fn lt(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn le(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialOrd::le(&self._place, &other._place)
-    }
+    fn le(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn gt(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialOrd::gt(&self._place, &other._place)
-    }
+    fn gt(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ge(&self, other: &ClearOnDrop<Q>) -> bool {
-        PartialOrd::ge(&self._place, &other._place)
-    }
+    fn ge(&self, other: &ClearOnDrop<Q>) -> bool { unreachable!() 
+
+}
 }
 
 impl<P> Ord for ClearOnDrop<P>
@@ -285,9 +285,9 @@ where
     P::Target: Clear,
 {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        Ord::cmp(&self._place, &other._place)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

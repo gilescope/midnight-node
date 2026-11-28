@@ -492,9 +492,9 @@ pub struct Uts46 {
 
 #[cfg(feature = "compiled_data")]
 impl Default for Uts46 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Uts46 {

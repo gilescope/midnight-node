@@ -44,44 +44,44 @@ const SLOTS: usize = 5;
 const BITS: u16 = 3;
 const MASK: u16 = 0b111;
 
-fn get(n: u16, idx: u16) -> u16 {
-    (n >> (BITS * idx)) & MASK
+fn get(n: u16, idx: u16) -> u16 { unreachable!() 
+
 }
 
-fn set(n: u16, idx: u16, v: u16) -> u16 {
-    let v = v << (BITS * idx);
-    let mask = MASK << (BITS * idx);
-    (n & !mask) | v
+fn set(n: u16, idx: u16, v: u16) -> u16 { unreachable!() 
+
+
+
 }
 
-fn enqueue(q: &AtomicU16, val: u16) {
-    let mut current = q.load(Ordering::Relaxed);
-    loop {
-        let empty = (0..SLOTS as u16)
-            .find(|i| get(current, *i) == 0)
-            .expect("No empty slot available");
-        let modified = set(current, empty, val);
-        match q.compare_exchange_weak(current, modified, Ordering::Release, Ordering::Relaxed) {
-            Ok(_) => break,
-            Err(changed) => current = changed, // And retry with the changed value
-        }
-    }
+fn enqueue(q: &AtomicU16, val: u16) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn dequeue(q: &AtomicU16) -> Option<u16> {
-    let mut current = q.load(Ordering::Relaxed);
-    loop {
-        let val = current & MASK;
-        // It's completely empty
-        if val == 0 {
-            break None;
-        }
-        let modified = current >> BITS;
-        match q.compare_exchange_weak(current, modified, Ordering::Acquire, Ordering::Relaxed) {
-            Ok(_) => break Some(val),
-            Err(changed) => current = changed,
-        }
-    }
+fn dequeue(q: &AtomicU16) -> Option<u16> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A restricted async-signal-safe channel
@@ -115,49 +115,49 @@ pub struct Channel<T> {
 
 impl<T> Channel<T> {
     /// Creates a new channel with nothing in it.
-    pub fn new() -> Self {
-        let storage = Default::default();
-        let me = Self {
-            storage,
-            empty: AtomicU16::new(0),
-            full: AtomicU16::new(0),
-        };
+    pub fn new() -> Self { unreachable!() 
 
-        for i in 1..SLOTS + 1 {
-            enqueue(&me.empty, i as u16);
-        }
 
-        me
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a value into the channel.
     ///
     /// If the value doesn't fit, it is silently dropped. Never blocks.
-    pub fn send(&self, val: T) {
-        if let Some(empty_idx) = dequeue(&self.empty) {
-            unsafe { *self.storage[empty_idx as usize - 1].get() = Some(val) };
-            enqueue(&self.full, empty_idx);
-        }
-    }
+    pub fn send(&self, val: T) { unreachable!() 
+
+
+
+
+}
 
     /// Takes a value from the channel.
     ///
     /// Or returns `None` if the channel is empty. Never blocks.
-    pub fn recv(&self) -> Option<T> {
-        dequeue(&self.full).map(|idx| {
-            let result = unsafe { &mut *self.storage[idx as usize - 1].get() }
-                .take()
-                .expect("Full slot with nothing in it");
-            enqueue(&self.empty, idx);
-            result
-        })
-    }
+    pub fn recv(&self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Default for Channel<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl<T: Send> Send for Channel<T> {}

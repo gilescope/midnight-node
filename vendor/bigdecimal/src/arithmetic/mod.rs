@@ -22,25 +22,25 @@ pub(crate) use self::decimal::{
 #[cfg(not(feature = "std"))]
 mod funcs {
     // f64::exp2 is only available in std, we have to use an external crate like libm
-    pub fn exp2(x: f64) -> f64 {
-        libm::exp2(x)
-    }
+    pub fn exp2(x: f64) -> f64 { unreachable!() 
+
+}
 
     // f64::log10 is only available in std, we have to use an external crate like libm
-    pub fn log10(x: f64) -> f64 {
-        libm::log10(x)
-    }
+    pub fn log10(x: f64) -> f64 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 mod funcs {
-    pub fn exp2(x: f64) -> f64 {
-        x.exp2()
-    }
+    pub fn exp2(x: f64) -> f64 { unreachable!() 
 
-    pub fn log10(x: f64) -> f64 {
-        x.log10()
-    }
+}
+
+    pub fn log10(x: f64) -> f64 { unreachable!() 
+
+}
 }
 
 // rexport all funcs into this module
@@ -50,8 +50,8 @@ pub(crate) use self::funcs::*;
 ///
 /// Try to calculate this with fewest number of allocations
 ///
-pub(crate) fn ten_to_the(pow: u64) -> BigInt {
-    ten_to_the_uint(pow).into()
+pub(crate) fn ten_to_the(pow: u64) -> BigInt { unreachable!() 
+
 }
 
 /// Return 10^{pow} as u64
@@ -64,9 +64,9 @@ pub(crate) fn ten_to_the_u64(pow: u8) -> u64 {
 pub(crate) fn ten_to_the_t<T>(pow: u8) -> T
 where
     T: From<u8> + num_traits::Pow<u8, Output = T>
-{
-    debug_assert!((pow as f64) < stdlib::mem::size_of::<T>() as f64 * 8.0 / LOG2_10);
-    T::from(10u8).pow(pow)
+{ unreachable!() 
+
+
 }
 
 /// Return 10^pow
@@ -113,13 +113,13 @@ pub(crate) fn multiply_by_ten_to_the_uint<T, P>(n: &mut T, pow: P)
 where
     T: MulAssign<u64> + MulAssign<BigUint>,
     P: ToPrimitive,
-{
-    let pow = pow.to_u64().expect("exponent overflow error");
-    if pow < 20 {
-        *n *= 10u64.pow(pow as u32);
-    } else {
-        *n *= ten_to_the_uint(pow);
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Return difference of two numbers, returning diff as u64
@@ -155,42 +155,42 @@ where
 pub(crate) fn diff_usize<T>(a: T, b: T) -> (Ordering, usize)
 where
     T: AsPrimitive<usize> + stdlib::ops::Sub<Output = T> + stdlib::cmp::Ord,
-{
-    use stdlib::cmp::Ordering::*;
+{ unreachable!() 
 
-    match a.cmp(&b) {
-        Less => (Less, (b - a).as_()),
-        Greater => (Greater, (a - b).as_()),
-        Equal => (Equal, 0),
-    }
+
+
+
+
+
+
 }
 
 /// Return absolute difference between two numbers
 #[cfg(rustc_1_60)]
 #[allow(clippy::incompatible_msrv)]
 #[allow(dead_code)]
-pub(crate) fn abs_diff(x: i64, y: i64) -> u64 {
-    x.abs_diff(y)
+pub(crate) fn abs_diff(x: i64, y: i64) -> u64 { unreachable!() 
+
 }
 
 #[cfg(not(rustc_1_60))]
 #[allow(dead_code)]
-pub(crate) fn abs_diff(x: i64, y: i64) -> u64 {
-    (x as i128 - y as i128).to_u64().unwrap_or(0)
+pub(crate) fn abs_diff(x: i64, y: i64) -> u64 { unreachable!() 
+
 }
 
 /// Add carry to given number, returning trimmed value and storing overflow back in carry
 ///
-pub(crate) fn add_carry(n: u8, carry: &mut u8) -> u8 {
-    let s = n + *carry;
-    if s < 10 {
-        *carry = 0;
-        s
-    } else {
-        debug_assert!(s < 20);
-        *carry = 1;
-        s - 10
-    }
+pub(crate) fn add_carry(n: u8, carry: &mut u8) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// If n is greater than 10, split and store overflow in carry
@@ -199,15 +199,15 @@ pub(crate) fn add_carry(n: u8, carry: &mut u8) -> u8 {
 ///
 /// Carry is not allowed to be 1 if n is two digits
 ///
-pub(crate) fn store_carry(n: u8, carry: &mut u8) -> u8 {
-    if n < 10 {
-        n
-    } else {
-        debug_assert!(n < 20);
-        debug_assert_eq!(carry, &0);
-        *carry = 1;
-        n - 10
-    }
+pub(crate) fn store_carry(n: u8, carry: &mut u8) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Extend destination vector with values in D, adding carry while carry is not zero
@@ -218,16 +218,16 @@ pub(crate) fn extend_adding_with_carry<D: Iterator<Item = u8>>(
     dest: &mut Vec<u8>,
     mut digits: D,
     carry: &mut u8,
-) {
-    while *carry != 0 {
-        match digits.next() {
-            Some(d) => {
-                dest.push(add_carry(d, carry))
-            }
-            None => {
-                return;
-            }
-        }
-    }
-    dest.extend(digits);
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -105,9 +105,9 @@ impl ForwardedStanza {
     }
 
     /// Get the forwarded-by IP, if one is present
-    pub fn forwarded_by_ip(&self) -> Option<IpAddr> {
-        self.forwarded_by.as_ref().and_then(|fa| fa.ip())
-    }
+    pub fn forwarded_by_ip(&self) -> Option<IpAddr> { unreachable!() 
+
+}
 }
 
 impl FromStr for ForwardedStanza {
@@ -171,22 +171,22 @@ impl<'a> Iterator for ForwardedHeaderValueIterator<'a> {
 }
 
 impl<'a> DoubleEndedIterator for ForwardedHeaderValueIterator<'a> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if let Some((last, rest)) = self.tail.split_last() {
-            self.tail = rest;
-            Some(last)
-        } else if let Some(head) = self.head.take() {
-            Some(head)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> ExactSizeIterator for ForwardedHeaderValueIterator<'a> {
-    fn len(&self) -> usize {
-        self.tail.len() + if self.head.is_some() { 1 } else { 0 }
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> core::iter::FusedIterator for ForwardedHeaderValueIterator<'a> {}
@@ -212,50 +212,50 @@ pub struct ForwardedHeaderValue {
 
 impl ForwardedHeaderValue {
     /// The number of valid stanzas in this value
-    pub fn len(&self) -> usize {
-        self.values.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// This can never be empty
-    pub fn is_empty(&self) -> bool {
-        false
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the value farthest from this system (the left-most value)
     ///
     /// This may represent the remote client
-    pub fn remotest(&self) -> &ForwardedStanza {
-        self.values.first()
-    }
+    pub fn remotest(&self) -> &ForwardedStanza { unreachable!() 
+
+}
 
     /// Get the value farthest from this system (the left-most value), consuming this object
     ///
     /// This may represent the remote client
-    pub fn into_remotest(mut self) -> ForwardedStanza {
-        if !self.values.tail.is_empty() {
-            self.values.tail.pop().unwrap()
-        } else {
-            self.values.head
-        }
-    }
+    pub fn into_remotest(mut self) -> ForwardedStanza { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the value closest to this system (the right-most value).
     ///
     /// This is typically the only trusted value in a well-architected system.
-    pub fn proximate(&self) -> &ForwardedStanza {
-        self.values.last()
-    }
+    pub fn proximate(&self) -> &ForwardedStanza { unreachable!() 
+
+}
 
     /// Get the value closest to this system (the right-most value), consuming this object
     ///
     /// This is typically the only trusted value in a well-architected system.
-    pub fn into_proximate(mut self) -> ForwardedStanza {
-        if !self.values.tail.is_empty() {
-            self.values.tail.pop().unwrap()
-        } else {
-            self.values.head
-        }
-    }
+    pub fn into_proximate(mut self) -> ForwardedStanza { unreachable!() 
+
+
+
+
+
+}
 
     /// Iterate through all ForwardedStanzas
     pub fn iter(&self) -> ForwardedHeaderValueIterator {
@@ -266,9 +266,9 @@ impl ForwardedHeaderValue {
     }
 
     /// Return the rightmost non-empty forwarded-for IP, if one is present
-    pub fn proximate_forwarded_for_ip(&self) -> Option<IpAddr> {
-        self.iter().rev().find_map(|i| i.forwarded_for_ip())
-    }
+    pub fn proximate_forwarded_for_ip(&self) -> Option<IpAddr> { unreachable!() 
+
+}
 
     /// Return the leftmost forwarded-for IP, if one is present
     pub fn remotest_forwarded_for_ip(&self) -> Option<IpAddr> {
@@ -333,9 +333,9 @@ impl IntoIterator for ForwardedHeaderValue {
     type Item = ForwardedStanza;
     type IntoIter = std::iter::Chain<std::iter::Once<Self::Item>, std::vec::IntoIter<Self::Item>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.values.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[derive(Error, Debug)]
@@ -361,9 +361,9 @@ pub enum ForwardedHeaderValueParseError {
 impl FromStr for ForwardedHeaderValue {
     type Err = ForwardedHeaderValueParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::from_forwarded(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

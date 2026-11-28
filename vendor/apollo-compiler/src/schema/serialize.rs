@@ -5,11 +5,11 @@ use crate::ast::OperationType;
 use std::fmt;
 
 impl Schema {
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        // TODO: avoid allocating temporary AST nodes?
-        // it would ~duplicate large parts of ast/serialize.rs
-        top_level(state, self.to_ast(), |state, def| def.serialize_impl(state))
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 
     pub(crate) fn to_ast(&self) -> impl Iterator<Item = ast::Definition> + '_ {
         self.schema_definition
@@ -120,16 +120,16 @@ impl ExtendedType {
         }
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        match self {
-            ExtendedType::Scalar(ty) => ty.serialize_impl(state),
-            ExtendedType::Object(ty) => ty.serialize_impl(state),
-            ExtendedType::Interface(ty) => ty.serialize_impl(state),
-            ExtendedType::Union(ty) => ty.serialize_impl(state),
-            ExtendedType::Enum(ty) => ty.serialize_impl(state),
-            ExtendedType::InputObject(ty) => ty.serialize_impl(state),
-        }
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ScalarType {
@@ -149,11 +149,11 @@ impl ScalarType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl ObjectType {
@@ -177,11 +177,11 @@ impl ObjectType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl InterfaceType {
@@ -207,11 +207,11 @@ impl InterfaceType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl UnionType {
@@ -233,11 +233,11 @@ impl UnionType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl EnumType {
@@ -259,11 +259,11 @@ impl EnumType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl InputObjectType {
@@ -287,38 +287,38 @@ impl InputObjectType {
         )
     }
 
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        top_level(state, self.to_ast(None), |state, def| {
-            def.serialize_impl(state)
-        })
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 fn components<'a, T: 'a>(
     components: impl IntoIterator<Item = &'a Component<T>>,
     ext: Option<&ExtensionId>,
-) -> Vec<Node<T>> {
-    components
-        .into_iter()
-        .filter(|def| def.origin.extension_id() == ext)
-        .map(|def| def.node.clone())
-        .collect()
+) -> Vec<Node<T>> { unreachable!() 
+
+
+
+
+
 }
 
-fn names(names: &IndexSet<ComponentName>, ext: Option<&ExtensionId>) -> Vec<Name> {
-    names
-        .iter()
-        .filter(|component| component.origin.extension_id() == ext)
-        .map(|component| component.name.clone())
-        .collect()
+fn names(names: &IndexSet<ComponentName>, ext: Option<&ExtensionId>) -> Vec<Name> { unreachable!() 
+
+
+
+
+
 }
 
 impl DirectiveList {
-    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result {
-        for directive in self.iter() {
-            state.write(" ")?;
-            directive.serialize_impl(state)?;
-        }
-        Ok(())
-    }
+    pub(crate) fn serialize_impl(&self, state: &mut State) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

@@ -62,11 +62,11 @@ pub mod v2 {
 	pub type Summary = generic::Summary<CandidateHash, CoreIndex>;
 
 	impl<'a> From<&'a Statement> for PrimitiveStatement {
-		fn from(s: &'a Statement) -> PrimitiveStatement {
-			match *s {
-				generic::Statement::Valid(s) => PrimitiveStatement::Valid(s),
-				generic::Statement::Seconded(ref s) => PrimitiveStatement::Seconded(s.hash()),
-			}
-		}
+		fn from(s: &'a Statement) -> PrimitiveStatement { unreachable!() 
+
+
+
+
+}
 	}
 }

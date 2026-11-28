@@ -53,9 +53,9 @@ impl<B: BlockT> BlockRules<B> {
 	}
 
 	/// Mark a new block as bad.
-	pub fn mark_bad(&mut self, hash: B::Hash) {
-		self.bad.insert(hash);
-	}
+	pub fn mark_bad(&mut self, hash: B::Hash) { unreachable!() 
+
+}
 
 	/// Check if there's any rule affecting the given block.
 	pub fn lookup(&self, number: NumberFor<B>, hash: &B::Hash) -> LookupResult<B> {

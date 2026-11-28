@@ -30,16 +30,16 @@ impl Docker {
     /// # let docker = Docker::connect_with_http_defaults().unwrap();
     /// docker.version();
     /// ```
-    pub async fn version(&self) -> Result<SystemVersion, Error> {
-        let req = self.build_request(
-            "/version",
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
+    pub async fn version(&self) -> Result<SystemVersion, Error> { unreachable!() 
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -58,16 +58,16 @@ impl Docker {
     /// # let docker = Docker::connect_with_http_defaults().unwrap();
     /// docker.info();
     /// ```
-    pub async fn info(&self) -> Result<SystemInfo, Error> {
-        let req = self.build_request(
-            "/info",
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
+    pub async fn info(&self) -> Result<SystemInfo, Error> { unreachable!() 
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -82,18 +82,18 @@ impl Docker {
     ///
     /// docker.ping();
     /// ```
-    pub async fn ping(&self) -> Result<String, Error> {
-        let url = "/_ping";
+    pub async fn ping(&self) -> Result<String, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_string(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -164,16 +164,16 @@ impl Docker {
     pub async fn df(
         &self,
         options: Option<crate::query_parameters::DataUsageOptions>,
-    ) -> Result<SystemDataUsageResponse, Error> {
-        let url = "/system/df";
+    ) -> Result<SystemDataUsageResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

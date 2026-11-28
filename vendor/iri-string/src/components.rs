@@ -50,33 +50,33 @@ impl Splitter {
     fn split_into_major(
         self,
         s: &str,
-    ) -> (Option<&str>, Option<&str>, &str, Option<&str>, Option<&str>) {
-        let (scheme, next_of_scheme) = match self.scheme_end {
-            // +1: ":".len()
-            Some(end) => (Some(&s[..end.get()]), end.get() + 1),
-            None => (None, 0),
-        };
-        let (authority, next_of_authority) = match self.authority_end {
-            // +2: "//".len()
-            Some(end) => (Some(&s[(next_of_scheme + 2)..end.get()]), end.get()),
-            None => (None, next_of_scheme),
-        };
-        let (fragment, end_of_prev_of_fragment) = match self.fragment_start {
-            // -1: "#".len()
-            Some(start) => (Some(&s[start.get()..]), start.get() - 1),
-            None => (None, s.len()),
-        };
-        let (query, end_of_path) = match self.query_start {
-            Some(start) => (
-                Some(&s[start.get()..end_of_prev_of_fragment]),
-                // -1: "?".len()
-                start.get() - 1,
-            ),
-            None => (None, end_of_prev_of_fragment),
-        };
-        let path = &s[next_of_authority..end_of_path];
-        (scheme, authority, path, query, fragment)
-    }
+    ) -> (Option<&str>, Option<&str>, &str, Option<&str>, Option<&str>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the range for the scheme part.
     #[inline]
@@ -219,44 +219,44 @@ impl<'a, S: Spec> RiReferenceComponents<'a, S> {
         &'a str,
         Option<&'a str>,
         Option<&'a str>,
-    ) {
-        self.splitter.split_into_major(self.iri.as_str())
-    }
+    ) { unreachable!() 
+
+}
 
     /// Returns the IRI reference.
     #[inline]
     #[must_use]
-    pub(crate) fn iri(&self) -> &'a RiReferenceStr<S> {
-        self.iri
-    }
+    pub(crate) fn iri(&self) -> &'a RiReferenceStr<S> { unreachable!() 
+
+}
 
     /// Returns the scheme as a string.
     #[inline]
     #[must_use]
-    pub(crate) fn scheme_str(&self) -> Option<&str> {
-        self.splitter.scheme_str(self.iri.as_str())
-    }
+    pub(crate) fn scheme_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the authority as a string.
     #[inline]
     #[must_use]
-    pub(crate) fn authority_str(&self) -> Option<&str> {
-        self.splitter.authority_str(self.iri.as_str())
-    }
+    pub(crate) fn authority_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the path as a string.
     #[inline]
     #[must_use]
-    pub(crate) fn path_str(&self) -> &str {
-        self.splitter.path_str(self.iri.as_str())
-    }
+    pub(crate) fn path_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the query as a string.
     #[inline]
     #[must_use]
-    pub(crate) fn query_str(&self) -> Option<&str> {
-        self.splitter.query_str(self.iri.as_str())
-    }
+    pub(crate) fn query_str(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiReferenceStr<S>> for RiReferenceComponents<'a, S> {

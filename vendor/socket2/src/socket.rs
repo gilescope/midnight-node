@@ -212,21 +212,21 @@ impl Socket {
     ///
     /// If the connection request times out, it may still be processing in the
     /// background - a second call to `connect` or `connect_timeout` may fail.
-    pub fn connect_timeout(&self, addr: &SockAddr, timeout: Duration) -> io::Result<()> {
-        self.set_nonblocking(true)?;
-        let res = self.connect(addr);
-        self.set_nonblocking(false)?;
+    pub fn connect_timeout(&self, addr: &SockAddr, timeout: Duration) -> io::Result<()> { unreachable!() 
 
-        match res {
-            Ok(()) => return Ok(()),
-            Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {}
-            #[cfg(any(unix, all(target_os = "wasi", not(target_env = "p1"))))]
-            Err(ref e) if e.raw_os_error() == Some(libc::EINPROGRESS) => {}
-            Err(e) => return Err(e),
-        }
 
-        sys::poll_connect(self, timeout)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Mark a socket as ready to accept incoming connection requests using
     /// [`Socket::accept()`].
@@ -237,9 +237,9 @@ impl Socket {
     /// An error will be returned if `listen` or `connect` has already been
     /// called on this builder.
     #[doc = man_links!(listen(2))]
-    pub fn listen(&self, backlog: c_int) -> io::Result<()> {
-        sys::listen(self.as_raw(), backlog)
-    }
+    pub fn listen(&self, backlog: c_int) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Accept a new incoming connection from this listener.
     ///
@@ -256,51 +256,51 @@ impl Socket {
     /// it. If the behavior is not expected, try [`Socket::set_no_peercred`]
     /// (Cygwin only).
     #[allow(rustdoc::broken_intra_doc_links)] // Socket::set_no_peercred
-    pub fn accept(&self) -> io::Result<(Socket, SockAddr)> {
-        // Use `accept4` on platforms that support it.
-        #[cfg(any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "linux",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        ))]
-        return self._accept4(libc::SOCK_CLOEXEC);
+    pub fn accept(&self) -> io::Result<(Socket, SockAddr)> { unreachable!() 
 
-        // Fall back to `accept` on platforms that do not support `accept4`.
-        #[cfg(not(any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "linux",
-            target_os = "netbsd",
-            target_os = "openbsd",
-            target_os = "cygwin",
-        )))]
-        {
-            let (socket, addr) = self.accept_raw()?;
-            let socket = set_common_accept_flags(socket)?;
-            // `set_common_flags` does not disable inheritance on Windows because `Socket::new`
-            // unlike `accept` is able to create the socket with inheritance disabled.
-            #[cfg(windows)]
-            socket._set_no_inherit(true)?;
-            Ok((socket, addr))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Accept a new incoming connection from this listener.
     ///
     /// This function directly corresponds to the `accept(2)` function on
     /// Windows and Unix.
-    pub fn accept_raw(&self) -> io::Result<(Socket, SockAddr)> {
-        sys::accept(self.as_raw()).map(|(inner, addr)| (Socket::from_raw(inner), addr))
-    }
+    pub fn accept_raw(&self) -> io::Result<(Socket, SockAddr)> { unreachable!() 
+
+}
 
     /// Returns the socket address of the local half of this socket.
     ///
@@ -314,9 +314,9 @@ impl Socket {
     /// [bound].
     ///
     /// [bound]: Socket::bind
-    pub fn local_addr(&self) -> io::Result<SockAddr> {
-        sys::getsockname(self.as_raw())
-    }
+    pub fn local_addr(&self) -> io::Result<SockAddr> { unreachable!() 
+
+}
 
     /// Returns the socket address of the remote peer of this socket.
     ///
@@ -329,15 +329,15 @@ impl Socket {
     /// This returns an error if the socket is not [`connect`ed].
     ///
     /// [`connect`ed]: Socket::connect
-    pub fn peer_addr(&self) -> io::Result<SockAddr> {
-        sys::getpeername(self.as_raw())
-    }
+    pub fn peer_addr(&self) -> io::Result<SockAddr> { unreachable!() 
+
+}
 
     /// Returns the [`Type`] of this socket by checking the `SO_TYPE` option on
     /// this socket.
-    pub fn r#type(&self) -> io::Result<Type> {
-        unsafe { getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_TYPE).map(Type) }
-    }
+    pub fn r#type(&self) -> io::Result<Type> { unreachable!() 
+
+}
 
     /// Creates a new independently owned handle to the underlying socket.
     ///
@@ -390,9 +390,9 @@ impl Socket {
     /// This function will cause all pending and future I/O on the specified
     /// portions to return immediately with an appropriate value.
     #[doc = man_links!(shutdown(2))]
-    pub fn shutdown(&self, how: Shutdown) -> io::Result<()> {
-        sys::shutdown(self.as_raw(), how)
-    }
+    pub fn shutdown(&self, how: Shutdown) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Receives data on the socket from the remote address to which it is
     /// connected.
@@ -415,9 +415,9 @@ impl Socket {
     /// Note that the [`io::Read::read`] implementation calls this function with
     /// a `buf`fer of type `&mut [u8]`, allowing initialised buffers to be used
     /// without using `unsafe`.
-    pub fn recv(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<usize> {
-        self.recv_with_flags(buf, 0)
-    }
+    pub fn recv(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Receives out-of-band (OOB) data on the socket from the remote address to
     /// which it is connected by setting the `MSG_OOB` flag for this call.
@@ -440,9 +440,9 @@ impl Socket {
         &self,
         buf: &mut [MaybeUninit<u8>],
         flags: sys::c_int,
-    ) -> io::Result<usize> {
-        sys::recv(self.as_raw(), buf, flags)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Receives data on the socket from the remote address to which it is
     /// connected. Unlike [`recv`] this allows passing multiple buffers.
@@ -511,9 +511,9 @@ impl Socket {
     /// [`recv`].
     ///
     /// [`recv`]: Socket::recv
-    pub fn peek(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<usize> {
-        self.recv_with_flags(buf, sys::MSG_PEEK)
-    }
+    pub fn peek(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Receives data from the socket. On success, returns the number of bytes
     /// read and the address from whence the data came.
@@ -525,9 +525,9 @@ impl Socket {
     /// [`recv`].
     ///
     /// [`recv`]: Socket::recv
-    pub fn recv_from(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<(usize, SockAddr)> {
-        self.recv_from_with_flags(buf, 0)
-    }
+    pub fn recv_from(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<(usize, SockAddr)> { unreachable!() 
+
+}
 
     /// Identical to [`recv_from`] but allows for specification of arbitrary
     /// flags to the underlying `recvfrom` call.
@@ -537,9 +537,9 @@ impl Socket {
         &self,
         buf: &mut [MaybeUninit<u8>],
         flags: c_int,
-    ) -> io::Result<(usize, SockAddr)> {
-        sys::recv_from(self.as_raw(), buf, flags)
-    }
+    ) -> io::Result<(usize, SockAddr)> { unreachable!() 
+
+}
 
     /// Receives data from the socket. Returns the amount of bytes read, the
     /// [`RecvFlags`] and the remote address from the data is coming. Unlike
@@ -611,9 +611,9 @@ impl Socket {
     ///
     /// [`recv`]: Socket::recv
     /// [`peek_sender`]: Socket::peek_sender
-    pub fn peek_from(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<(usize, SockAddr)> {
-        self.recv_from_with_flags(buf, sys::MSG_PEEK)
-    }
+    pub fn peek_from(&self, buf: &mut [MaybeUninit<u8>]) -> io::Result<(usize, SockAddr)> { unreachable!() 
+
+}
 
     /// Retrieve the sender for the data at the head of the receive queue.
     ///
@@ -621,9 +621,9 @@ impl Socket {
     /// but suppresses the `WSAEMSGSIZE` error on Windows.
     ///
     /// [`peek_from`]: Socket::peek_from
-    pub fn peek_sender(&self) -> io::Result<SockAddr> {
-        sys::peek_sender(self.as_raw())
-    }
+    pub fn peek_sender(&self) -> io::Result<SockAddr> { unreachable!() 
+
+}
 
     /// Receive a message from a socket using a message structure.
     ///
@@ -644,17 +644,17 @@ impl Socket {
     ///
     /// On success returns the number of bytes that were sent.
     #[doc = man_links!(send(2))]
-    pub fn send(&self, buf: &[u8]) -> io::Result<usize> {
-        self.send_with_flags(buf, 0)
-    }
+    pub fn send(&self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Identical to [`send`] but allows for specification of arbitrary flags to the underlying
     /// `send` call.
     ///
     /// [`send`]: Socket::send
-    pub fn send_with_flags(&self, buf: &[u8], flags: c_int) -> io::Result<usize> {
-        sys::send(self.as_raw(), buf, flags)
-    }
+    pub fn send_with_flags(&self, buf: &[u8], flags: c_int) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Send data to the connected peer. Returns the amount of bytes written.
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -694,9 +694,9 @@ impl Socket {
     ///
     /// This is typically used on UDP or datagram-oriented sockets.
     #[doc = man_links!(sendto(2))]
-    pub fn send_to(&self, buf: &[u8], addr: &SockAddr) -> io::Result<usize> {
-        self.send_to_with_flags(buf, addr, 0)
-    }
+    pub fn send_to(&self, buf: &[u8], addr: &SockAddr) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Identical to [`send_to`] but allows for specification of arbitrary flags
     /// to the underlying `sendto` call.
@@ -707,9 +707,9 @@ impl Socket {
         buf: &[u8],
         addr: &SockAddr,
         flags: c_int,
-    ) -> io::Result<usize> {
-        sys::send_to(self.as_raw(), buf, addr, flags)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Send data to a peer listening on `addr`. Returns the amount of bytes
     /// written.
@@ -875,52 +875,52 @@ impl Socket {
     /// For more information about this option, see [`set_broadcast`].
     ///
     /// [`set_broadcast`]: Socket::set_broadcast
-    pub fn broadcast(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_BROADCAST)
-                .map(|broadcast| broadcast != 0)
-        }
-    }
+    pub fn broadcast(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value of the `SO_BROADCAST` option for this socket.
     ///
     /// When enabled, this socket is allowed to send packets to a broadcast
     /// address.
-    pub fn set_broadcast(&self, broadcast: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::SOL_SOCKET,
-                sys::SO_BROADCAST,
-                broadcast as c_int,
-            )
-        }
-    }
+    pub fn set_broadcast(&self, broadcast: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `SO_ERROR` option on this socket.
     ///
     /// This will retrieve the stored error in the underlying socket, clearing
     /// the field in the process. This can be useful for checking errors between
     /// calls.
-    pub fn take_error(&self) -> io::Result<Option<io::Error>> {
-        match unsafe { getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_ERROR) } {
-            Ok(0) => Ok(None),
-            Ok(errno) => Ok(Some(io::Error::from_raw_os_error(errno))),
-            Err(err) => Err(err),
-        }
-    }
+    pub fn take_error(&self) -> io::Result<Option<io::Error>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the value of the `SO_KEEPALIVE` option on this socket.
     ///
     /// For more information about this option, see [`set_keepalive`].
     ///
     /// [`set_keepalive`]: Socket::set_keepalive
-    pub fn keepalive(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<Bool>(self.as_raw(), sys::SOL_SOCKET, sys::SO_KEEPALIVE)
-                .map(|keepalive| keepalive != false as Bool)
-        }
-    }
+    pub fn keepalive(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set value for the `SO_KEEPALIVE` option on this socket.
     ///
@@ -941,12 +941,12 @@ impl Socket {
     /// For more information about this option, see [`set_linger`].
     ///
     /// [`set_linger`]: Socket::set_linger
-    pub fn linger(&self) -> io::Result<Option<Duration>> {
-        unsafe {
-            getsockopt::<sys::linger>(self.as_raw(), sys::SOL_SOCKET, sys::SO_LINGER)
-                .map(from_linger)
-        }
-    }
+    pub fn linger(&self) -> io::Result<Option<Duration>> { unreachable!() 
+
+
+
+
+}
 
     /// Set value for the `SO_LINGER` option on this socket.
     ///
@@ -962,10 +962,10 @@ impl Socket {
     /// silently truncated.
     ///
     /// On Apple platforms (e.g. macOS, iOS, etc) this uses `SO_LINGER_SEC`.
-    pub fn set_linger(&self, linger: Option<Duration>) -> io::Result<()> {
-        let linger = into_linger(linger);
-        unsafe { setsockopt(self.as_raw(), sys::SOL_SOCKET, sys::SO_LINGER, linger) }
-    }
+    pub fn set_linger(&self, linger: Option<Duration>) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Get value for the `SO_OOBINLINE` option on this socket.
     ///
@@ -1067,12 +1067,12 @@ impl Socket {
     /// For more information about this option, see [`set_recv_buffer_size`].
     ///
     /// [`set_recv_buffer_size`]: Socket::set_recv_buffer_size
-    pub fn recv_buffer_size(&self) -> io::Result<usize> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_RCVBUF)
-                .map(|size| size as usize)
-        }
-    }
+    pub fn recv_buffer_size(&self) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     /// Set value for the `SO_RCVBUF` option on this socket.
     ///
@@ -1093,29 +1093,29 @@ impl Socket {
     ///
     /// If the returned timeout is `None`, then `read` and `recv` calls will
     /// block indefinitely.
-    pub fn read_timeout(&self) -> io::Result<Option<Duration>> {
-        sys::timeout_opt(self.as_raw(), sys::SOL_SOCKET, sys::SO_RCVTIMEO)
-    }
+    pub fn read_timeout(&self) -> io::Result<Option<Duration>> { unreachable!() 
+
+}
 
     /// Set value for the `SO_RCVTIMEO` option on this socket.
     ///
     /// If `timeout` is `None`, then `read` and `recv` calls will block
     /// indefinitely.
-    pub fn set_read_timeout(&self, duration: Option<Duration>) -> io::Result<()> {
-        sys::set_timeout_opt(self.as_raw(), sys::SOL_SOCKET, sys::SO_RCVTIMEO, duration)
-    }
+    pub fn set_read_timeout(&self, duration: Option<Duration>) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Get the value of the `SO_REUSEADDR` option on this socket.
     ///
     /// For more information about this option, see [`set_reuse_address`].
     ///
     /// [`set_reuse_address`]: Socket::set_reuse_address
-    pub fn reuse_address(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_REUSEADDR)
-                .map(|reuse| reuse != 0)
-        }
-    }
+    pub fn reuse_address(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set value for the `SO_REUSEADDR` option on this socket.
     ///
@@ -1138,12 +1138,12 @@ impl Socket {
     /// For more information about this option, see [`set_send_buffer_size`].
     ///
     /// [`set_send_buffer_size`]: Socket::set_send_buffer_size
-    pub fn send_buffer_size(&self) -> io::Result<usize> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::SOL_SOCKET, sys::SO_SNDBUF)
-                .map(|size| size as usize)
-        }
-    }
+    pub fn send_buffer_size(&self) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     /// Set value for the `SO_SNDBUF` option on this socket.
     ///
@@ -1164,17 +1164,17 @@ impl Socket {
     ///
     /// If the returned timeout is `None`, then `write` and `send` calls will
     /// block indefinitely.
-    pub fn write_timeout(&self) -> io::Result<Option<Duration>> {
-        sys::timeout_opt(self.as_raw(), sys::SOL_SOCKET, sys::SO_SNDTIMEO)
-    }
+    pub fn write_timeout(&self) -> io::Result<Option<Duration>> { unreachable!() 
+
+}
 
     /// Set value for the `SO_SNDTIMEO` option on this socket.
     ///
     /// If `timeout` is `None`, then `write` and `send` calls will block
     /// indefinitely.
-    pub fn set_write_timeout(&self, duration: Option<Duration>) -> io::Result<()> {
-        sys::set_timeout_opt(self.as_raw(), sys::SOL_SOCKET, sys::SO_SNDTIMEO, duration)
-    }
+    pub fn set_write_timeout(&self, duration: Option<Duration>) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 const fn from_linger(linger: sys::linger) -> Option<Duration> {
@@ -1297,33 +1297,33 @@ impl Socket {
     /// address of the local interface with which the system should join the
     /// multicast group. If it's [`Ipv4Addr::UNSPECIFIED`] (`INADDR_ANY`) then
     /// an appropriate interface is chosen by the system.
-    pub fn join_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> {
-        let mreq = sys::IpMreq {
-            imr_multiaddr: sys::to_in_addr(multiaddr),
-            imr_interface: sys::to_in_addr(interface),
-        };
-        unsafe { setsockopt(self.as_raw(), sys::IPPROTO_IP, sys::IP_ADD_MEMBERSHIP, mreq) }
-    }
+    pub fn join_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Leave a multicast group using `IP_DROP_MEMBERSHIP` option on this socket.
     ///
     /// For more information about this option, see [`join_multicast_v4`].
     ///
     /// [`join_multicast_v4`]: Socket::join_multicast_v4
-    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> {
-        let mreq = sys::IpMreq {
-            imr_multiaddr: sys::to_in_addr(multiaddr),
-            imr_interface: sys::to_in_addr(interface),
-        };
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_DROP_MEMBERSHIP,
-                mreq,
-            )
-        }
-    }
+    pub fn leave_multicast_v4(&self, multiaddr: &Ipv4Addr, interface: &Ipv4Addr) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Join a multicast group using `IP_ADD_MEMBERSHIP` option on this socket.
     ///
@@ -1544,39 +1544,39 @@ impl Socket {
     /// For more information about this option, see [`set_multicast_loop_v4`].
     ///
     /// [`set_multicast_loop_v4`]: Socket::set_multicast_loop_v4
-    pub fn multicast_loop_v4(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, sys::IP_MULTICAST_LOOP)
-                .map(|loop_v4| loop_v4 != 0)
-        }
-    }
+    pub fn multicast_loop_v4(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value of the `IP_MULTICAST_LOOP` option for this socket.
     ///
     /// If enabled, multicast packets will be looped back to the local socket.
     /// Note that this may not have any affect on IPv6 sockets.
-    pub fn set_multicast_loop_v4(&self, loop_v4: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_MULTICAST_LOOP,
-                loop_v4 as c_int,
-            )
-        }
-    }
+    pub fn set_multicast_loop_v4(&self, loop_v4: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
     /// For more information about this option, see [`set_multicast_ttl_v4`].
     ///
     /// [`set_multicast_ttl_v4`]: Socket::set_multicast_ttl_v4
-    pub fn multicast_ttl_v4(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, sys::IP_MULTICAST_TTL)
-                .map(|ttl| ttl as u32)
-        }
-    }
+    pub fn multicast_ttl_v4(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value of the `IP_MULTICAST_TTL` option for this socket.
     ///
@@ -1585,35 +1585,35 @@ impl Socket {
     /// don't leave the local network unless explicitly requested.
     ///
     /// Note that this may not have any affect on IPv6 sockets.
-    pub fn set_multicast_ttl_v4(&self, ttl: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IP,
-                sys::IP_MULTICAST_TTL,
-                ttl as c_int,
-            )
-        }
-    }
+    pub fn set_multicast_ttl_v4(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `IP_TTL` option for this socket.
     ///
     /// For more information about this option, see [`set_ttl_v4`].
     ///
     /// [`set_ttl_v4`]: Socket::set_ttl_v4
-    pub fn ttl_v4(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IP, sys::IP_TTL).map(|ttl| ttl as u32)
-        }
-    }
+    pub fn ttl_v4(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+}
 
     /// Set the value of the `IP_TTL` option for this socket.
     ///
     /// This value sets the time-to-live field that is used in every packet sent
     /// from this socket.
-    pub fn set_ttl_v4(&self, ttl: u32) -> io::Result<()> {
-        unsafe { setsockopt(self.as_raw(), sys::IPPROTO_IP, sys::IP_TTL, ttl as c_int) }
-    }
+    pub fn set_ttl_v4(&self, ttl: u32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Set the value of the `IP_TOS` option for this socket.
     ///
@@ -1989,63 +1989,63 @@ impl Socket {
     /// For more information about this option, see [`set_multicast_loop_v6`].
     ///
     /// [`set_multicast_loop_v6`]: Socket::set_multicast_loop_v6
-    pub fn multicast_loop_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_MULTICAST_LOOP)
-                .map(|loop_v6| loop_v6 != 0)
-        }
-    }
+    pub fn multicast_loop_v6(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value of the `IPV6_MULTICAST_LOOP` option for this socket.
     ///
     /// Controls whether this socket sees the multicast packets it sends itself.
     /// Note that this may not have any affect on IPv4 sockets.
-    pub fn set_multicast_loop_v6(&self, loop_v6: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_MULTICAST_LOOP,
-                loop_v6 as c_int,
-            )
-        }
-    }
+    pub fn set_multicast_loop_v6(&self, loop_v6: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `IPV6_UNICAST_HOPS` option for this socket.
     ///
     /// Specifies the hop limit for ipv6 unicast packets
-    pub fn unicast_hops_v6(&self) -> io::Result<u32> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_UNICAST_HOPS)
-                .map(|hops| hops as u32)
-        }
-    }
+    pub fn unicast_hops_v6(&self) -> io::Result<u32> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value for the `IPV6_UNICAST_HOPS` option on this socket.
     ///
     /// Specifies the hop limit for ipv6 unicast packets
-    pub fn set_unicast_hops_v6(&self, hops: u32) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_UNICAST_HOPS,
-                hops as c_int,
-            )
-        }
-    }
+    pub fn set_unicast_hops_v6(&self, hops: u32) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `IPV6_V6ONLY` option for this socket.
     ///
     /// For more information about this option, see [`set_only_v6`].
     ///
     /// [`set_only_v6`]: Socket::set_only_v6
-    pub fn only_v6(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<c_int>(self.as_raw(), sys::IPPROTO_IPV6, sys::IPV6_V6ONLY)
-                .map(|only_v6| only_v6 != 0)
-        }
-    }
+    pub fn only_v6(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value for the `IPV6_V6ONLY` option on this socket.
     ///
@@ -2055,16 +2055,16 @@ impl Socket {
     ///
     /// If this is set to `false` then the socket can be used to send and
     /// receive packets from an IPv4-mapped IPv6 address.
-    pub fn set_only_v6(&self, only_v6: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_IPV6,
-                sys::IPV6_V6ONLY,
-                only_v6 as c_int,
-            )
-        }
-    }
+    pub fn set_only_v6(&self, only_v6: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the value of the `IPV6_RECVTCLASS` option for this socket.
     ///
@@ -2331,12 +2331,12 @@ impl Socket {
     /// For more information about this option, see [`set_tcp_nodelay`].
     ///
     /// [`set_tcp_nodelay`]: Socket::set_tcp_nodelay
-    pub fn tcp_nodelay(&self) -> io::Result<bool> {
-        unsafe {
-            getsockopt::<Bool>(self.as_raw(), sys::IPPROTO_TCP, sys::TCP_NODELAY)
-                .map(|nodelay| nodelay != false as Bool)
-        }
-    }
+    pub fn tcp_nodelay(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Set the value of the `TCP_NODELAY` option on this socket.
     ///
@@ -2345,16 +2345,16 @@ impl Socket {
     /// small amount of data. When not set, data is buffered until there is a
     /// sufficient amount to send out, thereby avoiding the frequent sending of
     /// small packets.
-    pub fn set_tcp_nodelay(&self, nodelay: bool) -> io::Result<()> {
-        unsafe {
-            setsockopt(
-                self.as_raw(),
-                sys::IPPROTO_TCP,
-                sys::TCP_NODELAY,
-                nodelay as c_int,
-            )
-        }
-    }
+    pub fn set_tcp_nodelay(&self, nodelay: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// On Windows this invokes the `SIO_TCP_SET_ACK_FREQUENCY` IOCTL which
     /// configures the number of TCP segments that must be received before
@@ -2366,12 +2366,12 @@ impl Socket {
 }
 
 impl Read for Socket {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        // Safety: the `recv` implementation promises not to write uninitialised
-        // bytes to the `buf`fer, so this casting is safe.
-        let buf = unsafe { &mut *(buf as *mut [u8] as *mut [MaybeUninit<u8>]) };
-        self.recv(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
     fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
@@ -2385,11 +2385,11 @@ impl Read for Socket {
 }
 
 impl<'a> Read for &'a Socket {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        // Safety: see other `Read::read` impl.
-        let buf = unsafe { &mut *(buf as *mut [u8] as *mut [MaybeUninit<u8>]) };
-        self.recv(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
     fn read_vectored(&mut self, bufs: &mut [IoSliceMut<'_>]) -> io::Result<usize> {
@@ -2400,43 +2400,43 @@ impl<'a> Read for &'a Socket {
 }
 
 impl Write for Socket {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.send(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
     fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> {
         self.send_vectored(bufs)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> Write for &'a Socket {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.send(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
 
     #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
     fn write_vectored(&mut self, bufs: &[IoSlice<'_>]) -> io::Result<usize> {
         self.send_vectored(bufs)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Socket {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Socket")
-            .field("raw", &self.as_raw())
-            .field("local_addr", &self.local_addr().ok())
-            .field("peer_addr", &self.peer_addr().ok())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 from!(net::TcpStream, Socket);

@@ -102,13 +102,13 @@ impl<F: PoseidonField> Chip<F> for PoseidonChip<F> {
     type Config = PoseidonConfig<F>;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+}
+
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: PoseidonField> PoseidonChip<F> {
@@ -267,9 +267,9 @@ impl<F: PoseidonField> ComposableChip<F> for PoseidonChip<F> {
         }
     }
 
-    fn load(&self, _layouter: &mut impl Layouter<F>) -> Result<(), Error> {
-        Ok(())
-    }
+    fn load(&self, _layouter: &mut impl Layouter<F>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<F: PoseidonField> PoseidonChip<F> {

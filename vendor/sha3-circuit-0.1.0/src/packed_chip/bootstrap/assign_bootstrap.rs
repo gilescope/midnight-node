@@ -67,55 +67,55 @@ impl<F: PrimeField> PackedChip<F> {
         w: &Value<SpreadBits>,
         rot: usize,
         output: BPart,
-    ) -> Result<AssignedSpreadBits<F>, Error> {
-        // sanity check: this is not called with high/middle bits
-        debug_assert_eq!(output, BPart::L);
+    ) -> Result<AssignedSpreadBits<F>, Error> { unreachable!() 
 
-        // get the middle and low spread bits
-        let parts = w.clone().map(|bits| bits.spread_parts()).transpose_vec(SPREAD_BASE_BITS);
 
-        // never errors: parts have by construction only the least significant bits
-        // non-zero
-        let middle = parts[BPart::M as usize].clone().map(|v| v.try_to_lane().unwrap());
-        let low = parts[BPart::L as usize].clone().map(|v| v.try_to_lane().unwrap());
 
-        // assign the spread limb decomposition
-        // this handles constraints 1, 2
-        let decomposed = [
-            self.assign_spread_decomposition(region, offset, &middle, rot)?,
-            self.assign_spread_decomposition(region, offset + 1, &low, rot)?,
-        ];
 
-        // constrain the initial accumulator
-        // this handles constraint 3 (b = acc0)
-        let acc_col = self.config().bootstrap_subconfig.bootstrap_acc_col;
-        decomposed[0].assigned_result.copy_advice(
-            || "copy constraint initial accumulator for bootstraping",
-            region,
-            acc_col,
-            offset,
-        )?;
 
-        // assign acc1
-        let acc1 = decomposed[0]
-            .assigned_result
-            .value()
-            .zip(decomposed[1].assigned_result.value())
-            .map(|(m, l)| F::from(2) * m.to_field::<F>() + l.to_field::<F>());
-        region.assign_advice(|| "assign accumulator", acc_col, offset + 1, || acc1)?;
 
-        // enable the bootstrap_constraint
-        // this handles constraint 4 (acc1 = c + 2acc0 <==> w = c + 2b)
-        self.config().bootstrap_subconfig.q_bootstrap.enable(region, offset)?;
 
-        let output = match output {
-            // should never need to use the high bits
-            BPart::H => return Err(Error::InvalidInstances),
-            BPart::M => decomposed[0].clone(),
-            BPart::L => decomposed[1].clone(),
-        };
-        Ok(output.assigned_result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is exactly like [`PackedChip::assign_bootstrap2`] but handles the
     /// general case of up to two "corrupted" bits
@@ -154,56 +154,56 @@ impl<F: PrimeField> PackedChip<F> {
         w: &Value<SpreadBits>,
         rot: usize,
         output: BPart,
-    ) -> Result<AssignedSpreadBits<F>, Error> {
-        // get the spread parts
-        let parts = w.clone().map(|bits| bits.spread_parts()).transpose_vec(SPREAD_BASE_BITS);
+    ) -> Result<AssignedSpreadBits<F>, Error> { unreachable!() 
 
-        // do not panic since they are parts which have only the least significant bits
-        // non-zero
-        let high = parts[BPart::H as usize].clone().map(|v| v.try_to_lane().unwrap());
-        let middle = parts[BPart::M as usize].clone().map(|v| v.try_to_lane().unwrap());
-        let low = parts[BPart::L as usize].clone().map(|v| v.try_to_lane().unwrap());
 
-        // assign the spread limb decomposition
-        // this handles constraints 1, 2, 3
-        let decomposed = [
-            self.assign_spread_decomposition(region, offset, &high, rot)?,
-            self.assign_spread_decomposition(region, offset + 1, &middle, rot)?,
-            self.assign_spread_decomposition(region, offset + 2, &low, rot)?,
-        ];
 
-        // constrain the initial accumulator
-        // this handles constraint 6 (a = acc0)
-        let acc_col = self.config().bootstrap_subconfig.bootstrap_acc_col;
-        decomposed[0].assigned_result.copy_advice(
-            || "copy constraint initial accumulator for bootstraping",
-            region,
-            acc_col,
-            offset,
-        )?;
 
-        // assign acc1
-        let acc1 = decomposed[0]
-            .assigned_result
-            .value()
-            .zip(decomposed[1].assigned_result.value())
-            .map(|(h, m)| F::from(2) * h.to_field::<F>() + m.to_field::<F>());
-        region.assign_advice(|| "assign accumulator 1", acc_col, offset + 1, || acc1)?;
-        // assign acc2
-        let acc2 = acc1
-            .zip(decomposed[2].assigned_result.value())
-            .map(|(acc1, l)| F::from(2) * acc1 + l.to_field::<F>());
-        region.assign_advice(|| "assign accumulator 2", acc_col, offset + 2, || acc2)?;
 
-        // assign the bootstrap_constraint
-        // constraint 4: acc1 = b + acc0
-        self.config().bootstrap_subconfig.q_bootstrap.enable(region, offset)?;
 
-        // constraint 5: acc2 = c + 2acc1 = c + 2b + 4acc0 = c + 2b + 4a
-        self.config().bootstrap_subconfig.q_bootstrap.enable(region, offset + 1)?;
 
-        // get the part and its rotation based on output
-        let result = decomposed[output as usize].clone();
-        Ok(result.assigned_result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

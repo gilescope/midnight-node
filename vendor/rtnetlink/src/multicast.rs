@@ -86,7 +86,7 @@ pub enum MulticastGroup {
 
 impl MulticastGroup {
     /// Whether need to use `netlink_sys::Socket::add_membership()`.
-    pub fn need_via_add_membership(self) -> bool {
-        self as u32 > 31
-    }
+    pub fn need_via_add_membership(self) -> bool { unreachable!() 
+
+}
 }

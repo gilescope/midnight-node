@@ -67,68 +67,68 @@ pub enum InvalidFormatDescription {
 
 impl From<InvalidFormatDescription> for crate::Error {
     #[inline]
-    fn from(original: InvalidFormatDescription) -> Self {
-        Self::InvalidFormatDescription(original)
-    }
+    fn from(original: InvalidFormatDescription) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<crate::Error> for InvalidFormatDescription {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::InvalidFormatDescription(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for InvalidFormatDescription {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use InvalidFormatDescription::*;
-        match self {
-            UnclosedOpeningBracket { index } => {
-                write!(f, "unclosed opening bracket at byte index {index}")
-            }
-            InvalidComponentName { name, index } => {
-                write!(f, "invalid component name `{name}` at byte index {index}")
-            }
-            InvalidModifier { value, index } => {
-                write!(f, "invalid modifier `{value}` at byte index {index}")
-            }
-            MissingComponentName { index } => {
-                write!(f, "missing component name at byte index {index}")
-            }
-            MissingRequiredModifier { name, index } => {
-                write!(
-                    f,
-                    "missing required modifier `{name}` for component at byte index {index}"
-                )
-            }
-            Expected {
-                what: expected,
-                index,
-            } => {
-                write!(f, "expected {expected} at byte index {index}")
-            }
-            NotSupported {
-                what,
-                context,
-                index,
-            } => {
-                if context.is_empty() {
-                    write!(f, "{what} is not supported at byte index {index}")
-                } else {
-                    write!(
-                        f,
-                        "{what} is not supported in {context} at byte index {index}"
-                    )
-                }
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for InvalidFormatDescription {}

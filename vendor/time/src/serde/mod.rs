@@ -235,17 +235,17 @@ impl Serialize for Date {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&DATE_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `Date`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (self.year(), self.ordinal()).serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for Date {
@@ -253,13 +253,13 @@ impl<'a> Deserialize<'a> for Date {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(2, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Duration {
@@ -267,19 +267,19 @@ impl Serialize for Duration {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            return serializer.collect_str(&format_args!(
-                "{}{}.{:>09}",
-                if self.is_negative() { "-" } else { "" },
-                self.whole_seconds().unsigned_abs(),
-                self.subsec_nanoseconds().abs(),
-            ));
-        }
+    { unreachable!() 
 
-        (self.whole_seconds(), self.subsec_nanoseconds()).serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for Duration {
@@ -287,13 +287,13 @@ impl<'a> Deserialize<'a> for Duration {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(2, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The format used when serializing and deserializing a human-readable `OffsetDateTime`.
@@ -311,28 +311,28 @@ impl Serialize for OffsetDateTime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&OFFSET_DATE_TIME_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `OffsetDateTime`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (
-            self.year(),
-            self.ordinal(),
-            self.hour(),
-            self.minute(),
-            self.second(),
-            self.nanosecond(),
-            self.offset().whole_hours(),
-            self.offset().minutes_past_hour(),
-            self.offset().seconds_past_minute(),
-        )
-            .serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for OffsetDateTime {
@@ -340,13 +340,13 @@ impl<'a> Deserialize<'a> for OffsetDateTime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(9, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The format used when serializing and deserializing a human-readable `PrimitiveDateTime`.
@@ -362,25 +362,25 @@ impl Serialize for PrimitiveDateTime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&PRIMITIVE_DATE_TIME_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `PrimitiveDateTime`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (
-            self.year(),
-            self.ordinal(),
-            self.hour(),
-            self.minute(),
-            self.second(),
-            self.nanosecond(),
-        )
-            .serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for PrimitiveDateTime {
@@ -388,13 +388,13 @@ impl<'a> Deserialize<'a> for PrimitiveDateTime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(6, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The format used when serializing and deserializing a human-readable `UtcDateTime`.
@@ -406,25 +406,25 @@ impl Serialize for UtcDateTime {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&PRIMITIVE_DATE_TIME_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `UtcDateTime`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (
-            self.year(),
-            self.ordinal(),
-            self.hour(),
-            self.minute(),
-            self.second(),
-            self.nanosecond(),
-        )
-            .serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for UtcDateTime {
@@ -432,13 +432,13 @@ impl<'a> Deserialize<'a> for UtcDateTime {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(6, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The format used when serializing and deserializing a human-readable `Time`.
@@ -458,17 +458,17 @@ impl Serialize for Time {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&TIME_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `Time`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (self.hour(), self.minute(), self.second(), self.nanosecond()).serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for Time {
@@ -476,13 +476,13 @@ impl<'a> Deserialize<'a> for Time {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(4, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The format used when serializing and deserializing a human-readable `UtcOffset`.
@@ -514,22 +514,22 @@ impl Serialize for UtcOffset {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            let Ok(s) = self.format(&UTC_OFFSET_FORMAT) else {
-                return Err(S::Error::custom("failed formatting `UtcOffset`"));
-            };
-            return serializer.serialize_str(&s);
-        }
+    { unreachable!() 
 
-        (
-            self.whole_hours(),
-            self.minutes_past_hour(),
-            self.seconds_past_minute(),
-        )
-            .serialize(serializer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for UtcOffset {
@@ -537,13 +537,13 @@ impl<'a> Deserialize<'a> for UtcOffset {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_tuple(3, Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Weekday {
@@ -551,16 +551,16 @@ impl Serialize for Weekday {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            #[cfg(not(feature = "std"))]
-            use alloc::string::ToString;
-            return self.to_string().serialize(serializer);
-        }
+    { unreachable!() 
 
-        self.number_from_monday().serialize(serializer)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for Weekday {
@@ -568,13 +568,13 @@ impl<'a> Deserialize<'a> for Weekday {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_u8(Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Month {
@@ -582,16 +582,16 @@ impl Serialize for Month {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        #[cfg(feature = "serde-human-readable")]
-        if serializer.is_human_readable() {
-            #[cfg(not(feature = "std"))]
-            use alloc::string::String;
-            return self.to_string().serialize(serializer);
-        }
+    { unreachable!() 
 
-        u8::from(*self).serialize(serializer)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for Month {
@@ -599,11 +599,11 @@ impl<'a> Deserialize<'a> for Month {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        if cfg!(feature = "serde-human-readable") && deserializer.is_human_readable() {
-            deserializer.deserialize_any(Visitor::<Self>(PhantomData))
-        } else {
-            deserializer.deserialize_u8(Visitor::<Self>(PhantomData))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }

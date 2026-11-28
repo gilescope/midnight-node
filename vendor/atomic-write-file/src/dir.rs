@@ -46,9 +46,9 @@ pub struct Directory<'a> {
 }
 
 impl<'a> Directory<'a> {
-    pub(crate) fn new(inner: &'a imp::Dir) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: &'a imp::Dir) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(unix, target_os = "wasi"))]

@@ -82,9 +82,9 @@ impl From<str::Utf8Error> for Error {
 }
 
 impl From<string::FromUtf8Error> for Error {
-    fn from(err: string::FromUtf8Error) -> Self {
-        Error::Utf8(err.to_string())
-    }
+    fn from(err: string::FromUtf8Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "handshake")]
@@ -302,16 +302,16 @@ pub enum TlsError {
 
 #[cfg(feature = "native-tls")]
 impl From<native_tls_crate::Error> for TlsError {
-    fn from(e: native_tls_crate::Error) -> Self {
-        Self::Native(e.into())
-    }
+    fn from(e: native_tls_crate::Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "__rustls-tls")]
 impl From<rustls::Error> for TlsError {
-    fn from(e: rustls::Error) -> Self {
-        Self::Rustls(e.into())
-    }
+    fn from(e: rustls::Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

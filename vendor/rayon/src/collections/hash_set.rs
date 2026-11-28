@@ -33,11 +33,11 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 into_par_vec! {
@@ -64,13 +64,13 @@ impl<'a, T: Send, S> ParallelDrainFull for &'a mut HashSet<T, S> {
     type Iter = Drain<'a, T>;
     type Item = T;
 
-    fn par_drain(self) -> Self::Iter {
-        let vec: Vec<_> = self.drain().collect();
-        Drain {
-            inner: vec.into_par_iter(),
-            marker: PhantomData,
-        }
-    }
+    fn par_drain(self) -> Self::Iter { unreachable!() 
+
+
+
+
+
+}
 }
 
 delegate_iterator! {

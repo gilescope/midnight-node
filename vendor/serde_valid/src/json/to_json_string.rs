@@ -40,21 +40,21 @@ impl<T> ToJsonString for T
 where
     T: serde::Serialize + crate::Validate,
 {
-    fn to_json_string(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string(self)
-    }
+    fn to_json_string(&self) -> Result<String, serde_json::Error> { unreachable!() 
 
-    fn to_json_string_pretty(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string_pretty(self)
-    }
+}
+
+    fn to_json_string_pretty(&self) -> Result<String, serde_json::Error> { unreachable!() 
+
+}
 }
 
 impl ToJsonString for serde_json::Value {
-    fn to_json_string(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string(self)
-    }
+    fn to_json_string(&self) -> Result<String, serde_json::Error> { unreachable!() 
 
-    fn to_json_string_pretty(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string_pretty(self)
-    }
+}
+
+    fn to_json_string_pretty(&self) -> Result<String, serde_json::Error> { unreachable!() 
+
+}
 }

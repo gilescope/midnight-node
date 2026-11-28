@@ -38,9 +38,9 @@ impl<T> fmt::Display for BitFlags<T>
 where
     T: BitFlag + fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&FlagFormatter(self.iter()), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Binary for BitFlags<T>
@@ -48,9 +48,9 @@ where
     T: BitFlag,
     T::Numeric: fmt::Binary,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Binary::fmt(&self.bits(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Octal for BitFlags<T>
@@ -58,9 +58,9 @@ where
     T: BitFlag,
     T::Numeric: fmt::Octal,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Octal::fmt(&self.bits(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::LowerHex for BitFlags<T>
@@ -68,9 +68,9 @@ where
     T: BitFlag,
     T::Numeric: fmt::LowerHex,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(&self.bits(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::UpperHex for BitFlags<T>
@@ -78,9 +78,9 @@ where
     T: BitFlag,
     T::Numeric: fmt::UpperHex,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(&self.bits(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Format an iterator of flags into "A | B | etc"

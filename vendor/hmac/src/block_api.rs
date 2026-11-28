@@ -17,12 +17,12 @@ pub struct HmacCore<D: EagerHash> {
 }
 
 impl<D: EagerHash> Clone for HmacCore<D> {
-    fn clone(&self) -> Self {
-        Self {
-            digest: self.digest.clone(),
-            opad_digest: self.opad_digest.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D: EagerHash> MacMarker for HmacCore<D> {}
@@ -91,20 +91,20 @@ impl<D: EagerHash> FixedOutputCore for HmacCore<D> {
 }
 
 impl<D: EagerHash + AlgorithmName> AlgorithmName for HmacCore<D> {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Hmac<")?;
-        <D as AlgorithmName>::write_alg_name(f)?;
-        f.write_str(">")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<D: EagerHash> fmt::Debug for HmacCore<D>
 where
     D::Core: AlgorithmName,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("HmacCore { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Generic core HMAC instance, which operates over blocks.
@@ -115,13 +115,13 @@ pub struct HmacResetCore<D: EagerHash> {
 }
 
 impl<D: EagerHash> Clone for HmacResetCore<D> {
-    fn clone(&self) -> Self {
-        Self {
-            digest: self.digest.clone(),
-            opad_digest: self.opad_digest.clone(),
-            ipad_digest: self.ipad_digest.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<D: EagerHash> MacMarker for HmacResetCore<D> {}
@@ -198,18 +198,18 @@ impl<D: EagerHash> Reset for HmacResetCore<D> {
 }
 
 impl<D: EagerHash + AlgorithmName> AlgorithmName for HmacResetCore<D> {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Hmac<")?;
-        <D as AlgorithmName>::write_alg_name(f)?;
-        f.write_str(">")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<D: EagerHash> fmt::Debug for HmacResetCore<D>
 where
     D::Core: AlgorithmName,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("HmacResetCore { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

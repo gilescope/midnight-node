@@ -90,9 +90,9 @@ pub struct Char16Trie<'data> {
 impl<'data> Char16Trie<'data> {
     /// Returns a new [`Char16Trie`] with ownership of the provided data.
     #[inline]
-    pub fn new(data: ZeroVec<'data, u16>) -> Self {
-        Self { data }
-    }
+    pub fn new(data: ZeroVec<'data, u16>) -> Self { unreachable!() 
+
+}
 
     /// Returns a new [`Char16TrieIterator`] backed by borrowed data from the `trie` data
     #[inline]
@@ -230,18 +230,18 @@ impl<'a> Char16TrieIterator<'a> {
     /// let res = iter.next('c');
     /// assert_eq!(res, TrieResult::NoMatch);
     /// ```
-    pub fn next32(&mut self, c: u32) -> TrieResult {
-        if c <= 0xffff {
-            self.next16(c as u16)
-        } else {
-            match self.next16(u16_lead(c as i32)) {
-                TrieResult::NoValue | TrieResult::Intermediate(_) => {
-                    self.next16(u16_tail(c as i32))
-                }
-                _ => TrieResult::NoMatch,
-            }
-        }
-    }
+    pub fn next32(&mut self, c: u32) -> TrieResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Traverses the trie from the current state for this input char.
     ///

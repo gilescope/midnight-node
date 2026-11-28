@@ -140,10 +140,10 @@ impl<C> Clone for ExponentialBackoff<C>
 where
     C: Clone,
 {
-    fn clone(&self) -> Self {
-        let clock = self.clock.clone();
-        ExponentialBackoff { clock, ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Builder for [`ExponentialBackoff`](type.ExponentialBackoff.html).
@@ -160,73 +160,73 @@ pub struct ExponentialBackoffBuilder<C> {
 }
 
 impl<C> Default for ExponentialBackoffBuilder<C> {
-    fn default() -> Self {
-        Self {
-            initial_interval: Duration::from_millis(default::INITIAL_INTERVAL_MILLIS),
-            randomization_factor: default::RANDOMIZATION_FACTOR,
-            multiplier: default::MULTIPLIER,
-            max_interval: Duration::from_millis(default::MAX_INTERVAL_MILLIS),
-            max_elapsed_time: Some(Duration::from_millis(default::MAX_ELAPSED_TIME_MILLIS)),
-            _clock: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> ExponentialBackoffBuilder<C>
 where
     C: Clock + Default,
 {
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The initial retry interval.
-    pub fn with_initial_interval(&mut self, initial_interval: Duration) -> &mut Self {
-        self.initial_interval = initial_interval;
-        self
-    }
+    pub fn with_initial_interval(&mut self, initial_interval: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The randomization factor to use for creating a range around the retry interval.
     ///
     /// A randomization factor of 0.5 results in a random period ranging between 50% below and 50%
     /// above the retry interval.
-    pub fn with_randomization_factor(&mut self, randomization_factor: f64) -> &mut Self {
-        self.randomization_factor = randomization_factor;
-        self
-    }
+    pub fn with_randomization_factor(&mut self, randomization_factor: f64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The value to multiply the current interval with for each retry attempt.
-    pub fn with_multiplier(&mut self, multiplier: f64) -> &mut Self {
-        self.multiplier = multiplier;
-        self
-    }
+    pub fn with_multiplier(&mut self, multiplier: f64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum value of the back off period. Once the retry interval reaches this
     /// value it stops increasing.
-    pub fn with_max_interval(&mut self, max_interval: Duration) -> &mut Self {
-        self.max_interval = max_interval;
-        self
-    }
+    pub fn with_max_interval(&mut self, max_interval: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// The maximum elapsed time after instantiating [`ExponentialBackfff`](struct.ExponentialBackoff.html) or calling
     /// [`reset`](trait.Backoff.html#method.reset) after which [`next_backoff`](../trait.Backoff.html#method.reset) returns `None`.
-    pub fn with_max_elapsed_time(&mut self, max_elapsed_time: Option<Duration>) -> &mut Self {
-        self.max_elapsed_time = max_elapsed_time;
-        self
-    }
+    pub fn with_max_elapsed_time(&mut self, max_elapsed_time: Option<Duration>) -> &mut Self { unreachable!() 
 
-    pub fn build(&self) -> ExponentialBackoff<C> {
-        ExponentialBackoff {
-            current_interval: self.initial_interval,
-            initial_interval: self.initial_interval,
-            randomization_factor: self.randomization_factor,
-            multiplier: self.multiplier,
-            max_interval: self.max_interval,
-            max_elapsed_time: self.max_elapsed_time,
-            clock: C::default(),
-            start_time: Instant::now(),
-        }
-    }
+
+}
+
+    pub fn build(&self) -> ExponentialBackoff<C> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

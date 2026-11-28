@@ -57,23 +57,23 @@ pub(crate) fn seals_to_bitflags<'a>(seals: impl IntoIterator<Item = &'a FileSeal
 }
 
 /// Convert a bitflags value to a set of seals.
-pub(crate) fn bitflags_to_seals(bitflags: SealFlags) -> SealsHashSet {
-    let mut sset = SealsHashSet::new();
-    if bitflags.contains(SealFlags::SEAL) {
-        sset.insert(FileSeal::SealSeal);
-    }
-    if bitflags.contains(SealFlags::SHRINK) {
-        sset.insert(FileSeal::SealShrink);
-    }
-    if bitflags.contains(SealFlags::GROW) {
-        sset.insert(FileSeal::SealGrow);
-    }
-    if bitflags.contains(SealFlags::WRITE) {
-        sset.insert(FileSeal::SealWrite);
-    }
-    #[cfg(any(target_os = "android", target_os = "linux"))]
-    if bitflags.contains(SealFlags::FUTURE_WRITE) {
-        sset.insert(FileSeal::SealFutureWrite);
-    }
-    sset
+pub(crate) fn bitflags_to_seals(bitflags: SealFlags) -> SealsHashSet { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

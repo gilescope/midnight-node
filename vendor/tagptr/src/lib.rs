@@ -153,9 +153,9 @@ pub struct Null(pub usize);
 impl Null {
     /// Returns the tag value.
     #[inline]
-    pub fn tag(self) -> usize {
-        self.0
-    }
+    pub fn tag(self) -> usize { unreachable!() 
+
+}
 }
 
 /********** public functions **********************************************************************/
@@ -175,11 +175,11 @@ pub const fn has_sufficient_alignment<T>(tag_bits: usize) -> bool {
 /// This function panics if the alignment of `U` is insufficient for storing
 /// `N` tag bits.
 #[inline]
-pub fn assert_alignment<T, const N: usize>() {
-    assert!(
-        has_sufficient_alignment::<T>(N),
-        "the respective type has insufficient alignment for storing N tag bits"
-    );
+pub fn assert_alignment<T, const N: usize>() { unreachable!() 
+
+
+
+
 }
 
 /********** helper functions **********************************************************************/

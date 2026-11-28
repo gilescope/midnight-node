@@ -61,13 +61,13 @@ impl<S: SelfEmulation> Chip<S::F> for VerifierGadget<S> {
     type Config = ();
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+}
+
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<S: SelfEmulation> VerifierGadget<S> {
@@ -76,13 +76,13 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         curve_chip: &S::CurveChip,
         scalar_chip: &S::ScalarChip,
         sponge_chip: &S::SpongeChip,
-    ) -> Self {
-        Self {
-            curve_chip: curve_chip.clone(),
-            scalar_chip: scalar_chip.clone(),
-            sponge_chip: sponge_chip.clone(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedVk<S>> for VerifierGadget<S> {
@@ -90,32 +90,32 @@ impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedVk<S>> for Verifier
         &self,
         layouter: &mut impl Layouter<S::F>,
         assigned_vk: &AssignedVk<S>,
-    ) -> Result<Vec<AssignedNative<S::F>>, Error> {
-        self.scalar_chip.as_public_input(layouter, &assigned_vk.transcript_repr)
-    }
+    ) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
+
+}
 
     fn constrain_as_public_input(
         &self,
         _layouter: &mut impl Layouter<S::F>,
         _assigned_vk: &AssignedVk<S>,
-    ) -> Result<(), Error> {
-        unimplemented!(
-            "We intend [assign_vk_as_public_input] to be the only entry point 
-             for assigned verifying keys."
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn assign_as_public_input(
         &self,
         _layouter: &mut impl Layouter<S::F>,
         _value: Value<VerifyingKey<S>>,
-    ) -> Result<AssignedVk<S>, Error> {
-        unimplemented!(
-            "We intend [assign_vk_as_public_input] to be the only entry point
-            for assigned verifying keys. (Note that its signature is more complex
-            that this function's signature.)"
-        )
-    }
+    ) -> Result<AssignedVk<S>, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedAccumulator<S>> for VerifierGadget<S> {
@@ -123,32 +123,32 @@ impl<S: SelfEmulation> PublicInputInstructions<S::F, AssignedAccumulator<S>> for
         &self,
         layouter: &mut impl Layouter<S::F>,
         assigned: &AssignedAccumulator<S>,
-    ) -> Result<Vec<AssignedNative<S::F>>, Error> {
-        Ok([
-            assigned.lhs.in_circuit_as_public_input(layouter, &self.curve_chip)?,
-            assigned.rhs.in_circuit_as_public_input(layouter, &self.curve_chip)?,
-        ]
-        .concat())
-    }
+    ) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn constrain_as_public_input(
         &self,
         layouter: &mut impl Layouter<S::F>,
         assigned: &AssignedAccumulator<S>,
-    ) -> Result<(), Error> {
-        (assigned.lhs).constrain_as_public_input(layouter, &self.curve_chip, &self.scalar_chip)?;
-        (assigned.rhs).constrain_as_public_input(layouter, &self.curve_chip, &self.scalar_chip)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assign_as_public_input(
         &self,
         _layouter: &mut impl Layouter<S::F>,
         _value: Value<Accumulator<S>>,
-    ) -> Result<AssignedAccumulator<S>, Error> {
-        unimplemented!(
-            "This is intentionally unimplemented, use [constrain_as_public_input] instead"
-        )
-    }
+    ) -> Result<AssignedAccumulator<S>, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<S: SelfEmulation> VerifierGadget<S> {
@@ -163,14 +163,14 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         &self,
         layouter: &mut impl Layouter<S::F>,
         acc: &AssignedAccumulator<S>,
-    ) -> Result<(), Error> {
-        (acc.lhs).constrain_as_public_input(layouter, &self.curve_chip, &self.scalar_chip)?;
-        (acc.rhs).constrain_as_public_input_with_committed_scalars(
-            layouter,
-            &self.curve_chip,
-            &self.scalar_chip,
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> VerifierGadget<S> {
@@ -183,24 +183,24 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         domain: &EvaluationDomain<S::F>,
         cs: &ConstraintSystem<S::F>,
         transcript_repr_value: Value<S::F>,
-    ) -> Result<AssignedVk<S>, Error> {
-        let transcript_repr: AssignedNative<S::F> =
-            self.scalar_chip.assign_as_public_input(layouter, transcript_repr_value)?;
+    ) -> Result<AssignedVk<S>, Error> { unreachable!() 
 
-        // We expect a finalized cs with no selectors, i.e. whose selectors have been
-        // converted into fixed columns.
-        let selectors = vec![vec![false]; cs.num_selectors()];
-        let (processed_cs, _) = cs.clone().directly_convert_selectors_to_fixed(selectors);
 
-        let assigned_vk = AssignedVk {
-            vk_name: vk_name.to_string(),
-            domain: domain.clone(),
-            cs: processed_cs,
-            transcript_repr,
-        };
 
-        Ok(assigned_vk)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> VerifierGadget<S> {
@@ -223,95 +223,95 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         assigned_committed_instances: &[(&str, S::AssignedPoint)], // (name, com)
         assigned_instances: &[&[AssignedNative<S::F>]],
         proof: Value<Vec<u8>>,
-    ) -> Result<(super::traces::VerifierTrace<S>, TranscriptGadget<S>), Error> {
-        let cs = &assigned_vk.cs;
+    ) -> Result<(super::traces::VerifierTrace<S>, TranscriptGadget<S>), Error> { unreachable!() 
 
-        // Check that instances matches the expected number of instance columns
-        assert_eq!(
-            cs.num_instance_columns(),
-            assigned_committed_instances.len() + assigned_instances.len()
-        );
 
-        let mut transcript =
-            TranscriptGadget::new(&self.scalar_chip, &self.curve_chip, &self.sponge_chip);
 
-        transcript.init_with_proof(layouter, proof)?;
 
-        // Hash verification key into transcript
-        transcript.common_scalar(layouter, &assigned_vk.transcript_repr)?;
 
-        assigned_committed_instances
-            .iter()
-            .try_for_each(|(_, com)| transcript.common_point(layouter, com))?;
 
-        for instance in assigned_instances {
-            let n = self.scalar_chip.assign_fixed(layouter, (instance.len() as u64).into())?;
-            transcript.common_scalar(layouter, &n)?;
-            instance.iter().try_for_each(|pi| transcript.common_scalar(layouter, pi))?;
-        }
 
-        // Assert that we only have one phase.
-        // TODO: get rid of this assumption, we could support more than one phase.
-        assert_eq!(cs.phases().count(), 1);
 
-        // Hash the prover's advice commitments into the transcript and squeeze
-        // challenges
-        let advice_commitments = (0..cs.num_advice_columns())
-            .map(|_| transcript.read_point(layouter))
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        // Sample theta challenge for keeping lookup columns linearly independent
-        let theta = transcript.squeeze_challenge(layouter)?;
 
-        let lookups_permuted = cs
-            .lookups()
-            .iter()
-            .map(|_| lookup::read_permuted_commitments(layouter, &mut transcript))
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        let beta = transcript.squeeze_challenge(layouter)?;
-        let gamma = transcript.squeeze_challenge(layouter)?;
 
-        let permutation_committed =
-            // Hash each permutation product commitment
-            permutation::read_product_commitments(layouter, &mut transcript, cs)?;
 
-        let lookups_committed = lookups_permuted
-            .into_iter()
-            .map(|lookup|
-                // Hash each lookup product commitment
-                lookup.read_product_commitment(layouter, &mut transcript))
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let trash_challenge = transcript.squeeze_challenge(layouter)?;
 
-        let trashcans_committed = cs
-            .trashcans()
-            .iter()
-            .map(|_| trash::read_committed(layouter, &mut transcript))
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let vanishing = vanishing::read_commitments_before_y(layouter, &mut transcript)?;
 
-        // Sample y challenge, which keeps the gates linearly independent
-        let y = transcript.squeeze_challenge(layouter)?;
 
-        Ok((
-            super::traces::VerifierTrace {
-                advice_commitments,
-                vanishing,
-                lookups: lookups_committed,
-                trashcans: trashcans_committed,
-                permutations: permutation_committed,
-                beta,
-                gamma,
-                theta,
-                trash_challenge,
-                y,
-            },
-            transcript,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a [super::traces::VerifierTrace], this function computes the
     /// opening challenge, x, and proceeds to verify the algebraic constraints
@@ -329,298 +329,298 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         assigned_committed_instances: &[(&str, S::AssignedPoint)], // (name, com)
         assigned_instances: &[&[AssignedNative<S::F>]],
         mut transcript: TranscriptGadget<S>,
-    ) -> Result<AssignedAccumulator<S>, Error> {
-        let cs = &assigned_vk.cs;
-        let k = assigned_vk.domain.k();
-        let nb_committed_instances = assigned_committed_instances.len();
+    ) -> Result<AssignedAccumulator<S>, Error> { unreachable!() 
 
-        let super::traces::VerifierTrace {
-            advice_commitments,
-            vanishing,
-            lookups,
-            trashcans,
-            permutations,
-            beta,
-            gamma,
-            theta,
-            trash_challenge,
-            y,
-        } = trace;
 
-        let vanishing = vanishing.read_commitment_after_y(
-            layouter,
-            &mut transcript,
-            assigned_vk.domain.get_quotient_poly_degree(),
-        )?;
 
-        // Sample x challenge, which is used to ensure the circuit is satisfied with
-        // high probability
-        let x = transcript.squeeze_challenge(layouter)?;
 
-        let instance_evals = {
-            let instance_queries = cs.instance_queries();
-            let min_rotation = instance_queries.iter().map(|(_, rot)| rot.0).min().unwrap();
-            let max_rotation = instance_queries.iter().map(|(_, rot)| rot.0).max().unwrap();
 
-            let max_instance_len =
-                assigned_instances.iter().map(|instance| instance.len()).max().unwrap_or(0);
 
-            let l_i_s = evaluate_lagrange_polynomials(
-                layouter,
-                &self.scalar_chip,
-                1 << k,
-                assigned_vk.domain.get_omega(),
-                (-max_rotation)..(max_instance_len as i32 + min_rotation.abs()),
-                &x,
-            )?;
 
-            instance_queries
-                .iter()
-                .map(|(column, rotation)| {
-                    if column.index() < nb_committed_instances {
-                        transcript.read_scalar(layouter)
-                    } else {
-                        let instances = assigned_instances[column.index() - nb_committed_instances];
-                        let offset = (max_rotation - rotation.0) as usize;
-                        inner_product(
-                            layouter,
-                            &self.scalar_chip,
-                            instances,
-                            &l_i_s[offset..offset + instances.len()],
-                        )
-                    }
-                })
-                .collect::<Result<Vec<_>, Error>>()?
-        };
 
-        let advice_evals = (0..cs.advice_queries().len())
-            .map(|_| transcript.read_scalar(layouter))
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let fixed_evals = (0..cs.fixed_queries().len())
-            .map(|_| transcript.read_scalar(layouter))
-            .collect::<Result<Vec<_>, _>>()?;
 
-        let vanishing = vanishing.evaluate_after_x(layouter, &mut transcript)?;
 
-        let permutations_common =
-            evaluate_permutation_common(layouter, &mut transcript, cs.permutation().columns.len())?;
 
-        let permutations_evaluated = permutations.evaluate(layouter, &mut transcript)?;
 
-        let lookups_evaluated = lookups
-            .into_iter()
-            .map(|lookup| lookup.evaluate(layouter, &mut transcript))
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        let trashcans_evaluated = trashcans
-            .into_iter()
-            .map(|trash| trash.evaluate(layouter, &mut transcript))
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        // This check ensures the circuit is satisfied so long as the polynomial
-        // commitments open to the correct values.
-        let vanishing = {
-            let blinding_factors = cs.blinding_factors();
 
-            let l_evals = evaluate_lagrange_polynomials(
-                layouter,
-                &self.scalar_chip,
-                1 << k,
-                assigned_vk.domain.get_omega(),
-                (-((blinding_factors + 1) as i32))..1,
-                &x,
-            )?;
-            assert_eq!(l_evals.len(), 2 + blinding_factors);
-            let l_last = l_evals[0].clone();
-            let l_blind = sum::<S::F>(layouter, &self.scalar_chip, &l_evals[1..=blinding_factors])?;
-            let l_0 = l_evals[1 + blinding_factors].clone();
 
-            // Compute the expected value of h(x)
-            let expressions = {
-                let evaluated_gate_ids = {
-                    let mut ids = vec![];
-                    for gate in cs.gates().iter() {
-                        for poly in gate.polynomials().iter() {
-                            ids.push(eval_expression::<S>(
-                                layouter,
-                                &self.scalar_chip,
-                                &advice_evals,
-                                &fixed_evals,
-                                &instance_evals,
-                                poly,
-                            )?)
-                        }
-                    }
-                    ids
-                };
-                let evaluated_perm_ids = permutation_expressions(
-                    layouter,
-                    &self.scalar_chip,
-                    cs,
-                    &permutations_evaluated,
-                    &permutations_common,
-                    &advice_evals,
-                    &fixed_evals,
-                    &instance_evals,
-                    &l_0,
-                    &l_last,
-                    &l_blind,
-                    &beta,
-                    &gamma,
-                    &x,
-                )?;
 
-                let evaluated_lookup_ids = cs
-                    .lookups()
-                    .iter()
-                    .enumerate()
-                    .map(|(index, _)| {
-                        lookup_expressions(
-                            layouter,
-                            &self.scalar_chip,
-                            &lookups_evaluated[index],
-                            cs.lookups()[index].input_expressions(),
-                            cs.lookups()[index].table_expressions(),
-                            &advice_evals,
-                            &fixed_evals,
-                            &instance_evals,
-                            &l_0,
-                            &l_last,
-                            &l_blind,
-                            &theta,
-                            &beta,
-                            &gamma,
-                        )
-                    })
-                    .collect::<Result<Vec<Vec<_>>, Error>>()?
-                    .concat();
 
-                let evaluated_trashcan_ids = cs
-                    .trashcans()
-                    .iter()
-                    .enumerate()
-                    .map(|(index, _)| {
-                        trash_expressions(
-                            layouter,
-                            &self.scalar_chip,
-                            &trashcans_evaluated[index],
-                            cs.trashcans()[index].selector(),
-                            cs.trashcans()[index].constraint_expressions(),
-                            &advice_evals,
-                            &fixed_evals,
-                            &instance_evals,
-                            &trash_challenge,
-                        )
-                    })
-                    .collect::<Result<Vec<Vec<_>>, Error>>()?
-                    .concat();
 
-                std::iter::empty()
-                    // Evaluate the circuit using the custom gates provided
-                    .chain(evaluated_gate_ids)
-                    .chain(evaluated_perm_ids)
-                    .chain(evaluated_lookup_ids)
-                    .chain(evaluated_trashcan_ids)
-                    .collect::<Vec<_>>()
-            };
-            let splitting_factor =
-                ArithInstructions::pow(&self.scalar_chip, layouter, &x, (1 << k) - 1)?;
-            let xn = self.scalar_chip.mul(layouter, &x, &splitting_factor, None)?;
-            vanishing.verify(
-                layouter,
-                &self.scalar_chip,
-                &expressions,
-                &y,
-                &xn,
-                &splitting_factor,
-            )
-        }?;
 
-        let one = AssignedBoundedScalar::<S::F>::one(layouter, &self.scalar_chip)?;
-        let omega = assigned_vk.domain.get_omega();
-        let omega_inv = omega.invert().unwrap();
-        let omega_last = omega_inv.pow([cs.blinding_factors() as u64 + 1]);
-        let x_next = self.scalar_chip.mul_by_constant(layouter, &x, omega)?;
-        let x_prev = self.scalar_chip.mul_by_constant(layouter, &x, omega_inv)?;
-        let x_last = self.scalar_chip.mul_by_constant(layouter, &x, omega_last)?;
 
-        // Gets the evaluation point for a query at the given rotation.
-        let get_point = |rotation: &Rotation| -> &AssignedNative<S::F> {
-            match rotation.0 {
-                -1 => &x_prev,
-                0 => &x,
-                1 => &x_next,
-                _ => panic!("We do not support other rotations"),
-            }
-        };
 
-        let queries = iter::empty()
-            .chain(cs.instance_queries().iter().enumerate().filter_map(
-                |(query_index, &(column, rot))| {
-                    if column.index() < nb_committed_instances {
-                        Some(VerifierQuery::<S>::new_fixed(
-                            &one,
-                            get_point(&rot),
-                            assigned_committed_instances[column.index()].0,
-                            &instance_evals[query_index],
-                        ))
-                    } else {
-                        None
-                    }
-                },
-            ))
-            .chain(
-                cs.advice_queries().iter().enumerate().map(|(query_index, &(column, rot))| {
-                    VerifierQuery::<S>::new(
-                        &one,
-                        get_point(&rot),
-                        &advice_commitments[column.index()],
-                        &advice_evals[query_index],
-                    )
-                }),
-            )
-            .chain((permutations_evaluated).queries(&one, &x, &x_next, &x_last))
-            .chain(
-                (lookups_evaluated.iter())
-                    .flat_map(|lookup| lookup.queries(&one, &x, &x_next, &x_prev)),
-            )
-            .chain(trashcans_evaluated.iter().flat_map(|trash| trash.queries(&one, &x)))
-            .chain(
-                cs.fixed_queries().iter().enumerate().map(|(query_index, &(col, rot))| {
-                    VerifierQuery::new_fixed(
-                        &one,
-                        get_point(&rot),
-                        &assigned_vk.fixed_commitment_name(col.index()),
-                        &fixed_evals[query_index],
-                    )
-                }),
-            )
-            .chain(
-                permutations_common.queries(
-                    &(0..cs.permutation().columns.len())
-                        .map(|i| assigned_vk.perm_commitment_name(i))
-                        .collect::<Vec<_>>(),
-                    &one,
-                    &x,
-                ),
-            )
-            .chain(vanishing.queries(&one, &x));
 
-        // We are now convinced the circuit is satisfied so long as the
-        // polynomial commitments open to the correct values, which is true as long
-        // as the following accumulator passes the invariant.
-        let multiopen_check = kzg::multi_prepare::<_, S>(
-            layouter,
-            #[cfg(feature = "truncated-challenges")]
-            &self.curve_chip,
-            &self.scalar_chip,
-            &mut transcript,
-            queries,
-        )?;
 
-        Ok(multiopen_check)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Prepares a plonk proof into a PCS instance that can be finalized or
     /// batched. It is responsibility of the verifier to check the validity of
@@ -637,24 +637,24 @@ impl<S: SelfEmulation> VerifierGadget<S> {
         assigned_committed_instances: &[(&str, S::AssignedPoint)], // (name, com)
         assigned_instances: &[&[AssignedNative<S::F>]],
         proof: Value<Vec<u8>>,
-    ) -> Result<AssignedAccumulator<S>, Error> {
-        let (trace, transcript) = self.parse_trace(
-            layouter,
-            assigned_vk,
-            assigned_committed_instances,
-            assigned_instances,
-            proof,
-        )?;
+    ) -> Result<AssignedAccumulator<S>, Error> { unreachable!() 
 
-        self.verify_algebraic_constraints(
-            layouter,
-            assigned_vk,
-            trace,
-            assigned_committed_instances,
-            assigned_instances,
-            transcript,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -140,56 +140,56 @@ struct AttributeArgs {
 }
 
 impl AttributeArgs {
-  fn try_parse_attr_single(&mut self, attr: &Attribute) -> syn::Result<bool> {
-    if !attr.path().is_ident("test_log") {
-      return Ok(false)
-    }
+  fn try_parse_attr_single(&mut self, attr: &Attribute) -> syn::Result<bool> { unreachable!() 
 
-    let nested_meta = attr.parse_args_with(Meta::parse)?;
-    let name_value = if let Meta::NameValue(name_value) = nested_meta {
-      name_value
-    } else {
-      return Err(syn::Error::new_spanned(
-        &nested_meta,
-        "Expected NameValue syntax, e.g. 'default_log_filter = \"debug\"'.",
-      ))
-    };
 
-    let ident = if let Some(ident) = name_value.path.get_ident() {
-      ident
-    } else {
-      return Err(syn::Error::new_spanned(
-        &name_value.path,
-        "Expected NameValue syntax, e.g. 'default_log_filter = \"debug\"'.",
-      ))
-    };
 
-    let arg_ref = if ident == "default_log_filter" {
-      &mut self.default_log_filter
-    } else {
-      return Err(syn::Error::new_spanned(
-        &name_value.path,
-        "Unrecognized attribute, see documentation for details.",
-      ))
-    };
 
-    if let Expr::Lit(lit) = &name_value.value {
-      if let Lit::Str(lit_str) = &lit.lit {
-        *arg_ref = Some(Cow::from(lit_str.value()));
-      }
-    }
 
-    // If we couldn't parse the value on the right-hand side because it was some
-    // unexpected type, e.g. #[test_log::log(default_log_filter=10)], return an error.
-    if arg_ref.is_none() {
-      return Err(syn::Error::new_spanned(
-        &name_value.value,
-        "Failed to parse value, expected a string",
-      ))
-    }
 
-    Ok(true)
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 
@@ -216,69 +216,69 @@ fn expand_logging_init(attribute_args: &AttributeArgs) -> Tokens {
 }
 
 #[cfg(not(all(feature = "log", not(feature = "trace"))))]
-fn expand_logging_init(_attribute_args: &AttributeArgs) -> Tokens {
-  quote! {}
+fn expand_logging_init(_attribute_args: &AttributeArgs) -> Tokens { unreachable!() 
+
 }
 
 /// Expand the initialization code for the `tracing` crate.
 #[cfg(feature = "trace")]
-fn expand_tracing_init(attribute_args: &AttributeArgs) -> Tokens {
-  let env_filter = if let Some(default_log_filter) = &attribute_args.default_log_filter {
-    quote! {
-      ::test_log::tracing_subscriber::EnvFilter::builder()
-        .with_default_directive(
-          #default_log_filter
-            .parse()
-            .expect("test-log: default_log_filter must be valid")
-        )
-        .from_env_lossy()
-    }
-  } else {
-    quote! {
-      ::test_log::tracing_subscriber::EnvFilter::builder()
-        .with_default_directive(
-          ::test_log::tracing_subscriber::filter::LevelFilter::INFO.into()
-        )
-        .from_env_lossy()
-    }
-  };
+fn expand_tracing_init(attribute_args: &AttributeArgs) -> Tokens { unreachable!() 
 
-  quote! {
-    {
-      let __internal_event_filter = {
-        use ::test_log::tracing_subscriber::fmt::format::FmtSpan;
 
-        match ::std::env::var_os("RUST_LOG_SPAN_EVENTS") {
-          Some(mut value) => {
-            value.make_ascii_lowercase();
-            let value = value.to_str().expect("test-log: RUST_LOG_SPAN_EVENTS must be valid UTF-8");
-            value
-              .split(",")
-              .map(|filter| match filter.trim() {
-                "new" => FmtSpan::NEW,
-                "enter" => FmtSpan::ENTER,
-                "exit" => FmtSpan::EXIT,
-                "close" => FmtSpan::CLOSE,
-                "active" => FmtSpan::ACTIVE,
-                "full" => FmtSpan::FULL,
-                _ => panic!("test-log: RUST_LOG_SPAN_EVENTS must contain filters separated by `,`.\n\t\
-                  For example: `active` or `new,close`\n\t\
-                  Supported filters: new, enter, exit, close, active, full\n\t\
-                  Got: {}", value),
-              })
-              .fold(FmtSpan::NONE, |acc, filter| filter | acc)
-          },
-          None => FmtSpan::NONE,
-        }
-      };
 
-      let _ = ::test_log::tracing_subscriber::FmtSubscriber::builder()
-        .with_env_filter(#env_filter)
-        .with_span_events(__internal_event_filter)
-        .with_writer(::test_log::tracing_subscriber::fmt::TestWriter::with_stderr)
-        .try_init();
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "trace"))]

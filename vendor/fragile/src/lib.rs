@@ -126,11 +126,11 @@ pub struct StackToken(PhantomData<*const ()>);
 impl StackToken {
     /// Stack tokens must only be created on the stack.
     #[doc(hidden)]
-    pub unsafe fn __private_new() -> StackToken {
-        // we place a const pointer in there to get a type
-        // that is neither Send nor Sync.
-        StackToken(PhantomData)
-    }
+    pub unsafe fn __private_new() -> StackToken { unreachable!() 
+
+
+
+}
 }
 
 /// Crates a token on the stack with a certain name for semi-sticky.

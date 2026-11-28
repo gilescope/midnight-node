@@ -48,29 +48,29 @@ impl<R, D> Reader<R, D> {
     }
 
     /// Sets `self` to stop after the first decoded frame.
-    pub fn set_single_frame(&mut self) {
-        self.single_frame = true;
-    }
+    pub fn set_single_frame(&mut self) { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying operation.
-    pub fn operation_mut(&mut self) -> &mut D {
-        &mut self.operation
-    }
+    pub fn operation_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying reader.
-    pub fn reader_mut(&mut self) -> &mut R {
-        &mut self.reader
-    }
+    pub fn reader_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying reader.
-    pub fn reader(&self) -> &R {
-        &self.reader
-    }
+    pub fn reader(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns the inner reader.
-    pub fn into_inner(self) -> R {
-        self.reader
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
     /// Flush any internal buffer.
     ///
@@ -78,9 +78,9 @@ impl<R, D> Reader<R, D> {
     pub fn flush(&mut self, output: &mut [u8]) -> io::Result<usize>
     where
         D: Operation,
-    {
-        self.operation.flush(&mut OutBuffer::around(output))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<R, D> Reader<R, D>
@@ -105,50 +105,50 @@ where
     /// This is a no-op if the current frame is already complete, or if no
     /// frame has been started yet, so it will not read from the underlying
     /// reader in those cases.
-    pub fn finish_frame(&mut self) -> io::Result<()> {
-        // Only pull on the reader if zstd is actually waiting for the rest of
-        // a frame. Otherwise this could block on a stream - a socket, say -
-        // that has nothing more to give.
-        if !self.started
-            || self.finished_frame
-            || !matches!(self.state, State::Reading)
-        {
-            return Ok(());
-        }
+    pub fn finish_frame(&mut self) -> io::Result<()> { unreachable!() 
 
-        loop {
-            let bytes_read = {
-                let input = fill_buf(&mut self.reader)?;
-                if input.is_empty() {
-                    return Ok(());
-                }
 
-                let mut src = InBuffer::around(input);
-                // No output space: zstd will only consume the input backing
-                // the output it has already handed us, and stops at the end of
-                // the frame rather than starting the next one.
-                let mut dst = OutBuffer::around(&mut [][..]);
 
-                let hint = self.operation.run(&mut src, &mut dst)?;
-                if hint == 0 {
-                    self.finished_frame = true;
-                    if self.single_frame {
-                        self.state = State::Finished;
-                    }
-                }
 
-                src.pos()
-            };
 
-            self.reader.consume(bytes_read);
 
-            // Either we reached the end of the frame, or we cannot make any
-            // more progress without somewhere to put the output.
-            if self.finished_frame || bytes_read == 0 {
-                return Ok(());
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 // Read and retry on Interrupted errors.
 fn fill_buf<R>(reader: &mut R) -> io::Result<&[u8]>

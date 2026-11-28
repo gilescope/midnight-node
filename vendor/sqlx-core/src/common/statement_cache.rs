@@ -43,9 +43,9 @@ impl<T> StatementCache<T> {
         self.inner.len()
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Removes the least recently used item from the cache.
     pub fn remove_lru(&mut self) -> Option<T> {
@@ -53,9 +53,9 @@ impl<T> StatementCache<T> {
     }
 
     /// Clear all cached statements from the cache.
-    pub fn clear(&mut self) {
-        self.inner.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// True if cache has a value for the given key.
     pub fn contains_key(&mut self, k: &str) -> bool {

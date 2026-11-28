@@ -12,28 +12,28 @@ pub struct UnescapedRoute {
 
 impl UnescapedRoute {
     /// Unescapes escaped brackets ('{{' or '}}') in a route.
-    pub fn new(mut inner: Vec<u8>) -> UnescapedRoute {
-        let mut escaped = Vec::new();
-        let mut i = 0;
+    pub fn new(mut inner: Vec<u8>) -> UnescapedRoute { unreachable!() 
 
-        while let Some(&c) = inner.get(i) {
-            if (c == b'{' && inner.get(i + 1) == Some(&b'{'))
-                || (c == b'}' && inner.get(i + 1) == Some(&b'}'))
-            {
-                inner.remove(i);
-                escaped.push(i);
-            }
 
-            i += 1;
-        }
 
-        UnescapedRoute { inner, escaped }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the character at the given index was escaped.
-    pub fn is_escaped(&self, i: usize) -> bool {
-        self.escaped.contains(&i)
-    }
+    pub fn is_escaped(&self, i: usize) -> bool { unreachable!() 
+
+}
 
     /// Replaces the characters in the given range.
     pub fn splice(
@@ -56,52 +56,52 @@ impl UnescapedRoute {
     }
 
     /// Appends another route to the end of this one.
-    pub fn append(&mut self, other: &UnescapedRoute) {
-        for i in &other.escaped {
-            self.escaped.push(self.inner.len() + i);
-        }
+    pub fn append(&mut self, other: &UnescapedRoute) { unreachable!() 
 
-        self.inner.extend_from_slice(&other.inner);
-    }
+
+
+
+
+}
 
     /// Truncates the route to the given length.
-    pub fn truncate(&mut self, to: usize) {
-        self.escaped.retain(|&x| x < to);
-        self.inner.truncate(to);
-    }
+    pub fn truncate(&mut self, to: usize) { unreachable!() 
+
+
+}
 
     /// Returns a reference to this route.
-    pub fn as_ref(&self) -> UnescapedRef<'_> {
-        UnescapedRef {
-            inner: &self.inner,
-            escaped: &self.escaped,
-            offset: 0,
-        }
-    }
+    pub fn as_ref(&self) -> UnescapedRef<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a reference to the unescaped slice.
-    pub fn unescaped(&self) -> &[u8] {
-        &self.inner
-    }
+    pub fn unescaped(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns the unescaped route.
-    pub fn into_unescaped(self) -> Vec<u8> {
-        self.inner
-    }
+    pub fn into_unescaped(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for UnescapedRoute {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UnescapedRoute {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(std::str::from_utf8(&self.inner).unwrap(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A reference to an `UnescapedRoute`.
@@ -115,70 +115,70 @@ pub struct UnescapedRef<'a> {
 
 impl<'a> UnescapedRef<'a> {
     /// Converts this reference into an owned route.
-    pub fn to_owned(self) -> UnescapedRoute {
-        let mut escaped = Vec::new();
-        for &i in self.escaped {
-            let i = i.checked_add_signed(self.offset);
+    pub fn to_owned(self) -> UnescapedRoute { unreachable!() 
 
-            match i {
-                Some(i) if i < self.inner.len() => escaped.push(i),
-                _ => {}
-            }
-        }
 
-        UnescapedRoute {
-            escaped,
-            inner: self.inner.to_owned(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the character at the given index was escaped.
-    pub fn is_escaped(&self, i: usize) -> bool {
-        if let Some(i) = i.checked_add_signed(-self.offset) {
-            return self.escaped.contains(&i);
-        }
+    pub fn is_escaped(&self, i: usize) -> bool { unreachable!() 
 
-        false
-    }
+
+
+
+
+}
 
     /// Slices the route with `start..`.
-    pub fn slice_off(&self, start: usize) -> UnescapedRef<'a> {
-        UnescapedRef {
-            inner: &self.inner[start..],
-            escaped: self.escaped,
-            offset: self.offset - (start as isize),
-        }
-    }
+    pub fn slice_off(&self, start: usize) -> UnescapedRef<'a> { unreachable!() 
+
+
+
+
+
+}
 
     /// Slices the route with `..end`.
-    pub fn slice_until(&self, end: usize) -> UnescapedRef<'a> {
-        UnescapedRef {
-            inner: &self.inner[..end],
-            escaped: self.escaped,
-            offset: self.offset,
-        }
-    }
+    pub fn slice_until(&self, end: usize) -> UnescapedRef<'a> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a reference to the unescaped slice.
-    pub fn unescaped(&self) -> &[u8] {
-        self.inner
-    }
+    pub fn unescaped(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a> std::ops::Deref for UnescapedRef<'a> {
     type Target = &'a [u8];
 
-    fn deref(&self) -> &Self::Target {
-        &self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for UnescapedRef<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("UnescapedRef")
-            .field("inner", &std::str::from_utf8(self.inner))
-            .field("escaped", &self.escaped)
-            .field("offset", &self.offset)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

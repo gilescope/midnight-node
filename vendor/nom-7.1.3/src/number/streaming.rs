@@ -30,15 +30,15 @@ use crate::traits::{
 pub fn be_u8<I, E: ParseError<I>>(input: I) -> IResult<I, u8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 1;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(1)))
-  } else {
-    let res = input.iter_elements().next().unwrap();
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian unsigned 2 bytes integer.
@@ -60,18 +60,18 @@ where
 pub fn be_u16<I, E: ParseError<I>>(input: I) -> IResult<I, u16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 2;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u16;
-    for byte in input.iter_elements().take(bound) {
-      res = (res << 8) + byte as u16;
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian unsigned 3 byte integer.
@@ -93,18 +93,18 @@ where
 pub fn be_u24<I, E: ParseError<I>>(input: I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 3;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u32;
-    for byte in input.iter_elements().take(bound) {
-      res = (res << 8) + byte as u32;
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian unsigned 4 bytes integer.
@@ -126,18 +126,18 @@ where
 pub fn be_u32<I, E: ParseError<I>>(input: I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 4;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u32;
-    for byte in input.iter_elements().take(bound) {
-      res = (res << 8) + byte as u32;
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian unsigned 8 bytes integer.
@@ -159,18 +159,18 @@ where
 pub fn be_u64<I, E: ParseError<I>>(input: I) -> IResult<I, u64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 8;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u64;
-    for byte in input.iter_elements().take(bound) {
-      res = (res << 8) + byte as u64;
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian unsigned 16 bytes integer.
@@ -191,18 +191,18 @@ where
 pub fn be_u128<I, E: ParseError<I>>(input: I) -> IResult<I, u128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 16;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u128;
-    for byte in input.iter_elements().take(bound) {
-      res = (res << 8) + byte as u128;
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 1 byte integer.
@@ -221,8 +221,8 @@ where
 pub fn be_i8<I, E: ParseError<I>>(input: I) -> IResult<I, i8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  be_u8.map(|x| x as i8).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a big endian signed 2 bytes integer.
@@ -241,8 +241,8 @@ where
 pub fn be_i16<I, E: ParseError<I>>(input: I) -> IResult<I, i16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  be_u16.map(|x| x as i16).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a big endian signed 3 bytes integer.
@@ -261,17 +261,17 @@ where
 pub fn be_i24<I, E: ParseError<I>>(input: I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  // Same as the unsigned version but we need to sign-extend manually here
-  be_u24
-    .map(|x| {
-      if x & 0x80_00_00 != 0 {
-        (x | 0xff_00_00_00) as i32
-      } else {
-        x as i32
-      }
-    })
-    .parse(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian signed 4 bytes integer.
@@ -290,8 +290,8 @@ where
 pub fn be_i32<I, E: ParseError<I>>(input: I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  be_u32.map(|x| x as i32).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a big endian signed 8 bytes integer.
@@ -311,8 +311,8 @@ where
 pub fn be_i64<I, E: ParseError<I>>(input: I) -> IResult<I, i64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  be_u64.map(|x| x as i64).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a big endian signed 16 bytes integer.
@@ -331,8 +331,8 @@ where
 pub fn be_i128<I, E: ParseError<I>>(input: I) -> IResult<I, i128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  be_u128.map(|x| x as i128).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes an unsigned 1 byte integer.
@@ -351,15 +351,15 @@ where
 pub fn le_u8<I, E: ParseError<I>>(input: I) -> IResult<I, u8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 1;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(1)))
-  } else {
-    let res = input.iter_elements().next().unwrap();
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian unsigned 2 bytes integer.
@@ -381,18 +381,18 @@ where
 pub fn le_u16<I, E: ParseError<I>>(input: I) -> IResult<I, u16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 2;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u16;
-    for (index, byte) in input.iter_indices().take(bound) {
-      res += (byte as u16) << (8 * index);
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian unsigned 3 bytes integer.
@@ -414,18 +414,18 @@ where
 pub fn le_u24<I, E: ParseError<I>>(input: I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 3;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u32;
-    for (index, byte) in input.iter_indices().take(bound) {
-      res += (byte as u32) << (8 * index);
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian unsigned 4 bytes integer.
@@ -447,18 +447,18 @@ where
 pub fn le_u32<I, E: ParseError<I>>(input: I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 4;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u32;
-    for (index, byte) in input.iter_indices().take(bound) {
-      res += (byte as u32) << (8 * index);
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian unsigned 8 bytes integer.
@@ -480,18 +480,18 @@ where
 pub fn le_u64<I, E: ParseError<I>>(input: I) -> IResult<I, u64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 8;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u64;
-    for (index, byte) in input.iter_indices().take(bound) {
-      res += (byte as u64) << (8 * index);
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian unsigned 16 bytes integer.
@@ -513,18 +513,18 @@ where
 pub fn le_u128<I, E: ParseError<I>>(input: I) -> IResult<I, u128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 16;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(bound - input.input_len())))
-  } else {
-    let mut res = 0u128;
-    for (index, byte) in input.iter_indices().take(bound) {
-      res += (byte as u128) << (8 * index);
-    }
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 1 byte integer.
@@ -543,8 +543,8 @@ where
 pub fn le_i8<I, E: ParseError<I>>(input: I) -> IResult<I, i8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  le_u8.map(|x| x as i8).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a little endian signed 2 bytes integer.
@@ -566,8 +566,8 @@ where
 pub fn le_i16<I, E: ParseError<I>>(input: I) -> IResult<I, i16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  le_u16.map(|x| x as i16).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a little endian signed 3 bytes integer.
@@ -589,17 +589,17 @@ where
 pub fn le_i24<I, E: ParseError<I>>(input: I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  // Same as the unsigned version but we need to sign-extend manually here
-  le_u24
-    .map(|x| {
-      if x & 0x80_00_00 != 0 {
-        (x | 0xff_00_00_00) as i32
-      } else {
-        x as i32
-      }
-    })
-    .parse(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a little endian signed 4 bytes integer.
@@ -621,8 +621,8 @@ where
 pub fn le_i32<I, E: ParseError<I>>(input: I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  le_u32.map(|x| x as i32).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a little endian signed 8 bytes integer.
@@ -644,8 +644,8 @@ where
 pub fn le_i64<I, E: ParseError<I>>(input: I) -> IResult<I, i64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  le_u64.map(|x| x as i64).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes a little endian signed 16 bytes integer.
@@ -667,8 +667,8 @@ where
 pub fn le_i128<I, E: ParseError<I>>(input: I) -> IResult<I, i128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  le_u128.map(|x| x as i128).parse(input)
+{ unreachable!() 
+
 }
 
 /// Recognizes an unsigned 1 byte integer
@@ -691,15 +691,15 @@ where
 pub fn u8<I, E: ParseError<I>>(input: I) -> IResult<I, u8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let bound: usize = 1;
-  if input.input_len() < bound {
-    Err(Err::Incomplete(Needed::new(1)))
-  } else {
-    let res = input.iter_elements().next().unwrap();
+{ unreachable!() 
 
-    Ok((input.slice(bound..), res))
-  }
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 2 bytes integer
@@ -731,15 +731,15 @@ where
 pub fn u16<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, u16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_u16,
-    crate::number::Endianness::Little => le_u16,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_u16,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_u16,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 3 byte integer
@@ -770,15 +770,15 @@ where
 pub fn u24<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_u24,
-    crate::number::Endianness::Little => le_u24,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_u24,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_u24,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 4 byte integer
@@ -809,15 +809,15 @@ where
 pub fn u32<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, u32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_u32,
-    crate::number::Endianness::Little => le_u32,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_u32,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_u32,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 8 byte integer
@@ -848,15 +848,15 @@ where
 pub fn u64<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, u64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_u64,
-    crate::number::Endianness::Little => le_u64,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_u64,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_u64,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an unsigned 16 byte integer
@@ -887,15 +887,15 @@ where
 pub fn u128<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, u128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_u128,
-    crate::number::Endianness::Little => le_u128,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_u128,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_u128,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 1 byte integer
@@ -918,8 +918,8 @@ where
 pub fn i8<I, E: ParseError<I>>(i: I) -> IResult<I, i8, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  u8.map(|x| x as i8).parse(i)
+{ unreachable!() 
+
 }
 
 /// Recognizes a signed 2 byte integer
@@ -950,15 +950,15 @@ where
 pub fn i16<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, i16, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_i16,
-    crate::number::Endianness::Little => le_i16,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_i16,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_i16,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 3 byte integer
@@ -989,15 +989,15 @@ where
 pub fn i24<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_i24,
-    crate::number::Endianness::Little => le_i24,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_i24,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_i24,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 4 byte integer
@@ -1028,15 +1028,15 @@ where
 pub fn i32<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, i32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_i32,
-    crate::number::Endianness::Little => le_i32,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_i32,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_i32,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 8 byte integer
@@ -1067,15 +1067,15 @@ where
 pub fn i64<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, i64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_i64,
-    crate::number::Endianness::Little => le_i64,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_i64,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_i64,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a signed 16 byte integer
@@ -1106,15 +1106,15 @@ where
 pub fn i128<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, i128, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_i128,
-    crate::number::Endianness::Little => le_i128,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_i128,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_i128,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a big endian 4 bytes floating point number.
@@ -1135,11 +1135,11 @@ where
 pub fn be_f32<I, E: ParseError<I>>(input: I) -> IResult<I, f32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match be_u32(input) {
-    Err(e) => Err(e),
-    Ok((i, o)) => Ok((i, f32::from_bits(o))),
-  }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Recognizes a big endian 8 bytes floating point number.
@@ -1160,11 +1160,11 @@ where
 pub fn be_f64<I, E: ParseError<I>>(input: I) -> IResult<I, f64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match be_u64(input) {
-    Err(e) => Err(e),
-    Ok((i, o)) => Ok((i, f64::from_bits(o))),
-  }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Recognizes a little endian 4 bytes floating point number.
@@ -1185,11 +1185,11 @@ where
 pub fn le_f32<I, E: ParseError<I>>(input: I) -> IResult<I, f32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match le_u32(input) {
-    Err(e) => Err(e),
-    Ok((i, o)) => Ok((i, f32::from_bits(o))),
-  }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Recognizes a little endian 8 bytes floating point number.
@@ -1210,11 +1210,11 @@ where
 pub fn le_f64<I, E: ParseError<I>>(input: I) -> IResult<I, f64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match le_u64(input) {
-    Err(e) => Err(e),
-    Ok((i, o)) => Ok((i, f64::from_bits(o))),
-  }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Recognizes a 4 byte floating point number
@@ -1245,15 +1245,15 @@ where
 pub fn f32<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, f32, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_f32,
-    crate::number::Endianness::Little => le_f32,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_f32,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_f32,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes an 8 byte floating point number
@@ -1284,15 +1284,15 @@ where
 pub fn f64<I, E: ParseError<I>>(endian: crate::number::Endianness) -> fn(I) -> IResult<I, f64, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  match endian {
-    crate::number::Endianness::Big => be_f64,
-    crate::number::Endianness::Little => le_f64,
-    #[cfg(target_endian = "big")]
-    crate::number::Endianness::Native => be_f64,
-    #[cfg(target_endian = "little")]
-    crate::number::Endianness::Native => le_f64,
-  }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a hex-encoded integer.
@@ -1311,27 +1311,27 @@ where
 /// assert_eq!(parser(b"ggg"), Err(Err::Error((&b"ggg"[..], ErrorKind::IsA))));
 /// ```
 #[inline]
-pub fn hex_u32<'a, E: ParseError<&'a [u8]>>(input: &'a [u8]) -> IResult<&'a [u8], u32, E> {
-  let (i, o) = crate::bytes::streaming::is_a(&b"0123456789abcdefABCDEF"[..])(input)?;
+pub fn hex_u32<'a, E: ParseError<&'a [u8]>>(input: &'a [u8]) -> IResult<&'a [u8], u32, E> { unreachable!() 
 
-  // Do not parse more than 8 characters for a u32
-  let (parsed, remaining) = if o.len() <= 8 {
-    (o, i)
-  } else {
-    (&input[..8], &input[8..])
-  };
 
-  let res = parsed
-    .iter()
-    .rev()
-    .enumerate()
-    .map(|(k, &v)| {
-      let digit = v as char;
-      digit.to_digit(16).unwrap_or(0) << (k * 4)
-    })
-    .sum();
 
-  Ok((remaining, res))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a floating point number in text format and returns the corresponding part of the input.
@@ -1387,28 +1387,28 @@ where
   <T as InputIter>::Item: AsChar,
   T: InputTakeAtPosition,
   <T as InputTakeAtPosition>::Item: AsChar,
-{
-  alt((
-    |i: T| {
-      recognize_float::<_, E>(i.clone()).map_err(|e| match e {
-        crate::Err::Error(_) => crate::Err::Error(E::from_error_kind(i, ErrorKind::Float)),
-        crate::Err::Failure(_) => crate::Err::Failure(E::from_error_kind(i, ErrorKind::Float)),
-        crate::Err::Incomplete(needed) => crate::Err::Incomplete(needed),
-      })
-    },
-    |i: T| {
-      crate::bytes::streaming::tag_no_case::<_, _, E>("nan")(i.clone())
-        .map_err(|_| crate::Err::Error(E::from_error_kind(i, ErrorKind::Float)))
-    },
-    |i: T| {
-      crate::bytes::streaming::tag_no_case::<_, _, E>("inf")(i.clone())
-        .map_err(|_| crate::Err::Error(E::from_error_kind(i, ErrorKind::Float)))
-    },
-    |i: T| {
-      crate::bytes::streaming::tag_no_case::<_, _, E>("infinity")(i.clone())
-        .map_err(|_| crate::Err::Error(E::from_error_kind(i, ErrorKind::Float)))
-    },
-  ))(input)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes a floating point number in text format
@@ -1428,85 +1428,85 @@ where
   <T as InputTakeAtPosition>::Item: AsChar,
   T: for<'a> Compare<&'a [u8]>,
   T: AsBytes,
-{
-  let (i, sign) = sign(input.clone())?;
+{ unreachable!() 
 
-  //let (i, zeroes) = take_while(|c: <T as InputTakeAtPosition>::Item| c.as_char() == '0')(i)?;
-  let (i, zeroes) = match i.as_bytes().iter().position(|c| *c != b'0') {
-    Some(index) => i.take_split(index),
-    None => i.take_split(i.input_len()),
-  };
 
-  //let (i, mut integer) = digit0(i)?;
-  let (i, mut integer) = match i
-    .as_bytes()
-    .iter()
-    .position(|c| !(*c >= b'0' && *c <= b'9'))
-  {
-    Some(index) => i.take_split(index),
-    None => i.take_split(i.input_len()),
-  };
 
-  if integer.input_len() == 0 && zeroes.input_len() > 0 {
-    // keep the last zero if integer is empty
-    integer = zeroes.slice(zeroes.input_len() - 1..);
-  }
 
-  let (i, opt_dot) = opt(tag(&b"."[..]))(i)?;
-  let (i, fraction) = if opt_dot.is_none() {
-    let i2 = i.clone();
-    (i2, i.slice(..0))
-  } else {
-    // match number, trim right zeroes
-    let mut zero_count = 0usize;
-    let mut position = None;
-    for (pos, c) in i.as_bytes().iter().enumerate() {
-      if *c >= b'0' && *c <= b'9' {
-        if *c == b'0' {
-          zero_count += 1;
-        } else {
-          zero_count = 0;
-        }
-      } else {
-        position = Some(pos);
-        break;
-      }
-    }
 
-    let position = match position {
-      Some(p) => p,
-      None => return Err(Err::Incomplete(Needed::new(1))),
-    };
 
-    let index = if zero_count == 0 {
-      position
-    } else if zero_count == position {
-      position - zero_count + 1
-    } else {
-      position - zero_count
-    };
 
-    (i.slice(position..), i.slice(..index))
-  };
 
-  if integer.input_len() == 0 && fraction.input_len() == 0 {
-    return Err(Err::Error(E::from_error_kind(input, ErrorKind::Float)));
-  }
 
-  let i2 = i.clone();
-  let (i, e) = match i.as_bytes().iter().next() {
-    Some(b'e') => (i.slice(1..), true),
-    Some(b'E') => (i.slice(1..), true),
-    _ => (i, false),
-  };
 
-  let (i, exp) = if e {
-    cut(crate::character::streaming::i32)(i)?
-  } else {
-    (i2, 0)
-  };
 
-  Ok((i, (sign, integer, fraction, exp)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes floating point number in text format and returns a f32.
@@ -1538,29 +1538,29 @@ where
   <T as InputTakeAtPosition>::Item: AsChar,
   T: AsBytes,
   T: for<'a> Compare<&'a [u8]>,
-{
-  /*
-  let (i, (sign, integer, fraction, exponent)) = recognize_float_parts(input)?;
+{ unreachable!() 
 
-  let mut float: f32 = minimal_lexical::parse_float(
-    integer.as_bytes().iter(),
-    fraction.as_bytes().iter(),
-    exponent,
-  );
-  if !sign {
-    float = -float;
-  }
 
-  Ok((i, float))
-  */
-  let (i, s) = recognize_float_or_exceptions(input)?;
-  match s.parse_to() {
-    Some(f) => Ok((i, f)),
-    None => Err(crate::Err::Error(E::from_error_kind(
-      i,
-      crate::error::ErrorKind::Float,
-    ))),
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Recognizes floating point number in text format and returns a f64.
@@ -1592,29 +1592,29 @@ where
   <T as InputTakeAtPosition>::Item: AsChar,
   T: AsBytes,
   T: for<'a> Compare<&'a [u8]>,
-{
-  /*
-  let (i, (sign, integer, fraction, exponent)) = recognize_float_parts(input)?;
+{ unreachable!() 
 
-  let mut float: f64 = minimal_lexical::parse_float(
-    integer.as_bytes().iter(),
-    fraction.as_bytes().iter(),
-    exponent,
-  );
-  if !sign {
-    float = -float;
-  }
 
-  Ok((i, float))
-  */
-  let (i, s) = recognize_float_or_exceptions(input)?;
-  match s.parse_to() {
-    Some(f) => Ok((i, f)),
-    None => Err(crate::Err::Error(E::from_error_kind(
-      i,
-      crate::error::ErrorKind::Float,
-    ))),
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

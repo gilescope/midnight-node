@@ -762,8 +762,8 @@ fn gen_parsers(
 }
 
 #[cfg(feature = "raw-deprecated")]
-pub(crate) fn raw_deprecated() -> TokenStream {
-    quote! {}
+pub(crate) fn raw_deprecated() -> TokenStream { unreachable!() 
+
 }
 
 #[cfg(not(feature = "raw-deprecated"))]

@@ -20,9 +20,9 @@ trait UnzipOp<T>: Sync + Send {
     /// Reports whether this op may support indexed consumers.
     /// - e.g. true for `unzip` where the item count passed through directly.
     /// - e.g. false for `partition` where the sorting is not yet known.
-    fn indexable() -> bool {
-        false
-    }
+    fn indexable() -> bool { unreachable!() 
+
+}
 }
 
 /// Runs an unzip-like operation into default `ParallelExtend` collections.
@@ -79,13 +79,13 @@ where
     CB: Consumer<B>,
     A: Send,
     B: Send,
-{
-    let consumer = UnzipConsumer {
-        op: &Unzip,
-        left,
-        right,
-    };
-    pi.drive(consumer)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// An `UnzipOp` that splits a tuple directly into the two consumers.
@@ -118,8 +118,8 @@ where
     A: Default + Send + ParallelExtend<I::Item>,
     B: Default + Send + ParallelExtend<I::Item>,
     P: Fn(&I::Item) -> bool + Sync + Send,
-{
-    execute(pi, Partition { predicate })
+{ unreachable!() 
+
 }
 
 /// An `UnzipOp` that routes items depending on a predicate function.
@@ -139,13 +139,13 @@ where
     where
         FA: Folder<T>,
         FB: Folder<T>,
-    {
-        if (self.predicate)(&item) {
-            (left.consume(item), right)
-        } else {
-            (left, right.consume(item))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Partitions and maps the items of a parallel iterator into a pair of
@@ -160,8 +160,8 @@ where
     P: Fn(I::Item) -> Either<L, R> + Sync + Send,
     L: Send,
     R: Send,
-{
-    execute(pi, PartitionMap { predicate })
+{ unreachable!() 
+
 }
 
 /// An `UnzipOp` that routes items depending on how they are mapped `Either`.
@@ -182,12 +182,12 @@ where
     where
         FA: Folder<L>,
         FB: Folder<R>,
-    {
-        match (self.predicate)(item) {
-            Either::Left(item) => (left.consume(item), right),
-            Either::Right(item) => (left, right.consume(item)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// A fake iterator to intercept the `Consumer` for type `A`.
@@ -340,20 +340,20 @@ where
     CA: UnindexedConsumer<OP::Left>,
     CB: UnindexedConsumer<OP::Right>,
 {
-    fn split_off_left(&self) -> Self {
-        UnzipConsumer {
-            op: self.op,
-            left: self.left.split_off_left(),
-            right: self.right.split_off_left(),
-        }
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        UnzipReducer {
-            left: self.left.to_reducer(),
-            right: self.right.to_reducer(),
-        }
-    }
+
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+
+
+
+}
 }
 
 /// `Folder` that unzips into two other `Folder`s
@@ -434,9 +434,9 @@ where
     fn par_extend<I>(&mut self, pi: I)
     where
         I: IntoParallelIterator<Item = Either<L, R>>,
-    {
-        execute_into(&mut self.0, &mut self.1, pi.into_par_iter(), UnEither);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// An `UnzipOp` that routes items depending on their `Either` variant.
@@ -454,12 +454,12 @@ where
     where
         FL: Folder<L>,
         FR: Folder<R>,
-    {
-        match item {
-            Either::Left(item) => (left.consume(item), right),
-            Either::Right(item) => (left, right.consume(item)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B, FromA, FromB> FromParallelIterator<(A, B)> for (FromA, FromB)
@@ -472,10 +472,10 @@ where
     fn from_par_iter<I>(pi: I) -> Self
     where
         I: IntoParallelIterator<Item = (A, B)>,
-    {
-        let (a, b): (Collector<FromA>, Collector<FromB>) = pi.into_par_iter().unzip();
-        (a.result.unwrap(), b.result.unwrap())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<L, R, A, B> FromParallelIterator<Either<L, R>> for (A, B)
@@ -488,14 +488,14 @@ where
     fn from_par_iter<I>(pi: I) -> Self
     where
         I: IntoParallelIterator<Item = Either<L, R>>,
-    {
-        fn identity<T>(x: T) -> T {
-            x
-        }
+    { unreachable!() 
 
-        let (a, b): (Collector<A>, Collector<B>) = pi.into_par_iter().partition_map(identity);
-        (a.result.unwrap(), b.result.unwrap())
-    }
+
+
+
+
+
+}
 }
 
 /// Shim to implement a one-time `ParallelExtend` using `FromParallelIterator`.
@@ -504,9 +504,9 @@ struct Collector<FromT> {
 }
 
 impl<FromT> Default for Collector<FromT> {
-    fn default() -> Self {
-        Collector { result: None }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, FromT> ParallelExtend<T> for Collector<FromT>
@@ -517,8 +517,8 @@ where
     fn par_extend<I>(&mut self, pi: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        debug_assert!(self.result.is_none());
-        self.result = Some(pi.into_par_iter().collect());
-    }
+    { unreachable!() 
+
+
+}
 }

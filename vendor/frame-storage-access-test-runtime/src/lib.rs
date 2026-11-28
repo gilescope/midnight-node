@@ -108,61 +108,61 @@ impl<B: traits::Block> StorageAccessParams<B> {
 /// Only performs the storage access, this is used to benchmark the storage access cost.
 #[doc(hidden)]
 #[cfg(all(not(feature = "std"), feature = "runtime-benchmarks"))]
-pub fn proceed_storage_access<B: traits::Block>(mut params: &[u8]) {
-	let StorageAccessParams { state_root, storage_proof, payload, is_dry_run } =
-		StorageAccessParams::<B>::decode(&mut params)
-			.expect("Invalid arguments to `validate_block`.");
+pub fn proceed_storage_access<B: traits::Block>(mut params: &[u8]) { unreachable!() 
 
-	let db = storage_proof.into_memory_db();
-	let recorder = SizeOnlyRecorderProvider::<traits::HashingFor<B>>::default();
-	let cache_provider = CacheProvider::new();
-	let backend = TrieBackendBuilder::new_with_cache(db, state_root, cache_provider)
-		.with_recorder(recorder)
-		.build();
 
-	if is_dry_run {
-		return;
-	}
 
-	match payload {
-		StorageAccessPayload::Read(keys) => {
-			for (key, maybe_child_info) in keys {
-				match maybe_child_info {
-					Some(child_info) => {
-						let _ = backend
-							.child_storage(&child_info, key.as_ref())
-							.expect("Key not found")
-							.ok_or("Value unexpectedly empty");
-					},
-					None => {
-						let _ = backend
-							.storage(key.as_ref())
-							.expect("Key not found")
-							.ok_or("Value unexpectedly empty");
-					},
-				}
-			}
-		},
-		StorageAccessPayload::Write((changes, maybe_child_info)) => {
-			let delta = changes.iter().map(|(key, value)| (key.as_ref(), Some(value.as_ref())));
-			match maybe_child_info {
-				Some(child_info) => {
-					backend.child_storage_root(&child_info, delta, StateVersion::V1);
-				},
-				None => {
-					backend.storage_root(delta, StateVersion::V1);
-				},
-			}
-		},
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Wasm binary unwrapped. If built with `SKIP_WASM_BUILD`, the function panics.
 #[cfg(feature = "std")]
-pub fn wasm_binary_unwrap() -> &'static [u8] {
-	WASM_BINARY.expect(
-		"Development wasm binary is not available. Unset SKIP_WASM_BUILD and compile the runtime again.",
-	)
+pub fn wasm_binary_unwrap() -> &'static [u8] { unreachable!() 
+
+
+
 }
 
 #[cfg(enable_alloc_error_handler)]

@@ -17,11 +17,11 @@ struct JsonPathParser;
 /// # Errors
 ///
 /// Returns a variant of [JsonPathParserError] if the parsing operation failed.
-pub fn parse_json_path(jp_str: &str) -> Result<JsonPath, JsonPathParserError> {
-    JsonPathParser::parse(Rule::path, jp_str)?
-        .next()
-        .ok_or(parser_err(jp_str))
-        .and_then(parse_internal)
+pub fn parse_json_path(jp_str: &str) -> Result<JsonPath, JsonPathParserError> { unreachable!() 
+
+
+
+
 }
 
 /// Internal function takes care of the logic by parsing the operators and unrolling the string into the final result.
@@ -29,226 +29,226 @@ pub fn parse_json_path(jp_str: &str) -> Result<JsonPath, JsonPathParserError> {
 /// # Errors
 ///
 /// Returns a variant of [JsonPathParserError] if the parsing operation failed
-fn parse_internal(rule: Pair<Rule>) -> Result<JsonPath, JsonPathParserError> {
-    match rule.as_rule() {
-        Rule::path => rule
-            .into_inner()
-            .next()
-            .ok_or(parser_err("expected a Rule::path but found nothing"))
-            .and_then(parse_internal),
-        Rule::current => rule
-            .into_inner()
-            .next()
-            .map(parse_internal)
-            .unwrap_or(Ok(JsonPath::Empty))
-            .map(JsonPath::current),
-        Rule::chain => rule
-            .into_inner()
-            .map(parse_internal)
-            .collect::<Result<Vec<_>, _>>()
-            .map(JsonPath::Chain),
-        Rule::root => Ok(JsonPath::Root),
-        Rule::wildcard => Ok(JsonPath::Wildcard),
-        Rule::descent => parse_key(down(rule)?)?
-            .map(JsonPath::Descent)
-            .ok_or(parser_err("expected a JsonPath::Descent but found nothing")),
-        Rule::descent_w => Ok(JsonPath::DescentW),
-        Rule::function => Ok(JsonPath::Fn(Function::Length)),
-        Rule::field => parse_key(down(rule)?)?
-            .map(JsonPath::Field)
-            .ok_or(parser_err("expected a JsonPath::Field but found nothing")),
-        Rule::index => parse_index(rule).map(JsonPath::Index),
-        _ => Err(ParserError(format!("{rule} did not match any 'Rule' "))),
-    }
+fn parse_internal(rule: Pair<Rule>) -> Result<JsonPath, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// parsing the rule 'key' with the structures either .key or .\['key'\]
-fn parse_key(rule: Pair<Rule>) -> Result<Option<String>, JsonPathParserError> {
-    let parsed_key = match rule.as_rule() {
-        Rule::key | Rule::key_unlim | Rule::string_qt => parse_key(down(rule)?),
-        Rule::key_lim | Rule::inner => Ok(Some(String::from(rule.as_str()))),
-        _ => Ok(None),
-    };
-    parsed_key
+fn parse_key(rule: Pair<Rule>) -> Result<Option<String>, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
 }
 
-fn parse_slice(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
-    let mut start = 0;
-    let mut end = 0;
-    let mut step = 1;
-    for in_pair in pairs {
-        match in_pair.as_rule() {
-            Rule::start_slice => start = in_pair.as_str().parse::<i32>().unwrap_or(start),
-            Rule::end_slice => end = in_pair.as_str().parse::<i32>().unwrap_or(end),
-            Rule::step_slice => step = down(in_pair)?.as_str().parse::<usize>().unwrap_or(step),
-            _ => (),
-        }
-    }
-    Ok(JsonPathIndex::Slice(start, end, step))
+fn parse_slice(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_unit_keys(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
-    let mut keys = vec![];
+fn parse_unit_keys(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
-    for pair in pairs {
-        keys.push(String::from(down(pair)?.as_str()));
-    }
-    Ok(JsonPathIndex::UnionKeys(keys))
+
+
+
+
+
 }
 
-fn number_to_value(number: &str) -> Result<Value, JsonPathParserError> {
-    match number
-        .parse::<i64>()
-        .ok()
-        .map(Value::from)
-        .or_else(|| number.parse::<f64>().ok().map(Value::from))
-    {
-        Some(value) => Ok(value),
-        None => Err(JsonPathParserError::ParserError(format!(
-            "Failed to parse {number} as either f64 or i64"
-        ))),
-    }
+fn number_to_value(number: &str) -> Result<Value, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_unit_indexes(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
-    let mut keys = vec![];
+fn parse_unit_indexes(pairs: Pairs<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
 
-    for pair in pairs {
-        keys.push(number_to_value(pair.as_str())?);
-    }
-    Ok(JsonPathIndex::UnionIndex(keys))
+
+
+
+
+
 }
 
-fn parse_chain_in_operand(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> {
-    let parsed_chain = match parse_internal(rule)? {
-        JsonPath::Chain(elems) => {
-            if elems.len() == 1 {
-                match elems.first() {
-                    Some(JsonPath::Index(JsonPathIndex::UnionKeys(keys))) => {
-                        Operand::val(Value::from(keys.clone()))
-                    }
-                    Some(JsonPath::Index(JsonPathIndex::UnionIndex(keys))) => {
-                        Operand::val(Value::from(keys.clone()))
-                    }
-                    Some(JsonPath::Field(f)) => {
-                        Operand::val(Value::Array(vec![Value::from(f.clone())]))
-                    }
-                    _ => Operand::Dynamic(Box::new(JsonPath::Chain(elems))),
-                }
-            } else {
-                Operand::Dynamic(Box::new(JsonPath::Chain(elems)))
-            }
-        }
-        jp => Operand::Dynamic(Box::new(jp)),
-    };
-    Ok(parsed_chain)
+fn parse_chain_in_operand(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_filter_index(pair: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
-    Ok(JsonPathIndex::Filter(parse_logic_or(pair.into_inner())?))
+fn parse_filter_index(pair: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
+
 }
 
-fn parse_logic_or(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> {
-    let mut expr: Option<FilterExpression> = None;
-    let error_message = format!("Failed to parse logical expression: {:?}", pairs);
-    for pair in pairs {
-        let next_expr = parse_logic_and(pair.into_inner())?;
-        match expr {
-            None => expr = Some(next_expr),
-            Some(e) => expr = Some(Or(Box::new(e), Box::new(next_expr))),
-        }
-    }
-    match expr {
-        Some(expr) => Ok(expr),
-        None => Err(JsonPathParserError::ParserError(error_message)),
-    }
+fn parse_logic_or(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_logic_and(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> {
-    let mut expr: Option<FilterExpression> = None;
-    let error_message = format!("Failed to parse logical `and` expression: {:?}", pairs,);
-    for pair in pairs {
-        let next_expr = parse_logic_not(pair.into_inner())?;
-        match expr {
-            None => expr = Some(next_expr),
-            Some(e) => expr = Some(And(Box::new(e), Box::new(next_expr))),
-        }
-    }
-    match expr {
-        Some(expr) => Ok(expr),
-        None => Err(JsonPathParserError::ParserError(error_message)),
-    }
+fn parse_logic_and(pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_logic_not(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> {
-    if let Some(rule) = pairs.peek().map(|x| x.as_rule()) {
-        match rule {
-            Rule::not => {
-                pairs.next().expect("unreachable in arithmetic: should have a value as pairs.peek() was Some(_)");
-                parse_logic_not(pairs)
-                    .map(|expr|Not(Box::new(expr)))
-            },
-            Rule::logic_atom => parse_logic_atom(pairs.next().expect("unreachable in arithmetic: should have a value as pairs.peek() was Some(_)").into_inner()),
-            x => Err(JsonPathParserError::UnexpectedRuleLogicError(x, pairs)),
-        }
-    } else {
-        Err(JsonPathParserError::UnexpectedNoneLogicError(pairs))
-    }
+fn parse_logic_not(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_logic_atom(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> {
-    if let Some(rule) = pairs.peek().map(|x| x.as_rule()) {
-        match rule {
-            Rule::logic_or => parse_logic_or(pairs.next().expect("unreachable in arithmetic: should have a value as pairs.peek() was Some(_)").into_inner()),
-            Rule::atom => {
-                let left: Operand = parse_atom(pairs.next().unwrap())?;
-                if pairs.peek().is_none() {
-                    Ok(FilterExpression::exists(left))
-                } else {
-                    let sign: FilterSign = FilterSign::new(pairs.next().expect("unreachable in arithmetic: should have a value as pairs.peek() was Some(_)").as_str());
-                    let right: Operand =
-                        parse_atom(pairs.next().expect("unreachable in arithemetic: should have a right side operand"))?;
-                    Ok(FilterExpression::Atom(left, sign, right))
-                }
-            }
-            x => Err(JsonPathParserError::UnexpectedRuleLogicError(x, pairs)),
-        }
-    } else {
-        Err(JsonPathParserError::UnexpectedNoneLogicError(pairs))
-    }
+fn parse_logic_atom(mut pairs: Pairs<Rule>) -> Result<FilterExpression, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_atom(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> {
-    let atom = down(rule.clone())?;
-    let parsed_atom = match atom.as_rule() {
-        Rule::number => Operand::Static(number_to_value(rule.as_str())?),
-        Rule::string_qt => Operand::Static(Value::from(down(atom)?.as_str())),
-        Rule::chain => parse_chain_in_operand(down(rule)?)?,
-        Rule::boolean => Operand::Static(rule.as_str().parse::<Value>()?),
-        _ => Operand::Static(Value::Null),
-    };
-    Ok(parsed_atom)
+fn parse_atom(rule: Pair<Rule>) -> Result<Operand, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_index(rule: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> {
-    let next = down(rule)?;
-    let parsed_index = match next.as_rule() {
-        Rule::unsigned => JsonPathIndex::Single(number_to_value(next.as_str())?),
-        Rule::slice => parse_slice(next.into_inner())?,
-        Rule::unit_indexes => parse_unit_indexes(next.into_inner())?,
-        Rule::unit_keys => parse_unit_keys(next.into_inner())?,
-        Rule::filter => parse_filter_index(down(next)?)?,
-        _ => JsonPathIndex::Single(number_to_value(next.as_str())?),
-    };
-    Ok(parsed_index)
+fn parse_index(rule: Pair<Rule>) -> Result<JsonPathIndex, JsonPathParserError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
-fn down(rule: Pair<Rule>) -> Result<Pair<Rule>, JsonPathParserError> {
-    let error_message = format!("Failed to get inner pairs for {:?}", rule);
-    match rule.into_inner().next() {
-        Some(rule) => Ok(rule.to_owned()),
-        None => Err(ParserError(error_message)),
-    }
+fn down(rule: Pair<Rule>) -> Result<Pair<Rule>, JsonPathParserError> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

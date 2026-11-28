@@ -38,16 +38,16 @@ pub trait Validator<B: BlockT>: Send + Sync {
 	) -> ValidationResult<B::Hash>;
 
 	/// Produce a closure for validating messages on a given topic.
-	fn message_expired<'a>(&'a self) -> Box<dyn FnMut(B::Hash, &[u8]) -> bool + 'a> {
-		Box::new(move |_topic, _data| false)
-	}
+	fn message_expired<'a>(&'a self) -> Box<dyn FnMut(B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
+
+}
 
 	/// Produce a closure for filtering egress messages.
 	fn message_allowed<'a>(
 		&'a self,
-	) -> Box<dyn FnMut(&PeerId, MessageIntent, &B::Hash, &[u8]) -> bool + 'a> {
-		Box::new(move |_who, _intent, _topic, _data| true)
-	}
+	) -> Box<dyn FnMut(&PeerId, MessageIntent, &B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
+
+}
 }
 
 /// Validation context. Allows reacting to incoming messages by sending out further messages.
@@ -93,17 +93,17 @@ impl<B: BlockT> Validator<B> for DiscardAll {
 		_context: &mut dyn ValidatorContext<B>,
 		_sender: &PeerId,
 		_data: &[u8],
-	) -> ValidationResult<B::Hash> {
-		ValidationResult::Discard
-	}
+	) -> ValidationResult<B::Hash> { unreachable!() 
 
-	fn message_expired<'a>(&'a self) -> Box<dyn FnMut(B::Hash, &[u8]) -> bool + 'a> {
-		Box::new(move |_topic, _data| true)
-	}
+}
+
+	fn message_expired<'a>(&'a self) -> Box<dyn FnMut(B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
+
+}
 
 	fn message_allowed<'a>(
 		&'a self,
-	) -> Box<dyn FnMut(&PeerId, MessageIntent, &B::Hash, &[u8]) -> bool + 'a> {
-		Box::new(move |_who, _intent, _topic, _data| false)
-	}
+	) -> Box<dyn FnMut(&PeerId, MessageIntent, &B::Hash, &[u8]) -> bool + 'a> { unreachable!() 
+
+}
 }

@@ -70,39 +70,39 @@ impl SchemaSettings {
     }
 
     /// Creates `SchemaSettings` that conform to [JSON Schema 2019-09](https://json-schema.org/specification-links.html#2019-09-formerly-known-as-draft-8).
-    pub fn draft2019_09() -> SchemaSettings {
-        SchemaSettings {
-            option_nullable: false,
-            option_add_null_type: true,
-            definitions_path: "#/definitions/".to_owned(),
-            meta_schema: Some("https://json-schema.org/draft/2019-09/schema".to_owned()),
-            visitors: Vec::default(),
-            inline_subschemas: false,
-        }
-    }
+    pub fn draft2019_09() -> SchemaSettings { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates `SchemaSettings` that conform to [OpenAPI 3.0](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md#schemaObject).
-    pub fn openapi3() -> SchemaSettings {
-        SchemaSettings {
-            option_nullable: true,
-            option_add_null_type: false,
-            definitions_path: "#/components/schemas/".to_owned(),
-            meta_schema: Some(
-                "https://spec.openapis.org/oas/3.0/schema/2019-04-02#/definitions/Schema"
-                    .to_owned(),
-            ),
-            visitors: vec![
-                Box::new(RemoveRefSiblings),
-                Box::new(ReplaceBoolSchemas {
-                    skip_additional_properties: true,
-                }),
-                Box::new(SetSingleExample {
-                    retain_examples: false,
-                }),
-            ],
-            inline_subschemas: false,
-        }
-    }
+    pub fn openapi3() -> SchemaSettings { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Modifies the `SchemaSettings` by calling the given function.
     ///
@@ -116,21 +116,21 @@ impl SchemaSettings {
     /// });
     /// let generator = settings.into_generator();
     /// ```
-    pub fn with(mut self, configure_fn: impl FnOnce(&mut Self)) -> Self {
-        configure_fn(&mut self);
-        self
-    }
+    pub fn with(mut self, configure_fn: impl FnOnce(&mut Self)) -> Self { unreachable!() 
+
+
+}
 
     /// Appends the given visitor to the list of [visitors](SchemaSettings::visitors) for these `SchemaSettings`.
-    pub fn with_visitor(mut self, visitor: impl Visitor + Debug + Clone + 'static) -> Self {
-        self.visitors.push(Box::new(visitor));
-        self
-    }
+    pub fn with_visitor(mut self, visitor: impl Visitor + Debug + Clone + 'static) -> Self { unreachable!() 
+
+
+}
 
     /// Creates a new [`SchemaGenerator`] using these settings.
-    pub fn into_generator(self) -> SchemaGenerator {
-        SchemaGenerator::new(self)
-    }
+    pub fn into_generator(self) -> SchemaGenerator { unreachable!() 
+
+}
 }
 
 /// The main type used to generate JSON Schemas.
@@ -157,31 +157,31 @@ pub struct SchemaGenerator {
 }
 
 impl Clone for SchemaGenerator {
-    fn clone(&self) -> Self {
-        Self {
-            settings: self.settings.clone(),
-            definitions: self.definitions.clone(),
-            pending_schema_ids: HashSet::new(),
-            schema_id_to_name: HashMap::new(),
-            used_schema_names: HashSet::new(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<SchemaSettings> for SchemaGenerator {
-    fn from(settings: SchemaSettings) -> Self {
-        settings.into_generator()
-    }
+    fn from(settings: SchemaSettings) -> Self { unreachable!() 
+
+}
 }
 
 impl SchemaGenerator {
     /// Creates a new `SchemaGenerator` using the given settings.
-    pub fn new(settings: SchemaSettings) -> SchemaGenerator {
-        SchemaGenerator {
-            settings,
-            ..Default::default()
-        }
-    }
+    pub fn new(settings: SchemaSettings) -> SchemaGenerator { unreachable!() 
+
+
+
+
+}
 
     /// Borrows the [`SchemaSettings`] being used by this `SchemaGenerator`.
     ///
@@ -202,14 +202,14 @@ impl SchemaGenerator {
     pub fn make_extensible(&self, _schema: &mut SchemaObject) {}
 
     #[deprecated = "Use `Schema::Bool(true)` instead"]
-    pub fn schema_for_any(&self) -> Schema {
-        Schema::Bool(true)
-    }
+    pub fn schema_for_any(&self) -> Schema { unreachable!() 
+
+}
 
     #[deprecated = "Use `Schema::Bool(false)` instead"]
-    pub fn schema_for_none(&self) -> Schema {
-        Schema::Bool(false)
-    }
+    pub fn schema_for_none(&self) -> Schema { unreachable!() 
+
+}
 
     /// Generates a JSON Schema for the type `T`, and returns either the schema itself or a `$ref` schema referencing `T`'s schema.
     ///
@@ -275,26 +275,26 @@ impl SchemaGenerator {
     ///
     /// The keys of the returned `Map` are the [schema names](JsonSchema::schema_name), and the values are the schemas
     /// themselves.
-    pub fn definitions(&self) -> &Map<String, Schema> {
-        &self.definitions
-    }
+    pub fn definitions(&self) -> &Map<String, Schema> { unreachable!() 
+
+}
 
     /// Mutably borrows the collection of all [referenceable](JsonSchema::is_referenceable) schemas that have been generated.
     ///
     /// The keys of the returned `Map` are the [schema names](JsonSchema::schema_name), and the values are the schemas
     /// themselves.
-    pub fn definitions_mut(&mut self) -> &mut Map<String, Schema> {
-        &mut self.definitions
-    }
+    pub fn definitions_mut(&mut self) -> &mut Map<String, Schema> { unreachable!() 
+
+}
 
     /// Returns the collection of all [referenceable](JsonSchema::is_referenceable) schemas that have been generated,
     /// leaving an empty map in its place.
     ///
     /// The keys of the returned `Map` are the [schema names](JsonSchema::schema_name), and the values are the schemas
     /// themselves.
-    pub fn take_definitions(&mut self) -> Map<String, Schema> {
-        std::mem::take(&mut self.definitions)
-    }
+    pub fn take_definitions(&mut self) -> Map<String, Schema> { unreachable!() 
+
+}
 
     /// Returns an iterator over the [visitors](SchemaSettings::visitors) being used by this `SchemaGenerator`.
     pub fn visitors_mut(&mut self) -> impl Iterator<Item = &mut dyn GenVisitor> {
@@ -306,21 +306,21 @@ impl SchemaGenerator {
     /// If `T`'s schema depends on any [referenceable](JsonSchema::is_referenceable) schemas, then this method will
     /// add them to the `SchemaGenerator`'s schema definitions and include them in the returned `SchemaObject`'s
     /// [`definitions`](../schema/struct.Metadata.html#structfield.definitions)
-    pub fn root_schema_for<T: ?Sized + JsonSchema>(&mut self) -> RootSchema {
-        let mut schema = self.json_schema_internal::<T>(T::schema_id()).into_object();
-        schema.metadata().title.get_or_insert_with(T::schema_name);
-        let mut root = RootSchema {
-            meta_schema: self.settings.meta_schema.clone(),
-            definitions: self.definitions.clone(),
-            schema,
-        };
+    pub fn root_schema_for<T: ?Sized + JsonSchema>(&mut self) -> RootSchema { unreachable!() 
 
-        for visitor in &mut self.settings.visitors {
-            visitor.visit_root_schema(&mut root)
-        }
 
-        root
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consumes `self` and generates a root JSON Schema for the type `T`.
     ///
@@ -349,30 +349,30 @@ impl SchemaGenerator {
     pub fn root_schema_for_value<T: ?Sized + Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<RootSchema, serde_json::Error> {
-        let mut schema = value
-            .serialize(crate::ser::Serializer {
-                generator: self,
-                include_title: true,
-            })?
-            .into_object();
+    ) -> Result<RootSchema, serde_json::Error> { unreachable!() 
 
-        if let Ok(example) = serde_json::to_value(value) {
-            schema.metadata().examples.push(example);
-        }
 
-        let mut root = RootSchema {
-            meta_schema: self.settings.meta_schema.clone(),
-            definitions: self.definitions.clone(),
-            schema,
-        };
 
-        for visitor in &mut self.settings.visitors {
-            visitor.visit_root_schema(&mut root)
-        }
 
-        Ok(root)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consumes `self` and generates a root JSON Schema for the given example value.
     ///
@@ -381,30 +381,30 @@ impl SchemaGenerator {
     pub fn into_root_schema_for_value<T: ?Sized + Serialize>(
         mut self,
         value: &T,
-    ) -> Result<RootSchema, serde_json::Error> {
-        let mut schema = value
-            .serialize(crate::ser::Serializer {
-                generator: &mut self,
-                include_title: true,
-            })?
-            .into_object();
+    ) -> Result<RootSchema, serde_json::Error> { unreachable!() 
 
-        if let Ok(example) = serde_json::to_value(value) {
-            schema.metadata().examples.push(example);
-        }
 
-        let mut root = RootSchema {
-            meta_schema: self.settings.meta_schema,
-            definitions: self.definitions,
-            schema,
-        };
 
-        for visitor in &mut self.settings.visitors {
-            visitor.visit_root_schema(&mut root)
-        }
 
-        Ok(root)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attemps to find the schema that the given `schema` is referencing.
     ///
@@ -431,23 +431,23 @@ impl SchemaGenerator {
     /// assert!(!dereferenced.unwrap().is_ref());
     /// assert_eq!(dereferenced, generator.definitions().get("MyStruct"));
     /// ```
-    pub fn dereference<'a>(&'a self, schema: &Schema) -> Option<&'a Schema> {
-        match schema {
-            Schema::Object(SchemaObject {
-                reference: Some(ref schema_ref),
-                ..
-            }) => {
-                let definitions_path = &self.settings().definitions_path;
-                if schema_ref.starts_with(definitions_path) {
-                    let name = &schema_ref[definitions_path.len()..];
-                    self.definitions.get(name)
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        }
-    }
+    pub fn dereference<'a>(&'a self, schema: &Schema) -> Option<&'a Schema> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn json_schema_internal<T: ?Sized + JsonSchema>(&mut self, id: Cow<'static, str>) -> Schema {
         struct PendingSchemaState<'a> {

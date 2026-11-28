@@ -20,10 +20,10 @@ pub struct UdsConnectInfo {
 impl Connected for tokio::net::UnixStream {
     type ConnectInfo = UdsConnectInfo;
 
-    fn connect_info(&self) -> Self::ConnectInfo {
-        UdsConnectInfo {
-            peer_addr: self.peer_addr().ok().map(Arc::new),
-            peer_cred: self.peer_cred().ok(),
-        }
-    }
+    fn connect_info(&self) -> Self::ConnectInfo { unreachable!() 
+
+
+
+
+}
 }

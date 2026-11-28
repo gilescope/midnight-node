@@ -35,18 +35,18 @@ pub trait Operation {
         &mut self,
         input: &[u8],
         output: &mut [u8],
-    ) -> io::Result<Status> {
-        let mut input = InBuffer::around(input);
-        let mut output = OutBuffer::around(output);
+    ) -> io::Result<Status> { unreachable!() 
 
-        let remaining = self.run(&mut input, &mut output)?;
 
-        Ok(Status {
-            remaining,
-            bytes_read: input.pos(),
-            bytes_written: output.pos(),
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Flushes any internal buffer, if any.
     ///
@@ -55,17 +55,17 @@ pub trait Operation {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        let _ = output;
-        Ok(0)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+}
 
     /// Prepares the operation for a new frame.
     ///
     /// This is hopefully cheaper than creating a new operation.
-    fn reinit(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn reinit(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Finishes the operation, writing any footer if necessary.
     ///
@@ -77,11 +77,11 @@ pub trait Operation {
         &mut self,
         output: &mut OutBuffer<'_, C>,
         finished_frame: bool,
-    ) -> io::Result<usize> {
-        let _ = output;
-        let _ = finished_frame;
-        Ok(0)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 }
 
 /// Dummy operation that just copies its input to the output.
@@ -92,25 +92,25 @@ impl Operation for NoOp {
         &mut self,
         input: &mut InBuffer<'_>,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        // Skip the prelude
-        let src = &input.src[input.pos..];
-        // Safe because `output.pos() <= output.dst.capacity()`.
-        let dst = unsafe { output.dst.as_mut_ptr().add(output.pos()) };
+    ) -> io::Result<usize> { unreachable!() 
 
-        // Ignore anything past the end
-        let len = usize::min(src.len(), output.dst.capacity());
-        let src = &src[..len];
 
-        // Safe because:
-        // * `len` is less than either of the two lengths
-        // * `src` and `dst` do not overlap because we have `&mut` to each.
-        unsafe { std::ptr::copy_nonoverlapping(src.as_ptr(), dst, len) };
-        input.set_pos(input.pos() + len);
-        unsafe { output.set_pos(output.pos() + len) };
 
-        Ok(0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Describes the result of an operation.
@@ -134,9 +134,9 @@ pub struct Decoder<'a> {
 
 impl Decoder<'static> {
     /// Creates a new decoder.
-    pub fn new() -> io::Result<Self> {
-        Self::with_dictionary(&[])
-    }
+    pub fn new() -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new decoder initialized with the given dictionary.
     pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> {
@@ -156,21 +156,21 @@ impl<'a> Decoder<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::DCtx::create();
-        context
-            .ref_ddict(dictionary.as_ddict())
-            .map_err(map_error_code)?;
-        Ok(Decoder { context })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets a decompression parameter for this decoder.
-    pub fn set_parameter(&mut self, parameter: DParameter) -> io::Result<()> {
-        self.context
-            .set_parameter(parameter)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    pub fn set_parameter(&mut self, parameter: DParameter) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Operation for Decoder<'_> {
@@ -187,19 +187,19 @@ impl Operation for Decoder<'_> {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        // To flush, we just offer no additional input.
-        self.run(&mut InBuffer::around(&[]), output)?;
+    ) -> io::Result<usize> { unreachable!() 
 
-        // We don't _know_ how much (decompressed data) there is still in buffer.
-        if output.pos() < output.dst.capacity() {
-            // We only know when there's none (the output buffer is not full).
-            Ok(0)
-        } else {
-            // Otherwise, pretend there's still "1 byte" remaining.
-            Ok(1)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn reinit(&mut self) -> io::Result<()> {
         self.context
@@ -231,9 +231,9 @@ pub struct Encoder<'a> {
 
 impl Encoder<'static> {
     /// Creates a new encoder.
-    pub fn new(level: i32) -> io::Result<Self> {
-        Self::with_dictionary(level, &[])
-    }
+    pub fn new(level: i32) -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new encoder initialized with the given dictionary.
     pub fn with_dictionary(level: i32, dictionary: &[u8]) -> io::Result<Self> {
@@ -258,21 +258,21 @@ impl<'a> Encoder<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::CCtx::create();
-        context
-            .ref_cdict(dictionary.as_cdict())
-            .map_err(map_error_code)?;
-        Ok(Encoder { context })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets a compression parameter for this encoder.
-    pub fn set_parameter(&mut self, parameter: CParameter) -> io::Result<()> {
-        self.context
-            .set_parameter(parameter)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    pub fn set_parameter(&mut self, parameter: CParameter) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the size of the input expected by zstd.
     ///
@@ -285,12 +285,12 @@ impl<'a> Encoder<'a> {
     pub fn set_pledged_src_size(
         &mut self,
         pledged_src_size: Option<u64>,
-    ) -> io::Result<()> {
-        self.context
-            .set_pledged_src_size(pledged_src_size)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> Operation for Encoder<'a> {
@@ -307,9 +307,9 @@ impl<'a> Operation for Encoder<'a> {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        self.context.flush_stream(output).map_err(map_error_code)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+}
 
     fn finish<C: WriteBuf + ?Sized>(
         &mut self,

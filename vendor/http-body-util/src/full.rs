@@ -60,18 +60,18 @@ where
     D: Buf,
 {
     /// Create an empty `Full`.
-    fn default() -> Self {
-        Full { data: None }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<D> From<Bytes> for Full<D>
 where
     D: Buf + From<Bytes>,
 {
-    fn from(bytes: Bytes) -> Self {
-        Full::new(D::from(bytes))
-    }
+    fn from(bytes: Bytes) -> Self { unreachable!() 
+
+}
 }
 
 impl<D> From<Vec<u8>> for Full<D>
@@ -87,9 +87,9 @@ impl<D> From<&'static [u8]> for Full<D>
 where
     D: Buf + From<&'static [u8]>,
 {
-    fn from(slice: &'static [u8]) -> Self {
-        Full::new(D::from(slice))
-    }
+    fn from(slice: &'static [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<D, B> From<Cow<'static, B>> for Full<D>
@@ -97,12 +97,12 @@ where
     D: Buf + From<&'static B> + From<B::Owned>,
     B: ToOwned + ?Sized,
 {
-    fn from(cow: Cow<'static, B>) -> Self {
-        match cow {
-            Cow::Borrowed(b) => Full::new(D::from(b)),
-            Cow::Owned(o) => Full::new(D::from(o)),
-        }
-    }
+    fn from(cow: Cow<'static, B>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D> From<String> for Full<D>

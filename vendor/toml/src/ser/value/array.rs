@@ -19,27 +19,27 @@ impl<'d> SerializeValueArray<'d> {
         dst: &'d mut String,
         style: Style,
         len: Option<usize>,
-    ) -> Result<Self, Error> {
-        dst.open_array()?;
-        Ok(Self {
-            dst,
-            seen_value: false,
-            style,
-            len,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    fn end(self) -> Result<&'d mut String, Error> {
-        if self.multiline_array() && self.seen_value {
-            self.dst.newline()?;
-        }
-        self.dst.close_array()?;
-        Ok(self.dst)
-    }
 
-    fn multiline_array(&self) -> bool {
-        self.style.multiline_array && 2 <= self.len.unwrap_or(usize::MAX)
-    }
+
+
+
+
+
+}
+
+    fn end(self) -> Result<&'d mut String, Error> { unreachable!() 
+
+
+
+
+
+}
+
+    fn multiline_array(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeSeq for SerializeValueArray<'d> {
@@ -49,27 +49,27 @@ impl<'d> serde_core::ser::SerializeSeq for SerializeValueArray<'d> {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        if self.multiline_array() {
-            self.dst.newline()?;
-            write!(self.dst, "    ")?;
-        } else {
-            if self.seen_value {
-                self.dst.val_sep()?;
-                self.dst.space()?;
-            }
-        }
-        self.seen_value = true;
-        value.serialize(super::ValueSerializer::with_style(self.dst, self.style))?;
-        if self.multiline_array() {
-            self.dst.val_sep()?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeTuple for SerializeValueArray<'d> {
@@ -79,13 +79,13 @@ impl<'d> serde_core::ser::SerializeTuple for SerializeValueArray<'d> {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        serde_core::ser::SerializeSeq::serialize_element(self, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        serde_core::ser::SerializeSeq::end(self)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeTupleStruct for SerializeValueArray<'d> {
@@ -95,13 +95,13 @@ impl<'d> serde_core::ser::SerializeTupleStruct for SerializeValueArray<'d> {
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        serde_core::ser::SerializeSeq::serialize_element(self, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        serde_core::ser::SerializeSeq::end(self)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 pub struct SerializeTupleVariant<'d> {
@@ -114,17 +114,17 @@ impl<'d> SerializeTupleVariant<'d> {
         variant: &'static str,
         len: usize,
         style: Style,
-    ) -> Result<Self, Error> {
-        dst.open_inline_table()?;
-        dst.space()?;
-        dst.key(variant)?;
-        dst.space()?;
-        dst.keyval_sep()?;
-        dst.space()?;
-        Ok(Self {
-            inner: SerializeValueArray::seq(dst, style, Some(len))?,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeTupleVariant for SerializeTupleVariant<'d> {
@@ -134,14 +134,14 @@ impl<'d> serde_core::ser::SerializeTupleVariant for SerializeTupleVariant<'d> {
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        serde_core::ser::SerializeSeq::serialize_element(&mut self.inner, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        let dst = self.inner.end()?;
-        dst.space()?;
-        dst.close_inline_table()?;
-        Ok(dst)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+}
 }

@@ -74,48 +74,48 @@ where
         dividend: &Assigned,
         divisor: BigUint,
         dividend_bound: Option<BigUint>,
-    ) -> Result<(Assigned, Assigned), Error> {
-        if divisor == BigUint::one() {
-            return Ok((
-                dividend.clone(),
-                self.assign_fixed(layouter, Assigned::Element::from(0))?,
-            ));
-        }
+    ) -> Result<(Assigned, Assigned), Error> { unreachable!() 
 
-        let max = (-Assigned::Element::from(1)).to_biguint();
-        let dividend_bound = dividend_bound.unwrap_or(max.clone());
-        assert!(divisor > BigUint::zero());
-        assert!(divisor <= dividend_bound);
-        assert!(
-            &divisor * (&dividend_bound / &divisor + BigUint::one()) <= max + BigUint::one(),
-            "div_rem: divisor * (dividend_bound / divisor + 1) exceeds the field modulus"
-        );
 
-        let (q, r) = dividend
-            .value()
-            .map(|v| {
-                let (q, r) = v.to_biguint().div_rem(&divisor);
-                (big_to_fe(q), big_to_fe(r))
-            })
-            .unzip();
 
-        let q_strict_bound = (dividend_bound / &divisor) + BigUint::one();
 
-        let r = self.assign_lower_than_fixed(layouter, r, &divisor)?;
-        let q = self.assign_lower_than_fixed(layouter, q, &q_strict_bound)?;
 
-        let sum = self.linear_combination(
-            layouter,
-            &[
-                (big_to_fe(divisor), q.clone()),
-                (Assigned::Element::from(1), r.clone()),
-            ],
-            Assigned::Element::from(0),
-        )?;
-        self.assert_equal(layouter, dividend, &sum)?;
 
-        Ok((q, r))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Integer modulo operation.
     ///
@@ -153,9 +153,9 @@ where
         input: &Assigned,
         modulus: BigUint,
         input_bound: Option<BigUint>,
-    ) -> Result<Assigned, Error> {
-        self.div_rem(layouter, input, modulus, input_bound).map(|(_, r)| r)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

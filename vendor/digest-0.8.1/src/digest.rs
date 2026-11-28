@@ -48,39 +48,39 @@ pub trait Digest {
 impl<D: Input + FixedOutput + Reset + Clone + Default> Digest for D {
     type OutputSize = <Self as FixedOutput>::OutputSize;
 
-    fn new() -> Self {
-        Self::default()
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn input<B: AsRef<[u8]>>(&mut self, data: B) {
-        Input::input(self, data);
-    }
+}
 
-    fn chain<B: AsRef<[u8]>>(self, data: B) -> Self where Self: Sized {
-        Input::chain(self, data)
-    }
+    fn input<B: AsRef<[u8]>>(&mut self, data: B) { unreachable!() 
 
-    fn result(self) -> GenericArray<u8, Self::OutputSize> {
-        self.fixed_result()
-    }
+}
 
-    fn result_reset(&mut self) -> GenericArray<u8, Self::OutputSize> {
-        let res = self.clone().fixed_result();
-        self.reset();
-        res
-    }
+    fn chain<B: AsRef<[u8]>>(self, data: B) -> Self where Self: Sized { unreachable!() 
 
-    fn reset(&mut self) {
-        <Self as Reset>::reset(self)
-    }
+}
 
-    fn output_size() -> usize {
-        Self::OutputSize::to_usize()
-    }
+    fn result(self) -> GenericArray<u8, Self::OutputSize> { unreachable!() 
 
-    fn digest(data: &[u8]) -> GenericArray<u8, Self::OutputSize> {
-        let mut hasher = Self::default();
-        Input::input(&mut hasher, data);
-        hasher.fixed_result()
-    }
+}
+
+    fn result_reset(&mut self) -> GenericArray<u8, Self::OutputSize> { unreachable!() 
+
+
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn output_size() -> usize { unreachable!() 
+
+}
+
+    fn digest(data: &[u8]) -> GenericArray<u8, Self::OutputSize> { unreachable!() 
+
+
+
+}
 }

@@ -41,9 +41,9 @@ impl<T, U, E> BoxCloneSyncService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + Clone + Send + Sync + 'static,
         S::Future: Send + 'static,
-    {
-        layer_fn(Self::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U, E> Service<T> for BoxCloneSyncService<T, U, E> {
@@ -94,7 +94,7 @@ where
 }
 
 impl<T, U, E> fmt::Debug for BoxCloneSyncService<T, U, E> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("BoxCloneSyncService").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

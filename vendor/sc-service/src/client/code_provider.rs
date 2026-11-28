@@ -78,21 +78,21 @@ where
 	/// Returns the `:code` (or `:pending_code`) for the given `block`.
 	///
 	/// This takes into account potential substitutes, but ignores overrides.
-	pub fn code_at_ignoring_overrides(&self, block: Block::Hash) -> sp_blockchain::Result<Vec<u8>> {
-		let state = self.backend.state_at(block, TrieCacheContext::Untrusted)?;
+	pub fn code_at_ignoring_overrides(&self, block: Block::Hash) -> sp_blockchain::Result<Vec<u8>> { unreachable!() 
 
-		let state_runtime_code =
-			sp_state_machine::backend::BackendRuntimeCode::new(&state, TryPendingCode::Yes);
-		let runtime_code =
-			state_runtime_code.runtime_code().map_err(sp_blockchain::Error::RuntimeCode)?;
 
-		self.maybe_override_code_internal(runtime_code, &state, block, true)
-			.and_then(|r| {
-				r.0.fetch_runtime_code().map(Into::into).ok_or_else(|| {
-					sp_blockchain::Error::Backend("Could not find `:code` in backend.".into())
-				})
-			})
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Maybe override the given `onchain_code`.
 	///

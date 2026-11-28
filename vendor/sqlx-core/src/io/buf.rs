@@ -31,12 +31,12 @@ impl BufExt for Bytes {
         Ok(v)
     }
 
-    fn get_bytes(&mut self, len: usize) -> Bytes {
-        let v = self.slice(..len);
-        self.advance(len);
+    fn get_bytes(&mut self, len: usize) -> Bytes { unreachable!() 
 
-        v
-    }
+
+
+
+}
 
     fn get_str_nul(&mut self) -> Result<String, Error> {
         self.get_bytes_nul().and_then(|bytes| {
@@ -46,13 +46,13 @@ impl BufExt for Bytes {
         })
     }
 
-    fn get_str(&mut self, len: usize) -> Result<String, Error> {
-        let v = from_utf8(&self[..len])
-            .map_err(|err| err_protocol!("{}", err))
-            .map(ToOwned::to_owned)?;
+    fn get_str(&mut self, len: usize) -> Result<String, Error> { unreachable!() 
 
-        self.advance(len);
 
-        Ok(v)
-    }
+
+
+
+
+
+}
 }

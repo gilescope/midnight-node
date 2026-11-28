@@ -106,16 +106,16 @@ where
     T: Eq + Hash,
 {
     #[must_use]
-    pub fn new() -> HashTrieSet<T> {
-        HashTrieSet {
-            map: HashTrieMap::new_with_hasher_and_ptr_kind(DefaultBuildHasher::default()),
-        }
-    }
+    pub fn new() -> HashTrieSet<T> { unreachable!() 
+
+
+
+}
 
     #[must_use]
-    pub fn new_with_degree(degree: u8) -> HashTrieSet<T> {
-        HashTrieSet::new_with_hasher_and_degree_and_ptr_kind(DefaultBuildHasher::default(), degree)
-    }
+    pub fn new_with_degree(degree: u8) -> HashTrieSet<T> { unreachable!() 
+
+}
 }
 
 impl<T> HashTrieSetSync<T>
@@ -123,16 +123,16 @@ where
     T: Eq + Hash,
 {
     #[must_use]
-    pub fn new_sync() -> HashTrieSetSync<T> {
-        HashTrieSet {
-            map: HashTrieMap::new_with_hasher_and_ptr_kind(DefaultBuildHasher::default()),
-        }
-    }
+    pub fn new_sync() -> HashTrieSetSync<T> { unreachable!() 
+
+
+
+}
 
     #[must_use]
-    pub fn new_with_degree_sync(degree: u8) -> HashTrieSetSync<T> {
-        HashTrieSet::new_with_hasher_and_degree_and_ptr_kind(DefaultBuildHasher::default(), degree)
-    }
+    pub fn new_with_degree_sync(degree: u8) -> HashTrieSetSync<T> { unreachable!() 
+
+}
 }
 
 impl<T, P, H: BuildHasher> HashTrieSet<T, P, H>
@@ -142,68 +142,68 @@ where
     P: SharedPointerKind,
 {
     #[must_use]
-    pub fn new_with_hasher_with_ptr_kind(hasher_builder: H) -> HashTrieSet<T, P, H> {
-        HashTrieSet { map: HashTrieMap::new_with_hasher_and_ptr_kind(hasher_builder) }
-    }
+    pub fn new_with_hasher_with_ptr_kind(hasher_builder: H) -> HashTrieSet<T, P, H> { unreachable!() 
+
+}
 
     #[must_use]
     pub fn new_with_hasher_and_degree_and_ptr_kind(
         hasher_builder: H,
         degree: u8,
-    ) -> HashTrieSet<T, P, H> {
-        HashTrieSet {
-            map: HashTrieMap::new_with_hasher_and_degree_and_ptr_kind(hasher_builder, degree),
-        }
-    }
+    ) -> HashTrieSet<T, P, H> { unreachable!() 
+
+
+
+}
 
     #[must_use]
-    pub fn insert(&self, v: T) -> HashTrieSet<T, P, H> {
-        HashTrieSet { map: self.map.insert(v, ()) }
-    }
+    pub fn insert(&self, v: T) -> HashTrieSet<T, P, H> { unreachable!() 
 
-    pub fn insert_mut(&mut self, v: T) {
-        self.map.insert_mut(v, ());
-    }
+}
+
+    pub fn insert_mut(&mut self, v: T) { unreachable!() 
+
+}
 
     #[must_use]
     pub fn remove<V: ?Sized>(&self, v: &V) -> HashTrieSet<T, P, H>
     where
         T: Borrow<V>,
         V: Hash + Eq,
-    {
-        HashTrieSet { map: self.map.remove(v) }
-    }
+    { unreachable!() 
+
+}
 
     pub fn remove_mut<V: ?Sized>(&mut self, v: &V) -> bool
     where
         T: Borrow<V>,
         V: Hash + Eq,
-    {
-        self.map.remove_mut(v)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
     pub fn get<V: ?Sized>(&self, v: &V) -> Option<&T>
     where
         T: Borrow<V>,
         V: Hash + Eq,
-    {
-        self.map.get_key_value(v).map(|(k, ())| k)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
     pub fn contains<V: ?Sized>(&self, v: &V) -> bool
     where
         T: Borrow<V>,
         V: Hash + Eq,
-    {
-        self.map.contains_key(v)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn is_disjoint<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool {
-        self.iter().all(|v| !other.contains(v))
-    }
+    pub fn is_disjoint<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
+
+}
 
     /// Test whether the two sets refer to the same content in memory.
     ///
@@ -212,40 +212,40 @@ where
     pub fn ptr_eq<PO: SharedPointerKind, HO: BuildHasher + Clone>(
         &self,
         other: &HashTrieSet<T, PO, HO>,
-    ) -> bool {
-        self.map.ptr_eq(&other.map)
-    }
+    ) -> bool { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn is_subset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool {
-        if self.ptr_eq(other) {
-            return true;
-        }
+    pub fn is_subset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
 
-        self.size() <= other.size() && self.iter().all(|v| other.contains(v))
-    }
 
-    #[must_use]
-    pub fn is_superset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool {
-        other.is_subset(self)
-    }
+
+
+
+}
 
     #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize {
-        self.map.size()
-    }
+    pub fn is_superset<HO: BuildHasher + Clone>(&self, other: &HashTrieSet<T, P, HO>) -> bool { unreachable!() 
+
+}
 
     #[must_use]
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.size() == 0
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
+
+    #[must_use]
+    #[inline]
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[allow(clippy::iter_without_into_iter)]
-    pub fn iter(&self) -> Iter<'_, T, P> {
-        self.map.keys()
-    }
+    pub fn iter(&self) -> Iter<'_, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P, H: BuildHasher> Clone for HashTrieSet<T, P, H>
@@ -254,9 +254,9 @@ where
     H: Clone,
     P: SharedPointerKind,
 {
-    fn clone(&self) -> HashTrieSet<T, P, H> {
-        HashTrieSet { map: self.map.clone() }
-    }
+    fn clone(&self) -> HashTrieSet<T, P, H> { unreachable!() 
+
+}
 }
 
 impl<T, P, H: BuildHasher> Default for HashTrieSet<T, P, H>
@@ -265,9 +265,9 @@ where
     H: Default + Clone,
     P: SharedPointerKind,
 {
-    fn default() -> HashTrieSet<T, P, H> {
-        HashTrieSet::new_with_hasher_with_ptr_kind(H::default())
-    }
+    fn default() -> HashTrieSet<T, P, H> { unreachable!() 
+
+}
 }
 
 impl<T: Eq, P, PO, H: BuildHasher> PartialEq<HashTrieSet<T, PO, H>> for HashTrieSet<T, P, H>
@@ -277,9 +277,9 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &HashTrieSet<T, PO, H>) -> bool {
-        self.map.eq(&other.map)
-    }
+    fn eq(&self, other: &HashTrieSet<T, PO, H>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq, P, H: BuildHasher> Eq for HashTrieSet<T, P, H>
@@ -296,21 +296,21 @@ where
     H: Clone,
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("{")?;
 
-        for v in self.iter() {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str("}")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P, H: BuildHasher> IntoIterator for &'a HashTrieSet<T, P, H>
@@ -322,9 +322,9 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T, P>;
 
-    fn into_iter(self) -> Iter<'a, T, P> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P, H> FromIterator<T> for HashTrieSet<T, P, H>
@@ -333,15 +333,15 @@ where
     H: BuildHasher + Clone + Default,
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> HashTrieSet<T, P, H> {
-        let mut set = HashTrieSet::new_with_hasher_with_ptr_kind(Default::default());
+    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> HashTrieSet<T, P, H> { unreachable!() 
 
-        for v in into_iter {
-            set.insert_mut(v);
-        }
 
-        set
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -358,9 +358,9 @@ pub mod serde {
         H: BuildHasher + Clone + Default,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            serializer.collect_seq(self)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P, H> Deserialize<'de> for HashTrieSet<T, P, H>
@@ -371,13 +371,13 @@ pub mod serde {
     {
         fn deserialize<D: Deserializer<'de>>(
             deserializer: D,
-        ) -> Result<HashTrieSet<T, P, H>, D::Error> {
-            deserializer.deserialize_seq(HashTrieSetVisitor {
-                _phantom_t: PhantomData,
-                _phantom_h: PhantomData,
-                _phantom_p: PhantomData,
-            })
-        }
+        ) -> Result<HashTrieSet<T, P, H>, D::Error> { unreachable!() 
+
+
+
+
+
+}
     }
 
     struct HashTrieSetVisitor<T, P, H> {
@@ -394,22 +394,22 @@ pub mod serde {
     {
         type Value = HashTrieSet<T, P, H>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a sequence")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<HashTrieSet<T, P, H>, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let mut set = HashTrieSet::new_with_hasher_with_ptr_kind(Default::default());
+        { unreachable!() 
 
-            while let Some(value) = seq.next_element()? {
-                set.insert_mut(value);
-            }
 
-            Ok(set)
-        }
+
+
+
+
+
+}
     }
 }
 

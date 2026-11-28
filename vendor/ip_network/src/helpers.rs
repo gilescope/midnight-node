@@ -1,5 +1,5 @@
-pub fn bit_length(number: u32) -> u8 {
-    32 - number.leading_zeros() as u8
+pub fn bit_length(number: u32) -> u8 { unreachable!() 
+
 }
 
 pub fn bite_mask(mask: u8) -> u32 {

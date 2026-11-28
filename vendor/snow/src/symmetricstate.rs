@@ -141,8 +141,8 @@ impl SymmetricState {
         self.inner = checkpoint;
     }
 
-    pub fn handshake_hash(&self) -> &[u8] {
-        let hash_len = self.hasher.hash_len();
-        &self.inner.h[..hash_len]
-    }
+    pub fn handshake_hash(&self) -> &[u8] { unreachable!() 
+
+
+}
 }

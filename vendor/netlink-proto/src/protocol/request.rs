@@ -32,7 +32,7 @@ where
     T: Debug,
     M: Debug,
 {
-    fn from(req: Request<T, M>) -> (NetlinkMessage<T>, SocketAddr, M) {
-        (req.message, req.destination, req.metadata)
-    }
+    fn from(req: Request<T, M>) -> (NetlinkMessage<T>, SocketAddr, M) { unreachable!() 
+
+}
 }

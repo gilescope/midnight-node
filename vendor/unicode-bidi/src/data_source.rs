@@ -40,7 +40,7 @@ pub trait BidiDataSource {
     /// (since this data is small and changes less often), and in part so that this method can be
     /// added without needing a breaking version bump.
     /// Override this method in your custom data source to prevent the use of hardcoded data.
-    fn bidi_matched_opening_bracket(&self, c: char) -> Option<BidiMatchedOpeningBracket> {
-        crate::char_data::bidi_matched_opening_bracket(c)
-    }
+    fn bidi_matched_opening_bracket(&self, c: char) -> Option<BidiMatchedOpeningBracket> { unreachable!() 
+
+}
 }

@@ -38,9 +38,9 @@ impl<A> Default for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
     /// Return an empty `ArrayString`
-    fn default() -> ArrayString<A> {
-        ArrayString::new()
-    }
+    fn default() -> ArrayString<A> { unreachable!() 
+
+}
 }
 
 impl<A> ArrayString<A>
@@ -100,11 +100,11 @@ impl<A> ArrayString<A>
     /// assert_eq!(string.len(), 3);
     /// assert_eq!(string.capacity(), 3);
     /// ```
-    pub fn from(s: &str) -> Result<Self, CapacityError<&str>> {
-        let mut arraystr = Self::new();
-        arraystr.try_push_str(s)?;
-        Ok(arraystr)
-    }
+    pub fn from(s: &str) -> Result<Self, CapacityError<&str>> { unreachable!() 
+
+
+
+}
 
     /// Create a new `ArrayString` from a byte string literal.
     ///
@@ -115,14 +115,14 @@ impl<A> ArrayString<A>
     ///
     /// let string = ArrayString::from_byte_string(b"hello world").unwrap();
     /// ```
-    pub fn from_byte_string(b: &A) -> Result<Self, Utf8Error> {
-        let len = str::from_utf8(b.as_slice())?.len();
-        debug_assert_eq!(len, A::CAPACITY);
-        Ok(ArrayString {
-            xs: MaybeUninitCopy::from(*b),
-            len: Index::from(A::CAPACITY),
-        })
-    }
+    pub fn from_byte_string(b: &A) -> Result<Self, Utf8Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the capacity of the `ArrayString`.
     ///
@@ -161,9 +161,9 @@ impl<A> ArrayString<A>
     ///
     /// assert_eq!(&string[..], "ab");
     /// ```
-    pub fn push(&mut self, c: char) {
-        self.try_push(c).unwrap();
-    }
+    pub fn push(&mut self, c: char) { unreachable!() 
+
+}
 
     /// Adds the given char to the end of the string.
     ///
@@ -183,20 +183,20 @@ impl<A> ArrayString<A>
     /// assert_eq!(&string[..], "ab");
     /// assert_eq!(overflow.unwrap_err().element(), 'c');
     /// ```
-    pub fn try_push(&mut self, c: char) -> Result<(), CapacityError<char>> {
-        let len = self.len();
-        unsafe {
-            let ptr = self.xs.ptr_mut().add(len);
-            let remaining_cap = self.capacity() - len;
-            match encode_utf8(c, ptr, remaining_cap) {
-                Ok(n) => {
-                    self.set_len(len + n);
-                    Ok(())
-                }
-                Err(_) => Err(CapacityError::new(c)),
-            }
-        }
-    }
+    pub fn try_push(&mut self, c: char) -> Result<(), CapacityError<char>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds the given string slice to the end of the string.
     ///
@@ -212,9 +212,9 @@ impl<A> ArrayString<A>
     ///
     /// assert_eq!(&string[..], "ad");
     /// ```
-    pub fn push_str(&mut self, s: &str) {
-        self.try_push_str(s).unwrap()
-    }
+    pub fn push_str(&mut self, s: &str) { unreachable!() 
+
+}
 
     /// Adds the given string slice to the end of the string.
     ///
@@ -265,17 +265,17 @@ impl<A> ArrayString<A>
     ///
     /// assert_eq!(s.pop(), None);
     /// ```
-    pub fn pop(&mut self) -> Option<char> {
-        let ch = match self.chars().rev().next() {
-            Some(ch) => ch,
-            None => return None,
-        };
-        let new_len = self.len() - ch.len_utf8();
-        unsafe {
-            self.set_len(new_len);
-        }
-        Some(ch)
-    }
+    pub fn pop(&mut self) -> Option<char> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Shortens this `ArrayString` to the specified length.
     ///
@@ -293,18 +293,18 @@ impl<A> ArrayString<A>
     /// string.truncate(4);
     /// assert_eq!(&string[..], "foo");
     /// ```
-    pub fn truncate(&mut self, new_len: usize) {
-        if new_len <= self.len() {
-            assert!(self.is_char_boundary(new_len));
-            unsafe { 
-                // In libstd truncate is called on the underlying vector,
-                // which in turns drops each element.
-                // As we know we don't have to worry about Drop,
-                // we can just set the length (a la clear.)
-                self.set_len(new_len);
-            }
-        }
-    }
+    pub fn truncate(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes a `char` from this `ArrayString` at a byte position and returns it.
     ///
@@ -323,29 +323,29 @@ impl<A> ArrayString<A>
     /// assert_eq!(s.remove(1), 'o');
     /// assert_eq!(s.remove(0), 'o');
     /// ```
-    pub fn remove(&mut self, idx: usize) -> char {
-        let ch = match self[idx..].chars().next() {
-            Some(ch) => ch,
-            None => panic!("cannot remove a char from the end of a string"),
-        };
+    pub fn remove(&mut self, idx: usize) -> char { unreachable!() 
 
-        let next = idx + ch.len_utf8();
-        let len = self.len();
-        unsafe {
-            ptr::copy(self.xs.ptr().add(next),
-                      self.xs.ptr_mut().add(idx),
-                      len - next);
-            self.set_len(len - (next - idx));
-        }
-        ch
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Make the string empty.
-    pub fn clear(&mut self) {
-        unsafe {
-            self.set_len(0);
-        }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Set the strings’s length.
     ///
@@ -360,9 +360,9 @@ impl<A> ArrayString<A>
     }
 
     /// Return a string slice of the whole `ArrayString`.
-    pub fn as_str(&self) -> &str {
-        self
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<A> Deref for ArrayString<A>
@@ -382,36 +382,36 @@ impl<A> DerefMut for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
     #[inline]
-    fn deref_mut(&mut self) -> &mut str {
-        unsafe {
-            let sl = slice::from_raw_parts_mut(self.xs.ptr_mut(), self.len.to_usize());
-            str::from_utf8_unchecked_mut(sl)
-        }
-    }
+    fn deref_mut(&mut self) -> &mut str { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A> PartialEq for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn eq(&self, rhs: &Self) -> bool {
-        **self == **rhs
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<A> PartialEq<str> for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn eq(&self, rhs: &str) -> bool {
-        &**self == rhs
-    }
+    fn eq(&self, rhs: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<A> PartialEq<ArrayString<A>> for str
     where A: Array<Item=u8> + Copy
 {
-    fn eq(&self, rhs: &ArrayString<A>) -> bool {
-        self == &**rhs
-    }
+    fn eq(&self, rhs: &ArrayString<A>) -> bool { unreachable!() 
+
+}
 }
 
 impl<A> Eq for ArrayString<A> 
@@ -421,9 +421,9 @@ impl<A> Eq for ArrayString<A>
 impl<A> Hash for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        (**self).hash(h)
-    }
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
+
+}
 }
 
 impl<A> Borrow<str> for ArrayString<A>
@@ -454,13 +454,13 @@ impl<A> fmt::Display for ArrayString<A>
 impl<A> fmt::Write for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        self.try_push(c).map_err(|_| fmt::Error)
-    }
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
 
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        self.try_push_str(s).map_err(|_| fmt::Error)
-    }
+}
+
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A> Clone for ArrayString<A>
@@ -469,19 +469,19 @@ impl<A> Clone for ArrayString<A>
     fn clone(&self) -> ArrayString<A> {
         *self
     }
-    fn clone_from(&mut self, rhs: &Self) {
-        // guaranteed to fit due to types matching.
-        self.clear();
-        self.try_push_str(rhs).ok();
-    }
+    fn clone_from(&mut self, rhs: &Self) { unreachable!() 
+
+
+
+}
 }
 
 impl<A> PartialOrd for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn partial_cmp(&self, rhs: &Self) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(&**rhs)
-    }
+    fn partial_cmp(&self, rhs: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
     fn lt(&self, rhs: &Self) -> bool { **self < **rhs }
     fn le(&self, rhs: &Self) -> bool { **self <= **rhs }
     fn gt(&self, rhs: &Self) -> bool { **self > **rhs }
@@ -491,9 +491,9 @@ impl<A> PartialOrd for ArrayString<A>
 impl<A> PartialOrd<str> for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn partial_cmp(&self, rhs: &str) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(rhs)
-    }
+    fn partial_cmp(&self, rhs: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
     fn lt(&self, rhs: &str) -> bool { &**self < rhs }
     fn le(&self, rhs: &str) -> bool { &**self <= rhs }
     fn gt(&self, rhs: &str) -> bool { &**self > rhs }
@@ -503,9 +503,9 @@ impl<A> PartialOrd<str> for ArrayString<A>
 impl<A> PartialOrd<ArrayString<A>> for str
     where A: Array<Item=u8> + Copy
 {
-    fn partial_cmp(&self, rhs: &ArrayString<A>) -> Option<cmp::Ordering> {
-        self.partial_cmp(&**rhs)
-    }
+    fn partial_cmp(&self, rhs: &ArrayString<A>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
     fn lt(&self, rhs: &ArrayString<A>) -> bool { self < &**rhs }
     fn le(&self, rhs: &ArrayString<A>) -> bool { self <= &**rhs }
     fn gt(&self, rhs: &ArrayString<A>) -> bool { self > &**rhs }
@@ -515,9 +515,9 @@ impl<A> PartialOrd<ArrayString<A>> for str
 impl<A> Ord for ArrayString<A>
     where A: Array<Item=u8> + Copy
 {
-    fn cmp(&self, rhs: &Self) -> cmp::Ordering {
-        (**self).cmp(&**rhs)
-    }
+    fn cmp(&self, rhs: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<A> FromStr for ArrayString<A>
@@ -525,9 +525,9 @@ impl<A> FromStr for ArrayString<A>
 {
     type Err = CapacityError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::from(s).map_err(CapacityError::simplify)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(feature="serde")]
@@ -537,9 +537,9 @@ impl<A> Serialize for ArrayString<A>
 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where S: Serializer
-    {
-        serializer.serialize_str(&*self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature="serde")]
@@ -549,34 +549,34 @@ impl<'de, A> Deserialize<'de> for ArrayString<A>
 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where D: Deserializer<'de>
-    {
-        use serde::de::{self, Visitor};
-        use std::marker::PhantomData;
+    { unreachable!() 
 
-        struct ArrayStringVisitor<A: Array<Item=u8>>(PhantomData<A>);
 
-        impl<'de, A: Copy + Array<Item=u8>> Visitor<'de> for ArrayStringVisitor<A> {
-            type Value = ArrayString<A>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                write!(formatter, "a string no more than {} bytes long", A::CAPACITY)
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-                where E: de::Error,
-            {
-                ArrayString::from(v).map_err(|_| E::invalid_length(v.len(), &self))
-            }
 
-            fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
-                where E: de::Error,
-            {
-                let s = str::from_utf8(v).map_err(|_| E::invalid_value(de::Unexpected::Bytes(v), &self))?;
 
-                ArrayString::from(s).map_err(|_| E::invalid_length(s.len(), &self))
-            }
-        }
 
-        deserializer.deserialize_str(ArrayStringVisitor::<A>(PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

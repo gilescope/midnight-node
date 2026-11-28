@@ -100,32 +100,32 @@ impl<T> SendWrapper<T> {
 
 	/// Create a SendWrapper<T> wrapper around a value of type T.
 	/// The wrapper takes ownership of the value.
-	pub fn new(data: T) -> SendWrapper<T> {
-		SendWrapper {
-			data: Box::into_raw(Box::new(data)),
-			thread_id: thread::current().id()
-		}
-	}
+	pub fn new(data: T) -> SendWrapper<T> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns if the value can be safely accessed from within the current thread.
-	pub fn valid(&self) -> bool {
-		self.thread_id == thread::current().id()
-	}
+	pub fn valid(&self) -> bool { unreachable!() 
+
+}
 
 	/// Takes the value out of the SendWrapper.
 	///
 	/// #Panics
 	/// Panics if it is called from a different thread than the one the SendWrapper<T> instance has
 	/// been created with.
-	pub fn take(self) -> T {
-		if !self.valid() {
-			panic!(DEREF_ERROR);
-		}
-		let result = unsafe { Box::from_raw(self.data) };
-		// Prevent drop() from being called, as it would drop self.data twice
-		std::mem::forget(self);
-		*result
-	}
+	pub fn take(self) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for SendWrapper<T> { }
@@ -139,15 +139,15 @@ impl<T> Deref for SendWrapper<T> {
 	/// # Panics
 	/// Derefencing panics if it is done from a different thread than the one the SendWrapper<T> instance has been
 	/// created with.
-	fn deref(&self) -> &T {
-		if !self.valid() {
-			panic!(DEREF_ERROR);
-		}
-		unsafe {
-			// Access the value. We just checked that it is valid.
-			&*self.data
-		}
-	}
+	fn deref(&self) -> &T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DerefMut for SendWrapper<T> {
@@ -157,15 +157,15 @@ impl<T> DerefMut for SendWrapper<T> {
 	/// # Panics
 	/// Derefencing panics if it is done from a different thread than the one the SendWrapper<T> instance has been
 	/// created with.
-	fn deref_mut(&mut self) -> &mut T {
-		if !self.valid() {
-			panic!(DEREF_ERROR);
-		}
-		unsafe {
-			// Access the value. We just checked that it is valid.
-			&mut *self.data
-		}
-	}
+	fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for SendWrapper<T> {
@@ -177,21 +177,21 @@ impl<T> Drop for SendWrapper<T> {
 	/// created with. As an exception, there is no extra panic if the thread is already panicking/unwinding. This is
 	/// because otherwise there would be double panics (usually resulting in an abort) when dereferencing from a wrong
 	/// thread.
-	fn drop(&mut self) {
-		if self.valid() {
-			unsafe {
-				// Create a boxed value from the raw pointer. We just checked that the pointer is valid.
-				// Box handles the dropping for us when _dropper goes out of scope.
-				let _dropper = Box::from_raw(self.data);
-			}
-		} else {
-			if !std::thread::panicking() {
-				// panic because of dropping from wrong thread
-				// only do this while not unwinding (coud be caused by deref from wrong thread)
-				panic!(DROP_ERROR);
-			}
-		}
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for SendWrapper<T> {
@@ -201,17 +201,17 @@ impl<T: fmt::Debug> fmt::Debug for SendWrapper<T> {
 	/// # Panics
 	/// Formatting panics if it is done from a different thread than the one
 	/// the SendWrapper<T> instance has been created with.
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		if !self.valid() {
-			panic!(DEREF_ERROR);
-		}
-		// This is safe as `self.data` is guaranteed to be alive as long
-		// as `self` is alive.
-		f.debug_struct("SendWrapper")
-			.field("data", unsafe { &*self.data })
-			.field("thread_id", &self.thread_id)
-			.finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone> Clone for SendWrapper<T> {
@@ -221,17 +221,17 @@ impl<T: Clone> Clone for SendWrapper<T> {
 	/// # Panics
 	/// Cloning panics if it is done from a different thread than the one
 	/// the SendWrapper<T> instance has been created with.
-	fn clone(&self) -> Self {
-		if !self.valid() {
-			panic!(DEREF_ERROR);
-		}
-		// We need to clone the underlying data as well, not just to copy
-		// the pointer.
-		Self {
-			data: Box::into_raw(Box::new(unsafe { &*self.data }.clone())),
-			thread_id: self.thread_id,
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -77,75 +77,75 @@ pub trait FeeTracker {
 	/// Sets the current message fee factor.
 	fn set_fee_factor(id: Self::Id, val: FixedU128);
 
-	fn do_increase_fee_factor(fee_factor: &mut FixedU128, message_size: u128) {
-		let message_size_factor = FixedU128::from(message_size.saturating_div(1024))
-			.saturating_mul(Self::MESSAGE_SIZE_FEE_BASE);
-		*fee_factor = fee_factor
-			.saturating_mul(Self::EXPONENTIAL_FEE_BASE.saturating_add(message_size_factor));
-	}
+	fn do_increase_fee_factor(fee_factor: &mut FixedU128, message_size: u128) { unreachable!() 
+
+
+
+
+}
 
 	/// Increases the delivery fee factor by a factor based on message size and records the result.
-	fn increase_fee_factor(id: Self::Id, message_size: u128) {
-		let mut fee_factor = Self::get_fee_factor(id);
-		Self::do_increase_fee_factor(&mut fee_factor, message_size);
-		Self::set_fee_factor(id, fee_factor);
-	}
+	fn increase_fee_factor(id: Self::Id, message_size: u128) { unreachable!() 
 
-	fn do_decrease_fee_factor(fee_factor: &mut FixedU128) -> bool {
-		const { assert!(Self::EXPONENTIAL_FEE_BASE.into_inner() >= FixedU128::from_u32(1).into_inner()) }
 
-		if *fee_factor == Self::MIN_FEE_FACTOR {
-			return false;
-		}
 
-		// This should never lead to a panic because of the static assert above.
-		*fee_factor = Self::MIN_FEE_FACTOR.max(*fee_factor / Self::EXPONENTIAL_FEE_BASE);
-		true
-	}
+}
+
+	fn do_decrease_fee_factor(fee_factor: &mut FixedU128) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Decreases the delivery fee factor by a constant factor and records the result.
 	///
 	/// Does not reduce the fee factor below the initial value, which is currently set as 1.
 	///
 	/// Returns `true` if the fee factor was actually decreased, `false` otherwise.
-	fn decrease_fee_factor(id: Self::Id) -> bool {
-		let mut fee_factor = Self::get_fee_factor(id);
-		let res = Self::do_decrease_fee_factor(&mut fee_factor);
-		Self::set_fee_factor(id, fee_factor);
-		res
-	}
+	fn decrease_fee_factor(id: Self::Id) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// Helper struct used for accessing `FeeTracker::MIN_FEE_FACTOR`
 pub struct GetMinFeeFactor<T>(core::marker::PhantomData<T>);
 
 impl<T: FeeTracker> Get<FixedU128> for GetMinFeeFactor<T> {
-	fn get() -> FixedU128 {
-		T::MIN_FEE_FACTOR
-	}
+	fn get() -> FixedU128 { unreachable!() 
+
+}
 }
 
 /// Schedule a para to be initialized at the start of the next session with the given genesis data.
 pub fn schedule_para_initialize<T: paras::Config>(
 	id: ParaId,
 	genesis: paras::ParaGenesisArgs,
-) -> Result<(), ()> {
-	paras::Pallet::<T>::schedule_para_initialize(id, genesis).map_err(|_| ())
+) -> Result<(), ()> { unreachable!() 
+
 }
 
 /// Schedule a para to be cleaned up at the start of the next session.
-pub fn schedule_para_cleanup<T: paras::Config>(id: polkadot_primitives::Id) -> Result<(), ()> {
-	paras::Pallet::<T>::schedule_para_cleanup(id).map_err(|_| ())
+pub fn schedule_para_cleanup<T: paras::Config>(id: polkadot_primitives::Id) -> Result<(), ()> { unreachable!() 
+
 }
 
 /// Schedule a parathread (on-demand parachain) to be upgraded to a lease holding parachain.
-pub fn schedule_parathread_upgrade<T: paras::Config>(id: ParaId) -> Result<(), ()> {
-	paras::Pallet::<T>::schedule_parathread_upgrade(id).map_err(|_| ())
+pub fn schedule_parathread_upgrade<T: paras::Config>(id: ParaId) -> Result<(), ()> { unreachable!() 
+
 }
 
 /// Schedule a lease holding parachain to be downgraded to an on-demand parachain.
-pub fn schedule_parachain_downgrade<T: paras::Config>(id: ParaId) -> Result<(), ()> {
-	paras::Pallet::<T>::schedule_parachain_downgrade(id).map_err(|_| ())
+pub fn schedule_parachain_downgrade<T: paras::Config>(id: ParaId) -> Result<(), ()> { unreachable!() 
+
 }
 
 /// Schedules a validation code upgrade to a parachain with the given id.
@@ -153,13 +153,13 @@ pub fn schedule_code_upgrade<T: paras::Config>(
 	id: ParaId,
 	new_code: ValidationCode,
 	set_go_ahead: UpgradeStrategy,
-) -> DispatchResult {
-	paras::Pallet::<T>::schedule_code_upgrade_external(id, new_code, set_go_ahead)
+) -> DispatchResult { unreachable!() 
+
 }
 
 /// Sets the current parachain head with the given id.
-pub fn set_current_head<T: paras::Config>(id: ParaId, new_head: HeadData) {
-	paras::Pallet::<T>::set_current_head(id, new_head)
+pub fn set_current_head<T: paras::Config>(id: ParaId, new_head: HeadData) { unreachable!() 
+
 }
 
 /// Ensure more initialization for `ParaId` when benchmarking. (e.g. open HRMP channels, ...)

@@ -26,9 +26,9 @@ pub struct MidHandshake<Role: HandshakeRole> {
 
 impl<Role: HandshakeRole> MidHandshake<Role> {
     /// Allow access to machine
-    pub fn get_ref(&self) -> &HandshakeMachine<Role::InternalStream> {
-        &self.machine
-    }
+    pub fn get_ref(&self) -> &HandshakeMachine<Role::InternalStream> { unreachable!() 
+
+}
 
     /// Allow mutable access to machine
     pub fn get_mut(&mut self) -> &mut HandshakeMachine<Role::InternalStream> {
@@ -62,12 +62,12 @@ pub enum HandshakeError<Role: HandshakeRole> {
 }
 
 impl<Role: HandshakeRole> fmt::Debug for HandshakeError<Role> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            HandshakeError::Interrupted(_) => write!(f, "HandshakeError::Interrupted(...)"),
-            HandshakeError::Failure(ref e) => write!(f, "HandshakeError::Failure({e:?})"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Role: HandshakeRole> fmt::Display for HandshakeError<Role> {

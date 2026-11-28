@@ -62,12 +62,12 @@ impl HINFO {
     /// # Return value
     ///
     /// The new HINFO record data.
-    pub fn new(cpu: String, os: String) -> Self {
-        Self {
-            cpu: cpu.into_bytes().into_boxed_slice(),
-            os: os.into_bytes().into_boxed_slice(),
-        }
-    }
+    pub fn new(cpu: String, os: String) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new HINFO record data from bytes.
     /// Allows creating binary record data.
@@ -80,19 +80,19 @@ impl HINFO {
     /// # Return value
     ///
     /// The new HINFO record data.
-    pub fn from_bytes(cpu: Box<[u8]>, os: Box<[u8]>) -> Self {
-        Self { cpu, os }
-    }
+    pub fn from_bytes(cpu: Box<[u8]>, os: Box<[u8]>) -> Self { unreachable!() 
+
+}
 
     /// A <character-string> which specifies the CPU type.
-    pub fn cpu(&self) -> &[u8] {
-        &self.cpu
-    }
+    pub fn cpu(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// A <character-string> which specifies the operating system type.
-    pub fn os(&self) -> &[u8] {
-        &self.os
-    }
+    pub fn os(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl BinEncodable for HINFO {
@@ -120,27 +120,27 @@ impl<'r> BinDecodable<'r> for HINFO {
 }
 
 impl RecordData for HINFO {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::HINFO(csync) => Ok(csync),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::HINFO(csync) => Some(csync),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::HINFO
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::HINFO(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [RFC 1033](https://tools.ietf.org/html/rfc1033), DOMAIN OPERATIONS GUIDE, November 1987

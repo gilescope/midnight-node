@@ -119,11 +119,11 @@ impl NameServerStats {
     /// Returns the raw SRTT value.
     ///
     /// Prefer to use `decayed_srtt` when ordering name servers.
-    fn srtt(&self) -> Duration {
-        Duration::from_micros(u64::from(
-            self.srtt_microseconds.load(atomic::Ordering::Acquire),
-        ))
-    }
+    fn srtt(&self) -> Duration { unreachable!() 
+
+
+
+}
 
     /// Returns the SRTT value after applying a time based decay.
     ///
@@ -174,9 +174,9 @@ impl NameServerStats {
 }
 
 impl PartialEq for NameServerStats {
-    fn eq(&self, other: &Self) -> bool {
-        self.srtt() == other.srtt()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for NameServerStats {}
@@ -204,9 +204,9 @@ impl Ord for NameServerStats {
 }
 
 impl PartialOrd for NameServerStats {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -168,24 +168,24 @@ pub enum Value {
 }
 
 impl Debug for Value {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Value::Null => formatter.debug_tuple("Null").finish(),
-            Value::Bool(v) => formatter.debug_tuple("Bool").field(&v).finish(),
-            Value::Number(ref v) => Debug::fmt(v, formatter),
-            Value::String(ref v) => formatter.debug_tuple("String").field(&v.as_str()).finish(),
-            Value::Array(ref v) => {
-                formatter.write_str("Array(")?;
-                Debug::fmt(v, formatter)?;
-                formatter.write_str(")")
-            }
-            Value::Object(ref v) => {
-                formatter.write_str("Object(")?;
-                Debug::fmt(v, formatter)?;
-                formatter.write_str(")")
-            }
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -214,48 +214,48 @@ impl fmt::Display for Value {
     /// assert_eq!(pretty,
     ///     "{\n  \"city\": \"London\",\n  \"street\": \"10 Downing Street\"\n}");
     /// ```
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        struct WriterFormatter<'a, 'b: 'a> {
-            inner: &'a mut fmt::Formatter<'b>,
-        }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        impl<'a, 'b> std::io::Write for WriterFormatter<'a, 'b> {
-            fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-                // Safety: the serializer below only emits valid utf8 when using
-                // the default formatter.
-                let s = unsafe { str::from_utf8_unchecked(buf) };
-                tri!(self.inner.write_str(s).map_err(io_error));
-                Ok(buf.len())
-            }
 
-            fn flush(&mut self) -> std::io::Result<()> {
-                Ok(())
-            }
-        }
 
-        fn io_error(_: fmt::Error) -> std::io::Error {
-            // Error value does not matter because Display impl just maps it
-            // back to fmt::Error.
-            std::io::Error::other("fmt error")
-        }
 
-        let alternate = f.alternate();
-        let mut wr = WriterFormatter { inner: f };
-        if alternate {
-            // {:#}
-            serde_json::to_writer_pretty(&mut wr, self).map_err(|_| fmt::Error)
-        } else {
-            // {}
-            serde_json::to_writer(&mut wr, self).map_err(|_| fmt::Error)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn parse_index(s: &str) -> Option<usize> {
-    if s.starts_with('+') || (s.starts_with('0') && s.len() != 1) {
-        return None;
-    }
-    s.parse().ok()
+fn parse_index(s: &str) -> Option<usize> { unreachable!() 
+
+
+
+
 }
 
 impl Value {
@@ -297,9 +297,9 @@ impl Value {
     /// assert_eq!(object["D"], json!(null));
     /// assert_eq!(object[0]["x"]["y"]["z"], json!(null));
     /// ```
-    pub fn get<I: Index>(&self, index: I) -> Option<&Value> {
-        index.index_into(self)
-    }
+    pub fn get<I: Index>(&self, index: I) -> Option<&Value> { unreachable!() 
+
+}
 
     /// Mutably index into a JSON array or map. A string index can be used to
     /// access a value in a map, and a usize index can be used to access an
@@ -319,9 +319,9 @@ impl Value {
     /// let mut array = json!([ "A", "B", "C" ]);
     /// *array.get_mut(2).unwrap() = json!("D");
     /// ```
-    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> {
-        index.index_into_mut(self)
-    }
+    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> { unreachable!() 
+
+}
 
     /// Returns true if the `Value` is an Object. Returns false otherwise.
     ///
@@ -340,9 +340,9 @@ impl Value {
     /// // array, not an object
     /// assert!(!obj["b"].is_object());
     /// ```
-    pub fn is_object(&self) -> bool {
-        self.as_object().is_some()
-    }
+    pub fn is_object(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an Object, returns the associated Map. Returns None
     /// otherwise.
@@ -376,12 +376,12 @@ impl Value {
     /// v["a"].as_object_mut().unwrap().clear();
     /// assert_eq!(v, json!({ "a": {} }));
     /// ```
-    pub fn as_object_mut(&mut self) -> Option<&mut Map<ByteString, Value>> {
-        match *self {
-            Value::Object(ref mut map) => Some(map),
-            _ => None,
-        }
-    }
+    pub fn as_object_mut(&mut self) -> Option<&mut Map<ByteString, Value>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an Array. Returns false otherwise.
     ///
@@ -399,9 +399,9 @@ impl Value {
     /// // an object, not an array
     /// assert!(!obj["b"].is_array());
     /// ```
-    pub fn is_array(&self) -> bool {
-        self.as_array().is_some()
-    }
+    pub fn is_array(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an Array, returns the associated vector. Returns None
     /// otherwise.
@@ -435,12 +435,12 @@ impl Value {
     /// v["a"].as_array_mut().unwrap().clear();
     /// assert_eq!(v, json!({ "a": [] }));
     /// ```
-    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Value>> {
-        match *self {
-            Value::Array(ref mut list) => Some(list),
-            _ => None,
-        }
-    }
+    pub fn as_array_mut(&mut self) -> Option<&mut Vec<Value>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a String. Returns false otherwise.
     ///
@@ -457,9 +457,9 @@ impl Value {
     /// // The boolean `false` is not a string.
     /// assert!(!v["b"].is_string());
     /// ```
-    pub fn is_string(&self) -> bool {
-        self.as_str().is_some()
-    }
+    pub fn is_string(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a String, returns the associated str. Returns None
     /// otherwise.
@@ -484,12 +484,12 @@ impl Value {
     /// //    The value is: some string
     /// println!("The value is: {}", v["a"].as_str().unwrap());
     /// ```
-    pub fn as_str(&self) -> Option<&str> {
-        match *self {
-            Value::String(ref s) => Some(s.as_str()),
-            _ => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Number. Returns false otherwise.
     ///
@@ -527,12 +527,12 @@ impl Value {
     /// // Numbers with a decimal point are not considered integers.
     /// assert!(!v["c"].is_i64());
     /// ```
-    pub fn is_i64(&self) -> bool {
-        match *self {
-            Value::Number(ref n) => n.is_i64(),
-            _ => false,
-        }
-    }
+    pub fn is_i64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an integer between zero and `u64::MAX`.
     ///
@@ -552,12 +552,12 @@ impl Value {
     /// // Numbers with a decimal point are not considered integers.
     /// assert!(!v["c"].is_u64());
     /// ```
-    pub fn is_u64(&self) -> bool {
-        match *self {
-            Value::Number(ref n) => n.is_u64(),
-            _ => false,
-        }
-    }
+    pub fn is_u64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a number that can be represented by f64.
     ///
@@ -578,12 +578,12 @@ impl Value {
     /// assert!(!v["b"].is_f64());
     /// assert!(!v["c"].is_f64());
     /// ```
-    pub fn is_f64(&self) -> bool {
-        match *self {
-            Value::Number(ref n) => n.is_f64(),
-            _ => false,
-        }
-    }
+    pub fn is_f64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -598,12 +598,12 @@ impl Value {
     /// assert_eq!(v["b"].as_i64(), None);
     /// assert_eq!(v["c"].as_i64(), None);
     /// ```
-    pub fn as_i64(&self) -> Option<i64> {
-        match *self {
-            Value::Number(ref n) => n.as_i64(),
-            _ => None,
-        }
-    }
+    pub fn as_i64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is an integer, represent it as u64 if possible. Returns
     /// None otherwise.
@@ -617,12 +617,12 @@ impl Value {
     /// assert_eq!(v["b"].as_u64(), None);
     /// assert_eq!(v["c"].as_u64(), None);
     /// ```
-    pub fn as_u64(&self) -> Option<u64> {
-        match *self {
-            Value::Number(ref n) => n.as_u64(),
-            _ => None,
-        }
-    }
+    pub fn as_u64(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is a number, represent it as f64 if possible. Returns
     /// None otherwise.
@@ -636,12 +636,12 @@ impl Value {
     /// assert_eq!(v["b"].as_f64(), Some(64.0));
     /// assert_eq!(v["c"].as_f64(), Some(-64.0));
     /// ```
-    pub fn as_f64(&self) -> Option<f64> {
-        match *self {
-            Value::Number(ref n) => n.as_f64(),
-            _ => None,
-        }
-    }
+    pub fn as_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Boolean. Returns false otherwise.
     ///
@@ -658,9 +658,9 @@ impl Value {
     /// // The string `"false"` is a string, not a boolean.
     /// assert!(!v["b"].is_boolean());
     /// ```
-    pub fn is_boolean(&self) -> bool {
-        self.as_bool().is_some()
-    }
+    pub fn is_boolean(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a Boolean, returns the associated bool. Returns None
     /// otherwise.
@@ -697,9 +697,9 @@ impl Value {
     /// // The boolean `false` is not null.
     /// assert!(!v["b"].is_null());
     /// ```
-    pub fn is_null(&self) -> bool {
-        self.as_null().is_some()
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a Null, returns (). Returns None otherwise.
     ///
@@ -746,23 +746,23 @@ impl Value {
     /// assert_eq!(data.pointer("/x/y/1").unwrap(), &json!("zz"));
     /// assert_eq!(data.pointer("/a/b/c"), None);
     /// ```
-    pub fn pointer(&self, pointer: &str) -> Option<&Value> {
-        if pointer.is_empty() {
-            return Some(self);
-        }
-        if !pointer.starts_with('/') {
-            return None;
-        }
-        pointer
-            .split('/')
-            .skip(1)
-            .map(|x| x.replace("~1", "/").replace("~0", "~"))
-            .try_fold(self, |target, token| match target {
-                Value::Object(map) => map.get(token.as_str()),
-                Value::Array(list) => parse_index(&token).and_then(|x| list.get(x)),
-                _ => None,
-            })
-    }
+    pub fn pointer(&self, pointer: &str) -> Option<&Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Looks up a value by a JSON Pointer and returns a mutable reference to
     /// that value.
@@ -801,23 +801,23 @@ impl Value {
     ///     assert_eq!(value.pointer("/x").unwrap(), &Value::Null);
     /// }
     /// ```
-    pub fn pointer_mut(&mut self, pointer: &str) -> Option<&mut Value> {
-        if pointer.is_empty() {
-            return Some(self);
-        }
-        if !pointer.starts_with('/') {
-            return None;
-        }
-        pointer
-            .split('/')
-            .skip(1)
-            .map(|x| x.replace("~1", "/").replace("~0", "~"))
-            .try_fold(self, |target, token| match target {
-                Value::Object(map) => map.get_mut(token.as_str()),
-                Value::Array(list) => parse_index(&token).and_then(move |x| list.get_mut(x)),
-                _ => None,
-            })
-    }
+    pub fn pointer_mut(&mut self, pointer: &str) -> Option<&mut Value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Takes the value out of the `Value`, leaving a `Null` in its place.
     ///
@@ -842,21 +842,21 @@ impl Value {
     /// destroys the original source order or insertion order of the JSON
     /// objects in favor of an alphanumerical order that matches how a BTreeMap
     /// with the same contents would be ordered.
-    pub fn sort_all_objects(&mut self) {
-        #[cfg(feature = "preserve_order")]
-        {
-            match self {
-                Value::Object(map) => {
-                    map.sort_keys();
-                    map.values_mut().for_each(Value::sort_all_objects);
-                }
-                Value::Array(list) => {
-                    list.iter_mut().for_each(Value::sort_all_objects);
-                }
-                _ => {}
-            }
-        }
-    }
+    pub fn sort_all_objects(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The default value is `Value::Null`.
@@ -889,9 +889,9 @@ impl Value {
 /// # try_main().unwrap()
 /// ```
 impl Default for Value {
-    fn default() -> Value {
-        Value::Null
-    }
+    fn default() -> Value { unreachable!() 
+
+}
 }
 
 mod bytes;
@@ -960,8 +960,8 @@ mod ser;
 pub fn to_value<T>(value: T) -> Result<Value, Error>
 where
     T: Serialize,
-{
-    value.serialize(Serializer)
+{ unreachable!() 
+
 }
 
 /// Interpret a `serde_json::Value` as an instance of type `T`.
@@ -1002,8 +1002,8 @@ where
 pub fn from_value<T>(value: Value) -> Result<T, Error>
 where
     T: DeserializeOwned,
-{
-    T::deserialize(value)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

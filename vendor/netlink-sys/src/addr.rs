@@ -99,19 +99,19 @@ use std::{
 pub struct SocketAddr(pub(crate) libc::sockaddr_nl);
 
 impl Hash for SocketAddr {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.0.nl_family.hash(state);
-        self.0.nl_pid.hash(state);
-        self.0.nl_groups.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl PartialEq for SocketAddr {
-    fn eq(&self, other: &SocketAddr) -> bool {
-        self.0.nl_family == other.0.nl_family
-            && self.0.nl_pid == other.0.nl_pid
-            && self.0.nl_groups == other.0.nl_groups
-    }
+    fn eq(&self, other: &SocketAddr) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for SocketAddr {
@@ -127,13 +127,13 @@ impl fmt::Debug for SocketAddr {
 impl Eq for SocketAddr {}
 
 impl fmt::Display for SocketAddr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "address family: {}, pid: {}, multicast groups: {})",
-            self.0.nl_family, self.0.nl_pid, self.0.nl_groups
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl SocketAddr {
@@ -152,9 +152,9 @@ impl SocketAddr {
     }
 
     /// Get the multicast groups of this socket
-    pub fn multicast_groups(&self) -> u32 {
-        self.0.nl_groups
-    }
+    pub fn multicast_groups(&self) -> u32 { unreachable!() 
+
+}
 
     pub(crate) fn as_raw(&self) -> (*const libc::sockaddr, libc::socklen_t) {
         let addr_ptr =
@@ -184,10 +184,10 @@ impl SocketAddr {
 
     pub(crate) fn as_raw_mut(
         &mut self,
-    ) -> (*mut libc::sockaddr, libc::socklen_t) {
-        let addr_ptr =
-            &mut self.0 as *mut libc::sockaddr_nl as *mut libc::sockaddr;
-        let addr_len = mem::size_of::<libc::sockaddr_nl>() as libc::socklen_t;
-        (addr_ptr, addr_len)
-    }
+    ) -> (*mut libc::sockaddr, libc::socklen_t) { unreachable!() 
+
+
+
+
+}
 }

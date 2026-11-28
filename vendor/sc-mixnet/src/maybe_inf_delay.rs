@@ -45,68 +45,68 @@ impl MaybeInfDelay {
 	/// Create a new `MaybeInfDelay` future. If `duration` is [`Some`], the future will fire after
 	/// the given duration has elapsed. If `duration` is [`None`], the future will "never" fire
 	/// (although see [`reset`](Self::reset)).
-	pub fn new(duration: Option<Duration>) -> Self {
-		match duration {
-			Some(duration) => Self(Inner::Finite(Delay::new(duration))),
-			None => Self(Inner::Infinite { waker: None, delay: None }),
-		}
-	}
+	pub fn new(duration: Option<Duration>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Reset the timer. `duration` is handled just like in [`new`](Self::new). Note that while
 	/// this is similar to `std::mem::replace(&mut self, MaybeInfDelay::new(duration))`, with
 	/// `replace` you would have to manually ensure [`poll`](Self::poll) was called again; with
 	/// `reset` this is not necessary.
-	pub fn reset(&mut self, duration: Option<Duration>) {
-		match duration {
-			Some(duration) => match &mut self.0 {
-				Inner::Infinite { waker, delay } => {
-					let mut delay = match delay.take() {
-						Some(mut delay) => {
-							delay.reset(duration);
-							delay
-						},
-						None => Delay::new(duration),
-					};
-					if let Some(waker) = waker.take() {
-						let mut cx = Context::from_waker(&waker);
-						match delay.poll_unpin(&mut cx) {
-							Poll::Pending => (), // Waker attached to delay
-							Poll::Ready(_) => waker.wake(),
-						}
-					}
-					self.0 = Inner::Finite(delay);
-				},
-				Inner::Finite(delay) => delay.reset(duration),
-			},
-			None => {
-				self.0 = match std::mem::replace(
-					&mut self.0,
-					Inner::Infinite { waker: None, delay: None },
-				) {
-					Inner::Finite(delay) => Inner::Infinite { waker: None, delay: Some(delay) },
-					infinite => infinite,
-				}
-			},
-		}
-	}
+	pub fn reset(&mut self, duration: Option<Duration>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Future for MaybeInfDelay {
 	type Output = ();
 
-	fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-		match &mut self.0 {
-			Inner::Infinite { waker, .. } => {
-				*waker = Some(cx.waker().clone());
-				Poll::Pending
-			},
-			Inner::Finite(delay) => delay.poll_unpin(cx),
-		}
-	}
+	fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FusedFuture for MaybeInfDelay {
-	fn is_terminated(&self) -> bool {
-		matches!(self.0, Inner::Infinite { .. })
-	}
+	fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

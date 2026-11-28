@@ -697,16 +697,16 @@ pub enum RData {
 }
 
 impl RData {
-    fn to_bytes(&self) -> Vec<u8> {
-        let mut buf: Vec<u8> = Vec::new();
-        {
-            let mut encoder: BinEncoder<'_> = BinEncoder::new(&mut buf);
-            self.emit(&mut encoder).unwrap_or_else(|_| {
-                warn!("could not encode RDATA: {:?}", self);
-            });
-        }
-        buf
-    }
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Converts this to a Recordtype
     pub fn record_type(&self) -> RecordType {
@@ -740,13 +740,13 @@ impl RData {
     }
 
     /// If this is an A or AAAA record type, then an IpAddr will be returned
-    pub fn ip_addr(&self) -> Option<IpAddr> {
-        match *self {
-            Self::A(a) => Some(IpAddr::from(a.0)),
-            Self::AAAA(aaaa) => Some(IpAddr::from(aaaa.0)),
-            _ => None,
-        }
-    }
+    pub fn ip_addr(&self) -> Option<IpAddr> { unreachable!() 
+
+
+
+
+
+}
 
     /// Read data from the decoder
     pub fn read(
@@ -980,21 +980,21 @@ impl BinEncodable for RData {
 }
 
 impl RecordData for RData {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        Ok(data)
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        Some(data)
-    }
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+}
 
     fn record_type(&self) -> RecordType {
         self.record_type()
     }
 
-    fn into_rdata(self) -> RData {
-        self
-    }
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl fmt::Display for RData {
@@ -1039,9 +1039,9 @@ impl fmt::Display for RData {
 }
 
 impl PartialOrd<Self> for RData {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for RData {
@@ -1062,12 +1062,12 @@ impl Ord for RData {
     //    in the spirit of the robustness principle (being liberal in what it
     //    accepts), it MUST remove all but one of the duplicate RR(s) for the
     //    purposes of calculating the canonical form of the RRset.
-    fn cmp(&self, other: &Self) -> Ordering {
-        // TODO: how about we just store the bytes with the decoded data?
-        //  the decoded data is useful for queries, the encoded data is needed for transfers, signing
-        //  and ordering.
-        self.to_bytes().cmp(&other.to_bytes())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -25,18 +25,18 @@ impl ParseResult {
         self.errors.push(message);
     }
 
-    pub(crate) fn ok(self) -> Result<(Vec<Directive>, Option<FilterOp>), ParseError> {
-        let Self {
-            directives,
-            filter,
-            errors,
-        } = self;
-        if let Some(error) = errors.into_iter().next() {
-            Err(ParseError { details: error })
-        } else {
-            Ok((directives, filter))
-        }
-    }
+    pub(crate) fn ok(self) -> Result<(Vec<Directive>, Option<FilterOp>), ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error during logger directive parsing process.
@@ -46,9 +46,9 @@ pub struct ParseError {
 }
 
 impl Display for ParseError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "error parsing logger filter: {}", self.details)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for ParseError {}

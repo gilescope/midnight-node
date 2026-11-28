@@ -5,45 +5,45 @@ impl Any {
     pub fn from_msg<M>(msg: &M) -> Result<Self, EncodeError>
     where
         M: Name,
-    {
-        let type_url = M::type_url();
-        let mut value = Vec::new();
-        Message::encode(msg, &mut value)?;
-        Ok(Any { type_url, value })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Decode the given message type `M` from [`Any`], validating that it has
     /// the expected type URL.
     pub fn to_msg<M>(&self) -> Result<M, DecodeError>
     where
         M: Default + Name + Sized,
-    {
-        let expected_type_url = M::type_url();
-        let actual_type_url = &self.type_url;
+    { unreachable!() 
 
-        if let (Some(expected), Some(actual)) = (
-            TypeUrl::new(&expected_type_url),
-            TypeUrl::new(actual_type_url),
-        ) {
-            if expected == actual {
-                return M::decode(self.value.as_slice());
-            }
-        }
 
-        Err(DecodeError::new_unexpected_type_url(
-            actual_type_url,
-            expected_type_url,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Name for Any {
     const PACKAGE: &'static str = PACKAGE;
     const NAME: &'static str = "Any";
 
-    fn type_url() -> String {
-        type_url_for::<Self>()
-    }
+    fn type_url() -> String { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

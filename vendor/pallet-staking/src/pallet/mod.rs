@@ -1011,27 +1011,27 @@ pub mod pallet {
 
 	impl<T: Config> Pallet<T> {
 		/// Get the ideal number of active validators.
-		pub fn validator_count() -> u32 {
-			ValidatorCount::<T>::get()
-		}
+		pub fn validator_count() -> u32 { unreachable!() 
+
+}
 
 		/// Get the minimum number of staking participants before emergency conditions are imposed.
-		pub fn minimum_validator_count() -> u32 {
-			MinimumValidatorCount::<T>::get()
-		}
+		pub fn minimum_validator_count() -> u32 { unreachable!() 
+
+}
 
 		/// Get the validators that may never be slashed or forcibly kicked out.
-		pub fn invulnerables() -> Vec<T::AccountId> {
-			Invulnerables::<T>::get()
-		}
+		pub fn invulnerables() -> Vec<T::AccountId> { unreachable!() 
+
+}
 
 		/// Get the preferences of a given validator.
 		pub fn validators<EncodeLikeAccountId>(account_id: EncodeLikeAccountId) -> ValidatorPrefs
 		where
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			Validators::<T>::get(account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the nomination preferences of a given nominator.
 		pub fn nominators<EncodeLikeAccountId>(
@@ -1039,19 +1039,19 @@ pub mod pallet {
 		) -> Option<Nominations<T>>
 		where
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			Nominators::<T>::get(account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the current era index.
-		pub fn current_era() -> Option<EraIndex> {
-			CurrentEra::<T>::get()
-		}
+		pub fn current_era() -> Option<EraIndex> { unreachable!() 
+
+}
 
 		/// Get the active era information.
-		pub fn active_era() -> Option<ActiveEraInfo> {
-			ActiveEra::<T>::get()
-		}
+		pub fn active_era() -> Option<ActiveEraInfo> { unreachable!() 
+
+}
 
 		/// Get the session index at which the era starts for the last [`Config::HistoryDepth`]
 		/// eras.
@@ -1060,9 +1060,9 @@ pub mod pallet {
 		) -> Option<SessionIndex>
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
-		{
-			ErasStartSessionIndex::<T>::get(era_index)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the clipped exposure of a given validator at an era.
 		pub fn eras_stakers_clipped<EncodeLikeEraIndex, EncodeLikeAccountId>(
@@ -1072,9 +1072,9 @@ pub mod pallet {
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			ErasStakersClipped::<T>::get(era_index, account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the paged history of claimed rewards by era for given validator.
 		pub fn claimed_rewards<EncodeLikeEraIndex, EncodeLikeAccountId>(
@@ -1084,9 +1084,9 @@ pub mod pallet {
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			ClaimedRewards::<T>::get(era_index, account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the preferences of given validator at given era.
 		pub fn eras_validator_prefs<EncodeLikeEraIndex, EncodeLikeAccountId>(
@@ -1096,9 +1096,9 @@ pub mod pallet {
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			ErasValidatorPrefs::<T>::get(era_index, account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the total validator era payout for the last [`Config::HistoryDepth`] eras.
 		pub fn eras_validator_reward<EncodeLikeEraIndex>(
@@ -1106,9 +1106,9 @@ pub mod pallet {
 		) -> Option<BalanceOf<T>>
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
-		{
-			ErasValidatorReward::<T>::get(era_index)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the rewards for the last [`Config::HistoryDepth`] eras.
 		pub fn eras_reward_points<EncodeLikeEraIndex>(
@@ -1116,32 +1116,32 @@ pub mod pallet {
 		) -> EraRewardPoints<T::AccountId>
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
-		{
-			ErasRewardPoints::<T>::get(era_index)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the total amount staked for the last [`Config::HistoryDepth`] eras.
 		pub fn eras_total_stake<EncodeLikeEraIndex>(era_index: EncodeLikeEraIndex) -> BalanceOf<T>
 		where
 			EncodeLikeEraIndex: codec::EncodeLike<EraIndex>,
-		{
-			ErasTotalStake::<T>::get(era_index)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the mode of era forcing.
-		pub fn force_era() -> Forcing {
-			ForceEra::<T>::get()
-		}
+		pub fn force_era() -> Forcing { unreachable!() 
+
+}
 
 		/// Get the percentage of the slash that is distributed to reporters.
-		pub fn slash_reward_fraction() -> Perbill {
-			SlashRewardFraction::<T>::get()
-		}
+		pub fn slash_reward_fraction() -> Perbill { unreachable!() 
+
+}
 
 		/// Get the amount of canceled slash payout.
-		pub fn canceled_payout() -> BalanceOf<T> {
-			CanceledSlashPayout::<T>::get()
-		}
+		pub fn canceled_payout() -> BalanceOf<T> { unreachable!() 
+
+}
 
 		/// Get the slashing spans for given account.
 		pub fn slashing_spans<EncodeLikeAccountId>(
@@ -1149,14 +1149,14 @@ pub mod pallet {
 		) -> Option<slashing::SlashingSpans>
 		where
 			EncodeLikeAccountId: codec::EncodeLike<T::AccountId>,
-		{
-			SlashingSpans::<T>::get(account_id)
-		}
+		{ unreachable!() 
+
+}
 
 		/// Get the last planned session scheduled by the session pallet.
-		pub fn current_planned_session() -> SessionIndex {
-			CurrentPlannedSession::<T>::get()
-		}
+		pub fn current_planned_session() -> SessionIndex { unreachable!() 
+
+}
 	}
 
 	#[pallet::call]
@@ -2333,6 +2333,6 @@ pub mod pallet {
 }
 
 /// Check that list is sorted and has no duplicates.
-fn is_sorted_and_unique(list: &[u32]) -> bool {
-	list.windows(2).all(|w| w[0] < w[1])
+fn is_sorted_and_unique(list: &[u32]) -> bool { unreachable!() 
+
 }

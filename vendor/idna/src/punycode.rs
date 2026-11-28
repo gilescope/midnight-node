@@ -45,13 +45,13 @@ fn adapt(mut delta: u32, num_points: u32, first_time: bool) -> u32 {
 /// Overflow can only happen on inputs that take more than
 /// 63 encoded bytes, the DNS limit on domain name labels.
 #[inline]
-pub fn decode_to_string(input: &str) -> Option<String> {
-    Some(
-        Decoder::default()
-            .decode::<u8, ExternalCaller>(input.as_bytes())
-            .ok()?
-            .collect(),
-    )
+pub fn decode_to_string(input: &str) -> Option<String> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Convert Punycode to Unicode.
@@ -59,13 +59,13 @@ pub fn decode_to_string(input: &str) -> Option<String> {
 /// Return None on malformed input or overflow.
 /// Overflow can only happen on inputs that take more than
 /// 63 encoded bytes, the DNS limit on domain name labels.
-pub fn decode(input: &str) -> Option<Vec<char>> {
-    Some(
-        Decoder::default()
-            .decode::<u8, ExternalCaller>(input.as_bytes())
-            .ok()?
-            .collect(),
-    )
+pub fn decode(input: &str) -> Option<Vec<char>> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Marker for internal vs. external caller to retain old API behavior
@@ -109,9 +109,9 @@ impl PunycodeCodeUnit for u8 {
     fn is_delimiter(&self) -> bool {
         *self == b'-'
     }
-    fn is_ascii(&self) -> bool {
-        *self < 0x80
-    }
+    fn is_ascii(&self) -> bool { unreachable!() 
+
+}
     fn digit(&self) -> Option<u32> {
         let byte = *self;
         Some(match byte {
@@ -121,9 +121,9 @@ impl PunycodeCodeUnit for u8 {
             _ => return None,
         } as u32)
     }
-    fn char(&self) -> char {
-        char::from(*self)
-    }
+    fn char(&self) -> char { unreachable!() 
+
+}
     fn char_ascii_lower_case(&self) -> char {
         char::from(self.to_ascii_lowercase())
     }
@@ -133,10 +133,10 @@ impl PunycodeCodeUnit for char {
     fn is_delimiter(&self) -> bool {
         *self == '-'
     }
-    fn is_ascii(&self) -> bool {
-        debug_assert!(false); // Unused
-        true
-    }
+    fn is_ascii(&self) -> bool { unreachable!() 
+
+
+}
     fn digit(&self) -> Option<u32> {
         let byte = *self;
         Some(match byte {
@@ -146,10 +146,10 @@ impl PunycodeCodeUnit for char {
             _ => return None,
         })
     }
-    fn char(&self) -> char {
-        debug_assert!(false); // Unused
-        *self
-    }
+    fn char(&self) -> char { unreachable!() 
+
+
+}
     fn char_ascii_lower_case(&self) -> char {
         // No need to actually lower-case!
         *self
@@ -310,37 +310,37 @@ impl<T: PunycodeCodeUnit + Copy, C: PunycodeCaller> Iterator for Decode<'_, T, C
 }
 
 impl<T: PunycodeCodeUnit + Copy, C: PunycodeCaller> ExactSizeIterator for Decode<'_, T, C> {
-    fn len(&self) -> usize {
-        self.len - self.position
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Convert an Unicode `str` to Punycode.
 ///
 /// This is a convenience wrapper around `encode`.
 #[inline]
-pub fn encode_str(input: &str) -> Option<String> {
-    if input.len() > u32::MAX as usize {
-        return None;
-    }
-    let mut buf = String::with_capacity(input.len());
-    encode_into::<_, _, ExternalCaller>(input.chars(), &mut buf)
-        .ok()
-        .map(|()| buf)
+pub fn encode_str(input: &str) -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Convert Unicode to Punycode.
 ///
 /// Return None on overflow, which can only happen on inputs that would take more than
 /// 63 encoded bytes, the DNS limit on domain name labels.
-pub fn encode(input: &[char]) -> Option<String> {
-    if input.len() > u32::MAX as usize {
-        return None;
-    }
-    let mut buf = String::with_capacity(input.len());
-    encode_into::<_, _, ExternalCaller>(input.iter().copied(), &mut buf)
-        .ok()
-        .map(|()| buf)
+pub fn encode(input: &[char]) -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub(crate) enum PunycodeEncodeError {

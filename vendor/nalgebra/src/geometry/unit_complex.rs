@@ -33,9 +33,9 @@ pub type UnitComplex<T> = Unit<Complex<T>>;
 
 impl<T: Scalar + PartialEq> PartialEq for UnitComplex<T> {
     #[inline]
-    fn eq(&self, rhs: &Self) -> bool {
-        (**self).eq(&**rhs)
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Eq> Eq for UnitComplex<T> {}
@@ -44,30 +44,30 @@ impl<T: SimdRealField> Normed for Complex<T> {
     type Norm = T::SimdRealField;
 
     #[inline]
-    fn norm(&self) -> T::SimdRealField {
-        // We don't use `.norm_sqr()` because it requires
-        // some very strong Num trait requirements.
-        (self.re.clone() * self.re.clone() + self.im.clone() * self.im.clone()).simd_sqrt()
-    }
+    fn norm(&self) -> T::SimdRealField { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn norm_squared(&self) -> T::SimdRealField {
-        // We don't use `.norm_sqr()` because it requires
-        // some very strong Num trait requirements.
-        self.re.clone() * self.re.clone() + self.im.clone() * self.im.clone()
-    }
+    fn norm_squared(&self) -> T::SimdRealField { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn scale_mut(&mut self, n: Self::Norm) {
-        self.re *= n.clone();
-        self.im *= n;
-    }
+    fn scale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn unscale_mut(&mut self, n: Self::Norm) {
-        self.re /= n.clone();
-        self.im /= n;
-    }
+    fn unscale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+
+}
 }
 
 /// # Angle extraction
@@ -85,9 +85,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn angle(&self) -> T {
-        self.im.clone().simd_atan2(self.re.clone())
-    }
+    pub fn angle(&self) -> T { unreachable!() 
+
+}
 
     /// The sine of the rotation angle.
     ///
@@ -100,9 +100,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn sin_angle(&self) -> T {
-        self.im.clone()
-    }
+    pub fn sin_angle(&self) -> T { unreachable!() 
+
+}
 
     /// The cosine of the rotation angle.
     ///
@@ -115,9 +115,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn cos_angle(&self) -> T {
-        self.re.clone()
-    }
+    pub fn cos_angle(&self) -> T { unreachable!() 
+
+}
 
     /// The rotation angle returned as a 1-dimensional vector.
     ///
@@ -125,9 +125,9 @@ where
     /// the `.angle()` method instead is more common.
     #[inline]
     #[must_use]
-    pub fn scaled_axis(&self) -> Vector1<T> {
-        Vector1::new(self.angle())
-    }
+    pub fn scaled_axis(&self) -> Vector1<T> { unreachable!() 
+
+}
 
     /// The rotation axis and angle in (0, pi] of this complex number.
     ///
@@ -139,17 +139,17 @@ where
     pub fn axis_angle(&self) -> Option<(Unit<Vector1<T>>, T)>
     where
         T: RealField,
-    {
-        let ang = self.angle();
+    { unreachable!() 
 
-        if ang.is_zero() {
-            None
-        } else if ang.is_sign_positive() {
-            Some((Unit::new_unchecked(Vector1::x()), ang))
-        } else {
-            Some((Unit::new_unchecked(-Vector1::<T>::x()), -ang))
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// The rotation angle needed to make `self` and `other` coincide.
     ///
@@ -163,10 +163,10 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn angle_to(&self, other: &Self) -> T {
-        let delta = self.rotation_to(other);
-        delta.angle()
-    }
+    pub fn angle_to(&self, other: &Self) -> T { unreachable!() 
+
+
+}
 }
 
 /// # Conjugation and inversion
@@ -186,9 +186,9 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use conjugate_mut()?"]
-    pub fn conjugate(&self) -> Self {
-        Self::new_unchecked(self.conj())
-    }
+    pub fn conjugate(&self) -> Self { unreachable!() 
+
+}
 
     /// Inverts this complex number if it is not zero.
     ///
@@ -203,9 +203,9 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use inverse_mut()?"]
-    pub fn inverse(&self) -> Self {
-        self.conjugate()
-    }
+    pub fn inverse(&self) -> Self { unreachable!() 
+
+}
 
     /// Compute in-place the conjugate of this unit complex number.
     ///
@@ -221,10 +221,10 @@ where
     /// assert_eq!(rot.complex().re, conj.complex().re);
     /// ```
     #[inline]
-    pub fn conjugate_mut(&mut self) {
-        let me = self.as_mut_unchecked();
-        me.im = -me.im.clone();
-    }
+    pub fn conjugate_mut(&mut self) { unreachable!() 
+
+
+}
 
     /// Inverts in-place this unit complex number.
     ///
@@ -239,9 +239,9 @@ where
     /// assert_relative_eq!(UnitComplex::new(angle) * rot, UnitComplex::identity());
     /// ```
     #[inline]
-    pub fn inverse_mut(&mut self) {
-        self.conjugate_mut()
-    }
+    pub fn inverse_mut(&mut self) { unreachable!() 
+
+}
 }
 
 /// # Conversion to a matrix
@@ -261,12 +261,12 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_rotation_matrix(self) -> Rotation2<T> {
-        let r = self.re.clone();
-        let i = self.im.clone();
+    pub fn to_rotation_matrix(self) -> Rotation2<T> { unreachable!() 
 
-        Rotation2::from_matrix_unchecked(Matrix2::new(r.clone(), -i.clone(), i, r))
-    }
+
+
+
+}
 
     /// Converts this unit complex number into its equivalent homogeneous transformation matrix.
     ///
@@ -282,9 +282,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(self) -> Matrix3<T> {
-        self.to_rotation_matrix().to_homogeneous()
-    }
+    pub fn to_homogeneous(self) -> Matrix3<T> { unreachable!() 
+
+}
 }
 
 /// # Transformation of a vector or a point
@@ -307,9 +307,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point2<T>) -> Point2<T> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point2<T>) -> Point2<T> { unreachable!() 
+
+}
 
     /// Rotate the given vector by this unit complex number.
     ///
@@ -326,9 +326,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &Vector2<T>) -> Vector2<T> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &Vector2<T>) -> Vector2<T> { unreachable!() 
+
+}
 
     /// Rotate the given point by the inverse of this unit complex number.
     ///
@@ -343,11 +343,11 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point2<T>) -> Point2<T> {
-        // TODO: would it be useful performance-wise not to call inverse explicitly (i-e. implement
-        // the inverse transformation explicitly here) ?
-        self.inverse() * pt
-    }
+    pub fn inverse_transform_point(&self, pt: &Point2<T>) -> Point2<T> { unreachable!() 
+
+
+
+}
 
     /// Rotate the given vector by the inverse of this unit complex number.
     ///
@@ -362,9 +362,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &Vector2<T>) -> Vector2<T> {
-        self.inverse() * v
-    }
+    pub fn inverse_transform_vector(&self, v: &Vector2<T>) -> Vector2<T> { unreachable!() 
+
+}
 
     /// Rotate the given vector by the inverse of this unit complex number.
     ///
@@ -379,9 +379,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_unit_vector(&self, v: &Unit<Vector2<T>>) -> Unit<Vector2<T>> {
-        self.inverse() * v
-    }
+    pub fn inverse_transform_unit_vector(&self, v: &Unit<Vector2<T>>) -> Unit<Vector2<T>> { unreachable!() 
+
+}
 }
 
 /// # Interpolation
@@ -406,37 +406,37 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn slerp(&self, other: &Self, t: T) -> Self {
-        let delta = other / self;
-        self * Self::new(delta.angle() * t)
-    }
+    pub fn slerp(&self, other: &Self, t: T) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: RealField + fmt::Display> fmt::Display for UnitComplex<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "UnitComplex angle: {}", self.angle())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: RealField> AbsDiffEq for UnitComplex<T> {
     type Epsilon = T;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.re.abs_diff_eq(&other.re, epsilon.clone()) && self.im.abs_diff_eq(&other.im, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField> RelativeEq for UnitComplex<T> {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -444,22 +444,22 @@ impl<T: RealField> RelativeEq for UnitComplex<T> {
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.re
-            .relative_eq(&other.re, epsilon.clone(), max_relative.clone())
-            && self.im.relative_eq(&other.im, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T: RealField> UlpsEq for UnitComplex<T> {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.re.ulps_eq(&other.re, epsilon.clone(), max_ulps)
-            && self.im.ulps_eq(&other.im, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+}
 }

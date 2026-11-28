@@ -61,9 +61,9 @@ pub struct XorShiftRng {
 
 // Custom Debug implementation that does not expose the internal state
 impl fmt::Debug for XorShiftRng {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "XorShiftRng {{}}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl RngCore for XorShiftRng {
@@ -114,37 +114,37 @@ impl SeedableRng for XorShiftRng {
         }
     }
 
-    fn from_rng(rng: &mut impl RngCore) -> Self {
-        let mut b = [0u8; 16];
-        loop {
-            rng.fill_bytes(b.as_mut());
-            if b != [0; 16] {
-                break;
-            }
-        }
+    fn from_rng(rng: &mut impl RngCore) -> Self { unreachable!() 
 
-        XorShiftRng {
-            x: w(u32::from_le_bytes([b[0], b[1], b[2], b[3]])),
-            y: w(u32::from_le_bytes([b[4], b[5], b[6], b[7]])),
-            z: w(u32::from_le_bytes([b[8], b[9], b[10], b[11]])),
-            w: w(u32::from_le_bytes([b[12], b[13], b[14], b[15]])),
-        }
-    }
 
-    fn try_from_rng<R: TryRngCore>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut b = [0u8; 16];
-        loop {
-            rng.try_fill_bytes(b.as_mut())?;
-            if b != [0; 16] {
-                break;
-            }
-        }
 
-        Ok(XorShiftRng {
-            x: w(u32::from_le_bytes([b[0], b[1], b[2], b[3]])),
-            y: w(u32::from_le_bytes([b[4], b[5], b[6], b[7]])),
-            z: w(u32::from_le_bytes([b[8], b[9], b[10], b[11]])),
-            w: w(u32::from_le_bytes([b[12], b[13], b[14], b[15]])),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_from_rng<R: TryRngCore>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

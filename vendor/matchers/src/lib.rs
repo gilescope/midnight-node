@@ -118,13 +118,13 @@ impl Pattern {
     ///     .expect("regex is not invalid");
     /// assert!(pattern2.display_matches(&"hello world! aaaaab"));
     /// ```
-    pub fn new_anchored(pattern: &str) -> Result<Self, BuildError> {
-        let automaton = DFA::new(pattern)?;
-        Ok(Pattern {
-            automaton,
-            anchored: Anchored::Yes,
-        })
-    }
+    pub fn new_anchored(pattern: &str) -> Result<Self, BuildError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for Pattern {
@@ -214,17 +214,17 @@ impl<A: Automaton> Pattern<A> {
     /// assert!(pattern.display_matches(&hello_washington));
     /// ```
     #[inline]
-    pub fn display_matches(&self, d: &impl fmt::Display) -> bool {
-        self.matcher().display_matches(d)
-    }
+    pub fn display_matches(&self, d: &impl fmt::Display) -> bool { unreachable!() 
+
+}
 
     /// Returns either a `bool` indicating whether or not this pattern matches the
     /// data read from the provided `io::Read` stream, or an `io::Error` if an
     /// error occurred reading from the stream.
     #[inline]
-    pub fn read_matches(&self, io: impl io::Read) -> io::Result<bool> {
-        self.matcher().read_matches(io)
-    }
+    pub fn read_matches(&self, io: impl io::Read) -> io::Result<bool> { unreachable!() 
+
+}
 }
 
 // === impl Matcher ===
@@ -271,24 +271,24 @@ where
 
     /// Returns `true` if this pattern matches the formatted output of the given
     /// type implementing `fmt::Display`.
-    pub fn display_matches(mut self, d: &impl fmt::Display) -> bool {
-        use std::fmt::Write;
-        write!(&mut self, "{}", d).expect("matcher write impl should not fail");
-        self.is_matched()
-    }
+    pub fn display_matches(mut self, d: &impl fmt::Display) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns either a `bool` indicating whether or not this pattern matches the
     /// data read from the provided `io::Read` stream, or an `io::Error` if an
     /// error occurred reading from the stream.
-    pub fn read_matches(mut self, io: impl io::Read + Sized) -> io::Result<bool> {
-        for r in io.bytes() {
-            self.advance(r?);
-            if self.automaton.is_dead_state(self.state) {
-                return Ok(false);
-            }
-        }
-        Ok(self.is_matched())
-    }
+    pub fn read_matches(mut self, io: impl io::Read + Sized) -> io::Result<bool> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Automaton> fmt::Write for Matcher<A> {
@@ -304,21 +304,21 @@ impl<A: Automaton> fmt::Write for Matcher<A> {
 }
 
 impl<A: Automaton> io::Write for Matcher<A> {
-    fn write(&mut self, bytes: &[u8]) -> Result<usize, io::Error> {
-        let mut i = 0;
-        for &byte in bytes {
-            self.advance(byte);
-            i += 1;
-            if self.automaton.is_dead_state(self.state) {
-                break;
-            }
-        }
-        Ok(i)
-    }
+    fn write(&mut self, bytes: &[u8]) -> Result<usize, io::Error> { unreachable!() 
 
-    fn flush(&mut self) -> Result<(), io::Error> {
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> Result<(), io::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -32,9 +32,9 @@ pub struct Reader<'a> {
 /// Avoids writing the value or position to avoid creating a side channel,
 /// though `Reader` can't avoid leaking the position via timing.
 impl core::fmt::Debug for Reader<'_> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("Reader").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Reader<'a> {

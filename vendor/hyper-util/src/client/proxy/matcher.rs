@@ -92,9 +92,9 @@ impl Matcher {
     /// - `HTTPS_PROXY`/`https_proxy`
     /// - `HTTP_PROXY`/`http_proxy`
     /// - `NO_PROXY`/`no_proxy`
-    pub fn from_env() -> Self {
-        Builder::from_env().build()
-    }
+    pub fn from_env() -> Self { unreachable!() 
+
+}
 
     /// Create a matcher from the environment or system.
     ///
@@ -134,22 +134,22 @@ impl Matcher {
 }
 
 impl fmt::Debug for Matcher {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut b = f.debug_struct("Matcher");
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if let Some(ref http) = self.http {
-            b.field("http", http);
-        }
 
-        if let Some(ref https) = self.https {
-            b.field("https", https);
-        }
 
-        if !self.no.is_empty() {
-            b.field("no", &self.no);
-        }
-        b.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Intercept =====
@@ -204,22 +204,22 @@ impl Intercept {
     /// let auth = proxy.raw_auth().expect("example");
     /// assert_eq!(auth, ("Aladdin", "opensesame"));
     /// ```
-    pub fn raw_auth(&self) -> Option<(&str, &str)> {
-        if let Auth::Raw(ref u, ref p) = self.auth {
-            Some((u.as_str(), p.as_str()))
-        } else {
-            None
-        }
-    }
+    pub fn raw_auth(&self) -> Option<(&str, &str)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Intercept {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Intercept")
-            .field("uri", &self.uri)
-            // dont output auth, its sensitive
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== impl Builder =====
@@ -261,19 +261,19 @@ impl Builder {
     pub fn http<S>(mut self, val: S) -> Self
     where
         S: IntoValue,
-    {
-        self.http = val.into_value();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the target proxy for HTTPS destinations.
     pub fn https<S>(mut self, val: S) -> Self
     where
         S: IntoValue,
-    {
-        self.https = val.into_value();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the "no" proxy filter.
     ///
@@ -295,10 +295,10 @@ impl Builder {
     pub fn no<S>(mut self, val: S) -> Self
     where
         S: IntoValue,
-    {
-        self.no = val.into_value();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Construct a [`Matcher`] using the configured values.
     pub fn build(self) -> Matcher {
@@ -483,9 +483,9 @@ impl NoProxy {
         }
     }
 
-    fn is_empty(&self) -> bool {
-        self.ips.0.is_empty() && self.domains.0.is_empty()
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl IpMatcher {
@@ -559,16 +559,16 @@ mod builder {
 
     impl IntoValue for &String {
         #[doc(hidden)]
-        fn into_value(self) -> String {
-            self.into()
-        }
+        fn into_value(self) -> String { unreachable!() 
+
+}
     }
 
     impl IntoValue for &str {
         #[doc(hidden)]
-        fn into_value(self) -> String {
-            self.into()
-        }
+        fn into_value(self) -> String { unreachable!() 
+
+}
     }
 }
 

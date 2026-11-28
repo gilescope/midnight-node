@@ -27,17 +27,17 @@ impl ProcessTransaction for FrameTransactionalProcessor {
 	fn process<F>(f: F) -> Result<(), XcmError>
 	where
 		F: FnOnce() -> Result<(), XcmError>,
-	{
-		with_transaction(|| -> TransactionOutcome<Result<_, DispatchError>> {
-			let output = f();
-			match &output {
-				Ok(()) => TransactionOutcome::Commit(Ok(output)),
-				_ => TransactionOutcome::Rollback(Ok(output)),
-			}
-		})
-		.map_err(|error| {
-			tracing::debug!(target: "xcm::transactional", ?error, "Failed to process XCM transaction");
-			XcmError::ExceedsStackLimit
-		})?
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

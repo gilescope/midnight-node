@@ -66,18 +66,18 @@ impl Docker {
     pub async fn list_images(
         &self,
         options: Option<impl Into<crate::query_parameters::ListImagesOptions>>,
-    ) -> Result<Vec<ImageSummary>, Error> {
-        let url = "/images/json";
+    ) -> Result<Vec<ImageSummary>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -174,18 +174,18 @@ impl Docker {
     ///
     /// docker.inspect_image("hello-world");
     /// ```
-    pub async fn inspect_image(&self, image_name: &str) -> Result<ImageInspect, Error> {
-        let url = format!("/images/{image_name}/json");
+    pub async fn inspect_image(&self, image_name: &str) -> Result<ImageInspect, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -211,19 +211,19 @@ impl Docker {
         &self,
         image_name: &str,
         credentials: Option<DockerCredentials>,
-    ) -> Result<DistributionInspect, Error> {
-        let url = format!("/distribution/{image_name}/json");
+    ) -> Result<DistributionInspect, Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-            DockerCredentialsHeader::Auth(credentials),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -260,18 +260,18 @@ impl Docker {
     pub async fn prune_images(
         &self,
         options: Option<impl Into<crate::query_parameters::PruneImagesOptions>>,
-    ) -> Result<ImagePruneResponse, Error> {
-        let url = "/images/prune";
+    ) -> Result<ImagePruneResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -299,18 +299,18 @@ impl Docker {
     pub async fn image_history(
         &self,
         image_name: &str,
-    ) -> Result<Vec<ImageHistoryResponseItem>, Error> {
-        let url = format!("/images/{image_name}/history");
+    ) -> Result<Vec<ImageHistoryResponseItem>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -349,18 +349,18 @@ impl Docker {
     pub async fn search_images(
         &self,
         options: impl Into<crate::query_parameters::SearchImagesOptions>,
-    ) -> Result<Vec<ImageSearchResponseItem>, Error> {
-        let url = "/images/search";
+    ) -> Result<Vec<ImageSearchResponseItem>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            Some(options.into()),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -396,18 +396,18 @@ impl Docker {
         image_name: &str,
         options: Option<impl Into<crate::query_parameters::RemoveImageOptions>>,
         credentials: Option<DockerCredentials>,
-    ) -> Result<Vec<ImageDeleteResponseItem>, Error> {
-        let url = format!("/images/{image_name}");
+    ) -> Result<Vec<ImageDeleteResponseItem>, Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            &url,
-            Builder::new().method(Method::DELETE),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-            DockerCredentialsHeader::Auth(credentials),
-        );
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -441,18 +441,18 @@ impl Docker {
         &self,
         image_name: &str,
         options: Option<impl Into<crate::query_parameters::TagImageOptions>>,
-    ) -> Result<(), Error> {
-        let url = format!("/images/{image_name}/tag");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -563,18 +563,18 @@ impl Docker {
         &self,
         options: impl Into<crate::query_parameters::CommitContainerOptions>,
         config: impl Into<ContainerConfig>,
-    ) -> Result<IdResponse, Error> {
-        let url = "/commit";
+    ) -> Result<IdResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            Some(options.into()),
-            Docker::serialize_payload(Some(config.into())),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -752,44 +752,44 @@ impl Docker {
         id: String,
         credentials: Option<HashMap<String, DockerCredentials>>,
         outputs: Option<crate::query_parameters::ImageBuildOutput>,
-    ) -> Result<(), crate::grpc::error::GrpcError> {
-        let driver = crate::grpc::driver::moby::Moby::new(self);
+    ) -> Result<(), crate::grpc::error::GrpcError> { unreachable!() 
 
-        let mut auth_provider = crate::grpc::AuthProvider::new();
-        if let Some(creds) = credentials {
-            for (host, docker_credentials) in creds {
-                auth_provider.set_docker_credentials(&host, docker_credentials);
-            }
-        }
 
-        let auth =
-            bollard_buildkit_proto::moby::filesync::v1::auth_server::AuthServer::new(auth_provider);
 
-        let mut services = match outputs {
-            Some(crate::query_parameters::ImageBuildOutput::Tar(path)) => {
-                let filesend_impl =
-                    crate::grpc::FileSendImpl::new(std::path::PathBuf::from(path).as_path());
-                let filesend =
-                    bollard_buildkit_proto::moby::filesync::v1::file_send_server::FileSendServer::new(
-                        filesend_impl,
-                    );
-                vec![crate::grpc::GrpcServer::FileSend(filesend)]
-            }
-            Some(crate::query_parameters::ImageBuildOutput::Local(path)) => {
-                let filesendpacket_impl =
-                    crate::grpc::FileSendPacketImpl::new(std::path::PathBuf::from(path).as_path());
-                let filesendpacket = FileSendPacketServer::new(filesendpacket_impl);
-                vec![crate::grpc::GrpcServer::FileSendPacket(filesendpacket)]
-            }
-            None => vec![],
-        };
 
-        services.push(crate::grpc::GrpcServer::Auth(auth));
 
-        crate::grpc::driver::Driver::grpc_handle(driver, &id, services).await?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -826,18 +826,18 @@ impl Docker {
     pub async fn prune_build(
         &self,
         options: Option<impl Into<crate::query_parameters::PruneBuildOptions>>,
-    ) -> Result<BuildPruneResponse, Error> {
-        let url = "/build/prune";
+    ) -> Result<BuildPruneResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///

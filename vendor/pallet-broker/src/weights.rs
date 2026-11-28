@@ -115,58 +115,58 @@ pub struct SubstrateWeight<T>(PhantomData<T>);
 impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Broker::Configuration` (r:0 w:1)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
-	fn configure() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_594_000 picoseconds.
-		Weight::from_parts(2_934_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn configure() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Reservations` (r:1 w:1)
 	/// Proof: `Broker::Reservations` (`max_values`: Some(1), `max_size`: Some(6011), added: 6506, mode: `MaxEncodedLen`)
-	fn reserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5016`
-		//  Estimated: `7496`
-		// Minimum execution time: 19_522_000 picoseconds.
-		Weight::from_parts(21_171_000, 7496)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn reserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Reservations` (r:1 w:1)
 	/// Proof: `Broker::Reservations` (`max_values`: Some(1), `max_size`: Some(6011), added: 6506, mode: `MaxEncodedLen`)
-	fn unreserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `6218`
-		//  Estimated: `7496`
-		// Minimum execution time: 18_662_000 picoseconds.
-		Weight::from_parts(20_231_000, 7496)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn unreserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn set_lease() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `239`
-		//  Estimated: `1526`
-		// Minimum execution time: 11_032_000 picoseconds.
-		Weight::from_parts(11_950_000, 1526)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_lease() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn remove_lease() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `247`
-		//  Estimated: `1526`
-		// Minimum execution time: 10_397_000 picoseconds.
-		Weight::from_parts(11_357_000, 1526)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn remove_lease() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Leases` (r:1 w:1)
@@ -186,32 +186,32 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Broker::Workplan` (r:0 w:10)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn start_sales(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `6330`
-		//  Estimated: `8499`
-		// Minimum execution time: 32_817_000 picoseconds.
-		Weight::from_parts(60_863_793, 8499)
-			// Standard Error: 122
-			.saturating_add(Weight::from_parts(3_007, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(8_u64))
-			.saturating_add(T::DbWeight::get().writes(16_u64))
-	}
+	fn start_sales(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::SaleInfo` (r:1 w:1)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:0 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn purchase() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `474`
-		//  Estimated: `1546`
-		// Minimum execution time: 44_985_000 picoseconds.
-		Weight::from_parts(47_717_000, 1546)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
+	fn purchase() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -222,26 +222,26 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `592`
-		//  Estimated: `4698`
-		// Minimum execution time: 68_771_000 picoseconds.
-		Weight::from_parts(74_481_000, 4698)
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-			.saturating_add(T::DbWeight::get().writes(4_u64))
-	}
+	fn renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn transfer() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `496`
-		//  Estimated: `3551`
-		// Minimum execution time: 21_560_000 picoseconds.
-		Weight::from_parts(23_166_000, 3551)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn transfer() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:2)
@@ -250,15 +250,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn partition() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `684`
-		//  Estimated: `5996`
-		// Minimum execution time: 41_587_000 picoseconds.
-		Weight::from_parts(44_457_000, 5996)
-			.saturating_add(T::DbWeight::get().reads(5_u64))
-			.saturating_add(T::DbWeight::get().writes(5_u64))
-	}
+	fn partition() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:3)
@@ -267,15 +267,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn interlace() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `684`
-		//  Estimated: `5996`
-		// Minimum execution time: 43_313_000 picoseconds.
-		Weight::from_parts(46_101_000, 5996)
-			.saturating_add(T::DbWeight::get().reads(5_u64))
-			.saturating_add(T::DbWeight::get().writes(6_u64))
-	}
+	fn interlace() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -288,15 +288,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn assign() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `915`
-		//  Estimated: `5996`
-		// Minimum execution time: 53_179_000 picoseconds.
-		Weight::from_parts(56_385_000, 5996)
-			.saturating_add(T::DbWeight::get().reads(7_u64))
-			.saturating_add(T::DbWeight::get().writes(5_u64))
-	}
+	fn assign() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:1)
@@ -307,15 +307,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolContribution` (r:0 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
-	fn pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `776`
-		//  Estimated: `5996`
-		// Minimum execution time: 42_030_000 picoseconds.
-		Weight::from_parts(44_627_000, 5996)
-			.saturating_add(T::DbWeight::get().reads(5_u64))
-			.saturating_add(T::DbWeight::get().writes(5_u64))
-	}
+	fn pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolContribution` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:3 w:1)
@@ -323,58 +323,58 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `System::Account` (r:2 w:2)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
 	/// The range of component `m` is `[1, 3]`.
-	fn claim_revenue(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `827`
-		//  Estimated: `6196 + m * (2520 ±0)`
-		// Minimum execution time: 76_795_000 picoseconds.
-		Weight::from_parts(79_621_014, 6196)
-			// Standard Error: 63_946
-			.saturating_add(Weight::from_parts(1_384_241, 0).saturating_mul(m.into()))
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(m.into())))
-			.saturating_add(T::DbWeight::get().writes(5_u64))
-			.saturating_add(Weight::from_parts(0, 2520).saturating_mul(m.into()))
-	}
+	fn claim_revenue(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn purchase_credit() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `103`
-		//  Estimated: `3593`
-		// Minimum execution time: 49_247_000 picoseconds.
-		Weight::from_parts(51_820_000, 3593)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn purchase_credit() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn drop_region() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `604`
-		//  Estimated: `3551`
-		// Minimum execution time: 37_524_000 picoseconds.
-		Weight::from_parts(45_318_000, 3551)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn drop_region() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolContribution` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
-	fn drop_contribution() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `601`
-		//  Estimated: `3533`
-		// Minimum execution time: 44_650_000 picoseconds.
-		Weight::from_parts(57_395_000, 3533)
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn drop_contribution() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -383,65 +383,65 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:1 w:0)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn drop_history() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1117`
-		//  Estimated: `3593`
-		// Minimum execution time: 61_636_000 picoseconds.
-		Weight::from_parts(72_001_000, 3593)
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn drop_history() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:1)
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
-	fn drop_renewal() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `661`
-		//  Estimated: `4698`
-		// Minimum execution time: 38_642_000 picoseconds.
-		Weight::from_parts(44_164_000, 4698)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn drop_renewal() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// The range of component `n` is `[0, 1000]`.
-	fn request_core_count(_n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_732_000 picoseconds.
-		Weight::from_parts(5_212_990, 0)
-	}
+	fn request_core_count(_n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::CoreCountInbox` (r:1 w:1)
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn process_core_count(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `404`
-		//  Estimated: `1487`
-		// Minimum execution time: 7_954_000 picoseconds.
-		Weight::from_parts(8_805_381, 1487)
-			// Standard Error: 3
-			.saturating_add(Weight::from_parts(7, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn process_core_count(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::RevenueInbox` (r:1 w:1)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn process_revenue() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `667`
-		//  Estimated: `3593`
-		// Minimum execution time: 44_436_000 picoseconds.
-		Weight::from_parts(46_786_000, 3593)
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-	}
+	fn process_revenue() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolIo` (r:3 w:3)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Reservations` (r:1 w:0)
@@ -465,71 +465,71 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Broker::Workplan` (r:0 w:1000)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn rotate_sale(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `8090`
-		//  Estimated: `38070`
-		// Minimum execution time: 28_248_000 picoseconds.
-		Weight::from_parts(389_519_219, 38070)
-			// Standard Error: 6_419
-			.saturating_add(Weight::from_parts(1_485_202, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(27_u64))
-			.saturating_add(T::DbWeight::get().writes(34_u64))
-			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(n.into())))
-	}
+	fn rotate_sale(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolIo` (r:1 w:0)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:0 w:1)
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
-	fn process_pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `180`
-		//  Estimated: `3493`
-		// Minimum execution time: 8_356_000 picoseconds.
-		Weight::from_parts(9_086_000, 3493)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn process_pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Workplan` (r:1 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workload` (r:1 w:1)
 	/// Proof: `Broker::Workload` (`max_values`: None, `max_size`: Some(1212), added: 3687, mode: `MaxEncodedLen`)
-	fn process_core_schedule() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1423`
-		//  Estimated: `4681`
-		// Minimum execution time: 15_734_000 picoseconds.
-		Weight::from_parts(16_906_000, 4681)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-			.saturating_add(T::DbWeight::get().writes(2_u64))
-	}
-	fn request_revenue_info_at() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 150_000 picoseconds.
-		Weight::from_parts(209_000, 0)
-	}
+	fn process_core_schedule() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn request_revenue_info_at() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::CoreCountInbox` (r:0 w:1)
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
-	fn notify_core_count() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_307_000 picoseconds.
-		Weight::from_parts(2_644_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn notify_core_count() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::RevenueInbox` (r:0 w:1)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
-	fn notify_revenue() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_475_000 picoseconds.
-		Weight::from_parts(2_805_000, 0)
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn notify_revenue() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:1)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Configuration` (r:1 w:0)
@@ -538,15 +538,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::RevenueInbox` (r:1 w:0)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
-	fn do_tick_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `441`
-		//  Estimated: `1516`
-		// Minimum execution time: 14_520_000 picoseconds.
-		Weight::from_parts(15_503_000, 1516)
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn do_tick_base() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::SaleInfo` (r:1 w:0)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Reservations` (r:1 w:1)
@@ -557,26 +557,26 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn force_reserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5324`
-		//  Estimated: `7496`
-		// Minimum execution time: 36_767_000 picoseconds.
-		Weight::from_parts(39_295_000, 7496)
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-			.saturating_add(T::DbWeight::get().writes(3_u64))
-	}
+	fn force_reserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn swap_leases() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `239`
-		//  Estimated: `1526`
-		// Minimum execution time: 7_492_000 picoseconds.
-		Weight::from_parts(8_310_000, 1526)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn swap_leases() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::SaleInfo` (r:1 w:1)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:2)
@@ -591,124 +591,124 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `Broker::AutoRenewals` (`max_values`: Some(1), `max_size`: Some(101), added: 596, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn enable_auto_renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1125`
-		//  Estimated: `4698`
-		// Minimum execution time: 83_863_000 picoseconds.
-		Weight::from_parts(89_482_000, 4698)
-			.saturating_add(T::DbWeight::get().reads(6_u64))
-			.saturating_add(T::DbWeight::get().writes(6_u64))
-	}
+	fn enable_auto_renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::AutoRenewals` (r:1 w:1)
 	/// Proof: `Broker::AutoRenewals` (`max_values`: Some(1), `max_size`: Some(101), added: 596, mode: `MaxEncodedLen`)
-	fn disable_auto_renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `578`
-		//  Estimated: `1586`
-		// Minimum execution time: 19_801_000 picoseconds.
-		Weight::from_parts(21_518_000, 1586)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
-	fn on_new_timeslice() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 257_000 picoseconds.
-		Weight::from_parts(347_000, 0)
-	}
+	fn disable_auto_renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn on_new_timeslice() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::Workplan` (r:1 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn remove_assignment() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `604`
-		//  Estimated: `4681`
-		// Minimum execution time: 20_871_000 picoseconds.
-		Weight::from_parts(22_555_000, 4681)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn remove_assignment() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:1)
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
-	fn remove_potential_renewal() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `452`
-		//  Estimated: `4698`
-		// Minimum execution time: 18_905_000 picoseconds.
-		Weight::from_parts(20_470_000, 4698)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn remove_potential_renewal() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn force_transfer() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `496`
-		//  Estimated: `3551`
-		// Minimum execution time: 21_124_000 picoseconds.
-		Weight::from_parts(22_967_000, 3551)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn force_transfer() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
 impl WeightInfo for () {
 	/// Storage: `Broker::Configuration` (r:0 w:1)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
-	fn configure() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_594_000 picoseconds.
-		Weight::from_parts(2_934_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn configure() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Reservations` (r:1 w:1)
 	/// Proof: `Broker::Reservations` (`max_values`: Some(1), `max_size`: Some(6011), added: 6506, mode: `MaxEncodedLen`)
-	fn reserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5016`
-		//  Estimated: `7496`
-		// Minimum execution time: 19_522_000 picoseconds.
-		Weight::from_parts(21_171_000, 7496)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn reserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Reservations` (r:1 w:1)
 	/// Proof: `Broker::Reservations` (`max_values`: Some(1), `max_size`: Some(6011), added: 6506, mode: `MaxEncodedLen`)
-	fn unreserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `6218`
-		//  Estimated: `7496`
-		// Minimum execution time: 18_662_000 picoseconds.
-		Weight::from_parts(20_231_000, 7496)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn unreserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn set_lease() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `239`
-		//  Estimated: `1526`
-		// Minimum execution time: 11_032_000 picoseconds.
-		Weight::from_parts(11_950_000, 1526)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_lease() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn remove_lease() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `247`
-		//  Estimated: `1526`
-		// Minimum execution time: 10_397_000 picoseconds.
-		Weight::from_parts(11_357_000, 1526)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn remove_lease() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Leases` (r:1 w:1)
@@ -728,32 +728,32 @@ impl WeightInfo for () {
 	/// Storage: `Broker::Workplan` (r:0 w:10)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn start_sales(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `6330`
-		//  Estimated: `8499`
-		// Minimum execution time: 32_817_000 picoseconds.
-		Weight::from_parts(60_863_793, 8499)
-			// Standard Error: 122
-			.saturating_add(Weight::from_parts(3_007, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(8_u64))
-			.saturating_add(RocksDbWeight::get().writes(16_u64))
-	}
+	fn start_sales(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::SaleInfo` (r:1 w:1)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:0 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn purchase() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `474`
-		//  Estimated: `1546`
-		// Minimum execution time: 44_985_000 picoseconds.
-		Weight::from_parts(47_717_000, 1546)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
+	fn purchase() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -764,26 +764,26 @@ impl WeightInfo for () {
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `592`
-		//  Estimated: `4698`
-		// Minimum execution time: 68_771_000 picoseconds.
-		Weight::from_parts(74_481_000, 4698)
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-			.saturating_add(RocksDbWeight::get().writes(4_u64))
-	}
+	fn renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn transfer() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `496`
-		//  Estimated: `3551`
-		// Minimum execution time: 21_560_000 picoseconds.
-		Weight::from_parts(23_166_000, 3551)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn transfer() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:2)
@@ -792,15 +792,15 @@ impl WeightInfo for () {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn partition() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `684`
-		//  Estimated: `5996`
-		// Minimum execution time: 41_587_000 picoseconds.
-		Weight::from_parts(44_457_000, 5996)
-			.saturating_add(RocksDbWeight::get().reads(5_u64))
-			.saturating_add(RocksDbWeight::get().writes(5_u64))
-	}
+	fn partition() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:3)
@@ -809,15 +809,15 @@ impl WeightInfo for () {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn interlace() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `684`
-		//  Estimated: `5996`
-		// Minimum execution time: 43_313_000 picoseconds.
-		Weight::from_parts(46_101_000, 5996)
-			.saturating_add(RocksDbWeight::get().reads(5_u64))
-			.saturating_add(RocksDbWeight::get().writes(6_u64))
-	}
+	fn interlace() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -830,15 +830,15 @@ impl WeightInfo for () {
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolIo` (r:2 w:2)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
-	fn assign() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `915`
-		//  Estimated: `5996`
-		// Minimum execution time: 53_179_000 picoseconds.
-		Weight::from_parts(56_385_000, 5996)
-			.saturating_add(RocksDbWeight::get().reads(7_u64))
-			.saturating_add(RocksDbWeight::get().writes(5_u64))
-	}
+	fn assign() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:1)
@@ -849,15 +849,15 @@ impl WeightInfo for () {
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolContribution` (r:0 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
-	fn pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `776`
-		//  Estimated: `5996`
-		// Minimum execution time: 42_030_000 picoseconds.
-		Weight::from_parts(44_627_000, 5996)
-			.saturating_add(RocksDbWeight::get().reads(5_u64))
-			.saturating_add(RocksDbWeight::get().writes(5_u64))
-	}
+	fn pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolContribution` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:3 w:1)
@@ -865,58 +865,58 @@ impl WeightInfo for () {
 	/// Storage: `System::Account` (r:2 w:2)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
 	/// The range of component `m` is `[1, 3]`.
-	fn claim_revenue(m: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `827`
-		//  Estimated: `6196 + m * (2520 ±0)`
-		// Minimum execution time: 76_795_000 picoseconds.
-		Weight::from_parts(79_621_014, 6196)
-			// Standard Error: 63_946
-			.saturating_add(Weight::from_parts(1_384_241, 0).saturating_mul(m.into()))
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().reads((1_u64).saturating_mul(m.into())))
-			.saturating_add(RocksDbWeight::get().writes(5_u64))
-			.saturating_add(Weight::from_parts(0, 2520).saturating_mul(m.into()))
-	}
+	fn claim_revenue(m: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn purchase_credit() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `103`
-		//  Estimated: `3593`
-		// Minimum execution time: 49_247_000 picoseconds.
-		Weight::from_parts(51_820_000, 3593)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn purchase_credit() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn drop_region() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `604`
-		//  Estimated: `3551`
-		// Minimum execution time: 37_524_000 picoseconds.
-		Weight::from_parts(45_318_000, 3551)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn drop_region() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolContribution` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolContribution` (`max_values`: None, `max_size`: Some(68), added: 2543, mode: `MaxEncodedLen`)
-	fn drop_contribution() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `601`
-		//  Estimated: `3533`
-		// Minimum execution time: 44_650_000 picoseconds.
-		Weight::from_parts(57_395_000, 3533)
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn drop_contribution() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Configuration` (r:1 w:0)
 	/// Proof: `Broker::Configuration` (`max_values`: Some(1), `max_size`: Some(31), added: 526, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Status` (r:1 w:0)
@@ -925,65 +925,65 @@ impl WeightInfo for () {
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:1 w:0)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn drop_history() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1117`
-		//  Estimated: `3593`
-		// Minimum execution time: 61_636_000 picoseconds.
-		Weight::from_parts(72_001_000, 3593)
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn drop_history() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:0)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:1)
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
-	fn drop_renewal() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `661`
-		//  Estimated: `4698`
-		// Minimum execution time: 38_642_000 picoseconds.
-		Weight::from_parts(44_164_000, 4698)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn drop_renewal() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// The range of component `n` is `[0, 1000]`.
-	fn request_core_count(_n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 4_732_000 picoseconds.
-		Weight::from_parts(5_212_990, 0)
-	}
+	fn request_core_count(_n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::CoreCountInbox` (r:1 w:1)
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn process_core_count(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `404`
-		//  Estimated: `1487`
-		// Minimum execution time: 7_954_000 picoseconds.
-		Weight::from_parts(8_805_381, 1487)
-			// Standard Error: 3
-			.saturating_add(Weight::from_parts(7, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn process_core_count(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::RevenueInbox` (r:1 w:1)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:1 w:1)
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn process_revenue() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `667`
-		//  Estimated: `3593`
-		// Minimum execution time: 44_436_000 picoseconds.
-		Weight::from_parts(46_786_000, 3593)
-			.saturating_add(RocksDbWeight::get().reads(3_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-	}
+	fn process_revenue() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolIo` (r:3 w:3)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Reservations` (r:1 w:0)
@@ -1007,71 +1007,71 @@ impl WeightInfo for () {
 	/// Storage: `Broker::Workplan` (r:0 w:1000)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 1000]`.
-	fn rotate_sale(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `8090`
-		//  Estimated: `38070`
-		// Minimum execution time: 28_248_000 picoseconds.
-		Weight::from_parts(389_519_219, 38070)
-			// Standard Error: 6_419
-			.saturating_add(Weight::from_parts(1_485_202, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(27_u64))
-			.saturating_add(RocksDbWeight::get().writes(34_u64))
-			.saturating_add(RocksDbWeight::get().writes((1_u64).saturating_mul(n.into())))
-	}
+	fn rotate_sale(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::InstaPoolIo` (r:1 w:0)
 	/// Proof: `Broker::InstaPoolIo` (`max_values`: None, `max_size`: Some(28), added: 2503, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::InstaPoolHistory` (r:0 w:1)
 	/// Proof: `Broker::InstaPoolHistory` (`max_values`: None, `max_size`: Some(45), added: 2520, mode: `MaxEncodedLen`)
-	fn process_pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `180`
-		//  Estimated: `3493`
-		// Minimum execution time: 8_356_000 picoseconds.
-		Weight::from_parts(9_086_000, 3493)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn process_pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Workplan` (r:1 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workload` (r:1 w:1)
 	/// Proof: `Broker::Workload` (`max_values`: None, `max_size`: Some(1212), added: 3687, mode: `MaxEncodedLen`)
-	fn process_core_schedule() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1423`
-		//  Estimated: `4681`
-		// Minimum execution time: 15_734_000 picoseconds.
-		Weight::from_parts(16_906_000, 4681)
-			.saturating_add(RocksDbWeight::get().reads(2_u64))
-			.saturating_add(RocksDbWeight::get().writes(2_u64))
-	}
-	fn request_revenue_info_at() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 150_000 picoseconds.
-		Weight::from_parts(209_000, 0)
-	}
+	fn process_core_schedule() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn request_revenue_info_at() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::CoreCountInbox` (r:0 w:1)
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
-	fn notify_core_count() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_307_000 picoseconds.
-		Weight::from_parts(2_644_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn notify_core_count() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::RevenueInbox` (r:0 w:1)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
-	fn notify_revenue() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 2_475_000 picoseconds.
-		Weight::from_parts(2_805_000, 0)
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn notify_revenue() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Status` (r:1 w:1)
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Configuration` (r:1 w:0)
@@ -1080,15 +1080,15 @@ impl WeightInfo for () {
 	/// Proof: `Broker::CoreCountInbox` (`max_values`: Some(1), `max_size`: Some(2), added: 497, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::RevenueInbox` (r:1 w:0)
 	/// Proof: `Broker::RevenueInbox` (`max_values`: Some(1), `max_size`: Some(20), added: 515, mode: `MaxEncodedLen`)
-	fn do_tick_base() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `441`
-		//  Estimated: `1516`
-		// Minimum execution time: 14_520_000 picoseconds.
-		Weight::from_parts(15_503_000, 1516)
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn do_tick_base() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::SaleInfo` (r:1 w:0)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Reservations` (r:1 w:1)
@@ -1099,26 +1099,26 @@ impl WeightInfo for () {
 	/// Proof: `Broker::Status` (`max_values`: Some(1), `max_size`: Some(18), added: 513, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn force_reserve() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5324`
-		//  Estimated: `7496`
-		// Minimum execution time: 36_767_000 picoseconds.
-		Weight::from_parts(39_295_000, 7496)
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-			.saturating_add(RocksDbWeight::get().writes(3_u64))
-	}
+	fn force_reserve() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Leases` (r:1 w:1)
 	/// Proof: `Broker::Leases` (`max_values`: Some(1), `max_size`: Some(41), added: 536, mode: `MaxEncodedLen`)
-	fn swap_leases() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `239`
-		//  Estimated: `1526`
-		// Minimum execution time: 7_492_000 picoseconds.
-		Weight::from_parts(8_310_000, 1526)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn swap_leases() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::SaleInfo` (r:1 w:1)
 	/// Proof: `Broker::SaleInfo` (`max_values`: Some(1), `max_size`: Some(61), added: 556, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:2)
@@ -1133,64 +1133,64 @@ impl WeightInfo for () {
 	/// Proof: `Broker::AutoRenewals` (`max_values`: Some(1), `max_size`: Some(101), added: 596, mode: `MaxEncodedLen`)
 	/// Storage: `Broker::Workplan` (r:0 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn enable_auto_renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1125`
-		//  Estimated: `4698`
-		// Minimum execution time: 83_863_000 picoseconds.
-		Weight::from_parts(89_482_000, 4698)
-			.saturating_add(RocksDbWeight::get().reads(6_u64))
-			.saturating_add(RocksDbWeight::get().writes(6_u64))
-	}
+	fn enable_auto_renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::AutoRenewals` (r:1 w:1)
 	/// Proof: `Broker::AutoRenewals` (`max_values`: Some(1), `max_size`: Some(101), added: 596, mode: `MaxEncodedLen`)
-	fn disable_auto_renew() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `578`
-		//  Estimated: `1586`
-		// Minimum execution time: 19_801_000 picoseconds.
-		Weight::from_parts(21_518_000, 1586)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
-	fn on_new_timeslice() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 257_000 picoseconds.
-		Weight::from_parts(347_000, 0)
-	}
+	fn disable_auto_renew() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn on_new_timeslice() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `Broker::Workplan` (r:1 w:1)
 	/// Proof: `Broker::Workplan` (`max_values`: None, `max_size`: Some(1216), added: 3691, mode: `MaxEncodedLen`)
-	fn remove_assignment() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `604`
-		//  Estimated: `4681`
-		// Minimum execution time: 20_871_000 picoseconds.
-		Weight::from_parts(22_555_000, 4681)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn remove_assignment() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::PotentialRenewals` (r:1 w:1)
 	/// Proof: `Broker::PotentialRenewals` (`max_values`: None, `max_size`: Some(1233), added: 3708, mode: `MaxEncodedLen`)
-	fn remove_potential_renewal() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `452`
-		//  Estimated: `4698`
-		// Minimum execution time: 18_905_000 picoseconds.
-		Weight::from_parts(20_470_000, 4698)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn remove_potential_renewal() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `Broker::Regions` (r:1 w:1)
 	/// Proof: `Broker::Regions` (`max_values`: None, `max_size`: Some(86), added: 2561, mode: `MaxEncodedLen`)
-	fn force_transfer() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `496`
-		//  Estimated: `3551`
-		// Minimum execution time: 21_124_000 picoseconds.
-		Weight::from_parts(22_967_000, 3551)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn force_transfer() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 }

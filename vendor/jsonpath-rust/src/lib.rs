@@ -174,26 +174,26 @@ pub struct JsonPathInst {
 impl FromStr for JsonPathInst {
     type Err = String;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(JsonPathInst {
-            inner: s.try_into()?,
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl JsonPathInst {
-    pub fn find_slice<'a>(&'a self, value: &'a Value) -> Vec<JsonPtr<'a, Value>> {
-        json_path_instance(&self.inner, value)
-            .find(JsonPathValue::from_root(value))
-            .into_iter()
-            .filter(|v| v.has_value())
-            .map(|v| match v {
-                JsonPathValue::Slice(v, _) => JsonPtr::Slice(v),
-                JsonPathValue::NewValue(v) => JsonPtr::NewValue(v),
-                JsonPathValue::NoValue => unreachable!("has_value was already checked"),
-            })
-            .collect()
-    }
+    pub fn find_slice<'a>(&'a self, value: &'a Value) -> Vec<JsonPtr<'a, Value>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Json paths may return either pointers to the original json or new data. This custom pointer type allows us to handle both cases.
@@ -209,26 +209,26 @@ pub enum JsonPtr<'a, Data> {
 impl<'a> Deref for JsonPtr<'a, Value> {
     type Target = Value;
 
-    fn deref(&self) -> &Self::Target {
-        match self {
-            JsonPtr::Slice(v) => v,
-            JsonPtr::NewValue(v) => v,
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+}
 }
 
 impl JsonPathQuery for Box<Value> {
-    fn path(self, query: &str) -> Result<Value, String> {
-        let p = JsonPathInst::from_str(query)?;
-        Ok(JsonPathFinder::new(self, Box::new(p)).find())
-    }
+    fn path(self, query: &str) -> Result<Value, String> { unreachable!() 
+
+
+}
 }
 
 impl JsonPathQuery for Value {
-    fn path(self, query: &str) -> Result<Value, String> {
-        let p = JsonPathInst::from_str(query)?;
-        Ok(JsonPathFinder::new(Box::new(self), Box::new(p)).find())
-    }
+    fn path(self, query: &str) -> Result<Value, String> { unreachable!() 
+
+
+}
 }
 
 /// just to create a json path value of data
@@ -291,11 +291,11 @@ macro_rules! jp_v {
 /// Represents the path of the found json data
 type JsPathStr = String;
 
-pub(crate) fn jsp_idx(prefix: &str, idx: usize) -> String {
-    format!("{}[{}]", prefix, idx)
+pub(crate) fn jsp_idx(prefix: &str, idx: usize) -> String { unreachable!() 
+
 }
-pub(crate) fn jsp_obj(prefix: &str, key: &str) -> String {
-    format!("{}.['{}']", prefix, key)
+pub(crate) fn jsp_obj(prefix: &str, key: &str) -> String { unreachable!() 
+
 }
 
 /// A result of json path
@@ -312,95 +312,95 @@ pub enum JsonPathValue<'a, Data> {
 
 impl<'a, Data: Clone + Debug + Default> JsonPathValue<'a, Data> {
     /// Transforms given value into data either by moving value out or by cloning
-    pub fn to_data(self) -> Data {
-        match self {
-            Slice(r, _) => r.clone(),
-            NewValue(val) => val,
-            NoValue => Data::default(),
-        }
-    }
+    pub fn to_data(self) -> Data { unreachable!() 
+
+
+
+
+
+}
 
     /// Transforms given value into path
-    pub fn to_path(self) -> Option<JsPathStr> {
-        match self {
-            Slice(_, path) => Some(path),
-            _ => None,
-        }
-    }
+    pub fn to_path(self) -> Option<JsPathStr> { unreachable!() 
 
-    pub fn from_root(data: &'a Data) -> Self {
-        Slice(data, String::from("$"))
-    }
-    pub fn new_slice(data: &'a Data, path: String) -> Self {
-        Slice(data, path.to_string())
-    }
+
+
+
+}
+
+    pub fn from_root(data: &'a Data) -> Self { unreachable!() 
+
+}
+    pub fn new_slice(data: &'a Data, path: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Data> JsonPathValue<'a, Data> {
-    fn only_no_value(input: &Vec<JsonPathValue<'a, Data>>) -> bool {
-        !input.is_empty() && input.iter().filter(|v| v.has_value()).count() == 0
-    }
-    fn map_vec(data: Vec<(&'a Data, JsPathStr)>) -> Vec<JsonPathValue<'a, Data>> {
-        data.into_iter()
-            .map(|(data, pref)| Slice(data, pref))
-            .collect()
-    }
+    fn only_no_value(input: &Vec<JsonPathValue<'a, Data>>) -> bool { unreachable!() 
+
+}
+    fn map_vec(data: Vec<(&'a Data, JsPathStr)>) -> Vec<JsonPathValue<'a, Data>> { unreachable!() 
+
+
+
+}
 
     fn map_slice<F>(self, mapper: F) -> Vec<JsonPathValue<'a, Data>>
     where
         F: FnOnce(&'a Data, JsPathStr) -> Vec<(&'a Data, JsPathStr)>,
-    {
-        match self {
-            Slice(r, pref) => mapper(r, pref)
-                .into_iter()
-                .map(|(d, s)| Slice(d, s))
-                .collect(),
+    { unreachable!() 
 
-            NewValue(_) => vec![],
-            no_v => vec![no_v],
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     fn flat_map_slice<F>(self, mapper: F) -> Vec<JsonPathValue<'a, Data>>
     where
         F: FnOnce(&'a Data, JsPathStr) -> Vec<JsonPathValue<'a, Data>>,
-    {
-        match self {
-            Slice(r, pref) => mapper(r, pref),
-            _ => vec![NoValue],
-        }
-    }
+    { unreachable!() 
 
-    pub fn has_value(&self) -> bool {
-        !matches!(self, NoValue)
-    }
 
-    pub fn vec_as_data(input: Vec<JsonPathValue<'a, Data>>) -> Vec<&'a Data> {
-        input
-            .into_iter()
-            .filter_map(|v| match v {
-                Slice(el, _) => Some(el),
-                _ => None,
-            })
-            .collect()
-    }
-    pub fn vec_as_pair(input: Vec<JsonPathValue<'a, Data>>) -> Vec<(&'a Data, JsPathStr)> {
-        input
-            .into_iter()
-            .filter_map(|v| match v {
-                Slice(el, v) => Some((el, v)),
-                _ => None,
-            })
-            .collect()
-    }
+
+
+}
+
+    pub fn has_value(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn vec_as_data(input: Vec<JsonPathValue<'a, Data>>) -> Vec<&'a Data> { unreachable!() 
+
+
+
+
+
+
+
+}
+    pub fn vec_as_pair(input: Vec<JsonPathValue<'a, Data>>) -> Vec<(&'a Data, JsPathStr)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// moves a pointer (from slice) out or provides a default value when the value was generated
-    pub fn slice_or(self, default: &'a Data) -> &'a Data {
-        match self {
-            Slice(r, _) => r,
-            NewValue(_) | NoValue => default,
-        }
-    }
+    pub fn slice_or(self, default: &'a Data) -> &'a Data { unreachable!() 
+
+
+
+
+}
 }
 
 /// The base structure stitching the json instance and jsonpath instance
@@ -411,85 +411,85 @@ pub struct JsonPathFinder {
 
 impl JsonPathFinder {
     /// creates a new instance of [JsonPathFinder]
-    pub fn new(json: Box<Value>, path: Box<JsonPathInst>) -> Self {
-        JsonPathFinder { json, path }
-    }
+    pub fn new(json: Box<Value>, path: Box<JsonPathInst>) -> Self { unreachable!() 
+
+}
 
     /// updates a path with a new one
-    pub fn set_path(&mut self, path: Box<JsonPathInst>) {
-        self.path = path
-    }
+    pub fn set_path(&mut self, path: Box<JsonPathInst>) { unreachable!() 
+
+}
     /// updates a json with a new one
-    pub fn set_json(&mut self, json: Box<Value>) {
-        self.json = json
-    }
+    pub fn set_json(&mut self, json: Box<Value>) { unreachable!() 
+
+}
     /// updates a json from string and therefore can be some parsing errors
-    pub fn set_json_str(&mut self, json: &str) -> Result<(), String> {
-        self.json = serde_json::from_str(json).map_err(|e| e.to_string())?;
-        Ok(())
-    }
+    pub fn set_json_str(&mut self, json: &str) -> Result<(), String> { unreachable!() 
+
+
+}
     /// updates a path from string and therefore can be some parsing errors
-    pub fn set_path_str(&mut self, path: &str) -> Result<(), String> {
-        self.path = Box::new(JsonPathInst::from_str(path)?);
-        Ok(())
-    }
+    pub fn set_path_str(&mut self, path: &str) -> Result<(), String> { unreachable!() 
+
+
+}
 
     /// create a new instance from string and therefore can be some parsing errors
-    pub fn from_str(json: &str, path: &str) -> Result<Self, String> {
-        let json = serde_json::from_str(json).map_err(|e| e.to_string())?;
-        let path = Box::new(JsonPathInst::from_str(path)?);
-        Ok(JsonPathFinder::new(json, path))
-    }
+    pub fn from_str(json: &str, path: &str) -> Result<Self, String> { unreachable!() 
+
+
+
+}
 
     /// creates an instance to find a json slice from the json
-    pub fn instance(&self) -> PathInstance {
-        json_path_instance(&self.path.inner, &self.json)
-    }
+    pub fn instance(&self) -> PathInstance { unreachable!() 
+
+}
     /// finds a slice of data in the set json.
     /// The result is a vector of references to the incoming structure.
-    pub fn find_slice(&self) -> Vec<JsonPathValue<'_, Value>> {
-        let res = self.instance().find(JsonPathValue::from_root(&self.json));
-        let has_v: Vec<JsonPathValue<'_, Value>> =
-            res.into_iter().filter(|v| v.has_value()).collect();
+    pub fn find_slice(&self) -> Vec<JsonPathValue<'_, Value>> { unreachable!() 
 
-        if has_v.is_empty() {
-            vec![NoValue]
-        } else {
-            has_v
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// finds a slice of data and wrap it with Value::Array by cloning the data.
     /// Returns either an array of elements or Json::Null if the match is incorrect.
-    pub fn find(&self) -> Value {
-        let slice = self.find_slice();
-        if !slice.is_empty() {
-            if JsonPathValue::only_no_value(&slice) {
-                Value::Null
-            } else {
-                Value::Array(
-                    self.find_slice()
-                        .into_iter()
-                        .filter(|v| v.has_value())
-                        .map(|v| v.to_data())
-                        .collect(),
-                )
-            }
-        } else {
-            Value::Array(vec![])
-        }
-    }
+    pub fn find(&self) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// finds a path of the values.
     /// If the values has been obtained by moving the data out of the initial json the path is absent.
-    pub fn find_as_path(&self) -> Value {
-        Value::Array(
-            self.find_slice()
-                .into_iter()
-                .flat_map(|v| v.to_path())
-                .map(|v| v.into())
-                .collect(),
-        )
-    }
+    pub fn find_as_path(&self) -> Value { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -15,9 +15,9 @@ impl<A, B> And<A, B> {
     where
         A: Policy<Bd, E>,
         B: Policy<Bd, E>,
-    {
-        And { a, b }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<Bd, E, A, B> Policy<Bd, E> for And<A, B>
@@ -25,21 +25,21 @@ where
     A: Policy<Bd, E>,
     B: Policy<Bd, E>,
 {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        match self.a.redirect(attempt) {
-            Ok(Action::Follow) => self.b.redirect(attempt),
-            a => a,
-        }
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
 
-    fn on_request(&mut self, request: &mut Request<Bd>) {
-        self.a.on_request(request);
-        self.b.on_request(request);
-    }
 
-    fn clone_body(&self, body: &Bd) -> Option<Bd> {
-        self.a.clone_body(body).or_else(|| self.b.clone_body(body))
-    }
+
+
+}
+
+    fn on_request(&mut self, request: &mut Request<Bd>) { unreachable!() 
+
+
+}
+
+    fn clone_body(&self, body: &Bd) -> Option<Bd> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

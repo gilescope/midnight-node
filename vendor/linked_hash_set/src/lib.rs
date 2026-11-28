@@ -159,11 +159,11 @@ impl<T: Hash + Eq> LinkedHashSet<T, RandomState> {
     /// assert!(set.capacity() >= 10);
     /// ```
     #[inline]
-    pub fn with_capacity(capacity: usize) -> LinkedHashSet<T, RandomState> {
-        LinkedHashSet {
-            map: LinkedHashMap::with_capacity(capacity),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> LinkedHashSet<T, RandomState> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> LinkedHashSet<T, S>
@@ -220,11 +220,11 @@ where
     /// set.insert(1);
     /// ```
     #[inline]
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> LinkedHashSet<T, S> {
-        LinkedHashSet {
-            map: LinkedHashMap::with_capacity_and_hasher(capacity, hasher),
-        }
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> LinkedHashSet<T, S> { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the set's `BuildHasher`.
     ///
@@ -238,9 +238,9 @@ where
     /// let set: LinkedHashSet<i32> = LinkedHashSet::with_hasher(hasher);
     /// let hasher: &RandomState = set.hasher();
     /// ```
-    pub fn hasher(&self) -> &S {
-        self.map.hasher()
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 
     /// Returns the number of elements the set can hold without reallocating.
     ///
@@ -252,9 +252,9 @@ where
     /// assert!(set.capacity() >= 100);
     /// ```
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.map.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Reserves capacity for at least `additional` more elements to be inserted
     /// in the `LinkedHashSet`. The collection may reserve more space to avoid
@@ -272,9 +272,9 @@ where
     /// set.reserve(10);
     /// assert!(set.capacity() >= 10);
     /// ```
-    pub fn reserve(&mut self, additional: usize) {
-        self.map.reserve(additional)
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the set as much as possible. It will drop
     /// down as much as possible while maintaining the internal rules
@@ -292,9 +292,9 @@ where
     /// set.shrink_to_fit();
     /// assert!(set.capacity() >= 2);
     /// ```
-    pub fn shrink_to_fit(&mut self) {
-        self.map.shrink_to_fit()
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// An iterator visiting all elements in insertion order.
     /// The iterator element type is `&'a T`.
@@ -341,12 +341,12 @@ where
     /// let diff: LinkedHashSet<_> = b.difference(&a).collect();
     /// assert_eq!(diff, [4].iter().collect());
     /// ```
-    pub fn difference<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Difference<'a, T, S> {
-        Difference {
-            iter: self.iter(),
-            other,
-        }
-    }
+    pub fn difference<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Difference<'a, T, S> { unreachable!() 
+
+
+
+
+}
 
     /// Visits the values representing the symmetric difference,
     /// i.e. the values that are in `self` or in `other` but not in both.
@@ -372,11 +372,11 @@ where
     pub fn symmetric_difference<'a>(
         &'a self,
         other: &'a LinkedHashSet<T, S>,
-    ) -> SymmetricDifference<'a, T, S> {
-        SymmetricDifference {
-            iter: self.difference(other).chain(other.difference(self)),
-        }
-    }
+    ) -> SymmetricDifference<'a, T, S> { unreachable!() 
+
+
+
+}
 
     /// Visits the values representing the intersection,
     /// i.e. the values that are both in `self` and `other`.
@@ -396,12 +396,12 @@ where
     /// let intersection: LinkedHashSet<_> = a.intersection(&b).collect();
     /// assert_eq!(intersection, [2, 3].iter().collect());
     /// ```
-    pub fn intersection<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Intersection<'a, T, S> {
-        Intersection {
-            iter: self.iter(),
-            other,
-        }
-    }
+    pub fn intersection<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Intersection<'a, T, S> { unreachable!() 
+
+
+
+
+}
 
     /// Visits the values representing the union,
     /// i.e. all the values in `self` or `other`, without duplicates.
@@ -421,11 +421,11 @@ where
     /// let union: LinkedHashSet<_> = a.union(&b).collect();
     /// assert_eq!(union, [1, 2, 3, 4].iter().collect());
     /// ```
-    pub fn union<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Union<'a, T, S> {
-        Union {
-            iter: self.iter().chain(other.difference(self)),
-        }
-    }
+    pub fn union<'a>(&'a self, other: &'a LinkedHashSet<T, S>) -> Union<'a, T, S> { unreachable!() 
+
+
+
+}
 
     /// Returns the number of elements in the set.
     ///
@@ -455,9 +455,9 @@ where
     /// v.insert(1);
     /// assert!(!v.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the set, returning all elements in an iterator.
     ///
@@ -477,11 +477,11 @@ where
     /// assert!(set.is_empty());
     /// ```
     #[inline]
-    pub fn drain(&mut self) -> Drain<'_, T> {
-        Drain {
-            iter: self.map.drain(),
-        }
-    }
+    pub fn drain(&mut self) -> Drain<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Clears the set, removing all values.
     ///
@@ -495,9 +495,9 @@ where
     /// v.clear();
     /// assert!(v.is_empty());
     /// ```
-    pub fn clear(&mut self) {
-        self.map.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns `true` if the set contains a value.
     ///
@@ -519,9 +519,9 @@ where
         T: Borrow<Q>,
         Q: Hash + Eq,
         Q: ?Sized,
-    {
-        self.map.contains_key(value)
-    }
+    { unreachable!() 
+
+}
 
     /// If already present, moves a value to the end of the ordering.
     ///
@@ -547,9 +547,9 @@ where
         T: Borrow<Q>,
         Q: Hash + Eq,
         Q: ?Sized,
-    {
-        self.map.get_refresh(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     // TODO Non-trivial port without private access to map
     // /// Returns a reference to the value in the set, if any, that is equal to the given value.
@@ -581,9 +581,9 @@ where
     /// b.insert(1);
     /// assert_eq!(a.is_disjoint(&b), false);
     /// ```
-    pub fn is_disjoint(&self, other: &LinkedHashSet<T, S>) -> bool {
-        self.iter().all(|v| !other.contains(v))
-    }
+    pub fn is_disjoint(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the set is a subset of another,
     /// i.e. `other` contains at least all the values in `self`.
@@ -602,9 +602,9 @@ where
     /// set.insert(4);
     /// assert_eq!(set.is_subset(&sup), false);
     /// ```
-    pub fn is_subset(&self, other: &LinkedHashSet<T, S>) -> bool {
-        self.iter().all(|v| other.contains(v))
-    }
+    pub fn is_subset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the set is a superset of another,
     /// i.e. `self` contains at least all the values in `other`.
@@ -627,9 +627,9 @@ where
     /// assert_eq!(set.is_superset(&sub), true);
     /// ```
     #[inline]
-    pub fn is_superset(&self, other: &LinkedHashSet<T, S>) -> bool {
-        other.is_subset(self)
-    }
+    pub fn is_superset(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
+
+}
 
     /// Adds a value to the set.
     ///
@@ -714,9 +714,9 @@ where
         T: Borrow<Q>,
         Q: Hash + Eq,
         Q: ?Sized,
-    {
-        self.map.remove(value).is_some()
-    }
+    { unreachable!() 
+
+}
 
     // TODO Non-trivial port without private access to map
     // /// Removes and returns the value in the set, if any, that is equal to the given one.
@@ -753,9 +753,9 @@ where
     // }
 
     /// Gets the first entry.
-    pub fn front(&self) -> Option<&T> {
-        self.map.front().map(|(k, _)| k)
-    }
+    pub fn front(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Removes the first entry.
     pub fn pop_front(&mut self) -> Option<T> {
@@ -763,21 +763,21 @@ where
     }
 
     /// Gets the last entry.
-    pub fn back(&self) -> Option<&T> {
-        self.map.back().map(|(k, _)| k)
-    }
+    pub fn back(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Removes the last entry.
-    pub fn pop_back(&mut self) -> Option<T> {
-        self.map.pop_back().map(|(k, _)| k)
-    }
+    pub fn pop_back(&mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: Hash + Eq + Clone, S: BuildHasher + Clone> Clone for LinkedHashSet<T, S> {
-    fn clone(&self) -> Self {
-        let map = self.map.clone();
-        Self { map }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T, S> PartialEq for LinkedHashSet<T, S>
@@ -785,13 +785,13 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    fn eq(&self, other: &LinkedHashSet<T, S>) -> bool {
-        if self.len() != other.len() {
-            return false;
-        }
+    fn eq(&self, other: &LinkedHashSet<T, S>) -> bool { unreachable!() 
 
-        self.iter().all(|key| other.contains(key))
-    }
+
+
+
+
+}
 }
 
 impl<T, S> Hash for LinkedHashSet<T, S>
@@ -799,11 +799,11 @@ where
     T: Eq + Hash,
     S: BuildHasher,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        for e in self {
-            e.hash(state);
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> Eq for LinkedHashSet<T, S>
@@ -850,9 +850,9 @@ where
     T: 'a + Eq + Hash + Copy,
     S: BuildHasher,
 {
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) {
-        self.extend(iter.into_iter().cloned());
-    }
+    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 impl<T, S> Default for LinkedHashSet<T, S>
@@ -861,11 +861,11 @@ where
     S: BuildHasher + Default,
 {
     /// Creates an empty `LinkedHashSet<T, S>` with the `Default` value for the hasher.
-    fn default() -> LinkedHashSet<T, S> {
-        LinkedHashSet {
-            map: LinkedHashMap::default(),
-        }
-    }
+    fn default() -> LinkedHashSet<T, S> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> BitOr<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
@@ -895,9 +895,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitor(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> {
-        self.union(rhs).cloned().collect()
-    }
+    fn bitor(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S> BitAnd<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
@@ -927,9 +927,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitand(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> {
-        self.intersection(rhs).cloned().collect()
-    }
+    fn bitand(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S> BitXor<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
@@ -959,9 +959,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn bitxor(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> {
-        self.symmetric_difference(rhs).cloned().collect()
-    }
+    fn bitxor(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
+
+}
 }
 
 impl<T, S> Sub<&LinkedHashSet<T, S>> for &LinkedHashSet<T, S>
@@ -991,9 +991,9 @@ where
     /// }
     /// assert_eq!(i, expected.len());
     /// ```
-    fn sub(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> {
-        self.difference(rhs).cloned().collect()
-    }
+    fn sub(self, rhs: &LinkedHashSet<T, S>) -> LinkedHashSet<T, S> { unreachable!() 
+
+}
 }
 
 /// An iterator over the items of a `LinkedHashSet`.
@@ -1086,9 +1086,9 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Iter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T, S> IntoIterator for LinkedHashSet<T, S>
@@ -1127,11 +1127,11 @@ where
 }
 
 impl<'a, K> Clone for Iter<'a, K> {
-    fn clone(&self) -> Iter<'a, K> {
-        Iter {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Iter<'a, K> { unreachable!() 
+
+
+
+}
 }
 impl<'a, K> Iterator for Iter<'a, K> {
     type Item = &'a K;
@@ -1139,25 +1139,25 @@ impl<'a, K> Iterator for Iter<'a, K> {
     fn next(&mut self) -> Option<&'a K> {
         self.iter.next()
     }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 impl<K> ExactSizeIterator for Iter<'_, K> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<'a, T> DoubleEndedIterator for Iter<'a, T> {
-    fn next_back(&mut self) -> Option<&'a T> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
 }
 
 impl<K: fmt::Debug> fmt::Debug for Iter<'_, K> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K> Iterator for IntoIter<K> {
@@ -1171,14 +1171,14 @@ impl<K> Iterator for IntoIter<K> {
     }
 }
 impl<K> ExactSizeIterator for IntoIter<K> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 impl<K> DoubleEndedIterator for IntoIter<K> {
-    fn next_back(&mut self) -> Option<K> {
-        self.iter.next_back().map(|(k, _)| k)
-    }
+    fn next_back(&mut self) -> Option<K> { unreachable!() 
+
+}
 }
 
 // TODO Non-trivial port without private access to map
@@ -1195,18 +1195,18 @@ impl<K> DoubleEndedIterator for IntoIter<K> {
 impl<K> Iterator for Drain<'_, K> {
     type Item = K;
 
-    fn next(&mut self) -> Option<K> {
-        self.iter.next().map(|(k, _)| k)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<K> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K> ExactSizeIterator for Drain<'_, K> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 // TODO Non-trivial port without private access to map
@@ -1221,12 +1221,12 @@ impl<K> ExactSizeIterator for Drain<'_, K> {
 // }
 
 impl<'a, T, S> Clone for Intersection<'a, T, S> {
-    fn clone(&self) -> Intersection<'a, T, S> {
-        Intersection {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Intersection<'a, T, S> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for Intersection<'a, T, S>
@@ -1236,23 +1236,23 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        loop {
-            match self.iter.next() {
-                None => return None,
-                Some(elt) => {
-                    if self.other.contains(elt) {
-                        return Some(elt);
-                    }
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Intersection<'_, T, S>
@@ -1260,18 +1260,18 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> Clone for Difference<'a, T, S> {
-    fn clone(&self) -> Difference<'a, T, S> {
-        Difference {
-            iter: self.iter.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Difference<'a, T, S> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for Difference<'a, T, S>
@@ -1281,23 +1281,23 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        loop {
-            match self.iter.next() {
-                None => return None,
-                Some(elt) => {
-                    if !self.other.contains(elt) {
-                        return Some(elt);
-                    }
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Difference<'_, T, S>
@@ -1305,17 +1305,17 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> Clone for SymmetricDifference<'a, T, S> {
-    fn clone(&self) -> SymmetricDifference<'a, T, S> {
-        SymmetricDifference {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> SymmetricDifference<'a, T, S> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, S> Iterator for SymmetricDifference<'a, T, S>
@@ -1325,12 +1325,12 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        self.iter.next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, S> fmt::Debug for SymmetricDifference<'_, T, S>
@@ -1338,17 +1338,17 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> Clone for Union<'a, T, S> {
-    fn clone(&self) -> Union<'a, T, S> {
-        Union {
-            iter: self.iter.clone(),
-        }
-    }
+    fn clone(&self) -> Union<'a, T, S> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, S> fmt::Debug for Union<'_, T, S>
@@ -1356,9 +1356,9 @@ where
     T: fmt::Debug + Eq + Hash,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, S> Iterator for Union<'a, T, S>
@@ -1368,12 +1368,12 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        self.iter.next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // TODO does not currently work like HashSet-HashMap with linked_hash_map

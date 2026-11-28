@@ -245,34 +245,34 @@ builder_with_fp!(BuilderWithFalsePositiveRate, mut, BloomFilter);
 builder_with_fp!(AtomicBuilderWithFalsePositiveRate, , AtomicBloomFilter);
 
 /// Returns the optimal (for false positive rate) number of hashes to perform for an item given the expected number of items in the bloom filter.
-pub fn optimal_hashes(num_bits: usize, num_items: usize) -> u32 {
-    // Proof: <https://gopiandcode.uk/logs/log-bloomfilters-debunked.html>.
-    let num_bits = num_bits as f64;
-    let hashes = LN_2 * num_bits / num_items as f64;
-    max(round(hashes) as u32, 1)
+pub fn optimal_hashes(num_bits: usize, num_items: usize) -> u32 { unreachable!() 
+
+
+
+
 }
 
 /// Returns the smallest size in bits of a Bloom filter containing `num_items` items to achieve the target false positive rate.
-pub fn optimal_size(num_items: usize, fp: f64) -> usize {
-    let num_items = num_items as f64;
-    let log2_2 = LN_2 * LN_2;
-    let result = 8 * ceil(num_items * ln(fp) / (-8.0 * log2_2)) as usize;
-    max(result, 64)
+pub fn optimal_size(num_items: usize, fp: f64) -> usize { unreachable!() 
+
+
+
+
 }
 
 /// Returns the probability of a "1" bit in the Bloom filter.
-pub fn expected_density(hashes: u32, bits: usize, items: usize) -> f64 {
-    let total_sets = (items * hashes as usize) as f64;
-    let bits = bits as f64;
-    let prob_set = 1.0 / bits;
-    let prob_not_set = 1.0 - prob_set;
-    let prob_all_not_set = crate::math::pow(prob_not_set, total_sets);
-    1.0 - prob_all_not_set
+pub fn expected_density(hashes: u32, bits: usize, items: usize) -> f64 { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Returns the expected false positive rate of a Bloom filter.
-pub fn expected_false_pos(hashes: u32, density: f64) -> f64 {
-    crate::math::pow(density, hashes as f64)
+pub fn expected_false_pos(hashes: u32, density: f64) -> f64 { unreachable!() 
+
 }
 
 #[cfg(test)]

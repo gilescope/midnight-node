@@ -122,12 +122,12 @@ impl Style {
     /// let style = Style::new().underline();
     /// println!("{}", style.paint("salutations"));
     /// ```
-    pub fn underline(&self) -> Style {
-        Style {
-            is_underline: true,
-            ..*self
-        }
-    }
+    pub fn underline(&self) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the blink property set.
     /// # Examples
@@ -138,12 +138,12 @@ impl Style {
     /// let style = Style::new().blink();
     /// println!("{}", style.paint("wazzup"));
     /// ```
-    pub fn blink(&self) -> Style {
-        Style {
-            is_blink: true,
-            ..*self
-        }
-    }
+    pub fn blink(&self) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the reverse property set.
     ///
@@ -155,12 +155,12 @@ impl Style {
     /// let style = Style::new().reverse();
     /// println!("{}", style.paint("aloha"));
     /// ```
-    pub fn reverse(&self) -> Style {
-        Style {
-            is_reverse: true,
-            ..*self
-        }
-    }
+    pub fn reverse(&self) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the hidden property set.
     ///
@@ -172,12 +172,12 @@ impl Style {
     /// let style = Style::new().hidden();
     /// println!("{}", style.paint("ahoy"));
     /// ```
-    pub fn hidden(&self) -> Style {
-        Style {
-            is_hidden: true,
-            ..*self
-        }
-    }
+    pub fn hidden(&self) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the strikethrough property set.
     ///
@@ -189,12 +189,12 @@ impl Style {
     /// let style = Style::new().strikethrough();
     /// println!("{}", style.paint("yo"));
     /// ```
-    pub fn strikethrough(&self) -> Style {
-        Style {
-            is_strikethrough: true,
-            ..*self
-        }
-    }
+    pub fn strikethrough(&self) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color property set.
     ///
@@ -206,12 +206,12 @@ impl Style {
     /// let style = Style::new().fg(Color::Yellow);
     /// println!("{}", style.paint("hi"));
     /// ```
-    pub fn fg(&self, foreground: Color) -> Style {
-        Style {
-            foreground: Some(foreground),
-            ..*self
-        }
-    }
+    pub fn fg(&self, foreground: Color) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Returns a `Style` with the background color property set.
     ///
@@ -223,12 +223,12 @@ impl Style {
     /// let style = Style::new().on(Color::Blue);
     /// println!("{}", style.paint("eyyyy"));
     /// ```
-    pub fn on(&self, background: Color) -> Style {
-        Style {
-            background: Some(background),
-            ..*self
-        }
-    }
+    pub fn on(&self, background: Color) -> Style { unreachable!() 
+
+
+
+
+}
 
     /// Return true if this `Style` has no actual styles, and can be written
     /// without any control characters.
@@ -372,9 +372,9 @@ pub enum Color {
 }
 
 impl Default for Color {
-    fn default() -> Self {
-        Color::White
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Color {
@@ -406,13 +406,13 @@ impl Color {
     /// let style = Color::Green.bold();
     /// println!("{}", style.paint("hey"));
     /// ```
-    pub fn bold(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_bold: true,
-            ..Style::default()
-        }
-    }
+    pub fn bold(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// dimmed property set.
@@ -425,13 +425,13 @@ impl Color {
     /// let style = Color::Yellow.dimmed();
     /// println!("{}", style.paint("sup"));
     /// ```
-    pub fn dimmed(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_dimmed: true,
-            ..Style::default()
-        }
-    }
+    pub fn dimmed(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// italic property set.
@@ -444,13 +444,13 @@ impl Color {
     /// let style = Color::Blue.italic();
     /// println!("{}", style.paint("greetings"));
     /// ```
-    pub fn italic(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_italic: true,
-            ..Style::default()
-        }
-    }
+    pub fn italic(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// underline property set.
@@ -463,13 +463,13 @@ impl Color {
     /// let style = Color::Purple.underline();
     /// println!("{}", style.paint("salutations"));
     /// ```
-    pub fn underline(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_underline: true,
-            ..Style::default()
-        }
-    }
+    pub fn underline(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// blink property set.
@@ -482,13 +482,13 @@ impl Color {
     /// let style = Color::Cyan.blink();
     /// println!("{}", style.paint("wazzup"));
     /// ```
-    pub fn blink(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_blink: true,
-            ..Style::default()
-        }
-    }
+    pub fn blink(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// reverse property set.
@@ -501,13 +501,13 @@ impl Color {
     /// let style = Color::Black.reverse();
     /// println!("{}", style.paint("aloha"));
     /// ```
-    pub fn reverse(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_reverse: true,
-            ..Style::default()
-        }
-    }
+    pub fn reverse(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// hidden property set.
@@ -520,13 +520,13 @@ impl Color {
     /// let style = Color::White.hidden();
     /// println!("{}", style.paint("ahoy"));
     /// ```
-    pub fn hidden(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_hidden: true,
-            ..Style::default()
-        }
-    }
+    pub fn hidden(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// strikethrough property set.
@@ -539,13 +539,13 @@ impl Color {
     /// let style = Color::Fixed(244).strikethrough();
     /// println!("{}", style.paint("yo"));
     /// ```
-    pub fn strikethrough(self) -> Style {
-        Style {
-            foreground: Some(self),
-            is_strikethrough: true,
-            ..Style::default()
-        }
-    }
+    pub fn strikethrough(self) -> Style { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a `Style` with the foreground color set to this color and the
     /// background color property set to the given color.
@@ -558,13 +558,13 @@ impl Color {
     /// let style = Color::Rgb(31, 31, 31).on(Color::White);
     /// println!("{}", style.paint("eyyyy"));
     /// ```
-    pub fn on(self, background: Color) -> Style {
-        Style {
-            foreground: Some(self),
-            background: Some(background),
-            ..Style::default()
-        }
-    }
+    pub fn on(self, background: Color) -> Style { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Color> for Style {
@@ -578,9 +578,9 @@ impl From<Color> for Style {
     /// assert_eq!(green_foreground, Color::Green.into());
     /// assert_eq!(green_foreground, Style::from(Color::Green));
     /// ```
-    fn from(color: Color) -> Style {
-        color.normal()
-    }
+    fn from(color: Color) -> Style { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

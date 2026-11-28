@@ -62,12 +62,12 @@ impl PeerId {
 	}
 
 	/// Try to extract `PeerId` from `Multiaddr`.
-	pub fn try_from_multiaddr(address: &Multiaddr) -> Option<PeerId> {
-		match address.iter().find(|protocol| std::matches!(protocol, Protocol::P2p(_))) {
-			Some(Protocol::P2p(multihash)) => Some(Self { multihash }),
-			_ => None,
-		}
-	}
+	pub fn try_from_multiaddr(address: &Multiaddr) -> Option<PeerId> { unreachable!() 
+
+
+
+
+}
 
 	/// Tries to turn a `Multihash` into a `PeerId`.
 	///
@@ -101,26 +101,26 @@ impl PeerId {
 	}
 
 	/// Convert `PeerId` into ed25519 public key bytes.
-	pub fn into_ed25519(&self) -> Option<[u8; 32]> {
-		let hash = &self.multihash;
-		// https://www.ietf.org/archive/id/draft-multiformats-multihash-07.html#name-the-multihash-identifier-re
-		if hash.code() != 0 {
-			// Hash is not identity
-			return None;
-		}
+	pub fn into_ed25519(&self) -> Option<[u8; 32]> { unreachable!() 
 
-		let public = libp2p_identity::PublicKey::try_decode_protobuf(hash.digest()).ok()?;
-		public.try_into_ed25519().ok().map(|public| public.to_bytes())
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Get `PeerId` from ed25519 public key bytes.
-	pub fn from_ed25519(bytes: &[u8; 32]) -> Option<PeerId> {
-		let public = libp2p_identity::ed25519::PublicKey::try_from_bytes(bytes).ok()?;
-		let public: libp2p_identity::PublicKey = public.into();
-		let peer_id: libp2p_identity::PeerId = public.into();
+	pub fn from_ed25519(bytes: &[u8; 32]) -> Option<PeerId> { unreachable!() 
 
-		Some(peer_id.into())
-	}
+
+
+
+
+}
 }
 
 impl AsRef<Multihash> for PeerId {

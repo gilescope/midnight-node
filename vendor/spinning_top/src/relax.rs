@@ -18,9 +18,9 @@ pub struct Spin;
 
 impl Relax for Spin {
     #[inline]
-    fn relax(&mut self) {
-        core::hint::spin_loop();
-    }
+    fn relax(&mut self) { unreachable!() 
+
+}
 }
 
 /// Exponential backoff.
@@ -38,13 +38,13 @@ impl Backoff {
 
 impl Relax for Backoff {
     #[inline]
-    fn relax(&mut self) {
-        for _ in 0..1_u16 << self.step {
-            core::hint::spin_loop();
-        }
+    fn relax(&mut self) { unreachable!() 
 
-        if self.step <= Self::YIELD_LIMIT {
-            self.step += 1;
-        }
-    }
+
+
+
+
+
+
+}
 }

@@ -17,44 +17,44 @@ pub struct ExecResult {
 impl ExecResult {
     /// Returns the exit code of the executed command.
     /// If the command has not yet exited, this will return `None`.
-    pub async fn exit_code(&self) -> Result<Option<i64>> {
-        let res = self.client.inspect_exec(&self.id).await?;
-        Ok(res.exit_code)
-    }
+    pub async fn exit_code(&self) -> Result<Option<i64>> { unreachable!() 
+
+
+}
 
     /// Returns an asynchronous reader for stdout. It follows log stream until the command exits.
-    pub fn stdout<'b>(&'b mut self) -> Pin<Box<dyn AsyncBufRead + Send + 'b>> {
-        Box::pin(tokio_util::io::StreamReader::new(&mut self.stdout))
-    }
+    pub fn stdout<'b>(&'b mut self) -> Pin<Box<dyn AsyncBufRead + Send + 'b>> { unreachable!() 
+
+}
 
     /// Returns an asynchronous reader for stderr. It follows log stream until the command exits.
-    pub fn stderr<'b>(&'b mut self) -> Pin<Box<dyn AsyncBufRead + Send + 'b>> {
-        Box::pin(tokio_util::io::StreamReader::new(&mut self.stderr))
-    }
+    pub fn stderr<'b>(&'b mut self) -> Pin<Box<dyn AsyncBufRead + Send + 'b>> { unreachable!() 
+
+}
 
     /// Returns stdout as a vector of bytes.
     /// Keep in mind that this will block until the command exits.
     ///
     /// If you want to read stdout in asynchronous manner, use [`ExecResult::stdout`] instead.
-    pub async fn stdout_to_vec(&mut self) -> Result<Vec<u8>> {
-        let mut stdout = Vec::new();
-        self.stdout().read_to_end(&mut stdout).await?;
-        Ok(stdout)
-    }
+    pub async fn stdout_to_vec(&mut self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Returns stderr as a vector of bytes.
     /// Keep in mind that this will block until the command exits.
     ///
     /// If you want to read stderr in asynchronous manner, use [`ExecResult::stderr`] instead.
-    pub async fn stderr_to_vec(&mut self) -> Result<Vec<u8>> {
-        let mut stderr = Vec::new();
-        self.stderr().read_to_end(&mut stderr).await?;
-        Ok(stderr)
-    }
+    pub async fn stderr_to_vec(&mut self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for ExecResult {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ExecResult").field("id", &self.id).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

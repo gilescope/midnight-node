@@ -14,41 +14,41 @@ impl<'a, T> Program<T>
 where
     T: Binder<'a>,
 {
-    pub fn to_pretty(&self) -> String {
-        let mut w = Vec::new();
+    pub fn to_pretty(&self) -> String { unreachable!() 
 
-        self.to_doc().render(80, &mut w).unwrap();
 
-        String::from_utf8(w)
-            .unwrap()
-            .lines()
-            // This is a hack to deal with blank newlines
-            // that end up with a bunch of useless whitespace
-            // because of the nesting
-            .map(|l| {
-                if l.chars().all(|c| c.is_whitespace()) {
-                    "".to_string()
-                } else {
-                    l.to_string()
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("\n")
-    }
 
-    fn to_doc(&self) -> RcDoc<'_, ()> {
-        let version = format!("{}.{}.{}", self.version.0, self.version.1, self.version.2);
 
-        RcDoc::text("(")
-            .append(RcDoc::text("program"))
-            .append(RcDoc::line())
-            .append(RcDoc::text(version))
-            .append(RcDoc::line())
-            .append(self.term.to_doc())
-            .nest(2)
-            .append(RcDoc::line_())
-            .append(RcDoc::text(")"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_doc(&self) -> RcDoc<'_, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Term<T>

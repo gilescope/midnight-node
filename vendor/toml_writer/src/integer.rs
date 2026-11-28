@@ -21,45 +21,45 @@ pub struct TomlIntegerFormat {
 
 impl TomlIntegerFormat {
     /// Creates a new integer format (decimal).
-    pub fn new() -> Self {
-        Self {
-            radix: Radix::Decimal,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Sets the format to decimal.
-    pub fn as_decimal(mut self) -> Self {
-        self.radix = Radix::Decimal;
-        self
-    }
+    pub fn as_decimal(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the format to hexadecimal with all characters in uppercase.
-    pub fn as_hex_upper(mut self) -> Self {
-        self.radix = Radix::Hexadecimal {
-            case: HexCase::Upper,
-        };
-        self
-    }
+    pub fn as_hex_upper(mut self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the format to hexadecimal with all characters in lowercase.
-    pub fn as_hex_lower(mut self) -> Self {
-        self.radix = Radix::Hexadecimal {
-            case: HexCase::Lower,
-        };
-        self
-    }
+    pub fn as_hex_lower(mut self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the format to octal.
-    pub fn as_octal(mut self) -> Self {
-        self.radix = Radix::Octal;
-        self
-    }
+    pub fn as_octal(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the format to binary.
-    pub fn as_binary(mut self) -> Self {
-        self.radix = Radix::Binary;
-        self
-    }
+    pub fn as_binary(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Formats `value` as a TOML integer.
     ///
@@ -68,27 +68,27 @@ impl TomlIntegerFormat {
     pub fn format<N: PartialOrd<i32>>(self, value: N) -> Option<TomlInteger<N>>
     where
         TomlInteger<N>: crate::WriteTomlValue,
-    {
-        match self.radix {
-            Radix::Decimal => (),
-            Radix::Hexadecimal { .. } | Radix::Octal | Radix::Binary => {
-                if value < 0 {
-                    return None;
-                }
-            }
-        }
+    { unreachable!() 
 
-        Some(TomlInteger {
-            value,
-            format: self,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for TomlIntegerFormat {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Helper struct for formatting TOML integers.
@@ -105,84 +105,84 @@ where
     Self: crate::WriteTomlValue,
 {
     /// Apply default formatting
-    pub fn new(value: N) -> Self {
-        Self {
-            value,
-            format: TomlIntegerFormat::new(),
-        }
-    }
+    pub fn new(value: N) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<u8> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<i8> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<u16> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<i16> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<u32> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<i32> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<u64> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<i64> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<u128> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<i128> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<usize> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl crate::WriteTomlValue for TomlInteger<isize> {
-    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result {
-        write_toml_value(self.value, &self.format, writer)
-    }
+    fn write_toml_value<W: crate::TomlWrite + ?Sized>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -206,15 +206,15 @@ fn write_toml_value<
     value: N,
     format: &TomlIntegerFormat,
     writer: &mut W,
-) -> fmt::Result {
-    match format.radix {
-        Radix::Decimal => write!(writer, "{value}")?,
-        Radix::Hexadecimal { case } => match case {
-            HexCase::Upper => write!(writer, "0x{value:X}")?,
-            HexCase::Lower => write!(writer, "0x{value:x}")?,
-        },
-        Radix::Octal => write!(writer, "0o{value:o}")?,
-        Radix::Binary => write!(writer, "0b{value:b}")?,
-    }
-    Ok(())
+) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }

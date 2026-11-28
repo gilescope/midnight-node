@@ -22,9 +22,9 @@ impl UninitializedFieldError {
 }
 
 impl fmt::Display for UninitializedFieldError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Field not initialized: {}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

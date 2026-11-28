@@ -25,154 +25,154 @@ pub struct TrafficFilterNewRequest {
 }
 
 impl TrafficFilterNewRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32, flags: u16) -> Self {
-        Self {
-            handle,
-            message: TcMessage::with_index(ifindex),
-            flags: NLM_F_REQUEST | flags,
-        }
-    }
+    pub(crate) fn new(handle: Handle, ifindex: i32, flags: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let Self {
-            mut handle,
-            message,
-            flags,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req = NetlinkMessage::from(
-            RouteNetlinkMessage::NewTrafficFilter(message),
-        );
-        req.header.flags = NLM_F_ACK | flags;
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set interface index.
     /// Equivalent to `dev STRING`, dev and block are mutually exlusive.
-    pub fn index(mut self, index: i32) -> Self {
-        self.message.header.index = index;
-        self
-    }
+    pub fn index(mut self, index: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Set block index.
     /// Equivalent to `block BLOCK_INDEX`.
-    pub fn block(mut self, block_index: u32) -> Self {
-        self.message.header.index = TcHeader::TCM_IFINDEX_MAGIC_BLOCK as i32;
-        self.message.header.parent = block_index.into();
-        self
-    }
+    pub fn block(mut self, block_index: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set parent.
     /// Equivalent to `[ root | ingress | egress | parent CLASSID ]`
     /// command args. They are mutually exclusive.
-    pub fn parent(mut self, parent: u32) -> Self {
-        self.message.header.parent = parent.into();
-        self
-    }
+    pub fn parent(mut self, parent: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to root.
-    pub fn root(mut self) -> Self {
-        self.message.header.parent = TcHandle::ROOT;
-        self
-    }
+    pub fn root(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to ingress.
-    pub fn ingress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_INGRESS,
-        };
-        self
-    }
+    pub fn ingress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set parent to egress.
-    pub fn egress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_EGRESS,
-        };
-        self
-    }
+    pub fn egress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set priority.
     /// Equivalent to `priority PRIO` or `pref PRIO`.
-    pub fn priority(mut self, priority: u16) -> Self {
-        self.message.header.info = u32::from(TcHandle {
-            major: priority,
-            minor: priority,
-        });
-        self
-    }
+    pub fn priority(mut self, priority: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set protocol.
     /// Equivalent to `protocol PROT`.
     /// Default: ETH_P_ALL 0x0003, see llproto_names at iproute2/lib/ll_proto.c.
-    pub fn protocol(mut self, protocol: u16) -> Self {
-        self.message.header.info = u32::from(TcHandle {
-            major: (self.message.header.info >> 16) as u16,
-            minor: protocol,
-        });
-        self
-    }
+    pub fn protocol(mut self, protocol: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// The 32bit filter allows to match arbitrary bitfields in the packet.
     /// Equivalent to `tc filter ... u32`.
-    pub fn u32(mut self, options: &[TcFilterU32Option]) -> Result<Self, Error> {
-        if self
-            .message
-            .attributes
-            .iter()
-            .any(|nla| matches!(nla, TcAttribute::Kind(_)))
-        {
-            return Err(Error::InvalidNla(
-                "message kind has already been set.".to_string(),
-            ));
-        }
-        self.message
-            .attributes
-            .push(TcAttribute::Kind(TcFilterU32::KIND.to_string()));
-        let mut nla_opts = Vec::new();
-        for opt in options {
-            nla_opts.push(TcOption::U32(opt.clone()));
-        }
-        self.message.attributes.push(TcAttribute::Options(nla_opts));
-        Ok(self)
-    }
+    pub fn u32(mut self, options: &[TcFilterU32Option]) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use u32 to implement traffic redirect.
     /// Equivalent to
     /// `tc filter add [dev source] [parent ffff:] [protocol all] \
     ///     u32 match u8 0 0 action mirred egress redirect dev dest`
     /// You need to set the `parent` and `protocol` before call redirect.
-    pub fn redirect(self, dst_index: u32) -> Result<Self, Error> {
-        let mut sel_na = TcU32Selector::default();
-        sel_na.flags = TcU32SelectorFlags::Terminal;
-        sel_na.nkeys = 1;
-        sel_na.keys = vec![TcU32Key::default()];
-        let mut tc_mirror_nla = TcMirror::default();
-        tc_mirror_nla.generic = TcActionGeneric::default();
-        tc_mirror_nla.generic.action = TcActionType::Stolen;
-        tc_mirror_nla.eaction = TcMirrorActionType::EgressRedir;
-        tc_mirror_nla.ifindex = dst_index;
-        let mut action_nla = TcAction::default();
-        action_nla.attributes = vec![
-            TcActionAttribute::Kind(TcActionMirror::KIND.to_string()),
-            TcActionAttribute::Options(vec![TcActionOption::Mirror(
-                TcActionMirrorOption::Parms(tc_mirror_nla),
-            )]),
-        ];
-        let u32_nla = vec![
-            TcFilterU32Option::Selector(sel_na),
-            TcFilterU32Option::Action(vec![action_nla]),
-        ];
-        self.u32(&u32_nla)
-    }
+    pub fn redirect(self, dst_index: u32) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -70,12 +70,12 @@ where
         cond: &AssignedBit<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<(Assigned, Assigned), Error> {
-        let new_x = self.select(layouter, cond, y, x)?;
-        let new_y = self.select(layouter, cond, x, y)?;
+    ) -> Result<(Assigned, Assigned), Error> { unreachable!() 
 
-        Ok((new_x, new_y))
-    }
+
+
+
+}
 }
 
 #[cfg(test)]

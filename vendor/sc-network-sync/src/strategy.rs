@@ -178,22 +178,22 @@ impl<B> std::fmt::Debug for SyncingAction<B>
 where
 	B: BlockT,
 {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match &self {
-			Self::StartRequest { peer_id, key, .. } => {
-				write!(f, "StartRequest {{ peer_id: {:?}, key: {:?} }}", peer_id, key)
-			},
-			Self::CancelRequest { peer_id, key } => {
-				write!(f, "CancelRequest {{ peer_id: {:?}, key: {:?} }}", peer_id, key)
-			},
-			Self::DropPeer(peer) => write!(f, "DropPeer({:?})", peer),
-			Self::ImportBlocks { blocks, .. } => write!(f, "ImportBlocks({:?})", blocks),
-			Self::ImportJustifications { hash, number, .. } => {
-				write!(f, "ImportJustifications({:?}, {:?})", hash, number)
-			},
-			Self::Finished => write!(f, "Finished"),
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B: BlockT> SyncingAction<B> {

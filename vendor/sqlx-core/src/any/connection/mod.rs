@@ -29,16 +29,16 @@ pub struct AnyConnection {
 
 impl AnyConnection {
     /// Returns the name of the database backend in use (e.g. PostgreSQL, MySQL, SQLite, etc.)
-    pub fn backend_name(&self) -> &str {
-        self.backend.name()
-    }
+    pub fn backend_name(&self) -> &str { unreachable!() 
 
-    pub(crate) fn connect(options: &AnyConnectOptions) -> BoxFuture<'_, crate::Result<Self>> {
-        Box::pin(async {
-            let driver = crate::any::driver::from_url(&options.database_url)?;
-            (driver.connect)(options).await
-        })
-    }
+}
+
+    pub(crate) fn connect(options: &AnyConnectOptions) -> BoxFuture<'_, crate::Result<Self>> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn connect_with_db<DB: Database>(
         options: &AnyConnectOptions,
@@ -47,24 +47,24 @@ impl AnyConnection {
         DB::Connection: AnyConnectionBackend,
         <DB::Connection as Connection>::Options:
             for<'a> TryFrom<&'a AnyConnectOptions, Error = Error>,
-    {
-        let res = TryFrom::try_from(options);
+    { unreachable!() 
 
-        Box::pin(async {
-            let options: <DB::Connection as Connection>::Options = res?;
 
-            Ok(AnyConnection {
-                backend: Box::new(options.connect().await?),
-            })
-        })
-    }
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "migrate")]
     pub(crate) fn get_migrate(
         &mut self,
-    ) -> crate::Result<&mut (dyn crate::migrate::Migrate + Send + 'static)> {
-        self.backend.as_migrate()
-    }
+    ) -> crate::Result<&mut (dyn crate::migrate::Migrate + Send + 'static)> { unreachable!() 
+
+}
 }
 
 impl Connection for AnyConnection {
@@ -72,24 +72,24 @@ impl Connection for AnyConnection {
 
     type Options = AnyConnectOptions;
 
-    fn close(self) -> BoxFuture<'static, Result<(), Error>> {
-        self.backend.close()
-    }
+    fn close(self) -> BoxFuture<'static, Result<(), Error>> { unreachable!() 
 
-    fn close_hard(self) -> BoxFuture<'static, Result<(), Error>> {
-        self.backend.close()
-    }
+}
 
-    fn ping(&mut self) -> BoxFuture<'_, Result<(), Error>> {
-        self.backend.ping()
-    }
+    fn close_hard(self) -> BoxFuture<'static, Result<(), Error>> { unreachable!() 
+
+}
+
+    fn ping(&mut self) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+}
 
     fn begin(&mut self) -> BoxFuture<'_, Result<Transaction<'_, Self::Database>, Error>>
     where
         Self: Sized,
-    {
-        Transaction::begin(self, None)
-    }
+    { unreachable!() 
+
+}
 
     fn begin_with(
         &mut self,
@@ -97,29 +97,29 @@ impl Connection for AnyConnection {
     ) -> BoxFuture<'_, Result<Transaction<'_, Self::Database>, Error>>
     where
         Self: Sized,
-    {
-        Transaction::begin(self, Some(statement.into()))
-    }
+    { unreachable!() 
 
-    fn cached_statements_size(&self) -> usize {
-        self.backend.cached_statements_size()
-    }
+}
 
-    fn clear_cached_statements(&mut self) -> BoxFuture<'_, crate::Result<()>> {
-        self.backend.clear_cached_statements()
-    }
+    fn cached_statements_size(&self) -> usize { unreachable!() 
 
-    fn shrink_buffers(&mut self) {
-        self.backend.shrink_buffers()
-    }
+}
 
-    #[doc(hidden)]
-    fn flush(&mut self) -> BoxFuture<'_, Result<(), Error>> {
-        self.backend.flush()
-    }
+    fn clear_cached_statements(&mut self) -> BoxFuture<'_, crate::Result<()>> { unreachable!() 
+
+}
+
+    fn shrink_buffers(&mut self) { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    fn should_flush(&self) -> bool {
-        self.backend.should_flush()
-    }
+    fn flush(&mut self) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+}
+
+    #[doc(hidden)]
+    fn should_flush(&self) -> bool { unreachable!() 
+
+}
 }

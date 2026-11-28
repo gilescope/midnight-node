@@ -55,21 +55,21 @@ pub fn decode_composite_as_fields<'resolver, R>(
 where
     R: TypeResolver,
     R::TypeId: Clone,
-{
-    // Build a Composite type to pass to a one-off visitor:
-    let mut composite = scale_decode::visitor::types::Composite::new(
-        core::iter::empty(),
-        input,
-        fields,
-        types,
-        false,
-    );
-    // Decode into a Composite value from this:
-    let val = visit_composite::<R, TypeIdContext>(&mut composite)?;
-    // Consume remaining bytes and update input cursor:
-    composite.skip_decoding()?;
-    *input = composite.bytes_from_undecoded();
-    Ok(val)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Sequences, Tuples and Arrays all have the same methods, so decode them in the same way:
@@ -92,22 +92,22 @@ impl scale_decode::DecodeAsFields for Composite<()> {
         input: &mut &[u8],
         fields: &mut dyn FieldIter<'resolver, R::TypeId>,
         types: &'resolver R,
-    ) -> Result<Self, scale_decode::Error> {
-        // Build a Composite type to pass to a one-off visitor:
-        let mut composite = scale_decode::visitor::types::Composite::new(
-            core::iter::empty(),
-            input,
-            fields,
-            types,
-            false,
-        );
-        // Decode into a Composite value from this:
-        let val = visit_composite::<R, EmptyContext>(&mut composite);
-        // Consume remaining bytes and update input cursor:
-        composite.skip_decoding()?;
-        *input = composite.bytes_from_undecoded();
-        val.map_err(From::from).map(|v| v.map_context(|_| {}))
-    }
+    ) -> Result<Self, scale_decode::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl scale_decode::DecodeAsFields for Value<()> {
@@ -115,10 +115,10 @@ impl scale_decode::DecodeAsFields for Value<()> {
         input: &mut &[u8],
         fields: &mut dyn FieldIter<'resolver, R::TypeId>,
         types: &'resolver R,
-    ) -> Result<Self, scale_decode::Error> {
-        let composite = Composite::<()>::decode_as_fields(input, fields, types)?;
-        Ok(Value { value: ValueDef::Composite(composite), context: () })
-    }
+    ) -> Result<Self, scale_decode::Error> { unreachable!() 
+
+
+}
 }
 
 impl scale_decode::IntoVisitor for Value<()> {
@@ -126,9 +126,9 @@ impl scale_decode::IntoVisitor for Value<()> {
     type AnyVisitor<R: scale_decode::TypeResolver> =
         scale_decode::visitor::VisitorWithCrateError<DecodeValueVisitor<R, EmptyContext>>;
 
-    fn into_visitor<R: scale_decode::TypeResolver>() -> Self::AnyVisitor<R> {
-        scale_decode::visitor::VisitorWithCrateError(DecodeValueVisitor::new())
-    }
+    fn into_visitor<R: scale_decode::TypeResolver>() -> Self::AnyVisitor<R> { unreachable!() 
+
+}
 }
 
 /// We can use [`DecodeValueVisitor`] to decode values, but have two cases to handle:
@@ -167,9 +167,9 @@ pub struct DecodeValueVisitor<R: TypeResolver, F> {
     resolver: PhantomData<(R, F)>,
 }
 impl<R: TypeResolver, F> Default for DecodeValueVisitor<R, F> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<R: TypeResolver, F> DecodeValueVisitor<R, F> {

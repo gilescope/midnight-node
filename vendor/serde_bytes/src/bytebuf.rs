@@ -49,14 +49,14 @@ pub struct ByteBuf {
 
 impl ByteBuf {
     /// Construct a new, empty `ByteBuf`.
-    pub fn new() -> Self {
-        ByteBuf::from(Vec::new())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Construct a new, empty `ByteBuf` with the specified capacity.
-    pub fn with_capacity(cap: usize) -> Self {
-        ByteBuf::from(Vec::with_capacity(cap))
-    }
+    pub fn with_capacity(cap: usize) -> Self { unreachable!() 
+
+}
 
     /// Wrap existing bytes in a `ByteBuf`.
     pub fn from<T: Into<Vec<u8>>>(bytes: T) -> Self {
@@ -71,132 +71,132 @@ impl ByteBuf {
     }
 
     #[allow(missing_docs)]
-    pub fn into_boxed_bytes(self) -> Box<Bytes> {
-        self.bytes.into_boxed_slice().into()
-    }
+    pub fn into_boxed_bytes(self) -> Box<Bytes> { unreachable!() 
+
+}
 
     // This would hit "cannot move out of borrowed content" if invoked through
     // the Deref impl; make it just work.
     #[doc(hidden)]
-    pub fn into_boxed_slice(self) -> Box<[u8]> {
-        self.bytes.into_boxed_slice()
-    }
+    pub fn into_boxed_slice(self) -> Box<[u8]> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     #[allow(clippy::should_implement_trait)]
-    pub fn into_iter(self) -> <Vec<u8> as IntoIterator>::IntoIter {
-        self.bytes.into_iter()
-    }
+    pub fn into_iter(self) -> <Vec<u8> as IntoIterator>::IntoIter { unreachable!() 
+
+}
 }
 
 impl Debug for ByteBuf {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.bytes, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for ByteBuf {
-    fn as_ref(&self) -> &[u8] {
-        &self.bytes
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for ByteBuf {
-    fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.bytes
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl Deref for ByteBuf {
     type Target = Vec<u8>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.bytes
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for ByteBuf {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.bytes
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl Borrow<Bytes> for ByteBuf {
-    fn borrow(&self) -> &Bytes {
-        Bytes::new(&self.bytes)
-    }
+    fn borrow(&self) -> &Bytes { unreachable!() 
+
+}
 }
 
 impl BorrowMut<Bytes> for ByteBuf {
-    fn borrow_mut(&mut self) -> &mut Bytes {
-        unsafe { &mut *(&mut self.bytes as &mut [u8] as *mut [u8] as *mut Bytes) }
-    }
+    fn borrow_mut(&mut self) -> &mut Bytes { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for ByteBuf {
-    fn from(bytes: Vec<u8>) -> Self {
-        ByteBuf { bytes }
-    }
+    fn from(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Rhs> PartialEq<Rhs> for ByteBuf
 where
     Rhs: ?Sized + AsRef<[u8]>,
 {
-    fn eq(&self, other: &Rhs) -> bool {
-        self.as_ref().eq(other.as_ref())
-    }
+    fn eq(&self, other: &Rhs) -> bool { unreachable!() 
+
+}
 }
 
 impl<Rhs> PartialOrd<Rhs> for ByteBuf
 where
     Rhs: ?Sized + AsRef<[u8]>,
 {
-    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> {
-        self.as_ref().partial_cmp(other.as_ref())
-    }
+    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Hash for ByteBuf {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.bytes.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl IntoIterator for ByteBuf {
     type Item = u8;
     type IntoIter = <Vec<u8> as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a ByteBuf {
     type Item = &'a u8;
     type IntoIter = <&'a [u8] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a mut ByteBuf {
     type Item = &'a mut u8;
     type IntoIter = <&'a mut [u8] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl Serialize for ByteBuf {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&self.bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct ByteBufVisitor;
@@ -232,23 +232,23 @@ impl<'de> Visitor<'de> for ByteBufVisitor {
     fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<ByteBuf, E>
     where
         E: Error,
-    {
-        Ok(ByteBuf::from(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<ByteBuf, E>
     where
         E: Error,
-    {
-        Ok(ByteBuf::from(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<ByteBuf, E>
     where
         E: Error,
-    {
-        Ok(ByteBuf::from(v))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for ByteBuf {

@@ -47,15 +47,15 @@ pin_project! {
 impl<T, U> Deref for Framed<T, U> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, U> DerefMut for Framed<T, U> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T, U> Framed<T, U>
@@ -82,73 +82,73 @@ where
             read_buffer,
             ..
         }: FramedParts<T, U>,
-    ) -> Self {
-        let framed_write = framed_write_2(Fuse::new(io, codec), Some(write_buffer));
-        let framed_read = framed_read_2(framed_write, Some(read_buffer));
-        Self { inner: framed_read }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Consumes the `Framed`, returning its parts, such that a new
     /// `Framed` may be constructed, possibly with a different codec.
     ///
     /// See also [`Framed::from_parts`].
-    pub fn into_parts(self) -> FramedParts<T, U> {
-        let (framed_write, read_buffer) = self.inner.into_parts();
-        let (fuse, write_buffer) = framed_write.into_parts();
-        FramedParts {
-            io: fuse.t,
-            codec: fuse.u,
-            read_buffer,
-            write_buffer,
-            _priv: (),
-        }
-    }
+    pub fn into_parts(self) -> FramedParts<T, U> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Consumes the `Framed`, returning its underlying I/O stream.
     ///
     /// Note that data that has already been read or written but not yet
     /// consumed by the decoder or flushed, respectively, is dropped.
     /// To retain any such potentially buffered data, use [`Framed::into_parts()`].
-    pub fn into_inner(self) -> T {
-        self.into_parts().io
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying codec wrapped by
     /// `Framed`.
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec(&self) -> &U {
-        &self.inner.u
-    }
+    pub fn codec(&self) -> &U { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying codec wrapped by
     /// `Framed`.
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_mut(&mut self) -> &mut U {
-        &mut self.inner.u
-    }
+    pub fn codec_mut(&mut self) -> &mut U { unreachable!() 
+
+}
 
     /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut {
-        self.inner.buffer()
-    }
+    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 
     /// High-water mark for writes, in bytes
     ///
     /// See [`FramedWrite::send_high_water_mark`].
-    pub fn send_high_water_mark(&self) -> usize {
-        self.inner.high_water_mark
-    }
+    pub fn send_high_water_mark(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets high-water mark for writes, in bytes
     ///
     /// See [`FramedWrite::set_send_high_water_mark`].
-    pub fn set_send_high_water_mark(&mut self, hwm: usize) {
-        self.inner.high_water_mark = hwm;
-    }
+    pub fn set_send_high_water_mark(&mut self, hwm: usize) { unreachable!() 
+
+}
 }
 
 impl<T, U> Stream for Framed<T, U>
@@ -206,13 +206,13 @@ impl<T, U> FramedParts<T, U> {
     where
         V: Encoder + Decoder,
         F: FnOnce(U) -> V,
-    {
-        FramedParts {
-            io: self.io,
-            codec: f(self.codec),
-            read_buffer: self.read_buffer,
-            write_buffer: self.write_buffer,
-            _priv: (),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }

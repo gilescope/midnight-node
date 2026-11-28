@@ -6,6 +6,6 @@ use cquisitor_lib::validators::validator::validate_transaction;
 pub fn validate_tx(
     tx_hex: &str,
     validation_context: ValidationInputContext,
-) -> Result<ValidationResult, JsError> {
-    validate_transaction(tx_hex, validation_context)
+) -> Result<ValidationResult, JsError> { unreachable!() 
+
 }

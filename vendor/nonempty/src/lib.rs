@@ -75,9 +75,9 @@ impl<T> NonEmpty<T> {
     /// *head *= 42;
     /// assert_eq!(non_empty.first(), &42);
     /// ```
-    pub fn first_mut(&mut self) -> &mut T {
-        &mut self.head
-    }
+    pub fn first_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get the possibly-empty tail of the list.
     ///
@@ -90,19 +90,19 @@ impl<T> NonEmpty<T> {
     /// let non_empty = NonEmpty::from((1, vec![4, 2, 3]));
     /// assert_eq!(non_empty.tail(), &[4, 2, 3]);
     /// ```
-    pub fn tail(&self) -> &[T] {
-        &self.tail
-    }
+    pub fn tail(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Push an element to the end of the list.
-    pub fn push(&mut self, e: T) {
-        self.tail.push(e)
-    }
+    pub fn push(&mut self, e: T) { unreachable!() 
+
+}
 
     /// Pop an element from the end of the list.
-    pub fn pop(&mut self) -> Option<T> {
-        self.tail.pop()
-    }
+    pub fn pop(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     /// Inserts an element at position index within the vector, shifting all elements after it to the right.
     ///
@@ -123,43 +123,43 @@ impl<T> NonEmpty<T> {
     /// non_empty.insert(0, 42);
     /// assert_eq!(non_empty, NonEmpty::from((42, vec![1, 4, 2, 3, 5])));
     /// ```
-    pub fn insert(&mut self, index: usize, element: T) {
-        let len = self.len();
-        assert!(index <= len);
+    pub fn insert(&mut self, index: usize, element: T) { unreachable!() 
 
-        if index == 0 {
-            let head = mem::replace(&mut self.head, element);
-            self.tail.insert(0, head);
-        } else {
-            self.tail.insert(index - 1, element);
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Get the length of the list.
-    pub fn len(&self) -> usize {
-        self.tail.len() + 1
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the capacity of the list.
-    pub fn capacity(&self) -> usize {
-        self.tail.capacity() + 1
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the last element. Never fails.
-    pub fn last(&self) -> &T {
-        match self.tail.last() {
-            None => &self.head,
-            Some(e) => e,
-        }
-    }
+    pub fn last(&self) -> &T { unreachable!() 
+
+
+
+
+}
 
     /// Get the last element mutably.
-    pub fn last_mut(&mut self) -> &mut T {
-        match self.tail.last_mut() {
-            None => &mut self.head,
-            Some(e) => e,
-        }
-    }
+    pub fn last_mut(&mut self) -> &mut T { unreachable!() 
+
+
+
+
+}
 
     /// Check whether an element is contained in the list.
     ///
@@ -174,33 +174,33 @@ impl<T> NonEmpty<T> {
     pub fn contains(&self, x: &T) -> bool
     where
         T: PartialEq,
-    {
-        self.iter().any(|e| e == x)
-    }
+    { unreachable!() 
+
+}
 
     /// Get an element by index.
-    pub fn get(&self, index: usize) -> Option<&T> {
-        if index == 0 {
-            Some(&self.head)
-        } else {
-            self.tail.get(index - 1)
-        }
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get an element by index, mutably.
-    pub fn get_mut(&mut self, index: usize) -> Option<&mut T> {
-        if index == 0 {
-            Some(&mut self.head)
-        } else {
-            self.tail.get_mut(index - 1)
-        }
-    }
+    pub fn get_mut(&mut self, index: usize) -> Option<&mut T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Truncate the list to a certain size. Must be greater than `0`.
-    pub fn truncate(&mut self, len: usize) {
-        assert!(len >= 1);
-        self.tail.truncate(len - 1);
-    }
+    pub fn truncate(&mut self, len: usize) { unreachable!() 
+
+
+}
 
     /// ```
     /// use nonempty::NonEmpty;
@@ -259,12 +259,12 @@ impl<T> NonEmpty<T> {
     pub fn from_slice(slice: &[T]) -> Option<NonEmpty<T>>
     where
         T: Clone,
-    {
-        slice.split_first().map(|(h, t)| NonEmpty {
-            head: h.clone(),
-            tail: t.into(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Often we have a `Vec` (or slice `&[T]`) but want to ensure that it is `NonEmpty` before
     /// proceeding with a computation. Using `from_vec` will give us a proof
@@ -313,9 +313,9 @@ impl<T> NonEmpty<T> {
     /// // Guaranteed to have the head element.
     /// assert_eq!(non_empty.split_first(), (&1, &[][..]));
     /// ```
-    pub fn split_first(&self) -> (&T, &[T]) {
-        (&self.head, &self.tail)
-    }
+    pub fn split_first(&self) -> (&T, &[T]) { unreachable!() 
+
+}
 
     /// Deconstruct a `NonEmpty` into its first, last, and
     /// middle elements, in that order.
@@ -338,12 +338,12 @@ impl<T> NonEmpty<T> {
     /// // Guaranteed to have the last element.
     /// assert_eq!(non_empty.split(), (&1, &[][..], &1));
     /// ```
-    pub fn split(&self) -> (&T, &[T], &T) {
-        match self.tail.split_last() {
-            None => (&self.head, &[], &self.head),
-            Some((last, middle)) => (&self.head, middle, last),
-        }
-    }
+    pub fn split(&self) -> (&T, &[T], &T) { unreachable!() 
+
+
+
+
+}
 
     /// Append a `Vec` to the tail of the `NonEmpty`.
     ///
@@ -360,9 +360,9 @@ impl<T> NonEmpty<T> {
     ///
     /// assert_eq!(non_empty, expected);
     /// ```
-    pub fn append(&mut self, other: &mut Vec<T>) {
-        self.tail.append(other)
-    }
+    pub fn append(&mut self, other: &mut Vec<T>) { unreachable!() 
+
+}
 
     /// A structure preserving `map`. This is useful for when
     /// we wish to keep the `NonEmpty` structure guaranteeing
@@ -385,12 +385,12 @@ impl<T> NonEmpty<T> {
     pub fn map<U, F>(self, mut f: F) -> NonEmpty<U>
     where
         F: FnMut(T) -> U,
-    {
-        NonEmpty {
-            head: f(self.head),
-            tail: self.tail.into_iter().map(f).collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// When we have a function that goes from some `T` to a `NonEmpty<U>`,
     /// we may want to apply it to a `NonEmpty<T>` but keep the structure flat.
@@ -416,16 +416,16 @@ impl<T> NonEmpty<T> {
     pub fn flat_map<U, F>(self, mut f: F) -> NonEmpty<U>
     where
         F: FnMut(T) -> NonEmpty<U>,
-    {
-        let mut heads = f(self.head);
-        let mut tails = self
-            .tail
-            .into_iter()
-            .flat_map(|t| f(t).into_iter())
-            .collect();
-        heads.append(&mut tails);
-        heads
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Flatten nested `NonEmpty`s into a single one.
     ///
@@ -443,9 +443,9 @@ impl<T> NonEmpty<T> {
     ///
     /// assert_eq!(NonEmpty::flatten(non_empty), expected);
     /// ```
-    pub fn flatten(full: NonEmpty<NonEmpty<T>>) -> Self {
-        full.flat_map(|n| n)
-    }
+    pub fn flatten(full: NonEmpty<NonEmpty<T>>) -> Self { unreachable!() 
+
+}
 
     /// Binary searches this sorted non-empty vector for a given element.
     ///
@@ -483,9 +483,9 @@ impl<T> NonEmpty<T> {
     pub fn binary_search(&self, x: &T) -> Result<usize, usize>
     where
         T: Ord,
-    {
-        self.binary_search_by(|p| p.cmp(x))
-    }
+    { unreachable!() 
+
+}
 
     /// Binary searches this sorted non-empty with a comparator function.
     ///
@@ -521,17 +521,17 @@ impl<T> NonEmpty<T> {
     pub fn binary_search_by<'a, F>(&'a self, mut f: F) -> Result<usize, usize>
     where
         F: FnMut(&'a T) -> Ordering,
-    {
-        match f(&self.head) {
-            Ordering::Equal => Ok(0),
-            Ordering::Greater => Err(0),
-            Ordering::Less => self
-                .tail
-                .binary_search_by(f)
-                .map(|index| index + 1)
-                .map_err(|index| index + 1),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Binary searches this sorted non-empty vector with a key extraction function.
     ///
@@ -568,9 +568,9 @@ impl<T> NonEmpty<T> {
     where
         B: Ord,
         F: FnMut(&'a T) -> B,
-    {
-        self.binary_search_by(|k| f(k).cmp(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the maximum element in the non-empty vector.
     ///
@@ -590,9 +590,9 @@ impl<T> NonEmpty<T> {
     pub fn maximum(&self) -> &T
     where
         T: Ord,
-    {
-        self.maximum_by(|i, j| i.cmp(j))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the minimum element in the non-empty vector.
     ///
@@ -612,9 +612,9 @@ impl<T> NonEmpty<T> {
     pub fn minimum(&self) -> &T
     where
         T: Ord,
-    {
-        self.minimum_by(|i, j| i.cmp(j))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the element that gives the maximum value with respect to the specified comparison function.
     ///
@@ -634,17 +634,17 @@ impl<T> NonEmpty<T> {
     pub fn maximum_by<F>(&self, compare: F) -> &T
     where
         F: Fn(&T, &T) -> Ordering,
-    {
-        let mut max = &self.head;
-        for i in self.tail.iter() {
-            max = match compare(&max, &i) {
-                Ordering::Equal => max,
-                Ordering::Less => &i,
-                Ordering::Greater => max,
-            };
-        }
-        max
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the element that gives the minimum value with respect to the specified comparison function.
     ///
@@ -662,9 +662,9 @@ impl<T> NonEmpty<T> {
     pub fn minimum_by<F>(&self, compare: F) -> &T
     where
         F: Fn(&T, &T) -> Ordering,
-    {
-        self.maximum_by(|a, b| compare(a, b).reverse())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the element that gives the maximum value with respect to the specified function.
     ///
@@ -685,9 +685,9 @@ impl<T> NonEmpty<T> {
     where
         U: Ord,
         F: Fn(&T) -> &U,
-    {
-        self.maximum_by(|i, j| f(i).cmp(f(j)))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the element that gives the minimum value with respect to the specified function.
     ///
@@ -708,49 +708,49 @@ impl<T> NonEmpty<T> {
     where
         U: Ord,
         F: Fn(&T) -> &U,
-    {
-        self.minimum_by(|i, j| f(i).cmp(f(j)))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> From<NonEmpty<T>> for Vec<T> {
     /// Turns a non-empty list into a Vec.
-    fn from(nonempty: NonEmpty<T>) -> Vec<T> {
-        iter::once(nonempty.head).chain(nonempty.tail).collect()
-    }
+    fn from(nonempty: NonEmpty<T>) -> Vec<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<NonEmpty<T>> for (T, Vec<T>) {
     /// Turns a non-empty list into a Vec.
-    fn from(nonempty: NonEmpty<T>) -> (T, Vec<T>) {
-        (nonempty.head, nonempty.tail)
-    }
+    fn from(nonempty: NonEmpty<T>) -> (T, Vec<T>) { unreachable!() 
+
+}
 }
 
 impl<T> From<(T, Vec<T>)> for NonEmpty<T> {
     /// Turns a pair of an element and a Vec into
     /// a NonEmpty.
-    fn from((head, tail): (T, Vec<T>)) -> Self {
-        NonEmpty { head, tail }
-    }
+    fn from((head, tail): (T, Vec<T>)) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for NonEmpty<T> {
     type Item = T;
     type IntoIter = iter::Chain<iter::Once<T>, vec::IntoIter<Self::Item>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        iter::once(self.head).chain(self.tail)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a NonEmpty<T> {
     type Item = &'a T;
     type IntoIter = iter::Chain<iter::Once<&'a T>, std::slice::Iter<'a, T>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        iter::once(&self.head).chain(self.tail.iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> std::ops::Index<usize> for NonEmpty<T> {
@@ -765,23 +765,23 @@ impl<T> std::ops::Index<usize> for NonEmpty<T> {
     /// assert_eq!(non_empty[1], 2);
     /// assert_eq!(non_empty[3], 4);
     /// ```
-    fn index(&self, index: usize) -> &T {
-        if index > 0 {
-            &self.tail[index - 1]
-        } else {
-            &self.head
-        }
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> std::ops::IndexMut<usize> for NonEmpty<T> {
-    fn index_mut(&mut self, index: usize) -> &mut T {
-        if index > 0 {
-            &mut self.tail[index - 1]
-        } else {
-            &mut self.head
-        }
-    }
+    fn index_mut(&mut self, index: usize) -> &mut T { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serialize")]
@@ -796,21 +796,21 @@ pub mod serialize {
     }
 
     impl fmt::Display for Error {
-        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            match self {
-                Self::Empty => f.write_str(
-                    "the vector provided was empty, NonEmpty needs at least one element",
-                ),
-            }
-        }
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<T> TryFrom<Vec<T>> for NonEmpty<T> {
         type Error = Error;
 
-        fn try_from(vec: Vec<T>) -> Result<Self, Self::Error> {
-            NonEmpty::from_vec(vec).ok_or(Error::Empty)
-        }
+        fn try_from(vec: Vec<T>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
     }
 }
 

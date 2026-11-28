@@ -78,10 +78,10 @@ impl Pedersen {
     /// Returns a random `(g^r, r)`.
     pub fn blinding_component<R: Rng + CryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> (Self, PedersenRandomness) {
-        let rand: PedersenRandomness = rng.r#gen();
-        (rand.into(), rand)
-    }
+    ) -> (Self, PedersenRandomness) { unreachable!() 
+
+
+}
 }
 
 impl Add<Pedersen> for Pedersen {

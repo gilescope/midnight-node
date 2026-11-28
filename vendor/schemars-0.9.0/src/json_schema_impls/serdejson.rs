@@ -8,13 +8,13 @@ use serde_json::{Map, Number, Value};
 impl JsonSchema for Value {
     inline_schema!();
 
-    fn schema_name() -> Cow<'static, str> {
-        "AnyValue".into()
-    }
+    fn schema_name() -> Cow<'static, str> { unreachable!() 
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        true.into()
-    }
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+}
 }
 
 forward_impl!(Map<String, Value> => BTreeMap<String, Value>);
@@ -22,15 +22,15 @@ forward_impl!(Map<String, Value> => BTreeMap<String, Value>);
 impl JsonSchema for Number {
     inline_schema!();
 
-    fn schema_name() -> Cow<'static, str> {
-        "Number".into()
-    }
+    fn schema_name() -> Cow<'static, str> { unreachable!() 
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        json_schema!({
-            "type": "number"
-        })
-    }
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "raw_value")]

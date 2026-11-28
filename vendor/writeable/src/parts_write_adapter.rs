@@ -11,14 +11,14 @@ pub struct CoreWriteAsPartsWrite<W: fmt::Write + ?Sized>(pub W);
 
 impl<W: fmt::Write + ?Sized> fmt::Write for CoreWriteAsPartsWrite<W> {
     #[inline]
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        self.0.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        self.0.write_char(c)
-    }
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<W: fmt::Write + ?Sized> PartsWrite for CoreWriteAsPartsWrite<W> {
@@ -29,9 +29,9 @@ impl<W: fmt::Write + ?Sized> PartsWrite for CoreWriteAsPartsWrite<W> {
         &mut self,
         _part: Part,
         mut f: impl FnMut(&mut Self::SubPartsWrite) -> fmt::Result,
-    ) -> fmt::Result {
-        f(self)
-    }
+    ) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A [`Writeable`] that writes out the given part.
@@ -89,34 +89,34 @@ pub struct WithPart<T: ?Sized> {
 
 impl<T: Writeable + ?Sized> Writeable for WithPart<T> {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        self.writeable.write_to(sink)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn write_to_parts<W: PartsWrite + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        sink.with_part(self.part, |w| self.writeable.write_to_parts(w))
-    }
+    fn write_to_parts<W: PartsWrite + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        self.writeable.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
 
-    fn writeable_borrow(&self) -> Option<&str> {
-        self.writeable.writeable_borrow()
-    }
+}
+
+    fn writeable_borrow(&self) -> Option<&str> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn write_to_string(&self) -> Cow<'_, str> {
-        self.writeable.write_to_string()
-    }
+    fn write_to_string(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 }
 
 impl<T: Writeable + ?Sized> fmt::Display for WithPart<T> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Writeable::write_to(&self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

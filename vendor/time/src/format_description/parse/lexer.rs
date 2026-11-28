@@ -19,9 +19,9 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'iter, 'token, I> Lexed<I>
@@ -31,83 +31,83 @@ where
 {
     /// Peek at the next item in the iterator.
     #[inline]
-    pub(super) fn peek(&mut self) -> Option<&I::Item> {
-        self.iter.peek()
-    }
+    pub(super) fn peek(&mut self) -> Option<&I::Item> { unreachable!() 
+
+}
 
     /// Consume the next token if it is whitespace.
     #[inline]
-    pub(super) fn next_if_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> {
-        if let Some(&Ok(Token::ComponentPart {
-            kind: ComponentKind::Whitespace,
-            value,
-        })) = self.peek()
-        {
-            self.next(); // consume
-            Some(value)
-        } else {
-            None
-        }
-    }
+    pub(super) fn next_if_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume the next token if it is a component item that is not whitespace.
     #[inline]
-    pub(super) fn next_if_not_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> {
-        if let Some(&Ok(Token::ComponentPart {
-            kind: ComponentKind::NotWhitespace,
-            value,
-        })) = self.peek()
-        {
-            self.next(); // consume
-            Some(value)
-        } else {
-            None
-        }
-    }
+    pub(super) fn next_if_not_whitespace(&mut self) -> Option<Spanned<&'token [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume the next token if it is an opening bracket.
     #[inline]
-    pub(super) fn next_if_opening_bracket(&mut self) -> Option<Location> {
-        if let Some(&Ok(Token::Bracket {
-            kind: BracketKind::Opening,
-            location,
-        })) = self.peek()
-        {
-            self.next(); // consume
-            Some(location)
-        } else {
-            None
-        }
-    }
+    pub(super) fn next_if_opening_bracket(&mut self) -> Option<Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Peek at the next token if it is a closing bracket.
     #[inline]
-    pub(super) fn peek_closing_bracket(&'iter mut self) -> Option<&'iter Location> {
-        if let Some(Ok(Token::Bracket {
-            kind: BracketKind::Closing,
-            location,
-        })) = self.peek()
-        {
-            Some(location)
-        } else {
-            None
-        }
-    }
+    pub(super) fn peek_closing_bracket(&'iter mut self) -> Option<&'iter Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume the next token if it is a closing bracket.
     #[inline]
-    pub(super) fn next_if_closing_bracket(&mut self) -> Option<Location> {
-        if let Some(&Ok(Token::Bracket {
-            kind: BracketKind::Closing,
-            location,
-        })) = self.peek()
-        {
-            self.next(); // consume
-            Some(location)
-        } else {
-            None
-        }
-    }
+    pub(super) fn next_if_closing_bracket(&mut self) -> Option<Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A token emitted by the lexer. There is no semantic meaning at this stage.

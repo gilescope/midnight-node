@@ -8,16 +8,16 @@ pub struct GrpcMethod<'a> {
 impl<'a> GrpcMethod<'a> {
     /// Create a new `GrpcMethod` extension.
     #[doc(hidden)]
-    pub fn new(service: &'a str, method: &'a str) -> Self {
-        Self { service, method }
-    }
+    pub fn new(service: &'a str, method: &'a str) -> Self { unreachable!() 
+
+}
 
     /// gRPC service name
-    pub fn service(&self) -> &str {
-        self.service
-    }
+    pub fn service(&self) -> &str { unreachable!() 
+
+}
     /// gRPC method name
-    pub fn method(&self) -> &str {
-        self.method
-    }
+    pub fn method(&self) -> &str { unreachable!() 
+
+}
 }

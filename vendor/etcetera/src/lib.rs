@@ -118,9 +118,9 @@ pub fn home_dir() -> Result<std::path::PathBuf, HomeDirError> {
 pub struct HomeDirError;
 
 impl std::fmt::Display for HomeDirError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "could not locate home directory")
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for HomeDirError {}

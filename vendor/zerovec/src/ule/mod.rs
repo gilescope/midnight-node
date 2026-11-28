@@ -101,11 +101,11 @@ where
     ///
     /// Note: The following equality should hold: `bytes.len() % size_of::<Self>() == 0`. This
     /// means that the returned slice can span the entire byte slice.
-    fn parse_bytes_to_slice(bytes: &[u8]) -> Result<&[Self], UleError> {
-        Self::validate_bytes(bytes)?;
-        debug_assert_eq!(bytes.len() % size_of::<Self>(), 0);
-        Ok(unsafe { Self::slice_from_bytes_unchecked(bytes) })
-    }
+    fn parse_bytes_to_slice(bytes: &[u8]) -> Result<&[Self], UleError> { unreachable!() 
+
+
+
+}
 
     /// Takes a byte slice, `&[u8]`, and return it as `&[Self]` with the same lifetime, assuming
     /// that this byte slice has previously been run through [`Self::parse_bytes_to_slice()`] with
@@ -132,12 +132,12 @@ where
     /// 1. This method *must* return the same result as [`Self::parse_bytes_to_slice()`].
     /// 2. This method *must* return a slice to the same region of memory as the argument.
     #[inline]
-    unsafe fn slice_from_bytes_unchecked(bytes: &[u8]) -> &[Self] {
-        let data = bytes.as_ptr();
-        let len = bytes.len() / size_of::<Self>();
-        debug_assert_eq!(bytes.len() % size_of::<Self>(), 0);
-        slice::from_raw_parts(data as *const Self, len)
-    }
+    unsafe fn slice_from_bytes_unchecked(bytes: &[u8]) -> &[Self] { unreachable!() 
+
+
+
+
+}
 
     /// Given `&[Self]`, returns a `&[u8]` with the same lifetime.
     ///
@@ -150,9 +150,9 @@ where
     ///
     /// Keep in mind that `&[Self]` and `&[u8]` may have different lengths.
     #[inline]
-    fn slice_as_bytes(slice: &[Self]) -> &[u8] {
-        unsafe { slice::from_raw_parts(slice as *const [Self] as *const u8, size_of_val(slice)) }
-    }
+    fn slice_as_bytes(slice: &[Self]) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// A trait for any type that has a 1:1 mapping with an unaligned little-endian (ULE) type.
@@ -220,14 +220,14 @@ where
     T: EqULE,
 {
     #[inline]
-    fn slice_to_unaligned(slice: &[Self]) -> Option<&[Self::ULE]> {
-        // This is safe because on little-endian platforms, the byte sequence of &[T]
-        // is equivalent to the byte sequence of &[T::ULE] by the contract of EqULE,
-        // and &[T::ULE] has equal or looser alignment than &[T].
-        let ule_slice =
-            unsafe { slice::from_raw_parts(slice.as_ptr() as *const Self::ULE, slice.len()) };
-        Some(ule_slice)
-    }
+    fn slice_to_unaligned(slice: &[Self]) -> Option<&[Self::ULE]> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(target_endian = "little"))]
@@ -236,9 +236,9 @@ where
     T: EqULE,
 {
     #[inline]
-    fn slice_to_unaligned(_: &[Self]) -> Option<&[Self::ULE]> {
-        None
-    }
+    fn slice_to_unaligned(_: &[Self]) -> Option<&[Self::ULE]> { unreachable!() 
+
+}
 }
 
 /// Variable-width, byte-aligned data that can be cast to and from a little-endian byte slice.
@@ -313,12 +313,12 @@ pub unsafe trait VarULE: 'static {
     /// Note: The following equality should hold: `size_of_val(result) == size_of_val(bytes)`,
     /// where `result` is the successful return value of the method. This means that the return
     /// value spans the entire byte slice.
-    fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> {
-        Self::validate_bytes(bytes)?;
-        let result = unsafe { Self::from_bytes_unchecked(bytes) };
-        debug_assert_eq!(size_of_val(result), size_of_val(bytes));
-        Ok(result)
-    }
+    fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> { unreachable!() 
+
+
+
+
+}
 
     /// Takes a byte slice, `&[u8]`, and return it as `&Self` with the same lifetime, assuming
     /// that this byte slice has previously been run through [`Self::parse_bytes()`] with
@@ -351,28 +351,28 @@ pub unsafe trait VarULE: 'static {
     /// Implementations of this method should call potentially unsafe functions to cast the
     /// pointer to the correct type.
     #[inline]
-    fn as_bytes(&self) -> &[u8] {
-        unsafe { slice::from_raw_parts(self as *const Self as *const u8, size_of_val(self)) }
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Allocate on the heap as a `Box<T>`
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    fn to_boxed(&self) -> Box<Self> {
-        use alloc::borrow::ToOwned;
-        use core::alloc::Layout;
-        let bytesvec = self.as_bytes().to_owned().into_boxed_slice();
-        let bytesvec = core::mem::ManuallyDrop::new(bytesvec);
-        unsafe {
-            // Get the pointer representation
-            let ptr: *mut Self = Self::from_bytes_unchecked(&bytesvec) as *const Self as *mut Self;
-            assert_eq!(Layout::for_value(&*ptr), Layout::for_value(&**bytesvec));
-            // Transmute the pointer to an owned pointer
-            Box::from_raw(ptr)
-        }
-    }
+    fn to_boxed(&self) -> Box<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Proc macro reexports
@@ -420,33 +420,33 @@ pub enum UleError {
 }
 
 impl fmt::Display for UleError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        match *self {
-            UleError::InvalidLength { ty, len } => {
-                write!(f, "Invalid length {len} for slice of type {ty}")
-            }
-            UleError::ParseError { ty } => {
-                write!(f, "Could not parse bytes to slice of type {ty}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl UleError {
     /// Construct a parse error for the given type
-    pub fn parse<T: ?Sized + 'static>() -> UleError {
-        UleError::ParseError {
-            ty: any::type_name::<T>(),
-        }
-    }
+    pub fn parse<T: ?Sized + 'static>() -> UleError { unreachable!() 
+
+
+
+}
 
     /// Construct an "invalid length" error for the given type and length
-    pub fn length<T: ?Sized + 'static>(len: usize) -> UleError {
-        UleError::InvalidLength {
-            ty: any::type_name::<T>(),
-            len,
-        }
-    }
+    pub fn length<T: ?Sized + 'static>(len: usize) -> UleError { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::error::Error for UleError {}

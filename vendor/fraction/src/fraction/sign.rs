@@ -18,9 +18,9 @@ pub enum Sign {
 }
 
 impl Sign {
-    pub fn is_positive(self) -> bool {
-        matches!(self, Sign::Plus)
-    }
+    pub fn is_positive(self) -> bool { unreachable!() 
+
+}
 
     pub fn is_negative(self) -> bool {
         matches!(self, Sign::Minus)
@@ -30,48 +30,48 @@ impl Sign {
 impl Mul for Sign {
     type Output = Self;
 
-    fn mul(self, oth: Sign) -> Self::Output {
-        if self == oth {
-            Sign::Plus
-        } else {
-            Sign::Minus
-        }
-    }
+    fn mul(self, oth: Sign) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Neg for Sign {
     type Output = Self;
 
-    fn neg(self) -> Sign {
-        match self {
-            Sign::Plus => Sign::Minus,
-            Sign::Minus => Sign::Plus,
-        }
-    }
+    fn neg(self) -> Sign { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd for Sign {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Sign {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match (self, other) {
-            (Sign::Minus, Sign::Minus) => Ordering::Equal,
-            (Sign::Plus, Sign::Minus) => Ordering::Greater,
-            (Sign::Minus, Sign::Plus) => Ordering::Less,
-            (Sign::Plus, Sign::Plus) => Ordering::Equal,
-        }
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Sign {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let format = display::Format::new(f);
-        display::format_sign(*self, f, &format)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl From<Sign> for char {

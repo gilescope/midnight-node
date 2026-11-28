@@ -41,63 +41,63 @@ pub struct ECDSASig {
 
 impl ECDSASig {
     /// Return `r` scalar as bytes.
-    pub fn get_r(&self) -> [u8; 32] {
-        self.r
-    }
+    pub fn get_r(&self) -> [u8; 32] { unreachable!() 
+
+}
 
     /// Return `s` scalar.
-    pub fn get_s(&self) -> K256Scalar {
-        self.s
-    }
+    pub fn get_s(&self) -> K256Scalar { unreachable!() 
+
+}
 
     /// Create ECDSASig from a slice where:
     ///  - First 32 bytes represent BE-encoded r.
     ///  - Next 32 bytes represent BE-encoded s.
-    pub fn from_bytes_be(bytes: &[u8]) -> Self {
-        assert_eq!(bytes.len(), 64);
+    pub fn from_bytes_be(bytes: &[u8]) -> Self { unreachable!() 
 
-        let mut r = [0u8; 32];
-        r.copy_from_slice(&bytes[..32]);
-        r.reverse();
 
-        let s =
-            K256Scalar::from_bytes_be(&bytes[32..]).expect("Valid secp256k1 scalar in signature");
-        ECDSASig { r, s }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl Ecdsa {
     /// Generate keypair.
-    pub fn keygen<R: RngCore>(rng: &mut R) -> (PublicKey, SecretKey) {
-        let sk = K256Scalar::random(rng);
-        let pk = K256::generator() * sk;
-        (pk, sk)
-    }
+    pub fn keygen<R: RngCore>(rng: &mut R) -> (PublicKey, SecretKey) { unreachable!() 
+
+
+
+}
 
     /// Produce a signature for `msg_hash`.
-    pub fn sign<R: RngCore>(sk: &SecretKey, msg_hash: &K256Scalar, rng: &mut R) -> ECDSASig {
-        let k = K256Scalar::random(rng);
-        let k_point: K256 = K256::generator() * k;
+    pub fn sign<R: RngCore>(sk: &SecretKey, msg_hash: &K256Scalar, rng: &mut R) -> ECDSASig { unreachable!() 
 
-        let r_as_base = k_point.to_affine().x();
-        let r = r_as_base.to_bytes_le();
-        let r_as_scalar = K256Scalar::from_bytes_le(&r).unwrap();
 
-        let s = k.invert().unwrap() * (msg_hash + r_as_scalar * sk);
-        ECDSASig { r, s }
-    }
+
+
+
+
+
+
+
+}
 
     /// Verify a `signature` for `msg_hash` over key `pk`.
-    pub fn verify(pk: &PublicKey, msg_hash: &K256Scalar, signature: &ECDSASig) -> bool {
-        let g = K256::generator();
-        let r_as_scalar = K256Scalar::from_bytes_le(&signature.r).unwrap();
-        let r_as_base = K256Base::from_bytes_le(&signature.r).unwrap();
+    pub fn verify(pk: &PublicKey, msg_hash: &K256Scalar, signature: &ECDSASig) -> bool { unreachable!() 
 
-        let s_inv = signature.s.invert().unwrap();
-        let k_point = g * (s_inv * msg_hash) + *pk * (s_inv * r_as_scalar);
 
-        k_point.to_affine().x() == r_as_base
-    }
+
+
+
+
+
+
+}
 }
 
 // Note: Does this trait makes sense? If so, should it be moved somewhere else?
@@ -109,48 +109,48 @@ pub trait FromBase64: Sized {
 
 impl FromBase64 for ECDSASig {
     /// Create ECDSASig from a JWT Base64 encoded blob of bytes.
-    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> {
-        let bytes = base64::decode_config(base64_bytes, base64::URL_SAFE_NO_PAD)?;
-        Ok(ECDSASig::from_bytes_be(&bytes))
-    }
+    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> { unreachable!() 
+
+
+}
 }
 
 impl FromBase64 for PublicKey {
     /// Input must be base64 encoding of the compressed point in BE.
-    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> {
-        let input_len = base64_bytes.len();
+    fn from_base64(base64_bytes: &[u8]) -> Result<Self, DecodeError> { unreachable!() 
 
-        match input_len {
-            // Compressed format: standard SEC1 (0x02/0x03 prefix + 32 BE x-bytes).
-            44 => {
-                let bytes = base64::decode_config(base64_bytes, base64::STANDARD_NO_PAD)?;
-                assert_eq!(bytes.len(), 33);
-                let repr: [u8; 33] = bytes.try_into().expect("33 bytes");
 
-                let ret = K256Affine::from_bytes(&repr.into())
-                    .expect("Valid compressed secp256k1 point.");
-                Ok(ret.into())
-            }
 
-            // Uncompressed format (JWK: two base64-encoded coordinates).
-            86 => from_jwk(&base64_bytes[..43], &base64_bytes[43..]),
-            _ => Err(DecodeError::InvalidLength),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Receives a public key in JWK format: (x, y) coordinates base64 encoded.
 /// Returns the public key as a curve point.
-fn from_jwk(x: &[u8], y: &[u8]) -> Result<PublicKey, DecodeError> {
-    let x_bytes = base64::decode_config(x, base64::URL_SAFE)?;
-    let y_bytes = base64::decode_config(y, base64::URL_SAFE)?;
-    assert_eq!(x_bytes.len(), 32);
-    assert_eq!(y_bytes.len(), 32);
+fn from_jwk(x: &[u8], y: &[u8]) -> Result<PublicKey, DecodeError> { unreachable!() 
 
-    // JWK coordinates are in BE.
-    let x_fp = K256Base::from_bytes_be(&x_bytes).expect("Valid x coordinate");
-    let y_fp = K256Base::from_bytes_be(&y_bytes).expect("Valid y coordinate");
 
-    let ret = K256Affine::from_xy(x_fp, y_fp).expect("Valid point on curve");
-    Ok(ret.into())
+
+
+
+
+
+
+
+
+
 }

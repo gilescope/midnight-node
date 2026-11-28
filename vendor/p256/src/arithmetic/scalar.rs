@@ -180,20 +180,20 @@ impl Scalar {
     }
 
     /// Is integer representing equivalence class odd?
-    pub fn is_odd(&self) -> Choice {
-        self.0.is_odd()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// Is integer representing equivalence class even?
-    pub fn is_even(&self) -> Choice {
-        !self.is_odd()
-    }
+    pub fn is_even(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl AsRef<Scalar> for Scalar {
-    fn as_ref(&self) -> &Scalar {
-        self
-    }
+    fn as_ref(&self) -> &Scalar { unreachable!() 
+
+}
 }
 
 impl Field for Scalar {
@@ -221,9 +221,9 @@ impl Field for Scalar {
     }
 
     #[must_use]
-    fn square(&self) -> Self {
-        Scalar::square(self)
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 
     #[must_use]
     fn double(&self) -> Self {
@@ -237,48 +237,48 @@ impl Field for Scalar {
     /// Tonelli-Shank's algorithm for q mod 16 = 1
     /// <https://eprint.iacr.org/2012/685.pdf> (page 12, algorithm 5)
     #[allow(clippy::many_single_char_names)]
-    fn sqrt(&self) -> CtOption<Self> {
-        // Note: `pow_vartime` is constant-time with respect to `self`
-        let w = self.pow_vartime(&[
-            0x279dce5617e3192a,
-            0xfde737d56d38bcf4,
-            0x07ffffffffffffff,
-            0x07fffffff8000000,
-        ]);
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        let mut v = Self::S;
-        let mut x = *self * w;
-        let mut b = x * w;
-        let mut z = Self::ROOT_OF_UNITY;
 
-        for max_v in (1..=Self::S).rev() {
-            let mut k = 1;
-            let mut tmp = b.square();
-            let mut j_less_than_v = Choice::from(1);
 
-            for j in 2..max_v {
-                let tmp_is_one = tmp.ct_eq(&Self::ONE);
-                let squared = Self::conditional_select(&tmp, &z, tmp_is_one).square();
-                tmp = Self::conditional_select(&squared, &tmp, tmp_is_one);
-                let new_z = Self::conditional_select(&z, &squared, tmp_is_one);
-                j_less_than_v &= !j.ct_eq(&v);
-                k = u32::conditional_select(&j, &k, tmp_is_one);
-                z = Self::conditional_select(&z, &new_z, j_less_than_v);
-            }
 
-            let result = x * z;
-            x = Self::conditional_select(&result, &x, b.ct_eq(&Self::ONE));
-            z = z.square();
-            b *= z;
-            v = k;
-        }
 
-        CtOption::new(x, x.square().ct_eq(self))
-    }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl PrimeField for Scalar {
@@ -309,9 +309,9 @@ impl PrimeField for Scalar {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        self.0.is_odd()
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bits")]
@@ -322,13 +322,13 @@ impl PrimeFieldBits for Scalar {
     #[cfg(target_pointer_width = "64")]
     type ReprBits = [u64; 4];
 
-    fn to_le_bits(&self) -> ScalarBits {
-        self.into()
-    }
+    fn to_le_bits(&self) -> ScalarBits { unreachable!() 
 
-    fn char_le_bits() -> ScalarBits {
-        NistP256::ORDER.to_words().into()
-    }
+}
+
+    fn char_le_bits() -> ScalarBits { unreachable!() 
+
+}
 }
 
 impl DefaultIsZeroes for Scalar {}
@@ -338,17 +338,17 @@ impl Eq for Scalar {}
 impl FromUintUnchecked for Scalar {
     type Uint = U256;
 
-    fn from_uint_unchecked(uint: Self::Uint) -> Self {
-        Self(uint)
-    }
+    fn from_uint_unchecked(uint: Self::Uint) -> Self { unreachable!() 
+
+}
 }
 
 impl Invert for Scalar {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Fast variable-time inversion using Stein's algorithm.
     ///
@@ -362,79 +362,79 @@ impl Invert for Scalar {
     /// variable-time operation can potentially leak secrets through
     /// sidechannels.
     #[allow(non_snake_case)]
-    fn invert_vartime(&self) -> CtOption<Self> {
-        let mut u = *self;
-        let mut v = Self(MODULUS);
-        let mut A = Self::ONE;
-        let mut C = Self::ZERO;
+    fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
 
-        while !bool::from(u.is_zero()) {
-            // u-loop
-            while bool::from(u.is_even()) {
-                u >>= 1;
 
-                let was_odd: bool = A.is_odd().into();
-                A >>= 1;
 
-                if was_odd {
-                    A += FRAC_MODULUS_2;
-                    A += Self::ONE;
-                }
-            }
 
-            // v-loop
-            while bool::from(v.is_even()) {
-                v >>= 1;
 
-                let was_odd: bool = C.is_odd().into();
-                C >>= 1;
 
-                if was_odd {
-                    C += FRAC_MODULUS_2;
-                    C += Self::ONE;
-                }
-            }
 
-            // sub-step
-            if u >= v {
-                u -= &v;
-                A -= &C;
-            } else {
-                v -= &u;
-                C -= &A;
-            }
-        }
 
-        CtOption::new(C, !self.is_zero())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl IsHigh for Scalar {
-    fn is_high(&self) -> Choice {
-        self.0.ct_gt(&FRAC_MODULUS_2.0)
-    }
+    fn is_high(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl Shr<usize> for Scalar {
     type Output = Self;
 
-    fn shr(self, rhs: usize) -> Self::Output {
-        self.shr_vartime(rhs)
-    }
+    fn shr(self, rhs: usize) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Shr<usize> for &Scalar {
     type Output = Scalar;
 
-    fn shr(self, rhs: usize) -> Self::Output {
-        self.shr_vartime(rhs)
-    }
+    fn shr(self, rhs: usize) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl ShrAssign<usize> for Scalar {
-    fn shr_assign(&mut self, rhs: usize) {
-        *self = *self >> rhs;
-    }
+    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
+
+}
 }
 
 impl PartialEq for Scalar {
@@ -444,21 +444,21 @@ impl PartialEq for Scalar {
 }
 
 impl PartialOrd for Scalar {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Scalar {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.0.cmp(&other.0)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl From<u32> for Scalar {
-    fn from(k: u32) -> Self {
-        Scalar(k.into())
-    }
+    fn from(k: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Scalar {
@@ -468,51 +468,51 @@ impl From<u64> for Scalar {
 }
 
 impl From<u128> for Scalar {
-    fn from(k: u128) -> Self {
-        Scalar(k.into())
-    }
+    fn from(k: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for FieldBytes {
-    fn from(scalar: Scalar) -> Self {
-        scalar.to_bytes()
-    }
+    fn from(scalar: Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for FieldBytes {
-    fn from(scalar: &Scalar) -> Self {
-        scalar.to_bytes()
-    }
+    fn from(scalar: &Scalar) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ScalarPrimitive<NistP256>> for Scalar {
-    fn from(scalar: ScalarPrimitive<NistP256>) -> Scalar {
-        Scalar(*scalar.as_uint())
-    }
+    fn from(scalar: ScalarPrimitive<NistP256>) -> Scalar { unreachable!() 
+
+}
 }
 
 impl From<&ScalarPrimitive<NistP256>> for Scalar {
-    fn from(scalar: &ScalarPrimitive<NistP256>) -> Scalar {
-        Scalar(*scalar.as_uint())
-    }
+    fn from(scalar: &ScalarPrimitive<NistP256>) -> Scalar { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for ScalarPrimitive<NistP256> {
-    fn from(scalar: Scalar) -> ScalarPrimitive<NistP256> {
-        ScalarPrimitive::from(&scalar)
-    }
+    fn from(scalar: Scalar) -> ScalarPrimitive<NistP256> { unreachable!() 
+
+}
 }
 
 impl From<&Scalar> for ScalarPrimitive<NistP256> {
-    fn from(scalar: &Scalar) -> ScalarPrimitive<NistP256> {
-        ScalarPrimitive::new(scalar.0).unwrap()
-    }
+    fn from(scalar: &Scalar) -> ScalarPrimitive<NistP256> { unreachable!() 
+
+}
 }
 
 impl From<&SecretKey> for Scalar {
-    fn from(secret_key: &SecretKey) -> Scalar {
-        *secret_key.to_nonzero_scalar()
-    }
+    fn from(secret_key: &SecretKey) -> Scalar { unreachable!() 
+
+}
 }
 
 impl From<Scalar> for U256 {
@@ -522,24 +522,24 @@ impl From<Scalar> for U256 {
 }
 
 impl From<&Scalar> for U256 {
-    fn from(scalar: &Scalar) -> U256 {
-        scalar.0
-    }
+    fn from(scalar: &Scalar) -> U256 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bits")]
 impl From<&Scalar> for ScalarBits {
-    fn from(scalar: &Scalar) -> ScalarBits {
-        scalar.0.to_words().into()
-    }
+    fn from(scalar: &Scalar) -> ScalarBits { unreachable!() 
+
+}
 }
 
 impl Add<Scalar> for Scalar {
     type Output = Scalar;
 
-    fn add(self, other: Scalar) -> Scalar {
-        Scalar::add(&self, &other)
-    }
+    fn add(self, other: Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Add<&Scalar> for &Scalar {
@@ -553,9 +553,9 @@ impl Add<&Scalar> for &Scalar {
 impl Add<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn add(self, other: &Scalar) -> Scalar {
-        Scalar::add(&self, other)
-    }
+    fn add(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl AddAssign<Scalar> for Scalar {
@@ -565,9 +565,9 @@ impl AddAssign<Scalar> for Scalar {
 }
 
 impl AddAssign<&Scalar> for Scalar {
-    fn add_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::add(self, rhs);
-    }
+    fn add_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Sub<Scalar> for Scalar {
@@ -581,29 +581,29 @@ impl Sub<Scalar> for Scalar {
 impl Sub<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn sub(self, other: &Scalar) -> Scalar {
-        Scalar::sub(self, other)
-    }
+    fn sub(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Sub<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn sub(self, other: &Scalar) -> Scalar {
-        Scalar::sub(&self, other)
-    }
+    fn sub(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl SubAssign<Scalar> for Scalar {
-    fn sub_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::sub(self, &rhs);
-    }
+    fn sub_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Scalar> for Scalar {
-    fn sub_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::sub(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Mul<Scalar> for Scalar {
@@ -617,29 +617,29 @@ impl Mul<Scalar> for Scalar {
 impl Mul<&Scalar> for &Scalar {
     type Output = Scalar;
 
-    fn mul(self, other: &Scalar) -> Scalar {
-        Scalar::multiply(self, other)
-    }
+    fn mul(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Mul<&Scalar> for Scalar {
     type Output = Scalar;
 
-    fn mul(self, other: &Scalar) -> Scalar {
-        Scalar::multiply(&self, other)
-    }
+    fn mul(self, other: &Scalar) -> Scalar { unreachable!() 
+
+}
 }
 
 impl MulAssign<Scalar> for Scalar {
-    fn mul_assign(&mut self, rhs: Scalar) {
-        *self = Scalar::multiply(self, &rhs);
-    }
+    fn mul_assign(&mut self, rhs: Scalar) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Scalar> for Scalar {
-    fn mul_assign(&mut self, rhs: &Scalar) {
-        *self = Scalar::multiply(self, rhs);
-    }
+    fn mul_assign(&mut self, rhs: &Scalar) { unreachable!() 
+
+}
 }
 
 impl Neg for Scalar {
@@ -653,66 +653,66 @@ impl Neg for Scalar {
 impl<'a> Neg for &'a Scalar {
     type Output = Scalar;
 
-    fn neg(self) -> Scalar {
-        Scalar::ZERO - self
-    }
+    fn neg(self) -> Scalar { unreachable!() 
+
+}
 }
 
 impl Reduce<U256> for Scalar {
     type Bytes = FieldBytes;
 
-    fn reduce(w: U256) -> Self {
-        let (r, underflow) = w.sbb(&NistP256::ORDER, Limb::ZERO);
-        let underflow = Choice::from((underflow.0 >> (Limb::BITS - 1)) as u8);
-        Self(U256::conditional_select(&w, &r, !underflow))
-    }
+    fn reduce(w: U256) -> Self { unreachable!() 
 
-    fn reduce_bytes(bytes: &FieldBytes) -> Self {
-        Self::reduce(U256::from_be_byte_array(*bytes))
-    }
+
+
+}
+
+    fn reduce_bytes(bytes: &FieldBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl ReduceNonZero<U256> for Scalar {
-    fn reduce_nonzero(w: U256) -> Self {
-        const ORDER_MINUS_ONE: U256 = NistP256::ORDER.wrapping_sub(&U256::ONE);
-        let (r, underflow) = w.sbb(&ORDER_MINUS_ONE, Limb::ZERO);
-        let underflow = Choice::from((underflow.0 >> (Limb::BITS - 1)) as u8);
-        Self(U256::conditional_select(&w, &r, !underflow).wrapping_add(&U256::ONE))
-    }
+    fn reduce_nonzero(w: U256) -> Self { unreachable!() 
 
-    fn reduce_nonzero_bytes(bytes: &FieldBytes) -> Self {
-        Self::reduce_nonzero(U256::from_be_byte_array(*bytes))
-    }
+
+
+
+}
+
+    fn reduce_nonzero_bytes(bytes: &FieldBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl Sum for Scalar {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(core::ops::Add::add).unwrap_or(Self::ZERO)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a Scalar> for Scalar {
-    fn sum<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self {
-        iter.copied().sum()
-    }
+    fn sum<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl Product for Scalar {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(core::ops::Mul::mul).unwrap_or(Self::ONE)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Product<&'a Scalar> for Scalar {
-    fn product<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self {
-        iter.copied().product()
-    }
+    fn product<I: Iterator<Item = &'a Scalar>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for Scalar {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self(U256::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for Scalar {
@@ -732,9 +732,9 @@ impl Serialize for Scalar {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        ScalarPrimitive::from(self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -742,9 +742,9 @@ impl<'de> Deserialize<'de> for Scalar {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        Ok(ScalarPrimitive::deserialize(deserializer)?.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

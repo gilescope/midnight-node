@@ -107,10 +107,10 @@ pub mod prelude {
 pub fn assert_subset_eq(
     expected_root: impl Into<std::path::PathBuf>,
     actual_root: impl Into<std::path::PathBuf>,
-) {
-    Assert::new()
-        .action_env(assert::DEFAULT_ACTION_ENV)
-        .subset_eq(expected_root, actual_root);
+) { unreachable!() 
+
+
+
 }
 
 /// Check if a path matches the pattern of another path, recursively
@@ -134,10 +134,10 @@ pub fn assert_subset_eq(
 pub fn assert_subset_matches(
     pattern_root: impl Into<std::path::PathBuf>,
     actual_root: impl Into<std::path::PathBuf>,
-) {
-    Assert::new()
-        .action_env(assert::DEFAULT_ACTION_ENV)
-        .subset_matches(pattern_root, actual_root);
+) { unreachable!() 
+
+
+
 }
 
 #[doc = include_str!("../README.md")]

@@ -179,12 +179,12 @@ where
 {
 	/// Extract the underlying epoch, disregarding the fact that a genesis
 	/// epoch may be unimported.
-	pub fn into_cloned_inner(self) -> E {
-		match self {
-			ViableEpoch::UnimportedGenesis(e) => e,
-			ViableEpoch::Signaled(e) => e.borrow().clone(),
-		}
-	}
+	pub fn into_cloned_inner(self) -> E { unreachable!() 
+
+
+
+
+}
 
 	/// Get cloned value for the viable epoch.
 	pub fn into_cloned(self) -> ViableEpoch<E, E> {
@@ -239,9 +239,9 @@ pub enum PersistedEpoch<E> {
 
 impl<E> PersistedEpoch<E> {
 	/// Returns if this is a genesis epoch.
-	pub fn is_genesis(&self) -> bool {
-		matches!(self, Self::Genesis(_, _))
-	}
+	pub fn is_genesis(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, E: Epoch> From<&'a PersistedEpoch<E>> for PersistedEpochHeader<E> {
@@ -466,26 +466,26 @@ where
 	}
 
 	/// Get a mutable reference to an epoch with given identifier.
-	pub fn epoch_mut(&mut self, id: &EpochIdentifier<Hash, Number>) -> Option<&mut E> {
-		self.epochs.get_mut(&(id.hash, id.number)).and_then(|v| match v {
-			PersistedEpoch::Genesis(ref mut epoch_0, _)
-				if id.position == EpochIdentifierPosition::Genesis0 =>
-			{
-				Some(epoch_0)
-			},
-			PersistedEpoch::Genesis(_, ref mut epoch_1)
-				if id.position == EpochIdentifierPosition::Genesis1 =>
-			{
-				Some(epoch_1)
-			},
-			PersistedEpoch::Regular(ref mut epoch_n)
-				if id.position == EpochIdentifierPosition::Regular =>
-			{
-				Some(epoch_n)
-			},
-			_ => None,
-		})
-	}
+	pub fn epoch_mut(&mut self, id: &EpochIdentifier<Hash, Number>) -> Option<&mut E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get a mutable reference to a viable epoch with given descriptor.
 	pub fn viable_epoch_mut<G>(
@@ -495,16 +495,16 @@ where
 	) -> Option<ViableEpoch<E, &mut E>>
 	where
 		G: FnOnce(E::Slot) -> E,
-	{
-		match descriptor {
-			ViableEpochDescriptor::UnimportedGenesis(slot) => {
-				Some(ViableEpoch::UnimportedGenesis(make_genesis(*slot)))
-			},
-			ViableEpochDescriptor::Signaled(identifier, _) => {
-				self.epoch_mut(identifier).map(ViableEpoch::Signaled)
-			},
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Get the epoch data from an epoch descriptor.
 	///
@@ -518,12 +518,12 @@ where
 	where
 		G: FnOnce(E::Slot) -> E,
 		E: Clone,
-	{
-		match descriptor {
-			ViableEpochDescriptor::UnimportedGenesis(slot) => Some(make_genesis(*slot)),
-			ViableEpochDescriptor::Signaled(identifier, _) => self.epoch(identifier).cloned(),
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+}
 
 	/// Finds the epoch data for a child of the given block. Similar to
 	/// `epoch_descriptor_for_child_of` but returns the full data.
@@ -541,16 +541,16 @@ where
 	where
 		G: FnOnce(E::Slot) -> E,
 		E: Clone,
-	{
-		let descriptor = self.epoch_descriptor_for_child_of(
-			descendent_of_builder,
-			parent_hash,
-			parent_number,
-			slot,
-		)?;
+	{ unreachable!() 
 
-		Ok(descriptor.and_then(|des| self.epoch_data(&des, make_genesis)))
-	}
+
+
+
+
+
+
+
+}
 
 	/// Finds the epoch for a child of the given block, assuming the given slot number.
 	///
@@ -681,28 +681,28 @@ where
 		descendent_of_builder: D,
 		hash: Hash,
 		number: Number,
-	) {
-		let is_descendent_of = descendent_of_builder.build_is_descendent_of(None);
+	) { unreachable!() 
 
-		let filter = |node_hash: &Hash, node_num: &Number, _: &PersistedEpochHeader<E>| {
-			if number >= *node_num &&
-				(is_descendent_of(node_hash, &hash).unwrap_or_default() || *node_hash == hash)
-			{
-				// Continue the search in this subtree.
-				FilterAction::KeepNode
-			} else if number < *node_num && is_descendent_of(&hash, node_hash).unwrap_or_default() {
-				// Found a node to be removed.
-				FilterAction::Remove
-			} else {
-				// Not a parent or child of the one we're looking for, stop processing this branch.
-				FilterAction::KeepTree
-			}
-		};
 
-		self.inner.drain_filter(filter).for_each(|(h, n, _)| {
-			self.epochs.remove(&(h, n));
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the inner fork tree (mostly useful for testing)
 	pub fn tree(&self) -> &ForkTree<Hash, Number, PersistedEpochHeader<E>> {

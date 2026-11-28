@@ -79,21 +79,21 @@ pub trait TransactionPool<H: ExHashT, B: BlockT>: Send + Sync {
 pub struct EmptyTransactionPool;
 
 impl<H: ExHashT + Default, B: BlockT> TransactionPool<H, B> for EmptyTransactionPool {
-	fn transactions(&self) -> Vec<(H, Arc<B::Extrinsic>)> {
-		Vec::new()
-	}
+	fn transactions(&self) -> Vec<(H, Arc<B::Extrinsic>)> { unreachable!() 
 
-	fn hash_of(&self, _transaction: &B::Extrinsic) -> H {
-		Default::default()
-	}
+}
 
-	fn import(&self, _transaction: B::Extrinsic) -> TransactionImportFuture {
-		Box::pin(future::ready(TransactionImport::KnownGood))
-	}
+	fn hash_of(&self, _transaction: &B::Extrinsic) -> H { unreachable!() 
+
+}
+
+	fn import(&self, _transaction: B::Extrinsic) -> TransactionImportFuture { unreachable!() 
+
+}
 
 	fn on_broadcasted(&self, _: HashMap<H, Vec<String>>) {}
 
-	fn transaction(&self, _h: &H) -> Option<Arc<B::Extrinsic>> {
-		None
-	}
+	fn transaction(&self, _h: &H) -> Option<Arc<B::Extrinsic>> { unreachable!() 
+
+}
 }

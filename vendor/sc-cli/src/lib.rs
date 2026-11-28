@@ -105,9 +105,9 @@ pub trait SubstrateCli: Sized {
 	fn from_args() -> Self
 	where
 		Self: Parser + Sized,
-	{
-		<Self as SubstrateCli>::from_iter(&mut std::env::args_os())
-	}
+	{ unreachable!() 
+
+}
 
 	/// Helper function used to parse the command line arguments. This is the equivalent of
 	/// [`clap::Parser::parse_from`].
@@ -123,14 +123,14 @@ pub trait SubstrateCli: Sized {
 		Self: Parser + Sized,
 		I: IntoIterator,
 		I::Item: Into<std::ffi::OsString> + Clone,
-	{
-		let app = <Self as CommandFactory>::command();
-		let app = Self::setup_command(app);
+	{ unreachable!() 
 
-		let matches = app.try_get_matches_from(iter).unwrap_or_else(|e| e.exit());
 
-		<Self as FromArgMatches>::from_arg_matches(&matches).unwrap_or_else(|e| e.exit())
-	}
+
+
+
+
+}
 
 	/// Helper function used to parse the command line arguments. This is the equivalent of
 	/// [`clap::Parser::try_parse_from`]
@@ -151,14 +151,14 @@ pub trait SubstrateCli: Sized {
 		Self: Parser + Sized,
 		I: IntoIterator,
 		I::Item: Into<std::ffi::OsString> + Clone,
-	{
-		let app = <Self as CommandFactory>::command();
-		let app = Self::setup_command(app);
+	{ unreachable!() 
 
-		let matches = app.try_get_matches_from(iter)?;
 
-		<Self as FromArgMatches>::from_arg_matches(&matches)
-	}
+
+
+
+
+}
 
 	/// Returns the client ID: `{impl_name}/v{impl_version}`
 	fn client_id() -> String {
@@ -170,9 +170,9 @@ pub trait SubstrateCli: Sized {
 		&self,
 		command: &T,
 		tokio_handle: tokio::runtime::Handle,
-	) -> error::Result<Configuration> {
-		command.create_configuration(self, tokio_handle)
-	}
+	) -> error::Result<Configuration> { unreachable!() 
+
+}
 
 	/// Create a runner for the command provided in argument. This will create a Configuration and
 	/// a tokio runtime
@@ -233,21 +233,21 @@ pub trait SubstrateCli: Sized {
 	///
 	/// This is used internally in `from_iter`, `try_from_iter` and can be used externally
 	/// to manually set up a command with Substrate CLI defaults.
-	fn setup_command(mut cmd: clap::Command) -> clap::Command {
-		let mut full_version = Self::impl_version();
-		full_version.push('\n');
+	fn setup_command(mut cmd: clap::Command) -> clap::Command { unreachable!() 
 
-		cmd = cmd
-			.name(Self::executable_name())
-			.version(full_version)
-			.author(Self::author())
-			.about(Self::description())
-			.long_about(Self::description())
-			.after_help(format!("Support: {}", Self::support_url()))
-			.propagate_version(true)
-			.args_conflicts_with_subcommands(true)
-			.subcommand_negates_reqs(true);
 
-		cmd
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

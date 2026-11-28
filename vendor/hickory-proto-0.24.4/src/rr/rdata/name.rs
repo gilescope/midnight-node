@@ -42,8 +42,8 @@ use crate::{
 };
 
 /// Read the RData from the given Decoder
-pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Name> {
-    Name::read(decoder)
+pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Name> { unreachable!() 
+
 }
 
 /// [RFC 4034](https://tools.ietf.org/html/rfc4034#section-6), DNSSEC Resource Records, March 2005

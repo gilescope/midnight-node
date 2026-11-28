@@ -18,9 +18,9 @@ pub enum IsNull {
 }
 
 impl IsNull {
-    pub fn is_null(&self) -> bool {
-        matches!(self, IsNull::Yes)
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Encode a single value to be sent to the database.
@@ -67,9 +67,9 @@ where
     fn encode_by_ref(
         &self,
         buf: &mut <DB as Database>::ArgumentBuffer<'q>,
-    ) -> Result<IsNull, BoxDynError> {
-        <&T as Encode<DB>>::encode(self, buf)
-    }
+    ) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 
     #[inline]
     fn produces(&self) -> Option<DB::TypeInfo> {

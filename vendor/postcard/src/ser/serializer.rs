@@ -56,11 +56,11 @@ impl<F: Flavor> Serializer<F> {
 
     /// Attempt to push a variably encoded [u16] into the output data stream
     #[inline]
-    pub(crate) fn try_push_varint_u16(&mut self, data: u16) -> Result<()> {
-        let mut buf = [0u8; varint_max::<u16>()];
-        let used_buf = varint_u16(data, &mut buf);
-        self.output.try_extend(used_buf)
-    }
+    pub(crate) fn try_push_varint_u16(&mut self, data: u16) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<F> ser::Serializer for &mut Serializer<F>
@@ -94,16 +94,16 @@ where
     }
 
     #[inline]
-    fn serialize_i8(self, v: i8) -> Result<()> {
-        self.serialize_u8(v.to_le_bytes()[0])
-    }
+    fn serialize_i8(self, v: i8) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
-    fn serialize_i16(self, v: i16) -> Result<()> {
-        let zzv = zig_zag_i16(v);
-        self.try_push_varint_u16(zzv)
-            .map_err(|_| Error::SerializeBufferFull)
-    }
+    fn serialize_i16(self, v: i16) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_i32(self, v: i32) -> Result<()> {
@@ -120,11 +120,11 @@ where
     }
 
     #[inline]
-    fn serialize_i128(self, v: i128) -> Result<()> {
-        let zzv = zig_zag_i128(v);
-        self.try_push_varint_u128(zzv)
-            .map_err(|_| Error::SerializeBufferFull)
-    }
+    fn serialize_i128(self, v: i128) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_u8(self, v: u8) -> Result<()> {
@@ -134,10 +134,10 @@ where
     }
 
     #[inline]
-    fn serialize_u16(self, v: u16) -> Result<()> {
-        self.try_push_varint_u16(v)
-            .map_err(|_| Error::SerializeBufferFull)
-    }
+    fn serialize_u16(self, v: u16) -> Result<()> { unreachable!() 
+
+
+}
 
     #[inline]
     fn serialize_u32(self, v: u32) -> Result<()> {
@@ -158,27 +158,27 @@ where
     }
 
     #[inline]
-    fn serialize_f32(self, v: f32) -> Result<()> {
-        let buf = v.to_bits().to_le_bytes();
-        self.output
-            .try_extend(&buf)
-            .map_err(|_| Error::SerializeBufferFull)
-    }
+    fn serialize_f32(self, v: f32) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn serialize_f64(self, v: f64) -> Result<()> {
-        let buf = v.to_bits().to_le_bytes();
-        self.output
-            .try_extend(&buf)
-            .map_err(|_| Error::SerializeBufferFull)
-    }
+    fn serialize_f64(self, v: f64) -> Result<()> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn serialize_char(self, v: char) -> Result<()> {
-        let mut buf = [0u8; 4];
-        let strsl = v.encode_utf8(&mut buf);
-        strsl.serialize(self)
-    }
+    fn serialize_char(self, v: char) -> Result<()> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_str(self, v: &str) -> Result<()> {
@@ -214,9 +214,9 @@ where
     }
 
     #[inline]
-    fn serialize_unit(self) -> Result<()> {
-        Ok(())
-    }
+    fn serialize_unit(self) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_unit_struct(self, _name: &'static str) -> Result<()> {
@@ -275,9 +275,9 @@ where
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Ok(self)
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     #[inline]
     fn serialize_tuple_variant(
@@ -286,11 +286,11 @@ where
         variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        self.try_push_varint_u32(variant_index)
-            .map_err(|_| Error::SerializeBufferFull)?;
-        Ok(self)
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> {
@@ -321,71 +321,71 @@ where
     fn collect_str<T>(self, value: &T) -> Result<Self::Ok>
     where
         T: core::fmt::Display + ?Sized,
-    {
-        use core::fmt::Write;
+    { unreachable!() 
 
-        // Unfortunately, we need to know the size of the serialized data before
-        // we can place it into the output. In order to do this, we run the formatting
-        // of the output data TWICE, the first time to determine the length, the
-        // second time to actually format the data
-        //
-        // There are potentially other ways to do this, such as:
-        //
-        // * Reserving a fixed max size, such as 5 bytes, for the length field, and
-        //     leaving non-canonical trailing zeroes at the end. This would work up
-        //     to some reasonable length, but might have some portability vs max size
-        //     tradeoffs, e.g. 64KiB if we pick 3 bytes, or 4GiB if we pick 5 bytes
-        // * Expose some kind of "memmove" capability to flavors, to allow us to
-        //     format into the buffer, then "scoot over" that many times.
-        //
-        // Despite the current approaches downside in speed, it is likely flexible
-        // enough for the rare-ish case where formatting a Debug impl is necessary.
-        // This is better than the previous panicking behavior, and can be improved
-        // in the future.
-        struct CountWriter {
-            ct: usize,
-        }
-        impl Write for CountWriter {
-            fn write_str(&mut self, s: &str) -> core::result::Result<(), core::fmt::Error> {
-                self.ct += s.len();
-                Ok(())
-            }
-        }
 
-        let mut ctr = CountWriter { ct: 0 };
 
-        // This is the first pass through, where we just count the length of the
-        // data that we are given
-        write!(&mut ctr, "{value}").map_err(|_| Error::CollectStrError)?;
-        let len = ctr.ct;
-        self.try_push_varint_usize(len)
-            .map_err(|_| Error::SerializeBufferFull)?;
 
-        struct FmtWriter<'a, IF>
-        where
-            IF: Flavor,
-        {
-            output: &'a mut IF,
-        }
-        impl<IF> Write for FmtWriter<'_, IF>
-        where
-            IF: Flavor,
-        {
-            fn write_str(&mut self, s: &str) -> core::result::Result<(), core::fmt::Error> {
-                self.output
-                    .try_extend(s.as_bytes())
-                    .map_err(|_| core::fmt::Error)
-            }
-        }
 
-        // This second pass actually inserts the data.
-        let mut fw = FmtWriter {
-            output: &mut self.output,
-        };
-        write!(&mut fw, "{value}").map_err(|_| Error::CollectStrError)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> ser::SerializeSeq for &mut Serializer<F>
@@ -445,14 +445,14 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        value.serialize(&mut **self)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn end(self) -> Result<()> {
-        Ok(())
-    }
+    fn end(self) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<F> ser::SerializeTupleVariant for &mut Serializer<F>
@@ -466,14 +466,14 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
-    {
-        value.serialize(&mut **self)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn end(self) -> Result<()> {
-        Ok(())
-    }
+    fn end(self) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<F> ser::SerializeMap for &mut Serializer<F>
@@ -547,8 +547,8 @@ where
     }
 }
 
-fn zig_zag_i16(n: i16) -> u16 {
-    ((n << 1) ^ (n >> 15)) as u16
+fn zig_zag_i16(n: i16) -> u16 { unreachable!() 
+
 }
 
 fn zig_zag_i32(n: i32) -> u32 {
@@ -559,6 +559,6 @@ fn zig_zag_i64(n: i64) -> u64 {
     ((n << 1) ^ (n >> 63)) as u64
 }
 
-fn zig_zag_i128(n: i128) -> u128 {
-    ((n << 1) ^ (n >> 127)) as u128
+fn zig_zag_i128(n: i128) -> u128 { unreachable!() 
+
 }

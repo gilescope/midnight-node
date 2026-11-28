@@ -29,9 +29,9 @@ pub trait DropAssets {
 	fn drop_assets(origin: &Location, assets: AssetsInHolding, context: &XcmContext) -> Weight;
 }
 impl DropAssets for () {
-	fn drop_assets(_origin: &Location, _assets: AssetsInHolding, _context: &XcmContext) -> Weight {
-		Weight::zero()
-	}
+	fn drop_assets(_origin: &Location, _assets: AssetsInHolding, _context: &XcmContext) -> Weight { unreachable!() 
+
+}
 }
 
 /// Morph a given `DropAssets` implementation into one which can filter based on assets. This can
@@ -40,13 +40,13 @@ impl DropAssets for () {
 pub struct FilterAssets<D, A>(PhantomData<(D, A)>);
 
 impl<D: DropAssets, A: Contains<AssetsInHolding>> DropAssets for FilterAssets<D, A> {
-	fn drop_assets(origin: &Location, assets: AssetsInHolding, context: &XcmContext) -> Weight {
-		if A::contains(&assets) {
-			D::drop_assets(origin, assets, context)
-		} else {
-			Weight::zero()
-		}
-	}
+	fn drop_assets(origin: &Location, assets: AssetsInHolding, context: &XcmContext) -> Weight { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Morph a given `DropAssets` implementation into one which can filter based on origin. This can
@@ -56,13 +56,13 @@ impl<D: DropAssets, A: Contains<AssetsInHolding>> DropAssets for FilterAssets<D,
 pub struct FilterOrigin<D, O>(PhantomData<(D, O)>);
 
 impl<D: DropAssets, O: Contains<Location>> DropAssets for FilterOrigin<D, O> {
-	fn drop_assets(origin: &Location, assets: AssetsInHolding, context: &XcmContext) -> Weight {
-		if O::contains(origin) {
-			D::drop_assets(origin, assets, context)
-		} else {
-			Weight::zero()
-		}
-	}
+	fn drop_assets(origin: &Location, assets: AssetsInHolding, context: &XcmContext) -> Weight { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Define any handlers for the `AssetClaim` instruction.

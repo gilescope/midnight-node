@@ -26,44 +26,44 @@ impl<R: Read> Iter<R> {
     ///
     /// If a variable is specified multiple times within the reader's data,
     /// then the first occurrence is applied.
-    pub fn load(mut self) -> Result<()> {
-        self.remove_bom()?;
+    pub fn load(mut self) -> Result<()> { unreachable!() 
 
-        for item in self {
-            let (key, value) = item?;
-            if env::var(&key).is_err() {
-                env::set_var(&key, value);
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Loads all variables found in the `reader` into the environment,
     /// overriding any existing environment variables of the same name.
     ///
     /// If a variable is specified multiple times within the reader's data,
     /// then the last occurrence is applied.
-    pub fn load_override(mut self) -> Result<()> {
-        self.remove_bom()?;
+    pub fn load_override(mut self) -> Result<()> { unreachable!() 
 
-        for item in self {
-            let (key, value) = item?;
-            env::set_var(key, value);
-        }
 
-        Ok(())
-    }
 
-    fn remove_bom(&mut self) -> Result<()> {
-        let buffer = self.lines.buf.fill_buf().map_err(Error::Io)?;
-        // https://www.compart.com/en/unicode/U+FEFF
-        if buffer.starts_with(&[0xEF, 0xBB, 0xBF]) {
-            // remove the BOM from the bufreader
-            self.lines.buf.consume(3);
-        }
-        Ok(())
-    }
+
+
+
+
+
+}
+
+    fn remove_bom(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 struct QuotedLines<B> {

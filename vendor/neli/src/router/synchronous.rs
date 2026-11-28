@@ -279,62 +279,62 @@ impl NlRouter {
     }
 
     /// Join multicast groups for a socket.
-    pub fn add_mcast_membership(&self, groups: Groups) -> Result<(), RouterError<u16, Buffer>> {
-        self.socket
-            .add_mcast_membership(groups)
-            .map_err(RouterError::from)
-    }
+    pub fn add_mcast_membership(&self, groups: Groups) -> Result<(), RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// Leave multicast groups for a socket.
-    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), RouterError<u16, Buffer>> {
-        self.socket
-            .drop_mcast_membership(groups)
-            .map_err(RouterError::from)
-    }
+    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// List joined groups for a socket.
-    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, RouterError<u16, Buffer>> {
-        self.socket
-            .list_mcast_membership()
-            .map_err(RouterError::from)
-    }
+    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// If [`true`] is passed in, enable extended ACKs for this socket. If [`false`]
     /// is passed in, disable extended ACKs for this socket.
-    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), RouterError<u16, Buffer>> {
-        self.socket
-            .enable_ext_ack(enable)
-            .map_err(RouterError::from)
-    }
+    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// Return [`true`] if an extended ACK is enabled for this socket.
-    pub fn get_ext_ack_enabled(&self) -> Result<bool, RouterError<u16, Buffer>> {
-        self.socket.get_ext_ack_enabled().map_err(RouterError::from)
-    }
+    pub fn get_ext_ack_enabled(&self) -> Result<bool, RouterError<u16, Buffer>> { unreachable!() 
+
+}
 
     /// If [`true`] is passed in, enable strict checking for this socket. If [`false`]
     /// is passed in, disable strict checking for for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), RouterError<u16, Buffer>> {
-        self.socket
-            .enable_strict_checking(enable)
-            .map_err(RouterError::from)
-    }
+    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// Return [`true`] if strict checking is enabled for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn get_strict_checking_enabled(&self) -> Result<bool, RouterError<u16, Buffer>> {
-        self.socket
-            .get_strict_checking_enabled()
-            .map_err(RouterError::from)
-    }
+    pub fn get_strict_checking_enabled(&self) -> Result<bool, RouterError<u16, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// Get the PID for the current socket.
-    pub fn pid(&self) -> u32 {
-        self.socket.pid()
-    }
+    pub fn pid(&self) -> u32 { unreachable!() 
+
+}
 
     fn next_seq(&self) -> u32 {
         let mut lock = self.seq.lock();
@@ -380,60 +380,60 @@ impl NlRouter {
         ))
     }
 
-    fn get_genl_family(&self, family_name: &str) -> GenlFamily {
-        let recv = self.send(
-            GenlId::Ctrl,
-            NlmF::ACK,
-            NlPayload::Payload(
-                GenlmsghdrBuilder::default()
-                    .cmd(CtrlCmd::Getfamily)
-                    .version(2)
-                    .attrs(
-                        once(
-                            NlattrBuilder::default()
-                                .nla_type(
-                                    AttrTypeBuilder::default()
-                                        .nla_type(CtrlAttr::FamilyName)
-                                        .build()?,
-                                )
-                                .nla_payload(family_name)
-                                .build()?,
-                        )
-                        .collect::<GenlBuffer<_, _>>(),
-                    )
-                    .build()?,
-            ),
-        )?;
+    fn get_genl_family(&self, family_name: &str) -> GenlFamily { unreachable!() 
 
-        let mut buffer = NlBuffer::new();
-        for msg in recv {
-            buffer.push(msg?)
-        }
-        Ok(buffer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convenience function for resolving a [`str`] containing the
     /// generic netlink family name to a numeric generic netlink ID.
     pub fn resolve_genl_family(
         &self,
         family_name: &str,
-    ) -> Result<u16, RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> {
-        let mut res = Err(RouterError::new(format!(
-            "Generic netlink family {family_name} was not found"
-        )));
+    ) -> Result<u16, RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> { unreachable!() 
 
-        let nlhdrs = self.get_genl_family(family_name)?;
-        for nlhdr in nlhdrs.into_iter() {
-            if let NlPayload::Payload(p) = nlhdr.nl_payload() {
-                let handle = p.attrs().get_attr_handle();
-                if let Ok(u) = handle.get_attr_payload_as::<u16>(CtrlAttr::FamilyId) {
-                    res = Ok(u);
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convenience function for resolving a [`str`] containing the
     /// multicast group name to a numeric multicast group ID.
@@ -441,84 +441,84 @@ impl NlRouter {
         &self,
         family_name: &str,
         mcast_name: &str,
-    ) -> Result<u32, RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> {
-        let mut res = Err(RouterError::new(format!(
-            "Failed to resolve multicast group ID for family name {family_name}, multicast group name {mcast_name}"
-        )));
+    ) -> Result<u32, RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> { unreachable!() 
 
-        let nlhdrs = self.get_genl_family(family_name)?;
-        for nlhdr in nlhdrs {
-            if let NlPayload::Payload(p) = nlhdr.nl_payload() {
-                let handle = p.attrs().get_attr_handle();
-                let mcast_groups = handle.get_nested_attributes::<Index>(CtrlAttr::McastGroups)?;
-                if let Some(id) = mcast_groups.iter().find_map(|item| {
-                    let nested_attrs = item.get_attr_handle::<CtrlAttrMcastGrp>().ok()?;
-                    let string = nested_attrs
-                        .get_attr_payload_as_with_len::<String>(CtrlAttrMcastGrp::Name)
-                        .ok()?;
-                    if string.as_str() == mcast_name {
-                        nested_attrs
-                            .get_attr_payload_as::<u32>(CtrlAttrMcastGrp::Id)
-                            .ok()
-                    } else {
-                        None
-                    }
-                }) {
-                    res = Ok(id);
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Look up netlink family and multicast group name by ID.
     pub fn lookup_id(
         &self,
         id: u32,
-    ) -> Result<(String, String), RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> {
-        let mut res = Err(RouterError::new(
-            "ID does not correspond to a multicast group",
-        ));
+    ) -> Result<(String, String), RouterError<GenlId, Genlmsghdr<CtrlCmd, CtrlAttr>>> { unreachable!() 
 
-        let recv = self.send(
-            GenlId::Ctrl,
-            NlmF::DUMP,
-            NlPayload::Payload(
-                GenlmsghdrBuilder::<CtrlCmd, CtrlAttr, NoUserHeader>::default()
-                    .cmd(CtrlCmd::Getfamily)
-                    .version(2)
-                    .attrs(GenlBuffer::new())
-                    .build()?,
-            ),
-        )?;
-        for res_msg in recv {
-            let msg = res_msg?;
 
-            if let NlPayload::Payload(p) = msg.nl_payload() {
-                let attributes = p.attrs().get_attr_handle();
-                let name =
-                    attributes.get_attr_payload_as_with_len::<String>(CtrlAttr::FamilyName)?;
-                let groups = match attributes.get_nested_attributes::<Index>(CtrlAttr::McastGroups)
-                {
-                    Ok(grps) => grps,
-                    Err(_) => continue,
-                };
-                for group_by_index in groups.iter() {
-                    let attributes = group_by_index.get_attr_handle::<CtrlAttrMcastGrp>()?;
-                    if let Ok(mcid) = attributes.get_attr_payload_as::<u32>(CtrlAttrMcastGrp::Id) {
-                        if mcid == id {
-                            let mcast_name = attributes
-                                .get_attr_payload_as_with_len::<String>(CtrlAttrMcastGrp::Name)?;
-                            res = Ok((name.clone(), mcast_name));
-                        }
-                    }
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for NlRouter {

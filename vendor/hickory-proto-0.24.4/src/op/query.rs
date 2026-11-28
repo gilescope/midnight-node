@@ -99,31 +99,31 @@ impl Query {
     }
 
     /// replaces name with the new name
-    pub fn set_name(&mut self, name: Name) -> &mut Self {
-        self.name = name;
-        self
-    }
+    pub fn set_name(&mut self, name: Name) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specify the RecordType being queried
-    pub fn set_query_type(&mut self, query_type: RecordType) -> &mut Self {
-        self.query_type = query_type;
-        self
-    }
+    pub fn set_query_type(&mut self, query_type: RecordType) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specify÷ the DNS class of the Query, almost always IN
-    pub fn set_query_class(&mut self, query_class: DNSClass) -> &mut Self {
-        self.query_class = query_class;
-        self
-    }
+    pub fn set_query_class(&mut self, query_class: DNSClass) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Changes mDNS unicast-response bit
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-5.4)
     #[cfg(feature = "mdns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "mdns")))]
-    pub fn set_mdns_unicast_response(&mut self, flag: bool) -> &mut Self {
-        self.mdns_unicast_response = flag;
-        self
-    }
+    pub fn set_mdns_unicast_response(&mut self, flag: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ```text
     /// QNAME           a domain name represented as a sequence of labels, where
@@ -159,14 +159,14 @@ impl Query {
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-5.4)
     #[cfg(feature = "mdns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "mdns")))]
-    pub fn mdns_unicast_response(&self) -> bool {
-        self.mdns_unicast_response
-    }
+    pub fn mdns_unicast_response(&self) -> bool { unreachable!() 
+
+}
 
     /// Consumes `Query` and returns it's components
-    pub fn into_parts(self) -> QueryParts {
-        self.into()
-    }
+    pub fn into_parts(self) -> QueryParts { unreachable!() 
+
+}
 }
 
 /// Consumes `Query` giving public access to fields of `Query` so they can
@@ -186,32 +186,32 @@ pub struct QueryParts {
 }
 
 impl From<Query> for QueryParts {
-    fn from(q: Query) -> Self {
-        cfg_if::cfg_if! {
-            if #[cfg(feature = "mdns")] {
-                let Query {
-                    name,
-                    query_type,
-                    query_class,
-                    mdns_unicast_response,
-                } = q;
-            } else {
-                let Query {
-                    name,
-                    query_type,
-                    query_class,
-                } = q;
-            }
-        }
+    fn from(q: Query) -> Self { unreachable!() 
 
-        Self {
-            name,
-            query_type,
-            query_class,
-            #[cfg(feature = "mdns")]
-            mdns_unicast_response,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BinEncodable for Query {

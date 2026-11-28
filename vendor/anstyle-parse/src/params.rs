@@ -27,61 +27,61 @@ pub struct Params {
 impl Params {
     /// Returns the number of parameters.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if there are no parameters present.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator over all parameters and subparameters.
     #[inline]
-    pub fn iter(&self) -> ParamsIter<'_> {
-        ParamsIter::new(self)
-    }
+    pub fn iter(&self) -> ParamsIter<'_> { unreachable!() 
+
+}
 
     /// Returns `true` if there is no more space for additional parameters.
     #[inline]
-    pub(crate) fn is_full(&self) -> bool {
-        self.len == MAX_PARAMS
-    }
+    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Clear all parameters.
     #[inline]
-    pub(crate) fn clear(&mut self) {
-        self.current_subparams = 0;
-        self.len = 0;
-    }
+    pub(crate) fn clear(&mut self) { unreachable!() 
+
+
+}
 
     /// Add an additional parameter.
     #[inline]
-    pub(crate) fn push(&mut self, item: u16) {
-        self.subparams[self.len - self.current_subparams as usize] = self.current_subparams + 1;
-        self.params[self.len] = item;
-        self.current_subparams = 0;
-        self.len += 1;
-    }
+    pub(crate) fn push(&mut self, item: u16) { unreachable!() 
+
+
+
+
+}
 
     /// Add an additional subparameter to the current parameter.
     #[inline]
-    pub(crate) fn extend(&mut self, item: u16) {
-        self.subparams[self.len - self.current_subparams as usize] = self.current_subparams + 1;
-        self.params[self.len] = item;
-        self.current_subparams += 1;
-        self.len += 1;
-    }
+    pub(crate) fn extend(&mut self, item: u16) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> IntoIterator for &'a Params {
     type IntoIter = ParamsIter<'a>;
     type Item = &'a [u16];
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Immutable subparameter iterator.
@@ -91,53 +91,53 @@ pub struct ParamsIter<'a> {
 }
 
 impl<'a> ParamsIter<'a> {
-    fn new(params: &'a Params) -> Self {
-        Self { params, index: 0 }
-    }
+    fn new(params: &'a Params) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for ParamsIter<'a> {
     type Item = &'a [u16];
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.index >= self.params.len() {
-            return None;
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // Get all subparameters for the current parameter.
-        let num_subparams = self.params.subparams[self.index];
-        let param = &self.params.params[self.index..self.index + num_subparams as usize];
 
-        // Jump to the next parameter.
-        self.index += num_subparams as usize;
 
-        Some(param)
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let remaining = self.params.len() - self.index;
-        (remaining, Some(remaining))
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl Debug for Params {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "[")?;
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for (i, param) in self.iter().enumerate() {
-            if i != 0 {
-                write!(f, ";")?;
-            }
 
-            for (i, subparam) in param.iter().enumerate() {
-                if i != 0 {
-                    write!(f, ":")?;
-                }
 
-                subparam.fmt(f)?;
-            }
-        }
 
-        write!(f, "]")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

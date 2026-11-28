@@ -520,9 +520,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input).map(|(_, b)| b)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -645,59 +645,59 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut p_state, ref mut n_parser_cache, ref mut n_state) = *state;
+    { unreachable!() 
 
-        if mode.is_first() || n_parser_cache.is_none() {
-            debug_assert!(n_parser_cache.is_none());
 
-            let (value, committed) = match self.0.parse_mode(mode, input, p_state) {
-                PeekOk(value) => (value, false),
-                CommitOk(value) => (value, true),
 
-                PeekErr(err) => return PeekErr(err),
-                CommitErr(err) => return CommitErr(err),
-            };
 
-            *n_parser_cache = Some((committed, (self.1)(value)));
-            mode.set_first();
-        }
 
-        let result = n_parser_cache
-            .as_mut()
-            .unwrap()
-            .1
-            .parse_committed_mode(mode, input, n_state);
-        match result {
-            PeekOk(x) => {
-                let (committed, _) = *n_parser_cache.as_ref().unwrap();
-                *n_parser_cache = None;
-                if committed {
-                    CommitOk(x)
-                } else {
-                    PeekOk(x)
-                }
-            }
-            CommitOk(x) => {
-                *n_parser_cache = None;
-                CommitOk(x)
-            }
-            PeekErr(x) => {
-                let (committed, _) = *n_parser_cache.as_ref().unwrap();
-                *n_parser_cache = None;
-                if committed {
-                    CommitErr(x.error)
-                } else {
-                    PeekErr(x)
-                }
-            }
-            CommitErr(x) => CommitErr(x),
-        }
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Equivalent to [`p.then(f)`].
@@ -709,8 +709,8 @@ where
     F: FnMut(P::Output) -> N,
     P: Parser<Input>,
     N: Parser<Input>,
-{
-    Then(p, f)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -735,55 +735,55 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut p_state, ref mut n_parser_cache, ref mut n_state) = *state;
+    { unreachable!() 
 
-        if mode.is_first() || n_parser_cache.is_none() {
-            debug_assert!(n_parser_cache.is_none());
 
-            match self.0.parse_mode(mode, input, p_state) {
-                PeekOk(value) => {
-                    *n_parser_cache = Some((false, value));
-                }
-                CommitOk(value) => {
-                    *n_parser_cache = Some((true, value));
-                }
-                PeekErr(err) => return PeekErr(err),
-                CommitErr(err) => return CommitErr(err),
-            }
-            mode.set_first();
-        }
 
-        let result = (self.1)(&mut n_parser_cache.as_mut().unwrap().1)
-            .parse_committed_mode(mode, input, n_state);
-        match result {
-            PeekOk(x) => {
-                let (committed, _) = n_parser_cache.take().unwrap();
-                if committed {
-                    CommitOk(x)
-                } else {
-                    PeekOk(x)
-                }
-            }
-            CommitOk(x) => {
-                *n_parser_cache = None;
-                CommitOk(x)
-            }
-            PeekErr(x) => {
-                let (committed, _) = n_parser_cache.take().unwrap();
-                if committed {
-                    CommitErr(x.error)
-                } else {
-                    PeekErr(x)
-                }
-            }
-            CommitErr(x) => CommitErr(x),
-        }
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Equivalent to [`p.then_partial(f)`].
@@ -795,8 +795,8 @@ where
     F: FnMut(&mut P::Output) -> N,
     P: Parser<Input>,
     N: Parser<Input>,
-{
-    ThenPartial(p, f)
+{ unreachable!() 
+
 }
 
 #[cfg(all(feature = "std", test))]
@@ -836,61 +836,61 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut p_state, ref mut n_parser_cache, ref mut n_state) = *state;
+    { unreachable!() 
 
-        if mode.is_first() || n_parser_cache.is_none() {
-            debug_assert!(n_parser_cache.is_none());
 
-            let (value, committed) = match self.0.parse_mode(mode, input, p_state) {
-                PeekOk(value) => (value, false),
-                CommitOk(value) => (value, true),
 
-                PeekErr(err) => return PeekErr(err),
-                CommitErr(err) => return CommitErr(err),
-            };
 
-            let parser = (self.1)(&value);
-            *n_parser_cache = Some((committed, value, parser));
 
-            mode.set_first();
-        }
 
-        let result = n_parser_cache
-            .as_mut()
-            .unwrap()
-            .2
-            .parse_committed_mode(mode, input, n_state);
-        match result {
-            PeekOk(x) => {
-                let (committed, in_value, _) = n_parser_cache.take().unwrap();
-                if committed {
-                    CommitOk((in_value, x))
-                } else {
-                    PeekOk((in_value, x))
-                }
-            }
-            CommitOk(x) => {
-                let (_, in_value, _) = n_parser_cache.take().unwrap();
-                *n_parser_cache = None;
-                CommitOk((in_value, x))
-            }
-            PeekErr(x) => {
-                let (committed, _, _) = n_parser_cache.take().unwrap();
-                *n_parser_cache = None;
-                if committed {
-                    CommitErr(x.error)
-                } else {
-                    PeekErr(x)
-                }
-            }
-            CommitErr(x) => CommitErr(x),
-        }
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Equivalent to [`p.then_ref(f)`].
@@ -902,6 +902,6 @@ where
     F: FnMut(&P::Output) -> N,
     P: Parser<Input>,
     N: Parser<Input>,
-{
-    ThenRef(p, f)
+{ unreachable!() 
+
 }

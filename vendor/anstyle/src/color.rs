@@ -19,11 +19,11 @@ pub enum Color {
 impl Color {
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style {
-        crate::Style::new()
-            .fg_color(Some(self))
-            .bg_color(Some(background.into()))
-    }
+    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
+
+
+
+}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -43,14 +43,14 @@ impl Color {
 
     #[inline]
     #[cfg(feature = "std")]
-    pub(crate) fn write_fg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        let buffer = match self {
-            Self::Ansi(color) => color.as_fg_buffer(),
-            Self::Ansi256(color) => color.as_fg_buffer(),
-            Self::Rgb(color) => color.as_fg_buffer(),
-        };
-        buffer.write_to(write)
-    }
+    pub(crate) fn write_fg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Render the ANSI code for a background color
     #[inline]
@@ -64,14 +64,14 @@ impl Color {
 
     #[inline]
     #[cfg(feature = "std")]
-    pub(crate) fn write_bg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        let buffer = match self {
-            Self::Ansi(color) => color.as_bg_buffer(),
-            Self::Ansi256(color) => color.as_bg_buffer(),
-            Self::Rgb(color) => color.as_bg_buffer(),
-        };
-        buffer.write_to(write)
-    }
+    pub(crate) fn write_bg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn render_underline(self) -> impl core::fmt::Display + Copy {
@@ -84,49 +84,49 @@ impl Color {
 
     #[inline]
     #[cfg(feature = "std")]
-    pub(crate) fn write_underline_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        let buffer = match self {
-            Self::Ansi(color) => color.as_underline_buffer(),
-            Self::Ansi256(color) => color.as_underline_buffer(),
-            Self::Rgb(color) => color.as_underline_buffer(),
-        };
-        buffer.write_to(write)
-    }
+    pub(crate) fn write_underline_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<AnsiColor> for Color {
     #[inline]
-    fn from(inner: AnsiColor) -> Self {
-        Self::Ansi(inner)
-    }
+    fn from(inner: AnsiColor) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ansi256Color> for Color {
     #[inline]
-    fn from(inner: Ansi256Color) -> Self {
-        Self::Ansi256(inner)
-    }
+    fn from(inner: Ansi256Color) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RgbColor> for Color {
     #[inline]
-    fn from(inner: RgbColor) -> Self {
-        Self::Rgb(inner)
-    }
+    fn from(inner: RgbColor) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u8> for Color {
     #[inline]
-    fn from(inner: u8) -> Self {
-        Self::Ansi256(inner.into())
-    }
+    fn from(inner: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<(u8, u8, u8)> for Color {
     #[inline]
-    fn from(inner: (u8, u8, u8)) -> Self {
-        Self::Rgb(inner.into())
-    }
+    fn from(inner: (u8, u8, u8)) -> Self { unreachable!() 
+
+}
 }
 
 /// Available 4-bit ANSI color palette codes
@@ -188,11 +188,11 @@ pub enum AnsiColor {
 impl AnsiColor {
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style {
-        crate::Style::new()
-            .fg_color(Some(self.into()))
-            .bg_color(Some(background.into()))
-    }
+    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
+
+
+
+}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -275,70 +275,70 @@ impl AnsiColor {
     /// Change the color to/from bright
     #[must_use]
     #[inline]
-    pub fn bright(self, yes: bool) -> Self {
-        if yes {
-            match self {
-                Self::Black => Self::BrightBlack,
-                Self::Red => Self::BrightRed,
-                Self::Green => Self::BrightGreen,
-                Self::Yellow => Self::BrightYellow,
-                Self::Blue => Self::BrightBlue,
-                Self::Magenta => Self::BrightMagenta,
-                Self::Cyan => Self::BrightCyan,
-                Self::White => Self::BrightWhite,
-                Self::BrightBlack => self,
-                Self::BrightRed => self,
-                Self::BrightGreen => self,
-                Self::BrightYellow => self,
-                Self::BrightBlue => self,
-                Self::BrightMagenta => self,
-                Self::BrightCyan => self,
-                Self::BrightWhite => self,
-            }
-        } else {
-            match self {
-                Self::Black => self,
-                Self::Red => self,
-                Self::Green => self,
-                Self::Yellow => self,
-                Self::Blue => self,
-                Self::Magenta => self,
-                Self::Cyan => self,
-                Self::White => self,
-                Self::BrightBlack => Self::Black,
-                Self::BrightRed => Self::Red,
-                Self::BrightGreen => Self::Green,
-                Self::BrightYellow => Self::Yellow,
-                Self::BrightBlue => Self::Blue,
-                Self::BrightMagenta => Self::Magenta,
-                Self::BrightCyan => Self::Cyan,
-                Self::BrightWhite => Self::White,
-            }
-        }
-    }
+    pub fn bright(self, yes: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Report whether the color is bright
     #[inline]
-    pub fn is_bright(self) -> bool {
-        match self {
-            Self::Black => false,
-            Self::Red => false,
-            Self::Green => false,
-            Self::Yellow => false,
-            Self::Blue => false,
-            Self::Magenta => false,
-            Self::Cyan => false,
-            Self::White => false,
-            Self::BrightBlack => true,
-            Self::BrightRed => true,
-            Self::BrightGreen => true,
-            Self::BrightYellow => true,
-            Self::BrightBlue => true,
-            Self::BrightMagenta => true,
-            Self::BrightCyan => true,
-            Self::BrightWhite => true,
-        }
-    }
+    pub fn is_bright(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// 256 (8-bit) color support
@@ -354,11 +354,11 @@ pub struct Ansi256Color(pub u8);
 impl Ansi256Color {
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style {
-        crate::Style::new()
-            .fg_color(Some(self.into()))
-            .bg_color(Some(background.into()))
-    }
+    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
+
+
+
+}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -458,9 +458,9 @@ impl Ansi256Color {
 
 impl From<u8> for Ansi256Color {
     #[inline]
-    fn from(inner: u8) -> Self {
-        Self(inner)
-    }
+    fn from(inner: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<AnsiColor> for Ansi256Color {
@@ -478,11 +478,11 @@ pub struct RgbColor(pub u8, pub u8, pub u8);
 impl RgbColor {
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
-    pub fn on(self, background: impl Into<Color>) -> crate::Style {
-        crate::Style::new()
-            .fg_color(Some(self.into()))
-            .bg_color(Some(background.into()))
-    }
+    pub fn on(self, background: impl Into<Color>) -> crate::Style { unreachable!() 
+
+
+
+}
 
     /// Create a [`Style`][crate::Style] with this as the foreground
     #[inline]
@@ -559,10 +559,10 @@ impl RgbColor {
 
 impl From<(u8, u8, u8)> for RgbColor {
     #[inline]
-    fn from(inner: (u8, u8, u8)) -> Self {
-        let (r, g, b) = inner;
-        Self(r, g, b)
-    }
+    fn from(inner: (u8, u8, u8)) -> Self { unreachable!() 
+
+
+}
 }
 
 const DISPLAY_BUFFER_CAPACITY: usize = 19;
@@ -619,9 +619,9 @@ impl DisplayBuffer {
 
     #[inline]
     #[cfg(feature = "std")]
-    fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        write.write_all(self.as_str().as_bytes())
-    }
+    fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for DisplayBuffer {
@@ -636,9 +636,9 @@ struct NullFormatter(&'static str);
 
 impl core::fmt::Display for NullFormatter {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str(self.0)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

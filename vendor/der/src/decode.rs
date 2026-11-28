@@ -109,11 +109,11 @@ where
 {
     type Error = <T as DecodeValue<'a>>::Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<T, <T as DecodeValue<'a>>::Error> {
-        let header = Header::decode(reader)?;
-        header.tag().assert_eq(T::TAG)?;
-        read_value(reader, header, T::decode_value)
-    }
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<T, <T as DecodeValue<'a>>::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Dummy implementation for [`PhantomData`] which allows deriving
@@ -124,9 +124,9 @@ where
 {
     type Error = Error;
 
-    fn decode<R: Reader<'a>>(_reader: &mut R) -> Result<PhantomData<T>, Error> {
-        Ok(PhantomData)
-    }
+    fn decode<R: Reader<'a>>(_reader: &mut R) -> Result<PhantomData<T>, Error> { unreachable!() 
+
+}
 }
 
 /// Marker trait for data structures that can be decoded from DER without
@@ -162,11 +162,11 @@ pub trait DecodePem: DecodeOwned + PemLabel {
 
 #[cfg(feature = "pem")]
 impl<T: DecodeOwned<Error = Error> + PemLabel> DecodePem for T {
-    fn from_pem(pem: impl AsRef<[u8]>) -> Result<T, Error> {
-        let mut reader = PemReader::new(pem.as_ref())?;
-        Self::validate_pem_label(reader.type_label()).map_err(Error::from)?;
-        T::decode(&mut reader)
-    }
+    fn from_pem(pem: impl AsRef<[u8]>) -> Result<T, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// `DecodeValue` trait parses the value part of a Tag-Length-Value object,
@@ -222,9 +222,9 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> {
-        Ok(Box::new(T::decode_value(reader, header)?))
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -237,11 +237,11 @@ where
 {
     type Error = E;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> {
-        if R::CAN_READ_SLICE {
-            <&'a T>::decode_value(reader, header).map(Cow::Borrowed)
-        } else {
-            T::Owned::decode_value(reader, header).map(Cow::Owned)
-        }
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }

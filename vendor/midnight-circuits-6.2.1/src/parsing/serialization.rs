@@ -104,9 +104,9 @@ impl Serialize for bool {
     fn serialize(&self, buf: &mut Vec<u8>) {
         if *self { 1u8 } else { 0u8 }.serialize(buf)
     }
-    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> {
-        Ok(u8::deserialize(buf)? == 1)
-    }
+    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for Option<T>
@@ -123,13 +123,13 @@ where
             }
         }
     }
-    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> {
-        if !bool::deserialize(buf)? {
-            Ok(None)
-        } else {
-            Ok(Some(T::deserialize(buf)?))
-        }
-    }
+    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, U> Serialize for (T, U)
@@ -164,12 +164,12 @@ where
         self.1.serialize(buf);
         self.2.serialize(buf);
     }
-    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> {
-        let x = T::deserialize(buf)?;
-        let y = U::deserialize(buf)?;
-        let z = V::deserialize(buf)?;
-        Ok((x, y, z))
-    }
+    fn deserialize(buf: &mut &[u8]) -> Result<Self, String> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Serialize for Vec<T>

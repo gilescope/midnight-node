@@ -128,9 +128,9 @@ where
     ) -> DnsMultiplexerConnect<F, S, MF>
     where
         F: Future<Output = Result<S, ProtoError>> + Send + Unpin + 'static,
-    {
-        Self::with_timeout(stream, stream_handle, Duration::from_secs(5), signer)
-    }
+    { unreachable!() 
+
+}
 
     /// Spawns a new DnsMultiplexer Stream.
     ///

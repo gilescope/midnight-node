@@ -34,26 +34,26 @@ pub enum CompressionMode {
 }
 
 impl Default for CompressionMode {
-    fn default() -> Self {
-        CompressionMode::DEFAULT
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Returns the size of the buffer that is guaranteed to hold the result of
 /// compressing `uncompressed_size` bytes of in data. Returns std::io::Error
 /// with ErrorKind::InvalidInput if input data is too long to be compressed by lz4.
-pub fn compress_bound(uncompressed_size: usize) -> Result<usize> {
-    // 0 iff src too large
-    let compress_bound: i32 = unsafe { LZ4_compressBound(uncompressed_size as i32) };
+pub fn compress_bound(uncompressed_size: usize) -> Result<usize> { unreachable!() 
 
-    if uncompressed_size > (i32::max_value() as usize) || compress_bound <= 0 {
-        return Err(Error::new(
-            ErrorKind::InvalidInput,
-            "Compression input too long.",
-        ));
-    }
 
-    Ok(compress_bound as usize)
+
+
+
+
+
+
+
+
+
 }
 
 /// Compresses the full src buffer using the specified CompressionMode, where None and Some(Default)

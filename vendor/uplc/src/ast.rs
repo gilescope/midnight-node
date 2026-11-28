@@ -46,17 +46,17 @@ where
     /// We use this to apply the validator to Datum,
     /// then redeemer, then ScriptContext. If datum is
     /// even necessary (i.e. minting policy).
-    pub fn apply(&self, program: &Self) -> Self {
-        let applied_term = Term::Apply {
-            function: Rc::new(self.term.clone()),
-            argument: Rc::new(program.term.clone()),
-        };
+    pub fn apply(&self, program: &Self) -> Self { unreachable!() 
 
-        Program {
-            version: self.version,
-            term: applied_term,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// A convenient and faster version that `apply_term` since the program doesn't need to be
     /// re-interned (constant Data do not introduce new bindings).
@@ -77,40 +77,40 @@ impl Program<Name> {
     /// We use this to apply the validator to Datum,
     /// then redeemer, then ScriptContext. If datum is
     /// even necessary (i.e. minting policy).
-    pub fn apply_term(&self, term: &Term<Name>) -> Self {
-        let applied_term = Term::Apply {
-            function: Rc::new(self.term.clone()),
-            argument: Rc::new(term.clone()),
-        };
+    pub fn apply_term(&self, term: &Term<Name>) -> Self { unreachable!() 
 
-        let mut program = Program {
-            version: self.version,
-            term: applied_term,
-        };
 
-        CodeGenInterner::new().program(&mut program);
 
-        program
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A convenient method to convery named programs to debruijn programs.
-    pub fn to_debruijn(self) -> Result<Program<DeBruijn>, debruijn::Error> {
-        self.try_into()
-    }
+    pub fn to_debruijn(self) -> Result<Program<DeBruijn>, debruijn::Error> { unreachable!() 
+
+}
 
     /// A convenient method to convery named programs to named debruijn programs.
-    pub fn to_named_debruijn(self) -> Result<Program<NamedDeBruijn>, debruijn::Error> {
-        self.try_into()
-    }
+    pub fn to_named_debruijn(self) -> Result<Program<NamedDeBruijn>, debruijn::Error> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Display for Program<T>
 where
     T: Binder<'a>,
 {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_pretty())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -121,148 +121,148 @@ pub enum SerializableProgram {
 }
 
 impl SerializableProgram {
-    pub fn inner(&self) -> &Program<DeBruijn> {
-        use SerializableProgram::*;
+    pub fn inner(&self) -> &Program<DeBruijn> { unreachable!() 
 
-        match self {
-            PlutusV1Program(program) => program,
-            PlutusV2Program(program) => program,
-            PlutusV3Program(program) => program,
-        }
-    }
+
+
+
+
+
+
+}
 
     pub fn map<F>(self, f: F) -> Self
     where
         F: FnOnce(Program<DeBruijn>) -> Program<DeBruijn>,
-    {
-        use SerializableProgram::*;
+    { unreachable!() 
 
-        match self {
-            PlutusV1Program(program) => PlutusV1Program(f(program)),
-            PlutusV2Program(program) => PlutusV2Program(f(program)),
-            PlutusV3Program(program) => PlutusV3Program(f(program)),
-        }
-    }
 
-    pub fn compiled_code_and_hash(&self) -> (pallas_crypto::hash::Hash<28>, PlutusScript) {
-        use SerializableProgram::*;
 
-        match self {
-            PlutusV1Program(pgrm) => {
-                let cbor = pgrm.to_cbor().unwrap();
-                let script = conway::PlutusScript::<1>(cbor.into());
-                let hash = script.compute_hash();
-                (hash, PlutusScript::V1(script))
-            }
 
-            PlutusV2Program(pgrm) => {
-                let cbor = pgrm.to_cbor().unwrap();
-                let script = conway::PlutusScript::<2>(cbor.into());
-                let hash = script.compute_hash();
-                (hash, PlutusScript::V2(script))
-            }
 
-            PlutusV3Program(pgrm) => {
-                let cbor = pgrm.to_cbor().unwrap();
-                let script = conway::PlutusScript::<3>(cbor.into());
-                let hash = script.compute_hash();
-                (hash, PlutusScript::V3(script))
-            }
-        }
-    }
+
+
+}
+
+    pub fn compiled_code_and_hash(&self) -> (pallas_crypto::hash::Hash<28>, PlutusScript) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for SerializableProgram {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let (hash, compiled_code) = self.compiled_code_and_hash();
-        let mut s = serializer.serialize_struct("Program<DeBruijn>", 2)?;
-        s.serialize_field("compiledCode", &hex::encode(compiled_code.as_ref()))?;
-        s.serialize_field("hash", &hash)?;
-        s.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Deserialize<'a> for SerializableProgram {
-    fn deserialize<D: Deserializer<'a>>(deserializer: D) -> Result<Self, D::Error> {
-        #[derive(serde::Deserialize)]
-        #[serde(field_identifier, rename_all = "camelCase")]
-        enum Fields {
-            CompiledCode,
-            Hash,
-        }
+    fn deserialize<D: Deserializer<'a>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
 
-        struct ProgramVisitor;
 
-        impl<'a> Visitor<'a> for ProgramVisitor {
-            type Value = SerializableProgram;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("validator")
-            }
 
-            fn visit_map<V>(self, mut map: V) -> Result<SerializableProgram, V::Error>
-            where
-                V: MapAccess<'a>,
-            {
-                let mut compiled_code: Option<String> = None;
-                let mut hash: Option<String> = None;
-                while let Some(key) = map.next_key()? {
-                    match key {
-                        Fields::CompiledCode => {
-                            if compiled_code.is_some() {
-                                return Err(de::Error::duplicate_field("compiledCode"));
-                            }
-                            compiled_code = Some(map.next_value()?);
-                        }
 
-                        Fields::Hash => {
-                            if hash.is_some() {
-                                return Err(de::Error::duplicate_field("hash"));
-                            }
-                            hash = Some(map.next_value()?);
-                        }
-                    }
-                }
-                let compiled_code =
-                    compiled_code.ok_or_else(|| de::Error::missing_field("compiledCode"))?;
 
-                let hash = hash.ok_or_else(|| de::Error::missing_field("hash"))?;
 
-                let mut cbor_buffer = Vec::new();
-                let mut flat_buffer = Vec::new();
 
-                Program::<DeBruijn>::from_hex(&compiled_code, &mut cbor_buffer, &mut flat_buffer)
-                    .map_err(|e| {
-                        de::Error::invalid_value(
-                            de::Unexpected::Other(&format!("{e}")),
-                            &"a base16-encoded CBOR-serialized UPLC program",
-                        )
-                    })
-                    .and_then(|program| {
-                        let cbor = || program.to_cbor().unwrap().into();
 
-                        if conway::PlutusScript::<3>(cbor()).compute_hash().to_string() == hash {
-                            return Ok(SerializableProgram::PlutusV3Program(program));
-                        }
 
-                        if conway::PlutusScript::<2>(cbor()).compute_hash().to_string() == hash {
-                            return Ok(SerializableProgram::PlutusV2Program(program));
-                        }
 
-                        if conway::PlutusScript::<1>(cbor()).compute_hash().to_string() == hash {
-                            return Ok(SerializableProgram::PlutusV1Program(program));
-                        }
 
-                        Err(de::Error::custom(
-                            "hash doesn't match any recognisable Plutus version.",
-                        ))
-                    })
-            }
-        }
 
-        const FIELDS: &[&str] = &["compiledCode", "hash"];
-        deserializer.deserialize_struct("Program<DeBruijn>", FIELDS, ProgramVisitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Program<DeBruijn> {
@@ -271,21 +271,21 @@ impl Program<DeBruijn> {
         network: Network,
         delegation: ShelleyDelegationPart,
         plutus_version: &Language,
-    ) -> ShelleyAddress {
-        let cbor = self.to_cbor().unwrap();
+    ) -> ShelleyAddress { unreachable!() 
 
-        let validator_hash = match plutus_version {
-            Language::PlutusV1 => conway::PlutusScript::<1>(cbor.into()).compute_hash(),
-            Language::PlutusV2 => conway::PlutusScript::<2>(cbor.into()).compute_hash(),
-            Language::PlutusV3 => conway::PlutusScript::<3>(cbor.into()).compute_hash(),
-        };
 
-        ShelleyAddress::new(
-            network,
-            ShelleyPaymentPart::Script(validator_hash),
-            delegation,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This represents a term in Untyped Plutus Core.
@@ -330,36 +330,36 @@ pub enum Term<T> {
 }
 
 impl<T> Term<T> {
-    pub fn is_unit(&self) -> bool {
-        matches!(self, Term::Constant(c) if c.as_ref() == &Constant::Unit)
-    }
+    pub fn is_unit(&self) -> bool { unreachable!() 
 
-    pub fn is_int(&self) -> bool {
-        matches!(self, Term::Constant(c) if matches!(c.as_ref(), &Constant::Integer(_)))
-    }
+}
+
+    pub fn is_int(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> TryInto<PlutusData> for Term<T> {
     type Error = String;
 
-    fn try_into(self) -> Result<PlutusData, String> {
-        match self {
-            Term::Constant(rc) => match &*rc {
-                Constant::Data(data) => Ok(data.to_owned()),
-                _ => Err("not a data".to_string()),
-            },
-            _ => Err("not a data".to_string()),
-        }
-    }
+    fn try_into(self) -> Result<PlutusData, String> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Display for Term<T>
 where
     T: Binder<'a>,
 {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_pretty())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A container for the various constants that are available
@@ -393,31 +393,31 @@ pub struct Data;
 
 // TODO: See about moving these builders upstream to Pallas?
 impl Data {
-    pub fn to_hex(data: PlutusData) -> String {
-        let mut bytes = Vec::new();
-        pallas_codec::minicbor::Encoder::new(&mut bytes)
-            .encode(data)
-            .expect("failed to encode Plutus Data as cbor?");
-        hex::encode(bytes)
-    }
-    pub fn integer(i: BigInt) -> PlutusData {
-        match i.to_i128().map(|n| n.try_into()) {
-            Some(Ok(i)) => PlutusData::BigInt(alonzo::BigInt::Int(i)),
-            _ => {
-                let (sign, bytes) = i.to_bytes_be();
-                match sign {
-                    num_bigint::Sign::Minus => {
-                        PlutusData::BigInt(alonzo::BigInt::BigNInt(bytes.into()))
-                    }
-                    _ => PlutusData::BigInt(alonzo::BigInt::BigUInt(bytes.into())),
-                }
-            }
-        }
-    }
+    pub fn to_hex(data: PlutusData) -> String { unreachable!() 
 
-    pub fn bytestring(bytes: Vec<u8>) -> PlutusData {
-        PlutusData::BoundedBytes(bytes.into())
-    }
+
+
+
+
+}
+    pub fn integer(i: BigInt) -> PlutusData { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn bytestring(bytes: Vec<u8>) -> PlutusData { unreachable!() 
+
+}
 
     pub fn map(kvs: Vec<(PlutusData, PlutusData)>) -> PlutusData {
         PlutusData::Map(kvs.into())
@@ -504,25 +504,25 @@ pub struct Name {
 }
 
 impl Name {
-    pub fn text(t: impl ToString) -> Name {
-        Name {
-            text: t.to_string(),
-            unique: 0.into(),
-        }
-    }
+    pub fn text(t: impl ToString) -> Name { unreachable!() 
+
+
+
+
+}
 }
 
 impl hash::Hash for Name {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.text.hash(state);
-        self.unique.hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for Name {
-    fn eq(&self, other: &Self) -> bool {
-        self.unique == other.unique && self.text == other.text
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// A unique id used for string interning.
@@ -537,27 +537,27 @@ impl Unique {
 
     /// Increment the available unique id. This is used during
     /// string interning to get the next available unique id.
-    pub fn increment(&mut self) {
-        self.0 += 1;
-    }
+    pub fn increment(&mut self) { unreachable!() 
+
+}
 }
 
 impl From<isize> for Unique {
-    fn from(i: isize) -> Self {
-        Unique(i)
-    }
+    fn from(i: isize) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Unique> for isize {
-    fn from(d: Unique) -> Self {
-        d.0
-    }
+    fn from(d: Unique) -> Self { unreachable!() 
+
+}
 }
 
 impl Display for Unique {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Similar to `Name` but for Debruijn indices.
@@ -570,9 +570,9 @@ pub struct NamedDeBruijn {
 }
 
 impl PartialEq for NamedDeBruijn {
-    fn eq(&self, other: &Self) -> bool {
-        self.index == other.index
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// This is useful for decoding a on chain program into debruijn form.
@@ -588,9 +588,9 @@ impl From<DeBruijn> for FakeNamedDeBruijn {
 }
 
 impl From<FakeNamedDeBruijn> for DeBruijn {
-    fn from(d: FakeNamedDeBruijn) -> Self {
-        d.0.into()
-    }
+    fn from(d: FakeNamedDeBruijn) -> Self { unreachable!() 
+
+}
 }
 
 impl From<FakeNamedDeBruijn> for NamedDeBruijn {
@@ -600,9 +600,9 @@ impl From<FakeNamedDeBruijn> for NamedDeBruijn {
 }
 
 impl From<NamedDeBruijn> for FakeNamedDeBruijn {
-    fn from(d: NamedDeBruijn) -> Self {
-        FakeNamedDeBruijn(d)
-    }
+    fn from(d: NamedDeBruijn) -> Self { unreachable!() 
+
+}
 }
 
 /// Represents a debruijn index.
@@ -615,9 +615,9 @@ impl DeBruijn {
         DeBruijn(index)
     }
 
-    pub fn inner(&self) -> usize {
-        self.0
-    }
+    pub fn inner(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl From<usize> for DeBruijn {
@@ -639,9 +639,9 @@ impl Display for DeBruijn {
 }
 
 impl From<NamedDeBruijn> for DeBruijn {
-    fn from(n: NamedDeBruijn) -> Self {
-        n.index
-    }
+    fn from(n: NamedDeBruijn) -> Self { unreachable!() 
+
+}
 }
 
 impl From<DeBruijn> for NamedDeBruijn {
@@ -659,12 +659,12 @@ impl From<DeBruijn> for NamedDeBruijn {
 impl TryFrom<Program<Name>> for Program<NamedDeBruijn> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Program<Name>) -> Result<Self, Self::Error> {
-        Ok(Program::<NamedDeBruijn> {
-            version: value.version,
-            term: value.term.try_into()?,
-        })
-    }
+    fn try_from(value: Program<Name>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Convert a Parsed `Term` to a `Term` in `NamedDebruijn` form.
@@ -672,13 +672,13 @@ impl TryFrom<Program<Name>> for Program<NamedDeBruijn> {
 impl TryFrom<Term<Name>> for Term<NamedDeBruijn> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Term<Name>) -> Result<Self, debruijn::Error> {
-        let mut converter = Converter::new();
+    fn try_from(value: Term<Name>) -> Result<Self, debruijn::Error> { unreachable!() 
 
-        let term = converter.name_to_named_debruijn(&value)?;
 
-        Ok(term)
-    }
+
+
+
+}
 }
 
 /// Convert a Parsed `Program` to a `Program` in `Debruijn` form.
@@ -686,12 +686,12 @@ impl TryFrom<Term<Name>> for Term<NamedDeBruijn> {
 impl TryFrom<Program<Name>> for Program<DeBruijn> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Program<Name>) -> Result<Self, Self::Error> {
-        Ok(Program::<DeBruijn> {
-            version: value.version,
-            term: value.term.try_into()?,
-        })
-    }
+    fn try_from(value: Program<Name>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Convert a Parsed `Term` to a `Term` in `Debruijn` form.
@@ -699,133 +699,133 @@ impl TryFrom<Program<Name>> for Program<DeBruijn> {
 impl TryFrom<Term<Name>> for Term<DeBruijn> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Term<Name>) -> Result<Self, debruijn::Error> {
-        let mut converter = Converter::new();
+    fn try_from(value: Term<Name>) -> Result<Self, debruijn::Error> { unreachable!() 
 
-        let term = converter.name_to_debruijn(&value)?;
 
-        Ok(term)
-    }
+
+
+
+}
 }
 
 impl TryFrom<&Program<DeBruijn>> for Program<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: &Program<DeBruijn>) -> Result<Self, Self::Error> {
-        Ok(Program::<Name> {
-            version: value.version,
-            term: (&value.term).try_into()?,
-        })
-    }
+    fn try_from(value: &Program<DeBruijn>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<&Term<DeBruijn>> for Term<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: &Term<DeBruijn>) -> Result<Self, debruijn::Error> {
-        let mut converter = Converter::new();
+    fn try_from(value: &Term<DeBruijn>) -> Result<Self, debruijn::Error> { unreachable!() 
 
-        let term = converter.debruijn_to_name(value)?;
 
-        Ok(term)
-    }
+
+
+
+}
 }
 
 impl TryFrom<Program<NamedDeBruijn>> for Program<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Program<NamedDeBruijn>) -> Result<Self, Self::Error> {
-        Ok(Program::<Name> {
-            version: value.version,
-            term: value.term.try_into()?,
-        })
-    }
+    fn try_from(value: Program<NamedDeBruijn>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Term<NamedDeBruijn>> for Term<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Term<NamedDeBruijn>) -> Result<Self, debruijn::Error> {
-        let mut converter = Converter::new();
+    fn try_from(value: Term<NamedDeBruijn>) -> Result<Self, debruijn::Error> { unreachable!() 
 
-        let term = converter.named_debruijn_to_name(&value)?;
 
-        Ok(term)
-    }
+
+
+
+}
 }
 
 impl From<Program<NamedDeBruijn>> for Program<DeBruijn> {
-    fn from(value: Program<NamedDeBruijn>) -> Self {
-        Program::<DeBruijn> {
-            version: value.version,
-            term: value.term.into(),
-        }
-    }
+    fn from(value: Program<NamedDeBruijn>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Term<NamedDeBruijn>> for Term<DeBruijn> {
-    fn from(value: Term<NamedDeBruijn>) -> Self {
-        let mut converter = Converter::new();
+    fn from(value: Term<NamedDeBruijn>) -> Self { unreachable!() 
 
-        converter.named_debruijn_to_debruijn(&value)
-    }
+
+
+}
 }
 
 impl From<Program<NamedDeBruijn>> for Program<FakeNamedDeBruijn> {
-    fn from(value: Program<NamedDeBruijn>) -> Self {
-        Program::<FakeNamedDeBruijn> {
-            version: value.version,
-            term: value.term.into(),
-        }
-    }
+    fn from(value: Program<NamedDeBruijn>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Term<NamedDeBruijn>> for Term<FakeNamedDeBruijn> {
-    fn from(value: Term<NamedDeBruijn>) -> Self {
-        let mut converter = Converter::new();
+    fn from(value: Term<NamedDeBruijn>) -> Self { unreachable!() 
 
-        converter.named_debruijn_to_fake_named_debruijn(&value)
-    }
+
+
+}
 }
 
 impl TryFrom<Program<DeBruijn>> for Program<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Program<DeBruijn>) -> Result<Self, Self::Error> {
-        Ok(Program::<Name> {
-            version: value.version,
-            term: value.term.try_into()?,
-        })
-    }
+    fn try_from(value: Program<DeBruijn>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Term<DeBruijn>> for Term<Name> {
     type Error = debruijn::Error;
 
-    fn try_from(value: Term<DeBruijn>) -> Result<Self, debruijn::Error> {
-        let mut converter = Converter::new();
+    fn try_from(value: Term<DeBruijn>) -> Result<Self, debruijn::Error> { unreachable!() 
 
-        let term = converter.debruijn_to_name(&value)?;
 
-        Ok(term)
-    }
+
+
+
+}
 }
 
 impl From<Program<DeBruijn>> for Program<NamedDeBruijn> {
-    fn from(value: Program<DeBruijn>) -> Self {
-        Program::<NamedDeBruijn> {
-            version: value.version,
-            term: value.term.into(),
-        }
-    }
+    fn from(value: Program<DeBruijn>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Term<DeBruijn>> for Term<NamedDeBruijn> {
-    fn from(value: Term<DeBruijn>) -> Self {
-        let mut converter = Converter::new();
+    fn from(value: Term<DeBruijn>) -> Self { unreachable!() 
 
-        converter.debruijn_to_named_debruijn(&value)
-    }
+
+
+}
 }
 
 impl From<Program<FakeNamedDeBruijn>> for Program<NamedDeBruijn> {
@@ -846,24 +846,24 @@ impl From<Term<FakeNamedDeBruijn>> for Term<NamedDeBruijn> {
 }
 
 impl Program<NamedDeBruijn> {
-    pub fn eval(self, initial_budget: ExBudget) -> EvalResult {
-        let mut machine = Machine::new(
-            Language::PlutusV3,
-            CostModel::default(),
-            initial_budget,
-            200,
-        );
+    pub fn eval(self, initial_budget: ExBudget) -> EvalResult { unreachable!() 
 
-        let term = machine.run(self.term);
 
-        EvalResult::new(
-            term,
-            machine.ex_budget,
-            initial_budget,
-            machine.traces,
-            machine.spend_counter.map(|i| i.into()),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Evaluate a Program as a specific PlutusVersion
     pub fn eval_version(self, initial_budget: ExBudget, version: &Language) -> EvalResult {
@@ -906,40 +906,40 @@ impl Program<NamedDeBruijn> {
         )
     }
 
-    pub fn eval_debug(self, initial_budget: ExBudget, version: &Language) -> EvalResult {
-        let mut machine = Machine::new_debug(
-            version.clone(),
-            CostModel::default(),
-            initial_budget,
-            200, //slippage
-        );
+    pub fn eval_debug(self, initial_budget: ExBudget, version: &Language) -> EvalResult { unreachable!() 
 
-        let term = machine.run(self.term);
 
-        EvalResult::new(
-            term,
-            machine.ex_budget,
-            initial_budget,
-            machine.traces,
-            machine.spend_counter.map(|i| i.into()),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Program<DeBruijn> {
-    pub fn eval(&self, initial_budget: ExBudget) -> EvalResult {
-        let program: Program<NamedDeBruijn> = self.clone().into();
-        program.eval(initial_budget)
-    }
+    pub fn eval(&self, initial_budget: ExBudget) -> EvalResult { unreachable!() 
 
-    pub fn eval_version(self, initial_budget: ExBudget, version: &Language) -> EvalResult {
-        let program: Program<NamedDeBruijn> = self.clone().into();
-        program.eval_version(initial_budget, version)
-    }
+
+}
+
+    pub fn eval_version(self, initial_budget: ExBudget, version: &Language) -> EvalResult { unreachable!() 
+
+
+}
 }
 
 impl Term<NamedDeBruijn> {
-    pub fn is_valid_script_result(&self) -> bool {
-        !matches!(self, Term::Error)
-    }
+    pub fn is_valid_script_result(&self) -> bool { unreachable!() 
+
+}
 }

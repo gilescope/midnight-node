@@ -43,18 +43,18 @@ pub(super) struct Floating<DB: Database, C> {
 const EXPECT_MSG: &str = "BUG: inner connection already taken!";
 
 impl<DB: Database> Debug for PoolConnection<DB> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        // TODO: Show the type name of the connection ?
-        f.debug_struct("PoolConnection").finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<DB: Database> Deref for PoolConnection<DB> {
     type Target = DB::Connection;
 
-    fn deref(&self) -> &Self::Target {
-        &self.live.as_ref().expect(EXPECT_MSG).raw
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<DB: Database> DerefMut for PoolConnection<DB> {
@@ -64,15 +64,15 @@ impl<DB: Database> DerefMut for PoolConnection<DB> {
 }
 
 impl<DB: Database> AsRef<DB::Connection> for PoolConnection<DB> {
-    fn as_ref(&self) -> &DB::Connection {
-        self
-    }
+    fn as_ref(&self) -> &DB::Connection { unreachable!() 
+
+}
 }
 
 impl<DB: Database> AsMut<DB::Connection> for PoolConnection<DB> {
-    fn as_mut(&mut self) -> &mut DB::Connection {
-        self
-    }
+    fn as_mut(&mut self) -> &mut DB::Connection { unreachable!() 
+
+}
 }
 
 impl<DB: Database> PoolConnection<DB> {
@@ -83,10 +83,10 @@ impl<DB: Database> PoolConnection<DB> {
     ///
     /// [`.detach()`]: PoolConnection::detach
     /// [`.close()`]: Connection::close
-    pub async fn close(mut self) -> Result<(), Error> {
-        let floating = self.take_live().float(self.pool.clone());
-        floating.inner.raw.close().await
-    }
+    pub async fn close(mut self) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Close this connection on-drop, instead of returning it to the pool.
     ///
@@ -110,22 +110,22 @@ impl<DB: Database> PoolConnection<DB> {
     ///
     /// [`max_connections`]: crate::pool::PoolOptions::max_connections
     /// [`min_connections`]: crate::pool::PoolOptions::min_connections
-    pub fn detach(mut self) -> DB::Connection {
-        self.take_live().float(self.pool.clone()).detach()
-    }
+    pub fn detach(mut self) -> DB::Connection { unreachable!() 
+
+}
 
     /// Detach this connection from the pool, treating it as permanently checked-out.
     ///
     /// This effectively will reduce the maximum capacity of the pool by 1 every time it is used.
     ///
     /// If you don't want to impact the pool's capacity, use [`.detach()`][Self::detach] instead.
-    pub fn leak(mut self) -> DB::Connection {
-        self.take_live().raw
-    }
+    pub fn leak(mut self) -> DB::Connection { unreachable!() 
 
-    fn take_live(&mut self) -> Live<DB> {
-        self.live.take().expect(EXPECT_MSG)
-    }
+}
+
+    fn take_live(&mut self) -> Live<DB> { unreachable!() 
+
+}
 
     /// Test the connection to make sure it is still live before returning it to the pool.
     ///
@@ -182,17 +182,17 @@ impl<'c, DB: Database> crate::acquire::Acquire<'c> for &'c mut PoolConnection<DB
     type Connection = &'c mut <DB as Database>::Connection;
 
     #[inline]
-    fn acquire(self) -> futures_core::future::BoxFuture<'c, Result<Self::Connection, Error>> {
-        Box::pin(futures_util::future::ok(&mut **self))
-    }
+    fn acquire(self) -> futures_core::future::BoxFuture<'c, Result<Self::Connection, Error>> { unreachable!() 
+
+}
 
     #[inline]
     fn begin(
         self,
     ) -> futures_core::future::BoxFuture<'c, Result<crate::transaction::Transaction<'c, DB>, Error>>
-    {
-        crate::transaction::Transaction::begin(&mut **self, None)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Returns the connection to the [`Pool`][crate::pool::Pool] it was checked-out from.
@@ -236,9 +236,9 @@ impl<DB: Database> Deref for Idle<DB> {
 }
 
 impl<DB: Database> DerefMut for Idle<DB> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.live
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<DB: Database> Floating<DB, Live<DB>> {
@@ -338,9 +338,9 @@ impl<DB: Database> Floating<DB, Live<DB>> {
         let _ = self.inner.raw.close_hard().await;
     }
 
-    pub fn detach(self) -> DB::Connection {
-        self.inner.raw
-    }
+    pub fn detach(self) -> DB::Connection { unreachable!() 
+
+}
 
     pub fn into_idle(self) -> Floating<DB, Idle<DB>> {
         Floating {

@@ -49,12 +49,12 @@ pub enum StatementSource {
 impl StatementSource {
 	/// Check if the source allows the statement to be resubmitted to the store, extending its
 	/// expiration date.
-	pub fn can_be_resubmitted(&self) -> bool {
-		match self {
-			StatementSource::Chain | StatementSource::Local => true,
-			StatementSource::Network => false,
-		}
-	}
+	pub fn can_be_resubmitted(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -67,9 +67,9 @@ sp_externalities::decl_extension! {
 #[cfg(feature = "std")]
 impl StatementStoreExt {
 	/// Create new instance of externalities extensions.
-	pub fn new(store: std::sync::Arc<dyn crate::StatementStore>) -> Self {
-		Self(store)
-	}
+	pub fn new(store: std::sync::Arc<dyn crate::StatementStore>) -> Self { unreachable!() 
+
+}
 }
 
 /// Submission result.
@@ -89,22 +89,22 @@ pub enum SubmitResult {
 
 impl TryFrom<u8> for SubmitResult {
 	type Error = ();
-	fn try_from(value: u8) -> Result<Self, Self::Error> {
-		match value {
-			0 => Ok(SubmitResult::OkNew),
-			1 => Ok(SubmitResult::OkKnown),
-			2 => Ok(SubmitResult::Bad),
-			3 => Ok(SubmitResult::NotAvailable),
-			4 => Ok(SubmitResult::Full),
-			_ => Err(()),
-		}
-	}
+	fn try_from(value: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SubmitResult> for u8 {
-	fn from(value: SubmitResult) -> Self {
-		value as u8
-	}
+	fn from(value: SubmitResult) -> Self { unreachable!() 
+
+}
 }
 
 /// Export functions for the WASM host.

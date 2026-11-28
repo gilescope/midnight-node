@@ -73,9 +73,9 @@ pub enum Value {
 /// # try_main().unwrap()
 /// ```
 impl Default for Value {
-    fn default() -> Value {
-        Value::Null
-    }
+    fn default() -> Value { unreachable!() 
+
+}
 }
 
 /// A YAML sequence in which the elements are `serde_yaml::Value`.
@@ -95,8 +95,8 @@ pub type Sequence = Vec<Value>;
 pub fn to_value<T>(value: T) -> Result<Value, Error>
 where
     T: Serialize,
-{
-    value.serialize(Serializer)
+{ unreachable!() 
+
 }
 
 /// Interpret a `serde_yaml::Value` as an instance of type `T`.
@@ -118,8 +118,8 @@ where
 pub fn from_value<T>(value: Value) -> Result<T, Error>
 where
     T: DeserializeOwned,
-{
-    Deserialize::deserialize(value)
+{ unreachable!() 
+
 }
 
 impl Value {
@@ -173,9 +173,9 @@ impl Value {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn get<I: Index>(&self, index: I) -> Option<&Value> {
-        index.index_into(self)
-    }
+    pub fn get<I: Index>(&self, index: I) -> Option<&Value> { unreachable!() 
+
+}
 
     /// Index into a YAML sequence or map. A string index can be used to access
     /// a value in a map, and a usize index can be used to access an element of
@@ -185,9 +185,9 @@ impl Value {
     /// index, for example if the index is a string and `self` is a sequence or
     /// a number. Also returns `None` if the given key does not exist in the map
     /// or the given index is not within the bounds of the sequence.
-    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> {
-        index.index_into_mut(self)
-    }
+    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> { unreachable!() 
+
+}
 
     /// Returns true if the `Value` is a Null. Returns false otherwise.
     ///
@@ -205,13 +205,13 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert!(!v.is_null());
     /// ```
-    pub fn is_null(&self) -> bool {
-        if let Value::Null = self.untag_ref() {
-            true
-        } else {
-            false
-        }
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// If the `Value` is a Null, returns (). Returns None otherwise.
     ///
@@ -226,12 +226,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_null(), None);
     /// ```
-    pub fn as_null(&self) -> Option<()> {
-        match self.untag_ref() {
-            Value::Null => Some(()),
-            _ => None,
-        }
-    }
+    pub fn as_null(&self) -> Option<()> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Boolean. Returns false otherwise.
     ///
@@ -249,9 +249,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("42").unwrap();
     /// assert!(!v.is_bool());
     /// ```
-    pub fn is_bool(&self) -> bool {
-        self.as_bool().is_some()
-    }
+    pub fn is_bool(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a Boolean, returns the associated bool. Returns None
     /// otherwise.
@@ -267,12 +267,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("42").unwrap();
     /// assert_eq!(v.as_bool(), None);
     /// ```
-    pub fn as_bool(&self) -> Option<bool> {
-        match self.untag_ref() {
-            Value::Bool(b) => Some(*b),
-            _ => None,
-        }
-    }
+    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a Number. Returns false otherwise.
     ///
@@ -287,12 +287,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("true").unwrap();
     /// assert!(!v.is_number());
     /// ```
-    pub fn is_number(&self) -> bool {
-        match self.untag_ref() {
-            Value::Number(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_number(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an integer between `i64::MIN` and
     /// `i64::MAX`.
@@ -311,9 +311,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("null").unwrap();
     /// assert!(!v.is_i64());
     /// ```
-    pub fn is_i64(&self) -> bool {
-        self.as_i64().is_some()
-    }
+    pub fn is_i64(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an integer, represent it as i64 if possible. Returns
     /// None otherwise.
@@ -329,12 +329,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_i64(), None);
     /// ```
-    pub fn as_i64(&self) -> Option<i64> {
-        match self.untag_ref() {
-            Value::Number(n) => n.as_i64(),
-            _ => None,
-        }
-    }
+    pub fn as_i64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is an integer between `u64::MIN` and
     /// `u64::MAX`.
@@ -353,9 +353,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("null").unwrap();
     /// assert!(!v.is_u64());
     /// ```
-    pub fn is_u64(&self) -> bool {
-        self.as_u64().is_some()
-    }
+    pub fn is_u64(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is an integer, represent it as u64 if possible. Returns
     /// None otherwise.
@@ -371,12 +371,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_u64(), None);
     /// ```
-    pub fn as_u64(&self) -> Option<u64> {
-        match self.untag_ref() {
-            Value::Number(n) => n.as_u64(),
-            _ => None,
-        }
-    }
+    pub fn as_u64(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a number that can be represented by f64.
     ///
@@ -397,12 +397,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("true").unwrap();
     /// assert!(!v.is_f64());
     /// ```
-    pub fn is_f64(&self) -> bool {
-        match self.untag_ref() {
-            Value::Number(n) => n.is_f64(),
-            _ => false,
-        }
-    }
+    pub fn is_f64(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is a number, represent it as f64 if possible. Returns
     /// None otherwise.
@@ -418,12 +418,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_f64(), None);
     /// ```
-    pub fn as_f64(&self) -> Option<f64> {
-        match self.untag_ref() {
-            Value::Number(i) => i.as_f64(),
-            _ => None,
-        }
-    }
+    pub fn as_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a String. Returns false otherwise.
     ///
@@ -441,9 +441,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("42").unwrap();
     /// assert!(!v.is_string());
     /// ```
-    pub fn is_string(&self) -> bool {
-        self.as_str().is_some()
-    }
+    pub fn is_string(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a String, returns the associated str. Returns None
     /// otherwise.
@@ -459,12 +459,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_str(), None);
     /// ```
-    pub fn as_str(&self) -> Option<&str> {
-        match self.untag_ref() {
-            Value::String(s) => Some(s),
-            _ => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a sequence. Returns false otherwise.
     ///
@@ -479,9 +479,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("true").unwrap();
     /// assert!(!v.is_sequence());
     /// ```
-    pub fn is_sequence(&self) -> bool {
-        self.as_sequence().is_some()
-    }
+    pub fn is_sequence(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a sequence, return a reference to it if possible.
     /// Returns None otherwise.
@@ -497,12 +497,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_sequence(), None);
     /// ```
-    pub fn as_sequence(&self) -> Option<&Sequence> {
-        match self.untag_ref() {
-            Value::Sequence(seq) => Some(seq),
-            _ => None,
-        }
-    }
+    pub fn as_sequence(&self) -> Option<&Sequence> { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is a sequence, return a mutable reference to it if
     /// possible. Returns None otherwise.
@@ -520,12 +520,12 @@ impl Value {
     /// let mut v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_sequence_mut(), None);
     /// ```
-    pub fn as_sequence_mut(&mut self) -> Option<&mut Sequence> {
-        match self.untag_mut() {
-            Value::Sequence(seq) => Some(seq),
-            _ => None,
-        }
-    }
+    pub fn as_sequence_mut(&mut self) -> Option<&mut Sequence> { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `Value` is a mapping. Returns false otherwise.
     ///
@@ -540,9 +540,9 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("true").unwrap();
     /// assert!(!v.is_mapping());
     /// ```
-    pub fn is_mapping(&self) -> bool {
-        self.as_mapping().is_some()
-    }
+    pub fn is_mapping(&self) -> bool { unreachable!() 
+
+}
 
     /// If the `Value` is a mapping, return a reference to it if possible.
     /// Returns None otherwise.
@@ -562,12 +562,12 @@ impl Value {
     /// let v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_mapping(), None);
     /// ```
-    pub fn as_mapping(&self) -> Option<&Mapping> {
-        match self.untag_ref() {
-            Value::Mapping(map) => Some(map),
-            _ => None,
-        }
-    }
+    pub fn as_mapping(&self) -> Option<&Mapping> { unreachable!() 
+
+
+
+
+}
 
     /// If the `Value` is a mapping, return a reference to it if possible.
     /// Returns None otherwise.
@@ -590,12 +590,12 @@ impl Value {
     /// let mut v: Value = serde_yaml::from_str("false").unwrap();
     /// assert_eq!(v.as_mapping_mut(), None);
     /// ```
-    pub fn as_mapping_mut(&mut self) -> Option<&mut Mapping> {
-        match self.untag_mut() {
-            Value::Mapping(map) => Some(map),
-            _ => None,
-        }
-    }
+    pub fn as_mapping_mut(&mut self) -> Option<&mut Mapping> { unreachable!() 
+
+
+
+
+}
 
     /// Performs merging of `<<` keys into the surrounding mapping.
     ///
@@ -623,51 +623,51 @@ impl Value {
     /// assert_eq!(value["tasks"]["start"]["command"], "webpack");
     /// assert_eq!(value["tasks"]["start"]["args"], "start");
     /// ```
-    pub fn apply_merge(&mut self) -> Result<(), Error> {
-        let mut stack = Vec::new();
-        stack.push(self);
-        while let Some(node) = stack.pop() {
-            match node {
-                Value::Mapping(mapping) => {
-                    match mapping.remove("<<") {
-                        Some(Value::Mapping(merge)) => {
-                            for (k, v) in merge {
-                                mapping.entry(k).or_insert(v);
-                            }
-                        }
-                        Some(Value::Sequence(sequence)) => {
-                            for value in sequence {
-                                match value {
-                                    Value::Mapping(merge) => {
-                                        for (k, v) in merge {
-                                            mapping.entry(k).or_insert(v);
-                                        }
-                                    }
-                                    Value::Sequence(_) => {
-                                        return Err(error::new(ErrorImpl::SequenceInMergeElement));
-                                    }
-                                    Value::Tagged(_) => {
-                                        return Err(error::new(ErrorImpl::TaggedInMerge));
-                                    }
-                                    _unexpected => {
-                                        return Err(error::new(ErrorImpl::ScalarInMergeElement));
-                                    }
-                                }
-                            }
-                        }
-                        None => {}
-                        Some(Value::Tagged(_)) => return Err(error::new(ErrorImpl::TaggedInMerge)),
-                        Some(_unexpected) => return Err(error::new(ErrorImpl::ScalarInMerge)),
-                    }
-                    stack.extend(mapping.values_mut());
-                }
-                Value::Sequence(sequence) => stack.extend(sequence),
-                Value::Tagged(tagged) => stack.push(&mut tagged.value),
-                _ => {}
-            }
-        }
-        Ok(())
-    }
+    pub fn apply_merge(&mut self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Eq for Value {}
@@ -675,24 +675,24 @@ impl Eq for Value {}
 // NOTE: This impl must be kept consistent with HashLikeValue's Hash impl in
 // mapping.rs in order for value[str] indexing to work.
 impl Hash for Value {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        mem::discriminant(self).hash(state);
-        match self {
-            Value::Null => {}
-            Value::Bool(v) => v.hash(state),
-            Value::Number(v) => v.hash(state),
-            Value::String(v) => v.hash(state),
-            Value::Sequence(v) => v.hash(state),
-            Value::Mapping(v) => v.hash(state),
-            Value::Tagged(v) => v.hash(state),
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> IntoDeserializer<'de, Error> for Value {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }

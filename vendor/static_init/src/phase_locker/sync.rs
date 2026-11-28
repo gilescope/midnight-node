@@ -83,33 +83,33 @@ pub struct LockStatistics {
 
 #[cfg(feature = "lock_statistics")]
 impl LockStatistics {
-    pub fn get_and_reset() -> Self {
-        Self {
-            optimistic_failures: OPTIMISTIC_FAILURES.swap(0, Ordering::Relaxed),
-            second_attempt_failures: SECOND_ATTEMPT_FAILURES.swap(0, Ordering::Relaxed),
+    pub fn get_and_reset() -> Self { unreachable!() 
 
-            write_lock_while_reader_failures: WRITE_LOCK_WHILE_READER_FAILURES
-                .swap(0, Ordering::Relaxed),
 
-            write_wait_failures: WRITE_WAIT_FAILURES.swap(0, Ordering::Relaxed),
 
-            write_wait_successes: WRITE_WAIT_SUCCESSES.swap(0, Ordering::Relaxed),
 
-            read_wait_failures: READ_WAIT_FAILURES.swap(0, Ordering::Relaxed),
 
-            read_wait_successes: READ_WAIT_SUCCESSES.swap(0, Ordering::Relaxed),
 
-            addaptative_wait_successes: ADDAPTATIVE_WAIT_SUCCESSES.swap(0, Ordering::Relaxed),
 
-            late_addaptations: LATE_ADDAPTATIONS.swap(0, Ordering::Relaxed),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 #[cfg(feature = "lock_statistics")]
 impl Display for LockStatistics {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "{:#?}", self)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // SyncPhaseGuard
@@ -220,9 +220,9 @@ impl<T> Phased for SyncReadPhaseGuard<'_, T> {
 }
 
 impl<T> Clone for SyncReadPhaseGuard<'_, T> {
-    fn clone(&self) -> Self {
-        SyncReadPhaseGuard(self.0, self.1.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 // Mutex
@@ -494,49 +494,49 @@ impl Drop for ReadLock<'_> {
 }
 
 impl Clone for ReadLock<'_> {
-    fn clone(&self) -> Self {
-        let mut spin_wait = SpinWait::new();
-        let mut cur = self.futex.load(Ordering::Relaxed);
-        loop {
-            if !has_readers_max(cur) {
-                cur = match read_lock(self.futex, |cur| !has_readers_max(cur), cur) {
-                    Ok(rl) => return rl,
-                    Err(cur) => cur,
-                }
-            }
+    fn clone(&self) -> Self { unreachable!() 
 
-            if cur & READ_WAITER_BIT == 0 && spin_wait.spin() {
-                cur = self.futex.load(Ordering::Relaxed);
-                continue;
-            }
 
-            if cur & READ_WAITER_BIT == 0 {
-                match self.futex.compare_exchange_weak(
-                    cur,
-                    cur | READ_WAITER_BIT,
-                    Ordering::Relaxed,
-                    Ordering::Relaxed,
-                ) {
-                    Err(x) => {
-                        cur = x;
-                        continue;
-                    }
-                    Ok(_) => cur |= READ_WAITER_BIT,
-                }
-            }
 
-            if self.futex.compare_and_wait_as_reader(cur) {
-                let cur = self.futex.load(Ordering::Relaxed);
 
-                assert_ne!(cur & (READER_BITS | READER_OVERF), 0);
 
-                return ReadLock::new(self.futex, cur);
-            }
 
-            spin_wait.reset();
-            cur = self.futex.load(Ordering::Relaxed);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[inline(always)]
@@ -611,9 +611,9 @@ fn wake_readers(futex: &Futex, to_unactivate: u32, converting: bool) -> ReadLock
 
 struct MutGuard<'a>(&'a mut Futex, Phase);
 impl Drop for MutGuard<'_> {
-    fn drop(&mut self) {
-        *self.0.get_mut() = self.1.bits();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 // SyncPhaseLocker

@@ -29,40 +29,40 @@ pub(crate) fn derive(input: &DeriveInput) -> Result<TokenStream> {
 }
 
 #[cfg(feature = "std")]
-fn specialization() -> TokenStream {
-    quote! {
-        trait DisplayToDisplayDoc {
-            fn __displaydoc_display(&self) -> Self;
-        }
+fn specialization() -> TokenStream { unreachable!() 
 
-        impl<T: ::core::fmt::Display> DisplayToDisplayDoc for &T {
-            fn __displaydoc_display(&self) -> Self {
-                self
-            }
-        }
 
-        // If the `std` feature gets enabled we want to ensure that any crate
-        // using displaydoc can still reference the std crate, which is already
-        // being compiled in by whoever enabled the `std` feature in
-        // `displaydoc`, even if the crates using displaydoc are no_std.
-        extern crate std;
 
-        trait PathToDisplayDoc {
-            fn __displaydoc_display(&self) -> std::path::Display<'_>;
-        }
 
-        impl PathToDisplayDoc for std::path::Path {
-            fn __displaydoc_display(&self) -> std::path::Display<'_> {
-                self.display()
-            }
-        }
 
-        impl PathToDisplayDoc for std::path::PathBuf {
-            fn __displaydoc_display(&self) -> std::path::Display<'_> {
-                self.display()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "std"))]

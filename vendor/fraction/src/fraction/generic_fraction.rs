@@ -66,9 +66,9 @@ impl<T> Default for GenericFraction<T>
 where
     T: Clone + Integer,
 {
-    fn default() -> Self {
-        Self::zero()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> FromStr for GenericFraction<T>
@@ -190,14 +190,14 @@ where
         N: GenericInteger + PartialOrd,
         D: GenericInteger + PartialOrd,
         T: GenericInteger,
-    {
-        let (ns, num): (Sign, T) = read_generic_integer(num)?;
-        let (ds, den): (Sign, T) = read_generic_integer(den)?;
+    { unreachable!() 
 
-        let sign = ns * ds * sign;
 
-        Some(Self::_new(sign, num, den))
-    }
+
+
+
+
+}
 
     fn _new<N, D>(sign: Sign, num: N, den: D) -> GenericFraction<T>
     where
@@ -254,9 +254,9 @@ where
     where
         N: Into<T>,
         D: Into<T>,
-    {
-        Self::_new(Sign::Minus, num, den)
-    }
+    { unreachable!() 
+
+}
 
     /// Constructs a new fraction without types casting, checking for denom == 0 and reducing numbers.
     ///
@@ -374,16 +374,16 @@ where
     where
         T: From<F>,
         F: Clone + Integer,
-    {
-        match from {
-            GenericFraction::NaN => GenericFraction::NaN,
-            GenericFraction::Infinity(sign) => GenericFraction::Infinity(sign),
-            GenericFraction::Rational(sign, ratio) => {
-                let (num, den): (F, F) = ratio.into();
-                GenericFraction::Rational(sign, Ratio::new_raw(T::from(num), T::from(den)))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Generates a GenericFraction<I> from GenericFraction<T>
     /// where T: Into<I>
@@ -399,32 +399,32 @@ where
     where
         T: Into<I>,
         I: Clone + Integer,
-    {
-        match self {
-            GenericFraction::NaN => GenericFraction::NaN,
-            GenericFraction::Infinity(sign) => GenericFraction::Infinity(sign),
-            GenericFraction::Rational(sign, ratio) => {
-                let (num, den): (T, T) = ratio.into();
-                GenericFraction::Rational(sign, Ratio::new_raw(num.into(), den.into()))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Bounded + Clone + Integer> Bounded for GenericFraction<T> {
-    fn min_value() -> Self {
-        let one = T::one();
-        let max = T::max_value();
+    fn min_value() -> Self { unreachable!() 
 
-        GenericFraction::Rational(Sign::Minus, Ratio::new(max, one))
-    }
 
-    fn max_value() -> Self {
-        let one = T::one();
-        let max = T::max_value();
 
-        GenericFraction::Rational(Sign::Plus, Ratio::new(max, one))
-    }
+
+}
+
+    fn max_value() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> PartialEq for GenericFraction<T> {
@@ -448,143 +448,143 @@ impl<T: Clone + Integer> PartialEq for GenericFraction<T> {
 }
 
 impl<T: Clone + Integer + Hash> Hash for GenericFraction<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        match self {
-            GenericFraction::NaN => state.write_u8(0u8),
-            GenericFraction::Infinity(sign) => {
-                if let Sign::Plus = sign {
-                    state.write_u8(1u8)
-                } else {
-                    state.write_u8(2u8)
-                }
-            }
-            GenericFraction::Rational(sign, ratio) => {
-                if *sign == Sign::Plus || ratio.is_zero() {
-                    state.write_u8(3u8);
-                } else {
-                    state.write_u8(4u8);
-                }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-                ratio.hash(state);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> Eq for GenericFraction<T> {}
 
 impl<T: Clone + Integer> PartialOrd for GenericFraction<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Integer> Ord for GenericFraction<T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match (self, other) {
-            (GenericFraction::NaN, GenericFraction::NaN) => Ordering::Equal,
-            (GenericFraction::NaN, _) => Ordering::Less,
-            (_, GenericFraction::NaN) => Ordering::Greater,
-            (GenericFraction::Infinity(sign), GenericFraction::Infinity(osign)) => sign.cmp(osign),
-            (GenericFraction::Infinity(Sign::Plus), GenericFraction::Rational(_, _)) => {
-                Ordering::Greater
-            }
-            (GenericFraction::Infinity(Sign::Minus), GenericFraction::Rational(_, _)) => {
-                Ordering::Less
-            }
-            (GenericFraction::Rational(_, _), GenericFraction::Infinity(Sign::Plus)) => {
-                Ordering::Less
-            }
-            (GenericFraction::Rational(_, _), GenericFraction::Infinity(Sign::Minus)) => {
-                Ordering::Greater
-            }
-            (
-                GenericFraction::Rational(ref ls, ref l),
-                GenericFraction::Rational(ref rs, ref r),
-            ) => {
-                if ls == rs {
-                    match *ls {
-                        Sign::Plus => l.cmp(r),
-                        Sign::Minus => r.cmp(l),
-                    }
-                } else if l.is_zero() && r.is_zero() {
-                    Ordering::Equal
-                } else if *ls == Sign::Minus {
-                    Ordering::Less
-                } else {
-                    Ordering::Greater
-                }
-            }
-        }
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> Neg for GenericFraction<T> {
     type Output = GenericFraction<T>;
 
-    fn neg(self) -> Self {
-        match self {
-            GenericFraction::NaN => self,
-            GenericFraction::Infinity(sign) => GenericFraction::Infinity(-sign),
-            GenericFraction::Rational(s, r) => {
-                if r.is_zero() {
-                    GenericFraction::Rational(Sign::Plus, r)
-                } else {
-                    GenericFraction::Rational(s.neg(), r)
-                }
-            }
-        }
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Clone + Integer> Neg for &'a GenericFraction<T> {
     type Output = GenericFraction<T>;
 
-    fn neg(self) -> Self::Output {
-        match *self {
-            GenericFraction::NaN => GenericFraction::nan(),
-            GenericFraction::Infinity(sign) => GenericFraction::Infinity(-sign),
-            GenericFraction::Rational(s, ref r) => {
-                if r.is_zero() {
-                    GenericFraction::Rational(Sign::Plus, r.clone())
-                } else {
-                    GenericFraction::Rational(-s, r.clone())
-                }
-            }
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> Sum for GenericFraction<T> {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(GenericFraction::<T>::zero(), Add::add)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a + Clone + Integer> Sum<&'a GenericFraction<T>> for GenericFraction<T> {
-    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        #[allow(clippy::redundant_closure)]
-        iter.fold(GenericFraction::<T>::zero(), |ref s, x| Add::add(s, x))
-    }
+    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Clone + Integer> Product for GenericFraction<T> {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(GenericFraction::<T>::one(), Mul::mul)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a + Clone + Integer> Product<&'a GenericFraction<T>> for GenericFraction<T> {
-    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        #[allow(clippy::redundant_closure)]
-        iter.fold(GenericFraction::<T>::one(), |ref s, x| Mul::mul(s, x))
-    }
+    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Clone + Integer> Zero for GenericFraction<T> {
-    fn zero() -> Self {
-        GenericFraction::Rational(Sign::Plus, Ratio::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     fn is_zero(&self) -> bool {
         match *self {
@@ -600,9 +600,9 @@ impl<T: ConstOne + ConstZero + Integer + Clone> ConstZero for GenericFraction<T>
 }
 
 impl<T: Clone + Integer> One for GenericFraction<T> {
-    fn one() -> Self {
-        GenericFraction::Rational(Sign::Plus, Ratio::one())
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ConstOne + Integer + Clone> ConstOne for GenericFraction<T> {
@@ -613,131 +613,131 @@ impl<T: ConstOne + Integer + Clone> ConstOne for GenericFraction<T> {
 impl<T: Clone + Integer> Num for GenericFraction<T> {
     type FromStrRadixErr = ParseRatioError;
 
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        if let Some(rem) = str.strip_prefix('-') {
-            Ratio::from_str_radix(rem, radix)
-                .map(|ratio| GenericFraction::Rational(Sign::Minus, ratio))
-        } else if let Some(rem) = str.strip_prefix('+') {
-            Ratio::from_str_radix(rem, radix)
-                .map(|ratio| GenericFraction::Rational(Sign::Plus, ratio))
-        } else {
-            Ratio::from_str_radix(str, radix)
-                .map(|ratio| GenericFraction::Rational(Sign::Plus, ratio))
-        }
-    }
+    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> Signed for GenericFraction<T> {
-    fn abs(&self) -> Self {
-        GenericFraction::abs(self)
-    }
+    fn abs(&self) -> Self { unreachable!() 
 
-    fn abs_sub(&self, other: &Self) -> Self {
-        match *self {
-            GenericFraction::NaN => GenericFraction::NaN,
-            GenericFraction::Infinity(sign) => match *other {
-                GenericFraction::NaN => GenericFraction::NaN,
-                GenericFraction::Infinity(osign) => {
-                    if sign == Sign::Minus || osign == Sign::Plus {
-                        GenericFraction::zero()
-                    } else {
-                        GenericFraction::Infinity(Sign::Plus)
-                    }
-                }
-                GenericFraction::Rational(_, _) => {
-                    if sign == Sign::Plus {
-                        GenericFraction::Infinity(sign)
-                    } else {
-                        GenericFraction::zero()
-                    }
-                }
-            },
-            GenericFraction::Rational(sign, ref l) => match *other {
-                GenericFraction::NaN => GenericFraction::NaN,
-                GenericFraction::Infinity(osign) => {
-                    if osign == Sign::Plus {
-                        GenericFraction::zero()
-                    } else if sign == Sign::Minus {
-                        GenericFraction::Infinity(Sign::Minus)
-                    } else {
-                        GenericFraction::Infinity(Sign::Plus)
-                    }
-                }
-                GenericFraction::Rational(_, ref r) => {
-                    if l < r {
-                        GenericFraction::Rational(Sign::Plus, r - l)
-                    } else {
-                        GenericFraction::Rational(Sign::Plus, l - r)
-                    }
-                }
-            },
-        }
-    }
+}
 
-    fn signum(&self) -> Self {
-        GenericFraction::signum(self)
-    }
+    fn abs_sub(&self, other: &Self) -> Self { unreachable!() 
 
-    fn is_positive(&self) -> bool {
-        GenericFraction::is_sign_positive(self)
-    }
 
-    fn is_negative(&self) -> bool {
-        GenericFraction::is_sign_negative(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn signum(&self) -> Self { unreachable!() 
+
+}
+
+    fn is_positive(&self) -> bool { unreachable!() 
+
+}
+
+    fn is_negative(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Clone + Integer + PartialEq + ToPrimitive> ToPrimitive for GenericFraction<T> {
-    fn to_i64(&self) -> Option<i64> {
-        match *self {
-            GenericFraction::NaN => None,
-            GenericFraction::Infinity(_) => None,
-            #[allow(clippy::manual_filter)]
-            GenericFraction::Rational(sign, ref r) if *r.denom() == T::one() => {
-                if let Some(n) = r.numer().to_i64() {
-                    if sign == Sign::Minus {
-                        Some(-n)
-                    } else {
-                        Some(n)
-                    }
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        }
-    }
+    fn to_i64(&self) -> Option<i64> { unreachable!() 
 
-    fn to_u64(&self) -> Option<u64> {
-        match *self {
-            GenericFraction::NaN => None,
-            GenericFraction::Infinity(_) => None,
-            GenericFraction::Rational(sign, ref r) if *r.denom() == T::one() => {
-                if sign == Sign::Minus {
-                    None
-                } else {
-                    r.numer().to_u64()
-                }
-            }
-            _ => None,
-        }
-    }
 
-    fn to_f64(&self) -> Option<f64> {
-        match *self {
-            GenericFraction::NaN => Some(f64::NAN),
-            GenericFraction::Infinity(sign) => Some(if sign == Sign::Minus {
-                f64::NEG_INFINITY
-            } else {
-                f64::INFINITY
-            }),
-            GenericFraction::Rational(sign, ref r) => r
-                .numer()
-                .to_f64()
-                .and_then(|n| r.denom().to_f64().map(|d| n / d))
-                .map(|x| if sign == Sign::Minus { -x } else { x }),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_u64(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Integer> GenericFraction<T> {
@@ -793,9 +793,9 @@ impl<T: Clone + Integer> GenericFraction<T> {
     ///
     /// assert_eq! (F::neg_zero (), F::new_neg (0, 1));
     /// ```
-    pub fn neg_zero() -> Self {
-        GenericFraction::Rational(Sign::Minus, Ratio::zero())
-    }
+    pub fn neg_zero() -> Self { unreachable!() 
+
+}
 
     /// Returns minimal value greater than zero
     ///
@@ -812,9 +812,9 @@ impl<T: Clone + Integer> GenericFraction<T> {
     pub fn min_positive_value() -> Self
     where
         T: Bounded,
-    {
-        GenericFraction::Rational(Sign::Plus, Ratio::new(T::one(), T::max_value()))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns true if the value is NaN
     ///
@@ -898,14 +898,14 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (0, 1u8).classify (), FpCategory::Zero);
     /// assert_eq! (F::new (1u8, 1u8).classify (), FpCategory::Normal);
     /// ```
-    pub fn classify(&self) -> FpCategory {
-        match *self {
-            GenericFraction::NaN => FpCategory::Nan,
-            GenericFraction::Infinity(_) => FpCategory::Infinite,
-            GenericFraction::Rational(_, ref v) if v.is_zero() => FpCategory::Zero,
-            _ => FpCategory::Normal,
-        }
-    }
+    pub fn classify(&self) -> FpCategory { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the largest integer less than or equal to the value
     ///
@@ -918,18 +918,18 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (7u8, 5u8).floor (), F::new (5u8, 5u8));
     /// assert_eq! (F::new_neg (4u8, 3u8).floor (), F::new_neg (2u8, 1u8));
     /// ```
-    pub fn floor(&self) -> Self {
-        match *self {
-            GenericFraction::Rational(Sign::Plus, ref r) => {
-                GenericFraction::Rational(Sign::Plus, r.floor())
-            }
-            GenericFraction::Rational(Sign::Minus, ref r) => {
-                // Ceil of the unsigned ratio results in a floor for the signed fraction
-                GenericFraction::Rational(Sign::Minus, r.ceil())
-            }
-            _ => self.clone(),
-        }
-    }
+    pub fn floor(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the smallest integer greater than or equal to the value
     ///
@@ -942,18 +942,18 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (7u8, 5u8).ceil (), F::new (10u8, 5u8));
     /// assert_eq! (F::new_neg (4u8, 3u8).ceil (), F::new_neg (1u8, 1u8));
     /// ```
-    pub fn ceil(&self) -> Self {
-        match *self {
-            GenericFraction::Rational(Sign::Plus, ref r) => {
-                GenericFraction::Rational(Sign::Plus, r.ceil())
-            }
-            GenericFraction::Rational(Sign::Minus, ref r) => {
-                // Floor of the unsigned ratio results in a ceil for the signed fraction
-                GenericFraction::Rational(Sign::Minus, r.floor())
-            }
-            _ => self.clone(),
-        }
-    }
+    pub fn ceil(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the nearest integer to the value (.5 goes away from zero)
     ///
@@ -969,12 +969,12 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (1u8, 2u8).round (), F::new (2u8, 2u8));
     /// assert_eq! (F::new_neg (3u8, 2u8).round (), F::new_neg (2u8, 1u8));
     /// ```
-    pub fn round(&self) -> Self {
-        match *self {
-            GenericFraction::Rational(s, ref r) => GenericFraction::Rational(s, r.round()),
-            _ => self.clone(),
-        }
-    }
+    pub fn round(&self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the integer part of the value
     ///
@@ -987,12 +987,12 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (7u8, 5u8).trunc (), F::new (5u8, 5u8));
     /// assert_eq! (F::new (8u8, 5u8).trunc (), F::new (5u8, 5u8));
     /// ```
-    pub fn trunc(&self) -> Self {
-        match *self {
-            GenericFraction::Rational(s, ref r) => GenericFraction::Rational(s, r.trunc()),
-            _ => self.clone(),
-        }
-    }
+    pub fn trunc(&self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the fractional part of a number
     ///
@@ -1005,12 +1005,12 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (7u8, 5u8).fract (), F::new (2u8, 5u8));
     /// assert_eq! (F::new (8u8, 5u8).fract (), F::new (3u8, 5u8));
     /// ```
-    pub fn fract(&self) -> Self {
-        match *self {
-            GenericFraction::Rational(s, ref r) => GenericFraction::Rational(s, r.fract()),
-            _ => GenericFraction::NaN,
-        }
-    }
+    pub fn fract(&self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the absolute value of self
     ///
@@ -1026,13 +1026,13 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::new (1u8, 2u8).abs (), F::new (1u8, 2u8));
     /// assert_eq! (F::new_neg (1u8, 2u8).abs (), F::new (1u8, 2u8));
     /// ```
-    pub fn abs(&self) -> Self {
-        match *self {
-            GenericFraction::NaN => GenericFraction::NaN,
-            GenericFraction::Infinity(_) => GenericFraction::Infinity(Sign::Plus),
-            GenericFraction::Rational(_, ref r) => GenericFraction::Rational(Sign::Plus, r.clone()),
-        }
-    }
+    pub fn abs(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a number that represents the sign of self
     ///
@@ -1054,25 +1054,25 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::neg_infinity ().signum (), F::new_neg (1u8, 1u8));
     /// assert_eq! (F::nan ().signum (), F::nan ());
     /// ```
-    pub fn signum(&self) -> Self {
-        match *self {
-            GenericFraction::NaN => GenericFraction::NaN,
+    pub fn signum(&self) -> Self { unreachable!() 
 
-            GenericFraction::Infinity(Sign::Plus) => {
-                GenericFraction::Rational(Sign::Plus, Ratio::new(T::one(), T::one()))
-            }
-            GenericFraction::Infinity(Sign::Minus) => {
-                GenericFraction::Rational(Sign::Minus, Ratio::new(T::one(), T::one()))
-            }
 
-            GenericFraction::Rational(Sign::Plus, _) => {
-                GenericFraction::Rational(Sign::Plus, Ratio::new(T::one(), T::one()))
-            }
-            GenericFraction::Rational(Sign::Minus, _) => {
-                GenericFraction::Rational(Sign::Minus, Ratio::new(T::one(), T::one()))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the sign is positive
     ///
@@ -1122,9 +1122,9 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// self.clone () * a + b
     ///
     /// Added for interface compatibility with float types
-    pub fn mul_add(&self, a: Self, b: Self) -> Self {
-        self.clone() * a + b
-    }
+    pub fn mul_add(&self, a: Self, b: Self) -> Self { unreachable!() 
+
+}
 
     /// Takes the reciprocal (inverse) of the value (1/x)
     ///
@@ -1139,16 +1139,16 @@ impl<T: Clone + Integer> GenericFraction<T> {
     /// assert_eq! (F::infinity ().recip (), F::new (0u8, 1u8));
     /// assert_eq! (F::nan ().recip (), F::nan ());
     /// ```
-    pub fn recip(&self) -> Self {
-        match *self {
-            GenericFraction::NaN => GenericFraction::NaN,
-            GenericFraction::Infinity(_) => {
-                GenericFraction::Rational(Sign::Plus, Ratio::new(T::zero(), T::one()))
-            }
-            GenericFraction::Rational(s, ref r) if r.is_zero() => GenericFraction::Infinity(s),
-            GenericFraction::Rational(s, ref r) => GenericFraction::Rational(s, r.recip()),
-        }
-    }
+    pub fn recip(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /* ... Some stuff here that has not been implemented for Ratio<T> ... */
 }
@@ -1251,9 +1251,9 @@ where
     N: GenericInteger + PartialOrd,
     D: GenericInteger + PartialOrd,
 {
-    fn from(pair: (N, D)) -> GenericFraction<T> {
-        GenericFraction::new_generic(Sign::Plus, pair.0, pair.1).unwrap_or(GenericFraction::NaN)
-    }
+    fn from(pair: (N, D)) -> GenericFraction<T> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

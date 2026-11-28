@@ -92,46 +92,46 @@ pub struct Config {
 }
 
 impl Default for Config {
-	fn default() -> Self {
-		Self {
-			log_target: "mixnet",
+	fn default() -> Self { unreachable!() 
 
-			num_gateway_mixnodes: 3,
 
-			session_0_kx_secret: None,
-			mixnode_session: SessionConfig {
-				authored_packet_queue: AuthoredPacketQueueConfig {
-					capacity: 50,
-					multiple_messages: true,
-				},
-				mean_authored_packet_period: Duration::from_millis(100),
-			},
-			non_mixnode_session: Some(SessionConfig {
-				authored_packet_queue: AuthoredPacketQueueConfig {
-					capacity: 25,
-					// By default only allow a single message to be queued in non-mixnode sessions.
-					// Replies won't be sent in non-mixnode sessions, and requests really need to
-					// be buffered externally anyway to handle eg retransmission. Limiting the
-					// queue to a single message means we don't need to choose a session for
-					// messages until the last moment (improving behaviour around session changes),
-					// and minimises SPACE_IN_AUTHORED_PACKET_QUEUE events.
-					multiple_messages: false,
-				},
-				mean_authored_packet_period: Duration::from_millis(1000),
-			}),
 
-			forward_packet_queue_capacity: 300,
-			mean_forwarding_delay: Duration::from_secs(1),
-			per_hop_net_delay: Duration::from_millis(300),
 
-			loop_cover_proportion: 0.25,
-			gen_cover_packets: true,
-			num_hops: MAX_HOPS,
 
-			surb_keystore_capacity: 200,
-			max_incomplete_messages: 2000,
-			max_incomplete_fragments: 2000,
-			max_fragments_per_message: 25,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

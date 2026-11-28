@@ -48,25 +48,25 @@ impl<AccountId: IdentifierT, P: PerThing128> Assignment<AccountId, P> {
 	///
 	/// If an edge ratio is [`Bounded::min_value()`], it is dropped. This edge can never mean
 	/// anything useful.
-	pub fn into_staked(self, stake: ExtendedBalance) -> StakedAssignment<AccountId> {
-		let distribution = self
-			.distribution
-			.into_iter()
-			.filter_map(|(target, p)| {
-				// if this ratio is zero, then skip it.
-				if p.is_zero() {
-					None
-				} else {
-					// NOTE: this mul impl will always round to the nearest number, so we might both
-					// overflow and underflow.
-					let distribution_stake = p * stake;
-					Some((target, distribution_stake))
-				}
-			})
-			.collect::<Vec<(AccountId, ExtendedBalance)>>();
+	pub fn into_staked(self, stake: ExtendedBalance) -> StakedAssignment<AccountId> { unreachable!() 
 
-		StakedAssignment { who: self.who, distribution }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try and normalize this assignment.
 	///
@@ -78,20 +78,20 @@ impl<AccountId: IdentifierT, P: PerThing128> Assignment<AccountId, P> {
 	/// `self.distribution.map(|p| p.deconstruct())` fails to fit inside `UpperOf<P>`. A user of
 	/// this crate may statically assert that this can never happen and safely `expect` this to
 	/// return `Ok`.
-	pub fn try_normalize(&mut self) -> Result<(), &'static str> {
-		self.distribution
-			.iter()
-			.map(|(_, p)| *p)
-			.collect::<Vec<_>>()
-			.normalize(P::one())
-			.map(|normalized_ratios| {
-				self.distribution.iter_mut().zip(normalized_ratios).for_each(
-					|((_, old), corrected)| {
-						*old = corrected;
-					},
-				)
-			})
-	}
+	pub fn try_normalize(&mut self) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A voter's stake assignment among a set of targets, represented as absolute values in the scale
@@ -118,22 +118,22 @@ impl<AccountId> StakedAssignment<AccountId> {
 	pub fn into_assignment<P: PerThing>(self) -> Assignment<AccountId, P>
 	where
 		AccountId: IdentifierT,
-	{
-		let stake = self.total();
-		// most likely, the size of the staked assignment and normal assignments will be the same,
-		// so we pre-allocate it to prevent a sudden 2x allocation. `filter_map` starts with a size
-		// of 0 by default.
-		// https://www.reddit.com/r/rust/comments/3spfh1/does_collect_allocate_more_than_once_while/
-		let mut distribution = Vec::<(AccountId, P)>::with_capacity(self.distribution.len());
-		self.distribution.into_iter().for_each(|(target, w)| {
-			let per_thing = P::from_rational(w, stake);
-			if per_thing != Bounded::min_value() {
-				distribution.push((target, per_thing));
-			}
-		});
+	{ unreachable!() 
 
-		Assignment { who: self.who, distribution }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try and normalize this assignment.
 	///
@@ -145,23 +145,23 @@ impl<AccountId> StakedAssignment<AccountId> {
 	/// Sadly, both of these are dependent upon the implementation of `VoteLimit`, i.e. the limit of
 	/// edges per voter which is enforced from upstream. Hence, at this crate, we prefer returning a
 	/// result and a use the name prefix `try_`.
-	pub fn try_normalize(&mut self, stake: ExtendedBalance) -> Result<(), &'static str> {
-		self.distribution
-			.iter()
-			.map(|(_, ref weight)| *weight)
-			.collect::<Vec<_>>()
-			.normalize(stake)
-			.map(|normalized_weights| {
-				self.distribution.iter_mut().zip(normalized_weights.into_iter()).for_each(
-					|((_, weight), corrected)| {
-						*weight = corrected;
-					},
-				)
-			})
-	}
+	pub fn try_normalize(&mut self, stake: ExtendedBalance) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get the total stake of this assignment (aka voter budget).
-	pub fn total(&self) -> ExtendedBalance {
-		self.distribution.iter().fold(Zero::zero(), |a, b| a.saturating_add(b.1))
-	}
+	pub fn total(&self) -> ExtendedBalance { unreachable!() 
+
+}
 }

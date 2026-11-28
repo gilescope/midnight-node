@@ -17,9 +17,9 @@ where
 {
     fn __sqlx_spec_error(
         &self,
-    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> {
-        |e| Box::new(e.0)
-    }
+    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> { unreachable!() 
+
+}
 }
 
 impl<E> SpecError<E> for &&&SpecErrorWrapper<E>
@@ -28,9 +28,9 @@ where
 {
     fn __sqlx_spec_error(
         &self,
-    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> {
-        |e| e.0.to_string().into()
-    }
+    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> { unreachable!() 
+
+}
 }
 
 impl<E> SpecError<E> for &&SpecErrorWrapper<E>
@@ -39,9 +39,9 @@ where
 {
     fn __sqlx_spec_error(
         &self,
-    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> {
-        |e| format!("{:?}", e.0).into()
-    }
+    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> { unreachable!() 
+
+}
 }
 
 impl<E> SpecError<E> for &SpecErrorWrapper<E>
@@ -50,17 +50,17 @@ where
 {
     fn __sqlx_spec_error(
         &self,
-    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> {
-        |_e| format!("unprintable error: {}", std::any::type_name::<E>()).into()
-    }
+    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> { unreachable!() 
+
+}
 }
 
 impl<E> SpecError<E> for SpecErrorWrapper<E> {
     fn __sqlx_spec_error(
         &self,
-    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> {
-        |_e| "unprintable error: (unprintable type)".into()
-    }
+    ) -> fn(SpecErrorWrapper<E>) -> Box<dyn Error + Send + Sync + 'static> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

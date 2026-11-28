@@ -43,10 +43,10 @@ where
 {
     type Result = ();
 
-    fn consume(self, item: T) -> Self {
-        (self.op)(item);
-        self
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
@@ -58,9 +58,9 @@ where
 
     fn complete(self) {}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'f, F, T> UnindexedConsumer<T> for ForEachConsumer<'f, F>
@@ -71,7 +71,7 @@ where
         ForEachConsumer { op: self.op }
     }
 
-    fn to_reducer(&self) -> NoopReducer {
-        NoopReducer
-    }
+    fn to_reducer(&self) -> NoopReducer { unreachable!() 
+
+}
 }

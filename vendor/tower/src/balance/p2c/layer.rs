@@ -32,29 +32,29 @@ impl<D, Req> MakeBalanceLayer<D, Req> {
 }
 
 impl<D, Req> Default for MakeBalanceLayer<D, Req> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<D, Req> Clone for MakeBalanceLayer<D, Req> {
-    fn clone(&self) -> Self {
-        Self {
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S, Req> Layer<S> for MakeBalanceLayer<S, Req> {
     type Service = MakeBalance<S, Req>;
 
-    fn layer(&self, make_discover: S) -> Self::Service {
-        MakeBalance::new(make_discover)
-    }
+    fn layer(&self, make_discover: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<D, Req> fmt::Debug for MakeBalanceLayer<D, Req> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("MakeBalanceLayer").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

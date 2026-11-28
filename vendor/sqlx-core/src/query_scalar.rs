@@ -25,23 +25,23 @@ where
     A: 'q + IntoArguments<'q, DB>,
 {
     #[inline]
-    fn sql(&self) -> &'q str {
-        self.inner.sql()
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
 
-    fn statement(&self) -> Option<&DB::Statement<'q>> {
-        self.inner.statement()
-    }
+}
 
-    #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        self.inner.take_arguments()
-    }
+    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
+
+}
 
     #[inline]
-    fn persistent(&self) -> bool {
-        Execute::persistent(&self.inner)
-    }
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
+
+    #[inline]
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'q, DB: Database, O> QueryScalar<'q, DB, O, <DB as Database>::Arguments<'q>> {
@@ -68,10 +68,10 @@ where
     /// If `false`, the prepared statement will be closed after execution.
     ///
     /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self {
-        self.inner = self.inner.persistent(value);
-        self
-    }
+    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 }
 
 // FIXME: This is very close, nearly 1:1 with `Map`
@@ -92,9 +92,9 @@ where
         DB: 'e,
         A: 'e,
         O: 'e,
-    {
-        self.inner.fetch(executor).map_ok(|it| it.0).boxed()
-    }
+    { unreachable!() 
+
+}
 
     /// Execute multiple queries and return the generated results as a stream
     /// from each query, in a stream.
@@ -110,13 +110,13 @@ where
         DB: 'e,
         A: 'e,
         O: 'e,
-    {
-        #[allow(deprecated)]
-        self.inner
-            .fetch_many(executor)
-            .map_ok(|v| v.map_right(|it| it.0))
-            .boxed()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Execute the query and return all the resulting rows collected into a [`Vec`].
     ///
@@ -342,8 +342,8 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     (O,): for<'r> FromRow<'r, DB::Row>,
-{
-    query_scalar_with_result(sql, Ok(arguments))
+{ unreachable!() 
+
 }
 
 /// Same as [`query_scalar_with`] but takes arguments as Result
@@ -356,10 +356,10 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     (O,): for<'r> FromRow<'r, DB::Row>,
-{
-    QueryScalar {
-        inner: query_as_with_result(sql, arguments),
-    }
+{ unreachable!() 
+
+
+
 }
 
 // Make a SQL query from a statement, that is mapped to a concrete value.
@@ -369,10 +369,10 @@ pub fn query_statement_scalar<'q, DB, O>(
 where
     DB: Database,
     (O,): for<'r> FromRow<'r, DB::Row>,
-{
-    QueryScalar {
-        inner: query_statement_as(statement),
-    }
+{ unreachable!() 
+
+
+
 }
 
 // Make a SQL query from a statement, with the given arguments, that is mapped to a concrete value.
@@ -384,8 +384,8 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     (O,): for<'r> FromRow<'r, DB::Row>,
-{
-    QueryScalar {
-        inner: query_statement_as_with(statement, arguments),
-    }
+{ unreachable!() 
+
+
+
 }

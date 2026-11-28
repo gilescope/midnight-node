@@ -152,9 +152,9 @@ pub trait JsonSchema {
     ///
     /// This will be removed before schemars 1.0 becomes stable.
     #[deprecated = "Use `inline_schema()` instead"]
-    fn always_inline_schema() -> bool {
-        false
-    }
+    fn always_inline_schema() -> bool { unreachable!() 
+
+}
 
     /// Whether JSON Schemas generated for this type should be included directly in parent schemas,
     /// rather than being re-used where possible using the `$ref` keyword.
@@ -164,10 +164,10 @@ pub trait JsonSchema {
     /// infinite cycles when generating schemas.
     ///
     /// By default, this returns `false`.
-    fn inline_schema() -> bool {
-        #[allow(deprecated)]
-        Self::always_inline_schema()
-    }
+    fn inline_schema() -> bool { unreachable!() 
+
+
+}
 
     /// The name of the generated JSON Schema.
     ///
@@ -184,9 +184,9 @@ pub trait JsonSchema {
     ///
     /// The default implementation returns the same value as
     /// [`schema_name()`](JsonSchema::schema_name).
-    fn schema_id() -> Cow<'static, str> {
-        Self::schema_name()
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
 
     /// Generates a JSON Schema for this type.
     ///
@@ -198,13 +198,13 @@ pub trait JsonSchema {
 
     // TODO document and bring into public API?
     #[doc(hidden)]
-    fn _schemars_private_non_optional_json_schema(generator: &mut SchemaGenerator) -> Schema {
-        Self::json_schema(generator)
-    }
+    fn _schemars_private_non_optional_json_schema(generator: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+}
 
     // TODO document and bring into public API?
     #[doc(hidden)]
-    fn _schemars_private_is_option() -> bool {
-        false
-    }
+    fn _schemars_private_is_option() -> bool { unreachable!() 
+
+}
 }

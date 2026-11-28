@@ -28,33 +28,33 @@ use frame_support::{assert_ok, traits::Currency};
 type BalanceOf<T> =
 	<<T as Config>::Currency as Currency<<T as frame_system::Config>::AccountId>>::Balance;
 
-fn register_parachain_with_balance<T: Config>(id: ParaId, balance: BalanceOf<T>) {
-	let mut parachains = ParachainsCache::new();
-	Paras::<T>::initialize_para_now(
-		&mut parachains,
-		id,
-		&crate::paras::ParaGenesisArgs {
-			para_kind: ParaKind::Parachain,
-			genesis_head: vec![1].into(),
-			validation_code: vec![1].into(),
-		},
-	);
-	T::Currency::make_free_balance_be(&id.into_account_truncating(), balance);
+fn register_parachain_with_balance<T: Config>(id: ParaId, balance: BalanceOf<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	let events = frame_system::Pallet::<T>::events();
-	let system_event: <T as frame_system::Config>::RuntimeEvent = generic_event.into();
-	// compare to the last event record
-	let frame_system::EventRecord { event, .. } = &events[events.len() - 1];
-	assert_eq!(event, &system_event);
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
+
+
+
+
 }
 
-fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	let events = frame_system::Pallet::<T>::events();
-	let system_event: <T as frame_system::Config>::RuntimeEvent = generic_event.into();
+fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
 
-	assert!(events.iter().any(|record| record.event == system_event));
+
+
+
 }
 
 /// Enumerates the phase in the setup process of a channel between two parachains.
@@ -77,60 +77,60 @@ fn establish_para_connection<T: Config>(
 ) -> [(ParaId, crate::Origin); 2]
 where
 	<T as frame_system::Config>::RuntimeOrigin: From<crate::Origin>,
-{
-	let config = configuration::ActiveConfig::<T>::get();
-	let ed = T::Currency::minimum_balance();
-	let deposit: BalanceOf<T> = config.hrmp_sender_deposit.unique_saturated_into();
-	let capacity = config.hrmp_channel_max_capacity;
-	let message_size = config.hrmp_channel_max_message_size;
-	assert!(message_size > 0, "Invalid genesis for benchmarking");
-	assert!(capacity > 0, "Invalid genesis for benchmarking");
+{ unreachable!() 
 
-	let sender: ParaId = from.into();
-	let sender_origin: crate::Origin = from.into();
 
-	let recipient: ParaId = to.into();
-	let recipient_origin: crate::Origin = to.into();
 
-	let output = [(sender, sender_origin.clone()), (recipient, recipient_origin.clone())];
 
-	// Make both a parachain if they are already not.
-	if !Paras::<T>::is_parachain(sender) {
-		register_parachain_with_balance::<T>(sender, deposit + ed);
-	}
-	if !Paras::<T>::is_parachain(recipient) {
-		register_parachain_with_balance::<T>(recipient, deposit + ed);
-	}
 
-	assert_ok!(Hrmp::<T>::hrmp_init_open_channel(
-		sender_origin.clone().into(),
-		recipient,
-		capacity,
-		message_size
-	));
 
-	if matches!(until, ParachainSetupStep::Requested) {
-		return output;
-	}
 
-	assert_ok!(Hrmp::<T>::hrmp_accept_open_channel(recipient_origin.into(), sender));
-	if matches!(until, ParachainSetupStep::Accepted) {
-		return output;
-	}
 
-	Hrmp::<T>::process_hrmp_open_channel_requests(&configuration::ActiveConfig::<T>::get());
-	if matches!(until, ParachainSetupStep::Established) {
-		return output;
-	}
 
-	let channel_id = HrmpChannelId { sender, recipient };
-	assert_ok!(Hrmp::<T>::hrmp_close_channel(sender_origin.clone().into(), channel_id));
-	if matches!(until, ParachainSetupStep::CloseRequested) {
-		// NOTE: this is just for expressiveness, otherwise the if-statement is 100% useless.
-		return output;
-	}
 
-	output
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Prefix value for account generation. These numbers are used as seeds to create distinct (para)

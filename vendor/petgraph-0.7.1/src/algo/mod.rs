@@ -91,18 +91,18 @@ pub use simple_paths::all_simple_paths;
 pub fn connected_components<G>(g: G) -> usize
 where
     G: NodeCompactIndexable + IntoEdgeReferences,
-{
-    let mut vertex_sets = UnionFind::new(g.node_bound());
-    for edge in g.edge_references() {
-        let (a, b) = (edge.source(), edge.target());
+{ unreachable!() 
 
-        // union the two vertices of the edge
-        vertex_sets.union(g.to_index(a), g.to_index(b));
-    }
-    let mut labels = vertex_sets.into_labeling();
-    labels.sort_unstable();
-    labels.dedup();
-    labels.len()
+
+
+
+
+
+
+
+
+
+
 }
 
 /// \[Generic\] Return `true` if the input graph contains a cycle.
@@ -111,18 +111,18 @@ where
 pub fn is_cyclic_undirected<G>(g: G) -> bool
 where
     G: NodeIndexable + IntoEdgeReferences,
-{
-    let mut edge_sets = UnionFind::new(g.node_bound());
-    for edge in g.edge_references() {
-        let (a, b) = (edge.source(), edge.target());
+{ unreachable!() 
 
-        // union the two vertices of the edge
-        //  -- if they were already the same, then we have a cycle
-        if !edge_sets.union(g.to_index(a), g.to_index(b)) {
-            return true;
-        }
-    }
-    false
+
+
+
+
+
+
+
+
+
+
 }
 
 /// \[Generic\] Perform a topological sort of a directed graph.
@@ -142,55 +142,55 @@ pub fn toposort<G>(
 ) -> Result<Vec<G::NodeId>, Cycle<G::NodeId>>
 where
     G: IntoNeighborsDirected + IntoNodeIdentifiers + Visitable,
-{
-    // based on kosaraju scc
-    with_dfs(g, space, |dfs| {
-        dfs.reset(g);
-        let mut finished = g.visit_map();
+{ unreachable!() 
 
-        let mut finish_stack = Vec::new();
-        for i in g.node_identifiers() {
-            if dfs.discovered.is_visited(&i) {
-                continue;
-            }
-            dfs.stack.push(i);
-            while let Some(&nx) = dfs.stack.last() {
-                if dfs.discovered.visit(nx) {
-                    // First time visiting `nx`: Push neighbors, don't pop `nx`
-                    for succ in g.neighbors(nx) {
-                        if succ == nx {
-                            // self cycle
-                            return Err(Cycle(nx));
-                        }
-                        if !dfs.discovered.is_visited(&succ) {
-                            dfs.stack.push(succ);
-                        }
-                    }
-                } else {
-                    dfs.stack.pop();
-                    if finished.visit(nx) {
-                        // Second time: All reachable nodes must have been finished
-                        finish_stack.push(nx);
-                    }
-                }
-            }
-        }
-        finish_stack.reverse();
 
-        dfs.reset(g);
-        for &i in &finish_stack {
-            dfs.move_to(i);
-            let mut cycle = false;
-            while let Some(j) = dfs.next(Reversed(g)) {
-                if cycle {
-                    return Err(Cycle(j));
-                }
-                cycle = true;
-            }
-        }
 
-        Ok(finish_stack)
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// \[Generic\] Return `true` if the input directed graph contains a cycle.
@@ -200,14 +200,14 @@ where
 pub fn is_cyclic_directed<G>(g: G) -> bool
 where
     G: IntoNodeIdentifiers + IntoNeighbors + Visitable,
-{
-    use crate::visit::{depth_first_search, DfsEvent};
+{ unreachable!() 
 
-    depth_first_search(g, g.node_identifiers(), |event| match event {
-        DfsEvent::BackEdge(_, _) => Err(()),
-        _ => Ok(()),
-    })
-    .is_err()
+
+
+
+
+
+
 }
 
 type DfsSpaceType<G> = DfsSpace<<G as GraphBase>::NodeId, <G as Visitable>::Map>;
@@ -226,23 +226,23 @@ where
     pub fn new<G>(g: G) -> Self
     where
         G: GraphRef + Visitable<NodeId = N, Map = VM>,
-    {
-        DfsSpace { dfs: Dfs::empty(g) }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<N, VM> Default for DfsSpace<N, VM>
 where
     VM: VisitMap<N> + Default,
 {
-    fn default() -> Self {
-        DfsSpace {
-            dfs: Dfs {
-                stack: <_>::default(),
-                discovered: <_>::default(),
-            },
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Create a Dfs if it's needed
@@ -288,8 +288,8 @@ where
 pub fn scc<G>(g: G) -> Vec<Vec<G::NodeId>>
 where
     G: IntoNeighborsDirected + Visitable + IntoNodeIdentifiers,
-{
-    kosaraju_scc(g)
+{ unreachable!() 
+
 }
 
 /// \[Generic\] Compute the *strongly connected components* using [Kosaraju's algorithm][1].
@@ -306,42 +306,42 @@ where
 pub fn kosaraju_scc<G>(g: G) -> Vec<Vec<G::NodeId>>
 where
     G: IntoNeighborsDirected + Visitable + IntoNodeIdentifiers,
-{
-    let mut dfs = DfsPostOrder::empty(g);
+{ unreachable!() 
 
-    // First phase, reverse dfs pass, compute finishing times.
-    // http://stackoverflow.com/a/26780899/161659
-    let mut finish_order = Vec::with_capacity(0);
-    for i in g.node_identifiers() {
-        if dfs.discovered.is_visited(&i) {
-            continue;
-        }
 
-        dfs.move_to(i);
-        while let Some(nx) = dfs.next(Reversed(g)) {
-            finish_order.push(nx);
-        }
-    }
 
-    let mut dfs = Dfs::from_parts(dfs.stack, dfs.discovered);
-    dfs.reset(g);
-    let mut sccs = Vec::new();
 
-    // Second phase
-    // Process in decreasing finishing time order
-    for i in finish_order.into_iter().rev() {
-        if dfs.discovered.is_visited(&i) {
-            continue;
-        }
-        // Move to the leader node `i`.
-        dfs.move_to(i);
-        let mut scc = Vec::new();
-        while let Some(nx) = dfs.next(g) {
-            scc.push(nx);
-        }
-        sccs.push(scc);
-    }
-    sccs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -361,21 +361,21 @@ pub struct TarjanScc<N> {
 }
 
 impl<N> Default for TarjanScc<N> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<N> TarjanScc<N> {
     /// Creates a new `TarjanScc`
-    pub fn new() -> Self {
-        TarjanScc {
-            index: 1,                        // Invariant: index < componentcount at all times.
-            componentcount: std::usize::MAX, // Will hold if componentcount is initialized to number of nodes - 1 or higher.
-            nodes: Vec::new(),
-            stack: Vec::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// \[Generic\] Compute the *strongly connected components* using Algorithm 3 in
     /// [A Space-Efficient Algorithm for Finding Strongly Connected Components][1] by David J. Pierce,
@@ -397,101 +397,101 @@ impl<N> TarjanScc<N> {
         G: IntoNodeIdentifiers<NodeId = N> + IntoNeighbors<NodeId = N> + NodeIndexable<NodeId = N>,
         F: FnMut(&[N]),
         N: Copy + PartialEq,
-    {
-        self.nodes.clear();
-        self.nodes
-            .resize(g.node_bound(), NodeData { rootindex: None });
+    { unreachable!() 
 
-        for n in g.node_identifiers() {
-            let visited = self.nodes[g.to_index(n)].rootindex.is_some();
-            if !visited {
-                self.visit(n, g, &mut f);
-            }
-        }
 
-        debug_assert!(self.stack.is_empty());
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn visit<G, F>(&mut self, v: G::NodeId, g: G, f: &mut F)
     where
         G: IntoNeighbors<NodeId = N> + NodeIndexable<NodeId = N>,
         F: FnMut(&[N]),
         N: Copy + PartialEq,
-    {
-        macro_rules! node {
-            ($node:expr) => {
-                self.nodes[g.to_index($node)]
-            };
-        }
+    { unreachable!() 
 
-        let node_v = &mut node![v];
-        debug_assert!(node_v.rootindex.is_none());
 
-        let mut v_is_local_root = true;
-        let v_index = self.index;
-        node_v.rootindex = NonZeroUsize::new(v_index);
-        self.index += 1;
 
-        for w in g.neighbors(v) {
-            if node![w].rootindex.is_none() {
-                self.visit(w, g, f);
-            }
-            if node![w].rootindex < node![v].rootindex {
-                node![v].rootindex = node![w].rootindex;
-                v_is_local_root = false
-            }
-        }
 
-        if v_is_local_root {
-            // Pop the stack and generate an SCC.
-            let mut indexadjustment = 1;
-            let c = NonZeroUsize::new(self.componentcount);
-            let nodes = &mut self.nodes;
-            let start = self
-                .stack
-                .iter()
-                .rposition(|&w| {
-                    if nodes[g.to_index(v)].rootindex > nodes[g.to_index(w)].rootindex {
-                        true
-                    } else {
-                        nodes[g.to_index(w)].rootindex = c;
-                        indexadjustment += 1;
-                        false
-                    }
-                })
-                .map(|x| x + 1)
-                .unwrap_or_default();
-            nodes[g.to_index(v)].rootindex = c;
-            self.stack.push(v); // Pushing the component root to the back right before getting rid of it is somewhat ugly, but it lets it be included in f.
-            f(&self.stack[start..]);
-            self.stack.truncate(start);
-            self.index -= indexadjustment; // Backtrack index back to where it was before we ever encountered the component.
-            self.componentcount -= 1;
-        } else {
-            self.stack.push(v); // Stack is filled up when backtracking, unlike in Tarjans original algorithm.
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the index of the component in which v has been assigned. Allows for using self as a lookup table for an scc decomposition produced by self.run().
     pub fn node_component_index<G>(&self, g: G, v: N) -> usize
     where
         G: IntoNeighbors<NodeId = N> + NodeIndexable<NodeId = N>,
         N: Copy + PartialEq,
-    {
-        let rindex: usize = self.nodes[g.to_index(v)]
-            .rootindex
-            .map(NonZeroUsize::get)
-            .unwrap_or(0); // Compiles to no-op.
-        debug_assert!(
-            rindex != 0,
-            "Tried to get the component index of an unvisited node."
-        );
-        debug_assert!(
-            rindex > self.componentcount,
-            "Given node has been visited but not yet assigned to a component."
-        );
-        std::usize::MAX - rindex
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// \[Generic\] Compute the *strongly connected components* using [Tarjan's algorithm][1].
@@ -511,13 +511,13 @@ impl<N> TarjanScc<N> {
 pub fn tarjan_scc<G>(g: G) -> Vec<Vec<G::NodeId>>
 where
     G: IntoNodeIdentifiers + IntoNeighbors + NodeIndexable,
-{
-    let mut sccs = Vec::new();
-    {
-        let mut tarjan_scc = TarjanScc::new();
-        tarjan_scc.run(g, |scc| sccs.push(scc.to_vec()));
-    }
-    sccs
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// [Graph] Condense every strongly connected component into a single node and return the result.
@@ -607,36 +607,36 @@ pub fn condensation<N, E, Ty, Ix>(
 where
     Ty: EdgeType,
     Ix: IndexType,
-{
-    let sccs = kosaraju_scc(&g);
-    let mut condensed: Graph<Vec<N>, E, Ty, Ix> = Graph::with_capacity(sccs.len(), g.edge_count());
+{ unreachable!() 
 
-    // Build a map from old indices to new ones.
-    let mut node_map = vec![NodeIndex::end(); g.node_count()];
-    for comp in sccs {
-        let new_nix = condensed.add_node(Vec::new());
-        for nix in comp {
-            node_map[nix.index()] = new_nix;
-        }
-    }
 
-    // Consume nodes and edges of the old graph and insert them into the new one.
-    let (nodes, edges) = g.into_nodes_edges();
-    for (nix, node) in nodes.into_iter().enumerate() {
-        condensed[node_map[nix]].push(node.weight);
-    }
-    for edge in edges {
-        let source = node_map[edge.source().index()];
-        let target = node_map[edge.target().index()];
-        if make_acyclic {
-            if source != target {
-                condensed.update_edge(source, target, edge.weight);
-            }
-        } else {
-            condensed.add_edge(source, target, edge.weight);
-        }
-    }
-    condensed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An algorithm error: a cycle was found in the graph.
@@ -648,9 +648,9 @@ impl<N> Cycle<N> {
     pub fn node_id(&self) -> N
     where
         N: Copy,
-    {
-        self.0
-    }
+    { unreachable!() 
+
+}
 }
 
 /// An algorithm error: a cycle of negative weights was found in the graph.
@@ -667,49 +667,49 @@ where
     G: GraphRef + Visitable<NodeId = N, Map = VM> + IntoNeighbors<NodeId = N>,
     N: Copy + PartialEq + std::fmt::Debug,
     VM: VisitMap<N>,
-{
-    let mut red = g.visit_map();
-    red.visit(start);
-    let mut blue = g.visit_map();
+{ unreachable!() 
 
-    let mut stack = ::std::collections::VecDeque::new();
-    stack.push_front(start);
 
-    while let Some(node) = stack.pop_front() {
-        let is_red = red.is_visited(&node);
-        let is_blue = blue.is_visited(&node);
 
-        assert!(is_red ^ is_blue);
 
-        for neighbour in g.neighbors(node) {
-            let is_neigbour_red = red.is_visited(&neighbour);
-            let is_neigbour_blue = blue.is_visited(&neighbour);
 
-            if (is_red && is_neigbour_red) || (is_blue && is_neigbour_blue) {
-                return false;
-            }
 
-            if !is_neigbour_red && !is_neigbour_blue {
-                //hasn't been visited yet
 
-                match (is_red, is_blue) {
-                    (true, false) => {
-                        blue.visit(neighbour);
-                    }
-                    (false, true) => {
-                        red.visit(neighbour);
-                    }
-                    (_, _) => {
-                        panic!("Invariant doesn't hold");
-                    }
-                }
 
-                stack.push_back(neighbour);
-            }
-        }
-    }
 
-    true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 use std::fmt::Debug;
@@ -727,21 +727,21 @@ pub trait FloatMeasure: Measure + Copy {
 }
 
 impl FloatMeasure for f32 {
-    fn zero() -> Self {
-        0.
-    }
-    fn infinite() -> Self {
-        1. / 0.
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
+    fn infinite() -> Self { unreachable!() 
+
+}
 }
 
 impl FloatMeasure for f64 {
-    fn zero() -> Self {
-        0.
-    }
-    fn infinite() -> Self {
-        1. / 0.
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
+    fn infinite() -> Self { unreachable!() 
+
+}
 }
 
 pub trait BoundedMeasure: Measure + std::ops::Sub<Self, Output = Self> {

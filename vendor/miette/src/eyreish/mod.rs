@@ -70,9 +70,9 @@ static HOOK: OnceCell<ErrorHook> = OnceCell::new();
 pub struct InstallError;
 
 impl core::fmt::Display for InstallError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str("cannot install provided ErrorHook, a hook has already been installed")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl StdError for InstallError {}
@@ -81,64 +81,64 @@ impl Diagnostic for InstallError {}
 /**
 Set the error hook.
 */
-pub fn set_hook(hook: ErrorHook) -> Result<(), InstallError> {
-    HOOK.set(hook).map_err(|_| InstallError)
+pub fn set_hook(hook: ErrorHook) -> Result<(), InstallError> { unreachable!() 
+
 }
 
 #[cfg_attr(track_caller, track_caller)]
 #[cfg_attr(not(track_caller), allow(unused_mut))]
-fn capture_handler(error: &(dyn Diagnostic + 'static)) -> Box<dyn ReportHandler> {
-    let hook = HOOK.get_or_init(|| Box::new(get_default_printer)).as_ref();
+fn capture_handler(error: &(dyn Diagnostic + 'static)) -> Box<dyn ReportHandler> { unreachable!() 
 
-    #[cfg(track_caller)]
-    {
-        let mut handler = hook(error);
-        handler.track_caller(std::panic::Location::caller());
-        handler
-    }
-    #[cfg(not(track_caller))]
-    {
-        hook(error)
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn get_default_printer(_err: &(dyn Diagnostic + 'static)) -> Box<dyn ReportHandler + 'static> {
-    #[cfg(feature = "fancy-no-backtrace")]
-    return Box::new(MietteHandler::new());
-    #[cfg(not(feature = "fancy-no-backtrace"))]
-    return Box::new(DebugReportHandler::new());
+fn get_default_printer(_err: &(dyn Diagnostic + 'static)) -> Box<dyn ReportHandler + 'static> { unreachable!() 
+
+
+
+
 }
 
 impl dyn ReportHandler {
     ///
-    pub fn is<T: ReportHandler>(&self) -> bool {
-        // Get `TypeId` of the type this function is instantiated with.
-        let t = core::any::TypeId::of::<T>();
+    pub fn is<T: ReportHandler>(&self) -> bool { unreachable!() 
 
-        // Get `TypeId` of the type in the trait object (`self`).
-        let concrete = self.type_id();
 
-        // Compare both `TypeId`s on equality.
-        t == concrete
-    }
 
-    ///
-    pub fn downcast_ref<T: ReportHandler>(&self) -> Option<&T> {
-        if self.is::<T>() {
-            unsafe { Some(&*(self as *const dyn ReportHandler as *const T)) }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+}
 
     ///
-    pub fn downcast_mut<T: ReportHandler>(&mut self) -> Option<&mut T> {
-        if self.is::<T>() {
-            unsafe { Some(&mut *(self as *mut dyn ReportHandler as *mut T)) }
-        } else {
-            None
-        }
-    }
+    pub fn downcast_ref<T: ReportHandler>(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+}
+
+    ///
+    pub fn downcast_mut<T: ReportHandler>(&mut self) -> Option<&mut T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Error Report Handler trait for customizing `miette::Report`
@@ -184,17 +184,17 @@ pub trait ReportHandler: core::any::Any + Send + Sync {
         &self,
         error: &(dyn StdError + 'static),
         f: &mut core::fmt::Formatter<'_>,
-    ) -> core::fmt::Result {
-        write!(f, "{}", error)?;
+    ) -> core::fmt::Result { unreachable!() 
 
-        if f.alternate() {
-            for cause in crate::chain::Chain::new(error).skip(1) {
-                write!(f, ": {}", cause)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Store the location of the caller who constructed this error report
     #[allow(unused_variables)]
@@ -479,7 +479,7 @@ pub mod private {
     pub fn new_adhoc<M>(message: M) -> Report
     where
         M: Display + Debug + Send + Sync + 'static,
-    {
-        Report::from_adhoc(message)
-    }
+    { unreachable!() 
+
+}
 }

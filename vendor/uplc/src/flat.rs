@@ -42,21 +42,21 @@ where
         Self::unflat(buffer)
     }
 
-    pub fn from_flat(bytes: &'b [u8]) -> Result<Self, de::Error> {
-        Self::unflat(bytes)
-    }
+    pub fn from_flat(bytes: &'b [u8]) -> Result<Self, de::Error> { unreachable!() 
+
+}
 
     pub fn from_hex(
         hex_str: &str,
         cbor_buffer: &'b mut Vec<u8>,
         flat_buffer: &'b mut Vec<u8>,
-    ) -> Result<Self, de::Error> {
-        let cbor_bytes = hex::decode(hex_str).map_err(|err| de::Error::Message(err.to_string()))?;
+    ) -> Result<Self, de::Error> { unreachable!() 
 
-        cbor_buffer.extend(cbor_bytes);
 
-        Self::from_cbor(cbor_buffer, flat_buffer)
-    }
+
+
+
+}
 
     /// Convert a program to cbor bytes.
     ///
@@ -79,19 +79,19 @@ where
     ///     ],
     /// );
     /// ```
-    pub fn to_cbor(&self) -> Result<Vec<u8>, en::Error> {
-        let flat_bytes = self.flat()?;
+    pub fn to_cbor(&self) -> Result<Vec<u8>, en::Error> { unreachable!() 
 
-        let mut bytes = Vec::new();
 
-        let mut cbor_encoder = pallas_codec::minicbor::Encoder::new(&mut bytes);
 
-        cbor_encoder
-            .bytes(&flat_bytes)
-            .map_err(|err| en::Error::Message(err.to_string()))?;
 
-        Ok(bytes)
-    }
+
+
+
+
+
+
+
+}
 
     /// Convert a program to a flat bytes.
     ///
@@ -118,9 +118,9 @@ where
     ///     ],
     /// );
     /// ```
-    pub fn to_flat(&self) -> Result<Vec<u8>, en::Error> {
-        self.flat()
-    }
+    pub fn to_flat(&self) -> Result<Vec<u8>, en::Error> { unreachable!() 
+
+}
 
     /// Convert a program to hex encoded cbor bytes
     ///
@@ -137,30 +137,30 @@ where
     ///     "46010000200101".to_string(),
     /// );
     /// ```
-    pub fn to_hex(&self) -> Result<String, en::Error> {
-        let bytes = self.to_cbor()?;
+    pub fn to_hex(&self) -> Result<String, en::Error> { unreachable!() 
 
-        let hex = hex::encode(bytes);
 
-        Ok(hex)
-    }
+
+
+
+}
 }
 
 impl<'b, T> Encode for Program<T>
 where
     T: Binder<'b> + Debug,
 {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        let (major, minor, patch) = self.version;
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        major.encode(e)?;
-        minor.encode(e)?;
-        patch.encode(e)?;
 
-        self.term.encode(e)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'b, T> Decode<'b> for Program<T>
@@ -186,122 +186,122 @@ impl<'b, T> Encode for Term<T>
 where
     T: Binder<'b> + Debug,
 {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        match self {
-            Term::Var(name) => {
-                encode_term_tag(0, e)?;
-                name.encode(e)?;
-            }
-            Term::Delay(term) => {
-                encode_term_tag(1, e)?;
-                term.encode(e)?;
-            }
-            Term::Lambda {
-                parameter_name,
-                body,
-            } => {
-                encode_term_tag(2, e)?;
-                parameter_name.binder_encode(e)?;
-                body.encode(e)?;
-            }
-            Term::Apply { function, argument } => {
-                encode_term_tag(3, e)?;
-                function.encode(e)?;
-                argument.encode(e)?;
-            }
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-            Term::Constant(constant) => {
-                encode_term_tag(4, e)?;
-                constant.encode(e)?;
-            }
 
-            Term::Force(term) => {
-                encode_term_tag(5, e)?;
-                term.encode(e)?;
-            }
 
-            Term::Error => {
-                encode_term_tag(6, e)?;
-            }
-            Term::Builtin(builtin) => {
-                encode_term_tag(7, e)?;
 
-                builtin.encode(e)?;
-            }
-            Term::Constr { tag, fields } => {
-                encode_term_tag(8, e)?;
 
-                tag.encode(e)?;
 
-                e.encode_list_with(fields, |term, e| (*term).encode(e))?;
-            }
-            Term::Case { constr, branches } => {
-                encode_term_tag(9, e)?;
 
-                constr.encode(e)?;
 
-                e.encode_list_with(branches, |term, e| (*term).encode(e))?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b, T> Decode<'b> for Term<T>
 where
     T: Binder<'b>,
 {
-    fn decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        match decode_term_tag(d)? {
-            0 => Ok(Term::Var(T::decode(d)?.into())),
-            1 => Ok(Term::Delay(Rc::new(Term::decode(d)?))),
-            2 => Ok(Term::Lambda {
-                parameter_name: T::binder_decode(d)?.into(),
-                body: Rc::new(Term::decode(d)?),
-            }),
-            3 => Ok(Term::Apply {
-                function: Rc::new(Term::decode(d)?),
-                argument: Rc::new(Term::decode(d)?),
-            }),
-            // Need size limit for Constant
-            4 => Ok(Term::Constant(Constant::decode(d)?.into())),
-            5 => Ok(Term::Force(Rc::new(Term::decode(d)?))),
-            6 => Ok(Term::Error),
-            7 => Ok(Term::Builtin(DefaultFunction::decode(d)?)),
-            8 => {
-                let tag = usize::decode(d)?;
-                let fields = d.decode_list_with(Term::<T>::decode)?;
+    fn decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
 
-                Ok(Term::Constr { tag, fields })
-            }
-            9 => {
-                let constr = (Term::<T>::decode(d)?).into();
 
-                let branches = d.decode_list_with(Term::<T>::decode)?;
 
-                Ok(Term::Case { constr, branches })
-            }
-            x => {
-                let buffer_slice: Vec<u8> = d
-                    .buffer
-                    .to_vec()
-                    .iter()
-                    .skip(d.pos.saturating_sub(5))
-                    .take(10)
-                    .cloned()
-                    .collect();
 
-                Err(de::Error::UnknownTermConstructor(
-                    x,
-                    if d.pos > 5 { 5 } else { d.pos },
-                    format!("{buffer_slice:02X?}"),
-                    d.pos,
-                    d.buffer.len(),
-                ))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b, T> Term<T>
@@ -498,138 +498,138 @@ where
 /// i.e. A 17 or greater length byte array loses efficiency being encoded as
 /// a unsigned integer instead of a byte array
 impl Encode for Constant {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        match self {
-            Constant::Integer(i) => {
-                encode_constant(&[0], e)?;
-                i.encode(e)?;
-            }
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-            Constant::ByteString(bytes) => {
-                encode_constant(&[1], e)?;
-                bytes.encode(e)?;
-            }
-            Constant::String(s) => {
-                encode_constant(&[2], e)?;
-                s.encode(e)?;
-            }
-            Constant::Unit => encode_constant(&[3], e)?,
-            Constant::Bool(b) => {
-                encode_constant(&[4], e)?;
-                b.encode(e)?;
-            }
-            Constant::ProtoList(typ, list) => {
-                let mut type_encode = vec![7, 5];
 
-                encode_type(typ, &mut type_encode);
 
-                encode_constant(&type_encode, e)?;
 
-                e.encode_list_with(list, encode_constant_value)?;
-            }
-            Constant::ProtoPair(type1, type2, a, b) => {
-                let mut type_encode = vec![7, 7, 6];
 
-                encode_type(type1, &mut type_encode);
 
-                encode_type(type2, &mut type_encode);
 
-                encode_constant(&type_encode, e)?;
-                encode_constant_value(a, e)?;
-                encode_constant_value(b, e)?;
-            }
-            Constant::Data(data) => {
-                encode_constant(&[8], e)?;
 
-                let cbor = data
-                    .encode_fragment()
-                    .map_err(|err| en::Error::Message(err.to_string()))?;
 
-                cbor.encode(e)?;
-            }
-            Constant::Bls12_381G1Element(_) => {
-                encode_constant(&[9], e)?;
 
-                return Err(en::Error::Message(
-                    "BLS12-381 G1 points are not supported for flat encoding".to_string(),
-                ));
-            }
-            Constant::Bls12_381G2Element(_) => {
-                encode_constant(&[10], e)?;
 
-                return Err(en::Error::Message(
-                    "BLS12-381 G2 points are not supported for flat encoding".to_string(),
-                ));
-            }
-            Constant::Bls12_381MlResult(_) => {
-                encode_constant(&[11], e)?;
 
-                return Err(en::Error::Message(
-                    "BLS12-381 ML results are not supported for flat encoding".to_string(),
-                ));
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn encode_constant_value(x: &Constant, e: &mut Encoder) -> Result<(), en::Error> {
-    match x {
-        Constant::Integer(x) => x.encode(e),
-        Constant::ByteString(b) => b.encode(e),
-        Constant::String(s) => s.encode(e),
-        Constant::Unit => Ok(()),
-        Constant::Bool(b) => b.encode(e),
-        Constant::ProtoList(_, list) => {
-            e.encode_list_with(list, encode_constant_value)?;
-            Ok(())
-        }
-        Constant::ProtoPair(_, _, a, b) => {
-            encode_constant_value(a, e)?;
+fn encode_constant_value(x: &Constant, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-            encode_constant_value(b, e)
-        }
-        Constant::Data(data) => {
-            let cbor = data
-                .encode_fragment()
-                .map_err(|err| en::Error::Message(err.to_string()))?;
 
-            cbor.encode(e)
-        }
-        Constant::Bls12_381G1Element(_) => Err(en::Error::Message(
-            "BLS12-381 G1 points are not supported for flat encoding".to_string(),
-        )),
-        Constant::Bls12_381G2Element(_) => Err(en::Error::Message(
-            "BLS12-381 G2 points are not supported for flat encoding".to_string(),
-        )),
-        Constant::Bls12_381MlResult(_) => Err(en::Error::Message(
-            "BLS12-381 ML results are not supported for flat encoding".to_string(),
-        )),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn encode_type(typ: &Type, bytes: &mut Vec<u8>) {
-    match typ {
-        Type::Integer => bytes.push(0),
-        Type::ByteString => bytes.push(1),
-        Type::String => bytes.push(2),
-        Type::Unit => bytes.push(3),
-        Type::Bool => bytes.push(4),
-        Type::List(sub_typ) => {
-            bytes.extend(vec![7, 5]);
-            encode_type(sub_typ, bytes);
-        }
-        Type::Pair(type1, type2) => {
-            bytes.extend(vec![7, 7, 6]);
-            encode_type(type1, bytes);
-            encode_type(type2, bytes);
-        }
-        Type::Data => bytes.push(8),
-        Type::Bls12_381G1Element => bytes.push(9),
-        Type::Bls12_381G2Element => bytes.push(10),
-        Type::Bls12_381MlResult => bytes.push(11),
-    }
+fn encode_type(typ: &Type, bytes: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Decode<'_> for Constant {
@@ -797,85 +797,85 @@ fn decode_type(types: &mut VecDeque<u8>) -> Result<Type, de::Error> {
 }
 
 impl Encode for Unique {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        isize::from(*self).encode(e)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Decode<'_> for Unique {
-    fn decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        Ok(isize::decode(d)?.into())
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+}
 }
 
 impl Encode for Name {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        self.text.encode(e)?;
-        self.unique.encode(e)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+}
 }
 
 impl Decode<'_> for Name {
-    fn decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        Ok(Name {
-            text: String::decode(d)?,
-            unique: Unique::decode(d)?,
-        })
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Binder<'_> for Name {
-    fn binder_encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        self.encode(e)?;
+    fn binder_encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn binder_decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        Name::decode(d)
-    }
 
-    fn text(&self) -> String {
-        self.text.clone()
-    }
+}
+
+    fn binder_decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+}
+
+    fn text(&self) -> String { unreachable!() 
+
+}
 }
 
 impl Encode for NamedDeBruijn {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        self.text.encode(e)?;
-        self.index.encode(e)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+}
 }
 
 impl Decode<'_> for NamedDeBruijn {
-    fn decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        Ok(NamedDeBruijn {
-            text: String::decode(d)?,
-            index: DeBruijn::decode(d)?,
-        })
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Binder<'_> for NamedDeBruijn {
-    fn binder_encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        self.text.encode(e)?;
-        self.index.encode(e)?;
+    fn binder_encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn binder_decode(d: &mut Decoder) -> Result<Self, de::Error> {
-        Ok(NamedDeBruijn {
-            text: String::decode(d)?,
-            index: DeBruijn::decode(d)?,
-        })
-    }
+
+
+}
+
+    fn binder_decode(d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+
+
+
+}
 
     fn text(&self) -> String {
         format!("{}_{}", &self.text, self.index)
@@ -883,11 +883,11 @@ impl Binder<'_> for NamedDeBruijn {
 }
 
 impl Encode for DeBruijn {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        usize::from(*self).encode(e)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Decode<'_> for DeBruijn {
@@ -897,27 +897,27 @@ impl Decode<'_> for DeBruijn {
 }
 
 impl Binder<'_> for DeBruijn {
-    fn binder_encode(&self, _: &mut Encoder) -> Result<(), en::Error> {
-        Ok(())
-    }
+    fn binder_encode(&self, _: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-    fn binder_decode(_d: &mut Decoder) -> Result<Self, de::Error> {
-        Ok(DeBruijn::new(0))
-    }
+}
 
-    fn text(&self) -> String {
-        format!("i_{self}")
-    }
+    fn binder_decode(_d: &mut Decoder) -> Result<Self, de::Error> { unreachable!() 
+
+}
+
+    fn text(&self) -> String { unreachable!() 
+
+}
 }
 
 impl Encode for FakeNamedDeBruijn {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        let index: DeBruijn = self.clone().into();
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        index.encode(e)?;
 
-        Ok(())
-    }
+
+
+
+}
 }
 
 impl Decode<'_> for FakeNamedDeBruijn {
@@ -929,9 +929,9 @@ impl Decode<'_> for FakeNamedDeBruijn {
 }
 
 impl Binder<'_> for FakeNamedDeBruijn {
-    fn binder_encode(&self, _: &mut Encoder) -> Result<(), en::Error> {
-        Ok(())
-    }
+    fn binder_encode(&self, _: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
+
+}
 
     fn binder_decode(_d: &mut Decoder) -> Result<Self, de::Error> {
         let index = DeBruijn::new(0);
@@ -945,11 +945,11 @@ impl Binder<'_> for FakeNamedDeBruijn {
 }
 
 impl Encode for DefaultFunction {
-    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> {
-        e.bits(BUILTIN_TAG_WIDTH as i64, *self as u8);
+    fn encode(&self, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Decode<'_> for DefaultFunction {
@@ -959,37 +959,37 @@ impl Decode<'_> for DefaultFunction {
     }
 }
 
-fn encode_term_tag(tag: u8, e: &mut Encoder) -> Result<(), en::Error> {
-    safe_encode_bits(TERM_TAG_WIDTH, tag, e)
+fn encode_term_tag(tag: u8, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
+
 }
 
 fn decode_term_tag(d: &mut Decoder) -> Result<u8, de::Error> {
     d.bits8(TERM_TAG_WIDTH as usize)
 }
 
-fn safe_encode_bits(num_bits: u32, byte: u8, e: &mut Encoder) -> Result<(), en::Error> {
-    if 2_u8.pow(num_bits) <= byte {
-        Err(en::Error::Message(format!(
-            "Overflow detected, cannot fit {byte} in {num_bits} bits."
-        )))
-    } else {
-        e.bits(num_bits as i64, byte);
-        Ok(())
-    }
+fn safe_encode_bits(num_bits: u32, byte: u8, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
-pub fn encode_constant(tag: &[u8], e: &mut Encoder) -> Result<(), en::Error> {
-    e.encode_list_with(tag, encode_constant_tag)?;
+pub fn encode_constant(tag: &[u8], e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
 
-    Ok(())
+
+
 }
 
 pub fn decode_constant(d: &mut Decoder) -> Result<Vec<u8>, de::Error> {
     d.decode_list_with(decode_constant_tag)
 }
 
-pub fn encode_constant_tag(tag: &u8, e: &mut Encoder) -> Result<(), en::Error> {
-    safe_encode_bits(CONST_TAG_WIDTH, *tag, e)
+pub fn encode_constant_tag(tag: &u8, e: &mut Encoder) -> Result<(), en::Error> { unreachable!() 
+
 }
 
 pub fn decode_constant_tag(d: &mut Decoder) -> Result<u8, de::Error> {

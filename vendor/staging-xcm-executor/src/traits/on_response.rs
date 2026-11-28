@@ -41,9 +41,9 @@ pub trait OnResponse {
 	) -> Weight;
 }
 impl OnResponse for () {
-	fn expecting_response(_origin: &Location, _query_id: u64, _querier: Option<&Location>) -> bool {
-		false
-	}
+	fn expecting_response(_origin: &Location, _query_id: u64, _querier: Option<&Location>) -> bool { unreachable!() 
+
+}
 	fn on_response(
 		_origin: &Location,
 		_query_id: u64,
@@ -51,9 +51,9 @@ impl OnResponse for () {
 		_response: Response,
 		_max_weight: Weight,
 		_context: &XcmContext,
-	) -> Weight {
-		Weight::zero()
-	}
+	) -> Weight { unreachable!() 
+
+}
 }
 
 /// Trait for a type which handles notifying a destination of XCM version changes.
@@ -82,15 +82,15 @@ pub trait VersionChangeNotifier {
 }
 
 impl VersionChangeNotifier for () {
-	fn start(_: &Location, _: QueryId, _: Weight, _: &XcmContext) -> XcmResult {
-		Err(XcmError::Unimplemented)
-	}
-	fn stop(_: &Location, _: &XcmContext) -> XcmResult {
-		Err(XcmError::Unimplemented)
-	}
-	fn is_subscribed(_: &Location) -> bool {
-		false
-	}
+	fn start(_: &Location, _: QueryId, _: Weight, _: &XcmContext) -> XcmResult { unreachable!() 
+
+}
+	fn stop(_: &Location, _: &XcmContext) -> XcmResult { unreachable!() 
+
+}
+	fn is_subscribed(_: &Location) -> bool { unreachable!() 
+
+}
 }
 
 /// The possible state of an XCM query response.
@@ -157,24 +157,24 @@ impl QueryHandler for () {
 	type Error = ();
 	type UniversalLocation = UniversalLocation;
 
-	fn take_response(_query_id: QueryId) -> QueryResponseStatus<Self::BlockNumber> {
-		QueryResponseStatus::NotFound
-	}
+	fn take_response(_query_id: QueryId) -> QueryResponseStatus<Self::BlockNumber> { unreachable!() 
+
+}
 	fn new_query(
 		_responder: impl Into<Location>,
 		_timeout: Self::BlockNumber,
 		_match_querier: impl Into<Location>,
-	) -> QueryId {
-		0u64
-	}
+	) -> QueryId { unreachable!() 
+
+}
 
 	fn report_outcome(
 		_message: &mut Xcm<()>,
 		_responder: impl Into<Location>,
 		_timeout: Self::BlockNumber,
-	) -> Result<QueryId, Self::Error> {
-		Err(())
-	}
+	) -> Result<QueryId, Self::Error> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
 	fn expect_response(_id: QueryId, _response: crate::Response) {}

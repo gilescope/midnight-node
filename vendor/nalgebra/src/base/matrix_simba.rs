@@ -22,35 +22,35 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        val.map(T::splat)
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        self.map(|e| e.extract(i))
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        self.map(|e| e.extract_unchecked(i))
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.zip_apply(&val, |a, b| {
-            a.replace(i, b);
-        })
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.zip_apply(&val, |a, b| {
-            a.replace_unchecked(i, b);
-        })
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
 
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        self.zip_map(&other, |a, b| a.select(cond, b))
-    }
+
+
+}
+
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }

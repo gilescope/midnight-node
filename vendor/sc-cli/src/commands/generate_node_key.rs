@@ -70,9 +70,9 @@ pub struct GenerateNodeKeyCmd {
 
 impl GenerateKeyCmdCommon {
 	/// Run the command
-	pub fn run(&self) -> Result<(), Error> {
-		generate_key(&self.file, self.bin, None, &None, false, None)
-	}
+	pub fn run(&self) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl GenerateNodeKeyCmd {

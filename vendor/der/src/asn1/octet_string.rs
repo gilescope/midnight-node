@@ -22,74 +22,74 @@ impl OctetStringRef {
     ///
     /// # Errors
     /// Returns [`Error`] with [`ErrorKind::Length`] in the event `slice` is too long.
-    pub fn new(slice: &[u8]) -> Result<&Self, Error> {
-        BytesRef::new(slice)
-            .map(Self::from_bytes_ref)
-            .map_err(|_| ErrorKind::Length { tag: Self::TAG }.into())
-    }
+    pub fn new(slice: &[u8]) -> Result<&Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Create an [`OctetStringRef`] from a [`BytesRef`].
     ///
     /// Implemented as an inherent method to keep [`BytesRef`] out of the public API.
-    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self {
-        // SAFETY: `Self` is a `repr(transparent)` newtype for `BytesRef`
-        #[allow(unsafe_code)]
-        unsafe {
-            &*(bytes_ref.as_ptr() as *const Self)
-        }
-    }
+    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Borrow the inner byte slice.
     #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.inner.as_slice()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the length of the inner byte slice.
     #[must_use]
-    pub fn len(&self) -> Length {
-        self.inner.len()
-    }
+    pub fn len(&self) -> Length { unreachable!() 
+
+}
 
     /// Is the inner byte slice empty?
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Parse `T` from this `OCTET STRING`'s contents.
     ///
     /// # Errors
     /// Returns `T::Error` in the event a decoding error occurred.
-    pub fn decode_into<'a, T: Decode<'a>>(&'a self) -> Result<T, T::Error> {
-        Decode::from_der(self.as_bytes())
-    }
+    pub fn decode_into<'a, T: Decode<'a>>(&'a self) -> Result<T, T::Error> { unreachable!() 
+
+}
 }
 
 impl_any_conversions!(&'a OctetStringRef, 'a);
 
 impl AsRef<[u8]> for OctetStringRef {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a> DecodeValue<'a> for &'a OctetStringRef {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> {
-        <&'a BytesRef>::decode_value(reader, header).map(OctetStringRef::from_bytes_ref)
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for &OctetStringRef {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.inner.value_len()
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        self.inner.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl FixedTag for OctetStringRef {
@@ -102,72 +102,72 @@ impl FixedTag for &OctetStringRef {
 impl OrdIsValueOrd for &OctetStringRef {}
 
 impl<'a> From<&'a OctetStringRef> for AnyRef<'a> {
-    fn from(octet_string: &'a OctetStringRef) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::OctetString, &octet_string.inner)
-    }
+    fn from(octet_string: &'a OctetStringRef) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a OctetStringRef> for &'a [u8] {
-    fn from(octet_string: &'a OctetStringRef) -> &'a [u8] {
-        octet_string.as_bytes()
-    }
+    fn from(octet_string: &'a OctetStringRef) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for &'a OctetStringRef {
     type Error = Error;
 
-    fn try_from(byte_slice: &'a [u8]) -> Result<Self, Error> {
-        OctetStringRef::new(byte_slice)
-    }
+    fn try_from(byte_slice: &'a [u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 /// Hack for simplifying the custom derive use case.
 impl<'a> TryFrom<&&'a [u8]> for &'a OctetStringRef {
     type Error = Error;
 
-    fn try_from(byte_slice: &&'a [u8]) -> Result<Self, Error> {
-        OctetStringRef::new(byte_slice)
-    }
+    fn try_from(byte_slice: &&'a [u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'a, const N: usize> TryFrom<&'a [u8; N]> for &'a OctetStringRef {
     type Error = Error;
 
-    fn try_from(byte_slice: &'a [u8; N]) -> Result<Self, Error> {
-        OctetStringRef::new(byte_slice)
-    }
+    fn try_from(byte_slice: &'a [u8; N]) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'a, const N: usize> TryFrom<&'a OctetStringRef> for [u8; N] {
     type Error = Error;
 
-    fn try_from(octet_string: &'a OctetStringRef) -> Result<Self, Self::Error> {
-        octet_string
-            .as_bytes()
-            .try_into()
-            .map_err(|_| Tag::OctetString.length_error().into())
-    }
+    fn try_from(octet_string: &'a OctetStringRef) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<const N: usize> TryFrom<&OctetStringRef> for heapless::Vec<u8, N> {
     type Error = Error;
 
-    fn try_from(octet_string: &OctetStringRef) -> Result<Self, Self::Error> {
-        octet_string
-            .as_bytes()
-            .try_into()
-            .map_err(|_| Tag::OctetString.length_error().into())
-    }
+    fn try_from(octet_string: &OctetStringRef) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<'a, const N: usize> TryFrom<&'a heapless::Vec<u8, N>> for &'a OctetStringRef {
     type Error = Error;
 
-    fn try_from(byte_vec: &'a heapless::Vec<u8, N>) -> Result<Self, Error> {
-        OctetStringRef::new(byte_vec)
-    }
+    fn try_from(byte_vec: &'a heapless::Vec<u8, N>) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -200,71 +200,71 @@ mod allocating {
         ///
         /// # Errors
         /// If `bytes` is too long.
-        pub fn new(bytes: impl Into<Box<[u8]>>) -> Result<Self, Error> {
-            let inner = BytesOwned::new(bytes)?;
+        pub fn new(bytes: impl Into<Box<[u8]>>) -> Result<Self, Error> { unreachable!() 
 
-            // Ensure the bytes parse successfully as an `OctetStringRef`
-            OctetStringRef::new(inner.as_slice())?;
 
-            Ok(Self { inner })
-        }
+
+
+
+
+}
 
         /// Borrow the inner byte slice.
         #[must_use]
-        pub fn as_bytes(&self) -> &[u8] {
-            self.inner.as_slice()
-        }
+        pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
         /// Take ownership of the octet string.
         #[must_use]
-        pub fn into_bytes(self) -> Box<[u8]> {
-            self.inner.into()
-        }
+        pub fn into_bytes(self) -> Box<[u8]> { unreachable!() 
+
+}
 
         /// Get the length of the inner byte slice.
         #[must_use]
-        pub fn len(&self) -> Length {
-            self.inner.len()
-        }
+        pub fn len(&self) -> Length { unreachable!() 
+
+}
 
         /// Is the inner byte slice empty?
         #[must_use]
-        pub fn is_empty(&self) -> bool {
-            self.inner.is_empty()
-        }
+        pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl_any_conversions!(OctetString);
 
     impl AsRef<[u8]> for OctetString {
-        fn as_ref(&self) -> &[u8] {
-            self.as_bytes()
-        }
+        fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
     }
 
     impl Borrow<OctetStringRef> for OctetString {
-        fn borrow(&self) -> &OctetStringRef {
-            OctetStringRef::from_bytes_ref(self.inner.as_ref())
-        }
+        fn borrow(&self) -> &OctetStringRef { unreachable!() 
+
+}
     }
 
     impl<'a> DecodeValue<'a> for OctetString {
         type Error = Error;
 
-        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> {
-            let inner = BytesOwned::decode_value_parts(reader, header, Self::TAG)?;
-            Ok(Self { inner })
-        }
+        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> { unreachable!() 
+
+
+}
     }
 
     impl EncodeValue for OctetString {
-        fn value_len(&self) -> Result<Length, Error> {
-            self.inner.value_len()
-        }
+        fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-        fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-            self.inner.encode_value(writer)
-        }
+}
+
+        fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
     }
 
     impl FixedTag for OctetString {
@@ -274,75 +274,75 @@ mod allocating {
     impl OrdIsValueOrd for OctetString {}
 
     impl<'a> From<&'a OctetString> for &'a OctetStringRef {
-        fn from(octet_string: &'a OctetString) -> &'a OctetStringRef {
-            OctetStringRef::from_bytes_ref(octet_string.inner.as_ref())
-        }
+        fn from(octet_string: &'a OctetString) -> &'a OctetStringRef { unreachable!() 
+
+}
     }
 
     impl From<&OctetStringRef> for OctetString {
-        fn from(octet_string_ref: &OctetStringRef) -> OctetString {
-            Self {
-                inner: octet_string_ref.inner.to_owned(),
-            }
-        }
+        fn from(octet_string_ref: &OctetStringRef) -> OctetString { unreachable!() 
+
+
+
+}
     }
 
     impl From<&OctetStringRef> for Vec<u8> {
-        fn from(octet_string: &OctetStringRef) -> Vec<u8> {
-            Vec::from(octet_string.as_bytes())
-        }
+        fn from(octet_string: &OctetStringRef) -> Vec<u8> { unreachable!() 
+
+}
     }
 
     /// Hack for simplifying the custom derive use case.
     impl<'a> TryFrom<&'a Vec<u8>> for &'a OctetStringRef {
         type Error = Error;
 
-        fn try_from(byte_vec: &'a Vec<u8>) -> Result<Self, Error> {
-            OctetStringRef::new(byte_vec)
-        }
+        fn try_from(byte_vec: &'a Vec<u8>) -> Result<Self, Error> { unreachable!() 
+
+}
     }
 
     impl From<OctetString> for Vec<u8> {
-        fn from(octet_string: OctetString) -> Vec<u8> {
-            octet_string.into_bytes().into()
-        }
+        fn from(octet_string: OctetString) -> Vec<u8> { unreachable!() 
+
+}
     }
 
     impl ToOwned for OctetStringRef {
         type Owned = OctetString;
 
-        fn to_owned(&self) -> OctetString {
-            self.into()
-        }
+        fn to_owned(&self) -> OctetString { unreachable!() 
+
+}
     }
 
     impl<'a> TryFrom<&'a Cow<'a, [u8]>> for &'a OctetStringRef {
         type Error = Error;
 
-        fn try_from(byte_slice: &'a Cow<'a, [u8]>) -> Result<Self, Error> {
-            OctetStringRef::new(byte_slice)
-        }
+        fn try_from(byte_slice: &'a Cow<'a, [u8]>) -> Result<Self, Error> { unreachable!() 
+
+}
     }
 
     impl<'a> TryFrom<&'a OctetStringRef> for Cow<'a, [u8]> {
         type Error = Error;
 
-        fn try_from(octet_string: &'a OctetStringRef) -> Result<Self, Self::Error> {
-            Ok(Cow::Borrowed(octet_string.as_bytes()))
-        }
+        fn try_from(octet_string: &'a OctetStringRef) -> Result<Self, Self::Error> { unreachable!() 
+
+}
     }
 
     // Implement by hand because the derive would create invalid values.
     // Use the constructor to create a valid value.
     #[cfg(feature = "arbitrary")]
     impl<'a> arbitrary::Arbitrary<'a> for OctetString {
-        fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-            Self::new(Vec::arbitrary(u)?).map_err(|_| arbitrary::Error::IncorrectFormat)
-        }
+        fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-        fn size_hint(depth: usize) -> (usize, Option<usize>) {
-            arbitrary::size_hint::and(u8::size_hint(depth), Vec::<u8>::size_hint(depth))
-        }
+}
+
+        fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
     }
 }
 
@@ -358,19 +358,19 @@ mod bytes {
     impl<'a> DecodeValue<'a> for Bytes {
         type Error = Error;
 
-        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-            OctetString::decode_value(reader, header).map(Into::into)
-        }
+        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
     }
 
     impl EncodeValue for Bytes {
-        fn value_len(&self) -> Result<Length> {
-            self.len().try_into()
-        }
+        fn value_len(&self) -> Result<Length> { unreachable!() 
 
-        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-            writer.write(self.as_ref())
-        }
+}
+
+        fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
     }
 
     impl FixedTag for Bytes {
@@ -378,15 +378,15 @@ mod bytes {
     }
 
     impl From<&OctetStringRef> for Bytes {
-        fn from(octet_string: &OctetStringRef) -> Bytes {
-            Vec::from(octet_string).into()
-        }
+        fn from(octet_string: &OctetStringRef) -> Bytes { unreachable!() 
+
+}
     }
 
     impl From<OctetString> for Bytes {
-        fn from(octet_string: OctetString) -> Bytes {
-            Vec::from(octet_string).into()
-        }
+        fn from(octet_string: OctetString) -> Bytes { unreachable!() 
+
+}
     }
 }
 

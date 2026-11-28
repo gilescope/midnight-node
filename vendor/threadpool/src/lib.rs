@@ -260,10 +260,10 @@ impl Builder {
     ///     })
     /// }
     /// ```
-    pub fn thread_stack_size(mut self, size: usize) -> Builder {
-        self.thread_stack_size = Some(size);
-        self
-    }
+    pub fn thread_stack_size(mut self, size: usize) -> Builder { unreachable!() 
+
+
+}
 
     /// Finalize the [`Builder`] and build the [`ThreadPool`].
     ///
@@ -453,9 +453,9 @@ impl ThreadPool {
     /// sleep(Duration::from_secs(1)); // wait for threads to start
     /// assert_eq!(8, pool.queued_count());
     /// ```
-    pub fn queued_count(&self) -> usize {
-        self.shared_data.queued_count.load(Ordering::Relaxed)
-    }
+    pub fn queued_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of currently active threads.
     ///
@@ -476,9 +476,9 @@ impl ThreadPool {
     /// sleep(Duration::from_secs(1)); // wait for threads to start
     /// assert_eq!(4, pool.active_count());
     /// ```
-    pub fn active_count(&self) -> usize {
-        self.shared_data.active_count.load(Ordering::SeqCst)
-    }
+    pub fn active_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the maximum number of threads the pool will execute concurrently.
     ///
@@ -517,15 +517,15 @@ impl ThreadPool {
     ///
     /// assert_eq!(5, pool.panic_count());
     /// ```
-    pub fn panic_count(&self) -> usize {
-        self.shared_data.panic_count.load(Ordering::Relaxed)
-    }
+    pub fn panic_count(&self) -> usize { unreachable!() 
+
+}
 
     /// **Deprecated: Use [`ThreadPool::set_num_threads`](#method.set_num_threads)**
     #[deprecated(since = "1.3.0", note = "use ThreadPool::set_num_threads")]
-    pub fn set_threads(&mut self, num_threads: usize) {
-        self.set_num_threads(num_threads)
-    }
+    pub fn set_threads(&mut self, num_threads: usize) { unreachable!() 
+
+}
 
     /// Sets the number of worker-threads to use as `num_threads`.
     /// Can be used to change the threadpool size during runtime.
@@ -567,19 +567,19 @@ impl ThreadPool {
     /// assert_eq!(8, pool.active_count());
     /// assert_eq!(2, pool.queued_count());
     /// ```
-    pub fn set_num_threads(&mut self, num_threads: usize) {
-        assert!(num_threads >= 1);
-        let prev_num_threads = self
-            .shared_data
-            .max_thread_count
-            .swap(num_threads, Ordering::Release);
-        if let Some(num_spawn) = num_threads.checked_sub(prev_num_threads) {
-            // Spawn new threads
-            for _ in 0..num_spawn {
-                spawn_in_pool(self.shared_data.clone());
-            }
-        }
-    }
+    pub fn set_num_threads(&mut self, num_threads: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Block the current thread until all jobs in the pool have been executed.
     ///
@@ -612,28 +612,28 @@ impl ThreadPool {
     /// pool.join();
     /// assert_eq!(42, test_count.load(Ordering::Relaxed));
     /// ```
-    pub fn join(&self) {
-        // fast path requires no mutex
-        if self.shared_data.has_work() == false {
-            return ();
-        }
+    pub fn join(&self) { unreachable!() 
 
-        let generation = self.shared_data.join_generation.load(Ordering::SeqCst);
-        let mut lock = self.shared_data.empty_trigger.lock().unwrap();
 
-        while generation == self.shared_data.join_generation.load(Ordering::Relaxed)
-            && self.shared_data.has_work()
-        {
-            lock = self.shared_data.empty_condvar.wait(lock).unwrap();
-        }
 
-        // increase generation if we are the first thread to come out of the loop
-        self.shared_data.join_generation.compare_and_swap(
-            generation,
-            generation.wrapping_add(1),
-            Ordering::SeqCst,
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for ThreadPool {
@@ -691,14 +691,14 @@ impl Default for ThreadPool {
 }
 
 impl fmt::Debug for ThreadPool {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("ThreadPool")
-            .field("name", &self.shared_data.name)
-            .field("queued_count", &self.queued_count())
-            .field("active_count", &self.active_count())
-            .field("max_count", &self.max_count())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for ThreadPool {
@@ -717,13 +717,13 @@ impl PartialEq for ThreadPool {
     /// assert!(a != b);
     /// assert!(b != a);
     /// ```
-    fn eq(&self, other: &ThreadPool) -> bool {
-        let a: &ThreadPoolSharedData = &*self.shared_data;
-        let b: &ThreadPoolSharedData = &*other.shared_data;
-        a as *const ThreadPoolSharedData == b as *const ThreadPoolSharedData
-        // with rust 1.17 and late:
-        // Arc::ptr_eq(&self.shared_data, &other.shared_data)
-    }
+    fn eq(&self, other: &ThreadPool) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 impl Eq for ThreadPool {}
 

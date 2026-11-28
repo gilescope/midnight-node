@@ -63,9 +63,9 @@ impl Nla for InfoPortKind {
         buffer[s.len()] = 0;
     }
 
-    fn kind(&self) -> u16 {
-        IFLA_INFO_PORT_KIND
-    }
+    fn kind(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsRef<[u8]> + ?Sized> Parseable<NlaBuffer<&'a T>> for InfoPortKind {
@@ -118,9 +118,9 @@ impl Nla for InfoPortData {
         }
     }
 
-    fn kind(&self) -> u16 {
-        IFLA_INFO_PORT_DATA
-    }
+    fn kind(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl InfoPortData {

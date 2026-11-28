@@ -360,9 +360,9 @@ pub mod serde {
         T: Serialize,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            self.as_ref().serialize(serializer)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P> Deserialize<'de> for SharedPointer<T, P>
@@ -372,9 +372,9 @@ pub mod serde {
     {
         fn deserialize<D: Deserializer<'de>>(
             deserializer: D,
-        ) -> Result<SharedPointer<T, P>, D::Error> {
-            T::deserialize(deserializer).map(SharedPointer::new)
-        }
+        ) -> Result<SharedPointer<T, P>, D::Error> { unreachable!() 
+
+}
     }
 }
 

@@ -61,9 +61,9 @@ impl MdnsStream {
     ) -> (
         Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
         BufDnsStreamHandle,
-    ) {
-        Self::new(*MDNS_IPV4, mdns_query_type, packet_ttl, ipv4_if, None)
-    }
+    ) { unreachable!() 
+
+}
 
     /// associates the socket to the well-known ipv6 multicast address
     pub fn new_ipv6(
@@ -73,14 +73,14 @@ impl MdnsStream {
     ) -> (
         Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
         BufDnsStreamHandle,
-    ) {
-        Self::new(*MDNS_IPV6, mdns_query_type, packet_ttl, None, ipv6_if)
-    }
+    ) { unreachable!() 
+
+}
 
     /// Returns the address of the multicast network in use
-    pub fn multicast_addr(&self) -> SocketAddr {
-        self.multicast_addr
-    }
+    pub fn multicast_addr(&self) -> SocketAddr { unreachable!() 
+
+}
 
     /// This method is available for specifying a custom Multicast address to use.
     ///
@@ -112,58 +112,58 @@ impl MdnsStream {
     ) -> (
         Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
         BufDnsStreamHandle,
-    ) {
-        let (message_sender, outbound_messages) = BufDnsStreamHandle::new(multicast_addr);
-        let multicast_socket = match Self::join_multicast(&multicast_addr, mdns_query_type) {
-            Ok(socket) => socket,
-            Err(err) => return (Box::new(future::err(err)), message_sender),
-        };
+    ) { unreachable!() 
 
-        // TODO: allow the bind address to be specified...
-        // constructs a future for getting the next randomly bound port to a UdpSocket
-        let next_socket = Self::next_bound_local_address(
-            &multicast_addr,
-            mdns_query_type,
-            packet_ttl,
-            ipv4_if,
-            ipv6_if,
-        );
 
-        // while 0 is meant to keep the packet on localhost, linux regards this as an error,
-        //   while macOS (BSD?) and Windows allow it.
-        if let Some(ttl) = packet_ttl {
-            assert!(ttl > 0, "TTL must be greater than 0");
-        }
 
-        // This set of futures collapses the next udp socket into a stream which can be used for
-        //  sending and receiving udp packets.
-        let stream = {
-            Box::new(
-                next_socket
-                    .map(move |socket| match socket {
-                        Ok(Some(socket)) => Ok(Some(UdpSocket::from_std(socket)?)),
-                        Ok(None) => Ok(None),
-                        Err(err) => Err(err),
-                    })
-                    .map_ok(move |socket: Option<_>| {
-                        let datagram: Option<_> =
-                            socket.map(|socket| UdpStream::from_parts(socket, outbound_messages));
-                        let multicast: Option<_> = multicast_socket.map(|multicast_socket| {
-                            Arc::new(UdpSocket::from_std(multicast_socket).expect("bad handle?"))
-                        });
 
-                        Self {
-                            multicast_addr,
-                            datagram,
-                            multicast,
-                            rcving_mcast: None,
-                        }
-                    }),
-            )
-        };
 
-        (stream, message_sender)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// On Windows, unlike all Unix variants, it is improper to bind to the multicast address
     ///
@@ -191,55 +191,55 @@ impl MdnsStream {
     fn join_multicast(
         multicast_addr: &SocketAddr,
         mdns_query_type: MdnsQueryType,
-    ) -> Result<Option<std::net::UdpSocket>, io::Error> {
-        if !mdns_query_type.join_multicast() {
-            return Ok(None);
-        }
+    ) -> Result<Option<std::net::UdpSocket>, io::Error> { unreachable!() 
 
-        let ip_addr = multicast_addr.ip();
-        // it's an error to not use a proper mDNS address
-        if !ip_addr.is_multicast() {
-            return Err(io::Error::new(
-                io::ErrorKind::Other,
-                format!("expected multicast address for binding: {ip_addr}"),
-            ));
-        }
 
-        // binding the UdpSocket to the multicast address tells the OS to filter all packets on this socket to just this
-        //   multicast address
-        // TODO: allow the binding interface to be specified
-        let socket = match ip_addr {
-            IpAddr::V4(ref mdns_v4) => {
-                let socket = Socket::new(
-                    socket2::Domain::IPV4,
-                    socket2::Type::DGRAM,
-                    Some(socket2::Protocol::UDP),
-                )?;
-                socket.join_multicast_v4(mdns_v4, &Ipv4Addr::new(0, 0, 0, 0))?;
-                socket
-            }
-            IpAddr::V6(ref mdns_v6) => {
-                let socket = Socket::new(
-                    socket2::Domain::IPV6,
-                    socket2::Type::DGRAM,
-                    Some(socket2::Protocol::UDP),
-                )?;
 
-                socket.set_only_v6(true)?;
-                socket.join_multicast_v6(mdns_v6, 0)?;
-                socket
-            }
-        };
 
-        socket.set_nonblocking(true)?;
-        socket.set_reuse_address(true)?;
-        #[cfg(unix)] // this is currently restricted to Unix's in socket2
-        socket.set_reuse_port(true)?;
-        Self::bind_multicast(&socket, multicast_addr)?;
 
-        debug!("joined {multicast_addr}");
-        Ok(Some(std::net::UdpSocket::from(socket)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a future for randomly binding to a local socket address for client connections.
     fn next_bound_local_address(
@@ -248,70 +248,70 @@ impl MdnsStream {
         packet_ttl: Option<u32>,
         ipv4_if: Option<Ipv4Addr>,
         ipv6_if: Option<u32>,
-    ) -> NextRandomUdpSocket {
-        let bind_address: IpAddr = match *multicast_addr {
-            SocketAddr::V4(..) => IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)),
-            SocketAddr::V6(..) => IpAddr::V6(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0)),
-        };
+    ) -> NextRandomUdpSocket { unreachable!() 
 
-        NextRandomUdpSocket {
-            bind_address,
-            mdns_query_type,
-            packet_ttl,
-            ipv4_if,
-            ipv6_if,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Stream for MdnsStream {
     type Item = io::Result<SerialMessage>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        assert!(self.datagram.is_some() || self.multicast.is_some());
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        // we poll the datagram socket first, if available, since it's a direct response or direct request
-        if let Some(ref mut datagram) = self.as_mut().datagram {
-            match datagram.poll_next_unpin(cx) {
-                Poll::Ready(ready) => return Poll::Ready(ready),
-                Poll::Pending => (), // drop through
-            }
-        }
 
-        loop {
-            let msg = if let Some(ref mut receiving) = self.rcving_mcast {
-                // TODO: should we drop this packet if it's not from the same src as dest?
-                let msg = ready!(receiving.as_mut().poll_unpin(cx))?;
 
-                Some(Poll::Ready(Some(Ok(msg))))
-            } else {
-                None
-            };
 
-            self.rcving_mcast = None;
 
-            if let Some(msg) = msg {
-                return msg;
-            }
 
-            // let socket = Arc::clone(socket);
-            if let Some(ref socket) = self.multicast {
-                let socket = Arc::clone(socket);
-                let receive_future = async {
-                    let socket = socket;
-                    let mut buf = [0u8; 2048];
-                    let (len, src) = socket.recv_from(&mut buf).await?;
 
-                    Ok(SerialMessage::new(
-                        buf.iter().take(len).cloned().collect(),
-                        src,
-                    ))
-                };
 
-                self.rcving_mcast = Some(Box::pin(receive_future.boxed()));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[must_use = "futures do nothing unless polled"]
@@ -324,40 +324,40 @@ struct NextRandomUdpSocket {
 }
 
 impl NextRandomUdpSocket {
-    fn prepare_sender(&self, socket: std::net::UdpSocket) -> io::Result<std::net::UdpSocket> {
-        let addr = socket.local_addr()?;
-        debug!("preparing sender on: {addr}");
+    fn prepare_sender(&self, socket: std::net::UdpSocket) -> io::Result<std::net::UdpSocket> { unreachable!() 
 
-        let socket = Socket::from(socket);
 
-        // TODO: TTL doesn't work on ipv6
-        match addr {
-            SocketAddr::V4(..) => {
-                socket.set_multicast_loop_v4(true)?;
-                socket.set_multicast_if_v4(
-                    &self.ipv4_if.unwrap_or_else(|| Ipv4Addr::new(0, 0, 0, 0)),
-                )?;
-                if let Some(ttl) = self.packet_ttl {
-                    socket.set_ttl(ttl)?;
-                    socket.set_multicast_ttl_v4(ttl)?;
-                }
-            }
-            SocketAddr::V6(..) => {
-                let ipv6_if = self.ipv6_if.unwrap_or_else(|| {
-                    panic!("for ipv6 multicasting the interface must be specified")
-                });
 
-                socket.set_multicast_loop_v6(true)?;
-                socket.set_multicast_if_v6(ipv6_if)?;
-                if let Some(ttl) = self.packet_ttl {
-                    socket.set_unicast_hops_v6(ttl)?;
-                    socket.set_multicast_hops_v6(ttl)?;
-                }
-            }
-        }
 
-        Ok(std::net::UdpSocket::from(socket))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Future for NextRandomUdpSocket {
@@ -367,59 +367,59 @@ impl Future for NextRandomUdpSocket {
     /// polls until there is an available next random UDP port.
     ///
     /// if there is no port available after 10 attempts, returns NotReady
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // non-one-shot, i.e. continuous, always use one of the well-known mdns ports and bind to the multicast addr
-        if !self.mdns_query_type.sender() {
-            debug!("skipping sending stream");
-            Poll::Ready(Ok(None))
-        } else if self.mdns_query_type.bind_on_5353() {
-            let addr = SocketAddr::new(self.bind_address, MDNS_PORT);
-            debug!("binding sending stream to {}", addr);
-            let socket = std::net::UdpSocket::bind(addr)?;
-            let socket = self.prepare_sender(socket)?;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            Poll::Ready(Ok(Some(socket)))
-        } else {
-            // TODO: this is basically identical to UdpStream from here... share some code? (except for the port restriction)
-            // one-shot queries look very similar to UDP socket, but can't listen on 5353
 
-            // Per RFC 6056 Section 2.1:
-            //
-            //    The dynamic port range defined by IANA consists of the 49152-65535
-            //    range, and is meant for the selection of ephemeral ports.
-            let rand_port_range = Uniform::new_inclusive(49152_u16, u16::MAX);
-            let mut rand = rand::thread_rng();
 
-            for attempt in 0..10 {
-                let port = rand_port_range.sample(&mut rand);
 
-                // see one_shot usage info: https://tools.ietf.org/html/rfc6762#section-5
-                //  the MDNS_PORT is used to signal to remote processes that this is capable of receiving multicast packets
-                //  i.e. is joined to the multicast address.
-                if port == MDNS_PORT {
-                    trace!("unlucky, got MDNS_PORT");
-                    continue;
-                }
 
-                let addr = SocketAddr::new(self.bind_address, port);
-                debug!("binding sending stream to {}", addr);
 
-                match std::net::UdpSocket::bind(addr) {
-                    Ok(socket) => {
-                        let socket = self.prepare_sender(socket)?;
-                        return Poll::Ready(Ok(Some(socket)));
-                    }
-                    Err(err) => debug!("unable to bind port, attempt: {}: {}", attempt, err),
-                }
-            }
 
-            debug!("could not get next random port, delaying");
 
-            // TODO: this replaced a task::current().notify, is it correct?
-            cx.waker().wake_by_ref();
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

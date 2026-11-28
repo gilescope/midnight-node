@@ -54,43 +54,43 @@ pub trait StreamCipherCore: BlockSizeUser + Sized {
     ///
     /// WARNING: this method does not check number of remaining blocks!
     #[inline]
-    fn write_keystream_block(&mut self, block: &mut Block<Self>) {
-        self.process_with_backend(WriteBlockCtx { block });
-    }
+    fn write_keystream_block(&mut self, block: &mut Block<Self>) { unreachable!() 
+
+}
 
     /// Write keystream blocks.
     ///
     /// WARNING: this method does not check number of remaining blocks!
     #[inline]
-    fn write_keystream_blocks(&mut self, blocks: &mut [Block<Self>]) {
-        self.process_with_backend(WriteBlocksCtx { blocks });
-    }
+    fn write_keystream_blocks(&mut self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+}
 
     /// Apply keystream block.
     ///
     /// WARNING: this method does not check number of remaining blocks!
     #[inline]
-    fn apply_keystream_block_inout(&mut self, block: InOut<'_, '_, Block<Self>>) {
-        self.process_with_backend(ApplyBlockCtx { block });
-    }
+    fn apply_keystream_block_inout(&mut self, block: InOut<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Apply keystream blocks.
     ///
     /// WARNING: this method does not check number of remaining blocks!
     #[inline]
-    fn apply_keystream_blocks(&mut self, blocks: &mut [Block<Self>]) {
-        self.process_with_backend(ApplyBlocksCtx {
-            blocks: blocks.into(),
-        });
-    }
+    fn apply_keystream_blocks(&mut self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+
+
+}
 
     /// Apply keystream blocks.
     ///
     /// WARNING: this method does not check number of remaining blocks!
     #[inline]
-    fn apply_keystream_blocks_inout(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) {
-        self.process_with_backend(ApplyBlocksCtx { blocks });
-    }
+    fn apply_keystream_blocks_inout(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Try to apply keystream to data not divided into blocks.
     ///
@@ -103,34 +103,34 @@ pub trait StreamCipherCore: BlockSizeUser + Sized {
     fn try_apply_keystream_partial(
         mut self,
         mut buf: InOutBuf<'_, '_, u8>,
-    ) -> Result<(), StreamCipherError> {
-        if let Some(rem) = self.remaining_blocks() {
-            let blocks = if buf.len() % Self::BlockSize::USIZE == 0 {
-                buf.len() % Self::BlockSize::USIZE
-            } else {
-                buf.len() % Self::BlockSize::USIZE + 1
-            };
-            if blocks > rem {
-                return Err(StreamCipherError);
-            }
-        }
+    ) -> Result<(), StreamCipherError> { unreachable!() 
 
-        if buf.len() > Self::BlockSize::USIZE {
-            let (blocks, tail) = buf.into_chunks();
-            self.apply_keystream_blocks_inout(blocks);
-            buf = tail;
-        }
-        let n = buf.len();
-        if n == 0 {
-            return Ok(());
-        }
-        let mut block = Block::<Self>::default();
-        block[..n].copy_from_slice(buf.get_in());
-        let t = InOutBuf::from_mut(&mut block);
-        self.apply_keystream_blocks_inout(t);
-        buf.get_out().copy_from_slice(&block[..n]);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Try to apply keystream to data not divided into blocks.
     ///
@@ -141,9 +141,9 @@ pub trait StreamCipherCore: BlockSizeUser + Sized {
     /// If number of remaining blocks is not sufficient for processing the
     /// input data.
     #[inline]
-    fn apply_keystream_partial(self, buf: InOutBuf<'_, '_, u8>) {
-        self.try_apply_keystream_partial(buf).unwrap()
-    }
+    fn apply_keystream_partial(self, buf: InOutBuf<'_, '_, u8>) { unreachable!() 
+
+}
 }
 
 // note: unfortunately, currently we can not write blanket impls of
@@ -195,20 +195,20 @@ impl_counter! { u32 u64 u128 }
 /// In case if `N` is less or equal to 1, buffer of arrays has length
 /// of zero and tail is equal to `self`.
 #[inline]
-fn into_chunks<T, N: ArrayLength<T>>(buf: &mut [T]) -> (&mut [GenericArray<T, N>], &mut [T]) {
-    use core::slice;
-    if N::USIZE <= 1 {
-        return (&mut [], buf);
-    }
-    let chunks_len = buf.len() / N::USIZE;
-    let tail_pos = N::USIZE * chunks_len;
-    let tail_len = buf.len() - tail_pos;
-    unsafe {
-        let ptr = buf.as_mut_ptr();
-        let chunks = slice::from_raw_parts_mut(ptr as *mut GenericArray<T, N>, chunks_len);
-        let tail = slice::from_raw_parts_mut(ptr.add(tail_pos), tail_len);
-        (chunks, tail)
-    }
+fn into_chunks<T, N: ArrayLength<T>>(buf: &mut [T]) -> (&mut [GenericArray<T, N>], &mut [T]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct WriteBlockCtx<'a, BS: ArrayLength<u8>> {

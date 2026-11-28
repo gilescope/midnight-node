@@ -50,13 +50,13 @@ where
 {
     type Error = pkcs8::Error;
 
-    fn try_from(private_key_info: pkcs8::PrivateKeyInfoRef<'_>) -> pkcs8::Result<Self> {
-        private_key_info
-            .algorithm
-            .assert_oids(ALGORITHM_OID, C::OID)?;
+    fn try_from(private_key_info: pkcs8::PrivateKeyInfoRef<'_>) -> pkcs8::Result<Self> { unreachable!() 
 
-        Ok(EcPrivateKey::from_der(private_key_info.private_key.as_bytes())?.try_into()?)
-    }
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "arithmetic"))]
@@ -66,30 +66,30 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn to_pkcs8_der(&self) -> pkcs8::Result<der::SecretDocument> {
-        let algorithm_identifier = pkcs8::AlgorithmIdentifierRef {
-            oid: ALGORITHM_OID,
-            parameters: Some((&C::OID).into()),
-        };
+    fn to_pkcs8_der(&self) -> pkcs8::Result<der::SecretDocument> { unreachable!() 
 
-        let private_key_bytes = Zeroizing::new(self.to_bytes());
-        let public_key_bytes = self.public_key().to_sec1_point(false);
 
-        let ec_private_key = Zeroizing::new(
-            EcPrivateKey {
-                private_key: &private_key_bytes,
-                parameters: None,
-                public_key: Some(public_key_bytes.as_bytes()),
-            }
-            .to_der()?,
-        );
 
-        let pkcs8_key = pkcs8::PrivateKeyInfoRef::new(
-            algorithm_identifier,
-            OctetStringRef::new(&ec_private_key)?,
-        );
-        Ok(der::SecretDocument::encode_msg(&pkcs8_key)?)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -100,7 +100,7 @@ where
 {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::from_pkcs8_pem(s).map_err(|_| Error)
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }

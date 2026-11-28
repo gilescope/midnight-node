@@ -22,40 +22,40 @@ enum FileType {
 }
 
 impl FileType {
-    fn from_path(path: &path::Path, follow: bool) -> io::Result<FileType> {
-        let file_type = if follow {
-            path.metadata()
-        } else {
-            path.symlink_metadata()
-        }?
-        .file_type();
-        if file_type.is_dir() {
-            return Ok(FileType::Dir);
-        }
-        if file_type.is_file() {
-            return Ok(FileType::File);
-        }
-        Ok(FileType::Symlink)
-    }
+    fn from_path(path: &path::Path, follow: bool) -> io::Result<FileType> { unreachable!() 
 
-    fn eval(self, ft: fs::FileType) -> bool {
-        match self {
-            FileType::File => ft.is_file(),
-            FileType::Dir => ft.is_dir(),
-            FileType::Symlink => ft.is_symlink(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn eval(self, ft: fs::FileType) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for FileType {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let t = match *self {
-            FileType::File => "file",
-            FileType::Dir => "dir",
-            FileType::Symlink => "symlink",
-        };
-        write!(f, "{t}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Predicate that checks the `std::fs::FileType`.
@@ -73,77 +73,77 @@ impl FileTypePredicate {
     /// When yes is true, symbolic links are followed as if they were normal directories and files.
     ///
     /// Default: disabled.
-    pub fn follow_links(mut self, yes: bool) -> Self {
-        self.follow = yes;
-        self
-    }
+    pub fn follow_links(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Allow to create an `FileTypePredicate` from a `path`
-    pub fn from_path(path: &path::Path) -> io::Result<FileTypePredicate> {
-        Ok(FileTypePredicate {
-            ft: FileType::from_path(path, true)?,
-            follow: true,
-        })
-    }
+    pub fn from_path(path: &path::Path) -> io::Result<FileTypePredicate> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Predicate<path::Path> for FileTypePredicate {
-    fn eval(&self, path: &path::Path) -> bool {
-        let metadata = if self.follow {
-            path.metadata()
-        } else {
-            path.symlink_metadata()
-        };
-        metadata
-            .map(|m| self.ft.eval(m.file_type()))
-            .unwrap_or(false)
-    }
+    fn eval(&self, path: &path::Path) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn find_case<'a>(
         &'a self,
         expected: bool,
         variable: &path::Path,
-    ) -> Option<reflection::Case<'a>> {
-        let actual_type = FileType::from_path(variable, self.follow);
-        match (expected, actual_type) {
-            (_, Ok(actual_type)) => {
-                let result = self.ft == actual_type;
-                if result == expected {
-                    Some(
-                        reflection::Case::new(Some(self), result)
-                            .add_product(reflection::Product::new("actual filetype", actual_type)),
-                    )
-                } else {
-                    None
-                }
-            }
-            (true, Err(_)) => None,
-            (false, Err(err)) => Some(
-                reflection::Case::new(Some(self), false)
-                    .add_product(reflection::Product::new("error", err)),
-            ),
-        }
-    }
+    ) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl reflection::PredicateReflection for FileTypePredicate {
-    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> {
-        let params = vec![reflection::Parameter::new("follow", &self.follow)];
-        Box::new(params.into_iter())
-    }
+    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for FileTypePredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{} {} {}",
-            palette.var("var"),
-            palette.description("is"),
-            palette.expected(self.ft)
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures the path points to a file.
@@ -159,11 +159,11 @@ impl fmt::Display for FileTypePredicate {
 /// assert_eq!(false, predicate_fn.eval(Path::new("src")));
 /// assert_eq!(false, predicate_fn.eval(Path::new("non-existent-file.foo")));
 /// ```
-pub fn is_file() -> FileTypePredicate {
-    FileTypePredicate {
-        ft: FileType::File,
-        follow: false,
-    }
+pub fn is_file() -> FileTypePredicate { unreachable!() 
+
+
+
+
 }
 
 /// Creates a new `Predicate` that ensures the path points to a directory.
@@ -179,11 +179,11 @@ pub fn is_file() -> FileTypePredicate {
 /// assert_eq!(true, predicate_fn.eval(Path::new("src")));
 /// assert_eq!(false, predicate_fn.eval(Path::new("non-existent-file.foo")));
 /// ```
-pub fn is_dir() -> FileTypePredicate {
-    FileTypePredicate {
-        ft: FileType::Dir,
-        follow: false,
-    }
+pub fn is_dir() -> FileTypePredicate { unreachable!() 
+
+
+
+
 }
 
 /// Creates a new `Predicate` that ensures the path points to a symlink.
@@ -199,9 +199,9 @@ pub fn is_dir() -> FileTypePredicate {
 /// assert_eq!(false, predicate_fn.eval(Path::new("src")));
 /// assert_eq!(false, predicate_fn.eval(Path::new("non-existent-file.foo")));
 /// ```
-pub fn is_symlink() -> FileTypePredicate {
-    FileTypePredicate {
-        ft: FileType::Symlink,
-        follow: false,
-    }
+pub fn is_symlink() -> FileTypePredicate { unreachable!() 
+
+
+
+
 }

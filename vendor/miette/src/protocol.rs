@@ -23,50 +23,50 @@ pub trait Diagnostic: std::error::Error {
     /// in the toplevel crate's documentation for easy searching. Rust path
     /// format (`foo::bar::baz`) is recommended, but more classic codes like
     /// `E0123` or enums will work just fine.
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        None
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+}
 
     /// Diagnostic severity. This may be used by
     /// [`ReportHandler`](crate::ReportHandler)s to change the display format
     /// of this diagnostic.
     ///
     /// If `None`, reporters should treat this as [`Severity::Error`].
-    fn severity(&self) -> Option<Severity> {
-        None
-    }
+    fn severity(&self) -> Option<Severity> { unreachable!() 
+
+}
 
     /// Additional help text related to this `Diagnostic`. Do you have any
     /// advice for the poor soul who's just run into this issue?
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        None
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+}
 
     /// URL to visit for a more detailed explanation/help about this
     /// `Diagnostic`.
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        None
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+}
 
     /// Source code to apply this `Diagnostic`'s [`Diagnostic::labels`] to.
-    fn source_code(&self) -> Option<&dyn SourceCode> {
-        None
-    }
+    fn source_code(&self) -> Option<&dyn SourceCode> { unreachable!() 
+
+}
 
     /// Labels to apply to this `Diagnostic`'s [`Diagnostic::source_code`]
-    fn labels(&self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + '_>> {
-        None
-    }
+    fn labels(&self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + '_>> { unreachable!() 
+
+}
 
     /// Additional related `Diagnostic`s.
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        None
-    }
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
 
     /// The cause of the error.
-    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> {
-        None
-    }
+    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> { unreachable!() 
+
+}
 }
 
 macro_rules! box_impls {
@@ -94,82 +94,82 @@ box_impls! {
 impl<T: Diagnostic + Send + Sync + 'static> From<T>
     for Box<dyn Diagnostic + Send + Sync + 'static>
 {
-    fn from(diag: T) -> Self {
-        Box::new(diag)
-    }
+    fn from(diag: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Diagnostic + Send + Sync + 'static> From<T> for Box<dyn Diagnostic + Send + 'static> {
-    fn from(diag: T) -> Self {
-        Box::<dyn Diagnostic + Send + Sync>::from(diag)
-    }
+    fn from(diag: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Diagnostic + Send + Sync + 'static> From<T> for Box<dyn Diagnostic + 'static> {
-    fn from(diag: T) -> Self {
-        Box::<dyn Diagnostic + Send + Sync>::from(diag)
-    }
+    fn from(diag: T) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for Box<dyn Diagnostic> {
-    fn from(s: &str) -> Self {
-        From::from(String::from(s))
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&str> for Box<dyn Diagnostic + Send + Sync + 'a> {
-    fn from(s: &str) -> Self {
-        From::from(String::from(s))
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Box<dyn Diagnostic> {
-    fn from(s: String) -> Self {
-        let err1: Box<dyn Diagnostic + Send + Sync> = From::from(s);
-        let err2: Box<dyn Diagnostic> = err1;
-        err2
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<String> for Box<dyn Diagnostic + Send + Sync> {
-    fn from(s: String) -> Self {
-        struct StringError(String);
+    fn from(s: String) -> Self { unreachable!() 
 
-        impl std::error::Error for StringError {}
-        impl Diagnostic for StringError {}
 
-        impl Display for StringError {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                Display::fmt(&self.0, f)
-            }
-        }
 
-        // Purposefully skip printing "StringError(..)"
-        impl fmt::Debug for StringError {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                fmt::Debug::fmt(&self.0, f)
-            }
-        }
 
-        Box::new(StringError(s))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Box<dyn std::error::Error + Send + Sync>> for Box<dyn Diagnostic + Send + Sync> {
-    fn from(s: Box<dyn std::error::Error + Send + Sync>) -> Self {
-        #[derive(thiserror::Error)]
-        #[error(transparent)]
-        struct BoxedDiagnostic(Box<dyn std::error::Error + Send + Sync>);
-        impl fmt::Debug for BoxedDiagnostic {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                fmt::Debug::fmt(&self.0, f)
-            }
-        }
+    fn from(s: Box<dyn std::error::Error + Send + Sync>) -> Self { unreachable!() 
 
-        impl Diagnostic for BoxedDiagnostic {}
 
-        Box::new(BoxedDiagnostic(s))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /**
@@ -190,9 +190,9 @@ pub enum Severity {
 }
 
 impl Default for Severity {
-    fn default() -> Self {
-        Severity::Error
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -261,12 +261,12 @@ impl LabeledSpan {
     }
 
     /// Makes a new labeled span using an existing span.
-    pub fn new_with_span(label: Option<String>, span: impl Into<SourceSpan>) -> Self {
-        Self {
-            label,
-            span: span.into(),
-        }
-    }
+    pub fn new_with_span(label: Option<String>, span: impl Into<SourceSpan>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Makes a new label at specified span
     ///
@@ -281,9 +281,9 @@ impl LabeledSpan {
     ///     LabeledSpan::new(Some("should be Rust".to_string()), 0, 3)
     /// )
     /// ```
-    pub fn at(span: impl Into<SourceSpan>, label: impl Into<String>) -> Self {
-        Self::new_with_span(Some(label.into()), span)
-    }
+    pub fn at(span: impl Into<SourceSpan>, label: impl Into<String>) -> Self { unreachable!() 
+
+}
 
     /// Makes a new label that points at a specific offset.
     ///
@@ -298,9 +298,9 @@ impl LabeledSpan {
     ///     LabeledSpan::new(Some("expected a closing parenthesis".to_string()), 4, 0)
     /// )
     /// ```
-    pub fn at_offset(offset: ByteOffset, label: impl Into<String>) -> Self {
-        Self::new(Some(label.into()), offset, 0)
-    }
+    pub fn at_offset(offset: ByteOffset, label: impl Into<String>) -> Self { unreachable!() 
+
+}
 
     /// Makes a new label without text, that underlines a specific span.
     ///
@@ -312,14 +312,14 @@ impl LabeledSpan {
     /// let label = LabeledSpan::underline(12..16);
     /// assert_eq!(label, LabeledSpan::new(None, 12, 4))
     /// ```
-    pub fn underline(span: impl Into<SourceSpan>) -> Self {
-        Self::new_with_span(None, span)
-    }
+    pub fn underline(span: impl Into<SourceSpan>) -> Self { unreachable!() 
+
+}
 
     /// Gets the (optional) label string for this `LabeledSpan`.
-    pub fn label(&self) -> Option<&str> {
-        self.label.as_deref()
-    }
+    pub fn label(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns a reference to the inner [`SourceSpan`].
     pub const fn inner(&self) -> &SourceSpan {
@@ -400,9 +400,9 @@ pub trait SpanContents<'a> {
     /// [`SourceSpan`] representing the span covered by this `SpanContents`.
     fn span(&self) -> &SourceSpan;
     /// An optional (file?) name for the container of this `SpanContents`.
-    fn name(&self) -> Option<&str> {
-        None
-    }
+    fn name(&self) -> Option<&str> { unreachable!() 
+
+}
     /// The 0-indexed line in the associated [`SourceCode`] where the data
     /// begins.
     fn line(&self) -> usize;
@@ -472,24 +472,24 @@ impl<'a> MietteSpanContents<'a> {
 }
 
 impl<'a> SpanContents<'a> for MietteSpanContents<'a> {
-    fn data(&self) -> &'a [u8] {
-        self.data
-    }
-    fn span(&self) -> &SourceSpan {
-        &self.span
-    }
-    fn line(&self) -> usize {
-        self.line
-    }
-    fn column(&self) -> usize {
-        self.column
-    }
-    fn line_count(&self) -> usize {
-        self.line_count
-    }
-    fn name(&self) -> Option<&str> {
-        self.name.as_deref()
-    }
+    fn data(&self) -> &'a [u8] { unreachable!() 
+
+}
+    fn span(&self) -> &SourceSpan { unreachable!() 
+
+}
+    fn line(&self) -> usize { unreachable!() 
+
+}
+    fn column(&self) -> usize { unreachable!() 
+
+}
+    fn line_count(&self) -> usize { unreachable!() 
+
+}
+    fn name(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 /// Span within a [`SourceCode`]
@@ -529,42 +529,42 @@ impl SourceSpan {
 }
 
 impl From<(ByteOffset, usize)> for SourceSpan {
-    fn from((start, len): (ByteOffset, usize)) -> Self {
-        Self {
-            offset: start.into(),
-            length: len,
-        }
-    }
+    fn from((start, len): (ByteOffset, usize)) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<(SourceOffset, SourceOffset)> for SourceSpan {
-    fn from((start, len): (SourceOffset, SourceOffset)) -> Self {
-        Self::new(start, len)
-    }
+    fn from((start, len): (SourceOffset, SourceOffset)) -> Self { unreachable!() 
+
+}
 }
 
 impl From<std::ops::Range<ByteOffset>> for SourceSpan {
-    fn from(range: std::ops::Range<ByteOffset>) -> Self {
-        Self {
-            offset: range.start.into(),
-            length: range.len(),
-        }
-    }
+    fn from(range: std::ops::Range<ByteOffset>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<SourceOffset> for SourceSpan {
-    fn from(offset: SourceOffset) -> Self {
-        Self { offset, length: 0 }
-    }
+    fn from(offset: SourceOffset) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ByteOffset> for SourceSpan {
-    fn from(offset: ByteOffset) -> Self {
-        Self {
-            offset: offset.into(),
-            length: 0,
-        }
-    }
+    fn from(offset: ByteOffset) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -610,25 +610,25 @@ impl SourceOffset {
     ///
     /// This function is infallible: Giving an out-of-range line/column pair
     /// will return the offset of the last byte in the source.
-    pub fn from_location(source: impl AsRef<str>, loc_line: usize, loc_col: usize) -> Self {
-        let mut line = 0usize;
-        let mut col = 0usize;
-        let mut offset = 0usize;
-        for char in source.as_ref().chars() {
-            if line + 1 >= loc_line && col + 1 >= loc_col {
-                break;
-            }
-            if char == '\n' {
-                col = 0;
-                line += 1;
-            } else {
-                col += 1;
-            }
-            offset += char.len_utf8();
-        }
+    pub fn from_location(source: impl AsRef<str>, loc_line: usize, loc_col: usize) -> Self { unreachable!() 
 
-        SourceOffset(offset)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an offset for the _file_ location of wherever this function is
     /// called. If you want to get _that_ caller's location, mark this
@@ -642,20 +642,20 @@ impl SourceOffset {
     /// you're shipping binaries for your application, you'll want to ignore
     /// the Err case or otherwise report it.
     #[track_caller]
-    pub fn from_current_location() -> Result<(String, Self), MietteError> {
-        let loc = Location::caller();
-        Ok((
-            loc.file().into(),
-            fs::read_to_string(loc.file())
-                .map(|txt| Self::from_location(txt, loc.line() as usize, loc.column() as usize))?,
-        ))
-    }
+    pub fn from_current_location() -> Result<(String, Self), MietteError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<ByteOffset> for SourceOffset {
-    fn from(bytes: ByteOffset) -> Self {
-        SourceOffset(bytes)
-    }
+    fn from(bytes: ByteOffset) -> Self { unreachable!() 
+
+}
 }
 
 #[test]

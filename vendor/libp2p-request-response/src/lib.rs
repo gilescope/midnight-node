@@ -186,19 +186,19 @@ pub enum OutboundFailure {
 }
 
 impl fmt::Display for OutboundFailure {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            OutboundFailure::DialFailure => write!(f, "Failed to dial the requested peer"),
-            OutboundFailure::Timeout => write!(f, "Timeout while waiting for a response"),
-            OutboundFailure::ConnectionClosed => {
-                write!(f, "Connection was closed before a response was received")
-            }
-            OutboundFailure::UnsupportedProtocols => {
-                write!(f, "The remote supports none of the requested protocols")
-            }
-            OutboundFailure::Io(e) => write!(f, "IO error on outbound stream: {e}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for OutboundFailure {}
@@ -226,25 +226,25 @@ pub enum InboundFailure {
 }
 
 impl fmt::Display for InboundFailure {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            InboundFailure::Timeout => {
-                write!(f, "Timeout while receiving request or sending response")
-            }
-            InboundFailure::ConnectionClosed => {
-                write!(f, "Connection was closed before a response could be sent")
-            }
-            InboundFailure::UnsupportedProtocols => write!(
-                f,
-                "The local peer supports none of the protocols requested by the remote"
-            ),
-            InboundFailure::ResponseOmission => write!(
-                f,
-                "The response channel was dropped without sending a response to the remote"
-            ),
-            InboundFailure::Io(e) => write!(f, "IO error on inbound stream: {e}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for InboundFailure {}
@@ -265,9 +265,9 @@ impl<TResponse> ResponseChannel<TResponse> {
     ///
     /// If the response channel is no longer open then the inbound
     /// request timed out waiting for the response.
-    pub fn is_open(&self) -> bool {
-        !self.sender.is_canceled()
-    }
+    pub fn is_open(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The ID of an inbound request.
@@ -291,9 +291,9 @@ impl fmt::Display for InboundRequestId {
 pub struct OutboundRequestId(u64);
 
 impl fmt::Display for OutboundRequestId {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The configuration for a `Behaviour` protocol.
@@ -315,10 +315,10 @@ impl Default for Config {
 impl Config {
     /// Sets the timeout for inbound and outbound requests.
     #[deprecated(note = "Use `Config::with_request_timeout` for one-liner constructions.")]
-    pub fn set_request_timeout(&mut self, v: Duration) -> &mut Self {
-        self.request_timeout = v;
-        self
-    }
+    pub fn set_request_timeout(&mut self, v: Duration) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the timeout for inbound and outbound requests.
     pub fn with_request_timeout(mut self, v: Duration) -> Self {
@@ -327,10 +327,10 @@ impl Config {
     }
 
     /// Sets the upper bound for the number of concurrent inbound + outbound streams.
-    pub fn with_max_concurrent_streams(mut self, num_streams: usize) -> Self {
-        self.max_concurrent_streams = num_streams;
-        self
-    }
+    pub fn with_max_concurrent_streams(mut self, num_streams: usize) -> Self { unreachable!() 
+
+
+}
 }
 
 /// A request/response protocol for some message codec.
@@ -371,9 +371,9 @@ where
     pub fn new<I>(protocols: I, cfg: Config) -> Self
     where
         I: IntoIterator<Item = (TCodec::Protocol, ProtocolSupport)>,
-    {
-        Self::with_codec(TCodec::default(), protocols, cfg)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<TCodec> Behaviour<TCodec>
@@ -471,15 +471,15 @@ where
     /// Returns true if the address was added, false otherwise (i.e. if the
     /// address is already in the list).
     #[deprecated(note = "Use `Swarm::add_peer_address` instead.")]
-    pub fn add_address(&mut self, peer: &PeerId, address: Multiaddr) -> bool {
-        self.addresses.add(*peer, address)
-    }
+    pub fn add_address(&mut self, peer: &PeerId, address: Multiaddr) -> bool { unreachable!() 
+
+}
 
     /// Removes an address of a peer previously added via [`Behaviour::add_address`].
     #[deprecated(note = "Will be removed with the next breaking release and won't be replaced.")]
-    pub fn remove_address(&mut self, peer: &PeerId, address: &Multiaddr) {
-        self.addresses.remove(peer, address);
-    }
+    pub fn remove_address(&mut self, peer: &PeerId, address: &Multiaddr) { unreachable!() 
+
+}
 
     /// Checks whether a peer is currently connected.
     pub fn is_connected(&self, peer: &PeerId) -> bool {
@@ -493,38 +493,38 @@ where
     /// Checks whether an outbound request to the peer with the provided
     /// [`PeerId`] initiated by [`Behaviour::send_request`] is still
     /// pending, i.e. waiting for a response.
-    pub fn is_pending_outbound(&self, peer: &PeerId, request_id: &OutboundRequestId) -> bool {
-        // Check if request is already sent on established connection.
-        let est_conn = self
-            .connected
-            .get(peer)
-            .map(|cs| {
-                cs.iter()
-                    .any(|c| c.pending_outbound_responses.contains(request_id))
-            })
-            .unwrap_or(false);
-        // Check if request is still pending to be sent.
-        let pen_conn = self
-            .pending_outbound_requests
-            .get(peer)
-            .map(|rps| rps.iter().any(|rp| rp.request_id == *request_id))
-            .unwrap_or(false);
+    pub fn is_pending_outbound(&self, peer: &PeerId, request_id: &OutboundRequestId) -> bool { unreachable!() 
 
-        est_conn || pen_conn
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks whether an inbound request from the peer with the provided
     /// [`PeerId`] is still pending, i.e. waiting for a response by the local
     /// node through [`Behaviour::send_response`].
-    pub fn is_pending_inbound(&self, peer: &PeerId, request_id: &InboundRequestId) -> bool {
-        self.connected
-            .get(peer)
-            .map(|cs| {
-                cs.iter()
-                    .any(|c| c.pending_inbound_responses.contains(request_id))
-            })
-            .unwrap_or(false)
-    }
+    pub fn is_pending_inbound(&self, peer: &PeerId, request_id: &InboundRequestId) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the next outbound request ID.
     fn next_outbound_request_id(&mut self) -> OutboundRequestId {
@@ -749,22 +749,22 @@ where
         maybe_peer: Option<PeerId>,
         _addresses: &[Multiaddr],
         _effective_role: Endpoint,
-    ) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-        let peer = match maybe_peer {
-            None => return Ok(vec![]),
-            Some(peer) => peer,
-        };
+    ) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
 
-        let mut addresses = Vec::new();
-        if let Some(connections) = self.connected.get(&peer) {
-            addresses.extend(connections.iter().filter_map(|c| c.remote_address.clone()))
-        }
 
-        let cached_addrs = self.addresses.get(&peer);
-        addresses.extend(cached_addrs);
 
-        Ok(addresses)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn handle_established_outbound_connection(
         &mut self,

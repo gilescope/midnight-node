@@ -99,11 +99,11 @@ impl PartialOrd for Metadata {
 }
 
 impl PartialEq for Metadata {
-    fn eq(&self, other: &Self) -> bool {
-        self.statics == other.statics
-            && self.dynamics == other.dynamics
-            && self.wildcards == other.wildcards
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// Router parameters.
@@ -126,35 +126,35 @@ impl Params {
     }
 
     /// Find a param by name in `Params`.
-    pub fn find(&self, key: &str) -> Option<&str> {
-        self.map.get(key).map(|s| &s[..])
-    }
+    pub fn find(&self, key: &str) -> Option<&str> { unreachable!() 
+
+}
 
     /// Iterate over all named params.
     ///
     /// This will return all named params and named wildcards.
-    pub fn iter(&self) -> Iter<'_> {
-        Iter(self.map.iter())
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+}
 }
 
 impl Index<&str> for Params {
     type Output = String;
-    fn index(&self, index: &str) -> &String {
-        match self.map.get(index) {
-            None => panic!("params[{}] did not exist", index),
-            Some(s) => s,
-        }
-    }
+    fn index(&self, index: &str) -> &String { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> IntoIterator for &'a Params {
     type IntoIter = Iter<'a>;
     type Item = (&'a str, &'a str);
 
-    fn into_iter(self) -> Iter<'a> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a> { unreachable!() 
+
+}
 }
 
 /// An iterator over `Params`.
@@ -165,13 +165,13 @@ impl<'a> Iterator for Iter<'a> {
     type Item = (&'a str, &'a str);
 
     #[inline]
-    fn next(&mut self) -> Option<(&'a str, &'a str)> {
-        self.0.next().map(|(k, v)| (&**k, &**v))
-    }
+    fn next(&mut self) -> Option<(&'a str, &'a str)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// The result of a successful match returned by `Router::recognize`.
@@ -195,19 +195,19 @@ impl<T> Match<T> {
     }
 
     /// Get a mutable handle to the handler.
-    pub fn handler_mut(&mut self) -> &mut T {
-        &mut self.handler
-    }
+    pub fn handler_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get a handle to the params.
-    pub fn params(&self) -> &Params {
-        &self.params
-    }
+    pub fn params(&self) -> &Params { unreachable!() 
+
+}
 
     /// Get a mutable handle to the params.
-    pub fn params_mut(&mut self) -> &mut Params {
-        &mut self.params
-    }
+    pub fn params_mut(&mut self) -> &mut Params { unreachable!() 
+
+}
 }
 
 /// Recognizes URL patterns with support for dynamic and wildcard segments.
@@ -315,9 +315,9 @@ impl<T> Router<T> {
 }
 
 impl<T> Default for Router<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 fn process_static_segment<T>(segment: &str, nfa: &mut NFA<T>, mut state: usize) -> usize {

@@ -130,9 +130,9 @@ pub(crate) struct SubscriptionHandleInner {
 }
 
 impl SubscriptionHandleInner {
-	pub(crate) fn new() -> Self {
-		Self { active_filter_ids: HashSet::new(), next_filter_id: 0 }
-	}
+	pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl SubscriptionHandle {
@@ -140,60 +140,60 @@ impl SubscriptionHandle {
 	pub fn add_filter(
 		&self,
 		filter: OptimizedTopicFilter,
-	) -> std::result::Result<FilterId, AddFilterError> {
-		let mut inner = self.inner.lock();
-		if inner.active_filter_ids.len() >= MAX_FILTERS_PER_SUBSCRIPTION {
-			return Err(AddFilterError::LimitReached);
-		}
+	) -> std::result::Result<FilterId, AddFilterError> { unreachable!() 
 
-		let filter_id = FilterId::new(inner.next_filter_id);
-		let sub_id = self.sub_id;
 
-		let (result_tx, result_rx) = async_channel::bounded(1);
-		let mut result_tx = Some(result_tx);
-		let Some(_watermark) = self
-			.snapshot_provider
-			.register_replay(&mut |watermark| {
-				let result_tx =
-					result_tx.take().expect("register_replay invokes enqueue at most once; qed");
-				self.matchers
-					.try_send_by_seq_id(
-						sub_id,
-						MatcherMessage::RegisterFilter {
-							sub_id,
-							filter_id,
-							filter: filter.clone(),
-							watermark,
-							result_tx,
-						},
-					)
-					.is_ok()
-			})
-			.map_err(|_| AddFilterError::Stopped)?
-		else {
-			return Err(AddFilterError::Stopped);
-		};
-		match result_rx.recv_blocking() {
-			Ok(result) => result?,
-			Err(_) => return Err(AddFilterError::Stopped),
-		}
-		inner.next_filter_id = inner.next_filter_id.wrapping_add(1);
-		inner.active_filter_ids.insert(filter_id);
-		Ok(filter_id)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes a filter from this subscription
-	pub fn remove_filter(&self, filter_id: FilterId) -> bool {
-		let mut inner = self.inner.lock();
-		if !inner.active_filter_ids.remove(&filter_id) {
-			return false;
-		}
-		self.matchers.send_by_seq_id(
-			self.sub_id,
-			MatcherMessage::RemoveFilter { sub_id: self.sub_id, filter_id },
-		);
-		true
-	}
+	pub fn remove_filter(&self, filter_id: FilterId) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct PendingReplay {
@@ -210,95 +210,95 @@ pub(crate) struct MultiFilterSubscriptionState {
 }
 
 impl MultiFilterSubscriptionState {
-	pub(crate) fn new() -> Self {
-		Self { pending_replays: VecDeque::new(), stopped: false, stop_emitted: false }
-	}
+	pub(crate) fn new() -> Self { unreachable!() 
+
+}
 
 	fn record_filter_added(
 		&mut self,
 		filter_id: FilterId,
 		filter: OptimizedTopicFilter,
 		watermark: u64,
-	) {
-		self.pending_replays
-			.push_back(PendingReplay { filter_id, filter, cursor: 0, watermark });
-	}
+	) { unreachable!() 
 
-	fn record_filter_removed(&mut self, filter_id: FilterId) {
-		self.pending_replays.retain(|replay| replay.filter_id != filter_id);
-	}
+
+}
+
+	fn record_filter_removed(&mut self, filter_id: FilterId) { unreachable!() 
+
+}
 
 	fn next_event(
 		&mut self,
 		snapshot_provider: &dyn ReplaySnapshotProvider,
-	) -> Option<MultiFilterSubscriptionEvent> {
-		if !self.stopped {
-			if let Some(event) = self.next_replay_event(snapshot_provider) {
-				return Some(event);
-			}
-		}
+	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
 
-		if self.stopped && !self.stop_emitted {
-			self.stop_emitted = true;
-			return Some(MultiFilterSubscriptionEvent::Stop);
-		}
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn next_replay_event(
 		&mut self,
 		snapshot_provider: &dyn ReplaySnapshotProvider,
-	) -> Option<MultiFilterSubscriptionEvent> {
-		let replay = self.pending_replays.front_mut()?;
-		let filter_id = replay.filter_id;
-		if replay.cursor >= replay.watermark {
-			self.pending_replays.pop_front();
-			return Some(MultiFilterSubscriptionEvent::ReplayDone { filter_id });
-		}
-		let batch =
-			match snapshot_provider.replay_batch(&replay.filter, replay.cursor, replay.watermark) {
-				Ok(batch) => batch,
-				Err(e) => {
-					log::error!(
-						target: LOG_TARGET,
-						"Stopping subscription: replaying filter {:?} from {} failed: {:?}",
-						filter_id,
-						replay.cursor,
-						e
-					);
-					self.stopped = true;
-					return None;
-				},
-			};
-		replay.cursor = batch.cursor;
-		if batch.done && batch.statements.is_empty() {
-			self.pending_replays.pop_front();
-			return Some(MultiFilterSubscriptionEvent::ReplayDone { filter_id });
-		}
-		Some(MultiFilterSubscriptionEvent::ReplayStatements {
-			filter_id,
-			statements: batch.statements,
-		})
-	}
+	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn new_statement_event(
 		&mut self,
 		hash: sp_statement_store::Hash,
 		encoded: Vec<u8>,
 		filter_ids: &HashSet<FilterId>,
-	) -> Option<MultiFilterSubscriptionEvent> {
-		let matched_filter_ids: Vec<FilterId> = filter_ids.iter().copied().collect();
+	) -> Option<MultiFilterSubscriptionEvent> { unreachable!() 
 
-		if matched_filter_ids.is_empty() {
-			return None;
-		}
 
-		Some(MultiFilterSubscriptionEvent::NewStatement(LiveStatementEvent {
-			hash,
-			encoded,
-			matched_filter_ids,
-		}))
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Event emitted by a multi-filter subscription
@@ -335,16 +335,16 @@ impl Stream for MultiFilterEventStream {
 	fn poll_next(
 		self: std::pin::Pin<&mut Self>,
 		cx: &mut std::task::Context<'_>,
-	) -> std::task::Poll<Option<Self::Item>> {
-		self.get_mut().rx.poll_next_unpin(cx)
-	}
+	) -> std::task::Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl Drop for MultiFilterEventStream {
-	fn drop(&mut self) {
-		self.matchers
-			.send_by_seq_id(self.sub_id, MatcherMessage::Unsubscribe(self.sub_id));
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 /// Messages sent to matcher tasks.
@@ -389,139 +389,139 @@ impl SubscriptionsHandle {
 	pub(crate) fn new(
 		task_spawner: Box<dyn SpawnNamed>,
 		num_matcher_workers: usize,
-	) -> SubscriptionsHandle {
-		let mut subscriptions_matchers_senders = Vec::with_capacity(num_matcher_workers);
+	) -> SubscriptionsHandle { unreachable!() 
 
-		for task in 0..num_matcher_workers {
-			let (subscription_matcher_sender, subscription_matcher_receiver) =
-				async_channel::bounded(MATCHERS_TASK_CHANNEL_BUFFER_SIZE);
-			subscriptions_matchers_senders.push(subscription_matcher_sender);
-			task_spawner.spawn_blocking(
-				"statement-store-subscription-filters",
-				Some("statement-store"),
-				Box::pin(async move {
-					let mut subscriptions = SubscriptionsInfo::new();
-					log::debug!(
-						target: LOG_TARGET,
-						"Started statement subscription matcher task: {task}"
-					);
-					loop {
-						let res = subscription_matcher_receiver.recv().await;
-						match res {
-							Ok(MatcherMessage::NewStatement(seq, statement)) => {
-								subscriptions.notify_matching_filters(seq, &statement);
-							},
-							Ok(MatcherMessage::Subscribe { info, tx }) => {
-								subscriptions.subscribe(info, tx);
-							},
-							Ok(MatcherMessage::SubscribeEmpty {
-								seq_id,
-								snapshot_provider,
-								tx,
-							}) => {
-								subscriptions.subscribe_empty(seq_id, snapshot_provider, tx);
-							},
-							Ok(MatcherMessage::RegisterFilter {
-								sub_id,
-								filter_id,
-								filter,
-								watermark,
-								result_tx,
-							}) => {
-								let result = subscriptions
-									.register_filter(sub_id, filter_id, filter, watermark);
-								let registered = result.is_ok();
-								let _ = result_tx.try_send(result);
-								if registered {
-									subscriptions.drain_ready_events(sub_id);
-								}
-							},
-							Ok(MatcherMessage::RemoveFilter { sub_id, filter_id }) => {
-								subscriptions.remove_filter(sub_id, filter_id);
-							},
-							Ok(MatcherMessage::Unsubscribe(seq_id)) => {
-								subscriptions.unsubscribe(seq_id);
-							},
-							Err(_) => {
-								// Expected when the subscription manager is dropped at shutdown.
-								log::debug!(
-									target: LOG_TARGET,
-									"Statement subscription matcher channel closed: {task}"
-								);
-								break;
-							},
-						};
-					}
-				}),
-			);
-		}
-		SubscriptionsHandle {
-			id_sequence: AtomicU64::new(0),
-			matchers: SubscriptionsMatchersHandlers::new(subscriptions_matchers_senders),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Generate the next unique subscription ID.
-	fn next_id(&self) -> SeqID {
-		let id = self.id_sequence.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-		SeqID::from(id)
-	}
+	fn next_id(&self) -> SeqID { unreachable!() 
+
+
+}
 
 	/// Subscribe to statements matching the topic filter.
 	pub(crate) fn subscribe(
 		&self,
 		topic_filter: OptimizedTopicFilter,
 		watermark: u64,
-	) -> (async_channel::Sender<StatementEvent>, SubscriptionStatementsStream) {
-		let next_id = self.next_id();
-		let (tx, rx) = async_channel::bounded(SUBSCRIPTION_BUFFER_SIZE);
-		let subscription_info = IndexedSubscription {
-			topic_filter: topic_filter.clone(),
-			seq_id: next_id,
-			filter_key: SubscriptionFilterKey::Fixed,
-			watermark,
-		};
-		let subscription_tx = tx.clone();
+	) -> (async_channel::Sender<StatementEvent>, SubscriptionStatementsStream) { unreachable!() 
 
-		let result = (
-			tx,
-			SubscriptionStatementsStream {
-				rx,
-				sub_id: subscription_info.seq_id,
-				matchers: self.matchers.clone(),
-			},
-		);
 
-		self.matchers.send_by_seq_id(
-			subscription_info.seq_id,
-			MatcherMessage::Subscribe { info: subscription_info, tx: subscription_tx },
-		);
-		result
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub(crate) fn subscribe_empty(
 		&self,
 		snapshot_provider: Arc<dyn ReplaySnapshotProvider>,
-	) -> (SeqID, MultiFilterEventStream) {
-		let sub_id = self.next_id();
-		let (tx, rx) =
-			async_channel::bounded(SUBSCRIPTION_BUFFER_SIZE + STOP_RESERVE_CHANNEL_SLOTS);
-		self.matchers.send_by_seq_id(
-			sub_id,
-			MatcherMessage::SubscribeEmpty { seq_id: sub_id, snapshot_provider, tx },
-		);
+	) -> (SeqID, MultiFilterEventStream) { unreachable!() 
 
-		let stream = MultiFilterEventStream { sub_id, matchers: self.matchers.clone(), rx };
-		(sub_id, stream)
-	}
 
-	pub(crate) fn notify(&self, seq: u64, statement: Statement) {
-		self.matchers.send_all(seq, statement);
-	}
 
-	pub(crate) fn matchers(&self) -> SubscriptionsMatchersHandlers {
-		self.matchers.clone()
-	}
+
+
+
+
+
+
+
+}
+
+	pub(crate) fn notify(&self, seq: u64, statement: Statement) { unreachable!() 
+
+}
+
+	pub(crate) fn matchers(&self) -> SubscriptionsMatchersHandlers { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
@@ -598,44 +598,44 @@ struct IndexedSubscription {
 }
 
 impl SubscriptionsInfo {
-	fn new() -> SubscriptionsInfo {
-		SubscriptionsInfo {
-			subscriptions_match_all_by_topic: HashMap::new(),
-			subscriptions_match_any_by_topic: HashMap::new(),
-			subscriptions_any: HashMap::new(),
-			by_sub_id: HashMap::new(),
-		}
-	}
+	fn new() -> SubscriptionsInfo { unreachable!() 
+
+
+
+
+
+
+}
 
 	// Subscribe a new subscription.
 	fn subscribe(
 		&mut self,
 		subscription_info: IndexedSubscription,
 		tx: async_channel::Sender<StatementEvent>,
-	) {
-		self.by_sub_id.insert(
-			subscription_info.seq_id,
-			SubscriptionRecord::SingleFilter { tx, filter: subscription_info.topic_filter.clone() },
-		);
-		self.index_filter(subscription_info);
-	}
+	) { unreachable!() 
+
+
+
+
+
+}
 
 	fn subscribe_empty(
 		&mut self,
 		seq_id: SeqID,
 		snapshot_provider: Arc<dyn ReplaySnapshotProvider>,
 		tx: async_channel::Sender<MultiFilterSubscriptionEvent>,
-	) {
-		self.by_sub_id.insert(
-			seq_id,
-			SubscriptionRecord::MultiFilter {
-				filters: HashMap::new(),
-				state: MultiFilterSubscriptionState::new(),
-				tx,
-				snapshot_provider,
-			},
-		);
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	fn add_filter(
@@ -655,25 +655,25 @@ impl SubscriptionsInfo {
 		filter_id: FilterId,
 		filter: OptimizedTopicFilter,
 		watermark: u64,
-	) -> std::result::Result<(), AddFilterError> {
-		let Some(SubscriptionRecord::MultiFilter { filters, .. }) = self.by_sub_id.get(&sub_id)
-		else {
-			return Err(AddFilterError::Stopped);
-		};
-		if filters.contains_key(&filter_id) {
-			return Err(AddFilterError::Stopped);
-		}
-		let output_closed = matches!(
-			self.by_sub_id.get(&sub_id),
-			Some(SubscriptionRecord::MultiFilter { tx, .. }) if tx.is_closed()
-		);
-		if output_closed {
-			self.unsubscribe(sub_id);
-			return Err(AddFilterError::Stopped);
-		}
-		self.add_filter_with_cursor(sub_id, filter_id, filter, watermark);
-		Ok(())
-	}
+	) -> std::result::Result<(), AddFilterError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn add_filter_with_cursor(
 		&mut self,
@@ -681,102 +681,102 @@ impl SubscriptionsInfo {
 		filter_id: FilterId,
 		filter: OptimizedTopicFilter,
 		watermark: u64,
-	) {
-		let filter_key = SubscriptionFilterKey::Dynamic(filter_id);
-		{
-			let Some(SubscriptionRecord::MultiFilter { filters, state, .. }) =
-				self.by_sub_id.get_mut(&sub_id)
-			else {
-				return;
-			};
+	) { unreachable!() 
 
-			let Entry::Vacant(entry) = filters.entry(filter_id) else {
-				return;
-			};
-			entry.insert(filter.clone());
-			state.record_filter_added(filter_id, filter.clone(), watermark);
-		}
-		self.index_filter(IndexedSubscription {
-			topic_filter: filter,
-			seq_id: sub_id,
-			filter_key,
-			watermark,
-		});
-	}
 
-	fn remove_filter(&mut self, sub_id: SeqID, filter_id: FilterId) {
-		let Some(record) = self.by_sub_id.get_mut(&sub_id) else {
-			return;
-		};
-		let SubscriptionRecord::MultiFilter { filters, state, .. } = record else {
-			return;
-		};
-		let Some(filter) = filters.remove(&filter_id) else {
-			return;
-		};
-		state.record_filter_removed(filter_id);
-		self.remove_indexed_filter(sub_id, SubscriptionFilterKey::Dynamic(filter_id), &filter);
-		self.drain_ready_events(sub_id);
-	}
 
-	fn send_stop(tx: &async_channel::Sender<MultiFilterSubscriptionEvent>) {
-		let _ = tx.try_send(MultiFilterSubscriptionEvent::Stop);
-		tx.close();
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn remove_filter(&mut self, sub_id: SeqID, filter_id: FilterId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn send_stop(tx: &async_channel::Sender<MultiFilterSubscriptionEvent>) { unreachable!() 
+
+
+}
 
 	fn send_ready_event(
 		state: &mut MultiFilterSubscriptionState,
 		tx: &async_channel::Sender<MultiFilterSubscriptionEvent>,
 		event: MultiFilterSubscriptionEvent,
-	) -> ReadyEventDelivery {
-		if tx.is_closed() {
-			return ReadyEventDelivery::Closed;
-		}
-		if matches!(event, MultiFilterSubscriptionEvent::Stop) {
-			Self::send_stop(tx);
-			return ReadyEventDelivery::Stopped;
-		}
-		if tx.len() >= SUBSCRIPTION_BUFFER_SIZE {
-			state.stopped = true;
-			Self::send_stop(tx);
-			return ReadyEventDelivery::Stopped;
-		}
-		match tx.try_send(event) {
-			Ok(()) => ReadyEventDelivery::Continue,
-			Err(async_channel::TrySendError::Full(_)) => {
-				state.stopped = true;
-				Self::send_stop(tx);
-				ReadyEventDelivery::Stopped
-			},
-			Err(async_channel::TrySendError::Closed(_)) => ReadyEventDelivery::Closed,
-		}
-	}
+	) -> ReadyEventDelivery { unreachable!() 
 
-	fn drain_ready_events(&mut self, sub_id: SeqID) {
-		loop {
-			let result = {
-				let Some(record) = self.by_sub_id.get_mut(&sub_id) else {
-					return;
-				};
-				let SubscriptionRecord::MultiFilter { state, tx, snapshot_provider, .. } = record
-				else {
-					return;
-				};
-				let Some(event) = state.next_event(snapshot_provider.as_ref()) else {
-					return;
-				};
-				match Self::send_ready_event(state, tx, event) {
-					ReadyEventDelivery::Continue => Ok(()),
-					ReadyEventDelivery::Stopped => return,
-					ReadyEventDelivery::Closed => Err(()),
-				}
-			};
-			if result.is_err() {
-				self.unsubscribe(sub_id);
-				return;
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn drain_ready_events(&mut self, sub_id: SeqID) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Emit a live statement matched for a multi-filter subscription.
 	fn deliver_live_statement(
@@ -785,105 +785,105 @@ impl SubscriptionsInfo {
 		hash: sp_statement_store::Hash,
 		encoded: Vec<u8>,
 		matched_filter_ids: HashSet<FilterId>,
-	) {
-		let action = {
-			let Some(SubscriptionRecord::MultiFilter { state, tx, .. }) =
-				self.by_sub_id.get_mut(&sub_id)
-			else {
-				return;
-			};
+	) { unreachable!() 
 
-			match state.new_statement_event(hash, encoded, &matched_filter_ids) {
-				Some(event) => match Self::send_ready_event(state, tx, event) {
-					ReadyEventDelivery::Closed => PostLiveSendAction::Unsubscribe,
-					ReadyEventDelivery::Continue | ReadyEventDelivery::Stopped => {
-						PostLiveSendAction::None
-					},
-				},
-				None => PostLiveSendAction::None,
-			}
-		};
 
-		match action {
-			PostLiveSendAction::Unsubscribe => self.unsubscribe(sub_id),
-			PostLiveSendAction::None => {},
-		}
-	}
 
-	fn index_filter(&mut self, subscription_info: IndexedSubscription) {
-		let index_key = (subscription_info.seq_id, subscription_info.filter_key);
-		match &subscription_info.topic_filter {
-			OptimizedTopicFilter::Any => {
-				self.subscriptions_any.insert(index_key, subscription_info);
-			},
-			OptimizedTopicFilter::MatchAll(topics) => {
-				for topic in topics {
-					self.subscriptions_match_all_by_topic.entry(*topic).or_default()
-						[topics.len() - 1]
-						.insert(index_key, subscription_info.clone());
-				}
-			},
-			OptimizedTopicFilter::MatchAny(topics) => {
-				for topic in topics {
-					self.subscriptions_match_any_by_topic
-						.entry(*topic)
-						.or_default()
-						.insert(index_key, subscription_info.clone());
-				}
-			},
-		};
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn index_filter(&mut self, subscription_info: IndexedSubscription) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Deliver the statement at store sequence number `seq` to every matching subscription.
 	// Subscriptions and filters registered above `seq` are skipped: the statement predates them, so
 	// it is covered by the subscribe-time snapshot
 	// (`StatementStoreSubscriptionApi::subscribe_statement`) for a fixed filter, or by the
 	// admission-cursor replay (`ReplaySnapshotProvider::replay_batch`) for a dynamic one.
-	fn notify_matching_filters(&mut self, seq: u64, statement: &Statement) {
-		let mut matches = HashMap::new();
-		self.collect_match_all_subscribers(seq, statement, &mut matches);
-		self.collect_match_any_subscribers(seq, statement, &mut matches);
-		self.collect_any_subscribers(seq, &mut matches);
+	fn notify_matching_filters(&mut self, seq: u64, statement: &Statement) { unreachable!() 
 
-		let encoded = statement.encode();
-		let bytes_to_send: Bytes = encoded.clone().into();
-		let mut needs_unsubscribing = HashSet::new();
 
-		for (sub_id, matched) in matches {
-			match matched {
-				MatchedSubscription::Statements => {
-					let Some(SubscriptionRecord::SingleFilter { tx, .. }) =
-						self.by_sub_id.get(&sub_id)
-					else {
-						continue;
-					};
-					if let Err(err) = tx.try_send(StatementEvent::NewStatements {
-						statements: vec![bytes_to_send.clone()],
-						remaining: None,
-					}) {
-						log::debug!(
-							target: LOG_TARGET,
-							"Failed to send statement to subscriber {:?}: {:?} unsubscribing it", sub_id, err
-						);
-						needs_unsubscribing.insert(sub_id);
-					}
-				},
-				MatchedSubscription::Live(filter_ids) if !filter_ids.is_empty() => {
-					self.deliver_live_statement(
-						sub_id,
-						statement.hash(),
-						encoded.clone(),
-						filter_ids,
-					);
-				},
-				_ => {},
-			}
-		}
 
-		for sub_id in needs_unsubscribing {
-			self.unsubscribe(sub_id);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Record a subscription filter as matched, unless the statement's sequence number is below the
 	// watermark captured when it was registered (exactly-once delivery: such statements are covered
@@ -892,24 +892,24 @@ impl SubscriptionsInfo {
 		matches: &mut HashMap<SeqID, MatchedSubscription>,
 		subscription: &IndexedSubscription,
 		seq: u64,
-	) {
-		if seq < subscription.watermark {
-			return;
-		}
-		match subscription.filter_key {
-			SubscriptionFilterKey::Fixed => {
-				matches.entry(subscription.seq_id).or_insert(MatchedSubscription::Statements);
-			},
-			SubscriptionFilterKey::Dynamic(filter_id) => {
-				let entry = matches
-					.entry(subscription.seq_id)
-					.or_insert_with(|| MatchedSubscription::Live(HashSet::new()));
-				if let MatchedSubscription::Live(filter_ids) = entry {
-					filter_ids.insert(filter_id);
-				}
-			},
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Collect all subscribers with MatchAny filters that match the given statement.
 	fn collect_match_any_subscribers(
@@ -917,16 +917,16 @@ impl SubscriptionsInfo {
 		seq: u64,
 		statement: &Statement,
 		matches: &mut HashMap<SeqID, MatchedSubscription>,
-	) {
-		for statement_topic in statement.topics() {
-			if let Some(subscriptions) = self.subscriptions_match_any_by_topic.get(statement_topic)
-			{
-				for subscription in subscriptions.values() {
-					Self::record_match(matches, subscription, seq);
-				}
-			}
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	// Collect all subscribers with MatchAll filters that match the given statement.
 	fn collect_match_all_subscribers(
@@ -934,104 +934,104 @@ impl SubscriptionsInfo {
 		seq: u64,
 		statement: &Statement,
 		matches: &mut HashMap<SeqID, MatchedSubscription>,
-	) {
-		let num_topics = statement.topics().len();
+	) { unreachable!() 
 
-		// Check all combinations of topics in the statement to find matching subscriptions.
-		// This works well because the maximum allowed topics is small (MAX_TOPICS = 4).
-		for num_topics_to_check in 1..=num_topics {
-			for topics_combination in statement.topics().iter().combinations(num_topics_to_check) {
-				// Find the topic with the fewest subscriptions to minimize the number of checks.
-				let Some(Some(topic_with_fewest)) = topics_combination
-					.iter()
-					.map(|topic| self.subscriptions_match_all_by_topic.get(*topic))
-					.min_by_key(|subscriptions| {
-						subscriptions.map_or(0, |subscriptions_by_length| {
-							subscriptions_by_length[num_topics_to_check - 1].len()
-						})
-					})
-				else {
-					continue;
-				};
 
-				for subscription in topic_with_fewest[num_topics_to_check - 1]
-					.values()
-					.filter(|subscription| subscription.topic_filter.matches(statement))
-				{
-					Self::record_match(matches, subscription, seq);
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Collect all subscribers that don't filter by topic and want to receive all statements.
-	fn collect_any_subscribers(&self, seq: u64, matches: &mut HashMap<SeqID, MatchedSubscription>) {
-		for subscription in self.subscriptions_any.values() {
-			Self::record_match(matches, subscription, seq);
-		}
-	}
+	fn collect_any_subscribers(&self, seq: u64, matches: &mut HashMap<SeqID, MatchedSubscription>) { unreachable!() 
+
+
+
+}
 
 	// Unsubscribe a subscription by its ID.
-	fn unsubscribe(&mut self, id: SeqID) {
-		let Some(entry) = self.by_sub_id.remove(&id) else {
-			return;
-		};
+	fn unsubscribe(&mut self, id: SeqID) { unreachable!() 
 
-		match entry {
-			SubscriptionRecord::SingleFilter { filter, .. } => {
-				self.remove_indexed_filter(id, SubscriptionFilterKey::Fixed, &filter);
-			},
-			SubscriptionRecord::MultiFilter { filters, .. } => {
-				for (filter_id, filter) in filters {
-					self.remove_indexed_filter(
-						id,
-						SubscriptionFilterKey::Dynamic(filter_id),
-						&filter,
-					);
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn remove_indexed_filter(
 		&mut self,
 		id: SeqID,
 		filter_key: SubscriptionFilterKey,
 		filter: &OptimizedTopicFilter,
-	) {
-		let topics = match filter {
-			OptimizedTopicFilter::Any => {
-				self.subscriptions_any.remove(&(id, filter_key));
-				return;
-			},
-			OptimizedTopicFilter::MatchAll(topics) => topics,
-			OptimizedTopicFilter::MatchAny(topics) => topics,
-		};
+	) { unreachable!() 
 
-		// Remove subscription from relevant maps.
-		for topic in topics {
-			// Check MatchAny map.
-			if let Entry::Occupied(mut entry) = self.subscriptions_match_any_by_topic.entry(*topic)
-			{
-				entry.get_mut().remove(&(id, filter_key));
-				if entry.get().is_empty() {
-					entry.remove();
-				}
-			}
-			// Check MatchAll map.
-			if let Entry::Occupied(mut entry) = self.subscriptions_match_all_by_topic.entry(*topic)
-			{
-				for subscriptions in entry.get_mut().iter_mut() {
-					if subscriptions.remove(&(id, filter_key)).is_some() {
-						break;
-					}
-				}
-				if entry.get().iter().all(|s| s.is_empty()) {
-					entry.remove();
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Handlers to communicate with subscription matcher tasks.
@@ -1043,48 +1043,48 @@ pub struct SubscriptionsMatchersHandlers {
 
 impl SubscriptionsMatchersHandlers {
 	/// Create new SubscriptionsMatchersHandlers with the given matcher task senders.
-	fn new(matchers: Vec<async_channel::Sender<MatcherMessage>>) -> SubscriptionsMatchersHandlers {
-		SubscriptionsMatchersHandlers { matchers }
-	}
+	fn new(matchers: Vec<async_channel::Sender<MatcherMessage>>) -> SubscriptionsMatchersHandlers { unreachable!() 
+
+}
 
 	// Send a message to the matcher task responsible for the given subscription ID.
-	fn send_by_seq_id(&self, id: SeqID, message: MatcherMessage) {
-		// If matchers channels are full we backpressure the sender, in this case it will be the
-		// processing of new statements.
-		if let Err(err) = self.try_send_by_seq_id(id, message) {
-			log::error!(
-				target: LOG_TARGET,
-				"Failed to send statement to matcher task: {:?}", err
-			);
-		}
-	}
+	fn send_by_seq_id(&self, id: SeqID, message: MatcherMessage) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	fn try_send_by_seq_id(
 		&self,
 		id: SeqID,
 		message: MatcherMessage,
-	) -> std::result::Result<(), async_channel::TrySendError<MatcherMessage>> {
-		self.sender_by_seq_id(id).try_send(message)
-	}
+	) -> std::result::Result<(), async_channel::TrySendError<MatcherMessage>> { unreachable!() 
 
-	fn sender_by_seq_id(&self, id: SeqID) -> async_channel::Sender<MatcherMessage> {
-		let index: u64 = id.into();
-		self.matchers[index as usize % self.matchers.len()].clone()
-	}
+}
+
+	fn sender_by_seq_id(&self, id: SeqID) -> async_channel::Sender<MatcherMessage> { unreachable!() 
+
+
+}
 
 	// Send a new statement, tagged with its store sequence number, to all matcher tasks.
-	fn send_all(&self, seq: u64, statement: Statement) {
-		for sender in &self.matchers {
-			if let Err(err) =
-				sender.send_blocking(MatcherMessage::NewStatement(seq, statement.clone()))
-			{
-				log::error!(
-					target: LOG_TARGET,
-					"Failed to send message to matcher task: {:?}", err
-				);
-			}
-		}
-	}
+	fn send_all(&self, seq: u64, statement: Statement) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Stream of statements for a subscription.
@@ -1099,10 +1099,10 @@ pub struct SubscriptionStatementsStream {
 
 // When the stream is dropped, unsubscribe from the matchers.
 impl Drop for SubscriptionStatementsStream {
-	fn drop(&mut self) {
-		self.matchers
-			.send_by_seq_id(self.sub_id, MatcherMessage::Unsubscribe(self.sub_id));
-	}
+	fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl Stream for SubscriptionStatementsStream {
@@ -1111,9 +1111,9 @@ impl Stream for SubscriptionStatementsStream {
 	fn poll_next(
 		mut self: std::pin::Pin<&mut Self>,
 		cx: &mut std::task::Context<'_>,
-	) -> std::task::Poll<Option<Self::Item>> {
-		self.rx.poll_next_unpin(cx)
-	}
+	) -> std::task::Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

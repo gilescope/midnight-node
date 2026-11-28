@@ -148,25 +148,25 @@ impl AsciiByte {
     }
 
     #[inline]
-    pub(crate) fn from_decimal_digit(digit: u8) -> AsciiByte {
-        // Note: This code optimizes nicely with no branches.
-        match digit {
-            0 => AsciiByte::B48,
-            1 => AsciiByte::B49,
-            2 => AsciiByte::B50,
-            3 => AsciiByte::B51,
-            4 => AsciiByte::B52,
-            5 => AsciiByte::B53,
-            6 => AsciiByte::B54,
-            7 => AsciiByte::B55,
-            8 => AsciiByte::B56,
-            9 => AsciiByte::B57,
-            _ => {
-                debug_assert!(false, "not a single digit: {digit}");
-                AsciiByte::B32 // Space
-            }
-        }
-    }
+    pub(crate) fn from_decimal_digit(digit: u8) -> AsciiByte { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) const fn to_ascii_uppercase(self) -> Self {

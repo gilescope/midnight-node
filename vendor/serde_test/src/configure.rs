@@ -74,16 +74,16 @@ pub trait Configure {
     fn readable(self) -> Readable<Self>
     where
         Self: Sized,
-    {
-        Readable(self)
-    }
+    { unreachable!() 
+
+}
     /// Marks `self` as using `is_human_readable == false`
     fn compact(self) -> Compact<Self>
     where
         Self: Sized,
-    {
-        Compact(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Configure for T where T: ?Sized {}
@@ -96,9 +96,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(Readable(serializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for Compact<T>
@@ -109,9 +109,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(Compact(serializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserialize<'de> for Readable<T>
@@ -121,16 +121,16 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize(Readable(deserializer)).map(Readable)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_in_place<D>(deserializer: D, place: &mut Self) -> Result<(), D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize_in_place(Readable(deserializer), &mut place.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserialize<'de> for Compact<T>
@@ -140,16 +140,16 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize(Compact(deserializer)).map(Compact)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_in_place<D>(deserializer: D, place: &mut Self) -> Result<(), D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize_in_place(Compact(deserializer), &mut place.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> DeserializeSeed<'de> for Readable<T>
@@ -161,9 +161,9 @@ where
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        self.0.deserialize(Readable(deserializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> DeserializeSeed<'de> for Compact<T>
@@ -175,9 +175,9 @@ where
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        self.0.deserialize(Compact(deserializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! forward_method {

@@ -16,9 +16,9 @@ pub struct Row {
 }
 
 impl Row {
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add a cell to the row.
     ///
@@ -34,11 +34,11 @@ impl Row {
     /// let mut row = Row::new();
     /// row.add_cell(Cell::new("One"));
     /// ```
-    pub fn add_cell(&mut self, cell: Cell) -> &mut Self {
-        self.cells.push(cell);
+    pub fn add_cell(&mut self, cell: Cell) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Truncate content of cells which occupies more than X lines of space.
     ///
@@ -48,11 +48,11 @@ impl Row {
     /// let mut row = Row::new();
     /// row.max_height(5);
     /// ```
-    pub fn max_height(&mut self, lines: usize) -> &mut Self {
-        self.max_height = Some(lines);
+    pub fn max_height(&mut self, lines: usize) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Get the longest content width for all cells of this row
     pub(crate) fn max_content_widths(&self) -> Vec<usize> {
@@ -77,9 +77,9 @@ impl Row {
     }
 
     /// Returns an iterator over all cells of this row
-    pub fn cell_iter(&self) -> Iter<'_, Cell> {
-        self.cells.iter()
-    }
+    pub fn cell_iter(&self) -> Iter<'_, Cell> { unreachable!() 
+
+}
 }
 
 /// Create a Row from any `Into<Cells>`. \

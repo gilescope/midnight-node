@@ -58,14 +58,14 @@ where
     /// Makes a new SharedPtr that is both **empty** and **null**.
     ///
     /// Matches the behavior of default-constructing a std::shared\_ptr.
-    pub fn null() -> Self {
-        let mut shared_ptr = MaybeUninit::<SharedPtr<T>>::uninit();
-        let new = shared_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__null(new);
-            shared_ptr.assume_init()
-        }
-    }
+    pub fn null() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Allocates memory on the heap and makes a SharedPtr owner for it.
     ///
@@ -73,14 +73,14 @@ where
     pub fn new(value: T) -> Self
     where
         T: ExternType<Kind = Trivial>,
-    {
-        let mut shared_ptr = MaybeUninit::<SharedPtr<T>>::uninit();
-        let new = shared_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__new(value, new);
-            shared_ptr.assume_init()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a shared pointer from a C++ heap-allocated pointer.
     ///
@@ -106,14 +106,14 @@ where
     /// Pointer must either be null or point to a valid instance of T
     /// heap-allocated in C++ by `new`.
     #[track_caller]
-    pub unsafe fn from_raw(raw: *mut T) -> Self {
-        let mut shared_ptr = MaybeUninit::<SharedPtr<T>>::uninit();
-        let new = shared_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__raw(new, raw);
-            shared_ptr.assume_init()
-        }
-    }
+    pub unsafe fn from_raw(raw: *mut T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Checks whether the SharedPtr holds a null stored pointer.
     ///
@@ -128,11 +128,11 @@ where
     /// nonempty.
     ///
     /// </div>
-    pub fn is_null(&self) -> bool {
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        let ptr = unsafe { T::__get(this) };
-        ptr.is_null()
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the object pointed to by the stored pointer if
     /// nonnull, otherwise None.
@@ -143,10 +143,10 @@ where
     /// destroyed.
     ///
     /// </div>
-    pub fn as_ref(&self) -> Option<&T> {
-        let ptr = self.as_ptr();
-        unsafe { ptr.as_ref() }
-    }
+    pub fn as_ref(&self) -> Option<&T> { unreachable!() 
+
+
+}
 
     /// Returns a mutable pinned reference to the object pointed to by the
     /// stored pointer.
@@ -179,22 +179,22 @@ where
     /// `extern "C++" { type T = ...; }`.
     ///
     /// [opaque C++ types]: https://cxx.rs/extern-c++.html#opaque-c-types
-    pub unsafe fn pin_mut_unchecked(&mut self) -> Pin<&mut T> {
-        let ptr = self.as_mut_ptr();
-        match unsafe { ptr.as_mut() } {
-            Some(target) => unsafe { Pin::new_unchecked(target) },
-            None => panic!(
-                "called pin_mut_unchecked on a null SharedPtr<{}>",
-                display(T::__typename),
-            ),
-        }
-    }
+    pub unsafe fn pin_mut_unchecked(&mut self) -> Pin<&mut T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the SharedPtr's stored pointer as a raw const pointer.
-    pub fn as_ptr(&self) -> *const T {
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        unsafe { T::__get(this) }
-    }
+    pub fn as_ptr(&self) -> *const T { unreachable!() 
+
+
+}
 
     /// Returns the SharedPtr's stored pointer as a raw mutable pointer.
     ///
@@ -202,9 +202,9 @@ where
     /// this doesn't require that you hold an exclusive reference to the
     /// SharedPtr. This differs from Rust norms, so extra care should be taken
     /// in the way the pointer is used.
-    pub fn as_mut_ptr(&self) -> *mut T {
-        self.as_ptr().cast_mut()
-    }
+    pub fn as_mut_ptr(&self) -> *mut T { unreachable!() 
+
+}
 
     /// Constructs new WeakPtr as a non-owning reference to the object managed
     /// by `self`. If `self` manages no object, the WeakPtr manages no object
@@ -214,15 +214,15 @@ where
     pub fn downgrade(&self) -> WeakPtr<T>
     where
         T: WeakPtrTarget,
-    {
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        let mut weak_ptr = MaybeUninit::<WeakPtr<T>>::uninit();
-        let new = weak_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__downgrade(this, new);
-            weak_ptr.assume_init()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for SharedPtr<T> where T: Send + Sync + SharedPtrTarget {}
@@ -232,15 +232,15 @@ impl<T> Clone for SharedPtr<T>
 where
     T: SharedPtrTarget,
 {
-    fn clone(&self) -> Self {
-        let mut shared_ptr = MaybeUninit::<SharedPtr<T>>::uninit();
-        let new = shared_ptr.as_mut_ptr().cast();
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        unsafe {
-            T::__clone(this, new);
-            shared_ptr.assume_init()
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 // SharedPtr is not a self-referential type and is safe to move out of a Pin,
@@ -251,10 +251,10 @@ impl<T> Drop for SharedPtr<T>
 where
     T: SharedPtrTarget,
 {
-    fn drop(&mut self) {
-        let this = ptr::from_mut::<Self>(self).cast::<c_void>();
-        unsafe { T::__drop(this) }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T> Deref for SharedPtr<T>
@@ -263,48 +263,48 @@ where
 {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        match self.as_ref() {
-            Some(target) => target,
-            None => panic!(
-                "called deref on a null SharedPtr<{}>",
-                display(T::__typename),
-            ),
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Debug for SharedPtr<T>
 where
     T: Debug + SharedPtrTarget,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.as_ref() {
-            None => formatter.write_str("nullptr"),
-            Some(value) => Debug::fmt(value, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Display for SharedPtr<T>
 where
     T: Display + SharedPtrTarget,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self.as_ref() {
-            None => formatter.write_str("nullptr"),
-            Some(value) => Display::fmt(value, formatter),
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> PartialEq for SharedPtr<T>
 where
     T: PartialEq + SharedPtrTarget,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_ref() == other.as_ref()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Eq for SharedPtr<T> where T: Eq + SharedPtrTarget {}
@@ -313,18 +313,18 @@ impl<T> PartialOrd for SharedPtr<T>
 where
     T: PartialOrd + SharedPtrTarget,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        PartialOrd::partial_cmp(&self.as_ref(), &other.as_ref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T> Ord for SharedPtr<T>
 where
     T: Ord + SharedPtrTarget,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        Ord::cmp(&self.as_ref(), &other.as_ref())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T> Hash for SharedPtr<T>
@@ -334,18 +334,18 @@ where
     fn hash<H>(&self, hasher: &mut H)
     where
         H: Hasher,
-    {
-        self.as_ref().hash(hasher);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> From<UniquePtr<T>> for SharedPtr<T>
 where
     T: UniquePtrTarget + SharedPtrTarget,
 {
-    fn from(unique: UniquePtr<T>) -> Self {
-        unsafe { SharedPtr::from_raw(UniquePtr::into_raw(unique)) }
-    }
+    fn from(unique: UniquePtr<T>) -> Self { unreachable!() 
+
+}
 }
 
 /// Trait bound for types which may be used as the `T` inside of a
@@ -382,13 +382,13 @@ pub unsafe trait SharedPtrTarget {
     unsafe fn __new(value: Self, new: *mut c_void)
     where
         Self: Sized,
-    {
-        // Opaque C types do not get this method because they can never exist by
-        // value on the Rust side of the bridge.
-        let _ = value;
-        let _ = new;
-        unreachable!()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
     #[doc(hidden)]
     unsafe fn __raw(new: *mut c_void, raw: *mut Self);
     #[doc(hidden)]

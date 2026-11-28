@@ -5,9 +5,9 @@ use core::fmt;
 pub struct InvalidPrkLength;
 
 impl fmt::Display for InvalidPrkLength {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("invalid pseudorandom key length, too short")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -19,9 +19,9 @@ impl ::std::error::Error for InvalidPrkLength {}
 pub struct InvalidLength;
 
 impl fmt::Display for InvalidLength {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("invalid number of blocks, too large output")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

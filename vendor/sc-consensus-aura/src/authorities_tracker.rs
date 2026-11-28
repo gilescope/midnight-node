@@ -64,103 +64,103 @@ where
 		&self,
 		header: &B::Header,
 		compatibility_mode: &CompatibilityMode<NumberFor<B>>,
-	) -> Result<Vec<AuthorityId<P>>, String> {
-		let hash = header.hash();
-		let number = *header.number();
-		let parent_hash = *header.parent_hash();
+	) -> Result<Vec<AuthorityId<P>>, String> { unreachable!() 
 
-		// Fetch authorities from cache, if available.
-		let authorities = {
-			let is_descendent_of =
-				sc_client_api::utils::is_descendent_of(&*self.client, Some((hash, parent_hash)));
-			let authorities_cache = self.authorities.read();
-			authorities_cache
-				.find_node_where(&hash, &number, &is_descendent_of, &|_| true)
-				.map_err(|e| {
-					format!("Could not find authorities for block {hash:?} at number {number}: {e}")
-				})?
-				.map(|node| node.data.clone())
-		};
 
-		match authorities {
-			Some(authorities) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Authorities for block {:?} at number {} found in cache",
-					hash,
-					number,
-				);
-				Ok(authorities)
-			},
-			None => {
-				// Authorities are missing from the cache. Fetch them from the runtime and cache
-				// them.
-				log::debug!(
-					target: LOG_TARGET,
-					"Authorities for block {:?} at number {} not found in cache, fetching from runtime",
-					hash,
-					number
-				);
-				let authorities = fetch_authorities_from_runtime(
-					&*self.client,
-					parent_hash,
-					number,
-					compatibility_mode,
-				)
-				.map_err(|e| format!("Could not fetch authorities at {:?}: {}", parent_hash, e))?;
-				let is_descendent_of = sc_client_api::utils::is_descendent_of(&*self.client, None);
-				let mut authorities_cache = self.authorities.write();
-				authorities_cache
-					.import(
-						parent_hash,
-						number - 1u32.into(),
-						authorities.clone(),
-						&is_descendent_of,
-					)
-					.map_err(|e| {
-						format!("Could not import authorities for block {parent_hash:?} at number {}: {e}", number - 1u32.into())
-					})?;
-				Ok(authorities)
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// If there is an authorities change digest in the header, import it into the tracker.
-	pub fn import(&self, post_header: &B::Header) -> Result<(), String> {
-		if let Some(authorities_change) = find_authorities_change_digest::<B, P>(&post_header) {
-			let hash = post_header.hash();
-			let parent_hash = *post_header.parent_hash();
-			let number = *post_header.number();
-			log::debug!(
-				target: LOG_TARGET,
-				"Importing authorities change for block {:?} at number {} found in header digest",
-				hash,
-				number,
-			);
-			self.prune_finalized()?;
-			let is_descendent_of =
-				sc_client_api::utils::is_descendent_of(&*self.client, Some((hash, parent_hash)));
-			let mut authorities_cache = self.authorities.write();
-			authorities_cache
-				.import(hash, number, authorities_change, &is_descendent_of)
-				.map_err(|e| {
-					format!(
-						"Could not import authorities for block {hash:?} at number {number}: {e}"
-					)
-				})?;
-		}
-		Ok(())
-	}
+	pub fn import(&self, post_header: &B::Header) -> Result<(), String> { unreachable!() 
 
-	fn prune_finalized(&self) -> Result<(), String> {
-		let is_descendent_of = sc_client_api::utils::is_descendent_of(&*self.client, None);
-		let info = self.client.info();
-		let mut authorities_cache = self.authorities.write();
-		let _pruned = authorities_cache
-			.prune(&info.finalized_hash, &info.finalized_number, &is_descendent_of, &|_| true)
-			.map_err(|e| e.to_string())?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn prune_finalized(&self) -> Result<(), String> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Extract the AURA authorities change digest from the given header, if it exists.
@@ -169,14 +169,14 @@ where
 	B: Block,
 	P: Pair,
 	P::Public: Codec,
-{
-	for log in header.digest().logs() {
-		log::trace!(target: LOG_TARGET, "Checking log {:?}, looking for authorities change digest.", log);
-		let log = log
-			.try_to::<ConsensusLog<AuthorityId<P>>>(OpaqueDigestItemId::Consensus(&AURA_ENGINE_ID));
-		if let Some(ConsensusLog::AuthoritiesChange(authorities)) = log {
-			return Some(authorities);
-		}
-	}
-	None
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }

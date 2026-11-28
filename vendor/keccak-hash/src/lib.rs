@@ -32,17 +32,17 @@ pub const KECCAK_EMPTY_LIST_RLP: H256 = H256([
 	0x1b, 0x94, 0x8a, 0x74, 0x13, 0xf0, 0xa1, 0x42, 0xfd, 0x40, 0xd4, 0x93, 0x47,
 ]);
 
-pub fn keccak<T: AsRef<[u8]>>(s: T) -> H256 {
-	let mut result = [0u8; 32];
-	write_keccak(s, &mut result);
-	H256(result)
+pub fn keccak<T: AsRef<[u8]>>(s: T) -> H256 { unreachable!() 
+
+
+
 }
 
 /// Computes in-place keccak256 hash of `data`.
-pub fn keccak256(data: &mut [u8]) {
-	let mut keccak256 = Keccak::v256();
-	keccak256.update(data.as_ref());
-	keccak256.finalize(data);
+pub fn keccak256(data: &mut [u8]) { unreachable!() 
+
+
+
 }
 
 /// Computes in-place keccak256 hash of `data[range]`.
@@ -65,17 +65,17 @@ pub fn keccak256(data: &mut [u8]) {
 /// ];
 /// assert_eq!(&data, &expected);
 /// ```
-pub fn keccak256_range(data: &mut [u8], range: core::ops::Range<usize>) {
-	let mut keccak256 = Keccak::v256();
-	keccak256.update(&data[range]);
-	keccak256.finalize(data);
+pub fn keccak256_range(data: &mut [u8], range: core::ops::Range<usize>) { unreachable!() 
+
+
+
 }
 
 /// Computes in-place keccak512 hash of `data`.
-pub fn keccak512(data: &mut [u8]) {
-	let mut keccak512 = Keccak::v512();
-	keccak512.update(data.as_ref());
-	keccak512.finalize(data);
+pub fn keccak512(data: &mut [u8]) { unreachable!() 
+
+
+
 }
 
 /// Computes in-place keccak512 hash of `data[range]`.
@@ -97,51 +97,51 @@ pub fn keccak512(data: &mut [u8]) {
 /// ];
 /// assert_eq!(&data[..32], &expected);
 /// ```
-pub fn keccak512_range(data: &mut [u8], range: core::ops::Range<usize>) {
-	let mut keccak512 = Keccak::v512();
-	keccak512.update(&data[range]);
-	keccak512.finalize(data);
+pub fn keccak512_range(data: &mut [u8], range: core::ops::Range<usize>) { unreachable!() 
+
+
+
 }
 
-pub fn keccak_256(input: &[u8], output: &mut [u8]) {
-	write_keccak(input, output);
+pub fn keccak_256(input: &[u8], output: &mut [u8]) { unreachable!() 
+
 }
 
-pub fn keccak_512(input: &[u8], output: &mut [u8]) {
-	let mut keccak512 = Keccak::v512();
-	keccak512.update(input);
-	keccak512.finalize(output);
+pub fn keccak_512(input: &[u8], output: &mut [u8]) { unreachable!() 
+
+
+
 }
 
-pub fn write_keccak<T: AsRef<[u8]>>(s: T, dest: &mut [u8]) {
-	let mut keccak256 = Keccak::v256();
-	keccak256.update(s.as_ref());
-	keccak256.finalize(dest);
-}
+pub fn write_keccak<T: AsRef<[u8]>>(s: T, dest: &mut [u8]) { unreachable!() 
 
-#[cfg(feature = "std")]
-pub fn keccak_pipe(r: &mut dyn io::BufRead, w: &mut dyn io::Write) -> Result<H256, io::Error> {
-	let mut output = [0u8; 32];
-	let mut input = [0u8; 1024];
-	let mut keccak256 = Keccak::v256();
 
-	// read file
-	loop {
-		let some = r.read(&mut input)?;
-		if some == 0 {
-			break
-		}
-		keccak256.update(&input[0..some]);
-		w.write_all(&input[0..some])?;
-	}
 
-	keccak256.finalize(&mut output);
-	Ok(output.into())
 }
 
 #[cfg(feature = "std")]
-pub fn keccak_buffer(r: &mut dyn io::BufRead) -> Result<H256, io::Error> {
-	keccak_pipe(r, &mut io::sink())
+pub fn keccak_pipe(r: &mut dyn io::BufRead, w: &mut dyn io::Write) -> Result<H256, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+#[cfg(feature = "std")]
+pub fn keccak_buffer(r: &mut dyn io::BufRead) -> Result<H256, io::Error> { unreachable!() 
+
 }
 
 #[cfg(test)]

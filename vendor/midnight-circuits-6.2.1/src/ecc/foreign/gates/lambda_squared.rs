@@ -230,141 +230,141 @@ where
     C: CircuitCurve,
     P: FieldEmulationParams<F, C::Base>,
     N: NativeInstructions<F>,
-{
-    let m = &modulus::<C::Base>().to_bigint().unwrap();
-    let moduli = P::moduli();
-    let bs = P::base_powers();
-    let bs2 = P::double_base_powers();
-    let field_chip_config = base_chip.config();
+{ unreachable!() 
 
-    let px = &base_chip.normalize(layouter, xs.0)?;
-    let qx = &base_chip.normalize(layouter, xs.1)?;
-    let rx = &base_chip.normalize(layouter, xs.2)?;
-    let lambda = &base_chip.normalize(layouter, lambda)?;
 
-    let range_checks = layouter.assign_region(
-        || "Lambda squared",
-        |mut region| {
-            let mut offset = 0;
 
-            let pxs = px.bigint_limbs();
-            let qxs = qx.bigint_limbs();
-            let rxs = rx.bigint_limbs();
-            let lambdas = lambda.bigint_limbs();
 
-            let lambdas2 = lambdas.clone().map(|v| pair_wise_prod(&v, &v));
 
-            let (k_min, u_max) = lambda_squared_config.u_bounds.clone();
 
-            // 2 + sum_px + sum_qx + sum_rx - (2 sum_lambda + sum_lambda2)
-            //   = (u + k_min) * m
-            let expr = pxs.clone().map(|v| BI::from(2) + sum_bigints(&bs, &v))
-                + qxs.clone().map(|v| sum_bigints(&bs, &v))
-                + rxs.clone().map(|v| sum_bigints(&bs, &v))
-                - lambdas.clone().map(|v| BI::from(2) * sum_bigints(&bs, &v))
-                - lambdas2.clone().map(|v| sum_bigints(&bs2, &v));
-            let u = expr.map(|e| compute_u(m, &e, (&k_min, &u_max), cond.value()));
 
-            let vs_values =
-                moduli
-                    .iter()
-                    .zip(lambda_squared_config.vs_bounds.iter())
-                    .map(|(mj, vj_bounds)| {
-                        let bs_mj = bs.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                        let bs2_mj = bs2.iter().map(|b| b.rem(mj)).collect::<Vec<_>>();
-                        let (lj_min, vj_max) = vj_bounds.clone();
 
-                        // 2 + sum_px + sum_qx + sum_rx - (2 sum_lambda + sum_lambda2)
-                        //  - u * (m % mj) - (k_min * m) % mj = (vj + lj_min) * mj
-                        let expr_mj = pxs.clone().map(|v| BI::from(2) + sum_bigints(&bs_mj, &v))
-                            + qxs.clone().map(|v| sum_bigints(&bs_mj, &v))
-                            + rxs.clone().map(|v| sum_bigints(&bs_mj, &v))
-                            - lambdas.clone().map(|v| BI::from(2) * sum_bigints(&bs_mj, &v))
-                            - lambdas2.clone().map(|v| sum_bigints(&bs2_mj, &v));
-                        expr_mj.zip(u.clone()).map(|(e, u)| {
-                            compute_vj(m, mj, &e, &u, &k_min, (&lj_min, &vj_max), cond.value())
-                        })
-                    });
 
-            let px_limbs = px.limb_values();
-            let qx_limbs = qx.limb_values();
-            let rx_limbs = rx.limb_values();
 
-            px_limbs
-                .iter()
-                .zip(field_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.lambda_squared x", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            lambda_squared_config.q_lambda_squared.enable(&mut region, offset)?;
 
-            let qx_iter = qx_limbs.iter().zip(field_chip_config.x_cols.iter());
-            let rx_iter = rx_limbs.iter().zip(field_chip_config.z_cols.iter());
-            qx_iter
-                .chain(rx_iter)
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.lambda_squared x", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            offset += 1;
 
-            lambda
-                .limb_values()
-                .iter()
-                .zip(field_chip_config.x_cols.iter())
-                .map(|(cell, &col)| {
-                    cell.copy_advice(|| "ECC.aligned lambda", &mut region, col, offset)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            let u_value = u.clone().map(|u| bigint_to_fe::<F>(&u));
-            let u_cell = region.assign_advice(
-                || "ECC.lambda_squared u",
-                field_chip_config.u_col,
-                offset,
-                || u_value,
-            )?;
 
-            let vs_cells = vs_values
-                .zip(field_chip_config.v_cols.iter())
-                .map(|(vj, &vj_col)| {
-                    let vj_value = vj.map(|vj| bigint_to_fe::<F>(&vj));
-                    region.assign_advice(|| "ECC.lambda_squared vj", vj_col, offset, || vj_value)
-                })
-                .collect::<Result<Vec<_>, _>>()?;
 
-            cond.0.copy_advice(
-                || "ECC.lambda_squared cond",
-                &mut region,
-                lambda_squared_config.cond_col,
-                offset,
-            )?;
 
-            // u_cell will be range-checked in [0, u_max)
-            let u_range_check = (u_cell, u_max);
 
-            // Every vj_cell will be range-checked in [0, vj_max)
-            let vs_max =
-                lambda_squared_config.clone().vs_bounds.into_iter().map(|(_, vj_max)| vj_max);
-            let vs_range_checks =
-                vs_cells.into_iter().zip(vs_max.collect::<Vec<_>>()).collect::<Vec<_>>();
 
-            // Assert all range-checks
-            Ok([u_range_check]
-                .into_iter()
-                .chain(vs_range_checks.into_iter())
-                .collect::<Vec<_>>())
-        },
-    )?;
 
-    range_checks.iter().try_for_each(|(cell, ubound)| {
-        base_chip
-            .native_gadget
-            .assert_lower_than_fixed(layouter, cell, ubound.magnitude())
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -35,22 +35,22 @@ pub struct SmallString<A: Array<Item = u8>> {
 impl<A: Array<Item = u8>> SmallString<A> {
     /// Construct an empty string.
     #[inline]
-    pub fn new() -> SmallString<A> {
-        SmallString {
-            data: SmallVec::new(),
-        }
-    }
+    pub fn new() -> SmallString<A> { unreachable!() 
+
+
+
+}
 
     /// Construct an empty string with enough capacity pre-allocated to store
     /// at least `n` bytes.
     ///
     /// Will create a heap allocation only if `n` is larger than the inline capacity.
     #[inline]
-    pub fn with_capacity(n: usize) -> SmallString<A> {
-        SmallString {
-            data: SmallVec::with_capacity(n),
-        }
-    }
+    pub fn with_capacity(n: usize) -> SmallString<A> { unreachable!() 
+
+
+
+}
 
     /// Construct a `SmallString` by copying data from a `&str`.
     #[allow(clippy::should_implement_trait)]
@@ -63,28 +63,28 @@ impl<A: Array<Item = u8>> SmallString<A> {
 
     /// Construct a `SmallString` by using an existing allocation.
     #[inline]
-    pub fn from_string(s: String) -> SmallString<A> {
-        SmallString {
-            data: SmallVec::from_vec(s.into_bytes()),
-        }
-    }
+    pub fn from_string(s: String) -> SmallString<A> { unreachable!() 
+
+
+
+}
 
     /// Constructs a new `SmallString` on the stack using UTF-8 bytes.
     ///
     /// If the provided byte array is not valid UTF-8, an error is returned.
     #[inline]
-    pub fn from_buf(buf: A) -> Result<SmallString<A>, FromUtf8Error<A>> {
-        let data = SmallVec::from_buf(buf);
+    pub fn from_buf(buf: A) -> Result<SmallString<A>, FromUtf8Error<A>> { unreachable!() 
 
-        match str::from_utf8(&data) {
-            Ok(_) => Ok(SmallString { data }),
-            Err(error) => {
-                let buf = data.into_inner().ok().unwrap();
 
-                Err(FromUtf8Error { buf, error })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a new `SmallString` on the stack using the provided byte array
     /// without checking that the array contains valid UTF-8.
@@ -96,57 +96,57 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// memory unsafety issues, as the Rust standard library functions assume
     /// that `&str`s are valid UTF-8.
     #[inline]
-    pub unsafe fn from_buf_unchecked(buf: A) -> SmallString<A> {
-        SmallString {
-            data: SmallVec::from_buf(buf),
-        }
-    }
+    pub unsafe fn from_buf_unchecked(buf: A) -> SmallString<A> { unreachable!() 
+
+
+
+}
 
     /// The maximum number of bytes this string can hold inline.
     #[inline]
-    pub fn inline_size(&self) -> usize {
-        A::size()
-    }
+    pub fn inline_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the length of this string, in bytes.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.data.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if this string is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.data.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of bytes this string can hold without reallocating.
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.data.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the data has spilled into a separate heap-allocated buffer.
     #[inline]
-    pub fn spilled(&self) -> bool {
-        self.data.spilled()
-    }
+    pub fn spilled(&self) -> bool { unreachable!() 
+
+}
 
     /// Empties the string and returns an iterator over its former contents.
-    pub fn drain(&mut self) -> Drain<'_> {
-        unsafe {
-            let len = self.len();
+    pub fn drain(&mut self) -> Drain<'_> { unreachable!() 
 
-            self.data.set_len(0);
 
-            let ptr = self.as_ptr();
 
-            let slice = slice::from_raw_parts(ptr, len);
-            let s = str::from_utf8_unchecked(slice);
 
-            Drain { iter: s.chars() }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Empties the sub string and returns an iterator over its former contents.
     ///
@@ -165,11 +165,11 @@ impl<A: Array<Item = u8>> SmallString<A> {
     pub fn drain_range<R>(&mut self, range: R) -> DrainRange<'_, A>
     where
         R: ops::RangeBounds<usize>,
-    {
-        DrainRange {
-            drain: self.data.drain(range),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Appends the given `char` to the end of this string.
     ///
@@ -185,12 +185,12 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// assert_eq!(s, "foox");
     /// ```
     #[inline]
-    pub fn push(&mut self, ch: char) {
-        match ch.len_utf8() {
-            1 => self.data.push(ch as u8),
-            _ => self.push_str(ch.encode_utf8(&mut [0; 4])),
-        }
-    }
+    pub fn push(&mut self, ch: char) { unreachable!() 
+
+
+
+
+}
 
     /// Appends the given string slice to the end of this string.
     ///
@@ -206,24 +206,24 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// assert_eq!(s, "foobar");
     /// ```
     #[inline]
-    pub fn push_str(&mut self, s: &str) {
-        self.data.extend_from_slice(s.as_bytes());
-    }
+    pub fn push_str(&mut self, s: &str) { unreachable!() 
+
+}
 
     /// Removes the last character from this string and returns it.
     ///
     /// Returns `None` if the string is empty.
     #[inline]
-    pub fn pop(&mut self) -> Option<char> {
-        match self.chars().next_back() {
-            Some(ch) => unsafe {
-                let new_len = self.len() - ch.len_utf8();
-                self.data.set_len(new_len);
-                Some(ch)
-            },
-            None => None,
-        }
-    }
+    pub fn pop(&mut self) -> Option<char> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Reallocates to set the new capacity to `new_cap`.
     ///
@@ -231,9 +231,9 @@ impl<A: Array<Item = u8>> SmallString<A> {
     ///
     /// If `new_cap` is less than the current length.
     #[inline]
-    pub fn grow(&mut self, new_cap: usize) {
-        self.data.grow(new_cap);
-    }
+    pub fn grow(&mut self, new_cap: usize) { unreachable!() 
+
+}
 
     /// Ensures that this string's capacity is at least `additional` bytes larger
     /// than its length.
@@ -241,25 +241,25 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// The capacity may be increased by more than `additional` bytes in order to
     /// prevent frequent reallocations.
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        self.data.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Ensures that this string's capacity is `additional` bytes larger than
     /// its length.
     #[inline]
-    pub fn reserve_exact(&mut self, additional: usize) {
-        self.data.reserve(additional);
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Shrink the capacity of the string as much as possible.
     ///
     /// When possible, this will move the data from an external heap buffer
     /// to the string's inline storage.
     #[inline]
-    pub fn shrink_to_fit(&mut self) {
-        self.data.shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Shorten the string, keeping the first `len` bytes.
     ///
@@ -270,10 +270,10 @@ impl<A: Array<Item = u8>> SmallString<A> {
     ///
     /// If `len` does not lie on a `char` boundary.
     #[inline]
-    pub fn truncate(&mut self, len: usize) {
-        assert!(self.is_char_boundary(len));
-        self.data.truncate(len);
-    }
+    pub fn truncate(&mut self, len: usize) { unreachable!() 
+
+
+}
 
     /// Extracts a string slice containing the entire string.
     #[inline]
@@ -283,15 +283,15 @@ impl<A: Array<Item = u8>> SmallString<A> {
 
     /// Extracts a string slice containing the entire string.
     #[inline]
-    pub fn as_mut_str(&mut self) -> &mut str {
-        self
-    }
+    pub fn as_mut_str(&mut self) -> &mut str { unreachable!() 
+
+}
 
     /// Removes all contents of the string.
     #[inline]
-    pub fn clear(&mut self) {
-        self.data.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Removes a `char` from this string at a byte position and returns it.
     ///
@@ -299,25 +299,25 @@ impl<A: Array<Item = u8>> SmallString<A> {
     ///
     /// If `idx` does not lie on a `char` boundary.
     #[inline]
-    pub fn remove(&mut self, idx: usize) -> char {
-        let ch = match self[idx..].chars().next() {
-            Some(ch) => ch,
-            None => panic!("cannot remove a char from the end of a string"),
-        };
+    pub fn remove(&mut self, idx: usize) -> char { unreachable!() 
 
-        let ch_len = ch.len_utf8();
-        let next = idx + ch_len;
-        let len = self.len();
 
-        unsafe {
-            let ptr = self.as_mut_ptr();
 
-            ptr::copy(ptr.add(next), ptr.add(idx), len - next);
-            self.data.set_len(len - ch_len);
-        }
 
-        ch
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a `char` into this string at the given byte position.
     ///
@@ -325,14 +325,14 @@ impl<A: Array<Item = u8>> SmallString<A> {
     ///
     /// If `idx` does not lie on `char` boundaries.
     #[inline]
-    pub fn insert(&mut self, idx: usize, ch: char) {
-        assert!(self.is_char_boundary(idx));
+    pub fn insert(&mut self, idx: usize, ch: char) { unreachable!() 
 
-        match ch.len_utf8() {
-            1 => self.data.insert(idx, ch as u8),
-            _ => self.insert_str(idx, ch.encode_utf8(&mut [0; 4])),
-        }
-    }
+
+
+
+
+
+}
 
     /// Inserts a `&str` into this string at the given byte position.
     ///
@@ -340,22 +340,22 @@ impl<A: Array<Item = u8>> SmallString<A> {
     ///
     /// If `idx` does not lie on `char` boundaries.
     #[inline]
-    pub fn insert_str(&mut self, idx: usize, s: &str) {
-        assert!(self.is_char_boundary(idx));
+    pub fn insert_str(&mut self, idx: usize, s: &str) { unreachable!() 
 
-        let len = self.len();
-        let amt = s.len();
 
-        self.data.reserve(amt);
 
-        let ptr = self.as_mut_ptr();
 
-        unsafe {
-            ptr::copy(ptr.add(idx), ptr.add(idx + amt), len - idx);
-            ptr::copy_nonoverlapping(s.as_ptr(), ptr.add(idx), amt);
-            self.data.set_len(len + amt);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the contents of the `SmallString`.
     ///
@@ -366,25 +366,25 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// memory unsafety issues, as the Rust standard library functions assume
     /// that `&str`s are valid UTF-8.
     #[inline]
-    pub unsafe fn as_mut_vec(&mut self) -> &mut SmallVec<A> {
-        &mut self.data
-    }
+    pub unsafe fn as_mut_vec(&mut self) -> &mut SmallVec<A> { unreachable!() 
+
+}
 
     /// Converts the `SmallString` into a `String`, without reallocating if the
     /// `SmallString` has already spilled onto the heap.
     #[inline]
-    pub fn into_string(self) -> String {
-        unsafe { String::from_utf8_unchecked(self.data.into_vec()) }
-    }
+    pub fn into_string(self) -> String { unreachable!() 
+
+}
 
     /// Converts the `SmallString` into a `Box<str>`, without reallocating if the
     /// `SmallString` has already spilled onto the heap.
     ///
     /// Note that this will drop excess capacity.
     #[inline]
-    pub fn into_boxed_str(self) -> Box<str> {
-        self.into_string().into_boxed_str()
-    }
+    pub fn into_boxed_str(self) -> Box<str> { unreachable!() 
+
+}
 
     /// Convert the `SmallString` into `A`, if possible. Otherwise, return `Err(self)`.
     ///
@@ -392,9 +392,9 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// (and the `A` contains uninitialized elements) or if the `SmallString` is too long
     /// (and the elements have been spilled to the heap).
     #[inline]
-    pub fn into_inner(self) -> Result<A, Self> {
-        self.data.into_inner().map_err(|data| SmallString { data })
-    }
+    pub fn into_inner(self) -> Result<A, Self> { unreachable!() 
+
+}
 
     /// Retains only the characters specified by the predicate.
     ///
@@ -414,67 +414,67 @@ impl<A: Array<Item = u8>> SmallString<A> {
     /// assert_eq!(s, "foobar");
     /// ```
     #[inline]
-    pub fn retain<F: FnMut(char) -> bool>(&mut self, mut f: F) {
-        struct SetLenOnDrop<'a, A: Array<Item = u8>> {
-            s: &'a mut SmallString<A>,
-            idx: usize,
-            del_bytes: usize,
-        }
+    pub fn retain<F: FnMut(char) -> bool>(&mut self, mut f: F) { unreachable!() 
 
-        impl<'a, A: Array<Item = u8>> Drop for SetLenOnDrop<'a, A> {
-            fn drop(&mut self) {
-                let new_len = self.idx - self.del_bytes;
-                debug_assert!(new_len <= self.s.len());
-                unsafe { self.s.data.set_len(new_len) };
-            }
-        }
 
-        let len = self.len();
-        let mut guard = SetLenOnDrop {
-            s: self,
-            idx: 0,
-            del_bytes: 0,
-        };
 
-        while guard.idx < len {
-            let ch = unsafe {
-                guard
-                    .s
-                    .get_unchecked(guard.idx..len)
-                    .chars()
-                    .next()
-                    .unwrap()
-            };
-            let ch_len = ch.len_utf8();
 
-            if !f(ch) {
-                guard.del_bytes += ch_len;
-            } else if guard.del_bytes > 0 {
-                let ptr = guard.s.as_mut_ptr();
 
-                unsafe {
-                    ptr::copy(
-                        ptr.add(guard.idx),
-                        ptr.add(guard.idx - guard.del_bytes),
-                        ch_len,
-                    );
-                }
-            }
 
-            // Point idx to the next char
-            guard.idx += ch_len;
-        }
 
-        drop(guard);
-    }
 
-    fn as_ptr(&mut self) -> *const u8 {
-        self.data.as_ptr()
-    }
 
-    fn as_mut_ptr(&mut self) -> *mut u8 {
-        self.data.as_mut_ptr()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn as_ptr(&mut self) -> *const u8 { unreachable!() 
+
+}
+
+    fn as_mut_ptr(&mut self) -> *mut u8 { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> ops::Deref for SmallString<A> {
@@ -489,83 +489,83 @@ impl<A: Array<Item = u8>> ops::Deref for SmallString<A> {
 
 impl<A: Array<Item = u8>> ops::DerefMut for SmallString<A> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut str {
-        let bytes: &mut [u8] = &mut self.data;
-        unsafe { str::from_utf8_unchecked_mut(bytes) }
-    }
+    fn deref_mut(&mut self) -> &mut str { unreachable!() 
+
+
+}
 }
 
 impl<A: Array<Item = u8>> AsRef<str> for SmallString<A> {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> AsMut<str> for SmallString<A> {
     #[inline]
-    fn as_mut(&mut self) -> &mut str {
-        self
-    }
+    fn as_mut(&mut self) -> &mut str { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> Borrow<str> for SmallString<A> {
     #[inline]
-    fn borrow(&self) -> &str {
-        self
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> BorrowMut<str> for SmallString<A> {
     #[inline]
-    fn borrow_mut(&mut self) -> &mut str {
-        self
-    }
+    fn borrow_mut(&mut self) -> &mut str { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> AsRef<[u8]> for SmallString<A> {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.data.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> fmt::Write for SmallString<A> {
     #[inline]
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        self.push_str(s);
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+}
 
     #[inline]
-    fn write_char(&mut self, ch: char) -> fmt::Result {
-        self.push(ch);
-        Ok(())
-    }
+    fn write_char(&mut self, ch: char) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<A: Array<Item = u8>> FromStr for SmallString<A> {
     type Err = Infallible;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(SmallString::from(s))
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<A: Array<Item = u8>> Serialize for SmallString<A> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(self)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl<'de, A: Array<Item = u8>> Deserialize<'de> for SmallString<A> {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        deserializer.deserialize_str(SmallStringVisitor {
-            phantom: PhantomData,
-        })
-    }
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -577,54 +577,54 @@ struct SmallStringVisitor<A> {
 impl<'de, A: Array<Item = u8>> Visitor<'de> for SmallStringVisitor<A> {
     type Value = SmallString<A>;
 
-    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("a string")
-    }
+    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-    fn visit_str<E: Error>(self, v: &str) -> Result<Self::Value, E> {
-        Ok(v.into())
-    }
+}
 
-    fn visit_string<E: Error>(self, v: String) -> Result<Self::Value, E> {
-        Ok(v.into())
-    }
+    fn visit_str<E: Error>(self, v: &str) -> Result<Self::Value, E> { unreachable!() 
+
+}
+
+    fn visit_string<E: Error>(self, v: String) -> Result<Self::Value, E> { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> From<char> for SmallString<A> {
     #[inline]
-    fn from(ch: char) -> SmallString<A> {
-        SmallString::from_str(ch.encode_utf8(&mut [0; 4]))
-    }
+    fn from(ch: char) -> SmallString<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> From<&'_ str> for SmallString<A> {
     #[inline]
-    fn from(s: &str) -> SmallString<A> {
-        SmallString::from_str(s)
-    }
+    fn from(s: &str) -> SmallString<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> From<Box<str>> for SmallString<A> {
     #[inline]
-    fn from(s: Box<str>) -> SmallString<A> {
-        SmallString::from_string(s.into())
-    }
+    fn from(s: Box<str>) -> SmallString<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> From<String> for SmallString<A> {
     #[inline]
-    fn from(s: String) -> SmallString<A> {
-        SmallString::from_string(s)
-    }
+    fn from(s: String) -> SmallString<A> { unreachable!() 
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> From<Cow<'a, str>> for SmallString<A> {
-    fn from(value: Cow<'a, str>) -> Self {
-        match value {
-            Cow::Borrowed(s) => Self::from_str(s),
-            Cow::Owned(s) => Self::from_string(s),
-        }
-    }
+    fn from(value: Cow<'a, str>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! impl_index_str {
@@ -653,100 +653,100 @@ impl_index_str!(ops::RangeTo<usize>);
 impl_index_str!(ops::RangeFull);
 
 impl<A: Array<Item = u8>> FromIterator<char> for SmallString<A> {
-    fn from_iter<I: IntoIterator<Item = char>>(iter: I) -> SmallString<A> {
-        let mut s = SmallString::new();
-        s.extend(iter);
-        s
-    }
+    fn from_iter<I: IntoIterator<Item = char>>(iter: I) -> SmallString<A> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> FromIterator<&'a char> for SmallString<A> {
-    fn from_iter<I: IntoIterator<Item = &'a char>>(iter: I) -> SmallString<A> {
-        let mut s = SmallString::new();
-        s.extend(iter.into_iter().cloned());
-        s
-    }
+    fn from_iter<I: IntoIterator<Item = &'a char>>(iter: I) -> SmallString<A> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> FromIterator<Cow<'a, str>> for SmallString<A> {
-    fn from_iter<I: IntoIterator<Item = Cow<'a, str>>>(iter: I) -> SmallString<A> {
-        let mut s = SmallString::new();
-        s.extend(iter);
-        s
-    }
+    fn from_iter<I: IntoIterator<Item = Cow<'a, str>>>(iter: I) -> SmallString<A> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> FromIterator<&'a str> for SmallString<A> {
-    fn from_iter<I: IntoIterator<Item = &'a str>>(iter: I) -> SmallString<A> {
-        let mut s = SmallString::new();
-        s.extend(iter);
-        s
-    }
+    fn from_iter<I: IntoIterator<Item = &'a str>>(iter: I) -> SmallString<A> { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array<Item = u8>> FromIterator<String> for SmallString<A> {
-    fn from_iter<I: IntoIterator<Item = String>>(iter: I) -> SmallString<A> {
-        let mut s = SmallString::new();
-        s.extend(iter);
-        s
-    }
+    fn from_iter<I: IntoIterator<Item = String>>(iter: I) -> SmallString<A> { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array<Item = u8>> Extend<char> for SmallString<A> {
-    fn extend<I: IntoIterator<Item = char>>(&mut self, iter: I) {
-        let iter = iter.into_iter();
-        let (lo, _) = iter.size_hint();
+    fn extend<I: IntoIterator<Item = char>>(&mut self, iter: I) { unreachable!() 
 
-        self.reserve(lo);
 
-        for ch in iter {
-            self.push(ch);
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> Extend<&'a char> for SmallString<A> {
-    fn extend<I: IntoIterator<Item = &'a char>>(&mut self, iter: I) {
-        self.extend(iter.into_iter().cloned());
-    }
+    fn extend<I: IntoIterator<Item = &'a char>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> Extend<Cow<'a, str>> for SmallString<A> {
-    fn extend<I: IntoIterator<Item = Cow<'a, str>>>(&mut self, iter: I) {
-        for s in iter {
-            self.push_str(&s);
-        }
-    }
+    fn extend<I: IntoIterator<Item = Cow<'a, str>>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, A: Array<Item = u8>> Extend<&'a str> for SmallString<A> {
-    fn extend<I: IntoIterator<Item = &'a str>>(&mut self, iter: I) {
-        for s in iter {
-            self.push_str(s);
-        }
-    }
+    fn extend<I: IntoIterator<Item = &'a str>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array<Item = u8>> Extend<String> for SmallString<A> {
-    fn extend<I: IntoIterator<Item = String>>(&mut self, iter: I) {
-        for s in iter {
-            self.push_str(&s);
-        }
-    }
+    fn extend<I: IntoIterator<Item = String>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array<Item = u8>> fmt::Debug for SmallString<A> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> fmt::Display for SmallString<A> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 macro_rules! eq_str {
@@ -768,33 +768,33 @@ eq_str!(Cow<'a, str>);
 #[cfg(feature = "ffi")]
 impl<A: Array<Item = u8>> PartialEq<OsStr> for SmallString<A> {
     #[inline]
-    fn eq(&self, rhs: &OsStr) -> bool {
-        &self[..] == rhs
-    }
+    fn eq(&self, rhs: &OsStr) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ffi")]
 impl<'a, A: Array<Item = u8>> PartialEq<&'a OsStr> for SmallString<A> {
     #[inline]
-    fn eq(&self, rhs: &&OsStr) -> bool {
-        &self[..] == *rhs
-    }
+    fn eq(&self, rhs: &&OsStr) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ffi")]
 impl<A: Array<Item = u8>> PartialEq<OsString> for SmallString<A> {
     #[inline]
-    fn eq(&self, rhs: &OsString) -> bool {
-        &self[..] == rhs
-    }
+    fn eq(&self, rhs: &OsString) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ffi")]
 impl<'a, A: Array<Item = u8>> PartialEq<Cow<'a, OsStr>> for SmallString<A> {
     #[inline]
-    fn eq(&self, rhs: &Cow<OsStr>) -> bool {
-        self[..] == **rhs
-    }
+    fn eq(&self, rhs: &Cow<OsStr>) -> bool { unreachable!() 
+
+}
 }
 
 impl<A, B> PartialEq<SmallString<B>> for SmallString<A>
@@ -803,18 +803,18 @@ where
     B: Array<Item = u8>,
 {
     #[inline]
-    fn eq(&self, rhs: &SmallString<B>) -> bool {
-        self[..] == rhs[..]
-    }
+    fn eq(&self, rhs: &SmallString<B>) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> Eq for SmallString<A> {}
 
 impl<A: Array<Item = u8>> PartialOrd for SmallString<A> {
     #[inline]
-    fn partial_cmp(&self, rhs: &SmallString<A>) -> Option<Ordering> {
-        Some(self.cmp(rhs))
-    }
+    fn partial_cmp(&self, rhs: &SmallString<A>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> Ord for SmallString<A> {
@@ -826,9 +826,9 @@ impl<A: Array<Item = u8>> Ord for SmallString<A> {
 
 impl<A: Array<Item = u8>> Hash for SmallString<A> {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self[..].hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 /// A draining iterator for `SmallString`.
@@ -845,21 +845,21 @@ impl<'a> Iterator for Drain<'a> {
     type Item = char;
 
     #[inline]
-    fn next(&mut self) -> Option<char> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<char> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Drain<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<char> {
-        self.iter.next_back()
-    }
+    fn next_back(&mut self) -> Option<char> { unreachable!() 
+
+}
 }
 
 /// A range draining iterator for `SmallString`.
@@ -873,51 +873,51 @@ pub struct DrainRange<'a, A: Array<Item = u8>> {
 }
 
 impl<A: Array<Item = u8>> fmt::Debug for DrainRange<'_, A> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.drain.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> Iterator for DrainRange<'_, A> {
     type Item = char;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let mut buf = [0; 4];
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        buf[0] = self.drain.next()?;
-        let utf8_len = 1.max(buf[0].leading_ones() as usize);
 
-        for b in &mut buf[1..utf8_len] {
-            *b = self.drain.next().unwrap();
-        }
 
-        unsafe { str::from_utf8_unchecked(&buf[..utf8_len]) }
-            .chars()
-            .next()
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.drain.len();
-        (len.div_ceil(4), Some(len))
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<A: Array<Item = u8>> DoubleEndedIterator for DrainRange<'_, A> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let mut buf = [0; 4];
-        let mut i = 3;
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        buf[i] = self.drain.next_back()?;
 
-        while buf[i].leading_ones() == 1 {
-            i -= 1;
-            buf[i] = self.drain.next_back().unwrap();
-        }
 
-        unsafe { str::from_utf8_unchecked(&buf[i..]) }
-            .chars()
-            .next()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<A: Array<Item = u8>> FusedIterator for DrainRange<'_, A> {}
 
@@ -936,29 +936,29 @@ pub struct FromUtf8Error<A: Array<Item = u8>> {
 impl<A: Array<Item = u8>> FromUtf8Error<A> {
     /// Returns the slice of `[u8]` bytes that were attempted to convert to a `SmallString`.
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        let ptr = &self.buf as *const _ as *const u8;
-        unsafe { slice::from_raw_parts(ptr, A::size()) }
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+}
 
     /// Returns the byte array that was attempted to convert into a `SmallString`.
     #[inline]
-    pub fn into_buf(self) -> A {
-        self.buf
-    }
+    pub fn into_buf(self) -> A { unreachable!() 
+
+}
 
     /// Returns the `Utf8Error` to get more details about the conversion failure.
     #[inline]
-    pub fn utf8_error(&self) -> Utf8Error {
-        self.error
-    }
+    pub fn utf8_error(&self) -> Utf8Error { unreachable!() 
+
+}
 }
 
 impl<A: Array<Item = u8>> fmt::Display for FromUtf8Error<A> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&self.error, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

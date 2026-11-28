@@ -170,14 +170,14 @@ impl<L: ?Sized, R: ?Sized> TypeNe<L, R> {
     where
         L: Sized + Any,
         R: Sized + Any,
-    {
-        if TypeId::of::<L>() != TypeId::of::<R>() {
-            // SAFETY: unsound for the deprecated reason
-            unsafe { Some(TypeNe::new_unchecked()) }
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts this `TypeNe` into a [`TypeCmp`](crate::TypeCmp)
     /// 
@@ -363,33 +363,33 @@ include!{"./type_ne/extra_type_ne_methods.rs"}
 impl<L: ?Sized, R: ?Sized> Copy for TypeNe<L, R> {}
 
 impl<L: ?Sized, R: ?Sized> Clone for TypeNe<L, R> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Debug for TypeNe<L, R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("TypeNe")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialEq for TypeNe<L, R> {
-    fn eq(&self, _: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialOrd for TypeNe<L, R> {
-    fn partial_cmp(&self, _: &Self) -> Option<Ordering> {
-        Some(Ordering::Equal)
-    }
+    fn partial_cmp(&self, _: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Ord for TypeNe<L, R> {
-    fn cmp(&self, _: &Self) -> Ordering {
-        Ordering::Equal
-    }
+    fn cmp(&self, _: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Eq for TypeNe<L, R> {}

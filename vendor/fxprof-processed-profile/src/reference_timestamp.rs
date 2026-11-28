@@ -13,31 +13,31 @@ pub struct ReferenceTimestamp {
 
 impl ReferenceTimestamp {
     /// Create a reference timestamp from a [`Duration`] since the UNIX epoch.
-    pub fn from_duration_since_unix_epoch(duration: Duration) -> Self {
-        Self::from_millis_since_unix_epoch(duration.as_secs_f64() * 1000.0)
-    }
+    pub fn from_duration_since_unix_epoch(duration: Duration) -> Self { unreachable!() 
+
+}
 
     /// Create a reference timestamp from milliseconds since the UNIX epoch.
-    pub fn from_millis_since_unix_epoch(ms_since_unix_epoch: f64) -> Self {
-        Self {
-            ms_since_unix_epoch,
-        }
-    }
+    pub fn from_millis_since_unix_epoch(ms_since_unix_epoch: f64) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a reference timestamp from a [`SystemTime`].
-    pub fn from_system_time(system_time: SystemTime) -> Self {
-        Self::from_duration_since_unix_epoch(system_time.duration_since(UNIX_EPOCH).unwrap())
-    }
+    pub fn from_system_time(system_time: SystemTime) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SystemTime> for ReferenceTimestamp {
-    fn from(system_time: SystemTime) -> Self {
-        Self::from_system_time(system_time)
-    }
+    fn from(system_time: SystemTime) -> Self { unreachable!() 
+
+}
 }
 
 impl Serialize for ReferenceTimestamp {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        self.ms_since_unix_epoch.serialize(serializer)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }

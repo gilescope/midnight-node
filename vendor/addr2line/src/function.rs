@@ -185,12 +185,12 @@ impl<R: gimli::Reader> Functions<R> {
         file: DebugFile,
         unit: gimli::UnitRef<R>,
         ctx: &Context<R>,
-    ) -> Result<(), Error> {
-        for function in &*self.functions {
-            function.borrow(file, unit, ctx)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: gimli::Reader> Function<R> {

@@ -22,13 +22,13 @@ impl<S> VariantSerializer<S> {
         Self { variant, inner }
     }
 
-    fn end(self, inner: impl FnOnce(S) -> Result) -> Result {
-        let value = inner(self.inner)?;
-        let obj = Object::new();
-        obj.unchecked_ref::<ObjectExt>()
-            .set(static_str_to_js(self.variant), value);
-        Ok(obj.into())
-    }
+    fn end(self, inner: impl FnOnce(S) -> Result) -> Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S: ser::SerializeTupleStruct<Ok = JsValue, Error = Error>> ser::SerializeTupleVariant
@@ -37,13 +37,13 @@ impl<S: ser::SerializeTupleStruct<Ok = JsValue, Error = Error>> ser::SerializeTu
     type Ok = JsValue;
     type Error = Error;
 
-    fn serialize_field<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> {
-        self.inner.serialize_field(value)
-    }
+    fn serialize_field<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        self.end(S::end)
-    }
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 impl<S: ser::SerializeStruct<Ok = JsValue, Error = Error>> ser::SerializeStructVariant
@@ -56,13 +56,13 @@ impl<S: ser::SerializeStruct<Ok = JsValue, Error = Error>> ser::SerializeStructV
         &mut self,
         key: &'static str,
         value: &T,
-    ) -> Result<()> {
-        self.inner.serialize_field(key, value)
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        self.end(S::end)
-    }
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 /// Serializes Rust iterables and tuples into JS arrays.
@@ -73,54 +73,54 @@ pub struct ArraySerializer<'s> {
 }
 
 impl<'s> ArraySerializer<'s> {
-    fn new(serializer: &'s Serializer) -> Self {
-        Self {
-            serializer,
-            target: Array::new(),
-            idx: 0,
-        }
-    }
+    fn new(serializer: &'s Serializer) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ser::SerializeSeq for ArraySerializer<'_> {
     type Ok = JsValue;
     type Error = Error;
 
-    fn serialize_element<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> {
-        self.target.set(self.idx, value.serialize(self.serializer)?);
-        self.idx += 1;
-        Ok(())
-    }
+    fn serialize_element<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        Ok(self.target.into())
-    }
+
+
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 impl ser::SerializeTuple for ArraySerializer<'_> {
     type Ok = JsValue;
     type Error = Error;
 
-    fn serialize_element<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> {
-        ser::SerializeSeq::serialize_element(self, value)
-    }
+    fn serialize_element<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        ser::SerializeSeq::end(self)
-    }
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 impl ser::SerializeTupleStruct for ArraySerializer<'_> {
     type Ok = JsValue;
     type Error = Error;
 
-    fn serialize_field<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> {
-        ser::SerializeTuple::serialize_element(self, value)
-    }
+    fn serialize_field<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        ser::SerializeTuple::end(self)
-    }
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 pub enum MapResult {
@@ -139,53 +139,53 @@ pub struct MapSerializer<'s> {
 }
 
 impl<'s> MapSerializer<'s> {
-    pub fn new(serializer: &'s Serializer, as_object: bool) -> Self {
-        Self {
-            serializer,
-            target: if as_object {
-                MapResult::Object(Object::new())
-            } else {
-                MapResult::Map(Map::new())
-            },
-            next_key: None,
-        }
-    }
+    pub fn new(serializer: &'s Serializer, as_object: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ser::SerializeMap for MapSerializer<'_> {
     type Ok = JsValue;
     type Error = Error;
 
-    fn serialize_key<T: ?Sized + Serialize>(&mut self, key: &T) -> Result<()> {
-        debug_assert!(self.next_key.is_none());
-        self.next_key = Some(key.serialize(self.serializer)?);
-        Ok(())
-    }
+    fn serialize_key<T: ?Sized + Serialize>(&mut self, key: &T) -> Result<()> { unreachable!() 
 
-    fn serialize_value<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> {
-        let key = self.next_key.take().unwrap_throw();
-        let value_ser = value.serialize(self.serializer)?;
-        match &self.target {
-            MapResult::Map(map) => {
-                map.set(&key, &value_ser);
-            }
-            MapResult::Object(object) => {
-                let key = key.dyn_into::<JsString>().map_err(|_| {
-                    Error::custom("Map key is not a string and cannot be an object key")
-                })?;
-                object.unchecked_ref::<ObjectExt>().set(key, value_ser);
-            }
-        }
-        Ok(())
-    }
 
-    fn end(self) -> Result {
-        debug_assert!(self.next_key.is_none());
-        match self.target {
-            MapResult::Map(map) => Ok(map.into()),
-            MapResult::Object(object) => Ok(object.into()),
-        }
-    }
+
+}
+
+    fn serialize_value<T: ?Sized + Serialize>(&mut self, value: &T) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Serializes Rust structs into plain JS objects.
@@ -195,12 +195,12 @@ pub struct ObjectSerializer<'s> {
 }
 
 impl<'s> ObjectSerializer<'s> {
-    pub fn new(serializer: &'s Serializer) -> Self {
-        Self {
-            serializer,
-            target: Object::new().unchecked_into::<ObjectExt>(),
-        }
-    }
+    pub fn new(serializer: &'s Serializer) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl ser::SerializeStruct for ObjectSerializer<'_> {
@@ -211,15 +211,15 @@ impl ser::SerializeStruct for ObjectSerializer<'_> {
         &mut self,
         key: &'static str,
         value: &T,
-    ) -> Result<()> {
-        let value = value.serialize(self.serializer)?;
-        self.target.set(static_str_to_js(key), value);
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
 
-    fn end(self) -> Result {
-        Ok(self.target.into())
-    }
+
+
+}
+
+    fn end(self) -> Result { unreachable!() 
+
+}
 }
 
 /// A [`serde::Serializer`] that converts supported Rust values into a [`JsValue`].
@@ -326,104 +326,104 @@ impl<'s> ser::Serializer for &'s Serializer {
     /// If `serialize_large_number_types_as_bigints` is set to `false`,
     /// `i64` is serialized as a JS number. But in this mode only numbers
     /// within the safe integer range are supported.
-    fn serialize_i64(self, v: i64) -> Result {
-        if self.serialize_large_number_types_as_bigints {
-            return Ok(v.into());
-        }
+    fn serialize_i64(self, v: i64) -> Result { unreachable!() 
 
-        // Note: don't try to "simplify" by using `.abs()` as it can overflow,
-        // but range check can't.
-        const MIN_SAFE_INTEGER: i64 = Number::MIN_SAFE_INTEGER as i64;
-        const MAX_SAFE_INTEGER: i64 = Number::MAX_SAFE_INTEGER as i64;
 
-        if (MIN_SAFE_INTEGER..=MAX_SAFE_INTEGER).contains(&v) {
-            self.serialize_f64(v as _)
-        } else {
-            Err(Error::custom(format_args!(
-                "{} can't be represented as a JavaScript number",
-                v
-            )))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serializes `u64` into a `BigInt` or a JS number.
     ///
     /// If `serialize_large_number_types_as_bigints` is set to `false`,
     /// `u64` is serialized as a JS number. But in this mode only numbers
     /// within the safe integer range are supported.
-    fn serialize_u64(self, v: u64) -> Result {
-        if self.serialize_large_number_types_as_bigints {
-            return Ok(v.into());
-        }
+    fn serialize_u64(self, v: u64) -> Result { unreachable!() 
 
-        if v <= Number::MAX_SAFE_INTEGER as u64 {
-            self.serialize_f64(v as _)
-        } else {
-            Err(Error::custom(format_args!(
-                "{} can't be represented as a JavaScript number",
-                v
-            )))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serializes `i128` into a `BigInt`.
-    fn serialize_i128(self, v: i128) -> Result {
-        Ok(JsValue::from(v))
-    }
+    fn serialize_i128(self, v: i128) -> Result { unreachable!() 
+
+}
 
     /// Serializes `u128` into a `BigInt`.
-    fn serialize_u128(self, v: u128) -> Result {
-        Ok(JsValue::from(v))
-    }
+    fn serialize_u128(self, v: u128) -> Result { unreachable!() 
+
+}
 
     /// Serializes `char` into a JS string.
-    fn serialize_char(self, v: char) -> Result {
-        Ok(JsString::from(v).into())
-    }
+    fn serialize_char(self, v: char) -> Result { unreachable!() 
+
+}
 
     /// Serializes `bytes` into a JS `Uint8Array` or a plain JS array.
     ///
     /// If `serialize_bytes_as_arrays` is set to `true`, bytes are serialized as plain JS arrays.
-    fn serialize_bytes(self, v: &[u8]) -> Result {
-        // Create a `Uint8Array` view into a Rust slice, and immediately copy it to the JS memory.
-        //
-        // This is necessary because any allocation in WebAssembly can require reallocation of the
-        // backing memory, which will invalidate existing views (including `Uint8Array`).
-        let view = unsafe { Uint8Array::view(v) };
-        if self.serialize_bytes_as_arrays {
-            Ok(JsValue::from(Array::from(view.as_ref())))
-        } else {
-            Ok(JsValue::from(Uint8Array::new(view.as_ref())))
-        }
-    }
+    fn serialize_bytes(self, v: &[u8]) -> Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serializes `None` into `undefined` or `null`.
     ///
     /// If `serialize_missing_as_null` is set to `true`, `None` is serialized as `null`.
-    fn serialize_none(self) -> Result {
-        self.serialize_unit()
-    }
+    fn serialize_none(self) -> Result { unreachable!() 
+
+}
 
     /// Serializes `Some(T)` as `T`.
-    fn serialize_some<T: ?Sized + Serialize>(self, value: &T) -> Result {
-        value.serialize(self)
-    }
+    fn serialize_some<T: ?Sized + Serialize>(self, value: &T) -> Result { unreachable!() 
+
+}
 
     /// Serializes `()` into `undefined` or `null`.
     ///
     /// If `serialize_missing_as_null` is set to `true`, `()` is serialized as `null`.
-    fn serialize_unit(self) -> Result {
-        Ok(if self.serialize_missing_as_null {
-            JsValue::NULL
-        } else {
-            JsValue::UNDEFINED
-        })
-    }
+    fn serialize_unit(self) -> Result { unreachable!() 
+
+
+
+
+
+}
 
     /// Serializes unit structs into `undefined` or `null`.
-    fn serialize_unit_struct(self, _name: &'static str) -> Result {
-        self.serialize_unit()
-    }
+    fn serialize_unit_struct(self, _name: &'static str) -> Result { unreachable!() 
+
+}
 
     /// For compatibility with serde-json, serializes unit variants as "Variant" strings.
     fn serialize_unit_variant(
@@ -431,25 +431,25 @@ impl<'s> ser::Serializer for &'s Serializer {
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result {
-        Ok(static_str_to_js(variant).into())
-    }
+    ) -> Result { unreachable!() 
+
+}
 
     /// Serializes newtype structs as their inner values.
     fn serialize_newtype_struct<T: ?Sized + Serialize>(
         self,
         name: &'static str,
         value: &T,
-    ) -> Result {
-        if name == PRESERVED_VALUE_MAGIC {
-            let abi = value.serialize(self)?.unchecked_into_f64() as u32;
-            // `PreservedValueSerWrapper` gives us ABI of a reference to a `JsValue` that is
-            // guaranteed to be alive only during this call.
-            // We must clone it before giving away the value to the caller.
-            return Ok(unsafe { JsValue::ref_from_abi(abi) }.as_ref().clone());
-        }
-        value.serialize(self)
-    }
+    ) -> Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Serializes newtype variants as their inner values.
     fn serialize_newtype_variant<T: ?Sized + Serialize>(
@@ -458,29 +458,29 @@ impl<'s> ser::Serializer for &'s Serializer {
         _variant_index: u32,
         variant: &'static str,
         value: &T,
-    ) -> Result {
-        VariantSerializer::new(variant, self.serialize_newtype_struct(variant, value)?).end(Ok)
-    }
+    ) -> Result { unreachable!() 
+
+}
 
     /// Serializes any Rust iterable as a JS Array.
     // TODO: Figure out if there is a way to detect and serialize `Set` differently.
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> {
-        Ok(ArraySerializer::new(self))
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
+
+}
 
     /// Serializes Rust tuples as JS arrays.
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> {
-        self.serialize_seq(Some(len))
-    }
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     /// Serializes Rust tuple structs as JS arrays.
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        self.serialize_tuple(len)
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     /// Serializes Rust tuple variants as `{"Variant": [ ...tuple... ]}`.
     fn serialize_tuple_variant(
@@ -489,24 +489,24 @@ impl<'s> ser::Serializer for &'s Serializer {
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Ok(VariantSerializer::new(
-            variant,
-            self.serialize_tuple_struct(variant, len)?,
-        ))
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
+
+
+
+
+}
 
     /// Serializes Rust maps into JS `Map` or plain JS objects.
     ///
     /// See [`MapSerializer`] for more details.
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
-        Ok(MapSerializer::new(self, self.serialize_maps_as_objects))
-    }
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
 
     /// Serializes Rust typed structs into plain JS objects.
-    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> {
-        Ok(ObjectSerializer::new(self))
-    }
+    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     /// Serializes Rust struct-like variants into `{"Variant": { ...fields... }}`.
     fn serialize_struct_variant(
@@ -515,10 +515,10 @@ impl<'s> ser::Serializer for &'s Serializer {
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Ok(VariantSerializer::new(
-            variant,
-            self.serialize_struct(variant, len)?,
-        ))
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+
+
+
+}
 }

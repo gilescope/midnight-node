@@ -11,21 +11,21 @@ pub trait SignatureEncoding:
     type Repr: 'static + AsRef<[u8]> + Clone + Send + Sync;
 
     /// Encode signature as its byte representation.
-    fn to_bytes(&self) -> Self::Repr {
-        self.clone()
-            .try_into()
-            .ok()
-            .expect("signature encoding error")
-    }
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+
+
+
+}
 
     /// Encode signature as a byte vector.
     #[cfg(feature = "alloc")]
-    fn to_vec(&self) -> Vec<u8> {
-        self.to_bytes().as_ref().to_vec()
-    }
+    fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Get the length of this signature when encoded.
-    fn encoded_len(&self) -> usize {
-        self.to_bytes().as_ref().len()
-    }
+    fn encoded_len(&self) -> usize { unreachable!() 
+
+}
 }

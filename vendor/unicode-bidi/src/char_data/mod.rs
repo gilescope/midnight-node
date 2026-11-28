@@ -31,9 +31,9 @@ pub struct HardcodedBidiData;
 
 #[cfg(feature = "hardcoded-data")]
 impl BidiDataSource for HardcodedBidiData {
-    fn bidi_class(&self, c: char) -> BidiClass {
-        bsearch_range_value_table(c, bidi_class_table)
-    }
+    fn bidi_class(&self, c: char) -> BidiClass { unreachable!() 
+
+}
 }
 
 /// Find the `BidiClass` of a single char.
@@ -45,21 +45,21 @@ pub fn bidi_class(c: char) -> BidiClass {
 /// If this character is a bracket according to BidiBrackets.txt,
 /// return the corresponding *normalized* *opening bracket* of the pair,
 /// and whether or not it itself is an opening bracket.
-pub(crate) fn bidi_matched_opening_bracket(c: char) -> Option<BidiMatchedOpeningBracket> {
-    for pair in self::tables::bidi_pairs_table {
-        if pair.0 == c || pair.1 == c {
-            let skeleton = pair.2.unwrap_or(pair.0);
-            return Some(BidiMatchedOpeningBracket {
-                opening: skeleton,
-                is_open: pair.0 == c,
-            });
-        }
-    }
-    None
+pub(crate) fn bidi_matched_opening_bracket(c: char) -> Option<BidiMatchedOpeningBracket> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn is_rtl(bidi_class: BidiClass) -> bool {
-    matches!(bidi_class, RLE | RLO | RLI)
+pub fn is_rtl(bidi_class: BidiClass) -> bool { unreachable!() 
+
 }
 
 #[cfg(feature = "hardcoded-data")]

@@ -36,37 +36,37 @@ impl SamplingInterval {
     /// Create a sampling interval from a sampling frequency in Hz.
     ///
     /// Panics on zero or negative values.
-    pub fn from_hz(samples_per_second: f32) -> Self {
-        assert!(samples_per_second > 0.0);
-        let nanos = (1_000_000_000.0 / samples_per_second) as u64;
-        Self::from_nanos(nanos)
-    }
+    pub fn from_hz(samples_per_second: f32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a sampling interval from a value in milliseconds.
-    pub fn from_millis(millis: u64) -> Self {
-        Self::from_nanos(millis * 1_000_000)
-    }
+    pub fn from_millis(millis: u64) -> Self { unreachable!() 
+
+}
 
     /// Create a sampling interval from a value in nanoseconds
-    pub fn from_nanos(nanos: u64) -> Self {
-        Self { nanos }
-    }
+    pub fn from_nanos(nanos: u64) -> Self { unreachable!() 
+
+}
 
     /// Convert the interval to nanoseconds.
-    pub fn nanos(&self) -> u64 {
-        self.nanos
-    }
+    pub fn nanos(&self) -> u64 { unreachable!() 
+
+}
 
     /// Convert the interval to float seconds.
-    pub fn as_secs_f64(&self) -> f64 {
-        self.nanos as f64 / 1_000_000_000.0
-    }
+    pub fn as_secs_f64(&self) -> f64 { unreachable!() 
+
+}
 }
 
 impl From<Duration> for SamplingInterval {
-    fn from(duration: Duration) -> Self {
-        Self::from_nanos(duration.as_nanos() as u64)
-    }
+    fn from(duration: Duration) -> Self { unreachable!() 
+
+}
 }
 
 /// A handle for an interned string, returned from [`Profile::intern_string`].
@@ -126,96 +126,96 @@ impl Profile {
         product: &str,
         reference_timestamp: ReferenceTimestamp,
         interval: SamplingInterval,
-    ) -> Self {
-        Profile {
-            interval,
-            product: product.to_string(),
-            threads: Vec::new(),
-            global_libs: GlobalLibTable::new(),
-            kernel_libs: LibMappings::new(),
-            reference_timestamp,
-            processes: Vec::new(),
-            string_table: GlobalStringTable::new(),
-            marker_schemas: FastHashMap::default(),
-            categories: vec![Category {
-                name: "Other".to_string(),
-                color: CategoryColor::Gray,
-                subcategories: Vec::new(),
-            }],
-            used_pids: FastHashMap::default(),
-            used_tids: FastHashMap::default(),
-            counters: Vec::new(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Change the declared sampling interval.
-    pub fn set_interval(&mut self, interval: SamplingInterval) {
-        self.interval = interval;
-    }
+    pub fn set_interval(&mut self, interval: SamplingInterval) { unreachable!() 
+
+}
 
     /// Change the reference timestamp.
-    pub fn set_reference_timestamp(&mut self, reference_timestamp: ReferenceTimestamp) {
-        self.reference_timestamp = reference_timestamp;
-    }
+    pub fn set_reference_timestamp(&mut self, reference_timestamp: ReferenceTimestamp) { unreachable!() 
+
+}
 
     /// Change the product name.
-    pub fn set_product(&mut self, product: &str) {
-        self.product = product.to_string();
-    }
+    pub fn set_product(&mut self, product: &str) { unreachable!() 
+
+}
 
     /// Add a category and return its handle.
     ///
     /// Categories are used for stack frames and markers, as part of a "category pair".
-    pub fn add_category(&mut self, name: &str, color: CategoryColor) -> CategoryHandle {
-        let handle = CategoryHandle(self.categories.len() as u16);
-        self.categories.push(Category {
-            name: name.to_string(),
-            color,
-            subcategories: Vec::new(),
-        });
-        handle
-    }
+    pub fn add_category(&mut self, name: &str, color: CategoryColor) -> CategoryHandle { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add a subcategory for a category, and return the "category pair" handle.
-    pub fn add_subcategory(&mut self, category: CategoryHandle, name: &str) -> CategoryPairHandle {
-        let subcategory = self.categories[category.0 as usize].add_subcategory(name.into());
-        CategoryPairHandle(category, Some(subcategory))
-    }
+    pub fn add_subcategory(&mut self, category: CategoryHandle, name: &str) -> CategoryPairHandle { unreachable!() 
+
+
+}
 
     /// Add an empty process. The name, pid and start time can be changed afterwards,
     /// but they are required here because they have to be present in the profile JSON.
-    pub fn add_process(&mut self, name: &str, pid: u32, start_time: Timestamp) -> ProcessHandle {
-        let pid = self.make_unique_pid(pid);
-        let handle = ProcessHandle(self.processes.len());
-        self.processes.push(Process::new(name, pid, start_time));
-        handle
-    }
+    pub fn add_process(&mut self, name: &str, pid: u32, start_time: Timestamp) -> ProcessHandle { unreachable!() 
 
-    fn make_unique_pid(&mut self, pid: u32) -> String {
-        Self::make_unique_pid_or_tid(&mut self.used_pids, pid)
-    }
 
-    fn make_unique_tid(&mut self, tid: u32) -> String {
-        Self::make_unique_pid_or_tid(&mut self.used_tids, tid)
-    }
+
+
+}
+
+    fn make_unique_pid(&mut self, pid: u32) -> String { unreachable!() 
+
+}
+
+    fn make_unique_tid(&mut self, tid: u32) -> String { unreachable!() 
+
+}
 
     /// Appends ".1" / ".2" etc. to the pid or tid if needed.
     ///
     /// The map contains the next suffix for each pid/tid, or no entry if the pid/tid
     /// hasn't been used before and needs no suffix.
-    fn make_unique_pid_or_tid(map: &mut FastHashMap<u32, u32>, id: u32) -> String {
-        match map.entry(id) {
-            std::collections::hash_map::Entry::Occupied(mut entry) => {
-                let suffix = *entry.get();
-                *entry.get_mut() += 1;
-                format!("{id}.{suffix}")
-            }
-            std::collections::hash_map::Entry::Vacant(entry) => {
-                entry.insert(1);
-                format!("{id}")
-            }
-        }
-    }
+    fn make_unique_pid_or_tid(map: &mut FastHashMap<u32, u32>, id: u32) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a counter. Counters let you make graphs with a time axis and a Y axis. One example of a
     /// counter is memory usage.
@@ -239,41 +239,41 @@ impl Profile {
         name: &str,
         category: &str,
         description: &str,
-    ) -> CounterHandle {
-        let handle = CounterHandle(self.counters.len());
-        self.counters.push(Counter::new(
-            name,
-            category,
-            description,
-            process,
-            self.processes[process.0].pid(),
-        ));
-        handle
-    }
+    ) -> CounterHandle { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Change the start time of a process.
-    pub fn set_process_start_time(&mut self, process: ProcessHandle, start_time: Timestamp) {
-        self.processes[process.0].set_start_time(start_time);
-    }
+    pub fn set_process_start_time(&mut self, process: ProcessHandle, start_time: Timestamp) { unreachable!() 
+
+}
 
     /// Set the end time of a process.
-    pub fn set_process_end_time(&mut self, process: ProcessHandle, end_time: Timestamp) {
-        self.processes[process.0].set_end_time(end_time);
-    }
+    pub fn set_process_end_time(&mut self, process: ProcessHandle, end_time: Timestamp) { unreachable!() 
+
+}
 
     /// Change the name of a process.
-    pub fn set_process_name(&mut self, process: ProcessHandle, name: &str) {
-        self.processes[process.0].set_name(name);
-    }
+    pub fn set_process_name(&mut self, process: ProcessHandle, name: &str) { unreachable!() 
+
+}
 
     /// Get the `LibraryHandle` for a library. This handle is used in [`Profile::add_lib_mapping`]
     /// and in the pre-resolved [`Frame`] variants.
     ///
     /// Knowing the library information allows symbolication of native stacks once the
     /// profile is opened in the Firefox Profiler.
-    pub fn add_lib(&mut self, library: LibraryInfo) -> LibraryHandle {
-        self.global_libs.handle_for_lib(library)
-    }
+    pub fn add_lib(&mut self, library: LibraryInfo) -> LibraryHandle { unreachable!() 
+
+}
 
     /// Set the symbol table for a library.
     ///
@@ -284,9 +284,9 @@ impl Profile {
     /// table afterwards.
     ///
     /// Symbol tables are optional.
-    pub fn set_lib_symbol_table(&mut self, library: LibraryHandle, symbol_table: Arc<SymbolTable>) {
-        self.global_libs.set_lib_symbol_table(library, symbol_table);
-    }
+    pub fn set_lib_symbol_table(&mut self, library: LibraryHandle, symbol_table: Arc<SymbolTable>) { unreachable!() 
+
+}
 
     /// For a given process, define where in the virtual memory of this process the given library
     /// is mapped.
@@ -304,25 +304,25 @@ impl Profile {
         start_avma: u64,
         end_avma: u64,
         relative_address_at_start: u32,
-    ) {
-        self.processes[process.0].add_lib_mapping(
-            lib,
-            start_avma,
-            end_avma,
-            relative_address_at_start,
-        );
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Mark the library mapping at the specified start address in the specified process as
     /// unloaded, so that future calls to [`Profile::add_sample`] know about the removal.
-    pub fn remove_lib_mapping(&mut self, process: ProcessHandle, start_avma: u64) {
-        self.processes[process.0].remove_lib_mapping(start_avma);
-    }
+    pub fn remove_lib_mapping(&mut self, process: ProcessHandle, start_avma: u64) { unreachable!() 
+
+}
 
     /// Clear all library mappings in the specified process.
-    pub fn clear_process_lib_mappings(&mut self, process: ProcessHandle) {
-        self.processes[process.0].remove_all_lib_mappings();
-    }
+    pub fn clear_process_lib_mappings(&mut self, process: ProcessHandle) { unreachable!() 
+
+}
 
     /// Add a kernel library mapping. This allows symbolication of kernel stacks once the profile is
     /// opened in the Firefox Profiler. Kernel libraries are global and not tied to a process.
@@ -337,16 +337,16 @@ impl Profile {
         start_avma: u64,
         end_avma: u64,
         relative_address_at_start: u32,
-    ) {
-        self.kernel_libs
-            .add_mapping(start_avma, end_avma, relative_address_at_start, lib);
-    }
+    ) { unreachable!() 
+
+
+}
 
     /// Mark the kernel library at the specified start address as
     /// unloaded, so that future calls to [`Profile::add_sample`] know about the unloading.
-    pub fn remove_kernel_lib_mapping(&mut self, start_avma: u64) {
-        self.kernel_libs.remove_mapping(start_avma);
-    }
+    pub fn remove_kernel_lib_mapping(&mut self, start_avma: u64) { unreachable!() 
+
+}
 
     /// Add an empty thread to the specified process.
     pub fn add_thread(
@@ -355,42 +355,42 @@ impl Profile {
         tid: u32,
         start_time: Timestamp,
         is_main: bool,
-    ) -> ThreadHandle {
-        let tid = self.make_unique_tid(tid);
-        let handle = ThreadHandle(self.threads.len());
-        self.threads
-            .push(Thread::new(process, tid, start_time, is_main));
-        self.processes[process.0].add_thread(handle);
-        handle
-    }
+    ) -> ThreadHandle { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Change the name of a thread.
-    pub fn set_thread_name(&mut self, thread: ThreadHandle, name: &str) {
-        self.threads[thread.0].set_name(name);
-    }
+    pub fn set_thread_name(&mut self, thread: ThreadHandle, name: &str) { unreachable!() 
+
+}
 
     /// Change the start time of a thread.
-    pub fn set_thread_start_time(&mut self, thread: ThreadHandle, start_time: Timestamp) {
-        self.threads[thread.0].set_start_time(start_time);
-    }
+    pub fn set_thread_start_time(&mut self, thread: ThreadHandle, start_time: Timestamp) { unreachable!() 
+
+}
 
     /// Set the end time of a thread.
-    pub fn set_thread_end_time(&mut self, thread: ThreadHandle, end_time: Timestamp) {
-        self.threads[thread.0].set_end_time(end_time);
-    }
+    pub fn set_thread_end_time(&mut self, thread: ThreadHandle, end_time: Timestamp) { unreachable!() 
+
+}
 
     /// Turn the string into in a [`StringHandle`], for use in [`Frame::Label`].
-    pub fn intern_string(&mut self, s: &str) -> StringHandle {
-        StringHandle(self.string_table.index_for_string(s))
-    }
+    pub fn intern_string(&mut self, s: &str) -> StringHandle { unreachable!() 
+
+}
 
     /// Get the string for a string handle. This is sometimes useful when writing tests.
     ///
     /// Panics if the handle wasn't found, which can happen if you pass a handle
     /// from a different Profile instance.
-    pub fn get_string(&self, handle: StringHandle) -> &str {
-        self.string_table.get_string(handle.0).unwrap()
-    }
+    pub fn get_string(&self, handle: StringHandle) -> &str { unreachable!() 
+
+}
 
     /// Add a sample to the given thread.
     ///
@@ -422,10 +422,10 @@ impl Profile {
         frames: impl Iterator<Item = FrameInfo>,
         cpu_delta: CpuDelta,
         weight: i32,
-    ) {
-        let stack_index = self.stack_index_for_frames(thread, frames);
-        self.threads[thread.0].add_sample(timestamp, stack_index, cpu_delta, weight);
-    }
+    ) { unreachable!() 
+
+
+}
 
     /// Add a sample with a CPU delta of zero. Internally, multiple consecutive
     /// samples with a delta of zero will be combined into one sample with an accumulated
@@ -435,9 +435,9 @@ impl Profile {
         thread: ThreadHandle,
         timestamp: Timestamp,
         weight: i32,
-    ) {
-        self.threads[thread.0].add_sample_same_stack_zero_cpu(timestamp, weight);
-    }
+    ) { unreachable!() 
+
+}
 
     /// Add a marker to the given thread.
     pub fn add_marker<T: ProfilerMarker>(
@@ -446,12 +446,12 @@ impl Profile {
         name: &str,
         marker: T,
         timing: MarkerTiming,
-    ) {
-        self.marker_schemas
-            .entry(T::MARKER_TYPE_NAME)
-            .or_insert_with(T::schema);
-        self.threads[thread.0].add_marker(name, marker, timing, None);
-    }
+    ) { unreachable!() 
+
+
+
+
+}
 
     /// Add a marker to the given thread, with a stack.
     pub fn add_marker_with_stack<T: ProfilerMarker>(
@@ -461,13 +461,13 @@ impl Profile {
         marker: T,
         timing: MarkerTiming,
         stack_frames: impl Iterator<Item = FrameInfo>,
-    ) {
-        self.marker_schemas
-            .entry(T::MARKER_TYPE_NAME)
-            .or_insert_with(T::schema);
-        let stack_index = self.stack_index_for_frames(thread, stack_frames);
-        self.threads[thread.0].add_marker(name, marker, timing, stack_index);
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a data point to a counter. For a memory counter, `value_delta` is the number
     /// of bytes that have been allocated / deallocated since the previous counter sample, and
@@ -486,175 +486,175 @@ impl Profile {
         timestamp: Timestamp,
         value_delta: f64,
         number_of_operations_delta: u32,
-    ) {
-        self.counters[counter.0].add_sample(timestamp, value_delta, number_of_operations_delta)
-    }
+    ) { unreachable!() 
+
+}
 
     // frames is ordered from caller to callee, i.e. root function first, pc last
     fn stack_index_for_frames(
         &mut self,
         thread: ThreadHandle,
         frames: impl Iterator<Item = FrameInfo>,
-    ) -> Option<usize> {
-        let thread = &mut self.threads[thread.0];
-        let process = &mut self.processes[thread.process().0];
-        let mut prefix = None;
-        for frame_info in frames {
-            let location = match frame_info.frame {
-                Frame::InstructionPointer(ip) => {
-                    process.convert_address(&mut self.global_libs, &mut self.kernel_libs, ip)
-                }
-                Frame::ReturnAddress(ra) => process.convert_address(
-                    &mut self.global_libs,
-                    &mut self.kernel_libs,
-                    ra.saturating_sub(1),
-                ),
-                Frame::RelativeAddressFromInstructionPointer(lib_handle, relative_address) => {
-                    let global_lib_index = self.global_libs.index_for_used_lib(lib_handle);
-                    InternalFrameLocation::AddressInLib(relative_address, global_lib_index)
-                }
-                Frame::RelativeAddressFromReturnAddress(lib_handle, relative_address) => {
-                    let global_lib_index = self.global_libs.index_for_used_lib(lib_handle);
-                    let nudged_relative_address = relative_address.saturating_sub(1);
-                    InternalFrameLocation::AddressInLib(nudged_relative_address, global_lib_index)
-                }
-                Frame::Label(string_index) => {
-                    let thread_string_index =
-                        thread.convert_string_index(&self.string_table, string_index.0);
-                    InternalFrameLocation::Label(thread_string_index)
-                }
-            };
-            let internal_frame = InternalFrame {
-                location,
-                flags: frame_info.flags,
-                category_pair: frame_info.category_pair,
-            };
-            let frame_index = thread.frame_index_for_frame(internal_frame, &self.global_libs);
-            prefix =
-                Some(thread.stack_index_for_stack(prefix, frame_index, frame_info.category_pair));
-        }
-        prefix
-    }
+    ) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a flattened list of `ThreadHandle`s in the right order.
     ///
     // The processed profile format has all threads from all processes in a flattened threads list.
     // Each thread duplicates some information about its process, which allows the Firefox Profiler
     // UI to group threads from the same process.
-    fn sorted_threads(&self) -> (Vec<ThreadHandle>, Vec<usize>) {
-        let mut sorted_threads = Vec::with_capacity(self.threads.len());
-        let mut first_thread_index_per_process = Vec::with_capacity(self.processes.len());
+    fn sorted_threads(&self) -> (Vec<ThreadHandle>, Vec<usize>) { unreachable!() 
 
-        let mut sorted_processes: Vec<_> = (0..self.processes.len()).map(ProcessHandle).collect();
-        sorted_processes.sort_by(|a_handle, b_handle| {
-            let a = &self.processes[a_handle.0];
-            let b = &self.processes[b_handle.0];
-            a.cmp_for_json_order(b)
-        });
 
-        for process in sorted_processes {
-            let prev_len = sorted_threads.len();
-            first_thread_index_per_process.push(prev_len);
-            sorted_threads.extend_from_slice(self.processes[process.0].threads());
 
-            let sorted_threads_for_this_process = &mut sorted_threads[prev_len..];
-            sorted_threads_for_this_process.sort_by(|a_handle, b_handle| {
-                let a = &self.threads[a_handle.0];
-                let b = &self.threads[b_handle.0];
-                a.cmp_for_json_order(b)
-            });
-        }
 
-        (sorted_threads, first_thread_index_per_process)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn serializable_threads<'a>(
         &'a self,
         sorted_threads: &'a [ThreadHandle],
-    ) -> SerializableProfileThreadsProperty<'a> {
-        SerializableProfileThreadsProperty {
-            threads: &self.threads,
-            processes: &self.processes,
-            categories: &self.categories,
-            sorted_threads,
-        }
-    }
+    ) -> SerializableProfileThreadsProperty<'a> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serializable_counters<'a>(
         &'a self,
         first_thread_index_per_process: &'a [usize],
-    ) -> SerializableProfileCountersProperty<'a> {
-        SerializableProfileCountersProperty {
-            counters: &self.counters,
-            first_thread_index_per_process,
-        }
-    }
+    ) -> SerializableProfileCountersProperty<'a> { unreachable!() 
 
-    fn contains_js_function(&self) -> bool {
-        self.threads.iter().any(|t| t.contains_js_function())
-    }
+
+
+
+}
+
+    fn contains_js_function(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Serialize for Profile {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let (sorted_threads, first_thread_index_per_process) = self.sorted_threads();
-        let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("meta", &SerializableProfileMeta(self))?;
-        map.serialize_entry("libs", &self.global_libs)?;
-        map.serialize_entry("threads", &self.serializable_threads(&sorted_threads))?;
-        map.serialize_entry("pages", &[] as &[()])?;
-        map.serialize_entry("profilerOverhead", &[] as &[()])?;
-        map.serialize_entry(
-            "counters",
-            &self.serializable_counters(&first_thread_index_per_process),
-        )?;
-        map.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SerializableProfileMeta<'a>(&'a Profile);
 
 impl<'a> Serialize for SerializableProfileMeta<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("categories", &self.0.categories)?;
-        map.serialize_entry("debug", &false)?;
-        map.serialize_entry(
-            "extensions",
-            &json!({
-                "length": 0,
-                "baseURL": [],
-                "id": [],
-                "name": [],
-            }),
-        )?;
-        map.serialize_entry("interval", &(self.0.interval.as_secs_f64() * 1000.0))?;
-        map.serialize_entry("preprocessedProfileVersion", &46)?;
-        map.serialize_entry("processType", &0)?;
-        map.serialize_entry("product", &self.0.product)?;
-        map.serialize_entry(
-            "sampleUnits",
-            &json!({
-                "time": "ms",
-                "eventDelay": "ms",
-                "threadCPUDelta": "µs",
-            }),
-        )?;
-        map.serialize_entry("startTime", &self.0.reference_timestamp)?;
-        map.serialize_entry("symbolicated", &false)?;
-        map.serialize_entry("pausedRanges", &[] as &[()])?;
-        map.serialize_entry("version", &24)?;
-        map.serialize_entry("usesOnlyOneStackType", &(!self.0.contains_js_function()))?;
-        map.serialize_entry("doesNotUseFrameImplementation", &true)?;
-        map.serialize_entry("sourceCodeIsNotOnSearchfox", &true)?;
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
 
-        let mut marker_schemas: Vec<MarkerSchema> =
-            self.0.marker_schemas.values().cloned().collect();
-        marker_schemas.sort_by_key(|schema| schema.type_name);
-        map.serialize_entry("markerSchema", &marker_schemas)?;
 
-        map.end()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SerializableProfileThreadsProperty<'a> {
@@ -665,18 +665,18 @@ struct SerializableProfileThreadsProperty<'a> {
 }
 
 impl<'a> Serialize for SerializableProfileThreadsProperty<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut seq = serializer.serialize_seq(Some(self.threads.len()))?;
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
 
-        for thread in self.sorted_threads {
-            let categories = &self.categories;
-            let thread = &self.threads[thread.0];
-            let process = &self.processes[thread.process().0];
-            seq.serialize_element(&SerializableProfileThread(process, thread, categories))?;
-        }
 
-        seq.end()
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 struct SerializableProfileCountersProperty<'a> {
@@ -685,34 +685,34 @@ struct SerializableProfileCountersProperty<'a> {
 }
 
 impl<'a> Serialize for SerializableProfileCountersProperty<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut seq = serializer.serialize_seq(Some(self.counters.len()))?;
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
 
-        for counter in self.counters {
-            let main_thread_index = self.first_thread_index_per_process[counter.process().0];
-            seq.serialize_element(&counter.as_serializable(main_thread_index))?;
-        }
 
-        seq.end()
-    }
+
+
+
+
+
+
+}
 }
 
 struct SerializableProfileThread<'a>(&'a Process, &'a Thread, &'a [Category]);
 
 impl<'a> Serialize for SerializableProfileThread<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let SerializableProfileThread(process, thread, categories) = self;
-        let process_start_time = process.start_time();
-        let process_end_time = process.end_time();
-        let process_name = process.name();
-        let pid = process.pid();
-        thread.serialize_with(
-            serializer,
-            categories,
-            process_start_time,
-            process_end_time,
-            process_name,
-            pid,
-        )
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

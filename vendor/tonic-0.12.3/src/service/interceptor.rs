@@ -52,9 +52,9 @@ impl<F> Interceptor for F
 where
     F: FnMut(crate::Request<()>) -> Result<crate::Request<()>, Status>,
 {
-    fn call(&mut self, request: crate::Request<()>) -> Result<crate::Request<()>, Status> {
-        self(request)
-    }
+    fn call(&mut self, request: crate::Request<()>) -> Result<crate::Request<()>, Status> { unreachable!() 
+
+}
 }
 
 /// Create a new interceptor layer.
@@ -63,8 +63,8 @@ where
 pub fn interceptor<F>(f: F) -> InterceptorLayer<F>
 where
     F: Interceptor,
-{
-    InterceptorLayer { f }
+{ unreachable!() 
+
 }
 
 /// A gRPC interceptor that can be used as a [`Layer`],
@@ -82,9 +82,9 @@ where
 {
     type Service = InterceptedService<S, F>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        InterceptedService::new(service, self.f.clone())
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 /// A service wrapped in an interceptor middleware.
@@ -102,21 +102,21 @@ impl<S, F> InterceptedService<S, F> {
     pub fn new(service: S, f: F) -> Self
     where
         F: Interceptor,
-    {
-        Self { inner: service, f }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<S, F> fmt::Debug for InterceptedService<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("InterceptedService")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, F, ReqBody, ResBody> Service<http::Request<ReqBody>> for InterceptedService<S, F>
@@ -133,35 +133,35 @@ where
     type Future = ResponseFuture<S::Future>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: http::Request<ReqBody>) -> Self::Future {
-        // It is bad practice to modify the body (i.e. Message) of the request via an interceptor.
-        // To avoid exposing the body of the request to the interceptor function, we first remove it
-        // here, allow the interceptor to modify the metadata and extensions, and then recreate the
-        // HTTP request with the body. Tonic requests do not preserve the URI, HTTP version, and
-        // HTTP method of the HTTP request, so we extract them here and then add them back in below.
-        let uri = req.uri().clone();
-        let method = req.method().clone();
-        let version = req.version();
-        let req = crate::Request::from_http(req);
-        let (metadata, extensions, msg) = req.into_parts();
+}
 
-        match self
-            .f
-            .call(crate::Request::from_parts(metadata, extensions, ()))
-        {
-            Ok(req) => {
-                let (metadata, extensions, _) = req.into_parts();
-                let req = crate::Request::from_parts(metadata, extensions, msg);
-                let req = req.into_http(uri, method, version, SanitizeHeaders::No);
-                ResponseFuture::future(self.inner.call(req))
-            }
-            Err(status) => ResponseFuture::status(status),
-        }
-    }
+    fn call(&mut self, req: http::Request<ReqBody>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // required to use `InterceptedService` with `Router`
@@ -181,17 +181,17 @@ pub struct ResponseFuture<F> {
 }
 
 impl<F> ResponseFuture<F> {
-    fn future(future: F) -> Self {
-        Self {
-            kind: Kind::Future(future),
-        }
-    }
+    fn future(future: F) -> Self { unreachable!() 
 
-    fn status(status: Status) -> Self {
-        Self {
-            kind: Kind::Status(Some(status)),
-        }
-    }
+
+
+}
+
+    fn status(status: Status) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[pin_project(project = KindProj)]
@@ -210,22 +210,22 @@ where
 {
     type Output = Result<http::Response<BoxBody>, E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match self.project().kind.project() {
-            KindProj::Future(future) => future
-                .poll(cx)
-                .map(|result| result.map(|res| res.map(boxed))),
-            KindProj::Status(status) => {
-                let response = status
-                    .take()
-                    .unwrap()
-                    .into_http()
-                    .map(|_| B::default())
-                    .map(boxed);
-                Poll::Ready(Ok(response))
-            }
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

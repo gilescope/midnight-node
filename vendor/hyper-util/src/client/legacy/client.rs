@@ -177,16 +177,16 @@ where
     pub fn get(&self, uri: Uri) -> ResponseFuture
     where
         B: Default,
-    {
-        let body = B::default();
-        if !body.is_end_stream() {
-            warn!("default Body used for get() does not return true for is_end_stream");
-        }
+    { unreachable!() 
 
-        let mut req = Request::new(body);
-        *req.uri_mut() = uri;
-        self.request(req)
-    }
+
+
+
+
+
+
+
+}
 
     /// Send a constructed `Request` using this `Client`.
     ///
@@ -697,13 +697,13 @@ where
     type Error = Error;
     type Future = ResponseFuture;
 
-    fn poll_ready(&mut self, _: &mut task::Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _: &mut task::Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        self.request(req)
-    }
+}
+
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<C: Clone, B> Clone for Client<C, B> {
@@ -722,9 +722,9 @@ impl<C: Clone, B> Clone for Client<C, B> {
 }
 
 impl<C, B> fmt::Debug for Client<C, B> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Client").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ===== impl ResponseFuture =====
@@ -746,9 +746,9 @@ impl ResponseFuture {
 }
 
 impl fmt::Debug for ResponseFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Future<Response>")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Future for ResponseFuture {
@@ -1082,10 +1082,10 @@ impl Builder {
 
     #[doc(hidden)]
     #[deprecated(note = "renamed to `pool_max_idle_per_host`")]
-    pub fn max_idle_per_host(&mut self, max_idle: usize) -> &mut Self {
-        self.pool_config.max_idle_per_host = max_idle;
-        self
-    }
+    pub fn max_idle_per_host(&mut self, max_idle: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the maximum idle connection per host allowed in the pool.
     ///
@@ -1104,10 +1104,10 @@ impl Builder {
     /// Default is an adaptive read buffer.
     #[cfg(feature = "http1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http1")))]
-    pub fn http1_read_buf_exact_size(&mut self, sz: usize) -> &mut Self {
-        self.h1_builder.read_buf_exact_size(Some(sz));
-        self
-    }
+    pub fn http1_read_buf_exact_size(&mut self, sz: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum buffer size for the connection.
     ///
@@ -1120,10 +1120,10 @@ impl Builder {
     /// The minimum value allowed is 8192. This method panics if the passed `max` is less than the minimum.
     #[cfg(feature = "http1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http1")))]
-    pub fn http1_max_buf_size(&mut self, max: usize) -> &mut Self {
-        self.h1_builder.max_buf_size(max);
-        self
-    }
+    pub fn http1_max_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/1 connections will accept spaces between header names
     /// and the colon that follow them in responses.
@@ -1239,10 +1239,10 @@ impl Builder {
     /// mode to use
     #[cfg(feature = "http1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http1")))]
-    pub fn http1_writev(&mut self, enabled: bool) -> &mut Builder {
-        self.h1_builder.writev(enabled);
-        self
-    }
+    pub fn http1_writev(&mut self, enabled: bool) -> &mut Builder { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/1 connections will write header names as title case at
     /// the socket level.
@@ -1272,10 +1272,10 @@ impl Builder {
     /// Default is false.
     #[cfg(feature = "http1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http1")))]
-    pub fn http1_preserve_header_case(&mut self, val: bool) -> &mut Self {
-        self.h1_builder.preserve_header_case(val);
-        self
-    }
+    pub fn http1_preserve_header_case(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum number of headers.
     ///
@@ -1294,10 +1294,10 @@ impl Builder {
     /// Default is 100.
     #[cfg(feature = "http1")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http1")))]
-    pub fn http1_max_headers(&mut self, val: usize) -> &mut Self {
-        self.h1_builder.max_headers(val);
-        self
-    }
+    pub fn http1_max_headers(&mut self, val: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether HTTP/0.9 responses should be tolerated.
     ///
@@ -1337,10 +1337,10 @@ impl Builder {
     pub fn http2_max_pending_accept_reset_streams(
         &mut self,
         max: impl Into<Option<usize>>,
-    ) -> &mut Self {
-        self.h2_builder.max_pending_accept_reset_streams(max.into());
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the [`SETTINGS_INITIAL_WINDOW_SIZE`][spec] option for HTTP2
     /// stream-level flow control.
@@ -1387,10 +1387,10 @@ impl Builder {
     pub fn http2_initial_max_send_streams(
         &mut self,
         initial: impl Into<Option<usize>>,
-    ) -> &mut Self {
-        self.h2_builder.initial_max_send_streams(initial);
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets whether to use an adaptive flow control.
     ///
@@ -1495,10 +1495,10 @@ impl Builder {
     /// [`h2::client::Builder::max_concurrent_reset_streams`]: https://docs.rs/h2/client/struct.Builder.html#method.max_concurrent_reset_streams
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self {
-        self.h2_builder.max_concurrent_reset_streams(max);
-        self
-    }
+    pub fn http2_max_concurrent_reset_streams(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Provide a timer to be used for h2
     ///
@@ -1533,10 +1533,10 @@ impl Builder {
     /// The value must be no larger than `u32::MAX`.
     #[cfg(feature = "http2")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http2")))]
-    pub fn http2_max_send_buf_size(&mut self, max: usize) -> &mut Self {
-        self.h2_builder.max_send_buf_size(max);
-        self
-    }
+    pub fn http2_max_send_buf_size(&mut self, max: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether to retry requests that get disrupted before ever starting
     /// to write.
@@ -1550,10 +1550,10 @@ impl Builder {
     ///
     /// Default is `true`.
     #[inline]
-    pub fn retry_canceled_requests(&mut self, val: bool) -> &mut Self {
-        self.client_config.retry_canceled_requests = val;
-        self
-    }
+    pub fn retry_canceled_requests(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set whether to automatically add the `Host` header to requests.
     ///
@@ -1562,10 +1562,10 @@ impl Builder {
     ///
     /// Default is `true`.
     #[inline]
-    pub fn set_host(&mut self, val: bool) -> &mut Self {
-        self.client_config.set_host = val;
-        self
-    }
+    pub fn set_host(&mut self, val: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Build a client with this configuration and the default `HttpConnector`.
     #[cfg(feature = "tokio")]
@@ -1573,13 +1573,13 @@ impl Builder {
     where
         B: Body + Send,
         B::Data: Send,
-    {
-        let mut connector = HttpConnector::new();
-        if self.pool_config.is_enabled() {
-            connector.set_keepalive(self.pool_config.idle_timeout);
-        }
-        self.build(connector)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Combine the configuration of this builder with a connector to create a `Client`.
     pub fn build<C, B>(&self, connector: C) -> Client<C, B>
@@ -1604,12 +1604,12 @@ impl Builder {
 }
 
 impl fmt::Debug for Builder {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Builder")
-            .field("client_config", &self.client_config)
-            .field("pool_config", &self.pool_config)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // ==== impl Error ====
@@ -1639,15 +1639,15 @@ impl StdError for Error {
 
 impl Error {
     /// Returns true if this was an error from `Connect`.
-    pub fn is_connect(&self) -> bool {
-        matches!(self.kind, ErrorKind::Connect)
-    }
+    pub fn is_connect(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the info of the client connection on which this error occurred.
     #[cfg(any(feature = "http1", feature = "http2"))]
-    pub fn connect_info(&self) -> Option<&Connected> {
-        self.connect_info.as_ref()
-    }
+    pub fn connect_info(&self) -> Option<&Connected> { unreachable!() 
+
+}
 
     #[cfg(any(feature = "http1", feature = "http2"))]
     fn with_connect_info(self, connect_info: Connected) -> Self {

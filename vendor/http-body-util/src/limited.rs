@@ -64,27 +64,27 @@ where
         Poll::Ready(res)
     }
 
-    fn is_end_stream(&self) -> bool {
-        self.inner.is_end_stream()
-    }
+    fn is_end_stream(&self) -> bool { unreachable!() 
 
-    fn size_hint(&self) -> SizeHint {
-        use std::convert::TryFrom;
-        match u64::try_from(self.remaining) {
-            Ok(n) => {
-                let mut hint = self.inner.size_hint();
-                if hint.lower() >= n {
-                    hint.set_exact(n)
-                } else if let Some(max) = hint.upper() {
-                    hint.set_upper(n.min(max))
-                } else {
-                    hint.set_upper(n)
-                }
-                hint
-            }
-            Err(_) => self.inner.size_hint(),
-        }
-    }
+}
+
+    fn size_hint(&self) -> SizeHint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error returned when body length exceeds the configured limit.

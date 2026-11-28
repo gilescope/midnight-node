@@ -701,13 +701,13 @@ trait BoolExt {
 }
 
 impl BoolExt for bool {
-    fn then_some<T>(self, t: T) -> Option<T> {
-        if self {
-            Some(t)
-        } else {
-            None
-        }
-    }
+    fn then_some<T>(self, t: T) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) fn const_block(items: impl IntoIterator<Item = Option<TokenStream>>) -> TokenStream {

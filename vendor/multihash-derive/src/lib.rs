@@ -73,9 +73,9 @@ pub use multihash_derive_impl::MultihashDigest;
 pub struct UnsupportedCode(pub u64);
 
 impl fmt::Display for UnsupportedCode {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "the code {} is not supported by this codetable", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for UnsupportedCode {}

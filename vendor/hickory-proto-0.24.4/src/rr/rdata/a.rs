@@ -56,27 +56,27 @@ impl A {
 }
 
 impl RecordData for A {
-    fn try_from_rdata(data: RData) -> Result<Self, crate::rr::RData> {
-        match data {
-            RData::A(ipv4) => Ok(ipv4),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, crate::rr::RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::A(ipv4) => Some(ipv4),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::A
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::A(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl BinEncodable for A {
@@ -106,14 +106,14 @@ impl<'r> BinDecodable<'r> for A {
 
 /// Read the RData from the given Decoder
 #[deprecated(note = "use the BinDecodable::read method instead")]
-pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<A> {
-    <A as BinDecodable>::read(decoder)
+pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<A> { unreachable!() 
+
 }
 
 /// Write the RData from the given Decoder
 #[deprecated(note = "use the BinEncodable::emit method instead")]
-pub fn emit(encoder: &mut BinEncoder<'_>, address: Ipv4Addr) -> ProtoResult<()> {
-    BinEncodable::emit(&A::from(address), encoder)
+pub fn emit(encoder: &mut BinEncoder<'_>, address: Ipv4Addr) -> ProtoResult<()> { unreachable!() 
+
 }
 
 impl From<Ipv4Addr> for A {
@@ -144,9 +144,9 @@ impl fmt::Display for A {
 
 impl str::FromStr for A {
     type Err = AddrParseError;
-    fn from_str(s: &str) -> Result<Self, AddrParseError> {
-        Ipv4Addr::from_str(s).map(From::from)
-    }
+    fn from_str(s: &str) -> Result<Self, AddrParseError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

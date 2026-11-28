@@ -54,9 +54,9 @@ pub trait GenesisInit: Default {
 }
 
 impl GenesisInit for () {
-	fn genesis_storage(&self) -> Storage {
-		Default::default()
-	}
+	fn genesis_storage(&self) -> Storage { unreachable!() 
+
+}
 }
 
 /// A builder for creating a test client instance.
@@ -77,9 +77,9 @@ pub struct TestClientBuilder<Block: BlockT, ExecutorDispatch, Backend: 'static, 
 impl<Block: BlockT, ExecutorDispatch, G: GenesisInit> Default
 	for TestClientBuilder<Block, ExecutorDispatch, Backend<Block>, G>
 {
-	fn default() -> Self {
-		Self::with_default_backend()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT, ExecutorDispatch, G: GenesisInit>
@@ -139,37 +139,37 @@ impl<Block: BlockT, ExecutorDispatch, Backend, G: GenesisInit>
 		child_info: &ChildInfo,
 		key: impl AsRef<[u8]>,
 		value: impl AsRef<[u8]>,
-	) -> Self {
-		let storage_key = child_info.storage_key();
-		let entry = self.child_storage_extension.entry(storage_key.to_vec()).or_insert_with(|| {
-			StorageChild { data: Default::default(), child_info: child_info.clone() }
-		});
-		entry.data.insert(key.as_ref().to_vec(), value.as_ref().to_vec());
-		self
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Sets custom block rules.
 	pub fn set_block_rules(
 		mut self,
 		fork_blocks: ForkBlocks<Block>,
 		bad_blocks: BadBlocks<Block>,
-	) -> Self {
-		self.fork_blocks = fork_blocks;
-		self.bad_blocks = bad_blocks;
-		self
-	}
+	) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Enable the offchain indexing api.
-	pub fn enable_offchain_indexing_api(mut self) -> Self {
-		self.enable_offchain_indexing_api = true;
-		self
-	}
+	pub fn enable_offchain_indexing_api(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Enable proof recording on import.
-	pub fn enable_import_proof_recording(mut self) -> Self {
-		self.enable_import_proof_recording = true;
-		self
-	}
+	pub fn enable_import_proof_recording(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Disable writing genesis.
 	pub fn set_no_genesis(mut self) -> Self {
@@ -286,9 +286,9 @@ pub struct RpcTransactionOutput {
 }
 
 impl std::fmt::Debug for RpcTransactionOutput {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		write!(f, "RpcTransactionOutput {{ result: {:?}, receiver }}", self.result)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error for when the RPC call fails.
@@ -303,9 +303,9 @@ pub struct RpcTransactionError {
 }
 
 impl std::fmt::Display for RpcTransactionError {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		std::fmt::Debug::fmt(self, f)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// An extension trait for `RpcHandlers`.
@@ -343,17 +343,17 @@ impl RpcHandlersExt for RpcHandlers {
 pub(crate) fn parse_rpc_result(
 	result: String,
 	receiver: tokio::sync::mpsc::Receiver<String>,
-) -> Result<RpcTransactionOutput, RpcTransactionError> {
-	let json: serde_json::Value =
-		serde_json::from_str(&result).expect("the result can only be a JSONRPC string; qed");
-	let error = json.as_object().expect("JSON result is always an object; qed").get("error");
+) -> Result<RpcTransactionOutput, RpcTransactionError> { unreachable!() 
 
-	if let Some(error) = error {
-		return Err(serde_json::from_value(error.clone())
-			.expect("the JSONRPC result's error is always valid; qed"));
-	}
 
-	Ok(RpcTransactionOutput { result, receiver })
+
+
+
+
+
+
+
+
 }
 
 /// An extension trait for `BlockchainEvents`.
@@ -373,23 +373,23 @@ where
 	C: BlockchainEvents<B>,
 	B: BlockT,
 {
-	fn wait_for_blocks(&self, count: usize) -> Pin<Box<dyn Future<Output = ()> + Send>> {
-		assert!(count > 0, "'count' argument must be greater than 0");
+	fn wait_for_blocks(&self, count: usize) -> Pin<Box<dyn Future<Output = ()> + Send>> { unreachable!() 
 
-		let mut import_notification_stream = self.import_notification_stream();
-		let mut blocks = HashSet::new();
 
-		Box::pin(async move {
-			while let Some(notification) = import_notification_stream.next().await {
-				if notification.is_new_best {
-					blocks.insert(*notification.header.number());
-					if blocks.len() == count {
-						break;
-					}
-				}
-			}
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

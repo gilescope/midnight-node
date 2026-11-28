@@ -79,19 +79,19 @@ pub type Header = PseudoHeader<HeaderBody>;
 pub type MintedHeader<'a> = KeepRaw<'a, PseudoHeader<MintedHeaderBody<'a>>>;
 
 impl<'a> From<MintedHeader<'a>> for Header {
-    fn from(x: MintedHeader<'a>) -> Self {
-        let x = x.unwrap();
-        Self {
-            header_body: x.header_body.into(),
-            body_signature: x.body_signature,
-        }
-    }
+    fn from(x: MintedHeader<'a>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> From<MintedHeaderBody<'a>> for HeaderBody {
-    fn from(x: MintedHeaderBody<'a>) -> Self {
-        x.unwrap()
-    }
+    fn from(x: MintedHeaderBody<'a>) -> Self { unreachable!() 
+
+}
 }
 
 pub type Multiasset<A> = KeyValuePairs<PolicyId, KeyValuePairs<AssetName, A>>;
@@ -129,21 +129,21 @@ impl<C> minicbor::encode::Encode<C> for Value {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        // TODO: check how to deal with uint variants (u32 vs u64)
-        match self {
-            Value::Coin(coin) => {
-                e.encode_with(coin, ctx)?;
-            }
-            Value::Multiasset(coin, other) => {
-                e.array(2)?;
-                e.encode_with(coin, ctx)?;
-                e.encode_with(other, ctx)?;
-            }
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Eq, Clone)]
@@ -191,16 +191,16 @@ impl<C> minicbor::encode::Encode<C> for InstantaneousRewardSource {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        let variant = match self {
-            Self::Reserves => 0,
-            Self::Treasury => 1,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.u32(variant)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, PartialOrd, Ord, Clone)]
@@ -231,18 +231,18 @@ impl<C> minicbor::encode::Encode<C> for InstantaneousRewardTarget {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            InstantaneousRewardTarget::StakeCredentials(a) => {
-                e.encode_with(a, ctx)?;
-                Ok(())
-            }
-            InstantaneousRewardTarget::OtherAccountingPot(a) => {
-                e.encode_with(a, ctx)?;
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Eq, PartialOrd, Ord, Clone)]
@@ -349,82 +349,82 @@ impl<C> minicbor::encode::Encode<C> for Certificate {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Certificate::StakeRegistration(a) => {
-                e.array(2)?;
-                e.u16(0)?;
-                e.encode_with(a, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            Certificate::StakeDeregistration(a) => {
-                e.array(2)?;
-                e.u16(1)?;
-                e.encode_with(a, ctx)?;
 
-                Ok(())
-            }
-            Certificate::StakeDelegation(a, b) => {
-                e.array(3)?;
-                e.u16(2)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            Certificate::PoolRegistration {
-                operator,
-                vrf_keyhash,
-                pledge,
-                cost,
-                margin,
-                reward_account,
-                pool_owners,
-                relays,
-                pool_metadata,
-            } => {
-                e.array(10)?;
-                e.u16(3)?;
 
-                e.encode_with(operator, ctx)?;
-                e.encode_with(vrf_keyhash, ctx)?;
-                e.encode_with(pledge, ctx)?;
-                e.encode_with(cost, ctx)?;
-                e.encode_with(margin, ctx)?;
-                e.encode_with(reward_account, ctx)?;
-                e.encode_with(pool_owners, ctx)?;
-                e.encode_with(relays, ctx)?;
-                e.encode_with(pool_metadata, ctx)?;
 
-                Ok(())
-            }
-            Certificate::PoolRetirement(a, b) => {
-                e.array(3)?;
-                e.u16(4)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            Certificate::GenesisKeyDelegation(a, b, c) => {
-                e.array(4)?;
-                e.u16(5)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
 
-                Ok(())
-            }
-            Certificate::MoveInstantaneousRewardsCert(a) => {
-                e.array(2)?;
-                e.u16(6)?;
-                e.encode_with(a, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Eq, PartialOrd, Ord, Clone)]
@@ -777,20 +777,20 @@ pub struct MintedWitnessSet<'b> {
 
 impl<'b> From<MintedWitnessSet<'b>> for WitnessSet {
     #[allow(deprecated)]
-    fn from(x: MintedWitnessSet<'b>) -> Self {
-        WitnessSet {
-            vkeywitness: x.vkeywitness,
-            native_script: x
-                .native_script
-                .map(|x| x.into_iter().map(|x| x.unwrap()).collect()),
-            bootstrap_witness: x.bootstrap_witness,
-            plutus_script: x.plutus_script,
-            plutus_data: x
-                .plutus_data
-                .map(|x| x.into_iter().map(|x| x.unwrap()).collect()),
-            redeemer: x.redeemer,
-        }
-    }
+    fn from(x: MintedWitnessSet<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Clone)]
@@ -845,23 +845,23 @@ impl<C> minicbor::Encode<C> for AuxiliaryData {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            AuxiliaryData::Shelley(m) => {
-                e.encode_with(m, ctx)?;
-            }
-            AuxiliaryData::ShelleyMa(m) => {
-                e.encode_with(m, ctx)?;
-            }
-            AuxiliaryData::PostAlonzo(v) => {
-                // TODO: check if this is the correct tag
-                e.tag(Tag::new(259))?;
-                e.encode_with(v, ctx)?;
-            }
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Clone)]
@@ -906,32 +906,32 @@ pub struct MintedBlock<'b> {
 }
 
 impl<'b> From<MintedBlock<'b>> for Block {
-    fn from(x: MintedBlock<'b>) -> Self {
-        Block {
-            header: x.header.unwrap().into(),
-            transaction_bodies: x
-                .transaction_bodies
-                .to_vec()
-                .into_iter()
-                .map(|x| x.unwrap())
-                .collect(),
-            transaction_witness_sets: x
-                .transaction_witness_sets
-                .to_vec()
-                .into_iter()
-                .map(|x| x.unwrap())
-                .map(WitnessSet::from)
-                .collect(),
-            auxiliary_data_set: x
-                .auxiliary_data_set
-                .to_vec()
-                .into_iter()
-                .map(|(k, v)| (k, v.unwrap()))
-                .collect::<Vec<_>>()
-                .into(),
-            invalid_transactions: x.invalid_transactions.map(|x| x.into()),
-        }
-    }
+    fn from(x: MintedBlock<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug)]

@@ -13,9 +13,9 @@ pub struct FlattenIter<I> {
 
 impl<I> FlattenIter<I> {
     /// Creates a new `FlattenIter` iterator.
-    pub(super) fn new(base: I) -> Self {
-        FlattenIter { base }
-    }
+    pub(super) fn new(base: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<I> ParallelIterator for FlattenIter<I>
@@ -27,10 +27,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer = FlattenIterConsumer::new(consumer);
-        self.base.drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -41,9 +41,9 @@ struct FlattenIterConsumer<C> {
 }
 
 impl<C> FlattenIterConsumer<C> {
-    fn new(base: C) -> Self {
-        FlattenIterConsumer { base }
-    }
+    fn new(base: C) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, C> Consumer<T> for FlattenIterConsumer<C>
@@ -55,24 +55,24 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            FlattenIterConsumer::new(left),
-            FlattenIterConsumer::new(right),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FlattenIterFolder {
-            base: self.base.into_folder(),
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, C> UnindexedConsumer<T> for FlattenIterConsumer<C>
@@ -80,13 +80,13 @@ where
     C: UnindexedConsumer<T::Item>,
     T: IntoIterator,
 {
-    fn split_off_left(&self) -> Self {
-        FlattenIterConsumer::new(self.base.split_off_left())
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FlattenIterFolder<C> {
@@ -100,25 +100,25 @@ where
 {
     type Result = C::Result;
 
-    fn consume(self, item: T) -> Self {
-        let base = self.base.consume_iter(item);
-        FlattenIterFolder { base }
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        let iter = iter.into_iter().flatten();
-        let base = self.base.consume_iter(iter);
-        FlattenIterFolder { base }
-    }
+    { unreachable!() 
 
-    fn complete(self) -> Self::Result {
-        self.base.complete()
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

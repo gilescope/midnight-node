@@ -52,26 +52,26 @@ pub struct Handle(RefCount);
 
 impl<S, C> PendingRequests<S, C> {
     /// Wraps an `S`-typed service so that its load is tracked by the number of pending requests.
-    pub fn new(service: S, completion: C) -> Self {
-        Self {
-            service,
-            completion,
-            ref_count: RefCount::default(),
-        }
-    }
+    pub fn new(service: S, completion: C) -> Self { unreachable!() 
 
-    fn handle(&self) -> Handle {
-        Handle(self.ref_count.clone())
-    }
+
+
+
+
+}
+
+    fn handle(&self) -> Handle { unreachable!() 
+
+}
 }
 
 impl<S, C> Load for PendingRequests<S, C> {
     type Metric = Count;
 
-    fn load(&self) -> Count {
-        // Count the number of references that aren't `self`.
-        Count(self.ref_count.ref_count() - 1)
-    }
+    fn load(&self) -> Count { unreachable!() 
+
+
+}
 }
 
 impl<S, C, Request> Service<Request> for PendingRequests<S, C>
@@ -83,17 +83,17 @@ where
     type Error = S::Error;
     type Future = TrackCompletionFuture<S::Future, C, Handle>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.service.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request) -> Self::Future {
-        TrackCompletionFuture::new(
-            self.completion.clone(),
-            self.handle(),
-            self.service.call(req),
-        )
-    }
+}
+
+    fn call(&mut self, req: Request) -> Self::Future { unreachable!() 
+
+
+
+
+
+}
 }
 
 // ===== impl PendingRequestsDiscover =====
@@ -123,26 +123,26 @@ where
     type Item = Result<Change<D::Key, PendingRequests<D::Service, C>>, D::Error>;
 
     /// Yields the next discovery change set.
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        use self::Change::*;
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let this = self.project();
-        let change = match ready!(this.discover.poll_discover(cx)).transpose()? {
-            None => return Poll::Ready(None),
-            Some(Insert(k, svc)) => Insert(k, PendingRequests::new(svc, this.completion.clone())),
-            Some(Remove(k)) => Remove(k),
-        };
 
-        Poll::Ready(Some(Ok(change)))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 // ==== RefCount ====
 
 impl RefCount {
-    pub(crate) fn ref_count(&self) -> usize {
-        Arc::strong_count(&self.0)
-    }
+    pub(crate) fn ref_count(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

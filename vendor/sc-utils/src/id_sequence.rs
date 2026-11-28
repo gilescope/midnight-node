@@ -39,9 +39,9 @@ impl std::fmt::Display for SeqID {
 
 impl IDSequence {
 	/// Create a new ID-sequence.
-	pub fn new() -> Self {
-		Default::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Obtain another ID from this sequence.
 	pub fn next_id(&mut self) -> SeqID {
@@ -53,13 +53,13 @@ impl IDSequence {
 }
 
 impl Into<u64> for SeqID {
-	fn into(self) -> u64 {
-		self.0
-	}
+	fn into(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<u64> for SeqID {
-	fn from(value: u64) -> Self {
-		SeqID(value)
-	}
+	fn from(value: u64) -> Self { unreachable!() 
+
+}
 }

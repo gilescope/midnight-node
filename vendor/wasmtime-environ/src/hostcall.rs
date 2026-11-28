@@ -53,7 +53,7 @@ impl From<BuiltinFunctionIndex> for HostCall {
 
 #[cfg(feature = "component-model")]
 impl From<ComponentBuiltinFunctionIndex> for HostCall {
-    fn from(idx: ComponentBuiltinFunctionIndex) -> HostCall {
-        HostCall::ComponentBuiltin(idx)
-    }
+    fn from(idx: ComponentBuiltinFunctionIndex) -> HostCall { unreachable!() 
+
+}
 }

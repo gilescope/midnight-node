@@ -52,45 +52,45 @@ pub fn dsatur_coloring<G>(graph: G) -> (HashMap<G::NodeId, usize>, usize)
 where
     G: IntoEdges + IntoNodeIdentifiers + Visitable + NodeIndexable,
     G::NodeId: Eq + Hash,
-{
-    let ix = |v| graph.to_index(v);
-    let n = graph.node_bound();
+{ unreachable!() 
 
-    let mut degree_map = vec![0; n];
-    let mut queue = BinaryHeap::with_capacity(n);
-    let mut colored = HashMap::with_capacity(n);
-    let mut adj_color_map = vec![HashSet::new(); n];
-    let mut seen = graph.visit_map();
-    let mut max_color = 0;
 
-    for node in graph.node_identifiers() {
-        let degree = graph.edges(node).count();
-        queue.push(MaxScored((0, degree), node));
-        degree_map[ix(node)] = degree;
-    }
 
-    while let Some(MaxScored(_, node)) = queue.pop() {
-        if seen.is_visited(&node) {
-            continue;
-        }
-        seen.visit(node);
 
-        let adj_color = &adj_color_map[ix(node)];
-        let mut color = 0;
-        while adj_color.contains(&color) {
-            color += 1;
-        }
 
-        colored.insert(node, color);
-        max_color = max_color.max(color);
 
-        for nbor in graph.neighbors(node) {
-            if let Some(adj_color) = adj_color_map.get_mut(ix(nbor)) {
-                adj_color.insert(color);
-                queue.push(MaxScored((adj_color.len(), degree_map[ix(nbor)]), nbor));
-            }
-        }
-    }
 
-    (colored, max_color + 1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

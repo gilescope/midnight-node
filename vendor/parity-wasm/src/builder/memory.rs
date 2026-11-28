@@ -30,15 +30,15 @@ pub struct MemoryBuilder<F = Identity> {
 
 impl MemoryBuilder {
 	/// New memory builder
-	pub fn new() -> Self {
-		MemoryBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for MemoryBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> MemoryBuilder<F>
@@ -46,42 +46,42 @@ where
 	F: Invoke<MemoryDefinition>,
 {
 	/// New memory builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self {
-		MemoryBuilder { callback, memory: Default::default() }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Set/override minimum size
-	pub fn with_min(mut self, min: u32) -> Self {
-		self.memory.min = min;
-		self
-	}
+	pub fn with_min(mut self, min: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set/override maximum size
-	pub fn with_max(mut self, max: Option<u32>) -> Self {
-		self.memory.max = max;
-		self
-	}
+	pub fn with_max(mut self, max: Option<u32>) -> Self { unreachable!() 
+
+
+}
 
 	/// Push new static region with initialized offset expression and raw bytes
-	pub fn with_data(mut self, index: u32, values: Vec<u8>) -> Self {
-		self.memory.data.push(MemoryDataDefinition {
-			offset: elements::InitExpr::new(vec![
-				elements::Instruction::I32Const(index as i32),
-				elements::Instruction::End,
-			]),
-			values,
-		});
-		self
-	}
+	pub fn with_data(mut self, index: u32, values: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Finalize current builder, spawning resulting struct
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(self.memory)
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 impl Default for MemoryDefinition {
-	fn default() -> Self {
-		MemoryDefinition { min: 1, max: None, data: Vec::new() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }

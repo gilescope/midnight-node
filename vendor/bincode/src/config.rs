@@ -64,9 +64,9 @@ pub const fn legacy() -> Configuration<LittleEndian, Fixint, NoLimit> {
 }
 
 impl<E, I, L> Default for Configuration<E, I, L> {
-    fn default() -> Self {
-        generate()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 const fn generate<E, I, L>() -> Configuration<E, I, L> {
@@ -186,17 +186,17 @@ impl<T> Config for T
 where
     T: InternalEndianConfig + InternalIntEncodingConfig + InternalLimitConfig + Copy + Clone,
 {
-    fn endianness(&self) -> Endianness {
-        <T as InternalEndianConfig>::ENDIAN
-    }
+    fn endianness(&self) -> Endianness { unreachable!() 
 
-    fn int_encoding(&self) -> IntEncoding {
-        <T as InternalIntEncodingConfig>::INT_ENCODING
-    }
+}
 
-    fn limit(&self) -> Option<usize> {
-        <T as InternalLimitConfig>::LIMIT
-    }
+    fn int_encoding(&self) -> IntEncoding { unreachable!() 
+
+}
+
+    fn limit(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Encodes all integer types in big endian.

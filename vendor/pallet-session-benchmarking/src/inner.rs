@@ -49,9 +49,9 @@ pub trait Config:
 }
 
 impl<T: Config> OnInitialize<BlockNumberFor<T>> for Pallet<T> {
-	fn on_initialize(n: BlockNumberFor<T>) -> frame_support::weights::Weight {
-		pallet_session::Pallet::<T>::on_initialize(n)
-	}
+	fn on_initialize(n: BlockNumberFor<T>) -> frame_support::weights::Weight { unreachable!() 
+
+}
 }
 
 #[benchmarks]
@@ -150,43 +150,43 @@ mod benchmarks {
 /// proof for the first authority and returns its key and the proof.
 fn check_membership_proof_setup<T: Config>(
 	n: u32,
-) -> ((sp_runtime::KeyTypeId, &'static [u8; 32]), sp_session::MembershipProof) {
-	pallet_staking::ValidatorCount::<T>::put(n);
+) -> ((sp_runtime::KeyTypeId, &'static [u8; 32]), sp_session::MembershipProof) { unreachable!() 
 
-	// create validators and set random session keys
-	for (n, who) in create_validators::<T>(n, 1000).unwrap().into_iter().enumerate() {
-		use rand::{RngCore, SeedableRng};
 
-		let validator = T::Lookup::lookup(who).unwrap();
-		let controller = pallet_staking::Pallet::<T>::bonded(&validator).unwrap();
 
-		let _keys = {
-			let mut keys = [0u8; 128];
 
-			// we keep the keys for the first validator as 0x00000...
-			if n > 0 {
-				let mut rng = rand::rngs::StdRng::seed_from_u64(n as u64);
-				rng.fill_bytes(&mut keys);
-			}
 
-			keys
-		};
 
-		// TODO: this benchmark is broken, session keys cannot be decoded into 128 bytes anymore,
-		// but not an issue for CI since it is `extra`.
-		let (keys, proof) = T::generate_session_keys_and_proof(controller.clone());
 
-		Session::<T>::set_keys(RawOrigin::Signed(controller).into(), keys, proof).unwrap();
-	}
 
-	Pallet::<T>::on_initialize(frame_system::pallet_prelude::BlockNumberFor::<T>::one());
 
-	// skip sessions until the new validator set is enacted
-	while Validators::<T>::get().len() < n as usize {
-		Session::<T>::rotate_session();
-	}
 
-	let key = (sp_runtime::KeyTypeId(*b"babe"), &[0u8; 32]);
 
-	(key, Historical::<T>::prove(key).unwrap())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

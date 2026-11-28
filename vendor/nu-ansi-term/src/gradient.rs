@@ -33,9 +33,9 @@ impl Gradient {
     }
 
     /// Computes the [Rgb] color between `start` and `end` for `t`
-    pub fn at(&self, t: f32) -> Rgb {
-        self.start.lerp(self.end, t)
-    }
+    pub fn at(&self, t: f32) -> Rgb { unreachable!() 
+
+}
 
     /// Returns the reverse of `self`
     #[inline]
@@ -44,44 +44,44 @@ impl Gradient {
     }
 
     #[allow(dead_code)]
-    pub fn build(&self, text: &str, target: TargetGround) -> String {
-        let delta = 1.0 / text.len() as f32;
-        let mut result = text.char_indices().fold(String::new(), |mut acc, (i, c)| {
-            let temp = format!(
-                "\x1B[{}m{}",
-                self.at(i as f32 * delta).ansi_color_code(target),
-                c
-            );
-            acc.push_str(&temp);
-            acc
-        });
+    pub fn build(&self, text: &str, target: TargetGround) -> String { unreachable!() 
 
-        result.push_str("\x1B[0m");
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(dead_code)]
-pub fn build_all_gradient_text(text: &str, foreground: Gradient, background: Gradient) -> String {
-    let delta = 1.0 / text.len() as f32;
-    let mut result = text.char_indices().fold(String::new(), |mut acc, (i, c)| {
-        let step = i as f32 * delta;
-        let temp = format!(
-            "\x1B[{};{}m{}",
-            foreground
-                .at(step)
-                .ansi_color_code(TargetGround::Foreground),
-            background
-                .at(step)
-                .ansi_color_code(TargetGround::Background),
-            c
-        );
-        acc.push_str(&temp);
-        acc
-    });
+pub fn build_all_gradient_text(text: &str, foreground: Gradient, background: Gradient) -> String { unreachable!() 
 
-    result.push_str("\x1B[0m");
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

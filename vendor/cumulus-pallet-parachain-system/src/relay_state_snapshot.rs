@@ -124,14 +124,14 @@ fn read_entry<T, B>(backend: &B, key: &[u8], fallback: Option<T>) -> Result<T, R
 where
 	T: Decode,
 	B: Backend<HashingFor<relay_chain::Block>>,
-{
-	backend
-		.storage(key)
-		.map_err(|_| ReadEntryErr::Proof)?
-		.map(|raw_entry| T::decode(&mut &raw_entry[..]).map_err(|_| ReadEntryErr::Decode))
-		.transpose()?
-		.or(fallback)
-		.ok_or(ReadEntryErr::Absent)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Read an optional entry given by the key and try to decode it.
@@ -143,12 +143,12 @@ fn read_optional_entry<T, B>(backend: &B, key: &[u8]) -> Result<Option<T>, ReadE
 where
 	T: Decode,
 	B: Backend<HashingFor<relay_chain::Block>>,
-{
-	match read_entry(backend, key, None) {
-		Ok(v) => Ok(Some(v)),
-		Err(ReadEntryErr::Absent) => Ok(None),
-		Err(err) => Err(err),
-	}
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// A state proof extracted from the relay chain.
@@ -169,15 +169,15 @@ impl RelayChainStateProof {
 		para_id: ParaId,
 		relay_parent_storage_root: relay_chain::Hash,
 		proof: StorageProof,
-	) -> Result<Self, Error> {
-		let db = proof.into_memory_db::<HashingFor<relay_chain::Block>>();
-		if !db.contains(&relay_parent_storage_root, EMPTY_PREFIX) {
-			return Err(Error::RootMismatch);
-		}
-		let trie_backend = TrieBackendBuilder::new(db, relay_parent_storage_root).build();
+	) -> Result<Self, Error> { unreachable!() 
 
-		Ok(Self { para_id, trie_backend })
-	}
+
+
+
+
+
+
+}
 
 	/// Read the [`MessagingStateSnapshot`] from the relay chain state proof.
 	///
@@ -185,126 +185,126 @@ impl RelayChainStateProof {
 	pub fn read_messaging_state_snapshot(
 		&self,
 		host_config: &AbridgedHostConfiguration,
-	) -> Result<MessagingStateSnapshot, Error> {
-		let dmq_mqc_head: relay_chain::Hash = read_entry(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::dmq_mqc_head(self.para_id),
-			Some(Default::default()),
-		)
-		.map_err(Error::DmqMqcHead)?;
+	) -> Result<MessagingStateSnapshot, Error> { unreachable!() 
 
-		let relay_dispatch_queue_remaining_capacity = read_optional_entry::<
-			RelayDispatchQueueRemainingCapacity,
-			_,
-		>(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::relay_dispatch_queue_remaining_capacity(self.para_id)
-				.key,
-		);
 
-		// TODO paritytech/polkadot#6283: Remove all usages of `relay_dispatch_queue_size`
-		//
-		// When the relay chain and all parachains support
-		// `relay_dispatch_queue_remaining_capacity`, this code here needs to be removed and above
-		// needs to be changed to `read_entry` that returns an error if
-		// `relay_dispatch_queue_remaining_capacity` can not be found/decoded.
-		//
-		// For now we just fallback to the old dispatch queue size on `ReadEntryErr::Absent`.
-		// `ReadEntryErr::Decode` and `ReadEntryErr::Proof` are potentially subject to meddling
-		// by malicious collators, so we reject the block in those cases.
-		let relay_dispatch_queue_remaining_capacity = match relay_dispatch_queue_remaining_capacity
-		{
-			Ok(Some(r)) => r,
-			Ok(None) => {
-				let res = read_entry::<(u32, u32), _>(
-					&self.trie_backend,
-					#[allow(deprecated)]
-					&relay_chain::well_known_keys::relay_dispatch_queue_size(self.para_id),
-					Some((0, 0)),
-				)
-				.map_err(Error::RelayDispatchQueueRemainingCapacity)?;
 
-				let remaining_count = host_config.max_upward_queue_count.saturating_sub(res.0);
-				let remaining_size = host_config.max_upward_queue_size.saturating_sub(res.1);
-				RelayDispatchQueueRemainingCapacity { remaining_count, remaining_size }
-			},
-			Err(e) => return Err(Error::RelayDispatchQueueRemainingCapacity(e)),
-		};
 
-		let ingress_channel_index: Vec<ParaId> = read_entry(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::hrmp_ingress_channel_index(self.para_id),
-			Some(Vec::new()),
-		)
-		.map_err(Error::HrmpIngressChannelIndex)?;
 
-		let egress_channel_index: Vec<ParaId> = read_entry(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::hrmp_egress_channel_index(self.para_id),
-			Some(Vec::new()),
-		)
-		.map_err(Error::HrmpEgressChannelIndex)?;
 
-		let mut ingress_channels = Vec::with_capacity(ingress_channel_index.len());
-		for sender in ingress_channel_index {
-			let channel_id = relay_chain::HrmpChannelId { sender, recipient: self.para_id };
-			let hrmp_channel: AbridgedHrmpChannel = read_entry(
-				&self.trie_backend,
-				&relay_chain::well_known_keys::hrmp_channels(channel_id),
-				None,
-			)
-			.map_err(|read_err| Error::HrmpChannel(sender, self.para_id, read_err))?;
-			ingress_channels.push((sender, hrmp_channel));
-		}
 
-		let mut egress_channels = Vec::with_capacity(egress_channel_index.len());
-		for recipient in egress_channel_index {
-			let channel_id = relay_chain::HrmpChannelId { sender: self.para_id, recipient };
-			let hrmp_channel: AbridgedHrmpChannel = read_entry(
-				&self.trie_backend,
-				&relay_chain::well_known_keys::hrmp_channels(channel_id),
-				None,
-			)
-			.map_err(|read_err| Error::HrmpChannel(self.para_id, recipient, read_err))?;
-			egress_channels.push((recipient, hrmp_channel));
-		}
 
-		// NOTE that ingress_channels and egress_channels promise to be sorted. We satisfy this
-		// property by relying on the fact that `ingress_channel_index` and `egress_channel_index`
-		// are themselves sorted.
-		Ok(MessagingStateSnapshot {
-			dmq_mqc_head,
-			relay_dispatch_queue_remaining_capacity,
-			ingress_channels,
-			egress_channels,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Read the [`AbridgedHostConfiguration`] from the relay chain state proof.
 	///
 	/// Returns an error if anything failed at reading or decoding.
-	pub fn read_abridged_host_configuration(&self) -> Result<AbridgedHostConfiguration, Error> {
-		read_entry(&self.trie_backend, relay_chain::well_known_keys::ACTIVE_CONFIG, None)
-			.map_err(Error::Config)
-	}
+	pub fn read_abridged_host_configuration(&self) -> Result<AbridgedHostConfiguration, Error> { unreachable!() 
+
+
+}
 
 	/// Read latest included parachain [head data](`relay_chain::HeadData`) from the relay chain
 	/// state proof.
 	///
 	/// Returns an error if anything failed at reading or decoding.
-	pub fn read_included_para_head(&self) -> Result<relay_chain::HeadData, Error> {
-		read_entry(&self.trie_backend, &relay_chain::well_known_keys::para_head(self.para_id), None)
-			.map_err(Error::ParaHead)
-	}
+	pub fn read_included_para_head(&self) -> Result<relay_chain::HeadData, Error> { unreachable!() 
+
+
+}
 
 	/// Read relay chain authorities.
 	pub fn read_authorities(
 		&self,
 	) -> Result<Vec<(sp_consensus_babe::AuthorityId, sp_consensus_babe::BabeAuthorityWeight)>, Error>
-	{
-		read_entry(&self.trie_backend, &relay_chain::well_known_keys::AUTHORITIES, None)
-			.map_err(Error::Authorities)
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Read relay chain authorities for the next epoch.
 	pub fn read_next_authorities(
@@ -312,20 +312,20 @@ impl RelayChainStateProof {
 	) -> Result<
 		Option<Vec<(sp_consensus_babe::AuthorityId, sp_consensus_babe::BabeAuthorityWeight)>>,
 		Error,
-	> {
-		read_optional_entry(&self.trie_backend, &relay_chain::well_known_keys::NEXT_AUTHORITIES)
-			.map_err(Error::NextAuthorities)
-	}
+	> { unreachable!() 
+
+
+}
 
 	/// Read the [`Slot`](relay_chain::Slot) from the relay chain state proof.
 	///
 	/// The slot is slot of the relay chain block this state proof was extracted from.
 	///
 	/// Returns an error if anything failed at reading or decoding.
-	pub fn read_slot(&self) -> Result<relay_chain::Slot, Error> {
-		read_entry(&self.trie_backend, relay_chain::well_known_keys::CURRENT_SLOT, None)
-			.map_err(Error::Slot)
-	}
+	pub fn read_slot(&self) -> Result<relay_chain::Slot, Error> { unreachable!() 
+
+
+}
 
 	/// Read the go-ahead signal for the upgrade from the relay chain state proof.
 	///
@@ -336,13 +336,13 @@ impl RelayChainStateProof {
 	/// Returns an error if anything failed at reading or decoding.
 	pub fn read_upgrade_go_ahead_signal(
 		&self,
-	) -> Result<Option<relay_chain::UpgradeGoAhead>, Error> {
-		read_optional_entry(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::upgrade_go_ahead_signal(self.para_id),
-		)
-		.map_err(Error::UpgradeGoAhead)
-	}
+	) -> Result<Option<relay_chain::UpgradeGoAhead>, Error> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Read the upgrade restriction signal for the upgrade from the relay chain state proof.
 	///
@@ -352,13 +352,13 @@ impl RelayChainStateProof {
 	/// Returns an error if anything failed at reading or decoding.
 	pub fn read_upgrade_restriction_signal(
 		&self,
-	) -> Result<Option<relay_chain::UpgradeRestriction>, Error> {
-		read_optional_entry(
-			&self.trie_backend,
-			&relay_chain::well_known_keys::upgrade_restriction_signal(self.para_id),
-		)
-		.map_err(Error::UpgradeRestriction)
-	}
+	) -> Result<Option<relay_chain::UpgradeRestriction>, Error> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Read an entry given by the key and try to decode it. If the value specified by the key
 	/// according to the proof is empty, the `fallback` value will be returned.
@@ -369,9 +369,9 @@ impl RelayChainStateProof {
 	pub fn read_entry<T>(&self, key: &[u8], fallback: Option<T>) -> Result<T, Error>
 	where
 		T: Decode,
-	{
-		read_entry(&self.trie_backend, key, fallback).map_err(Error::ReadEntry)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read an optional entry given by the key and try to decode it.
 	///
@@ -380,9 +380,9 @@ impl RelayChainStateProof {
 	pub fn read_optional_entry<T>(&self, key: &[u8]) -> Result<Option<T>, Error>
 	where
 		T: Decode,
-	{
-		read_optional_entry(&self.trie_backend, key).map_err(Error::ReadOptionalEntry)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Read a value from a child trie in the relay chain state proof.
 	///
@@ -393,10 +393,10 @@ impl RelayChainStateProof {
 		&self,
 		child_info: &sp_core::storage::ChildInfo,
 		key: &[u8],
-	) -> Result<Option<Vec<u8>>, Error> {
-		use sp_state_machine::Backend;
-		self.trie_backend
-			.child_storage(child_info, key)
-			.map_err(|_| Error::ReadEntry(ReadEntryErr::Proof))
-	}
+	) -> Result<Option<Vec<u8>>, Error> { unreachable!() 
+
+
+
+
+}
 }

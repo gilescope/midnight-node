@@ -72,7 +72,7 @@ pub trait Hasher: Clone {
     /// Returns the byte size of `Self::Hash`. Default implementation returns
     /// `mem::size_of::<Self::Hash>()`. Usually doesn't need to be overridden.
     /// Used internally by `MerkleProof` to parse hashes from a serialized proof.
-    fn hash_size() -> usize {
-        mem::size_of::<Self::Hash>()
-    }
+    fn hash_size() -> usize { unreachable!() 
+
+}
 }

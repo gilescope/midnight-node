@@ -68,25 +68,25 @@ impl WasmBuilderSelectProject {
 	/// Use the given `path` as project for building the WASM binary.
 	///
 	/// Returns an error if the given `path` does not points to a `Cargo.toml`.
-	pub fn with_project(self, path: impl Into<PathBuf>) -> Result<WasmBuilder, &'static str> {
-		let path = path.into();
+	pub fn with_project(self, path: impl Into<PathBuf>) -> Result<WasmBuilder, &'static str> { unreachable!() 
 
-		if path.ends_with("Cargo.toml") && path.exists() {
-			Ok(WasmBuilder {
-				rust_flags: Vec::new(),
-				file_name: None,
-				project_cargo_toml: path,
-				features_to_enable: Vec::new(),
-				disable_runtime_version_section_check: false,
-				export_heap_base: false,
-				import_memory: false,
-				#[cfg(feature = "metadata-hash")]
-				enable_metadata_hash: None,
-			})
-		} else {
-			Err("Project path must point to the `Cargo.toml` of the project")
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The builder for building a wasm binary.
@@ -141,13 +141,13 @@ impl WasmBuilder {
 	///    .export_heap_base()
 	///    .build();
 	/// ```
-	pub fn build_using_defaults() {
-		WasmBuilder::new()
-			.with_current_project()
-			.import_memory()
-			.export_heap_base()
-			.build();
-	}
+	pub fn build_using_defaults() { unreachable!() 
+
+
+
+
+
+}
 
 	/// Init the wasm builder with the recommended default values.
 	///
@@ -160,9 +160,9 @@ impl WasmBuilder {
 	///    .import_memory()
 	///    .export_heap_base();
 	/// ```
-	pub fn init_with_defaults() -> Self {
-		WasmBuilder::new().with_current_project().import_memory().export_heap_base()
-	}
+	pub fn init_with_defaults() -> Self { unreachable!() 
+
+}
 
 	/// Enable exporting `__heap_base` as global variable in the WASM binary.
 	///

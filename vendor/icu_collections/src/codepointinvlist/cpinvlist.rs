@@ -50,64 +50,64 @@ impl<'de: 'a, 'a> serde::Deserialize<'de> for CodePointInversionList<'a> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        use serde::de::Error;
+    { unreachable!() 
 
-        let parsed_inv_list = if deserializer.is_human_readable() {
-            let parsed_strings = Vec::<alloc::borrow::Cow<'de, str>>::deserialize(deserializer)?;
-            let mut inv_list = ZeroVec::new_owned(Vec::with_capacity(parsed_strings.len() * 2));
-            for range in parsed_strings {
-                fn internal(range: &str) -> Option<(u32, u32)> {
-                    let (start, range) = UnicodeCodePoint::parse(range)?;
-                    if range.is_empty() {
-                        return Some((start.0, start.0));
-                    }
-                    let (hyphen, range) = UnicodeCodePoint::parse(range)?;
-                    if hyphen.0 != '-' as u32 {
-                        return None;
-                    }
-                    let (end, range) = UnicodeCodePoint::parse(range)?;
-                    range.is_empty().then_some((start.0, end.0))
-                }
-                let (start, end) = internal(&range).ok_or_else(|| Error::custom(format!(
-                    "Cannot deserialize invalid inversion list for CodePointInversionList: {range:?}"
-                )))?;
-                inv_list.with_mut(|v| {
-                    v.push(PotentialCodePoint::from_u24(start).to_unaligned());
-                    v.push(PotentialCodePoint::from_u24(end + 1).to_unaligned());
-                });
-            }
-            inv_list
-        } else {
-            ZeroVec::<PotentialCodePoint>::deserialize(deserializer)?
-        };
-        CodePointInversionList::try_from_inversion_list(parsed_inv_list).map_err(|e| {
-            Error::custom(format!(
-                "Cannot deserialize invalid inversion list for CodePointInversionList: {e:?}"
-            ))
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl databake::Bake for CodePointInversionList<'_> {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        env.insert("icu_collections");
-        let inv_list = self.inv_list.bake(env);
-        let size = self.size.bake(env);
-        // Safe because our parts are safe.
-        databake::quote! { unsafe {
-            #[allow(unused_unsafe)]
-            icu_collections::codepointinvlist::CodePointInversionList::from_parts_unchecked(#inv_list, #size)
-        }}
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl databake::BakeSize for CodePointInversionList<'_> {
-    fn borrows_size(&self) -> usize {
-        self.inv_list.borrows_size()
-    }
+    fn borrows_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -116,39 +116,39 @@ struct UnicodeCodePoint(u32);
 
 #[cfg(feature = "serde")]
 impl UnicodeCodePoint {
-    fn from_u32(cp: u32) -> Result<Self, String> {
-        if cp <= char::MAX as u32 {
-            Ok(Self(cp))
-        } else {
-            Err(format!("Not a Unicode code point {cp}"))
-        }
-    }
+    fn from_u32(cp: u32) -> Result<Self, String> { unreachable!() 
 
-    fn parse(value: &str) -> Option<(Self, &str)> {
-        Some(if let Some(hex) = value.strip_prefix("U+") {
-            let (escape, remainder) = (hex.get(..4)?, hex.get(4..)?);
-            (Self(u32::from_str_radix(escape, 16).ok()?), remainder)
-        } else {
-            let c = value.chars().next()?;
-            (Self(c as u32), value.get(c.len_utf8()..)?)
-        })
-    }
+
+
+
+
+}
+
+    fn parse(value: &str) -> Option<(Self, &str)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
 impl core::fmt::Display for UnicodeCodePoint {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self.0 {
-            s @ 0xD800..=0xDFFF => write!(f, "U+{s:X}"),
-            // char should be in range by construction but this code is not so performance-sensitive
-            // so we just use the replacement character
-            c => write!(
-                f,
-                "{}",
-                char::from_u32(c).unwrap_or(char::REPLACEMENT_CHARACTER)
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -156,28 +156,28 @@ impl serde::Serialize for CodePointInversionList<'_> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        if serializer.is_human_readable() {
-            use serde::ser::Error;
-            use serde::ser::SerializeSeq;
-            let mut seq = serializer.serialize_seq(Some(self.inv_list.len() / 2))?;
-            for range in self.iter_ranges() {
-                let start = UnicodeCodePoint::from_u32(*range.start()).map_err(S::Error::custom)?;
-                if range.start() == range.end() {
-                    seq.serialize_element(&format!("{start}"))?;
-                } else {
-                    let end = UnicodeCodePoint::from_u32(*range.end()).map_err(S::Error::custom)?;
-                    seq.serialize_element(&format!("{start}-{end}",))?;
-                }
-            }
-            seq.end()
-        } else {
-            // Note: serde(flatten) currently does not promote a struct field of type Vec
-            // to replace the struct when serializing. The error message from the default
-            // serialization is: "can only flatten structs and maps (got a sequence)".
-            self.inv_list.serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'data> CodePointInversionList<'data> {
@@ -220,25 +220,25 @@ impl<'data> CodePointInversionList<'data> {
     /// ```
     pub fn try_from_inversion_list(
         inv_list: ZeroVec<'data, PotentialCodePoint>,
-    ) -> Result<Self, InvalidSetError> {
-        #[expect(clippy::indexing_slicing)] // chunks
-        if is_valid_zv(&inv_list) {
-            let size = inv_list
-                .as_ule_slice()
-                .chunks(2)
-                .map(|end_points| {
-                    u32::from(<PotentialCodePoint as AsULE>::from_unaligned(end_points[1]))
-                        - u32::from(<PotentialCodePoint as AsULE>::from_unaligned(end_points[0]))
-                })
-                .sum::<u32>();
-            Ok(Self { inv_list, size })
-        } else {
-            Err(InvalidSetError(
-                #[cfg(feature = "alloc")]
-                inv_list.to_vec(),
-            ))
-        }
-    }
+    ) -> Result<Self, InvalidSetError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Safety: no actual safety invariants, however has correctness invariants
     #[doc(hidden)] // databake internal
@@ -282,33 +282,33 @@ impl<'data> CodePointInversionList<'data> {
     /// assert!(!lists.iter().any(|set| set.contains32(0x40000)));
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn try_from_u32_inversion_list_slice(inv_list: &[u32]) -> Result<Self, InvalidSetError> {
-        let inv_list_zv: ZeroVec<PotentialCodePoint> = inv_list
-            .iter()
-            .copied()
-            .map(PotentialCodePoint::from_u24)
-            .collect();
-        CodePointInversionList::try_from_inversion_list(inv_list_zv)
-    }
+    pub fn try_from_u32_inversion_list_slice(inv_list: &[u32]) -> Result<Self, InvalidSetError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to convert this list into a fully-owned one. No-op if already fully owned
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn into_owned(self) -> CodePointInversionList<'static> {
-        CodePointInversionList {
-            inv_list: self.inv_list.into_owned(),
-            size: self.size,
-        }
-    }
+    pub fn into_owned(self) -> CodePointInversionList<'static> { unreachable!() 
+
+
+
+
+}
 
     /// Returns an owned inversion list representing the current [`CodePointInversionList`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn get_inversion_list_vec(&self) -> Vec<u32> {
-        self.as_inversion_list().iter().map(u32::from).collect()
-    }
+    pub fn get_inversion_list_vec(&self) -> Vec<u32> { unreachable!() 
+
+}
 
     /// Returns [`CodePointInversionList`] spanning entire Unicode range
     ///
@@ -357,20 +357,20 @@ impl<'data> CodePointInversionList<'data> {
     ///     (expected[1] - expected[0]) as usize
     /// );
     /// ```
-    pub fn bmp() -> Self {
-        Self {
-            inv_list: BMP_INV_LIST_VEC,
-            size: BMP_MAX + 1,
-        }
-    }
+    pub fn bmp() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the inversion list as a slice
     ///
     /// Public only to the crate, not exposed to public
     #[cfg(feature = "alloc")]
-    pub(crate) fn as_inversion_list(&self) -> &ZeroVec<'_, PotentialCodePoint> {
-        &self.inv_list
-    }
+    pub(crate) fn as_inversion_list(&self) -> &ZeroVec<'_, PotentialCodePoint> { unreachable!() 
+
+}
 
     /// Yields an [`Iterator`] going through the character set in the [`CodePointInversionList`]
     ///
@@ -487,56 +487,56 @@ impl<'data> CodePointInversionList<'data> {
     }
 
     /// Returns the number of ranges contained in this [`CodePointInversionList`]
-    pub fn get_range_count(&self) -> usize {
-        self.inv_list.len() / 2
-    }
+    pub fn get_range_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns a specific range contained in this [`CodePointInversionList`] by index.
     /// Intended for use in FFI.
-    pub fn get_nth_range(&self, idx: usize) -> Option<RangeInclusive<u32>> {
-        let start_idx = idx * 2;
-        let end_idx = start_idx + 1;
-        let start = u32::from(self.inv_list.get(start_idx)?);
-        let end = u32::from(self.inv_list.get(end_idx)?);
-        Some(start..=(end - 1))
-    }
+    pub fn get_nth_range(&self, idx: usize) -> Option<RangeInclusive<u32>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of elements of the [`CodePointInversionList`]
-    pub fn size(&self) -> usize {
-        if self.is_empty() {
-            return 0;
-        }
-        self.size as usize
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether or not the [`CodePointInversionList`] is empty
-    pub fn is_empty(&self) -> bool {
-        self.inv_list.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Wrapper for contains
     ///
     /// Returns an [`Option`] as to whether or not it is possible for the query to be contained.
     /// The value in the [`Option`] is the start index of the range that contains the query.
-    fn contains_query(&self, query: u32) -> Option<usize> {
-        let query = PotentialCodePoint::try_from(query).ok()?;
-        match self.inv_list.binary_search(&query) {
-            Ok(pos) => {
-                if pos % 2 == 0 {
-                    Some(pos)
-                } else {
-                    None
-                }
-            }
-            Err(pos) => {
-                if pos % 2 != 0 && pos < self.inv_list.len() {
-                    Some(pos - 1)
-                } else {
-                    None
-                }
-            }
-        }
-    }
+    fn contains_query(&self, query: u32) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks to see the query is in the [`CodePointInversionList`]
     ///
@@ -555,9 +555,9 @@ impl<'data> CodePointInversionList<'data> {
     /// assert!(example.contains('A'));
     /// assert!(!example.contains('C'));
     /// ```
-    pub fn contains(&self, query: char) -> bool {
-        self.contains_query(query as u32).is_some()
-    }
+    pub fn contains(&self, query: char) -> bool { unreachable!() 
+
+}
 
     /// Checks to see the unsigned int is in the [`CodePointInversionList::all()`](CodePointInversionList::all())
     ///
@@ -581,9 +581,9 @@ impl<'data> CodePointInversionList<'data> {
     /// assert!(example.contains32(0x41));
     /// assert!(!example.contains32(0x43));
     /// ```
-    pub fn contains32(&self, query: u32) -> bool {
-        self.contains_query(query).is_some()
-    }
+    pub fn contains32(&self, query: u32) -> bool { unreachable!() 
+
+}
 
     /// Checks to see if the range is in the [`CodePointInversionList`]
     ///
@@ -627,26 +627,26 @@ impl<'data> CodePointInversionList<'data> {
     /// .unwrap();
     /// assert!(!example.contains_range(check));
     /// ```
-    pub fn contains_range(&self, range: impl RangeBounds<char>) -> bool {
-        let (from, till) = deconstruct_range(range);
-        if from >= till {
-            return false;
-        }
-        match self.contains_query(from) {
-            Some(pos) => {
-                if let Some(x) = self.inv_list.get(pos + 1) {
-                    (till) <= x.into()
-                } else {
-                    debug_assert!(
-                        false,
-                        "Inversion list query should not return out of bounds index"
-                    );
-                    false
-                }
-            }
-            None => false,
-        }
-    }
+    pub fn contains_range(&self, range: impl RangeBounds<char>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Check if the calling [`CodePointInversionList`] contains all the characters of the given [`CodePointInversionList`]
     ///
@@ -675,29 +675,29 @@ impl<'data> CodePointInversionList<'data> {
     /// assert!(!example.contains_set(&f_to_t)); // contains none
     /// assert!(!example.contains_set(&r_to_x)); // contains some
     /// ```
-    pub fn contains_set(&self, set: &Self) -> bool {
-        if set.size() > self.size() {
-            return false;
-        }
+    pub fn contains_set(&self, set: &Self) -> bool { unreachable!() 
 
-        let mut set_ranges = set.iter_ranges();
-        let mut check_elem = set_ranges.next();
 
-        let ranges = self.iter_ranges();
-        for range in ranges {
-            match check_elem {
-                Some(ref check_range) => {
-                    if check_range.start() >= range.start()
-                        && check_range.end() <= &(range.end() + 1)
-                    {
-                        check_elem = set_ranges.next();
-                    }
-                }
-                _ => break,
-            }
-        }
-        check_elem.is_none()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the end of the initial substring where the characters are either contained/not contained
     /// in the set.
@@ -716,12 +716,12 @@ impl<'data> CodePointInversionList<'data> {
     /// assert_eq!(example.span("XYZ", true), 0);
     /// assert_eq!(example.span("ABC", false), 0);
     /// ```
-    pub fn span(&self, span_str: &str, contained: bool) -> usize {
-        span_str
-            .chars()
-            .take_while(|&x| self.contains(x) == contained)
-            .count()
-    }
+    pub fn span(&self, span_str: &str, contained: bool) -> usize { unreachable!() 
+
+
+
+
+}
 
     /// Returns the start of the trailing substring (starting from end of string) where the characters are
     /// either contained/not contained in the set. Returns the length of the string if no valid return.
@@ -739,14 +739,14 @@ impl<'data> CodePointInversionList<'data> {
     /// assert_eq!(example.span_back("ABCXYZ", true), 6);
     /// assert_eq!(example.span_back("CABXYZ", false), 3);
     /// ```
-    pub fn span_back(&self, span_str: &str, contained: bool) -> usize {
-        span_str.len()
-            - span_str
-                .chars()
-                .rev()
-                .take_while(|&x| self.contains(x) == contained)
-                .count()
-    }
+    pub fn span_back(&self, span_str: &str, contained: bool) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

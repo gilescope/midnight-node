@@ -140,9 +140,9 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim> Clone
     for ViewStorage<'a, T, R, C, RStride, CStride>
 {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
@@ -151,15 +151,15 @@ where
     Self: RawStorageMut<T, R, C> + IsContiguous,
 {
     /// Extracts the original slice from this storage
-    pub fn into_slice_mut(self) -> &'a mut [T] {
-        let (nrows, ncols) = self.shape();
-        if nrows.value() != 0 && ncols.value() != 0 {
-            let sz = self.linear_index(nrows.value() - 1, ncols.value() - 1);
-            unsafe { slice::from_raw_parts_mut(self.ptr, sz + 1) }
-        } else {
-            unsafe { slice::from_raw_parts_mut(self.ptr, 0) }
-        }
-    }
+    pub fn into_slice_mut(self) -> &'a mut [T] { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! storage_impl(
@@ -983,13 +983,13 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         RowRange: DimRange<R>,
         ColRange: DimRange<C>,
-    {
-        let (nrows, ncols) = self.shape_generic();
-        self.generic_view(
-            (rows.begin(nrows), cols.begin(ncols)),
-            (rows.size(nrows), cols.size(ncols)),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a view containing the rows indexed by the range `rows` and the columns indexed
     /// by the range `cols`.
@@ -1046,9 +1046,9 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     where
         RowRange: DimRange<R>,
         ColRange: DimRange<C>,
-    {
-        self.view_range_mut(rows, cols)
-    }
+    { unreachable!() 
+
+}
 
     /// Return a mutable view containing the rows indexed by the range `rows` and the columns
     /// indexed by the range `cols`.
@@ -1095,16 +1095,16 @@ where
     RStride: Dim,
     CStride: Dim,
 {
-    fn from(view_mut: MatrixViewMut<'a, T, R, C, RStride, CStride>) -> Self {
-        let data = ViewStorage {
-            ptr: view_mut.data.ptr,
-            shape: view_mut.data.shape,
-            strides: view_mut.data.strides,
-            _phantoms: PhantomData,
-        };
+    fn from(view_mut: MatrixViewMut<'a, T, R, C, RStride, CStride>) -> Self { unreachable!() 
 
-        unsafe { Matrix::from_data_statically_unchecked(data) }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T, R, C, S> Matrix<T, R, C, S>
@@ -1148,10 +1148,10 @@ where
             + DimEq<C, CView>
             + DimEq<RViewStride, S::RStride>
             + DimEq<CViewStride, S::CStride>,
-    {
-        // Defer to (&matrix).into()
-        self.into()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T, R, C, S> Matrix<T, R, C, S>
@@ -1195,10 +1195,10 @@ where
             + DimEq<C, CView>
             + DimEq<RViewStride, S::RStride>
             + DimEq<CViewStride, S::CStride>,
-    {
-        // Defer to (&mut matrix).into()
-        self.into()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // TODO: Arbitrary strides?
@@ -1213,14 +1213,14 @@ where
 {
     type Output = ViewStorage<'a, T, R2, C2, U1, R2>;
 
-    fn reshape_generic(self, nrows: R2, ncols: C2) -> Self::Output {
-        let (r1, c1) = self.shape();
-        assert_eq!(nrows.value() * ncols.value(), r1.value() * c1.value());
-        let ptr = self.ptr();
-        let new_shape = (nrows, ncols);
-        let strides = (U1::name(), nrows);
-        unsafe { ViewStorage::from_raw_parts(ptr, new_shape, strides) }
-    }
+    fn reshape_generic(self, nrows: R2, ncols: C2) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // TODO: Arbitrary strides?
@@ -1235,12 +1235,12 @@ where
 {
     type Output = ViewStorageMut<'a, T, R2, C2, U1, R2>;
 
-    fn reshape_generic(mut self, nrows: R2, ncols: C2) -> Self::Output {
-        let (r1, c1) = self.shape();
-        assert_eq!(nrows.value() * ncols.value(), r1.value() * c1.value());
-        let ptr = self.ptr_mut();
-        let new_shape = (nrows, ncols);
-        let strides = (U1::name(), nrows);
-        unsafe { ViewStorageMut::from_raw_parts(ptr, new_shape, strides) }
-    }
+    fn reshape_generic(mut self, nrows: R2, ncols: C2) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }

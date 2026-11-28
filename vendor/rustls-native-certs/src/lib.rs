@@ -137,24 +137,24 @@ pub struct CertificateResult {
 impl CertificateResult {
     /// Return the found certificates if no error occurred, otherwise panic.
     #[track_caller]
-    pub fn expect(self, msg: &str) -> Vec<CertificateDer<'static>> {
-        match self.errors.is_empty() {
-            true => self.certs,
-            false => panic!("{msg}: {:?}", self.errors),
-        }
-    }
+    pub fn expect(self, msg: &str) -> Vec<CertificateDer<'static>> { unreachable!() 
+
+
+
+
+}
 
     /// Return the found certificates if no error occurred, otherwise panic.
     #[track_caller]
-    pub fn unwrap(self) -> Vec<CertificateDer<'static>> {
-        match self.errors.is_empty() {
-            true => self.certs,
-            false => panic!(
-                "errors occurred while loading certificates: {:?}",
-                self.errors
-            ),
-        }
-    }
+    pub fn unwrap(self) -> Vec<CertificateDer<'static>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn pem_error(&mut self, err: pem::Error, path: &Path) {
         self.errors.push(Error {
@@ -230,13 +230,13 @@ impl CertPaths {
 /// If `dir` is defined, a directory must exist at this path, and all files
 /// contained in it must be loaded successfully, subject to the rules outlined above for `file`.
 /// The directory is not scanned recursively and may be empty.
-pub fn load_certs_from_paths(file: Option<&Path>, dir: Option<&Path>) -> CertificateResult {
-    let dir = match dir {
-        Some(d) => vec![d],
-        None => Vec::new(),
-    };
+pub fn load_certs_from_paths(file: Option<&Path>, dir: Option<&Path>) -> CertificateResult { unreachable!() 
 
-    load_certs_from_paths_internal(file, dir.as_ref())
+
+
+
+
+
 }
 
 fn load_certs_from_paths_internal(
@@ -327,13 +327,13 @@ pub struct Error {
 }
 
 impl StdError for Error {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        Some(match &self.kind {
-            ErrorKind::Io { inner, .. } => inner,
-            ErrorKind::Os(err) => &**err,
-            ErrorKind::Pem(err) => err,
-        })
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {

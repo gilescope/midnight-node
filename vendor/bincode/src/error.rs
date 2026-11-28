@@ -57,10 +57,10 @@ pub enum EncodeError {
 }
 
 impl core::fmt::Display for EncodeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        // TODO: Improve this?
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// Errors that can be encountered by decoding a type
@@ -203,15 +203,15 @@ impl DecodeError {
     /// reporting in src/varint/decode_signed.rs since this calls
     /// src/varint/decode_unsigned.rs and needs to correct the `expected` and
     /// `found` types.
-    pub(crate) fn change_integer_type_to_signed(self) -> DecodeError {
-        match self {
-            Self::InvalidIntegerType { expected, found } => Self::InvalidIntegerType {
-                expected: expected.into_signed(),
-                found: found.into_signed(),
-            },
-            other => other,
-        }
-    }
+    pub(crate) fn change_integer_type_to_signed(self) -> DecodeError { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Indicates which enum variants are allowed

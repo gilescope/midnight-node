@@ -52,9 +52,9 @@ impl serde::ser::Error for SerializerError {
     fn custom<T>(msg: T) -> Self
     where
         T: core::fmt::Display,
-    {
-        SerializerError::Custom(msg.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! serialize_prim {
@@ -90,50 +90,50 @@ impl Serializer for ValueSerializer {
     serialize_prim!(serialize_u128 => u128(u128));
     serialize_prim!(serialize_char => char(char));
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerializerError::CannotSerializeFloats)
-    }
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerializerError::CannotSerializeFloats)
-    }
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> {
-        Ok(Value::string(v.to_string()))
-    }
+}
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        let bytes = v.iter().map(|&b| Value::u128(b as u128));
-        Ok(Value::unnamed_composite(bytes))
-    }
+}
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Ok(Value::variant("None".to_string(), Composite::Unnamed(Vec::new())))
-    }
+    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let inner = value.serialize(ValueSerializer)?;
-        Ok(Value::variant("Some".to_string(), Composite::Unnamed(vec![inner])))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Ok(Value::unnamed_composite(Vec::new()))
-    }
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Ok(Value::unnamed_composite(Vec::new()))
-    }
+}
+
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Ok(Value::variant(variant.to_string(), Composite::Unnamed(Vec::new())))
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -142,10 +142,10 @@ impl Serializer for ValueSerializer {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let inner = value.serialize(ValueSerializer)?;
-        Ok(Value::unnamed_composite(vec![inner]))
-    }
+    { unreachable!() 
+
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -156,26 +156,26 @@ impl Serializer for ValueSerializer {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let inner = value.serialize(ValueSerializer)?;
-        Ok(Value::variant(variant.to_string(), Composite::Unnamed(vec![inner])))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Ok(Self::SerializeSeq::new_composite())
-    }
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Ok(Self::SerializeTuple::new_composite())
-    }
+}
+
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Ok(Self::SerializeTupleStruct::new_composite())
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -183,21 +183,21 @@ impl Serializer for ValueSerializer {
         _variant_index: u32,
         variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Ok(Self::SerializeTupleVariant::new_variant(variant.into()))
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Ok(Self::SerializeMap::new_composite())
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        Ok(Self::SerializeStruct::new_composite())
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -205,9 +205,9 @@ impl Serializer for ValueSerializer {
         _variant_index: u32,
         variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Ok(Self::SerializeStructVariant::new_variant(variant.into()))
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 // Serializes anything that should end up as an unnamed composite value:
@@ -218,29 +218,29 @@ pub struct UnnamedCompositeSerializer {
 }
 
 impl UnnamedCompositeSerializer {
-    fn new_composite() -> UnnamedCompositeSerializer {
-        UnnamedCompositeSerializer { variant_name: None, values: Vec::new() }
-    }
+    fn new_composite() -> UnnamedCompositeSerializer { unreachable!() 
 
-    fn new_variant(variant_name: String) -> UnnamedCompositeSerializer {
-        UnnamedCompositeSerializer { variant_name: Some(variant_name), values: Vec::new() }
-    }
+}
+
+    fn new_variant(variant_name: String) -> UnnamedCompositeSerializer { unreachable!() 
+
+}
 
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), SerializerError>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let inner = value.serialize(ValueSerializer)?;
-        self.values.push(inner);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Value<()>, SerializerError> {
-        match self.variant_name {
-            Some(name) => Ok(Value::variant(name, Composite::Unnamed(self.values))),
-            None => Ok(Value::unnamed_composite(self.values)),
-        }
-    }
+
+
+}
+
+    fn end(self) -> Result<Value<()>, SerializerError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl SerializeSeq for UnnamedCompositeSerializer {
@@ -250,13 +250,13 @@ impl SerializeSeq for UnnamedCompositeSerializer {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_element(value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializeTuple for UnnamedCompositeSerializer {
@@ -266,13 +266,13 @@ impl SerializeTuple for UnnamedCompositeSerializer {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_element(value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializeTupleStruct for UnnamedCompositeSerializer {
@@ -282,13 +282,13 @@ impl SerializeTupleStruct for UnnamedCompositeSerializer {
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_element(value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializeTupleVariant for UnnamedCompositeSerializer {
@@ -298,13 +298,13 @@ impl SerializeTupleVariant for UnnamedCompositeSerializer {
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_element(value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 // Serializes things into named composite types.
@@ -316,30 +316,30 @@ pub struct NamedCompositeSerializer {
 }
 
 impl NamedCompositeSerializer {
-    fn new_composite() -> Self {
-        NamedCompositeSerializer { variant_name: None, values: Vec::new(), key: None }
-    }
+    fn new_composite() -> Self { unreachable!() 
 
-    fn new_variant(variant_name: String) -> Self {
-        NamedCompositeSerializer { variant_name: Some(variant_name), values: Vec::new(), key: None }
-    }
+}
+
+    fn new_variant(variant_name: String) -> Self { unreachable!() 
+
+}
 
     fn serialize_field<T>(&mut self, key: &str, value: &T) -> Result<(), SerializerError>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let key = key.to_string();
-        let inner = value.serialize(ValueSerializer)?;
-        self.values.push((key, inner));
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Value<()>, SerializerError> {
-        match self.variant_name {
-            Some(name) => Ok(Value::variant(name, Composite::Named(self.values))),
-            None => Ok(Value::named_composite(self.values)),
-        }
-    }
+
+
+
+}
+
+    fn end(self) -> Result<Value<()>, SerializerError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl SerializeMap for NamedCompositeSerializer {
@@ -349,31 +349,31 @@ impl SerializeMap for NamedCompositeSerializer {
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let inner = key.serialize(ValueSerializer)?;
-        // Map keys must be stringish, because named composite values are strings
-        // and will be matched with the corresponding field names on struct types
-        // to SCALE encode/decode.
-        let key = match inner.value {
-            ValueDef::Primitive(Primitive::String(s)) => s,
-            ValueDef::Primitive(Primitive::Char(c)) => c.to_string(),
-            _ => return Err(SerializerError::MapKeyMustBeStringlike),
-        };
-        self.key = Some(key);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let key = self.key.take().expect("serialize_key must be called prior to serialize_value");
-        self.serialize_field(&key, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializeStruct for NamedCompositeSerializer {
@@ -383,13 +383,13 @@ impl SerializeStruct for NamedCompositeSerializer {
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_field(key, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl SerializeStructVariant for NamedCompositeSerializer {
@@ -399,13 +399,13 @@ impl SerializeStructVariant for NamedCompositeSerializer {
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        self.serialize_field(key, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

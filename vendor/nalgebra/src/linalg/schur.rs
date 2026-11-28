@@ -56,9 +56,9 @@ where
         Allocator<D, DimDiff<D, U1>> + Allocator<DimDiff<D, U1>> + Allocator<D, D> + Allocator<D>,
 {
     /// Computes the Schur decomposition of a square matrix.
-    pub fn new(m: OMatrix<T, D, D>) -> Self {
-        Self::try_new(m, T::RealField::default_epsilon(), 0).unwrap()
-    }
+    pub fn new(m: OMatrix<T, D, D>) -> Self { unreachable!() 
+
+}
 
     /// Attempts to compute the Schur decomposition of a square matrix.
     ///
@@ -71,12 +71,12 @@ where
     /// * `max_niter` − maximum total number of iterations performed by the algorithm. If this
     ///   number of iteration is exceeded, `None` is returned. If `niter == 0`, then the algorithm
     ///   continues indefinitely until convergence.
-    pub fn try_new(m: OMatrix<T, D, D>, eps: T::RealField, max_niter: usize) -> Option<Self> {
-        let mut work = Matrix::zeros_generic(m.shape_generic().0, Const::<1>);
+    pub fn try_new(m: OMatrix<T, D, D>, eps: T::RealField, max_niter: usize) -> Option<Self> { unreachable!() 
 
-        Self::do_decompose(m, &mut work, eps, max_niter, true)
-            .map(|(q, t)| Schur { q: q.unwrap(), t })
-    }
+
+
+
+}
 
     fn do_decompose(
         mut m: OMatrix<T, D, D>,
@@ -294,46 +294,46 @@ where
     where
         T: RealField,
         DefaultAllocator: Allocator<D>,
-    {
-        let dim = t.nrows();
-        let mut m = 0;
+    { unreachable!() 
 
-        while m < dim - 1 {
-            let n = m + 1;
 
-            if t[(n, m)].is_zero() {
-                out[m] = MaybeUninit::new(NumComplex::new(t[(m, m)].clone(), T::zero()));
-                m += 1;
-            } else {
-                // Solve the 2x2 eigenvalue subproblem.
-                let hmm = t[(m, m)].clone();
-                let hnm = t[(n, m)].clone();
-                let hmn = t[(m, n)].clone();
-                let hnn = t[(n, n)].clone();
 
-                // NOTE: use the same algorithm as in compute_2x2_eigvals.
-                let val = (hmm.clone() - hnn.clone()) * crate::convert(0.5);
-                let discr = hnm * hmn + val.clone() * val;
 
-                // All 2x2 blocks have negative discriminant because we already decoupled those
-                // with positive eigenvalues.
-                let sqrt_discr = NumComplex::new(T::zero(), (-discr).sqrt());
 
-                let half_tra = (hnn + hmm) * crate::convert(0.5);
-                out[m] = MaybeUninit::new(
-                    NumComplex::new(half_tra.clone(), T::zero()) + sqrt_discr.clone(),
-                );
-                out[m + 1] =
-                    MaybeUninit::new(NumComplex::new(half_tra, T::zero()) - sqrt_discr.clone());
 
-                m += 2;
-            }
-        }
 
-        if m == dim - 1 {
-            out[m] = MaybeUninit::new(NumComplex::new(t[(m, m)].clone(), T::zero()));
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn delimit_subproblem(t: &mut OMatrix<T, D, D>, eps: T::RealField, end: usize) -> (usize, usize)
     where
@@ -382,22 +382,22 @@ where
 
     /// Retrieves the unitary matrix `Q` and the upper-quasitriangular matrix `T` such that the
     /// decomposed matrix equals `Q * T * Q.transpose()`.
-    pub fn unpack(self) -> (OMatrix<T, D, D>, OMatrix<T, D, D>) {
-        (self.q, self.t)
-    }
+    pub fn unpack(self) -> (OMatrix<T, D, D>, OMatrix<T, D, D>) { unreachable!() 
+
+}
 
     /// Computes the real eigenvalues of the decomposed matrix.
     ///
     /// Return `None` if some eigenvalues are complex.
     #[must_use]
-    pub fn eigenvalues(&self) -> Option<OVector<T, D>> {
-        let mut out = Matrix::zeros_generic(self.t.shape_generic().0, Const::<1>);
-        if Self::do_eigenvalues(&self.t, &mut out) {
-            Some(out)
-        } else {
-            None
-        }
-    }
+    pub fn eigenvalues(&self) -> Option<OVector<T, D>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Computes the complex eigenvalues of the decomposed matrix.
     #[must_use]
@@ -405,12 +405,12 @@ where
     where
         T: RealField,
         DefaultAllocator: Allocator<D>,
-    {
-        let mut out = Matrix::uninit(self.t.shape_generic().0, Const::<1>);
-        Self::do_complex_eigenvalues(&self.t, &mut out);
-        // Safety: out has been fully initialized by do_complex_eigenvalues.
-        unsafe { out.assume_init() }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 fn decompose_2x2<T: ComplexField, D: Dim>(
@@ -558,21 +558,21 @@ where
     where
         T: RealField,
         DefaultAllocator: Allocator<D>,
-    {
-        let dim = self.shape_generic().0;
-        let mut work = Matrix::zeros_generic(dim, Const::<1>);
+    { unreachable!() 
 
-        let schur = Schur::do_decompose(
-            self.clone_owned(),
-            &mut work,
-            T::default_epsilon(),
-            0,
-            false,
-        )
-        .unwrap();
-        let mut eig = Matrix::uninit(dim, Const::<1>);
-        Schur::do_complex_eigenvalues(&schur.1, &mut eig);
-        // Safety: eig has been fully initialized by do_complex_eigenvalues.
-        unsafe { eig.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

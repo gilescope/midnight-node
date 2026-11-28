@@ -160,19 +160,19 @@ where
     T::Target: RngCore,
 {
     #[inline]
-    fn next_u32(&mut self) -> u32 {
-        self.deref_mut().next_u32()
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        self.deref_mut().next_u64()
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dst: &mut [u8]) {
-        self.deref_mut().fill_bytes(dst);
-    }
+    fn fill_bytes(&mut self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 /// A marker trait over [`RngCore`] for securely unpredictable RNGs
@@ -232,23 +232,23 @@ pub trait TryRngCore {
     fn unwrap_err(self) -> UnwrapErr<Self>
     where
         Self: Sized,
-    {
-        UnwrapErr(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Wrap RNG with the [`UnwrapMut`] wrapper.
-    fn unwrap_mut(&mut self) -> UnwrapMut<'_, Self> {
-        UnwrapMut(self)
-    }
+    fn unwrap_mut(&mut self) -> UnwrapMut<'_, Self> { unreachable!() 
+
+}
 
     /// Convert an [`RngCore`] to a [`RngReadAdapter`].
     #[cfg(feature = "std")]
     fn read_adapter(&mut self) -> RngReadAdapter<'_, Self>
     where
         Self: Sized,
-    {
-        RngReadAdapter { inner: self }
-    }
+    { unreachable!() 
+
+}
 }
 
 // Note that, unfortunately, this blanket impl prevents us from implementing
@@ -258,20 +258,20 @@ impl<R: RngCore + ?Sized> TryRngCore for R {
     type Error = core::convert::Infallible;
 
     #[inline]
-    fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
-        Ok(self.next_u32())
-    }
+    fn try_next_u32(&mut self) -> Result<u32, Self::Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
-        Ok(self.next_u64())
-    }
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> {
-        self.fill_bytes(dst);
-        Ok(())
-    }
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+}
 }
 
 /// A marker trait over [`TryRngCore`] for securely unpredictable RNGs
@@ -299,19 +299,19 @@ pub struct UnwrapErr<R: TryRngCore>(pub R);
 
 impl<R: TryRngCore> RngCore for UnwrapErr<R> {
     #[inline]
-    fn next_u32(&mut self) -> u32 {
-        self.0.try_next_u32().unwrap()
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        self.0.try_next_u64().unwrap()
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dst: &mut [u8]) {
-        self.0.try_fill_bytes(dst).unwrap()
-    }
+    fn fill_bytes(&mut self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 impl<R: TryCryptoRng> CryptoRng for UnwrapErr<R> {}
@@ -338,19 +338,19 @@ impl<'r, R: TryRngCore + ?Sized> UnwrapMut<'r, R> {
 
 impl<R: TryRngCore + ?Sized> RngCore for UnwrapMut<'_, R> {
     #[inline]
-    fn next_u32(&mut self) -> u32 {
-        self.0.try_next_u32().unwrap()
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        self.0.try_next_u64().unwrap()
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dst: &mut [u8]) {
-        self.0.try_fill_bytes(dst).unwrap()
-    }
+    fn fill_bytes(&mut self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 impl<R: TryCryptoRng + ?Sized> CryptoRng for UnwrapMut<'_, R> {}
@@ -518,11 +518,11 @@ pub trait SeedableRng: Sized {
     /// (in prior versions this was not required).
     ///
     /// [`rand`]: https://docs.rs/rand
-    fn from_rng(rng: &mut impl RngCore) -> Self {
-        let mut seed = Self::Seed::default();
-        rng.fill_bytes(seed.as_mut());
-        Self::from_seed(seed)
-    }
+    fn from_rng(rng: &mut impl RngCore) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new PRNG seeded from a potentially fallible `Rng`.
     ///
@@ -595,19 +595,19 @@ pub struct RngReadAdapter<'a, R: TryRngCore + ?Sized> {
 #[cfg(feature = "std")]
 impl<R: TryRngCore + ?Sized> std::io::Read for RngReadAdapter<'_, R> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize, std::io::Error> {
-        self.inner.try_fill_bytes(buf).map_err(|err| {
-            std::io::Error::new(std::io::ErrorKind::Other, std::format!("RNG error: {err}"))
-        })?;
-        Ok(buf.len())
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize, std::io::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<R: TryRngCore + ?Sized> std::fmt::Debug for RngReadAdapter<'_, R> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("ReadAdapter").finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

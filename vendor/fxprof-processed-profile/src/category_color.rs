@@ -20,22 +20,22 @@ pub enum CategoryColor {
 }
 
 impl Serialize for CategoryColor {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        match self {
-            CategoryColor::Transparent => "transparent".serialize(serializer),
-            CategoryColor::LightBlue => "lightblue".serialize(serializer),
-            CategoryColor::Red => "red".serialize(serializer),
-            CategoryColor::LightRed => "lightred".serialize(serializer),
-            CategoryColor::Orange => "orange".serialize(serializer),
-            CategoryColor::Blue => "blue".serialize(serializer),
-            CategoryColor::Green => "green".serialize(serializer),
-            CategoryColor::Purple => "purple".serialize(serializer),
-            CategoryColor::Yellow => "yellow".serialize(serializer),
-            CategoryColor::Brown => "brown".serialize(serializer),
-            CategoryColor::Magenta => "magenta".serialize(serializer),
-            CategoryColor::LightGreen => "lightgreen".serialize(serializer),
-            CategoryColor::Gray => "grey".serialize(serializer),
-            CategoryColor::DarkGray => "darkgray".serialize(serializer),
-        }
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

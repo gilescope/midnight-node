@@ -36,53 +36,53 @@ use self::pvf_check::{VoteCause, VoteOutcome};
 // shouldn't exceed this number.
 const SAMPLE_SIZE: u32 = 1024;
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	let events = frame_system::Pallet::<T>::events();
-	let system_event: <T as frame_system::Config>::RuntimeEvent = generic_event.into();
-	// compare to the last event record
-	let frame_system::EventRecord { event, .. } = &events[events.len() - 1];
-	assert_eq!(event, &system_event);
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
+
+
+
+
 }
 
-fn generate_disordered_pruning<T: Config>() {
-	let mut needs_pruning = Vec::new();
+fn generate_disordered_pruning<T: Config>() { unreachable!() 
 
-	for i in 0..SAMPLE_SIZE {
-		let id = ParaId::from(i);
-		let block_number = BlockNumberFor::<T>::from(1000u32);
-		needs_pruning.push((id, block_number));
-	}
 
-	PastCodePruning::<T>::put(needs_pruning);
+
+
+
+
+
+
+
 }
 
-pub(crate) fn generate_disordered_upgrades<T: Config>() {
-	let mut upgrades = Vec::new();
-	let mut cooldowns = Vec::new();
+pub(crate) fn generate_disordered_upgrades<T: Config>() { unreachable!() 
 
-	for i in 0..SAMPLE_SIZE {
-		let id = ParaId::from(i);
-		let block_number = BlockNumberFor::<T>::from(1000u32);
-		upgrades.push((id, block_number));
-		cooldowns.push((id, block_number));
-	}
 
-	UpcomingUpgrades::<T>::put(upgrades);
-	UpgradeCooldowns::<T>::put(cooldowns);
+
+
+
+
+
+
+
+
+
+
 }
 
-fn generate_disordered_actions_queue<T: Config>() {
-	let mut queue = Vec::new();
-	let next_session = shared::CurrentSessionIndex::<T>::get().saturating_add(One::one());
+fn generate_disordered_actions_queue<T: Config>() { unreachable!() 
 
-	for _ in 0..SAMPLE_SIZE {
-		let id = ParaId::from(1000);
-		queue.push(id);
-	}
 
-	ActionsQueue::<T>::mutate(next_session, |v| {
-		*v = queue;
-	});
+
+
+
+
+
+
+
+
+
 }
 
 #[benchmarks]

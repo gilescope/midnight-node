@@ -24,9 +24,9 @@ pub struct RollbackBuffer {
 }
 
 impl Default for RollbackBuffer {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 pub enum RollbackEffect {
@@ -35,49 +35,49 @@ pub enum RollbackEffect {
 }
 
 impl RollbackBuffer {
-    pub fn new() -> Self {
-        Self {
-            points: VecDeque::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Adds a new point to the back of the buffer
-    pub fn roll_forward(&mut self, point: Point) {
-        self.points.push_back(point);
-    }
+    pub fn roll_forward(&mut self, point: Point) { unreachable!() 
+
+}
 
     /// Retrieves all points above or equal a certain depth
-    pub fn pop_with_depth(&mut self, min_depth: usize) -> Vec<Point> {
-        match self.points.len().checked_sub(min_depth) {
-            Some(ready) => self.points.drain(0..ready).collect(),
-            None => vec![],
-        }
-    }
+    pub fn pop_with_depth(&mut self, min_depth: usize) -> Vec<Point> { unreachable!() 
+
+
+
+
+}
 
     /// Find the position of a point within the buffer
-    pub fn position(&self, point: &Point) -> Option<usize> {
-        self.points.iter().position(|p| p.eq(point))
-    }
+    pub fn position(&self, point: &Point) -> Option<usize> { unreachable!() 
+
+}
 
     /// Iterates over the contents of the buffer
-    pub fn peek(&self) -> Iter<Point> {
-        self.points.iter()
-    }
+    pub fn peek(&self) -> Iter<Point> { unreachable!() 
+
+}
 
     /// Returns the size of the buffer (number of points)
-    pub fn size(&self) -> usize {
-        self.points.len()
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the newest point in the buffer
-    pub fn latest(&self) -> Option<&Point> {
-        self.points.back()
-    }
+    pub fn latest(&self) -> Option<&Point> { unreachable!() 
+
+}
 
     /// Returns the oldest point in the buffer
-    pub fn oldest(&self) -> Option<&Point> {
-        self.points.front()
-    }
+    pub fn oldest(&self) -> Option<&Point> { unreachable!() 
+
+}
 
     /// Unwind the buffer up to a certain point, clearing orphaned items
     ///
@@ -85,15 +85,15 @@ impl RollbackBuffer {
     /// the back and return Ok. If the rollback point is outside the scope of
     /// the buffer, we clear the whole buffer and notify a failure
     /// in the rollback process.
-    pub fn roll_back(&mut self, point: &Point) -> RollbackEffect {
-        if let Some(x) = self.position(point) {
-            self.points.truncate(x + 1);
-            RollbackEffect::Handled
-        } else {
-            self.points.clear();
-            RollbackEffect::OutOfScope
-        }
-    }
+    pub fn roll_back(&mut self, point: &Point) -> RollbackEffect { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -59,35 +59,35 @@ pub type SharedSecret = [u8; SHARED_SECRET_SIZE];
 pub type KxSecret = [u8; 32];
 
 /// Generate an _unclamped_ key-exchange secret key.
-pub fn gen_kx_secret(rng: &mut (impl Rng + CryptoRng)) -> KxSecret {
-	let mut secret = [0; 32];
-	rng.fill_bytes(&mut secret);
-	secret
+pub fn gen_kx_secret(rng: &mut (impl Rng + CryptoRng)) -> KxSecret { unreachable!() 
+
+
+
 }
 
 /// Derive the public key corresponding to a secret key.
-pub fn derive_kx_public(kx_secret: &KxSecret) -> KxPublic {
-	MontgomeryPoint::mul_base_clamped(*kx_secret).to_bytes()
+pub fn derive_kx_public(kx_secret: &KxSecret) -> KxPublic { unreachable!() 
+
 }
 
 /// Returns the _unclamped_ blinding factor.
-fn derive_kx_blinding_factor(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> [u8; 32] {
-	let kx_public: &GenericArray<_, _> = kx_public.into();
-	let key = kx_public.concat((*kx_shared_secret).into());
-	let h = Blake2bMac::<U32>::new_with_salt_and_personal(&key, b"", KX_BLINDING_FACTOR_PERSONAL)
-		.expect("Key, salt, and personalisation sizes are fixed and small enough");
-	h.finalize().into_bytes().into()
+fn derive_kx_blinding_factor(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> [u8; 32] { unreachable!() 
+
+
+
+
+
 }
 
 /// Apply the blinding factor to `kx_public`.
-pub fn blind_kx_public(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> KxPublic {
-	MontgomeryPoint(*kx_public)
-		.mul_clamped(derive_kx_blinding_factor(kx_public, kx_shared_secret))
-		.to_bytes()
+pub fn blind_kx_public(kx_public: &KxPublic, kx_shared_secret: &SharedSecret) -> KxPublic { unreachable!() 
+
+
+
 }
 
-pub fn derive_kx_shared_secret(kx_public: &KxPublic, kx_secret: &KxSecret) -> SharedSecret {
-	MontgomeryPoint(*kx_public).mul_clamped(*kx_secret).to_bytes()
+pub fn derive_kx_shared_secret(kx_public: &KxPublic, kx_secret: &KxSecret) -> SharedSecret { unreachable!() 
+
 }
 
 /// Generate a public key to go in a packet and the corresponding shared secrets for each hop.
@@ -96,46 +96,46 @@ pub fn gen_kx_public_and_shared_secrets(
 	kx_shared_secrets: &mut ArrayVec<SharedSecret, MAX_HOPS>,
 	rng: &mut (impl Rng + CryptoRng),
 	their_kx_publics: &[KxPublic],
-) {
-	let kx_secret = gen_kx_secret(rng);
-	*kx_public = derive_kx_public(&kx_secret);
+) { unreachable!() 
 
-	let mut kx_secret = Scalar::from_bytes_mod_order(clamp_integer(kx_secret));
-	let mut kx_public = *kx_public;
-	for (i, their_kx_public) in their_kx_publics.iter().enumerate() {
-		if i != 0 {
-			if i != 1 {
-				// An alternative would be to use blind_kx_public, but this is much cheaper
-				kx_public = MontgomeryPoint::mul_base(&kx_secret).to_bytes();
-			}
-			let kx_shared_secret = kx_shared_secrets.last().expect(
-				"On at least second iteration of loop, shared secret pushed every iteration",
-			);
-			kx_secret *= Scalar::from_bytes_mod_order(clamp_integer(derive_kx_blinding_factor(
-				&kx_public,
-				kx_shared_secret,
-			)));
-		}
-		kx_shared_secrets.push((MontgomeryPoint(*their_kx_public) * kx_secret).to_bytes());
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 // Additional secret derivation
 ////////////////////////////////////////////////////////////////////////////////
 
-fn derive_secret(derived: &mut [u8], shared_secret: &SharedSecret, personal: &[u8; 16]) {
-	for (i, chunk) in derived.chunks_mut(64).enumerate() {
-		// This is the construction libsodium uses for crypto_kdf_derive_from_key; see
-		// https://doc.libsodium.org/key_derivation/
-		let h = Blake2bMac::<U64>::new_with_salt_and_personal(
-			shared_secret,
-			&i.to_le_bytes(),
-			personal,
-		)
-		.expect("Key, salt, and personalisation sizes are fixed and small enough");
-		h.finalize_into(GenericArray::from_mut_slice(chunk));
-	}
+fn derive_secret(derived: &mut [u8], shared_secret: &SharedSecret, personal: &[u8; 16]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 const MAC_KEY_SIZE: usize = 16;
@@ -148,81 +148,81 @@ const SMALL_DERIVED_SECRETS_SIZE: usize =
 pub struct SmallDerivedSecrets([u8; SMALL_DERIVED_SECRETS_SIZE]);
 
 impl SmallDerivedSecrets {
-	pub fn new(shared_secret: &SharedSecret) -> Self {
-		let mut derived = [0; SMALL_DERIVED_SECRETS_SIZE];
-		derive_secret(&mut derived, shared_secret, SMALL_DERIVED_SECRETS_PERSONAL);
-		Self(derived)
-	}
+	pub fn new(shared_secret: &SharedSecret) -> Self { unreachable!() 
 
-	fn split(&self) -> (&MacKey, &ActionsEncryptionKey, &DelaySeed) {
-		array_refs![&self.0, MAC_KEY_SIZE, ACTIONS_ENCRYPTION_KEY_SIZE, DELAY_SEED_SIZE]
-	}
 
-	pub fn mac_key(&self) -> &MacKey {
-		self.split().0
-	}
 
-	pub fn actions_encryption_key(&self) -> &ActionsEncryptionKey {
-		self.split().1
-	}
+}
 
-	pub fn delay_seed(&self) -> &DelaySeed {
-		self.split().2
-	}
+	fn split(&self) -> (&MacKey, &ActionsEncryptionKey, &DelaySeed) { unreachable!() 
+
+}
+
+	pub fn mac_key(&self) -> &MacKey { unreachable!() 
+
+}
+
+	pub fn actions_encryption_key(&self) -> &ActionsEncryptionKey { unreachable!() 
+
+}
+
+	pub fn delay_seed(&self) -> &DelaySeed { unreachable!() 
+
+}
 }
 
 pub const PAYLOAD_ENCRYPTION_KEY_SIZE: usize = 192;
 pub type PayloadEncryptionKey = [u8; PAYLOAD_ENCRYPTION_KEY_SIZE];
 
-pub fn derive_payload_encryption_key(shared_secret: &SharedSecret) -> PayloadEncryptionKey {
-	let mut derived = [0; PAYLOAD_ENCRYPTION_KEY_SIZE];
-	derive_secret(&mut derived, shared_secret, PAYLOAD_ENCRYPTION_KEY_PERSONAL);
-	derived
+pub fn derive_payload_encryption_key(shared_secret: &SharedSecret) -> PayloadEncryptionKey { unreachable!() 
+
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 // MAC computation
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn compute_mac(actions: &[u8], pad: &[u8], key: &MacKey) -> Mac {
-	let mut h = Blake2bMac::<U16>::new_from_slice(key).expect("Key size is fixed and small enough");
-	h.update(actions);
-	h.update(pad);
-	h.finalize().into_bytes().into()
+pub fn compute_mac(actions: &[u8], pad: &[u8], key: &MacKey) -> Mac { unreachable!() 
+
+
+
+
 }
 
-pub fn mac_ok(mac: &Mac, actions: &Actions, key: &MacKey) -> bool {
-	let mut h = Blake2bMac::<U16>::new_from_slice(key).expect("Key size is fixed and small enough");
-	h.update(actions);
-	h.verify(mac.into()).is_ok()
+pub fn mac_ok(mac: &Mac, actions: &Actions, key: &MacKey) -> bool { unreachable!() 
+
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 // Actions encryption
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn apply_actions_encryption_keystream(data: &mut [u8], key: &ActionsEncryptionKey) {
-	// Key is only used once, so fine for nonce to be 0
-	let mut c = ChaCha20::new(key.into(), &[0; 8].into());
-	c.apply_keystream(data);
+pub fn apply_actions_encryption_keystream(data: &mut [u8], key: &ActionsEncryptionKey) { unreachable!() 
+
+
+
 }
 
-pub fn apply_keystream(data: &mut [u8], keystream: &[u8]) {
-	for (d, k) in data.iter_mut().zip(keystream) {
-		*d ^= *k;
-	}
+pub fn apply_keystream(data: &mut [u8], keystream: &[u8]) { unreachable!() 
+
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 // Payload encryption
 ////////////////////////////////////////////////////////////////////////////////
 
-pub fn encrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) {
-	let l = LionessDefault::new_raw(key);
-	l.encrypt(payload).expect("Payload size is fixed and large enough");
+pub fn encrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) { unreachable!() 
+
+
 }
 
-pub fn decrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) {
-	let l = LionessDefault::new_raw(key);
-	l.decrypt(payload).expect("Payload size is fixed and large enough");
+pub fn decrypt_payload(payload: &mut Payload, key: &PayloadEncryptionKey) { unreachable!() 
+
+
 }

@@ -34,9 +34,9 @@ impl UsesTypeParams for Ignored {
         &self,
         _opts: &usage::Options,
         _: &'a usage::IdentSet,
-    ) -> usage::IdentRefSet<'a> {
-        Default::default()
-    }
+    ) -> usage::IdentRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl UsesLifetimes for Ignored {
@@ -44,7 +44,7 @@ impl UsesLifetimes for Ignored {
         &self,
         _opts: &usage::Options,
         _: &'a usage::LifetimeSet,
-    ) -> usage::LifetimeRefSet<'a> {
-        Default::default()
-    }
+    ) -> usage::LifetimeRefSet<'a> { unreachable!() 
+
+}
 }

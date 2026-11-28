@@ -39,9 +39,9 @@ digest::buffer_fixed!(
 );
 
 impl<D: EagerHash + AlgorithmName> AlgorithmName for Hmac<D> {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        <Self as CoreProxy>::Core::write_alg_name(f)
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 digest::buffer_fixed!(
@@ -52,7 +52,7 @@ digest::buffer_fixed!(
 );
 
 impl<D: EagerHash + AlgorithmName> AlgorithmName for HmacReset<D> {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        <Self as CoreProxy>::Core::write_alg_name(f)
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

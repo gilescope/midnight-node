@@ -32,84 +32,84 @@ enum ParserPosition {
 pub fn parse_language_identifier_from_iter(
     iter: &mut SubtagIterator,
     mode: ParserMode,
-) -> Result<LanguageIdentifier, ParseError> {
-    let mut script = None;
-    let mut region = None;
-    let mut variants = ShortBoxSlice::new();
+) -> Result<LanguageIdentifier, ParseError> { unreachable!() 
 
-    let language = if let Some(subtag) = iter.next() {
-        subtags::Language::try_from_utf8(subtag)?
-    } else {
-        return Err(ParseError::InvalidLanguage);
-    };
 
-    let mut position = ParserPosition::Script;
 
-    while let Some(subtag) = iter.peek() {
-        if mode != ParserMode::LanguageIdentifier && subtag.len() == 1 {
-            break;
-        }
 
-        if position == ParserPosition::Script {
-            if let Ok(s) = subtags::Script::try_from_utf8(subtag) {
-                script = Some(s);
-                position = ParserPosition::Region;
-            } else if let Ok(s) = subtags::Region::try_from_utf8(subtag) {
-                region = Some(s);
-                position = ParserPosition::Variant;
-            } else if let Ok(v) = subtags::Variant::try_from_utf8(subtag) {
-                if let Err(idx) = variants.binary_search(&v) {
-                    variants.insert(idx, v);
-                }
-                position = ParserPosition::Variant;
-            } else if mode == ParserMode::Partial {
-                break;
-            } else {
-                return Err(ParseError::InvalidSubtag);
-            }
-        } else if position == ParserPosition::Region {
-            if let Ok(s) = subtags::Region::try_from_utf8(subtag) {
-                region = Some(s);
-                position = ParserPosition::Variant;
-            } else if let Ok(v) = subtags::Variant::try_from_utf8(subtag) {
-                if let Err(idx) = variants.binary_search(&v) {
-                    variants.insert(idx, v);
-                }
-                position = ParserPosition::Variant;
-            } else if mode == ParserMode::Partial {
-                break;
-            } else {
-                return Err(ParseError::InvalidSubtag);
-            }
-        } else if let Ok(v) = subtags::Variant::try_from_utf8(subtag) {
-            if let Err(idx) = variants.binary_search(&v) {
-                variants.insert(idx, v);
-            } else {
-                return Err(ParseError::InvalidSubtag);
-            }
-        } else if mode == ParserMode::Partial {
-            break;
-        } else {
-            return Err(ParseError::InvalidSubtag);
-        }
-        iter.next();
-    }
 
-    Ok(LanguageIdentifier {
-        language,
-        script,
-        region,
-        variants: subtags::Variants::from_short_slice_unchecked(variants),
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
 pub fn parse_language_identifier(
     t: &[u8],
     mode: ParserMode,
-) -> Result<LanguageIdentifier, ParseError> {
-    let mut iter = SubtagIterator::new(t);
-    parse_language_identifier_from_iter(&mut iter, mode)
+) -> Result<LanguageIdentifier, ParseError> { unreachable!() 
+
+
 }
 
 #[expect(clippy::type_complexity)]

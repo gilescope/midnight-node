@@ -29,25 +29,25 @@ pub struct LinkVeth;
 
 impl LinkVeth {
     /// Equal to `LinkMessageBuilder::<LinkVeth>::new(name, peer)`
-    pub fn new(name: &str, peer: &str) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkVeth>::new(name, peer)
-    }
+    pub fn new(name: &str, peer: &str) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl LinkMessageBuilder<LinkVeth> {
     /// Create [LinkMessageBuilder] for VETH
-    pub fn new(name: &str, peer: &str) -> Self {
-        LinkMessageBuilder::<LinkVeth>::new_with_info_kind(InfoKind::Veth)
-            .name(name.to_string())
-            .peer(peer)
-    }
+    pub fn new(name: &str, peer: &str) -> Self { unreachable!() 
 
-    pub fn peer(mut self, peer: &str) -> Self {
-        let peer_msg = LinkMessageBuilder::<LinkUnspec>::new()
-            .name(peer.to_string())
-            .build();
 
-        self.info_data = Some(InfoData::Veth(InfoVeth::Peer(peer_msg)));
-        self
-    }
+
+}
+
+    pub fn peer(mut self, peer: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

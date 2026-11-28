@@ -31,11 +31,11 @@ impl EncoderDictionary<'static> {
     /// Creates a prepared dictionary for compression.
     ///
     /// This will copy the dictionary internally.
-    pub fn copy(dictionary: &[u8], level: i32) -> Self {
-        Self {
-            cdict: zstd_safe::create_cdict(dictionary, level),
-        }
-    }
+    pub fn copy(dictionary: &[u8], level: i32) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> EncoderDictionary<'a> {
@@ -46,16 +46,16 @@ impl<'a> EncoderDictionary<'a> {
     /// A level of `0` uses zstd's default (currently `3`).
     ///
     /// Only available with the `experimental` feature. Use `EncoderDictionary::copy` otherwise.
-    pub fn new(dictionary: &'a [u8], level: i32) -> Self {
-        Self {
-            cdict: zstd_safe::CDict::create_by_reference(dictionary, level),
-        }
-    }
+    pub fn new(dictionary: &'a [u8], level: i32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns reference to `CDict` inner object
-    pub fn as_cdict(&self) -> &CDict<'a> {
-        &self.cdict
-    }
+    pub fn as_cdict(&self) -> &CDict<'a> { unreachable!() 
+
+}
 }
 
 /// Prepared dictionary for decompression
@@ -67,11 +67,11 @@ impl DecoderDictionary<'static> {
     /// Create a prepared dictionary for decompression.
     ///
     /// This will copy the dictionary internally.
-    pub fn copy(dictionary: &[u8]) -> Self {
-        Self {
-            ddict: zstd_safe::DDict::create(dictionary),
-        }
-    }
+    pub fn copy(dictionary: &[u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> DecoderDictionary<'a> {
@@ -80,16 +80,16 @@ impl<'a> DecoderDictionary<'a> {
     /// Create prepared dictionary for decompression
     ///
     /// Only available with the `experimental` feature. Use `DecoderDictionary::copy` otherwise.
-    pub fn new(dict: &'a [u8]) -> Self {
-        Self {
-            ddict: zstd_safe::DDict::create_by_reference(dict),
-        }
-    }
+    pub fn new(dict: &'a [u8]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns reference to `DDict` inner object
-    pub fn as_ddict(&self) -> &DDict<'a> {
-        &self.ddict
-    }
+    pub fn as_ddict(&self) -> &DDict<'a> { unreachable!() 
+
+}
 }
 
 /// Train a dictionary from a big continuous chunk of data, with all samples
@@ -110,21 +110,21 @@ pub fn from_continuous(
     sample_data: &[u8],
     sample_sizes: &[usize],
     max_size: usize,
-) -> io::Result<Vec<u8>> {
-    use crate::map_error_code;
+) -> io::Result<Vec<u8>> { unreachable!() 
 
-    // Complain if the lengths don't add up to the entire data.
-    if sample_sizes.iter().sum::<usize>() != sample_data.len() {
-        return Err(io::Error::new(
-            io::ErrorKind::Other,
-            "sample sizes don't add up".to_string(),
-        ));
-    }
 
-    let mut result = Vec::with_capacity(max_size);
-    zstd_safe::train_from_buffer(&mut result, sample_data, sample_sizes)
-        .map_err(map_error_code)?;
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Train a dictionary from multiple samples.
@@ -146,19 +146,19 @@ pub fn from_continuous(
 pub fn from_samples<S: AsRef<[u8]>>(
     samples: &[S],
     max_size: usize,
-) -> io::Result<Vec<u8>> {
-    // Pre-allocate the entire required size.
-    let total_length: usize =
-        samples.iter().map(|sample| sample.as_ref().len()).sum();
+) -> io::Result<Vec<u8>> { unreachable!() 
 
-    let mut data = Vec::with_capacity(total_length);
 
-    // Copy every sample to a big chunk of memory
-    data.extend(samples.iter().flat_map(|s| s.as_ref()).cloned());
 
-    let sizes: Vec<_> = samples.iter().map(|s| s.as_ref().len()).collect();
 
-    from_continuous(&data, &sizes, max_size)
+
+
+
+
+
+
+
+
 }
 
 /// Train a dictionary from multiple samples.
@@ -206,17 +206,17 @@ pub fn from_sample_iterator<I, R>(
 where
     I: IntoIterator<Item = io::Result<R>>,
     R: Read,
-{
-    let mut data = Vec::new();
-    let mut sizes = Vec::new();
+{ unreachable!() 
 
-    for sample in samples {
-        let mut sample = sample?;
-        let len = sample.read_to_end(&mut data)?;
-        sizes.push(len);
-    }
 
-    from_continuous(&data, &sizes, max_size)
+
+
+
+
+
+
+
+
 }
 
 /// Train a dict from a list of files.
@@ -232,13 +232,13 @@ pub fn from_files<I, P>(filenames: I, max_size: usize) -> io::Result<Vec<u8>>
 where
     P: AsRef<std::path::Path>,
     I: IntoIterator<Item = P>,
-{
-    from_sample_iterator(
-        filenames
-            .into_iter()
-            .map(|filename| std::fs::File::open(filename)),
-        max_size,
-    )
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(test)]

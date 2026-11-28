@@ -36,24 +36,24 @@ impl<T: rt::Read + rt::Write + Connection + Unpin> Connection for MaybeHttpsStre
 }
 
 impl<T: fmt::Debug> fmt::Debug for MaybeHttpsStream<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Http(..) => f.pad("Http(..)"),
-            Self::Https(..) => f.pad("Https(..)"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<T> for MaybeHttpsStream<T> {
-    fn from(inner: T) -> Self {
-        Self::Http(inner)
-    }
+    fn from(inner: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<TlsStream<TokioIo<T>>> for MaybeHttpsStream<T> {
-    fn from(inner: TlsStream<TokioIo<T>>) -> Self {
-        Self::Https(TokioIo::new(inner))
-    }
+    fn from(inner: TlsStream<TokioIo<T>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: rt::Read + rt::Write + Unpin> rt::Read for MaybeHttpsStream<T> {

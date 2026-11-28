@@ -20,10 +20,10 @@ pub struct CtrNonce64<N: ArrayLength<u64>> {
 
 #[cfg(feature = "zeroize")]
 impl<N: ArrayLength<u64>> Drop for CtrNonce64<N> {
-    fn drop(&mut self) {
-        self.ctr.zeroize();
-        self.nonce.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -42,9 +42,9 @@ where
     const NAME: &'static str = "64BE";
 
     #[inline]
-    fn remaining(cn: &Self::CtrNonce) -> Option<usize> {
-        (core::u64::MAX - cn.ctr).try_into().ok()
-    }
+    fn remaining(cn: &Self::CtrNonce) -> Option<usize> { unreachable!() 
+
+}
 
     #[inline(always)]
     fn current_block(cn: &Self::CtrNonce) -> GenericArray<u8, B> {
@@ -61,36 +61,36 @@ where
     }
 
     #[inline]
-    fn next_block(cn: &mut Self::CtrNonce) -> GenericArray<u8, B> {
-        let block = Self::current_block(cn);
-        cn.ctr = cn.ctr.wrapping_add(1);
-        block
-    }
+    fn next_block(cn: &mut Self::CtrNonce) -> GenericArray<u8, B> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn from_nonce(block: &GenericArray<u8, B>) -> Self::CtrNonce {
-        let mut nonce = GenericArray::<u64, Chunks<B>>::default();
-        for i in 0..Chunks::<B>::USIZE {
-            let chunk = block[CS * i..][..CS].try_into().unwrap();
-            nonce[i] = if i == Chunks::<B>::USIZE - 1 {
-                u64::from_be_bytes(chunk)
-            } else {
-                u64::from_ne_bytes(chunk)
-            }
-        }
-        let ctr = 0;
-        Self::CtrNonce { ctr, nonce }
-    }
+    fn from_nonce(block: &GenericArray<u8, B>) -> Self::CtrNonce { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn as_backend(cn: &Self::CtrNonce) -> Self::Backend {
-        cn.ctr
-    }
+    fn as_backend(cn: &Self::CtrNonce) -> Self::Backend { unreachable!() 
+
+}
 
     #[inline]
-    fn set_from_backend(cn: &mut Self::CtrNonce, v: Self::Backend) {
-        cn.ctr = v;
-    }
+    fn set_from_backend(cn: &mut Self::CtrNonce, v: Self::Backend) { unreachable!() 
+
+}
 }
 
 /// 64-bit big endian counter flavor.
@@ -106,9 +106,9 @@ where
     const NAME: &'static str = "64LE";
 
     #[inline]
-    fn remaining(cn: &Self::CtrNonce) -> Option<usize> {
-        (core::u64::MAX - cn.ctr).try_into().ok()
-    }
+    fn remaining(cn: &Self::CtrNonce) -> Option<usize> { unreachable!() 
+
+}
 
     #[inline(always)]
     fn current_block(cn: &Self::CtrNonce) -> GenericArray<u8, B> {
@@ -125,34 +125,34 @@ where
     }
 
     #[inline]
-    fn next_block(cn: &mut Self::CtrNonce) -> GenericArray<u8, B> {
-        let block = Self::current_block(cn);
-        cn.ctr = cn.ctr.wrapping_add(1);
-        block
-    }
+    fn next_block(cn: &mut Self::CtrNonce) -> GenericArray<u8, B> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn from_nonce(block: &GenericArray<u8, B>) -> Self::CtrNonce {
-        let mut nonce = GenericArray::<u64, Chunks<B>>::default();
-        for i in 0..Chunks::<B>::USIZE {
-            let chunk = block[CS * i..][..CS].try_into().unwrap();
-            nonce[i] = if i == 0 {
-                u64::from_le_bytes(chunk)
-            } else {
-                u64::from_ne_bytes(chunk)
-            }
-        }
-        let ctr = 0;
-        Self::CtrNonce { ctr, nonce }
-    }
+    fn from_nonce(block: &GenericArray<u8, B>) -> Self::CtrNonce { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn as_backend(cn: &Self::CtrNonce) -> Self::Backend {
-        cn.ctr
-    }
+    fn as_backend(cn: &Self::CtrNonce) -> Self::Backend { unreachable!() 
+
+}
 
     #[inline]
-    fn set_from_backend(cn: &mut Self::CtrNonce, v: Self::Backend) {
-        cn.ctr = v;
-    }
+    fn set_from_backend(cn: &mut Self::CtrNonce, v: Self::Backend) { unreachable!() 
+
+}
 }

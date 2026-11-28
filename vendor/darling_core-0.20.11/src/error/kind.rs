@@ -34,24 +34,24 @@ pub(in crate::error) enum ErrorKind {
 }
 
 impl ErrorKind {
-    pub fn description(&self) -> &str {
-        use self::ErrorKind::*;
+    pub fn description(&self) -> &str { unreachable!() 
 
-        match *self {
-            Custom(ref s) => s,
-            DuplicateField(_) => "Duplicate field",
-            MissingField(_) => "Missing field",
-            UnknownField(_) => "Unexpected field",
-            UnsupportedShape { .. } => "Unsupported shape",
-            UnexpectedFormat(_) => "Unexpected meta-item format",
-            UnexpectedType(_) => "Unexpected type",
-            UnknownValue(_) => "Unknown literal value",
-            TooFewItems(_) => "Too few items",
-            TooManyItems(_) => "Too many items",
-            Multiple(_) => "Multiple errors",
-            __NonExhaustive => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deeply counts the number of errors this item represents.
     pub fn len(&self) -> usize {
@@ -161,27 +161,27 @@ impl ErrorUnknownField {
     }
 
     #[cfg(feature = "diagnostics")]
-    pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic {
-        let base = span
-            .unwrap_or_else(::proc_macro2::Span::call_site)
-            .unwrap()
-            .error(self.top_line());
-        match self.did_you_mean {
-            Some((_, alt_name)) => base.help(format!("did you mean `{}`?", alt_name)),
-            None => base,
-        }
-    }
+    pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "diagnostics")]
-    fn top_line(&self) -> String {
-        format!("Unknown field: `{}`", self.name)
-    }
+    fn top_line(&self) -> String { unreachable!() 
+
+}
 }
 
 impl From<String> for ErrorUnknownField {
-    fn from(name: String) -> Self {
-        ErrorUnknownField::new(name, None)
-    }
+    fn from(name: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for ErrorUnknownField {
@@ -224,6 +224,6 @@ fn did_you_mean<'a, T, I>(_field: &str, _alternates: I) -> Option<(f64, String)>
 where
     T: AsRef<str> + 'a,
     I: IntoIterator<Item = &'a T>,
-{
-    None
+{ unreachable!() 
+
 }

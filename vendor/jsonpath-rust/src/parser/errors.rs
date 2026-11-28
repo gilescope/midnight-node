@@ -17,6 +17,6 @@ pub enum JsonPathParserError<'a> {
     UnexpectedNoneLogicError(Pairs<'a, Rule>),
 }
 
-pub fn parser_err(cause: &str) -> JsonPathParserError<'_> {
-    JsonPathParserError::ParserError(format!("Failed to parse JSONPath: {cause}"))
+pub fn parser_err(cause: &str) -> JsonPathParserError<'_> { unreachable!() 
+
 }

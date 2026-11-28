@@ -12,12 +12,12 @@ impl<E> Message<E> {
     }
 
     #[cfg(feature = "fluent")]
-    pub fn fluent_message(&self) -> Option<&crate::features::fluent::Message> {
-        match self.format {
-            Format::Fluent(ref message) => Some(message),
-            _ => None,
-        }
-    }
+    pub fn fluent_message(&self) -> Option<&crate::features::fluent::Message> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E> FormatDefault for Message<E>

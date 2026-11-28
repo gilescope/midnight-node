@@ -72,12 +72,12 @@ where
     fn encode_by_ref(
         &self,
         buf: &mut AnyArgumentBuffer<'q>,
-    ) -> Result<crate::encode::IsNull, crate::error::BoxDynError> {
-        if let Some(value) = self {
-            value.encode_by_ref(buf)
-        } else {
-            buf.0.push(AnyValueKind::Null(T::type_info().kind));
-            Ok(crate::encode::IsNull::Yes)
-        }
-    }
+    ) -> Result<crate::encode::IsNull, crate::error::BoxDynError> { unreachable!() 
+
+
+
+
+
+
+}
 }

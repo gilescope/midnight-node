@@ -51,11 +51,11 @@ where
     K: fmt::Debug + Eq + Hash,
     H: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MultiHandler")
-            .field("handlers", &self.handlers)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<K, H> MultiHandler<K, H>
@@ -289,9 +289,9 @@ impl<K, H> IntoIterator for MultiHandler<K, H> {
     type Item = <Self::IntoIter as Iterator>::Item;
     type IntoIter = std::collections::hash_map::IntoIter<K, H>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.handlers.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Index and protocol name pair used as `UpgradeInfo::Info`.
@@ -342,11 +342,11 @@ where
     K: fmt::Debug + Eq + Hash,
     H: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Upgrade")
-            .field("upgrades", &self.upgrades)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<K, H> UpgradeInfoSend for Upgrade<K, H>
@@ -399,17 +399,17 @@ where
     type Error = (K, <H as OutboundUpgradeSend>::Error);
     type Future = BoxFuture<'static, Result<Self::Output, Self::Error>>;
 
-    fn upgrade_outbound(mut self, resource: Stream, info: Self::Info) -> Self::Future {
-        let IndexedProtoName(index, info) = info;
-        let (key, upgrade) = self.upgrades.remove(index);
-        upgrade
-            .upgrade_outbound(resource, info)
-            .map(move |out| match out {
-                Ok(o) => Ok((key, o)),
-                Err(e) => Err((key, e)),
-            })
-            .boxed()
-    }
+    fn upgrade_outbound(mut self, resource: Stream, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Check that no two protocol names are equal.
@@ -438,19 +438,19 @@ pub struct DuplicateProtonameError(Vec<u8>);
 
 impl DuplicateProtonameError {
     /// The protocol name bytes that occurred in more than one handler.
-    pub fn protocol_name(&self) -> &[u8] {
-        &self.0
-    }
+    pub fn protocol_name(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Display for DuplicateProtonameError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Ok(s) = std::str::from_utf8(&self.0) {
-            write!(f, "duplicate protocol name: {s}")
-        } else {
-            write!(f, "duplicate protocol name: {:?}", self.0)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl error::Error for DuplicateProtonameError {}

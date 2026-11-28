@@ -45,9 +45,9 @@ impl<'scale, 'resolver, R: TypeResolver> Composite<'scale, 'resolver, R> {
         Composite { path, bytes, item_bytes: bytes, fields, types, next_field_idx: 0, is_compact }
     }
     /// Return the name of the composite type, if one was given.
-    pub fn name(&self) -> Option<&'resolver str> {
-        self.path.iter().last().copied()
-    }
+    pub fn name(&self) -> Option<&'resolver str> { unreachable!() 
+
+}
     /// Return the full path to the composite type (including the name) if one was given.
     pub fn path(&self) -> impl Iterator<Item = &'resolver str> + '_ {
         self.path.iter().copied()
@@ -61,9 +61,9 @@ impl<'scale, 'resolver, R: TypeResolver> Composite<'scale, 'resolver, R> {
         Ok(())
     }
     /// The bytes representing this composite type and anything following it.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes that have not yet been decoded in this composite type and anything
     /// following it.
     pub fn bytes_from_undecoded(&self) -> &'scale [u8] {
@@ -74,9 +74,9 @@ impl<'scale, 'resolver, R: TypeResolver> Composite<'scale, 'resolver, R> {
         self.fields.len() - self.next_field_idx
     }
     /// All of the fields present in this composite type.
-    pub fn fields(&self) -> &[Field<'resolver, R::TypeId>] {
-        &self.fields
-    }
+    pub fn fields(&self) -> &[Field<'resolver, R::TypeId>] { unreachable!() 
+
+}
     /// Return whether any of the fields are unnamed.
     pub fn has_unnamed_fields(&self) -> bool {
         self.fields.iter().any(|f| f.name.is_none())
@@ -180,30 +180,30 @@ impl<'scale, 'resolver, R: TypeResolver> CompositeField<'scale, 'resolver, R> {
         self.field.name
     }
     /// The bytes associated with this field.
-    pub fn bytes(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The type ID associated with this field.
-    pub fn type_id(&self) -> &R::TypeId {
-        &self.field.id
-    }
+    pub fn type_id(&self) -> &R::TypeId { unreachable!() 
+
+}
     /// If the field is compact encoded
-    pub fn is_compact(&self) -> bool {
-        self.is_compact
-    }
+    pub fn is_compact(&self) -> bool { unreachable!() 
+
+}
     /// Decode this field using a visitor.
     pub fn decode_with_visitor<V: Visitor<TypeResolver = R>>(
         &self,
         visitor: V,
-    ) -> Result<V::Value<'scale, 'resolver>, V::Error> {
-        crate::visitor::decode_with_visitor_maybe_compact(
-            &mut &*self.bytes,
-            self.field.id.clone(),
-            self.types,
-            visitor,
-            self.is_compact,
-        )
-    }
+    ) -> Result<V::Value<'scale, 'resolver>, V::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Decode this field into a specific type via [`DecodeAsType`].
     pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> {
         T::decode_as_type_maybe_compact(
@@ -221,9 +221,9 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<'a, V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        self.decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }
 impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'scale, 'resolver, R>
     for &mut Composite<'scale, 'resolver, R>
@@ -231,7 +231,7 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<'a, V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        (*self).decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }

@@ -102,24 +102,24 @@ impl<C> minicbor::Encode<C> for TxIn {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            TxIn::Variant0(x) => {
-                e.array(2)?;
-                e.u8(0)?;
-                e.encode_with(x, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            TxIn::Other(a, b) => {
-                e.array(2)?;
-                e.u8(*a)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // tx = [[+ txin], [+ txout], attributes]
@@ -176,38 +176,38 @@ impl<C> minicbor::Encode<C> for Twit {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Twit::PkWitness(x) => {
-                e.array(2)?;
-                e.u8(0)?;
-                e.encode_with(x, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            Twit::ScriptWitness(x) => {
-                e.array(2)?;
-                e.u8(1)?;
-                e.encode_with(x, ctx)?;
 
-                Ok(())
-            }
-            Twit::RedeemWitness(x) => {
-                e.array(2)?;
-                e.u8(2)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-            Twit::Other(a, b) => {
-                e.array(2)?;
-                e.u8(*a)?;
-                e.encode(b)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Shared Seed Computation
@@ -270,19 +270,19 @@ pub enum Ssc {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for Ssc {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        let variant = d.u8()?;
 
-        match variant {
-            0 => Ok(Ssc::Variant0(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            1 => Ok(Ssc::Variant1(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            2 => Ok(Ssc::Variant2(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            3 => Ok(Ssc::Variant3(d.decode_with(ctx)?)),
-            _ => Err(minicbor::decode::Error::message("invalid variant for ssc")),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for Ssc {
@@ -290,41 +290,41 @@ impl<C> minicbor::Encode<C> for Ssc {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Ssc::Variant0(a, b) => {
-                e.array(3)?;
-                e.u8(0)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            Ssc::Variant1(a, b) => {
-                e.array(3)?;
-                e.u8(1)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            Ssc::Variant2(a, b) => {
-                e.array(3)?;
-                e.u8(2)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            Ssc::Variant3(x) => {
-                e.array(2)?;
-                e.u8(3)?;
-                e.encode_with(x, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -336,21 +336,21 @@ pub enum SscProof {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for SscProof {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        let variant = d.u8()?;
 
-        match variant {
-            0 => Ok(SscProof::Variant0(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            1 => Ok(SscProof::Variant1(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            2 => Ok(SscProof::Variant2(d.decode_with(ctx)?, d.decode_with(ctx)?)),
-            3 => Ok(SscProof::Variant3(d.decode_with(ctx)?)),
-            _ => Err(minicbor::decode::Error::message(
-                "invalid variant for sscproof",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for SscProof {
@@ -358,41 +358,41 @@ impl<C> minicbor::Encode<C> for SscProof {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            SscProof::Variant0(a, b) => {
-                e.array(3)?;
-                e.u8(0)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            SscProof::Variant1(a, b) => {
-                e.array(3)?;
-                e.u8(1)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            SscProof::Variant2(a, b) => {
-                e.array(3)?;
-                e.u8(2)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            SscProof::Variant3(x) => {
-                e.array(2)?;
-                e.u8(3)?;
-                e.encode_with(x, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Delegation
@@ -445,16 +445,16 @@ pub enum TxFeePol {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for TxFeePol {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        let variant = d.u8()?;
 
-        match variant {
-            0 => Ok(TxFeePol::Variant0(d.decode_with(ctx)?)),
-            x => Ok(TxFeePol::Other(x, d.decode_with(ctx)?)),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for TxFeePol {
@@ -462,24 +462,24 @@ impl<C> minicbor::Encode<C> for TxFeePol {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            TxFeePol::Variant0(x) => {
-                e.array(2)?;
-                e.u8(0)?;
-                e.encode_with(x, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            TxFeePol::Other(a, b) => {
-                e.array(2)?;
-                e.u8(*a)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Encode, Decode, Clone)]
@@ -591,20 +591,20 @@ pub enum BlockSig {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for BlockSig {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        let variant = d.u8()?;
 
-        match variant {
-            0 => Ok(BlockSig::Signature(d.decode_with(ctx)?)),
-            1 => Ok(BlockSig::LwdlgSig(d.decode_with(ctx)?)),
-            2 => Ok(BlockSig::DlgSig(d.decode_with(ctx)?)),
-            _ => Err(minicbor::decode::Error::message(
-                "unknown variant for blocksig",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for BlockSig {
@@ -612,31 +612,31 @@ impl<C> minicbor::Encode<C> for BlockSig {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            BlockSig::Signature(x) => {
-                e.array(2)?;
-                e.u8(0)?;
-                e.encode(x)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            BlockSig::LwdlgSig(x) => {
-                e.array(2)?;
-                e.u8(1)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-            BlockSig::DlgSig(x) => {
-                e.array(2)?;
-                e.u8(2)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Encode, Decode, Debug, Clone)]

@@ -71,9 +71,9 @@ where
 		_base: &Block::Header,
 		_best_target: &Block::Header,
 		_current_target: &Block::Header,
-	) -> VotingRuleResult<Block> {
-		Box::pin(async { None })
-	}
+	) -> VotingRuleResult<Block> { unreachable!() 
+
+}
 }
 
 /// A custom voting rule that guarantees that our vote is always behind the best
@@ -298,10 +298,10 @@ where
 	pub fn add_all<I>(mut self, rules: I) -> Self
 	where
 		I: IntoIterator<Item = Box<dyn VotingRule<Block, B>>>,
-	{
-		self.rules.extend(rules);
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Return a new `VotingRule` that applies all of the previously added
 	/// voting rules in-order.
@@ -322,9 +322,9 @@ where
 		base: &Block::Header,
 		best_target: &Block::Header,
 		current_target: &Block::Header,
-	) -> VotingRuleResult<Block> {
-		(**self).restrict_vote(backend, base, best_target, current_target)
-	}
+	) -> VotingRuleResult<Block> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

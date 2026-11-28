@@ -54,9 +54,9 @@ impl Node<str> {
     }
 
     /// Create a new `Node<str>` for a string created programatically, not parsed from a source file
-    pub fn new_str(node: &str) -> Self {
-        Self::new_str_opt_location(node, None)
-    }
+    pub fn new_str(node: &str) -> Self { unreachable!() 
+
+}
 
     pub(crate) fn new_str_opt_location(node: &str, location: Option<SourceSpan>) -> Self {
         Self(triomphe::Arc::from_header_and_str(
@@ -65,9 +65,9 @@ impl Node<str> {
         ))
     }
 
-    pub fn as_str(&self) -> &str {
-        self
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Node<T> {
@@ -84,9 +84,9 @@ impl<T: ?Sized> Node<T> {
     }
 
     /// If this node contains a location, convert it to the line and column numbers.
-    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> {
-        self.location()?.line_column_range(sources)
-    }
+    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> { unreachable!() 
+
+}
 
     /// Returns the given `node` at the same location as `self` (e.g. for a type conversion).
     pub fn same_location<U>(&self, node: U) -> Node<U> {
@@ -131,9 +131,9 @@ impl<T: ?Sized> Node<T> {
     }
 
     /// Returns a mutable reference to `T` if this `Node` is uniquely owned
-    pub fn get_mut(&mut self) -> Option<&mut T> {
-        triomphe::Arc::get_mut(&mut self.0).map(|inner| &mut inner.slice)
-    }
+    pub fn get_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> std::ops::Deref for Node<T> {
@@ -151,18 +151,18 @@ impl<T: ?Sized> Clone for Node<T> {
 }
 
 impl<T: Default> Default for Node<T> {
-    fn default() -> Self {
-        Self::new(T::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + fmt::Debug> fmt::Debug for Node<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(location) = self.location() {
-            write!(f, "{location:?} ")?
-        }
-        self.0.slice.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ?Sized + fmt::Display> fmt::Display for Node<T> {
@@ -187,9 +187,9 @@ impl<T: ?Sized + Hash> Hash for Node<T> {
 }
 
 impl<T: ?Sized> std::borrow::Borrow<T> for Node<T> {
-    fn borrow(&self) -> &T {
-        self
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> AsRef<T> for Node<T> {
@@ -205,40 +205,40 @@ impl<T> From<T> for Node<T> {
 }
 
 impl From<&'_ str> for Node<str> {
-    fn from(node: &'_ str) -> Self {
-        Self::new_str(node)
-    }
+    fn from(node: &'_ str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ String> for Node<str> {
-    fn from(node: &'_ String) -> Self {
-        Self::new_str(node)
-    }
+    fn from(node: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Node<str> {
-    fn from(node: String) -> Self {
-        Self::new_str(&node)
-    }
+    fn from(node: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ Node<str>> for String {
-    fn from(node: &'_ Node<str>) -> Self {
-        node.as_str().to_owned()
-    }
+    fn from(node: &'_ Node<str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<str>> for String {
-    fn from(node: Node<str>) -> Self {
-        node.as_str().to_owned()
-    }
+    fn from(node: Node<str>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: serde::Serialize> serde::Serialize for Node<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        T::serialize(self, serializer)
-    }
+    { unreachable!() 
+
+}
 }

@@ -42,54 +42,54 @@ pub struct StandardNormal;
 
 impl Distribution<f32> for StandardNormal {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f32 {
-        // TODO: use optimal 32-bit implementation
-        let x: f64 = self.sample(rng);
-        x as f32
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f32 { unreachable!() 
+
+
+
+}
 }
 
 impl Distribution<f64> for StandardNormal {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f64 {
-        #[inline]
-        fn pdf(x: f64) -> f64 {
-            (-x * x / 2.0).exp()
-        }
-        #[inline]
-        fn zero_case<R: Rng + ?Sized>(rng: &mut R, u: f64) -> f64 {
-            // compute a random number in the tail by hand
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f64 { unreachable!() 
 
-            // strange initial conditions, because the loop is not
-            // do-while, so the condition should be true on the first
-            // run, they get overwritten anyway (0 < 1, so these are
-            // good).
-            let mut x = 1.0f64;
-            let mut y = 0.0f64;
 
-            while -2.0 * y < x * x {
-                let x_: f64 = rng.sample(Open01);
-                let y_: f64 = rng.sample(Open01);
 
-                x = x_.ln() / ziggurat_tables::ZIG_NORM_R;
-                y = y_.ln();
-            }
 
-            if u < 0.0 {
-                x - ziggurat_tables::ZIG_NORM_R
-            } else {
-                ziggurat_tables::ZIG_NORM_R - x
-            }
-        }
 
-        ziggurat(
-            rng,
-            true, // this is symmetric
-            &ziggurat_tables::ZIG_NORM_X,
-            &ziggurat_tables::ZIG_NORM_F,
-            pdf,
-            zero_case,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The normal distribution `N(mean, std_dev**2)`.
@@ -131,12 +131,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::MeanTooSmall => "mean < 0 or NaN in log-normal distribution",
-            Error::BadVariance => "variation parameter is non-finite in (log)normal distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -153,12 +153,12 @@ where F: Float, StandardNormal: Distribution<F>
     /// -   mean (`μ`, unrestricted)
     /// -   standard deviation (`σ`, must be finite)
     #[inline]
-    pub fn new(mean: F, std_dev: F) -> Result<Normal<F>, Error> {
-        if !std_dev.is_finite() {
-            return Err(Error::BadVariance);
-        }
-        Ok(Normal { mean, std_dev })
-    }
+    pub fn new(mean: F, std_dev: F) -> Result<Normal<F>, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Construct, from mean and coefficient of variation
     ///
@@ -167,13 +167,13 @@ where F: Float, StandardNormal: Distribution<F>
     /// -   mean (`μ`, unrestricted)
     /// -   coefficient of variation (`cv = abs(σ / μ)`)
     #[inline]
-    pub fn from_mean_cv(mean: F, cv: F) -> Result<Normal<F>, Error> {
-        if !cv.is_finite() || cv < F::zero() {
-            return Err(Error::BadVariance);
-        }
-        let std_dev = cv * mean;
-        Ok(Normal { mean, std_dev })
-    }
+    pub fn from_mean_cv(mean: F, cv: F) -> Result<Normal<F>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sample from a z-score
     ///
@@ -188,27 +188,27 @@ where F: Float, StandardNormal: Distribution<F>
     /// let x2 = Normal::new(2.0, -3.0).unwrap().from_zscore(z);
     /// ```
     #[inline]
-    pub fn from_zscore(&self, zscore: F) -> F {
-        self.mean + self.std_dev * zscore
-    }
+    pub fn from_zscore(&self, zscore: F) -> F { unreachable!() 
+
+}
 
     /// Returns the mean (`μ`) of the distribution.
-    pub fn mean(&self) -> F {
-        self.mean
-    }
+    pub fn mean(&self) -> F { unreachable!() 
+
+}
 
     /// Returns the standard deviation (`σ`) of the distribution.
-    pub fn std_dev(&self) -> F {
-        self.std_dev
-    }
+    pub fn std_dev(&self) -> F { unreachable!() 
+
+}
 }
 
 impl<F> Distribution<F> for Normal<F>
 where F: Float, StandardNormal: Distribution<F>
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        self.from_zscore(rng.sample(StandardNormal))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+}
 }
 
 
@@ -247,10 +247,10 @@ where F: Float, StandardNormal: Distribution<F>
     /// -   `sigma` (`σ`, must be finite) is the standard deviation of the
     ///     underlying Normal distribution
     #[inline]
-    pub fn new(mu: F, sigma: F) -> Result<LogNormal<F>, Error> {
-        let norm = Normal::new(mu, sigma)?;
-        Ok(LogNormal { norm })
-    }
+    pub fn new(mu: F, sigma: F) -> Result<LogNormal<F>, Error> { unreachable!() 
+
+
+}
 
     /// Construct, from (linear-space) mean and coefficient of variation
     ///
@@ -262,31 +262,31 @@ where F: Float, StandardNormal: Distribution<F>
     ///
     /// As a special exception, `μ = 0, cv = 0` is allowed (samples are `-inf`).
     #[inline]
-    pub fn from_mean_cv(mean: F, cv: F) -> Result<LogNormal<F>, Error> {
-        if cv == F::zero() {
-            let mu = mean.ln();
-            let norm = Normal::new(mu, F::zero()).unwrap();
-            return Ok(LogNormal { norm });
-        }
-        if !(mean > F::zero()) {
-            return Err(Error::MeanTooSmall);
-        }
-        if !(cv >= F::zero()) {
-            return Err(Error::BadVariance);
-        }
+    pub fn from_mean_cv(mean: F, cv: F) -> Result<LogNormal<F>, Error> { unreachable!() 
 
-        // Using X ~ lognormal(μ, σ), CV² = Var(X) / E(X)²
-        // E(X) = exp(μ + σ² / 2) = exp(μ) × exp(σ² / 2)
-        // Var(X) = exp(2μ + σ²)(exp(σ²) - 1) = E(X)² × (exp(σ²) - 1)
-        // but Var(X) = (CV × E(X))² so CV² = exp(σ²) - 1
-        // thus σ² = log(CV² + 1)
-        // and exp(μ) = E(X) / exp(σ² / 2) = E(X) / sqrt(CV² + 1)
-        let a = F::one() + cv * cv; // e
-        let mu = F::from(0.5).unwrap() * (mean * mean / a).ln();
-        let sigma = a.ln().sqrt();
-        let norm = Normal::new(mu, sigma)?;
-        Ok(LogNormal { norm })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sample from a z-score
     ///
@@ -301,18 +301,18 @@ where F: Float, StandardNormal: Distribution<F>
     /// let x2 = LogNormal::from_mean_cv(2.0, 4.0).unwrap().from_zscore(z);
     /// ```
     #[inline]
-    pub fn from_zscore(&self, zscore: F) -> F {
-        self.norm.from_zscore(zscore).exp()
-    }
+    pub fn from_zscore(&self, zscore: F) -> F { unreachable!() 
+
+}
 }
 
 impl<F> Distribution<F> for LogNormal<F>
 where F: Float, StandardNormal: Distribution<F>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        self.norm.sample(rng).exp()
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

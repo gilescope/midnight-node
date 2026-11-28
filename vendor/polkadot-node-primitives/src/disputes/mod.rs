@@ -74,11 +74,11 @@ pub type InvalidVoteData = (ValidatorIndex, (InvalidDisputeStatementKind, Valida
 
 impl CandidateVotes {
 	/// Get the set of all validators who have votes in the set, ascending.
-	pub fn voted_indices(&self) -> BTreeSet<ValidatorIndex> {
-		let mut keys: BTreeSet<_> = self.valid.keys().cloned().collect();
-		keys.extend(self.invalid.keys().cloned());
-		keys
-	}
+	pub fn voted_indices(&self) -> BTreeSet<ValidatorIndex> { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -91,9 +91,9 @@ pub struct ValidCandidateVotes {
 
 impl ValidCandidateVotes {
 	/// Create new empty `ValidCandidateVotes`
-	pub fn new() -> Self {
-		Self { votes: BTreeMap::new() }
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 	/// Insert a vote, replacing any already existing vote.
 	///
 	/// Except, for backing votes: Backing votes are always kept, and will never get overridden.
@@ -106,46 +106,46 @@ impl ValidCandidateVotes {
 		validator_index: ValidatorIndex,
 		kind: ValidDisputeStatementKind,
 		sig: ValidatorSignature,
-	) -> bool {
-		match self.votes.entry(validator_index) {
-			Bentry::Vacant(vacant) => {
-				vacant.insert((kind, sig));
-				true
-			},
-			Bentry::Occupied(mut occupied) => match occupied.get().0 {
-				ValidDisputeStatementKind::BackingValid(_) |
-				ValidDisputeStatementKind::BackingSeconded(_) => false,
-				ValidDisputeStatementKind::Explicit |
-				ValidDisputeStatementKind::ApprovalChecking |
-				ValidDisputeStatementKind::ApprovalCheckingMultipleCandidates(_) => {
-					occupied.insert((kind.clone(), sig));
-					kind != occupied.get().0
-				},
-			},
-		}
-	}
+	) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Retain any votes that match the given criteria.
 	pub fn retain<F>(&mut self, f: F)
 	where
 		F: FnMut(&ValidatorIndex, &mut (ValidDisputeStatementKind, ValidatorSignature)) -> bool,
-	{
-		self.votes.retain(f)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Get all the validator indices we have votes for.
 	pub fn keys(
 		&self,
-	) -> Bkeys<'_, ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)> {
-		self.votes.keys()
-	}
+	) -> Bkeys<'_, ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)> { unreachable!() 
+
+}
 
 	/// Get read only direct access to underlying map.
 	pub fn raw(
 		&self,
-	) -> &BTreeMap<ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)> {
-		&self.votes
-	}
+	) -> &BTreeMap<ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)> { unreachable!() 
+
+}
 }
 
 impl FromIterator<(ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature))>
@@ -154,25 +154,25 @@ impl FromIterator<(ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignatur
 	fn from_iter<T>(iter: T) -> Self
 	where
 		T: IntoIterator<Item = (ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature))>,
-	{
-		Self { votes: BTreeMap::from_iter(iter) }
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl From<ValidCandidateVotes>
 	for BTreeMap<ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)>
 {
-	fn from(wrapped: ValidCandidateVotes) -> Self {
-		wrapped.votes
-	}
+	fn from(wrapped: ValidCandidateVotes) -> Self { unreachable!() 
+
+}
 }
 impl IntoIterator for ValidCandidateVotes {
 	type Item = (ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature));
 	type IntoIter = <BTreeMap<ValidatorIndex, (ValidDisputeStatementKind, ValidatorSignature)> as IntoIterator>::IntoIter;
 
-	fn into_iter(self) -> Self::IntoIter {
-		self.votes.into_iter()
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl SignedDisputeStatement {
@@ -186,15 +186,15 @@ impl SignedDisputeStatement {
 		session_index: SessionIndex,
 		validator_public: ValidatorId,
 		validator_signature: ValidatorSignature,
-	) -> Self {
-		SignedDisputeStatement {
-			dispute_statement,
-			candidate_hash,
-			validator_public,
-			validator_signature,
-			session_index,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Create a new `SignedDisputeStatement`, which is only possible by checking the signature.
 	pub fn new_checked(
@@ -203,17 +203,17 @@ impl SignedDisputeStatement {
 		session_index: SessionIndex,
 		validator_public: ValidatorId,
 		validator_signature: ValidatorSignature,
-	) -> Result<Self, ()> {
-		dispute_statement
-			.check_signature(&validator_public, candidate_hash, session_index, &validator_signature)
-			.map(|_| SignedDisputeStatement {
-				dispute_statement,
-				candidate_hash,
-				validator_public,
-				validator_signature,
-				session_index,
-			})
-	}
+	) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Sign this statement with the given keystore and key. Pass `valid = true` to
 	/// indicate validity of the candidate, and `valid = false` to indicate invalidity.
@@ -223,58 +223,58 @@ impl SignedDisputeStatement {
 		candidate_hash: CandidateHash,
 		session_index: SessionIndex,
 		validator_public: ValidatorId,
-	) -> Result<Option<Self>, SignedDisputeStatementError> {
-		let dispute_statement = if valid {
-			DisputeStatement::Valid(ValidDisputeStatementKind::Explicit)
-		} else {
-			DisputeStatement::Invalid(InvalidDisputeStatementKind::Explicit)
-		};
+	) -> Result<Option<Self>, SignedDisputeStatementError> { unreachable!() 
 
-		let data = dispute_statement
-			.payload_data(candidate_hash, session_index)
-			.map_err(|_| SignedDisputeStatementError::PayloadError)?;
-		let signature = keystore
-			.sr25519_sign(ValidatorId::ID, validator_public.as_ref(), &data)
-			.map_err(SignedDisputeStatementError::KeyStoreError)?
-			.map(|sig| Self {
-				dispute_statement,
-				candidate_hash,
-				validator_public,
-				validator_signature: sig.into(),
-				session_index,
-			});
-		Ok(signature)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Access the underlying dispute statement
-	pub fn statement(&self) -> &DisputeStatement {
-		&self.dispute_statement
-	}
+	pub fn statement(&self) -> &DisputeStatement { unreachable!() 
+
+}
 
 	/// Access the underlying candidate hash.
-	pub fn candidate_hash(&self) -> &CandidateHash {
-		&self.candidate_hash
-	}
+	pub fn candidate_hash(&self) -> &CandidateHash { unreachable!() 
+
+}
 
 	/// Access the underlying validator public key.
-	pub fn validator_public(&self) -> &ValidatorId {
-		&self.validator_public
-	}
+	pub fn validator_public(&self) -> &ValidatorId { unreachable!() 
+
+}
 
 	/// Access the underlying validator signature.
-	pub fn validator_signature(&self) -> &ValidatorSignature {
-		&self.validator_signature
-	}
+	pub fn validator_signature(&self) -> &ValidatorSignature { unreachable!() 
+
+}
 
 	/// Consume self to return the signature.
-	pub fn into_validator_signature(self) -> ValidatorSignature {
-		self.validator_signature
-	}
+	pub fn into_validator_signature(self) -> ValidatorSignature { unreachable!() 
+
+}
 
 	/// Access the underlying session index.
-	pub fn session_index(&self) -> SessionIndex {
-		self.session_index
-	}
+	pub fn session_index(&self) -> SessionIndex { unreachable!() 
+
+}
 
 	/// Convert a unchecked backing statement to a [`SignedDisputeStatement`]
 	///
@@ -291,27 +291,27 @@ impl SignedDisputeStatement {
 	where
 		for<'a> &'a T: Into<CompactStatement>,
 		T: EncodeAs<CompactStatement>,
-	{
-		let (statement_kind, candidate_hash) = match backing_statement.unchecked_payload().into() {
-			CompactStatement::Seconded(candidate_hash) => (
-				ValidDisputeStatementKind::BackingSeconded(signing_context.parent_hash),
-				candidate_hash,
-			),
-			CompactStatement::Valid(candidate_hash) => (
-				ValidDisputeStatementKind::BackingValid(signing_context.parent_hash),
-				candidate_hash,
-			),
-		};
+	{ unreachable!() 
 
-		let dispute_statement = DisputeStatement::Valid(statement_kind);
-		Self::new_checked(
-			dispute_statement,
-			candidate_hash,
-			signing_context.session_index,
-			validator_public,
-			backing_statement.unchecked_signature().clone(),
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Any invalid vote (currently only explicit).

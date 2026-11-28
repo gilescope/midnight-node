@@ -26,38 +26,38 @@ impl<T: RealField, D1: Dim, S1: Storage<T, D1>> Vector<T, D1, S1> {
         DimSum<D1, D2>: DimSub<U1>,
         S2: Storage<T, D2>,
         DefaultAllocator: Allocator<DimDiff<DimSum<D1, D2>, U1>>,
-    {
-        let vec = self.len();
-        let ker = kernel.len();
+    { unreachable!() 
 
-        if ker == 0 || ker > vec {
-            panic!("convolve_full expects `self.len() >= kernel.len() > 0`, received {} and {} respectively.", vec, ker);
-        }
 
-        let result_len = self
-            .data
-            .shape()
-            .0
-            .add(kernel.shape_generic().0)
-            .sub(Const::<1>);
-        let mut conv = OVector::zeros_generic(result_len, Const::<1>);
 
-        for i in 0..(vec + ker - 1) {
-            let u_i = if i > vec { i - ker } else { 0 };
-            let u_f = cmp::min(i, vec - 1);
 
-            if u_i == u_f {
-                conv[i] += self[u_i].clone() * kernel[i - u_i].clone();
-            } else {
-                for u in u_i..(u_f + 1) {
-                    if i - u < ker {
-                        conv[i] += self[u].clone() * kernel[i - u].clone();
-                    }
-                }
-            }
-        }
-        conv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Returns the convolution of the target vector and a kernel.
     ///
     /// The output convolution consists only of those elements that do not rely on the zero-padding.
@@ -79,29 +79,29 @@ impl<T: RealField, D1: Dim, S1: Storage<T, D1>> Vector<T, D1, S1> {
         DimSum<D1, U1>: DimSub<D2>,
         S2: Storage<T, D2>,
         DefaultAllocator: Allocator<DimDiff<DimSum<D1, U1>, D2>>,
-    {
-        let vec = self.len();
-        let ker = kernel.len();
+    { unreachable!() 
 
-        if ker == 0 || ker > vec {
-            panic!("convolve_valid expects `self.len() >= kernel.len() > 0`, received {} and {} respectively.",vec,ker);
-        }
 
-        let result_len = self
-            .data
-            .shape()
-            .0
-            .add(Const::<1>)
-            .sub(kernel.shape_generic().0);
-        let mut conv = OVector::zeros_generic(result_len, Const::<1>);
 
-        for i in 0..(vec - ker + 1) {
-            for j in 0..ker {
-                conv[i] += self[i + j].clone() * kernel[ker - j - 1].clone();
-            }
-        }
-        conv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the convolution of the target vector and a kernel.
     ///
@@ -118,27 +118,27 @@ impl<T: RealField, D1: Dim, S1: Storage<T, D1>> Vector<T, D1, S1> {
         D2: Dim,
         S2: Storage<T, D2>,
         DefaultAllocator: Allocator<D1>,
-    {
-        let vec = self.len();
-        let ker = kernel.len();
+    { unreachable!() 
 
-        if ker == 0 || ker > vec {
-            panic!("convolve_same expects `self.len() >= kernel.len() > 0`, received {} and {} respectively.",vec,ker);
-        }
 
-        let mut conv = OVector::zeros_generic(self.shape_generic().0, Const::<1>);
 
-        for i in 0..vec {
-            for j in 0..ker {
-                let val = if i + j < 1 || i + j >= vec + 1 {
-                    zero::<T>()
-                } else {
-                    self[i + j - 1].clone()
-                };
-                conv[i] += val * kernel[ker - j - 1].clone();
-            }
-        }
 
-        conv
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

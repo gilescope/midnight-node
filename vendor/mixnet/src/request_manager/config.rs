@@ -37,13 +37,13 @@ pub struct Config {
 }
 
 impl Default for Config {
-	fn default() -> Self {
-		Self {
-			capacity: 20,
+	fn default() -> Self { unreachable!() 
 
-			num_destinations: 3,
-			num_attempts_per_destination: 2,
-			num_posts_per_attempt: 2,
-		}
-	}
+
+
+
+
+
+
+}
 }

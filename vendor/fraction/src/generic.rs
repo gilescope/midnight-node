@@ -81,74 +81,74 @@ lazy_static! {
 #[cfg(feature = "with-bigint")]
 impl GenericInteger for BigUint {
     #[inline]
-    fn _0() -> Self {
-        BigUint::zero()
-    }
+    fn _0() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _1() -> Self {
-        BigUint::one()
-    }
+    fn _1() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _10() -> Self {
-        _10_BU.clone()
-    }
+    fn _10() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _0r() -> Option<&'static Self> {
-        Some(&_0_BU)
-    }
+    fn _0r() -> Option<&'static Self> { unreachable!() 
+
+}
     #[inline]
-    fn _1r() -> Option<&'static Self> {
-        Some(&_1_BU)
-    }
+    fn _1r() -> Option<&'static Self> { unreachable!() 
+
+}
     #[inline]
-    fn _10r() -> Option<&'static Self> {
-        Some(&_10_BU)
-    }
+    fn _10r() -> Option<&'static Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn get_signed_value(self) -> (Sign, Self) {
-        (Sign::Plus, self)
-    }
+    fn get_signed_value(self) -> (Sign, Self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "with-bigint")]
 impl GenericInteger for BigInt {
     #[inline]
-    fn _0() -> Self {
-        BigInt::zero()
-    }
+    fn _0() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _1() -> Self {
-        BigInt::one()
-    }
+    fn _1() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _10() -> Self {
-        _10_BI.clone()
-    }
+    fn _10() -> Self { unreachable!() 
+
+}
     #[inline]
-    fn _0r() -> Option<&'static Self> {
-        Some(&_0_BI)
-    }
+    fn _0r() -> Option<&'static Self> { unreachable!() 
+
+}
     #[inline]
-    fn _1r() -> Option<&'static Self> {
-        Some(&_1_BI)
-    }
+    fn _1r() -> Option<&'static Self> { unreachable!() 
+
+}
     #[inline]
-    fn _10r() -> Option<&'static Self> {
-        Some(&_10_BI)
-    }
+    fn _10r() -> Option<&'static Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn get_signed_value(self) -> (Sign, Self) {
-        (
-            if self.is_negative() {
-                Sign::Minus
-            } else {
-                Sign::Plus
-            },
-            self,
-        )
-    }
+    fn get_signed_value(self) -> (Sign, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! generic_integer_for_uint {
@@ -226,113 +226,113 @@ pub fn read_generic_integer<T, F>(val: F) -> Option<(Sign, T)>
 where
     F: GenericInteger + PartialOrd,
     T: GenericInteger,
-{
-    let (sign, mut val) = val.get_signed_value();
+{ unreachable!() 
 
-    if TypeId::of::<T>() == TypeId::of::<F>() && val >= F::zero() {
-        let cast = Some((sign, unsafe { (&mut val as *mut F as *mut T).read() }));
-        let _ = std::mem::ManuallyDrop::new(val);
 
-        return cast;
-    }
 
-    let mut vptr: F = F::_1();
-    let mut rptr: T = T::_1();
-    let mut result: T = T::_0();
 
-    loop {
-        vptr = match F::_10r().map_or_else(
-            || vptr.checked_mul(&GenericInteger::_10()),
-            |_10| vptr.checked_mul(_10),
-        ) {
-            Some(v) => v,
-            None => break,
-        };
 
-        let vdelta: F = val.checked_sub(&val.checked_div(&vptr)?.checked_mul(&vptr)?)?;
 
-        let mut rdelta: T = T::_0();
 
-        let mut vldelta: F = vdelta.checked_div(&F::_10r().map_or_else(
-            || vptr.checked_div(&GenericInteger::_10()),
-            |_10| vptr.checked_div(_10),
-        )?)?;
 
-        loop {
-            if F::_0r().map_or_else(|| vldelta == GenericInteger::_0(), |v| vldelta == *v) {
-                break;
-            }
 
-            rdelta = T::_1r()
-                .map_or_else(|| rdelta.checked_add(&T::_1()), |_1| rdelta.checked_add(_1))?;
 
-            vldelta = F::_1r().map_or_else(
-                || {
-                    if sign == Sign::Plus {
-                        vldelta.checked_sub(&GenericInteger::_1())
-                    } else {
-                        vldelta.checked_add(&GenericInteger::_1())
-                    }
-                },
-                |_1| {
-                    if sign == Sign::Plus {
-                        vldelta.checked_sub(_1)
-                    } else {
-                        vldelta.checked_add(_1)
-                    }
-                },
-            )?;
-        }
 
-        result = result.checked_add(&rdelta.checked_mul(&rptr)?)?;
-        val = val.checked_sub(&vdelta)?;
 
-        if F::_0r().map_or_else(|| val == GenericInteger::_0(), |_0| val == *_0) {
-            break;
-        }
 
-        rptr = T::_10r().map_or_else(
-            || rptr.checked_mul(&GenericInteger::_10()),
-            |_10| rptr.checked_mul(_10),
-        )?;
-    }
 
-    if F::_0r().map_or_else(|| val != GenericInteger::_0(), |_0| val != *_0) {
-        let mut vldelta: F = val.checked_div(&vptr)?;
 
-        let mut rdelta: T = T::_0();
 
-        loop {
-            if F::_0r().map_or_else(|| vldelta == GenericInteger::_0(), |_0| vldelta == *_0) {
-                break;
-            }
 
-            rdelta = T::_1r().map_or_else(
-                || rdelta.checked_add(&GenericInteger::_1()),
-                |_1| rdelta.checked_add(_1),
-            )?;
 
-            vldelta = F::_1r().map_or_else(
-                || {
-                    if sign == Sign::Plus {
-                        vldelta.checked_sub(&GenericInteger::_1())
-                    } else {
-                        vldelta.checked_add(&GenericInteger::_1())
-                    }
-                },
-                |_1| {
-                    if sign == Sign::Plus {
-                        vldelta.checked_sub(_1)
-                    } else {
-                        vldelta.checked_add(_1)
-                    }
-                },
-            )?;
-        }
-        result = result.checked_add(&rdelta.checked_mul(&rptr)?)?;
-    }
 
-    Some((sign, result))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

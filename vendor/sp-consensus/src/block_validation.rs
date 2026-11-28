@@ -29,9 +29,9 @@ pub trait Chain<B: Block> {
 }
 
 impl<T: Chain<B>, B: Block> Chain<B> for Arc<T> {
-	fn block_status(&self, hash: B::Hash) -> Result<BlockStatus, Box<dyn Error + Send>> {
-		(&**self).block_status(hash)
-	}
+	fn block_status(&self, hash: B::Hash) -> Result<BlockStatus, Box<dyn Error + Send>> { unreachable!() 
+
+}
 }
 
 /// Result of `BlockAnnounceValidator::validate`.

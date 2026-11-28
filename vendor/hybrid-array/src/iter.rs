@@ -13,9 +13,9 @@ use core::{
 pub struct TryFromIteratorError;
 
 impl fmt::Display for TryFromIteratorError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("iterator did not contain the correct number of items for the array size")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for TryFromIteratorError {}
@@ -31,35 +31,35 @@ where
     ///
     /// Returns [`TryFromIteratorError`] in the event the iterator does not return a number of
     /// items which is exactly equal to the array size.
-    pub fn try_from_iter<I: IntoIterator<Item = T>>(iter: I) -> Result<Self, TryFromIteratorError> {
-        let mut iter = iter.into_iter();
-        let ret = Self::try_from_fn(|_| iter.next().ok_or(TryFromIteratorError))?;
+    pub fn try_from_iter<I: IntoIterator<Item = T>>(iter: I) -> Result<Self, TryFromIteratorError> { unreachable!() 
 
-        match iter.next() {
-            None => Ok(ret),
-            Some(_) => Err(TryFromIteratorError),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T, U> FromIterator<T> for Array<T, U>
 where
     U: ArraySize,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        let mut iter = iter.into_iter();
-        let ret = Self::from_fn(|_| {
-            iter.next()
-                .expect("iterator should have enough items to fill array")
-        });
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
 
-        assert!(
-            iter.next().is_none(),
-            "too many items in iterator to fit in array"
-        );
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> IntoIterator for Array<T, U>
@@ -88,9 +88,9 @@ where
     type IntoIter = Iter<'a, T>;
 
     #[inline]
-    fn into_iter(self) -> Iter<'a, T> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, T, U> IntoIterator for &'a mut Array<T, U>
@@ -101,9 +101,9 @@ where
     type IntoIter = IterMut<'a, T>;
 
     #[inline]
-    fn into_iter(self) -> IterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, T> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

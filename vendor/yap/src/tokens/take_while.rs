@@ -42,17 +42,17 @@ where
         }
     }
 
-    fn location(&self) -> Self::Location {
-        self.tokens.location()
-    }
+    fn location(&self) -> Self::Location { unreachable!() 
 
-    fn set_location(&mut self, location: Self::Location) {
-        self.tokens.set_location(location)
-    }
+}
 
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.tokens.is_at_location(location)
-    }
+    fn set_location(&mut self, location: Self::Location) { unreachable!() 
+
+}
+
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 
     // Allow toks.take_while(..).parse(..) to be optimised.
     fn parse<Out, Buf>(&mut self) -> Result<Out, <Out as core::str::FromStr>::Err>
@@ -79,12 +79,12 @@ where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
         F2: FnMut(&Self::Item) -> bool,
-    {
-        self.tokens.parse_take_while::<Out, Buf, _>(|t| {
-            // Only take while this and the child's take_while fn are both true.
-            (self.take_while)(t) && take_while(t)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
     // Allow toks.take_while(..).take(..).parse(..) to be optimised.
     fn parse_take<Out, Buf>(
         &mut self,
@@ -93,14 +93,14 @@ where
     where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
-    {
-        self.tokens.parse_take_while::<Out, Buf, _>(|t| {
-            // Only take while this take_while fn is true for up to n tokens.
-            let r = n != 0 && (self.take_while)(t);
-            n = n.saturating_sub(1);
-            r
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

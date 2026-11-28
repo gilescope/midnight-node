@@ -8,21 +8,21 @@ pub struct Int {
 }
 
 impl Int {
-    pub fn new(int: i128) -> Self {
-        Int { int }
-    }
+    pub fn new(int: i128) -> Self { unreachable!() 
+
+}
 }
 
 impl PlutusDataJson for Int {
-    fn to_json(&self) -> Value {
-        integer(self.int)
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+}
 }
 
-pub fn integer(int: i128) -> Value {
-    json!({ "int": int })
+pub fn integer(int: i128) -> Value { unreachable!() 
+
 }
 
-pub fn posix_time(posix_time: i128) -> Value {
-    integer(posix_time)
+pub fn posix_time(posix_time: i128) -> Value { unreachable!() 
+
 }

@@ -38,32 +38,32 @@ impl<W: Write> ZlibEncoder<W> {
     ///
     /// When this encoder is dropped or unwrapped the final pieces of data will
     /// be flushed.
-    pub fn new(w: W, level: crate::Compression) -> ZlibEncoder<W> {
-        ZlibEncoder {
-            inner: zio::Writer::new(w, Compress::new(level, true)),
-        }
-    }
+    pub fn new(w: W, level: crate::Compression) -> ZlibEncoder<W> { unreachable!() 
+
+
+
+}
 
     /// Creates a new encoder which will write compressed data to the stream
     /// `w` with the given `compression` settings.
-    pub fn new_with_compress(w: W, compression: Compress) -> ZlibEncoder<W> {
-        ZlibEncoder {
-            inner: zio::Writer::new(w, compression),
-        }
-    }
+    pub fn new_with_compress(w: W, compression: Compress) -> ZlibEncoder<W> { unreachable!() 
+
+
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutating the output/input state of the stream may corrupt this
     /// object, so care must be taken when using this method.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Resets the state of this encoder entirely, swapping out the output
     /// stream for another.
@@ -80,11 +80,11 @@ impl<W: Write> ZlibEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn reset(&mut self, w: W) -> io::Result<W> {
-        self.inner.finish()?;
-        self.inner.data.reset();
-        Ok(self.inner.replace(w))
-    }
+    pub fn reset(&mut self, w: W) -> io::Result<W> { unreachable!() 
+
+
+
+}
 
     /// Attempt to finish this output stream, writing out final chunks of data.
     ///
@@ -101,9 +101,9 @@ impl<W: Write> ZlibEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn try_finish(&mut self) -> io::Result<()> {
-        self.inner.finish()
-    }
+    pub fn try_finish(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Consumes this encoder, flushing the output stream.
     ///
@@ -120,10 +120,10 @@ impl<W: Write> ZlibEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn finish(mut self) -> io::Result<W> {
-        self.inner.finish()?;
-        Ok(self.inner.take_inner())
-    }
+    pub fn finish(mut self) -> io::Result<W> { unreachable!() 
+
+
+}
 
     /// Consumes this encoder, flushing the output stream.
     ///
@@ -137,42 +137,42 @@ impl<W: Write> ZlibEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn flush_finish(mut self) -> io::Result<W> {
-        self.inner.flush()?;
-        Ok(self.inner.take_inner())
-    }
+    pub fn flush_finish(mut self) -> io::Result<W> { unreachable!() 
+
+
+}
 
     /// Returns the number of bytes that have been written to this compressor.
     ///
     /// Note that not all bytes written to this object may be accounted for,
     /// there may still be some active buffering.
-    pub fn total_in(&self) -> u64 {
-        self.inner.data.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the number of bytes that the compressor has produced.
     ///
     /// Note that not all bytes may have been written yet, some may still be
     /// buffered.
-    pub fn total_out(&self) -> u64 {
-        self.inner.data.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<W: Write> Write for ZlibEncoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.inner.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: Read + Write> Read for ZlibEncoder<W> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.get_mut().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 /// A ZLIB decoder, or decompressor.
@@ -224,35 +224,35 @@ impl<W: Write> ZlibDecoder<W> {
     ///
     /// When this decoder is dropped or unwrapped the final pieces of data will
     /// be flushed.
-    pub fn new(w: W) -> ZlibDecoder<W> {
-        ZlibDecoder {
-            inner: zio::Writer::new(w, Decompress::new(true)),
-        }
-    }
+    pub fn new(w: W) -> ZlibDecoder<W> { unreachable!() 
+
+
+
+}
 
     /// Creates a new decoder which will write uncompressed data to the stream `w`
     /// using the given `decompression` settings.
     ///
     /// When this decoder is dropped or unwrapped the final pieces of data will
     /// be flushed.
-    pub fn new_with_decompress(w: W, decompression: Decompress) -> ZlibDecoder<W> {
-        ZlibDecoder {
-            inner: zio::Writer::new(w, decompression),
-        }
-    }
+    pub fn new_with_decompress(w: W, decompression: Decompress) -> ZlibDecoder<W> { unreachable!() 
+
+
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutating the output/input state of the stream may corrupt this
     /// object, so care must be taken when using this method.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Resets the state of this decoder entirely, swapping out the output
     /// stream for another.
@@ -266,11 +266,11 @@ impl<W: Write> ZlibDecoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn reset(&mut self, w: W) -> io::Result<W> {
-        self.inner.finish()?;
-        self.inner.data = Decompress::new(true);
-        Ok(self.inner.replace(w))
-    }
+    pub fn reset(&mut self, w: W) -> io::Result<W> { unreachable!() 
+
+
+
+}
 
     /// Attempt to finish this output stream, writing out final chunks of data.
     ///
@@ -287,9 +287,9 @@ impl<W: Write> ZlibDecoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn try_finish(&mut self) -> io::Result<()> {
-        self.inner.finish()
-    }
+    pub fn try_finish(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Consumes this encoder, flushing the output stream.
     ///
@@ -306,41 +306,41 @@ impl<W: Write> ZlibDecoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn finish(mut self) -> io::Result<W> {
-        self.inner.finish()?;
-        Ok(self.inner.take_inner())
-    }
+    pub fn finish(mut self) -> io::Result<W> { unreachable!() 
+
+
+}
 
     /// Returns the number of bytes that the decompressor has consumed for
     /// decompression.
     ///
     /// Note that this will likely be smaller than the number of bytes
     /// successfully written to this stream due to internal buffering.
-    pub fn total_in(&self) -> u64 {
-        self.inner.data.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the number of bytes that the decompressor has written to its
     /// output stream.
-    pub fn total_out(&self) -> u64 {
-        self.inner.data.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<W: Write> Write for ZlibDecoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.inner.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: Read + Write> Read for ZlibDecoder<W> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.get_mut().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

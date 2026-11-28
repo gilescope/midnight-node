@@ -46,38 +46,38 @@ pub fn phragmms<AccountId: IdentifierT, P: PerThing128>(
 	candidates: Vec<AccountId>,
 	voters: Vec<(AccountId, VoteWeight, impl IntoIterator<Item = AccountId>)>,
 	balancing: Option<BalancingConfig>,
-) -> Result<ElectionResult<AccountId, P>, crate::Error> {
-	let (candidates, mut voters) = setup_inputs(candidates, voters);
+) -> Result<ElectionResult<AccountId, P>, crate::Error> { unreachable!() 
 
-	let mut winners = vec![];
-	for round in 0..to_elect {
-		if let Some(round_winner) = calculate_max_score::<AccountId, P>(&candidates, &voters) {
-			apply_elected::<AccountId>(&mut voters, Rc::clone(&round_winner));
 
-			round_winner.borrow_mut().round = round;
-			round_winner.borrow_mut().elected = true;
-			winners.push(round_winner);
 
-			if let Some(ref config) = balancing {
-				balance(&mut voters, config);
-			}
-		} else {
-			break;
-		}
-	}
 
-	let mut assignments =
-		voters.into_iter().filter_map(|v| v.into_assignment()).collect::<Vec<_>>();
-	assignments
-		.iter_mut()
-		.try_for_each(|a| a.try_normalize())
-		.map_err(|_| crate::Error::ArithmeticError)?;
-	let winners = winners
-		.into_iter()
-		.map(|w_ptr| (w_ptr.borrow().who.clone(), w_ptr.borrow().backed_stake))
-		.collect();
 
-	Ok(ElectionResult { winners, assignments })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Find the candidate that can yield the maximum score for this round.
@@ -91,86 +91,86 @@ pub fn phragmms<AccountId: IdentifierT, P: PerThing128>(
 pub(crate) fn calculate_max_score<AccountId: IdentifierT, P: PerThing>(
 	candidates: &[CandidatePtr<AccountId>],
 	voters: &[Voter<AccountId>],
-) -> Option<CandidatePtr<AccountId>> {
-	for c_ptr in candidates.iter() {
-		let mut candidate = c_ptr.borrow_mut();
-		if !candidate.elected {
-			candidate.score = Rational128::from(1, P::ACCURACY.into());
-		}
-	}
+) -> Option<CandidatePtr<AccountId>> { unreachable!() 
 
-	for voter in voters.iter() {
-		let mut denominator_contribution: ExtendedBalance = 0;
 
-		// gather contribution from all elected edges.
-		for edge in voter.edges.iter() {
-			let edge_candidate = edge.candidate.borrow();
-			if edge_candidate.elected {
-				let edge_contribution: ExtendedBalance =
-					P::from_rational(edge.weight, edge_candidate.backed_stake).deconstruct().into();
-				denominator_contribution += edge_contribution;
-			}
-		}
 
-		// distribute to all _unelected_ edges.
-		for edge in voter.edges.iter() {
-			let mut edge_candidate = edge.candidate.borrow_mut();
-			if !edge_candidate.elected {
-				let prev_d = edge_candidate.score.d();
-				edge_candidate.score = Rational128::from(1, denominator_contribution + prev_d);
-			}
-		}
-	}
 
-	// finalise the score value, and find the best.
-	let mut best_score = Rational128::zero();
-	let mut best_candidate = None;
 
-	for c_ptr in candidates.iter() {
-		let mut candidate = c_ptr.borrow_mut();
-		if candidate.approval_stake > 0 {
-			// finalise the score value.
-			let score_d = candidate.score.d();
-			let one: ExtendedBalance = P::ACCURACY.into();
-			// Note: the accuracy here is questionable.
-			// First, let's consider what will happen if this saturates. In this case, two very
-			// whale-like validators will be effectively the same and their score will be equal.
-			// This is, more or less fine if the threshold of saturation is high and only a small
-			// subset or ever likely to become saturated. Once saturated, the score of these whales
-			// are effectively the same.
-			// Let's consider when this will happen. The approval stake of a target is the sum of
-			// stake of all the voter who have backed this target. Given the fact that the total
-			// issuance of a sane chain will fit in u128, it is safe to also assume that the
-			// approval stake will, since it is a subset of the total issuance at most.
-			// Finally, the only chance of overflow is multiplication by `one`. This highly depends
-			// on the `P` generic argument. With a PerBill and a 12 decimal token the maximum value
-			// that `candidate.approval_stake` can have is:
-			// (2 ** 128 - 1) / 10**9 / 10**12  = 340,282,366,920,938,463
-			// Assuming that each target will have 200,000 voters, then each voter's stake can be
-			// roughly:
-			// (2 ** 128 - 1) / 10**9 / 10**12 / 200000 = 1,701,411,834,604
-			//
-			// It is worth noting that these value would be _very_ different if one were to use
-			// `PerQuintill` as `P`. For now, we prefer the performance of using `Rational128` here.
-			// For the future, a properly benchmarked pull request can prove that using
-			// `RationalInfinite` as the score type does not introduce significant overhead. Then we
-			// can switch the score type to `RationalInfinite` and ensure compatibility with any
-			// crazy token scale.
-			let score_n =
-				candidate.approval_stake.checked_mul(one).unwrap_or_else(Bounded::max_value);
-			candidate.score = Rational128::from(score_n, score_d);
 
-			// check if we have a new winner.
-			if !candidate.elected && candidate.score > best_score {
-				best_score = candidate.score;
-				best_candidate = Some(Rc::clone(c_ptr));
-			}
-		} else {
-			candidate.score = Rational128::zero();
-		}
-	}
 
-	best_candidate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Update the weights of `voters` given that `elected_ptr` has been elected in the previous round.
@@ -182,50 +182,50 @@ pub(crate) fn calculate_max_score<AccountId: IdentifierT, P: PerThing>(
 pub(crate) fn apply_elected<AccountId: IdentifierT>(
 	voters: &mut Vec<Voter<AccountId>>,
 	elected_ptr: CandidatePtr<AccountId>,
-) {
-	let elected_who = elected_ptr.borrow().who.clone();
-	let cutoff = elected_ptr
-		.borrow()
-		.score
-		.to_den(1)
-		.expect("(n / d) < u128::MAX and (n' / 1) == (n / d), thus n' < u128::MAX'; qed.")
-		.n();
+) { unreachable!() 
 
-	let mut elected_backed_stake = elected_ptr.borrow().backed_stake;
-	for voter in voters {
-		if let Some(new_edge_index) = voter.edges.iter().position(|e| e.who == elected_who) {
-			let used_budget: ExtendedBalance = voter.edges.iter().map(|e| e.weight).sum();
 
-			let mut new_edge_weight = voter.budget.saturating_sub(used_budget);
-			elected_backed_stake = elected_backed_stake.saturating_add(new_edge_weight);
 
-			// Iterate over all other edges.
-			for (_, edge) in
-				voter.edges.iter_mut().enumerate().filter(|(edge_index, edge_inner)| {
-					*edge_index != new_edge_index && edge_inner.weight > 0
-				}) {
-				let mut edge_candidate = edge.candidate.borrow_mut();
-				if edge_candidate.backed_stake > cutoff {
-					let stake_to_take =
-						edge.weight.saturating_mul(cutoff) / edge_candidate.backed_stake.max(1);
 
-					// subtract this amount from this edge.
-					edge.weight = edge.weight.saturating_sub(stake_to_take);
-					edge_candidate.backed_stake =
-						edge_candidate.backed_stake.saturating_sub(stake_to_take);
 
-					// inject it into the outer loop's edge.
-					elected_backed_stake = elected_backed_stake.saturating_add(stake_to_take);
-					new_edge_weight = new_edge_weight.saturating_add(stake_to_take);
-				}
-			}
 
-			voter.edges[new_edge_index].weight = new_edge_weight;
-		}
-	}
 
-	// final update.
-	elected_ptr.borrow_mut().backed_stake = elected_backed_stake;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

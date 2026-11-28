@@ -16,82 +16,82 @@ pub(crate) struct ArraySlice {
 }
 
 impl ArraySlice {
-    pub(crate) fn new(start_index: i32, end_index: i32, step: usize) -> ArraySlice {
-        ArraySlice {
-            start_index,
-            end_index,
-            step,
-        }
-    }
+    pub(crate) fn new(start_index: i32, end_index: i32, step: usize) -> ArraySlice { unreachable!() 
 
-    fn end(&self, len: i32) -> Option<usize> {
-        if self.end_index >= 0 {
-            if self.end_index > len {
-                None
-            } else {
-                Some(self.end_index as usize)
-            }
-        } else if self.end_index < -len {
-            None
-        } else {
-            Some((len - (-self.end_index)) as usize)
-        }
-    }
 
-    fn start(&self, len: i32) -> Option<usize> {
-        if self.start_index >= 0 {
-            if self.start_index > len {
-                None
-            } else {
-                Some(self.start_index as usize)
-            }
-        } else if self.start_index < -len {
-            None
-        } else {
-            Some((len - -self.start_index) as usize)
-        }
-    }
 
-    fn process<'a, T>(&self, elements: &'a [T]) -> Vec<(&'a T, usize)> {
-        let len = elements.len() as i32;
-        let mut filtered_elems: Vec<(&'a T, usize)> = vec![];
-        match (self.start(len), self.end(len)) {
-            (Some(start_idx), Some(end_idx)) => {
-                let end_idx = if end_idx == 0 {
-                    elements.len()
-                } else {
-                    end_idx
-                };
-                for idx in (start_idx..end_idx).step_by(self.step) {
-                    if let Some(v) = elements.get(idx) {
-                        filtered_elems.push((v, idx))
-                    }
-                }
-                filtered_elems
-            }
-            _ => filtered_elems,
-        }
-    }
+
+
+}
+
+    fn end(&self, len: i32) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn start(&self, len: i32) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn process<'a, T>(&self, elements: &'a [T]) -> Vec<(&'a T, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Path<'a> for ArraySlice {
     type Data = Value;
 
-    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        input.flat_map_slice(|data, pref| {
-            data.as_array()
-                .map(|elems| self.process(elems))
-                .and_then(|v| {
-                    if v.is_empty() {
-                        None
-                    } else {
-                        let v = v.into_iter().map(|(e, i)| (e, jsp_idx(&pref, i))).collect();
-                        Some(JsonPathValue::map_vec(v))
-                    }
-                })
-                .unwrap_or_else(|| vec![NoValue])
-        })
-    }
+    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// process the simple index like [index]
@@ -100,22 +100,22 @@ pub(crate) struct ArrayIndex {
 }
 
 impl ArrayIndex {
-    pub(crate) fn new(index: usize) -> Self {
-        ArrayIndex { index }
-    }
+    pub(crate) fn new(index: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Path<'a> for ArrayIndex {
     type Data = Value;
 
-    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        input.flat_map_slice(|data, pref| {
-            data.as_array()
-                .and_then(|elems| elems.get(self.index))
-                .map(|e| vec![JsonPathValue::new_slice(e, jsp_idx(&pref, self.index))])
-                .unwrap_or_else(|| vec![NoValue])
-        })
-    }
+    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// process @ element
@@ -124,29 +124,29 @@ pub(crate) struct Current<'a> {
 }
 
 impl<'a> Current<'a> {
-    pub(crate) fn from(jp: &'a JsonPath, root: &'a Value) -> Self {
-        match jp {
-            JsonPath::Empty => Current::none(),
-            tail => Current::new(json_path_instance(tail, root)),
-        }
-    }
-    pub(crate) fn new(tail: PathInstance<'a>) -> Self {
-        Current { tail: Some(tail) }
-    }
-    pub(crate) fn none() -> Self {
-        Current { tail: None }
-    }
+    pub(crate) fn from(jp: &'a JsonPath, root: &'a Value) -> Self { unreachable!() 
+
+
+
+
+}
+    pub(crate) fn new(tail: PathInstance<'a>) -> Self { unreachable!() 
+
+}
+    pub(crate) fn none() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Path<'a> for Current<'a> {
     type Data = Value;
 
-    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        self.tail
-            .as_ref()
-            .map(|p| p.find(input.clone()))
-            .unwrap_or_else(|| vec![input])
-    }
+    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// the list of indexes like [1,2,3]
@@ -155,39 +155,39 @@ pub(crate) struct UnionIndex<'a> {
 }
 
 impl<'a> UnionIndex<'a> {
-    pub fn from_indexes(elems: &'a [Value]) -> Self {
-        let mut indexes: Vec<PathInstance<'a>> = vec![];
+    pub fn from_indexes(elems: &'a [Value]) -> Self { unreachable!() 
 
-        for idx in elems.iter() {
-            indexes.push(Box::new(ArrayIndex::new(idx.as_u64().unwrap() as usize)))
-        }
 
-        UnionIndex::new(indexes)
-    }
-    pub fn from_keys(elems: &'a [String]) -> Self {
-        let mut indexes: Vec<PathInstance<'a>> = vec![];
 
-        for key in elems.iter() {
-            indexes.push(Box::new(ObjectField::new(key)))
-        }
 
-        UnionIndex::new(indexes)
-    }
 
-    pub fn new(indexes: Vec<PathInstance<'a>>) -> Self {
-        UnionIndex { indexes }
-    }
+
+
+}
+    pub fn from_keys(elems: &'a [String]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn new(indexes: Vec<PathInstance<'a>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Path<'a> for UnionIndex<'a> {
     type Data = Value;
 
-    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        self.indexes
-            .iter()
-            .flat_map(|e| e.find(input.clone()))
-            .collect()
-    }
+    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// process filter element like [?(op sign op)]
@@ -211,142 +211,142 @@ pub enum FilterPath<'a> {
 }
 
 impl<'a> FilterPath<'a> {
-    pub(crate) fn new(expr: &'a FilterExpression, root: &'a Value) -> Self {
-        match expr {
-            FilterExpression::Atom(left, op, right) => FilterPath::Filter {
-                left: process_operand(left, root),
-                right: process_operand(right, root),
-                op,
-            },
-            FilterExpression::And(l, r) => FilterPath::And {
-                left: Box::new(FilterPath::new(l, root)),
-                right: Box::new(FilterPath::new(r, root)),
-            },
-            FilterExpression::Or(l, r) => FilterPath::Or {
-                left: Box::new(FilterPath::new(l, root)),
-                right: Box::new(FilterPath::new(r, root)),
-            },
-            FilterExpression::Not(exp) => FilterPath::Not {
-                exp: Box::new(FilterPath::new(exp, root)),
-            },
-        }
-    }
+    pub(crate) fn new(expr: &'a FilterExpression, root: &'a Value) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn compound(
         one: &'a FilterSign,
         two: &'a FilterSign,
         left: Vec<JsonPathValue<Value>>,
         right: Vec<JsonPathValue<Value>>,
-    ) -> bool {
-        FilterPath::process_atom(one, left.clone(), right.clone())
-            || FilterPath::process_atom(two, left, right)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
     fn process_atom(
         op: &'a FilterSign,
         left: Vec<JsonPathValue<Value>>,
         right: Vec<JsonPathValue<Value>>,
-    ) -> bool {
-        match op {
-            FilterSign::Equal => eq(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::Unequal => !FilterPath::process_atom(&FilterSign::Equal, left, right),
-            FilterSign::Less => less(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::LeOrEq => {
-                FilterPath::compound(&FilterSign::Less, &FilterSign::Equal, left, right)
-            }
-            FilterSign::Greater => less(
-                JsonPathValue::vec_as_data(right),
-                JsonPathValue::vec_as_data(left),
-            ),
-            FilterSign::GrOrEq => {
-                FilterPath::compound(&FilterSign::Greater, &FilterSign::Equal, left, right)
-            }
-            FilterSign::Regex => regex(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::In => inside(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::Nin => !FilterPath::process_atom(&FilterSign::In, left, right),
-            FilterSign::NoneOf => !FilterPath::process_atom(&FilterSign::AnyOf, left, right),
-            FilterSign::AnyOf => any_of(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::SubSetOf => sub_set_of(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-            FilterSign::Exists => !JsonPathValue::vec_as_data(left).is_empty(),
-            FilterSign::Size => size(
-                JsonPathValue::vec_as_data(left),
-                JsonPathValue::vec_as_data(right),
-            ),
-        }
-    }
+    ) -> bool { unreachable!() 
 
-    fn process(&self, curr_el: &'a Value) -> bool {
-        let pref = String::new();
-        match self {
-            FilterPath::Filter { left, right, op } => FilterPath::process_atom(
-                op,
-                left.find(Slice(curr_el, pref.clone())),
-                right.find(Slice(curr_el, pref)),
-            ),
-            FilterPath::Or { left, right } => {
-                if !JsonPathValue::vec_as_data(left.find(Slice(curr_el, pref.clone()))).is_empty() {
-                    true
-                } else {
-                    !JsonPathValue::vec_as_data(right.find(Slice(curr_el, pref))).is_empty()
-                }
-            }
-            FilterPath::And { left, right } => {
-                if JsonPathValue::vec_as_data(left.find(Slice(curr_el, pref.clone()))).is_empty() {
-                    false
-                } else {
-                    !JsonPathValue::vec_as_data(right.find(Slice(curr_el, pref))).is_empty()
-                }
-            }
-            FilterPath::Not { exp } => {
-                JsonPathValue::vec_as_data(exp.find(Slice(curr_el, pref))).is_empty()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn process(&self, curr_el: &'a Value) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Path<'a> for FilterPath<'a> {
     type Data = Value;
 
-    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> {
-        input.flat_map_slice(|data, pref| {
-            let mut res = vec![];
-            match data {
-                Array(elems) => {
-                    for (i, el) in elems.iter().enumerate() {
-                        if self.process(el) {
-                            res.push(Slice(el, jsp_idx(&pref, i)))
-                        }
-                    }
-                }
-                el => {
-                    if self.process(el) {
-                        res.push(Slice(el, pref))
-                    }
-                }
-            }
-            if res.is_empty() {
-                vec![NoValue]
-            } else {
-                res
-            }
-        })
-    }
+    fn find(&self, input: JsonPathValue<'a, Self::Data>) -> Vec<JsonPathValue<'a, Self::Data>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

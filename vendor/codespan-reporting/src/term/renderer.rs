@@ -47,65 +47,65 @@ pub struct PlainWriter<W: GeneralWrite> {
 }
 
 impl<W: GeneralWrite> PlainWriter<W> {
-    pub fn new(writer: W) -> Self {
-        Self { w: writer }
-    }
+    pub fn new(writer: W) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<W: std::io::Write> std::io::Write for PlainWriter<W> {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.w.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        self.w.flush()
-    }
+}
+
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
 impl<W: core::fmt::Write> core::fmt::Write for PlainWriter<W> {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        self.w.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
 
-    fn write_char(&mut self, c: char) -> core::fmt::Result {
-        self.w.write_char(c)
-    }
+}
 
-    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result {
-        self.w.write_fmt(args)
-    }
+    fn write_char(&mut self, c: char) -> core::fmt::Result { unreachable!() 
+
+}
+
+    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<W: GeneralWrite> WriteStyle for PlainWriter<W> {
-    fn set_header(&mut self, _severity: Severity) -> GeneralWriteResult {
-        Ok(())
-    }
+    fn set_header(&mut self, _severity: Severity) -> GeneralWriteResult { unreachable!() 
 
-    fn set_header_message(&mut self) -> GeneralWriteResult {
-        Ok(())
-    }
+}
 
-    fn set_line_number(&mut self) -> GeneralWriteResult {
-        Ok(())
-    }
+    fn set_header_message(&mut self) -> GeneralWriteResult { unreachable!() 
 
-    fn set_note_bullet(&mut self) -> GeneralWriteResult {
-        Ok(())
-    }
+}
 
-    fn set_source_border(&mut self) -> GeneralWriteResult {
-        Ok(())
-    }
+    fn set_line_number(&mut self) -> GeneralWriteResult { unreachable!() 
 
-    fn set_label(&mut self, _severity: Severity, _label_style: LabelStyle) -> GeneralWriteResult {
-        Ok(())
-    }
+}
 
-    fn reset(&mut self) -> GeneralWriteResult {
-        Ok(())
-    }
+    fn set_note_bullet(&mut self) -> GeneralWriteResult { unreachable!() 
+
+}
+
+    fn set_source_border(&mut self) -> GeneralWriteResult { unreachable!() 
+
+}
+
+    fn set_label(&mut self, _severity: Severity, _label_style: LabelStyle) -> GeneralWriteResult { unreachable!() 
+
+}
+
+    fn reset(&mut self) -> GeneralWriteResult { unreachable!() 
+
+}
 }
 
 pub(crate) struct WriteStyleByRef<'a, W: ?Sized> {
@@ -140,17 +140,17 @@ impl<'a, W> core::fmt::Write for WriteStyleByRef<'a, W>
 where
     W: core::fmt::Write + ?Sized,
 {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        self.w.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
 
-    fn write_char(&mut self, c: char) -> core::fmt::Result {
-        self.w.write_char(c)
-    }
+}
 
-    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result {
-        self.w.write_fmt(args)
-    }
+    fn write_char(&mut self, c: char) -> core::fmt::Result { unreachable!() 
+
+}
+
+    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, W> WriteStyle for WriteStyleByRef<'a, W>
@@ -1137,24 +1137,24 @@ impl std::io::Write for Renderer<'_, '_> {
         self.writer.write(buf)
     }
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        self.writer.flush()
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "std"))]
 impl core::fmt::Write for Renderer<'_, '_> {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        self.writer.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
 
-    fn write_char(&mut self, c: char) -> core::fmt::Result {
-        self.writer.write_char(c)
-    }
+}
 
-    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result {
-        self.writer.write_fmt(args)
-    }
+    fn write_char(&mut self, c: char) -> core::fmt::Result { unreachable!() 
+
+}
+
+    fn write_fmt(&mut self, args: core::fmt::Arguments<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl WriteStyle for Renderer<'_, '_> {

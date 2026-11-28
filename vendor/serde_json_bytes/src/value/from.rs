@@ -42,9 +42,9 @@ impl From<f32> for Value {
     /// let f: f32 = 13.37;
     /// let x: Value = f.into();
     /// ```
-    fn from(f: f32) -> Self {
-        From::from(f as f64)
-    }
+    fn from(f: f32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Value {
@@ -58,9 +58,9 @@ impl From<f64> for Value {
     /// let f: f64 = 13.37;
     /// let x: Value = f.into();
     /// ```
-    fn from(f: f64) -> Self {
-        Number::from_f64(f).map_or(Value::Null, Value::Number)
-    }
+    fn from(f: f64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bool> for Value {
@@ -74,9 +74,9 @@ impl From<bool> for Value {
     /// let b = false;
     /// let x: Value = b.into();
     /// ```
-    fn from(f: bool) -> Self {
-        Value::Bool(f)
-    }
+    fn from(f: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
@@ -90,9 +90,9 @@ impl From<String> for Value {
     /// let s: String = "lorem".to_string();
     /// let x: Value = s.into();
     /// ```
-    fn from(f: String) -> Self {
-        Value::String(f.into())
-    }
+    fn from(f: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for Value {
@@ -106,9 +106,9 @@ impl From<&str> for Value {
     /// let s: &str = "lorem";
     /// let x: Value = s.into();
     /// ```
-    fn from(f: &str) -> Self {
-        Value::String(f.to_string().into())
-    }
+    fn from(f: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<Cow<'a, str>> for Value {
@@ -131,9 +131,9 @@ impl<'a> From<Cow<'a, str>> for Value {
     /// let s: Cow<str> = Cow::Owned("lorem".to_string());
     /// let x: Value = s.into();
     /// ```
-    fn from(f: Cow<'a, str>) -> Self {
-        Value::String(f.into_owned().into())
-    }
+    fn from(f: Cow<'a, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Number> for Value {
@@ -147,9 +147,9 @@ impl From<Number> for Value {
     /// let n = Number::from(7);
     /// let x: Value = n.into();
     /// ```
-    fn from(f: Number) -> Self {
-        Value::Number(f)
-    }
+    fn from(f: Number) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Map<ByteString, Value>> for Value {
@@ -164,9 +164,9 @@ impl From<Map<ByteString, Value>> for Value {
     /// m.insert("Lorem".to_string(), "ipsum".into());
     /// let x: Value = m.into();
     /// ```
-    fn from(f: Map<ByteString, Value>) -> Self {
-        Value::Object(f)
-    }
+    fn from(f: Map<ByteString, Value>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> From<Vec<T>> for Value {
@@ -180,9 +180,9 @@ impl<T: Into<Value>> From<Vec<T>> for Value {
     /// let v = vec!["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: Vec<T>) -> Self {
-        Value::Array(f.into_iter().map(Into::into).collect())
-    }
+    fn from(f: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Clone + Into<Value>> From<&'a [T]> for Value {
@@ -196,9 +196,9 @@ impl<'a, T: Clone + Into<Value>> From<&'a [T]> for Value {
     /// let v: &[&str] = &["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: &'a [T]) -> Self {
-        Value::Array(f.iter().cloned().map(Into::into).collect())
-    }
+    fn from(f: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> FromIterator<T> for Value {
@@ -226,9 +226,9 @@ impl<T: Into<Value>> FromIterator<T> for Value {
     ///
     /// let x: Value = Value::from_iter(vec!["lorem", "ipsum", "dolor"]);
     /// ```
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        Value::Array(iter.into_iter().map(Into::into).collect())
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Into<ByteString>, V: Into<Value>> FromIterator<(K, V)> for Value {
@@ -242,19 +242,19 @@ impl<K: Into<ByteString>, V: Into<Value>> FromIterator<(K, V)> for Value {
     /// let v: Vec<_> = vec![("lorem", 40), ("ipsum", 2)];
     /// let x: Value = v.into_iter().collect();
     /// ```
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        Value::Object(
-            iter.into_iter()
-                .map(|(k, v)| (k.into(), v.into()))
-                .collect(),
-        )
-    }
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Into<Value>> From<Option<T>> for Value {
-    fn from(opt: Option<T>) -> Self {
-        opt.map_or(Value::Null, Into::into)
-    }
+    fn from(opt: Option<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<()> for Value {
@@ -268,7 +268,7 @@ impl From<()> for Value {
     /// let u = ();
     /// let x: Value = u.into();
     /// ```
-    fn from((): ()) -> Self {
-        Value::Null
-    }
+    fn from((): ()) -> Self { unreachable!() 
+
+}
 }

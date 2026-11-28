@@ -33,42 +33,42 @@ pub enum Error {
 }
 
 impl core::error::Error for Error {
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            Error::Asn1(err) => Some(err),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::AlgorithmParametersMissing => {
-                f.write_str("AlgorithmIdentifier parameters missing")
-            }
-            Error::Asn1(err) => write!(f, "ASN.1 error: {err}"),
-            Error::KeyMalformed => f.write_str("SPKI cryptographic key data malformed"),
-            Error::OidUnknown { oid } => {
-                write!(f, "unknown/unsupported algorithm OID: {oid}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<der::Error> for Error {
-    fn from(err: der::Error) -> Error {
-        if let der::ErrorKind::OidUnknown { oid } = err.kind() {
-            Error::OidUnknown { oid }
-        } else {
-            Error::Asn1(err)
-        }
-    }
+    fn from(err: der::Error) -> Error { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pem")]
 impl From<pem::Error> for Error {
-    fn from(err: pem::Error) -> Error {
-        der::Error::from(err).into()
-    }
+    fn from(err: pem::Error) -> Error { unreachable!() 
+
+}
 }

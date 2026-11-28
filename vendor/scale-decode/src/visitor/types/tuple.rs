@@ -48,9 +48,9 @@ impl<'scale, 'resolver, R: TypeResolver> Tuple<'scale, 'resolver, R> {
         Ok(())
     }
     /// The bytes representing this tuple and anything following it.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes that have not yet been decoded in this tuple, and anything
     /// following it.
     pub fn bytes_from_undecoded(&self) -> &'scale [u8] {
@@ -127,29 +127,29 @@ pub struct TupleField<'scale, 'resolver, R: TypeResolver> {
 
 impl<'scale, 'resolver, R: TypeResolver> TupleField<'scale, 'resolver, R> {
     /// The bytes associated with this field.
-    pub fn bytes(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The type ID associated with this field.
-    pub fn type_id(&self) -> &R::TypeId {
-        &self.type_id
-    }
+    pub fn type_id(&self) -> &R::TypeId { unreachable!() 
+
+}
     /// If the field is compact encoded
-    pub fn is_compact(&self) -> bool {
-        self.is_compact
-    }
+    pub fn is_compact(&self) -> bool { unreachable!() 
+
+}
     /// Decode this field using a visitor.
     pub fn decode_with_visitor<V: Visitor<TypeResolver = R>>(
         &self,
         visitor: V,
-    ) -> Result<V::Value<'scale, 'resolver>, V::Error> {
-        crate::visitor::decode_with_visitor(
-            &mut &*self.bytes,
-            self.type_id.clone(),
-            self.types,
-            visitor,
-        )
-    }
+    ) -> Result<V::Value<'scale, 'resolver>, V::Error> { unreachable!() 
+
+
+
+
+
+
+}
     /// Decode this field into a specific type via [`DecodeAsType`].
     pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> {
         T::decode_as_type_maybe_compact(
@@ -167,9 +167,9 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<'a, V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        self.decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }
 impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'scale, 'resolver, R>
     for &mut Tuple<'scale, 'resolver, R>
@@ -177,7 +177,7 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<'a, V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        (*self).decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }

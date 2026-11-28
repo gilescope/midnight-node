@@ -41,27 +41,27 @@ pub fn gen_cover_packet<X>(
 	ns: &dyn NetworkStatus,
 	kind: CoverKind,
 	num_hops: usize,
-) -> Result<AddressedPacket, TopologyErr> {
-	// Generate route
-	let route_generator = RouteGenerator::new(topology, ns);
-	let route_kind = match kind {
-		CoverKind::Drop => RouteKind::ToMixnode(route_generator.choose_destination_index(rng)?),
-		CoverKind::Loop => RouteKind::Loop,
-	};
-	let mut targets = ArrayVec::new();
-	let mut their_kx_publics = ArrayVec::new();
-	let first_mixnode_index = route_generator.gen_route(
-		&mut targets,
-		&mut their_kx_publics,
-		rng,
-		route_kind,
-		num_hops,
-	)?;
-	let peer_id = topology.mixnode_index_to_peer_id(first_mixnode_index)?;
+) -> Result<AddressedPacket, TopologyErr> { unreachable!() 
 
-	// Build packet
-	let mut packet = default_boxed_array();
-	build_cover_packet(&mut packet, rng, &targets, &their_kx_publics, None);
 
-	Ok(AddressedPacket { peer_id, packet })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

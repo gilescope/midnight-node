@@ -25,16 +25,16 @@ pub enum Value {
 
 impl From<&str> for Value {
     #[inline]
-    fn from(v: &str) -> Self {
-        Self::String(v.into())
-    }
+    fn from(v: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
     #[inline]
-    fn from(v: String) -> Self {
-        Self::String(v)
-    }
+    fn from(v: String) -> Self { unreachable!() 
+
+}
 }
 
 /// Simple template expansion context.
@@ -73,9 +73,9 @@ impl SimpleContext {
     /// ```
     #[inline]
     #[must_use]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Inserts a variable.
     ///
@@ -134,13 +134,13 @@ impl SimpleContext {
     where
         K: Into<String>,
         V: Into<Value>,
-    {
-        let key = key.into();
-        match value.into() {
-            Value::Undefined => self.variables.remove(&key),
-            value => self.variables.insert(key, value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Removes all entries in the context.
     ///
@@ -172,9 +172,9 @@ impl SimpleContext {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn clear(&mut self) {
-        self.variables.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value for the key.
     //
@@ -182,37 +182,37 @@ impl SimpleContext {
     // compared case sensitively?
     #[inline]
     #[must_use]
-    pub fn get(&self, key: VarName<'_>) -> Option<&Value> {
-        self.variables.get(key.as_str())
-    }
+    pub fn get(&self, key: VarName<'_>) -> Option<&Value> { unreachable!() 
+
+}
 }
 
 impl Context for SimpleContext {
-    fn visit<V: Visitor>(&self, visitor: V) -> V::Result {
-        use crate::template::context::{AssocVisitor, ListVisitor};
+    fn visit<V: Visitor>(&self, visitor: V) -> V::Result { unreachable!() 
 
-        let name = visitor.var_name().as_str();
-        match self.variables.get(name) {
-            None | Some(Value::Undefined) => visitor.visit_undefined(),
-            Some(Value::String(s)) => visitor.visit_string(s),
-            Some(Value::List(list)) => {
-                let mut visitor = visitor.visit_list();
-                if let ControlFlow::Break(res) =
-                    list.iter().try_for_each(|item| visitor.visit_item(item))
-                {
-                    return res;
-                }
-                visitor.finish()
-            }
-            Some(Value::Assoc(list)) => {
-                let mut visitor = visitor.visit_assoc();
-                if let ControlFlow::Break(res) =
-                    list.iter().try_for_each(|(k, v)| visitor.visit_entry(k, v))
-                {
-                    return res;
-                }
-                visitor.finish()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

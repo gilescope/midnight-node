@@ -28,356 +28,356 @@ impl<'a> de::Visitor<'a> for Visitor<Date> {
     type Value = Date;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `Date`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Date, E>
     where
         E: de::Error,
-    {
-        Date::parse(value, &DATE_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<Date, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let year = item!(seq, "year")?;
-        let ordinal = item!(seq, "day of year")?;
-        Date::from_ordinal_date(year, ordinal).map_err(ComponentRange::into_de_error)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<Duration> {
     type Value = Duration;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `Duration`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Duration, E>
     where
         E: de::Error,
-    {
-        let (seconds, nanoseconds) = value.split_once('.').ok_or_else(|| {
-            de::Error::invalid_value(de::Unexpected::Str(value), &"a decimal point")
-        })?;
+    { unreachable!() 
 
-        let seconds = seconds
-            .parse()
-            .map_err(|_| de::Error::invalid_value(de::Unexpected::Str(seconds), &"seconds"))?;
-        let mut nanoseconds = nanoseconds.parse().map_err(|_| {
-            de::Error::invalid_value(de::Unexpected::Str(nanoseconds), &"nanoseconds")
-        })?;
 
-        if seconds < 0
-            // make sure sign does not disappear when seconds == 0
-            || (seconds == 0 && value.starts_with("-"))
-        {
-            nanoseconds *= -1;
-        }
 
-        Ok(Duration::new(seconds, nanoseconds))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<Duration, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let seconds = item!(seq, "seconds")?;
-        let nanoseconds = item!(seq, "nanoseconds")?;
-        Ok(Duration::new(seconds, nanoseconds))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<OffsetDateTime> {
     type Value = OffsetDateTime;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("an `OffsetDateTime`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<OffsetDateTime, E>
     where
         E: de::Error,
-    {
-        OffsetDateTime::parse(value, &OFFSET_DATE_TIME_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<OffsetDateTime, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let year = item!(seq, "year")?;
-        let ordinal = item!(seq, "day of year")?;
-        let hour = item!(seq, "hour")?;
-        let minute = item!(seq, "minute")?;
-        let second = item!(seq, "second")?;
-        let nanosecond = item!(seq, "nanosecond")?;
-        let offset_hours = item!(seq, "offset hours")?;
-        let offset_minutes = item!(seq, "offset minutes")?;
-        let offset_seconds = item!(seq, "offset seconds")?;
+    { unreachable!() 
 
-        Date::from_ordinal_date(year, ordinal)
-            .and_then(|date| date.with_hms_nano(hour, minute, second, nanosecond))
-            .and_then(|datetime| {
-                UtcOffset::from_hms(offset_hours, offset_minutes, offset_seconds)
-                    .map(|offset| datetime.assume_offset(offset))
-            })
-            .map_err(ComponentRange::into_de_error)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<PrimitiveDateTime> {
     type Value = PrimitiveDateTime;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `PrimitiveDateTime`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<PrimitiveDateTime, E>
     where
         E: de::Error,
-    {
-        PrimitiveDateTime::parse(value, &PRIMITIVE_DATE_TIME_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<PrimitiveDateTime, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let year = item!(seq, "year")?;
-        let ordinal = item!(seq, "day of year")?;
-        let hour = item!(seq, "hour")?;
-        let minute = item!(seq, "minute")?;
-        let second = item!(seq, "second")?;
-        let nanosecond = item!(seq, "nanosecond")?;
+    { unreachable!() 
 
-        Date::from_ordinal_date(year, ordinal)
-            .and_then(|date| date.with_hms_nano(hour, minute, second, nanosecond))
-            .map_err(ComponentRange::into_de_error)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<UtcDateTime> {
     type Value = UtcDateTime;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `PrimitiveDateTime`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<UtcDateTime, E>
     where
         E: de::Error,
-    {
-        UtcDateTime::parse(value, &UTC_DATE_TIME_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<UtcDateTime, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let year = item!(seq, "year")?;
-        let ordinal = item!(seq, "day of year")?;
-        let hour = item!(seq, "hour")?;
-        let minute = item!(seq, "minute")?;
-        let second = item!(seq, "second")?;
-        let nanosecond = item!(seq, "nanosecond")?;
+    { unreachable!() 
 
-        Date::from_ordinal_date(year, ordinal)
-            .and_then(|date| date.with_hms_nano(hour, minute, second, nanosecond))
-            .map(UtcDateTime::from_primitive)
-            .map_err(ComponentRange::into_de_error)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<Time> {
     type Value = Time;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `Time`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Time, E>
     where
         E: de::Error,
-    {
-        Time::parse(value, &TIME_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<Time, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let hour = item!(seq, "hour")?;
-        let minute = item!(seq, "minute")?;
-        let second = item!(seq, "second")?;
-        let nanosecond = item!(seq, "nanosecond")?;
+    { unreachable!() 
 
-        Time::from_hms_nano(hour, minute, second, nanosecond).map_err(ComponentRange::into_de_error)
-    }
+
+
+
+
+
+}
 }
 
 impl<'a> de::Visitor<'a> for Visitor<UtcOffset> {
     type Value = UtcOffset;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `UtcOffset`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "parsing")]
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<UtcOffset, E>
     where
         E: de::Error,
-    {
-        UtcOffset::parse(value, &UTC_OFFSET_FORMAT).map_err(E::custom)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut seq: A) -> Result<UtcOffset, A::Error>
     where
         A: de::SeqAccess<'a>,
-    {
-        let hours = item!(seq, "offset hours")?;
-        let mut minutes = 0;
-        let mut seconds = 0;
+    { unreachable!() 
 
-        if let Ok(Some(min)) = seq.next_element() {
-            minutes = min;
-            if let Ok(Some(sec)) = seq.next_element() {
-                seconds = sec;
-            }
-        };
 
-        UtcOffset::from_hms(hours, minutes, seconds).map_err(ComponentRange::into_de_error)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl de::Visitor<'_> for Visitor<Weekday> {
     type Value = Weekday;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `Weekday`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Weekday, E>
     where
         E: de::Error,
-    {
-        match value {
-            "Monday" => Ok(Weekday::Monday),
-            "Tuesday" => Ok(Weekday::Tuesday),
-            "Wednesday" => Ok(Weekday::Wednesday),
-            "Thursday" => Ok(Weekday::Thursday),
-            "Friday" => Ok(Weekday::Friday),
-            "Saturday" => Ok(Weekday::Saturday),
-            "Sunday" => Ok(Weekday::Sunday),
-            _ => Err(E::invalid_value(de::Unexpected::Str(value), &"a `Weekday`")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn visit_u64<E>(self, value: u64) -> Result<Weekday, E>
     where
         E: de::Error,
-    {
-        match value {
-            1 => Ok(Weekday::Monday),
-            2 => Ok(Weekday::Tuesday),
-            3 => Ok(Weekday::Wednesday),
-            4 => Ok(Weekday::Thursday),
-            5 => Ok(Weekday::Friday),
-            6 => Ok(Weekday::Saturday),
-            7 => Ok(Weekday::Sunday),
-            _ => Err(E::invalid_value(
-                de::Unexpected::Unsigned(value),
-                &"a value in the range 1..=7",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl de::Visitor<'_> for Visitor<Month> {
     type Value = Month;
 
     #[inline]
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a `Month`")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Month, E>
     where
         E: de::Error,
-    {
-        match value {
-            "January" => Ok(Month::January),
-            "February" => Ok(Month::February),
-            "March" => Ok(Month::March),
-            "April" => Ok(Month::April),
-            "May" => Ok(Month::May),
-            "June" => Ok(Month::June),
-            "July" => Ok(Month::July),
-            "August" => Ok(Month::August),
-            "September" => Ok(Month::September),
-            "October" => Ok(Month::October),
-            "November" => Ok(Month::November),
-            "December" => Ok(Month::December),
-            _ => Err(E::invalid_value(de::Unexpected::Str(value), &"a `Month`")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn visit_u64<E>(self, value: u64) -> Result<Month, E>
     where
         E: de::Error,
-    {
-        match value {
-            1 => Ok(Month::January),
-            2 => Ok(Month::February),
-            3 => Ok(Month::March),
-            4 => Ok(Month::April),
-            5 => Ok(Month::May),
-            6 => Ok(Month::June),
-            7 => Ok(Month::July),
-            8 => Ok(Month::August),
-            9 => Ok(Month::September),
-            10 => Ok(Month::October),
-            11 => Ok(Month::November),
-            12 => Ok(Month::December),
-            _ => Err(E::invalid_value(
-                de::Unexpected::Unsigned(value),
-                &"a value in the range 1..=12",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implement a visitor for a well-known format.

@@ -242,57 +242,57 @@ impl<
     }
 
     #[cfg(not(feature = "layout-v2"))]
-    fn get_unreachable_keys(&self) -> Vec<ArenaHash<Self::Hasher>> {
-        let mut it = self
-            .db
-            .iter(COLUMN_OFFSET + REF_COUNT_ZERO)
-            .expect("Failed to iterate over db");
+    fn get_unreachable_keys(&self) -> Vec<ArenaHash<Self::Hasher>> { unreachable!() 
 
-        let mut keys = Vec::new();
-        while let Some((key, _)) = it.next().expect("Failed to get next from iterator") {
-            let k = bytes_to_arena_key(key);
-            if self.get_root_count(&k) == 0 {
-                keys.push(k);
-            }
-        }
-        keys
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn insert_node(
         &mut self,
         key: crate::arena::ArenaHash<Self::Hasher>,
         object: OnDiskObject<Self::Hasher>,
-    ) {
-        #[allow(unused_mut, reason = "for feature flags")]
-        let mut ops = vec![(
-            COLUMN_OFFSET + NODE_COLUMN,
-            parity_db::Operation::Set(key.0.to_vec(), serialize_node(&object)),
-        )];
-        #[cfg(not(feature = "layout-v2"))]
-        ops.push((
-            COLUMN_OFFSET + REF_COUNT_ZERO,
-            if object.ref_count == 0 {
-                parity_db::Operation::Set(key.0.to_vec(), vec![])
-            } else {
-                parity_db::Operation::Dereference(key.0.to_vec())
-            },
-        ));
-        self.db.commit_changes(ops).expect("Failed to commit to db");
-    }
+    ) { unreachable!() 
 
-    fn delete_node(&mut self, key: &crate::arena::ArenaHash<Self::Hasher>) {
-        #[allow(unused_mut, reason = "for feature flags")]
-        let mut ops = vec![(
-            COLUMN_OFFSET + NODE_COLUMN,
-            parity_db::Operation::Dereference(key.0.to_vec()),
-        )];
-        #[cfg(not(feature = "layout-v2"))]
-        ops.push((
-            COLUMN_OFFSET + REF_COUNT_ZERO,
-            parity_db::Operation::Dereference(key.0.to_vec()),
-        ));
-        self.db.commit_changes(ops).expect("Failed to commit to db");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn delete_node(&mut self, key: &crate::arena::ArenaHash<Self::Hasher>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn batch_update<I>(&mut self, iter: I)
     where
@@ -348,9 +348,9 @@ impl<
     ) -> Vec<(ArenaHash<Self::Hasher>, Option<OnDiskObject<Self::Hasher>>)>
     where
         I: Iterator<Item = ArenaHash<Self::Hasher>>,
-    {
-        crate::db::dubious_batch_get_nodes(self, keys)
-    }
+    { unreachable!() 
+
+}
 
     fn get_root_count(&self, key: &crate::arena::ArenaHash<Self::Hasher>) -> u32 {
         self.db
@@ -362,17 +362,17 @@ impl<
             .unwrap_or(0)
     }
 
-    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) {
-        let ops = vec![(
-            COLUMN_OFFSET + GC_ROOT_COLUMN,
-            if count == 0 {
-                parity_db::Operation::Dereference(key.0.to_vec())
-            } else {
-                parity_db::Operation::Set(key.0.to_vec(), count.to_le_bytes().to_vec())
-            },
-        )];
-        self.db.commit_changes(ops).expect("Failed to commit to db");
-    }
+    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> {
         let mut it = self
@@ -389,22 +389,22 @@ impl<
         map
     }
 
-    fn size(&self) -> usize {
-        let mut it = self
-            .db
-            .iter(COLUMN_OFFSET + NODE_COLUMN)
-            .expect("Failed to iterate over db");
+    fn size(&self) -> usize { unreachable!() 
 
-        let mut count = 0;
-        while it
-            .next()
-            .expect("Failed to get next from iterator")
-            .is_some()
-        {
-            count += 1;
-        }
-        count
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "gc-v1")]
     fn scan(
@@ -414,43 +414,43 @@ impl<
     ) -> (
         Vec<(ArenaHash<Self::Hasher>, OnDiskObject<Self::Hasher>)>,
         Option<Self::ScanResumeHandle>,
-    ) {
-        let mut it = self
-            .db
-            .iter(COLUMN_OFFSET + NODE_COLUMN)
-            .expect("Failed to iterate over db");
-        if let Some(handle) = resume_from {
-            it.seek(&handle).expect("Failed to seek db iterator");
-        }
-        let mut res = Vec::with_capacity(batch_size);
-        for _ in 0..batch_size {
-            if let Some((k, v)) = it.next().expect("Failed db iteration step") {
-                res.push((
-                    bytes_to_arena_key(k),
-                    OnDiskObject::<Self::Hasher>::deserialize(&mut &v[..], 0)
-                        .expect("Failed to deserialize OnDiskObject"),
-                ));
-            } else {
-                // We ran out, return
-                return (res, None);
-            }
-        }
-        let key = res.last().and_then(|(k, _)| {
-            let mut key = k.0.to_vec();
-            let mut i = key.len() - 1;
-            while i > 0 && key[i] == 0xff {
-                key[i] = 0x00;
-                i -= 1;
-            }
-            if i == 0 && key[i] == 0xff {
-                None
-            } else {
-                key[i] += 1;
-                Some(key)
-            }
-        });
-        (res, key)
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

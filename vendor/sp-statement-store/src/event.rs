@@ -87,9 +87,9 @@ pub enum LimitReachedTag {
 
 impl AddFilterResponse {
 	/// Returns the limit-reached response.
-	pub fn limit_reached() -> Self {
-		AddFilterResponse::LimitReached(LimitReachedResult {
-			result: LimitReachedTag::LimitReached,
-		})
-	}
+	pub fn limit_reached() -> Self { unreachable!() 
+
+
+
+}
 }

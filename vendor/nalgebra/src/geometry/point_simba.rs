@@ -13,32 +13,32 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        OVector::splat(val.coords).into()
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        self.coords.extract(i).into()
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        self.coords.extract_unchecked(i).into()
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.coords.replace(i, val.coords)
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.coords.replace_unchecked(i, val.coords)
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        self.coords.select(cond, other.coords).into()
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }

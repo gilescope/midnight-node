@@ -34,20 +34,20 @@ impl<'a, T: RefUnwindSafe + ?Sized> UnwindSafe for ArcBorrow<'a, T> {}
 impl<'a, T> Copy for ArcBorrow<'a, T> {}
 impl<'a, T> Clone for ArcBorrow<'a, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> ArcBorrow<'a, T> {
     /// Clone this as an `Arc<T>`. This bumps the refcount.
     #[inline]
-    pub fn clone_arc(&self) -> Arc<T> {
-        let arc = unsafe { Arc::from_raw(self.0.as_ptr()) };
-        // addref it!
-        mem::forget(arc.clone());
-        arc
-    }
+    pub fn clone_arc(&self) -> Arc<T> { unreachable!() 
+
+
+
+
+}
 
     /// For constructing from a pointer known to be Arc-backed,
     /// e.g. if we obtain such a pointer over FFI
@@ -63,16 +63,16 @@ impl<'a, T> ArcBorrow<'a, T> {
     ///   of the 3 types, only Trimphe's `Arc` offers a direct API for obtaining such a pointer:
     ///   [`Arc::as_ptr`].
     #[inline]
-    pub unsafe fn from_ptr(ptr: *const T) -> Self {
-        unsafe { ArcBorrow(NonNull::new_unchecked(ptr as *mut T), PhantomData) }
-    }
+    pub unsafe fn from_ptr(ptr: *const T) -> Self { unreachable!() 
+
+}
 
     /// Compare two `ArcBorrow`s via pointer equality. Will only return
     /// true if they come from the same allocation
     #[inline]
-    pub fn ptr_eq(this: &Self, other: &Self) -> bool {
-        this.0 == other.0
-    }
+    pub fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// The reference count of the underlying `Arc`.
     ///
@@ -83,9 +83,9 @@ impl<'a, T> ArcBorrow<'a, T> {
     /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
     /// however `triomphe::Arc` does not support weak references.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        Self::with_arc(this, |arc| Arc::strong_count(arc))
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+}
 
     /// Temporarily converts |self| into a bonafide Arc and exposes it to the
     /// provided callback. The refcount is not modified.
@@ -93,30 +93,30 @@ impl<'a, T> ArcBorrow<'a, T> {
     pub fn with_arc<F, U>(&self, f: F) -> U
     where
         F: FnOnce(&Arc<T>) -> U,
-    {
-        // Synthesize transient Arc, which never touches the refcount.
-        let transient = unsafe { ManuallyDrop::new(Arc::from_raw(self.0.as_ptr())) };
+    { unreachable!() 
 
-        // Expose the transient Arc to the callback, which may clone it if it wants
-        // and forward the result to the user
-        f(&transient)
-    }
+
+
+
+
+
+}
 
     /// Similar to deref, but uses the lifetime |a| rather than the lifetime of
     /// self, which is incompatible with the signature of the Deref trait.
     #[inline]
-    pub fn get(&self) -> &'a T {
-        unsafe { &*self.0.as_ptr() }
-    }
+    pub fn get(&self) -> &'a T { unreachable!() 
+
+}
 }
 
 impl<'a, T> Deref for ArcBorrow<'a, T> {
     type Target = T;
 
     #[inline]
-    fn deref(&self) -> &T {
-        self.get()
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 // Safety:
@@ -130,15 +130,15 @@ unsafe impl<'lt, T: 'lt, U: ?Sized + 'lt> unsize::CoerciblePtr<U> for ArcBorrow<
     type Pointee = T;
     type Output = ArcBorrow<'lt, U>;
 
-    fn as_sized_ptr(&mut self) -> *mut T {
-        self.0.as_ptr()
-    }
+    fn as_sized_ptr(&mut self) -> *mut T { unreachable!() 
 
-    unsafe fn replace_ptr(self, new: *mut U) -> ArcBorrow<'lt, U> {
-        let inner = ManuallyDrop::new(self);
-        // Safety: backed by the same Arc that backed `self`.
-        ArcBorrow(inner.0.replace_ptr(new), PhantomData)
-    }
+}
+
+    unsafe fn replace_ptr(self, new: *mut U) -> ArcBorrow<'lt, U> { unreachable!() 
+
+
+
+}
 }
 
 #[test]

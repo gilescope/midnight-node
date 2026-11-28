@@ -23,26 +23,26 @@ impl SignedEnvelope {
         domain_separation: String,
         payload_type: Vec<u8>,
         payload: Vec<u8>,
-    ) -> Result<Self, SigningError> {
-        let buffer = signature_payload(domain_separation, &payload_type, &payload);
+    ) -> Result<Self, SigningError> { unreachable!() 
 
-        let signature = key.sign(&buffer)?;
 
-        Ok(Self {
-            key: key.public(),
-            payload_type,
-            payload,
-            signature,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Verify this [`SignedEnvelope`] against the provided domain-separation string.
     #[must_use]
-    pub fn verify(&self, domain_separation: String) -> bool {
-        let buffer = signature_payload(domain_separation, &self.payload_type, &self.payload);
+    pub fn verify(&self, domain_separation: String) -> bool { unreachable!() 
 
-        self.key.verify(&buffer, &self.signature)
-    }
+
+
+}
 
     /// Extract the payload and signing key of this [`SignedEnvelope`].
     ///
@@ -56,87 +56,87 @@ impl SignedEnvelope {
         &self,
         domain_separation: String,
         expected_payload_type: &[u8],
-    ) -> Result<(&[u8], &PublicKey), ReadPayloadError> {
-        if self.payload_type != expected_payload_type {
-            return Err(ReadPayloadError::UnexpectedPayloadType {
-                expected: expected_payload_type.to_vec(),
-                got: self.payload_type.clone(),
-            });
-        }
+    ) -> Result<(&[u8], &PublicKey), ReadPayloadError> { unreachable!() 
 
-        if !self.verify(domain_separation) {
-            return Err(ReadPayloadError::InvalidSignature);
-        }
 
-        Ok((&self.payload, &self.key))
-    }
 
-    /// Encode this [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
-    pub fn into_protobuf_encoding(self) -> Vec<u8> {
-        use quick_protobuf::MessageWrite;
 
-        let envelope = proto::Envelope {
-            public_key: self.key.encode_protobuf(),
-            payload_type: self.payload_type,
-            payload: self.payload,
-            signature: self.signature,
-        };
 
-        let mut buf = Vec::with_capacity(envelope.get_size());
-        let mut writer = Writer::new(&mut buf);
 
-        envelope
-            .write_message(&mut writer)
-            .expect("Encoding to succeed");
 
-        buf
-    }
 
-    /// Decode a [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
-    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Self, DecodingError> {
-        use quick_protobuf::MessageRead;
 
-        let mut reader = BytesReader::from_bytes(bytes);
-        let envelope = proto::Envelope::from_reader(&mut reader, bytes).map_err(DecodeError)?;
 
-        Ok(Self {
-            key: PublicKey::try_decode_protobuf(&envelope.public_key)?,
-            payload_type: envelope.payload_type.to_vec(),
-            payload: envelope.payload.to_vec(),
-            signature: envelope.signature.to_vec(),
-        })
-    }
+
+
 }
 
-fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[u8]) -> Vec<u8> {
-    let mut domain_sep_length_buffer = usize_buffer();
-    let domain_sep_length =
-        unsigned_varint::encode::usize(domain_separation.len(), &mut domain_sep_length_buffer);
+    /// Encode this [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
+    pub fn into_protobuf_encoding(self) -> Vec<u8> { unreachable!() 
 
-    let mut payload_type_length_buffer = usize_buffer();
-    let payload_type_length =
-        unsigned_varint::encode::usize(payload_type.len(), &mut payload_type_length_buffer);
 
-    let mut payload_length_buffer = usize_buffer();
-    let payload_length = unsigned_varint::encode::usize(payload.len(), &mut payload_length_buffer);
 
-    let mut buffer = Vec::with_capacity(
-        domain_sep_length.len()
-            + domain_separation.len()
-            + payload_type_length.len()
-            + payload_type.len()
-            + payload_length.len()
-            + payload.len(),
-    );
 
-    buffer.extend_from_slice(domain_sep_length);
-    buffer.extend_from_slice(domain_separation.as_bytes());
-    buffer.extend_from_slice(payload_type_length);
-    buffer.extend_from_slice(payload_type);
-    buffer.extend_from_slice(payload_length);
-    buffer.extend_from_slice(payload);
 
-    buffer
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    /// Decode a [`SignedEnvelope`] using the protobuf encoding specified in the RFC.
+    pub fn from_protobuf_encoding(bytes: &[u8]) -> Result<Self, DecodingError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn signature_payload(domain_separation: String, payload_type: &[u8], payload: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Errors that occur whilst decoding a [`SignedEnvelope`] from its byte representation.
@@ -163,15 +163,15 @@ pub enum ReadPayloadError {
 }
 
 impl fmt::Display for ReadPayloadError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InvalidSignature => write!(f, "Invalid signature"),
-            Self::UnexpectedPayloadType { expected, got } => write!(
-                f,
-                "Unexpected payload type, expected {expected:?} but got {got:?}"
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for ReadPayloadError {}

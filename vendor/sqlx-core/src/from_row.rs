@@ -315,9 +315,9 @@ where
     R: Row,
 {
     #[inline]
-    fn from_row(_: &'r R) -> Result<Self, Error> {
-        Ok(())
-    }
+    fn from_row(_: &'r R) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 // implement FromRow for tuples of types that implement Decode

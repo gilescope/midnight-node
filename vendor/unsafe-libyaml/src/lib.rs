@@ -184,20 +184,20 @@ mod externs {
         lhs: *const libc::c_char,
         rhs: *const libc::c_char,
         mut count: libc::c_ulong,
-    ) -> libc::c_int {
-        let mut lhs = lhs.cast::<u8>();
-        let mut rhs = rhs.cast::<u8>();
-        while count > 0 && *lhs != 0 && *lhs == *rhs {
-            lhs = lhs.add(1);
-            rhs = rhs.add(1);
-            count -= 1;
-        }
-        if count == 0 {
-            0
-        } else {
-            (*lhs).cmp(&*rhs) as libc::c_int
-        }
-    }
+    ) -> libc::c_int { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     macro_rules! __assert {
         (false $(,)?) => {
@@ -236,23 +236,23 @@ mod fmt {
     }
 
     impl WriteToPtr {
-        pub unsafe fn new(ptr: *mut yaml_char_t) -> Self {
-            WriteToPtr { ptr }
-        }
+        pub unsafe fn new(ptr: *mut yaml_char_t) -> Self { unreachable!() 
 
-        pub fn write_fmt(&mut self, args: fmt::Arguments) {
-            let _ = Write::write_fmt(self, args);
-        }
+}
+
+        pub fn write_fmt(&mut self, args: fmt::Arguments) { unreachable!() 
+
+}
     }
 
     impl Write for WriteToPtr {
-        fn write_str(&mut self, s: &str) -> fmt::Result {
-            unsafe {
-                ptr::copy_nonoverlapping(s.as_ptr(), self.ptr, s.len());
-                self.ptr = self.ptr.add(s.len());
-            }
-            Ok(())
-        }
+        fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
     }
 }
 

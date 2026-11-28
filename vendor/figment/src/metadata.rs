@@ -189,9 +189,9 @@ impl Metadata {
 }
 
 impl PartialEq for Metadata {
-    fn eq(&self, other: &Self) -> bool {
-        self.name == other.name && self.source == other.source
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Default for Metadata {
@@ -259,12 +259,12 @@ impl Source {
     /// let source = Source::Code(location);
     /// assert_eq!(source.code_location(), Some(location));
     /// ```
-    pub fn code_location(&self) -> Option<&'static Location<'static>> {
-        match self {
-            Source::Code(s) => Some(s),
-            _ => None
-        }
-    }
+    pub fn code_location(&self) -> Option<&'static Location<'static>> { unreachable!() 
+
+
+
+
+}
     /// Returns the custom source location if `self` is `Source::Custom`.
     ///
     /// # Example
@@ -275,12 +275,12 @@ impl Source {
     /// let source = Source::Custom("ftp://foo".into());
     /// assert_eq!(source.custom(), Some("ftp://foo"));
     /// ```
-    pub fn custom(&self) -> Option<&str> {
-        match self {
-            Source::Custom(ref c) => Some(c),
-            _ => None,
-        }
-    }
+    pub fn custom(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Displays the source. Location and custom sources are displayed directly.
@@ -304,27 +304,27 @@ impl fmt::Display for Source {
 }
 
 impl From<&Path> for Source {
-    fn from(path: &Path) -> Source {
-        Source::File(path.into())
-    }
+    fn from(path: &Path) -> Source { unreachable!() 
+
+}
 }
 
 impl From<&'static Location<'static>> for Source {
-    fn from(location: &'static Location<'static>) -> Source {
-        Source::Code(location)
-    }
+    fn from(location: &'static Location<'static>) -> Source { unreachable!() 
+
+}
 }
 
 impl From<&str> for Source {
-    fn from(string: &str) -> Source {
-        Source::Custom(string.into())
-    }
+    fn from(string: &str) -> Source { unreachable!() 
+
+}
 }
 
 impl From<String> for Source {
-    fn from(string: String) -> Source {
-        Source::Custom(string)
-    }
+    fn from(string: String) -> Source { unreachable!() 
+
+}
 }
 
 crate::util::cloneable_fn_trait!(

@@ -9,107 +9,107 @@ impl Mul<BigDecimal> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: BigDecimal) -> BigDecimal {
-        if self.is_one_quickcheck() == Some(true) {
-            return rhs;
-        }
-        if rhs.is_one_quickcheck() != Some(true) {
-            self.scale += rhs.scale;
-            self.int_val *= rhs.int_val;
-        }
-        self
-    }
+    fn mul(mut self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Mul<&BigDecimal> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: &BigDecimal) -> BigDecimal {
-        if self.is_one_quickcheck() == Some(true) {
-            self.scale = rhs.scale;
-            self.int_val.set_zero();
-            self.int_val += &rhs.int_val;
-        } else if rhs.is_zero() {
-            self.scale = 0;
-            self.int_val.set_zero();
-        } else if !self.is_zero() && rhs.is_one_quickcheck() != Some(true) {
-            self.scale += rhs.scale;
-            self.int_val *= &rhs.int_val;
-        }
-        self
-    }
+    fn mul(mut self, rhs: &BigDecimal) -> BigDecimal { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Mul<BigDecimal> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, rhs: BigDecimal) -> BigDecimal {
-        rhs * self
-    }
+    fn mul(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Mul<&BigDecimal> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, rhs: &BigDecimal) -> BigDecimal {
-        if self.is_one_quickcheck() == Some(true) {
-            rhs.normalized()
-        } else if rhs.is_one_quickcheck() == Some(true) {
-            self.normalized()
-        } else {
-            let scale = self.scale + rhs.scale;
-            BigDecimal::new(&self.int_val * &rhs.int_val, scale)
-        }
-    }
+    fn mul(self, rhs: &BigDecimal) -> BigDecimal { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Mul<BigInt> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: BigInt) -> BigDecimal {
-        self.int_val *= rhs;
-        self
-    }
+    fn mul(mut self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Mul<&BigInt> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: &BigInt) -> BigDecimal {
-        self.int_val *= rhs;
-        self
-    }
+    fn mul(mut self, rhs: &BigInt) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Mul<BigInt> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, mut rhs: BigInt) -> BigDecimal {
-        rhs *= &self.int_val;
-        BigDecimal::new(rhs, self.scale)
-    }
+    fn mul(self, mut rhs: BigInt) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Mul<&BigInt> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, rhs: &BigInt) -> BigDecimal {
-        if rhs.is_one() {
-            self.normalized()
-        } else if self.is_one_quickcheck() == Some(true) {
-            BigDecimal::new(rhs.clone(), 0)
-        } else {
-            let value = &self.int_val * rhs;
-            BigDecimal::new(value, self.scale)
-        }
-    }
+    fn mul(self, rhs: &BigInt) -> BigDecimal { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // swap (lhs * rhs) to (rhs * lhs) for (BigInt * BigDecimal)
@@ -123,47 +123,47 @@ impl Mul<BigUint> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: BigUint) -> BigDecimal {
-        self *= rhs;
-        self
-    }
+    fn mul(mut self, rhs: BigUint) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Mul<&BigUint> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(mut self, rhs: &BigUint) -> BigDecimal {
-        self *= rhs;
-        self
-    }
+    fn mul(mut self, rhs: &BigUint) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Mul<BigUint> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, rhs: BigUint) -> BigDecimal {
-        self * BigInt::from_biguint(Sign::Plus, rhs)
-    }
+    fn mul(self, rhs: BigUint) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Mul<&BigUint> for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn mul(self, rhs: &BigUint) -> BigDecimal {
-        if rhs.is_one() {
-            self.normalized()
-        } else if self.is_one_quickcheck() == Some(true) {
-            let value = BigInt::from_biguint(Sign::Plus, rhs.clone());
-            BigDecimal::new(value, 0)
-        } else {
-            let biguint = self.int_val.magnitude() * rhs;
-            let value = BigInt::from_biguint(self.sign(), biguint);
-            BigDecimal::new(value, self.scale)
-        }
-    }
+    fn mul(self, rhs: &BigUint) -> BigDecimal { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // swap (lhs * rhs) to (rhs * lhs) for (BigUint * BigDecimal)
@@ -175,65 +175,65 @@ forward_communative_binop!(impl Mul<&BigDecimal>::mul for &BigUint);
 
 impl MulAssign<BigDecimal> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: BigDecimal) {
-        if self.is_one_quickcheck() == Some(true) {
-            self.int_val = rhs.int_val;
-            self.scale = rhs.scale;
-        } else if rhs.is_one_quickcheck() != Some(true) {
-            self.scale += rhs.scale;
-            self.int_val *= rhs.int_val;
-        }
-    }
+    fn mul_assign(&mut self, rhs: BigDecimal) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl MulAssign<&BigDecimal> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: &BigDecimal) {
-        if rhs.is_one_quickcheck() == Some(true) {
-            return;
-        }
-        self.scale += rhs.scale;
-        self.int_val *= &rhs.int_val;
-    }
+    fn mul_assign(&mut self, rhs: &BigDecimal) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl MulAssign<&BigInt> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: &BigInt) {
-        if rhs.is_one() {
-            return;
-        }
-        self.int_val *= rhs;
-    }
+    fn mul_assign(&mut self, rhs: &BigInt) { unreachable!() 
+
+
+
+
+}
 }
 
 impl MulAssign<BigInt> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: BigInt) {
-        *self *= &rhs
-    }
+    fn mul_assign(&mut self, rhs: BigInt) { unreachable!() 
+
+}
 }
 
 impl MulAssign<BigUint> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: BigUint) {
-        if rhs.is_one() {
-            return;
-        }
-        *self *= BigInt::from_biguint(Sign::Plus, rhs);
-        // *self *= &rhs
-    }
+    fn mul_assign(&mut self, rhs: BigUint) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl MulAssign<&BigUint> for BigDecimal {
     #[inline]
-    fn mul_assign(&mut self, rhs: &BigUint) {
-        if rhs.is_one() {
-            return;
-        }
-        // No way to multiply bigint and biguint, we have to clone
-        *self *= BigInt::from_biguint(Sign::Plus, rhs.clone());
-    }
+    fn mul_assign(&mut self, rhs: &BigUint) { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

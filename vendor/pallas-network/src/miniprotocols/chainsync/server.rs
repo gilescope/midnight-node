@@ -46,72 +46,72 @@ where
     ///
     /// * `channel` - An instance of `multiplexer::AgentChannel` to be used for
     ///   communication.
-    pub fn new(channel: multiplexer::AgentChannel) -> Self {
-        Self(
-            State::Idle,
-            multiplexer::ChannelBuffer::new(channel),
-            PhantomData {},
-        )
-    }
+    pub fn new(channel: multiplexer::AgentChannel) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the current state of the server.
-    pub fn state(&self) -> &State {
-        &self.0
-    }
+    pub fn state(&self) -> &State { unreachable!() 
+
+}
 
     /// Checks if the server state is done.
-    pub fn is_done(&self) -> bool {
-        self.0 == State::Done
-    }
+    pub fn is_done(&self) -> bool { unreachable!() 
+
+}
 
     /// Checks if the server has agency.
-    pub fn has_agency(&self) -> bool {
-        match self.state() {
-            State::Idle => false,
-            State::CanAwait => true,
-            State::MustReply => true,
-            State::Intersect => true,
-            State::Done => false,
-        }
-    }
+    pub fn has_agency(&self) -> bool { unreachable!() 
 
-    fn assert_agency_is_ours(&self) -> Result<(), ServerError> {
-        if !self.has_agency() {
-            Err(ServerError::AgencyIsTheirs)
-        } else {
-            Ok(())
-        }
-    }
 
-    fn assert_agency_is_theirs(&self) -> Result<(), ServerError> {
-        if self.has_agency() {
-            Err(ServerError::AgencyIsOurs)
-        } else {
-            Ok(())
-        }
-    }
 
-    fn assert_outbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> {
-        match (&self.0, msg) {
-            (State::CanAwait, Message::RollForward(_, _)) => Ok(()),
-            (State::CanAwait, Message::RollBackward(_, _)) => Ok(()),
-            (State::CanAwait, Message::AwaitReply) => Ok(()),
-            (State::MustReply, Message::RollForward(_, _)) => Ok(()),
-            (State::MustReply, Message::RollBackward(_, _)) => Ok(()),
-            (State::Intersect, Message::IntersectFound(_, _)) => Ok(()),
-            (State::Intersect, Message::IntersectNotFound(_)) => Ok(()),
-            _ => Err(ServerError::InvalidOutbound),
-        }
-    }
 
-    fn assert_inbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> {
-        match (&self.0, msg) {
-            (State::Idle, Message::RequestNext) => Ok(()),
-            (State::Idle, Message::FindIntersect(_)) => Ok(()),
-            (State::Idle, Message::Done) => Ok(()),
-            _ => Err(ServerError::InvalidInbound),
-        }
-    }
+
+
+
+}
+
+    fn assert_agency_is_ours(&self) -> Result<(), ServerError> { unreachable!() 
+
+
+
+
+
+}
+
+    fn assert_agency_is_theirs(&self) -> Result<(), ServerError> { unreachable!() 
+
+
+
+
+
+}
+
+    fn assert_outbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn assert_inbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sends a message to the client
     ///
@@ -123,17 +123,17 @@ where
     ///
     /// Returns an error if the agency is not ours or if the outbound state is
     /// invalid.
-    pub async fn send_message(&mut self, msg: &Message<O>) -> Result<(), ServerError> {
-        self.assert_agency_is_ours()?;
-        self.assert_outbound_state(msg)?;
+    pub async fn send_message(&mut self, msg: &Message<O>) -> Result<(), ServerError> { unreachable!() 
 
-        self.1
-            .send_msg_chunks(msg)
-            .await
-            .map_err(ServerError::Plexer)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Receives the next message from the client.
     ///
@@ -141,15 +141,15 @@ where
     ///
     /// Returns an error if the agency is not theirs or if the inbound state is
     /// invalid.
-    async fn recv_message(&mut self) -> Result<Message<O>, ServerError> {
-        self.assert_agency_is_theirs()?;
+    async fn recv_message(&mut self) -> Result<Message<O>, ServerError> { unreachable!() 
 
-        let msg = self.1.recv_full_msg().await.map_err(ServerError::Plexer)?;
 
-        self.assert_inbound_state(&msg)?;
 
-        Ok(msg)
-    }
+
+
+
+
+}
 
     /// Receive a message from the client when the protocol state is Idle.
     ///
@@ -157,24 +157,24 @@ where
     ///
     /// Returns an error if the agency is not theirs or if the inbound message
     /// is invalid for Idle protocol state.
-    pub async fn recv_while_idle(&mut self) -> Result<Option<ClientRequest>, ServerError> {
-        match self.recv_message().await? {
-            Message::FindIntersect(points) => {
-                self.0 = State::Intersect;
-                Ok(Some(ClientRequest::Intersect(points)))
-            }
-            Message::RequestNext => {
-                self.0 = State::CanAwait;
-                Ok(Some(ClientRequest::RequestNext))
-            }
-            Message::Done => {
-                self.0 = State::Done;
+    pub async fn recv_while_idle(&mut self) -> Result<Option<ClientRequest>, ServerError> { unreachable!() 
 
-                Ok(None)
-            }
-            _ => Err(ServerError::InvalidInbound),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sends an IntersectNotFound message to the client.
     ///
@@ -186,15 +186,15 @@ where
     ///
     /// Returns an error if the message cannot be sent or if it's not valid for
     /// the current state of the server.
-    pub async fn send_intersect_not_found(&mut self, tip: Tip) -> Result<(), ServerError> {
-        debug!("send intersect not found");
+    pub async fn send_intersect_not_found(&mut self, tip: Tip) -> Result<(), ServerError> { unreachable!() 
 
-        let msg = Message::IntersectNotFound(tip);
-        self.send_message(&msg).await?;
-        self.0 = State::Idle;
 
-        Ok(())
-    }
+
+
+
+
+
+}
 
     /// Sends an IntersectFound message to the client.
     ///
@@ -212,15 +212,15 @@ where
         &mut self,
         point: Point,
         tip: Tip,
-    ) -> Result<(), ServerError> {
-        debug!("send intersect found ({point:?}");
+    ) -> Result<(), ServerError> { unreachable!() 
 
-        let msg = Message::IntersectFound(point, tip);
-        self.send_message(&msg).await?;
-        self.0 = State::Idle;
 
-        Ok(())
-    }
+
+
+
+
+
+}
 
     /// Sends a RollForward message to the client.
     ///
@@ -234,15 +234,15 @@ where
     ///
     /// Returns an error if the message cannot be sent or if it's not valid for
     /// the current state of the server.
-    pub async fn send_roll_forward(&mut self, content: O, tip: Tip) -> Result<(), ServerError> {
-        debug!("send roll forward");
+    pub async fn send_roll_forward(&mut self, content: O, tip: Tip) -> Result<(), ServerError> { unreachable!() 
 
-        let msg = Message::RollForward(content, tip);
-        self.send_message(&msg).await?;
-        self.0 = State::Idle;
 
-        Ok(())
-    }
+
+
+
+
+
+}
 
     /// Sends a RollBackward message to the client.
     ///
@@ -255,15 +255,15 @@ where
     ///
     /// Returns an error if the message cannot be sent or if it's not valid for
     /// the current state of the server.
-    pub async fn send_roll_backward(&mut self, point: Point, tip: Tip) -> Result<(), ServerError> {
-        debug!("send roll backward {point:?}");
+    pub async fn send_roll_backward(&mut self, point: Point, tip: Tip) -> Result<(), ServerError> { unreachable!() 
 
-        let msg = Message::RollBackward(point, tip);
-        self.send_message(&msg).await?;
-        self.0 = State::Idle;
 
-        Ok(())
-    }
+
+
+
+
+
+}
 
     /// Sends an AwaitReply message to the client.
     ///
@@ -276,15 +276,15 @@ where
     ///
     /// Returns an error if the message cannot be sent or if it's not valid for
     /// the current state of the server.
-    pub async fn send_await_reply(&mut self) -> Result<(), ServerError> {
-        debug!("send await reply");
+    pub async fn send_await_reply(&mut self) -> Result<(), ServerError> { unreachable!() 
 
-        let msg = Message::AwaitReply;
-        self.send_message(&msg).await?;
-        self.0 = State::MustReply;
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 pub type N2NServer = Server<HeaderContent>;

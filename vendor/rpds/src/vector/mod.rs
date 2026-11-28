@@ -124,17 +124,17 @@ where
         Node::Leaf(Vec::new())
     }
 
-    fn get<F: Fn(usize, usize) -> usize>(&self, index: usize, height: usize, bucket: F) -> &T {
-        let b = bucket(index, height);
+    fn get<F: Fn(usize, usize) -> usize>(&self, index: usize, height: usize, bucket: F) -> &T { unreachable!() 
 
-        match self {
-            Node::Branch(a) => a[b].get(index, height - 1, bucket),
-            Node::Leaf(a) => {
-                debug_assert_eq!(height, 0);
-                a[b].as_ref()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     fn assoc<F: Fn(usize) -> usize>(&mut self, value: T, height: usize, bucket: F) {
         let b = bucket(height);
@@ -173,14 +173,14 @@ where
     }
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.used() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_singleton(&self) -> bool {
-        self.used() == 1
-    }
+    fn is_singleton(&self) -> bool { unreachable!() 
+
+}
 
     fn used(&self) -> usize {
         match self {
@@ -194,25 +194,25 @@ where
     /// This will return `true` if the subtree after drop becomes empty (or it already was empty).
     /// Note that this will prune irrelevant branches, i.e. there will be no branches without
     /// elements under it.
-    fn drop_last(&mut self) -> bool {
-        if self.is_empty() {
-            return true;
-        }
+    fn drop_last(&mut self) -> bool { unreachable!() 
 
-        match self {
-            Node::Leaf(a) => {
-                a.pop();
-            }
 
-            Node::Branch(a) => {
-                if SharedPointer::make_mut(a.last_mut().unwrap()).drop_last() {
-                    a.pop();
-                }
-            }
-        }
 
-        self.is_empty()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone, P> Node<T, P>
@@ -224,19 +224,19 @@ where
         index: usize,
         height: usize,
         bucket: F,
-    ) -> &mut T {
-        let b = bucket(index, height);
+    ) -> &mut T { unreachable!() 
 
-        match *self {
-            Node::Branch(ref mut a) => {
-                SharedPointer::make_mut(&mut a[b]).get_mut(index, height - 1, bucket)
-            }
-            Node::Leaf(ref mut a) => {
-                debug_assert_eq!(height, 0);
-                SharedPointer::make_mut(&mut a[b])
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Clone for Node<T, P>
@@ -270,9 +270,9 @@ mod vector_utils {
 
 impl<T> VectorSync<T> {
     #[must_use]
-    pub fn new_sync() -> VectorSync<T> {
-        Vector::new_with_ptr_kind()
-    }
+    pub fn new_sync() -> VectorSync<T> { unreachable!() 
+
+}
 }
 
 impl<T> Vector<T> {
@@ -300,17 +300,17 @@ where
 
     #[must_use]
     #[inline]
-    pub fn first(&self) -> Option<&T> {
-        self.get(0)
-    }
+    pub fn first(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn last(&self) -> Option<&T> {
-        match self.length {
-            0 => None,
-            n => self.get(n - 1),
-        }
-    }
+    pub fn last(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn height(&self) -> usize {
@@ -326,32 +326,32 @@ where
     }
 
     #[must_use]
-    pub fn get(&self, index: usize) -> Option<&T> {
-        if index >= self.length {
-            None
-        } else {
-            Some(self.root.get(index, self.height(), |index, height| {
-                vector_utils::bucket(self.bits, index, height)
-            }))
-        }
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn set(&self, index: usize, v: T) -> Option<Vector<T, P>> {
-        let mut new_vector = self.clone();
+    pub fn set(&self, index: usize, v: T) -> Option<Vector<T, P>> { unreachable!() 
 
-        if new_vector.set_mut(index, v) { Some(new_vector) } else { None }
-    }
+
+
+}
 
     /// Returns `true` if the operation was successful.
-    pub fn set_mut(&mut self, index: usize, v: T) -> bool {
-        if index >= self.length {
-            false
-        } else {
-            self.assoc(index, v);
-            true
-        }
-    }
+    pub fn set_mut(&mut self, index: usize, v: T) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the given index to v.
     ///
@@ -425,43 +425,43 @@ where
     /// one child.
     ///
     /// The trie must always have a compressed root.
-    fn compress_root(root: &mut Node<T, P>) -> Option<SharedPointer<Node<T, P>, P>> {
-        let singleton = root.is_singleton();
+    fn compress_root(root: &mut Node<T, P>) -> Option<SharedPointer<Node<T, P>, P>> { unreachable!() 
 
-        match root {
-            Node::Leaf(_) => None,
-            Node::Branch(a) if singleton => a.pop(),
-            Node::Branch(_) => None,
-        }
-    }
+
+
+
+
+
+
+}
 
     #[must_use]
-    pub fn drop_last(&self) -> Option<Vector<T, P>> {
-        let mut new_vector = self.clone();
+    pub fn drop_last(&self) -> Option<Vector<T, P>> { unreachable!() 
 
-        if new_vector.drop_last_mut() { Some(new_vector) } else { None }
-    }
 
-    pub fn drop_last_mut(&mut self) -> bool {
-        if self.length > 0 {
-            let new_root = {
-                let root = SharedPointer::make_mut(&mut self.root);
 
-                root.drop_last();
-                self.length -= 1;
+}
 
-                Vector::compress_root(root)
-            };
+    pub fn drop_last_mut(&mut self) -> bool { unreachable!() 
 
-            if let Some(new_root) = new_root {
-                self.root = new_root;
-            }
 
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
     #[inline]
@@ -471,9 +471,9 @@ where
 
     #[must_use]
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     pub fn iter(&self) -> Iter<'_, T, P> {
         self.iter_ptr().map(|v| v.borrow())
@@ -492,19 +492,19 @@ where
     /// Gets a mutable reference to an element. If the element is shared, it will be cloned.
     /// Returns `None` if and only if the given `index` is out of range.
     #[must_use]
-    pub fn get_mut(&mut self, index: usize) -> Option<&mut T> {
-        if index >= self.length {
-            None
-        } else {
-            let height = self.height();
-            let bits = self.bits;
-            Some(
-                SharedPointer::make_mut(&mut self.root).get_mut(index, height, |index, height| {
-                    vector_utils::bucket(bits, index, height)
-                }),
-            )
-        }
-    }
+    pub fn get_mut(&mut self, index: usize) -> Option<&mut T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Index<usize> for Vector<T, P>
@@ -513,27 +513,27 @@ where
 {
     type Output = T;
 
-    fn index(&self, index: usize) -> &T {
-        self.get(index).unwrap_or_else(|| panic!("index out of bounds {index}"))
-    }
+    fn index(&self, index: usize) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Clone, P> IndexMut<usize> for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn index_mut(&mut self, index: usize) -> &mut T {
-        self.get_mut(index).unwrap_or_else(|| panic!("index out of bounds {index}"))
-    }
+    fn index_mut(&mut self, index: usize) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn default() -> Vector<T, P> {
-        Vector::new_with_ptr_kind()
-    }
+    fn default() -> Vector<T, P> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq<U>, U, P, PO> PartialEq<Vector<U, PO>> for Vector<T, P>
@@ -541,9 +541,9 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &Vector<U, PO>) -> bool {
-        self.length == other.length && self.iter().eq(other.iter())
-    }
+    fn eq(&self, other: &Vector<U, PO>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq, P> Eq for Vector<T, P> where P: SharedPointerKind {}
@@ -553,33 +553,33 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn partial_cmp(&self, other: &Vector<U, PO>) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &Vector<U, PO>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, P> Ord for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn cmp(&self, other: &Vector<T, P>) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &Vector<T, P>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Hash, P> Hash for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        // Add the hash of length so that if two collections are added one after the other it doesn't
-        // hash to the same thing as a single collection with the same elements in the same order.
-        self.len().hash(state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        for e in self {
-            e.hash(state);
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Clone for Vector<T, P>
@@ -595,21 +595,21 @@ impl<T: Display, P> Display for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("[")?;
 
-        for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str("]")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> IntoIterator for &'a Vector<T, P>
@@ -619,31 +619,31 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T, P>;
 
-    fn into_iter(self) -> Iter<'a, T, P> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P> FromIterator<T> for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> Vector<T, P> {
-        let mut vector = Vector::new_with_ptr_kind();
-        vector.extend(into_iter);
-        vector
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> Vector<T, P> { unreachable!() 
+
+
+
+}
 }
 
 impl<T, P> Extend<T> for Vector<T, P>
 where
     P: SharedPointerKind,
 {
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        for elem in iter {
-            self.push_back_mut(elem);
-        }
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 pub struct IterPtr<'a, T, P>
@@ -792,21 +792,21 @@ where
         if self.non_empty() { IterPtr::current(self.stack_forward.as_ref().unwrap()) } else { None }
     }
 
-    fn advance_backward(&mut self) {
-        if self.non_empty() {
-            IterPtr::advance(self.stack_backward.as_mut().unwrap(), true);
+    fn advance_backward(&mut self) { unreachable!() 
 
-            self.right_index -= 1;
-        }
-    }
 
-    fn current_backward(&self) -> Option<&'a SharedPointer<T, P>> {
-        if self.non_empty() {
-            IterPtr::current(self.stack_backward.as_ref().unwrap())
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    fn current_backward(&self) -> Option<&'a SharedPointer<T, P>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> Iterator for IterPtr<'a, T, P>
@@ -825,26 +825,26 @@ where
         current
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.right_index - self.left_index;
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        (len, Some(len))
-    }
+
+
+}
 }
 
 impl<'a, T, P> DoubleEndedIterator for IterPtr<'a, T, P>
 where
     P: SharedPointerKind,
 {
-    fn next_back(&mut self) -> Option<&'a SharedPointer<T, P>> {
-        self.init_if_needed(true);
+    fn next_back(&mut self) -> Option<&'a SharedPointer<T, P>> { unreachable!() 
 
-        let current = self.current_backward();
 
-        self.advance_backward();
 
-        current
-    }
+
+
+
+
+}
 }
 
 impl<T, P> ExactSizeIterator for IterPtr<'_, T, P> where P: SharedPointerKind {}
@@ -862,9 +862,9 @@ pub mod serde {
         T: Serialize,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            serializer.collect_seq(self)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P> Deserialize<'de> for Vector<T, P>
@@ -872,10 +872,10 @@ pub mod serde {
         T: Deserialize<'de>,
         P: SharedPointerKind,
     {
-        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Vector<T, P>, D::Error> {
-            deserializer
-                .deserialize_seq(VectorVisitor { _phantom_t: PhantomData, _phantom_p: PhantomData })
-        }
+        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Vector<T, P>, D::Error> { unreachable!() 
+
+
+}
     }
 
     struct VectorVisitor<T, P> {
@@ -890,22 +890,22 @@ pub mod serde {
     {
         type Value = Vector<T, P>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a sequence")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<Vector<T, P>, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let mut vector = Vector::new_with_ptr_kind();
+        { unreachable!() 
 
-            while let Some(value) = seq.next_element()? {
-                vector.push_back_mut(value);
-            }
 
-            Ok(vector)
-        }
+
+
+
+
+
+}
     }
 }
 

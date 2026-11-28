@@ -124,88 +124,88 @@ pub struct PasswordHash<'a> {
 
 impl<'a> PasswordHash<'a> {
     /// Parse a password hash from a string in the PHC string format.
-    pub fn new(s: &'a str) -> Result<Self> {
-        Self::parse(s, Encoding::default())
-    }
+    pub fn new(s: &'a str) -> Result<Self> { unreachable!() 
+
+}
 
     /// Parse a password hash from the given [`Encoding`].
-    pub fn parse(s: &'a str, encoding: Encoding) -> Result<Self> {
-        if s.is_empty() {
-            return Err(Error::PhcStringField);
-        }
+    pub fn parse(s: &'a str, encoding: Encoding) -> Result<Self> { unreachable!() 
 
-        let mut fields = s.split(PASSWORD_HASH_SEPARATOR);
-        let beginning = fields.next().expect("no first field");
 
-        if beginning.chars().next().is_some() {
-            return Err(Error::PhcStringField);
-        }
 
-        let algorithm = fields
-            .next()
-            .ok_or(Error::PhcStringField)
-            .and_then(Ident::try_from)?;
 
-        let mut version = None;
-        let mut params = ParamsString::new();
-        let mut salt = None;
-        let mut hash = None;
 
-        let mut next_field = fields.next();
 
-        if let Some(field) = next_field {
-            // v=<version>
-            if field.starts_with("v=") && !field.contains(params::PARAMS_DELIMITER) {
-                version = Some(Value::new(&field[2..]).and_then(|value| value.decimal())?);
-                next_field = None;
-            }
-        }
 
-        if next_field.is_none() {
-            next_field = fields.next();
-        }
 
-        if let Some(field) = next_field {
-            // <param>=<value>
-            if field.contains(params::PAIR_DELIMITER) {
-                params = field.parse()?;
-                next_field = None;
-            }
-        }
 
-        if next_field.is_none() {
-            next_field = fields.next();
-        }
 
-        if let Some(s) = next_field {
-            salt = Some(s.try_into()?);
-        }
 
-        if let Some(field) = fields.next() {
-            hash = Some(Output::decode(field, encoding)?);
-        }
 
-        if fields.next().is_some() {
-            return Err(Error::PhcStringTrailingData);
-        }
 
-        Ok(Self {
-            algorithm,
-            version,
-            params,
-            salt,
-            hash,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generate a password hash using the supplied algorithm.
     pub fn generate(
         phf: impl PasswordHasher,
         password: impl AsRef<[u8]>,
         salt: impl Into<Salt<'a>>,
-    ) -> Result<Self> {
-        phf.hash_password(password.as_ref(), salt)
-    }
+    ) -> Result<Self> { unreachable!() 
+
+}
 
     /// Verify this password hash using the specified set of supported
     /// [`PasswordHasher`] trait objects.
@@ -213,26 +213,26 @@ impl<'a> PasswordHash<'a> {
         &self,
         phfs: &[&dyn PasswordVerifier],
         password: impl AsRef<[u8]>,
-    ) -> Result<()> {
-        for &phf in phfs {
-            if phf.verify_password(password.as_ref(), self).is_ok() {
-                return Ok(());
-            }
-        }
+    ) -> Result<()> { unreachable!() 
 
-        Err(Error::Password)
-    }
+
+
+
+
+
+
+}
 
     /// Get the [`Encoding`] that this [`PasswordHash`] is serialized with.
-    pub fn encoding(&self) -> Encoding {
-        self.hash.map(|h| h.encoding()).unwrap_or_default()
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Serialize this [`PasswordHash`] as a [`PasswordHashString`].
     #[cfg(feature = "alloc")]
-    pub fn serialize(&self) -> PasswordHashString {
-        self.into()
-    }
+    pub fn serialize(&self) -> PasswordHashString { unreachable!() 
+
+}
 }
 
 // Note: this uses `TryFrom` instead of `FromStr` to support a lifetime on
@@ -240,33 +240,33 @@ impl<'a> PasswordHash<'a> {
 impl<'a> TryFrom<&'a str> for PasswordHash<'a> {
     type Error = Error;
 
-    fn try_from(s: &'a str) -> Result<Self> {
-        Self::new(s)
-    }
+    fn try_from(s: &'a str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Display for PasswordHash<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}{}", PASSWORD_HASH_SEPARATOR, self.algorithm)?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if let Some(version) = self.version {
-            write!(f, "{}v={}", PASSWORD_HASH_SEPARATOR, version)?;
-        }
 
-        if !self.params.is_empty() {
-            write!(f, "{}{}", PASSWORD_HASH_SEPARATOR, self.params)?;
-        }
 
-        if let Some(salt) = &self.salt {
-            write!(f, "{}{}", PASSWORD_HASH_SEPARATOR, salt)?;
 
-            if let Some(hash) = &self.hash {
-                write!(f, "{}{}", PASSWORD_HASH_SEPARATOR, hash)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Serialized [`PasswordHash`].
@@ -288,102 +288,102 @@ pub struct PasswordHashString {
 #[allow(clippy::len_without_is_empty)]
 impl PasswordHashString {
     /// Parse a password hash from a string in the PHC string format.
-    pub fn new(s: &str) -> Result<Self> {
-        Self::parse(s, Encoding::default())
-    }
+    pub fn new(s: &str) -> Result<Self> { unreachable!() 
+
+}
 
     /// Parse a password hash from the given [`Encoding`].
-    pub fn parse(s: &str, encoding: Encoding) -> Result<Self> {
-        Ok(PasswordHash::parse(s, encoding)?.into())
-    }
+    pub fn parse(s: &str, encoding: Encoding) -> Result<Self> { unreachable!() 
+
+}
 
     /// Parse this owned string as a [`PasswordHash`].
-    pub fn password_hash(&self) -> PasswordHash<'_> {
-        PasswordHash::parse(&self.string, self.encoding).expect("malformed password hash")
-    }
+    pub fn password_hash(&self) -> PasswordHash<'_> { unreachable!() 
+
+}
 
     /// Get the [`Encoding`] that this [`PasswordHashString`] is serialized with.
-    pub fn encoding(&self) -> Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Borrow this value as a `str`.
-    pub fn as_str(&self) -> &str {
-        self.string.as_str()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Borrow this value as bytes.
-    pub fn as_bytes(&self) -> &[u8] {
-        self.as_str().as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the length of this value in ASCII characters.
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Password hashing algorithm identifier.
-    pub fn algorithm(&self) -> Ident<'_> {
-        self.password_hash().algorithm
-    }
+    pub fn algorithm(&self) -> Ident<'_> { unreachable!() 
+
+}
 
     /// Optional version field.
-    pub fn version(&self) -> Option<Decimal> {
-        self.password_hash().version
-    }
+    pub fn version(&self) -> Option<Decimal> { unreachable!() 
+
+}
 
     /// Algorithm-specific parameters.
-    pub fn params(&self) -> ParamsString {
-        self.password_hash().params
-    }
+    pub fn params(&self) -> ParamsString { unreachable!() 
+
+}
 
     /// [`Salt`] string for personalizing a password hash output.
-    pub fn salt(&self) -> Option<Salt<'_>> {
-        self.password_hash().salt
-    }
+    pub fn salt(&self) -> Option<Salt<'_>> { unreachable!() 
+
+}
 
     /// Password hashing function [`Output`], a.k.a. hash/digest.
-    pub fn hash(&self) -> Option<Output> {
-        self.password_hash().hash
-    }
+    pub fn hash(&self) -> Option<Output> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl AsRef<str> for PasswordHashString {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<PasswordHash<'_>> for PasswordHashString {
-    fn from(hash: PasswordHash<'_>) -> PasswordHashString {
-        PasswordHashString::from(&hash)
-    }
+    fn from(hash: PasswordHash<'_>) -> PasswordHashString { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<&PasswordHash<'_>> for PasswordHashString {
-    fn from(hash: &PasswordHash<'_>) -> PasswordHashString {
-        PasswordHashString {
-            string: hash.to_string(),
-            encoding: hash.encoding(),
-        }
-    }
+    fn from(hash: &PasswordHash<'_>) -> PasswordHashString { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl FromStr for PasswordHashString {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::new(s)
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl fmt::Display for PasswordHashString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

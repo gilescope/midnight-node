@@ -217,20 +217,20 @@ fn certs_from_webpki() -> RootCertStore {
 }
 
 #[cfg(feature = "_tls-rustls-ring-native-roots")]
-fn certs_from_native_store() -> RootCertStore {
-    let mut root_cert_store = RootCertStore::empty();
+fn certs_from_native_store() -> RootCertStore { unreachable!() 
 
-    let load_results = rustls_native_certs::load_native_certs();
-    for e in load_results.errors {
-        log::warn!("Error loading native certificates: {e:?}");
-    }
-    for cert in load_results.certs {
-        if let Err(e) = root_cert_store.add(cert.into()) {
-            log::warn!("rustls failed to parse native certificate: {e:?}");
-        }
-    }
 
-    root_cert_store
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug)]

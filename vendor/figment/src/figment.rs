@@ -134,9 +134,9 @@ impl Figment {
     /// assert_eq!(figment.metadata().count(), 1);
     /// ```
     #[track_caller]
-    pub fn from<T: Provider>(provider: T) -> Self {
-        Figment::new().merge(provider)
-    }
+    pub fn from<T: Provider>(provider: T) -> Self { unreachable!() 
+
+}
 
     #[track_caller]
     fn provide<T: Provider>(mut self, provider: T, order: Order) -> Self {
@@ -207,9 +207,9 @@ impl Figment {
     /// assert_eq!(new, "value"); // new key added
     /// ```
     #[track_caller]
-    pub fn join<T: Provider>(self, provider: T) -> Self {
-        self.provide(provider, Order::Join)
-    }
+    pub fn join<T: Provider>(self, provider: T) -> Self { unreachable!() 
+
+}
 
     /// Joins `provider` into the current figment while concatenating vectors.
     /// See [conflict resolution](#conflict-resolution) for details.
@@ -248,9 +248,9 @@ impl Figment {
     /// assert_eq!(new, "value"); // new key added
     /// ```
     #[track_caller]
-    pub fn adjoin<T: Provider>(self, provider: T) -> Self {
-        self.provide(provider, Order::Adjoin)
-    }
+    pub fn adjoin<T: Provider>(self, provider: T) -> Self { unreachable!() 
+
+}
 
     /// Merges `provider` into the current figment.
     /// See [conflict resolution](#conflict-resolution) for details.
@@ -330,9 +330,9 @@ impl Figment {
     /// assert_eq!(new, "value"); // new key added
     /// ```
     #[track_caller]
-    pub fn admerge<T: Provider>(self, provider: T) -> Self {
-        self.provide(provider, Order::Admerge)
-    }
+    pub fn admerge<T: Provider>(self, provider: T) -> Self { unreachable!() 
+
+}
 
     /// Sets the profile to extract from to `profile`.
     ///
@@ -344,10 +344,10 @@ impl Figment {
     /// let figment = Figment::new().select("staging");
     /// assert_eq!(figment.profile(), "staging");
     /// ```
-    pub fn select<P: Into<Profile>>(mut self, profile: P) -> Self {
-        self.profile = profile.into();
-        self
-    }
+    pub fn select<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
+
+
+}
 
     /// Merges the selected profile with the default and global profiles.
     fn merged(&self) -> Result<Value> {
@@ -414,26 +414,26 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn focus(&self, key: &str) -> Self {
-        fn try_focus(figment: &Figment, key: &str) -> Result<Map<Profile, Dict>> {
-            let map = figment.value.clone().map_err(|e| e.resolved(figment))?;
-            let new_map = map.into_iter()
-                .filter_map(|(k, v)| {
-                    let focused = Value::Dict(Tag::Default, v).find(key)?;
-                    let dict = focused.into_dict()?;
-                    Some((k, dict))
-                })
-                .collect();
+    pub fn focus(&self, key: &str) -> Self { unreachable!() 
 
-            Ok(new_map)
-        }
 
-        Figment {
-            profile: self.profile.clone(),
-            metadata: self.metadata.clone(),
-            value: try_focus(self, key)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deserializes the collected value into `T`.
     ///
@@ -537,10 +537,10 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn extract_lossy<'a, T: Deserialize<'a>>(&self) -> Result<T> {
-        let value = self.merged()?;
-        T::deserialize(ConfiguredValueDe::<'_, LossyInterpreter>::from(self, &value))
-    }
+    pub fn extract_lossy<'a, T: Deserialize<'a>>(&self) -> Result<T> { unreachable!() 
+
+
+}
 
     /// Deserializes the value at the `key` path in the collected value into
     /// `T`.
@@ -567,11 +567,11 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn extract_inner<'a, T: Deserialize<'a>>(&self, path: &str) -> Result<T> {
-        let value = self.find_value(path)?;
-        let de = ConfiguredValueDe::<'_, DefaultInterpreter>::from(self, &value);
-        T::deserialize(de).map_err(|e| e.with_path(path))
-    }
+    pub fn extract_inner<'a, T: Deserialize<'a>>(&self, path: &str) -> Result<T> { unreachable!() 
+
+
+
+}
 
     /// As [`extract`](Figment::extract_lossy), but interpret numbers and
     /// booleans more flexibly.
@@ -601,11 +601,11 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn extract_inner_lossy<'a, T: Deserialize<'a>>(&self, path: &str) -> Result<T> {
-        let value = self.find_value(path)?;
-        let de = ConfiguredValueDe::<'_, LossyInterpreter>::from(self, &value);
-        T::deserialize(de).map_err(|e| e.with_path(path))
-    }
+    pub fn extract_inner_lossy<'a, T: Deserialize<'a>>(&self, path: &str) -> Result<T> { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator over the metadata for all of the collected values in
     /// the order in which they were added to `self`.
@@ -739,11 +739,11 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn find_value(&self, path: &str) -> Result<Value> {
-        self.merged()?
-            .find(path)
-            .ok_or_else(|| Kind::MissingField(path.to_string().into()).into())
-    }
+    pub fn find_value(&self, path: &str) -> Result<Value> { unreachable!() 
+
+
+
+}
 
     /// Returns `true` if the combined figment evaluates successfully and
     /// contains a value at `path`.
@@ -784,9 +784,9 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn contains(&self, path: &str) -> bool {
-        self.merged().map_or(false, |v| v.find_ref(path).is_some())
-    }
+    pub fn contains(&self, path: &str) -> bool { unreachable!() 
+
+}
 
     /// Finds the metadata for the value at `key` path. See [`Value::find()`]
     /// for details on the syntax for `key`.
@@ -816,9 +816,9 @@ impl Figment {
     ///     Ok(())
     /// });
     /// ```
-    pub fn find_metadata(&self, key: &str) -> Option<&Metadata> {
-        self.metadata.get(&self.find_value(key).ok()?.tag())
-    }
+    pub fn find_metadata(&self, key: &str) -> Option<&Metadata> { unreachable!() 
+
+}
 
     /// Returns the metadata with the given `tag` if this figment contains a
     /// value with said metadata.
@@ -859,19 +859,19 @@ impl Provider for Figment {
 
     fn data(&self) -> Result<Map<Profile, Dict>> { self.value.clone() }
 
-    fn profile(&self) -> Option<Profile> {
-        Some(self.profile.clone())
-    }
+    fn profile(&self) -> Option<Profile> { unreachable!() 
 
-    fn __metadata_map(&self) -> Option<Map<Tag, Metadata>> {
-        Some(self.metadata.clone())
-    }
+}
+
+    fn __metadata_map(&self) -> Option<Map<Tag, Metadata>> { unreachable!() 
+
+}
 }
 
 impl Default for Figment {
-    fn default() -> Self {
-        Figment::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[test]

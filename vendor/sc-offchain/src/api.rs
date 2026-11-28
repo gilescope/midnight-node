@@ -164,27 +164,27 @@ impl From<NetworkState> for OpaqueNetworkState {
 impl TryFrom<OpaqueNetworkState> for NetworkState {
 	type Error = ();
 
-	fn try_from(state: OpaqueNetworkState) -> Result<Self, Self::Error> {
-		let inner_vec = state.peer_id.0;
+	fn try_from(state: OpaqueNetworkState) -> Result<Self, Self::Error> { unreachable!() 
 
-		let bytes: Vec<u8> = Decode::decode(&mut &inner_vec[..]).map_err(|_| ())?;
-		let peer_id = PeerId::from_bytes(&bytes).map_err(|_| ())?;
 
-		let external_addresses: Result<Vec<Multiaddr>, Self::Error> = state
-			.external_addresses
-			.iter()
-			.map(|enc_multiaddr| -> Result<Multiaddr, Self::Error> {
-				let inner_vec = &enc_multiaddr.0;
-				let bytes = <Vec<u8>>::decode(&mut &inner_vec[..]).map_err(|_| ())?;
-				let multiaddr_str = String::from_utf8(bytes).map_err(|_| ())?;
-				let multiaddr = Multiaddr::from_str(&multiaddr_str).map_err(|_| ())?;
-				Ok(multiaddr)
-			})
-			.collect();
-		let external_addresses = external_addresses?;
 
-		Ok(NetworkState { peer_id, external_addresses })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Offchain extensions implementation API

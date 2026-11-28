@@ -21,11 +21,11 @@ impl<T: Send, E> IntoParallelIterator for Result<T, E> {
     type Item = T;
     type Iter = IntoIter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IntoIter {
-            inner: self.ok().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -40,22 +40,22 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Sync, E> IntoParallelIterator for &'a Result<T, E> {
     type Item = &'a T;
     type Iter = Iter<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        Iter {
-            inner: self.as_ref().ok().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -73,11 +73,11 @@ impl<'a, T: Send, E> IntoParallelIterator for &'a mut Result<T, E> {
     type Item = &'a mut T;
     type Iter = IterMut<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IterMut {
-            inner: self.as_mut().ok().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -99,34 +99,34 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = Result<T, E>>,
-    {
-        fn ok<T, E>(saved: &Mutex<Option<E>>) -> impl Fn(Result<T, E>) -> Option<T> + '_ {
-            move |item| match item {
-                Ok(item) => Some(item),
-                Err(error) => {
-                    // We don't need a blocking `lock()`, as anybody
-                    // else holding the lock will also be writing
-                    // `Some(error)`, and then ours is irrelevant.
-                    if let Ok(mut guard) = saved.try_lock() {
-                        if guard.is_none() {
-                            *guard = Some(error);
-                        }
-                    }
-                    None
-                }
-            }
-        }
+    { unreachable!() 
 
-        let saved_error = Mutex::new(None);
-        let collection = par_iter
-            .into_par_iter()
-            .map(ok(&saved_error))
-            .while_some()
-            .collect();
 
-        match saved_error.into_inner().unwrap() {
-            Some(error) => Err(error),
-            None => Ok(collection),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

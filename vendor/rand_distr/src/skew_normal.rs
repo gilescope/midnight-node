@@ -62,14 +62,14 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ScaleTooSmall => {
-                "scale parameter is either non-finite or it is less or equal to zero in skew normal distribution"
-            }
-            Error::BadShape => "shape parameter is non-finite in skew normal distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -89,34 +89,34 @@ where
     /// -   scale (must be finite and larger than zero)
     /// -   shape (must be finite)
     #[inline]
-    pub fn new(location: F, scale: F, shape: F) -> Result<SkewNormal<F>, Error> {
-        if !scale.is_finite() || !(scale > F::zero()) {
-            return Err(Error::ScaleTooSmall);
-        }
-        if !shape.is_finite() {
-            return Err(Error::BadShape);
-        }
-        Ok(SkewNormal {
-            location,
-            scale,
-            shape,
-        })
-    }
+    pub fn new(location: F, scale: F, shape: F) -> Result<SkewNormal<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the location of the distribution.
-    pub fn location(&self) -> F {
-        self.location
-    }
+    pub fn location(&self) -> F { unreachable!() 
+
+}
 
     /// Returns the scale of the distribution.
-    pub fn scale(&self) -> F {
-        self.scale
-    }
+    pub fn scale(&self) -> F { unreachable!() 
+
+}
 
     /// Returns the shape of the distribution.
-    pub fn shape(&self) -> F {
-        self.shape
-    }
+    pub fn shape(&self) -> F { unreachable!() 
+
+}
 }
 
 impl<F> Distribution<F> for SkewNormal<F>
@@ -124,26 +124,26 @@ where
     F: Float,
     StandardNormal: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let linear_map = |x: F| -> F { x * self.scale + self.location };
-        let u_1: F = rng.sample(StandardNormal);
-        if self.shape == F::zero() {
-            linear_map(u_1)
-        } else {
-            let u_2 = rng.sample(StandardNormal);
-            let (u, v) = (u_1.max(u_2), u_1.min(u_2));
-            if self.shape == -F::one() {
-                linear_map(v)
-            } else if self.shape == F::one() {
-                linear_map(u)
-            } else {
-                let normalized = ((F::one() + self.shape) * u + (F::one() - self.shape) * v)
-                    / ((F::one() + self.shape * self.shape).sqrt()
-                        * F::from(core::f64::consts::SQRT_2).unwrap());
-                linear_map(normalized)
-            }
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

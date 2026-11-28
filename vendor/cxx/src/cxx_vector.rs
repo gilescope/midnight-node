@@ -41,46 +41,46 @@ where
     /// Constructs a new heap allocated vector, wrapped by UniquePtr.
     ///
     /// The C++ vector is default constructed.
-    pub fn new() -> UniquePtr<Self> {
-        unsafe { UniquePtr::from_raw(T::__vector_new()) }
-    }
+    pub fn new() -> UniquePtr<Self> { unreachable!() 
+
+}
 
     /// Returns the number of elements in the vector.
     ///
     /// Matches the behavior of C++ [std::vector\<T\>::size][size].
     ///
     /// [size]: https://en.cppreference.com/w/cpp/container/vector/size
-    pub fn len(&self) -> usize {
-        T::__vector_size(self)
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the capacity of the vector.
     ///
     /// Matches the behavior of C++ [std::vector\<T\>::capacity][capacity].
     ///
     /// [capacity]: https://en.cppreference.com/w/cpp/container/vector/capacity
-    pub fn capacity(&self) -> usize {
-        T::__vector_capacity(self)
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the vector contains no elements.
     ///
     /// Matches the behavior of C++ [std::vector\<T\>::empty][empty].
     ///
     /// [empty]: https://en.cppreference.com/w/cpp/container/vector/empty
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a reference to an element at the given position, or `None` if
     /// out of bounds.
-    pub fn get(&self, pos: usize) -> Option<&T> {
-        if pos < self.len() {
-            Some(unsafe { self.get_unchecked(pos) })
-        } else {
-            None
-        }
-    }
+    pub fn get(&self, pos: usize) -> Option<&T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a pinned mutable reference to an element at the given position,
     /// or `None` if out of bounds.
@@ -88,13 +88,13 @@ where
     /// This method cannot be named "get\_mut" due to a conflict with
     /// `Pin::get_mut`.
     #[doc(alias = "get_mut")]
-    pub fn index_mut(self: Pin<&mut Self>, pos: usize) -> Option<Pin<&mut T>> {
-        if pos < self.len() {
-            Some(unsafe { self.index_unchecked_mut(pos) })
-        } else {
-            None
-        }
-    }
+    pub fn index_mut(self: Pin<&mut Self>, pos: usize) -> Option<Pin<&mut T>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a reference to an element without doing bounds checking.
     ///
@@ -106,13 +106,13 @@ where
     /// [std::vector\<T\>::operator\[\] const][operator_at].
     ///
     /// [operator_at]: https://en.cppreference.com/w/cpp/container/vector/operator_at
-    pub unsafe fn get_unchecked(&self, pos: usize) -> &T {
-        let this = ptr::from_ref::<CxxVector<T>>(self).cast_mut();
-        unsafe {
-            let ptr = T::__get_unchecked(this, pos).cast_const();
-            &*ptr
-        }
-    }
+    pub unsafe fn get_unchecked(&self, pos: usize) -> &T { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a pinned mutable reference to an element without doing bounds
     /// checking.
@@ -129,58 +129,58 @@ where
     /// This method cannot be named "get\_unchecked\_mut" due to a conflict with
     /// `Pin::get_unchecked_mut`.
     #[doc(alias = "get_unchecked_mut")]
-    pub unsafe fn index_unchecked_mut(self: Pin<&mut Self>, pos: usize) -> Pin<&mut T> {
-        unsafe {
-            let ptr = T::__get_unchecked(self.get_unchecked_mut(), pos);
-            Pin::new_unchecked(&mut *ptr)
-        }
-    }
+    pub unsafe fn index_unchecked_mut(self: Pin<&mut Self>, pos: usize) -> Pin<&mut T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a slice to the underlying contiguous array of elements.
     pub fn as_slice(&self) -> &[T]
     where
         T: ExternType<Kind = Trivial>,
-    {
-        let len = self.len();
-        if len == 0 {
-            // The slice::from_raw_parts in the other branch requires a nonnull
-            // and properly aligned data ptr. C++ standard does not guarantee
-            // that data() on a vector with size 0 would return a nonnull
-            // pointer or sufficiently aligned pointer, so using it would be
-            // undefined behavior. Create our own empty slice in Rust instead
-            // which upholds the invariants.
-            &[]
-        } else {
-            let this = ptr::from_ref::<CxxVector<T>>(self).cast_mut();
-            let ptr = unsafe { T::__get_unchecked(this, 0) };
-            unsafe { slice::from_raw_parts(ptr, len) }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a slice to the underlying contiguous array of elements by
     /// mutable reference.
     pub fn as_mut_slice(self: Pin<&mut Self>) -> &mut [T]
     where
         T: ExternType<Kind = Trivial>,
-    {
-        let len = self.len();
-        if len == 0 {
-            &mut []
-        } else {
-            let ptr = unsafe { T::__get_unchecked(self.get_unchecked_mut(), 0) };
-            unsafe { slice::from_raw_parts_mut(ptr, len) }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator over elements of type `&T`.
-    pub fn iter(&self) -> Iter<T> {
-        Iter { v: self, index: 0 }
-    }
+    pub fn iter(&self) -> Iter<T> { unreachable!() 
+
+}
 
     /// Returns an iterator over elements of type `Pin<&mut T>`.
-    pub fn iter_mut(self: Pin<&mut Self>) -> IterMut<T> {
-        IterMut { v: self, index: 0 }
-    }
+    pub fn iter_mut(self: Pin<&mut Self>) -> IterMut<T> { unreachable!() 
+
+}
 
     /// Appends an element to the back of the vector.
     ///
@@ -190,30 +190,30 @@ where
     pub fn push(self: Pin<&mut Self>, value: T)
     where
         T: ExternType<Kind = Trivial>,
-    {
-        let mut value = ManuallyDrop::new(value);
-        unsafe {
-            // C++ calls move constructor followed by destructor on `value`.
-            T::__push_back(self, &mut value);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Removes the last element from a vector and returns it, or `None` if the
     /// vector is empty.
     pub fn pop(self: Pin<&mut Self>) -> Option<T>
     where
         T: ExternType<Kind = Trivial>,
-    {
-        if self.is_empty() {
-            None
-        } else {
-            let mut value = MaybeUninit::uninit();
-            Some(unsafe {
-                T::__pop_back(self, &mut value);
-                value.assume_init()
-            })
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensures that this vector's capacity is at least `additional` elements
     /// larger than its length.
@@ -236,13 +236,13 @@ where
     /// move-constructible in C++.
     ///
     /// [reserve]: https://en.cppreference.com/w/cpp/container/vector/reserve.html
-    pub fn reserve(self: Pin<&mut Self>, additional: usize) {
-        let new_cap = self
-            .len()
-            .checked_add(additional)
-            .expect("CxxVector capacity overflow");
-        unsafe { T::__reserve(self, new_cap) }
-    }
+    pub fn reserve(self: Pin<&mut Self>, additional: usize) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Extend<T> for Pin<&mut CxxVector<T>>
@@ -252,13 +252,13 @@ where
     fn extend<I>(&mut self, iter: I)
     where
         I: IntoIterator<Item = T>,
-    {
-        let iter = iter.into_iter();
-        self.as_mut().reserve(iter.size_hint().0);
-        for element in iter {
-            self.as_mut().push(element);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Iterator over elements of a `CxxVector` by shared reference.
@@ -276,9 +276,9 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T> Iterator for Iter<'a, T>
@@ -287,25 +287,25 @@ where
 {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = self.v.get(self.index)?;
-        self.index += 1;
-        Some(next)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for Iter<'a, T>
 where
     T: VectorElement,
 {
-    fn len(&self) -> usize {
-        self.v.len() - self.index
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for Iter<'a, T> where T: VectorElement {}
@@ -325,9 +325,9 @@ where
     type Item = Pin<&'a mut T>;
     type IntoIter = IterMut<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T> Iterator for IterMut<'a, T>
@@ -336,30 +336,30 @@ where
 {
     type Item = Pin<&'a mut T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = self.v.as_mut().index_mut(self.index)?;
-        self.index += 1;
-        // Extend lifetime to allow simultaneous holding of nonoverlapping
-        // elements, analogous to slice::split_first_mut.
-        unsafe {
-            let ptr = ptr::from_mut::<T>(Pin::into_inner_unchecked(next));
-            Some(Pin::new_unchecked(&mut *ptr))
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for IterMut<'a, T>
 where
     T: VectorElement,
 {
-    fn len(&self) -> usize {
-        self.v.len() - self.index
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T> FusedIterator for IterMut<'a, T> where T: VectorElement {}
@@ -368,9 +368,9 @@ impl<T> Debug for CxxVector<T>
 where
     T: VectorElement + Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.debug_list().entries(self).finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Trait bound for types which may be used as the `T` inside of a
@@ -419,21 +419,21 @@ pub unsafe trait VectorElement: Sized {
     #[doc(hidden)]
     unsafe fn __reserve(v: Pin<&mut CxxVector<Self>>, new_cap: usize);
     #[doc(hidden)]
-    unsafe fn __push_back(v: Pin<&mut CxxVector<Self>>, value: &mut ManuallyDrop<Self>) {
-        // Opaque C type vector elements do not get this method because they can
-        // never exist by value on the Rust side of the bridge.
-        let _ = v;
-        let _ = value;
-        unreachable!()
-    }
+    unsafe fn __push_back(v: Pin<&mut CxxVector<Self>>, value: &mut ManuallyDrop<Self>) { unreachable!() 
+
+
+
+
+
+}
     #[doc(hidden)]
-    unsafe fn __pop_back(v: Pin<&mut CxxVector<Self>>, out: &mut MaybeUninit<Self>) {
-        // Opaque C type vector elements do not get this method because they can
-        // never exist by value on the Rust side of the bridge.
-        let _ = v;
-        let _ = out;
-        unreachable!()
-    }
+    unsafe fn __pop_back(v: Pin<&mut CxxVector<Self>>, out: &mut MaybeUninit<Self>) { unreachable!() 
+
+
+
+
+
+}
     #[doc(hidden)]
     fn __unique_ptr_null() -> MaybeUninit<*mut c_void>;
     #[doc(hidden)]

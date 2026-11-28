@@ -16,8 +16,8 @@ pub fn new_connection() -> io::Result<(
     Connection<RouteNetlinkMessage>,
     Handle,
     UnboundedReceiver<(NetlinkMessage<RouteNetlinkMessage>, SocketAddr)>,
-)> {
-    new_connection_with_socket()
+)> { unreachable!() 
+
 }
 
 /// Equal to `ip monitor` command
@@ -29,8 +29,8 @@ pub fn new_multicast_connection(
     Connection<RouteNetlinkMessage>,
     Handle,
     UnboundedReceiver<(NetlinkMessage<RouteNetlinkMessage>, SocketAddr)>,
-)> {
-    new_multicast_connection_with_socket(groups)
+)> { unreachable!() 
+
 }
 
 #[allow(clippy::type_complexity)]
@@ -58,26 +58,26 @@ pub fn new_multicast_connection_with_socket<S>(
 )>
 where
     S: AsyncSocket,
-{
-    let (mut conn, handle, messages) =
-        netlink_proto::new_connection_with_socket::<RouteNetlinkMessage, S>(
-            NETLINK_ROUTE,
-        )?;
-    let mut all_groups: u32 = 0;
-    for group in groups.iter().filter(|g| !g.need_via_add_membership()) {
-        all_groups |= 1 << (*group as u32 - 1);
-    }
+{ unreachable!() 
 
-    let addr = SocketAddr::new(0, all_groups);
-    conn.socket_mut().socket_mut().bind(&addr)?;
 
-    for group in groups.iter().filter(|g| g.need_via_add_membership()) {
-        conn.socket_mut()
-            .socket_mut()
-            .add_membership(*group as u32)?;
-    }
 
-    Ok((conn, Handle::new(handle), messages))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::type_complexity)]
@@ -90,8 +90,8 @@ pub fn from_socket<S>(
 )
 where
     S: AsyncSocket,
-{
-    let (conn, handle, messages) =
-        netlink_proto::from_socket_with_codec(socket);
-    (conn, Handle::new(handle), messages)
+{ unreachable!() 
+
+
+
 }

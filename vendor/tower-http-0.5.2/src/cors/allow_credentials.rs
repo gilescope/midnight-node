@@ -21,9 +21,9 @@ impl AllowCredentials {
     /// See [`CorsLayer::allow_credentials`] for more details.
     ///
     /// [`CorsLayer::allow_credentials`]: super::CorsLayer::allow_credentials
-    pub fn yes() -> Self {
-        Self(AllowCredentialsInner::Yes)
-    }
+    pub fn yes() -> Self { unreachable!() 
+
+}
 
     /// Allow credentials for some requests, based on a given predicate
     ///
@@ -35,9 +35,9 @@ impl AllowCredentials {
     pub fn predicate<F>(f: F) -> Self
     where
         F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    {
-        Self(AllowCredentialsInner::Predicate(Arc::new(f)))
-    }
+    { unreachable!() 
+
+}
 
     pub(super) fn is_true(&self) -> bool {
         matches!(&self.0, AllowCredentialsInner::Yes)
@@ -62,22 +62,22 @@ impl AllowCredentials {
 }
 
 impl From<bool> for AllowCredentials {
-    fn from(v: bool) -> Self {
-        match v {
-            true => Self(AllowCredentialsInner::Yes),
-            false => Self(AllowCredentialsInner::No),
-        }
-    }
+    fn from(v: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for AllowCredentials {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.0 {
-            AllowCredentialsInner::Yes => f.debug_tuple("Yes").finish(),
-            AllowCredentialsInner::No => f.debug_tuple("No").finish(),
-            AllowCredentialsInner::Predicate(_) => f.debug_tuple("Predicate").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]

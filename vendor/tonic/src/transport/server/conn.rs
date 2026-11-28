@@ -75,25 +75,25 @@ pub struct TcpConnectInfo {
 
 impl TcpConnectInfo {
     /// Return the local address the IO resource is connected.
-    pub fn local_addr(&self) -> Option<SocketAddr> {
-        self.local_addr
-    }
+    pub fn local_addr(&self) -> Option<SocketAddr> { unreachable!() 
+
+}
 
     /// Return the remote address the IO resource is connected too.
-    pub fn remote_addr(&self) -> Option<SocketAddr> {
-        self.remote_addr
-    }
+    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
+
+}
 }
 
 impl Connected for TcpStream {
     type ConnectInfo = TcpConnectInfo;
 
-    fn connect_info(&self) -> Self::ConnectInfo {
-        TcpConnectInfo {
-            local_addr: self.local_addr().ok(),
-            remote_addr: self.peer_addr().ok(),
-        }
-    }
+    fn connect_info(&self) -> Self::ConnectInfo { unreachable!() 
+
+
+
+
+}
 }
 
 impl Connected for tokio::io::DuplexStream {
@@ -109,16 +109,16 @@ where
 {
     type ConnectInfo = TlsConnectInfo<T::ConnectInfo>;
 
-    fn connect_info(&self) -> Self::ConnectInfo {
-        let (inner, session) = self.get_ref();
-        let inner = inner.connect_info();
+    fn connect_info(&self) -> Self::ConnectInfo { unreachable!() 
 
-        let certs = session
-            .peer_certificates()
-            .map(|certs| certs.to_owned().into());
 
-        TlsConnectInfo { inner, certs }
-    }
+
+
+
+
+
+
+}
 }
 
 /// Connection info for TLS streams.
@@ -138,17 +138,17 @@ pub struct TlsConnectInfo<T> {
 #[cfg(feature = "tls-connect-info")]
 impl<T> TlsConnectInfo<T> {
     /// Get a reference to the underlying connection info.
-    pub fn get_ref(&self) -> &T {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the underlying connection info.
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Return the set of connected peer TLS certificates.
-    pub fn peer_certs(&self) -> Option<Arc<Vec<CertificateDer<'static>>>> {
-        self.certs.clone()
-    }
+    pub fn peer_certs(&self) -> Option<Arc<Vec<CertificateDer<'static>>>> { unreachable!() 
+
+}
 }

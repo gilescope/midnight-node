@@ -135,9 +135,9 @@ impl<T> SyncWrapper<T> {
     ///     }
     /// }
     /// ```
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        unsafe { Pin::map_unchecked_mut(self, |this| &mut this.0) }
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Consumes this mutex, returning the underlying data.
     ///
@@ -157,9 +157,9 @@ impl<T> SyncWrapper<T> {
     /// let mut mutex = SyncWrapper::new(42);
     /// assert_eq!(mutex.into_inner(), 42);
     /// ```
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 // this is safe because the only operations permitted on this data structure require exclusive
@@ -167,21 +167,21 @@ impl<T> SyncWrapper<T> {
 unsafe impl<T> Sync for SyncWrapper<T> {}
 
 impl<T> Debug for SyncWrapper<T> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.pad("SyncWrapper")
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Default> Default for SyncWrapper<T> {
-    fn default() -> Self {
-        Self::new(T::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for SyncWrapper<T> {
-    fn from(value: T) -> Self {
-        Self::new(value)
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 /// `Future` which is `Sync`.
@@ -198,24 +198,24 @@ pub struct SyncFuture<F> {
     inner: SyncWrapper<F>
 }
 impl <F: Future> SyncFuture<F> {
-    pub fn new(inner: F) -> Self {
-        Self { inner: SyncWrapper::new(inner) }
-    }
-    pub fn into_inner(self) -> F {
-        self.inner.into_inner()
-    }
+    pub fn new(inner: F) -> Self { unreachable!() 
+
+}
+    pub fn into_inner(self) -> F { unreachable!() 
+
+}
 }
 impl <F: Future> Future for SyncFuture<F> {
     type Output = F::Output;
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let inner = unsafe { self.map_unchecked_mut(|x| x.inner.get_mut()) };
-        inner.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 impl<T> Debug for SyncFuture<T> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.pad("SyncFuture")
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// `Stream` which is `Sync`.
@@ -238,9 +238,9 @@ impl <S: futures_core::Stream> SyncStream<S> {
     pub fn new(inner: S) -> Self {
         Self { inner: SyncWrapper::new(inner) }
     }
-    pub fn into_inner(self) -> S {
-        self.inner.into_inner()
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 #[cfg(feature = "futures")]
 impl <S: futures_core::Stream> futures_core::Stream for SyncStream<S> {
@@ -252,7 +252,7 @@ impl <S: futures_core::Stream> futures_core::Stream for SyncStream<S> {
 }
 #[cfg(feature = "futures")]
 impl<T> Debug for SyncStream<T> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.pad("SyncStream")
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

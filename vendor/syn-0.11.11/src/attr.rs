@@ -11,9 +11,9 @@ pub struct Attribute {
 }
 
 impl Attribute {
-    pub fn name(&self) -> &str {
-        self.value.name()
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Distinguishes between Attributes that decorate items and Attributes that
@@ -54,13 +54,13 @@ impl MetaItem {
     ///
     /// E.g. `test` as in `#[test]`, `derive` as in `#[derive(..)]`, and
     /// `feature` as in `#[feature = "foo"]`.
-    pub fn name(&self) -> &str {
-        match *self {
-            MetaItem::Word(ref name) |
-            MetaItem::List(ref name, _) |
-            MetaItem::NameValue(ref name, _) => name.as_ref(),
-        }
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Possible values inside of compile-time attribute lists.
@@ -98,12 +98,12 @@ impl<'a, T> FilterAttrs<'a> for T
         self.into_iter().filter(is_outer)
     }
 
-    fn inner(self) -> Self::Ret {
-        fn is_inner(attr: &&Attribute) -> bool {
-            attr.style == AttrStyle::Inner
-        }
-        self.into_iter().filter(is_inner)
-    }
+    fn inner(self) -> Self::Ret { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "parsing")]

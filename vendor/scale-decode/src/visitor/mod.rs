@@ -339,21 +339,21 @@ pub enum DecodeAsTypeResult<V, R> {
 impl<V, R> DecodeAsTypeResult<V, R> {
     /// If we have a [`DecodeAsTypeResult::Decoded`], the function provided will
     /// map this decoded result to whatever it returns.
-    pub fn map_decoded<T, F: FnOnce(R) -> T>(self, f: F) -> DecodeAsTypeResult<V, T> {
-        match self {
-            DecodeAsTypeResult::Skipped(s) => DecodeAsTypeResult::Skipped(s),
-            DecodeAsTypeResult::Decoded(r) => DecodeAsTypeResult::Decoded(f(r)),
-        }
-    }
+    pub fn map_decoded<T, F: FnOnce(R) -> T>(self, f: F) -> DecodeAsTypeResult<V, T> { unreachable!() 
+
+
+
+
+}
 
     /// If we have a [`DecodeAsTypeResult::Skipped`], the function provided will
     /// map this skipped value to whatever it returns.
-    pub fn map_skipped<T, F: FnOnce(V) -> T>(self, f: F) -> DecodeAsTypeResult<T, R> {
-        match self {
-            DecodeAsTypeResult::Skipped(s) => DecodeAsTypeResult::Skipped(f(s)),
-            DecodeAsTypeResult::Decoded(r) => DecodeAsTypeResult::Decoded(r),
-        }
-    }
+    pub fn map_skipped<T, F: FnOnce(V) -> T>(self, f: F) -> DecodeAsTypeResult<T, R> { unreachable!() 
+
+
+
+
+}
 }
 
 /// This is implemented for visitor related types which have a `decode_item` method,
@@ -370,9 +370,9 @@ pub trait DecodeItemIterator<'scale, 'resolver, R: TypeResolver> {
 pub struct IgnoreVisitor<R>(PhantomData<R>);
 
 impl<R> Default for IgnoreVisitor<R> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<R> IgnoreVisitor<R> {
@@ -419,10 +419,10 @@ where
         input: &mut &'scale [u8],
         type_id: TypeIdFor<Self>,
         types: &'resolver Self::TypeResolver,
-    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'resolver>, Self::Error>> {
-        let res = decode_with_visitor(input, type_id, types, self.0).map_err(Into::into);
-        DecodeAsTypeResult::Decoded(res)
-    }
+    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'resolver>, Self::Error>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

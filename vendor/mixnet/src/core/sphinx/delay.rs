@@ -38,31 +38,31 @@ pub struct Delay(f64);
 
 impl Delay {
 	/// Returns a delay of zero time.
-	pub fn zero() -> Self {
-		Self(0.0)
-	}
+	pub fn zero() -> Self { unreachable!() 
+
+}
 
 	/// Returns a random delay sampled from an exponential distribution with mean 1. `seed`
 	/// provides the entropy.
-	pub fn exp(seed: &DelaySeed) -> Self {
-		// The algorithm for sampling from an exponential distribution consumes a variable amount
-		// of random data; possibly more random data than is in seed. So it is not sufficient to
-		// just use the random data in seed directly; we really do need to seed an RNG with it.
-		let mut double_seed = [0; 32];
-		*array_mut_ref![double_seed, 0, 16] = *seed;
-		*array_mut_ref![double_seed, 16, 16] = *seed;
-		let mut rng = ChaChaRng::from_seed(double_seed);
-		let delay: f64 = rng.sample(rand_distr::Exp1);
-		// Cap at 10x the mean; this is about the 99.995th percentile. This avoids potential panics
-		// in to_duration() due to overflow.
-		Self(delay.min(10.0))
-	}
+	pub fn exp(seed: &DelaySeed) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Convert the unitless delay into a [`Duration`] by multiplying by `unit`. For delays
 	/// calculated by different parties to match, they must all agree on `unit`!
-	pub fn to_duration(self, unit: Duration) -> Duration {
-		unit.mul_f64(self.0)
-	}
+	pub fn to_duration(self, unit: Duration) -> Duration { unreachable!() 
+
+}
 }
 
 // Delays are never NaN
@@ -70,23 +70,23 @@ impl Eq for Delay {}
 
 #[allow(clippy::derive_ord_xor_partial_ord)]
 impl Ord for Delay {
-	fn cmp(&self, other: &Self) -> Ordering {
-		self.partial_cmp(other).expect("Delays are never NaN")
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Add for Delay {
 	type Output = Self;
 
-	fn add(self, other: Self) -> Self {
-		Self(self.0 + other.0)
-	}
+	fn add(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl AddAssign for Delay {
-	fn add_assign(&mut self, other: Self) {
-		self.0 += other.0;
-	}
+	fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -116,11 +116,11 @@ pub fn encode_into_slice<E: enc::Encode, C: Config>(
     val: E,
     dst: &mut [u8],
     config: C,
-) -> Result<usize, error::EncodeError> {
-    let writer = enc::write::SliceWriter::new(dst);
-    let mut encoder = enc::EncoderImpl::<_, C>::new(writer, config);
-    val.encode(&mut encoder)?;
-    Ok(encoder.into_writer().bytes_written())
+) -> Result<usize, error::EncodeError> { unreachable!() 
+
+
+
+
 }
 
 /// Encode the given value into a custom [Writer].
@@ -132,10 +132,10 @@ pub fn encode_into_writer<E: enc::Encode, W: Writer, C: Config>(
     val: E,
     writer: W,
     config: C,
-) -> Result<(), error::EncodeError> {
-    let mut encoder = enc::EncoderImpl::<_, C>::new(writer, config);
-    val.encode(&mut encoder)?;
-    Ok(())
+) -> Result<(), error::EncodeError> { unreachable!() 
+
+
+
 }
 
 /// Attempt to decode a given type `D` from the given slice. Returns the decoded output and the amount of bytes read.
@@ -148,8 +148,8 @@ pub fn encode_into_writer<E: enc::Encode, W: Writer, C: Config>(
 pub fn decode_from_slice<D: de::Decode<()>, C: Config>(
     src: &[u8],
     config: C,
-) -> Result<(D, usize), error::DecodeError> {
-    decode_from_slice_with_context(src, config, ())
+) -> Result<(D, usize), error::DecodeError> { unreachable!() 
+
 }
 
 /// Attempt to decode a given type `D` from the given slice with `Context`. Returns the decoded output and the amount of bytes read.
@@ -163,12 +163,12 @@ pub fn decode_from_slice_with_context<Context, D: de::Decode<Context>, C: Config
     src: &[u8],
     config: C,
     context: Context,
-) -> Result<(D, usize), error::DecodeError> {
-    let reader = de::read::SliceReader::new(src);
-    let mut decoder = de::DecoderImpl::<_, C, Context>::new(reader, config, context);
-    let result = D::decode(&mut decoder)?;
-    let bytes_read = src.len() - decoder.reader().slice.len();
-    Ok((result, bytes_read))
+) -> Result<(D, usize), error::DecodeError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Attempt to decode a given type `D` from the given slice. Returns the decoded output and the amount of bytes read.
@@ -179,8 +179,8 @@ pub fn decode_from_slice_with_context<Context, D: de::Decode<Context>, C: Config
 pub fn borrow_decode_from_slice<'a, D: de::BorrowDecode<'a, ()>, C: Config>(
     src: &'a [u8],
     config: C,
-) -> Result<(D, usize), error::DecodeError> {
-    borrow_decode_from_slice_with_context(src, config, ())
+) -> Result<(D, usize), error::DecodeError> { unreachable!() 
+
 }
 
 /// Attempt to decode a given type `D` from the given slice with `Context`. Returns the decoded output and the amount of bytes read.
@@ -197,12 +197,12 @@ pub fn borrow_decode_from_slice_with_context<
     src: &'a [u8],
     config: C,
     context: Context,
-) -> Result<(D, usize), error::DecodeError> {
-    let reader = de::read::SliceReader::new(src);
-    let mut decoder = de::DecoderImpl::<_, C, Context>::new(reader, config, context);
-    let result = D::borrow_decode(&mut decoder)?;
-    let bytes_read = src.len() - decoder.reader().slice.len();
-    Ok((result, bytes_read))
+) -> Result<(D, usize), error::DecodeError> { unreachable!() 
+
+
+
+
+
 }
 
 /// Attempt to decode a given type `D` from the given [Reader].
@@ -213,9 +213,9 @@ pub fn borrow_decode_from_slice_with_context<
 pub fn decode_from_reader<D: de::Decode<()>, R: Reader, C: Config>(
     reader: R,
     config: C,
-) -> Result<D, error::DecodeError> {
-    let mut decoder = de::DecoderImpl::<_, C, ()>::new(reader, config, ());
-    D::decode(&mut decoder)
+) -> Result<D, error::DecodeError> { unreachable!() 
+
+
 }
 
 // TODO: Currently our doctests fail when trying to include the specs because the specs depend on `derive` and `alloc`.

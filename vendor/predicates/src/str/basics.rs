@@ -19,28 +19,28 @@ use crate::Predicate;
 pub struct IsEmptyPredicate {}
 
 impl Predicate<str> for IsEmptyPredicate {
-    fn eval(&self, variable: &str) -> bool {
-        variable.is_empty()
-    }
+    fn eval(&self, variable: &str) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-            .map(|case| case.add_product(reflection::Product::new("var", variable.to_owned())))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+}
 }
 
 impl reflection::PredicateReflection for IsEmptyPredicate {}
 
 impl fmt::Display for IsEmptyPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}.{}()",
-            palette.var("var"),
-            palette.description("is_empty"),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures a str is empty
@@ -54,8 +54,8 @@ impl fmt::Display for IsEmptyPredicate {
 /// assert_eq!(true, predicate_fn.eval(""));
 /// assert_eq!(false, predicate_fn.eval("Food World"));
 /// ```
-pub fn is_empty() -> IsEmptyPredicate {
-    IsEmptyPredicate {}
+pub fn is_empty() -> IsEmptyPredicate { unreachable!() 
+
 }
 
 /// Predicate checks start of str
@@ -67,29 +67,29 @@ pub struct StartsWithPredicate {
 }
 
 impl Predicate<str> for StartsWithPredicate {
-    fn eval(&self, variable: &str) -> bool {
-        variable.starts_with(&self.pattern)
-    }
+    fn eval(&self, variable: &str) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-            .map(|case| case.add_product(reflection::Product::new("var", variable.to_owned())))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+}
 }
 
 impl reflection::PredicateReflection for StartsWithPredicate {}
 
 impl fmt::Display for StartsWithPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}.{}({:?})",
-            palette.var("var"),
-            palette.description("starts_with"),
-            self.pattern
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures a str starts with `pattern`
@@ -106,10 +106,10 @@ impl fmt::Display for StartsWithPredicate {
 pub fn starts_with<P>(pattern: P) -> StartsWithPredicate
 where
     P: Into<String>,
-{
-    StartsWithPredicate {
-        pattern: pattern.into(),
-    }
+{ unreachable!() 
+
+
+
 }
 
 /// Predicate checks end of str
@@ -121,29 +121,29 @@ pub struct EndsWithPredicate {
 }
 
 impl Predicate<str> for EndsWithPredicate {
-    fn eval(&self, variable: &str) -> bool {
-        variable.ends_with(&self.pattern)
-    }
+    fn eval(&self, variable: &str) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-            .map(|case| case.add_product(reflection::Product::new("var", variable.to_owned())))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+}
 }
 
 impl reflection::PredicateReflection for EndsWithPredicate {}
 
 impl fmt::Display for EndsWithPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}.{}({:?})",
-            palette.var("var"),
-            palette.description("ends_with"),
-            self.pattern
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures a str ends with `pattern`
@@ -160,10 +160,10 @@ impl fmt::Display for EndsWithPredicate {
 pub fn ends_with<P>(pattern: P) -> EndsWithPredicate
 where
     P: Into<String>,
-{
-    EndsWithPredicate {
-        pattern: pattern.into(),
-    }
+{ unreachable!() 
+
+
+
 }
 
 /// Predicate that checks for patterns.
@@ -186,38 +186,38 @@ impl ContainsPredicate {
     /// assert_eq!(true, predicate_fn.eval("One Two Three Two One"));
     /// assert_eq!(false, predicate_fn.eval("One Two Three"));
     /// ```
-    pub fn count(self, count: usize) -> MatchesPredicate {
-        MatchesPredicate {
-            pattern: self.pattern,
-            count,
-        }
-    }
+    pub fn count(self, count: usize) -> MatchesPredicate { unreachable!() 
+
+
+
+
+}
 }
 
 impl Predicate<str> for ContainsPredicate {
-    fn eval(&self, variable: &str) -> bool {
-        variable.contains(&self.pattern)
-    }
+    fn eval(&self, variable: &str) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-            .map(|case| case.add_product(reflection::Product::new("var", variable.to_owned())))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+}
 }
 
 impl reflection::PredicateReflection for ContainsPredicate {}
 
 impl fmt::Display for ContainsPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}.{}({})",
-            palette.var("var"),
-            palette.description("contains"),
-            palette.expected(&self.pattern),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Predicate that checks for repeated patterns.
@@ -230,43 +230,43 @@ pub struct MatchesPredicate {
 }
 
 impl Predicate<str> for MatchesPredicate {
-    fn eval(&self, variable: &str) -> bool {
-        variable.matches(&self.pattern).count() == self.count
-    }
+    fn eval(&self, variable: &str) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> {
-        let actual_count = variable.matches(&self.pattern).count();
-        let result = self.count == actual_count;
-        if result == expected {
-            Some(
-                reflection::Case::new(Some(self), result)
-                    .add_product(reflection::Product::new("var", variable.to_owned()))
-                    .add_product(reflection::Product::new("actual count", actual_count)),
-            )
-        } else {
-            None
-        }
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &str) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl reflection::PredicateReflection for MatchesPredicate {
-    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> {
-        let params = vec![reflection::Parameter::new("count", &self.count)];
-        Box::new(params.into_iter())
-    }
+    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for MatchesPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}.{}({})",
-            palette.var("var"),
-            palette.description("contains"),
-            palette.expected(&self.pattern),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures a str contains `pattern`
@@ -283,8 +283,8 @@ impl fmt::Display for MatchesPredicate {
 pub fn contains<P>(pattern: P) -> ContainsPredicate
 where
     P: Into<String>,
-{
-    ContainsPredicate {
-        pattern: pattern.into(),
-    }
+{ unreachable!() 
+
+
+
 }

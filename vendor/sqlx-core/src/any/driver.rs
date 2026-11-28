@@ -76,19 +76,19 @@ impl AnyDriver {
         }
     }
 
-    pub fn get_migrate_database(&self) -> crate::Result<&AnyMigrateDatabase> {
-        self.migrate_database.as_ref()
-            .ok_or_else(|| Error::Configuration(format!("{} driver does not support migrations or the `migrate` feature was not enabled for it", self.name).into()))
-    }
+    pub fn get_migrate_database(&self) -> crate::Result<&AnyMigrateDatabase> { unreachable!() 
+
+
+}
 }
 
 impl Debug for AnyDriver {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("AnyDriver")
-            .field("name", &self.name)
-            .field("url_schemes", &self.url_schemes)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct AnyMigrateDatabase {
@@ -99,21 +99,21 @@ pub struct AnyMigrateDatabase {
 }
 
 impl AnyMigrateDatabase {
-    pub fn create_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> {
-        (self.create_database)(url)
-    }
+    pub fn create_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
 
-    pub fn database_exists<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<bool>> {
-        (self.database_exists)(url)
-    }
+}
 
-    pub fn drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> {
-        (self.drop_database)(url)
-    }
+    pub fn database_exists<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<bool>> { unreachable!() 
 
-    pub fn force_drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> {
-        (self.force_drop_database)(url)
-    }
+}
+
+    pub fn drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
+
+}
+
+    pub fn force_drop_database<'a>(&self, url: &'a str) -> BoxFuture<'a, crate::Result<()>> { unreachable!() 
+
+}
 }
 
 /// Install the list of drivers for [`AnyConnection`] to use.
@@ -124,27 +124,27 @@ impl AnyMigrateDatabase {
 /// If called more than once.
 pub fn install_drivers(
     drivers: &'static [AnyDriver],
-) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> {
-    DRIVERS
-        .set(drivers)
-        .map_err(|_| "drivers already installed".into())
+) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> { unreachable!() 
+
+
+
 }
 
-pub(crate) fn from_url_str(url: &str) -> crate::Result<&'static AnyDriver> {
-    from_url(&url.parse().map_err(Error::config)?)
+pub(crate) fn from_url_str(url: &str) -> crate::Result<&'static AnyDriver> { unreachable!() 
+
 }
 
-pub(crate) fn from_url(url: &Url) -> crate::Result<&'static AnyDriver> {
-    let scheme = url.scheme();
+pub(crate) fn from_url(url: &Url) -> crate::Result<&'static AnyDriver> { unreachable!() 
 
-    let drivers: &[AnyDriver] = DRIVERS
-        .get()
-        .expect("No drivers installed. Please see the documentation in `sqlx::any` for details.");
 
-    drivers
-        .iter()
-        .find(|driver| driver.url_schemes.contains(&url.scheme()))
-        .ok_or_else(|| {
-            Error::Configuration(format!("no driver found for URL scheme {scheme:?}").into())
-        })
+
+
+
+
+
+
+
+
+
+
 }

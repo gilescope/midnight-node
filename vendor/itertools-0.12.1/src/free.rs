@@ -42,8 +42,8 @@ pub fn intersperse<I>(iterable: I, element: I::Item) -> Intersperse<I::IntoIter>
 where
     I: IntoIterator,
     <I as IntoIterator>::Item: Clone,
-{
-    Itertools::intersperse(iterable.into_iter(), element)
+{ unreachable!() 
+
 }
 
 /// Iterate `iterable` with a particular value created by a function inserted
@@ -62,8 +62,8 @@ pub fn intersperse_with<I, F>(iterable: I, element: F) -> IntersperseWith<I::Int
 where
     I: IntoIterator,
     F: FnMut() -> I::Item,
-{
-    Itertools::intersperse_with(iterable.into_iter(), element)
+{ unreachable!() 
+
 }
 
 /// Iterate `iterable` with a running index.
@@ -80,8 +80,8 @@ where
 pub fn enumerate<I>(iterable: I) -> iter::Enumerate<I::IntoIter>
 where
     I: IntoIterator,
-{
-    iterable.into_iter().enumerate()
+{ unreachable!() 
+
 }
 
 /// Iterate `iterable` in reverse.
@@ -99,8 +99,8 @@ pub fn rev<I>(iterable: I) -> iter::Rev<I::IntoIter>
 where
     I: IntoIterator,
     I::IntoIter: DoubleEndedIterator,
-{
-    iterable.into_iter().rev()
+{ unreachable!() 
+
 }
 
 /// Converts the arguments to iterators and zips them.
@@ -127,8 +127,8 @@ pub fn zip<I, J>(i: I, j: J) -> Zip<I::IntoIter, J::IntoIter>
 where
     I: IntoIterator,
     J: IntoIterator,
-{
-    i.into_iter().zip(j)
+{ unreachable!() 
+
 }
 
 /// Takes two iterables and creates a new iterator over both in sequence.
@@ -153,8 +153,8 @@ pub fn chain<I, J>(
 where
     I: IntoIterator,
     J: IntoIterator<Item = I::Item>,
-{
-    i.into_iter().chain(j)
+{ unreachable!() 
+
 }
 
 /// Create an iterator that clones each element from &T to T
@@ -170,8 +170,8 @@ pub fn cloned<'a, I, T>(iterable: I) -> iter::Cloned<I::IntoIter>
 where
     I: IntoIterator<Item = &'a T>,
     T: Clone + 'a,
-{
-    iterable.into_iter().cloned()
+{ unreachable!() 
+
 }
 
 /// Perform a fold operation over the iterable.
@@ -187,8 +187,8 @@ pub fn fold<I, B, F>(iterable: I, init: B, f: F) -> B
 where
     I: IntoIterator,
     F: FnMut(B, I::Item) -> B,
-{
-    iterable.into_iter().fold(init, f)
+{ unreachable!() 
+
 }
 
 /// Test whether the predicate holds for all elements in the iterable.
@@ -204,8 +204,8 @@ pub fn all<I, F>(iterable: I, f: F) -> bool
 where
     I: IntoIterator,
     F: FnMut(I::Item) -> bool,
-{
-    iterable.into_iter().all(f)
+{ unreachable!() 
+
 }
 
 /// Test whether the predicate holds for any elements in the iterable.
@@ -221,8 +221,8 @@ pub fn any<I, F>(iterable: I, f: F) -> bool
 where
     I: IntoIterator,
     F: FnMut(I::Item) -> bool,
-{
-    iterable.into_iter().any(f)
+{ unreachable!() 
+
 }
 
 /// Return the maximum value of the iterable.
@@ -238,8 +238,8 @@ pub fn max<I>(iterable: I) -> Option<I::Item>
 where
     I: IntoIterator,
     I::Item: Ord,
-{
-    iterable.into_iter().max()
+{ unreachable!() 
+
 }
 
 /// Return the minimum value of the iterable.
@@ -255,8 +255,8 @@ pub fn min<I>(iterable: I) -> Option<I::Item>
 where
     I: IntoIterator,
     I::Item: Ord,
-{
-    iterable.into_iter().min()
+{ unreachable!() 
+
 }
 
 /// Combine all iterator elements into one String, separated by `sep`.
@@ -273,8 +273,8 @@ pub fn join<I>(iterable: I, sep: &str) -> String
 where
     I: IntoIterator,
     I::Item: Display,
-{
-    iterable.into_iter().join(sep)
+{ unreachable!() 
+
 }
 
 /// Sort all iterator elements into a new iterator in ascending order.
@@ -292,8 +292,8 @@ pub fn sorted<I>(iterable: I) -> VecIntoIter<I::Item>
 where
     I: IntoIterator,
     I::Item: Ord,
-{
-    iterable.into_iter().sorted()
+{ unreachable!() 
+
 }
 
 /// Sort all iterator elements into a new iterator in ascending order.
@@ -311,6 +311,6 @@ pub fn sorted_unstable<I>(iterable: I) -> VecIntoIter<I::Item>
 where
     I: IntoIterator,
     I::Item: Ord,
-{
-    iterable.into_iter().sorted_unstable()
+{ unreachable!() 
+
 }

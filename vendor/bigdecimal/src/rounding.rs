@@ -131,30 +131,30 @@ impl RoundingMode {
     /// Calculation of pair of digits from full number, and the replacement of that number
     /// should be handled separately
     ///
-    pub fn round_pair(&self, sign: Sign, pair: (u8, u8), trailing_zeros: bool) -> u8 {
-        use self::RoundingMode::*;
-        use stdlib::cmp::Ordering::*;
+    pub fn round_pair(&self, sign: Sign, pair: (u8, u8), trailing_zeros: bool) -> u8 { unreachable!() 
 
-        let (lhs, rhs) = pair;
-        // if all zero after digit, never round
-        if rhs == 0 && trailing_zeros {
-            return lhs;
-        }
-        let up = lhs + 1;
-        let down = lhs;
-        match (*self, rhs.cmp(&5)) {
-            (Up,        _) => up,
-            (Down,      _) => down,
-            (Floor,     _) => if sign == Sign::Minus { up } else { down },
-            (Ceiling,   _) => if sign == Sign::Minus { down } else { up },
-            (_,      Less) => down,
-            (_,      Greater) => up,
-            (_,        Equal) if !trailing_zeros => up,
-            (HalfUp,   Equal) => up,
-            (HalfDown, Equal) => down,
-            (HalfEven, Equal) => if lhs % 2 == 0 { down } else { up },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Round digits, and if rounded up to 10, store 1 in carry and return zero
     pub(crate) fn round_pair_with_carry(
@@ -163,10 +163,10 @@ impl RoundingMode {
         pair: (u8, u8),
         trailing_zeros: bool,
         carry: &mut u8,
-    ) -> u8 {
-        let r = self.round_pair(sign, pair, trailing_zeros);
-        store_carry(r, carry)
-    }
+    ) -> u8 { unreachable!() 
+
+
+}
 
     /// Round value at particular digit, returning replacement digit
     ///
@@ -197,48 +197,48 @@ impl RoundingMode {
         sign: Sign,
         value: u32,
         trailing_zeros: bool,
-    ) -> u32 {
-        let shift = 10u32.pow(at_digit.get() as u32 - 1);
-        let splitter = shift * 10;
+    ) -> u32 { unreachable!() 
 
-        // split 'value' into high and low
-        let (top, bottom) = num_integer::div_rem(value, splitter);
-        let lhs = (top % 10) as u8;
-        let (rhs, remainder) = num_integer::div_rem(bottom, shift);
-        let pair = (lhs, rhs as u8);
-        let rounded = self.round_pair(sign, pair, trailing_zeros && remainder == 0);
 
-        // replace low digit with rounded value
-        let full = top - lhs as u32 + rounded as u32;
 
-        // shift rounded value back to position
-        full * splitter
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Round the bigint to prec digits
     pub(crate) fn round_bigint_to_prec(
         self, n: num_bigint::BigInt, prec: NonZeroU64
-    ) -> WithScale<num_bigint::BigInt> {
-        let (sign, mut biguint) = n.into_parts();
+    ) -> WithScale<num_bigint::BigInt> { unreachable!() 
 
-        let ndrd = NonDigitRoundingData { mode: self, sign };
-        let ndigits = round_biguint_inplace(&mut biguint, prec, ndrd);
 
-        let result = BigInt::from_biguint(sign, biguint);
-        WithScale::from((result, -ndigits))
-    }
+
+
+
+
+
+}
 
     /// Hint used to skip calculating trailing_zeros if they don't matter
-    fn needs_trailing_zeros(&self, insig_digit: u8) -> bool {
-        use RoundingMode::*;
+    fn needs_trailing_zeros(&self, insig_digit: u8) -> bool { unreachable!() 
 
-        // only need trailing zeros if the rounding digit is 0 or 5
-        if matches!(self, HalfUp | HalfDown | HalfEven) {
-            insig_digit == 5
-        } else {
-            insig_digit == 0
-        }
-    }
+
+
+
+
+
+
+
+}
 
 }
 
@@ -247,9 +247,9 @@ impl RoundingMode {
 /// Defined by RUST_BIGDECIMAL_DEFAULT_ROUNDING_MODE at compile time
 ///
 impl Default for RoundingMode {
-    fn default() -> Self {
-        DEFAULT_ROUNDING_MODE
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 
@@ -267,19 +267,19 @@ pub(crate) struct NonDigitRoundingData {
 
 impl NonDigitRoundingData {
     /// Round pair of digits, storing overflow (10) in the carry
-    pub fn round_pair(&self, pair: (u8, u8), trailing_zeros: bool) -> u8 {
-        self.mode.round_pair(self.sign, pair, trailing_zeros)
-    }
+    pub fn round_pair(&self, pair: (u8, u8), trailing_zeros: bool) -> u8 { unreachable!() 
+
+}
 
     /// round-pair with carry-digits
-    pub fn round_pair_with_carry(&self, pair: (u8, u8), trailing_zeros: bool, carry: &mut u8) -> u8 {
-        self.mode.round_pair_with_carry(self.sign, pair, trailing_zeros, carry)
-    }
+    pub fn round_pair_with_carry(&self, pair: (u8, u8), trailing_zeros: bool, carry: &mut u8) -> u8 { unreachable!() 
+
+}
 
     /// Use sign and default rounding mode
-    pub fn default_with_sign(sign: Sign) -> Self {
-        NonDigitRoundingData { sign, mode: RoundingMode::default() }
-    }
+    pub fn default_with_sign(sign: Sign) -> Self { unreachable!() 
+
+}
 
     /// Round BigUint to requested precision, using mode and sign in self
     ///
@@ -288,10 +288,10 @@ impl NonDigitRoundingData {
     ///
     pub(crate) fn round_biguint_to_prec(
         self, mut n: num_bigint::BigUint, prec: NonZeroU64
-    ) -> WithScale<num_bigint::BigUint> {
-        let ndigits = round_biguint_inplace(&mut n, prec, self);
-        WithScale::from((n, -ndigits))
-    }
+    ) -> WithScale<num_bigint::BigUint> { unreachable!() 
+
+
+}
 
 }
 
@@ -330,31 +330,31 @@ impl InsigData {
         rounder: NonDigitRoundingData,
         insig_digit: u8,
         calc_trailing_zeros: impl FnOnce() -> bool
-    ) -> Self {
-        Self {
-            digit: insig_digit,
-            trailing_zeros: rounder.mode.needs_trailing_zeros(insig_digit) && calc_trailing_zeros(),
-            rounding_data: rounder,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Build from slice of insignificant little-endian digits
-    pub fn from_digit_slice(rounder: NonDigitRoundingData, digits: &[u8]) -> Self {
-        match digits.split_last() {
-            Some((&d0, trailing)) => {
-                Self::from_digit_and_lazy_trailing_zeros(
-                    rounder, d0, || trailing.iter().all(Zero::is_zero)
-                )
-            }
-            None => {
-                Self {
-                    digit: 0,
-                    trailing_zeros: true,
-                    rounding_data: rounder,
-                }
-            }
-        }
-    }
+    pub fn from_digit_slice(rounder: NonDigitRoundingData, digits: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// from sum of overlapping digits, (a is longer than b)
     pub fn from_overlapping_digits_backward_sum(
@@ -362,88 +362,88 @@ impl InsigData {
         mut a_digits: stdlib::iter::Rev<stdlib::slice::Iter<u8>>,
         mut b_digits: stdlib::iter::Rev<stdlib::slice::Iter<u8>>,
         carry: &mut u8,
-    ) -> Self {
-        debug_assert!(a_digits.len() >= b_digits.len());
-        debug_assert_eq!(carry, &0);
+    ) -> Self { unreachable!() 
 
-        // most-significant insignificant digit
-        let insig_digit;
-        match (a_digits.next(), b_digits.next()) {
-            (Some(a), Some(b)) => {
-                // store 'full', initial sum, we will handle carry below
-                insig_digit = a + b;
-            }
-            (Some(d), None) | (None, Some(d)) => {
-                insig_digit = *d;
-            }
-            (None, None) => {
-                // both digit slices were empty; all zeros
-                return Self {
-                    digit: 0,
-                    trailing_zeros: true,
-                    rounding_data: rounder,
-                };
-            }
-        };
 
-        // find first non-nine value
-        let mut sum = 9;
-        while sum == 9 {
-            let next_a = a_digits.next().unwrap_or(&0);
-            let next_b = b_digits.next().unwrap_or(&0);
-            sum = next_a + next_b;
-        }
 
-        // if previous sum was greater than ten,
-        // the one would carry through all the 9s
-        let sum = store_carry(sum, carry);
 
-        // propagate carry to the highest insignificant digit
-        let insig_digit = add_carry(insig_digit, carry);
 
-        // if the last 'sum' value isn't zero, or if any remaining
-        // digit is not zero, then it's not trailing zeros
-        let trailing_zeros = sum == 0
-                             && rounder.mode.needs_trailing_zeros(insig_digit)
-                             && a_digits.all(Zero::is_zero)
-                             && b_digits.all(Zero::is_zero);
 
-        Self {
-            digit: insig_digit,
-            trailing_zeros: trailing_zeros,
-            rounding_data: rounder,
-        }
-    }
 
-    pub fn round_digit(&self, digit: u8) -> u8 {
-        self.rounding_data.round_pair((digit, self.digit), self.trailing_zeros)
-    }
 
-    pub fn round_digit_with_carry(&self, digit: u8, carry: &mut u8) -> u8 {
-        self.rounding_data.round_pair_with_carry((digit, self.digit), self.trailing_zeros, carry)
-    }
 
-    pub fn round_slice_into(&self, dest: &mut Vec<u8>, digits: &[u8]) {
-        let (&d0, rest) = digits.split_first().unwrap_or((&0, &[]));
-        let digits = rest.iter().copied();
-        let mut carry = 0;
-        let r0 = self.round_digit_with_carry(d0, &mut carry);
-        dest.push(r0);
-        extend_adding_with_carry(dest, digits, &mut carry);
-        if !carry.is_zero() {
-            dest.push(carry);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn round_digit(&self, digit: u8) -> u8 { unreachable!() 
+
+}
+
+    pub fn round_digit_with_carry(&self, digit: u8, carry: &mut u8) -> u8 { unreachable!() 
+
+}
+
+    pub fn round_slice_into(&self, dest: &mut Vec<u8>, digits: &[u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(dead_code)]
-    pub fn round_slice_into_with_carry(&self, dest: &mut Vec<u8>, digits: &[u8], carry: &mut u8) {
-        let (&d0, rest) = digits.split_first().unwrap_or((&0, &[]));
-        let digits = rest.iter().copied();
-        let r0 = self.round_digit_with_carry(d0, carry);
-        dest.push(r0);
+    pub fn round_slice_into_with_carry(&self, dest: &mut Vec<u8>, digits: &[u8], carry: &mut u8) { unreachable!() 
 
-        extend_adding_with_carry(dest, digits, carry);
-    }
+
+
+
+
+
+}
 }
 
 /// Round BigUint n to 'prec' digits
@@ -451,60 +451,60 @@ fn round_biguint_inplace(
     n: &mut num_bigint::BigUint,
     prec: NonZeroU64,
     rounder: NonDigitRoundingData,
-) -> i64 {
-    use arithmetic::modulo::{mod_ten_2p64_le, mod_100_uint};
-    use arithmetic::decimal::count_digits_biguint;
+) -> i64 { unreachable!() 
 
-    let digit_count = count_digits_biguint(n);
-    let digits_to_remove = digit_count.saturating_sub(prec.get());
-    if digits_to_remove == 0 {
-        return 0;
-    }
 
-    if digits_to_remove == 1 {
-        let insig_digit = mod_ten_2p64_le(n.iter_u64_digits());
-        *n /= 10u8;
-        let sig_digit = mod_ten_2p64_le(n.iter_u64_digits());
-        let rounded_digit = rounder.round_pair((sig_digit, insig_digit), true);
-        *n += rounded_digit - sig_digit;
-        if rounded_digit != 10 {
-            return 1;
-        }
-        let digit_count = count_digits_biguint(n);
-        if digit_count == prec.get() {
-            return 1;
-        }
-        debug_assert_eq!(digit_count, prec.get() + 1);
-        *n /= 10u8;
-        return 2;
-    }
 
-    let shifter = ten_to_the_uint(digits_to_remove - 1);
-    let low_digits = &(*n) % &shifter;
-    let trailing_zeros = low_digits.is_zero();
 
-    *n /= &shifter;
-    let u = mod_100_uint(n);
-    let (sig_digit, insig_digit) = u.div_rem(&10);
-    let rounded_digit = rounder.round_pair((sig_digit, insig_digit), trailing_zeros);
-    *n /= 10u8;
-    *n += rounded_digit - sig_digit;
 
-    if rounded_digit != 10 {
-        return digits_to_remove as i64;
-    }
 
-    let digit_count = count_digits_biguint(n);
-    if digit_count == prec.get() {
-        return digits_to_remove as i64;
-    }
 
-    debug_assert_eq!(digit_count, prec.get() + 1);
 
-    // shift by another digit. Overflow means all significant
-    // digits were nines, so no need to re-round
-    *n /= 10u8;
-    return digits_to_remove as i64 + 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

@@ -73,45 +73,45 @@ mod private {
 }
 
 impl<Ctx> At<Ctx> for Composite<Ctx> {
-    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> {
-        match loc.as_location().inner {
-            LocationInner::Str(s) => match self {
-                Composite::Named(vals) => {
-                    vals.iter().find_map(|(n, v)| if s == n { Some(v) } else { None })
-                }
-                _ => None,
-            },
-            LocationInner::Usize(n) => match self {
-                Composite::Named(vals) => {
-                    let val = vals.get(n);
-                    val.map(|v| &v.1)
-                }
-                Composite::Unnamed(vals) => vals.get(n),
-            },
-        }
-    }
+    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Ctx> At<Ctx> for Variant<Ctx> {
-    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> {
-        self.values.at(loc)
-    }
+    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> { unreachable!() 
+
+}
 }
 
 impl<Ctx> At<Ctx> for Value<Ctx> {
-    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> {
-        match &self.value {
-            ValueDef::Composite(c) => c.at(loc),
-            ValueDef::Variant(v) => v.at(loc),
-            _ => None,
-        }
-    }
+    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Ctx, T: At<Ctx>> At<Ctx> for Option<&T> {
-    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> {
-        self.as_ref().and_then(|v| v.at(loc))
-    }
+    fn at<L: AsLocation>(&self, loc: L) -> Option<&Value<Ctx>> { unreachable!() 
+
+}
 }
 
 /// Types which can be used as a lookup location with [`At::at`]
@@ -124,27 +124,27 @@ pub trait AsLocation {
 }
 
 impl AsLocation for usize {
-    fn as_location(&self) -> Location<'_> {
-        Location { inner: LocationInner::Usize(*self) }
-    }
+    fn as_location(&self) -> Location<'_> { unreachable!() 
+
+}
 }
 
 impl AsLocation for &str {
-    fn as_location(&self) -> Location<'_> {
-        Location { inner: LocationInner::Str(self) }
-    }
+    fn as_location(&self) -> Location<'_> { unreachable!() 
+
+}
 }
 
 impl AsLocation for String {
-    fn as_location(&self) -> Location<'_> {
-        Location { inner: LocationInner::Str(self) }
-    }
+    fn as_location(&self) -> Location<'_> { unreachable!() 
+
+}
 }
 
 impl<T: AsLocation> AsLocation for &T {
-    fn as_location(&self) -> Location<'_> {
-        (*self).as_location()
-    }
+    fn as_location(&self) -> Location<'_> { unreachable!() 
+
+}
 }
 
 /// A struct representing a location to access in a [`Value`].

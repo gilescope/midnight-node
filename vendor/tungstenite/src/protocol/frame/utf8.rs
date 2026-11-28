@@ -25,9 +25,9 @@ impl Utf8Bytes {
     /// # Safety
     ///
     /// The bytes passed in must be valid UTF-8.
-    pub unsafe fn from_bytes_unchecked(bytes: Bytes) -> Self {
-        Self(bytes)
-    }
+    pub unsafe fn from_bytes_unchecked(bytes: Bytes) -> Self { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for Utf8Bytes {
@@ -53,47 +53,47 @@ impl std::ops::Deref for Utf8Bytes {
 
 impl AsRef<[u8]> for Utf8Bytes {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Utf8Bytes {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<Bytes> for Utf8Bytes {
     #[inline]
-    fn as_ref(&self) -> &Bytes {
-        &self.0
-    }
+    fn as_ref(&self) -> &Bytes { unreachable!() 
+
+}
 }
 
 impl std::borrow::Borrow<str> for Utf8Bytes {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Utf8Bytes {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.as_str().hash(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Utf8Bytes {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Utf8Bytes {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.as_str().cmp(other.as_str())
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq<T> for Utf8Bytes
@@ -108,9 +108,9 @@ where
     /// assert_eq!(payload, std::borrow::Cow::from("foo123"));
     /// ```
     #[inline]
-    fn eq(&self, other: &T) -> bool {
-        self.as_str() == *other
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 impl Display for Utf8Bytes {
@@ -134,18 +134,18 @@ impl TryFrom<BytesMut> for Utf8Bytes {
     type Error = str::Utf8Error;
 
     #[inline]
-    fn try_from(bytes: BytesMut) -> Result<Self, Self::Error> {
-        bytes.freeze().try_into()
-    }
+    fn try_from(bytes: BytesMut) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Vec<u8>> for Utf8Bytes {
     type Error = str::Utf8Error;
 
     #[inline]
-    fn try_from(v: Vec<u8>) -> Result<Self, Self::Error> {
-        Bytes::from(v).try_into()
-    }
+    fn try_from(v: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl From<String> for Utf8Bytes {
@@ -157,16 +157,16 @@ impl From<String> for Utf8Bytes {
 
 impl From<&str> for Utf8Bytes {
     #[inline]
-    fn from(s: &str) -> Self {
-        Self(Bytes::copy_from_slice(s.as_bytes()))
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&String> for Utf8Bytes {
     #[inline]
-    fn from(s: &String) -> Self {
-        s.as_str().into()
-    }
+    fn from(s: &String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Utf8Bytes> for Bytes {

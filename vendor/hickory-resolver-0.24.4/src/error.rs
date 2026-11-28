@@ -304,9 +304,9 @@ impl From<ResolveErrorKind> for ResolveError {
 }
 
 impl From<&'static str> for ResolveError {
-    fn from(msg: &'static str) -> Self {
-        ResolveErrorKind::Message(msg).into()
-    }
+    fn from(msg: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(target_os = "windows")]
@@ -319,9 +319,9 @@ impl From<ipconfig::error::Error> for ResolveError {
 }
 
 impl From<String> for ResolveError {
-    fn from(msg: String) -> Self {
-        ResolveErrorKind::Msg(msg).into()
-    }
+    fn from(msg: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<io::Error> for ResolveError {
@@ -352,7 +352,7 @@ impl From<ResolveError> for io::Error {
 }
 
 impl<T> From<sync::PoisonError<T>> for ResolveError {
-    fn from(e: sync::PoisonError<T>) -> Self {
-        ResolveErrorKind::Msg(format!("lock was poisoned, this is non-recoverable: {e}")).into()
-    }
+    fn from(e: sync::PoisonError<T>) -> Self { unreachable!() 
+
+}
 }

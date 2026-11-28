@@ -151,21 +151,21 @@ mod printing {
             }
         }
 
-        pub fn assign_op(&self) -> Option<&'static str> {
-            match *self {
-                BinOp::Add => Some("+="),
-                BinOp::Sub => Some("-="),
-                BinOp::Mul => Some("*="),
-                BinOp::Div => Some("/="),
-                BinOp::Rem => Some("%="),
-                BinOp::BitXor => Some("^="),
-                BinOp::BitAnd => Some("&="),
-                BinOp::BitOr => Some("|="),
-                BinOp::Shl => Some("<<="),
-                BinOp::Shr => Some(">>="),
-                _ => None,
-            }
-        }
+        pub fn assign_op(&self) -> Option<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for BinOp {

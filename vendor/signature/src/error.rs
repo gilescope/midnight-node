@@ -44,18 +44,18 @@ impl Error {
     #[cfg(feature = "alloc")]
     pub fn from_source(
         source: impl Into<Box<dyn core::error::Error + Send + Sync + 'static>>,
-    ) -> Self {
-        Self {
-            source: Some(source.into()),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Debug for Error {
     #[cfg(not(feature = "alloc"))]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("signature::Error {}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -79,9 +79,9 @@ impl Display for Error {
 
 #[cfg(feature = "alloc")]
 impl From<Box<dyn core::error::Error + Send + Sync + 'static>> for Error {
-    fn from(source: Box<dyn core::error::Error + Send + Sync + 'static>) -> Error {
-        Self::from_source(source)
-    }
+    fn from(source: Box<dyn core::error::Error + Send + Sync + 'static>) -> Error { unreachable!() 
+
+}
 }
 
 impl core::error::Error for Error {

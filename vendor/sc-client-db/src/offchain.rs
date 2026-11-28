@@ -32,9 +32,9 @@ pub struct LocalStorage {
 }
 
 impl std::fmt::Debug for LocalStorage {
-	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
-		fmt.debug_struct("LocalStorage").finish()
-	}
+	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl LocalStorage {

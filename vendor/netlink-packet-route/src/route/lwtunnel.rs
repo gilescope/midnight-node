@@ -148,31 +148,31 @@ bitflags! {
 }
 
 impl std::fmt::Display for RouteIp6Tunnel {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Unspecified => write!(f, "unspecified"),
-            Self::Id(id) => write!(f, "id {id}"),
-            Self::Destination(dst) => write!(f, "dst {dst}"),
-            Self::Source(src) => write!(f, "src, {src}"),
-            Self::Hoplimit(hoplimit) => write!(f, "hoplimit {hoplimit}"),
-            Self::Tc(tc) => write!(f, "tc {tc}"),
-            Self::Flags(flags) => {
-                if flags.contains(RouteIp6TunnelFlags::Key) {
-                    write!(f, "key ")?;
-                }
-                if flags.contains(RouteIp6TunnelFlags::Checksum) {
-                    write!(f, "csum ")?;
-                }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
 
-                if flags.contains(RouteIp6TunnelFlags::Sequence) {
-                    write!(f, "seq ")?;
-                }
 
-                Ok(())
-            }
-            Self::Other(other) => other.fmt(f),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Nla for RouteIp6Tunnel {

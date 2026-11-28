@@ -50,26 +50,26 @@ where
     }
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        size_hint::max(self.a.size_hint(), self.b.size_hint())
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
     fn fold<B, F>(self, init: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        let Self { mut a, mut b } = self;
-        let res = a.try_fold(init, |init, a| match b.next() {
-            Some(b) => Ok(f(init, EitherOrBoth::Both(a, b))),
-            None => Err(f(init, EitherOrBoth::Left(a))),
-        });
-        match res {
-            Ok(acc) => b.map(EitherOrBoth::Right).fold(acc, f),
-            Err(acc) => a.map(EitherOrBoth::Left).fold(acc, f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> DoubleEndedIterator for ZipLongest<T, U>
@@ -78,50 +78,50 @@ where
     U: DoubleEndedIterator + ExactSizeIterator,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match self.a.len().cmp(&self.b.len()) {
-            Equal => match (self.a.next_back(), self.b.next_back()) {
-                (None, None) => None,
-                (Some(a), Some(b)) => Some(EitherOrBoth::Both(a, b)),
-                // These can only happen if .len() is inconsistent with .next_back()
-                (Some(a), None) => Some(EitherOrBoth::Left(a)),
-                (None, Some(b)) => Some(EitherOrBoth::Right(b)),
-            },
-            Greater => self.a.next_back().map(EitherOrBoth::Left),
-            Less => self.b.next_back().map(EitherOrBoth::Right),
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn rfold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        let Self { mut a, mut b } = self;
-        let a_len = a.len();
-        let b_len = b.len();
-        match a_len.cmp(&b_len) {
-            Equal => {}
-            Greater => {
-                init = a
-                    .by_ref()
-                    .rev()
-                    .take(a_len - b_len)
-                    .map(EitherOrBoth::Left)
-                    .fold(init, &mut f)
-            }
-            Less => {
-                init = b
-                    .by_ref()
-                    .rev()
-                    .take(b_len - a_len)
-                    .map(EitherOrBoth::Right)
-                    .fold(init, &mut f)
-            }
-        }
-        a.rfold(init, |acc, item_a| {
-            f(acc, EitherOrBoth::Both(item_a, b.next_back().unwrap()))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> ExactSizeIterator for ZipLongest<T, U>

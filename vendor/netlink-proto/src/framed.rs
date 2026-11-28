@@ -180,10 +180,10 @@ where
     fn poll_close(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), Self::Error>> {
-        ready!(self.poll_flush(cx))?;
-        Poll::Ready(Ok(()))
-    }
+    ) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 }
 
 // The theoritical max netlink packet size is 32KB for a netlink
@@ -216,9 +216,9 @@ impl<T, S, C> NetlinkFramed<T, S, C> {
     /// Care should be taken to not tamper with the underlying stream of data
     /// coming in as it may corrupt the stream of frames otherwise being worked
     /// with.
-    pub fn get_ref(&self) -> &S {
-        &self.socket
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying I/O stream wrapped by
     /// `Framed`.
@@ -233,7 +233,7 @@ impl<T, S, C> NetlinkFramed<T, S, C> {
     }
 
     /// Consumes the `Framed`, returning its underlying I/O stream.
-    pub fn into_inner(self) -> S {
-        self.socket
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }

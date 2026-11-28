@@ -35,9 +35,9 @@ where
         bridge(self, consumer)
     }
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<A, B> IndexedParallelIterator for Zip<A, B>
@@ -48,9 +48,9 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         Ord::min(self.a.len(), self.b.len())

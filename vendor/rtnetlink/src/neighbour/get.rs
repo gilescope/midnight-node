@@ -21,22 +21,22 @@ pub struct NeighbourGetRequest {
 }
 
 impl NeighbourGetRequest {
-    pub(crate) fn new(handle: Handle) -> Self {
-        let message = NeighbourMessage::default();
-        NeighbourGetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+
+
+}
 
     /// List neighbor proxies in the system (equivalent to: `ip neighbor show
     /// proxy`).
-    pub fn proxies(mut self) -> Self {
-        self.message.header.flags |= NeighbourFlags::Proxy;
-        self
-    }
+    pub fn proxies(mut self) -> Self { unreachable!() 
 
-    pub fn set_family(mut self, ip_version: IpVersion) -> Self {
-        self.message.header.family = ip_version.family();
-        self
-    }
+
+}
+
+    pub fn set_family(mut self, ip_version: IpVersion) -> Self { unreachable!() 
+
+
+}
 
     /// Execute the request
     pub fn execute(
@@ -71,7 +71,7 @@ impl NeighbourGetRequest {
     }
 
     /// Return a mutable reference to the request
-    pub fn message_mut(&mut self) -> &mut NeighbourMessage {
-        &mut self.message
-    }
+    pub fn message_mut(&mut self) -> &mut NeighbourMessage { unreachable!() 
+
+}
 }

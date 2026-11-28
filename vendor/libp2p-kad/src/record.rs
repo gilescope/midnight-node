@@ -38,9 +38,9 @@ pub struct Key(Bytes);
 
 impl Key {
     /// Creates a new key from the bytes of the input.
-    pub fn new<K: AsRef<[u8]>>(key: &K) -> Self {
-        Key(Bytes::copy_from_slice(key.as_ref()))
-    }
+    pub fn new<K: AsRef<[u8]>>(key: &K) -> Self { unreachable!() 
+
+}
 
     /// Copies the bytes of the key into a new vector.
     pub fn to_vec(&self) -> Vec<u8> {
@@ -55,9 +55,9 @@ impl Borrow<[u8]> for Key {
 }
 
 impl AsRef<[u8]> for Key {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Key {
@@ -67,9 +67,9 @@ impl From<Vec<u8>> for Key {
 }
 
 impl<const S: usize> From<Multihash<S>> for Key {
-    fn from(m: Multihash<S>) -> Key {
-        Key::from(m.to_bytes())
-    }
+    fn from(m: Multihash<S>) -> Key { unreachable!() 
+
+}
 }
 
 /// A record stored in the DHT.

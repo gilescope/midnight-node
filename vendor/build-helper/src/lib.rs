@@ -105,21 +105,21 @@ impl InvalidInput {
     /**
     Returns the input which caused the error.
     */
-    pub fn input(&self) -> &str {
-        &self.0
-    }
+    pub fn input(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Display for InvalidInput {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "invalid input: {:?}", self.0)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for InvalidInput {
-    fn description(&self) -> &str {
-        "invalid input"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 /**
@@ -135,26 +135,26 @@ pub enum Atomic {
 }
 
 impl Display for Atomic {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Atomic::Integer { bits } => bits.fmt(fmt),
-            Atomic::Pointer => "ptr".fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for Atomic {
     type Err = InvalidInput;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if s == "ptr" {
-            Ok(Atomic::Pointer)
-        } else if let Ok(bits) = s.parse() {
-            Ok(Atomic::Integer { bits: bits })
-        } else {
-            Err(InvalidInput(s.into()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /**
@@ -167,24 +167,24 @@ pub enum Endianness {
 }
 
 impl Display for Endianness {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Endianness::Big => "big".fmt(fmt),
-            Endianness::Little => "little".fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for Endianness {
     type Err = InvalidInput;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "big" => Ok(Endianness::Big),
-            "little" => Ok(Endianness::Little),
-            _ => Err(InvalidInput(s.into()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /**
@@ -203,26 +203,26 @@ pub enum LibKind {
 }
 
 impl Display for LibKind {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            LibKind::Static => "static".fmt(fmt),
-            LibKind::DyLib => "dylib".fmt(fmt),
-            LibKind::Framework => "framework".fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for LibKind {
     type Err = InvalidInput;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "static" => Ok(LibKind::Static),
-            "dylib" => Ok(LibKind::DyLib),
-            "framework" => Ok(LibKind::Framework),
-            _ => Err(InvalidInput(s.into()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /**
@@ -235,24 +235,24 @@ pub enum Profile {
 }
 
 impl Display for Profile {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Profile::Debug => "debug".fmt(fmt),
-            Profile::Release => "release".fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for Profile {
     type Err = InvalidInput;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "debug" => Ok(Profile::Debug),
-            "release" => Ok(Profile::Release),
-            _ => Err(InvalidInput(s.into()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /**
@@ -268,30 +268,30 @@ pub enum SearchKind {
 }
 
 impl Display for SearchKind {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            SearchKind::Dependency => "dependency".fmt(fmt),
-            SearchKind::Crate => "crate".fmt(fmt),
-            SearchKind::Native => "native".fmt(fmt),
-            SearchKind::Framework => "framework".fmt(fmt),
-            SearchKind::All => "all".fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for SearchKind {
     type Err = InvalidInput;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "dependency" => Ok(SearchKind::Dependency),
-            "crate" => Ok(SearchKind::Crate),
-            "native" => Ok(SearchKind::Native),
-            "framework" => Ok(SearchKind::Framework),
-            "all" => Ok(SearchKind::All),
-            _ => Err(InvalidInput(s.into()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /**
@@ -308,57 +308,57 @@ pub struct Triple {
 
 impl Triple {
     /// Create a `Triple` from its string representation.
-    pub fn new(triple: String) -> Triple {
-        let arch;
-        let env;
-        let family;
-        let os;
+    pub fn new(triple: String) -> Triple { unreachable!() 
 
-        {
-            let mut parts = triple.splitn(4, '-')
-                .map(|s| {
-                    let off = subslice_offset(&triple, s);
-                    off..(off + s.len())
-                });
 
-            arch = parts.next().expect(&format!("could not find architecture in triple {:?}", triple));
-            family = parts.next().expect(&format!("could not find family in triple {:?}", triple));
-            os = parts.next().expect(&format!("could not find os in triple {:?}", triple));
-            env = parts.next();
-        }
 
-        Triple {
-            triple: triple,
-            arch: arch,
-            env: env,
-            family: family,
-            os: os,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get triple as a string.
-    pub fn as_str(&self) -> &str {
-        &self.triple
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /**
     Platform processor architecture.
 
     Values include `"i686"`, `"x86_64"`, `"arm"`, *etc.*
     */
-    pub fn arch(&self) -> &str {
-        &self.triple[self.arch.clone()]
-    }
+    pub fn arch(&self) -> &str { unreachable!() 
+
+}
 
     /**
     Platform toolchain environment.
 
     Values include `"gnu"`, `"msvc"`, `"musl"`, `"android"` *etc.*  Value is `None` if the platform doesn't specify an environment.
     */
-    pub fn env(&self) -> Option<&str> {
-        self.env.as_ref()
-            .map(|s| &self.triple[s.clone()])
-    }
+    pub fn env(&self) -> Option<&str> { unreachable!() 
+
+
+}
 
     /**
     Platform machine family.
@@ -367,32 +367,32 @@ impl Triple {
 
     <!-- Definitive proof that Apples aren't PCs.  *mic drop* -->
     */
-    pub fn family(&self) -> &str {
-        &self.triple[self.family.clone()]
-    }
+    pub fn family(&self) -> &str { unreachable!() 
+
+}
 
     /**
     Platform operating system.
 
     Values include `"linux"`, `"windows"`, `"ios"`, *etc.*
     */
-    pub fn os(&self) -> &str {
-        &self.triple[self.os.clone()]
-    }
+    pub fn os(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Display for Triple {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        self.triple.fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for Triple {
     type Err = ();
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(Triple::new(s.into()))
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 /**
@@ -403,21 +403,21 @@ pub mod bin {
     use std::path::PathBuf;
 
     /// Path to Cargo binary.
-    pub fn cargo() -> PathBuf {
-        env::var_os("CARGO")
-            .unwrap_or_else(|| "cargo".into())
-            .into()
-    }
+    pub fn cargo() -> PathBuf { unreachable!() 
+
+
+
+}
 
     /// Path to `rustc` as selected by Cargo.
-    pub fn rustc() -> PathBuf {
-        env_var_os!("RUSTC").into()
-    }
+    pub fn rustc() -> PathBuf { unreachable!() 
+
+}
 
     /// Path to `rustdoc` as selected by Cargo.
-    pub fn rustdoc() -> PathBuf {
-        env_var_os!("RUSTDOC").into()
-    }
+    pub fn rustdoc() -> PathBuf { unreachable!() 
+
+}
 }
 
 /**
@@ -441,14 +441,14 @@ pub mod cargo {
         impl Iterator for Iter {
             type Item = String;
 
-            fn next(&mut self) -> Option<Self::Item> {
-                while let Some((key, _)) = self.iter.next() {
-                    if key.starts_with("CARGO_FEATURE_") {
-                        return Some(canon_feature_name(&key["CARGO_FEATURE_".len()..]));
-                    }
-                }
-                None
-            }
+            fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
         }
 
         /**
@@ -458,37 +458,37 @@ pub mod cargo {
 
         Due to the name mangling used by Cargo, features are returned as all lower case, with hypens instead of underscores.
         */
-        pub fn all() -> Iter {
-            Iter {
-                iter: env::vars(),
-            }
-        }
+        pub fn all() -> Iter { unreachable!() 
+
+
+
+}
 
         /// Determine if a specific feature is enabled.
-        pub fn enabled(name: &str) -> bool {
-            let key = format!("CARGO_FEATURE_{}", env_feature_name(name));
-            env::var(&key).is_ok()
-        }
+        pub fn enabled(name: &str) -> bool { unreachable!() 
 
-        fn canon_feature_name(name: &str) -> String {
-            name.chars()
-                .map(|c| match c {
-                    'A'...'Z' => c.to_ascii_lowercase(),
-                    '_' => '-',
-                    c => c
-                })
-                .collect()
-        }
 
-        fn env_feature_name(name: &str) -> String {
-            name.chars()
-                .map(|c| match c {
-                    'a'...'z' => c.to_ascii_uppercase(),
-                    '-' => '_',
-                    c => c
-                })
-                .collect()
-        }
+}
+
+        fn canon_feature_name(name: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
+
+        fn env_feature_name(name: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     /**
@@ -499,14 +499,14 @@ pub mod cargo {
         use std::path::PathBuf;
 
         /// Path to the directory in which the manifest is stored.
-        pub fn dir() -> PathBuf {
-            env_var!("CARGO_MANIFEST_DIR").into()
-        }
+        pub fn dir() -> PathBuf { unreachable!() 
+
+}
 
         /// The `package.links` field, if set.
-        pub fn links() -> Option<String> {
-            env::var("CARGO_MANIFEST_LINKS").ok()
-        }
+        pub fn links() -> Option<String> { unreachable!() 
+
+}
     }
 
     /**
@@ -516,42 +516,42 @@ pub mod cargo {
         use semver::Version;
 
         /// A list of authors.
-        pub fn authors() -> Vec<String> {
-            env_var!("CARGO_PKG_AUTHORS")
-                .split(':')
-                .map(Into::into)
-                .collect()
-        }
+        pub fn authors() -> Vec<String> { unreachable!() 
+
+
+
+
+}
 
         /// The package description.
-        pub fn description() -> Option<String> {
-            let v = env_var!("CARGO_PKG_DESCRIPTION");
-            if v == "" {
-                None
-            } else {
-                Some(v)
-            }
-        }
+        pub fn description() -> Option<String> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// URL to the package's homepage.
-        pub fn homepage() -> Option<String> {
-            let v = env_var!("CARGO_PKG_HOMEPAGE");
-            if v == "" {
-                None
-            } else {
-                Some(v)
-            }
-        }
+        pub fn homepage() -> Option<String> { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Name of the package.
-        pub fn name() -> String {
-            env_var!("CARGO_PKG_NAME")
-        }
+        pub fn name() -> String { unreachable!() 
+
+}
 
         /// Version of the package.
-        pub fn version() -> Version {
-            parse_env_var!("CARGO_PKG_VERSION", "version")
-        }
+        pub fn version() -> Version { unreachable!() 
+
+}
     }
 }
 
@@ -562,15 +562,15 @@ pub mod metadata {
     use std::env;
 
     /// Emit a metadata field for dependents of this package.
-    pub fn emit_raw(key: &str, value: &str) {
-        println!("cargo:{}={}", key, value);
-    }
+    pub fn emit_raw(key: &str, value: &str) { unreachable!() 
+
+}
 
     /// Read a metadata field from the specified dependency of this package.
-    pub fn get_raw(dep: &str, key: &str) -> Option<String> {
-        let name = format!("DEP_{}_{}", dep.to_uppercase(), key.to_uppercase());
-        env::var(&name).ok()
-    }
+    pub fn get_raw(dep: &str, key: &str) -> Option<String> { unreachable!() 
+
+
+}
 }
 
 /**
@@ -581,20 +581,20 @@ pub mod rustc {
     use ::{LibKind, SearchKind};
 
     /// Link a library into the output.
-    pub fn link_lib<P: AsRef<Path>>(link_kind: Option<LibKind>, name: P) {
-        println!("cargo:rustc-link-lib={}{}",
-            link_kind.map(|v| format!("{}=", v))
-                .unwrap_or_else(|| "".into()),
-            name.as_ref().display());
-    }
+    pub fn link_lib<P: AsRef<Path>>(link_kind: Option<LibKind>, name: P) { unreachable!() 
+
+
+
+
+}
 
     /// Add a search directory.
-    pub fn link_search<P: AsRef<Path>>(link_kind: Option<SearchKind>, path: P) {
-        println!("cargo:rustc-link-search={}{}",
-            link_kind.map(|v| format!("{}=", v))
-                .unwrap_or_else(|| "".into()),
-            path.as_ref().display());
-    }
+    pub fn link_search<P: AsRef<Path>>(link_kind: Option<SearchKind>, path: P) { unreachable!() 
+
+
+
+
+}
 
     /**
     Pass a flag to `rustc`.
@@ -603,14 +603,14 @@ pub mod rustc {
 
     Cargo restricts the set of permissable flags.  See the [Cargo documentation on build script outputs](http://doc.crates.io/build-script.html#outputs-of-the-build-script) for more details.
     */
-    pub fn flags(flags: &str) {
-        println!("cargo:rustc-flags={}", flags);
-    }
+    pub fn flags(flags: &str) { unreachable!() 
+
+}
 
     /// Define a conditional compilation flag.
-    pub fn cfg(cfg: &str) {
-        println!("cargo:rustc-cfg={}", cfg);
-    }
+    pub fn cfg(cfg: &str) { unreachable!() 
+
+}
 }
 
 /**
@@ -624,9 +624,9 @@ pub mod target {
 
     **Requires**: Rust 1.14.
     */
-    pub fn endian() -> Option<Endianness> {
-        parse_env_var!(try: "CARGO_CFG_TARGET_ENDIAN", "endianness")
-    }
+    pub fn endian() -> Option<Endianness> { unreachable!() 
+
+}
 
     /**
     Platform processor features.
@@ -636,11 +636,11 @@ pub mod target {
     **Requires**: Rust nightly.
     */
     #[cfg(feature = "nightly")]
-    pub fn features() -> Option<Vec<String>> {
-        env::var("CARGO_CFG_TARGET_FEATURE")
-            .ok()
-            .map(|v| v.split(',').map(Into::into).collect())
-    }
+    pub fn features() -> Option<Vec<String>> { unreachable!() 
+
+
+
+}
 
     /**
     List of types which are atomic on this platform.
@@ -648,55 +648,55 @@ pub mod target {
     **Requires**: Rust nightly.
     */
     #[cfg(feature = "nightly")]
-    pub fn has_atomic() -> Option<Vec<Atomic>> {
-        env::var("CARGO_CFG_TARGET_HAS_ATOMIC")
-            .ok()
-            .map(|v| {
-                v.split(',')
-                    .map(|s| s.parse()
-                        .expect(&format!("CARGO_CFG_TARGET_HAS_ATOMIC \
-                            contained invalid atomic type {:?}", s)))
-                    .collect()
-            })
-    }
+    pub fn has_atomic() -> Option<Vec<Atomic>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /**
     Width, in bits, of a pointer on this platform.
 
     **Requires**: Rust 1.14.
     */
-    pub fn pointer_width() -> Option<u8> {
-        parse_env_var!(try: "CARGO_CFG_TARGET_POINTER_WIDTH", "integer")
-    }
+    pub fn pointer_width() -> Option<u8> { unreachable!() 
+
+}
 
     /**
     Platform triple.
 
     A list of target triples can be obtained using `rustc --print target-list`.
     */
-    pub fn triple() -> Triple {
-        parse_env_var!("TARGET", "triple")
-    }
+    pub fn triple() -> Triple { unreachable!() 
+
+}
 }
 
 /// Is this a debug build?
-pub fn debug() -> bool {
-    parse_env_var!("DEBUG", "bool")
+pub fn debug() -> bool { unreachable!() 
+
 }
 
 /// Host platform triple.
-pub fn host() -> Triple {
-    parse_env_var!("HOST", "triple")
+pub fn host() -> Triple { unreachable!() 
+
 }
 
 /// Number of top-level parallel jobs.
-pub fn num_jobs() -> u32 {
-    parse_env_var!("NUM_JOBS", "integer")
+pub fn num_jobs() -> u32 { unreachable!() 
+
 }
 
 /// Optimisation level.
-pub fn opt_level() -> u32 {
-    parse_env_var!("OPT_LEVEL", "integer")
+pub fn opt_level() -> u32 { unreachable!() 
+
 }
 
 /// Output directory for build script outputs.
@@ -705,13 +705,13 @@ pub fn out_dir() -> PathBuf {
 }
 
 /// Build profile.
-pub fn profile() -> Profile {
-    let s = env_var!("PROFILE");
-    match &*s {
-        "debug" => Profile::Debug,
-        "release" => Profile::Release,
-        _ => panic!("PROFILE {:?} is not a valid profile", s),
-    }
+pub fn profile() -> Profile { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Specify a file or directory which, if changed, should trigger a rebuild.
@@ -729,22 +729,22 @@ pub fn warning<S: AsRef<str>>(msg: S) {
 }
 
 /// Is this build targeting a UNIX platform?
-pub fn unix() -> bool {
-    env::var("CARGO_CFG_UNIX").is_ok()
+pub fn unix() -> bool { unreachable!() 
+
 }
 
 /// Is this build targetting Microsoft Windows?
-pub fn windows() -> bool {
-    env::var("CARGO_CFG_WINDOWS").is_ok()
+pub fn windows() -> bool { unreachable!() 
+
 }
 
 /// Offset of slice within a base string.
-fn subslice_offset(base: &str, inner: &str) -> usize {
-    let base_beg = base.as_ptr() as usize;
-    let inner = inner.as_ptr() as usize;
-    if inner < base_beg || inner > base_beg.wrapping_add(base.len()) {
-        panic!("cannot compute subslice offset of disjoint strings")
-    } else {
-        inner.wrapping_sub(base_beg)
-    }
+fn subslice_offset(base: &str, inner: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }

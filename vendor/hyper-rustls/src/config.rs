@@ -58,17 +58,17 @@ pub trait ConfigBuilderExt: sealed::Sealed {
 
 impl ConfigBuilderExt for ConfigBuilder<ClientConfig, WantsVerifier> {
     #[cfg(feature = "rustls-platform-verifier")]
-    fn with_platform_verifier(self) -> ConfigBuilder<ClientConfig, WantsClientCert> {
-        self.try_with_platform_verifier()
-            .expect("failure to initialize platform verifier")
-    }
+    fn with_platform_verifier(self) -> ConfigBuilder<ClientConfig, WantsClientCert> { unreachable!() 
+
+
+}
 
     #[cfg(feature = "rustls-platform-verifier")]
     fn try_with_platform_verifier(
         self,
-    ) -> Result<ConfigBuilder<ClientConfig, WantsClientCert>, rustls::Error> {
-        BuilderVerifierExt::with_platform_verifier(self)
-    }
+    ) -> Result<ConfigBuilder<ClientConfig, WantsClientCert>, rustls::Error> { unreachable!() 
+
+}
 
     #[cfg(feature = "rustls-native-certs")]
     #[cfg_attr(not(feature = "logging"), allow(unused_variables))]
@@ -116,15 +116,15 @@ impl ConfigBuilderExt for ConfigBuilder<ClientConfig, WantsVerifier> {
     }
 
     #[cfg(feature = "webpki-roots")]
-    fn with_webpki_roots(self) -> ConfigBuilder<ClientConfig, WantsClientCert> {
-        let mut roots = rustls::RootCertStore::empty();
-        roots.extend(
-            webpki_roots::TLS_SERVER_ROOTS
-                .iter()
-                .cloned(),
-        );
-        self.with_root_certificates(roots)
-    }
+    fn with_webpki_roots(self) -> ConfigBuilder<ClientConfig, WantsClientCert> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 mod sealed {

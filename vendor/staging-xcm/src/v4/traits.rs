@@ -38,34 +38,34 @@ pub enum Outcome {
 }
 
 impl Outcome {
-	pub fn ensure_complete(self) -> Result {
-		match self {
-			Outcome::Complete { .. } => Ok(()),
-			Outcome::Incomplete { error, .. } => Err(error),
-			Outcome::Error { error, .. } => Err(error),
-		}
-	}
-	pub fn ensure_execution(self) -> result::Result<Weight, Error> {
-		match self {
-			Outcome::Complete { used, .. } => Ok(used),
-			Outcome::Incomplete { used, .. } => Ok(used),
-			Outcome::Error { error, .. } => Err(error),
-		}
-	}
+	pub fn ensure_complete(self) -> Result { unreachable!() 
+
+
+
+
+
+}
+	pub fn ensure_execution(self) -> result::Result<Weight, Error> { unreachable!() 
+
+
+
+
+
+}
 	/// How much weight was used by the XCM execution attempt.
-	pub fn weight_used(&self) -> Weight {
-		match self {
-			Outcome::Complete { used, .. } => *used,
-			Outcome::Incomplete { used, .. } => *used,
-			Outcome::Error { .. } => Weight::zero(),
-		}
-	}
+	pub fn weight_used(&self) -> Weight { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Error> for Outcome {
-	fn from(error: Error) -> Self {
-		Self::Error { error }
-	}
+	fn from(error: Error) -> Self { unreachable!() 
+
+}
 }
 
 pub trait PreparedMessage {
@@ -88,16 +88,16 @@ pub trait ExecuteXcm<Call> {
 		id: &mut XcmHash,
 		weight_limit: Weight,
 		weight_credit: Weight,
-	) -> Outcome {
-		let Ok(pre) = Self::prepare(message) else {
-			return Outcome::Error { error: Error::WeightNotComputable };
-		};
-		let xcm_weight = pre.weight_of();
-		if xcm_weight.any_gt(weight_limit) {
-			return Outcome::Error { error: Error::WeightLimitReached(xcm_weight) };
-		}
-		Self::execute(origin, pre, id, weight_credit)
-	}
+	) -> Outcome { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Deduct some `fees` to the sovereign account of the given `location` and place them as per
 	/// the convention for fees.
@@ -106,22 +106,22 @@ pub trait ExecuteXcm<Call> {
 
 pub enum Weightless {}
 impl PreparedMessage for Weightless {
-	fn weight_of(&self) -> Weight {
-		unreachable!()
-	}
+	fn weight_of(&self) -> Weight { unreachable!() 
+
+}
 }
 
 impl<C> ExecuteXcm<C> for () {
 	type Prepared = Weightless;
-	fn prepare(message: Xcm<C>) -> result::Result<Self::Prepared, Xcm<C>> {
-		Err(message)
-	}
-	fn execute(_: impl Into<Location>, _: Self::Prepared, _: &mut XcmHash, _: Weight) -> Outcome {
-		unreachable!()
-	}
-	fn charge_fees(_location: impl Into<Location>, _fees: Assets) -> Result {
-		Err(Error::Unimplemented)
-	}
+	fn prepare(message: Xcm<C>) -> result::Result<Self::Prepared, Xcm<C>> { unreachable!() 
+
+}
+	fn execute(_: impl Into<Location>, _: Self::Prepared, _: &mut XcmHash, _: Weight) -> Outcome { unreachable!() 
+
+}
+	fn charge_fees(_location: impl Into<Location>, _fees: Assets) -> Result { unreachable!() 
+
+}
 }
 
 pub trait Reanchorable: Sized {
@@ -289,8 +289,8 @@ impl SendXcm for Tuple {
 
 /// Convenience function for using a `SendXcm` implementation. Just interprets the `dest` and wraps
 /// both in `Some` before passing them as mutable references into `T::send_xcm`.
-pub fn validate_send<T: SendXcm>(dest: Location, msg: Xcm<()>) -> SendResult<T::Ticket> {
-	T::validate(&mut Some(dest), &mut Some(msg))
+pub fn validate_send<T: SendXcm>(dest: Location, msg: Xcm<()>) -> SendResult<T::Ticket> { unreachable!() 
+
 }
 
 /// Convenience function for using a `SendXcm` implementation. Just interprets the `dest` and wraps
@@ -304,8 +304,8 @@ pub fn validate_send<T: SendXcm>(dest: Location, msg: Xcm<()>) -> SendResult<T::
 pub fn send_xcm<T: SendXcm>(
 	dest: Location,
 	msg: Xcm<()>,
-) -> result::Result<(XcmHash, Assets), SendError> {
-	let (ticket, price) = T::validate(&mut Some(dest), &mut Some(msg))?;
-	let hash = T::deliver(ticket)?;
-	Ok((hash, price))
+) -> result::Result<(XcmHash, Assets), SendError> { unreachable!() 
+
+
+
 }

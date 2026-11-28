@@ -45,24 +45,24 @@ struct ForwardPacket {
 }
 
 impl PartialEq for ForwardPacket {
-	fn eq(&self, other: &Self) -> bool {
-		self.deadline == other.deadline
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for ForwardPacket {}
 
 impl PartialOrd for ForwardPacket {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for ForwardPacket {
-	fn cmp(&self, other: &Self) -> Ordering {
-		// Packets with the earliest deadline considered greatest
-		self.deadline.cmp(&other.deadline).reverse()
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 pub struct ForwardPacketQueue {
@@ -73,31 +73,31 @@ pub struct ForwardPacketQueue {
 }
 
 impl ForwardPacketQueue {
-	pub fn new(capacity: usize) -> Self {
-		Self { capacity, queue: BinaryHeap::with_capacity(capacity) }
-	}
+	pub fn new(capacity: usize) -> Self { unreachable!() 
 
-	pub fn next_deadline(&self) -> Option<Instant> {
-		self.queue.peek().map(|packet| packet.deadline)
-	}
+}
 
-	pub fn has_space(&self) -> bool {
-		self.queue.len() < self.capacity
-	}
+	pub fn next_deadline(&self) -> Option<Instant> { unreachable!() 
+
+}
+
+	pub fn has_space(&self) -> bool { unreachable!() 
+
+}
 
 	/// Insert a packet into the queue. Returns `true` iff the deadline of the item at the head of
 	/// the queue changed. Should only be called if there is space in the queue (see
 	/// [`has_space`](Self::has_space)).
-	pub fn insert(&mut self, deadline: Instant, packet: AddressedPacket) -> bool {
-		debug_assert!(self.has_space());
-		let prev_deadline = self.next_deadline();
-		self.queue.push(ForwardPacket { deadline, packet });
-		self.next_deadline() != prev_deadline
-	}
+	pub fn insert(&mut self, deadline: Instant, packet: AddressedPacket) -> bool { unreachable!() 
 
-	pub fn pop(&mut self) -> Option<AddressedPacket> {
-		self.queue.pop().map(|packet| packet.packet)
-	}
+
+
+
+}
+
+	pub fn pop(&mut self) -> Option<AddressedPacket> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -122,41 +122,41 @@ pub struct AuthoredPacketQueue {
 }
 
 impl AuthoredPacketQueue {
-	pub fn new(config: AuthoredPacketQueueConfig) -> Self {
-		Self { config, queue: VecDeque::with_capacity(config.capacity) }
-	}
+	pub fn new(config: AuthoredPacketQueueConfig) -> Self { unreachable!() 
 
-	pub fn len(&self) -> usize {
-		self.queue.len()
-	}
+}
 
-	pub fn check_space(&self, num_packets: usize) -> Result<(), CheckSpaceErr> {
-		let Some(mut max_len) = self.config.capacity.checked_sub(num_packets) else {
-			return Err(CheckSpaceErr::Capacity)
-		};
-		if !self.config.multiple_messages {
-			max_len = 0;
-		}
-		if self.queue.len() > max_len {
-			Err(CheckSpaceErr::Len)
-		} else {
-			Ok(())
-		}
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+	pub fn check_space(&self, num_packets: usize) -> Result<(), CheckSpaceErr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Push a packet onto the queue. Should only be called if there is space in the queue (see
 	/// [`check_space`](Self::check_space)).
-	pub fn push(&mut self, packet: AddressedPacket) {
-		debug_assert!(self.queue.len() < self.config.capacity);
-		self.queue.push_back(packet);
-	}
+	pub fn push(&mut self, packet: AddressedPacket) { unreachable!() 
+
+
+}
 
 	/// Pop the packet at the head of the queue and return it, or, if the queue is empty, return
 	/// `None`. Also returns `true` if [`check_space`](Self::check_space) might now succeed where
 	/// it wouldn't before.
-	pub fn pop(&mut self) -> (Option<AddressedPacket>, bool) {
-		let packet = self.queue.pop_front();
-		let space = packet.is_some() && (self.config.multiple_messages || self.queue.is_empty());
-		(packet, space)
-	}
+	pub fn pop(&mut self) -> (Option<AddressedPacket>, bool) { unreachable!() 
+
+
+
+}
 }

@@ -21,19 +21,19 @@ pub enum DataFormat {
 
 impl DataFormat {
     /// Assumed file extension for the format
-    pub fn ext(self) -> &'static str {
-        match self {
-            Self::Error => "txt",
-            Self::Binary => "bin",
-            Self::Text => "txt",
-            #[cfg(feature = "json")]
-            Self::Json => "json",
-            #[cfg(feature = "json")]
-            Self::JsonLines => "jsonl",
-            #[cfg(feature = "term-svg")]
-            Self::TermSvg => "term.svg",
-        }
-    }
+    pub fn ext(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<&std::path::Path> for DataFormat {

@@ -12,31 +12,31 @@ impl<C> Encode<C> for LanguageView {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self.0 {
-            0 => {
-                let mut inner = vec![];
-                let mut sub = minicbor::Encoder::new(&mut inner);
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                sub.begin_array().unwrap();
-                for v in self.1.iter() {
-                    sub.encode_with(v, ctx).unwrap();
-                }
-                sub.end().unwrap();
 
-                e.map(1)?;
-                e.bytes(&minicbor::to_vec(0).unwrap())?;
-                e.bytes(&inner)?;
-                Ok(())
-            }
-            _ => {
-                e.map(1)?;
-                e.encode(self.0)?;
-                e.encode(&self.1)?;
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -47,19 +47,19 @@ pub struct ScriptData {
 }
 
 impl ScriptData {
-    pub fn hash(&self) -> pallas_crypto::hash::Hash<32> {
-        let mut buf = vec![];
+    pub fn hash(&self) -> pallas_crypto::hash::Hash<32> { unreachable!() 
 
-        minicbor::encode(&self.redeemers, &mut buf).unwrap(); // infallible
 
-        if let Some(datums) = &self.datums {
-            minicbor::encode(datums, &mut buf).unwrap(); // infallible
-        }
 
-        minicbor::encode(&self.language_view, &mut buf).unwrap(); // infallible
 
-        pallas_crypto::hash::Hasher::<256>::hash(&buf)
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

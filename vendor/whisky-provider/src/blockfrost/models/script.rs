@@ -15,9 +15,9 @@ pub enum Type {
 }
 
 impl Default for Type {
-    fn default() -> Type {
-        Self::Timelock
-    }
+    fn default() -> Type { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]

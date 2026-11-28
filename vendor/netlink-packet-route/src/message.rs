@@ -374,153 +374,153 @@ pub enum RouteNetlinkMessage {
 }
 
 impl RouteNetlinkMessage {
-    pub fn is_new_link(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewLink(_))
-    }
+    pub fn is_new_link(&self) -> bool { unreachable!() 
 
-    pub fn is_del_link(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelLink(_))
-    }
+}
 
-    pub fn is_get_link(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetLink(_))
-    }
+    pub fn is_del_link(&self) -> bool { unreachable!() 
 
-    pub fn is_set_link(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::SetLink(_))
-    }
+}
 
-    pub fn is_new_address(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewAddress(_))
-    }
+    pub fn is_get_link(&self) -> bool { unreachable!() 
 
-    pub fn is_del_address(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelAddress(_))
-    }
+}
 
-    pub fn is_get_address(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetAddress(_))
-    }
+    pub fn is_set_link(&self) -> bool { unreachable!() 
 
-    pub fn is_get_neighbour(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetNeighbour(_))
-    }
+}
 
-    pub fn is_new_route(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewRoute(_))
-    }
+    pub fn is_new_address(&self) -> bool { unreachable!() 
 
-    pub fn is_new_neighbour(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewNeighbour(_))
-    }
+}
 
-    pub fn is_get_route(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetRoute(_))
-    }
+    pub fn is_del_address(&self) -> bool { unreachable!() 
 
-    pub fn is_del_neighbour(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelNeighbour(_))
-    }
+}
 
-    pub fn is_new_neighbour_table(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewNeighbourTable(_))
-    }
+    pub fn is_get_address(&self) -> bool { unreachable!() 
 
-    pub fn is_get_neighbour_table(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetNeighbourTable(_))
-    }
+}
 
-    pub fn is_set_neighbour_table(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::SetNeighbourTable(_))
-    }
+    pub fn is_get_neighbour(&self) -> bool { unreachable!() 
 
-    pub fn is_del_route(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelRoute(_))
-    }
+}
 
-    pub fn is_new_qdisc(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewQueueDiscipline(_))
-    }
+    pub fn is_new_route(&self) -> bool { unreachable!() 
 
-    pub fn is_del_qdisc(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelQueueDiscipline(_))
-    }
+}
 
-    pub fn is_get_qdisc(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetQueueDiscipline(_))
-    }
+    pub fn is_new_neighbour(&self) -> bool { unreachable!() 
 
-    pub fn is_new_class(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewTrafficClass(_))
-    }
+}
 
-    pub fn is_del_class(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelTrafficClass(_))
-    }
+    pub fn is_get_route(&self) -> bool { unreachable!() 
 
-    pub fn is_get_class(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetTrafficClass(_))
-    }
+}
 
-    pub fn is_new_filter(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewTrafficFilter(_))
-    }
+    pub fn is_del_neighbour(&self) -> bool { unreachable!() 
 
-    pub fn is_del_filter(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelTrafficFilter(_))
-    }
+}
 
-    pub fn is_get_filter(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetTrafficFilter(_))
-    }
+    pub fn is_new_neighbour_table(&self) -> bool { unreachable!() 
 
-    pub fn is_new_action(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewTrafficAction(_))
-    }
+}
 
-    pub fn is_del_action(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelTrafficAction(_))
-    }
+    pub fn is_get_neighbour_table(&self) -> bool { unreachable!() 
 
-    pub fn is_get_action(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetTrafficAction(_))
-    }
+}
 
-    pub fn is_new_chain(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewTrafficChain(_))
-    }
+    pub fn is_set_neighbour_table(&self) -> bool { unreachable!() 
 
-    pub fn is_del_chain(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelTrafficChain(_))
-    }
+}
 
-    pub fn is_get_chain(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetTrafficChain(_))
-    }
+    pub fn is_del_route(&self) -> bool { unreachable!() 
 
-    pub fn is_new_nsid(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewNsId(_))
-    }
+}
 
-    pub fn is_get_nsid(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetNsId(_))
-    }
+    pub fn is_new_qdisc(&self) -> bool { unreachable!() 
 
-    pub fn is_del_nsid(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelNsId(_))
-    }
+}
 
-    pub fn is_get_rule(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::GetRule(_))
-    }
+    pub fn is_del_qdisc(&self) -> bool { unreachable!() 
 
-    pub fn is_new_rule(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::NewRule(_))
-    }
+}
 
-    pub fn is_del_rule(&self) -> bool {
-        matches!(self, RouteNetlinkMessage::DelRule(_))
-    }
+    pub fn is_get_qdisc(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_class(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_class(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_class(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_filter(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_filter(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_filter(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_action(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_action(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_action(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_chain(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_chain(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_chain(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_nsid(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_nsid(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_nsid(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_get_rule(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_new_rule(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_del_rule(&self) -> bool { unreachable!() 
+
+}
 
     pub fn message_type(&self) -> u16 {
         use self::RouteNetlinkMessage::*;

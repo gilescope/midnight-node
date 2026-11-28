@@ -96,9 +96,9 @@ impl NAPTR {
     ///      to be the same rule and should be selected based on the
     ///      combination of the Preference values and Services offered.
     /// ```
-    pub fn order(&self) -> u16 {
-        self.order
-    }
+    pub fn order(&self) -> u16 { unreachable!() 
+
+}
 
     /// ```text
     ///   PREFERENCE
@@ -129,9 +129,9 @@ impl NAPTR {
     ///      should be needed then methods such as SRV records or multiple A
     ///      records should be utilized to accomplish load balancing.
     /// ```
-    pub fn preference(&self) -> u16 {
-        self.preference
-    }
+    pub fn preference(&self) -> u16 { unreachable!() 
+
+}
 
     /// ```text
     ///   FLAGS
@@ -144,9 +144,9 @@ impl NAPTR {
     ///      Database to define the Flags in this field.  It must define which
     ///      ones are terminal and which ones are not.
     /// ```
-    pub fn flags(&self) -> &[u8] {
-        &self.flags
-    }
+    pub fn flags(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// ```text
     ///   SERVICES
@@ -155,9 +155,9 @@ impl NAPTR {
     ///      Application Specification to specify the values found in this
     ///      field.
     /// ```
-    pub fn services(&self) -> &[u8] {
-        &self.services
-    }
+    pub fn services(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// ```text
     ///   REGEXP
@@ -174,9 +174,9 @@ impl NAPTR {
     ///      be extremely fault sensitive, very error prone, and extremely
     ///      difficult to debug.
     /// ```
-    pub fn regexp(&self) -> &[u8] {
-        &self.regexp
-    }
+    pub fn regexp(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// ```text
     ///   REPLACEMENT
@@ -193,9 +193,9 @@ impl NAPTR {
     ///      returned that has values for both fields then it is considered to
     ///      be in error and SHOULD be either ignored or an error returned.
     /// ```
-    pub fn replacement(&self) -> &Name {
-        &self.replacement
-    }
+    pub fn replacement(&self) -> &Name { unreachable!() 
+
+}
 }
 
 /// verifies that the flags are valid
@@ -238,27 +238,27 @@ impl<'r> BinDecodable<'r> for NAPTR {
 }
 
 impl RecordData for NAPTR {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::NAPTR(csync) => Ok(csync),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::NAPTR(csync) => Some(csync),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::NAPTR
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::NAPTR(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [RFC 2915](https://tools.ietf.org/html/rfc2915), NAPTR DNS RR, September 2000

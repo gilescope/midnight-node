@@ -7,25 +7,25 @@ use std::borrow::Cow;
 impl<T> JsonSchema for [T; 0] {
     no_ref_schema!();
 
-    fn schema_name() -> String {
-        "EmptyArray".to_owned()
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Borrowed("[]")
-    }
+}
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        SchemaObject {
-            instance_type: Some(InstanceType::Array.into()),
-            array: Some(Box::new(ArrayValidation {
-                max_items: Some(0),
-                ..Default::default()
-            })),
-            ..Default::default()
-        }
-        .into()
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! array_impls {

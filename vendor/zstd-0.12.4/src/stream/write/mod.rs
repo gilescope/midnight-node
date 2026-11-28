@@ -75,17 +75,17 @@ pub struct AutoFlushDecoder<
 }
 
 impl<'a, W: Write, F: FnMut(io::Result<()>)> AutoFlushDecoder<'a, W, F> {
-    fn new(decoder: Decoder<'a, W>, on_flush: F) -> Self {
-        AutoFlushDecoder {
-            decoder: Some(decoder),
-            on_flush: Some(on_flush),
-        }
-    }
+    fn new(decoder: Decoder<'a, W>, on_flush: F) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.decoder.as_ref().unwrap().get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
@@ -93,9 +93,9 @@ impl<'a, W: Write, F: FnMut(io::Result<()>)> AutoFlushDecoder<'a, W, F> {
     /// this decoder is continued to be used.
     ///
     /// Mostly used for testing purposes.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.decoder.as_mut().unwrap().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W, F> Drop for AutoFlushDecoder<'_, W, F>
@@ -103,37 +103,37 @@ where
     W: Write,
     F: FnMut(io::Result<()>),
 {
-    fn drop(&mut self) {
-        let mut decoder = self.decoder.take().unwrap();
-        let result = decoder.flush();
-        if let Some(mut on_finish) = self.on_flush.take() {
-            on_finish(result);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<W: Write, F: FnMut(io::Result<()>)> Write for AutoFlushDecoder<'_, W, F> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.decoder.as_mut().unwrap().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.decoder.as_mut().unwrap().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write, F: FnMut(io::Result<W>)> AutoFinishEncoder<'a, W, F> {
-    fn new(encoder: Encoder<'a, W>, on_finish: F) -> Self {
-        AutoFinishEncoder {
-            encoder: Some(encoder),
-            on_finish: Some(on_finish),
-        }
-    }
+    fn new(encoder: Encoder<'a, W>, on_finish: F) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.encoder.as_ref().unwrap().get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
@@ -141,9 +141,9 @@ impl<'a, W: Write, F: FnMut(io::Result<W>)> AutoFinishEncoder<'a, W, F> {
     /// this encoder is continued to be used.
     ///
     /// Mostly used for testing purposes.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.encoder.as_mut().unwrap().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 }
 
 impl<W: Write, F: FnMut(io::Result<W>)> Drop for AutoFinishEncoder<'_, W, F> {
@@ -160,9 +160,9 @@ impl<W: Write, F: FnMut(io::Result<W>)> Write for AutoFinishEncoder<'_, W, F> {
         self.encoder.as_mut().unwrap().write(buf)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.encoder.as_mut().unwrap().flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: Write> Encoder<'static, W> {
@@ -203,11 +203,11 @@ impl<'a, W: Write> Encoder<'a, W> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let encoder = raw::Encoder::with_prepared_dictionary(dictionary)?;
-        let writer = zio::Writer::new(writer, encoder);
-        Ok(Encoder { writer })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns a wrapper around `self` that will finish the stream on drop.
     pub fn auto_finish(self) -> AutoFinishEncoder<'a, W> {
@@ -224,22 +224,22 @@ impl<'a, W: Write> Encoder<'a, W> {
     pub fn on_finish<F: FnMut(io::Result<W>)>(
         self,
         f: F,
-    ) -> AutoFinishEncoder<'a, W, F> {
-        AutoFinishEncoder::new(self, f)
-    }
+    ) -> AutoFinishEncoder<'a, W, F> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.writer.writer()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutation of the writer may result in surprising results if
     /// this encoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.writer.writer_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// **Required**: Finishes the stream.
     ///
@@ -279,14 +279,14 @@ impl<'a, W: Write> Encoder<'a, W> {
     ///
     /// You *need* to finish the stream when you're done writing, either with
     /// this method or with [`finish(self)`](#method.finish).
-    pub fn do_finish(&mut self) -> io::Result<()> {
-        self.writer.finish()
-    }
+    pub fn do_finish(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Return a recommendation for the size of data to write at once.
-    pub fn recommended_input_size() -> usize {
-        zstd_safe::CCtx::in_size()
-    }
+    pub fn recommended_input_size() -> usize { unreachable!() 
+
+}
 
     crate::encoder_common!(writer);
 }
@@ -296,26 +296,26 @@ impl<'a, W: Write> Write for Encoder<'a, W> {
         self.writer.write(buf)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.writer.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: Write> Decoder<'static, W> {
     /// Creates a new decoder.
-    pub fn new(writer: W) -> io::Result<Self> {
-        Self::with_dictionary(writer, &[])
-    }
+    pub fn new(writer: W) -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new decoder, using an existing dictionary.
     ///
     /// (Provides better compression ratio for small files,
     /// but requires the dictionary to be present during decompression.)
-    pub fn with_dictionary(writer: W, dictionary: &[u8]) -> io::Result<Self> {
-        let decoder = raw::Decoder::with_dictionary(dictionary)?;
-        let writer = zio::Writer::new(writer, decoder);
-        Ok(Decoder { writer })
-    }
+    pub fn with_dictionary(writer: W, dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, W: Write> Decoder<'a, W> {
@@ -329,42 +329,42 @@ impl<'a, W: Write> Decoder<'a, W> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let decoder = raw::Decoder::with_prepared_dictionary(dictionary)?;
-        let writer = zio::Writer::new(writer, decoder);
-        Ok(Decoder { writer })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.writer.writer()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutation of the writer may result in surprising results if
     /// this decoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.writer.writer_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Returns the inner `Write`.
-    pub fn into_inner(self) -> W {
-        self.writer.into_inner().0
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 
     /// Return a recommendation for the size of data to write at once.
-    pub fn recommended_input_size() -> usize {
-        zstd_safe::DCtx::in_size()
-    }
+    pub fn recommended_input_size() -> usize { unreachable!() 
+
+}
 
     /// Returns a wrapper around `self` that will flush the stream on drop.
-    pub fn auto_flush(self) -> AutoFlushDecoder<'a, W> {
-        AutoFlushDecoder {
-            decoder: Some(self),
-            on_flush: None,
-        }
-    }
+    pub fn auto_flush(self) -> AutoFlushDecoder<'a, W> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a decoder that will flush the stream on drop.
     ///
@@ -373,28 +373,28 @@ impl<'a, W: Write> Decoder<'a, W> {
     pub fn on_flush<F: FnMut(io::Result<()>)>(
         self,
         f: F,
-    ) -> AutoFlushDecoder<'a, W, F> {
-        AutoFlushDecoder::new(self, f)
-    }
+    ) -> AutoFlushDecoder<'a, W, F> { unreachable!() 
+
+}
 
     crate::decoder_common!(writer);
 }
 
 impl<W: Write> Write for Decoder<'_, W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.writer.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.writer.flush()
-    }
 }
 
-fn _assert_traits() {
-    fn _assert_send<T: Send>(_: T) {}
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
-    _assert_send(Decoder::new(Vec::new()));
-    _assert_send(Encoder::new(Vec::new(), 1));
-    _assert_send(Decoder::new(Vec::new()).unwrap().auto_flush());
-    _assert_send(Encoder::new(Vec::new(), 1).unwrap().auto_finish());
+}
+}
+
+fn _assert_traits() { unreachable!() 
+
+
+
+
+
+
 }

@@ -26,9 +26,9 @@ where
 pub fn from_bytes_cobs<'a, T>(s: &'a mut [u8]) -> Result<T>
 where
     T: Deserialize<'a>,
-{
-    let sz = decode_in_place(s).map_err(|_| Error::DeserializeBadEncoding)?;
-    from_bytes::<T>(&s[..sz])
+{ unreachable!() 
+
+
 }
 
 /// Deserialize a message of type `T` from a cobs-encoded byte slice.
@@ -39,23 +39,23 @@ where
 pub fn take_from_bytes_cobs<'a, T>(s: &'a mut [u8]) -> Result<(T, &'a mut [u8])>
 where
     T: Deserialize<'a>,
-{
-    let mut report = decode_in_place_report(s).map_err(|_| Error::DeserializeBadEncoding)?;
+{ unreachable!() 
 
-    // The report does not include terminator bytes. If there is one in the
-    // buffer right AFTER the message, also include it.
-    if s.get(report.src_used) == Some(&0) {
-        report.src_used += 1;
-    }
 
-    // First split off the amount used for the "destination", which includes our now
-    // decoded message to deserialize
-    let (dst_used, dst_unused) = s.split_at_mut(report.dst_used);
 
-    // Then create a slice that includes the unused bytes, but DON'T include the
-    // excess bytes that were "shrunk" away from the original message
-    let (_unused, src_unused) = dst_unused.split_at_mut(report.src_used - report.dst_used);
-    Ok((from_bytes::<T>(dst_used)?, src_unused))
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deserialize a message of type `T` from a byte slice. The unused portion (if any)
@@ -63,10 +63,10 @@ where
 pub fn take_from_bytes<'a, T>(s: &'a [u8]) -> Result<(T, &'a [u8])>
 where
     T: Deserialize<'a>,
-{
-    let mut deserializer = Deserializer::from_bytes(s);
-    let t = T::deserialize(&mut deserializer)?;
-    Ok((t, deserializer.finalize()?))
+{ unreachable!() 
+
+
+
 }
 
 /// Deserialize a message of type `T` from a [`embedded_io`](crate::eio::embedded_io)::[`Read`](crate::eio::Read).
@@ -75,11 +75,11 @@ pub fn from_eio<'a, T, R>(val: (R, &'a mut [u8])) -> Result<(T, (R, &'a mut [u8]
 where
     T: Deserialize<'a>,
     R: crate::eio::Read + 'a,
-{
-    let flavor = flavors::io::eio::EIOReader::new(val.0, val.1);
-    let mut deserializer = Deserializer::from_flavor(flavor);
-    let t = T::deserialize(&mut deserializer)?;
-    Ok((t, deserializer.finalize()?))
+{ unreachable!() 
+
+
+
+
 }
 
 /// Deserialize a message of type `T` from a [`std::io::Read`].
@@ -88,11 +88,11 @@ pub fn from_io<'a, T, R>(val: (R, &'a mut [u8])) -> Result<(T, (R, &'a mut [u8])
 where
     T: Deserialize<'a>,
     R: std::io::Read + 'a,
-{
-    let flavor = flavors::io::io::IOReader::new(val.0, val.1);
-    let mut deserializer = Deserializer::from_flavor(flavor);
-    let t = T::deserialize(&mut deserializer)?;
-    Ok((t, deserializer.finalize()?))
+{ unreachable!() 
+
+
+
+
 }
 
 /// Conveniently deserialize a message of type `T` from a byte slice with a Crc. The unused portion (if any)
@@ -105,8 +105,8 @@ where
 pub fn from_bytes_crc32<'a, T>(s: &'a [u8], digest: crc::Digest<'a, u32>) -> Result<T>
 where
     T: Deserialize<'a>,
-{
-    flavors::crc::from_bytes_u32(s, digest)
+{ unreachable!() 
+
 }
 
 /// Conveniently deserialize a message of type `T` from a byte slice with a Crc. The unused portion (if any)
@@ -122,8 +122,8 @@ pub fn take_from_bytes_crc32<'a, T>(
 ) -> Result<(T, &'a [u8])>
 where
     T: Deserialize<'a>,
-{
-    flavors::crc::take_from_bytes_u32(s, digest)
+{ unreachable!() 
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -108,9 +108,9 @@ pub trait CompilerBuilder: Send + Sync + fmt::Debug {
     fn target(&mut self, target: target_lexicon::Triple) -> Result<()>;
 
     /// Enables clif output in the directory specified.
-    fn clif_dir(&mut self, _path: &path::Path) -> Result<()> {
-        anyhow::bail!("clif output not supported");
-    }
+    fn clif_dir(&mut self, _path: &path::Path) -> Result<()> { unreachable!() 
+
+}
 
     /// Returns the currently configured target triple that compilation will
     /// produce artifacts for.
@@ -460,10 +460,10 @@ pub trait Compiler: Send + Sync {
     /// Creates a new System V Common Information Entry for the ISA.
     ///
     /// Returns `None` if the ISA does not support System V unwind information.
-    fn create_systemv_cie(&self) -> Option<gimli::write::CommonInformationEntry> {
-        // By default, an ISA cannot create a System V CIE.
-        None
-    }
+    fn create_systemv_cie(&self) -> Option<gimli::write::CommonInformationEntry> { unreachable!() 
+
+
+}
 }
 
 /// An inlining compiler.

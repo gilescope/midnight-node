@@ -48,9 +48,9 @@ impl TlsState {
 
     #[inline]
     #[cfg(feature = "early-data")]
-    pub(crate) fn is_early_data(&self) -> bool {
-        matches!(self, Self::EarlyData(..))
-    }
+    pub(crate) fn is_early_data(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(not(feature = "early-data"))]
@@ -241,13 +241,13 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        let data = ready!(self.as_mut().poll_fill_buf(cx))?;
-        let amount = buf.remaining().min(data.len());
-        buf.put_slice(&data[..amount]);
-        self.session.reader().consume(amount);
-        Poll::Ready(Ok(()))
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, IO: AsyncRead + AsyncWrite + Unpin, C, SD> AsyncBufRead for Stream<'a, IO, C>
@@ -255,20 +255,20 @@ where
     C: DerefMut + Deref<Target = ConnectionCommon<SD>>,
     SD: SideData + 'a,
 {
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        let this = self.get_mut();
-        Stream {
-            // reborrow
-            io: this.io,
-            session: this.session,
-            ..*this
-        }
-        .poll_fill_buf(cx)
-    }
+    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
 
-    fn consume(mut self: Pin<&mut Self>, amt: usize) {
-        self.session.reader().consume(amt);
-    }
+
+
+
+
+
+
+
+}
+
+    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin, C, SD> AsyncWrite for Stream<'_, IO, C>
@@ -345,9 +345,9 @@ where
     }
 
     #[inline]
-    fn is_write_vectored(&self) -> bool {
-        true
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
     fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<io::Result<()>> {
         self.session.writer().flush()?;

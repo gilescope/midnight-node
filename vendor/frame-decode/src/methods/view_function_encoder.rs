@@ -53,18 +53,18 @@ where
     Info: ViewFunctionTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    // We'll need at least enough space to encode the query ID for the view function
-    let mut out = Vec::with_capacity(32);
-    encode_view_function_inputs_to(
-        pallet_name,
-        function_name,
-        inputs,
-        info,
-        type_resolver,
-        &mut out,
-    )?;
-    Ok(out)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode to a provided output Vec the Runtime API input data necessary to call a View Function.
@@ -81,12 +81,12 @@ where
     Info: ViewFunctionTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    let view_function_api_info = info
-        .view_function_info(pallet_name, function_name)
-        .map_err(|e| ViewFunctionInputsEncodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    encode_view_function_inputs_with_info_to(inputs, &view_function_api_info, type_resolver, out)
+
+
+
+
 }
 
 /// Encode to a provided output Vec the Runtime API input data necessary to call a View Function.
@@ -104,24 +104,24 @@ where
     Inputs: IntoEncodableValues,
     Resolver: TypeResolver,
     <Resolver as TypeResolver>::TypeId: Clone + core::fmt::Debug,
-{
-    // If wrong number of inputs provided, bail early.
-    if view_function_api_info.inputs.len() != inputs.num_encodable_values() {
-        return Err(ViewFunctionInputsEncodeError::WrongNumberOfInputsProvided {
-            num_inputs_expected: view_function_api_info.inputs.len(),
-        });
-    }
+{ unreachable!() 
 
-    // Encode the query ID first.
-    out.extend_from_slice(&view_function_api_info.query_id);
 
-    // Then encode each input next.
-    let mut inputs = inputs.into_encodable_values();
-    for input in &*view_function_api_info.inputs {
-        inputs
-            .encode_next_value_to(input.id.clone(), type_resolver, out)
-            .map_err(ViewFunctionInputsEncodeError::EncodeError)?;
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -52,9 +52,9 @@ pub trait Build: Data + NodeCount {
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        Some(self.update_edge(a, b, weight))
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+}
     /// Add or update the edge from `a` to `b`. Return the id of the affected
     /// edge.
     fn update_edge(
@@ -83,12 +83,12 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> {
-        self.node_weight(id)
-    }
-    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> {
-        self.edge_weight(id)
-    }
+    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> { unreachable!() 
+
+}
+    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> DataMapMut for Graph<N, E, Ty, Ix>
@@ -96,12 +96,12 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> {
-        self.node_weight_mut(id)
-    }
-    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> {
-        self.edge_weight_mut(id)
-    }
+    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> { unreachable!() 
+
+}
+    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_graph")]
@@ -110,12 +110,12 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> {
-        self.node_weight(id)
-    }
-    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> {
-        self.edge_weight(id)
-    }
+    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> { unreachable!() 
+
+}
+    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_graph")]
@@ -124,12 +124,12 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> {
-        self.node_weight_mut(id)
-    }
-    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> {
-        self.edge_weight_mut(id)
-    }
+    fn node_weight_mut(&mut self, id: Self::NodeId) -> Option<&mut Self::NodeWeight> { unreachable!() 
+
+}
+    fn edge_weight_mut(&mut self, id: Self::EdgeId) -> Option<&mut Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> Build for Graph<N, E, Ty, Ix>
@@ -137,25 +137,25 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId {
-        self.add_node(weight)
-    }
+    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId { unreachable!() 
+
+}
     fn add_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        Some(self.add_edge(a, b, weight))
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+}
     fn update_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Self::EdgeId {
-        self.update_edge(a, b, weight)
-    }
+    ) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_graph")]
@@ -164,25 +164,25 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId {
-        self.add_node(weight)
-    }
+    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId { unreachable!() 
+
+}
     fn add_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        Some(self.add_edge(a, b, weight))
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+}
     fn update_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Self::EdgeId {
-        self.update_edge(a, b, weight)
-    }
+    ) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "graphmap")]
@@ -191,32 +191,32 @@ where
     Ty: EdgeType,
     N: NodeTrait,
 {
-    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId {
-        self.add_node(weight)
-    }
+    fn add_node(&mut self, weight: Self::NodeWeight) -> Self::NodeId { unreachable!() 
+
+}
     fn add_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Option<Self::EdgeId> {
-        if self.contains_edge(a, b) {
-            None
-        } else {
-            let r = self.add_edge(a, b, weight);
-            debug_assert!(r.is_none());
-            Some((a, b))
-        }
-    }
+    ) -> Option<Self::EdgeId> { unreachable!() 
+
+
+
+
+
+
+
+}
     fn update_edge(
         &mut self,
         a: Self::NodeId,
         b: Self::NodeId,
         weight: Self::EdgeWeight,
-    ) -> Self::EdgeId {
-        self.add_edge(a, b, weight);
-        (a, b)
-    }
+    ) -> Self::EdgeId { unreachable!() 
+
+
+}
 }
 
 impl<N, E, Ty, Ix> Create for Graph<N, E, Ty, Ix>
@@ -224,9 +224,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn with_capacity(nodes: usize, edges: usize) -> Self {
-        Self::with_capacity(nodes, edges)
-    }
+    fn with_capacity(nodes: usize, edges: usize) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_graph")]
@@ -235,9 +235,9 @@ where
     Ty: EdgeType,
     Ix: IndexType,
 {
-    fn with_capacity(nodes: usize, edges: usize) -> Self {
-        Self::with_capacity(nodes, edges)
-    }
+    fn with_capacity(nodes: usize, edges: usize) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "graphmap")]
@@ -246,9 +246,9 @@ where
     Ty: EdgeType,
     N: NodeTrait,
 {
-    fn with_capacity(nodes: usize, edges: usize) -> Self {
-        Self::with_capacity(nodes, edges)
-    }
+    fn with_capacity(nodes: usize, edges: usize) -> Self { unreachable!() 
+
+}
 }
 
 /// A graph element.
@@ -274,52 +274,52 @@ pub trait FromElements: Create {
     where
         Self: Sized,
         I: IntoIterator<Item = Element<Self::NodeWeight, Self::EdgeWeight>>,
-    {
-        let mut gr = Self::with_capacity(0, 0);
-        // usize -> NodeId map
-        let mut map = Vec::new();
-        for element in iterable {
-            match element {
-                Element::Node { weight } => {
-                    map.push(gr.add_node(weight));
-                }
-                Element::Edge {
-                    source,
-                    target,
-                    weight,
-                } => {
-                    gr.add_edge(map[source], map[target], weight);
-                }
-            }
-        }
-        gr
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn from_elements_indexable<G, I>(iterable: I) -> G
 where
     G: Create + NodeIndexable,
     I: IntoIterator<Item = Element<G::NodeWeight, G::EdgeWeight>>,
-{
-    let mut gr = G::with_capacity(0, 0);
-    let map = |gr: &G, i| gr.from_index(i);
-    for element in iterable {
-        match element {
-            Element::Node { weight } => {
-                gr.add_node(weight);
-            }
-            Element::Edge {
-                source,
-                target,
-                weight,
-            } => {
-                let from = map(&gr, source);
-                let to = map(&gr, target);
-                gr.add_edge(from, to, weight);
-            }
-        }
-    }
-    gr
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<N, E, Ty, Ix> FromElements for Graph<N, E, Ty, Ix>
@@ -331,9 +331,9 @@ where
     where
         Self: Sized,
         I: IntoIterator<Item = Element<Self::NodeWeight, Self::EdgeWeight>>,
-    {
-        from_elements_indexable(iterable)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_graph")]
@@ -346,9 +346,9 @@ where
     where
         Self: Sized,
         I: IntoIterator<Item = Element<Self::NodeWeight, Self::EdgeWeight>>,
-    {
-        from_elements_indexable(iterable)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "graphmap")]
@@ -361,9 +361,9 @@ where
     where
         Self: Sized,
         I: IntoIterator<Item = Element<Self::NodeWeight, Self::EdgeWeight>>,
-    {
-        from_elements_indexable(iterable)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Iterator adaptors for iterators of `Element`.
@@ -381,14 +381,14 @@ pub trait ElementIterator<N, E>: Iterator<Item = Element<N, E>> {
     where
         Self: Sized,
         F: FnMut(Element<&mut N, &mut E>) -> bool,
-    {
-        FilterElements {
-            iter: self,
-            node_index: 0,
-            map: Vec::new(),
-            f,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<N, E, I: ?Sized> ElementIterator<N, E> for I where I: Iterator<Item = Element<N, E>> {}
@@ -413,66 +413,66 @@ where
 {
     type Item = Element<N, E>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            let mut elt = self.iter.next()?;
-            let keep = (self.f)(match elt {
-                Element::Node { ref mut weight } => Element::Node { weight },
-                Element::Edge {
-                    source,
-                    target,
-                    ref mut weight,
-                } => Element::Edge {
-                    source,
-                    target,
-                    weight,
-                },
-            });
-            let is_node = if let Element::Node { .. } = elt {
-                true
-            } else {
-                false
-            };
-            if !keep && is_node {
-                self.map.push(self.node_index);
-            }
-            if is_node {
-                self.node_index += 1;
-            }
-            if !keep {
-                continue;
-            }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            // map edge parts
-            match elt {
-                Element::Edge {
-                    ref mut source,
-                    ref mut target,
-                    ..
-                } => {
-                    // Find the node indices in the map of removed ones.
-                    // If a node was removed, the edge is as well.
-                    // Otherwise the counts are adjusted by the number of nodes
-                    // removed.
-                    // Example: map: [1, 3, 4, 6]
-                    // binary search for 2, result is Err(1). One node has been
-                    // removed before 2.
-                    match self.map.binary_search(source) {
-                        Ok(_) => continue,
-                        Err(i) => *source -= i,
-                    }
-                    match self.map.binary_search(target) {
-                        Ok(_) => continue,
-                        Err(i) => *target -= i,
-                    }
-                }
-                Element::Node { .. } => {}
-            }
-            return Some(elt);
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }

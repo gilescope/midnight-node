@@ -172,9 +172,9 @@ impl<R: ConnectionProvider> AsyncResolver<R> {
     }
 
     /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) {
-        self.client_cache.clear_cache();
-    }
+    pub fn clear_cache(&self) { unreachable!() 
+
+}
 }
 
 impl<P: ConnectionProvider> AsyncResolver<P> {
@@ -268,15 +268,15 @@ impl<P: ConnectionProvider> AsyncResolver<P> {
         &self,
         name: N,
         record_type: RecordType,
-    ) -> Result<Lookup, ResolveError> {
-        let name = match name.into_name() {
-            Ok(name) => name,
-            Err(err) => return Err(err.into()),
-        };
+    ) -> Result<Lookup, ResolveError> { unreachable!() 
 
-        self.inner_lookup(name, record_type, self.request_options())
-            .await
-    }
+
+
+
+
+
+
+}
 
     fn push_name(name: Name, names: &mut Vec<Name>) {
         if !names.contains(&name) {
@@ -422,9 +422,9 @@ impl<P: ConnectionProvider> AsyncResolver<P> {
     }
 
     /// Customizes the static hosts used in this resolver.
-    pub fn set_hosts(&mut self, hosts: Option<Hosts>) {
-        self.hosts = hosts.map(Arc::new);
-    }
+    pub fn set_hosts(&mut self, hosts: Option<Hosts>) { unreachable!() 
+
+}
 
     lookup_fn!(
         reverse_lookup,
@@ -443,11 +443,11 @@ impl<P: ConnectionProvider> AsyncResolver<P> {
 }
 
 impl<P: ConnectionProvider> fmt::Debug for AsyncResolver<P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AsyncResolver")
-            .field("request_tx", &"...")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Unit tests compatible with different runtime.

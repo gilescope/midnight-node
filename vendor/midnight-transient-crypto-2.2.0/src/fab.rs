@@ -60,9 +60,9 @@ impl From<MerkleTreeDigest> for ValueAtom {
 impl TryFrom<&ValueAtom> for MerkleTreeDigest {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(value: &ValueAtom) -> Result<MerkleTreeDigest, InvalidBuiltinDecode> {
-        Ok(Fr::try_from(value)?.into())
-    }
+    fn try_from(value: &ValueAtom) -> Result<MerkleTreeDigest, InvalidBuiltinDecode> { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> From<MerklePath<T>> for Value {
@@ -86,13 +86,13 @@ impl From<MerkleTreeDigest> for Value {
 impl TryFrom<&ValueSlice> for MerkleTreeDigest {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(value: &ValueSlice) -> Result<MerkleTreeDigest, InvalidBuiltinDecode> {
-        if value.0.len() == 1 {
-            Ok(MerkleTreeDigest::try_from(&value.0[0])?)
-        } else {
-            Err(InvalidBuiltinDecode(stringify!($ty)))
-        }
-    }
+    fn try_from(value: &ValueSlice) -> Result<MerkleTreeDigest, InvalidBuiltinDecode> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Aligned for MerkleTreeDigest {
@@ -121,55 +121,55 @@ impl From<EmbeddedGroupAffine> for Value {
 }
 
 impl From<EmbeddedFr> for Value {
-    fn from(val: EmbeddedFr) -> Value {
-        Value(vec![val.into()])
-    }
+    fn from(val: EmbeddedFr) -> Value { unreachable!() 
+
+}
 }
 
 impl TryFrom<&ValueSlice> for EmbeddedGroupAffine {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(value: &ValueSlice) -> Result<EmbeddedGroupAffine, InvalidBuiltinDecode> {
-        if value.0.len() == 2 {
-            let x: Fr = (&value.0[0]).try_into()?;
-            let y: Fr = (&value.0[1]).try_into()?;
-            let is_identity = EmbeddedGroupAffine::HAS_INFINITY && x == 0.into() && y == 0.into();
-            if is_identity {
-                Ok(EmbeddedGroupAffine::identity())
-            } else {
-                Ok(EmbeddedGroupAffine::new(x, y)
-                    .ok_or(InvalidBuiltinDecode("EmbeddedGroupAffine"))?)
-            }
-        } else {
-            Err(InvalidBuiltinDecode("EmbeddedGroupAffine"))
-        }
-    }
+    fn try_from(value: &ValueSlice) -> Result<EmbeddedGroupAffine, InvalidBuiltinDecode> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&ValueSlice> for EmbeddedFr {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(value: &ValueSlice) -> Result<EmbeddedFr, InvalidBuiltinDecode> {
-        if value.0.len() == 1 {
-            Ok(<EmbeddedFr>::try_from(&value.0[0])?)
-        } else {
-            Err(InvalidBuiltinDecode(stringify!(EmbeddedFr)))
-        }
-    }
+    fn try_from(value: &ValueSlice) -> Result<EmbeddedFr, InvalidBuiltinDecode> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<EmbeddedFr> for ValueAtom {
-    fn from(val: EmbeddedFr) -> ValueAtom {
-        ValueAtom(val.as_le_bytes()).normalize()
-    }
+    fn from(val: EmbeddedFr) -> ValueAtom { unreachable!() 
+
+}
 }
 
 impl TryFrom<&ValueAtom> for EmbeddedFr {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(value: &ValueAtom) -> Result<EmbeddedFr, InvalidBuiltinDecode> {
-        EmbeddedFr::from_le_bytes_wide(&value.0).ok_or(InvalidBuiltinDecode("EmbeddedFr"))
-    }
+    fn try_from(value: &ValueAtom) -> Result<EmbeddedFr, InvalidBuiltinDecode> { unreachable!() 
+
+}
 }
 
 macro_rules! forward_primitive_value {
@@ -311,46 +311,46 @@ fn parse_field_repr_inner(
     segments: &[AlignmentSegment],
     repr: &mut &[Fr],
     val: &mut Vec<ValueAtom>,
-) -> Option<()> {
-    for segment in segments.iter() {
-        match segment {
-            AlignmentSegment::Atom(atom) => val.push(atom.parse_field_repr(repr)?),
-            AlignmentSegment::Option(options) => {
-                let variant = u16::try_from(*repr.first()?).ok()?;
-                *repr = &repr[1..];
-                val.push(variant.into());
-                let choice = options.get(variant as usize)?;
-                parse_field_repr_inner(&choice.0, repr, val)?;
-                let padding = options.iter().map(Alignment::field_len).max().unwrap_or(0)
-                    - choice.field_len();
-                if repr.len() < padding || repr[..padding].iter().any(|f| *f != Fr::from(0)) {
-                    return None;
-                }
-                *repr = &repr[padding..];
-            }
-        }
-    }
-    Some(())
+) -> Option<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl AlignmentExt for Alignment {
-    fn parse_field_repr(&self, mut repr: &[Fr]) -> Option<AlignedValue> {
-        let mut value = Vec::new();
-        parse_field_repr_inner(&self.0, &mut repr, &mut value)?;
-        Some(AlignedValue {
-            value: Value(value),
-            alignment: self.clone(),
-        })
-    }
+    fn parse_field_repr(&self, mut repr: &[Fr]) -> Option<AlignedValue> { unreachable!() 
 
-    fn max_aligned_size(&self) -> usize {
-        1 + int_size(self.0.len())
-            + self
-                .0
-                .iter()
-                .map(AlignmentSegment::max_aligned_size)
-                .sum::<usize>()
-    }
+
+
+
+
+
+}
+
+    fn max_aligned_size(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     fn field_len(&self) -> usize {
         self.0.iter().map(AlignmentSegment::field_len).sum()
@@ -409,9 +409,9 @@ impl AlignedValueExt for AlignedValue {
 pub struct ValueReprAlignedValue(pub AlignedValue);
 
 impl From<ValueReprAlignedValue> for Value {
-    fn from(value: ValueReprAlignedValue) -> Value {
-        value.0.value
-    }
+    fn from(value: ValueReprAlignedValue) -> Value { unreachable!() 
+
+}
 }
 
 impl FieldRepr for ValueReprAlignedValue {
@@ -436,9 +436,9 @@ impl BinaryHashRepr for ValueReprAlignedValue {
 }
 
 impl DynAligned for ValueReprAlignedValue {
-    fn dyn_alignment(&self) -> Alignment {
-        self.0.dyn_alignment()
-    }
+    fn dyn_alignment(&self) -> Alignment { unreachable!() 
+
+}
 }
 
 /// An extension for the `ValueAtom`.
@@ -474,14 +474,14 @@ fn value_atom_as_field(atom: &ValueAtom) -> Fr {
 }
 
 impl ValueAtomExt for ValueAtom {
-    fn field_repr<W: MemWrite<Fr>>(&self, ty: &AlignmentAtom, writer: &mut W) -> bool {
-        if !ty.fits(self) {
-            false
-        } else {
-            self.field_repr_unchecked(ty, writer);
-            true
-        }
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, ty: &AlignmentAtom, writer: &mut W) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     fn field_repr_unchecked<W: MemWrite<Fr>>(&self, ty: &AlignmentAtom, writer: &mut W) {
         match ty {
@@ -539,44 +539,44 @@ pub(crate) trait AlignmentAtomExt {
 }
 
 impl AlignmentAtomExt for AlignmentAtom {
-    fn parse_field_repr(&self, repr: &mut &[Fr]) -> Option<ValueAtom> {
-        match self {
-            // Impossible to parse compress from a field!
-            AlignmentAtom::Compress => None,
-            AlignmentAtom::Field => {
-                let res = repr.first()?;
-                *repr = &repr[1..];
-                Some(ValueAtom(res.as_le_bytes()).normalize())
-            }
-            AlignmentAtom::Bytes { length } => {
-                bytes_from_field_repr(repr, *length as usize).map(ValueAtom)
-            }
-        }
-    }
+    fn parse_field_repr(&self, repr: &mut &[Fr]) -> Option<ValueAtom> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn sample_value_atom<R: Rng + ?Sized>(&self, rng: &mut R) -> ValueAtom
     where
         Standard: Distribution<Fr>,
-    {
-        match self {
-            Self::Compress | Self::Field => {
-                let val = rng.r#gen::<Fr>().as_le_bytes();
-                ValueAtom(val).normalize()
-            }
-            Self::Bytes { length } => {
-                let mut bytes: Vec<u8> = vec![0; *length as usize];
-                rng.fill_bytes(&mut bytes);
-                ValueAtom(bytes).normalize()
-            }
-        }
-    }
+    { unreachable!() 
 
-    fn max_aligned_size(&self) -> usize {
-        match self {
-            AlignmentAtom::Compress | AlignmentAtom::Field => 2 + FR_BYTES,
-            AlignmentAtom::Bytes { length } => 2 + int_size(*length as usize) + *length as usize,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn max_aligned_size(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     fn field_len(&self) -> usize {
         match self {
@@ -615,16 +615,16 @@ pub(crate) trait AlignmentSegmentExt {
 }
 
 impl AlignmentSegmentExt for AlignmentSegment {
-    fn max_aligned_size(&self) -> usize {
-        match self {
-            AlignmentSegment::Atom(atom) => atom.max_aligned_size(),
-            AlignmentSegment::Option(options) => options
-                .iter()
-                .map(Alignment::max_aligned_size)
-                .max()
-                .unwrap_or(0),
-        }
-    }
+    fn max_aligned_size(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn field_len(&self) -> usize {
         match self {

@@ -66,10 +66,10 @@ impl Namespace {
 }
 
 impl Default for &Namespace {
-    fn default() -> Self {
-        const ROOT: &Namespace = &Namespace::ROOT;
-        ROOT
-    }
+    fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 impl Parse for Namespace {
@@ -91,8 +91,8 @@ impl<'a> FromIterator<&'a Ident> for Namespace {
     fn from_iter<I>(idents: I) -> Self
     where
         I: IntoIterator<Item = &'a Ident>,
-    {
-        let segments = idents.into_iter().cloned().collect();
-        Namespace { segments }
-    }
+    { unreachable!() 
+
+
+}
 }

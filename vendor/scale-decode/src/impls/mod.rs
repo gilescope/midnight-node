@@ -99,9 +99,9 @@ impl<R: TypeResolver> Visitor for BasicVisitor<char, R> {
         self,
         value: char,
         _type_id: <Self::TypeResolver as TypeResolver>::TypeId,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        Ok(value)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
     visit_single_field_composite_tuple_impls!(R);
 }
 impl_into_visitor!(char);
@@ -148,12 +148,12 @@ impl<R: TypeResolver> Visitor for BasicVisitor<Bits, R> {
         self,
         value: &mut BitSequence<'scale>,
         _type_id: <Self::TypeResolver as TypeResolver>::TypeId,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        value
-            .decode()?
-            .collect::<Result<Bits, _>>()
-            .map_err(|e| Error::new(ErrorKind::VisitorDecodeError(e.into())))
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+
+
+
+}
     visit_single_field_composite_tuple_impls!(R);
 }
 impl_into_visitor!(Bits);
@@ -167,24 +167,24 @@ impl<T, R: TypeResolver> Visitor for BasicVisitor<PhantomData<T>, R> {
         self,
         value: &mut Tuple<'scale, 'resolver, R>,
         _type_id: <Self::TypeResolver as TypeResolver>::TypeId,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        if value.remaining() == 0 {
-            Ok(PhantomData)
-        } else {
-            self.visit_unexpected(visitor::Unexpected::Tuple)
-        }
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+
+
+
+
+}
     fn visit_composite<'scale, 'resolver>(
         self,
         value: &mut Composite<'scale, 'resolver, R>,
         _type_id: <Self::TypeResolver as TypeResolver>::TypeId,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        if value.remaining() == 0 {
-            Ok(PhantomData)
-        } else {
-            self.visit_unexpected(visitor::Unexpected::Composite)
-        }
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 impl_into_visitor!(PhantomData<T>);
 
@@ -244,14 +244,14 @@ where
         input: &mut &'scale [u8],
         type_id: <Self::TypeResolver as TypeResolver>::TypeId,
         types: &'resolver Self::TypeResolver,
-    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'resolver>, Self::Error>> {
-        // Use the ToOwned visitor to decode into some type:
-        let inner_res =
-            decode_with_visitor(input, type_id, types, <<T as ToOwned>::Owned>::into_visitor());
-        // map this type into our owned Cow to return:
-        let res = inner_res.map(Cow::Owned);
-        DecodeAsTypeResult::Decoded(res)
-    }
+    ) -> DecodeAsTypeResult<Self, Result<Self::Value<'scale, 'resolver>, Self::Error>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl<'a, T> IntoVisitor for Cow<'a, T>
 where
@@ -259,9 +259,9 @@ where
     <T as ToOwned>::Owned: IntoVisitor,
 {
     type AnyVisitor<R: TypeResolver> = BasicVisitor<Cow<'a, T>, R>;
-    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> {
-        BasicVisitor { _marker: core::marker::PhantomData }
-    }
+    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_decode_seq_via_collect {
@@ -352,28 +352,28 @@ impl<T: IntoVisitor, R: TypeResolver> Visitor for BasicVisitor<BTreeMap<String, 
         self,
         value: &mut Composite<'scale, 'resolver, R>,
         _type_id: <Self::TypeResolver as TypeResolver>::TypeId,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        let mut map = BTreeMap::new();
-        while value.remaining() > 0 {
-            // Get the name. If no name, skip over the corresponding value.
-            let Some(key) = value.peek_name() else {
-                value.decode_item(crate::visitor::IgnoreVisitor::<R>::new()).transpose()?;
-                continue;
-            };
-            // Decode the value now that we have a valid name.
-            let Some(val) = value.decode_item(T::into_visitor::<R>()) else { break };
-            // Save to the map.
-            let val = val.map_err(|e| e.at_field(key.to_owned()))?;
-            map.insert(key.to_owned(), val);
-        }
-        Ok(map)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<T: IntoVisitor> IntoVisitor for BTreeMap<String, T> {
     type AnyVisitor<R: TypeResolver> = BasicVisitor<BTreeMap<String, T>, R>;
-    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> {
-        BasicVisitor { _marker: core::marker::PhantomData }
-    }
+    fn into_visitor<R: TypeResolver>() -> Self::AnyVisitor<R> { unreachable!() 
+
+}
 }
 
 impl<T: IntoVisitor, R: TypeResolver> Visitor for BasicVisitor<Option<T>, R> {

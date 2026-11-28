@@ -44,33 +44,33 @@ impl<'d> Serializer<'d> {
     ///
     /// The serializer can then be used to serialize a type after which the data
     /// will be present in `buf`.
-    pub fn new(buf: &'d mut Buffer) -> Self {
-        let table = buf.root_table();
-        Self {
-            buf,
-            style: Default::default(),
-            table,
-        }
-    }
+    pub fn new(buf: &'d mut Buffer) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Apply a default "pretty" policy to the document
     ///
     /// For greater customization, instead serialize to a
     /// [`toml_edit::DocumentMut`](https://docs.rs/toml_edit/latest/toml_edit/struct.DocumentMut.html).
-    pub fn pretty(buf: &'d mut Buffer) -> Self {
-        let mut ser = Serializer::new(buf);
-        ser.style.multiline_array = true;
-        ser
-    }
+    pub fn pretty(buf: &'d mut Buffer) -> Self { unreachable!() 
 
-    pub(crate) fn with_table(buf: &'d mut Buffer, table: Table, style: style::Style) -> Self {
-        Self { buf, style, table }
-    }
 
-    fn end(self) -> Result<&'d mut Buffer, Error> {
-        self.buf.push(self.table);
-        Ok(self.buf)
-    }
+
+}
+
+    pub(crate) fn with_table(buf: &'d mut Buffer, table: Table, style: style::Style) -> Self { unreachable!() 
+
+}
+
+    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'d> serde_core::ser::Serializer for Serializer<'d> {
@@ -84,89 +84,89 @@ impl<'d> serde_core::ser::Serializer for Serializer<'d> {
     type SerializeStruct = map::SerializeDocumentTable<'d>;
     type SerializeStructVariant = map::SerializeDocumentTable<'d>;
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("bool")))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("i8")))
-    }
+}
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("i16")))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("i32")))
-    }
+}
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("i64")))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("u8")))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("u16")))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("u32")))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("u64")))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("f32")))
-    }
+}
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("f64")))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("char")))
-    }
+}
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("str")))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("bytes")))
-    }
+}
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_none())
-    }
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, v: &T) -> Result<Self::Ok, Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        v.serialize(self)
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some("unit")))
-    }
+}
 
-    fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some(name)))
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Err(Error::unsupported_type(Some(name)))
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -175,9 +175,9 @@ impl<'d> serde_core::ser::Serializer for Serializer<'d> {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        v.serialize(self)
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         mut self,
@@ -188,47 +188,47 @@ impl<'d> serde_core::ser::Serializer for Serializer<'d> {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        match SerializationStrategy::from(value) {
-            SerializationStrategy::Value | SerializationStrategy::ArrayOfTables => {
-                let dst = self.table.body_mut();
+    { unreachable!() 
 
-                dst.key(variant)?;
-                dst.space()?;
-                dst.keyval_sep()?;
-                dst.space()?;
-                let value_serializer = value::ValueSerializer::with_style(dst, self.style);
-                let dst = value.serialize(value_serializer)?;
-                dst.newline()?;
-            }
-            SerializationStrategy::Table | SerializationStrategy::Unknown => {
-                let child = self.buf.child_table(&mut self.table, variant.to_owned());
-                let value_serializer = Serializer::with_table(self.buf, child, self.style);
-                value.serialize(value_serializer)?;
-            }
-            SerializationStrategy::Skip => {
-                // silently drop these key-value pairs
-            }
-        }
 
-        self.end()
-    }
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Err(Error::unsupported_type(Some("array")))
-    }
 
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        self.serialize_seq(Some(len))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        self.serialize_seq(Some(len))
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -236,21 +236,21 @@ impl<'d> serde_core::ser::Serializer for Serializer<'d> {
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        array::SerializeDocumentTupleVariant::tuple(self.buf, self.table, variant, len, self.style)
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        map::SerializeDocumentTable::map(self.buf, self.table, self.style)
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        self.serialize_map(Some(len))
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         mut self,
@@ -258,9 +258,9 @@ impl<'d> serde_core::ser::Serializer for Serializer<'d> {
         _variant_index: u32,
         variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        let child = self.buf.child_table(&mut self.table, variant.to_owned());
-        self.buf.push(self.table);
-        map::SerializeDocumentTable::map(self.buf, child, self.style)
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+
+
+}
 }

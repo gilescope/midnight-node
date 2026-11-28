@@ -46,9 +46,9 @@ pub(super) enum NodeData<F: Forest> {
 // implement `Clone`.
 impl<F: Forest> Copy for NodeData<F> {}
 impl<F: Forest> Clone for NodeData<F> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: Forest> NodeData<F> {
@@ -539,15 +539,15 @@ pub(super) trait ValDisp {
 }
 
 impl ValDisp for SetValue {
-    fn valfmt(&self, _: &mut fmt::Formatter) -> fmt::Result {
-        Ok(())
-    }
+    fn valfmt(&self, _: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Display> ValDisp for T {
-    fn valfmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, ":{self}")
-    }
+    fn valfmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Display for NodeData<F>
@@ -556,29 +556,29 @@ where
     F::Key: fmt::Display,
     F::Value: ValDisp,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Inner { size, keys, tree } => {
-                write!(f, "[ {}", tree[0])?;
-                for i in 0..usize::from(size) {
-                    write!(f, " {} {}", keys[i], tree[i + 1])?;
-                }
-                write!(f, " ]")
-            }
-            Self::Leaf { size, keys, vals } => {
-                let keys = keys.borrow();
-                let vals = vals.borrow();
-                write!(f, "[")?;
-                for i in 0..usize::from(size) {
-                    write!(f, " {}", keys[i])?;
-                    vals[i].valfmt(f)?;
-                }
-                write!(f, " ]")
-            }
-            Self::Free { next: Some(n) } => write!(f, "[ free -> {n} ]"),
-            Self::Free { next: None } => write!(f, "[ free ]"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -71,22 +71,22 @@ pub trait Policy<B, E> {
     /// in which case `B::default()` will be used to create a new request body.
     ///
     /// The default implementation returns `None`.
-    fn clone_body(&self, _body: &B) -> Option<B> {
-        None
-    }
+    fn clone_body(&self, _body: &B) -> Option<B> { unreachable!() 
+
+}
 }
 
 impl<B, E, P> Policy<B, E> for &mut P
 where
     P: Policy<B, E> + ?Sized,
 {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        (**self).redirect(attempt)
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
 
-    fn on_request(&mut self, request: &mut Request<B>) {
-        (**self).on_request(request)
-    }
+}
+
+    fn on_request(&mut self, request: &mut Request<B>) { unreachable!() 
+
+}
 
     fn clone_body(&self, body: &B) -> Option<B> {
         (**self).clone_body(body)
@@ -97,17 +97,17 @@ impl<B, E, P> Policy<B, E> for Box<P>
 where
     P: Policy<B, E> + ?Sized,
 {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        (**self).redirect(attempt)
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
 
-    fn on_request(&mut self, request: &mut Request<B>) {
-        (**self).on_request(request)
-    }
+}
 
-    fn clone_body(&self, body: &B) -> Option<B> {
-        (**self).clone_body(body)
-    }
+    fn on_request(&mut self, request: &mut Request<B>) { unreachable!() 
+
+}
+
+    fn clone_body(&self, body: &B) -> Option<B> { unreachable!() 
+
+}
 }
 
 /// An extension trait for `Policy` that provides additional adapters.
@@ -176,17 +176,17 @@ where
     where
         Self: Policy<B, E> + Sized,
         P: Policy<B, E>,
-    {
-        And::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     fn or<P, B, E>(self, other: P) -> Or<Self, P>
     where
         Self: Policy<B, E> + Sized,
         P: Policy<B, E>,
-    {
-        Or::new(self, other)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A redirection [`Policy`] with a reasonable set of standard behavior.
@@ -231,58 +231,58 @@ pub enum Action {
 
 impl Action {
     /// Returns `true` if the `Action` is a `Follow` value.
-    pub fn is_follow(&self) -> bool {
-        if let Action::Follow = self {
-            true
-        } else {
-            false
-        }
-    }
+    pub fn is_follow(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the `Action` is a `Stop` value.
-    pub fn is_stop(&self) -> bool {
-        if let Action::Stop = self {
-            true
-        } else {
-            false
-        }
-    }
+    pub fn is_stop(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B, E> Policy<B, E> for Action {
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> {
-        Ok(*self)
-    }
+    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
+
+}
 }
 
 impl<B, E> Policy<B, E> for Result<Action, E>
 where
     E: Clone,
 {
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> {
-        self.clone()
-    }
+    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
+
+}
 }
 
 /// Compares the origins of two URIs as per RFC 6454 sections 4. through 5.
-fn eq_origin(lhs: &Uri, rhs: &Uri) -> bool {
-    let default_port = match (lhs.scheme(), rhs.scheme()) {
-        (Some(l), Some(r)) if l == r => {
-            if l == &Scheme::HTTP {
-                80
-            } else if l == &Scheme::HTTPS {
-                443
-            } else {
-                return false;
-            }
-        }
-        _ => return false,
-    };
-    match (lhs.host(), rhs.host()) {
-        (Some(l), Some(r)) if l == r => {}
-        _ => return false,
-    }
-    lhs.port_u16().unwrap_or(default_port) == rhs.port_u16().unwrap_or(default_port)
+fn eq_origin(lhs: &Uri, rhs: &Uri) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

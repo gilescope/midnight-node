@@ -107,9 +107,9 @@ impl Subtag {
     /// let s = subtag!("foo");
     /// assert_eq!(s.len(), 3);
     /// ```
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub const fn from_tinystr_unvalidated(input: tinystr::TinyAsciiStr<8>) -> Self {
@@ -117,28 +117,28 @@ impl Subtag {
     }
 
     #[doc(hidden)]
-    pub fn as_tinystr(&self) -> tinystr::TinyAsciiStr<8> {
-        self.0
-    }
+    pub fn as_tinystr(&self) -> tinystr::TinyAsciiStr<8> { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn to_ascii_lowercase(self) -> Self {
-        Self(self.0.to_ascii_lowercase())
-    }
+    pub(crate) fn to_ascii_lowercase(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> TryFrom<tinystr::TinyAsciiStr<N>> for Subtag {
     type Error = crate::parser::errors::ParseError;
 
-    fn try_from(value: tinystr::TinyAsciiStr<N>) -> Result<Self, Self::Error> {
-        Self::try_from_str(&value)
-    }
+    fn try_from(value: tinystr::TinyAsciiStr<N>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for Subtag {
-    fn eq(&self, other: &str) -> bool {
-        self.0 == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

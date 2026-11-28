@@ -196,9 +196,9 @@ impl<S: ?Sized, T: ?Sized, K> IsPanicFmt<S, T, K> {
 
 impl<S: ?Sized, T: ?Sized, K> Copy for IsPanicFmt<S, T, K> {}
 impl<S: ?Sized, T: ?Sized, K> Clone for IsPanicFmt<S, T, K> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /////////////////////////////////////////////////////////////////////

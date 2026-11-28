@@ -13,31 +13,31 @@ pub struct QDiscDelRequest {
 }
 
 impl QDiscDelRequest {
-    pub(crate) fn new(handle: Handle, message: TcMessage) -> Self {
-        QDiscDelRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: TcMessage) -> Self { unreachable!() 
+
+}
 
     // Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let QDiscDelRequest {
-            mut handle,
-            message,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req = NetlinkMessage::from(
-            RouteNetlinkMessage::DelQueueDiscipline(message),
-        );
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK;
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message)
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a mutable reference to the request
-    pub fn message_mut(&mut self) -> &mut TcMessage {
-        &mut self.message
-    }
+    pub fn message_mut(&mut self) -> &mut TcMessage { unreachable!() 
+
+}
 }

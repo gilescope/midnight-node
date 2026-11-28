@@ -92,34 +92,34 @@ macro_rules! let_cxx_string {
 impl CxxString {
     /// `CxxString` is not constructible via `new`. Instead, use the
     /// [`let_cxx_string!`] macro.
-    pub fn new<T: Private>() -> Self {
-        unreachable!()
-    }
+    pub fn new<T: Private>() -> Self { unreachable!() 
+
+}
 
     /// Returns the length of the string in bytes.
     ///
     /// Matches the behavior of C++ [std::string::size][size].
     ///
     /// [size]: https://en.cppreference.com/w/cpp/string/basic_string/size
-    pub fn len(&self) -> usize {
-        unsafe { string_length(self) }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if `self` has a length of zero bytes.
     ///
     /// Matches the behavior of C++ [std::string::empty][empty].
     ///
     /// [empty]: https://en.cppreference.com/w/cpp/string/basic_string/empty
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a byte slice of this string's contents.
-    pub fn as_bytes(&self) -> &[u8] {
-        let data = self.as_ptr();
-        let len = self.len();
-        unsafe { slice::from_raw_parts(data, len) }
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+
+}
 
     /// Produces a pointer to the first character of the string.
     ///
@@ -134,9 +134,9 @@ impl CxxString {
     ///
     /// [data]: https://en.cppreference.com/w/cpp/string/basic_string/data
     /// [len]: #method.len
-    pub fn as_ptr(&self) -> *const u8 {
-        unsafe { string_data(self) }
-    }
+    pub fn as_ptr(&self) -> *const u8 { unreachable!() 
+
+}
 
     /// Produces a nul-terminated string view of this string's contents.
     ///
@@ -147,16 +147,16 @@ impl CxxString {
     /// only refers to the part of the string up to the first nul byte.
     ///
     /// [c_str]: https://en.cppreference.com/w/cpp/string/basic_string/c_str
-    pub fn as_c_str(&self) -> &CStr {
-        // Since C++11, string[string.size()] is guaranteed to be \0.
-        unsafe { CStr::from_ptr(self.as_ptr().cast::<c_char>()) }
-    }
+    pub fn as_c_str(&self) -> &CStr { unreachable!() 
+
+
+}
 
     /// Validates that the C++ string contains UTF-8 data and produces a view of
     /// it as a Rust &amp;str, otherwise an error.
-    pub fn to_str(&self) -> Result<&str, Utf8Error> {
-        str::from_utf8(self.as_bytes())
-    }
+    pub fn to_str(&self) -> Result<&str, Utf8Error> { unreachable!() 
+
+}
 
     /// If the contents of the C++ string are valid UTF-8, this function returns
     /// a view as a Cow::Borrowed &amp;str. Otherwise replaces any invalid UTF-8
@@ -166,9 +166,9 @@ impl CxxString {
     /// [replacement character]: char::REPLACEMENT_CHARACTER
     #[cfg(feature = "alloc")]
     #[cfg_attr(docsrs, doc(cfg(feature = "alloc")))]
-    pub fn to_string_lossy(&self) -> Cow<str> {
-        String::from_utf8_lossy(self.as_bytes())
-    }
+    pub fn to_string_lossy(&self) -> Cow<str> { unreachable!() 
+
+}
 
     /// Removes all characters from the string.
     ///
@@ -181,9 +181,9 @@ impl CxxString {
     /// contents are nevertheless invalidated.
     ///
     /// [clear]: https://en.cppreference.com/w/cpp/string/basic_string/clear
-    pub fn clear(self: Pin<&mut Self>) {
-        unsafe { string_clear(self) }
-    }
+    pub fn clear(self: Pin<&mut Self>) { unreachable!() 
+
+}
 
     /// Ensures that this string's capacity is at least `additional` bytes
     /// larger than its length.
@@ -205,92 +205,92 @@ impl CxxString {
     /// Panics if the new capacity overflows usize.
     ///
     /// [reserve]: https://en.cppreference.com/w/cpp/string/basic_string/reserve
-    pub fn reserve(self: Pin<&mut Self>, additional: usize) {
-        let new_cap = self
-            .len()
-            .checked_add(additional)
-            .expect("CxxString capacity overflow");
-        unsafe { string_reserve_total(self, new_cap) }
-    }
+    pub fn reserve(self: Pin<&mut Self>, additional: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Appends a given string slice onto the end of this C++ string.
-    pub fn push_str(self: Pin<&mut Self>, s: &str) {
-        self.push_bytes(s.as_bytes());
-    }
+    pub fn push_str(self: Pin<&mut Self>, s: &str) { unreachable!() 
+
+}
 
     /// Appends arbitrary bytes onto the end of this C++ string.
-    pub fn push_bytes(self: Pin<&mut Self>, bytes: &[u8]) {
-        unsafe { string_push(self, bytes.as_ptr(), bytes.len()) }
-    }
+    pub fn push_bytes(self: Pin<&mut Self>, bytes: &[u8]) { unreachable!() 
+
+}
 }
 
 impl Display for CxxString {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        lossy::display(self.as_bytes(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Debug for CxxString {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        lossy::debug(self.as_bytes(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialEq for CxxString {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<CxxString> for str {
-    fn eq(&self, other: &CxxString) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &CxxString) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for CxxString {
-    fn eq(&self, other: &str) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for CxxString {}
 
 impl PartialOrd for CxxString {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for CxxString {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_bytes().cmp(other.as_bytes())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for CxxString {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl fmt::Write for Pin<&mut CxxString> {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        self.as_mut().push_str(s);
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::io::Write for Pin<&mut CxxString> {
-    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-        self.as_mut().push_bytes(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
+
+}
+
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

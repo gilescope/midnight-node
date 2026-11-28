@@ -47,9 +47,9 @@ impl Mode {
 		}
 	}
 
-	pub fn is_server(self) -> bool {
-		!self.is_client()
-	}
+	pub fn is_server(self) -> bool { unreachable!() 
+
+}
 }
 
 /// Connection ID.
@@ -332,13 +332,13 @@ impl<T: AsyncRead + AsyncWrite + Unpin> Receiver<T> {
 	}
 
 	/// Receive the next websocket message, skipping over control frames.
-	pub async fn receive_data(&mut self, message: &mut Vec<u8>) -> Result<Data, Error> {
-		loop {
-			if let Incoming::Data(d) = self.receive(message).await? {
-				return Ok(d);
-			}
-		}
-	}
+	pub async fn receive_data(&mut self, message: &mut Vec<u8>) -> Result<Data, Error> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Read the next frame header.
 	async fn receive_header(&mut self) -> Result<Header, Error> {
@@ -475,10 +475,10 @@ impl<T: AsyncRead + AsyncWrite + Unpin> Sender<T> {
 	}
 
 	/// Send some binary data over the websocket connection.
-	pub async fn send_binary(&mut self, data: impl AsRef<[u8]>) -> Result<(), Error> {
-		let mut header = Header::new(OpCode::Binary);
-		self.send_frame(&mut header, &mut Storage::Shared(data.as_ref())).await
-	}
+	pub async fn send_binary(&mut self, data: impl AsRef<[u8]>) -> Result<(), Error> { unreachable!() 
+
+
+}
 
 	/// Send some binary data over the websocket connection.
 	///

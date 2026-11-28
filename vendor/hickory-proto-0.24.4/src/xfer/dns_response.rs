@@ -107,11 +107,11 @@ impl<F> From<Pin<Box<F>>> for DnsResponseStream
 where
     F: Future<Output = Result<DnsResponse, ProtoError>> + Send + 'static,
 {
-    fn from(f: Pin<Box<F>>) -> Self {
-        Self::new(DnsResponseStreamInner::Boxed(
-            f as Pin<Box<dyn Future<Output = Result<DnsResponse, ProtoError>> + Send>>,
-        ))
-    }
+    fn from(f: Pin<Box<F>>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 enum DnsResponseStreamInner {
@@ -144,12 +144,12 @@ impl DnsResponse {
     }
 
     /// Constructs a new DnsResponse with a buffer synthesized from the message
-    pub fn from_message(message: Message) -> Result<Self, ProtoError> {
-        Ok(Self {
-            buffer: message.to_vec()?,
-            message,
-        })
-    }
+    pub fn from_message(message: Message) -> Result<Self, ProtoError> { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the SOA from the response. This will only exist if it was an authoritative response.
     pub fn soa(&self) -> Option<RecordRef<'_, SOA>> {
@@ -261,54 +261,54 @@ impl DnsResponse {
     ///   The Various types should be handled when caching or otherwise differently.
     ///
     /// See [NegativeType]
-    pub fn negative_type(&self) -> Option<NegativeType> {
-        let response_code = self.response_code();
-        let ttl_from_soa = self.negative_ttl();
-        let has_soa = ttl_from_soa.is_some_and(|_| true);
-        let has_ns_records = self.name_servers().iter().any(|r| r.record_type().is_ns());
-        let has_cname = self.answers().iter().any(|r| r.record_type().is_cname());
-        let has_non_cname = self.answers().iter().any(|r| !r.record_type().is_cname());
-        let has_additionals = self.additional_count() > 0;
+    pub fn negative_type(&self) -> Option<NegativeType> { unreachable!() 
 
-        match (
-            response_code,
-            has_soa,
-            has_ns_records,
-            has_cname,
-            has_non_cname,
-            has_additionals,
-        ) {
-            (ResponseCode::NXDomain, true, true, _, false, _) => Some(NegativeType::NameErrorType1),
-            (ResponseCode::NXDomain, true, false, _, false, _) => {
-                Some(NegativeType::NameErrorType2)
-            }
-            (ResponseCode::NXDomain, false, false, true, false, _) => {
-                Some(NegativeType::NameErrorType3)
-            }
-            (ResponseCode::NXDomain, false, true, _, false, _) => {
-                Some(NegativeType::NameErrorType4)
-            }
-            (ResponseCode::NoError, true, true, false, false, _) => Some(NegativeType::NoDataType1),
-            (ResponseCode::NoError, true, false, false, false, _) => {
-                Some(NegativeType::NoDataType2)
-            }
-            (ResponseCode::NoError, false, false, false, false, false) => {
-                Some(NegativeType::NoDataType3)
-            }
-            (ResponseCode::NoError, false, true, _, false, _) => Some(NegativeType::Referral),
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Borrow the inner buffer from the response
-    pub fn as_buffer(&self) -> &[u8] {
-        &self.buffer
-    }
+    pub fn as_buffer(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Take the inner buffer from the response
-    pub fn into_buffer(self) -> Vec<u8> {
-        self.buffer
-    }
+    pub fn into_buffer(self) -> Vec<u8> { unreachable!() 
+
+}
 
     /// Take the inner Message from the response
     pub fn into_message(self) -> Message {
@@ -316,9 +316,9 @@ impl DnsResponse {
     }
 
     /// Take the inner Message and buffer from the response
-    pub fn into_parts(self) -> (Message, Vec<u8>) {
-        (self.message, self.buffer)
-    }
+    pub fn into_parts(self) -> (Message, Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Deref for DnsResponse {
@@ -330,9 +330,9 @@ impl Deref for DnsResponse {
 }
 
 impl From<DnsResponse> for Message {
-    fn from(response: DnsResponse) -> Self {
-        response.message
-    }
+    fn from(response: DnsResponse) -> Self { unreachable!() 
+
+}
 }
 
 /// ```text
@@ -636,12 +636,12 @@ pub enum NegativeType {
 
 impl NegativeType {
     /// The response contains an SOA record
-    pub fn is_authoritative(&self) -> bool {
-        matches!(
-            self,
-            Self::NameErrorType1 | Self::NameErrorType2 | Self::NoDataType1 | Self::NoDataType2
-        )
-    }
+    pub fn is_authoritative(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

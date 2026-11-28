@@ -107,27 +107,27 @@ impl<C> minicbor::Encode<C> for Metadatum {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Metadatum::Int(a) => {
-                e.encode_with(a, ctx)?;
-            }
-            Metadatum::Bytes(a) => {
-                e.encode_with(a, ctx)?;
-            }
-            Metadatum::Text(a) => {
-                e.encode_with(a, ctx)?;
-            }
-            Metadatum::Array(a) => {
-                e.encode_with(a, ctx)?;
-            }
-            Metadatum::Map(a) => {
-                e.encode_with(a, ctx)?;
-            }
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type MetadatumLabel = u64;
@@ -144,24 +144,24 @@ pub enum NetworkId {
 }
 
 impl From<NetworkId> for u8 {
-    fn from(network_id: NetworkId) -> u8 {
-        match network_id {
-            NetworkId::Testnet => 0,
-            NetworkId::Mainnet => 1,
-        }
-    }
+    fn from(network_id: NetworkId) -> u8 { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for NetworkId {
     type Error = ();
 
-    fn try_from(i: u8) -> Result<Self, Self::Error> {
-        match i {
-            0 => Ok(Self::Testnet),
-            1 => Ok(Self::Mainnet),
-            _ => Err(()),
-        }
-    }
+    fn try_from(i: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Eq, Clone)]
@@ -188,9 +188,9 @@ pub enum NonceVariant {
 pub struct PlutusScript<const VERSION: usize>(#[n(0)] pub Bytes);
 
 impl<const VERSION: usize> AsRef<[u8]> for PlutusScript<VERSION> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_slice()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 pub type PolicyId = Hash<28>;
@@ -237,13 +237,13 @@ impl<C> minicbor::encode::Encode<C> for RationalNumber {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.tag(Tag::new(30))?;
-        e.array(2)?;
-        e.encode_with(self.numerator, ctx)?;
-        e.encode_with(self.denominator, ctx)?;
-        Ok(())
-    }
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -281,34 +281,34 @@ impl<C> minicbor::encode::Encode<C> for Relay {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Relay::SingleHostAddr(a, b, c) => {
-                e.array(4)?;
-                e.encode_with(0, ctx)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            Relay::SingleHostName(a, b) => {
-                e.array(3)?;
-                e.encode_with(1, ctx)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
 
-                Ok(())
-            }
-            Relay::MultiHostName(a) => {
-                e.array(2)?;
-                e.encode_with(2, ctx)?;
-                e.encode_with(a, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type RewardAccount = Bytes;
@@ -351,24 +351,24 @@ impl<C> minicbor::encode::Encode<C> for StakeCredential {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            StakeCredential::AddrKeyhash(a) => {
-                e.array(2)?;
-                e.encode_with(0, ctx)?;
-                e.encode_with(a, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            StakeCredential::ScriptHash(a) => {
-                e.array(2)?;
-                e.encode_with(1, ctx)?;
-                e.encode_with(a, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type TransactionIndex = u32;

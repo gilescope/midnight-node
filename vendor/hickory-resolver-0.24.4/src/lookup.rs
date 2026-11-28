@@ -86,14 +86,14 @@ impl Lookup {
     }
 
     /// Returns a borrowed iterator of the returned IPs
-    pub fn iter(&self) -> LookupIter<'_> {
-        LookupIter(self.records.iter())
-    }
+    pub fn iter(&self) -> LookupIter<'_> { unreachable!() 
+
+}
 
     /// Returns a borrowed iterator of the returned IPs
-    pub fn record_iter(&self) -> LookupRecordIter<'_> {
-        LookupRecordIter(self.records.iter())
-    }
+    pub fn record_iter(&self) -> LookupRecordIter<'_> { unreachable!() 
+
+}
 
     /// Returns the `Instant` at which this `Lookup` is no longer valid.
     pub fn valid_until(&self) -> Instant {
@@ -132,9 +132,9 @@ pub struct LookupIter<'a>(Iter<'a, Record>);
 impl<'a> Iterator for LookupIter<'a> {
     type Item = &'a RData;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().and_then(Record::data)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// Borrowed view of set of [`Record`]s returned from a Lookup
@@ -143,9 +143,9 @@ pub struct LookupRecordIter<'a>(Iter<'a, Record>);
 impl<'a> Iterator for LookupRecordIter<'a> {
     type Item = &'a Record;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 // TODO: consider removing this as it's not a zero-cost abstraction
@@ -324,34 +324,34 @@ pub struct SrvLookup(Lookup);
 
 impl SrvLookup {
     /// Returns an iterator over the SRV RData
-    pub fn iter(&self) -> SrvLookupIter<'_> {
-        SrvLookupIter(self.0.iter())
-    }
+    pub fn iter(&self) -> SrvLookupIter<'_> { unreachable!() 
+
+}
 
     /// Returns a reference to the Query that was used to produce this result.
-    pub fn query(&self) -> &Query {
-        self.0.query()
-    }
+    pub fn query(&self) -> &Query { unreachable!() 
+
+}
 
     /// Returns the list of IPs associated with the SRV record.
     ///
     /// *Note*: That Hickory DNS performs a recursive lookup on SRV records for IPs if they were not included in the original request. If there are no IPs associated to the result, a subsequent query for the IPs via the `srv.target()` should not resolve to the IPs.
-    pub fn ip_iter(&self) -> LookupIpIter<'_> {
-        LookupIpIter(self.0.iter())
-    }
+    pub fn ip_iter(&self) -> LookupIpIter<'_> { unreachable!() 
+
+}
 
     /// Return a reference to the inner lookup
     ///
     /// This can be useful for getting all records from the request
-    pub fn as_lookup(&self) -> &Lookup {
-        &self.0
-    }
+    pub fn as_lookup(&self) -> &Lookup { unreachable!() 
+
+}
 }
 
 impl From<Lookup> for SrvLookup {
-    fn from(lookup: Lookup) -> Self {
-        Self(lookup)
-    }
+    fn from(lookup: Lookup) -> Self { unreachable!() 
+
+}
 }
 
 /// An iterator over the Lookup type
@@ -360,14 +360,14 @@ pub struct SrvLookupIter<'i>(LookupIter<'i>);
 impl<'i> Iterator for SrvLookupIter<'i> {
     type Item = &'i rdata::SRV;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let iter: &mut _ = &mut self.0;
-        iter.filter_map(|rdata| match *rdata {
-            RData::SRV(ref data) => Some(data),
-            _ => None,
-        })
-        .next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl IntoIterator for SrvLookup {
@@ -376,9 +376,9 @@ impl IntoIterator for SrvLookup {
 
     /// This is most likely not a free conversion, the RDatas will be cloned if data is
     ///  held behind an Arc with more than one reference (which is most likely the case coming from cache)
-    fn into_iter(self) -> Self::IntoIter {
-        SrvLookupIntoIter(self.0.into_iter())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Borrowed view of set of RDatas returned from a Lookup
@@ -387,14 +387,14 @@ pub struct SrvLookupIntoIter(LookupIntoIter);
 impl Iterator for SrvLookupIntoIter {
     type Item = rdata::SRV;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let iter: &mut _ = &mut self.0;
-        iter.filter_map(|rdata| match rdata {
-            RData::SRV(data) => Some(data),
-            _ => None,
-        })
-        .next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Creates a Lookup result type from the specified components

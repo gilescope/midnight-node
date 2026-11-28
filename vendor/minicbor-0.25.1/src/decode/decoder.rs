@@ -34,9 +34,9 @@ impl<'b> Decoder<'b> {
     }
 
     /// Set the current decode position.
-    pub fn set_position(&mut self, pos: usize) {
-        self.pos = pos
-    }
+    pub fn set_position(&mut self, pos: usize) { unreachable!() 
+
+}
 
     /// Get a reference to the input bytes.
     pub fn input(&self) -> &'b [u8] {
@@ -112,58 +112,58 @@ impl<'b> Decoder<'b> {
     }
 
     /// Decode an `i8` value.
-    pub fn i8(&mut self) -> Result<i8, Error> {
-        let p = self.pos;
-        match self.read()? {
-            n @ 0x00 ..= 0x17 => Ok(n as i8),
-            0x18              => self.read().and_then(|n| try_as(n, "when converting u8 to i8", p)),
-            0x19              => self.read_array().map(u16::from_be_bytes).and_then(|n| try_as(n, "when converting u16 to i8", p)),
-            0x1a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i8", p)),
-            0x1b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i8", p)),
-            n @ 0x20 ..= 0x37 => Ok(-1 - (n - 0x20) as i8),
-            0x38              => self.read().and_then(|n| try_as(n, "when converting u8 to i8", p).map(|n: i8| -1 - n)),
-            0x39              => self.read_array().map(u16::from_be_bytes).and_then(|n| try_as(n, "when converting u16 to i8", p).map(|n: i8| -1 - n)),
-            0x3a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i8", p).map(|n: i8| -1 - n)),
-            0x3b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i8", p).map(|n: i8| -1 - n)),
-            b                 => Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected i8"))
-        }
-    }
+    pub fn i8(&mut self) -> Result<i8, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode an `i16` value.
-    pub fn i16(&mut self) -> Result<i16, Error> {
-        let p = self.pos;
-        match self.read()? {
-            n @ 0x00 ..= 0x17 => Ok(i16::from(n)),
-            0x18              => self.read().map(i16::from),
-            0x19              => self.read_array().map(u16::from_be_bytes).and_then(|n| try_as(n, "when converting u16 to i16", p)),
-            0x1a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i16", p)),
-            0x1b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i16", p)),
-            n @ 0x20 ..= 0x37 => Ok(-1 - i16::from(n - 0x20)),
-            0x38              => self.read().map(|n| -1 - i16::from(n)),
-            0x39              => self.read_array().map(u16::from_be_bytes).and_then(|n| try_as(n, "when converting u16 to i16", p).map(|n: i16| -1 - n)),
-            0x3a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i16", p).map(|n: i16| -1 - n)),
-            0x3b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i16", p).map(|n: i16| -1 - n)),
-            b                 => Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected i16"))
-        }
-    }
+    pub fn i16(&mut self) -> Result<i16, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode an `i32` value.
-    pub fn i32(&mut self) -> Result<i32, Error> {
-        let p = self.pos;
-        match self.read()? {
-            n @ 0x00 ..= 0x17 => Ok(i32::from(n)),
-            0x18              => self.read().map(i32::from),
-            0x19              => self.read_array().map(u16::from_be_bytes).map(i32::from),
-            0x1a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i32", p)),
-            0x1b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i32", p)),
-            n @ 0x20 ..= 0x37 => Ok(-1 - i32::from(n - 0x20)),
-            0x38              => self.read().map(|n| -1 - i32::from(n)),
-            0x39              => self.read_array().map(u16::from_be_bytes).map(|n| -1 - i32::from(n)),
-            0x3a              => self.read_array().map(u32::from_be_bytes).and_then(|n| try_as(n, "when converting u32 to i32", p).map(|n: i32| -1 - n)),
-            0x3b              => self.read_array().map(u64::from_be_bytes).and_then(|n| try_as(n, "when converting u64 to i32", p).map(|n: i32| -1 - n)),
-            b                 => Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected i32"))
-        }
-    }
+    pub fn i32(&mut self) -> Result<i32, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode an `i64` value.
     pub fn i64(&mut self) -> Result<i64, Error> {
@@ -207,50 +207,50 @@ impl<'b> Decoder<'b> {
     ///
     /// Only available when the feature `half` is present.
     #[cfg(feature = "half")]
-    pub fn f16(&mut self) -> Result<f32, Error> {
-        let p = self.pos;
-        let b = self.read()?;
-        if 0xf9 != b {
-            return Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected f16"))
-        }
-        Ok(half::f16::from_bits(u16::from_be_bytes(self.read_array()?)).to_f32())
-    }
+    pub fn f16(&mut self) -> Result<f32, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Decode an `f32` value.
-    pub fn f32(&mut self) -> Result<f32, Error> {
-        let p = self.pos;
-        match self.current()? {
-            #[cfg(feature = "half")]
-            0xf9 => self.f16(),
-            0xfa => {
-                self.read()?;
-                Ok(f32::from_be_bytes(self.read_array()?))
-            }
-            b => Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected f32"))
-        }
-    }
+    pub fn f32(&mut self) -> Result<f32, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode an `f64` value.
-    pub fn f64(&mut self) -> Result<f64, Error> {
-        let p = self.pos;
-        match self.current()? {
-            #[cfg(feature = "half")]
-            0xf9 => self.f16().map(f64::from),
-            0xfa => self.f32().map(f64::from),
-            0xfb => {
-                self.read()?;
-                Ok(f64::from_be_bytes(self.read_array()?))
-            }
-            b => Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected f64"))
-        }
-    }
+    pub fn f64(&mut self) -> Result<f64, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode a `char` value.
-    pub fn char(&mut self) -> Result<char, Error> {
-        let p = self.pos;
-        let n = self.u32()?;
-        char::from_u32(n).ok_or_else(|| Error::invalid_char(n).at(p))
-    }
+    pub fn char(&mut self) -> Result<char, Error> { unreachable!() 
+
+
+
+}
 
     /// Decode a byte slice.
     ///
@@ -356,10 +356,10 @@ impl<'b> Decoder<'b> {
     pub fn array_iter<T>(&mut self) -> Result<ArrayIter<'_, 'b, T>, Error>
     where
         T: Decode<'b, ()>
-    {
-        let len = self.array()?;
-        Ok(ArrayIter { decoder: self, len, _mark: marker::PhantomData })
-    }
+    { unreachable!() 
+
+
+}
 
     /// Iterate over all array elements.
     ///
@@ -402,10 +402,10 @@ impl<'b> Decoder<'b> {
     where
         K: Decode<'b, ()>,
         V: Decode<'b, ()>
-    {
-        let len = self.map()?;
-        Ok(MapIter { decoder: self, len, _mark: marker::PhantomData })
-    }
+    { unreachable!() 
+
+
+}
 
     /// Iterate over all map entries.
     ///
@@ -456,16 +456,16 @@ impl<'b> Decoder<'b> {
     }
 
     /// Decode a CBOR simple value.
-    pub fn simple(&mut self) -> Result<u8, Error> {
-        let p = self.pos;
-        match self.read()? {
-            n @ SIMPLE ..= 0xf3 => Ok(n - SIMPLE),
-            0xf8 => self.read(),
-            n    => Err(Error::type_mismatch(self.type_of(n)?)
-                .with_message("expected simple value")
-                .at(p))
-        }
-    }
+    pub fn simple(&mut self) -> Result<u8, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Inspect the CBOR type at the current position.
     pub fn datatype(&self) -> Result<Type, Error> {
@@ -474,9 +474,9 @@ impl<'b> Decoder<'b> {
 
     /// Iterate over a series of CBOR tokens.
     #[cfg(feature = "half")]
-    pub fn tokens<'a>(&'a mut self) -> crate::decode::Tokenizer<'a, 'b> {
-        crate::decode::Tokenizer::from(self)
-    }
+    pub fn tokens<'a>(&'a mut self) -> crate::decode::Tokenizer<'a, 'b> { unreachable!() 
+
+}
 
     /// Skip over the current CBOR value.
     #[cfg(feature = "alloc")]
@@ -595,58 +595,58 @@ impl<'b> Decoder<'b> {
     /// Without feature `alloc`, skipping over maps or arrays that contain an
     /// indefinite-length map or array will return an error.
     #[cfg(not(feature = "alloc"))]
-    pub fn skip(&mut self) -> Result<(), Error> {
-        let mut nrounds = 1u64; // number of iterations over array and map elements
-        let mut irounds = 0u64; // number of indefinite iterations
+    pub fn skip(&mut self) -> Result<(), Error> { unreachable!() 
 
-        let error_msg =
-            "arrays and maps of indefinite length inside of \
-            regular arrays or maps require feature flag `alloc`";
 
-        while nrounds > 0 || irounds > 0 {
-            match self.current()? {
-                UNSIGNED ..= 0x1b => { self.u64()?; }
-                SIGNED   ..= 0x3b => { self.int()?; }
-                BYTES    ..= 0x5f => { for v in self.bytes_iter()? { v?; } }
-                TEXT     ..= 0x7f => { for v in self.str_iter()? { v?; } }
-                ARRAY    ..= 0x9f =>
-                    if let Some(n) = self.array()? {
-                        nrounds = nrounds.saturating_add(n)
-                    } else if nrounds < 2 {
-                        irounds = irounds.saturating_add(1)
-                    } else {
-                        return Err(Error::message(error_msg))
-                    }
-                MAP ..= 0xbf =>
-                    if let Some(n) = self.map()? {
-                        nrounds = nrounds.saturating_add(n.saturating_mul(2))
-                    } else if nrounds < 2 {
-                        irounds = irounds.saturating_add(1)
-                    } else {
-                        return Err(Error::message(error_msg))
-                    }
-                TAGGED ..= 0xdb => {
-                    let p = self.pos;
-                    self.read().and_then(|n| self.unsigned(info_of(n), p))?;
-                    continue
-                }
-                SIMPLE ..= 0xfb => {
-                    let p = self.pos;
-                    self.read().and_then(|n| self.unsigned(info_of(n), p))?;
-                }
-                BREAK => {
-                    self.read()?;
-                    irounds = irounds.saturating_sub(1)
-                }
-                other => return Err(Error::type_mismatch(self.type_of(other)?)
-                    .at(self.pos)
-                    .with_message("not supported"))
-            }
-            nrounds = nrounds.saturating_sub(1)
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode a `u64` value beginning with `b`.
     pub(crate) fn unsigned(&mut self, b: u8, p: usize) -> Result<u64, Error> {
@@ -808,20 +808,20 @@ pub struct ArrayIter<'a, 'b, T> {
 impl<'a, 'b, T: Decode<'b, ()>> Iterator for ArrayIter<'a, 'b, T> {
     type Item = Result<T, Error>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.len {
-            None => match self.decoder.current() {
-                Ok(BREAK) => self.decoder.read().map(|_| None).transpose(),
-                Ok(_)     => Some(T::decode(self.decoder, &mut ())),
-                Err(e)    => Some(Err(e))
-            }
-            Some(0) => None,
-            Some(n) => {
-                self.len = Some(n - 1);
-                Some(T::decode(self.decoder, &mut ()))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over array elements.
@@ -871,27 +871,27 @@ where
 {
     type Item = Result<(K, V), Error>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        fn pair<'b, K, V>(d: &mut Decoder<'b>) -> Result<(K, V), Error>
-        where
-            K: Decode<'b, ()>,
-            V: Decode<'b, ()>
-        {
-            Ok((K::decode(d, &mut ())?, V::decode(d, &mut ())?))
-        }
-        match self.len {
-            None => match self.decoder.current() {
-                Ok(BREAK) => self.decoder.read().map(|_| None).transpose(),
-                Ok(_)  => Some(pair(self.decoder)),
-                Err(e) => Some(Err(e))
-            }
-            Some(0) => None,
-            Some(n) => {
-                self.len = Some(n - 1);
-                Some(pair(self.decoder))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over map entries.
@@ -955,9 +955,9 @@ pub struct Probe<'a, 'b> {
 impl<'b> core::ops::Deref for Probe<'_, 'b> {
     type Target = Decoder<'b>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.decoder
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'b> core::ops::DerefMut for Probe<'_, 'b> {

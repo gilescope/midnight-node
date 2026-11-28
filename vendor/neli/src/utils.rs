@@ -29,61 +29,61 @@ impl NetlinkBitArray {
     ///
     /// This method will round `bit_len` up to the nearest
     /// multiple of [`size_of::<u32>()`][std::mem::size_of].
-    pub fn new(bit_len: usize) -> Self {
-        let round = Self::BIT_SIZE - 1;
-        NetlinkBitArray(vec![0; ((bit_len + round) & !round) / Self::BIT_SIZE])
-    }
+    pub fn new(bit_len: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Resize the underlying vector to have enough space for
     /// the nearest multiple of [`size_of::<u32>()`][std::mem::size_of]
     /// rounded up.
-    pub fn resize_bits(&mut self, bit_len: usize) {
-        let round = Self::BIT_SIZE - 1;
-        self.0
-            .resize(((bit_len + round) & !round) / Self::BIT_SIZE, 0);
-    }
+    pub fn resize_bits(&mut self, bit_len: usize) { unreachable!() 
+
+
+
+}
 
     /// Resize the underlying vector to have enough space for
     /// the nearest multiple of [`size_of::<BitArrayType>()`][std::mem::size_of].
-    pub fn resize(&mut self, bytes: usize) {
-        let byte_round = size_of::<BitArrayType>() - 1;
-        self.0.resize(
-            ((bytes + byte_round) & !byte_round) / size_of::<BitArrayType>(),
-            0,
-        );
-    }
+    pub fn resize(&mut self, bytes: usize) { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the `n`th bit is set. Not zero indexed.
-    pub fn is_set(&self, n: usize) -> bool {
-        if n == 0 {
-            return false;
-        }
-        let n_1 = n - 1;
-        let bit_segment = self.0[n_1 / Self::BIT_SIZE];
-        if let Some(bit_shifted_n) = u32::try_from(n_1 % Self::BIT_SIZE)
-            .ok()
-            .and_then(|rem| 1u32.checked_shl(rem))
-        {
-            bit_segment & bit_shifted_n == bit_shifted_n
-        } else {
-            false
-        }
-    }
+    pub fn is_set(&self, n: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the `n`th bit. Not zero indexed.
-    pub fn set(&mut self, n: usize) {
-        if n == 0 {
-            return;
-        }
-        let n_1 = n - 1;
-        let bit_segment = self.0[n_1 / Self::BIT_SIZE];
-        if let Some(bit_shifted_n) = u32::try_from(n_1 % Self::BIT_SIZE)
-            .ok()
-            .and_then(|rem| 1u32.checked_shl(rem))
-        {
-            self.0[n_1 / Self::BIT_SIZE] = bit_segment | bit_shifted_n;
-        }
-    }
+    pub fn set(&mut self, n: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a vector representation of all of the bit positions set
     /// to 1 in this bit array.
@@ -98,45 +98,45 @@ impl NetlinkBitArray {
     /// array.set(23);
     /// assert_eq!(array.to_vec(), vec![4, 7, 23]);
     /// ```
-    pub fn to_vec(&self) -> Vec<u32> {
-        let mut bits = Vec::new();
-        for bit in 0..self.len_bits() {
-            let bit_shifted = 1 << (bit % Self::BIT_SIZE);
-            if bit_shifted & self.0[bit / Self::BIT_SIZE] == bit_shifted {
-                bits.push(bit as u32 + 1);
-            }
-        }
-        bits
-    }
+    pub fn to_vec(&self) -> Vec<u32> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the number of bits that can be contained in this bit
     /// array.
-    pub fn len_bits(&self) -> usize {
-        self.0.len() * Self::BIT_SIZE
-    }
+    pub fn len_bits(&self) -> usize { unreachable!() 
 
-    /// Return the length in bytes for this bit array.
-    pub fn len(&self) -> usize {
-        self.0.len() * size_of::<BitArrayType>()
-    }
-
-    pub(crate) fn as_mut_slice(&mut self) -> &mut [BitArrayType] {
-        self.0.as_mut_slice()
-    }
 }
 
-fn slice_to_mask(groups: &[u32]) -> Result<u32, MsgError> {
-    groups.iter().try_fold(0, |mask, next| {
-        if *next == 0 {
-            Ok(mask)
-        } else if next - 1 > 31 {
-            Err(MsgError::new(format!(
-                "Group {next} cannot be represented with a bit width of 32"
-            )))
-        } else {
-            Ok(mask | (1 << (*next - 1)))
-        }
-    })
+    /// Return the length in bytes for this bit array.
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+    pub(crate) fn as_mut_slice(&mut self) -> &mut [BitArrayType] { unreachable!() 
+
+}
+}
+
+fn slice_to_mask(groups: &[u32]) -> Result<u32, MsgError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn mask_to_vec(mask: u32) -> Vec<u32> {
@@ -161,56 +161,56 @@ impl Groups {
     }
 
     /// Add a new bitmask to the existing group set. Each bit represents a group.
-    pub fn add_bitmask(&mut self, mask: u32) {
-        for group in mask_to_vec(mask) {
-            if !self.0.contains(&group) {
-                self.0.push(group);
-            }
-        }
-    }
+    pub fn add_bitmask(&mut self, mask: u32) { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove a bitmask from the existing group set. Each bit represents a group
     /// and each bit set to 1 will be removed.
-    pub fn remove_bitmask(&mut self, mask: u32) {
-        let remove_items = mask_to_vec(mask);
-        self.0 = self
-            .0
-            .drain(..)
-            .filter(|g| !remove_items.contains(g))
-            .collect::<Vec<_>>();
-    }
+    pub fn remove_bitmask(&mut self, mask: u32) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a new set of groups from a list of numerical groups values. This differs
     /// from the bitmask representation where the value 3 represents group 3 in this
     /// format as opposed to 0x4 in the bitmask format.
-    pub fn new_groups(groups: &[u32]) -> Self {
-        let mut vec = groups.to_owned();
-        vec.retain(|g| g != &0);
-        Groups(vec)
-    }
+    pub fn new_groups(groups: &[u32]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Add a list of numerical groups values to the set of groups. This differs
     /// from the bitmask representation where the value 3 represents group 3 in this
     /// format as opposed to 0x4 in the bitmask format.
-    pub fn add_groups(&mut self, groups: &[u32]) {
-        for group in groups {
-            if *group != 0 && !self.0.contains(group) {
-                self.0.push(*group)
-            }
-        }
-    }
+    pub fn add_groups(&mut self, groups: &[u32]) { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove a list of numerical groups values from the set of groups. This differs
     /// from the bitmask representation where the value 3 represents group 3 in this
     /// format as opposed to 0x4 in the bitmask format.
-    pub fn remove_groups(&mut self, groups: &[u32]) {
-        self.0.retain(|g| !groups.contains(g));
-    }
+    pub fn remove_groups(&mut self, groups: &[u32]) { unreachable!() 
+
+}
 
     /// Return the set of groups as a bitmask. The representation of a bitmask is u32.
-    pub fn as_bitmask(&self) -> Result<u32, MsgError> {
-        slice_to_mask(&self.0)
-    }
+    pub fn as_bitmask(&self) -> Result<u32, MsgError> { unreachable!() 
+
+}
 
     /// Return the set of groups as a vector of group values.
     pub fn as_groups(&self) -> Vec<u32> {
@@ -218,9 +218,9 @@ impl Groups {
     }
 
     /// Return the set of groups as a vector of group values.
-    pub fn into_groups(self) -> Vec<u32> {
-        self.0
-    }
+    pub fn into_groups(self) -> Vec<u32> { unreachable!() 
+
+}
 
     /// Returns true if no group is set.
     pub fn is_empty(&self) -> bool {
@@ -254,15 +254,15 @@ pub mod synchronous {
     impl Deref for BufferPoolGuard<'_> {
         type Target = Vec<u8>;
 
-        fn deref(&self) -> &Self::Target {
-            &self.1
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl DerefMut for BufferPoolGuard<'_> {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.1
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 
     impl AsRef<[u8]> for BufferPoolGuard<'_> {
@@ -285,14 +285,14 @@ pub mod synchronous {
         }
 
         /// Reset the buffer to the original size.
-        pub fn reset(&mut self) {
-            self.1.resize(
-                option_env!("NELI_AUTO_BUFFER_LEN")
-                    .and_then(|s| s.parse::<usize>().ok())
-                    .unwrap_or(MAX_NL_LENGTH),
-                0,
-            );
-        }
+        pub fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl Drop for BufferPoolGuard<'_> {
@@ -449,67 +449,67 @@ pub mod asynchronous {
     impl Deref for BufferPoolGuard<'_> {
         type Target = Vec<u8>;
 
-        fn deref(&self) -> &Self::Target {
-            &self.2
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl DerefMut for BufferPoolGuard<'_> {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-            &mut self.2
-        }
+        fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
     }
 
     impl AsRef<[u8]> for BufferPoolGuard<'_> {
-        fn as_ref(&self) -> &[u8] {
-            self.2.as_ref()
-        }
+        fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
     }
 
     impl AsMut<[u8]> for BufferPoolGuard<'_> {
-        fn as_mut(&mut self) -> &mut [u8] {
-            self.2.as_mut()
-        }
+        fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
     }
 
     impl BufferPoolGuard<'_> {
         /// Reduce the size of the internal buffer to the number of bytes read.
-        pub fn reduce_size(&mut self, bytes_read: usize) {
-            assert!(bytes_read <= self.2.len());
-            self.2.resize(bytes_read, 0);
-        }
+        pub fn reduce_size(&mut self, bytes_read: usize) { unreachable!() 
+
+
+}
 
         /// Reset the buffer to the original size.
-        pub fn reset(&mut self) {
-            self.2.resize(
-                option_env!("NELI_AUTO_BUFFER_LEN")
-                    .and_then(|s| s.parse::<usize>().ok())
-                    .unwrap_or(MAX_NL_LENGTH),
-                0,
-            );
-        }
+        pub fn reset(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl Drop for BufferPoolGuard<'_> {
-        fn drop(&mut self) {
-            {
-                let mut vec = Vec::new();
-                swap(&mut self.2, &mut vec);
-                let mut pool = self.0.pool.lock();
-                vec.resize(
-                    option_env!("NELI_AUTO_BUFFER_LEN")
-                        .and_then(|s| s.parse::<usize>().ok())
-                        .unwrap_or(MAX_NL_LENGTH),
-                    0,
-                );
-                pool.push(vec);
-                trace!(
-                    "Semaphore released; current count is {}, max is {}",
-                    self.0.max - self.0.semaphore.available_permits(),
-                    self.0.semaphore.available_permits()
-                );
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// A pool of buffers available for reading concurrent netlink messages without
@@ -521,49 +521,49 @@ pub mod asynchronous {
     }
 
     impl Default for BufferPool {
-        fn default() -> Self {
-            let max_parallel = option_env!("NELI_MAX_PARALLEL_READ_OPS")
-                .and_then(|s| s.parse::<usize>().ok())
-                .unwrap_or(3);
-            let buffer_size = option_env!("NELI_AUTO_BUFFER_LEN")
-                .and_then(|s| s.parse::<usize>().ok())
-                .unwrap_or(MAX_NL_LENGTH);
+        fn default() -> Self { unreachable!() 
 
-            BufferPool {
-                pool: Mutex::new(
-                    (0..max_parallel)
-                        .map(|_| vec![0; buffer_size])
-                        .collect::<Vec<_>>(),
-                ),
-                max: max_parallel,
-                semaphore: Semaphore::new(max_parallel),
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl BufferPool {
         /// Acquire a buffer for use.
         ///
         /// This method is backed by a semaphore.
-        pub async fn acquire(&self) -> BufferPoolGuard<'_> {
-            let permit = self
-                .semaphore
-                .acquire()
-                .await
-                .expect("Semaphore is never closed");
-            let mut pool = self.pool.lock();
-            trace!(
-                "Semaphore acquired; current count is {}, available is {}",
-                self.max - self.semaphore.available_permits(),
-                self.semaphore.available_permits(),
-            );
-            BufferPoolGuard(
-                self,
-                permit,
-                pool.pop()
-                    .expect("Checked that there is an available permit"),
-            )
-        }
+        pub async fn acquire(&self) -> BufferPoolGuard<'_> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

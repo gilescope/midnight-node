@@ -19,9 +19,9 @@ pub(crate) struct ZeroTrieBuilderConst<const N: usize> {
 impl<const N: usize> ZeroTrieBuilderConst<N> {
     /// Non-const function that returns the current trie data as a slice.
     #[cfg(feature = "litemap")]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.data.as_const_slice().as_slice()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns the trie data, panicking if the buffer is the wrong size.
     pub const fn build_or_panic(self) -> [u8; N] {

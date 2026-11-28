@@ -15,40 +15,40 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        Isometry::from_parts(Translation::splat(val.translation), R::splat(val.rotation))
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        Isometry::from_parts(self.translation.extract(i), self.rotation.extract(i))
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        Isometry::from_parts(
-            self.translation.extract_unchecked(i),
-            self.rotation.extract_unchecked(i),
-        )
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.translation.replace(i, val.translation);
-        self.rotation.replace(i, val.rotation);
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.translation.replace_unchecked(i, val.translation);
-        self.rotation.replace_unchecked(i, val.rotation);
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        Isometry::from_parts(
-            self.translation.select(cond, other.translation),
-            self.rotation.select(cond, other.rotation),
-        )
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+
+
+
+}
 }

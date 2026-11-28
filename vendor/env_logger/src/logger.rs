@@ -207,9 +207,9 @@ impl Builder {
     /// ```
     ///
     /// [default environment variables]: struct.Env.html#default-environment-variables
-    pub fn parse_default_env(&mut self) -> &mut Self {
-        self.parse_env(Env::default())
-    }
+    pub fn parse_default_env(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Sets the format function for formatting the log output.
     ///
@@ -243,98 +243,98 @@ impl Builder {
     pub fn format<F>(&mut self, format: F) -> &mut Self
     where
         F: Fn(&mut Formatter, &Record<'_>) -> io::Result<()> + Sync + Send + 'static,
-    {
-        self.format.custom_format = Some(Box::new(format));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Use the default format.
     ///
     /// This method will clear any custom format set on the builder.
-    pub fn default_format(&mut self) -> &mut Self {
-        self.format = Default::default();
-        self
-    }
+    pub fn default_format(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the level in the default format.
-    pub fn format_level(&mut self, write: bool) -> &mut Self {
-        self.format.default_format.level(write);
-        self
-    }
+    pub fn format_level(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the source file path in the default format.
-    pub fn format_file(&mut self, write: bool) -> &mut Self {
-        self.format.default_format.file(write);
-        self
-    }
+    pub fn format_file(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the source line number path in the default format.
     ///
     /// Only has effect if `format_file` is also enabled
-    pub fn format_line_number(&mut self, write: bool) -> &mut Self {
-        self.format.default_format.line_number(write);
-        self
-    }
+    pub fn format_line_number(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the source path and line number
     ///
     /// Equivalent to calling both `format_file` and `format_line_number`
     /// with `true`
-    pub fn format_source_path(&mut self, write: bool) -> &mut Self {
-        self.format_file(write).format_line_number(write);
-        self
-    }
+    pub fn format_source_path(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the module path in the default format.
-    pub fn format_module_path(&mut self, write: bool) -> &mut Self {
-        self.format.default_format.module_path(write);
-        self
-    }
+    pub fn format_module_path(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Whether or not to write the target in the default format.
-    pub fn format_target(&mut self, write: bool) -> &mut Self {
-        self.format.default_format.target(write);
-        self
-    }
+    pub fn format_target(&mut self, write: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the amount of spaces to use to indent multiline log records.
     /// A value of `None` disables any kind of indentation.
-    pub fn format_indent(&mut self, indent: Option<usize>) -> &mut Self {
-        self.format.default_format.indent(indent);
-        self
-    }
+    pub fn format_indent(&mut self, indent: Option<usize>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures if timestamp should be included and in what precision.
-    pub fn format_timestamp(&mut self, timestamp: Option<fmt::TimestampPrecision>) -> &mut Self {
-        self.format.default_format.timestamp(timestamp);
-        self
-    }
+    pub fn format_timestamp(&mut self, timestamp: Option<fmt::TimestampPrecision>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Configures the timestamp to use second precision.
-    pub fn format_timestamp_secs(&mut self) -> &mut Self {
-        self.format_timestamp(Some(fmt::TimestampPrecision::Seconds))
-    }
+    pub fn format_timestamp_secs(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Configures the timestamp to use millisecond precision.
-    pub fn format_timestamp_millis(&mut self) -> &mut Self {
-        self.format_timestamp(Some(fmt::TimestampPrecision::Millis))
-    }
+    pub fn format_timestamp_millis(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Configures the timestamp to use microsecond precision.
-    pub fn format_timestamp_micros(&mut self) -> &mut Self {
-        self.format_timestamp(Some(fmt::TimestampPrecision::Micros))
-    }
+    pub fn format_timestamp_micros(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Configures the timestamp to use nanosecond precision.
-    pub fn format_timestamp_nanos(&mut self) -> &mut Self {
-        self.format_timestamp(Some(fmt::TimestampPrecision::Nanos))
-    }
+    pub fn format_timestamp_nanos(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// Configures the end of line suffix.
-    pub fn format_suffix(&mut self, suffix: &'static str) -> &mut Self {
-        self.format.default_format.suffix(suffix);
-        self
-    }
+    pub fn format_suffix(&mut self, suffix: &'static str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the format for structured key/value pairs in the log record
     ///
@@ -350,10 +350,10 @@ impl Builder {
     pub fn format_key_values<F>(&mut self, format: F) -> &mut Self
     where
         F: Fn(&mut Formatter, &dyn log::kv::Source) -> io::Result<()> + Sync + Send + 'static,
-    {
-        self.format.default_format.key_values(format);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Adds a directive to the filter for a specific module.
     ///
@@ -369,10 +369,10 @@ impl Builder {
     ///
     /// builder.filter_module("path::to::module", LevelFilter::Info);
     /// ```
-    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self {
-        self.filter.filter_module(module, level);
-        self
-    }
+    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Adds a directive to the filter for all modules.
     ///
@@ -410,10 +410,10 @@ impl Builder {
     ///
     /// builder.filter(Some("path::to::module"), LevelFilter::Info);
     /// ```
-    pub fn filter(&mut self, module: Option<&str>, level: LevelFilter) -> &mut Self {
-        self.filter.filter(module, level);
-        self
-    }
+    pub fn filter(&mut self, module: Option<&str>, level: LevelFilter) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Parses the directives string in the same form as the `RUST_LOG`
     /// environment variable.
@@ -463,10 +463,10 @@ impl Builder {
     ///
     /// builder.write_style(WriteStyle::Never);
     /// ```
-    pub fn write_style(&mut self, write_style: fmt::WriteStyle) -> &mut Self {
-        self.writer.write_style(write_style);
-        self
-    }
+    pub fn write_style(&mut self, write_style: fmt::WriteStyle) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Parses whether or not to write styles in the same form as the `RUST_LOG_STYLE`
     /// environment variable.
@@ -539,16 +539,16 @@ impl Builder {
 }
 
 impl std::fmt::Debug for Builder {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        if self.built {
-            f.debug_struct("Logger").field("built", &true).finish()
-        } else {
-            f.debug_struct("Logger")
-                .field("filter", &self.filter)
-                .field("writer", &self.writer)
-                .finish()
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The env logger.
@@ -606,9 +606,9 @@ impl Logger {
     pub fn from_env<'a, E>(env: E) -> Self
     where
         E: Into<Env<'a>>,
-    {
-        Builder::from_env(env).build()
-    }
+    { unreachable!() 
+
+}
 
     /// Creates the logger from the environment using default variable names.
     ///
@@ -627,9 +627,9 @@ impl Logger {
     /// ```
     ///
     /// [default environment variables]: struct.Env.html#default-environment-variables
-    pub fn from_default_env() -> Self {
-        Builder::from_default_env().build()
-    }
+    pub fn from_default_env() -> Self { unreachable!() 
+
+}
 
     /// Returns the maximum `LevelFilter` that this env logger instance is
     /// configured to output.
@@ -714,11 +714,11 @@ impl Log for Logger {
 }
 
 impl std::fmt::Debug for Logger {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Logger")
-            .field("filter", &self.filter)
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Set of environment variables to configure from.
@@ -739,19 +739,19 @@ pub struct Env<'a> {
 
 impl<'a> Env<'a> {
     /// Get a default set of environment variables.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Specify an environment variable to read the filter from.
     pub fn filter<E>(mut self, filter_env: E) -> Self
     where
         E: Into<Cow<'a, str>>,
-    {
-        self.filter = Var::new(filter_env);
+    { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Specify an environment variable to read the filter from.
     ///
@@ -760,11 +760,11 @@ impl<'a> Env<'a> {
     where
         E: Into<Cow<'a, str>>,
         V: Into<Cow<'a, str>>,
-    {
-        self.filter = Var::new_with_default(filter_env, default);
+    { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Use the default environment variable to read the filter from.
     ///
@@ -786,11 +786,11 @@ impl<'a> Env<'a> {
     pub fn write_style<E>(mut self, write_style_env: E) -> Self
     where
         E: Into<Cow<'a, str>>,
-    {
-        self.write_style = Var::new(write_style_env);
+    { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Specify an environment variable to read the style from.
     ///
@@ -799,11 +799,11 @@ impl<'a> Env<'a> {
     where
         E: Into<Cow<'a, str>>,
         V: Into<Cow<'a, str>>,
-    {
-        self.write_style = Var::new_with_default(write_style_env, default);
+    { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Use the default environment variable to read the style from.
     ///
@@ -811,11 +811,11 @@ impl<'a> Env<'a> {
     pub fn default_write_style_or<V>(mut self, default: V) -> Self
     where
         V: Into<Cow<'a, str>>,
-    {
-        self.write_style = Var::new_with_default(DEFAULT_WRITE_STYLE_ENV, default);
+    { unreachable!() 
 
-        self
-    }
+
+
+}
 
     fn get_write_style(&self) -> Option<String> {
         self.write_style.get()
@@ -826,9 +826,9 @@ impl<'a, T> From<T> for Env<'a>
 where
     T: Into<Cow<'a, str>>,
 {
-    fn from(filter_env: T) -> Self {
-        Env::default().filter(filter_env.into())
-    }
+    fn from(filter_env: T) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for Env<'_> {
@@ -964,9 +964,9 @@ where
 pub fn init_from_env<'a, E>(env: E)
 where
     E: Into<Env<'a>>,
-{
-    try_init_from_env(env)
-        .expect("env_logger::init_from_env should not be called after logger initialized");
+{ unreachable!() 
+
+
 }
 
 /// Create a new builder with the default environment variables.
@@ -989,8 +989,8 @@ pub fn builder() -> Builder {
 pub fn from_env<'a, E>(env: E) -> Builder
 where
     E: Into<Env<'a>>,
-{
-    Builder::from_env(env)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

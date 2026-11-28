@@ -19,18 +19,18 @@ pub enum AddrDistr {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for AddrDistr {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
-        let variant = d.u32()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        match variant {
-            0 => Ok(AddrDistr::SingleKeyDistribution(d.decode_with(ctx)?)),
-            1 => Ok(AddrDistr::BootstrapEraDistribution),
-            _ => Err(minicbor::decode::Error::message(
-                "invalid variant for addrdstr",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl minicbor::Encode<()> for AddrDistr {
@@ -38,23 +38,23 @@ impl minicbor::Encode<()> for AddrDistr {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            AddrDistr::SingleKeyDistribution(x) => {
-                e.array(2)?;
-                e.u32(0)?;
-                e.encode(x)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            AddrDistr::BootstrapEraDistribution => {
-                e.array(1)?;
-                e.u32(1)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -69,16 +69,16 @@ impl<'b, C> minicbor::Decode<'b, C> for AddrType {
     fn decode(
         d: &mut minicbor::Decoder<'b>,
         _ctx: &mut C,
-    ) -> Result<Self, minicbor::decode::Error> {
-        let variant = d.u32()?;
+    ) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        match variant {
-            0 => Ok(AddrType::PubKey),
-            1 => Ok(AddrType::Script),
-            2 => Ok(AddrType::Redeem),
-            x => Ok(AddrType::Other(x)),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for AddrType {
@@ -86,16 +86,16 @@ impl<C> minicbor::Encode<C> for AddrType {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            AddrType::PubKey => e.u32(0)?,
-            AddrType::Script => e.u32(1)?,
-            AddrType::Redeem => e.u32(2)?,
-            AddrType::Other(x) => e.u32(*x)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -106,18 +106,18 @@ pub enum AddrAttrProperty {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for AddrAttrProperty {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        let key = d.u8()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        match key {
-            0 => Ok(AddrAttrProperty::AddrDistr(d.decode_with(ctx)?)),
-            1 => Ok(AddrAttrProperty::DerivationPath(d.decode_with(ctx)?)),
-            2 => Ok(AddrAttrProperty::NetworkTag(d.decode_with(ctx)?)),
-            _ => Err(minicbor::decode::Error::message(
-                "unknown tag for address attribute",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for AddrAttrProperty {
@@ -125,28 +125,28 @@ impl<C> minicbor::Encode<C> for AddrAttrProperty {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            AddrAttrProperty::AddrDistr(x) => {
-                e.u8(0)?;
-                e.encode(x)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            AddrAttrProperty::DerivationPath(x) => {
-                e.u8(1)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-            AddrAttrProperty::NetworkTag(b) => {
-                e.u8(2)?;
-                e.encode(b)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd)]
@@ -157,19 +157,19 @@ pub enum SpendingData {
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for SpendingData {
-    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> {
-        d.array()?;
-        let key = d.u8()?;
+    fn decode(d: &mut minicbor::Decoder<'b>, ctx: &mut C) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-        match key {
-            0 => Ok(Self::PubKey(d.decode_with(ctx)?)),
-            1 => Ok(Self::Script(d.decode_with(ctx)?)),
-            2 => Ok(Self::Redeem(d.decode_with(ctx)?)),
-            _ => Err(minicbor::decode::Error::message(
-                "unknown tag for spending data",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> minicbor::Encode<C> for SpendingData {
@@ -177,30 +177,30 @@ impl<C> minicbor::Encode<C> for SpendingData {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        match self {
-            Self::PubKey(x) => {
-                e.u8(0)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-            Self::Script(x) => {
-                e.u8(1)?;
-                e.encode(x)?;
 
-                Ok(())
-            }
-            Self::Redeem(b) => {
-                e.u8(2)?;
-                e.encode(b)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type AddrAttrs = OrderPreservingProperties<AddrAttrProperty>;
@@ -223,50 +223,50 @@ impl AddressPayload {
         addrtype: &AddrType,
         spending_data: &SpendingData,
         attributes: &AddrAttrs,
-    ) -> Hash<28> {
-        let parts = (addrtype, spending_data, attributes);
-        let buf = minicbor::to_vec(parts).unwrap();
+    ) -> Hash<28> { unreachable!() 
 
-        pallas_crypto::hash::Hasher::<224>::hash(&sha3_256(&buf))
-    }
 
-    pub fn new(addrtype: AddrType, spending_data: SpendingData, attributes: AddrAttrs) -> Self {
-        AddressPayload {
-            root: Self::hash_address_id(&addrtype, &spending_data, &attributes),
-            attributes,
-            addrtype,
-        }
-    }
+
+
+}
+
+    pub fn new(addrtype: AddrType, spending_data: SpendingData, attributes: AddrAttrs) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     // bootstrap era + no hdpayload address
     pub fn new_redeem(
         pubkey: pallas_crypto::key::ed25519::PublicKey,
         network_tag: Option<Vec<u8>>,
-    ) -> Self {
-        let spending_data = SpendingData::Redeem(ByteVec::from(Vec::from(pubkey.as_ref())));
+    ) -> Self { unreachable!() 
 
-        let attributes = match network_tag {
-            Some(x) => vec![
-                //AddrAttrProperty::DerivationPath(ByteVec::from(vec![])),
-                //AddrAttrProperty::AddrDistr(AddrDistr::BootstrapEraDistribution),
-                AddrAttrProperty::NetworkTag(x.into()),
-            ]
-            .into(),
-            None => vec![
-                //AddrAttrProperty::DerivationPath(ByteVec::from(vec![])),
-                //AddrAttrProperty::AddrDistr(AddrDistr::BootstrapEraDistribution),
-            ]
-            .into(),
-        };
 
-        Self::new(AddrType::Redeem, spending_data, attributes)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<AddressPayload> for ByronAddress {
-    fn from(value: AddressPayload) -> Self {
-        ByronAddress::from_decoded(value)
-    }
+    fn from(value: AddressPayload) -> Self { unreachable!() 
+
+}
 }
 
 /// New type wrapping a Byron address primitive
@@ -282,51 +282,51 @@ pub struct ByronAddress {
 const CRC: crc::Crc<u32> = crc::Crc::<u32>::new(&crc::CRC_32_ISO_HDLC);
 
 impl ByronAddress {
-    pub fn new(payload: &[u8], crc: u32) -> Self {
-        Self {
-            payload: TagWrap(ByteVec::from(Vec::from(payload))),
-            crc,
-        }
-    }
+    pub fn new(payload: &[u8], crc: u32) -> Self { unreachable!() 
 
-    pub fn from_decoded(payload: AddressPayload) -> Self {
-        let payload = minicbor::to_vec(payload).unwrap();
-        let c = CRC.checksum(&payload);
-        ByronAddress::new(&payload, c)
-    }
 
-    pub fn from_bytes(value: &[u8]) -> Result<Self, Error> {
-        pallas_codec::minicbor::decode(value).map_err(Error::InvalidByronCbor)
-    }
+
+
+}
+
+    pub fn from_decoded(payload: AddressPayload) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn from_bytes(value: &[u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 
     // Tries to decode an address from its hex representation
-    pub fn from_base58(value: &str) -> Result<Self, Error> {
-        let bytes = base58::FromBase58::from_base58(value).map_err(Error::BadBase58)?;
-        Self::from_bytes(&bytes)
-    }
+    pub fn from_base58(value: &str) -> Result<Self, Error> { unreachable!() 
+
+
+}
 
     /// Gets a numeric id describing the type of the address
-    pub fn typeid(&self) -> u8 {
-        0b1000
-    }
+    pub fn typeid(&self) -> u8 { unreachable!() 
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        pallas_codec::minicbor::to_vec(self).unwrap()
-    }
+}
 
-    pub fn to_base58(&self) -> String {
-        let bytes = self.to_vec();
-        base58::ToBase58::to_base58(bytes.as_slice())
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
 
-    pub fn to_hex(&self) -> String {
-        let bytes = self.to_vec();
-        hex::encode(bytes)
-    }
+}
 
-    pub fn decode(&self) -> Result<AddressPayload, Error> {
-        minicbor::decode(&self.payload.0).map_err(Error::InvalidByronCbor)
-    }
+    pub fn to_base58(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn decode(&self) -> Result<AddressPayload, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

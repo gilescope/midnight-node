@@ -39,15 +39,15 @@ pub struct FramedRead<T, D> {
 impl<T, D> Deref for FramedRead<T, D> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, D> DerefMut for FramedRead<T, D> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T, D> FramedRead<T, D>
@@ -72,55 +72,55 @@ where
             buffer,
             ..
         }: FramedReadParts<T, D>,
-    ) -> Self {
-        Self {
-            inner: framed_read_2(Fuse::new(io, decoder), Some(buffer)),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Consumes the `FramedRead`, returning its parts such that a
     /// new `FramedRead` may be constructed, possibly with a different decoder.
     ///
     /// See also [`FramedRead::from_parts`].
-    pub fn into_parts(self) -> FramedReadParts<T, D> {
-        let (fuse, buffer) = self.inner.into_parts();
-        FramedReadParts {
-            io: fuse.t,
-            decoder: fuse.u,
-            buffer,
-            _priv: (),
-        }
-    }
+    pub fn into_parts(self) -> FramedReadParts<T, D> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Consumes the `FramedRead`, returning its underlying I/O stream.
     ///
     /// Note that data that has already been read but not yet consumed
     /// by the decoder is dropped. To retain any such potentially
     /// buffered data, use [`FramedRead::into_parts()`].
-    pub fn into_inner(self) -> T {
-        self.into_parts().io
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying decoder.
     ///
     /// Note that care should be taken to not tamper with the underlying decoder
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn decoder(&self) -> &D {
-        &self.inner.u
-    }
+    pub fn decoder(&self) -> &D { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying decoder.
     ///
     /// Note that care should be taken to not tamper with the underlying decoder
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn decoder_mut(&mut self) -> &mut D {
-        &mut self.inner.u
-    }
+    pub fn decoder_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 
     /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut {
-        &self.inner.buffer
-    }
+    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 }
 
 impl<T, D> Stream for FramedRead<T, D>
@@ -153,9 +153,9 @@ impl<T> Deref for FramedRead2<T> {
 }
 
 impl<T> DerefMut for FramedRead2<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 const INITIAL_CAPACITY: usize = 8 * 1024;
@@ -238,9 +238,9 @@ impl<T> FramedRead2<T> {
         (self.inner, self.buffer)
     }
 
-    pub fn buffer(&self) -> &BytesMut {
-        &self.buffer
-    }
+    pub fn buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 }
 
 /// The parts obtained from (FramedRead::into_parts).
@@ -262,12 +262,12 @@ impl<T, D> FramedReadParts<T, D> {
     where
         E: Decoder,
         F: FnOnce(D) -> E,
-    {
-        FramedReadParts {
-            io: self.io,
-            decoder: f(self.decoder),
-            buffer: self.buffer,
-            _priv: (),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

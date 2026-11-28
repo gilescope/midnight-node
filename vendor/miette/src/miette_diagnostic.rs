@@ -39,46 +39,46 @@ pub struct MietteDiagnostic {
 }
 
 impl Display for MietteDiagnostic {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", &self.message)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for MietteDiagnostic {}
 
 impl Diagnostic for MietteDiagnostic {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.code
-            .as_ref()
-            .map(Box::new)
-            .map(|c| c as Box<dyn Display>)
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<Severity> {
-        self.severity
-    }
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.help
-            .as_ref()
-            .map(Box::new)
-            .map(|c| c as Box<dyn Display>)
-    }
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.url
-            .as_ref()
-            .map(Box::new)
-            .map(|c| c as Box<dyn Display>)
-    }
 
-    fn labels(&self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + '_>> {
-        self.labels
-            .as_ref()
-            .map(|ls| ls.iter().cloned())
-            .map(Box::new)
-            .map(|b| b as Box<dyn Iterator<Item = LabeledSpan>>)
-    }
+}
+
+    fn severity(&self) -> Option<Severity> { unreachable!() 
+
+}
+
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+
+
+
+}
+
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
+
+
+
+
+}
+
+    fn labels(&self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + '_>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl MietteDiagnostic {
@@ -92,16 +92,16 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.to_string(), "Oops, something went wrong!");
     /// assert_eq!(diag.message, "Oops, something went wrong!");
     /// ```
-    pub fn new(message: impl Into<String>) -> Self {
-        Self {
-            message: message.into(),
-            labels: None,
-            severity: None,
-            code: None,
-            help: None,
-            url: None,
-        }
-    }
+    pub fn new(message: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return new diagnostic with the given code.
     ///
@@ -113,10 +113,10 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "Oops, something went wrong!");
     /// assert_eq!(diag.code, Some("foo::bar::baz".to_string()));
     /// ```
-    pub fn with_code(mut self, code: impl Into<String>) -> Self {
-        self.code = Some(code.into());
-        self
-    }
+    pub fn with_code(mut self, code: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with the given severity.
     ///
@@ -128,10 +128,10 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "I warn you to stop!");
     /// assert_eq!(diag.severity, Some(Severity::Warning));
     /// ```
-    pub fn with_severity(mut self, severity: Severity) -> Self {
-        self.severity = Some(severity);
-        self
-    }
+    pub fn with_severity(mut self, severity: Severity) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with the given help message.
     ///
@@ -143,10 +143,10 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "PC is not working");
     /// assert_eq!(diag.help, Some("Try to reboot it again".to_string()));
     /// ```
-    pub fn with_help(mut self, help: impl Into<String>) -> Self {
-        self.help = Some(help.into());
-        self
-    }
+    pub fn with_help(mut self, help: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with the given URL.
     ///
@@ -162,10 +162,10 @@ impl MietteDiagnostic {
     ///     Some("https://letmegooglethat.com/?q=Why+my+pc+doesn%27t+work".to_string())
     /// );
     /// ```
-    pub fn with_url(mut self, url: impl Into<String>) -> Self {
-        self.url = Some(url.into());
-        self
-    }
+    pub fn with_url(mut self, url: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with the given label.
     ///
@@ -182,10 +182,10 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "Wrong best language");
     /// assert_eq!(diag.labels, Some(vec![label]));
     /// ```
-    pub fn with_label(mut self, label: impl Into<LabeledSpan>) -> Self {
-        self.labels = Some(vec![label.into()]);
-        self
-    }
+    pub fn with_label(mut self, label: impl Into<LabeledSpan>) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with the given labels.
     ///
@@ -205,10 +205,10 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "Typos in 'hello world'");
     /// assert_eq!(diag.labels, Some(labels));
     /// ```
-    pub fn with_labels(mut self, labels: impl IntoIterator<Item = LabeledSpan>) -> Self {
-        self.labels = Some(labels.into_iter().collect());
-        self
-    }
+    pub fn with_labels(mut self, labels: impl IntoIterator<Item = LabeledSpan>) -> Self { unreachable!() 
+
+
+}
 
     /// Return new diagnostic with new label added to the existing ones.
     ///
@@ -226,12 +226,12 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "Typos in 'hello world'");
     /// assert_eq!(diag.labels, Some(vec![label1, label2]));
     /// ```
-    pub fn and_label(mut self, label: impl Into<LabeledSpan>) -> Self {
-        let mut labels = self.labels.unwrap_or_default();
-        labels.push(label.into());
-        self.labels = Some(labels);
-        self
-    }
+    pub fn and_label(mut self, label: impl Into<LabeledSpan>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return new diagnostic with new labels added to the existing ones.
     ///
@@ -250,12 +250,12 @@ impl MietteDiagnostic {
     /// assert_eq!(diag.message, "Typos in 'hello world!'");
     /// assert_eq!(diag.labels, Some(vec![label1, label2, label3]));
     /// ```
-    pub fn and_labels(mut self, labels: impl IntoIterator<Item = LabeledSpan>) -> Self {
-        let mut all_labels = self.labels.unwrap_or_default();
-        all_labels.extend(labels.into_iter());
-        self.labels = Some(all_labels);
-        self
-    }
+    pub fn and_labels(mut self, labels: impl IntoIterator<Item = LabeledSpan>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]

@@ -141,9 +141,9 @@ impl Utf8PathBuf {
     /// ```
     #[must_use]
     #[cfg(not(pathbuf_const_new))]
-    pub fn new() -> Utf8PathBuf {
-        Utf8PathBuf(PathBuf::new())
-    }
+    pub fn new() -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Creates a new [`Utf8PathBuf`] from a [`PathBuf`] containing valid UTF-8 characters.
     ///
@@ -174,12 +174,12 @@ impl Utf8PathBuf {
     /// # #[cfg(unix)]
     /// Utf8PathBuf::from_path_buf(non_unicode_path).expect_err("non-Unicode path failed");
     /// ```
-    pub fn from_path_buf(path: PathBuf) -> Result<Utf8PathBuf, PathBuf> {
-        match path.into_os_string().into_string() {
-            Ok(string) => Ok(Utf8PathBuf::from(string)),
-            Err(os_string) => Err(PathBuf::from(os_string)),
-        }
-    }
+    pub fn from_path_buf(path: PathBuf) -> Result<Utf8PathBuf, PathBuf> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new [`Utf8PathBuf`] from an [`OsString`] containing valid UTF-8 characters.
     ///
@@ -212,12 +212,12 @@ impl Utf8PathBuf {
     /// Utf8PathBuf::from_os_string(non_unicode_string).expect_err("non-Unicode path failed");
     /// # }
     /// ```
-    pub fn from_os_string(os_string: OsString) -> Result<Utf8PathBuf, OsString> {
-        match os_string.into_string() {
-            Ok(string) => Ok(Utf8PathBuf::from(string)),
-            Err(os_string) => Err(os_string),
-        }
-    }
+    pub fn from_os_string(os_string: OsString) -> Result<Utf8PathBuf, OsString> { unreachable!() 
+
+
+
+
+}
 
     /// Converts a [`Utf8PathBuf`] to a [`PathBuf`].
     ///
@@ -241,9 +241,9 @@ impl Utf8PathBuf {
     /// assert_eq!(new_utf8_path_buf, "foo.txt");
     /// ```
     #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_std_path_buf(self) -> PathBuf {
-        self.into()
-    }
+    pub fn into_std_path_buf(self) -> PathBuf { unreachable!() 
+
+}
 
     /// Creates a new [`Utf8PathBuf`] with a given capacity used to create the internal [`PathBuf`].
     /// See [`with_capacity`] defined on [`PathBuf`].
@@ -265,9 +265,9 @@ impl Utf8PathBuf {
     /// [`with_capacity`]: PathBuf::with_capacity
     #[allow(clippy::incompatible_msrv)]
     #[must_use]
-    pub fn with_capacity(capacity: usize) -> Utf8PathBuf {
-        Utf8PathBuf(PathBuf::with_capacity(capacity))
-    }
+    pub fn with_capacity(capacity: usize) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Coerces to a [`Utf8Path`] slice.
     ///
@@ -303,10 +303,10 @@ impl Utf8PathBuf {
     #[cfg(os_string_pathbuf_leak)]
     #[allow(clippy::incompatible_msrv)]
     #[inline]
-    pub fn leak<'a>(self) -> &'a mut Utf8Path {
-        // SAFETY: every Utf8PathBuf constructor ensures that self is valid UTF-8
-        unsafe { Utf8Path::assume_utf8_mut(self.0.leak()) }
-    }
+    pub fn leak<'a>(self) -> &'a mut Utf8Path { unreachable!() 
+
+
+}
 
     /// Extends `self` with `path`.
     ///
@@ -339,9 +339,9 @@ impl Utf8PathBuf {
     /// path.push("/etc");
     /// assert_eq!(path, Utf8PathBuf::from("/etc"));
     /// ```
-    pub fn push(&mut self, path: impl AsRef<Utf8Path>) {
-        self.0.push(&path.as_ref().0)
-    }
+    pub fn push(&mut self, path: impl AsRef<Utf8Path>) { unreachable!() 
+
+}
 
     /// Truncates `self` to [`self.parent`].
     ///
@@ -391,9 +391,9 @@ impl Utf8PathBuf {
     /// buf.set_file_name("baz.txt");
     /// assert_eq!(buf, Utf8PathBuf::from("/baz.txt"));
     /// ```
-    pub fn set_file_name(&mut self, file_name: impl AsRef<str>) {
-        self.0.set_file_name(file_name.as_ref())
-    }
+    pub fn set_file_name(&mut self, file_name: impl AsRef<str>) { unreachable!() 
+
+}
 
     /// Updates [`self.extension`] to `extension`.
     ///
@@ -419,9 +419,9 @@ impl Utf8PathBuf {
     /// p.set_extension("dark_side");
     /// assert_eq!(Utf8Path::new("/feel/the.dark_side"), p.as_path());
     /// ```
-    pub fn set_extension(&mut self, extension: impl AsRef<str>) -> bool {
-        self.0.set_extension(extension.as_ref())
-    }
+    pub fn set_extension(&mut self, extension: impl AsRef<str>) -> bool { unreachable!() 
+
+}
 
     /// Appends to [`self.extension`] with `extension`.
     ///
@@ -458,9 +458,9 @@ impl Utf8PathBuf {
     /// ```
     #[cfg(path_add_extension)]
     #[expect(clippy::incompatible_msrv)]
-    pub fn add_extension<S: AsRef<str>>(&mut self, extension: S) -> bool {
-        self.0.add_extension(extension.as_ref())
-    }
+    pub fn add_extension<S: AsRef<str>>(&mut self, extension: S) -> bool { unreachable!() 
+
+}
 
     /// Consumes the [`Utf8PathBuf`], yielding its internal [`String`] storage.
     ///
@@ -474,9 +474,9 @@ impl Utf8PathBuf {
     /// assert_eq!(s, "/the/head");
     /// ```
     #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_string(self) -> String {
-        self.into_os_string().into_string().unwrap()
-    }
+    pub fn into_string(self) -> String { unreachable!() 
+
+}
 
     /// Consumes the [`Utf8PathBuf`], yielding its internal [`OsString`] storage.
     ///
@@ -491,46 +491,46 @@ impl Utf8PathBuf {
     /// assert_eq!(s, OsStr::new("/the/head"));
     /// ```
     #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_os_string(self) -> OsString {
-        self.0.into_os_string()
-    }
+    pub fn into_os_string(self) -> OsString { unreachable!() 
+
+}
 
     /// Converts this [`Utf8PathBuf`] into a [boxed](Box) [`Utf8Path`].
     #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_boxed_path(self) -> Box<Utf8Path> {
-        let ptr = Box::into_raw(self.0.into_boxed_path()) as *mut Utf8Path;
-        // SAFETY:
-        // * self is valid UTF-8
-        // * ptr was constructed by consuming self so it represents an owned path
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *mut Path to
-        //   *mut Utf8Path is valid
-        unsafe { Box::from_raw(ptr) }
-    }
+    pub fn into_boxed_path(self) -> Box<Utf8Path> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Invokes [`capacity`] on the underlying instance of [`PathBuf`].
     ///
     /// [`capacity`]: PathBuf::capacity
     #[allow(clippy::incompatible_msrv)]
     #[must_use]
-    pub fn capacity(&self) -> usize {
-        self.0.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Invokes [`clear`] on the underlying instance of [`PathBuf`].
     ///
     /// [`clear`]: PathBuf::clear
     #[allow(clippy::incompatible_msrv)]
-    pub fn clear(&mut self) {
-        self.0.clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Invokes [`reserve`] on the underlying instance of [`PathBuf`].
     ///
     /// [`reserve`]: PathBuf::reserve
     #[allow(clippy::incompatible_msrv)]
-    pub fn reserve(&mut self, additional: usize) {
-        self.0.reserve(additional)
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Invokes [`try_reserve`] on the underlying instance of [`PathBuf`].
     ///
@@ -543,17 +543,17 @@ impl Utf8PathBuf {
     pub fn try_reserve(
         &mut self,
         additional: usize,
-    ) -> Result<(), std::collections::TryReserveError> {
-        self.0.try_reserve(additional)
-    }
+    ) -> Result<(), std::collections::TryReserveError> { unreachable!() 
+
+}
 
     /// Invokes [`reserve_exact`] on the underlying instance of [`PathBuf`].
     ///
     /// [`reserve_exact`]: PathBuf::reserve_exact
     #[allow(clippy::incompatible_msrv)]
-    pub fn reserve_exact(&mut self, additional: usize) {
-        self.0.reserve_exact(additional)
-    }
+    pub fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Invokes [`try_reserve_exact`] on the underlying instance of [`PathBuf`].
     ///
@@ -566,26 +566,26 @@ impl Utf8PathBuf {
     pub fn try_reserve_exact(
         &mut self,
         additional: usize,
-    ) -> Result<(), std::collections::TryReserveError> {
-        self.0.try_reserve_exact(additional)
-    }
+    ) -> Result<(), std::collections::TryReserveError> { unreachable!() 
+
+}
 
     /// Invokes [`shrink_to_fit`] on the underlying instance of [`PathBuf`].
     ///
     /// [`shrink_to_fit`]: PathBuf::shrink_to_fit
     #[allow(clippy::incompatible_msrv)]
-    pub fn shrink_to_fit(&mut self) {
-        self.0.shrink_to_fit()
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Invokes [`shrink_to`] on the underlying instance of [`PathBuf`].
     ///
     /// [`shrink_to`]: PathBuf::shrink_to
     #[allow(clippy::incompatible_msrv)]
     #[inline]
-    pub fn shrink_to(&mut self, min_capacity: usize) {
-        self.0.shrink_to(min_capacity)
-    }
+    pub fn shrink_to(&mut self, min_capacity: usize) { unreachable!() 
+
+}
 }
 
 impl Deref for Utf8PathBuf {
@@ -600,9 +600,9 @@ impl Deref for Utf8PathBuf {
 #[cfg(path_buf_deref_mut)]
 #[allow(clippy::incompatible_msrv)]
 impl std::ops::DerefMut for Utf8PathBuf {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        unsafe { Utf8Path::assume_utf8_mut(&mut self.0) }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Utf8PathBuf {
@@ -618,11 +618,11 @@ impl fmt::Display for Utf8PathBuf {
 }
 
 impl<P: AsRef<Utf8Path>> Extend<P> for Utf8PathBuf {
-    fn extend<I: IntoIterator<Item = P>>(&mut self, iter: I) {
-        for path in iter {
-            self.push(path);
-        }
-    }
+    fn extend<I: IntoIterator<Item = P>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 /// A slice of a UTF-8 path (akin to [`str`]).
@@ -680,11 +680,11 @@ impl Utf8Path {
     /// let from_path = Utf8Path::new(&from_string);
     /// assert_eq!(from_string, from_path);
     /// ```
-    pub fn new(s: &(impl AsRef<str> + ?Sized)) -> &Utf8Path {
-        let path = Path::new(s.as_ref());
-        // SAFETY: s is a str which means it is always valid UTF-8
-        unsafe { Utf8Path::assume_utf8(path) }
-    }
+    pub fn new(s: &(impl AsRef<str> + ?Sized)) -> &Utf8Path { unreachable!() 
+
+
+
+}
 
     /// Converts a [`Path`] to a [`Utf8Path`].
     ///
@@ -715,9 +715,9 @@ impl Utf8Path {
     /// # #[cfg(unix)]
     /// assert!(Utf8Path::from_path(non_unicode_path).is_none(), "non-Unicode path failed");
     /// ```
-    pub fn from_path(path: &Path) -> Option<&Utf8Path> {
-        path.as_os_str().to_str().map(Utf8Path::new)
-    }
+    pub fn from_path(path: &Path) -> Option<&Utf8Path> { unreachable!() 
+
+}
 
     /// Converts an [`OsStr`] to a [`Utf8Path`].
     ///
@@ -746,9 +746,9 @@ impl Utf8Path {
     /// # #[cfg(unix)]
     /// assert!(Utf8Path::from_os_str(non_unicode_str).is_none(), "non-Unicode string failed");
     /// ```
-    pub fn from_os_str(path: &OsStr) -> Option<&Utf8Path> {
-        path.to_str().map(Utf8Path::new)
-    }
+    pub fn from_os_str(path: &OsStr) -> Option<&Utf8Path> { unreachable!() 
+
+}
 
     /// Converts a [`Utf8Path`] to a [`Path`].
     ///
@@ -772,9 +772,9 @@ impl Utf8Path {
     /// assert_eq!(new_utf8_path, "foo.txt");
     /// ```
     #[inline]
-    pub fn as_std_path(&self) -> &Path {
-        self.as_ref()
-    }
+    pub fn as_std_path(&self) -> &Path { unreachable!() 
+
+}
 
     /// Yields the underlying [`str`] slice.
     ///
@@ -827,9 +827,9 @@ impl Utf8Path {
     #[inline]
     #[must_use = "this returns the result of the operation, \
                   without modifying the original"]
-    pub fn to_path_buf(&self) -> Utf8PathBuf {
-        Utf8PathBuf(self.0.to_path_buf())
-    }
+    pub fn to_path_buf(&self) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Utf8Path`] is absolute, i.e., if it is independent of
     /// the current directory.
@@ -851,9 +851,9 @@ impl Utf8Path {
     /// [`has_root`]: Utf8Path::has_root
     #[inline]
     #[must_use]
-    pub fn is_absolute(&self) -> bool {
-        self.0.is_absolute()
-    }
+    pub fn is_absolute(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Utf8Path`] is relative, i.e., not absolute.
     ///
@@ -870,9 +870,9 @@ impl Utf8Path {
     /// [`is_absolute`]: Utf8Path::is_absolute
     #[inline]
     #[must_use]
-    pub fn is_relative(&self) -> bool {
-        self.0.is_relative()
-    }
+    pub fn is_relative(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Utf8Path`] has a root.
     ///
@@ -892,9 +892,9 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn has_root(&self) -> bool {
-        self.0.has_root()
-    }
+    pub fn has_root(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the [`Path`] without its final component, if there is one.
     ///
@@ -915,12 +915,12 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn parent(&self) -> Option<&Utf8Path> {
-        self.0.parent().map(|path| {
-            // SAFETY: self is valid UTF-8, so parent is valid UTF-8 as well
-            unsafe { Utf8Path::assume_utf8(path) }
-        })
-    }
+    pub fn parent(&self) -> Option<&Utf8Path> { unreachable!() 
+
+
+
+
+}
 
     /// Produces an iterator over [`Utf8Path`] and its ancestors.
     ///
@@ -951,9 +951,9 @@ impl Utf8Path {
     ///
     /// [`parent`]: Utf8Path::parent
     #[inline]
-    pub fn ancestors(&self) -> Utf8Ancestors<'_> {
-        Utf8Ancestors(self.0.ancestors())
-    }
+    pub fn ancestors(&self) -> Utf8Ancestors<'_> { unreachable!() 
+
+}
 
     /// Returns the final component of the [`Utf8Path`], if there is one.
     ///
@@ -976,12 +976,12 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn file_name(&self) -> Option<&str> {
-        self.0.file_name().map(|s| {
-            // SAFETY: self is valid UTF-8, so file_name is valid UTF-8 as well
-            unsafe { str_assume_utf8(s) }
-        })
-    }
+    pub fn file_name(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a path that, when joined onto `base`, yields `self`.
     ///
@@ -1012,13 +1012,13 @@ impl Utf8Path {
     /// assert_eq!(path.strip_prefix(prefix), Ok(Utf8Path::new("haha/foo.txt")));
     /// ```
     #[inline]
-    pub fn strip_prefix(&self, base: impl AsRef<Path>) -> Result<&Utf8Path, StripPrefixError> {
-        self.0.strip_prefix(base).map(|path| {
-            // SAFETY: self is valid UTF-8, and strip_prefix returns a part of self (or an empty
-            // string), so it is valid UTF-8 as well.
-            unsafe { Utf8Path::assume_utf8(path) }
-        })
-    }
+    pub fn strip_prefix(&self, base: impl AsRef<Path>) -> Result<&Utf8Path, StripPrefixError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Determines whether `base` is a prefix of `self`.
     ///
@@ -1093,12 +1093,12 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn file_stem(&self) -> Option<&str> {
-        self.0.file_stem().map(|s| {
-            // SAFETY: self is valid UTF-8, so file_stem is valid UTF-8 as well
-            unsafe { str_assume_utf8(s) }
-        })
-    }
+    pub fn file_stem(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Extracts the prefix of [`self.file_name`].
     ///
@@ -1126,12 +1126,12 @@ impl Utf8Path {
     #[expect(clippy::incompatible_msrv)]
     #[inline]
     #[must_use]
-    pub fn file_prefix(&self) -> Option<&str> {
-        self.0.file_prefix().map(|s| {
-            // SAFETY: self is valid UTF-8, so file_prefix is valid UTF-8 as well
-            unsafe { str_assume_utf8(s) }
-        })
-    }
+    pub fn file_prefix(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Extracts the extension of [`self.file_name`], if possible.
     ///
@@ -1154,12 +1154,12 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn extension(&self) -> Option<&str> {
-        self.0.extension().map(|s| {
-            // SAFETY: self is valid UTF-8, so extension is valid UTF-8 as well
-            unsafe { str_assume_utf8(s) }
-        })
-    }
+    pub fn extension(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Creates an owned [`Utf8PathBuf`] with `path` adjoined to `self`.
     ///
@@ -1174,9 +1174,9 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn join(&self, path: impl AsRef<Utf8Path>) -> Utf8PathBuf {
-        Utf8PathBuf(self.0.join(&path.as_ref().0))
-    }
+    pub fn join(&self, path: impl AsRef<Utf8Path>) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Creates an owned [`PathBuf`] with `path` adjoined to `self`.
     ///
@@ -1192,9 +1192,9 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn join_os(&self, path: impl AsRef<Path>) -> PathBuf {
-        self.0.join(path)
-    }
+    pub fn join_os(&self, path: impl AsRef<Path>) -> PathBuf { unreachable!() 
+
+}
 
     /// Creates an owned [`Utf8PathBuf`] like `self` but with the given file name.
     ///
@@ -1213,9 +1213,9 @@ impl Utf8Path {
     /// ```
     #[inline]
     #[must_use]
-    pub fn with_file_name(&self, file_name: impl AsRef<str>) -> Utf8PathBuf {
-        Utf8PathBuf(self.0.with_file_name(file_name.as_ref()))
-    }
+    pub fn with_file_name(&self, file_name: impl AsRef<str>) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Creates an owned [`Utf8PathBuf`] like `self` but with the given extension.
     ///
@@ -1235,9 +1235,9 @@ impl Utf8Path {
     /// assert_eq!(path.with_extension("").with_extension("txt"), Utf8PathBuf::from("foo.txt"));
     /// ```
     #[inline]
-    pub fn with_extension(&self, extension: impl AsRef<str>) -> Utf8PathBuf {
-        Utf8PathBuf(self.0.with_extension(extension.as_ref()))
-    }
+    pub fn with_extension(&self, extension: impl AsRef<str>) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Creates an owned [`Utf8PathBuf`] like `self` but with the extension added.
     ///
@@ -1260,9 +1260,9 @@ impl Utf8Path {
     #[cfg(path_add_extension)]
     #[expect(clippy::incompatible_msrv)]
     #[inline]
-    pub fn with_added_extension<S: AsRef<str>>(&self, extension: S) -> Utf8PathBuf {
-        Utf8PathBuf(self.0.with_added_extension(extension.as_ref()))
-    }
+    pub fn with_added_extension<S: AsRef<str>>(&self, extension: S) -> Utf8PathBuf { unreachable!() 
+
+}
 
     /// Produces an iterator over the [`Utf8Component`]s of the path.
     ///
@@ -1297,9 +1297,9 @@ impl Utf8Path {
     ///
     /// [`CurDir`]: Utf8Component::CurDir
     #[inline]
-    pub fn components(&self) -> Utf8Components<'_> {
-        Utf8Components(self.0.components())
-    }
+    pub fn components(&self) -> Utf8Components<'_> { unreachable!() 
+
+}
 
     /// Produces an iterator over the path's components viewed as [`str`]
     /// slices.
@@ -1321,11 +1321,11 @@ impl Utf8Path {
     /// assert_eq!(it.next(), None)
     /// ```
     #[inline]
-    pub fn iter(&self) -> Iter<'_> {
-        Iter {
-            inner: self.components(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+
+
+}
 
     /// Queries the file system to get information about a file, directory, etc.
     ///
@@ -1344,9 +1344,9 @@ impl Utf8Path {
     /// println!("{:?}", metadata.file_type());
     /// ```
     #[inline]
-    pub fn metadata(&self) -> io::Result<fs::Metadata> {
-        self.0.metadata()
-    }
+    pub fn metadata(&self) -> io::Result<fs::Metadata> { unreachable!() 
+
+}
 
     /// Queries the metadata about a file without following symlinks.
     ///
@@ -1362,9 +1362,9 @@ impl Utf8Path {
     /// println!("{:?}", metadata.file_type());
     /// ```
     #[inline]
-    pub fn symlink_metadata(&self) -> io::Result<fs::Metadata> {
-        self.0.symlink_metadata()
-    }
+    pub fn symlink_metadata(&self) -> io::Result<fs::Metadata> { unreachable!() 
+
+}
 
     /// Returns the canonical, absolute form of the path with all intermediate
     /// components normalized and symbolic links resolved.
@@ -1385,9 +1385,9 @@ impl Utf8Path {
     /// assert_eq!(path.canonicalize().unwrap(), PathBuf::from("/foo/test/bar.rs"));
     /// ```
     #[inline]
-    pub fn canonicalize(&self) -> io::Result<PathBuf> {
-        self.0.canonicalize()
-    }
+    pub fn canonicalize(&self) -> io::Result<PathBuf> { unreachable!() 
+
+}
 
     /// Returns the canonical, absolute form of the path with all intermediate
     /// components normalized and symbolic links resolved.
@@ -1413,10 +1413,10 @@ impl Utf8Path {
     /// let path = Utf8Path::new("/foo/test/../test/bar.rs");
     /// assert_eq!(path.canonicalize_utf8().unwrap(), Utf8PathBuf::from("/foo/test/bar.rs"));
     /// ```
-    pub fn canonicalize_utf8(&self) -> io::Result<Utf8PathBuf> {
-        self.canonicalize()
-            .and_then(|path| path.try_into().map_err(FromPathBufError::into_io_error))
-    }
+    pub fn canonicalize_utf8(&self) -> io::Result<Utf8PathBuf> { unreachable!() 
+
+
+}
 
     /// Reads a symbolic link, returning the file that the link points to.
     ///
@@ -1435,9 +1435,9 @@ impl Utf8Path {
     /// let path_link = path.read_link().expect("read_link call failed");
     /// ```
     #[inline]
-    pub fn read_link(&self) -> io::Result<PathBuf> {
-        self.0.read_link()
-    }
+    pub fn read_link(&self) -> io::Result<PathBuf> { unreachable!() 
+
+}
 
     /// Reads a symbolic link, returning the file that the link points to.
     ///
@@ -1461,10 +1461,10 @@ impl Utf8Path {
     /// let path = Utf8Path::new("/laputa/sky_castle.rs");
     /// let path_link = path.read_link_utf8().expect("read_link call failed");
     /// ```
-    pub fn read_link_utf8(&self) -> io::Result<Utf8PathBuf> {
-        self.read_link()
-            .and_then(|path| path.try_into().map_err(FromPathBufError::into_io_error))
-    }
+    pub fn read_link_utf8(&self) -> io::Result<Utf8PathBuf> { unreachable!() 
+
+
+}
 
     /// Returns an iterator over the entries within a directory.
     ///
@@ -1486,9 +1486,9 @@ impl Utf8Path {
     /// }
     /// ```
     #[inline]
-    pub fn read_dir(&self) -> io::Result<fs::ReadDir> {
-        self.0.read_dir()
-    }
+    pub fn read_dir(&self) -> io::Result<fs::ReadDir> { unreachable!() 
+
+}
 
     /// Returns an iterator over the entries within a directory.
     ///
@@ -1517,9 +1517,9 @@ impl Utf8Path {
     /// }
     /// ```
     #[inline]
-    pub fn read_dir_utf8(&self) -> io::Result<ReadDirUtf8> {
-        self.0.read_dir().map(|inner| ReadDirUtf8 { inner })
-    }
+    pub fn read_dir_utf8(&self) -> io::Result<ReadDirUtf8> { unreachable!() 
+
+}
 
     /// Returns `true` if the path points at an existing entity.
     ///
@@ -1547,9 +1547,9 @@ impl Utf8Path {
     /// [`try_exists()`]: Self::try_exists
     #[must_use]
     #[inline]
-    pub fn exists(&self) -> bool {
-        self.0.exists()
-    }
+    pub fn exists(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `Ok(true)` if the path points at an existing entity.
     ///
@@ -1578,13 +1578,13 @@ impl Utf8Path {
     ///
     /// [`exists()`]: Self::exists
     #[inline]
-    pub fn try_exists(&self) -> io::Result<bool> {
-        match fs::metadata(self) {
-            Ok(_) => Ok(true),
-            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
-            Err(error) => Err(error),
-        }
-    }
+    pub fn try_exists(&self) -> io::Result<bool> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the path exists on disk and is pointing at a regular file.
     ///
@@ -1615,9 +1615,9 @@ impl Utf8Path {
     /// [`fs::OpenOptions::open`] for more information.
     #[must_use]
     #[inline]
-    pub fn is_file(&self) -> bool {
-        self.0.is_file()
-    }
+    pub fn is_file(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the path exists on disk and is pointing at a directory.
     ///
@@ -1642,9 +1642,9 @@ impl Utf8Path {
     /// [`fs::Metadata::is_dir`] if it was [`Ok`].
     #[must_use]
     #[inline]
-    pub fn is_dir(&self) -> bool {
-        self.0.is_dir()
-    }
+    pub fn is_dir(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the path exists on disk and is pointing at a symbolic link.
     ///
@@ -1673,25 +1673,25 @@ impl Utf8Path {
     /// check errors, call [`Utf8Path::symlink_metadata`] and handle its [`Result`]. Then call
     /// [`fs::Metadata::is_symlink`] if it was [`Ok`].
     #[must_use]
-    pub fn is_symlink(&self) -> bool {
-        self.symlink_metadata()
-            .map(|m| m.file_type().is_symlink())
-            .unwrap_or(false)
-    }
+    pub fn is_symlink(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Converts a [`Box<Utf8Path>`] into a [`Utf8PathBuf`] without copying or allocating.
     #[must_use = "`self` will be dropped if the result is not used"]
     #[inline]
-    pub fn into_path_buf(self: Box<Utf8Path>) -> Utf8PathBuf {
-        let ptr = Box::into_raw(self) as *mut Path;
-        // SAFETY:
-        // * self is valid UTF-8
-        // * ptr was constructed by consuming self so it represents an owned path.
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from a *mut Utf8Path to a
-        //   *mut Path is valid.
-        let boxed_path = unsafe { Box::from_raw(ptr) };
-        Utf8PathBuf(boxed_path.into_path_buf())
-    }
+    pub fn into_path_buf(self: Box<Utf8Path>) -> Utf8PathBuf { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     // invariant: Path must be guaranteed to be utf-8 data
     #[inline]
@@ -1703,28 +1703,28 @@ impl Utf8Path {
 
     #[cfg(path_buf_deref_mut)]
     #[inline]
-    unsafe fn assume_utf8_mut(path: &mut Path) -> &mut Utf8Path {
-        &mut *(path as *mut Path as *mut Utf8Path)
-    }
+    unsafe fn assume_utf8_mut(path: &mut Path) -> &mut Utf8Path { unreachable!() 
+
+}
 }
 
 impl Clone for Box<Utf8Path> {
-    fn clone(&self) -> Self {
-        let boxed: Box<Path> = self.0.into();
-        let ptr = Box::into_raw(boxed) as *mut Utf8Path;
-        // SAFETY:
-        // * self is valid UTF-8
-        // * ptr was created by consuming a Box<Path> so it represents an rced pointer
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *mut Path to
-        //   *mut Utf8Path is valid
-        unsafe { Box::from_raw(ptr) }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Utf8Path {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Utf8Path {
@@ -1757,22 +1757,22 @@ impl fmt::Debug for Utf8Path {
 pub struct Utf8Ancestors<'a>(Ancestors<'a>);
 
 impl fmt::Debug for Utf8Ancestors<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for Utf8Ancestors<'a> {
     type Item = &'a Utf8Path;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().map(|path| {
-            // SAFETY: Utf8Ancestors was constructed from a Utf8Path, so it is guaranteed to
-            // be valid UTF-8
-            unsafe { Utf8Path::assume_utf8(path) }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FusedIterator for Utf8Ancestors<'_> {}
@@ -1815,71 +1815,71 @@ impl<'a> Utf8Components<'a> {
     /// ```
     #[must_use]
     #[inline]
-    pub fn as_path(&self) -> &'a Utf8Path {
-        // SAFETY: Utf8Components was constructed from a Utf8Path, so it is guaranteed to be valid
-        // UTF-8
-        unsafe { Utf8Path::assume_utf8(self.0.as_path()) }
-    }
+    pub fn as_path(&self) -> &'a Utf8Path { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Iterator for Utf8Components<'a> {
     type Item = Utf8Component<'a>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().map(|component| {
-            // SAFETY: Utf8Component was constructed from a Utf8Path, so it is guaranteed to be
-            // valid UTF-8
-            unsafe { Utf8Component::new(component) }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FusedIterator for Utf8Components<'_> {}
 
 impl DoubleEndedIterator for Utf8Components<'_> {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.0.next_back().map(|component| {
-            // SAFETY: Utf8Component was constructed from a Utf8Path, so it is guaranteed to be
-            // valid UTF-8
-            unsafe { Utf8Component::new(component) }
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Utf8Components<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for Utf8Components<'_> {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        self.as_path()
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Path> for Utf8Components<'_> {
     #[inline]
-    fn as_ref(&self) -> &Path {
-        self.as_path().as_ref()
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Utf8Components<'_> {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_path().as_ref()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for Utf8Components<'_> {
     #[inline]
-    fn as_ref(&self) -> &OsStr {
-        self.as_path().as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 /// An iterator over the [`Utf8Component`]s of a [`Utf8Path`], as [`str`] slices.
@@ -1895,19 +1895,19 @@ pub struct Iter<'a> {
 }
 
 impl fmt::Debug for Iter<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        struct DebugHelper<'a>(&'a Utf8Path);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        impl fmt::Debug for DebugHelper<'_> {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.debug_list().entries(self.0.iter()).finish()
-            }
-        }
 
-        f.debug_tuple("Iter")
-            .field(&DebugHelper(self.as_path()))
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iter<'a> {
@@ -1926,53 +1926,53 @@ impl<'a> Iter<'a> {
     /// ```
     #[must_use]
     #[inline]
-    pub fn as_path(&self) -> &'a Utf8Path {
-        self.inner.as_path()
-    }
+    pub fn as_path(&self) -> &'a Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for Iter<'_> {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        self.as_path()
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Path> for Iter<'_> {
     #[inline]
-    fn as_ref(&self) -> &Path {
-        self.as_path().as_ref()
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Iter<'_> {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_path().as_ref()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for Iter<'_> {
     #[inline]
-    fn as_ref(&self) -> &OsStr {
-        self.as_path().as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for Iter<'a> {
     type Item = &'a str;
 
     #[inline]
-    fn next(&mut self) -> Option<&'a str> {
-        self.inner.next().map(|component| component.as_str())
-    }
+    fn next(&mut self) -> Option<&'a str> { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Iter<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a str> {
-        self.inner.next_back().map(|component| component.as_str())
-    }
+    fn next_back(&mut self) -> Option<&'a str> { unreachable!() 
+
+}
 }
 
 impl FusedIterator for Iter<'_> {}
@@ -2028,15 +2028,15 @@ pub enum Utf8Component<'a> {
 }
 
 impl<'a> Utf8Component<'a> {
-    unsafe fn new(component: Component<'a>) -> Utf8Component<'a> {
-        match component {
-            Component::Prefix(prefix) => Utf8Component::Prefix(Utf8PrefixComponent(prefix)),
-            Component::RootDir => Utf8Component::RootDir,
-            Component::CurDir => Utf8Component::CurDir,
-            Component::ParentDir => Utf8Component::ParentDir,
-            Component::Normal(s) => Utf8Component::Normal(str_assume_utf8(s)),
-        }
-    }
+    unsafe fn new(component: Component<'a>) -> Utf8Component<'a> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Extracts the underlying [`str`] slice.
     ///
@@ -2051,11 +2051,11 @@ impl<'a> Utf8Component<'a> {
     /// ```
     #[must_use]
     #[inline]
-    pub fn as_str(&self) -> &'a str {
-        // SAFETY: Utf8Component was constructed from a Utf8Path, so it is guaranteed to be
-        // valid UTF-8
-        unsafe { str_assume_utf8(self.as_os_str()) }
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+
+
+}
 
     /// Extracts the underlying [`OsStr`] slice.
     ///
@@ -2069,55 +2069,55 @@ impl<'a> Utf8Component<'a> {
     /// assert_eq!(&components, &[".", "tmp", "foo", "bar.txt"]);
     /// ```
     #[must_use]
-    pub fn as_os_str(&self) -> &'a OsStr {
-        match *self {
-            Utf8Component::Prefix(prefix) => prefix.as_os_str(),
-            Utf8Component::RootDir => Component::RootDir.as_os_str(),
-            Utf8Component::CurDir => Component::CurDir.as_os_str(),
-            Utf8Component::ParentDir => Component::ParentDir.as_os_str(),
-            Utf8Component::Normal(s) => OsStr::new(s),
-        }
-    }
+    pub fn as_os_str(&self) -> &'a OsStr { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Utf8Component<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self.as_os_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Utf8Component<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for Utf8Component<'_> {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        self.as_str().as_ref()
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Path> for Utf8Component<'_> {
     #[inline]
-    fn as_ref(&self) -> &Path {
-        self.as_os_str().as_ref()
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Utf8Component<'_> {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for Utf8Component<'_> {
     #[inline]
-    fn as_ref(&self) -> &OsStr {
-        self.as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 /// Windows path prefixes, e.g., `C:` or `\\server\share`.
@@ -2204,10 +2204,10 @@ impl Utf8Prefix<'_> {
     /// assert!(!Disk(b'C').is_verbatim());
     /// ```
     #[must_use]
-    pub fn is_verbatim(&self) -> bool {
-        use Utf8Prefix::*;
-        matches!(self, Verbatim(_) | VerbatimDisk(_) | VerbatimUNC(..))
-    }
+    pub fn is_verbatim(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 /// A structure wrapping a Windows path prefix as well as its unparsed string
@@ -2253,54 +2253,54 @@ impl<'a> Utf8PrefixComponent<'a> {
     /// See [`Utf8Prefix`]'s documentation for more information on the different
     /// kinds of prefixes.
     #[must_use]
-    pub fn kind(&self) -> Utf8Prefix<'a> {
-        // SAFETY for all the below unsafe blocks: the path self was originally constructed from was
-        // UTF-8 so any parts of it are valid UTF-8
-        match self.0.kind() {
-            Prefix::Verbatim(prefix) => Utf8Prefix::Verbatim(unsafe { str_assume_utf8(prefix) }),
-            Prefix::VerbatimUNC(server, share) => {
-                let server = unsafe { str_assume_utf8(server) };
-                let share = unsafe { str_assume_utf8(share) };
-                Utf8Prefix::VerbatimUNC(server, share)
-            }
-            Prefix::VerbatimDisk(drive) => Utf8Prefix::VerbatimDisk(drive),
-            Prefix::DeviceNS(prefix) => Utf8Prefix::DeviceNS(unsafe { str_assume_utf8(prefix) }),
-            Prefix::UNC(server, share) => {
-                let server = unsafe { str_assume_utf8(server) };
-                let share = unsafe { str_assume_utf8(share) };
-                Utf8Prefix::UNC(server, share)
-            }
-            Prefix::Disk(drive) => Utf8Prefix::Disk(drive),
-        }
-    }
+    pub fn kind(&self) -> Utf8Prefix<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the [`str`] slice for this prefix.
     #[must_use]
     #[inline]
-    pub fn as_str(&self) -> &'a str {
-        // SAFETY: Utf8PrefixComponent was constructed from a Utf8Path, so it is guaranteed to be
-        // valid UTF-8
-        unsafe { str_assume_utf8(self.as_os_str()) }
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+
+
+}
 
     /// Returns the raw [`OsStr`] slice for this prefix.
     #[must_use]
     #[inline]
-    pub fn as_os_str(&self) -> &'a OsStr {
-        self.0.as_os_str()
-    }
+    pub fn as_os_str(&self) -> &'a OsStr { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Utf8PrefixComponent<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Utf8PrefixComponent<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // ---
@@ -2332,11 +2332,11 @@ pub struct ReadDirUtf8 {
 impl Iterator for ReadDirUtf8 {
     type Item = io::Result<Utf8DirEntry>;
 
-    fn next(&mut self) -> Option<io::Result<Utf8DirEntry>> {
-        self.inner
-            .next()
-            .map(|entry| entry.and_then(Utf8DirEntry::new))
-    }
+    fn next(&mut self) -> Option<io::Result<Utf8DirEntry>> { unreachable!() 
+
+
+
+}
 }
 
 /// Entries returned by the [`ReadDirUtf8`] iterator.
@@ -2350,13 +2350,13 @@ pub struct Utf8DirEntry {
 }
 
 impl Utf8DirEntry {
-    fn new(inner: fs::DirEntry) -> io::Result<Self> {
-        let path = inner
-            .path()
-            .try_into()
-            .map_err(|err| io::Error::new(io::ErrorKind::InvalidData, err))?;
-        Ok(Self { inner, path })
-    }
+    fn new(inner: fs::DirEntry) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the full path to the file that this entry represents.
     ///
@@ -2387,9 +2387,9 @@ impl Utf8DirEntry {
     ///
     /// The exact text, of course, depends on what files you have in `.`.
     #[inline]
-    pub fn path(&self) -> &Utf8Path {
-        &self.path
-    }
+    pub fn path(&self) -> &Utf8Path { unreachable!() 
+
+}
 
     /// Returns the metadata for the file that this entry points at.
     ///
@@ -2422,9 +2422,9 @@ impl Utf8DirEntry {
     /// }
     /// ```
     #[inline]
-    pub fn metadata(&self) -> io::Result<Metadata> {
-        self.inner.metadata()
-    }
+    pub fn metadata(&self) -> io::Result<Metadata> { unreachable!() 
+
+}
 
     /// Returns the file type for the file that this entry points at.
     ///
@@ -2457,9 +2457,9 @@ impl Utf8DirEntry {
     /// }
     /// ```
     #[inline]
-    pub fn file_type(&self) -> io::Result<fs::FileType> {
-        self.inner.file_type()
-    }
+    pub fn file_type(&self) -> io::Result<fs::FileType> { unreachable!() 
+
+}
 
     /// Returns the bare file name of this directory entry without any other
     /// leading path component.
@@ -2478,17 +2478,17 @@ impl Utf8DirEntry {
     ///     }
     /// }
     /// ```
-    pub fn file_name(&self) -> &str {
-        self.path
-            .file_name()
-            .expect("path created through DirEntry must have a filename")
-    }
+    pub fn file_name(&self) -> &str { unreachable!() 
+
+
+
+}
 
     /// Returns the original [`fs::DirEntry`] within this [`Utf8DirEntry`].
     #[inline]
-    pub fn into_inner(self) -> fs::DirEntry {
-        self.inner
-    }
+    pub fn into_inner(self) -> fs::DirEntry { unreachable!() 
+
+}
 
     /// Returns the full path to the file that this entry represents.
     ///
@@ -2497,9 +2497,9 @@ impl Utf8DirEntry {
     /// [`path`]: struct.Utf8DirEntry.html#method.path
     #[inline]
     #[must_use = "`self` will be dropped if the result is not used"]
-    pub fn into_path(self) -> Utf8PathBuf {
-        self.path
-    }
+    pub fn into_path(self) -> Utf8PathBuf { unreachable!() 
+
+}
 }
 
 impl From<String> for Utf8PathBuf {
@@ -2511,9 +2511,9 @@ impl From<String> for Utf8PathBuf {
 impl FromStr for Utf8PathBuf {
     type Err = Infallible;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(Utf8PathBuf(s.into()))
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 // ---
@@ -2521,9 +2521,9 @@ impl FromStr for Utf8PathBuf {
 // ---
 
 impl<'a> From<&'a str> for &'a Utf8Path {
-    fn from(s: &'a str) -> &'a Utf8Path {
-        Utf8Path::new(s)
-    }
+    fn from(s: &'a str) -> &'a Utf8Path { unreachable!() 
+
+}
 }
 
 // ---
@@ -2537,65 +2537,65 @@ impl<T: ?Sized + AsRef<str>> From<&T> for Utf8PathBuf {
 }
 
 impl<T: ?Sized + AsRef<str>> From<&T> for Box<Utf8Path> {
-    fn from(s: &T) -> Box<Utf8Path> {
-        Utf8PathBuf::from(s).into_boxed_path()
-    }
+    fn from(s: &T) -> Box<Utf8Path> { unreachable!() 
+
+}
 }
 
 impl From<&'_ Utf8Path> for Arc<Utf8Path> {
-    fn from(path: &Utf8Path) -> Arc<Utf8Path> {
-        let arc: Arc<Path> = Arc::from(AsRef::<Path>::as_ref(path));
-        let ptr = Arc::into_raw(arc) as *const Utf8Path;
-        // SAFETY:
-        // * path is valid UTF-8
-        // * ptr was created by consuming an Arc<Path> so it represents an arced pointer
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *const Path to
-        //   *const Utf8Path is valid
-        unsafe { Arc::from_raw(ptr) }
-    }
+    fn from(path: &Utf8Path) -> Arc<Utf8Path> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<&'_ Utf8Path> for Rc<Utf8Path> {
-    fn from(path: &Utf8Path) -> Rc<Utf8Path> {
-        let rc: Rc<Path> = Rc::from(AsRef::<Path>::as_ref(path));
-        let ptr = Rc::into_raw(rc) as *const Utf8Path;
-        // SAFETY:
-        // * path is valid UTF-8
-        // * ptr was created by consuming an Rc<Path> so it represents an rced pointer
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *const Path to
-        //   *const Utf8Path is valid
-        unsafe { Rc::from_raw(ptr) }
-    }
+    fn from(path: &Utf8Path) -> Rc<Utf8Path> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Utf8Path> for Cow<'a, Utf8Path> {
-    fn from(path: &'a Utf8Path) -> Cow<'a, Utf8Path> {
-        Cow::Borrowed(path)
-    }
+    fn from(path: &'a Utf8Path) -> Cow<'a, Utf8Path> { unreachable!() 
+
+}
 }
 
 impl From<&'_ Utf8Path> for Box<Path> {
-    fn from(path: &Utf8Path) -> Box<Path> {
-        AsRef::<Path>::as_ref(path).into()
-    }
+    fn from(path: &Utf8Path) -> Box<Path> { unreachable!() 
+
+}
 }
 
 impl From<&'_ Utf8Path> for Arc<Path> {
-    fn from(path: &Utf8Path) -> Arc<Path> {
-        AsRef::<Path>::as_ref(path).into()
-    }
+    fn from(path: &Utf8Path) -> Arc<Path> { unreachable!() 
+
+}
 }
 
 impl From<&'_ Utf8Path> for Rc<Path> {
-    fn from(path: &Utf8Path) -> Rc<Path> {
-        AsRef::<Path>::as_ref(path).into()
-    }
+    fn from(path: &Utf8Path) -> Rc<Path> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Utf8Path> for Cow<'a, Path> {
-    fn from(path: &'a Utf8Path) -> Cow<'a, Path> {
-        Cow::Borrowed(path.as_ref())
-    }
+    fn from(path: &'a Utf8Path) -> Cow<'a, Path> { unreachable!() 
+
+}
 }
 
 // ---
@@ -2603,95 +2603,95 @@ impl<'a> From<&'a Utf8Path> for Cow<'a, Path> {
 // ---
 
 impl From<Box<Utf8Path>> for Utf8PathBuf {
-    fn from(path: Box<Utf8Path>) -> Utf8PathBuf {
-        path.into_path_buf()
-    }
+    fn from(path: Box<Utf8Path>) -> Utf8PathBuf { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for Box<Utf8Path> {
-    fn from(path: Utf8PathBuf) -> Box<Utf8Path> {
-        path.into_boxed_path()
-    }
+    fn from(path: Utf8PathBuf) -> Box<Utf8Path> { unreachable!() 
+
+}
 }
 
 impl<'a> From<Cow<'a, Utf8Path>> for Utf8PathBuf {
-    fn from(path: Cow<'a, Utf8Path>) -> Utf8PathBuf {
-        path.into_owned()
-    }
+    fn from(path: Cow<'a, Utf8Path>) -> Utf8PathBuf { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for String {
-    fn from(path: Utf8PathBuf) -> String {
-        path.into_string()
-    }
+    fn from(path: Utf8PathBuf) -> String { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for OsString {
-    fn from(path: Utf8PathBuf) -> OsString {
-        path.into_os_string()
-    }
+    fn from(path: Utf8PathBuf) -> OsString { unreachable!() 
+
+}
 }
 
 impl<'a> From<Utf8PathBuf> for Cow<'a, Utf8Path> {
-    fn from(path: Utf8PathBuf) -> Cow<'a, Utf8Path> {
-        Cow::Owned(path)
-    }
+    fn from(path: Utf8PathBuf) -> Cow<'a, Utf8Path> { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for Arc<Utf8Path> {
-    fn from(path: Utf8PathBuf) -> Arc<Utf8Path> {
-        let arc: Arc<Path> = Arc::from(path.0);
-        let ptr = Arc::into_raw(arc) as *const Utf8Path;
-        // SAFETY:
-        // * path is valid UTF-8
-        // * ptr was created by consuming an Arc<Path> so it represents an arced pointer
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *const Path to
-        //   *const Utf8Path is valid
-        unsafe { Arc::from_raw(ptr) }
-    }
+    fn from(path: Utf8PathBuf) -> Arc<Utf8Path> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Utf8PathBuf> for Rc<Utf8Path> {
-    fn from(path: Utf8PathBuf) -> Rc<Utf8Path> {
-        let rc: Rc<Path> = Rc::from(path.0);
-        let ptr = Rc::into_raw(rc) as *const Utf8Path;
-        // SAFETY:
-        // * path is valid UTF-8
-        // * ptr was created by consuming an Rc<Path> so it represents an rced pointer
-        // * Utf8Path is marked as #[repr(transparent)] so the conversion from *const Path to
-        //   *const Utf8Path is valid
-        unsafe { Rc::from_raw(ptr) }
-    }
+    fn from(path: Utf8PathBuf) -> Rc<Utf8Path> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Utf8PathBuf> for PathBuf {
-    fn from(path: Utf8PathBuf) -> PathBuf {
-        path.0
-    }
+    fn from(path: Utf8PathBuf) -> PathBuf { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for Box<Path> {
-    fn from(path: Utf8PathBuf) -> Box<Path> {
-        PathBuf::from(path).into_boxed_path()
-    }
+    fn from(path: Utf8PathBuf) -> Box<Path> { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for Arc<Path> {
-    fn from(path: Utf8PathBuf) -> Arc<Path> {
-        PathBuf::from(path).into()
-    }
+    fn from(path: Utf8PathBuf) -> Arc<Path> { unreachable!() 
+
+}
 }
 
 impl From<Utf8PathBuf> for Rc<Path> {
-    fn from(path: Utf8PathBuf) -> Rc<Path> {
-        PathBuf::from(path).into()
-    }
+    fn from(path: Utf8PathBuf) -> Rc<Path> { unreachable!() 
+
+}
 }
 
 impl<'a> From<Utf8PathBuf> for Cow<'a, Path> {
-    fn from(path: Utf8PathBuf) -> Cow<'a, Path> {
-        PathBuf::from(path).into()
-    }
+    fn from(path: Utf8PathBuf) -> Cow<'a, Path> { unreachable!() 
+
+}
 }
 
 // ---
@@ -2701,23 +2701,23 @@ impl<'a> From<Utf8PathBuf> for Cow<'a, Path> {
 impl TryFrom<PathBuf> for Utf8PathBuf {
     type Error = FromPathBufError;
 
-    fn try_from(path: PathBuf) -> Result<Utf8PathBuf, Self::Error> {
-        Utf8PathBuf::from_path_buf(path).map_err(|path| FromPathBufError {
-            path,
-            error: FromPathError(()),
-        })
-    }
+    fn try_from(path: PathBuf) -> Result<Utf8PathBuf, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<OsString> for Utf8PathBuf {
     type Error = FromOsStringError;
 
-    fn try_from(os_string: OsString) -> Result<Utf8PathBuf, Self::Error> {
-        Utf8PathBuf::from_os_string(os_string).map_err(|os_string| FromOsStringError {
-            os_string,
-            error: FromOsStrError(()),
-        })
-    }
+    fn try_from(os_string: OsString) -> Result<Utf8PathBuf, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Converts a [`Path`] to a [`Utf8Path`].
@@ -2748,9 +2748,9 @@ impl TryFrom<OsString> for Utf8PathBuf {
 impl<'a> TryFrom<&'a Path> for &'a Utf8Path {
     type Error = FromPathError;
 
-    fn try_from(path: &'a Path) -> Result<&'a Utf8Path, Self::Error> {
-        Utf8Path::from_path(path).ok_or(FromPathError(()))
-    }
+    fn try_from(path: &'a Path) -> Result<&'a Utf8Path, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Converts an [`OsStr`] to a [`Utf8Path`].
@@ -2775,9 +2775,9 @@ impl<'a> TryFrom<&'a Path> for &'a Utf8Path {
 impl<'a> TryFrom<&'a OsStr> for &'a Utf8Path {
     type Error = FromOsStrError;
 
-    fn try_from(os_str: &'a OsStr) -> Result<&'a Utf8Path, Self::Error> {
-        Utf8Path::from_os_str(os_str).ok_or(FromOsStrError(()))
-    }
+    fn try_from(os_str: &'a OsStr) -> Result<&'a Utf8Path, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A possible error value while converting a [`PathBuf`] to a [`Utf8PathBuf`].
@@ -2821,47 +2821,47 @@ pub struct FromPathBufError {
 impl FromPathBufError {
     /// Returns the [`Path`] slice that was attempted to be converted to [`Utf8PathBuf`].
     #[inline]
-    pub fn as_path(&self) -> &Path {
-        &self.path
-    }
+    pub fn as_path(&self) -> &Path { unreachable!() 
+
+}
 
     /// Returns the [`PathBuf`] that was attempted to be converted to [`Utf8PathBuf`].
     #[inline]
-    pub fn into_path_buf(self) -> PathBuf {
-        self.path
-    }
+    pub fn into_path_buf(self) -> PathBuf { unreachable!() 
+
+}
 
     /// Fetches a [`FromPathError`] for more about the conversion failure.
     ///
     /// At the moment this struct does not contain any additional information, but is provided for
     /// completeness.
     #[inline]
-    pub fn from_path_error(&self) -> FromPathError {
-        self.error
-    }
+    pub fn from_path_error(&self) -> FromPathError { unreachable!() 
+
+}
 
     /// Converts self into a [`std::io::Error`] with kind
     /// [`InvalidData`](io::ErrorKind::InvalidData).
     ///
     /// Many users of [`FromPathBufError`] will want to convert it into an [`io::Error`]. This is a
     /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error {
-        // NOTE: we don't currently implement `From<FromPathBufError> for io::Error` because we want
-        // to ensure the user actually desires that conversion.
-        io::Error::new(io::ErrorKind::InvalidData, self)
-    }
+    pub fn into_io_error(self) -> io::Error { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for FromPathBufError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "PathBuf contains invalid UTF-8: {}", self.path.display())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for FromPathBufError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        Some(&self.error)
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// A possible error value while converting a [`Path`] to a [`Utf8Path`].
@@ -2902,23 +2902,23 @@ impl FromPathError {
     ///
     /// Many users of [`FromPathError`] will want to convert it into an [`io::Error`]. This is a
     /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error {
-        // NOTE: we don't currently implement `From<FromPathError> for io::Error` because we want
-        // to ensure the user actually desires that conversion.
-        io::Error::new(io::ErrorKind::InvalidData, self)
-    }
+    pub fn into_io_error(self) -> io::Error { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for FromPathError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Path contains invalid UTF-8")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for FromPathError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        None
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// A possible error value while converting a [`OsString`] to a [`Utf8PathBuf`].
@@ -2962,52 +2962,52 @@ pub struct FromOsStringError {
 impl FromOsStringError {
     /// Returns the [`OsStr`] slice that was attempted to be converted to [`Utf8PathBuf`].
     #[inline]
-    pub fn as_os_str(&self) -> &OsStr {
-        &self.os_string
-    }
+    pub fn as_os_str(&self) -> &OsStr { unreachable!() 
+
+}
 
     /// Returns the [`OsString`] that was attempted to be converted to [`Utf8PathBuf`].
     #[inline]
-    pub fn into_os_string(self) -> OsString {
-        self.os_string
-    }
+    pub fn into_os_string(self) -> OsString { unreachable!() 
+
+}
 
     /// Fetches a [`FromOsStrError`] for more about the conversion failure.
     ///
     /// At the moment this struct does not contain any additional information, but is provided for
     /// completeness.
     #[inline]
-    pub fn from_os_str_error(&self) -> FromOsStrError {
-        self.error
-    }
+    pub fn from_os_str_error(&self) -> FromOsStrError { unreachable!() 
+
+}
 
     /// Converts self into a [`std::io::Error`] with kind
     /// [`InvalidData`](io::ErrorKind::InvalidData).
     ///
     /// Many users of [`FromOsStringError`] will want to convert it into an [`io::Error`].
     /// This is a convenience method to do that.
-    pub fn into_io_error(self) -> io::Error {
-        // NOTE: we don't currently implement `From<FromOsStringError> for io::Error`
-        // because we want to ensure the user actually desires that conversion.
-        io::Error::new(io::ErrorKind::InvalidData, self)
-    }
+    pub fn into_io_error(self) -> io::Error { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for FromOsStringError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "OsString contains invalid UTF-8: {}",
-            // self.os_string.display() // this item is stable since `1.87.0`
-            PathBuf::from(&self.os_string).display() // msrv hack
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl error::Error for FromOsStringError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        Some(&self.error)
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// A possible error value while converting a [`OsStr`] to a [`Utf8Path`].
@@ -3043,23 +3043,23 @@ impl FromOsStrError {
     ///
     /// Many users of [`FromOsStrError`] will want to convert it into an [`io::Error`]. This is a
     /// convenience method to do that.
-    pub fn into_io_error(self) -> io::Error {
-        // NOTE: we don't currently implement `From<FromOsStrError> for io::Error`
-        // because we want to ensure the user actually desires that conversion.
-        io::Error::new(io::ErrorKind::InvalidData, self)
-    }
+    pub fn into_io_error(self) -> io::Error { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for FromOsStrError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "OsStr contains invalid UTF-8")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for FromOsStrError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        None
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 // ---
@@ -3068,37 +3068,37 @@ impl error::Error for FromOsStrError {
 
 impl AsRef<Utf8Path> for Utf8Path {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        self
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for Utf8PathBuf {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        self.as_path()
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for str {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        Utf8Path::new(self)
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Utf8Path> for String {
     #[inline]
-    fn as_ref(&self) -> &Utf8Path {
-        Utf8Path::new(self)
-    }
+    fn as_ref(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Path> for Utf8Path {
     #[inline]
-    fn as_ref(&self) -> &Path {
-        &self.0
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 impl AsRef<Path> for Utf8PathBuf {
@@ -3110,30 +3110,30 @@ impl AsRef<Path> for Utf8PathBuf {
 
 impl AsRef<str> for Utf8Path {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Utf8PathBuf {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for Utf8Path {
     #[inline]
-    fn as_ref(&self) -> &OsStr {
-        self.as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for Utf8PathBuf {
     #[inline]
-    fn as_ref(&self) -> &OsStr {
-        self.as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 // ---
@@ -3142,26 +3142,26 @@ impl AsRef<OsStr> for Utf8PathBuf {
 
 impl Borrow<Utf8Path> for Utf8PathBuf {
     #[inline]
-    fn borrow(&self) -> &Utf8Path {
-        self.as_path()
-    }
+    fn borrow(&self) -> &Utf8Path { unreachable!() 
+
+}
 }
 
 impl ToOwned for Utf8Path {
     type Owned = Utf8PathBuf;
 
     #[inline]
-    fn to_owned(&self) -> Utf8PathBuf {
-        self.to_path_buf()
-    }
+    fn to_owned(&self) -> Utf8PathBuf { unreachable!() 
+
+}
 }
 
 impl<P: AsRef<Utf8Path>> std::iter::FromIterator<P> for Utf8PathBuf {
-    fn from_iter<I: IntoIterator<Item = P>>(iter: I) -> Utf8PathBuf {
-        let mut buf = Utf8PathBuf::new();
-        buf.extend(iter);
-        buf
-    }
+    fn from_iter<I: IntoIterator<Item = P>>(iter: I) -> Utf8PathBuf { unreachable!() 
+
+
+
+}
 }
 
 // ---
@@ -3170,79 +3170,79 @@ impl<P: AsRef<Utf8Path>> std::iter::FromIterator<P> for Utf8PathBuf {
 
 impl PartialEq for Utf8PathBuf {
     #[inline]
-    fn eq(&self, other: &Utf8PathBuf) -> bool {
-        self.components() == other.components()
-    }
+    fn eq(&self, other: &Utf8PathBuf) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Utf8PathBuf {}
 
 impl Hash for Utf8PathBuf {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.as_path().hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Utf8PathBuf {
     #[inline]
-    fn partial_cmp(&self, other: &Utf8PathBuf) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Utf8PathBuf) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Utf8PathBuf {
-    fn cmp(&self, other: &Utf8PathBuf) -> Ordering {
-        self.components().cmp(other.components())
-    }
+    fn cmp(&self, other: &Utf8PathBuf) -> Ordering { unreachable!() 
+
+}
 }
 
 impl PartialEq for Utf8Path {
     #[inline]
-    fn eq(&self, other: &Utf8Path) -> bool {
-        self.components().eq(other.components())
-    }
+    fn eq(&self, other: &Utf8Path) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Utf8Path {}
 
 impl Hash for Utf8Path {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        for component in self.components() {
-            component.hash(state)
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl PartialOrd for Utf8Path {
     #[inline]
-    fn partial_cmp(&self, other: &Utf8Path) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Utf8Path) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Utf8Path {
-    fn cmp(&self, other: &Utf8Path) -> Ordering {
-        self.components().cmp(other.components())
-    }
+    fn cmp(&self, other: &Utf8Path) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a Utf8PathBuf {
     type Item = &'a str;
     type IntoIter = Iter<'a>;
     #[inline]
-    fn into_iter(self) -> Iter<'a> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a Utf8Path {
     type Item = &'a str;
     type IntoIter = Iter<'a>;
     #[inline]
-    fn into_iter(self) -> Iter<'a> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a> { unreachable!() 
+
+}
 }
 
 macro_rules! impl_cmp {
@@ -3508,16 +3508,16 @@ impl_cmp_os_str!(&'a Utf8Path, OsString);
 /// [windows-path]:
 ///     https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfullpathnamew
 #[cfg(absolute_path)]
-pub fn absolute_utf8<P: AsRef<Path>>(path: P) -> io::Result<Utf8PathBuf> {
-    // Note that even if the passed in path is valid UTF-8, it is not guaranteed
-    // that the absolute path will be valid UTF-8. For example, the current
-    // directory may not be valid UTF-8.
-    //
-    // That's why we take `AsRef<Path>` instead of `AsRef<Utf8Path>` here -- we
-    // have to pay the cost of checking for valid UTF-8 anyway.
-    let path = path.as_ref();
-    #[allow(clippy::incompatible_msrv)]
-    Utf8PathBuf::try_from(std::path::absolute(path)?).map_err(|error| error.into_io_error())
+pub fn absolute_utf8<P: AsRef<Path>>(path: P) -> io::Result<Utf8PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 // invariant: OsStr must be guaranteed to be utf8 data

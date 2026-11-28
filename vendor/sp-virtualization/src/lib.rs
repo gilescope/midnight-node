@@ -146,9 +146,9 @@ impl SyscallSymbol {
 }
 
 impl AsRef<[u8]> for SyscallSymbol {
-	fn as_ref(&self) -> &[u8] {
-		&self.bytes[..self.len as usize]
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// Status returned by the `compile_*` host functions.

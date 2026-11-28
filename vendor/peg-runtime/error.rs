@@ -54,20 +54,20 @@ pub struct ParseError<L> {
 }
 
 impl<L: Display> Display for ParseError<L> {
-    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> ::std::result::Result<(), ::std::fmt::Error> {
-        write!(
-            fmt,
-            "error at {}: expected {}",
-            self.location, self.expected
-        )
-    }
+    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> ::std::result::Result<(), ::std::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "unstable"))]
 impl<L: Display + Debug> ::std::error::Error for ParseError<L> {
-    fn description(&self) -> &str {
-        "parse error"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

@@ -46,80 +46,80 @@ const LOG_TARGET: &str = "mixnet";
 /// The [`RuntimeSessionStatus`] and [`CoreSessionStatus`] types are effectively the same.
 /// [`RuntimeSessionStatus`] is used in the runtime to avoid depending on the [`mixnet`] crate
 /// there.
-fn to_core_session_status(status: RuntimeSessionStatus) -> CoreSessionStatus {
-	CoreSessionStatus {
-		current_index: status.current_index,
-		phase: match status.phase {
-			RuntimeSessionPhase::CoverToCurrent => CoreSessionPhase::CoverToCurrent,
-			RuntimeSessionPhase::RequestsToCurrent => CoreSessionPhase::RequestsToCurrent,
-			RuntimeSessionPhase::CoverToPrev => CoreSessionPhase::CoverToPrev,
-			RuntimeSessionPhase::DisconnectFromPrev => CoreSessionPhase::DisconnectFromPrev,
-		},
-	}
+fn to_core_session_status(status: RuntimeSessionStatus) -> CoreSessionStatus { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_external_addresses(external_addresses: Vec<Vec<u8>>) -> Vec<Multiaddr> {
-	external_addresses
-		.into_iter()
-		.flat_map(|addr| {
-			let addr = match String::from_utf8(addr) {
-				Ok(addr) => addr,
-				Err(addr) => {
-					debug!(
-						target: LOG_TARGET,
-						"Mixnode external address {:x?} is not valid UTF-8",
-						addr.into_bytes(),
-					);
-					return None;
-				},
-			};
-			match addr.parse() {
-				Ok(addr) => Some(addr),
-				Err(err) => {
-					debug!(
-						target: LOG_TARGET,
-						"Could not parse mixnode address {addr}: {err}",
-					);
-					None
-				},
-			}
-		})
-		.collect()
+fn parse_external_addresses(external_addresses: Vec<Vec<u8>>) -> Vec<Multiaddr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Modify `external_addresses` such that there is at least one address and the final component of
 /// each address matches `peer_id`.
-fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &PeerId) {
-	// Ensure the final component of each address matches peer_id
-	external_addresses.retain_mut(|addr| match PeerId::try_from_multiaddr(addr) {
-		Some(addr_peer_id) if addr_peer_id == *peer_id => true,
-		Some(_) => {
-			debug!(
-				target: LOG_TARGET,
-				"Mixnode address {} does not match mixnode peer ID {}, ignoring",
-				addr,
-				peer_id
-			);
-			false
-		},
-		None if matches!(addr.iter().last(), Some(Protocol::P2p(_))) => {
-			debug!(
-				target: LOG_TARGET,
-				"Mixnode address {} has unrecognised P2P protocol, ignoring",
-				addr
-			);
-			false
-		},
-		None => {
-			addr.push(Protocol::P2p(*peer_id.as_ref()));
-			true
-		},
-	});
+fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &PeerId) { unreachable!() 
 
-	// If there are no addresses, insert one consisting of just the peer ID
-	if external_addresses.is_empty() {
-		external_addresses.push(multiaddr!(P2p(*peer_id.as_ref())));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convert a [`RuntimeMixnode`] to a [`CoreMixnode`]. If the conversion fails, an error message is
@@ -129,70 +129,70 @@ fn fixup_external_addresses(external_addresses: &mut Vec<Multiaddr>, peer_id: &P
 /// things for what should be a rare case. Note that even if the conversion here succeeds, there is
 /// no guarantee that we will be able to connect to the mixnode or send packets to it. The most
 /// common failure case is expected to be that a mixnode is simply unreachable over the network.
-fn into_core_mixnode(mixnode: RuntimeMixnode) -> CoreMixnode<Vec<Multiaddr>> {
-	let external_addresses = if let Some(peer_id) = from_core_peer_id(&mixnode.peer_id) {
-		let mut external_addresses = parse_external_addresses(mixnode.external_addresses);
-		fixup_external_addresses(&mut external_addresses, &peer_id);
-		external_addresses
-	} else {
-		debug!(
-			target: LOG_TARGET,
-			"Failed to convert mixnet peer ID {:x?} to libp2p peer ID",
-			mixnode.peer_id,
-		);
-		Vec::new()
-	};
+fn into_core_mixnode(mixnode: RuntimeMixnode) -> CoreMixnode<Vec<Multiaddr>> { unreachable!() 
 
-	CoreMixnode {
-		kx_public: mixnode.kx_public,
-		peer_id: mixnode.peer_id,
-		extra: external_addresses,
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn maybe_set_mixnodes(
 	mixnet: &mut Mixnet<Vec<Multiaddr>>,
 	rel_session_index: RelSessionIndex,
 	mixnodes: &dyn Fn() -> Result<Result<Vec<RuntimeMixnode>, RuntimeMixnodesErr>, ApiError>,
-) {
-	let current_session_index = mixnet.session_status().current_index;
-	mixnet.maybe_set_mixnodes(rel_session_index, &mut || {
-		// Note that RelSessionIndex::Prev + 0 would panic, but this closure will not get called in
-		// that case so we are fine. Do not move this out of the closure!
-		let session_index = rel_session_index + current_session_index;
-		match mixnodes() {
-			Ok(Ok(mixnodes)) => Ok(mixnodes.into_iter().map(into_core_mixnode).collect()),
-			Ok(Err(err)) => {
-				info!(target: LOG_TARGET, "Session {session_index}: Mixnet disabled: {err}");
-				Err(CoreMixnodesErr::Permanent) // Disable the session slot
-			},
-			Err(err) => {
-				debug!(
-					target: LOG_TARGET,
-					"Session {session_index}: Error getting mixnodes from runtime: {err}"
-				);
-				Err(CoreMixnodesErr::Transient) // Just leave the session slot empty; try again next block
-			},
-		}
-	});
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn sync_with_runtime<B, A>(mixnet: &mut Mixnet<Vec<Multiaddr>>, api: ApiRef<A>, hash: B::Hash)
 where
 	B: Block,
 	A: MixnetApi<B>,
-{
-	let session_status = match api.session_status(hash) {
-		Ok(session_status) => session_status,
-		Err(err) => {
-			debug!(target: LOG_TARGET, "Error getting session status from runtime: {err}");
-			return;
-		},
-	};
-	mixnet.set_session_status(to_core_session_status(session_status));
+{ unreachable!() 
 
-	maybe_set_mixnodes(mixnet, RelSessionIndex::Prev, &|| api.prev_mixnodes(hash));
-	maybe_set_mixnodes(mixnet, RelSessionIndex::Current, &|| api.current_mixnodes(hash));
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

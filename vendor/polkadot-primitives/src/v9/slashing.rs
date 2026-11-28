@@ -51,9 +51,9 @@ pub struct DisputesTimeSlot {
 
 impl DisputesTimeSlot {
 	/// Create a new instance of `Self`.
-	pub fn new(session_index: SessionIndex, candidate_hash: CandidateHash) -> Self {
-		Self { session_index, candidate_hash }
-	}
+	pub fn new(session_index: SessionIndex, candidate_hash: CandidateHash) -> Self { unreachable!() 
+
+}
 }
 
 /// We store most of the information about a lost dispute on chain. This struct
@@ -108,18 +108,18 @@ pub struct OpaqueKeyOwnershipProof(Vec<u8>);
 impl OpaqueKeyOwnershipProof {
 	/// Create a new `OpaqueKeyOwnershipProof` using the given encoded
 	/// representation.
-	pub fn new(inner: Vec<u8>) -> OpaqueKeyOwnershipProof {
-		OpaqueKeyOwnershipProof(inner)
-	}
+	pub fn new(inner: Vec<u8>) -> OpaqueKeyOwnershipProof { unreachable!() 
+
+}
 
 	/// Try to decode this `OpaqueKeyOwnershipProof` into the given concrete key
 	/// ownership proof type.
-	pub fn decode<T: Decode>(self) -> Option<T> {
-		Decode::decode(&mut &self.0[..]).ok()
-	}
+	pub fn decode<T: Decode>(self) -> Option<T> { unreachable!() 
+
+}
 
 	/// Length of the encoded proof.
-	pub fn len(&self) -> usize {
-		self.0.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 }

@@ -62,9 +62,9 @@ impl Ord for Job {
 }
 
 impl PartialEq for Job {
-    fn eq(&self, other: &Job) -> bool {
-        self.time == other.time
-    }
+    fn eq(&self, other: &Job) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Job {}
@@ -136,9 +136,9 @@ impl ScheduledThreadPool {
     /// # Panics
     ///
     /// Panics if `num_threads` is 0.
-    pub fn new(num_threads: usize) -> ScheduledThreadPool {
-        Self::builder().num_threads(num_threads).build()
-    }
+    pub fn new(num_threads: usize) -> ScheduledThreadPool { unreachable!() 
+
+}
 
     /// Returns a builder type to configure a new pool.
     pub fn builder() -> builder::NumThreadsStage {
@@ -155,12 +155,12 @@ impl ScheduledThreadPool {
     ///
     /// Panics if `num_threads` is 0.
     #[deprecated(note = "use ScheduledThreadPool::builder", since = "0.2.7")]
-    pub fn with_name(thread_name: &str, num_threads: usize) -> ScheduledThreadPool {
-        Self::builder()
-            .num_threads(num_threads)
-            .thread_name_pattern(thread_name)
-            .build()
-    }
+    pub fn with_name(thread_name: &str, num_threads: usize) -> ScheduledThreadPool { unreachable!() 
+
+
+
+
+}
 
     fn new_inner(builder: FinalStage) -> ScheduledThreadPool {
         let inner = InnerPool {
@@ -238,25 +238,25 @@ impl ScheduledThreadPool {
     ) -> JobHandle
     where
         F: FnMut() + Send + 'static,
-    {
-        self.execute_at_fixed_rate_inner(initial_delay, rate, Box::new(f))
-    }
+    { unreachable!() 
+
+}
 
     fn execute_at_fixed_rate_inner(
         &self,
         initial_delay: Duration,
         rate: Duration,
         f: Box<dyn FnMut() + Send + 'static>,
-    ) -> JobHandle {
-        let canceled = Arc::new(AtomicBool::new(false));
-        let job = Job {
-            type_: JobType::FixedRate { f, rate },
-            time: Instant::now() + initial_delay,
-            canceled: canceled.clone(),
-        };
-        self.shared.run(job);
-        JobHandle(canceled)
-    }
+    ) -> JobHandle { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Executes a closure after an initial delay at a dynamic rate in the pool.
     ///
@@ -270,24 +270,24 @@ impl ScheduledThreadPool {
     pub fn execute_at_dynamic_rate<F>(&self, initial_delay: Duration, f: F) -> JobHandle
     where
         F: FnMut() -> Option<Duration> + Send + 'static,
-    {
-        self.execute_at_dynamic_rate_inner(initial_delay, Box::new(f))
-    }
+    { unreachable!() 
+
+}
 
     fn execute_at_dynamic_rate_inner(
         &self,
         initial_delay: Duration,
         f: Box<dyn FnMut() -> Option<Duration> + Send + 'static>,
-    ) -> JobHandle {
-        let canceled = Arc::new(AtomicBool::new(false));
-        let job = Job {
-            type_: JobType::DynamicRate(f),
-            time: Instant::now() + initial_delay,
-            canceled: canceled.clone(),
-        };
-        self.shared.run(job);
-        JobHandle(canceled)
-    }
+    ) -> JobHandle { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Executes a closure after an initial delay at a fixed rate in the pool.
     ///
@@ -307,25 +307,25 @@ impl ScheduledThreadPool {
     ) -> JobHandle
     where
         F: FnMut() + Send + 'static,
-    {
-        self.execute_with_fixed_delay_inner(initial_delay, delay, Box::new(f))
-    }
+    { unreachable!() 
+
+}
 
     fn execute_with_fixed_delay_inner(
         &self,
         initial_delay: Duration,
         delay: Duration,
         f: Box<dyn FnMut() + Send + 'static>,
-    ) -> JobHandle {
-        let canceled = Arc::new(AtomicBool::new(false));
-        let job = Job {
-            type_: JobType::FixedDelay { f, delay },
-            time: Instant::now() + initial_delay,
-            canceled: canceled.clone(),
-        };
-        self.shared.run(job);
-        JobHandle(canceled)
-    }
+    ) -> JobHandle { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Executes a closure after an initial delay at a dynamic rate in the pool.
     ///

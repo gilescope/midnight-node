@@ -30,36 +30,36 @@ pub enum CredentialRetrievalError {
 }
 
 impl fmt::Display for CredentialRetrievalError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            CredentialRetrievalError::HelperCommunicationError => {
-                write!(f, "Unable to communicate with credential helper")
-            }
-            CredentialRetrievalError::MalformedHelperResponse => {
-                write!(f, "Credential helper response malformed")
-            }
-            CredentialRetrievalError::HelperFailure {
-                helper,
-                stdout,
-                stderr,
-            } => {
-                write!(
-                    f,
-                    "Credential helper `{helper}` returned non-zero response code:\n\
-                    stdout:\n{stdout}\n\n\
-                    stderr:\n{stderr}\n",
-                )
-            }
-            CredentialRetrievalError::CredentialDecodingError => {
-                write!(f, "Unable to decode credential")
-            }
-            CredentialRetrievalError::NoCredentialConfigured => {
-                write!(f, "User has no credential configured")
-            }
-            CredentialRetrievalError::ConfigNotFound => write!(f, "No config file found"),
-            CredentialRetrievalError::ConfigReadError => write!(f, "Unable to read config"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Error for CredentialRetrievalError {}
@@ -71,11 +71,11 @@ pub enum DockerCredential {
     UsernamePassword(String, String),
 }
 
-fn config_dir() -> Option<PathBuf> {
-    let home_config = || env::var_os("HOME").map(|home| Path::new(&home).join(".docker"));
-    env::var_os("DOCKER_CONFIG")
-        .map(PathBuf::from)
-        .or_else(home_config)
+fn config_dir() -> Option<PathBuf> { unreachable!() 
+
+
+
+
 }
 
 fn decode_auth(encoded_auth: &str) -> Result<DockerCredential> {
@@ -167,14 +167,14 @@ pub fn get_credential_from_reader(
 ///   DockerCredential::UsernamePassword(user_name, password) => println!("Username: {}, Password: {}", user_name, password),
 /// };
 /// ```
-pub fn get_credential(server: &str) -> Result<DockerCredential> {
-    let config_path = config_dir()
-        .ok_or(CredentialRetrievalError::ConfigNotFound)?
-        .join("config.json");
+pub fn get_credential(server: &str) -> Result<DockerCredential> { unreachable!() 
 
-    let f = File::open(config_path).map_err(|_| CredentialRetrievalError::ConfigReadError)?;
 
-    get_credential_from_reader(BufReader::new(f), server)
+
+
+
+
+
 }
 
 /// Retrieve a user's docker credential from auth.json (as used by podman).
@@ -183,34 +183,34 @@ pub fn get_credential(server: &str) -> Result<DockerCredential> {
 /// [in the podman docs](https://docs.podman.io/en/stable/markdown/podman-login.1.html#authfile-path).
 ///
 /// For a usage example, refer to [`get_credential`].
-pub fn get_podman_credential(server: &str) -> Result<DockerCredential> {
-    let config_path = if let Some(auth_path) = env::var_os("REGISTRY_AUTH_FILE") {
-        PathBuf::from(auth_path)
-    } else {
-        let primary_path = if cfg!(target_os = "linux") {
-            env::var_os("XDG_RUNTIME_DIR")
-                .map(PathBuf::from)
-                .ok_or(CredentialRetrievalError::ConfigNotFound)?
-                .join("containers/auth.json")
-        } else {
-            env::var_os("HOME")
-                .map(PathBuf::from)
-                .ok_or(CredentialRetrievalError::ConfigNotFound)?
-                .join(".config/containers/auth.json")
-        };
+pub fn get_podman_credential(server: &str) -> Result<DockerCredential> { unreachable!() 
 
-        if primary_path.is_file() {
-            primary_path
-        } else {
-            config_dir()
-                .ok_or(CredentialRetrievalError::ConfigNotFound)?
-                .join("containers/auth.json")
-        }
-    };
 
-    let f = File::open(config_path).map_err(|_| CredentialRetrievalError::ConfigReadError)?;
 
-    get_credential_from_reader(BufReader::new(f), server)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

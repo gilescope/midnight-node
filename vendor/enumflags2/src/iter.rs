@@ -32,9 +32,9 @@ impl<T: BitFlag> IntoIterator for BitFlags<T> {
     type IntoIter = Iter<T>;
     type Item = T;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Iterator that yields each flag set in a `BitFlags`.
@@ -67,19 +67,19 @@ where
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let l = self.rest.len();
-        (l, Some(l))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<T> ExactSizeIterator for Iter<T>
 where
     T: BitFlag,
 {
-    fn len(&self) -> usize {
-        self.rest.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T: BitFlag> FusedIterator for Iter<T> {}
@@ -93,10 +93,10 @@ where
     fn from_iter<I>(it: I) -> BitFlags<T>
     where
         I: IntoIterator<Item = B>,
-    {
-        it.into_iter()
-            .fold(BitFlags::empty(), |acc, flag| acc | flag)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T, B> Extend<B> for BitFlags<T>
@@ -108,7 +108,7 @@ where
     fn extend<I>(&mut self, it: I)
     where
         I: IntoIterator<Item = B>,
-    {
-        *self = it.into_iter().fold(*self, |acc, flag| acc | flag)
-    }
+    { unreachable!() 
+
+}
 }

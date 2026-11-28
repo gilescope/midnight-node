@@ -65,9 +65,9 @@ impl<D: DB> Storage<D> {
     }
 
     /// Create a new Storage type from an existing Arena
-    pub fn new_from_arena(arena: Arena<D>) -> Self {
-        Self { arena }
-    }
+    pub fn new_from_arena(arena: Arena<D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<D: DB> Deref for Storage<D> {
@@ -234,21 +234,21 @@ pub struct WrappedDB<D: DB, T> {
 
 impl<D: DB, T> WrappedDB<D, T> {
     /// Create a new `WrappedDB` from a `DB`.
-    pub fn wrap(db: D) -> Self {
-        Self {
-            db,
-            tag: PhantomData,
-        }
-    }
+    pub fn wrap(db: D) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D: Default + DB, T> Default for WrappedDB<D, T> {
-    fn default() -> Self {
-        Self {
-            db: Default::default(),
-            tag: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A pass-thru implementation of `DB`.
@@ -267,49 +267,49 @@ impl<D: DB, T: Sync + Send + 'static> DB for WrappedDB<D, T> {
     fn get_node(
         &self,
         key: &ArenaHash<Self::Hasher>,
-    ) -> Option<crate::backend::OnDiskObject<Self::Hasher>> {
-        self.db.get_node(key)
-    }
+    ) -> Option<crate::backend::OnDiskObject<Self::Hasher>> { unreachable!() 
+
+}
 
     #[cfg(not(feature = "layout-v2"))]
-    fn get_unreachable_keys(&self) -> std::vec::Vec<ArenaHash<Self::Hasher>> {
-        self.db.get_unreachable_keys()
-    }
+    fn get_unreachable_keys(&self) -> std::vec::Vec<ArenaHash<Self::Hasher>> { unreachable!() 
+
+}
 
     fn insert_node(
         &mut self,
         key: ArenaHash<Self::Hasher>,
         object: crate::backend::OnDiskObject<Self::Hasher>,
-    ) {
-        self.db.insert_node(key, object)
-    }
+    ) { unreachable!() 
 
-    fn delete_node(&mut self, key: &ArenaHash<Self::Hasher>) {
-        self.db.delete_node(key)
-    }
+}
 
-    fn get_root_count(&self, key: &ArenaHash<Self::Hasher>) -> u32 {
-        self.db.get_root_count(key)
-    }
+    fn delete_node(&mut self, key: &ArenaHash<Self::Hasher>) { unreachable!() 
 
-    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) {
-        self.db.set_root_count(key, count)
-    }
+}
 
-    fn get_roots(&self) -> std::collections::HashMap<ArenaHash<Self::Hasher>, u32> {
-        self.db.get_roots()
-    }
+    fn get_root_count(&self, key: &ArenaHash<Self::Hasher>) -> u32 { unreachable!() 
 
-    fn size(&self) -> usize {
-        self.db.size()
-    }
+}
+
+    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) { unreachable!() 
+
+}
+
+    fn get_roots(&self) -> std::collections::HashMap<ArenaHash<Self::Hasher>, u32> { unreachable!() 
+
+}
+
+    fn size(&self) -> usize { unreachable!() 
+
+}
 
     fn batch_update<I>(&mut self, iter: I)
     where
         I: Iterator<Item = (ArenaHash<Self::Hasher>, crate::db::Update<Self::Hasher>)>,
-    {
-        self.db.batch_update(iter)
-    }
+    { unreachable!() 
+
+}
 
     fn batch_get_nodes<I>(
         &self,
@@ -320,9 +320,9 @@ impl<D: DB, T: Sync + Send + 'static> DB for WrappedDB<D, T> {
     )>
     where
         I: Iterator<Item = ArenaHash<Self::Hasher>>,
-    {
-        self.db.batch_get_nodes(keys)
-    }
+    { unreachable!() 
+
+}
 
     fn bfs_get_nodes<C>(
         &self,
@@ -337,10 +337,10 @@ impl<D: DB, T: Sync + Send + 'static> DB for WrappedDB<D, T> {
     )>
     where
         C: Fn(&ArenaHash<Self::Hasher>) -> Option<crate::backend::OnDiskObject<Self::Hasher>>,
-    {
-        self.db
-            .bfs_get_nodes(key, cache_get, truncate, max_depth, max_count)
-    }
+    { unreachable!() 
+
+
+}
 
     #[cfg(feature = "gc-v1")]
     fn scan(
@@ -350,9 +350,9 @@ impl<D: DB, T: Sync + Send + 'static> DB for WrappedDB<D, T> {
     ) -> (
         Vec<(ArenaHash<Self::Hasher>, OnDiskObject<Self::Hasher>)>,
         Option<Self::ScanResumeHandle>,
-    ) {
-        self.db.scan(resume_from, batch_size)
-    }
+    ) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -377,16 +377,16 @@ impl<T: serde::Serialize + Storable<D>, D: DB> serde::Serialize for Sp<T, D> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        <T as serde::Serialize>::serialize(self, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, T: serde::Deserialize<'a> + Storable<D>, D: DB> serde::Deserialize<'a> for Sp<T, D> {
     fn deserialize<D2>(deserializer: D2) -> Result<Self, D2::Error>
     where
         D2: serde::Deserializer<'a>,
-    {
-        T::deserialize(deserializer).map(Sp::new)
-    }
+    { unreachable!() 
+
+}
 }

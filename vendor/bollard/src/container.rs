@@ -63,17 +63,17 @@ impl<T> From<NetworkingConfig<T>> for crate::models::NetworkingConfig
 where
     T: Into<String> + Hash + Eq,
 {
-    fn from(config: NetworkingConfig<T>) -> Self {
-        crate::models::NetworkingConfig {
-            endpoints_config: Some(
-                config
-                    .endpoints_config
-                    .into_iter()
-                    .map(|(k, v)| (k.into(), v))
-                    .collect(),
-            ),
-        }
-    }
+    fn from(config: NetworkingConfig<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Results type for the [Attach Container API](Docker::attach_container())
@@ -85,9 +85,9 @@ pub struct AttachContainerResults {
 }
 
 impl fmt::Debug for AttachContainerResults {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "AttachContainerResults")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Result type for the [Logs API](Docker::logs())
@@ -101,38 +101,38 @@ pub enum LogOutput {
 }
 
 impl fmt::Display for LogOutput {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let message = match &self {
-            LogOutput::StdErr { message } => message,
-            LogOutput::StdOut { message } => message,
-            LogOutput::StdIn { message } => message,
-            LogOutput::Console { message } => message,
-        };
-        write!(f, "{}", String::from_utf8_lossy(message))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl AsRef<[u8]> for LogOutput {
-    fn as_ref(&self) -> &[u8] {
-        match self {
-            LogOutput::StdErr { message } => message.as_ref(),
-            LogOutput::StdOut { message } => message.as_ref(),
-            LogOutput::StdIn { message } => message.as_ref(),
-            LogOutput::Console { message } => message.as_ref(),
-        }
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl LogOutput {
     /// Get the raw bytes of the output
-    pub fn into_bytes(self) -> Bytes {
-        match self {
-            LogOutput::StdErr { message } => message,
-            LogOutput::StdOut { message } => message,
-            LogOutput::StdIn { message } => message,
-            LogOutput::Console { message } => message,
-        }
-    }
+    pub fn into_bytes(self) -> Bytes { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Parameters used in the [Create Checkpoint API](Docker::create_checkpoint())
@@ -245,18 +245,18 @@ impl Docker {
     pub async fn list_containers(
         &self,
         options: Option<crate::query_parameters::ListContainersOptions>,
-    ) -> Result<Vec<ContainerSummary>, Error> {
-        let url = "/containers/json";
+    ) -> Result<Vec<ContainerSummary>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -541,27 +541,27 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<crate::query_parameters::AttachContainerOptions>,
-    ) -> Result<AttachContainerResults, Error> {
-        let url = format!("/containers/{container_name}/attach");
+    ) -> Result<AttachContainerResults, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new()
-                .method(Method::POST)
-                .header(CONNECTION, "Upgrade")
-                .header(UPGRADE, "tcp"),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        let (read, write) = self.process_upgraded(req).await?;
-        let log = FramedRead::new(read, NewlineLogOutputDecoder::new(true)).map_err(|e| e.into());
 
-        Ok(AttachContainerResults {
-            output: Box::pin(log),
-            input: Box::pin(write),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -688,18 +688,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: crate::query_parameters::ResizeContainerTTYOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/resize");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -733,18 +733,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<crate::query_parameters::RestartContainerOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/restart");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -821,35 +821,35 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<crate::query_parameters::ContainerArchiveInfoOptions>,
-    ) -> Result<PathStatResponse, Error> {
-        let url = format!("/containers/{container_name}/archive");
+    ) -> Result<PathStatResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::HEAD),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        let container_path_stat_header = "X-Docker-Container-Path-Stat";
 
-        let response = self.process_request(req).await?;
 
-        // Grab the header from the response
-        let container_path_stat = response
-            .headers()
-            .get(container_path_stat_header)
-            .ok_or(Error::HttpHeaderNotFoundError(
-                container_path_stat_header.to_owned(),
-            ))?
-            .to_str()?;
 
-        let decoded_response = BASE64_STANDARD.decode(container_path_stat)?;
 
-        let path_stat: PathStatResponse = serde_json::from_slice(&decoded_response)?;
 
-        Ok(path_stat)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -883,18 +883,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<crate::query_parameters::TopOptions>,
-    ) -> Result<ContainerTopResponse, Error> {
-        let url = format!("/containers/{container_name}/top");
+    ) -> Result<ContainerTopResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -968,18 +968,18 @@ impl Docker {
     pub async fn container_changes(
         &self,
         container_name: &str,
-    ) -> Result<Option<Vec<FilesystemChange>>, Error> {
-        let url = format!("/containers/{container_name}/changes");
+    ) -> Result<Option<Vec<FilesystemChange>>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1060,18 +1060,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<crate::query_parameters::KillContainerOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/kill");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1107,18 +1107,18 @@ impl Docker {
         &self,
         container_name: &str,
         config: ContainerUpdateBody,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/update");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1152,18 +1152,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: crate::query_parameters::RenameContainerOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/rename");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1187,18 +1187,18 @@ impl Docker {
     ///
     /// docker.pause_container("postgres");
     /// ```
-    pub async fn pause_container(&self, container_name: &str) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/pause");
+    pub async fn pause_container(&self, container_name: &str) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1222,18 +1222,18 @@ impl Docker {
     ///
     /// docker.unpause_container("postgres");
     /// ```
-    pub async fn unpause_container(&self, container_name: &str) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/unpause");
+    pub async fn unpause_container(&self, container_name: &str) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1270,18 +1270,18 @@ impl Docker {
     pub async fn prune_containers(
         &self,
         options: Option<crate::query_parameters::PruneContainersOptions>,
-    ) -> Result<ContainerPruneResponse, Error> {
-        let url = "/containers/prune";
+    ) -> Result<ContainerPruneResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1541,18 +1541,18 @@ impl Docker {
         &self,
         container_name: &str,
         options: CreateCheckpointOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/checkpoints");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(options)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1584,20 +1584,20 @@ impl Docker {
         &self,
         container_name: &str,
         options: Option<ListCheckpointsOptions>,
-    ) -> Result<Vec<Checkpoint>, Error> {
-        let url = format!("/containers/{container_name}/checkpoints");
+    ) -> Result<Vec<Checkpoint>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        // Docker returns null instead of [] when no checkpoints exist
-        let result: Option<Vec<Checkpoint>> = self.process_into_value(req).await?;
-        Ok(result.unwrap_or_default())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -1631,18 +1631,18 @@ impl Docker {
         container_name: &str,
         checkpoint_id: &str,
         options: Option<DeleteCheckpointOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/containers/{container_name}/checkpoints/{checkpoint_id}");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(not(windows))]

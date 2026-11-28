@@ -144,15 +144,15 @@ impl SelfEmulation for BlstrsEmulation {
         curve_chip: &Self::CurveChip,
         scalars: &[(AssignedNative<Self::F>, usize)],
         bases: &[Self::AssignedPoint],
-    ) -> Result<Self::AssignedPoint, Error> {
-        curve_chip.msm_by_bounded_scalars(layouter, scalars, bases)
-    }
+    ) -> Result<Self::AssignedPoint, Error> { unreachable!() 
+
+}
 
     fn constrain_scalar_as_committed_public_input(
         layouter: &mut impl Layouter<Self::F>,
         scalar_chip: &Self::ScalarChip,
         assigned_scalar: &AssignedNative<Self::F>,
-    ) -> Result<(), Error> {
-        scalar_chip.constrain_as_committed_public_input(layouter, assigned_scalar)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }

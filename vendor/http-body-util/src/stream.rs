@@ -46,13 +46,13 @@ where
 impl<S: Stream> Stream for StreamBody<S> {
     type Item = S::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().stream.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.stream.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -66,9 +66,9 @@ pin_project! {
 
 impl<B> BodyStream<B> {
     /// Create a new `BodyStream`.
-    pub fn new(body: B) -> Self {
-        Self { body }
-    }
+    pub fn new(body: B) -> Self { unreachable!() 
+
+}
 }
 
 impl<B> Body for BodyStream<B>
@@ -81,9 +81,9 @@ where
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
-        self.project().body.poll_frame(cx)
-    }
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
+
+}
 }
 
 impl<B> Stream for BodyStream<B>
@@ -92,13 +92,13 @@ where
 {
     type Item = Result<Frame<B::Data>, B::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        match self.project().body.poll_frame(cx) {
-            Poll::Ready(Some(frame)) => Poll::Ready(Some(frame)),
-            Poll::Ready(None) => Poll::Ready(None),
-            Poll::Pending => Poll::Pending,
-        }
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pin_project! {

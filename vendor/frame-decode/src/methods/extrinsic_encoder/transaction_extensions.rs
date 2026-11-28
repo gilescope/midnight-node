@@ -53,9 +53,9 @@ pub trait TransactionExtensions<Resolver: TypeResolver> {
         type_id: Resolver::TypeId,
         type_resolver: &Resolver,
         out: &mut Vec<u8>,
-    ) -> Result<(), TransactionExtensionsError> {
-        self.encode_extension_value_to(name, type_id, type_resolver, out)
-    }
+    ) -> Result<(), TransactionExtensionsError> { unreachable!() 
+
+}
 
     /// This will be called given the name of each transaction extension we
     /// wish to obtain the encoded bytes to. Implementations are expected to
@@ -88,9 +88,9 @@ pub enum TransactionExtensionsError {
 
 // Empty tuples impl `TransactionExtensions`: if called they emit a not found error.
 impl<Resolver: TypeResolver> TransactionExtensions<Resolver> for () {
-    fn contains_extension(&self, _name: &str) -> bool {
-        false
-    }
+    fn contains_extension(&self, _name: &str) -> bool { unreachable!() 
+
+}
 
     fn encode_extension_value_to(
         &self,
@@ -98,9 +98,9 @@ impl<Resolver: TypeResolver> TransactionExtensions<Resolver> for () {
         _type_id: <Resolver as TypeResolver>::TypeId,
         _type_resolver: &Resolver,
         _out: &mut Vec<u8>,
-    ) -> Result<(), TransactionExtensionsError> {
-        Err(TransactionExtensionsError::NotFound(name.to_owned()))
-    }
+    ) -> Result<(), TransactionExtensionsError> { unreachable!() 
+
+}
 
     fn encode_extension_implicit_to(
         &self,
@@ -108,9 +108,9 @@ impl<Resolver: TypeResolver> TransactionExtensions<Resolver> for () {
         _type_id: <Resolver as TypeResolver>::TypeId,
         _type_resolver: &Resolver,
         _out: &mut Vec<u8>,
-    ) -> Result<(), TransactionExtensionsError> {
-        Err(TransactionExtensionsError::NotFound(name.to_owned()))
-    }
+    ) -> Result<(), TransactionExtensionsError> { unreachable!() 
+
+}
 }
 
 // Non-empty tuples impl `TransactionExtensions`: for each extension we do a linear

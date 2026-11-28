@@ -47,18 +47,18 @@ use xcm_executor::traits::{MatchesFungible, MatchesNonFungible};
 /// ```
 pub struct IsConcrete<T>(PhantomData<T>);
 impl<T: Get<Location>, B: TryFrom<u128>> MatchesFungible<B> for IsConcrete<T> {
-	fn matches_fungible(a: &Asset) -> Option<B> {
-		match (&a.id, &a.fun) {
-			(AssetId(ref id), Fungible(ref amount)) if id == &T::get() => (*amount).try_into().ok(),
-			_ => None,
-		}
-	}
+	fn matches_fungible(a: &Asset) -> Option<B> { unreachable!() 
+
+
+
+
+}
 }
 impl<T: Get<Location>, I: TryFrom<AssetInstance>> MatchesNonFungible<I> for IsConcrete<T> {
-	fn matches_nonfungible(a: &Asset) -> Option<I> {
-		match (&a.id, &a.fun) {
-			(AssetId(id), NonFungible(instance)) if id == &T::get() => (*instance).try_into().ok(),
-			_ => None,
-		}
-	}
+	fn matches_nonfungible(a: &Asset) -> Option<I> { unreachable!() 
+
+
+
+
+}
 }

@@ -30,14 +30,14 @@ impl<T: SimdRealField> Isometry3<T> {
     pub fn lerp_slerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.slerp(&other.rotation, t);
-        Self::from_parts(tr.into(), rot)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to interpolate between two isometries using a linear interpolation for the translation part,
     /// and a spherical interpolation for the rotation part.
@@ -67,14 +67,14 @@ impl<T: SimdRealField> Isometry3<T> {
     pub fn try_lerp_slerp(&self, other: &Self, t: T, epsilon: T) -> Option<Self>
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.try_slerp(&other.rotation, t, epsilon)?;
-        Some(Self::from_parts(tr.into(), rot))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> IsometryMatrix3<T> {
@@ -106,14 +106,14 @@ impl<T: SimdRealField> IsometryMatrix3<T> {
     pub fn lerp_slerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.slerp(&other.rotation, t);
-        Self::from_parts(tr.into(), rot)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to interpolate between two isometries using a linear interpolation for the translation part,
     /// and a spherical interpolation for the rotation part.
@@ -143,14 +143,14 @@ impl<T: SimdRealField> IsometryMatrix3<T> {
     pub fn try_lerp_slerp(&self, other: &Self, t: T, epsilon: T) -> Option<Self>
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.try_slerp(&other.rotation, t, epsilon)?;
-        Some(Self::from_parts(tr.into(), rot))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> Isometry2<T> {
@@ -183,14 +183,14 @@ impl<T: SimdRealField> Isometry2<T> {
     pub fn lerp_slerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.slerp(&other.rotation, t);
-        Self::from_parts(tr.into(), rot)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> IsometryMatrix2<T> {
@@ -223,12 +223,12 @@ impl<T: SimdRealField> IsometryMatrix2<T> {
     pub fn lerp_slerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        let tr = self
-            .translation
-            .vector
-            .lerp(&other.translation.vector, t.clone());
-        let rot = self.rotation.slerp(&other.rotation, t);
-        Self::from_parts(tr.into(), rot)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

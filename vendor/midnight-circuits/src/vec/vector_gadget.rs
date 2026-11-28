@@ -76,181 +76,181 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         input: AssignedVector<F, T, M, A>,
-    ) -> Result<AssignedVector<F, T, L, A>, Error> {
-        assert_eq!(L % A, 0);
-        assert!(L > M);
+    ) -> Result<AssignedVector<F, T, L, A>, Error> { unreachable!() 
 
-        let extra_pad = self
-            .native_gadget
-            .assign_many(layouter, &vec![Value::known(T::FILLER); L - M])?;
 
-        let buffer: Box<[T; L]> =
-            Box::new([extra_pad.as_slice(), input.buffer.as_slice()].concat().try_into().unwrap());
 
-        Ok(AssignedVector {
-            buffer,
-            len: input.len.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_with_filler(
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<Vec<T::Element>>,
         filler: Option<T::Element>,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        assert!(M >= A, "AssignedVector requires M >= A (got M={M}, A={A})");
-        assert!(A > 0, "AssignedVector requires A positive (A={A})");
-        assert!(
-            M.is_multiple_of(A),
-            "AssignedVector requires M % A == 0 (got M={M}, A={A})"
-        );
-        let ng = &self.native_gadget;
-        let filler = filler.unwrap_or(T::FILLER);
-        let (data_val, len_val) = value
-            .map(|v| {
-                // `v` needs to be at most `M - M % A`, i.e., `M` since we require above that it
-                // is a multiple of `A`.
-                assert!(v.len() <= M);
-                let len = F::from(v.len() as u64);
-                let mut buffer = [filler; M];
-                buffer[get_lims::<M, A>(v.len())].copy_from_slice(v.as_slice());
-                (buffer, len)
-            })
-            .unzip();
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
 
-        let data: Box<[T; M]> = Box::new(
-            ng.assign_many(layouter, &data_val.transpose_array())?
-                .try_into()
-                .expect("Length mismatch in AssignedVector."),
-        );
-        let len = ng.assign_lower_than_fixed(layouter, len_val, &(M + 1).into())?;
-        Ok(AssignedVector { buffer: data, len })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn padding_flag(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
-    ) -> Result<(Box<[AssignedBit<F>; M]>, VectorBounds<F>), Error> {
-        let ng = &self.native_gadget;
-        let limits = self.get_limits(layouter, input)?;
-        let (start, end) = &limits;
-        let mut is_data: AssignedBit<F> = ng.assign_fixed(layouter, true)?;
+    ) -> Result<(Box<[AssignedBit<F>; M]>, VectorBounds<F>), Error> { unreachable!() 
 
-        let result = (0..=M - A)
-            .map(|i| {
-                let is_start = ng.is_equal_to_fixed(layouter, start, F::from(i as u64))?;
-                is_data = ng.xor(layouter, &[is_data.clone(), is_start])?;
-                Ok(is_data.clone())
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        let last_chunk = (M - A + 1..M)
-            .map(|i| {
-                let is_end = ng.is_equal_to_fixed(layouter, end, F::from(i as u64))?;
-                is_data = ng.xor(layouter, &[is_data.clone(), is_end])?;
-                Ok(is_data.clone())
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        let flags: Box<[AssignedBit<F>; M]> =
-            Box::new([result, last_chunk].concat().try_into().expect("Mismatch in vector lengths"));
-        Ok((flags, limits))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn get_limits(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
-    ) -> Result<(AssignedNative<F>, AssignedNative<F>), Error> {
-        let ng = &self.native_gadget;
-        let end: AssignedNative<F> = {
-            // The last data position within the last chunk. Value in [0, A);
-            // 0 means the last chunk is full, all its positions are data.
-            let offset = ng.rem(layouter, &input.len, A.into(), Some(M.into()))?;
+    ) -> Result<(AssignedNative<F>, AssignedNative<F>), Error> { unreachable!() 
 
-            // if offset != 0.  End = M - (A - offset).
-            let end1 = ng.add_constant(layouter, &offset, F::from(M as u64 - A as u64))?;
-            // if offset == 0.  End = M - (A - offset) + A = M.
-            let end2 = ng.add_constant(layouter, &end1, F::from(A as u64))?;
-            let is_zero = ng.is_equal_to_fixed(layouter, &offset, F::ZERO)?;
-            ng.select(layouter, &is_zero, &end2, &end1)
-        }?;
 
-        // The index where the data starts.
-        let start: AssignedNative<F> = ng.sub(layouter, &end, &input.len)?;
 
-        Ok((start, end))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn trim_beginning(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
         n_elems: usize,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        let ng = &self.native_gadget;
-        let a_max_bits = (usize::BITS - A.leading_zeros()) as usize;
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
 
-        // Assert input.len >= n_elems.
-        let len_complement =
-            ng.linear_combination(layouter, &[(-F::ONE, input.len.clone())], F::from(M as u64))?;
-        ng.assert_lower_than_fixed(layouter, &len_complement, &BigUint::from(M + 1 - n_elems))?;
 
-        // We divide the number of elements to be trimmed in 2 parts.
-        // The A-sized whole chunks, one last <A sized piece.
-        // (1) The A-sized chunks won't modify the alignment, so modifying the value
-        // the vector length is enough to have them trimmed. They will remain
-        // in the buffer but they will be considered padding.
-        // (2) Trimming this last piece may require some realignment of the vector
-        // that ensures the padding at the end remains in [0, A).
 
-        let last_trim = n_elems % A;
 
-        // Length of last chunk ( or 0 if it is full ).
-        let last_len = ng.rem(layouter, &input.len, A.into(), Some(M.into()))?;
 
-        // `modulus` already ensures last_len is in [0, A), so unsafe conversion can be
-        // used here.
-        let bounded_last_len =
-            AssignedBounded::to_assigned_bounded_unsafe(&last_len, a_max_bits as u32);
 
-        // We need to shift right by A if the padding at the end after the left shift is
-        // >= A.
-        let needs_adjust = {
-            let leq_shift = ng.leq_fixed(layouter, &bounded_last_len, F::from(last_trim as u64))?;
-            let full_last = ng.is_equal_to_fixed(layouter, &last_len, F::ZERO)?;
 
-            // Since full_last = 1 => leq_shift = 1:
-            //     let not_full_last = ng.not(layouter, &full_last)?;
-            //     ng.and(layouter, &[not_full_last, leq_shift])
-            // A XOR operation is equivalent to the commented code above.
-            ng.xor(layouter, &[full_last, leq_shift])
-        }?;
 
-        // Shift the original buffer `last_trim` positions to the left.
-        // Then, add A filler elements to the left, in case we need to shift A to the
-        // right to adjust the padding at the end.
-        let buffer = {
-            let filler = ng.assign_many_fixed(layouter, &vec![T::FILLER; A + last_trim])?;
-            [&filler[..A], &input.buffer[last_trim..], &filler[A..]].concat()
-        };
-        debug_assert_eq!(buffer.len(), M + A);
 
-        let buffer: Box<[_; M]> = Box::new(
-            (0..M)
-                .map(|i| ng.select(layouter, &needs_adjust, &buffer[i], &buffer[A + i]))
-                .collect::<Result<Vec<_>, Error>>()?
-                .try_into()
-                .unwrap(),
-        );
 
-        // Compute final length.
-        let len = ng.add_constant(layouter, &input.len, -F::from(n_elems as u64))?;
 
-        Ok(AssignedVector { buffer, len })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F, const M: usize, T, const A: usize> AssignmentInstructions<F, AssignedVector<F, T, M, A>>
@@ -265,17 +265,17 @@ where
         &self,
         _layouter: &mut impl Layouter<F>,
         _constant: <AssignedVector<F, T, M, A> as InnerValue>::Element,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        unimplemented!("You should not be assigining a fixed `AssignedVector`")
-    }
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
+
+}
 
     fn assign(
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<<AssignedVector<F, T, M, A> as InnerValue>::Element>,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        self.assign_with_filler(layouter, value, None)
-    }
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
+
+}
 }
 
 impl<F, const M: usize, T, const A: usize> EqualityInstructions<F, AssignedVector<F, T, M, A>>
@@ -295,66 +295,66 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         y: &AssignedVector<F, T, M, A>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let ng = &self.native_gadget;
-        // Check all data values are equal.
-        let val_checks = self
-            .padding_flag(layouter, x)?
-            .0
-            .into_iter()
-            .zip(x.buffer.iter().zip(y.buffer.iter()))
-            .map(|(is_padding, (a, b))| {
-                let a_eq_b = ng.is_equal(layouter, a, b)?;
-                ng.or(layouter, &[is_padding, a_eq_b])
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        // Check lengths are equal.
-        let len_check = ng.is_equal(layouter, &x.len, &y.len)?;
 
-        ng.and(layouter, &[val_checks.as_slice(), &[len_check]].concat())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         y: &AssignedVector<F, T, M, A>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal(layouter, x, y)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         constant: Vec<T::Element>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let ng = &self.native_gadget;
-        let ct_len = constant.len();
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
 
-        let eq_len = ng.is_equal_to_fixed(layouter, &x.len, F::from(ct_len as u64))?;
 
-        let mut element_checks = x.buffer[get_lims::<M, A>(ct_len)]
-            .iter()
-            .zip(constant.iter())
-            .map(|(a, c)| ng.is_equal_to_fixed(layouter, a, *c))
-            .collect::<Result<Vec<_>, Error>>()?;
-        element_checks.push(eq_len);
 
-        ng.and(layouter, &element_checks)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         constant: Vec<T::Element>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, T, const M: usize, const A: usize> AssertionInstructions<F, AssignedVector<F, T, M, A>>
@@ -376,48 +376,48 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         y: &AssignedVector<F, T, M, A>,
-    ) -> Result<(), Error> {
-        let is_equal = self.is_equal(layouter, x, y)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &is_equal, true)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         y: &AssignedVector<F, T, M, A>,
-    ) -> Result<(), Error> {
-        let x_eq_y = self.is_equal(layouter, x, y)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &x_eq_y, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         constant: <AssignedVector<F, T, M, A> as InnerValue>::Element,
-    ) -> Result<(), Error> {
-        let ng = &self.native_gadget;
-        let ct_len = constant.len();
-        ng.assert_equal_to_fixed(layouter, &x.len, F::from(ct_len as u64))?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        x.buffer[get_lims::<M, A>(ct_len)]
-            .iter()
-            .zip(constant.iter())
-            .map(|(a, c)| ng.assert_equal_to_fixed(layouter, a, *c))
-            .collect::<Result<Vec<()>, Error>>()?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedVector<F, T, M, A>,
         constant: <AssignedVector<F, T, M, A> as InnerValue>::Element,
-    ) -> Result<(), Error> {
-        let is_equal = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &is_equal, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

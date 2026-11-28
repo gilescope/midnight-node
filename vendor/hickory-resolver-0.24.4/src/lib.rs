@@ -301,6 +301,6 @@ pub use resolver::Resolver;
 pub type ResolverFuture = TokioAsyncResolver;
 
 /// returns a version as specified in Cargo.toml
-pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
+pub fn version() -> &'static str { unreachable!() 
+
 }

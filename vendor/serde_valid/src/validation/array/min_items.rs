@@ -45,23 +45,23 @@ pub trait ValidateMinItems {
 }
 
 impl<T> ValidateMinItems for Vec<T> {
-    fn validate_min_items(&self, min_items: usize) -> Result<(), crate::MinItemsError> {
-        if min_items <= self.len() {
-            Ok(())
-        } else {
-            Err(crate::MinItemsError::new(min_items))
-        }
-    }
+    fn validate_min_items(&self, min_items: usize) -> Result<(), crate::MinItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> ValidateMinItems for [T; N] {
-    fn validate_min_items(&self, min_items: usize) -> Result<(), crate::MinItemsError> {
-        if min_items <= self.len() {
-            Ok(())
-        } else {
-            Err(crate::MinItemsError::new(min_items))
-        }
-    }
+    fn validate_min_items(&self, min_items: usize) -> Result<(), crate::MinItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -42,17 +42,17 @@ impl<T> UnboundedReceiverStream<T> {
     }
 
     /// Get back the inner `UnboundedReceiver`.
-    pub fn into_inner(self) -> UnboundedReceiver<T> {
-        self.inner
-    }
+    pub fn into_inner(self) -> UnboundedReceiver<T> { unreachable!() 
+
+}
 
     /// Closes the receiving half of a channel without dropping it.
     ///
     /// This prevents any further messages from being sent on the channel while
     /// still enabling the receiver to drain messages that are buffered.
-    pub fn close(&mut self) {
-        self.inner.close();
-    }
+    pub fn close(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T> Stream for UnboundedReceiverStream<T> {
@@ -78,19 +78,19 @@ impl<T> Stream for UnboundedReceiverStream<T> {
 }
 
 impl<T> AsRef<UnboundedReceiver<T>> for UnboundedReceiverStream<T> {
-    fn as_ref(&self) -> &UnboundedReceiver<T> {
-        &self.inner
-    }
+    fn as_ref(&self) -> &UnboundedReceiver<T> { unreachable!() 
+
+}
 }
 
 impl<T> AsMut<UnboundedReceiver<T>> for UnboundedReceiverStream<T> {
-    fn as_mut(&mut self) -> &mut UnboundedReceiver<T> {
-        &mut self.inner
-    }
+    fn as_mut(&mut self) -> &mut UnboundedReceiver<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<UnboundedReceiver<T>> for UnboundedReceiverStream<T> {
-    fn from(recv: UnboundedReceiver<T>) -> Self {
-        Self::new(recv)
-    }
+    fn from(recv: UnboundedReceiver<T>) -> Self { unreachable!() 
+
+}
 }

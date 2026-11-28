@@ -392,9 +392,9 @@ impl ExecutableDocument {
     pub fn builder<'schema, 'errors>(
         schema: Option<&'schema Valid<Schema>>,
         errors: &'errors mut DiagnosticList,
-    ) -> from_ast::ExecutableDocumentBuilder<'schema, 'errors> {
-        from_ast::ExecutableDocumentBuilder::new(schema.map(|s| s.as_ref()), errors)
-    }
+    ) -> from_ast::ExecutableDocumentBuilder<'schema, 'errors> { unreachable!() 
+
+}
 
     /// Parse an executable document with the default configuration.
     ///
@@ -407,9 +407,9 @@ impl ExecutableDocument {
         schema: &Valid<Schema>,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Self, WithErrors<Self>> {
-        Parser::new().parse_executable(schema, source_text, path)
-    }
+    ) -> Result<Self, WithErrors<Self>> { unreachable!() 
+
+}
 
     /// [`parse`][Self::parse] then [`validate`][Self::validate],
     /// to get a `Valid<ExecutableDocument>` when mutating it isn’t needed.
@@ -427,13 +427,13 @@ impl ExecutableDocument {
     }
 
     #[allow(clippy::result_large_err)] // Typically not called very often
-    pub fn validate(self, schema: &Valid<Schema>) -> Result<Valid<Self>, WithErrors<Self>> {
-        let mut sources = IndexMap::clone(&schema.sources);
-        sources.extend(self.sources.iter().map(|(k, v)| (*k, v.clone())));
-        let mut errors = DiagnosticList::new(Arc::new(sources));
-        validation::validate_executable_document(&mut errors, schema, &self);
-        errors.into_valid_result(self)
-    }
+    pub fn validate(self, schema: &Valid<Schema>) -> Result<Valid<Self>, WithErrors<Self>> { unreachable!() 
+
+
+
+
+
+}
 
     serialize_method!();
 }
@@ -442,31 +442,31 @@ impl Eq for ExecutableDocument {}
 
 /// `sources` and `build_errors` are ignored for comparison
 impl PartialEq for ExecutableDocument {
-    fn eq(&self, other: &Self) -> bool {
-        let Self {
-            sources: _,
-            operations,
-            fragments,
-        } = self;
-        *operations == other.operations && *fragments == other.fragments
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl OperationMap {
     /// Creates a new `OperationMap` containing one operation
-    pub fn from_one(operation: impl Into<Node<Operation>>) -> Self {
-        let mut map = Self::default();
-        map.insert(operation);
-        map
-    }
+    pub fn from_one(operation: impl Into<Node<Operation>>) -> Self { unreachable!() 
 
-    pub fn is_empty(&self) -> bool {
-        self.anonymous.is_none() && self.named.is_empty()
-    }
 
-    pub fn len(&self) -> usize {
-        self.anonymous.is_some() as usize + self.named.len()
-    }
+
+}
+
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns an iterator of operations, both anonymous and named
     pub fn iter(&self) -> impl Iterator<Item = &'_ Node<Operation>> {
@@ -486,94 +486,94 @@ impl OperationMap {
     /// with that name, which is expected to exist. When it is not given / null / `None`,
     /// the document is expected to contain a single operation (which may or may not be named)
     /// to avoid ambiguity.
-    pub fn get(&self, name_request: Option<&str>) -> Result<&Node<Operation>, RequestError> {
-        if let Some(name) = name_request {
-            // Honor the request
-            self.named
-                .get(name)
-                .ok_or_else(|| format!("No operation named '{name}'"))
-        } else {
-            // No name request (`operationName` unspecified or null)
-            if let Some(op) = &self.anonymous {
-                // Return the anonymous operation if it’s the only operation
-                self.named.is_empty().then_some(op)
-            } else {
-                // No anonymous operation, return a named operation if it’s the only one
-                self.named
-                    .values()
-                    .next()
-                    .and_then(|op| (self.named.len() == 1).then_some(op))
-            }
-            .ok_or_else(|| {
-                "Ambiguous request: multiple operations but no specified `operationName`".to_owned()
-            })
-        }
-        .map_err(|message| RequestError {
-            message,
-            location: None,
-            is_suspected_validation_bug: false,
-        })
-    }
+    pub fn get(&self, name_request: Option<&str>) -> Result<&Node<Operation>, RequestError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Similar to [`get`][Self::get] but returns a mutable reference.
-    pub fn get_mut(&mut self, name_request: Option<&str>) -> Result<&mut Operation, RequestError> {
-        if let Some(name) = name_request {
-            // Honor the request
-            self.named
-                .get_mut(name)
-                .ok_or_else(|| format!("No operation named '{name}'"))
-        } else {
-            // No name request (`operationName` unspecified or null)
-            if let Some(op) = &mut self.anonymous {
-                // Return the anonymous operation if it’s the only operation
-                self.named.is_empty().then_some(op)
-            } else {
-                // No anonymous operation, return a named operation if it’s the only one
-                let len = self.named.len();
-                self.named
-                    .values_mut()
-                    .next()
-                    .and_then(|op| (len == 1).then_some(op))
-            }
-            .ok_or_else(|| {
-                "Ambiguous request: multiple operations but no specified `operationName`".to_owned()
-            })
-        }
-        .map(Node::make_mut)
-        .map_err(|message| RequestError {
-            message,
-            location: None,
-            is_suspected_validation_bug: false,
-        })
-    }
+    pub fn get_mut(&mut self, name_request: Option<&str>) -> Result<&mut Operation, RequestError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Insert the given operation in either `named_operations` or `anonymous_operation`
     /// as appropriate, and return the old operation (if any) with that name (or lack thereof).
-    pub fn insert(&mut self, operation: impl Into<Node<Operation>>) -> Option<Node<Operation>> {
-        let operation = operation.into();
-        if let Some(name) = &operation.name {
-            self.named.insert(name.clone(), operation)
-        } else {
-            self.anonymous.replace(operation)
-        }
-    }
+    pub fn insert(&mut self, operation: impl Into<Node<Operation>>) -> Option<Node<Operation>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Operation {
     /// Returns the name of the schema type this operation selects against.
-    pub fn object_type(&self) -> &NamedType {
-        &self.selection_set.ty
-    }
+    pub fn object_type(&self) -> &NamedType { unreachable!() 
+
+}
 
     /// Returns true if this is a query operation.
-    pub fn is_query(&self) -> bool {
-        self.operation_type == OperationType::Query
-    }
+    pub fn is_query(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this is a mutation operation.
-    pub fn is_mutation(&self) -> bool {
-        self.operation_type == OperationType::Mutation
-    }
+    pub fn is_mutation(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this is a subscription operation.
     pub fn is_subscription(&self) -> bool {
@@ -582,12 +582,12 @@ impl Operation {
 
     /// Return whether this operation is a query that only selects introspection meta-fields:
     /// `__type`, `__schema`, and `__typename`
-    pub fn is_introspection(&self, document: &ExecutableDocument) -> bool {
-        self.is_query()
-            && self
-                .root_fields(document)
-                .all(|field| matches!(field.name.as_str(), "__type" | "__schema" | "__typename"))
-    }
+    pub fn is_introspection(&self, document: &ExecutableDocument) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns an iterator of field selections that are at the root of the response.
     /// That is, inline fragments and fragment spreads at the root are traversed,
@@ -657,10 +657,10 @@ impl SelectionSet {
         self.selections.push(selection.into())
     }
 
-    pub fn extend(&mut self, selections: impl IntoIterator<Item = impl Into<Selection>>) {
-        self.selections
-            .extend(selections.into_iter().map(|sel| sel.into()))
-    }
+    pub fn extend(&mut self, selections: impl IntoIterator<Item = impl Into<Selection>>) { unreachable!() 
+
+
+}
 
     /// Create a new field to be added to this selection set with [`push`][Self::push]
     ///
@@ -670,10 +670,10 @@ impl SelectionSet {
         &self,
         schema: &'schema Schema,
         name: Name,
-    ) -> Result<Field, schema::FieldLookupError<'schema>> {
-        let definition = schema.type_field(&self.ty, &name)?.node.clone();
-        Ok(Field::new(name, definition))
-    }
+    ) -> Result<Field, schema::FieldLookupError<'schema>> { unreachable!() 
+
+
+}
 
     /// Create a new inline fragment to be added to this selection set with [`push`][Self::push]
     pub fn new_inline_fragment(&self, opt_type_condition: Option<NamedType>) -> InlineFragment {
@@ -815,29 +815,29 @@ impl Selection {
         }
     }
 
-    pub fn as_field(&self) -> Option<&Node<Field>> {
-        if let Self::Field(field) = self {
-            Some(field)
-        } else {
-            None
-        }
-    }
+    pub fn as_field(&self) -> Option<&Node<Field>> { unreachable!() 
 
-    pub fn as_inline_fragment(&self) -> Option<&Node<InlineFragment>> {
-        if let Self::InlineFragment(inline) = self {
-            Some(inline)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_fragment_spread(&self) -> Option<&Node<FragmentSpread>> {
-        if let Self::FragmentSpread(spread) = self {
-            Some(spread)
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    pub fn as_inline_fragment(&self) -> Option<&Node<InlineFragment>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_fragment_spread(&self) -> Option<&Node<FragmentSpread>> { unreachable!() 
+
+
+
+
+
+}
 
     serialize_method!();
 }
@@ -861,21 +861,21 @@ impl From<Node<FragmentSpread>> for Selection {
 }
 
 impl From<Field> for Selection {
-    fn from(value: Field) -> Self {
-        Self::Field(Node::new(value))
-    }
+    fn from(value: Field) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InlineFragment> for Selection {
-    fn from(value: InlineFragment) -> Self {
-        Self::InlineFragment(Node::new(value))
-    }
+    fn from(value: InlineFragment) -> Self { unreachable!() 
+
+}
 }
 
 impl From<FragmentSpread> for Selection {
-    fn from(value: FragmentSpread) -> Self {
-        Self::FragmentSpread(Node::new(value))
-    }
+    fn from(value: FragmentSpread) -> Self { unreachable!() 
+
+}
 }
 
 impl Field {
@@ -894,20 +894,20 @@ impl Field {
         }
     }
 
-    pub fn with_alias(mut self, alias: Name) -> Self {
-        self.alias = Some(alias);
-        self
-    }
+    pub fn with_alias(mut self, alias: Name) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_opt_alias(mut self, alias: Option<Name>) -> Self {
         self.alias = alias;
         self
     }
 
-    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self {
-        self.directives.push(directive.into());
-        self
-    }
+    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_directives(
         mut self,
@@ -917,28 +917,28 @@ impl Field {
         self
     }
 
-    pub fn with_argument(mut self, name: Name, value: impl Into<Node<Value>>) -> Self {
-        self.arguments.push((name, value).into());
-        self
-    }
+    pub fn with_argument(mut self, name: Name, value: impl Into<Node<Value>>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_arguments(mut self, arguments: impl IntoIterator<Item = Node<Argument>>) -> Self {
         self.arguments.extend(arguments);
         self
     }
 
-    pub fn with_selection(mut self, selection: impl Into<Selection>) -> Self {
-        self.selection_set.push(selection);
-        self
-    }
+    pub fn with_selection(mut self, selection: impl Into<Selection>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_selections(
         mut self,
         selections: impl IntoIterator<Item = impl Into<Selection>>,
-    ) -> Self {
-        self.selection_set.extend(selections);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Returns the response key for this field: the alias if there is one, or the name
     pub fn response_key(&self) -> &Name {
@@ -946,26 +946,26 @@ impl Field {
     }
 
     /// The type of this field, from the field definition
-    pub fn ty(&self) -> &Type {
-        &self.definition.ty
-    }
+    pub fn ty(&self) -> &Type { unreachable!() 
+
+}
 
     /// Look up in `schema` the definition of the inner type of this field.
     ///
     /// The inner type is [`ty()`][Self::ty] after unwrapping non-null and list markers.
-    pub fn inner_type_def<'a>(&self, schema: &'a Schema) -> Option<&'a schema::ExtendedType> {
-        schema.types.get(self.ty().inner_named_type())
-    }
+    pub fn inner_type_def<'a>(&self, schema: &'a Schema) -> Option<&'a schema::ExtendedType> { unreachable!() 
+
+}
 
     /// Returns the value of the argument named `name`, accounting for nullability
     /// and for the default value in `schema`’s directive definition.
-    pub fn argument_by_name(&self, name: &str) -> Result<&Node<Value>, ArgumentByNameError> {
-        Argument::argument_by_name(&self.arguments, name, || {
-            self.definition
-                .argument_by_name(name)
-                .ok_or(ArgumentByNameError::NoSuchArgument)
-        })
-    }
+    pub fn argument_by_name(&self, name: &str) -> Result<&Node<Value>, ArgumentByNameError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the value of the argument named `name`, as specified in the field selection.
     ///
@@ -973,9 +973,9 @@ impl Field {
     ///
     /// If the field definition makes this argument nullable or defines a default value,
     /// consider using [`argument_by_name`][Self::argument_by_name] instead.
-    pub fn specified_argument_by_name(&self, name: &str) -> Option<&Node<Value>> {
-        Argument::specified_argument_by_name(&self.arguments, name)
-    }
+    pub fn specified_argument_by_name(&self, name: &str) -> Option<&Node<Value>> { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -998,10 +998,10 @@ impl InlineFragment {
         }
     }
 
-    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self {
-        self.directives.push(directive.into());
-        self
-    }
+    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_directives(
         mut self,
@@ -1011,18 +1011,18 @@ impl InlineFragment {
         self
     }
 
-    pub fn with_selection(mut self, selection: impl Into<Selection>) -> Self {
-        self.selection_set.push(selection);
-        self
-    }
+    pub fn with_selection(mut self, selection: impl Into<Selection>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_selections(
         mut self,
         selections: impl IntoIterator<Item = impl Into<Selection>>,
-    ) -> Self {
-        self.selection_set.extend(selections);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     serialize_method!();
 }
@@ -1035,10 +1035,10 @@ impl FragmentSpread {
         }
     }
 
-    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self {
-        self.directives.push(directive.into());
-        self
-    }
+    pub fn with_directive(mut self, directive: impl Into<Node<Directive>>) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_directives(
         mut self,
@@ -1048,9 +1048,9 @@ impl FragmentSpread {
         self
     }
 
-    pub fn fragment_def<'a>(&self, document: &'a ExecutableDocument) -> Option<&'a Node<Fragment>> {
-        document.fragments.get(&self.fragment_name)
-    }
+    pub fn fragment_def<'a>(&self, document: &'a ExecutableDocument) -> Option<&'a Node<Fragment>> { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -1067,9 +1067,9 @@ impl FieldSet {
         type_name: NamedType,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<FieldSet, WithErrors<FieldSet>> {
-        Parser::new().parse_field_set(schema, type_name, source_text, path)
-    }
+    ) -> Result<FieldSet, WithErrors<FieldSet>> { unreachable!() 
+
+}
 
     /// [`parse`][Self::parse] then [`validate`][Self::validate],
     /// to get a `Valid<ExecutableDocument>` when mutating it isn’t needed.
@@ -1078,20 +1078,20 @@ impl FieldSet {
         type_name: NamedType,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Valid<Self>, WithErrors<Self>> {
-        let (field_set, mut errors) =
-            Parser::new().parse_field_set_inner(schema, type_name, source_text, path);
-        validation::validate_field_set(&mut errors, schema, &field_set);
-        errors.into_valid_result(field_set)
-    }
+    ) -> Result<Valid<Self>, WithErrors<Self>> { unreachable!() 
 
-    pub fn validate(&self, schema: &Valid<Schema>) -> Result<(), DiagnosticList> {
-        let mut sources = IndexMap::clone(&schema.sources);
-        sources.extend(self.sources.iter().map(|(k, v)| (*k, v.clone())));
-        let mut errors = DiagnosticList::new(Arc::new(sources));
-        validation::validate_field_set(&mut errors, schema, self);
-        errors.into_result()
-    }
+
+
+
+}
+
+    pub fn validate(&self, schema: &Valid<Schema>) -> Result<(), DiagnosticList> { unreachable!() 
+
+
+
+
+
+}
 
     serialize_method!();
 }

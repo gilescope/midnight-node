@@ -52,21 +52,21 @@ where
         self,
         sql: &'q str,
         parameters: &'e [<Self::Database as Database>::TypeInfo],
-    ) -> BoxFuture<'e, Result<<Self::Database as Database>::Statement<'q>, Error>> {
-        let pool = self.clone();
+    ) -> BoxFuture<'e, Result<<Self::Database as Database>::Statement<'q>, Error>> { unreachable!() 
 
-        Box::pin(async move { pool.acquire().await?.prepare_with(sql, parameters).await })
-    }
+
+
+}
 
     #[doc(hidden)]
     fn describe<'e, 'q: 'e>(
         self,
         sql: &'q str,
-    ) -> BoxFuture<'e, Result<Describe<Self::Database>, Error>> {
-        let pool = self.clone();
+    ) -> BoxFuture<'e, Result<Describe<Self::Database>, Error>> { unreachable!() 
 
-        Box::pin(async move { pool.acquire().await?.describe(sql).await })
-    }
+
+
+}
 }
 
 // Causes an overflow when evaluating `&mut DB::Connection: Executor`.

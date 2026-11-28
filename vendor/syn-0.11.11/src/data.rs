@@ -40,13 +40,13 @@ impl VariantData {
     }
 
     /// Mutable slice containing the fields stored in the variant.
-    pub fn fields_mut(&mut self) -> &mut [Field] {
-        match *self {
-            VariantData::Struct(ref mut fields) |
-            VariantData::Tuple(ref mut fields) => fields,
-            VariantData::Unit => &mut [],
-        }
-    }
+    pub fn fields_mut(&mut self) -> &mut [Field] { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A field of a struct or enum variant.
@@ -229,69 +229,69 @@ mod printing {
     use quote::{Tokens, ToTokens};
 
     impl ToTokens for Variant {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            for attr in &self.attrs {
-                attr.to_tokens(tokens);
-            }
-            self.ident.to_tokens(tokens);
-            self.data.to_tokens(tokens);
-            if let Some(ref disr) = self.discriminant {
-                tokens.append("=");
-                disr.to_tokens(tokens);
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for VariantData {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            match *self {
-                VariantData::Struct(ref fields) => {
-                    tokens.append("{");
-                    tokens.append_separated(fields, ",");
-                    tokens.append("}");
-                }
-                VariantData::Tuple(ref fields) => {
-                    tokens.append("(");
-                    tokens.append_separated(fields, ",");
-                    tokens.append(")");
-                }
-                VariantData::Unit => {}
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for Field {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            for attr in &self.attrs {
-                attr.to_tokens(tokens);
-            }
-            self.vis.to_tokens(tokens);
-            if let Some(ref ident) = self.ident {
-                ident.to_tokens(tokens);
-                tokens.append(":");
-            }
-            self.ty.to_tokens(tokens);
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for Visibility {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            match *self {
-                Visibility::Public => tokens.append("pub"),
-                Visibility::Crate => {
-                    tokens.append("pub");
-                    tokens.append("(");
-                    tokens.append("crate");
-                    tokens.append(")");
-                }
-                Visibility::Restricted(ref path) => {
-                    tokens.append("pub");
-                    tokens.append("(");
-                    path.to_tokens(tokens);
-                    tokens.append(")");
-                }
-                Visibility::Inherited => {}
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }

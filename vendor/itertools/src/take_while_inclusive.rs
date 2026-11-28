@@ -21,13 +21,13 @@ where
     F: FnMut(&I::Item) -> bool,
 {
     /// Create a new [`TakeWhileInclusive`] from an iterator and a predicate.
-    pub(crate) fn new(iter: I, predicate: F) -> Self {
-        Self {
-            iter,
-            predicate,
-            done: false,
-        }
-    }
+    pub(crate) fn new(iter: I, predicate: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<I, F> fmt::Debug for TakeWhileInclusive<I, F>
@@ -44,48 +44,48 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.done {
-            None
-        } else {
-            self.iter.next().map(|item| {
-                if !(self.predicate)(&item) {
-                    self.done = true;
-                }
-                item
-            })
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.done {
-            (0, Some(0))
-        } else {
-            (0, self.iter.size_hint().1)
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 
     fn fold<B, Fold>(mut self, init: B, mut f: Fold) -> B
     where
         Fold: FnMut(B, Self::Item) -> B,
-    {
-        if self.done {
-            init
-        } else {
-            let predicate = &mut self.predicate;
-            self.iter
-                .try_fold(init, |mut acc, item| {
-                    let is_ok = predicate(&item);
-                    acc = f(acc, item);
-                    if is_ok {
-                        Ok(acc)
-                    } else {
-                        Err(acc)
-                    }
-                })
-                .unwrap_or_else(|err| err)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, F> FusedIterator for TakeWhileInclusive<I, F>

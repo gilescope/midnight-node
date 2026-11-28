@@ -85,9 +85,9 @@ pub type LazyBuffer<B> = BlockBuffer<B, Lazy>;
 pub struct Error;
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Block buffer error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 /// Buffer for block processing of data.
@@ -108,21 +108,21 @@ impl<BS: BlockSizes, K: BufferKind> Default for BlockBuffer<BS, K> {
 
 impl<BS: BlockSizes, K: BufferKind> Clone for BlockBuffer<BS, K> {
     #[inline]
-    fn clone(&self) -> Self {
-        // SAFETY: `BlockBuffer` does not implement `Drop` (i.e. it could be a `Copy` type),
-        // so we can safely clone it using `ptr::read`.
-        unsafe { ptr::read(self) }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<BS: BlockSizes, K: BufferKind> fmt::Debug for BlockBuffer<BS, K> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct(K::NAME)
-            .field("pos", &self.get_pos())
-            .field("block_size", &BS::USIZE)
-            .field("data", &self.get_data())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<BS: BlockSizes, K: BufferKind> BlockBuffer<BS, K> {
@@ -252,15 +252,15 @@ impl<BS: BlockSizes, K: BufferKind> BlockBuffer<BS, K> {
     /// # Panics
     /// If `pos` is bigger or equal to block size.
     #[inline]
-    pub fn set(&mut self, buf: Array<u8, BS>, pos: usize) {
-        assert!(K::invariant(pos, BS::USIZE));
-        self.buffer = MaybeUninit::new(buf);
-        // SAFETY: we have asserted that `pos` satisfies the invariant and
-        // the `buffer` field is fully initialized
-        unsafe {
-            self.set_pos_unchecked(pos);
-        }
-    }
+    pub fn set(&mut self, buf: Array<u8, BS>, pos: usize) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return size of the internal buffer in bytes.
     #[inline(always)]
@@ -316,37 +316,37 @@ where
 {
     /// Serialize buffer into a byte array.
     #[allow(clippy::missing_panics_doc)]
-    pub fn serialize(&self) -> SerializedBuffer<BS, K> {
-        let mut buf = SerializedBuffer::<BS, K>::default();
-        let data = self.get_data();
-        let (pos, block) = buf.split_at_mut(1);
-        pos[0] = u8::try_from(data.len()).expect("buffer size is smaller than 256");
-        block[..data.len()].copy_from_slice(data);
-        buf
-    }
+    pub fn serialize(&self) -> SerializedBuffer<BS, K> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Deserialize buffer from a byte array.
     ///
     /// # Errors
     /// If `buf` does not represent a valid serialization of `BlockBuffer`.
-    pub fn deserialize(buf: &SerializedBuffer<BS, K>) -> Result<Self, Error> {
-        let (pos, block) = buf.split_at(1);
-        let pos = usize::from(pos[0]);
+    pub fn deserialize(buf: &SerializedBuffer<BS, K>) -> Result<Self, Error> { unreachable!() 
 
-        if !<K as sealed::Sealed>::invariant(pos, BS::USIZE) {
-            return Err(Error);
-        }
 
-        let (data, tail) = block.split_at(pos);
 
-        if tail.iter().any(|&b| b != 0) {
-            return Err(Error);
-        }
 
-        let mut res = Self::default();
-        unsafe { res.set_data_unchecked(data) };
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<BS: BlockSizes> BlockBuffer<BS, Eager> {
@@ -391,9 +391,9 @@ impl<BS: BlockSizes> BlockBuffer<BS, Eager> {
     /// Pad message with 0x80, zeros and 64-bit message length using
     /// little-endian byte order.
     #[inline]
-    pub fn len64_padding_le(&mut self, data_len: u64, compress: impl FnMut(&Array<u8, BS>)) {
-        self.digest_pad(0x80, &data_len.to_le_bytes(), compress);
-    }
+    pub fn len64_padding_le(&mut self, data_len: u64, compress: impl FnMut(&Array<u8, BS>)) { unreachable!() 
+
+}
 
     /// Pad message with 0x80, zeros and 128-bit message length using
     /// big-endian byte order.

@@ -37,24 +37,24 @@ thread_local! {
 
 impl AutoLogParse {
     #[cfg(feature = "logging")]
-    fn new(production: &'static str, input: IndexStr<'_>) -> AutoLogParse {
-        LOG_DEPTH.with(|depth| {
-            if *depth.borrow() == 0 {
-                println!();
-            }
+    fn new(production: &'static str, input: IndexStr<'_>) -> AutoLogParse { unreachable!() 
 
-            let indent: String = (0..*depth.borrow() * 4).map(|_| ' ').collect();
-            log!(
-                "{}({} \"{}\" {}",
-                indent,
-                production,
-                String::from_utf8_lossy(input.as_ref()),
-                input.len(),
-            );
-            *depth.borrow_mut() += 1;
-        });
-        AutoLogParse
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "logging"))]
     #[inline(always)]
@@ -65,13 +65,13 @@ impl AutoLogParse {
 
 #[cfg(feature = "logging")]
 impl Drop for AutoLogParse {
-    fn drop(&mut self) {
-        LOG_DEPTH.with(|depth| {
-            *depth.borrow_mut() -= 1;
-            let indent: String = (0..*depth.borrow() * 4).map(|_| ' ').collect();
-            log!("{})", indent);
-        });
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Performs the two operations that begin every parse:
@@ -101,27 +101,27 @@ impl AutoLogDemangle {
     where
         P: ?Sized + fmt::Debug,
         W: DemangleWrite,
-    {
-        LOG_DEPTH.with(|depth| {
-            if *depth.borrow() == 0 {
-                println!();
-            }
+    { unreachable!() 
 
-            let indent: String = (0..*depth.borrow() * 4).map(|_| ' ').collect();
-            log!("{}(", indent);
-            log!(
-                "{}  {}{:?}",
-                indent,
-                if is_inner { "as_inner: " } else { "" },
-                production
-            );
-            log!("{}  inner = {:?}", indent, ctx.inner);
-            log!("{}  scope = {:?}", indent, scope);
 
-            *depth.borrow_mut() += 1;
-        });
-        AutoLogDemangle
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "logging"))]
     #[inline(always)]
@@ -141,13 +141,13 @@ impl AutoLogDemangle {
 
 #[cfg(feature = "logging")]
 impl Drop for AutoLogDemangle {
-    fn drop(&mut self) {
-        LOG_DEPTH.with(|depth| {
-            *depth.borrow_mut() -= 1;
-            let indent: String = (0..*depth.borrow() * 4).map(|_| ' ').collect();
-            log!("{})", indent);
-        });
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Automatically log start and end demangling in an s-expression format, when
@@ -441,17 +441,17 @@ impl<'prev, 'subs> ArgScope<'prev, 'subs> for Option<ArgScopeStack<'prev, 'subs>
         Err(error::Error::BadTemplateArgReference)
     }
 
-    fn get_function_arg(&'prev self, idx: usize) -> Result<&'subs Type> {
-        let mut scope = self.as_ref();
-        while let Some(s) = scope {
-            if let Ok(arg) = s.item.get_function_arg(idx) {
-                return Ok(arg);
-            }
-            scope = s.prev;
-        }
+    fn get_function_arg(&'prev self, idx: usize) -> Result<&'subs Type> { unreachable!() 
 
-        Err(error::Error::BadFunctionArgReference)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Copy, Clone)]
@@ -627,9 +627,9 @@ where
     }
 
     /// Get the current recursion level for this context.
-    pub fn recursion_level(&self) -> u32 {
-        self.state.get().recursion_level
-    }
+    pub fn recursion_level(&self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
     fn enter_recursion(&self) -> fmt::Result {
@@ -5348,11 +5348,11 @@ impl<'a> Hash for &'a TemplateParam {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        let self_ref: &TemplateParam = *self;
-        let self_ptr = self_ref as *const TemplateParam;
-        self_ptr.hash(state);
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// The `<template-template-param>` production.
@@ -7519,13 +7519,13 @@ impl Parse for DataMemberPrefix {
         ctx: &'a ParseContext,
         subs: &'a mut SubstitutionTable,
         input: IndexStr<'b>,
-    ) -> Result<(DataMemberPrefix, IndexStr<'b>)> {
-        try_begin_parse!("DataMemberPrefix", ctx, input);
+    ) -> Result<(DataMemberPrefix, IndexStr<'b>)> { unreachable!() 
 
-        let (name, tail) = SourceName::parse(ctx, subs, input)?;
-        let tail = consume(b"M", tail)?;
-        Ok((DataMemberPrefix(name), tail))
-    }
+
+
+
+
+}
 }
 
 impl<'a> GetLeafName<'a> for DataMemberPrefix {

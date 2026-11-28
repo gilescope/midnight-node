@@ -83,9 +83,9 @@ fn slice_to_hash(slice: &[u8]) -> Result<Hash<28>, Error> {
 }
 
 impl Pointer {
-    pub fn new(slot: Slot, tx_idx: TxIdx, cert_idx: CertIdx) -> Self {
-        Pointer(slot, tx_idx, cert_idx)
-    }
+    pub fn new(slot: Slot, tx_idx: TxIdx, cert_idx: CertIdx) -> Self { unreachable!() 
+
+}
 
     pub fn parse(bytes: &[u8]) -> Result<Self, Error> {
         let mut cursor = Cursor::new(bytes);
@@ -96,14 +96,14 @@ impl Pointer {
         Ok(Pointer(a, b, c))
     }
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        let mut cursor = Cursor::new(vec![]);
-        varuint::write(&mut cursor, self.0);
-        varuint::write(&mut cursor, self.1);
-        varuint::write(&mut cursor, self.2);
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
 
-        cursor.into_inner()
-    }
+
+
+
+
+
+}
 
     pub fn slot(&self) -> u64 {
         self.0
@@ -143,31 +143,31 @@ impl ShelleyPaymentPart {
     }
 
     /// Encodes this address as a sequence of bytes
-    pub fn to_vec(&self) -> Vec<u8> {
-        match self {
-            Self::Key(x) => x.to_vec(),
-            Self::Script(x) => x.to_vec(),
-        }
-    }
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
 
-    pub fn to_hex(&self) -> String {
-        let bytes = self.to_vec();
-        hex::encode(bytes)
-    }
 
-    pub fn to_bech32(&self) -> Result<String, Error> {
-        let hrp = match self {
-            Self::Key(_) => "addr_vkh",
-            Self::Script(_) => "addr_shared_vkh",
-        };
-        let bytes = self.to_vec();
-        encode_bech32(&bytes, hrp)
-    }
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn to_bech32(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Indicates if this is the hash of a script
-    pub fn is_script(&self) -> bool {
-        matches!(self, Self::Script(_))
-    }
+    pub fn is_script(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// The delegation part of a Shelley address
@@ -194,43 +194,43 @@ impl ShelleyDelegationPart {
     }
 
     /// Get a reference to the inner hash of this address part
-    pub fn as_hash(&self) -> Option<&Hash<28>> {
-        match self {
-            Self::Key(x) => Some(x),
-            Self::Script(x) => Some(x),
-            Self::Pointer(_) => None,
-            Self::Null => None,
-        }
-    }
+    pub fn as_hash(&self) -> Option<&Hash<28>> { unreachable!() 
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        match self {
-            Self::Key(x) => x.to_vec(),
-            Self::Script(x) => x.to_vec(),
-            Self::Pointer(x) => x.to_vec(),
-            Self::Null => vec![],
-        }
-    }
 
-    pub fn to_hex(&self) -> String {
-        let bytes = self.to_vec();
-        hex::encode(bytes)
-    }
 
-    pub fn to_bech32(&self) -> Result<String, Error> {
-        let hrp = match self {
-            Self::Key(_) => "stake_vkh",
-            Self::Script(_) => "stake_shared_vkh",
-            _ => return Err(Error::InvalidForContent),
-        };
 
-        let bytes = self.to_vec();
-        encode_bech32(&bytes, hrp)
-    }
 
-    pub fn is_script(&self) -> bool {
-        matches!(self, ShelleyDelegationPart::Script(_))
-    }
+
+}
+
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn to_bech32(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub fn is_script(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl StakePayload {
@@ -242,17 +242,17 @@ impl StakePayload {
         slice_to_hash(bytes).map(StakePayload::Script)
     }
 
-    pub fn is_script(&self) -> bool {
-        matches!(self, StakePayload::Script(_))
-    }
+    pub fn is_script(&self) -> bool { unreachable!() 
+
+}
 
     /// Get a reference to the inner hash of this address part
-    pub fn as_hash(&self) -> &Hash<28> {
-        match self {
-            StakePayload::Stake(x) => x,
-            StakePayload::Script(x) => x,
-        }
-    }
+    pub fn as_hash(&self) -> &Hash<28> { unreachable!() 
+
+
+
+
+}
 }
 
 /// The network tag of an address
@@ -264,13 +264,13 @@ pub enum Network {
 }
 
 impl From<u8> for Network {
-    fn from(id: u8) -> Self {
-        match id {
-            0 => Network::Testnet,
-            1 => Network::Mainnet,
-            x => Network::Other(x),
-        }
-    }
+    fn from(id: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A decoded Shelley address
@@ -298,15 +298,15 @@ pub enum Address {
     Stake(StakeAddress),
 }
 
-fn encode_bech32(addr: &[u8], hrp: &str) -> Result<String, Error> {
-    let base32 = bech32::ToBase32::to_base32(&addr);
-    bech32::encode(hrp, base32, bech32::Variant::Bech32).map_err(Error::BadBech32)
+fn encode_bech32(addr: &[u8], hrp: &str) -> Result<String, Error> { unreachable!() 
+
+
 }
 
-fn decode_bech32(bech32: &str) -> Result<(String, Vec<u8>), Error> {
-    let (hrp, addr, _) = bech32::decode(bech32).map_err(Error::BadBech32)?;
-    let base10 = bech32::FromBase32::from_base32(&addr).map_err(Error::BadBech32)?;
-    Ok((hrp, base10))
+fn decode_bech32(bech32: &str) -> Result<(String, Vec<u8>), Error> { unreachable!() 
+
+
+
 }
 
 fn parse_network(header: u8) -> Network {
@@ -424,23 +424,23 @@ fn bytes_to_address(bytes: &[u8]) -> Result<Address, Error> {
     }
 }
 
-fn bech32_to_address(bech32: &str) -> Result<Address, Error> {
-    let (_, bytes) = decode_bech32(bech32)?;
-    bytes_to_address(&bytes)
+fn bech32_to_address(bech32: &str) -> Result<Address, Error> { unreachable!() 
+
+
 }
 
 impl Network {
-    pub fn is_mainnet(&self) -> bool {
-        matches!(self, Network::Mainnet)
-    }
+    pub fn is_mainnet(&self) -> bool { unreachable!() 
 
-    pub fn value(&self) -> u8 {
-        match self {
-            Network::Testnet => 0,
-            Network::Mainnet => 1,
-            Network::Other(x) => *x,
-        }
-    }
+}
+
+    pub fn value(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ShelleyAddress {
@@ -448,36 +448,36 @@ impl ShelleyAddress {
         network: Network,
         payment: ShelleyPaymentPart,
         delegation: ShelleyDelegationPart,
-    ) -> Self {
-        Self(network, payment, delegation)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Gets the network assoaciated with this address
-    pub fn network(&self) -> Network {
-        self.0
-    }
+    pub fn network(&self) -> Network { unreachable!() 
+
+}
 
     /// Gets a numeric id describing the type of the address
-    pub fn typeid(&self) -> u8 {
-        match (&self.1, &self.2) {
-            (ShelleyPaymentPart::Key(_), ShelleyDelegationPart::Key(_)) => 0b0000,
-            (ShelleyPaymentPart::Script(_), ShelleyDelegationPart::Key(_)) => 0b0001,
-            (ShelleyPaymentPart::Key(_), ShelleyDelegationPart::Script(_)) => 0b0010,
-            (ShelleyPaymentPart::Script(_), ShelleyDelegationPart::Script(_)) => 0b0011,
-            (ShelleyPaymentPart::Key(_), ShelleyDelegationPart::Pointer(_)) => 0b0100,
-            (ShelleyPaymentPart::Script(_), ShelleyDelegationPart::Pointer(_)) => 0b0101,
-            (ShelleyPaymentPart::Key(_), ShelleyDelegationPart::Null) => 0b0110,
-            (ShelleyPaymentPart::Script(_), ShelleyDelegationPart::Null) => 0b0111,
-        }
-    }
+    pub fn typeid(&self) -> u8 { unreachable!() 
 
-    pub fn to_header(&self) -> u8 {
-        let type_id = self.typeid();
-        let type_id = type_id << 4;
-        let network = self.0.value();
 
-        type_id | network
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn to_header(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     pub fn payment(&self) -> &ShelleyPaymentPart {
         &self.1
@@ -488,60 +488,60 @@ impl ShelleyAddress {
     }
 
     /// Gets the bech32 human-readable-part for this address
-    pub fn hrp(&self) -> Result<&'static str, Error> {
-        match &self.0 {
-            Network::Testnet => Ok("addr_test"),
-            Network::Mainnet => Ok("addr"),
-            Network::Other(x) => Err(Error::UnknownNetworkHrp(*x)),
-        }
-    }
+    pub fn hrp(&self) -> Result<&'static str, Error> { unreachable!() 
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        let header = self.to_header();
-        let payment = self.1.to_vec();
-        let delegation = self.2.to_vec();
 
-        [&[header], payment.as_slice(), delegation.as_slice()].concat()
-    }
 
-    pub fn to_hex(&self) -> String {
-        let bytes = self.to_vec();
-        hex::encode(bytes)
-    }
 
-    pub fn to_bech32(&self) -> Result<String, Error> {
-        let hrp = self.hrp()?;
-        let bytes = self.to_vec();
-        encode_bech32(&bytes, hrp)
-    }
+
+}
+
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn to_bech32(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+}
 
     /// Indicates if either the payment or delegation part is a script
-    pub fn has_script(&self) -> bool {
-        self.payment().is_script() || self.delegation().is_script()
-    }
+    pub fn has_script(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl TryFrom<ShelleyAddress> for StakeAddress {
     type Error = Error;
 
-    fn try_from(value: ShelleyAddress) -> Result<Self, Self::Error> {
-        let payload = match value.delegation() {
-            ShelleyDelegationPart::Key(h) => StakePayload::Stake(*h),
-            ShelleyDelegationPart::Script(h) => StakePayload::Script(*h),
-            _ => return Err(Error::InvalidForContent),
-        };
+    fn try_from(value: ShelleyAddress) -> Result<Self, Self::Error> { unreachable!() 
 
-        Ok(StakeAddress(value.network(), payload))
-    }
+
+
+
+
+
+
+}
 }
 
 impl AsRef<[u8]> for StakePayload {
-    fn as_ref(&self) -> &[u8] {
-        match self {
-            Self::Stake(x) => x.as_ref(),
-            Self::Script(x) => x.as_ref(),
-        }
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+}
 }
 
 impl StakeAddress {
@@ -551,21 +551,21 @@ impl StakeAddress {
     }
 
     /// Gets a numeric id describing the type of the address
-    pub fn typeid(&self) -> u8 {
-        match &self.1 {
-            StakePayload::Stake(_) => 0b1110,
-            StakePayload::Script(_) => 0b1111,
-        }
-    }
+    pub fn typeid(&self) -> u8 { unreachable!() 
+
+
+
+
+}
 
     /// Builds the header for this address
-    pub fn to_header(&self) -> u8 {
-        let type_id = self.typeid();
-        let type_id = type_id << 4;
-        let network = self.0.value();
+    pub fn to_header(&self) -> u8 { unreachable!() 
 
-        type_id | network
-    }
+
+
+
+
+}
 
     /// Gets the payload of this address
     pub fn payload(&self) -> &StakePayload {
@@ -573,50 +573,50 @@ impl StakeAddress {
     }
 
     /// Gets the bech32 human-readable-part for this address
-    pub fn hrp(&self) -> Result<&'static str, Error> {
-        match &self.0 {
-            Network::Testnet => Ok("stake_test"),
-            Network::Mainnet => Ok("stake"),
-            Network::Other(x) => Err(Error::UnknownNetworkHrp(*x)),
-        }
-    }
+    pub fn hrp(&self) -> Result<&'static str, Error> { unreachable!() 
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        let header = self.to_header();
 
-        [&[header], self.1.as_ref()].concat()
-    }
 
-    pub fn to_hex(&self) -> String {
-        let bytes = self.to_vec();
-        hex::encode(bytes)
-    }
 
-    pub fn to_bech32(&self) -> Result<String, Error> {
-        let hrp = self.hrp()?;
-        let bytes = self.to_vec();
-        encode_bech32(&bytes, hrp)
-    }
 
-    pub fn is_script(&self) -> bool {
-        self.payload().is_script()
-    }
+}
+
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+}
+
+    pub fn to_bech32(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+}
+
+    pub fn is_script(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Address {
     /// Tries to encode an Address into a bech32 string
-    pub fn to_bech32(&self) -> Result<String, Error> {
-        match self {
-            Address::Byron(_) => Err(Error::InvalidForByron),
-            Address::Shelley(x) => x.to_bech32(),
-            Address::Stake(x) => x.to_bech32(),
-        }
-    }
+    pub fn to_bech32(&self) -> Result<String, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Tries to parse a bech32 value into an Address
-    pub fn from_bech32(bech32: &str) -> Result<Self, Error> {
-        bech32_to_address(bech32)
-    }
+    pub fn from_bech32(bech32: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     // Tries to decode the raw bytes of an address
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
@@ -624,114 +624,114 @@ impl Address {
     }
 
     // Tries to parse a hex value into an Address
-    pub fn from_hex(bytes: &str) -> Result<Self, Error> {
-        let bytes = hex::decode(bytes).map_err(|_| Error::BadHex)?;
-        bytes_to_address(&bytes)
-    }
+    pub fn from_hex(bytes: &str) -> Result<Self, Error> { unreachable!() 
+
+
+}
 
     /// Gets the network assoaciated with this address
-    pub fn network(&self) -> Option<Network> {
-        match self {
-            Address::Byron(_) => None,
-            Address::Shelley(x) => Some(x.network()),
-            Address::Stake(x) => Some(x.network()),
-        }
-    }
+    pub fn network(&self) -> Option<Network> { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets a numeric id describing the type of the address
-    pub fn typeid(&self) -> u8 {
-        match self {
-            Address::Byron(x) => x.typeid(),
-            Address::Shelley(x) => x.typeid(),
-            Address::Stake(x) => x.typeid(),
-        }
-    }
+    pub fn typeid(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the bech32 human-readable-part for this address
-    pub fn hrp(&self) -> Result<&'static str, Error> {
-        match self {
-            Address::Byron(_) => Err(Error::InvalidForByron),
-            Address::Shelley(x) => x.hrp(),
-            Address::Stake(x) => x.hrp(),
-        }
-    }
+    pub fn hrp(&self) -> Result<&'static str, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Indicates if this is address includes a script hash
-    pub fn has_script(&self) -> bool {
-        match self {
-            Address::Byron(_) => false,
-            Address::Shelley(x) => x.has_script(),
-            Address::Stake(x) => x.is_script(),
-        }
-    }
+    pub fn has_script(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Indicates if this is an enterpise address
-    pub fn is_enterprise(&self) -> bool {
-        match self {
-            Address::Shelley(x) => matches!(x.delegation(), ShelleyDelegationPart::Null),
-            _ => false,
-        }
-    }
+    pub fn is_enterprise(&self) -> bool { unreachable!() 
 
-    pub fn to_vec(&self) -> Vec<u8> {
-        match self {
-            Address::Byron(x) => x.to_vec(),
-            Address::Shelley(x) => x.to_vec(),
-            Address::Stake(x) => x.to_vec(),
-        }
-    }
 
-    pub fn to_hex(&self) -> String {
-        match self {
-            Address::Byron(x) => x.to_hex(),
-            Address::Shelley(x) => x.to_hex(),
-            Address::Stake(x) => x.to_hex(),
-        }
-    }
+
+
+}
+
+    pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn to_hex(&self) -> String { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Display for Address {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Address::Byron(x) => f.write_str(&x.to_base58()),
-            Address::Shelley(x) => f.write_str(&x.to_bech32().unwrap_or_else(|_| x.to_hex())),
-            Address::Stake(x) => f.write_str(&x.to_bech32().unwrap_or_else(|_| x.to_hex())),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for Address {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if let Ok(x) = Address::from_bech32(s) {
-            return Ok(x);
-        }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        if let Ok(x) = ByronAddress::from_base58(s) {
-            return Ok(x.into());
-        }
 
-        if let Ok(x) = Address::from_hex(s) {
-            return Ok(x);
-        }
 
-        Err(Error::UnknownStringFormat(s.to_owned()))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&[u8]> for Address {
     type Error = Error;
 
-    fn try_from(value: &[u8]) -> Result<Self, Self::Error> {
-        bytes_to_address(value)
-    }
+    fn try_from(value: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl From<ByronAddress> for Address {
-    fn from(addr: ByronAddress) -> Self {
-        Address::Byron(addr)
-    }
+    fn from(addr: ByronAddress) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ShelleyAddress> for Address {

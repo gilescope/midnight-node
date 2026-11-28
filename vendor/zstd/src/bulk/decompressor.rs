@@ -14,18 +14,18 @@ pub struct Decompressor<'a> {
 
 impl Decompressor<'static> {
     /// Creates a new zstd decompressor.
-    pub fn new() -> io::Result<Self> {
-        Self::with_dictionary(&[])
-    }
+    pub fn new() -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new zstd decompressor, using the given dictionary.
-    pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> {
-        let mut decompressor = Self::default();
+    pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
 
-        decompressor.set_dictionary(dictionary)?;
 
-        Ok(decompressor)
-    }
+
+
+
+}
 }
 
 impl<'a> Decompressor<'a> {
@@ -38,13 +38,13 @@ impl<'a> Decompressor<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut decompressor = Self::default();
+    { unreachable!() 
 
-        decompressor.set_prepared_dictionary(dictionary)?;
 
-        Ok(decompressor)
-    }
+
+
+
+}
 
     /// Changes the dictionary used by this decompressor.
     ///
@@ -52,13 +52,13 @@ impl<'a> Decompressor<'a> {
     ///
     /// Note that using a dictionary means that compression will need to use
     /// the same dictionary.
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> io::Result<()> {
-        self.context
-            .load_dictionary(dictionary)
-            .map_err(map_error_code)?;
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> io::Result<()> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Changes the dictionary used by this decompressor.
     ///
@@ -70,13 +70,13 @@ impl<'a> Decompressor<'a> {
     ) -> io::Result<()>
     where
         'b: 'a,
-    {
-        self.context
-            .ref_ddict(dictionary.as_ddict())
-            .map_err(map_error_code)?;
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Deompress a single block of data to the given destination buffer.
     ///
@@ -90,11 +90,11 @@ impl<'a> Decompressor<'a> {
         &mut self,
         source: &[u8],
         destination: &mut C,
-    ) -> io::Result<usize> {
-        self.context
-            .decompress(destination, source)
-            .map_err(map_error_code)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     /// Decompress a block of data, and return the result in a `Vec<u8>`.
     ///
@@ -104,51 +104,51 @@ impl<'a> Decompressor<'a> {
         &mut self,
         data: &[u8],
         capacity: usize,
-    ) -> io::Result<Vec<u8>> {
-        // When every frame records its size, we know exactly how much this
-        // produces, so a smaller capacity cannot work. Say so with both
-        // numbers rather than letting zstd report a bare "destination buffer
-        // is too small" after trying.
-        //
-        // It has to be the exact figure: `upper_bound` may hand back an
-        // over-estimate for a frame that records nothing, and refusing on
-        // that would reject input which decompresses perfectly well.
-        let exact = total_decompressed_size(data);
+    ) -> io::Result<Vec<u8>> { unreachable!() 
 
-        let capacity = match exact {
-            Some(needed) if needed > capacity as u64 => {
-                return Err(io::Error::new(
-                    io::ErrorKind::Other,
-                    format!(
-                        "Destination buffer is too small: {} bytes needed, \
-                         {} given",
-                        needed, capacity
-                    ),
-                ))
-            }
-            // Known to fit, since it is not greater than `capacity`.
-            Some(needed) => needed as usize,
-            // The walk has already told us there is no total to be had, so
-            // go straight to zstd rather than back through `upper_bound`,
-            // which would only repeat it.
-            None => bound_from_zstd(data).unwrap_or(capacity).min(capacity),
-        };
 
-        let mut buffer = Vec::with_capacity(capacity);
-        self.decompress_to_buffer(data, &mut buffer)?;
-        Ok(buffer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets a decompression parameter for this decompressor.
     pub fn set_parameter(
         &mut self,
         parameter: zstd_safe::DParameter,
-    ) -> io::Result<()> {
-        self.context
-            .set_parameter(parameter)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     crate::decoder_parameters!();
 
@@ -166,14 +166,14 @@ impl<'a> Decompressor<'a> {
     /// With the `experimental` feature this sums every frame in `data`.
     /// Without it, the answer is limited to a single frame, since the function
     /// that adds them up is part of zstd's experimental API.
-    pub fn upper_bound(data: &[u8]) -> Option<usize> {
-        // Walking the frames ourselves gives the exact total, and needs
-        // nothing experimental. Failing that, zstd can bound a frame that
-        // records no size, but only through its experimental API.
-        total_decompressed_size(data)
-            .and_then(|size| size.try_into().ok())
-            .or_else(|| bound_from_zstd(data))
-    }
+    pub fn upper_bound(data: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// What zstd can say about frames that do not record their decompressed size.
@@ -181,13 +181,13 @@ impl<'a> Decompressor<'a> {
 /// It bounds each one from its block count and window size, which needs
 /// walking the block headers - so this is the one part we do not reimplement,
 /// and without the experimental feature there is nothing to offer.
-fn bound_from_zstd(_data: &[u8]) -> Option<usize> {
-    #[cfg(feature = "experimental")]
-    if let Ok(bound) = zstd_safe::decompress_bound(_data) {
-        return bound.try_into().ok();
-    }
+fn bound_from_zstd(_data: &[u8]) -> Option<usize> { unreachable!() 
 
-    None
+
+
+
+
+
 }
 
 /// Adds up the decompressed size of every frame in `data`.
@@ -201,22 +201,22 @@ fn bound_from_zstd(_data: &[u8]) -> Option<usize> {
 ///
 /// Skippable frames are handled: zstd reports their full length and a content
 /// size of zero, so they are stepped over without affecting the total.
-fn total_decompressed_size(mut data: &[u8]) -> Option<u64> {
-    let mut total = 0u64;
+fn total_decompressed_size(mut data: &[u8]) -> Option<u64> { unreachable!() 
 
-    while !data.is_empty() {
-        let frame_len = zstd_safe::find_frame_compressed_size(data).ok()?;
-        let content = zstd_safe::get_frame_content_size(data).ok()??;
 
-        total = total.checked_add(content)?;
-        data = data.get(frame_len..)?;
-    }
 
-    Some(total)
+
+
+
+
+
+
+
+
 }
 
-fn _assert_traits() {
-    fn _assert_send<T: Send>(_: T) {}
+fn _assert_traits() { unreachable!() 
 
-    _assert_send(Decompressor::new());
+
+
 }

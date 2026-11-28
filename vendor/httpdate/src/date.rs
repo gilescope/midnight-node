@@ -30,18 +30,18 @@ pub struct HttpDate {
 }
 
 impl HttpDate {
-    fn is_valid(&self) -> bool {
-        self.sec < 60
-            && self.min < 60
-            && self.hour < 24
-            && self.day > 0
-            && self.day < 32
-            && self.mon > 0
-            && self.mon <= 12
-            && self.year >= 1970
-            && self.year <= 9999
-            && &HttpDate::from(SystemTime::from(*self)) == self
-    }
+    fn is_valid(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SystemTime> for HttpDate {
@@ -128,52 +128,52 @@ impl From<SystemTime> for HttpDate {
 }
 
 impl From<HttpDate> for SystemTime {
-    fn from(v: HttpDate) -> SystemTime {
-        let leap_years =
-            ((v.year - 1) - 1968) / 4 - ((v.year - 1) - 1900) / 100 + ((v.year - 1) - 1600) / 400;
-        let mut ydays = match v.mon {
-            1 => 0,
-            2 => 31,
-            3 => 59,
-            4 => 90,
-            5 => 120,
-            6 => 151,
-            7 => 181,
-            8 => 212,
-            9 => 243,
-            10 => 273,
-            11 => 304,
-            12 => 334,
-            _ => unreachable!(),
-        } + v.day as u64
-            - 1;
-        if is_leap_year(v.year) && v.mon > 2 {
-            ydays += 1;
-        }
-        let days = (v.year as u64 - 1970) * 365 + leap_years as u64 + ydays;
-        UNIX_EPOCH
-            + Duration::from_secs(
-                v.sec as u64 + v.min as u64 * 60 + v.hour as u64 * 3600 + days * 86400,
-            )
-    }
+    fn from(v: HttpDate) -> SystemTime { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for HttpDate {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<HttpDate, Error> {
-        if !s.is_ascii() {
-            return Err(Error(()));
-        }
-        let x = s.trim().as_bytes();
-        let date = parse_imf_fixdate(x)
-            .or_else(|_| parse_rfc850_date(x))
-            .or_else(|_| parse_asctime(x))?;
-        if !date.is_valid() {
-            return Err(Error(()));
-        }
-        Ok(date)
-    }
+    fn from_str(s: &str) -> Result<HttpDate, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for HttpDate {
@@ -229,192 +229,192 @@ impl Display for HttpDate {
 }
 
 impl Ord for HttpDate {
-    fn cmp(&self, other: &HttpDate) -> cmp::Ordering {
-        SystemTime::from(*self).cmp(&SystemTime::from(*other))
-    }
+    fn cmp(&self, other: &HttpDate) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for HttpDate {
-    fn partial_cmp(&self, other: &HttpDate) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &HttpDate) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
-fn toint_1(x: u8) -> Result<u8, Error> {
-    let result = x.wrapping_sub(b'0');
-    if result < 10 {
-        Ok(result)
-    } else {
-        Err(Error(()))
-    }
+fn toint_1(x: u8) -> Result<u8, Error> { unreachable!() 
+
+
+
+
+
+
 }
 
-fn toint_2(s: &[u8]) -> Result<u8, Error> {
-    let high = s[0].wrapping_sub(b'0');
-    let low = s[1].wrapping_sub(b'0');
+fn toint_2(s: &[u8]) -> Result<u8, Error> { unreachable!() 
 
-    if high < 10 && low < 10 {
-        Ok(high * 10 + low)
-    } else {
-        Err(Error(()))
-    }
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::many_single_char_names)]
-fn toint_4(s: &[u8]) -> Result<u16, Error> {
-    let a = u16::from(s[0].wrapping_sub(b'0'));
-    let b = u16::from(s[1].wrapping_sub(b'0'));
-    let c = u16::from(s[2].wrapping_sub(b'0'));
-    let d = u16::from(s[3].wrapping_sub(b'0'));
+fn toint_4(s: &[u8]) -> Result<u16, Error> { unreachable!() 
 
-    if a < 10 && b < 10 && c < 10 && d < 10 {
-        Ok(a * 1000 + b * 100 + c * 10 + d)
-    } else {
-        Err(Error(()))
-    }
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_imf_fixdate(s: &[u8]) -> Result<HttpDate, Error> {
-    // Example: `Sun, 06 Nov 1994 08:49:37 GMT`
-    if s.len() != 29 || &s[25..] != b" GMT" || s[16] != b' ' || s[19] != b':' || s[22] != b':' {
-        return Err(Error(()));
-    }
-    Ok(HttpDate {
-        sec: toint_2(&s[23..25])?,
-        min: toint_2(&s[20..22])?,
-        hour: toint_2(&s[17..19])?,
-        day: toint_2(&s[5..7])?,
-        mon: match &s[7..12] {
-            b" Jan " => 1,
-            b" Feb " => 2,
-            b" Mar " => 3,
-            b" Apr " => 4,
-            b" May " => 5,
-            b" Jun " => 6,
-            b" Jul " => 7,
-            b" Aug " => 8,
-            b" Sep " => 9,
-            b" Oct " => 10,
-            b" Nov " => 11,
-            b" Dec " => 12,
-            _ => return Err(Error(())),
-        },
-        year: toint_4(&s[12..16])?,
-        wday: match &s[..5] {
-            b"Mon, " => 1,
-            b"Tue, " => 2,
-            b"Wed, " => 3,
-            b"Thu, " => 4,
-            b"Fri, " => 5,
-            b"Sat, " => 6,
-            b"Sun, " => 7,
-            _ => return Err(Error(())),
-        },
-    })
+fn parse_imf_fixdate(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_rfc850_date(s: &[u8]) -> Result<HttpDate, Error> {
-    // Example: `Sunday, 06-Nov-94 08:49:37 GMT`
-    if s.len() < 23 {
-        return Err(Error(()));
-    }
+fn parse_rfc850_date(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
 
-    fn wday<'a>(s: &'a [u8], wday: u8, name: &'static [u8]) -> Option<(u8, &'a [u8])> {
-        if &s[0..name.len()] == name {
-            return Some((wday, &s[name.len()..]));
-        }
-        None
-    }
-    let (wday, s) = wday(s, 1, b"Monday, ")
-        .or_else(|| wday(s, 2, b"Tuesday, "))
-        .or_else(|| wday(s, 3, b"Wednesday, "))
-        .or_else(|| wday(s, 4, b"Thursday, "))
-        .or_else(|| wday(s, 5, b"Friday, "))
-        .or_else(|| wday(s, 6, b"Saturday, "))
-        .or_else(|| wday(s, 7, b"Sunday, "))
-        .ok_or(Error(()))?;
-    if s.len() != 22 || s[12] != b':' || s[15] != b':' || &s[18..22] != b" GMT" {
-        return Err(Error(()));
-    }
-    let mut year = u16::from(toint_2(&s[7..9])?);
-    if year < 70 {
-        year += 2000;
-    } else {
-        year += 1900;
-    }
-    Ok(HttpDate {
-        sec: toint_2(&s[16..18])?,
-        min: toint_2(&s[13..15])?,
-        hour: toint_2(&s[10..12])?,
-        day: toint_2(&s[0..2])?,
-        mon: match &s[2..7] {
-            b"-Jan-" => 1,
-            b"-Feb-" => 2,
-            b"-Mar-" => 3,
-            b"-Apr-" => 4,
-            b"-May-" => 5,
-            b"-Jun-" => 6,
-            b"-Jul-" => 7,
-            b"-Aug-" => 8,
-            b"-Sep-" => 9,
-            b"-Oct-" => 10,
-            b"-Nov-" => 11,
-            b"-Dec-" => 12,
-            _ => return Err(Error(())),
-        },
-        year,
-        wday,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_asctime(s: &[u8]) -> Result<HttpDate, Error> {
-    // Example: `Sun Nov  6 08:49:37 1994`
-    if s.len() != 24 || s[10] != b' ' || s[13] != b':' || s[16] != b':' || s[19] != b' ' {
-        return Err(Error(()));
-    }
-    Ok(HttpDate {
-        sec: toint_2(&s[17..19])?,
-        min: toint_2(&s[14..16])?,
-        hour: toint_2(&s[11..13])?,
-        day: {
-            let x = &s[8..10];
-            {
-                if x[0] == b' ' {
-                    toint_1(x[1])
-                } else {
-                    toint_2(x)
-                }
-            }?
-        },
-        mon: match &s[4..8] {
-            b"Jan " => 1,
-            b"Feb " => 2,
-            b"Mar " => 3,
-            b"Apr " => 4,
-            b"May " => 5,
-            b"Jun " => 6,
-            b"Jul " => 7,
-            b"Aug " => 8,
-            b"Sep " => 9,
-            b"Oct " => 10,
-            b"Nov " => 11,
-            b"Dec " => 12,
-            _ => return Err(Error(())),
-        },
-        year: toint_4(&s[20..24])?,
-        wday: match &s[0..4] {
-            b"Mon " => 1,
-            b"Tue " => 2,
-            b"Wed " => 3,
-            b"Thu " => 4,
-            b"Fri " => 5,
-            b"Sat " => 6,
-            b"Sun " => 7,
-            _ => return Err(Error(())),
-        },
-    })
+fn parse_asctime(s: &[u8]) -> Result<HttpDate, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn is_leap_year(y: u16) -> bool {
-    y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+fn is_leap_year(y: u16) -> bool { unreachable!() 
+
 }

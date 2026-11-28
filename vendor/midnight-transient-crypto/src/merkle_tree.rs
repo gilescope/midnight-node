@@ -134,9 +134,9 @@ fn overlap(a: (Bound<u64>, Bound<u64>), b: impl RangeBounds<u64>) -> Option<Rang
 pub struct InvalidIndex(pub u64);
 
 impl Display for InvalidIndex {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        write!(f, "invalid index into sparse merkle tree: {}", self.0)
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for InvalidIndex {}
@@ -283,15 +283,15 @@ pub struct MerkleTreeDigest(pub Fr);
 tag_enforcement_test!(MerkleTreeDigest);
 
 impl rand::distributions::Distribution<MerkleTreeDigest> for rand::distributions::Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> MerkleTreeDigest {
-        MerkleTreeDigest(rng.r#gen())
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> MerkleTreeDigest { unreachable!() 
+
+}
 }
 
 impl From<Fr> for MerkleTreeDigest {
-    fn from(field: Fr) -> MerkleTreeDigest {
-        MerkleTreeDigest(field)
-    }
+    fn from(field: Fr) -> MerkleTreeDigest { unreachable!() 
+
+}
 }
 
 impl From<MerkleTreeDigest> for Fr {
@@ -318,12 +318,12 @@ pub struct MerkleTreeCollapsedUpdate {
 tag_enforcement_test!(MerkleTreeCollapsedUpdate);
 
 impl Debug for MerkleTreeCollapsedUpdate {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        f.debug_struct("MerkleTreeCollapsedUpdate")
-            .field("start", &self.start)
-            .field("end", &self.end)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl MerkleTreeCollapsedUpdate {
@@ -366,22 +366,22 @@ impl MerkleTreeCollapsedUpdate {
         tree: &MerkleTree<A, D>,
         idx: u128,
         height: u8,
-    ) -> Result<MerkleTreeDigest, InvalidUpdate> {
-        let hdiff = tree.height() - height;
-        let mut curr = tree.0.deref();
-        for i in 0..hdiff {
-            let go_left = (idx & (1u128 << (tree.height() - i - 1))) == 0;
-            match curr {
-                Leaf { .. } => unreachable!(),
-                Node { left, right, .. } => curr = if go_left { left } else { right },
-                Collapsed { .. } => return Err(InvalidUpdate::CollapsedIndex(idx, height)),
-                Stub { .. } => return Err(InvalidUpdate::StubUpdate(idx, height)),
-            }
-        }
-        Ok(MerkleTreeDigest(
-            curr.root().ok_or(InvalidUpdate::NotFullyRehashed)?,
-        ))
-    }
+    ) -> Result<MerkleTreeDigest, InvalidUpdate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new collapsed update slice, starting from a given index, and
     /// ending (inclusively) at a given index.
@@ -393,22 +393,22 @@ impl MerkleTreeCollapsedUpdate {
         tree: &MerkleTree<A, D>,
         start: u64,
         end: u64,
-    ) -> Result<Self, InvalidUpdate> {
-        if end < start {
-            return Err(InvalidUpdate::EndBeforeStart(start, end));
-        }
-        if (end as u128) >= (1u128 << tree.height()) {
-            return Err(InvalidUpdate::EndOutOfTree(end));
-        }
-        let step_sizes = Self::step_sizes(start, end + 1);
-        let mut hashes = Vec::with_capacity(step_sizes.len());
-        let mut curr = start as u128;
-        for step in step_sizes.into_iter() {
-            hashes.push(Self::partial_index(tree, curr, step)?);
-            curr += 1u128 << step as u128;
-        }
-        Ok(MerkleTreeCollapsedUpdate { start, end, hashes })
-    }
+    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A Merkle tree, represented sparsely.
@@ -430,9 +430,9 @@ pub struct MerkleTree<A: Storable<D>, D: DB = DefaultDB>(
 tag_enforcement_test!(MerkleTree<(), InMemoryDB>);
 
 impl<A: Storable<D>, D: DB> Hash for MerkleTree<A, D> {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        Hash::hash(&self.0.hash(), state)
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<A: Debug + Storable<D>, D: DB> Debug for MerkleTree<A, D> {
@@ -445,31 +445,31 @@ impl<A: Debug + Storable<D>, D: DB> Debug for MerkleTree<A, D> {
 struct SerdeMerkleTreeMap<'a, A: Storable<D>, D: DB>(&'a MerkleTree<A, D>);
 
 impl<A: Serialize + Storable<D>, D: DB> Serialize for MerkleTree<A, D> {
-    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        let mut pair = ser.serialize_tuple(2)?;
-        pair.serialize_element(&self.height())?;
-        pair.serialize_element(&SerdeMerkleTreeMap(self))?;
-        pair.end()
-    }
+    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A: Serialize + Storable<D>, D: DB> Serialize for SerdeMerkleTreeMap<'_, A, D> {
-    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.collect_map(self.0.iter_aux())
-    }
+    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de, A: Deserialize<'de> + Storable<D>, D: DB> Deserialize<'de> for MerkleTree<A, D> {
-    fn deserialize<D2: Deserializer<'de>>(de: D2) -> Result<Self, D2::Error> {
-        let (height, data): (u8, std::collections::HashMap<u64, (HashOutput, A)>) =
-            Deserialize::deserialize(de)?;
-        data.into_iter()
-            .try_fold(MerkleTree::blank(height), |mt, (k, (v, a))| {
-                MerkleTree::try_update_hash(&mt, k, v, a)
-                    .map_err(<D2::Error as serde::de::Error>::custom)
-            })
-            .map(|mt| mt.rehash())
-    }
+    fn deserialize<D2: Deserializer<'de>>(de: D2) -> Result<Self, D2::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Inner Merkle tree node type
@@ -514,23 +514,23 @@ pub enum MerkleTreeNode<A: Storable<D>, D: DB> {
 tag_enforcement_test!(MerkleTreeNode<(), InMemoryDB>);
 
 impl<Faker, D: DB> fake::Dummy<Faker> for MerkleTree<(), D> {
-    fn dummy(_config: &Faker) -> Self {
-        // TODO: make random trees!
-        let mut mt = MerkleTree::<(), D>::blank(32);
-        if let Ok(updated) = mt
-            .try_update(0, &Fr::from(42u64), ())
-            .and_then(|mt| mt.try_update(0, &Fr::from(41u64), ()))
-            .and_then(|mt| mt.try_update(3, &Fr::from(43u64), ()))
-            .and_then(|mt| mt.try_update(62, &Fr::from(12u64), ()))
-        {
-            mt = updated;
-        }
-        mt
-    }
+    fn dummy(_config: &Faker) -> Self { unreachable!() 
 
-    fn dummy_with_rng<R: rand::Rng + ?Sized>(config: &Faker, _rng: &mut R) -> Self {
-        Self::dummy(config)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn dummy_with_rng<R: rand::Rng + ?Sized>(config: &Faker, _rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 struct DebugCollapsed;
@@ -948,10 +948,10 @@ impl<A: Storable<D>, D: DB> MerkleTreeNode<A, D> {
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
     #[deprecated = "This version panics rather than throwing errors. Prefer `try_update_hash`."]
-    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, new_aux: A) -> Sp<Self, D> {
-        self.try_update_hash(index, new_leaf, new_aux)
-            .expect("attempted update into collapsed tree")
-    }
+    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, new_aux: A) -> Sp<Self, D> { unreachable!() 
+
+
+}
 
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
@@ -1051,10 +1051,10 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
     #[deprecated = "This version panics rather than throwing errors. Prefer `try_update_hash`."]
-    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, aux: A) -> Self {
-        #[allow(deprecated)]
-        MerkleTree(self.0.update_hash(index, new_leaf, aux))
-    }
+    pub fn update_hash(&self, index: u64, new_leaf: HashOutput, aux: A) -> Self { unreachable!() 
+
+
+}
 
     /// Inserts a hash value at a specific index, returning the resulting tree.
     /// `index` *must* be within range of the tree height.
@@ -1074,10 +1074,10 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
     /// May panic if this index was previously in a range passed to
     /// [`collapse`](crate::merkle_tree::MerkleTree::collapse).
     #[deprecated = "This version panics rather than throwing errors. Prefer `try_update_hash`."]
-    pub fn update<T: BinaryHashRepr + ?Sized>(&self, index: u64, value: &T, aux: A) -> Self {
-        #[allow(deprecated)]
-        self.update_hash(index, crate::merkle_tree::leaf_hash(value), aux)
-    }
+    pub fn update<T: BinaryHashRepr + ?Sized>(&self, index: u64, value: &T, aux: A) -> Self { unreachable!() 
+
+
+}
 
     /// Inserts a value into a specific index of the tree.
     pub fn try_update<T: BinaryHashRepr + ?Sized>(
@@ -1085,9 +1085,9 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         index: u64,
         value: &T,
         aux: A,
-    ) -> Result<Self, InvalidUpdate> {
-        self.try_update_hash(index, crate::merkle_tree::leaf_hash(value), aux)
-    }
+    ) -> Result<Self, InvalidUpdate> { unreachable!() 
+
+}
 
     /// Collapses the tree between `start` and `end` (inclusive) into their
     /// hashes. This prevents future `update`s to this portion of the tree.
@@ -1243,18 +1243,18 @@ impl<A: Storable<D>, D: DB> MerkleTree<A, D> {
         &self,
         leaf: T,
         range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<T>> {
-        self.find_path_for_leaf_inner(leaf_hash(&leaf), leaf, range)
-    }
+    ) -> Option<MerklePath<T>> { unreachable!() 
+
+}
 
     /// Acts as [`find_path_for_leaf_within_range`], but takes the leaf to be pre-hashed.
     pub fn find_path_for_hashed_leaf_within_range(
         &self,
         leaf_hash: HashOutput,
         range: impl RangeBounds<u64>,
-    ) -> Option<MerklePath<HashOutput>> {
-        self.find_path_for_leaf_inner(leaf_hash, leaf_hash, range)
-    }
+    ) -> Option<MerklePath<HashOutput>> { unreachable!() 
+
+}
 
     fn find_path_for_leaf_inner<T>(
         &self,
@@ -1416,18 +1416,18 @@ impl<A: Storable<D>, D: DB> Distribution<MerkleTree<A, D>> for Standard
 where
     Standard: Distribution<u8> + Distribution<Fr> + Distribution<A>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> MerkleTree<A, D> {
-        let height: u8 = rng.gen_range(1..17);
-        let mut mt = MerkleTree::blank(height);
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> MerkleTree<A, D> { unreachable!() 
 
-        for i in 0..height {
-            if let Ok(updated) = mt.try_update(i.into(), &rng.r#gen::<Fr>(), rng.r#gen()) {
-                mt = updated;
-            }
-        }
 
-        mt.rehash()
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

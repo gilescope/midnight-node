@@ -104,16 +104,16 @@ pub struct Config {
 }
 
 impl Default for Config {
-    fn default() -> Self {
-        Config {
-            receive_window: DEFAULT_CREDIT,
-            max_buffer_size: 1024 * 1024,
-            max_num_streams: 8192,
-            window_update_mode: WindowUpdateMode::OnRead,
-            read_after_close: true,
-            split_send_size: DEFAULT_SPLIT_SEND_SIZE,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Config {
@@ -122,43 +122,43 @@ impl Config {
     /// # Panics
     ///
     /// If the given receive window is < 256 KiB.
-    pub fn set_receive_window(&mut self, n: u32) -> &mut Self {
-        assert!(n >= DEFAULT_CREDIT);
-        self.receive_window = n;
-        self
-    }
+    pub fn set_receive_window(&mut self, n: u32) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Set the max. buffer size per stream.
-    pub fn set_max_buffer_size(&mut self, n: usize) -> &mut Self {
-        self.max_buffer_size = n;
-        self
-    }
+    pub fn set_max_buffer_size(&mut self, n: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the max. number of streams.
-    pub fn set_max_num_streams(&mut self, n: usize) -> &mut Self {
-        self.max_num_streams = n;
-        self
-    }
+    pub fn set_max_num_streams(&mut self, n: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the window update mode to use.
-    pub fn set_window_update_mode(&mut self, m: WindowUpdateMode) -> &mut Self {
-        self.window_update_mode = m;
-        self
-    }
+    pub fn set_window_update_mode(&mut self, m: WindowUpdateMode) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Allow or disallow streams to read from buffered data after
     /// the connection has been closed.
-    pub fn set_read_after_close(&mut self, b: bool) -> &mut Self {
-        self.read_after_close = b;
-        self
-    }
+    pub fn set_read_after_close(&mut self, b: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the max. payload size used when sending data frames. Payloads larger
     /// than the configured max. will be split.
-    pub fn set_split_send_size(&mut self, n: usize) -> &mut Self {
-        self.split_send_size = n;
-        self
-    }
+    pub fn set_split_send_size(&mut self, n: usize) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 // Check that we can safely cast a `usize` to a `u64`.

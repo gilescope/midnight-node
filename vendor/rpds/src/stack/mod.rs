@@ -99,16 +99,16 @@ pub type StackSync<T> = Stack<T, ArcTK>;
 
 impl<T> StackSync<T> {
     #[must_use]
-    pub fn new_sync() -> StackSync<T> {
-        Stack::new_with_ptr_kind()
-    }
+    pub fn new_sync() -> StackSync<T> { unreachable!() 
+
+}
 }
 
 impl<T> Stack<T> {
     #[must_use]
-    pub fn new() -> Stack<T> {
-        Stack::new_with_ptr_kind()
-    }
+    pub fn new() -> Stack<T> { unreachable!() 
+
+}
 }
 
 impl<T, P> Stack<T, P>
@@ -116,63 +116,63 @@ where
     P: SharedPointerKind,
 {
     #[must_use]
-    pub fn new_with_ptr_kind() -> Stack<T, P> {
-        Stack { list: List::new_with_ptr_kind() }
-    }
+    pub fn new_with_ptr_kind() -> Stack<T, P> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn peek(&self) -> Option<&T> {
-        self.list.first()
-    }
+    pub fn peek(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn pop(&self) -> Option<Stack<T, P>> {
-        let mut new_stack = self.clone();
+    pub fn pop(&self) -> Option<Stack<T, P>> { unreachable!() 
 
-        if new_stack.pop_mut() { Some(new_stack) } else { None }
-    }
 
-    pub fn pop_mut(&mut self) -> bool {
-        self.list.drop_first_mut()
-    }
 
-    #[must_use]
-    pub fn push(&self, v: T) -> Stack<T, P> {
-        let mut new_stack = self.clone();
+}
 
-        new_stack.push_mut(v);
+    pub fn pop_mut(&mut self) -> bool { unreachable!() 
 
-        new_stack
-    }
-
-    pub fn push_mut(&mut self, v: T) {
-        self.list.push_front_mut(v);
-    }
+}
 
     #[must_use]
-    #[inline]
-    pub fn size(&self) -> usize {
-        self.list.len()
-    }
+    pub fn push(&self, v: T) -> Stack<T, P> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn push_mut(&mut self, v: T) { unreachable!() 
+
+}
 
     #[must_use]
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.list.is_empty()
-    }
+    pub fn size(&self) -> usize { unreachable!() 
 
-    pub fn iter(&self) -> Iter<'_, T, P> {
-        self.list.iter()
-    }
+}
+
+    #[must_use]
+    #[inline]
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn iter(&self) -> Iter<'_, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn default() -> Stack<T, P> {
-        Stack::new_with_ptr_kind()
-    }
+    fn default() -> Stack<T, P> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq, P, PO> PartialEq<Stack<T, PO>> for Stack<T, P>
@@ -180,9 +180,9 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &Stack<T, PO>) -> bool {
-        self.list.eq(&other.list)
-    }
+    fn eq(&self, other: &Stack<T, PO>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq, P> Eq for Stack<T, P> where P: SharedPointerKind {}
@@ -192,57 +192,57 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn partial_cmp(&self, other: &Stack<T, PO>) -> Option<Ordering> {
-        self.list.partial_cmp(&other.list)
-    }
+    fn partial_cmp(&self, other: &Stack<T, PO>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, P> Ord for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn cmp(&self, other: &Stack<T, P>) -> Ordering {
-        self.list.cmp(&other.list)
-    }
+    fn cmp(&self, other: &Stack<T, P>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Hash, P> Hash for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.list.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T, P> Clone for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn clone(&self) -> Stack<T, P> {
-        Stack { list: List::clone(&self.list) }
-    }
+    fn clone(&self) -> Stack<T, P> { unreachable!() 
+
+}
 }
 
 impl<T: Display, P> Display for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("Stack(")?;
 
-        for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str(")")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> IntoIterator for &'a Stack<T, P>
@@ -252,18 +252,18 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T, P>;
 
-    fn into_iter(self) -> Iter<'a, T, P> {
-        self.list.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P> FromIterator<T> for Stack<T, P>
 where
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> Stack<T, P> {
-        Stack { list: List::from_iter(into_iter) }
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> Stack<T, P> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -277,9 +277,9 @@ pub mod serde {
         T: Serialize,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            self.list.serialize(serializer)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P> Deserialize<'de> for Stack<T, P>
@@ -287,9 +287,9 @@ pub mod serde {
         T: Deserialize<'de>,
         P: SharedPointerKind,
     {
-        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Stack<T, P>, D::Error> {
-            Deserialize::deserialize(deserializer).map(|list| Stack { list })
-        }
+        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Stack<T, P>, D::Error> { unreachable!() 
+
+}
     }
 }
 

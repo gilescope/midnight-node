@@ -40,9 +40,9 @@ pub trait UnsafeFromPrimitive: Sized {
         since = "0.6.0",
         note = "Prefer to use `unchecked_transmute_from`, `from_unchecked` will be removed in a future release."
     )]
-    unsafe fn from_unchecked(number: Self::Primitive) -> Self {
-        Self::unchecked_transmute_from(number)
-    }
+    unsafe fn from_unchecked(number: Self::Primitive) -> Self { unreachable!() 
+
+}
 
     /// Transmutes into an enum from its primitive.
     ///
@@ -64,21 +64,21 @@ impl<Enum: TryFromPrimitive> TryFromPrimitiveError<Enum> {
 }
 
 impl<Enum: TryFromPrimitive> fmt::Debug for TryFromPrimitiveError<Enum> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("TryFromPrimitiveError")
-            .field("number", &self.number)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 impl<Enum: TryFromPrimitive> fmt::Display for TryFromPrimitiveError<Enum> {
-    fn fmt(&self, stream: &'_ mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            stream,
-            "No discriminant in enum `{name}` matches the value `{input:?}`",
-            name = Enum::NAME,
-            input = self.number,
-        )
-    }
+    fn fmt(&self, stream: &'_ mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[rustversion::since(1.81)]

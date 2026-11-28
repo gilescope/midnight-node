@@ -115,9 +115,9 @@ impl<'a> BinDecoder<'a> {
     }
 
     /// Returns `true` if the buffer is empty
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Peed one byte forward, without moving the current index forward
     pub fn peek(&self) -> Option<Restrict<u8>> {
@@ -187,13 +187,13 @@ impl<'a> BinDecoder<'a> {
     }
 
     /// Reads a slice from a previous index to the current
-    pub fn slice_from(&self, index: usize) -> DecodeResult<&'a [u8]> {
-        if index > self.index() {
-            return Err(DecodeError::InvalidPreviousIndex);
-        }
+    pub fn slice_from(&self, index: usize) -> DecodeResult<&'a [u8]> { unreachable!() 
 
-        Ok(&self.buffer[index..self.index()])
-    }
+
+
+
+
+}
 
     /// Reads a byte from the buffer, equivalent to `Self::pop()`
     pub fn read_u8(&mut self) -> DecodeResult<Restrict<u8>> {

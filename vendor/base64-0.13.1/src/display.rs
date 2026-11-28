@@ -22,19 +22,19 @@ pub struct Base64Display<'a> {
 
 impl<'a> Base64Display<'a> {
     /// Create a `Base64Display` with the provided config.
-    pub fn with_config(bytes: &[u8], config: Config) -> Base64Display {
-        Base64Display {
-            bytes,
-            chunked_encoder: ChunkedEncoder::new(config),
-        }
-    }
+    pub fn with_config(bytes: &[u8], config: Config) -> Base64Display { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> Display for Base64Display<'a> {
-    fn fmt(&self, formatter: &mut Formatter) -> Result<(), fmt::Error> {
-        let mut sink = FormatterSink { f: formatter };
-        self.chunked_encoder.encode(self.bytes, &mut sink)
-    }
+    fn fmt(&self, formatter: &mut Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+}
 }
 
 struct FormatterSink<'a, 'b: 'a> {
@@ -44,12 +44,12 @@ struct FormatterSink<'a, 'b: 'a> {
 impl<'a, 'b: 'a> super::chunked_encoder::Sink for FormatterSink<'a, 'b> {
     type Error = fmt::Error;
 
-    fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error> {
-        // Avoid unsafe. If max performance is needed, write your own display wrapper that uses
-        // unsafe here to gain about 10-15%.
-        self.f
-            .write_str(str::from_utf8(encoded).expect("base64 data was not utf8"))
-    }
+    fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

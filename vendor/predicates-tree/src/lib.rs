@@ -21,35 +21,35 @@ pub trait CaseTreeExt {
 }
 
 impl CaseTreeExt for reflection::Case<'_> {
-    fn tree(&self) -> CaseTree {
-        CaseTree(convert(self))
-    }
+    fn tree(&self) -> CaseTree { unreachable!() 
+
+}
 }
 
 type CaseTreeInner = termtree::Tree<Displayable>;
 
-fn convert(case: &reflection::Case<'_>) -> CaseTreeInner {
-    let mut leaves: Vec<CaseTreeInner> = vec![];
+fn convert(case: &reflection::Case<'_>) -> CaseTreeInner { unreachable!() 
 
-    leaves.extend(case.predicate().iter().flat_map(|pred| {
-        pred.parameters().map(|item| {
-            let root = Displayable::new(&item);
-            termtree::Tree::new(root).with_multiline(true)
-        })
-    }));
 
-    leaves.extend(case.products().map(|item| {
-        let root = Displayable::new(item);
-        termtree::Tree::new(root).with_multiline(true)
-    }));
 
-    leaves.extend(case.children().map(convert));
 
-    let root = case
-        .predicate()
-        .map(|p| Displayable::new(&p))
-        .unwrap_or_default();
-    CaseTreeInner::new(root).with_leaves(leaves)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A `Case` rendered as a tree for display.
@@ -57,9 +57,9 @@ fn convert(case: &reflection::Case<'_>) -> CaseTreeInner {
 pub struct CaseTree(CaseTreeInner);
 
 impl fmt::Display for CaseTree {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Default)]
@@ -69,21 +69,21 @@ struct Displayable {
 }
 
 impl Displayable {
-    fn new(display: &dyn std::fmt::Display) -> Self {
-        let primary = format!("{display}");
-        let alternate = format!("{display:#}");
-        Self { primary, alternate }
-    }
+    fn new(display: &dyn std::fmt::Display) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for Displayable {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            self.alternate.fmt(f)
-        } else {
-            self.primary.fmt(f)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[doc = include_str!("../README.md")]

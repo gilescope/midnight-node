@@ -7,14 +7,14 @@ use std::marker::PhantomData;
 use std::ops::ControlFlow::{self, Break, Continue};
 
 impl<I, U, ID, F> TryFold<I, U, ID, F> {
-    pub(super) fn new(base: I, identity: ID, fold_op: F) -> Self {
-        TryFold {
-            base,
-            identity,
-            fold_op,
-            marker: PhantomData,
-        }
-    }
+    pub(super) fn new(base: I, identity: ID, fold_op: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// `TryFold` is an iterator that applies a function over an iterator producing a single value.
@@ -31,9 +31,9 @@ pub struct TryFold<I, U, ID, F> {
 }
 
 impl<U, I: ParallelIterator + Debug, ID, F> Debug for TryFold<I, U, ID, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryFold").field("base", &self.base).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U, I, ID, F> ParallelIterator for TryFold<I, U, ID, F>
@@ -48,15 +48,15 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer1 = TryFoldConsumer {
-            base: consumer,
-            identity: &self.identity,
-            fold_op: &self.fold_op,
-            marker: PhantomData,
-        };
-        self.base.drive_unindexed(consumer1)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 struct TryFoldConsumer<'c, U, C, ID, F> {
@@ -77,29 +77,29 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            TryFoldConsumer { base: left, ..self },
-            TryFoldConsumer {
-                base: right,
-                ..self
-            },
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        TryFoldFolder {
-            base: self.base.into_folder(),
-            control: Continue((self.identity)()),
-            fold_op: self.fold_op,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r, U, T, C, ID, F> UnindexedConsumer<T> for TryFoldConsumer<'r, U, C, ID, F>
@@ -109,16 +109,16 @@ where
     ID: Fn() -> U::Output + Sync,
     U: Try + Send,
 {
-    fn split_off_left(&self) -> Self {
-        TryFoldConsumer {
-            base: self.base.split_off_left(),
-            ..*self
-        }
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct TryFoldFolder<'r, C, U: Try, F> {
@@ -135,40 +135,40 @@ where
 {
     type Result = C::Result;
 
-    fn consume(mut self, item: T) -> Self {
-        let fold_op = self.fold_op;
-        if let Continue(acc) = self.control {
-            self.control = fold_op(acc, item).branch();
-        }
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
 
-    fn complete(self) -> C::Result {
-        let item = match self.control {
-            Continue(c) => U::from_output(c),
-            Break(r) => U::from_residual(r),
-        };
-        self.base.consume(item).complete()
-    }
 
-    fn full(&self) -> bool {
-        match self.control {
-            Break(_) => true,
-            _ => self.base.full(),
-        }
-    }
+
+
+
+}
+
+    fn complete(self) -> C::Result { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 // ///////////////////////////////////////////////////////////////////////////
 
 impl<I, U: Try, F> TryFoldWith<I, U, F> {
-    pub(super) fn new(base: I, item: U::Output, fold_op: F) -> Self {
-        TryFoldWith {
-            base,
-            item,
-            fold_op,
-        }
-    }
+    pub(super) fn new(base: I, item: U::Output, fold_op: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// `TryFoldWith` is an iterator that applies a function over an iterator producing a single value.
@@ -188,12 +188,12 @@ where
     I: Debug,
     U: Try<Output: Debug>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TryFoldWith")
-            .field("base", &self.base)
-            .field("item", &self.item)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<U, I, F> ParallelIterator for TryFoldWith<I, U, F>
@@ -207,14 +207,14 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer1 = TryFoldWithConsumer {
-            base: consumer,
-            item: self.item,
-            fold_op: &self.fold_op,
-        };
-        self.base.drive_unindexed(consumer1)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct TryFoldWithConsumer<'c, C, U: Try, F> {
@@ -233,33 +233,33 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            TryFoldWithConsumer {
-                base: left,
-                item: self.item.clone(),
-                ..self
-            },
-            TryFoldWithConsumer {
-                base: right,
-                ..self
-            },
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        TryFoldFolder {
-            base: self.base.into_folder(),
-            control: Continue(self.item),
-            fold_op: self.fold_op,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r, U, T, C, F> UnindexedConsumer<T> for TryFoldWithConsumer<'r, C, U, F>
@@ -268,15 +268,15 @@ where
     F: Fn(U::Output, T) -> U + Sync,
     U: Try<Output: Clone + Send> + Send,
 {
-    fn split_off_left(&self) -> Self {
-        TryFoldWithConsumer {
-            base: self.base.split_off_left(),
-            item: self.item.clone(),
-            ..*self
-        }
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }

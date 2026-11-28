@@ -218,9 +218,9 @@ option! {
 
 impl epoch {
     /// Advances the epoch returning its old value - see [`epoch`].
-    pub fn advance() -> crate::error::Result<u64> {
-        Self::update(1)
-    }
+    pub fn advance() -> crate::error::Result<u64> { unreachable!() 
+
+}
 }
 
 impl epoch_mib {

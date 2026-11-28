@@ -18,13 +18,13 @@ use alloc::vec::Vec;
 pub struct ModuleSection<'a>(pub &'a Module);
 
 impl Encode for ModuleSection<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.0.bytes.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ModuleSection<'_> {
-    fn id(&self) -> u8 {
-        ComponentSectionId::CoreModule.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

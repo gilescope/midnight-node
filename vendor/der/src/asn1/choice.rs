@@ -20,7 +20,7 @@ impl<'a, T> Choice<'a> for T
 where
     T: Decode<'a> + FixedTag,
 {
-    fn can_decode(tag: Tag) -> bool {
-        T::TAG == tag
-    }
+    fn can_decode(tag: Tag) -> bool { unreachable!() 
+
+}
 }

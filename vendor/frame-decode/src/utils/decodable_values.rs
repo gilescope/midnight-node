@@ -74,12 +74,12 @@ pub trait DecodableValues {
 // Vecs
 impl<T: DecodeAsType> IntoDecodableValues for Vec<T> {
     type Values = Self;
-    fn into_decodable_values() -> Self::Values {
-        Vec::new()
-    }
-    fn num_decodable_values() -> Option<usize> {
-        None
-    }
+    fn into_decodable_values() -> Self::Values { unreachable!() 
+
+}
+    fn num_decodable_values() -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: DecodeAsType> DecodableValues for Vec<T> {
@@ -93,29 +93,29 @@ impl<T: DecodeAsType> DecodableValues for Vec<T> {
     ) -> Result<(), scale_decode::Error>
     where
         Resolver: TypeResolver,
-    {
-        let item = T::decode_as_type(input, type_id, types)?;
-        self.push(item);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn decoded_target(self) -> Self::Target {
-        self
-    }
+
+
+}
+
+    fn decoded_target(self) -> Self::Target { unreachable!() 
+
+}
 }
 
 // Arrays
 impl<const N: usize, T: DecodeAsType> IntoDecodableValues for [T; N] {
     type Values = DecodeArrayAsTypes<N, T>;
-    fn into_decodable_values() -> Self::Values {
-        DecodeArrayAsTypes {
-            items: [const { None }; N],
-            next_idx: 0,
-        }
-    }
-    fn num_decodable_values() -> Option<usize> {
-        Some(N)
-    }
+    fn into_decodable_values() -> Self::Values { unreachable!() 
+
+
+
+
+}
+    fn num_decodable_values() -> Option<usize> { unreachable!() 
+
+}
 }
 
 pub struct DecodeArrayAsTypes<const N: usize, T> {
@@ -134,47 +134,47 @@ impl<const N: usize, T: DecodeAsType> DecodableValues for DecodeArrayAsTypes<N, 
     ) -> Result<(), scale_decode::Error>
     where
         Resolver: TypeResolver,
-    {
-        if self.next_idx >= N {
-            let e = format!(
-                "decode_next_value called too many times (expected {N} calls) to decode [{}; N]",
-                core::any::type_name::<T>()
-            );
-            return Err(scale_decode::Error::custom_string(e));
-        }
+    { unreachable!() 
 
-        let item = T::decode_as_type(input, type_id, types)?;
 
-        self.items[self.next_idx] = Some(item);
-        self.next_idx += 1;
-        Ok(())
-    }
-    fn decoded_target(self) -> Self::Target {
-        if self.next_idx != N {
-            panic!(
-                "decode_next_value was not called enough times (expected {N} calls, got {} calls) to decode [{}; N]",
-                self.next_idx,
-                core::any::type_name::<T>()
-            )
-        }
 
-        // This could be done slightly more efficiently with unsafe and MaybeUninit but not worth it.
-        let mut items = self.items;
-        core::array::from_fn(|idx| {
-            items[idx]
-                .take()
-                .expect("Item should be present in DecodeArrayAsType array")
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
+    fn decoded_target(self) -> Self::Target { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Empty Tuples
 impl IntoDecodableValues for () {
     type Values = ();
     fn into_decodable_values() -> Self::Values {}
-    fn num_decodable_values() -> Option<usize> {
-        Some(0)
-    }
+    fn num_decodable_values() -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl DecodableValues for () {
@@ -188,11 +188,11 @@ impl DecodableValues for () {
     ) -> Result<(), scale_decode::Error>
     where
         Resolver: TypeResolver,
-    {
-        Err(scale_decode::Error::custom_str(
-            "decode_next_value cannot be called on an empty tuple",
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn decoded_target(self) -> Self::Target {}
 }

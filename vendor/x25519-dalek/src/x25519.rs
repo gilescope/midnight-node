@@ -35,31 +35,31 @@ pub struct PublicKey(pub(crate) MontgomeryPoint);
 
 impl From<[u8; 32]> for PublicKey {
     /// Given a byte array, construct a x25519 `PublicKey`.
-    fn from(bytes: [u8; 32]) -> PublicKey {
-        PublicKey(MontgomeryPoint(bytes))
-    }
+    fn from(bytes: [u8; 32]) -> PublicKey { unreachable!() 
+
+}
 }
 
 impl PublicKey {
     /// Convert this public key to a byte array.
     #[inline]
-    pub fn to_bytes(&self) -> [u8; 32] {
-        self.0.to_bytes()
-    }
+    pub fn to_bytes(&self) -> [u8; 32] { unreachable!() 
+
+}
 
     /// View this public key as a byte array.
     #[inline]
-    pub fn as_bytes(&self) -> &[u8; 32] {
-        self.0.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8; 32] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for PublicKey {
     /// View this public key as a byte array.
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// A short-lived Diffie-Hellman secret key that can only be used to compute a single
@@ -77,39 +77,39 @@ pub struct EphemeralSecret(pub(crate) [u8; 32]);
 impl EphemeralSecret {
     /// Perform a Diffie-Hellman key agreement between `self` and
     /// `their_public` key to produce a [`SharedSecret`].
-    pub fn diffie_hellman(self, their_public: &PublicKey) -> SharedSecret {
-        SharedSecret(their_public.0.mul_clamped(self.0))
-    }
+    pub fn diffie_hellman(self, their_public: &PublicKey) -> SharedSecret { unreachable!() 
+
+}
 
     /// Generate a new [`EphemeralSecret`] with the supplied RNG.
     #[deprecated(
         since = "2.0.0",
         note = "Renamed to `random_from_rng`. This will be removed in 2.1.0"
     )]
-    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        Self::random_from_rng(&mut csprng)
-    }
+    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+}
 
     /// Generate a new [`EphemeralSecret`] with the supplied RNG.
-    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        // The secret key is random bytes. Clamping is done later.
-        let mut bytes = [0u8; 32];
-        csprng.fill_bytes(&mut bytes);
-        EphemeralSecret(bytes)
-    }
+    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Generate a new [`EphemeralSecret`].
     #[cfg(feature = "getrandom")]
-    pub fn random() -> Self {
-        Self::random_from_rng(rand_core::OsRng)
-    }
+    pub fn random() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a EphemeralSecret> for PublicKey {
     /// Given an x25519 [`EphemeralSecret`] key, compute its corresponding [`PublicKey`].
-    fn from(secret: &'a EphemeralSecret) -> PublicKey {
-        PublicKey(EdwardsPoint::mul_base_clamped(secret.0).to_montgomery())
-    }
+    fn from(secret: &'a EphemeralSecret) -> PublicKey { unreachable!() 
+
+}
 }
 
 /// A Diffie-Hellman secret key which may be used more than once, but is
@@ -140,40 +140,40 @@ pub struct ReusableSecret(pub(crate) [u8; 32]);
 impl ReusableSecret {
     /// Perform a Diffie-Hellman key agreement between `self` and
     /// `their_public` key to produce a [`SharedSecret`].
-    pub fn diffie_hellman(&self, their_public: &PublicKey) -> SharedSecret {
-        SharedSecret(their_public.0.mul_clamped(self.0))
-    }
+    pub fn diffie_hellman(&self, their_public: &PublicKey) -> SharedSecret { unreachable!() 
+
+}
 
     /// Generate a new [`ReusableSecret`] with the supplied RNG.
     #[deprecated(
         since = "2.0.0",
         note = "Renamed to `random_from_rng`. This will be removed in 2.1.0."
     )]
-    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        Self::random_from_rng(&mut csprng)
-    }
+    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+}
 
     /// Generate a new [`ReusableSecret`] with the supplied RNG.
-    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        // The secret key is random bytes. Clamping is done later.
-        let mut bytes = [0u8; 32];
-        csprng.fill_bytes(&mut bytes);
-        ReusableSecret(bytes)
-    }
+    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Generate a new [`ReusableSecret`].
     #[cfg(feature = "getrandom")]
-    pub fn random() -> Self {
-        Self::random_from_rng(rand_core::OsRng)
-    }
+    pub fn random() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "reusable_secrets")]
 impl<'a> From<&'a ReusableSecret> for PublicKey {
     /// Given an x25519 [`ReusableSecret`] key, compute its corresponding [`PublicKey`].
-    fn from(secret: &'a ReusableSecret) -> PublicKey {
-        PublicKey(EdwardsPoint::mul_base_clamped(secret.0).to_montgomery())
-    }
+    fn from(secret: &'a ReusableSecret) -> PublicKey { unreachable!() 
+
+}
 }
 
 /// A Diffie-Hellman secret key that can be used to compute multiple [`SharedSecret`]s.
@@ -201,69 +201,69 @@ pub struct StaticSecret([u8; 32]);
 impl StaticSecret {
     /// Perform a Diffie-Hellman key agreement between `self` and
     /// `their_public` key to produce a `SharedSecret`.
-    pub fn diffie_hellman(&self, their_public: &PublicKey) -> SharedSecret {
-        SharedSecret(their_public.0.mul_clamped(self.0))
-    }
+    pub fn diffie_hellman(&self, their_public: &PublicKey) -> SharedSecret { unreachable!() 
+
+}
 
     /// Generate a new [`StaticSecret`] with the supplied RNG.
     #[deprecated(
         since = "2.0.0",
         note = "Renamed to `random_from_rng`. This will be removed in 2.1.0"
     )]
-    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        Self::random_from_rng(&mut csprng)
-    }
+    pub fn new<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+}
 
     /// Generate a new [`StaticSecret`] with the supplied RNG.
-    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self {
-        // The secret key is random bytes. Clamping is done later.
-        let mut bytes = [0u8; 32];
-        csprng.fill_bytes(&mut bytes);
-        StaticSecret(bytes)
-    }
+    pub fn random_from_rng<T: RngCore + CryptoRng>(mut csprng: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Generate a new [`StaticSecret`].
     #[cfg(feature = "getrandom")]
-    pub fn random() -> Self {
-        Self::random_from_rng(rand_core::OsRng)
-    }
+    pub fn random() -> Self { unreachable!() 
+
+}
 
     /// Extract this key's bytes for serialization.
     #[inline]
-    pub fn to_bytes(&self) -> [u8; 32] {
-        self.0
-    }
+    pub fn to_bytes(&self) -> [u8; 32] { unreachable!() 
+
+}
 
     /// View this key as a byte array.
     #[inline]
-    pub fn as_bytes(&self) -> &[u8; 32] {
-        &self.0
-    }
+    pub fn as_bytes(&self) -> &[u8; 32] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "static_secrets")]
 impl From<[u8; 32]> for StaticSecret {
     /// Load a secret key from a byte array.
-    fn from(bytes: [u8; 32]) -> StaticSecret {
-        StaticSecret(bytes)
-    }
+    fn from(bytes: [u8; 32]) -> StaticSecret { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "static_secrets")]
 impl<'a> From<&'a StaticSecret> for PublicKey {
     /// Given an x25519 [`StaticSecret`] key, compute its corresponding [`PublicKey`].
-    fn from(secret: &'a StaticSecret) -> PublicKey {
-        PublicKey(EdwardsPoint::mul_base_clamped(secret.0).to_montgomery())
-    }
+    fn from(secret: &'a StaticSecret) -> PublicKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "static_secrets")]
 impl AsRef<[u8]> for StaticSecret {
     /// View this key as a byte array.
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// The result of a Diffie-Hellman key exchange.
@@ -277,15 +277,15 @@ pub struct SharedSecret(pub(crate) MontgomeryPoint);
 impl SharedSecret {
     /// Convert this shared secret to a byte array.
     #[inline]
-    pub fn to_bytes(&self) -> [u8; 32] {
-        self.0.to_bytes()
-    }
+    pub fn to_bytes(&self) -> [u8; 32] { unreachable!() 
+
+}
 
     /// View this shared secret key as a byte array.
     #[inline]
-    pub fn as_bytes(&self) -> &[u8; 32] {
-        self.0.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8; 32] { unreachable!() 
+
+}
 
     /// Ensure in constant-time that this shared secret did not result from a
     /// key exchange with non-contributory behaviour.
@@ -321,17 +321,17 @@ impl SharedSecret {
     /// [public]: https://vnhacker.blogspot.com/2015/09/why-not-validating-curve25519-public.html
     /// [discussions]: https://vnhacker.blogspot.com/2016/08/the-internet-of-broken-protocols.html
     #[must_use]
-    pub fn was_contributory(&self) -> bool {
-        !self.0.is_identity()
-    }
+    pub fn was_contributory(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for SharedSecret {
     /// View this shared secret key as a byte array.
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// The bare, byte-oriented x25519 function, exactly as specified in RFC7748.

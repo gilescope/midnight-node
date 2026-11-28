@@ -111,23 +111,23 @@ where
     T: TryToConvertFrom<F> + Clone + Integer,
     F: Clone + Integer,
 {
-    fn try_to_convert_from(src: GenericFraction<F>) -> Option<Self> {
-        match src {
-            GenericFraction::NaN => Some(GenericFraction::NaN),
-            GenericFraction::Infinity(sign) => Some(GenericFraction::Infinity(sign)),
-            GenericFraction::Rational(sign, ratio) => {
-                let (n, d): (F, F) = ratio.into();
+    fn try_to_convert_from(src: GenericFraction<F>) -> Option<Self> { unreachable!() 
 
-                let numer = <T as TryToConvertFrom<F>>::try_to_convert_from(n)?;
-                let denom = <T as TryToConvertFrom<F>>::try_to_convert_from(d)?;
 
-                Some(GenericFraction::Rational(
-                    sign,
-                    super::Ratio::new_raw(numer, denom),
-                ))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

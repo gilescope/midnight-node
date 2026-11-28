@@ -11,17 +11,17 @@ pub struct RustStr {
 }
 
 impl RustStr {
-    pub fn from(repr: &str) -> Self {
-        let repr = NonNull::from(repr);
-        unsafe { mem::transmute::<NonNull<str>, RustStr>(repr) }
-    }
+    pub fn from(repr: &str) -> Self { unreachable!() 
 
-    pub unsafe fn as_str<'a>(self) -> &'a str {
-        unsafe {
-            let repr = mem::transmute::<RustStr, NonNull<str>>(self);
-            &*repr.as_ptr()
-        }
-    }
+
+}
+
+    pub unsafe fn as_str<'a>(self) -> &'a str { unreachable!() 
+
+
+
+
+}
 }
 
 const_assert_eq!(mem::size_of::<NonNull<str>>(), mem::size_of::<RustStr>());

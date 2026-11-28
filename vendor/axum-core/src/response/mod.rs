@@ -105,12 +105,12 @@ impl<T> IntoResponse for Result<T>
 where
     T: IntoResponse,
 {
-    fn into_response(self) -> Response {
-        match self {
-            Ok(ok) => ok.into_response(),
-            Err(err) => err.0,
-        }
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+}
 }
 
 /// An [`IntoResponse`]-based error type
@@ -124,7 +124,7 @@ impl<T> From<T> for ErrorResponse
 where
     T: IntoResponse,
 {
-    fn from(value: T) -> Self {
-        Self(value.into_response())
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+}
 }

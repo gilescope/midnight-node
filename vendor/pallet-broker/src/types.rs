@@ -122,25 +122,25 @@ pub enum CompletionStatus {
 }
 impl CompletionStatus {
 	/// Return reference to the complete workload, or `None` if incomplete.
-	pub fn complete(&self) -> Option<&Schedule> {
-		match self {
-			Self::Complete(s) => Some(s),
-			Self::Partial(_) => None,
-		}
-	}
+	pub fn complete(&self) -> Option<&Schedule> { unreachable!() 
+
+
+
+
+}
 	/// Return the complete workload, or `None` if incomplete.
-	pub fn drain_complete(self) -> Option<Schedule> {
-		match self {
-			Self::Complete(s) => Some(s),
-			Self::Partial(_) => None,
-		}
-	}
+	pub fn drain_complete(self) -> Option<Schedule> { unreachable!() 
+
+
+
+
+}
 	/// Return whether the workload is complete and includes the given task.
-	pub fn is_complete_and_contains_task(&self, task: TaskId) -> bool {
-		self.complete().map_or(false, |workload| {
-			workload.iter().any(|item| item.assignment == CoreAssignment::Task(task))
-		})
-	}
+	pub fn is_complete_and_contains_task(&self, task: TaskId) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// A record of a potential renewal.
@@ -289,13 +289,13 @@ where
 	RelayBlockNumber: sp_arithmetic::traits::Zero,
 {
 	/// Check the config for basic validity constraints.
-	pub(crate) fn validate(&self) -> Result<(), ()> {
-		if self.leadin_length.is_zero() {
-			return Err(());
-		}
+	pub(crate) fn validate(&self) -> Result<(), ()> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+}
 }
 
 /// A record containing information regarding auto-renewal for a specific core.

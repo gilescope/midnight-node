@@ -27,27 +27,27 @@ use yoke::*;
 unsafe impl<'a, T: 'static + AsULE> Yokeable<'a> for ZeroVec<'static, T> {
     type Output = ZeroVec<'a, T>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        self
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        self
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 // This impl is similar to the impl on Cow and is safe for the same reasons
@@ -55,27 +55,27 @@ unsafe impl<'a, T: 'static + AsULE> Yokeable<'a> for ZeroVec<'static, T> {
 unsafe impl<'a, T: 'static + VarULE + ?Sized> Yokeable<'a> for VarZeroVec<'static, T> {
     type Output = VarZeroVec<'a, T>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        self
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        self
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 // This impl is similar to the impl on Cow and is safe for the same reasons
@@ -83,27 +83,27 @@ unsafe impl<'a, T: 'static + VarULE + ?Sized> Yokeable<'a> for VarZeroVec<'stati
 unsafe impl<'a, T: 'static + ?Sized> Yokeable<'a> for VarZeroCow<'static, T> {
     type Output = VarZeroCow<'a, T>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        self
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        self
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `yoke` Cargo feature of the `zerovec` crate
@@ -117,39 +117,39 @@ where
 {
     type Output = ZeroMap<'a, K, V>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        unsafe {
-            // Unfortunately, because K and V are generic, rustc is
-            // unaware that these are covariant types, and cannot perform this cast automatically.
-            // We transmute it instead, and enforce the lack of a lifetime with the `K, V: 'static` bound
-            mem::transmute::<&Self, &Self::Output>(self)
-        }
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        unsafe {
-            // Similar problem as transform(), but we need to use ptr::read since
-            // the compiler isn't sure of the sizes
-            let this = mem::ManuallyDrop::new(self);
-            let ptr: *const Self::Output = (&*this as *const Self).cast();
-            ptr::read(ptr)
-        }
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `yoke` Cargo feature of the `zerovec` crate
@@ -163,39 +163,39 @@ where
 {
     type Output = ZeroMapBorrowed<'a, K, V>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        unsafe {
-            // Unfortunately, because K and V are generic, rustc is
-            // unaware that these are covariant types, and cannot perform this cast automatically.
-            // We transmute it instead, and enforce the lack of a lifetime with the `K, V: 'static` bound
-            mem::transmute::<&Self, &Self::Output>(self)
-        }
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        unsafe {
-            // Similar problem as transform(), but we need to use ptr::read since
-            // the compiler isn't sure of the sizes
-            let this = mem::ManuallyDrop::new(self);
-            let ptr: *const Self::Output = (&*this as *const Self).cast();
-            ptr::read(ptr)
-        }
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `yoke` Cargo feature of the `zerovec` crate
@@ -211,39 +211,39 @@ where
 {
     type Output = ZeroMap2d<'a, K0, K1, V>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        unsafe {
-            // Unfortunately, because K and V are generic, rustc is
-            // unaware that these are covariant types, and cannot perform this cast automatically.
-            // We transmute it instead, and enforce the lack of a lifetime with the `K0, K1, V: 'static` bound
-            mem::transmute::<&Self, &Self::Output>(self)
-        }
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        unsafe {
-            // Similar problem as transform(), but we need to use ptr::read since
-            // the compiler isn't sure of the sizes
-            let this = mem::ManuallyDrop::new(self);
-            let ptr: *const Self::Output = (&*this as *const Self).cast();
-            ptr::read(ptr)
-        }
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `yoke` Cargo feature of the `zerovec` crate
@@ -259,39 +259,39 @@ where
 {
     type Output = ZeroMap2dBorrowed<'a, K0, K1, V>;
     #[inline]
-    fn transform(&'a self) -> &'a Self::Output {
-        unsafe {
-            // Unfortunately, because K and V are generic, rustc is
-            // unaware that these are covariant types, and cannot perform this cast automatically.
-            // We transmute it instead, and enforce the lack of a lifetime with the `K0, K1, V: 'static` bound
-            mem::transmute::<&Self, &Self::Output>(self)
-        }
-    }
+    fn transform(&'a self) -> &'a Self::Output { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn transform_owned(self) -> Self::Output {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        unsafe {
-            // Similar problem as transform(), but we need to use ptr::read since
-            // the compiler isn't sure of the sizes
-            let this = mem::ManuallyDrop::new(self);
-            let ptr: *const Self::Output = (&*this as *const Self).cast();
-            ptr::read(ptr)
-        }
-    }
+    fn transform_owned(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
     #[inline]
-    unsafe fn make(from: Self::Output) -> Self {
-        debug_assert!(size_of::<Self::Output>() == size_of::<Self>());
-        let from = mem::ManuallyDrop::new(from);
-        let ptr: *const Self = (&*from as *const Self::Output).cast();
-        ptr::read(ptr)
-    }
+    unsafe fn make(from: Self::Output) -> Self { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn transform_mut<F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut Self::Output),
-    {
-        unsafe { f(mem::transmute::<&mut Self, &mut Self::Output>(self)) }
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

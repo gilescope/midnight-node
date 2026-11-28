@@ -28,9 +28,9 @@ impl<I> PartialEq for DivisionState<I>
 where
     I: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.remainder.eq(&other.remainder) && self.divisor.eq(&other.divisor)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<I> Eq for DivisionState<I> where I: Eq {}
@@ -380,25 +380,25 @@ where
 pub fn division_result_max_char_length<I>(dividend: &I, precision: usize) -> usize
 where
     I: Clone + GenericInteger,
-{
-    let mut ptr: I = I::_1();
-    let mut len: usize = 0;
+{ unreachable!() 
 
-    loop {
-        len += 1;
 
-        ptr = match I::_10r().map_or_else(|| ptr.checked_mul(&I::_10()), |_10| ptr.checked_mul(_10))
-        {
-            Some(n) => n,
-            None => break,
-        };
 
-        if ptr > *dividend {
-            break;
-        }
-    }
 
-    len + precision + usize::from(precision > 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Divide a fraction into a [`String`]
@@ -436,12 +436,12 @@ pub fn divide_to_string<I>(
 ) -> Result<String, DivisionError>
 where
     I: Clone + GenericInteger,
-{
-    let mut result = String::with_capacity(division_result_max_char_length(&dividend, precision));
+{ unreachable!() 
 
-    divide_to_writeable(&mut result, dividend, divisor, precision, trail_zeroes)?;
 
-    Ok(result)
+
+
+
 }
 
 /// Divide a fraction into a [`Vec<u8>`] of ASCII(utf8) chars
@@ -479,22 +479,22 @@ pub fn divide_to_ascii_vec<I>(
 ) -> Result<Vec<u8>, DivisionError>
 where
     I: Clone + GenericInteger,
-{
-    const ZERO: u8 = 48u8;
-    const DOT: u8 = 46u8;
+{ unreachable!() 
 
-    let mut result = Vec::with_capacity(division_result_max_char_length(&dividend, precision));
 
-    divide_to_callback(dividend, divisor, precision, trail_zeroes, |digit| {
-        if digit == 10u8 {
-            result.push(DOT);
-        } else {
-            result.push(ZERO + digit);
-        }
-        Ok(true)
-    })?;
 
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Divide a fraction into a writeable target implementing [`std::fmt::Write`]  
@@ -558,10 +558,10 @@ pub fn divide_to_writeable<I>(
 ) -> Result<I, DivisionError>
 where
     I: Clone + GenericInteger,
-{
-    divide_to_callback(dividend, divisor, precision, trail_zeroes, |digit| {
-        write_digit(writeable, digit)
-    })
+{ unreachable!() 
+
+
+
 }
 
 /// Calculate the division result and pass every character into the callback  

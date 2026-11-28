@@ -9,53 +9,53 @@ where
 {
     type Output = Self;
 
-    fn mul(self, other: O) -> Self {
-        let other = other.into();
-        match self {
-            GenericFraction::NaN => self,
-            GenericFraction::Infinity(sign) => match other {
-                GenericFraction::NaN => other,
-                GenericFraction::Infinity(osign) => GenericFraction::Infinity(if sign == osign {
-                    Sign::Plus
-                } else {
-                    Sign::Minus
-                }),
-                GenericFraction::Rational(osign, l) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-            },
-            GenericFraction::Rational(sign, l) => match other {
-                GenericFraction::NaN => other,
-                GenericFraction::Infinity(osign) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-                GenericFraction::Rational(osign, r) => {
-                    let s = if l.is_zero() || r.is_zero() || sign == osign {
-                        Sign::Plus
-                    } else {
-                        Sign::Minus
-                    };
-                    GenericFraction::Rational(s, l.mul(r))
-                }
-            },
-        }
-    }
+    fn mul(self, other: O) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, O> Mul<O> for &'a GenericFraction<T>
@@ -65,54 +65,54 @@ where
 {
     type Output = GenericFraction<T>;
 
-    fn mul(self, other: O) -> GenericFraction<T> {
-        let other = other.into();
+    fn mul(self, other: O) -> GenericFraction<T> { unreachable!() 
 
-        match *self {
-            GenericFraction::NaN => self.clone(),
-            GenericFraction::Infinity(sign) => match other {
-                GenericFraction::NaN => other,
-                GenericFraction::Infinity(osign) => GenericFraction::Infinity(if sign == osign {
-                    Sign::Plus
-                } else {
-                    Sign::Minus
-                }),
-                GenericFraction::Rational(osign, ref l) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-            },
-            GenericFraction::Rational(sign, ref l) => match other {
-                GenericFraction::NaN => other,
-                GenericFraction::Infinity(osign) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-                GenericFraction::Rational(osign, ref r) => {
-                    let s = if l.is_zero() || r.is_zero() || sign == osign {
-                        Sign::Plus
-                    } else {
-                        Sign::Minus
-                    };
-                    GenericFraction::Rational(s, l.mul(r))
-                }
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Mul for &'a GenericFraction<T>
@@ -121,52 +121,52 @@ where
 {
     type Output = GenericFraction<T>;
 
-    fn mul(self, other: Self) -> GenericFraction<T> {
-        match *self {
-            GenericFraction::NaN => self.clone(),
-            GenericFraction::Infinity(sign) => match *other {
-                GenericFraction::NaN => other.clone(),
-                GenericFraction::Infinity(osign) => GenericFraction::Infinity(if sign == osign {
-                    Sign::Plus
-                } else {
-                    Sign::Minus
-                }),
-                GenericFraction::Rational(osign, ref l) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-            },
-            GenericFraction::Rational(sign, ref l) => match *other {
-                GenericFraction::NaN => other.clone(),
-                GenericFraction::Infinity(osign) => {
-                    if l.is_zero() {
-                        GenericFraction::NaN
-                    } else {
-                        GenericFraction::Infinity(if sign == osign {
-                            Sign::Plus
-                        } else {
-                            Sign::Minus
-                        })
-                    }
-                }
-                GenericFraction::Rational(osign, ref r) => {
-                    let s = if l.is_zero() || r.is_zero() || sign == osign {
-                        Sign::Plus
-                    } else {
-                        Sign::Minus
-                    };
-                    GenericFraction::Rational(s, l.mul(r))
-                }
-            },
-        }
-    }
+    fn mul(self, other: Self) -> GenericFraction<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

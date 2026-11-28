@@ -77,9 +77,9 @@ pub type SafeResult = Result<usize, ErrorCode>;
 pub struct ContentSizeError;
 
 impl core::fmt::Display for ContentSizeError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str("Could not get content size")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Returns true if code represents error.
@@ -105,12 +105,12 @@ fn parse_code(code: usize) -> SafeResult {
 /// zstd uses 2 special content size values to indicate either unknown size or parsing error.
 fn parse_content_size(
     content_size: u64,
-) -> Result<Option<u64>, ContentSizeError> {
-    match content_size {
-        CONTENTSIZE_ERROR => Err(ContentSizeError),
-        CONTENTSIZE_UNKNOWN => Ok(None),
-        other => Ok(Some(other)),
-    }
+) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
+
+
+
+
+
 }
 
 fn ptr_void(src: &[u8]) -> *const c_void {
@@ -125,31 +125,31 @@ fn ptr_mut_void(dst: &mut (impl WriteBuf + ?Sized)) -> *mut c_void {
 ///
 /// Returns `major * 10_000 + minor * 100 + patch`.
 /// So 1.5.3 would be returned as `10_503`.
-pub fn version_number() -> u32 {
-    // Safety: Just FFI
-    unsafe { zstd_sys::ZSTD_versionNumber() as u32 }
+pub fn version_number() -> u32 { unreachable!() 
+
+
 }
 
 /// Returns a string representation of the ZSTD version.
 ///
 /// For example "1.5.3".
-pub fn version_string() -> &'static str {
-    // Safety: Assumes `ZSTD_versionString` returns a valid utf8 string.
-    unsafe { c_char_to_str(zstd_sys::ZSTD_versionString()) }
+pub fn version_string() -> &'static str { unreachable!() 
+
+
 }
 
 /// Returns the minimum (fastest) compression level supported.
 ///
 /// This is likely going to be a _very_ large negative number.
-pub fn min_c_level() -> CompressionLevel {
-    // Safety: Just FFI
-    unsafe { zstd_sys::ZSTD_minCLevel() as CompressionLevel }
+pub fn min_c_level() -> CompressionLevel { unreachable!() 
+
+
 }
 
 /// Returns the maximum (slowest) compression level supported.
-pub fn max_c_level() -> CompressionLevel {
-    // Safety: Just FFI
-    unsafe { zstd_sys::ZSTD_maxCLevel() as CompressionLevel }
+pub fn max_c_level() -> CompressionLevel { unreachable!() 
+
+
 }
 
 /// Wraps the `ZSTD_compress` function.
@@ -163,19 +163,19 @@ pub fn compress<C: WriteBuf + ?Sized>(
     dst: &mut C,
     src: &[u8],
     compression_level: CompressionLevel,
-) -> SafeResult {
-    // Safety: ZSTD_compress indeed returns how many bytes have been written.
-    unsafe {
-        dst.write_from(|buffer, capacity| {
-            parse_code(zstd_sys::ZSTD_compress(
-                buffer,
-                capacity,
-                ptr_void(src),
-                src.len(),
-                compression_level,
-            ))
-        })
-    }
+) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Wraps the `ZSTD_decompress` function.
@@ -189,35 +189,35 @@ pub fn compress<C: WriteBuf + ?Sized>(
 pub fn decompress<C: WriteBuf + ?Sized>(
     dst: &mut C,
     src: &[u8],
-) -> SafeResult {
-    // Safety: ZSTD_decompress indeed returns how many bytes have been written.
-    unsafe {
-        dst.write_from(|buffer, capacity| {
-            parse_code(zstd_sys::ZSTD_decompress(
-                buffer,
-                capacity,
-                ptr_void(src),
-                src.len(),
-            ))
-        })
-    }
+) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Wraps the `ZSTD_getDecompressedSize` function.
 ///
 /// Returns `None` if the size could not be found, or if the content is actually empty.
 #[deprecated(note = "Use ZSTD_getFrameContentSize instead")]
-pub fn get_decompressed_size(src: &[u8]) -> Option<NonZeroU64> {
-    // Safety: Just FFI
-    NonZeroU64::new(unsafe {
-        zstd_sys::ZSTD_getDecompressedSize(ptr_void(src), src.len()) as u64
-    })
+pub fn get_decompressed_size(src: &[u8]) -> Option<NonZeroU64> { unreachable!() 
+
+
+
+
 }
 
 /// Maximum compressed size in worst case single-pass scenario
-pub fn compress_bound(src_size: usize) -> usize {
-    // Safety: Just FFI
-    unsafe { zstd_sys::ZSTD_compressBound(src_size) }
+pub fn compress_bound(src_size: usize) -> usize { unreachable!() 
+
+
 }
 
 /// Compression context
@@ -227,9 +227,9 @@ pub fn compress_bound(src_size: usize) -> usize {
 pub struct CCtx<'a>(NonNull<zstd_sys::ZSTD_CCtx>, PhantomData<&'a ()>);
 
 impl Default for CCtx<'_> {
-    fn default() -> Self {
-        CCtx::create()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> CCtx<'a> {
@@ -260,41 +260,41 @@ impl<'a> CCtx<'a> {
         dst: &mut C,
         src: &[u8],
         compression_level: CompressionLevel,
-    ) -> SafeResult {
-        // Safety: ZSTD_compressCCtx returns how many bytes were written.
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_compressCCtx(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                    compression_level,
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_compress2()` function.
     pub fn compress2<C: WriteBuf + ?Sized>(
         &mut self,
         dst: &mut C,
         src: &[u8],
-    ) -> SafeResult {
-        // Safety: ZSTD_compress2 returns how many bytes were written.
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_compress2(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_compress_usingDict()` function.
     pub fn compress_using_dict<C: WriteBuf + ?Sized>(
@@ -303,23 +303,23 @@ impl<'a> CCtx<'a> {
         src: &[u8],
         dict: &[u8],
         compression_level: CompressionLevel,
-    ) -> SafeResult {
-        // Safety: ZSTD_compress_usingDict returns how many bytes were written.
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_compress_usingDict(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                    ptr_void(dict),
-                    dict.len(),
-                    compression_level,
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_compress_usingCDict()` function.
     pub fn compress_using_cdict<C: WriteBuf + ?Sized>(
@@ -327,34 +327,34 @@ impl<'a> CCtx<'a> {
         dst: &mut C,
         src: &[u8],
         cdict: &CDict<'_>,
-    ) -> SafeResult {
-        // Safety: ZSTD_compress_usingCDict returns how many bytes were written.
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_compress_usingCDict(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                    cdict.0.as_ptr(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initializes the context with the given compression level.
     ///
     /// This is equivalent to running:
     /// * `reset()`
     /// * `set_parameter(CompressionLevel, compression_level)`
-    pub fn init(&mut self, compression_level: CompressionLevel) -> SafeResult {
-        // Safety: Just FFI
-        let code = unsafe {
-            zstd_sys::ZSTD_initCStream(self.0.as_ptr(), compression_level)
-        };
-        parse_code(code)
-    }
+    pub fn init(&mut self, compression_level: CompressionLevel) -> SafeResult { unreachable!() 
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_initCStream_srcSize()` function.
     #[cfg(feature = "experimental")]
@@ -364,17 +364,17 @@ impl<'a> CCtx<'a> {
         &mut self,
         compression_level: CompressionLevel,
         pledged_src_size: u64,
-    ) -> SafeResult {
-        // Safety: Just FFI
-        let code = unsafe {
-            zstd_sys::ZSTD_initCStream_srcSize(
-                self.0.as_ptr(),
-                compression_level as c_int,
-                pledged_src_size as c_ulonglong,
-            )
-        };
-        parse_code(code)
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_initCStream_usingDict()` function.
     #[cfg(feature = "experimental")]
@@ -384,18 +384,18 @@ impl<'a> CCtx<'a> {
         &mut self,
         dict: &[u8],
         compression_level: CompressionLevel,
-    ) -> SafeResult {
-        // Safety: Just FFI
-        let code = unsafe {
-            zstd_sys::ZSTD_initCStream_usingDict(
-                self.0.as_ptr(),
-                ptr_void(dict),
-                dict.len(),
-                compression_level,
-            )
-        };
-        parse_code(code)
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_initCStream_usingCDict()` function.
     #[cfg(feature = "experimental")]
@@ -404,16 +404,16 @@ impl<'a> CCtx<'a> {
     pub fn init_using_cdict<'b>(&mut self, cdict: &CDict<'b>) -> SafeResult
     where
         'b: 'a, // Dictionary outlives the stream.
-    {
-        // Safety: Just FFI
-        let code = unsafe {
-            zstd_sys::ZSTD_initCStream_usingCDict(
-                self.0.as_ptr(),
-                cdict.0.as_ptr(),
-            )
-        };
-        parse_code(code)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Tries to load a dictionary.
     ///
@@ -441,26 +441,26 @@ impl<'a> CCtx<'a> {
     pub fn ref_cdict<'b>(&mut self, cdict: &CDict<'b>) -> SafeResult
     where
         'b: 'a,
-    {
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_refCDict(self.0.as_ptr(), cdict.0.as_ptr())
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return to "no-dictionary" mode.
     ///
     /// This will disable any dictionary/prefix previously registered for future frames.
-    pub fn disable_dictionary(&mut self) -> SafeResult {
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_loadDictionary(
-                self.0.as_ptr(),
-                core::ptr::null(),
-                0,
-            )
-        })
-    }
+    pub fn disable_dictionary(&mut self) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Use some prefix as single-use dictionary for the next compressed frame.
     ///
@@ -470,16 +470,16 @@ impl<'a> CCtx<'a> {
     pub fn ref_prefix<'b>(&mut self, prefix: &'b [u8]) -> SafeResult
     where
         'b: 'a,
-    {
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_refPrefix(
-                self.0.as_ptr(),
-                ptr_void(prefix),
-                prefix.len(),
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Performs a step of a streaming compression operation.
     ///
@@ -530,19 +530,19 @@ impl<'a> CCtx<'a> {
         output: &mut OutBuffer<'_, C>,
         input: &mut InBuffer<'_>,
         end_op: zstd_sys::ZSTD_EndDirective,
-    ) -> SafeResult {
-        let mut output = output.wrap();
-        let mut input = input.wrap();
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_compressStream2(
-                self.0.as_ptr(),
-                ptr_mut(&mut output),
-                ptr_mut(&mut input),
-                end_op,
-            )
-        })
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Flush any intermediate buffer.
     ///
@@ -552,14 +552,14 @@ impl<'a> CCtx<'a> {
     pub fn flush_stream<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> SafeResult {
-        let mut output = output.wrap();
-        // Safety: Just FFI
-        let code = unsafe {
-            zstd_sys::ZSTD_flushStream(self.0.as_ptr(), ptr_mut(&mut output))
-        };
-        parse_code(code)
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Ends the stream.
     ///
@@ -581,10 +581,10 @@ impl<'a> CCtx<'a> {
     /// Returns the size currently used by this context.
     ///
     /// This may change over time.
-    pub fn sizeof(&self) -> usize {
-        // Safety: Just FFI
-        unsafe { zstd_sys::ZSTD_sizeof_CCtx(self.0.as_ptr()) }
-    }
+    pub fn sizeof(&self) -> usize { unreachable!() 
+
+
+}
 
     /// Resets the state of the context.
     ///
@@ -734,15 +734,15 @@ impl<'a> CCtx<'a> {
     pub fn set_pledged_src_size(
         &mut self,
         pledged_src_size: Option<u64>,
-    ) -> SafeResult {
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_setPledgedSrcSize(
-                self.0.as_ptr(),
-                pledged_src_size.unwrap_or(CONTENTSIZE_UNKNOWN) as c_ulonglong,
-            )
-        })
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a copy of this context.
     ///
@@ -753,30 +753,30 @@ impl<'a> CCtx<'a> {
     pub fn try_clone(
         &self,
         pledged_src_size: Option<u64>,
-    ) -> Result<Self, ErrorCode> {
-        // Safety: Just FFI
-        let context = NonNull::new(unsafe { zstd_sys::ZSTD_createCCtx() })
-            .ok_or(0usize)?;
+    ) -> Result<Self, ErrorCode> { unreachable!() 
 
-        // Safety: Just FFI
-        parse_code(unsafe {
-            zstd_sys::ZSTD_copyCCtx(
-                context.as_ptr(),
-                self.0.as_ptr(),
-                pledged_src_size.unwrap_or(CONTENTSIZE_UNKNOWN),
-            )
-        })?;
 
-        Ok(CCtx(context, self.1))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_getBlockSize()` function.
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn get_block_size(&self) -> usize {
-        // Safety: Just FFI
-        unsafe { zstd_sys::ZSTD_getBlockSize(self.0.as_ptr()) }
-    }
+    pub fn get_block_size(&self) -> usize { unreachable!() 
+
+
+}
 
     /// Wraps the `ZSTD_compressBlock()` function.
     #[cfg(feature = "experimental")]
@@ -785,36 +785,36 @@ impl<'a> CCtx<'a> {
         &mut self,
         dst: &mut C,
         src: &[u8],
-    ) -> SafeResult {
-        // Safety: ZSTD_compressBlock returns the number of bytes written.
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_compressBlock(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the recommended input buffer size.
     ///
     /// Using this size may result in minor performance boost.
-    pub fn in_size() -> usize {
-        // Safety: Just FFI
-        unsafe { zstd_sys::ZSTD_CStreamInSize() }
-    }
+    pub fn in_size() -> usize { unreachable!() 
+
+
+}
 
     /// Returns the recommended output buffer size.
     ///
     /// Using this may result in minor performance boost.
-    pub fn out_size() -> usize {
-        // Safety: Just FFI
-        unsafe { zstd_sys::ZSTD_CStreamOutSize() }
-    }
+    pub fn out_size() -> usize { unreachable!() 
+
+
+}
 
     /// Use a shared thread pool for this context.
     ///
@@ -827,11 +827,11 @@ impl<'a> CCtx<'a> {
     pub fn ref_thread_pool<'b>(&mut self, pool: &'b ThreadPool) -> SafeResult
     where
         'b: 'a,
-    {
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_refThreadPool(self.0.as_ptr(), pool.0.as_ptr())
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return to using a private thread pool for this context.
     #[cfg(all(feature = "experimental", feature = "zstdmt"))]
@@ -839,21 +839,21 @@ impl<'a> CCtx<'a> {
         feature = "doc-cfg",
         doc(cfg(all(feature = "experimental", feature = "zstdmt")))
     )]
-    pub fn disable_thread_pool(&mut self) -> SafeResult {
-        parse_code(unsafe {
-            zstd_sys::ZSTD_CCtx_refThreadPool(
-                self.0.as_ptr(),
-                core::ptr::null_mut(),
-            )
-        })
-    }
+    pub fn disable_thread_pool(&mut self) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn get_frame_progression(&self) -> FrameProgression {
-        // Safety: Just FFI
-        unsafe { zstd_sys::ZSTD_getFrameProgression(self.0.as_ptr()) }
-    }
+    pub fn get_frame_progression(&self) -> FrameProgression { unreachable!() 
+
+
+}
 }
 
 impl<'a> Drop for CCtx<'a> {
@@ -894,9 +894,9 @@ pub fn get_error_name(code: usize) -> &'static str {
 pub struct DCtx<'a>(NonNull<zstd_sys::ZSTD_DCtx>, PhantomData<&'a ()>);
 
 impl Default for DCtx<'_> {
-    fn default() -> Self {
-        DCtx::create()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> DCtx<'a> {
@@ -930,19 +930,19 @@ impl<'a> DCtx<'a> {
         &mut self,
         dst: &mut C,
         src: &[u8],
-    ) -> SafeResult {
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_decompressDCtx(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fully decompress the given frame using a dictionary.
     ///
@@ -957,21 +957,21 @@ impl<'a> DCtx<'a> {
         dst: &mut C,
         src: &[u8],
         dict: &[u8],
-    ) -> SafeResult {
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_decompress_usingDict(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                    ptr_void(dict),
-                    dict.len(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fully decompress the given frame using a dictionary.
     ///
@@ -983,20 +983,20 @@ impl<'a> DCtx<'a> {
         dst: &mut C,
         src: &[u8],
         ddict: &DDict<'_>,
-    ) -> SafeResult {
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_decompress_usingDDict(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                    ddict.0.as_ptr(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initializes an existing `DStream` for decompression.
     ///
@@ -1014,16 +1014,16 @@ impl<'a> DCtx<'a> {
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
     #[deprecated]
-    pub fn init_using_dict(&mut self, dict: &[u8]) -> SafeResult {
-        let code = unsafe {
-            zstd_sys::ZSTD_initDStream_usingDict(
-                self.0.as_ptr(),
-                ptr_void(dict),
-                dict.len(),
-            )
-        };
-        parse_code(code)
-    }
+    pub fn init_using_dict(&mut self, dict: &[u8]) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_initDStream_usingDDict()` function.
     #[cfg(feature = "experimental")]
@@ -1032,15 +1032,15 @@ impl<'a> DCtx<'a> {
     pub fn init_using_ddict<'b>(&mut self, ddict: &DDict<'b>) -> SafeResult
     where
         'b: 'a,
-    {
-        let code = unsafe {
-            zstd_sys::ZSTD_initDStream_usingDDict(
-                self.0.as_ptr(),
-                ddict.0.as_ptr(),
-            )
-        };
-        parse_code(code)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Resets the state of the context.
     ///
@@ -1077,15 +1077,15 @@ impl<'a> DCtx<'a> {
     /// Return to "no-dictionary" mode.
     ///
     /// This will disable any dictionary/prefix previously registered for future frames.
-    pub fn disable_dictionary(&mut self) -> SafeResult {
-        parse_code(unsafe {
-            zstd_sys::ZSTD_DCtx_loadDictionary(
-                self.0.as_ptr(),
-                core::ptr::null(),
-                0,
-            )
-        })
-    }
+    pub fn disable_dictionary(&mut self) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// References a dictionary.
     ///
@@ -1097,11 +1097,11 @@ impl<'a> DCtx<'a> {
     pub fn ref_ddict<'b>(&mut self, ddict: &DDict<'b>) -> SafeResult
     where
         'b: 'a,
-    {
-        parse_code(unsafe {
-            zstd_sys::ZSTD_DCtx_refDDict(self.0.as_ptr(), ddict.0.as_ptr())
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Use some prefix as single-use dictionary for the next frame.
     ///
@@ -1113,52 +1113,52 @@ impl<'a> DCtx<'a> {
     pub fn ref_prefix<'b>(&mut self, prefix: &'b [u8]) -> SafeResult
     where
         'b: 'a,
-    {
-        parse_code(unsafe {
-            zstd_sys::ZSTD_DCtx_refPrefix(
-                self.0.as_ptr(),
-                ptr_void(prefix),
-                prefix.len(),
-            )
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sets a decompression parameter.
-    pub fn set_parameter(&mut self, param: DParameter) -> SafeResult {
-        #[cfg(feature = "experimental")]
-        use zstd_sys::ZSTD_dParameter::{
-            ZSTD_d_experimentalParam1 as ZSTD_d_format,
-            ZSTD_d_experimentalParam2 as ZSTD_d_stableOutBuffer,
-            ZSTD_d_experimentalParam3 as ZSTD_d_forceIgnoreChecksum,
-            ZSTD_d_experimentalParam4 as ZSTD_d_refMultipleDDicts,
-        };
+    pub fn set_parameter(&mut self, param: DParameter) -> SafeResult { unreachable!() 
 
-        use zstd_sys::ZSTD_dParameter::*;
-        use DParameter::*;
 
-        let (param, value) = match param {
-            #[cfg(feature = "experimental")]
-            Format(format) => (ZSTD_d_format, format as c_int),
-            #[cfg(feature = "experimental")]
-            StableOutBuffer(stable) => {
-                (ZSTD_d_stableOutBuffer, stable as c_int)
-            }
-            #[cfg(feature = "experimental")]
-            ForceIgnoreChecksum(force) => {
-                (ZSTD_d_forceIgnoreChecksum, force as c_int)
-            }
-            #[cfg(feature = "experimental")]
-            RefMultipleDDicts(value) => {
-                (ZSTD_d_refMultipleDDicts, value as c_int)
-            }
 
-            WindowLogMax(value) => (ZSTD_d_windowLogMax, value as c_int),
-        };
 
-        parse_code(unsafe {
-            zstd_sys::ZSTD_DCtx_setParameter(self.0.as_ptr(), param, value)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs a step of a streaming decompression operation.
     ///
@@ -1198,14 +1198,14 @@ impl<'a> DCtx<'a> {
     /// Wraps the `ZSTD_DStreamOutSize()` function.
     ///
     /// Returns a hint for the recommended size of the output buffer for decompression.
-    pub fn out_size() -> usize {
-        unsafe { zstd_sys::ZSTD_DStreamOutSize() }
-    }
+    pub fn out_size() -> usize { unreachable!() 
+
+}
 
     /// Wraps the `ZSTD_sizeof_DCtx()` function.
-    pub fn sizeof(&self) -> usize {
-        unsafe { zstd_sys::ZSTD_sizeof_DCtx(self.0.as_ptr()) }
-    }
+    pub fn sizeof(&self) -> usize { unreachable!() 
+
+}
 
     /// Wraps the `ZSTD_decompressBlock()` function.
     #[cfg(feature = "experimental")]
@@ -1214,32 +1214,32 @@ impl<'a> DCtx<'a> {
         &mut self,
         dst: &mut C,
         src: &[u8],
-    ) -> SafeResult {
-        unsafe {
-            dst.write_from(|buffer, capacity| {
-                parse_code(zstd_sys::ZSTD_decompressBlock(
-                    self.0.as_ptr(),
-                    buffer,
-                    capacity,
-                    ptr_void(src),
-                    src.len(),
-                ))
-            })
-        }
-    }
+    ) -> SafeResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wraps the `ZSTD_insertBlock()` function.
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn insert_block(&mut self, block: &[u8]) -> usize {
-        unsafe {
-            zstd_sys::ZSTD_insertBlock(
-                self.0.as_ptr(),
-                ptr_void(block),
-                block.len(),
-            )
-        }
-    }
+    pub fn insert_block(&mut self, block: &[u8]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a copy of this context.
     ///
@@ -1247,14 +1247,14 @@ impl<'a> DCtx<'a> {
     /// returned otherwise.
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn try_clone(&self) -> Result<Self, ErrorCode> {
-        let context = NonNull::new(unsafe { zstd_sys::ZSTD_createDCtx() })
-            .ok_or(0usize)?;
+    pub fn try_clone(&self) -> Result<Self, ErrorCode> { unreachable!() 
 
-        unsafe { zstd_sys::ZSTD_copyDCtx(context.as_ptr(), self.0.as_ptr()) };
 
-        Ok(DCtx(context, self.1))
-    }
+
+
+
+
+}
 }
 
 impl Drop for DCtx<'_> {
@@ -1285,10 +1285,10 @@ impl CDict<'static> {
     pub fn create(
         dict_buffer: &[u8],
         compression_level: CompressionLevel,
-    ) -> Self {
-        Self::try_create(dict_buffer, compression_level)
-            .expect("zstd returned null pointer when creating dict")
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Prepare a dictionary to compress data.
     ///
@@ -1298,18 +1298,18 @@ impl CDict<'static> {
     pub fn try_create(
         dict_buffer: &[u8],
         compression_level: CompressionLevel,
-    ) -> Option<Self> {
-        Some(CDict(
-            NonNull::new(unsafe {
-                zstd_sys::ZSTD_createCDict(
-                    ptr_void(dict_buffer),
-                    dict_buffer.len(),
-                    compression_level,
-                )
-            })?,
-            PhantomData,
-        ))
-    }
+    ) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> CDict<'a> {
@@ -1318,51 +1318,51 @@ impl<'a> CDict<'a> {
     pub fn create_by_reference(
         dict_buffer: &'a [u8],
         compression_level: CompressionLevel,
-    ) -> Self {
-        CDict(
-            NonNull::new(unsafe {
-                zstd_sys::ZSTD_createCDict_byReference(
-                    ptr_void(dict_buffer),
-                    dict_buffer.len(),
-                    compression_level,
-                )
-            })
-            .expect("zstd returned null pointer"),
-            PhantomData,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the _current_ memory usage of this dictionary.
     ///
     /// Note that this may change over time.
-    pub fn sizeof(&self) -> usize {
-        unsafe { zstd_sys::ZSTD_sizeof_CDict(self.0.as_ptr()) }
-    }
+    pub fn sizeof(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the dictionary ID for this dict.
     ///
     /// Returns `None` if this dictionary is empty or invalid.
-    pub fn get_dict_id(&self) -> Option<NonZeroU32> {
-        NonZeroU32::new(unsafe {
-            zstd_sys::ZSTD_getDictID_fromCDict(self.0.as_ptr()) as u32
-        })
-    }
+    pub fn get_dict_id(&self) -> Option<NonZeroU32> { unreachable!() 
+
+
+
+}
 }
 
 /// Wraps the `ZSTD_createCDict()` function.
 pub fn create_cdict(
     dict_buffer: &[u8],
     compression_level: CompressionLevel,
-) -> CDict<'static> {
-    CDict::create(dict_buffer, compression_level)
+) -> CDict<'static> { unreachable!() 
+
 }
 
 impl<'a> Drop for CDict<'a> {
-    fn drop(&mut self) {
-        unsafe {
-            zstd_sys::ZSTD_freeCDict(self.0.as_ptr());
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl<'a> Send for CDict<'a> {}
@@ -1374,78 +1374,78 @@ pub fn compress_using_cdict(
     dst: &mut [u8],
     src: &[u8],
     cdict: &CDict<'_>,
-) -> SafeResult {
-    cctx.compress_using_cdict(dst, src, cdict)
+) -> SafeResult { unreachable!() 
+
 }
 
 /// A digested decompression dictionary.
 pub struct DDict<'a>(NonNull<zstd_sys::ZSTD_DDict>, PhantomData<&'a ()>);
 
 impl DDict<'static> {
-    pub fn create(dict_buffer: &[u8]) -> Self {
-        Self::try_create(dict_buffer)
-            .expect("zstd returned null pointer when creating dict")
-    }
+    pub fn create(dict_buffer: &[u8]) -> Self { unreachable!() 
 
-    pub fn try_create(dict_buffer: &[u8]) -> Option<Self> {
-        Some(DDict(
-            NonNull::new(unsafe {
-                zstd_sys::ZSTD_createDDict(
-                    ptr_void(dict_buffer),
-                    dict_buffer.len(),
-                )
-            })?,
-            PhantomData,
-        ))
-    }
+
+}
+
+    pub fn try_create(dict_buffer: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> DDict<'a> {
-    pub fn sizeof(&self) -> usize {
-        unsafe { zstd_sys::ZSTD_sizeof_DDict(self.0.as_ptr()) }
-    }
+    pub fn sizeof(&self) -> usize { unreachable!() 
+
+}
 
     /// Wraps the `ZSTD_createDDict_byReference()` function.
     ///
     /// The dictionary will keep referencing `dict_buffer`.
     #[cfg(feature = "experimental")]
     #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-    pub fn create_by_reference(dict_buffer: &'a [u8]) -> Self {
-        DDict(
-            NonNull::new(unsafe {
-                zstd_sys::ZSTD_createDDict_byReference(
-                    ptr_void(dict_buffer),
-                    dict_buffer.len(),
-                )
-            })
-            .expect("zstd returned null pointer"),
-            PhantomData,
-        )
-    }
+    pub fn create_by_reference(dict_buffer: &'a [u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the dictionary ID for this dict.
     ///
     /// Returns `None` if this dictionary is empty or invalid.
-    pub fn get_dict_id(&self) -> Option<NonZeroU32> {
-        NonZeroU32::new(unsafe {
-            zstd_sys::ZSTD_getDictID_fromDDict(self.0.as_ptr()) as u32
-        })
-    }
+    pub fn get_dict_id(&self) -> Option<NonZeroU32> { unreachable!() 
+
+
+
+}
 }
 
 /// Wraps the `ZSTD_createDDict()` function.
 ///
 /// It copies the dictionary internally, so the resulting `DDict` is `'static`.
-pub fn create_ddict(dict_buffer: &[u8]) -> DDict<'static> {
-    DDict::create(dict_buffer)
+pub fn create_ddict(dict_buffer: &[u8]) -> DDict<'static> { unreachable!() 
+
 }
 
 impl<'a> Drop for DDict<'a> {
-    fn drop(&mut self) {
-        unsafe {
-            zstd_sys::ZSTD_freeDDict(self.0.as_ptr());
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl<'a> Send for DDict<'a> {}
@@ -1470,17 +1470,17 @@ impl ThreadPool {
     /// # Panics
     ///
     /// If creating the thread pool failed.
-    pub fn new(num_threads: usize) -> Self {
-        Self::try_new(num_threads)
-            .expect("zstd returned null pointer when creating thread pool")
-    }
+    pub fn new(num_threads: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Create a thread pool with the specified number of threads.
-    pub fn try_new(num_threads: usize) -> Option<Self> {
-        Some(Self(NonNull::new(unsafe {
-            zstd_sys::ZSTD_createThreadPool(num_threads)
-        })?))
-    }
+    pub fn try_new(num_threads: usize) -> Option<Self> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "experimental", feature = "zstdmt"))]
@@ -1489,11 +1489,11 @@ impl ThreadPool {
     doc(cfg(all(feature = "experimental", feature = "zstdmt")))
 )]
 impl Drop for ThreadPool {
-    fn drop(&mut self) {
-        unsafe {
-            zstd_sys::ZSTD_freeThreadPool(self.0.as_ptr());
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "experimental", feature = "zstdmt"))]
@@ -1515,8 +1515,8 @@ pub fn decompress_using_ddict(
     dst: &mut [u8],
     src: &[u8],
     ddict: &DDict<'_>,
-) -> SafeResult {
-    dctx.decompress_using_ddict(dst, src, ddict)
+) -> SafeResult { unreachable!() 
+
 }
 
 /// Compression stream.
@@ -1527,16 +1527,16 @@ pub type CStream<'a> = CCtx<'a>;
 // CStream can't be shared across threads, so it does not implement Sync.
 
 /// Allocates a new `CStream`.
-pub fn create_cstream<'a>() -> CStream<'a> {
-    CCtx::create()
+pub fn create_cstream<'a>() -> CStream<'a> { unreachable!() 
+
 }
 
 /// Prepares an existing `CStream` for compression at the given level.
 pub fn init_cstream(
     zcs: &mut CStream<'_>,
     compression_level: CompressionLevel,
-) -> SafeResult {
-    zcs.init(compression_level)
+) -> SafeResult { unreachable!() 
+
 }
 
 #[derive(Debug)]
@@ -1598,13 +1598,13 @@ pub unsafe trait WriteBuf {
     unsafe fn write_from<F>(&mut self, f: F) -> SafeResult
     where
         F: FnOnce(*mut c_void, usize) -> SafeResult,
-    {
-        let res = f(ptr_mut_void(self), self.capacity());
-        if let Ok(n) = res {
-            self.filled_until(n);
-        }
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1613,86 +1613,86 @@ unsafe impl<T> WriteBuf for std::io::Cursor<T>
 where
     T: WriteBuf,
 {
-    fn as_slice(&self) -> &[u8] {
-        &self.get_ref().as_slice()[self.position() as usize..]
-    }
+    fn as_slice(&self) -> &[u8] { unreachable!() 
 
-    fn capacity(&self) -> usize {
-        self.get_ref()
-            .capacity()
-            .saturating_sub(self.position() as usize)
-    }
+}
 
-    fn as_mut_ptr(&mut self) -> *mut u8 {
-        let start = self.position() as usize;
-        assert!(start <= self.get_ref().capacity());
-        // Safety: start is still in the same memory allocation
-        unsafe { self.get_mut().as_mut_ptr().add(start) }
-    }
+    fn capacity(&self) -> usize { unreachable!() 
 
-    unsafe fn filled_until(&mut self, n: usize) {
-        // Early exit: `n = 0` does not indicate anything.
-        if n == 0 {
-            return;
-        }
 
-        // Here we assume data _before_ self.position() was already initialized.
-        // Egh it's not actually guaranteed by Cursor? So let's guarantee it ourselves.
-        // Since the cursor wraps another `WriteBuf`, we know how much data is initialized there.
-        let position = self.position() as usize;
-        let initialized = self.get_ref().as_slice().len();
-        if let Some(uninitialized) = position.checked_sub(initialized) {
-            // Here, the cursor is further than the known-initialized part.
-            // Cursor's solution is to pad with zeroes, so let's do the same.
-            // We'll zero bytes from the end of valid data (as_slice().len()) to the cursor position.
 
-            // Safety:
-            // * We know `n > 0`
-            // * This means `self.capacity() > 0` (promise by the caller)
-            // * This means `self.get_ref().capacity() > self.position`
-            // * This means that `position` is within the nested pointer's allocation.
-            // * Finally, `initialized + uninitialized = position`, so the entire byte
-            //   range here is within the allocation
-            unsafe {
-                self.get_mut()
-                    .as_mut_ptr()
-                    .add(initialized)
-                    .write_bytes(0u8, uninitialized)
-            };
-        }
+}
 
-        let start = self.position() as usize;
-        assert!(start + n <= self.get_ref().capacity());
-        self.get_mut().filled_until(start + n);
-    }
+    fn as_mut_ptr(&mut self) -> *mut u8 { unreachable!() 
+
+
+
+
+}
+
+    unsafe fn filled_until(&mut self, n: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "std")))]
 unsafe impl<'a> WriteBuf for &'a mut std::vec::Vec<u8> {
-    fn as_slice(&self) -> &[u8] {
-        std::vec::Vec::as_slice(self)
-    }
+    fn as_slice(&self) -> &[u8] { unreachable!() 
 
-    fn capacity(&self) -> usize {
-        std::vec::Vec::capacity(self)
-    }
+}
 
-    fn as_mut_ptr(&mut self) -> *mut u8 {
-        std::vec::Vec::as_mut_ptr(self)
-    }
+    fn capacity(&self) -> usize { unreachable!() 
 
-    unsafe fn filled_until(&mut self, n: usize) {
-        std::vec::Vec::set_len(self, n)
-    }
+}
+
+    fn as_mut_ptr(&mut self) -> *mut u8 { unreachable!() 
+
+}
+
+    unsafe fn filled_until(&mut self, n: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "std")))]
 unsafe impl WriteBuf for std::vec::Vec<u8> {
-    fn as_slice(&self) -> &[u8] {
-        &self[..]
-    }
+    fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
     fn capacity(&self) -> usize {
         self.capacity()
     }
@@ -1707,26 +1707,26 @@ unsafe impl WriteBuf for std::vec::Vec<u8> {
 #[cfg(feature = "arrays")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "arrays")))]
 unsafe impl<const N: usize> WriteBuf for [u8; N] {
-    fn as_slice(&self) -> &[u8] {
-        self
-    }
-    fn capacity(&self) -> usize {
-        self.len()
-    }
+    fn as_slice(&self) -> &[u8] { unreachable!() 
 
-    fn as_mut_ptr(&mut self) -> *mut u8 {
-        (&mut self[..]).as_mut_ptr()
-    }
+}
+    fn capacity(&self) -> usize { unreachable!() 
 
-    unsafe fn filled_until(&mut self, _n: usize) {
-        // Assume the slice is already initialized
-    }
+}
+
+    fn as_mut_ptr(&mut self) -> *mut u8 { unreachable!() 
+
+}
+
+    unsafe fn filled_until(&mut self, _n: usize) { unreachable!() 
+
+}
 }
 
 unsafe impl WriteBuf for [u8] {
-    fn as_slice(&self) -> &[u8] {
-        self
-    }
+    fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
     fn capacity(&self) -> usize {
         self.len()
     }
@@ -1791,9 +1791,9 @@ struct OutBufferWrapper<'a, 'b, C: WriteBuf + ?Sized> {
 impl<'a, 'b: 'a, C: WriteBuf + ?Sized> Deref for OutBufferWrapper<'a, 'b, C> {
     type Target = zstd_sys::ZSTD_outBuffer;
 
-    fn deref(&self) -> &Self::Target {
-        &self.buf
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, C: WriteBuf + ?Sized> DerefMut
@@ -1817,13 +1817,13 @@ impl<'a, C: WriteBuf + ?Sized> OutBuffer<'a, C> {
     /// # Panics
     ///
     /// If `pos > dst.capacity()`.
-    pub fn around_pos(dst: &'a mut C, pos: usize) -> Self {
-        if pos > dst.capacity() {
-            panic!("Given position outside of the buffer bounds.");
-        }
+    pub fn around_pos(dst: &'a mut C, pos: usize) -> Self { unreachable!() 
 
-        OutBuffer { dst, pos }
-    }
+
+
+
+
+}
 
     /// Returns the current cursor position.
     ///
@@ -1834,9 +1834,9 @@ impl<'a, C: WriteBuf + ?Sized> OutBuffer<'a, C> {
     }
 
     /// Returns the capacity of the underlying buffer.
-    pub fn capacity(&self) -> usize {
-        self.dst.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets the new cursor position.
     ///
@@ -1872,15 +1872,15 @@ impl<'a, C: WriteBuf + ?Sized> OutBuffer<'a, C> {
     pub fn as_slice<'b>(&'b self) -> &'a [u8]
     where
         'b: 'a,
-    {
-        let pos = self.pos;
-        &self.dst.as_slice()[..pos]
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a pointer to the start of this buffer.
-    pub fn as_mut_ptr(&mut self) -> *mut u8 {
-        self.dst.as_mut_ptr()
-    }
+    pub fn as_mut_ptr(&mut self) -> *mut u8 { unreachable!() 
+
+}
 }
 
 impl<'a, 'b, C: WriteBuf + ?Sized> Drop for OutBufferWrapper<'a, 'b, C> {
@@ -1898,9 +1898,9 @@ struct InBufferWrapper<'a, 'b> {
 impl<'a, 'b: 'a> Deref for InBufferWrapper<'a, 'b> {
     type Target = zstd_sys::ZSTD_inBuffer;
 
-    fn deref(&self) -> &Self::Target {
-        &self.buf
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a> DerefMut for InBufferWrapper<'a, 'b> {
@@ -1966,11 +1966,11 @@ pub type DStream<'a> = DCtx<'a>;
 /// Wraps the `ZSTD_findFrameCompressedSize()` function.
 ///
 /// `src` should contain at least an entire frame.
-pub fn find_frame_compressed_size(src: &[u8]) -> SafeResult {
-    let code = unsafe {
-        zstd_sys::ZSTD_findFrameCompressedSize(ptr_void(src), src.len())
-    };
-    parse_code(code)
+pub fn find_frame_compressed_size(src: &[u8]) -> SafeResult { unreachable!() 
+
+
+
+
 }
 
 /// Wraps the `ZSTD_getFrameContentSize()` function.
@@ -1984,10 +1984,10 @@ pub fn find_frame_compressed_size(src: &[u8]) -> SafeResult {
 /// * `Ok(Some(content_size_in_bytes))` otherwise.
 pub fn get_frame_content_size(
     src: &[u8],
-) -> Result<Option<u64>, ContentSizeError> {
-    parse_content_size(unsafe {
-        zstd_sys::ZSTD_getFrameContentSize(ptr_void(src), src.len())
-    })
+) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
+
+
+
 }
 
 /// Wraps the `ZSTD_findDecompressedSize()` function.
@@ -1997,26 +1997,26 @@ pub fn get_frame_content_size(
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
 pub fn find_decompressed_size(
     src: &[u8],
-) -> Result<Option<u64>, ContentSizeError> {
-    parse_content_size(unsafe {
-        zstd_sys::ZSTD_findDecompressedSize(ptr_void(src), src.len())
-    })
+) -> Result<Option<u64>, ContentSizeError> { unreachable!() 
+
+
+
 }
 
 /// Wraps the `ZSTD_isFrame()` function.
 #[cfg(feature = "experimental")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn is_frame(buffer: &[u8]) -> bool {
-    unsafe { zstd_sys::ZSTD_isFrame(ptr_void(buffer), buffer.len()) > 0 }
+pub fn is_frame(buffer: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Wraps the `ZSTD_getDictID_fromDict()` function.
 ///
 /// Returns `None` if the dictionary is not a valid zstd dictionary.
-pub fn get_dict_id_from_dict(dict: &[u8]) -> Option<NonZeroU32> {
-    NonZeroU32::new(unsafe {
-        zstd_sys::ZSTD_getDictID_fromDict(ptr_void(dict), dict.len()) as u32
-    })
+pub fn get_dict_id_from_dict(dict: &[u8]) -> Option<NonZeroU32> { unreachable!() 
+
+
+
 }
 
 /// Wraps the `ZSTD_getDictID_fromFrame()` function.
@@ -2027,10 +2027,10 @@ pub fn get_dict_id_from_dict(dict: &[u8]) -> Option<NonZeroU32> {
 /// * The dictionary was non-conformant.
 /// * `src` is too small and does not include the frame header.
 /// * `src` is not a valid zstd frame prefix.
-pub fn get_dict_id_from_frame(src: &[u8]) -> Option<NonZeroU32> {
-    NonZeroU32::new(unsafe {
-        zstd_sys::ZSTD_getDictID_fromFrame(ptr_void(src), src.len()) as u32
-    })
+pub fn get_dict_id_from_frame(src: &[u8]) -> Option<NonZeroU32> { unreachable!() 
+
+
+
 }
 
 /// What kind of context reset should be applied.
@@ -2287,58 +2287,58 @@ pub fn train_from_buffer<C: WriteBuf + ?Sized>(
     dict_buffer: &mut C,
     samples_buffer: &[u8],
     samples_sizes: &[usize],
-) -> SafeResult {
-    assert_eq!(samples_buffer.len(), samples_sizes.iter().sum());
+) -> SafeResult { unreachable!() 
 
-    unsafe {
-        dict_buffer.write_from(|buffer, capacity| {
-            parse_code(zstd_sys::ZDICT_trainFromBuffer(
-                buffer,
-                capacity,
-                ptr_void(samples_buffer),
-                samples_sizes.as_ptr(),
-                samples_sizes.len() as u32,
-            ))
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Wraps the `ZDICT_getDictID()` function.
 #[cfg(feature = "zdict_builder")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "zdict_builder")))]
-pub fn get_dict_id(dict_buffer: &[u8]) -> Option<NonZeroU32> {
-    NonZeroU32::new(unsafe {
-        zstd_sys::ZDICT_getDictID(ptr_void(dict_buffer), dict_buffer.len())
-    })
+pub fn get_dict_id(dict_buffer: &[u8]) -> Option<NonZeroU32> { unreachable!() 
+
+
+
 }
 
 /// Wraps the `ZSTD_getBlockSize()` function.
 #[cfg(feature = "experimental")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn get_block_size(cctx: &CCtx) -> usize {
-    unsafe { zstd_sys::ZSTD_getBlockSize(cctx.0.as_ptr()) }
+pub fn get_block_size(cctx: &CCtx) -> usize { unreachable!() 
+
 }
 
 /// Wraps the `ZSTD_decompressBound` function
 #[cfg(feature = "experimental")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn decompress_bound(data: &[u8]) -> Result<u64, ErrorCode> {
-    let bound =
-        unsafe { zstd_sys::ZSTD_decompressBound(ptr_void(data), data.len()) };
-    if is_error(bound as usize) {
-        Err(bound as usize)
-    } else {
-        Ok(bound)
-    }
+pub fn decompress_bound(data: &[u8]) -> Result<u64, ErrorCode> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Given a buffer of size `src_size`, returns the maximum number of sequences that can ge
 /// generated.
 #[cfg(feature = "experimental")]
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
-pub fn sequence_bound(src_size: usize) -> usize {
-    // Safety: Just FFI.
-    unsafe { zstd_sys::ZSTD_sequenceBound(src_size) }
+pub fn sequence_bound(src_size: usize) -> usize { unreachable!() 
+
+
 }
 
 /// Returns the minimum extra space when output and input buffer overlap.
@@ -2350,11 +2350,11 @@ pub fn sequence_bound(src_size: usize) -> usize {
 #[cfg_attr(feature = "doc-cfg", doc(cfg(feature = "experimental")))]
 pub fn decompression_margin(
     compressed_data: &[u8],
-) -> Result<usize, ErrorCode> {
-    parse_code(unsafe {
-        zstd_sys::ZSTD_decompressionMargin(
-            ptr_void(compressed_data),
-            compressed_data.len(),
-        )
-    })
+) -> Result<usize, ErrorCode> { unreachable!() 
+
+
+
+
+
+
 }

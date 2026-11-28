@@ -1668,11 +1668,11 @@ impl Relation for IrSource {
         }
     }
 
-    fn write_relation<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        let mut raw = Vec::new();
-        tagged_serialize(&self, &mut raw)?;
-        raw.serialize(writer)
-    }
+    fn write_relation<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+}
 
     fn read_relation<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
         let raw: Vec<u8> = Deserializable::deserialize(reader, 0)?;

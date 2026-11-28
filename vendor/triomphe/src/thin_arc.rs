@@ -54,12 +54,12 @@ impl<H: RefUnwindSafe, T: RefUnwindSafe> UnwindSafe for ThinArc<H, T> {}
 //
 // See the comment around the analogous operation in from_header_and_iter.
 #[inline]
-fn thin_to_thick<H, T>(arc: &ThinArc<H, T>) -> *mut ArcInner<HeaderSliceWithLengthProtected<H, T>> {
-    let thin = arc.ptr.as_ptr();
-    let len = unsafe { (*thin).data.header.length };
-    let fake_slice = ptr::slice_from_raw_parts_mut(thin as *mut T, len);
+fn thin_to_thick<H, T>(arc: &ThinArc<H, T>) -> *mut ArcInner<HeaderSliceWithLengthProtected<H, T>> { unreachable!() 
 
-    fake_slice as *mut ArcInner<HeaderSliceWithLengthProtected<H, T>>
+
+
+
+
 }
 
 impl<H, T> ThinArc<H, T> {
@@ -69,16 +69,16 @@ impl<H, T> ThinArc<H, T> {
     pub fn with_arc<F, U>(&self, f: F) -> U
     where
         F: FnOnce(&Arc<HeaderSliceWithLengthUnchecked<H, T>>) -> U,
-    {
-        // Synthesize transient Arc, which never touches the refcount of the ArcInner.
-        let transient = ManuallyDrop::new(Arc::from_protected(unsafe {
-            Arc::from_raw_inner(thin_to_thick(self))
-        }));
+    { unreachable!() 
 
-        // Expose the transient Arc to the callback, which may clone it if it wants
-        // and forward the result to the user
-        f(&transient)
-    }
+
+
+
+
+
+
+
+}
 
     /// Temporarily converts |self| into a bonafide Arc and exposes it to the
     /// provided callback. The refcount is not modified.
@@ -86,14 +86,14 @@ impl<H, T> ThinArc<H, T> {
     fn with_protected_arc<F, U>(&self, f: F) -> U
     where
         F: FnOnce(&Arc<HeaderSliceWithLengthProtected<H, T>>) -> U,
-    {
-        // Synthesize transient Arc, which never touches the refcount of the ArcInner.
-        let transient = ManuallyDrop::new(unsafe { Arc::from_raw_inner(thin_to_thick(self)) });
+    { unreachable!() 
 
-        // Expose the transient Arc to the callback, which may clone it if it wants
-        // and forward the result to the user
-        f(&transient)
-    }
+
+
+
+
+
+}
 
     /// Temporarily converts |self| into a bonafide Arc and exposes it to the
     /// provided callback. The refcount is not modified.
@@ -101,86 +101,86 @@ impl<H, T> ThinArc<H, T> {
     pub fn with_arc_mut<F, U>(&mut self, f: F) -> U
     where
         F: FnOnce(&mut Arc<HeaderSliceWithLengthProtected<H, T>>) -> U,
-    {
-        // It is possible for the user to replace the Arc entirely here. If so, we need to update the ThinArc as well
-        // whenever this method exits. We do this with a drop guard to handle the panicking case
-        struct DropGuard<'a, H, T> {
-            transient: ManuallyDrop<Arc<HeaderSliceWithLengthProtected<H, T>>>,
-            this: &'a mut ThinArc<H, T>,
-        }
+    { unreachable!() 
 
-        impl<'a, H, T> Drop for DropGuard<'a, H, T> {
-            fn drop(&mut self) {
-                // This guard is only dropped when the same debug_assert already succeeded
-                // or while panicking. This has the effect that, if the debug_assert fails, we abort!
-                // This should never fail, unless a user used `transmute` to violate the invariants of
-                // `HeaderSliceWithLengthProtected`.
-                // In this case, there is no sound fallback other than aborting.
-                debug_assert_eq!(
-                    self.transient.length(),
-                    self.transient.slice().len(),
-                    "Length needs to be correct for ThinArc to work"
-                );
-                // Safety: We're still in the realm of Protected types so this cast is safe
-                self.this.ptr = self.transient.p.cast();
-            }
-        }
 
-        // Synthesize transient Arc, which never touches the refcount of the ArcInner.
-        let transient = ManuallyDrop::new(unsafe { Arc::from_raw_inner(thin_to_thick(self)) });
 
-        let mut guard = DropGuard {
-            transient,
-            this: self,
-        };
 
-        // Expose the transient Arc to the callback, which may clone it if it wants
-        // and forward the result to the user
-        let ret = f(&mut guard.transient);
 
-        // deliberately checked both here AND in the `DropGuard`
-        debug_assert_eq!(
-            guard.transient.length(),
-            guard.transient.slice().len(),
-            "Length needs to be correct for ThinArc to work"
-        );
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a `ThinArc` for a HeaderSlice using the given header struct and
     /// iterator to generate the slice.
     pub fn from_header_and_iter<I>(header: H, items: I) -> Self
     where
         I: Iterator<Item = T> + ExactSizeIterator,
-    {
-        let header = HeaderWithLength::new(header, items.len());
-        Arc::into_thin(Arc::from_header_and_iter(header, items))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Creates a `ThinArc` for a HeaderSlice using the given header struct and
     /// a slice to copy.
     pub fn from_header_and_slice(header: H, items: &[T]) -> Self
     where
         T: Copy,
-    {
-        let header = HeaderWithLength::new(header, items.len());
-        Arc::into_thin(Arc::from_header_and_slice(header, items))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns the address on the heap of the ThinArc itself -- not the T
     /// within it -- for memory reporting.
     #[inline]
-    pub fn ptr(&self) -> *const c_void {
-        self.ptr.cast().as_ptr()
-    }
+    pub fn ptr(&self) -> *const c_void { unreachable!() 
+
+}
 
     /// Returns the address on the heap of the Arc itself -- not the T within it -- for memory
     /// reporting.
     #[inline]
-    pub fn heap_ptr(&self) -> *const c_void {
-        self.ptr()
-    }
+    pub fn heap_ptr(&self) -> *const c_void { unreachable!() 
+
+}
 
     /// # Safety
     ///
@@ -194,27 +194,27 @@ impl<H, T> ThinArc<H, T> {
     /// This function is unsafe because improper use may lead to memory unsafety,
     /// even if the returned ThinArc is never accessed.
     #[inline]
-    pub unsafe fn from_raw(ptr: *const c_void) -> Self {
-        Self {
-            ptr: ptr::NonNull::new_unchecked(ptr as *mut c_void).cast(),
-            phantom: PhantomData,
-        }
-    }
+    pub unsafe fn from_raw(ptr: *const c_void) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Consume ThinArc and returned the wrapped pointer.
     #[inline]
-    pub fn into_raw(self) -> *const c_void {
-        let this = ManuallyDrop::new(self);
-        this.ptr()
-    }
+    pub fn into_raw(self) -> *const c_void { unreachable!() 
+
+
+}
 
     /// Provides a raw pointer to the data.
     /// The counts are not affected in any way and the ThinArc is not consumed.
     /// The pointer is valid for as long as there are strong counts in the ThinArc.
     #[inline]
-    pub fn as_ptr(&self) -> *const c_void {
-        self.ptr()
-    }
+    pub fn as_ptr(&self) -> *const c_void { unreachable!() 
+
+}
 
     /// The reference count of this `Arc`.
     ///
@@ -225,35 +225,35 @@ impl<H, T> ThinArc<H, T> {
     /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
     /// however `triomphe::Arc` does not support weak references.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        Self::with_arc(this, Arc::strong_count)
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+}
 }
 
 impl<H, T> Deref for ThinArc<H, T> {
     type Target = HeaderSliceWithLengthUnchecked<H, T>;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        unsafe { (*thin_to_thick(self)).data.inner() }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<H, T> Clone for ThinArc<H, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        ThinArc::with_protected_arc(self, |a| Arc::protected_into_thin(a.clone()))
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<H, T> Drop for ThinArc<H, T> {
     #[inline]
-    fn drop(&mut self) {
-        let _ = Arc::protected_from_thin(ThinArc {
-            ptr: self.ptr,
-            phantom: PhantomData,
-        });
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
@@ -263,127 +263,127 @@ impl<H, T> Arc<HeaderSliceWithLengthUnchecked<H, T>> {
     /// # Safety
     /// Assumes that the header length matches the slice length.
     #[inline]
-    unsafe fn into_thin_unchecked(a: Self) -> ThinArc<H, T> {
-        // Safety: invariant bubbled up
-        let this_protected: Arc<HeaderSliceWithLengthProtected<H, T>> =
-            unsafe { Arc::from_unprotected_unchecked(a) };
+    unsafe fn into_thin_unchecked(a: Self) -> ThinArc<H, T> { unreachable!() 
 
-        Arc::protected_into_thin(this_protected)
-    }
+
+
+
+
+}
 
     /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn into_thin(a: Self) -> ThinArc<H, T> {
-        assert_eq!(
-            a.header.length,
-            a.slice.len(),
-            "Length needs to be correct for ThinArc to work"
-        );
-        // Safety: invariant checked in assertion above
-        unsafe { Self::into_thin_unchecked(a) }
-    }
+    pub fn into_thin(a: Self) -> ThinArc<H, T> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Converts a `ThinArc` into an `Arc`. This consumes the `ThinArc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn from_thin(a: ThinArc<H, T>) -> Self {
-        Self::from_protected(Arc::<HeaderSliceWithLengthProtected<H, T>>::protected_from_thin(a))
-    }
+    pub fn from_thin(a: ThinArc<H, T>) -> Self { unreachable!() 
+
+}
 
     /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
     /// is not modified.
     #[inline]
-    fn from_protected(a: Arc<HeaderSliceWithLengthProtected<H, T>>) -> Self {
-        // Safety: HeaderSliceWithLengthProtected and HeaderSliceWithLengthUnchecked have the same layout
-        // The whole `Arc` should also be layout compatible (as a transparent wrapper around `NonNull` pointers with the same
-        // metadata type) but we still conservatively avoid a direct transmute here and use a pointer-cast instead.
-        unsafe { Arc::from_raw_inner(Arc::into_raw_inner(a) as _) }
-    }
+    fn from_protected(a: Arc<HeaderSliceWithLengthProtected<H, T>>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<H, T> Arc<HeaderSliceWithLengthProtected<H, T>> {
     /// Converts an `Arc` into a `ThinArc`. This consumes the `Arc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn protected_into_thin(a: Self) -> ThinArc<H, T> {
-        debug_assert_eq!(
-            a.length(),
-            a.slice().len(),
-            "Length needs to be correct for ThinArc to work"
-        );
+    pub fn protected_into_thin(a: Self) -> ThinArc<H, T> { unreachable!() 
 
-        let fat_ptr: *mut ArcInner<HeaderSliceWithLengthProtected<H, T>> = Arc::into_raw_inner(a);
-        // Safety: The pointer comes from a valid Arc, and HeaderSliceWithLengthProtected has the correct length invariant
-        let thin_ptr: *mut ArcInner<HeaderSlice<HeaderWithLength<H>, [T; 0]>> = fat_ptr.cast();
-        ThinArc {
-            ptr: unsafe { ptr::NonNull::new_unchecked(thin_ptr) },
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a `ThinArc` into an `Arc`. This consumes the `ThinArc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn protected_from_thin(a: ThinArc<H, T>) -> Self {
-        let a = ManuallyDrop::new(a);
-        let ptr = thin_to_thick(&a);
-        unsafe { Arc::from_raw_inner(ptr) }
-    }
+    pub fn protected_from_thin(a: ThinArc<H, T>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Obtains a HeaderSliceWithLengthProtected from an unchecked HeaderSliceWithLengthUnchecked, wrapped in an Arc
     ///
     /// # Safety
     /// Assumes that the header length matches the slice length.
     #[inline]
-    unsafe fn from_unprotected_unchecked(a: Arc<HeaderSliceWithLengthUnchecked<H, T>>) -> Self {
-        // Safety: HeaderSliceWithLengthProtected and HeaderSliceWithLengthUnchecked have the same layout
-        // and the safety invariant on HeaderSliceWithLengthProtected.inner is bubbled up
-        // The whole `Arc` should also be layout compatible (as a transparent wrapper around `NonNull` pointers with the same
-        // metadata type) but we still conservatively avoid a direct transmute here and use a pointer-cast instead.
-        unsafe { Arc::from_raw_inner(Arc::into_raw_inner(a) as _) }
-    }
+    unsafe fn from_unprotected_unchecked(a: Arc<HeaderSliceWithLengthUnchecked<H, T>>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<H: PartialEq, T: PartialEq> PartialEq for ThinArc<H, T> {
     #[inline]
-    fn eq(&self, other: &ThinArc<H, T>) -> bool {
-        ThinArc::with_arc(self, |a| ThinArc::with_arc(other, |b| *a == *b))
-    }
+    fn eq(&self, other: &ThinArc<H, T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<H: Eq, T: Eq> Eq for ThinArc<H, T> {}
 
 impl<H: PartialOrd, T: PartialOrd> PartialOrd for ThinArc<H, T> {
     #[inline]
-    fn partial_cmp(&self, other: &ThinArc<H, T>) -> Option<Ordering> {
-        ThinArc::with_arc(self, |a| ThinArc::with_arc(other, |b| a.partial_cmp(b)))
-    }
+    fn partial_cmp(&self, other: &ThinArc<H, T>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<H: Ord, T: Ord> Ord for ThinArc<H, T> {
     #[inline]
-    fn cmp(&self, other: &ThinArc<H, T>) -> Ordering {
-        ThinArc::with_arc(self, |a| ThinArc::with_arc(other, |b| a.cmp(b)))
-    }
+    fn cmp(&self, other: &ThinArc<H, T>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<H: Hash, T: Hash> Hash for ThinArc<H, T> {
-    fn hash<HSR: Hasher>(&self, state: &mut HSR) {
-        ThinArc::with_arc(self, |a| a.hash(state))
-    }
+    fn hash<HSR: Hasher>(&self, state: &mut HSR) { unreachable!() 
+
+}
 }
 
 impl<H: fmt::Debug, T: fmt::Debug> fmt::Debug for ThinArc<H, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<H, T> fmt::Pointer for ThinArc<H, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Pointer::fmt(&self.ptr(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

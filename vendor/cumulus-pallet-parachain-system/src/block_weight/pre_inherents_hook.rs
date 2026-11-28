@@ -37,55 +37,55 @@ where
 	Config: crate::Config,
 	TargetBlockRate: Get<u32>,
 {
-	fn pre_inherents() {
-		if !block_weight_over_target_block_weight::<Config, TargetBlockRate>() {
-			let new_mode = if Config::MultiBlockMigrator::ongoing() {
-				log::debug!(
-					target: LOG_TARGET,
-					"Multi block migrations are still ongoing, allowing the full core.",
-				);
+	fn pre_inherents() { unreachable!() 
 
-				// Inform the node that this block uses the full core.
-				frame_system::Pallet::<Config>::deposit_log(
-					CumulusDigestItem::UseFullCore.to_digest_item(),
-				);
 
-				BlockWeightMode::<Config>::full_core()
-			} else {
-				BlockWeightMode::<Config>::fraction_of_core(None)
-			};
 
-			crate::BlockWeightMode::<Config>::put(new_mode);
 
-			return;
-		}
 
-		let is_first_block_in_core = is_first_block_in_core::<Config>().unwrap_or(false);
 
-		if !is_first_block_in_core {
-			log::error!(
-				target: LOG_TARGET,
-				"Block initialization logic took longer than the target block weight, THIS IS A BUG!!!",
-			);
 
-			// We are already above the allowed maximum and do not want to accept any more
-			// extrinsics.
-			frame_system::Pallet::<Config>::register_extra_weight_unchecked(
-				FULL_CORE_WEIGHT,
-				frame_support::dispatch::DispatchClass::Mandatory,
-			);
-		} else {
-			log::debug!(
-				target: LOG_TARGET,
-				"Block initialization logic took longer than the target block weight, going to use the full core",
-			);
-		}
 
-		crate::BlockWeightMode::<Config>::put(BlockWeightMode::<Config>::full_core());
 
-		// Inform the node that this block uses the full core.
-		frame_system::Pallet::<Config>::deposit_log(
-			CumulusDigestItem::UseFullCore.to_digest_item(),
-		);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

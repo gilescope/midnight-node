@@ -688,75 +688,75 @@ unsafe impl<'a> Send for MaybeUninitSlice<'a> {}
 unsafe impl<'a> Sync for MaybeUninitSlice<'a> {}
 
 impl<'a> MaybeUninitSlice<'a> {
-    pub(crate) fn new(buf: &'a mut [MaybeUninit<u8>]) -> MaybeUninitSlice<'a> {
-        MaybeUninitSlice {
-            vec: libc::iovec {
-                iov_base: buf.as_mut_ptr().cast(),
-                iov_len: buf.len(),
-            },
-            _lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn new(buf: &'a mut [MaybeUninit<u8>]) -> MaybeUninitSlice<'a> { unreachable!() 
 
-    pub(crate) fn as_slice(&self) -> &[MaybeUninit<u8>] {
-        unsafe { slice::from_raw_parts(self.vec.iov_base.cast(), self.vec.iov_len) }
-    }
 
-    pub(crate) fn as_mut_slice(&mut self) -> &mut [MaybeUninit<u8>] {
-        unsafe { slice::from_raw_parts_mut(self.vec.iov_base.cast(), self.vec.iov_len) }
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn as_slice(&self) -> &[MaybeUninit<u8>] { unreachable!() 
+
+}
+
+    pub(crate) fn as_mut_slice(&mut self) -> &mut [MaybeUninit<u8>] { unreachable!() 
+
+}
 }
 
 /// Returns the offset of the `sun_path` member of the passed unix socket address.
-pub(crate) fn offset_of_path(storage: &libc::sockaddr_un) -> usize {
-    let base = storage as *const _ as usize;
-    let path = ptr::addr_of!(storage.sun_path) as usize;
-    path - base
+pub(crate) fn offset_of_path(storage: &libc::sockaddr_un) -> usize { unreachable!() 
+
+
+
 }
 
 #[allow(unsafe_op_in_unsafe_fn)]
-pub(crate) fn unix_sockaddr(path: &Path) -> io::Result<SockAddr> {
-    // SAFETY: a `sockaddr_storage` of all zeros is valid.
-    let mut storage = unsafe { mem::zeroed::<sockaddr_storage>() };
-    let len = {
-        let storage = unsafe { &mut *ptr::addr_of_mut!(storage).cast::<libc::sockaddr_un>() };
+pub(crate) fn unix_sockaddr(path: &Path) -> io::Result<SockAddr> { unreachable!() 
 
-        let bytes = path.as_os_str().as_bytes();
-        let too_long = match bytes.first() {
-            None => false,
-            // linux abstract namespaces aren't null-terminated
-            Some(&0) => bytes.len() > storage.sun_path.len(),
-            Some(_) => bytes.len() >= storage.sun_path.len(),
-        };
-        if too_long {
-            return Err(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "path must be shorter than SUN_LEN",
-            ));
-        }
 
-        storage.sun_family = libc::AF_UNIX as sa_family_t;
-        // SAFETY: `bytes` and `addr.sun_path` are not overlapping and
-        // both point to valid memory.
-        // `storage` was initialized to zero above, so the path is
-        // already NULL terminated.
-        unsafe {
-            ptr::copy_nonoverlapping(
-                bytes.as_ptr(),
-                storage.sun_path.as_mut_ptr().cast(),
-                bytes.len(),
-            );
-        }
 
-        let sun_path_offset = offset_of_path(storage);
-        sun_path_offset
-            + bytes.len()
-            + match bytes.first() {
-                Some(&0) | None => 0,
-                Some(_) => 1,
-            }
-    };
-    Ok(unsafe { SockAddr::new(storage, len as socklen_t) })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Used in `MsgHdr`.
@@ -843,97 +843,97 @@ impl SockAddr {
 
     /// Returns true if this address is an unnamed address from the `AF_UNIX` family (for local
     /// interprocess communication), false otherwise.
-    pub fn is_unnamed(&self) -> bool {
-        self.as_sockaddr_un()
-            .map(|storage| {
-                self.len() == offset_of_path(storage) as _
-                    // On some non-linux platforms a zeroed path is returned for unnamed.
-                    // Abstract addresses only exist on Linux.
-                    // NOTE: although Fuchsia does define `AF_UNIX` it's not actually implemented.
-                    // See https://github.com/rust-lang/socket2/pull/403#discussion_r1123557978
-                    || (cfg!(not(any(target_os = "linux", target_os = "android", target_os = "cygwin")))
-                    && storage.sun_path[0] == 0)
-            })
-            .unwrap_or_default()
-    }
+    pub fn is_unnamed(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the underlying `sockaddr_un` object if this addres is from the `AF_UNIX` family,
     /// otherwise returns `None`.
-    pub(crate) fn as_sockaddr_un(&self) -> Option<&libc::sockaddr_un> {
-        self.is_unix().then(|| {
-            // SAFETY: if unix socket, i.e. the `ss_family` field is `AF_UNIX` then storage must be
-            // a `sockaddr_un`.
-            unsafe { &*self.as_ptr().cast::<libc::sockaddr_un>() }
-        })
-    }
+    pub(crate) fn as_sockaddr_un(&self) -> Option<&libc::sockaddr_un> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the length of the path bytes of the address, not including the terminating or initial
     /// (for abstract names) null byte.
     ///
     /// Should not be called on unnamed addresses.
-    fn path_len(&self, storage: &libc::sockaddr_un) -> usize {
-        debug_assert!(!self.is_unnamed());
-        self.len() as usize - offset_of_path(storage) - 1
-    }
+    fn path_len(&self, storage: &libc::sockaddr_un) -> usize { unreachable!() 
+
+
+}
 
     /// Get a u8 slice for the bytes of the pathname or abstract name.
     ///
     /// Should not be called on unnamed addresses.
-    fn path_bytes(&self, storage: &libc::sockaddr_un, abstract_name: bool) -> &[u8] {
-        debug_assert!(!self.is_unnamed());
-        // SAFETY: the pointed objects of type `i8` have the same memory layout as `u8`. The path is
-        // the last field in the storage and so its length is equal to
-        //          TOTAL_LENGTH - OFFSET_OF_PATH -1
-        // Where the 1 is either a terminating null if we have a pathname address, or the initial
-        // null byte, if it's an abstract name address. In the latter case, the path bytes start
-        // after the initial null byte, hence the `offset`.
-        // There is no safe way to convert a `&[i8]` to `&[u8]`
-        unsafe {
-            slice::from_raw_parts(
-                (storage.sun_path.as_ptr() as *const u8).offset(abstract_name as isize),
-                self.path_len(storage),
-            )
-        }
-    }
+    fn path_bytes(&self, storage: &libc::sockaddr_un, abstract_name: bool) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns this address as Unix `SocketAddr` if it is an `AF_UNIX` pathname
     /// address, otherwise returns `None`.
-    pub fn as_unix(&self) -> Option<std::os::unix::net::SocketAddr> {
-        let path = self.as_pathname()?;
-        // SAFETY: we can represent this as a valid pathname, then so can the
-        // standard library.
-        Some(std::os::unix::net::SocketAddr::from_pathname(path).unwrap())
-    }
+    pub fn as_unix(&self) -> Option<std::os::unix::net::SocketAddr> { unreachable!() 
+
+
+
+
+}
 
     /// Returns this address as a `Path` reference if it is an `AF_UNIX`
     /// pathname address, otherwise returns `None`.
-    pub fn as_pathname(&self) -> Option<&Path> {
-        self.as_sockaddr_un().and_then(|storage| {
-            (self.len() > offset_of_path(storage) as _ && storage.sun_path[0] != 0).then(|| {
-                let path_slice = self.path_bytes(storage, false);
-                Path::new::<OsStr>(OsStrExt::from_bytes(path_slice))
-            })
-        })
-    }
+    pub fn as_pathname(&self) -> Option<&Path> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns this address as a slice of bytes representing an abstract address if it is an
     /// `AF_UNIX` abstract address, otherwise returns `None`.
     ///
     /// Abstract addresses are a Linux extension, so this method returns `None` on all non-Linux
     /// platforms.
-    pub fn as_abstract_namespace(&self) -> Option<&[u8]> {
-        // NOTE: although Fuchsia does define `AF_UNIX` it's not actually implemented.
-        // See https://github.com/rust-lang/socket2/pull/403#discussion_r1123557978
-        #[cfg(any(target_os = "linux", target_os = "android", target_os = "cygwin"))]
-        {
-            self.as_sockaddr_un().and_then(|storage| {
-                (self.len() > offset_of_path(storage) as _ && storage.sun_path[0] == 0)
-                    .then(|| self.path_bytes(storage, true))
-            })
-        }
-        #[cfg(not(any(target_os = "linux", target_os = "android", target_os = "cygwin")))]
-        None
-    }
+    pub fn as_abstract_namespace(&self) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) type Socket = c_int;
@@ -969,71 +969,71 @@ pub(crate) fn connect(fd: Socket, addr: &SockAddr) -> io::Result<()> {
     syscall!(connect(fd, addr.as_ptr(), addr.len())).map(|_| ())
 }
 
-pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> {
-    let start = Instant::now();
+pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> { unreachable!() 
 
-    let mut pollfd = libc::pollfd {
-        fd: socket.as_raw(),
-        events: libc::POLLIN | libc::POLLOUT,
-        revents: 0,
-    };
 
-    loop {
-        let elapsed = start.elapsed();
-        if elapsed >= timeout {
-            return Err(io::ErrorKind::TimedOut.into());
-        }
 
-        let timeout = (timeout - elapsed).as_millis();
-        let timeout = timeout.clamp(1, c_int::MAX as u128) as c_int;
 
-        match syscall!(poll(&mut pollfd, 1, timeout)) {
-            Ok(0) => return Err(io::ErrorKind::TimedOut.into()),
-            Ok(_) => {
-                // Error or hang up indicates an error (or failure to connect).
-                if (pollfd.revents & libc::POLLHUP) != 0 || (pollfd.revents & libc::POLLERR) != 0 {
-                    match socket.take_error() {
-                        Ok(Some(err)) | Err(err) => return Err(err),
-                        Ok(None) => {
-                            return Err(io::Error::new(
-                                io::ErrorKind::Other,
-                                "no error set after POLLHUP",
-                            ))
-                        }
-                    }
-                }
-                return Ok(());
-            }
-            // Got interrupted, try again.
-            Err(ref err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            Err(err) => return Err(err),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn listen(fd: Socket, backlog: c_int) -> io::Result<()> {
     syscall!(listen(fd, backlog)).map(|_| ())
 }
 
-pub(crate) fn accept(fd: Socket) -> io::Result<(Socket, SockAddr)> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(accept(fd, storage.cast(), len))) }
+pub(crate) fn accept(fd: Socket) -> io::Result<(Socket, SockAddr)> { unreachable!() 
+
+
 }
 
-pub(crate) fn getsockname(fd: Socket) -> io::Result<SockAddr> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(getsockname(fd, storage.cast(), len))) }
-        .map(|(_, addr)| addr)
+pub(crate) fn getsockname(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
 }
 
-pub(crate) fn getpeername(fd: Socket) -> io::Result<SockAddr> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(getpeername(fd, storage.cast(), len))) }
-        .map(|(_, addr)| addr)
+pub(crate) fn getpeername(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
 }
 
-pub(crate) fn try_clone(fd: Socket) -> io::Result<Socket> {
-    syscall!(fcntl(fd, libc::F_DUPFD_CLOEXEC, 0))
+pub(crate) fn try_clone(fd: Socket) -> io::Result<Socket> { unreachable!() 
+
 }
 
 #[cfg(all(feature = "all", unix, not(target_os = "vita")))]
@@ -1070,53 +1070,53 @@ pub(crate) fn set_nonblocking(fd: Socket, nonblocking: bool) -> io::Result<()> {
     }
 }
 
-pub(crate) fn shutdown(fd: Socket, how: Shutdown) -> io::Result<()> {
-    let how = match how {
-        Shutdown::Write => libc::SHUT_WR,
-        Shutdown::Read => libc::SHUT_RD,
-        Shutdown::Both => libc::SHUT_RDWR,
-    };
-    syscall!(shutdown(fd, how)).map(|_| ())
+pub(crate) fn shutdown(fd: Socket, how: Shutdown) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
-pub(crate) fn recv(fd: Socket, buf: &mut [MaybeUninit<u8>], flags: c_int) -> io::Result<usize> {
-    syscall!(recv(
-        fd,
-        buf.as_mut_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-    ))
-    .map(|n| n as usize)
+pub(crate) fn recv(fd: Socket, buf: &mut [MaybeUninit<u8>], flags: c_int) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub(crate) fn recv_from(
     fd: Socket,
     buf: &mut [MaybeUninit<u8>],
     flags: c_int,
-) -> io::Result<(usize, SockAddr)> {
-    // Safety: `recvfrom` initialises the `SockAddr` for us.
-    unsafe {
-        SockAddr::try_init(|addr, addrlen| {
-            syscall!(recvfrom(
-                fd,
-                buf.as_mut_ptr().cast(),
-                min(buf.len(), MAX_BUF_LEN),
-                flags,
-                addr.cast(),
-                addrlen
-            ))
-            .map(|n| n as usize)
-        })
-    }
+) -> io::Result<(usize, SockAddr)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn peek_sender(fd: Socket) -> io::Result<SockAddr> {
-    // Unix-like platforms simply truncate the returned data, so this implementation is trivial.
-    // However, for Windows this requires suppressing the `WSAEMSGSIZE` error,
-    // so that requires a different approach.
-    // NOTE: macOS does not populate `sockaddr` if you pass a zero-sized buffer.
-    let (_, sender) = recv_from(fd, &mut [MaybeUninit::uninit(); 8], MSG_PEEK)?;
-    Ok(sender)
+pub(crate) fn peek_sender(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -1161,14 +1161,14 @@ pub(crate) fn recvmsg(
     syscall!(recvmsg(fd, &mut msg.inner, flags)).map(|n| n as usize)
 }
 
-pub(crate) fn send(fd: Socket, buf: &[u8], flags: c_int) -> io::Result<usize> {
-    syscall!(send(
-        fd,
-        buf.as_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-    ))
-    .map(|n| n as usize)
+pub(crate) fn send(fd: Socket, buf: &[u8], flags: c_int) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -1177,16 +1177,16 @@ pub(crate) fn send_vectored(fd: Socket, bufs: &[IoSlice<'_>], flags: c_int) -> i
     sendmsg(fd, &msg, flags)
 }
 
-pub(crate) fn send_to(fd: Socket, buf: &[u8], addr: &SockAddr, flags: c_int) -> io::Result<usize> {
-    syscall!(sendto(
-        fd,
-        buf.as_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-        addr.as_ptr(),
-        addr.len(),
-    ))
-    .map(|n| n as usize)
+pub(crate) fn send_to(fd: Socket, buf: &[u8], addr: &SockAddr, flags: c_int) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(target_os = "redox"))]
@@ -1206,8 +1206,8 @@ pub(crate) fn sendmsg(fd: Socket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> io:
 }
 
 /// Wrapper around `getsockopt` to deal with platform specific timeouts.
-pub(crate) fn timeout_opt(fd: Socket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> {
-    unsafe { getsockopt(fd, opt, val).map(from_timeval) }
+pub(crate) fn timeout_opt(fd: Socket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> { unreachable!() 
+
 }
 
 const fn from_timeval(duration: libc::timeval) -> Option<Duration> {
@@ -1226,24 +1226,24 @@ pub(crate) fn set_timeout_opt(
     opt: c_int,
     val: c_int,
     duration: Option<Duration>,
-) -> io::Result<()> {
-    let duration = into_timeval(duration);
-    unsafe { setsockopt(fd, opt, val, duration) }
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
-fn into_timeval(duration: Option<Duration>) -> libc::timeval {
-    match duration {
-        // https://github.com/rust-lang/libc/issues/1848
-        #[cfg_attr(target_env = "musl", allow(deprecated))]
-        Some(duration) => libc::timeval {
-            tv_sec: min(duration.as_secs(), libc::time_t::MAX as u64) as libc::time_t,
-            tv_usec: duration.subsec_micros() as libc::suseconds_t,
-        },
-        None => libc::timeval {
-            tv_sec: 0,
-            tv_usec: 0,
-        },
-    }
+fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(
@@ -1265,53 +1265,53 @@ pub(crate) fn keepalive_time(fd: Socket) -> io::Result<Duration> {
 }
 
 #[allow(unused_variables)]
-pub(crate) fn set_tcp_keepalive(fd: Socket, keepalive: &TcpKeepalive) -> io::Result<()> {
-    #[cfg(not(any(
-        target_os = "haiku",
-        target_os = "openbsd",
-        target_os = "nto",
-        target_os = "vita"
-    )))]
-    if let Some(time) = keepalive.time {
-        let secs = into_secs(time);
-        unsafe { setsockopt(fd, libc::IPPROTO_TCP, KEEPALIVE_TIME, secs)? }
-    }
+pub(crate) fn set_tcp_keepalive(fd: Socket, keepalive: &TcpKeepalive) -> io::Result<()> { unreachable!() 
 
-    #[cfg(any(
-        target_os = "aix",
-        target_os = "android",
-        target_os = "dragonfly",
-        target_os = "freebsd",
-        target_os = "fuchsia",
-        target_os = "hurd",
-        target_os = "illumos",
-        target_os = "ios",
-        target_os = "visionos",
-        target_os = "linux",
-        target_os = "macos",
-        target_os = "netbsd",
-        target_os = "tvos",
-        target_os = "watchos",
-        target_os = "cygwin",
-    ))]
-    {
-        if let Some(interval) = keepalive.interval {
-            let secs = into_secs(interval);
-            unsafe { setsockopt(fd, libc::IPPROTO_TCP, libc::TCP_KEEPINTVL, secs)? }
-        }
 
-        if let Some(retries) = keepalive.retries {
-            unsafe { setsockopt(fd, libc::IPPROTO_TCP, libc::TCP_KEEPCNT, retries as c_int)? }
-        }
-    }
 
-    #[cfg(target_os = "nto")]
-    if let Some(time) = keepalive.time {
-        let secs = into_timeval(Some(time));
-        unsafe { setsockopt(fd, libc::IPPROTO_TCP, KEEPALIVE_TIME, secs)? }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(
@@ -1357,21 +1357,21 @@ fn fcntl_remove(fd: Socket, get_cmd: c_int, set_cmd: c_int, flag: c_int) -> io::
 }
 
 /// Caller must ensure `T` is the correct type for `opt` and `val`.
-pub(crate) unsafe fn getsockopt<T>(fd: Socket, opt: c_int, val: c_int) -> io::Result<T> {
-    let mut payload: MaybeUninit<T> = MaybeUninit::uninit();
-    let mut len = size_of::<T>() as libc::socklen_t;
-    syscall!(getsockopt(
-        fd,
-        opt,
-        val,
-        payload.as_mut_ptr().cast(),
-        &mut len,
-    ))
-    .map(|_| {
-        debug_assert_eq!(len as usize, size_of::<T>());
-        // Safety: `getsockopt` initialised `payload` for us.
-        payload.assume_init()
-    })
+pub(crate) unsafe fn getsockopt<T>(fd: Socket, opt: c_int, val: c_int) -> io::Result<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Caller must ensure `T` is the correct type for `opt` and `val`.
@@ -1401,8 +1401,8 @@ pub(crate) const fn to_in_addr(addr: &Ipv4Addr) -> in_addr {
     }
 }
 
-pub(crate) fn from_in_addr(in_addr: in_addr) -> Ipv4Addr {
-    Ipv4Addr::from(in_addr.s_addr.to_ne_bytes())
+pub(crate) fn from_in_addr(in_addr: in_addr) -> Ipv4Addr { unreachable!() 
+
 }
 
 pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
@@ -1411,8 +1411,8 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
     }
 }
 
-pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr {
-    Ipv6Addr::from(addr.s6_addr)
+pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr { unreachable!() 
+
 }
 
 #[cfg(not(any(

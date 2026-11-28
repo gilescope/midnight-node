@@ -9,64 +9,64 @@ where
 {
     type Error = T::Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Option<T>, Self::Error> {
-        if reader.is_finished() {
-            return Ok(None);
-        }
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Option<T>, Self::Error> { unreachable!() 
 
-        if T::can_decode(Tag::peek(reader)?) {
-            return T::decode(reader).map(Some);
-        }
 
-        Ok(None)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DerOrd for Option<T>
 where
     T: DerOrd,
 {
-    fn der_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        match (self, other) {
-            (Some(a), Some(b)) => a.der_cmp(b),
-            (Some(_), None) => Ok(Ordering::Greater),
-            (None, Some(_)) => Ok(Ordering::Less),
-            // Both absent: neither contributes any octets.
-            (None, None) => Ok(Ordering::Equal),
-        }
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Encode for Option<T>
 where
     T: Encode,
 {
-    fn encoded_len(&self) -> Result<Length, Error> {
-        (&self).encoded_len()
-    }
+    fn encoded_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        (&self).encode(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T> Encode for &Option<T>
 where
     T: Encode,
 {
-    fn encoded_len(&self) -> Result<Length, Error> {
-        match self {
-            Some(encodable) => encodable.encoded_len(),
-            None => Ok(0u8.into()),
-        }
-    }
+    fn encoded_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        match self {
-            Some(encodable) => encodable.encode(writer),
-            None => Ok(()),
-        }
-    }
+
+
+
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

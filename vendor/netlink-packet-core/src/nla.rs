@@ -77,9 +77,9 @@ impl<T: AsRef<[u8]>> NlaBuffer<T> {
     }
 
     /// Return a reference to the underlying buffer
-    pub fn inner(&mut self) -> &T {
-        &self.buffer
-    }
+    pub fn inner(&mut self) -> &T { unreachable!() 
+
+}
 
     /// Return a mutable reference to the underlying buffer
     pub fn inner_mut(&mut self) -> &mut T {
@@ -170,9 +170,9 @@ pub struct DefaultNla {
 }
 
 impl DefaultNla {
-    pub fn new(kind: u16, value: Vec<u8>) -> Self {
-        Self { kind, value }
-    }
+    pub fn new(kind: u16, value: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl Nla for DefaultNla {

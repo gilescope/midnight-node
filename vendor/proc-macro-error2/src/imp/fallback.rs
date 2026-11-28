@@ -6,13 +6,13 @@ use crate::{
 };
 use std::cell::RefCell;
 
-pub fn abort_if_dirty() {
-    check_correctness();
-    ERR_STORAGE.with(|storage| {
-        if !storage.borrow().is_empty() {
-            abort_now()
-        }
-    });
+pub fn abort_if_dirty() { unreachable!() 
+
+
+
+
+
+
 }
 
 pub(crate) fn cleanup() -> Vec<Diagnostic> {

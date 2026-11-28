@@ -54,45 +54,45 @@ pub(crate) enum Content<'de> {
 
 impl Content<'_> {
     #[cold]
-    fn unexpected<'a>(&'a self, buf: &'a mut [u8; 58]) -> Unexpected<'a> {
-        match *self {
-            Content::Bool(b) => Unexpected::Bool(b),
-            Content::U8(n) => Unexpected::Unsigned(u64::from(n)),
-            Content::U16(n) => Unexpected::Unsigned(u64::from(n)),
-            Content::U32(n) => Unexpected::Unsigned(u64::from(n)),
-            Content::U64(n) => Unexpected::Unsigned(n),
-            Content::U128(n) => get_unexpected_u128(n, buf),
-            Content::I8(n) => Unexpected::Signed(i64::from(n)),
-            Content::I16(n) => Unexpected::Signed(i64::from(n)),
-            Content::I32(n) => Unexpected::Signed(i64::from(n)),
-            Content::I64(n) => Unexpected::Signed(n),
-            Content::I128(n) => get_unexpected_i128(n, buf),
-            Content::F32(f) => Unexpected::Float(f64::from(f)),
-            Content::F64(f) => Unexpected::Float(f),
-            Content::Char(c) => Unexpected::Char(c),
-            Content::String(ref s) => Unexpected::Str(s),
-            Content::Str(s) => Unexpected::Str(s),
-            Content::ByteBuf(ref b) => Unexpected::Bytes(b),
-            Content::Bytes(b) => Unexpected::Bytes(b),
-            Content::None | Content::Some(_) => Unexpected::Option,
-            Content::Unit => Unexpected::Unit,
-            Content::Newtype(_) => Unexpected::NewtypeStruct,
-            Content::Seq(_) => Unexpected::Seq,
-            Content::Map(_) => Unexpected::Map,
-        }
-    }
+    fn unexpected<'a>(&'a self, buf: &'a mut [u8; 58]) -> Unexpected<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Content<'de> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // Untagged and internally tagged enums are only supported in
-        // self-describing formats.
-        let visitor = ContentVisitor { value: PhantomData };
-        deserializer.deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct ContentVisitor<'de> {
@@ -102,208 +102,208 @@ struct ContentVisitor<'de> {
 impl<'de> Visitor<'de> for ContentVisitor<'de> {
     type Value = Content<'de>;
 
-    fn expecting(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.write_str("any value")
-    }
+    fn expecting(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_bool<F>(self, value: bool) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::Bool(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i8<F>(self, value: i8) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::I8(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i16<F>(self, value: i16) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::I16(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i32<F>(self, value: i32) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::I32(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i64<F>(self, value: i64) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::I64(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i128<F>(self, value: i128) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::I128(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u8<F>(self, value: u8) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::U8(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u16<F>(self, value: u16) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::U16(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u32<F>(self, value: u32) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::U32(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u64<F>(self, value: u64) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::U64(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u128<F>(self, value: u128) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::U128(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f32<F>(self, value: f32) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::F32(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f64<F>(self, value: f64) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::F64(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_char<F>(self, value: char) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::Char(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<F>(self, value: &str) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::String(value.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_borrowed_str<F>(self, value: &'de str) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::Str(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<F>(self, value: String) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::String(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_bytes<F>(self, value: &[u8]) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::ByteBuf(value.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_borrowed_bytes<F>(self, value: &'de [u8]) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::Bytes(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_byte_buf<F>(self, value: Vec<u8>) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::ByteBuf(value))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_unit<F>(self) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::Unit)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_none<F>(self) -> Result<Self::Value, F>
     where
         F: DeError,
-    {
-        Ok(Content::None)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(|v| Content::Some(Box::new(v)))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(|v| Content::Newtype(Box::new(v)))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_seq<V>(self, mut visitor: V) -> Result<Self::Value, V::Error>
     where
         V: SeqAccess<'de>,
-    {
-        let mut vec = utils::vec_with_capacity_cautious(visitor.size_hint());
-        while let Some(e) = visitor.next_element()? {
-            vec.push(e);
-        }
-        Ok(Content::Seq(vec))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_map<V>(self, mut visitor: V) -> Result<Self::Value, V::Error>
     where
         V: MapAccess<'de>,
-    {
-        let mut vec = utils::vec_with_capacity_cautious(visitor.size_hint());
-        while let Some(kv) = visitor.next_entry()? {
-            vec.push(kv);
-        }
-        Ok(Content::Map(vec))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_enum<V>(self, _visitor: V) -> Result<Self::Value, V::Error>
     where
         V: EnumAccess<'de>,
-    {
-        Err(DeError::custom(
-            "untagged and internally tagged enums do not support enum input",
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 pub(crate) struct ContentDeserializer<'de, E> {
@@ -317,50 +317,50 @@ where
     E: DeError,
 {
     #[cold]
-    fn invalid_type(self, exp: &dyn Expected) -> E {
-        let mut buf = [0; 58];
-        DeError::invalid_type(self.content.unexpected(&mut buf), exp)
-    }
+    fn invalid_type(self, exp: &dyn Expected) -> E { unreachable!() 
+
+
+}
 
     fn deserialize_integer<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::F32(v) => visitor.visit_f32(v),
-            Content::F64(v) => visitor.visit_f64(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn visit_content_seq<'de, V, E>(
@@ -371,14 +371,14 @@ fn visit_content_seq<'de, V, E>(
 where
     V: Visitor<'de>,
     E: DeError,
-{
-    let seq = content
-        .into_iter()
-        .map(|x| ContentDeserializer::new(x, is_human_readable));
-    let mut seq_visitor = serde_core::de::value::SeqDeserializer::new(seq);
-    let value = visitor.visit_seq(&mut seq_visitor)?;
-    seq_visitor.end()?;
-    Ok(value)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 fn visit_content_map<'de, V, E>(
@@ -389,17 +389,17 @@ fn visit_content_map<'de, V, E>(
 where
     V: Visitor<'de>,
     E: DeError,
-{
-    let map = content.into_iter().map(|(k, v)| {
-        (
-            ContentDeserializer::new(k, is_human_readable),
-            ContentDeserializer::new(v, is_human_readable),
-        )
-    });
-    let mut map_visitor = serde_core::de::value::MapDeserializer::new(map);
-    let value = visitor.visit_map(&mut map_visitor)?;
-    map_visitor.end()?;
-    Ok(value)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Used when deserializing an internally tagged enum because the content
@@ -411,227 +411,227 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Bool(v) => visitor.visit_bool(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            Content::F32(v) => visitor.visit_f32(v),
-            Content::F64(v) => visitor.visit_f64(v),
-            Content::Char(v) => visitor.visit_char(v),
-            Content::String(v) => visitor.visit_string(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(v) => visitor.visit_byte_buf(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::Unit => visitor.visit_unit(),
-            Content::None => visitor.visit_none(),
-            Content::Some(v) => {
-                visitor.visit_some(ContentDeserializer::new(*v, self.is_human_readable))
-            }
-            Content::Newtype(v) => {
-                visitor.visit_newtype_struct(ContentDeserializer::new(*v, self.is_human_readable))
-            }
-            Content::Seq(v) => visit_content_seq(v, visitor, self.is_human_readable),
-            Content::Map(v) => visit_content_map(v, visitor, self.is_human_readable),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Bool(v) => visitor.visit_bool(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_float(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_float(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Char(v) => visitor.visit_char(v),
-            Content::String(v) => visitor.visit_string(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_string(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::String(v) => visitor.visit_string(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(v) => visitor.visit_byte_buf(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_byte_buf(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::String(v) => visitor.visit_string(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(v) => visitor.visit_byte_buf(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::Seq(v) => visit_content_seq(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::None => visitor.visit_none(),
-            Content::Some(v) => {
-                visitor.visit_some(ContentDeserializer::new(*v, self.is_human_readable))
-            }
-            Content::Unit => visitor.visit_unit(),
-            _ => visitor.visit_some(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Unit => visitor.visit_unit(),
+    { unreachable!() 
 
-            // Allow deserializing newtype variant containing unit.
-            //
-            //     #[derive(Deserialize)]
-            //     #[serde(tag = "result")]
-            //     enum Response<T> {
-            //         Success(T),
-            //     }
-            //
-            // We want {"result":"Success"} to deserialize into Response<()>.
-            Content::Map(ref v) if v.is_empty() => visitor.visit_unit(),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -640,56 +640,56 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            // As a special case, allow deserializing untagged newtype
-            // variant containing unit struct.
-            //
-            //     #[derive(Deserialize)]
-            //     struct Info;
-            //
-            //     #[derive(Deserialize)]
-            //     #[serde(tag = "topic")]
-            //     enum Message {
-            //         Info(Info),
-            //     }
-            //
-            // We want {"topic":"Info"} to deserialize even though
-            // ordinarily unit structs do not deserialize from empty map/seq.
-            Content::Map(ref v) if v.is_empty() => visitor.visit_unit(),
-            Content::Seq(ref v) if v.is_empty() => visitor.visit_unit(),
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(self, _name: &str, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Newtype(v) => {
-                visitor.visit_newtype_struct(ContentDeserializer::new(*v, self.is_human_readable))
-            }
-            _ => visitor.visit_newtype_struct(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Seq(v) => visit_content_seq(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, _len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -699,19 +699,19 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Map(v) => visit_content_map(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -721,13 +721,13 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::Seq(v) => visit_content_seq(v, visitor, self.is_human_readable),
-            Content::Map(v) => visit_content_map(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -737,78 +737,78 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let (variant, value) = match self.content {
-            Content::Map(value) => {
-                let mut iter = value.into_iter();
-                let (variant, value) = match iter.next() {
-                    Some(v) => v,
-                    None => {
-                        return Err(DeError::invalid_value(
-                            Unexpected::Map,
-                            &"map with a single key",
-                        ));
-                    }
-                };
-                // enums are encoded in json as maps with a single key:value pair
-                if iter.next().is_some() {
-                    return Err(DeError::invalid_value(
-                        Unexpected::Map,
-                        &"map with a single key",
-                    ));
-                }
-                (variant, Some(value))
-            }
-            s @ Content::String(_) | s @ Content::Str(_) => (s, None),
-            other => {
-                let mut buf = [0; 58];
-                return Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"string or map",
-                ));
-            }
-        };
+    { unreachable!() 
 
-        visitor.visit_enum(EnumDeserializer::new(
-            variant,
-            value,
-            self.is_human_readable,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.content {
-            Content::String(v) => visitor.visit_string(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(v) => visitor.visit_byte_buf(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        drop(self);
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'de, E> ContentDeserializer<'de, E> {
     /// private API, don't use
-    pub(crate) fn new(content: Content<'de>, is_human_readable: bool) -> Self {
-        ContentDeserializer {
-            is_human_readable,
-            content,
-            err: PhantomData,
-        }
-    }
+    pub(crate) fn new(content: Content<'de>, is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct EnumDeserializer<'de, E>
@@ -829,14 +829,14 @@ where
         variant: Content<'de>,
         value: Option<Content<'de>>,
         is_human_readable: bool,
-    ) -> EnumDeserializer<'de, E> {
-        EnumDeserializer {
-            is_human_readable,
-            variant,
-            value,
-            err: PhantomData,
-        }
-    }
+    ) -> EnumDeserializer<'de, E> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de, E> EnumAccess<'de> for EnumDeserializer<'de, E>
@@ -849,18 +849,18 @@ where
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), E>
     where
         V: DeserializeSeed<'de>,
-    {
-        let visitor = VariantDeserializer {
-            is_human_readable: self.is_human_readable,
-            value: self.value,
-            err: PhantomData,
-        };
-        seed.deserialize(ContentDeserializer::new(
-            self.variant,
-            self.is_human_readable,
-        ))
-        .map(|v| (v, visitor))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct VariantDeserializer<'de, E>
@@ -878,52 +878,52 @@ where
 {
     type Error = E;
 
-    fn unit_variant(self) -> Result<(), E> {
-        match self.value {
-            Some(value) => {
-                Deserialize::deserialize(ContentDeserializer::new(value, self.is_human_readable))
-            }
-            None => Ok(()),
-        }
-    }
+    fn unit_variant(self) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value, E>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value {
-            Some(value) => {
-                seed.deserialize(ContentDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"newtype variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Content::Seq(v)) => Deserializer::deserialize_any(
-                SeqDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(other) => {
-                let mut buf = [0; 58];
-                Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"tuple variant",
-                ))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"tuple variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -932,29 +932,29 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Content::Map(v)) => Deserializer::deserialize_any(
-                MapDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(Content::Seq(v)) => Deserializer::deserialize_any(
-                SeqDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(other) => {
-                let mut buf = [0; 58];
-                Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"struct variant",
-                ))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"struct variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SeqDeserializer<'de, E>
@@ -970,13 +970,13 @@ impl<'de, E> SeqDeserializer<'de, E>
 where
     E: DeError,
 {
-    fn new(vec: Vec<Content<'de>>, is_human_readable: bool) -> Self {
-        SeqDeserializer {
-            is_human_readable,
-            iter: vec.into_iter(),
-            err: PhantomData,
-        }
-    }
+    fn new(vec: Vec<Content<'de>>, is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de, E> Deserializer<'de> for SeqDeserializer<'de, E>
@@ -986,28 +986,28 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_any<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let len = self.iter.len();
-        if len == 0 {
-            visitor.visit_unit()
-        } else {
-            let ret = visitor.visit_seq(&mut self)?;
-            let remaining = self.iter.len();
-            if remaining == 0 {
-                Ok(ret)
-            } else {
-                Err(DeError::invalid_length(len, &"fewer elements in array"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1025,18 +1025,18 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some(value) => seed
-                .deserialize(ContentDeserializer::new(value, self.is_human_readable))
-                .map(Some),
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint_from_bounds(&self.iter)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 struct MapDeserializer<'de, E>
@@ -1053,14 +1053,14 @@ impl<'de, E> MapDeserializer<'de, E>
 where
     E: DeError,
 {
-    fn new(map: Vec<(Content<'de>, Content<'de>)>, is_human_readable: bool) -> Self {
-        MapDeserializer {
-            is_human_readable,
-            iter: map.into_iter(),
-            value: None,
-            err: PhantomData,
-        }
-    }
+    fn new(map: Vec<(Content<'de>, Content<'de>)>, is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de, E> MapAccess<'de> for MapDeserializer<'de, E>
@@ -1072,32 +1072,32 @@ where
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some((key, value)) => {
-                self.value = Some(value);
-                seed.deserialize(ContentDeserializer::new(key, self.is_human_readable))
-                    .map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value.take() {
-            Some(value) => {
-                seed.deserialize(ContentDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::custom("value is missing")),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint_from_bounds(&self.iter)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'de, E> Deserializer<'de> for MapDeserializer<'de, E>
@@ -1107,17 +1107,17 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_map(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1138,50 +1138,50 @@ where
     E: DeError,
 {
     #[cold]
-    fn invalid_type(self, exp: &dyn Expected) -> E {
-        let mut buf = [0; 58];
-        DeError::invalid_type(self.content.unexpected(&mut buf), exp)
-    }
+    fn invalid_type(self, exp: &dyn Expected) -> E { unreachable!() 
+
+
+}
 
     fn deserialize_integer<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::F32(v) => visitor.visit_f32(v),
-            Content::F64(v) => visitor.visit_f64(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn visit_content_seq_ref<'a, 'de, V, E>(
@@ -1192,14 +1192,14 @@ fn visit_content_seq_ref<'a, 'de, V, E>(
 where
     V: Visitor<'de>,
     E: DeError,
-{
-    let seq = content
-        .iter()
-        .map(|x| ContentRefDeserializer::new(x, is_human_readable));
-    let mut seq_visitor = serde_core::de::value::SeqDeserializer::new(seq);
-    let value = visitor.visit_seq(&mut seq_visitor)?;
-    seq_visitor.end()?;
-    Ok(value)
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 fn visit_content_map_ref<'a, 'de, V, E>(
@@ -1210,17 +1210,17 @@ fn visit_content_map_ref<'a, 'de, V, E>(
 where
     V: Visitor<'de>,
     E: DeError,
-{
-    let map = content.iter().map(|(k, v)| {
-        (
-            ContentRefDeserializer::new(k, is_human_readable),
-            ContentRefDeserializer::new(v, is_human_readable),
-        )
-    });
-    let mut map_visitor = serde_core::de::value::MapDeserializer::new(map);
-    let value = visitor.visit_map(&mut map_visitor)?;
-    map_visitor.end()?;
-    Ok(value)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Used when deserializing an untagged enum because the content may need
@@ -1232,216 +1232,216 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Bool(v) => visitor.visit_bool(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U16(v) => visitor.visit_u16(v),
-            Content::U32(v) => visitor.visit_u32(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            Content::U128(v) => visitor.visit_u128(v),
-            Content::I8(v) => visitor.visit_i8(v),
-            Content::I16(v) => visitor.visit_i16(v),
-            Content::I32(v) => visitor.visit_i32(v),
-            Content::I64(v) => visitor.visit_i64(v),
-            Content::I128(v) => visitor.visit_i128(v),
-            Content::F32(v) => visitor.visit_f32(v),
-            Content::F64(v) => visitor.visit_f64(v),
-            Content::Char(v) => visitor.visit_char(v),
-            Content::String(ref v) => visitor.visit_str(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(ref v) => visitor.visit_bytes(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::Unit => visitor.visit_unit(),
-            Content::None => visitor.visit_none(),
-            Content::Some(ref v) => {
-                visitor.visit_some(ContentRefDeserializer::new(v, self.is_human_readable))
-            }
-            Content::Newtype(ref v) => {
-                visitor.visit_newtype_struct(ContentRefDeserializer::new(v, self.is_human_readable))
-            }
-            Content::Seq(ref v) => visit_content_seq_ref(v, visitor, self.is_human_readable),
-            Content::Map(ref v) => visit_content_map_ref(v, visitor, self.is_human_readable),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Bool(v) => visitor.visit_bool(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_integer(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_float(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_float(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Char(v) => visitor.visit_char(v),
-            Content::String(ref v) => visitor.visit_str(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::String(ref v) => visitor.visit_str(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(ref v) => visitor.visit_bytes(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::String(ref v) => visitor.visit_str(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(ref v) => visitor.visit_bytes(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::Seq(ref v) => visit_content_seq_ref(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_bytes(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::None => visitor.visit_none(),
-            Content::Some(ref v) => {
-                visitor.visit_some(ContentRefDeserializer::new(v, self.is_human_readable))
-            }
-            Content::Unit => visitor.visit_unit(),
-            _ => visitor.visit_some(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Unit => visitor.visit_unit(),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -1450,38 +1450,38 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(self, _name: &str, visitor: V) -> Result<V::Value, E>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Newtype(ref v) => {
-                visitor.visit_newtype_struct(ContentRefDeserializer::new(v, self.is_human_readable))
-            }
-            _ => visitor.visit_newtype_struct(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Seq(ref v) => visit_content_seq_ref(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, _len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -1491,19 +1491,19 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Map(ref v) => visit_content_map_ref(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -1513,13 +1513,13 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::Seq(ref v) => visit_content_seq_ref(v, visitor, self.is_human_readable),
-            Content::Map(ref v) => visit_content_map_ref(v, visitor, self.is_human_readable),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -1529,78 +1529,78 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let (variant, value) = match *self.content {
-            Content::Map(ref value) => {
-                let mut iter = value.iter();
-                let (variant, value) = match iter.next() {
-                    Some(v) => v,
-                    None => {
-                        return Err(DeError::invalid_value(
-                            Unexpected::Map,
-                            &"map with a single key",
-                        ));
-                    }
-                };
-                // enums are encoded in json as maps with a single key:value pair
-                if iter.next().is_some() {
-                    return Err(DeError::invalid_value(
-                        Unexpected::Map,
-                        &"map with a single key",
-                    ));
-                }
-                (variant, Some(value))
-            }
-            ref s @ Content::String(_) | ref s @ Content::Str(_) => (s, None),
-            ref other => {
-                let mut buf = [0; 58];
-                return Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"string or map",
-                ));
-            }
-        };
+    { unreachable!() 
 
-        visitor.visit_enum(EnumRefDeserializer {
-            is_human_readable: self.is_human_readable,
-            variant,
-            value,
-            err: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match *self.content {
-            Content::String(ref v) => visitor.visit_str(v),
-            Content::Str(v) => visitor.visit_borrowed_str(v),
-            Content::ByteBuf(ref v) => visitor.visit_bytes(v),
-            Content::Bytes(v) => visitor.visit_borrowed_bytes(v),
-            Content::U8(v) => visitor.visit_u8(v),
-            Content::U64(v) => visitor.visit_u64(v),
-            _ => Err(self.invalid_type(&visitor)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, 'de, E> ContentRefDeserializer<'a, 'de, E> {
     /// private API, don't use
-    pub(crate) fn new(content: &'a Content<'de>, is_human_readable: bool) -> Self {
-        ContentRefDeserializer {
-            is_human_readable,
-            content,
-            err: PhantomData,
-        }
-    }
+    pub(crate) fn new(content: &'a Content<'de>, is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct EnumRefDeserializer<'a, 'de, E>
@@ -1623,18 +1623,18 @@ where
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        let visitor = VariantRefDeserializer {
-            is_human_readable: self.is_human_readable,
-            value: self.value,
-            err: PhantomData,
-        };
-        seed.deserialize(ContentRefDeserializer::new(
-            self.variant,
-            self.is_human_readable,
-        ))
-        .map(|v| (v, visitor))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct VariantRefDeserializer<'a, 'de, E>
@@ -1652,52 +1652,52 @@ where
 {
     type Error = E;
 
-    fn unit_variant(self) -> Result<(), E> {
-        match self.value {
-            Some(value) => {
-                Deserialize::deserialize(ContentRefDeserializer::new(value, self.is_human_readable))
-            }
-            None => Ok(()),
-        }
-    }
+    fn unit_variant(self) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value, E>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value {
-            Some(value) => {
-                seed.deserialize(ContentRefDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"newtype variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Content::Seq(v)) => Deserializer::deserialize_any(
-                SeqRefDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(other) => {
-                let mut buf = [0; 58];
-                Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"tuple variant",
-                ))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"tuple variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -1706,29 +1706,29 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match self.value {
-            Some(Content::Map(v)) => Deserializer::deserialize_any(
-                MapRefDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(Content::Seq(v)) => Deserializer::deserialize_any(
-                SeqRefDeserializer::new(v, self.is_human_readable),
-                visitor,
-            ),
-            Some(other) => {
-                let mut buf = [0; 58];
-                Err(DeError::invalid_type(
-                    other.unexpected(&mut buf),
-                    &"struct variant",
-                ))
-            }
-            None => Err(DeError::invalid_type(
-                Unexpected::UnitVariant,
-                &"struct variant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct SeqRefDeserializer<'a, 'de, E>
@@ -1744,13 +1744,13 @@ impl<'a, 'de, E> SeqRefDeserializer<'a, 'de, E>
 where
     E: DeError,
 {
-    fn new(slice: &'a [Content<'de>], is_human_readable: bool) -> Self {
-        SeqRefDeserializer {
-            is_human_readable,
-            iter: slice.iter(),
-            err: PhantomData,
-        }
-    }
+    fn new(slice: &'a [Content<'de>], is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de, E> Deserializer<'de> for SeqRefDeserializer<'_, 'de, E>
@@ -1760,28 +1760,28 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_any<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        let len = self.iter.len();
-        if len == 0 {
-            visitor.visit_unit()
-        } else {
-            let ret = visitor.visit_seq(&mut self)?;
-            let remaining = self.iter.len();
-            if remaining == 0 {
-                Ok(ret)
-            } else {
-                Err(DeError::invalid_length(len, &"fewer elements in array"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1799,18 +1799,18 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some(value) => seed
-                .deserialize(ContentRefDeserializer::new(value, self.is_human_readable))
-                .map(Some),
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint_from_bounds(&self.iter)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 struct MapRefDeserializer<'a, 'de, E>
@@ -1827,14 +1827,14 @@ impl<'a, 'de, E> MapRefDeserializer<'a, 'de, E>
 where
     E: DeError,
 {
-    fn new(map: &'a [(Content<'de>, Content<'de>)], is_human_readable: bool) -> Self {
-        MapRefDeserializer {
-            is_human_readable,
-            iter: map.iter(),
-            value: None,
-            err: PhantomData,
-        }
-    }
+    fn new(map: &'a [(Content<'de>, Content<'de>)], is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de, E> MapAccess<'de> for MapRefDeserializer<'_, 'de, E>
@@ -1846,32 +1846,32 @@ where
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.iter.next() {
-            Some((key, value)) => {
-                self.value = Some(value);
-                seed.deserialize(ContentRefDeserializer::new(key, self.is_human_readable))
-                    .map(Some)
-            }
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.value.take() {
-            Some(value) => {
-                seed.deserialize(ContentRefDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::custom("value is missing")),
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        size_hint_from_bounds(&self.iter)
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'de, E> Deserializer<'de> for MapRefDeserializer<'_, 'de, E>
@@ -1881,17 +1881,17 @@ where
     type Error = E;
 
     #[inline]
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_map(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1906,9 +1906,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'de, E> IntoDeserializer<'de, E> for ContentRefDeserializer<'_, 'de, E>
@@ -1917,9 +1917,9 @@ where
 {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 // Copied from serde, licensed under MIT OR Apache-2.0
@@ -1936,9 +1936,9 @@ impl<'a, 'de, E> FlatMapDeserializer<'a, 'de, E>
 where
     E: DeError,
 {
-    fn deserialize_other<V>() -> Result<V, E> {
-        Err(DeError::custom("can only flatten structs and maps"))
-    }
+    fn deserialize_other<V>() -> Result<V, E> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1965,9 +1965,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -1977,30 +1977,30 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        for entry in self.0 {
-            if let Some((key, value)) = flat_map_take_entry(entry, variants) {
-                return visitor.visit_enum(EnumDeserializer::new(key, Some(value), self.2));
-            }
-        }
+    { unreachable!() 
 
-        Err(DeError::custom(format_args!(
-            "no variant of enum {} found in flattened data",
-            name
-        )))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_map(FlatMapAccess {
-            is_human_readable: self.2,
-            iter: self.0.iter(),
-            pending_content: None,
-            _marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -2010,39 +2010,39 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_map(FlatStructAccess {
-            is_human_readable: self.2,
-            iter: self.0.iter_mut(),
-            pending_content: None,
-            fields,
-            _marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(self, _name: &str, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        match visitor.__private_visit_untagged_option(self) {
-            Ok(value) => Ok(value),
-            Err(()) => Self::deserialize_other(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -2051,16 +2051,16 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_other! {
         deserialize_bool()
@@ -2104,34 +2104,34 @@ where
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        for item in &mut self.iter {
-            // Items in the vector are nulled out when used by a struct.
-            if let Some((ref key, ref content)) = *item {
-                // Do not take(), instead borrow this entry. The internally tagged
-                // enum does its own buffering so we can't tell whether this entry
-                // is going to be consumed. Borrowing here leaves the entry
-                // available for later flattened fields.
-                self.pending_content = Some(content);
-                return seed
-                    .deserialize(ContentRefDeserializer::new(key, self.is_human_readable))
-                    .map(Some);
-            }
-        }
-        Ok(None)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.pending_content.take() {
-            Some(value) => {
-                seed.deserialize(ContentRefDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::custom("value is missing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -2153,29 +2153,29 @@ where
     fn next_key_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        for entry in self.iter.by_ref() {
-            if let Some((key, content)) = flat_map_take_entry(entry, self.fields) {
-                self.pending_content = Some(content);
-                return seed
-                    .deserialize(ContentDeserializer::new(key, self.is_human_readable))
-                    .map(Some);
-            }
-        }
-        Ok(None)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<T>(&mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.pending_content.take() {
-            Some(value) => {
-                seed.deserialize(ContentDeserializer::new(value, self.is_human_readable))
-            }
-            None => Err(DeError::custom("value is missing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Claims one key-value pair from a [`FlatMapDeserializer`]'s field buffer if the
@@ -2184,31 +2184,31 @@ where
 fn flat_map_take_entry<'de>(
     entry: &mut Option<(Content<'de>, Content<'de>)>,
     recognized: &[&str],
-) -> Option<(Content<'de>, Content<'de>)> {
-    // Entries in the FlatMapDeserializer buffer are nulled out as they get
-    // claimed for deserialization. We only use an entry if it is still present
-    // and if the field is one recognized by the current data structure.
-    let is_recognized = match entry {
-        None => false,
-        Some((k, _v)) => content_as_str(k).is_some_and(|name| recognized.contains(&name)),
-    };
+) -> Option<(Content<'de>, Content<'de>)> { unreachable!() 
 
-    if is_recognized {
-        entry.take()
-    } else {
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Copied from serde, licensed under MIT OR Apache-2.0
 // https://github.com/serde-rs/serde/blob/179954784683f35942ac2e1f076e0361b47f8178/serde/src/private/de.rs#L222-L230
 #[cfg(feature = "std")]
-fn content_as_str<'a, 'de>(content: &'a Content<'de>) -> Option<&'a str> {
-    match *content {
-        Content::Str(x) => Some(x),
-        Content::String(ref x) => Some(x),
-        Content::Bytes(x) => str::from_utf8(x).ok(),
-        Content::ByteBuf(ref x) => str::from_utf8(x).ok(),
-        _ => None,
-    }
+fn content_as_str<'a, 'de>(content: &'a Content<'de>) -> Option<&'a str> { unreachable!() 
+
+
+
+
+
+
+
 }

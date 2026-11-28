@@ -5,50 +5,50 @@ use wasm_bindgen::prelude::*;
 pub struct Error(JsValue);
 
 impl std::fmt::Display for Error {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        #[wasm_bindgen]
-        extern "C" {
-            #[wasm_bindgen(js_name = String)]
-            pub fn to_string(value: &JsValue) -> String;
-        }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
 
-        to_string(&self.0).fmt(f)
-    }
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}
 
 impl Error {
     /// Creates a JavaScript `Error` with a given message.
-    pub fn new<T: std::fmt::Display>(msg: T) -> Self {
-        Error(JsError::new(&msg.to_string()).into())
-    }
+    pub fn new<T: std::fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 impl serde::ser::Error for Error {
-    fn custom<T: std::fmt::Display>(msg: T) -> Self {
-        Error::new(msg)
-    }
+    fn custom<T: std::fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 impl serde::de::Error for Error {
-    fn custom<T: std::fmt::Display>(msg: T) -> Self {
-        Error::new(msg)
-    }
+    fn custom<T: std::fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 /// This conversion is needed for `?` to just work when using wasm-bindgen
 /// imports that return JavaScript exceptions as `Result<T, JsValue>`.
 impl From<JsValue> for Error {
-    fn from(error: JsValue) -> Error {
-        Error(error)
-    }
+    fn from(error: JsValue) -> Error { unreachable!() 
+
+}
 }
 
 // This conversion is needed for `?` to just work in wasm-bindgen exports
 // that return `Result<T, JsValue>` to throw JavaScript exceptions.
 impl From<Error> for JsValue {
-    fn from(error: Error) -> JsValue {
-        error.0
-    }
+    fn from(error: Error) -> JsValue { unreachable!() 
+
+}
 }

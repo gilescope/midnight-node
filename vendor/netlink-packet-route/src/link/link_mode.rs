@@ -39,12 +39,12 @@ impl From<LinkMode> for u8 {
 }
 
 impl std::fmt::Display for LinkMode {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Default => write!(f, "DEFAULT"),
-            Self::Dormant => write!(f, "DORMANT"),
-            Self::Testing => write!(f, "TESTING"),
-            Self::Other(d) => write!(f, "UNKNOWN:{d}"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

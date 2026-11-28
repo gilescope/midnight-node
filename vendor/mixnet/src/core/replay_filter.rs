@@ -50,9 +50,9 @@ pub struct ReplayTag {
 }
 
 impl Distribution<ReplayTag> for Standard {
-	fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ReplayTag {
-		ReplayTag { base: rng.gen(), inc: rng.gen() }
-	}
+	fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ReplayTag { unreachable!() 
+
+}
 }
 
 pub struct ReplayFilter {
@@ -62,51 +62,51 @@ pub struct ReplayFilter {
 }
 
 impl ReplayFilter {
-	fn new_with_key(key: [u8; 32]) -> Self {
-		Self { key, words: None }
-	}
+	fn new_with_key(key: [u8; 32]) -> Self { unreachable!() 
 
-	pub fn new(rng: &mut (impl Rng + CryptoRng)) -> Self {
-		let mut key = [0; 32];
-		rng.fill_bytes(&mut key);
-		Self::new_with_key(key)
-	}
+}
 
-	pub fn tag(&self, shared_secret: &SharedSecret) -> ReplayTag {
-		let key: &GenericArray<_, _> = (&self.key).into();
-		let key = key.concat((*shared_secret).into());
-		let h = Blake2bMac::<U8>::new_with_salt_and_personal(&key, b"", b"sphinx-replay-tg")
-			.expect("Key, salt, and personalisation sizes are fixed and small enough");
-		let tag = u64::from_le_bytes(h.finalize().into_bytes().into());
-		ReplayTag { base: tag as u32, inc: (tag >> 32) as u32 }
-	}
+	pub fn new(rng: &mut (impl Rng + CryptoRng)) -> Self { unreachable!() 
 
-	pub fn insert(&mut self, tag: ReplayTag) {
-		let mut i = tag.base;
-		let words = self
-			.words
-			.get_or_insert_with(|| vec![0; NUM_WORDS].try_into().expect("Vec has the right size"));
-		for _ in 0..NUM_TAG_BITS {
-			words[((i as usize) >> 6) % NUM_WORDS] |= 1 << (i & 63);
-			i = i.wrapping_add(tag.inc);
-		}
-	}
 
-	pub fn contains(&self, tag: ReplayTag) -> bool {
-		match &self.words {
-			None => false,
-			Some(words) => {
-				let mut i = tag.base;
-				for _ in 0..NUM_TAG_BITS {
-					if (words[((i as usize) >> 6) % NUM_WORDS] & (1 << (i & 63))) == 0 {
-						return false
-					}
-					i = i.wrapping_add(tag.inc);
-				}
-				true
-			},
-		}
-	}
+
+}
+
+	pub fn tag(&self, shared_secret: &SharedSecret) -> ReplayTag { unreachable!() 
+
+
+
+
+
+
+}
+
+	pub fn insert(&mut self, tag: ReplayTag) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+	pub fn contains(&self, tag: ReplayTag) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

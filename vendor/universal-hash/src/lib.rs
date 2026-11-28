@@ -57,9 +57,9 @@ pub trait UhfBackend: ParBlocksSizeUser {
     /// Returns the number of blocks that should be passed to `Self::proc_block` before
     /// `Self::proc_par_blocks` can be used efficiently. This is always less than
     /// `Self::ParBlocksSize`.
-    fn blocks_needed_to_align(&self) -> usize {
-        0
-    }
+    fn blocks_needed_to_align(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Trait for [`UhfBackend`] users.
@@ -78,37 +78,37 @@ pub trait UniversalHash: BlockSizeUser + Sized {
 
     /// Update hash function state with the provided block.
     #[inline]
-    fn update(&mut self, blocks: &[Block<Self>]) {
-        struct Ctx<'a, BS: ArrayLength<u8>> {
-            blocks: &'a [Block<Self>],
-        }
+    fn update(&mut self, blocks: &[Block<Self>]) { unreachable!() 
 
-        impl<'a, BS: ArrayLength<u8>> BlockSizeUser for Ctx<'a, BS> {
-            type BlockSize = BS;
-        }
 
-        impl<'a, BS: ArrayLength<u8>> UhfClosure for Ctx<'a, BS> {
-            #[inline(always)]
-            fn call<B: UhfBackend<BlockSize = BS>>(self, backend: &mut B) {
-                let pb = B::ParBlocksSize::USIZE;
-                if pb > 1 {
-                    let (par_blocks, tail) = to_blocks(self.blocks);
-                    for par_block in par_blocks {
-                        backend.proc_par_blocks(par_block);
-                    }
-                    for block in tail {
-                        backend.proc_block(block);
-                    }
-                } else {
-                    for block in self.blocks {
-                        backend.proc_block(block);
-                    }
-                }
-            }
-        }
 
-        self.update_with_backend(Ctx { blocks });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Input data into the universal hash function. If the length of the
     /// data is not a multiple of the block size, the remaining data is
@@ -117,17 +117,17 @@ pub trait UniversalHash: BlockSizeUser + Sized {
     /// This approach is frequently used by AEAD modes which use
     /// Message Authentication Codes (MACs) based on universal hashing.
     #[inline]
-    fn update_padded(&mut self, data: &[u8]) {
-        let (blocks, tail) = to_blocks(data);
+    fn update_padded(&mut self, data: &[u8]) { unreachable!() 
 
-        self.update(blocks);
 
-        if !tail.is_empty() {
-            let mut padded_block = GenericArray::default();
-            padded_block[..tail.len()].copy_from_slice(tail);
-            self.update(slice::from_ref(&padded_block));
-        }
-    }
+
+
+
+
+
+
+
+}
 
     /// Retrieve result and consume hasher instance.
     fn finalize(self) -> Block<Self>;
@@ -138,11 +138,11 @@ pub trait UniversalHash: BlockSizeUser + Sized {
     fn finalize_reset(&mut self) -> Block<Self>
     where
         Self: Clone + Reset,
-    {
-        let ret = self.clone().finalize();
-        self.reset();
-        ret
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Verify the [`UniversalHash`] of the processed input matches
     /// a given `expected` value.
@@ -150,13 +150,13 @@ pub trait UniversalHash: BlockSizeUser + Sized {
     /// This is useful when constructing Message Authentication Codes (MACs)
     /// from universal hash functions.
     #[inline]
-    fn verify(self, expected: &Block<Self>) -> Result<(), Error> {
-        if self.finalize().ct_eq(expected).into() {
-            Ok(())
-        } else {
-            Err(Error)
-        }
-    }
+    fn verify(self, expected: &Block<Self>) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Error type used by the [`UniversalHash::verify`] method
@@ -166,9 +166,9 @@ pub struct Error;
 
 impl core::fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str("UHF output mismatch")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

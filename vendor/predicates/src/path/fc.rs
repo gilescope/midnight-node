@@ -14,10 +14,10 @@ use std::path;
 use crate::reflection;
 use crate::Predicate;
 
-fn read_file(path: &path::Path) -> io::Result<Vec<u8>> {
-    let mut buffer = Vec::new();
-    fs::File::open(path)?.read_to_end(&mut buffer)?;
-    Ok(buffer)
+fn read_file(path: &path::Path) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
 }
 
 /// Predicate adapter that converts a `path` predicate to a byte predicate on its content.
@@ -35,63 +35,63 @@ impl<P> FileContentPredicate<P>
 where
     P: Predicate<[u8]>,
 {
-    fn eval(&self, path: &path::Path) -> io::Result<bool> {
-        let buffer = read_file(path)?;
-        Ok(self.p.eval(&buffer))
-    }
+    fn eval(&self, path: &path::Path) -> io::Result<bool> { unreachable!() 
+
+
+}
 }
 
 impl<P> reflection::PredicateReflection for FileContentPredicate<P>
 where
     P: Predicate<[u8]>,
 {
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        let params = vec![reflection::Child::new("predicate", &self.p)];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl<P> fmt::Display for FileContentPredicate<P>
 where
     P: Predicate<[u8]>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.p.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<P> Predicate<path::Path> for FileContentPredicate<P>
 where
     P: Predicate<[u8]>,
 {
-    fn eval(&self, path: &path::Path) -> bool {
-        self.eval(path).unwrap_or(false)
-    }
+    fn eval(&self, path: &path::Path) -> bool { unreachable!() 
+
+}
 
     fn find_case<'a>(
         &'a self,
         expected: bool,
         variable: &path::Path,
-    ) -> Option<reflection::Case<'a>> {
-        let buffer = read_file(variable);
-        match (expected, buffer) {
-            (_, Ok(buffer)) => self.p.find_case(expected, &buffer).map(|case| {
-                case.add_product(reflection::Product::new(
-                    "var",
-                    variable.display().to_string(),
-                ))
-            }),
-            (true, Err(_)) => None,
-            (false, Err(err)) => Some(
-                reflection::Case::new(Some(self), false)
-                    .add_product(reflection::Product::new(
-                        "var",
-                        variable.display().to_string(),
-                    ))
-                    .add_product(reflection::Product::new("error", err)),
-            ),
-        }
-    }
+    ) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `Predicate` extension adapting a `slice` Predicate.
@@ -113,9 +113,9 @@ where
     /// assert_eq!(false, predicate_fn.eval(Path::new("./tests/empty_file")));
     /// ```
     #[allow(clippy::wrong_self_convention)]
-    fn from_file_path(self) -> FileContentPredicate<Self> {
-        FileContentPredicate { p: self }
-    }
+    fn from_file_path(self) -> FileContentPredicate<Self> { unreachable!() 
+
+}
 }
 
 impl<P> PredicateFileContentExt for P where P: Predicate<[u8]> {}

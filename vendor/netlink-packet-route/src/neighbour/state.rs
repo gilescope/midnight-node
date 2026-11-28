@@ -61,18 +61,18 @@ impl From<u16> for NeighbourState {
 }
 
 impl std::fmt::Display for NeighbourState {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Incomplete => write!(f, "incomplete"),
-            Self::Reachable => write!(f, "reachable"),
-            Self::Stale => write!(f, "stale"),
-            Self::Delay => write!(f, "delay"),
-            Self::Probe => write!(f, "probe"),
-            Self::Failed => write!(f, "failed"),
-            Self::Noarp => write!(f, "noarp"),
-            Self::Permanent => write!(f, "permanent"),
-            Self::None => write!(f, "none"),
-            Self::Other(d) => write!(f, "other({d}"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

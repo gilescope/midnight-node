@@ -30,46 +30,46 @@ pub enum EcParameters {
 impl<'a> DecodeValue<'a> for EcParameters {
     type Error = der::Error;
 
-    fn decode_value<R: Reader<'a>>(decoder: &mut R, header: Header) -> der::Result<Self> {
-        ObjectIdentifier::decode_value(decoder, header).map(Self::NamedCurve)
-    }
+    fn decode_value<R: Reader<'a>>(decoder: &mut R, header: Header) -> der::Result<Self> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for EcParameters {
-    fn value_len(&self) -> der::Result<Length> {
-        match self {
-            Self::NamedCurve(oid) => oid.value_len(),
-        }
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> {
-        match self {
-            Self::NamedCurve(oid) => oid.encode_value(writer),
-        }
-    }
+
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl EcParameters {
     /// Obtain the `namedCurve` OID.
-    pub fn named_curve(self) -> Option<ObjectIdentifier> {
-        match self {
-            Self::NamedCurve(oid) => Some(oid),
-        }
-    }
+    pub fn named_curve(self) -> Option<ObjectIdentifier> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> From<&'a EcParameters> for AnyRef<'a> {
-    fn from(params: &'a EcParameters) -> AnyRef<'a> {
-        match params {
-            EcParameters::NamedCurve(oid) => oid.into(),
-        }
-    }
+    fn from(params: &'a EcParameters) -> AnyRef<'a> { unreachable!() 
+
+
+
+}
 }
 
 impl From<ObjectIdentifier> for EcParameters {
-    fn from(oid: ObjectIdentifier) -> EcParameters {
-        EcParameters::NamedCurve(oid)
-    }
+    fn from(oid: ObjectIdentifier) -> EcParameters { unreachable!() 
+
+}
 }
 
 impl FixedTag for EcParameters {

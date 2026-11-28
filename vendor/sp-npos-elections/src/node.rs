@@ -44,21 +44,21 @@ pub(crate) struct NodeId<A> {
 
 impl<A> NodeId<A> {
 	/// Create a new [`NodeId`].
-	pub fn from(who: A, role: NodeRole) -> Self {
-		Self { who, role }
-	}
+	pub fn from(who: A, role: NodeRole) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<A: fmt::Debug> fmt::Debug for NodeId<A> {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(
-			f,
-			"Node({:?}, {:?})",
-			self.who,
-			if self.role == NodeRole::Voter { "V" } else { "T" }
-		)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A one-way graph note. This can only store a pointer to its parent.
@@ -71,43 +71,43 @@ pub(crate) struct Node<A> {
 }
 
 impl<A: PartialEq> PartialEq for Node<A> {
-	fn eq(&self, other: &Node<A>) -> bool {
-		self.id == other.id
-	}
+	fn eq(&self, other: &Node<A>) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: PartialEq> Eq for Node<A> {}
 
 #[cfg(feature = "std")]
 impl<A: fmt::Debug + Clone> fmt::Debug for Node<A> {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "({:?} --> {:?})", self.id, self.parent.as_ref().map(|p| p.borrow().id.clone()))
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<A: PartialEq + Eq + Clone + fmt::Debug> Node<A> {
 	/// Create a new [`Node`]
-	pub fn new(id: NodeId<A>) -> Node<A> {
-		Self { id, parent: None }
-	}
+	pub fn new(id: NodeId<A>) -> Node<A> { unreachable!() 
+
+}
 
 	/// Returns true if `other` is the parent of `who`.
-	pub fn is_parent_of(who: &NodeRef<A>, other: &NodeRef<A>) -> bool {
-		if who.borrow().parent.is_none() {
-			return false;
-		}
-		who.borrow().parent.as_ref() == Some(other)
-	}
+	pub fn is_parent_of(who: &NodeRef<A>, other: &NodeRef<A>) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Removes the parent of `who`.
-	pub fn remove_parent(who: &NodeRef<A>) {
-		who.borrow_mut().parent = None;
-	}
+	pub fn remove_parent(who: &NodeRef<A>) { unreachable!() 
+
+}
 
 	/// Sets `who`'s parent to be `parent`.
-	pub fn set_parent_of(who: &NodeRef<A>, parent: &NodeRef<A>) {
-		who.borrow_mut().parent = Some(parent.clone());
-	}
+	pub fn set_parent_of(who: &NodeRef<A>, parent: &NodeRef<A>) { unreachable!() 
+
+}
 
 	/// Finds the root of `start`. It return a tuple of `(root, root_vec)` where `root_vec` is the
 	/// vector of Nodes leading to the root. Hence the first element is the start itself and the
@@ -118,31 +118,31 @@ impl<A: PartialEq + Eq + Clone + fmt::Debug> Node<A> {
 	/// cycle up to but not including the duplicate node.
 	///
 	/// If you are certain that no cycles exist, you can use [`root_unchecked`].
-	pub fn root(start: &NodeRef<A>) -> (NodeRef<A>, Vec<NodeRef<A>>) {
-		let mut parent_path: Vec<NodeRef<A>> = Vec::new();
-		let mut visited: Vec<NodeRef<A>> = Vec::new();
+	pub fn root(start: &NodeRef<A>) -> (NodeRef<A>, Vec<NodeRef<A>>) { unreachable!() 
 
-		parent_path.push(start.clone());
-		visited.push(start.clone());
-		let mut current = start.clone();
 
-		while let Some(ref next_parent) = current.clone().borrow().parent {
-			if visited.contains(next_parent) {
-				break;
-			}
-			parent_path.push(next_parent.clone());
-			current = next_parent.clone();
-			visited.push(current.clone());
-		}
 
-		(current, parent_path)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes self and wraps it in a `Rc<RefCell<T>>`. This type can be used as the pointer type
 	/// to a parent node.
-	pub fn into_ref(self) -> NodeRef<A> {
-		Rc::from(RefCell::from(self))
-	}
+	pub fn into_ref(self) -> NodeRef<A> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

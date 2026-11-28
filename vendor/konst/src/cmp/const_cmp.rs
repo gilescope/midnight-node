@@ -225,9 +225,9 @@ pub struct IsAConstCmp<K, T: ?Sized, R: ?Sized>(
 impl<K, T: ?Sized, R: ?Sized> Copy for IsAConstCmp<K, T, R> {}
 
 impl<K, T: ?Sized, R: ?Sized> Clone for IsAConstCmp<K, T, R> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<R> IsAConstCmp<R::Kind, R::This, R>
@@ -317,9 +317,9 @@ pub enum __ConstCmpKindWitness<Kind> {
 impl<Kind> Copy for __ConstCmpKindWitness<Kind> {}
 
 impl<Kind> Clone for __ConstCmpKindWitness<Kind> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Kind> __ConstCmpKindWitness<Kind> {

@@ -38,8 +38,8 @@ mod strftime;
 #[inline]
 pub fn parse(
     s: &str,
-) -> Result<Vec<format_description::BorrowedFormatItem<'_>>, error::InvalidFormatDescription> {
-    parse_borrowed::<1>(s)
+) -> Result<Vec<format_description::BorrowedFormatItem<'_>>, error::InvalidFormatDescription> { unreachable!() 
+
 }
 
 /// Parse a sequence of items from the format description.
@@ -50,14 +50,14 @@ pub fn parse(
 #[inline]
 pub fn parse_borrowed<const VERSION: usize>(
     s: &str,
-) -> Result<Vec<format_description::BorrowedFormatItem<'_>>, error::InvalidFormatDescription> {
-    validate_version!(VERSION);
-    let mut lexed = lexer::lex::<VERSION>(s.as_bytes());
-    let ast = ast::parse::<_, VERSION>(&mut lexed);
-    let format_items = format_item::parse(ast);
-    Ok(format_items
-        .map(|res| res.and_then(TryInto::try_into))
-        .collect::<Result<_, _>>()?)
+) -> Result<Vec<format_description::BorrowedFormatItem<'_>>, error::InvalidFormatDescription> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Parse a sequence of items from the format description.
@@ -73,13 +73,13 @@ pub fn parse_borrowed<const VERSION: usize>(
 #[inline]
 pub fn parse_owned<const VERSION: usize>(
     s: &str,
-) -> Result<format_description::OwnedFormatItem, error::InvalidFormatDescription> {
-    validate_version!(VERSION);
-    let mut lexed = lexer::lex::<VERSION>(s.as_bytes());
-    let ast = ast::parse::<_, VERSION>(&mut lexed);
-    let format_items = format_item::parse(ast);
-    let items = format_items.collect::<Result<Box<_>, _>>()?;
-    Ok(items.into())
+) -> Result<format_description::OwnedFormatItem, error::InvalidFormatDescription> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Attach [`Location`] information to each byte in the iterator.
@@ -217,9 +217,9 @@ impl<T> core::ops::Deref for Spanned<T> {
     type Target = T;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Helper trait to attach a [`Span`] to a value.
@@ -230,9 +230,9 @@ trait SpannedValue: Sized {
 
 impl<T> SpannedValue for T {
     #[inline]
-    fn spanned(self, span: Span) -> Spanned<Self> {
-        Spanned { value: self, span }
-    }
+    fn spanned(self, span: Span) -> Spanned<Self> { unreachable!() 
+
+}
 }
 
 /// The internal error type.
@@ -253,9 +253,9 @@ struct Error {
 
 impl From<Error> for error::InvalidFormatDescription {
     #[inline]
-    fn from(error: Error) -> Self {
-        error.public
-    }
+    fn from(error: Error) -> Self { unreachable!() 
+
+}
 }
 
 /// A value that may be used in the future, but currently is not.
@@ -267,6 +267,6 @@ struct Unused<T>(core::marker::PhantomData<T>);
 
 /// Indicate that a value is currently unused.
 #[inline]
-fn unused<T>(_: T) -> Unused<T> {
-    Unused(core::marker::PhantomData)
+fn unused<T>(_: T) -> Unused<T> { unreachable!() 
+
 }

@@ -190,135 +190,135 @@ pub enum ProcEvent {
 }
 
 impl From<&ProcEvent> for ProcEventType {
-    fn from(ev: &ProcEvent) -> Self {
-        match ev {
-            ProcEvent::Ack { .. } => ProcEventType::None,
-            ProcEvent::Fork { .. } => ProcEventType::Fork,
-            ProcEvent::Exec { .. } => ProcEventType::Exec,
-            ProcEvent::Uid { .. } => ProcEventType::Uid,
-            ProcEvent::Gid { .. } => ProcEventType::Gid,
-            ProcEvent::Sid { .. } => ProcEventType::Sid,
-            ProcEvent::Ptrace { .. } => ProcEventType::Ptrace,
-            ProcEvent::Comm { .. } => ProcEventType::Comm,
-            ProcEvent::Coredump { .. } => ProcEventType::Coredump,
-            ProcEvent::Exit { exit_code, .. } => {
-                if *exit_code == 0 {
-                    ProcEventType::Exit
-                } else {
-                    ProcEventType::NonzeroExit
-                }
-            }
-        }
-    }
+    fn from(ev: &ProcEvent) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ToBytes for ProcEventHeader {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        ProcEventType::from(&self.event).to_bytes(buffer)?;
-        self.cpu.to_bytes(buffer)?;
-        self.timestamp_ns.to_bytes(buffer)?;
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
 
-        match self.event {
-            ProcEvent::Ack { err } => {
-                err.to_bytes(buffer)?;
-            }
-            ProcEvent::Fork {
-                parent_pid,
-                parent_tgid,
-                child_pid,
-                child_tgid,
-            } => {
-                parent_pid.to_bytes(buffer)?;
-                parent_tgid.to_bytes(buffer)?;
-                child_pid.to_bytes(buffer)?;
-                child_tgid.to_bytes(buffer)?;
-            }
-            ProcEvent::Exec {
-                process_pid,
-                process_tgid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-            }
-            ProcEvent::Uid {
-                process_pid,
-                process_tgid,
-                ruid,
-                euid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                ruid.to_bytes(buffer)?;
-                euid.to_bytes(buffer)?;
-            }
-            ProcEvent::Gid {
-                process_pid,
-                process_tgid,
-                rgid,
-                egid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                rgid.to_bytes(buffer)?;
-                egid.to_bytes(buffer)?;
-            }
-            ProcEvent::Sid {
-                process_pid,
-                process_tgid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-            }
-            ProcEvent::Ptrace {
-                process_pid,
-                process_tgid,
-                tracer_pid,
-                tracer_tgid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                tracer_pid.to_bytes(buffer)?;
-                tracer_tgid.to_bytes(buffer)?;
-            }
-            ProcEvent::Comm {
-                process_pid,
-                process_tgid,
-                comm,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                comm.to_bytes(buffer)?;
-            }
-            ProcEvent::Coredump {
-                process_pid,
-                process_tgid,
-                parent_pid,
-                parent_tgid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                parent_pid.to_bytes(buffer)?;
-                parent_tgid.to_bytes(buffer)?;
-            }
-            ProcEvent::Exit {
-                process_pid,
-                process_tgid,
-                exit_code,
-                exit_signal,
-                parent_pid,
-                parent_tgid,
-            } => {
-                process_pid.to_bytes(buffer)?;
-                process_tgid.to_bytes(buffer)?;
-                exit_code.to_bytes(buffer)?;
-                exit_signal.to_bytes(buffer)?;
-                parent_pid.to_bytes(buffer)?;
-                parent_tgid.to_bytes(buffer)?;
-            }
-        };
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromBytesWithInput for ProcEventHeader {
@@ -327,111 +327,111 @@ impl FromBytesWithInput for ProcEventHeader {
     fn from_bytes_with_input(
         buffer: &mut Cursor<impl AsRef<[u8]>>,
         input: Self::Input,
-    ) -> Result<Self, DeError> {
-        let start = buffer.position();
+    ) -> Result<Self, DeError> { unreachable!() 
 
-        trace!("Parsing ProcEventHeader at position {start} with input size {input}");
 
-        // Minimum size for header (16) + smallest event (ack: 4) is 20.
-        if input < 16 || buffer.position() as usize + input > buffer.get_ref().as_ref().len() {
-            return Err(DeError::InvalidInput(input));
-        }
 
-        // Read header fields: what (u32), cpu (u32), timestamp_ns (u64)
-        fn parse(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<ProcEventHeader, DeError> {
-            let what_val = u32::from_bytes(buffer)?;
-            let what = ProcEventType::from(what_val);
-            let cpu = u32::from_bytes(buffer)?;
-            let timestamp_ns = u64::from_bytes(buffer)?;
 
-            let event = match what {
-                ProcEventType::None => ProcEvent::Ack {
-                    err: u32::from_bytes(buffer)?,
-                },
-                ProcEventType::Fork => ProcEvent::Fork {
-                    parent_pid: i32::from_bytes(buffer)?,
-                    parent_tgid: i32::from_bytes(buffer)?,
-                    child_pid: i32::from_bytes(buffer)?,
-                    child_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::Exec => ProcEvent::Exec {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::Uid => ProcEvent::Uid {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                    ruid: u32::from_bytes(buffer)?,
-                    euid: u32::from_bytes(buffer)?,
-                },
-                ProcEventType::Gid => ProcEvent::Gid {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                    rgid: u32::from_bytes(buffer)?,
-                    egid: u32::from_bytes(buffer)?,
-                },
-                ProcEventType::Sid => ProcEvent::Sid {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::Ptrace => ProcEvent::Ptrace {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                    tracer_pid: i32::from_bytes(buffer)?,
-                    tracer_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::Comm => {
-                    let process_pid = i32::from_bytes(buffer)?;
-                    let process_tgid = i32::from_bytes(buffer)?;
-                    let mut comm = [0u8; 16];
-                    buffer.read_exact(&mut comm)?;
-                    ProcEvent::Comm {
-                        process_pid,
-                        process_tgid,
-                        comm,
-                    }
-                }
-                ProcEventType::Coredump => ProcEvent::Coredump {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                    parent_pid: i32::from_bytes(buffer)?,
-                    parent_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::Exit | ProcEventType::NonzeroExit => ProcEvent::Exit {
-                    process_pid: i32::from_bytes(buffer)?,
-                    process_tgid: i32::from_bytes(buffer)?,
-                    exit_code: u32::from_bytes(buffer)?,
-                    exit_signal: u32::from_bytes(buffer)?,
-                    parent_pid: i32::from_bytes(buffer)?,
-                    parent_tgid: i32::from_bytes(buffer)?,
-                },
-                ProcEventType::UnrecognizedConst(i) => {
-                    return Err(DeError::Msg(MsgError::new(format!(
-                        "Unrecognized Proc event type: {i} (raw value: {what_val})"
-                    ))));
-                }
-            };
-            Ok(ProcEventHeader {
-                cpu,
-                timestamp_ns,
-                event,
-            })
-        }
 
-        let event = match parse(buffer) {
-            Ok(ev) => ev,
-            Err(e) => {
-                buffer.set_position(start);
-                return Err(e);
-            }
-        };
 
-        buffer.set_position(start + input as u64);
 
-        // consume the entire len, because the kernel can pad the event data with zeros
 
-        Ok(event)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

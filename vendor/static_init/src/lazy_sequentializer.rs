@@ -12,28 +12,28 @@ pub(crate) type UnSyncSequentializer<G> = generic::LazySequentializer<UnSyncPhas
 fn lazy_initialization_only<'a, T: 'a, P: PhaseGuard<'a, T>>(
     mut phase_guard: P,
     init: impl FnOnce(&'a T),
-) -> P {
-    let cur = Phase::empty();
+) -> P { unreachable!() 
 
-    let initialized = cur | Phase::INITIALIZED;
 
-    let initialization_panic = cur | Phase::INITIALIZATION_PANICKED | Phase::INITIALIZATION_SKIPED;
 
-    phase_guard.transition(init, initialized, initialization_panic);
 
-    phase_guard
+
+
+
+
+
 }
 
 #[inline]
 #[cold]
-fn mut_lazy_initialization_only<P: MutPhaseLocker>(locker: &mut P, init: impl FnOnce()) {
-    let cur = Phase::empty();
+fn mut_lazy_initialization_only<P: MutPhaseLocker>(locker: &mut P, init: impl FnOnce()) { unreachable!() 
 
-    let initialized = cur | Phase::INITIALIZED;
 
-    let initialization_panic = cur | Phase::INITIALIZATION_PANICKED | Phase::INITIALIZATION_SKIPED;
 
-    locker.transition(init, initialized, initialization_panic);
+
+
+
+
 }
 
 struct Unit<T>(PhantomData<T>);
@@ -331,15 +331,15 @@ mod generic {
     fn debug_save_thread<T: Sequential, L, G>(s: &T) -> DebugGuard<'_, T, L, G>
     where
         T::Sequentializer: AsRef<LazySequentializer<L, G>>,
-    {
-        let this = Sequential::sequentializer(s).as_ref();
-        use parking_lot::lock_api::GetThreadId;
-        this.2.store(
-            parking_lot::RawThreadId.nonzero_thread_id().into(),
-            Ordering::Relaxed,
-        );
-        DebugGuard(s, PhantomData)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[must_use]
     #[cfg(debug_mode)]
@@ -352,10 +352,10 @@ mod generic {
     where
         T::Sequentializer: AsRef<LazySequentializer<L, G>>,
     {
-        fn drop(&mut self) {
-            let this = Sequential::sequentializer(self.0).as_ref();
-            this.2.store(0, Ordering::Relaxed);
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+}
     }
 
     #[inline(always)]
@@ -749,15 +749,15 @@ mod generic {
             target: &mut T,
             shall_init: impl Fn(Phase) -> bool,
             init: impl FnOnce(&mut <T as Sequential>::Data),
-        ) -> Phase {
-            let (that, data) = Sequential::sequentializer_data_mut(target);
+        ) -> Phase { unreachable!() 
 
-            //let phase_guard = that.0.lock_mut(data);
 
-            if shall_init(that.0.get_phase_unique()) {
-                mut_lazy_initialization_only(&mut that.0, || init(data));
-            }
-            that.0.get_phase_unique()
-        }
+
+
+
+
+
+
+}
     }
 }

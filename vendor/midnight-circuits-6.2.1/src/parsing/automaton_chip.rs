@@ -168,12 +168,12 @@ where
 {
     type Config = AutomatonConfig<LibIndex, F>;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<LibIndex, F> ComposableChip<F> for AutomatonChip<LibIndex, F>
@@ -331,44 +331,44 @@ where
         letter: &AssignedByte<F>,
         markers: &mut Vec<AssignedNative<F>>,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_automaton.enable(region, *offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Casting the letter as a regular `AssignedNative` to enable some methods.
-        let letter: AssignedNative<F> = letter.into();
 
-        letter.copy_advice(
-            || "copying letter for parsing",
-            region,
-            self.config.letter_col,
-            *offset,
-        )?;
-        let target_opt_value = state.value().zip(letter.value()).map(|(state, letter)| {
-            self.config.automata[automaton_index]
-                .transitions
-                .get(&(*state, *letter))
-                .copied()
-        });
-        target_opt_value.error_if_known_and(|o| o.is_none())?;
-        let target_value = target_opt_value.map(|o| o.unwrap());
-        let next_state_value = target_value.map(|t| t.0);
-        let next_output_value = target_value.map(|t| t.1);
-        let output = region.assign_advice(
-            || "parsing output boolean",
-            self.config.output_col,
-            *offset,
-            || next_output_value,
-        )?;
-        markers.push(output);
-        *offset += 1;
-        *state = region.assign_advice(
-            || "parsing next state",
-            self.config.state_col,
-            *offset,
-            || next_state_value,
-        )?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Checks that the state, assigned at the current offset in the column
     // `t_source`, is a final state. This is done by using a dummy transition
@@ -382,29 +382,29 @@ where
         invalid_letter: AssignedNative<F>,
         invalid_state: AssignedNative<F>,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_automaton.enable(region, *offset)?;
-        invalid_letter.copy_advice(
-            || (format!("dummy invalid letter ({})", ALPHABET_MAX_SIZE)),
-            region,
-            self.config.letter_col,
-            *offset,
-        )?;
-        invalid_state.copy_advice(
-            || "dummy output boolean (0)",
-            region,
-            self.config.output_col,
-            *offset,
-        )?;
-        *offset += 1;
-        invalid_state.copy_advice(
-            || "dummy target state (0)",
-            region,
-            self.config.state_col,
-            *offset,
-        )?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Verifies that an input, taken under the form of a slice of
     /// `AssignedNative`, matches the regular expression represented by the
@@ -417,46 +417,46 @@ where
         layouter: &mut impl Layouter<F>,
         automaton_index: &LibIndex,
         input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let init_state: AssignedNative<F> = self.native_gadget.assign_fixed(
-            layouter,
-            self.config.automata[automaton_index].initial_state,
-        )?;
-        let invalid_letter: AssignedNative<F> =
-            self.native_gadget.assign_fixed(layouter, F::from(ALPHABET_MAX_SIZE as u64))?;
-        let invalid_state: AssignedNative<F> =
-            self.native_gadget.assign_fixed(layouter, F::from(0))?;
-        layouter.assign_region(
-            || "parsing layout",
-            |mut region| {
-                let mut offset = 0;
-                let mut markers = Vec::with_capacity(input.len());
-                let mut state = init_state.copy_advice(
-                    || "initial state",
-                    &mut region,
-                    self.config.state_col,
-                    offset,
-                )?;
-                input.iter().try_for_each(|letter| {
-                    self.apply_one_transition(
-                        &mut region,
-                        automaton_index,
-                        &mut state,
-                        letter,
-                        &mut markers,
-                        &mut offset,
-                    )
-                })?;
-                self.assert_final_state(
-                    &mut region,
-                    invalid_letter.clone(),
-                    invalid_state.clone(),
-                    &mut offset,
-                )?;
-                Ok(markers)
-            },
-        )
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -1054,9 +1054,9 @@ struct ParseDisplayStyleError;
 impl std::error::Error for ParseDisplayStyleError {}
 
 impl Display for ParseDisplayStyleError {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        write!(f, "invalid display style")
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]

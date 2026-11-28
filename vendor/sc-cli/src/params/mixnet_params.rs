@@ -20,8 +20,8 @@ use clap::Args;
 use sp_core::H256;
 use std::str::FromStr;
 
-fn parse_kx_secret(s: &str) -> Result<sc_mixnet::KxSecret, String> {
-	H256::from_str(s).map(H256::to_fixed_bytes).map_err(|err| err.to_string())
+fn parse_kx_secret(s: &str) -> Result<sc_mixnet::KxSecret, String> { unreachable!() 
+
 }
 
 /// Parameters used to create the mixnet configuration.
@@ -46,22 +46,22 @@ pub struct MixnetParams {
 
 impl MixnetParams {
 	/// Returns the mixnet configuration, or `None` if the mixnet is disabled.
-	pub fn config(&self, is_authority: bool) -> Option<sc_mixnet::Config> {
-		self.mixnet.then(|| {
-			let mut config = sc_mixnet::Config {
-				core: sc_mixnet::CoreConfig {
-					session_0_kx_secret: self.mixnet_session_0_kx_secret,
-					..Default::default()
-				},
-				..Default::default()
-			};
-			if !is_authority {
-				// Only authorities can be mixnodes; don't attempt to register
-				config.substrate.register = false;
-				// Only mixnodes need to allow connections from non-mixnodes
-				config.substrate.num_gateway_slots = 0;
-			}
-			config
-		})
-	}
+	pub fn config(&self, is_authority: bool) -> Option<sc_mixnet::Config> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

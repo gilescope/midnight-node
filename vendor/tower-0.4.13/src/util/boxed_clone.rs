@@ -68,10 +68,10 @@ impl<T, U, E> BoxCloneService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + Clone + Send + 'static,
         S::Future: Send + 'static,
-    {
-        let inner = inner.map_future(|f| Box::pin(f) as _);
-        BoxCloneService(Box::new(inner))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a [`Layer`] for wrapping a [`Service`] in a [`BoxCloneService`]
     /// middleware.
@@ -81,9 +81,9 @@ impl<T, U, E> BoxCloneService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + Clone + Send + 'static,
         S::Future: Send + 'static,
-    {
-        layer_fn(Self::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U, E> Service<T> for BoxCloneService<T, U, E> {
@@ -92,20 +92,20 @@ impl<T, U, E> Service<T> for BoxCloneService<T, U, E> {
     type Future = BoxFuture<'static, Result<U, E>>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> {
-        self.0.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, request: T) -> Self::Future {
-        self.0.call(request)
-    }
+    fn call(&mut self, request: T) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<T, U, E> Clone for BoxCloneService<T, U, E> {
-    fn clone(&self) -> Self {
-        Self(self.0.clone_box())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 trait CloneService<R>: Service<R> {
@@ -124,13 +124,13 @@ where
     fn clone_box(
         &self,
     ) -> Box<dyn CloneService<R, Response = T::Response, Error = T::Error, Future = T::Future> + Send>
-    {
-        Box::new(self.clone())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U, E> fmt::Debug for BoxCloneService<T, U, E> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("BoxCloneService").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

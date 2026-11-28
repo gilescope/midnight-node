@@ -46,13 +46,13 @@ impl RawContainer {
     ) -> Result<T::Output>
     where
         T: CopyFileFromContainer,
-    {
-        let container_path = container_path.into();
-        self.docker_client
-            .copy_file_from_container(self.id(), &container_path, target)
-            .await
-            .map_err(TestcontainersError::from)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the mapped host port for an internal port of this docker container, on the host's
     /// IPv4 interfaces.
@@ -81,53 +81,53 @@ impl RawContainer {
     ///
     /// This method does **not** magically expose the given port, it simply performs a mapping on
     /// the already exposed ports. If a docker container does not expose a port, this method will return an error.
-    pub async fn get_host_port_ipv6(&self, internal_port: impl Into<ContainerPort>) -> Result<u16> {
-        let internal_port = internal_port.into();
-        self.ports()
-            .await?
-            .map_to_host_port_ipv6(internal_port)
-            .ok_or_else(|| TestcontainersError::PortNotExposed {
-                id: self.id.clone(),
-                port: internal_port,
-            })
-    }
+    pub async fn get_host_port_ipv6(&self, internal_port: impl Into<ContainerPort>) -> Result<u16> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the bridge ip address of docker container as specified in NetworkSettings.Networks.IPAddress
-    pub async fn get_bridge_ip_address(&self) -> Result<IpAddr> {
-        let container_id = &self.id;
-        let container_settings = self.docker_client.inspect(container_id).await?;
+    pub async fn get_bridge_ip_address(&self) -> Result<IpAddr> { unreachable!() 
 
-        let host_config = container_settings
-            .host_config
-            .ok_or_else(|| ContainerMissingInfo::new(container_id, "HostConfig"))?;
 
-        let network_mode = host_config
-            .network_mode
-            .ok_or_else(|| ContainerMissingInfo::new(container_id, "HostConfig.NetworkMode"))?;
 
-        let network_settings = self.docker_client.inspect_network(&network_mode).await?;
 
-        network_settings.driver.ok_or_else(|| {
-            TestcontainersError::other(format!("network {} is not in bridge mode", network_mode))
-        })?;
 
-        let container_network_settings = container_settings
-            .network_settings
-            .ok_or_else(|| ContainerMissingInfo::new(container_id, "NetworkSettings"))?;
 
-        let mut networks = container_network_settings
-            .networks
-            .ok_or_else(|| ContainerMissingInfo::new(container_id, "NetworkSettings.Networks"))?;
 
-        let ip = networks
-            .remove(&network_mode)
-            .and_then(|network| network.ip_address)
-            .ok_or_else(|| {
-                ContainerMissingInfo::new(container_id, "NetworkSettings.Networks.IpAddress")
-            })?;
 
-        IpAddr::from_str(&ip).map_err(TestcontainersError::other)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the host that this container may be reached on (may not be the local machine)
     /// Suitable for use in URL
@@ -197,56 +197,56 @@ impl RawContainer {
     }
 
     /// Starts the container.
-    pub async fn start(&self) -> Result<()> {
-        self.docker_client.start(&self.id).await?;
-        Ok(())
-    }
+    pub async fn start(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Stops the container (not the same with `pause`) using the default timeout.
-    pub async fn stop(&self) -> Result<()> {
-        log::debug!("Stopping docker container {}", self.id);
+    pub async fn stop(&self) -> Result<()> { unreachable!() 
 
-        self.docker_client.stop(&self.id, None).await?;
-        Ok(())
-    }
+
+
+
+}
 
     /// Returns an asynchronous reader for stdout.
     ///
     /// Accepts a boolean parameter to follow the logs:
     ///   - pass `true` to read logs from the moment the container starts until it stops (returns I/O error with kind [`UnexpectedEof`](std::io::ErrorKind::UnexpectedEof) if container removed).
     ///   - pass `false` to read logs from startup to present.
-    pub fn stdout(&self, follow: bool) -> Pin<Box<dyn AsyncBufRead + Send>> {
-        let stdout = self.docker_client.stdout_logs(&self.id, follow);
-        Box::pin(tokio_util::io::StreamReader::new(stdout))
-    }
+    pub fn stdout(&self, follow: bool) -> Pin<Box<dyn AsyncBufRead + Send>> { unreachable!() 
+
+
+}
 
     /// Returns an asynchronous reader for stderr.
     ///
     /// Accepts a boolean parameter to follow the logs:
     ///   - pass `true` to read logs from the moment the container starts until it stops (returns I/O error with [`UnexpectedEof`](std::io::ErrorKind::UnexpectedEof) if container removed).
     ///   - pass `false` to read logs from startup to present.
-    pub fn stderr(&self, follow: bool) -> Pin<Box<dyn AsyncBufRead + Send>> {
-        let stderr = self.docker_client.stderr_logs(&self.id, follow);
-        Box::pin(tokio_util::io::StreamReader::new(stderr))
-    }
+    pub fn stderr(&self, follow: bool) -> Pin<Box<dyn AsyncBufRead + Send>> { unreachable!() 
+
+
+}
 
     /// Returns stdout as a vector of bytes available at the moment of call (from container startup to present).
     ///
     /// If you want to read stdout in asynchronous manner, use [`ContainerAsync::stdout`] instead.
-    pub async fn stdout_to_vec(&self) -> Result<Vec<u8>> {
-        let mut stdout = Vec::new();
-        self.stdout(false).read_to_end(&mut stdout).await?;
-        Ok(stdout)
-    }
+    pub async fn stdout_to_vec(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     /// Returns stderr as a vector of bytes available at the moment of call (from container startup to present).
     ///
     /// If you want to read stderr in asynchronous manner, use [`ContainerAsync::stderr`] instead.
-    pub async fn stderr_to_vec(&self) -> Result<Vec<u8>> {
-        let mut stderr = Vec::new();
-        self.stderr(false).read_to_end(&mut stderr).await?;
-        Ok(stderr)
-    }
+    pub async fn stderr_to_vec(&self) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+}
 
     pub(crate) async fn block_until_ready(&self, ready_conditions: Vec<WaitFor>) -> Result<()> {
         log::debug!("Waiting for container {} to be ready", self.id);
@@ -264,12 +264,12 @@ impl RawContainer {
 }
 
 impl fmt::Debug for RawContainer {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut repr = f.debug_struct("ContainerAsync");
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        repr.field("id", &self.id)
-            .field("command", &self.docker_client.config.command());
 
-        repr.finish()
-    }
+
+
+
+
+}
 }

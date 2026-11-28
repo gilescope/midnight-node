@@ -287,25 +287,25 @@ impl CircuitCurve for G1Projective {
     const COFACTOR: u128 = 0x396c8c005555e1568c00aaab0000aaab;
     const NUM_BITS_SUBGROUP: u32 = 255;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        if self.is_identity().into() {
-            return None;
-        }
-        let affine = self.to_affine();
-        Some((affine.x(), affine.y()))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        // Check the (short) Weierstrass curve equation: y² = x³ + Ax + B
-        // The underlying `CurveAffine::from_xy` handles the identity coordinates
-        // without errors via a short-circuit check.
-        let a = <Self as WeierstrassCurve>::A;
-        let b = <Self as WeierstrassCurve>::B;
-        if y.square() != x.square() * x + a * x + b {
-            return None;
-        }
-        <G1Affine as CurveAffine>::from_xy(x, y).into_option().map(|p| p.into())
-    }
+
+
+
+
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
         Some(self)
@@ -316,13 +316,13 @@ impl WeierstrassCurve for G1Projective {
     const A: Self::Base = midnight_curves::A;
     const B: Self::Base = midnight_curves::B;
 
-    fn base_zeta() -> Self::Base {
-        <BlsBase as ff::WithSmallOrderMulGroup<3>>::ZETA
-    }
+    fn base_zeta() -> Self::Base { unreachable!() 
 
-    fn scalar_zeta() -> Self::ScalarField {
-        <BlsScalar as ff::WithSmallOrderMulGroup<3>>::ZETA
-    }
+}
+
+    fn scalar_zeta() -> Self::ScalarField { unreachable!() 
+
+}
 }
 
 // Implementation for BN254.
@@ -334,29 +334,29 @@ impl CircuitCurve for bn256::G1 {
 
     const NUM_BITS_SUBGROUP: u32 = 254;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        if self.is_identity().into() {
-            return None;
-        }
-        let affine = self.to_affine();
-        Some((affine.x, affine.y))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        // Check the (short) Weierstrass curve equation: y² = x³ + Ax + B
-        // The underlying `CurveAffine::from_xy` handles the identity coordinates
-        // without errors via a short-circuit check.
-        let a = <Self as WeierstrassCurve>::A;
-        let b = <Self as WeierstrassCurve>::B;
-        if y.square() != x.square() * x + a * x + b {
-            return None;
-        }
-        <bn256::G1Affine as CurveAffine>::from_xy(x, y).into_option().map(|p| p.into())
-    }
 
-    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> {
-        Some(self)
-    }
+
+
+
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_into_subgroup(self) -> Option<Self::CryptographicGroup> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
@@ -364,12 +364,12 @@ impl WeierstrassCurve for bn256::G1 {
     const A: Self::Base = bn256::Fq::from_raw([0, 0, 0, 0]);
     const B: Self::Base = bn256::Fq::from_raw([3, 0, 0, 0]);
 
-    fn base_zeta() -> Self::Base {
-        <bn256::Fq as ff::WithSmallOrderMulGroup<3>>::ZETA
-    }
-    fn scalar_zeta() -> Self::ScalarField {
-        <bn256::Fr as ff::WithSmallOrderMulGroup<3>>::ZETA
-    }
+    fn base_zeta() -> Self::Base { unreachable!() 
+
+}
+    fn scalar_zeta() -> Self::ScalarField { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

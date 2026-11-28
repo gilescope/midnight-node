@@ -70,41 +70,41 @@ impl<DB: Database> FixtureSnapshot<DB> {
     /// that reference those tables, and so on).
     ///
     /// If a cycle in foreign-key constraints is detected, this returns with an error.
-    pub fn additive_fixture(&self) -> Result<Fixture<DB>> {
-        let visit_order = self.calculate_visit_order()?;
+    pub fn additive_fixture(&self) -> Result<Fixture<DB>> { unreachable!() 
 
-        let mut ops = Vec::new();
 
-        for table_name in visit_order {
-            let table = self.tables.get(&table_name).unwrap();
 
-            ops.push(FixtureOp::Insert {
-                table: table_name,
-                columns: table.columns.iter().cloned().collect(),
-                rows: table.rows.clone(),
-            });
-        }
 
-        Ok(Fixture { ops, db: self.db })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine an order for outputting `INSERTS` for each table by calculating the max
     /// length of all its foreign key chains.
     ///
     /// This should hopefully ensure that there are no foreign-key errors.
-    fn calculate_visit_order(&self) -> Result<Vec<TableName>> {
-        let mut table_depths = HashMap::with_capacity(self.tables.len());
-        let mut visited_set = IndexSet::with_capacity(self.tables.len());
+    fn calculate_visit_order(&self) -> Result<Vec<TableName>> { unreachable!() 
 
-        for table in self.tables.values() {
-            foreign_key_depth(&self.tables, table, &mut table_depths, &mut visited_set)?;
-            visited_set.clear();
-        }
 
-        let mut table_names: Vec<TableName> = table_depths.keys().cloned().collect();
-        table_names.sort_by_key(|name| table_depths.get(name).unwrap());
-        Ok(table_names)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements `ToString` but not `Display` because it uses [`QueryBuilder`] internally,
@@ -114,44 +114,44 @@ impl<DB: Database> ToString for Fixture<DB>
 where
     for<'a> <DB as Database>::Arguments<'a>: Default,
 {
-    fn to_string(&self) -> String {
-        let mut query = QueryBuilder::<DB>::new("");
+    fn to_string(&self) -> String { unreachable!() 
 
-        for op in &self.ops {
-            match op {
-                FixtureOp::Insert {
-                    table,
-                    columns,
-                    rows,
-                } => {
-                    // Sanity check, empty tables shouldn't appear in snapshots anyway.
-                    if columns.is_empty() || rows.is_empty() {
-                        continue;
-                    }
 
-                    query.push(format_args!("INSERT INTO {table} ("));
 
-                    let mut separated = query.separated(", ");
 
-                    for column in columns {
-                        separated.push(column);
-                    }
 
-                    query.push(")\n");
 
-                    query.push_values(rows, |mut separated, row| {
-                        for value in row {
-                            separated.push(value);
-                        }
-                    });
 
-                    query.push(";\n");
-                }
-            }
-        }
 
-        query.into_sql()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn foreign_key_depth(
@@ -159,40 +159,40 @@ fn foreign_key_depth(
     table: &Table,
     depths: &mut HashMap<TableName, usize>,
     visited_set: &mut IndexSet<TableName>,
-) -> Result<usize> {
-    if let Some(&depth) = depths.get(&table.name) {
-        return Ok(depth);
-    }
+) -> Result<usize> { unreachable!() 
 
-    // This keeps us from looping forever.
-    fixture_assert!(
-        visited_set.insert(table.name.clone()),
-        "foreign key cycle detected: {:?} -> {:?}",
-        visited_set,
-        table.name
-    );
 
-    let mut refdepth = 0;
 
-    for (colname, (refname, refcol)) in &table.foreign_keys {
-        let referenced = tables.get(refname).ok_or_else(|| {
-            FixtureError(format!(
-                "table {:?} in foreign key `{}.{} references {}.{}` does not exist",
-                refname, table.name, colname, refname, refcol
-            ))
-        })?;
 
-        refdepth = cmp::max(
-            refdepth,
-            foreign_key_depth(tables, referenced, depths, visited_set)?,
-        );
-    }
 
-    let depth = refdepth + 1;
 
-    depths.insert(table.name.clone(), depth);
 
-    Ok(depth)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

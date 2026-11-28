@@ -38,21 +38,21 @@ struct TimerQueueEntry {
 
 impl TimerQueueEntry {
     /// Creates a new TimerQueueEntry
-    fn new(expiry: u64) -> TimerQueueEntry {
-        TimerQueueEntry {
-            expiry,
-            task: None,
-            state: PollState::Unregistered,
-        }
-    }
+    fn new(expiry: u64) -> TimerQueueEntry { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialEq for TimerQueueEntry {
-    fn eq(&self, other: &TimerQueueEntry) -> bool {
-        // This is technically not correct. However for the usage in this module
-        // we only need to compare timers by expiration.
-        self.expiry == other.expiry
-    }
+    fn eq(&self, other: &TimerQueueEntry) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl Eq for TimerQueueEntry {}
@@ -61,16 +61,16 @@ impl PartialOrd for TimerQueueEntry {
     fn partial_cmp(
         &self,
         other: &TimerQueueEntry,
-    ) -> Option<core::cmp::Ordering> {
-        // Compare timer queue entries by expiration time
-        self.expiry.partial_cmp(&other.expiry)
-    }
+    ) -> Option<core::cmp::Ordering> { unreachable!() 
+
+
+}
 }
 
 impl Ord for TimerQueueEntry {
-    fn cmp(&self, other: &TimerQueueEntry) -> core::cmp::Ordering {
-        self.expiry.cmp(&other.expiry)
-    }
+    fn cmp(&self, other: &TimerQueueEntry) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 /// Internal state of the timer
@@ -82,12 +82,12 @@ struct TimerState {
 }
 
 impl TimerState {
-    fn new(clock: &'static dyn Clock) -> TimerState {
-        TimerState {
-            clock,
-            waiters: PairingHeap::new(),
-        }
-    }
+    fn new(clock: &'static dyn Clock) -> TimerState { unreachable!() 
+
+
+
+
+}
 
     /// Registers the timer future at the Timer.
     /// This function is only safe as long as the `wait_node`s address is guaranteed
@@ -96,78 +96,78 @@ impl TimerState {
         &mut self,
         wait_node: &mut HeapNode<TimerQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        match wait_node.state {
-            PollState::Unregistered => {
-                let now = self.clock.now();
-                if now >= wait_node.expiry {
-                    // The timer is already expired
-                    wait_node.state = PollState::Expired;
-                    Poll::Ready(())
-                } else {
-                    // Added the task to the wait queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Registered;
-                    self.waiters.insert(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Registered => {
-                // Since the timer wakes up all waiters and moves their states to
-                // Expired when the timer expired, it can't be expired here yet.
-                // However the caller might have passed a different `Waker`.
-                // In this case we need to update it.
-                update_waker_ref(&mut wait_node.task, cx);
-                Poll::Pending
-            }
-            PollState::Expired => Poll::Ready(()),
-        }
-    }
+    ) -> Poll<()> { unreachable!() 
 
-    fn remove_waiter(&mut self, wait_node: &mut HeapNode<TimerQueueEntry>) {
-        // TimerFuture only needs to get removed if it had been added to
-        // the wait queue of the timer. This has happened in the PollState::Registered case.
-        if let PollState::Registered = wait_node.state {
-            // Safety: Due to the state, we know that the node must be part
-            // of the waiter heap
-            unsafe { self.waiters.remove(wait_node) };
-            wait_node.state = PollState::Unregistered;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remove_waiter(&mut self, wait_node: &mut HeapNode<TimerQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns a timestamp when the next timer expires.
     ///
     /// For thread-safe timers, the returned value is not precise and subject to
     /// race-conditions, since other threads can add timer in the meantime.
-    fn next_expiration(&self) -> Option<u64> {
-        // Safety: We ensure that any node in the heap remains alive
-        unsafe { self.waiters.peek_min().map(|first| first.as_ref().expiry) }
-    }
+    fn next_expiration(&self) -> Option<u64> { unreachable!() 
+
+
+}
 
     /// Checks whether any of the attached Futures is expired
-    fn check_expirations(&mut self) {
-        let now = self.clock.now();
-        while let Some(mut first) = self.waiters.peek_min() {
-            // Safety: We ensure that any node in the heap remains alive
-            unsafe {
-                let entry = first.as_mut();
-                let first_expiry = entry.expiry;
-                if now >= first_expiry {
-                    // The timer is expired.
-                    entry.state = PollState::Expired;
-                    if let Some(task) = entry.task.take() {
-                        task.wake();
-                    }
-                } else {
-                    // Remaining timers are not expired
-                    break;
-                }
+    fn check_expirations(&mut self) { unreachable!() 
 
-                // Remove the expired timer
-                self.waiters.remove(entry);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Adapter trait that allows Futures to generically interact with timer
@@ -245,9 +245,9 @@ unsafe impl<MutexType: RawMutex + Sync> Sync
 }
 
 impl<MutexType: RawMutex> core::fmt::Debug for GenericTimerService<MutexType> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TimerService").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex> GenericTimerService<MutexType> {
@@ -260,11 +260,11 @@ impl<MutexType: RawMutex> GenericTimerService<MutexType> {
     /// [`StdClock`](super::StdClock) can be utilized.
     /// In order to simulate time for test purposes,
     /// [`MockClock`](super::MockClock) can be utilized.
-    pub fn new(clock: &'static dyn Clock) -> GenericTimerService<MutexType> {
-        GenericTimerService::<MutexType> {
-            inner: Mutex::new(TimerState::new(clock)),
-        }
-    }
+    pub fn new(clock: &'static dyn Clock) -> GenericTimerService<MutexType> { unreachable!() 
+
+
+
+}
 
     /// Returns a timestamp when the next timer expires.
     ///
@@ -274,40 +274,40 @@ impl<MutexType: RawMutex> GenericTimerService<MutexType> {
     /// Therefore adding any timer to the [`GenericTimerService`] should  also
     /// make sure to wake up the executor which polls for timeouts, in order to
     /// let it capture the latest change.
-    pub fn next_expiration(&self) -> Option<u64> {
-        self.inner.lock().next_expiration()
-    }
+    pub fn next_expiration(&self) -> Option<u64> { unreachable!() 
+
+}
 
     /// Checks whether any of the attached [`TimerFuture`]s has expired.
     /// In this case the associated task is woken up.
-    pub fn check_expirations(&self) {
-        self.inner.lock().check_expirations()
-    }
+    pub fn check_expirations(&self) { unreachable!() 
+
+}
 
     /// Returns a deadline based on the current timestamp plus the given Duration
-    fn deadline_from_now(&self, duration: Duration) -> u64 {
-        let now = self.inner.lock().clock.now();
-        let duration_ms =
-            core::cmp::min(duration.as_millis(), core::u64::MAX as u128) as u64;
-        now.saturating_add(duration_ms)
-    }
+    fn deadline_from_now(&self, duration: Duration) -> u64 { unreachable!() 
+
+
+
+
+}
 }
 
 impl<MutexType: RawMutex> LocalTimer for GenericTimerService<MutexType> {
     /// Returns a future that gets fulfilled after the given [`Duration`]
-    fn delay(&self, delay: Duration) -> LocalTimerFuture {
-        let deadline = self.deadline_from_now(delay);
-        LocalTimer::deadline(&*self, deadline)
-    }
+    fn delay(&self, delay: Duration) -> LocalTimerFuture { unreachable!() 
+
+
+}
 
     /// Returns a future that gets fulfilled when the utilized [`Clock`] reaches
     /// the given timestamp.
-    fn deadline(&self, timestamp: u64) -> LocalTimerFuture {
-        LocalTimerFuture {
-            timer: Some(self),
-            wait_node: HeapNode::new(TimerQueueEntry::new(timestamp)),
-        }
-    }
+    fn deadline(&self, timestamp: u64) -> LocalTimerFuture { unreachable!() 
+
+
+
+
+}
 }
 
 impl<MutexType: RawMutex> Timer for GenericTimerService<MutexType>
@@ -315,21 +315,21 @@ where
     MutexType: Sync,
 {
     /// Returns a future that gets fulfilled after the given [`Duration`]
-    fn delay(&self, delay: Duration) -> TimerFuture {
-        let deadline = self.deadline_from_now(delay);
-        Timer::deadline(&*self, deadline)
-    }
+    fn delay(&self, delay: Duration) -> TimerFuture { unreachable!() 
+
+
+}
 
     /// Returns a future that gets fulfilled when the utilized [`Clock`] reaches
     /// the given timestamp.
-    fn deadline(&self, timestamp: u64) -> TimerFuture {
-        TimerFuture {
-            timer_future: LocalTimerFuture {
-                timer: Some(self),
-                wait_node: HeapNode::new(TimerQueueEntry::new(timestamp)),
-            },
-        }
-    }
+    fn deadline(&self, timestamp: u64) -> TimerFuture { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<MutexType: RawMutex> TimerAccess for GenericTimerService<MutexType> {
@@ -337,13 +337,13 @@ impl<MutexType: RawMutex> TimerAccess for GenericTimerService<MutexType> {
         &self,
         wait_node: &mut HeapNode<TimerQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        self.inner.lock().try_wait(wait_node, cx)
-    }
+    ) -> Poll<()> { unreachable!() 
 
-    fn remove_waiter(&self, wait_node: &mut HeapNode<TimerQueueEntry>) {
-        self.inner.lock().remove_waiter(wait_node)
-    }
+}
+
+    fn remove_waiter(&self, wait_node: &mut HeapNode<TimerQueueEntry>) { unreachable!() 
+
+}
 }
 
 /// A Future that is resolved once the requested time has elapsed.
@@ -356,53 +356,53 @@ pub struct LocalTimerFuture<'a> {
 }
 
 impl<'a> core::fmt::Debug for LocalTimerFuture<'a> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("LocalTimerFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Future for LocalTimerFuture<'a> {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-        // However this didn't seem to work for some borrow checker reasons
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
 
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside TimerFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut LocalTimerFuture =
-            unsafe { Pin::get_unchecked_mut(self) };
 
-        let timer =
-            mut_self.timer.expect("polled TimerFuture after completion");
 
-        let poll_res = unsafe { timer.try_wait(&mut mut_self.wait_node, cx) };
 
-        if poll_res.is_ready() {
-            // A value was available
-            mut_self.timer = None;
-        }
 
-        poll_res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> FusedFuture for LocalTimerFuture<'a> {
-    fn is_terminated(&self) -> bool {
-        self.timer.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> Drop for LocalTimerFuture<'a> {
-    fn drop(&mut self) {
-        // If this TimerFuture has been polled and it was added to the
-        // wait queue at the timer, it must be removed before dropping.
-        // Otherwise the timer would access invalid memory.
-        if let Some(timer) = self.timer {
-            timer.remove_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A Future that is resolved once the requested time has elapsed.
@@ -417,28 +417,28 @@ pub struct TimerFuture<'a> {
 unsafe impl<'a> Send for TimerFuture<'a> {}
 
 impl<'a> core::fmt::Debug for TimerFuture<'a> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("TimerFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> Future for TimerFuture<'a> {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-        // Safety: TimerFuture is a pure wrapper around LocalTimerFuture.
-        // The inner value is never moved
-        let inner_pin = unsafe {
-            Pin::map_unchecked_mut(self, |fut| &mut fut.timer_future)
-        };
-        inner_pin.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a> FusedFuture for TimerFuture<'a> {
-    fn is_terminated(&self) -> bool {
-        self.timer_future.is_terminated()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Export a non thread-safe version using NoopLock

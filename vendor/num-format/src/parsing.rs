@@ -54,9 +54,9 @@ where
     where
         F: Format,
         N: FromFormattedStr,
-    {
-        FromFormattedStr::from_formatted_str(self.as_ref(), format)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Marker trait for number types (e.g. `u32`) that string-like types can be parsed

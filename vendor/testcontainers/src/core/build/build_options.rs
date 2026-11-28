@@ -37,9 +37,9 @@ impl BuildImageOptions {
     /// Creates a new `BuildImageOptions` with default values.
     ///
     /// All options default to `false` and `build_args` is empty.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Sets whether to skip building if the image already exists.
     ///
@@ -48,10 +48,10 @@ impl BuildImageOptions {
     /// is skipped and the existing image is used.
     ///
     /// Default: `false`
-    pub fn with_skip_if_exists(mut self, skip_if_exists: bool) -> Self {
-        self.skip_if_exists = skip_if_exists;
-        self
-    }
+    pub fn with_skip_if_exists(mut self, skip_if_exists: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Sets whether to disable build cache.
     ///
@@ -59,10 +59,10 @@ impl BuildImageOptions {
     /// ensuring a completely fresh build from scratch.
     ///
     /// Default: `false`
-    pub fn with_no_cache(mut self, no_cache: bool) -> Self {
-        self.no_cache = no_cache;
-        self
-    }
+    pub fn with_no_cache(mut self, no_cache: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Adds a single build argument.
     ///
@@ -84,10 +84,10 @@ impl BuildImageOptions {
     ///     .with_build_arg("VERSION", "1.0.0")
     ///     .with_build_arg("BUILD_DATE", "2024-01-01");
     /// ```
-    pub fn with_build_arg(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
-        self.build_args.insert(key.into(), value.into());
-        self
-    }
+    pub fn with_build_arg(mut self, key: impl Into<String>, value: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Replaces all build arguments with the provided HashMap.
     ///
@@ -111,8 +111,8 @@ impl BuildImageOptions {
     ///
     /// let opts = BuildImageOptions::new().with_build_args(args);
     /// ```
-    pub fn with_build_args(mut self, build_args: HashMap<String, String>) -> Self {
-        self.build_args = build_args;
-        self
-    }
+    pub fn with_build_args(mut self, build_args: HashMap<String, String>) -> Self { unreachable!() 
+
+
+}
 }

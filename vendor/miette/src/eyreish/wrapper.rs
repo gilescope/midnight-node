@@ -18,18 +18,18 @@ impl<M> Debug for DisplayError<M>
 where
     M: Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M> Display for DisplayError<M>
 where
     M: Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M> StdError for DisplayError<M> where M: Display + 'static {}
@@ -39,33 +39,33 @@ impl<M> Debug for MessageError<M>
 where
     M: Display + Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M> Display for MessageError<M>
 where
     M: Display + Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M> StdError for MessageError<M> where M: Display + Debug + 'static {}
 impl<M> Diagnostic for MessageError<M> where M: Display + Debug + 'static {}
 
 impl Debug for NoneError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt("Option was None", f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Display for NoneError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt("Option was None", f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl StdError for NoneError {}
@@ -75,65 +75,65 @@ impl Diagnostic for NoneError {}
 pub(crate) struct BoxedError(pub(crate) Box<dyn Diagnostic + Send + Sync>);
 
 impl Diagnostic for BoxedError {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.0.code()
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<miette::Severity> {
-        self.0.severity()
-    }
+}
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.0.help()
-    }
+    fn severity(&self) -> Option<miette::Severity> { unreachable!() 
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.0.url()
-    }
+}
 
-    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> {
-        self.0.labels()
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn source_code(&self) -> Option<&dyn miette::SourceCode> {
-        self.0.source_code()
-    }
+}
 
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        self.0.related()
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> {
-        self.0.diagnostic_source()
-    }
+}
+
+    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> { unreachable!() 
+
+}
+
+    fn source_code(&self) -> Option<&dyn miette::SourceCode> { unreachable!() 
+
+}
+
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
+
+    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> { unreachable!() 
+
+}
 }
 
 impl Debug for BoxedError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Display for BoxedError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl StdError for BoxedError {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.0.source()
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
 
-    fn description(&self) -> &str {
-        #[allow(deprecated)]
-        self.0.description()
-    }
+}
 
-    fn cause(&self) -> Option<&dyn StdError> {
-        #[allow(deprecated)]
-        self.0.cause()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+}
+
+    fn cause(&self) -> Option<&dyn StdError> { unreachable!() 
+
+
+}
 }
 
 pub(crate) struct WithSourceCode<E, C> {
@@ -142,93 +142,93 @@ pub(crate) struct WithSourceCode<E, C> {
 }
 
 impl<E: Diagnostic, C: SourceCode> Diagnostic for WithSourceCode<E, C> {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.code()
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<miette::Severity> {
-        self.error.severity()
-    }
+}
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.help()
-    }
+    fn severity(&self) -> Option<miette::Severity> { unreachable!() 
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.url()
-    }
+}
 
-    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> {
-        self.error.labels()
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn source_code(&self) -> Option<&dyn miette::SourceCode> {
-        Some(&self.source_code)
-    }
+}
 
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        self.error.related()
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> {
-        self.error.diagnostic_source()
-    }
+}
+
+    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> { unreachable!() 
+
+}
+
+    fn source_code(&self) -> Option<&dyn miette::SourceCode> { unreachable!() 
+
+}
+
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
+
+    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> { unreachable!() 
+
+}
 }
 
 impl<C: SourceCode> Diagnostic for WithSourceCode<Report, C> {
-    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.code()
-    }
+    fn code<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn severity(&self) -> Option<miette::Severity> {
-        self.error.severity()
-    }
+}
 
-    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.help()
-    }
+    fn severity(&self) -> Option<miette::Severity> { unreachable!() 
 
-    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> {
-        self.error.url()
-    }
+}
 
-    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> {
-        self.error.labels()
-    }
+    fn help<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn source_code(&self) -> Option<&dyn miette::SourceCode> {
-        Some(&self.source_code)
-    }
+}
 
-    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> {
-        self.error.related()
-    }
+    fn url<'a>(&'a self) -> Option<Box<dyn Display + 'a>> { unreachable!() 
 
-    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> {
-        self.error.diagnostic_source()
-    }
+}
+
+    fn labels<'a>(&'a self) -> Option<Box<dyn Iterator<Item = LabeledSpan> + 'a>> { unreachable!() 
+
+}
+
+    fn source_code(&self) -> Option<&dyn miette::SourceCode> { unreachable!() 
+
+}
+
+    fn related<'a>(&'a self) -> Option<Box<dyn Iterator<Item = &'a dyn Diagnostic> + 'a>> { unreachable!() 
+
+}
+
+    fn diagnostic_source(&self) -> Option<&dyn Diagnostic> { unreachable!() 
+
+}
 }
 
 impl<E: Debug, C> Debug for WithSourceCode<E, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(&self.error, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<E: Display, C> Display for WithSourceCode<E, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Display::fmt(&self.error, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<E: StdError, C> StdError for WithSourceCode<E, C> {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.error.source()
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 impl<C> StdError for WithSourceCode<Report, C> {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.error.source()
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }

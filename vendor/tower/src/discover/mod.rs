@@ -92,9 +92,9 @@ where
     fn poll_discover(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<D::Ok, D::Error>>> {
-        TryStream::try_poll_next(self, cx)
-    }
+    ) -> Poll<Option<Result<D::Ok, D::Error>>> { unreachable!() 
+
+}
 }
 
 /// A change in the service set.

@@ -111,44 +111,44 @@ pub struct OneOf<'a, P: 'a>(pub &'a [P]);
 
 impl<'a, P: Recognize> Recognize for OneOf<'a, P> {
     #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> {
-        for ref p in self.0 {
-            if let Some(len) = p.p(s) {
-                return Some(len);
-            }
-        }
-        None
-    }
+    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub struct OneOrMore<P>(pub P);
 
 impl<P: Recognize> Recognize for OneOrMore<P> {
     #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> {
-        let mut i = 0;
-        let mut count = 0;
-        while let Some(len) = self.0.p(&s[i..]) {
-            i += len;
-            count += 1;
-        }
-        if count >= 1 {
-            Some(i)
-        } else {
-            None
-        }
-    }
+    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ZeroOrMore<P>(pub P);
 
 impl<P: Recognize> Recognize for ZeroOrMore<P> {
     #[inline]
-    fn p(&self, s: &[u8]) -> Option<usize> {
-        let mut i = 0;
-        while let Some(len) = self.0.p(&s[i..]) {
-            i += len;
-        }
-        Some(i)
-    }
+    fn p(&self, s: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 }

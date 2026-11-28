@@ -922,18 +922,18 @@ icu_provider::data_struct!(
 // See CodePointSetData for documentation of these functions
 impl<'data> PropertyCodePointSet<'data> {
     #[inline]
-    pub(crate) fn contains(&self, ch: char) -> bool {
-        match *self {
-            Self::InversionList(ref l) => l.contains(ch),
-        }
-    }
+    pub(crate) fn contains(&self, ch: char) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn contains32(&self, ch: u32) -> bool {
-        match *self {
-            Self::InversionList(ref l) => l.contains32(ch),
-        }
-    }
+    pub(crate) fn contains32(&self, ch: u32) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) fn iter_ranges(&self) -> impl Iterator<Item = RangeInclusive<u32>> + '_ {
@@ -952,27 +952,27 @@ impl<'data> PropertyCodePointSet<'data> {
     }
 
     #[inline]
-    pub(crate) fn from_code_point_inversion_list(l: CodePointInversionList<'static>) -> Self {
-        Self::InversionList(l)
-    }
+    pub(crate) fn from_code_point_inversion_list(l: CodePointInversionList<'static>) -> Self { unreachable!() 
+
+}
 
     #[inline]
     #[allow(clippy::unnecessary_wraps)] // extensibly designed
     pub(crate) fn as_code_point_inversion_list(
         &'_ self,
-    ) -> Option<&'_ CodePointInversionList<'data>> {
-        match *self {
-            Self::InversionList(ref l) => Some(l),
-            // any other backing data structure that cannot return a CPInvList in O(1) time should return None
-        }
-    }
+    ) -> Option<&'_ CodePointInversionList<'data>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn to_code_point_inversion_list(&self) -> CodePointInversionList<'_> {
-        match *self {
-            Self::InversionList(ref t) => ZeroFrom::zero_from(t),
-        }
-    }
+    pub(crate) fn to_code_point_inversion_list(&self) -> CodePointInversionList<'_> { unreachable!() 
+
+
+
+}
 }
 
 /// A map efficiently storing data about individual characters.
@@ -1006,11 +1006,11 @@ icu_provider::data_struct!(
 // See CodePointMapData for documentation of these functions
 impl<'data, T: TrieValue> PropertyCodePointMap<'data, T> {
     #[inline]
-    pub(crate) fn get32(&self, ch: u32) -> T {
-        match *self {
-            Self::CodePointTrie(ref t) => t.get32(ch),
-        }
-    }
+    pub(crate) fn get32(&self, ch: u32) -> T { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) fn get(&self, c: char) -> T {
@@ -1026,21 +1026,21 @@ impl<'data, T: TrieValue> PropertyCodePointMap<'data, T> {
     ) -> Result<PropertyCodePointMap<'data, P>, zerovec::ule::UleError>
     where
         P: TrieValue,
-    {
-        match self {
-            Self::CodePointTrie(t) => t
-                .try_into_converted()
-                .map(PropertyCodePointMap::CodePointTrie),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    pub(crate) fn get_set_for_value(&self, value: T) -> CodePointInversionList<'static> {
-        match *self {
-            Self::CodePointTrie(ref t) => t.get_set_for_value(value),
-        }
-    }
+    pub(crate) fn get_set_for_value(&self, value: T) -> CodePointInversionList<'static> { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) fn iter_ranges(&self) -> impl Iterator<Item = CodePointMapRange<T>> + '_ {
@@ -1059,25 +1059,25 @@ impl<'data, T: TrieValue> PropertyCodePointMap<'data, T> {
     }
 
     #[inline]
-    pub(crate) fn from_code_point_trie(trie: CodePointTrie<'static, T>) -> Self {
-        Self::CodePointTrie(trie)
-    }
+    pub(crate) fn from_code_point_trie(trie: CodePointTrie<'static, T>) -> Self { unreachable!() 
+
+}
 
     #[inline]
     #[allow(clippy::unnecessary_wraps)] // extensibly designed
-    pub(crate) fn as_code_point_trie(&self) -> Option<&CodePointTrie<'data, T>> {
-        match *self {
-            Self::CodePointTrie(ref t) => Some(t),
-            // any other backing data structure that cannot return a CPT in O(1) time should return None
-        }
-    }
+    pub(crate) fn as_code_point_trie(&self) -> Option<&CodePointTrie<'data, T>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn to_code_point_trie(&self) -> CodePointTrie<'_, T> {
-        match *self {
-            Self::CodePointTrie(ref t) => ZeroFrom::zero_from(t),
-        }
-    }
+    pub(crate) fn to_code_point_trie(&self) -> CodePointTrie<'_, T> { unreachable!() 
+
+
+
+}
 }
 
 /// A set of characters and strings which share a particular property value.
@@ -1109,59 +1109,59 @@ icu_provider::data_struct!(
 
 impl<'data> PropertyUnicodeSet<'data> {
     #[inline]
-    pub(crate) fn contains_str(&self, s: &str) -> bool {
-        match *self {
-            Self::CPInversionListStrList(ref l) => l.contains_str(s),
-        }
-    }
+    pub(crate) fn contains_str(&self, s: &str) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn contains_utf8(&self, s: &[u8]) -> bool {
-        match *self {
-            Self::CPInversionListStrList(ref l) => l.contains_utf8(s),
-        }
-    }
+    pub(crate) fn contains_utf8(&self, s: &[u8]) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn contains32(&self, cp: u32) -> bool {
-        match *self {
-            Self::CPInversionListStrList(ref l) => l.contains32(cp),
-        }
-    }
+    pub(crate) fn contains32(&self, cp: u32) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn contains(&self, ch: char) -> bool {
-        match *self {
-            Self::CPInversionListStrList(ref l) => l.contains(ch),
-        }
-    }
+    pub(crate) fn contains(&self, ch: char) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
     pub(crate) fn from_code_point_inversion_list_string_list(
         l: CodePointInversionListAndStringList<'static>,
-    ) -> Self {
-        Self::CPInversionListStrList(l)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     #[inline]
     #[allow(clippy::unnecessary_wraps)] // extensibly designed
     pub(crate) fn as_code_point_inversion_list_string_list(
         &'_ self,
-    ) -> Option<&'_ CodePointInversionListAndStringList<'data>> {
-        match *self {
-            Self::CPInversionListStrList(ref l) => Some(l),
-            // any other backing data structure that cannot return a CPInversionListStrList in O(1) time should return None
-        }
-    }
+    ) -> Option<&'_ CodePointInversionListAndStringList<'data>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn to_code_point_inversion_list_string_list(
         &self,
-    ) -> CodePointInversionListAndStringList<'_> {
-        match *self {
-            Self::CPInversionListStrList(ref t) => ZeroFrom::zero_from(t),
-        }
-    }
+    ) -> CodePointInversionListAndStringList<'_> { unreachable!() 
+
+
+
+}
 }
 
 /// A struct that efficiently stores `Script` and `Script_Extensions` property data.

@@ -25,15 +25,15 @@ pub struct CreationError<T> {
 impl<T> CreationError<T> {
     /// Returns the source data.
     #[must_use]
-    pub fn into_source(self) -> T {
-        self.source
-    }
+    pub fn into_source(self) -> T { unreachable!() 
+
+}
 
     /// Returns the validation error.
     #[must_use]
-    pub fn validation_error(&self) -> Error {
-        self.error
-    }
+    pub fn validation_error(&self) -> Error { unreachable!() 
+
+}
 
     /// Creates a new `CreationError`.
     #[must_use]
@@ -43,27 +43,27 @@ impl<T> CreationError<T> {
 }
 
 impl<T: fmt::Debug> fmt::Debug for CreationError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CreationError")
-            .field("source", &self.source)
-            .field("error", &self.error)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Clone> Clone for CreationError<T> {
-    fn clone(&self) -> Self {
-        Self {
-            source: self.source.clone(),
-            error: self.error,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for CreationError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.error.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

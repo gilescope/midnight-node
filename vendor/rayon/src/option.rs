@@ -25,9 +25,9 @@ impl<T: Send> IntoParallelIterator for Option<T> {
     type Item = T;
     type Iter = IntoIter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IntoIter { opt: self }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<T: Send> ParallelIterator for IntoIter<T> {
@@ -36,40 +36,40 @@ impl<T: Send> ParallelIterator for IntoIter<T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.drive(consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for IntoIter<T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        let mut folder = consumer.into_folder();
-        if let Some(item) = self.opt {
-            folder = folder.consume(item);
-        }
-        folder.complete()
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        match self.opt {
-            Some(_) => 1,
-            None => 0,
-        }
-    }
+
+
+
+
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(OptionProducer { opt: self.opt })
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A parallel iterator over a reference to the [`Some`] variant of an [`Option`].
@@ -85,22 +85,22 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Sync> IntoParallelIterator for &'a Option<T> {
     type Item = &'a T;
     type Iter = Iter<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        Iter {
-            inner: self.as_ref().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -124,11 +124,11 @@ impl<'a, T: Send> IntoParallelIterator for &'a mut Option<T> {
     type Item = &'a mut T;
     type Iter = IterMut<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IterMut {
-            inner: self.as_mut().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -145,19 +145,19 @@ impl<T: Send> Producer for OptionProducer<T> {
     type Item = T;
     type IntoIter = std::option::IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.opt.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        debug_assert!(index <= 1);
-        let none = OptionProducer { opt: None };
-        if index == 0 {
-            (none, self)
-        } else {
-            (self, none)
-        }
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Collect an arbitrary `Option`-wrapped collection.
@@ -172,26 +172,26 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = Option<T>>,
-    {
-        fn check<T>(found_none: &AtomicBool) -> impl Fn(&Option<T>) + '_ {
-            move |item| {
-                if item.is_none() {
-                    found_none.store(true, Ordering::Relaxed);
-                }
-            }
-        }
+    { unreachable!() 
 
-        let found_none = AtomicBool::new(false);
-        let collection = par_iter
-            .into_par_iter()
-            .inspect(check(&found_none))
-            .while_some()
-            .collect();
 
-        if found_none.load(Ordering::Relaxed) {
-            None
-        } else {
-            Some(collection)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

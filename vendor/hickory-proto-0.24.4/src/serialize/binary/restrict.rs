@@ -24,13 +24,13 @@ impl<T> Restrict<T> {
     ///
     /// If `f` returns true then the value is valid and a chainable `Verified` type is returned
     #[inline]
-    pub fn verify<'a, F: Fn(&'a T) -> bool>(&'a self, f: F) -> Verified<'a, T> {
-        if f(&self.0) {
-            Verified(VerifiedInner::Valid(&self.0))
-        } else {
-            Verified(VerifiedInner::Invalid(&self.0))
-        }
-    }
+    pub fn verify<'a, F: Fn(&'a T) -> bool>(&'a self, f: F) -> Verified<'a, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// It is the responsibility of this function to verify the contained type is valid.
     ///
@@ -81,21 +81,21 @@ pub struct Verified<'a, T>(VerifiedInner<'a, T>);
 impl<T> Verified<'_, T> {
     /// Perform some operation on the data, and return a result.
     #[inline]
-    pub fn then<R, F: Fn(&T) -> R>(&self, f: F) -> Result<R, &T> {
-        match self.0 {
-            VerifiedInner::Valid(t) => Ok(f(t)),
-            VerifiedInner::Invalid(t) => Err(t),
-        }
-    }
+    pub fn then<R, F: Fn(&T) -> R>(&self, f: F) -> Result<R, &T> { unreachable!() 
+
+
+
+
+}
 
     /// Is this valid
     #[inline]
-    pub fn is_valid(&self) -> bool {
-        match self.0 {
-            VerifiedInner::Valid(_) => true,
-            VerifiedInner::Invalid(_) => false,
-        }
-    }
+    pub fn is_valid(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// Verified data that can be operated on
@@ -123,15 +123,15 @@ impl RestrictedMath for Restrict<usize> {
     type Arg = usize;
     type Value = usize;
 
-    fn checked_add(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
-        self.0.checked_add(arg).map(Restrict).ok_or(arg)
-    }
+    fn checked_add(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> { unreachable!() 
+
+}
     fn checked_sub(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
         self.0.checked_sub(arg).map(Restrict).ok_or(arg)
     }
-    fn checked_mul(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
-        self.0.checked_mul(arg).map(Restrict).ok_or(arg)
-    }
+    fn checked_mul(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> { unreachable!() 
+
+}
 }
 
 impl RestrictedMath for Restrict<u8> {
@@ -153,15 +153,15 @@ impl RestrictedMath for Restrict<u16> {
     type Arg = u16;
     type Value = u16;
 
-    fn checked_add(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
-        self.0.checked_add(arg).map(Restrict).ok_or(arg)
-    }
+    fn checked_add(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> { unreachable!() 
+
+}
     fn checked_sub(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
         self.0.checked_sub(arg).map(Restrict).ok_or(arg)
     }
-    fn checked_mul(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> {
-        self.0.checked_mul(arg).map(Restrict).ok_or(arg)
-    }
+    fn checked_mul(&self, arg: Self::Arg) -> Result<Restrict<Self::Value>, Self::Arg> { unreachable!() 
+
+}
 }
 
 impl<R, A> RestrictedMath for Result<R, A>

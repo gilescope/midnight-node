@@ -34,16 +34,16 @@ pub trait NoDelay {
 }
 
 impl NoDelay for TcpStream {
-    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> {
-        TcpStream::set_nodelay(self, nodelay)
-    }
+    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "native-tls")]
 impl<S: Read + Write + NoDelay> NoDelay for TlsStream<S> {
-    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> {
-        self.get_mut().set_nodelay(nodelay)
-    }
+    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "__rustls-tls")]
@@ -53,9 +53,9 @@ where
     SD: rustls::SideData,
     T: Read + Write + NoDelay,
 {
-    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> {
-        self.sock.set_nodelay(nodelay)
-    }
+    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> { unreachable!() 
+
+}
 }
 
 /// A stream that might be protected with TLS.
@@ -73,74 +73,74 @@ pub enum MaybeTlsStream<S: Read + Write> {
 }
 
 impl<S: Read + Write + Debug> Debug for MaybeTlsStream<S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Plain(s) => f.debug_tuple("MaybeTlsStream::Plain").field(s).finish(),
-            #[cfg(feature = "native-tls")]
-            Self::NativeTls(s) => f.debug_tuple("MaybeTlsStream::NativeTls").field(s).finish(),
-            #[cfg(feature = "__rustls-tls")]
-            Self::Rustls(s) => {
-                struct RustlsStreamDebug<'a, S: Read + Write>(
-                    &'a rustls::StreamOwned<rustls::ClientConnection, S>,
-                );
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                impl<S: Read + Write + Debug> Debug for RustlsStreamDebug<'_, S> {
-                    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                        f.debug_struct("StreamOwned")
-                            .field("conn", &self.0.conn)
-                            .field("sock", &self.0.sock)
-                            .finish()
-                    }
-                }
 
-                f.debug_tuple("MaybeTlsStream::Rustls").field(&RustlsStreamDebug(s)).finish()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Read + Write> Read for MaybeTlsStream<S> {
-    fn read(&mut self, buf: &mut [u8]) -> IoResult<usize> {
-        match *self {
-            MaybeTlsStream::Plain(ref mut s) => s.read(buf),
-            #[cfg(feature = "native-tls")]
-            MaybeTlsStream::NativeTls(ref mut s) => s.read(buf),
-            #[cfg(feature = "__rustls-tls")]
-            MaybeTlsStream::Rustls(ref mut s) => s.read(buf),
-        }
-    }
+    fn read(&mut self, buf: &mut [u8]) -> IoResult<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Read + Write> Write for MaybeTlsStream<S> {
-    fn write(&mut self, buf: &[u8]) -> IoResult<usize> {
-        match *self {
-            MaybeTlsStream::Plain(ref mut s) => s.write(buf),
-            #[cfg(feature = "native-tls")]
-            MaybeTlsStream::NativeTls(ref mut s) => s.write(buf),
-            #[cfg(feature = "__rustls-tls")]
-            MaybeTlsStream::Rustls(ref mut s) => s.write(buf),
-        }
-    }
+    fn write(&mut self, buf: &[u8]) -> IoResult<usize> { unreachable!() 
 
-    fn flush(&mut self) -> IoResult<()> {
-        match *self {
-            MaybeTlsStream::Plain(ref mut s) => s.flush(),
-            #[cfg(feature = "native-tls")]
-            MaybeTlsStream::NativeTls(ref mut s) => s.flush(),
-            #[cfg(feature = "__rustls-tls")]
-            MaybeTlsStream::Rustls(ref mut s) => s.flush(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> IoResult<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Read + Write + NoDelay> NoDelay for MaybeTlsStream<S> {
-    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> {
-        match *self {
-            MaybeTlsStream::Plain(ref mut s) => s.set_nodelay(nodelay),
-            #[cfg(feature = "native-tls")]
-            MaybeTlsStream::NativeTls(ref mut s) => s.set_nodelay(nodelay),
-            #[cfg(feature = "__rustls-tls")]
-            MaybeTlsStream::Rustls(ref mut s) => s.set_nodelay(nodelay),
-        }
-    }
+    fn set_nodelay(&mut self, nodelay: bool) -> IoResult<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

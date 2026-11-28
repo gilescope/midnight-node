@@ -126,41 +126,41 @@ impl<'a> WriterBackend for BytesMutWriterBackend<'a> {
         Ok(())
     }
 
-    fn pb_write_u32(&mut self, x: u32) -> quick_protobuf::Result<()> {
-        self.dst.put_u32_le(x);
+    fn pb_write_u32(&mut self, x: u32) -> quick_protobuf::Result<()> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn pb_write_i32(&mut self, x: i32) -> quick_protobuf::Result<()> {
-        self.dst.put_i32_le(x);
 
-        Ok(())
-    }
+}
 
-    fn pb_write_f32(&mut self, x: f32) -> quick_protobuf::Result<()> {
-        self.dst.put_f32_le(x);
+    fn pb_write_i32(&mut self, x: i32) -> quick_protobuf::Result<()> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn pb_write_u64(&mut self, x: u64) -> quick_protobuf::Result<()> {
-        self.dst.put_u64_le(x);
 
-        Ok(())
-    }
+}
 
-    fn pb_write_i64(&mut self, x: i64) -> quick_protobuf::Result<()> {
-        self.dst.put_i64_le(x);
+    fn pb_write_f32(&mut self, x: f32) -> quick_protobuf::Result<()> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn pb_write_f64(&mut self, x: f64) -> quick_protobuf::Result<()> {
-        self.dst.put_f64_le(x);
 
-        Ok(())
-    }
+}
+
+    fn pb_write_u64(&mut self, x: u64) -> quick_protobuf::Result<()> { unreachable!() 
+
+
+
+}
+
+    fn pb_write_i64(&mut self, x: i64) -> quick_protobuf::Result<()> { unreachable!() 
+
+
+
+}
+
+    fn pb_write_f64(&mut self, x: f64) -> quick_protobuf::Result<()> { unreachable!() 
+
+
+
+}
 
     fn pb_write_all(&mut self, buf: &[u8]) -> quick_protobuf::Result<()> {
         self.dst.put_slice(buf);

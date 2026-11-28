@@ -56,23 +56,23 @@ pub struct Duration {
 
 impl fmt::Debug for Duration {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Duration")
-            .field("seconds", &self.seconds)
-            .field("nanoseconds", &self.nanoseconds)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for Duration {
     #[inline]
-    fn default() -> Self {
-        Self {
-            seconds: 0,
-            nanoseconds: Nanoseconds::new_static::<0>(),
-            padding: Padding::Optimize,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// This is adapted from the [`std` implementation][std], which uses mostly bit
@@ -1242,13 +1242,13 @@ impl Duration {
         note = "extremely limited use case, not intended for benchmarking"
     )]
     #[expect(deprecated)]
-    pub fn time_fn<T>(f: impl FnOnce() -> T) -> (Self, T) {
-        let start = Instant::now();
-        let return_value = f();
-        let end = Instant::now();
+    pub fn time_fn<T>(f: impl FnOnce() -> T) -> (Self, T) { unreachable!() 
 
-        (end - start, return_value)
-    }
+
+
+
+
+}
 }
 
 /// The format returned by this implementation is not stable and must not be relied upon.
@@ -1266,114 +1266,114 @@ impl Duration {
 /// For the purposes of this implementation, a day is exactly 24 hours and a minute is exactly 60
 /// seconds.
 impl fmt::Display for Duration {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.is_negative() {
-            f.write_str("-")?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if let Some(_precision) = f.precision() {
-            // Concise, rounded representation.
 
-            if self.is_zero() {
-                // Write a zero value with the requested precision.
-                return (0.).fmt(f).and_then(|_| f.write_str("s"));
-            }
 
-            /// Format the first item that produces a value greater than 1 and then break.
-            macro_rules! item {
-                ($name:literal, $value:expr) => {
-                    let value = $value;
-                    if value >= 1.0 {
-                        return value.fmt(f).and_then(|_| f.write_str($name));
-                    }
-                };
-            }
 
-            // Even if this produces a de-normal float, because we're rounding we don't really care.
-            let seconds = self.unsigned_abs().as_secs_f64();
 
-            item!("d", seconds / Second::per_t::<f64>(Day));
-            item!("h", seconds / Second::per_t::<f64>(Hour));
-            item!("m", seconds / Second::per_t::<f64>(Minute));
-            item!("s", seconds);
-            item!("ms", seconds * Millisecond::per_t::<f64>(Second));
-            item!("µs", seconds * Microsecond::per_t::<f64>(Second));
-            item!("ns", seconds * Nanosecond::per_t::<f64>(Second));
-        } else {
-            // Precise, but verbose representation.
 
-            if self.is_zero() {
-                return f.write_str("0s");
-            }
 
-            /// Format a single item.
-            macro_rules! item {
-                ($name:literal, $value:expr) => {
-                    match $value {
-                        0 => Ok(()),
-                        value => value.fmt(f).and_then(|_| f.write_str($name)),
-                    }
-                };
-            }
 
-            let seconds = self.seconds.unsigned_abs();
-            let nanoseconds = self.nanoseconds.get().unsigned_abs();
 
-            item!("d", seconds / Second::per_t::<u64>(Day))?;
-            item!(
-                "h",
-                seconds / Second::per_t::<u64>(Hour) % Hour::per_t::<u64>(Day)
-            )?;
-            item!(
-                "m",
-                seconds / Second::per_t::<u64>(Minute) % Minute::per_t::<u64>(Hour)
-            )?;
-            item!("s", seconds % Second::per_t::<u64>(Minute))?;
-            item!("ms", nanoseconds / Nanosecond::per_t::<u32>(Millisecond))?;
-            item!(
-                "µs",
-                nanoseconds / Nanosecond::per_t::<u32>(Microsecond)
-                    % Microsecond::per_t::<u32>(Millisecond)
-            )?;
-            item!("ns", nanoseconds % Nanosecond::per_t::<u32>(Microsecond))?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<StdDuration> for Duration {
     type Error = error::ConversionRange;
 
     #[inline]
-    fn try_from(original: StdDuration) -> Result<Self, error::ConversionRange> {
-        Ok(Self::new(
-            original
-                .as_secs()
-                .try_into()
-                .map_err(|_| error::ConversionRange)?,
-            original.subsec_nanos().cast_signed(),
-        ))
-    }
+    fn try_from(original: StdDuration) -> Result<Self, error::ConversionRange> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<Duration> for StdDuration {
     type Error = error::ConversionRange;
 
     #[inline]
-    fn try_from(duration: Duration) -> Result<Self, error::ConversionRange> {
-        Ok(Self::new(
-            duration
-                .seconds
-                .try_into()
-                .map_err(|_| error::ConversionRange)?,
-            duration
-                .nanoseconds
-                .get()
-                .try_into()
-                .map_err(|_| error::ConversionRange)?,
-        ))
-    }
+    fn try_from(duration: Duration) -> Result<Self, error::ConversionRange> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Add for Duration {
@@ -1384,10 +1384,10 @@ impl Add for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, rhs: Self) -> Self::Output {
-        self.checked_add(rhs)
-            .expect("overflow when adding durations")
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Add<StdDuration> for Duration {
@@ -1398,10 +1398,10 @@ impl Add<StdDuration> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, std_duration: StdDuration) -> Self::Output {
-        self + Self::try_from(std_duration)
-            .expect("overflow converting `std::time::Duration` to `time::Duration`")
-    }
+    fn add(self, std_duration: StdDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Add<Duration> for StdDuration {
@@ -1412,9 +1412,9 @@ impl Add<Duration> for StdDuration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, rhs: Duration) -> Self::Output {
-        rhs + self
-    }
+    fn add(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign<Self> for Duration {
@@ -1423,9 +1423,9 @@ impl AddAssign<Self> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Self) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for Duration {
@@ -1434,9 +1434,9 @@ impl AddAssign<StdDuration> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<Duration> for StdDuration {
@@ -1445,12 +1445,12 @@ impl AddAssign<Duration> for StdDuration {
     /// This may panic if the resulting addition cannot be represented.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = (*self + rhs).try_into().expect(
-            "Cannot represent a resulting duration in std. Try `let x = x + rhs;`, which will \
-             change the type.",
-        );
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Neg for Duration {
@@ -1461,9 +1461,9 @@ impl Neg for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn neg(self) -> Self::Output {
-        self.checked_neg().expect("overflow when negating duration")
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub for Duration {
@@ -1474,10 +1474,10 @@ impl Sub for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Self) -> Self::Output {
-        self.checked_sub(rhs)
-            .expect("overflow when subtracting durations")
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<StdDuration> for Duration {
@@ -1488,10 +1488,10 @@ impl Sub<StdDuration> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: StdDuration) -> Self::Output {
-        self - Self::try_from(rhs)
-            .expect("overflow converting `std::time::Duration` to `time::Duration`")
-    }
+    fn sub(self, rhs: StdDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<Duration> for StdDuration {
@@ -1502,11 +1502,11 @@ impl Sub<Duration> for StdDuration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Duration) -> Self::Output {
-        Duration::try_from(self)
-            .expect("overflow converting `std::time::Duration` to `time::Duration`")
-            - rhs
-    }
+    fn sub(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl SubAssign<Self> for Duration {
@@ -1515,9 +1515,9 @@ impl SubAssign<Self> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Self) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for Duration {
@@ -1526,9 +1526,9 @@ impl SubAssign<StdDuration> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<Duration> for StdDuration {
@@ -1537,12 +1537,12 @@ impl SubAssign<Duration> for StdDuration {
     /// This may panic if the resulting subtraction can not be represented.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = (*self - rhs).try_into().expect(
-            "Cannot represent a resulting duration in std. Try `let x = x - rhs;`, which will \
-             change the type.",
-        );
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Given a value and whether it is signed, cast it to the signed version.
@@ -1645,9 +1645,9 @@ impl Mul<f32> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul(self, rhs: f32) -> Self::Output {
-        Self::seconds_f32(self.as_seconds_f32() * rhs)
-    }
+    fn mul(self, rhs: f32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<Duration> for f32 {
@@ -1658,9 +1658,9 @@ impl Mul<Duration> for f32 {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul(self, rhs: Duration) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<f64> for Duration {
@@ -1671,9 +1671,9 @@ impl Mul<f64> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul(self, rhs: f64) -> Self::Output {
-        Self::seconds_f64(self.as_seconds_f64() * rhs)
-    }
+    fn mul(self, rhs: f64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<Duration> for f64 {
@@ -1684,9 +1684,9 @@ impl Mul<Duration> for f64 {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul(self, rhs: Duration) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl MulAssign<f32> for Duration {
@@ -1695,9 +1695,9 @@ impl MulAssign<f32> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul_assign(&mut self, rhs: f32) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: f32) { unreachable!() 
+
+}
 }
 
 impl MulAssign<f64> for Duration {
@@ -1706,9 +1706,9 @@ impl MulAssign<f64> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn mul_assign(&mut self, rhs: f64) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: f64) { unreachable!() 
+
+}
 }
 
 impl Div<f32> for Duration {
@@ -1719,9 +1719,9 @@ impl Div<f32> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn div(self, rhs: f32) -> Self::Output {
-        Self::seconds_f32(self.as_seconds_f32() / rhs)
-    }
+    fn div(self, rhs: f32) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<f64> for Duration {
@@ -1732,9 +1732,9 @@ impl Div<f64> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn div(self, rhs: f64) -> Self::Output {
-        Self::seconds_f64(self.as_seconds_f64() / rhs)
-    }
+    fn div(self, rhs: f64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl DivAssign<f32> for Duration {
@@ -1743,9 +1743,9 @@ impl DivAssign<f32> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn div_assign(&mut self, rhs: f32) {
-        *self = *self / rhs;
-    }
+    fn div_assign(&mut self, rhs: f32) { unreachable!() 
+
+}
 }
 
 impl DivAssign<f64> for Duration {
@@ -1754,9 +1754,9 @@ impl DivAssign<f64> for Duration {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn div_assign(&mut self, rhs: f64) {
-        *self = *self / rhs;
-    }
+    fn div_assign(&mut self, rhs: f64) { unreachable!() 
+
+}
 }
 
 impl Div for Duration {
@@ -1764,9 +1764,9 @@ impl Div for Duration {
 
     #[inline]
     #[track_caller]
-    fn div(self, rhs: Self) -> Self::Output {
-        self.as_seconds_f64() / rhs.as_seconds_f64()
-    }
+    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<StdDuration> for Duration {
@@ -1774,9 +1774,9 @@ impl Div<StdDuration> for Duration {
 
     #[inline]
     #[track_caller]
-    fn div(self, rhs: StdDuration) -> Self::Output {
-        self.as_seconds_f64() / rhs.as_secs_f64()
-    }
+    fn div(self, rhs: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Div<Duration> for StdDuration {
@@ -1784,49 +1784,49 @@ impl Div<Duration> for StdDuration {
 
     #[inline]
     #[track_caller]
-    fn div(self, rhs: Duration) -> Self::Output {
-        self.as_secs_f64() / rhs.as_seconds_f64()
-    }
+    fn div(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl PartialEq<StdDuration> for Duration {
     #[inline]
-    fn eq(&self, rhs: &StdDuration) -> bool {
-        Ok(*self) == Self::try_from(*rhs)
-    }
+    fn eq(&self, rhs: &StdDuration) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Duration> for StdDuration {
     #[inline]
-    fn eq(&self, rhs: &Duration) -> bool {
-        rhs == self
-    }
+    fn eq(&self, rhs: &Duration) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<StdDuration> for Duration {
     #[inline]
-    fn partial_cmp(&self, rhs: &StdDuration) -> Option<Ordering> {
-        if rhs.as_secs() > i64::MAX.cast_unsigned() {
-            return Some(Ordering::Less);
-        }
+    fn partial_cmp(&self, rhs: &StdDuration) -> Option<Ordering> { unreachable!() 
 
-        Some(
-            self.seconds
-                .cmp(&rhs.as_secs().cast_signed())
-                .then_with(|| {
-                    self.nanoseconds
-                        .get()
-                        .cmp(&rhs.subsec_nanos().cast_signed())
-                }),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd<Duration> for StdDuration {
     #[inline]
-    fn partial_cmp(&self, rhs: &Duration) -> Option<Ordering> {
-        rhs.partial_cmp(self).map(Ordering::reverse)
-    }
+    fn partial_cmp(&self, rhs: &Duration) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Sum for Duration {
@@ -1834,9 +1834,9 @@ impl Sum for Duration {
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = Self>,
-    {
-        iter.reduce(|a, b| a + b).unwrap_or_default()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> Sum<&'a Self> for Duration {
@@ -1844,9 +1844,9 @@ impl<'a> Sum<&'a Self> for Duration {
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = &'a Self>,
-    {
-        iter.copied().sum()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1858,16 +1858,16 @@ impl Add<Duration> for SystemTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: Duration) -> Self::Output {
-        if duration.is_zero() {
-            self
-        } else if duration.is_positive() {
-            self + duration.unsigned_abs()
-        } else {
-            debug_assert!(duration.is_negative());
-            self - duration.unsigned_abs()
-        }
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1877,9 +1877,9 @@ impl AddAssign<Duration> for SystemTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1888,16 +1888,16 @@ impl Sub<Duration> for SystemTime {
 
     #[inline]
     #[track_caller]
-    fn sub(self, duration: Duration) -> Self::Output {
-        if duration.is_zero() {
-            self
-        } else if duration.is_positive() {
-            self - duration.unsigned_abs()
-        } else {
-            debug_assert!(duration.is_negative());
-            self + duration.unsigned_abs()
-        }
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1907,7 +1907,7 @@ impl SubAssign<Duration> for SystemTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }

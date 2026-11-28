@@ -78,10 +78,10 @@ pub trait Group:
     /// This is a convenience wrapper around [`Group::try_random`] for RNGs that cannot
     /// fail. Use [`Group::try_random`] if your RNG may fail (for example, an OS-backed
     /// entropy source).
-    fn random<R: Rng + ?Sized>(rng: &mut R) -> Self {
-        let Ok(out) = Self::try_random(rng);
-        out
-    }
+    fn random<R: Rng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Returns an element chosen uniformly at random from the non-identity elements of
     /// this group using a user-provided fallible RNG.
@@ -106,9 +106,9 @@ pub trait Group:
 
     /// Multiply by the generator of the prime-order subgroup.
     #[must_use]
-    fn mul_by_generator(scalar: &Self::Scalar) -> Self {
-        Self::generator() * scalar
-    }
+    fn mul_by_generator(scalar: &Self::Scalar) -> Self { unreachable!() 
+
+}
 }
 
 /// Efficient representation of an elliptic curve point.
@@ -118,13 +118,13 @@ pub trait Curve: Group + GroupOps<Self::Affine> + GroupOpsOwned<Self::Affine> {
 
     /// Converts a batch of projective elements into affine elements. This function will
     /// panic if `p.len() != q.len()`.
-    fn batch_normalize(p: &[Self], q: &mut [Self::Affine]) {
-        assert_eq!(p.len(), q.len());
+    fn batch_normalize(p: &[Self], q: &mut [Self::Affine]) { unreachable!() 
 
-        for (p, q) in p.iter().zip(q.iter_mut()) {
-            *q = p.to_affine();
-        }
-    }
+
+
+
+
+}
 
     /// Converts this element into its affine representation.
     fn to_affine(&self) -> Self::Affine;

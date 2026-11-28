@@ -36,9 +36,9 @@ pub struct Uts46MapperBorrowed<'a> {
 
 #[cfg(feature = "compiled_data")]
 impl Default for Uts46MapperBorrowed<'static> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Uts46MapperBorrowed<'static> {
@@ -67,19 +67,19 @@ impl Uts46MapperBorrowed<'_> {
     /// This method uses the UTS 46 data and does not add a dependency on NFD
     /// data like `CanonicalCombiningClassMapBorrowed` does.
     #[inline]
-    pub fn is_virama(&self, c: char) -> bool {
-        let trie_val = self
-            .normalizer
-            .decomposing_normalizer
-            .decompositions
-            .trie
-            .get(c);
-        if crate::trie_value_has_ccc(trie_val) {
-            (trie_val as u8) == 9
-        } else {
-            false
-        }
-    }
+    pub fn is_virama(&self, c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator adaptor that turns an `Iterator` over `char`
     /// into an iterator yielding a `char` sequence that gets the following
@@ -158,18 +158,18 @@ pub struct Uts46Mapper {
 
 #[cfg(feature = "compiled_data")]
 impl Default for Uts46Mapper {
-    fn default() -> Self {
-        Self::new().static_to_owned()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Uts46Mapper {
     /// Constructs a borrowed version of this type for more efficient querying.
-    pub fn as_borrowed(&self) -> Uts46MapperBorrowed<'_> {
-        Uts46MapperBorrowed {
-            normalizer: self.normalizer.as_borrowed(),
-        }
-    }
+    pub fn as_borrowed(&self) -> Uts46MapperBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Construct with compiled data.
     #[cfg(feature = "compiled_data")]
@@ -188,9 +188,9 @@ impl Uts46Mapper {
             // UTS 46 tables merged into NormalizerNfkdTablesV1
             + DataProvider<NormalizerNfcV1>
             + ?Sized,
-    {
-        let normalizer = ComposingNormalizer::try_new_uts46_unstable(provider)?;
+    { unreachable!() 
 
-        Ok(Uts46Mapper { normalizer })
-    }
+
+
+}
 }

@@ -65,11 +65,11 @@ where
     ) -> Result<Assigned, Error>
     where
         Self: AssignmentInstructions<F, Assigned>,
-    {
-        let assigned = self.assign(layouter, value)?;
-        self.constrain_as_public_input(layouter, &assigned)?;
-        Ok(assigned)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// Instruction to constrain public inputs in committed form.

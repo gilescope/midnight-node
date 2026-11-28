@@ -193,9 +193,9 @@ impl<K, V, S> HashMap<K, V, S> {
         }
     }
 
-    pub(crate) fn actual_num_segments(&self) -> usize {
-        self.segments.len()
-    }
+    pub(crate) fn actual_num_segments(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of elements in the map.
     ///
@@ -465,24 +465,24 @@ impl<K: Hash + Eq, V, S: BuildHasher> HashMap<K, V, S> {
         result
     }
 
-    pub(crate) fn keys<T>(&self, segment: usize, with_key: impl FnMut(&K) -> T) -> Option<Vec<T>> {
-        if segment >= self.segments.len() {
-            return None;
-        }
+    pub(crate) fn keys<T>(&self, segment: usize, with_key: impl FnMut(&K) -> T) -> Option<Vec<T>> { unreachable!() 
 
-        let Segment {
-            ref bucket_array,
-            ref len,
-        } = self.segments[segment];
 
-        let bucket_array_ref = BucketArrayRef {
-            bucket_array,
-            build_hasher: &self.build_hasher,
-            len,
-        };
 
-        Some(bucket_array_ref.keys(with_key))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub(crate) fn hash<Q>(&self, key: &Q) -> u64

@@ -91,10 +91,10 @@ pub struct HttpClientBuilder<L = Identity> {
 
 impl<L> HttpClientBuilder<L> {
 	/// Set the maximum size of a request body in bytes. Default is 10 MiB.
-	pub fn max_request_size(mut self, size: u32) -> Self {
-		self.max_request_size = size;
-		self
-	}
+	pub fn max_request_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum size of a response in bytes. Default is 10 MiB.
 	pub fn max_response_size(mut self, size: u32) -> Self {
@@ -109,10 +109,10 @@ impl<L> HttpClientBuilder<L> {
 	}
 
 	/// Set the maximum number of concurrent requests. Default disabled.
-	pub fn max_concurrent_requests(mut self, max_concurrent_requests: usize) -> Self {
-		self.max_concurrent_requests = Some(max_concurrent_requests);
-		self
-	}
+	pub fn max_concurrent_requests(mut self, max_concurrent_requests: usize) -> Self { unreachable!() 
+
+
+}
 
 	/// Force to use the rustls native certificate store.
 	///
@@ -180,57 +180,57 @@ impl<L> HttpClientBuilder<L> {
 	/// let client_builder = HttpClientBuilder::new().with_custom_cert_store(tls_cfg);
 	/// ```
 	#[cfg(feature = "tls")]
-	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self {
-		self.certificate_store = CertificateStore::Custom(cfg);
-		self
-	}
+	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure the data type of the request object ID (default is number).
-	pub fn id_format(mut self, id_kind: IdKind) -> Self {
-		self.id_kind = id_kind;
-		self
-	}
+	pub fn id_format(mut self, id_kind: IdKind) -> Self { unreachable!() 
+
+
+}
 
 	/// Max length for logging for requests and responses in number characters.
 	///
 	/// Logs bigger than this limit will be truncated.
-	pub fn set_max_logging_length(mut self, max: u32) -> Self {
-		self.max_log_length = max;
-		self
-	}
+	pub fn set_max_logging_length(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set a custom header passed to the server with every request (default is none).
 	///
 	/// The caller is responsible for checking that the headers do not conflict or are duplicated.
-	pub fn set_headers(mut self, headers: HeaderMap) -> Self {
-		self.headers = headers;
-		self
-	}
+	pub fn set_headers(mut self, headers: HeaderMap) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
 	///
 	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self {
-		self.tcp_no_delay = no_delay;
-		self
-	}
+	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
+
+
+}
 
 	/// Set custom tower middleware.
-	pub fn set_http_middleware<T>(self, service_builder: tower::ServiceBuilder<T>) -> HttpClientBuilder<T> {
-		HttpClientBuilder {
-			#[cfg(feature = "tls")]
-			certificate_store: self.certificate_store,
-			id_kind: self.id_kind,
-			headers: self.headers,
-			max_log_length: self.max_log_length,
-			max_request_size: self.max_request_size,
-			max_response_size: self.max_response_size,
-			service_builder,
-			request_timeout: self.request_timeout,
-			tcp_no_delay: self.tcp_no_delay,
-			max_concurrent_requests: self.max_concurrent_requests,
-		}
-	}
+	pub fn set_http_middleware<T>(self, service_builder: tower::ServiceBuilder<T>) -> HttpClientBuilder<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, S, L> HttpClientBuilder<L>
@@ -303,9 +303,9 @@ impl Default for HttpClientBuilder<Identity> {
 
 impl HttpClientBuilder<Identity> {
 	/// Create a new builder.
-	pub fn new() -> HttpClientBuilder<Identity> {
-		HttpClientBuilder::default()
-	}
+	pub fn new() -> HttpClientBuilder<Identity> { unreachable!() 
+
+}
 }
 
 /// JSON-RPC HTTP Client that provides functionality to perform method calls and notifications.
@@ -323,9 +323,9 @@ pub struct HttpClient<S = HttpBackend> {
 
 impl HttpClient<HttpBackend> {
 	/// Create a builder for the HttpClient.
-	pub fn builder() -> HttpClientBuilder<Identity> {
-		HttpClientBuilder::new()
-	}
+	pub fn builder() -> HttpClientBuilder<Identity> { unreachable!() 
+
+}
 }
 
 #[async_trait]

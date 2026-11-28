@@ -102,20 +102,20 @@ where
     type ReaderCore = Sha3ReaderCore<Rate>;
 
     #[inline]
-    fn finalize_xof_core(&mut self, buffer: &mut Buffer<Self>) -> Self::ReaderCore {
-        let pos = buffer.get_pos();
-        let mut block = buffer.pad_with_zeros();
-        block[pos] = PAD;
-        let n = block.len();
-        block[n - 1] |= 0x80;
+    fn finalize_xof_core(&mut self, buffer: &mut Buffer<Self>) -> Self::ReaderCore { unreachable!() 
 
-        self.keccak.with_f1600(|f1600| {
-            xor_block(&mut self.state, &block);
-            f1600(&mut self.state);
-        });
 
-        Sha3ReaderCore::new(&self.state, self.keccak)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> Default for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -139,9 +139,9 @@ where
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
     #[inline]
-    fn reset(&mut self) {
-        *self = Default::default();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> AlgorithmName for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -149,10 +149,10 @@ where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // TODO: change algorithm name depending on the generic parameters
-        f.write_str("Sha3")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> fmt::Debug for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -160,9 +160,9 @@ where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
     OutputSize: ArraySize + IsLessOrEqual<U200, Output = True>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha3FixedCore<Rate, OutputSize, PAD, ROUNDS> { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Rate, OutputSize, const PAD: u8> Drop for Sha3HasherCore<Rate, OutputSize, PAD>
@@ -195,31 +195,31 @@ where
 {
     type SerializedStateSize = U200;
 
-    fn serialize(&self) -> SerializedState<Self> {
-        let mut serialized_state = SerializedState::<Self>::default();
-        let chunks = serialized_state.chunks_exact_mut(8);
-        for (val, chunk) in self.state.as_ref().iter().zip(chunks) {
-            chunk.copy_from_slice(&val.to_le_bytes());
-        }
+    fn serialize(&self) -> SerializedState<Self> { unreachable!() 
 
-        serialized_state
-    }
+
+
+
+
+
+
+}
 
     fn deserialize(
         serialized_state: &SerializedState<Self>,
-    ) -> Result<Self, DeserializeStateError> {
-        let mut state = State1600::default();
-        let chunks = serialized_state.chunks_exact(8);
-        for (val, chunk) in state.iter_mut().zip(chunks) {
-            *val = u64::from_le_bytes(chunk.try_into().unwrap());
-        }
+    ) -> Result<Self, DeserializeStateError> { unreachable!() 
 
-        Ok(Self {
-            state,
-            keccak: Keccak::new(),
-            _pd: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Core SHA-3 XOF reader.
@@ -237,10 +237,10 @@ impl<Rate> Sha3ReaderCore<Rate>
 where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
 {
-    pub(crate) fn new(&state: &State1600, keccak: Keccak) -> Self {
-        let _pd = PhantomData;
-        Self { state, keccak, _pd }
-    }
+    pub(crate) fn new(&state: &State1600, keccak: Keccak) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<Rate> BlockSizeUser for Sha3ReaderCore<Rate>
@@ -255,36 +255,36 @@ where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
 {
     #[inline]
-    fn read_block(&mut self) -> Block<Self> {
-        let mut block = Block::<Self>::default();
-        for (src, dst) in self.state.iter().zip(block.chunks_mut(8)) {
-            dst.copy_from_slice(&src.to_le_bytes()[..dst.len()]);
-        }
-        self.keccak.with_f1600(|f1600| f1600(&mut self.state));
-        block
-    }
+    fn read_block(&mut self) -> Block<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Rate> Drop for Sha3ReaderCore<Rate>
 where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
 {
-    fn drop(&mut self) {
-        #[cfg(feature = "zeroize")]
-        {
-            use digest::zeroize::Zeroize;
-            self.state.zeroize();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Rate> fmt::Debug for Sha3ReaderCore<Rate>
 where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Sha3ReaderCore { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]

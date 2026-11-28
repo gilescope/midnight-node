@@ -59,12 +59,12 @@ pub enum MemoryGrowCost {
 
 impl MemoryGrowCost {
 	/// True iff memory growths code needs to be injected.
-	fn enabled(&self) -> bool {
-		match self {
-			Self::Free => false,
-			Self::Linear(_) => true,
-		}
-	}
+	fn enabled(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// A type that implements [`Rules`] so that every instruction costs the same.
@@ -87,30 +87,30 @@ impl ConstantCostRules {
 	///
 	/// Uses `instruction_cost` for every instruction and `memory_grow_cost` to dynamically
 	/// meter the memory growth instruction.
-	pub fn new(instruction_cost: u32, memory_grow_cost: u32, call_per_local_cost: u32) -> Self {
-		Self { instruction_cost, memory_grow_cost, call_per_local_cost }
-	}
+	pub fn new(instruction_cost: u32, memory_grow_cost: u32, call_per_local_cost: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ConstantCostRules {
 	/// Uses instruction cost of `1` and disables memory growth instrumentation.
-	fn default() -> Self {
-		Self { instruction_cost: 1, memory_grow_cost: 0, call_per_local_cost: 1 }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Rules for ConstantCostRules {
-	fn instruction_cost(&self, _: &Instruction) -> Option<u32> {
-		Some(self.instruction_cost)
-	}
+	fn instruction_cost(&self, _: &Instruction) -> Option<u32> { unreachable!() 
 
-	fn memory_grow_cost(&self) -> MemoryGrowCost {
-		NonZeroU32::new(self.memory_grow_cost).map_or(MemoryGrowCost::Free, MemoryGrowCost::Linear)
-	}
+}
 
-	fn call_per_local_cost(&self) -> u32 {
-		self.call_per_local_cost
-	}
+	fn memory_grow_cost(&self) -> MemoryGrowCost { unreachable!() 
+
+}
+
+	fn call_per_local_cost(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Transforms a given module into one that tracks the gas charged during its execution.
@@ -158,182 +158,182 @@ pub fn inject<R: Rules, B: Backend>(
 	module: elements::Module,
 	backend: B,
 	rules: &R,
-) -> Result<elements::Module, elements::Module> {
-	// Prepare module and return the gas function
-	let gas_meter = backend.gas_meter(&module, rules);
+) -> Result<elements::Module, elements::Module> { unreachable!() 
 
-	let import_count = module.import_count(elements::ImportCountType::Function) as u32;
-	let functions_space = module.functions_space() as u32;
-	let gas_global_idx = module.globals_space() as u32;
 
-	let mut mbuilder = builder::from_module(module);
 
-	// Calculate the indexes and gas function cost,
-	// for external gas function the cost is counted on the host side
-	let (gas_func_idx, total_func, gas_fn_cost) = match gas_meter {
-		GasMeter::External { module: gas_module, function } => {
-			// Inject the import of the gas function
-			let import_sig = mbuilder
-				.push_signature(builder::signature().with_param(ValueType::I64).build_sig());
-			mbuilder.push_import(
-				builder::import()
-					.module(gas_module)
-					.field(function)
-					.external()
-					.func(import_sig)
-					.build(),
-			);
 
-			(import_count, functions_space + 1, 0)
-		},
-		GasMeter::Internal { global, ref func_instructions, cost } => {
-			// Inject the gas counting global
-			mbuilder.push_global(
-				builder::global()
-					.with_type(ValueType::I64)
-					.mutable()
-					.init_expr(Instruction::I64Const(0))
-					.build(),
-			);
-			// Inject the export entry for the gas counting global
-			let ebuilder = builder::ExportBuilder::new();
-			let global_export = ebuilder
-				.field(global)
-				.with_internal(elements::Internal::Global(gas_global_idx))
-				.build();
-			mbuilder.push_export(global_export);
 
-			let func_idx = functions_space;
 
-			// Build local gas function
-			let gas_func_sig =
-				builder::SignatureBuilder::new().with_param(ValueType::I64).build_sig();
 
-			let function = builder::FunctionBuilder::new()
-				.with_signature(gas_func_sig)
-				.body()
-				.with_instructions(func_instructions.clone())
-				.build()
-				.build();
 
-			// Inject local gas function
-			mbuilder.push_function(function);
 
-			(func_idx, func_idx + 1, cost)
-		},
-	};
 
-	// We need the built the module for making injections to its blocks
-	let mut module = mbuilder.build();
 
-	let mut need_grow_counter = false;
-	let mut error = false;
 
-	// Iterate over module sections and perform needed transformations.
-	// Indexes are needed to be fixed up in `GasMeter::External` case, as it adds an imported
-	// function, which goes to the beginning of the module's functions space.
-	for section in module.sections_mut() {
-		match section {
-			elements::Section::Code(code_section) => {
-				let injection_targets = match gas_meter {
-					GasMeter::External { .. } => code_section.bodies_mut().as_mut_slice(),
-					// Don't inject counters to the local gas function, which is the last one as
-					// it's just added. Cost for its execution is added statically before each
-					// invocation (see `inject_counter()`).
-					GasMeter::Internal { .. } => {
-						let len = code_section.bodies().len();
-						&mut code_section.bodies_mut()[..len - 1]
-					},
-				};
 
-				for func_body in injection_targets {
-					// Increment calling addresses if needed
-					if let GasMeter::External { .. } = gas_meter {
-						for instruction in func_body.code_mut().elements_mut().iter_mut() {
-							if let Instruction::Call(call_index) = instruction {
-								if *call_index >= gas_func_idx {
-									*call_index += 1
-								}
-							}
-						}
-					}
-					let locals_count =
-						func_body.locals().iter().map(|val_type| val_type.count()).sum();
-					if inject_counter(
-						func_body.code_mut(),
-						gas_fn_cost,
-						locals_count,
-						rules,
-						gas_func_idx,
-					)
-					.is_err()
-					{
-						error = true;
-						break
-					}
-					if rules.memory_grow_cost().enabled() &&
-						inject_grow_counter(func_body.code_mut(), total_func) > 0
-					{
-						need_grow_counter = true;
-					}
-				}
-			},
-			elements::Section::Export(export_section) =>
-				if let GasMeter::External { module: _, function: _ } = gas_meter {
-					for export in export_section.entries_mut() {
-						if let elements::Internal::Function(func_index) = export.internal_mut() {
-							if *func_index >= gas_func_idx {
-								*func_index += 1
-							}
-						}
-					}
-				},
-			elements::Section::Element(elements_section) => {
-				// Note that we do not need to check the element type referenced because in the
-				// WebAssembly 1.0 spec, the only allowed element type is funcref.
-				if let GasMeter::External { .. } = gas_meter {
-					for segment in elements_section.entries_mut() {
-						// update all indirect call addresses initial values
-						for func_index in segment.members_mut() {
-							if *func_index >= gas_func_idx {
-								*func_index += 1
-							}
-						}
-					}
-				}
-			},
-			elements::Section::Start(start_idx) =>
-				if let GasMeter::External { .. } = gas_meter {
-					if *start_idx >= gas_func_idx {
-						*start_idx += 1
-					}
-				},
-			elements::Section::Name(s) =>
-				if let GasMeter::External { .. } = gas_meter {
-					for functions in s.functions_mut() {
-						*functions.names_mut() =
-							IndexMap::from_iter(functions.names().iter().map(|(mut idx, name)| {
-								if idx >= gas_func_idx {
-									idx += 1;
-								}
 
-								(idx, name.clone())
-							}));
-					}
-				},
-			_ => {},
-		}
-	}
 
-	if error {
-		return Err(module)
-	}
 
-	if need_grow_counter {
-		Ok(add_grow_counter(module, rules, gas_func_idx))
-	} else {
-		Ok(module)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A control flow block is opened with the `block`, `loop`, and `if` instructions and is closed
@@ -399,262 +399,262 @@ struct Counter {
 }
 
 impl Counter {
-	fn new() -> Counter {
-		Counter { stack: Vec::new(), finalized_blocks: Vec::new() }
-	}
+	fn new() -> Counter { unreachable!() 
+
+}
 
 	/// Open a new control block. The cursor is the position of the first instruction in the block.
-	fn begin_control_block(&mut self, cursor: usize, is_loop: bool) {
-		let index = self.stack.len();
-		self.stack.push(ControlBlock {
-			lowest_forward_br_target: index,
-			active_metered_block: MeteredBlock { start_pos: cursor, cost: 0 },
-			is_loop,
-		})
-	}
+	fn begin_control_block(&mut self, cursor: usize, is_loop: bool) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Close the last control block. The cursor is the position of the final (pseudo-)instruction
 	/// in the block.
-	fn finalize_control_block(&mut self, cursor: usize) -> Result<(), ()> {
-		// This either finalizes the active metered block or merges its cost into the active
-		// metered block in the previous control block on the stack.
-		self.finalize_metered_block(cursor)?;
+	fn finalize_control_block(&mut self, cursor: usize) -> Result<(), ()> { unreachable!() 
 
-		// Pop the control block stack.
-		let closing_control_block = self.stack.pop().ok_or(())?;
-		let closing_control_index = self.stack.len();
 
-		if self.stack.is_empty() {
-			return Ok(())
-		}
 
-		// Update the lowest_forward_br_target for the control block now on top of the stack.
-		{
-			let control_block = self.stack.last_mut().ok_or(())?;
-			control_block.lowest_forward_br_target = min(
-				control_block.lowest_forward_br_target,
-				closing_control_block.lowest_forward_br_target,
-			);
-		}
 
-		// If there may have been a branch to a lower index, then also finalize the active metered
-		// block for the previous control block. Otherwise, finalize it and begin a new one.
-		let may_br_out = closing_control_block.lowest_forward_br_target < closing_control_index;
-		if may_br_out {
-			self.finalize_metered_block(cursor)?;
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Finalize the current active metered block.
 	///
 	/// Finalized blocks have final cost which will not change later.
-	fn finalize_metered_block(&mut self, cursor: usize) -> Result<(), ()> {
-		let closing_metered_block = {
-			let control_block = self.stack.last_mut().ok_or(())?;
-			mem::replace(
-				&mut control_block.active_metered_block,
-				MeteredBlock { start_pos: cursor + 1, cost: 0 },
-			)
-		};
+	fn finalize_metered_block(&mut self, cursor: usize) -> Result<(), ()> { unreachable!() 
 
-		// If the block was opened with a `block`, then its start position will be set to that of
-		// the active metered block in the control block one higher on the stack. This is because
-		// any instructions between a `block` and the first branch are part of the same basic block
-		// as the preceding instruction. In this case, instead of finalizing the block, merge its
-		// cost into the other active metered block to avoid injecting unnecessary instructions.
-		let last_index = self.stack.len() - 1;
-		if last_index > 0 {
-			let prev_control_block = self
-				.stack
-				.get_mut(last_index - 1)
-				.expect("last_index is greater than 0; last_index is stack size - 1; qed");
-			let prev_metered_block = &mut prev_control_block.active_metered_block;
-			if closing_metered_block.start_pos == prev_metered_block.start_pos {
-				prev_metered_block.cost =
-					prev_metered_block.cost.checked_add(closing_metered_block.cost).ok_or(())?;
-				return Ok(())
-			}
-		}
 
-		if closing_metered_block.cost > 0 {
-			self.finalized_blocks.push(closing_metered_block);
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Handle a branch instruction in the program. The cursor is the index of the branch
 	/// instruction in the program. The indices are the stack positions of the target control
 	/// blocks. Recall that the index is 0 for a `return` and relatively indexed from the top of
 	/// the stack by the label of `br`, `br_if`, and `br_table` instructions.
-	fn branch(&mut self, cursor: usize, indices: &[usize]) -> Result<(), ()> {
-		self.finalize_metered_block(cursor)?;
+	fn branch(&mut self, cursor: usize, indices: &[usize]) -> Result<(), ()> { unreachable!() 
 
-		// Update the lowest_forward_br_target of the current control block.
-		for &index in indices {
-			let target_is_loop = {
-				let target_block = self.stack.get(index).ok_or(())?;
-				target_block.is_loop
-			};
-			if target_is_loop {
-				continue
-			}
 
-			let control_block = self.stack.last_mut().ok_or(())?;
-			control_block.lowest_forward_br_target =
-				min(control_block.lowest_forward_br_target, index);
-		}
 
-		Ok(())
-	}
 
-	/// Returns the stack index of the active control block. Returns None if stack is empty.
-	fn active_control_block_index(&self) -> Option<usize> {
-		self.stack.len().checked_sub(1)
-	}
 
-	/// Get a reference to the currently active metered block.
-	fn active_metered_block(&mut self) -> Result<&mut MeteredBlock, ()> {
-		let top_block = self.stack.last_mut().ok_or(())?;
-		Ok(&mut top_block.active_metered_block)
-	}
 
-	/// Increment the cost of the current block by the specified value.
-	fn increment(&mut self, val: u32) -> Result<(), ()> {
-		let top_block = self.active_metered_block()?;
-		top_block.cost = top_block.cost.checked_add(val.into()).ok_or(())?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn inject_grow_counter(instructions: &mut elements::Instructions, grow_counter_func: u32) -> usize {
-	use parity_wasm::elements::Instruction::*;
-	let mut counter = 0;
-	for instruction in instructions.elements_mut() {
-		if let GrowMemory(_) = *instruction {
-			*instruction = Call(grow_counter_func);
-			counter += 1;
-		}
-	}
-	counter
+	/// Returns the stack index of the active control block. Returns None if stack is empty.
+	fn active_control_block_index(&self) -> Option<usize> { unreachable!() 
+
+}
+
+	/// Get a reference to the currently active metered block.
+	fn active_metered_block(&mut self) -> Result<&mut MeteredBlock, ()> { unreachable!() 
+
+
+}
+
+	/// Increment the cost of the current block by the specified value.
+	fn increment(&mut self, val: u32) -> Result<(), ()> { unreachable!() 
+
+
+
+}
+}
+
+fn inject_grow_counter(instructions: &mut elements::Instructions, grow_counter_func: u32) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 fn add_grow_counter<R: Rules>(
 	module: elements::Module,
 	rules: &R,
 	gas_func: u32,
-) -> elements::Module {
-	use parity_wasm::elements::Instruction::*;
+) -> elements::Module { unreachable!() 
 
-	let cost = match rules.memory_grow_cost() {
-		MemoryGrowCost::Free => return module,
-		MemoryGrowCost::Linear(val) => val.get(),
-	};
 
-	let mut b = builder::from_module(module);
-	b.push_function(
-		builder::function()
-			.signature()
-			.with_param(ValueType::I32)
-			.with_result(ValueType::I32)
-			.build()
-			.body()
-			.with_instructions(elements::Instructions::new(vec![
-				GetLocal(0),
-				GetLocal(0),
-				I64ExtendUI32,
-				I64Const(i64::from(cost)),
-				I64Mul,
-				// todo: there should be strong guarantee that it does not return anything on
-				// stack?
-				Call(gas_func),
-				GrowMemory(0),
-				End,
-			]))
-			.build()
-			.build(),
-	);
 
-	b.build()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn determine_metered_blocks<R: Rules>(
 	instructions: &elements::Instructions,
 	rules: &R,
 	locals_count: u32,
-) -> Result<Vec<MeteredBlock>, ()> {
-	use parity_wasm::elements::Instruction::*;
+) -> Result<Vec<MeteredBlock>, ()> { unreachable!() 
 
-	let mut counter = Counter::new();
 
-	// Begin an implicit function (i.e. `func...end`) block.
-	counter.begin_control_block(0, false);
-	// Add locals initialization cost to the function block.
-	let locals_init_cost = rules.call_per_local_cost().checked_mul(locals_count).ok_or(())?;
-	counter.increment(locals_init_cost)?;
 
-	for cursor in 0..instructions.elements().len() {
-		let instruction = &instructions.elements()[cursor];
-		let instruction_cost = rules.instruction_cost(instruction).ok_or(())?;
-		match instruction {
-			Block(_) => {
-				counter.increment(instruction_cost)?;
 
-				// Begin new block. The cost of the following opcodes until `end` or `else` will
-				// be included into this block. The start position is set to that of the previous
-				// active metered block to signal that they should be merged in order to reduce
-				// unnecessary metering instructions.
-				let top_block_start_pos = counter.active_metered_block()?.start_pos;
-				counter.begin_control_block(top_block_start_pos, false);
-			},
-			If(_) => {
-				counter.increment(instruction_cost)?;
-				counter.begin_control_block(cursor + 1, false);
-			},
-			Loop(_) => {
-				counter.increment(instruction_cost)?;
-				counter.begin_control_block(cursor + 1, true);
-			},
-			End => {
-				counter.finalize_control_block(cursor)?;
-			},
-			Else => {
-				counter.finalize_metered_block(cursor)?;
-			},
-			Br(label) | BrIf(label) => {
-				counter.increment(instruction_cost)?;
 
-				// Label is a relative index into the control stack.
-				let active_index = counter.active_control_block_index().ok_or(())?;
-				let target_index = active_index.checked_sub(*label as usize).ok_or(())?;
-				counter.branch(cursor, &[target_index])?;
-			},
-			BrTable(br_table_data) => {
-				counter.increment(instruction_cost)?;
 
-				let active_index = counter.active_control_block_index().ok_or(())?;
-				let target_indices = [br_table_data.default]
-					.iter()
-					.chain(br_table_data.table.iter())
-					.map(|label| active_index.checked_sub(*label as usize))
-					.collect::<Option<Vec<_>>>()
-					.ok_or(())?;
-				counter.branch(cursor, &target_indices)?;
-			},
-			Return => {
-				counter.increment(instruction_cost)?;
-				counter.branch(cursor, &[0])?;
-			},
-			_ => {
-				// An ordinal non control flow instruction increments the cost of the current block.
-				counter.increment(instruction_cost)?;
-			},
-		}
-	}
 
-	counter.finalized_blocks.sort_unstable_by_key(|block| block.start_pos);
-	Ok(counter.finalized_blocks)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn inject_counter<R: Rules>(
@@ -663,9 +663,9 @@ fn inject_counter<R: Rules>(
 	locals_count: u32,
 	rules: &R,
 	gas_func: u32,
-) -> Result<(), ()> {
-	let blocks = determine_metered_blocks(instructions, rules, locals_count)?;
-	insert_metering_calls(instructions, gas_function_cost, blocks, gas_func)
+) -> Result<(), ()> { unreachable!() 
+
+
 }
 
 // Then insert metering calls into a sequence of instructions given the block locations and costs.
@@ -674,45 +674,45 @@ fn insert_metering_calls(
 	gas_function_cost: u64,
 	blocks: Vec<MeteredBlock>,
 	gas_func: u32,
-) -> Result<(), ()> {
-	use parity_wasm::elements::Instruction::*;
+) -> Result<(), ()> { unreachable!() 
 
-	// To do this in linear time, construct a new vector of instructions, copying over old
-	// instructions one by one and injecting new ones as required.
-	let new_instrs_len = instructions.elements().len() + 2 * blocks.len();
-	let original_instrs =
-		mem::replace(instructions.elements_mut(), Vec::with_capacity(new_instrs_len));
-	let new_instrs = instructions.elements_mut();
 
-	let mut block_iter = blocks.into_iter().peekable();
-	for (original_pos, instr) in original_instrs.into_iter().enumerate() {
-		// If there the next block starts at this position, inject metering instructions.
-		let used_block = if let Some(block) = block_iter.peek() {
-			if block.start_pos == original_pos {
-				new_instrs
-					.push(I64Const((block.cost.checked_add(gas_function_cost).ok_or(())?) as i64));
-				new_instrs.push(Call(gas_func));
-				true
-			} else {
-				false
-			}
-		} else {
-			false
-		};
 
-		if used_block {
-			block_iter.next();
-		}
 
-		// Copy over the original instruction.
-		new_instrs.push(instr);
-	}
 
-	if block_iter.next().is_some() {
-		return Err(())
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

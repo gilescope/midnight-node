@@ -1144,9 +1144,9 @@ pub struct yaml_emitter_t_prefix {
 #[doc(hidden)]
 impl Deref for yaml_emitter_t {
     type Target = yaml_emitter_t_prefix;
-    fn deref(&self) -> &Self::Target {
-        unsafe { &*addr_of!(*self).cast() }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone)]
@@ -1240,9 +1240,9 @@ pub(crate) struct yaml_buffer_t<T> {
 
 impl<T> Copy for yaml_buffer_t<T> {}
 impl<T> Clone for yaml_buffer_t<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[repr(C)]
@@ -1257,9 +1257,9 @@ pub struct yaml_stack_t<T> {
 
 impl<T> Copy for yaml_stack_t<T> {}
 impl<T> Clone for yaml_stack_t<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[repr(C)]
@@ -1276,7 +1276,7 @@ pub(crate) struct yaml_queue_t<T> {
 
 impl<T> Copy for yaml_queue_t<T> {}
 impl<T> Clone for yaml_queue_t<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }

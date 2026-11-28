@@ -33,14 +33,14 @@ impl<'de> serde_core::Deserializer<'de> for ArrayDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        if serde_spanned::de::is_spanned(name) {
-            let span = self.span.clone();
-            return visitor.visit_map(super::SpannedDeserializer::new(self, span));
-        }
+    { unreachable!() 
 
-        self.deserialize_any(visitor)
-    }
+
+
+
+
+
+}
 
     serde_core::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string seq
@@ -52,9 +52,9 @@ impl<'de> serde_core::Deserializer<'de> for ArrayDeserializer<'de> {
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for ArrayDeserializer<'de> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 pub(crate) struct ArraySeqAccess<'i> {

@@ -19,9 +19,9 @@ pub trait RingBuf {
     /// The amount of stored items in the buffer
     fn len(&self) -> usize;
     /// Returns true if no item is stored inside the buffer.
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if there is enough space in the buffer to
     /// store another item.
@@ -65,24 +65,24 @@ where
     fn fmt(
         &self,
         f: &mut core::fmt::Formatter,
-    ) -> Result<(), core::fmt::Error> {
-        f.debug_struct("ArrayBuf")
-            .field("size", &self.size)
-            .field("cap", &self.capacity())
-            .finish()
-    }
+    ) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, A> ArrayBuf<T, A>
 where
     A: core::convert::AsMut<[T]> + core::convert::AsRef<[T]> + RealArray<T>,
 {
-    fn next_idx(&mut self, last_idx: usize) -> usize {
-        if last_idx + 1 == self.capacity() {
-            return 0;
-        }
-        last_idx + 1
-    }
+    fn next_idx(&mut self, last_idx: usize) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, A> RingBuf for ArrayBuf<T, A>
@@ -91,82 +91,82 @@ where
 {
     type Item = T;
 
-    fn new() -> Self {
-        ArrayBuf {
-            buffer: MaybeUninit::uninit(),
-            send_idx: 0,
-            recv_idx: 0,
-            size: 0,
-            _phantom: PhantomData,
-        }
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn with_capacity(_cap: usize) -> Self {
-        // The fixed size array backed Ring Buffer doesn't support an adjustable
-        // capacity. Therefore only the default capacity is utilized.
-        Self::new()
-    }
 
-    #[inline]
-    fn capacity(&self) -> usize {
-        A::LEN
-    }
+
+
+
+
+
+}
+
+    fn with_capacity(_cap: usize) -> Self { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn len(&self) -> usize {
-        self.size
-    }
+    fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn can_push(&self) -> bool {
-        self.len() != self.capacity()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn push(&mut self, value: Self::Item) {
-        assert!(self.can_push());
-        // Safety: We asserted that there is available space for an item.
-        // Therefore the memory address is valid.
-        unsafe {
-            let arr_ptr = self.buffer.as_mut_ptr() as *mut T;
-            arr_ptr.add(self.send_idx).write(value);
-        }
-        self.send_idx = self.next_idx(self.send_idx);
-        self.size += 1;
-    }
+    fn can_push(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn pop(&mut self) -> Self::Item {
-        assert!(self.size > 0);
-        // Safety: We asserted that there is an element available, so it must
-        // have been written before.
-        let val = unsafe {
-            let arr_ptr = self.buffer.as_mut_ptr() as *mut T;
-            arr_ptr.add(self.recv_idx).read()
-        };
-        self.recv_idx = self.next_idx(self.recv_idx);
-        self.size -= 1;
-        val
-    }
+    fn push(&mut self, value: Self::Item) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn pop(&mut self) -> Self::Item { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, A> Drop for ArrayBuf<T, A>
 where
     A: core::convert::AsMut<[T]> + core::convert::AsRef<[T]> + RealArray<T>,
 {
-    fn drop(&mut self) {
-        // Drop all elements which are still stored inside the buffer
-        while self.size > 0 {
-            // Safety: This drops only as many elements as have been written via
-            // ptr::write and haven't read via ptr::read before
-            unsafe {
-                let arr_ptr = self.buffer.as_mut_ptr() as *mut T;
-                arr_ptr.add(self.recv_idx).drop_in_place();
-            }
-            self.recv_idx = self.next_idx(self.recv_idx);
-            self.size -= 1;
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -189,57 +189,57 @@ mod if_alloc {
         fn fmt(
             &self,
             f: &mut core::fmt::Formatter,
-        ) -> Result<(), core::fmt::Error> {
-            f.debug_struct("FixedHeapBuf")
-                .field("size", &self.buffer.len())
-                .field("cap", &self.cap)
-                .finish()
-        }
+        ) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T> RingBuf for FixedHeapBuf<T> {
         type Item = T;
 
-        fn new() -> Self {
-            FixedHeapBuf {
-                buffer: VecDeque::new(),
-                cap: 0,
-            }
-        }
+        fn new() -> Self { unreachable!() 
 
-        fn with_capacity(cap: usize) -> Self {
-            FixedHeapBuf {
-                buffer: VecDeque::with_capacity(cap),
-                cap,
-            }
-        }
 
-        #[inline]
-        fn capacity(&self) -> usize {
-            self.cap
-        }
+
+
+}
+
+        fn with_capacity(cap: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
         #[inline]
-        fn len(&self) -> usize {
-            self.buffer.len()
-        }
+        fn capacity(&self) -> usize { unreachable!() 
+
+}
 
         #[inline]
-        fn can_push(&self) -> bool {
-            self.buffer.len() != self.cap
-        }
+        fn len(&self) -> usize { unreachable!() 
+
+}
 
         #[inline]
-        fn push(&mut self, value: Self::Item) {
-            assert!(self.can_push());
-            self.buffer.push_back(value);
-        }
+        fn can_push(&self) -> bool { unreachable!() 
+
+}
 
         #[inline]
-        fn pop(&mut self) -> Self::Item {
-            assert!(self.buffer.len() > 0);
-            self.buffer.pop_front().unwrap()
-        }
+        fn push(&mut self, value: Self::Item) { unreachable!() 
+
+
+}
+
+        #[inline]
+        fn pop(&mut self) -> Self::Item { unreachable!() 
+
+
+}
     }
 
     /// A Ring Buffer which stores all items on the heap but grows dynamically.
@@ -259,57 +259,57 @@ mod if_alloc {
         fn fmt(
             &self,
             f: &mut core::fmt::Formatter,
-        ) -> Result<(), core::fmt::Error> {
-            f.debug_struct("GrowingHeapBuf")
-                .field("size", &self.buffer.len())
-                .field("limit", &self.limit)
-                .finish()
-        }
+        ) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T> RingBuf for GrowingHeapBuf<T> {
         type Item = T;
 
-        fn new() -> Self {
-            GrowingHeapBuf {
-                buffer: VecDeque::new(),
-                limit: 0,
-            }
-        }
+        fn new() -> Self { unreachable!() 
 
-        fn with_capacity(limit: usize) -> Self {
-            GrowingHeapBuf {
-                buffer: VecDeque::new(),
-                limit,
-            }
-        }
 
-        #[inline]
-        fn capacity(&self) -> usize {
-            self.limit
-        }
+
+
+}
+
+        fn with_capacity(limit: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
         #[inline]
-        fn len(&self) -> usize {
-            self.buffer.len()
-        }
+        fn capacity(&self) -> usize { unreachable!() 
+
+}
 
         #[inline]
-        fn can_push(&self) -> bool {
-            self.buffer.len() != self.limit
-        }
+        fn len(&self) -> usize { unreachable!() 
+
+}
 
         #[inline]
-        fn push(&mut self, value: Self::Item) {
-            debug_assert!(self.can_push());
-            self.buffer.push_back(value);
-        }
+        fn can_push(&self) -> bool { unreachable!() 
+
+}
 
         #[inline]
-        fn pop(&mut self) -> Self::Item {
-            debug_assert!(self.buffer.len() > 0);
-            self.buffer.pop_front().unwrap()
-        }
+        fn push(&mut self, value: Self::Item) { unreachable!() 
+
+
+}
+
+        #[inline]
+        fn pop(&mut self) -> Self::Item { unreachable!() 
+
+
+}
     }
 }
 

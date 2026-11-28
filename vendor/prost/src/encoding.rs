@@ -48,11 +48,11 @@ pub struct DecodeContext {
 #[cfg(not(feature = "no-recursion-limit"))]
 impl Default for DecodeContext {
     #[inline]
-    fn default() -> DecodeContext {
-        DecodeContext {
-            recurse_count: crate::RECURSION_LIMIT,
-        }
-    }
+    fn default() -> DecodeContext { unreachable!() 
+
+
+
+}
 }
 
 impl DecodeContext {
@@ -63,17 +63,17 @@ impl DecodeContext {
     // at the previous level of recursion.
     #[cfg(not(feature = "no-recursion-limit"))]
     #[inline]
-    pub(crate) fn enter_recursion(&self) -> DecodeContext {
-        DecodeContext {
-            recurse_count: self.recurse_count - 1,
-        }
-    }
+    pub(crate) fn enter_recursion(&self) -> DecodeContext { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "no-recursion-limit")]
     #[inline]
-    pub(crate) fn enter_recursion(&self) -> DecodeContext {
-        DecodeContext {}
-    }
+    pub(crate) fn enter_recursion(&self) -> DecodeContext { unreachable!() 
+
+}
 
     /// Checks whether the recursion limit has been reached in the stack of
     /// decodes described by the `DecodeContext` at `self.ctx`.
@@ -82,19 +82,19 @@ impl DecodeContext {
     /// Returns `Err<DecodeError>` if the recursion limit has been reached.
     #[cfg(not(feature = "no-recursion-limit"))]
     #[inline]
-    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> {
-        if self.recurse_count == 0 {
-            Err(DecodeErrorKind::RecursionLimitReached.into())
-        } else {
-            Ok(())
-        }
-    }
+    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "no-recursion-limit")]
     #[inline]
-    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> {
-        Ok(())
-    }
+    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> { unreachable!() 
+
+}
 }
 
 pub const MIN_TAG: u32 = 1;
@@ -103,10 +103,10 @@ pub const MAX_TAG: u32 = (1 << 29) - 1;
 /// Encodes a Protobuf field key, which consists of a wire type designator and
 /// the field tag.
 #[inline]
-pub fn encode_key(tag: u32, wire_type: WireType, buf: &mut impl BufMut) {
-    debug_assert!((MIN_TAG..=MAX_TAG).contains(&tag));
-    let key = (tag << 3) | wire_type as u32;
-    encode_varint(u64::from(key), buf);
+pub fn encode_key(tag: u32, wire_type: WireType, buf: &mut impl BufMut) { unreachable!() 
+
+
+
 }
 
 /// Decodes a Protobuf field key, which consists of a wire type designator and
@@ -145,22 +145,22 @@ pub fn merge_loop<T, M, B>(
 where
     M: FnMut(&mut T, &mut B, DecodeContext) -> Result<(), DecodeError>,
     B: Buf,
-{
-    let len = decode_varint(buf)?;
-    let remaining = buf.remaining();
-    if len > remaining as u64 {
-        return Err(DecodeErrorKind::BufferUnderflow.into());
-    }
+{ unreachable!() 
 
-    let limit = remaining - len as usize;
-    while buf.remaining() > limit {
-        merge(value, buf, ctx.clone())?;
-    }
 
-    if buf.remaining() != limit {
-        return Err(DecodeErrorKind::DelimitedLengthExceeded.into());
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn skip_field(
@@ -168,34 +168,34 @@ pub fn skip_field(
     tag: u32,
     buf: &mut impl Buf,
     ctx: DecodeContext,
-) -> Result<(), DecodeError> {
-    ctx.limit_reached()?;
-    let len = match wire_type {
-        WireType::Varint => decode_varint(buf).map(|_| 0)?,
-        WireType::ThirtyTwoBit => 4,
-        WireType::SixtyFourBit => 8,
-        WireType::LengthDelimited => decode_varint(buf)?,
-        WireType::StartGroup => loop {
-            let (inner_tag, inner_wire_type) = decode_key(buf)?;
-            match inner_wire_type {
-                WireType::EndGroup => {
-                    if inner_tag != tag {
-                        return Err(DecodeErrorKind::UnexpectedEndGroupTag.into());
-                    }
-                    break 0;
-                }
-                _ => skip_field(inner_wire_type, inner_tag, buf, ctx.enter_recursion())?,
-            }
-        },
-        WireType::EndGroup => return Err(DecodeErrorKind::UnexpectedEndGroupTag.into()),
-    };
+) -> Result<(), DecodeError> { unreachable!() 
 
-    if len > buf.remaining() as u64 {
-        return Err(DecodeErrorKind::BufferUnderflow.into());
-    }
 
-    buf.advance(len as usize);
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Helper macro which emits an `encode_repeated` function for the type.
@@ -557,52 +557,52 @@ macro_rules! length_delimited {
 pub mod string {
     use super::*;
 
-    pub fn encode(tag: u32, value: &String, buf: &mut impl BufMut) {
-        encode_key(tag, WireType::LengthDelimited, buf);
-        encode_varint(value.len() as u64, buf);
-        buf.put_slice(value.as_bytes());
-    }
+    pub fn encode(tag: u32, value: &String, buf: &mut impl BufMut) { unreachable!() 
+
+
+
+}
 
     pub fn merge(
         wire_type: WireType,
         value: &mut String,
         buf: &mut impl Buf,
         ctx: DecodeContext,
-    ) -> Result<(), DecodeError> {
-        // ## Unsafety
-        //
-        // `string::merge` reuses `bytes::merge`, with an additional check of utf-8
-        // well-formedness. If the utf-8 is not well-formed, or if any other error occurs, then the
-        // string is cleared, so as to avoid leaking a string field with invalid data.
-        //
-        // This implementation uses the unsafe `String::as_mut_vec` method instead of the safe
-        // alternative of temporarily swapping an empty `String` into the field, because it results
-        // in up to 10% better performance on the protobuf message decoding benchmarks.
-        //
-        // It's required when using `String::as_mut_vec` that invalid utf-8 data not be leaked into
-        // the backing `String`. To enforce this, even in the event of a panic in `bytes::merge` or
-        // in the buf implementation, a drop guard is used.
-        unsafe {
-            struct DropGuard<'a>(&'a mut Vec<u8>);
-            impl Drop for DropGuard<'_> {
-                #[inline]
-                fn drop(&mut self) {
-                    self.0.clear();
-                }
-            }
+    ) -> Result<(), DecodeError> { unreachable!() 
 
-            let drop_guard = DropGuard(value.as_mut_vec());
-            bytes::merge_one_copy(wire_type, drop_guard.0, buf, ctx)?;
-            match str::from_utf8(drop_guard.0) {
-                Ok(_) => {
-                    // Success; do not clear the bytes.
-                    mem::forget(drop_guard);
-                    Ok(())
-                }
-                Err(_) => Err(DecodeErrorKind::InvalidString.into()),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     length_delimited!(String);
 
@@ -643,44 +643,44 @@ mod sealed {
         /// Appends this buffer to the (contents of) other buffer.
         fn append_to(&self, buf: &mut impl BufMut);
 
-        fn is_empty(&self) -> bool {
-            self.len() == 0
-        }
+        fn is_empty(&self) -> bool { unreachable!() 
+
+}
     }
 }
 
 impl BytesAdapter for Bytes {}
 
 impl sealed::BytesAdapter for Bytes {
-    fn len(&self) -> usize {
-        Buf::remaining(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn replace_with(&mut self, mut buf: impl Buf) {
-        *self = buf.copy_to_bytes(buf.remaining());
-    }
+}
 
-    fn append_to(&self, buf: &mut impl BufMut) {
-        buf.put(self.clone())
-    }
+    fn replace_with(&mut self, mut buf: impl Buf) { unreachable!() 
+
+}
+
+    fn append_to(&self, buf: &mut impl BufMut) { unreachable!() 
+
+}
 }
 
 impl BytesAdapter for Vec<u8> {}
 
 impl sealed::BytesAdapter for Vec<u8> {
-    fn len(&self) -> usize {
-        Vec::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn replace_with(&mut self, buf: impl Buf) {
-        self.clear();
-        self.reserve(buf.remaining());
-        self.put(buf);
-    }
+}
 
-    fn append_to(&self, buf: &mut impl BufMut) {
-        buf.put(self.as_slice())
-    }
+    fn replace_with(&mut self, buf: impl Buf) { unreachable!() 
+
+
+
+}
+
+    fn append_to(&self, buf: &mut impl BufMut) { unreachable!() 
+
+}
 }
 
 pub mod bytes {
@@ -688,58 +688,58 @@ pub mod bytes {
 
     use super::*;
 
-    pub fn encode(tag: u32, value: &impl BytesAdapter, buf: &mut impl BufMut) {
-        encode_key(tag, WireType::LengthDelimited, buf);
-        encode_varint(value.len() as u64, buf);
-        value.append_to(buf);
-    }
+    pub fn encode(tag: u32, value: &impl BytesAdapter, buf: &mut impl BufMut) { unreachable!() 
+
+
+
+}
 
     pub fn merge(
         wire_type: WireType,
         value: &mut impl BytesAdapter,
         buf: &mut impl Buf,
         _ctx: DecodeContext,
-    ) -> Result<(), DecodeError> {
-        check_wire_type(WireType::LengthDelimited, wire_type)?;
-        let len = decode_varint(buf)?;
-        if len > buf.remaining() as u64 {
-            return Err(DecodeErrorKind::BufferUnderflow.into());
-        }
-        let len = len as usize;
+    ) -> Result<(), DecodeError> { unreachable!() 
 
-        // Clear the existing value. This follows from the following rule in the encoding guide[1]:
-        //
-        // > Normally, an encoded message would never have more than one instance of a non-repeated
-        // > field. However, parsers are expected to handle the case in which they do. For numeric
-        // > types and strings, if the same field appears multiple times, the parser accepts the
-        // > last value it sees.
-        //
-        // [1]: https://protobuf.dev/programming-guides/encoding/#last-one-wins
-        //
-        // This is intended for A and B both being Bytes so it is zero-copy.
-        // Some combinations of A and B types may cause a double-copy,
-        // in which case merge_one_copy() should be used instead.
-        value.replace_with(buf.copy_to_bytes(len));
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(super) fn merge_one_copy(
         wire_type: WireType,
         value: &mut impl BytesAdapter,
         buf: &mut impl Buf,
         _ctx: DecodeContext,
-    ) -> Result<(), DecodeError> {
-        check_wire_type(WireType::LengthDelimited, wire_type)?;
-        let len = decode_varint(buf)?;
-        if len > buf.remaining() as u64 {
-            return Err(DecodeErrorKind::BufferUnderflow.into());
-        }
-        let len = len as usize;
+    ) -> Result<(), DecodeError> { unreachable!() 
 
-        // If we must copy, make sure to copy only once.
-        value.replace_with(buf.take(len));
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     length_delimited!(impl BytesAdapter);
 
@@ -788,11 +788,11 @@ pub mod message {
     pub fn encode<M>(tag: u32, msg: &M, buf: &mut impl BufMut)
     where
         M: Message,
-    {
-        encode_key(tag, WireType::LengthDelimited, buf);
-        encode_varint(msg.encoded_len() as u64, buf);
-        msg.encode_raw(buf);
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge<M, B>(
         wire_type: WireType,
@@ -803,28 +803,28 @@ pub mod message {
     where
         M: Message,
         B: Buf,
-    {
-        check_wire_type(WireType::LengthDelimited, wire_type)?;
-        ctx.limit_reached()?;
-        merge_loop(
-            msg,
-            buf,
-            ctx.enter_recursion(),
-            |msg: &mut M, buf: &mut B, ctx| {
-                let (tag, wire_type) = decode_key(buf)?;
-                msg.merge_field(tag, wire_type, buf, ctx)
-            },
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode_repeated<M>(tag: u32, messages: &[M], buf: &mut impl BufMut)
     where
         M: Message,
-    {
-        for msg in messages {
-            encode(tag, msg, buf);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge_repeated<M>(
         wire_type: WireType,
@@ -834,35 +834,35 @@ pub mod message {
     ) -> Result<(), DecodeError>
     where
         M: Message + Default,
-    {
-        check_wire_type(WireType::LengthDelimited, wire_type)?;
-        let mut msg = M::default();
-        merge(WireType::LengthDelimited, &mut msg, buf, ctx)?;
-        messages.push(msg);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn encoded_len<M>(tag: u32, msg: &M) -> usize
     where
         M: Message,
-    {
-        let len = msg.encoded_len();
-        key_len(tag) + encoded_len_varint(len as u64) + len
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn encoded_len_repeated<M>(tag: u32, messages: &[M]) -> usize
     where
         M: Message,
-    {
-        key_len(tag) * messages.len()
-            + messages
-                .iter()
-                .map(Message::encoded_len)
-                .map(|len| len + encoded_len_varint(len as u64))
-                .sum::<usize>()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub mod group {
@@ -873,11 +873,11 @@ pub mod group {
     pub fn encode<M>(tag: u32, msg: &M, buf: &mut impl BufMut)
     where
         M: Message,
-    {
-        encode_key(tag, WireType::StartGroup, buf);
-        msg.encode_raw(buf);
-        encode_key(tag, WireType::EndGroup, buf);
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge<M>(
         tag: u32,
@@ -888,31 +888,31 @@ pub mod group {
     ) -> Result<(), DecodeError>
     where
         M: Message,
-    {
-        check_wire_type(WireType::StartGroup, wire_type)?;
+    { unreachable!() 
 
-        ctx.limit_reached()?;
-        loop {
-            let (field_tag, field_wire_type) = decode_key(buf)?;
-            if field_wire_type == WireType::EndGroup {
-                if field_tag != tag {
-                    return Err(DecodeErrorKind::UnexpectedEndGroupTag.into());
-                }
-                return Ok(());
-            }
 
-            M::merge_field(msg, field_tag, field_wire_type, buf, ctx.enter_recursion())?;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode_repeated<M>(tag: u32, messages: &[M], buf: &mut impl BufMut)
     where
         M: Message,
-    {
-        for msg in messages {
-            encode(tag, msg, buf);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge_repeated<M>(
         tag: u32,
@@ -923,29 +923,29 @@ pub mod group {
     ) -> Result<(), DecodeError>
     where
         M: Message + Default,
-    {
-        check_wire_type(WireType::StartGroup, wire_type)?;
-        let mut msg = M::default();
-        merge(tag, WireType::StartGroup, &mut msg, buf, ctx)?;
-        messages.push(msg);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn encoded_len<M>(tag: u32, msg: &M) -> usize
     where
         M: Message,
-    {
-        2 * key_len(tag) + msg.encoded_len()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     pub fn encoded_len_repeated<M>(tag: u32, messages: &[M]) -> usize
     where
         M: Message,
-    {
-        2 * key_len(tag) * messages.len() + messages.iter().map(Message::encoded_len).sum::<usize>()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Rust doesn't have a `Map` trait, so macros are currently the best way to be

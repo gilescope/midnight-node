@@ -11,15 +11,15 @@ where
 {
     type Output = Self;
 
-    fn mul(self, other: O) -> Self::Output {
-        let other: GenericDecimal<T, P> = other.into();
+    fn mul(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Mul::mul(sf, of), cmp::max(sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> Mul for &'a GenericDecimal<T, P>
@@ -30,13 +30,13 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn mul(self, other: Self) -> Self::Output {
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Mul::mul(sf, of), cmp::max(*sp, *op)),
-            },
-        }
-    }
+    fn mul(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, O, T, P> Mul<O> for &'a GenericDecimal<T, P>
@@ -48,15 +48,15 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn mul(self, other: O) -> Self::Output {
-        let other: GenericDecimal<T, P> = other.into();
+    fn mul(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Mul::mul(sf, of), cmp::max(*sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

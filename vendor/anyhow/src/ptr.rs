@@ -20,9 +20,9 @@ impl<T> Clone for Own<T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Own<T>
@@ -75,9 +75,9 @@ impl<'a, T> Clone for Ref<'a, T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Ref<'a, T>
@@ -136,9 +136,9 @@ impl<'a, T> Clone for Mut<'a, T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Mut<'a, T>
@@ -166,9 +166,9 @@ where
         }
     }
 
-    pub unsafe fn deref_mut(self) -> &'a mut T {
-        unsafe { &mut *self.ptr.as_ptr() }
-    }
+    pub unsafe fn deref_mut(self) -> &'a mut T { unreachable!() 
+
+}
 }
 
 impl<'a, T> Mut<'a, T> {

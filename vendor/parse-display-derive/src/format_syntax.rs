@@ -75,14 +75,14 @@ impl FormatParseError {
 }
 
 impl std::error::Error for FormatParseError {
-    fn description(&self) -> &str {
-        FormatParseError::ERROR_MESSAGE
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 impl Display for FormatParseError {
-    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
-        write!(f, "{}", FormatParseError::ERROR_MESSAGE)
-    }
+    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> FormatSpec<'a> {

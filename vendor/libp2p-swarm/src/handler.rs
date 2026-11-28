@@ -170,18 +170,18 @@ pub trait ConnectionHandler: Send + 'static {
     where
         Self: Sized,
         TMap: Fn(&TNewIn) -> Option<&Self::FromBehaviour>,
-    {
-        MapInEvent::new(self, map)
-    }
+    { unreachable!() 
+
+}
 
     /// Adds a closure that turns the output event into something else.
     fn map_out_event<TMap, TNewOut>(self, map: TMap) -> MapOutEvent<Self, TMap>
     where
         Self: Sized,
         TMap: FnMut(Self::ToBehaviour) -> TNewOut,
-    {
-        MapOutEvent::new(self, map)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new [`ConnectionHandler`] that selects either this handler or
     /// `other` by delegating methods calls appropriately.
@@ -237,61 +237,61 @@ where
     IOI: fmt::Debug,
     OOI: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ConnectionEvent::FullyNegotiatedInbound(v) => {
-                f.debug_tuple("FullyNegotiatedInbound").field(v).finish()
-            }
-            ConnectionEvent::FullyNegotiatedOutbound(v) => {
-                f.debug_tuple("FullyNegotiatedOutbound").field(v).finish()
-            }
-            ConnectionEvent::AddressChange(v) => f.debug_tuple("AddressChange").field(v).finish(),
-            ConnectionEvent::DialUpgradeError(v) => {
-                f.debug_tuple("DialUpgradeError").field(v).finish()
-            }
-            ConnectionEvent::ListenUpgradeError(v) => {
-                f.debug_tuple("ListenUpgradeError").field(v).finish()
-            }
-            ConnectionEvent::LocalProtocolsChange(v) => {
-                f.debug_tuple("LocalProtocolsChange").field(v).finish()
-            }
-            ConnectionEvent::RemoteProtocolsChange(v) => {
-                f.debug_tuple("RemoteProtocolsChange").field(v).finish()
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, IP: InboundUpgradeSend, OP: OutboundUpgradeSend, IOI, OOI>
     ConnectionEvent<'a, IP, OP, IOI, OOI>
 {
     /// Whether the event concerns an outbound stream.
-    pub fn is_outbound(&self) -> bool {
-        match self {
-            ConnectionEvent::DialUpgradeError(_) | ConnectionEvent::FullyNegotiatedOutbound(_) => {
-                true
-            }
-            ConnectionEvent::FullyNegotiatedInbound(_)
-            | ConnectionEvent::AddressChange(_)
-            | ConnectionEvent::LocalProtocolsChange(_)
-            | ConnectionEvent::RemoteProtocolsChange(_)
-            | ConnectionEvent::ListenUpgradeError(_) => false,
-        }
-    }
+    pub fn is_outbound(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Whether the event concerns an inbound stream.
-    pub fn is_inbound(&self) -> bool {
-        match self {
-            ConnectionEvent::FullyNegotiatedInbound(_) | ConnectionEvent::ListenUpgradeError(_) => {
-                true
-            }
-            ConnectionEvent::FullyNegotiatedOutbound(_)
-            | ConnectionEvent::AddressChange(_)
-            | ConnectionEvent::LocalProtocolsChange(_)
-            | ConnectionEvent::RemoteProtocolsChange(_)
-            | ConnectionEvent::DialUpgradeError(_) => false,
-        }
-    }
+    pub fn is_inbound(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`ConnectionEvent`] variant that informs the handler about
@@ -557,9 +557,9 @@ impl<TUpgrade, TInfo> SubstreamProtocol<TUpgrade, TInfo> {
     }
 
     /// Borrows the contained protocol info.
-    pub fn info(&self) -> &TInfo {
-        &self.info
-    }
+    pub fn info(&self) -> &TInfo { unreachable!() 
+
+}
 
     /// Borrows the timeout for the protocol upgrade.
     pub fn timeout(&self) -> &Duration {
@@ -629,21 +629,21 @@ impl<TConnectionUpgrade, TOutboundOpenInfo, TCustom>
     pub fn map_protocol<F, I>(self, map: F) -> ConnectionHandlerEvent<I, TOutboundOpenInfo, TCustom>
     where
         F: FnOnce(TConnectionUpgrade) -> I,
-    {
-        match self {
-            ConnectionHandlerEvent::OutboundSubstreamRequest { protocol } => {
-                ConnectionHandlerEvent::OutboundSubstreamRequest {
-                    protocol: protocol.map_upgrade(map),
-                }
-            }
-            ConnectionHandlerEvent::NotifyBehaviour(val) => {
-                ConnectionHandlerEvent::NotifyBehaviour(val)
-            }
-            ConnectionHandlerEvent::ReportRemoteProtocols(support) => {
-                ConnectionHandlerEvent::ReportRemoteProtocols(support)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If this is a `Custom` event, maps the content to something else.
     pub fn map_custom<F, I>(
@@ -723,9 +723,9 @@ impl<TUpgrErr> error::Error for StreamUpgradeError<TUpgrErr>
 where
     TUpgrErr: error::Error + 'static,
 {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        None
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

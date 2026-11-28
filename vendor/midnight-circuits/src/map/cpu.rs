@@ -45,12 +45,12 @@ pub struct MapMt<F: CircuitField, H: HashCPU<F, F>> {
 }
 
 impl<F: CircuitField, H: HashCPU<F, F>> PartialEq for MapMt<F, H> {
-    fn eq(&self, other: &Self) -> bool {
-        self.root == other.root
-            && self.nodes == other.nodes
-            && self.default_nodes == other.default_nodes
-            && self.map == other.map
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: CircuitField, H: HashCPU<F, F>> Eq for MapMt<F, H> {}
@@ -60,55 +60,55 @@ where
     F: CircuitField,
     H: HashCPU<F, F>,
 {
-    fn new(default: &F) -> Self {
-        // The set of 'modified' nodes is empty
-        let nodes = HashMap::new();
-        let map = HashMap::new();
+    fn new(default: &F) -> Self { unreachable!() 
 
-        let mut default_nodes = [*default; TREE_HEIGHT as usize];
 
-        for i in 1..TREE_HEIGHT as usize {
-            default_nodes[i] =
-                <H as HashCPU<F, F>>::hash(&[default_nodes[i - 1], default_nodes[i - 1]]);
-        }
 
-        let root = <H as HashCPU<F, F>>::hash(&[default_nodes[127], default_nodes[127]]);
 
-        Self {
-            root,
-            nodes,
-            map,
-            default_nodes,
-            _marker: PhantomData,
-        }
-    }
 
-    fn succinct_repr(&self) -> F {
-        self.root
-    }
 
-    fn insert(&mut self, key: &F, value: &F) {
-        self.map.insert(key.to_biguint(), *value);
 
-        // We initialise the child with the new representation of the element.
-        let mut child = *value;
-        let mut node_index = Self::compute_node_index(key);
 
-        for height in 0..TREE_HEIGHT {
-            self.nodes.insert((height, node_index), child);
 
-            let sibling = self.get_sibling(node_index, height);
-            let (x, y) = conditional_swap(node_index & 1 == 1, &child, &sibling);
-            child = <H as HashCPU<F, F>>::hash(&[x, y]);
-            node_index >>= 1;
-        }
 
-        self.root = child;
-    }
 
-    fn get(&self, key: &F) -> F {
-        self.map.get(&key.to_biguint()).copied().unwrap_or(self.default_nodes[0])
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn succinct_repr(&self) -> F { unreachable!() 
+
+}
+
+    fn insert(&mut self, key: &F, value: &F) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get(&self, key: &F) -> F { unreachable!() 
+
+}
 }
 
 impl<F, H> IntoIterator for MapMt<F, H>
@@ -122,9 +122,9 @@ where
         fn((BigUint, F)) -> (F, F),
     >;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.map.into_iter().map(|(key, value)| (big_to_fe(key), value))
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<F, H> MapMt<F, H>
@@ -133,18 +133,18 @@ where
     H: HashCPU<F, F>,
 {
     /// Returns the nodes in the path for the given key.
-    pub(crate) fn get_path(&self, key: &F) -> [F; TREE_HEIGHT as usize] {
-        let mut node_index = Self::compute_node_index(key);
+    pub(crate) fn get_path(&self, key: &F) -> [F; TREE_HEIGHT as usize] { unreachable!() 
 
-        let mut nodes = [F::ZERO; TREE_HEIGHT as usize];
 
-        for (i, val) in nodes.iter_mut().enumerate() {
-            *val = self.get_sibling(node_index, i as u8);
-            node_index >>= 1;
-        }
 
-        nodes
-    }
+
+
+
+
+
+
+
+}
 
     /// Verify that the pair (key, value) is part of the existing map.
     ///
@@ -164,37 +164,37 @@ where
     }
 
     /// Get the sibling of an indexed node at a given height
-    fn get_sibling(&self, node_index: u128, height: u8) -> F {
-        assert!(height == 0 || (node_index < 1 << (TREE_HEIGHT - height)));
+    fn get_sibling(&self, node_index: u128, height: u8) -> F { unreachable!() 
 
-        // If index is even, then we need the right sibling (height_index + 1), if
-        // it is odd, then we need the left sibling (height_index - 1).
-        let sibling_index = node_index + 1 - 2 * (node_index & 1);
 
-        // If the sibling does not exist, we use the default node for this height
-        *self
-            .nodes
-            .get(&(height, sibling_index))
-            .unwrap_or(&self.default_nodes[height as usize])
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the node index at the leaf level for a given element, represented by
     /// the first 128 bits of the hash output.
-    fn compute_node_index(element: &F) -> u128 {
-        let hashed_value = <H as HashCPU<F, F>>::hash(&[*element, F::ZERO]);
-        let bytes = hashed_value.to_bytes_le();
+    fn compute_node_index(element: &F) -> u128 { unreachable!() 
 
-        u128::from_le_bytes(bytes[..TREE_HEIGHT as usize / 8].try_into().unwrap())
-    }
+
+
+
+}
 }
 
 // Takes two inputs and conditionally swaps them before hashing.
-fn conditional_swap<F: CircuitField>(cond: bool, left_input: &F, right_input: &F) -> (F, F) {
-    if cond {
-        (*right_input, *left_input)
-    } else {
-        (*left_input, *right_input)
-    }
+fn conditional_swap<F: CircuitField>(cond: bool, left_input: &F, right_input: &F) -> (F, F) { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

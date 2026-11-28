@@ -465,47 +465,47 @@ where
 	where
 		E: std::error::Error,
 		F: Fn(&H, &H) -> Result<bool, E>,
-	{
-		if let Some(ref best_finalized_number) = self.best_finalized_number {
-			if number <= *best_finalized_number {
-				return Err(Error::Revert);
-			}
-		}
+	{ unreachable!() 
 
-		// check if one of the current roots is being finalized
-		if let Some(root) = self.finalize_root(hash) {
-			return Ok(FinalizationResult::Changed(Some(root)));
-		}
 
-		// make sure we're not finalizing a descendent of any root
-		for root in self.roots.iter() {
-			if number > root.number && is_descendent_of(&root.hash, hash)? {
-				return Err(Error::UnfinalizedAncestor);
-			}
-		}
 
-		// we finalized a block earlier than any existing root (or possibly
-		// another fork not part of the tree). make sure to only keep roots that
-		// are part of the finalized branch
-		let mut changed = false;
-		let roots = std::mem::take(&mut self.roots);
 
-		for root in roots {
-			if root.number > number && is_descendent_of(hash, &root.hash)? {
-				self.roots.push(root);
-			} else {
-				changed = true;
-			}
-		}
 
-		self.best_finalized_number = Some(number);
 
-		if changed {
-			Ok(FinalizationResult::Changed(None))
-		} else {
-			Ok(FinalizationResult::Unchanged)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Finalize a node in the tree and all its ancestors. The given function
 	/// `is_descendent_of` should return `true` if the second hash (target) is

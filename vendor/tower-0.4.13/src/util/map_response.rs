@@ -17,12 +17,12 @@ impl<S, F> fmt::Debug for MapResponse<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapResponse")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A [`Layer`] that produces a [`MapResponse`] service.
@@ -42,18 +42,18 @@ opaque_future! {
 
 impl<S, F> MapResponse<S, F> {
     /// Creates a new `MapResponse` service.
-    pub fn new(inner: S, f: F) -> Self {
-        MapResponse { f, inner }
-    }
+    pub fn new(inner: S, f: F) -> Self { unreachable!() 
+
+}
 
     /// Returns a new [`Layer`] that produces [`MapResponse`] services.
     ///
     /// This is a convenience function that simply calls [`MapResponseLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapResponseLayer<F> {
-        MapResponseLayer { f }
-    }
+    pub fn layer(f: F) -> MapResponseLayer<F> { unreachable!() 
+
+}
 }
 
 impl<S, F, Request, Response> Service<Request> for MapResponse<S, F>
@@ -66,21 +66,21 @@ where
     type Future = MapResponseFuture<S::Future, F>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, request: Request) -> Self::Future {
-        MapResponseFuture::new(self.inner.call(request).map_ok(self.f.clone()))
-    }
+    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<F> MapResponseLayer<F> {
     /// Creates a new [`MapResponseLayer`] layer.
-    pub fn new(f: F) -> Self {
-        MapResponseLayer { f }
-    }
+    pub fn new(f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, F> Layer<S> for MapResponseLayer<F>
@@ -89,10 +89,10 @@ where
 {
     type Service = MapResponse<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        MapResponse {
-            f: self.f.clone(),
-            inner,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }

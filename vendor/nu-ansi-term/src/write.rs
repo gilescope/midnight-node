@@ -27,11 +27,11 @@ impl<'a> AnyWrite for dyn io::Write + 'a {
     type Wstr = [u8];
     type Error = io::Error;
 
-    fn write_fmt(&mut self, fmt: fmt::Arguments) -> Result<(), Self::Error> {
-        io::Write::write_fmt(self, fmt)
-    }
+    fn write_fmt(&mut self, fmt: fmt::Arguments) -> Result<(), Self::Error> { unreachable!() 
 
-    fn write_str(&mut self, s: &Self::Wstr) -> Result<(), Self::Error> {
-        io::Write::write_all(self, s)
-    }
+}
+
+    fn write_str(&mut self, s: &Self::Wstr) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }

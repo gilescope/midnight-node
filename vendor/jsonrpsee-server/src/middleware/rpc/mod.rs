@@ -55,9 +55,9 @@ pub trait RpcServiceT<'a> {
 pub struct RpcServiceBuilder<L>(tower::ServiceBuilder<L>);
 
 impl Default for RpcServiceBuilder<Identity> {
-	fn default() -> Self {
-		RpcServiceBuilder(tower::ServiceBuilder::new())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl RpcServiceBuilder<Identity> {
@@ -86,9 +86,9 @@ impl<L> RpcServiceBuilder<L> {
 	/// Add a [`tower::Layer`] built from a function that accepts a service and returns another service.
 	///
 	/// See the documentation for [`tower::ServiceBuilder::layer_fn`] for more details.
-	pub fn layer_fn<F>(self, f: F) -> RpcServiceBuilder<Stack<LayerFn<F>, L>> {
-		RpcServiceBuilder(self.0.layer_fn(f))
-	}
+	pub fn layer_fn<F>(self, f: F) -> RpcServiceBuilder<Stack<LayerFn<F>, L>> { unreachable!() 
+
+}
 
 	/// Add a logging layer to [`RpcServiceBuilder`]
 	///

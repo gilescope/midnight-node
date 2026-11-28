@@ -41,45 +41,45 @@ const COMPRESSED_SIZE: usize = 96;
 const UNCOMPRESSED_SIZE: usize = 192;
 
 impl fmt::Debug for G2Affine {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let is_ident: bool = self.is_identity().into();
-        f.debug_struct("G2Affine")
-            .field("x", &self.x())
-            .field("y", &self.y())
-            .field("infinity", &is_ident)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for G2Affine {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.is_identity().into() {
-            write!(f, "G2Affine(Infinity)")
-        } else {
-            write!(f, "G2Affine(x={}, y={})", self.x(), self.y())
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl core::hash::Hash for G2Affine {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.0.x.fp[0].l.hash::<H>(state);
-        self.0.x.fp[1].l.hash::<H>(state);
-        self.0.y.fp[0].l.hash::<H>(state);
-        self.0.y.fp[1].l.hash::<H>(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 impl AsRef<blst_p2_affine> for G2Affine {
-    fn as_ref(&self) -> &blst_p2_affine {
-        &self.0
-    }
+    fn as_ref(&self) -> &blst_p2_affine { unreachable!() 
+
+}
 }
 
 impl AsMut<blst_p2_affine> for G2Affine {
-    fn as_mut(&mut self) -> &mut blst_p2_affine {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut blst_p2_affine { unreachable!() 
+
+}
 }
 
 impl Default for G2Affine {
@@ -107,18 +107,18 @@ impl From<G2Projective> for G2Affine {
 impl Eq for G2Affine {}
 impl PartialEq for G2Affine {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        unsafe { blst_p2_affine_is_equal(&self.0, &other.0) }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Neg for &G2Projective {
     type Output = G2Projective;
 
     #[inline]
-    fn neg(self) -> G2Projective {
-        -*self
-    }
+    fn neg(self) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl Neg for G2Projective {
@@ -135,138 +135,138 @@ impl Neg for &G2Affine {
     type Output = G2Affine;
 
     #[inline]
-    fn neg(self) -> G2Affine {
-        -*self
-    }
+    fn neg(self) -> G2Affine { unreachable!() 
+
+}
 }
 
 impl Neg for G2Affine {
     type Output = G2Affine;
 
     #[inline]
-    fn neg(mut self) -> G2Affine {
-        // Missing for affine in blst
-        if (!self.is_identity()).into() {
-            unsafe {
-                blst_fp2_cneg(&mut self.0.y, &self.0.y, true);
-            }
-        }
-        self
-    }
+    fn neg(mut self) -> G2Affine { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Add<&G2Projective> for &G2Projective {
     type Output = G2Projective;
 
     #[inline]
-    fn add(self, rhs: &G2Projective) -> G2Projective {
-        let mut out = blst_p2::default();
-        unsafe { blst_p2_add_or_double(&mut out, &self.0, &rhs.0) };
-        G2Projective(out)
-    }
+    fn add(self, rhs: &G2Projective) -> G2Projective { unreachable!() 
+
+
+
+}
 }
 
 impl Add<&G2Affine> for &G2Projective {
     type Output = G2Projective;
 
     #[inline]
-    fn add(self, rhs: &G2Affine) -> G2Projective {
-        self.add_mixed(rhs)
-    }
+    fn add(self, rhs: &G2Affine) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl Add<&G2Projective> for &G2Affine {
     type Output = G2Projective;
 
     #[inline]
-    fn add(self, rhs: &G2Projective) -> G2Projective {
-        rhs.add_mixed(self)
-    }
+    fn add(self, rhs: &G2Projective) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl Sub<&G2Projective> for &G2Projective {
     type Output = G2Projective;
 
     #[inline]
-    fn sub(self, rhs: &G2Projective) -> G2Projective {
-        self + -rhs
-    }
+    fn sub(self, rhs: &G2Projective) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl Sub<&G2Projective> for &G2Affine {
     type Output = G2Projective;
 
     #[inline]
-    fn sub(self, rhs: &G2Projective) -> G2Projective {
-        self + -rhs
-    }
+    fn sub(self, rhs: &G2Projective) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl Sub<&G2Affine> for &G2Projective {
     type Output = G2Projective;
 
     #[inline]
-    fn sub(self, rhs: &G2Affine) -> G2Projective {
-        self + -rhs
-    }
+    fn sub(self, rhs: &G2Affine) -> G2Projective { unreachable!() 
+
+}
 }
 
 impl AddAssign<&G2Projective> for G2Projective {
     #[inline]
-    fn add_assign(&mut self, rhs: &G2Projective) {
-        unsafe { blst_p2_add_or_double(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn add_assign(&mut self, rhs: &G2Projective) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&G2Projective> for G2Projective {
     #[inline]
-    fn sub_assign(&mut self, rhs: &G2Projective) {
-        *self += &-rhs
-    }
+    fn sub_assign(&mut self, rhs: &G2Projective) { unreachable!() 
+
+}
 }
 
 impl AddAssign<&G2Affine> for G2Projective {
     #[inline]
-    fn add_assign(&mut self, rhs: &G2Affine) {
-        unsafe { blst_p2_add_or_double_affine(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn add_assign(&mut self, rhs: &G2Affine) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&G2Affine> for G2Projective {
     #[inline]
-    fn sub_assign(&mut self, rhs: &G2Affine) {
-        *self += &-rhs;
-    }
+    fn sub_assign(&mut self, rhs: &G2Affine) { unreachable!() 
+
+}
 }
 
 impl Mul<&Fq> for &G2Projective {
     type Output = G2Projective;
 
-    fn mul(self, scalar: &Fq) -> Self::Output {
-        self.multiply(scalar)
-    }
+    fn mul(self, scalar: &Fq) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<&Fq> for &G2Affine {
     type Output = G2Projective;
 
-    fn mul(self, scalar: &Fq) -> Self::Output {
-        G2Projective::from(self).multiply(scalar)
-    }
+    fn mul(self, scalar: &Fq) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fq> for G2Projective {
     #[inline]
-    fn mul_assign(&mut self, rhs: &Fq) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: &Fq) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fq> for G2Affine {
     #[inline]
-    fn mul_assign(&mut self, rhs: &Fq) {
-        *self = (*self * rhs).into();
-    }
+    fn mul_assign(&mut self, rhs: &Fq) { unreachable!() 
+
+}
 }
 
 impl_add_sub!(G2Projective);
@@ -289,9 +289,9 @@ where
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = T>,
-    {
-        iter.fold(Self::identity(), |acc, item| acc + item.borrow())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl PrimeCurveAffine for G2Affine {
@@ -302,17 +302,17 @@ impl PrimeCurveAffine for G2Affine {
         G2Affine(blst_p2_affine::default())
     }
 
-    fn generator() -> Self {
-        G2Affine(unsafe { *blst_p2_affine_generator() })
-    }
+    fn generator() -> Self { unreachable!() 
+
+}
 
     fn is_identity(&self) -> Choice {
         unsafe { Choice::from(blst_p2_affine_is_inf(&self.0) as u8) }
     }
 
-    fn to_curve(&self) -> Self::Curve {
-        self.into()
-    }
+    fn to_curve(&self) -> Self::Curve { unreachable!() 
+
+}
 }
 
 impl ConditionallySelectable for G2Affine {
@@ -325,37 +325,37 @@ impl ConditionallySelectable for G2Affine {
 }
 
 impl ConditionallySelectable for G2Projective {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        G2Projective(blst_p2 {
-            x: Fp2::conditional_select(&a.x(), &b.x(), choice).0,
-            y: Fp2::conditional_select(&a.y(), &b.y(), choice).0,
-            z: Fp2::conditional_select(&a.z(), &b.z(), choice).0,
-        })
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl G2Affine {
     /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] {
-        let mut out = [0u8; COMPRESSED_SIZE];
+    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
 
-        unsafe {
-            blst_p2_affine_compress(out.as_mut_ptr(), &self.0);
-        }
 
-        out
-    }
+
+
+
+
+
+}
 
     /// Serializes this element into uncompressed form.
-    fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] {
-        let mut out = [0u8; UNCOMPRESSED_SIZE];
+    fn to_uncompressed(&self) -> [u8; UNCOMPRESSED_SIZE] { unreachable!() 
 
-        unsafe {
-            blst_p2_affine_serialize(out.as_mut_ptr(), &self.0);
-        }
 
-        out
-    }
+
+
+
+
+
+}
 
     /// Attempts to deserialize an uncompressed element.
     fn from_uncompressed(bytes: &[u8; UNCOMPRESSED_SIZE]) -> CtOption<Self> {
@@ -431,21 +431,21 @@ impl G2Affine {
 }
 
 impl SerdeObject for G2Affine {
-    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self {
-        debug_assert_eq!(bytes.len(), UNCOMPRESSED_SIZE);
-        let input: [u8; UNCOMPRESSED_SIZE] = bytes.try_into().unwrap();
-        Self::from_uncompressed_unchecked(&input).unwrap()
-    }
+    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self { unreachable!() 
 
-    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> {
-        debug_assert_eq!(bytes.len(), UNCOMPRESSED_SIZE);
-        let input: [u8; UNCOMPRESSED_SIZE] = bytes.try_into().unwrap();
-        Self::from_uncompressed(&input).into()
-    }
 
-    fn to_raw_bytes(&self) -> Vec<u8> {
-        self.to_uncompressed().into()
-    }
+
+}
+
+    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+}
+
+    fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
+
+}
 
     fn read_raw_unchecked<R: Read>(reader: &mut R) -> Self {
         let mut buf = [0u8; UNCOMPRESSED_SIZE];
@@ -468,9 +468,9 @@ impl SerdeObject for G2Affine {
         }
     }
 
-    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        writer.write_all(&self.to_uncompressed())
-    }
+    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 /// This is an element of $\mathbb{G}_2$ represented in the projective
@@ -480,31 +480,31 @@ impl SerdeObject for G2Affine {
 pub struct G2Projective(pub(crate) blst_p2);
 
 impl fmt::Debug for G2Projective {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("G2Projective")
-            .field("x", &self.x())
-            .field("y", &self.y())
-            .field("z", &self.z())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for G2Projective {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", G2Affine::from(self))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<blst_p2> for G2Projective {
-    fn as_ref(&self) -> &blst_p2 {
-        &self.0
-    }
+    fn as_ref(&self) -> &blst_p2 { unreachable!() 
+
+}
 }
 
 impl AsMut<blst_p2> for G2Projective {
-    fn as_mut(&mut self) -> &mut blst_p2 {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut blst_p2 { unreachable!() 
+
+}
 }
 
 impl From<&G2Affine> for G2Projective {
@@ -526,25 +526,25 @@ impl From<G2Affine> for G2Projective {
 impl Eq for G2Projective {}
 impl PartialEq for G2Projective {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        let self_is_zero: bool = self.is_identity().into();
-        let other_is_zero: bool = other.is_identity().into();
-        (self_is_zero && other_is_zero)
-            || (!self_is_zero && !other_is_zero && unsafe { blst_p2_is_equal(&self.0, &other.0) })
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl G2Projective {
     /// Serializes this element into compressed form.
-    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] {
-        let mut out = [0u8; COMPRESSED_SIZE];
+    fn to_compressed(&self) -> [u8; COMPRESSED_SIZE] { unreachable!() 
 
-        unsafe {
-            blst_p2_compress(out.as_mut_ptr(), &self.0);
-        }
 
-        out
-    }
+
+
+
+
+
+}
 
     /// Attempts to deserialize a compressed element.
     fn from_compressed(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> {
@@ -557,157 +557,157 @@ impl G2Projective {
     /// **This is dangerous to call unless you trust the bytes you are reading;
     /// otherwise, API invariants may be broken.** Please consider using
     /// `from_compressed()` instead.
-    fn from_compressed_unchecked(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> {
-        G2Affine::from_compressed_unchecked(bytes).map(Into::into)
-    }
+    fn from_compressed_unchecked(bytes: &[u8; COMPRESSED_SIZE]) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl G2Projective {
     /// Adds this point to another point in the affine model.
-    pub fn add_mixed(&self, rhs: &G2Affine) -> G2Projective {
-        let mut out = blst_p2::default();
+    pub fn add_mixed(&self, rhs: &G2Affine) -> G2Projective { unreachable!() 
 
-        unsafe { blst_p2_add_or_double_affine(&mut out, &self.0, &rhs.0) };
 
-        G2Projective(out)
-    }
 
-    fn multiply(&self, scalar: &Fq) -> G2Projective {
-        let mut out = blst_p2::default();
 
-        // Sclar is 255 bits wide.
-        const NBITS: usize = 255;
 
-        unsafe { blst_p2_mult(&mut out, &self.0, scalar.to_bytes_le().as_ptr(), NBITS) };
+}
 
-        G2Projective(out)
-    }
+    fn multiply(&self, scalar: &Fq) -> G2Projective { unreachable!() 
 
-    fn from_raw_unchecked(x: Fp2, y: Fp2, z: Fp2) -> Self {
-        let raw = blst_p2 {
-            x: x.0,
-            y: y.0,
-            z: z.0,
-        };
-        G2Projective(raw)
-    }
+
+
+
+
+
+
+
+}
+
+    fn from_raw_unchecked(x: Fp2, y: Fp2, z: Fp2) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the x coordinate.
-    pub fn x(&self) -> Fp2 {
-        Fp2(self.0.x)
-    }
+    pub fn x(&self) -> Fp2 { unreachable!() 
+
+}
 
     /// Returns the y coordinate.
-    pub fn y(&self) -> Fp2 {
-        Fp2(self.0.y)
-    }
+    pub fn y(&self) -> Fp2 { unreachable!() 
+
+}
 
     /// Returns the z coordinate.
-    pub fn z(&self) -> Fp2 {
-        Fp2(self.0.z)
-    }
+    pub fn z(&self) -> Fp2 { unreachable!() 
+
+}
 
     /// Hash to curve algorithm.
-    pub fn hash_to_curve(msg: &[u8], dst: &[u8], aug: &[u8]) -> Self {
-        let mut res = Self::identity();
-        unsafe {
-            blst_hash_to_g2(
-                &mut res.0,
-                msg.as_ptr(),
-                msg.len(),
-                dst.as_ptr(),
-                dst.len(),
-                aug.as_ptr(),
-                aug.len(),
-            );
-        }
-        res
-    }
+    pub fn hash_to_curve(msg: &[u8], dst: &[u8], aug: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform a multi-exponentiation, aka "multi-scalar-multiplication" (MSM)
     /// using `blst`'s implementation of Pippenger's algorithm.
     /// Note: `scalars` is cloned in this method.
-    pub fn multi_exp(points: &[Self], scalars: &[Fq]) -> Self {
-        let n = if points.len() < scalars.len() {
-            points.len()
-        } else {
-            scalars.len()
-        };
+    pub fn multi_exp(points: &[Self], scalars: &[Fq]) -> Self { unreachable!() 
 
-        let points =
-            unsafe { std::slice::from_raw_parts(points.as_ptr() as *const blst_p2, points.len()) };
-        let points = p2_affines::from(points);
 
-        let mut scalar_bytes: Vec<u8> = Vec::with_capacity(n * 32);
-        for a in scalars.iter().map(|s| s.to_bytes_le()) {
-            scalar_bytes.extend_from_slice(&a);
-        }
 
-        let res = points.mult(scalar_bytes.as_slice(), 255);
 
-        G2Projective(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Group for G2Projective {
     type Scalar = Fq;
 
-    fn random(mut rng: impl RngCore) -> Self {
-        let mut out = blst_p2::default();
-        let mut msg = [0u8; 64];
-        rng.fill_bytes(&mut msg);
-        const DST: [u8; 16] = [0; 16];
-        const AUG: [u8; 16] = [0; 16];
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-        unsafe {
-            blst_encode_to_g2(
-                &mut out,
-                msg.as_ptr(),
-                msg.len(),
-                DST.as_ptr(),
-                DST.len(),
-                AUG.as_ptr(),
-                AUG.len(),
-            )
-        };
 
-        G2Projective(out)
-    }
 
-    fn identity() -> Self {
-        G2Projective(blst_p2::default())
-    }
 
-    fn generator() -> Self {
-        G2Projective(unsafe { *blst_p2_generator() })
-    }
 
-    fn is_identity(&self) -> Choice {
-        unsafe { Choice::from(blst_p2_is_inf(&self.0) as u8) }
-    }
 
-    fn double(&self) -> Self {
-        let mut double = blst_p2::default();
-        unsafe { blst_p2_double(&mut double, &self.0) };
-        G2Projective(double)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn identity() -> Self { unreachable!() 
+
+}
+
+    fn generator() -> Self { unreachable!() 
+
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl WnafGroup for G2Projective {
-    fn recommended_wnaf_for_num_scalars(num_scalars: usize) -> usize {
-        const RECOMMENDATIONS: [usize; 11] = [1, 3, 8, 20, 47, 126, 260, 826, 1501, 4555, 84071];
+    fn recommended_wnaf_for_num_scalars(num_scalars: usize) -> usize { unreachable!() 
 
-        let mut ret = 4;
-        for r in &RECOMMENDATIONS {
-            if num_scalars > *r {
-                ret += 1;
-            } else {
-                break;
-            }
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PrimeGroup for G2Projective {}
@@ -715,9 +715,9 @@ impl PrimeGroup for G2Projective {}
 impl Curve for G2Projective {
     type AffineRepr = G2Affine;
 
-    fn to_affine(&self) -> Self::AffineRepr {
-        self.into()
-    }
+    fn to_affine(&self) -> Self::AffineRepr { unreachable!() 
+
+}
 }
 
 impl PrimeCurve for G2Projective {
@@ -731,45 +731,45 @@ impl GroupEncoding for G2Projective {
         Self::from_compressed(&bytes.0)
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_compressed_unchecked(&bytes.0)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn to_bytes(&self) -> Self::Repr {
-        G2Compressed(self.to_compressed())
-    }
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 impl GroupEncoding for G2Affine {
     type Repr = G2Compressed;
 
-    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_compressed(&bytes.0)
-    }
+    fn from_bytes(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        Self::from_compressed_unchecked(&bytes.0)
-    }
+}
 
-    fn to_bytes(&self) -> Self::Repr {
-        G2Compressed(self.to_compressed())
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_bytes(&self) -> Self::Repr { unreachable!() 
+
+}
 }
 
 impl UncompressedEncoding for G2Affine {
     type Uncompressed = G2Uncompressed;
 
-    fn from_uncompressed(bytes: &Self::Uncompressed) -> CtOption<Self> {
-        Self::from_uncompressed(&bytes.0)
-    }
+    fn from_uncompressed(bytes: &Self::Uncompressed) -> CtOption<Self> { unreachable!() 
 
-    fn from_uncompressed_unchecked(bytes: &Self::Uncompressed) -> CtOption<Self> {
-        Self::from_uncompressed_unchecked(&bytes.0)
-    }
+}
 
-    fn to_uncompressed(&self) -> Self::Uncompressed {
-        G2Uncompressed(self.to_uncompressed())
-    }
+    fn from_uncompressed_unchecked(bytes: &Self::Uncompressed) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn to_uncompressed(&self) -> Self::Uncompressed { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -806,9 +806,9 @@ impl PairingCurveAffine for G2Affine {
     type Pair = G1Affine;
     type PairingResult = Gt;
 
-    fn pairing_with(&self, other: &Self::Pair) -> Self::PairingResult {
-        <Bls12 as Engine>::pairing(other, self)
-    }
+    fn pairing_with(&self, other: &Self::Pair) -> Self::PairingResult { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone)]
@@ -818,15 +818,15 @@ pub struct G2Uncompressed([u8; UNCOMPRESSED_SIZE]);
 encoded_point_delegations!(G2Uncompressed);
 
 impl Default for G2Uncompressed {
-    fn default() -> Self {
-        G2Uncompressed([0u8; UNCOMPRESSED_SIZE])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for G2Uncompressed {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.0[..].fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone)]
@@ -842,55 +842,55 @@ impl Default for G2Compressed {
 }
 
 impl fmt::Debug for G2Compressed {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.0[..].fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl Add for G2Affine {
     type Output = <Self as PrimeCurveAffine>::Curve;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        G2Projective::from(self) + rhs
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub for G2Affine {
     type Output = <Self as PrimeCurveAffine>::Curve;
 
-    fn sub(self, rhs: G2Affine) -> Self::Output {
-        G2Projective::from(self) - rhs
-    }
+    fn sub(self, rhs: G2Affine) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for G2Affine {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        let z1 = self.is_identity();
-        let z2 = other.is_identity();
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        (z1 & z2) | ((!z1) & (!z2) & (self.x().ct_eq(&other.x())) & (self.y().ct_eq(&other.y())))
-    }
+
+
+
+}
 }
 
 impl ConstantTimeEq for G2Projective {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        // Is (x, y, z) equal to (x', y, z') when converted to affine?
-        // => (x/z , y/z) equal to (x'/z' , y'/z')
-        // => (xz' == x'z) & (yz' == y'z)
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        let x1 = self.x() * other.z();
-        let y1 = self.y() * other.z();
 
-        let x2 = other.x() * self.z();
-        let y2 = other.y() * self.z();
 
-        let self_is_zero = self.is_identity();
-        let other_is_zero = other.is_identity();
 
-        (self_is_zero & other_is_zero) // Both point at infinity
-            | ((!self_is_zero) & (!other_is_zero) & x1.ct_eq(&x2) & y1.ct_eq(&y2))
-        // Neither point at infinity, coordinates are the same
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Wrapper needed, because we don't have Default implemented for [0u8; 48]
@@ -898,35 +898,35 @@ impl ConstantTimeEq for G2Projective {
 pub struct Fp2Repr([u8; 96]);
 
 impl Default for Fp2Repr {
-    fn default() -> Self {
-        Self([0u8; 96])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for Fp2Repr {
     type Target = [u8; 96];
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Fp2Repr {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for Fp2Repr {
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.0.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl DerefMut for Fp2Repr {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl PrimeField for Fp2 {
@@ -944,30 +944,30 @@ impl PrimeField for Fp2 {
 
     const TWO_INV: Self = Fp2::new(Fp::TWO_INV, Fp::ZERO);
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        let c0: [u8; 48] = repr[..48].try_into().unwrap();
-        let c0: <Fp as PrimeField>::Repr = c0.into();
-        let c0 = Fp::from_repr(c0);
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
 
-        let c1: [u8; 48] = repr[48..].try_into().unwrap();
-        let c1: <Fp as PrimeField>::Repr = c1.into();
-        let c1 = Fp::from_repr(c1);
 
-        CtOption::new(Fp2::new(c0.unwrap(), c1.unwrap()), Choice::from(1))
-    }
 
-    fn to_repr(&self) -> Self::Repr {
-        let mut res = Self::Repr::default();
-        let c0 = self.c0().to_repr();
-        let c1 = self.c1().to_repr();
-        res[0..48].copy_from_slice(c0.as_ref());
-        res[48..48 * 2].copy_from_slice(c1.as_ref());
-        res
-    }
 
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.to_repr().as_ref()[0] & 1)
-    }
+
+
+
+
+
+}
+
+    fn to_repr(&self) -> Self::Repr { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 const G2_A: Fp2 = Fp2::ZERO;
@@ -999,9 +999,9 @@ const G2_B: Fp2 = Fp2(blst_fp2 {
 });
 
 impl Default for G2Projective {
-    fn default() -> Self {
-        G2Projective::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 impl CurveExt for G2Projective {
     type ScalarExt = Fq;
@@ -1009,53 +1009,53 @@ impl CurveExt for G2Projective {
     type AffineExt = G2Affine;
     const CURVE_ID: &'static str = "";
 
-    fn endo(&self) -> Self {
-        let x_zeta = self.x() * Fp2::ZETA;
-        let raw = blst_p2 {
-            x: x_zeta.0,
-            y: self.y().0,
-            z: self.z().0,
-        };
+    fn endo(&self) -> Self { unreachable!() 
 
-        G2Projective(raw)
-    }
 
-    fn jacobian_coordinates(&self) -> (Self::Base, Self::Base, Self::Base) {
-        // Homogeneous to Jacobian
-        let x = self.x() * self.z();
-        let y = self.y() * self.z().square();
-        (x, y, self.z())
-    }
 
-    fn hash_to_curve<'a>(domain_prefix: &'a str) -> Box<dyn Fn(&[u8]) -> Self + 'a> {
-        unimplemented!()
-    }
 
-    fn is_on_curve(&self) -> Choice {
-        let is_on_curve = unsafe { Choice::from(blst_p2_on_curve(&self.0) as u8) };
-        is_on_curve | self.is_identity()
-    }
 
-    fn a() -> Self::Base {
-        G2_A
-    }
 
-    fn b() -> Self::Base {
-        G2_B
-    }
 
-    fn new_jacobian(x: Self::Base, y: Self::Base, z: Self::Base) -> CtOption<Self> {
-        // Jacobian to homogeneous
-        let z_inv = z.invert().unwrap_or(Fp2::ZERO);
-        let p_x = x * z_inv;
-        let p_y = y * z_inv.square();
-        let p = G2Projective::from_raw_unchecked(
-            p_x,
-            Fp2::conditional_select(&p_y, &Fp2::ONE, z.is_zero()),
-            z,
-        );
-        CtOption::new(p, p.is_on_curve())
-    }
+
+}
+
+    fn jacobian_coordinates(&self) -> (Self::Base, Self::Base, Self::Base) { unreachable!() 
+
+
+
+
+}
+
+    fn hash_to_curve<'a>(domain_prefix: &'a str) -> Box<dyn Fn(&[u8]) -> Self + 'a> { unreachable!() 
+
+}
+
+    fn is_on_curve(&self) -> Choice { unreachable!() 
+
+
+}
+
+    fn a() -> Self::Base { unreachable!() 
+
+}
+
+    fn b() -> Self::Base { unreachable!() 
+
+}
+
+    fn new_jacobian(x: Self::Base, y: Self::Base, z: Self::Base) -> CtOption<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CurveAffine for G2Affine {
@@ -1063,27 +1063,27 @@ impl CurveAffine for G2Affine {
     type Base = Fp2;
     type CurveExt = G2Projective;
 
-    fn coordinates(&self) -> CtOption<Coordinates<Self>> {
-        Coordinates::from_xy(self.x(), self.y())
-    }
+    fn coordinates(&self) -> CtOption<Coordinates<Self>> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> CtOption<Self> {
-        let raw = blst_p2_affine { x: x.0, y: y.0 };
-        let p = G2Affine(raw);
-        CtOption::new(p, p.is_on_curve())
-    }
+}
 
-    fn is_on_curve(&self) -> Choice {
-        unsafe { Choice::from(blst_p2_affine_on_curve(&self.0) as u8) }
-    }
+    fn from_xy(x: Self::Base, y: Self::Base) -> CtOption<Self> { unreachable!() 
 
-    fn a() -> Self::Base {
-        G2_A
-    }
 
-    fn b() -> Self::Base {
-        G2_B
-    }
+
+}
+
+    fn is_on_curve(&self) -> Choice { unreachable!() 
+
+}
+
+    fn a() -> Self::Base { unreachable!() 
+
+}
+
+    fn b() -> Self::Base { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

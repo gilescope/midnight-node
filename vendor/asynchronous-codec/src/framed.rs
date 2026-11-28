@@ -47,15 +47,15 @@ pin_project! {
 impl<T, U> Deref for Framed<T, U> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, U> DerefMut for Framed<T, U> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T, U> Framed<T, U>
@@ -109,9 +109,9 @@ where
     /// Note that data that has already been read or written but not yet
     /// consumed by the decoder or flushed, respectively, is dropped.
     /// To retain any such potentially buffered data, use [`Framed::into_parts()`].
-    pub fn into_inner(self) -> T {
-        self.into_parts().io
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying codec wrapped by
     /// `Framed`.
@@ -127,28 +127,28 @@ where
     ///
     /// Note that care should be taken to not tamper with the underlying codec
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn codec_mut(&mut self) -> &mut U {
-        &mut self.inner.u
-    }
+    pub fn codec_mut(&mut self) -> &mut U { unreachable!() 
+
+}
 
     /// Returns a reference to the read buffer.
-    pub fn read_buffer(&self) -> &BytesMut {
-        self.inner.buffer()
-    }
+    pub fn read_buffer(&self) -> &BytesMut { unreachable!() 
+
+}
 
     /// High-water mark for writes, in bytes
     ///
     /// See [`FramedWrite::send_high_water_mark`].
-    pub fn send_high_water_mark(&self) -> usize {
-        self.inner.high_water_mark
-    }
+    pub fn send_high_water_mark(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets high-water mark for writes, in bytes
     ///
     /// See [`FramedWrite::set_send_high_water_mark`].
-    pub fn set_send_high_water_mark(&mut self, hwm: usize) {
-        self.inner.high_water_mark = hwm;
-    }
+    pub fn set_send_high_water_mark(&mut self, hwm: usize) { unreachable!() 
+
+}
 }
 
 impl<T, U> Stream for Framed<T, U>

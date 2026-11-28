@@ -39,29 +39,29 @@ impl<T> RouteMessageBuilder<T> {
     ///
     /// For using this message in querying routes, these settings
     /// are ignored unless `NETLINK_GET_STRICT_CHK` been enabled.
-    fn new_no_address_family() -> Self {
-        let mut message = RouteMessage::default();
-        message.header.table = RouteHeader::RT_TABLE_MAIN;
-        message.header.protocol = RouteProtocol::Static;
-        message.header.scope = RouteScope::Universe;
-        message.header.kind = RouteType::Unicast;
-        Self {
-            message,
-            _phantom: Default::default(),
-        }
-    }
+    fn new_no_address_family() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the input interface index.
-    pub fn input_interface(mut self, index: u32) -> Self {
-        self.message.attributes.push(RouteAttribute::Iif(index));
-        self
-    }
+    pub fn input_interface(mut self, index: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the output interface index.
-    pub fn output_interface(mut self, index: u32) -> Self {
-        self.message.attributes.push(RouteAttribute::Oif(index));
-        self
-    }
+    pub fn output_interface(mut self, index: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the output MPLS encapsulation labels.
     #[cfg(not(target_os = "android"))]
@@ -88,32 +88,32 @@ impl<T> RouteMessageBuilder<T> {
     }
 
     /// Sets multiple nexthop entries for the route.
-    pub fn multipath(mut self, nexthops: Vec<RouteNextHop>) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::MultiPath(nexthops));
-        self
-    }
+    pub fn multipath(mut self, nexthops: Vec<RouteNextHop>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the route priority (metric)
-    pub fn priority(mut self, priority: u32) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::Priority(priority));
-        self
-    }
+    pub fn priority(mut self, priority: u32) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the route table ID.
     ///
     /// Default is main route table.
-    pub fn table_id(mut self, table: u32) -> Self {
-        if table > 255 {
-            self.message.attributes.push(RouteAttribute::Table(table));
-        } else {
-            self.message.header.table = table as u8;
-        }
-        self
-    }
+    pub fn table_id(mut self, table: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(not(target_os = "android"))]
     /// Sets mark value on route.
@@ -125,44 +125,44 @@ impl<T> RouteMessageBuilder<T> {
     /// Sets the route protocol.
     ///
     /// Default is static route protocol.
-    pub fn protocol(mut self, protocol: RouteProtocol) -> Self {
-        self.message.header.protocol = protocol;
-        self
-    }
+    pub fn protocol(mut self, protocol: RouteProtocol) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the route scope.
     ///
     /// Default is universe route scope.
-    pub fn scope(mut self, scope: RouteScope) -> Self {
-        self.message.header.scope = scope;
-        self
-    }
+    pub fn scope(mut self, scope: RouteScope) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the route kind.
     ///
     /// Default is unicast route kind.
-    pub fn kind(mut self, kind: RouteType) -> Self {
-        self.message.header.kind = kind;
-        self
-    }
+    pub fn kind(mut self, kind: RouteType) -> Self { unreachable!() 
+
+
+}
 
     /// Marks the next hop as directly reachable (on-link).
     ///
     /// Indicates that the next hop is reachable without passing through a
     /// connected subnet.
-    pub fn onlink(mut self) -> Self {
-        self.message.header.flags.insert(RouteFlags::Onlink);
-        self
-    }
+    pub fn onlink(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Return a mutable reference to the request message.
-    pub fn get_mut(&mut self) -> &mut RouteMessage {
-        &mut self.message
-    }
+    pub fn get_mut(&mut self) -> &mut RouteMessage { unreachable!() 
 
-    pub fn build(self) -> RouteMessage {
-        self.message
-    }
+}
+
+    pub fn build(self) -> RouteMessage { unreachable!() 
+
+}
 }
 
 impl RouteMessageBuilder<Ipv4Addr> {
@@ -175,63 +175,63 @@ impl RouteMessageBuilder<Ipv4Addr> {
     ///
     /// For using this message in querying routes, these settings
     /// are ignored unless `NETLINK_GET_STRICT_CHK` been enabled.
-    pub fn new() -> Self {
-        let mut builder = Self::new_no_address_family();
-        builder.get_mut().header.address_family = AddressFamily::Inet;
-        builder
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Sets the source address prefix.
-    pub fn source_prefix(mut self, addr: Ipv4Addr, prefix_length: u8) -> Self {
-        self.message.header.source_prefix_length = prefix_length;
-        self.message
-            .attributes
-            .push(RouteAttribute::Source(RouteAddress::Inet(addr)));
-        self
-    }
+    pub fn source_prefix(mut self, addr: Ipv4Addr, prefix_length: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the preferred source address.
-    pub fn pref_source(mut self, addr: Ipv4Addr) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::PrefSource(RouteAddress::Inet(addr)));
-        self
-    }
+    pub fn pref_source(mut self, addr: Ipv4Addr) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the destination address prefix.
     pub fn destination_prefix(
         mut self,
         addr: Ipv4Addr,
         prefix_length: u8,
-    ) -> Self {
-        self.message.header.destination_prefix_length = prefix_length;
-        self.message
-            .attributes
-            .push(RouteAttribute::Destination(RouteAddress::Inet(addr)));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the gateway (via) address.
-    pub fn gateway(mut self, addr: Ipv4Addr) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::Gateway(RouteAddress::Inet(addr)));
-        self
-    }
+    pub fn gateway(mut self, addr: Ipv4Addr) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the IPv6 gateway (via) address.
-    pub fn via(mut self, addr: Ipv6Addr) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::Via(RouteVia::Inet6(addr)));
-        self
-    }
+    pub fn via(mut self, addr: Ipv6Addr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for RouteMessageBuilder<Ipv4Addr> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl RouteMessageBuilder<Ipv6Addr> {
@@ -244,55 +244,55 @@ impl RouteMessageBuilder<Ipv6Addr> {
     ///
     /// For using this message in querying routes, these settings
     /// are ignored unless `NETLINK_GET_STRICT_CHK` been enabled.
-    pub fn new() -> Self {
-        let mut builder = Self::new_no_address_family();
-        builder.get_mut().header.address_family = AddressFamily::Inet6;
-        builder
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Sets the source address prefix.
-    pub fn source_prefix(mut self, addr: Ipv6Addr, prefix_length: u8) -> Self {
-        self.message.header.source_prefix_length = prefix_length;
-        self.message
-            .attributes
-            .push(RouteAttribute::Source(RouteAddress::Inet6(addr)));
-        self
-    }
+    pub fn source_prefix(mut self, addr: Ipv6Addr, prefix_length: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the preferred source address.
-    pub fn pref_source(mut self, addr: Ipv6Addr) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::PrefSource(RouteAddress::Inet6(addr)));
-        self
-    }
+    pub fn pref_source(mut self, addr: Ipv6Addr) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the destination address prefix.
     pub fn destination_prefix(
         mut self,
         addr: Ipv6Addr,
         prefix_length: u8,
-    ) -> Self {
-        self.message.header.destination_prefix_length = prefix_length;
-        self.message
-            .attributes
-            .push(RouteAttribute::Destination(RouteAddress::Inet6(addr)));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the gateway (via) address.
-    pub fn gateway(mut self, addr: Ipv6Addr) -> Self {
-        self.message
-            .attributes
-            .push(RouteAttribute::Gateway(RouteAddress::Inet6(addr)));
-        self
-    }
+    pub fn gateway(mut self, addr: Ipv6Addr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for RouteMessageBuilder<Ipv6Addr> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -314,143 +314,143 @@ pub enum InvalidRouteMessage {
 }
 
 impl RouteMessageBuilder<IpAddr> {
-    pub fn new() -> Self {
-        Self::new_no_address_family()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Sets the source address prefix.
     pub fn source_prefix(
         mut self,
         addr: IpAddr,
         prefix_length: u8,
-    ) -> Result<Self, InvalidRouteMessage> {
-        self.set_address_family_from_ip_addr(addr);
-        match self.message.header.address_family {
-            AddressFamily::Inet => {
-                if addr.is_ipv6() || prefix_length > 32 {
-                    return Err(InvalidRouteMessage::SourcePrefix(
-                        addr,
-                        prefix_length,
-                    ));
-                }
-            }
-            AddressFamily::Inet6 => {
-                if addr.is_ipv4() || prefix_length > 128 {
-                    return Err(InvalidRouteMessage::SourcePrefix(
-                        addr,
-                        prefix_length,
-                    ));
-                }
-            }
-            af => return Err(InvalidRouteMessage::AddressFamily(af)),
-        };
-        self.message
-            .attributes
-            .push(RouteAttribute::Source(addr.into()));
-        self.message.header.source_prefix_length = prefix_length;
-        Ok(self)
-    }
+    ) -> Result<Self, InvalidRouteMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the preferred source address.
     pub fn pref_source(
         mut self,
         addr: IpAddr,
-    ) -> Result<Self, InvalidRouteMessage> {
-        self.set_address_family_from_ip_addr(addr);
-        match self.message.header.address_family {
-            AddressFamily::Inet => {
-                if addr.is_ipv6() {
-                    return Err(InvalidRouteMessage::PrefSource(addr));
-                };
-            }
-            AddressFamily::Inet6 => {
-                if addr.is_ipv4() {
-                    return Err(InvalidRouteMessage::PrefSource(addr));
-                };
-            }
-            af => {
-                return Err(InvalidRouteMessage::AddressFamily(af));
-            }
-        }
-        self.message
-            .attributes
-            .push(RouteAttribute::PrefSource(addr.into()));
-        Ok(self)
-    }
+    ) -> Result<Self, InvalidRouteMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the destination address prefix.
     pub fn destination_prefix(
         mut self,
         addr: IpAddr,
         prefix_length: u8,
-    ) -> Result<Self, InvalidRouteMessage> {
-        self.set_address_family_from_ip_addr(addr);
-        match self.message.header.address_family {
-            AddressFamily::Inet => {
-                if addr.is_ipv6() || prefix_length > 32 {
-                    return Err(InvalidRouteMessage::DestinationPrefix(
-                        addr,
-                        prefix_length,
-                    ));
-                }
-            }
-            AddressFamily::Inet6 => {
-                if addr.is_ipv4() || prefix_length > 128 {
-                    return Err(InvalidRouteMessage::DestinationPrefix(
-                        addr,
-                        prefix_length,
-                    ));
-                }
-            }
-            af => {
-                return Err(InvalidRouteMessage::AddressFamily(af));
-            }
-        };
-        self.message.header.destination_prefix_length = prefix_length;
-        self.message
-            .attributes
-            .push(RouteAttribute::Destination(addr.into()));
-        Ok(self)
-    }
+    ) -> Result<Self, InvalidRouteMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the gateway (via) address.
     pub fn gateway(
         mut self,
         addr: IpAddr,
-    ) -> Result<Self, InvalidRouteMessage> {
-        let attr = match (self.message.header.address_family, addr) {
-            (AddressFamily::Inet, addr @ IpAddr::V4(_))
-            | (AddressFamily::Inet6, addr @ IpAddr::V6(_)) => {
-                RouteAttribute::Gateway(addr.into())
-            }
-            (AddressFamily::Inet, IpAddr::V6(v6)) => {
-                RouteAttribute::Via(RouteVia::Inet6(v6))
-            }
-            (af, _) => return Err(InvalidRouteMessage::AddressFamily(af)),
-        };
-        self.message.attributes.push(attr);
-        Ok(self)
-    }
+    ) -> Result<Self, InvalidRouteMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If it is not set already, set the address family based on the
     /// given IP address. This is a noop is the address family is
     /// already set.
-    fn set_address_family_from_ip_addr(&mut self, addr: IpAddr) {
-        if self.message.header.address_family != AddressFamily::Unspec {
-            return;
-        }
-        if addr.is_ipv4() {
-            self.message.header.address_family = AddressFamily::Inet;
-        } else {
-            self.message.header.address_family = AddressFamily::Inet6;
-        }
-    }
+    fn set_address_family_from_ip_addr(&mut self, addr: IpAddr) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for RouteMessageBuilder<IpAddr> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(not(target_os = "android"))]
@@ -498,61 +498,61 @@ impl Default for RouteMessageBuilder<MplsLabel> {
 
 impl RouteNextHopBuilder {
     /// Create default RouteNexthop for a route with the given address family.
-    pub fn new(address_family: AddressFamily) -> Self {
-        Self {
-            address_family,
-            nexthop: Default::default(),
-        }
-    }
+    pub fn new(address_family: AddressFamily) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create IPv4 RouteNexthop
-    pub fn new_ipv4() -> Self {
-        Self {
-            address_family: AddressFamily::Inet,
-            nexthop: Default::default(),
-        }
-    }
+    pub fn new_ipv4() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create IPv6 RouteNexthop
-    pub fn new_ipv6() -> Self {
-        Self {
-            address_family: AddressFamily::Inet6,
-            nexthop: Default::default(),
-        }
-    }
+    pub fn new_ipv6() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the nexthop interface index.
-    pub fn interface(mut self, index: u32) -> Self {
-        self.nexthop.interface_index = index;
-        self
-    }
+    pub fn interface(mut self, index: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the nexthop (via) address.
-    pub fn via(mut self, addr: IpAddr) -> Result<Self, InvalidRouteMessage> {
-        let attr = match (self.address_family, addr) {
-            (AddressFamily::Inet, addr @ IpAddr::V4(_))
-            | (AddressFamily::Inet6, addr @ IpAddr::V6(_)) => {
-                RouteAttribute::Gateway(addr.into())
-            }
-            (AddressFamily::Inet, IpAddr::V6(v6)) => {
-                RouteAttribute::Via(RouteVia::Inet6(v6))
-            }
-            #[cfg(not(target_os = "android"))]
-            (AddressFamily::Mpls, _) => RouteAttribute::Via(addr.into()),
-            (af, _) => return Err(InvalidRouteMessage::AddressFamily(af)),
-        };
-        self.nexthop.attributes.push(attr);
-        Ok(self)
-    }
+    pub fn via(mut self, addr: IpAddr) -> Result<Self, InvalidRouteMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Marks the nexthop as directly reachable (on-link).
     ///
     /// Indicates that the nexthop is reachable without passing through a
     /// connected subnet.
-    pub fn onlink(mut self) -> Self {
-        self.nexthop.flags.insert(RouteNextHopFlags::Onlink);
-        self
-    }
+    pub fn onlink(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the nexthop MPLS encapsulation labels.
     #[cfg(not(target_os = "android"))]
@@ -584,18 +584,18 @@ impl RouteNextHopBuilder {
     /// number shown in `ip route` command has plus 1. Meaning kernel has
     /// `weight 0`, but `ip route` shows as `weight 1`. This function is using
     /// kernel number from range of 0 to 255.
-    pub fn weight(mut self, weight: u8) -> Self {
-        self.nexthop.hops = weight;
-        self
-    }
+    pub fn weight(mut self, weight: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Set flags for next hop
-    pub fn flags(mut self, flags: RouteNextHopFlags) -> Self {
-        self.nexthop.flags = flags;
-        self
-    }
+    pub fn flags(mut self, flags: RouteNextHopFlags) -> Self { unreachable!() 
 
-    pub fn build(self) -> RouteNextHop {
-        self.nexthop
-    }
+
+}
+
+    pub fn build(self) -> RouteNextHop { unreachable!() 
+
+}
 }

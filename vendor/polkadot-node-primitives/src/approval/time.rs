@@ -59,10 +59,10 @@ pub trait ClockExt {
 }
 
 impl<C: Clock + ?Sized> ClockExt for C {
-	fn tranche_now(&self, slot_duration_millis: u64, base_slot: Slot) -> DelayTranche {
-		self.tick_now()
-			.saturating_sub(slot_number_to_tick(slot_duration_millis, base_slot)) as u32
-	}
+	fn tranche_now(&self, slot_duration_millis: u64, base_slot: Slot) -> DelayTranche { unreachable!() 
+
+
+}
 }
 
 /// A clock which uses the actual underlying system clock.
@@ -71,48 +71,48 @@ pub struct SystemClock;
 
 impl Clock for SystemClock {
 	/// Yields the current tick.
-	fn tick_now(&self) -> Tick {
-		match SystemTime::now().duration_since(SystemTime::UNIX_EPOCH) {
-			Err(_) => 0,
-			Ok(d) => d.as_millis() as u64 / TICK_DURATION_MILLIS,
-		}
-	}
+	fn tick_now(&self) -> Tick { unreachable!() 
 
-	/// Yields a future which concludes when the given tick is reached.
-	fn wait(&self, tick: Tick) -> Pin<Box<dyn Future<Output = ()> + Send>> {
-		let fut = async move {
-			let now = SystemTime::now();
-			let tick_onset = tick_to_time(tick);
-			if now < tick_onset {
-				if let Some(until) = tick_onset.duration_since(now).ok() {
-					futures_timer::Delay::new(until).await;
-				}
-			}
-		};
 
-		Box::pin(fut)
-	}
+
+
 }
 
-fn tick_to_time(tick: Tick) -> SystemTime {
-	SystemTime::UNIX_EPOCH + Duration::from_millis(TICK_DURATION_MILLIS * tick)
+	/// Yields a future which concludes when the given tick is reached.
+	fn wait(&self, tick: Tick) -> Pin<Box<dyn Future<Output = ()> + Send>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+}
+
+fn tick_to_time(tick: Tick) -> SystemTime { unreachable!() 
+
 }
 
 /// assumes `slot_duration_millis` evenly divided by tick duration.
-pub fn slot_number_to_tick(slot_duration_millis: u64, slot: Slot) -> Tick {
-	let ticks_per_slot = slot_duration_millis / TICK_DURATION_MILLIS;
-	u64::from(slot) * ticks_per_slot
+pub fn slot_number_to_tick(slot_duration_millis: u64, slot: Slot) -> Tick { unreachable!() 
+
+
 }
 
 /// Converts a tick to the slot number.
-pub fn tick_to_slot_number(slot_duration_millis: u64, tick: Tick) -> Slot {
-	let ticks_per_slot = slot_duration_millis / TICK_DURATION_MILLIS;
-	(tick / ticks_per_slot).into()
+pub fn tick_to_slot_number(slot_duration_millis: u64, tick: Tick) -> Slot { unreachable!() 
+
+
 }
 
 /// Converts a tranche from a slot to the tick number.
-pub fn tranche_to_tick(slot_duration_millis: u64, slot: Slot, tranche: u32) -> Tick {
-	slot_number_to_tick(slot_duration_millis, slot) + tranche as u64
+pub fn tranche_to_tick(slot_duration_millis: u64, slot: Slot, tranche: u32) -> Tick { unreachable!() 
+
 }
 
 /// A list of delayed futures that gets triggered when the waiting time has expired and it is
@@ -135,15 +135,15 @@ impl DelayedApprovalTimer {
 		clock: &dyn Clock,
 		block_hash: Hash,
 		validator_index: ValidatorIndex,
-	) {
-		if self.blocks.insert(block_hash) {
-			let clock_wait = clock.wait(wait_until);
-			self.timers.push(Box::pin(async move {
-				clock_wait.await;
-				(block_hash, validator_index)
-			}));
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Stream for DelayedApprovalTimer {
@@ -152,22 +152,22 @@ impl Stream for DelayedApprovalTimer {
 	fn poll_next(
 		mut self: std::pin::Pin<&mut Self>,
 		cx: &mut std::task::Context<'_>,
-	) -> std::task::Poll<Option<Self::Item>> {
-		let poll_result = self.timers.poll_next_unpin(cx);
-		match poll_result {
-			Poll::Ready(Some(result)) => {
-				self.blocks.remove(&result.0);
-				Poll::Ready(Some(result))
-			},
-			_ => poll_result,
-		}
-	}
+	) -> std::task::Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl FusedStream for DelayedApprovalTimer {
-	fn is_terminated(&self) -> bool {
-		self.timers.is_terminated()
-	}
+	fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

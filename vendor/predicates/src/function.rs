@@ -64,10 +64,10 @@ where
     ///     .fn_name("is_hello");
     /// println!("predicate: {}", string_check);
     /// ```
-    pub fn fn_name(mut self, name: &'static str) -> Self {
-        self.name = name;
-        self
-    }
+    pub fn fn_name(mut self, name: &'static str) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<F, T> Predicate<T> for FnPredicate<F, T>
@@ -75,13 +75,13 @@ where
     F: Fn(&T) -> bool,
     T: ?Sized,
 {
-    fn eval(&self, variable: &T) -> bool {
-        (self.function)(variable)
-    }
+    fn eval(&self, variable: &T) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &T) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &T) -> Option<reflection::Case<'a>> { unreachable!() 
+
+}
 }
 
 impl<F, T> reflection::PredicateReflection for FnPredicate<F, T>
@@ -96,15 +96,15 @@ where
     F: Fn(&T) -> bool,
     T: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}({})",
-            palette.description(self.name),
-            palette.var("var"),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new predicate that wraps over the given function. The returned
@@ -133,12 +133,12 @@ pub fn function<F, T>(function: F) -> FnPredicate<F, T>
 where
     F: Fn(&T) -> bool,
     T: ?Sized,
-{
-    FnPredicate {
-        function,
-        name: "fn",
-        _phantom: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[test]

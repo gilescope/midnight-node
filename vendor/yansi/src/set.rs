@@ -53,17 +53,17 @@ impl<T: SetMember> Default for Set<T> {
 }
 
 impl<T: SetMember> fmt::Debug for Set<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Copy for Set<T> { }
 
 impl<T> Clone for Set<T> {
-    fn clone(&self) -> Self {
-        Self(self.0, self.1)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq for Set<T> {
@@ -75,19 +75,19 @@ impl<T> PartialEq for Set<T> {
 impl<T> Eq for Set<T> { }
 
 impl<T> PartialOrd for Set<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        self.1.partial_cmp(&other.1)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<T> Ord for Set<T> {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.1.cmp(&other.1)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T> core::hash::Hash for Set<T> {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.1.hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }

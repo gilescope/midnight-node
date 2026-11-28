@@ -16,8 +16,8 @@ static ENABLED: AtomicCondition = AtomicCondition::DEFAULT;
 /// yansi::disable();
 /// assert_eq!("go".green().to_string(), "go".to_string());
 /// ```
-pub fn disable() {
-    ENABLED.store(Condition::NEVER);
+pub fn disable() { unreachable!() 
+
 }
 
 /// Unconditionally enables styling globally.
@@ -38,8 +38,8 @@ pub fn disable() {
 /// yansi::enable();
 /// assert_ne!("go".green().to_string(), "go".to_string());
 /// ```
-pub fn enable() {
-    ENABLED.store(Condition::ALWAYS);
+pub fn enable() { unreachable!() 
+
 }
 
 /// Dynamically enables and disables styling globally based on `condition`.
@@ -79,8 +79,8 @@ pub fn enable() {
 /// }
 /// # }
 /// ```
-pub fn whenever(condition: Condition) {
-    ENABLED.store(condition);
+pub fn whenever(condition: Condition) { unreachable!() 
+
 }
 
 /// Returns `true` if styling is globally enabled and `false` otherwise.

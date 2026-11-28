@@ -173,9 +173,9 @@ impl Condition {
 }
 
 impl Default for Condition {
-    fn default() -> Self {
-        Condition::DEFAULT
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl core::ops::Deref for Condition {
@@ -193,9 +193,9 @@ impl AtomicCondition {
         AtomicCondition(AtomicPtr::new(value.0 as *mut ()))
     }
 
-    pub fn store(&self, cond: Condition) {
-        self.0.store(cond.0 as *mut (), Ordering::Release)
-    }
+    pub fn store(&self, cond: Condition) { unreachable!() 
+
+}
 
     pub fn read(&self) -> bool {
         let condition = unsafe {
@@ -216,41 +216,41 @@ impl CachedBool {
         CachedBool(AtomicU8::new(Self::UNINIT))
     }
 
-    pub fn get_or_init(&self, f: impl FnOnce() -> bool) -> bool {
-        use core::sync::atomic::Ordering::*;
+    pub fn get_or_init(&self, f: impl FnOnce() -> bool) -> bool { unreachable!() 
 
-        match self.0.compare_exchange(Self::UNINIT, Self::INITING, AcqRel, Relaxed) {
-            Ok(_) => {
-                let new_value = f();
-                self.0.store(new_value as u8 /* false = 0, true = 1 */, Release);
-                new_value
-            }
-            Err(Self::INITING) => {
-                let mut value;
-                while { value = self.0.load(Acquire); value } == Self::INITING {
-                    #[cfg(feature = "std")]
-                    std::thread::yield_now();
-                }
 
-                value == Self::TRUE
-            },
-            Err(value) => value == Self::TRUE,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Condition {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if *self == Condition::DEFAULT {
-            f.write_str("Condition::DEFAULT")
-        } else if *self == Condition::ALWAYS {
-            f.write_str("Condition::ALWAYS")
-        } else if *self == Condition::NEVER {
-            f.write_str("Condition::NEVER")
-        } else {
-            f.debug_tuple("Condition").field(&self.0).finish()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! conditions {
@@ -335,8 +335,8 @@ conditions! { feature = "detect-tty"
 }
 
 #[cfg(feature = "detect-env")]
-pub fn env_set_or(name: &str, default: bool) -> bool {
-    std::env::var_os(name).map_or(default, |v| v != "0")
+pub fn env_set_or(name: &str, default: bool) -> bool { unreachable!() 
+
 }
 
 conditions! { feature = "detect-env"

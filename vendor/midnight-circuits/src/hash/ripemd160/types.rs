@@ -16,10 +16,10 @@ impl<F: CircuitField> AssignedWord<F> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         value: u32,
-    ) -> Result<Self, Error> {
-        let assigned_native = field_chip.assign_fixed(layouter, u32_to_fe(value))?;
-        Ok(AssignedWord(assigned_native))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 /// An assigned value in spreaded form, it is guaranteed to be the spreaded form
 /// of a value in the range [0, 2^L).
@@ -38,25 +38,25 @@ pub(super) struct State<F: CircuitField> {
 }
 
 impl<F: CircuitField> From<[AssignedWord<F>; 5]> for State<F> {
-    fn from(words: [AssignedWord<F>; 5]) -> Self {
-        let [h0, h1, h2, h3, h4] = words;
-        Self { h0, h1, h2, h3, h4 }
-    }
+    fn from(words: [AssignedWord<F>; 5]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<F: CircuitField> From<State<F>> for [AssignedWord<F>; 5] {
-    fn from(state: State<F>) -> Self {
-        [state.h0, state.h1, state.h2, state.h3, state.h4]
-    }
+    fn from(state: State<F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> TryFrom<Vec<AssignedWord<F>>> for State<F> {
     type Error = Vec<AssignedWord<F>>;
 
-    fn try_from(words: Vec<AssignedWord<F>>) -> Result<Self, Self::Error> {
-        let arr: [AssignedWord<F>; 5] = words.try_into()?;
-        Ok(arr.into())
-    }
+    fn try_from(words: Vec<AssignedWord<F>>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl<F: CircuitField> State<F> {
@@ -64,14 +64,14 @@ impl<F: CircuitField> State<F> {
         layouter: &mut impl Layouter<F>,
         field_chip: &impl FieldInstructions<F, AssignedNative<F>>,
         constants: [u32; 5],
-    ) -> Result<Self, Error> {
-        let assigned_words: [AssignedWord<F>; 5] = field_chip
-            .assign_many_fixed(layouter, &constants.map(u32_to_fe))?
-            .into_iter()
-            .map(AssignedWord)
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        Ok(assigned_words.into())
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

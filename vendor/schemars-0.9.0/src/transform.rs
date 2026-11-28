@@ -126,75 +126,75 @@ pub trait Transform {
     // Hack to enable implementing Debug on Box<dyn GenTransform> even though closures don't
     // implement Debug
     #[doc(hidden)]
-    fn _debug_type_name(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str(core::any::type_name::<Self>())
-    }
+    fn _debug_type_name(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F> Transform for F
 where
     F: FnMut(&mut Schema),
 {
-    fn transform(&mut self, schema: &mut Schema) {
-        self(schema);
-    }
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
+
+}
 }
 
 /// Applies the given [`Transform`] to all direct subschemas of the [`Schema`].
-pub fn transform_subschemas<T: Transform + ?Sized>(t: &mut T, schema: &mut Schema) {
-    for (key, value) in schema.as_object_mut().into_iter().flatten() {
-        // This is intentionally written to work with multiple JSON Schema versions, so that
-        // users can add their own transforms on the end of e.g. `SchemaSettings::draft07()` and
-        // they will still apply to all subschemas "as expected".
-        // This is why this match statement contains both `additionalProperties` (which was
-        // dropped in draft 2020-12) and `prefixItems` (which was added in draft 2020-12).
-        match key.as_str() {
-            "not"
-            | "if"
-            | "then"
-            | "else"
-            | "contains"
-            | "additionalProperties"
-            | "propertyNames"
-            | "additionalItems" => {
-                if let Ok(subschema) = value.try_into() {
-                    t.transform(subschema);
-                }
-            }
-            "allOf" | "anyOf" | "oneOf" | "prefixItems" => {
-                if let Some(array) = value.as_array_mut() {
-                    for value in array {
-                        if let Ok(subschema) = value.try_into() {
-                            t.transform(subschema);
-                        }
-                    }
-                }
-            }
-            // Support `items` array even though this is not allowed in draft 2020-12 (see above
-            // comment)
-            "items" => {
-                if let Some(array) = value.as_array_mut() {
-                    for value in array {
-                        if let Ok(subschema) = value.try_into() {
-                            t.transform(subschema);
-                        }
-                    }
-                } else if let Ok(subschema) = value.try_into() {
-                    t.transform(subschema);
-                }
-            }
-            "properties" | "patternProperties" | "$defs" | "definitions" => {
-                if let Some(obj) = value.as_object_mut() {
-                    for value in obj.values_mut() {
-                        if let Ok(subschema) = value.try_into() {
-                            t.transform(subschema);
-                        }
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
+pub fn transform_subschemas<T: Transform + ?Sized>(t: &mut T, schema: &mut Schema) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Similar to `transform_subschemas`, but only transforms subschemas that apply to the top-level
@@ -202,26 +202,26 @@ pub fn transform_subschemas<T: Transform + ?Sized>(t: &mut T, schema: &mut Schem
 pub(crate) fn transform_immediate_subschemas<T: Transform + ?Sized>(
     t: &mut T,
     schema: &mut Schema,
-) {
-    for (key, value) in schema.as_object_mut().into_iter().flatten() {
-        match key.as_str() {
-            "if" | "then" | "else" => {
-                if let Ok(subschema) = value.try_into() {
-                    t.transform(subschema);
-                }
-            }
-            "allOf" | "anyOf" | "oneOf" => {
-                if let Some(array) = value.as_array_mut() {
-                    for value in array {
-                        if let Ok(subschema) = value.try_into() {
-                            t.transform(subschema);
-                        }
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A helper struct that can wrap a non-recursive [`Transform`] (i.e. one that does not apply to
@@ -265,10 +265,10 @@ impl<T> Transform for RecursiveTransform<T>
 where
     T: Transform,
 {
-    fn transform(&mut self, schema: &mut Schema) {
-        self.0.transform(schema);
-        transform_subschemas(self, schema);
-    }
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
+
+
+}
 }
 
 /// Replaces boolean JSON Schemas with equivalent object schemas.
@@ -288,23 +288,23 @@ pub struct ReplaceBoolSchemas {
 }
 
 impl Transform for ReplaceBoolSchemas {
-    fn transform(&mut self, schema: &mut Schema) {
-        if let Some(obj) = schema.as_object_mut() {
-            if self.skip_additional_properties {
-                if let Some((ap_key, ap_value)) = obj.remove_entry("additionalProperties") {
-                    transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-                    schema.insert(ap_key, ap_value);
 
-                    return;
-                }
-            }
 
-            transform_subschemas(self, schema);
-        } else {
-            schema.ensure_object();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Restructures JSON Schema objects so that the `$ref` property will never appear alongside any
@@ -319,20 +319,20 @@ impl Transform for ReplaceBoolSchemas {
 pub struct RemoveRefSiblings;
 
 impl Transform for RemoveRefSiblings {
-    fn transform(&mut self, schema: &mut Schema) {
-        transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        if let Some(obj) = schema.as_object_mut().filter(|o| o.len() > 1) {
-            if let Some(ref_value) = obj.remove("$ref") {
-                if let Value::Array(all_of) = obj.entry("allOf").or_insert(Value::Array(Vec::new()))
-                {
-                    all_of.push(json!({
-                        "$ref": ref_value
-                    }));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Removes the `examples` schema property and (if present) set its first value as the `example`
@@ -347,15 +347,15 @@ impl Transform for RemoveRefSiblings {
 pub struct SetSingleExample;
 
 impl Transform for SetSingleExample {
-    fn transform(&mut self, schema: &mut Schema) {
-        transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        if let Some(Value::Array(examples)) = schema.remove("examples") {
-            if let Some(first_example) = examples.into_iter().next() {
-                schema.insert("example".into(), first_example);
-            }
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 /// Replaces the `const` schema property with a single-valued `enum` property.
@@ -369,13 +369,13 @@ impl Transform for SetSingleExample {
 pub struct ReplaceConstValue;
 
 impl Transform for ReplaceConstValue {
-    fn transform(&mut self, schema: &mut Schema) {
-        transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        if let Some(value) = schema.remove("const") {
-            schema.insert("enum".into(), Value::Array(vec![value]));
-        }
-    }
+
+
+
+
+}
 }
 
 /// Rename the `prefixItems` schema property to `items`.
@@ -392,17 +392,17 @@ impl Transform for ReplaceConstValue {
 pub struct ReplacePrefixItems;
 
 impl Transform for ReplacePrefixItems {
-    fn transform(&mut self, schema: &mut Schema) {
-        transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        if let Some(prefix_items) = schema.remove("prefixItems") {
-            let previous_items = schema.insert("items".to_owned(), prefix_items);
 
-            if let Some(previous_items) = previous_items {
-                schema.insert("additionalItems".to_owned(), previous_items);
-            }
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Adds a `"nullable": true` property to schemas that allow `null` types.
@@ -422,50 +422,50 @@ pub struct AddNullable {
 }
 
 impl Default for AddNullable {
-    fn default() -> Self {
-        Self {
-            remove_null_type: true,
-            add_const_null: true,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Transform for AddNullable {
-    fn transform(&mut self, schema: &mut Schema) {
-        if schema.has_type("null") {
-            // has_type returned true so we know schema is an object
-            let obj = schema.as_object_mut().unwrap();
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-            obj.insert("nullable".into(), true.into());
 
-            // has_type returned true so we know "type" exists and is a string or array
-            let ty = obj.get_mut("type").unwrap();
-            let only_allows_null =
-                ty.is_string() || ty.as_array().unwrap().iter().all(|v| v == "null");
 
-            if only_allows_null {
-                if self.add_const_null {
-                    obj.insert("const".to_string(), Value::Null);
 
-                    if self.remove_null_type {
-                        obj.remove("type");
-                    }
-                } else if self.remove_null_type {
-                    *ty = Value::Array(Vec::new());
-                }
-            } else if self.remove_null_type {
-                // We know `type` is an array containing at least one non-null type
-                let array = ty.as_array_mut().unwrap();
-                array.retain(|t| t != "null");
 
-                if array.len() == 1 {
-                    *ty = array.remove(0);
-                }
-            }
-        }
 
-        transform_subschemas(self, schema);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Replaces the `unevaluatedProperties` schema property with the `additionalProperties` property,
@@ -480,34 +480,34 @@ impl Transform for AddNullable {
 pub struct ReplaceUnevaluatedProperties;
 
 impl Transform for ReplaceUnevaluatedProperties {
-    fn transform(&mut self, schema: &mut Schema) {
-        transform_subschemas(self, schema);
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        let Some(up) = schema.remove("unevaluatedProperties") else {
-            return;
-        };
 
-        schema.insert("additionalProperties".to_owned(), up);
 
-        let mut gather_property_names = GatherPropertyNames::default();
-        gather_property_names.transform(schema);
-        let property_names = gather_property_names.0;
 
-        if property_names.is_empty() {
-            return;
-        }
 
-        if let Some(properties) = schema
-            .ensure_object()
-            .entry("properties")
-            .or_insert(Map::new().into())
-            .as_object_mut()
-        {
-            for name in property_names {
-                properties.entry(name).or_insert(true.into());
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Helper for getting property names for all *immediate* subschemas
@@ -515,19 +515,19 @@ impl Transform for ReplaceUnevaluatedProperties {
 struct GatherPropertyNames(BTreeSet<String>);
 
 impl Transform for GatherPropertyNames {
-    fn transform(&mut self, schema: &mut Schema) {
-        self.0.extend(
-            schema
-                .as_object()
-                .iter()
-                .filter_map(|o| o.get("properties"))
-                .filter_map(Value::as_object)
-                .flat_map(Map::keys)
-                .cloned(),
-        );
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        transform_immediate_subschemas(self, schema);
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Removes any `format` values that are not defined by the JSON Schema standard or explicitly
@@ -618,24 +618,24 @@ pub struct RestrictFormats {
 }
 
 impl Default for RestrictFormats {
-    fn default() -> Self {
-        Self {
-            infer_from_meta_schema: true,
-            allowed_formats: BTreeSet::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Transform for RestrictFormats {
-    fn transform(&mut self, schema: &mut Schema) {
-        let mut implementation = RestrictFormatsImpl {
-            infer_from_meta_schema: self.infer_from_meta_schema,
-            inferred_formats: None,
-            allowed_formats: &self.allowed_formats,
-        };
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        implementation.transform(schema);
-    }
+
+
+
+
+
+
+}
 }
 
 static DEFINED_FORMATS: &[&str] = &[
@@ -669,42 +669,42 @@ struct RestrictFormatsImpl<'a> {
 }
 
 impl Transform for RestrictFormatsImpl<'_> {
-    fn transform(&mut self, schema: &mut Schema) {
-        let Some(obj) = schema.as_object_mut() else {
-            return;
-        };
+    fn transform(&mut self, schema: &mut Schema) { unreachable!() 
 
-        let previous_inferred_formats = self.inferred_formats;
 
-        if self.infer_from_meta_schema && obj.contains_key("$schema") {
-            self.inferred_formats = match obj
-                .get("$schema")
-                .and_then(Value::as_str)
-                .unwrap_or_default()
-            {
-                meta_schemas::DRAFT07 => Some(&DEFINED_FORMATS[2..]),
-                meta_schemas::DRAFT2019_09 | meta_schemas::DRAFT2020_12 => Some(DEFINED_FORMATS),
-                _ => {
-                    // we can't handle an unrecognised meta-schema
-                    return;
-                }
-            };
-        }
 
-        if let Some(format) = obj.get("format").and_then(Value::as_str) {
-            if !self.allowed_formats.contains(format)
-                && !self
-                    .inferred_formats
-                    .is_some_and(|formats| formats.contains(&format))
-            {
-                obj.remove("format");
-            }
-        }
 
-        transform_subschemas(self, schema);
 
-        self.inferred_formats = previous_inferred_formats;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

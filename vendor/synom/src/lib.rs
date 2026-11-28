@@ -64,19 +64,19 @@ impl<'a, O> IResult<&'a str, O> {
     ///     println!("{:?}", parsed);
     /// }
     /// ```
-    pub fn expect(self, name: &str) -> O {
-        match self {
-            IResult::Done(mut rest, o) => {
-                rest = space::skip_whitespace(rest);
-                if rest.is_empty() {
-                    o
-                } else {
-                    panic!("unparsed tokens after {}: {:?}", name, rest)
-                }
-            }
-            IResult::Error => panic!("failed to parse {}", name),
-        }
-    }
+    pub fn expect(self, name: &str) -> O { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Define a function from a parser combination.

@@ -100,9 +100,9 @@ impl RecoveryId {
         C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
         AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
-    {
-        Self::trial_recovery_from_digest(verifying_key, C::Digest::new_with_prefix(msg), signature)
-    }
+    { unreachable!() 
+
+}
 
     /// Given a public key, message digest, and signature, use trial recovery to determine if a
     /// suitable recovery ID exists.
@@ -120,9 +120,9 @@ impl RecoveryId {
         D: Digest,
         AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
-    {
-        Self::trial_recovery_from_prehash(verifying_key, &digest.finalize(), signature)
-    }
+    { unreachable!() 
+
+}
 
     /// Given a public key, message digest, and signature, use trial recovery to determine if a
     /// suitable recovery ID exists.
@@ -139,40 +139,40 @@ impl RecoveryId {
         C: EcdsaCurve + CurveArithmetic,
         AffinePoint<C>: DecompressPoint<C> + FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: sec1::ModulusSize,
-    {
-        // Ensure signature verifies with the provided key
-        verify_prehashed::<C>(
-            &ProjectivePoint::<C>::from(*verifying_key.as_affine()),
-            prehash,
-            signature,
-        )?;
+    { unreachable!() 
 
-        for id in 0..=Self::MAX {
-            let recovery_id = RecoveryId(id);
 
-            if let Ok(vk) = VerifyingKey::recover_from_prehash(prehash, signature, recovery_id) {
-                if verifying_key == &vk {
-                    return Ok(recovery_id);
-                }
-            }
-        }
 
-        Err(Error::new())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<u8> for RecoveryId {
     type Error = Error;
 
-    fn try_from(byte: u8) -> Result<Self> {
-        Self::from_byte(byte).ok_or_else(Error::new)
-    }
+    fn try_from(byte: u8) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl From<RecoveryId> for u8 {
-    fn from(id: RecoveryId) -> u8 {
-        id.0
-    }
+    fn from(id: RecoveryId) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -190,31 +190,31 @@ where
         &self,
         rng: &mut R,
         prehash: &[u8],
-    ) -> core::result::Result<(Signature<C>, RecoveryId), R::Error> {
-        let mut ad = FieldBytes::<C>::default();
-        rng.try_fill_bytes(&mut ad)?;
-        Ok(sign_prehashed_rfc6979::<C, C::Digest>(
-            self.as_nonzero_scalar(),
-            prehash,
-            &ad,
-        ))
-    }
+    ) -> core::result::Result<(Signature<C>, RecoveryId), R::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Sign the given message prehash, returning a signature and recovery ID.
-    pub fn sign_prehash_recoverable(&self, prehash: &[u8]) -> (Signature<C>, RecoveryId) {
-        sign_prehashed_rfc6979::<C, C::Digest>(self.as_nonzero_scalar(), prehash, b"")
-    }
+    pub fn sign_prehash_recoverable(&self, prehash: &[u8]) -> (Signature<C>, RecoveryId) { unreachable!() 
+
+}
 
     /// Sign the given message digest, returning a signature and recovery ID.
-    pub fn sign_digest_recoverable<D: Digest>(&self, msg_digest: D) -> (Signature<C>, RecoveryId) {
-        self.sign_prehash_recoverable(&msg_digest.finalize())
-    }
+    pub fn sign_digest_recoverable<D: Digest>(&self, msg_digest: D) -> (Signature<C>, RecoveryId) { unreachable!() 
+
+}
 
     /// Sign the given message, hashing it with the curve's default digest
     /// function, and returning a signature and recovery ID.
-    pub fn sign_recoverable(&self, msg: &[u8]) -> (Signature<C>, RecoveryId) {
-        self.sign_digest_recoverable(C::Digest::new_with_prefix(msg))
-    }
+    pub fn sign_recoverable(&self, msg: &[u8]) -> (Signature<C>, RecoveryId) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -227,11 +227,11 @@ where
     fn try_sign_digest<F: Fn(&mut D) -> Result<()>>(
         &self,
         f: F,
-    ) -> Result<(Signature<C>, RecoveryId)> {
-        let mut digest = D::new();
-        f(&mut digest)?;
-        Ok(self.sign_digest_recoverable(digest))
-    }
+    ) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -244,10 +244,10 @@ where
         &self,
         rng: &mut R,
         prehash: &[u8],
-    ) -> Result<(Signature<C>, RecoveryId)> {
-        self.sign_prehash_recoverable_with_rng(rng, prehash)
-            .map_err(|_| Error::new())
-    }
+    ) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -261,11 +261,11 @@ where
         &self,
         rng: &mut R,
         f: F,
-    ) -> Result<(Signature<C>, RecoveryId)> {
-        let mut digest = D::new();
-        f(&mut digest)?;
-        self.sign_prehash_with_rng(rng, &digest.finalize())
-    }
+    ) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -274,9 +274,9 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn sign_prehash(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        Ok(self.sign_prehash_recoverable(prehash))
-    }
+    fn sign_prehash(&self, prehash: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -285,9 +285,9 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn try_sign(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> {
-        self.try_multipart_sign(&[msg])
-    }
+    fn try_sign(&self, msg: &[u8]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -296,12 +296,12 @@ where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
     Scalar<C>: Invert<Output = CtOption<Scalar<C>>>,
 {
-    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<(Signature<C>, RecoveryId)> {
-        let mut digest = C::Digest::new();
-        msg.iter()
-            .for_each(|slice| Update::update(&mut digest, slice));
-        Ok(self.sign_digest_recoverable(digest))
-    }
+    fn try_multipart_sign(&self, msg: &[&[u8]]) -> Result<(Signature<C>, RecoveryId)> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "algorithm")]
@@ -324,9 +324,9 @@ where
     ) -> Result<Self>
     where
         C: DigestAlgorithm,
-    {
-        Self::recover_from_digest(C::Digest::new_with_prefix(msg), signature, recovery_id)
-    }
+    { unreachable!() 
+
+}
 
     /// Recover a [`VerifyingKey`] from the given message [`Digest`], signature, and [`RecoveryId`].
     ///
@@ -339,9 +339,9 @@ where
     ) -> Result<Self>
     where
         D: Digest,
-    {
-        Self::recover_from_prehash(&msg_digest.finalize(), signature, recovery_id)
-    }
+    { unreachable!() 
+
+}
 
     /// Recover a [`VerifyingKey`] from the given `prehash` of a message, the signature over that
     /// prehashed message, and a [`RecoveryId`].
@@ -364,33 +364,33 @@ where
         prehash: &[u8],
         signature: &Signature<C>,
         recovery_id: RecoveryId,
-    ) -> Result<Self> {
-        let (r, s) = signature.split_scalars();
-        let z = bytes2scalar::<C>(prehash);
+    ) -> Result<Self> { unreachable!() 
 
-        let r_bytes = if recovery_id.is_x_reduced() {
-            let uint = field::bytes_to_uint::<C>(&r.to_repr())
-                .checked_add(&C::ORDER)
-                .into_option()
-                .ok_or_else(Error::new)?;
 
-            field::uint_to_bytes::<C>(&uint)
-        } else {
-            r.to_repr()
-        };
 
-        let R: ProjectivePoint<C> =
-            AffinePoint::<C>::decompress(&r_bytes, u8::from(recovery_id.is_y_odd()).into())
-                .into_option()
-                .ok_or_else(Error::new)?
-                .into();
 
-        let r_inv = *r.invert();
-        let u1 = -(r_inv * z);
-        let u2 = r_inv * *s;
-        let pk = ProjectivePoint::<C>::mul_by_generator_and_mul_add_vartime(&u1, &u2, &R);
-        Self::from_affine(pk.to_affine())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

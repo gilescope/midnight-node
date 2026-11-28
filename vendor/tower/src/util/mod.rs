@@ -73,25 +73,25 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     fn ready(&mut self) -> Ready<'_, Self, Request>
     where
         Self: Sized,
-    {
-        Ready::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Yields the service when it is ready to accept a request.
     fn ready_oneshot(self) -> ReadyOneshot<Self, Request>
     where
         Self: Sized,
-    {
-        ReadyOneshot::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Consume this `Service`, calling it with the provided request once it is ready.
     fn oneshot(self, req: Request) -> Oneshot<Self, Request>
     where
         Self: Sized,
-    {
-        Oneshot::new(self, req)
-    }
+    { unreachable!() 
+
+}
 
     /// Process all requests from the given [`Stream`], and produce a [`Stream`] of their responses.
     ///
@@ -105,9 +105,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         S: futures_core::Stream<Item = Request>,
-    {
-        CallAll::new(self, reqs)
-    }
+    { unreachable!() 
+
+}
 
     /// Executes a new future after this service's future resolves. This does
     /// not alter the behaviour of the [`poll_ready`] method.
@@ -173,9 +173,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: Clone,
-    {
-        AndThen::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this service's response value to a different value. This does not
     /// alter the behaviour of the [`poll_ready`] method.
@@ -242,9 +242,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: FnOnce(Self::Response) -> Response + Clone,
-    {
-        MapResponse::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this service's error value to a different value. This does not
     /// alter the behaviour of the [`poll_ready`] method.
@@ -310,9 +310,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: FnOnce(Self::Error) -> Error + Clone,
-    {
-        MapErr::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this service's result type (`Result<Self::Response, Self::Error>`)
     /// to a different value, regardless of whether the future succeeds or
@@ -540,9 +540,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
         Self: Sized,
         Error: From<Self::Error>,
         F: FnOnce(Result<Self::Response, Self::Error>) -> Result<Response, Error> + Clone,
-    {
-        MapResult::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Composes a function *in front of* the service.
     ///
@@ -599,9 +599,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: FnMut(NewRequest) -> Request,
-    {
-        MapRequest::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Composes this service with a [`Filter`] that conditionally accepts or
     /// rejects requests based on a [predicate].
@@ -672,9 +672,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: crate::filter::Predicate<NewRequest>,
-    {
-        crate::filter::Filter::new(self, filter)
-    }
+    { unreachable!() 
+
+}
 
     /// Composes this service with an [`AsyncFilter`] that conditionally accepts or
     /// rejects requests based on an [async predicate].
@@ -758,9 +758,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized,
         F: crate::filter::AsyncPredicate<NewRequest>,
-    {
-        crate::filter::AsyncFilter::new(self, filter)
-    }
+    { unreachable!() 
+
+}
 
     /// Composes an asynchronous function *after* this service.
     ///
@@ -866,9 +866,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
         Error: From<Self::Error>,
         F: FnOnce(Result<Self::Response, Self::Error>) -> Fut + Clone,
         Fut: Future<Output = Result<Response, Error>>,
-    {
-        Then::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Composes a function that transforms futures produced by the service.
     ///
@@ -988,9 +988,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Sized + Send + 'static,
         Self::Future: Send + 'static,
-    {
-        BoxService::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Convert the service into a [`Service`] + [`Clone`] + [`Send`] trait object.
     ///
@@ -1037,9 +1037,9 @@ pub trait ServiceExt<Request>: tower_service::Service<Request> {
     where
         Self: Clone + Sized + Send + 'static,
         Self::Future: Send + 'static,
-    {
-        BoxCloneService::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized, Request> ServiceExt<Request> for T where T: tower_service::Service<Request> {}
@@ -1064,10 +1064,10 @@ impl<T: ?Sized, Request> ServiceExt<Request> for T where T: tower_service::Servi
 /// ```
 ///
 /// [`Layer`]: crate::layer::Layer
-pub fn option_layer<L>(layer: Option<L>) -> Either<L, Identity> {
-    if let Some(layer) = layer {
-        Either::Left(layer)
-    } else {
-        Either::Right(Identity::new())
-    }
+pub fn option_layer<L>(layer: Option<L>) -> Either<L, Identity> { unreachable!() 
+
+
+
+
+
 }

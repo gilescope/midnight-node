@@ -92,9 +92,9 @@ pub struct Environment {
 
 impl Environment {
     #[deprecated(since = "0.12.0", note = "please use 'Environment::default' instead")]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Optional prefix that will limit access to the environment to only keys that
     /// begin with the defined prefix.
@@ -103,86 +103,86 @@ impl Environment {
     /// to be part of the source environment.
     ///
     /// For example, the key `CONFIG_DEBUG` would become `DEBUG` with a prefix of `config`.
-    pub fn with_prefix(s: &str) -> Self {
-        Self {
-            prefix: Some(s.into()),
-            ..Self::default()
-        }
-    }
+    pub fn with_prefix(s: &str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// See [`Environment::with_prefix`]
-    pub fn prefix(mut self, s: &str) -> Self {
-        self.prefix = Some(s.into());
-        self
-    }
+    pub fn prefix(mut self, s: &str) -> Self { unreachable!() 
+
+
+}
 
     #[cfg(feature = "convert-case")]
-    pub fn with_convert_case(tt: Case) -> Self {
-        Self::default().convert_case(tt)
-    }
+    pub fn with_convert_case(tt: Case) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "convert-case")]
-    pub fn convert_case(mut self, tt: Case) -> Self {
-        self.convert_case = Some(tt);
-        self
-    }
+    pub fn convert_case(mut self, tt: Case) -> Self { unreachable!() 
+
+
+}
 
     /// Optional character sequence that separates the prefix from the rest of the key
-    pub fn prefix_separator(mut self, s: &str) -> Self {
-        self.prefix_separator = Some(s.into());
-        self
-    }
+    pub fn prefix_separator(mut self, s: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Optional character sequence that separates each key segment in an environment key pattern.
     /// Consider a nested configuration such as `redis.password`, a separator of `_` would allow
     /// an environment key of `REDIS_PASSWORD` to match.
-    pub fn separator(mut self, s: &str) -> Self {
-        self.separator = Some(s.into());
-        self
-    }
+    pub fn separator(mut self, s: &str) -> Self { unreachable!() 
+
+
+}
 
     /// When set and `try_parsing` is true, then all environment variables will be parsed as [`Vec<String>`] instead of [`String`].
     /// See
     /// [`with_list_parse_key`](Self::with_list_parse_key)
     /// when you want to use [`Vec<String>`] in combination with [`String`].
-    pub fn list_separator(mut self, s: &str) -> Self {
-        self.list_separator = Some(s.into());
-        self
-    }
+    pub fn list_separator(mut self, s: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Add a key which should be parsed as a list when collecting [`Value`]s from the environment.
     /// Once `list_separator` is set, the type for string is [`Vec<String>`].
     /// To switch the default type back to type Strings you need to provide the keys which should be [`Vec<String>`] using this function.
-    pub fn with_list_parse_key(mut self, key: &str) -> Self {
-        if self.list_parse_keys.is_none() {
-            self.list_parse_keys = Some(vec![key.to_lowercase()]);
-        } else {
-            self.list_parse_keys = self.list_parse_keys.map(|mut keys| {
-                keys.push(key.to_lowercase());
-                keys
-            });
-        }
-        self
-    }
+    pub fn with_list_parse_key(mut self, key: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Ignore empty env values (treat as unset).
-    pub fn ignore_empty(mut self, ignore: bool) -> Self {
-        self.ignore_empty = ignore;
-        self
-    }
+    pub fn ignore_empty(mut self, ignore: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Note: enabling `try_parsing` can reduce performance it will try and parse
     /// each environment variable 3 times (bool, i64, f64)
-    pub fn try_parsing(mut self, try_parsing: bool) -> Self {
-        self.try_parsing = try_parsing;
-        self
-    }
+    pub fn try_parsing(mut self, try_parsing: bool) -> Self { unreachable!() 
+
+
+}
 
     // Preserve the prefix while parsing
-    pub fn keep_prefix(mut self, keep: bool) -> Self {
-        self.keep_prefix = keep;
-        self
-    }
+    pub fn keep_prefix(mut self, keep: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Alternate source for the environment. This can be used when you want to test your own code
     /// using this source, without the need to change the actual system environment variables.
@@ -218,10 +218,10 @@ impl Environment {
     ///   Ok(())
     /// }
     /// ```
-    pub fn source(mut self, source: Option<Map<String, String>>) -> Self {
-        self.source = source;
-        self
-    }
+    pub fn source(mut self, source: Option<Map<String, String>>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Source for Environment {

@@ -57,12 +57,12 @@ impl PartialEq for HashOutput {
 impl Eq for HashOutput {}
 
 impl Tagged for HashOutput {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        <[u8; PERSISTENT_HASH_BYTES]>::tag()
-    }
-    fn tag_unique_factor() -> String {
-        <[u8; PERSISTENT_HASH_BYTES]>::tag_unique_factor()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -84,9 +84,9 @@ impl Debug for HashOutput {
 }
 
 impl Display for HashOutput {
-    fn fmt(&self, formatter: &mut Formatter) -> fmt::Result {
-        write!(formatter, "{}", &self.0.encode_hex()[..10])
-    }
+    fn fmt(&self, formatter: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A hash function that is guaranteed for long-term support.
@@ -123,14 +123,14 @@ impl MemWrite<u8> for PersistentHashWriter {
 }
 
 impl io::Write for PersistentHashWriter {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.0.update(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Default for PersistentHashWriter {

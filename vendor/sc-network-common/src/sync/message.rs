@@ -72,17 +72,17 @@ impl BlockAttributes {
 }
 
 impl Encode for BlockAttributes {
-	fn encode_to<T: Output + ?Sized>(&self, dest: &mut T) {
-		dest.push_byte(self.bits())
-	}
+	fn encode_to<T: Output + ?Sized>(&self, dest: &mut T) { unreachable!() 
+
+}
 }
 
 impl codec::EncodeLike for BlockAttributes {}
 
 impl Decode for BlockAttributes {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		Self::from_bits(input.read_byte()?).ok_or_else(|| Error::from("Invalid bytes"))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Encode, Decode)]

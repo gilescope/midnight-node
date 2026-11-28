@@ -52,10 +52,10 @@ pub trait Keccackf1600Instructions<F: PrimeField>: Chip<F> + Clone + Debug {
         &self,
         layouter: &mut impl Layouter<F>,
         block: &Self::AbsorbedBlock,
-    ) -> Result<Self::State, Error> {
-        let initial_state = self.initialize(layouter)?;
-        self.absorb(layouter, &initial_state, block)
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+}
 
     /// Given as input a keccak state, it computes the state
     /// after applying the full keccak-f permutation.
@@ -84,13 +84,13 @@ pub trait Keccackf1600Instructions<F: PrimeField>: Chip<F> + Clone + Debug {
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
         ms: Option<&Self::AbsorbedBlock>,
-    ) -> Result<Self::State, Error> {
-        // permute
-        let state_after_permutation = self.keccakf(layouter, state)?;
+    ) -> Result<Self::State, Error> { unreachable!() 
 
-        // absorb
-        self.absorb(layouter, &state_after_permutation, ms.unwrap())
-    }
+
+
+
+
+}
 
     /// Given a keccak state, it squeezes 32 bytes *without applying a
     /// permutation*. To squeeze more bytes a permutation has to be done

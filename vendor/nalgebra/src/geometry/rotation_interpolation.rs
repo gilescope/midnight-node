@@ -22,11 +22,11 @@ impl<T: SimdRealField> Rotation2<T> {
     pub fn slerp(&self, other: &Self, t: T) -> Self
     where
         T::Element: SimdRealField,
-    {
-        let c1 = UnitComplex::from(self.clone());
-        let c2 = UnitComplex::from(other.clone());
-        c1.slerp(&c2, t).into()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T: SimdRealField> Rotation3<T> {
@@ -52,11 +52,11 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn slerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        let q1 = UnitQuaternion::from(self.clone());
-        let q2 = UnitQuaternion::from(other.clone());
-        q1.slerp(&q2, t).into()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Computes the spherical linear interpolation between two rotation matrices or returns `None`
     /// if both rotations are approximately 180 degrees apart (in which case the interpolation is
@@ -73,9 +73,9 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn try_slerp(&self, other: &Self, t: T, epsilon: T) -> Option<Self>
     where
         T: RealField,
-    {
-        let q1 = UnitQuaternion::from(self.clone());
-        let q2 = UnitQuaternion::from(other.clone());
-        q1.try_slerp(&q2, t, epsilon).map(|q| q.into())
-    }
+    { unreachable!() 
+
+
+
+}
 }

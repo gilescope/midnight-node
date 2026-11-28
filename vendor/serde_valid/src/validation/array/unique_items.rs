@@ -47,38 +47,38 @@ impl<T> ValidateUniqueItems for Vec<T>
 where
     T: std::cmp::Eq + std::hash::Hash + std::fmt::Debug,
 {
-    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> {
-        if self.is_unique() {
-            Ok(())
-        } else {
-            Err(crate::UniqueItemsError {})
-        }
-    }
+    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> ValidateUniqueItems for [T; N]
 where
     T: std::cmp::Eq + std::hash::Hash + std::fmt::Debug,
 {
-    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> {
-        if self.is_unique() {
-            Ok(())
-        } else {
-            Err(crate::UniqueItemsError {})
-        }
-    }
+    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> ValidateUniqueItems for Option<T>
 where
     T: ValidateUniqueItems,
 {
-    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> {
-        match self {
-            Some(value) => value.validate_unique_items(),
-            None => Ok(()),
-        }
-    }
+    fn validate_unique_items(&self) -> Result<(), crate::UniqueItemsError> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

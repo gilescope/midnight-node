@@ -106,7 +106,7 @@ where
 {
     type Service = T::Service;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        (**self).layer(inner)
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }

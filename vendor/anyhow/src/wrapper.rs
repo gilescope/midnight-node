@@ -59,26 +59,26 @@ pub struct BoxedError(pub Box<dyn StdError + Send + Sync>);
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl Debug for BoxedError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl Display for BoxedError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl StdError for BoxedError {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.0.source()
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 
     #[cfg(error_generic_member_access)]
-    fn provide<'a>(&'a self, request: &mut Request<'a>) {
-        nightly::provide(&*self.0, request);
-    }
+    fn provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 }

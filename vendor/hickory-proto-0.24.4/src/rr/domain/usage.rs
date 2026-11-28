@@ -485,32 +485,32 @@ impl ZoneUsage {
     }
 
     /// Restrictions for reverse zones
-    pub fn reverse(name: Name) -> Self {
-        Self::new(
-            name,
-            UserUsage::Normal,
-            AppUsage::Normal,
-            ResolverUsage::Normal,
-            CacheUsage::NonRecursive,
-            AuthUsage::Local,
-            OpUsage::Normal,
-            RegistryUsage::Reserved,
-        )
-    }
+    pub fn reverse(name: Name) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Restrictions for the .test. zone
-    pub fn test(name: Name) -> Self {
-        Self::new(
-            name,
-            UserUsage::Normal,
-            AppUsage::Normal,
-            ResolverUsage::Normal,
-            CacheUsage::NonRecursive,
-            AuthUsage::Local,
-            OpUsage::Normal,
-            RegistryUsage::Reserved,
-        )
-    }
+    pub fn test(name: Name) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Restrictions for the .localhost. zone
     pub fn localhost(name: Name) -> Self {
@@ -555,33 +555,33 @@ impl ZoneUsage {
     }
 
     /// Restrictions for the .example. zone
-    pub fn example(name: Name) -> Self {
-        Self::new(
-            name,
-            UserUsage::Normal,
-            AppUsage::Normal,
-            ResolverUsage::Normal,
-            CacheUsage::Normal,
-            AuthUsage::Normal,
-            OpUsage::Normal,
-            RegistryUsage::Reserved,
-        )
-    }
+    pub fn example(name: Name) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// A reference to this zone name
-    pub fn name(&self) -> &Name {
-        &self.name
-    }
+    pub fn name(&self) -> &Name { unreachable!() 
+
+}
 
     /// Returns the UserUsage of this zone
-    pub fn user(&self) -> UserUsage {
-        self.user
-    }
+    pub fn user(&self) -> UserUsage { unreachable!() 
+
+}
 
     /// Returns the AppUsage of this zone
-    pub fn app(&self) -> AppUsage {
-        self.app
-    }
+    pub fn app(&self) -> AppUsage { unreachable!() 
+
+}
 
     /// Returns the ResolverUsage of this zone
     pub fn resolver(&self) -> ResolverUsage {
@@ -589,24 +589,24 @@ impl ZoneUsage {
     }
 
     /// Returns the CacheUsage of this zone
-    pub fn cache(&self) -> CacheUsage {
-        self.cache
-    }
+    pub fn cache(&self) -> CacheUsage { unreachable!() 
+
+}
 
     /// Returns the AuthUsage of this zone
-    pub fn auth(&self) -> AuthUsage {
-        self.auth
-    }
+    pub fn auth(&self) -> AuthUsage { unreachable!() 
+
+}
 
     /// Returns the OpUsage of this zone
-    pub fn op(&self) -> OpUsage {
-        self.op
-    }
+    pub fn op(&self) -> OpUsage { unreachable!() 
+
+}
 
     /// Returns the RegistryUsage of this zone
-    pub fn registry(&self) -> RegistryUsage {
-        self.registry
-    }
+    pub fn registry(&self) -> RegistryUsage { unreachable!() 
+
+}
 }
 
 /// Constructs a new Default, with all no restrictions

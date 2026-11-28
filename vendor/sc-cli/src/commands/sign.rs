@@ -50,11 +50,11 @@ pub struct SignCmd {
 
 impl SignCmd {
 	/// Run the command
-	pub fn run(&self) -> error::Result<()> {
-		let sig = self.sign(|| std::io::stdin().lock())?;
-		std::io::stdout().lock().write_all(sig.as_bytes())?;
-		Ok(())
-	}
+	pub fn run(&self) -> error::Result<()> { unreachable!() 
+
+
+
+}
 
 	/// Sign a message.
 	///
@@ -65,22 +65,22 @@ impl SignCmd {
 	where
 		R: BufRead,
 		F: FnOnce() -> R,
-	{
-		let message = self.message_params.message_from(create_reader)?;
-		let suri = utils::read_uri(self.suri.as_ref())?;
-		let password = self.keystore_params.read_password()?;
+	{ unreachable!() 
 
-		with_crypto_scheme!(self.crypto_scheme.scheme, sign(&suri, password, message))
-	}
+
+
+
+
+}
 }
 
 fn sign<P: sp_core::Pair>(
 	suri: &str,
 	password: Option<SecretString>,
 	message: Vec<u8>,
-) -> error::Result<String> {
-	let pair = utils::pair_from_suri::<P>(suri, password)?;
-	Ok(bytes2hex("0x", pair.sign(&message).as_ref()))
+) -> error::Result<String> { unreachable!() 
+
+
 }
 
 #[cfg(test)]

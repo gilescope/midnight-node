@@ -28,13 +28,13 @@ where
     Svc: fmt::Debug,
     S: Stream + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CallAll")
-            .field("service", &self.service)
-            .field("stream", &self.stream)
-            .field("eof", &self.eof)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) trait Drive<F: Future> {
@@ -62,23 +62,23 @@ where
     }
 
     /// Extract the wrapped [`Service`].
-    pub(crate) fn into_inner(mut self) -> Svc {
-        self.service.take().expect("Service already taken")
-    }
+    pub(crate) fn into_inner(mut self) -> Svc { unreachable!() 
+
+}
 
     /// Extract the wrapped [`Service`].
-    pub(crate) fn take_service(self: Pin<&mut Self>) -> Svc {
-        self.project()
-            .service
-            .take()
-            .expect("Service already taken")
-    }
+    pub(crate) fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
 
-    pub(crate) fn unordered(mut self) -> super::CallAllUnordered<Svc, S> {
-        assert!(self.queue.is_empty() && !self.eof);
 
-        super::CallAllUnordered::new(self.service.take().unwrap(), self.stream)
-    }
+
+
+}
+
+    pub(crate) fn unordered(mut self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
+
+
+
+}
 }
 
 impl<Svc, S, Q> Stream for CallAll<Svc, S, Q>
@@ -89,53 +89,53 @@ where
 {
     type Item = Result<Svc::Response, Svc::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut this = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        loop {
-            // First, see if we have any responses to yield
-            if let Poll::Ready(r) = this.queue.poll(cx) {
-                if let Some(rsp) = r.transpose()? {
-                    return Poll::Ready(Some(Ok(rsp)));
-                }
-            }
 
-            // If there are no more requests coming, check if we're done
-            if *this.eof {
-                if this.queue.is_empty() {
-                    return Poll::Ready(None);
-                } else {
-                    return Poll::Pending;
-                }
-            }
 
-            // If not done, and we don't have a stored request, gather the next request from the
-            // stream (if there is one), or return `Pending` if the stream is not ready.
-            if this.curr_req.is_none() {
-                *this.curr_req = match ready!(this.stream.as_mut().poll_next(cx)) {
-                    Some(next_req) => Some(next_req),
-                    None => {
-                        // Mark that there will be no more requests.
-                        *this.eof = true;
-                        continue;
-                    }
-                };
-            }
 
-            // Then, see that the service is ready for another request
-            let svc = this
-                .service
-                .as_mut()
-                .expect("Using CallAll after extracting inner Service");
 
-            if let Err(e) = ready!(svc.poll_ready(cx)) {
-                // Set eof to prevent the service from being called again after a `poll_ready` error
-                *this.eof = true;
-                return Poll::Ready(Some(Err(e)));
-            }
 
-            // Unwrap: The check above always sets `this.curr_req` if none.
-            this.queue.push(svc.call(this.curr_req.take().unwrap()));
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

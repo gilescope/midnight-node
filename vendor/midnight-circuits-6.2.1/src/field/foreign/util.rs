@@ -49,57 +49,57 @@ pub fn next_power_of_two(value: &BI) -> BI {
 /// Breaks the given `value` into `nb_limbs` limbs representing the value in the
 /// given `base` (in little-endian).
 /// Panics if the given value is negative or if the conversion is not possible.
-pub fn bi_to_limbs(nb_limbs: u32, base: &BI, value: &BI) -> Vec<BI> {
-    if value.is_negative() {
-        panic!("bi_to_limbs: value must be greater than or equal to zero");
-    }
+pub fn bi_to_limbs(nb_limbs: u32, base: &BI, value: &BI) -> Vec<BI> { unreachable!() 
 
-    let mut output = vec![];
-    let mut q = (*value).clone();
-    let mut r;
-    while output.len() < nb_limbs as usize {
-        (q, r) = q.div_rem(base);
-        output.push(r.clone());
-    }
-    if !BI::is_zero(&q) {
-        panic!(
-            "bi_to_limbs: {} cannot be expressed in base {} with {} limbs",
-            value, base, nb_limbs
-        )
-    };
-    output
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the (positive) BigInt represented by the given `limbs`, parsing them
 /// in the given `base`, in little-endian.
-pub fn bi_from_limbs(base: &BI, limbs: &[BI]) -> BI {
-    limbs.iter().rev().fold(BI::zero(), |acc, limb| acc * base + limb)
+pub fn bi_from_limbs(base: &BI, limbs: &[BI]) -> BI { unreachable!() 
+
 }
 
 /// Breaks the given `value` into `nb_limbs` limbs representing the value in the
 /// given `base` (in little-endian).
 /// Panics if the conversion is not possible.
-pub fn big_to_limbs(nb_limbs: u32, base: &BigUint, value: &BigUint) -> Vec<BigUint> {
-    let mut output = vec![];
-    let mut q = (*value).clone();
-    let mut r;
-    while output.len() < nb_limbs as usize {
-        (q, r) = q.div_rem(base);
-        output.push(r.clone());
-    }
-    if !BigUint::is_zero(&q) {
-        panic!(
-            "big_to_limbs: {} cannot be expressed in base {} with {} limbs",
-            value, base, nb_limbs
-        )
-    };
-    output
+pub fn big_to_limbs(nb_limbs: u32, base: &BigUint, value: &BigUint) -> Vec<BigUint> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the BigUint represented by the given `limbs`, parsing them
 /// in the given `base`, in little-endian.
-pub fn big_from_limbs(base: &BigUint, limbs: &[BigUint]) -> BigUint {
-    limbs.iter().rev().fold(BigUint::zero(), |acc, limb| acc * base + limb)
+pub fn big_from_limbs(base: &BigUint, limbs: &[BigUint]) -> BigUint { unreachable!() 
+
 }
 
 /// Sum the given `coeffs` pair-wise multiplied by the given `values`.
@@ -250,22 +250,22 @@ where
     ((k_min, u_max), v_bounds)
 }
 
-pub fn compute_u(m: &BI, expr: &BI, u_bounds: (&BI, &BI), _assertions: Value<bool>) -> BI {
-    // expr = (u + k_min) * m
-    let (k_min, _u_max) = u_bounds;
-    let (u_plus_k_min, _r) = expr.div_rem(m);
-    // The following sanity-check is disabled for tests so that we can have negative
-    // tests that do not get interrupted here.
-    #[cfg(not(test))]
-    _assertions.map(|b| {
-        if b {
-            let u = u_plus_k_min.clone() - k_min;
-            debug_assert!(BI::is_zero(&_r));
-            debug_assert!(!BI::is_negative(&u));
-            debug_assert!(&u < _u_max);
-        }
-    });
-    u_plus_k_min - k_min
+pub fn compute_u(m: &BI, expr: &BI, u_bounds: (&BI, &BI), _assertions: Value<bool>) -> BI { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn compute_vj(
@@ -276,18 +276,18 @@ pub fn compute_vj(
     k_min: &BI,
     vj_bounds: (&BI, &BI),
     _assertions: Value<bool>,
-) -> BI {
-    // expr_mj - u * (m % mj) - (k_min * m) % mj = (vj + lj_min) * mj
-    let (lj_min, _vj_max) = vj_bounds;
-    let (vj_plus_lj_min, _r) = (expr_mj - u * urem(m, mj) - urem(&(k_min * m), mj)).div_rem(mj);
-    #[cfg(not(test))]
-    _assertions.map(|b| {
-        if b {
-            let vj = &vj_plus_lj_min - lj_min;
-            debug_assert!(BI::is_zero(&_r));
-            debug_assert!(!BI::is_negative(&vj));
-            debug_assert!(&vj < _vj_max);
-        }
-    });
-    &vj_plus_lj_min - lj_min
+) -> BI { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -110,11 +110,11 @@ pub struct ModuleTranslation<'data> {
 
 impl<'data> ModuleTranslation<'data> {
     /// Returns a reference to the type information of the current module.
-    pub fn get_types(&self) -> &Types {
-        self.types
-            .as_ref()
-            .expect("module type information to be available")
-    }
+    pub fn get_types(&self) -> &Types { unreachable!() 
+
+
+
+}
 }
 
 /// Contains function data: byte code and its offset in the module.
@@ -877,12 +877,12 @@ impl TypeConvert for ModuleEnvironment<'_, '_> {
         .lookup_heap_type(index)
     }
 
-    fn lookup_type_index(&self, index: wasmparser::UnpackedIndex) -> EngineOrModuleTypeIndex {
-        WasmparserTypeConverter::new(&self.types, |idx| {
-            self.result.module.types[idx].unwrap_module_type_index()
-        })
-        .lookup_type_index(index)
-    }
+    fn lookup_type_index(&self, index: wasmparser::UnpackedIndex) -> EngineOrModuleTypeIndex { unreachable!() 
+
+
+
+
+}
 }
 
 impl ModuleTranslation<'_> {

@@ -34,47 +34,47 @@ pub struct MemTrackingInput<'a, I> {
 
 impl<'a, I: Input> MemTrackingInput<'a, I> {
 	/// Create a new instance of `MemTrackingInput`.
-	pub fn new(input: &'a mut I, mem_limit: usize) -> Self {
-		Self { input, used_mem: 0, mem_limit }
-	}
+	pub fn new(input: &'a mut I, mem_limit: usize) -> Self { unreachable!() 
+
+}
 
 	/// Get the `used_mem` field.
-	pub fn used_mem(&self) -> usize {
-		self.used_mem
-	}
+	pub fn used_mem(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I: Input> Input for MemTrackingInput<'_, I> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, Error> {
-		self.input.remaining_len()
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), Error> {
-		self.input.read(into)
-	}
+}
 
-	fn read_byte(&mut self) -> Result<u8, Error> {
-		self.input.read_byte()
-	}
+	fn read(&mut self, into: &mut [u8]) -> Result<(), Error> { unreachable!() 
 
-	fn descend_ref(&mut self) -> Result<(), Error> {
-		self.input.descend_ref()
-	}
+}
 
-	fn ascend_ref(&mut self) {
-		self.input.ascend_ref()
-	}
+	fn read_byte(&mut self) -> Result<u8, Error> { unreachable!() 
 
-	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), Error> {
-		self.input.on_before_alloc_mem(size)?;
+}
 
-		self.used_mem = self.used_mem.saturating_add(size);
-		if self.used_mem >= self.mem_limit {
-			return Err(DECODE_OOM_MSG.into());
-		}
+	fn descend_ref(&mut self) -> Result<(), Error> { unreachable!() 
 
-		Ok(())
-	}
+}
+
+	fn ascend_ref(&mut self) { unreachable!() 
+
+}
+
+	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Extension trait to [`Decode`] for decoding with a maximum memory limit.
@@ -90,8 +90,8 @@ impl<T> DecodeWithMemLimit for T
 where
 	T: DecodeWithMemTracking,
 {
-	fn decode_with_mem_limit<I: Input>(input: &mut I, mem_limit: usize) -> Result<Self, Error> {
-		let mut input = MemTrackingInput::new(input, mem_limit);
-		T::decode(&mut input)
-	}
+	fn decode_with_mem_limit<I: Input>(input: &mut I, mem_limit: usize) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }

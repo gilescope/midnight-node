@@ -47,9 +47,9 @@ impl TlsState {
 
     #[inline]
     #[cfg(feature = "early-data")]
-    pub fn is_early_data(&self) -> bool {
-        matches!(self, TlsState::EarlyData(..))
-    }
+    pub fn is_early_data(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(not(feature = "early-data"))]
@@ -310,33 +310,33 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        if bufs.iter().all(|buf| buf.is_empty()) {
-            return Poll::Ready(Ok(0));
-        }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-        loop {
-            let mut would_block = false;
-            let written = self.session.writer().write_vectored(bufs)?;
 
-            while self.session.wants_write() {
-                match self.write_io(cx) {
-                    Poll::Ready(Ok(0)) | Poll::Pending => {
-                        would_block = true;
-                        break;
-                    }
-                    Poll::Ready(Ok(_)) => (),
-                    Poll::Ready(Err(err)) => return Poll::Ready(Err(err)),
-                }
-            }
 
-            return match (written, would_block) {
-                (0, true) => Poll::Pending,
-                (0, false) => continue,
-                (n, _) => Poll::Ready(Ok(n)),
-            };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An adapter that implements a [`Read`] interface for [`AsyncRead`] types and an

@@ -50,23 +50,23 @@ where
 {
     type Service = Buffer<Request, S::Future>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        Buffer::new(service, self.bound)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<Request> fmt::Debug for BufferLayer<Request> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BufferLayer")
-            .field("bound", &self.bound)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<Request> Clone for BufferLayer<Request> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Request> Copy for BufferLayer<Request> {}

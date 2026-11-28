@@ -44,11 +44,11 @@ pub const fn pending<T>() -> Pending<T> {
 impl<T> Stream for Pending<T> {
     type Item = T;
 
-    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<T>> {
-        Poll::Pending
-    }
+    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<T>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, None)
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

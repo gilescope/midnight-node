@@ -37,36 +37,36 @@ const LOG_TARGET: &str = "mixnet";
 struct PeerQueue(Mutex<ArrayVec<Box<Packet>, 2>>);
 
 impl PeerQueue {
-	fn new() -> Self {
-		Self(Mutex::new(ArrayVec::new()))
-	}
+	fn new() -> Self { unreachable!() 
+
+}
 
 	/// Push `packet` onto the queue. Returns `true` if the queue was previously empty. Fails if
 	/// the queue is full.
-	fn push(&self, packet: Box<Packet>) -> Result<bool, ()> {
-		let mut queue = self.0.lock();
-		if queue.is_full() {
-			Err(())
-		} else {
-			let was_empty = queue.is_empty();
-			queue.push(packet);
-			Ok(was_empty)
-		}
-	}
+	fn push(&self, packet: Box<Packet>) -> Result<bool, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Drop all packets from the queue.
-	fn clear(&self) {
-		let mut queue = self.0.lock();
-		queue.clear();
-	}
+	fn clear(&self) { unreachable!() 
+
+
+}
 
 	/// Pop the packet at the head of the queue and return it, or, if the queue is empty, return
 	/// `None`. Also returns `true` if there are more packets in the queue.
-	fn pop(&self) -> (Option<Box<Packet>>, bool) {
-		let mut queue = self.0.lock();
-		let packet = queue.pop();
-		(packet, !queue.is_empty())
-	}
+	fn pop(&self) -> (Option<Box<Packet>>, bool) { unreachable!() 
+
+
+
+}
 }
 
 /// A peer which has packets ready to send but is not currently being serviced.
@@ -123,72 +123,72 @@ pub struct PacketDispatcher {
 }
 
 impl PacketDispatcher {
-	pub fn new(local_peer_id: &CorePeerId) -> Self {
-		Self { local_peer_id: *local_peer_id, peer_queues: HashMap::new() }
-	}
+	pub fn new(local_peer_id: &CorePeerId) -> Self { unreachable!() 
 
-	pub fn add_peer(&mut self, id: &PeerId) {
-		let Some(core_id) = to_core_peer_id(id) else {
-			debug!(target: LOG_TARGET,
-				"Cannot add peer; failed to convert libp2p peer ID {id} to mixnet peer ID");
-			return;
-		};
-		if self.peer_queues.insert(core_id, Arc::new(PeerQueue::new())).is_some() {
-			warn!(target: LOG_TARGET, "Two stream opened notifications for peer ID {id}");
-		}
-	}
+}
 
-	pub fn remove_peer(&mut self, id: &PeerId) {
-		let Some(core_id) = to_core_peer_id(id) else {
-			debug!(target: LOG_TARGET,
-				"Cannot remove peer; failed to convert libp2p peer ID {id} to mixnet peer ID");
-			return;
-		};
-		if self.peer_queues.remove(&core_id).is_none() {
-			warn!(target: LOG_TARGET, "Stream closed notification for unknown peer ID {id}");
-		}
-	}
+	pub fn add_peer(&mut self, id: &PeerId) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+	pub fn remove_peer(&mut self, id: &PeerId) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// If the peer is not connected or the peer's packet queue is full, the packet is dropped.
 	/// Otherwise the packet is pushed onto the peer's queue, and if the queue was previously empty
 	/// a [`ReadyPeer`] is returned.
-	pub fn dispatch(&mut self, packet: AddressedPacket) -> Option<ReadyPeer> {
-		let Some(queue) = self.peer_queues.get_mut(&packet.peer_id) else {
-			debug!(target: LOG_TARGET, "Dropped packet to mixnet peer ID {:x?}; not connected",
-				packet.peer_id);
-			return None;
-		};
+	pub fn dispatch(&mut self, packet: AddressedPacket) -> Option<ReadyPeer> { unreachable!() 
 
-		match queue.push(packet.packet) {
-			Err(_) => {
-				debug!(
-					target: LOG_TARGET,
-					"Dropped packet to mixnet peer ID {:x?}; peer queue full", packet.peer_id
-				);
-				None
-			},
-			Ok(true) => {
-				// Queue was empty. Construct and return a ReadyPeer.
-				let Some(id) = from_core_peer_id(&packet.peer_id) else {
-					debug!(target: LOG_TARGET, "Cannot send packet; \
-						failed to convert mixnet peer ID {:x?} to libp2p peer ID",
-						packet.peer_id);
-					queue.clear();
-					return None;
-				};
-				Some(ReadyPeer { id, queue: queue.clone() })
-			},
-			Ok(false) => None, // Queue was not empty
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl NetworkStatus for PacketDispatcher {
-	fn local_peer_id(&self) -> CorePeerId {
-		self.local_peer_id
-	}
+	fn local_peer_id(&self) -> CorePeerId { unreachable!() 
 
-	fn is_connected(&self, peer_id: &CorePeerId) -> bool {
-		self.peer_queues.contains_key(peer_id)
-	}
+}
+
+	fn is_connected(&self, peer_id: &CorePeerId) -> bool { unreachable!() 
+
+}
 }

@@ -48,9 +48,9 @@ pub trait TransactionExtension<Resolver: TypeResolver> {
         type_id: Resolver::TypeId,
         type_resolver: &Resolver,
         out: &mut Vec<u8>,
-    ) -> Result<(), TransactionExtensionError> {
-        self.encode_value_to(type_id, type_resolver, out)
-    }
+    ) -> Result<(), TransactionExtensionError> { unreachable!() 
+
+}
 
     /// Given type information for the expected transaction extension,
     /// this should encode the implicit (ie the bytes that will appear in the

@@ -42,34 +42,34 @@ impl<'a> Chunks<'a> {
     /// Creates a new iterator.
     #[inline]
     #[must_use]
-    pub(super) fn new(template: &'a UriTemplateStr) -> Self {
-        Self {
-            template: template.as_str(),
-        }
-    }
+    pub(super) fn new(template: &'a UriTemplateStr) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Iterator for Chunks<'a> {
     type Item = Chunk<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.template.is_empty() {
-            return None;
-        }
-        match find_split(self.template, b'{') {
-            Some(("", _)) => {
-                let (expr_body, rest) = find_split_hole(&self.template[1..], b'}')
-                    .expect("expression inside a template must be closed");
-                self.template = rest;
-                Some(Chunk::Expr(ExprBody::new(expr_body)))
-            }
-            Some((lit, rest)) => {
-                self.template = rest;
-                Some(Chunk::Literal(lit))
-            }
-            None => Some(Chunk::Literal(mem::take(&mut self.template))),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Template expansion result.
@@ -86,68 +86,68 @@ pub struct Expanded<'a, S, C> {
 impl<'a, S: Spec, C: Context> Expanded<'a, S, C> {
     /// Creates a new `Expanded` object.
     #[inline]
-    pub(super) fn new(template: &'a UriTemplateStr, context: &'a C) -> Result<Self, Error> {
-        Self::typecheck_context(template, context)?;
-        Ok(Self {
-            template,
-            context,
-            _spec: PhantomData,
-        })
-    }
+    pub(super) fn new(template: &'a UriTemplateStr, context: &'a C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Checks if the types of variables are allowed for the corresponding expressions in the template.
-    fn typecheck_context(template: &UriTemplateStr, context: &C) -> Result<(), Error> {
-        let mut pos = 0;
-        for chunk in Chunks::new(template) {
-            let (expr_len, (op, varlist)) = match chunk {
-                Chunk::Expr(expr_body) => (expr_body.as_str().len(), expr_body.decompose()),
-                Chunk::Literal(lit) => {
-                    pos += lit.len();
-                    continue;
-                }
-            };
-            // +2: wrapping braces (`{` and `}`).
-            let chunk_end_pos = pos + expr_len + 2;
-            // +1: opening brace `{`.
-            pos += op.len() + 1;
-            for (varspec_len, varspec) in varlist {
-                let ty = context.visit(TypeVisitor::new(varspec.name()));
-                let modifier = varspec.modifier();
+    fn typecheck_context(template: &UriTemplateStr, context: &C) -> Result<(), Error> { unreachable!() 
 
-                if matches!(modifier, Modifier::MaxLen(_))
-                    && matches!(ty, ValueType::List | ValueType::Assoc)
-                {
-                    // > Prefix modifiers are not applicable to variables that
-                    // > have composite values.
-                    //
-                    // --- [RFC 6570 Section 2.4.1. Prefix](https://www.rfc-editor.org/rfc/rfc6570.html#section-2.4.1)
-                    return Err(Error::new(ErrorKind::UnexpectedValueType, pos));
-                }
 
-                // +1: A trailing comman (`,`) or a closing brace (`}`).
-                pos += varspec_len + 1;
-            }
-            assert_eq!(pos, chunk_end_pos);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Spec, C: Context> fmt::Display for Expanded<'_, S, C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for chunk in Chunks::new(self.template) {
-            let expr = match chunk {
-                Chunk::Literal(lit) => {
-                    f.write_str(lit)?;
-                    continue;
-                }
-                Chunk::Expr(body) => body,
-            };
-            expand::<S, _>(f, expr, self.context)?;
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implement `TryFrom<Expanded<...>> for SomeUriStringType`.
@@ -187,11 +187,11 @@ pub(super) fn expand_whole_dynamic<S: Spec, W: fmt::Write, C: DynamicContext>(
     template: &UriTemplateStr,
     writer: &mut W,
     context: &mut C,
-) -> Result<(), Error> {
-    context.on_expansion_start();
-    let result = expand_whole_dynamic_impl::<S, W, C>(template, writer, context);
-    context.on_expansion_end();
-    result
+) -> Result<(), Error> { unreachable!() 
+
+
+
+
 }
 
 /// Expands the whole template with the dynamic context.
@@ -201,23 +201,23 @@ fn expand_whole_dynamic_impl<S: Spec, W: fmt::Write, C: DynamicContext>(
     template: &UriTemplateStr,
     writer: &mut W,
     context: &mut C,
-) -> Result<(), Error> {
-    let mut pos = 0;
-    for chunk in Chunks::new(template) {
-        let expr = match chunk {
-            Chunk::Literal(lit) => {
-                writer
-                    .write_str(lit)
-                    .map_err(|_| Error::new(ErrorKind::WriteFailed, pos))?;
-                pos += lit.len();
-                continue;
-            }
-            Chunk::Expr(body) => body,
-        };
-        expand_expr_mut::<S, _, _>(writer, &mut pos, expr, context)?;
-    }
+) -> Result<(), Error> { unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Expands the expression using the given operator and the dynamic context.
@@ -226,47 +226,47 @@ fn expand_expr_mut<S: Spec, W: fmt::Write, C: DynamicContext>(
     pos: &mut usize,
     expr: ExprBody<'_>,
     context: &mut C,
-) -> Result<(), Error> {
-    let (op, varlist) = expr.decompose();
+) -> Result<(), Error> { unreachable!() 
 
-    let mut is_first_varspec = true;
-    // +2: wrapping braces (`{` and `}`).
-    let chunk_end_pos = *pos + expr.as_str().len() + 2;
-    // +1: opening brace `{`.
-    *pos += op.len() + 1;
-    for (varspec_len, varspec) in varlist {
-        // Check the type before the actual expansion.
-        let ty = context.visit_dynamic(TypeVisitor::new(varspec.name()));
-        let modifier = varspec.modifier();
 
-        if matches!(modifier, Modifier::MaxLen(_))
-            && matches!(ty, ValueType::List | ValueType::Assoc)
-        {
-            // > Prefix modifiers are not applicable to variables that
-            // > have composite values.
-            //
-            // --- [RFC 6570 Section 2.4.1. Prefix](https://www.rfc-editor.org/rfc/rfc6570.html#section-2.4.1)
-            return Err(Error::new(ErrorKind::UnexpectedValueType, *pos));
-        }
 
-        // Typecheck passed. Expand.
-        let visitor = ValueVisitor::<S, _>::new(writer, varspec, op, &mut is_first_varspec);
-        let token = context
-            .visit_dynamic(visitor)
-            .map_err(|_| Error::new(ErrorKind::WriteFailed, *pos))?;
-        let writer_ptr = token.writer_ptr();
-        if !core::ptr::eq(writer_ptr, writer) {
-            // Invalid `VisitDoneToken` was returned. This cannot usually happen
-            // without intentional unnatural usage.
-            panic!("invalid `VisitDoneToken` was returned");
-        }
 
-        // +1: A trailing comman (`,`) or a closing brace (`}`).
-        *pos += varspec_len + 1;
-    }
-    assert_eq!(*pos, chunk_end_pos);
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Properties of an operator.
@@ -358,19 +358,19 @@ impl OpProps {
     /// Returns the properties for the operator.
     #[must_use]
     #[inline]
-    pub(super) fn from_op(op: Operator) -> &'static Self {
-        let index = match op {
-            Operator::String => 0,
-            Operator::Reserved => 1,
-            Operator::Fragment => 2,
-            Operator::Label => 3,
-            Operator::PathSegments => 4,
-            Operator::PathParams => 5,
-            Operator::FormQuery => 6,
-            Operator::FormQueryCont => 7,
-        };
-        &Self::PROPS[index]
-    }
+    pub(super) fn from_op(op: Operator) -> &'static Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Expands the expression using the given operator.
@@ -378,22 +378,22 @@ fn expand<S: Spec, C: Context>(
     f: &mut fmt::Formatter<'_>,
     expr: ExprBody<'_>,
     context: &C,
-) -> fmt::Result {
-    let (op, varlist) = expr.decompose();
+) -> fmt::Result { unreachable!() 
 
-    let mut is_first_varspec = true;
-    for (_varspec_len, varspec) in varlist {
-        let visitor = ValueVisitor::<S, _>::new(f, varspec, op, &mut is_first_varspec);
-        let token = context.visit(visitor)?;
-        let writer_ptr = token.writer_ptr();
-        if !core::ptr::eq(writer_ptr, f) {
-            // Invalid `VisitDoneToken` was returned. This cannot usually happen
-            // without intentional unnatural usage.
-            panic!("invalid `VisitDoneToken` was returned");
-        }
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Escapes the given value and writes it.
@@ -402,46 +402,46 @@ fn escape_write<S: Spec, T: fmt::Display, W: fmt::Write>(
     f: &mut W,
     v: T,
     allow_reserved: bool,
-) -> fmt::Result {
-    if allow_reserved {
-        let result = process_percent_encoded_best_effort(v, |frag| {
-            let result = match frag {
-                PctEncodedFragments::Char(s, _) => f.write_str(s),
-                PctEncodedFragments::NoPctStr(s) => {
-                    write!(f, "{}", PercentEncoded::<_, S>::characters(s))
-                }
-                PctEncodedFragments::StrayPercent => f.write_str("%25"),
-                PctEncodedFragments::InvalidUtf8PctTriplets(s) => f.write_str(s),
-            };
-            if result.is_err() {
-                return ControlFlow::Break(result);
-            }
-            ControlFlow::Continue(())
-        });
-        match result {
-            Ok(ControlFlow::Break(Ok(_)) | ControlFlow::Continue(_)) => Ok(()),
-            Ok(ControlFlow::Break(Err(e))) | Err(e) => Err(e),
-        }
-    } else {
-        /// Writer that escapes the unreserved characters and writes them.
-        struct UnreservePercentEncodeWriter<'a, S, W> {
-            /// Inner writer.
-            writer: &'a mut W,
-            /// Spec.
-            _spec: PhantomData<fn() -> S>,
-        }
-        impl<S: Spec, W: fmt::Write> fmt::Write for UnreservePercentEncodeWriter<'_, S, W> {
-            #[inline]
-            fn write_str(&mut self, s: &str) -> fmt::Result {
-                write!(self.writer, "{}", PercentEncoded::<_, S>::unreserve(s))
-            }
-        }
-        let mut writer = UnreservePercentEncodeWriter::<S, W> {
-            writer: f,
-            _spec: PhantomData,
-        };
-        write!(writer, "{v}")
-    }
+) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Truncates the given value as a string, escapes the value, and writes it.
@@ -450,67 +450,67 @@ fn escape_write_with_maxlen<S: Spec, T: fmt::Display, W: fmt::Write>(
     v: T,
     allow_reserved: bool,
     max_len: Option<u16>,
-) -> fmt::Result {
-    if allow_reserved {
-        let mut max_len = max_len.map_or(usize::MAX, usize::from);
-        let result = process_percent_encoded_best_effort(v, |frag| {
-            if max_len == 0 {
-                return ControlFlow::Break(Ok(()));
-            }
-            let result = match frag {
-                PctEncodedFragments::Char(s, _) => {
-                    max_len -= 1;
-                    writer.write_str(s)
-                }
-                PctEncodedFragments::NoPctStr(s) => {
-                    let mut chars = s.char_indices();
-                    let count = chars
-                        .by_ref()
-                        .take(max_len)
-                        .last()
-                        .map(|(i, _)| i)
-                        .expect("decomposed string fragment must not be empty");
-                    let sub_len = s.len() - chars.as_str().len();
-                    max_len -= count;
-                    write!(
-                        writer,
-                        "{}",
-                        PercentEncoded::<_, S>::characters(&s[..sub_len])
-                    )
-                }
-                PctEncodedFragments::StrayPercent => {
-                    max_len -= 1;
-                    writer.write_str("%25")
-                }
-                PctEncodedFragments::InvalidUtf8PctTriplets(s) => {
-                    let count = max_len.min(s.len() / 3);
-                    let sub_len = count * 3;
-                    max_len -= count;
-                    writer.write_str(&s[..sub_len])
-                }
-            };
-            if result.is_err() {
-                return ControlFlow::Break(result);
-            }
-            ControlFlow::Continue(())
-        });
-        match result {
-            Ok(ControlFlow::Break(Ok(_)) | ControlFlow::Continue(_)) => Ok(()),
-            Ok(ControlFlow::Break(Err(e))) | Err(e) => Err(e),
-        }
-    } else {
-        match max_len {
-            Some(max_len) => {
-                let mut writer = TruncatePercentEncodeWriter::<S, _> {
-                    inner: writer,
-                    rest_num_chars: usize::from(max_len),
-                    _spec: PhantomData,
-                };
-                write!(writer, "{v}")
-            }
-            None => write!(writer, "{}", PercentEncoded::<_, S>::unreserve(v)),
-        }
-    }
+) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A writer that truncates the input to the given length and writes to the backend.
@@ -524,26 +524,26 @@ struct TruncatePercentEncodeWriter<'a, S, W> {
 }
 
 impl<S: Spec, W: fmt::Write> fmt::Write for TruncatePercentEncodeWriter<'_, S, W> {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        if self.rest_num_chars == 0 {
-            return Ok(());
-        }
-        let mut chars = s.char_indices();
-        let skip_count = chars
-            .by_ref()
-            .take(self.rest_num_chars)
-            .last()
-            .map_or(0, |(i, _)| i + 1);
-        let len = s.len() - chars.as_str().len();
-        let truncated = &s[..len];
-        write!(
-            self.inner,
-            "{}",
-            PercentEncoded::<_, S>::unreserve(truncated)
-        )?;
-        self.rest_num_chars -= skip_count;
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A writer that writes a prefix only once if and only if some value is written.
@@ -558,39 +558,39 @@ impl<'a, W: fmt::Write> PrefixOnceWriter<'a, W> {
     /// Creates a new writer with no prefix.
     #[inline]
     #[must_use]
-    fn new(inner: &'a mut W) -> Self {
-        Self {
-            inner,
-            prefix: None,
-        }
-    }
+    fn new(inner: &'a mut W) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new writer with a prefix.
     #[inline]
     #[must_use]
-    fn with_prefix(inner: &'a mut W, prefix: &'a str) -> Self {
-        Self {
-            inner,
-            prefix: Some(prefix),
-        }
-    }
+    fn with_prefix(inner: &'a mut W, prefix: &'a str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the writer have not yet written the prefix.
     #[inline]
     #[must_use]
-    fn has_unwritten_prefix(&self) -> bool {
-        self.prefix.is_some()
-    }
+    fn has_unwritten_prefix(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W: fmt::Write> fmt::Write for PrefixOnceWriter<'_, W> {
     #[inline]
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        if let Some(prefix) = self.prefix.take() {
-            self.inner.write_str(prefix)?;
-        }
-        self.inner.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// An opaque token value that proves some variable is visited.
@@ -602,23 +602,23 @@ impl<'a, S: Spec, W: fmt::Write> VisitDoneToken<'a, S, W> {
     /// Creates a new token.
     #[inline]
     #[must_use]
-    fn new(visitor: ValueVisitor<'a, S, W>) -> Self {
-        Self(visitor)
-    }
+    fn new(visitor: ValueVisitor<'a, S, W>) -> Self { unreachable!() 
+
+}
 
     /// Returns the raw pointer to the backend formatter.
     #[inline]
     #[must_use]
-    fn writer_ptr(&self) -> *const W {
-        self.0.writer_ptr()
-    }
+    fn writer_ptr(&self) -> *const W { unreachable!() 
+
+}
 }
 
 impl<S: Spec, W: fmt::Write> fmt::Debug for VisitDoneToken<'_, S, W> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("VisitDoneToken")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Visitor to retrieve a variable value.
@@ -646,22 +646,22 @@ impl<'a, S: Spec, W: fmt::Write> ValueVisitor<'a, S, W> {
         varspec: VarSpec<'a>,
         op: Operator,
         is_first_varspec: &'a mut bool,
-    ) -> Self {
-        Self {
-            writer: f,
-            varspec,
-            op,
-            is_first_varspec,
-            _spec: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the raw pointer to the backend formatter.
     #[inline]
     #[must_use]
-    fn writer_ptr(&self) -> *const W {
-        self.writer as &_ as *const _
-    }
+    fn writer_ptr(&self) -> *const W { unreachable!() 
+
+}
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for ValueVisitor<'_, S, W> {}
@@ -673,70 +673,70 @@ impl<'a, S: Spec, W: fmt::Write> Visitor for ValueVisitor<'a, S, W> {
 
     /// Returns the name of the variable to visit.
     #[inline]
-    fn var_name(&self) -> VarName<'a> {
-        self.varspec.name()
-    }
+    fn var_name(&self) -> VarName<'a> { unreachable!() 
+
+}
 
     #[inline]
-    fn purpose(&self) -> VisitPurpose {
-        VisitPurpose::Expand
-    }
+    fn purpose(&self) -> VisitPurpose { unreachable!() 
+
+}
 
     /// Visits an undefined variable, i.e. indicates that the requested variable is unavailable.
     #[inline]
-    fn visit_undefined(self) -> Self::Result {
-        Ok(VisitDoneToken::new(self))
-    }
+    fn visit_undefined(self) -> Self::Result { unreachable!() 
+
+}
 
     /// Visits a string variable.
     #[inline]
-    fn visit_string<T: fmt::Display>(self, v: T) -> Self::Result {
-        let oppr = OpProps::from_op(self.op);
+    fn visit_string<T: fmt::Display>(self, v: T) -> Self::Result { unreachable!() 
 
-        if mem::replace(self.is_first_varspec, false) {
-            self.writer.write_str(oppr.first)?;
-        } else {
-            self.writer.write_str(oppr.sep)?;
-        }
-        let mut writer = if oppr.named {
-            self.writer.write_str(self.varspec.name().as_str())?;
-            PrefixOnceWriter::with_prefix(self.writer, "=")
-        } else {
-            PrefixOnceWriter::new(self.writer)
-        };
 
-        let max_len = match self.varspec.modifier() {
-            Modifier::None | Modifier::Explode => None,
-            Modifier::MaxLen(max_len) => Some(max_len),
-        };
-        escape_write_with_maxlen::<S, T, W>(&mut writer, v, oppr.allow_reserved, max_len)?;
-        if writer.has_unwritten_prefix() {
-            self.writer.write_str(oppr.ifemp)?;
-        }
-        Ok(VisitDoneToken::new(self))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Visits a list variable.
     #[inline]
-    fn visit_list(self) -> Self::ListVisitor {
-        let oppr = OpProps::from_op(self.op);
-        ListValueVisitor {
-            visitor: self,
-            num_elems: 0,
-            oppr,
-        }
-    }
+    fn visit_list(self) -> Self::ListVisitor { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Visits an associative array variable.
     #[inline]
-    fn visit_assoc(self) -> Self::AssocVisitor {
-        let oppr = OpProps::from_op(self.op);
-        AssocValueVisitor {
-            visitor: self,
-            num_elems: 0,
-            oppr,
-        }
-    }
+    fn visit_assoc(self) -> Self::AssocVisitor { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Visitor to retrieve value of a list variable.
@@ -761,52 +761,52 @@ struct ListValueVisitor<'a, S, W> {
 
 impl<S: Spec, W: fmt::Write> ListValueVisitor<'_, S, W> {
     /// Visits an item.
-    fn visit_item_impl<T: fmt::Display>(&mut self, item: T) -> fmt::Result {
-        let modifier = self.visitor.varspec.modifier();
-        let is_explode = match modifier {
-            Modifier::MaxLen(_) => panic!(
-                "value type changed since `UriTemplateStr::expand()`: \
-                 prefix modifier is not applicable to a list"
-            ),
-            Modifier::None => false,
-            Modifier::Explode => true,
-        };
+    fn visit_item_impl<T: fmt::Display>(&mut self, item: T) -> fmt::Result { unreachable!() 
 
-        // Write prefix for each variable.
-        if self.num_elems == 0 {
-            if mem::replace(self.visitor.is_first_varspec, false) {
-                self.visitor.writer.write_str(self.oppr.first)?;
-            } else {
-                self.visitor.writer.write_str(self.oppr.sep)?;
-            }
-            if self.oppr.named {
-                self.visitor
-                    .writer
-                    .write_str(self.visitor.varspec.name().as_str())?;
-                self.visitor.writer.write_char('=')?;
-            }
-        } else {
-            // Write prefix for the non-first item.
-            match (self.oppr.named, is_explode) {
-                (_, false) => self.visitor.writer.write_char(',')?,
-                (false, true) => self.visitor.writer.write_str(self.oppr.sep)?,
-                (true, true) => {
-                    self.visitor.writer.write_str(self.oppr.sep)?;
-                    escape_write::<S, _, _>(
-                        self.visitor.writer,
-                        self.visitor.varspec.name().as_str(),
-                        self.oppr.allow_reserved,
-                    )?;
-                    self.visitor.writer.write_char('=')?;
-                }
-            }
-        }
 
-        escape_write::<S, _, _>(self.visitor.writer, item, self.oppr.allow_reserved)?;
 
-        self.num_elems += 1;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for ListValueVisitor<'_, S, W> {}
@@ -816,18 +816,18 @@ impl<'a, S: Spec, W: fmt::Write> ListVisitor for ListValueVisitor<'a, S, W> {
 
     /// Visits an item.
     #[inline]
-    fn visit_item<T: fmt::Display>(&mut self, item: T) -> ControlFlow<Self::Result> {
-        match self.visit_item_impl(item) {
-            Ok(_) => ControlFlow::Continue(()),
-            Err(e) => ControlFlow::Break(Err(e)),
-        }
-    }
+    fn visit_item<T: fmt::Display>(&mut self, item: T) -> ControlFlow<Self::Result> { unreachable!() 
+
+
+
+
+}
 
     /// Finishes visiting the list.
     #[inline]
-    fn finish(self) -> Self::Result {
-        Ok(VisitDoneToken::new(self.visitor))
-    }
+    fn finish(self) -> Self::Result { unreachable!() 
+
+}
 }
 
 /// Visitor to retrieve entries of an associative array variable.
@@ -856,65 +856,65 @@ impl<S: Spec, W: fmt::Write> AssocValueVisitor<'_, S, W> {
         &mut self,
         key: K,
         value: V,
-    ) -> fmt::Result {
-        let modifier = self.visitor.varspec.modifier();
-        let is_explode = match modifier {
-            Modifier::MaxLen(_) => panic!(
-                "value type changed since `UriTemplateStr::expand()`: \
-                 prefix modifier is not applicable to an associative array"
-            ),
-            Modifier::None => false,
-            Modifier::Explode => true,
-        };
+    ) -> fmt::Result { unreachable!() 
 
-        // Write prefix for each variable.
-        if self.num_elems == 0 {
-            if mem::replace(self.visitor.is_first_varspec, false) {
-                self.visitor.writer.write_str(self.oppr.first)?;
-            } else {
-                self.visitor.writer.write_str(self.oppr.sep)?;
-            }
-            if is_explode {
-                escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
-                self.visitor.writer.write_char('=')?;
-            } else {
-                if self.oppr.named {
-                    escape_write::<S, _, _>(
-                        self.visitor.writer,
-                        self.visitor.varspec.name().as_str(),
-                        self.oppr.allow_reserved,
-                    )?;
-                    self.visitor.writer.write_char('=')?;
-                }
-                escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
-                self.visitor.writer.write_char(',')?;
-            }
-        } else {
-            // Write prefix for the non-first item.
-            match (self.oppr.named, is_explode) {
-                (_, false) => {
-                    self.visitor.writer.write_char(',')?;
-                    escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
-                    self.visitor.writer.write_char(',')?;
-                }
-                (false, true) => {
-                    self.visitor.writer.write_str(self.oppr.sep)?;
-                    escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
-                    self.visitor.writer.write_char('=')?;
-                }
-                (true, true) => {
-                    self.visitor.writer.write_str(self.oppr.sep)?;
-                    escape_write::<S, _, _>(self.visitor.writer, key, self.oppr.allow_reserved)?;
-                    self.visitor.writer.write_char('=')?;
-                }
-            }
-        }
 
-        escape_write::<S, _, _>(self.visitor.writer, value, self.oppr.allow_reserved)?;
 
-        self.num_elems += 1;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Spec, W: fmt::Write> VisitorSealed for AssocValueVisitor<'_, S, W> {}
@@ -928,18 +928,18 @@ impl<'a, S: Spec, W: fmt::Write> AssocVisitor for AssocValueVisitor<'a, S, W> {
         &mut self,
         key: K,
         value: V,
-    ) -> ControlFlow<Self::Result> {
-        match self.visit_entry_impl(key, value) {
-            Ok(_) => ControlFlow::Continue(()),
-            Err(e) => ControlFlow::Break(Err(e)),
-        }
-    }
+    ) -> ControlFlow<Self::Result> { unreachable!() 
+
+
+
+
+}
 
     /// Finishes visiting the associative array.
     #[inline]
-    fn finish(self) -> Self::Result {
-        Ok(VisitDoneToken::new(self.visitor))
-    }
+    fn finish(self) -> Self::Result { unreachable!() 
+
+}
 }
 
 /// Visitor to retrieve effective type of a variable.
@@ -952,9 +952,9 @@ impl<'a> TypeVisitor<'a> {
     /// Creates a new type visitor.
     #[inline]
     #[must_use]
-    fn new(var_name: VarName<'a>) -> Self {
-        Self { var_name }
-    }
+    fn new(var_name: VarName<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl VisitorSealed for TypeVisitor<'_> {}
@@ -965,29 +965,29 @@ impl<'a> Visitor for TypeVisitor<'a> {
     type AssocVisitor = AssocTypeVisitor;
 
     #[inline]
-    fn var_name(&self) -> VarName<'a> {
-        self.var_name
-    }
+    fn var_name(&self) -> VarName<'a> { unreachable!() 
+
+}
     #[inline]
-    fn purpose(&self) -> VisitPurpose {
-        VisitPurpose::Typecheck
-    }
+    fn purpose(&self) -> VisitPurpose { unreachable!() 
+
+}
     #[inline]
-    fn visit_undefined(self) -> Self::Result {
-        ValueType::undefined()
-    }
+    fn visit_undefined(self) -> Self::Result { unreachable!() 
+
+}
     #[inline]
-    fn visit_string<T: fmt::Display>(self, _: T) -> Self::Result {
-        ValueType::string()
-    }
+    fn visit_string<T: fmt::Display>(self, _: T) -> Self::Result { unreachable!() 
+
+}
     #[inline]
-    fn visit_list(self) -> Self::ListVisitor {
-        ListTypeVisitor
-    }
+    fn visit_list(self) -> Self::ListVisitor { unreachable!() 
+
+}
     #[inline]
-    fn visit_assoc(self) -> Self::AssocVisitor {
-        AssocTypeVisitor
-    }
+    fn visit_assoc(self) -> Self::AssocVisitor { unreachable!() 
+
+}
 }
 
 /// Visitor to retrieve effective type of a list variable.
@@ -1000,15 +1000,15 @@ impl ListVisitor for ListTypeVisitor {
 
     /// Visits an item.
     #[inline]
-    fn visit_item<T: fmt::Display>(&mut self, _item: T) -> ControlFlow<Self::Result> {
-        ControlFlow::Break(ValueType::nonempty_list())
-    }
+    fn visit_item<T: fmt::Display>(&mut self, _item: T) -> ControlFlow<Self::Result> { unreachable!() 
+
+}
 
     /// Finishes visiting the list.
     #[inline]
-    fn finish(self) -> Self::Result {
-        ValueType::empty_list()
-    }
+    fn finish(self) -> Self::Result { unreachable!() 
+
+}
 }
 
 /// Visitor to retrieve effective type of an associative array variable.
@@ -1025,13 +1025,13 @@ impl AssocVisitor for AssocTypeVisitor {
         &mut self,
         _key: K,
         _value: V,
-    ) -> ControlFlow<Self::Result> {
-        ControlFlow::Break(ValueType::nonempty_assoc())
-    }
+    ) -> ControlFlow<Self::Result> { unreachable!() 
+
+}
 
     /// Finishes visiting the list.
     #[inline]
-    fn finish(self) -> Self::Result {
-        ValueType::empty_assoc()
-    }
+    fn finish(self) -> Self::Result { unreachable!() 
+
+}
 }

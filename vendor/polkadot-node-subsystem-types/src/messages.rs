@@ -246,25 +246,25 @@ pub enum PvfExecKind {
 
 impl PvfExecKind {
 	/// Converts priority level to &str
-	pub fn as_str(&self) -> &str {
-		match *self {
-			Self::Dispute => "dispute",
-			Self::Approval => "approval",
-			Self::BackingSystemParas(_) => "backing_system_paras",
-			Self::Backing(_) => "backing",
-		}
-	}
+	pub fn as_str(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<PvfExecKind> for RuntimePvfExecKind {
-	fn from(exec: PvfExecKind) -> Self {
-		match exec {
-			PvfExecKind::Dispute => RuntimePvfExecKind::Approval,
-			PvfExecKind::Approval => RuntimePvfExecKind::Approval,
-			PvfExecKind::BackingSystemParas(_) => RuntimePvfExecKind::Backing,
-			PvfExecKind::Backing(_) => RuntimePvfExecKind::Backing,
-		}
-	}
+	fn from(exec: PvfExecKind) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A fully built segment entry.
@@ -357,9 +357,9 @@ pub enum CollatorProtocolMessage {
 }
 
 impl Default for CollatorProtocolMessage {
-	fn default() -> Self {
-		Self::CollateOn(Default::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Messages received by the dispute coordinator subsystem.
@@ -1157,70 +1157,70 @@ pub enum ApprovalVotingParallelMessage {
 impl TryFrom<ApprovalVotingParallelMessage> for ApprovalVotingMessage {
 	type Error = ();
 
-	fn try_from(msg: ApprovalVotingParallelMessage) -> Result<Self, Self::Error> {
-		match msg {
-			ApprovalVotingParallelMessage::ApprovedAncestor(hash, number, tx) => {
-				Ok(ApprovalVotingMessage::ApprovedAncestor(hash, number, tx))
-			},
-			ApprovalVotingParallelMessage::GetApprovalSignaturesForCandidate(candidate, tx) => {
-				Ok(ApprovalVotingMessage::GetApprovalSignaturesForCandidate(candidate, tx))
-			},
-			_ => Err(()),
-		}
-	}
+	fn try_from(msg: ApprovalVotingParallelMessage) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<ApprovalVotingParallelMessage> for ApprovalDistributionMessage {
 	type Error = ();
 
-	fn try_from(msg: ApprovalVotingParallelMessage) -> Result<Self, Self::Error> {
-		match msg {
-			ApprovalVotingParallelMessage::NewBlocks(blocks) => {
-				Ok(ApprovalDistributionMessage::NewBlocks(blocks))
-			},
-			ApprovalVotingParallelMessage::DistributeAssignment(assignment, claimed_cores) => {
-				Ok(ApprovalDistributionMessage::DistributeAssignment(assignment, claimed_cores))
-			},
-			ApprovalVotingParallelMessage::DistributeApproval(vote) => {
-				Ok(ApprovalDistributionMessage::DistributeApproval(vote))
-			},
-			ApprovalVotingParallelMessage::NetworkBridgeUpdate(msg) => {
-				Ok(ApprovalDistributionMessage::NetworkBridgeUpdate(msg))
-			},
-			ApprovalVotingParallelMessage::GetApprovalSignatures(candidate_indicies, tx) => {
-				Ok(ApprovalDistributionMessage::GetApprovalSignatures(candidate_indicies, tx))
-			},
-			ApprovalVotingParallelMessage::ApprovalCheckingLagUpdate(lag) => {
-				Ok(ApprovalDistributionMessage::ApprovalCheckingLagUpdate(lag))
-			},
-			_ => Err(()),
-		}
-	}
+	fn try_from(msg: ApprovalVotingParallelMessage) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<ApprovalDistributionMessage> for ApprovalVotingParallelMessage {
-	fn from(msg: ApprovalDistributionMessage) -> Self {
-		match msg {
-			ApprovalDistributionMessage::NewBlocks(blocks) => {
-				ApprovalVotingParallelMessage::NewBlocks(blocks)
-			},
-			ApprovalDistributionMessage::DistributeAssignment(cert, bitfield) => {
-				ApprovalVotingParallelMessage::DistributeAssignment(cert, bitfield)
-			},
-			ApprovalDistributionMessage::DistributeApproval(vote) => {
-				ApprovalVotingParallelMessage::DistributeApproval(vote)
-			},
-			ApprovalDistributionMessage::NetworkBridgeUpdate(msg) => {
-				ApprovalVotingParallelMessage::NetworkBridgeUpdate(msg)
-			},
-			ApprovalDistributionMessage::GetApprovalSignatures(candidate_indicies, tx) => {
-				ApprovalVotingParallelMessage::GetApprovalSignatures(candidate_indicies, tx)
-			},
-			ApprovalDistributionMessage::ApprovalCheckingLagUpdate(lag) => {
-				ApprovalVotingParallelMessage::ApprovalCheckingLagUpdate(lag)
-			},
-		}
-	}
+	fn from(msg: ApprovalDistributionMessage) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Response type to `ApprovalVotingMessage::ApprovedAncestor`.
@@ -1253,24 +1253,24 @@ impl CheckedIndirectAssignment {
 		assignment: IndirectAssignmentCertV2,
 		claimed_candidate_indices: CandidateBitfield,
 		tranche: DelayTranche,
-	) -> Self {
-		Self { assignment, candidate_indices: claimed_candidate_indices, tranche }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Returns the indirect assignment.
-	pub fn assignment(&self) -> &IndirectAssignmentCertV2 {
-		&self.assignment
-	}
+	pub fn assignment(&self) -> &IndirectAssignmentCertV2 { unreachable!() 
+
+}
 
 	/// Returns the candidate bitfield claimed by the assignment.
-	pub fn candidate_indices(&self) -> &CandidateBitfield {
-		&self.candidate_indices
-	}
+	pub fn candidate_indices(&self) -> &CandidateBitfield { unreachable!() 
+
+}
 
 	/// Returns the tranche this assignment is claimed at.
-	pub fn tranche(&self) -> DelayTranche {
-		self.tranche
-	}
+	pub fn tranche(&self) -> DelayTranche { unreachable!() 
+
+}
 }
 
 /// A checked indirect signed approval vote.
@@ -1282,9 +1282,9 @@ pub struct CheckedIndirectSignedApprovalVote(IndirectSignedApprovalVoteV2);
 
 impl CheckedIndirectSignedApprovalVote {
 	/// Builds a checked vote from a vote that was checked to be valid and correctly signed.
-	pub fn from_checked(vote: IndirectSignedApprovalVoteV2) -> Self {
-		Self(vote)
-	}
+	pub fn from_checked(vote: IndirectSignedApprovalVoteV2) -> Self { unreachable!() 
+
+}
 }
 
 /// Message to the Approval Voting subsystem.
@@ -1400,86 +1400,86 @@ pub enum HypotheticalCandidate {
 
 impl HypotheticalCandidate {
 	/// Get the `CandidateHash` of the hypothetical candidate.
-	pub fn candidate_hash(&self) -> CandidateHash {
-		match *self {
-			HypotheticalCandidate::Complete { candidate_hash, .. } => candidate_hash,
-			HypotheticalCandidate::Incomplete { candidate_hash, .. } => candidate_hash,
-		}
-	}
+	pub fn candidate_hash(&self) -> CandidateHash { unreachable!() 
+
+
+
+
+}
 
 	/// Get the `ParaId` of the hypothetical candidate.
-	pub fn candidate_para(&self) -> ParaId {
-		match *self {
-			HypotheticalCandidate::Complete { ref receipt, .. } => receipt.descriptor.para_id(),
-			HypotheticalCandidate::Incomplete { candidate_para, .. } => candidate_para,
-		}
-	}
+	pub fn candidate_para(&self) -> ParaId { unreachable!() 
+
+
+
+
+}
 
 	/// Get parent head data hash of the hypothetical candidate.
-	pub fn parent_head_data_hash(&self) -> Hash {
-		match *self {
-			HypotheticalCandidate::Complete { ref persisted_validation_data, .. } => {
-				persisted_validation_data.parent_head.hash()
-			},
-			HypotheticalCandidate::Incomplete { parent_head_data_hash, .. } => {
-				parent_head_data_hash
-			},
-		}
-	}
+	pub fn parent_head_data_hash(&self) -> Hash { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Get candidate's scheduling parent.
 	///
 	/// For `Complete` candidates, this is the scheduling parent from the descriptor
 	/// (which equals relay_parent for V1/V2 descriptors).
 	/// For `Incomplete` candidates, this is the claimed scheduling parent.
-	pub fn scheduling_parent(&self) -> Hash {
-		match *self {
-			HypotheticalCandidate::Complete { ref receipt, .. } => {
-				receipt.descriptor.scheduling_parent()
-			},
-			HypotheticalCandidate::Incomplete { candidate_scheduling_parent, .. } => {
-				candidate_scheduling_parent
-			},
-		}
-	}
+	pub fn scheduling_parent(&self) -> Hash { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Get the output head data hash, if the candidate is complete.
-	pub fn output_head_data_hash(&self) -> Option<Hash> {
-		match *self {
-			HypotheticalCandidate::Complete { ref receipt, .. } => {
-				Some(receipt.descriptor.para_head())
-			},
-			HypotheticalCandidate::Incomplete { .. } => None,
-		}
-	}
+	pub fn output_head_data_hash(&self) -> Option<Hash> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Get the candidate commitments, if the candidate is complete.
-	pub fn commitments(&self) -> Option<&CandidateCommitments> {
-		match *self {
-			HypotheticalCandidate::Complete { ref receipt, .. } => Some(&receipt.commitments),
-			HypotheticalCandidate::Incomplete { .. } => None,
-		}
-	}
+	pub fn commitments(&self) -> Option<&CandidateCommitments> { unreachable!() 
+
+
+
+
+}
 
 	/// Get the persisted validation data, if the candidate is complete.
-	pub fn persisted_validation_data(&self) -> Option<&PersistedValidationData> {
-		match *self {
-			HypotheticalCandidate::Complete { ref persisted_validation_data, .. } => {
-				Some(persisted_validation_data)
-			},
-			HypotheticalCandidate::Incomplete { .. } => None,
-		}
-	}
+	pub fn persisted_validation_data(&self) -> Option<&PersistedValidationData> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Get the validation code hash, if the candidate is complete.
-	pub fn validation_code_hash(&self) -> Option<ValidationCodeHash> {
-		match *self {
-			HypotheticalCandidate::Complete { ref receipt, .. } => {
-				Some(receipt.descriptor.validation_code_hash())
-			},
-			HypotheticalCandidate::Incomplete { .. } => None,
-		}
-	}
+	pub fn validation_code_hash(&self) -> Option<ValidationCodeHash> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Request specifying which candidates are either already included
@@ -1524,12 +1524,12 @@ pub enum ParentHeadData {
 
 impl ParentHeadData {
 	/// Return the hash of the parent head-data.
-	pub fn hash(&self) -> Hash {
-		match self {
-			ParentHeadData::OnlyHash(hash) => *hash,
-			ParentHeadData::WithData { hash, .. } => *hash,
-		}
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+
+
+
+}
 }
 
 /// Indicates the relay-parents whose fragment chain a candidate

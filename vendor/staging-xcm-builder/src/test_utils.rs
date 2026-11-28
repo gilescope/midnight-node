@@ -44,58 +44,58 @@ impl VersionChangeNotifier for TestSubscriptionService {
 		query_id: QueryId,
 		max_weight: Weight,
 		_context: &XcmContext,
-	) -> XcmResult {
-		let mut r = SubscriptionRequests::get();
-		r.push((location.clone(), Some((query_id, max_weight))));
-		SubscriptionRequests::set(r);
-		Ok(())
-	}
-	fn stop(location: &Location, _context: &XcmContext) -> XcmResult {
-		let mut r = SubscriptionRequests::get();
-		r.retain(|(l, _q)| l != location);
-		r.push((location.clone(), None));
-		SubscriptionRequests::set(r);
-		Ok(())
-	}
-	fn is_subscribed(location: &Location) -> bool {
-		let r = SubscriptionRequests::get();
-		r.iter().any(|(l, q)| l == location && q.is_some())
-	}
+	) -> XcmResult { unreachable!() 
+
+
+
+
+}
+	fn stop(location: &Location, _context: &XcmContext) -> XcmResult { unreachable!() 
+
+
+
+
+
+}
+	fn is_subscribed(location: &Location) -> bool { unreachable!() 
+
+
+}
 }
 
 pub struct TestHolding(AssetsInHolding);
 impl Clone for TestHolding {
-	fn clone(&self) -> Self {
-		TestHolding(AssetsInHolding {
-			fungible: self
-				.0
-				.fungible
-				.iter()
-				.map(|(id, accounting)| (id.clone(), accounting.unsafe_clone()))
-				.collect(),
-			non_fungible: self.0.non_fungible.clone(),
-		})
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for TestHolding {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		f.debug_struct("TestHolding")
-			.field("fungible_assets", &self.0.fungible_assets_iter().collect::<Vec<_>>())
-			.field("non_fungible_assets", &self.0.non_fungible_assets_iter().collect::<Vec<_>>())
-			.finish()
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq for TestHolding {
-	fn eq(&self, other: &Self) -> bool {
-		let self_fungible: Vec<_> = self.0.fungible_assets_iter().collect();
-		let other_fungible: Vec<_> = other.0.fungible_assets_iter().collect();
-		let self_non_fungible: Vec<_> = self.0.non_fungible_assets_iter().collect();
-		let other_non_fungible: Vec<_> = other.0.non_fungible_assets_iter().collect();
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-		self_fungible == other_fungible && self_non_fungible == other_non_fungible
-	}
+
+
+
+
+
+}
 }
 
 parameter_types! {
@@ -105,12 +105,12 @@ parameter_types! {
 pub struct TestAssetTrap();
 
 impl DropAssets for TestAssetTrap {
-	fn drop_assets(origin: &Location, assets: AssetsInHolding, _context: &XcmContext) -> Weight {
-		let mut t: Vec<(Location, TestHolding)> = TrappedAssets::get();
-		t.push((origin.clone(), TestHolding(assets)));
-		TrappedAssets::set(t);
-		Weight::from_parts(5, 5)
-	}
+	fn drop_assets(origin: &Location, assets: AssetsInHolding, _context: &XcmContext) -> Weight { unreachable!() 
+
+
+
+
+}
 }
 
 impl ClaimAssets for TestAssetTrap {
@@ -119,21 +119,21 @@ impl ClaimAssets for TestAssetTrap {
 		ticket: &Location,
 		what: &Assets,
 		_context: &XcmContext,
-	) -> Option<AssetsInHolding> {
-		let mut t: Vec<(Location, TestHolding)> = TrappedAssets::get();
-		if let (0, [GeneralIndex(i)]) = ticket.unpack() {
-			if let Some((l, a)) = t.get(*i as usize) {
-				for asset in what.inner() {
-					if l == origin && a.0.contains_asset(asset) {
-						let (_, claimed) = t.swap_remove(*i as usize);
-						TrappedAssets::set(t);
-						return Some(claimed.0);
-					}
-				}
-			}
-		}
-		None
-	}
+	) -> Option<AssetsInHolding> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct TestAssetExchanger;
@@ -144,43 +144,43 @@ impl AssetExchange for TestAssetExchanger {
 		_give: AssetsInHolding,
 		_want: &Assets,
 		_maximal: bool,
-	) -> Result<AssetsInHolding, AssetsInHolding> {
-		Ok(AssetsInHolding::new())
-	}
+	) -> Result<AssetsInHolding, AssetsInHolding> { unreachable!() 
 
-	fn quote_exchange_price(give: &Assets, _want: &Assets, _maximal: bool) -> Option<Assets> {
-		Some(give.clone())
-	}
+}
+
+	fn quote_exchange_price(give: &Assets, _want: &Assets, _maximal: bool) -> Option<Assets> { unreachable!() 
+
+}
 }
 
 pub struct TestPalletsInfo;
 impl PalletsInfoAccess for TestPalletsInfo {
-	fn count() -> usize {
-		2
-	}
-	fn infos() -> Vec<PalletInfoData> {
-		vec![
-			PalletInfoData {
-				index: 0,
-				name: "System",
-				module_name: "pallet_system",
-				crate_version: CrateVersion { major: 1, minor: 10, patch: 1 },
-			},
-			PalletInfoData {
-				index: 1,
-				name: "Balances",
-				module_name: "pallet_balances",
-				crate_version: CrateVersion { major: 1, minor: 42, patch: 69 },
-			},
-		]
-	}
+	fn count() -> usize { unreachable!() 
+
+}
+	fn infos() -> Vec<PalletInfoData> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct TestUniversalAliases;
 impl Contains<(Location, Junction)> for TestUniversalAliases {
-	fn contains(aliases: &(Location, Junction)) -> bool {
-		&aliases.0 == &Here.into_location() && &aliases.1 == &GlobalConsensus(ByGenesis([0; 32]))
-	}
+	fn contains(aliases: &(Location, Junction)) -> bool { unreachable!() 
+
+}
 }
 
 parameter_types! {
@@ -189,33 +189,33 @@ parameter_types! {
 
 pub struct TestLockTicket(Location, Asset);
 impl Enact for TestLockTicket {
-	fn enact(self) -> Result<(), LockError> {
-		let mut locked_assets = LockedAssets::get();
-		locked_assets.push((self.0, self.1));
-		LockedAssets::set(locked_assets);
-		Ok(())
-	}
+	fn enact(self) -> Result<(), LockError> { unreachable!() 
+
+
+
+
+}
 }
 pub struct TestUnlockTicket(Location, Asset);
 impl Enact for TestUnlockTicket {
-	fn enact(self) -> Result<(), LockError> {
-		let mut locked_assets = LockedAssets::get();
-		if let Some((idx, _)) = locked_assets
-			.iter()
-			.enumerate()
-			.find(|(_, (origin, asset))| origin == &self.0 && asset == &self.1)
-		{
-			locked_assets.remove(idx);
-		}
-		LockedAssets::set(locked_assets);
-		Ok(())
-	}
+	fn enact(self) -> Result<(), LockError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 pub struct TestReduceTicket;
 impl Enact for TestReduceTicket {
-	fn enact(self) -> Result<(), LockError> {
-		Ok(())
-	}
+	fn enact(self) -> Result<(), LockError> { unreachable!() 
+
+}
 }
 
 pub struct TestAssetLocker;
@@ -228,31 +228,31 @@ impl AssetLock for TestAssetLocker {
 		unlocker: Location,
 		asset: Asset,
 		_owner: Location,
-	) -> Result<TestLockTicket, LockError> {
-		Ok(TestLockTicket(unlocker, asset))
-	}
+	) -> Result<TestLockTicket, LockError> { unreachable!() 
+
+}
 
 	fn prepare_unlock(
 		unlocker: Location,
 		asset: Asset,
 		_owner: Location,
-	) -> Result<TestUnlockTicket, LockError> {
-		Ok(TestUnlockTicket(unlocker, asset))
-	}
+	) -> Result<TestUnlockTicket, LockError> { unreachable!() 
+
+}
 
 	fn note_unlockable(
 		_locker: Location,
 		_asset: Asset,
 		_owner: Location,
-	) -> Result<(), LockError> {
-		Ok(())
-	}
+	) -> Result<(), LockError> { unreachable!() 
+
+}
 
 	fn prepare_reduce_unlockable(
 		_locker: Location,
 		_asset: Asset,
 		_owner: Location,
-	) -> Result<TestReduceTicket, LockError> {
-		Ok(TestReduceTicket)
-	}
+	) -> Result<TestReduceTicket, LockError> { unreachable!() 
+
+}
 }

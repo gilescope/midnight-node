@@ -163,9 +163,9 @@ impl<S: Span> Report<'_, S> {
         &self,
         cache: C,
         w: W,
-    ) -> io::Result<()> {
-        self.write_for_stream(cache, w, StreamType::Stdout)
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Write this diagnostic to an implementor of [`Write`], assuming that the output is ultimately going to be printed
     /// to the given output stream (`stdout` or `stderr`).

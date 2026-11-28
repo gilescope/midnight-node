@@ -70,16 +70,16 @@ where
         x: &Assigned,
         y: &Assigned,
         n: usize,
-    ) -> Result<Assigned, Error> {
-        let x_bits = self.assigned_to_le_bits(layouter, x, Some(n), true)?;
-        let y_bits = self.assigned_to_le_bits(layouter, y, Some(n), true)?;
-        let res_bits = x_bits
-            .into_iter()
-            .zip(y_bits.into_iter())
-            .map(|(bx, by)| self.and(layouter, &[bx, by]))
-            .collect::<Result<Vec<_>, Error>>()?;
-        self.assigned_from_le_bits(layouter, &res_bits)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Bitwise disjunction of the given assigned elements, interpreted as
     /// binary bit-strings of length `n`.
@@ -104,16 +104,16 @@ where
         x: &Assigned,
         y: &Assigned,
         n: usize,
-    ) -> Result<Assigned, Error> {
-        let x_bits = self.assigned_to_le_bits(layouter, x, Some(n), true)?;
-        let y_bits = self.assigned_to_le_bits(layouter, y, Some(n), true)?;
-        let res_bits = x_bits
-            .into_iter()
-            .zip(y_bits.into_iter())
-            .map(|(bx, by)| self.or(layouter, &[bx, by]))
-            .collect::<Result<Vec<_>, Error>>()?;
-        self.assigned_from_le_bits(layouter, &res_bits)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Bitwise exclusive-or of the given assigned elements, interpreted as
     /// binary bit-strings of length `n`.
@@ -138,16 +138,16 @@ where
         x: &Assigned,
         y: &Assigned,
         n: usize,
-    ) -> Result<Assigned, Error> {
-        let x_bits = self.assigned_to_le_bits(layouter, x, Some(n), true)?;
-        let y_bits = self.assigned_to_le_bits(layouter, y, Some(n), true)?;
-        let res_bits = x_bits
-            .into_iter()
-            .zip(y_bits.into_iter())
-            .map(|(bx, by)| self.xor(layouter, &[bx, by]))
-            .collect::<Result<Vec<_>, Error>>()?;
-        self.assigned_from_le_bits(layouter, &res_bits)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Bitwise negation of the given assigned element, interpreted as a
     /// binary bit-string of length `n`.
@@ -170,15 +170,15 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         n: usize,
-    ) -> Result<Assigned, Error> {
-        // Simply return `2^n - 1 - x` after having verified that `x in [0, 2^n)`.
-        self.assert_lower_than_fixed(layouter, x, &(BigUint::one() << n))?;
-        self.linear_combination(
-            layouter,
-            &[(-Assigned::inner_one(), x.clone())],
-            Assigned::Element::from(2).pow([n as u64]) - Assigned::inner_one(),
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -46,9 +46,9 @@ impl<'scale, 'resolver, R: TypeResolver> Array<'scale, 'resolver, R> {
         Ok(())
     }
     /// The bytes representing this array and anything following it.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes that have not yet been decoded in this array and anything following
     /// it.
     pub fn bytes_from_undecoded(&self) -> &'scale [u8] {
@@ -59,9 +59,9 @@ impl<'scale, 'resolver, R: TypeResolver> Array<'scale, 'resolver, R> {
         self.remaining
     }
     /// Are there any un-decoded items remaining in this array.
-    pub fn is_empty(&self) -> bool {
-        self.remaining == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
     /// Decode an item from the array by providing a visitor to handle it.
     pub fn decode_item<V: Visitor<TypeResolver = R>>(
         &mut self,
@@ -84,21 +84,21 @@ impl<'scale, 'resolver, R: TypeResolver> Array<'scale, 'resolver, R> {
 // Iterating returns a representation of each field in the tuple type.
 impl<'scale, 'resolver, R: TypeResolver> Iterator for Array<'scale, 'resolver, R> {
     type Item = Result<ArrayItem<'scale, 'resolver, R>, DecodeError>;
-    fn next(&mut self) -> Option<Self::Item> {
-        // Record details we need before we decode and skip over the thing:
-        let num_bytes_before = self.item_bytes.len();
-        let item_bytes = self.item_bytes;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        if let Err(e) = self.decode_item(IgnoreVisitor::<R>::new())? {
-            return Some(Err(e));
-        };
 
-        // How many bytes did we skip over? What bytes represent the thing we decoded?
-        let num_bytes_after = self.item_bytes.len();
-        let res_bytes = &item_bytes[..num_bytes_before - num_bytes_after];
 
-        Some(Ok(ArrayItem { bytes: res_bytes, type_id: self.type_id.clone(), types: self.types }))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single item in the array.
@@ -115,36 +115,36 @@ where
 {
 }
 impl<'scale, 'resolver, R: TypeResolver> Clone for ArrayItem<'scale, 'resolver, R> {
-    fn clone(&self) -> Self {
-        ArrayItem { bytes: self.bytes, types: self.types, type_id: self.type_id.clone() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'scale, 'resolver, R: TypeResolver> ArrayItem<'scale, 'resolver, R> {
     /// The bytes associated with this item.
-    pub fn bytes(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The type ID associated with this item.
-    pub fn type_id(&self) -> &R::TypeId {
-        &self.type_id
-    }
+    pub fn type_id(&self) -> &R::TypeId { unreachable!() 
+
+}
     /// Decode this item using a visitor.
     pub fn decode_with_visitor<V: Visitor<TypeResolver = R>>(
         &self,
         visitor: V,
-    ) -> Result<V::Value<'scale, 'resolver>, V::Error> {
-        crate::visitor::decode_with_visitor(
-            &mut &*self.bytes,
-            self.type_id.clone(),
-            self.types,
-            visitor,
-        )
-    }
+    ) -> Result<V::Value<'scale, 'resolver>, V::Error> { unreachable!() 
+
+
+
+
+
+
+}
     /// Decode this item into a specific type via [`DecodeAsType`].
-    pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> {
-        T::decode_as_type(&mut &*self.bytes, self.type_id.clone(), self.types)
-    }
+    pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> { unreachable!() 
+
+}
 }
 
 impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'scale, 'resolver, R>
@@ -163,7 +163,7 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        (*self).decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }

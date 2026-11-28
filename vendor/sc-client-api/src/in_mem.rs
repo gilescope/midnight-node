@@ -62,42 +62,42 @@ impl<B: BlockT> StoredBlock<B> {
 		header: B::Header,
 		body: Option<Vec<B::Extrinsic>>,
 		just: Option<Justifications>,
-	) -> Self {
-		match body {
-			Some(body) => StoredBlock::Full(B::new(header, body), just),
-			None => StoredBlock::Header(header, just),
-		}
-	}
+	) -> Self { unreachable!() 
 
-	fn header(&self) -> &B::Header {
-		match *self {
-			StoredBlock::Header(ref h, _) => h,
-			StoredBlock::Full(ref b, _) => b.header(),
-		}
-	}
 
-	fn justifications(&self) -> Option<&Justifications> {
-		match *self {
-			StoredBlock::Header(_, ref j) | StoredBlock::Full(_, ref j) => j.as_ref(),
-		}
-	}
 
-	fn extrinsics(&self) -> Option<&[B::Extrinsic]> {
-		match *self {
-			StoredBlock::Header(_, _) => None,
-			StoredBlock::Full(ref b, _) => Some(b.extrinsics()),
-		}
-	}
 
-	fn into_inner(self) -> (B::Header, Option<Vec<B::Extrinsic>>, Option<Justifications>) {
-		match self {
-			StoredBlock::Header(header, just) => (header, None, just),
-			StoredBlock::Full(block, just) => {
-				let (header, body) = block.deconstruct();
-				(header, Some(body), just)
-			},
-		}
-	}
+}
+
+	fn header(&self) -> &B::Header { unreachable!() 
+
+
+
+
+}
+
+	fn justifications(&self) -> Option<&Justifications> { unreachable!() 
+
+
+
+}
+
+	fn extrinsics(&self) -> Option<&[B::Extrinsic]> { unreachable!() 
+
+
+
+
+}
+
+	fn into_inner(self) -> (B::Header, Option<Vec<B::Extrinsic>>, Option<Justifications>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -121,36 +121,36 @@ pub struct Blockchain<Block: BlockT> {
 }
 
 impl<Block: BlockT> Default for Blockchain<Block> {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> Blockchain<Block> {
 	/// Get header hash of given block.
-	pub fn id(&self, id: BlockId<Block>) -> Option<Block::Hash> {
-		match id {
-			BlockId::Hash(h) => Some(h),
-			BlockId::Number(n) => self.storage.read().hashes.get(&n).cloned(),
-		}
-	}
+	pub fn id(&self, id: BlockId<Block>) -> Option<Block::Hash> { unreachable!() 
+
+
+
+
+}
 
 	/// Create new in-memory blockchain storage.
-	pub fn new() -> Blockchain<Block> {
-		let storage = Arc::new(RwLock::new(BlockchainStorage {
-			blocks: HashMap::new(),
-			hashes: HashMap::new(),
-			best_hash: Default::default(),
-			best_number: Zero::zero(),
-			finalized_hash: Default::default(),
-			finalized_number: Zero::zero(),
-			genesis_hash: Default::default(),
-			header_cht_roots: HashMap::new(),
-			leaves: LeafSet::new(),
-			aux: HashMap::new(),
-		}));
-		Blockchain { storage }
-	}
+	pub fn new() -> Blockchain<Block> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Insert a block header and associated data.
 	pub fn insert(
@@ -161,219 +161,219 @@ impl<Block: BlockT> Blockchain<Block> {
 		body: Option<Vec<<Block as BlockT>::Extrinsic>>,
 		new_state: NewBlockState,
 		register_as_leaf: bool,
-	) -> sp_blockchain::Result<()> {
-		let number = *header.number();
-		if new_state.is_best() {
-			self.apply_head(&header)?;
-		}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-		{
-			let mut storage = self.storage.write();
-			if register_as_leaf {
-				storage.leaves.import(hash, number, *header.parent_hash());
-			}
-			storage.blocks.insert(hash, StoredBlock::new(header, body, justifications));
 
-			if let NewBlockState::Final = new_state {
-				storage.finalized_hash = hash;
-				storage.finalized_number = number;
-			}
 
-			if number == Zero::zero() {
-				storage.genesis_hash = hash;
-			}
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get total number of blocks.
-	pub fn blocks_count(&self) -> usize {
-		self.storage.read().blocks.len()
-	}
+	pub fn blocks_count(&self) -> usize { unreachable!() 
+
+}
 
 	/// Compare this blockchain with another in-mem blockchain
-	pub fn equals_to(&self, other: &Self) -> bool {
-		// Check ptr equality first to avoid double read locks.
-		if ptr::eq(self, other) {
-			return true;
-		}
-		self.canon_equals_to(other) && self.storage.read().blocks == other.storage.read().blocks
-	}
+	pub fn equals_to(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Compare canonical chain to other canonical chain.
-	pub fn canon_equals_to(&self, other: &Self) -> bool {
-		// Check ptr equality first to avoid double read locks.
-		if ptr::eq(self, other) {
-			return true;
-		}
-		let this = self.storage.read();
-		let other = other.storage.read();
-		this.hashes == other.hashes &&
-			this.best_hash == other.best_hash &&
-			this.best_number == other.best_number &&
-			this.genesis_hash == other.genesis_hash
-	}
+	pub fn canon_equals_to(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Insert header CHT root.
-	pub fn insert_cht_root(&self, block: NumberFor<Block>, cht_root: Block::Hash) {
-		self.storage.write().header_cht_roots.insert(block, cht_root);
-	}
+	pub fn insert_cht_root(&self, block: NumberFor<Block>, cht_root: Block::Hash) { unreachable!() 
+
+}
 
 	/// Set an existing block as head.
-	pub fn set_head(&self, hash: Block::Hash) -> sp_blockchain::Result<()> {
-		let header = self
-			.header(hash)?
-			.ok_or_else(|| sp_blockchain::Error::UnknownBlock(format!("{}", hash)))?;
+	pub fn set_head(&self, hash: Block::Hash) -> sp_blockchain::Result<()> { unreachable!() 
 
-		self.apply_head(&header)
-	}
 
-	fn apply_head(&self, header: &<Block as BlockT>::Header) -> sp_blockchain::Result<()> {
-		let hash = header.hash();
-		let number = header.number();
 
-		// Note: this may lock storage, so it must happen before obtaining storage
-		// write lock.
-		let best_tree_route = {
-			let best_hash = self.storage.read().best_hash;
-			if &best_hash == header.parent_hash() {
-				None
-			} else {
-				let route = sp_blockchain::tree_route(self, best_hash, *header.parent_hash())?;
-				Some(route)
-			}
-		};
 
-		let mut storage = self.storage.write();
 
-		if let Some(tree_route) = best_tree_route {
-			// apply retraction and enaction when reorganizing up to parent hash
-			let enacted = tree_route.enacted();
+}
 
-			for entry in enacted {
-				storage.hashes.insert(entry.number, entry.hash);
-			}
+	fn apply_head(&self, header: &<Block as BlockT>::Header) -> sp_blockchain::Result<()> { unreachable!() 
 
-			for entry in tree_route.retracted().iter().skip(enacted.len()) {
-				storage.hashes.remove(&entry.number);
-			}
-		}
 
-		storage.best_hash = hash;
-		storage.best_number = *number;
-		storage.hashes.insert(*number, hash);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn finalize_header(
 		&self,
 		block: Block::Hash,
 		justification: Option<Justification>,
-	) -> sp_blockchain::Result<()> {
-		let mut storage = self.storage.write();
-		storage.finalized_hash = block;
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-		if justification.is_some() {
-			let block = storage
-				.blocks
-				.get_mut(&block)
-				.expect("hash was fetched from a block in the db; qed");
 
-			let block_justifications = match block {
-				StoredBlock::Header(_, ref mut j) | StoredBlock::Full(_, ref mut j) => j,
-			};
 
-			*block_justifications = justification.map(Justifications::from);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn append_justification(
 		&self,
 		hash: Block::Hash,
 		justification: Justification,
-	) -> sp_blockchain::Result<()> {
-		let mut storage = self.storage.write();
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-		let block = storage
-			.blocks
-			.get_mut(&hash)
-			.expect("hash was fetched from a block in the db; qed");
 
-		let block_justifications = match block {
-			StoredBlock::Header(_, ref mut j) | StoredBlock::Full(_, ref mut j) => j,
-		};
 
-		if let Some(stored_justifications) = block_justifications {
-			if !stored_justifications.append(justification) {
-				return Err(sp_blockchain::Error::BadJustification(
-					"Duplicate consensus engine ID".into(),
-				));
-			}
-		} else {
-			*block_justifications = Some(Justifications::from(justification));
-		};
 
-		Ok(())
-	}
 
-	fn write_aux(&self, ops: Vec<(Vec<u8>, Option<Vec<u8>>)>) {
-		let mut storage = self.storage.write();
-		for (k, v) in ops {
-			match v {
-				Some(v) => storage.aux.insert(k, v),
-				None => storage.aux.remove(&k),
-			};
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn write_aux(&self, ops: Vec<(Vec<u8>, Option<Vec<u8>>)>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Block: BlockT> HeaderBackend<Block> for Blockchain<Block> {
 	fn header(
 		&self,
 		hash: Block::Hash,
-	) -> sp_blockchain::Result<Option<<Block as BlockT>::Header>> {
-		Ok(self.storage.read().blocks.get(&hash).map(|b| b.header().clone()))
-	}
+	) -> sp_blockchain::Result<Option<<Block as BlockT>::Header>> { unreachable!() 
 
-	fn info(&self) -> blockchain::Info<Block> {
-		let storage = self.storage.read();
-		blockchain::Info {
-			best_hash: storage.best_hash,
-			best_number: storage.best_number,
-			genesis_hash: storage.genesis_hash,
-			finalized_hash: storage.finalized_hash,
-			finalized_number: storage.finalized_number,
-			finalized_state: if storage.finalized_hash != Default::default() {
-				Some((storage.finalized_hash, storage.finalized_number))
-			} else {
-				None
-			},
-			number_leaves: storage.leaves.count(),
-			block_gap: None,
-		}
-	}
+}
 
-	fn status(&self, hash: Block::Hash) -> sp_blockchain::Result<BlockStatus> {
-		match self.storage.read().blocks.contains_key(&hash) {
-			true => Ok(BlockStatus::InChain),
-			false => Ok(BlockStatus::Unknown),
-		}
-	}
+	fn info(&self) -> blockchain::Info<Block> { unreachable!() 
 
-	fn number(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<NumberFor<Block>>> {
-		Ok(self.storage.read().blocks.get(&hash).map(|b| *b.header().number()))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn status(&self, hash: Block::Hash) -> sp_blockchain::Result<BlockStatus> { unreachable!() 
+
+
+
+
+}
+
+	fn number(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<NumberFor<Block>>> { unreachable!() 
+
+}
 
 	fn hash(
 		&self,
 		number: <<Block as BlockT>::Header as HeaderT>::Number,
-	) -> sp_blockchain::Result<Option<Block::Hash>> {
-		Ok(self.id(BlockId::Number(number)))
-	}
+	) -> sp_blockchain::Result<Option<Block::Hash>> { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> HeaderMetadata<Block> for Blockchain<Block> {
@@ -382,65 +382,65 @@ impl<Block: BlockT> HeaderMetadata<Block> for Blockchain<Block> {
 	fn header_metadata(
 		&self,
 		hash: Block::Hash,
-	) -> Result<CachedHeaderMetadata<Block>, Self::Error> {
-		self.header(hash)?
-			.map(|header| CachedHeaderMetadata::from(&header))
-			.ok_or_else(|| {
-				sp_blockchain::Error::UnknownBlock(format!("header not found: {}", hash))
-			})
-	}
+	) -> Result<CachedHeaderMetadata<Block>, Self::Error> { unreachable!() 
 
-	fn insert_header_metadata(&self, _hash: Block::Hash, _metadata: CachedHeaderMetadata<Block>) {
-		// No need to implement.
-	}
-	fn remove_header_metadata(&self, _hash: Block::Hash) {
-		// No need to implement.
-	}
+
+
+
+
+}
+
+	fn insert_header_metadata(&self, _hash: Block::Hash, _metadata: CachedHeaderMetadata<Block>) { unreachable!() 
+
+}
+	fn remove_header_metadata(&self, _hash: Block::Hash) { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> blockchain::Backend<Block> for Blockchain<Block> {
 	fn body(
 		&self,
 		hash: Block::Hash,
-	) -> sp_blockchain::Result<Option<Vec<<Block as BlockT>::Extrinsic>>> {
-		Ok(self
-			.storage
-			.read()
-			.blocks
-			.get(&hash)
-			.and_then(|b| b.extrinsics().map(|x| x.to_vec())))
-	}
+	) -> sp_blockchain::Result<Option<Vec<<Block as BlockT>::Extrinsic>>> { unreachable!() 
 
-	fn justifications(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Justifications>> {
-		Ok(self.storage.read().blocks.get(&hash).and_then(|b| b.justifications().cloned()))
-	}
 
-	fn last_finalized(&self) -> sp_blockchain::Result<Block::Hash> {
-		Ok(self.storage.read().finalized_hash)
-	}
 
-	fn leaves(&self) -> sp_blockchain::Result<Vec<Block::Hash>> {
-		Ok(self.storage.read().leaves.hashes())
-	}
 
-	fn children(&self, _parent_hash: Block::Hash) -> sp_blockchain::Result<Vec<Block::Hash>> {
-		unimplemented!()
-	}
 
-	fn indexed_transaction(&self, _hash: H256) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		unimplemented!("Not supported by the in-mem backend.")
-	}
 
-	fn block_indexed_hashes(&self, _hash: Block::Hash) -> sp_blockchain::Result<Option<Vec<H256>>> {
-		unimplemented!("Not supported by the in-mem backend.")
-	}
+}
+
+	fn justifications(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Justifications>> { unreachable!() 
+
+}
+
+	fn last_finalized(&self) -> sp_blockchain::Result<Block::Hash> { unreachable!() 
+
+}
+
+	fn leaves(&self) -> sp_blockchain::Result<Vec<Block::Hash>> { unreachable!() 
+
+}
+
+	fn children(&self, _parent_hash: Block::Hash) -> sp_blockchain::Result<Vec<Block::Hash>> { unreachable!() 
+
+}
+
+	fn indexed_transaction(&self, _hash: H256) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
+
+	fn block_indexed_hashes(&self, _hash: Block::Hash) -> sp_blockchain::Result<Option<Vec<H256>>> { unreachable!() 
+
+}
 
 	fn block_indexed_body(
 		&self,
 		_hash: Block::Hash,
-	) -> sp_blockchain::Result<Option<Vec<Vec<u8>>>> {
-		unimplemented!("Not supported by the in-mem backend.")
-	}
+	) -> sp_blockchain::Result<Option<Vec<Vec<u8>>>> { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> backend::AuxStore for Blockchain<Block> {
@@ -454,20 +454,20 @@ impl<Block: BlockT> backend::AuxStore for Blockchain<Block> {
 		&self,
 		insert: I,
 		delete: D,
-	) -> sp_blockchain::Result<()> {
-		let mut storage = self.storage.write();
-		for (k, v) in insert {
-			storage.aux.insert(k.to_vec(), v.to_vec());
-		}
-		for k in delete {
-			storage.aux.remove(*k);
-		}
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		Ok(self.storage.read().aux.get(key).cloned())
-	}
+
+
+
+
+
+
+
+}
+
+	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
 }
 
 /// In-memory operation.
@@ -486,35 +486,35 @@ impl<Block: BlockT> BlockImportOperation<Block> {
 		storage: Storage,
 		commit: bool,
 		state_version: StateVersion,
-	) -> sp_blockchain::Result<Block::Hash> {
-		check_genesis_storage(&storage)?;
+	) -> sp_blockchain::Result<Block::Hash> { unreachable!() 
 
-		let child_delta = storage.children_default.values().map(|child_content| {
-			(
-				&child_content.child_info,
-				child_content.data.iter().map(|(k, v)| (k.as_ref(), Some(v.as_ref()))),
-			)
-		});
 
-		let (root, transaction) = self.old_state.full_storage_root(
-			storage.top.iter().map(|(k, v)| (k.as_ref(), Some(v.as_ref()))),
-			child_delta,
-			state_version,
-		);
 
-		if commit {
-			self.new_state = Some(transaction);
-		}
-		Ok(root)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Block: BlockT> backend::BlockImportOperation<Block> for BlockImportOperation<Block> {
 	type State = InMemoryBackend<HashingFor<Block>>;
 
-	fn state(&self) -> sp_blockchain::Result<Option<&Self::State>> {
-		Ok(Some(&self.old_state))
-	}
+	fn state(&self) -> sp_blockchain::Result<Option<&Self::State>> { unreachable!() 
+
+}
 
 	fn set_block_data(
 		&mut self,
@@ -524,85 +524,85 @@ impl<Block: BlockT> backend::BlockImportOperation<Block> for BlockImportOperatio
 		justifications: Option<Justifications>,
 		state: NewBlockState,
 		register_as_leaf: bool,
-	) -> sp_blockchain::Result<()> {
-		assert!(self.pending_block.is_none(), "Only one block per operation is allowed");
-		self.pending_block = Some(PendingBlock {
-			block: StoredBlock::new(header, body, justifications),
-			state,
-			register_as_leaf,
-		});
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn update_db_storage(
 		&mut self,
 		update: BackendTransaction<HashingFor<Block>>,
-	) -> sp_blockchain::Result<()> {
-		self.new_state = Some(update);
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+
+}
 
 	fn set_genesis_state(
 		&mut self,
 		storage: Storage,
 		commit: bool,
 		state_version: StateVersion,
-	) -> sp_blockchain::Result<Block::Hash> {
-		self.apply_storage(storage, commit, state_version)
-	}
+	) -> sp_blockchain::Result<Block::Hash> { unreachable!() 
+
+}
 
 	fn reset_storage(
 		&mut self,
 		storage: Storage,
 		state_version: StateVersion,
-	) -> sp_blockchain::Result<Block::Hash> {
-		self.apply_storage(storage, true, state_version)
-	}
+	) -> sp_blockchain::Result<Block::Hash> { unreachable!() 
+
+}
 
 	fn insert_aux<I>(&mut self, ops: I) -> sp_blockchain::Result<()>
 	where
 		I: IntoIterator<Item = (Vec<u8>, Option<Vec<u8>>)>,
-	{
-		self.aux.append(&mut ops.into_iter().collect());
-		Ok(())
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn update_storage(
 		&mut self,
 		_update: StorageCollection,
 		_child_update: ChildStorageCollection,
-	) -> sp_blockchain::Result<()> {
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	fn mark_finalized(
 		&mut self,
 		hash: Block::Hash,
 		justification: Option<Justification>,
-	) -> sp_blockchain::Result<()> {
-		self.finalized_blocks.push((hash, justification));
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn mark_head(&mut self, hash: Block::Hash) -> sp_blockchain::Result<()> {
-		assert!(self.pending_block.is_none(), "Only one set block per operation is allowed");
-		self.set_head = Some(hash);
-		Ok(())
-	}
+
+}
+
+	fn mark_head(&mut self, hash: Block::Hash) -> sp_blockchain::Result<()> { unreachable!() 
+
+
+
+}
 
 	fn update_transaction_index(
 		&mut self,
 		_index: Vec<IndexOperation>,
-	) -> sp_blockchain::Result<()> {
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	fn set_renew_payloads(
 		&mut self,
 		_payloads: HashMap<H256, Vec<u8>>,
-	) -> sp_blockchain::Result<()> {
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	fn set_create_gap(&mut self, _create_gap: bool) {}
 }
@@ -624,24 +624,24 @@ impl<Block: BlockT> Backend<Block> {
 	/// # Warning
 	///
 	/// For testing purposes only!
-	pub fn new() -> Self {
-		Backend {
-			states: RwLock::new(HashMap::new()),
-			blockchain: Blockchain::new(),
-			import_lock: Default::default(),
-			pinned_blocks: Default::default(),
-		}
-	}
+	pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Return the number of references active for a pinned block.
 	///
 	/// # Warning
 	///
 	/// For testing purposes only!
-	pub fn pin_refs(&self, hash: &<Block as BlockT>::Hash) -> Option<i64> {
-		let blocks = self.pinned_blocks.read();
-		blocks.get(hash).map(|value| *value)
-	}
+	pub fn pin_refs(&self, hash: &<Block as BlockT>::Hash) -> Option<i64> { unreachable!() 
+
+
+}
 }
 
 impl<Block: BlockT> backend::AuxStore for Backend<Block> {
@@ -655,13 +655,13 @@ impl<Block: BlockT> backend::AuxStore for Backend<Block> {
 		&self,
 		insert: I,
 		delete: D,
-	) -> sp_blockchain::Result<()> {
-		self.blockchain.insert_aux(insert, delete)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		self.blockchain.get_aux(key)
-	}
+}
+
+	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> backend::Backend<Block> for Backend<Block> {
@@ -670,161 +670,161 @@ impl<Block: BlockT> backend::Backend<Block> for Backend<Block> {
 	type State = InMemoryBackend<HashingFor<Block>>;
 	type OffchainStorage = OffchainStorage;
 
-	fn begin_operation(&self) -> sp_blockchain::Result<Self::BlockImportOperation> {
-		let old_state = self.state_at(Default::default(), TrieCacheContext::Untrusted)?;
-		Ok(BlockImportOperation {
-			pending_block: None,
-			old_state,
-			new_state: None,
-			aux: Default::default(),
-			finalized_blocks: Default::default(),
-			set_head: None,
-		})
-	}
+	fn begin_operation(&self) -> sp_blockchain::Result<Self::BlockImportOperation> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	fn begin_state_operation(
 		&self,
 		operation: &mut Self::BlockImportOperation,
 		block: Block::Hash,
-	) -> sp_blockchain::Result<()> {
-		operation.old_state = self.state_at(block, TrieCacheContext::Untrusted)?;
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn commit_operation(&self, operation: Self::BlockImportOperation) -> sp_blockchain::Result<()> {
-		if !operation.finalized_blocks.is_empty() {
-			for (block, justification) in operation.finalized_blocks {
-				self.blockchain.finalize_header(block, justification)?;
-			}
-		}
 
-		if let Some(pending_block) = operation.pending_block {
-			let old_state = &operation.old_state;
-			let (header, body, justification) = pending_block.block.into_inner();
+}
 
-			let hash = header.hash();
+	fn commit_operation(&self, operation: Self::BlockImportOperation) -> sp_blockchain::Result<()> { unreachable!() 
 
-			let new_state = match operation.new_state {
-				Some(state) => old_state.update_backend(*header.state_root(), state),
-				None => old_state.clone(),
-			};
 
-			self.states.write().insert(hash, new_state);
 
-			self.blockchain.insert(
-				hash,
-				header,
-				justification,
-				body,
-				pending_block.state,
-				pending_block.register_as_leaf,
-			)?;
-		}
 
-		if !operation.aux.is_empty() {
-			self.blockchain.write_aux(operation.aux);
-		}
 
-		if let Some(set_head) = operation.set_head {
-			self.blockchain.set_head(set_head)?;
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn finalize_block(
 		&self,
 		hash: Block::Hash,
 		justification: Option<Justification>,
-	) -> sp_blockchain::Result<()> {
-		self.blockchain.finalize_header(hash, justification)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	fn append_justification(
 		&self,
 		hash: Block::Hash,
 		justification: Justification,
-	) -> sp_blockchain::Result<()> {
-		self.blockchain.append_justification(hash, justification)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn blockchain(&self) -> &Self::Blockchain {
-		&self.blockchain
-	}
+}
 
-	fn usage_info(&self) -> Option<UsageInfo> {
-		None
-	}
+	fn blockchain(&self) -> &Self::Blockchain { unreachable!() 
 
-	fn offchain_storage(&self) -> Option<Self::OffchainStorage> {
-		None
-	}
+}
+
+	fn usage_info(&self) -> Option<UsageInfo> { unreachable!() 
+
+}
+
+	fn offchain_storage(&self) -> Option<Self::OffchainStorage> { unreachable!() 
+
+}
 
 	fn state_at(
 		&self,
 		hash: Block::Hash,
 		_trie_cache_context: TrieCacheContext,
-	) -> sp_blockchain::Result<Self::State> {
-		if hash == Default::default() {
-			return Ok(Self::State::default());
-		}
+	) -> sp_blockchain::Result<Self::State> { unreachable!() 
 
-		self.states
-			.read()
-			.get(&hash)
-			.cloned()
-			.ok_or_else(|| sp_blockchain::Error::UnknownBlock(format!("{}", hash)))
-	}
+
+
+
+
+
+
+
+
+}
 
 	fn revert(
 		&self,
 		_n: NumberFor<Block>,
 		_revert_finalized: bool,
-	) -> sp_blockchain::Result<(NumberFor<Block>, HashSet<Block::Hash>)> {
-		Ok((Zero::zero(), HashSet::new()))
-	}
+	) -> sp_blockchain::Result<(NumberFor<Block>, HashSet<Block::Hash>)> { unreachable!() 
 
-	fn remove_leaf_block(&self, _hash: Block::Hash) -> sp_blockchain::Result<()> {
-		Ok(())
-	}
+}
 
-	fn get_import_lock(&self) -> &RwLock<()> {
-		&self.import_lock
-	}
+	fn remove_leaf_block(&self, _hash: Block::Hash) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn requires_full_sync(&self) -> bool {
-		false
-	}
+}
 
-	fn pin_block(&self, hash: <Block as BlockT>::Hash) -> blockchain::Result<()> {
-		let mut blocks = self.pinned_blocks.write();
-		*blocks.entry(hash).or_default() += 1;
-		Ok(())
-	}
+	fn get_import_lock(&self) -> &RwLock<()> { unreachable!() 
 
-	fn unpin_block(&self, hash: <Block as BlockT>::Hash) {
-		let mut blocks = self.pinned_blocks.write();
-		blocks.entry(hash).and_modify(|counter| *counter -= 1).or_insert(-1);
-	}
+}
+
+	fn requires_full_sync(&self) -> bool { unreachable!() 
+
+}
+
+	fn pin_block(&self, hash: <Block as BlockT>::Hash) -> blockchain::Result<()> { unreachable!() 
+
+
+
+}
+
+	fn unpin_block(&self, hash: <Block as BlockT>::Hash) { unreachable!() 
+
+
+}
 }
 
 impl<Block: BlockT> backend::LocalBackend<Block> for Backend<Block> {}
 
 /// Check that genesis storage is valid.
-pub fn check_genesis_storage(storage: &Storage) -> sp_blockchain::Result<()> {
-	if storage.top.iter().any(|(k, _)| well_known_keys::is_child_storage_key(k)) {
-		return Err(sp_blockchain::Error::InvalidState);
-	}
+pub fn check_genesis_storage(storage: &Storage) -> sp_blockchain::Result<()> { unreachable!() 
 
-	if storage
-		.children_default
-		.keys()
-		.any(|child_key| !well_known_keys::is_child_storage_key(child_key))
-	{
-		return Err(sp_blockchain::Error::InvalidState);
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

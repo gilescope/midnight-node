@@ -84,19 +84,19 @@ where
     }
 
     /// Whether [NetlinkPayload::Noop] should forwared to handler
-    pub fn set_forward_noop(&mut self, value: bool) {
-        self.forward_noop = value;
-    }
+    pub fn set_forward_noop(&mut self, value: bool) { unreachable!() 
+
+}
 
     /// Whether [NetlinkPayload::Done] should forwared to handler
-    pub fn set_forward_done(&mut self, value: bool) {
-        self.forward_done = value;
-    }
+    pub fn set_forward_done(&mut self, value: bool) { unreachable!() 
+
+}
 
     /// Whether [NetlinkPayload::Ack] should forwared to handler
-    pub fn set_forward_ack(&mut self, value: bool) {
-        self.forward_ack = value;
-    }
+    pub fn set_forward_ack(&mut self, value: bool) { unreachable!() 
+
+}
 
     pub fn socket_mut(&mut self) -> &mut S {
         self.socket.get_mut()
@@ -333,18 +333,18 @@ where
             SocketAddr,
         )>,
         socket: S,
-    ) -> Self {
-        Connection {
-            socket: NetlinkFramed::new(socket),
-            protocol: Protocol::new(),
-            requests_rx: Some(requests_rx),
-            unsolicited_messages_tx: Some(unsolicited_messages_tx),
-            socket_closed: false,
-            forward_noop: false,
-            forward_done: false,
-            forward_ack: false,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, S, C> Future for Connection<T, S, C>

@@ -61,19 +61,19 @@ impl Display for Trace {
 }
 
 impl Trace {
-    pub fn unwrap_log(self) -> Option<String> {
-        match self {
-            Trace::Log(log) => Some(log),
-            _ => None,
-        }
-    }
+    pub fn unwrap_log(self) -> Option<String> { unreachable!() 
 
-    pub fn unwrap_label(self) -> Option<String> {
-        match self {
-            Trace::Label(label) => Some(label),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    pub fn unwrap_label(self) -> Option<String> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct Machine {
@@ -109,17 +109,17 @@ impl Machine {
         costs: CostModel,
         initial_budget: ExBudget,
         slippage: u32,
-    ) -> Machine {
-        Machine {
-            costs,
-            ex_budget: initial_budget,
-            slippage,
-            unbudgeted_steps: [0; 10],
-            traces: vec![],
-            spend_counter: Some([0; (TERM_COUNT + BUILTIN_COUNT) * 2]),
-            version,
-        }
-    }
+    ) -> Machine { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub fn run(&mut self, term: Term<NamedDeBruijn>) -> Result<Term<NamedDeBruijn>, Error> {
         use MachineState::*;

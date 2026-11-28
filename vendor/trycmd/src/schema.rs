@@ -524,9 +524,9 @@ fn replace_lines(
 impl std::str::FromStr for TryCmd {
     type Err = crate::Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::parse_trycmd(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl From<OneShot> for TryCmd {
@@ -670,12 +670,12 @@ impl Args {
         Self::Split(Default::default())
     }
 
-    fn as_slice(&self) -> &[String] {
-        match self {
-            Self::Joined(j) => j.inner.as_slice(),
-            Self::Split(v) => v.as_slice(),
-        }
-    }
+    fn as_slice(&self) -> &[String] { unreachable!() 
+
+
+
+
+}
 
     fn into_vec(self) -> Vec<String> {
         match self {
@@ -694,9 +694,9 @@ impl Default for Args {
 impl std::ops::Deref for Args {
     type Target = [String];
 
-    fn deref(&self) -> &Self::Target {
-        self.as_slice()
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Default, Debug, PartialEq, Eq)]
@@ -712,9 +712,9 @@ impl JoinedArgs {
     }
 
     #[allow(clippy::inherent_to_string_shadow_display)]
-    fn to_string(&self) -> String {
-        shlex::join(self.inner.iter().map(|s| s.as_str()))
-    }
+    fn to_string(&self) -> String { unreachable!() 
+
+}
 }
 
 impl std::str::FromStr for JoinedArgs {
@@ -727,9 +727,9 @@ impl std::str::FromStr for JoinedArgs {
 }
 
 impl std::fmt::Display for JoinedArgs {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.to_string().fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'de> serde::de::Deserialize<'de> for JoinedArgs {
@@ -746,9 +746,9 @@ impl serde::ser::Serialize for JoinedArgs {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        serializer.serialize_str(&self.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Describe the command's filesystem context
@@ -834,21 +834,21 @@ pub enum Bin {
 }
 
 impl From<std::path::PathBuf> for Bin {
-    fn from(other: std::path::PathBuf) -> Self {
-        Self::Path(other)
-    }
+    fn from(other: std::path::PathBuf) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a std::path::PathBuf> for Bin {
-    fn from(other: &'a std::path::PathBuf) -> Self {
-        Self::Path(other.clone())
-    }
+    fn from(other: &'a std::path::PathBuf) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a std::path::Path> for Bin {
-    fn from(other: &'a std::path::Path) -> Self {
-        Self::Path(other.to_owned())
-    }
+    fn from(other: &'a std::path::Path) -> Self { unreachable!() 
+
+}
 }
 
 impl<P, E> From<Result<P, E>> for Bin
@@ -856,15 +856,15 @@ where
     P: Into<Bin>,
     E: std::fmt::Display,
 {
-    fn from(other: Result<P, E>) -> Self {
-        match other {
-            Ok(path) => path.into(),
-            Err(err) => {
-                let err = crate::Error::new(err.to_string());
-                Bin::Error(err)
-            }
-        }
-    }
+    fn from(other: Result<P, E>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Expected status for command

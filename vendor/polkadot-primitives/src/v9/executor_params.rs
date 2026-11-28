@@ -169,27 +169,27 @@ pub struct ExecutorParamsHash(Hash);
 
 impl ExecutorParamsHash {
 	/// Create a new executor parameter hash from `H256` hash
-	pub fn from_hash(hash: Hash) -> Self {
-		Self(hash)
-	}
+	pub fn from_hash(hash: Hash) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ExecutorParamsHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for ExecutorParamsHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "{:?}", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::LowerHex for ExecutorParamsHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::fmt::LowerHex::fmt(&self.0, f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Unit type wrapper around [`type@Hash`] that represents a hash of preparation-related
@@ -200,21 +200,21 @@ impl core::fmt::LowerHex for ExecutorParamsHash {
 pub struct ExecutorParamsPrepHash(Hash);
 
 impl core::fmt::Display for ExecutorParamsPrepHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for ExecutorParamsPrepHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "{:?}", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::LowerHex for ExecutorParamsPrepHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::fmt::LowerHex::fmt(&self.0, f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// # Deterministically serialized execution environment semantics
@@ -244,206 +244,206 @@ pub struct ExecutorParams(Vec<ExecutorParam>);
 
 impl ExecutorParams {
 	/// Creates a new, empty executor parameter set
-	pub fn new() -> Self {
-		ExecutorParams(vec![])
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Returns hash of the set of execution environment parameters
-	pub fn hash(&self) -> ExecutorParamsHash {
-		ExecutorParamsHash(BlakeTwo256::hash(&self.encode()))
-	}
+	pub fn hash(&self) -> ExecutorParamsHash { unreachable!() 
+
+}
 
 	/// Returns hash of preparation-related executor parameters (those affecting the artifact
 	/// produced on the preparation step).
-	pub fn prep_hash(&self) -> ExecutorParamsPrepHash {
-		use ExecutorParam::*;
+	pub fn prep_hash(&self) -> ExecutorParamsPrepHash { unreachable!() 
 
-		let mut enc = b"prep".to_vec();
 
-		self.0
-			.iter()
-			.flat_map(|param| match param {
-				MaxMemoryPages(..) => None,
-				StackLogicalMax(..) => Some(param),
-				StackNativeMax(..) => None,
-				PrecheckingMaxMemory(..) => None,
-				PvfPrepTimeout(..) => None,
-				PvfExecTimeout(..) => None,
-				WasmExtBulkMemory => Some(param),
-				EnabledHostFunction(..) => None,
-			})
-			.for_each(|p| enc.extend(p.encode()));
 
-		ExecutorParamsPrepHash(BlakeTwo256::hash(&enc))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns a PVF preparation timeout, if any
-	pub fn pvf_prep_timeout(&self, kind: PvfPrepKind) -> Option<Duration> {
-		for param in &self.0 {
-			if let ExecutorParam::PvfPrepTimeout(k, timeout) = param {
-				if kind == *k {
-					return Some(Duration::from_millis(*timeout));
-				}
-			}
-		}
-		None
-	}
+	pub fn pvf_prep_timeout(&self, kind: PvfPrepKind) -> Option<Duration> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns a PVF execution timeout, if any
-	pub fn pvf_exec_timeout(&self, kind: PvfExecKind) -> Option<Duration> {
-		for param in &self.0 {
-			if let ExecutorParam::PvfExecTimeout(k, timeout) = param {
-				if kind == *k {
-					return Some(Duration::from_millis(*timeout));
-				}
-			}
-		}
-		None
-	}
+	pub fn pvf_exec_timeout(&self, kind: PvfExecKind) -> Option<Duration> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns pre-checking memory limit, if any
-	pub fn prechecking_max_memory(&self) -> Option<u64> {
-		for param in &self.0 {
-			if let ExecutorParam::PrecheckingMaxMemory(limit) = param {
-				return Some(*limit);
-			}
-		}
-		None
-	}
+	pub fn prechecking_max_memory(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Check params coherence.
-	pub fn check_consistency(&self) -> Result<(), ExecutorParamError> {
-		use ExecutorParam::*;
-		use ExecutorParamError::*;
+	pub fn check_consistency(&self) -> Result<(), ExecutorParamError> { unreachable!() 
 
-		let mut seen = BTreeMap::<&str, u64>::new();
 
-		macro_rules! check {
-			($param:ident, $val:expr $(,)?) => {
-				if seen.contains_key($param) {
-					return Err(DuplicatedParam($param));
-				}
-				seen.insert($param, $val as u64);
-			};
 
-			// should check existence before range
-			($param:ident, $val:expr, $out_of_limit:expr $(,)?) => {
-				if seen.contains_key($param) {
-					return Err(DuplicatedParam($param));
-				}
-				if $out_of_limit {
-					return Err(OutsideLimit($param));
-				}
-				seen.insert($param, $val as u64);
-			};
-		}
 
-		for param in &self.0 {
-			// should ensure to be unique
-			let param_ident = match param {
-				MaxMemoryPages(_) => "MaxMemoryPages",
-				StackLogicalMax(_) => "StackLogicalMax",
-				StackNativeMax(_) => "StackNativeMax",
-				PrecheckingMaxMemory(_) => "PrecheckingMaxMemory",
-				PvfPrepTimeout(kind, _) => match kind {
-					PvfPrepKind::Precheck => "PvfPrepKind::Precheck",
-					PvfPrepKind::Prepare => "PvfPrepKind::Prepare",
-				},
-				PvfExecTimeout(kind, _) => match kind {
-					PvfExecKind::Backing => "PvfExecKind::Backing",
-					PvfExecKind::Approval => "PvfExecKind::Approval",
-				},
-				WasmExtBulkMemory => "WasmExtBulkMemory",
-				EnabledHostFunction(hf) => match hf {
-					ExecutorHostFunction::EccRfc163 => "EnabledHostFunction::EccRfc163",
-				},
-			};
 
-			match *param {
-				MaxMemoryPages(val) => {
-					check!(param_ident, val, val == 0 || val > MEMORY_PAGES_MAX,);
-				},
 
-				StackLogicalMax(val) => {
-					check!(param_ident, val, val < LOGICAL_MAX_LO || val > LOGICAL_MAX_HI,);
-				},
 
-				StackNativeMax(val) => {
-					check!(param_ident, val);
-				},
 
-				PrecheckingMaxMemory(val) => {
-					check!(
-						param_ident,
-						val,
-						val < PRECHECK_MEM_MAX_LO || val > PRECHECK_MEM_MAX_HI,
-					);
-				},
 
-				PvfPrepTimeout(_, val) => {
-					check!(param_ident, val);
-				},
 
-				PvfExecTimeout(_, val) => {
-					check!(param_ident, val);
-				},
 
-				WasmExtBulkMemory => {
-					check!(param_ident, 1);
-				},
 
-				EnabledHostFunction(_) => {
-					check!(param_ident, 1);
-				},
-			}
-		}
 
-		if let (Some(lm), Some(nm)) = (
-			seen.get("StackLogicalMax").or(Some(&(DEFAULT_LOGICAL_STACK_MAX as u64))),
-			seen.get("StackNativeMax").or(Some(&(DEFAULT_NATIVE_STACK_MAX as u64))),
-		) {
-			if *nm < 128 * *lm {
-				return Err(IncompatibleValues("StackLogicalMax", "StackNativeMax"));
-			}
-		}
 
-		if let (Some(precheck), Some(lenient)) = (
-			seen.get("PvfPrepKind::Precheck")
-				.or(Some(&DEFAULT_PRECHECK_PREPARATION_TIMEOUT_MS)),
-			seen.get("PvfPrepKind::Prepare")
-				.or(Some(&DEFAULT_LENIENT_PREPARATION_TIMEOUT_MS)),
-		) {
-			if *precheck >= *lenient {
-				return Err(IncompatibleValues("PvfPrepKind::Precheck", "PvfPrepKind::Prepare"));
-			}
-		}
 
-		if let (Some(backing), Some(approval)) = (
-			seen.get("PvfExecKind::Backing").or(Some(&DEFAULT_BACKING_EXECUTION_TIMEOUT_MS)),
-			seen.get("PvfExecKind::Approval")
-				.or(Some(&DEFAULT_APPROVAL_EXECUTION_TIMEOUT_MS)),
-		) {
-			if *backing >= *approval {
-				return Err(IncompatibleValues("PvfExecKind::Backing", "PvfExecKind::Approval"));
-			}
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deref for ExecutorParams {
 	type Target = Vec<ExecutorParam>;
 
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl From<&[ExecutorParam]> for ExecutorParams {
-	fn from(arr: &[ExecutorParam]) -> Self {
-		ExecutorParams(arr.to_vec())
-	}
+	fn from(arr: &[ExecutorParam]) -> Self { unreachable!() 
+
+}
 }
 
 // This test ensures the hash generated by `prep_hash()` changes if any preparation-related

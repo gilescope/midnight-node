@@ -215,9 +215,9 @@ where
     pub fn map<F, O>(self, f: F) -> Array<O, U>
     where
         F: FnMut(T) -> O,
-    {
-        self.into_iter().map(f).collect()
-    }
+    { unreachable!() 
+
+}
 
     /// Concatenates `self` with `other`.
     #[inline]
@@ -226,18 +226,18 @@ where
         N: ArraySize,
         U: Add<N>,
         Sum<U, N>: ArraySize,
-    {
-        let mut c = Array::uninit();
-        let (left, right) = c.split_at_mut(self.len());
-        for (val, dst) in self.into_iter().zip(left) {
-            dst.write(val);
-        }
-        for (val, dst) in other.into_iter().zip(right) {
-            dst.write(val);
-        }
-        // SAFETY: We wrote to every element of `c`.
-        unsafe { c.assume_init() }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Splits `self` at index `N` in two arrays.
     ///
@@ -248,14 +248,14 @@ where
         U: Sub<N>,
         N: ArraySize,
         Diff<U, N>: ArraySize,
-    {
-        unsafe {
-            let array = ManuallyDrop::new(self);
-            let head = ptr::read(array.as_ptr().cast());
-            let tail = ptr::read(array.as_ptr().add(N::USIZE).cast());
-            (head, tail)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Splits `&self` at index `N` in two array references.
     #[inline]
@@ -264,14 +264,14 @@ where
         U: Sub<N>,
         N: ArraySize,
         Diff<U, N>: ArraySize,
-    {
-        unsafe {
-            let array_ptr = self.as_ptr();
-            let head = &*array_ptr.cast();
-            let tail = &*array_ptr.add(N::USIZE).cast();
-            (head, tail)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Splits `&mut self` at index `N` in two mutable array references.
     #[inline]
@@ -280,14 +280,14 @@ where
         U: Sub<N>,
         N: ArraySize,
         Diff<U, N>: ArraySize,
-    {
-        unsafe {
-            let array_ptr = self.as_mut_ptr();
-            let head = &mut *array_ptr.cast();
-            let tail = &mut *array_ptr.add(N::USIZE).cast();
-            (head, tail)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get a reference to an array from a slice, if the slice is exactly the size of the array.
     ///
@@ -580,9 +580,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn as_ref(&self) -> &Self {
-        self
-    }
+    fn as_ref(&self) -> &Self { unreachable!() 
+
+}
 }
 
 impl<T, U> AsRef<[T]> for Array<T, U>
@@ -600,9 +600,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn as_ref(&self) -> &[T; N] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[T; N] { unreachable!() 
+
+}
 }
 
 impl<T, U> AsMut<Array<T, U>> for Array<T, U>
@@ -610,9 +610,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn as_mut(&mut self) -> &mut Self {
-        self
-    }
+    fn as_mut(&mut self) -> &mut Self { unreachable!() 
+
+}
 }
 
 impl<T, U> AsMut<[T]> for Array<T, U>
@@ -630,9 +630,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn as_mut(&mut self) -> &mut [T; N] {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut [T; N] { unreachable!() 
+
+}
 }
 
 impl<T, U> Borrow<[T]> for Array<T, U>
@@ -640,9 +640,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn borrow(&self) -> &[T] {
-        self.0.as_ref()
-    }
+    fn borrow(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> Borrow<[T; N]> for Array<T, U>
@@ -650,9 +650,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn borrow(&self) -> &[T; N] {
-        &self.0
-    }
+    fn borrow(&self) -> &[T; N] { unreachable!() 
+
+}
 }
 
 impl<T, U> BorrowMut<[T]> for Array<T, U>
@@ -660,9 +660,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn borrow_mut(&mut self) -> &mut [T] {
-        self.0.as_mut()
-    }
+    fn borrow_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> BorrowMut<[T; N]> for Array<T, U>
@@ -670,9 +670,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn borrow_mut(&mut self) -> &mut [T; N] {
-        &mut self.0
-    }
+    fn borrow_mut(&mut self) -> &mut [T; N] { unreachable!() 
+
+}
 }
 
 impl<T, U> Clone for Array<T, U>
@@ -699,9 +699,9 @@ where
     T: Debug,
     U: ArraySize,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Array").field(&self.0.as_ref()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, U> Default for Array<T, U>
@@ -749,9 +749,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn from(arr: [T; N]) -> Array<T, U> {
-        Array(arr)
-    }
+    fn from(arr: [T; N]) -> Array<T, U> { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> From<Array<T, U>> for [T; N]
@@ -769,9 +769,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn from(array_ref: &'a [T; N]) -> &'a Array<T, U> {
-        Array::cast_from_core(array_ref)
-    }
+    fn from(array_ref: &'a [T; N]) -> &'a Array<T, U> { unreachable!() 
+
+}
 }
 
 impl<'a, T, U, const N: usize> From<&'a Array<T, U>> for &'a [T; N]
@@ -779,9 +779,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn from(array_ref: &'a Array<T, U>) -> &'a [T; N] {
-        array_ref.as_ref()
-    }
+    fn from(array_ref: &'a Array<T, U>) -> &'a [T; N] { unreachable!() 
+
+}
 }
 
 impl<'a, T, U, const N: usize> From<&'a mut [T; N]> for &'a mut Array<T, U>
@@ -789,9 +789,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn from(array_ref: &'a mut [T; N]) -> &'a mut Array<T, U> {
-        Array::cast_from_core_mut(array_ref)
-    }
+    fn from(array_ref: &'a mut [T; N]) -> &'a mut Array<T, U> { unreachable!() 
+
+}
 }
 
 impl<'a, T, U, const N: usize> From<&'a mut Array<T, U>> for &'a mut [T; N]
@@ -799,9 +799,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn from(array_ref: &'a mut Array<T, U>) -> &'a mut [T; N] {
-        array_ref.as_mut()
-    }
+    fn from(array_ref: &'a mut Array<T, U>) -> &'a mut [T; N] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -810,9 +810,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn from(array: Array<T, U>) -> alloc::boxed::Box<[T]> {
-        array.into_iter().collect()
-    }
+    fn from(array: Array<T, U>) -> alloc::boxed::Box<[T]> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -822,9 +822,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn from(array: &Array<T, U>) -> alloc::boxed::Box<[T]> {
-        array.as_slice().into()
-    }
+    fn from(array: &Array<T, U>) -> alloc::boxed::Box<[T]> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -833,9 +833,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn from(array: Array<T, U>) -> alloc::vec::Vec<T> {
-        array.into_iter().collect()
-    }
+    fn from(array: Array<T, U>) -> alloc::vec::Vec<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -845,9 +845,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn from(array: &Array<T, U>) -> alloc::vec::Vec<T> {
-        array.as_slice().into()
-    }
+    fn from(array: &Array<T, U>) -> alloc::vec::Vec<T> { unreachable!() 
+
+}
 }
 
 impl<T, U> Hash for Array<T, U>
@@ -856,9 +856,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.0.as_ref().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T, I, U> Index<I> for Array<T, U>
@@ -902,9 +902,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn eq(&self, other: &[T; N]) -> bool {
-        self.0.eq(other)
-    }
+    fn eq(&self, other: &[T; N]) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> PartialEq<Array<T, U>> for [T; N]
@@ -913,9 +913,9 @@ where
     U: ArraySize<ArrayType<T> = [T; N]>,
 {
     #[inline]
-    fn eq(&self, other: &Array<T, U>) -> bool {
-        self.eq(&other.0)
-    }
+    fn eq(&self, other: &Array<T, U>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U> PartialOrd for Array<T, U>
@@ -924,9 +924,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.0.as_ref().partial_cmp(other.0.as_ref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T, U> Ord for Array<T, U>
@@ -971,13 +971,13 @@ where
     type Error = TryFromSliceError;
 
     #[inline]
-    fn try_from(slice: &'a mut [T]) -> Result<Self, TryFromSliceError> {
-        check_slice_length::<T, U>(slice)?;
+    fn try_from(slice: &'a mut [T]) -> Result<Self, TryFromSliceError> { unreachable!() 
 
-        // SAFETY: `Array<T, U>` is a `repr(transparent)` newtype for a core
-        // array with length checked above.
-        Ok(unsafe { &mut *slice.as_mut_ptr().cast() })
-    }
+
+
+
+
+}
 }
 
 impl<'a, T, U> TryFrom<&'a [T]> for Array<T, U>
@@ -1001,10 +1001,10 @@ where
     type Error = TryFromSliceError;
 
     #[inline]
-    fn try_from(b: alloc::boxed::Box<[T]>) -> Result<Self, TryFromSliceError> {
-        check_slice_length::<T, U>(b.as_ref())?;
-        Ok(Array::from_iter(b))
-    }
+    fn try_from(b: alloc::boxed::Box<[T]>) -> Result<Self, TryFromSliceError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1016,9 +1016,9 @@ where
     type Error = TryFromSliceError;
 
     #[inline]
-    fn try_from(b: &'a alloc::boxed::Box<[T]>) -> Result<Self, TryFromSliceError> {
-        Self::try_from(&**b)
-    }
+    fn try_from(b: &'a alloc::boxed::Box<[T]>) -> Result<Self, TryFromSliceError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1029,10 +1029,10 @@ where
     type Error = TryFromSliceError;
 
     #[inline]
-    fn try_from(v: alloc::vec::Vec<T>) -> Result<Self, TryFromSliceError> {
-        check_slice_length::<T, U>(v.as_ref())?;
-        Ok(Array::from_iter(v))
-    }
+    fn try_from(v: alloc::vec::Vec<T>) -> Result<Self, TryFromSliceError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1044,9 +1044,9 @@ where
     type Error = TryFromSliceError;
 
     #[inline]
-    fn try_from(v: &'a alloc::vec::Vec<T>) -> Result<Self, TryFromSliceError> {
-        Self::try_from(v.as_slice())
-    }
+    fn try_from(v: &'a alloc::vec::Vec<T>) -> Result<Self, TryFromSliceError> { unreachable!() 
+
+}
 }
 
 // Deprecated legacy methods to ease migrations from `generic-array`
@@ -1061,9 +1061,9 @@ where
     /// Panics if the slice's length doesn't match the array type.
     #[deprecated(since = "0.2.0", note = "use `TryFrom` instead")]
     #[inline]
-    pub fn from_slice(slice: &[T]) -> &Self {
-        slice.try_into().expect("slice length mismatch")
-    }
+    pub fn from_slice(slice: &[T]) -> &Self { unreachable!() 
+
+}
 
     /// Convert the given mutable slice to a mutable reference to a hybrid array.
     ///
@@ -1072,9 +1072,9 @@ where
     /// Panics if the slice's length doesn't match the array type.
     #[deprecated(since = "0.2.0", note = "use `TryFrom` instead")]
     #[inline]
-    pub fn from_mut_slice(slice: &mut [T]) -> &mut Self {
-        slice.try_into().expect("slice length mismatch")
-    }
+    pub fn from_mut_slice(slice: &mut [T]) -> &mut Self { unreachable!() 
+
+}
 
     /// Clone the contents of the slice as a new hybrid array.
     ///
@@ -1086,9 +1086,9 @@ where
     pub fn clone_from_slice(slice: &[T]) -> Self
     where
         Self: Clone,
-    {
-        slice.try_into().expect("slice length mismatch")
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -1097,9 +1097,9 @@ where
     T: Arbitrary<'a>,
     U: ArraySize,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Self::try_from_fn(|_n| Arbitrary::arbitrary(u))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -1126,9 +1126,9 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn ct_assign(&mut self, other: &Self, choice: ctutils::Choice) {
-        self.as_mut_slice().ct_assign(other.as_slice(), choice);
-    }
+    fn ct_assign(&mut self, other: &Self, choice: ctutils::Choice) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ctutils")]
@@ -1138,9 +1138,9 @@ where
     U::ArrayType<T>: ctutils::CtSelect,
 {
     #[inline]
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self {
-        Self(self.0.ct_select(&other.0, choice))
-    }
+    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "ctutils")]
@@ -1150,9 +1150,9 @@ where
     U::ArrayType<T>: ctutils::CtEq,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> ctutils::Choice {
-        self.0.ct_eq(&other.0)
-    }
+    fn ct_eq(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -1163,17 +1163,17 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self {
-        let mut output = *a;
-        output.conditional_assign(b, choice);
-        output
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: subtle::Choice) -> Self { unreachable!() 
 
-    fn conditional_assign(&mut self, other: &Self, choice: subtle::Choice) {
-        for (a_i, b_i) in self.iter_mut().zip(other) {
-            a_i.conditional_assign(b_i, choice);
-        }
-    }
+
+
+}
+
+    fn conditional_assign(&mut self, other: &Self, choice: subtle::Choice) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "subtle")]
@@ -1183,11 +1183,11 @@ where
     U: ArraySize,
 {
     #[inline]
-    fn ct_eq(&self, other: &Self) -> subtle::Choice {
-        self.iter()
-            .zip(other.iter())
-            .fold(subtle::Choice::from(1), |acc, (a, b)| acc & a.ct_eq(b))
-    }
+    fn ct_eq(&self, other: &Self) -> subtle::Choice { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]

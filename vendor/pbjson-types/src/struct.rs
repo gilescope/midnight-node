@@ -1,38 +1,38 @@
 use crate::Struct;
 
 impl From<std::collections::HashMap<String, crate::Value>> for Struct {
-    fn from(fields: std::collections::HashMap<String, crate::Value>) -> Self {
-        Self { fields }
-    }
+    fn from(fields: std::collections::HashMap<String, crate::Value>) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<(String, crate::Value)> for Struct {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = (String, crate::Value)>,
-    {
-        Self {
-            fields: iter.into_iter().collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl serde::Serialize for Struct {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.fields.serialize(ser)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Struct {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_map(StructVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct StructVisitor;
@@ -40,22 +40,22 @@ struct StructVisitor;
 impl<'de> serde::de::Visitor<'de> for StructVisitor {
     type Value = Struct;
 
-    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("google.protobuf.Struct")
-    }
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<A>(self, mut map_access: A) -> Result<Self::Value, A::Error>
     where
         A: serde::de::MapAccess<'de>,
-    {
-        let mut map = std::collections::HashMap::new();
+    { unreachable!() 
 
-        while let Some((key, value)) = map_access.next_entry()? {
-            map.insert(key, value);
-        }
 
-        Ok(map.into())
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

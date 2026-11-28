@@ -40,13 +40,13 @@ impl<T, W: MemWrite<T>> MemWrite<T> for &mut W {
 pub struct IoWrite<W: MemWrite<u8>>(pub W);
 
 impl<W: MemWrite<u8>> io::Write for IoWrite<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.0.write(buf);
-        Ok(buf.len())
-    }
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+}
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// An object that can be represented as a sequence of hash-able chunks.
@@ -67,18 +67,18 @@ impl BinaryHashRepr for [u8] {
     fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
         writer.write(self);
     }
-    fn binary_len(&self) -> usize {
-        self.len()
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> BinaryHashRepr for [u8; N] {
     fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
         writer.write(self)
     }
-    fn binary_len(&self) -> usize {
-        N
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 macro_rules! integer_hash_repr {
@@ -131,7 +131,7 @@ impl BinaryHashRepr for bool {
     fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
         writer.write(&[*self as u8]);
     }
-    fn binary_len(&self) -> usize {
-        1
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }

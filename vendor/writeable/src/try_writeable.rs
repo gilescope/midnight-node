@@ -151,9 +151,9 @@ pub trait TryWriteable {
     fn try_write_to<W: fmt::Write + ?Sized>(
         &self,
         sink: &mut W,
-    ) -> Result<Result<(), Self::Error>, fmt::Error> {
-        self.try_write_to_parts(&mut CoreWriteAsPartsWrite(sink))
-    }
+    ) -> Result<Result<(), Self::Error>, fmt::Error> { unreachable!() 
+
+}
 
     /// Writes the content of this writeable to a sink with parts (annotations).
     ///
@@ -171,9 +171,9 @@ pub trait TryWriteable {
     ///
     /// This function returns the length of the "lossy mode" string; for more information,
     /// see [`TryWriteable::try_write_to()`].
-    fn writeable_length_hint(&self) -> LengthHint {
-        LengthHint::undefined()
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     /// Writes the content of this writeable to a string.
     ///
@@ -194,20 +194,20 @@ pub trait TryWriteable {
     ///     .map_err(|(e, _)| e);
     /// ```
     #[cfg(feature = "alloc")]
-    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Self::Error, Cow<'_, str>)> {
-        let hint = self.writeable_length_hint();
-        if hint.is_zero() {
-            return Ok(Cow::Borrowed(""));
-        }
-        let mut output = String::with_capacity(hint.capacity());
-        match self
-            .try_write_to(&mut output)
-            .unwrap_or_else(|fmt::Error| Ok(()))
-        {
-            Ok(()) => Ok(Cow::Owned(output)),
-            Err(e) => Err((e, Cow::Owned(output))),
-        }
-    }
+    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Self::Error, Cow<'_, str>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, E> TryWriteable for Result<T, E>
@@ -221,42 +221,42 @@ where
     fn try_write_to<W: fmt::Write + ?Sized>(
         &self,
         sink: &mut W,
-    ) -> Result<Result<(), Self::Error>, fmt::Error> {
-        match self {
-            Ok(t) => t.write_to(sink).map(Ok),
-            Err(e) => e.write_to(sink).map(|()| Err(e.clone())),
-        }
-    }
+    ) -> Result<Result<(), Self::Error>, fmt::Error> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn try_write_to_parts<S: PartsWrite + ?Sized>(
         &self,
         sink: &mut S,
-    ) -> Result<Result<(), Self::Error>, fmt::Error> {
-        match self {
-            Ok(t) => t.write_to_parts(sink).map(Ok),
-            Err(e) => sink
-                .with_part(Part::ERROR, |sink| e.write_to_parts(sink))
-                .map(|()| Err(e.clone())),
-        }
-    }
+    ) -> Result<Result<(), Self::Error>, fmt::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        match self {
-            Ok(t) => t.writeable_length_hint(),
-            Err(e) => e.writeable_length_hint(),
-        }
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Self::Error, Cow<'_, str>)> {
-        match self {
-            Ok(t) => Ok(t.write_to_string()),
-            Err(e) => Err((e.clone(), e.write_to_string())),
-        }
-    }
+    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Self::Error, Cow<'_, str>)> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A wrapper around [`TryWriteable`] that implements [`Writeable`]
@@ -271,36 +271,36 @@ where
     T: TryWriteable<Error = Infallible>,
 {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        match self.0.try_write_to(sink) {
-            Ok(Ok(())) => Ok(()),
-            Ok(Err(infallible)) => match infallible {},
-            Err(e) => Err(e),
-        }
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn write_to_parts<S: PartsWrite + ?Sized>(&self, sink: &mut S) -> fmt::Result {
-        match self.0.try_write_to_parts(sink) {
-            Ok(Ok(())) => Ok(()),
-            Ok(Err(infallible)) => match infallible {},
-            Err(e) => Err(e),
-        }
-    }
+    fn write_to_parts<S: PartsWrite + ?Sized>(&self, sink: &mut S) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        self.0.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn write_to_string(&self) -> Cow<'_, str> {
-        match self.0.try_write_to_string() {
-            Ok(s) => s,
-            Err((infallible, _)) => match infallible {},
-        }
-    }
+    fn write_to_string(&self) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for TryWriteableInfallibleAsWriteable<T>
@@ -308,9 +308,9 @@ where
     T: TryWriteable<Error = Infallible>,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.write_to(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A wrapper around [`Writeable`] that implements [`TryWriteable`]
@@ -330,28 +330,28 @@ where
     fn try_write_to<W: fmt::Write + ?Sized>(
         &self,
         sink: &mut W,
-    ) -> Result<Result<(), Infallible>, fmt::Error> {
-        self.0.write_to(sink).map(Ok)
-    }
+    ) -> Result<Result<(), Infallible>, fmt::Error> { unreachable!() 
+
+}
 
     #[inline]
     fn try_write_to_parts<S: PartsWrite + ?Sized>(
         &self,
         sink: &mut S,
-    ) -> Result<Result<(), Infallible>, fmt::Error> {
-        self.0.write_to_parts(sink).map(Ok)
-    }
+    ) -> Result<Result<(), Infallible>, fmt::Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        self.0.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Infallible, Cow<'_, str>)> {
-        Ok(self.0.write_to_string())
-    }
+    fn try_write_to_string(&self) -> Result<Cow<'_, str>, (Infallible, Cow<'_, str>)> { unreachable!() 
+
+}
 }
 
 /// Testing macros for types implementing [`TryWriteable`].

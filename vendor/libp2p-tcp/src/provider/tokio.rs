@@ -121,9 +121,9 @@ impl Provider for Tcp {
 pub struct TcpStream(pub tokio::net::TcpStream);
 
 impl From<TcpStream> for tokio::net::TcpStream {
-    fn from(t: TcpStream) -> tokio::net::TcpStream {
-        t.0
-    }
+    fn from(t: TcpStream) -> tokio::net::TcpStream { unreachable!() 
+
+}
 }
 
 impl AsyncRead for TcpStream {

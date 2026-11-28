@@ -34,9 +34,9 @@ pub struct PendingConnectionHandler {
 }
 
 impl PendingConnectionHandler {
-    pub fn new(protocol_name: String) -> Self {
-        PendingConnectionHandler { protocol_name }
-    }
+    pub fn new(protocol_name: String) -> Self { unreachable!() 
+
+}
 }
 
 impl ConnectionHandler for PendingConnectionHandler {
@@ -47,22 +47,22 @@ impl ConnectionHandler for PendingConnectionHandler {
     type OutboundOpenInfo = Void;
     type InboundOpenInfo = ();
 
-    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> {
-        SubstreamProtocol::new(PendingUpgrade::new(self.protocol_name.clone()), ())
-    }
+    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> { unreachable!() 
 
-    fn on_behaviour_event(&mut self, v: Self::FromBehaviour) {
-        void::unreachable(v)
-    }
+}
+
+    fn on_behaviour_event(&mut self, v: Self::FromBehaviour) { unreachable!() 
+
+}
 
     fn poll(
         &mut self,
         _: &mut Context<'_>,
     ) -> Poll<
         ConnectionHandlerEvent<Self::OutboundProtocol, Self::OutboundOpenInfo, Self::ToBehaviour>,
-    > {
-        Poll::Pending
-    }
+    > { unreachable!() 
+
+}
 
     fn on_connection_event(
         &mut self,
@@ -72,26 +72,26 @@ impl ConnectionHandler for PendingConnectionHandler {
             Self::InboundOpenInfo,
             Self::OutboundOpenInfo,
         >,
-    ) {
-        match event {
-            ConnectionEvent::FullyNegotiatedInbound(FullyNegotiatedInbound {
-                protocol, ..
-            }) => void::unreachable(protocol),
-            ConnectionEvent::FullyNegotiatedOutbound(FullyNegotiatedOutbound {
-                protocol,
-                info: _info,
-            }) => {
-                void::unreachable(protocol);
-                #[allow(unreachable_code, clippy::used_underscore_binding)]
-                {
-                    void::unreachable(_info);
-                }
-            }
-            ConnectionEvent::AddressChange(_)
-            | ConnectionEvent::DialUpgradeError(_)
-            | ConnectionEvent::ListenUpgradeError(_)
-            | ConnectionEvent::LocalProtocolsChange(_)
-            | ConnectionEvent::RemoteProtocolsChange(_) => {}
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

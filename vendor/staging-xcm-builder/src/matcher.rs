@@ -33,11 +33,11 @@ pub trait CreateMatcher {
 impl<'a, Call> CreateMatcher for &'a mut [Instruction<Call>] {
 	type Matcher = Matcher<'a, Call>;
 
-	fn matcher(self) -> Self::Matcher {
-		let total_inst = self.len();
+	fn matcher(self) -> Self::Matcher { unreachable!() 
 
-		Matcher { xcm: self, current_idx: 0, total_inst }
-	}
+
+
+}
 }
 
 /// API that allows to pattern-match against anything that is contained within an XCM.
@@ -107,9 +107,9 @@ pub trait MatchXcm {
 	where
 		Self: Sized,
 		C: Fn(&Self::Inst) -> bool,
-	{
-		Self::match_next_inst_while(self, cond, |_| Ok(ControlFlow::Continue(())))
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Struct created from calling `fn matcher()` on a mutable slice of `Instruction`s.
@@ -130,47 +130,47 @@ impl<'a, Call> MatchXcm for Matcher<'a, Call> {
 	fn assert_remaining_insts(self, n: usize) -> Result<Self, Self::Error>
 	where
 		Self: Sized,
-	{
-		if self.total_inst - self.current_idx != n {
-			return Err(ProcessMessageError::BadFormat);
-		}
+	{ unreachable!() 
 
-		Ok(self)
-	}
+
+
+
+
+}
 
 	fn match_next_inst<F>(mut self, mut f: F) -> Result<Self, Self::Error>
 	where
 		Self: Sized,
 		F: FnMut(&mut Self::Inst) -> Result<(), Self::Error>,
-	{
-		if self.current_idx < self.total_inst {
-			f(&mut self.xcm[self.current_idx])?;
-			self.current_idx += 1;
-			Ok(self)
-		} else {
-			Err(ProcessMessageError::BadFormat)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn match_next_inst_while<C, F>(mut self, cond: C, mut f: F) -> Result<Self, Self::Error>
 	where
 		Self: Sized,
 		C: Fn(&Self::Inst) -> bool,
 		F: FnMut(&mut Self::Inst) -> Result<ControlFlow<()>, Self::Error>,
-	{
-		if self.current_idx >= self.total_inst {
-			return Err(ProcessMessageError::BadFormat);
-		}
+	{ unreachable!() 
 
-		while self.current_idx < self.total_inst && cond(&self.xcm[self.current_idx]) {
-			if let ControlFlow::Break(()) = f(&mut self.xcm[self.current_idx])? {
-				break;
-			}
-			self.current_idx += 1;
-		}
 
-		Ok(self)
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

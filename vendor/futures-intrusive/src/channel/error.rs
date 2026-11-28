@@ -19,20 +19,20 @@ pub enum TryReceiveError {
 
 impl TryReceiveError {
     /// Returns whether the error is the `Empty` variant.
-    pub fn is_empty(self) -> bool {
-        match self {
-            Self::Empty => true,
-            _ => false,
-        }
-    }
+    pub fn is_empty(self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the error is the `Closed` variant.
-    pub fn is_closed(self) -> bool {
-        match self {
-            Self::Closed => true,
-            _ => false,
-        }
-    }
+    pub fn is_closed(self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// The error which is returned when trying to send on a channel
@@ -47,26 +47,26 @@ pub enum TrySendError<T> {
 
 impl<T> TrySendError<T> {
     /// Converts the error into its inner value.
-    pub fn into_inner(self) -> T {
-        match self {
-            Self::Closed(inner) => inner,
-            Self::Full(inner) => inner,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the error is the `WouldBlock` variant.
-    pub fn is_full(&self) -> bool {
-        match self {
-            Self::Full(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the error is the `Closed` variant.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            Self::Closed(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }

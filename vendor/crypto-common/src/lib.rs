@@ -166,11 +166,11 @@ pub trait KeyInit: KeySizeUser + Sized {
     /// Returns [`InvalidLength`] in the event the length of the provided slice is not equal to
     /// `<Self as KeySizeUser>::KeySize::USIZE`.
     #[inline]
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
-        <&Key<Self>>::try_from(key)
-            .map(Self::new)
-            .map_err(|_| InvalidLength)
-    }
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+}
 
     /// DEPRECATED: generate random key using the provided [`CryptoRng`].
     ///
@@ -184,9 +184,9 @@ pub trait KeyInit: KeySizeUser + Sized {
         note = "use the `Generate` trait impl on `Key` instead"
     )]
     #[cfg(feature = "rand_core")]
-    fn generate_key<R: CryptoRng>(rng: &mut R) -> Key<Self> {
-        Key::<Self>::generate_from_rng(rng)
-    }
+    fn generate_key<R: CryptoRng>(rng: &mut R) -> Key<Self> { unreachable!() 
+
+}
 }
 
 /// Types which can be initialized from a key and initialization vector (nonce).
@@ -199,11 +199,11 @@ pub trait KeyIvInit: KeySizeUser + IvSizeUser + Sized {
     /// # Errors
     /// Returns [`InvalidLength`] in the event that `key` and/or `iv` are not the expected length.
     #[inline]
-    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> {
-        let key = <&Key<Self>>::try_from(key).map_err(|_| InvalidLength)?;
-        let iv = <&Iv<Self>>::try_from(iv).map_err(|_| InvalidLength)?;
-        Ok(Self::new(key, iv))
-    }
+    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+}
 
     /// DEPRECATED: generate random key using the provided [`CryptoRng`].
     ///
@@ -217,9 +217,9 @@ pub trait KeyIvInit: KeySizeUser + IvSizeUser + Sized {
         note = "use the `Generate` trait impl on `Key` instead"
     )]
     #[cfg(feature = "rand_core")]
-    fn generate_key<R: CryptoRng>(rng: &mut R) -> Key<Self> {
-        Key::<Self>::generate_from_rng(rng)
-    }
+    fn generate_key<R: CryptoRng>(rng: &mut R) -> Key<Self> { unreachable!() 
+
+}
 
     /// DEPRECATED: generate random IV using the provided [`CryptoRng`].
     ///
@@ -233,9 +233,9 @@ pub trait KeyIvInit: KeySizeUser + IvSizeUser + Sized {
         note = "use the `Generate` trait impl on `Iv` instead"
     )]
     #[cfg(feature = "rand_core")]
-    fn generate_iv<R: CryptoRng>(rng: &mut R) -> Iv<Self> {
-        Iv::<Self>::generate_from_rng(rng)
-    }
+    fn generate_iv<R: CryptoRng>(rng: &mut R) -> Iv<Self> { unreachable!() 
+
+}
 
     /// DEPRECATED: generate random key and IV using the provided [`CryptoRng`].
     ///
@@ -250,11 +250,11 @@ pub trait KeyIvInit: KeySizeUser + IvSizeUser + Sized {
         note = "use the `Generate` trait impls on `Key` and `Iv` instead"
     )]
     #[cfg(feature = "rand_core")]
-    fn generate_key_iv<R: CryptoRng>(rng: &mut R) -> (Key<Self>, Iv<Self>) {
-        let key = Key::<Self>::generate_from_rng(rng);
-        let iv = Iv::<Self>::generate_from_rng(rng);
-        (key, iv)
-    }
+    fn generate_key_iv<R: CryptoRng>(rng: &mut R) -> (Key<Self>, Iv<Self>) { unreachable!() 
+
+
+
+}
 }
 
 /// Types which can be fallibly initialized from a key.
@@ -270,11 +270,11 @@ pub trait TryKeyInit: KeySizeUser + Sized {
     /// # Errors
     /// If the key is considered invalid according to rules specific to the implementing type.
     #[inline]
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidKey> {
-        <&Key<Self>>::try_from(key)
-            .map_err(|_| InvalidKey)
-            .and_then(Self::new)
-    }
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidKey> { unreachable!() 
+
+
+
+}
 }
 
 /// Types which can be initialized from another type (usually block ciphers).
@@ -298,10 +298,10 @@ pub trait InnerIvInit: InnerUser + IvSizeUser + Sized {
     /// # Errors
     /// Returns [`InvalidLength`]  in the event that `iv` is not the expected length.
     #[inline]
-    fn inner_iv_slice_init(inner: Self::Inner, iv: &[u8]) -> Result<Self, InvalidLength> {
-        let iv = <&Iv<Self>>::try_from(iv).map_err(|_| InvalidLength)?;
-        Ok(Self::inner_iv_init(inner, iv))
-    }
+    fn inner_iv_slice_init(inner: Self::Inner, iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+}
 }
 
 /// Trait for loading current IV state.
@@ -318,12 +318,12 @@ pub trait SetIvState: IvState {
 
     /// Execute the `f` closure with the current state and reset it back
     /// to the original state before the method returns.
-    fn peek<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
-        let iv = self.iv_state();
-        let res = f(self);
-        self.set_iv(&iv);
-        res
-    }
+    fn peek<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> KeySizeUser for T
@@ -340,14 +340,14 @@ where
     T::Inner: KeyInit,
 {
     #[inline]
-    fn new(key: &Key<Self>, iv: &Iv<Self>) -> Self {
-        Self::inner_iv_init(T::Inner::new(key), iv)
-    }
+    fn new(key: &Key<Self>, iv: &Iv<Self>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> {
-        T::Inner::new_from_slice(key).and_then(|i| T::inner_iv_slice_init(i, iv))
-    }
+    fn new_from_slices(key: &[u8], iv: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+}
 }
 
 impl<T> KeyInit for T
@@ -356,16 +356,16 @@ where
     T::Inner: KeyInit,
 {
     #[inline]
-    fn new(key: &Key<Self>) -> Self {
-        Self::inner_init(T::Inner::new(key))
-    }
+    fn new(key: &Key<Self>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
-        T::Inner::new_from_slice(key)
-            .map_err(|_| InvalidLength)
-            .map(Self::inner_init)
-    }
+    fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> { unreachable!() 
+
+
+
+}
 }
 
 /// Error type for [`TryKeyInit`] for cases where the provided bytes do not correspond to a
@@ -375,9 +375,9 @@ pub struct InvalidKey;
 
 impl fmt::Display for InvalidKey {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("InvalidKey")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidKey {}
@@ -390,9 +390,9 @@ pub struct InvalidLength;
 
 impl fmt::Display for InvalidLength {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Invalid Length")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidLength {}

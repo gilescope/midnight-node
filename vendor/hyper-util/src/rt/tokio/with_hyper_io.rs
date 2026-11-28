@@ -20,24 +20,24 @@ pin_project! {
 
 impl<I> WithHyperIo<I> {
     /// Wraps the inner I/O in an [`WithHyperIo<I>`]
-    pub fn new(inner: I) -> Self {
-        Self { inner }
-    }
+    pub fn new(inner: I) -> Self { unreachable!() 
+
+}
 
     /// Returns a reference to the inner type.
-    pub fn inner(&self) -> &I {
-        &self.inner
-    }
+    pub fn inner(&self) -> &I { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner type.
-    pub fn inner_mut(&mut self) -> &mut I {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut I { unreachable!() 
+
+}
 
     /// Consumes this wrapper and returns the inner type.
-    pub fn into_inner(self) -> I {
-        self.inner
-    }
+    pub fn into_inner(self) -> I { unreachable!() 
+
+}
 }
 
 /// [`WithHyperIo<I>`] is [`Read`] if `I` is [`AsyncRead`].
@@ -52,20 +52,20 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         mut buf: hyper::rt::ReadBufCursor<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        let n = unsafe {
-            let mut tbuf = tokio::io::ReadBuf::uninit(buf.as_mut());
-            match tokio::io::AsyncRead::poll_read(self.project().inner, cx, &mut tbuf) {
-                Poll::Ready(Ok(())) => tbuf.filled().len(),
-                other => return other,
-            }
-        };
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
 
-        unsafe {
-            buf.advance(n);
-        }
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`WithHyperIo<I>`] is [`Write`] if `I` is [`AsyncWrite`].
@@ -80,32 +80,32 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        tokio::io::AsyncWrite::poll_write(self.project().inner, cx, buf)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_flush(self.project().inner, cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_shutdown(self.project().inner, cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        tokio::io::AsyncWrite::is_write_vectored(&self.inner)
-    }
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[std::io::IoSlice<'_>],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        tokio::io::AsyncWrite::poll_write_vectored(self.project().inner, cx, bufs)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
+
+}
 }
 
 /// [`WithHyperIo<I>`] exposes its inner `I`'s [`AsyncRead`] implementation.
@@ -120,9 +120,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        self.project().inner.poll_read(cx, buf)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 }
 
 /// [`WithHyperIo<I>`] exposes its inner `I`'s [`AsyncWrite`] implementation.
@@ -137,34 +137,34 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        self.project().inner.poll_write(cx, buf)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> {
-        self.project().inner.poll_flush(cx)
-    }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     #[inline]
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        self.project().inner.poll_shutdown(cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_write_vectored(&self) -> bool {
-        self.inner.is_write_vectored()
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[std::io::IoSlice<'_>],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        self.project().inner.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
+
+}
 }

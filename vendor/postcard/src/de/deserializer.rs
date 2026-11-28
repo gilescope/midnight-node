@@ -19,18 +19,18 @@ where
     F: Flavor<'de> + 'de,
 {
     /// Obtain a Deserializer from a slice of bytes
-    pub fn from_flavor(flavor: F) -> Self {
-        Deserializer {
-            flavor,
-            _plt: PhantomData,
-        }
-    }
+    pub fn from_flavor(flavor: F) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return the remaining (unused) bytes in the Deserializer along with any
     /// additional data provided by the [`Flavor`]
-    pub fn finalize(self) -> Result<F::Remainder> {
-        self.flavor.finalize()
-    }
+    pub fn finalize(self) -> Result<F::Remainder> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserializer<'de, Slice<'de>> {
@@ -63,23 +63,23 @@ impl<'de, F: Flavor<'de>> Deserializer<'de, F> {
     }
 
     #[inline]
-    fn try_take_varint_u16(&mut self) -> Result<u16> {
-        let mut out = 0;
-        for i in 0..varint_max::<u16>() {
-            let val = self.flavor.pop()?;
-            let carry = (val & 0x7F) as u16;
-            out |= carry << (7 * i);
+    fn try_take_varint_u16(&mut self) -> Result<u16> { unreachable!() 
 
-            if (val & 0x80) == 0 {
-                if i == varint_max::<u16>() - 1 && val > max_of_last_byte::<u16>() {
-                    return Err(Error::DeserializeBadVarint);
-                } else {
-                    return Ok(out);
-                }
-            }
-        }
-        Err(Error::DeserializeBadVarint)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn try_take_varint_u32(&mut self) -> Result<u32> {
@@ -214,10 +214,10 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_any<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        // We wont ever support this.
-        Err(Error::WontImplement)
-    }
+    { unreachable!() 
+
+
+}
 
     // Take a boolean encoded as a u8
     #[inline]
@@ -237,18 +237,18 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_i8(self.flavor.pop()? as i8)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let v = self.try_take_varint_u16()?;
-        visitor.visit_i16(de_zig_zag_i16(v))
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value>
@@ -272,10 +272,10 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let v = self.try_take_varint_u128()?;
-        visitor.visit_i128(de_zig_zag_i128(v))
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value>
@@ -289,10 +289,10 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let v = self.try_take_varint_u16()?;
-        visitor.visit_u16(v)
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value>
@@ -325,45 +325,45 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let bytes = self.flavor.try_take_n_temp(4)?;
-        let mut buf = [0u8; 4];
-        buf.copy_from_slice(bytes);
-        visitor.visit_f32(f32::from_bits(u32::from_le_bytes(buf)))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let bytes = self.flavor.try_take_n_temp(8)?;
-        let mut buf = [0u8; 8];
-        buf.copy_from_slice(bytes);
-        visitor.visit_f64(f64::from_bits(u64::from_le_bytes(buf)))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let sz = self.try_take_varint_usize()?;
-        if sz > 4 {
-            return Err(Error::DeserializeBadChar);
-        }
-        let bytes: &[u8] = self.flavor.try_take_n_temp(sz)?;
-        // we pass the character through string conversion because
-        // this handles transforming the array of code units to a
-        // codepoint. we can't use char::from_u32() because it expects
-        // an already-processed codepoint.
-        let character = core::str::from_utf8(bytes)
-            .map_err(|_| Error::DeserializeBadChar)?
-            .chars()
-            .next()
-            .ok_or(Error::DeserializeBadChar)?;
-        visitor.visit_char(character)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value>
@@ -482,9 +482,9 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
@@ -530,19 +530,19 @@ impl<'de, F: Flavor<'de>> de::Deserializer<'de> for &mut Deserializer<'de, F> {
     fn deserialize_identifier<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        // Will not support
-        Err(Error::WontImplement)
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_ignored_any<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        // Will not support
-        Err(Error::WontImplement)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'de, F: Flavor<'de>> serde::de::VariantAccess<'de> for &mut Deserializer<'de, F> {
@@ -559,9 +559,9 @@ impl<'de, F: Flavor<'de>> serde::de::VariantAccess<'de> for &mut Deserializer<'d
     }
 
     #[inline]
-    fn tuple_variant<V: Visitor<'de>>(self, len: usize, visitor: V) -> Result<V::Value> {
-        serde::de::Deserializer::deserialize_tuple(self, len, visitor)
-    }
+    fn tuple_variant<V: Visitor<'de>>(self, len: usize, visitor: V) -> Result<V::Value> { unreachable!() 
+
+}
 
     #[inline]
     fn struct_variant<V: Visitor<'de>>(
@@ -585,8 +585,8 @@ impl<'de, F: Flavor<'de>> serde::de::EnumAccess<'de> for &mut Deserializer<'de, 
     }
 }
 
-fn de_zig_zag_i16(n: u16) -> i16 {
-    ((n >> 1) as i16) ^ (-((n & 0b1) as i16))
+fn de_zig_zag_i16(n: u16) -> i16 { unreachable!() 
+
 }
 
 fn de_zig_zag_i32(n: u32) -> i32 {
@@ -597,6 +597,6 @@ fn de_zig_zag_i64(n: u64) -> i64 {
     ((n >> 1) as i64) ^ (-((n & 0b1) as i64))
 }
 
-fn de_zig_zag_i128(n: u128) -> i128 {
-    ((n >> 1) as i128) ^ (-((n & 0b1) as i128))
+fn de_zig_zag_i128(n: u128) -> i128 { unreachable!() 
+
 }

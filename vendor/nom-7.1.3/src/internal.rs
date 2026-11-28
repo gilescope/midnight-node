@@ -33,15 +33,15 @@ pub trait Finish<I, O, E> {
 }
 
 impl<I, O, E> Finish<I, O, E> for IResult<I, O, E> {
-  fn finish(self) -> Result<(I, O), E> {
-    match self {
-      Ok(res) => Ok(res),
-      Err(Err::Error(e)) | Err(Err::Failure(e)) => Err(e),
-      Err(Err::Incomplete(_)) => {
-        panic!("Cannot call `finish()` on `Err(Err::Incomplete(_))`: this result means that the parser does not have enough data to decide, you should gather more data and try to reapply  the parser instead")
-      }
-    }
-  }
+  fn finish(self) -> Result<(I, O), E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Contains information on needed data if a parser returned `Incomplete`
@@ -56,26 +56,26 @@ pub enum Needed {
 
 impl Needed {
   /// Creates `Needed` instance, returns `Needed::Unknown` if the argument is zero
-  pub fn new(s: usize) -> Self {
-    match NonZeroUsize::new(s) {
-      Some(sz) => Needed::Size(sz),
-      None => Needed::Unknown,
-    }
-  }
+  pub fn new(s: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
   /// Indicates if we know how many bytes we need
-  pub fn is_known(&self) -> bool {
-    *self != Unknown
-  }
+  pub fn is_known(&self) -> bool { unreachable!() 
+
+}
 
   /// Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
   #[inline]
-  pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed {
-    match self {
-      Unknown => Unknown,
-      Size(n) => Needed::new(f(n)),
-    }
-  }
+  pub fn map<F: Fn(NonZeroUsize) -> usize>(self, f: F) -> Needed { unreachable!() 
+
+
+
+
+}
 }
 
 /// The `Err` enum indicates the parser was not successful
@@ -107,33 +107,33 @@ pub enum Err<E> {
 
 impl<E> Err<E> {
   /// Tests if the result is Incomplete
-  pub fn is_incomplete(&self) -> bool {
-    if let Err::Incomplete(_) = self {
-      true
-    } else {
-      false
-    }
-  }
+  pub fn is_incomplete(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
   /// Applies the given function to the inner error
   pub fn map<E2, F>(self, f: F) -> Err<E2>
   where
     F: FnOnce(E) -> E2,
-  {
-    match self {
-      Err::Incomplete(n) => Err::Incomplete(n),
-      Err::Failure(t) => Err::Failure(f(t)),
-      Err::Error(t) => Err::Error(f(t)),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Automatically converts between errors if the underlying type supports it
   pub fn convert<F>(e: Err<F>) -> Self
   where
     E: From<F>,
-  {
-    e.map(crate::lib::std::convert::Into::into)
-  }
+  { unreachable!() 
+
+}
 }
 
 impl<T> Err<(T, ErrorKind)> {
@@ -141,13 +141,13 @@ impl<T> Err<(T, ErrorKind)> {
   pub fn map_input<U, F>(self, f: F) -> Err<(U, ErrorKind)>
   where
     F: FnOnce(T) -> U,
-  {
-    match self {
-      Err::Incomplete(n) => Err::Incomplete(n),
-      Err::Failure((input, k)) => Err::Failure((f(input), k)),
-      Err::Error((input, k)) => Err::Error((f(input), k)),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Err<error::Error<T>> {
@@ -155,19 +155,19 @@ impl<T> Err<error::Error<T>> {
   pub fn map_input<U, F>(self, f: F) -> Err<error::Error<U>>
   where
     F: FnOnce(T) -> U,
-  {
-    match self {
-      Err::Incomplete(n) => Err::Incomplete(n),
-      Err::Failure(error::Error { input, code }) => Err::Failure(error::Error {
-        input: f(input),
-        code,
-      }),
-      Err::Error(error::Error { input, code }) => Err::Error(error::Error {
-        input: f(input),
-        code,
-      }),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -176,36 +176,36 @@ use crate::lib::std::{borrow::ToOwned, string::String, vec::Vec};
 impl Err<(&[u8], ErrorKind)> {
   /// Obtaining ownership
   #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
-  pub fn to_owned(self) -> Err<(Vec<u8>, ErrorKind)> {
-    self.map_input(ToOwned::to_owned)
-  }
+  pub fn to_owned(self) -> Err<(Vec<u8>, ErrorKind)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Err<(&str, ErrorKind)> {
   /// Obtaining ownership
   #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
-  pub fn to_owned(self) -> Err<(String, ErrorKind)> {
-    self.map_input(ToOwned::to_owned)
-  }
+  pub fn to_owned(self) -> Err<(String, ErrorKind)> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Err<error::Error<&[u8]>> {
   /// Obtaining ownership
   #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
-  pub fn to_owned(self) -> Err<error::Error<Vec<u8>>> {
-    self.map_input(ToOwned::to_owned)
-  }
+  pub fn to_owned(self) -> Err<error::Error<Vec<u8>>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Err<error::Error<&str>> {
   /// Obtaining ownership
   #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
-  pub fn to_owned(self) -> Err<error::Error<String>> {
-    self.map_input(ToOwned::to_owned)
-  }
+  pub fn to_owned(self) -> Err<error::Error<String>> { unreachable!() 
+
+}
 }
 
 impl<E: Eq> Eq for Err<E> {}
@@ -214,14 +214,14 @@ impl<E> fmt::Display for Err<E>
 where
   E: fmt::Debug,
 {
-  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    match self {
-      Err::Incomplete(Needed::Size(u)) => write!(f, "Parsing requires {} bytes/chars", u),
-      Err::Incomplete(Needed::Unknown) => write!(f, "Parsing requires more data"),
-      Err::Failure(c) => write!(f, "Parsing Failure: {:?}", c),
-      Err::Error(c) => write!(f, "Parsing Error: {:?}", c),
-    }
-  }
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -232,9 +232,9 @@ impl<E> Error for Err<E>
 where
   E: fmt::Debug,
 {
-  fn source(&self) -> Option<&(dyn Error + 'static)> {
-    None // no underlying error
-  }
+  fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// All nom parsers implement this trait
@@ -248,13 +248,13 @@ pub trait Parser<I, O, E> {
   where
     G: Fn(O) -> O2,
     Self: core::marker::Sized,
-  {
-    Map {
-      f: self,
-      g,
-      phantom: core::marker::PhantomData,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Creates a second parser from the output of the first one, then apply over the rest of the input
   fn flat_map<G, H, O2>(self, g: G) -> FlatMap<Self, G, O>
@@ -262,59 +262,59 @@ pub trait Parser<I, O, E> {
     G: FnMut(O) -> H,
     H: Parser<I, O2, E>,
     Self: core::marker::Sized,
-  {
-    FlatMap {
-      f: self,
-      g,
-      phantom: core::marker::PhantomData,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Applies a second parser over the output of the first one
   fn and_then<G, O2>(self, g: G) -> AndThen<Self, G, O>
   where
     G: Parser<O, O2, E>,
     Self: core::marker::Sized,
-  {
-    AndThen {
-      f: self,
-      g,
-      phantom: core::marker::PhantomData,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   /// Applies a second parser after the first one, return their results as a tuple
   fn and<G, O2>(self, g: G) -> And<Self, G>
   where
     G: Parser<I, O2, E>,
     Self: core::marker::Sized,
-  {
-    And { f: self, g }
-  }
+  { unreachable!() 
+
+}
 
   /// Applies a second parser over the input if the first one failed
   fn or<G>(self, g: G) -> Or<Self, G>
   where
     G: Parser<I, O, E>,
     Self: core::marker::Sized,
-  {
-    Or { f: self, g }
-  }
+  { unreachable!() 
+
+}
 
   /// automatically converts the parser's output and error values to another type, as long as they
   /// implement the `From` trait
   fn into<O2: From<O>, E2: From<E>>(self) -> Into<Self, O, O2, E, E2>
   where
     Self: core::marker::Sized,
-  {
-    Into {
-      f: self,
-      phantom_out1: core::marker::PhantomData,
-      phantom_err1: core::marker::PhantomData,
-      phantom_out2: core::marker::PhantomData,
-      phantom_err2: core::marker::PhantomData,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, I, O, E, F> Parser<I, O, E> for F
@@ -331,9 +331,9 @@ use alloc::boxed::Box;
 
 #[cfg(feature = "alloc")]
 impl<'a, I, O, E> Parser<I, O, E> for Box<dyn Parser<I, O, E> + 'a> {
-  fn parse(&mut self, input: I) -> IResult<I, O, E> {
-    (**self).parse(input)
-  }
+  fn parse(&mut self, input: I) -> IResult<I, O, E> { unreachable!() 
+
+}
 }
 
 /// Implementation of `Parser::map`
@@ -345,12 +345,12 @@ pub struct Map<F, G, O1> {
 }
 
 impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Fn(O1) -> O2> Parser<I, O2, E> for Map<F, G, O1> {
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> {
-    match self.f.parse(i) {
-      Err(e) => Err(e),
-      Ok((i, o)) => Ok((i, (self.g)(o))),
-    }
-  }
+  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implementation of `Parser::flat_map`
@@ -364,10 +364,10 @@ pub struct FlatMap<F, G, O1> {
 impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Fn(O1) -> H, H: Parser<I, O2, E>> Parser<I, O2, E>
   for FlatMap<F, G, O1>
 {
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> {
-    let (i, o1) = self.f.parse(i)?;
-    (self.g)(o1).parse(i)
-  }
+  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
+
+
+}
 }
 
 /// Implementation of `Parser::and_then`
@@ -381,11 +381,11 @@ pub struct AndThen<F, G, O1> {
 impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Parser<O1, O2, E>> Parser<I, O2, E>
   for AndThen<F, G, O1>
 {
-  fn parse(&mut self, i: I) -> IResult<I, O2, E> {
-    let (i, o1) = self.f.parse(i)?;
-    let (_, o2) = self.g.parse(o1)?;
-    Ok((i, o2))
-  }
+  fn parse(&mut self, i: I) -> IResult<I, O2, E> { unreachable!() 
+
+
+
+}
 }
 
 /// Implementation of `Parser::and`
@@ -398,11 +398,11 @@ pub struct And<F, G> {
 impl<'a, I, O1, O2, E, F: Parser<I, O1, E>, G: Parser<I, O2, E>> Parser<I, (O1, O2), E>
   for And<F, G>
 {
-  fn parse(&mut self, i: I) -> IResult<I, (O1, O2), E> {
-    let (i, o1) = self.f.parse(i)?;
-    let (i, o2) = self.g.parse(i)?;
-    Ok((i, (o1, o2)))
-  }
+  fn parse(&mut self, i: I) -> IResult<I, (O1, O2), E> { unreachable!() 
+
+
+
+}
 }
 
 /// Implementation of `Parser::or`
@@ -415,15 +415,15 @@ pub struct Or<F, G> {
 impl<'a, I: Clone, O, E: crate::error::ParseError<I>, F: Parser<I, O, E>, G: Parser<I, O, E>>
   Parser<I, O, E> for Or<F, G>
 {
-  fn parse(&mut self, i: I) -> IResult<I, O, E> {
-    match self.f.parse(i.clone()) {
-      Err(Err::Error(e1)) => match self.g.parse(i) {
-        Err(Err::Error(e2)) => Err(Err::Error(e1.or(e2))),
-        res => res,
-      },
-      res => res,
-    }
-  }
+  fn parse(&mut self, i: I) -> IResult<I, O, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of `Parser::into`
@@ -446,14 +446,14 @@ impl<
     F: Parser<I, O1, E1>,
   > Parser<I, O2, E2> for Into<F, O1, O2, E1, E2>
 {
-  fn parse(&mut self, i: I) -> IResult<I, O2, E2> {
-    match self.f.parse(i) {
-      Ok((i, o)) => Ok((i, o.into())),
-      Err(Err::Error(e)) => Err(Err::Error(e.into())),
-      Err(Err::Failure(e)) => Err(Err::Failure(e.into())),
-      Err(Err::Incomplete(e)) => Err(Err::Incomplete(e)),
-    }
-  }
+  fn parse(&mut self, i: I) -> IResult<I, O2, E2> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

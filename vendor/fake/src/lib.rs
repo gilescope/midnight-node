@@ -144,10 +144,10 @@ pub trait Dummy<T>: Sized {
     ///
     /// This can be left as a blanket implemented most of the time since it
     /// uses [`Dummy::dummy_with_rng`] under the hood.
-    fn dummy(config: &T) -> Self {
-        let mut r = rand::thread_rng();
-        Dummy::<T>::dummy_with_rng(config, &mut r)
-    }
+    fn dummy(config: &T) -> Self { unreachable!() 
+
+
+}
 
     /// Generate a dummy value for a given type using a random number
     /// generator.
@@ -164,13 +164,13 @@ mod private {
     where
         U: crate::Dummy<T>,
     {
-        fn _fake(&self) -> U {
-            U::dummy(self)
-        }
+        fn _fake(&self) -> U { unreachable!() 
 
-        fn _fake_with_rng<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> U {
-            U::dummy_with_rng(self, rng)
-        }
+}
+
+        fn _fake_with_rng<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> U { unreachable!() 
+
+}
     }
 }
 
@@ -201,25 +201,25 @@ pub trait Fake: Sized {
     fn fake<U>(&self) -> U
     where
         Self: private::FakeBase<U>,
-    {
-        self._fake()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn fake_with_rng<U, R: Rng + ?Sized>(&self, rng: &mut R) -> U
     where
         Self: private::FakeBase<U>,
-    {
-        self._fake_with_rng(rng)
-    }
+    { unreachable!() 
+
+}
 }
 impl<T> Fake for T {}
 
 #[cfg(feature = "geo")]
-fn unique<U: Dummy<Faker> + PartialEq, R: Rng + ?Sized>(rng: &mut R, len: usize) -> Vec<U> {
-    let mut set = Vec::<U>::new();
-    unique_append(&mut set, rng, len);
-    set
+fn unique<U: Dummy<Faker> + PartialEq, R: Rng + ?Sized>(rng: &mut R, len: usize) -> Vec<U> { unreachable!() 
+
+
+
 }
 
 #[cfg(feature = "geo")]
@@ -227,20 +227,20 @@ fn unique_append<U: Dummy<Faker> + PartialEq, R: Rng + ?Sized>(
     set: &mut Vec<U>,
     rng: &mut R,
     len: usize,
-) {
-    while set.len() != len {
-        let new_item: U = Faker.fake_with_rng(rng);
-        let mut found = false;
-        for item in &mut *set {
-            if *item == new_item {
-                found = true;
-                break;
-            }
-        }
-        if !found {
-            set.push(new_item);
-        }
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 #[macro_use]
 mod impls;

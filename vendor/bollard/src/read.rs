@@ -332,23 +332,23 @@ pin_project! {
 }
 
 impl IncomingStream {
-    pub(crate) fn new(incoming: Incoming) -> Self {
-        Self { inner: incoming }
-    }
+    pub(crate) fn new(incoming: Incoming) -> Self { unreachable!() 
+
+}
 }
 
 impl Stream for IncomingStream {
     type Item = Result<Bytes, Error>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        match futures_util::ready!(self.as_mut().project().inner.poll_frame(cx)?) {
-            Some(frame) => match frame.into_data() {
-                Ok(data) => Poll::Ready(Some(Ok(data))),
-                Err(_) => Poll::Ready(None),
-            },
-            None => Poll::Ready(None),
-        }
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "websocket")]
@@ -390,12 +390,12 @@ pub(crate) mod websocket {
 
     impl<S> WebSocketReader<S> {
         /// Create a new `WebSocketReader` from a WebSocket split stream.
-        pub fn new(stream: SplitStream<WebSocketStream<S>>) -> Self {
-            Self {
-                stream,
-                state: ReaderState::Waiting,
-            }
-        }
+        pub fn new(stream: SplitStream<WebSocketStream<S>>) -> Self { unreachable!() 
+
+
+
+
+}
     }
 
     impl<S> AsyncRead for WebSocketReader<S>
@@ -406,65 +406,65 @@ pub(crate) mod websocket {
             mut self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             read_buf: &mut ReadBuf<'_>,
-        ) -> Poll<io::Result<()>> {
-            loop {
-                match self.as_mut().project().state {
-                    ReaderState::Ready(ref chunk, ref mut pos) => {
-                        let chunk_start = *pos;
-                        let buf = read_buf.initialize_unfilled();
-                        let len = cmp::min(buf.len(), chunk.len() - chunk_start);
-                        let chunk_end = chunk_start + len;
+        ) -> Poll<io::Result<()>> { unreachable!() 
 
-                        buf[..len].copy_from_slice(&chunk[chunk_start..chunk_end]);
-                        *pos += len;
-                        read_buf.advance(len);
 
-                        if *pos >= chunk.len() {
-                            *self.as_mut().project().state = ReaderState::Waiting;
-                        }
-                        return Poll::Ready(Ok(()));
-                    }
-                    ReaderState::Waiting => {
-                        match self.as_mut().project().stream.poll_next(cx) {
-                            Poll::Ready(Some(Ok(msg))) => match msg {
-                                Message::Binary(data) => {
-                                    *self.as_mut().project().state = ReaderState::Ready(data, 0);
-                                    continue;
-                                }
-                                Message::Text(text) => {
-                                    *self.as_mut().project().state = ReaderState::Ready(
-                                        Bytes::copy_from_slice(text.as_bytes()),
-                                        0,
-                                    );
-                                    continue;
-                                }
-                                Message::Close(_) => {
-                                    *self.as_mut().project().state = ReaderState::Closed;
-                                    return Poll::Ready(Ok(()));
-                                }
-                                // Ping/Pong frames are handled by tungstenite automatically
-                                Message::Ping(_) | Message::Pong(_) | Message::Frame(_) => {
-                                    continue;
-                                }
-                            },
-                            Poll::Ready(Some(Err(e))) => {
-                                return Poll::Ready(Err(io::Error::other(e.to_string())));
-                            }
-                            Poll::Ready(None) => {
-                                *self.as_mut().project().state = ReaderState::Closed;
-                                return Poll::Ready(Ok(()));
-                            }
-                            Poll::Pending => {
-                                return Poll::Pending;
-                            }
-                        }
-                    }
-                    ReaderState::Closed => {
-                        return Poll::Ready(Ok(()));
-                    }
-                }
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     pin_project! {
@@ -485,12 +485,12 @@ pub(crate) mod websocket {
         S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
     {
         /// Create a new `WebSocketWriter` from a WebSocket split sink.
-        pub fn new(sink: SplitSink<WebSocketStream<S>, Message>) -> Self {
-            Self {
-                sink,
-                buffer: BytesMut::new(),
-            }
-        }
+        pub fn new(sink: SplitSink<WebSocketStream<S>, Message>) -> Self { unreachable!() 
+
+
+
+
+}
     }
 
     impl<S> AsyncWrite for WebSocketWriter<S>
@@ -501,70 +501,70 @@ pub(crate) mod websocket {
             self: Pin<&mut Self>,
             _cx: &mut Context<'_>,
             buf: &[u8],
-        ) -> Poll<Result<usize, io::Error>> {
-            let this = self.project();
-            this.buffer.extend_from_slice(buf);
-            Poll::Ready(Ok(buf.len()))
-        }
+        ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-            use futures_util::Sink;
 
-            let mut this = self.project();
 
-            if !this.buffer.is_empty() {
-                match this.sink.as_mut().poll_ready(cx) {
-                    Poll::Ready(Ok(())) => {}
-                    Poll::Ready(Err(e)) => {
-                        return Poll::Ready(Err(io::Error::other(e)));
-                    }
-                    Poll::Pending => return Poll::Pending,
-                }
+}
 
-                let data = this.buffer.split().freeze();
-                if let Err(e) = this.sink.as_mut().start_send(Message::Binary(data)) {
-                    return Poll::Ready(Err(io::Error::other(e)));
-                }
-            }
+        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
 
-            match this.sink.poll_flush(cx) {
-                Poll::Ready(Ok(())) => Poll::Ready(Ok(())),
-                Poll::Ready(Err(e)) => Poll::Ready(Err(io::Error::other(e))),
-                Poll::Pending => Poll::Pending,
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         fn poll_shutdown(
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Result<(), io::Error>> {
-            use futures_util::Sink;
+        ) -> Poll<Result<(), io::Error>> { unreachable!() 
 
-            let mut this = self.project();
 
-            // Flush any remaining buffered data
-            if !this.buffer.is_empty() {
-                match this.sink.as_mut().poll_ready(cx) {
-                    Poll::Ready(Ok(())) => {}
-                    Poll::Ready(Err(e)) => {
-                        return Poll::Ready(Err(io::Error::other(e)));
-                    }
-                    Poll::Pending => return Poll::Pending,
-                }
 
-                let data = this.buffer.split().freeze();
-                if let Err(e) = this.sink.as_mut().start_send(Message::Binary(data)) {
-                    return Poll::Ready(Err(io::Error::other(e)));
-                }
-            }
 
-            // Close the WebSocket connection
-            match this.sink.poll_close(cx) {
-                Poll::Ready(Ok(())) => Poll::Ready(Ok(())),
-                Poll::Ready(Err(e)) => Poll::Ready(Err(io::Error::other(e))),
-                Poll::Pending => Poll::Pending,
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

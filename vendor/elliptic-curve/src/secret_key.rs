@@ -90,10 +90,10 @@ where
     /// # Returns
     ///
     /// This will return a none if the scalar is all-zero.
-    pub fn from_scalar(scalar: impl Into<ScalarValue<C>>) -> CtOption<Self> {
-        let inner = scalar.into();
-        CtOption::new(Self { inner }, !inner.is_zero())
-    }
+    pub fn from_scalar(scalar: impl Into<ScalarValue<C>>) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     /// Borrow the inner secret [`ScalarValue`] value.
     ///
@@ -126,9 +126,9 @@ where
     pub fn public_key(&self) -> PublicKey<C>
     where
         C: CurveArithmetic,
-    {
-        PublicKey::from_secret_scalar(&self.to_nonzero_scalar())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize secret key from an encoded secret scalar.
     ///
@@ -182,9 +182,9 @@ where
     }
 
     /// Serialize the raw secret scalar using the curve's configured field endianness.
-    pub fn to_bytes(&self) -> FieldBytes<C> {
-        self.inner.to_bytes()
-    }
+    pub fn to_bytes(&self) -> FieldBytes<C> { unreachable!() 
+
+}
 
     /// Perform Elliptic Curve Diffie-Hellman with the given public key, returning a shared secret.
     ///
@@ -193,9 +193,9 @@ where
     pub fn diffie_hellman(&self, public_key: &PublicKey<C>) -> ecdh::SharedSecret<C>
     where
         C: CurveArithmetic,
-    {
-        ecdh::diffie_hellman(self.to_nonzero_scalar(), public_key.as_affine())
-    }
+    { unreachable!() 
+
+}
 
     /// Decode [`SecretKey`] from DER-encoded private key.
     ///
@@ -216,27 +216,27 @@ where
     where
         C: AssociatedOid + Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        #[allow(unused_assignments)]
-        let mut err: Option<DecodeError> = None;
+    { unreachable!() 
 
-        #[cfg(feature = "pkcs8")]
-        match ::pkcs8::DecodePrivateKey::from_pkcs8_der(der_bytes) {
-            Ok(sk) => return Ok(sk),
-            Err(e) => err = Some(e.into()),
-        }
 
-        #[cfg(feature = "sec1")]
-        match Self::from_sec1_der(der_bytes) {
-            Ok(sk) => return Ok(sk),
-            Err(e) => {
-                // Insert if we don't already have a PKCS#8 error
-                let _ = err.get_or_insert(e);
-            }
-        }
 
-        Err(err.expect("should be set"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode [`SecretKey`] from PEM-encoded private key.
     ///
@@ -253,17 +253,17 @@ where
     where
         C: AssociatedOid + Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let label = pem_rfc7468::decode_label(pem.as_bytes()).map_err(DecodeError::Pem)?;
+    { unreachable!() 
 
-        if ::pkcs8::PrivateKeyInfoRef::validate_pem_label(label).is_ok() {
-            return ::pkcs8::DecodePrivateKey::from_pkcs8_pem(pem).map_err(DecodeError::Pkcs8);
-        } else if ::sec1::EcPrivateKey::validate_pem_label(label).is_ok() {
-            return ::sec1::DecodeEcPrivateKey::from_sec1_pem(pem).map_err(DecodeError::Sec1);
-        }
 
-        Err(pem_rfc7468::Error::Label.into())
-    }
+
+
+
+
+
+
+
+}
 
     /// Deserialize secret key encoded in the SEC1 ASN.1 DER `ECPrivateKey` format.
     ///
@@ -275,10 +275,10 @@ where
     where
         C: AssociatedOid + Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let sec1_key = sec1::EcPrivateKey::try_from(der_bytes)?;
-        Self::try_from(sec1_key).map_err(|e| DecodeError::Sec1(e.into()))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Serialize secret key in the SEC1 ASN.1 DER `ECPrivateKey` format.
     ///
@@ -290,22 +290,22 @@ where
         C: AssociatedOid + CurveArithmetic,
         AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let private_key_bytes = Zeroizing::new(self.to_bytes());
-        let public_key_bytes = self.public_key().to_sec1_point(false);
-        let parameters = sec1::EcParameters::NamedCurve(C::OID);
+    { unreachable!() 
 
-        let ec_private_key = Zeroizing::new(
-            sec1::EcPrivateKey {
-                private_key: &private_key_bytes,
-                parameters: Some(parameters),
-                public_key: Some(public_key_bytes.as_bytes()),
-            }
-            .to_der()?,
-        );
 
-        Ok(ec_private_key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse [`SecretKey`] from PEM-encoded SEC1 `ECPrivateKey` format.
     ///
@@ -323,15 +323,15 @@ where
     where
         C: AssociatedOid + Curve + ValidatePublicKey,
         FieldBytesSize<C>: ModulusSize,
-    {
-        let (label, der_bytes) = pem::decode_vec(s.as_bytes()).map_err(DecodeError::Pem)?;
+    { unreachable!() 
 
-        if label != sec1::EcPrivateKey::PEM_LABEL {
-            return Err(pem_rfc7468::Error::Label.into());
-        }
 
-        Self::from_sec1_der(&der_bytes)
-    }
+
+
+
+
+
+}
 
     /// Serialize private key as self-zeroizing PEM-encoded SEC1 `ECPrivateKey`
     /// with the given [`pem::LineEnding`].
@@ -346,40 +346,40 @@ where
         C: AssociatedOid + CurveArithmetic,
         AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        self.to_sec1_der()
-            .ok()
-            .and_then(|der| {
-                pem::encode_string(sec1::EcPrivateKey::PEM_LABEL, line_ending, &der).ok()
-            })
-            .map(Zeroizing::new)
-            .ok_or(Error)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Deprecated: Generate a random [`SecretKey`].
     #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        Self::generate_from_rng(rng)
-    }
+    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> ConstantTimeEq for SecretKey<C>
 where
     C: Curve,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.inner.ct_eq(&other.inner)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> Debug for SecretKey<C>
 where
     C: Curve,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct(core::any::type_name::<Self>())
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<C> Drop for SecretKey<C>
@@ -398,9 +398,9 @@ impl<C> PartialEq for SecretKey<C>
 where
     C: Curve,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> Generate for SecretKey<C>
@@ -409,11 +409,11 @@ where
 {
     fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> {
-        Ok(Self {
-            inner: ScalarValue::<C>::try_generate_from_rng(rng)?,
-        })
-    }
+    ) -> core::result::Result<Self, R::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<C> KeySizeUser for SecretKey<C>
@@ -427,9 +427,9 @@ impl<C> TryKeyInit for SecretKey<C>
 where
     C: Curve,
 {
-    fn new(key_bytes: &FieldBytes<C>) -> core::result::Result<Self, InvalidKey> {
-        Self::from_bytes(key_bytes).map_err(|_| InvalidKey)
-    }
+    fn new(key_bytes: &FieldBytes<C>) -> core::result::Result<Self, InvalidKey> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -438,9 +438,9 @@ where
     C: AssociatedOid + Curve + ValidatePublicKey,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn from_sec1_der(bytes: &[u8]) -> sec1::Result<Self> {
-        Ok(sec1::EcPrivateKey::from_der(bytes)?.try_into()?)
-    }
+    fn from_sec1_der(bytes: &[u8]) -> sec1::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "arithmetic", feature = "sec1"))]
@@ -450,16 +450,16 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn to_sec1_der(&self) -> sec1::Result<der::SecretDocument> {
-        let private_key_bytes = Zeroizing::new(self.to_bytes());
-        let public_key_bytes = self.public_key().to_sec1_point(false);
+    fn to_sec1_der(&self) -> sec1::Result<der::SecretDocument> { unreachable!() 
 
-        Ok(der::SecretDocument::encode_msg(&sec1::EcPrivateKey {
-            private_key: &private_key_bytes,
-            parameters: Some(C::OID.into()),
-            public_key: Some(public_key_bytes.as_bytes()),
-        })?)
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -470,27 +470,27 @@ where
 {
     type Error = der::Error;
 
-    fn try_from(sec1_private_key: sec1::EcPrivateKey<'_>) -> der::Result<Self> {
-        if let Some(sec1::EcParameters::NamedCurve(curve_oid)) = sec1_private_key.parameters {
-            if C::OID != curve_oid {
-                return Err(der::Tag::ObjectIdentifier.value_error().into());
-            }
-        }
+    fn try_from(sec1_private_key: sec1::EcPrivateKey<'_>) -> der::Result<Self> { unreachable!() 
 
-        let secret_key = Self::from_slice(sec1_private_key.private_key)
-            .map_err(|_| der::Tag::OctetString.value_error())?;
 
-        if let Some(pk_bytes) = sec1_private_key.public_key {
-            let pk = Sec1Point::<C>::from_bytes(pk_bytes)
-                .map_err(|_| der::Tag::BitString.value_error())?;
 
-            if C::validate_public_key(&secret_key, &pk).is_err() {
-                return Err(der::Tag::BitString.value_error().into());
-            }
-        }
 
-        Ok(secret_key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -498,9 +498,9 @@ impl<C> From<NonZeroScalar<C>> for SecretKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: NonZeroScalar<C>) -> SecretKey<C> {
-        SecretKey::from(&scalar)
-    }
+    fn from(scalar: NonZeroScalar<C>) -> SecretKey<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -508,9 +508,9 @@ impl<C> From<&NonZeroScalar<C>> for SecretKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: &NonZeroScalar<C>) -> SecretKey<C> {
-        SecretKey {
-            inner: scalar.into(),
-        }
-    }
+    fn from(scalar: &NonZeroScalar<C>) -> SecretKey<C> { unreachable!() 
+
+
+
+}
 }

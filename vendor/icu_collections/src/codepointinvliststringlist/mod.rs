@@ -47,22 +47,22 @@ pub struct CodePointInversionListAndStringList<'data> {
 
 #[cfg(feature = "databake")]
 impl databake::Bake for CodePointInversionListAndStringList<'_> {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        env.insert("icu_collections");
-        let cp_inv_list = self.cp_inv_list.bake(env);
-        let str_list = self.str_list.bake(env);
-        // Safe because our parts are safe.
-        databake::quote! {
-            icu_collections::codepointinvliststringlist::CodePointInversionListAndStringList::from_parts_unchecked(#cp_inv_list, #str_list)
-        }
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl databake::BakeSize for CodePointInversionListAndStringList<'_> {
-    fn borrows_size(&self) -> usize {
-        self.cp_inv_list.borrows_size() + self.str_list.borrows_size()
-    }
+    fn borrows_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'data> CodePointInversionListAndStringList<'data> {
@@ -71,53 +71,53 @@ impl<'data> CodePointInversionListAndStringList<'data> {
     pub fn try_from(
         cp_inv_list: CodePointInversionList<'data>,
         str_list: VarZeroVec<'data, str>,
-    ) -> Result<Self, InvalidStringList> {
-        // Verify invariants:
-        // Do so by using the equivalent of str_list.iter().windows(2) to get
-        // overlapping windows of size 2. The above putative code is not possible
-        // because `.windows()` exists on a slice, but VarZeroVec cannot return a slice
-        // because the non-fixed size elements necessitate at least some type
-        // of allocation.
-        {
-            let mut it = str_list.iter();
-            if let Some(mut x) = it.next() {
-                if x.len() == 1 {
-                    return Err(InvalidStringList::InvalidStringLength(
-                        #[cfg(feature = "alloc")]
-                        x.to_string(),
-                    ));
-                }
-                for y in it {
-                    if x.len() == 1 {
-                        return Err(InvalidStringList::InvalidStringLength(
-                            #[cfg(feature = "alloc")]
-                            x.to_string(),
-                        ));
-                    } else if x == y {
-                        return Err(InvalidStringList::StringListNotUnique(
-                            #[cfg(feature = "alloc")]
-                            x.to_string(),
-                        ));
-                    } else if x > y {
-                        return Err(InvalidStringList::StringListNotSorted(
-                            #[cfg(feature = "alloc")]
-                            x.to_string(),
-                            #[cfg(feature = "alloc")]
-                            y.to_string(),
-                        ));
-                    }
+    ) -> Result<Self, InvalidStringList> { unreachable!() 
 
-                    // Next window begins. Update `x` here, `y` will be updated in next loop iteration.
-                    x = y;
-                }
-            }
-        }
 
-        Ok(CodePointInversionListAndStringList {
-            cp_inv_list,
-            str_list,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)] // databake internal
     pub const fn from_parts_unchecked(
@@ -133,14 +133,14 @@ impl<'data> CodePointInversionListAndStringList<'data> {
     /// Returns the number of elements in this set (its cardinality).
     /// Note than the elements of a set may include both individual
     /// codepoints and strings.
-    pub fn size(&self) -> usize {
-        self.cp_inv_list.size() + self.str_list.len()
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
 
     /// Return true if this set contains multi-code point strings or the empty string.
-    pub fn has_strings(&self) -> bool {
-        !self.str_list.is_empty()
-    }
+    pub fn has_strings(&self) -> bool { unreachable!() 
+
+}
 
     ///
     /// # Examples
@@ -163,29 +163,29 @@ impl<'data> CodePointInversionListAndStringList<'data> {
     /// assert!(cpilsl.contains_str("ቔ"));  // U+1254 ETHIOPIC SYLLABLE QHEE
     /// assert!(!cpilsl.contains_str("bazinga!"));
     /// ```
-    pub fn contains_str(&self, s: &str) -> bool {
-        let mut chars = s.chars();
-        if let Some(first_char) = chars.next() {
-            if chars.next().is_none() {
-                return self.contains(first_char);
-            }
-        }
-        self.str_list.binary_search(s).is_ok()
-    }
+    pub fn contains_str(&self, s: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// See [`Self::contains_str`]
-    pub fn contains_utf8(&self, s: &[u8]) -> bool {
-        use utf8_iter::Utf8CharsEx;
-        let mut chars = s.chars();
-        if let Some(first_char) = chars.next() {
-            if chars.next().is_none() {
-                return self.contains(first_char);
-            }
-        }
-        self.str_list
-            .binary_search_by(|t| t.as_bytes().cmp(s))
-            .is_ok()
-    }
+    pub fn contains_utf8(&self, s: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     ///
     /// # Examples
@@ -206,9 +206,9 @@ impl<'data> CodePointInversionListAndStringList<'data> {
     /// assert!(cpilsl.contains32(0x0042));
     /// assert!(!cpilsl.contains32(0x0080));
     /// ```
-    pub fn contains32(&self, cp: u32) -> bool {
-        self.cp_inv_list.contains32(cp)
-    }
+    pub fn contains32(&self, cp: u32) -> bool { unreachable!() 
+
+}
 
     ///
     /// # Examples
@@ -229,19 +229,19 @@ impl<'data> CodePointInversionListAndStringList<'data> {
     /// assert!(cpilsl.contains('ቔ'));  // U+1254 ETHIOPIC SYLLABLE QHEE
     /// assert!(!cpilsl.contains('\u{1_0000}'));
     /// assert!(!cpilsl.contains('🨫'));  // U+1FA2B NEUTRAL CHESS TURNED QUEEN
-    pub fn contains(&self, ch: char) -> bool {
-        self.contains32(ch as u32)
-    }
+    pub fn contains(&self, ch: char) -> bool { unreachable!() 
+
+}
 
     /// Access the underlying [`CodePointInversionList`].
-    pub fn code_points(&self) -> &CodePointInversionList<'data> {
-        &self.cp_inv_list
-    }
+    pub fn code_points(&self) -> &CodePointInversionList<'data> { unreachable!() 
+
+}
 
     /// Access the contained strings.
-    pub fn strings(&self) -> &VarZeroSlice<str> {
-        &self.str_list
-    }
+    pub fn strings(&self) -> &VarZeroSlice<str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -250,33 +250,33 @@ impl<'a> FromIterator<&'a str> for CodePointInversionListAndStringList<'_> {
     fn from_iter<I>(it: I) -> Self
     where
         I: IntoIterator<Item = &'a str>,
-    {
-        let mut builder = CodePointInversionListBuilder::new();
-        let mut strings = Vec::<&str>::new();
-        for s in it {
-            let mut chars = s.chars();
-            if let Some(first_char) = chars.next() {
-                if chars.next().is_none() {
-                    builder.add_char(first_char);
-                    continue;
-                }
-            }
-            strings.push(s);
-        }
+    { unreachable!() 
 
-        // Ensure that the string list is sorted. If not, the binary search that
-        // is used for `.contains(&str)` will return garbage output.
-        strings.sort_unstable();
-        strings.dedup();
 
-        let cp_inv_list = builder.build();
-        let str_list = VarZeroVec::<str>::from(&strings);
 
-        CodePointInversionListAndStringList {
-            cp_inv_list,
-            str_list,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Custom Errors for [`CodePointInversionListAndStringList`].

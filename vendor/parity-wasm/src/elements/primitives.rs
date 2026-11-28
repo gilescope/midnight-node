@@ -93,64 +93,64 @@ impl Serialize for VarUint32 {
 pub struct VarUint64(u64);
 
 impl From<VarUint64> for u64 {
-	fn from(var: VarUint64) -> u64 {
-		var.0
-	}
+	fn from(var: VarUint64) -> u64 { unreachable!() 
+
+}
 }
 
 impl Deserialize for VarUint64 {
 	type Error = Error;
 
-	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> {
-		let mut res = 0;
-		let mut shift = 0;
-		let mut u8buf = [0u8; 1];
-		loop {
-			if shift > 63 {
-				return Err(Error::InvalidVarUint64)
-			}
+	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> { unreachable!() 
 
-			reader.read(&mut u8buf)?;
-			let b = u8buf[0] as u64;
-			res |= (b & 0x7f).checked_shl(shift).ok_or(Error::InvalidVarUint64)?;
-			shift += 7;
-			if (b >> 7) == 0 {
-				if shift >= 64 && (b as u8).leading_zeros() < 7 {
-					return Err(Error::InvalidVarInt64)
-				}
-				break
-			}
-		}
-		Ok(VarUint64(res))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for VarUint64 {
 	type Error = Error;
 
-	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> {
-		let mut buf = [0u8; 1];
-		let mut v = self.0;
-		loop {
-			buf[0] = (v & 0b0111_1111) as u8;
-			v >>= 7;
-			if v > 0 {
-				buf[0] |= 0b1000_0000;
-			}
-			writer.write(&buf[..])?;
-			if v == 0 {
-				break
-			}
-		}
+	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<u64> for VarUint64 {
-	fn from(u: u64) -> VarUint64 {
-		VarUint64(u)
-	}
+	fn from(u: u64) -> VarUint64 { unreachable!() 
+
+}
 }
 
 /// 7-bit unsigned integer, encoded in LEB128 (always 1 byte length).

@@ -7,14 +7,14 @@ use std::error;
 pub struct InvalidOutputSize;
 
 impl fmt::Display for InvalidOutputSize {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("invalid output size")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl error::Error for InvalidOutputSize {
-    fn description(&self) -> &str {
-        "invalid output size"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }

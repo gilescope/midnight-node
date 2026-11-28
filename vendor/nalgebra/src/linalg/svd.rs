@@ -608,35 +608,35 @@ where
         S2: Storage<T, R2, C2>,
         DefaultAllocator: Allocator<C, C2> + Allocator<DimMinimum<R, C>, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2>,
-    {
-        if eps < T::RealField::zero() {
-            Err("SVD solve: the epsilon must be non-negative.")
-        } else {
-            match (&self.u, &self.v_t) {
-                (Some(u), Some(v_t)) => {
-                    let mut ut_b = u.ad_mul(b);
+    { unreachable!() 
 
-                    for j in 0..ut_b.ncols() {
-                        let mut col = ut_b.column_mut(j);
 
-                        for i in 0..self.singular_values.len() {
-                            let val = self.singular_values[i].clone();
-                            if val > eps {
-                                col[i] = col[i].clone().unscale(val);
-                            } else {
-                                col[i] = T::zero();
-                            }
-                        }
-                    }
 
-                    Ok(v_t.ad_mul(&ut_b))
-                }
-                (None, None) => Err("SVD solve: U and V^t have not been computed."),
-                (None, _) => Err("SVD solve: U has not been computed."),
-                (_, None) => Err("SVD solve: V^t has not been computed."),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// converts SVD results to Polar decomposition form of the original Matrix: `A = P' * U`.
     ///
@@ -649,16 +649,16 @@ where
             + Allocator<DimMinimum<R, C>> // mapped vals
             + Allocator<R, R> // result
             + Allocator<DimMinimum<R, C>, DimMinimum<R, C>>, // square matrix
-    {
-        match (&self.u, &self.v_t) {
-            (Some(u), Some(v_t)) => Some((
-                u * OMatrix::from_diagonal(&self.singular_values.map(|e| T::from_real(e)))
-                    * u.adjoint(),
-                u * v_t,
-            )),
-            _ => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ComplexField, R: DimMin<C>, C: Dim> SVD<T, R, C>
@@ -675,15 +675,15 @@ where
     /// Computes the Singular Value Decomposition of `matrix` using implicit shift.
     /// The singular values are guaranteed to be sorted in descending order.
     /// If this order is not required consider using `new_unordered`.
-    pub fn new(matrix: OMatrix<T, R, C>, compute_u: bool, compute_v: bool) -> Self {
-        let mut svd = Self::new_unordered(matrix, compute_u, compute_v);
+    pub fn new(matrix: OMatrix<T, R, C>, compute_u: bool, compute_v: bool) -> Self { unreachable!() 
 
-        if !Self::use_special_always_ordered_svd3() && !Self::use_special_always_ordered_svd2() {
-            svd.sort_by_singular_values();
-        }
 
-        svd
-    }
+
+
+
+
+
+}
 
     /// Attempts to compute the Singular Value Decomposition of `matrix` using implicit shift.
     /// The singular values are guaranteed to be sorted in descending order.
@@ -790,9 +790,9 @@ where
     /// The singular values are not guaranteed to be sorted in any particular order.
     /// If a descending order is required, consider using `singular_values` instead.
     #[must_use]
-    pub fn singular_values_unordered(&self) -> OVector<T::RealField, DimMinimum<R, C>> {
-        SVD::new_unordered(self.clone_owned(), false, false).singular_values
-    }
+    pub fn singular_values_unordered(&self) -> OVector<T::RealField, DimMinimum<R, C>> { unreachable!() 
+
+}
 
     /// Computes the rank of this matrix.
     ///
@@ -829,9 +829,9 @@ where
     /// The singular values are guaranteed to be sorted in descending order.
     /// If this order is not required consider using `singular_values_unordered`.
     #[must_use]
-    pub fn singular_values(&self) -> OVector<T::RealField, DimMinimum<R, C>> {
-        SVD::new(self.clone_owned(), false, false).singular_values
-    }
+    pub fn singular_values(&self) -> OVector<T::RealField, DimMinimum<R, C>> { unreachable!() 
+
+}
 }
 
 // Explicit formulae inspired from the paper "Computing the Singular Values of 2-by-2 Complex

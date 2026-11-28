@@ -75,29 +75,29 @@ where
     pub fn from_bytes(repr: &MontyFieldBytes<MOD, LIMBS>) -> CtOption<Self>
     where
         Uint<LIMBS>: ArrayEncoding,
-    {
-        let mut byte_array = ByteArray::<Uint<LIMBS>>::default();
-        debug_assert!(repr.len() <= byte_array.len());
+    { unreachable!() 
 
-        let offset = byte_array.len().saturating_sub(repr.len());
-        let uint = match MOD::BYTE_ORDER {
-            ByteOrder::BigEndian => {
-                byte_array[offset..].copy_from_slice(repr);
-                Uint::from_be_byte_array(byte_array)
-            }
-            ByteOrder::LittleEndian => {
-                // For little-endian encoding we place the serialized bytes starting
-                // from the least-significant end of the buffer.
-                //
-                // `repr` is at most as large as the underlying `Uint` byte size
-                // (see `MontyFieldParams::ByteSize`), so this slice is valid.
-                byte_array[..repr.len()].copy_from_slice(repr);
-                Uint::from_le_byte_array(byte_array)
-            }
-        };
 
-        Self::from_uint(&uint)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode field element from a canonical byte slice.
     ///
@@ -107,10 +107,10 @@ where
     pub fn from_slice(slice: &[u8]) -> Option<Self>
     where
         Uint<LIMBS>: ArrayEncoding,
-    {
-        let array = Array::try_from(slice).ok()?;
-        Self::from_bytes(&array).into()
-    }
+    { unreachable!() 
+
+
+}
 
     /// Decode a field element from hex-encoded bytes.
     ///
@@ -162,12 +162,12 @@ where
     /// The `CtOption` equivalent of `None` if the input overflows the modulus.
     #[inline]
     #[must_use]
-    pub fn from_uint(uint: &Uint<LIMBS>) -> CtOption<Self> {
-        let is_some = ctutils::CtLt::ct_lt(uint, MOD::PARAMS.modulus());
+    pub fn from_uint(uint: &Uint<LIMBS>) -> CtOption<Self> { unreachable!() 
 
-        // TODO(tarcieri): avoid unnecessary reduction here
-        CtOption::new(Self::from_uint_reduced(uint), is_some.into())
-    }
+
+
+
+}
 
     /// Convert a `u32` into a [`MontyFieldElement`].
     ///
@@ -250,28 +250,28 @@ where
     where
         MOD: MontyFieldParams<LIMBS>,
         Uint<LIMBS>: ArrayEncoding,
-    {
-        let mut repr = MontyFieldBytes::<MOD, LIMBS>::default();
-        debug_assert!(repr.len() <= <Uint::<LIMBS> as ArrayEncoding>::ByteSize::USIZE);
+    { unreachable!() 
 
-        let offset = <Uint<LIMBS> as ArrayEncoding>::ByteSize::USIZE.saturating_sub(repr.len());
 
-        match MOD::BYTE_ORDER {
-            ByteOrder::BigEndian => {
-                let padded = self.inner.retrieve().to_be_byte_array();
-                repr.copy_from_slice(&padded[offset..]);
-            }
-            ByteOrder::LittleEndian => {
-                let padded = self.inner.retrieve().to_le_byte_array();
-                // For little-endian encoding we expose the least-significant bytes
-                // at the beginning of the representation.
-                let len = repr.len();
-                repr.copy_from_slice(&padded[..len]);
-            }
-        }
 
-        repr
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine if this field element is odd: `self mod 2 == 1`.
     ///
@@ -280,9 +280,9 @@ where
     /// If odd, return `Choice(1)`.  Otherwise, return `Choice(0)`.
     #[inline]
     #[must_use]
-    pub fn is_odd(&self) -> Choice {
-        self.inner.retrieve().is_odd().into()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determine if this field element is even: `self mod 2 == 0`.
     ///
@@ -291,9 +291,9 @@ where
     /// If even, return `Choice(1)`.  Otherwise, return `Choice(0)`.
     #[inline]
     #[must_use]
-    pub fn is_even(&self) -> Choice {
-        !self.is_odd()
-    }
+    pub fn is_even(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determine if this field element is zero.
     ///
@@ -302,9 +302,9 @@ where
     /// If zero, return `Choice(1)`.  Otherwise, return `Choice(0)`.
     #[inline]
     #[must_use]
-    pub fn is_zero(&self) -> Choice {
-        self.ct_eq(&Self::ZERO)
-    }
+    pub fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     /// Translate field element out of the Montgomery domain, returning a [`Uint`] in canonical form.
     #[inline]
@@ -370,16 +370,16 @@ where
     /// Compute field inversion: `1 / self`.
     #[inline]
     #[must_use]
-    pub fn invert(&self) -> CtOption<Self> {
-        CtOption::from(self.inner.invert()).map(|inner| Self { inner })
-    }
+    pub fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Compute field inversion: `1 / self` in variable-time.
     #[inline]
     #[must_use]
-    pub fn invert_vartime(&self) -> CtOption<Self> {
-        CtOption::from(self.inner.invert_vartime()).map(|inner| Self { inner })
-    }
+    pub fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Compute field inversion as a `const fn`. Panics if `self` is zero.
     ///
@@ -437,40 +437,40 @@ where
     const ZERO: Self = Self::ZERO;
     const ONE: Self = Self::ONE;
 
-    fn try_random<R: rand_core::TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        let mut bytes = MontyFieldBytes::<MOD, LIMBS>::default();
+    fn try_random<R: rand_core::TryRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
 
-        loop {
-            rng.try_fill_bytes(&mut bytes)?;
-            if let Some(fe) = Self::from_bytes(&bytes).into() {
-                return Ok(fe);
-            }
-        }
-    }
 
-    fn is_zero(&self) -> Choice {
-        Self::ZERO.ct_eq(self)
-    }
 
-    fn square(&self) -> Self {
-        self.square()
-    }
 
-    fn double(&self) -> Self {
-        self.double()
-    }
 
-    fn invert(&self) -> CtOption<Self> {
-        self.invert()
-    }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        self.inner.sqrt().map(|inner| Self { inner }).into()
-    }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+
+}
+
+    fn is_zero(&self) -> Choice { unreachable!() 
+
+}
+
+    fn square(&self) -> Self { unreachable!() 
+
+}
+
+    fn double(&self) -> Self { unreachable!() 
+
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> PrimeField for MontyFieldElement<MOD, LIMBS>
@@ -491,17 +491,17 @@ where
     const ROOT_OF_UNITY_INV: Self = Self::ROOT_OF_UNITY.const_invert();
     const DELTA: Self = Self::MULTIPLICATIVE_GENERATOR.sqn_vartime(Self::S as usize);
 
-    fn from_repr(bytes: Self::Repr) -> CtOption<Self> {
-        Self::from_bytes(&bytes)
-    }
+    fn from_repr(bytes: Self::Repr) -> CtOption<Self> { unreachable!() 
 
-    fn to_repr(&self) -> Self::Repr {
-        self.to_bytes()
-    }
+}
 
-    fn is_odd(&self) -> Choice {
-        self.is_odd()
-    }
+    fn to_repr(&self) -> Self::Repr { unreachable!() 
+
+}
+
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 //
@@ -558,9 +558,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn add_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> AddAssign<&Self> for MontyFieldElement<MOD, LIMBS>
@@ -568,9 +568,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn add_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> SubAssign<Self> for MontyFieldElement<MOD, LIMBS>
@@ -578,9 +578,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn sub_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> SubAssign<&Self> for MontyFieldElement<MOD, LIMBS>
@@ -588,9 +588,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn sub_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> MulAssign<&Self> for MontyFieldElement<MOD, LIMBS>
@@ -598,9 +598,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn mul_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: &MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> MulAssign for MontyFieldElement<MOD, LIMBS>
@@ -608,9 +608,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn mul_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: MontyFieldElement<MOD, LIMBS>) { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Neg for MontyFieldElement<MOD, LIMBS>
@@ -620,9 +620,9 @@ where
     type Output = MontyFieldElement<MOD, LIMBS>;
 
     #[inline]
-    fn neg(self) -> MontyFieldElement<MOD, LIMBS> {
-        <MontyFieldElement<MOD, LIMBS>>::neg(&self)
-    }
+    fn neg(self) -> MontyFieldElement<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Neg for &MontyFieldElement<MOD, LIMBS>
@@ -632,44 +632,44 @@ where
     type Output = MontyFieldElement<MOD, LIMBS>;
 
     #[inline]
-    fn neg(self) -> MontyFieldElement<MOD, LIMBS> {
-        <MontyFieldElement<MOD, LIMBS>>::neg(self)
-    }
+    fn neg(self) -> MontyFieldElement<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Sum for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Add::add).unwrap_or(Self::ZERO)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, MOD, const LIMBS: usize> Sum<&'a Self> for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn sum<I: Iterator<Item = &'a MontyFieldElement<MOD, LIMBS>>>(iter: I) -> Self {
-        iter.copied().sum()
-    }
+    fn sum<I: Iterator<Item = &'a MontyFieldElement<MOD, LIMBS>>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Product for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.reduce(Mul::mul).unwrap_or(Self::ONE)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, MOD: MontyFieldParams<LIMBS>, const LIMBS: usize>
     Product<&'a MontyFieldElement<MOD, LIMBS>> for MontyFieldElement<MOD, LIMBS>
 {
-    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        iter.copied().product()
-    }
+    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Invert for MontyFieldElement<MOD, LIMBS>
@@ -679,13 +679,13 @@ where
 {
     type Output = CtOption<Self>;
 
-    fn invert(&self) -> CtOption<Self> {
-        Self::invert(self)
-    }
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
 
-    fn invert_vartime(&self) -> CtOption<Self> {
-        Self::invert_vartime(self)
-    }
+}
+
+    fn invert_vartime(&self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Reduce<Uint<LIMBS>> for MontyFieldElement<MOD, LIMBS>
@@ -693,9 +693,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn reduce(w: &Uint<LIMBS>) -> Self {
-        Self::from_uint_reduced(w)
-    }
+    fn reduce(w: &Uint<LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Reduce<MontyFieldBytes<MOD, LIMBS>> for MontyFieldElement<MOD, LIMBS>
@@ -704,14 +704,14 @@ where
     Uint<LIMBS>: ArrayEncoding<ByteSize = MOD::ByteSize>,
 {
     #[inline]
-    fn reduce(bytes: &MontyFieldBytes<MOD, LIMBS>) -> Self {
-        let uint = match MOD::BYTE_ORDER {
-            ByteOrder::BigEndian => Uint::<LIMBS>::from_be_byte_array(bytes.clone()),
-            ByteOrder::LittleEndian => Uint::<LIMBS>::from_le_byte_array(bytes.clone()),
-        };
+    fn reduce(bytes: &MontyFieldBytes<MOD, LIMBS>) -> Self { unreachable!() 
 
-        Self::reduce(&uint)
-    }
+
+
+
+
+
+}
 }
 
 //
@@ -722,40 +722,40 @@ impl<MOD, const LIMBS: usize> ConditionallySelectable for MontyFieldElement<MOD,
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Self {
-            inner: MontyForm::conditional_select(&a.inner, &b.inner, choice),
-        }
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ConstantTimeEq for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.inner.ct_eq(&other.inner)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ConstantTimeGreater for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_gt(&self, other: &Self) -> Choice {
-        // TODO(tarcieri): impl `ConstantTimeGreater` for `ConstMontyForm`
-        self.inner.retrieve().ct_gt(&other.inner.retrieve())
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ConstantTimeLess for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_lt(&self, other: &Self) -> Choice {
-        // TODO(tarcieri): impl `ConstantTimeLess` for `ConstMontyForm`
-        ctutils::CtLt::ct_lt(&self.inner.retrieve(), &other.inner.retrieve()).into()
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+
+}
 }
 
 //
@@ -766,38 +766,38 @@ impl<MOD, const LIMBS: usize> ctutils::CtEq for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_eq(&self, other: &Self) -> ctutils::Choice {
-        ConstantTimeEq::ct_eq(self, other).into()
-    }
+    fn ct_eq(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ctutils::CtSelect for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self {
-        ConditionallySelectable::conditional_select(self, other, choice.into())
-    }
+    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ctutils::CtGt for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_gt(&self, other: &Self) -> ctutils::Choice {
-        // TODO(tarcieri): impl `ConstantTimeGreater` for `ConstMontyForm`
-        ctutils::CtGt::ct_gt(&self.inner.retrieve(), &other.inner.retrieve())
-    }
+    fn ct_gt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+
+}
 }
 
 impl<MOD, const LIMBS: usize> ctutils::CtLt for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn ct_lt(&self, other: &Self) -> ctutils::Choice {
-        // TODO(tarcieri): impl `ConstantTimeLess` for `ConstMontyForm`
-        ctutils::CtLt::ct_lt(&self.inner.retrieve(), &other.inner.retrieve())
-    }
+    fn ct_lt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+
+}
 }
 
 //
@@ -808,51 +808,51 @@ impl<MOD, const LIMBS: usize> fmt::Debug for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let canonical = self.to_canonical();
-        write!(
-            f,
-            "MontyFieldElement<p={}>(0x{:X})",
-            MOD::MODULUS_HEX,
-            canonical
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<MOD, const LIMBS: usize> fmt::Display for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> fmt::Binary for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Binary::fmt(&self.to_canonical(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> fmt::LowerHex for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::LowerHex::fmt(&self.to_canonical(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> fmt::UpperHex for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::UpperHex::fmt(&self.to_canonical(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 //
@@ -871,16 +871,16 @@ impl<MOD, const LIMBS: usize> Default for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn default() -> Self {
-        Self::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD: MontyFieldParams<LIMBS>, const LIMBS: usize> Eq for MontyFieldElement<MOD, LIMBS> {}
 impl<MOD: MontyFieldParams<LIMBS>, const LIMBS: usize> PartialEq for MontyFieldElement<MOD, LIMBS> {
-    fn eq(&self, rhs: &Self) -> bool {
-        self.inner.ct_eq(&(rhs.inner)).into()
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<u32> for MontyFieldElement<MOD, LIMBS>
@@ -888,9 +888,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn from(n: u32) -> MontyFieldElement<MOD, LIMBS> {
-        Self::from_uint_reduced(&Uint::from(n))
-    }
+    fn from(n: u32) -> MontyFieldElement<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<u64> for MontyFieldElement<MOD, LIMBS>
@@ -898,18 +898,18 @@ where
     MOD: MontyFieldParams<LIMBS>,
 {
     #[inline]
-    fn from(n: u64) -> MontyFieldElement<MOD, LIMBS> {
-        Self::from_u64(n)
-    }
+    fn from(n: u64) -> MontyFieldElement<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<u128> for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn from(n: u128) -> MontyFieldElement<MOD, LIMBS> {
-        Self::from_uint_reduced(&Uint::from(n))
-    }
+    fn from(n: u128) -> MontyFieldElement<MOD, LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<MontyFieldElement<MOD, LIMBS>> for MontyFieldBytes<MOD, LIMBS>
@@ -917,9 +917,9 @@ where
     MOD: MontyFieldParams<LIMBS>,
     Uint<LIMBS>: ArrayEncoding,
 {
-    fn from(fe: MontyFieldElement<MOD, LIMBS>) -> Self {
-        MontyFieldBytes::<MOD, LIMBS>::from(&fe)
-    }
+    fn from(fe: MontyFieldElement<MOD, LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<&MontyFieldElement<MOD, LIMBS>> for MontyFieldBytes<MOD, LIMBS>
@@ -927,27 +927,27 @@ where
     MOD: MontyFieldParams<LIMBS>,
     Uint<LIMBS>: ArrayEncoding,
 {
-    fn from(fe: &MontyFieldElement<MOD, LIMBS>) -> Self {
-        fe.to_bytes()
-    }
+    fn from(fe: &MontyFieldElement<MOD, LIMBS>) -> Self { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<MontyFieldElement<MOD, LIMBS>> for Uint<LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn from(fe: MontyFieldElement<MOD, LIMBS>) -> Uint<LIMBS> {
-        Uint::from(&fe)
-    }
+    fn from(fe: MontyFieldElement<MOD, LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> From<&MontyFieldElement<MOD, LIMBS>> for Uint<LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn from(fe: &MontyFieldElement<MOD, LIMBS>) -> Uint<LIMBS> {
-        fe.to_canonical()
-    }
+    fn from(fe: &MontyFieldElement<MOD, LIMBS>) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Generate for MontyFieldElement<MOD, LIMBS>
@@ -956,26 +956,26 @@ where
     MontyFieldBytes<MOD, LIMBS>: Copy,
     Uint<LIMBS>: ArrayEncoding,
 {
-    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> {
-        Self::try_random(rng)
-    }
+    fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(rng: &mut R) -> Result<Self, R::Error> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Ord for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.to_canonical().cmp(&other.to_canonical())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 impl<MOD, const LIMBS: usize> PartialOrd for MontyFieldElement<MOD, LIMBS>
 where
     MOD: MontyFieldParams<LIMBS>,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<MOD, const LIMBS: usize> Retrieve for MontyFieldElement<MOD, LIMBS>
@@ -984,9 +984,9 @@ where
 {
     type Output = Uint<LIMBS>;
 
-    fn retrieve(&self) -> Uint<LIMBS> {
-        self.to_canonical()
-    }
+    fn retrieve(&self) -> Uint<LIMBS> { unreachable!() 
+
+}
 }
 
 /// Compute `t = (modulus - 1) >> S`

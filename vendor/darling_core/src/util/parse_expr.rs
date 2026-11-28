@@ -21,28 +21,28 @@ use crate::{Error, FromMeta};
 
 /// Parse a [`Meta`] to an [`Expr`]; if the value is a string literal, the emitted
 /// expression will be a string literal.
-pub fn preserve_str_literal(meta: &Meta) -> crate::Result<Expr> {
-    match meta {
-        Meta::Path(_) => Err(Error::unsupported_format("path").with_span(meta)),
-        Meta::List(_) => Err(Error::unsupported_format("list").with_span(meta)),
-        Meta::NameValue(nv) => Ok(nv.value.clone()),
-    }
+pub fn preserve_str_literal(meta: &Meta) -> crate::Result<Expr> { unreachable!() 
+
+
+
+
+
 }
 
 /// Parse a [`Meta`] to an [`Expr`]; if the value is a string literal, the string's
 /// contents will be parsed as an expression and emitted.
-pub fn parse_str_literal(meta: &Meta) -> crate::Result<Expr> {
-    match meta {
-        Meta::Path(_) => Err(Error::unsupported_format("path").with_span(meta)),
-        Meta::List(_) => Err(Error::unsupported_format("list").with_span(meta)),
-        Meta::NameValue(nv) => {
-            if let Expr::Lit(expr_lit) = &nv.value {
-                Expr::from_value(&expr_lit.lit)
-            } else {
-                Ok(nv.value.clone())
-            }
-        }
-    }
+pub fn parse_str_literal(meta: &Meta) -> crate::Result<Expr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

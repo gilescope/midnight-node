@@ -76,69 +76,69 @@ impl From<Ident> for StringOrIdent {
     }
 }
 impl<'a> From<&'a str> for StringOrIdent {
-    fn from(s: &'a str) -> Self {
-        Self::String(s.to_owned())
-    }
+    fn from(s: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 /// A path of identifiers, like `mod::Type`.
 pub struct Path(Vec<StringOrIdent>);
 
 impl From<String> for Path {
-    fn from(s: String) -> Self {
-        StringOrIdent::from(s).into()
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ident> for Path {
-    fn from(i: Ident) -> Self {
-        StringOrIdent::from(i).into()
-    }
+    fn from(i: Ident) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for Path {
-    fn from(s: &str) -> Self {
-        StringOrIdent::from(s).into()
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<StringOrIdent> for Path {
-    fn from(value: StringOrIdent) -> Self {
-        Self(vec![value])
-    }
+    fn from(value: StringOrIdent) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<String> for Path {
-    fn from_iter<T: IntoIterator<Item = String>>(iter: T) -> Self {
-        iter.into_iter().map(StringOrIdent::from).collect()
-    }
+    fn from_iter<T: IntoIterator<Item = String>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<Ident> for Path {
-    fn from_iter<T: IntoIterator<Item = Ident>>(iter: T) -> Self {
-        iter.into_iter().map(StringOrIdent::from).collect()
-    }
+    fn from_iter<T: IntoIterator<Item = Ident>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> FromIterator<&'a str> for Path {
-    fn from_iter<T: IntoIterator<Item = &'a str>>(iter: T) -> Self {
-        iter.into_iter().map(StringOrIdent::from).collect()
-    }
+    fn from_iter<T: IntoIterator<Item = &'a str>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<StringOrIdent> for Path {
-    fn from_iter<T: IntoIterator<Item = StringOrIdent>>(iter: T) -> Self {
-        Self(iter.into_iter().collect())
-    }
+    fn from_iter<T: IntoIterator<Item = StringOrIdent>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl IntoIterator for Path {
     type Item = StringOrIdent;
     type IntoIter = std::vec::IntoIter<StringOrIdent>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// A struct or enum variant field.
@@ -150,14 +150,14 @@ struct Field {
 }
 
 impl Field {
-    fn new(name: impl Into<String>, vis: Visibility, ty: impl Into<String>) -> Self {
-        Self {
-            name: name.into(),
-            vis,
-            ty: ty.into(),
-            attributes: Vec::new(),
-        }
-    }
+    fn new(name: impl Into<String>, vis: Visibility, ty: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A builder for struct or enum variant fields.
@@ -211,10 +211,10 @@ impl<P> FieldBuilder<'_, P> {
         &mut self,
         name: impl AsRef<str>,
         value: impl FnOnce(&mut StreamBuilder) -> crate::Result,
-    ) -> crate::Result<&mut Self> {
-        self.current().with_attribute(name, value)?;
-        Ok(self)
-    }
+    ) -> crate::Result<&mut Self> { unreachable!() 
+
+
+}
 
     /// Add a parsed attribute to the field.
     ///
@@ -253,10 +253,10 @@ impl<P> FieldBuilder<'_, P> {
     pub fn with_parsed_attribute(
         &mut self,
         attribute: impl AsRef<str>,
-    ) -> crate::Result<&mut Self> {
-        self.current().with_parsed_attribute(attribute)?;
-        Ok(self)
-    }
+    ) -> crate::Result<&mut Self> { unreachable!() 
+
+
+}
 
     /// Add a token stream as an attribute to the field.
     ///
@@ -280,10 +280,10 @@ impl<P> FieldBuilder<'_, P> {
     ///     pub bar: u16
     /// }
     /// ```
-    pub fn with_attribute_stream(&mut self, attribute: impl Into<TokenStream>) -> &mut Self {
-        self.current().with_attribute_stream(attribute);
-        self
-    }
+    pub fn with_attribute_stream(&mut self, attribute: impl Into<TokenStream>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Add a field to the parent type.
     ///
@@ -305,35 +305,35 @@ impl<P> FieldBuilder<'_, P> {
     ///     bar: bool
     /// }
     /// ```
-    pub fn add_field(&mut self, name: impl Into<String>, ty: impl Into<String>) -> &mut Self {
-        self.fields.push(Field::new(name, Visibility::Default, ty));
-        self
-    }
+    pub fn add_field(&mut self, name: impl Into<String>, ty: impl Into<String>) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 // Only allow `pub` on struct fields
 impl<'a, P: Parent> FieldBuilder<'_, GenStruct<'a, P>> {
     /// Make the field public.
-    pub fn make_pub(&mut self) -> &mut Self {
-        self.current().vis = Visibility::Pub;
-        self
-    }
+    pub fn make_pub(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, P> From<&'a mut Vec<Field>> for FieldBuilder<'a, P> {
-    fn from(fields: &'a mut Vec<Field>) -> Self {
-        Self {
-            fields,
-            _parent: PhantomData,
-        }
-    }
+    fn from(fields: &'a mut Vec<Field>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<P> FieldBuilder<'_, P> {
-    fn current(&mut self) -> &mut Field {
-        // A field is always added before this is called, so the unwrap doesn't fail.
-        self.fields.last_mut().unwrap()
-    }
+    fn current(&mut self) -> &mut Field { unreachable!() 
+
+
+}
 }
 
 /// A helper trait to share attribute code between struct and enum generators.
@@ -341,96 +341,96 @@ trait AttributeContainer {
     fn derives(&mut self) -> &mut Vec<Path>;
     fn attributes(&mut self) -> &mut Vec<StreamBuilder>;
 
-    fn with_derive(&mut self, derive: impl Into<Path>) -> &mut Self {
-        self.derives().push(derive.into());
-        self
-    }
+    fn with_derive(&mut self, derive: impl Into<Path>) -> &mut Self { unreachable!() 
 
-    fn with_derives<T: Into<Path>>(&mut self, derives: impl IntoIterator<Item = T>) -> &mut Self {
-        self.derives().extend(derives.into_iter().map(Into::into));
-        self
-    }
+
+}
+
+    fn with_derives<T: Into<Path>>(&mut self, derives: impl IntoIterator<Item = T>) -> &mut Self { unreachable!() 
+
+
+}
 
     fn with_attribute(
         &mut self,
         name: impl AsRef<str>,
         value: impl FnOnce(&mut StreamBuilder) -> crate::Result,
-    ) -> crate::Result<&mut Self> {
-        let mut stream = StreamBuilder::new();
-        value(stream.ident_str(name))?;
-        self.attributes().push(stream);
-        Ok(self)
-    }
+    ) -> crate::Result<&mut Self> { unreachable!() 
 
-    fn with_parsed_attribute(&mut self, attribute: impl AsRef<str>) -> crate::Result<&mut Self> {
-        let mut stream = StreamBuilder::new();
-        stream.push_parsed(attribute)?;
-        self.attributes().push(stream);
-        Ok(self)
-    }
 
-    fn with_attribute_stream(&mut self, attribute: impl Into<TokenStream>) -> &mut Self {
-        let stream = StreamBuilder {
-            stream: attribute.into(),
-        };
-        self.attributes().push(stream);
-        self
-    }
 
-    fn build_derives(&mut self, b: &mut StreamBuilder) -> &mut Self {
-        let derives = std::mem::take(self.derives());
-        if !derives.is_empty() {
-            build_attribute(b, |b| {
-                b.ident_str("derive").group(Delimiter::Parenthesis, |b| {
-                    for (idx, derive) in derives.into_iter().enumerate() {
-                        if idx > 0 {
-                            b.punct(',');
-                        }
-                        for (idx, component) in derive.into_iter().enumerate() {
-                            if idx > 0 {
-                                b.puncts("::");
-                            }
 
-                            match component {
-                                StringOrIdent::String(s) => b.ident_str(s),
-                                StringOrIdent::Ident(i) => b.ident(i),
-                            };
-                        }
-                    }
-                    Ok(())
-                })
-            })
-            .expect("could not build derives");
-        }
-        self
-    }
+}
 
-    fn build_attributes(&mut self, b: &mut StreamBuilder) -> &mut Self {
-        for attr in std::mem::take(self.attributes()) {
-            build_attribute(b, |b| Ok(b.extend(attr.stream))).expect("could not build attribute");
-        }
-        self
-    }
+    fn with_parsed_attribute(&mut self, attribute: impl AsRef<str>) -> crate::Result<&mut Self> { unreachable!() 
+
+
+
+
+}
+
+    fn with_attribute_stream(&mut self, attribute: impl Into<TokenStream>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
+
+    fn build_derives(&mut self, b: &mut StreamBuilder) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn build_attributes(&mut self, b: &mut StreamBuilder) -> &mut Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl AttributeContainer for Field {
-    fn derives(&mut self) -> &mut Vec<Path> {
-        unreachable!("fields cannot have derives")
-    }
+    fn derives(&mut self) -> &mut Vec<Path> { unreachable!() 
 
-    fn attributes(&mut self) -> &mut Vec<StreamBuilder> {
-        &mut self.attributes
-    }
+}
+
+    fn attributes(&mut self) -> &mut Vec<StreamBuilder> { unreachable!() 
+
+}
 }
 
 fn build_attribute<T>(b: &mut StreamBuilder, build: T) -> crate::Result
 where
     T: FnOnce(&mut StreamBuilder) -> crate::Result<&mut StreamBuilder>,
-{
-    b.punct('#').group(Delimiter::Bracket, |b| {
-        build(b)?;
-        Ok(())
-    })?;
+{ unreachable!() 
 
-    Ok(())
+
+
+
+
+
 }

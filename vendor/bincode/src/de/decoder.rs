@@ -47,9 +47,9 @@ impl<'de, R: BorrowReader<'de>, C: Config, Context> BorrowDecoder<'de>
 {
     type BR = R;
 
-    fn borrow_reader(&mut self) -> &mut Self::BR {
-        &mut self.reader
-    }
+    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
+
+}
 }
 
 impl<R: Reader, C: Config, Context> Decoder for DecoderImpl<R, C, Context> {
@@ -62,9 +62,9 @@ impl<R: Reader, C: Config, Context> Decoder for DecoderImpl<R, C, Context> {
         &mut self.reader
     }
 
-    fn config(&self) -> &Self::C {
-        &self.config
-    }
+    fn config(&self) -> &Self::C { unreachable!() 
+
+}
 
     #[inline]
     fn claim_bytes_read(&mut self, n: usize) -> Result<(), DecodeError> {
@@ -86,17 +86,17 @@ impl<R: Reader, C: Config, Context> Decoder for DecoderImpl<R, C, Context> {
     }
 
     #[inline]
-    fn unclaim_bytes_read(&mut self, n: usize) {
-        // C::LIMIT is a const so this check should get compiled away
-        if C::LIMIT.is_some() {
-            // We should always be claiming more than we unclaim, so this should never underflow
-            self.bytes_read -= n;
-        }
-    }
+    fn unclaim_bytes_read(&mut self, n: usize) { unreachable!() 
 
-    fn context(&mut self) -> &mut Self::Context {
-        &mut self.context
-    }
+
+
+
+
+}
+
+    fn context(&mut self) -> &mut Self::Context { unreachable!() 
+
+}
 }
 
 pub struct WithContext<'a, D: ?Sized, C> {
@@ -113,30 +113,30 @@ impl<Context, D: Decoder + ?Sized> Decoder for WithContext<'_, D, Context> {
 
     type Context = Context;
 
-    fn context(&mut self) -> &mut Self::Context {
-        &mut self.context
-    }
+    fn context(&mut self) -> &mut Self::Context { unreachable!() 
 
-    fn reader(&mut self) -> &mut Self::R {
-        self.decoder.reader()
-    }
+}
 
-    fn config(&self) -> &Self::C {
-        self.decoder.config()
-    }
+    fn reader(&mut self) -> &mut Self::R { unreachable!() 
 
-    fn claim_bytes_read(&mut self, n: usize) -> Result<(), DecodeError> {
-        self.decoder.claim_bytes_read(n)
-    }
+}
 
-    fn unclaim_bytes_read(&mut self, n: usize) {
-        self.decoder.unclaim_bytes_read(n)
-    }
+    fn config(&self) -> &Self::C { unreachable!() 
+
+}
+
+    fn claim_bytes_read(&mut self, n: usize) -> Result<(), DecodeError> { unreachable!() 
+
+}
+
+    fn unclaim_bytes_read(&mut self, n: usize) { unreachable!() 
+
+}
 }
 
 impl<'de, C, D: BorrowDecoder<'de>> BorrowDecoder<'de> for WithContext<'_, D, C> {
     type BR = D::BR;
-    fn borrow_reader(&mut self) -> &mut Self::BR {
-        self.decoder.borrow_reader()
-    }
+    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
+
+}
 }

@@ -65,9 +65,9 @@ impl TypeParameters {
     }
 
     /// Returns true if there are any unused type params
-    pub fn has_unused_type_params(&self) -> bool {
-        !self.unused.is_empty()
-    }
+    pub fn has_unused_type_params(&self) -> bool { unreachable!() 
+
+}
     pub(super) fn mark_used(&mut self, param: &TypeParameter) {
         self.unused.remove(param);
     }

@@ -1068,30 +1068,30 @@ impl RedeemerPurpose {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            RedeemerPurpose::Unspecified => "REDEEMER_PURPOSE_UNSPECIFIED",
-            RedeemerPurpose::Spend => "REDEEMER_PURPOSE_SPEND",
-            RedeemerPurpose::Mint => "REDEEMER_PURPOSE_MINT",
-            RedeemerPurpose::Cert => "REDEEMER_PURPOSE_CERT",
-            RedeemerPurpose::Reward => "REDEEMER_PURPOSE_REWARD",
-            RedeemerPurpose::Vote => "REDEEMER_PURPOSE_VOTE",
-            RedeemerPurpose::Propose => "REDEEMER_PURPOSE_PROPOSE",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "REDEEMER_PURPOSE_UNSPECIFIED" => Some(Self::Unspecified),
-            "REDEEMER_PURPOSE_SPEND" => Some(Self::Spend),
-            "REDEEMER_PURPOSE_MINT" => Some(Self::Mint),
-            "REDEEMER_PURPOSE_CERT" => Some(Self::Cert),
-            "REDEEMER_PURPOSE_REWARD" => Some(Self::Reward),
-            "REDEEMER_PURPOSE_VOTE" => Some(Self::Vote),
-            "REDEEMER_PURPOSE_PROPOSE" => Some(Self::Propose),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -1105,22 +1105,22 @@ impl MirSource {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            MirSource::Unspecified => "MIR_SOURCE_UNSPECIFIED",
-            MirSource::Reserves => "MIR_SOURCE_RESERVES",
-            MirSource::Treasury => "MIR_SOURCE_TREASURY",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "MIR_SOURCE_UNSPECIFIED" => Some(Self::Unspecified),
-            "MIR_SOURCE_RESERVES" => Some(Self::Reserves),
-            "MIR_SOURCE_TREASURY" => Some(Self::Treasury),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 /// Encoded file descriptor set for the `utxorpc.v1alpha.cardano` package
 pub const FILE_DESCRIPTOR_SET: &[u8] = &[

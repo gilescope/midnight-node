@@ -236,27 +236,27 @@ impl<'r> BinDecodable<'r> for SRV {
 }
 
 impl RecordData for SRV {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::SRV(data) => Ok(data),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::SRV(data) => Some(data),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::SRV
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::SRV(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [RFC 2782, DNS SRV RR, February 2000](https://tools.ietf.org/html/rfc2782)

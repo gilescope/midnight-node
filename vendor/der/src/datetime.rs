@@ -168,306 +168,306 @@ impl DateTime {
     /// Returns error if the value is outside the supported date range.
     // TODO(tarcieri): checked arithmetic
     #[allow(clippy::arithmetic_side_effects)]
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> {
-        if unix_duration > MAX_UNIX_DURATION {
-            return Err(ErrorKind::DateTime.into());
-        }
+    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
 
-        let secs_since_epoch = unix_duration.as_secs();
 
-        /// 2000-03-01 (mod 400 year, immediately after Feb 29)
-        const LEAPOCH: i64 = 11017;
-        const DAYS_PER_400Y: i64 = 365 * 400 + 97;
-        const DAYS_PER_100Y: i64 = 365 * 100 + 24;
-        const DAYS_PER_4Y: i64 = 365 * 4 + 1;
 
-        let days = i64::try_from(secs_since_epoch / 86400)? - LEAPOCH;
-        let secs_of_day = secs_since_epoch % 86400;
 
-        let mut qc_cycles = days / DAYS_PER_400Y;
-        let mut remdays = days % DAYS_PER_400Y;
 
-        if remdays < 0 {
-            remdays += DAYS_PER_400Y;
-            qc_cycles -= 1;
-        }
 
-        let mut c_cycles = remdays / DAYS_PER_100Y;
-        if c_cycles == 4 {
-            c_cycles -= 1;
-        }
-        remdays -= c_cycles * DAYS_PER_100Y;
 
-        let mut q_cycles = remdays / DAYS_PER_4Y;
-        if q_cycles == 25 {
-            q_cycles -= 1;
-        }
-        remdays -= q_cycles * DAYS_PER_4Y;
 
-        let mut remyears = remdays / 365;
-        if remyears == 4 {
-            remyears -= 1;
-        }
-        remdays -= remyears * 365;
 
-        let mut year = 2000 + remyears + 4 * q_cycles + 100 * c_cycles + 400 * qc_cycles;
 
-        let months = [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 29];
-        let mut mon = 0;
-        for mon_len in months.iter() {
-            mon += 1;
-            if remdays < *mon_len {
-                break;
-            }
-            remdays -= *mon_len;
-        }
-        let mday = remdays + 1;
-        let mon = if mon + 2 > 12 {
-            year += 1;
-            mon - 10
-        } else {
-            mon + 2
-        };
 
-        let second = secs_of_day % 60;
-        let mins_of_day = secs_of_day / 60;
-        let minute = mins_of_day % 60;
-        let hour = mins_of_day / 60;
 
-        Self::new(
-            year.try_into()?,
-            mon,
-            mday.try_into()?,
-            hour.try_into()?,
-            minute.try_into()?,
-            second.try_into()?,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the year.
     #[must_use]
-    pub fn year(&self) -> u16 {
-        self.year
-    }
+    pub fn year(&self) -> u16 { unreachable!() 
+
+}
 
     /// Get the month.
     #[must_use]
-    pub fn month(&self) -> u8 {
-        self.month
-    }
+    pub fn month(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the day.
     #[must_use]
-    pub fn day(&self) -> u8 {
-        self.day
-    }
+    pub fn day(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the hour.
     #[must_use]
-    pub fn hour(&self) -> u8 {
-        self.hour
-    }
+    pub fn hour(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the minutes.
     #[must_use]
-    pub fn minutes(&self) -> u8 {
-        self.minutes
-    }
+    pub fn minutes(&self) -> u8 { unreachable!() 
+
+}
 
     /// Get the seconds.
     #[must_use]
-    pub fn seconds(&self) -> u8 {
-        self.seconds
-    }
+    pub fn seconds(&self) -> u8 { unreachable!() 
+
+}
 
     /// Compute [`Duration`] since `UNIX_EPOCH` from the given calendar date.
     #[must_use]
-    pub fn unix_duration(&self) -> Duration {
-        self.unix_duration
-    }
+    pub fn unix_duration(&self) -> Duration { unreachable!() 
+
+}
 
     /// Instantiate from [`SystemTime`].
     ///
     /// # Errors
     /// If a time conversion error occurred.
     #[cfg(feature = "std")]
-    pub fn from_system_time(time: SystemTime) -> Result<Self> {
-        time.duration_since(UNIX_EPOCH)
-            .map_err(|_| ErrorKind::DateTime.into())
-            .and_then(Self::from_unix_duration)
-    }
+    pub fn from_system_time(time: SystemTime) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Convert to [`SystemTime`].
     #[cfg(feature = "std")]
     #[must_use]
-    pub fn to_system_time(&self) -> SystemTime {
-        UNIX_EPOCH + self.unix_duration()
-    }
+    pub fn to_system_time(&self) -> SystemTime { unreachable!() 
+
+}
 }
 
 impl FromStr for DateTime {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        match *s.as_bytes() {
-            [
-                year1,
-                year2,
-                year3,
-                year4,
-                b'-',
-                month1,
-                month2,
-                b'-',
-                day1,
-                day2,
-                b'T',
-                hour1,
-                hour2,
-                b':',
-                min1,
-                min2,
-                b':',
-                sec1,
-                sec2,
-                b'Z',
-            ] => {
-                let tag = Tag::GeneralizedTime;
-                let year = decode_year([year1, year2, year3, year4])?;
-                let month = decode_decimal(tag, month1, month2).map_err(|_| ErrorKind::DateTime)?;
-                let day = decode_decimal(tag, day1, day2).map_err(|_| ErrorKind::DateTime)?;
-                let hour = decode_decimal(tag, hour1, hour2).map_err(|_| ErrorKind::DateTime)?;
-                let minutes = decode_decimal(tag, min1, min2).map_err(|_| ErrorKind::DateTime)?;
-                let seconds = decode_decimal(tag, sec1, sec2).map_err(|_| ErrorKind::DateTime)?;
-                Self::new(year, month, day, hour, minutes, seconds)
-            }
-            _ => Err(ErrorKind::DateTime.into()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for DateTime {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "{:02}-{:02}-{:02}T{:02}:{:02}:{:02}Z",
-            self.year, self.month, self.day, self.hour, self.minutes, self.seconds
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<DateTime> for SystemTime {
-    fn from(time: DateTime) -> SystemTime {
-        time.to_system_time()
-    }
+    fn from(time: DateTime) -> SystemTime { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<&DateTime> for SystemTime {
-    fn from(time: &DateTime) -> SystemTime {
-        time.to_system_time()
-    }
+    fn from(time: &DateTime) -> SystemTime { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<SystemTime> for DateTime {
     type Error = Error;
 
-    fn try_from(time: SystemTime) -> Result<DateTime> {
-        DateTime::from_system_time(time)
-    }
+    fn try_from(time: SystemTime) -> Result<DateTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<&SystemTime> for DateTime {
     type Error = Error;
 
-    fn try_from(time: &SystemTime) -> Result<DateTime> {
-        DateTime::from_system_time(*time)
-    }
+    fn try_from(time: &SystemTime) -> Result<DateTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl TryFrom<DateTime> for PrimitiveDateTime {
     type Error = Error;
 
-    fn try_from(time: DateTime) -> Result<PrimitiveDateTime> {
-        let month = time.month().try_into()?;
-        let date = time::Date::from_calendar_date(i32::from(time.year()), month, time.day())?;
-        let time = time::Time::from_hms(time.hour(), time.minutes(), time.seconds())?;
+    fn try_from(time: DateTime) -> Result<PrimitiveDateTime> { unreachable!() 
 
-        Ok(PrimitiveDateTime::new(date, time))
-    }
+
+
+
+
+}
 }
 
 #[cfg(feature = "time")]
 impl TryFrom<PrimitiveDateTime> for DateTime {
     type Error = Error;
 
-    fn try_from(time: PrimitiveDateTime) -> Result<DateTime> {
-        DateTime::new(
-            time.year().try_into().map_err(|_| ErrorKind::DateTime)?,
-            time.month().into(),
-            time.day(),
-            time.hour(),
-            time.minute(),
-            time.second(),
-        )
-    }
+    fn try_from(time: PrimitiveDateTime) -> Result<DateTime> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
 // Use the conversion from Duration to create a valid value.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for DateTime {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Self::from_unix_duration(Duration::new(
-            u.int_in_range(0..=MAX_UNIX_DURATION.as_secs().saturating_sub(1))?,
-            u.int_in_range(0..=999_999_999)?,
-        ))
-        .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        arbitrary::size_hint::and(u64::size_hint(depth), u32::size_hint(depth))
-    }
+
+
+
+
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Decode 2-digit decimal value
 // TODO(tarcieri): checked arithmetic
 #[allow(clippy::arithmetic_side_effects)]
-pub(crate) fn decode_decimal(tag: Tag, hi: u8, lo: u8) -> Result<u8> {
-    if hi.is_ascii_digit() && lo.is_ascii_digit() {
-        Ok((hi - b'0') * 10 + (lo - b'0'))
-    } else {
-        Err(tag.value_error().into())
-    }
+pub(crate) fn decode_decimal(tag: Tag, hi: u8, lo: u8) -> Result<u8> { unreachable!() 
+
+
+
+
+
 }
 
 /// Encode 2-digit decimal value
 pub(crate) fn encode_decimal<W>(writer: &mut W, tag: Tag, value: u8) -> Result<()>
 where
     W: Writer + ?Sized,
-{
-    let hi_val = value / 10;
+{ unreachable!() 
 
-    if hi_val >= 10 {
-        return Err(tag.value_error().into());
-    }
 
-    writer.write_byte(b'0'.checked_add(hi_val).ok_or(ErrorKind::Overflow)?)?;
-    writer.write_byte(b'0'.checked_add(value % 10).ok_or(ErrorKind::Overflow)?)
+
+
+
+
+
+
 }
 
 /// Decode 4-digit year.
 // TODO(tarcieri): checked arithmetic
 #[allow(clippy::arithmetic_side_effects)]
-fn decode_year(year: [u8; 4]) -> Result<u16> {
-    let tag = Tag::GeneralizedTime;
-    let hi = decode_decimal(tag, year[0], year[1]).map_err(|_| ErrorKind::DateTime)?;
-    let lo = decode_decimal(tag, year[2], year[3]).map_err(|_| ErrorKind::DateTime)?;
-    Ok(u16::from(hi) * 100 + u16::from(lo))
+fn decode_year(year: [u8; 4]) -> Result<u16> { unreachable!() 
+
+
+
+
 }
 
 mod const_range {

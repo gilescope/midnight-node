@@ -7,9 +7,9 @@ pub(crate) struct Unsafe<T>(T);
 
 impl<T: core::fmt::Debug> core::fmt::Debug for Unsafe<T> {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Unsafe<T> {

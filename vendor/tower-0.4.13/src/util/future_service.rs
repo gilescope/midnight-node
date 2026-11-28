@@ -49,8 +49,8 @@ pub fn future_service<F, S, R, E>(future: F) -> FutureService<F, S>
 where
     F: Future<Output = Result<S, E>> + Unpin,
     S: Service<R, Error = E>,
-{
-    FutureService::new(future)
+{ unreachable!() 
+
 }
 
 /// A type that implements [`Service`] for a [`Future`] that produces a [`Service`].
@@ -101,22 +101,22 @@ impl<F, S> FutureService<F, S> {
     ///
     /// This will most likely come up if you're calling `future_service` with an async block. In that
     /// case you can use `Box::pin(async { ... })` as shown in the example.
-    pub fn new(future: F) -> Self {
-        Self {
-            state: State::Future(future),
-        }
-    }
+    pub fn new(future: F) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F, S> fmt::Debug for FutureService<F, S>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FutureService")
-            .field("state", &format_args!("{:?}", self.state))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -129,15 +129,15 @@ impl<F, S> fmt::Debug for State<F, S>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            State::Future(_) => f
-                .debug_tuple("State::Future")
-                .field(&format_args!("<{}>", std::any::type_name::<F>()))
-                .finish(),
-            State::Service(svc) => f.debug_tuple("State::Service").field(svc).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<F, S, R, E> Service<R> for FutureService<F, S>
@@ -149,26 +149,26 @@ where
     type Error = E;
     type Future = S::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        loop {
-            self.state = match &mut self.state {
-                State::Future(fut) => {
-                    let fut = Pin::new(fut);
-                    let svc = futures_core::ready!(fut.poll(cx)?);
-                    State::Service(svc)
-                }
-                State::Service(svc) => return svc.poll_ready(cx),
-            };
-        }
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: R) -> Self::Future {
-        if let State::Service(svc) = &mut self.state {
-            svc.call(req)
-        } else {
-            panic!("FutureService::call was called before FutureService::poll_ready")
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn call(&mut self, req: R) -> Self::Future { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

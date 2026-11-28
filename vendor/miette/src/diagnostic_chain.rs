@@ -12,48 +12,48 @@ pub(crate) struct DiagnosticChain<'a> {
 }
 
 impl<'a> DiagnosticChain<'a> {
-    pub(crate) fn from_diagnostic(head: &'a dyn Diagnostic) -> Self {
-        DiagnosticChain {
-            state: Some(ErrorKind::Diagnostic(head)),
-        }
-    }
+    pub(crate) fn from_diagnostic(head: &'a dyn Diagnostic) -> Self { unreachable!() 
 
-    pub(crate) fn from_stderror(head: &'a (dyn std::error::Error + 'static)) -> Self {
-        DiagnosticChain {
-            state: Some(ErrorKind::StdError(head)),
-        }
-    }
+
+
+}
+
+    pub(crate) fn from_stderror(head: &'a (dyn std::error::Error + 'static)) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Iterator for DiagnosticChain<'a> {
     type Item = ErrorKind<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some(err) = self.state.take() {
-            self.state = err.get_nested();
-            Some(err)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl ExactSizeIterator for DiagnosticChain<'_> {
-    fn len(&self) -> usize {
-        fn depth(d: Option<&ErrorKind<'_>>) -> usize {
-            match d {
-                Some(d) => 1 + depth(d.get_nested().as_ref()),
-                None => 0,
-            }
-        }
+    fn len(&self) -> usize { unreachable!() 
 
-        depth(self.state.as_ref())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -63,31 +63,31 @@ pub(crate) enum ErrorKind<'a> {
 }
 
 impl<'a> ErrorKind<'a> {
-    fn get_nested(&self) -> Option<ErrorKind<'a>> {
-        match self {
-            ErrorKind::Diagnostic(d) => d
-                .diagnostic_source()
-                .map(ErrorKind::Diagnostic)
-                .or_else(|| d.source().map(ErrorKind::StdError)),
-            ErrorKind::StdError(e) => e.source().map(ErrorKind::StdError),
-        }
-    }
+    fn get_nested(&self) -> Option<ErrorKind<'a>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> std::fmt::Debug for ErrorKind<'a> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ErrorKind::Diagnostic(d) => d.fmt(f),
-            ErrorKind::StdError(e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> std::fmt::Display for ErrorKind<'a> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ErrorKind::Diagnostic(d) => d.fmt(f),
-            ErrorKind::StdError(e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }

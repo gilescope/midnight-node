@@ -97,7 +97,7 @@ impl PartialEq<Atom> for &Ident {
 }
 
 impl PartialEq<Atom> for &Type {
-    fn eq(&self, atom: &Atom) -> bool {
-        *self == atom
-    }
+    fn eq(&self, atom: &Atom) -> bool { unreachable!() 
+
+}
 }

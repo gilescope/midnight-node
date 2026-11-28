@@ -26,15 +26,15 @@ pub struct LinkDummy;
 
 impl LinkDummy {
     /// Equal to `LinkMessageBuilder::<LinkDummy>::new()`
-    pub fn new(name: &str) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkDummy>::new(name)
-    }
+    pub fn new(name: &str) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl LinkMessageBuilder<LinkDummy> {
     /// Create [LinkMessageBuilder] for dummy interface type
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkDummy>::new_with_info_kind(InfoKind::Dummy)
-            .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
+
+
+}
 }

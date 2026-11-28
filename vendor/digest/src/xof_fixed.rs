@@ -17,30 +17,30 @@ pub struct XofFixedWrapper<T: ExtendableOutput, S: ArraySize> {
 }
 
 impl<T: ExtendableOutput + Clone, S: ArraySize> Clone for XofFixedWrapper<T, S> {
-    fn clone(&self) -> Self {
-        Self {
-            hash: self.hash.clone(),
-            size: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ExtendableOutput + fmt::Debug, S: ArraySize> fmt::Debug for XofFixedWrapper<T, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("XofFixedWrapper")
-            .field("hash", &self.hash)
-            .field("_size", &self.size)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ExtendableOutput + Default, S: ArraySize> Default for XofFixedWrapper<T, S> {
-    fn default() -> Self {
-        Self {
-            hash: Default::default(),
-            size: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ExtendableOutput + HashMarker, S: ArraySize> HashMarker for XofFixedWrapper<T, S> {}
@@ -67,24 +67,24 @@ impl<T: ExtendableOutput + KeySizeUser, S: ArraySize> KeySizeUser for XofFixedWr
 }
 
 impl<T: ExtendableOutput + KeyInit, S: ArraySize> KeyInit for XofFixedWrapper<T, S> {
-    fn new(key: &common::Key<Self>) -> Self {
-        Self {
-            hash: T::new(key),
-            size: PhantomData,
-        }
-    }
+    fn new(key: &common::Key<Self>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ExtendableOutput + Reset, S: ArraySize> Reset for XofFixedWrapper<T, S> {
-    fn reset(&mut self) {
-        self.hash.reset();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: ExtendableOutput + Update, S: ArraySize> Update for XofFixedWrapper<T, S> {
-    fn update(&mut self, data: &[u8]) {
-        self.hash.update(data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 }
 
 impl<T: ExtendableOutput, S: ArraySize> OutputSizeUser for XofFixedWrapper<T, S> {
@@ -92,29 +92,29 @@ impl<T: ExtendableOutput, S: ArraySize> OutputSizeUser for XofFixedWrapper<T, S>
 }
 
 impl<T: ExtendableOutput + Update, S: ArraySize> FixedOutput for XofFixedWrapper<T, S> {
-    fn finalize_into(self, out: &mut common::Output<Self>) {
-        self.hash.finalize_xof_into(out);
-    }
+    fn finalize_into(self, out: &mut common::Output<Self>) { unreachable!() 
+
+}
 }
 
 impl<T: ExtendableOutputReset, S: ArraySize> FixedOutputReset for XofFixedWrapper<T, S> {
-    fn finalize_into_reset(&mut self, out: &mut common::Output<Self>) {
-        self.hash.finalize_xof_reset_into(out);
-    }
+    fn finalize_into_reset(&mut self, out: &mut common::Output<Self>) { unreachable!() 
+
+}
 }
 
 impl<T: ExtendableOutput, S: ArraySize> ExtendableOutput for XofFixedWrapper<T, S> {
     type Reader = T::Reader;
 
-    fn finalize_xof(self) -> Self::Reader {
-        self.hash.finalize_xof()
-    }
+    fn finalize_xof(self) -> Self::Reader { unreachable!() 
+
+}
 }
 
 impl<T: ExtendableOutputReset, S: ArraySize> ExtendableOutputReset for XofFixedWrapper<T, S> {
-    fn finalize_xof_reset(&mut self) -> Self::Reader {
-        self.hash.finalize_xof_reset()
-    }
+    fn finalize_xof_reset(&mut self) -> Self::Reader { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -124,12 +124,12 @@ impl<T: ExtendableOutput + zeroize::ZeroizeOnDrop, S: ArraySize> zeroize::Zeroiz
 }
 
 impl<T: ExtendableOutput + CustomizedInit, S: ArraySize> CustomizedInit for XofFixedWrapper<T, S> {
-    fn new_customized(customization: &[u8]) -> Self {
-        Self {
-            hash: T::new_customized(customization),
-            size: PhantomData,
-        }
-    }
+    fn new_customized(customization: &[u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ExtendableOutput + SerializableState, S: ArraySize> SerializableState
@@ -137,16 +137,16 @@ impl<T: ExtendableOutput + SerializableState, S: ArraySize> SerializableState
 {
     type SerializedStateSize = T::SerializedStateSize;
 
-    fn serialize(&self) -> common::hazmat::SerializedState<Self> {
-        self.hash.serialize()
-    }
+    fn serialize(&self) -> common::hazmat::SerializedState<Self> { unreachable!() 
+
+}
 
     fn deserialize(
         serialized_state: &common::hazmat::SerializedState<Self>,
-    ) -> Result<Self, common::hazmat::DeserializeStateError> {
-        T::deserialize(serialized_state).map(|hash| Self {
-            hash,
-            size: PhantomData,
-        })
-    }
+    ) -> Result<Self, common::hazmat::DeserializeStateError> { unreachable!() 
+
+
+
+
+}
 }

@@ -32,16 +32,16 @@ enum ErrorCause {
 pub struct Error(ErrorCause);
 
 impl fmt::Display for Error {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match self.0 {
-            ErrorCause::ProhibitedCharacter(c) => write!(fmt, "prohibited character `{}`", c),
-            ErrorCause::ProhibitedBidirectionalText => write!(fmt, "prohibited bidirectional text"),
-            ErrorCause::StartsWithCombiningCharacter => {
-                write!(fmt, "starts with combining character")
-            }
-            ErrorCause::EmptyString => write!(fmt, "empty string"),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}
@@ -134,53 +134,53 @@ fn is_prohibited_bidirectional_text(s: &str) -> bool {
 /// Nameprep is defined in [RFC 3491][].
 ///
 /// [RFC 3491]: https://tools.ietf.org/html/rfc3491
-pub fn nameprep(s: &str) -> Result<Cow<'_, str>, Error> {
-    // fast path for ascii text
-    if s.chars()
-        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '.' || c == '-')
-    {
-        return Ok(Cow::Borrowed(s));
-    }
+pub fn nameprep(s: &str) -> Result<Cow<'_, str>, Error> { unreachable!() 
 
-    // 3. Mapping
-    let mapped = s
-        .chars()
-        .filter(|&c| !tables::commonly_mapped_to_nothing(c))
-        .flat_map(tables::case_fold_for_nfkc);
 
-    // 4. Normalization
-    let normalized = mapped.nfkc().collect::<String>();
 
-    // 5. Prohibited Output
-    let prohibited = normalized.chars().find(|&c| {
-        tables::non_ascii_space_character(c) /* C.1.2 */ ||
-            tables::non_ascii_control_character(c) /* C.2.2 */ ||
-            tables::private_use(c) /* C.3 */ ||
-            tables::non_character_code_point(c) /* C.4 */ ||
-            tables::surrogate_code(c) /* C.5 */ ||
-            tables::inappropriate_for_plain_text(c) /* C.6 */ ||
-            tables::inappropriate_for_canonical_representation(c) /* C.7 */ ||
-            tables::change_display_properties_or_deprecated(c) /* C.9 */ ||
-            tables::tagging_character(c) /* C.9 */
-    });
-    if let Some(c) = prohibited {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    // 6. Bidirectional Characters
-    if is_prohibited_bidirectional_text(&normalized) {
-        return Err(Error(ErrorCause::ProhibitedBidirectionalText));
-    }
 
-    // 7 Unassigned Code Points
-    let unassigned = normalized
-        .chars()
-        .find(|&c| tables::unassigned_code_point(c));
-    if let Some(c) = unassigned {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    Ok(Cow::Owned(normalized))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Prepares a string with the Nodeprep profile of the stringprep algorithm.
@@ -188,60 +188,60 @@ pub fn nameprep(s: &str) -> Result<Cow<'_, str>, Error> {
 /// Nameprep is defined in [RFC 3920, Appendix A][].
 ///
 /// [RFC 3920, Appendix A]: https://tools.ietf.org/html/rfc3920#appendix-A
-pub fn nodeprep(s: &str) -> Result<Cow<'_, str>, Error> {
-    // fast path for common ascii text
-    if s.chars()
-        .all(|c| matches!(c, '['..='~' | '0'..='9' | '('..='.' | '#'..='%'))
-    {
-        return Ok(Cow::Borrowed(s));
-    }
+pub fn nodeprep(s: &str) -> Result<Cow<'_, str>, Error> { unreachable!() 
 
-    // A.3. Mapping
-    let mapped = s
-        .chars()
-        .filter(|&c| !tables::commonly_mapped_to_nothing(c))
-        .flat_map(tables::case_fold_for_nfkc);
 
-    // A.4. Normalization
-    let normalized = mapped.nfkc().collect::<String>();
 
-    // A.5. Prohibited Output
-    let prohibited = normalized.chars().find(|&c| {
-        tables::ascii_space_character(c) /* C.1.1 */ ||
-            tables::non_ascii_space_character(c) /* C.1.2 */ ||
-            tables::ascii_control_character(c) /* C.2.1 */ ||
-            tables::non_ascii_control_character(c) /* C.2.2 */ ||
-            tables::private_use(c) /* C.3 */ ||
-            tables::non_character_code_point(c) /* C.4 */ ||
-            tables::surrogate_code(c) /* C.5 */ ||
-            tables::inappropriate_for_plain_text(c) /* C.6 */ ||
-            tables::inappropriate_for_canonical_representation(c) /* C.7 */ ||
-            tables::change_display_properties_or_deprecated(c) /* C.9 */ ||
-            tables::tagging_character(c) /* C.9 */ ||
-            prohibited_node_character(c)
-    });
-    if let Some(c) = prohibited {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    // A.6. Bidirectional Characters
-    if is_prohibited_bidirectional_text(&normalized) {
-        return Err(Error(ErrorCause::ProhibitedBidirectionalText));
-    }
 
-    let unassigned = normalized
-        .chars()
-        .find(|&c| tables::unassigned_code_point(c));
-    if let Some(c) = unassigned {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    Ok(Cow::Owned(normalized))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Additional characters not allowed in JID nodes, by RFC3920.
-fn prohibited_node_character(c: char) -> bool {
-    matches!(c, '"' | '&' | '\'' | '/' | ':' | '<' | '>' | '@')
+fn prohibited_node_character(c: char) -> bool { unreachable!() 
+
 }
 
 /// Prepares a string with the Resourceprep profile of the stringprep algorithm.
@@ -249,51 +249,51 @@ fn prohibited_node_character(c: char) -> bool {
 /// Nameprep is defined in [RFC 3920, Appendix B][].
 ///
 /// [RFC 3920, Appendix B]: https://tools.ietf.org/html/rfc3920#appendix-B
-pub fn resourceprep(s: &str) -> Result<Cow<'_, str>, Error> {
-    // fast path for ascii text
-    if s.chars().all(|c| matches!(c, ' '..='~')) {
-        return Ok(Cow::Borrowed(s));
-    }
+pub fn resourceprep(s: &str) -> Result<Cow<'_, str>, Error> { unreachable!() 
 
-    // B.3. Mapping
-    let mapped = s
-        .chars()
-        .filter(|&c| !tables::commonly_mapped_to_nothing(c))
-        .collect::<String>();
 
-    // B.4. Normalization
-    let normalized = mapped.nfkc().collect::<String>();
 
-    // B.5. Prohibited Output
-    let prohibited = normalized.chars().find(|&c| {
-        tables::non_ascii_space_character(c) /* C.1.2 */ ||
-            tables::ascii_control_character(c) /* C.2.1 */ ||
-            tables::non_ascii_control_character(c) /* C.2.2 */ ||
-            tables::private_use(c) /* C.3 */ ||
-            tables::non_character_code_point(c) /* C.4 */ ||
-            tables::surrogate_code(c) /* C.5 */ ||
-            tables::inappropriate_for_plain_text(c) /* C.6 */ ||
-            tables::inappropriate_for_canonical_representation(c) /* C.7 */ ||
-            tables::change_display_properties_or_deprecated(c) /* C.9 */ ||
-            tables::tagging_character(c) /* C.9 */
-    });
-    if let Some(c) = prohibited {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    // B.6. Bidirectional Characters
-    if is_prohibited_bidirectional_text(&normalized) {
-        return Err(Error(ErrorCause::ProhibitedBidirectionalText));
-    }
 
-    let unassigned = normalized
-        .chars()
-        .find(|&c| tables::unassigned_code_point(c));
-    if let Some(c) = unassigned {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
 
-    Ok(Cow::Owned(normalized))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Prepares a string according to the procedures described in Section 7 of
@@ -302,73 +302,73 @@ pub fn resourceprep(s: &str) -> Result<Cow<'_, str>, Error> {
 /// Note that this function does _not_ remove leading, trailing, or inner
 /// spaces as described in Section 7.6, because the characters needing removal
 /// will vary across the matching rules and ASN.1 syntaxes used.
-pub fn x520prep(s: &str, case_fold: bool) -> Result<Cow<'_, str>, Error> {
-    if s.is_empty() {
-        return Err(Error(ErrorCause::EmptyString));
-    }
-    if s.chars()
-        .all(|c| matches!(c, ' '..='~') && (!case_fold || c.is_ascii_lowercase()))
-    {
-        return Ok(Cow::Borrowed(s));
-    }
+pub fn x520prep(s: &str, case_fold: bool) -> Result<Cow<'_, str>, Error> { unreachable!() 
 
-    // 1. Transcode
-    // Already done because &str is enforced to be Unicode.
 
-    // 2. Map
-    let mapped = s
-        .chars()
-        .filter(|&c| !tables::x520_mapped_to_nothing(c))
-        .map(|c| {
-            if tables::x520_mapped_to_space(c) {
-                ' '
-            } else {
-                c
-            }
-        });
 
-    // 3. Normalize
-    let normalized = if case_fold {
-        mapped
-            .flat_map(tables::case_fold_for_nfkc)
-            .collect::<String>()
-    } else {
-        mapped.nfkc().collect::<String>()
-    };
 
-    // 4. Prohibit
-    let prohibited = normalized.chars().find(
-        |&c| {
-            tables::unassigned_code_point(c)
-                || tables::private_use(c)
-                || tables::non_character_code_point(c)
-                || tables::surrogate_code(c)
-                || c == '\u{FFFD}'
-        }, // REPLACEMENT CHARACTER
-    );
-    if let Some(c) = prohibited {
-        return Err(Error(ErrorCause::ProhibitedCharacter(c)));
-    }
-    // From ITU-T Recommendation X.520, Section 7.4:
-    // "The first code point of a string is prohibited from being a combining character."
-    match s.chars().next() {
-        Some(c) => {
-            if c.general_category_group() == GeneralCategoryGroup::Mark {
-                return Err(Error(ErrorCause::StartsWithCombiningCharacter));
-            }
-        }
-        None => return Err(Error(ErrorCause::EmptyString)),
-    }
 
-    // 5. Check bidi
-    // From ITU-T Recommendation X.520, Section 7.4:
-    // "There are no bidirectional restrictions. The output string is the input string."
-    // So there is nothing to do for this step.
 
-    // 6. Insignificant Character Removal
-    // Done in calling functions.
 
-    Ok(normalized.into())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

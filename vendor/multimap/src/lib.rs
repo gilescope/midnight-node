@@ -102,11 +102,11 @@ where
     ///
     /// let mut map: MultiMap<&str, isize> = MultiMap::new();
     /// ```
-    pub fn new() -> MultiMap<K, V> {
-        MultiMap {
-            inner: HashMap::new(),
-        }
-    }
+    pub fn new() -> MultiMap<K, V> { unreachable!() 
+
+
+
+}
 
     /// Creates an empty multimap with the given initial capacity.
     ///
@@ -117,11 +117,11 @@ where
     ///
     /// let mut map: MultiMap<&str, isize> = MultiMap::with_capacity(20);
     /// ```
-    pub fn with_capacity(capacity: usize) -> MultiMap<K, V> {
-        MultiMap {
-            inner: HashMap::with_capacity(capacity),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> MultiMap<K, V> { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S> MultiMap<K, V, S>
@@ -140,11 +140,11 @@ where
     /// let s = RandomState::new();
     /// let mut map: MultiMap<&str, isize> = MultiMap::with_hasher(s);
     /// ```
-    pub fn with_hasher(hash_builder: S) -> MultiMap<K, V, S> {
-        MultiMap {
-            inner: HashMap::with_hasher(hash_builder),
-        }
-    }
+    pub fn with_hasher(hash_builder: S) -> MultiMap<K, V, S> { unreachable!() 
+
+
+
+}
 
     /// Creates an empty MultiMap with the given intial capacity and hash builder.
     ///
@@ -157,11 +157,11 @@ where
     /// let s = RandomState::new();
     /// let mut map: MultiMap<&str, isize> = MultiMap::with_capacity_and_hasher(20, s);
     /// ```
-    pub fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> MultiMap<K, V, S> {
-        MultiMap {
-            inner: HashMap::with_capacity_and_hasher(capacity, hash_builder),
-        }
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> MultiMap<K, V, S> { unreachable!() 
+
+
+
+}
 
     /// Inserts a key-value pair into the multimap. If the key does exist in
     /// the map then the value is pushed to that key's vector. If the key doesn't
@@ -200,16 +200,16 @@ where
     /// let mut map = MultiMap::<&str, &usize>::new();
     /// map.insert_many("key", &[42, 43]);
     /// ```
-    pub fn insert_many<I: IntoIterator<Item = V>>(&mut self, k: K, v: I) {
-        match self.entry(k) {
-            Entry::Occupied(mut entry) => {
-                entry.get_vec_mut().extend(v);
-            }
-            Entry::Vacant(entry) => {
-                entry.insert_vec(v.into_iter().collect::<Vec<_>>());
-            }
-        }
-    }
+    pub fn insert_many<I: IntoIterator<Item = V>>(&mut self, k: K, v: I) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Inserts multiple key-value pairs into the multimap. If the key does exist in
     /// the map then the values are extended into that key's vector. If the key
@@ -228,16 +228,16 @@ where
     pub fn insert_many_from_slice(&mut self, k: K, v: &[V])
     where
         V: Clone,
-    {
-        match self.entry(k) {
-            Entry::Occupied(mut entry) => {
-                entry.get_vec_mut().extend_from_slice(v);
-            }
-            Entry::Vacant(entry) => {
-                entry.insert_vec(v.to_vec());
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the map contains a value for the specified key.
     ///
@@ -258,9 +258,9 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        self.inner.contains_key(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the number of unique keys in the map.
     ///
@@ -275,9 +275,9 @@ where
     /// map.insert(2, 31337);
     /// assert_eq!(map.len(), 2);
     /// ```
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Removes a key from the map, returning the vector of values at
     /// the key if the key was previously in the map.
@@ -324,9 +324,9 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        self.inner.get(k)?.first()
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the first item in the vector corresponding to
     /// the key.
@@ -351,9 +351,9 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        self.inner.get_mut(k)?.get_mut(0)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the vector corresponding to the key.
     ///
@@ -374,9 +374,9 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        self.inner.get(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the vector corresponding to the key.
     ///
@@ -401,9 +401,9 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        self.inner.get_mut(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns true if the key is multi-valued.
     ///
@@ -428,12 +428,12 @@ where
     where
         K: Borrow<Q>,
         Q: Eq + Hash + ?Sized,
-    {
-        match self.get_vec(k) {
-            Some(val) => val.len() > 1,
-            None => false,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the number of elements the map can hold without reallocating.
     ///
@@ -445,9 +445,9 @@ where
     /// let map: MultiMap<usize, usize> = MultiMap::new();
     /// assert!(map.capacity() >= 0);
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.inner.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the map contains no elements.
     ///
@@ -461,9 +461,9 @@ where
     /// map.insert(1,42);
     /// assert!(!map.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the map, removing all key-value pairs.
     /// Keeps the allocated memory for reuse.
@@ -478,9 +478,9 @@ where
     /// map.clear();
     /// assert!(map.is_empty());
     /// ```
-    pub fn clear(&mut self) {
-        self.inner.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// An iterator visiting all keys in arbitrary order.
     /// Iterator element type is &'a K.
@@ -500,9 +500,9 @@ where
     /// keys.sort();
     /// assert_eq!(keys, [&1, &2, &4]);
     /// ```
-    pub fn keys(&'_ self) -> Keys<'_, K, Vec<V>> {
-        self.inner.keys()
-    }
+    pub fn keys(&'_ self) -> Keys<'_, K, Vec<V>> { unreachable!() 
+
+}
 
     /// An iterator visiting pairs of each key and its first value in arbitrary order.
     /// The iterator returns
@@ -529,11 +529,11 @@ where
     /// pairs.sort_by_key(|p| p.0);
     /// assert_eq!(pairs, [(&1, &42), (&3, &2332), (&4, &1991)]);
     /// ```
-    pub fn iter(&self) -> Iter<K, V> {
-        Iter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<K, V> { unreachable!() 
+
+
+
+}
 
     /// A mutable iterator visiting pairs of each key and its first value
     /// in arbitrary order. The iterator returns
@@ -564,11 +564,11 @@ where
     /// pairs.sort_by_key(|p| p.0);
     /// assert_eq!(pairs, [(&1, &mut 1764), (&3, &mut 5438224), (&4, &mut 3964081)]);
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<K, V> {
-        IterMut {
-            inner: self.inner.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<K, V> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all key-value pairs in arbitrary order. The iterator returns
     /// a reference to the key and the corresponding key's vector.
@@ -589,9 +589,9 @@ where
     /// pairs.sort_by_key(|p| p.0);
     /// assert_eq!(pairs, [(&1, &vec![42, 1337]), (&3, &vec![2332]), (&4, &vec![1991])]);
     /// ```
-    pub fn iter_all(&self) -> IterAll<K, Vec<V>> {
-        self.inner.iter()
-    }
+    pub fn iter_all(&self) -> IterAll<K, Vec<V>> { unreachable!() 
+
+}
 
     /// An iterator visiting all key-value pairs in arbitrary order. The iterator returns
     /// a reference to the key and the corresponding key's vector.
@@ -618,9 +618,9 @@ where
     /// pairs.sort_by_key(|p| p.0);
     /// assert_eq!(pairs, [(&1, &mut vec![99, 99]), (&3, &mut vec![99]), (&4, &mut vec![99])]);
     /// ```
-    pub fn iter_all_mut(&mut self) -> IterAllMut<K, Vec<V>> {
-        self.inner.iter_mut()
-    }
+    pub fn iter_all_mut(&mut self) -> IterAllMut<K, Vec<V>> { unreachable!() 
+
+}
 
     /// An iterator visiting all key-value pairs in arbitrary order.
     ///
@@ -726,12 +726,12 @@ where
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(&K, &V) -> bool,
-    {
-        for (key, vector) in &mut self.inner {
-            vector.retain(|value| f(key, value));
-        }
-        self.inner.retain(|_, v| !v.is_empty());
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, S, Q> Index<&Q> for MultiMap<K, V, S>
@@ -742,13 +742,13 @@ where
 {
     type Output = V;
 
-    fn index(&self, index: &Q) -> &V {
-        self.inner
-            .get(index)
-            .expect("no entry found for key")
-            .first()
-            .expect("no value found for key")
-    }
+    fn index(&self, index: &Q) -> &V { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Debug for MultiMap<K, V, S>
@@ -757,9 +757,9 @@ where
     V: Debug,
     S: BuildHasher,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_map().entries(self.iter_all()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V, S> PartialEq for MultiMap<K, V, S>
@@ -768,14 +768,14 @@ where
     V: PartialEq,
     S: BuildHasher,
 {
-    fn eq(&self, other: &MultiMap<K, V, S>) -> bool {
-        if self.len() != other.len() {
-            return false;
-        }
+    fn eq(&self, other: &MultiMap<K, V, S>) -> bool { unreachable!() 
 
-        self.iter_all()
-            .all(|(key, value)| other.get_vec(key).is_some_and(|v| *value == *v))
-    }
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Eq for MultiMap<K, V, S>
@@ -803,17 +803,17 @@ where
     K: Eq + Hash,
     S: BuildHasher + Default,
 {
-    fn from_iter<T: IntoIterator<Item = (K, V)>>(iterable: T) -> MultiMap<K, V, S> {
-        let iter = iterable.into_iter();
-        let hint = iter.size_hint().0;
+    fn from_iter<T: IntoIterator<Item = (K, V)>>(iterable: T) -> MultiMap<K, V, S> { unreachable!() 
 
-        let mut multimap = MultiMap::with_capacity_and_hasher(hint, S::default());
-        for (k, v) in iter {
-            multimap.insert(k, v);
-        }
 
-        multimap
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> FromIterator<(K, Vec<V>)> for MultiMap<K, V, S>
@@ -822,17 +822,17 @@ where
     V: Clone,
     S: BuildHasher + Default,
 {
-    fn from_iter<T: IntoIterator<Item = (K, Vec<V>)>>(iterable: T) -> MultiMap<K, V, S> {
-        let iter = iterable.into_iter();
-        let hint = iter.size_hint().0;
+    fn from_iter<T: IntoIterator<Item = (K, Vec<V>)>>(iterable: T) -> MultiMap<K, V, S> { unreachable!() 
 
-        let mut multimap = MultiMap::with_capacity_and_hasher(hint, S::default());
-        for (k, v) in iter {
-            multimap.insert_many_from_slice(k, &v[..])
-        }
 
-        multimap
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a MultiMap<K, V, S>
@@ -843,9 +843,9 @@ where
     type Item = (&'a K, &'a Vec<V>);
     type IntoIter = IterAll<'a, K, Vec<V>>;
 
-    fn into_iter(self) -> IterAll<'a, K, Vec<V>> {
-        self.iter_all()
-    }
+    fn into_iter(self) -> IterAll<'a, K, Vec<V>> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a mut MultiMap<K, V, S>
@@ -856,9 +856,9 @@ where
     type Item = (&'a K, &'a mut Vec<V>);
     type IntoIter = IterAllMut<'a, K, Vec<V>>;
 
-    fn into_iter(self) -> IterAllMut<'a, K, Vec<V>> {
-        self.inner.iter_mut()
-    }
+    fn into_iter(self) -> IterAllMut<'a, K, Vec<V>> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IntoIterator for MultiMap<K, V, S>
@@ -869,9 +869,9 @@ where
     type Item = (K, Vec<V>);
     type IntoIter = IntoIter<K, Vec<V>>;
 
-    fn into_iter(self) -> IntoIter<K, Vec<V>> {
-        self.inner.into_iter()
-    }
+    fn into_iter(self) -> IntoIter<K, Vec<V>> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Extend<(K, V)> for MultiMap<K, V, S>
@@ -892,9 +892,9 @@ where
     V: Copy,
     S: BuildHasher,
 {
-    fn extend<T: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: T) {
-        self.extend(iter.into_iter().map(|(&key, &value)| (key, value)));
-    }
+    fn extend<T: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: T) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> Extend<(K, Vec<V>)> for MultiMap<K, V, S>
@@ -902,18 +902,18 @@ where
     K: Eq + Hash,
     S: BuildHasher,
 {
-    fn extend<T: IntoIterator<Item = (K, Vec<V>)>>(&mut self, iter: T) {
-        for (k, values) in iter {
-            match self.entry(k) {
-                Entry::Occupied(mut entry) => {
-                    entry.get_vec_mut().extend(values);
-                }
-                Entry::Vacant(entry) => {
-                    entry.insert_vec(values);
-                }
-            }
-        }
-    }
+    fn extend<T: IntoIterator<Item = (K, Vec<V>)>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> Extend<(&'a K, &'a Vec<V>)> for MultiMap<K, V, S>
@@ -922,12 +922,12 @@ where
     V: Copy,
     S: BuildHasher,
 {
-    fn extend<T: IntoIterator<Item = (&'a K, &'a Vec<V>)>>(&mut self, iter: T) {
-        self.extend(
-            iter.into_iter()
-                .map(|(&key, values)| (key, values.to_owned())),
-        );
-    }
+    fn extend<T: IntoIterator<Item = (&'a K, &'a Vec<V>)>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -938,21 +938,21 @@ pub struct Iter<'a, K: 'a, V: 'a> {
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
-    fn next(&mut self) -> Option<(&'a K, &'a V)> {
-        let (k, v) = self.inner.next()?;
-        let v = v.first()?;
-        Some((k, v))
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for Iter<'_, K, V> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 pub struct IterMut<'a, K: 'a, V: 'a> {
@@ -962,21 +962,21 @@ pub struct IterMut<'a, K: 'a, V: 'a> {
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
-    fn next(&mut self) -> Option<(&'a K, &'a mut V)> {
-        let (k, v) = self.inner.next()?;
-        let v = v.first_mut()?;
-        Some((k, v))
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IterMut<'_, K, V> {
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[macro_export]

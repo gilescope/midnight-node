@@ -33,26 +33,26 @@ pub struct KxPair {
 }
 
 impl KxPair {
-	pub fn gen(rng: &mut (impl Rng + CryptoRng)) -> Self {
-		gen_kx_secret(rng).into()
-	}
+	pub fn gen(rng: &mut (impl Rng + CryptoRng)) -> Self { unreachable!() 
 
-	pub fn public(&self) -> &KxPublic {
-		&self.public
-	}
+}
 
-	pub fn exchange(&self, their_public: &KxPublic) -> SharedSecret {
-		derive_kx_shared_secret(their_public, self.secret.as_ref())
-	}
+	pub fn public(&self) -> &KxPublic { unreachable!() 
+
+}
+
+	pub fn exchange(&self, their_public: &KxPublic) -> SharedSecret { unreachable!() 
+
+}
 }
 
 impl From<KxSecret> for KxPair {
-	fn from(secret: KxSecret) -> Self {
-		// We box the secret to avoid leaving copies of it in memory when the KxPair is moved. Note
-		// that we will likely leave some copies on the stack here; I'm not aware of any good way
-		// of avoiding this.
-		let secret = Box::new(Zeroizing::new(secret));
-		let public = derive_kx_public(secret.as_ref());
-		Self { secret, public }
-	}
+	fn from(secret: KxSecret) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

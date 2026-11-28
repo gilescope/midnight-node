@@ -42,15 +42,15 @@ pub(crate) mod resolvers;
 pub fn check_max_depth(
     document: &Valid<ExecutableDocument>,
     operation: &Operation,
-) -> Result<(), RequestError> {
-    let initial_depth = 0;
-    max_depth::check_selection_set(
-        document,
-        &mut HashMap::default(),
-        initial_depth,
-        &operation.selection_set,
-    )
-    .map(drop)
+) -> Result<(), RequestError> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Excecutes the [schema introspection](https://spec.graphql.org/draft/#sec-Schema-Introspection)
@@ -96,33 +96,33 @@ pub fn partial_execute(
     document: &Valid<ExecutableDocument>,
     operation: &Operation,
     variable_values: &Valid<JsonMap>,
-) -> Result<ExecutionResponse, RequestError> {
-    struct InitialValue<'a> {
-        type_name: &'a str,
-    }
+) -> Result<ExecutionResponse, RequestError> { unreachable!() 
 
-    impl ObjectValue for InitialValue<'_> {
-        fn type_name(&self) -> &str {
-            self.type_name
-        }
 
-        fn resolve_field<'a>(
-            &'a self,
-            _info: &'a ResolveInfo<'a>,
-        ) -> Result<ResolvedValue<'a>, FieldError> {
-            // Introspection meta-fields are handled separately
-            // so this is only called for concrete fields of the root query type
-            Ok(ResolvedValue::SkipForPartialExecution)
-        }
-    }
 
-    let initial_value = InitialValue {
-        type_name: operation.object_type(),
-    };
-    Execution::new(schema, document)
-        .implementers_map(implementers_map)
-        .operation(operation)
-        .coerced_variable_values(variable_values)
-        .enable_schema_introspection(true)
-        .execute_sync(&initial_value)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

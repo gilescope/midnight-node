@@ -58,14 +58,14 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::AlphaTooShort | Error::SizeTooSmall => {
-                "less than 2 dimensions in Dirichlet distribution"
-            }
-            Error::AlphaTooSmall => "alpha is not positive in Dirichlet distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -83,34 +83,34 @@ where
     ///
     /// Requires `alpha.len() >= 2`.
     #[inline]
-    pub fn new(alpha: &[F]) -> Result<Dirichlet<F>, Error> {
-        if alpha.len() < 2 {
-            return Err(Error::AlphaTooShort);
-        }
-        for &ai in alpha.iter() {
-            if !(ai > F::zero()) {
-                return Err(Error::AlphaTooSmall);
-            }
-        }
+    pub fn new(alpha: &[F]) -> Result<Dirichlet<F>, Error> { unreachable!() 
 
-        Ok(Dirichlet { alpha: alpha.to_vec().into_boxed_slice() })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a new `Dirichlet` with the given shape parameter `alpha` and `size`.
     ///
     /// Requires `size >= 2`.
     #[inline]
-    pub fn new_with_size(alpha: F, size: usize) -> Result<Dirichlet<F>, Error> {
-        if !(alpha > F::zero()) {
-            return Err(Error::AlphaTooSmall);
-        }
-        if size < 2 {
-            return Err(Error::SizeTooSmall);
-        }
-        Ok(Dirichlet {
-            alpha: vec![alpha; size].into_boxed_slice(),
-        })
-    }
+    pub fn new_with_size(alpha: F, size: usize) -> Result<Dirichlet<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<Vec<F>> for Dirichlet<F>
@@ -120,22 +120,22 @@ where
     Exp1: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Vec<F> {
-        let n = self.alpha.len();
-        let mut samples = vec![F::zero(); n];
-        let mut sum = F::zero();
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Vec<F> { unreachable!() 
 
-        for (s, &a) in samples.iter_mut().zip(self.alpha.iter()) {
-            let g = Gamma::new(a, F::one()).unwrap();
-            *s = g.sample(rng);
-            sum =  sum + (*s);
-        }
-        let invacc = F::one() / sum;
-        for s in samples.iter_mut() {
-            *s = (*s)*invacc;
-        }
-        samples
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

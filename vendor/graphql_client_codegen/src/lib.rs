@@ -109,11 +109,11 @@ pub fn generate_module_token_stream_from_string(
     query_string: &str,
     schema_path: &std::path::Path,
     options: GraphQLClientCodegenOptions,
-) -> Result<TokenStream, BoxError> {
-    let query = (query_string.to_string(), query_document(query_string)?);
-    let schema = get_set_schema_from_file(schema_path);
+) -> Result<TokenStream, BoxError> { unreachable!() 
 
-    generate_module_token_stream_inner(&query, &schema, options)
+
+
+
 }
 
 /// Generates Rust code given a query string and query document, a schema, and options.
@@ -173,27 +173,27 @@ enum ReadFileError {
 }
 
 impl Display for ReadFileError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ReadFileError::FileNotFound { path, .. } => {
-                write!(f, "Could not find file with path: {}\n
-                Hint: file paths in the GraphQLQuery attribute are relative to the project root (location of the Cargo.toml). Example: query_path = \"src/my_query.graphql\".", path)
-            }
-            ReadFileError::ReadError { path, .. } => {
-                f.write_str("Error reading file at: ")?;
-                f.write_str(path)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for ReadFileError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            ReadFileError::FileNotFound { io_error, .. }
-            | ReadFileError::ReadError { io_error, .. } => Some(io_error),
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 fn read_file(path: &std::path::Path) -> Result<String, ReadFileError> {

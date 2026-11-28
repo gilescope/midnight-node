@@ -405,52 +405,52 @@ macro_rules! toml_internal {
 
 // Called when parsing a `key = value` pair.
 // Inserts an entry into the table at the given path.
-pub fn insert_toml(root: &mut Value, path: &[&str], value: Value) {
-    *traverse(root, path) = value;
+pub fn insert_toml(root: &mut Value, path: &[&str], value: Value) { unreachable!() 
+
 }
 
 // Called when parsing an `[[array header]]`.
 // Pushes an empty table onto the array at the given path.
-pub fn push_toml(root: &mut Value, path: &[&str]) {
-    let target = traverse(root, path);
-    if !target.is_array() {
-        *target = Value::Array(Array::new());
-    }
-    target
-        .as_array_mut()
-        .unwrap()
-        .push(Value::Table(Table::new()));
+pub fn push_toml(root: &mut Value, path: &[&str]) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
-fn traverse<'a>(root: &'a mut Value, path: &[&str]) -> &'a mut Value {
-    let mut cur = root;
-    for &key in path {
-        // Lexical lifetimes :D
-        let cur1 = cur;
+fn traverse<'a>(root: &'a mut Value, path: &[&str]) -> &'a mut Value { unreachable!() 
 
-        // From the TOML spec:
-        //
-        // > Each double-bracketed sub-table will belong to the most recently
-        // > defined table element above it.
-        let cur2 = if cur1.is_array() {
-            cur1.as_array_mut().unwrap().last_mut().unwrap()
-        } else {
-            cur1
-        };
 
-        // We are about to index into this value, so it better be a table.
-        if !cur2.is_table() {
-            *cur2 = Value::Table(Table::new());
-        }
 
-        if !cur2.as_table().unwrap().contains_key(key) {
-            // Insert an empty table for the next loop iteration to point to.
-            let empty = Value::Table(Table::new());
-            cur2.as_table_mut().unwrap().insert(key.to_owned(), empty);
-        }
 
-        // Step into the current table.
-        cur = cur2.as_table_mut().unwrap().get_mut(key).unwrap();
-    }
-    cur
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

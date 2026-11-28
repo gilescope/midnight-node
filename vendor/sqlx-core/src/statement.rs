@@ -47,17 +47,17 @@ pub trait Statement<'q>: Send + Sync {
     fn column<I>(&self, index: I) -> &<Self::Database as Database>::Column
     where
         I: ColumnIndex<Self>,
-    {
-        self.try_column(index).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the column information at `index` or a `ColumnIndexOutOfBounds` error if out of bounds.
     fn try_column<I>(&self, index: I) -> Result<&<Self::Database as Database>::Column, Error>
     where
         I: ColumnIndex<Self>,
-    {
-        Ok(&self.columns()[index.index(self)?])
-    }
+    { unreachable!() 
+
+}
 
     fn query(&self) -> Query<'_, Self::Database, <Self::Database as Database>::Arguments<'_>>;
 

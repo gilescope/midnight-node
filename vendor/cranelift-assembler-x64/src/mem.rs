@@ -388,9 +388,9 @@ impl<R: AsReg, M: AsReg> From<R> for XmmMem<R, M> {
 }
 
 impl<R: AsReg, M: AsReg> From<Amode<M>> for XmmMem<R, M> {
-    fn from(amode: Amode<M>) -> XmmMem<R, M> {
-        XmmMem::Mem(amode)
-    }
+    fn from(amode: Amode<M>) -> XmmMem<R, M> { unreachable!() 
+
+}
 }
 
 /// Emit the ModRM/SIB/displacement sequence for a memory operand.

@@ -79,9 +79,9 @@ impl HostFilterLayer {
 	///    tower::ServiceBuilder::new()
 	/// };
 	/// ```
-	pub fn disable() -> Self {
-		Self(None)
-	}
+	pub fn disable() -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Layer<S> for HostFilterLayer {
@@ -113,9 +113,9 @@ where
 	type Error = BoxError;
 	type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send + 'static>>;
 
-	fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-		self.inner.poll_ready(cx).map_err(Into::into)
-	}
+	fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
 	fn call(&mut self, request: HttpRequest<B>) -> Self::Future {
 		let Some(authority) = Authority::from_http_request(&request) else {

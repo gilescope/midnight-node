@@ -37,12 +37,12 @@ impl<L, R> Either<L, R> {
 impl<L> Either<L, L> {
     /// Convert [`Either`] into the inner type, if both `Left` and `Right` are
     /// of the same type.
-    pub fn into_inner(self) -> L {
-        match self {
-            Either::Left(left) => left,
-            Either::Right(right) => right,
-        }
-    }
+    pub fn into_inner(self) -> L { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L, R, Data> Body for Either<L, R>

@@ -39,9 +39,9 @@ pub struct Substitute {
 
 impl Substitute {
     /// Returns the type path of the substitute.
-    pub fn path(&self) -> &syn::Path {
-        &self.path
-    }
+    pub fn path(&self) -> &syn::Path { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -53,9 +53,9 @@ enum TypeParamMapping {
 }
 
 impl Default for TypeSubstitutes {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl TypeSubstitutes {
@@ -83,11 +83,11 @@ impl TypeSubstitutes {
         &mut self,
         source: syn::Path,
         target: AbsolutePath,
-    ) -> Result<(), TypeSubstitutionError> {
-        let (key, val) = TypeSubstitutes::parse_path_substitution(source, target.0)?;
-        self.substitutes.entry(key).or_insert(val);
-        Ok(())
-    }
+    ) -> Result<(), TypeSubstitutionError> { unreachable!() 
+
+
+
+}
 
     /// Add a bunch of source to target type substitutions.
     pub fn extend(
@@ -388,9 +388,9 @@ impl TryIntoSynPath for &scale_info::Path<PortableForm> {
 }
 
 impl TryIntoSynPath for syn::Path {
-    fn syn_path(self) -> Option<syn::Path> {
-        Some(self)
-    }
+    fn syn_path(self) -> Option<syn::Path> { unreachable!() 
+
+}
 }
 
 /// New-type wrapper around [`syn::Path`]

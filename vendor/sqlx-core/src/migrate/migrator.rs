@@ -82,10 +82,10 @@ impl Migrator {
     }
 
     /// Specify whether applied migrations that are missing from the resolved migrations should be ignored.
-    pub fn set_ignore_missing(&mut self, ignore_missing: bool) -> &Self {
-        self.ignore_missing = ignore_missing;
-        self
-    }
+    pub fn set_ignore_missing(&mut self, ignore_missing: bool) -> &Self { unreachable!() 
+
+
+}
 
     /// Specify whether or not to lock the database during migration. Defaults to `true`.
     ///
@@ -95,10 +95,10 @@ impl Migrator {
     ///
     /// This should only be used if the database does not support locking, e.g. CockroachDB which talks the Postgres
     /// protocol but does not support advisory locks used by SQLx's migrations support for Postgres.
-    pub fn set_locking(&mut self, locking: bool) -> &Self {
-        self.locking = locking;
-        self
-    }
+    pub fn set_locking(&mut self, locking: bool) -> &Self { unreachable!() 
+
+
+}
 
     /// Get an iterator over all known migrations.
     pub fn iter(&self) -> slice::Iter<'_, Migration> {
@@ -106,9 +106,9 @@ impl Migrator {
     }
 
     /// Check if a migration version exists.
-    pub fn version_exists(&self, version: i64) -> bool {
-        self.iter().any(|m| m.version == version)
-    }
+    pub fn version_exists(&self, version: i64) -> bool { unreachable!() 
+
+}
 
     /// Run any pending migrations against the database; and, validate previously applied migrations
     /// against the current migration source to detect accidental changes in previously-applied migrations.
@@ -212,47 +212,47 @@ impl Migrator {
     where
         A: Acquire<'a>,
         <A::Connection as Deref>::Target: Migrate,
-    {
-        let mut conn = migrator.acquire().await?;
+    { unreachable!() 
 
-        // lock the database for exclusive access by the migrator
-        if self.locking {
-            conn.lock().await?;
-        }
 
-        // creates [_migrations] table only if needed
-        // eventually this will likely migrate previous versions of the table
-        conn.ensure_migrations_table().await?;
 
-        let version = conn.dirty_version().await?;
-        if let Some(version) = version {
-            return Err(MigrateError::Dirty(version));
-        }
 
-        let applied_migrations = conn.list_applied_migrations().await?;
-        validate_applied_migrations(&applied_migrations, self)?;
 
-        let applied_migrations: HashMap<_, _> = applied_migrations
-            .into_iter()
-            .map(|m| (m.version, m))
-            .collect();
 
-        for migration in self
-            .iter()
-            .rev()
-            .filter(|m| m.migration_type.is_down_migration())
-            .filter(|m| applied_migrations.contains_key(&m.version))
-            .filter(|m| m.version > target)
-        {
-            conn.revert(migration).await?;
-        }
 
-        // unlock the migrator to allow other migrators to run
-        // but do nothing as we already migrated
-        if self.locking {
-            conn.unlock().await?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

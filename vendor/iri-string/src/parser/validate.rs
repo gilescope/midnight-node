@@ -57,8 +57,8 @@ fn validate_authority_path_abempty<S: Spec>(i: &str) -> Result<(), Error> {
 
 /// Returns `Ok(_)` if the string matches `URI`/`IRI` rules.
 #[inline]
-pub(crate) fn validate_uri<S: Spec>(i: &str) -> Result<(), Error> {
-    validate_uri_reference_common::<S>(i, UriReferenceRule::Absolute)
+pub(crate) fn validate_uri<S: Spec>(i: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Returns `Ok(_)` if the string matches `URI-reference`/`IRI-reference` rules.

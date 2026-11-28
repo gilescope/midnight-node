@@ -27,8 +27,8 @@ use crate::*;
 
 const SEED: u32 = 0;
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_last_event(generic_event.into());
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
 #[benchmarks]

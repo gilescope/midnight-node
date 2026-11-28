@@ -13,13 +13,13 @@ pub struct VfInfoRate {
 }
 
 impl VfInfoRate {
-    pub fn new(vf_id: u32, min_tx_rate: u32, max_tx_rate: u32) -> Self {
-        Self {
-            vf_id,
-            min_tx_rate,
-            max_tx_rate,
-        }
-    }
+    pub fn new(vf_id: u32, min_tx_rate: u32, max_tx_rate: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 buffer!(VfInfoRateBuffer(VF_INFO_RATE_LEN) {

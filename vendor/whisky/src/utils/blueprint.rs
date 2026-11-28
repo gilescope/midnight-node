@@ -20,47 +20,47 @@ where
     P: PlutusDataJson,
     R: PlutusDataJson,
 {
-    pub fn new(version: LanguageVersion) -> Self {
-        Self {
-            version,
-            cbor: "".to_string(),
-            hash: "".to_string(),
-            _phantom_param: PhantomData,
-            _phantom_redeemer: PhantomData,
-        }
-    }
+    pub fn new(version: LanguageVersion) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn param_script(
         &mut self,
         compiled_code: &str,
         params: &[&str],
         params_type: BuilderDataType,
-    ) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, params, params_type)?;
-        let hash = get_script_hash(&cbor, self.version.clone())?;
-        self.hash = hash;
-        self.cbor = cbor;
-        Ok(self)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
 
-    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, &[], BuilderDataType::CBOR)?;
-        let hash = get_script_hash(&cbor, self.version.clone())?;
-        self.hash = hash;
-        self.cbor = cbor;
-        Ok(self)
-    }
 
-    pub fn params(&self, params: &[P]) -> Vec<String> {
-        params
-            .iter()
-            .map(|p| p.to_json_string())
-            .collect::<Vec<String>>()
-    }
 
-    pub fn redeemer(&self, redeemer: R) -> WData {
-        WData::JSON(redeemer.to_json_string())
-    }
+
+
+}
+
+    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn params(&self, params: &[P]) -> Vec<String> { unreachable!() 
+
+
+
+
+}
+
+    pub fn redeemer(&self, redeemer: R) -> WData { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -83,51 +83,51 @@ where
     P: PlutusDataJson,
     R: PlutusDataJson,
 {
-    pub fn new(version: LanguageVersion, network_id: u8) -> Self {
-        Self {
-            version,
-            network_id,
-            cbor: "".to_string(),
-            hash: "".to_string(),
-            address: "".to_string(),
-            _phantom_param: PhantomData,
-            _phantom_redeemer: PhantomData,
-        }
-    }
+    pub fn new(version: LanguageVersion, network_id: u8) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub fn param_script(
         &mut self,
         compiled_code: &str,
         params: &[&str],
         params_type: BuilderDataType,
-    ) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, params, params_type).unwrap();
-        let hash = get_script_hash(&cbor, self.version.clone()).unwrap();
-        self.address = script_hash_to_stake_address(&hash, self.network_id)?;
-        self.hash = hash;
-        self.cbor = cbor;
-        Ok(self)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
 
-    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, &[], BuilderDataType::CBOR)?;
-        let hash = get_script_hash(&cbor, self.version.clone())?;
-        self.address = script_hash_to_stake_address(&hash, self.network_id)?;
-        self.hash = hash;
-        self.cbor = cbor;
-        Ok(self)
-    }
 
-    pub fn params(&self, params: &[P]) -> Vec<String> {
-        params
-            .iter()
-            .map(|p| p.to_json_string())
-            .collect::<Vec<String>>()
-    }
 
-    pub fn redeemer(&self, redeemer: R) -> WData {
-        WData::JSON(redeemer.to_json_string())
-    }
+
+
+
+}
+
+    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn params(&self, params: &[P]) -> Vec<String> { unreachable!() 
+
+
+
+
+}
+
+    pub fn redeemer(&self, redeemer: R) -> WData { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -158,66 +158,66 @@ where
         version: LanguageVersion,
         network_id: u8,
         stake_hash: Option<(String, bool)>,
-    ) -> Self {
-        Self {
-            version,
-            network_id,
-            stake_hash,
-            cbor: "".to_string(),
-            hash: "".to_string(),
-            address: "".to_string(),
-            _phantom_param: PhantomData,
-            _phantom_redeemer: PhantomData,
-            _phantom_datum: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn param_script(
         &mut self,
         compiled_code: &str,
         params: &[&str],
         params_type: BuilderDataType,
-    ) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, params, params_type)?;
-        let hash = get_script_hash(&cbor, self.version.clone())?;
-        let stake_hash: Option<(&str, bool)> = self
-            .stake_hash
-            .as_ref()
-            .map(|(hash, is_script)| (hash.as_str(), *is_script));
+    ) -> Result<&mut Self, WError> { unreachable!() 
 
-        let address = script_to_address(self.network_id, &hash, stake_hash);
-        self.hash = hash;
-        self.cbor = cbor;
-        self.address = address;
-        Ok(self)
-    }
 
-    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> {
-        let cbor = apply_params_to_script(compiled_code, &[], BuilderDataType::CBOR)?;
-        let hash = get_script_hash(&cbor, self.version.clone())?;
-        let stake_hash: Option<(&str, bool)> = self
-            .stake_hash
-            .as_ref()
-            .map(|(hash, is_script)| (hash.as_str(), *is_script));
-        let address = script_to_address(self.network_id, &hash, stake_hash);
-        self.hash = hash;
-        self.cbor = cbor;
-        self.address = address;
-        Ok(self)
-    }
 
-    pub fn params(&self, params: &[P]) -> Vec<String> {
-        params
-            .iter()
-            .map(|p| p.to_json_string())
-            .collect::<Vec<String>>()
-    }
 
-    pub fn redeemer(&self, redeemer: R) -> WData {
-        WData::JSON(redeemer.to_json_string())
-    }
 
-    pub fn datum(&self, datum: D) -> WData {
-        WData::JSON(datum.to_json_string())
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn no_param_script(&mut self, compiled_code: &str) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn params(&self, params: &[P]) -> Vec<String> { unreachable!() 
+
+
+
+
+}
+
+    pub fn redeemer(&self, redeemer: R) -> WData { unreachable!() 
+
+}
+
+    pub fn datum(&self, datum: D) -> WData { unreachable!() 
+
+}
 }

@@ -283,28 +283,28 @@ pub enum HandlerQueryErr {
 }
 
 impl fmt::Display for HandlerQueryErr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            HandlerQueryErr::UnexpectedMessage => {
-                write!(
-                    f,
-                    "Remote answered our Kademlia RPC query with the wrong message type"
-                )
-            }
-            HandlerQueryErr::Io(err) => {
-                write!(f, "I/O error during a Kademlia RPC query: {err}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for HandlerQueryErr {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            HandlerQueryErr::UnexpectedMessage => None,
-            HandlerQueryErr::Io(err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Event to send to the handler.

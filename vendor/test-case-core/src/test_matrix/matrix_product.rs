@@ -175,32 +175,32 @@ where
         }
     }
 
-    fn count(self) -> usize {
-        if self.0.is_empty() {
-            return 0;
-        }
+    fn count(self) -> usize { unreachable!() 
 
-        if !self.in_progress() {
-            return self
-                .0
-                .into_iter()
-                .fold(1, |acc, multi_iter| acc * multi_iter.iter.count());
-        }
 
-        self.0.into_iter().fold(
-            0,
-            |acc,
-             MultiProductIter {
-                 iter,
-                 iter_orig,
-                 cur: _,
-             }| {
-                let total_count = iter_orig.count();
-                let cur_count = iter.count();
-                acc * total_count + cur_count
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn size_hint(&self) -> (usize, Option<usize>) {
         // Not ExactSizeIterator because size may be larger than usize
@@ -231,24 +231,24 @@ where
         )
     }
 
-    fn last(self) -> Option<Self::Item> {
-        let iter_count = self.0.len();
+    fn last(self) -> Option<Self::Item> { unreachable!() 
 
-        // (MOD) Replaced `itertools::Itertools::while_some()`
-        //       `std::iter::Iterator::filter_map()` does the same
-        //       thing in this case, and doesn't require the `Itertools` trait
-        let lasts: Self::Item = self
-            .0
-            .into_iter()
-            .filter_map(|multi_iter| multi_iter.iter.last())
-            .collect();
 
-        if lasts.len() == iter_count {
-            Some(lasts)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // (MOD) Copied two required functions and type alias

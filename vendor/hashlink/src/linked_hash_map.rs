@@ -62,36 +62,36 @@ impl<K, V> LinkedHashMap<K, V> {
     }
 
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self {
-            hash_builder: DefaultHashBuilder::default(),
-            table: HashTable::with_capacity(capacity),
-            values: None,
-            free: None,
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> LinkedHashMap<K, V, S> {
     #[inline]
-    pub fn with_hasher(hash_builder: S) -> Self {
-        Self {
-            hash_builder,
-            table: HashTable::new(),
-            values: None,
-            free: None,
-        }
-    }
+    pub fn with_hasher(hash_builder: S) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> Self {
-        Self {
-            hash_builder,
-            table: HashTable::with_capacity(capacity),
-            values: None,
-            free: None,
-        }
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn len(&self) -> usize {
@@ -104,156 +104,156 @@ impl<K, V, S> LinkedHashMap<K, V, S> {
     }
 
     #[inline]
-    pub fn clear(&mut self) {
-        self.table.clear();
-        if let Some(mut values) = self.values {
-            unsafe {
-                drop_value_nodes(values);
-                values.as_mut().links.value = ValueLinks {
-                    prev: values,
-                    next: values,
-                };
-            }
-        }
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn iter(&self) -> Iter<K, V> {
-        let (head, tail) = if let Some(values) = self.values {
-            unsafe {
-                let ValueLinks { next, prev } = values.as_ref().links.value;
-                (next.as_ptr(), prev.as_ptr())
-            }
-        } else {
-            (ptr::null_mut(), ptr::null_mut())
-        };
+    pub fn iter(&self) -> Iter<K, V> { unreachable!() 
 
-        Iter {
-            head,
-            tail,
-            remaining: self.len(),
-            marker: PhantomData,
-        }
-    }
 
-    #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<K, V> {
-        let (head, tail) = if let Some(values) = self.values {
-            unsafe {
-                let ValueLinks { next, prev } = values.as_ref().links.value;
-                (Some(next), Some(prev))
-            }
-        } else {
-            (None, None)
-        };
 
-        IterMut {
-            head,
-            tail,
-            remaining: self.len(),
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn drain(&mut self) -> Drain<'_, K, V> {
-        unsafe {
-            let (head, tail) = if let Some(mut values) = self.values {
-                let ValueLinks { next, prev } = values.as_ref().links.value;
-                values.as_mut().links.value = ValueLinks {
-                    next: values,
-                    prev: values,
-                };
-                (Some(next), Some(prev))
-            } else {
-                (None, None)
-            };
-            let len = self.len();
+    pub fn iter_mut(&mut self) -> IterMut<K, V> { unreachable!() 
 
-            self.table.clear();
 
-            Drain {
-                free: (&mut self.free).into(),
-                head,
-                tail,
-                remaining: len,
-                marker: PhantomData,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn keys(&self) -> Keys<K, V> {
-        Keys { inner: self.iter() }
-    }
+    pub fn drain(&mut self) -> Drain<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn values(&self) -> Values<K, V> {
-        Values { inner: self.iter() }
-    }
+    pub fn keys(&self) -> Keys<K, V> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<K, V> {
-        ValuesMut {
-            inner: self.iter_mut(),
-        }
-    }
+    pub fn values(&self) -> Values<K, V> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn front(&self) -> Option<(&K, &V)> {
-        if self.is_empty() {
-            return None;
-        }
-        unsafe {
-            let front = (*self.values.as_ptr()).links.value.next.as_ptr();
-            let (key, value) = (*front).entry_ref();
-            Some((key, value))
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<K, V> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub fn back(&self) -> Option<(&K, &V)> {
-        if self.is_empty() {
-            return None;
-        }
-        unsafe {
-            let back = &*(*self.values.as_ptr()).links.value.prev.as_ptr();
-            let (key, value) = (*back).entry_ref();
-            Some((key, value))
-        }
-    }
+    pub fn front(&self) -> Option<(&K, &V)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    pub fn back(&self) -> Option<(&K, &V)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        let free = self.free;
-        let mut drop_filtered_values = DropFilteredValues {
-            free: &mut self.free,
-            cur_free: free,
-        };
+    { unreachable!() 
 
-        self.table.retain(|&mut node| unsafe {
-            let (k, v) = (*node.as_ptr()).entry_mut();
-            if f(k, v) {
-                true
-            } else {
-                drop_filtered_values.drop_later(node);
-                false
-            }
-        });
-    }
 
-    #[inline]
-    pub fn hasher(&self) -> &S {
-        &self.hash_builder
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.table.capacity()
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
+
+    #[inline]
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V, S> LinkedHashMap<K, V, S>
@@ -262,18 +262,18 @@ where
     S: BuildHasher,
 {
     #[inline]
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> {
-        match self.raw_entry_mut().from_key(&key) {
-            RawEntryMut::Occupied(occupied) => Entry::Occupied(OccupiedEntry {
-                key,
-                raw_entry: occupied,
-            }),
-            RawEntryMut::Vacant(vacant) => Entry::Vacant(VacantEntry {
-                key,
-                raw_entry: vacant,
-            }),
-        }
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn get<Q>(&self, k: &Q) -> Option<&V>
@@ -289,9 +289,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.raw_entry().from_key(k)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     pub fn contains_key<Q>(&self, k: &Q) -> bool
@@ -307,12 +307,12 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.raw_entry_mut().from_key(k) {
-            RawEntryMut::Occupied(occupied) => Some(occupied.into_mut()),
-            RawEntryMut::Vacant(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Inserts the given key / value pair at the *back* of the internal linked list.
     ///
@@ -337,15 +337,15 @@ where
     /// given value *without* moving the entry in the internal linked list and returns the previous
     /// value.
     #[inline]
-    pub fn replace(&mut self, k: K, v: V) -> Option<V> {
-        match self.raw_entry_mut().from_key(&k) {
-            RawEntryMut::Occupied(mut occupied) => Some(occupied.replace_value(v)),
-            RawEntryMut::Vacant(vacant) => {
-                vacant.insert(k, v);
-                None
-            }
-        }
-    }
+    pub fn replace(&mut self, k: K, v: V) -> Option<V> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn remove<Q>(&mut self, k: &Q) -> Option<V>
@@ -364,12 +364,12 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.raw_entry_mut().from_key(k) {
-            RawEntryMut::Occupied(occupied) => Some(occupied.remove_entry()),
-            RawEntryMut::Vacant(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn pop_front(&mut self) -> Option<(K, V)> {
@@ -390,22 +390,22 @@ where
     }
 
     #[inline]
-    pub fn pop_back(&mut self) -> Option<(K, V)> {
-        if self.is_empty() {
-            return None;
-        }
-        unsafe {
-            let back = (*self.values.as_ptr()).links.value.prev;
-            let hash = hash_node(&self.hash_builder, back);
-            match self
-                .raw_entry_mut()
-                .from_hash(hash, |k| k.eq(back.as_ref().key_ref()))
-            {
-                RawEntryMut::Occupied(occupied) => Some(occupied.remove_entry()),
-                RawEntryMut::Vacant(_) => None,
-            }
-        }
-    }
+    pub fn pop_back(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If an entry with this key exists, move it to the front of the list and return a reference to
     /// the value.
@@ -414,15 +414,15 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.raw_entry_mut().from_key(k) {
-            RawEntryMut::Occupied(mut occupied) => {
-                occupied.to_front();
-                Some(occupied.into_mut())
-            }
-            RawEntryMut::Vacant(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// If an entry with this key exists, move it to the back of the list and return a reference to
     /// the value.
@@ -431,113 +431,113 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.raw_entry_mut().from_key(k) {
-            RawEntryMut::Occupied(mut occupied) => {
-                occupied.to_back();
-                Some(occupied.into_mut())
-            }
-            RawEntryMut::Vacant(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        let hash_builder = &self.hash_builder;
-        self.table
-            .reserve(additional, move |&n| unsafe { hash_node(hash_builder, n) });
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        let hash_builder = &self.hash_builder;
-        self.table
-            .try_reserve(additional, move |&n| unsafe { hash_node(hash_builder, n) })
-            .map_err(|e| match e {
-                hashbrown::TryReserveError::CapacityOverflow => TryReserveError::CapacityOverflow,
-                hashbrown::TryReserveError::AllocError { layout } => {
-                    TryReserveError::AllocError { layout }
-                }
-            })
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn shrink_to_fit(&mut self) {
-        let hash_builder = &self.hash_builder;
-        unsafe {
-            self.table
-                .shrink_to_fit(move |&n| hash_node(hash_builder, n));
-            drop_free_nodes(self.free.take());
-        }
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     pub fn retain_with_order<F>(&mut self, mut f: F)
     where
         F: FnMut(&K, &mut V) -> bool,
-    {
-        let free = self.free;
-        let mut drop_filtered_values = DropFilteredValues {
-            free: &mut self.free,
-            cur_free: free,
-        };
+    { unreachable!() 
 
-        if let Some(values) = self.values {
-            unsafe {
-                let mut cur = values.as_ref().links.value.next;
-                while cur != values {
-                    let next = cur.as_ref().links.value.next;
-                    let filter = {
-                        let (k, v) = (*cur.as_ptr()).entry_mut();
-                        !f(k, v)
-                    };
-                    if filter {
-                        let k = (*cur.as_ptr()).key_ref();
-                        let hash = hash_key(&self.hash_builder, k);
-                        self.table
-                            .find_entry(hash, |o| (*o).as_ref().key_ref().eq(k))
-                            .unwrap()
-                            .remove();
-                        drop_filtered_values.drop_later(cur);
-                    }
-                    cur = next;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Returns the `CursorMut` over the _guard_ node.
-    fn cursor_mut(&mut self) -> CursorMut<K, V, S> {
-        unsafe { ensure_guard_node(&mut self.values) };
-        CursorMut {
-            cur: self.values.as_ptr(),
-            hash_builder: &self.hash_builder,
-            free: &mut self.free,
-            values: &mut self.values,
-            table: &mut self.table,
-        }
-    }
+    fn cursor_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the `CursorMut` over the front node.
     ///
     /// Note: The `CursorMut` is pointing to the _guard_ node in an empty `LinkedHashMap` and
     ///       will always return `None` as its current element, regardless of any move in any
     ///       direction.
-    pub fn cursor_front_mut(&mut self) -> CursorMut<K, V, S> {
-        let mut c = self.cursor_mut();
-        c.move_next();
-        c
-    }
+    pub fn cursor_front_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
+
+
+
+}
 
     /// Returns the `CursorMut` over the back node.
     ///
     /// Note: The `CursorMut` is pointing to the _guard_ node in an empty `LinkedHashMap` and
     ///       will always return `None` as its current element, regardless of any move in any
     ///       direction.
-    pub fn cursor_back_mut(&mut self) -> CursorMut<K, V, S> {
-        let mut c = self.cursor_mut();
-        c.move_prev();
-        c
-    }
+    pub fn cursor_back_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S> LinkedHashMap<K, V, S>
@@ -560,19 +560,19 @@ where
     S: Default,
 {
     #[inline]
-    fn default() -> Self {
-        Self::with_hasher(S::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V, S: BuildHasher + Default> FromIterator<(K, V)> for LinkedHashMap<K, V, S> {
     #[inline]
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        let iter = iter.into_iter();
-        let mut map = Self::with_capacity_and_hasher(iter.size_hint().0, S::default());
-        map.extend(iter);
-        map
-    }
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, S> fmt::Debug for LinkedHashMap<K, V, S>
@@ -581,16 +581,16 @@ where
     V: fmt::Debug,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_map().entries(self).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V: PartialEq, S: BuildHasher> PartialEq for LinkedHashMap<K, V, S> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.len() == other.len() && self.iter().eq(other)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V: Eq, S: BuildHasher> Eq for LinkedHashMap<K, V, S> {}
@@ -599,45 +599,45 @@ impl<K: Hash + Eq + PartialOrd, V: PartialOrd, S: BuildHasher> PartialOrd
     for LinkedHashMap<K, V, S>
 {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 
     #[inline]
-    fn lt(&self, other: &Self) -> bool {
-        self.iter().lt(other)
-    }
+    fn lt(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn le(&self, other: &Self) -> bool {
-        self.iter().le(other)
-    }
+    fn le(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ge(&self, other: &Self) -> bool {
-        self.iter().ge(other)
-    }
+    fn ge(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn gt(&self, other: &Self) -> bool {
-        self.iter().gt(other)
-    }
+    fn gt(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq + Ord, V: Ord, S: BuildHasher> Ord for LinkedHashMap<K, V, S> {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V: Hash, S: BuildHasher> Hash for LinkedHashMap<K, V, S> {
     #[inline]
-    fn hash<H: Hasher>(&self, h: &mut H) {
-        for e in self.iter() {
-            e.hash(h);
-        }
-    }
+    fn hash<H: Hasher>(&self, h: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S> Drop for LinkedHashMap<K, V, S> {
@@ -665,9 +665,9 @@ where
     type Output = V;
 
     #[inline]
-    fn index(&self, index: &'a Q) -> &V {
-        self.get(index).expect("no entry found for key")
-    }
+    fn index(&self, index: &'a Q) -> &V { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S, Q> IndexMut<&'a Q> for LinkedHashMap<K, V, S>
@@ -677,27 +677,27 @@ where
     Q: Eq + Hash + ?Sized,
 {
     #[inline]
-    fn index_mut(&mut self, index: &'a Q) -> &mut V {
-        self.get_mut(index).expect("no entry found for key")
-    }
+    fn index_mut(&mut self, index: &'a Q) -> &mut V { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq + Clone, V: Clone, S: BuildHasher + Clone> Clone for LinkedHashMap<K, V, S> {
     #[inline]
-    fn clone(&self) -> Self {
-        let mut map = Self::with_hasher(self.hash_builder.clone());
-        map.extend(self.iter().map(|(k, v)| (k.clone(), v.clone())));
-        map
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K: Hash + Eq, V, S: BuildHasher> Extend<(K, V)> for LinkedHashMap<K, V, S> {
     #[inline]
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) {
-        for (k, v) in iter {
-            self.insert(k, v);
-        }
-    }
+    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V, S> Extend<(&'a K, &'a V)> for LinkedHashMap<K, V, S>
@@ -707,11 +707,11 @@ where
     S: BuildHasher,
 {
     #[inline]
-    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: I) {
-        for (&k, &v) in iter {
-            self.insert(k, v);
-        }
-    }
+    fn extend<I: IntoIterator<Item = (&'a K, &'a V)>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 pub enum Entry<'a, K, V, S> {
@@ -721,12 +721,12 @@ pub enum Entry<'a, K, V, S> {
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for Entry<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Entry::Vacant(ref v) => f.debug_tuple("Entry").field(v).finish(),
-            Entry::Occupied(ref o) => f.debug_tuple("Entry").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> Entry<'a, K, V, S> {
@@ -740,15 +740,15 @@ impl<'a, K, V, S> Entry<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                entry.to_back();
-                entry.into_mut()
-            }
-            Entry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Similar to `Entry::or_insert`, but accepts a function to construct a new value if this entry
     /// is vacant.
@@ -757,37 +757,37 @@ impl<'a, K, V, S> Entry<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                entry.to_back();
-                entry.into_mut()
-            }
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn key(&self) -> &K {
-        match *self {
-            Entry::Occupied(ref entry) => entry.key(),
-            Entry::Vacant(ref entry) => entry.key(),
-        }
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct OccupiedEntry<'a, K, V, S> {
@@ -797,72 +797,72 @@ pub struct OccupiedEntry<'a, K, V, S> {
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for OccupiedEntry<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OccupiedEntry")
-            .field("key", self.key())
-            .field("value", self.get())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> OccupiedEntry<'a, K, V, S> {
     #[inline]
-    pub fn key(&self) -> &K {
-        self.raw_entry.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     #[inline]
-    pub fn remove_entry(self) -> (K, V) {
-        self.raw_entry.remove_entry()
-    }
+    pub fn remove_entry(self) -> (K, V) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn get(&self) -> &V {
-        self.raw_entry.get()
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     #[inline]
-    pub fn get_mut(&mut self) -> &mut V {
-        self.raw_entry.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     #[inline]
-    pub fn into_mut(self) -> &'a mut V {
-        self.raw_entry.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     #[inline]
-    pub fn to_back(&mut self) {
-        self.raw_entry.to_back()
-    }
+    pub fn to_back(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn to_front(&mut self) {
-        self.raw_entry.to_front()
-    }
+    pub fn to_front(&mut self) { unreachable!() 
+
+}
 
     /// Replaces this entry's value with the provided value.
     ///
     /// Similarly to `LinkedHashMap::insert`, this moves the existing entry to the back of the
     /// internal linked list.
     #[inline]
-    pub fn insert(&mut self, value: V) -> V {
-        self.raw_entry.to_back();
-        self.raw_entry.replace_value(value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+
+}
 
     #[inline]
-    pub fn remove(self) -> V {
-        self.raw_entry.remove()
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+}
 
     /// Similar to `OccupiedEntry::replace_entry`, but *does* move the entry to the back of the
     /// internal linked list.
     #[inline]
-    pub fn insert_entry(mut self, value: V) -> (K, V) {
-        self.raw_entry.to_back();
-        self.replace_entry(value)
-    }
+    pub fn insert_entry(mut self, value: V) -> (K, V) { unreachable!() 
+
+
+}
 
     /// Returns a `CursorMut` over the current entry.
     #[inline]
@@ -870,27 +870,27 @@ impl<'a, K, V, S> OccupiedEntry<'a, K, V, S> {
     where
         K: Eq + Hash,
         S: BuildHasher,
-    {
-        self.raw_entry.cursor_mut()
-    }
+    { unreachable!() 
+
+}
 
     /// Replaces the entry's key with the key provided to `LinkedHashMap::entry`, and replaces the
     /// entry's value with the given `value` parameter.
     ///
     /// Does *not* move the entry to the back of the internal linked list.
-    pub fn replace_entry(mut self, value: V) -> (K, V) {
-        let old_key = mem::replace(self.raw_entry.key_mut(), self.key);
-        let old_value = mem::replace(self.raw_entry.get_mut(), value);
-        (old_key, old_value)
-    }
+    pub fn replace_entry(mut self, value: V) -> (K, V) { unreachable!() 
+
+
+
+}
 
     /// Replaces this entry's key with the key provided to `LinkedHashMap::entry`.
     ///
     /// Does *not* move the entry to the back of the internal linked list.
     #[inline]
-    pub fn replace_key(mut self) -> K {
-        mem::replace(self.raw_entry.key_mut(), self.key)
-    }
+    pub fn replace_key(mut self) -> K { unreachable!() 
+
+}
 }
 
 pub struct VacantEntry<'a, K, V, S> {
@@ -900,21 +900,21 @@ pub struct VacantEntry<'a, K, V, S> {
 
 impl<K: fmt::Debug, V, S> fmt::Debug for VacantEntry<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("VacantEntry").field(self.key()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> VacantEntry<'a, K, V, S> {
     #[inline]
-    pub fn key(&self) -> &K {
-        &self.key
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     #[inline]
-    pub fn into_key(self) -> K {
-        self.key
-    }
+    pub fn into_key(self) -> K { unreachable!() 
+
+}
 
     /// Insert's the key for this vacant entry paired with the given value as a new entry at the
     /// *back* of the internal linked list.
@@ -923,9 +923,9 @@ impl<'a, K, V, S> VacantEntry<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        self.raw_entry.insert(self.key, value).1
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct RawEntryBuilder<'a, K, V, S> {
@@ -1073,15 +1073,15 @@ impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
     where
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            RawEntryMut::Occupied(mut entry) => {
-                entry.to_back();
-                entry.into_key_value()
-            }
-            RawEntryMut::Vacant(entry) => entry.insert(default_key, default_val),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Similarly to `Entry::or_insert_with`, if this entry is occupied, it will move the existing
     /// entry to the back of the internal linked list.
@@ -1091,35 +1091,35 @@ impl<'a, K, V, S> RawEntryMut<'a, K, V, S> {
         F: FnOnce() -> (K, V),
         K: Hash,
         S: BuildHasher,
-    {
-        match self {
-            RawEntryMut::Occupied(mut entry) => {
-                entry.to_back();
-                entry.into_key_value()
-            }
-            RawEntryMut::Vacant(entry) => {
-                let (k, v) = default();
-                entry.insert(k, v)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut K, &mut V),
-    {
-        match self {
-            RawEntryMut::Occupied(mut entry) => {
-                {
-                    let (k, v) = entry.get_key_value_mut();
-                    f(k, v);
-                }
-                RawEntryMut::Occupied(entry)
-            }
-            RawEntryMut::Vacant(entry) => RawEntryMut::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct RawOccupiedEntryMut<'a, K, V, S> {
@@ -1131,29 +1131,29 @@ pub struct RawOccupiedEntryMut<'a, K, V, S> {
 
 impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     #[inline]
-    pub fn key(&self) -> &K {
-        self.get_key_value().0
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     #[inline]
-    pub fn key_mut(&mut self) -> &mut K {
-        self.get_key_value_mut().0
-    }
+    pub fn key_mut(&mut self) -> &mut K { unreachable!() 
+
+}
 
     #[inline]
-    pub fn into_key(self) -> &'a mut K {
-        self.into_key_value().0
-    }
+    pub fn into_key(self) -> &'a mut K { unreachable!() 
+
+}
 
     #[inline]
-    pub fn get(&self) -> &V {
-        self.get_key_value().1
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     #[inline]
-    pub fn get_mut(&mut self) -> &mut V {
-        self.get_key_value_mut().1
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     #[inline]
     pub fn into_mut(self) -> &'a mut V {
@@ -1161,22 +1161,22 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     }
 
     #[inline]
-    pub fn get_key_value(&self) -> (&K, &V) {
-        unsafe {
-            let node = *self.entry.get();
-            let (key, value) = (*node.as_ptr()).entry_ref();
-            (key, value)
-        }
-    }
+    pub fn get_key_value(&self) -> (&K, &V) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) {
-        unsafe {
-            let node = *self.entry.get_mut();
-            let (key, value) = (*node.as_ptr()).entry_mut();
-            (key, value)
-        }
-    }
+    pub fn get_key_value_mut(&mut self) -> (&mut K, &mut V) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn into_key_value(self) -> (&'a mut K, &'a mut V) {
@@ -1197,13 +1197,13 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     }
 
     #[inline]
-    pub fn to_front(&mut self) {
-        unsafe {
-            let node = *self.entry.get_mut();
-            detach_node(node);
-            attach_before(node, (*self.values.as_ptr()).links.value.next);
-        }
-    }
+    pub fn to_front(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn replace_value(&mut self, value: V) -> V {
@@ -1214,12 +1214,12 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     }
 
     #[inline]
-    pub fn replace_key(&mut self, key: K) -> K {
-        unsafe {
-            let mut node = *self.entry.get_mut();
-            mem::replace(&mut node.as_mut().entry_mut().0, key)
-        }
-    }
+    pub fn replace_key(&mut self, key: K) -> K { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn remove(self) -> V {
@@ -1238,15 +1238,15 @@ impl<'a, K, V, S> RawOccupiedEntryMut<'a, K, V, S> {
     where
         K: Eq + Hash,
         S: BuildHasher,
-    {
-        CursorMut {
-            cur: self.entry.get().as_ptr(),
-            hash_builder: self.hash_builder,
-            free: self.free,
-            values: self.values,
-            table: self.entry.into_table(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct RawVacantEntryMut<'a, K, V, S> {
@@ -1308,43 +1308,43 @@ impl<'a, K, V, S> RawVacantEntryMut<'a, K, V, S> {
 
 impl<K, V, S> fmt::Debug for RawEntryBuilderMut<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawEntryBuilder").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for RawEntryMut<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            RawEntryMut::Vacant(ref v) => f.debug_tuple("RawEntry").field(v).finish(),
-            RawEntryMut::Occupied(ref o) => f.debug_tuple("RawEntry").field(o).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K: fmt::Debug, V: fmt::Debug, S> fmt::Debug for RawOccupiedEntryMut<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawOccupiedEntryMut")
-            .field("key", self.key())
-            .field("value", self.get())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, S> fmt::Debug for RawVacantEntryMut<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawVacantEntryMut").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V, S> fmt::Debug for RawEntryBuilder<'_, K, V, S> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RawEntryBuilder").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 unsafe impl<K, V, S> Send for RawOccupiedEntryMut<'_, K, V, S>
@@ -1411,38 +1411,38 @@ pub struct Drain<'a, K, V> {
 
 impl<K, V> IterMut<'_, K, V> {
     #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            head: self.head.as_ptr(),
-            tail: self.tail.as_ptr(),
-            remaining: self.remaining,
-            marker: PhantomData,
-        }
-    }
+    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V> IntoIter<K, V> {
     #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            head: self.head.as_ptr(),
-            tail: self.tail.as_ptr(),
-            remaining: self.remaining,
-            marker: PhantomData,
-        }
-    }
+    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Drain<'_, K, V> {
     #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            head: self.head.as_ptr(),
-            tail: self.tail.as_ptr(),
-            remaining: self.remaining,
-            marker: PhantomData,
-        }
-    }
+    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 unsafe impl<K, V> Send for Iter<'_, K, V>
@@ -1503,16 +1503,16 @@ where
 
 impl<K, V> Clone for Iter<'_, K, V> {
     #[inline]
-    fn clone(&self) -> Self {
-        Iter { ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for Iter<'_, K, V> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> fmt::Debug for IterMut<'_, K, V>
@@ -1521,9 +1521,9 @@ where
     V: fmt::Debug,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> fmt::Debug for IntoIter<K, V>
@@ -1532,9 +1532,9 @@ where
     V: fmt::Debug,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V> fmt::Debug for Drain<'_, K, V>
@@ -1543,169 +1543,169 @@ where
     V: fmt::Debug,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
     #[inline]
-    fn next(&mut self) -> Option<(&'a K, &'a V)> {
-        if self.remaining == 0 {
-            None
-        } else {
-            self.remaining -= 1;
-            unsafe {
-                let (key, value) = (*self.head).entry_ref();
-                self.head = (*self.head).links.value.next.as_ptr();
-                Some((key, value))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.remaining, Some(self.remaining))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
     #[inline]
-    fn next(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.remaining == 0 {
-            None
-        } else {
-            self.remaining -= 1;
-            unsafe {
-                let head = self.head.as_ptr();
-                let (key, value) = (*head).entry_mut();
-                self.head = Some((*head).links.value.next);
-                Some((key, value))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.remaining, Some(self.remaining))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V> Iterator for IntoIter<K, V> {
     type Item = (K, V);
 
     #[inline]
-    fn next(&mut self) -> Option<(K, V)> {
-        if self.remaining == 0 {
-            return None;
-        }
-        self.remaining -= 1;
-        unsafe {
-            let head = self.head.as_ptr();
-            self.head = Some((*head).links.value.next);
-            let mut e = Box::from_raw(head);
-            Some(e.take_entry())
-        }
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.remaining, Some(self.remaining))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V> Iterator for Drain<'_, K, V> {
     type Item = (K, V);
 
     #[inline]
-    fn next(&mut self) -> Option<(K, V)> {
-        if self.remaining == 0 {
-            return None;
-        }
-        self.remaining -= 1;
-        unsafe {
-            let mut head = NonNull::new_unchecked(self.head.as_ptr());
-            self.head = Some(head.as_ref().links.value.next);
-            let entry = head.as_mut().take_entry();
-            push_free(self.free.as_mut(), head);
-            Some(entry)
-        }
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.remaining, Some(self.remaining))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Iter<'a, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<(&'a K, &'a V)> {
-        if self.remaining == 0 {
-            None
-        } else {
-            self.remaining -= 1;
-            unsafe {
-                let tail = self.tail;
-                self.tail = (*tail).links.value.prev.as_ptr();
-                let (key, value) = (*tail).entry_ref();
-                Some((key, value))
-            }
-        }
-    }
+    fn next_back(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for IterMut<'a, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.remaining == 0 {
-            None
-        } else {
-            self.remaining -= 1;
-            unsafe {
-                let tail = self.tail.as_ptr();
-                self.tail = Some((*tail).links.value.prev);
-                let (key, value) = (*tail).entry_mut();
-                Some((key, value))
-            }
-        }
-    }
+    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> DoubleEndedIterator for IntoIter<K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<(K, V)> {
-        if self.remaining == 0 {
-            return None;
-        }
-        self.remaining -= 1;
-        unsafe {
-            let mut e = *Box::from_raw(self.tail.as_ptr());
-            self.tail = Some(e.links.value.prev);
-            Some(e.take_entry())
-        }
-    }
+    fn next_back(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> DoubleEndedIterator for Drain<'_, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<(K, V)> {
-        if self.remaining == 0 {
-            return None;
-        }
-        self.remaining -= 1;
-        unsafe {
-            let mut tail = NonNull::new_unchecked(self.tail.as_ptr());
-            self.tail = Some(tail.as_ref().links.value.prev);
-            let entry = tail.as_mut().take_entry();
-            push_free(&mut *self.free.as_ptr(), tail);
-            Some(entry)
-        }
-    }
+    fn next_back(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> ExactSizeIterator for Iter<'_, K, V> {}
@@ -1716,30 +1716,30 @@ impl<K, V> ExactSizeIterator for IntoIter<K, V> {}
 
 impl<K, V> Drop for IntoIter<K, V> {
     #[inline]
-    fn drop(&mut self) {
-        for _ in 0..self.remaining {
-            unsafe {
-                let tail = self.tail.as_ptr();
-                self.tail = Some((*tail).links.value.prev);
-                (*tail).take_entry();
-                let _ = Box::from_raw(tail);
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Drop for Drain<'_, K, V> {
     #[inline]
-    fn drop(&mut self) {
-        for _ in 0..self.remaining {
-            unsafe {
-                let mut tail = NonNull::new_unchecked(self.tail.as_ptr());
-                self.tail = Some(tail.as_ref().links.value.prev);
-                tail.as_mut().take_entry();
-                push_free(&mut *self.free.as_ptr(), tail);
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The `CursorMut` struct and its implementation provide the basic mutable Cursor API for Linked
@@ -1767,70 +1767,70 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
     /// Returns an `Option` of the current element in the list, provided it is not the
     /// _guard_ node, and `None` overwise.
     #[inline]
-    pub fn current(&mut self) -> Option<(&K, &mut V)> {
-        unsafe {
-            let at = NonNull::new_unchecked(self.cur);
-            self.peek(at)
-        }
-    }
+    pub fn current(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the next element in the list (moving towards the end).
     #[inline]
-    pub fn peek_next(&mut self) -> Option<(&K, &mut V)> {
-        unsafe {
-            let at = (*self.cur).links.value.next;
-            self.peek(at)
-        }
-    }
+    pub fn peek_next(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the previous element in the list (moving towards the front).
     #[inline]
-    pub fn peek_prev(&mut self) -> Option<(&K, &mut V)> {
-        unsafe {
-            let at = (*self.cur).links.value.prev;
-            self.peek(at)
-        }
-    }
+    pub fn peek_prev(&mut self) -> Option<(&K, &mut V)> { unreachable!() 
+
+
+
+
+}
 
     // Retrieves the element without advancing current position to it.
     #[inline]
-    fn peek(&mut self, at: NonNull<Node<K, V>>) -> Option<(&K, &mut V)> {
-        if let Some(values) = self.values {
-            unsafe {
-                let node = at.as_ptr();
-                if node == values.as_ptr() {
-                    None
-                } else {
-                    let entry = (*node).entry_mut();
-                    Some((&entry.0, &mut entry.1))
-                }
-            }
-        } else {
-            None
-        }
-    }
+    fn peek(&mut self, at: NonNull<Node<K, V>>) -> Option<(&K, &mut V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Updates the pointer to the current element to the next element in the
     /// list (that is, moving towards the end).
     #[inline]
-    pub fn move_next(&mut self) {
-        let at = unsafe { (*self.cur).links.value.next };
-        self.muv(at);
-    }
+    pub fn move_next(&mut self) { unreachable!() 
+
+
+}
 
     /// Updates the pointer to the current element to the previous element in the
     /// list (that is, moving towards the front).
     #[inline]
-    pub fn move_prev(&mut self) {
-        let at = unsafe { (*self.cur).links.value.prev };
-        self.muv(at);
-    }
+    pub fn move_prev(&mut self) { unreachable!() 
+
+
+}
 
     // Updates the pointer to the current element to the one returned by the at closure function.
     #[inline]
-    fn muv(&mut self, at: NonNull<Node<K, V>>) {
-        self.cur = at.as_ptr();
-    }
+    fn muv(&mut self, at: NonNull<Node<K, V>>) { unreachable!() 
+
+}
 
     /// Inserts the provided key and value before the current element. It checks if an entry
     /// with the given key exists and, if so, replaces its value with the provided `key`
@@ -1844,10 +1844,10 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
     where
         K: Eq + Hash,
         S: BuildHasher,
-    {
-        let before = unsafe { NonNull::new_unchecked(self.cur) };
-        self.insert(key, value, before)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Inserts the provided key and value after the current element. It checks if an entry
     /// with the given key exists and, if so, replaces its value with the provided `key`
@@ -1861,10 +1861,10 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
     where
         K: Eq + Hash,
         S: BuildHasher,
-    {
-        let before = unsafe { (*self.cur).links.value.next };
-        self.insert(key, value, before)
-    }
+    { unreachable!() 
+
+
+}
 
     // Inserts an element immediately before the given `before` node.
     #[inline]
@@ -1872,36 +1872,36 @@ impl<K, V, S> CursorMut<'_, K, V, S> {
     where
         K: Eq + Hash,
         S: BuildHasher,
-    {
-        unsafe {
-            let hash = hash_key(self.hash_builder, &key);
-            let i_entry = self
-                .table
-                .find_entry(hash, |o| (*o).as_ref().key_ref().eq(&key));
+    { unreachable!() 
 
-            match i_entry {
-                Ok(occupied) => {
-                    let mut node = *occupied.into_mut();
-                    let pv = mem::replace(&mut node.as_mut().entry_mut().1, value);
-                    if node != before {
-                        detach_node(node);
-                        attach_before(node, before);
-                    }
-                    Some(pv)
-                }
-                Err(_) => {
-                    let mut new_node = allocate_node(self.free);
-                    new_node.as_mut().put_entry((key, value));
-                    attach_before(new_node, before);
-                    let hash_builder = self.hash_builder;
-                    self.table.insert_unique(hash, new_node, move |k| {
-                        hash_key(hash_builder, (*k).as_ref().key_ref())
-                    });
-                    None
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct Keys<'a, K, V> {
@@ -1910,46 +1910,46 @@ pub struct Keys<'a, K, V> {
 
 impl<K: fmt::Debug, V> fmt::Debug for Keys<'_, K, V> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Clone for Keys<'a, K, V> {
     #[inline]
-    fn clone(&self) -> Keys<'a, K, V> {
-        Keys {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Keys<'a, K, V> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V> Iterator for Keys<'a, K, V> {
     type Item = &'a K;
 
     #[inline]
-    fn next(&mut self) -> Option<&'a K> {
-        self.inner.next().map(|e| e.0)
-    }
+    fn next(&mut self) -> Option<&'a K> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Keys<'a, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a K> {
-        self.inner.next_back().map(|e| e.0)
-    }
+    fn next_back(&mut self) -> Option<&'a K> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for Keys<'_, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 pub struct Values<'a, K, V> {
@@ -1958,46 +1958,46 @@ pub struct Values<'a, K, V> {
 
 impl<K, V> Clone for Values<'_, K, V> {
     #[inline]
-    fn clone(&self) -> Self {
-        Values {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V: fmt::Debug> fmt::Debug for Values<'_, K, V> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.clone()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for Values<'a, K, V> {
     type Item = &'a V;
 
     #[inline]
-    fn next(&mut self) -> Option<&'a V> {
-        self.inner.next().map(|e| e.1)
-    }
+    fn next(&mut self) -> Option<&'a V> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Values<'a, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a V> {
-        self.inner.next_back().map(|e| e.1)
-    }
+    fn next_back(&mut self) -> Option<&'a V> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for Values<'_, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 pub struct ValuesMut<'a, K, V> {
@@ -2010,37 +2010,37 @@ where
     V: fmt::Debug,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.inner.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> Iterator for ValuesMut<'a, K, V> {
     type Item = &'a mut V;
 
     #[inline]
-    fn next(&mut self) -> Option<&'a mut V> {
-        self.inner.next().map(|e| e.1)
-    }
+    fn next(&mut self) -> Option<&'a mut V> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for ValuesMut<'a, K, V> {
     #[inline]
-    fn next_back(&mut self) -> Option<&'a mut V> {
-        self.inner.next_back().map(|e| e.1)
-    }
+    fn next_back(&mut self) -> Option<&'a mut V> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for ValuesMut<'_, K, V> {
     #[inline]
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a LinkedHashMap<K, V, S> {
@@ -2048,9 +2048,9 @@ impl<'a, K, V, S> IntoIterator for &'a LinkedHashMap<K, V, S> {
     type IntoIter = Iter<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> Iter<'a, K, V> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a mut LinkedHashMap<K, V, S> {
@@ -2058,9 +2058,9 @@ impl<'a, K, V, S> IntoIterator for &'a mut LinkedHashMap<K, V, S> {
     type IntoIter = IterMut<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> IterMut<'a, K, V> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> IntoIterator for LinkedHashMap<K, V, S> {
@@ -2068,35 +2068,35 @@ impl<K, V, S> IntoIterator for LinkedHashMap<K, V, S> {
     type IntoIter = IntoIter<K, V>;
 
     #[inline]
-    fn into_iter(mut self) -> IntoIter<K, V> {
-        unsafe {
-            let (head, tail) = if let Some(values) = self.values {
-                let ValueLinks {
-                    next: head,
-                    prev: tail,
-                } = values.as_ref().links.value;
+    fn into_iter(mut self) -> IntoIter<K, V> { unreachable!() 
 
-                let _ = Box::from_raw(self.values.as_ptr());
-                self.values = None;
 
-                (Some(head), Some(tail))
-            } else {
-                (None, None)
-            };
-            let len = self.len();
 
-            drop_free_nodes(self.free.take());
 
-            self.table.clear();
 
-            IntoIter {
-                head,
-                tail,
-                remaining: len,
-                marker: PhantomData,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ValueLinks<K, V> {
@@ -2106,9 +2106,9 @@ struct ValueLinks<K, V> {
 
 impl<K, V> Clone for ValueLinks<K, V> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V> Copy for ValueLinks<K, V> {}
@@ -2119,9 +2119,9 @@ struct FreeLink<K, V> {
 
 impl<K, V> Clone for FreeLink<K, V> {
     #[inline]
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V> Copy for FreeLink<K, V> {}
@@ -2325,24 +2325,24 @@ struct DropFilteredValues<'a, K, V> {
 
 impl<K, V> DropFilteredValues<'_, K, V> {
     #[inline]
-    fn drop_later(&mut self, node: NonNull<Node<K, V>>) {
-        unsafe {
-            detach_node(node);
-            push_free(&mut self.cur_free, node);
-        }
-    }
+    fn drop_later(&mut self, node: NonNull<Node<K, V>>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V> Drop for DropFilteredValues<'_, K, V> {
-    fn drop(&mut self) {
-        unsafe {
-            let end_free = self.cur_free;
-            while self.cur_free != *self.free {
-                let cur_free = self.cur_free.as_ptr();
-                (*cur_free).take_entry();
-                self.cur_free = (*cur_free).links.free.next;
-            }
-            *self.free = end_free;
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

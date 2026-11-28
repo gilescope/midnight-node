@@ -40,15 +40,15 @@ impl<'a> Utf8StringRef<'a> {
     pub fn new<T>(input: &'a T) -> Result<Self>
     where
         T: AsRef<[u8]> + ?Sized,
-    {
-        StringRef::from_bytes(input.as_ref()).map(|inner| Self { inner })
-    }
+    { unreachable!() 
+
+}
 
     /// Borrow the inner `str`.
     #[must_use]
-    pub fn as_str(&self) -> &'a str {
-        self.inner.as_str()
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl_string_type!(Utf8StringRef<'a>, 'a);
@@ -56,9 +56,9 @@ impl_string_type!(Utf8StringRef<'a>, 'a);
 impl<'a> Deref for Utf8StringRef<'a> {
     type Target = StringRef;
 
-    fn deref(&self) -> &Self::Target {
-        self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl FixedTag for Utf8StringRef<'_> {
@@ -66,47 +66,47 @@ impl FixedTag for Utf8StringRef<'_> {
 }
 
 impl<'a> From<&Utf8StringRef<'a>> for Utf8StringRef<'a> {
-    fn from(value: &Utf8StringRef<'a>) -> Utf8StringRef<'a> {
-        *value
-    }
+    fn from(value: &Utf8StringRef<'a>) -> Utf8StringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<Utf8StringRef<'a>> for AnyRef<'a> {
-    fn from(utf_string: Utf8StringRef<'a>) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::Utf8String, utf_string.inner.as_ref())
-    }
+    fn from(utf_string: Utf8StringRef<'a>) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Utf8StringRef<'a> {
     type Error = Error;
 
-    fn try_from(s: &'a str) -> Result<Self> {
-        Self::new(s)
-    }
+    fn try_from(s: &'a str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Utf8StringRef<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Utf8String({:?})", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<AnyRef<'a>> for &'a str {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'a>) -> Result<&'a str> {
-        Utf8StringRef::try_from(any).map(|s| s.as_str())
-    }
+    fn try_from(any: AnyRef<'a>) -> Result<&'a str> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for str {
-    fn value_len(&self) -> Result<Length> {
-        Utf8StringRef::new(self)?.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        Utf8StringRef::new(self)?.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for str {
@@ -117,47 +117,47 @@ impl OrdIsValueOrd for str {}
 
 #[cfg(feature = "alloc")]
 impl<'a> From<Utf8StringRef<'a>> for String {
-    fn from(s: Utf8StringRef<'a>) -> String {
-        s.as_str().to_owned()
-    }
+    fn from(s: Utf8StringRef<'a>) -> String { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> TryFrom<AnyRef<'a>> for String {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'a>) -> Result<String> {
-        Utf8StringRef::try_from(any).map(|s| s.as_str().to_owned())
-    }
+    fn try_from(any: AnyRef<'a>) -> Result<String> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> TryFrom<&'a String> for Utf8StringRef<'a> {
     type Error = Error;
 
-    fn try_from(s: &'a String) -> Result<Self> {
-        Self::new(s.as_str())
-    }
+    fn try_from(s: &'a String) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> DecodeValue<'a> for String {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Ok(String::from_utf8(reader.read_vec(header.length())?)?)
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl EncodeValue for String {
-    fn value_len(&self) -> Result<Length> {
-        Utf8StringRef::new(self)?.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        Utf8StringRef::new(self)?.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]

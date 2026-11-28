@@ -35,9 +35,9 @@ pub trait CofactorGroup:
     /// Returns:
     /// - `true` if `self` is in the torsion subgroup.
     /// - `false` if `self` is not in the torsion subgroup.
-    fn is_small_order(&self) -> Choice {
-        self.clear_cofactor().is_identity()
-    }
+    fn is_small_order(&self) -> Choice { unreachable!() 
+
+}
 
     /// Determines if this element is "torsion free", i.e., is contained in the
     /// prime-order subgroup.

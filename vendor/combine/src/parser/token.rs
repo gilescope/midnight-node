@@ -22,9 +22,9 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> {
-        uncons(input)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Parses any token.
@@ -44,8 +44,8 @@ where
 pub fn any<Input>() -> Any<Input>
 where
     Input: Stream,
-{
-    Any(PhantomData)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -126,9 +126,9 @@ where
     type Output = R;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Self::Output, Input::Error> {
-        satisfy_impl(input, &mut self.predicate)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Self::Output, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Parses a token and passes it to `predicate`. If `predicate` returns `Some` the parser succeeds
@@ -159,11 +159,11 @@ pub fn satisfy_map<Input, P, R>(predicate: P) -> SatisfyMap<Input, P>
 where
     Input: Stream,
     P: FnMut(Input::Token) -> Option<R>,
-{
-    SatisfyMap {
-        predicate,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -185,12 +185,12 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> {
-        satisfy_impl(input, |c| if c == self.c { Some(c) } else { None })
-    }
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        errors.error.add_expected(error::Token(self.c.clone()));
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> { unreachable!() 
+
+}
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses a character and succeeds if the character is equal to `c`.
@@ -209,11 +209,11 @@ pub fn token<Input>(c: Input::Token) -> Token<Input>
 where
     Input: Stream,
     Input::Token: PartialEq,
-{
-    Token {
-        c,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 #[derive(Clone)]
@@ -237,49 +237,49 @@ where
     type Output = T;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, Input::Error> {
-        let start = input.position();
-        let mut committed = false;
-        for c in self.tokens.clone() {
-            match crate::stream::uncons(input) {
-                CommitOk(other) | PeekOk(other) => {
-                    if !(self.cmp)(c, other.clone()) {
-                        return if committed {
-                            let mut errors = <Input as StreamOnce>::Error::from_error(
-                                start,
-                                StreamError::unexpected_token(other),
-                            );
-                            errors.add_expected(&self.expected);
-                            CommitErr(errors)
-                        } else {
-                            PeekErr(<Input as StreamOnce>::Error::empty(start).into())
-                        };
-                    }
-                    committed = true;
-                }
-                PeekErr(mut error) => {
-                    error.error.set_position(start);
-                    return if committed {
-                        CommitErr(error.error)
-                    } else {
-                        PeekErr(error)
-                    };
-                }
-                CommitErr(mut error) => {
-                    error.set_position(start);
-                    return CommitErr(error);
-                }
-            }
-        }
-        if committed {
-            CommitOk(self.tokens.clone())
-        } else {
-            PeekOk(self.tokens.clone())
-        }
-    }
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        errors.error.add_expected(&self.expected);
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, Input::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses multiple tokens.
@@ -312,13 +312,13 @@ where
     C: FnMut(T::Item, Input::Token) -> bool,
     T: Clone + IntoIterator,
     Input: Stream,
-{
-    Tokens {
-        cmp,
-        expected,
-        tokens,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 #[derive(Clone)]
@@ -341,45 +341,45 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, Input::Error> {
-        let start = input.position();
-        let mut committed = false;
-        for c in self.tokens.clone() {
-            match crate::stream::uncons(input) {
-                CommitOk(other) | PeekOk(other) => {
-                    if !(self.cmp)(c, other.clone()) {
-                        return if committed {
-                            let errors = <Input as StreamOnce>::Error::from_error(
-                                start,
-                                StreamError::unexpected_token(other),
-                            );
-                            CommitErr(errors)
-                        } else {
-                            PeekErr(<Input as StreamOnce>::Error::empty(start).into())
-                        };
-                    }
-                    committed = true;
-                }
-                PeekErr(mut error) => {
-                    error.error.set_position(start);
-                    return if committed {
-                        CommitErr(error.error)
-                    } else {
-                        PeekErr(error)
-                    };
-                }
-                CommitErr(mut error) => {
-                    error.set_position(start);
-                    return CommitErr(error);
-                }
-            }
-        }
-        if committed {
-            CommitOk(self.tokens.clone())
-        } else {
-            PeekOk(self.tokens.clone())
-        }
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, Input::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parses multiple tokens.
@@ -412,12 +412,12 @@ where
     C: FnMut(T::Item, I::Token) -> bool,
     T: Clone + IntoIterator,
     I: Stream,
-{
-    TokensCmp {
-        cmp,
-        tokens,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -484,15 +484,15 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> {
-        satisfy(|c| self.tokens.clone().into_iter().any(|t| t == c)).parse_lazy(input)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        for expected in self.tokens.clone() {
-            errors.error.add_expected(error::Token(expected));
-        }
-    }
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+}
 }
 
 /// Extract one token and succeeds if it is part of `tokens`.
@@ -511,11 +511,11 @@ where
     T: Clone + IntoIterator,
     Input: Stream,
     Input::Token: PartialEq<T::Item>,
-{
-    OneOf {
-        tokens,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -537,9 +537,9 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> {
-        satisfy(|c| self.tokens.clone().into_iter().all(|t| t != c)).parse_lazy(input)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Input::Token, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Extract one token and succeeds if it is not part of `tokens`.
@@ -569,11 +569,11 @@ where
     T: Clone + IntoIterator,
     Input: Stream,
     Input::Token: PartialEq<T::Item>,
-{
-    NoneOf {
-        tokens,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -586,9 +586,9 @@ where
     type Output = T;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, _: &mut Input) -> ParseResult<T, Input::Error> {
-        PeekOk(self.0.clone())
-    }
+    fn parse_lazy(&mut self, _: &mut Input) -> ParseResult<T, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Always returns the value `v` without consuming any input.
@@ -607,8 +607,8 @@ pub fn value<Input, T>(v: T) -> Value<Input, T>
 where
     Input: Stream,
     T: Clone,
-{
-    Value(v, PhantomData)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -621,9 +621,9 @@ where
     type Output = R;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, _: &mut Input) -> ParseResult<R, Input::Error> {
-        PeekOk((self.0)())
-    }
+    fn parse_lazy(&mut self, _: &mut Input) -> ParseResult<R, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Always returns the value produced by calling `f`.
@@ -643,8 +643,8 @@ pub fn produce<Input, F, R>(f: F) -> Produce<Input, F>
 where
     Input: Stream,
     F: FnMut() -> R,
-{
-    Produce(f, PhantomData)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]

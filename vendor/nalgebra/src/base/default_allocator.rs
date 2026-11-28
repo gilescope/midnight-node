@@ -139,45 +139,45 @@ impl<R: DimName> Allocator<R, Dyn> for DefaultAllocator {
     type BufferUninit<T: Scalar> = VecStorage<MaybeUninit<T>, R, Dyn>;
 
     #[inline]
-    fn allocate_uninit<T: Scalar>(nrows: R, ncols: Dyn) -> VecStorage<MaybeUninit<T>, R, Dyn> {
-        let mut data = Vec::new();
-        let length = nrows.value() * ncols.value();
-        data.reserve_exact(length);
-        data.resize_with(length, MaybeUninit::uninit);
+    fn allocate_uninit<T: Scalar>(nrows: R, ncols: Dyn) -> VecStorage<MaybeUninit<T>, R, Dyn> { unreachable!() 
 
-        VecStorage::new(nrows, ncols, data)
-    }
+
+
+
+
+
+}
 
     #[inline]
     unsafe fn assume_init<T: Scalar>(
         uninit: VecStorage<MaybeUninit<T>, R, Dyn>,
-    ) -> VecStorage<T, R, Dyn> {
-        // Avoids a double-drop.
-        let (nrows, ncols) = uninit.shape();
-        let vec: Vec<_> = uninit.into();
-        let mut md = ManuallyDrop::new(vec);
+    ) -> VecStorage<T, R, Dyn> { unreachable!() 
 
-        // Safety:
-        // - MaybeUninit<T> has the same alignment and layout as T.
-        // - The length and capacity come from a valid vector.
-        let new_data = Vec::from_raw_parts(md.as_mut_ptr() as *mut _, md.len(), md.capacity());
 
-        VecStorage::new(nrows, ncols, new_data)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn allocate_from_iterator<T: Scalar, I: IntoIterator<Item = T>>(
         nrows: R,
         ncols: Dyn,
         iter: I,
-    ) -> Self::Buffer<T> {
-        let it = iter.into_iter();
-        let res: Vec<T> = it.collect();
-        assert!(res.len() == nrows.value() * ncols.value(),
-                "Allocation from iterator error: the iterator did not yield the correct number of elements.");
+    ) -> Self::Buffer<T> { unreachable!() 
 
-        VecStorage::new(nrows, ncols, res)
-    }
+
+
+
+
+
+}
 }
 
 /*
@@ -198,23 +198,23 @@ where
         rto: Const<RTO>,
         cto: Const<CTO>,
         buf: <Self as Allocator<RFrom, CFrom>>::Buffer<T>,
-    ) -> ArrayStorage<MaybeUninit<T>, RTO, CTO> {
-        let mut res = <Self as Allocator<Const<RTO>, Const<CTO>>>::allocate_uninit(rto, cto);
+    ) -> ArrayStorage<MaybeUninit<T>, RTO, CTO> { unreachable!() 
 
-        let (rfrom, cfrom) = buf.shape();
 
-        let len_from = rfrom.value() * cfrom.value();
-        let len_to = rto.value() * cto.value();
-        let len_copied = cmp::min(len_from, len_to);
-        ptr::copy_nonoverlapping(buf.ptr(), res.ptr_mut() as *mut T, len_copied);
 
-        // Safety:
-        // - We don’t care about dropping elements because the caller is responsible for dropping things.
-        // - We forget `buf` so that we don’t drop the other elements, but ensure the buffer itself is cleaned up.
-        buf.forget_elements();
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Static × Static -> Dyn × Any
@@ -229,23 +229,23 @@ where
         rto: Dyn,
         cto: CTo,
         buf: ArrayStorage<T, RFROM, CFROM>,
-    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> {
-        let mut res = <Self as Allocator<Dyn, CTo>>::allocate_uninit(rto, cto);
+    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> { unreachable!() 
 
-        let (rfrom, cfrom) = buf.shape();
 
-        let len_from = rfrom.value() * cfrom.value();
-        let len_to = rto.value() * cto.value();
-        let len_copied = cmp::min(len_from, len_to);
-        ptr::copy_nonoverlapping(buf.ptr(), res.ptr_mut() as *mut T, len_copied);
 
-        // Safety:
-        // - We don’t care about dropping elements because the caller is responsible for dropping things.
-        // - We forget `buf` so that we don’t drop the other elements, but ensure the buffer itself is cleaned up.
-        buf.forget_elements();
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Static × Static -> Static × Dyn
@@ -260,23 +260,23 @@ where
         rto: RTo,
         cto: Dyn,
         buf: ArrayStorage<T, RFROM, CFROM>,
-    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> {
-        let mut res = <Self as Allocator<RTo, Dyn>>::allocate_uninit(rto, cto);
+    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> { unreachable!() 
 
-        let (rfrom, cfrom) = buf.shape();
 
-        let len_from = rfrom.value() * cfrom.value();
-        let len_to = rto.value() * cto.value();
-        let len_copied = cmp::min(len_from, len_to);
-        ptr::copy_nonoverlapping(buf.ptr(), res.ptr_mut() as *mut T, len_copied);
 
-        // Safety:
-        // - We don’t care about dropping elements because the caller is responsible for dropping things.
-        // - We forget `buf` so that we don’t drop the other elements, but ensure the buffer itself is cleaned up.
-        buf.forget_elements();
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // All conversion from a dynamic buffer to a dynamic buffer.
@@ -287,10 +287,10 @@ impl<T: Scalar, CFrom: Dim, CTo: Dim> Reallocator<T, Dyn, CFrom, Dyn, CTo> for D
         rto: Dyn,
         cto: CTo,
         buf: VecStorage<T, Dyn, CFrom>,
-    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> {
-        let new_buf = buf.resize(rto.value() * cto.value());
-        VecStorage::new(rto, cto, new_buf)
-    }
+    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -302,10 +302,10 @@ impl<T: Scalar, CFrom: Dim, RTo: DimName> Reallocator<T, Dyn, CFrom, RTo, Dyn>
         rto: RTo,
         cto: Dyn,
         buf: VecStorage<T, Dyn, CFrom>,
-    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> {
-        let new_buf = buf.resize(rto.value() * cto.value());
-        VecStorage::new(rto, cto, new_buf)
-    }
+    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -317,10 +317,10 @@ impl<T: Scalar, RFrom: DimName, CTo: Dim> Reallocator<T, RFrom, Dyn, Dyn, CTo>
         rto: Dyn,
         cto: CTo,
         buf: VecStorage<T, RFrom, Dyn>,
-    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> {
-        let new_buf = buf.resize(rto.value() * cto.value());
-        VecStorage::new(rto, cto, new_buf)
-    }
+    ) -> VecStorage<MaybeUninit<T>, Dyn, CTo> { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -332,8 +332,8 @@ impl<T: Scalar, RFrom: DimName, RTo: DimName> Reallocator<T, RFrom, Dyn, RTo, Dy
         rto: RTo,
         cto: Dyn,
         buf: VecStorage<T, RFrom, Dyn>,
-    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> {
-        let new_buf = buf.resize(rto.value() * cto.value());
-        VecStorage::new(rto, cto, new_buf)
-    }
+    ) -> VecStorage<MaybeUninit<T>, RTo, Dyn> { unreachable!() 
+
+
+}
 }

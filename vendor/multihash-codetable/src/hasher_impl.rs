@@ -105,43 +105,43 @@ pub mod blake3 {
 
     impl<const S: usize> Blake3Hasher<S> {
         /// using blake3's XOF function, fills the given slice with hash output
-        pub fn finalize_xof_fill(&mut self, digest_out: &mut [u8]) {
-            let mut digest = self.hasher.finalize_xof();
-            digest.fill(digest_out)
-        }
+        pub fn finalize_xof_fill(&mut self, digest_out: &mut [u8]) { unreachable!() 
+
+
+}
     }
 
     impl<const S: usize> Default for Blake3Hasher<S> {
-        fn default() -> Self {
-            let hasher = ::blake3::Hasher::new();
+        fn default() -> Self { unreachable!() 
 
-            Self {
-                hasher,
-                digest: [0; S],
-            }
-        }
+
+
+
+
+
+}
     }
 
     impl<const S: usize> multihash_derive::Hasher for Blake3Hasher<S> {
-        fn update(&mut self, input: &[u8]) {
-            self.hasher.update(input);
-        }
+        fn update(&mut self, input: &[u8]) { unreachable!() 
 
-        fn finalize(&mut self) -> &[u8] {
-            let mut output = self.hasher.finalize_xof();
-            output.fill(&mut self.digest);
-            &self.digest
-        }
+}
 
-        fn reset(&mut self) {
-            self.hasher.reset();
-        }
+        fn finalize(&mut self) -> &[u8] { unreachable!() 
+
+
+
+}
+
+        fn reset(&mut self) { unreachable!() 
+
+}
     }
 
     impl<const S: usize> ::digest::Update for Blake3Hasher<S> {
-        fn update(&mut self, data: &[u8]) {
-            ::multihash_derive::Hasher::update(self, data)
-        }
+        fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
     }
 
     derive_write!(Blake3Hasher);
@@ -260,31 +260,31 @@ pub mod strobe {
     }
 
     impl<const S: usize> Default for StrobeHasher<S> {
-        fn default() -> Self {
-            Self {
-                strobe: Strobe::new(b"StrobeHash", SecParam::B128),
-                initialized: false,
-                digest: [0; S],
-            }
-        }
+        fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<const S: usize> multihash_derive::Hasher for StrobeHasher<S> {
-        fn update(&mut self, input: &[u8]) {
-            self.strobe.ad(input, self.initialized);
-            self.initialized = true;
-        }
+        fn update(&mut self, input: &[u8]) { unreachable!() 
 
-        fn finalize(&mut self) -> &[u8] {
-            self.strobe.clone().prf(&mut self.digest, false);
-            &self.digest
-        }
 
-        fn reset(&mut self) {
-            let Self { strobe, .. } = Self::default();
-            self.strobe = strobe;
-            self.initialized = false;
-        }
+}
+
+        fn finalize(&mut self) -> &[u8] { unreachable!() 
+
+
+}
+
+        fn reset(&mut self) { unreachable!() 
+
+
+
+}
     }
 
     derive_write!(StrobeHasher);

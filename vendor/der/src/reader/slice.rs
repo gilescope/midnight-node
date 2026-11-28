@@ -24,9 +24,9 @@ impl<'a> SliceReader<'a> {
     ///
     /// # Errors
     /// If `bytes` is too long.
-    pub fn new(bytes: &'a [u8]) -> Result<Self, Error> {
-        Self::new_with_encoding_rules(bytes, EncodingRules::default())
-    }
+    pub fn new(bytes: &'a [u8]) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Create a new slice reader with the given encoding rules.
     ///
@@ -35,55 +35,55 @@ impl<'a> SliceReader<'a> {
     pub fn new_with_encoding_rules(
         bytes: &'a [u8],
         encoding_rules: EncodingRules,
-    ) -> Result<Self, Error> {
-        Ok(Self {
-            bytes: BytesRef::new(bytes)?,
-            encoding_rules,
-            failed: false,
-            position: Position::new(bytes.len().try_into()?),
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return an error with the given [`ErrorKind`], annotating it with context about where the
     /// error occurred.
-    pub fn error(&mut self, kind: ErrorKind) -> Error {
-        self.failed = true;
-        self.position.error(kind)
-    }
+    pub fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+
+}
 
     /// Did the decoding operation fail due to an error?
     #[must_use]
-    pub fn is_failed(&self) -> bool {
-        self.failed
-    }
+    pub fn is_failed(&self) -> bool { unreachable!() 
+
+}
 
     /// Obtain the remaining bytes in this slice reader from the current cursor position.
-    pub(crate) fn remaining(&self) -> Result<&'a [u8], Error> {
-        if self.is_failed() {
-            Err(ErrorKind::Failed.at(self.position.current()))
-        } else {
-            self.bytes
-                .as_slice()
-                .get(self.position.current().try_into()?..)
-                .ok_or_else(|| Error::incomplete(self.input_len()))
-        }
-    }
+    pub(crate) fn remaining(&self) -> Result<&'a [u8], Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Reader<'a> for SliceReader<'a> {
     const CAN_READ_SLICE: bool = true;
 
-    fn encoding_rules(&self) -> EncodingRules {
-        self.encoding_rules
-    }
+    fn encoding_rules(&self) -> EncodingRules { unreachable!() 
 
-    fn input_len(&self) -> Length {
-        self.bytes.len()
-    }
+}
 
-    fn position(&self) -> Length {
-        self.position.current()
-    }
+    fn input_len(&self) -> Length { unreachable!() 
+
+}
+
+    fn position(&self) -> Length { unreachable!() 
+
+}
 
     /// Read nested data of the given length.
     #[inline]
@@ -91,77 +91,77 @@ impl<'a> Reader<'a> for SliceReader<'a> {
     where
         F: FnOnce(&mut Self) -> Result<T, E>,
         E: From<Error>,
-    {
-        // Slice `self.bytes` as a secondary check we don't read past end-of-slice
-        let bytes = self.bytes;
-        let prefix_len = (self.position.current() + len)?;
-        self.bytes = self.bytes.prefix(prefix_len)?;
+    { unreachable!() 
 
-        let resumption = self.position.split_nested(len)?;
-        let ret = f(self);
-        let finished = self.is_finished();
-        let decoded = self.position.current();
-        let remaining = self.remaining_len();
 
-        self.bytes = bytes;
-        self.position.resume_nested(resumption);
 
-        if ret.is_ok() && !finished {
-            self.failed = true;
-            return Err(self
-                .error(ErrorKind::TrailingData { decoded, remaining })
-                .into());
-        };
 
-        ret
-    }
 
-    fn read_slice(&mut self, len: Length) -> Result<&'a [u8], Error> {
-        if self.is_failed() {
-            return Err(self.error(ErrorKind::Failed));
-        }
 
-        match self.remaining()?.get(..len.try_into()?) {
-            Some(result) => {
-                self.position.advance(len)?;
-                Ok(result)
-            }
-            None => Err(self.error(ErrorKind::Incomplete {
-                expected_len: (self.position.current() + len)?,
-                actual_len: self.input_len(),
-            })),
-        }
-    }
 
-    fn decode<T: Decode<'a>>(&mut self) -> Result<T, T::Error> {
-        if self.is_failed() {
-            return Err(self.error(ErrorKind::Failed).into());
-        }
 
-        T::decode(self).inspect_err(|_| {
-            self.failed = true;
-        })
-    }
 
-    fn error(&mut self, kind: ErrorKind) -> Error {
-        self.error(kind)
-    }
 
-    fn finish(mut self) -> Result<(), Error> {
-        if self.is_failed() {
-            Err(ErrorKind::Failed.at(self.position.current()))
-        } else if !self.is_finished() {
-            let decoded = self.position.current();
-            let remaining = self.remaining_len();
-            Err(self.error(ErrorKind::TrailingData { decoded, remaining }))
-        } else {
-            Ok(())
-        }
-    }
 
-    fn remaining_len(&self) -> Length {
-        self.position.remaining_len()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn read_slice(&mut self, len: Length) -> Result<&'a [u8], Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn decode<T: Decode<'a>>(&mut self) -> Result<T, T::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+}
+
+    fn finish(mut self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn remaining_len(&self) -> Length { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

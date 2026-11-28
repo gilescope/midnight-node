@@ -40,23 +40,23 @@ use serde::{
 pub struct DeserializerError(Cow<'static, str>);
 
 impl DeserializerError {
-    fn from_string<S: Into<String>>(s: S) -> DeserializerError {
-        DeserializerError(Cow::Owned(s.into()))
-    }
-    fn from_str(s: &'static str) -> DeserializerError {
-        DeserializerError(Cow::Borrowed(s))
-    }
+    fn from_string<S: Into<String>>(s: S) -> DeserializerError { unreachable!() 
+
+}
+    fn from_str(s: &'static str) -> DeserializerError { unreachable!() 
+
+}
 }
 
 impl de::Error for DeserializerError {
-    fn custom<T: Display>(msg: T) -> Self {
-        DeserializerError::from_string(msg.to_string())
-    }
+    fn custom<T: Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 impl ser::Error for DeserializerError {
-    fn custom<T: Display>(msg: T) -> Self {
-        DeserializerError::from_string(msg.to_string())
-    }
+    fn custom<T: Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 /// Spit out the simple deserialize methods to avoid loads of repetition.
@@ -109,9 +109,9 @@ impl<'de, T> Deserializer<'de> for Value<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_unit_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -120,16 +120,16 @@ impl<'de, T> Deserializer<'de> for Value<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_newtype_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -139,9 +139,9 @@ impl<'de, T> Deserializer<'de> for Value<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_tuple_struct(name, len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -151,9 +151,9 @@ impl<'de, T> Deserializer<'de> for Value<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_struct(name, fields, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -163,9 +163,9 @@ impl<'de, T> Deserializer<'de> for Value<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.value.deserialize_enum(name, variants, visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 // Our ValueDef deserializer needs to handle BitSeq itself, but otherwise delegates to
@@ -218,14 +218,14 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: serde::de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_any(self, visitor),
-            seq => {
-                let map = bitvec_helpers::map_access(seq);
-                visitor.visit_map(map)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     delegate_method!(deserialize_u8 u8);
     delegate_method!(deserialize_u16 u16);
@@ -251,24 +251,24 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_newtype_struct(self, name, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a newtype struct"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_tuple(self, len, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a tuple"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -278,24 +278,24 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_tuple_struct(self, name, len, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a tuple struct"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_unit(self, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a ()"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -304,13 +304,13 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_unit_struct(self, name, visitor),
-            _ => {
-                Err(DeserializerError::from_string(format!("Cannot deserialize BitSequence into the unit struct {name}")))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -320,78 +320,78 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_enum(self, name, variants, visitor),
-            _ => {
-                Err(DeserializerError::from_string(format!("Cannot deserialize BitSequence into the enum {name}")))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_bytes(self, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into raw bytes"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_byte_buf(self, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into raw bytes"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_seq(self, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a sequence"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        delegate_except_bitseq! { deserialize_map(self, visitor),
-            _ => {
-                Err(DeserializerError::from_str("Cannot deserialize BitSequence into a map"))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        // Special handling to turn a variant value of "Some" or "None" into an option.
-        if let ValueDef::Variant(Variant { name, values: Composite::Unnamed(mut vs) }) = self {
-            if name == "Some" && vs.len() == 1 {
-                visitor.visit_some(vs.pop().expect("length checked"))
-            } else if name == "None" && vs.is_empty() {
-                visitor.visit_none()
-            } else {
-                // Reconstruct the variant and try to deserialize without the option hint:
-                ValueDef::Variant(Variant { name, values: Composite::Unnamed(vs) })
-                    .deserialize_any(visitor)
-            }
-        } else {
-            // fall back to deserializing based on the value type if it doesn't look like an Option:
-            self.deserialize_any(visitor)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // None of the sub types particularly care about these, so we just allow them to forward to
     // deserialize_any and go from there.
@@ -402,9 +402,9 @@ impl<'de, T> Deserializer<'de> for ValueDef<T> {
 
 impl<'de, T> IntoDeserializer<'de, DeserializerError> for Value<T> {
     type Deserializer = Value<T>;
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserializer<'de> for Composite<T> {
@@ -413,60 +413,60 @@ impl<'de, T> Deserializer<'de> for Composite<T> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: serde::de::Visitor<'de>,
-    {
-        match self {
-            Composite::Named(values) => {
-                visitor.visit_map(de::value::MapDeserializer::new(values.into_iter()))
-            }
-            Composite::Unnamed(values) => {
-                visitor.visit_seq(de::value::SeqDeserializer::new(values.into_iter()))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        match self {
-            Composite::Named(values) => visitor
-                .visit_seq(de::value::SeqDeserializer::new(values.into_iter().map(|(_, v)| v))),
-            Composite::Unnamed(values) => {
-                visitor.visit_seq(de::value::SeqDeserializer::new(values.into_iter()))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        match self {
-            // A sequence of named values? just ignores the names:
-            Composite::Named(values) => {
-                if values.len() != len {
-                    return Err(DeserializerError::from_string(format!(
-                        "Cannot deserialize composite of length {} into tuple of length {}",
-                        values.len(),
-                        len
-                    )));
-                }
-                visitor
-                    .visit_seq(de::value::SeqDeserializer::new(values.into_iter().map(|(_, v)| v)))
-            }
-            // A sequence of unnamed values is ideal:
-            Composite::Unnamed(values) => {
-                if values.len() != len {
-                    return Err(DeserializerError::from_string(format!(
-                        "Cannot deserialize composite of length {} into tuple of length {}",
-                        values.len(),
-                        len
-                    )));
-                }
-                visitor.visit_seq(de::value::SeqDeserializer::new(values.into_iter()))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -476,23 +476,23 @@ impl<'de, T> Deserializer<'de> for Composite<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        // 0 length composite types can be treated as the unit type:
-        if self.is_empty() {
-            visitor.visit_unit()
-        } else {
-            Err(DeserializerError::from_str(
-                "Cannot deserialize non-empty Composite into a unit value",
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -501,9 +501,9 @@ impl<'de, T> Deserializer<'de> for Composite<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -512,36 +512,36 @@ impl<'de, T> Deserializer<'de> for Composite<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_seq(de::value::SeqDeserializer::new(Some(self).into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        let bytes = self.into_values().map(|v| {
-            match v.value {
-                ValueDef::Primitive(Primitive::U128(n)) => {
-                    n.try_into()
-                     .map_err(|_| DeserializerError::from_str("Cannot deserialize composite that is not entirely U8's into bytes (number out of range)"))
-                },
-                _ => {
-                    Err(DeserializerError::from_str(
-                        "Cannot deserialize composite that is not entirely U8's into bytes (non-numeric values encountered)",
-                    ))
-                }
-            }
-        }).collect::<Result<Vec<u8>, _>>()?;
-        visitor.visit_byte_buf(bytes)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_byte_buf(visitor)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -552,9 +552,9 @@ impl<'de, T> Deserializer<'de> for Composite<T> {
 
 impl<'de, T> IntoDeserializer<'de, DeserializerError> for Composite<T> {
     type Deserializer = Composite<T>;
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 // Because composite types are used to represent variant fields, we allow
@@ -562,23 +562,23 @@ impl<'de, T> IntoDeserializer<'de, DeserializerError> for Composite<T> {
 impl<'de, T> VariantAccess<'de> for Composite<T> {
     type Error = DeserializerError;
 
-    fn unit_variant(self) -> Result<(), Self::Error> {
-        Deserialize::deserialize(self)
-    }
+    fn unit_variant(self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<S>(self, seed: S) -> Result<S::Value, Self::Error>
     where
         S: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self)
-    }
+    { unreachable!() 
+
+}
 
     fn tuple_variant<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn struct_variant<V>(
         self,
@@ -587,9 +587,9 @@ impl<'de, T> VariantAccess<'de> for Composite<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserializer<'de> for Variant<T> {
@@ -598,9 +598,9 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: serde::de::Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -610,9 +610,9 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -621,18 +621,18 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_seq(de::value::SeqDeserializer::new(Some(self).into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     // All of the below functions delegate to the Composite deserializing methods using the enum values.
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_tuple(len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -642,9 +642,9 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_tuple_struct(name, len, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit_struct<V>(
         self,
@@ -653,16 +653,16 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_unit_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -672,23 +672,23 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_struct(name, fields, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.values.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -698,9 +698,9 @@ impl<'de, T> Deserializer<'de> for Variant<T> {
 
 impl<'de, T> IntoDeserializer<'de, DeserializerError> for Variant<T> {
     type Deserializer = Variant<T>;
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 // Variant types can be treated as serde enums. Here we just hand back
@@ -714,11 +714,11 @@ impl<'de, T> EnumAccess<'de> for Variant<T> {
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        let name = self.name.into_deserializer();
-        let values = self.values;
-        seed.deserialize(name).map(|name| (name, values))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! deserialize_number {
@@ -748,17 +748,17 @@ impl<'de> Deserializer<'de> for Primitive {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: serde::de::Visitor<'de>,
-    {
-        match self {
-            Primitive::Bool(v) => visitor.visit_bool(v),
-            Primitive::Char(v) => visitor.visit_char(v),
-            Primitive::String(v) => visitor.visit_string(v),
-            Primitive::U128(v) => visitor.visit_u128(v),
-            Primitive::U256(v) => visitor.visit_bytes(&v),
-            Primitive::I128(v) => visitor.visit_i128(v),
-            Primitive::I256(v) => visitor.visit_bytes(&v),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // if we're asked to deserialize into some numeric type,
     // we do our best to visit that same type with a value, but
@@ -782,9 +782,9 @@ impl<'de> Deserializer<'de> for Primitive {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_seq(de::value::SeqDeserializer::new(Some(self).into_iter()))
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool f32 f64 char str string
@@ -795,9 +795,9 @@ impl<'de> Deserializer<'de> for Primitive {
 
 impl<'de> IntoDeserializer<'de, DeserializerError> for Primitive {
     type Deserializer = Primitive;
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

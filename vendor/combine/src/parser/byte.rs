@@ -24,8 +24,8 @@ use crate::{
 pub fn byte<Input>(c: u8) -> Token<Input>
 where
     Input: Stream<Token = u8>,
-{
-    token(c)
+{ unreachable!() 
+
 }
 
 macro_rules! byte_parser {
@@ -412,17 +412,17 @@ where [
 
 }
 
-fn memslice(needle: &[u8], haystack: &[u8]) -> Option<usize> {
-    let (&prefix, suffix) = match needle.split_first() {
-        Some(x) => x,
-        None => return Some(0),
-    };
-    for i in memchr::memchr_iter(prefix, haystack) {
-        if haystack[i + 1..].starts_with(suffix) {
-            return Some(i);
-        }
-    }
-    None
+fn memslice(needle: &[u8], haystack: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parsers for decoding numbers in big-endian or little-endian order.

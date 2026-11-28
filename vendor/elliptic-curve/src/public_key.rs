@@ -144,9 +144,9 @@ where
         C: PointCompression,
         AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
         FieldBytesSize<C>: ModulusSize,
-    {
-        Sec1Point::<C>::from(self).to_bytes()
-    }
+    { unreachable!() 
+
+}
 
     /// Borrow the inner [`AffinePoint`] from this [`PublicKey`].
     ///
@@ -161,18 +161,18 @@ where
     }
 
     /// Convert this [`PublicKey`] to a [`NonIdentity`] of the inner [`AffinePoint`]
-    pub fn to_nonidentity(&self) -> NonIdentity<AffinePoint<C>> {
-        NonIdentity::new_unchecked(self.point)
-    }
+    pub fn to_nonidentity(&self) -> NonIdentity<AffinePoint<C>> { unreachable!() 
+
+}
 }
 
 impl<C> AsRef<AffinePoint<C>> for PublicKey<C>
 where
     C: CurveArithmetic,
 {
-    fn as_ref(&self) -> &AffinePoint<C> {
-        self.as_affine()
-    }
+    fn as_ref(&self) -> &AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Copy for PublicKey<C> where C: CurveArithmetic {}
@@ -215,9 +215,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn from(public_key: PublicKey<C>) -> CompressedPoint<C> {
-        CompressedPoint::<C>::from(&public_key)
-    }
+    fn from(public_key: PublicKey<C>) -> CompressedPoint<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -227,13 +227,13 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn from(public_key: &PublicKey<C>) -> CompressedPoint<C> {
-        public_key
-            .to_sec1_point(true)
-            .as_bytes()
-            .try_into()
-            .expect("wrong compressed point size")
-    }
+    fn from(public_key: &PublicKey<C>) -> CompressedPoint<C> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -243,9 +243,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn from(public_key: PublicKey<C>) -> Sec1Point<C> {
-        Sec1Point::<C>::from(&public_key)
-    }
+    fn from(public_key: PublicKey<C>) -> Sec1Point<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -255,9 +255,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn from(public_key: &PublicKey<C>) -> Sec1Point<C> {
-        public_key.to_sec1_point(C::COMPRESS_POINTS)
-    }
+    fn from(public_key: &PublicKey<C>) -> Sec1Point<C> { unreachable!() 
+
+}
 }
 
 impl<C, P> From<NonIdentity<P>> for PublicKey<C>
@@ -265,9 +265,9 @@ where
     C: CurveArithmetic,
     P: Copy + Into<AffinePoint<C>>,
 {
-    fn from(value: NonIdentity<P>) -> Self {
-        Self::from(&value)
-    }
+    fn from(value: NonIdentity<P>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C, P> From<&NonIdentity<P>> for PublicKey<C>
@@ -275,47 +275,47 @@ where
     C: CurveArithmetic,
     P: Copy + Into<AffinePoint<C>>,
 {
-    fn from(value: &NonIdentity<P>) -> Self {
-        Self {
-            point: value.to_point().into(),
-        }
-    }
+    fn from(value: &NonIdentity<P>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> From<PublicKey<C>> for NonIdentity<AffinePoint<C>>
 where
     C: CurveArithmetic,
 {
-    fn from(value: PublicKey<C>) -> Self {
-        Self::from(&value)
-    }
+    fn from(value: PublicKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<&PublicKey<C>> for NonIdentity<AffinePoint<C>>
 where
     C: CurveArithmetic,
 {
-    fn from(value: &PublicKey<C>) -> Self {
-        PublicKey::to_nonidentity(value)
-    }
+    fn from(value: &PublicKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SecretKey<C>> for PublicKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(secret_key: SecretKey<C>) -> Self {
-        secret_key.public_key()
-    }
+    fn from(secret_key: SecretKey<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<&SecretKey<C>> for PublicKey<C>
 where
     C: CurveArithmetic,
 {
-    fn from(secret_key: &SecretKey<C>) -> PublicKey<C> {
-        secret_key.public_key()
-    }
+    fn from(secret_key: &SecretKey<C>) -> PublicKey<C> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -325,9 +325,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -337,11 +337,11 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        // TODO(tarcieri): more efficient implementation?
-        // This is implemented this way to reduce bounds for `AffinePoint<C>`
-        self.to_sec1_point(false).cmp(&other.to_sec1_point(false))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -353,9 +353,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: CompressedPoint<C>) -> Result<Self> {
-        Self::from_sec1_bytes(&point)
-    }
+    fn try_from(point: CompressedPoint<C>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -367,9 +367,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: &CompressedPoint<C>) -> Result<Self> {
-        Self::from_sec1_bytes(point)
-    }
+    fn try_from(point: &CompressedPoint<C>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -381,9 +381,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: Sec1Point<C>) -> Result<Self> {
-        Self::from_sec1_bytes(point.as_bytes())
-    }
+    fn try_from(point: Sec1Point<C>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
@@ -395,9 +395,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: &Sec1Point<C>) -> Result<Self> {
-        Self::from_sec1_bytes(point.as_bytes())
-    }
+    fn try_from(point: &Sec1Point<C>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
@@ -422,9 +422,9 @@ where
 {
     type Error = pkcs8::spki::Error;
 
-    fn try_from(spki: pkcs8::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> {
-        Self::try_from(&spki)
-    }
+    fn try_from(spki: pkcs8::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
@@ -436,17 +436,17 @@ where
 {
     type Error = pkcs8::spki::Error;
 
-    fn try_from(spki: &pkcs8::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> {
-        spki.algorithm.assert_oids(ALGORITHM_OID, C::OID)?;
+    fn try_from(spki: &pkcs8::SubjectPublicKeyInfoRef<'_>) -> pkcs8::spki::Result<Self> { unreachable!() 
 
-        let public_key_bytes = spki
-            .subject_public_key
-            .as_bytes()
-            .ok_or_else(|| der::Tag::BitString.value_error().to_error())?;
 
-        Self::from_sec1_bytes(public_key_bytes)
-            .map_err(|_| der::Tag::BitString.value_error().to_error().into())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
@@ -456,16 +456,16 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn to_public_key_der(&self) -> pkcs8::spki::Result<der::Document> {
-        let public_key_bytes = self.to_sec1_point(false);
-        let subject_public_key = der::asn1::BitStringRef::new(0, public_key_bytes.as_bytes())?;
+    fn to_public_key_der(&self) -> pkcs8::spki::Result<der::Document> { unreachable!() 
 
-        pkcs8::SubjectPublicKeyInfo {
-            algorithm: Self::ALGORITHM_IDENTIFIER,
-            subject_public_key,
-        }
-        .try_into()
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -477,9 +477,9 @@ where
 {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::from_public_key_pem(s).map_err(|_| Error)
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -490,10 +490,10 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn to_string(&self) -> String {
-        self.to_public_key_pem(Default::default())
-            .expect("PEM encoding error")
-    }
+    fn to_string(&self) -> String { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -506,10 +506,10 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        let der = self.to_public_key_der().map_err(ser::Error::custom)?;
-        serdect::slice::serialize_hex_upper_or_bin(&der, serializer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -522,10 +522,10 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let der_bytes = serdect::slice::deserialize_hex_or_bin_vec(deserializer)?;
-        Self::from_public_key_der(&der_bytes).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "dev", test))]

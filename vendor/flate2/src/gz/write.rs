@@ -59,17 +59,17 @@ impl<W: Write> GzEncoder<W> {
     }
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutation of the writer may result in surprising results if
     /// this encoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Attempt to finish this output stream, writing out final chunks of data.
     ///
@@ -122,10 +122,10 @@ impl<W: Write> GzEncoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn finish(mut self) -> io::Result<W> {
-        self.try_finish()?;
-        Ok(self.inner.take_inner())
-    }
+    pub fn finish(mut self) -> io::Result<W> { unreachable!() 
+
+
+}
 
     fn write_header(&mut self) -> io::Result<()> {
         while !self.header.is_empty() {
@@ -145,17 +145,17 @@ impl<W: Write> Write for GzEncoder<W> {
         Ok(n)
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        assert_eq!(self.crc_bytes_written, 0);
-        self.write_header()?;
-        self.inner.flush()
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<R: Read + Write> Read for GzEncoder<R> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.get_mut().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<W: Write> Drop for GzEncoder<W> {
@@ -221,31 +221,31 @@ impl<W: Write> GzDecoder<W> {
     ///
     /// When this encoder is dropped or unwrapped the final pieces of data will
     /// be flushed.
-    pub fn new(w: W) -> GzDecoder<W> {
-        GzDecoder {
-            inner: zio::Writer::new(CrcWriter::new(w), Decompress::new(false)),
-            crc_bytes: Vec::with_capacity(CRC_BYTES_LEN),
-            header_parser: GzHeaderParser::new(),
-        }
-    }
+    pub fn new(w: W) -> GzDecoder<W> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the header associated with this stream.
-    pub fn header(&self) -> Option<&GzHeader> {
-        self.header_parser.header()
-    }
+    pub fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutating the output/input state of the stream may corrupt this
     /// object, so care must be taken when using this method.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Attempt to finish this output stream, writing out final chunks of data.
     ///
@@ -262,10 +262,10 @@ impl<W: Write> GzDecoder<W> {
     ///
     /// This function will perform I/O to finish the stream, returning any
     /// errors which happen.
-    pub fn try_finish(&mut self) -> io::Result<()> {
-        self.finish_and_check_crc()?;
-        Ok(())
-    }
+    pub fn try_finish(&mut self) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Consumes this decoder, flushing the output stream.
     ///
@@ -282,78 +282,78 @@ impl<W: Write> GzDecoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn finish(mut self) -> io::Result<W> {
-        self.finish_and_check_crc()?;
-        Ok(self.inner.take_inner().into_inner())
-    }
+    pub fn finish(mut self) -> io::Result<W> { unreachable!() 
 
-    fn finish_and_check_crc(&mut self) -> io::Result<()> {
-        self.inner.finish()?;
 
-        if self.crc_bytes.len() != 8 {
-            return Err(corrupt());
-        }
+}
 
-        let crc = (self.crc_bytes[0] as u32)
-            | ((self.crc_bytes[1] as u32) << 8)
-            | ((self.crc_bytes[2] as u32) << 16)
-            | ((self.crc_bytes[3] as u32) << 24);
-        let amt = (self.crc_bytes[4] as u32)
-            | ((self.crc_bytes[5] as u32) << 8)
-            | ((self.crc_bytes[6] as u32) << 16)
-            | ((self.crc_bytes[7] as u32) << 24);
-        if crc != self.inner.get_ref().crc().sum() {
-            return Err(corrupt());
-        }
-        if amt != self.inner.get_ref().crc().amount() {
-            return Err(corrupt());
-        }
-        Ok(())
-    }
+    fn finish_and_check_crc(&mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<W: Write> Write for GzDecoder<W> {
-    fn write(&mut self, mut buf: &[u8]) -> io::Result<usize> {
-        let buflen = buf.len();
-        if self.header().is_none() {
-            match self.header_parser.parse(&mut buf) {
-                Err(err) => {
-                    if err.kind() == io::ErrorKind::UnexpectedEof {
-                        // all data read but header still not complete
-                        Ok(buflen)
-                    } else {
-                        Err(err)
-                    }
-                }
-                Ok(_) => {
-                    debug_assert!(self.header().is_some());
-                    // buf now contains the unread part of the original buf
-                    let n = buflen - buf.len();
-                    Ok(n)
-                }
-            }
-        } else {
-            let (n, status) = self.inner.write_with_status(buf)?;
+    fn write(&mut self, mut buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-            if status == Status::StreamEnd && n < buf.len() && self.crc_bytes.len() < 8 {
-                let remaining = buf.len() - n;
-                let crc_bytes = cmp::min(remaining, CRC_BYTES_LEN - self.crc_bytes.len());
-                self.crc_bytes.extend(&buf[n..n + crc_bytes]);
-                return Ok(n + crc_bytes);
-            }
-            Ok(n)
-        }
-    }
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.flush()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<W: Read + Write> Read for GzDecoder<W> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.get_mut().get_mut().read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 /// A gzip streaming decoder that decodes a [gzip file] with multiple members.
@@ -377,29 +377,29 @@ pub struct MultiGzDecoder<W: Write> {
 impl<W: Write> MultiGzDecoder<W> {
     /// Creates a new decoder which will write uncompressed data to the stream.
     /// If the gzip stream contains multiple members all will be decoded.
-    pub fn new(w: W) -> MultiGzDecoder<W> {
-        MultiGzDecoder {
-            inner: GzDecoder::new(w),
-        }
-    }
+    pub fn new(w: W) -> MultiGzDecoder<W> { unreachable!() 
+
+
+
+}
 
     /// Returns the header associated with the current member.
-    pub fn header(&self) -> Option<&GzHeader> {
-        self.inner.header()
-    }
+    pub fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying writer.
-    pub fn get_ref(&self) -> &W {
-        self.inner.get_ref()
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying writer.
     ///
     /// Note that mutating the output/input state of the stream may corrupt this
     /// object, so care must be taken when using this method.
-    pub fn get_mut(&mut self) -> &mut W {
-        self.inner.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Attempt to finish this output stream, writing out final chunks of data.
     ///
@@ -416,9 +416,9 @@ impl<W: Write> MultiGzDecoder<W> {
     ///
     /// This function will perform I/O to finish the stream, returning any
     /// errors which happen.
-    pub fn try_finish(&mut self) -> io::Result<()> {
-        self.inner.try_finish()
-    }
+    pub fn try_finish(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Consumes this decoder, flushing the output stream.
     ///
@@ -435,33 +435,33 @@ impl<W: Write> MultiGzDecoder<W> {
     ///
     /// This function will perform I/O to complete this stream, and any I/O
     /// errors which occur will be returned from this function.
-    pub fn finish(self) -> io::Result<W> {
-        self.inner.finish()
-    }
+    pub fn finish(self) -> io::Result<W> { unreachable!() 
+
+}
 }
 
 impl<W: Write> Write for MultiGzDecoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        if buf.is_empty() {
-            Ok(0)
-        } else {
-            match self.inner.write(buf) {
-                Ok(0) => {
-                    // When the GzDecoder indicates that it has finished
-                    // create a new GzDecoder to handle additional data.
-                    self.inner.try_finish()?;
-                    let w = self.inner.inner.take_inner().into_inner();
-                    self.inner = GzDecoder::new(w);
-                    self.inner.write(buf)
-                }
-                res => res,
-            }
-        }
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.flush()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

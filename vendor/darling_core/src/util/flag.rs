@@ -46,9 +46,9 @@ pub struct Flag(Option<Span>);
 
 impl Flag {
     /// Creates a new `Flag` which corresponds to the presence of a value.
-    pub fn present() -> Self {
-        Flag(Some(Span::call_site()))
-    }
+    pub fn present() -> Self { unreachable!() 
+
+}
 
     /// Check if the flag is present.
     pub fn is_present(&self) -> bool {
@@ -56,9 +56,9 @@ impl Flag {
     }
 
     #[deprecated(since = "0.14.0", note = "Use Flag::is_present")]
-    pub fn is_some(&self) -> bool {
-        self.is_present()
-    }
+    pub fn is_some(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the span of the flag, or [`Span::call_site`] if the flag was not present.
     pub fn span(&self) -> Span {
@@ -83,17 +83,17 @@ impl FromMeta for Flag {
 }
 
 impl From<Flag> for bool {
-    fn from(flag: Flag) -> Self {
-        flag.is_present()
-    }
+    fn from(flag: Flag) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bool> for Flag {
-    fn from(v: bool) -> Self {
-        if v {
-            Flag::present()
-        } else {
-            Flag(None)
-        }
-    }
+    fn from(v: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

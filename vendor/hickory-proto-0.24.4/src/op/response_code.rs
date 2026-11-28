@@ -183,9 +183,9 @@ impl ResponseCode {
 }
 
 impl Default for ResponseCode {
-    fn default() -> Self {
-        Self::NoError
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Display for ResponseCode {

@@ -14,9 +14,9 @@ impl CategoryHandle {
 }
 
 impl Serialize for CategoryHandle {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        self.0.serialize(serializer)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 /// A profiling subcategory, can be set on stack frames and markers as part of a [`CategoryPairHandle`].
@@ -36,9 +36,9 @@ pub struct CategoryPairHandle(
 );
 
 impl From<CategoryHandle> for CategoryPairHandle {
-    fn from(category: CategoryHandle) -> Self {
-        CategoryPairHandle(category, None)
-    }
+    fn from(category: CategoryHandle) -> Self { unreachable!() 
+
+}
 }
 
 /// The information about a category.
@@ -51,24 +51,24 @@ pub struct Category {
 
 impl Category {
     /// Add a subcategory to this category.
-    pub fn add_subcategory(&mut self, subcategory_name: String) -> SubcategoryIndex {
-        let subcategory_index = SubcategoryIndex(u8::try_from(self.subcategories.len()).unwrap());
-        self.subcategories.push(subcategory_name);
-        subcategory_index
-    }
+    pub fn add_subcategory(&mut self, subcategory_name: String) -> SubcategoryIndex { unreachable!() 
+
+
+
+}
 }
 
 impl Serialize for Category {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut subcategories = self.subcategories.clone();
-        subcategories.push("Other".to_string());
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
 
-        let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("name", &self.name)?;
-        map.serialize_entry("color", &self.color)?;
-        map.serialize_entry("subcategories", &subcategories)?;
-        map.end()
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -80,19 +80,19 @@ pub enum Subcategory {
 pub struct SerializableSubcategoryColumn<'a>(pub &'a [Subcategory], pub &'a [Category]);
 
 impl<'a> Serialize for SerializableSubcategoryColumn<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
-        for subcategory in self.0 {
-            match subcategory {
-                Subcategory::Normal(index) => seq.serialize_element(&index.0)?,
-                Subcategory::Other(category) => {
-                    // There is an implicit "Other" subcategory at the end of each category's
-                    // subcategory list.
-                    let subcategory_count = self.1[category.0 as usize].subcategories.len();
-                    seq.serialize_element(&subcategory_count)?
-                }
-            }
-        }
-        seq.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

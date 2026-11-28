@@ -68,69 +68,69 @@ pub enum DataSegmentMode<'a> {
 
 impl DataSection {
     /// Create a new data section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of data segments in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a data segment.
     pub fn segment<D>(&mut self, segment: DataSegment<D>) -> &mut Self
     where
         D: IntoIterator<Item = u8>,
         D::IntoIter: ExactSizeIterator,
-    {
-        match segment.mode {
-            DataSegmentMode::Passive => {
-                self.bytes.push(0x01);
-            }
-            DataSegmentMode::Active {
-                memory_index: 0,
-                offset,
-            } => {
-                self.bytes.push(0x00);
-                offset.encode(&mut self.bytes);
-            }
-            DataSegmentMode::Active {
-                memory_index,
-                offset,
-            } => {
-                self.bytes.push(0x02);
-                memory_index.encode(&mut self.bytes);
-                offset.encode(&mut self.bytes);
-            }
-        }
+    { unreachable!() 
 
-        let data = segment.data.into_iter();
-        data.len().encode(&mut self.bytes);
-        self.bytes.extend(data);
 
-        self.num_added += 1;
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define an active data segment.
     pub fn active<D>(&mut self, memory_index: u32, offset: &ConstExpr, data: D) -> &mut Self
     where
         D: IntoIterator<Item = u8>,
         D::IntoIter: ExactSizeIterator,
-    {
-        self.segment(DataSegment {
-            mode: DataSegmentMode::Active {
-                memory_index,
-                offset,
-            },
-            data,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Define a passive data segment.
     ///
@@ -139,31 +139,31 @@ impl DataSection {
     where
         D: IntoIterator<Item = u8>,
         D::IntoIter: ExactSizeIterator,
-    {
-        self.segment(DataSegment {
-            mode: DataSegmentMode::Passive,
-            data,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Copy an already-encoded data segment into this data section.
-    pub fn raw(&mut self, already_encoded_data_segment: &[u8]) -> &mut Self {
-        self.bytes.extend_from_slice(already_encoded_data_segment);
-        self.num_added += 1;
-        self
-    }
+    pub fn raw(&mut self, already_encoded_data_segment: &[u8]) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for DataSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for DataSection {
-    fn id(&self) -> u8 {
-        SectionId::Data.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// An encoder for the data count section.
@@ -174,14 +174,14 @@ pub struct DataCountSection {
 }
 
 impl Encode for DataCountSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encoding_size(self.count).encode(sink);
-        self.count.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Section for DataCountSection {
-    fn id(&self) -> u8 {
-        SectionId::DataCount.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

@@ -99,15 +99,15 @@ pub struct TcNat {
 }
 
 impl Default for TcNat {
-    fn default() -> Self {
-        Self {
-            generic: TcActionGeneric::default(),
-            old_addr: Ipv4Addr::UNSPECIFIED,
-            new_addr: Ipv4Addr::UNSPECIFIED,
-            mask: Ipv4Addr::UNSPECIFIED,
-            flags: TcNatFlags::empty(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 buffer!(TcNatBuffer(TC_NAT_BUF_LEN) {

@@ -45,18 +45,18 @@ impl Docker {
     ///
     /// docker.init_swarm(config);
     /// ```
-    pub async fn init_swarm(&self, config: SwarmInitRequest) -> Result<String, Error> {
-        let url = "/swarm/init";
+    pub async fn init_swarm(&self, config: SwarmInitRequest) -> Result<String, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -78,18 +78,18 @@ impl Docker {
     ///
     /// docker.inspect_swarm();
     /// ```
-    pub async fn inspect_swarm(&self) -> Result<Swarm, Error> {
-        let url = "/swarm";
+    pub async fn inspect_swarm(&self) -> Result<Swarm, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -117,18 +117,18 @@ impl Docker {
     /// };
     /// docker.join_swarm(config);
     /// ```
-    pub async fn join_swarm(&self, config: SwarmJoinRequest) -> Result<(), Error> {
-        let url = "/swarm/join";
+    pub async fn join_swarm(&self, config: SwarmJoinRequest) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -158,18 +158,18 @@ impl Docker {
     pub async fn leave_swarm(
         &self,
         options: Option<crate::query_parameters::LeaveSwarmOptions>,
-    ) -> Result<(), Error> {
-        let url = "/swarm/leave";
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -209,16 +209,16 @@ impl Docker {
         &self,
         swarm_spec: SwarmSpec,
         options: crate::query_parameters::UpdateSwarmOptions,
-    ) -> Result<(), Error> {
-        let url = "/swarm/update";
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Docker::serialize_payload(Some(swarm_spec)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

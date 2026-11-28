@@ -41,110 +41,110 @@ pub const CORE_MASK_BITS: usize = 80;
 )]
 pub struct CoreMask([u8; 10]);
 impl CoreMask {
-	pub fn void() -> Self {
-		Self([0u8; 10])
-	}
-	pub fn complete() -> Self {
-		Self([255u8; 10])
-	}
-	pub fn is_void(&self) -> bool {
-		&self.0 == &[0u8; 10]
-	}
-	pub fn is_complete(&self) -> bool {
-		&self.0 == &[255u8; 10]
-	}
-	pub fn set(&mut self, i: u32) -> Self {
-		if i < 80 {
-			self.0[(i / 8) as usize] |= 128 >> (i % 8);
-		}
-		*self
-	}
-	pub fn clear(&mut self, i: u32) -> Self {
-		if i < 80 {
-			self.0[(i / 8) as usize] &= !(128 >> (i % 8));
-		}
-		*self
-	}
-	pub fn count_zeros(&self) -> u32 {
-		self.0.iter().map(|i| i.count_zeros()).sum()
-	}
-	pub fn count_ones(&self) -> u32 {
-		self.0.iter().map(|i| i.count_ones()).sum()
-	}
-	pub fn from_chunk(from: u32, to: u32) -> Self {
-		let mut v = [0u8; 10];
-		for i in (from.min(80) as usize)..(to.min(80) as usize) {
-			v[i / 8] |= 128 >> (i % 8);
-		}
-		Self(v)
-	}
+	pub fn void() -> Self { unreachable!() 
+
+}
+	pub fn complete() -> Self { unreachable!() 
+
+}
+	pub fn is_void(&self) -> bool { unreachable!() 
+
+}
+	pub fn is_complete(&self) -> bool { unreachable!() 
+
+}
+	pub fn set(&mut self, i: u32) -> Self { unreachable!() 
+
+
+
+
+}
+	pub fn clear(&mut self, i: u32) -> Self { unreachable!() 
+
+
+
+
+}
+	pub fn count_zeros(&self) -> u32 { unreachable!() 
+
+}
+	pub fn count_ones(&self) -> u32 { unreachable!() 
+
+}
+	pub fn from_chunk(from: u32, to: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 impl From<u128> for CoreMask {
-	fn from(x: u128) -> Self {
-		let mut v = [0u8; 10];
-		v.iter_mut().rev().fold(x, |a, i| {
-			*i = a as u8;
-			a >> 8
-		});
-		Self(v)
-	}
+	fn from(x: u128) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl From<CoreMask> for u128 {
-	fn from(x: CoreMask) -> Self {
-		x.0.into_iter().fold(0u128, |a, i| (a << 8) | i as u128)
-	}
+	fn from(x: CoreMask) -> Self { unreachable!() 
+
+}
 }
 impl BitAnd<Self> for CoreMask {
 	type Output = Self;
-	fn bitand(mut self, rhs: Self) -> Self {
-		self.bitand_assign(rhs);
-		self
-	}
+	fn bitand(mut self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 impl BitAndAssign<Self> for CoreMask {
-	fn bitand_assign(&mut self, rhs: Self) {
-		for i in 0..10 {
-			self.0[i].bitand_assign(rhs.0[i]);
-		}
-	}
+	fn bitand_assign(&mut self, rhs: Self) { unreachable!() 
+
+
+
+}
 }
 impl BitOr<Self> for CoreMask {
 	type Output = Self;
-	fn bitor(mut self, rhs: Self) -> Self {
-		self.bitor_assign(rhs);
-		self
-	}
+	fn bitor(mut self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 impl BitOrAssign<Self> for CoreMask {
-	fn bitor_assign(&mut self, rhs: Self) {
-		for i in 0..10 {
-			self.0[i].bitor_assign(rhs.0[i]);
-		}
-	}
+	fn bitor_assign(&mut self, rhs: Self) { unreachable!() 
+
+
+
+}
 }
 impl BitXor<Self> for CoreMask {
 	type Output = Self;
-	fn bitxor(mut self, rhs: Self) -> Self {
-		self.bitxor_assign(rhs);
-		self
-	}
+	fn bitxor(mut self, rhs: Self) -> Self { unreachable!() 
+
+
+}
 }
 impl BitXorAssign<Self> for CoreMask {
-	fn bitxor_assign(&mut self, rhs: Self) {
-		for i in 0..10 {
-			self.0[i].bitxor_assign(rhs.0[i]);
-		}
-	}
+	fn bitxor_assign(&mut self, rhs: Self) { unreachable!() 
+
+
+
+}
 }
 impl Not for CoreMask {
 	type Output = Self;
-	fn not(self) -> Self {
-		let mut result = [0u8; 10];
-		for i in 0..10 {
-			result[i] = self.0[i].not();
-		}
-		Self(result)
-	}
+	fn not(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

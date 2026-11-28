@@ -87,12 +87,12 @@ impl<'a> ByteSliceWithIndices<'a> {
     }
 
     #[cfg(feature = "alloc")]
-    pub fn to_vec_u8(self) -> Vec<(&'a [u8], usize)> {
-        match self {
-            Self::Bytes(s) => s.to_vec(),
-            Self::Str(s) => s.iter().map(|(k, v)| (k.as_bytes(), *v)).collect(),
-        }
-    }
+    pub fn to_vec_u8(self) -> Vec<(&'a [u8], usize)> { unreachable!() 
+
+
+
+
+}
 
     pub const fn is_sorted(self) -> bool {
         let mut i = 0;
@@ -115,14 +115,14 @@ impl<'a> ByteSliceWithIndices<'a> {
     }
 
     #[cfg(feature = "alloc")]
-    pub fn is_all_ascii(&self) -> bool {
-        match self {
-            Self::Bytes(s) => s
-                .iter()
-                .all(|(slice, _)| slice.iter().all(|c| c.is_ascii())),
-            Self::Str(s) => s
-                .iter()
-                .all(|(slice, _)| slice.as_bytes().iter().all(|c| c.is_ascii())),
-        }
-    }
+    pub fn is_all_ascii(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

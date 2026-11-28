@@ -9,27 +9,27 @@ impl Add<BigDecimal> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimal) -> BigDecimal {
-        arithmetic::addition::add_bigdecimals(self, rhs)
-    }
+    fn add(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Add<T> for BigDecimal {
     type Output = BigDecimal;
 
-    fn add(mut self, rhs: T) -> BigDecimal {
-        self.add_assign(rhs);
-        self
-    }
+    fn add(mut self, rhs: T) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Add<BigInt> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigInt) -> BigDecimal {
-        self + BigDecimal::from(rhs)
-    }
+    fn add(self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
@@ -38,25 +38,25 @@ impl Add<BigDecimal> for &'_ BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimal) -> BigDecimal {
-        rhs + self
-    }
+    fn add(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Add<T> for &'_ BigDecimal {
     type Output = BigDecimal;
-    fn add(self, rhs: T) -> BigDecimal {
-        arithmetic::addition::add_bigdecimal_refs(self, rhs, None)
-    }
+    fn add(self, rhs: T) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<BigInt> for &'_ BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigInt) -> BigDecimal {
-        self.to_ref() + rhs
-    }
+    fn add(self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
@@ -64,25 +64,25 @@ impl Add<BigDecimal> for BigDecimalRef<'_> {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimal) -> BigDecimal {
-        rhs + self
-    }
+    fn add(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Add<T> for BigDecimalRef<'_> {
     type Output = BigDecimal;
-    fn add(self, rhs: T) -> BigDecimal {
-        arithmetic::addition::add_bigdecimal_refs(self, rhs, None)
-    }
+    fn add(self, rhs: T) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<BigInt> for BigDecimalRef<'_> {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigInt) -> BigDecimal {
-        self + BigDecimal::from(rhs)
-    }
+    fn add(self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
@@ -90,25 +90,25 @@ impl Add<BigDecimal> for BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimal) -> BigDecimal {
-        BigDecimal::from(self) + rhs
-    }
+    fn add(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<&BigDecimal> for BigInt {
     type Output = BigDecimal;
 
-    fn add(self, rhs: &BigDecimal) -> BigDecimal {
-        BigDecimal::from(self) + rhs
-    }
+    fn add(self, rhs: &BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<BigDecimalRef<'_>> for BigInt {
     type Output = BigDecimal;
 
-    fn add(self, rhs: BigDecimalRef<'_>) -> BigDecimal {
-        BigDecimal::from(self) + rhs
-    }
+    fn add(self, rhs: BigDecimalRef<'_>) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
@@ -116,48 +116,48 @@ impl Add<BigDecimal> for &BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimal) -> BigDecimal {
-        rhs + self
-    }
+    fn add(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<&BigDecimal> for &BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: &BigDecimal) -> BigDecimal {
-        rhs + self
-    }
+    fn add(self, rhs: &BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Add<BigDecimalRef<'_>> for &BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn add(self, rhs: BigDecimalRef<'_>) -> BigDecimal {
-        rhs + self
-    }
+    fn add(self, rhs: BigDecimalRef<'_>) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
 impl AddAssign<BigDecimal> for BigDecimal {
-    fn add_assign(&mut self, rhs: BigDecimal) {
-        arithmetic::addition::addassign_bigdecimals(self, rhs)
-    }
+    fn add_assign(&mut self, rhs: BigDecimal) { unreachable!() 
+
+}
 }
 
 impl<'a, N: Into<BigDecimalRef<'a>>> AddAssign<N> for BigDecimal {
     #[inline]
-    fn add_assign(&mut self, rhs: N) {
-        arithmetic::addition::addassign_bigdecimal_ref(self, rhs)
-    }
+    fn add_assign(&mut self, rhs: N) { unreachable!() 
+
+}
 }
 
 impl AddAssign<BigInt> for BigDecimal {
     #[inline]
-    fn add_assign(&mut self, rhs: BigInt) {
-        self.add_assign(BigDecimal::from(rhs));
-    }
+    fn add_assign(&mut self, rhs: BigInt) { unreachable!() 
+
+}
 }
 
 

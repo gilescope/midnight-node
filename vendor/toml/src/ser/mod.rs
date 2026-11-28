@@ -65,11 +65,11 @@ pub use value::ValueSerializer;
 pub fn to_string<T>(value: &T) -> Result<String, Error>
 where
     T: serde_core::ser::Serialize + ?Sized,
-{
-    let mut output = Buffer::new();
-    let serializer = Serializer::new(&mut output);
-    value.serialize(serializer)?;
-    Ok(output.to_string())
+{ unreachable!() 
+
+
+
+
 }
 
 /// Serialize the given data structure as a "pretty" String of TOML.
@@ -85,9 +85,9 @@ where
 pub fn to_string_pretty<T>(value: &T) -> Result<String, Error>
 where
     T: serde_core::ser::Serialize + ?Sized,
-{
-    let mut output = Buffer::new();
-    let serializer = Serializer::pretty(&mut output);
-    value.serialize(serializer)?;
-    Ok(output.to_string())
+{ unreachable!() 
+
+
+
+
 }

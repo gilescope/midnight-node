@@ -42,15 +42,15 @@ pub mod host_function {
 	}
 
 	impl Injector {
-		pub fn new(module: &'static str, name: &'static str) -> Self {
-			Self { module, name }
-		}
+		pub fn new(module: &'static str, name: &'static str) -> Self { unreachable!() 
+
+}
 	}
 
 	impl Backend for Injector {
-		fn gas_meter<R: Rules>(self, _module: &Module, _rules: &R) -> GasMeter {
-			GasMeter::External { module: self.module, function: self.name }
-		}
+		fn gas_meter<R: Rules>(self, _module: &Module, _rules: &R) -> GasMeter { unreachable!() 
+
+}
 	}
 }
 
@@ -84,55 +84,55 @@ pub mod mutable_global {
 	}
 
 	impl Injector {
-		pub fn new(global_name: &'static str) -> Self {
-			Self { global_name }
-		}
+		pub fn new(global_name: &'static str) -> Self { unreachable!() 
+
+}
 	}
 
 	impl Backend for Injector {
-		fn gas_meter<R: Rules>(self, module: &Module, rules: &R) -> GasMeter {
-			let gas_global_idx = module.globals_space() as u32;
+		fn gas_meter<R: Rules>(self, module: &Module, rules: &R) -> GasMeter { unreachable!() 
 
-			let func_instructions = vec![
-				Instruction::GetGlobal(gas_global_idx),
-				Instruction::GetLocal(0),
-				Instruction::I64GeU,
-				Instruction::If(elements::BlockType::NoResult),
-				Instruction::GetGlobal(gas_global_idx),
-				Instruction::GetLocal(0),
-				Instruction::I64Sub,
-				Instruction::SetGlobal(gas_global_idx),
-				Instruction::Else,
-				// sentinel val u64::MAX
-				Instruction::I64Const(-1i64),           // non-charged instruction
-				Instruction::SetGlobal(gas_global_idx), // non-charged instruction
-				Instruction::Unreachable,               // non-charged instruction
-				Instruction::End,
-				Instruction::End,
-			];
 
-			// calculate gas used for the gas charging func execution itself
-			let mut gas_fn_cost = func_instructions.iter().fold(0, |cost, instruction| {
-				cost + (rules.instruction_cost(instruction).unwrap_or(0) as u64)
-			});
-			// don't charge for the instructions used to fail when out of gas
-			let fail_cost = vec![
-				Instruction::I64Const(-1i64),           // non-charged instruction
-				Instruction::SetGlobal(gas_global_idx), // non-charged instruction
-				Instruction::Unreachable,               // non-charged instruction
-			]
-			.iter()
-			.fold(0, |cost, instruction| {
-				cost + (rules.instruction_cost(instruction).unwrap_or(0) as u64)
-			});
 
-			gas_fn_cost -= fail_cost;
 
-			GasMeter::Internal {
-				global: self.global_name,
-				func_instructions: elements::Instructions::new(func_instructions),
-				cost: gas_fn_cost,
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }

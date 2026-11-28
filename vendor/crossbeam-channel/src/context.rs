@@ -40,52 +40,52 @@ impl Context {
     pub fn with<F, R>(f: F) -> R
     where
         F: FnOnce(&Context) -> R,
-    {
-        std::thread_local! {
-            /// Cached thread-local context.
-            static CONTEXT: Cell<Option<Context>> = Cell::new(Some(Context::new()));
-        }
+    { unreachable!() 
 
-        let mut f = Some(f);
-        let mut f = |cx: &Context| -> R {
-            let f = f.take().unwrap();
-            f(cx)
-        };
 
-        CONTEXT
-            .try_with(|cell| match cell.take() {
-                None => f(&Context::new()),
-                Some(cx) => {
-                    cx.reset();
-                    let res = f(&cx);
-                    cell.set(Some(cx));
-                    res
-                }
-            })
-            .unwrap_or_else(|_| f(&Context::new()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Context`.
     #[cold]
-    fn new() -> Context {
-        Context {
-            inner: Arc::new(Inner {
-                select: AtomicUsize::new(Selected::Waiting.into()),
-                packet: AtomicPtr::new(ptr::null_mut()),
-                thread: thread::current(),
-                thread_id: thread::current().id(),
-            }),
-        }
-    }
+    fn new() -> Context { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Resets `select` and `packet`.
     #[inline]
-    fn reset(&self) {
-        self.inner
-            .select
-            .store(Selected::Waiting.into(), Ordering::Release);
-        self.inner.packet.store(ptr::null_mut(), Ordering::Release);
-    }
+    fn reset(&self) { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to select an operation.
     ///
@@ -106,9 +106,9 @@ impl Context {
 
     /// Returns the selected operation.
     #[inline]
-    pub fn selected(&self) -> Selected {
-        Selected::from(self.inner.select.load(Ordering::Acquire))
-    }
+    pub fn selected(&self) -> Selected { unreachable!() 
+
+}
 
     /// Stores a packet.
     ///
@@ -122,47 +122,47 @@ impl Context {
 
     /// Waits until a packet is provided and returns it.
     #[inline]
-    pub fn wait_packet(&self) -> *mut () {
-        let backoff = Backoff::new();
-        loop {
-            let packet = self.inner.packet.load(Ordering::Acquire);
-            if !packet.is_null() {
-                return packet;
-            }
-            backoff.snooze();
-        }
-    }
+    pub fn wait_packet(&self) -> *mut () { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Waits until an operation is selected and returns it.
     ///
     /// If the deadline is reached, `Selected::Aborted` will be selected.
     #[inline]
-    pub fn wait_until(&self, deadline: Option<Instant>) -> Selected {
-        loop {
-            // Check whether an operation has been selected.
-            let sel = Selected::from(self.inner.select.load(Ordering::Acquire));
-            if sel != Selected::Waiting {
-                return sel;
-            }
+    pub fn wait_until(&self, deadline: Option<Instant>) -> Selected { unreachable!() 
 
-            // If there's a deadline, park the current thread until the deadline is reached.
-            if let Some(end) = deadline {
-                let now = Instant::now();
 
-                if now < end {
-                    thread::park_timeout(end - now);
-                } else {
-                    // The deadline has been reached. Try aborting select.
-                    return match self.try_select(Selected::Aborted) {
-                        Ok(()) => Selected::Aborted,
-                        Err(s) => s,
-                    };
-                }
-            } else {
-                thread::park();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Unparks the thread this context belongs to.
     #[inline]

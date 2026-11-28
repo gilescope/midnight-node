@@ -27,9 +27,9 @@ use crate::Tokens;
 /// assert_eq!(chars::line_ending(&mut toks), None);
 /// assert_eq!(toks.remaining(), "abc");
 /// ```
-pub fn line_ending(toks: &mut impl Tokens<Item = char>) -> Option<&'static str> {
-    toks.optional(|t| t.token('\n').then_some("\n"))
-        .or_else(|| toks.optional(|t| t.tokens("\r\n".chars()).then_some("\r\n")))
+pub fn line_ending(toks: &mut impl Tokens<Item = char>) -> Option<&'static str> { unreachable!() 
+
+
 }
 
 /// If the next tokens are a valid Rust floating point number (see [`float`]
@@ -54,8 +54,8 @@ pub fn line_ending(toks: &mut impl Tokens<Item = char>) -> Option<&'static str> 
 pub fn parse_f64<Buf>(toks: &mut impl Tokens<Item = char>) -> Option<f64>
 where
     Buf: core::iter::FromIterator<char> + core::ops::Deref<Target = str>,
-{
-    parse_f::<_, f64, Buf, _>(toks)
+{ unreachable!() 
+
 }
 
 /// If the next tokens are a valid Rust floating point number (see [`float`]
@@ -80,8 +80,8 @@ where
 pub fn parse_f32<Buf>(toks: &mut impl Tokens<Item = char>) -> Option<f32>
 where
     Buf: core::iter::FromIterator<char> + core::ops::Deref<Target = str>,
-{
-    parse_f::<_, f32, Buf, _>(toks)
+{ unreachable!() 
+
 }
 
 // Parse an f32 or f64 from the input, returning None if the input
@@ -192,50 +192,50 @@ where
 ///     n.parse::<f64>().unwrap_err();
 /// }
 /// ```
-pub fn float(toks: &mut impl Tokens<Item = char>) -> bool {
-    fn sign(t: &mut impl Tokens<Item = char>) -> bool {
-        t.token('+') || t.token('-')
-    }
-    fn number_with_exp(t: &mut impl Tokens<Item = char>) -> bool {
-        t.optional(|t| {
-            if !number(t) {
-                return false;
-            }
-            if case_insensitive_eq(t, "e") {
-                sign(t);
-                if !digits(t) {
-                    return false;
-                }
-            }
-            true
-        })
-    }
-    fn number(t: &mut impl Tokens<Item = char>) -> bool {
-        t.optional(|t| {
-            let d1 = digits(t);
-            let point = t.token('.');
-            if point {
-                let d2 = digits(t);
-                // If there's a point, we're happy as long as d1 or d2
-                // actually contain some digits:
-                d1 || d2
-            } else {
-                // If there's no point then d1 needs to contain digits:
-                d1
-            }
-        })
-    }
-    fn digits(t: &mut impl Tokens<Item = char>) -> bool {
-        t.skip_while(|c| c.is_ascii_digit()) > 0
-    }
+pub fn float(toks: &mut impl Tokens<Item = char>) -> bool { unreachable!() 
 
-    sign(toks);
-    crate::one_of!(t from toks;
-        case_insensitive_eq(t, "infinity"),
-        case_insensitive_eq(t, "inf"),
-        case_insensitive_eq(t, "nan"),
-        number_with_exp(t)
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// If the next tokens are equal (case insensitive) to the string provided,
@@ -257,30 +257,30 @@ pub fn float(toks: &mut impl Tokens<Item = char>) -> bool {
 /// assert_eq!(chars::case_insensitive_eq(&mut toks, "hello"), false);
 /// assert_eq!(toks.remaining(), "Howdy");
 /// ```
-pub fn case_insensitive_eq(toks: &mut impl Tokens<Item = char>, s: &str) -> bool {
-    let start_loc = toks.location();
-    for c1 in s.chars() {
-        match toks.next() {
-            Some(c2) => {
-                // Lowercase the chars and compare the iters for eqaality:
-                let mut c1_lower = c1.to_lowercase();
-                let mut c2_lower = c2.to_lowercase();
-                loop {
-                    match (c1_lower.next(), c2_lower.next()) {
-                        (Some(a), Some(b)) if a == b => continue,
-                        (None, None) => break,
-                        _ => {
-                            toks.set_location(start_loc);
-                            return false;
-                        }
-                    }
-                }
-            }
-            _ => {
-                toks.set_location(start_loc);
-                return false;
-            }
-        }
-    }
-    true
+pub fn case_insensitive_eq(toks: &mut impl Tokens<Item = char>, s: &str) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

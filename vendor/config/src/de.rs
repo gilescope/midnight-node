@@ -62,40 +62,40 @@ impl<'de> de::Deserializer<'de> for Value {
     }
 
     #[inline]
-    fn deserialize_i8<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(signed, self, "8");
-        visitor.visit_i8(num)
-    }
+    fn deserialize_i8<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn deserialize_i16<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(signed, self, "16");
-        visitor.visit_i16(num)
-    }
+    fn deserialize_i16<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn deserialize_i32<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(signed, self, "32");
-        visitor.visit_i32(num)
-    }
+    fn deserialize_i32<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn deserialize_i64<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(signed, self, "64");
-        visitor.visit_i64(num)
-    }
+    fn deserialize_i64<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn deserialize_u8<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(unsigned, self, "8");
-        visitor.visit_u8(num)
-    }
+    fn deserialize_u8<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn deserialize_u16<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        let num = try_convert_number!(unsigned, self, "16");
-        visitor.visit_u16(num)
-    }
+    fn deserialize_u16<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+
+}
 
     #[inline]
     fn deserialize_u32<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
@@ -110,9 +110,9 @@ impl<'de> de::Deserializer<'de> for Value {
     }
 
     #[inline]
-    fn deserialize_f32<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
-        visitor.visit_f32(self.into_float()? as f32)
-    }
+    fn deserialize_f32<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_f64<V: de::Visitor<'de>>(self, visitor: V) -> Result<V::Value> {
@@ -341,26 +341,26 @@ impl<'de> de::VariantAccess<'de> for EnumAccess {
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.value.kind {
-            ValueKind::Table(t) => {
-                de::Deserializer::deserialize_seq(t.into_iter().next().unwrap().1, visitor)
-            }
-            _ => unreachable!(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(self, _fields: &'static [&'static str], visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.value.kind {
-            ValueKind::Table(t) => {
-                de::Deserializer::deserialize_map(t.into_iter().next().unwrap().1, visitor)
-            }
-            _ => unreachable!(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Define `$method`s, `deserialize_foo`, by forwarding to `Value`

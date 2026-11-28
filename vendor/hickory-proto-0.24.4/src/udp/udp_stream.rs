@@ -102,9 +102,9 @@ use tokio::net::UdpSocket as TokioUdpSocket;
 #[cfg_attr(docsrs, doc(cfg(feature = "tokio-runtime")))]
 #[allow(unreachable_pub)]
 impl QuicLocalAddr for TokioUdpSocket {
-    fn local_addr(&self) -> std::io::Result<SocketAddr> {
-        self.local_addr()
-    }
+    fn local_addr(&self) -> std::io::Result<SocketAddr> { unreachable!() 
+
+}
 }
 
 impl<S: UdpSocket + Send + 'static> UdpStream<S> {
@@ -128,22 +128,22 @@ impl<S: UdpSocket + Send + 'static> UdpStream<S> {
     ) -> (
         Box<dyn Future<Output = Result<Self, io::Error>> + Send + Unpin>,
         BufDnsStreamHandle,
-    ) {
-        let (message_sender, outbound_messages) = BufDnsStreamHandle::new(remote_addr);
+    ) { unreachable!() 
 
-        // TODO: allow the bind address to be specified...
-        // constructs a future for getting the next randomly bound port to a UdpSocket
-        let next_socket = NextRandomUdpSocket::new(&remote_addr, &bind_addr);
 
-        // This set of futures collapses the next udp socket into a stream which can be used for
-        //  sending and receiving udp packets.
-        let stream = Box::new(next_socket.map_ok(move |socket| Self {
-            socket,
-            outbound_messages,
-        }));
 
-        (stream, message_sender)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: DnsUdpSocket + Send + 'static> UdpStream<S> {
@@ -161,72 +161,72 @@ impl<S: DnsUdpSocket + Send + 'static> UdpStream<S> {
     ///
     /// a tuple of a Future Stream which will handle sending and receiving messages, and a
     ///  handle which can be used to send messages into the stream.
-    pub fn with_bound(socket: S, remote_addr: SocketAddr) -> (Self, BufDnsStreamHandle) {
-        let (message_sender, outbound_messages) = BufDnsStreamHandle::new(remote_addr);
-        let stream = Self {
-            socket,
-            outbound_messages,
-        };
+    pub fn with_bound(socket: S, remote_addr: SocketAddr) -> (Self, BufDnsStreamHandle) { unreachable!() 
 
-        (stream, message_sender)
-    }
+
+
+
+
+
+
+}
 
     #[allow(unused)]
-    pub(crate) fn from_parts(socket: S, outbound_messages: StreamReceiver) -> Self {
-        Self {
-            socket,
-            outbound_messages,
-        }
-    }
+    pub(crate) fn from_parts(socket: S, outbound_messages: StreamReceiver) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Send> UdpStream<S> {
     #[allow(clippy::type_complexity)]
-    fn pollable_split(&mut self) -> (&mut S, &mut StreamReceiver) {
-        (&mut self.socket, &mut self.outbound_messages)
-    }
+    fn pollable_split(&mut self) -> (&mut S, &mut StreamReceiver) { unreachable!() 
+
+}
 }
 
 impl<S: DnsUdpSocket + Send + 'static> Stream for UdpStream<S> {
     type Item = Result<SerialMessage, io::Error>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let (socket, outbound_messages) = self.pollable_split();
-        let socket = Pin::new(socket);
-        let mut outbound_messages = Pin::new(outbound_messages);
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        // this will not accept incoming data while there is data to send
-        //  makes this self throttling.
-        while let Poll::Ready(Some(message)) = outbound_messages.as_mut().poll_peek(cx) {
-            // first try to send
-            let addr = message.addr();
 
-            // this will return if not ready,
-            //   meaning that sending will be preferred over receiving...
 
-            // TODO: shouldn't this return the error to send to the sender?
-            if let Err(e) = ready!(socket.poll_send_to(cx, message.bytes(), addr)) {
-                // Drop the UDP packet and continue
-                warn!(
-                    "error sending message to {} on udp_socket, dropping response: {}",
-                    addr, e
-                );
-            }
 
-            // message sent, need to pop the message
-            assert!(outbound_messages.as_mut().poll_next(cx).is_ready());
-        }
 
-        // For QoS, this will only accept one message and output that
-        // receive all inbound messages
 
-        // TODO: this should match edns settings
-        let mut buf = [0u8; MAX_RECEIVE_BUFFER_SIZE];
-        let (len, src) = ready!(socket.poll_recv_from(cx, &mut buf))?;
 
-        let serial_message = SerialMessage::new(buf.iter().take(len).cloned().collect(), src);
-        Poll::Ready(Some(Ok(serial_message)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[must_use = "futures do nothing unless polled"]
@@ -242,24 +242,24 @@ impl<S: UdpSocket + 'static> NextRandomUdpSocket<S> {
     /// if no port is specified.
     ///
     /// If a port is specified in the bind address it is used.
-    pub(crate) fn new(name_server: &SocketAddr, bind_addr: &Option<SocketAddr>) -> Self {
-        let bind_address = match bind_addr {
-            Some(ba) => *ba,
-            None => match *name_server {
-                SocketAddr::V4(..) => SocketAddr::new(IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)), 0),
-                SocketAddr::V6(..) => {
-                    SocketAddr::new(IpAddr::V6(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0)), 0)
-                }
-            },
-        };
+    pub(crate) fn new(name_server: &SocketAddr, bind_addr: &Option<SocketAddr>) -> Self { unreachable!() 
 
-        Self {
-            name_server: *name_server,
-            bind_address,
-            closure: Arc::new(|local_addr: _, _server_addr: _| S::bind(local_addr)),
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: DnsUdpSocket> NextRandomUdpSocket<S> {

@@ -120,9 +120,9 @@ mod bigint {
     impl<T: Clone + Integer + for<'b> Pow<&'b BigUint, Output = T>> Pow<BigUint> for Ratio<T> {
         type Output = Ratio<T>;
         #[inline]
-        fn pow(self, expon: BigUint) -> Ratio<T> {
-            Pow::pow(self, &expon)
-        }
+        fn pow(self, expon: BigUint) -> Ratio<T> { unreachable!() 
+
+}
     }
     impl<'a, T: Clone + Integer> Pow<BigUint> for &'a Ratio<T>
     where
@@ -130,9 +130,9 @@ mod bigint {
     {
         type Output = Ratio<T>;
         #[inline]
-        fn pow(self, expon: BigUint) -> Ratio<T> {
-            Pow::pow(self, &expon)
-        }
+        fn pow(self, expon: BigUint) -> Ratio<T> { unreachable!() 
+
+}
     }
     impl<'b, T: Clone + Integer + Pow<&'b BigUint, Output = T>> Pow<&'b BigUint> for Ratio<T> {
         pow_unsigned_impl!(@ &'b BigUint);
@@ -147,9 +147,9 @@ mod bigint {
     impl<T: Clone + Integer + for<'b> Pow<&'b BigUint, Output = T>> Pow<BigInt> for Ratio<T> {
         type Output = Ratio<T>;
         #[inline]
-        fn pow(self, expon: BigInt) -> Ratio<T> {
-            Pow::pow(self, &expon)
-        }
+        fn pow(self, expon: BigInt) -> Ratio<T> { unreachable!() 
+
+}
     }
     impl<'a, T: Clone + Integer> Pow<BigInt> for &'a Ratio<T>
     where
@@ -157,9 +157,9 @@ mod bigint {
     {
         type Output = Ratio<T>;
         #[inline]
-        fn pow(self, expon: BigInt) -> Ratio<T> {
-            Pow::pow(self, &expon)
-        }
+        fn pow(self, expon: BigInt) -> Ratio<T> { unreachable!() 
+
+}
     }
     impl<'b, T: Clone + Integer + Pow<&'b BigUint, Output = T>> Pow<&'b BigInt> for Ratio<T> {
         pow_signed_impl!(@ &'b BigInt, BigUint);

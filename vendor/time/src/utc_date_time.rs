@@ -113,23 +113,23 @@ impl UtcDateTime {
     /// ```
     #[cfg(feature = "std")]
     #[inline]
-    pub fn now() -> Self {
-        #[cfg(all(
-            target_family = "wasm",
-            not(any(target_os = "emscripten", target_os = "wasi")),
-            feature = "wasm-bindgen"
-        ))]
-        {
-            js_sys::Date::new_0().into()
-        }
+    pub fn now() -> Self { unreachable!() 
 
-        #[cfg(not(all(
-            target_family = "wasm",
-            not(any(target_os = "emscripten", target_os = "wasi")),
-            feature = "wasm-bindgen"
-        )))]
-        std::time::SystemTime::now().into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new `UtcDateTime` from the provided [`Date`] and [`Time`].
     ///
@@ -1170,9 +1170,9 @@ impl UtcDateTime {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `UtcDateTime` using the provided [format
     /// description](crate::format_description).
@@ -1191,9 +1191,9 @@ impl UtcDateTime {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -1216,9 +1216,9 @@ impl UtcDateTime {
     pub fn parse(
         input: &str,
         description: &(impl Parsable + ?Sized),
-    ) -> Result<Self, error::Parse> {
-        description.parse_utc_date_time(input.as_bytes())
-    }
+    ) -> Result<Self, error::Parse> { unreachable!() 
+
+}
 
     /// A helper method to check if the `UtcDateTime` is a valid representation of a leap second.
     /// Leap seconds, when parsed, are represented as the preceding nanosecond. However, leap
@@ -1240,36 +1240,36 @@ impl SmartDisplay for UtcDateTime {
     type Metadata = ();
 
     #[inline]
-    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> {
-        let width = smart_display::padded_width_of!(self.date(), " ", self.time(), " +00");
-        Metadata::new(width, self, ())
-    }
+    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+
+}
 
     #[inline]
     fn fmt_with_metadata(
         &self,
         f: &mut fmt::Formatter<'_>,
         metadata: Metadata<Self>,
-    ) -> fmt::Result {
-        f.pad_with_width(
-            metadata.unpadded_width(),
-            format_args!("{} {} +00", self.date(), self.time()),
-        )
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for UtcDateTime {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UtcDateTime {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for UtcDateTime {
@@ -1280,9 +1280,9 @@ impl Add<Duration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: Duration) -> Self::Output {
-        self.inner.add(duration).as_utc()
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<StdDuration> for UtcDateTime {
@@ -1293,9 +1293,9 @@ impl Add<StdDuration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        self.inner.add(duration).as_utc()
-    }
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign<Duration> for UtcDateTime {
@@ -1304,9 +1304,9 @@ impl AddAssign<Duration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        self.inner.add_assign(rhs);
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for UtcDateTime {
@@ -1315,9 +1315,9 @@ impl AddAssign<StdDuration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        self.inner.add_assign(rhs);
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for UtcDateTime {
@@ -1328,10 +1328,10 @@ impl Sub<Duration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Duration) -> Self::Output {
-        self.checked_sub(rhs)
-            .expect("resulting value is out of range")
-    }
+    fn sub(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<StdDuration> for UtcDateTime {
@@ -1342,9 +1342,9 @@ impl Sub<StdDuration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        Self::from_primitive(self.inner.sub(duration))
-    }
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl SubAssign<Duration> for UtcDateTime {
@@ -1353,9 +1353,9 @@ impl SubAssign<Duration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        self.inner.sub_assign(rhs);
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for UtcDateTime {
@@ -1364,9 +1364,9 @@ impl SubAssign<StdDuration> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        self.inner.sub_assign(rhs);
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub for UtcDateTime {
@@ -1377,7 +1377,7 @@ impl Sub for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Self) -> Self::Output {
-        self.inner.sub(rhs.inner)
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }

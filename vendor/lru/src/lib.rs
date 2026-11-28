@@ -199,23 +199,23 @@ where
     V: Clone,
     S: BuildHasher + Clone,
 {
-    fn clone(&self) -> Self {
-        let map_cap = if self.is_unbounded() {
-            self.len()
-        } else {
-            self.cap().get()
-        };
-        let mut new_lru = LruCache::construct(
-            self.cap(),
-            HashMap::with_capacity_and_hasher(map_cap, self.map.hasher().clone()),
-        );
+    fn clone(&self) -> Self { unreachable!() 
 
-        for (key, value) in self.iter().rev() {
-            new_lru.push(key.clone(), value.clone());
-        }
 
-        new_lru
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: Hash + Eq, V> LruCache<K, V> {
@@ -259,12 +259,12 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// let s = DefaultHasher::default();
     /// let mut cache: LruCache<isize, &str> = LruCache::with_hasher(NonZeroUsize::new(10).unwrap(), s);
     /// ```
-    pub fn with_hasher(cap: NonZeroUsize, hash_builder: S) -> LruCache<K, V, S> {
-        LruCache::construct(
-            cap,
-            HashMap::with_capacity_and_hasher(cap.into(), hash_builder),
-        )
-    }
+    pub fn with_hasher(cap: NonZeroUsize, hash_builder: S) -> LruCache<K, V, S> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new LRU Cache that never automatically evicts items and
     /// uses the provided hash builder to hash keys.
@@ -277,9 +277,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// let s = DefaultHasher::default();
     /// let mut cache: LruCache<isize, &str> = LruCache::unbounded_with_hasher(s);
     /// ```
-    pub fn unbounded_with_hasher(hash_builder: S) -> LruCache<K, V, S> {
-        LruCache::construct(NonZeroUsize::MAX, HashMap::with_hasher(hash_builder))
-    }
+    pub fn unbounded_with_hasher(hash_builder: S) -> LruCache<K, V, S> { unreachable!() 
+
+}
 
     /// Creates a new LRU Cache with the given capacity.
     fn construct(
@@ -304,9 +304,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     }
 
     /// Whether this LRU cache is unbounded.
-    fn is_unbounded(&self) -> bool {
-        self.cap() == NonZeroUsize::MAX
-    }
+    fn is_unbounded(&self) -> bool { unreachable!() 
+
+}
 
     /// Puts a key-value pair into cache. If the key already exists in the cache, then it updates
     /// the key's value and returns the old value. Otherwise, `None` is returned.
@@ -483,18 +483,18 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            Some(unsafe { &mut *(*node_ptr).val.as_mut_ptr() })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns a key-value references pair of the key in the cache or `None` if it is not
     /// present in the cache. Moves the key to the head of the LRU list if it exists.
@@ -519,18 +519,18 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            Some(unsafe { (&*(*node_ptr).key.as_ptr(), &*(*node_ptr).val.as_ptr()) })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns a key-value references pair of the key in the cache or `None` if it is not
     /// present in the cache. The reference to the value of the key is mutable. Moves the key to
@@ -558,23 +558,23 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            Some(unsafe {
-                (
-                    &*(*node_ptr).key.as_ptr(),
-                    &mut *(*node_ptr).val.as_mut_ptr(),
-                )
-            })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -601,9 +601,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn get_or_insert<F>(&mut self, k: K, f: F) -> &V
     where
         F: FnOnce() -> V,
-    {
-        self.get_or_insert_with_key(k, |_| f())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -630,26 +630,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn get_or_insert_with_key<F>(&mut self, k: K, f: F) -> &V
     where
         F: FnOnce(&K) -> V,
-    {
-        if let Some(node) = self.map.get_mut(&KeyRef { k: &k }) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { &*(*node_ptr).val.as_ptr() }
-        } else {
-            let v = f(&k);
-            let (_, node) = self.replace_or_create_node(k, v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { &*(*node_ptr).val.as_ptr() }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -681,26 +681,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized + alloc::borrow::ToOwned<Owned = K>,
         F: FnOnce() -> V,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { &*(*node_ptr).val.as_ptr() }
-        } else {
-            let v = f();
-            let (_, node) = self.replace_or_create_node(k.to_owned(), v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { &*(*node_ptr).val.as_ptr() }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -732,9 +732,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn try_get_or_insert<F, E>(&mut self, k: K, f: F) -> Result<&V, E>
     where
         F: FnOnce() -> Result<V, E>,
-    {
-        self.try_get_or_insert_with_key(k, |_| f())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -766,26 +766,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn try_get_or_insert_with_key<F, E>(&mut self, k: K, f: F) -> Result<&V, E>
     where
         F: FnOnce(&K) -> Result<V, E>,
-    {
-        if let Some(node) = self.map.get_mut(&KeyRef { k: &k }) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { Ok(&*(*node_ptr).val.as_ptr()) }
-        } else {
-            let v = f(&k)?;
-            let (_, node) = self.replace_or_create_node(k, v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            Ok(unsafe { &*(*node_ptr).val.as_ptr() })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -821,26 +821,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized + alloc::borrow::ToOwned<Owned = K>,
         F: FnOnce() -> Result<V, E>,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { Ok(&*(*node_ptr).val.as_ptr()) }
-        } else {
-            let v = f()?;
-            let (_, node) = self.replace_or_create_node(k.to_owned(), v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            Ok(unsafe { &*(*node_ptr).val.as_ptr() })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -867,9 +867,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn get_or_insert_mut<F>(&mut self, k: K, f: F) -> &mut V
     where
         F: FnOnce() -> V,
-    {
-        self.get_or_insert_mut_with_key(k, |_| f())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -897,26 +897,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn get_or_insert_mut_with_key<F>(&mut self, k: K, f: F) -> &mut V
     where
         F: FnOnce(&K) -> V,
-    {
-        if let Some(node) = self.map.get_mut(&KeyRef { k: &k }) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { &mut *(*node_ptr).val.as_mut_ptr() }
-        } else {
-            let v = f(&k);
-            let (_, node) = self.replace_or_create_node(k, v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { &mut *(*node_ptr).val.as_mut_ptr() }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -947,26 +947,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized + alloc::borrow::ToOwned<Owned = K>,
         F: FnOnce() -> V,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { &mut *(*node_ptr).val.as_mut_ptr() }
-        } else {
-            let v = f();
-            let (_, node) = self.replace_or_create_node(k.to_owned(), v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { &mut *(*node_ptr).val.as_mut_ptr() }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -999,9 +999,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn try_get_or_insert_mut<F, E>(&mut self, k: K, f: F) -> Result<&mut V, E>
     where
         F: FnOnce() -> Result<V, E>,
-    {
-        self.try_get_or_insert_mut_with_key(k, |_| f())
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -1033,26 +1033,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn try_get_or_insert_mut_with_key<F, E>(&mut self, k: K, f: F) -> Result<&mut V, E>
     where
         F: FnOnce(&K) -> Result<V, E>,
-    {
-        if let Some(node) = self.map.get_mut(&KeyRef { k: &k }) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { Ok(&mut *(*node_ptr).val.as_mut_ptr()) }
-        } else {
-            let v = f(&k)?;
-            let (_, node) = self.replace_or_create_node(k, v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { Ok(&mut *(*node_ptr).val.as_mut_ptr()) }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -1094,26 +1094,26 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized + alloc::borrow::ToOwned<Owned = K>,
         F: FnOnce() -> Result<V, E>,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            unsafe { Ok(&mut *(*node_ptr).val.as_mut_ptr()) }
-        } else {
-            let v = f()?;
-            let (_, node) = self.replace_or_create_node(k.to_owned(), v);
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
 
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            unsafe { Ok(&mut *(*node_ptr).val.as_mut_ptr()) }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value corresponding to the key in the cache or `None` if it is
     /// not present in the cache. Unlike `get`, `peek` does not update the LRU list so the key's
@@ -1186,20 +1186,20 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///
     /// assert_eq!(cache.peek_lru(), Some((&1, &"a")));
     /// ```
-    pub fn peek_lru(&self) -> Option<(&K, &V)> {
-        if self.is_empty() {
-            return None;
-        }
+    pub fn peek_lru(&self) -> Option<(&K, &V)> { unreachable!() 
 
-        let (key, val);
-        unsafe {
-            let node = (*self.tail).prev;
-            key = &(*(*node).key.as_ptr()) as &K;
-            val = &(*(*node).val.as_ptr()) as &V;
-        }
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value corresponding to the most recently used item or `None` if the
     /// cache is empty. Like `peek`, `peek_mru` does not update the LRU list so the item's
@@ -1217,20 +1217,20 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///
     /// assert_eq!(cache.peek_mru(), Some((&2, &"b")));
     /// ```
-    pub fn peek_mru(&self) -> Option<(&K, &V)> {
-        if self.is_empty() {
-            return None;
-        }
+    pub fn peek_mru(&self) -> Option<(&K, &V)> { unreachable!() 
 
-        let (key, val);
-        unsafe {
-            let node: *mut LruEntry<K, V> = (*self.head).next;
-            key = &(*(*node).key.as_ptr()) as &K;
-            val = &(*(*node).val.as_ptr()) as &V;
-        }
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a bool indicating whether the given key is in the cache. Does not update the
     /// LRU list.
@@ -1279,29 +1279,29 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.map.remove(KeyWrapper::from_ref(k)) {
-            None => None,
-            Some(old_node) => {
-                let node_ptr: *mut LruEntry<K, V> = old_node.as_ptr();
+    { unreachable!() 
 
-                // Detach the node from the linked list *before* freeing it and
-                // dropping the key. `ptr::drop_in_place` below runs the key's
-                // `Drop`, which may panic; if it does, unwinding must not leave
-                // dangling `prev`/`next` pointers in the list. Detaching first
-                // keeps the list consistent regardless of whether `Drop` panics.
-                self.detach(node_ptr);
 
-                let mut old_node = unsafe { *Box::from_raw(node_ptr) };
-                unsafe {
-                    ptr::drop_in_place(old_node.key.as_mut_ptr());
-                }
 
-                let LruEntry { key: _, val, .. } = old_node;
-                unsafe { Some(val.assume_init()) }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes and returns the key and the value corresponding to the key from the cache or
     /// `None` if it does not exist.
@@ -1388,13 +1388,13 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// assert_eq!(cache.pop_mru(), None);
     /// assert_eq!(cache.len(), 0);
     /// ```
-    pub fn pop_mru(&mut self) -> Option<(K, V)> {
-        let node = self.remove_first()?;
-        // N.B.: Can't destructure directly because of https://github.com/rust-lang/rust/issues/28536
-        let node = *node;
-        let LruEntry { key, val, .. } = node;
-        unsafe { Some((key.assume_init(), val.assume_init())) }
-    }
+    pub fn pop_mru(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+}
 
     /// Marks the key as the most recently used one. Returns true if the key
     /// was promoted because it exists in the cache, false otherwise.
@@ -1469,16 +1469,16 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(node) = self.map.get_mut(KeyWrapper::from_ref(k)) {
-            let node_ptr: *mut LruEntry<K, V> = node.as_ptr();
-            self.detach(node_ptr);
-            self.attach_last(node_ptr);
-            true
-        } else {
-            false
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Finds the first entry (in most-recently-used to least-recently-used iteration order)
     /// that matches the provided predicate and promotes it to the most recently used position.
@@ -1503,27 +1503,27 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn find_and_promote<F>(&mut self, mut predicate: F) -> Option<(&K, &V)>
     where
         F: FnMut((&K, &V)) -> bool,
-    {
-        let mut node = unsafe { (*self.head).next };
+    { unreachable!() 
 
-        while !core::ptr::eq(node, self.tail) {
-            let matches = {
-                let key = unsafe { &*(*node).key.as_ptr() };
-                let val = unsafe { &*(*node).val.as_ptr() };
-                predicate((key, val))
-            };
 
-            if matches {
-                self.detach(node);
-                self.attach(node);
-                return Some(unsafe { (&*(*node).key.as_ptr(), &*(*node).val.as_ptr()) });
-            }
 
-            unsafe { node = (*node).next };
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of key-value pairs that are currently in the the cache.
     ///
@@ -1561,9 +1561,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// cache.put(1, "a");
     /// assert!(!cache.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.map.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the maximum number of key-value pairs the cache can hold.
     ///
@@ -1692,30 +1692,30 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///     }
     /// }
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut {
-            len: self.len(),
-            ptr: unsafe { (*self.head).next },
-            end: unsafe { (*self.tail).prev },
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
-    fn remove_first(&mut self) -> Option<Box<LruEntry<K, V>>> {
-        let next;
-        unsafe { next = (*self.head).next }
-        if !core::ptr::eq(next, self.tail) {
-            let old_key = KeyRef {
-                k: unsafe { &(*(*(*self.head).next).key.as_ptr()) },
-            };
-            let old_node = self.map.remove(&old_key).unwrap();
-            let node_ptr: *mut LruEntry<K, V> = old_node.as_ptr();
-            self.detach(node_ptr);
-            unsafe { Some(Box::from_raw(node_ptr)) }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+}
+
+    fn remove_first(&mut self) -> Option<Box<LruEntry<K, V>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> {
         let prev;
@@ -1751,14 +1751,14 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     }
 
     // Attaches `node` before the sigil `self.tail` node.
-    fn attach_last(&mut self, node: *mut LruEntry<K, V>) {
-        unsafe {
-            (*node).next = self.tail;
-            (*node).prev = (*self.tail).prev;
-            (*self.tail).prev = node;
-            (*(*node).prev).next = node;
-        }
-    }
+    fn attach_last(&mut self, node: *mut LruEntry<K, V>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Drop for LruCache<K, V, S> {
@@ -1780,18 +1780,18 @@ impl<'a, K: Hash + Eq, V, S: BuildHasher> IntoIterator for &'a LruCache<K, V, S>
     type Item = (&'a K, &'a V);
     type IntoIter = Iter<'a, K, V>;
 
-    fn into_iter(self) -> Iter<'a, K, V> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K: Hash + Eq, V, S: BuildHasher> IntoIterator for &'a mut LruCache<K, V, S> {
     type Item = (&'a K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
 
-    fn into_iter(self) -> IterMut<'a, K, V> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, K, V> { unreachable!() 
+
+}
 }
 
 // The compiler does not automatically derive Send and Sync for LruCache because it contains
@@ -1846,39 +1846,39 @@ impl<'a, K, V> Iterator for Iter<'a, K, V> {
         (self.len, Some(self.len))
     }
 
-    fn count(self) -> usize {
-        self.len
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Iter<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
 
-        let key = unsafe { &(*(*self.end).key.as_ptr()) as &K };
-        let val = unsafe { &(*(*self.end).val.as_ptr()) as &V };
 
-        self.len -= 1;
-        self.end = unsafe { (*self.end).prev };
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for Iter<'a, K, V> {}
 impl<'a, K, V> FusedIterator for Iter<'a, K, V> {}
 
 impl<'a, K, V> Clone for Iter<'a, K, V> {
-    fn clone(&self) -> Iter<'a, K, V> {
-        Iter {
-            len: self.len,
-            ptr: self.ptr,
-            end: self.end,
-            phantom: PhantomData,
-        }
-    }
+    fn clone(&self) -> Iter<'a, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // The compiler does not automatically derive Send and Sync for Iter because it contains
@@ -1905,43 +1905,43 @@ pub struct IterMut<'a, K: 'a, V: 'a> {
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
-    fn next(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
 
-        let key = unsafe { &(*(*self.ptr).key.as_ptr()) as &K };
-        let val = unsafe { &mut (*(*self.ptr).val.as_mut_ptr()) as &mut V };
 
-        self.len -= 1;
-        self.ptr = unsafe { (*self.ptr).next };
 
-        Some((key, val))
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
 
-    fn count(self) -> usize {
-        self.len
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for IterMut<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
 
-        let key = unsafe { &(*(*self.end).key.as_ptr()) as &K };
-        let val = unsafe { &mut (*(*self.end).val.as_mut_ptr()) as &mut V };
 
-        self.len -= 1;
-        self.end = unsafe { (*self.end).prev };
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for IterMut<'a, K, V> {}
@@ -1972,18 +1972,18 @@ where
 {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<(K, V)> {
-        self.cache.pop_lru()
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.cache.len();
-        (len, Some(len))
-    }
+}
 
-    fn count(self) -> usize {
-        self.cache.len()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> where K: Hash + Eq {}
@@ -1993,9 +1993,9 @@ impl<K: Hash + Eq, V> IntoIterator for LruCache<K, V> {
     type Item = (K, V);
     type IntoIter = IntoIter<K, V>;
 
-    fn into_iter(self) -> IntoIter<K, V> {
-        IntoIter { cache: self }
-    }
+    fn into_iter(self) -> IntoIter<K, V> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

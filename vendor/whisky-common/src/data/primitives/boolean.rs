@@ -8,28 +8,28 @@ pub enum Bool {
 }
 
 impl Bool {
-    pub fn new(b: bool) -> Self {
-        if b {
-            Bool::True
-        } else {
-            Bool::False
-        }
-    }
+    pub fn new(b: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PlutusDataJson for Bool {
-    fn to_json(&self) -> serde_json::Value {
-        match self {
-            Bool::True => constr1(json!([])),
-            Bool::False => constr0(json!([])),
-        }
-    }
+    fn to_json(&self) -> serde_json::Value { unreachable!() 
+
+
+
+
+}
 }
 
-pub fn bool(b: bool) -> Value {
-    if b {
-        constr1(json!([]))
-    } else {
-        constr0(json!([]))
-    }
+pub fn bool(b: bool) -> Value { unreachable!() 
+
+
+
+
+
 }

@@ -62,9 +62,9 @@ impl<'a> TypeGenerator<'a> {
     }
 
     /// The type registry backing this type generator.
-    pub fn types(&self) -> &PortableRegistry {
-        self.type_registry
-    }
+    pub fn types(&self) -> &PortableRegistry { unreachable!() 
+
+}
 
     /// Generate a module containing all types defined in the supplied type registry.
     pub fn generate_types_mod(&self) -> Result<ModuleIR, TypegenError> {

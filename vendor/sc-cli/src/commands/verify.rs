@@ -49,9 +49,9 @@ pub struct VerifyCmd {
 
 impl VerifyCmd {
 	/// Run the command
-	pub fn run(&self) -> error::Result<()> {
-		self.verify(|| std::io::stdin().lock())
-	}
+	pub fn run(&self) -> error::Result<()> { unreachable!() 
+
+}
 
 	/// Verify a signature for a message.
 	///
@@ -62,38 +62,38 @@ impl VerifyCmd {
 	where
 		R: BufRead,
 		F: FnOnce() -> R,
-	{
-		let message = self.message_params.message_from(create_reader)?;
-		let sig_data = array_bytes::hex2bytes(&self.sig)?;
-		let uri = utils::read_uri(self.uri.as_ref())?;
-		let uri = if let Some(uri) = uri.strip_prefix("0x") { uri } else { &uri };
+	{ unreachable!() 
 
-		with_crypto_scheme!(self.crypto_scheme.scheme, verify(sig_data, message, uri))
-	}
+
+
+
+
+
+}
 }
 
 fn verify<Pair>(sig_data: Vec<u8>, message: Vec<u8>, uri: &str) -> error::Result<()>
 where
 	Pair: sp_core::Pair,
 	Pair::Signature: for<'a> TryFrom<&'a [u8]>,
-{
-	let signature =
-		Pair::Signature::try_from(&sig_data).map_err(|_| error::Error::SignatureFormatInvalid)?;
+{ unreachable!() 
 
-	let pubkey = if let Ok(pubkey_vec) = array_bytes::hex2bytes(uri) {
-		Pair::Public::from_slice(pubkey_vec.as_slice())
-			.map_err(|_| error::Error::KeyFormatInvalid)?
-	} else {
-		Pair::Public::from_string(uri)?
-	};
 
-	if Pair::verify(&signature, &message, &pubkey) {
-		println!("Signature verifies correctly.");
-	} else {
-		return Err(error::Error::SignatureInvalid);
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

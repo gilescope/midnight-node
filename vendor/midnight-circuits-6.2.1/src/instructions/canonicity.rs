@@ -66,14 +66,14 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBit<F>, Error> {
-        let order = self.order();
-        if bits.len() > order.bits() as usize {
-            self.assign_fixed(layouter, false)
-        } else {
-            self.le_bits_lower_than(layouter, bits, order)
-        }
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns `true` iff the integer represented by the given sequence of
     /// assigned bits, interpreted in little-endian, is strictly lower than the

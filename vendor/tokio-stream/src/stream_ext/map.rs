@@ -19,15 +19,15 @@ impl<St, F> fmt::Debug for Map<St, F>
 where
     St: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Map").field("stream", &self.stream).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<St, F> Map<St, F> {
-    pub(super) fn new(stream: St, f: F) -> Self {
-        Map { stream, f }
-    }
+    pub(super) fn new(stream: St, f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<St, F, T> Stream for Map<St, F>
@@ -37,15 +37,15 @@ where
 {
     type Item = T;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T>> {
-        self.as_mut()
-            .project()
-            .stream
-            .poll_next(cx)
-            .map(|opt| opt.map(|x| (self.as_mut().project().f)(x)))
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.stream.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

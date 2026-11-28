@@ -95,9 +95,9 @@ where
     X: Positioner<Input::Token>,
 {
     /// Creates a new `Stream<Input, X>` from an input stream and a positioner.
-    pub fn with_positioner(input: Input, positioner: X) -> Stream<Input, X> {
-        Stream { input, positioner }
-    }
+    pub fn with_positioner(input: Input, positioner: X) -> Stream<Input, X> { unreachable!() 
+
+}
 }
 
 impl<Input> Stream<Input, Input::Positioner>
@@ -106,9 +106,9 @@ where
     Input::Positioner: Positioner<Input::Token>,
 {
     /// Creates a new `Stream<Input, X>` from an input stream and its default positioner.
-    pub fn new(input: Input) -> Stream<Input, Input::Positioner> {
-        Stream::with_positioner(input, Input::Positioner::default())
-    }
+    pub fn new(input: Input) -> Stream<Input, Input::Positioner> { unreachable!() 
+
+}
 }
 
 impl<Input, X, S> Positioned for Stream<Input, X>
@@ -120,9 +120,9 @@ where
     Input::Error: ParseError<Input::Token, Input::Range, Input::Position, StreamError = S>,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        self.positioner.position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<Input, X, S> StreamOnce for Stream<Input, X>
@@ -139,16 +139,16 @@ where
     type Error = Input::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<Input::Token, StreamErrorFor<Self>> {
-        self.input.uncons().map(|c| {
-            self.positioner.update(&c);
-            c
-        })
-    }
+    fn uncons(&mut self) -> Result<Input::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        self.input.is_partial()
-    }
+
+
+
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Item, T> Positioner<Item> for &'_ mut T
@@ -160,24 +160,24 @@ where
     type Checkpoint = T::Checkpoint;
 
     #[inline]
-    fn position(&self) -> T::Position {
-        (**self).position()
-    }
+    fn position(&self) -> T::Position { unreachable!() 
+
+}
 
     #[inline]
-    fn update(&mut self, item: &Item) {
-        (**self).update(item)
-    }
+    fn update(&mut self, item: &Item) { unreachable!() 
+
+}
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        (**self).checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) {
-        (**self).reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) { unreachable!() 
+
+}
 }
 
 impl<Item, Range, T> RangePositioner<Item, Range> for &'_ mut T
@@ -186,9 +186,9 @@ where
     Range: Clone + crate::stream::Range,
     T: ?Sized + RangePositioner<Item, Range>,
 {
-    fn update_range(&mut self, range: &Range) {
-        (**self).update_range(range);
-    }
+    fn update_range(&mut self, range: &Range) { unreachable!() 
+
+}
 }
 
 /// The `IndexPositioner<Item, Range>` struct maintains the current index into the stream `Input`.  The
@@ -205,34 +205,34 @@ where
     type Checkpoint = Self;
 
     #[inline]
-    fn position(&self) -> usize {
-        self.0
-    }
+    fn position(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn update(&mut self, _item: &Item) {
-        self.0 += 1
-    }
+    fn update(&mut self, _item: &Item) { unreachable!() 
+
+}
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.clone()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) {
-        *self = checkpoint;
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) { unreachable!() 
+
+}
 }
 
 impl IndexPositioner {
-    pub fn new() -> IndexPositioner {
-        IndexPositioner::new_with_position(0)
-    }
+    pub fn new() -> IndexPositioner { unreachable!() 
 
-    pub fn new_with_position(position: usize) -> IndexPositioner {
-        IndexPositioner(position)
-    }
+}
+
+    pub fn new_with_position(position: usize) -> IndexPositioner { unreachable!() 
+
+}
 }
 
 impl<Item, Range> RangePositioner<Item, Range> for IndexPositioner
@@ -240,9 +240,9 @@ where
     Item: Clone,
     Range: Clone + crate::stream::Range,
 {
-    fn update_range(&mut self, range: &Range) {
-        self.0 += range.len()
-    }
+    fn update_range(&mut self, range: &Range) { unreachable!() 
+
+}
 }
 
 /// Struct which represents a position in a source file.
@@ -255,21 +255,21 @@ pub struct SourcePosition {
 }
 
 impl Default for SourcePosition {
-    fn default() -> Self {
-        SourcePosition { line: 1, column: 1 }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for SourcePosition {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "line: {}, column: {}", self.line, self.column)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl SourcePosition {
-    pub fn new() -> Self {
-        SourcePosition::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Positioner<char> for SourcePosition {
@@ -277,28 +277,28 @@ impl Positioner<char> for SourcePosition {
     type Checkpoint = Self;
 
     #[inline]
-    fn position(&self) -> SourcePosition {
-        *self
-    }
+    fn position(&self) -> SourcePosition { unreachable!() 
+
+}
 
     #[inline]
-    fn update(&mut self, token: &char) {
-        self.column += 1;
-        if *token == '\n' {
-            self.column = 1;
-            self.line += 1;
-        }
-    }
+    fn update(&mut self, token: &char) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        *self
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) {
-        *self = checkpoint;
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) { unreachable!() 
+
+}
 }
 
 impl Positioner<u8> for SourcePosition {
@@ -306,36 +306,36 @@ impl Positioner<u8> for SourcePosition {
     type Checkpoint = Self;
 
     #[inline]
-    fn position(&self) -> SourcePosition {
-        *self
-    }
+    fn position(&self) -> SourcePosition { unreachable!() 
+
+}
 
     #[inline]
-    fn update(&mut self, token: &u8) {
-        self.column += 1;
-        if *token == b'\n' {
-            self.column = 1;
-            self.line += 1;
-        }
-    }
+    fn update(&mut self, token: &u8) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        *self
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) {
-        *self = checkpoint;
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) { unreachable!() 
+
+}
 }
 
 impl<'a> RangePositioner<char, &'a str> for SourcePosition {
-    fn update_range(&mut self, range: &&'a str) {
-        for c in range.chars() {
-            self.update(&c);
-        }
-    }
+    fn update_range(&mut self, range: &&'a str) { unreachable!() 
+
+
+
+}
 }
 
 impl<Input, X, S> RangeStreamOnce for Stream<Input, X>
@@ -348,28 +348,28 @@ where
     Input::Position: Clone + Ord,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Input::Range, StreamErrorFor<Self>> {
-        self.input.uncons_range(size).map(|range| {
-            self.positioner.update_range(&range);
-            range
-        })
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Input::Range, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, mut predicate: F) -> Result<Input::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Input::Token) -> bool,
-    {
-        let positioner = &mut self.positioner;
-        self.input.uncons_while(|t| {
-            if predicate(t.clone()) {
-                positioner.update(&t);
-                true
-            } else {
-                false
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn uncons_while1<F>(
@@ -378,26 +378,26 @@ where
     ) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        let positioner = &mut self.positioner;
-        self.input.uncons_while1(|t| {
-            if predicate(t.clone()) {
-                positioner.update(&t);
-                true
-            } else {
-                false
-            }
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.input.distance(&end.input)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self.input.range()
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<Input, X, S> ResetStream for Stream<Input, X>
@@ -409,17 +409,17 @@ where
     Input::Error: ParseError<Input::Token, Input::Range, Input::Position, StreamError = S>,
 {
     type Checkpoint = Stream<Input::Checkpoint, X::Checkpoint>;
-    fn checkpoint(&self) -> Self::Checkpoint {
-        Stream {
-            input: self.input.checkpoint(),
-            positioner: self.positioner.checkpoint(),
-        }
-    }
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        self.input.reset(checkpoint.input)?;
-        self.positioner.reset(checkpoint.positioner);
-        Ok(())
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+
+
+
+}
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "std", test))]

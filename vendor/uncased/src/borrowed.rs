@@ -109,9 +109,9 @@ impl UncasedStr {
     /// assert!(!s.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.as_str().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if `self` starts with any casing of the string `string`;
     /// otherwise, returns `false`.
@@ -184,15 +184,15 @@ impl<I: core::slice::SliceIndex<str, Output = str>> core::ops::Index<I> for Unca
 }
 
 impl AsRef<str> for UncasedStr {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for UncasedStr {
-    fn as_ref(&self) -> &[u8] {
-        self.as_str().as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Display for UncasedStr {
@@ -271,13 +271,13 @@ impl Hash for UncasedStr {
 #[cfg(feature = "alloc")]
 impl From<&UncasedStr> for Arc<UncasedStr> {
     #[inline]
-    fn from(v: &UncasedStr) -> Arc<UncasedStr> {
-        // SAFETY: `UncasedStr` is repr(transparent)(str). As a result, `str`
-        // and `UncasedStr` have the same size and alignment. Furthermore, the
-        // pointer passed to `from_raw()` is clearly obtained by calling
-        // `into_raw()`. This fulfills the safety requirements of `from_raw()`.
-        let arc: Arc<str> = Arc::from(&v.0);
-        let raw = Arc::into_raw(arc) as *const str as *const UncasedStr;
-        unsafe { Arc::from_raw(raw) }
-    }
+    fn from(v: &UncasedStr) -> Arc<UncasedStr> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

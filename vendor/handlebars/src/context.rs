@@ -156,9 +156,9 @@ pub(crate) fn merge_json(base: &Json, addition: &HashMap<&str, &Json>) -> Json {
 
 impl Context {
     /// Create a context with null data
-    pub fn null() -> Context {
-        Context { data: Json::Null }
-    }
+    pub fn null() -> Context { unreachable!() 
+
+}
 
     /// Create a context with given data
     pub fn wraps<T: Serialize>(e: T) -> Result<Context, RenderError> {
@@ -218,15 +218,15 @@ impl Context {
     }
 
     /// Return the mutable reference to Json data wrapped in context
-    pub fn data_mut(&mut self) -> &mut Json {
-        &mut self.data
-    }
+    pub fn data_mut(&mut self) -> &mut Json { unreachable!() 
+
+}
 }
 
 impl From<Json> for Context {
-    fn from(data: Json) -> Context {
-        Context { data }
-    }
+    fn from(data: Json) -> Context { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

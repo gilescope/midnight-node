@@ -15,16 +15,16 @@ impl<'a, T: Error + 'a> AsDynError<'a> for T {
 
 impl<'a> AsDynError<'a> for dyn Error + 'a {
     #[inline]
-    fn as_dyn_error(&self) -> &(dyn Error + 'a) {
-        self
-    }
+    fn as_dyn_error(&self) -> &(dyn Error + 'a) { unreachable!() 
+
+}
 }
 
 impl<'a> AsDynError<'a> for dyn Error + Send + 'a {
     #[inline]
-    fn as_dyn_error(&self) -> &(dyn Error + 'a) {
-        self
-    }
+    fn as_dyn_error(&self) -> &(dyn Error + 'a) { unreachable!() 
+
+}
 }
 
 impl<'a> AsDynError<'a> for dyn Error + Send + Sync + 'a {
@@ -36,9 +36,9 @@ impl<'a> AsDynError<'a> for dyn Error + Send + Sync + 'a {
 
 impl<'a> AsDynError<'a> for dyn Error + Send + Sync + UnwindSafe + 'a {
     #[inline]
-    fn as_dyn_error(&self) -> &(dyn Error + 'a) {
-        self
-    }
+    fn as_dyn_error(&self) -> &(dyn Error + 'a) { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

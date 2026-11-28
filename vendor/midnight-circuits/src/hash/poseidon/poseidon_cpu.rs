@@ -187,17 +187,17 @@ impl<F: PoseidonField> TranscriptHash for PoseidonState<F> {
     type Input = Vec<F>;
     type Output = F;
 
-    fn init() -> Self {
-        PoseidonChip::init(None)
-    }
+    fn init() -> Self { unreachable!() 
 
-    fn absorb(&mut self, input: &Self::Input) {
-        PoseidonChip::absorb(self, input)
-    }
+}
 
-    fn squeeze(&mut self) -> Self::Output {
-        PoseidonChip::squeeze(self)
-    }
+    fn absorb(&mut self, input: &Self::Input) { unreachable!() 
+
+}
+
+    fn squeeze(&mut self) -> Self::Output { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////
@@ -205,51 +205,51 @@ impl<F: PoseidonField> TranscriptHash for PoseidonState<F> {
 // /////////////////////////////////////////////////////////////
 
 impl Hashable<PoseidonState<midnight_curves::Fq>> for midnight_curves::G1Projective {
-    fn to_input(&self) -> Vec<midnight_curves::Fq> {
-        AssignedForeignPoint::<midnight_curves::Fq, midnight_curves::G1Projective, MEP>::as_public_input(self)
-    }
+    fn to_input(&self) -> Vec<midnight_curves::Fq> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        <midnight_curves::G1Affine as GroupEncoding>::to_bytes(&self.into())
-            .as_ref()
-            .to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = <midnight_curves::G1Affine as GroupEncoding>::Repr::default();
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
 
-        Option::from(midnight_curves::G1Affine::from_bytes(&bytes))
-            .ok_or_else(|| io::Error::other("Invalid BLS12-381 point encoding in proof"))
-            .map(|p: midnight_curves::G1Affine| p.into())
-    }
+
+}
+
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Hashable<PoseidonState<midnight_curves::Fq>> for midnight_curves::Fq {
-    fn to_input(&self) -> Vec<midnight_curves::Fq> {
-        vec![*self]
-    }
+    fn to_input(&self) -> Vec<midnight_curves::Fq> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_bytes_le().as_ref().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        use midnight_curves::Fq;
-        let mut bytes = [0u8; <Fq as CircuitField>::NUM_BYTES];
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
+}
 
-        <Fq as CircuitField>::from_bytes_le(&bytes)
-            .ok_or_else(|| io::Error::other("Invalid BLS12-381 scalar encoding in proof"))
-    }
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Sampleable<PoseidonState<midnight_curves::Fq>> for midnight_curves::Fq {
-    fn sample(out: midnight_curves::Fq) -> Self {
-        out
-    }
+    fn sample(out: midnight_curves::Fq) -> Self { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////
@@ -258,50 +258,50 @@ impl Sampleable<PoseidonState<midnight_curves::Fq>> for midnight_curves::Fq {
 
 #[cfg(feature = "dev-curves")]
 impl Hashable<PoseidonState<bn256::Fr>> for bn256::G1 {
-    fn to_input(&self) -> Vec<bn256::Fr> {
-        AssignedForeignPoint::<bn256::Fr, bn256::G1, MEP>::as_public_input(self)
-    }
+    fn to_input(&self) -> Vec<bn256::Fr> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        <bn256::G1Affine as GroupEncoding>::to_bytes(&self.into()).as_ref().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = <bn256::G1Affine as GroupEncoding>::Repr::default();
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
+}
 
-        Option::from(bn256::G1Affine::from_bytes(&bytes))
-            .ok_or_else(|| io::Error::other("Invalid BN256 point encoding in proof"))
-            .map(|p: bn256::G1Affine| p.into())
-    }
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
 impl Hashable<PoseidonState<bn256::Fr>> for bn256::Fr {
-    fn to_input(&self) -> Vec<bn256::Fr> {
-        vec![*self]
-    }
+    fn to_input(&self) -> Vec<bn256::Fr> { unreachable!() 
 
-    fn to_bytes(&self) -> Vec<u8> {
-        self.to_bytes().to_vec()
-    }
+}
 
-    fn read(buffer: &mut impl Read) -> io::Result<Self> {
-        let mut bytes = <Self as PrimeField>::Repr::default();
+    fn to_bytes(&self) -> Vec<u8> { unreachable!() 
 
-        buffer.read_exact(bytes.as_mut())?;
+}
 
-        Option::from(Self::from_repr(bytes))
-            .ok_or_else(|| io::Error::other("Invalid BN256 scalar encoding in proof"))
-    }
+    fn read(buffer: &mut impl Read) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "dev-curves")]
 impl Sampleable<PoseidonState<bn256::Fr>> for bn256::Fr {
-    fn sample(out: bn256::Fr) -> Self {
-        out
-    }
+    fn sample(out: bn256::Fr) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

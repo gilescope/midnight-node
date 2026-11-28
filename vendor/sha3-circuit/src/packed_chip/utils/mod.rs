@@ -68,13 +68,13 @@ impl TryFrom<Bits> for Vec<bool> {
 }
 
 impl From<&[bool]> for Bits {
-    fn from(value: &[bool]) -> Self {
-        let upper_bound = value.len();
-        Bits {
-            inner: value.to_owned(),
-            upper_bound,
-        }
-    }
+    fn from(value: &[bool]) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Bits {
@@ -139,9 +139,9 @@ impl From<u8> for DenseBits {
 }
 
 impl From<&Bits> for DenseBits {
-    fn from(bits: &Bits) -> DenseBits {
-        DenseBits(bits.to_owned())
-    }
+    fn from(bits: &Bits) -> DenseBits { unreachable!() 
+
+}
 }
 
 impl From<Bits> for DenseBits {
@@ -194,9 +194,9 @@ impl DenseBits {
 pub struct SpreadBits(Bits);
 
 impl From<&Bits> for SpreadBits {
-    fn from(bits: &Bits) -> SpreadBits {
-        SpreadBits(bits.to_owned())
-    }
+    fn from(bits: &Bits) -> SpreadBits { unreachable!() 
+
+}
 }
 
 impl From<Bits> for SpreadBits {
@@ -381,9 +381,9 @@ impl<F: PrimeField> From<&DenseBits> for Rational<F> {
 }
 
 impl<F: PrimeField> From<DenseBits> for Rational<F> {
-    fn from(bits: DenseBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: DenseBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<&SpreadBits> for Rational<F> {
@@ -393,9 +393,9 @@ impl<F: PrimeField> From<&SpreadBits> for Rational<F> {
 }
 
 impl<F: PrimeField> From<SpreadBits> for Rational<F> {
-    fn from(bits: SpreadBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: SpreadBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

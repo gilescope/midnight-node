@@ -156,9 +156,9 @@ impl HandshakeState {
     }
 
     #[cfg(feature = "hfs")]
-    pub(crate) fn set_kem(&mut self, kem: Box<dyn Kem>) {
-        self.kem = Some(kem);
-    }
+    pub(crate) fn set_kem(&mut self, kem: Box<dyn Kem>) { unreachable!() 
+
+}
 
     fn dh(&self, token: &DhToken) -> Result<[u8; MAXDHLEN], Error> {
         let mut dh_out = [0u8; MAXDHLEN];
@@ -190,9 +190,9 @@ impl HandshakeState {
     ///
     /// assert!(session.was_write_payload_encrypted());
     /// ```
-    pub fn was_write_payload_encrypted(&self) -> bool {
-        self.symmetricstate.has_key()
-    }
+    pub fn was_write_payload_encrypted(&self) -> bool { unreachable!() 
+
+}
 
     /// Construct a message from `payload` (and pending handshake tokens if in handshake state),
     /// and writes it to the `message` buffer.
@@ -458,17 +458,17 @@ impl HandshakeState {
     /// # Errors
     ///
     /// Will result in `Error::Input` if the PSK is not the right length or the location is out of bounds.
-    pub fn set_psk(&mut self, location: usize, key: &[u8]) -> Result<(), Error> {
-        if key.len() != PSKLEN || self.psks.len() <= location {
-            return Err(Error::Input);
-        }
+    pub fn set_psk(&mut self, location: usize, key: &[u8]) -> Result<(), Error> { unreachable!() 
 
-        let mut new_psk = [0u8; PSKLEN];
-        new_psk.copy_from_slice(key);
-        self.psks[location as usize] = Some(new_psk);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Get the remote party's static public key, if available.
     ///
@@ -483,9 +483,9 @@ impl HandshakeState {
     /// Get the handshake hash.
     ///
     /// Returns a slice of length `Hasher.hash_len()` (i.e. HASHLEN for the chosen Hash function).
-    pub fn get_handshake_hash(&self) -> &[u8] {
-        self.symmetricstate.handshake_hash()
-    }
+    pub fn get_handshake_hash(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Check if this session was started with the "initiator" role.
     pub fn is_initiator(&self) -> bool {
@@ -498,20 +498,20 @@ impl HandshakeState {
     }
 
     /// Check whether it is our turn to send in the handshake state machine
-    pub fn is_my_turn(&self) -> bool {
-        self.my_turn
-    }
+    pub fn is_my_turn(&self) -> bool { unreachable!() 
+
+}
 
     /// Perform the split calculation and return the resulting keys.
     ///
     /// This returns raw key material so it should be used with care. The "risky-raw-split"
     /// feature has to be enabled to use this function.
     #[cfg(feature = "risky-raw-split")]
-    pub fn dangerously_get_raw_split(&mut self) -> ([u8; CIPHERKEYLEN], [u8; CIPHERKEYLEN]) {
-        let mut output = ([0u8; MAXHASHLEN], [0u8; MAXHASHLEN]);
-        self.symmetricstate.split_raw(&mut output.0, &mut output.1);
-        (output.0[..CIPHERKEYLEN].try_into().unwrap(), output.1[..CIPHERKEYLEN].try_into().unwrap())
-    }
+    pub fn dangerously_get_raw_split(&mut self) -> ([u8; CIPHERKEYLEN], [u8; CIPHERKEYLEN]) { unreachable!() 
+
+
+
+}
 
     /// Convert this `HandshakeState` into a `TransportState` with an internally stored nonce.
     pub fn into_transport_mode(self) -> Result<TransportState, Error> {
@@ -519,13 +519,13 @@ impl HandshakeState {
     }
 
     /// Convert this `HandshakeState` into a `StatelessTransportState` without an internally stored nonce.
-    pub fn into_stateless_transport_mode(self) -> Result<StatelessTransportState, Error> {
-        self.try_into()
-    }
+    pub fn into_stateless_transport_mode(self) -> Result<StatelessTransportState, Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for HandshakeState {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("HandshakeState").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

@@ -21,8 +21,8 @@ use crate::{
 pub fn char<Input>(c: char) -> Token<Input>
 where
     Input: Stream<Token = char>,
-{
-    token(c)
+{ unreachable!() 
+
 }
 
 parser! {

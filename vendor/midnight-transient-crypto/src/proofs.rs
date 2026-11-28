@@ -206,25 +206,25 @@ pub trait Zkir: Any + Send + Sync + Debug + Sized {
 }
 
 impl<T: Zkir> PartialEq for ProverKey<T> {
-    fn eq(&self, other: &Self) -> bool {
-        let mut self_ser = Vec::new();
-        let mut other_ser = Vec::new();
-        Serializable::serialize(self, &mut self_ser).expect("In-memory serialization must succeed");
-        Serializable::serialize(other, &mut other_ser)
-            .expect("In-memory serialization must succeed");
-        self_ser == other_ser
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Zkir> Eq for ProverKey<T> {}
 
 impl<T: Zkir> Distribution<ProverKey<T>> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ProverKey<T> {
-        let size: u8 = rng.gen_range(0..32);
-        let mut bytes = Vec::with_bounded_capacity(size as usize);
-        rng.fill_bytes(&mut bytes);
-        ProverKey(Arc::new(Mutex::new(InnerProverKey::Uninitialized(bytes))))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ProverKey<T> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -238,9 +238,9 @@ impl<T: Zkir + Tagged> Tagged for ProverKey<T> {
     fn tag() -> Cow<'static, str> {
         Cow::Owned(format!("prover-key[v7]({})", T::tag()))
     }
-    fn tag_unique_factor() -> String {
-        format!("prover-key[v7]({})", T::tag())
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 const PK_CACHE_SIZE: usize = 5;
@@ -270,11 +270,11 @@ impl<T: Zkir> InnerProverKey<T> {
 
 impl<T: Zkir> ProverKey<T> {
     /// Constructs a `ProverKey` from an already-initialized raw inner key.
-    pub fn from_raw(raw: T::ProverKey) -> Self {
-        ProverKey(Arc::new(Mutex::new(InnerProverKey::Initialized(Arc::new(
-            raw,
-        )))))
-    }
+    pub fn from_raw(raw: T::ProverKey) -> Self { unreachable!() 
+
+
+
+}
 
     /// Initializes the lazy prover key
     pub fn init(&self) -> Result<Arc<T::ProverKey>, ProvingError> {
@@ -330,9 +330,9 @@ impl std::io::Write for Count {
         self.0 += buf.len();
         Ok(buf.len())
     }
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<T: Zkir> Serializable for ProverKey<T> {
@@ -343,11 +343,11 @@ impl<T: Zkir> Serializable for ProverKey<T> {
         self.inner_serialize(writer)
     }
 
-    fn serialized_size(&self) -> usize {
-        let mut writer = Count(0);
-        self.inner_serialize(&mut writer).ok();
-        (writer.0 as u64).serialized_size() + writer.0
-    }
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Zkir> Deserializable for ProverKey<T> {
@@ -371,28 +371,28 @@ impl Tagged for VerifierKey {
     fn tag() -> Cow<'static, str> {
         Cow::Borrowed("verifier-key[v7]")
     }
-    fn tag_unique_factor() -> String {
-        "verifier-key[v7]".into()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(VerifierKey);
 
 impl Distribution<VerifierKey> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> VerifierKey {
-        let size: u8 = rng.r#gen();
-        let mut bytes = Vec::with_bounded_capacity(size as usize);
-        rng.fill_bytes(&mut bytes);
-        VerifierKey(Arc::new(Mutex::new(InnerVerifierKey::Uninitialized(bytes))))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> VerifierKey { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<MidnightVK> for VerifierKey {
-    fn from(vk: MidnightVK) -> Self {
-        let mut raw = Vec::new();
-        vk.write(&mut raw, SerdeFormat::Processed)
-            .expect("in-memory serialize");
-        VerifierKey(Arc::new(Mutex::new(InnerVerifierKey::Initialized(vk, raw))))
-    }
+    fn from(vk: MidnightVK) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -458,40 +458,40 @@ impl Relation for DummyRelation {
         _layouter: &mut impl midnight_proofs::circuit::Layouter<outer::Scalar>,
         _instance: midnight_proofs::circuit::Value<Self::Instance>,
         _witness: midnight_proofs::circuit::Value<Self::Witness>,
-    ) -> Result<(), midnight_proofs::plonk::Error> {
-        unimplemented!("should not attempt to execute dummy relation")
-    }
-    fn read_relation<R: io::Read>(_reader: &mut R) -> io::Result<Self> {
-        unimplemented!("should not attempt to read dummy relation")
-    }
-    fn write_relation<W: io::Write>(&self, _writer: &mut W) -> io::Result<()> {
-        unimplemented!("should not attempt to write dummy relation")
-    }
+    ) -> Result<(), midnight_proofs::plonk::Error> { unreachable!() 
+
+}
+    fn read_relation<R: io::Read>(_reader: &mut R) -> io::Result<Self> { unreachable!() 
+
+}
+    fn write_relation<W: io::Write>(&self, _writer: &mut W) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl Serialize for VerifierKey {
-    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        let mut vec = Vec::new();
-        <VerifierKey as Serializable>::serialize(self, &mut vec).map_err(S::Error::custom)?;
-        ser.serialize_bytes(&vec)
-    }
+    fn serialize<S: Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for VerifierKey {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let bytes = serde_bytes::ByteBuf::deserialize(deserializer)?;
-        <VerifierKey as Deserializable>::deserialize(&mut &bytes[..], 0)
-            .map_err(serde::de::Error::custom)
-    }
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[allow(clippy::derived_hash_with_manual_eq)]
 impl Hash for VerifierKey {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let mut data = Vec::new();
-        Serializable::serialize(&self, &mut data).ok();
-        state.write(&data);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl Serializable for VerifierKey {
@@ -511,10 +511,10 @@ impl Serializable for VerifierKey {
 
 impl VerifierKey {
     /// Initializes the lazy verifier key
-    pub fn init(&self) -> Result<(), VerifyingError> {
-        self.force_init()?;
-        Ok(())
-    }
+    pub fn init(&self) -> Result<(), VerifyingError> { unreachable!() 
+
+
+}
 
     // warning! This grabs the lock! Make sure to drop the result before re-running!
     #[allow(dead_code)] // Some features don't try to initialize
@@ -552,12 +552,12 @@ impl VerifierKey {
     }
 
     /// Returns the original raw bytes, preserved even after initialization.
-    pub fn original_bytes(&self) -> Vec<u8> {
-        match &*self.0.lock().expect("mutex is not poisoned") {
-            InnerVerifierKey::Uninitialized(data) | InnerVerifierKey::Invalid(data) => data.clone(),
-            InnerVerifierKey::Initialized(_, original) => original.clone(),
-        }
-    }
+    pub fn original_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
     /// Checks a proof against a statement.
     pub fn verify<F: Iterator<Item = Fr>>(
@@ -580,10 +580,10 @@ impl VerifierKey {
     /// We do this by running a number of CPU burn cycles calculated to be approximately
     /// equivalent in time-taken to real proof verification
     #[cfg(feature = "mock-verify")]
-    pub fn mock_verify<F: Iterator<Item = Fr>>(&self, statement: F) -> Result<(), VerifyingError> {
-        let pi_len = statement.count();
-        crate::mock_verify::mock_verify_for(pi_len)
-    }
+    pub fn mock_verify<F: Iterator<Item = Fr>>(&self, statement: F) -> Result<(), VerifyingError> { unreachable!() 
+
+
+}
 
     /// Checks a sequence of proofs against their corresponding statements and verifier keys
     pub fn batch_verify<
@@ -593,24 +593,24 @@ impl VerifierKey {
     >(
         params: &ParamsVerifier,
         parts: V,
-    ) -> Result<(), VerifyingError> {
-        use midnight_zk_stdlib::batch_verify;
+    ) -> Result<(), VerifyingError> { unreachable!() 
 
-        let mut vks = vec![];
-        let mut pis = vec![];
-        let mut proofs = vec![];
 
-        for (vk, proof, stmt) in parts.into_iter() {
-            let pi = stmt.map(|f| f.0).collect::<Vec<_>>();
-            let vk = vk.force_init()?;
-            vks.push(vk);
-            pis.push(pi);
-            proofs.push(proof.0.clone());
-        }
 
-        batch_verify::<TranscriptHash>(&params.0, &vks, &pis, &proofs)
-            .map_err(|_| anyhow::anyhow!("Invalid proof"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Mocks the checking of a sequence of proofs against a statement
     ///
@@ -624,12 +624,12 @@ impl VerifierKey {
         V: Iterator<Item = (&'a VerifierKey, &'a Proof, F)>,
     >(
         parts: V,
-    ) -> Result<(), VerifyingError> {
-        for (vk, _proof, stmt) in parts {
-            vk.mock_verify(stmt)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), VerifyingError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A hint on where keys for a circuit can be found.
@@ -650,12 +650,12 @@ impl Zeroize for KeyLocation {
 }
 
 impl Tagged for KeyLocation {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("string")
-    }
-    fn tag_unique_factor() -> String {
-        "string".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 #[derive(Serializable)]
@@ -798,20 +798,20 @@ impl PartialEq for VerifierKey {
 impl Eq for VerifierKey {}
 
 impl PartialOrd for VerifierKey {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for VerifierKey {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let mut self_ser = Vec::new();
-        let mut other_ser = Vec::new();
-        Serializable::serialize(self, &mut self_ser).expect("In-memory serialization must succeed");
-        Serializable::serialize(other, &mut other_ser)
-            .expect("In-memory serialization must succeed");
-        self_ser.cmp(&other_ser)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An error during proving. The type of this should not be considered part of

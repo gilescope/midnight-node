@@ -84,9 +84,9 @@ struct Val(String, String);
 impl<'de> IntoDeserializer<'de, Error> for Val {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 struct VarName(String);
@@ -94,19 +94,19 @@ struct VarName(String);
 impl<'de> IntoDeserializer<'de, Error> for VarName {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<Iter: Iterator<Item = (String, String)>> Iterator for Vars<Iter> {
     type Item = (VarName, Val);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0
-            .next()
-            .map(|(k, v)| (VarName(k.to_lowercase()), Val(k, v)))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! forward_parsed_values {
@@ -132,9 +132,9 @@ impl<'de> de::Deserializer<'de> for Val {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.1.into_deserializer().deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(
         self,
@@ -142,18 +142,18 @@ impl<'de> de::Deserializer<'de> for Val {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        // std::str::split doesn't work as expected for our use case: when we
-        // get an empty string we want to produce an empty Vec, but split would
-        // still yield an iterator with an empty string in it. So we need to
-        // special case empty strings.
-        if self.1.is_empty() {
-            SeqDeserializer::new(empty::<Val>()).deserialize_seq(visitor)
-        } else {
-            let values = self.1.split(',').map(|v| Val(self.0.clone(), v.to_owned()));
-            SeqDeserializer::new(values).deserialize_seq(visitor)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_option<V>(
         self,
@@ -161,9 +161,9 @@ impl<'de> de::Deserializer<'de> for Val {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_some(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_parsed_values! {
         bool => deserialize_bool,
@@ -187,9 +187,9 @@ impl<'de> de::Deserializer<'de> for Val {
     ) -> Result<V::Value>
     where
         V: serde::de::Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -199,9 +199,9 @@ impl<'de> de::Deserializer<'de> for Val {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self.1.into_deserializer())
-    }
+    { unreachable!() 
+
+}
 
     serde::forward_to_deserialize_any! {
         char str string unit
@@ -219,9 +219,9 @@ impl<'de> de::Deserializer<'de> for VarName {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.0.into_deserializer().deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_newtype_struct<V>(
@@ -231,9 +231,9 @@ impl<'de> de::Deserializer<'de> for VarName {
     ) -> Result<V::Value>
     where
         V: serde::de::Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     serde::forward_to_deserialize_any! {
         char str string unit seq option
@@ -249,11 +249,11 @@ struct Deserializer<'de, Iter: Iterator<Item = (String, String)>> {
 }
 
 impl<'de, Iter: Iterator<Item = (String, String)>> Deserializer<'de, Iter> {
-    fn new(vars: Iter) -> Self {
-        Deserializer {
-            inner: MapDeserializer::new(Vars(vars)),
-        }
-    }
+    fn new(vars: Iter) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'de, Iter: Iterator<Item = (String, String)>> de::Deserializer<'de>
@@ -266,9 +266,9 @@ impl<'de, Iter: Iterator<Item = (String, String)>> de::Deserializer<'de>
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(
         self,
@@ -276,9 +276,9 @@ impl<'de, Iter: Iterator<Item = (String, String)>> de::Deserializer<'de>
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_map(self.inner)
-    }
+    { unreachable!() 
+
+}
 
     serde::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string unit seq
@@ -292,8 +292,8 @@ impl<'de, Iter: Iterator<Item = (String, String)>> de::Deserializer<'de>
 pub fn from_env<T>() -> Result<T>
 where
     T: de::DeserializeOwned,
-{
-    from_iter(env::vars())
+{ unreachable!() 
+
 }
 
 /// Deserializes a type based on an iterable of `(String, String)`
@@ -302,8 +302,8 @@ pub fn from_iter<Iter, T>(iter: Iter) -> Result<T>
 where
     T: de::DeserializeOwned,
     Iter: IntoIterator<Item = (String, String)>,
-{
-    T::deserialize(Deserializer::new(iter.into_iter()))
+{ unreachable!() 
+
 }
 
 /// A type which filters env vars with a prefix for use as serde field inputs
@@ -316,9 +316,9 @@ impl<'a> Prefixed<'a> {
     pub fn from_env<T>(&self) -> Result<T>
     where
         T: de::DeserializeOwned,
-    {
-        self.from_iter(env::vars())
-    }
+    { unreachable!() 
+
+}
 
     /// Deserializes a type based on prefixed (String, String) tuples
     pub fn from_iter<Iter, T>(
@@ -328,15 +328,15 @@ impl<'a> Prefixed<'a> {
     where
         T: de::DeserializeOwned,
         Iter: IntoIterator<Item = (String, String)>,
-    {
-        crate::from_iter(iter.into_iter().filter_map(|(k, v)| {
-            if k.starts_with(self.0.as_ref()) {
-                Some((k.trim_start_matches(self.0.as_ref()).to_owned(), v))
-            } else {
-                None
-            }
-        }))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Produces a instance of `Prefixed` for prefixing env variable names
@@ -364,8 +364,8 @@ impl<'a> Prefixed<'a> {
 pub fn prefixed<'a, C>(prefix: C) -> Prefixed<'a>
 where
     C: Into<Cow<'a, str>>,
-{
-    Prefixed(prefix.into())
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

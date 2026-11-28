@@ -72,9 +72,9 @@ pub struct PropertyParserBorrowed<'a, T> {
 }
 
 impl<T> Clone for PropertyParserBorrowed<'_, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T> Copy for PropertyParserBorrowed<'_, T> {}
 
@@ -99,32 +99,32 @@ impl<T> PropertyParser<T> {
     ) -> Result<Self, DataError>
     where
         T: ParseableEnumeratedProperty,
-    {
-        Ok(Self {
-            map: provider.load(Default::default())?.payload.cast(),
-            markers: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This avoids a potential small underlying cost per API call (like `get_strict()`) by consolidating it
     /// up front.
     #[inline]
-    pub fn as_borrowed(&self) -> PropertyParserBorrowed<'_, T> {
-        PropertyParserBorrowed {
-            map: self.map.get(),
-            markers: PhantomData,
-        }
-    }
+    pub fn as_borrowed(&self) -> PropertyParserBorrowed<'_, T> { unreachable!() 
+
+
+
+
+}
 
     #[doc(hidden)] // used by FFI code
-    pub fn erase(self) -> PropertyParser<u16> {
-        PropertyParser {
-            map: self.map.cast(),
-            markers: PhantomData,
-        }
-    }
+    pub fn erase(self) -> PropertyParser<u16> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: TrieValue> PropertyParserBorrowed<'_, T> {
@@ -150,14 +150,14 @@ impl<T: TrieValue> PropertyParserBorrowed<'_, T> {
     /// assert_eq!(lookup.get_strict_u16("UppercaseLetter"), None);
     /// ```
     #[inline]
-    pub fn get_strict_u16(self, name: &str) -> Option<u16> {
-        self.get_strict_u16_utf8(name.as_bytes())
-    }
+    pub fn get_strict_u16(self, name: &str) -> Option<u16> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn get_strict_u16_utf8(self, name: &[u8]) -> Option<u16> {
-        get_strict_u16(self.map, name)
-    }
+    pub fn get_strict_u16_utf8(self, name: &[u8]) -> Option<u16> { unreachable!() 
+
+}
 
     /// Get the property value as a `T`, doing a strict search looking for
     /// names that match exactly
@@ -181,14 +181,14 @@ impl<T: TrieValue> PropertyParserBorrowed<'_, T> {
     /// assert_eq!(lookup.get_strict("UppercaseLetter"), None);
     /// ```
     #[inline]
-    pub fn get_strict(self, name: &str) -> Option<T> {
-        self.get_strict_utf8(name.as_bytes())
-    }
+    pub fn get_strict(self, name: &str) -> Option<T> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn get_strict_utf8(self, name: &[u8]) -> Option<T> {
-        T::try_from_u32(self.get_strict_u16_utf8(name)? as u32).ok()
-    }
+    pub fn get_strict_utf8(self, name: &[u8]) -> Option<T> { unreachable!() 
+
+}
 
     /// Get the property value as a u16, doing a loose search looking for
     /// names that match case-insensitively, ignoring ASCII hyphens, underscores, and
@@ -216,14 +216,14 @@ impl<T: TrieValue> PropertyParserBorrowed<'_, T> {
     /// );
     /// ```
     #[inline]
-    pub fn get_loose_u16(self, name: &str) -> Option<u16> {
-        self.get_loose_u16_utf8(name.as_bytes())
-    }
+    pub fn get_loose_u16(self, name: &str) -> Option<u16> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn get_loose_u16_utf8(self, name: &[u8]) -> Option<u16> {
-        get_loose_u16(self.map, name)
-    }
+    pub fn get_loose_u16_utf8(self, name: &[u8]) -> Option<u16> { unreachable!() 
+
+}
 
     /// Get the property value as a `T`, doing a loose search looking for
     /// names that match case-insensitively, ignoring ASCII hyphens, underscores, and
@@ -251,21 +251,21 @@ impl<T: TrieValue> PropertyParserBorrowed<'_, T> {
     /// );
     /// ```
     #[inline]
-    pub fn get_loose(self, name: &str) -> Option<T> {
-        self.get_loose_utf8(name.as_bytes())
-    }
+    pub fn get_loose(self, name: &str) -> Option<T> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn get_loose_utf8(self, name: &[u8]) -> Option<T> {
-        T::try_from_u32(self.get_loose_u16_utf8(name)? as u32).ok()
-    }
+    pub fn get_loose_utf8(self, name: &[u8]) -> Option<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "compiled_data")]
 impl<T: ParseableEnumeratedProperty> Default for PropertyParserBorrowed<'static, T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: TrieValue> PropertyParserBorrowed<'static, T> {
@@ -298,63 +298,63 @@ impl<T: TrieValue> PropertyParserBorrowed<'static, T> {
 }
 
 /// Avoid monomorphizing multiple copies of this function
-fn get_strict_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> {
-    payload.map.get(name).and_then(|i| i.try_into().ok())
+fn get_strict_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> { unreachable!() 
+
 }
 
 /// Avoid monomorphizing multiple copies of this function
-fn get_loose_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> {
-    fn recurse(mut cursor: ZeroTrieSimpleAsciiCursor, mut rest: &[u8]) -> Option<usize> {
-        if cursor.is_empty() {
-            return None;
-        }
+fn get_loose_u16(payload: &PropertyValueNameToEnumMap<'_>, name: &[u8]) -> Option<u16> { unreachable!() 
 
-        // Skip underscore in trie
-        let mut skip_cursor = cursor.clone();
-        skip_cursor.step(b'_');
-        if let Some(r) = recurse(skip_cursor, rest) {
-            return Some(r);
-        }
 
-        let ascii = loop {
-            let Some((&a, r)) = rest.split_first() else {
-                return cursor.take_value();
-            };
-            rest = r;
 
-            // Skip whitespace, underscore, hyphen in input
-            if !matches!(
-                a,
-                b'\t' | b'\n' | b'\x0C' | b'\r' | b' ' | 0x0B | b'_' | b'-'
-            ) {
-                break a;
-            }
-        };
 
-        // Try matching with the original case first
-        let mut cursor_clone = cursor.clone();
-        cursor_clone.step(ascii);
-        if let Some(r) = recurse(cursor_clone, rest) {
-            return Some(r);
-        }
 
-        // Try matching with the other case
-        let other_case = if ascii.is_ascii_lowercase() {
-            ascii.to_ascii_uppercase()
-        } else {
-            ascii.to_ascii_lowercase()
-        };
 
-        // If the other_case is different then recurse
-        if other_case != ascii {
-            cursor.step(other_case);
-            return recurse(cursor, rest);
-        }
 
-        None
-    }
 
-    recurse(payload.map.cursor(), name).and_then(|i| i.try_into().ok())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A struct capable of looking up a property name from a value
@@ -382,11 +382,11 @@ pub struct PropertyNamesLong<T: NamedEnumeratedProperty> {
 }
 
 impl<T: NamedEnumeratedProperty> core::fmt::Debug for PropertyNamesLong<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("PropertyNamesLong")
-            // .field("map", &self.map)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A borrowed wrapper around property value name-to-enum data, returned by
@@ -397,9 +397,9 @@ pub struct PropertyNamesLongBorrowed<'a, T: NamedEnumeratedProperty> {
 }
 
 impl<T: NamedEnumeratedProperty> Clone for PropertyNamesLongBorrowed<'_, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<T: NamedEnumeratedProperty> Copy for PropertyNamesLongBorrowed<'_, T> {}
 
@@ -418,22 +418,22 @@ impl<T: NamedEnumeratedProperty> PropertyNamesLong<T> {
     #[doc = icu_provider::gen_buffer_unstable_docs!(UNSTABLE, Self::new)]
     pub fn try_new_unstable(
         provider: &(impl DataProvider<T::DataMarkerLong> + ?Sized),
-    ) -> Result<Self, DataError> {
-        Ok(Self {
-            map: provider.load(Default::default())?.payload.cast(),
-        })
-    }
+    ) -> Result<Self, DataError> { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This avoids a potential small underlying cost per API call (like `get_static()`) by consolidating it
     /// up front.
     #[inline]
-    pub fn as_borrowed(&self) -> PropertyNamesLongBorrowed<'_, T> {
-        PropertyNamesLongBorrowed {
-            map: T::nep_long_identity(self.map.get()),
-        }
-    }
+    pub fn as_borrowed(&self) -> PropertyNamesLongBorrowed<'_, T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: NamedEnumeratedProperty> PropertyNamesLongBorrowed<'a, T> {
@@ -456,16 +456,16 @@ impl<'a, T: NamedEnumeratedProperty> PropertyNamesLongBorrowed<'a, T> {
     /// );
     /// ```
     #[inline]
-    pub fn get(self, property: T) -> Option<&'a str> {
-        self.map.get(property.to_u32())
-    }
+    pub fn get(self, property: T) -> Option<&'a str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "compiled_data")]
 impl<T: NamedEnumeratedProperty> Default for PropertyNamesLongBorrowed<'static, T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: NamedEnumeratedProperty> PropertyNamesLongBorrowed<'static, T> {
@@ -488,11 +488,11 @@ impl<T: NamedEnumeratedProperty> PropertyNamesLongBorrowed<'static, T> {
     ///
     /// This is currently not `const` unlike other `static_to_owned()` functions since it needs
     /// const traits to do that safely
-    pub fn static_to_owned(self) -> PropertyNamesLong<T> {
-        PropertyNamesLong {
-            map: DataPayload::from_static_ref(T::nep_long_identity_static(self.map)),
-        }
-    }
+    pub fn static_to_owned(self) -> PropertyNamesLong<T> { unreachable!() 
+
+
+
+}
 }
 
 /// A struct capable of looking up a property name from a value
@@ -514,11 +514,11 @@ pub struct PropertyNamesShort<T: NamedEnumeratedProperty> {
 }
 
 impl<T: NamedEnumeratedProperty> core::fmt::Debug for PropertyNamesShort<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("PropertyNamesShort")
-            // .field("map", &self.map)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A borrowed wrapper around property value name-to-enum data, returned by
@@ -529,9 +529,9 @@ pub struct PropertyNamesShortBorrowed<'a, T: NamedEnumeratedProperty> {
 }
 
 impl<T: NamedEnumeratedProperty> Clone for PropertyNamesShortBorrowed<'_, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: NamedEnumeratedProperty> Copy for PropertyNamesShortBorrowed<'_, T> {}
@@ -551,22 +551,22 @@ impl<T: NamedEnumeratedProperty> PropertyNamesShort<T> {
     #[doc = icu_provider::gen_buffer_unstable_docs!(UNSTABLE, Self::new)]
     pub fn try_new_unstable(
         provider: &(impl DataProvider<T::DataMarkerShort> + ?Sized),
-    ) -> Result<Self, DataError> {
-        Ok(Self {
-            map: provider.load(Default::default())?.payload.cast(),
-        })
-    }
+    ) -> Result<Self, DataError> { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This avoids a potential small underlying cost per API call (like `get_static()`) by consolidating it
     /// up front.
     #[inline]
-    pub fn as_borrowed(&self) -> PropertyNamesShortBorrowed<'_, T> {
-        PropertyNamesShortBorrowed {
-            map: T::nep_short_identity(self.map.get()),
-        }
-    }
+    pub fn as_borrowed(&self) -> PropertyNamesShortBorrowed<'_, T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: NamedEnumeratedProperty> PropertyNamesShortBorrowed<'a, T> {
@@ -583,9 +583,9 @@ impl<'a, T: NamedEnumeratedProperty> PropertyNamesShortBorrowed<'a, T> {
     /// assert_eq!(lookup.get(CanonicalCombiningClass::AboveLeft), Some("AL"));
     /// ```
     #[inline]
-    pub fn get(self, property: T) -> Option<&'a str> {
-        self.map.get(property.to_u32())
-    }
+    pub fn get(self, property: T) -> Option<&'a str> { unreachable!() 
+
+}
 }
 
 impl PropertyNamesShortBorrowed<'_, Script> {
@@ -628,17 +628,17 @@ impl PropertyNamesShortBorrowed<'_, Script> {
     /// );
     /// ```
     #[inline]
-    pub fn get_locale_script(self, property: Script) -> Option<icu_locale_core::subtags::Script> {
-        let prop = usize::try_from(property.to_u32()).ok()?;
-        self.map.map.get(prop).and_then(|o| o.0)
-    }
+    pub fn get_locale_script(self, property: Script) -> Option<icu_locale_core::subtags::Script> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "compiled_data")]
 impl<T: NamedEnumeratedProperty> Default for PropertyNamesShortBorrowed<'static, T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: NamedEnumeratedProperty> PropertyNamesShortBorrowed<'static, T> {
@@ -661,11 +661,11 @@ impl<T: NamedEnumeratedProperty> PropertyNamesShortBorrowed<'static, T> {
     ///
     /// This is currently not `const` unlike other `static_to_owned()` functions since it needs
     /// const traits to do that safely
-    pub fn static_to_owned(self) -> PropertyNamesShort<T> {
-        PropertyNamesShort {
-            map: DataPayload::from_static_ref(T::nep_short_identity_static(self.map)),
-        }
-    }
+    pub fn static_to_owned(self) -> PropertyNamesShort<T> { unreachable!() 
+
+
+
+}
 }
 
 /// A property whose value names can be parsed from strings.
@@ -684,25 +684,25 @@ pub trait PropertyEnumToValueNameLookup {
 }
 
 impl PropertyEnumToValueNameLookup for PropertyEnumToValueNameLinearMap<'_> {
-    fn get(&self, prop: u32) -> Option<&str> {
-        self.map.get(usize::try_from(prop).ok()?)
-    }
+    fn get(&self, prop: u32) -> Option<&str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl PropertyEnumToValueNameLookup for PropertyEnumToValueNameSparseMap<'_> {
-    fn get(&self, prop: u32) -> Option<&str> {
-        self.map.get(&u16::try_from(prop).ok()?)
-    }
+    fn get(&self, prop: u32) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl PropertyEnumToValueNameLookup for PropertyScriptToIcuScriptMap<'_> {
-    fn get(&self, prop: u32) -> Option<&str> {
-        self.map
-            .get_ule_ref(usize::try_from(prop).ok()?)
-            .and_then(|no| no.as_ref())
-            .map(|s| s.as_str())
-    }
+    fn get(&self, prop: u32) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A property whose value names can be represented as strings.
@@ -753,30 +753,30 @@ pub trait NamedEnumeratedProperty: ParseableEnumeratedProperty {
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn try_from_str(s: &str) -> Option<Self> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    fn try_from_str(s: &str) -> Option<Self> { unreachable!() 
+
+}
     #[cfg(feature = "compiled_data")]
     #[doc(hidden)]
-    fn try_from_utf8(s: &[u8]) -> Option<Self> {
-        PropertyParser::new().get_loose_utf8(s)
-    }
+    fn try_from_utf8(s: &[u8]) -> Option<Self> { unreachable!() 
+
+}
     /// Convenience method for `PropertyNamesLong::new().get(*self).unwrap()`
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn long_name(&self) -> &'static str {
-        PropertyNamesLong::new().get(*self).unwrap_or("unreachable")
-    }
+    fn long_name(&self) -> &'static str { unreachable!() 
+
+}
     /// Convenience method for `PropertyNamesShort::new().get(*self).unwrap()`
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn short_name(&self) -> &'static str {
-        PropertyNamesShort::new()
-            .get(*self)
-            .unwrap_or("unreachable")
-    }
+    fn short_name(&self) -> &'static str { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! impl_value_getter {

@@ -67,12 +67,12 @@ impl<K, V> BucketArray<K, V> {
 
 #[cfg(feature = "unstable-debug-counters")]
 impl<K, V> Drop for BucketArray<K, V> {
-    fn drop(&mut self) {
-        use debug_counters::InternalGlobalDebugCounters as Counters;
+    fn drop(&mut self) { unreachable!() 
 
-        let size = (self.buckets.len() * std::mem::size_of::<Atomic<Bucket<K, V>>>()) as u64;
-        Counters::bucket_array_dropped(size);
-    }
+
+
+
+}
 }
 
 impl<'g, K: 'g + Eq, V: 'g> BucketArray<K, V> {
@@ -334,25 +334,25 @@ impl<'g, K: 'g + Eq, V: 'g> BucketArray<K, V> {
     ) -> Result<Vec<T>, RelocatedError>
     where
         F: FnMut(&K) -> T,
-    {
-        let mut keys = Vec::new();
+    { unreachable!() 
 
-        for bucket in self.buckets.iter() {
-            let bucket_ptr = bucket.load_consume(guard);
 
-            if is_sentinel(bucket_ptr) {
-                return Err(RelocatedError);
-            }
 
-            if let Some(bucket_ref) = unsafe { bucket_ptr.as_ref() } {
-                if !is_tombstone(bucket_ptr) {
-                    keys.push(with_key(&bucket_ref.key));
-                }
-            }
-        }
 
-        Ok(keys)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct Probe<'b, 'g, K: 'g, V: 'g> {
@@ -560,9 +560,9 @@ impl<K, V> Bucket<K, V> {
 
 #[cfg(feature = "unstable-debug-counters")]
 impl<K, V> Drop for Bucket<K, V> {
-    fn drop(&mut self) {
-        debug_counters::InternalGlobalDebugCounters::bucket_dropped();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Eq, PartialEq)]

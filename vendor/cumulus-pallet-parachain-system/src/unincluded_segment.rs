@@ -53,30 +53,30 @@ impl OutboundBandwidthLimits {
 	/// from the host configuration.
 	///
 	/// These will be the total bandwidth limits across the entire unincluded segment.
-	pub fn from_relay_chain_state(messaging_state: &MessagingStateSnapshot) -> Self {
-		let RelayDispatchQueueRemainingCapacity { remaining_count, remaining_size } =
-			messaging_state.relay_dispatch_queue_remaining_capacity;
+	pub fn from_relay_chain_state(messaging_state: &MessagingStateSnapshot) -> Self { unreachable!() 
 
-		let hrmp_outgoing = messaging_state
-			.egress_channels
-			.iter()
-			.map(|(id, channel)| {
-				(
-					*id,
-					HrmpOutboundLimits {
-						bytes_remaining: channel.max_total_size.saturating_sub(channel.total_size),
-						messages_remaining: channel.max_capacity.saturating_sub(channel.msg_count),
-					},
-				)
-			})
-			.collect();
 
-		Self {
-			ump_messages_remaining: remaining_count,
-			ump_bytes_remaining: remaining_size,
-			hrmp_outgoing,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The error type for updating bandwidth used by a segment.
@@ -138,9 +138,9 @@ pub struct HrmpChannelUpdate {
 
 impl HrmpChannelUpdate {
 	/// Returns `true` if the update is empty, `false` otherwise.
-	fn is_empty(&self) -> bool {
-		self.msg_count == 0 && self.total_bytes == 0
-	}
+	fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Tries to append another update, respecting given bandwidth limits.
 	fn append(
@@ -148,39 +148,39 @@ impl HrmpChannelUpdate {
 		other: &Self,
 		recipient: ParaId,
 		limits: &OutboundBandwidthLimits,
-	) -> Result<Self, BandwidthUpdateError> {
-		let limits = limits
-			.hrmp_outgoing
-			.get(&recipient)
-			.expect("limit for declared hrmp channel must be present; qed");
+	) -> Result<Self, BandwidthUpdateError> { unreachable!() 
 
-		let mut new = *self;
 
-		new.msg_count = new.msg_count.saturating_add(other.msg_count);
-		if new.msg_count > limits.messages_remaining {
-			return Err(BandwidthUpdateError::HrmpMessagesOverflow {
-				recipient,
-				messages_remaining: limits.messages_remaining,
-				messages_submitted: new.msg_count,
-			});
-		}
-		new.total_bytes = new.total_bytes.saturating_add(other.total_bytes);
-		if new.total_bytes > limits.bytes_remaining {
-			return Err(BandwidthUpdateError::HrmpBytesOverflow {
-				recipient,
-				bytes_remaining: limits.bytes_remaining,
-				bytes_submitted: new.total_bytes,
-			});
-		}
 
-		Ok(new)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Subtracts previously added channel update.
-	fn subtract(&mut self, other: &Self) {
-		self.msg_count -= other.msg_count;
-		self.total_bytes -= other.total_bytes;
-	}
+	fn subtract(&mut self, other: &Self) { unreachable!() 
+
+
+}
 }
 
 /// Bandwidth used by a parachain block(s).
@@ -203,47 +203,47 @@ impl UsedBandwidth {
 		&self,
 		other: &Self,
 		limits: &OutboundBandwidthLimits,
-	) -> Result<Self, BandwidthUpdateError> {
-		let mut new = self.clone();
+	) -> Result<Self, BandwidthUpdateError> { unreachable!() 
 
-		new.ump_msg_count = new.ump_msg_count.saturating_add(other.ump_msg_count);
-		if new.ump_msg_count > limits.ump_messages_remaining {
-			return Err(BandwidthUpdateError::UmpMessagesOverflow {
-				messages_remaining: limits.ump_messages_remaining,
-				messages_submitted: new.ump_msg_count,
-			});
-		}
-		new.ump_total_bytes = new.ump_total_bytes.saturating_add(other.ump_total_bytes);
-		if new.ump_total_bytes > limits.ump_bytes_remaining {
-			return Err(BandwidthUpdateError::UmpBytesOverflow {
-				bytes_remaining: limits.ump_bytes_remaining,
-				bytes_submitted: new.ump_total_bytes,
-			});
-		}
 
-		for (id, channel) in other.hrmp_outgoing.iter() {
-			let current = new.hrmp_outgoing.entry(*id).or_default();
-			*current = current.append(channel, *id, limits)?;
-		}
 
-		Ok(new)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Subtracts previously added bandwidth update.
-	fn subtract(&mut self, other: &Self) {
-		self.ump_msg_count -= other.ump_msg_count;
-		self.ump_total_bytes -= other.ump_total_bytes;
+	fn subtract(&mut self, other: &Self) { unreachable!() 
 
-		for (id, channel) in other.hrmp_outgoing.iter() {
-			let entry = self
-				.hrmp_outgoing
-				.get_mut(id)
-				.expect("entry's been inserted earlier with `append`; qed");
-			entry.subtract(channel);
-		}
 
-		self.hrmp_outgoing.retain(|_, channel| !channel.is_empty());
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Ancestor of the block being currently executed, not yet included
@@ -264,24 +264,24 @@ impl<H> Ancestor<H> {
 	pub fn new_unchecked(
 		used_bandwidth: UsedBandwidth,
 		consumed_go_ahead_signal: Option<relay_chain::UpgradeGoAhead>,
-	) -> Self {
-		Self { used_bandwidth, para_head_hash: None, consumed_go_ahead_signal }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Returns [`UsedBandwidth`] of this block.
-	pub fn used_bandwidth(&self) -> &UsedBandwidth {
-		&self.used_bandwidth
-	}
+	pub fn used_bandwidth(&self) -> &UsedBandwidth { unreachable!() 
+
+}
 
 	/// Returns hashed [output head data](`relay_chain::HeadData`) of this block.
-	pub fn para_head_hash(&self) -> Option<&H> {
-		self.para_head_hash.as_ref()
-	}
+	pub fn para_head_hash(&self) -> Option<&H> { unreachable!() 
+
+}
 
 	/// Set para head hash of this block.
-	pub fn replace_para_head_hash(&mut self, para_head_hash: H) {
-		self.para_head_hash.replace(para_head_hash);
-	}
+	pub fn replace_para_head_hash(&mut self, para_head_hash: H) { unreachable!() 
+
+}
 }
 
 /// An update to the HRMP watermark. This is always a relay-chain block number,
@@ -302,14 +302,14 @@ impl HrmpWatermarkUpdate {
 	pub fn new(
 		watermark: relay_chain::BlockNumber,
 		relay_parent_number: relay_chain::BlockNumber,
-	) -> Self {
-		// Hard constrain the watermark to the relay-parent number.
-		if watermark >= relay_parent_number {
-			HrmpWatermarkUpdate::Head(relay_parent_number)
-		} else {
-			HrmpWatermarkUpdate::Trunk(watermark)
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Struct that keeps track of bandwidth used by the unincluded part of the chain
@@ -337,64 +337,64 @@ impl<H> SegmentTracker<H> {
 		block: &Ancestor<H>,
 		new_watermark: HrmpWatermarkUpdate,
 		limits: &OutboundBandwidthLimits,
-	) -> Result<(), BandwidthUpdateError> {
-		if self.consumed_go_ahead_signal.is_some() && block.consumed_go_ahead_signal.is_some() {
-			return Err(BandwidthUpdateError::UpgradeGoAheadAlreadyProcessed);
-		}
-		if let Some(watermark) = self.hrmp_watermark.as_ref() {
-			if let HrmpWatermarkUpdate::Trunk(new) = new_watermark {
-				if &new < watermark {
-					return Err(BandwidthUpdateError::InvalidHrmpWatermark {
-						submitted: new,
-						latest: *watermark,
-					});
-				}
-			}
-		}
+	) -> Result<(), BandwidthUpdateError> { unreachable!() 
 
-		self.used_bandwidth = self.used_bandwidth.append(block.used_bandwidth(), limits)?;
 
-		if let Some(consumed) = block.consumed_go_ahead_signal.as_ref() {
-			self.consumed_go_ahead_signal.replace(*consumed);
-		}
-		self.hrmp_watermark.replace(match new_watermark {
-			HrmpWatermarkUpdate::Trunk(w) | HrmpWatermarkUpdate::Head(w) => w,
-		});
 
-		Ok(())
-	}
 
-	/// Removes previously added block from the tracker.
-	pub fn subtract(&mut self, block: &Ancestor<H>) {
-		self.used_bandwidth.subtract(block.used_bandwidth());
-		if let Some(consumed) = block.consumed_go_ahead_signal.as_ref() {
-			// This is the same signal stored in the tracker.
-			let signal_in_segment = self.consumed_go_ahead_signal.take();
-			assert_eq!(signal_in_segment, Some(*consumed));
-		}
-		// Watermark doesn't need to be updated since the is always dropped
-		// from the tail of the segment.
-	}
 
-	/// Return a reference to the used bandwidth across the entire segment.
-	pub fn used_bandwidth(&self) -> &UsedBandwidth {
-		&self.used_bandwidth
-	}
 
-	/// Return go ahead signal consumed by some ancestor in a segment, if any.
-	pub fn consumed_go_ahead_signal(&self) -> Option<relay_chain::UpgradeGoAhead> {
-		self.consumed_go_ahead_signal
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn size_after_included<H: PartialEq>(included_hash: H, segment: &[Ancestor<H>]) -> u32 {
-	let pivot = segment
-		.iter()
-		.position(|ancestor| ancestor.para_head_hash() == Some(&included_hash))
-		.map(|p| p + 1)
-		.unwrap_or(0);
+	/// Removes previously added block from the tracker.
+	pub fn subtract(&mut self, block: &Ancestor<H>) { unreachable!() 
 
-	(segment.len() - pivot) as u32
+
+
+
+
+
+
+
+}
+
+	/// Return a reference to the used bandwidth across the entire segment.
+	pub fn used_bandwidth(&self) -> &UsedBandwidth { unreachable!() 
+
+}
+
+	/// Return go ahead signal consumed by some ancestor in a segment, if any.
+	pub fn consumed_go_ahead_signal(&self) -> Option<relay_chain::UpgradeGoAhead> { unreachable!() 
+
+}
+}
+
+pub(crate) fn size_after_included<H: PartialEq>(included_hash: H, segment: &[Ancestor<H>]) -> u32 { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -24,9 +24,9 @@ impl Serialize for u64 {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_unsigned_integer(*self)
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl Serialize for u32 {
     fn serialize<'a, W: Write + Sized>(
@@ -48,49 +48,49 @@ impl Serialize for u8 {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_unsigned_integer((*self) as u64)
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl Serialize for bool {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_special(Special::Bool(*self))
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl Serialize for f32 {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_special(Special::Float((*self) as f64))
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl Serialize for f64 {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_special(Special::Float(*self))
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl Serialize for String {
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        serializer.write_text(self)
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl<'a> Serialize for &'a [u8] {
     fn serialize<'b, W: Write + Sized>(
         &self,
         serializer: &'b mut Serializer<W>,
-    ) -> Result<&'b mut Serializer<W>> {
-        serializer.write_bytes(self)
-    }
+    ) -> Result<&'b mut Serializer<W>> { unreachable!() 
+
+}
 }
 impl<'a, A, B> Serialize for (&'a A, &'a B)
 where
@@ -100,12 +100,12 @@ where
     fn serialize<'b, W: Write + Sized>(
         &self,
         serializer: &'b mut Serializer<W>,
-    ) -> Result<&'b mut Serializer<W>> {
-        serializer
-            .write_array(Len::Len(2))?
-            .serialize(self.0)?
-            .serialize(self.1)
-    }
+    ) -> Result<&'b mut Serializer<W>> { unreachable!() 
+
+
+
+
+}
 }
 impl<'a, A, B, C> Serialize for (&'a A, &'a B, &'a C)
 where
@@ -132,12 +132,12 @@ where
     fn serialize<'a, W: Write + Sized>(
         &self,
         serializer: &'a mut Serializer<W>,
-    ) -> Result<&'a mut Serializer<W>> {
-        match self {
-            None => serializer.write_array(Len::Len(0)),
-            Some(x) => serializer.write_array(Len::Len(1))?.serialize(x),
-        }
-    }
+    ) -> Result<&'a mut Serializer<W>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// helper function to serialise a map of fixed size.
@@ -153,13 +153,13 @@ where
     V: 'a + Serialize,
     C: Iterator<Item = (&'a K, &'a V)> + ExactSizeIterator,
     W: Write + Sized,
-{
-    serializer.write_map(Len::Len(data.len() as u64))?;
-    for element in data {
-        Serialize::serialize(element.0, serializer)?;
-        Serialize::serialize(element.1, serializer)?;
-    }
-    Ok(serializer)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// helper function to serialise a collection of T as a fixed number of element
@@ -174,12 +174,12 @@ where
     T: 'a + Serialize,
     C: Iterator<Item = &'a T> + ExactSizeIterator,
     W: Write + Sized,
-{
-    serializer.write_array(Len::Len(data.len() as u64))?;
-    for element in data {
-        Serialize::serialize(element, serializer)?;
-    }
-    Ok(serializer)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// helper function to serialise a map of indefinite number of elements.
@@ -193,13 +193,13 @@ where
     V: 'a + Serialize,
     C: Iterator<Item = (&'a K, &'a V)>,
     W: Write + Sized,
-{
-    serializer.write_map(Len::Indefinite)?;
-    for element in data {
-        Serialize::serialize(element.0, serializer)?;
-        Serialize::serialize(element.1, serializer)?;
-    }
-    serializer.write_special(Special::Break)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// helper function to serialise a collection of T as a indefinite number of element
@@ -212,12 +212,12 @@ where
     T: 'a + Serialize,
     C: Iterator<Item = &'a T>,
     W: Write + Sized,
-{
-    serializer.write_array(Len::Indefinite)?;
-    for element in data {
-        Serialize::serialize(element, serializer)?;
-    }
-    serializer.write_special(Special::Break)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// helper function to serialise cbor in cbor
@@ -243,10 +243,10 @@ pub fn serialize_cbor_in_cbor<T, W>(
 where
     T: Serialize,
     W: Write + Sized,
-{
-    let mut se = Serializer::new_vec();
-    data.serialize(&mut se)?;
-    serializer.write_bytes(&se.finalize())
+{ unreachable!() 
+
+
+
 }
 
 // use a default capacity when allocating the Serializer to avoid small reallocation
@@ -420,9 +420,9 @@ impl<W: Write + Sized> Serializer<W> {
     /// serialise the given unsigned integer using a specific encoding
     ///
     /// see `write_unsigned_integer` and `Sz`
-    pub fn write_unsigned_integer_sz(&mut self, value: u64, sz: Sz) -> Result<&mut Self> {
-        self.write_type_definite(Type::UnsignedInteger, value, Some(sz))
-    }
+    pub fn write_unsigned_integer_sz(&mut self, value: u64, sz: Sz) -> Result<&mut Self> { unreachable!() 
+
+}
 
     /// write a negative integer
     ///
@@ -447,13 +447,13 @@ impl<W: Write + Sized> Serializer<W> {
     /// see `write_negative_integer` and `Sz`
     ///
     /// `value` must be within -1 and -u64::MAX -1 to fit into CBOR nint
-    pub fn write_negative_integer_sz(&mut self, value: i128, sz: Sz) -> Result<&mut Self> {
-        use std::convert::TryInto;
-        let value_u64 = (-value - 1)
-            .try_into()
-            .map_err(|_| Error::InvalidNint(value))?;
-        self.write_type_definite(Type::NegativeInteger, value_u64, Some(sz))
-    }
+    pub fn write_negative_integer_sz(&mut self, value: i128, sz: Sz) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// write the given object as bytes
     ///
@@ -483,33 +483,33 @@ impl<W: Write + Sized> Serializer<W> {
         &mut self,
         bytes: B,
         sz: StringLenSz,
-    ) -> Result<&mut Self> {
-        let bytes = bytes.as_ref();
-        match sz {
-            StringLenSz::Len(sz) => self
-                .write_type_definite(Type::Bytes, bytes.len() as u64, Some(sz))
-                .and_then(|s| {
-                    s.0.write_all(bytes)?;
-                    Ok(s)
-                }),
-            StringLenSz::Indefinite(lens) => {
-                let sz_sum = lens.iter().fold(0, |sum, len| sum + len.0);
-                if sz_sum != bytes.len() as u64 {
-                    return Err(Error::InvalidIndefiniteString);
-                }
-                self.write_u8(Type::Bytes.to_byte(0x1f))?;
-                let mut start = 0;
-                for (len, sz) in lens {
-                    let end = start + len as usize;
-                    let chunk = &bytes[start..end];
-                    self.write_bytes_sz(chunk, StringLenSz::Len(sz))?;
-                    start = end;
-                }
-                self.write_u8(Type::Special.to_byte(0x1f))?;
-                Ok(self)
-            }
-        }
-    }
+    ) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// write the given object as text
     ///
@@ -535,35 +535,35 @@ impl<W: Write + Sized> Serializer<W> {
     /// write the given object as text using a specific string encoding
     ///
     /// see `write_text` and `StringLenSz`
-    pub fn write_text_sz<S: AsRef<str>>(&mut self, text: S, sz: StringLenSz) -> Result<&mut Self> {
-        let bytes = text.as_ref().as_bytes();
-        match sz {
-            StringLenSz::Len(sz) => self
-                .write_type_definite(Type::Text, bytes.len() as u64, Some(sz))
-                .and_then(|s| {
-                    s.0.write_all(bytes)?;
-                    Ok(s)
-                }),
-            StringLenSz::Indefinite(lens) => {
-                let sz_sum = lens.iter().fold(0, |sum, len| sum + len.0);
-                if sz_sum != bytes.len() as u64 {
-                    return Err(Error::InvalidIndefiniteString);
-                }
-                self.write_u8(Type::Text.to_byte(0x1f))?;
-                let mut start = 0;
-                for (len, sz) in lens {
-                    let end = start + len as usize;
-                    let chunk = &bytes[start..end];
-                    let chunk_str = String::from_utf8(chunk.to_vec())
-                        .map_err(|_| Error::InvalidLenPassed(sz))?;
-                    self.write_text_sz(chunk_str, StringLenSz::Len(sz))?;
-                    start = end;
-                }
-                self.write_u8(Type::Special.to_byte(0x1f))?;
-                Ok(self)
-            }
-        }
-    }
+    pub fn write_text_sz<S: AsRef<str>>(&mut self, text: S, sz: StringLenSz) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// start to write an array
     ///
@@ -614,12 +614,12 @@ impl<W: Write + Sized> Serializer<W> {
     /// start to write an array using a specific length encoding
     ///
     /// see `write_array` and `LenSz`
-    pub fn write_array_sz(&mut self, len: LenSz) -> Result<&mut Self> {
-        match len {
-            LenSz::Indefinite => self.write_u8(Type::Array.to_byte(0x1f)),
-            LenSz::Len(len, sz) => self.write_type_definite(Type::Array, len, Some(sz)),
-        }
-    }
+    pub fn write_array_sz(&mut self, len: LenSz) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+}
 
     /// start to write a map
     ///
@@ -678,12 +678,12 @@ impl<W: Write + Sized> Serializer<W> {
     /// start to write a map using a specific length encoding
     ///
     /// see `write_map` and `LenSz`
-    pub fn write_map_sz(&mut self, len: LenSz) -> Result<&mut Self> {
-        match len {
-            LenSz::Indefinite => self.write_u8(Type::Map.to_byte(0x1f)),
-            LenSz::Len(len, sz) => self.write_type_definite(Type::Map, len, Some(sz)),
-        }
-    }
+    pub fn write_map_sz(&mut self, len: LenSz) -> Result<&mut Self> { unreachable!() 
+
+
+
+
+}
 
     /// write a tag
     ///
@@ -711,15 +711,15 @@ impl<W: Write + Sized> Serializer<W> {
     /// write a tag using a specific encoding
     ///
     /// see `write_tag` and `Sz`
-    pub fn write_tag_sz(&mut self, tag: u64, sz: Sz) -> Result<&mut Self> {
-        self.write_type_definite(Type::Tag, tag, Some(sz))
-    }
+    pub fn write_tag_sz(&mut self, tag: u64, sz: Sz) -> Result<&mut Self> { unreachable!() 
+
+}
 
     /// Write a tag that indicates that the following list is a finite
     /// set. See https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml.
-    pub fn write_set_tag(&mut self) -> Result<&mut Self> {
-        self.write_type_definite(Type::Tag, 258, None)
-    }
+    pub fn write_set_tag(&mut self) -> Result<&mut Self> { unreachable!() 
+
+}
 
     /// write a special value in cbor
     ///

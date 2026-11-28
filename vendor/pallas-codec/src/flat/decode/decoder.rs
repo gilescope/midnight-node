@@ -37,9 +37,9 @@ impl<'b> Decoder<'b> {
     /// so on. If the most significant bit was instead 0 we stop decoding
     /// any more bits. Finally we use zigzag to convert the unsigned integer
     /// back to a signed integer.
-    pub fn integer(&mut self) -> Result<isize, Error> {
-        Ok(self.word()?.zigzag())
-    }
+    pub fn integer(&mut self) -> Result<isize, Error> { unreachable!() 
+
+}
 
     /// Decode an integer of an arbitrary size..
     ///
@@ -71,9 +71,9 @@ impl<'b> Decoder<'b> {
     /// Decode a byte from the buffer.
     /// This byte alignment agnostic.
     /// We use the next 8 bits in the buffer and return the resulting byte.
-    pub fn u8(&mut self) -> Result<u8, Error> {
-        self.bits8(8)
-    }
+    pub fn u8(&mut self) -> Result<u8, Error> { unreachable!() 
+
+}
 
     /// Decode a byte array.
     /// Decodes a filler to byte align the buffer,
@@ -97,20 +97,20 @@ impl<'b> Decoder<'b> {
     /// filling in the next 7 least significant bits of the unsigned integer and
     /// so on. If the most significant bit was instead 0 we stop decoding
     /// any more bits.
-    pub fn char(&mut self) -> Result<char, Error> {
-        let character = self.word()? as u32;
+    pub fn char(&mut self) -> Result<char, Error> { unreachable!() 
 
-        char::from_u32(character).ok_or(Error::DecodeChar(character))
-    }
+
+
+}
 
     // TODO: Do we need this?
-    pub fn string(&mut self) -> Result<String, Error> {
-        let mut s = String::new();
-        while self.bit()? {
-            s += &self.char()?.to_string();
-        }
-        Ok(s)
-    }
+    pub fn string(&mut self) -> Result<String, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Decode a string.
     /// Convert to byte array and then use byte array decoding.

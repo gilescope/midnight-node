@@ -35,9 +35,9 @@ impl<T, M: Copy> Constant<T, M> {
 impl<T, M: Copy + PartialOrd> Load for Constant<T, M> {
     type Metric = M;
 
-    fn load(&self) -> M {
-        self.load
-    }
+    fn load(&self) -> M { unreachable!() 
+
+}
 }
 
 impl<S, M, Request> Service<Request> for Constant<S, M>
@@ -49,13 +49,13 @@ where
     type Error = S::Error;
     type Future = S::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request) -> Self::Future {
-        self.inner.call(req)
-    }
+}
+
+    fn call(&mut self, req: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// Proxies [`Discover`] such that all changes are wrapped with a constant load.
@@ -64,16 +64,16 @@ impl<D: Discover + Unpin, M: Copy> Stream for Constant<D, M> {
     type Item = Result<Change<D::Key, Constant<D::Service, M>>, D::Error>;
 
     /// Yields the next discovery change set.
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        use self::Change::*;
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        let this = self.project();
-        let change = match ready!(Pin::new(this.inner).poll_discover(cx)).transpose()? {
-            None => return Poll::Ready(None),
-            Some(Insert(k, svc)) => Insert(k, Constant::new(svc, *this.load)),
-            Some(Remove(k)) => Remove(k),
-        };
 
-        Poll::Ready(Some(Ok(change)))
-    }
+
+
+
+
+
+
+
+
+}
 }

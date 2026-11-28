@@ -21,14 +21,14 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
         ncols: C,
         rstride: RStride,
         cstride: CStride,
-    ) -> Self {
-        let data = ViewStorage::from_raw_parts(
-            data.as_ptr().add(start),
-            (nrows, ncols),
-            (rstride, cstride),
-        );
-        Self::from_data(data)
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a matrix view from an array and with dimensions and strides specified by generic types instances.
     ///
@@ -41,20 +41,20 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
         ncols: C,
         rstride: RStride,
         cstride: CStride,
-    ) -> Self {
-        // NOTE: The assertion implements the following formula, but without subtractions to avoid
-        // underflow panics:
-        //      len >= (ncols - 1) * cstride + (nrows - 1) * rstride + 1
-        assert!(
-            data.len() + cstride.value() + rstride.value()
-                >= ncols.value() * cstride.value() + nrows.value() * rstride.value() + 1,
-            "Matrix view: input data buffer too small."
-        );
+    ) -> Self { unreachable!() 
 
-        unsafe {
-            Self::from_slice_with_strides_generic_unchecked(data, 0, nrows, ncols, rstride, cstride)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim> MatrixView<'a, T, R, C> {
@@ -69,20 +69,20 @@ impl<'a, T: Scalar, R: Dim, C: Dim> MatrixView<'a, T, R, C> {
         start: usize,
         nrows: R,
         ncols: C,
-    ) -> Self {
-        Self::from_slice_with_strides_generic_unchecked(
-            data, start, nrows, ncols, Const::<1>, nrows,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a matrix view from an array and with dimensions and strides specified by generic types instances.
     ///
     /// Panics if the input data array dose not contain enough elements.
     /// The generic types `R` and `C` can either be type-level integers or integers wrapped with `Dyn()`.
     #[inline]
-    pub fn from_slice_generic(data: &'a [T], nrows: R, ncols: C) -> Self {
-        Self::from_slice_with_strides_generic(data, nrows, ncols, Const::<1>, nrows)
-    }
+    pub fn from_slice_generic(data: &'a [T], nrows: R, ncols: C) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_constructors(
@@ -166,14 +166,14 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
         ncols: C,
         rstride: RStride,
         cstride: CStride,
-    ) -> Self {
-        let data = ViewStorageMut::from_raw_parts(
-            data.as_mut_ptr().add(start),
-            (nrows, ncols),
-            (rstride, cstride),
-        );
-        Self::from_data(data)
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a mutable matrix view from an array and with dimensions and strides specified by generic types instances.
     ///
@@ -186,42 +186,42 @@ impl<'a, T: Scalar, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
         ncols: C,
         rstride: RStride,
         cstride: CStride,
-    ) -> Self {
-        // NOTE: The assertion implements the following formula, but without subtractions to avoid
-        // underflow panics:
-        //      len >= (ncols - 1) * cstride + (nrows - 1) * rstride + 1
-        assert!(
-            data.len() + cstride.value() + rstride.value()
-                >= ncols.value() * cstride.value() + nrows.value() * rstride.value() + 1,
-            "Matrix view: input data buffer too small."
-        );
+    ) -> Self { unreachable!() 
 
-        assert!(
-            {
-                let nrows = nrows.value();
-                let ncols = ncols.value();
-                let rstride = rstride.value();
-                let cstride = cstride.value();
 
-                nrows * ncols <= 1
-                    || match (rstride, cstride) {
-                        (0, 0) => false,      // otherwise: matrix[(0, 0)] == index[(nrows - 1, ncols - 1)],
-                        (0, _) => nrows <= 1, // otherwise: matrix[(0, 0)] == index[(nrows - 1, 0)],
-                        (_, 0) => ncols <= 1, // otherwise: matrix[(0, 0)] == index[(0, ncols - 1)],
-                        (_, _) => {
-                            // otherwise: matrix[(0, numer)] == index[(denom, 0)]
-                            let ratio = Ratio::new(rstride, cstride);
-                            nrows <= *ratio.denom() || ncols <= *ratio.numer()
-                        }
-                    }
-            },
-            "Matrix view: dimensions and strides result in aliased indices."
-        );
 
-        unsafe {
-            Self::from_slice_with_strides_generic_unchecked(data, 0, nrows, ncols, rstride, cstride)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim> MatrixViewMut<'a, T, R, C> {
@@ -236,20 +236,20 @@ impl<'a, T: Scalar, R: Dim, C: Dim> MatrixViewMut<'a, T, R, C> {
         start: usize,
         nrows: R,
         ncols: C,
-    ) -> Self {
-        Self::from_slice_with_strides_generic_unchecked(
-            data, start, nrows, ncols, Const::<1>, nrows,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a mutable matrix view from an array and with dimensions and strides specified by generic types instances.
     ///
     /// Panics if the input data array dose not contain enough elements.
     /// The generic types `R` and `C` can either be type-level integers or integers wrapped with `Dyn()`.
     #[inline]
-    pub fn from_slice_generic(data: &'a mut [T], nrows: R, ncols: C) -> Self {
-        Self::from_slice_with_strides_generic(data, nrows, ncols, Const::<1>, nrows)
-    }
+    pub fn from_slice_generic(data: &'a mut [T], nrows: R, ncols: C) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_constructors_mut(

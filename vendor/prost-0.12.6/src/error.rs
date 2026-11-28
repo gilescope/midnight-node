@@ -76,9 +76,9 @@ impl std::error::Error for DecodeError {}
 
 #[cfg(feature = "std")]
 impl From<DecodeError> for std::io::Error {
-    fn from(error: DecodeError) -> std::io::Error {
-        std::io::Error::new(std::io::ErrorKind::InvalidData, error)
-    }
+    fn from(error: DecodeError) -> std::io::Error { unreachable!() 
+
+}
 }
 
 /// A Protobuf message encoding error.
@@ -102,14 +102,14 @@ impl EncodeError {
     }
 
     /// Returns the required buffer capacity to encode the message.
-    pub fn required_capacity(&self) -> usize {
-        self.required
-    }
+    pub fn required_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the remaining length in the provided buffer at the time of encoding.
-    pub fn remaining(&self) -> usize {
-        self.remaining
-    }
+    pub fn remaining(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EncodeError {
@@ -127,7 +127,7 @@ impl std::error::Error for EncodeError {}
 
 #[cfg(feature = "std")]
 impl From<EncodeError> for std::io::Error {
-    fn from(error: EncodeError) -> std::io::Error {
-        std::io::Error::new(std::io::ErrorKind::InvalidInput, error)
-    }
+    fn from(error: EncodeError) -> std::io::Error { unreachable!() 
+
+}
 }

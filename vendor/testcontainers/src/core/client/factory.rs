@@ -36,6 +36,6 @@ impl Client {
 /// It can be useful in scenarios where you need to interact with the Docker API directly using an already configured client.
 ///
 /// This method returns a lazily-created client, reusing an existing one if available.
-pub async fn docker_client_instance() -> Result<bollard::Docker, ClientError> {
-    Client::lazy_client().await.map(|c| c.bollard.clone())
+pub async fn docker_client_instance() -> Result<bollard::Docker, ClientError> { unreachable!() 
+
 }

@@ -101,58 +101,58 @@ impl Parse for CfgAttr {
 }
 
 /// Determine if there is a `#[derive(JsonSchema)]` on this struct.
-pub(crate) fn has_derive_jsonschema(input: TokenStream) -> syn::Result<SchemaFieldConfig> {
-    fn parse_derive_args(input: ParseStream<'_>) -> syn::Result<Punctuated<Path, Token![,]>> {
-        Punctuated::parse_terminated_with(input, Path::parse_mod_style)
-    }
+pub(crate) fn has_derive_jsonschema(input: TokenStream) -> syn::Result<SchemaFieldConfig> { unreachable!() 
 
-    fn eval_metas<'a>(metas: impl IntoIterator<Item = &'a Meta>) -> syn::Result<SchemaFieldConfig> {
-        metas
-            .into_iter()
-            .map(eval_meta)
-            .try_fold(
-                SchemaFieldConfig::False,
-                |state, result| Ok(state | result?),
-            )
-    }
 
-    fn eval_meta(meta: &Meta) -> syn::Result<SchemaFieldConfig> {
-        match meta.path() {
-            path if path.is_ident("cfg_attr") => {
-                let CfgAttr {
-                    condition, metas, ..
-                } = meta.require_list()?.parse_args()?;
 
-                Ok(eval_metas(&metas)? & SchemaFieldConfig::Lazy(condition.into()))
-            }
-            path if path.is_ident("derive") => {
-                let config = if meta
-                    .require_list()?
-                    .parse_args_with(parse_derive_args)?
-                    .into_iter()
-                    .any(|Path { segments, .. }| {
-                        // This matches `JsonSchema`, `schemars::JsonSchema`
-                        //   as well as any other path ending with `JsonSchema`.
-                        // This will not match aliased `JsonSchema`s,
-                        //   but might match other `JsonSchema` not `schemars::JsonSchema`!
-                        match segments.last() {
-                            Some(PathSegment { ident, .. }) => ident == "JsonSchema",
-                            _ => false,
-                        }
-                    }) {
-                    SchemaFieldConfig::True
-                } else {
-                    LazyBool::default()
-                };
-                Ok(config)
-            }
-            _ => Ok(SchemaFieldConfig::False),
-        }
-    }
 
-    let DeriveInput { attrs, .. } = syn::parse(input)?;
-    let metas = attrs.iter().map(|Attribute { meta, .. }| meta);
-    eval_metas(metas)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Enum controlling when we should emit a `#[schemars]` field attribute.

@@ -42,64 +42,64 @@ pub struct Metrics {
 
 impl Metrics {
 	/// Sample the inherent data weight metric before filtering.
-	pub fn on_before_filter(&self, value: u64) {
-		self.inherent_data_weight.with_label_values(&["before-filter"]).inc_by(value);
-	}
+	pub fn on_before_filter(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Sample the inherent data weight metric after filtering.
-	pub fn on_after_filter(&self, value: u64) {
-		self.inherent_data_weight.with_label_values(&["after-filter"]).inc_by(value);
-	}
+	pub fn on_after_filter(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Increment the number of bitfields processed.
-	pub fn on_bitfields_processed(&self, value: u64) {
-		self.bitfields_processed.inc_by(value);
-	}
+	pub fn on_bitfields_processed(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Increment the number of parachain candidates included.
-	pub fn on_candidates_included(&self, value: u64) {
-		self.candidates_processed.with_label_values(&["included"]).inc_by(value);
-	}
+	pub fn on_candidates_included(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Increment the number of parachain candidates sanitized.
-	pub fn on_candidates_sanitized(&self, value: u64) {
-		self.candidates_processed.with_label_values(&["sanitized"]).inc_by(value);
-	}
+	pub fn on_candidates_sanitized(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Increment the total number of parachain candidates received in `process_inherent_data`.
-	pub fn on_candidates_processed_total(&self, value: u64) {
-		self.candidates_processed.with_label_values(&["total"]).inc_by(value);
-	}
+	pub fn on_candidates_processed_total(&self, value: u64) { unreachable!() 
+
+}
 
 	/// Sample the relay chain freeze events causing runtime to not process candidates in
 	/// `process_inherent_data`.
-	pub fn on_relay_chain_freeze(&self) {
-		self.dispute_sets_processed.with_label_values(&["frozen"]).inc();
-	}
+	pub fn on_relay_chain_freeze(&self) { unreachable!() 
+
+}
 
 	/// Increment the number of disputes that have concluded as invalid.
-	pub fn on_disputes_concluded_invalid(&self, value: u64) {
-		self.dispute_sets_processed
-			.with_label_values(&["concluded_invalid"])
-			.inc_by(value);
-	}
+	pub fn on_disputes_concluded_invalid(&self, value: u64) { unreachable!() 
+
+
+
+}
 
 	/// Increment the number of disputes imported.
-	pub fn on_disputes_imported(&self, value: u64) {
-		self.dispute_sets_processed.with_label_values(&["imported"]).inc_by(value);
-	}
+	pub fn on_disputes_imported(&self, value: u64) { unreachable!() 
 
-	pub fn on_valid_bitfield_signature(&self) {
-		self.bitfields_signature_checks.with_label_values(&["valid"]).inc_by(1);
-	}
+}
 
-	pub fn on_invalid_bitfield_signature(&self) {
-		self.bitfields_signature_checks.with_label_values(&["invalid"]).inc_by(1);
-	}
+	pub fn on_valid_bitfield_signature(&self) { unreachable!() 
 
-	pub fn on_signature_check_complete(&self, val: u128) {
-		self.signature_timings.observe(val);
-	}
+}
+
+	pub fn on_invalid_bitfield_signature(&self) { unreachable!() 
+
+}
+
+	pub fn on_signature_check_complete(&self, val: u128) { unreachable!() 
+
+}
 }
 
 pub const METRICS: Metrics = Metrics {

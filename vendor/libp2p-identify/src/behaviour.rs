@@ -171,18 +171,18 @@ impl Config {
 
     /// Configures the interval at which identification requests are
     /// sent to peers after the initial request.
-    pub fn with_interval(mut self, d: Duration) -> Self {
-        self.interval = d;
-        self
-    }
+    pub fn with_interval(mut self, d: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Configures whether new or expired listen addresses of the local
     /// node should trigger an active push of an identify message to all
     /// connected peers.
-    pub fn with_push_listen_addr_updates(mut self, b: bool) -> Self {
-        self.push_listen_addr_updates = b;
-        self
-    }
+    pub fn with_push_listen_addr_updates(mut self, b: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Configures the size of the LRU cache, caching addresses of discovered peers.
     pub fn with_cache_size(mut self, cache_size: usize) -> Self {
@@ -215,20 +215,20 @@ impl Behaviour {
     pub fn push<I>(&mut self, peers: I)
     where
         I: IntoIterator<Item = PeerId>,
-    {
-        for p in peers {
-            if !self.connected.contains_key(&p) {
-                tracing::debug!(peer=%p, "Not pushing to peer because we are not connected");
-                continue;
-            }
+    { unreachable!() 
 
-            self.events.push_back(ToSwarm::NotifyHandler {
-                peer_id: p,
-                handler: NotifyHandler::Any,
-                event: InEvent::Push,
-            });
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn on_connection_established(
         &mut self,
@@ -461,14 +461,14 @@ impl NetworkBehaviour for Behaviour {
         maybe_peer: Option<PeerId>,
         _addresses: &[Multiaddr],
         _effective_role: Endpoint,
-    ) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-        let peer = match maybe_peer {
-            None => return Ok(vec![]),
-            Some(peer) => peer,
-        };
+    ) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
 
-        Ok(self.discovered_peers.get(&peer))
-    }
+
+
+
+
+
+}
 
     fn on_swarm_event(&mut self, event: FromSwarm) {
         let listen_addr_changed = self.listen_addresses.on_swarm_event(&event);
@@ -579,14 +579,14 @@ pub enum Event {
 }
 
 impl Event {
-    pub fn connection_id(&self) -> ConnectionId {
-        match self {
-            Event::Received { connection_id, .. }
-            | Event::Sent { connection_id, .. }
-            | Event::Pushed { connection_id, .. }
-            | Event::Error { connection_id, .. } => *connection_id,
-        }
-    }
+    pub fn connection_id(&self) -> ConnectionId { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// If there is a given peer_id in the multiaddr, make sure it is the same as
@@ -610,13 +610,13 @@ impl PeerCache {
         Self(Some(PeerAddresses::new(size)))
     }
 
-    fn get(&mut self, peer: &PeerId) -> Vec<Multiaddr> {
-        if let Some(cache) = self.0.as_mut() {
-            cache.get(peer).collect()
-        } else {
-            Vec::new()
-        }
-    }
+    fn get(&mut self, peer: &PeerId) -> Vec<Multiaddr> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

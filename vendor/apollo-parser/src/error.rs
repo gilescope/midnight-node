@@ -42,22 +42,22 @@ pub(crate) enum ErrorData {
 }
 
 impl ErrorData {
-    pub fn len(&self) -> usize {
-        match self {
-            Self::Eof | Self::LimitExceeded => 0,
-            Self::Text(text) => text.len(),
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for ErrorData {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Eof => write!(f, "EOF"),
-            Self::LimitExceeded => Ok(()),
-            Self::Text(text) => write!(f, "{text}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(PartialEq, Eq, Clone, Hash, thiserror::Error)]
@@ -107,9 +107,9 @@ impl Error {
         matches!(&self.data, ErrorData::LimitExceeded)
     }
 
-    pub fn is_eof(&self) -> bool {
-        matches!(&self.data, ErrorData::Eof)
-    }
+    pub fn is_eof(&self) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn set_data(&mut self, data: String) {
         self.data = ErrorData::Text(data);
@@ -128,14 +128,14 @@ impl Error {
 }
 
 impl fmt::Debug for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let start = self.index;
-        let end = self.index + self.data.len();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        write!(
-            f,
-            "ERROR@{}:{} {:?} {}",
-            start, end, self.message, self.data
-        )
-    }
+
+
+
+
+
+
+
+}
 }

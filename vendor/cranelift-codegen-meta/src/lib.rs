@@ -29,9 +29,9 @@ pub fn isa_from_arch(arch: &str) -> Result<isa::Isa, String> {
 }
 
 /// Generates all the Rust source files used in Cranelift from the meta-language.
-pub fn generate_rust(isas: &[isa::Isa], out_dir: &std::path::Path) -> Result<(), error::Error> {
-    let shared_defs = shared::define();
-    generate_rust_for_shared_defs(&shared_defs, isas, out_dir)
+pub fn generate_rust(isas: &[isa::Isa], out_dir: &std::path::Path) -> Result<(), error::Error> { unreachable!() 
+
+
 }
 
 fn generate_rust_for_shared_defs(
@@ -75,9 +75,9 @@ fn generate_rust_for_shared_defs(
 }
 
 /// Generates all the ISLE source files used in Cranelift from the meta-language.
-pub fn generate_isle(isle_dir: &std::path::Path) -> Result<(), error::Error> {
-    let shared_defs = shared::define();
-    generate_isle_for_shared_defs(&shared_defs, isle_dir)
+pub fn generate_isle(isle_dir: &std::path::Path) -> Result<(), error::Error> { unreachable!() 
+
+
 }
 
 fn generate_isle_for_shared_defs(

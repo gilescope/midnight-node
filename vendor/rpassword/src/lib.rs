@@ -213,11 +213,11 @@ trait RawPasswordInput {
     since = "7.5.0",
     note = "Use `read_password_with_config` with `ConfigBuilder::input_reader` instead."
 )]
-pub fn read_password_from_bufread(reader: &mut impl BufRead) -> std::io::Result<String> {
-    let mut password = SafeString::new();
-    reader.read_line(&mut password)?;
+pub fn read_password_from_bufread(reader: &mut impl BufRead) -> std::io::Result<String> { unreachable!() 
 
-    fix_line_issues(password.into_inner())
+
+
+
 }
 
 /// Prompts on `impl Write` and then reads a password from `impl BufRead`.
@@ -249,9 +249,9 @@ pub fn prompt_password_from_bufread(
     reader: &mut impl BufRead,
     writer: &mut impl Write,
     prompt: impl ToString,
-) -> std::io::Result<String> {
-    print_writer(writer, prompt.to_string().as_str())
-        .and_then(|_| read_password_from_bufread(reader))
+) -> std::io::Result<String> { unreachable!() 
+
+
 }
 
 /// Reads a password from TTY using the given config
@@ -262,8 +262,8 @@ pub fn read_password_with_config(config: Config) -> std::io::Result<String> {
 }
 
 /// Reads a password from the TTY
-pub fn read_password() -> std::io::Result<String> {
-    read_password_with_config(ConfigBuilder::default().build())
+pub fn read_password() -> std::io::Result<String> { unreachable!() 
+
 }
 
 /// Prompts on the TTY and then reads a password from TTY

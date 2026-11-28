@@ -36,12 +36,12 @@ impl<R: Relax> RawSpinlock<R> {
     // Can fail to lock even if the spinlock is not locked. May be more efficient than `try_lock`
     // when called in a loop.
     #[inline]
-    fn try_lock_weak(&self) -> bool {
-        // The Orderings are the same as try_lock, and are still correct here.
-        self.locked
-            .compare_exchange_weak(false, true, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-    }
+    fn try_lock_weak(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 unsafe impl<R: Relax> RawMutex for RawSpinlock<R> {
@@ -54,45 +54,45 @@ unsafe impl<R: Relax> RawMutex for RawSpinlock<R> {
     type GuardMarker = GuardSend;
 
     #[inline]
-    fn lock(&self) {
-        let mut relax = R::default();
+    fn lock(&self) { unreachable!() 
 
-        while !self.try_lock_weak() {
-            // Wait until the lock looks unlocked before retrying
-            // Code from https://github.com/mvdnes/spin-rs/commit/d3e60d19adbde8c8e9d3199c7c51e51ee5a20bf6
-            while self.is_locked() {
-                // Tell the CPU that we're inside a busy-wait loop
-                relax.relax();
-            }
-        }
-    }
 
-    #[inline]
-    fn try_lock(&self) -> bool {
-        // Code taken from:
-        // https://github.com/Amanieu/parking_lot/blob/fa294cd677936bf365afa0497039953b10c722f5/lock_api/src/lib.rs#L49-L53
-        //
-        // The reason for using a strong compare_exchange is explained here:
-        // https://github.com/Amanieu/parking_lot/pull/207#issuecomment-575869107
-        //
-        // The second Ordering argument specfies the ordering when the compare_exchange
-        // fails. Since we don't access any critical data if we fail to acquire the lock,
-        // we can use a Relaxed ordering in this case.
-        self.locked
-            .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-    }
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn unlock(&self) {
-        self.locked.store(false, Ordering::Release);
-    }
+    fn try_lock(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn is_locked(&self) -> bool {
-        // Relaxed is sufficient because this operation does not provide synchronization, only atomicity.
-        self.locked.load(Ordering::Relaxed)
-    }
+    unsafe fn unlock(&self) { unreachable!() 
+
+}
+
+    #[inline]
+    fn is_locked(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 /// A mutual exclusion (Mutex) type based on busy-waiting.

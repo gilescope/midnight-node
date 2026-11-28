@@ -41,18 +41,18 @@ pin_project! {
 
 impl<S> StreamNotifyClose<S> {
     /// Create a new `StreamNotifyClose`.
-    pub fn new(stream: S) -> Self {
-        Self {
-            inner: Some(stream),
-        }
-    }
+    pub fn new(stream: S) -> Self { unreachable!() 
+
+
+
+}
 
     /// Get back the inner `Stream`.
     ///
     /// Returns `None` if the stream has reached its end.
-    pub fn into_inner(self) -> Option<S> {
-        self.inner
-    }
+    pub fn into_inner(self) -> Option<S> { unreachable!() 
+
+}
 }
 
 impl<S> Stream for StreamNotifyClose<S>
@@ -61,33 +61,33 @@ where
 {
     type Item = Option<S::Item>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        // We can't invoke poll_next after it ended, so we unset the inner stream as a marker.
-        match self
-            .as_mut()
-            .project()
-            .inner
-            .as_pin_mut()
-            .map(|stream| S::poll_next(stream, cx))
-        {
-            Some(Poll::Ready(Some(item))) => Poll::Ready(Some(Some(item))),
-            Some(Poll::Ready(None)) => {
-                self.project().inner.set(None);
-                Poll::Ready(Some(None))
-            }
-            Some(Poll::Pending) => Poll::Pending,
-            None => Poll::Ready(None),
-        }
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if let Some(inner) = &self.inner {
-            // We always return +1 because when there's a stream there's at least one more item.
-            let (l, u) = inner.size_hint();
-            (l.saturating_add(1), u.and_then(|u| u.checked_add(1)))
-        } else {
-            (0, Some(0))
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }

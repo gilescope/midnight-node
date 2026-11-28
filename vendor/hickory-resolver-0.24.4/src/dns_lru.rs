@@ -181,9 +181,9 @@ impl DnsLru {
         }
     }
 
-    pub(crate) fn clear(&self) {
-        self.cache.lock().clear();
-    }
+    pub(crate) fn clear(&self) { unreachable!() 
+
+}
 
     pub(crate) fn insert(
         &self,
@@ -237,35 +237,35 @@ impl DnsLru {
         original_query: Query,
         records: impl Iterator<Item = Record>,
         now: Instant,
-    ) -> Option<Lookup> {
-        // collect all records by name
-        let records = records.fold(
-            HashMap::<Query, Vec<(Record, u32)>>::new(),
-            |mut map, record| {
-                let mut query = Query::query(record.name().clone(), record.record_type());
-                query.set_query_class(record.dns_class());
+    ) -> Option<Lookup> { unreachable!() 
 
-                let ttl = record.ttl();
 
-                map.entry(query).or_default().push((record, ttl));
 
-                map
-            },
-        );
 
-        // now insert by record type and name
-        let mut lookup = None;
-        for (query, records_and_ttl) in records {
-            let is_query = original_query == query;
-            let inserted = self.insert(query, records_and_ttl, now);
 
-            if is_query {
-                lookup = Some(inserted)
-            }
-        }
 
-        lookup
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Generally for inserting a set of records that have already been cached, but with a different Query.
     pub(crate) fn duplicate(&self, query: Query, lookup: Lookup, ttl: u32, now: Instant) -> Lookup {

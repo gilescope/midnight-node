@@ -71,9 +71,9 @@ where
 	type Future =
 		Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send + 'static>>;
 
-	fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-		self.0.poll_ready(cx).map_err(Into::into)
-	}
+	fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
 	fn call(&mut self, req: http::Request<hyper::body::Incoming>) -> Self::Future {
 		let mut req = req.map(|body| HttpBody::new(body));

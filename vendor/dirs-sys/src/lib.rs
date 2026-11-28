@@ -5,13 +5,13 @@ use std::path::PathBuf;
 
 // we don't need to explicitly handle empty strings in the code above,
 // because an empty string is not considered to be a absolute path here.
-pub fn is_absolute_path(path: OsString) -> Option<PathBuf> {
-    let path = PathBuf::from(path);
-    if path.is_absolute() {
-        Some(path)
-    } else {
-        None
-    }
+pub fn is_absolute_path(path: OsString) -> Option<PathBuf> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(all(unix, not(target_os = "redox")))]

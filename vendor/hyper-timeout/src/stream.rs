@@ -29,74 +29,74 @@ pin_project! {
 
 impl TimeoutState {
     #[inline]
-    fn new() -> TimeoutState {
-        TimeoutState {
-            timeout: None,
-            cur: sleep_until(Instant::now()),
-            active: false,
-        }
-    }
+    fn new() -> TimeoutState { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn timeout(&self) -> Option<Duration> {
-        self.timeout
-    }
+    fn timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     #[inline]
-    fn set_timeout(&mut self, timeout: Option<Duration>) {
-        // since this takes &mut self, we can't yet be active
-        self.timeout = timeout;
-    }
+    fn set_timeout(&mut self, timeout: Option<Duration>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn set_timeout_pinned(mut self: Pin<&mut Self>, timeout: Option<Duration>) {
-        *self.as_mut().project().timeout = timeout;
-        self.reset();
-    }
+    fn set_timeout_pinned(mut self: Pin<&mut Self>, timeout: Option<Duration>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn reset(self: Pin<&mut Self>) {
-        let this = self.project();
+    fn reset(self: Pin<&mut Self>) { unreachable!() 
 
-        if *this.active {
-            *this.active = false;
-            this.cur.reset(Instant::now());
-        }
-    }
 
-    #[inline]
-    fn restart(self: Pin<&mut Self>) {
-        let this = self.project();
 
-        if *this.active {
-            let timeout = match this.timeout {
-                Some(timeout) => *timeout,
-                None => return,
-            };
 
-            this.cur.reset(Instant::now() + timeout);
-        }
-    }
+
+
+}
 
     #[inline]
-    fn poll_check(self: Pin<&mut Self>, cx: &mut Context) -> io::Result<()> {
-        let mut this = self.project();
+    fn restart(self: Pin<&mut Self>) { unreachable!() 
 
-        let timeout = match this.timeout {
-            Some(timeout) => *timeout,
-            None => return Ok(()),
-        };
 
-        if !*this.active {
-            this.cur.as_mut().reset(Instant::now() + timeout);
-            *this.active = true;
-        }
 
-        match this.cur.poll(cx) {
-            Poll::Ready(()) => Err(io::Error::from(io::ErrorKind::TimedOut)),
-            Poll::Pending => Ok(()),
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn poll_check(self: Pin<&mut Self>, cx: &mut Context) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pin_project! {
@@ -118,54 +118,54 @@ where
     /// Returns a new `TimeoutReader` wrapping the specified reader.
     ///
     /// There is initially no timeout.
-    pub fn new(reader: R) -> TimeoutReader<R> {
-        TimeoutReader {
-            reader,
-            state: TimeoutState::new(),
-            reset_on_write: false,
-        }
-    }
+    pub fn new(reader: R) -> TimeoutReader<R> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the current read timeout.
-    pub fn timeout(&self) -> Option<Duration> {
-        self.state.timeout()
-    }
+    pub fn timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Sets the read timeout.
     ///
     /// This can only be used before the reader is pinned; use [`set_timeout_pinned`](Self::set_timeout_pinned)
     /// otherwise.
-    pub fn set_timeout(&mut self, timeout: Option<Duration>) {
-        self.state.set_timeout(timeout);
-    }
+    pub fn set_timeout(&mut self, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Sets the read timeout.
     ///
     /// This will reset any pending timeout. Use [`set_timeout`](Self::set_timeout) instead if the reader is not yet
     /// pinned.
-    pub fn set_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) {
-        self.project().state.set_timeout_pinned(timeout);
-    }
+    pub fn set_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Returns a shared reference to the inner reader.
-    pub fn get_ref(&self) -> &R {
-        &self.reader
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner reader.
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.reader
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Returns a pinned mutable reference to the inner reader.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut R> {
-        self.project().reader
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut R> { unreachable!() 
+
+}
 
     /// Consumes the `TimeoutReader`, returning the inner reader.
-    pub fn into_inner(self) -> R {
-        self.reader
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R> TimeoutReader<R>
@@ -177,9 +177,9 @@ where
     /// This will reset the reader timeout when a write is done through the
     /// the TimeoutReader. This is useful when you don't want to trigger
     /// a reader timeout while writes are still be accepted.
-    pub fn set_reset_on_write(&mut self, reset: bool) {
-        self.reset_on_write = reset
-    }
+    pub fn set_reset_on_write(&mut self, reset: bool) { unreachable!() 
+
+}
 }
 
 impl<R> Read for TimeoutReader<R>
@@ -190,15 +190,15 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: ReadBufCursor,
-    ) -> Poll<Result<(), io::Error>> {
-        let this = self.project();
-        let r = this.reader.poll_read(cx, buf);
-        match r {
-            Poll::Pending => this.state.poll_check(cx)?,
-            _ => this.state.reset(),
-        }
-        r
-    }
+    ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<R> Write for TimeoutReader<R>
@@ -209,49 +209,49 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        let this = self.project();
-        let r = this.reader.poll_write(cx, buf);
-        if *this.reset_on_write && r.is_ready() {
-            this.state.restart();
-        }
-        r
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        let this = self.project();
-        let r = this.reader.poll_flush(cx);
-        if *this.reset_on_write && r.is_ready() {
-            this.state.restart();
-        }
-        r
-    }
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        let this = self.project();
-        let r = this.reader.poll_shutdown(cx);
-        if *this.reset_on_write && r.is_ready() {
-            this.state.restart();
-        }
-        r
-    }
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context,
         bufs: &[io::IoSlice],
-    ) -> Poll<io::Result<usize>> {
-        let this = self.project();
-        let r = this.reader.poll_write_vectored(cx, bufs);
-        if *this.reset_on_write && r.is_ready() {
-            this.state.restart();
-        }
-        r
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.reader.is_write_vectored()
-    }
+
+
+
+
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -272,53 +272,53 @@ where
     /// Returns a new `TimeoutReader` wrapping the specified reader.
     ///
     /// There is initially no timeout.
-    pub fn new(writer: W) -> TimeoutWriter<W> {
-        TimeoutWriter {
-            writer,
-            state: TimeoutState::new(),
-        }
-    }
+    pub fn new(writer: W) -> TimeoutWriter<W> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the current write timeout.
-    pub fn timeout(&self) -> Option<Duration> {
-        self.state.timeout()
-    }
+    pub fn timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Sets the write timeout.
     ///
     /// This can only be used before the writer is pinned; use [`set_timeout_pinned`](Self::set_timeout_pinned)
     /// otherwise.
-    pub fn set_timeout(&mut self, timeout: Option<Duration>) {
-        self.state.set_timeout(timeout);
-    }
+    pub fn set_timeout(&mut self, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Sets the write timeout.
     ///
     /// This will reset any pending timeout. Use [`set_timeout`](Self::set_timeout) instead if the reader is not yet
     /// pinned.
-    pub fn set_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) {
-        self.project().state.set_timeout_pinned(timeout);
-    }
+    pub fn set_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Returns a shared reference to the inner writer.
-    pub fn get_ref(&self) -> &W {
-        &self.writer
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner writer.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.writer
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Returns a pinned mutable reference to the inner writer.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut W> {
-        self.project().writer
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut W> { unreachable!() 
+
+}
 
     /// Consumes the `TimeoutWriter`, returning the inner writer.
-    pub fn into_inner(self) -> W {
-        self.writer
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 }
 
 impl<W> Write for TimeoutWriter<W>
@@ -329,53 +329,53 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        let this = self.project();
-        let r = this.writer.poll_write(cx, buf);
-        match r {
-            Poll::Pending => this.state.poll_check(cx)?,
-            _ => this.state.reset(),
-        }
-        r
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        let this = self.project();
-        let r = this.writer.poll_flush(cx);
-        match r {
-            Poll::Pending => this.state.poll_check(cx)?,
-            _ => this.state.reset(),
-        }
-        r
-    }
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        let this = self.project();
-        let r = this.writer.poll_shutdown(cx);
-        match r {
-            Poll::Pending => this.state.poll_check(cx)?,
-            _ => this.state.reset(),
-        }
-        r
-    }
+
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context,
         bufs: &[io::IoSlice],
-    ) -> Poll<io::Result<usize>> {
-        let this = self.project();
-        let r = this.writer.poll_write_vectored(cx, bufs);
-        match r {
-            Poll::Pending => this.state.poll_check(cx)?,
-            _ => this.state.reset(),
-        }
-        r
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.writer.is_write_vectored()
-    }
+
+
+
+
+
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<W> Read for TimeoutWriter<W>
@@ -386,9 +386,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: ReadBufCursor,
-    ) -> Poll<Result<(), io::Error>> {
-        self.project().writer.poll_read(cx, buf)
-    }
+    ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -407,85 +407,85 @@ where
     /// Returns a new `TimeoutStream` wrapping the specified stream.
     ///
     /// There is initially no read or write timeout.
-    pub fn new(stream: S) -> TimeoutStream<S> {
-        let writer = TimeoutWriter::new(stream);
-        let stream = TimeoutReader::new(writer);
-        TimeoutStream { stream }
-    }
+    pub fn new(stream: S) -> TimeoutStream<S> { unreachable!() 
+
+
+
+}
 
     /// Returns the current read timeout.
-    pub fn read_timeout(&self) -> Option<Duration> {
-        self.stream.timeout()
-    }
+    pub fn read_timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Sets the read timeout.
     ///
     /// This can only be used before the stream is pinned; use
     /// [`set_read_timeout_pinned`](Self::set_read_timeout_pinned) otherwise.
-    pub fn set_read_timeout(&mut self, timeout: Option<Duration>) {
-        self.stream.set_timeout(timeout)
-    }
+    pub fn set_read_timeout(&mut self, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Sets the read timeout.
     ///
     /// This will reset any pending read timeout. Use [`set_read_timeout`](Self::set_read_timeout) instead if the stream
     /// has not yet been pinned.
-    pub fn set_read_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) {
-        self.project().stream.set_timeout_pinned(timeout)
-    }
+    pub fn set_read_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Returns the current write timeout.
-    pub fn write_timeout(&self) -> Option<Duration> {
-        self.stream.get_ref().timeout()
-    }
+    pub fn write_timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Sets the write timeout.
     ///
     /// This can only be used before the stream is pinned; use
     /// [`set_write_timeout_pinned`](Self::set_write_timeout_pinned) otherwise.
-    pub fn set_write_timeout(&mut self, timeout: Option<Duration>) {
-        self.stream.get_mut().set_timeout(timeout)
-    }
+    pub fn set_write_timeout(&mut self, timeout: Option<Duration>) { unreachable!() 
+
+}
 
     /// Sets the write timeout.
     ///
     /// This will reset any pending write timeout. Use [`set_write_timeout`](Self::set_write_timeout) instead if the
     /// stream has not yet been pinned.
-    pub fn set_write_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) {
-        self.project()
-            .stream
-            .get_pin_mut()
-            .set_timeout_pinned(timeout)
-    }
+    pub fn set_write_timeout_pinned(self: Pin<&mut Self>, timeout: Option<Duration>) { unreachable!() 
+
+
+
+
+}
 
     /// Reset on the reader timeout on write
     ///
     /// This will reset the reader timeout when a write is done through the
     /// the TimeoutReader. This is useful when you don't want to trigger
     /// a reader timeout while writes are still be accepted.
-    pub fn set_reset_reader_on_write(&mut self, reset: bool) {
-        self.stream.set_reset_on_write(reset);
-    }
+    pub fn set_reset_reader_on_write(&mut self, reset: bool) { unreachable!() 
+
+}
 
     /// Returns a shared reference to the inner stream.
-    pub fn get_ref(&self) -> &S {
-        self.stream.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner stream.
-    pub fn get_mut(&mut self) -> &mut S {
-        self.stream.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
     /// Returns a pinned mutable reference to the inner stream.
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut S> {
-        self.project().stream.get_pin_mut().get_pin_mut()
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut S> { unreachable!() 
+
+}
 
     /// Consumes the stream, returning the inner stream.
-    pub fn into_inner(self) -> S {
-        self.stream.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 
 impl<S> Read for TimeoutStream<S>
@@ -496,9 +496,9 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: ReadBufCursor,
-    ) -> Poll<Result<(), io::Error>> {
-        self.project().stream.poll_read(cx, buf)
-    }
+    ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 }
 
 impl<S> Write for TimeoutStream<S>
@@ -509,47 +509,47 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context,
         buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        self.project().stream.poll_write(cx, buf)
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        self.project().stream.poll_flush(cx)
-    }
+}
 
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-        self.project().stream.poll_shutdown(cx)
-    }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context,
         bufs: &[io::IoSlice],
-    ) -> Poll<io::Result<usize>> {
-        self.project().stream.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.stream.is_write_vectored()
-    }
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S> Connection for TimeoutStream<S>
 where
     S: Read + Write + Connection + Unpin,
 {
-    fn connected(&self) -> Connected {
-        self.get_ref().connected()
-    }
+    fn connected(&self) -> Connected { unreachable!() 
+
+}
 }
 
 impl<S> Connection for Pin<Box<TimeoutStream<S>>>
 where
     S: Read + Write + Connection + Unpin,
 {
-    fn connected(&self) -> Connected {
-        self.get_ref().connected()
-    }
+    fn connected(&self) -> Connected { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -580,12 +580,12 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<usize>> {
-        let me = self.project();
-        let mut buf = ReadBuf::new(me.buf);
-        ready!(Pin::new(me.reader).poll_read(cx, buf.unfilled()))?;
-        Poll::Ready(Ok(buf.filled().len()))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -624,10 +624,10 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<usize>> {
-        let me = self.project();
-        Pin::new(&mut *me.writer).poll_write(cx, me.buf)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

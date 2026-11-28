@@ -33,15 +33,15 @@ impl FilterSet {
         self
     }
 
-    pub(crate) fn unordered(mut self) -> Self {
-        self.set(Self::UNORDERED);
-        self
-    }
+    pub(crate) fn unordered(mut self) -> Self { unreachable!() 
 
-    pub(crate) fn against(mut self, format: DataFormat) -> Self {
-        self.against = Some(format);
-        self
-    }
+
+}
+
+    pub(crate) fn against(mut self, format: DataFormat) -> Self { unreachable!() 
+
+
+}
 
     pub(crate) const fn is_redaction_set(&self) -> bool {
         self.is_set(Self::REDACTIONS)

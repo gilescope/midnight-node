@@ -114,35 +114,35 @@ impl NameServerState {
 }
 
 impl Ord for NameServerStateInner {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let (self_num, other_num) = (u8::from(*self), u8::from(*other));
-        self_num.cmp(&other_num)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 impl PartialOrd for NameServerStateInner {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for NameServerState {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let other = other.load();
-        self.load().cmp(&other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 impl PartialOrd for NameServerState {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq for NameServerState {
-    fn eq(&self, other: &Self) -> bool {
-        self.load() == other.load()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for NameServerState {}

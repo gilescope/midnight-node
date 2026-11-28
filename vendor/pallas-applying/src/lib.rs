@@ -28,13 +28,13 @@ pub fn validate_txs(
     env: &Environment,
     utxos: &UTxOs,
     cert_state: &mut CertState,
-) -> ValidationResult {
-    let mut delta_state: CertState = cert_state.clone();
-    for (txix, metx) in metxs.iter().enumerate() {
-        validate_tx(metx, txix.try_into().unwrap(), env, utxos, &mut delta_state)?;
-    }
-    *cert_state = delta_state;
-    Ok(())
+) -> ValidationResult { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Ledger inference rule: LEDGER
@@ -44,50 +44,50 @@ pub fn validate_tx(
     env: &Environment,
     utxos: &UTxOs,
     cert_state: &mut CertState,
-) -> ValidationResult {
-    let pp_acnt = (env.prot_params(), env.acnt());
-    match pp_acnt {
-        (MultiEraProtocolParameters::Byron(bpp), None) => match metx {
-            MultiEraTx::Byron(mtxp) => validate_byron_tx(mtxp, utxos, bpp, env.prot_magic()),
-            _ => Err(TxAndProtParamsDiffer),
-        },
-        (MultiEraProtocolParameters::Byron(_), Some(_)) => Err(PParamsByronDoesntNeedAccountState),
-        (MultiEraProtocolParameters::Shelley(spp), Some(acnt)) => match metx {
-            MultiEraTx::AlonzoCompatible(mtx, Era::Shelley)
-            | MultiEraTx::AlonzoCompatible(mtx, Era::Allegra)
-            | MultiEraTx::AlonzoCompatible(mtx, Era::Mary) => validate_shelley_ma_tx(
-                mtx,
-                txix,
-                utxos,
-                cert_state,
-                spp,
-                acnt,
-                env.block_slot(),
-                env.network_id(),
-                &metx.era(),
-            ),
-            _ => Err(TxAndProtParamsDiffer),
-        },
-        (MultiEraProtocolParameters::Alonzo(app), _) => match metx {
-            MultiEraTx::AlonzoCompatible(mtx, Era::Alonzo) => {
-                validate_alonzo_tx(mtx, utxos, app, env.block_slot(), env.network_id())
-            }
-            _ => Err(TxAndProtParamsDiffer),
-        },
-        (MultiEraProtocolParameters::Babbage(bpp), _) => match metx {
-            MultiEraTx::Babbage(mtx) => validate_babbage_tx(
-                mtx,
-                utxos,
-                bpp,
-                env.block_slot(),
-                env.prot_magic(),
-                env.network_id(),
-            ),
-            _ => Err(TxAndProtParamsDiffer),
-        },
-        (MultiEraProtocolParameters::Conway(_), _) => {
-            todo!("conway phase-1 validation not yet implemented");
-        }
-        (_, None) => Err(EnvMissingAccountState),
-    }
+) -> ValidationResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

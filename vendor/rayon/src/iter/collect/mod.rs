@@ -14,10 +14,10 @@ pub(super) fn collect_into_vec<I, T>(pi: I, v: &mut Vec<T>)
 where
     I: IndexedParallelIterator<Item = T>,
     T: Send,
-{
-    v.truncate(0); // clear any old data
-    let len = pi.len();
-    collect_with_consumer(v, len, |consumer| pi.drive(consumer));
+{ unreachable!() 
+
+
+
 }
 
 /// Collects the results of the iterator into the specified vector.
@@ -47,21 +47,21 @@ where
     I: IndexedParallelIterator<Item = (A, B)>,
     A: Send,
     B: Send,
-{
-    // clear any old data
-    left.truncate(0);
-    right.truncate(0);
+{ unreachable!() 
 
-    let len = pi.len();
-    collect_with_consumer(right, len, |right_consumer| {
-        let mut right_result = None;
-        collect_with_consumer(left, len, |left_consumer| {
-            let (left_r, right_r) = unzip_indexed(pi, left_consumer, right_consumer);
-            right_result = Some(right_r);
-            left_r
-        });
-        right_result.unwrap()
-    });
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create a consumer on the slice of memory we are collecting into.

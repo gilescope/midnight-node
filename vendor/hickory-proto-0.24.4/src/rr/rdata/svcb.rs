@@ -87,13 +87,13 @@ impl SVCB {
         svc_priority: u16,
         target_name: Name,
         svc_params: Vec<(SvcParamKey, SvcParamValue)>,
-    ) -> Self {
-        Self {
-            svc_priority,
-            target_name,
-            svc_params,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     ///  [draft-ietf-dnsop-svcb-https-03 SVCB and HTTPS RRs for DNS, February 2021](https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-svcb-https-03#section-2.4.1)
     /// ```text
@@ -116,9 +116,9 @@ impl SVCB {
     ///   a priority level to the records before using them, to ensure uniform
     ///   load-balancing.
     /// ```
-    pub fn svc_priority(&self) -> u16 {
-        self.svc_priority
-    }
+    pub fn svc_priority(&self) -> u16 { unreachable!() 
+
+}
 
     ///  [draft-ietf-dnsop-svcb-https-03 SVCB and HTTPS RRs for DNS, February 2021](https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-svcb-https-03#section-2.5)
     /// ```text
@@ -148,14 +148,14 @@ impl SVCB {
     ///    svc2.example.net. 300   IN A     192.0.2.2
     ///    svc2.example.net. 300   IN AAAA  2001:db8::2
     /// ```
-    pub fn target_name(&self) -> &Name {
-        &self.target_name
-    }
+    pub fn target_name(&self) -> &Name { unreachable!() 
+
+}
 
     /// See [`SvcParamKey`] for details on each parameter
-    pub fn svc_params(&self) -> &[(SvcParamKey, SvcParamValue)] {
-        &self.svc_params
-    }
+    pub fn svc_params(&self) -> &[(SvcParamKey, SvcParamValue)] { unreachable!() 
+
+}
 }
 
 /// ```text
@@ -296,34 +296,34 @@ impl fmt::Display for SvcParamKey {
 impl std::str::FromStr for SvcParamKey {
     type Err = ProtoError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        /// keys are in the format of key#, e.g. key12344, with a max value of u16
-        fn parse_unknown_key(key: &str) -> Result<SvcParamKey, ProtoError> {
-            let key_value = key.strip_prefix("key").ok_or_else(|| {
-                ProtoError::from(ProtoErrorKind::Msg(format!(
-                    "bad formatted key ({key}), expected key1234"
-                )))
-            })?;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-            let key_value = u16::from_str(key_value)?;
-            let key = SvcParamKey::from(key_value);
-            Ok(key)
-        }
 
-        let key = match s {
-            "mandatory" => Self::Mandatory,
-            "alpn" => Self::Alpn,
-            "no-default-alpn" => Self::NoDefaultAlpn,
-            "port" => Self::Port,
-            "ipv4hint" => Self::Ipv4Hint,
-            "echconfig" => Self::EchConfig,
-            "ipv6hint" => Self::Ipv6Hint,
-            "key65535" => Self::Key65535,
-            _ => parse_unknown_key(s)?,
-        };
 
-        Ok(key)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Ord for SvcParamKey {
@@ -1127,27 +1127,27 @@ impl RecordDataDecodable<'_> for SVCB {
 }
 
 impl RecordData for SVCB {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::SVCB(data) => Ok(data),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::SVCB(data) => Some(data),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::SVCB
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::SVCB(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [draft-ietf-dnsop-svcb-https-03 SVCB and HTTPS RRs for DNS, February 2021](https://datatracker.ietf.org/doc/html/draft-ietf-dnsop-svcb-https-03#section-10.3)

@@ -17,26 +17,26 @@ impl FilterOp {
         }
     }
 
-    pub(crate) fn is_match(&self, s: &str) -> bool {
-        self.inner.is_match(s)
-    }
+    pub(crate) fn is_match(&self, s: &str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "regex"))]
 impl FilterOp {
-    pub fn new(spec: &str) -> Result<Self, String> {
-        Ok(Self {
-            inner: spec.to_string(),
-        })
-    }
+    pub fn new(spec: &str) -> Result<Self, String> { unreachable!() 
 
-    pub fn is_match(&self, s: &str) -> bool {
-        s.contains(&self.inner)
-    }
+
+
+}
+
+    pub fn is_match(&self, s: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Display for FilterOp {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

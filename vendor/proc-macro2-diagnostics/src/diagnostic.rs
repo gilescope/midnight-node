@@ -18,9 +18,9 @@ impl MultiSpan for Vec<Span> {
 }
 
 impl<'a> MultiSpan for &'a [Span] {
-    fn into_spans(self) -> Vec<Span> {
-        self.to_vec()
-    }
+    fn into_spans(self) -> Vec<Span> { unreachable!() 
+
+}
 }
 
 /// An enum representing a diagnostic level.
@@ -151,9 +151,9 @@ impl Diagnostic {
     }
 
     /// Return the `level` of `self`.
-    pub fn level(&self) -> Level {
-        self.level
-    }
+    pub fn level(&self) -> Level { unreachable!() 
+
+}
 
     fn stable_emit_as_tokens(self, item: bool) -> TokenStream {
         let error: syn::parse::Error = self.into();
@@ -177,14 +177,14 @@ impl Diagnostic {
 
     /// Emit the diagnostic as tokens.
     #[cfg(nightly_diagnostics)]
-    fn emit_as_tokens(self, item: bool, default: TokenStream) -> TokenStream {
-        if !crate::nightly_works() {
-            return self.stable_emit_as_tokens(item);
-        }
+    fn emit_as_tokens(self, item: bool, default: TokenStream) -> TokenStream { unreachable!() 
 
-        proc_macro::Diagnostic::from(self).emit();
-        default
-    }
+
+
+
+
+
+}
 
     /// Emit tokens, suitable for item contexts, to generate a comple-time
     /// diagnostic corresponding to `self`. On nightly, this directly emits the
@@ -196,9 +196,9 @@ impl Diagnostic {
     /// Emit tokens, suitable for item contexts, to generate a comple-time
     /// diagnostic corresponding to `self`. On nightly, this directly emits the
     /// error and returns `default`.
-    pub fn emit_as_item_tokens_or(self, default: TokenStream) -> TokenStream {
-        self.emit_as_tokens(true, default)
-    }
+    pub fn emit_as_item_tokens_or(self, default: TokenStream) -> TokenStream { unreachable!() 
+
+}
 
     /// Emit tokens, suitable for expression contexts, to generate a comple-time
     /// diagnostic corresponding to `self`. On nightly, this directly emits the
@@ -210,9 +210,9 @@ impl Diagnostic {
     /// Emit tokens, suitable for expressioon contexts, to generate a
     /// comple-time diagnostic corresponding to `self`. On nightly, this
     /// directly emits the error and returns `default`.
-    pub fn emit_as_expr_tokens_or(self, default: TokenStream) -> TokenStream {
-        self.emit_as_tokens(false, default)
-    }
+    pub fn emit_as_expr_tokens_or(self, default: TokenStream) -> TokenStream { unreachable!() 
+
+}
 }
 
 impl From<Diagnostic> for syn::parse::Error {
@@ -291,34 +291,34 @@ impl From<syn::parse::Error> for Diagnostic {
 
 #[cfg(nightly_diagnostics)]
 impl From<Diagnostic> for proc_macro::Diagnostic {
-    fn from(diag: Diagnostic) -> proc_macro::Diagnostic {
-        fn spans_to_proc_macro_spans(spans: Vec<Span>) -> Vec<proc_macro::Span> {
-            spans.into_iter()
-                .map(|s| s.unstable())
-                .collect::<Vec<proc_macro::Span>>()
-        }
+    fn from(diag: Diagnostic) -> proc_macro::Diagnostic { unreachable!() 
 
-        let spans = spans_to_proc_macro_spans(diag.spans);
 
-        let level = match diag.level {
-            Level::Error => proc_macro::Level::Error,
-            Level::Warning => proc_macro::Level::Warning,
-            Level::Note => proc_macro::Level::Note,
-            Level::Help => proc_macro::Level::Help,
-        };
 
-        let mut proc_diag = proc_macro::Diagnostic::spanned(spans, level, diag.message);
-        for child in diag.children {
-            // FIXME: proc_macro::Diagnostic needs a `push` method.
-            let spans = spans_to_proc_macro_spans(child.spans);
-            proc_diag = match child.level {
-                Level::Error => proc_diag.span_error(spans, child.message),
-                Level::Warning => proc_diag.span_warning(spans, child.message),
-                Level::Note => proc_diag.span_note(spans, child.message),
-                Level::Help => proc_diag.span_help(spans, child.message),
-            };
-        }
 
-        proc_diag
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -48,21 +48,21 @@ pub struct ChainApiError {
 }
 
 impl From<&str> for ChainApiError {
-	fn from(s: &str) -> Self {
-		s.to_owned().into()
-	}
+	fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for ChainApiError {
-	fn from(msg: String) -> Self {
-		Self { msg }
-	}
+	fn from(msg: String) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for ChainApiError {
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-		write!(f, "{}", self.msg)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+}
 }
 
 impl std::error::Error for ChainApiError {}
@@ -143,9 +143,9 @@ impl SubsystemError {
 	pub fn with_origin<E: 'static + Send + Sync + std::error::Error>(
 		origin: &'static str,
 		err: E,
-	) -> Self {
-		Self::FromOrigin { origin, source: Box::new(err) }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// Ease the use of subsystem errors.

@@ -180,9 +180,9 @@ pub trait NetworkBehaviour: 'static {
         _maybe_peer: Option<PeerId>,
         _addresses: &[Multiaddr],
         _effective_role: Endpoint,
-    ) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-        Ok(vec![])
-    }
+    ) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
+
+}
 
     /// Callback that is invoked for every established outbound connection.
     ///

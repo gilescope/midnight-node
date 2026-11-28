@@ -33,12 +33,12 @@ impl Platform {
     /// Returns whether the Platform matches the given target and cfg.
     ///
     /// The named target and cfg values should be obtained from `rustc`.
-    pub fn matches(&self, name: &str, cfg: &[Cfg]) -> bool {
-        match *self {
-            Platform::Name(ref p) => p == name,
-            Platform::Cfg(ref p) => p.matches(cfg),
-        }
-    }
+    pub fn matches(&self, name: &str, cfg: &[Cfg]) -> bool { unreachable!() 
+
+
+
+
+}
 
     fn validate_named_platform(name: &str) -> Result<(), ParseError> {
         if let Some(ch) = name
@@ -65,54 +65,54 @@ impl Platform {
         Ok(())
     }
 
-    pub fn check_cfg_attributes(&self, warnings: &mut Vec<String>) {
-        fn check_cfg_expr(expr: &CfgExpr, warnings: &mut Vec<String>) {
-            match *expr {
-                CfgExpr::Not(ref e) => check_cfg_expr(e, warnings),
-                CfgExpr::All(ref e) | CfgExpr::Any(ref e) => {
-                    for e in e {
-                        check_cfg_expr(e, warnings);
-                    }
-                }
-                CfgExpr::Value(ref e) => match e {
-                    Cfg::Name(name) => match name.as_str() {
-                        "test" | "debug_assertions" | "proc_macro" =>
-                            warnings.push(format!(
-                                "Found `{}` in `target.'cfg(...)'.dependencies`. \
-                                 This value is not supported for selecting dependencies \
-                                 and will not work as expected. \
-                                 To learn more visit \
-                                 https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#platform-specific-dependencies",
-                                 name
-                            )),
-                        _ => (),
-                    },
-                    Cfg::KeyPair(name, _) => if name.as_str() == "feature" {
-                        warnings.push(String::from(
-                            "Found `feature = ...` in `target.'cfg(...)'.dependencies`. \
-                             This key is not supported for selecting dependencies \
-                             and will not work as expected. \
-                             Use the [features] section instead: \
-                             https://doc.rust-lang.org/cargo/reference/features.html"
-                        ))
-                    },
-                }
-            }
-        }
+    pub fn check_cfg_attributes(&self, warnings: &mut Vec<String>) { unreachable!() 
 
-        if let Platform::Cfg(cfg) = self {
-            check_cfg_expr(cfg, warnings);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl serde::Serialize for Platform {
     fn serialize<S>(&self, s: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.to_string().serialize(s)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Platform {
@@ -139,10 +139,10 @@ impl FromStr for Platform {
 }
 
 impl fmt::Display for Platform {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Platform::Name(ref n) => n.fmt(f),
-            Platform::Cfg(ref e) => write!(f, "cfg({})", e),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }

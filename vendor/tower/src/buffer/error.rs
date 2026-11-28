@@ -20,49 +20,49 @@ pub struct Closed {
 // ===== impl ServiceError =====
 
 impl ServiceError {
-    pub(crate) fn new(inner: BoxError) -> ServiceError {
-        let inner = Arc::new(inner);
-        ServiceError { inner }
-    }
+    pub(crate) fn new(inner: BoxError) -> ServiceError { unreachable!() 
+
+
+}
 
     // Private to avoid exposing `Clone` trait as part of the public API
-    pub(crate) fn clone(&self) -> ServiceError {
-        ServiceError {
-            inner: self.inner.clone(),
-        }
-    }
+    pub(crate) fn clone(&self) -> ServiceError { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for ServiceError {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "buffered service failed: {}", self.inner)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for ServiceError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        Some(&**self.inner)
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 // ===== impl Closed =====
 
 impl Closed {
-    pub(crate) fn new() -> Self {
-        Closed { _p: () }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Closed {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_tuple("Closed").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Closed {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.write_str("buffer's worker closed unexpectedly")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for Closed {}

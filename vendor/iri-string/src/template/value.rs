@@ -11,8 +11,8 @@ pub fn visit_value_naive<V, T>(visitor: V, value: T) -> V::Result
 where
     V: Visitor,
     T: VisitValueNaive,
-{
-    value.visit_value(visitor)
+{ unreachable!() 
+
 }
 
 /// A trait for types that are expected to have "naive" visit implementation.
@@ -27,31 +27,31 @@ pub trait VisitValueNaive {
 
 impl<T: ?Sized + VisitValueNaive> VisitValueNaive for &T {
     #[inline]
-    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result {
-        (*self).visit_value(visitor)
-    }
+    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result { unreachable!() 
+
+}
 }
 
 impl VisitValueNaive for core::convert::Infallible {
-    fn visit_value<V: Visitor>(&self, _visitor: V) -> V::Result {
-        match *self {}
-    }
+    fn visit_value<V: Visitor>(&self, _visitor: V) -> V::Result { unreachable!() 
+
+}
 }
 
 impl VisitValueNaive for () {
-    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result {
-        visitor.visit_undefined()
-    }
+    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result { unreachable!() 
+
+}
 }
 
 impl<T: VisitValueNaive> VisitValueNaive for Option<T> {
     #[inline]
-    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result {
-        match self {
-            Some(v) => v.visit_value(visitor),
-            None => visitor.visit_undefined(),
-        }
-    }
+    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implement [`VisitValueNaive`] trait for simple (non-composite) types.
@@ -105,9 +105,9 @@ impl_visit_value_naive_for_display_list!(std::collections::HashSet<T>);
 
 impl<T: fmt::Display, const N: usize> VisitValueNaive for [T; N] {
     #[inline]
-    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result {
-        visitor.visit_list().visit_items_and_finish(self)
-    }
+    fn visit_value<V: Visitor>(&self, visitor: V) -> V::Result { unreachable!() 
+
+}
 }
 
 /// Implement [`VisitValueNaive`] trait for associative array types.

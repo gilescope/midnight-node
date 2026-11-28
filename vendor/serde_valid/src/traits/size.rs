@@ -6,19 +6,19 @@ pub trait Size {
 }
 
 impl<K, V> Size for HashMap<K, V> {
-    fn size(&self) -> usize {
-        self.len()
-    }
+    fn size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> Size for BTreeMap<K, V> {
-    fn size(&self) -> usize {
-        self.len()
-    }
+    fn size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Size for serde_json::Map<String, serde_json::Value> {
-    fn size(&self) -> usize {
-        self.len()
-    }
+    fn size(&self) -> usize { unreachable!() 
+
+}
 }

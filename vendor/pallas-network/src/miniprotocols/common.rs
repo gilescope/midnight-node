@@ -74,27 +74,27 @@ pub enum Point {
 }
 
 impl Point {
-    pub fn slot_or_default(&self) -> u64 {
-        match self {
-            Point::Origin => 0,
-            Point::Specific(slot, _) => *slot,
-        }
-    }
+    pub fn slot_or_default(&self) -> u64 { unreachable!() 
+
+
+
+
+}
 }
 
 impl Debug for Point {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Origin => write!(f, "Origin"),
-            Self::Specific(arg0, arg1) => write!(f, "({}, {})", arg0, hex::encode(arg1)),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Point {
-    pub fn new(slot: u64, hash: Vec<u8>) -> Self {
-        Point::Specific(slot, hash)
-    }
+    pub fn new(slot: u64, hash: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl Encode<()> for Point {
@@ -102,30 +102,30 @@ impl Encode<()> for Point {
         &self,
         e: &mut Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), encode::Error<W::Error>> {
-        match self {
-            Point::Origin => e.array(0)?,
-            Point::Specific(slot, hash) => e.array(2)?.u64(*slot)?.bytes(hash)?,
-        };
+    ) -> Result<(), encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 impl<'b> Decode<'b, ()> for Point {
-    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> {
-        let size = d.array()?;
+    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> { unreachable!() 
 
-        match size {
-            Some(0) => Ok(Point::Origin),
-            Some(2) => {
-                let slot = d.u64()?;
-                let hash = d.bytes()?;
-                Ok(Point::Specific(slot, Vec::from(hash)))
-            }
-            _ => Err(decode::Error::message(
-                "can't decode Point from array of size",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

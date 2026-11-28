@@ -116,9 +116,9 @@ impl<F> PruningFilter for F
 where
 	F: Fn(&Justifications) -> bool + Send + Sync,
 {
-	fn should_retain(&self, justifications: &Justifications) -> bool {
-		(self)(justifications)
-	}
+	fn should_retain(&self, justifications: &Justifications) -> bool { unreachable!() 
+
+}
 }
 
 const CACHE_HEADERS: usize = 8;
@@ -190,9 +190,9 @@ impl<B: BlockT> Drop for RefTrackingState<B> {
 }
 
 impl<Block: BlockT> std::fmt::Debug for RefTrackingState<Block> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		write!(f, "Block {:?}", self.parent_hash)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A raw iterator over the `RefTrackingState`.
@@ -215,9 +215,9 @@ impl<B: BlockT> StorageIterator<HashingFor<B>> for RawIter<B> {
 		self.inner.next_pair(&backend.state)
 	}
 
-	fn was_complete(&self) -> bool {
-		self.inner.was_complete()
-	}
+	fn was_complete(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<B: BlockT> StateBackend<HashingFor<B>> for RefTrackingState<B> {
@@ -310,13 +310,13 @@ impl<B: BlockT> StateBackend<HashingFor<B>> for RefTrackingState<B> {
 		self.state.raw_iter(args).map(|inner| RawIter { inner })
 	}
 
-	fn register_overlay_stats(&self, stats: &StateMachineStats) {
-		self.state.register_overlay_stats(stats);
-	}
+	fn register_overlay_stats(&self, stats: &StateMachineStats) { unreachable!() 
 
-	fn usage_info(&self) -> StateUsageInfo {
-		self.state.usage_info()
-	}
+}
+
+	fn usage_info(&self) -> StateUsageInfo { unreachable!() 
+
+}
 }
 
 impl<B: BlockT> AsTrieBackend<HashingFor<B>> for RefTrackingState<B> {
@@ -834,21 +834,21 @@ impl<Block: BlockT> sc_client_api::blockchain::Backend<Block> for BlockchainDb<B
 		Ok(self.leaves.read().hashes())
 	}
 
-	fn children(&self, parent_hash: Block::Hash) -> ClientResult<Vec<Block::Hash>> {
-		children::read_children(&*self.db, columns::META, meta_keys::CHILDREN_PREFIX, parent_hash)
-	}
+	fn children(&self, parent_hash: Block::Hash) -> ClientResult<Vec<Block::Hash>> { unreachable!() 
+
+}
 
 	fn indexed_transaction(&self, hash: DbHash) -> ClientResult<Option<Vec<u8>>> {
 		Ok(self.db.get(columns::TRANSACTION, hash.as_ref()))
 	}
 
-	fn has_indexed_transaction(&self, hash: DbHash) -> ClientResult<bool> {
-		Ok(self.db.contains(columns::TRANSACTION, hash.as_ref()))
-	}
+	fn has_indexed_transaction(&self, hash: DbHash) -> ClientResult<bool> { unreachable!() 
 
-	fn block_indexed_hashes(&self, hash: Block::Hash) -> ClientResult<Option<Vec<DbHash>>> {
-		self.block_indexed_hashes_iter(hash).map(|hashes| hashes.map(Iterator::collect))
-	}
+}
+
+	fn block_indexed_hashes(&self, hash: Block::Hash) -> ClientResult<Option<Vec<DbHash>>> { unreachable!() 
+
+}
 
 	fn block_indexed_body(&self, hash: Block::Hash) -> ClientResult<Option<Vec<Vec<u8>>>> {
 		match self.block_indexed_hashes_iter(hash) {
@@ -982,9 +982,9 @@ impl<Block: BlockT> sc_client_api::backend::BlockImportOperation<Block>
 {
 	type State = RecordStatsState<RefTrackingState<Block>, Block>;
 
-	fn state(&self) -> ClientResult<Option<&Self::State>> {
-		Ok(Some(&self.old_state))
-	}
+	fn state(&self) -> ClientResult<Option<&Self::State>> { unreachable!() 
+
+}
 
 	fn set_block_data(
 		&mut self,
@@ -1152,9 +1152,9 @@ impl<Block: BlockT> EmptyStorage<Block> {
 }
 
 impl<Block: BlockT> sp_state_machine::Storage<HashingFor<Block>> for EmptyStorage<Block> {
-	fn get(&self, _key: &Block::Hash, _prefix: Prefix) -> Result<Option<DBValue>, String> {
-		Ok(None)
-	}
+	fn get(&self, _key: &Block::Hash, _prefix: Prefix) -> Result<Option<DBValue>, String> { unreachable!() 
+
+}
 }
 
 /// Frozen `value` at time `at`.
@@ -1241,11 +1241,11 @@ impl<Block: BlockT> Backend<Block> {
 	}
 
 	/// Reset the shared trie cache.
-	pub fn reset_trie_cache(&self) {
-		if let Some(cache) = &self.shared_trie_cache {
-			cache.reset();
-		}
-	}
+	pub fn reset_trie_cache(&self) { unreachable!() 
+
+
+
+}
 
 	/// Create new memory-backed client backend for tests.
 	#[cfg(any(test, feature = "test-helpers"))]
@@ -1345,9 +1345,9 @@ impl<Block: BlockT> Backend<Block> {
 	#[cfg(feature = "runtime-benchmarks")]
 	pub fn expose_shared_trie_cache(
 		&self,
-	) -> Option<sp_trie::cache::SharedTrieCache<HashingFor<Block>>> {
-		self.shared_trie_cache.clone()
-	}
+	) -> Option<sp_trie::cache::SharedTrieCache<HashingFor<Block>>> { unreachable!() 
+
+}
 
 	fn from_database(
 		db: Arc<dyn Database<DbHash>>,
@@ -2457,25 +2457,25 @@ impl<Block: BlockT> sc_client_api::backend::Backend<Block> for Backend<Block> {
 		&self,
 		hash: Block::Hash,
 		justification: Option<Justification>,
-	) -> ClientResult<()> {
-		let mut transaction = Transaction::new();
-		let header = self.blockchain.expect_header(hash)?;
+	) -> ClientResult<()> { unreachable!() 
 
-		let mut current_transaction_justifications = HashMap::new();
-		let m = self.finalize_block_with_transaction(
-			&mut transaction,
-			hash,
-			&header,
-			None,
-			justification,
-			&mut current_transaction_justifications,
-			true,
-		)?;
 
-		self.storage.db.commit(transaction)?;
-		self.blockchain.update_meta(m);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn append_justification(
 		&self,
@@ -2720,69 +2720,69 @@ impl<Block: BlockT> sc_client_api::backend::Backend<Block> for Backend<Block> {
 		Ok((reverted, reverted_finalized))
 	}
 
-	fn remove_leaf_block(&self, hash: Block::Hash) -> ClientResult<()> {
-		let best_hash = self.blockchain.info().best_hash;
+	fn remove_leaf_block(&self, hash: Block::Hash) -> ClientResult<()> { unreachable!() 
 
-		if best_hash == hash {
-			return Err(sp_blockchain::Error::Backend(format!("Can't remove best block {hash:?}")));
-		}
 
-		let hdr = self.blockchain.header_metadata(hash)?;
-		if !self.have_state_at(hash, hdr.number) {
-			return Err(sp_blockchain::Error::UnknownBlock(format!(
-				"State already discarded for {hash:?}",
-			)));
-		}
 
-		let mut leaves = self.blockchain.leaves.write();
-		if !leaves.contains(hdr.number, hash) {
-			return Err(sp_blockchain::Error::Backend(format!(
-				"Can't remove non-leaf block {hash:?}",
-			)));
-		}
 
-		let mut transaction = Transaction::new();
-		if let Some(commit) = self.storage.state_db.remove(&hash) {
-			apply_state_commit(&mut transaction, commit);
-		}
-		transaction.remove(columns::KEY_LOOKUP, hash.as_ref());
 
-		let children: Vec<_> = self
-			.blockchain()
-			.children(hdr.parent)?
-			.into_iter()
-			.filter(|child_hash| *child_hash != hash)
-			.collect();
-		let parent_leaf = if children.is_empty() {
-			children::remove_children(
-				&mut transaction,
-				columns::META,
-				meta_keys::CHILDREN_PREFIX,
-				hdr.parent,
-			);
-			Some(hdr.parent)
-		} else {
-			children::write_children(
-				&mut transaction,
-				columns::META,
-				meta_keys::CHILDREN_PREFIX,
-				hdr.parent,
-				children,
-			);
-			None
-		};
 
-		let remove_outcome = leaves.remove(hash, hdr.number, parent_leaf);
-		leaves.prepare_transaction(&mut transaction, columns::META, meta_keys::LEAF_PREFIX);
-		if let Err(e) = self.storage.db.commit(transaction) {
-			if let Some(outcome) = remove_outcome {
-				leaves.undo().undo_remove(outcome);
-			}
-			return Err(e.into());
-		}
-		self.blockchain().remove_header_metadata(hash);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn blockchain(&self) -> &BlockchainDb<Block> {
 		&self.blockchain

@@ -31,18 +31,18 @@ impl MdnsClientStream {
         mdns_query_type: MdnsQueryType,
         packet_ttl: Option<u32>,
         ipv4_if: Option<Ipv4Addr>,
-    ) -> (MdnsClientConnect, BufDnsStreamHandle) {
-        Self::new(*MDNS_IPV4, mdns_query_type, packet_ttl, ipv4_if, None)
-    }
+    ) -> (MdnsClientConnect, BufDnsStreamHandle) { unreachable!() 
+
+}
 
     /// associates the socket to the well-known ipv6 multicast address
     pub fn new_ipv6(
         mdns_query_type: MdnsQueryType,
         packet_ttl: Option<u32>,
         ipv6_if: Option<u32>,
-    ) -> (MdnsClientConnect, BufDnsStreamHandle) {
-        Self::new(*MDNS_IPV6, mdns_query_type, packet_ttl, None, ipv6_if)
-    }
+    ) -> (MdnsClientConnect, BufDnsStreamHandle) { unreachable!() 
+
+}
 
     /// it is expected that the resolver wrapper will be responsible for creating and managing
     ///  new UdpClients such that each new client would have a random port (reduce chance of cache
@@ -59,50 +59,50 @@ impl MdnsClientStream {
         packet_ttl: Option<u32>,
         ipv4_if: Option<Ipv4Addr>,
         ipv6_if: Option<u32>,
-    ) -> (MdnsClientConnect, BufDnsStreamHandle) {
-        let (stream_future, sender) =
-            MdnsStream::new(mdns_addr, mdns_query_type, packet_ttl, ipv4_if, ipv6_if);
+    ) -> (MdnsClientConnect, BufDnsStreamHandle) { unreachable!() 
 
-        let stream_future = stream_future
-            .map_ok(move |mdns_stream| Self { mdns_stream })
-            .map_err(ProtoError::from);
 
-        let new_future = Box::new(stream_future);
-        let new_future = MdnsClientConnect(new_future);
 
-        (new_future, sender)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for MdnsClientStream {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(formatter, "mDNS({})", self.mdns_stream.multicast_addr())
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl DnsClientStream for MdnsClientStream {
     type Time = TokioTime;
 
-    fn name_server_addr(&self) -> SocketAddr {
-        self.mdns_stream.multicast_addr()
-    }
+    fn name_server_addr(&self) -> SocketAddr { unreachable!() 
+
+}
 }
 
 impl Stream for MdnsClientStream {
     type Item = Result<SerialMessage, ProtoError>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mdns_stream = &mut self.as_mut().mdns_stream;
-        mdns_stream.map_err(ProtoError::from).poll_next_unpin(cx)
-        // match ready!(self.mdns_stream.poll_next_unpin(cx).map_err(ProtoError::from)) {
-        //     Some(serial_message) => {
-        //         // TODO: for mDNS queries could come from anywhere. It's not clear that there is anything
-        //         //       we can validate in this case.
-        //         Poll::Ready(Some(Ok(serial_message)))
-        //     }
-        //     None => Poll::Ready(None),
-        // }
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A future that resolves to an MdnsClientStream
@@ -113,7 +113,7 @@ pub struct MdnsClientConnect(
 impl Future for MdnsClientConnect {
     type Output = Result<MdnsClientStream, ProtoError>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.0.as_mut().poll_unpin(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }

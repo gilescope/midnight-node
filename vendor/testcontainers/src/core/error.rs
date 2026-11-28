@@ -79,16 +79,16 @@ impl TestcontainersError {
     pub fn other<E>(error: E) -> Self
     where
         E: Into<Box<dyn Error + Send + Sync>>,
-    {
-        Self::Other(error.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl ContainerMissingInfo {
-    pub(crate) fn new(id: impl Into<String>, path: impl Into<String>) -> Self {
-        Self {
-            id: id.into(),
-            path: path.into(),
-        }
-    }
+    pub(crate) fn new(id: impl Into<String>, path: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+}
 }

@@ -42,9 +42,9 @@ impl<T> ReceiverStream<T> {
     }
 
     /// Get back the inner `Receiver`.
-    pub fn into_inner(self) -> Receiver<T> {
-        self.inner
-    }
+    pub fn into_inner(self) -> Receiver<T> { unreachable!() 
+
+}
 
     /// Closes the receiving half of a channel without dropping it.
     ///
@@ -89,19 +89,19 @@ impl<T> Stream for ReceiverStream<T> {
 }
 
 impl<T> AsRef<Receiver<T>> for ReceiverStream<T> {
-    fn as_ref(&self) -> &Receiver<T> {
-        &self.inner
-    }
+    fn as_ref(&self) -> &Receiver<T> { unreachable!() 
+
+}
 }
 
 impl<T> AsMut<Receiver<T>> for ReceiverStream<T> {
-    fn as_mut(&mut self) -> &mut Receiver<T> {
-        &mut self.inner
-    }
+    fn as_mut(&mut self) -> &mut Receiver<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<Receiver<T>> for ReceiverStream<T> {
-    fn from(recv: Receiver<T>) -> Self {
-        Self::new(recv)
-    }
+    fn from(recv: Receiver<T>) -> Self { unreachable!() 
+
+}
 }

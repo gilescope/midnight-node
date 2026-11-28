@@ -34,13 +34,13 @@ pub enum ObjectKey {
 }
 impl ObjectKey {
     /// convert the given `ObjectKey` into a CBOR [`Value`](./struct.Value.html)
-    pub fn value(self) -> Value {
-        match self {
-            ObjectKey::Integer(v) => Value::U64(v),
-            ObjectKey::Bytes(v) => Value::Bytes(v),
-            ObjectKey::Text(v) => Value::Text(v),
-        }
-    }
+    pub fn value(self) -> Value { unreachable!() 
+
+
+
+
+
+}
 }
 impl Serialize for ObjectKey {
     fn serialize<'se, W: Write + Sized>(
@@ -55,17 +55,17 @@ impl Serialize for ObjectKey {
     }
 }
 impl Deserialize for ObjectKey {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        match raw.cbor_type()? {
-            Type::UnsignedInteger => Ok(ObjectKey::Integer(raw.unsigned_integer()?)),
-            Type::Bytes => Ok(ObjectKey::Bytes(raw.bytes()?)),
-            Type::Text => Ok(ObjectKey::Text(raw.text()?)),
-            t => Err(Error::CustomError(format!(
-                "Type `{:?}' is not a support type for CBOR Map's key",
-                t
-            ))),
-        }
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// All possible CBOR supported values.
@@ -132,75 +132,75 @@ impl Serialize for Value {
     }
 }
 impl Deserialize for Value {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        match raw.cbor_type()? {
-            Type::UnsignedInteger => Ok(Value::U64(raw.unsigned_integer()?)),
-            Type::NegativeInteger => Ok(Value::I64(raw.negative_integer()?)),
-            Type::Bytes => Ok(Value::Bytes(raw.bytes()?)),
-            Type::Text => Ok(Value::Text(raw.text()?)),
-            Type::Array => {
-                let len = raw.array()?;
-                let mut vec = Vec::new();
-                match len {
-                    Len::Indefinite => {
-                        while {
-                            let t = raw.cbor_type()?;
-                            if t == Type::Special {
-                                let special = raw.special()?;
-                                assert_eq!(special, Special::Break);
-                                false
-                            } else {
-                                vec.push(Deserialize::deserialize(raw)?);
-                                true
-                            }
-                        } {}
-                        Ok(Value::IArray(vec))
-                    }
-                    Len::Len(len) => {
-                        for _ in 0..len {
-                            vec.push(Deserialize::deserialize(raw)?);
-                        }
-                        Ok(Value::Array(vec))
-                    }
-                }
-            }
-            Type::Map => {
-                let len = raw.map()?;
-                let mut vec = BTreeMap::new();
-                match len {
-                    Len::Indefinite => {
-                        while {
-                            let t = raw.cbor_type()?;
-                            if t == Type::Special {
-                                let special = raw.special()?;
-                                assert_eq!(special, Special::Break);
-                                false
-                            } else {
-                                let k = Deserialize::deserialize(raw)?;
-                                let v = Deserialize::deserialize(raw)?;
-                                vec.insert(k, v);
-                                true
-                            }
-                        } {}
-                        Ok(Value::IObject(vec))
-                    }
-                    Len::Len(len) => {
-                        for _ in 0..len {
-                            let k = Deserialize::deserialize(raw)?;
-                            let v = Deserialize::deserialize(raw)?;
-                            vec.insert(k, v);
-                        }
-                        Ok(Value::Object(vec))
-                    }
-                }
-            }
-            Type::Tag => {
-                let tag = raw.tag()?;
-                Ok(Value::Tag(tag, Box::new(Deserialize::deserialize(raw)?)))
-            }
-            Type::Special => Ok(Value::Special(raw.special()?)),
-        }
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

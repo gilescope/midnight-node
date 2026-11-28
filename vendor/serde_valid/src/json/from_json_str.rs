@@ -26,9 +26,9 @@ impl<'de, T> FromJsonStr<'de> for T
 where
     T: serde::de::Deserialize<'de> + crate::Validate,
 {
-    fn from_json_str(str: &'de str) -> Result<Self, crate::Error<serde_json::Error>> {
-        let model: Self = serde_json::from_str(str)?;
-        model.validate().map_err(crate::Error::ValidationError)?;
-        Ok(model)
-    }
+    fn from_json_str(str: &'de str) -> Result<Self, crate::Error<serde_json::Error>> { unreachable!() 
+
+
+
+}
 }

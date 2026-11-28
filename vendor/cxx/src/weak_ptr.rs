@@ -28,14 +28,14 @@ where
     /// Makes a new WeakPtr wrapping a null pointer.
     ///
     /// Matches the behavior of default-constructing a std::weak\_ptr.
-    pub fn null() -> Self {
-        let mut weak_ptr = MaybeUninit::<WeakPtr<T>>::uninit();
-        let new = weak_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__null(new);
-            weak_ptr.assume_init()
-        }
-    }
+    pub fn null() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Upgrades a non-owning reference into an owning reference if possible,
     /// otherwise to a null reference.
@@ -44,15 +44,15 @@ where
     pub fn upgrade(&self) -> SharedPtr<T>
     where
         T: SharedPtrTarget,
-    {
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        let mut shared_ptr = MaybeUninit::<SharedPtr<T>>::uninit();
-        let new = shared_ptr.as_mut_ptr().cast();
-        unsafe {
-            T::__upgrade(this, new);
-            shared_ptr.assume_init()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T> Send for WeakPtr<T> where T: Send + Sync + WeakPtrTarget {}
@@ -62,34 +62,34 @@ impl<T> Clone for WeakPtr<T>
 where
     T: WeakPtrTarget,
 {
-    fn clone(&self) -> Self {
-        let mut weak_ptr = MaybeUninit::<WeakPtr<T>>::uninit();
-        let new = weak_ptr.as_mut_ptr().cast();
-        let this = ptr::from_ref::<Self>(self).cast::<c_void>();
-        unsafe {
-            T::__clone(this, new);
-            weak_ptr.assume_init()
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for WeakPtr<T>
 where
     T: WeakPtrTarget,
 {
-    fn drop(&mut self) {
-        let this = ptr::from_mut::<Self>(self).cast::<c_void>();
-        unsafe { T::__drop(this) }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 impl<T> Debug for WeakPtr<T>
 where
     T: Debug + WeakPtrTarget + SharedPtrTarget,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.upgrade(), formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Trait bound for types which may be used as the `T` inside of a `WeakPtr<T>`

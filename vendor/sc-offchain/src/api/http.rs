@@ -573,26 +573,26 @@ impl HttpApi {
 }
 
 impl fmt::Debug for HttpApi {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_list().entries(self.requests.iter()).finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for HttpApiRequest {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			HttpApiRequest::NotDispatched(_, _) => {
-				f.debug_tuple("HttpApiRequest::NotDispatched").finish()
-			},
-			HttpApiRequest::Dispatched(_) => f.debug_tuple("HttpApiRequest::Dispatched").finish(),
-			HttpApiRequest::Response(HttpApiRequestRp { status_code, headers, .. }) => f
-				.debug_tuple("HttpApiRequest::Response")
-				.field(status_code)
-				.field(headers)
-				.finish(),
-			HttpApiRequest::Fail(err) => f.debug_tuple("HttpApiRequest::Fail").field(err).finish(),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Message send from the API to the worker.
@@ -755,22 +755,22 @@ impl Future for HttpWorker {
 }
 
 impl fmt::Debug for HttpWorker {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_list().entries(self.requests.iter()).finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for HttpWorkerRequest {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			HttpWorkerRequest::Dispatched(_) => {
-				f.debug_tuple("HttpWorkerRequest::Dispatched").finish()
-			},
-			HttpWorkerRequest::ReadBody { .. } => {
-				f.debug_tuple("HttpWorkerRequest::Response").finish()
-			},
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

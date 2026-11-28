@@ -285,13 +285,13 @@ where
     C: WeierstrassCurve,
     B: FieldEmulationParams<F, C::Base>,
 {
-    fn inner_zero() -> C::CryptographicGroup {
-        C::CryptographicGroup::identity()
-    }
+    fn inner_zero() -> C::CryptographicGroup { unreachable!() 
 
-    fn inner_one() -> Self::Element {
-        C::CryptographicGroup::generator()
-    }
+}
+
+    fn inner_one() -> Self::Element { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -317,12 +317,12 @@ where
 {
     type Config = ForeignWeierstrassEccConfig<C>;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F, C, B, S, N> AssignmentInstructions<F, AssignedForeignPoint<F, C, B>>
@@ -420,11 +420,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedForeignPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        self.as_public_input(layouter, assigned)?
-            .iter()
-            .try_for_each(|c| self.native_gadget.constrain_as_public_input(layouter, c))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Inherit assignment instructions for [AssignedNative], from the
@@ -446,17 +446,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<<S::Scalar as InnerValue>::Element>,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign(layouter, value)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: <S::Scalar as InnerValue>::Element,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign_fixed(layouter, constant)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 }
 
 /// Inherit assignment instructions for [AssignedField], from the
@@ -478,17 +478,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<<S::Scalar as InnerValue>::Element>,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign(layouter, value)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: <S::Scalar as InnerValue>::Element,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign_fixed(layouter, constant)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 }
 
 impl<F, C, B, S, N> AssertionInstructions<F, AssignedForeignPoint<F, C, B>>
@@ -521,40 +521,40 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignPoint<F, C, B>,
         q: &AssignedForeignPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        let equal = self.is_equal(layouter, p, q)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &equal, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        if constant.is_identity().into() {
-            self.assert_zero(layouter, p)
-        } else {
-            let coordinates = constant.into().coordinates().expect("Valid point");
-            self.base_field_chip().assert_equal_to_fixed(layouter, &p.x, coordinates.0)?;
-            self.base_field_chip().assert_equal_to_fixed(layouter, &p.y, coordinates.1)?;
-            self.assert_non_zero(layouter, p)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        if constant.is_identity().into() {
-            self.assert_non_zero(layouter, p)
-        } else {
-            let equal = self.is_equal_to_fixed(layouter, p, constant)?;
-            self.native_gadget.assert_equal_to_fixed(layouter, &equal, false)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F, C, B, S, N> EqualityInstructions<F, AssignedForeignPoint<F, C, B>>
@@ -592,37 +592,37 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedForeignPoint<F, C, B>,
         y: &AssignedForeignPoint<F, C, B>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal(layouter, x, y)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedBit<F>, Error> {
-        if constant.is_identity().into() {
-            Ok(p.is_id.clone())
-        } else {
-            let coordinates = constant.into().coordinates().expect("Valid point");
-            let eq_x = self.base_field_chip().is_equal_to_fixed(layouter, &p.x, coordinates.0)?;
-            let eq_y = self.base_field_chip().is_equal_to_fixed(layouter, &p.y, coordinates.1)?;
-            let p_is_not_id = self.native_gadget.not(layouter, &p.is_id)?;
-            self.native_gadget.and(layouter, &[eq_x, eq_y, p_is_not_id])
-        }
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedForeignPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, C, B, S, N> ZeroInstructions<F, AssignedForeignPoint<F, C, B>>
@@ -639,9 +639,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedForeignPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal_to_fixed(layouter, &x.is_id, true)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_non_zero(
         &self,
@@ -873,34 +873,34 @@ where
         layouter: &mut impl Layouter<F>,
         scalar: C::ScalarField,
         base: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        // We leverage the existing implementation for `mul_by_u128` when the scalar has
-        // 128 bits. Otherwise, we just default to a standard multiplication by an
-        // assigned-fixed scalar.
-        let scalar_as_big = scalar.to_biguint();
-        if scalar_as_big.bits() <= 128 {
-            let n = scalar_as_big
-                .to_u64_digits()
-                .iter()
-                .rev()
-                .fold(0u128, |acc, limb| (acc << 64) | (*limb as u128));
+    ) -> Result<Self::Point, Error> { unreachable!() 
 
-            // `mul_by_u128` is incomplete (it cannot take the identity).
-            // Change the base in case it is the identity and then change
-            // the result back when necessary.
-            let id = self.assign_fixed(layouter, C::CryptographicGroup::identity())?;
-            let g = self.assign_fixed(layouter, C::CryptographicGroup::generator())?;
-            let p = self.select(layouter, &base.is_id, &g, base)?;
-            let r = self.mul_by_u128(layouter, n, &p)?;
-            return self.select(layouter, &base.is_id, &id, &r);
-        }
-        let scalar_bits = scalar
-            .to_bits_le(None)
-            .iter()
-            .map(|b| self.native_gadget.assign_fixed(layouter, *b))
-            .collect::<Result<Vec<_>, Error>>()?;
-        self.msm_by_le_bits(layouter, &[scalar_bits], std::slice::from_ref(base))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn point_from_coordinates(
         &self,
@@ -951,13 +951,13 @@ where
         Ok(p)
     }
 
-    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.x.clone()
-    }
+    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
 
-    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.y.clone()
-    }
+}
+
+    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
+
+}
 
     fn x(
         &self,
@@ -1506,99 +1506,99 @@ where
         layouter: &mut impl Layouter<F>,
         table: &[AssignedForeignPoint<F, C, B>],
         selected: &[Value<C::CryptographicGroup>],
-    ) -> Result<Vec<AssignedForeignPoint<F, C, B>>, Error> {
-        let n = table.len();
-        let k = selected.len();
-        assert!(k <= n);
+    ) -> Result<Vec<AssignedForeignPoint<F, C, B>>, Error> { unreachable!() 
 
-        // Just to make sure, although we would have RAM issues otherwise.
-        assert!((n as u128) < (1 << (F::NUM_BITS / 2)));
 
-        // Assert that the table points are not the identity.
-        table.iter().try_for_each(|point| self.assert_non_zero(layouter, point))?;
 
-        // Load the table with a fresh tag, and increase the tag for the next use.
-        // This associates index i from 0 to k-1 to the i-th table entry.
-        //
-        // TODO: Having an independent function for loading the table of points would
-        // allow us to share the table if this function is invoked several times on
-        // a common table.
-        let tag_cnt = *self.tag_cnt.borrow();
-        self.tag_cnt.replace(tag_cnt + 1);
-        self.load_multi_select_table(layouter, table, F::from(tag_cnt))?;
 
-        // Find the index for each of the `k` selected points.
-        let table_values =
-            Value::<Vec<C::CryptographicGroup>>::from_iter(table.iter().map(|point| point.value()));
-        let selected_idxs = selected
-            .iter()
-            .map(|point_value| {
-                point_value
-                    .zip(table_values.clone())
-                    .map(|(p, ts)| ts.iter().position(|table_val| *table_val == p).unwrap_or(0))
-            })
-            .collect::<Vec<_>>();
 
-        // Assert that the selected values were provided in order of occurrence, this is
-        // just a sanity check on CPU.
-        Value::<Vec<usize>>::from_iter(selected_idxs.clone())
-            .error_if_known_and(|idxs| idxs.iter().zip(idxs.iter().skip(1)).any(|(i, j)| i >= j))?;
 
-        // Witness the selected indices.
-        let assigned_selected_idxs = selected_idxs
-            .clone()
-            .iter()
-            .map(|i_value| self.native_gadget.assign(layouter, i_value.map(|i| F::from(i as u64))))
-            .collect::<Result<Vec<AssignedNative<F>>, Error>>()?;
 
-        // Introduce constraints that guarantee that all the assigned indices are
-        // different. For this, we will compute the delta between indices and enforce
-        // that they are all in the range [1, l] where l is a small bound, greater than
-        // or equal to `n` for completeness, that prevents wrap-arounds.
-        // Choosing `l` as a power of 2 will make range-checks slightly more efficient.
-        let l = BigUint::one() << BigUint::from(n).bits();
-        assigned_selected_idxs
-            .iter()
-            .zip(assigned_selected_idxs.iter().skip(1))
-            .try_for_each(|(idx, next_idx)| {
-                let diff_minus_one = self.native_gadget.linear_combination(
-                    layouter,
-                    &[(F::ONE, next_idx.clone()), (-F::ONE, idx.clone())],
-                    -F::ONE,
-                )?;
-                self.native_gadget.assert_lower_than_fixed(layouter, &diff_minus_one, &l)
-            })?;
 
-        // Witness the selected points while asserting they are on the table.
-        let mut unwrapped_selected_idxs = vec![0; k];
-        selected_idxs.iter().enumerate().for_each(|(i, idx)| {
-            idx.map(|j| unwrapped_selected_idxs[i] = j);
-        });
-        let selected_points = unwrapped_selected_idxs
-            .iter()
-            .zip(assigned_selected_idxs.iter())
-            .map(|(i, selected_idx)| {
-                let (xs, ys) = self.fill_dynamic_lookup_row(
-                    layouter,
-                    &table[*i],
-                    selected_idx,
-                    F::from(tag_cnt),
-                    true,
-                )?;
-                let x = AssignedField::<F, C::Base, B>::from_limbs_unsafe(xs);
-                let y = AssignedField::<F, C::Base, B>::from_limbs_unsafe(ys);
-                let is_id = self.native_gadget.assign_fixed(layouter, false)?;
-                Ok(AssignedForeignPoint::<F, C, B> {
-                    point: table[*i].value(),
-                    is_id,
-                    x,
-                    y,
-                })
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        Ok(selected_points)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assert that the given two points have a different x-coordinate.
     ///
@@ -1939,21 +1939,21 @@ where
         layouter: &mut impl Layouter<F>,
         scalars: &[Vec<AssignedBit<F>>],
         bases: &[AssignedForeignPoint<F, C, B>],
-    ) -> Result<AssignedForeignPoint<F, C, B>, Error> {
-        // Windows of size 4 seem to be optimal for 256-bit scalar fields,
-        // because k = 4 minimizes 2^k + 256 / k.
-        // TODO: Pick window size based on C::ScalarField::NUM_BITS?
-        const WS: usize = 4;
-        let scalars = scalars
-            .iter()
-            .map(|bits| {
-                bits.chunks(WS)
-                    .map(|chunk| self.native_gadget.assigned_from_le_bits(layouter, chunk))
-                    .collect::<Result<Vec<_>, Error>>()
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
-        self.windowed_msm::<WS>(layouter, &scalars, bases)
-    }
+    ) -> Result<AssignedForeignPoint<F, C, B>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Takes a (potentially full-size) assigned scalar `x` and an assigned
     /// point `P` and returns 2 assigned scalars `(x1, x2)` and 2 assigned

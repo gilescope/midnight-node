@@ -215,9 +215,9 @@ impl Color {
 }
 
 impl Default for Color {
-    fn default() -> Self {
-        Color::Primary
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<Color> for Style {

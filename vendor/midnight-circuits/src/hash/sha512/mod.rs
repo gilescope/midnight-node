@@ -30,10 +30,10 @@ use crate::{
 };
 
 impl<F: CircuitField> HashCPU<u8, [u8; 64]> for Sha512Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 64] {
-        let output = sha2::Sha512::digest(inputs);
-        output.into_iter().collect::<Vec<_>>().try_into().unwrap()
-    }
+    fn hash(inputs: &[u8]) -> [u8; 64] { unreachable!() 
+
+
+}
 }
 
 impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 64]>

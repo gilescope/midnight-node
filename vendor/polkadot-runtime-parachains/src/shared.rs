@@ -86,40 +86,40 @@ impl<Hash: PartialEq + Copy, BlockNumber: AtLeast32BitUnsigned + Copy>
 		claim_queue: BTreeMap<CoreIndex, VecDeque<Id>>,
 		number: BlockNumber,
 		max_ancestry_len: u32,
-	) {
-		if self.buffer.iter().any(|info| info.scheduling_parent == scheduling_parent) {
-			// Already present.
-			return;
-		}
+	) { unreachable!() 
 
-		let claim_queue = transpose_claim_queue(claim_queue);
 
-		self.buffer.push_back(SchedulingParentInfo { scheduling_parent, claim_queue });
 
-		self.latest_number = number;
-		while self.buffer.len() > (max_ancestry_len as usize) {
-			let _ = self.buffer.pop_front();
-		}
 
-		// We only allow scheduling parents within the same sessions, the buffer
-		// gets cleared on session changes.
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Attempt to acquire the state root and block number to be used when building
 	/// upon the given scheduling-parent.
 	pub(crate) fn acquire_info(
 		&self,
 		scheduling_parent: Hash,
-	) -> Option<(&SchedulingParentInfo<Hash>, BlockNumber)> {
-		let pos = self
-			.buffer
-			.iter()
-			.position(|info| info.scheduling_parent == scheduling_parent)?;
-		let age = (self.buffer.len() - 1) - pos;
-		let number = self.latest_number - BlockNumber::from(age as u32);
+	) -> Option<(&SchedulingParentInfo<Hash>, BlockNumber)> { unreachable!() 
 
-		Some((&self.buffer[pos], number))
-	}
+
+
+
+
+
+
+
+}
 }
 
 #[frame_support::pallet]
@@ -187,9 +187,9 @@ pub mod pallet {
 
 impl<T: Config> Pallet<T> {
 	/// Called by the initializer to initialize the configuration pallet.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Called by the initializer to finalize the configuration pallet.
 	pub(crate) fn initializer_finalize() {}
@@ -202,82 +202,82 @@ impl<T: Config> Pallet<T> {
 		random_seed: [u8; 32],
 		new_config: &HostConfiguration<BlockNumberFor<T>>,
 		all_validators: Vec<ValidatorId>,
-	) -> Vec<ValidatorId> {
-		// Drop allowed scheduling parents buffer on a session change.
-		//
-		// During the initialization of the next block we always add its parent
-		// to the tracker.
-		//
-		// With asynchronous backing candidates built on top of scheduling
-		// parent `R` are still restricted by the runtime to be backed
-		// by the group assigned at `number(R) + 1`, which is guaranteed
-		// to be in the current session.
-		AllowedSchedulingParents::<T>::mutate(|tracker| tracker.buffer.clear());
+	) -> Vec<ValidatorId> { unreachable!() 
 
-		// Prune relay parents from sessions that are now too old.
-		let oldest_allowed_session =
-			session_index.saturating_sub(new_config.max_relay_parent_session_age);
-		let oldest_stored = OldestRelayParentSession::<T>::get();
 
-		// Only prune and advance the pointer if the allowed oldest session has moved
-		// forward. If max_relay_parent_session_age was increased at runtime,
-		// oldest_allowed_session may be less than oldest_stored; in that case, entries
-		// for those older sessions were already pruned in prior blocks and we must not
-		// move the pointer backward.
-		if oldest_allowed_session > oldest_stored {
-			for expired in oldest_stored..oldest_allowed_session {
-				let _ = AllowedRelayParents::<T>::clear_prefix(expired, u32::MAX, None);
-				MinimumRelayParentNumber::<T>::remove(expired);
-			}
-			OldestRelayParentSession::<T>::set(oldest_allowed_session);
-		}
 
-		CurrentSessionIndex::<T>::set(session_index);
-		let mut rng: ChaCha20Rng = SeedableRng::from_seed(random_seed);
 
-		let mut shuffled_indices: Vec<_> = (0..all_validators.len())
-			.enumerate()
-			.map(|(i, _)| ValidatorIndex(i as _))
-			.collect();
 
-		shuffled_indices.shuffle(&mut rng);
 
-		if let Some(max) = new_config.max_validators {
-			shuffled_indices.truncate(max as usize);
-		}
 
-		let active_validator_keys =
-			crate::util::take_active_subset(&shuffled_indices, &all_validators);
 
-		ActiveValidatorIndices::<T>::set(shuffled_indices);
-		ActiveValidatorKeys::<T>::set(active_validator_keys.clone());
 
-		active_validator_keys
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the session index that should be used for any future scheduled changes.
-	pub fn scheduled_session() -> SessionIndex {
-		CurrentSessionIndex::<T>::get().saturating_add(SESSION_DELAY)
-	}
+	pub fn scheduled_session() -> SessionIndex { unreachable!() 
+
+}
 
 	/// Fetches disabled validators list from session pallet.
 	/// CAVEAT: this might produce incorrect results on session boundaries
-	pub fn disabled_validators() -> Vec<ValidatorIndex> {
-		let shuffled_indices = ActiveValidatorIndices::<T>::get();
-		// mapping from raw validator index to `ValidatorIndex`
-		// this computation is the same within a session, but should be cheap
-		let reverse_index = shuffled_indices
-			.iter()
-			.enumerate()
-			.map(|(i, v)| (v.0, ValidatorIndex(i as u32)))
-			.collect::<BTreeMap<u32, ValidatorIndex>>();
+	pub fn disabled_validators() -> Vec<ValidatorIndex> { unreachable!() 
 
-		// we might have disabled validators who are not parachain validators
-		T::DisabledValidators::disabled_validators()
-			.iter()
-			.filter_map(|v| reverse_index.get(v).cloned())
-			.collect()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Called at the beginning of each block to update the allowed scheduling and relay parents.
 	///
@@ -289,41 +289,41 @@ impl<T: Config> Pallet<T> {
 		max_ancestry_len: u32,
 		storage_root: T::Hash,
 		session_index: SessionIndex,
-	) {
-		// Update the allowed scheduling parents.
-		AllowedSchedulingParents::<T>::mutate(|tracker| {
-			tracker.update(hash, cq, block_number, max_ancestry_len);
-		});
+	) { unreachable!() 
 
-		// Insert this block's parent as an allowed relay parent for the current session.
-		AllowedRelayParents::<T>::insert(
-			session_index,
-			hash,
-			RelayParentInfo { number: block_number, state_root: storage_root },
-		);
 
-		// Track the minimum relay parent number for this session.
-		// Only set on the first relay parent of the session (subsequent blocks have
-		// higher numbers).
-		if !MinimumRelayParentNumber::<T>::contains_key(session_index) {
-			MinimumRelayParentNumber::<T>::insert(session_index, block_number);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Retrieve relay parent info by session index and relay parent hash.
 	pub fn get_relay_parent_info(
 		session_index: SessionIndex,
 		relay_parent: T::Hash,
-	) -> Option<RelayParentInfo<T::Hash, BlockNumberFor<T>>> {
-		AllowedRelayParents::<T>::get(session_index, relay_parent)
-	}
+	) -> Option<RelayParentInfo<T::Hash, BlockNumberFor<T>>> { unreachable!() 
+
+}
 
 	/// Get the minimum allowed relay parent block number across all sessions.
 	/// Returns the minimum from the oldest session's entry in `MinimumRelayParentNumber`.
-	pub fn get_minimum_relay_parent_number() -> Option<BlockNumberFor<T>> {
-		let oldest_session = OldestRelayParentSession::<T>::get();
-		MinimumRelayParentNumber::<T>::get(oldest_session)
-	}
+	pub fn get_minimum_relay_parent_number() -> Option<BlockNumberFor<T>> { unreachable!() 
+
+
+}
 
 	/// Test function for setting the current session index.
 	#[cfg(any(feature = "std", feature = "runtime-benchmarks", test))]

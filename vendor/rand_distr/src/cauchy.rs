@@ -48,11 +48,11 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ScaleTooSmall => "scale is not positive in Cauchy distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -64,26 +64,26 @@ where F: Float + FloatConst, Standard: Distribution<F>
 {
     /// Construct a new `Cauchy` with the given shape parameters
     /// `median` the peak location and `scale` the scale factor.
-    pub fn new(median: F, scale: F) -> Result<Cauchy<F>, Error> {
-        if !(scale > F::zero()) {
-            return Err(Error::ScaleTooSmall);
-        }
-        Ok(Cauchy { median, scale })
-    }
+    pub fn new(median: F, scale: F) -> Result<Cauchy<F>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Cauchy<F>
 where F: Float + FloatConst, Standard: Distribution<F>
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        // sample from [0, 1)
-        let x = Standard.sample(rng);
-        // get standard cauchy random number
-        // note that π/2 is not exactly representable, even if x=0.5 the result is finite
-        let comp_dev = (F::PI() * x).tan();
-        // shift and scale according to parameters
-        self.median + self.scale * comp_dev
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -84,9 +84,9 @@ impl Value {
     /// let value = Value::serialize(vec![4, 5, 6]).unwrap();
     /// assert_eq!(value, vec![4, 5, 6].into());
     /// ```
-    pub fn serialize<T: Serialize>(value: T) -> Result<Self, Error> {
-        value.serialize(ValueSerializer)
-    }
+    pub fn serialize<T: Serialize>(value: T) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Deserialize `self` into any deserializable `T`.
     ///
@@ -136,16 +136,16 @@ impl Value {
     /// assert!(value.clone().find("apple.pie").is_none());
     /// assert!(value.clone().find("pineapple").is_none());
     /// ```
-    pub fn find(self, path: &str) -> Option<Value> {
-        fn find(mut keys: Split<char>, value: Value) -> Option<Value> {
-            match keys.next() {
-                Some(k) if !k.is_empty() => find(keys, value.into_dict()?.remove(k)?),
-                Some(_) | None => Some(value)
-            }
-        }
+    pub fn find(self, path: &str) -> Option<Value> { unreachable!() 
 
-        find(path.split('.'), self)
-    }
+
+
+
+
+
+
+
+}
 
     /// Exactly like [`Value::find()`] but does not consume `self`,
     /// returning a reference to the found value, if any, instead.
@@ -239,9 +239,9 @@ impl Value {
     /// let converted = value.to_u128();
     /// assert_eq!(converted, Some(123));
     /// ```
-    pub fn to_u128(&self) -> Option<u128> {
-        self.to_num()?.to_u128()
-    }
+    pub fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+}
 
     /// Converts `self` into an `i128` if `self` is an signed `Value::Num`
     /// variant.
@@ -258,9 +258,9 @@ impl Value {
     /// let value: Value = Value::from(5000i64);
     /// assert_eq!(value.to_i128(), Some(5000i128));
     /// ```
-    pub fn to_i128(&self) -> Option<i128> {
-        self.to_num()?.to_i128()
-    }
+    pub fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+}
 
     /// Converts `self` into an `f64` if `self` is either a [`Num::F32`] or
     /// [`Num::F64`].
@@ -277,9 +277,9 @@ impl Value {
     /// let value: Value = Value::from(7.0f64);
     /// assert_eq!(value.to_f64(), Some(7.0f64));
     /// ```
-    pub fn to_f64(&self) -> Option<f64> {
-        self.to_num()?.to_f64()
-    }
+    pub fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+}
 
     /// Converts `self` to a `bool` if it is a [`Value::Bool`], or if it is a
     /// [`Value::String`] or a [`Value::Num`] with a boolean interpretation.
@@ -316,29 +316,29 @@ impl Value {
     /// let value = Value::from("hello");
     /// assert_eq!(value.to_bool_lossy(), None);
     /// ```
-    pub fn to_bool_lossy(&self) -> Option<bool> {
-        match self {
-            Value::Bool(_, b) => Some(*b),
-            Value::Num(_, num) => match num.to_u128_lossy() {
-                Some(0) => Some(false),
-                Some(1) => Some(true),
-                _ => None
-            }
-            Value::String(_, s) => {
-                const TRUE: &[&str] = &["true", "yes", "1", "on"];
-                const FALSE: &[&str] = &["false", "no", "0", "off"];
+    pub fn to_bool_lossy(&self) -> Option<bool> { unreachable!() 
 
-                if TRUE.iter().any(|v| uncased::eq(v, s)) {
-                    Some(true)
-                } else if FALSE.iter().any(|v| uncased::eq(v, s)) {
-                    Some(false)
-                } else {
-                    None
-                }
-            },
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts `self` to a [`Num`] if it is a [`Value::Num`] or if it is a
     /// [`Value::String`] that parses as a `usize` ([`Num::USize`]), `isize`
@@ -361,13 +361,13 @@ impl Value {
     /// let value = Value::from("7000.5");
     /// assert_eq!(value.to_num_lossy(), Some(Num::F64(7000.5)));
     /// ```
-    pub fn to_num_lossy(&self) -> Option<Num> {
-        match self {
-            Value::Num(_, num) => Some(*num),
-            Value::String(_, s) => s.parse().ok(),
-            _ => None,
-        }
-    }
+    pub fn to_num_lossy(&self) -> Option<Num> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts `self` into the corresponding [`Actual`].
     ///
@@ -382,17 +382,17 @@ impl Value {
     /// assert_eq!(Value::from('a').to_actual(), Actual::Char('a'));
     /// assert_eq!(Value::from(&[1, 2, 3]).to_actual(), Actual::Seq);
     /// ```
-    pub fn to_actual(&self) -> Actual {
-        match self {
-            Value::String(_, s) => Actual::Str(s.into()),
-            Value::Char(_, c) => Actual::Char(*c),
-            Value::Bool(_, b) => Actual::Bool(*b),
-            Value::Num(_, n) => n.to_actual(),
-            Value::Empty(_, e) => e.to_actual(),
-            Value::Dict(_, _) => Actual::Map,
-            Value::Array(_, _) => Actual::Seq,
-        }
-    }
+    pub fn to_actual(&self) -> Actual { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn tag_mut(&mut self) -> &mut Tag {
         match self {
@@ -422,32 +422,32 @@ impl Value {
 }
 
 impl std::fmt::Debug for Value {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::String(_, v) => f.debug_tuple("String").field(v).finish(),
-            Self::Char(_, v) => f.debug_tuple("Char").field(v).finish(),
-            Self::Bool(_, v) => f.debug_tuple("Bool").field(v).finish(),
-            Self::Num(_, v) => f.debug_tuple("Num").field(v).finish(),
-            Self::Empty(_, v) => f.debug_tuple("Empty").field(v).finish(),
-            Self::Dict(_, v) => f.debug_tuple("Dict").field(v).finish(),
-            Self::Array(_, v) => f.debug_tuple("Array").field(v).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for Value {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Value::String(_, v1), Value::String(_, v2)) => v1 == v2,
-            (Value::Char(_, v1), Value::Char(_, v2)) => v1 == v2,
-            (Value::Bool(_, v1), Value::Bool(_, v2)) => v1 == v2,
-            (Value::Num(_, v1), Value::Num(_, v2)) => v1 == v2,
-            (Value::Empty(_, v1), Value::Empty(_, v2)) => v1 == v2,
-            (Value::Dict(_, v1), Value::Dict(_, v2)) => v1 == v2,
-            (Value::Array(_, v1), Value::Array(_, v2)) => v1 == v2,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_from_array {
@@ -465,15 +465,15 @@ macro_rules! impl_from_array {
 impl_from_array!(1, 2, 3, 4, 5, 6, 7, 8);
 
 impl From<&str> for Value {
-    fn from(value: &str) -> Value {
-        Value::String(Tag::Default, value.to_string())
-    }
+    fn from(value: &str) -> Value { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<Value> + Clone> From<&'a [T]> for Value {
-    fn from(value: &'a [T]) -> Value {
-        Value::Array(Tag::Default, value.iter().map(|v| v.clone().into()).collect())
-    }
+    fn from(value: &'a [T]) -> Value { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<Value>> From<Vec<T>> for Value {
@@ -512,24 +512,24 @@ macro_rules! try_convert {
 impl FromStr for Num {
     type Err = Either<ParseIntError, ParseFloatError>;
 
-    fn from_str(string: &str) -> Result<Self, Self::Err> {
-        let string = string.trim();
-        if string.contains('.') {
-            if string.len() <= (f32::DIGITS as usize + 1) {
-                Ok(string.parse::<f32>().map_err(Either::Right)?.into())
-            } else {
-                Ok(string.parse::<f64>().map_err(Either::Right)?.into())
-            }
-        } else if string.starts_with('-') {
-            let int = string.parse::<i128>().map_err(Either::Left)?;
-            try_convert![int => i8, i16, i32, i64];
-            Ok(int.into())
-        } else {
-            let uint = string.parse::<u128>().map_err(Either::Left)?;
-            try_convert![uint => u8, u16, u32, u64];
-            Ok(uint.into())
-        }
-    }
+    fn from_str(string: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_from_for_value! {
@@ -587,14 +587,14 @@ impl Num {
     /// let num: Num = (u32::max_value() as u64 + 1).into();
     /// assert_eq!(num.to_u32(), None);
     /// ```
-    pub fn to_u32(self) -> Option<u32> {
-        Some(match self {
-            Num::U8(v) => v as u32,
-            Num::U16(v) => v as u32,
-            Num::U32(v) => v as u32,
-            _ => return None,
-        })
-    }
+    pub fn to_u32(self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts `self` into a `u128` if `self` is an unsigned variant.
     ///
@@ -606,17 +606,17 @@ impl Num {
     /// let num: Num = 123u8.into();
     /// assert_eq!(num.to_u128(), Some(123));
     /// ```
-    pub fn to_u128(self) -> Option<u128> {
-        Some(match self {
-            Num::U8(v) => v as u128,
-            Num::U16(v) => v as u128,
-            Num::U32(v) => v as u128,
-            Num::U64(v) => v as u128,
-            Num::U128(v) => v as u128,
-            Num::USize(v) => v as u128,
-            _ => return None,
-        })
-    }
+    pub fn to_u128(self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts `self` into a `u128` if it is non-negative, even if `self` is
     /// of a signed variant.
@@ -632,23 +632,23 @@ impl Num {
     /// let num: Num = 123i8.into();
     /// assert_eq!(num.to_u128_lossy(), Some(123));
     /// ```
-    pub fn to_u128_lossy(self) -> Option<u128> {
-        Some(match self {
-            Num::U8(v) => v as u128,
-            Num::U16(v) => v as u128,
-            Num::U32(v) => v as u128,
-            Num::U64(v) => v as u128,
-            Num::U128(v) => v as u128,
-            Num::USize(v) => v as u128,
-            Num::I8(v) if v >= 0 => v as u128,
-            Num::I16(v) if v >= 0 => v as u128,
-            Num::I32(v) if v >= 0 => v as u128,
-            Num::I64(v) if v >= 0 => v as u128,
-            Num::I128(v) if v >= 0 => v as u128,
-            Num::ISize(v) if v >= 0 => v as u128,
-            _ => return None,
-        })
-    }
+    pub fn to_u128_lossy(self) -> Option<u128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts `self` into an `i128` if `self` is a signed `Value::Num`
     /// variant.
@@ -661,17 +661,17 @@ impl Num {
     /// let num: Num = 123i8.into();
     /// assert_eq!(num.to_i128(), Some(123));
     /// ```
-    pub fn to_i128(self) -> Option<i128> {
-        Some(match self {
-            Num::I8(v) => v as i128,
-            Num::I16(v) => v as i128,
-            Num::I32(v) => v as i128,
-            Num::I64(v) => v as i128,
-            Num::I128(v) => v as i128,
-            Num::ISize(v) => v as i128,
-            _ => return None,
-        })
-    }
+    pub fn to_i128(self) -> Option<i128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts `self` into an `f64` if `self` is either a [`Num::F32`] or
     /// [`Num::F64`].
@@ -684,13 +684,13 @@ impl Num {
     /// let num: Num = 3.0f32.into();
     /// assert_eq!(num.to_f64(), Some(3.0f64));
     /// ```
-    pub fn to_f64(&self) -> Option<f64> {
-        Some(match *self {
-            Num::F32(v) => v as f64,
-            Num::F64(v) => v as f64,
-            _ => return None,
-        })
-    }
+    pub fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts `self` into an [`Actual`]. All unsigned variants return
     /// [`Actual::Unsigned`], signed variants [`Actual::Signed`], and float
@@ -711,30 +711,30 @@ impl Num {
     /// assert_eq!(Num::F32(2.5).to_actual(), Actual::Float(2.5));
     /// assert_eq!(Num::F64(2.103).to_actual(), Actual::Float(2.103));
     /// ```
-    pub fn to_actual(&self) -> Actual {
-        match *self {
-            Num::U8(v) => Actual::Unsigned(v as u128),
-            Num::U16(v) => Actual::Unsigned(v as u128),
-            Num::U32(v) => Actual::Unsigned(v as u128),
-            Num::U64(v) => Actual::Unsigned(v as u128),
-            Num::U128(v) => Actual::Unsigned(v as u128),
-            Num::USize(v) => Actual::Unsigned(v as u128),
-            Num::I8(v) => Actual::Signed(v as i128),
-            Num::I16(v) => Actual::Signed(v as i128),
-            Num::I32(v) => Actual::Signed(v as i128),
-            Num::I64(v) => Actual::Signed(v as i128),
-            Num::I128(v) => Actual::Signed(v as i128),
-            Num::ISize(v) => Actual::Signed(v as i128),
-            Num::F32(v) => Actual::Float(v as f64),
-            Num::F64(v) => Actual::Float(v as f64),
-        }
-    }
+    pub fn to_actual(&self) -> Actual { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for Num {
-    fn eq(&self, other: &Self) -> bool {
-        self.to_actual() == other.to_actual()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from_for_num_value {
@@ -773,10 +773,10 @@ impl Empty {
     /// assert_eq!(Empty::None.to_actual(), Actual::Option);
     /// assert_eq!(Empty::Unit.to_actual(), Actual::Unit);
     /// ```
-    pub fn to_actual(&self) -> Actual {
-        match self {
-            Empty::None => Actual::Option,
-            Empty::Unit => Actual::Unit,
-        }
-    }
+    pub fn to_actual(&self) -> Actual { unreachable!() 
+
+
+
+
+}
 }

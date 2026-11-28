@@ -238,7 +238,7 @@ impl de::Error for ConfigError {
 }
 
 impl ser::Error for ConfigError {
-    fn custom<T: fmt::Display>(msg: T) -> Self {
-        Self::Message(msg.to_string())
-    }
+    fn custom<T: fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 }

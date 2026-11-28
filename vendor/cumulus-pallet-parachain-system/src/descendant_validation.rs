@@ -60,104 +60,104 @@ pub(crate) fn verify_relay_parent_descendants<H: Header>(
 	relay_parent_descendants: Vec<H>,
 	relay_parent_state_root: H::Hash,
 	expected_rp_descendants_num: u32,
-) -> Result<(), RelayParentVerificationError<H>> {
-	if relay_parent_descendants.len() != (expected_rp_descendants_num + 1) as usize {
-		return Err(InvalidNumberOfDescendants {
-			expected: expected_rp_descendants_num + 1,
-			received: relay_parent_descendants.len(),
-		});
-	}
+) -> Result<(), RelayParentVerificationError<H>> { unreachable!() 
 
-	let Ok(mut current_authorities) = relay_state_proof.read_authorities() else {
-		return Err(RelayParentVerificationError::MissingAuthorities);
-	};
-	let mut maybe_next_authorities = relay_state_proof.read_next_authorities().ok().flatten();
 
-	let mut next_expected_parent_hash = None;
 
-	// Verify that the state root of the first block is the same as the one
-	// from the relay parent. In the PVF, we don't have the relay parent header hash
-	// available, so we need to use the storage root here to establish a chain.
-	if let Some(relay_parent) = relay_parent_descendants.get(0) {
-		if *relay_parent.state_root() != relay_parent_state_root {
-			return Err(RelayParentVerificationError::InvalidStateRoot {
-				expected: relay_parent_state_root,
-				found: *relay_parent.state_root(),
-			});
-		}
-	};
 
-	for (index, mut current_header) in relay_parent_descendants.into_iter().enumerate() {
-		// Hash calculated while seal is intact
-		let sealed_header_hash = current_header.hash();
-		let relay_number = *current_header.number();
 
-		// Verify that the blocks actually form a chain
-		if let Some(expected_hash) = next_expected_parent_hash {
-			if *current_header.parent_hash() != expected_hash {
-				return Err(RelayParentVerificationError::InvalidChainSequence {
-					expected: expected_hash,
-					found: *current_header.parent_hash(),
-					number: relay_number,
-				});
-			}
-		}
-		next_expected_parent_hash = Some(sealed_header_hash);
 
-		log::debug!(target: crate::LOG_TARGET, "Validating header #{relay_number:?} ({sealed_header_hash:?})");
-		let (authority_index, next_epoch_descriptor) =
-			find_authority_idx_epoch_digest(&current_header).ok_or_else(|| {
-				RelayParentVerificationError::MissingPredigest { hash: sealed_header_hash }
-			})?;
 
-		// Once we have seen a next epoch descriptor, we must always use the authorities of the
-		// next epoch. If the relay parent contains epoch descriptor, we shall not rotate
-		// authorities. As in that case the authorities in the state proof reflect the
-		// new authorities already.
-		if let Some(descriptor) = next_epoch_descriptor {
-			// If the relay parent itself contains the epoch change, we must _not_ use the next
-			// authorities, as they have already been rotated in storage.
-			if index != 0 {
-				let Some(next_authorities) = maybe_next_authorities else {
-					return Err(RelayParentVerificationError::MissingNextEpochAuthorities {
-						number: relay_number,
-						hash: sealed_header_hash,
-					});
-				};
-				log::debug!(
-					target: crate::LOG_TARGET,
-					"Header {sealed_header_hash:?} contains epoch change! \
-					Using next authority set to verify signatures going forward."
-				);
-				// Rotate authorities, all headers following are to
-				// be verified against the new authorities. The authorities for the next epoch
-				// have been signed by a current authority, we can use it for further epochs.
-				current_authorities = next_authorities;
-				maybe_next_authorities = Some(descriptor.authorities);
-			}
-		}
 
-		let Some(authority_id) = current_authorities.get(authority_index as usize) else {
-			return Err(RelayParentVerificationError::MissingAuthorityId);
-		};
 
-		let Some(seal) = current_header.digest_mut().pop() else {
-			return Err(RelayParentVerificationError::MissingSeal { hash: sealed_header_hash });
-		};
-		let Some(signature) = seal.as_babe_seal() else {
-			return Err(RelayParentVerificationError::InvalidSeal { hash: sealed_header_hash });
-		};
 
-		if !authority_id.0.verify(&current_header.hash(), &signature) {
-			return Err(RelayParentVerificationError::InvalidSignature {
-				number: relay_number,
-				hash: sealed_header_hash,
-			});
-		}
-		log::debug!(target: crate::LOG_TARGET, "Validated header #{relay_number:?} ({sealed_header_hash:?})");
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Extract babe digest items from the header.
@@ -168,20 +168,20 @@ pub(crate) fn verify_relay_parent_descendants<H: Header>(
 ///   following signatures against the new authorities.
 pub fn find_authority_idx_epoch_digest<H: Header>(
 	header: &H,
-) -> Option<(AuthorityIndex, Option<NextEpochDescriptor>)> {
-	let mut babe_pre_digest = None;
-	let mut next_epoch_digest = None;
-	for log in header.digest().logs() {
-		if let Some(digest) = log.as_babe_pre_digest() {
-			babe_pre_digest = Some(digest);
-		}
+) -> Option<(AuthorityIndex, Option<NextEpochDescriptor>)> { unreachable!() 
 
-		if let Some(digest) = log.as_next_epoch_descriptor() {
-			next_epoch_digest = Some(digest);
-		}
-	}
 
-	babe_pre_digest.map(|pd| (pd.authority_index(), next_epoch_digest))
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Errors that can occur during descendant validation

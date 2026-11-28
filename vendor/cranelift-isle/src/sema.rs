@@ -482,9 +482,9 @@ pub struct ExternalSig {
 
 impl Term {
     /// Get this term's type.
-    pub fn ty(&self) -> TypeId {
-        self.ret_ty
-    }
+    pub fn ty(&self) -> TypeId { unreachable!() 
+
+}
 
     fn check_args_count<T>(&self, args: &[T], tyenv: &mut TypeEnv, pos: Pos, sym: &ast::Ident) {
         if self.arg_tys.len() != args.len() {
@@ -501,9 +501,9 @@ impl Term {
     }
 
     /// Is this term an enum variant?
-    pub fn is_enum_variant(&self) -> bool {
-        matches!(self.kind, TermKind::EnumVariant { .. })
-    }
+    pub fn is_enum_variant(&self) -> bool { unreachable!() 
+
+}
 
     /// Is this term partial?
     pub fn is_partial(&self) -> bool {

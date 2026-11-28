@@ -186,9 +186,9 @@ impl<'a, 'info> ResolvedTypeVisitor<'info> for PortableRegistryVisitor<'a, 'info
     type TypeId = LookupName;
     type Value = Result<scale_info::Type<PortableForm>, PortableRegistryAddTypeError>;
 
-    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value {
-        panic!("A handler exists for every type, but visit_unhandled({kind:?}) was called");
-    }
+    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value { unreachable!() 
+
+}
 
     fn visit_not_found(self) -> Self::Value {
         if self.builder.ignore_not_found {

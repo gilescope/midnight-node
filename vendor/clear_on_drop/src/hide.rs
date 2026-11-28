@@ -10,16 +10,16 @@
 /// Make the optimizer believe the memory pointed to by `ptr` is read
 /// and modified arbitrarily.
 #[inline]
-pub fn hide_mem<T: ?Sized>(ptr: &mut T) {
-    hide_mem_impl(ptr);
+pub fn hide_mem<T: ?Sized>(ptr: &mut T) { unreachable!() 
+
 }
 
 /// Make the optimizer believe the pointer returned by this function is
 /// possibly unrelated (except for the lifetime) to `ptr`.
 #[inline]
-pub fn hide_ptr<P>(mut ptr: P) -> P {
-    hide_mem::<P>(&mut ptr);
-    ptr
+pub fn hide_ptr<P>(mut ptr: P) -> P { unreachable!() 
+
+
 }
 
 pub use self::impls::hide_mem_impl;
@@ -35,28 +35,28 @@ mod impls {
 
     impl<T: ?Sized> HideMemImpl for T {
         #[inline]
-        default fn hide_mem_impl(ptr: *mut Self) {
-            unsafe {
-                //llvm_asm!("" : : "r" (ptr as *mut u8) : "memory");
-                asm!("/* {0} */", in(reg) (ptr as *mut u8), options(nostack));
-            }
-        }
+        default fn hide_mem_impl(ptr: *mut Self) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T: Sized> HideMemImpl for T {
         #[inline]
-        fn hide_mem_impl(ptr: *mut Self) {
-            unsafe {
-                //llvm_asm!("" : "=*m" (ptr) : "*0" (ptr));
-                asm!("/* {0} */", in(reg) ptr, options(nostack));
-            }
-        }
+        fn hide_mem_impl(ptr: *mut Self) { unreachable!() 
+
+
+
+
+}
     }
 
     #[inline]
-    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) {
-        HideMemImpl::hide_mem_impl(ptr)
-    }
+    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) { unreachable!() 
+
+}
 }
 
 // When a C compiler is available, a dummy C function can be used.
@@ -67,11 +67,11 @@ mod impls {
     }
 
     #[inline]
-    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) {
-        unsafe {
-            clear_on_drop_hide(ptr as *mut u8);
-        }
-    }
+    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) { unreachable!() 
+
+
+
+}
 }
 
 // When neither is available, pretend the pointer is sent to a thread,
@@ -81,10 +81,10 @@ mod impls {
     use core::sync::atomic::{AtomicUsize, Ordering};
 
     #[inline(never)]
-    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) {
-        static DUMMY: AtomicUsize = AtomicUsize::new(0);
-        DUMMY.store(ptr as *mut u8 as usize, Ordering::Release);
-    }
+    pub fn hide_mem_impl<T: ?Sized>(ptr: *mut T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

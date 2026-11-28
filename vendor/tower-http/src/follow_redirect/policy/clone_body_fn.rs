@@ -10,24 +10,24 @@ pub struct CloneBodyFn<F> {
 }
 
 impl<F> fmt::Debug for CloneBodyFn<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CloneBodyFn")
-            .field("f", &std::any::type_name::<F>())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<F, B, E> Policy<B, E> for CloneBodyFn<F>
 where
     F: Fn(&B) -> Option<B>,
 {
-    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> {
-        Ok(Action::Follow)
-    }
+    fn redirect(&mut self, _: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
 
-    fn clone_body(&self, body: &B) -> Option<B> {
-        (self.f)(body)
-    }
+}
+
+    fn clone_body(&self, body: &B) -> Option<B> { unreachable!() 
+
+}
 }
 
 /// Create a new redirection [`Policy`] from a closure `F: Fn(&B) -> Option<B>`.
@@ -37,6 +37,6 @@ where
 pub fn clone_body_fn<F, B>(f: F) -> CloneBodyFn<F>
 where
     F: Fn(&B) -> Option<B>,
-{
-    CloneBodyFn { f }
+{ unreachable!() 
+
 }

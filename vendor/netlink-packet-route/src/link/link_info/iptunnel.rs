@@ -322,15 +322,15 @@ impl From<TunnelEncapType> for u16 {
 }
 
 impl std::fmt::Display for TunnelEncapType {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::None => write!(f, "none"),
-            Self::Fou => write!(f, "fou"),
-            Self::Gue => write!(f, "gue"),
-            Self::Mpls => write!(f, "mpls"),
-            Self::Other(d) => write!(f, "{d}"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 const TUNNEL_ENCAP_FLAG_CSUM: u16 = 1 << 0;

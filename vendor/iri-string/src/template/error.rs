@@ -29,18 +29,18 @@ pub(super) enum ErrorKind {
 impl ErrorKind {
     /// Returns the error message.
     #[must_use]
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::WriteFailed => "failed to write to the backend writer",
-            Self::ExpressionNotClosed => "expression not closed",
-            Self::InvalidCharacter => "invalid character",
-            Self::InvalidExpression => "invalid expression",
-            Self::InvalidPercentEncoding => "invalid percent-encoded triplets",
-            Self::InvalidUtf8 => "invalid utf-8 byte sequence",
-            Self::UnexpectedValueType => "unexpected value type for the variable",
-            Self::UnsupportedOperator => "unsupported operator",
-        }
-    }
+    fn as_str(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Template construction and expansion error.
@@ -62,9 +62,9 @@ impl Error {
     /// For internal use.
     #[inline]
     #[must_use]
-    pub(super) fn new(kind: ErrorKind, location: usize) -> Self {
-        Self { kind, location }
-    }
+    pub(super) fn new(kind: ErrorKind, location: usize) -> Self { unreachable!() 
+
+}
 
     /// Returns the byte position the error is detected.
     ///
@@ -79,14 +79,14 @@ impl Error {
 
 impl fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "invalid URI template: {} (at {}-th byte)",
-            self.kind.as_str(),
-            self.location
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -106,48 +106,48 @@ pub struct CreationError<T> {
 impl<T> CreationError<T> {
     /// Returns the source data.
     #[must_use]
-    pub fn into_source(self) -> T {
-        self.source
-    }
+    pub fn into_source(self) -> T { unreachable!() 
+
+}
 
     /// Returns the validation error.
     #[must_use]
-    pub fn validation_error(&self) -> Error {
-        self.error
-    }
+    pub fn validation_error(&self) -> Error { unreachable!() 
+
+}
 
     /// Creates a new `CreationError`.
     #[must_use]
-    pub(crate) fn new(error: Error, source: T) -> Self {
-        Self { source, error }
-    }
+    pub(crate) fn new(error: Error, source: T) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T: fmt::Debug> fmt::Debug for CreationError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CreationError")
-            .field("source", &self.source)
-            .field("error", &self.error)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T: Clone> Clone for CreationError<T> {
-    fn clone(&self) -> Self {
-        Self {
-            source: self.source.clone(),
-            error: self.error,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T> fmt::Display for CreationError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.error.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

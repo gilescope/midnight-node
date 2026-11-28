@@ -45,9 +45,9 @@ where
 {
     /// Creates a new statically-allocated sequence of `D` identity permutations.
     #[inline]
-    pub fn identity() -> Self {
-        Self::identity_generic(D::name())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -57,9 +57,9 @@ where
 {
     /// Creates a new dynamically-allocated sequence of `n` identity permutations.
     #[inline]
-    pub fn identity(n: usize) -> Self {
-        Self::identity_generic(Dyn(n))
-    }
+    pub fn identity(n: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<D: Dim> PermutationSequence<D>
@@ -107,12 +107,12 @@ where
     pub fn inv_permute_rows<T: Scalar, R2: Dim, C2: Dim, S2>(&self, rhs: &mut Matrix<T, R2, C2, S2>)
     where
         S2: StorageMut<T, R2, C2>,
-    {
-        for i in 0..self.len {
-            let (i1, i2) = self.ipiv[self.len - i - 1];
-            rhs.swap_rows(i1, i2)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Applies this sequence of permutations to the columns of `rhs`.
     #[inline]
@@ -132,33 +132,33 @@ where
         rhs: &mut Matrix<T, R2, C2, S2>,
     ) where
         S2: StorageMut<T, R2, C2>,
-    {
-        for i in 0..self.len {
-            let (i1, i2) = self.ipiv[self.len - i - 1];
-            rhs.swap_columns(i1, i2)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// The number of non-identity permutations applied by this sequence.
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the permutation sequence contains no elements.
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The determinant of the matrix corresponding to this permutation.
     #[inline]
     #[must_use]
-    pub fn determinant<T: One + ClosedNeg>(&self) -> T {
-        if self.len % 2 == 0 {
-            T::one()
-        } else {
-            -T::one()
-        }
-    }
+    pub fn determinant<T: One + ClosedNeg>(&self) -> T { unreachable!() 
+
+
+
+
+
+}
 }

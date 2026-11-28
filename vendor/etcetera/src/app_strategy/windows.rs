@@ -135,36 +135,36 @@ macro_rules! dir_method {
 
 impl Windows {
     /// Create a new Windows AppStrategy
-    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> {
-        Ok(Self {
-            base_strategy: base_strategy::Windows::new()?,
-            author_app_name_path: PathBuf::from(args.author).join(args.app_name),
-        })
-    }
+    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl super::AppStrategy for Windows {
-    fn home_dir(&self) -> &Path {
-        self.base_strategy.home_dir()
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        dir_method!(self, config_dir, "config")
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        dir_method!(self, data_dir, "data")
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        dir_method!(self, cache_dir, "cache")
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        None
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
 
-    fn runtime_dir(&self) -> Option<PathBuf> {
-        None
-    }
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
+
+    fn runtime_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 }

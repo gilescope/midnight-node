@@ -99,9 +99,9 @@ impl GraphQLClientCodegenOptions {
     }
 
     /// Comma-separated list of additional traits we want to derive for variables.
-    pub fn variables_derives(&self) -> Option<&str> {
-        self.variables_derives.as_deref()
-    }
+    pub fn variables_derives(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Comma-separated list of additional traits we want to derive for variables.
     pub fn set_variables_derives(&mut self, variables_derives: String) {
@@ -175,9 +175,9 @@ impl GraphQLClientCodegenOptions {
     }
 
     /// The name of implementation target struct.
-    pub fn set_struct_name(&mut self, struct_name: String) {
-        self.struct_name = Some(struct_name);
-    }
+    pub fn set_struct_name(&mut self, struct_name: String) { unreachable!() 
+
+}
 
     /// Name of the operation we want to generate code for. If none is selected, it means all
     /// operations.
@@ -187,9 +187,9 @@ impl GraphQLClientCodegenOptions {
 
     /// A path to a file to include in the module to force Cargo to take into account changes in
     /// the schema files when recompiling.
-    pub fn schema_file(&self) -> Option<&Path> {
-        self.schema_file.as_deref()
-    }
+    pub fn schema_file(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     /// A path to a file to include in the module to force Cargo to take into account changes in
     /// the query files when recompiling.

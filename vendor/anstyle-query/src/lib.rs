@@ -86,36 +86,36 @@ pub fn term_supports_color() -> bool {
 /// On Windows, you might need to also check [`windows::enable_ansi_colors`] as ANSI color support
 /// is opt-in, rather than assumed.
 #[inline]
-pub fn term_supports_ansi_color() -> bool {
-    #[cfg(not(windows))]
-    {
-        term_supports_color()
-    }
-    #[cfg(windows)]
-    {
-        match std::env::var_os("TERM") {
-            None => return false,
-            Some(k) => {
-                // cygwin doesn't seem to support ANSI escape sequences
-                // and instead has its own variety. However, the Windows
-                // console API may be available.
-                if k == "dumb" || k == "cygwin" {
-                    return false;
-                }
-            }
-        }
-        true
-    }
+pub fn term_supports_ansi_color() -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Check [COLORTERM] for truecolor support
 ///
 /// [COLORTERM]: https://github.com/termstandard/colors
 #[inline]
-pub fn truecolor() -> bool {
-    let value = std::env::var_os("COLORTERM");
-    let value = value.as_deref().unwrap_or_default();
-    value == "truecolor" || value == "24bit"
+pub fn truecolor() -> bool { unreachable!() 
+
+
+
 }
 
 /// Report whether this is running in CI

@@ -41,13 +41,13 @@ pub struct Inflate {
 }
 
 impl fmt::Debug for Inflate {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        write!(
-            f,
-            "miniz_oxide inflate internal state. total_in: {}, total_out: {}",
-            self.total_in, self.total_out,
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<FlushDecompress> for MZFlush {
@@ -123,13 +123,13 @@ pub struct Deflate {
 }
 
 impl fmt::Debug for Deflate {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        write!(
-            f,
-            "miniz_oxide deflate internal state. total_in: {}, total_out: {}",
-            self.total_in, self.total_out,
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<FlushCompress> for MZFlush {
@@ -184,11 +184,11 @@ impl DeflateBackend for Deflate {
         }
     }
 
-    fn reset(&mut self) {
-        self.total_in = 0;
-        self.total_out = 0;
-        self.inner.reset();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl Backend for Deflate {

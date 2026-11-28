@@ -13,28 +13,28 @@ pub struct RuleDelRequest {
 }
 
 impl RuleDelRequest {
-    pub(crate) fn new(handle: Handle, message: RuleMessage) -> Self {
-        RuleDelRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: RuleMessage) -> Self { unreachable!() 
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let RuleDelRequest {
-            mut handle,
-            message,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::DelRule(message));
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK;
-        let mut response = handle.request(req)?;
-        while let Some(msg) = response.next().await {
-            try_nl!(msg);
-        }
-        Ok(())
-    }
 
-    pub fn message_mut(&mut self) -> &mut RuleMessage {
-        &mut self.message
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut RuleMessage { unreachable!() 
+
+}
 }

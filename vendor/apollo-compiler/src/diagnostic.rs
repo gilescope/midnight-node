@@ -157,13 +157,13 @@ pub trait ToCliReport: fmt::Display {
 }
 
 impl<T: ToCliReport> ToCliReport for &T {
-    fn location(&self) -> Option<SourceSpan> {
-        ToCliReport::location(*self)
-    }
+    fn location(&self) -> Option<SourceSpan> { unreachable!() 
 
-    fn report(&self, report: &mut CliReport) {
-        ToCliReport::report(*self, report)
-    }
+}
+
+    fn report(&self, report: &mut CliReport) { unreachable!() 
+
+}
 }
 
 /// An ariadne span type. We avoid implementing `ariadne::Span` for `SourceSpan`
@@ -189,9 +189,9 @@ impl io::Write for WriteToFormatter<'_, '_> {
         Ok(buf.len())
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'s> CliReport<'s> {
@@ -265,17 +265,17 @@ impl<'s> CliReport<'s> {
     }
 
     /// Write the report to a new [`String`]
-    pub fn into_string(self) -> String {
-        struct OneTimeDisplay<'s>(Cell<Option<CliReport<'s>>>);
+    pub fn into_string(self) -> String { unreachable!() 
 
-        impl fmt::Display for OneTimeDisplay<'_> {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                self.0.take().unwrap().fmt(f)
-            }
-        }
 
-        OneTimeDisplay(Cell::new(Some(self))).to_string()
-    }
+
+
+
+
+
+
+
+}
 }
 
 struct Cache<'a>(&'a SourceMap);
@@ -327,9 +327,9 @@ impl<T: ToCliReport> std::error::Error for Diagnostic<'_, T> {}
 
 impl<T: ToCliReport> Diagnostic<'_, T> {
     /// Get the line and column numbers where this diagnostic spans.
-    pub fn line_column_range(&self) -> Option<Range<LineColumn>> {
-        self.error.location()?.line_column_range(self.sources)
-    }
+    pub fn line_column_range(&self) -> Option<Range<LineColumn>> { unreachable!() 
+
+}
 
     /// Get a [`serde`]-serializable version of the current diagnostic. The shape is compatible
     /// with the JSON error shape described in [the GraphQL spec].
@@ -338,9 +338,9 @@ impl<T: ToCliReport> Diagnostic<'_, T> {
     pub fn to_json(&self) -> GraphQLError
     where
         T: ToString,
-    {
-        GraphQLError::new(self.error.to_string(), self.error.location(), self.sources)
-    }
+    { unreachable!() 
+
+}
 
     /// Produce the diagnostic report, optionally with colors for the CLI.
     pub fn to_report(&self, color: Color) -> CliReport<'_> {
@@ -355,9 +355,9 @@ impl<T: ToCliReport> fmt::Debug for Diagnostic<'_, T> {
     /// a terminal.
     ///
     /// To output *without* colors, format with `Display`: `format!("{diagnostic}")`
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.to_report(Color::StderrIsTerminal).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ToCliReport> fmt::Display for Diagnostic<'_, T> {

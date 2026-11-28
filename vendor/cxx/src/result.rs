@@ -26,28 +26,28 @@ pub union Result {
 pub unsafe fn r#try<T, E>(ret: *mut T, result: StdResult<T, E>) -> Result
 where
     E: Display,
-{
-    match result {
-        Ok(ok) => {
-            unsafe { ptr::write(ret, ok) }
-            Result { ok: ptr::null() }
-        }
-        Err(err) => unsafe { to_c_error(err.to_string()) },
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
-unsafe fn to_c_error(msg: String) -> Result {
-    let ptr = msg.as_ptr();
-    let len = msg.len();
+unsafe fn to_c_error(msg: String) -> Result { unreachable!() 
 
-    extern "C" {
-        #[link_name = "cxxbridge1$error"]
-        fn error(ptr: *const u8, len: usize) -> NonNull<u8>;
-    }
 
-    let copy = unsafe { error(ptr, len) };
-    let err = PtrLen { ptr: copy, len };
-    Result { err }
+
+
+
+
+
+
+
+
+
 }
 
 impl Result {

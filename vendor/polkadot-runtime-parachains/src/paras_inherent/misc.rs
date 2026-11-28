@@ -30,14 +30,14 @@ pub trait IndexedRetain<T> {
 }
 
 impl<T> IndexedRetain<T> for Vec<T> {
-	fn indexed_retain(&mut self, mut f: impl FnMut(usize, &T) -> bool) {
-		let mut idx = 0_usize;
-		self.retain(move |item| {
-			let ret = f(idx, item);
-			idx += 1_usize;
-			ret
-		})
-	}
+	fn indexed_retain(&mut self, mut f: impl FnMut(usize, &T) -> bool) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Helper trait until `is_sorted_by` is stabilized.
@@ -56,25 +56,25 @@ where
 	fn is_sorted_by<F>(self, mut cmp: F) -> bool
 	where
 		F: FnMut(&T, &T) -> Ordering,
-	{
-		let mut iter = self.into_iter();
-		let mut previous: &T = if let Some(previous) = iter.next() {
-			previous
-		} else {
-			// empty is always sorted
-			return true;
-		};
-		while let Some(cursor) = iter.next() {
-			match cmp(&previous, &cursor) {
-				Ordering::Greater => return false,
-				_ => {
-					// ordering is ok
-				},
-			}
-			previous = cursor;
-		}
-		true
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

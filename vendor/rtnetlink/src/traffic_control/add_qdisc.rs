@@ -19,61 +19,61 @@ pub struct QDiscNewRequest {
 }
 
 impl QDiscNewRequest {
-    pub(crate) fn new(handle: Handle, message: TcMessage, flags: u16) -> Self {
-        Self {
-            handle,
-            message,
-            flags: NLM_F_REQUEST | flags,
-        }
-    }
+    pub(crate) fn new(handle: Handle, message: TcMessage, flags: u16) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let Self {
-            mut handle,
-            message,
-            flags,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req = NetlinkMessage::from(
-            RouteNetlinkMessage::NewQueueDiscipline(message),
-        );
-        req.header.flags = NLM_F_ACK | flags;
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set handle,
-    pub fn handle(mut self, major: u16, minor: u16) -> Self {
-        self.message.header.handle = TcHandle { major, minor };
-        self
-    }
+    pub fn handle(mut self, major: u16, minor: u16) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to root.
-    pub fn root(mut self) -> Self {
-        self.message.header.parent = TcHandle::ROOT;
-        self
-    }
+    pub fn root(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent
-    pub fn parent(mut self, parent: u32) -> Self {
-        self.message.header.parent = parent.into();
-        self
-    }
+    pub fn parent(mut self, parent: u32) -> Self { unreachable!() 
+
+
+}
 
     /// New a ingress qdisc
-    pub fn ingress(mut self) -> Self {
-        self.message.header.parent = TcHandle::INGRESS;
-        self.message.header.handle = TcHandle::from(0xffff0000);
-        self.message
-            .attributes
-            .push(TcAttribute::Kind("ingress".to_string()));
-        self
-    }
+    pub fn ingress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

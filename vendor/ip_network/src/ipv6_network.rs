@@ -90,19 +90,19 @@ impl Ipv6Network {
     /// assert_eq!(ip_network.netmask(), 32);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn new_truncate(network_address: Ipv6Addr, netmask: u8) -> Result<Self, IpNetworkError> {
-        if netmask > Self::LENGTH {
-            return Err(IpNetworkError::NetmaskError(netmask));
-        }
+    pub fn new_truncate(network_address: Ipv6Addr, netmask: u8) -> Result<Self, IpNetworkError> { unreachable!() 
 
-        let network_address_u128 = u128::from(network_address) & helpers::bite_mask_u128(netmask);
-        let network_address = Ipv6Addr::from(network_address_u128);
 
-        Ok(Self {
-            network_address,
-            netmask,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns network IP address (first address in range).
     ///
@@ -118,9 +118,9 @@ impl Ipv6Network {
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
     #[inline]
-    pub fn network_address(&self) -> Ipv6Addr {
-        self.network_address
-    }
+    pub fn network_address(&self) -> Ipv6Addr { unreachable!() 
+
+}
 
     /// Returns last IP address in range. Similar as `broadcast_address` for IPv4.
     ///
@@ -135,9 +135,9 @@ impl Ipv6Network {
     /// assert_eq!(ip_network.last_address(), Ipv6Addr::new(0x2001, 0xdb8, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn last_address(&self) -> Ipv6Addr {
-        Ipv6Addr::from(u128::from(self.network_address) | !helpers::bite_mask_u128(self.netmask))
-    }
+    pub fn last_address(&self) -> Ipv6Addr { unreachable!() 
+
+}
 
     /// Returns network mask.
     ///
@@ -153,9 +153,9 @@ impl Ipv6Network {
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
     #[inline]
-    pub fn netmask(&self) -> u8 {
-        self.netmask
-    }
+    pub fn netmask(&self) -> u8 { unreachable!() 
+
+}
 
     /// Returns [`true`] if given [`IPv6Addr`] is inside this network.
     ///
@@ -190,13 +190,13 @@ impl Ipv6Network {
     /// assert_eq!(network.supernet(), Some(Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 0), 31)?));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn supernet(&self) -> Option<Self> {
-        if self.netmask == 0 {
-            None
-        } else {
-            Some(Self::new_truncate(self.network_address, self.netmask - 1).unwrap())
-        }
-    }
+    pub fn supernet(&self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `Ipv6NetworkIterator` over networks with netmask bigger one.
     /// If netmask is already 128, empty iterator will be returned.
@@ -213,10 +213,10 @@ impl Ipv6Network {
     /// assert_eq!(iterator.last().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0x8000, 0, 0, 0, 0, 0), 33)?);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn subnets(&self) -> iterator::Ipv6NetworkIterator {
-        let new_netmask = ::std::cmp::min(self.netmask + 1, Self::LENGTH);
-        iterator::Ipv6NetworkIterator::new(*self, new_netmask)
-    }
+    pub fn subnets(&self) -> iterator::Ipv6NetworkIterator { unreachable!() 
+
+
+}
 
     /// Returns `Ipv6NetworkIterator` over networks with defined netmask. Because [`len()`] method
     /// returns `usize` and number of networks can be bigger than `usize`, you can use `real_len()` method
@@ -241,9 +241,9 @@ impl Ipv6Network {
     /// assert_eq!(iterator.last().unwrap(), Ipv6Network::new(Ipv6Addr::new(0x2001, 0xdb8, 0x8000, 0, 0, 0, 0, 0), 33)?);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn subnets_with_prefix(&self, prefix: u8) -> iterator::Ipv6NetworkIterator {
-        iterator::Ipv6NetworkIterator::new(*self, prefix)
-    }
+    pub fn subnets_with_prefix(&self, prefix: u8) -> iterator::Ipv6NetworkIterator { unreachable!() 
+
+}
 
     /// Returns [`true`] for the default route network (::/0), that contains all IPv6 addresses.
     ///
@@ -258,9 +258,9 @@ impl Ipv6Network {
     /// assert!(Ipv6Network::new(Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0), 0)?.is_default_route());
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn is_default_route(&self) -> bool {
-        self.netmask == 0
-    }
+    pub fn is_default_route(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns [`true`] for the special 'unspecified' network (::/128).
     ///
@@ -518,17 +518,17 @@ impl Ipv6Network {
     /// assert_eq!(ip_network.netmask(), 32);
     /// # Ok::<(), ip_network::IpNetworkParseError>(())
     /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> {
-        let (ip, netmask) =
-            helpers::split_ip_netmask(s).ok_or(IpNetworkParseError::InvalidFormatError)?;
+    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
 
-        let network_address =
-            Ipv6Addr::from_str(ip).map_err(|_| IpNetworkParseError::AddrParseError)?;
-        let netmask =
-            u8::from_str(netmask).map_err(|_| IpNetworkParseError::InvalidNetmaskFormat)?;
 
-        Self::new_truncate(network_address, netmask).map_err(IpNetworkParseError::IpNetworkError)
-    }
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of the collapsed Ipv6Networks.
     ///
@@ -551,40 +551,40 @@ impl Ipv6Network {
     /// assert_eq!(Ipv6Network::from_str("2001::/96")?, collapsed[0]);
     /// # Ok::<(), ip_network::IpNetworkParseError>(())
     /// ```
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> {
-        let mut subnets = HashMap::new();
+    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
 
-        let mut to_merge = addresses.to_vec();
-        while let Some(net) = to_merge.pop() {
-            let supernet = net.supernet().unwrap_or(Ipv6Network::DEFAULT_ROUTE);
-            match subnets.entry(supernet) {
-                Entry::Vacant(vacant) => {
-                    vacant.insert(net);
-                }
-                Entry::Occupied(occupied) => {
-                    if *occupied.get() != net {
-                        occupied.remove();
-                        to_merge.push(supernet);
-                    }
-                }
-            }
-        }
 
-        let mut output: Vec<Ipv6Network> = vec![];
-        let mut values = subnets.values().collect::<Vec<_>>();
-        values.sort_unstable();
 
-        for net in values {
-            if let Some(last) = output.last() {
-                // Since they are sorted, last.network_address <= net.network_address is a given.
-                if last.last_address() >= net.last_address() {
-                    continue;
-                }
-            }
-            output.push(*net);
-        }
-        output
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Ipv6Network {
@@ -600,9 +600,9 @@ impl fmt::Display for Ipv6Network {
     /// assert_eq!(ip_network.to_string(), "2001:db8::/32");
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}/{}", self.network_address, self.netmask)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for Ipv6Network {
@@ -622,17 +622,17 @@ impl FromStr for Ipv6Network {
     /// assert_eq!(ip_network.netmask(), 32);
     /// # Ok::<(), ip_network::IpNetworkParseError>(())
     /// ```
-    fn from_str(s: &str) -> Result<Ipv6Network, IpNetworkParseError> {
-        let (ip, netmask) =
-            helpers::split_ip_netmask(s).ok_or(IpNetworkParseError::InvalidFormatError)?;
+    fn from_str(s: &str) -> Result<Ipv6Network, IpNetworkParseError> { unreachable!() 
 
-        let network_address =
-            Ipv6Addr::from_str(ip).map_err(|_| IpNetworkParseError::AddrParseError)?;
-        let netmask =
-            u8::from_str(netmask).map_err(|_| IpNetworkParseError::InvalidNetmaskFormat)?;
 
-        Self::new(network_address, netmask).map_err(IpNetworkParseError::IpNetworkError)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl From<Ipv6Addr> for Ipv6Network {
@@ -648,16 +648,16 @@ impl From<Ipv6Addr> for Ipv6Network {
 
 impl PartialEq for Ipv6Network {
     #[inline]
-    fn eq(&self, other: &Ipv6Network) -> bool {
-        self.netmask == other.netmask && self.network_address == other.network_address
-    }
+    fn eq(&self, other: &Ipv6Network) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for Ipv6Network {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.network_address.hash(state);
-        self.netmask.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

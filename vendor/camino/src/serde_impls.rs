@@ -30,27 +30,27 @@ impl<'a> de::Visitor<'a> for Utf8PathBufVisitor {
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(v.into())
-    }
+    { unreachable!() 
+
+}
 
     fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        std::str::from_utf8(v)
-            .map(Into::into)
-            .map_err(|_| de::Error::invalid_value(de::Unexpected::Bytes(v), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        String::from_utf8(v)
-            .map(Into::into)
-            .map_err(|e| de::Error::invalid_value(de::Unexpected::Bytes(&e.into_bytes()), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Utf8PathBuf {
@@ -66,9 +66,9 @@ impl Serialize for Utf8PathBuf {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.as_str().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct Utf8PathVisitor;
@@ -76,52 +76,52 @@ struct Utf8PathVisitor;
 impl<'a> de::Visitor<'a> for Utf8PathVisitor {
     type Value = &'a Utf8Path;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a borrowed UTF-8 path")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_borrowed_str<E>(self, v: &'a str) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(v.as_ref())
-    }
+    { unreachable!() 
+
+}
 
     fn visit_borrowed_bytes<E>(self, v: &'a [u8]) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        std::str::from_utf8(v)
-            .map(AsRef::as_ref)
-            .map_err(|_| de::Error::invalid_value(de::Unexpected::Bytes(v), &self))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'de: 'a, 'a> Deserialize<'de> for &'a Utf8Path {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_str(Utf8PathVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Serialize for Utf8Path {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.as_str().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Box<Utf8Path> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Ok(Utf8PathBuf::deserialize(deserializer)?.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 // impl Serialize for Box<Utf8Path> comes from impl Serialize for Utf8Path.

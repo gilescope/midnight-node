@@ -340,42 +340,42 @@ impl<F: EventListenerFuture> FutureWrapper<F> {
 
     /// Consume the `FutureWrapper`, returning the inner future.
     #[inline]
-    pub fn into_inner(self) -> F {
-        self.inner
-    }
+    pub fn into_inner(self) -> F { unreachable!() 
+
+}
 }
 
 impl<F: ?Sized> FutureWrapper<F> {
     /// Get a reference to the inner future.
     #[inline]
-    pub fn get_ref(&self) -> &F {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &F { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner future.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut F {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut F { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the inner future.
     #[inline]
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut F> {
-        self.project().inner
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut F> { unreachable!() 
+
+}
 
     /// Get a pinned reference to the inner future.
     #[inline]
-    pub fn get_pin_ref(self: Pin<&Self>) -> Pin<&F> {
-        self.project_ref().inner
-    }
+    pub fn get_pin_ref(self: Pin<&Self>) -> Pin<&F> { unreachable!() 
+
+}
 }
 
 impl<F: EventListenerFuture> From<F> for FutureWrapper<F> {
     #[inline]
-    fn from(inner: F) -> Self {
-        Self { inner }
-    }
+    fn from(inner: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: EventListenerFuture + ?Sized> Future for FutureWrapper<F> {
@@ -461,9 +461,9 @@ impl<'a> Strategy<'_> for NonBlocking<'a> {
     type Future = EventListener;
 
     #[inline]
-    fn wait(&mut self, evl: EventListener) -> Self::Future {
-        evl
-    }
+    fn wait(&mut self, evl: EventListener) -> Self::Future { unreachable!() 
+
+}
 
     #[inline]
     fn poll<T, L: Listener<T> + Unpin>(
@@ -529,9 +529,9 @@ impl Future for Ready {
     type Output = ();
 
     #[inline]
-    fn poll(self: Pin<&mut Self>, _context: &mut Context<'_>) -> Poll<Self::Output> {
-        Poll::Ready(())
-    }
+    fn poll(self: Pin<&mut Self>, _context: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 #[test]

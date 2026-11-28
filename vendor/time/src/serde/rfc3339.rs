@@ -26,11 +26,11 @@ use crate::format_description::well_known::Rfc3339;
 pub fn serialize<S>(datetime: &OffsetDateTime, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
-{
-    datetime
-        .format(&Rfc3339)
-        .map_err(S::Error::custom)?
-        .serialize(serializer)
+{ unreachable!() 
+
+
+
+
 }
 
 /// Deserialize an [`OffsetDateTime`] from its RFC3339 representation.
@@ -39,8 +39,8 @@ where
 pub fn deserialize<'a, D>(deserializer: D) -> Result<OffsetDateTime, D::Error>
 where
     D: Deserializer<'a>,
-{
-    deserializer.deserialize_str(Visitor::<Rfc3339>(PhantomData))
+{ unreachable!() 
+
 }
 
 /// Use the well-known [RFC3339 format] when serializing and deserializing an
@@ -63,13 +63,13 @@ pub mod option {
     pub fn serialize<S>(option: &Option<OffsetDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        option
-            .map(|odt| odt.format(&Rfc3339))
-            .transpose()
-            .map_err(S::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Deserialize an [`Option<OffsetDateTime>`] from its RFC3339 representation.
     #[cfg(feature = "parsing")]
@@ -77,7 +77,7 @@ pub mod option {
     pub fn deserialize<'a, D>(deserializer: D) -> Result<Option<OffsetDateTime>, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        deserializer.deserialize_option(Visitor::<Option<Rfc3339>>(PhantomData))
-    }
+    { unreachable!() 
+
+}
 }

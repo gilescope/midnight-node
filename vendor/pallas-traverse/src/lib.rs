@@ -219,17 +219,17 @@ pub enum Error {
 }
 
 impl Error {
-    pub fn invalid_cbor(error: impl Display) -> Self {
-        Error::InvalidCbor(format!("{error}"))
-    }
+    pub fn invalid_cbor(error: impl Display) -> Self { unreachable!() 
 
-    pub fn unknown_cbor(bytes: &[u8]) -> Self {
-        Error::UnknownCbor(hex::encode(bytes))
-    }
+}
 
-    pub fn invalid_utxo_ref(str: &str) -> Self {
-        Error::InvalidUtxoRef(str.to_owned())
-    }
+    pub fn unknown_cbor(bytes: &[u8]) -> Self { unreachable!() 
+
+}
+
+    pub fn invalid_utxo_ref(str: &str) -> Self { unreachable!() 
+
+}
 }
 
 pub trait ComputeHash<const BYTES: usize> {

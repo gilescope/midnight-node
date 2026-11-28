@@ -6,42 +6,42 @@ use super::{NumberPrefix, Prefix};
 impl<T: str::FromStr> str::FromStr for NumberPrefix<T> {
     type Err = NumberPrefixParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let splitted = s.find(|p| {
-            p == 'k' || p == 'K' || p == 'M' || p == 'G' || p == 'T' || p == 'P' || p == 'E' || p == 'Z' || p == 'Y'
-        });
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let num_prefix = s.split_at(splitted.unwrap_or(s.len()));
-        let num = match num_prefix.0.trim().parse::<T>() {
-            Ok(n) => n,
-            Err(_) => return Err(NumberPrefixParseError(())),
-        };
 
-        let prefix_unit = num_prefix.1.trim_matches(|p| p == 'b' || p == 'B' || p == 'm');
 
-        let prefix = match prefix_unit {
-            "k" | "K" => Prefix::Kilo,
-            "M" => Prefix::Mega,
-            "G" => Prefix::Giga,
-            "T" => Prefix::Tera,
-            "P" => Prefix::Peta,
-            "E" => Prefix::Exa,
-            "Z" => Prefix::Zetta,
-            "Y" => Prefix::Yotta,
-            "Ki" => Prefix::Kibi,
-            "Mi" => Prefix::Mebi,
-            "Gi" => Prefix::Gibi,
-            "Ti" => Prefix::Tebi,
-            "Pi" => Prefix::Pebi,
-            "Ei" => Prefix::Exbi,
-            "Zi" => Prefix::Zebi,
-            "Yi" => Prefix::Yobi,
-            "" => return Ok(NumberPrefix::Standalone(num)),
-            _ => return Err(NumberPrefixParseError(())),
-        };
 
-        Ok(NumberPrefix::Prefixed(prefix, num))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 
@@ -50,9 +50,9 @@ impl<T: str::FromStr> str::FromStr for NumberPrefix<T> {
 pub struct NumberPrefixParseError(());
 
 impl fmt::Display for NumberPrefixParseError {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.write_str("invalid prefix syntax")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

@@ -19,17 +19,17 @@ mod slab_impl {
 
     pub use usize as ItemId;
 
-    pub fn insert(entry: Entry) -> ItemId {
-        REGISTRY.with(|registry| unsafe { (*registry.get()).0.insert(entry) })
-    }
+    pub fn insert(entry: Entry) -> ItemId { unreachable!() 
 
-    pub fn with<R, F: FnOnce(&Entry) -> R>(item_id: ItemId, f: F) -> R {
-        REGISTRY.with(|registry| f(unsafe { &*registry.get() }.0.get(item_id).unwrap()))
-    }
+}
 
-    pub fn try_remove(item_id: ItemId) -> Option<Entry> {
-        REGISTRY.with(|registry| unsafe { (*registry.get()).0.try_remove(item_id) })
-    }
+    pub fn with<R, F: FnOnce(&Entry) -> R>(item_id: ItemId, f: F) -> R { unreachable!() 
+
+}
+
+    pub fn try_remove(item_id: ItemId) -> Option<Entry> { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "slab"))]
@@ -46,25 +46,25 @@ mod map_impl {
 
     pub type ItemId = NonZeroUsize;
 
-    fn next_item_id() -> NonZeroUsize {
-        static COUNTER: AtomicUsize = AtomicUsize::new(1);
-        NonZeroUsize::new(COUNTER.fetch_add(1, Ordering::Relaxed))
-            .expect("more than usize::MAX items")
-    }
+    fn next_item_id() -> NonZeroUsize { unreachable!() 
 
-    pub fn insert(entry: Entry) -> ItemId {
-        let item_id = next_item_id();
-        REGISTRY.with(|registry| unsafe { (*registry.get()).0.insert(item_id, entry) });
-        item_id
-    }
 
-    pub fn with<R, F: FnOnce(&Entry) -> R>(item_id: ItemId, f: F) -> R {
-        REGISTRY.with(|registry| f(unsafe { &*registry.get() }.0.get(&item_id).unwrap()))
-    }
 
-    pub fn try_remove(item_id: ItemId) -> Option<Entry> {
-        REGISTRY.with(|registry| unsafe { (*registry.get()).0.remove(&item_id) })
-    }
+}
+
+    pub fn insert(entry: Entry) -> ItemId { unreachable!() 
+
+
+
+}
+
+    pub fn with<R, F: FnOnce(&Entry) -> R>(item_id: ItemId, f: F) -> R { unreachable!() 
+
+}
+
+    pub fn try_remove(item_id: ItemId) -> Option<Entry> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "slab")]
@@ -74,11 +74,11 @@ pub use self::slab_impl::*;
 pub use self::map_impl::*;
 
 impl Drop for Registry {
-    fn drop(&mut self) {
-        for (_, value) in self.0.iter() {
-            // SAFETY: This function is only called once, and is called with the
-            // pointer it was created with.
-            unsafe { (value.drop)(value.ptr) };
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }

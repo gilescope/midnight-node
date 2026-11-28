@@ -80,43 +80,43 @@ pub enum CtrlAttrMcastGrp {
 pub struct Index(u16);
 
 impl Index {
-    fn is_unrecognized(self) -> bool {
-        false
-    }
+    fn is_unrecognized(self) -> bool { unreachable!() 
+
+}
 }
 
 impl TypeSize for Index {
-    fn type_size() -> usize {
-        size_of::<u16>()
-    }
+    fn type_size() -> usize { unreachable!() 
+
+}
 }
 
 impl ToBytes for Index {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        self.0.to_bytes(buffer)
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+}
 }
 
 impl FromBytes for Index {
-    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> {
-        Ok(Index(u16::from_bytes(buffer)?))
-    }
+    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> { unreachable!() 
+
+}
 }
 
 impl From<Index> for u16 {
-    fn from(i: Index) -> Self {
-        i.0
-    }
+    fn from(i: Index) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&Index> for u16 {
-    fn from(i: &Index) -> Self {
-        i.0
-    }
+    fn from(i: &Index) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for Index {
-    fn from(v: u16) -> Self {
-        Index(v)
-    }
+    fn from(v: u16) -> Self { unreachable!() 
+
+}
 }

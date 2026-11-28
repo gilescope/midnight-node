@@ -71,17 +71,17 @@ pub trait WeightInfo {
 pub struct TestWeightInfo;
 
 impl WeightInfo for TestWeightInfo {
-	fn place_order_allow_death() -> Weight {
-		Weight::MAX
-	}
+	fn place_order_allow_death() -> Weight { unreachable!() 
 
-	fn place_order_keep_alive() -> Weight {
-		Weight::MAX
-	}
+}
 
-	fn place_order_with_credits() -> Weight {
-		Weight::MAX
-	}
+	fn place_order_keep_alive() -> Weight { unreachable!() 
+
+}
+
+	fn place_order_with_credits() -> Weight { unreachable!() 
+
+}
 }
 
 /// Defines how the account wants to pay for on-demand.
@@ -130,22 +130,22 @@ impl<N> OrderQueue<N> {
 		popped.into_iter()
 	}
 
-	fn new() -> Self {
-		OrderQueue { queue: BoundedVec::new() }
-	}
+	fn new() -> Self { unreachable!() 
+
+}
 
 	/// Try to push an additional order.
 	///
 	/// Fails if queue is already at capacity.
-	fn try_push(&mut self, now: N, para_id: ParaId) -> Result<(), ParaId> {
-		self.queue
-			.try_push(EnqueuedOrder { para_id, ordered_at: now })
-			.map_err(|o| o.para_id)
-	}
+	fn try_push(&mut self, now: N, para_id: ParaId) -> Result<(), ParaId> { unreachable!() 
 
-	fn len(&self) -> usize {
-		self.queue.len()
-	}
+
+
+}
+
+	fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Data about a placed on-demand order.
@@ -168,9 +168,9 @@ struct OrderStatus<N> {
 }
 
 impl<N> Default for OrderStatus<N> {
-	fn default() -> OrderStatus<N> {
-		OrderStatus { traffic: FixedU128::default(), queue: OrderQueue::new() }
-	}
+	fn default() -> OrderStatus<N> { unreachable!() 
+
+}
 }
 
 /// Errors that can happen during spot traffic calculation.
@@ -425,9 +425,9 @@ where
 	/// Callers typically only need `num_cores * scheduling_lookahead` orders (e.g., 10 cores *
 	/// 5 lookahead = 50 orders). Future implementations should consider adding a limit parameter
 	/// to avoid returning unnecessary data and enable more efficient storage schemes.
-	pub fn peek_order_queue() -> OrderQueue<BlockNumberFor<T>> {
-		pallet::OrderStatus::<T>::get().queue
-	}
+	pub fn peek_order_queue() -> OrderQueue<BlockNumberFor<T>> { unreachable!() 
+
+}
 
 	/// Push an order back to the back of the queue.
 	///
@@ -435,26 +435,26 @@ where
 	///
 	/// Parameters:
 	/// - `para_id`: The para that did not make it.
-	pub fn push_back_order(para_id: ParaId) {
-		pallet::OrderStatus::<T>::mutate(|order_status| {
-			let now = <frame_system::Pallet<T>>::block_number();
-			if let Err(e) = order_status.queue.try_push(now, para_id) {
-				log::debug!(target: LOG_TARGET, "Pushing back order failed (queue too long): {:?}", e);
-			};
-		});
-	}
+	pub fn push_back_order(para_id: ParaId) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Adds credits to the specified account.
 	///
 	/// Parameters:
 	/// - `who`: Credit receiver.
 	/// - `amount`: The amount of new credits the account will receive.
-	pub fn credit_account(who: T::AccountId, amount: BalanceOf<T>) {
-		Credits::<T>::mutate(who.clone(), |credits| {
-			*credits = credits.saturating_add(amount);
-		});
-		Pallet::<T>::deposit_event(Event::<T>::AccountCredited { who, amount });
-	}
+	pub fn credit_account(who: T::AccountId, amount: BalanceOf<T>) { unreachable!() 
+
+
+
+
+}
 
 	/// Helper function for `place_order_*` calls. Used to differentiate between placing orders
 	/// with a keep alive check or to allow the account to be reaped. The amount charged is
@@ -480,145 +480,145 @@ where
 		para_id: ParaId,
 		existence_requirement: ExistenceRequirement,
 		payment_type: PaymentType,
-	) -> DispatchResult {
-		let config = configuration::ActiveConfig::<T>::get();
+	) -> DispatchResult { unreachable!() 
 
-		pallet::OrderStatus::<T>::mutate(|order_status| {
-			Self::update_spot_traffic(&config, order_status);
-			let traffic = order_status.traffic;
 
-			// Calculate spot price
-			let spot_price: BalanceOf<T> = traffic.saturating_mul_int(
-				config.scheduler_params.on_demand_base_fee.saturated_into::<BalanceOf<T>>(),
-			);
 
-			// Is the current price higher than `max_amount`
-			ensure!(spot_price.le(&max_amount), Error::<T>::SpotPriceHigherThanMaxAmount);
 
-			ensure!(
-				order_status.queue.len() <
-					config.scheduler_params.on_demand_queue_max_size as usize,
-				Error::<T>::QueueFull
-			);
 
-			match payment_type {
-				PaymentType::Balance => {
-					// Charge the sending account the spot price. The amount will be teleported to
-					// the broker chain once it requests revenue information.
-					let amt = T::Currency::withdraw(
-						&sender,
-						spot_price,
-						WithdrawReasons::FEE,
-						existence_requirement,
-					)?;
 
-					// Consume the negative imbalance and deposit it into the pallet account. Make
-					// sure the account preserves even without the existential deposit.
-					let pot = Self::account_id();
-					if !System::<T>::account_exists(&pot) {
-						System::<T>::inc_providers(&pot);
-					}
-					T::Currency::resolve_creating(&pot, amt);
-				},
-				PaymentType::Credits => {
-					let credits = Credits::<T>::get(&sender);
 
-					// Charge the sending account the spot price in credits.
-					let new_credits_value =
-						credits.checked_sub(&spot_price).ok_or(Error::<T>::InsufficientCredits)?;
 
-					if new_credits_value.is_zero() {
-						Credits::<T>::remove(&sender);
-					} else {
-						Credits::<T>::insert(&sender, new_credits_value);
-					}
-				},
-			}
 
-			// Add the amount to the current block's (index 0) revenue information.
-			Revenue::<T>::mutate(|bounded_revenue| {
-				if let Some(current_block) = bounded_revenue.get_mut(0) {
-					*current_block = current_block.saturating_add(spot_price);
-				} else {
-					// Revenue has already been claimed in the same block, including the block
-					// itself. It shouldn't normally happen as revenue claims in the future are
-					// not allowed.
-					bounded_revenue.try_push(spot_price).defensive_ok();
-				}
-			});
 
-			let now = <frame_system::Pallet<T>>::block_number();
-			order_status
-				.queue
-				.try_push(now, para_id)
-				.defensive_map_err(|_| Error::<T>::QueueFull)?;
 
-			Pallet::<T>::deposit_event(Event::<T>::OnDemandOrderPlaced {
-				para_id,
-				spot_price,
-				ordered_by: sender,
-			});
 
-			Ok(())
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Adds a batch of coretime orders to the queue.
-	pub fn queue_order_batch(batch: &[(ParaId, BlockNumberFor<T>)]) {
-		pallet::OrderStatus::<T>::mutate(|order_status| {
-			// The number of successfully queued orders happens to be the same as the index of the
-			// order being currently processed.
-			for (queued, (para_id, ordered_at)) in batch.iter().enumerate() {
-				if let Err(err) = order_status.queue.try_push(*ordered_at, *para_id) {
-					log::debug!(
-						target: LOG_TARGET,
-						"Error trying to push an order to the queue: {:?}", err
-					);
-					Pallet::<T>::deposit_event(Event::<T>::UnexpectedQueueFull {
-						dropped: (batch.len() - queued) as u32,
-					});
-					return;
-				}
-			}
-			Pallet::<T>::deposit_event(Event::<T>::BatchQueued { batch: batch.to_vec() });
-		});
-	}
+	pub fn queue_order_batch(batch: &[(ParaId, BlockNumberFor<T>)]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Calculate and update spot traffic.
 	fn update_spot_traffic(
 		config: &configuration::HostConfiguration<BlockNumberFor<T>>,
 		order_status: &mut OrderStatus<BlockNumberFor<T>>,
-	) {
-		let old_traffic = order_status.traffic;
-		match Self::calculate_spot_traffic(
-			old_traffic,
-			config.scheduler_params.on_demand_queue_max_size,
-			order_status.queue.len() as u32,
-			config.scheduler_params.on_demand_target_queue_utilization,
-			config.scheduler_params.on_demand_fee_variability,
-		) {
-			Ok(new_traffic) => {
-				// Only update storage on change
-				if new_traffic != old_traffic {
-					order_status.traffic = new_traffic;
+	) { unreachable!() 
 
-					// calculate the new spot price
-					let spot_price: BalanceOf<T> = new_traffic.saturating_mul_int(
-						config.scheduler_params.on_demand_base_fee.saturated_into::<BalanceOf<T>>(),
-					);
 
-					// emit the event for updated new price
-					Pallet::<T>::deposit_event(Event::<T>::SpotPriceSet { spot_price });
-				}
-			},
-			Err(err) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Error calculating spot traffic: {:?}", err
-				);
-			},
-		};
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The spot price multiplier. This is based on the transaction fee calculations defined in:
 	/// https://research.web3.foundation/Polkadot/overview/token-economics#setting-transaction-fees
@@ -648,86 +648,86 @@ where
 		queue_size: u32,
 		target_queue_utilisation: Perbill,
 		variability: Perbill,
-	) -> Result<FixedU128, SpotTrafficCalculationErr> {
-		// Return early if queue has no capacity.
-		if queue_capacity == 0 {
-			return Err(SpotTrafficCalculationErr::QueueCapacityIsZero);
-		}
+	) -> Result<FixedU128, SpotTrafficCalculationErr> { unreachable!() 
 
-		// Return early if queue size is greater than capacity.
-		if queue_size > queue_capacity {
-			return Err(SpotTrafficCalculationErr::QueueSizeLargerThanCapacity);
-		}
 
-		// (queue_size / queue_capacity) - target_queue_utilisation
-		let queue_util_ratio = FixedU128::from_rational(queue_size.into(), queue_capacity.into());
-		let positive = queue_util_ratio >= target_queue_utilisation.into();
-		let queue_util_diff = queue_util_ratio.max(target_queue_utilisation.into()) -
-			queue_util_ratio.min(target_queue_utilisation.into());
 
-		// variability * queue_util_diff
-		let var_times_qud = queue_util_diff.saturating_mul(variability.into());
 
-		// variability^2 * queue_util_diff^2
-		let var_times_qud_pow = var_times_qud.saturating_mul(var_times_qud);
 
-		// (variability^2 * queue_util_diff^2)/2
-		let div_by_two: FixedU128;
-		match var_times_qud_pow.const_checked_div(2.into()) {
-			Some(dbt) => div_by_two = dbt,
-			None => return Err(SpotTrafficCalculationErr::Division),
-		}
 
-		// traffic * (1 + queue_util_diff) + div_by_two
-		if positive {
-			let new_traffic = queue_util_diff
-				.saturating_add(div_by_two)
-				.saturating_add(One::one())
-				.saturating_mul(traffic);
-			Ok(new_traffic.max(<T as Config>::TrafficDefaultValue::get()))
-		} else {
-			let new_traffic = queue_util_diff.saturating_sub(div_by_two).saturating_mul(traffic);
-			Ok(new_traffic.max(<T as Config>::TrafficDefaultValue::get()))
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Collect the revenue from the `when` blockheight
-	pub fn claim_revenue_until(when: BlockNumberFor<T>) -> BalanceOf<T> {
-		let now = <frame_system::Pallet<T>>::block_number();
-		let mut amount: BalanceOf<T> = BalanceOf::<T>::zero();
-		Revenue::<T>::mutate(|revenue| {
-			while !revenue.is_empty() {
-				let index = (revenue.len() - 1) as u32;
-				if when > now.saturating_sub(index.into()) {
-					amount = amount.saturating_add(revenue.pop().defensive_unwrap_or(0u32.into()));
-				} else {
-					break;
-				}
-			}
-		});
+	pub fn claim_revenue_until(when: BlockNumberFor<T>) -> BalanceOf<T> { unreachable!() 
 
-		amount
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Account of the pallet pot, where the funds from instantaneous coretime sale are accumulated.
-	pub fn account_id() -> T::AccountId {
-		T::PalletId::get().into_account_truncating()
-	}
+	pub fn account_id() -> T::AccountId { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	pub fn populate_queue(para_id: ParaId, num: u32) {
-		let now = <frame_system::Pallet<T>>::block_number();
-		pallet::OrderStatus::<T>::mutate(|order_status| {
-			for _ in 0..num {
-				order_status.queue.try_push(now, para_id).unwrap();
-			}
-		});
-	}
+	pub fn populate_queue(para_id: ParaId, num: u32) { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	pub(crate) fn set_revenue(rev: BoundedVec<BalanceOf<T>, T::MaxHistoricalRevenue>) {
-		Revenue::<T>::put(rev);
-	}
+	pub(crate) fn set_revenue(rev: BoundedVec<BalanceOf<T>, T::MaxHistoricalRevenue>) { unreachable!() 
+
+}
 
 	#[cfg(test)]
 	fn set_order_status(new_status: OrderStatus<BlockNumberFor<T>>) {

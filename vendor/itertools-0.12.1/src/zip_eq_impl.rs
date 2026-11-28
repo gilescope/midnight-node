@@ -28,11 +28,11 @@ pub fn zip_eq<I, J>(i: I, j: J) -> ZipEq<I::IntoIter, J::IntoIter>
 where
     I: IntoIterator,
     J: IntoIterator,
-{
-    ZipEq {
-        a: i.into_iter(),
-        b: j.into_iter(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I, J> Iterator for ZipEq<I, J>
@@ -42,19 +42,19 @@ where
 {
     type Item = (I::Item, J::Item);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match (self.a.next(), self.b.next()) {
-            (None, None) => None,
-            (Some(a), Some(b)) => Some((a, b)),
-            (None, Some(_)) | (Some(_), None) => {
-                panic!("itertools: .zip_eq() reached end of one iterator before the other")
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        size_hint::min(self.a.size_hint(), self.b.size_hint())
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I, J> ExactSizeIterator for ZipEq<I, J>

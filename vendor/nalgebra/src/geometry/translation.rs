@@ -40,18 +40,18 @@ pub struct Translation<T, const D: usize> {
 }
 
 impl<T: fmt::Debug, const D: usize> fmt::Debug for Translation<T, D> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.vector.as_slice().fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + hash::Hash, const D: usize> hash::Hash for Translation<T, D>
 where
     Owned<T, Const<D>>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.vector.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -78,9 +78,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.vector.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -91,20 +91,20 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let matrix = SVector::<T, D>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(Translation::from(matrix))
-    }
+
+
+}
 }
 
 impl<T: Scalar, const D: usize> Translation<T, D> {
     /// Creates a new translation from the given vector.
     #[inline]
     #[deprecated(note = "Use `::from` instead.")]
-    pub fn from_vector(vector: SVector<T, D>) -> Translation<T, D> {
-        Translation { vector }
-    }
+    pub fn from_vector(vector: SVector<T, D>) -> Translation<T, D> { unreachable!() 
+
+}
 
     /// Inverts `self`.
     ///
@@ -125,9 +125,9 @@ impl<T: Scalar, const D: usize> Translation<T, D> {
     pub fn inverse(&self) -> Translation<T, D>
     where
         T: ClosedNeg,
-    {
-        Translation::from(-&self.vector)
-    }
+    { unreachable!() 
+
+}
 
     /// Converts this translation into its equivalent homogeneous transformation matrix.
     ///
@@ -154,12 +154,12 @@ impl<T: Scalar, const D: usize> Translation<T, D> {
         T: Zero + One,
         Const<D>: DimNameAdd<U1>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    {
-        let mut res = OMatrix::<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>::identity();
-        res.fixed_view_mut::<D, 1>(0, D).copy_from(&self.vector);
+    { unreachable!() 
 
-        res
-    }
+
+
+
+}
 
     /// Inverts `self` in-place.
     ///
@@ -183,9 +183,9 @@ impl<T: Scalar, const D: usize> Translation<T, D> {
     pub fn inverse_mut(&mut self)
     where
         T: ClosedNeg,
-    {
-        self.vector.neg_mut()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + ClosedAddAssign, const D: usize> Translation<T, D> {
@@ -202,9 +202,9 @@ impl<T: Scalar + ClosedAddAssign, const D: usize> Translation<T, D> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        pt + &self.vector
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + ClosedSubAssign, const D: usize> Translation<T, D> {
@@ -219,18 +219,18 @@ impl<T: Scalar + ClosedSubAssign, const D: usize> Translation<T, D> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        pt - &self.vector
-    }
+    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Eq, const D: usize> Eq for Translation<T, D> {}
 
 impl<T: Scalar + PartialEq, const D: usize> PartialEq for Translation<T, D> {
     #[inline]
-    fn eq(&self, right: &Translation<T, D>) -> bool {
-        self.vector == right.vector
-    }
+    fn eq(&self, right: &Translation<T, D>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + AbsDiffEq, const D: usize> AbsDiffEq for Translation<T, D>
@@ -240,14 +240,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.vector.abs_diff_eq(&other.vector, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + RelativeEq, const D: usize> RelativeEq for Translation<T, D>
@@ -255,9 +255,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -265,10 +265,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.vector
-            .relative_eq(&other.vector, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: Scalar + UlpsEq, const D: usize> UlpsEq for Translation<T, D>
@@ -276,14 +276,14 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.vector.ulps_eq(&other.vector, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 /*
@@ -292,11 +292,11 @@ where
  *
  */
 impl<T: Scalar + fmt::Display, const D: usize> fmt::Display for Translation<T, D> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let precision = f.precision().unwrap_or(3);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        writeln!(f, "Translation {{")?;
-        write!(f, "{:.*}", precision, self.vector)?;
-        writeln!(f, "}}")
-    }
+
+
+
+
+}
 }

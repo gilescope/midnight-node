@@ -91,16 +91,16 @@ where
     }
 
     /// Is this an empty map?
-    pub fn is_empty(&self) -> bool {
-        self.root.is_none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the value stored for `key`.
-    pub fn get<C: Comparator<K>>(&self, key: K, forest: &MapForest<K, V>, comp: &C) -> Option<V> {
-        self.root
-            .expand()
-            .and_then(|root| Path::default().find(key, root, &forest.nodes, comp))
-    }
+    pub fn get<C: Comparator<K>>(&self, key: K, forest: &MapForest<K, V>, comp: &C) -> Option<V> { unreachable!() 
+
+
+
+}
 
     /// Look up the value stored for `key`.
     ///
@@ -114,15 +114,15 @@ where
         key: K,
         forest: &MapForest<K, V>,
         comp: &C,
-    ) -> Option<(K, V)> {
-        self.root.expand().and_then(|root| {
-            let mut path = Path::default();
-            match path.find(key, root, &forest.nodes, comp) {
-                Some(v) => Some((key, v)),
-                None => path.prev(root, &forest.nodes),
-            }
-        })
-    }
+    ) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Insert `key, value` into the map and return the old value stored for `key`, if any.
     pub fn insert<C: Comparator<K>>(
@@ -141,21 +141,21 @@ where
         key: K,
         forest: &mut MapForest<K, V>,
         comp: &C,
-    ) -> Option<V> {
-        let mut c = self.cursor(forest, comp);
-        if c.goto(key).is_some() {
-            c.remove()
-        } else {
-            None
-        }
-    }
+    ) -> Option<V> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Remove all entries.
-    pub fn clear(&mut self, forest: &mut MapForest<K, V>) {
-        if let Some(root) = self.root.take() {
-            forest.nodes.free_tree(root);
-        }
-    }
+    pub fn clear(&mut self, forest: &mut MapForest<K, V>) { unreachable!() 
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -276,47 +276,47 @@ where
     }
 
     /// Is this cursor pointing to an empty map?
-    pub fn is_empty(&self) -> bool {
-        self.root.is_none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Move cursor to the next key-value pair and return it.
     ///
     /// If the cursor reaches the end, return `None` and leave the cursor at the off-the-end
     /// position.
-    pub fn next(&mut self) -> Option<(K, V)> {
-        self.path.next(self.pool)
-    }
+    pub fn next(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
 
     /// Move cursor to the previous key-value pair and return it.
     ///
     /// If the cursor is already pointing at the first entry, leave it there and return `None`.
-    pub fn prev(&mut self) -> Option<(K, V)> {
-        self.root
-            .expand()
-            .and_then(|root| self.path.prev(root, self.pool))
-    }
+    pub fn prev(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+}
 
     /// Get the current key, or `None` if the cursor is at the end.
-    pub fn key(&self) -> Option<K> {
-        self.path
-            .leaf_pos()
-            .and_then(|(node, entry)| self.pool[node].unwrap_leaf().0.get(entry).cloned())
-    }
+    pub fn key(&self) -> Option<K> { unreachable!() 
+
+
+
+}
 
     /// Get the current value, or `None` if the cursor is at the end.
-    pub fn value(&self) -> Option<V> {
-        self.path
-            .leaf_pos()
-            .and_then(|(node, entry)| self.pool[node].unwrap_leaf().1.get(entry).cloned())
-    }
+    pub fn value(&self) -> Option<V> { unreachable!() 
+
+
+
+}
 
     /// Get a mutable reference to the current value, or `None` if the cursor is at the end.
-    pub fn value_mut(&mut self) -> Option<&mut V> {
-        self.path
-            .leaf_pos()
-            .and_then(move |(node, entry)| self.pool[node].unwrap_leaf_mut().1.get_mut(entry))
-    }
+    pub fn value_mut(&mut self) -> Option<&mut V> { unreachable!() 
+
+
+
+}
 
     /// Move this cursor to `key`.
     ///
@@ -324,20 +324,20 @@ where
     ///
     /// If `key` is not in the set, place the cursor at the next larger element (or the end) and
     /// return `None`.
-    pub fn goto(&mut self, elem: K) -> Option<V> {
-        self.root.expand().and_then(|root| {
-            let v = self.path.find(elem, root, self.pool, self.comp);
-            if v.is_none() {
-                self.path.normalize(self.pool);
-            }
-            v
-        })
-    }
+    pub fn goto(&mut self, elem: K) -> Option<V> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Move this cursor to the first element.
-    pub fn goto_first(&mut self) -> Option<V> {
-        self.root.map(|root| self.path.first(root, self.pool).1)
-    }
+    pub fn goto_first(&mut self) -> Option<V> { unreachable!() 
+
+}
 
     /// Insert `(key, value))` into the map and leave the cursor at the inserted pair.
     ///
@@ -367,13 +367,13 @@ where
 
     /// Remove the current entry (if any) and return the mapped value.
     /// This advances the cursor to the next entry after the removed one.
-    pub fn remove(&mut self) -> Option<V> {
-        let value = self.value();
-        if value.is_some() {
-            *self.root = self.path.remove(self.pool).into();
-        }
-        value
-    }
+    pub fn remove(&mut self) -> Option<V> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An iterator visiting the key-value pairs of a `Map`.

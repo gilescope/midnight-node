@@ -128,9 +128,9 @@ impl FormatTime for FastLocalTime {
 }
 
 impl std::fmt::Display for FastLocalTime {
-	fn fmt(&self, mut w: &mut std::fmt::Formatter) -> std::fmt::Result {
-		self.format_time(&mut format::Writer::new(&mut w))
-	}
+	fn fmt(&self, mut w: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]

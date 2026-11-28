@@ -54,11 +54,11 @@ impl Field for UnnamedField<'_> {
         self.field.attrs.as_ref()
     }
 
-    fn vis(&self) -> &syn::Visibility {
-        &self.field.vis
-    }
+    fn vis(&self) -> &syn::Visibility { unreachable!() 
 
-    fn ty(&self) -> &syn::Type {
-        &self.field.ty
-    }
+}
+
+    fn ty(&self) -> &syn::Type { unreachable!() 
+
+}
 }

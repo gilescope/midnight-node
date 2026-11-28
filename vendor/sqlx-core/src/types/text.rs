@@ -75,23 +75,23 @@ pub struct Text<T>(pub T);
 
 impl<T> Text<T> {
     /// Extract the inner value.
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Deref for Text<T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for Text<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 /* We shouldn't use blanket impls so individual drivers can provide specialized ones.

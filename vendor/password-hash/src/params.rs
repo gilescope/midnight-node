@@ -45,197 +45,197 @@ pub struct ParamsString(Buffer);
 
 impl ParamsString {
     /// Create new empty [`ParamsString`].
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add the given byte value to the [`ParamsString`], encoding it as "B64".
-    pub fn add_b64_bytes<'a>(&mut self, name: impl TryInto<Ident<'a>>, bytes: &[u8]) -> Result<()> {
-        if !self.is_empty() {
-            self.0
-                .write_char(PARAMS_DELIMITER)
-                .map_err(|_| Error::ParamsMaxExceeded)?
-        }
+    pub fn add_b64_bytes<'a>(&mut self, name: impl TryInto<Ident<'a>>, bytes: &[u8]) -> Result<()> { unreachable!() 
 
-        let name = name.try_into().map_err(|_| Error::ParamNameInvalid)?;
 
-        // Add param name
-        let offset = self.0.length;
-        if write!(self.0, "{}=", name).is_err() {
-            self.0.length = offset;
-            return Err(Error::ParamsMaxExceeded);
-        }
 
-        // Encode B64 value
-        let offset = self.0.length as usize;
-        let written = Encoding::B64
-            .encode(bytes, &mut self.0.bytes[offset..])?
-            .len();
 
-        self.0.length += written as u8;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a key/value pair with a decimal value to the [`ParamsString`].
-    pub fn add_decimal<'a>(&mut self, name: impl TryInto<Ident<'a>>, value: Decimal) -> Result<()> {
-        let name = name.try_into().map_err(|_| Error::ParamNameInvalid)?;
-        self.add(name, value)
-    }
+    pub fn add_decimal<'a>(&mut self, name: impl TryInto<Ident<'a>>, value: Decimal) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Add a key/value pair with a string value to the [`ParamsString`].
     pub fn add_str<'a>(
         &mut self,
         name: impl TryInto<Ident<'a>>,
         value: impl TryInto<Value<'a>>,
-    ) -> Result<()> {
-        let name = name.try_into().map_err(|_| Error::ParamNameInvalid)?;
+    ) -> Result<()> { unreachable!() 
 
-        let value = value
-            .try_into()
-            .map_err(|_| Error::ParamValueInvalid(InvalidValue::InvalidFormat))?;
 
-        self.add(name, value)
-    }
+
+
+
+
+
+}
 
     /// Borrow the contents of this [`ParamsString`] as a byte slice.
-    pub fn as_bytes(&self) -> &[u8] {
-        self.as_str().as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Borrow the contents of this [`ParamsString`] as a `str`.
-    pub fn as_str(&self) -> &str {
-        self.0.as_ref()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Get the count of the number ASCII characters in this [`ParamsString`].
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Is this set of parameters empty?
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Iterate over the parameters.
-    pub fn iter(&self) -> Iter<'_> {
-        Iter::new(self.as_str())
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+}
 
     /// Get a parameter [`Value`] by name.
-    pub fn get<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<Value<'_>> {
-        let name = name.try_into().ok()?;
+    pub fn get<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<Value<'_>> { unreachable!() 
 
-        for (n, v) in self.iter() {
-            if name == n {
-                return Some(v);
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+}
 
     /// Get a parameter as a `str`.
-    pub fn get_str<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<&str> {
-        self.get(name).map(|value| value.as_str())
-    }
+    pub fn get_str<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<&str> { unreachable!() 
+
+}
 
     /// Get a parameter as a [`Decimal`].
     ///
     /// See [`Value::decimal`] for format information.
-    pub fn get_decimal<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<Decimal> {
-        self.get(name).and_then(|value| value.decimal().ok())
-    }
+    pub fn get_decimal<'a>(&self, name: impl TryInto<Ident<'a>>) -> Option<Decimal> { unreachable!() 
+
+}
 
     /// Add a value to this [`ParamsString`] using the provided callback.
-    fn add(&mut self, name: Ident<'_>, value: impl fmt::Display) -> Result<()> {
-        if self.get(name).is_some() {
-            return Err(Error::ParamNameDuplicated);
-        }
+    fn add(&mut self, name: Ident<'_>, value: impl fmt::Display) -> Result<()> { unreachable!() 
 
-        let orig_len = self.0.length;
 
-        if !self.is_empty() {
-            self.0
-                .write_char(PARAMS_DELIMITER)
-                .map_err(|_| Error::ParamsMaxExceeded)?
-        }
 
-        if write!(self.0, "{}={}", name, value).is_err() {
-            self.0.length = orig_len;
-            return Err(Error::ParamsMaxExceeded);
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for ParamsString {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        if s.as_bytes().len() > MAX_LENGTH {
-            return Err(Error::ParamsMaxExceeded);
-        }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
 
-        if s.is_empty() {
-            return Ok(ParamsString::new());
-        }
 
-        // Validate the string is well-formed
-        for mut param in s.split(PARAMS_DELIMITER).map(|p| p.split(PAIR_DELIMITER)) {
-            // Validate name
-            param
-                .next()
-                .ok_or(Error::ParamNameInvalid)
-                .and_then(Ident::try_from)?;
 
-            // Validate value
-            param
-                .next()
-                .ok_or(Error::ParamValueInvalid(InvalidValue::Malformed))
-                .and_then(Value::try_from)?;
 
-            if param.next().is_some() {
-                return Err(Error::ParamValueInvalid(InvalidValue::Malformed));
-            }
-        }
 
-        let mut bytes = [0u8; MAX_LENGTH];
-        bytes[..s.as_bytes().len()].copy_from_slice(s.as_bytes());
 
-        Ok(Self(Buffer {
-            bytes,
-            length: s.as_bytes().len() as u8,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> FromIterator<Pair<'a>> for ParamsString {
     fn from_iter<I>(iter: I) -> Self
     where
         I: IntoIterator<Item = Pair<'a>>,
-    {
-        let mut params = ParamsString::new();
+    { unreachable!() 
 
-        for pair in iter {
-            params.add_str(pair.0, pair.1).expect("PHC params error");
-        }
 
-        params
-    }
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ParamsString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ParamsString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_map().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Iterator over algorithm parameters stored in a [`ParamsString`] struct.
@@ -245,36 +245,36 @@ pub struct Iter<'a> {
 
 impl<'a> Iter<'a> {
     /// Create a new [`Iter`].
-    fn new(s: &'a str) -> Self {
-        if s.is_empty() {
-            Self { inner: None }
-        } else {
-            Self {
-                inner: Some(s.split(PARAMS_DELIMITER)),
-            }
-        }
-    }
+    fn new(s: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for Iter<'a> {
     type Item = Pair<'a>;
 
-    fn next(&mut self) -> Option<Pair<'a>> {
-        let mut param = self.inner.as_mut()?.next()?.split(PAIR_DELIMITER);
+    fn next(&mut self) -> Option<Pair<'a>> { unreachable!() 
 
-        let name = param
-            .next()
-            .and_then(|id| Ident::try_from(id).ok())
-            .expect(INVARIANT_VIOLATED_MSG);
 
-        let value = param
-            .next()
-            .and_then(|value| Value::try_from(value).ok())
-            .expect(INVARIANT_VIOLATED_MSG);
 
-        debug_assert_eq!(param.next(), None);
-        Some((name, value))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parameter buffer.
@@ -288,41 +288,41 @@ struct Buffer {
 }
 
 impl AsRef<str> for Buffer {
-    fn as_ref(&self) -> &str {
-        str::from_utf8(&self.bytes[..(self.length as usize)]).expect(INVARIANT_VIOLATED_MSG)
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Default for Buffer {
-    fn default() -> Buffer {
-        Buffer {
-            bytes: [0u8; MAX_LENGTH],
-            length: 0,
-        }
-    }
+    fn default() -> Buffer { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq for Buffer {
-    fn eq(&self, other: &Self) -> bool {
-        // Ensure comparisons always honor the initialized portion of the buffer
-        self.as_ref().eq(other.as_ref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Write for Buffer {
-    fn write_str(&mut self, input: &str) -> fmt::Result {
-        let bytes = input.as_bytes();
-        let length = self.length as usize;
+    fn write_str(&mut self, input: &str) -> fmt::Result { unreachable!() 
 
-        if length + bytes.len() > MAX_LENGTH {
-            return Err(fmt::Error);
-        }
 
-        self.bytes[length..(length + bytes.len())].copy_from_slice(bytes);
-        self.length += bytes.len() as u8;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

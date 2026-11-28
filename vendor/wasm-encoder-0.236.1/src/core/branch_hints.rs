@@ -73,55 +73,55 @@ pub struct BranchHint {
 
 impl BranchHints {
     /// Construct an empty encoder for the branch hints custom section.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Adds a new set of function hints for the `func` specified.
     pub fn function_hints<I>(&mut self, func: u32, hints: I)
     where
         I: IntoIterator<Item = BranchHint>,
         I::IntoIter: ExactSizeIterator,
-    {
-        self.num_hints += 1;
-        func.encode(&mut self.bytes);
-        let hints = hints.into_iter();
-        hints.len().encode(&mut self.bytes);
-        for hint in hints {
-            hint.branch_func_offset.encode(&mut self.bytes);
-            1u32.encode(&mut self.bytes);
-            hint.branch_hint_value.encode(&mut self.bytes);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns if this is an empty section.
-    pub fn is_empty(&self) -> bool {
-        self.num_hints == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of functions that have hints registered in this
     /// sectino.
-    pub fn len(&self) -> u32 {
-        self.num_hints
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for BranchHints {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let mut data = Vec::new();
-        self.num_hints.encode(&mut data);
-        data.extend(&self.bytes);
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
 
-        CustomSection {
-            name: "metadata.code.branch_hint".into(),
-            data: Cow::Borrowed(&data),
-        }
-        .encode(sink);
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl Section for BranchHints {
-    fn id(&self) -> u8 {
-        SectionId::Custom.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

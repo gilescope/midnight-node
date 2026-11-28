@@ -30,9 +30,9 @@ pub struct System {
 }
 
 impl Default for System {
-    fn default() -> System {
-        System::new()
-    }
+    fn default() -> System { unreachable!() 
+
+}
 }
 
 impl System {
@@ -48,9 +48,9 @@ impl System {
     ///
     /// let s = System::new();
     /// ```
-    pub fn new() -> Self {
-        Self::new_with_specifics(RefreshKind::nothing())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates a new [`System`] instance with everything loaded.
     ///
@@ -137,9 +137,9 @@ impl System {
     /// let mut s = System::new();
     /// s.refresh_all();
     /// ```
-    pub fn refresh_all(&mut self) {
-        self.refresh_specifics(RefreshKind::everything());
-    }
+    pub fn refresh_all(&mut self) { unreachable!() 
+
+}
 
     /// Refreshes RAM and SWAP usage.
     ///
@@ -153,9 +153,9 @@ impl System {
     /// let mut s = System::new();
     /// s.refresh_memory();
     /// ```
-    pub fn refresh_memory(&mut self) {
-        self.refresh_memory_specifics(MemoryRefreshKind::everything())
-    }
+    pub fn refresh_memory(&mut self) { unreachable!() 
+
+}
 
     /// Refreshes system memory specific information.
     ///
@@ -190,9 +190,9 @@ impl System {
     /// ```
     ///
     /// [`MINIMUM_CPU_UPDATE_INTERVAL`]: crate::MINIMUM_CPU_UPDATE_INTERVAL
-    pub fn refresh_cpu_usage(&mut self) {
-        self.refresh_cpu_specifics(CpuRefreshKind::nothing().with_cpu_usage())
-    }
+    pub fn refresh_cpu_usage(&mut self) { unreachable!() 
+
+}
 
     /// Refreshes CPUs frequency information.
     ///
@@ -205,9 +205,9 @@ impl System {
     /// let mut s = System::new_all();
     /// s.refresh_cpu_frequency();
     /// ```
-    pub fn refresh_cpu_frequency(&mut self) {
-        self.refresh_cpu_specifics(CpuRefreshKind::nothing().with_frequency())
-    }
+    pub fn refresh_cpu_frequency(&mut self) { unreachable!() 
+
+}
 
     /// Refreshes the list of CPU.
     ///
@@ -226,9 +226,9 @@ impl System {
     /// // in case new CPUs were added.
     /// s.refresh_cpu_list(CpuRefreshKind::everything());
     /// ```
-    pub fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) {
-        self.inner.refresh_cpu_list(refresh_kind);
-    }
+    pub fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) { unreachable!() 
+
+}
 
     /// Refreshes all information related to CPUs information. It does not refresh the CPU list.
     /// If you want to refresh the CPU list, use [`System::refresh_cpu_list`] instead.
@@ -251,9 +251,9 @@ impl System {
     /// ```
     ///
     /// [`MINIMUM_CPU_UPDATE_INTERVAL`]: crate::MINIMUM_CPU_UPDATE_INTERVAL
-    pub fn refresh_cpu_all(&mut self) {
-        self.refresh_cpu_specifics(CpuRefreshKind::everything())
-    }
+    pub fn refresh_cpu_all(&mut self) { unreachable!() 
+
+}
 
     /// Refreshes CPUs specific information. It does not refresh the CPU list.
     /// If you want to refresh the CPU list, use [`System::refresh_cpu_list`] instead.
@@ -310,18 +310,18 @@ impl System {
         &mut self,
         processes_to_update: ProcessesToUpdate<'_>,
         remove_dead_processes: bool,
-    ) -> usize {
-        self.refresh_processes_specifics(
-            processes_to_update,
-            remove_dead_processes,
-            ProcessRefreshKind::nothing()
-                .with_memory()
-                .with_cpu()
-                .with_disk_usage()
-                .with_exe(UpdateKind::OnlyIfNotSet)
-                .with_tasks(),
-        )
-    }
+    ) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets all processes and updates the specified information.
     ///
@@ -406,9 +406,9 @@ impl System {
     ///     println!("{} {:?}", pid, process.name());
     /// }
     /// ```
-    pub fn processes(&self) -> &HashMap<Pid, Process> {
-        self.inner.processes()
-    }
+    pub fn processes(&self) -> &HashMap<Pid, Process> { unreachable!() 
+
+}
 
     /// Returns the process corresponding to the given `pid` or `None` if no such process exists.
     ///
@@ -420,9 +420,9 @@ impl System {
     ///     println!("{:?}", process.name());
     /// }
     /// ```
-    pub fn process(&self, pid: Pid) -> Option<&Process> {
-        self.inner.process(pid)
-    }
+    pub fn process(&self, pid: Pid) -> Option<&Process> { unreachable!() 
+
+}
 
     /// Returns an iterator of process containing the given `name`.
     ///
@@ -498,9 +498,9 @@ impl System {
     /// s.refresh_cpu_usage();
     /// println!("{}%", s.global_cpu_usage());
     /// ```
-    pub fn global_cpu_usage(&self) -> f32 {
-        self.inner.global_cpu_usage()
-    }
+    pub fn global_cpu_usage(&self) -> f32 { unreachable!() 
+
+}
 
     /// Returns the list of the CPUs.
     ///
@@ -521,9 +521,9 @@ impl System {
     ///     println!("{}%", cpu.cpu_usage());
     /// }
     /// ```
-    pub fn cpus(&self) -> &[Cpu] {
-        self.inner.cpus()
-    }
+    pub fn cpus(&self) -> &[Cpu] { unreachable!() 
+
+}
 
     /// Returns the RAM size in bytes.
     ///
@@ -554,9 +554,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("{} bytes", s.free_memory());
     /// ```
-    pub fn free_memory(&self) -> u64 {
-        self.inner.free_memory()
-    }
+    pub fn free_memory(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the amount of available RAM in bytes.
     ///
@@ -572,9 +572,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("{} bytes", s.available_memory());
     /// ```
-    pub fn available_memory(&self) -> u64 {
-        self.inner.available_memory()
-    }
+    pub fn available_memory(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the amount of used RAM in bytes.
     ///
@@ -596,9 +596,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("{} bytes", s.total_swap());
     /// ```
-    pub fn total_swap(&self) -> u64 {
-        self.inner.total_swap()
-    }
+    pub fn total_swap(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the amount of free SWAP in bytes.
     ///
@@ -608,9 +608,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("{} bytes", s.free_swap());
     /// ```
-    pub fn free_swap(&self) -> u64 {
-        self.inner.free_swap()
-    }
+    pub fn free_swap(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the amount of used SWAP in bytes.
     ///
@@ -620,9 +620,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("{} bytes", s.used_swap());
     /// ```
-    pub fn used_swap(&self) -> u64 {
-        self.inner.used_swap()
-    }
+    pub fn used_swap(&self) -> u64 { unreachable!() 
+
+}
 
     /// Retrieves the limits for the root cgroup (if any), otherwise it returns `None`.
     ///
@@ -637,9 +637,9 @@ impl System {
     /// let s = System::new_all();
     /// println!("limits: {:?}", s.cgroup_limits());
     /// ```
-    pub fn cgroup_limits(&self) -> Option<CGroupLimits> {
-        self.inner.cgroup_limits()
-    }
+    pub fn cgroup_limits(&self) -> Option<CGroupLimits> { unreachable!() 
+
+}
 
     /// Returns system uptime (in seconds).
     ///
@@ -650,9 +650,9 @@ impl System {
     ///
     /// println!("System running since {} seconds", System::uptime());
     /// ```
-    pub fn uptime() -> u64 {
-        SystemInner::uptime()
-    }
+    pub fn uptime() -> u64 { unreachable!() 
+
+}
 
     /// Returns the time (in seconds) when the system booted since UNIX epoch.
     ///
@@ -663,9 +663,9 @@ impl System {
     ///
     /// println!("System booted at {} seconds", System::boot_time());
     /// ```
-    pub fn boot_time() -> u64 {
-        SystemInner::boot_time()
-    }
+    pub fn boot_time() -> u64 { unreachable!() 
+
+}
 
     /// Returns the system load average value.
     ///
@@ -684,9 +684,9 @@ impl System {
     ///     load_avg.fifteen,
     /// );
     /// ```
-    pub fn load_average() -> LoadAvg {
-        SystemInner::load_average()
-    }
+    pub fn load_average() -> LoadAvg { unreachable!() 
+
+}
 
     /// Returns the system name.
     ///
@@ -704,9 +704,9 @@ impl System {
     ///
     /// println!("OS: {:?}", System::name());
     /// ```
-    pub fn name() -> Option<String> {
-        SystemInner::name()
-    }
+    pub fn name() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the system's kernel version.
     ///
@@ -724,9 +724,9 @@ impl System {
     ///
     /// println!("kernel version: {:?}", System::kernel_version());
     /// ```
-    pub fn kernel_version() -> Option<String> {
-        SystemInner::kernel_version()
-    }
+    pub fn kernel_version() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the system version (e.g. for macOS this will return 15.1 rather than the kernel
     /// version).
@@ -745,9 +745,9 @@ impl System {
     ///
     /// println!("OS version: {:?}", System::os_version());
     /// ```
-    pub fn os_version() -> Option<String> {
-        SystemInner::os_version()
-    }
+    pub fn os_version() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the system long os version.
     ///
@@ -765,9 +765,9 @@ impl System {
     ///
     /// println!("Long OS Version: {:?}", System::long_os_version());
     /// ```
-    pub fn long_os_version() -> Option<String> {
-        SystemInner::long_os_version()
-    }
+    pub fn long_os_version() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the distribution id as defined by os-release,
     /// or [`std::env::consts::OS`].
@@ -790,9 +790,9 @@ impl System {
     ///
     /// println!("Distribution ID: {:?}", System::distribution_id());
     /// ```
-    pub fn distribution_id() -> String {
-        SystemInner::distribution_id()
-    }
+    pub fn distribution_id() -> String { unreachable!() 
+
+}
 
     /// Returns the distribution ids of operating systems that are closely
     /// related to the local operating system in regards to packaging and
@@ -817,9 +817,9 @@ impl System {
     ///
     /// println!("Distribution ID_LIKE: {:?}", System::distribution_id_like());
     /// ```
-    pub fn distribution_id_like() -> Vec<String> {
-        SystemInner::distribution_id_like()
-    }
+    pub fn distribution_id_like() -> Vec<String> { unreachable!() 
+
+}
 
     /// Provides kernel version following this string format:
     ///
@@ -843,18 +843,18 @@ impl System {
     ///
     /// [distribution_id]: System::distribution_id
     /// [kernel_version]: System::kernel_version
-    pub fn kernel_long_version() -> String {
-        let kernel_version = match System::kernel_version() {
-            None => "unknown".to_string(),
-            Some(s) => s,
-        };
-        let kernel_name = SystemInner::kernel_name().unwrap_or("Unknown");
-        if cfg!(windows) {
-            format!("{kernel_name} OS Build {kernel_version}")
-        } else {
-            format!("{kernel_name} {kernel_version}")
-        }
-    }
+    pub fn kernel_long_version() -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the system hostname based off DNS.
     ///
@@ -865,9 +865,9 @@ impl System {
     ///
     /// println!("Hostname: {:?}", System::host_name());
     /// ```
-    pub fn host_name() -> Option<String> {
-        SystemInner::host_name()
-    }
+    pub fn host_name() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the CPU architecture (eg. x86, amd64, aarch64, ...).
     ///
@@ -878,9 +878,9 @@ impl System {
     ///
     /// println!("CPU Architecture: {:?}", System::cpu_arch());
     /// ```
-    pub fn cpu_arch() -> String {
-        SystemInner::cpu_arch().unwrap_or_else(|| std::env::consts::ARCH.to_owned())
-    }
+    pub fn cpu_arch() -> String { unreachable!() 
+
+}
 
     /// Returns the number of physical cores on the CPU or `None` if it couldn't get it.
     ///
@@ -894,9 +894,9 @@ impl System {
     /// let s = System::new();
     /// println!("{:?}", System::physical_core_count());
     /// ```
-    pub fn physical_core_count() -> Option<usize> {
-        SystemInner::physical_core_count()
-    }
+    pub fn physical_core_count() -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the (default) maximum number of open files for a process.
     ///
@@ -910,9 +910,9 @@ impl System {
     ///
     /// println!("Max open files: {:?}", System::open_files_limit());
     /// ```
-    pub fn open_files_limit() -> Option<usize> {
-        SystemInner::open_files_limit()
-    }
+    pub fn open_files_limit() -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// This type allows to retrieve motherboard-related information.
@@ -940,11 +940,11 @@ impl Motherboard {
     ///     println!("{m:?}");
     /// }
     /// ```
-    pub fn new() -> Option<Self> {
-        Some(Self {
-            inner: MotherboardInner::new()?,
-        })
-    }
+    pub fn new() -> Option<Self> { unreachable!() 
+
+
+
+}
 
     /// Returns the motherboard name.
     ///
@@ -961,9 +961,9 @@ impl Motherboard {
     ///     println!("Motherboard name: {:?}", m.name());
     /// }
     /// ```
-    pub fn name(&self) -> Option<String> {
-        self.inner.name()
-    }
+    pub fn name(&self) -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the motherboard vendor name.
     ///
@@ -978,9 +978,9 @@ impl Motherboard {
     ///     println!("Motherboard vendor: {:?}", m.vendor_name());
     /// }
     /// ```
-    pub fn vendor_name(&self) -> Option<String> {
-        self.inner.vendor_name()
-    }
+    pub fn vendor_name(&self) -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the motherboard version.
     ///
@@ -997,9 +997,9 @@ impl Motherboard {
     ///     println!("Motherboard version: {:?}", m.version());
     /// }
     /// ```
-    pub fn version(&self) -> Option<String> {
-        self.inner.version()
-    }
+    pub fn version(&self) -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the motherboard serial number.
     ///
@@ -1015,9 +1015,9 @@ impl Motherboard {
     ///     println!("Motherboard serial number: {:?}", m.serial_number());
     /// }
     /// ```
-    pub fn serial_number(&self) -> Option<String> {
-        self.inner.serial_number()
-    }
+    pub fn serial_number(&self) -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the motherboard asset tag.
     ///
@@ -1035,9 +1035,9 @@ impl Motherboard {
     ///     println!("Motherboard asset tag: {:?}", m.asset_tag());
     /// }
     /// ```
-    pub fn asset_tag(&self) -> Option<String> {
-        self.inner.asset_tag()
-    }
+    pub fn asset_tag(&self) -> Option<String> { unreachable!() 
+
+}
 }
 
 /// This type allows to retrieve product-related information.
@@ -1064,9 +1064,9 @@ impl Product {
     ///
     /// println!("Product name: {:?}", Product::name());
     /// ```
-    pub fn name() -> Option<String> {
-        ProductInner::name()
-    }
+    pub fn name() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product family identifier.
     ///
@@ -1080,9 +1080,9 @@ impl Product {
     ///
     /// println!("Product family: {:?}", Product::family());
     /// ```
-    pub fn family() -> Option<String> {
-        ProductInner::family()
-    }
+    pub fn family() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product serial number.
     ///
@@ -1096,9 +1096,9 @@ impl Product {
     ///
     /// println!("Product serial: {:?}", Product::serial_number());
     /// ```
-    pub fn serial_number() -> Option<String> {
-        ProductInner::serial_number()
-    }
+    pub fn serial_number() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product Stock Keeping Unit (SKU).
     ///
@@ -1116,9 +1116,9 @@ impl Product {
     /// println!("Product sku: {:?}", Product::stock_keeping_unit());
     /// ```
     #[doc(alias = "sku")]
-    pub fn stock_keeping_unit() -> Option<String> {
-        ProductInner::stock_keeping_unit()
-    }
+    pub fn stock_keeping_unit() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product UUID.
     ///
@@ -1133,9 +1133,9 @@ impl Product {
     ///
     /// println!("Product UUID: {:?}", Product::uuid());
     /// ```
-    pub fn uuid() -> Option<String> {
-        ProductInner::uuid()
-    }
+    pub fn uuid() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product version.
     ///
@@ -1150,9 +1150,9 @@ impl Product {
     ///
     /// println!("Product version: {:?}", Product::version());
     /// ```
-    pub fn version() -> Option<String> {
-        ProductInner::version()
-    }
+    pub fn version() -> Option<String> { unreachable!() 
+
+}
 
     /// Returns the product vendor name.
     ///
@@ -1166,9 +1166,9 @@ impl Product {
     ///
     /// println!("Vendor name: {:?}", Product::vendor_name());
     /// ```
-    pub fn vendor_name() -> Option<String> {
-        ProductInner::vendor_name()
-    }
+    pub fn vendor_name() -> Option<String> { unreachable!() 
+
+}
 }
 
 /// A struct representing system load average value.
@@ -1276,43 +1276,43 @@ pub enum Signal {
 }
 
 impl std::fmt::Display for Signal {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let s = match *self {
-            Self::Hangup => "Hangup",
-            Self::Interrupt => "Interrupt",
-            Self::Quit => "Quit",
-            Self::Illegal => "Illegal",
-            Self::Trap => "Trap",
-            Self::Abort => "Abort",
-            Self::IOT => "IOT",
-            Self::Bus => "Bus",
-            Self::FloatingPointException => "FloatingPointException",
-            Self::Kill => "Kill",
-            Self::User1 => "User1",
-            Self::Segv => "Segv",
-            Self::User2 => "User2",
-            Self::Pipe => "Pipe",
-            Self::Alarm => "Alarm",
-            Self::Term => "Term",
-            Self::Child => "Child",
-            Self::Continue => "Continue",
-            Self::Stop => "Stop",
-            Self::TSTP => "TSTP",
-            Self::TTIN => "TTIN",
-            Self::TTOU => "TTOU",
-            Self::Urgent => "Urgent",
-            Self::XCPU => "XCPU",
-            Self::XFSZ => "XFSZ",
-            Self::VirtualAlarm => "VirtualAlarm",
-            Self::Profiling => "Profiling",
-            Self::Winch => "Winch",
-            Self::IO => "IO",
-            Self::Poll => "Poll",
-            Self::Power => "Power",
-            Self::Sys => "Sys",
-        };
-        f.write_str(s)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Contains memory limits for a cgroup.
@@ -1479,12 +1479,12 @@ pub enum KillError {
 }
 
 impl core::fmt::Display for KillError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Self::SignalDoesNotExist => f.write_str("signal does not exist"),
-            Self::FailedToSendSignal => f.write_str("failed to send signal"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::error::Error for KillError {}
@@ -1538,9 +1538,9 @@ impl Process {
     ///     process.kill();
     /// }
     /// ```
-    pub fn kill(&self) -> bool {
-        self.kill_with(Signal::Kill).unwrap_or(false)
-    }
+    pub fn kill(&self) -> bool { unreachable!() 
+
+}
 
     /// Sends the given `signal` to the process. If the signal doesn't exist on this platform,
     /// it'll do nothing and will return `None`. Otherwise it'll return `Some(bool)`. The boolean
@@ -1565,9 +1565,9 @@ impl Process {
     ///     }
     /// }
     /// ```
-    pub fn kill_with(&self, signal: Signal) -> Option<bool> {
-        self.inner.kill_with(signal)
-    }
+    pub fn kill_with(&self, signal: Signal) -> Option<bool> { unreachable!() 
+
+}
 
     /// Sends [`Signal::Kill`] to the process then waits for its termination.
     ///
@@ -1587,9 +1587,9 @@ impl Process {
     ///     }
     /// }
     /// ```
-    pub fn kill_and_wait(&self) -> Result<Option<ExitStatus>, KillError> {
-        self.kill_with_and_wait(Signal::Kill)
-    }
+    pub fn kill_and_wait(&self) -> Result<Option<ExitStatus>, KillError> { unreachable!() 
+
+}
 
     /// Sends the given `signal` to the process.then waits for its termination.
     ///
@@ -1612,18 +1612,18 @@ impl Process {
     ///     }
     /// }
     /// ```
-    pub fn kill_with_and_wait(&self, signal: Signal) -> Result<Option<ExitStatus>, KillError> {
-        match self.inner.kill_with(signal) {
-            Some(sent) => {
-                if !sent {
-                    return Err(KillError::FailedToSendSignal);
-                }
-            }
-            None => return Err(KillError::SignalDoesNotExist),
-        }
+    pub fn kill_with_and_wait(&self, signal: Signal) -> Result<Option<ExitStatus>, KillError> { unreachable!() 
 
-        Ok(self.inner.wait())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Waits for process termination and returns its [`ExitStatus`] if it could be retrieved,
     /// returns `None` otherwise. It means that as long as the process is alive, this method will
@@ -1649,9 +1649,9 @@ impl Process {
     ///     println!("Pid 1337 exited with: {exit_status:?}");
     /// }
     /// ```
-    pub fn wait(&self) -> Option<ExitStatus> {
-        self.inner.wait()
-    }
+    pub fn wait(&self) -> Option<ExitStatus> { unreachable!() 
+
+}
 
     /// Returns the name of the process.
     ///
@@ -1673,9 +1673,9 @@ impl Process {
     ///     println!("{:?}", process.name());
     /// }
     /// ```
-    pub fn name(&self) -> &OsStr {
-        self.inner.name()
-    }
+    pub fn name(&self) -> &OsStr { unreachable!() 
+
+}
 
     /// Returns the command line.
     ///
@@ -1692,9 +1692,9 @@ impl Process {
     ///     println!("{:?}", process.cmd());
     /// }
     /// ```
-    pub fn cmd(&self) -> &[OsString] {
-        self.inner.cmd()
-    }
+    pub fn cmd(&self) -> &[OsString] { unreachable!() 
+
+}
 
     /// Returns the path to the process.
     ///
@@ -1718,9 +1718,9 @@ impl Process {
     /// replacement for this.
     /// A process [may change its `cmd[0]` value](https://man7.org/linux/man-pages/man5/proc.5.html)
     /// freely, making this an untrustworthy source of information.
-    pub fn exe(&self) -> Option<&Path> {
-        self.inner.exe()
-    }
+    pub fn exe(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     /// Returns the PID of the process.
     ///
@@ -1751,9 +1751,9 @@ impl Process {
     ///     println!("limits: {:?}", process.cgroup_limits());
     /// }
     /// ```
-    pub fn cgroup_limits(&self) -> Option<CGroupLimits> {
-        self.inner.cgroup_limits()
-    }
+    pub fn cgroup_limits(&self) -> Option<CGroupLimits> { unreachable!() 
+
+}
 
     /// Returns the environment variables of the process.
     ///
@@ -1765,9 +1765,9 @@ impl Process {
     ///     println!("{:?}", process.environ());
     /// }
     /// ```
-    pub fn environ(&self) -> &[OsString] {
-        self.inner.environ()
-    }
+    pub fn environ(&self) -> &[OsString] { unreachable!() 
+
+}
 
     /// Returns the current working directory.
     ///
@@ -1779,9 +1779,9 @@ impl Process {
     ///     println!("{:?}", process.cwd());
     /// }
     /// ```
-    pub fn cwd(&self) -> Option<&Path> {
-        self.inner.cwd()
-    }
+    pub fn cwd(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     /// Returns the path of the root directory.
     ///
@@ -1795,9 +1795,9 @@ impl Process {
     ///     println!("{:?}", process.root());
     /// }
     /// ```
-    pub fn root(&self) -> Option<&Path> {
-        self.inner.root()
-    }
+    pub fn root(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     /// Returns the memory usage (in bytes).
     ///
@@ -1820,9 +1820,9 @@ impl Process {
     /// ```
     ///
     /// [size of the resident set]: https://en.wikipedia.org/wiki/Resident_set_size
-    pub fn memory(&self) -> u64 {
-        self.inner.memory()
-    }
+    pub fn memory(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the virtual memory usage (in bytes).
     ///
@@ -1848,9 +1848,9 @@ impl Process {
     /// ```
     ///
     /// [size of virtual memory]: https://en.wikipedia.org/wiki/Virtual_memory
-    pub fn virtual_memory(&self) -> u64 {
-        self.inner.virtual_memory()
-    }
+    pub fn virtual_memory(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the parent PID.
     ///
@@ -1862,9 +1862,9 @@ impl Process {
     ///     println!("{:?}", process.parent());
     /// }
     /// ```
-    pub fn parent(&self) -> Option<Pid> {
-        self.inner.parent()
-    }
+    pub fn parent(&self) -> Option<Pid> { unreachable!() 
+
+}
 
     /// Returns the status of the process.
     ///
@@ -1876,9 +1876,9 @@ impl Process {
     ///     println!("{:?}", process.status());
     /// }
     /// ```
-    pub fn status(&self) -> ProcessStatus {
-        self.inner.status()
-    }
+    pub fn status(&self) -> ProcessStatus { unreachable!() 
+
+}
 
     /// Returns the time where the process was started (in seconds) from epoch.
     ///
@@ -1890,9 +1890,9 @@ impl Process {
     ///     println!("Started at {} seconds", process.start_time());
     /// }
     /// ```
-    pub fn start_time(&self) -> u64 {
-        self.inner.start_time()
-    }
+    pub fn start_time(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns for how much time the process has been running (in seconds).
     ///
@@ -1904,9 +1904,9 @@ impl Process {
     ///     println!("Running since {} seconds", process.run_time());
     /// }
     /// ```
-    pub fn run_time(&self) -> u64 {
-        self.inner.run_time()
-    }
+    pub fn run_time(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the total CPU usage (in %). Notice that it might be bigger than
     /// 100 if run on a multi-core machine.
@@ -1940,9 +1940,9 @@ impl Process {
     ///     println!("{}%", process.cpu_usage());
     /// }
     /// ```
-    pub fn cpu_usage(&self) -> f32 {
-        self.inner.cpu_usage()
-    }
+    pub fn cpu_usage(&self) -> f32 { unreachable!() 
+
+}
 
     /// Returns the total accumulated CPU usage (in CPU-milliseconds). Note
     /// that it might be bigger than the total clock run time of a process if
@@ -1956,9 +1956,9 @@ impl Process {
     ///     println!("{}", process.accumulated_cpu_time());
     /// }
     /// ```
-    pub fn accumulated_cpu_time(&self) -> u64 {
-        self.inner.accumulated_cpu_time()
-    }
+    pub fn accumulated_cpu_time(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns number of bytes read and written to disk.
     ///
@@ -1985,9 +1985,9 @@ impl Process {
     ///     );
     /// }
     /// ```
-    pub fn disk_usage(&self) -> DiskUsage {
-        self.inner.disk_usage()
-    }
+    pub fn disk_usage(&self) -> DiskUsage { unreachable!() 
+
+}
 
     /// Returns the ID of the owner user of this process or `None` if this
     /// information couldn't be retrieved. If you want to get the [`User`] from
@@ -2005,9 +2005,9 @@ impl Process {
     ///     println!("User id for process 1337: {:?}", process.user_id());
     /// }
     /// ```
-    pub fn user_id(&self) -> Option<&Uid> {
-        self.inner.user_id()
-    }
+    pub fn user_id(&self) -> Option<&Uid> { unreachable!() 
+
+}
 
     /// Returns the user ID of the effective owner of this process or `None` if
     /// this information couldn't be retrieved. If you want to get the [`User`]
@@ -2031,9 +2031,9 @@ impl Process {
     ///     println!("User id for process 1337: {:?}", process.effective_user_id());
     /// }
     /// ```
-    pub fn effective_user_id(&self) -> Option<&Uid> {
-        self.inner.effective_user_id()
-    }
+    pub fn effective_user_id(&self) -> Option<&Uid> { unreachable!() 
+
+}
 
     /// Returns the process group ID of the process.
     ///
@@ -2048,9 +2048,9 @@ impl Process {
     ///     println!("Group ID for process 1337: {:?}", process.group_id());
     /// }
     /// ```
-    pub fn group_id(&self) -> Option<Gid> {
-        self.inner.group_id()
-    }
+    pub fn group_id(&self) -> Option<Gid> { unreachable!() 
+
+}
 
     /// Returns the effective group ID of the process.
     ///
@@ -2069,9 +2069,9 @@ impl Process {
     ///     println!("User id for process 1337: {:?}", process.effective_group_id());
     /// }
     /// ```
-    pub fn effective_group_id(&self) -> Option<Gid> {
-        self.inner.effective_group_id()
-    }
+    pub fn effective_group_id(&self) -> Option<Gid> { unreachable!() 
+
+}
 
     /// Returns the session ID for the current process or `None` if it couldn't
     /// be retrieved.
@@ -2087,9 +2087,9 @@ impl Process {
     ///     println!("Session ID for process 1337: {:?}", process.session_id());
     /// }
     /// ```
-    pub fn session_id(&self) -> Option<Pid> {
-        self.inner.session_id()
-    }
+    pub fn session_id(&self) -> Option<Pid> { unreachable!() 
+
+}
 
     /// Tasks run by this process. If there are none, returns `None`.
     ///
@@ -2111,19 +2111,19 @@ impl Process {
     ///     }
     /// }
     /// ```
-    pub fn tasks(&self) -> Option<&HashSet<Pid>> {
-        cfg_select! {
-            all(
-                any(target_os = "linux", target_os = "android"),
-                not(feature = "unknown-ci")
-            ) => {
-                self.inner.tasks.as_ref()
-            }
-            _ => {
-                None
-            }
-        }
-    }
+    pub fn tasks(&self) -> Option<&HashSet<Pid>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If the process is a thread, it'll return `Some` with the kind of thread it is. Returns
     /// `None` otherwise.
@@ -2141,15 +2141,15 @@ impl Process {
     ///     }
     /// }
     /// ```
-    pub fn thread_kind(&self) -> Option<ThreadKind> {
-        cfg_select! {
-            all(
-                any(target_os = "linux", target_os = "android"),
-                not(feature = "unknown-ci")
-            ) => self.inner.thread_kind(),
-            _ => None,
-        }
-    }
+    pub fn thread_kind(&self) -> Option<ThreadKind> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the process doesn't exist anymore but was not yet removed from
     /// the processes list because the `remove_dead_processes` argument was set to `false`
@@ -2170,9 +2170,9 @@ impl Process {
     ///     );
     /// }
     /// ```
-    pub fn exists(&self) -> bool {
-        self.inner.exists()
-    }
+    pub fn exists(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of open files in the current process.
     ///
@@ -2196,9 +2196,9 @@ impl Process {
     ///     );
     /// }
     /// ```
-    pub fn open_files(&self) -> Option<usize> {
-        self.inner.open_files()
-    }
+    pub fn open_files(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the maximum number of open files for the current process.
     ///
@@ -2220,9 +2220,9 @@ impl Process {
     ///     );
     /// }
     /// ```
-    pub fn open_files_limit(&self) -> Option<usize> {
-        self.inner.open_files_limit()
-    }
+    pub fn open_files_limit(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 macro_rules! pid_decl {
@@ -2425,20 +2425,20 @@ pub struct ProcessRefreshKind {
 /// in linux so we still fetch them by default. However, the processes information are not
 /// refreshed.
 impl Default for ProcessRefreshKind {
-    fn default() -> Self {
-        Self {
-            cpu: false,
-            disk_usage: false,
-            memory: false,
-            user: UpdateKind::default(),
-            cwd: UpdateKind::default(),
-            root: UpdateKind::default(),
-            environ: UpdateKind::default(),
-            cmd: UpdateKind::default(),
-            exe: UpdateKind::default(),
-            tasks: true, // Process by default includes all tasks.
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ProcessRefreshKind {
@@ -2454,9 +2454,9 @@ impl ProcessRefreshKind {
     /// assert_eq!(r.cpu(), false);
     /// assert_eq!(r.user(), UpdateKind::Never);
     /// ```
-    pub fn nothing() -> Self {
-        Self::default()
-    }
+    pub fn nothing() -> Self { unreachable!() 
+
+}
 
     /// Creates a new `ProcessRefreshKind` with every refresh set to `true` or
     /// [`UpdateKind::OnlyIfNotSet`].
@@ -2629,9 +2629,9 @@ impl MemoryRefreshKind {
     /// assert_eq!(r.ram(), false);
     /// assert_eq!(r.swap(), false);
     /// ```
-    pub fn nothing() -> Self {
-        Self::default()
-    }
+    pub fn nothing() -> Self { unreachable!() 
+
+}
 
     /// Creates a new `MemoryRefreshKind` with every refresh set to `true`.
     ///
@@ -2690,9 +2690,9 @@ impl RefreshKind {
     /// assert_eq!(r.memory().is_some(), false);
     /// assert_eq!(r.cpu().is_some(), false);
     /// ```
-    pub fn nothing() -> Self {
-        Self::default()
-    }
+    pub fn nothing() -> Self { unreachable!() 
+
+}
 
     /// Creates a new `RefreshKind` with every refresh set to `true`/`Some(...)`.
     ///
@@ -2747,39 +2747,39 @@ impl RefreshKind {
 /// }
 /// ```
 #[allow(clippy::unnecessary_wraps)]
-pub fn get_current_pid() -> Result<Pid, &'static str> {
-    cfg_select! {
-        feature = "unknown-ci" => {
-            fn inner() -> Result<Pid, &'static str> {
-                Err("Unknown platform (CI)")
-            }
-        }
-        any(
-            target_os = "freebsd",
-            target_os = "netbsd",
-            target_os = "linux",
-            target_os = "android",
-            target_os = "macos",
-            target_os = "ios",
-        ) => {
-            fn inner() -> Result<Pid, &'static str> {
-                unsafe { Ok(Pid(libc::getpid())) }
-            }
-        }
-        windows => {
-            fn inner() -> Result<Pid, &'static str> {
-                use windows::Win32::System::Threading::GetCurrentProcessId;
+pub fn get_current_pid() -> Result<Pid, &'static str> { unreachable!() 
 
-                unsafe { Ok(Pid(GetCurrentProcessId() as _)) }
-            }
-        }
-        _ => {
-            fn inner() -> Result<Pid, &'static str> {
-                Err("Unknown platform")
-            }
-        }
-    }
-    inner()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Contains all the methods of the [`Cpu`][crate::Cpu] struct.
@@ -2826,9 +2826,9 @@ impl Cpu {
     ///     println!("{}%", cpu.cpu_usage());
     /// }
     /// ```
-    pub fn cpu_usage(&self) -> f32 {
-        self.inner.cpu_usage()
-    }
+    pub fn cpu_usage(&self) -> f32 { unreachable!() 
+
+}
 
     /// Returns this CPU's name.
     ///
@@ -2842,9 +2842,9 @@ impl Cpu {
     ///     println!("{}", cpu.name());
     /// }
     /// ```
-    pub fn name(&self) -> &str {
-        self.inner.name()
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the CPU's vendor id.
     ///
@@ -2858,9 +2858,9 @@ impl Cpu {
     ///     println!("{}", cpu.vendor_id());
     /// }
     /// ```
-    pub fn vendor_id(&self) -> &str {
-        self.inner.vendor_id()
-    }
+    pub fn vendor_id(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the CPU's brand.
     ///
@@ -2874,9 +2874,9 @@ impl Cpu {
     ///     println!("{}", cpu.brand());
     /// }
     /// ```
-    pub fn brand(&self) -> &str {
-        self.inner.brand()
-    }
+    pub fn brand(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the CPU's frequency (in MHz).
     ///
@@ -2890,9 +2890,9 @@ impl Cpu {
     ///     println!("{}", cpu.frequency());
     /// }
     /// ```
-    pub fn frequency(&self) -> u64 {
-        self.inner.frequency()
-    }
+    pub fn frequency(&self) -> u64 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

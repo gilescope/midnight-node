@@ -54,7 +54,7 @@ impl TemporaryFile {
     }
 
     #[inline]
-    pub(crate) fn directory(&self) -> Option<&Dir> {
-        Some(&self.dir)
-    }
+    pub(crate) fn directory(&self) -> Option<&Dir> { unreachable!() 
+
+}
 }

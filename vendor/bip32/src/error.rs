@@ -49,15 +49,15 @@ impl Display for Error {
 impl std::error::Error for Error {}
 
 impl From<bs58::decode::Error> for Error {
-    fn from(_: bs58::decode::Error) -> Error {
-        Error::Base58
-    }
+    fn from(_: bs58::decode::Error) -> Error { unreachable!() 
+
+}
 }
 
 impl From<bs58::encode::Error> for Error {
-    fn from(_: bs58::encode::Error) -> Error {
-        Error::Base58
-    }
+    fn from(_: bs58::encode::Error) -> Error { unreachable!() 
+
+}
 }
 
 impl From<core::array::TryFromSliceError> for Error {
@@ -74,9 +74,9 @@ impl From<hmac::digest::InvalidLength> for Error {
 
 #[cfg(feature = "secp256k1")]
 impl From<k256::elliptic_curve::Error> for Error {
-    fn from(_: k256::elliptic_curve::Error) -> Error {
-        Error::Crypto
-    }
+    fn from(_: k256::elliptic_curve::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
@@ -88,14 +88,14 @@ impl From<k256::ecdsa::Error> for Error {
 
 #[cfg(feature = "secp256k1-ffi")]
 impl From<secp256k1_ffi::Error> for Error {
-    fn from(_: secp256k1_ffi::Error) -> Error {
-        Error::Crypto
-    }
+    fn from(_: secp256k1_ffi::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1-ffi")]
 impl From<secp256k1_ffi::scalar::OutOfRangeError> for Error {
-    fn from(_: secp256k1_ffi::scalar::OutOfRangeError) -> Error {
-        Error::Crypto
-    }
+    fn from(_: secp256k1_ffi::scalar::OutOfRangeError) -> Error { unreachable!() 
+
+}
 }

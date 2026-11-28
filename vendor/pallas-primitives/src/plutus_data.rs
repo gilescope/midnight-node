@@ -152,15 +152,15 @@ pub enum BigInt {
 impl Eq for BigInt {}
 
 impl PartialEq for BigInt {
-    fn eq(&self, other: &Self) -> bool {
-        self.cmp(other) == Ordering::Equal
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for BigInt {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for BigInt {
@@ -283,15 +283,15 @@ pub struct Constr<A> {
 impl<A: Ord> Eq for Constr<A> {}
 
 impl<A: Ord> PartialEq for Constr<A> {
-    fn eq(&self, other: &Self) -> bool {
-        self.cmp(other) == Ordering::Equal
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Ord> PartialOrd for Constr<A> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<A: Ord> Ord for Constr<A> {
@@ -384,9 +384,9 @@ impl From<Vec<u8>> for BoundedBytes {
 }
 
 impl From<BoundedBytes> for Vec<u8> {
-    fn from(b: BoundedBytes) -> Self {
-        b.0
-    }
+    fn from(b: BoundedBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for BoundedBytes {
@@ -400,24 +400,24 @@ impl Deref for BoundedBytes {
 impl TryFrom<String> for BoundedBytes {
     type Error = hex::FromHexError;
 
-    fn try_from(value: String) -> Result<Self, Self::Error> {
-        let v = hex::decode(value)?;
-        Ok(BoundedBytes(v))
-    }
+    fn try_from(value: String) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl From<BoundedBytes> for String {
-    fn from(b: BoundedBytes) -> Self {
-        hex::encode(b.deref())
-    }
+    fn from(b: BoundedBytes) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for BoundedBytes {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let bytes: Vec<u8> = self.clone().into();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.write_str(&hex::encode(bytes))
-    }
+
+
+}
 }
 
 impl<C> Encode<C> for BoundedBytes {

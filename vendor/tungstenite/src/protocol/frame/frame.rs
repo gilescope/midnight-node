@@ -29,9 +29,9 @@ pub struct CloseFrame {
 }
 
 impl fmt::Display for CloseFrame {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{} ({})", self.reason, self.code)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A struct representing a WebSocket frame header.
@@ -221,9 +221,9 @@ impl Frame {
 
     /// Check if the frame is empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get a reference to the frame's header.
     #[inline]
@@ -233,9 +233,9 @@ impl Frame {
 
     /// Get a mutable reference to the frame's header.
     #[inline]
-    pub fn header_mut(&mut self) -> &mut FrameHeader {
-        &mut self.header
-    }
+    pub fn header_mut(&mut self) -> &mut FrameHeader { unreachable!() 
+
+}
 
     /// Get a reference to the frame's payload.
     #[inline]
@@ -260,9 +260,9 @@ impl Frame {
 
     /// Consume the frame into its payload as string.
     #[inline]
-    pub fn into_text(self) -> StdResult<Utf8Bytes, Utf8Error> {
-        self.payload.try_into()
-    }
+    pub fn into_text(self) -> StdResult<Utf8Bytes, Utf8Error> { unreachable!() 
+
+}
 
     /// Consume the frame into its payload.
     #[inline]
@@ -345,19 +345,19 @@ impl Frame {
     }
 
     /// Write a frame out to a buffer
-    pub fn format(mut self, output: &mut impl Write) -> Result<()> {
-        self.header.format(self.payload.len() as u64, output)?;
+    pub fn format(mut self, output: &mut impl Write) -> Result<()> { unreachable!() 
 
-        if let Some(mask) = self.header.mask.take() {
-            let mut data = Vec::from(mem::take(&mut self.payload));
-            apply_mask(&mut data, mask);
-            output.write_all(&data)?;
-        } else {
-            output.write_all(&self.payload)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn format_into_buf(mut self, buf: &mut Vec<u8>) -> Result<()> {
         self.header.format(self.payload.len() as u64, buf)?;

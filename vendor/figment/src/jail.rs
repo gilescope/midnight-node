@@ -66,23 +66,23 @@ pub struct Jail {
 fn as_string<S: Display>(s: S) -> String { s.to_string() }
 
 /// Remove any dots from the path by popping as needed.
-fn dedot(path: &Path) -> PathBuf {
-    use std::path::Component::*;
+fn dedot(path: &Path) -> PathBuf { unreachable!() 
 
-    let mut comps = vec![];
-    for component in path.components() {
-        match component {
-            p@Prefix(_) => comps = vec![p],
-            r@RootDir if comps.iter().all(|c| matches!(c, Prefix(_))) => comps.push(r),
-            r@RootDir => comps = vec![r],
-            CurDir => { },
-            ParentDir if comps.iter().all(|c| matches!(c, Prefix(_) | RootDir)) => { },
-            ParentDir => { comps.pop(); },
-            c@Normal(_) => comps.push(c),
-        }
-    }
 
-    comps.iter().map(|c| c.as_os_str()).collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 static LOCK: Mutex<()> = parking_lot::const_mutex(());
@@ -158,18 +158,18 @@ impl Jail {
         &self.canonical_dir
     }
 
-    fn safe_jailed_path(&self, path: &Path) -> Result<PathBuf> {
-        let path = dedot(path);
-        if path.is_absolute() && path.starts_with(self.directory()) {
-            return Ok(path);
-        }
+    fn safe_jailed_path(&self, path: &Path) -> Result<PathBuf> { unreachable!() 
 
-        if !path.is_relative() {
-            return Err("Jail: input path is outside of jail directory".to_string().into());
-        }
 
-        Ok(path)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Creates a file with contents `contents` within the jail's directory. The
     /// file is deleted when the jail is dropped.
@@ -187,9 +187,9 @@ impl Jail {
     ///     Ok(())
     /// });
     /// ```
-    pub fn create_file<P: AsRef<Path>>(&self, path: P, contents: &str) -> Result<File> {
-        self.create_binary(path.as_ref(), contents.as_bytes())
-    }
+    pub fn create_file<P: AsRef<Path>>(&self, path: P, contents: &str) -> Result<File> { unreachable!() 
+
+}
 
     /// Creates a file with binary contents `bytes` within the jail's directory.
     /// The file is deleted when the jail is dropped.
@@ -207,13 +207,13 @@ impl Jail {
     ///     Ok(())
     /// });
     /// ```
-    pub fn create_binary<P: AsRef<Path>>(&self, path: P, bytes: &[u8]) -> Result<File> {
-        let path = self.safe_jailed_path(path.as_ref())?;
-        let file = File::create(path).map_err(as_string)?;
-        let mut writer = BufWriter::new(file);
-        writer.write_all(bytes).map_err(as_string)?;
-        Ok(writer.into_inner().map_err(as_string)?)
-    }
+    pub fn create_binary<P: AsRef<Path>>(&self, path: P, bytes: &[u8]) -> Result<File> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a directory at `path` within the jail's directory and returns
     /// the relative path to the subdirectory in the jail. Recursively creates
@@ -243,11 +243,11 @@ impl Jail {
     ///     Ok(())
     /// });
     /// ```
-    pub fn create_dir<P: AsRef<Path>>(&self, path: P) -> Result<PathBuf> {
-        let path = self.safe_jailed_path(path.as_ref())?;
-        fs::create_dir_all(&path).map_err(as_string)?;
-        Ok(path)
-    }
+    pub fn create_dir<P: AsRef<Path>>(&self, path: P) -> Result<PathBuf> { unreachable!() 
+
+
+
+}
 
     /// Sets the jail's current working directory to `path` if `path` is within
     /// [`Jail::directory()`]. Otherwise returns an error.
@@ -280,11 +280,11 @@ impl Jail {
     ///     Ok(())
     /// });
     /// ```
-    pub fn change_dir<P: AsRef<Path>>(&self, path: P) -> Result<PathBuf> {
-        let path = self.safe_jailed_path(path.as_ref())?;
-        std::env::set_current_dir(&path).map_err(as_string)?;
-        Ok(path)
-    }
+    pub fn change_dir<P: AsRef<Path>>(&self, path: P) -> Result<PathBuf> { unreachable!() 
+
+
+
+}
 
     /// Remove all environment variables. All variables will be restored when
     /// the jail is dropped.
@@ -317,14 +317,14 @@ impl Jail {
     /// assert!(std::env::vars_os().count() == init_count);
     /// assert!(std::env::var("FIGMENT_SPECIAL_JAIL_VALUE").is_err());
     /// ```
-    pub fn clear_env(&mut self) {
-        for (key, val) in std::env::vars_os() {
-            std::env::remove_var(&key);
-            if !self.saved_env_vars.contains_key(&key) {
-                self.saved_env_vars.insert(key, Some(val));
-            }
-        }
-    }
+    pub fn clear_env(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set the environment variable `k` to value `v`. The variable will be
     /// removed when the jail is dropped.

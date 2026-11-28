@@ -12,18 +12,18 @@ pub struct CustomSection<'a> {
 }
 
 impl Encode for CustomSection<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let encoded_name_len = encoding_size(u32::try_from(self.name.len()).unwrap());
-        (encoded_name_len + self.name.len() + self.data.len()).encode(sink);
-        self.name.encode(sink);
-        sink.extend(&*self.data);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Section for CustomSection<'_> {
-    fn id(&self) -> u8 {
-        SectionId::Custom.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A raw custom section where the bytes specified contain the leb-encoded
@@ -33,15 +33,15 @@ impl Section for CustomSection<'_> {
 pub struct RawCustomSection<'a>(pub &'a [u8]);
 
 impl Encode for RawCustomSection<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.extend(self.0);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for RawCustomSection<'_> {
-    fn id(&self) -> u8 {
-        SectionId::Custom.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

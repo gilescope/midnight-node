@@ -132,25 +132,25 @@ impl RpcHandlers {
 	pub async fn rpc_query(
 		&self,
 		json_query: &str,
-	) -> Result<(String, tokio::sync::mpsc::Receiver<String>), serde_json::Error> {
-		// Because `tokio::sync::mpsc::channel` is used under the hood
-		// it will panic if it's set to usize::MAX.
-		//
-		// This limit is used to prevent panics and is large enough.
-		const TOKIO_MPSC_MAX_SIZE: usize = tokio::sync::Semaphore::MAX_PERMITS;
+	) -> Result<(String, tokio::sync::mpsc::Receiver<String>), serde_json::Error> { unreachable!() 
 
-		self.rpc_module.raw_json_request(json_query, TOKIO_MPSC_MAX_SIZE).await
-	}
+
+
+
+
+
+
+}
 
 	/// Provides access to the underlying `RpcModule`
-	pub fn handle(&self) -> Arc<RpcModule<()>> {
-		self.rpc_module.clone()
-	}
+	pub fn handle(&self) -> Arc<RpcModule<()>> { unreachable!() 
+
+}
 
 	/// Provides access to listen addresses
-	pub fn listen_addresses(&self) -> &[Multiaddr] {
-		&self.listen_addresses[..]
-	}
+	pub fn listen_addresses(&self) -> &[Multiaddr] { unreachable!() 
+
+}
 }
 
 /// An incomplete set of chain components, but enough to run the chain ops subcommands.
@@ -471,9 +471,9 @@ pub struct TransactionPoolAdapter<C, P> {
 
 impl<C, P> TransactionPoolAdapter<C, P> {
 	/// Constructs a new instance of [`TransactionPoolAdapter`].
-	pub fn new(pool: Arc<P>, client: Arc<C>) -> Self {
-		Self { pool, client }
-	}
+	pub fn new(pool: Arc<P>, client: Arc<C>) -> Self { unreachable!() 
+
+}
 }
 
 /// Get transactions for propagation.

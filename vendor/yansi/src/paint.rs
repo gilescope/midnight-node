@@ -264,7 +264,7 @@ impl<T> Painted<T> {
 impl_fmt_traits!(<T> Painted<T> => self.value (T));
 
 impl<T> From<Painted<T>> for Style {
-    fn from(painted: Painted<T>) -> Self {
-        painted.style
-    }
+    fn from(painted: Painted<T>) -> Self { unreachable!() 
+
+}
 }

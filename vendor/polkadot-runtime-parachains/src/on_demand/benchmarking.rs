@@ -41,21 +41,21 @@ const SESSION_INDEX: SessionIndex = 1;
 pub fn init_parathread<T>(para_id: ParaId)
 where
 	T: Config + crate::paras::Config + crate::shared::Config,
-{
-	ParasShared::<T>::set_session_index(SESSION_INDEX);
-	let mut config = HostConfiguration::default();
-	config.scheduler_params.num_cores = 1;
-	ConfigurationPallet::<T>::force_set_active_config(config);
-	let mut parachains = ParachainsCache::new();
-	ParasPallet::<T>::initialize_para_now(
-		&mut parachains,
-		para_id,
-		&ParaGenesisArgs {
-			para_kind: ParaKind::Parathread,
-			genesis_head: HeadData(vec![1, 2, 3, 4]),
-			validation_code: ValidationCode(vec![1, 2, 3, 4]),
-		},
-	);
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[benchmarks]

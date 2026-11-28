@@ -157,19 +157,19 @@ pub mod code_generator_response {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::None => "FEATURE_NONE",
-                Self::Proto3Optional => "FEATURE_PROTO3_OPTIONAL",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "FEATURE_NONE" => Some(Self::None),
-                "FEATURE_PROTO3_OPTIONAL" => Some(Self::Proto3Optional),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 }

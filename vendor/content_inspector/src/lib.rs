@@ -62,31 +62,31 @@ pub enum ContentType {
 
 impl ContentType {
     /// Returns `true`, if the `ContentType` is `BINARY`.
-    pub fn is_binary(self) -> bool {
-        self == ContentType::BINARY
-    }
+    pub fn is_binary(self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true`, if the `ContentType` is __not__ `BINARY`.
-    pub fn is_text(self) -> bool {
-        !self.is_binary()
-    }
+    pub fn is_text(self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ContentType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use ContentType::*;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        let name: &str = match *self {
-            BINARY => "binary",
-            UTF_8 => "UTF-8",
-            UTF_8_BOM => "UTF-8-BOM",
-            UTF_16LE => "UTF-16LE",
-            UTF_16BE => "UTF-16BE",
-            UTF_32LE => "UTF-32LE",
-            UTF_32BE => "UTF-32BE",
-        };
-        write!(f, "{}", name)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Common byte order marks

@@ -68,33 +68,33 @@ impl Semigroup for u128 {
 }
 
 impl Monoid for u128 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for i64 {
-    fn append(&self, other: &Self) -> Self {
-        self.saturating_add(*other)
-    }
+    fn append(&self, other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Monoid for i64 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for i128 {
-    fn append(&self, other: &Self) -> Self {
-        self.saturating_add(*other)
-    }
+    fn append(&self, other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Monoid for i128 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for SizeAnn {

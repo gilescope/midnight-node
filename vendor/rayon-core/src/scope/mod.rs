@@ -367,11 +367,11 @@ pub fn scope_fifo<'scope, OP, R>(op: OP) -> R
 where
     OP: FnOnce(&ScopeFifo<'scope>) -> R + Send,
     R: Send,
-{
-    in_worker(|owner_thread, _| {
-        let scope = ScopeFifo::<'scope>::new(Some(owner_thread), None);
-        scope.base.complete(Some(owner_thread), || op(&scope))
-    })
+{ unreachable!() 
+
+
+
+
 }
 
 /// Creates a "fork-join" scope `s` and invokes the closure with a
@@ -398,31 +398,31 @@ where
 pub fn in_place_scope<'scope, OP, R>(op: OP) -> R
 where
     OP: FnOnce(&Scope<'scope>) -> R,
-{
-    do_in_place_scope(None, op)
+{ unreachable!() 
+
 }
 
 pub(crate) fn do_in_place_scope<'scope, OP, R>(registry: Option<&Arc<Registry>>, op: OP) -> R
 where
     OP: FnOnce(&Scope<'scope>) -> R,
-{
-    let (thread, registry) = get_in_place_thread_registry(registry);
-    let scope = Scope::<'scope>::new(thread, registry);
-    scope.base.complete(thread, || op(&scope))
+{ unreachable!() 
+
+
+
 }
 
 fn get_in_place_thread_registry(
     registry: Option<&Arc<Registry>>,
-) -> (Option<&WorkerThread>, Option<&Arc<Registry>>) {
-    let thread = unsafe { WorkerThread::current().as_ref() };
-    if thread.is_none() && registry.is_none() {
-        // A new global registry may use the current thread, especially on WebAssembly,
-        // so we have to re-check our current status after it's built.
-        let global = global_registry();
-        (global.current_thread(), Some(global))
-    } else {
-        (thread, registry)
-    }
+) -> (Option<&WorkerThread>, Option<&Arc<Registry>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Creates a "fork-join" scope `s` with FIFO order, and invokes the
@@ -449,17 +449,17 @@ fn get_in_place_thread_registry(
 pub fn in_place_scope_fifo<'scope, OP, R>(op: OP) -> R
 where
     OP: FnOnce(&ScopeFifo<'scope>) -> R,
-{
-    do_in_place_scope_fifo(None, op)
+{ unreachable!() 
+
 }
 
 pub(crate) fn do_in_place_scope_fifo<'scope, OP, R>(registry: Option<&Arc<Registry>>, op: OP) -> R
 where
     OP: FnOnce(&ScopeFifo<'scope>) -> R,
-{
-    let (thread, registry) = get_in_place_thread_registry(registry);
-    let scope = ScopeFifo::<'scope>::new(thread, registry);
-    scope.base.complete(thread, || op(&scope))
+{ unreachable!() 
+
+
+
 }
 
 impl<'scope> Scope<'scope> {
@@ -545,26 +545,26 @@ impl<'scope> Scope<'scope> {
     pub fn spawn_broadcast<BODY>(&self, body: BODY)
     where
         BODY: Fn(&Scope<'scope>, BroadcastContext<'_>) + Send + Sync + 'scope,
-    {
-        let scope_ptr = ScopePtr(self);
-        let job = ArcJob::new(move || unsafe {
-            // SAFETY: this job will execute before the scope ends.
-            let scope = scope_ptr.as_ref();
-            let body = &body;
-            let func = move || BroadcastContext::with(move |ctx| body(scope, ctx));
-            ScopeBase::execute_job(&scope.base, func)
-        });
-        self.base.inject_broadcast(job)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'scope> ScopeFifo<'scope> {
-    fn new(owner: Option<&WorkerThread>, registry: Option<&Arc<Registry>>) -> Self {
-        let base = ScopeBase::new(owner, registry);
-        let num_threads = base.registry.num_threads();
-        let fifos = (0..num_threads).map(|_| JobFifo::new()).collect();
-        ScopeFifo { base, fifos }
-    }
+    fn new(owner: Option<&WorkerThread>, registry: Option<&Arc<Registry>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Spawns a job into the fork-join scope `self`. This job will
     /// execute sometime before the fork-join scope completes.  The
@@ -582,26 +582,26 @@ impl<'scope> ScopeFifo<'scope> {
     pub fn spawn_fifo<BODY>(&self, body: BODY)
     where
         BODY: FnOnce(&ScopeFifo<'scope>) + Send + 'scope,
-    {
-        let scope_ptr = ScopePtr(self);
-        let job = HeapJob::new(move || unsafe {
-            // SAFETY: this job will execute before the scope ends.
-            let scope = scope_ptr.as_ref();
-            ScopeBase::execute_job(&scope.base, move || body(scope))
-        });
-        let job_ref = self.base.heap_job_ref(job);
+    { unreachable!() 
 
-        // If we're in the pool, use our scope's private fifo for this thread to execute
-        // in a locally-FIFO order. Otherwise, just use the pool's global injector.
-        match self.base.registry.current_thread() {
-            Some(worker) => {
-                let fifo = &self.fifos[worker.index()];
-                // SAFETY: this job will execute before the scope ends.
-                unsafe { worker.push(fifo.push(job_ref)) };
-            }
-            None => self.base.registry.inject(job_ref),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Spawns a job into every thread of the fork-join scope `self`. This job will
     /// execute on each thread sometime before the fork-join scope completes.  The
@@ -610,17 +610,17 @@ impl<'scope> ScopeFifo<'scope> {
     pub fn spawn_broadcast<BODY>(&self, body: BODY)
     where
         BODY: Fn(&ScopeFifo<'scope>, BroadcastContext<'_>) + Send + Sync + 'scope,
-    {
-        let scope_ptr = ScopePtr(self);
-        let job = ArcJob::new(move || unsafe {
-            // SAFETY: this job will execute before the scope ends.
-            let scope = scope_ptr.as_ref();
-            let body = &body;
-            let func = move || BroadcastContext::with(move |ctx| body(scope, ctx));
-            ScopeBase::execute_job(&scope.base, func)
-        });
-        self.base.inject_broadcast(job)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'scope> ScopeBase<'scope> {
@@ -652,15 +652,15 @@ impl<'scope> ScopeBase<'scope> {
     fn inject_broadcast<FUNC>(&self, job: Arc<ArcJob<FUNC>>)
     where
         FUNC: Fn() + Send + Sync + 'scope,
-    {
-        let n_threads = self.registry.num_threads();
-        let job_refs = (0..n_threads).map(|_| unsafe {
-            self.job_completed_latch.increment();
-            ArcJob::as_job_ref(&job)
-        });
+    { unreachable!() 
 
-        self.registry.inject_broadcast(job_refs);
-    }
+
+
+
+
+
+
+}
 
     /// Executes `func` as a job, either aborting or executing as
     /// appropriate.
@@ -733,24 +733,24 @@ impl<'scope> ScopeBase<'scope> {
 }
 
 impl<'scope> fmt::Debug for Scope<'scope> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("Scope")
-            .field("pool_id", &self.base.registry.id())
-            .field("panic", &self.base.panic)
-            .field("job_completed_latch", &self.base.job_completed_latch)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'scope> fmt::Debug for ScopeFifo<'scope> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("ScopeFifo")
-            .field("num_fifos", &self.fifos.len())
-            .field("pool_id", &self.base.registry.id())
-            .field("panic", &self.base.panic)
-            .field("job_completed_latch", &self.base.job_completed_latch)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Used to capture a scope `&Self` pointer in jobs, without faking a lifetime.

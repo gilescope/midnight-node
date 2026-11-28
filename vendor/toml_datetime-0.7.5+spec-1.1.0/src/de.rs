@@ -109,9 +109,9 @@ impl<'de> serde_core::de::DeserializeSeed<'de> for DatetimeOrTable<'_, 'de> {
 impl<'de> serde_core::de::Visitor<'de> for DatetimeOrTable<'_, 'de> {
     type Value = ();
 
-    fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        formatter.write_str("a string key")
-    }
+    fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
     where

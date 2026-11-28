@@ -45,84 +45,84 @@ async fn read_message<T, M, C>(mut conn: &mut T, buf: &mut BytesMut) -> Result<M
 where
     T: Read + Unpin,
     M: for<'a> TryFrom<&'a mut BytesMut, Error = ParsingError>,
-{
-    let mut tmp = [0; 513];
+{ unreachable!() 
 
-    loop {
-        let n = crate::rt::read(&mut conn, &mut tmp).await?;
-        buf.extend_from_slice(&tmp[..n]);
 
-        match M::try_from(buf) {
-            Err(ParsingError::Incomplete) => {
-                if n == 0 {
-                    if buf.spare_capacity_mut().is_empty() {
-                        return Err(SocksError::Parsing(ParsingError::WouldOverflow));
-                    } else {
-                        return Err(std::io::Error::new(
-                            std::io::ErrorKind::UnexpectedEof,
-                            "unexpected eof",
-                        )
-                        .into());
-                    }
-                }
-            }
-            Err(err) => return Err(err.into()),
-            Ok(res) => return Ok(res),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<C> std::fmt::Display for SocksError<C> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("SOCKS error: ")?;
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
 
-        match self {
-            Self::Inner(_) => f.write_str("failed to create underlying connection"),
-            Self::Io(_) => f.write_str("io error during SOCKS handshake"),
 
-            Self::DnsFailure => f.write_str("could not resolve to acceptable address type"),
-            Self::MissingHost => f.write_str("missing destination host"),
-            Self::MissingPort => f.write_str("missing destination port"),
 
-            Self::Parsing(_) => f.write_str("failed parsing server response"),
-            Self::Serialize(_) => f.write_str("failed serialize request"),
 
-            Self::V4(e) => e.fmt(f),
-            Self::V5(e) => e.fmt(f),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C: std::fmt::Debug + std::fmt::Display> std::error::Error for SocksError<C> {}
 
 impl<C> From<std::io::Error> for SocksError<C> {
-    fn from(err: std::io::Error) -> Self {
-        Self::Io(err)
-    }
+    fn from(err: std::io::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<ParsingError> for SocksError<C> {
-    fn from(err: ParsingError) -> Self {
-        Self::Parsing(err)
-    }
+    fn from(err: ParsingError) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SerializeError> for SocksError<C> {
-    fn from(err: SerializeError) -> Self {
-        Self::Serialize(err)
-    }
+    fn from(err: SerializeError) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SocksV4Error> for SocksError<C> {
-    fn from(err: SocksV4Error) -> Self {
-        Self::V4(err)
-    }
+    fn from(err: SocksV4Error) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<SocksV5Error> for SocksError<C> {
-    fn from(err: SocksV5Error) -> Self {
-        Self::V5(err)
-    }
+    fn from(err: SocksV5Error) -> Self { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -148,7 +148,7 @@ where
 {
     type Output = Result<T, SocksError<E>>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.project().fut.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }

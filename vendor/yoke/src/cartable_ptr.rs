@@ -37,11 +37,11 @@ use stable_deref_trait::StableDeref;
 // [the reference](https://doc.rust-lang.org/reference/items/static-items.html#statics--generics):
 // there is exactly one `SENTINEL` item for any T.
 #[inline]
-fn sentinel_for<T>() -> NonNull<T> {
-    static SENTINEL: &u8 = &0x1a; // SUB
+fn sentinel_for<T>() -> NonNull<T> { unreachable!() 
 
-    // Safety: SENTINEL is indeed not a null pointer, even after the casts.
-    unsafe { NonNull::new_unchecked(SENTINEL as *const u8 as *mut T) }
+
+
+
 }
 
 #[cfg(test)]
@@ -123,13 +123,13 @@ unsafe impl<'a, T> CartablePointerLike for &'a T {
     type Raw = T;
 
     #[inline]
-    fn into_raw(self) -> NonNull<T> {
-        self.into()
-    }
+    fn into_raw(self) -> NonNull<T> { unreachable!() 
+
+}
     #[inline]
-    unsafe fn drop_raw(_pointer: NonNull<T>) {
-        // No-op: references are borrowed from elsewhere
-    }
+    unsafe fn drop_raw(_pointer: NonNull<T>) { unreachable!() 
+
+}
 }
 
 // Safety:
@@ -137,9 +137,9 @@ unsafe impl<'a, T> CartablePointerLike for &'a T {
 // 2. The impl is a no-op so no addresses are changed.
 unsafe impl<'a, T> CloneableCartablePointerLike for &'a T {
     #[inline]
-    unsafe fn addref_raw(_pointer: NonNull<T>) {
-        // No-op: references are borrowed from elsewhere
-    }
+    unsafe fn addref_raw(_pointer: NonNull<T>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -155,21 +155,21 @@ unsafe impl<T> CartablePointerLike for Box<T> {
     type Raw = T;
 
     #[inline]
-    fn into_raw(self) -> NonNull<T> {
-        // Safety: `Box::into_raw` says: "The pointer will be properly aligned and non-null."
-        unsafe { NonNull::new_unchecked(Box::into_raw(self)) }
-    }
-    #[inline]
-    unsafe fn drop_raw(pointer: NonNull<T>) {
-        // Safety: per the method's precondition, `pointer` is dereferenceable and was returned by
-        // `Self::into_raw`, i.e. by `Box::into_raw`. In this circumstances, calling
-        // `Box::from_raw` is safe.
-        let _box = unsafe { Box::from_raw(pointer.as_ptr()) };
+    fn into_raw(self) -> NonNull<T> { unreachable!() 
 
-        // Boxes are always dropped
-        #[cfg(test)]
-        DROP_INVOCATIONS.with(|x| x.set(x.get() + 1))
-    }
+
+}
+    #[inline]
+    unsafe fn drop_raw(pointer: NonNull<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -184,24 +184,24 @@ unsafe impl<T> CartablePointerLike for Rc<T> {
     type Raw = T;
 
     #[inline]
-    fn into_raw(self) -> NonNull<T> {
-        // Safety: Rcs must contain data (and not be null)
-        unsafe { NonNull::new_unchecked(Rc::into_raw(self) as *mut T) }
-    }
+    fn into_raw(self) -> NonNull<T> { unreachable!() 
+
+
+}
 
     #[inline]
-    unsafe fn drop_raw(pointer: NonNull<T>) {
-        // Safety: per the method's precondition, `pointer` is dereferenceable and was returned by
-        // `Self::into_raw`, i.e. by `Rc::into_raw`. In this circumstances, calling
-        // `Rc::from_raw` is safe.
-        let _rc = unsafe { Rc::from_raw(pointer.as_ptr()) };
+    unsafe fn drop_raw(pointer: NonNull<T>) { unreachable!() 
 
-        // Rc is dropped if refcount is 1
-        #[cfg(test)]
-        if Rc::strong_count(&_rc) == 1 {
-            DROP_INVOCATIONS.with(|x| x.set(x.get() + 1))
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -210,15 +210,15 @@ unsafe impl<T> CartablePointerLike for Rc<T> {
 // 2. The impl increases refcount without changing the address of data.
 unsafe impl<T> CloneableCartablePointerLike for Rc<T> {
     #[inline]
-    unsafe fn addref_raw(pointer: NonNull<T>) {
-        // Safety: The caller safety of this function says that:
-        // 1. The pointer was obtained through Rc::into_raw
-        // 2. The associated Rc instance is valid
-        // Further, this impl is not defined for anything but the global allocator.
-        unsafe {
-            Rc::increment_strong_count(pointer.as_ptr());
-        }
-    }
+    unsafe fn addref_raw(pointer: NonNull<T>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -233,23 +233,23 @@ unsafe impl<T> CartablePointerLike for Arc<T> {
     type Raw = T;
 
     #[inline]
-    fn into_raw(self) -> NonNull<T> {
-        // Safety: Arcs must contain data (and not be null)
-        unsafe { NonNull::new_unchecked(Arc::into_raw(self) as *mut T) }
-    }
-    #[inline]
-    unsafe fn drop_raw(pointer: NonNull<T>) {
-        // Safety: per the method's precondition, `pointer` is dereferenceable and was returned by
-        // `Self::into_raw`, i.e. by `Rc::into_raw`. In this circumstances, calling
-        // `Rc::from_raw` is safe.
-        let _arc = unsafe { Arc::from_raw(pointer.as_ptr()) };
+    fn into_raw(self) -> NonNull<T> { unreachable!() 
 
-        // Arc is dropped if refcount is 1
-        #[cfg(test)]
-        if Arc::strong_count(&_arc) == 1 {
-            DROP_INVOCATIONS.with(|x| x.set(x.get() + 1))
-        }
-    }
+
+}
+    #[inline]
+    unsafe fn drop_raw(pointer: NonNull<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -258,15 +258,15 @@ unsafe impl<T> CartablePointerLike for Arc<T> {
 // 2. The impl increases refcount without changing the address of data.
 unsafe impl<T> CloneableCartablePointerLike for Arc<T> {
     #[inline]
-    unsafe fn addref_raw(pointer: NonNull<T>) {
-        // Safety: The caller safety of this function says that:
-        // 1. The pointer was obtained through Arc::into_raw
-        // 2. The associated Arc instance is valid
-        // Further, this impl is not defined for anything but the global allocator.
-        unsafe {
-            Arc::increment_strong_count(pointer.as_ptr());
-        }
-    }
+    unsafe fn addref_raw(pointer: NonNull<T>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A type with similar semantics as `Option<C<T>>` but with a niche.
@@ -296,32 +296,32 @@ where
 {
     /// Creates a new instance corresponding to a `None` value.
     #[inline]
-    pub(crate) fn none() -> Self {
-        Self {
-            inner: sentinel_for::<C::Raw>(),
-            _cartable: PhantomData,
-        }
-    }
+    pub(crate) fn none() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new instance corresponding to a `Some` value.
     #[inline]
-    pub(crate) fn from_cartable(cartable: C) -> Self {
-        let inner = cartable.into_raw();
-        debug_assert_ne!(inner, sentinel_for::<C::Raw>());
-        Self {
-            inner,
-            _cartable: PhantomData,
-        }
-    }
+    pub(crate) fn from_cartable(cartable: C) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns whether this instance is `None`. From the return value:
     ///
     /// - If `true`, the instance is `None`
     /// - If `false`, the instance is a valid `SelectedRc`
     #[inline]
-    pub fn is_none(&self) -> bool {
-        self.inner == sentinel_for::<C::Raw>()
-    }
+    pub fn is_none(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> Drop for CartableOptionPointer<C>
@@ -329,17 +329,17 @@ where
     C: CartablePointerLike,
 {
     #[inline]
-    fn drop(&mut self) {
-        let ptr = self.inner;
-        if ptr != sentinel_for::<C::Raw>() {
-            // By the invariants, `ptr` is a valid raw value since it's
-            // either that or sentinel, and we just checked for sentinel.
-            // We will replace it with the sentinel and then drop `ptr`.
-            self.inner = sentinel_for::<C::Raw>();
-            // Safety: by the invariants, `ptr` is a valid raw value.
-            unsafe { C::drop_raw(ptr) }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C> Clone for CartableOptionPointer<C>
@@ -347,19 +347,19 @@ where
     C: CloneableCartablePointerLike,
 {
     #[inline]
-    fn clone(&self) -> Self {
-        let ptr = self.inner;
-        if ptr != sentinel_for::<C::Raw>() {
-            // By the invariants, `ptr` is a valid raw value since it's
-            // either that or sentinel, and we just checked for sentinel.
-            // Safety: by the invariants, `ptr` is a valid raw value.
-            unsafe { C::addref_raw(ptr) }
-        }
-        Self {
-            inner: self.inner,
-            _cartable: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Safety: logically an Option<C>. Has same bounds as Option<C>.

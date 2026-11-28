@@ -20,11 +20,11 @@ impl<T: Send> IntoParallelIterator for BinaryHeap<T> {
     type Item = T;
     type Iter = IntoIter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IntoIter {
-            inner: Vec::from(self).into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -39,22 +39,22 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Sync> IntoParallelIterator for &'a BinaryHeap<T> {
     type Item = &'a T;
     type Iter = Iter<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        Iter {
-            inner: self.as_slice().into_par_iter(),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -77,9 +77,9 @@ impl<'a, T: Ord + Send> ParallelDrainFull for &'a mut BinaryHeap<T> {
     type Iter = Drain<'a, T>;
     type Item = T;
 
-    fn par_drain(self) -> Self::Iter {
-        Drain { heap: self }
-    }
+    fn par_drain(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<T: Ord + Send> ParallelIterator for Drain<'_, T> {
@@ -88,42 +88,42 @@ impl<T: Ord + Send> ParallelIterator for Drain<'_, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Ord + Send> IndexedParallelIterator for Drain<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.heap.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        super::DrainGuard::new(self.heap)
-            .par_drain(..)
-            .with_producer(callback)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Drop for Drain<'_, T> {
-    fn drop(&mut self) {
-        if !self.heap.is_empty() {
-            // We must not have produced, so just call a normal drain to remove the items.
-            self.heap.drain();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }

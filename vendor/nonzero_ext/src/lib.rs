@@ -180,9 +180,9 @@ pub trait NonZeroAble {
     fn as_nonzero(self) -> Option<Self::NonZero>
     where
         Self: Sized,
-    {
-        self.into_nonzero()
-    }
+    { unreachable!() 
+
+}
 
     /// Converts the integer to its non-zero equivalent.
     ///
@@ -219,9 +219,9 @@ pub trait NonZeroAble {
     unsafe fn as_nonzero_unchecked(self) -> Self::NonZero
     where
         Self: Sized,
-    {
-        self.into_nonzero_unchecked()
-    }
+    { unreachable!() 
+
+}
 
     /// Converts the integer to its non-zero equivalent without
     /// checking for zeroness.

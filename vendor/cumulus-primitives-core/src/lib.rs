@@ -82,16 +82,16 @@ pub enum MessageSendError {
 }
 
 impl From<MessageSendError> for &'static str {
-	fn from(e: MessageSendError) -> Self {
-		use MessageSendError::*;
-		match e {
-			QueueFull => "QueueFull",
-			NoChannel => "NoChannel",
-			TooBig => "TooBig",
-			Other => "Other",
-			TooManyChannels => "TooManyChannels",
-		}
-	}
+	fn from(e: MessageSendError) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The origin of an inbound message.
@@ -112,24 +112,24 @@ pub enum AggregateMessageOrigin {
 }
 
 impl From<AggregateMessageOrigin> for Location {
-	fn from(origin: AggregateMessageOrigin) -> Self {
-		match origin {
-			AggregateMessageOrigin::Here => Location::here(),
-			AggregateMessageOrigin::Parent => Location::parent(),
-			AggregateMessageOrigin::Sibling(id) => Location::new(1, Junction::Parachain(id.into())),
-		}
-	}
+	fn from(origin: AggregateMessageOrigin) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "runtime-benchmarks")]
 impl From<u32> for AggregateMessageOrigin {
-	fn from(x: u32) -> Self {
-		match x {
-			0 => Self::Here,
-			1 => Self::Parent,
-			p => Self::Sibling(ParaId::from(p)),
-		}
-	}
+	fn from(x: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Information about an XCMP channel.
@@ -174,13 +174,13 @@ pub trait UpwardMessageSender {
 }
 
 impl UpwardMessageSender for () {
-	fn send_upward_message(_message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> {
-		Err(MessageSendError::NoChannel)
-	}
+	fn send_upward_message(_message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> { unreachable!() 
 
-	fn can_send_upward_message(_message: &UpwardMessage) -> Result<(), MessageSendError> {
-		Err(MessageSendError::Other)
-	}
+}
+
+	fn can_send_upward_message(_message: &UpwardMessage) -> Result<(), MessageSendError> { unreachable!() 
+
+}
 }
 
 /// The status of a channel.
@@ -211,9 +211,9 @@ impl XcmpMessageSource for () {
 	fn take_outbound_messages(
 		_maximum_channels: usize,
 		_excluded_recipients: &[ParaId],
-	) -> Vec<(ParaId, Vec<u8>)> {
-		Vec::new()
-	}
+	) -> Vec<(ParaId, Vec<u8>)> { unreachable!() 
+
+}
 }
 
 /// The "quality of service" considerations for message sending.
@@ -243,19 +243,19 @@ pub struct CoreInfo {
 }
 
 impl core::hash::Hash for CoreInfo {
-	fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-		state.write_u8(self.selector.0);
-		state.write_u8(self.claim_queue_offset.0);
-		state.write_u16(self.number_of_cores.0);
-	}
+	fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl CoreInfo {
 	/// Puts this into a [`CumulusDigestItem::CoreInfo`] and then encodes it as a Substrate
 	/// [`DigestItem`].
-	pub fn to_digest_item(&self) -> DigestItem {
-		CumulusDigestItem::CoreInfo(self.clone()).to_digest_item()
-	}
+	pub fn to_digest_item(&self) -> DigestItem { unreachable!() 
+
+}
 }
 
 /// Information about a block that is part of a PoV bundle.
@@ -274,9 +274,9 @@ pub struct BlockBundleInfo {
 impl BlockBundleInfo {
 	/// Puts this into a [`CumulusDigestItem::BlockBundleInfo`] and then encodes it as a Substrate
 	/// [`DigestItem`].
-	pub fn to_digest_item(&self) -> DigestItem {
-		CumulusDigestItem::BlockBundleInfo(self.clone()).to_digest_item()
-	}
+	pub fn to_digest_item(&self) -> DigestItem { unreachable!() 
+
+}
 }
 
 /// Return value of [`CumulusDigestItem::core_info_exists_at_max_once`]
@@ -325,126 +325,126 @@ pub enum CumulusDigestItem {
 
 impl CumulusDigestItem {
 	/// Encode this as a Substrate [`DigestItem`].
-	pub fn to_digest_item(&self) -> DigestItem {
-		let encoded = self.encode();
+	pub fn to_digest_item(&self) -> DigestItem { unreachable!() 
 
-		match self {
-			Self::RelayParent(_) | Self::UseFullCore => {
-				DigestItem::Consensus(CUMULUS_CONSENSUS_ID, encoded)
-			},
-			_ => DigestItem::PreRuntime(CUMULUS_CONSENSUS_ID, encoded),
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Find [`CumulusDigestItem::CoreInfo`] in the given `digest`.
 	///
 	/// If there are multiple valid digests, this returns the value of the first one.
-	pub fn find_core_info(digest: &Digest) -> Option<CoreInfo> {
-		digest.convert_first(|d| match d {
-			DigestItem::PreRuntime(id, val) if id == &CUMULUS_CONSENSUS_ID => {
-				let Ok(CumulusDigestItem::CoreInfo(core_info)) =
-					CumulusDigestItem::decode_all(&mut &val[..])
-				else {
-					return None;
-				};
+	pub fn find_core_info(digest: &Digest) -> Option<CoreInfo> { unreachable!() 
 
-				Some(core_info)
-			},
-			_ => None,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the found [`CoreInfo`] and iff [`Self::CoreInfo`] exists at max once in the given
 	/// `digest`.
-	pub fn core_info_exists_at_max_once(digest: &Digest) -> CoreInfoExistsAtMaxOnce {
-		let mut core_info = None;
-		if digest
-			.logs()
-			.iter()
-			.filter(|l| match l {
-				DigestItem::PreRuntime(CUMULUS_CONSENSUS_ID, d) => {
-					if let Ok(Self::CoreInfo(ci)) = Self::decode_all(&mut &d[..]) {
-						core_info = Some(ci);
-						true
-					} else {
-						false
-					}
-				},
-				_ => false,
-			})
-			.count() <= 1
-		{
-			core_info
-				.map(CoreInfoExistsAtMaxOnce::Once)
-				.unwrap_or(CoreInfoExistsAtMaxOnce::NotFound)
-		} else {
-			CoreInfoExistsAtMaxOnce::MoreThanOnce
-		}
-	}
+	pub fn core_info_exists_at_max_once(digest: &Digest) -> CoreInfoExistsAtMaxOnce { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the [`RelayBlockIdentifier`] from the given `digest`.
 	///
 	/// The identifier corresponds to the relay parent used to build the parachain block.
-	pub fn find_relay_block_identifier(digest: &Digest) -> Option<RelayBlockIdentifier> {
-		digest.convert_first(|d| match d {
-			DigestItem::Consensus(id, val) if id == &CUMULUS_CONSENSUS_ID => {
-				let Ok(CumulusDigestItem::RelayParent(hash)) =
-					CumulusDigestItem::decode_all(&mut &val[..])
-				else {
-					return None;
-				};
+	pub fn find_relay_block_identifier(digest: &Digest) -> Option<RelayBlockIdentifier> { unreachable!() 
 
-				Some(RelayBlockIdentifier::ByHash(hash))
-			},
-			DigestItem::Consensus(id, val) if id == &rpsr_digest::RPSR_CONSENSUS_ID => {
-				let Ok((storage_root, block_number)) =
-					rpsr_digest::RpsrType::decode_all(&mut &val[..])
-				else {
-					return None;
-				};
 
-				Some(RelayBlockIdentifier::ByStorageRoot {
-					storage_root,
-					block_number: block_number.into(),
-				})
-			},
-			_ => None,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the [`BlockBundleInfo`] from the given `digest`.
-	pub fn find_block_bundle_info(digest: &Digest) -> Option<BlockBundleInfo> {
-		digest.convert_first(|d| match d {
-			DigestItem::PreRuntime(id, val) if id == &CUMULUS_CONSENSUS_ID => {
-				let Ok(CumulusDigestItem::BlockBundleInfo(bundle_info)) =
-					CumulusDigestItem::decode_all(&mut &val[..])
-				else {
-					return None;
-				};
+	pub fn find_block_bundle_info(digest: &Digest) -> Option<BlockBundleInfo> { unreachable!() 
 
-				Some(bundle_info)
-			},
-			_ => None,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if the given `digest` contains the [`Self::UseFullCore`] item.
-	pub fn contains_use_full_core(digest: &Digest) -> bool {
-		digest
-			.convert_first(|d| match d {
-				DigestItem::Consensus(id, val) if id == &CUMULUS_CONSENSUS_ID => {
-					let Ok(CumulusDigestItem::UseFullCore) =
-						CumulusDigestItem::decode_all(&mut &val[..])
-					else {
-						return None;
-					};
+	pub fn contains_use_full_core(digest: &Digest) -> bool { unreachable!() 
 
-					Some(true)
-				},
-				_ => None,
-			})
-			.unwrap_or_default()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if the given `digest` is from a block that is the last block in a core.
 	///
@@ -458,29 +458,29 @@ impl CumulusDigestItem {
 	///
 	/// Returns `None` if the `BlockBundleInfo` digest is not present, which is interpreted as the
 	/// associated block is not using block bundling.
-	pub fn is_last_block_in_core(digest: &Digest) -> Option<bool> {
-		let bundle_info = Self::find_block_bundle_info(digest)?;
+	pub fn is_last_block_in_core(digest: &Digest) -> Option<bool> { unreachable!() 
 
-		Some(
-			bundle_info.is_last ||
-				Self::contains_use_full_core(digest) ||
-				digest.logs.iter().any(|l| matches!(l, DigestItem::RuntimeEnvironmentUpdated)),
-		)
-	}
+
+
+
+
+
+
+}
 }
 
 /// If there are multiple valid digests, this returns the value of the first one, although
 /// well-behaving runtimes should not produce headers with more than one.
-pub fn extract_relay_parent(digest: &Digest) -> Option<relay_chain::Hash> {
-	digest.convert_first(|d| match d {
-		DigestItem::Consensus(id, val) if id == &CUMULUS_CONSENSUS_ID => {
-			match CumulusDigestItem::decode(&mut &val[..]) {
-				Ok(CumulusDigestItem::RelayParent(hash)) => Some(hash),
-				_ => None,
-			}
-		},
-		_ => None,
-	})
+pub fn extract_relay_parent(digest: &Digest) -> Option<relay_chain::Hash> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Utilities for handling the relay-parent storage root as a digest item.
@@ -514,27 +514,27 @@ pub mod rpsr_digest {
 	pub fn relay_parent_storage_root_item(
 		storage_root: relay_chain::Hash,
 		number: impl Into<Compact<relay_chain::BlockNumber>>,
-	) -> DigestItem {
-		DigestItem::Consensus(
-			RPSR_CONSENSUS_ID,
-			RpsrType::from((storage_root, number.into())).encode(),
-		)
-	}
+	) -> DigestItem { unreachable!() 
+
+
+
+
+}
 
 	/// Extract the relay-parent storage root and number from the provided header digest. Returns
 	/// `None` if none were found.
 	pub fn extract_relay_parent_storage_root(
 		digest: &Digest,
-	) -> Option<(relay_chain::Hash, relay_chain::BlockNumber)> {
-		digest.convert_first(|d| match d {
-			DigestItem::Consensus(id, val) if id == &RPSR_CONSENSUS_ID => {
-				let (h, n) = RpsrType::decode_all(&mut &val[..]).ok()?;
+	) -> Option<(relay_chain::Hash, relay_chain::BlockNumber)> { unreachable!() 
 
-				Some((h, n.0))
-			},
-			_ => None,
-		})
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// Information about a collation.
@@ -557,16 +557,16 @@ pub struct CollationInfoV1 {
 
 impl CollationInfoV1 {
 	/// Convert into the latest version of the [`CollationInfo`] struct.
-	pub fn into_latest(self, head_data: HeadData) -> CollationInfo {
-		CollationInfo {
-			upward_messages: self.upward_messages,
-			horizontal_messages: self.horizontal_messages,
-			new_validation_code: self.new_validation_code,
-			processed_downward_messages: self.processed_downward_messages,
-			hrmp_watermark: self.hrmp_watermark,
-			head_data,
-		}
-	}
+	pub fn into_latest(self, head_data: HeadData) -> CollationInfo { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Information about a collation.

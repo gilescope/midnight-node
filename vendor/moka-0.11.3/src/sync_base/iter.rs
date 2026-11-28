@@ -29,31 +29,31 @@ impl<'i, K, V> Iter<'i, K, V> {
     pub(crate) fn with_single_cache_segment(
         cache: &'i dyn ScanningGet<K, V>,
         num_cht_segments: usize,
-    ) -> Self {
-        Self {
-            keys: None,
-            cache_segments: Box::new([cache]),
-            num_cht_segments,
-            cache_seg_index: 0,
-            cht_seg_index: 0,
-            is_done: false,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "sync")]
     pub(crate) fn with_multiple_cache_segments(
         cache_segments: Box<[&'i dyn ScanningGet<K, V>]>,
         num_cht_segments: usize,
-    ) -> Self {
-        Self {
-            keys: None,
-            cache_segments,
-            num_cht_segments,
-            cache_seg_index: 0,
-            cht_seg_index: 0,
-            is_done: false,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'i, K, V> Iterator for Iter<'i, K, V>
@@ -63,20 +63,20 @@ where
 {
     type Item = (Arc<K>, V);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.is_done {
-            return None;
-        }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        while let Some(key) = self.next_key() {
-            if let Some(v) = self.cache().scanning_get(&key) {
-                return Some((key, v));
-            }
-        }
 
-        self.is_done = true;
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'i, K, V> Iter<'i, K, V>
@@ -84,41 +84,41 @@ where
     K: Eq + Hash + Send + Sync + 'static,
     V: Clone + Send + Sync + 'static,
 {
-    fn cache(&self) -> &'i dyn ScanningGet<K, V> {
-        self.cache_segments[self.cache_seg_index]
-    }
+    fn cache(&self) -> &'i dyn ScanningGet<K, V> { unreachable!() 
 
-    fn next_key(&mut self) -> Option<Arc<K>> {
-        while let Some(keys) = self.current_keys() {
-            if let key @ Some(_) = keys.pop() {
-                return key;
-            }
-        }
-        None
-    }
+}
 
-    fn current_keys(&mut self) -> Option<&mut Vec<Arc<K>>> {
-        // If keys is none or some but empty, try to get next keys.
-        while self.keys.as_ref().map_or(true, Vec::is_empty) {
-            // Adjust indices.
-            if self.cht_seg_index >= self.num_cht_segments {
-                self.cache_seg_index += 1;
-                self.cht_seg_index = 0;
-                if self.cache_seg_index >= self.cache_segments.len() {
-                    // No more cache segments left.
-                    return None;
-                }
-            }
+    fn next_key(&mut self) -> Option<Arc<K>> { unreachable!() 
 
-            let cache_segment = self.cache_segments[self.cache_seg_index];
-            self.keys = cache_segment.keys(self.cht_seg_index);
-            self.num_cht_segments = cache_segment.num_cht_segments();
 
-            self.cht_seg_index += 1;
-        }
 
-        self.keys.as_mut()
-    }
+
+
+
+}
+
+    fn current_keys(&mut self) -> Option<&mut Vec<Arc<K>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<'a, 'i, K, V> Send for Iter<'i, K, V>

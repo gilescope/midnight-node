@@ -88,19 +88,19 @@ where
     }
 
     /// Returns `self + other`.
-    fn add_mixed(&self, other: &AffinePoint<C>) -> Self {
-        C::PointArithmetic::add_mixed(self, other)
-    }
+    fn add_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
+
+}
 
     /// Returns `self - other`.
-    pub fn sub(&self, other: &Self) -> Self {
-        self.add(&other.neg())
-    }
+    pub fn sub(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     /// Returns `self - other`.
-    fn sub_mixed(&self, other: &AffinePoint<C>) -> Self {
-        self.add_mixed(&other.neg())
-    }
+    fn sub_mixed(&self, other: &AffinePoint<C>) -> Self { unreachable!() 
+
+}
 
     /// Returns `[k] self`.
     fn mul(&self, k: &Scalar<C>) -> Self
@@ -161,17 +161,17 @@ where
 {
     type Subgroup = Self;
 
-    fn clear_cofactor(&self) -> Self::Subgroup {
-        *self
-    }
+    fn clear_cofactor(&self) -> Self::Subgroup { unreachable!() 
 
-    fn into_subgroup(self) -> CtOption<Self> {
-        CtOption::new(self, 1.into())
-    }
+}
 
-    fn is_torsion_free(&self) -> Choice {
-        1.into()
-    }
+    fn into_subgroup(self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn is_torsion_free(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> ConditionallySelectable for ProjectivePoint<C>
@@ -234,27 +234,27 @@ impl<C> From<&AffinePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(p: &AffinePoint<C>) -> Self {
-        Self::from(*p)
-    }
+    fn from(p: &AffinePoint<C>) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<PublicKey<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(public_key: PublicKey<C>) -> ProjectivePoint<C> {
-        AffinePoint::from(public_key).into()
-    }
+    fn from(public_key: PublicKey<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&PublicKey<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(public_key: &PublicKey<C>) -> ProjectivePoint<C> {
-        AffinePoint::<C>::from(public_key).into()
-    }
+    fn from(public_key: &PublicKey<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> FromEncodedPoint<C> for ProjectivePoint<C>
@@ -264,9 +264,9 @@ where
     FieldBytesSize<C>: ModulusSize,
     CompressedPoint<C>: Copy,
 {
-    fn from_encoded_point(p: &EncodedPoint<C>) -> CtOption<Self> {
-        AffinePoint::<C>::from_encoded_point(p).map(Self::from)
-    }
+    fn from_encoded_point(p: &EncodedPoint<C>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl<C> Group for ProjectivePoint<C>
@@ -293,9 +293,9 @@ where
     }
 
     #[must_use]
-    fn double(&self) -> Self {
-        Double::double(self)
-    }
+    fn double(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> GroupEncoding for ProjectivePoint<C>
@@ -312,10 +312,10 @@ where
         <AffinePoint<C> as GroupEncoding>::from_bytes(bytes).map(Into::into)
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // No unchecked conversion possible for compressed points
-        Self::from_bytes(bytes)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         self.to_affine().to_bytes()
@@ -329,9 +329,9 @@ where
 {
     type AffineRepr = AffinePoint<C>;
 
-    fn to_affine(&self) -> AffinePoint<C> {
-        ProjectivePoint::to_affine(self)
-    }
+    fn to_affine(&self) -> AffinePoint<C> { unreachable!() 
+
+}
 
     // TODO(tarcieri): re-enable when we can add `Invert` bounds on `FieldElement`
     // #[cfg(feature = "alloc")]
@@ -352,12 +352,12 @@ where
     type Output = [Self::AffineRepr; N];
 
     #[inline]
-    fn batch_normalize(points: &[Self; N]) -> [Self::AffineRepr; N] {
-        let mut zs = [C::FieldElement::ONE; N];
-        let mut affine_points = [C::AffinePoint::IDENTITY; N];
-        batch_normalize_generic(points, &mut zs, &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize(points: &[Self; N]) -> [Self::AffineRepr; N] { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -370,12 +370,12 @@ where
     type Output = Vec<Self::AffineRepr>;
 
     #[inline]
-    fn batch_normalize(points: &[Self]) -> Vec<Self::AffineRepr> {
-        let mut zs = vec![C::FieldElement::ONE; points.len()];
-        let mut affine_points = vec![AffinePoint::IDENTITY; points.len()];
-        batch_normalize_generic(points, zs.as_mut_slice(), &mut affine_points);
-        affine_points
-    }
+    fn batch_normalize(points: &[Self]) -> Vec<Self::AffineRepr> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Generic implementation of batch normalization.
@@ -387,29 +387,29 @@ where
     P: AsRef<[ProjectivePoint<C>]> + ?Sized,
     Z: AsMut<[C::FieldElement]> + ?Sized,
     O: AsMut<[AffinePoint<C>]> + ?Sized,
-{
-    let points = points.as_ref();
-    let out = out.as_mut();
+{ unreachable!() 
 
-    for i in 0..points.len() {
-        // Even a single zero value will fail inversion for the entire batch.
-        // Put a dummy value (above `FieldElement::ONE`) so inversion succeeds
-        // and treat that case specially later-on.
-        zs.as_mut()[i].conditional_assign(&points[i].z, !points[i].z.ct_eq(&C::FieldElement::ZERO));
-    }
 
-    // This is safe to unwrap since we assured that all elements are non-zero
-    let zs_inverses = <C::FieldElement as BatchInvert<Z>>::batch_invert(zs).unwrap();
 
-    for i in 0..out.len() {
-        // If the `z` coordinate is non-zero, we can use it to invert;
-        // otherwise it defaults to the `IDENTITY` value.
-        out[i] = C::AffinePoint::conditional_select(
-            &points[i].to_affine_internal(zs_inverses.as_ref()[i]),
-            &C::AffinePoint::IDENTITY,
-            points[i].z.ct_eq(&C::FieldElement::ZERO),
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<C> LinearCombination for ProjectivePoint<C>
@@ -424,10 +424,10 @@ where
     Self: Double,
     C: PrimeCurveParams,
 {
-    fn mul_by_generator(scalar: &Self::Scalar) -> Self {
-        // TODO(tarcieri): precomputed basepoint tables
-        Self::generator() * scalar
-    }
+    fn mul_by_generator(scalar: &Self::Scalar) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<C> PrimeGroup for ProjectivePoint<C>
@@ -469,9 +469,9 @@ where
     CompressedPoint<C>: Copy,
     <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
 {
-    fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> {
-        self.to_affine().to_encoded_point(compress)
-    }
+    fn to_encoded_point(&self, compress: bool) -> EncodedPoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<ProjectivePoint<C>> for PublicKey<C>
@@ -480,9 +480,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: ProjectivePoint<C>) -> Result<PublicKey<C>> {
-        AffinePoint::<C>::from(point).try_into()
-    }
+    fn try_from(point: ProjectivePoint<C>) -> Result<PublicKey<C>> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&ProjectivePoint<C>> for PublicKey<C>
@@ -491,9 +491,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: &ProjectivePoint<C>) -> Result<PublicKey<C>> {
-        AffinePoint::<C>::from(point).try_into()
-    }
+    fn try_from(point: &ProjectivePoint<C>) -> Result<PublicKey<C>> { unreachable!() 
+
+}
 }
 
 //
@@ -517,9 +517,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn add(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::add(self, other)
-    }
+    fn add(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Add<&ProjectivePoint<C>> for ProjectivePoint<C>
@@ -537,18 +537,18 @@ impl<C> AddAssign<ProjectivePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn add_assign(&mut self, rhs: ProjectivePoint<C>) {
-        *self = ProjectivePoint::add(self, &rhs);
-    }
+    fn add_assign(&mut self, rhs: ProjectivePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> AddAssign<&ProjectivePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn add_assign(&mut self, rhs: &ProjectivePoint<C>) {
-        *self = ProjectivePoint::add(self, rhs);
-    }
+    fn add_assign(&mut self, rhs: &ProjectivePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> Add<AffinePoint<C>> for ProjectivePoint<C>
@@ -557,9 +557,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn add(self, other: AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::add_mixed(&self, &other)
-    }
+    fn add(self, other: AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Add<&AffinePoint<C>> for &ProjectivePoint<C>
@@ -568,9 +568,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn add(self, other: &AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::add_mixed(self, other)
-    }
+    fn add(self, other: &AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Add<&AffinePoint<C>> for ProjectivePoint<C>
@@ -579,45 +579,45 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn add(self, other: &AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::add_mixed(&self, other)
-    }
+    fn add(self, other: &AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> AddAssign<AffinePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn add_assign(&mut self, rhs: AffinePoint<C>) {
-        *self = ProjectivePoint::add_mixed(self, &rhs);
-    }
+    fn add_assign(&mut self, rhs: AffinePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> AddAssign<&AffinePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn add_assign(&mut self, rhs: &AffinePoint<C>) {
-        *self = ProjectivePoint::add_mixed(self, rhs);
-    }
+    fn add_assign(&mut self, rhs: &AffinePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> Sum for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(ProjectivePoint::IDENTITY, |a, b| a + b)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, C> Sum<&'a ProjectivePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sum<I: Iterator<Item = &'a ProjectivePoint<C>>>(iter: I) -> Self {
-        iter.cloned().sum()
-    }
+    fn sum<I: Iterator<Item = &'a ProjectivePoint<C>>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> Sub<ProjectivePoint<C>> for ProjectivePoint<C>
@@ -626,9 +626,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: ProjectivePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub(&self, &other)
-    }
+    fn sub(self, other: ProjectivePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Sub<&ProjectivePoint<C>> for &ProjectivePoint<C>
@@ -637,9 +637,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub(self, other)
-    }
+    fn sub(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Sub<&ProjectivePoint<C>> for ProjectivePoint<C>
@@ -648,27 +648,27 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub(&self, other)
-    }
+    fn sub(self, other: &ProjectivePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> SubAssign<ProjectivePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sub_assign(&mut self, rhs: ProjectivePoint<C>) {
-        *self = ProjectivePoint::sub(self, &rhs);
-    }
+    fn sub_assign(&mut self, rhs: ProjectivePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> SubAssign<&ProjectivePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sub_assign(&mut self, rhs: &ProjectivePoint<C>) {
-        *self = ProjectivePoint::sub(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &ProjectivePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> Sub<AffinePoint<C>> for ProjectivePoint<C>
@@ -677,9 +677,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub_mixed(&self, &other)
-    }
+    fn sub(self, other: AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Sub<&AffinePoint<C>> for &ProjectivePoint<C>
@@ -688,9 +688,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: &AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub_mixed(self, other)
-    }
+    fn sub(self, other: &AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Sub<&AffinePoint<C>> for ProjectivePoint<C>
@@ -699,27 +699,27 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn sub(self, other: &AffinePoint<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::sub_mixed(&self, other)
-    }
+    fn sub(self, other: &AffinePoint<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> SubAssign<AffinePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sub_assign(&mut self, rhs: AffinePoint<C>) {
-        *self = ProjectivePoint::sub_mixed(self, &rhs);
-    }
+    fn sub_assign(&mut self, rhs: AffinePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C> SubAssign<&AffinePoint<C>> for ProjectivePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn sub_assign(&mut self, rhs: &AffinePoint<C>) {
-        *self = ProjectivePoint::sub_mixed(self, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &AffinePoint<C>) { unreachable!() 
+
+}
 }
 
 impl<C, S> Mul<S> for ProjectivePoint<C>
@@ -742,9 +742,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn mul(self, scalar: &Scalar<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::mul(self, scalar)
-    }
+    fn mul(self, scalar: &Scalar<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C, S> MulAssign<S> for ProjectivePoint<C>
@@ -753,9 +753,9 @@ where
     C: PrimeCurveParams,
     S: Borrow<Scalar<C>>,
 {
-    fn mul_assign(&mut self, scalar: S) {
-        *self = ProjectivePoint::mul(self, scalar.borrow());
-    }
+    fn mul_assign(&mut self, scalar: S) { unreachable!() 
+
+}
 }
 
 impl<C> Neg for ProjectivePoint<C>

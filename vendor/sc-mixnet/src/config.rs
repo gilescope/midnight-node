@@ -48,19 +48,19 @@ pub struct SubstrateConfig {
 }
 
 impl Default for SubstrateConfig {
-	fn default() -> Self {
-		Self {
-			register: true,
-			num_gateway_slots: 150,
+	fn default() -> Self { unreachable!() 
 
-			request_buffer: 4,
-			surb_factor: 2,
 
-			extrinsic_queue_capacity: 50,
-			mean_extrinsic_delay: Duration::from_secs(1),
-			max_pending_extrinsics: 20,
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Mixnet configuration.
@@ -77,12 +77,12 @@ pub struct Config {
 }
 
 impl Default for Config {
-	fn default() -> Self {
-		Self {
-			core: Default::default(),
-			request_manager: Default::default(),
-			reply_manager: Default::default(),
-			substrate: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

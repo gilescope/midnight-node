@@ -63,15 +63,15 @@ pub(crate) type HashMap<K, V, S> = hashbrown::HashMap<K, SharedValue<V>, S>;
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct TryReserveError {}
 
-fn default_shard_amount() -> usize {
-    static DEFAULT_SHARD_AMOUNT: OnceCell<usize> = OnceCell::new();
-    *DEFAULT_SHARD_AMOUNT.get_or_init(|| {
-        (std::thread::available_parallelism().map_or(1, usize::from) * 4).next_power_of_two()
-    })
+fn default_shard_amount() -> usize { unreachable!() 
+
+
+
+
 }
 
-fn ncb(shard_amount: usize) -> usize {
-    shard_amount.trailing_zeros() as usize
+fn ncb(shard_amount: usize) -> usize { unreachable!() 
+
 }
 
 /// DashMap is an implementation of a concurrent associative array/hashmap in Rust.
@@ -92,21 +92,21 @@ pub struct DashMap<K, V, S = RandomState> {
 }
 
 impl<K: Eq + Hash + Clone, V: Clone, S: Clone> Clone for DashMap<K, V, S> {
-    fn clone(&self) -> Self {
-        let mut inner_shards = Vec::new();
+    fn clone(&self) -> Self { unreachable!() 
 
-        for shard in self.shards.iter() {
-            let shard = shard.read();
 
-            inner_shards.push(RwLock::new((*shard).clone()));
-        }
 
-        Self {
-            shift: self.shift,
-            shards: inner_shards.into_boxed_slice(),
-            hasher: self.hasher.clone(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Default for DashMap<K, V, S>
@@ -114,9 +114,9 @@ where
     K: Eq + Hash,
     S: Default + BuildHasher + Clone,
 {
-    fn default() -> Self {
-        Self::with_hasher(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
@@ -130,9 +130,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
     /// let reviews = DashMap::new();
     /// reviews.insert("Veloren", "What a fantastic game!");
     /// ```
-    pub fn new() -> Self {
-        DashMap::with_hasher(RandomState::default())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified starting capacity.
     ///
@@ -145,9 +145,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
     /// mappings.insert(2, 4);
     /// mappings.insert(8, 16);
     /// ```
-    pub fn with_capacity(capacity: usize) -> Self {
-        DashMap::with_capacity_and_hasher(capacity, RandomState::default())
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified shard amount
     ///
@@ -163,9 +163,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
     /// mappings.insert(2, 4);
     /// mappings.insert(8, 16);
     /// ```
-    pub fn with_shard_amount(shard_amount: usize) -> Self {
-        Self::with_capacity_and_hasher_and_shard_amount(0, RandomState::default(), shard_amount)
-    }
+    pub fn with_shard_amount(shard_amount: usize) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified capacity and shard amount.
     ///
@@ -181,20 +181,20 @@ impl<'a, K: 'a + Eq + Hash, V: 'a> DashMap<K, V, RandomState> {
     /// mappings.insert(2, 4);
     /// mappings.insert(8, 16);
     /// ```
-    pub fn with_capacity_and_shard_amount(capacity: usize, shard_amount: usize) -> Self {
-        Self::with_capacity_and_hasher_and_shard_amount(
-            capacity,
-            RandomState::default(),
-            shard_amount,
-        )
-    }
+    pub fn with_capacity_and_shard_amount(capacity: usize, shard_amount: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// Wraps this `DashMap` into a read-only view. This view allows to obtain raw references to the stored values.
-    pub fn into_read_only(self) -> ReadOnlyView<K, V, S> {
-        ReadOnlyView::new(self)
-    }
+    pub fn into_read_only(self) -> ReadOnlyView<K, V, S> { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a capacity of 0 and the provided hasher.
     ///
@@ -208,9 +208,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// let reviews = DashMap::with_hasher(s);
     /// reviews.insert("Veloren", "What a fantastic game!");
     /// ```
-    pub fn with_hasher(hasher: S) -> Self {
-        Self::with_capacity_and_hasher(0, hasher)
-    }
+    pub fn with_hasher(hasher: S) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified starting capacity and hasher.
     ///
@@ -225,9 +225,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// mappings.insert(2, 4);
     /// mappings.insert(8, 16);
     /// ```
-    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self {
-        Self::with_capacity_and_hasher_and_shard_amount(capacity, hasher, default_shard_amount())
-    }
+    pub fn with_capacity_and_hasher(capacity: usize, hasher: S) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified hasher and shard amount
     ///
@@ -245,9 +245,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// mappings.insert(2, 4);
     /// mappings.insert(8, 16);
     /// ```
-    pub fn with_hasher_and_shard_amount(hasher: S, shard_amount: usize) -> Self {
-        Self::with_capacity_and_hasher_and_shard_amount(0, hasher, shard_amount)
-    }
+    pub fn with_hasher_and_shard_amount(hasher: S, shard_amount: usize) -> Self { unreachable!() 
+
+}
 
     /// Creates a new DashMap with a specified starting capacity, hasher and shard_amount.
     ///
@@ -269,38 +269,38 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
         mut capacity: usize,
         hasher: S,
         shard_amount: usize,
-    ) -> Self {
-        assert!(shard_amount > 1);
-        assert!(shard_amount.is_power_of_two());
+    ) -> Self { unreachable!() 
 
-        let shift = util::ptr_size_bits() - ncb(shard_amount);
 
-        if capacity != 0 {
-            capacity = (capacity + (shard_amount - 1)) & !(shard_amount - 1);
-        }
 
-        let cps = capacity / shard_amount;
 
-        let shards = (0..shard_amount)
-            .map(|_| RwLock::new(HashMap::with_capacity_and_hasher(cps, hasher.clone())))
-            .collect();
 
-        Self {
-            shift,
-            shards,
-            hasher,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Hash a given item to produce a usize.
     /// Uses the provided or default HashBuilder.
-    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize {
-        let mut hasher = self.hasher.build_hasher();
+    pub fn hash_usize<T: Hash>(&self, item: &T) -> usize { unreachable!() 
 
-        item.hash(&mut hasher);
 
-        hasher.finish() as usize
-    }
+
+
+
+}
 
     cfg_if! {
         if #[cfg(feature = "raw-api")] {
@@ -439,9 +439,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// ```
     ///
     /// [`BuildHasher`]: https://doc.rust-lang.org/std/hash/trait.BuildHasher.html
-    pub fn hasher(&self) -> &S {
-        &self.hasher
-    }
+    pub fn hasher(&self) -> &S { unreachable!() 
+
+}
 
     /// Inserts a key and a value into the map. Returns the old value associated with the key if there was one.
     ///
@@ -455,9 +455,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// let map = DashMap::new();
     /// map.insert("I am the key!", "And I am the value!");
     /// ```
-    pub fn insert(&self, key: K, value: V) -> Option<V> {
-        self._insert(key, value)
-    }
+    pub fn insert(&self, key: K, value: V) -> Option<V> { unreachable!() 
+
+}
 
     /// Removes an entry from the map, returning the key and value if they existed in the map.
     ///
@@ -476,9 +476,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._remove(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes an entry from the map, returning the key and value
     /// if the entry existed and the provided conditional function returned true.
@@ -505,17 +505,17 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._remove_if(key, f)
-    }
+    { unreachable!() 
+
+}
 
     pub fn remove_if_mut<Q>(&self, key: &Q, f: impl FnOnce(&K, &mut V) -> bool) -> Option<(K, V)>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._remove_if_mut(key, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator over a DashMap yielding immutable references.
     ///
@@ -530,9 +530,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// words.insert("hello", "world");
     /// assert_eq!(words.iter().count(), 1);
     /// ```
-    pub fn iter(&'a self) -> Iter<'a, K, V, S, DashMap<K, V, S>> {
-        self._iter()
-    }
+    pub fn iter(&'a self) -> Iter<'a, K, V, S, DashMap<K, V, S>> { unreachable!() 
+
+}
 
     /// Iterator over a DashMap yielding mutable references.
     ///
@@ -548,9 +548,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// map.iter_mut().for_each(|mut r| *r += 1);
     /// assert_eq!(*map.get("Johnny").unwrap(), 22);
     /// ```
-    pub fn iter_mut(&'a self) -> IterMut<'a, K, V, S, DashMap<K, V, S>> {
-        self._iter_mut()
-    }
+    pub fn iter_mut(&'a self) -> IterMut<'a, K, V, S, DashMap<K, V, S>> { unreachable!() 
+
+}
 
     /// Get an immutable reference to an entry in the map
     ///
@@ -569,9 +569,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Get a mutable reference to an entry in the map
     ///
@@ -591,9 +591,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Get an immutable reference to an entry in the map, if the shard is not locked.
     /// If the shard is locked, the function will return [TryResult::Locked].
@@ -618,9 +618,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._try_get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Get a mutable reference to an entry in the map, if the shard is not locked.
     /// If the shard is locked, the function will return [TryResult::Locked].
@@ -646,16 +646,16 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._try_get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove excess capacity to reduce memory usage.
     ///
     /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    pub fn shrink_to_fit(&self) {
-        self._shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&self) { unreachable!() 
+
+}
 
     /// Retain elements that whose predicates return true
     /// and discard elements whose predicates return false.
@@ -674,9 +674,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// people.retain(|_, v| *v > 20);
     /// assert_eq!(people.len(), 2);
     /// ```
-    pub fn retain(&self, f: impl FnMut(&K, &mut V) -> bool) {
-        self._retain(f);
-    }
+    pub fn retain(&self, f: impl FnMut(&K, &mut V) -> bool) { unreachable!() 
+
+}
 
     /// Fetches the total number of key-value pairs stored in the map.
     ///
@@ -693,9 +693,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// people.insert("Charlie", 27);
     /// assert_eq!(people.len(), 3);
     /// ```
-    pub fn len(&self) -> usize {
-        self._len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Checks if the map is empty or not.
     ///
@@ -709,9 +709,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// let map = DashMap::<(), ()>::new();
     /// assert!(map.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self._is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Removes all key-value pairs in the map.
     ///
@@ -728,16 +728,16 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// stats.clear();
     /// assert!(stats.is_empty());
     /// ```
-    pub fn clear(&self) {
-        self._clear();
-    }
+    pub fn clear(&self) { unreachable!() 
+
+}
 
     /// Returns how many key-value pairs the map can store without reallocating.
     ///
     /// **Locking behaviour:** May deadlock if called when holding a mutable reference into the map.
-    pub fn capacity(&self) -> usize {
-        self._capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Modify a specific value according to a function.
     ///
@@ -761,9 +761,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._alter(key, f);
-    }
+    { unreachable!() 
+
+}
 
     /// Modify every value in the map according to a function.
     ///
@@ -785,9 +785,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     /// # Panics
     ///
     /// If the given closure panics, then `alter_all` will abort the process
-    pub fn alter_all(&self, f: impl FnMut(&K, V) -> V) {
-        self._alter_all(f);
-    }
+    pub fn alter_all(&self, f: impl FnMut(&K, V) -> V) { unreachable!() 
+
+}
 
     /// Scoped access into an item of the map according to a function.
     ///
@@ -812,9 +812,9 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._view(key, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Checks if the map contains a specific key.
     ///
@@ -833,25 +833,25 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self._contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Advanced entry API that tries to mimic `std::collections::HashMap`.
     /// See the documentation on `dashmap::mapref::entry` for more details.
     ///
     /// **Locking behaviour:** May deadlock if called when holding any sort of reference into the map.
-    pub fn entry(&'a self, key: K) -> Entry<'a, K, V, S> {
-        self._entry(key)
-    }
+    pub fn entry(&'a self, key: K) -> Entry<'a, K, V, S> { unreachable!() 
+
+}
 
     /// Advanced entry API that tries to mimic `std::collections::HashMap`.
     /// See the documentation on `dashmap::mapref::entry` for more details.
     ///
     /// Returns None if the shard is currently locked.
-    pub fn try_entry(&'a self, key: K) -> Option<Entry<'a, K, V, S>> {
-        self._try_entry(key)
-    }
+    pub fn try_entry(&'a self, key: K) -> Option<Entry<'a, K, V, S>> { unreachable!() 
+
+}
 
     /// Advanced entry API that tries to mimic `std::collections::HashMap::try_reserve`.
     /// Tries to reserve capacity for at least `shard * additional`
@@ -861,360 +861,360 @@ impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> DashMap<K, V, S> {
     ///
     /// If the capacity overflows, or the allocator reports a failure, then an error is returned.
     // TODO: return std::collections::TryReserveError once std::collections::TryReserveErrorKind stabilises.
-    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> {
-        for shard in self.shards.iter() {
-            shard
-                .write()
-                .try_reserve(additional)
-                .map_err(|_| TryReserveError {})?;
-        }
-        Ok(())
-    }
+    pub fn try_reserve(&mut self, additional: usize) -> Result<(), TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: 'a + BuildHasher + Clone> Map<'a, K, V, S>
     for DashMap<K, V, S>
 {
-    fn _shard_count(&self) -> usize {
-        self.shards.len()
-    }
+    fn _shard_count(&self) -> usize { unreachable!() 
 
-    unsafe fn _get_read_shard(&'a self, i: usize) -> &'a HashMap<K, V, S> {
-        debug_assert!(i < self.shards.len());
+}
 
-        &*self.shards.get_unchecked(i).data_ptr()
-    }
+    unsafe fn _get_read_shard(&'a self, i: usize) -> &'a HashMap<K, V, S> { unreachable!() 
 
-    unsafe fn _yield_read_shard(&'a self, i: usize) -> RwLockReadGuard<'a, HashMap<K, V, S>> {
-        debug_assert!(i < self.shards.len());
 
-        self.shards.get_unchecked(i).read()
-    }
 
-    unsafe fn _yield_write_shard(&'a self, i: usize) -> RwLockWriteGuard<'a, HashMap<K, V, S>> {
-        debug_assert!(i < self.shards.len());
+}
 
-        self.shards.get_unchecked(i).write()
-    }
+    unsafe fn _yield_read_shard(&'a self, i: usize) -> RwLockReadGuard<'a, HashMap<K, V, S>> { unreachable!() 
+
+
+
+}
+
+    unsafe fn _yield_write_shard(&'a self, i: usize) -> RwLockWriteGuard<'a, HashMap<K, V, S>> { unreachable!() 
+
+
+
+}
 
     unsafe fn _try_yield_read_shard(
         &'a self,
         i: usize,
-    ) -> Option<RwLockReadGuard<'a, HashMap<K, V, S>>> {
-        debug_assert!(i < self.shards.len());
+    ) -> Option<RwLockReadGuard<'a, HashMap<K, V, S>>> { unreachable!() 
 
-        self.shards.get_unchecked(i).try_read()
-    }
+
+
+}
 
     unsafe fn _try_yield_write_shard(
         &'a self,
         i: usize,
-    ) -> Option<RwLockWriteGuard<'a, HashMap<K, V, S>>> {
-        debug_assert!(i < self.shards.len());
+    ) -> Option<RwLockWriteGuard<'a, HashMap<K, V, S>>> { unreachable!() 
 
-        self.shards.get_unchecked(i).try_write()
-    }
 
-    fn _insert(&self, key: K, value: V) -> Option<V> {
-        let hash = self.hash_usize(&key);
 
-        let idx = self.determine_shard(hash);
+}
 
-        let mut shard = unsafe { self._yield_write_shard(idx) };
+    fn _insert(&self, key: K, value: V) -> Option<V> { unreachable!() 
 
-        shard
-            .insert(key, SharedValue::new(value))
-            .map(|v| v.into_inner())
-    }
+
+
+
+
+
+
+
+
+}
 
     fn _remove<Q>(&self, key: &Q) -> Option<(K, V)>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let mut shard = unsafe { self._yield_write_shard(idx) };
 
-        shard.remove_entry(key).map(|(k, v)| (k, v.into_inner()))
-    }
+
+
+
+
+}
 
     fn _remove_if<Q>(&self, key: &Q, f: impl FnOnce(&K, &V) -> bool) -> Option<(K, V)>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let mut shard = unsafe { self._yield_write_shard(idx) };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
 
-                if f(&*kptr, &mut *vptr) {
-                    shard.remove_entry(key).map(|(k, v)| (k, v.into_inner()))
-                } else {
-                    None
-                }
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn _remove_if_mut<Q>(&self, key: &Q, f: impl FnOnce(&K, &mut V) -> bool) -> Option<(K, V)>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let mut shard = unsafe { self._yield_write_shard(idx) };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
 
-                if f(&*kptr, &mut *vptr) {
-                    shard.remove_entry(key).map(|(k, v)| (k, v.into_inner()))
-                } else {
-                    None
-                }
-            }
-        } else {
-            None
-        }
-    }
 
-    fn _iter(&'a self) -> Iter<'a, K, V, S, DashMap<K, V, S>> {
-        Iter::new(self)
-    }
 
-    fn _iter_mut(&'a self) -> IterMut<'a, K, V, S, DashMap<K, V, S>> {
-        IterMut::new(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn _iter(&'a self) -> Iter<'a, K, V, S, DashMap<K, V, S>> { unreachable!() 
+
+}
+
+    fn _iter_mut(&'a self) -> IterMut<'a, K, V, S, DashMap<K, V, S>> { unreachable!() 
+
+}
 
     fn _get<Q>(&'a self, key: &Q) -> Option<Ref<'a, K, V, S>>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let shard = unsafe { self._yield_read_shard(idx) };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *const V = vptr.get();
-                Some(Ref::new(shard, kptr, vptr))
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn _get_mut<Q>(&'a self, key: &Q) -> Option<RefMut<'a, K, V, S>>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let shard = unsafe { self._yield_write_shard(idx) };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
-                Some(RefMut::new(shard, kptr, vptr))
-            }
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn _try_get<Q>(&'a self, key: &Q) -> TryResult<Ref<'a, K, V, S>>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let shard = match unsafe { self._try_yield_read_shard(idx) } {
-            Some(shard) => shard,
-            None => return TryResult::Locked,
-        };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *const V = vptr.get();
-                TryResult::Present(Ref::new(shard, kptr, vptr))
-            }
-        } else {
-            TryResult::Absent
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn _try_get_mut<Q>(&'a self, key: &Q) -> TryResult<RefMut<'a, K, V, S>>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let shard = match unsafe { self._try_yield_write_shard(idx) } {
-            Some(shard) => shard,
-            None => return TryResult::Locked,
-        };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
-                TryResult::Present(RefMut::new(shard, kptr, vptr))
-            }
-        } else {
-            TryResult::Absent
-        }
-    }
 
-    fn _shrink_to_fit(&self) {
-        self.shards.iter().for_each(|s| s.write().shrink_to_fit());
-    }
 
-    fn _retain(&self, mut f: impl FnMut(&K, &mut V) -> bool) {
-        self.shards
-            .iter()
-            .for_each(|s| s.write().retain(|k, v| f(k, v.get_mut())));
-    }
 
-    fn _len(&self) -> usize {
-        self.shards.iter().map(|s| s.read().len()).sum()
-    }
 
-    fn _capacity(&self) -> usize {
-        self.shards.iter().map(|s| s.read().capacity()).sum()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn _shrink_to_fit(&self) { unreachable!() 
+
+}
+
+    fn _retain(&self, mut f: impl FnMut(&K, &mut V) -> bool) { unreachable!() 
+
+
+
+}
+
+    fn _len(&self) -> usize { unreachable!() 
+
+}
+
+    fn _capacity(&self) -> usize { unreachable!() 
+
+}
 
     fn _alter<Q>(&self, key: &Q, f: impl FnOnce(&K, V) -> V)
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(mut r) = self.get_mut(key) {
-            util::map_in_place_2(r.pair_mut(), f);
-        }
-    }
+    { unreachable!() 
 
-    fn _alter_all(&self, mut f: impl FnMut(&K, V) -> V) {
-        self.shards.iter().for_each(|s| {
-            s.write()
-                .iter_mut()
-                .for_each(|(k, v)| util::map_in_place_2((k, v.get_mut()), &mut f));
-        });
-    }
+
+
+}
+
+    fn _alter_all(&self, mut f: impl FnMut(&K, V) -> V) { unreachable!() 
+
+
+
+
+
+}
 
     fn _view<Q, R>(&self, key: &Q, f: impl FnOnce(&K, &V) -> R) -> Option<R>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.get(key).map(|r| {
-            let (k, v) = r.pair();
-            f(k, v)
-        })
-    }
+    { unreachable!() 
 
-    fn _entry(&'a self, key: K) -> Entry<'a, K, V, S> {
-        let hash = self.hash_usize(&key);
 
-        let idx = self.determine_shard(hash);
 
-        let shard = unsafe { self._yield_write_shard(idx) };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(&key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
-                Entry::Occupied(OccupiedEntry::new(shard, key, (kptr, vptr)))
-            }
-        } else {
-            unsafe { Entry::Vacant(VacantEntry::new(shard, key)) }
-        }
-    }
+}
 
-    fn _try_entry(&'a self, key: K) -> Option<Entry<'a, K, V, S>> {
-        let hash = self.hash_usize(&key);
+    fn _entry(&'a self, key: K) -> Entry<'a, K, V, S> { unreachable!() 
 
-        let idx = self.determine_shard(hash);
 
-        let shard = match unsafe { self._try_yield_write_shard(idx) } {
-            Some(shard) => shard,
-            None => return None,
-        };
 
-        if let Some((kptr, vptr)) = shard.get_key_value(&key) {
-            unsafe {
-                let kptr: *const K = kptr;
-                let vptr: *mut V = vptr.as_ptr();
 
-                Some(Entry::Occupied(OccupiedEntry::new(
-                    shard,
-                    key,
-                    (kptr, vptr),
-                )))
-            }
-        } else {
-            unsafe { Some(Entry::Vacant(VacantEntry::new(shard, key))) }
-        }
-    }
 
-    fn _hasher(&self) -> S {
-        self.hasher.clone()
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn _try_entry(&'a self, key: K) -> Option<Entry<'a, K, V, S>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn _hasher(&self) -> S { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash + fmt::Debug, V: fmt::Debug, S: BuildHasher + Clone> fmt::Debug
     for DashMap<K, V, S>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut pmap = f.debug_map();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for r in self {
-            let (k, v) = r.pair();
 
-            pmap.entry(k, v);
-        }
 
-        pmap.finish()
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> Shl<(K, V)> for &'a DashMap<K, V, S> {
     type Output = Option<V>;
 
-    fn shl(self, pair: (K, V)) -> Self::Output {
-        self.insert(pair.0, pair.1)
-    }
+    fn shl(self, pair: (K, V)) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> Shr<&Q> for &'a DashMap<K, V, S>
@@ -1224,9 +1224,9 @@ where
 {
     type Output = Ref<'a, K, V, S>;
 
-    fn shr(self, key: &Q) -> Self::Output {
-        self.get(key).unwrap()
-    }
+    fn shr(self, key: &Q) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> BitOr<&Q> for &'a DashMap<K, V, S>
@@ -1236,9 +1236,9 @@ where
 {
     type Output = RefMut<'a, K, V, S>;
 
-    fn bitor(self, key: &Q) -> Self::Output {
-        self.get_mut(key).unwrap()
-    }
+    fn bitor(self, key: &Q) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> Sub<&Q> for &'a DashMap<K, V, S>
@@ -1248,9 +1248,9 @@ where
 {
     type Output = Option<(K, V)>;
 
-    fn sub(self, key: &Q) -> Self::Output {
-        self.remove(key)
-    }
+    fn sub(self, key: &Q) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone, Q> BitAnd<&Q> for &'a DashMap<K, V, S>
@@ -1260,9 +1260,9 @@ where
 {
     type Output = bool;
 
-    fn bitand(self, key: &Q) -> Self::Output {
-        self.contains_key(key)
-    }
+    fn bitand(self, key: &Q) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> IntoIterator for DashMap<K, V, S> {
@@ -1270,9 +1270,9 @@ impl<K: Eq + Hash, V, S: BuildHasher + Clone> IntoIterator for DashMap<K, V, S> 
 
     type IntoIter = OwningIter<K, V, S>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        OwningIter::new(self)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K: Eq + Hash, V, S: BuildHasher + Clone> IntoIterator for &'a DashMap<K, V, S> {
@@ -1280,27 +1280,27 @@ impl<'a, K: Eq + Hash, V, S: BuildHasher + Clone> IntoIterator for &'a DashMap<K
 
     type IntoIter = Iter<'a, K, V, S, DashMap<K, V, S>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> Extend<(K, V)> for DashMap<K, V, S> {
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, intoiter: I) {
-        for pair in intoiter.into_iter() {
-            self.insert(pair.0, pair.1);
-        }
-    }
+    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, intoiter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone + Default> FromIterator<(K, V)> for DashMap<K, V, S> {
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(intoiter: I) -> Self {
-        let mut map = DashMap::default();
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(intoiter: I) -> Self { unreachable!() 
 
-        map.extend(intoiter);
 
-        map
-    }
+
+
+
+}
 }
 
 #[cfg(test)]

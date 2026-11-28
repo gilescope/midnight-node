@@ -14,47 +14,47 @@ struct WriteComparator<'a> {
 /// This is an infallible impl. Functions always return Ok, not Err.
 impl fmt::Write for WriteComparator<'_> {
     #[inline]
-    fn write_str(&mut self, other: &str) -> fmt::Result {
-        if self.result != Ordering::Equal {
-            return Ok(());
-        }
-        let (this, remainder) = self
-            .code_units
-            .split_at_checked(other.len())
-            .unwrap_or((self.code_units, &[]));
-        self.code_units = remainder;
-        self.result = this.cmp(other.as_bytes());
-        Ok(())
-    }
+    fn write_str(&mut self, other: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> WriteComparator<'a> {
     #[inline]
-    fn new(code_units: &'a [u8]) -> Self {
-        Self {
-            code_units,
-            result: Ordering::Equal,
-        }
-    }
+    fn new(code_units: &'a [u8]) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn finish(self) -> Ordering {
-        if matches!(self.result, Ordering::Equal) && !self.code_units.is_empty() {
-            // Self is longer than Other
-            Ordering::Greater
-        } else {
-            self.result
-        }
-    }
+    fn finish(self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Compares the contents of a [`Writeable`] to the given UTF-8 bytes without allocating memory.
 ///
 /// For more details, see: [`cmp_str`]
-pub fn cmp_utf8(writeable: &impl Writeable, other: &[u8]) -> Ordering {
-    let mut wc = WriteComparator::new(other);
-    let _ = writeable.write_to(&mut wc);
-    wc.finish().reverse()
+pub fn cmp_utf8(writeable: &impl Writeable, other: &[u8]) -> Ordering { unreachable!() 
+
+
+
 }
 
 /// Compares the contents of a `Writeable` to the given bytes
@@ -118,8 +118,8 @@ pub fn cmp_utf8(writeable: &impl Writeable, other: &[u8]) -> Ordering {
 /// );
 /// ```
 #[inline]
-pub fn cmp_str(writeable: &impl Writeable, other: &str) -> Ordering {
-    cmp_utf8(writeable, other.as_bytes())
+pub fn cmp_str(writeable: &impl Writeable, other: &str) -> Ordering { unreachable!() 
+
 }
 
 #[cfg(test)]

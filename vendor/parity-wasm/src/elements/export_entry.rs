@@ -62,14 +62,14 @@ impl ExportEntry {
 	}
 
 	/// Public name.
-	pub fn field(&self) -> &str {
-		&self.field_str
-	}
+	pub fn field(&self) -> &str { unreachable!() 
+
+}
 
 	/// Public name (mutable).
-	pub fn field_mut(&mut self) -> &mut String {
-		&mut self.field_str
-	}
+	pub fn field_mut(&mut self) -> &mut String { unreachable!() 
+
+}
 
 	/// Internal reference of the export entry.
 	pub fn internal(&self) -> &Internal {

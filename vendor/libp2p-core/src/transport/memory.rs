@@ -90,9 +90,9 @@ pub struct MemoryTransport {
 }
 
 impl MemoryTransport {
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 /// Connection to a `MemoryTransport` currently being opened.
@@ -382,9 +382,9 @@ impl<T> Sink<T> for Chan<T> {
 }
 
 impl<T: AsRef<[u8]>> From<Chan<T>> for RwStreamSink<Chan<T>> {
-    fn from(channel: Chan<T>) -> RwStreamSink<Chan<T>> {
-        RwStreamSink::new(channel)
-    }
+    fn from(channel: Chan<T>) -> RwStreamSink<Chan<T>> { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Chan<T> {

@@ -18,20 +18,20 @@ pub enum ComponentOuterAliasKind {
 }
 
 impl Encode for ComponentOuterAliasKind {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Self::CoreModule => {
-                sink.push(CORE_SORT);
-                sink.push(CORE_MODULE_SORT);
-            }
-            Self::CoreType => {
-                sink.push(CORE_SORT);
-                sink.push(CORE_TYPE_SORT);
-            }
-            Self::Type => sink.push(TYPE_SORT),
-            Self::Component => sink.push(COMPONENT_SORT),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An encoder for the alias section of WebAssembly component.
@@ -92,70 +92,70 @@ pub enum Alias<'a> {
 
 impl ComponentAliasSection {
     /// Create a new alias section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of aliases in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an alias to a component instance's export.
-    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self {
-        alias.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for ComponentAliasSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ComponentAliasSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Alias.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl Encode for Alias<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Alias::InstanceExport {
-                instance,
-                kind,
-                name,
-            } => {
-                kind.encode(sink);
-                sink.push(0x00);
-                instance.encode(sink);
-                name.encode(sink);
-            }
-            Alias::CoreInstanceExport {
-                instance,
-                kind,
-                name,
-            } => {
-                sink.push(CORE_SORT);
-                kind.encode(sink);
-                sink.push(0x01);
-                instance.encode(sink);
-                name.encode(sink);
-            }
-            Alias::Outer { kind, count, index } => {
-                kind.encode(sink);
-                sink.push(0x02);
-                count.encode(sink);
-                index.encode(sink);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

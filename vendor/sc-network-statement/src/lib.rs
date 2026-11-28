@@ -174,12 +174,12 @@ enum PeerProtocolVersion {
 
 impl PeerProtocolVersion {
 	/// Returns the encoding envelope overhead for this protocol version.
-	fn envelope_overhead(&self) -> usize {
-		match self {
-			PeerProtocolVersion::V1 => V1_ENVELOPE_OVERHEAD,
-			PeerProtocolVersion::V2 => V2_ENVELOPE_OVERHEAD,
-		}
-	}
+	fn envelope_overhead(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Encode, Decode)]
@@ -197,12 +197,12 @@ const STATEMENTS_VARIANT_INDEX: u8 = 0;
 impl StatementMessage {
 	/// Encode a slice of statement references as a `StatementMessage::Statements`
 	/// without cloning the statements.
-	fn encode_statement_refs(statements: &[&Statement]) -> Vec<u8> {
-		let mut out = Vec::new();
-		STATEMENTS_VARIANT_INDEX.encode_to(&mut out);
-		statements.encode_to(&mut out);
-		out
-	}
+	fn encode_statement_refs(statements: &[&Statement]) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Future resolving to statement import result.
@@ -290,176 +290,176 @@ mod sync_outcome {
 }
 
 impl Metrics {
-	fn register(r: &Registry) -> Result<Self, PrometheusError> {
-		let peers_connected = register(
-			GaugeVec::new(
-				Opts::new(
-					"substrate_sync_statement_peers_connected",
-					"Number of peers connected using the statement protocol by kind",
-				),
-				&["kind"],
-			)?,
-			r,
-		)?;
-		peers_connected.with_label_values(&["full"]).set(0);
-		peers_connected.with_label_values(&["light"]).set(0);
+	fn register(r: &Registry) -> Result<Self, PrometheusError> { unreachable!() 
 
-		Ok(Self {
-			propagated_statements: register(
-				Counter::new(
-					"substrate_sync_propagated_statements",
-					"Total statements propagated to peers, counted once per recipient (a statement sent to N peers increments by N)",
-				)?,
-				r,
-			)?,
-			known_statements_received: register(
-				Counter::new(
-					"substrate_sync_known_statement_received",
-					"Number of statements received via gossiping that were already in the statement store",
-				)?,
-				r,
-			)?,
-			skipped_oversized_statements: register(
-				Counter::new(
-					"substrate_sync_skipped_oversized_statements",
-					"Number of oversized statements that were skipped to be gossiped",
-				)?,
-				r,
-			)?,
-			propagated_statements_chunks: register(
-				HistogramVec::new(
-					HistogramOpts::new(
-						"substrate_sync_propagated_statements_chunks",
-						"Distribution of chunk sizes when sending statements, by send path. Initial \
-						 sync fills every chunk to the size limit, propagation does not",
-					)
-					.buckets(exponential_buckets(1.0, 2.0, 14)?),
-					&["kind"],
-				)?,
-				r,
-			)?,
-			pending_statements: register(
-				Gauge::new(
-					"substrate_sync_pending_statement_validations",
-					"Number of pending statement validations, sampled once per propagation tick",
-				)?,
-				r,
-			)?,
-			ignored_statements: register(
-				Counter::new(
-					"substrate_sync_ignored_statements",
-					"Number of statements ignored due to exceeding MAX_PENDING_STATEMENTS limit",
-				)?,
-				r,
-			)?,
-			peers_connected,
-			statements_received: register(
-				Counter::new(
-					"substrate_sync_statements_received",
-					"Total number of statements received from peers",
-				)?,
-				r,
-			)?,
-			bytes_sent_total: register(
-				Counter::new(
-					"substrate_sync_statement_bytes_sent_total",
-					"Total bytes sent for statement protocol messages",
-				)?,
-				r,
-			)?,
-			bytes_received_total: register(
-				Counter::new(
-					"substrate_sync_statement_bytes_received_total",
-					"Total bytes received for statement protocol messages (includes bytes from notifications that are later discarded — e.g. while major-syncing)",
-				)?,
-				r,
-			)?,
-			sent_latency_seconds: register(
-				Histogram::with_opts(
-					HistogramOpts::new(
-						"substrate_sync_statement_sent_latency_seconds",
-						"Time to send statement messages to peers",
-					)
-					// Buckets from 1μs to ~1s covering microsecond to millisecond range.
-					.buckets(vec![0.000_001, 0.000_01, 0.000_1, 0.001, 0.01, 0.1, 1.0]),
-				)?,
-				r,
-			)?,
-			initial_sync_statements_sent: register(
-				Counter::new(
-					"substrate_sync_initial_sync_statements_sent",
-					"Total statements sent during initial sync bursts to newly connected peers",
-				)?,
-				r,
-			)?,
-			initial_sync_bursts_total: register(
-				Counter::new(
-					"substrate_sync_initial_sync_bursts_total",
-					"Total initial-sync burst rounds attempted (includes rounds that return early with no hashes left)",
-				)?,
-				r,
-			)?,
-			initial_sync_in_flight_bytes: register(
-				Gauge::new(
-					"substrate_sync_initial_sync_in_flight_bytes",
-					"Encoded bytes of initial-sync chunks currently queued for sending",
-				)?,
-				r,
-			)?,
-			propagation_in_flight_bytes: register(
-				Gauge::new(
-					"substrate_sync_propagation_in_flight_bytes",
-					"Encoded bytes of propagation chunks currently queued for sending",
-				)?,
-				r,
-			)?,
-			initial_sync_peers_active: register(
-				Gauge::new(
-					"substrate_sync_initial_sync_peers_active",
-					"Number of peers currently being synced via initial sync",
-				)?,
-				r,
-			)?,
-			initial_sync_duration_seconds: register(
-				HistogramVec::new(
-					HistogramOpts::new(
-						"substrate_sync_initial_sync_duration_seconds",
-						"Per-peer duration of initial sync, by outcome: completed (backlog drained) or abandoned (ended with statements still queued)",
-					)
-					.buckets(vec![0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 30.0, 60.0]),
-					&["outcome"],
-				)?,
-				r,
-			)?,
-			statement_flooding_detected: register(
-				Counter::new(
-					"substrate_sync_statement_flooding_detected",
-					"Number of peers disconnected for exceeding statement rate limits",
-				)?,
-				r,
-			)?,
-			send_failures: register(
-				CounterVec::new(
-					Opts::new(
-						"substrate_sync_statement_send_failures_total",
-						"Total statement sends that never reached the peer, by reason",
-					),
-					&["reason"],
-				)?,
-				r,
-			)?,
-			undelivered_statements: register(
-				CounterVec::new(
-					Opts::new(
-						"substrate_sync_statement_undelivered_total",
-						"Total statements whose delivery was abandoned, so the peer never received them, by reason",
-					),
-					&["reason"],
-				)?,
-				r,
-			)?,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Prototype for a [`StatementHandler`].
@@ -479,34 +479,34 @@ impl StatementHandlerPrototype {
 		fork_id: Option<&str>,
 		metrics: NotificationMetrics,
 		peer_store_handle: Arc<dyn PeerStoreProvider>,
-	) -> (Self, Net::NotificationProtocolConfig) {
-		let genesis_hash = genesis_hash.as_ref();
-		let hex = array_bytes::bytes2hex("", genesis_hash);
-		let (protocol_name, fallback_name) = if let Some(fork_id) = fork_id {
-			(
-				format!("/{hex}/{fork_id}/{STATEMENT_PROTOCOL_V2}"),
-				format!("/{hex}/{fork_id}/{STATEMENT_PROTOCOL_V1}"),
-			)
-		} else {
-			(format!("/{hex}/{STATEMENT_PROTOCOL_V2}"), format!("/{hex}/{STATEMENT_PROTOCOL_V1}"))
-		};
-		let (config, notification_service) = Net::notification_config(
-			protocol_name.clone().into(),
-			vec![fallback_name.into()],
-			MAX_STATEMENT_NOTIFICATION_SIZE,
-			None,
-			SetConfig {
-				in_peers: 0,
-				out_peers: 0,
-				reserved_nodes: Vec::new(),
-				non_reserved_mode: NonReservedPeerMode::Deny,
-			},
-			metrics,
-			peer_store_handle,
-		);
+	) -> (Self, Net::NotificationProtocolConfig) { unreachable!() 
 
-		(Self { protocol_name: protocol_name.into(), notification_service }, config)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Turns the prototype into the actual handler.
 	///
@@ -524,100 +524,100 @@ impl StatementHandlerPrototype {
 		executor: impl Fn(Pin<Box<dyn Future<Output = ()> + Send>>) + Send,
 		mut num_submission_workers: usize,
 		statements_per_second: u32,
-	) -> error::Result<StatementHandler<N, S>> {
-		let sync_event_stream = sync.event_stream("statement-handler-sync");
-		// Still bounded via the `MAX_PENDING_STATEMENTS` check in `on_statements`.
-		let (queue_sender, queue_receiver) = async_channel::unbounded();
+	) -> error::Result<StatementHandler<N, S>> { unreachable!() 
 
-		if num_submission_workers == 0 {
-			log::warn!(
-				target: LOG_TARGET,
-				"num_submission_workers is 0, defaulting to 1"
-			);
-			num_submission_workers = 1;
-		}
 
-		let statements_per_second = match NonZeroU32::new(statements_per_second) {
-			Some(rate) => rate,
-			None => {
-				log::warn!(
-					target: LOG_TARGET,
-					"statements_per_second is 0, defaulting to {}",
-					DEFAULT_STATEMENTS_PER_SECOND
-				);
-				NonZeroU32::new(DEFAULT_STATEMENTS_PER_SECOND)
-					.expect("DEFAULT_STATEMENTS_PER_SECOND is nonzero")
-			},
-		};
 
-		let metrics =
-			if let Some(r) = metrics_registry { Some(Metrics::register(r)?) } else { None };
 
-		for _ in 0..num_submission_workers {
-			let store = statement_store.clone();
-			let mut queue_receiver = queue_receiver.clone();
-			executor(
-				async move {
-					loop {
-						let task: Option<(Statement, oneshot::Sender<SubmitResult>)> =
-							queue_receiver.next().await;
-						match task {
-							None => return,
-							Some((statement, completion)) => {
-								let result = store.submit(statement, StatementSource::Network);
-								if completion.send(result).is_err() {
-									log::debug!(
-										target: LOG_TARGET,
-										"Error sending validation completion"
-									);
-								}
-							},
-						}
-					}
-				}
-				.boxed(),
-			);
-		}
 
-		let handler = StatementHandler {
-			protocol_name: self.protocol_name,
-			notification_service: self.notification_service,
-			propagate_timeout: (Box::pin(interval(PROPAGATE_TIMEOUT))
-				as Pin<Box<dyn Stream<Item = ()> + Send>>)
-				.fuse(),
-			pending_statements: FuturesUnordered::new(),
-			pending_statements_peers: HashMap::new(),
-			recently_received_statements: HashMap::new(),
-			network,
-			sync,
-			sync_event_stream: sync_event_stream.fuse(),
-			peers: HashMap::new(),
-			statement_store,
-			queue_sender,
-			statements_per_second,
-			metrics,
-			initial_sync_timeout: Box::pin(tokio::time::sleep(INITIAL_SYNC_BURST_INTERVAL).fuse()),
-			pending_affinities_timeout: Box::pin(
-				tokio::time::sleep(PENDING_AFFINITIES_INTERVAL).fuse(),
-			),
-			pending_initial_syncs: HashMap::new(),
-			initial_sync_peer_queue: VecDeque::new(),
-			next_initial_sync_id: 0,
-			initial_sync_in_flight_bytes: 0,
-			propagation_outboxes: HashMap::new(),
-			in_flight_chunks: HashMap::new(),
-			next_chunk_id: 0,
-			propagation_in_flight_bytes: 0,
-			parked_propagations: VecDeque::new(),
-			pending_sends: FuturesUnordered::new(),
-			deferred_peers: HashSet::new(),
-			dropped_statements_during_sync: false,
-			sync_recovery_peer: None,
-			sync_recovery_readd_timeout: Box::pin(pending().fuse()),
-		};
 
-		Ok(handler)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Handler for statements. Call [`StatementHandler::run`] to start the processing.
@@ -709,9 +709,9 @@ where
 	C: Clock + fmt::Debug + Send + Sync,
 	C::Instant: fmt::Debug + Send + Sync,
 {
-	fn would_exceed(&self, n: NonZeroU32) -> bool {
-		!matches!(self.check_n(n), Ok(Ok(())))
-	}
+	fn would_exceed(&self, n: NonZeroU32) -> bool { unreachable!() 
+
+}
 }
 
 /// Per-peer rate limiter using a token bucket algorithm.
@@ -724,31 +724,31 @@ struct PeerRateLimiter {
 }
 
 impl PeerRateLimiter {
-	fn new(statements_per_second: NonZeroU32, burst: NonZeroU32) -> Self {
-		Self::with_clock(statements_per_second, burst, &DefaultClock::default())
-	}
+	fn new(statements_per_second: NonZeroU32, burst: NonZeroU32) -> Self { unreachable!() 
+
+}
 
 	/// The same quota, measured against `clock`.
 	fn with_clock<C>(statements_per_second: NonZeroU32, burst: NonZeroU32, clock: &C) -> Self
 	where
 		C: Clock + fmt::Debug + Send + Sync + 'static,
 		C::Instant: fmt::Debug + Send + Sync,
-	{
-		let quota = Quota::per_second(statements_per_second).allow_burst(burst);
-		Self { bucket: Box::new(RateLimiter::direct_with_clock(quota, clock)) }
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Check if receiving `count` statements would exceed the rate limit.
-	fn is_flooding(&self, count: usize) -> bool {
-		if count > u32::MAX as usize {
-			return true;
-		}
+	fn is_flooding(&self, count: usize) -> bool { unreachable!() 
 
-		let Some(n) = NonZeroU32::new(count as u32) else {
-			return false;
-		};
-		self.bucket.would_exceed(n)
-	}
+
+
+
+
+
+
+
+}
 }
 
 /// Peer information
@@ -805,12 +805,12 @@ enum SendKind {
 }
 
 impl SendKind {
-	fn label(&self) -> &'static str {
-		match self {
-			Self::Propagation => "propagation",
-			Self::InitialSync { .. } => "initial_sync",
-		}
-	}
+	fn label(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
 }
 
 /// Result of an asynchronous send.
@@ -837,20 +837,20 @@ const V2_ENVELOPE_OVERHEAD: usize = 1 + V1_ENVELOPE_OVERHEAD;
 
 /// Returns the maximum payload size for statement notifications given the
 /// protocol envelope overhead.
-fn max_statement_payload_size(envelope_overhead: usize) -> usize {
-	debug_assert_eq!(
-		V1_ENVELOPE_OVERHEAD,
-		Compact::<u32>::max_encoded_len(),
-		"V1_ENVELOPE_OVERHEAD must equal Compact::<u32>::max_encoded_len()"
-	);
-	MAX_STATEMENT_NOTIFICATION_SIZE as usize - envelope_overhead
+fn max_statement_payload_size(envelope_overhead: usize) -> usize { unreachable!() 
+
+
+
+
+
+
 }
 
-fn unix_timestamp_secs() -> u64 {
-	std::time::SystemTime::now()
-		.duration_since(std::time::UNIX_EPOCH)
-		.unwrap_or_default()
-		.as_secs()
+fn unix_timestamp_secs() -> u64 { unreachable!() 
+
+
+
+
 }
 
 /// Fetch the next chunk of statements admitted between `cursor` and `watermark`, filtering
@@ -869,33 +869,33 @@ fn fetch_admitted_chunk(
 	cursor: u64,
 	watermark: u64,
 	max_size: usize,
-) -> sp_statement_store::Result<(AdmittedBatch, usize)> {
-	let now = unix_timestamp_secs();
-	let mut accumulated_size = 0;
-	let batch = store.admitted_statements(
-		cursor,
-		watermark,
-		INITIAL_SYNC_SCAN_LIMIT,
-		&mut |hash, encoded, stmt| {
-			if stmt.is_expired(now) {
-				return FilterDecision::Skip;
-			}
-			if peer_data.topic_affinity.as_ref().is_some_and(|a| !a.matches_statement(stmt)) {
-				return FilterDecision::Skip;
-			}
-			// The peer supplied this statement, do not send it back.
-			if has_received_from(recently_received_statements, pending_statements_peers, hash, who)
-			{
-				return FilterDecision::Skip;
-			}
-			if accumulated_size > 0 && accumulated_size + encoded.len() > max_size {
-				return FilterDecision::Abort;
-			}
-			accumulated_size += encoded.len();
-			FilterDecision::Take
-		},
-	)?;
-	Ok((batch, accumulated_size))
+) -> sp_statement_store::Result<(AdmittedBatch, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Fetch the next chunk of statements for a peer from `hashes`, filtering in the
@@ -908,40 +908,40 @@ fn fetch_statement_chunk(
 	peer_data: &Peer,
 	hashes: &[Hash],
 	max_size: usize,
-) -> sp_statement_store::Result<(Vec<(Hash, Statement)>, usize, usize)> {
-	let now = unix_timestamp_secs();
-	let mut accumulated_size = 0;
-	let (statements, processed) =
-		store.statements_by_hashes(hashes, &mut |hash, encoded, stmt| {
-			if stmt.is_expired(now) {
-				return FilterDecision::Skip;
-			}
-			if peer_data.topic_affinity.as_ref().is_some_and(|a| !a.matches_statement(stmt)) {
-				return FilterDecision::Skip;
-			}
-			// The peer supplied this statement, do not send it back.
-			if has_received_from(recently_received_statements, pending_statements_peers, hash, who)
-			{
-				return FilterDecision::Skip;
-			}
-			if accumulated_size > 0 && accumulated_size + encoded.len() > max_size {
-				return FilterDecision::Abort;
-			}
-			accumulated_size += encoded.len();
-			FilterDecision::Take
-		})?;
-	Ok((statements, processed, accumulated_size))
+) -> sp_statement_store::Result<(Vec<(Hash, Statement)>, usize, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 async fn send_with_timeout<F>(send: F) -> SendOutcome
 where
 	F: Future<Output = Result<(), error::Error>>,
-{
-	match timeout(SEND_TIMEOUT, send).await {
-		Ok(Ok(())) => SendOutcome::Sent,
-		Ok(Err(error)) => SendOutcome::NetworkError(error),
-		Err(_elapsed) => SendOutcome::TimedOut,
-	}
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Whether the peer sent us the statement, directly or while it was queued for
@@ -952,9 +952,9 @@ fn has_received_from(
 	pending_statements_peers: &HashMap<Hash, HashSet<PeerId>>,
 	hash: &Hash,
 	who: &PeerId,
-) -> bool {
-	recently_received_statements.get(hash).is_some_and(|peers| peers.contains(who)) ||
-		pending_statements_peers.get(hash).is_some_and(|peers| peers.contains(who))
+) -> bool { unreachable!() 
+
+
 }
 
 impl Peer {
@@ -974,19 +974,19 @@ impl Peer {
 	/// Whether this peer is ready to receive statements.
 	///
 	/// Light V2 peers must set their topic affinity before receiving any statements.
-	fn can_receive(&self) -> bool {
-		!(self.is_light &&
-			self.protocol_version == PeerProtocolVersion::V2 &&
-			self.topic_affinity.is_none())
-	}
+	fn can_receive(&self) -> bool { unreachable!() 
 
-	fn kind(&self) -> &'static str {
-		if self.is_light {
-			"light"
-		} else {
-			"full"
-		}
-	}
+
+
+}
+
+	fn kind(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<N, S> StatementHandler<N, S>
@@ -1053,166 +1053,166 @@ where
 
 	/// Turns the [`StatementHandler`] into a future that should run forever and not be
 	/// interrupted.
-	pub async fn run(mut self) {
-		loop {
-			futures::select_biased! {
-				send_result = self.pending_sends.select_next_some() => {
-					self.handle_send_result(send_result);
-				},
-				_ = self.propagate_timeout.next() => {
-					self.propagate_statements().await;
-					self.shrink_pending_statements_peers();
-					self.metrics.as_ref().map(|metrics| {
-						metrics.pending_statements.set(self.pending_statements.len() as u64);
-					});
-				},
-				(hash, result) = self.pending_statements.select_next_some() => {
-					self.on_statement_submit_result(hash, result);
-				},
-				sync_event = self.sync_event_stream.next() => {
-					if let Some(sync_event) = sync_event {
-						self.handle_sync_event(sync_event);
-					} else {
-						// Syncing has seemingly closed. Closing as well.
-						return;
-					}
-				}
-				event = self.notification_service.next_event().fuse() => {
-					if let Some(event) = event {
-						self.handle_notification_event(event).await
-					} else {
-						// `Notifications` has seemingly closed. Closing as well.
-						return
-					}
-				}
-				_ = &mut self.initial_sync_timeout => {
-					self.process_initial_sync_burst();
-					self.initial_sync_timeout =
-						Box::pin(tokio::time::sleep(INITIAL_SYNC_BURST_INTERVAL).fuse());
-				},
-				_ = &mut self.pending_affinities_timeout => {
-					self.process_pending_affinities();
-					self.pending_affinities_timeout =
-						Box::pin(tokio::time::sleep(PENDING_AFFINITIES_INTERVAL).fuse());
-				},
-				_ = &mut self.sync_recovery_readd_timeout => {
-					self.try_readd_sync_recovery_peer();
-					self.sync_recovery_readd_timeout = Box::pin(pending().fuse());
-				},
-			}
+	pub async fn run(mut self) { unreachable!() 
 
-			if !self.sync.is_major_syncing() {
-				self.drain_deferred_peers();
-				self.start_sync_recovery();
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Release excess map capacity once the map is less than a quarter full.
-	fn shrink_pending_statements_peers(&mut self) {
-		const MIN_RETAINED_CAPACITY: usize = 1024;
-		let map = &mut self.pending_statements_peers;
-		if map.capacity() > MIN_RETAINED_CAPACITY && map.capacity() / 4 > map.len() {
-			map.shrink_to(MIN_RETAINED_CAPACITY);
-		}
-	}
+	fn shrink_pending_statements_peers(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Record a send attempt that never reached the peer.
-	fn record_send_failure(&self, reason: &str) {
-		self.metrics.as_ref().map(|metrics| {
-			metrics.send_failures.with_label_values(&[reason]).inc();
-		});
-	}
+	fn record_send_failure(&self, reason: &str) { unreachable!() 
+
+
+
+}
 
 	/// Record a failed send whose statements' delivery to the peer is abandoned.
-	fn record_abandoned_send(&self, reason: &str, statement_count: usize) {
-		self.record_send_failure(reason);
-		self.metrics.as_ref().map(|metrics| {
-			metrics
-				.undelivered_statements
-				.with_label_values(&[reason])
-				.inc_by(statement_count as u64);
-		});
-	}
+	fn record_abandoned_send(&self, reason: &str, statement_count: usize) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Add all peers that were deferred during major sync to the reserved set
-	fn drain_deferred_peers(&mut self) {
-		if self.deferred_peers.is_empty() {
-			return;
-		}
+	fn drain_deferred_peers(&mut self) { unreachable!() 
 
-		log::debug!(
-			target: LOG_TARGET,
-			"Major sync complete, adding {} deferred statement peers",
-			self.deferred_peers.len(),
-		);
 
-		let addrs: HashSet<multiaddr::Multiaddr> = self
-			.deferred_peers
-			.drain()
-			.map(|p| {
-				iter::once(multiaddr::Protocol::P2p(p.into())).collect::<multiaddr::Multiaddr>()
-			})
-			.collect();
 
-		if let Err(err) = self.network.add_peers_to_reserved_set(self.protocol_name.clone(), addrs)
-		{
-			log::warn!(target: LOG_TARGET, "Failed to add deferred peers: {err}");
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Pick one connected peer, remove it from the reserved set (forcing a disconnect), and
 	/// schedule it for re-adding after `SYNC_RECOVERY_READD_DELAY`. When the peer reconnects it
 	/// performs a fresh initial sync, delivering any statements that were dropped while the
 	/// `is_major_syncing` guard was active
-	fn start_sync_recovery(&mut self) {
-		if !self.dropped_statements_during_sync {
-			return;
-		}
-		self.dropped_statements_during_sync = false;
+	fn start_sync_recovery(&mut self) { unreachable!() 
 
-		if self.sync_recovery_peer.is_some() {
-			return;
-		}
 
-		let Some(&peer_id) = self.peers.keys().choose(&mut rand::thread_rng()) else {
-			return;
-		};
 
-		log::trace!(
-			target: LOG_TARGET,
-			"Major sync complete, force-reconnecting {peer_id} for statement recovery",
-		);
 
-		if let Err(err) = self.network.remove_peers_from_reserved_set(
-			self.protocol_name.clone(),
-			iter::once(peer_id).collect(),
-		) {
-			log::warn!(target: LOG_TARGET, "Failed to remove peer {peer_id} for sync recovery: {err}");
-			return;
-		}
 
-		self.sync_recovery_peer = Some(peer_id);
-		self.sync_recovery_readd_timeout =
-			Box::pin(tokio::time::sleep(SYNC_RECOVERY_READD_DELAY).fuse());
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Re-adds the sync-recovery peer to the reserved set after the backoff window has elapsed
-	fn try_readd_sync_recovery_peer(&mut self) {
-		let Some(peer_id) = self.sync_recovery_peer.take() else { return };
-		log::trace!(
-			target: LOG_TARGET,
-			"Re-adding {peer_id} to reserved set after sync recovery window",
-		);
-		let addr =
-			iter::once(multiaddr::Protocol::P2p(peer_id.into())).collect::<multiaddr::Multiaddr>();
-		if let Err(err) = self
-			.network
-			.add_peers_to_reserved_set(self.protocol_name.clone(), iter::once(addr).collect())
-		{
-			log::warn!(target: LOG_TARGET, "Failed to re-add sync recovery peer {peer_id}: {err}");
-		}
-	}
+	fn try_readd_sync_recovery_peer(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// React to peer connect/disconnect events from the sync subsystem:
 	///
@@ -1222,41 +1222,41 @@ where
 	/// - On connect otherwise: add the peer to the reserved set.
 	/// - On disconnect: remove the peer from the reserved set, or from the deferred set if it never
 	///   joined.
-	fn handle_sync_event(&mut self, event: SyncEvent) {
-		match event {
-			SyncEvent::PeerConnected { peer_id: remote, roles: _ } => {
-				if self.sync.is_major_syncing() {
-					log::trace!(
-						target: LOG_TARGET,
-						"Major sync in progress, deferring connection to {remote}",
-					);
-					self.deferred_peers.insert(remote);
-					return;
-				}
-				let addr = iter::once(multiaddr::Protocol::P2p(remote.into()))
-					.collect::<multiaddr::Multiaddr>();
-				let result = self.network.add_peers_to_reserved_set(
-					self.protocol_name.clone(),
-					iter::once(addr).collect(),
-				);
-				if let Err(err) = result {
-					log::error!(target: LOG_TARGET, "Add reserved peer failed: {}", err);
-				}
-			},
-			SyncEvent::PeerDisconnected(remote) => {
-				if self.deferred_peers.remove(&remote) {
-					return;
-				}
-				let result = self.network.remove_peers_from_reserved_set(
-					self.protocol_name.clone(),
-					iter::once(remote).collect(),
-				);
-				if let Err(err) = result {
-					log::error!(target: LOG_TARGET, "Failed to remove reserved peer: {err}");
-				}
-			},
-		}
-	}
+	fn handle_sync_event(&mut self, event: SyncEvent) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Dispatch a notification-protocol event for the statement protocol:
 	///
@@ -1267,168 +1267,168 @@ where
 	///   advertisement.
 	/// - Rate-limits affinity advertisements (reporting `rep::BAD_MESSAGE` on abuse); otherwise
 	///   stores the filter as pending until applied by the main loop.
-	async fn handle_notification_event(&mut self, event: NotificationEvent) {
-		match event {
-			NotificationEvent::ValidateInboundSubstream { peer, handshake, result_tx, .. } => {
-				// Only accept peers whose role can be determined
-				let result = self
-					.network
-					.peer_role(peer, handshake)
-					.map_or(ValidationResult::Reject, |_| ValidationResult::Accept);
-				let _ = result_tx.send(result);
-			},
-			NotificationEvent::NotificationStreamOpened {
-				peer,
-				negotiated_fallback,
-				handshake,
-				..
-			} => {
-				// If negotiated_fallback is Some, the peer connected on a fallback protocol
-				// (v1). If None, the peer connected on the main protocol (v2).
-				let protocol_version = if negotiated_fallback.is_some() {
-					PeerProtocolVersion::V1
-				} else {
-					PeerProtocolVersion::V2
-				};
-				let Some(peer_role) = self.network.peer_role(peer, handshake) else {
-					log::debug!(
-						target: LOG_TARGET,
-						"Peer {peer} connected but role could not be determined, ignoring"
-					);
-					return;
-				};
-				let is_light = peer_role.is_light();
-				log::debug!(
-					target: LOG_TARGET,
-					"Peer {peer} connected with statement protocol {protocol_version:?}, role={peer_role:?}"
-				);
-				let _was_in = self.peers.insert(
-					peer,
-					Peer {
-						rate_limiter: PeerRateLimiter::new(
-							self.statements_per_second,
-							NonZeroU32::new(
-								self.statements_per_second.get() *
-									config::STATEMENTS_BURST_COEFFICIENT,
-							)
-							.expect("burst capacity is nonzero"),
-						),
-						protocol_version,
-						topic_affinity: None,
-						is_light,
-						pending_topic_affinity: None,
-						sync_watermark: 0,
-					},
-				);
-				debug_assert!(_was_in.is_none());
+	async fn handle_notification_event(&mut self, event: NotificationEvent) { unreachable!() 
 
-				self.metrics.as_ref().map(|metrics| {
-					if let Some(peer) = self.peers.get(&peer) {
-						metrics.peers_connected.with_label_values(&[peer.kind()]).inc();
-					}
-				});
 
-				// Light V2 peers must set topic affinity before receiving statements.
-				// All other peers get initial sync immediately.
-				if self.peers.get(&peer).map_or(false, |p| p.can_receive()) {
-					self.schedule_initial_sync_for_peer(peer);
-				}
-			},
-			NotificationEvent::NotificationStreamClosed { peer } => {
-				let removed_peer = self.peers.remove(&peer);
-				debug_assert!(removed_peer.is_some());
 
-				if let Some(removed_peer) = removed_peer {
-					self.metrics.as_ref().map(|metrics| {
-						metrics.peers_connected.with_label_values(&[removed_peer.kind()]).dec();
-					});
-				}
 
-				if let Some(pending) = self.pending_initial_syncs.remove(&peer) {
-					self.record_initial_sync_completion(
-						sync_outcome::ABANDONED,
-						pending.started_at,
-					);
-				}
-				self.initial_sync_peer_queue.retain(|p| *p != peer);
-				self.propagation_outboxes.remove(&peer);
-				self.in_flight_chunks.remove(&peer);
-			},
-			NotificationEvent::NotificationReceived { peer, notification } => {
-				let bytes_received = notification.len() as u64;
-				self.metrics.as_ref().map(|metrics| {
-					metrics.bytes_received_total.inc_by(bytes_received);
-				});
 
-				// Accept statements only when node is not major syncing
-				if self.sync.is_major_syncing() {
-					log::trace!(
-						target: LOG_TARGET,
-						"{peer}: Ignoring statements while major syncing or offline"
-					);
-					self.dropped_statements_during_sync = true;
-					return;
-				}
 
-				let Some(peer_data) = self.peers.get(&peer) else {
-					log::error!(target: LOG_TARGET, "Received notification from unknown peer {peer}");
-					return;
-				};
 
-				match peer_data.protocol_version {
-					PeerProtocolVersion::V1 => {
-						// V1 peers send raw Vec<Statement>.
-						if let Ok(statements) =
-							<StatementBatch as Decode>::decode(&mut notification.as_ref())
-						{
-							self.on_statements(peer, statements.into_inner());
-						} else {
-							log::debug!(
-								target: LOG_TARGET,
-								"Failed to decode v1 statement list from {peer}"
-							);
-							self.network.report_peer(peer, rep::BAD_MESSAGE);
-						}
-					},
-					PeerProtocolVersion::V2 => {
-						// V2 peers send StatementMessage enum.
-						if let Ok(message) = StatementMessage::decode(&mut notification.as_ref()) {
-							match message {
-								StatementMessage::Statements(statements) => {
-									self.on_statements(peer, statements.into_inner())
-								},
-								StatementMessage::ExplicitTopicAffinity(filter) => {
-									if let Some(peer_data) = self.peers.get_mut(&peer) {
-										if peer_data.rate_limiter.is_flooding(1) {
-											log::debug!(
-												target: LOG_TARGET,
-												"Rate-limiting ExplicitTopicAffinity from {peer}"
-											);
-											self.network.report_peer(peer, rep::BAD_MESSAGE);
-										} else {
-											log::debug!(
-												target: LOG_TARGET,
-												"Received topic affinity filter from {peer}"
-											);
-											// Defer both the affinity update and sync scheduling
-											// to the main loop tick.
-											peer_data.pending_topic_affinity = Some(filter);
-										}
-									}
-								},
-							}
-						} else {
-							log::debug!(
-								target: LOG_TARGET,
-								"Failed to decode v2 statement message from {peer}"
-							);
-							self.network.report_peer(peer, rep::BAD_MESSAGE);
-						}
-					},
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Handle a batch of statements received from a peer.
 	///
@@ -1441,126 +1441,126 @@ where
 	/// - Drops the remaining statements in the batch if the queue is full
 	///   (`MAX_PENDING_STATEMENTS`).
 	#[cfg_attr(not(any(test, feature = "test-helpers")), doc(hidden))]
-	pub fn on_statements(&mut self, who: PeerId, statements: Statements) {
-		log::trace!(target: LOG_TARGET, "Received {} statements from {}", statements.len(), who);
+	pub fn on_statements(&mut self, who: PeerId, statements: Statements) { unreachable!() 
 
-		self.metrics.as_ref().map(|metrics| {
-			metrics.statements_received.inc_by(statements.len() as u64);
-		});
 
-		if let Some(ref mut peer) = self.peers.get_mut(&who) {
-			if peer.rate_limiter.is_flooding(statements.len()) {
-				log::warn!(
-					target: LOG_TARGET,
-					"Peer {} exceeded statement rate limit ({} statements/sec). Disconnecting.",
-					who,
-					self.statements_per_second
-				);
 
-				self.network.report_peer(who, rep::STATEMENT_FLOODING);
 
-				// Initiate peer state cleanup in the `NotificationStreamClosed` handler
-				self.network.disconnect_peer(who, self.protocol_name.clone());
 
-				if let Some(ref metrics) = self.metrics {
-					metrics.statement_flooding_detected.inc();
-				}
 
-				return;
-			}
 
-			let mut statements_left = statements.len() as u64;
-			for s in statements {
-				if self.pending_statements.len() > MAX_PENDING_STATEMENTS {
-					log::debug!(
-						target: LOG_TARGET,
-						"Ignoring {} statements that exceed `MAX_PENDING_STATEMENTS`({}) limit",
-						statements_left,
-						MAX_PENDING_STATEMENTS,
-					);
-					self.metrics.as_ref().map(|metrics| {
-						metrics.ignored_statements.inc_by(statements_left);
-					});
-					break;
-				}
 
-				let hash = s.hash();
 
-				if self.statement_store.has_statement(&hash) {
-					self.metrics.as_ref().map(|metrics| {
-						metrics.known_statements_received.inc();
-					});
 
-					// If the statement still awaits its propagation pass, record the
-					// peer so the pass does not send it back. Only join an existing
-					// entry, or replays would grow the map without bound. Peers that
-					// sent a not yet imported statement are tracked in
-					// `pending_statements_peers` and move here on import.
-					if let Some(peers) = self.recently_received_statements.get_mut(&hash) {
-						peers.insert(who);
-					}
 
-					// The store can already hold the statement while its validation
-					// completion still awaits processing by the event loop. Join the
-					// pending entry so the peer moves to `recently_received_statements`
-					// on import, exactly as if the message had arrived before the
-					// store insert.
-					if let Some(peers) = self.pending_statements_peers.get_mut(&hash) {
-						if peers.insert(who) {
-							self.network.report_peer(who, rep::ANY_STATEMENT);
-						} else {
-							log::trace!(
-								target: LOG_TARGET,
-								"Already received the statement from the same peer {who}.",
-							);
-							self.network.report_peer(who, rep::DUPLICATE_STATEMENT);
-						}
-					}
-					continue;
-				}
 
-				self.network.report_peer(who, rep::ANY_STATEMENT);
 
-				match self.pending_statements_peers.entry(hash) {
-					Entry::Vacant(entry) => {
-						let (completion_sender, completion_receiver) = oneshot::channel();
-						match self.queue_sender.try_send((s, completion_sender)) {
-							Ok(()) => {
-								self.pending_statements.push(
-									async move {
-										let res = completion_receiver.await;
-										(hash, res.ok())
-									}
-									.boxed(),
-								);
-								entry.insert(HashSet::from_iter([who]));
-							},
-							Err(async_channel::TrySendError::Full(_)) => {
-								log::debug!(
-									target: LOG_TARGET,
-									"Dropped statement because validation channel is full",
-								);
-							},
-							Err(async_channel::TrySendError::Closed(_)) => {
-								log::trace!(
-									target: LOG_TARGET,
-									"Dropped statement because validation channel is closed",
-								);
-							},
-						}
-					},
-					Entry::Occupied(mut entry) => {
-						if !entry.get_mut().insert(who) {
-							// Already received this from the same peer.
-							self.network.report_peer(who, rep::DUPLICATE_STATEMENT);
-						}
-					},
-				}
 
-				statements_left -= 1;
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Adjust the sending peer's reputation based on the outcome of importing a statement it sent.
 	///
@@ -1576,328 +1576,328 @@ where
 	///   failed validation.
 	/// - `KnownExpired`, `Rejected`, `InternalError` → no follow-up change, so the peer keeps the
 	///   initial `rep::ANY_STATEMENT` charge.
-	fn on_handle_statement_import(&mut self, who: PeerId, import: &SubmitResult) {
-		match import {
-			SubmitResult::New => self.network.report_peer(who, rep::GOOD_STATEMENT),
-			SubmitResult::Known => self.network.report_peer(who, rep::ANY_STATEMENT_REFUND),
-			SubmitResult::KnownExpired => {},
-			SubmitResult::Rejected(_) => {},
-			SubmitResult::Invalid(_) => self.network.report_peer(who, rep::INVALID_STATEMENT),
-			SubmitResult::InternalError(_) => {},
-		}
-	}
+	fn on_handle_statement_import(&mut self, who: PeerId, import: &SubmitResult) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Handle a completed validation task. Adjusts the reputation of every peer
 	/// that sent us the statement and, if the statement awaits propagation,
 	/// records those peers so it is not sent back to them.
-	fn on_statement_submit_result(&mut self, hash: Hash, result: Option<SubmitResult>) {
-		if let Some(peers) = self.pending_statements_peers.remove(&hash) {
-			if let Some(result) = result {
-				for peer in &peers {
-					self.on_handle_statement_import(*peer, &result);
-				}
-				// `New` and `Known` mean the statement awaits the next propagation
-				// pass. Remember who sent it so the pass does not send it back.
-				if matches!(result, SubmitResult::New | SubmitResult::Known) {
-					self.recently_received_statements.entry(hash).or_default().extend(peers);
-				}
-			}
-		} else {
-			log::warn!(target: LOG_TARGET, "Inconsistent state, no peers for pending statement!");
-		}
-	}
+	fn on_statement_submit_result(&mut self, hash: Hash, result: Option<SubmitResult>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Queue the given `statements` for propagation to the given `peer`.
 	///
 	/// Internally filters out statements the peer sent to us.
 	/// For v2 peers with a topic affinity filter, also filters by topic match.
 	/// Surviving hashes are appended to the peer's outbox.
-	fn queue_statements_for_peer(&mut self, who: &PeerId, statements: &[(u64, Hash, Statement)]) {
-		let Self {
-			peers,
-			propagation_outboxes,
-			recently_received_statements,
-			pending_statements_peers,
-			..
-		} = self;
-		let Some(peer) = peers.get(who) else {
-			return;
-		};
+	fn queue_statements_for_peer(&mut self, who: &PeerId, statements: &[(u64, Hash, Statement)]) { unreachable!() 
 
-		if !peer.can_receive() {
-			return;
-		}
 
-		let to_send = statements.iter().filter_map(|(seq, hash, stmt)| {
-			if *seq < peer.sync_watermark {
-				return None;
-			}
-			// The peer supplied this statement, do not send it back.
-			if has_received_from(recently_received_statements, pending_statements_peers, hash, who)
-			{
-				return None;
-			}
-			// For v2 peers with topic affinity, filter by topic match.
-			if peer.topic_affinity.as_ref().is_some_and(|a| !a.matches_statement(stmt)) {
-				return None;
-			}
-			Some(*hash)
-		});
 
-		let outbox = propagation_outboxes.entry(*who).or_default();
-		let mut queued = 0;
-		let mut overflow = 0;
-		for hash in to_send {
-			// The freshest statements are the ones still worth delivering, so an
-			// overflowing outbox drops from the front.
-			if outbox.len() == MAX_PROPAGATION_OUTBOX_LEN {
-				outbox.pop_front();
-				overflow += 1;
-			}
-			outbox.push_back(hash);
-			queued += 1;
-		}
 
-		log::trace!(target: LOG_TARGET, "We have {queued} statements that the peer doesn't know about");
 
-		if overflow > 0 {
-			self.record_abandoned_send(send_failure::OUTBOX_FULL, overflow);
-		}
-		self.try_send_next_chunk(*who);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Send the next propagation chunk to `who` if its send slot is free.
 	///
 	/// Statements are fetched, filtered and encoded only when a chunk actually goes out, so a
 	/// slow peer holds one encoded chunk, not its whole backlog. Hashes whose statements left
 	/// the store since they were queued are dropped.
-	fn try_send_next_chunk(&mut self, who: PeerId) {
-		if self.in_flight_chunks.contains_key(&who) {
-			return;
-		}
+	fn try_send_next_chunk(&mut self, who: PeerId) { unreachable!() 
 
-		loop {
-			let Some(outbox) = self.propagation_outboxes.get(&who) else {
-				return;
-			};
-			if outbox.is_empty() {
-				self.propagation_outboxes.remove(&who);
-				return;
-			}
-			let Some(peer_data) = self.peers.get(&who) else {
-				self.propagation_outboxes.remove(&who);
-				return;
-			};
-			// Admission is checked before fetching, so a saturated budget leaves the
-			// outbox untouched.
-			if self.send_in_flight_bytes() >= self.propagation_send_budget() {
-				// A peer parks once per saturation, not once per tick, so a budget that
-				// stays full does not grow the deque without bound.
-				if !self.parked_propagations.contains(&who) {
-					self.parked_propagations.push_back(who);
-				}
-				return;
-			}
-			let peer_version = peer_data.protocol_version;
-			let max_size = max_statement_payload_size(peer_version.envelope_overhead());
-			let Some(outbox) = self.propagation_outboxes.get_mut(&who) else {
-				return;
-			};
-			let (statements, processed, accumulated_size) = match fetch_statement_chunk(
-				&*self.statement_store,
-				&self.recently_received_statements,
-				&self.pending_statements_peers,
-				&who,
-				peer_data,
-				outbox.make_contiguous(),
-				max_size,
-			) {
-				Ok(result) => result,
-				Err(e) => {
-					// A store read error says nothing about the queued hashes, so the outbox
-					// is kept and the peer parked: the fetch is retried when a completed send
-					// or a propagation tick next refills parked peers.
-					log::warn!(
-						target: LOG_TARGET,
-						"Failed to fetch statements for propagation to {who}, retaining {} queued hashes: {e:?}",
-						outbox.len(),
-					);
-					if !self.parked_propagations.contains(&who) {
-						self.parked_propagations.push_back(who);
-					}
-					return;
-				},
-			};
 
-			debug_assert!(
-				processed > 0,
-				"a fetch from a non-empty outbox consumes at least one hash"
-			);
-			if processed == 0 {
-				return;
-			}
 
-			// Consume the fetched hashes before the oversized check, otherwise the oversized
-			// statement would be fetched again on the next iteration.
-			outbox.drain(..processed);
 
-			if accumulated_size > max_size {
-				log::warn!(target: LOG_TARGET, "Statement too large, skipping");
-				self.metrics.as_ref().map(|metrics| {
-					metrics.skipped_oversized_statements.inc();
-				});
-				continue;
-			}
 
-			if statements.is_empty() {
-				// Everything fetched was filtered out or pruned, but the remaining hashes
-				// may still yield a chunk.
-				continue;
-			}
 
-			let statement_count = statements.len();
-			let send_stmts: Vec<_> = statements.iter().map(|(_, stmt)| stmt).collect();
-			let encoded = match peer_version {
-				PeerProtocolVersion::V1 => send_stmts.encode(),
-				PeerProtocolVersion::V2 => StatementMessage::encode_statement_refs(&send_stmts),
-			};
-			let bytes_sent = encoded.len() as u64;
-			let Some(message_sink) = self.notification_service.message_sink(&who) else {
-				let abandoned = statement_count +
-					self.propagation_outboxes.get(&who).map_or(0, |outbox| outbox.len());
-				log::debug!(
-					target: LOG_TARGET,
-					"Failed to get message sink for peer {who}, abandoning {abandoned} statements ({bytes_sent} bytes in the current chunk)",
-				);
-				self.record_abandoned_send(send_failure::NO_SINK, abandoned);
-				self.propagation_outboxes.remove(&who);
-				return;
-			};
-			let chunk_id = self.occupy_send_slot(who);
-			let in_flight = self.propagation_in_flight_bytes.saturating_add(bytes_sent);
-			self.set_propagation_in_flight_bytes(in_flight);
-			let sent_latency =
-				self.metrics.as_ref().map(|metrics| metrics.sent_latency_seconds.clone());
-			self.pending_sends.push(Box::pin(async move {
-				let sent_latency_timer = sent_latency.map(|metric| metric.start_timer());
-				let result = send_with_timeout(message_sink.send_async_notification(encoded)).await;
-				drop(sent_latency_timer);
-				PendingSendResult {
-					peer: who,
-					statement_count,
-					bytes_sent,
-					result,
-					kind: SendKind::Propagation,
-					chunk_id,
-				}
-			}));
-			return;
-		}
-	}
 
-	fn handle_send_result(&mut self, send_result: PendingSendResult) {
-		let peer = send_result.peer;
-		let slot_freed = self.process_send_result(send_result);
-		self.fill_parked_propagations();
-		if slot_freed {
-			self.try_send_next_chunk(peer);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn handle_send_result(&mut self, send_result: PendingSendResult) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns whether the result freed the peer's send slot.
-	fn process_send_result(&mut self, send_result: PendingSendResult) -> bool {
-		let PendingSendResult { peer, statement_count, bytes_sent, result, kind, chunk_id } =
-			send_result;
+	fn process_send_result(&mut self, send_result: PendingSendResult) -> bool { unreachable!() 
 
-		let kind_label = kind.label();
-		match kind {
-			SendKind::Propagation => {
-				debug_assert!(
-					self.propagation_in_flight_bytes >= bytes_sent,
-					"propagation in-flight byte counter underflow"
-				);
-				let in_flight = self.propagation_in_flight_bytes.saturating_sub(bytes_sent);
-				self.set_propagation_in_flight_bytes(in_flight);
-			},
-			SendKind::InitialSync { .. } => {
-				debug_assert!(
-					self.initial_sync_in_flight_bytes >= bytes_sent,
-					"initial-sync in-flight byte counter underflow"
-				);
-				let in_flight = self.initial_sync_in_flight_bytes.saturating_sub(bytes_sent);
-				self.set_initial_sync_in_flight_bytes(in_flight);
-			},
-		}
 
-		let failure = match result {
-			SendOutcome::Sent => {
-				log::trace!(target: LOG_TARGET, "Sent {} statements to {}", statement_count, peer);
-				self.metrics.as_ref().map(|metrics| {
-					metrics.propagated_statements.inc_by(statement_count as u64);
-					metrics.bytes_sent_total.inc_by(bytes_sent);
-					metrics
-						.propagated_statements_chunks
-						.with_label_values(&[kind_label])
-						.observe(statement_count as f64);
-				});
-				None
-			},
-			SendOutcome::NetworkError(error) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Failed to send {statement_count} statements ({bytes_sent} bytes) to {peer}: {error}",
-				);
-				Some(send_failure::NETWORK)
-			},
-			SendOutcome::TimedOut => {
-				log::warn!(
-					target: LOG_TARGET,
-					"Send of {statement_count} statements ({bytes_sent} bytes) to {peer} timed out after {SEND_TIMEOUT:?}",
-				);
-				Some(send_failure::TIMEOUT)
-			},
-		};
 
-		if let Some(reason) = failure {
-			match kind {
-				SendKind::Propagation => self.record_abandoned_send(reason, statement_count),
-				SendKind::InitialSync { .. } => self.record_send_failure(reason),
-			}
-		}
 
-		// A send future is not cancelled on disconnect, so its result can outlive the
-		// connection. Only the result of the chunk still occupying the slot frees it.
-		let slot_freed = self.in_flight_chunks.get(&peer) == Some(&chunk_id);
-		if slot_freed {
-			self.in_flight_chunks.remove(&peer);
-		}
 
-		let SendKind::InitialSync { sync_id, next_cursor } = kind else { return slot_freed };
 
-		// A peer that reconnects inside the send timeout loses its sync on disconnect and gets a
-		// fresh one under the same `PeerId`; a stale result would advance or abort the wrong sync.
-		if self.pending_initial_syncs.get(&peer).map(|pending| pending.sync_id) != Some(sync_id) {
-			return slot_freed;
-		}
 
-		if failure.is_some() {
-			// The cursor still points at the unconfirmed chunk, so a later burst resends it.
-			self.initial_sync_peer_queue.push_back(peer);
-			return slot_freed;
-		}
 
-		if let Some(pending) = self.pending_initial_syncs.get_mut(&peer) {
-			pending.cursor = next_cursor;
-		}
-		self.metrics.as_ref().map(|metrics| {
-			metrics.initial_sync_statements_sent.inc_by(statement_count as u64);
-		});
-		// Reached only for the live sync, which is out of the queue for as long as its chunk is
-		// in flight; a superseded sync's chunk can still be in flight under the same `PeerId`, so
-		// the bound is one chunk per sync, not per peer.
-		self.initial_sync_peer_queue.push_back(peer);
-		slot_freed
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	async fn flush_pending_sends(&mut self) {
@@ -1906,130 +1906,130 @@ where
 		}
 	}
 
-	fn do_propagate_statements(&mut self, statements: &[(u64, Hash, Statement)]) {
-		log::debug!(target: LOG_TARGET, "Propagating {} statements for {} peers", statements.len(), self.peers.len());
-		let peers: Vec<_> = self.peers.keys().copied().collect();
-		for who in peers {
-			log::trace!(target: LOG_TARGET, "Start propagating statements for {}", who);
-			self.queue_statements_for_peer(&who, statements);
-		}
-		log::trace!(target: LOG_TARGET, "Statements queued for propagation to all peers");
-	}
+	fn do_propagate_statements(&mut self, statements: &[(u64, Hash, Statement)]) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Call when we must propagate ready statements to peers.
-	async fn propagate_statements(&mut self) {
-		// Send out statements only when node is not major syncing
-		if self.sync.is_major_syncing() {
-			return;
-		}
+	async fn propagate_statements(&mut self) { unreachable!() 
 
-		// A peer parked by a failed store fetch has no completed send to unpark it, so
-		// parked peers are also refilled on the tick.
-		self.fill_parked_propagations();
 
-		let Ok(statements) = self.statement_store.take_recent_statements() else { return };
-		if !statements.is_empty() {
-			self.do_propagate_statements(&statements);
-		}
-		// Every entry here belongs to an already drained statement, so it is done
-		// propagating. Statements imported after the drain get their entries only
-		// after this clear, when the event loop processes their submit results.
-		self.recently_received_statements.clear();
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Schedule an initial sync for a peer, sending all known statements.
 	///
 	/// This is called both when a new peer connects and when a peer's topic
 	/// affinity changes (so that newly-matching statements get sent).
 	/// If the peer already has a pending initial sync, it is replaced.
-	fn schedule_initial_sync_for_peer(&mut self, peer: PeerId) {
-		// A peer absent from the map has no entry to mirror the sync's watermark into.
-		if !self.peers.contains_key(&peer) {
-			return;
-		}
-		// The watermark is read before the existing sync is touched, so a store error
-		// leaves an in-progress sync running instead of destroying it with no successor.
-		let watermark = match self.statement_store.admission_watermark() {
-			Ok(watermark) => watermark,
-			Err(e) => {
-				log::warn!(
-					target: LOG_TARGET,
-					"Failed to read the admission watermark, skipping initial sync for {peer}: {e:?}",
-				);
-				return;
-			},
-		};
-		let sync_id = self.next_initial_sync_id;
-		self.next_initial_sync_id = self.next_initial_sync_id.saturating_add(1);
-		if let Some(pending) = self.pending_initial_syncs.remove(&peer) {
-			self.record_initial_sync_completion(sync_outcome::ABANDONED, pending.started_at);
-			self.initial_sync_peer_queue.retain(|p| *p != peer);
-		}
-		if watermark > 0 {
-			if let Some(peer_data) = self.peers.get_mut(&peer) {
-				peer_data.sync_watermark = peer_data.sync_watermark.max(watermark);
-			}
-			// Hashes queued for propagation before this scheduling sit below the new
-			// watermark, so the cursor already covers them; dropping the outbox keeps
-			// them from arriving twice.
-			self.propagation_outboxes.remove(&peer);
-			self.pending_initial_syncs.insert(
-				peer,
-				PendingInitialSync { cursor: 0, watermark, started_at: Instant::now(), sync_id },
-			);
-			self.initial_sync_peer_queue.push_back(peer);
-			self.metrics.as_ref().map(|metrics| {
-				metrics.initial_sync_peers_active.inc();
-			});
-		}
-	}
+	fn schedule_initial_sync_for_peer(&mut self, peer: PeerId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process pending topic affinity changes for peers that have no active initial sync.
 	///
 	/// When a peer sends `ExplicitTopicAffinity`, we defer the expensive
 	/// `schedule_initial_sync_for_peer` call. This method applies the pending affinity
 	/// and schedules the sync once the peer's current sync (if any) has completed.
-	fn process_pending_affinities(&mut self) {
-		let ready_peers: Vec<PeerId> = self
-			.peers
-			.iter()
-			.filter(|(peer_id, peer_data)| {
-				peer_data.pending_topic_affinity.is_some() &&
-					!self.pending_initial_syncs.contains_key(peer_id)
-			})
-			.map(|(peer_id, _)| *peer_id)
-			.collect();
+	fn process_pending_affinities(&mut self) { unreachable!() 
 
-		for peer_id in ready_peers {
-			if let Some(peer_data) = self.peers.get_mut(&peer_id) {
-				peer_data.topic_affinity = peer_data.pending_topic_affinity.take();
-			}
-			self.schedule_initial_sync_for_peer(peer_id);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Set the in-flight initial-sync byte counter.
-	fn set_initial_sync_in_flight_bytes(&mut self, bytes: u64) {
-		self.initial_sync_in_flight_bytes = bytes;
-		self.metrics
-			.as_ref()
-			.map(|metrics| metrics.initial_sync_in_flight_bytes.set(bytes));
-	}
+	fn set_initial_sync_in_flight_bytes(&mut self, bytes: u64) { unreachable!() 
+
+
+
+
+}
 
 	/// Set the in-flight propagation byte counter.
-	fn set_propagation_in_flight_bytes(&mut self, bytes: u64) {
-		self.propagation_in_flight_bytes = bytes;
-		self.metrics
-			.as_ref()
-			.map(|metrics| metrics.propagation_in_flight_bytes.set(bytes));
-	}
+	fn set_propagation_in_flight_bytes(&mut self, bytes: u64) { unreachable!() 
+
+
+
+
+}
 
 	/// Total encoded bytes in flight across initial-sync and propagation chunks,
 	/// held against the shared [`MAX_SEND_IN_FLIGHT_BYTES`] budget.
-	fn send_in_flight_bytes(&self) -> u64 {
-		self.initial_sync_in_flight_bytes
-			.saturating_add(self.propagation_in_flight_bytes)
-	}
+	fn send_in_flight_bytes(&self) -> u64 { unreachable!() 
+
+
+}
 
 	/// Byte budget available to propagation sends.
 	///
@@ -2037,13 +2037,13 @@ where
 	/// propagation reclaims freed budget synchronously on every completed send, while sync
 	/// bursts only check on a timer, so without the reserve enough parked propagations
 	/// starve initial sync indefinitely.
-	fn propagation_send_budget(&self) -> u64 {
-		if self.pending_initial_syncs.is_empty() {
-			MAX_SEND_IN_FLIGHT_BYTES
-		} else {
-			MAX_SEND_IN_FLIGHT_BYTES - INITIAL_SYNC_RESERVED_BYTES
-		}
-	}
+	fn propagation_send_budget(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
 	/// Refill parked peers' send slots while the in-flight byte budget allows.
 	///
@@ -2051,173 +2051,173 @@ where
 	/// remaining peers keep their position for the next completed send. Each peer gets one
 	/// attempt per pass: a peer whose store fetch fails parks itself again, and an unbounded
 	/// loop would spin on it.
-	fn fill_parked_propagations(&mut self) {
-		for _ in 0..self.parked_propagations.len() {
-			if self.send_in_flight_bytes() >= self.propagation_send_budget() {
-				return;
-			}
-			let Some(peer) = self.parked_propagations.pop_front() else { return };
-			self.try_send_next_chunk(peer);
-		}
-	}
+	fn fill_parked_propagations(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Occupy the peer's send slot with a fresh chunk id and return the id.
-	fn occupy_send_slot(&mut self, peer: PeerId) -> u64 {
-		let chunk_id = self.next_chunk_id;
-		self.next_chunk_id = self.next_chunk_id.saturating_add(1);
-		self.in_flight_chunks.insert(peer, chunk_id);
-		chunk_id
-	}
+	fn occupy_send_slot(&mut self, peer: PeerId) -> u64 { unreachable!() 
+
+
+
+
+}
 
 	/// Record initial sync completion metrics for a peer being removed.
-	fn record_initial_sync_completion(&self, outcome: &str, started_at: Instant) {
-		self.metrics.as_ref().map(|metrics| {
-			metrics.initial_sync_peers_active.dec();
-			metrics
-				.initial_sync_duration_seconds
-				.with_label_values(&[outcome])
-				.observe(started_at.elapsed().as_secs_f64());
-		});
-	}
+	fn record_initial_sync_completion(&self, outcome: &str, started_at: Instant) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Process one batch of initial sync for the next peer in the queue (round-robin).
-	fn process_initial_sync_burst(&mut self) {
-		if self.sync.is_major_syncing() {
-			return;
-		}
+	fn process_initial_sync_burst(&mut self) { unreachable!() 
 
-		if self.send_in_flight_bytes() >= MAX_SEND_IN_FLIGHT_BYTES {
-			log::debug!(
-				target: LOG_TARGET,
-				"Skipping initial sync burst, {} bytes still in flight",
-				self.send_in_flight_bytes(),
-			);
-			return;
-		}
 
-		// A peer whose send slot is busy keeps its turn for a later burst, so one slow peer
-		// does not stall every other pending sync.
-		let Some(pos) = self
-			.initial_sync_peer_queue
-			.iter()
-			.position(|peer| !self.in_flight_chunks.contains_key(peer))
-		else {
-			return;
-		};
-		self.initial_sync_peer_queue.rotate_left(pos);
-		let Some(peer_id) = self.initial_sync_peer_queue.pop_front() else {
-			return;
-		};
 
-		let Entry::Occupied(mut entry) = self.pending_initial_syncs.entry(peer_id) else {
-			return;
-		};
-		let sync_id = entry.get().sync_id;
 
-		self.metrics.as_ref().map(|metrics| {
-			metrics.initial_sync_bursts_total.inc();
-		});
 
-		if entry.get().cursor >= entry.get().watermark {
-			let started_at = entry.get().started_at;
-			entry.remove();
-			self.record_initial_sync_completion(sync_outcome::COMPLETED, started_at);
-			return;
-		}
 
-		// Fetch statements up to max_statement_payload_size, filtering directly in the
-		// callback (see `fetch_admitted_chunk`).
-		let Some(peer_data) = self.peers.get(&peer_id) else {
-			log::error!(target: LOG_TARGET, "Peer {peer_id} has pending initial sync but is not in peers map");
-			let pending = entry.remove();
-			self.record_initial_sync_completion(sync_outcome::ABANDONED, pending.started_at);
-			return;
-		};
-		let peer_version = peer_data.protocol_version;
-		let envelope_overhead = peer_version.envelope_overhead();
-		let max_size = max_statement_payload_size(envelope_overhead);
-		let (batch, accumulated_size) = match fetch_admitted_chunk(
-			&*self.statement_store,
-			&self.recently_received_statements,
-			&self.pending_statements_peers,
-			&peer_id,
-			peer_data,
-			entry.get().cursor,
-			entry.get().watermark,
-			max_size,
-		) {
-			Ok(r) => r,
-			Err(e) => {
-				// A store read error says nothing about the journal, and the cursor is
-				// retained, so the sync resumes from the same position on a later burst.
-				log::warn!(
-					target: LOG_TARGET,
-					"Failed to fetch statements for initial sync of {peer_id}, will retry: {e:?}",
-				);
-				self.initial_sync_peer_queue.push_back(peer_id);
-				return;
-			},
-		};
 
-		// A failed send must resend the same admissions, so the cursor advances only when a
-		// send is confirmed; chunks that queue no send advance it here.
-		if accumulated_size > max_size {
-			log::warn!(target: LOG_TARGET, "Statement too large, skipping");
-			self.metrics.as_ref().map(|metrics| {
-				metrics.skipped_oversized_statements.inc();
-			});
-			entry.get_mut().cursor = batch.cursor;
-			self.initial_sync_peer_queue.push_back(peer_id);
-			return;
-		}
 
-		if batch.statements.is_empty() {
-			// Nothing was queued, so no result will arrive for this peer. Put it back and let the
-			// next burst either send the remainder or observe that the sync is done.
-			entry.get_mut().cursor = batch.cursor;
-			self.initial_sync_peer_queue.push_back(peer_id);
-			return;
-		}
 
-		let next_cursor = batch.cursor;
 
-		let statement_count = batch.statements.len();
-		let send_stmts: Vec<_> = batch.statements.iter().map(|(_, stmt)| stmt).collect();
-		let encoded = match peer_version {
-			PeerProtocolVersion::V1 => send_stmts.encode(),
-			PeerProtocolVersion::V2 => StatementMessage::encode_statement_refs(&send_stmts),
-		};
-		let bytes_to_send = encoded.len() as u64;
-		let Some(message_sink) = self.notification_service.message_sink(&peer_id) else {
-			// A missing sink usually means the peer is disconnecting, which removes the sync;
-			// until then the retained cursor lets a later burst retry.
-			log::debug!(
-				target: LOG_TARGET,
-				"Failed to get message sink for peer {peer_id}, its initial sync will retry",
-			);
-			self.record_send_failure(send_failure::NO_SINK);
-			self.initial_sync_peer_queue.push_back(peer_id);
-			return;
-		};
-		let sent_latency =
-			self.metrics.as_ref().map(|metrics| metrics.sent_latency_seconds.clone());
-		let in_flight = self.initial_sync_in_flight_bytes.saturating_add(bytes_to_send);
-		self.set_initial_sync_in_flight_bytes(in_flight);
-		let chunk_id = self.occupy_send_slot(peer_id);
-		self.pending_sends.push(Box::pin(async move {
-			let sent_latency_timer = sent_latency.map(|metric| metric.start_timer());
-			let result = send_with_timeout(message_sink.send_async_notification(encoded)).await;
-			drop(sent_latency_timer);
-			PendingSendResult {
-				peer: peer_id,
-				statement_count,
-				bytes_sent: bytes_to_send,
-				result,
-				kind: SendKind::InitialSync { sync_id, next_cursor },
-				chunk_id,
-			}
-		}));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

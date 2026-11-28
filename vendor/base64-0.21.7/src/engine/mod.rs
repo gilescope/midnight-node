@@ -198,31 +198,31 @@ pub trait Engine: Send + Sync {
         &self,
         input: T,
         output_buf: &mut [u8],
-    ) -> Result<usize, EncodeSliceError> {
-        fn inner<E>(
-            engine: &E,
-            input_bytes: &[u8],
-            output_buf: &mut [u8],
-        ) -> Result<usize, EncodeSliceError>
-        where
-            E: Engine + ?Sized,
-        {
-            let encoded_size = encoded_len(input_bytes.len(), engine.config().encode_padding())
-                .expect("usize overflow when calculating buffer size");
+    ) -> Result<usize, EncodeSliceError> { unreachable!() 
 
-            if output_buf.len() < encoded_size {
-                return Err(EncodeSliceError::OutputSliceTooSmall);
-            }
 
-            let b64_output = &mut output_buf[0..encoded_size];
 
-            encode_with_padding(input_bytes, b64_output, engine, encoded_size);
 
-            Ok(encoded_size)
-        }
 
-        inner(self, input.as_ref(), output_buf)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode the input into a new `Vec`.
     ///
@@ -345,29 +345,29 @@ pub trait Engine: Send + Sync {
         &self,
         input: T,
         output: &mut [u8],
-    ) -> Result<usize, DecodeSliceError> {
-        fn inner<E>(
-            engine: &E,
-            input_bytes: &[u8],
-            output: &mut [u8],
-        ) -> Result<usize, DecodeSliceError>
-        where
-            E: Engine + ?Sized,
-        {
-            let estimate = engine.internal_decoded_len_estimate(input_bytes.len());
+    ) -> Result<usize, DecodeSliceError> { unreachable!() 
 
-            if output.len() < estimate.decoded_len_estimate() {
-                return Err(DecodeSliceError::OutputSliceTooSmall);
-            }
 
-            engine
-                .internal_decode(input_bytes, output, estimate)
-                .map_err(|e| e.into())
-                .map(|dm| dm.decoded_len)
-        }
 
-        inner(self, input.as_ref(), output)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode the input into the provided output slice.
     ///
@@ -388,22 +388,22 @@ pub trait Engine: Send + Sync {
         &self,
         input: T,
         output: &mut [u8],
-    ) -> Result<usize, DecodeError> {
-        fn inner<E>(engine: &E, input_bytes: &[u8], output: &mut [u8]) -> Result<usize, DecodeError>
-        where
-            E: Engine + ?Sized,
-        {
-            engine
-                .internal_decode(
-                    input_bytes,
-                    output,
-                    engine.internal_decoded_len_estimate(input_bytes.len()),
-                )
-                .map(|dm| dm.decoded_len)
-        }
+    ) -> Result<usize, DecodeError> { unreachable!() 
 
-        inner(self, input.as_ref(), output)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The minimal level of configuration that engines must support.

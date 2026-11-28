@@ -33,14 +33,14 @@ pub fn assignment_ratio_to_staked<A: IdentifierT, P: PerThing128, FS>(
 ) -> Vec<StakedAssignment<A>>
 where
 	for<'r> FS: Fn(&'r A) -> VoteWeight,
-{
-	ratios
-		.into_iter()
-		.map(|a| {
-			let stake = stake_of(&a.who);
-			a.into_staked(stake.into())
-		})
-		.collect()
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Same as [`assignment_ratio_to_staked`] and try and do normalization.
@@ -50,12 +50,12 @@ pub fn assignment_ratio_to_staked_normalized<A: IdentifierT, P: PerThing128, FS>
 ) -> Result<Vec<StakedAssignment<A>>, Error>
 where
 	for<'r> FS: Fn(&'r A) -> VoteWeight,
-{
-	let mut staked = assignment_ratio_to_staked(ratio, &stake_of);
-	staked.iter_mut().try_for_each(|a| {
-		a.try_normalize(stake_of(&a.who).into()).map_err(|_| Error::ArithmeticError)
-	})?;
-	Ok(staked)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Converts a vector of staked assignments into ones with ratio values.
@@ -63,36 +63,36 @@ where
 /// Note that this will NOT attempt at normalizing the result.
 pub fn assignment_staked_to_ratio<A: IdentifierT, P: PerThing>(
 	staked: Vec<StakedAssignment<A>>,
-) -> Vec<Assignment<A, P>> {
-	staked.into_iter().map(|a| a.into_assignment()).collect()
+) -> Vec<Assignment<A, P>> { unreachable!() 
+
 }
 
 /// Same as [`assignment_staked_to_ratio`] and try and do normalization.
 pub fn assignment_staked_to_ratio_normalized<A: IdentifierT, P: PerThing128>(
 	staked: Vec<StakedAssignment<A>>,
-) -> Result<Vec<Assignment<A, P>>, Error> {
-	let mut ratio = staked.into_iter().map(|a| a.into_assignment()).collect::<Vec<_>>();
-	for assignment in ratio.iter_mut() {
-		assignment.try_normalize().map_err(|_| Error::ArithmeticError)?;
-	}
-	Ok(ratio)
+) -> Result<Vec<Assignment<A, P>>, Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Convert some [`Supports`]s into vector of [`StakedAssignment`]
 pub fn supports_to_staked_assignment<A: IdentifierT>(
 	supports: Supports<A>,
-) -> Vec<StakedAssignment<A>> {
-	let mut staked: BTreeMap<A, Vec<(A, ExtendedBalance)>> = BTreeMap::new();
-	for (target, support) in supports {
-		for (voter, amount) in support.voters {
-			staked.entry(voter).or_default().push((target.clone(), amount))
-		}
-	}
+) -> Vec<StakedAssignment<A>> { unreachable!() 
 
-	staked
-		.into_iter()
-		.map(|(who, distribution)| StakedAssignment { who, distribution })
-		.collect::<Vec<_>>()
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

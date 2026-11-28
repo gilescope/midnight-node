@@ -26,24 +26,24 @@ impl<B, F> MapErr<B, F> {
     }
 
     /// Get a reference to the inner body
-    pub fn get_ref(&self) -> &B {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &B { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner body
-    pub fn get_mut(&mut self) -> &mut B {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut B { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the inner body
-    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut B> {
-        self.project().inner
-    }
+    pub fn get_pin_mut(self: Pin<&mut Self>) -> Pin<&mut B> { unreachable!() 
+
+}
 
     /// Consume `self`, returning the inner body
-    pub fn into_inner(self) -> B {
-        self.inner
-    }
+    pub fn into_inner(self) -> B { unreachable!() 
+
+}
 }
 
 impl<B, F, E> Body for MapErr<B, F>
@@ -80,10 +80,10 @@ impl<B, F> fmt::Debug for MapErr<B, F>
 where
     B: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("MapErr")
-            .field("inner", &self.inner)
-            .field("f", &type_name::<F>())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }

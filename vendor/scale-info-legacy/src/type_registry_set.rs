@@ -40,10 +40,10 @@ pub struct TypeRegistrySet<'a> {
 impl<'a> TypeRegistrySet<'a> {
     /// Take ownership of this [`TypeRegistrySet`]. If the underlying type registries are
     /// borrowed, then they are cloned in order to take ownership of them.
-    pub fn to_owned(self) -> TypeRegistrySet<'static> {
-        let registries = self.registries.into_iter().map(|r| Cow::Owned(r.into_owned())).collect();
-        TypeRegistrySet { registries }
-    }
+    pub fn to_owned(self) -> TypeRegistrySet<'static> { unreachable!() 
+
+
+}
 
     /// Add some types to the beginning of the set of registries. These types will be
     /// checked after all of the others.
@@ -53,9 +53,9 @@ impl<'a> TypeRegistrySet<'a> {
 
     /// Add some types to the end of the set of registries. These types will be
     /// checked before all of the others.
-    pub fn append(&mut self, types: impl Into<Cow<'a, TypeRegistry>>) {
-        self.registries.push_back(types.into());
-    }
+    pub fn append(&mut self, types: impl Into<Cow<'a, TypeRegistry>>) { unreachable!() 
+
+}
 
     /// Return a [`LookupName`] corresponding to one concrete type for every entry in the registry.
     /// Any generic parameters are substituted for `()` in order that we can return valid concrete types.
@@ -127,11 +127,11 @@ impl<'a> TypeRegistrySet<'a> {
         &'this self,
         type_name_str: &str,
         visitor: V,
-    ) -> Result<V::Value, TypeRegistryResolveError> {
-        let type_id = LookupName::parse(type_name_str)
-            .map_err(|e| TypeRegistryResolveError::LookupNameInvalid(type_name_str.into(), e))?;
-        self.resolve_type(type_id, visitor)
-    }
+    ) -> Result<V::Value, TypeRegistryResolveError> { unreachable!() 
+
+
+
+}
 
     /// Return a matching runtime API definition if one exists.
     ///

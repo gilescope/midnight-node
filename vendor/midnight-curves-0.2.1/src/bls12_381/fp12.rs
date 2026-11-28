@@ -19,57 +19,57 @@ use super::{fp::Fp, fp2::Fp2, fp6::Fp6};
 pub struct Fp12(pub(crate) blst_fp12);
 
 impl fmt::Debug for Fp12 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("Fp12").field("c0", &self.c0()).field("c1", &self.c1()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Fp12 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?} + {:?}*u", self.c0(), self.c1())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Fp12 {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        for i in 0..2 {
-            for j in 0..3 {
-                for k in 0..2 {
-                    self.0.fp6[i].fp2[j].fp[k].l.hash::<H>(state);
-                }
-            }
-        }
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<Fp> for Fp12 {
-    fn from(f: Fp) -> Fp12 {
-        Fp12::new(Fp6::from(f), Fp6::ZERO)
-    }
+    fn from(f: Fp) -> Fp12 { unreachable!() 
+
+}
 }
 
 impl From<Fp2> for Fp12 {
-    fn from(f: Fp2) -> Fp12 {
-        Fp12::new(Fp6::from(f), Fp6::ZERO)
-    }
+    fn from(f: Fp2) -> Fp12 { unreachable!() 
+
+}
 }
 
 impl From<Fp6> for Fp12 {
-    fn from(f: Fp6) -> Fp12 {
-        Fp12::new(f, Fp6::ZERO)
-    }
+    fn from(f: Fp6) -> Fp12 { unreachable!() 
+
+}
 }
 
 impl From<blst_fp12> for Fp12 {
-    fn from(val: blst_fp12) -> Fp12 {
-        Fp12(val)
-    }
+    fn from(val: blst_fp12) -> Fp12 { unreachable!() 
+
+}
 }
 
 impl From<Fp12> for blst_fp12 {
-    fn from(val: Fp12) -> blst_fp12 {
-        val.0
-    }
+    fn from(val: Fp12) -> blst_fp12 { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for Fp12 {
@@ -79,20 +79,20 @@ impl ConstantTimeEq for Fp12 {
 }
 
 impl ConditionallySelectable for Fp12 {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        Fp12(blst_fp12 {
-            fp6: [
-                Fp6::conditional_select(&a.c0(), &b.c0(), choice).0,
-                Fp6::conditional_select(&a.c1(), &b.c1(), choice).0,
-            ],
-        })
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Default for Fp12 {
-    fn default() -> Self {
-        Fp12::ZERO
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! op {
@@ -136,80 +136,80 @@ impl Neg for &Fp12 {
     type Output = Fp12;
 
     #[inline]
-    fn neg(self) -> Fp12 {
-        -*self
-    }
+    fn neg(self) -> Fp12 { unreachable!() 
+
+}
 }
 
 impl Neg for Fp12 {
     type Output = Fp12;
 
     #[inline]
-    fn neg(mut self) -> Fp12 {
-        unsafe {
-            blst_fp2_cneg(&mut self.0.fp6[0].fp2[0], &self.0.fp6[0].fp2[0], true);
-            blst_fp2_cneg(&mut self.0.fp6[0].fp2[1], &self.0.fp6[0].fp2[1], true);
-            blst_fp2_cneg(&mut self.0.fp6[0].fp2[2], &self.0.fp6[0].fp2[2], true);
-            blst_fp2_cneg(&mut self.0.fp6[1].fp2[0], &self.0.fp6[1].fp2[0], true);
-            blst_fp2_cneg(&mut self.0.fp6[1].fp2[1], &self.0.fp6[1].fp2[1], true);
-            blst_fp2_cneg(&mut self.0.fp6[1].fp2[2], &self.0.fp6[1].fp2[2], true);
-        }
-        self
-    }
+    fn neg(mut self) -> Fp12 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub<&Fp12> for &Fp12 {
     type Output = Fp12;
 
     #[inline]
-    fn sub(self, rhs: &Fp12) -> Fp12 {
-        let mut out = *self;
-        out -= rhs;
-        out
-    }
+    fn sub(self, rhs: &Fp12) -> Fp12 { unreachable!() 
+
+
+
+}
 }
 
 impl Add<&Fp12> for &Fp12 {
     type Output = Fp12;
 
     #[inline]
-    fn add(self, rhs: &Fp12) -> Fp12 {
-        let mut out = *self;
-        out += rhs;
-        out
-    }
+    fn add(self, rhs: &Fp12) -> Fp12 { unreachable!() 
+
+
+
+}
 }
 
 impl Mul<&Fp12> for &Fp12 {
     type Output = Fp12;
 
     #[inline]
-    fn mul(self, rhs: &Fp12) -> Fp12 {
-        let mut out = blst_fp12::default();
-        unsafe { blst_fp12_mul(&mut out, &self.0, &rhs.0) };
-        Fp12(out)
-    }
+    fn mul(self, rhs: &Fp12) -> Fp12 { unreachable!() 
+
+
+
+}
 }
 
 impl AddAssign<&Fp12> for Fp12 {
     #[inline]
-    fn add_assign(&mut self, rhs: &Fp12) {
-        op!(self, blst_fp2_add, rhs);
-    }
+    fn add_assign(&mut self, rhs: &Fp12) { unreachable!() 
+
+}
 }
 
 impl SubAssign<&Fp12> for Fp12 {
     #[inline]
-    fn sub_assign(&mut self, rhs: &Fp12) {
-        op!(self, blst_fp2_sub, rhs);
-    }
+    fn sub_assign(&mut self, rhs: &Fp12) { unreachable!() 
+
+}
 }
 
 impl MulAssign<&Fp12> for Fp12 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &Fp12) {
-        unsafe { blst_fp12_mul(&mut self.0, &self.0, &rhs.0) };
-    }
+    fn mul_assign(&mut self, rhs: &Fp12) { unreachable!() 
+
+}
 }
 
 impl_add_sub!(Fp12);
@@ -220,45 +220,45 @@ impl_sum!(Fp12);
 impl_product!(Fp12);
 
 impl Field for Fp12 {
-    fn random(mut rng: impl RngCore) -> Self {
-        Fp12::new(Fp6::random(&mut rng), Fp6::random(&mut rng))
-    }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
+
+}
 
     const ZERO: Self = Fp12::new(Fp6::ZERO, Fp6::ZERO);
 
     const ONE: Self = Fp12::new(Fp6::ONE, Fp6::ZERO);
 
-    fn is_zero(&self) -> Choice {
-        self.c0().is_zero() & self.c1().is_zero()
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
 
-    fn double(&self) -> Self {
-        let mut out = *self;
-        out += self;
-        out
-    }
+}
 
-    fn square(&self) -> Self {
-        let mut sq = *self;
-        unsafe { blst_fp12_sqr(&mut sq.0, &self.0) };
-        sq
-    }
+    fn double(&self) -> Self { unreachable!() 
 
-    fn invert(&self) -> CtOption<Self> {
-        let is_zero = self.ct_eq(&Self::ZERO);
-        let mut inv = *self;
-        unsafe { blst_fp12_inverse(&mut inv.0, &self.0) }
-        CtOption::new(inv, !is_zero)
-    }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        unimplemented!()
-    }
 
-    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) {
-        // ff::helpers::sqrt_ratio_generic(num, div)
-        unimplemented!()
-    }
+}
+
+    fn square(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    fn invert(&self) -> CtOption<Self> { unreachable!() 
+
+
+
+
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
+
+    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) { unreachable!() 
+
+
+}
 }
 
 impl Fp12 {
@@ -267,40 +267,40 @@ impl Fp12 {
         Fp12(blst_fp12 { fp6: [c0.0, c1.0] })
     }
 
-    pub fn frobenius_map(&mut self, power: usize) {
-        if power > 0 && power < 4 {
-            unsafe { blst_fp12_frobenius_map(&mut self.0, &self.0, power) }
-        } else {
-            let mut c0 = self.c0();
-            c0.frobenius_map(power);
-            let mut c1 = self.c1();
-            c1.frobenius_map(power);
+    pub fn frobenius_map(&mut self, power: usize) { unreachable!() 
 
-            let mut c0_raw = blst_fp2::default();
-            let mut c1_raw = blst_fp2::default();
-            let mut c2_raw = blst_fp2::default();
-            unsafe {
-                blst_fp2_mul(
-                    &mut c0_raw,
-                    &c1.0.fp2[0],
-                    &FROBENIUS_COEFF_FP12_C1[power % 12],
-                );
-                blst_fp2_mul(
-                    &mut c1_raw,
-                    &c1.0.fp2[1],
-                    &FROBENIUS_COEFF_FP12_C1[power % 12],
-                );
-                blst_fp2_mul(
-                    &mut c2_raw,
-                    &c1.0.fp2[2],
-                    &FROBENIUS_COEFF_FP12_C1[power % 12],
-                );
-            }
-            c1.0.fp2 = [c0_raw, c1_raw, c2_raw];
 
-            self.0.fp6 = [c0.0, c1.0];
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn c0(&self) -> Fp6 {
         Fp6(self.0.fp6[0])
@@ -310,9 +310,9 @@ impl Fp12 {
         Fp6(self.0.fp6[1])
     }
 
-    pub fn conjugate(&mut self) {
-        unsafe { blst_fp12_conjugate(&mut self.0) };
-    }
+    pub fn conjugate(&mut self) { unreachable!() 
+
+}
 }
 
 // non_residue^((modulus^i-1)/6) for i=0,...,11

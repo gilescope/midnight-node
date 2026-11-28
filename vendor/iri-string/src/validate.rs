@@ -32,9 +32,9 @@ impl Error {
 
 impl fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "invalid IRI: {}", self.kind.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -77,22 +77,22 @@ pub(crate) enum ErrorKind {
 impl ErrorKind {
     /// Returns the human-friendly description for the error kind.
     #[must_use]
-    fn description(self) -> &'static str {
-        match self {
-            Self::InvalidScheme => "invalid scheme",
-            Self::InvalidUserInfo => "invalid userinfo",
-            Self::InvalidHost => "invalid host",
-            Self::InvalidRegName => "invalid reg-name",
-            Self::InvalidPort => "invalid port",
-            Self::InvalidPath => "invalid path",
-            Self::InvalidQuery => "invalid query",
-            Self::InvalidFragment => "invalid fragment",
-            Self::UnexpectedFragment => "unexpected fragment",
-            Self::UnexpectedAbsolute => "expected a relative IRI but got an absolute IRI",
-            Self::UnexpectedRelative => "expected an absolute IRI but got a relative IRI",
-            Self::InvalidUtf8 => "invalid utf-8 bytes",
-        }
-    }
+    fn description(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Validates [IRI][uri].
@@ -150,8 +150,8 @@ impl ErrorKind {
 /// [uri]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3
 /// [`RiStr`]: ../types/struct.RiStr.html
 /// [`RiString`]: ../types/struct.RiString.html
-pub fn iri<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_uri::<S>(s)
+pub fn iri<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI reference][uri-reference].
@@ -317,8 +317,8 @@ pub fn absolute_iri<S: Spec>(s: &str) -> Result<(), Error> {
 /// [relative-ref]: https://www.rfc-editor.org/rfc/rfc3986.html#section-4.2
 /// [`RiRelativeStr`]: ../types/struct.RiRelativeStr.html
 /// [`RiRelativeString`]: ../types/struct.RiRelativeString.html
-pub fn relative_ref<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_relative_ref::<S>(s)
+pub fn relative_ref<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI scheme][scheme].
@@ -347,8 +347,8 @@ pub fn relative_ref<S: Spec>(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [scheme]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.1
-pub fn scheme(s: &str) -> Result<(), Error> {
-    parser::validate_scheme(s)
+pub fn scheme(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI authority][authority].
@@ -385,8 +385,8 @@ pub fn scheme(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [authority]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2
-pub fn authority<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_authority::<S>(s)
+pub fn authority<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI host][host].
@@ -416,8 +416,8 @@ pub fn authority<S: Spec>(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [host]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.2
-pub fn host<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_host::<S>(s)
+pub fn host<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [reg-name].
@@ -453,8 +453,8 @@ pub fn host<S: Spec>(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [reg-name]: https://www.rfc-editor.org/rfc/rfc3986.html#page-21
-pub fn reg_name<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_reg_name::<S>(s)
+pub fn reg_name<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI port][port].
@@ -479,12 +479,12 @@ pub fn reg_name<S: Spec>(s: &str) -> Result<(), Error> {
 /// // The leading colon is not a part of the `port`.
 /// assert!(port(":443").is_err());
 /// ```
-pub fn port(s: &str) -> Result<(), Error> {
-    if s.bytes().all(|b| b.is_ascii_digit()) {
-        Ok(())
-    } else {
-        Err(Error::with_kind(ErrorKind::InvalidPort))
-    }
+pub fn port(s: &str) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Validates [IRI userinfo][userinfo].
@@ -507,8 +507,8 @@ pub fn port(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [authority]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1
-pub fn userinfo<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_userinfo::<S>(s)
+pub fn userinfo<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI path][path].
@@ -535,8 +535,8 @@ pub fn userinfo<S: Spec>(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [path]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.3
-pub fn path<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_path::<S>(s)
+pub fn path<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI path segment][segment].
@@ -554,8 +554,8 @@ pub fn path<S: Spec>(s: &str) -> Result<(), Error> {
 /// ```
 ///
 /// [segment]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.3
-pub fn path_segment<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_path_segment::<S>(s)
+pub fn path_segment<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI query][query].
@@ -599,8 +599,8 @@ pub fn path_segment<S: Spec>(s: &str) -> Result<(), Error> {
 /// [query]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.4
 /// [`RiQueryStr`]: ../types/struct.RiQueryStr.html
 /// [`RiQueryString`]: ../types/struct.RiQueryString.html
-pub fn query<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_query::<S>(s)
+pub fn query<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }
 
 /// Validates [IRI fragment][fragment].
@@ -642,6 +642,6 @@ pub fn query<S: Spec>(s: &str) -> Result<(), Error> {
 /// [fragment]: https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5
 /// [`RiFragmentStr`]: ../types/struct.RiFragmentStr.html
 /// [`RiFragmentString`]: ../types/struct.RiFragmentString.html
-pub fn fragment<S: Spec>(s: &str) -> Result<(), Error> {
-    parser::validate_fragment::<S>(s)
+pub fn fragment<S: Spec>(s: &str) -> Result<(), Error> { unreachable!() 
+
 }

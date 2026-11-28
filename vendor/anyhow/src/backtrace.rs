@@ -42,7 +42,7 @@ macro_rules! backtrace_if_absent {
     };
 }
 
-fn _assert_send_sync() {
-    fn assert<T: Send + Sync>() {}
-    assert::<Backtrace>();
+fn _assert_send_sync() { unreachable!() 
+
+
 }

@@ -67,34 +67,34 @@ pub struct InlineString {
 pub struct NotEnoughSpaceError;
 
 impl AsRef<str> for InlineString {
-    fn as_ref(&self) -> &str {
-        self.assert_sanity();
-        unsafe { str::from_utf8_unchecked(&self.bytes[..self.len()]) }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+}
 }
 
 impl AsRef<[u8]> for InlineString {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<str> for InlineString {
-    fn as_mut(&mut self) -> &mut str {
-        self.assert_sanity();
-        let length = self.len();
-        unsafe { str::from_utf8_unchecked_mut(&mut self.bytes[..length]) }
-    }
+    fn as_mut(&mut self) -> &mut str { unreachable!() 
+
+
+
+}
 }
 
 impl AsMut<[u8]> for InlineString {
     #[inline]
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.assert_sanity();
-        let length = self.len();
-        &mut self.bytes[0..length]
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+
+
+}
 }
 
 /// Create a `InlineString` from the given `&str`.
@@ -104,19 +104,19 @@ impl AsMut<[u8]> for InlineString {
 /// If the given string's size is greater than `INLINE_STRING_CAPACITY`, this
 /// method panics.
 impl<'a> From<&'a str> for InlineString {
-    fn from(string: &'a str) -> InlineString {
-        let string_len = string.len();
-        assert!(string_len <= INLINE_STRING_CAPACITY);
+    fn from(string: &'a str) -> InlineString { unreachable!() 
 
-        let mut ss = InlineString::new();
-        unsafe {
-            ptr::copy_nonoverlapping(string.as_ptr(), ss.bytes.as_mut_ptr(), string_len);
-        }
-        ss.length = string_len as u8;
 
-        ss.assert_sanity();
-        ss
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for InlineString {
@@ -127,92 +127,92 @@ impl fmt::Display for InlineString {
 }
 
 impl fmt::Write for InlineString {
-    fn write_char(&mut self, ch: char) -> Result<(), fmt::Error> {
-        self.push(ch).map_err(|_| fmt::Error)
-    }
-    fn write_str(&mut self, s: &str) -> Result<(), fmt::Error> {
-        self.push_str(s).map_err(|_| fmt::Error)
-    }
+    fn write_char(&mut self, ch: char) -> Result<(), fmt::Error> { unreachable!() 
+
+}
+    fn write_str(&mut self, s: &str) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl hash::Hash for InlineString {
     #[inline]
-    fn hash<H: hash::Hasher>(&self, hasher: &mut H) {
-        (**self).hash(hasher)
-    }
+    fn hash<H: hash::Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+}
 }
 
 impl ops::Index<ops::Range<usize>> for InlineString {
     type Output = str;
 
     #[inline]
-    fn index(&self, index: ops::Range<usize>) -> &str {
-        self.assert_sanity();
-        &self[..][index]
-    }
+    fn index(&self, index: ops::Range<usize>) -> &str { unreachable!() 
+
+
+}
 }
 
 impl ops::Index<ops::RangeTo<usize>> for InlineString {
     type Output = str;
 
     #[inline]
-    fn index(&self, index: ops::RangeTo<usize>) -> &str {
-        self.assert_sanity();
-        &self[..][index]
-    }
+    fn index(&self, index: ops::RangeTo<usize>) -> &str { unreachable!() 
+
+
+}
 }
 
 impl ops::Index<ops::RangeFrom<usize>> for InlineString {
     type Output = str;
 
     #[inline]
-    fn index(&self, index: ops::RangeFrom<usize>) -> &str {
-        self.assert_sanity();
-        &self[..][index]
-    }
+    fn index(&self, index: ops::RangeFrom<usize>) -> &str { unreachable!() 
+
+
+}
 }
 
 impl ops::Index<ops::RangeFull> for InlineString {
     type Output = str;
 
     #[inline]
-    fn index(&self, _index: ops::RangeFull) -> &str {
-        self.assert_sanity();
-        unsafe { str::from_utf8_unchecked(&self.bytes[..self.len()]) }
-    }
+    fn index(&self, _index: ops::RangeFull) -> &str { unreachable!() 
+
+
+}
 }
 
 impl ops::IndexMut<ops::Range<usize>> for InlineString {
     #[inline]
-    fn index_mut(&mut self, index: ops::Range<usize>) -> &mut str {
-        self.assert_sanity();
-        &mut self[..][index]
-    }
+    fn index_mut(&mut self, index: ops::Range<usize>) -> &mut str { unreachable!() 
+
+
+}
 }
 
 impl ops::IndexMut<ops::RangeTo<usize>> for InlineString {
     #[inline]
-    fn index_mut(&mut self, index: ops::RangeTo<usize>) -> &mut str {
-        self.assert_sanity();
-        &mut self[..][index]
-    }
+    fn index_mut(&mut self, index: ops::RangeTo<usize>) -> &mut str { unreachable!() 
+
+
+}
 }
 
 impl ops::IndexMut<ops::RangeFrom<usize>> for InlineString {
     #[inline]
-    fn index_mut(&mut self, index: ops::RangeFrom<usize>) -> &mut str {
-        self.assert_sanity();
-        &mut self[..][index]
-    }
+    fn index_mut(&mut self, index: ops::RangeFrom<usize>) -> &mut str { unreachable!() 
+
+
+}
 }
 
 impl ops::IndexMut<ops::RangeFull> for InlineString {
     #[inline]
-    fn index_mut(&mut self, _index: ops::RangeFull) -> &mut str {
-        self.assert_sanity();
-        let length = self.len();
-        unsafe { str::from_utf8_unchecked_mut(&mut self.bytes[..length]) }
-    }
+    fn index_mut(&mut self, _index: ops::RangeFull) -> &mut str { unreachable!() 
+
+
+
+}
 }
 
 impl ops::Deref for InlineString {
@@ -227,27 +227,27 @@ impl ops::Deref for InlineString {
 
 impl ops::DerefMut for InlineString {
     #[inline]
-    fn deref_mut(&mut self) -> &mut str {
-        self.assert_sanity();
-        let length = self.len();
-        unsafe { str::from_utf8_unchecked_mut(&mut self.bytes[..length]) }
-    }
+    fn deref_mut(&mut self) -> &mut str { unreachable!() 
+
+
+
+}
 }
 
 impl Default for InlineString {
     #[inline]
-    fn default() -> InlineString {
-        InlineString::new()
-    }
+    fn default() -> InlineString { unreachable!() 
+
+}
 }
 
 impl PartialEq<InlineString> for InlineString {
     #[inline]
-    fn eq(&self, rhs: &InlineString) -> bool {
-        self.assert_sanity();
-        rhs.assert_sanity();
-        PartialEq::eq(&self[..], &rhs[..])
-    }
+    fn eq(&self, rhs: &InlineString) -> bool { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! impl_eq {
@@ -316,13 +316,13 @@ impl InlineString {
     /// assert_eq!(&bytes[0..5], [104, 101, 108, 108, 111]);
     /// ```
     #[inline]
-    pub fn into_bytes(mut self) -> [u8; INLINE_STRING_CAPACITY] {
-        self.assert_sanity();
-        for i in self.len()..INLINE_STRING_CAPACITY {
-            self.bytes[i] = 0;
-        }
-        self.bytes
-    }
+    pub fn into_bytes(mut self) -> [u8; INLINE_STRING_CAPACITY] { unreachable!() 
+
+
+
+
+
+}
 
     /// Pushes the given string onto this string buffer.
     ///
@@ -404,10 +404,10 @@ impl InlineString {
     /// assert_eq!(s.as_bytes(), [104, 101, 108, 108, 111]);
     /// ```
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.assert_sanity();
-        &self.bytes[0..self.len()]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+}
 
     /// Shortens a string to the specified length.
     ///
@@ -426,19 +426,19 @@ impl InlineString {
     /// assert_eq!(s, "he");
     /// ```
     #[inline]
-    pub fn truncate(&mut self, new_len: usize) {
-        self.assert_sanity();
+    pub fn truncate(&mut self, new_len: usize) { unreachable!() 
 
-        assert!(
-            self.is_char_boundary(new_len),
-            "inlinable_string::InlineString::truncate: new_len is not a character
-                 boundary"
-        );
-        assert!(new_len <= self.len());
 
-        self.length = new_len as u8;
-        self.assert_sanity();
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the last character from the string buffer and returns it.
     /// Returns `None` if this string buffer is empty.
@@ -455,18 +455,18 @@ impl InlineString {
     /// assert_eq!(s.pop(), None);
     /// ```
     #[inline]
-    pub fn pop(&mut self) -> Option<char> {
-        self.assert_sanity();
+    pub fn pop(&mut self) -> Option<char> { unreachable!() 
 
-        match self.char_indices().rev().next() {
-            None => None,
-            Some((idx, ch)) => {
-                self.length = idx as u8;
-                self.assert_sanity();
-                Some(ch)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the character from the string buffer at byte position `idx` and
     /// returns it.
@@ -487,62 +487,62 @@ impl InlineString {
     /// assert_eq!(s.remove(0), 'o');
     /// ```
     #[inline]
-    pub fn remove(&mut self, idx: usize) -> char {
-        self.assert_sanity();
-        assert!(idx < self.len());
+    pub fn remove(&mut self, idx: usize) -> char { unreachable!() 
 
-        let ch = self
-            .get(idx..)
-            .expect(
-                "inlinable_string::InlineString::remove: idx does not lie on a
-                            character boundary",
-            )
-            .chars()
-            .next()
-            .expect("Should be `Some` because `idx < self.len()`");
-        let char_len = ch.len_utf8();
-        let next = idx + char_len;
 
-        unsafe {
-            let ptr = self.bytes.as_mut_ptr();
 
-            ptr::copy(
-                ptr.add(next),
-                ptr.add(idx),
-                self.len() - next,
-            );
-        }
-        self.length -= char_len as u8;
 
-        self.assert_sanity();
-        ch
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts the given bytes at the given position of the string.
-    unsafe fn insert_bytes(&mut self, idx: usize, bytes: &[u8]) -> Result<(), NotEnoughSpaceError> {
-        let len = self.len();
-        let amt = bytes.len();
+    unsafe fn insert_bytes(&mut self, idx: usize, bytes: &[u8]) -> Result<(), NotEnoughSpaceError> { unreachable!() 
 
-        // This subtraction does not overflow because `INLINE_STRING_CAPACITY >= self.len()` holds.
-        if amt > INLINE_STRING_CAPACITY - len {
-            return Err(NotEnoughSpaceError);
-        }
 
-        let ptr = self.bytes.as_mut_ptr().add(idx);
 
-        // Shift the latter part.
-        ptr::copy(
-            ptr,
-            ptr.add(amt),
-            len - idx,
-        );
-        // Copy the bytes into the buffer.
-        ptr::copy(bytes.as_ptr(), self.bytes.as_mut_ptr().add(idx), amt);
-        // `amt` is less than `u8::MAX` becuase `INLINE_STRING_CAPACITY < u8::MAX` holds.
-        self.length += amt as u8;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a character into the string buffer at byte position `idx`.
     ///
@@ -561,20 +561,20 @@ impl InlineString {
     /// If `idx` does not lie on a character boundary or is out of bounds, then
     /// this function will panic.
     #[inline]
-    pub fn insert(&mut self, idx: usize, ch: char) -> Result<(), NotEnoughSpaceError> {
-        self.assert_sanity();
-        assert!(idx <= self.len());
+    pub fn insert(&mut self, idx: usize, ch: char) -> Result<(), NotEnoughSpaceError> { unreachable!() 
 
-        let mut bits = [0; 4];
-        let bits = ch.encode_utf8(&mut bits).as_bytes();
 
-        unsafe {
-            self.insert_bytes(idx, bits)?;
-        }
 
-        self.assert_sanity();
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a string into the string buffer at byte position `idx`.
     ///
@@ -588,17 +588,17 @@ impl InlineString {
     /// assert!(s == "fobaro");
     /// ```
     #[inline]
-    pub fn insert_str(&mut self, idx: usize, string: &str) -> Result<(), NotEnoughSpaceError> {
-        self.assert_sanity();
-        assert!(idx <= self.len());
+    pub fn insert_str(&mut self, idx: usize, string: &str) -> Result<(), NotEnoughSpaceError> { unreachable!() 
 
-        unsafe {
-            self.insert_bytes(idx, string.as_bytes())?;
-        }
 
-        self.assert_sanity();
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Views the internal string buffer as a mutable sequence of bytes.
     ///
@@ -621,10 +621,10 @@ impl InlineString {
     /// assert_eq!(s, "olleh");
     /// ```
     #[inline]
-    pub unsafe fn as_mut_slice(&mut self) -> &mut [u8] {
-        self.assert_sanity();
-        &mut self.bytes[0..self.length as usize]
-    }
+    pub unsafe fn as_mut_slice(&mut self) -> &mut [u8] { unreachable!() 
+
+
+}
 
     /// Returns the number of bytes in this string.
     ///
@@ -655,10 +655,10 @@ impl InlineString {
     /// assert!(!v.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.assert_sanity();
-        self.length == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Truncates the string, returning it to 0 length.
     ///
@@ -672,11 +672,11 @@ impl InlineString {
     /// assert!(s.is_empty());
     /// ```
     #[inline]
-    pub fn clear(&mut self) {
-        self.assert_sanity();
-        self.length = 0;
-        self.assert_sanity();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -423,8 +423,8 @@ mod printing {
     }
 
     impl ToTokens for BinOpToken {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            tokens.append(self.op());
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+}
     }
 }

@@ -13,12 +13,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::MeanNegativeOrNull => "mean <= 0 or is NaN in inverse Gaussian distribution",
-            Error::ShapeNegativeOrNull => "shape <= 0 or is NaN in inverse Gaussian distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -46,18 +46,18 @@ where
 {
     /// Construct a new `InverseGaussian` distribution with the given mean and
     /// shape.
-    pub fn new(mean: F, shape: F) -> Result<InverseGaussian<F>, Error> {
-        let zero = F::zero();
-        if !(mean > zero) {
-            return Err(Error::MeanNegativeOrNull);
-        }
+    pub fn new(mean: F, shape: F) -> Result<InverseGaussian<F>, Error> { unreachable!() 
 
-        if !(shape > zero) {
-            return Err(Error::ShapeNegativeOrNull);
-        }
 
-        Ok(Self { mean, shape })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for InverseGaussian<F>
@@ -68,25 +68,25 @@ where
 {
     #[allow(clippy::many_single_char_names)]
     fn sample<R>(&self, rng: &mut R) -> F
-    where R: Rng + ?Sized {
-        let mu = self.mean;
-        let l = self.shape;
+    where R: Rng + ?Sized { unreachable!() 
 
-        let v: F = rng.sample(StandardNormal);
-        let y = mu * v * v;
 
-        let mu_2l = mu / (F::from(2.).unwrap() * l);
 
-        let x = mu + mu_2l * (y - (F::from(4.).unwrap() * l * y + y * y).sqrt());
 
-        let u: F = rng.gen();
 
-        if u <= mu / (mu + x) {
-            return x;
-        }
 
-        mu * mu / x
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

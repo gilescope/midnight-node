@@ -47,32 +47,32 @@ impl sealed::AnyFormatItem for BorrowedFormatItem<'_> {
         &self,
         parsed: &mut Parsed,
         input: &'a [u8],
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        match self {
-            Self::Literal(literal) => Parsed::parse_literal(input, literal),
-            Self::Component(component) => parsed.parse_component(input, *component),
-            Self::Compound(compound) => parsed.parse_items(input, compound),
-            Self::Optional(item) => parsed.parse_item(input, *item).or(Ok(input)),
-            Self::First(items) => {
-                let mut first_err = None;
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
 
-                for item in items.iter() {
-                    match parsed.parse_item(input, item) {
-                        Ok(remaining_input) => return Ok(remaining_input),
-                        Err(err) if first_err.is_none() => first_err = Some(err),
-                        Err(_) => {}
-                    }
-                }
 
-                match first_err {
-                    Some(err) => Err(err),
-                    // This location will be reached if the slice is empty, skipping the `for` loop.
-                    // As this case is expected to be uncommon, there's no need to check up front.
-                    None => Ok(input),
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -82,32 +82,32 @@ impl sealed::AnyFormatItem for OwnedFormatItem {
         &self,
         parsed: &mut Parsed,
         input: &'a [u8],
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        match self {
-            Self::Literal(literal) => Parsed::parse_literal(input, literal),
-            Self::Component(component) => parsed.parse_component(input, *component),
-            Self::Compound(compound) => parsed.parse_items(input, compound),
-            Self::Optional(item) => parsed.parse_item(input, item.as_ref()).or(Ok(input)),
-            Self::First(items) => {
-                let mut first_err = None;
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
 
-                for item in items.iter() {
-                    match parsed.parse_item(input, item) {
-                        Ok(remaining_input) => return Ok(remaining_input),
-                        Err(err) if first_err.is_none() => first_err = Some(err),
-                        Err(_) => {}
-                    }
-                }
 
-                match first_err {
-                    Some(err) => Err(err),
-                    // This location will be reached if the slice is empty, skipping the `for` loop.
-                    // As this case is expected to be uncommon, there's no need to check up front.
-                    None => Ok(input),
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// All information parsed.
@@ -193,9 +193,9 @@ pub struct Parsed {
 
 impl Default for Parsed {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Parsed {
@@ -243,9 +243,9 @@ impl Parsed {
         &mut self,
         input: &'a [u8],
         item: &impl sealed::AnyFormatItem,
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        item.parse_item(self, input)
-    }
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
+
+}
 
     /// Parse a sequence of [`BorrowedFormatItem`]s or [`OwnedFormatItem`]s, mutating the struct.
     /// The remaining input is returned as the `Ok` value.
@@ -257,27 +257,27 @@ impl Parsed {
         &mut self,
         mut input: &'a [u8],
         items: &[impl sealed::AnyFormatItem],
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        // Make a copy that we can mutate. It will only be set to the user's copy if everything
-        // succeeds.
-        let mut this = *self;
-        for item in items {
-            input = this.parse_item(input, item)?;
-        }
-        *self = this;
-        Ok(input)
-    }
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parse a literal byte sequence. The remaining input is returned as the `Ok` value.
     #[inline]
     pub fn parse_literal<'a>(
         input: &'a [u8],
         literal: &[u8],
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        input
-            .strip_prefix(literal)
-            .ok_or(error::ParseFromDescription::InvalidLiteral)
-    }
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
+
+
+
+}
 
     /// Parse a single component, mutating the struct. The remaining input is returned as the `Ok`
     /// value.
@@ -285,114 +285,114 @@ impl Parsed {
         &mut self,
         input: &'a [u8],
         component: Component,
-    ) -> Result<&'a [u8], error::ParseFromDescription> {
-        use error::ParseFromDescription::InvalidComponent;
+    ) -> Result<&'a [u8], error::ParseFromDescription> { unreachable!() 
 
-        match component {
-            Component::Day(modifiers) => parse_day(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_day(value)))
-                .ok_or(InvalidComponent("day")),
-            Component::Month(modifiers) => parse_month(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_month(value)))
-                .ok_or(InvalidComponent("month")),
-            Component::Ordinal(modifiers) => parse_ordinal(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_ordinal(value)))
-                .ok_or(InvalidComponent("ordinal")),
-            Component::Weekday(modifiers) => parse_weekday(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_weekday(value)))
-                .ok_or(InvalidComponent("weekday")),
-            Component::WeekNumber(modifiers) => {
-                let ParsedItem(remaining, value) =
-                    parse_week_number(input, modifiers).ok_or(InvalidComponent("week number"))?;
-                match modifiers.repr {
-                    modifier::WeekNumberRepr::Iso => {
-                        NonZero::new(value).and_then(|value| self.set_iso_week_number(value))
-                    }
-                    modifier::WeekNumberRepr::Sunday => self.set_sunday_week_number(value),
-                    modifier::WeekNumberRepr::Monday => self.set_monday_week_number(value),
-                }
-                .ok_or(InvalidComponent("week number"))?;
-                Ok(remaining)
-            }
-            Component::Year(modifiers) => {
-                let ParsedItem(remaining, (value, is_negative)) =
-                    parse_year(input, modifiers).ok_or(InvalidComponent("year"))?;
-                match (modifiers.iso_week_based, modifiers.repr) {
-                    (false, modifier::YearRepr::Full) => self.set_year(value),
-                    (false, modifier::YearRepr::Century) => {
-                        self.set_year_century(value.truncate(), is_negative)
-                    }
-                    (false, modifier::YearRepr::LastTwo) => {
-                        self.set_year_last_two(value.cast_unsigned().truncate())
-                    }
-                    (true, modifier::YearRepr::Full) => self.set_iso_year(value),
-                    (true, modifier::YearRepr::Century) => {
-                        self.set_iso_year_century(value.truncate(), is_negative)
-                    }
-                    (true, modifier::YearRepr::LastTwo) => {
-                        self.set_iso_year_last_two(value.cast_unsigned().truncate())
-                    }
-                }
-                .ok_or(InvalidComponent("year"))?;
-                Ok(remaining)
-            }
-            Component::Hour(modifiers) => {
-                let ParsedItem(remaining, value) =
-                    parse_hour(input, modifiers).ok_or(InvalidComponent("hour"))?;
-                if modifiers.is_12_hour_clock {
-                    NonZero::new(value).and_then(|value| self.set_hour_12(value))
-                } else {
-                    self.set_hour_24(value)
-                }
-                .ok_or(InvalidComponent("hour"))?;
-                Ok(remaining)
-            }
-            Component::Minute(modifiers) => parse_minute(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_minute(value)))
-                .ok_or(InvalidComponent("minute")),
-            Component::Period(modifiers) => parse_period(input, modifiers)
-                .and_then(|parsed| {
-                    parsed.consume_value(|value| self.set_hour_12_is_pm(value == Period::Pm))
-                })
-                .ok_or(InvalidComponent("period")),
-            Component::Second(modifiers) => parse_second(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_second(value)))
-                .ok_or(InvalidComponent("second")),
-            Component::Subsecond(modifiers) => parse_subsecond(input, modifiers)
-                .and_then(|parsed| parsed.consume_value(|value| self.set_subsecond(value)))
-                .ok_or(InvalidComponent("subsecond")),
-            Component::OffsetHour(modifiers) => parse_offset_hour(input, modifiers)
-                .and_then(|parsed| {
-                    parsed.consume_value(|(value, is_negative)| {
-                        self.set_offset_hour(value)?;
-                        self.offset_is_negative = is_negative;
-                        Some(())
-                    })
-                })
-                .ok_or(InvalidComponent("offset hour")),
-            Component::OffsetMinute(modifiers) => parse_offset_minute(input, modifiers)
-                .and_then(|parsed| {
-                    parsed.consume_value(|value| self.set_offset_minute_signed(value))
-                })
-                .ok_or(InvalidComponent("offset minute")),
-            Component::OffsetSecond(modifiers) => parse_offset_second(input, modifiers)
-                .and_then(|parsed| {
-                    parsed.consume_value(|value| self.set_offset_second_signed(value))
-                })
-                .ok_or(InvalidComponent("offset second")),
-            Component::Ignore(modifiers) => parse_ignore(input, modifiers)
-                .map(ParsedItem::<()>::into_inner)
-                .ok_or(InvalidComponent("ignore")),
-            Component::UnixTimestamp(modifiers) => parse_unix_timestamp(input, modifiers)
-                .and_then(|parsed| {
-                    parsed.consume_value(|value| self.set_unix_timestamp_nanos(value))
-                })
-                .ok_or(InvalidComponent("unix_timestamp")),
-            Component::End(modifiers) => parse_end(input, modifiers)
-                .map(ParsedItem::<()>::into_inner)
-                .ok_or(error::ParseFromDescription::UnexpectedTrailingCharacters),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Getter methods
@@ -1080,53 +1080,53 @@ impl TryFrom<Parsed> for PrimitiveDateTime {
     type Error = error::TryFromParsed;
 
     #[inline]
-    fn try_from(parsed: Parsed) -> Result<Self, Self::Error> {
-        Ok(Self::new(parsed.try_into()?, parsed.try_into()?))
-    }
+    fn try_from(parsed: Parsed) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Parsed> for UtcDateTime {
     type Error = error::TryFromParsed;
 
     #[inline]
-    fn try_from(mut parsed: Parsed) -> Result<Self, Self::Error> {
-        if let Some(timestamp) = parsed.unix_timestamp_nanos() {
-            let mut value = Self::from_unix_timestamp_nanos(timestamp)?;
-            if let Some(subsecond) = parsed.subsecond() {
-                value = value.replace_nanosecond(subsecond)?;
-            }
-            return Ok(value);
-        }
+    fn try_from(mut parsed: Parsed) -> Result<Self, Self::Error> { unreachable!() 
 
-        // Some well-known formats explicitly allow leap seconds. We don't currently support them,
-        // so treat it as the nearest preceding moment that can be represented. Because leap seconds
-        // always fall at the end of a month UTC, reject any that are at other times.
-        let leap_second_input = if parsed.leap_second_allowed && parsed.second() == Some(60) {
-            if parsed.set_second(59).is_none() {
-                bug!("59 is a valid second");
-            }
-            if parsed.set_subsecond(999_999_999).is_none() {
-                bug!("999_999_999 is a valid subsecond");
-            }
-            true
-        } else {
-            false
-        };
 
-        let dt = OffsetDateTime::new_in_offset(
-            Date::try_from(parsed)?,
-            Time::try_from(parsed)?,
-            utc_offset_try_from_parsed::<false>(parsed)?,
-        )
-        .to_utc();
 
-        if leap_second_input && !dt.is_valid_leap_second_stand_in() {
-            return Err(error::TryFromParsed::ComponentRange(
-                error::ComponentRange::conditional("second"),
-            ));
-        }
-        Ok(dt)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<Parsed> for OffsetDateTime {

@@ -36,14 +36,14 @@ impl crate::private::Sealed for BidiMirroringGlyph {}
 impl AsULE for BidiMirroringGlyph {
     type ULE = RawBytesULE<3>;
 
-    fn to_unaligned(self) -> Self::ULE {
-        let [a, b, c, _] = TrieValue::to_u32(self).to_le_bytes();
-        RawBytesULE([a, b, c])
-    }
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        let [a, b, c] = unaligned.0;
-        TrieValue::try_from_u32(u32::from_le_bytes([a, b, c, 0])).unwrap_or_default()
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+
+}
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+
+}
 }
 
 /// The enum represents `Bidi_Paired_Bracket_Type`.
@@ -119,71 +119,71 @@ use crate::props::BidiClass;
 /// ```
 #[cfg(feature = "unicode_bidi")]
 impl unicode_bidi::data_source::BidiDataSource for crate::CodePointMapDataBorrowed<'_, BidiClass> {
-    fn bidi_class(&self, c: char) -> unicode_bidi::BidiClass {
-        self.get(c).into()
-    }
+    fn bidi_class(&self, c: char) -> unicode_bidi::BidiClass { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "unicode_bidi")]
 impl From<BidiClass> for unicode_bidi::BidiClass {
-    fn from(value: BidiClass) -> Self {
-        match value {
-            BidiClass::LeftToRight => unicode_bidi::BidiClass::L,
-            BidiClass::RightToLeft => unicode_bidi::BidiClass::R,
-            BidiClass::EuropeanNumber => unicode_bidi::BidiClass::EN,
-            BidiClass::EuropeanSeparator => unicode_bidi::BidiClass::ES,
-            BidiClass::EuropeanTerminator => unicode_bidi::BidiClass::ET,
-            BidiClass::ArabicNumber => unicode_bidi::BidiClass::AN,
-            BidiClass::CommonSeparator => unicode_bidi::BidiClass::CS,
-            BidiClass::ParagraphSeparator => unicode_bidi::BidiClass::B,
-            BidiClass::SegmentSeparator => unicode_bidi::BidiClass::S,
-            BidiClass::WhiteSpace => unicode_bidi::BidiClass::WS,
-            BidiClass::OtherNeutral => unicode_bidi::BidiClass::ON,
-            BidiClass::LeftToRightEmbedding => unicode_bidi::BidiClass::LRE,
-            BidiClass::LeftToRightOverride => unicode_bidi::BidiClass::LRO,
-            BidiClass::ArabicLetter => unicode_bidi::BidiClass::AL,
-            BidiClass::RightToLeftEmbedding => unicode_bidi::BidiClass::RLE,
-            BidiClass::RightToLeftOverride => unicode_bidi::BidiClass::RLO,
-            BidiClass::PopDirectionalFormat => unicode_bidi::BidiClass::PDF,
-            BidiClass::NonspacingMark => unicode_bidi::BidiClass::NSM,
-            BidiClass::BoundaryNeutral => unicode_bidi::BidiClass::BN,
-            BidiClass::FirstStrongIsolate => unicode_bidi::BidiClass::FSI,
-            BidiClass::LeftToRightIsolate => unicode_bidi::BidiClass::LRI,
-            BidiClass::RightToLeftIsolate => unicode_bidi::BidiClass::RLI,
-            BidiClass::PopDirectionalIsolate => unicode_bidi::BidiClass::PDI,
-            // This must not happen.
-            _ => unicode_bidi::BidiClass::ON,
-        }
-    }
+    fn from(value: BidiClass) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "unicode_bidi")]
 impl From<unicode_bidi::BidiClass> for BidiClass {
-    fn from(value: unicode_bidi::BidiClass) -> Self {
-        match value {
-            unicode_bidi::BidiClass::L => BidiClass::LeftToRight,
-            unicode_bidi::BidiClass::R => BidiClass::RightToLeft,
-            unicode_bidi::BidiClass::EN => BidiClass::EuropeanNumber,
-            unicode_bidi::BidiClass::ES => BidiClass::EuropeanSeparator,
-            unicode_bidi::BidiClass::ET => BidiClass::EuropeanTerminator,
-            unicode_bidi::BidiClass::AN => BidiClass::ArabicNumber,
-            unicode_bidi::BidiClass::CS => BidiClass::CommonSeparator,
-            unicode_bidi::BidiClass::B => BidiClass::ParagraphSeparator,
-            unicode_bidi::BidiClass::S => BidiClass::SegmentSeparator,
-            unicode_bidi::BidiClass::WS => BidiClass::WhiteSpace,
-            unicode_bidi::BidiClass::ON => BidiClass::OtherNeutral,
-            unicode_bidi::BidiClass::LRE => BidiClass::LeftToRightEmbedding,
-            unicode_bidi::BidiClass::LRO => BidiClass::LeftToRightOverride,
-            unicode_bidi::BidiClass::AL => BidiClass::ArabicLetter,
-            unicode_bidi::BidiClass::RLE => BidiClass::RightToLeftEmbedding,
-            unicode_bidi::BidiClass::RLO => BidiClass::RightToLeftOverride,
-            unicode_bidi::BidiClass::PDF => BidiClass::PopDirectionalFormat,
-            unicode_bidi::BidiClass::NSM => BidiClass::NonspacingMark,
-            unicode_bidi::BidiClass::BN => BidiClass::BoundaryNeutral,
-            unicode_bidi::BidiClass::FSI => BidiClass::FirstStrongIsolate,
-            unicode_bidi::BidiClass::LRI => BidiClass::LeftToRightIsolate,
-            unicode_bidi::BidiClass::RLI => BidiClass::RightToLeftIsolate,
-            unicode_bidi::BidiClass::PDI => BidiClass::PopDirectionalIsolate,
-        }
-    }
+    fn from(value: unicode_bidi::BidiClass) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

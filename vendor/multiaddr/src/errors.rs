@@ -74,9 +74,9 @@ impl From<num::ParseIntError> for Error {
 }
 
 impl From<string::FromUtf8Error> for Error {
-    fn from(err: string::FromUtf8Error) -> Error {
-        Error::ParsingError(err.into())
-    }
+    fn from(err: string::FromUtf8Error) -> Error { unreachable!() 
+
+}
 }
 
 impl From<str::Utf8Error> for Error {

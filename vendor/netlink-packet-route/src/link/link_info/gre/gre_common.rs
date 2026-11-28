@@ -79,14 +79,14 @@ impl From<&GreEncapType> for u16 {
 }
 
 impl Display for GreEncapType {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            GreEncapType::None => write!(f, "none"),
-            GreEncapType::Fou => write!(f, "fou"),
-            GreEncapType::Gue => write!(f, "gue"),
-            GreEncapType::Other(d) => write!(f, "other({d})"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub(super) const IFLA_GRE_LINK: u16 = 1;

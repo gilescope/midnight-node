@@ -38,16 +38,16 @@ pub enum StorageKeyEncodeError {
 /// Encode a storage key prefix from a pallet name and storage entry name. This prefix
 /// is the first 32 bytes of any storage key which comes from a pallet, and is essentially
 /// `twox_128(pallet_name) + twox_128(storage_entry_name)`.
-pub fn encode_storage_key_prefix(pallet_name: &str, storage_entry: &str) -> [u8; 32] {
-    let mut prefix = [0u8; 32];
+pub fn encode_storage_key_prefix(pallet_name: &str, storage_entry: &str) -> [u8; 32] { unreachable!() 
 
-    let pallet_bytes = sp_crypto_hashing::twox_128(pallet_name.as_bytes());
-    let entry_bytes = sp_crypto_hashing::twox_128(storage_entry.as_bytes());
 
-    prefix[..16].copy_from_slice(&pallet_bytes);
-    prefix[16..].copy_from_slice(&entry_bytes);
 
-    prefix
+
+
+
+
+
+
 }
 
 /// Encode a complete storage key for a given pallet and storage entry and a set of keys that
@@ -91,18 +91,18 @@ where
     Info: StorageTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    // pre-allocate at least as many bytes as we need for the root/prefix.
-    let mut out = Vec::with_capacity(32);
-    encode_storage_key_to(
-        pallet_name,
-        storage_entry,
-        keys,
-        info,
-        type_resolver,
-        &mut out,
-    )?;
-    Ok(out)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a complete storage key for a given pallet and storage entry and a set of keys that
@@ -148,19 +148,19 @@ where
     Info: StorageTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    let storage_info = info
-        .storage_info(pallet_name, storage_entry)
-        .map_err(|e| StorageKeyEncodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    encode_storage_key_with_info_to(
-        pallet_name,
-        storage_entry,
-        keys,
-        &storage_info,
-        type_resolver,
-        out,
-    )
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a complete storage key for a given pallet and storage entry and a set of keys that
@@ -180,17 +180,17 @@ where
     Keys: IntoEncodableValues,
     Resolver: TypeResolver,
     <Resolver as TypeResolver>::TypeId: Clone + core::fmt::Debug,
-{
-    let mut out = Vec::with_capacity(32);
-    encode_storage_key_with_info_to(
-        pallet_name,
-        storage_entry,
-        keys,
-        storage_info,
-        type_resolver,
-        &mut out,
-    )?;
-    Ok(out)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a complete storage key for a given pallet and storage entry and a set of keys that
@@ -211,70 +211,70 @@ where
     Keys: IntoEncodableValues,
     Resolver: TypeResolver,
     <Resolver as TypeResolver>::TypeId: Clone + core::fmt::Debug,
-{
-    let num_encodable_values = keys.num_encodable_values();
+{ unreachable!() 
 
-    // If we provide more encodable values than there are keys, bail.
-    // If we provide less, that's ok and we just don't encode every part of the key
-    // (useful if eg iterating a bunch of entries under some prefix of a key).
-    if num_encodable_values > storage_info.keys.len() {
-        return Err(StorageKeyEncodeError::TooManyKeysProvided {
-            max_keys_expected: storage_info.keys.len(),
-        });
-    }
 
-    // Encode the prefix:
-    let prefix = encode_storage_key_prefix(pallet_name, storage_entry);
-    out.extend_from_slice(&prefix);
 
-    // Encode the keys:
-    let mut keys = keys.into_encodable_values();
-    let mut temp = Vec::with_capacity(32);
-    let iter = (0..num_encodable_values)
-        .zip(&*storage_info.keys)
-        .map(|(_, k)| k);
 
-    for key_info in iter {
-        keys.encode_next_value_to(key_info.key_id.clone(), type_resolver, &mut temp)
-            .map_err(StorageKeyEncodeError::EncodeError)?;
 
-        match key_info.hasher {
-            StorageHasher::Blake2_128 => {
-                let hash = sp_crypto_hashing::blake2_128(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Blake2_256 => {
-                let hash = sp_crypto_hashing::blake2_256(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Blake2_128Concat => {
-                let hash = sp_crypto_hashing::blake2_128(&temp);
-                out.extend_from_slice(&hash);
-                out.extend_from_slice(&temp);
-            }
-            StorageHasher::Twox128 => {
-                let hash = sp_crypto_hashing::twox_128(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Twox256 => {
-                let hash = sp_crypto_hashing::twox_256(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Twox64Concat => {
-                let hash = sp_crypto_hashing::twox_64(&temp);
-                out.extend_from_slice(&hash);
-                out.extend_from_slice(&temp);
-            }
-            StorageHasher::Identity => {
-                out.extend_from_slice(&temp);
-            }
-        }
 
-        // Clear our temp space ready for the next key.
-        temp.clear();
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode the end part of a storage key (ie everything except for the prefix that can be encoded
@@ -321,18 +321,18 @@ where
     Info: StorageTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    // pre-allocate at least as many bytes as we need for the root/prefix.
-    let mut out = Vec::with_capacity(32);
-    encode_storage_key_suffix_to(
-        pallet_name,
-        storage_entry,
-        keys,
-        info,
-        type_resolver,
-        &mut out,
-    )?;
-    Ok(out)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode the end part of a storage key (ie everything except for the prefix that can be encoded
@@ -381,12 +381,12 @@ where
     Info: StorageTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    let storage_info = info
-        .storage_info(pallet_name, storage_entry)
-        .map_err(|e| StorageKeyEncodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    encode_storage_key_suffix_with_info_to(keys, &storage_info, type_resolver, out)
+
+
+
+
 }
 
 /// Encode the end part of a storage key (ie everything except for the prefix that can be encoded
@@ -409,66 +409,66 @@ where
     Keys: IntoEncodableValues,
     Resolver: TypeResolver,
     <Resolver as TypeResolver>::TypeId: Clone + core::fmt::Debug,
-{
-    let num_encodable_values = keys.num_encodable_values();
+{ unreachable!() 
 
-    // If we provide more encodable values than there are keys, bail.
-    // If we provide less, that's ok and we just don't encode every part of the key
-    // (useful if eg iterating a bunch of entries under some prefix of a key).
-    if num_encodable_values > storage_info.keys.len() {
-        return Err(StorageKeyEncodeError::TooManyKeysProvided {
-            max_keys_expected: storage_info.keys.len(),
-        });
-    }
 
-    // Encode the keys:
-    let mut keys = keys.into_encodable_values();
-    let mut temp = Vec::with_capacity(32);
-    let iter = (0..num_encodable_values)
-        .zip(&*storage_info.keys)
-        .map(|(_, k)| k);
 
-    for key_info in iter {
-        keys.encode_next_value_to(key_info.key_id.clone(), type_resolver, &mut temp)
-            .map_err(StorageKeyEncodeError::EncodeError)?;
 
-        match key_info.hasher {
-            StorageHasher::Blake2_128 => {
-                let hash = sp_crypto_hashing::blake2_128(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Blake2_256 => {
-                let hash = sp_crypto_hashing::blake2_256(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Blake2_128Concat => {
-                let hash = sp_crypto_hashing::blake2_128(&temp);
-                out.extend_from_slice(&hash);
-                out.extend_from_slice(&temp);
-            }
-            StorageHasher::Twox128 => {
-                let hash = sp_crypto_hashing::twox_128(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Twox256 => {
-                let hash = sp_crypto_hashing::twox_256(&temp);
-                out.extend_from_slice(&hash);
-            }
-            StorageHasher::Twox64Concat => {
-                let hash = sp_crypto_hashing::twox_64(&temp);
-                out.extend_from_slice(&hash);
-                out.extend_from_slice(&temp);
-            }
-            StorageHasher::Identity => {
-                out.extend_from_slice(&temp);
-            }
-        }
 
-        // Clear our temp space ready for the next key.
-        temp.clear();
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

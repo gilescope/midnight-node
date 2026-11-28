@@ -14,18 +14,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_14")]
@@ -35,18 +35,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_15")]
@@ -56,18 +56,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_16")]
@@ -77,18 +77,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_17")]
@@ -98,18 +98,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "indexmap_1")]
@@ -119,18 +119,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "indexmap_2")]
@@ -140,18 +140,18 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // Hashset already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }
 
 impl<T> DuplicateInsertsLastWinsSet<T> for BTreeSet<T>
@@ -159,13 +159,13 @@ where
     T: Ord,
 {
     #[inline]
-    fn new(_size_hint: Option<usize>) -> Self {
-        Self::new()
-    }
+    fn new(_size_hint: Option<usize>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, value: T) {
-        // BTreeSet already fulfils the contract
-        self.replace(value);
-    }
+    fn replace(&mut self, value: T) { unreachable!() 
+
+
+}
 }

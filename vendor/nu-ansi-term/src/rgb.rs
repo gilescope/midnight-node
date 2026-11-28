@@ -25,37 +25,37 @@ impl Rgb {
         Self::new((hex >> 16) as u8, (hex >> 8) as u8, hex as u8)
     }
 
-    pub fn from_hex_string(hex: String) -> Self {
-        if hex.chars().count() == 8 && hex.starts_with("0x") {
-            // eprintln!("hex:{:?}", hex);
-            let (_, value_string) = hex.split_at(2);
-            // eprintln!("value_string:{:?}", value_string);
-            let int_val = u64::from_str_radix(value_string, 16);
-            match int_val {
-                Ok(num) => Self::new(
-                    ((num & 0xff0000) >> 16) as u8,
-                    ((num & 0xff00) >> 8) as u8,
-                    (num & 0xff) as u8,
-                ),
-                // Don't fail, just make the color black
-                // Should we fail?
-                _ => Self::new(0, 0, 0),
-            }
-        } else {
-            // Don't fail, just make the color black.
-            // Should we fail?
-            Self::new(0, 0, 0)
-        }
-    }
+    pub fn from_hex_string(hex: String) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new [Rgb] color with three [f32] values
-    pub fn from_f32(r: f32, g: f32, b: f32) -> Self {
-        Self::new(
-            (r.clamp(0.0, 1.0) * 255.0) as u8,
-            (g.clamp(0.0, 1.0) * 255.0) as u8,
-            (b.clamp(0.0, 1.0) * 255.0) as u8,
-        )
-    }
+    pub fn from_f32(r: f32, g: f32, b: f32) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a grayscale [Rgb] color
     #[inline]
@@ -64,9 +64,9 @@ impl Rgb {
     }
 
     /// Creates a grayscale [Rgb] color with a [f32] value
-    pub fn gray_f32(x: f32) -> Self {
-        Self::from_f32(x, x, x)
-    }
+    pub fn gray_f32(x: f32) -> Self { unreachable!() 
+
+}
 
     /// Creates a new [Rgb] color from a [HSL] color
     // pub fn from_hsl(hsl: HSL) -> Self {
@@ -97,30 +97,30 @@ impl Rgb {
     // }
 
     /// Computes the linear interpolation between `self` and `other` for `t`
-    pub fn lerp(&self, other: Self, t: f32) -> Self {
-        let t = t.clamp(0.0, 1.0);
-        self * (1.0 - t) + other * t
-    }
+    pub fn lerp(&self, other: Self, t: f32) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<(u8, u8, u8)> for Rgb {
-    fn from((r, g, b): (u8, u8, u8)) -> Self {
-        Self::new(r, g, b)
-    }
+    fn from((r, g, b): (u8, u8, u8)) -> Self { unreachable!() 
+
+}
 }
 
 impl From<(f32, f32, f32)> for Rgb {
-    fn from((r, g, b): (f32, f32, f32)) -> Self {
-        Self::from_f32(r, g, b)
-    }
+    fn from((r, g, b): (f32, f32, f32)) -> Self { unreachable!() 
+
+}
 }
 
 use crate::ANSIColorCode;
 use crate::TargetGround;
 impl ANSIColorCode for Rgb {
-    fn ansi_color_code(&self, target: TargetGround) -> String {
-        format!("{};2;{};{};{}", target.code() + 8, self.r, self.g, self.b)
-    }
+    fn ansi_color_code(&self, target: TargetGround) -> String { unreachable!() 
+
+}
 }
 
 overload::overload!(

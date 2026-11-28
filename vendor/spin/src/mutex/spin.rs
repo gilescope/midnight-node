@@ -273,26 +273,26 @@ impl<T: ?Sized, R> SpinMutex<T, R> {
 }
 
 impl<T: ?Sized + fmt::Debug, R> fmt::Debug for SpinMutex<T, R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self.try_lock() {
-            Some(guard) => write!(f, "Mutex {{ data: ")
-                .and_then(|()| (&*guard).fmt(f))
-                .and_then(|()| write!(f, "}}")),
-            None => write!(f, "Mutex {{ <locked> }}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized + Default, R> Default for SpinMutex<T, R> {
-    fn default() -> Self {
-        Self::new(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, R> From<T> for SpinMutex<T, R> {
-    fn from(data: T) -> Self {
-        Self::new(data)
-    }
+    fn from(data: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> SpinMutexGuard<'a, T> {
@@ -318,37 +318,37 @@ impl<'a, T: ?Sized> SpinMutexGuard<'a, T> {
 }
 
 impl<'a, T: ?Sized + fmt::Debug> fmt::Debug for SpinMutexGuard<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized + fmt::Display> fmt::Display for SpinMutexGuard<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> Deref for SpinMutexGuard<'a, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        // We know statically that only we are referencing data
-        unsafe { &*self.data }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: ?Sized> DerefMut for SpinMutexGuard<'a, T> {
-    fn deref_mut(&mut self) -> &mut T {
-        // We know statically that only we are referencing data
-        unsafe { &mut *self.data }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: ?Sized> Drop for SpinMutexGuard<'a, T> {
     /// The dropping of the MutexGuard will release the lock it was created from.
-    fn drop(&mut self) {
-        self.lock.store(false, Ordering::Release);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "lock_api")]
@@ -357,23 +357,23 @@ unsafe impl<R: RelaxStrategy> lock_api_crate::RawMutex for SpinMutex<(), R> {
 
     const INIT: Self = Self::new(());
 
-    fn lock(&self) {
-        // Prevent guard destructor running
-        core::mem::forget(Self::lock(self));
-    }
+    fn lock(&self) { unreachable!() 
 
-    fn try_lock(&self) -> bool {
-        // Prevent guard destructor running
-        Self::try_lock(self).map(core::mem::forget).is_some()
-    }
 
-    unsafe fn unlock(&self) {
-        self.force_unlock();
-    }
+}
 
-    fn is_locked(&self) -> bool {
-        Self::is_locked(self)
-    }
+    fn try_lock(&self) -> bool { unreachable!() 
+
+
+}
+
+    unsafe fn unlock(&self) { unreachable!() 
+
+}
+
+    fn is_locked(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

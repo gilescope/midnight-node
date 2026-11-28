@@ -561,10 +561,10 @@ mod v1_compatible {
 	where
 		D: Deserializer<'de>,
 		H: Deserialize<'de>,
-	{
-		let hash: H = serde::Deserialize::deserialize(deserializer)?;
-		Ok((hash, 0))
-	}
+	{ unreachable!() 
+
+
+}
 }
 
 /// Transaction pool that rejects all submitted transactions.

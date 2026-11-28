@@ -43,15 +43,15 @@ impl EpochT for EpochV0 {
 	type NextEpochDescriptor = NextEpochDescriptor;
 	type Slot = Slot;
 
-	fn increment(&self, descriptor: NextEpochDescriptor) -> EpochV0 {
-		EpochV0 {
-			epoch_index: self.epoch_index + 1,
-			start_slot: self.start_slot + self.duration,
-			duration: self.duration,
-			authorities: descriptor.authorities,
-			randomness: descriptor.randomness,
-		}
-	}
+	fn increment(&self, descriptor: NextEpochDescriptor) -> EpochV0 { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn start_slot(&self) -> Slot {
 		self.start_slot

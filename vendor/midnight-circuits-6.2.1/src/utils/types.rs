@@ -53,12 +53,12 @@ pub trait InnerValue: Clone + Debug {
 impl<T: InnerValue, const L: usize> InnerValue for [T; L] {
     type Element = [T::Element; L];
 
-    fn value(&self) -> Value<Self::Element> {
-        let val = Value::from_iter(self.iter().map(|val| val.value()));
-        // We know sizes will match due to the type system. The problem is
-        // that the type Value is not right enough.
-        val.map(|v: Vec<T::Element>| v.try_into().unwrap())
-    }
+    fn value(&self) -> Value<Self::Element> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Trait for accessing constant values of the inner value type of an assigned
@@ -73,16 +73,16 @@ pub trait InnerConstants: InnerValue {
 }
 
 impl<F: PrimeField> Instantiable<F> for AssignedNative<F> {
-    fn as_public_input(element: &F) -> Vec<F> {
-        vec![*element]
-    }
+    fn as_public_input(element: &F) -> Vec<F> { unreachable!() 
 
-    fn from_public_input(fields: &[F]) -> Option<F> {
-        match fields {
-            [f] => Some(*f),
-            _ => None,
-        }
-    }
+}
+
+    fn from_public_input(fields: &[F]) -> Option<F> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: PrimeField> InnerValue for AssignedNative<F> {
@@ -98,9 +98,9 @@ impl<F: PrimeField> InnerConstants for AssignedNative<F> {
         F::ZERO
     }
 
-    fn inner_one() -> F {
-        F::ONE
-    }
+    fn inner_one() -> F { unreachable!() 
+
+}
 }
 
 /// A trait for types that can be converted from and into BigUint.
@@ -113,13 +113,13 @@ pub trait FromBigUint: PartialEq + From<u64> + Add<Output = Self> + Neg<Output =
 }
 
 impl<F: PrimeField> FromBigUint for F {
-    fn from_biguint(x: BigUint) -> Self {
-        big_to_fe(x)
-    }
+    fn from_biguint(x: BigUint) -> Self { unreachable!() 
 
-    fn into_biguint(self) -> BigUint {
-        fe_to_big(self)
-    }
+}
+
+    fn into_biguint(self) -> BigUint { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

@@ -75,9 +75,9 @@ impl MemfdOptions {
 }
 
 impl Default for MemfdOptions {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Page size for a hugetlb anonymous file.
@@ -137,16 +137,16 @@ impl Memfd {
     pub fn try_from_fd<F>(fd: F) -> Result<Self, F>
     where
         F: AsRawFd + IntoRawFd,
-    {
-        if is_memfd(&fd) {
-            // SAFETY: from_raw_fd requires a valid, uniquely owned file descriptor.
-            // The IntoRawFd trait guarantees both conditions.
-            let file = unsafe { fs::File::from_raw_fd(fd.into_raw_fd()) };
-            Ok(Self { file })
-        } else {
-            Err(fd)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Try to convert a [`File`] object into a `Memfd`.
     ///
@@ -155,9 +155,9 @@ impl Memfd {
     /// Otherwise the supplied `File` is returned for further usage.
     ///
     /// [`File`]: fs::File
-    pub fn try_from_file(file: fs::File) -> Result<Self, fs::File> {
-        Self::try_from_fd(file)
-    }
+    pub fn try_from_file(file: fs::File) -> Result<Self, fs::File> { unreachable!() 
+
+}
 
     /// Return a reference to the backing [`File`].
     ///
@@ -169,21 +169,21 @@ impl Memfd {
     /// Convert `Memfd` to the backing [`File`].
     ///
     /// [`File`]: fs::File
-    pub fn into_file(self) -> fs::File {
-        self.file
-    }
+    pub fn into_file(self) -> fs::File { unreachable!() 
+
+}
 
     /// Obtain the current set of seals for the `Memfd`.
-    pub fn seals(&self) -> Result<sealing::SealsHashSet, crate::Error> {
-        let flags = Self::file_get_seals(&self.file)?;
-        Ok(sealing::bitflags_to_seals(flags))
-    }
+    pub fn seals(&self) -> Result<sealing::SealsHashSet, crate::Error> { unreachable!() 
+
+
+}
 
     /// Add a seal to the existing set of seals.
-    pub fn add_seal(&self, seal: sealing::FileSeal) -> Result<(), crate::Error> {
-        let flags = seal.bitflags();
-        self.add_seal_flags(flags)
-    }
+    pub fn add_seal(&self, seal: sealing::FileSeal) -> Result<(), crate::Error> { unreachable!() 
+
+
+}
 
     /// Add some seals to the existing set of seals.
     pub fn add_seals<'a>(
@@ -202,12 +202,12 @@ impl Memfd {
     }
 
     /// Return the current sealing bitflags.
-    fn file_get_seals(fp: &fs::File) -> Result<SealFlags, crate::Error> {
-        let r = rustix::fs::fcntl_get_seals(fp)
-            .map_err(Into::into)
-            .map_err(crate::Error::GetSeals)?;
-        Ok(r)
-    }
+    fn file_get_seals(fp: &fs::File) -> Result<SealFlags, crate::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromRawFd for Memfd {
@@ -221,32 +221,32 @@ impl FromRawFd for Memfd {
     /// `fd` must be a valid file descriptor representing a memfd file.
     ///
     /// [`Memfd`]: Memfd
-    unsafe fn from_raw_fd(fd: RawFd) -> Self {
-        let file = fs::File::from_raw_fd(fd);
-        Self { file }
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> Self { unreachable!() 
+
+
+}
 }
 
 impl AsRawFd for Memfd {
-    fn as_raw_fd(&self) -> RawFd {
-        self.file.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl IntoRawFd for Memfd {
-    fn into_raw_fd(self) -> RawFd {
-        self.into_file().into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }
 
 /// Check if a file descriptor is a memfd.
 ///
 /// Implemented by trying to retrieve the seals.
 /// If that fails, the fd is not a memfd.
-fn is_memfd<F: AsRawFd>(fd: &F) -> bool {
-    // SAFETY: For now, we trust the file descriptor returned by `as_raw_fd()`
-    // is valid. Once `AsFd` is stabilized in std, we can use that instead of
-    // `AsRawFd`, and eliminate this `unsafe` block.
-    let fd = unsafe { rustix::fd::BorrowedFd::borrow_raw(fd.as_raw_fd()) };
-    rustix::fs::fcntl_get_seals(fd).is_ok()
+fn is_memfd<F: AsRawFd>(fd: &F) -> bool { unreachable!() 
+
+
+
+
+
 }

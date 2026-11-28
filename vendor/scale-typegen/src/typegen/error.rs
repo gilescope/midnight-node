@@ -166,9 +166,9 @@ impl std::fmt::Display for SettingsValidationError {
 }
 
 impl SettingsValidationError {
-    pub(crate) fn is_empty(&self) -> bool {
-        self.derives_for_unknown_types.is_empty()
-            && self.attributes_for_unknown_types.is_empty()
-            && self.substitutes_for_unknown_types.is_empty()
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+}
 }

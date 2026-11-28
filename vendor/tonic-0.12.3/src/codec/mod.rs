@@ -72,21 +72,21 @@ pub struct BufferSettings {
 
 impl BufferSettings {
     /// Create a new `BufferSettings`
-    pub fn new(buffer_size: usize, yield_threshold: usize) -> Self {
-        Self {
-            buffer_size,
-            yield_threshold,
-        }
-    }
+    pub fn new(buffer_size: usize, yield_threshold: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for BufferSettings {
-    fn default() -> Self {
-        Self {
-            buffer_size: DEFAULT_CODEC_BUFFER_SIZE,
-            yield_threshold: DEFAULT_YIELD_THRESHOLD,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // 5 bytes
@@ -132,9 +132,9 @@ pub trait Encoder {
     fn encode(&mut self, item: Self::Item, dst: &mut EncodeBuf<'_>) -> Result<(), Self::Error>;
 
     /// Controls how tonic creates and expands encode buffers.
-    fn buffer_settings(&self) -> BufferSettings {
-        BufferSettings::default()
-    }
+    fn buffer_settings(&self) -> BufferSettings { unreachable!() 
+
+}
 }
 
 /// Decodes gRPC message types
@@ -153,7 +153,7 @@ pub trait Decoder {
     fn decode(&mut self, src: &mut DecodeBuf<'_>) -> Result<Option<Self::Item>, Self::Error>;
 
     /// Controls how tonic creates and expands decode buffers.
-    fn buffer_settings(&self) -> BufferSettings {
-        BufferSettings::default()
-    }
+    fn buffer_settings(&self) -> BufferSettings { unreachable!() 
+
+}
 }

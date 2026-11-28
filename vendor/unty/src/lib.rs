@@ -42,13 +42,13 @@ use core::{any::TypeId, marker::PhantomData, mem};
 /// # Safety
 ///
 /// This should not be used with types with lifetimes.
-pub unsafe fn unty<Src, Target: 'static>(x: Src) -> Result<Target, Src> {
-    if type_equal::<Src, Target>() {
-        let x = mem::ManuallyDrop::new(x);
-        Ok(mem::transmute_copy::<Src, Target>(&x))
-    } else {
-        Err(x)
-    }
+pub unsafe fn unty<Src, Target: 'static>(x: Src) -> Result<Target, Src> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Checks to see if the two types are equal.
@@ -75,32 +75,32 @@ pub unsafe fn unty<Src, Target: 'static>(x: Src) -> Result<Target, Src> {
 /// # }
 /// # foo("", "");
 /// ```
-pub fn type_equal<Src: ?Sized, Target: ?Sized>() -> bool {
-    non_static_type_id::<Src>() == non_static_type_id::<Target>()
+pub fn type_equal<Src: ?Sized, Target: ?Sized>() -> bool { unreachable!() 
+
 }
 
 // Code by dtolnay in a bincode issue:
 // https://github.com/bincode-org/bincode/issues/665#issue-1903241159
-fn non_static_type_id<T: ?Sized>() -> TypeId {
-    trait NonStaticAny {
-        fn get_type_id(&self) -> TypeId
-        where
-            Self: 'static;
-    }
+fn non_static_type_id<T: ?Sized>() -> TypeId { unreachable!() 
 
-    impl<T: ?Sized> NonStaticAny for PhantomData<T> {
-        fn get_type_id(&self) -> TypeId
-        where
-            Self: 'static,
-        {
-            TypeId::of::<T>()
-        }
-    }
 
-    let phantom_data = PhantomData::<T>;
-    NonStaticAny::get_type_id(unsafe {
-        mem::transmute::<&dyn NonStaticAny, &(dyn NonStaticAny + 'static)>(&phantom_data)
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]

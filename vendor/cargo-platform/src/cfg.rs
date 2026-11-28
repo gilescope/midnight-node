@@ -44,51 +44,51 @@ struct Parser<'a> {
 impl FromStr for Cfg {
     type Err = ParseError;
 
-    fn from_str(s: &str) -> Result<Cfg, Self::Err> {
-        let mut p = Parser::new(s);
-        let e = p.cfg()?;
-        if let Some(rest) = p.rest() {
-            return Err(ParseError::new(
-                p.t.orig,
-                UnterminatedExpression(rest.to_string()),
-            ));
-        }
-        Ok(e)
-    }
+    fn from_str(s: &str) -> Result<Cfg, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Cfg {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Cfg::Name(ref s) => s.fmt(f),
-            Cfg::KeyPair(ref k, ref v) => write!(f, "{} = \"{}\"", k, v),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl CfgExpr {
     /// Utility function to check if the key, "cfg(..)" matches the `target_cfg`
-    pub fn matches_key(key: &str, target_cfg: &[Cfg]) -> bool {
-        if key.starts_with("cfg(") && key.ends_with(')') {
-            let cfg = &key[4..key.len() - 1];
+    pub fn matches_key(key: &str, target_cfg: &[Cfg]) -> bool { unreachable!() 
 
-            CfgExpr::from_str(cfg)
-                .ok()
-                .map(|ce| ce.matches(target_cfg))
-                .unwrap_or(false)
-        } else {
-            false
-        }
-    }
 
-    pub fn matches(&self, cfg: &[Cfg]) -> bool {
-        match *self {
-            CfgExpr::Not(ref e) => !e.matches(cfg),
-            CfgExpr::All(ref e) => e.iter().all(|e| e.matches(cfg)),
-            CfgExpr::Any(ref e) => e.iter().any(|e| e.matches(cfg)),
-            CfgExpr::Value(ref e) => cfg.contains(e),
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn matches(&self, cfg: &[Cfg]) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl FromStr for CfgExpr {
@@ -108,28 +108,28 @@ impl FromStr for CfgExpr {
 }
 
 impl fmt::Display for CfgExpr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            CfgExpr::Not(ref e) => write!(f, "not({})", e),
-            CfgExpr::All(ref e) => write!(f, "all({})", CommaSep(e)),
-            CfgExpr::Any(ref e) => write!(f, "any({})", CommaSep(e)),
-            CfgExpr::Value(ref e) => write!(f, "{}", e),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct CommaSep<'a, T>(&'a [T]);
 
 impl<'a, T: fmt::Display> fmt::Display for CommaSep<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for (i, v) in self.0.iter().enumerate() {
-            if i > 0 {
-                write!(f, ", ")?;
-            }
-            write!(f, "{}", v)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Parser<'a> {

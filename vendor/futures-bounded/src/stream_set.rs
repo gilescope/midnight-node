@@ -14,12 +14,12 @@ pub struct StreamSet<O> {
 }
 
 impl<O> StreamSet<O> {
-    pub fn new(timeout: Duration, capacity: usize) -> Self {
-        Self {
-            id: 0,
-            inner: StreamMap::new(timeout, capacity),
-        }
-    }
+    pub fn new(timeout: Duration, capacity: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<O> StreamSet<O>
@@ -34,31 +34,31 @@ where
     pub fn try_push<F>(&mut self, stream: F) -> Result<(), BoxStream<O>>
     where
         F: Stream<Item = O> + Send + 'static,
-    {
-        self.id = self.id.wrapping_add(1);
+    { unreachable!() 
 
-        match self.inner.try_push(self.id, stream) {
-            Ok(()) => Ok(()),
-            Err(PushError::BeyondCapacity(w)) => Err(w),
-            Err(PushError::Replaced(_)) => unreachable!("we never reuse IDs"),
-        }
-    }
 
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
 
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
 
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> {
-        self.inner.poll_ready_unpin(cx)
-    }
 
-    pub fn poll_next_unpin(&mut self, cx: &mut Context<'_>) -> Poll<Option<Result<O, Timeout>>> {
-        let (_, res) = ready!(self.inner.poll_next_unpin(cx));
 
-        Poll::Ready(res)
-    }
+
+}
+
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
+
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
+
+}
+
+    pub fn poll_next_unpin(&mut self, cx: &mut Context<'_>) -> Poll<Option<Result<O, Timeout>>> { unreachable!() 
+
+
+
+}
 }

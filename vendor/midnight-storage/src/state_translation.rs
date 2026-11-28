@@ -357,9 +357,9 @@ impl<T: Storable<D>, D: DB> PersistentQueue<T, D> {
         self.queue.get(&self.start)
     }
 
-    pub fn back(&self) -> Option<&T> {
-        self.queue.get(&self.end.wrapping_sub(1))
-    }
+    pub fn back(&self) -> Option<&T> { unreachable!() 
+
+}
 
     pub fn push_front(&self, value: T) -> Self {
         let start = self.start.wrapping_sub(1);
@@ -389,16 +389,16 @@ impl<T: Storable<D>, D: DB> PersistentQueue<T, D> {
         }
     }
 
-    pub fn remove_back(&self) -> Self {
-        if self.start == self.end {
-            return self.clone();
-        }
-        Self {
-            start: self.start,
-            end: self.end.wrapping_sub(1),
-            queue: self.queue.remove(&self.end.wrapping_sub(1)),
-        }
-    }
+    pub fn remove_back(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 //#[derive(Storable)]
@@ -437,25 +437,25 @@ impl<T: Storable<D>, D: DB> Queue<T, D> {
         self.persistent_queue.is_empty() && self.transient_queue.is_empty()
     }
 
-    pub fn front(&self) -> Option<&T> {
-        self.transient_queue
-            .last()
-            .or_else(|| self.persistent_queue.front())
-    }
+    pub fn front(&self) -> Option<&T> { unreachable!() 
 
-    pub fn back(&self) -> Option<&T> {
-        self.persistent_queue
-            .back()
-            .or_else(|| self.transient_queue.first())
-    }
+
+
+}
+
+    pub fn back(&self) -> Option<&T> { unreachable!() 
+
+
+
+}
 
     pub fn push_front(&mut self, value: T) {
         self.transient_queue.push(value)
     }
 
-    pub fn push_back(&mut self, value: T) {
-        self.persistent_queue = self.persistent_queue.push_back(value);
-    }
+    pub fn push_back(&mut self, value: T) { unreachable!() 
+
+}
 
     pub fn remove_front(&mut self) -> Option<T> {
         if let Some(value) = self.transient_queue.pop() {
@@ -468,19 +468,19 @@ impl<T: Storable<D>, D: DB> Queue<T, D> {
         res
     }
 
-    pub fn remove_back(&mut self) -> Option<T> {
-        let persistent_back = self.persistent_queue.back().cloned();
-        if persistent_back.is_some() {
-            self.persistent_queue = self.persistent_queue.remove_back();
-            return persistent_back;
-        }
-        // If we reach here, the persistent queue must be empty
-        if self.transient_queue.is_empty() {
-            None
-        } else {
-            Some(self.transient_queue.remove(0))
-        }
-    }
+    pub fn remove_back(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait TranslationTable<D: DB>: Send + Sync + 'static {
@@ -651,15 +651,15 @@ impl<TABLE: TranslationTable<D>, D: DB> TranslationState<TABLE, D> {
         &self,
         id: &TranslationId,
         node: Sp<dyn Any + Send + Sync, D>,
-    ) -> io::Result<Self> {
-        let tl = TABLE::start(id, node)?;
-        let work_queue = self.work_queue.push_back(tl);
-        Ok(TranslationState {
-            work_queue,
-            cache: self.cache.clone(),
-            result: None,
-        })
-    }
+    ) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn run(&self, mut limit: CostDuration) -> io::Result<Self> {
         let mut cur = InflightTranslationState::from(self.clone());
@@ -772,25 +772,25 @@ impl<A: Storable<D> + Tagged, B: Storable<D> + Tagged, TABLE: TranslationTable<D
         })
     }
 
-    pub fn change_target(&self, target: Sp<A, D>) -> io::Result<Self> {
-        let tlid = TranslationId(A::tag(), B::tag());
-        Ok(TypedTranslationState {
-            state: self.state.change_target(&tlid, target.upcast())?,
-            _phantom1: PhantomData,
-            _phantom2: PhantomData,
-        })
-    }
+    pub fn change_target(&self, target: Sp<A, D>) -> io::Result<Self> { unreachable!() 
 
-    pub fn last_state(&self) -> io::Result<Sp<A, D>> {
-        let hash = self
-            .state
-            .work_queue
-            .back()
-            .expect("last state must exist")
-            .from
-            .clone();
-        default_storage::<D>().get_lazy(&hash.into())
-    }
+
+
+
+
+
+}
+
+    pub fn last_state(&self) -> io::Result<Sp<A, D>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub fn run(&self, limit: CostDuration) -> io::Result<Self> {
         Ok(TypedTranslationState {

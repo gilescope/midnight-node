@@ -36,17 +36,17 @@ pub struct Service {
 }
 
 impl Debug for Service {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		f.debug_tuple("AuthorityDiscoveryService").finish()
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A [`Service`] allows to interact with a [`crate::Worker`], e.g. by querying the
 /// [`crate::Worker`]'s local address cache for a given [`AuthorityId`].
 impl Service {
-	pub(crate) fn new(to_worker: mpsc::Sender<ServicetoWorkerMsg>) -> Self {
-		Self { to_worker }
-	}
+	pub(crate) fn new(to_worker: mpsc::Sender<ServicetoWorkerMsg>) -> Self { unreachable!() 
+
+}
 
 	/// Get the addresses for the given [`AuthorityId`] from the local address
 	/// cache.
@@ -63,16 +63,16 @@ impl Service {
 	pub async fn get_addresses_by_authority_id(
 		&mut self,
 		authority: AuthorityId,
-	) -> Option<HashSet<Multiaddr>> {
-		let (tx, rx) = oneshot::channel();
+	) -> Option<HashSet<Multiaddr>> { unreachable!() 
 
-		self.to_worker
-			.send(ServicetoWorkerMsg::GetAddressesByAuthorityId(authority, tx))
-			.await
-			.ok()?;
 
-		rx.await.ok().flatten()
-	}
+
+
+
+
+
+
+}
 
 	/// Get the [`AuthorityId`] for the given [`PeerId`] from the local address
 	/// cache.
@@ -82,14 +82,14 @@ impl Service {
 	pub async fn get_authority_ids_by_peer_id(
 		&mut self,
 		peer_id: PeerId,
-	) -> Option<HashSet<AuthorityId>> {
-		let (tx, rx) = oneshot::channel();
+	) -> Option<HashSet<AuthorityId>> { unreachable!() 
 
-		self.to_worker
-			.send(ServicetoWorkerMsg::GetAuthorityIdsByPeerId(peer_id, tx))
-			.await
-			.ok()?;
 
-		rx.await.ok().flatten()
-	}
+
+
+
+
+
+
+}
 }

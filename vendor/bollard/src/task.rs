@@ -44,18 +44,18 @@ impl Docker {
     pub async fn list_tasks(
         &self,
         options: Option<crate::query_parameters::ListTasksOptions>,
-    ) -> Result<Vec<Task>, Error> {
-        let url = "/tasks";
+    ) -> Result<Vec<Task>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -77,18 +77,18 @@ impl Docker {
     ///
     /// docker.inspect_task("my_task_id");
     /// ```
-    pub async fn inspect_task(&self, task_id: &str) -> Result<Task, Error> {
-        let url = format!("/tasks/{task_id}");
+    pub async fn inspect_task(&self, task_id: &str) -> Result<Task, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///

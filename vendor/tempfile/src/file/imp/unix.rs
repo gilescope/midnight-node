@@ -78,17 +78,17 @@ fn create_unix(dir: &Path) -> io::Result<File> {
     )
 }
 
-pub fn reopen(file: &File, path: &Path) -> io::Result<File> {
-    let new_file = OpenOptions::new().read(true).write(true).open(path)?;
-    let old_meta = rustix::fs::fstat(file)?;
-    let new_meta = rustix::fs::fstat(&new_file)?;
-    if old_meta.st_dev != new_meta.st_dev || old_meta.st_ino != new_meta.st_ino {
-        return Err(io::Error::new(
-            io::ErrorKind::NotFound,
-            "original tempfile has been replaced",
-        ));
-    }
-    Ok(new_file)
+pub fn reopen(file: &File, path: &Path) -> io::Result<File> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn persist(old_path: &Path, new_path: &Path, overwrite: bool) -> io::Result<()> {

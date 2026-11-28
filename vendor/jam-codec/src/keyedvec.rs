@@ -25,11 +25,11 @@ pub trait KeyedVec {
 }
 
 impl<T: Codec> KeyedVec for T {
-	fn to_keyed_vec(&self, prepend_key: &[u8]) -> Vec<u8> {
-		self.using_encoded(|slice| {
-			let mut r = prepend_key.to_vec();
-			r.extend(slice);
-			r
-		})
-	}
+	fn to_keyed_vec(&self, prepend_key: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
 }

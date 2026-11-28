@@ -94,27 +94,27 @@ impl_trivial!((), u8, u16, u32, u64, usize, String, Vec<u8>);
 impl<T: Group> Group for Option<T> {
 	type Fork = Option<T::Fork>;
 
-	fn to_fork(self) -> Self::Fork {
-		self.map(|a| a.to_fork())
-	}
+	fn to_fork(self) -> Self::Fork { unreachable!() 
+
+}
 }
 
 impl<T: Fork> Fork for Option<T> {
 	type Base = Option<T::Base>;
 
-	fn combine_with(&mut self, other: Self) {
-		*self = match (self.take(), other) {
-			(Some(mut a), Some(b)) => {
-				a.combine_with(b);
-				Some(a)
-			},
-			(a, b) => a.or(b),
-		};
-	}
+	fn combine_with(&mut self, other: Self) { unreachable!() 
 
-	fn to_base(self) -> Option<Self::Base> {
-		self.map(|x| x.to_base())
-	}
+
+
+
+
+
+
+}
+
+	fn to_base(self) -> Option<Self::Base> { unreachable!() 
+
+}
 }
 
 /// A collection of `ChainSpec` extensions.
@@ -138,24 +138,24 @@ pub trait Extension: Serialize + DeserializeOwned + Clone {
 		T: Group + 'static,
 		<Self::Forks as IsForks>::Extension: Extension,
 		<<Self::Forks as IsForks>::Extension as Group>::Fork: Extension,
-	{
-		self.get::<Forks<BlockNumber, <Self::Forks as IsForks>::Extension>>()?
-			.for_type()
-	}
+	{ unreachable!() 
+
+
+}
 }
 
 impl Extension for crate::NoExtension {
 	type Forks = Self;
 
-	fn get<T: 'static>(&self) -> Option<&T> {
-		None
-	}
-	fn get_any(&self, _t: TypeId) -> &dyn Any {
-		self
-	}
-	fn get_any_mut(&mut self, _: TypeId) -> &mut dyn Any {
-		self
-	}
+	fn get<T: 'static>(&self) -> Option<&T> { unreachable!() 
+
+}
+	fn get_any(&self, _t: TypeId) -> &dyn Any { unreachable!() 
+
+}
+	fn get_any_mut(&mut self, _: TypeId) -> &mut dyn Any { unreachable!() 
+
+}
 }
 
 pub trait IsForks {
@@ -177,9 +177,9 @@ pub struct Forks<BlockNumber: Ord, T: Group> {
 }
 
 impl<B: Ord, T: Group + Default> Default for Forks<B, T> {
-	fn default() -> Self {
-		Self { base: Default::default(), forks: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<B: Ord, T: Group> Forks<B, T>
@@ -187,22 +187,22 @@ where
 	T::Fork: Debug,
 {
 	/// Create new fork definition given the base and the forks.
-	pub fn new(base: T, forks: BTreeMap<B, T::Fork>) -> Self {
-		Self { base, forks }
-	}
+	pub fn new(base: T, forks: BTreeMap<B, T::Fork>) -> Self { unreachable!() 
+
+}
 
 	/// Return a set of parameters for `Group` including all forks up to `block` (inclusive).
-	pub fn at_block(&self, block: B) -> T {
-		let mut start = self.base.clone().to_fork();
+	pub fn at_block(&self, block: B) -> T { unreachable!() 
 
-		for (_, fork) in self.forks.range(..=block) {
-			start.combine_with(fork.clone());
-		}
 
-		start
-			.to_base()
-			.expect("We start from the `base` object, so it's always fully initialized; qed")
-	}
+
+
+
+
+
+
+
+}
 }
 
 impl<B, T> IsForks for Forks<B, T>
@@ -225,16 +225,16 @@ where
 	pub fn for_type<X>(&self) -> Option<Forks<B, X>>
 	where
 		X: Group + 'static,
-	{
-		let base = self.base.get::<X>()?.clone();
-		let forks = self
-			.forks
-			.iter()
-			.filter_map(|(k, v)| Some((k.clone(), v.get::<Option<X::Fork>>()?.clone()?)))
-			.collect();
+	{ unreachable!() 
 
-		Some(Forks { base, forks })
-	}
+
+
+
+
+
+
+
+}
 }
 
 impl<B, E> Extension for Forks<B, E>
@@ -244,29 +244,29 @@ where
 {
 	type Forks = Self;
 
-	fn get<T: 'static>(&self) -> Option<&T> {
-		if TypeId::of::<T>() == TypeId::of::<E>() {
-			<dyn Any>::downcast_ref(&self.base)
-		} else {
-			self.base.get()
-		}
-	}
+	fn get<T: 'static>(&self) -> Option<&T> { unreachable!() 
 
-	fn get_any(&self, t: TypeId) -> &dyn Any {
-		if t == TypeId::of::<E>() {
-			&self.base
-		} else {
-			self.base.get_any(t)
-		}
-	}
 
-	fn get_any_mut(&mut self, t: TypeId) -> &mut dyn Any {
-		if t == TypeId::of::<E>() {
-			&mut self.base
-		} else {
-			self.base.get_any_mut(t)
-		}
-	}
+
+
+
+}
+
+	fn get_any(&self, t: TypeId) -> &dyn Any { unreachable!() 
+
+
+
+
+
+}
+
+	fn get_any_mut(&mut self, t: TypeId) -> &mut dyn Any { unreachable!() 
+
+
+
+
+
+}
 
 	fn forks<BlockNumber, T>(&self) -> Option<Forks<BlockNumber, T>>
 	where
@@ -274,14 +274,14 @@ where
 		T: Group + 'static,
 		<Self::Forks as IsForks>::Extension: Extension,
 		<<Self::Forks as IsForks>::Extension as Group>::Fork: Extension,
-	{
-		if TypeId::of::<BlockNumber>() == TypeId::of::<B>() {
-			<dyn Any>::downcast_ref(&self.for_type::<T>()?).cloned()
-		} else {
-			self.get::<Forks<BlockNumber, <Self::Forks as IsForks>::Extension>>()?
-				.for_type()
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A subset of the `Extension` trait that only allows for querying extensions.
@@ -309,8 +309,8 @@ pub fn get_extension<T: 'static>(e: &dyn GetExtension) -> Option<&T> {
 }
 
 /// Helper function that queries an extension by type from `GetExtension` trait object.
-pub fn get_extension_mut<T: 'static>(e: &mut dyn GetExtension) -> Option<&mut T> {
-	<dyn Any>::downcast_mut(GetExtension::get_any_mut(e, TypeId::of::<T>()))
+pub fn get_extension_mut<T: 'static>(e: &mut dyn GetExtension) -> Option<&mut T> { unreachable!() 
+
 }
 
 #[cfg(test)]

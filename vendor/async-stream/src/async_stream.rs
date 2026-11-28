@@ -19,22 +19,22 @@ pin_project! {
 
 impl<T, U> AsyncStream<T, U> {
     #[doc(hidden)]
-    pub fn new(rx: Receiver<T>, generator: U) -> AsyncStream<T, U> {
-        AsyncStream {
-            rx,
-            done: false,
-            generator,
-        }
-    }
+    pub fn new(rx: Receiver<T>, generator: U) -> AsyncStream<T, U> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, U> FusedStream for AsyncStream<T, U>
 where
     U: Future<Output = ()>,
 {
-    fn is_terminated(&self) -> bool {
-        self.done
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, U> Stream for AsyncStream<T, U>
@@ -43,37 +43,37 @@ where
 {
     type Item = T;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let me = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if *me.done {
-            return Poll::Ready(None);
-        }
 
-        let mut dst = None;
-        let res = {
-            let _enter = me.rx.enter(&mut dst);
-            me.generator.poll(cx)
-        };
 
-        *me.done = res.is_ready();
 
-        if dst.is_some() {
-            return Poll::Ready(dst.take());
-        }
 
-        if *me.done {
-            Poll::Ready(None)
-        } else {
-            Poll::Pending
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.done {
-            (0, Some(0))
-        } else {
-            (0, None)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }

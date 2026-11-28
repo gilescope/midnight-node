@@ -14,64 +14,64 @@ pub trait AsyncStreamCipher: Sized {
     fn encrypt_inout(mut self, data: InOutBuf<'_, '_, u8>)
     where
         Self: BlockEncryptMut,
-    {
-        let (blocks, mut tail) = data.into_chunks();
-        self.encrypt_blocks_inout_mut(blocks);
-        let n = tail.len();
-        if n != 0 {
-            let mut block = Block::<Self>::default();
-            block[..n].copy_from_slice(tail.get_in());
-            self.encrypt_block_mut(&mut block);
-            tail.get_out().copy_from_slice(&block[..n]);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Decrypt data using `InOutBuf`.
     fn decrypt_inout(mut self, data: InOutBuf<'_, '_, u8>)
     where
         Self: BlockDecryptMut,
-    {
-        let (blocks, mut tail) = data.into_chunks();
-        self.decrypt_blocks_inout_mut(blocks);
-        let n = tail.len();
-        if n != 0 {
-            let mut block = Block::<Self>::default();
-            block[..n].copy_from_slice(tail.get_in());
-            self.decrypt_block_mut(&mut block);
-            tail.get_out().copy_from_slice(&block[..n]);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     /// Encrypt data in place.
     fn encrypt(self, buf: &mut [u8])
     where
         Self: BlockEncryptMut,
-    {
-        self.encrypt_inout(buf.into());
-    }
+    { unreachable!() 
+
+}
 
     /// Decrypt data in place.
     fn decrypt(self, buf: &mut [u8])
     where
         Self: BlockDecryptMut,
-    {
-        self.decrypt_inout(buf.into());
-    }
+    { unreachable!() 
+
+}
 
     /// Encrypt data from buffer to buffer.
     fn encrypt_b2b(self, in_buf: &[u8], out_buf: &mut [u8]) -> Result<(), NotEqualError>
     where
         Self: BlockEncryptMut,
-    {
-        InOutBuf::new(in_buf, out_buf).map(|b| self.encrypt_inout(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Decrypt data from buffer to buffer.
     fn decrypt_b2b(self, in_buf: &[u8], out_buf: &mut [u8]) -> Result<(), NotEqualError>
     where
         Self: BlockDecryptMut,
-    {
-        InOutBuf::new(in_buf, out_buf).map(|b| self.decrypt_inout(b))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Synchronous stream cipher core trait.
@@ -90,9 +90,9 @@ pub trait StreamCipher {
     /// If end of the keystream will be achieved with the given data length,
     /// method will return [`StreamCipherError`] without modifying provided `data`.
     #[inline]
-    fn try_apply_keystream(&mut self, buf: &mut [u8]) -> Result<(), StreamCipherError> {
-        self.try_apply_keystream_inout(buf.into())
-    }
+    fn try_apply_keystream(&mut self, buf: &mut [u8]) -> Result<(), StreamCipherError> { unreachable!() 
+
+}
 
     /// Apply keystream to `inout` data.
     ///
@@ -103,9 +103,9 @@ pub trait StreamCipher {
     /// If end of the keystream will be reached with the given data length,
     /// method will panic without modifying the provided `data`.
     #[inline]
-    fn apply_keystream_inout(&mut self, buf: InOutBuf<'_, '_, u8>) {
-        self.try_apply_keystream_inout(buf).unwrap();
-    }
+    fn apply_keystream_inout(&mut self, buf: InOutBuf<'_, '_, u8>) { unreachable!() 
+
+}
 
     /// Apply keystream to data in-place.
     ///
@@ -116,9 +116,9 @@ pub trait StreamCipher {
     /// If end of the keystream will be reached with the given data length,
     /// method will panic without modifying the provided `data`.
     #[inline]
-    fn apply_keystream(&mut self, buf: &mut [u8]) {
-        self.try_apply_keystream(buf).unwrap();
-    }
+    fn apply_keystream(&mut self, buf: &mut [u8]) { unreachable!() 
+
+}
 
     /// Apply keystream to data buffer-to-buffer.
     ///
@@ -133,11 +133,11 @@ pub trait StreamCipher {
         &mut self,
         input: &[u8],
         output: &mut [u8],
-    ) -> Result<(), StreamCipherError> {
-        InOutBuf::new(input, output)
-            .map_err(|_| StreamCipherError)
-            .and_then(|buf| self.try_apply_keystream_inout(buf))
-    }
+    ) -> Result<(), StreamCipherError> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for seekable stream ciphers.
@@ -161,17 +161,17 @@ pub trait StreamCipherSeek {
     ///
     /// # Panics
     /// If position can not be represented by type `T`
-    fn current_pos<T: SeekNum>(&self) -> T {
-        self.try_current_pos().unwrap()
-    }
+    fn current_pos<T: SeekNum>(&self) -> T { unreachable!() 
+
+}
 
     /// Seek to the given position
     ///
     /// # Panics
     /// If provided position value is bigger than keystream length
-    fn seek<T: SeekNum>(&mut self, pos: T) {
-        self.try_seek(pos).unwrap()
-    }
+    fn seek<T: SeekNum>(&mut self, pos: T) { unreachable!() 
+
+}
 }
 
 impl<C: StreamCipher> StreamCipher for &mut C {
@@ -179,9 +179,9 @@ impl<C: StreamCipher> StreamCipher for &mut C {
     fn try_apply_keystream_inout(
         &mut self,
         buf: InOutBuf<'_, '_, u8>,
-    ) -> Result<(), StreamCipherError> {
-        C::try_apply_keystream_inout(self, buf)
-    }
+    ) -> Result<(), StreamCipherError> { unreachable!() 
+
+}
 }
 
 /// Trait implemented for numeric types which can be used with the

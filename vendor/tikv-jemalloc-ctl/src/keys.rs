@@ -43,25 +43,25 @@ pub trait AsName {
 }
 
 impl AsName for [u8] {
-    fn name(&self) -> &Name {
-        assert!(
-            !self.is_empty(),
-            "cannot create Name from empty byte-string"
-        );
-        assert_eq!(
-            *self.last().unwrap(),
-            b'\0',
-            "cannot create Name from non-null-terminated byte-string \"{}\"",
-            str::from_utf8(self).unwrap()
-        );
-        unsafe { &*(self as *const Self as *const Name) }
-    }
+    fn name(&self) -> &Name { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsName for str {
-    fn name(&self) -> &Name {
-        self.as_bytes().name()
-    }
+    fn name(&self) -> &Name { unreachable!() 
+
+}
 }
 
 impl Name {
@@ -73,63 +73,63 @@ impl Name {
     }
 
     /// Returns the [`MibStr`] of `self` which is a key whose value is a string.
-    pub fn mib_str<T: MibArg>(&self) -> Result<MibStr<T>> {
-        assert!(
-            self.value_type_str(),
-            "key \"{}\" does not refer to a string",
-            self
-        );
-        let mut mib: MibStr<T> = MibStr::default();
-        raw::name_to_mib(&self.0, mib.0.as_mut())?;
-        Ok(mib)
-    }
+    pub fn mib_str<T: MibArg>(&self) -> Result<MibStr<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if `self` is a key in the _MALLCTL NAMESPCE_ referring to
     /// a null-terminated string.
-    pub fn value_type_str(&self) -> bool {
-        // remove the null-terminator:
-        let name = self.0.split_at(self.0.len() - 1).0;
-        if name.is_empty() {
-            return false;
-        }
-        debug_assert_ne!(*name.last().unwrap(), b'\0');
+    pub fn value_type_str(&self) -> bool { unreachable!() 
 
-        match name {
-            b"version"
-            | b"config.malloc_conf"
-            | b"opt.metadata_thp"
-            | b"opt.dss"
-            | b"opt.percpu_arena"
-            | b"opt.stats_print_opts"
-            | b"opt.junk"
-            | b"opt.thp"
-            | b"opt.prof_prefix"
-            | b"thread.prof.name"
-            | b"prof.dump" => true,
-            v if v.starts_with(b"arena.") && v.ends_with(b".dss") => true,
-            v if v.starts_with(b"stats.arenas.") && v.ends_with(b".dss") => {
-                true
-            }
-            _ => false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the name as null-terminated byte-string.
-    pub fn as_bytes(&self) -> &'static [u8] {
-        unsafe { &*(self as *const Self as *const [u8]) }
-    }
+    pub fn as_bytes(&self) -> &'static [u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Name {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", str::from_utf8(&self.0).unwrap())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Name {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", str::from_utf8(&self.0).unwrap())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Management Information Base of a non-string value.
@@ -143,41 +143,41 @@ pub struct Mib<T: MibArg>(T);
 pub struct MibStr<T: MibArg>(T);
 
 impl<T: MibArg> AsRef<[usize]> for Mib<T> {
-    fn as_ref(&self) -> &[usize] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[usize] { unreachable!() 
+
+}
 }
 
 impl<T: MibArg> AsMut<[usize]> for Mib<T> {
-    fn as_mut(&mut self) -> &mut [usize] {
-        self.0.as_mut()
-    }
+    fn as_mut(&mut self) -> &mut [usize] { unreachable!() 
+
+}
 }
 
 impl<T: MibArg> ops::Index<usize> for Mib<T> {
     type Output = usize;
-    fn index(&self, idx: usize) -> &Self::Output {
-        &self.0.as_ref()[idx]
-    }
+    fn index(&self, idx: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: MibArg> ops::IndexMut<usize> for Mib<T> {
-    fn index_mut(&mut self, idx: usize) -> &mut Self::Output {
-        &mut self.0.as_mut()[idx]
-    }
+    fn index_mut(&mut self, idx: usize) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: MibArg> ops::Index<usize> for MibStr<T> {
     type Output = usize;
-    fn index(&self, idx: usize) -> &Self::Output {
-        &self.0.as_ref()[idx]
-    }
+    fn index(&self, idx: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: MibArg> ops::IndexMut<usize> for MibStr<T> {
-    fn index_mut(&mut self, idx: usize) -> &mut Self::Output {
-        &mut self.0.as_mut()[idx]
-    }
+    fn index_mut(&mut self, idx: usize) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 /// Safe read access to the _MALLCTL NAMESPACE_.
@@ -223,136 +223,136 @@ impl_access!(isize);
 impl_access!(usize);
 
 impl<T: MibArg> Access<bool> for Mib<T> {
-    fn read(&self) -> Result<bool> {
-        unsafe {
-            let v: u8 = raw::read_mib(self.0.as_ref())?;
-            assert!(v == 0 || v == 1);
-            Ok(v == 1)
-        }
-    }
-    fn write(&self, value: bool) -> Result<()> {
-        unsafe { raw::write_mib(self.0.as_ref(), value) }
-    }
-    fn update(&self, value: bool) -> Result<bool> {
-        unsafe {
-            let v: u8 = raw::update_mib(self.0.as_ref(), value as u8)?;
-            Ok(v == 1)
-        }
-    }
+    fn read(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+}
+    fn write(&self, value: bool) -> Result<()> { unreachable!() 
+
+}
+    fn update(&self, value: bool) -> Result<bool> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Access<bool> for Name {
-    fn read(&self) -> Result<bool> {
-        unsafe {
-            let v: u8 = raw::read(&self.0)?;
-            assert!(v == 0 || v == 1);
-            Ok(v == 1)
-        }
-    }
-    fn write(&self, value: bool) -> Result<()> {
-        unsafe { raw::write(&self.0, value) }
-    }
-    fn update(&self, value: bool) -> Result<bool> {
-        unsafe {
-            let v: u8 = raw::update(&self.0, value as u8)?;
-            Ok(v == 1)
-        }
-    }
+    fn read(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+}
+    fn write(&self, value: bool) -> Result<()> { unreachable!() 
+
+}
+    fn update(&self, value: bool) -> Result<bool> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: MibArg> Access<&'static [u8]> for MibStr<T> {
-    fn read(&self) -> Result<&'static [u8]> {
-        // this is safe because the only safe way to construct a `MibStr` is by
-        // validating that the key refers to a byte-string value
-        unsafe { raw::read_str_mib(self.0.as_ref()) }
-    }
-    fn write(&self, value: &'static [u8]) -> Result<()> {
-        raw::write_str_mib(self.0.as_ref(), value)
-    }
-    fn update(&self, value: &'static [u8]) -> Result<&'static [u8]> {
-        // this is safe because the only safe way to construct a `MibStr` is by
-        // validating that the key refers to a byte-string value
-        unsafe { raw::update_str_mib(self.0.as_ref(), value) }
-    }
+    fn read(&self) -> Result<&'static [u8]> { unreachable!() 
+
+
+
+}
+    fn write(&self, value: &'static [u8]) -> Result<()> { unreachable!() 
+
+}
+    fn update(&self, value: &'static [u8]) -> Result<&'static [u8]> { unreachable!() 
+
+
+
+}
 }
 
 impl Access<&'static [u8]> for Name {
-    fn read(&self) -> Result<&'static [u8]> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        // this is safe because the key refers to a byte string:
-        unsafe { raw::read_str(&self.0) }
-    }
-    fn write(&self, value: &'static [u8]) -> Result<()> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        raw::write_str(&self.0, value)
-    }
-    fn update(&self, value: &'static [u8]) -> Result<&'static [u8]> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        // this is safe because the key refers to a byte string:
-        unsafe { raw::update_str(&self.0, value) }
-    }
+    fn read(&self) -> Result<&'static [u8]> { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn write(&self, value: &'static [u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
+    fn update(&self, value: &'static [u8]) -> Result<&'static [u8]> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: MibArg> Access<&'static str> for MibStr<T> {
-    fn read(&self) -> Result<&'static str> {
-        // this is safe because the only safe way to construct a `MibStr` is by
-        // validating that the key refers to a byte-string value
-        let s = unsafe { raw::read_str_mib(self.0.as_ref())? };
-        Ok(str::from_utf8(s).unwrap())
-    }
-    fn write(&self, value: &'static str) -> Result<()> {
-        raw::write_str_mib(self.0.as_ref(), value.as_bytes())
-    }
-    fn update(&self, value: &'static str) -> Result<&'static str> {
-        // this is safe because the only safe way to construct a `MibStr` is by
-        // validating that the key refers to a byte-string value
-        let s =
-            unsafe { raw::update_str_mib(self.0.as_ref(), value.as_bytes())? };
-        Ok(str::from_utf8(s).unwrap())
-    }
+    fn read(&self) -> Result<&'static str> { unreachable!() 
+
+
+
+
+}
+    fn write(&self, value: &'static str) -> Result<()> { unreachable!() 
+
+}
+    fn update(&self, value: &'static str) -> Result<&'static str> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Access<&'static str> for Name {
-    fn read(&self) -> Result<&'static str> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        // this is safe because the key refers to a byte string:
-        let s = unsafe { raw::read_str(&self.0)? };
-        Ok(str::from_utf8(s).unwrap())
-    }
-    fn write(&self, value: &'static str) -> Result<()> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        raw::write_str(&self.0, value.as_bytes())
-    }
-    fn update(&self, value: &'static str) -> Result<&'static str> {
-        assert!(
-            self.value_type_str(),
-            "the name \"{:?}\" does not refer to a byte string",
-            self
-        );
-        // this is safe because the key refers to a byte string:
-        let s = unsafe { raw::update_str(&self.0, value.as_bytes())? };
-        Ok(str::from_utf8(s).unwrap())
-    }
+    fn read(&self) -> Result<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+    fn write(&self, value: &'static str) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
+    fn update(&self, value: &'static str) -> Result<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

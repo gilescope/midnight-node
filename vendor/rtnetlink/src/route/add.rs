@@ -22,44 +22,44 @@ pub struct RouteAddRequest<T = IpAddr> {
 }
 
 impl<T> RouteAddRequest<T> {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self {
-        RouteAddRequest {
-            handle,
-            message,
-            replace: false,
-            _phantom: Default::default(),
-        }
-    }
+    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
 
-    pub fn message_mut(&mut self) -> &mut RouteMessage {
-        &mut self.message
-    }
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut RouteMessage { unreachable!() 
+
+}
 
     /// Replace existing matching route.
-    pub fn replace(self) -> Self {
-        Self {
-            replace: true,
-            ..self
-        }
-    }
+    pub fn replace(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Execute the request.
-    pub async fn execute(self) -> Result<(), Error> {
-        let RouteAddRequest {
-            mut handle,
-            message,
-            replace,
-            ..
-        } = self;
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::NewRoute(message));
-        let replace = if replace { NLM_F_REPLACE } else { NLM_F_EXCL };
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK | replace | NLM_F_CREATE;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

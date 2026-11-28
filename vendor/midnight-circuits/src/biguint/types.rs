@@ -80,17 +80,17 @@ impl<F: CircuitField> InnerConstants for AssignedBigUint<F> {
         BigUint::zero()
     }
 
-    fn inner_one() -> Self::Element {
-        BigUint::one()
-    }
+    fn inner_one() -> Self::Element { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> AssignedBigUint<F> {
     /// This function is the off-circuit analog of
     /// [crate::biguint::biguint_gadget::BigUintGadget::constrain_as_public_input].
-    pub fn as_public_input(element: &BigUint, nb_bits: u32) -> Vec<F> {
-        biguint_to_limbs(element, Some(nb_bits.div_ceil(LOG2_BASE)))
-    }
+    pub fn as_public_input(element: &BigUint, nb_bits: u32) -> Vec<F> { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> PartialEq for AssignedBigUint<F> {

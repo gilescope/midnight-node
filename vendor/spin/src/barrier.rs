@@ -107,28 +107,28 @@ impl<R: RelaxStrategy> Barrier<R> {
     ///     handle.join().unwrap();
     /// }
     /// ```
-    pub fn wait(&self) -> BarrierWaitResult {
-        let mut lock = self.lock.lock();
-        lock.count += 1;
+    pub fn wait(&self) -> BarrierWaitResult { unreachable!() 
 
-        if lock.count < self.num_threads {
-            // not the leader
-            let local_gen = lock.generation_id;
 
-            while local_gen == lock.generation_id && lock.count < self.num_threads {
-                drop(lock);
-                R::relax();
-                lock = self.lock.lock();
-            }
-            BarrierWaitResult(false)
-        } else {
-            // this thread is the leader,
-            //   and is responsible for incrementing the generation
-            lock.count = 0;
-            lock.generation_id = lock.generation_id.wrapping_add(1);
-            BarrierWaitResult(true)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R> Barrier<R> {
@@ -175,9 +175,9 @@ impl BarrierWaitResult {
     /// let barrier_wait_result = barrier.wait();
     /// println!("{:?}", barrier_wait_result.is_leader());
     /// ```
-    pub fn is_leader(&self) -> bool {
-        self.0
-    }
+    pub fn is_leader(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -49,9 +49,9 @@ use zeroize::Zeroize;
 pub struct PublicKey(EmbeddedGroupAffine);
 
 impl Distribution<PublicKey> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> PublicKey {
-        PublicKey(rng.r#gen())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> PublicKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -59,25 +59,25 @@ randomised_serialization_test!(PublicKey);
 tag_enforcement_test!(PublicKey);
 
 impl PartialEq for PublicKey {
-    fn eq(&self, other: &Self) -> bool {
-        self.0 == other.0
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Serialize for PublicKey {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let mut vec = Vec::new();
-        <PublicKey as Serializable>::serialize(self, &mut vec).map_err(S::Error::custom)?;
-        serializer.serialize_bytes(&vec)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for PublicKey {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let bytes = serde_bytes::ByteBuf::deserialize(deserializer)?;
-        <PublicKey as Deserializable>::deserialize(&mut &bytes[..], 0)
-            .map_err(serde::de::Error::custom)
-    }
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// A secret key, the discrete logarithm of the corresponding [`PublicKey`].
@@ -87,9 +87,9 @@ impl<'de> Deserialize<'de> for PublicKey {
 pub struct SecretKey(EmbeddedFr);
 
 impl Debug for SecretKey {
-    fn fmt(&self, formatter: &mut Formatter) -> fmt::Result {
-        write!(formatter, "<encryption secret key>")
-    }
+    fn fmt(&self, formatter: &mut Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 tag_enforcement_test!(SecretKey);
@@ -105,33 +105,33 @@ pub struct Ciphertext {
 }
 
 impl Serializable for Ciphertext {
-    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> {
-        Serializable::serialize(&self.c, writer)?;
-        Serializable::serialize(&self.ciph, writer)
-    }
-    fn serialized_size(&self) -> usize {
-        self.c.serialized_size() + self.ciph.serialized_size()
-    }
+    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+}
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Deserializable for Ciphertext {
     fn deserialize(
         reader: &mut impl std::io::Read,
         mut recursion_depth: u32,
-    ) -> std::io::Result<Self> {
-        Ciphertext::check_rec(&mut recursion_depth)?;
-        let c = EmbeddedGroupAffine::deserialize(reader, recursion_depth)?;
-        let ciph = <Vec<Fr> as Deserializable>::deserialize(reader, recursion_depth)?;
-        // See note in `decrypt` for why the identity element is excluded.
-        if c.is_identity() {
-            Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidData,
-                "ciphertext challenge may not be the identity element",
-            ))
-        } else {
-            Ok(Ciphertext { c, ciph })
-        }
-    }
+    ) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PublicKey {
@@ -164,9 +164,9 @@ impl SecretKey {
     pub const BYTES: usize = FR_BYTES;
 
     /// Initializes a key-pair.
-    pub fn new<R: Rng + CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        SecretKey(rng.r#gen())
-    }
+    pub fn new<R: Rng + CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+}
 
     /// Initialize a key-pair from arbitrary 64 bytes (little-endian) ensuring the result falls into the space by taking modulo
     pub fn from_uniform_bytes(bytes: &[u8; 64]) -> Self {
@@ -175,15 +175,15 @@ impl SecretKey {
     }
 
     /// Initialize a key-pair from repr bytes
-    pub fn from_repr(bytes: &[u8; Self::BYTES]) -> CtOption<Self> {
-        let val = embedded::Scalar::from_bytes(bytes);
-        val.map(|scalar| SecretKey(EmbeddedFr(scalar)))
-    }
+    pub fn from_repr(bytes: &[u8; Self::BYTES]) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     /// Converts a `SecretKey` into a raw bytes representation
-    pub fn repr(&self) -> [u8; Self::BYTES] {
-        self.0.0.to_bytes()
-    }
+    pub fn repr(&self) -> [u8; Self::BYTES] { unreachable!() 
+
+}
 
     /// Derives the public key from the secret key.
     pub fn public_key(&self) -> PublicKey {

@@ -35,13 +35,13 @@ pub enum StrSimError {
 }
 
 impl Display for StrSimError {
-    fn fmt(&self, fmt: &mut Formatter) -> Result<(), fmt::Error> {
-        let text = match self {
-            StrSimError::DifferentLengthArgs => "Differing length arguments provided",
-        };
+    fn fmt(&self, fmt: &mut Formatter) -> Result<(), fmt::Error> { unreachable!() 
 
-        write!(fmt, "{}", text)
-    }
+
+
+
+
+}
 }
 
 impl Error for StrSimError {}
@@ -55,20 +55,20 @@ where
     Iter1: IntoIterator<Item = Elem1>,
     Iter2: IntoIterator<Item = Elem2>,
     Elem1: PartialEq<Elem2>,
-{
-    let (mut ita, mut itb) = (a.into_iter(), b.into_iter());
-    let mut count = 0;
-    loop {
-        match (ita.next(), itb.next()) {
-            (Some(x), Some(y)) => {
-                if x != y {
-                    count += 1;
-                }
-            }
-            (None, None) => return Ok(count),
-            _ => return Err(StrSimError::DifferentLengthArgs),
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculates the number of positions in the two strings where the characters
@@ -81,8 +81,8 @@ where
 ///
 /// assert_eq!(Err(DifferentLengthArgs), hamming("hamming", "ham"));
 /// ```
-pub fn hamming(a: &str, b: &str) -> HammingResult {
-    generic_hamming(a.chars(), b.chars())
+pub fn hamming(a: &str, b: &str) -> HammingResult { unreachable!() 
+
 }
 
 /// Calculates the Jaro similarity between two sequences. The returned value
@@ -235,27 +235,27 @@ where
     &'a Iter1: IntoIterator<Item = Elem1>,
     &'b Iter2: IntoIterator<Item = Elem2>,
     Elem1: PartialEq<Elem2>,
-{
-    let b_len = b.into_iter().count();
+{ unreachable!() 
 
-    let mut cache: Vec<usize> = (1..b_len + 1).collect();
 
-    let mut result = b_len;
 
-    for (i, a_elem) in a.into_iter().enumerate() {
-        result = i + 1;
-        let mut distance_b = i;
 
-        for (j, b_elem) in b.into_iter().enumerate() {
-            let cost = usize::from(a_elem != b_elem);
-            let distance_a = distance_b + cost;
-            distance_b = cache[j];
-            result = min(result + 1, min(distance_a, distance_b + 1));
-            cache[j] = result;
-        }
-    }
 
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculates the minimum number of insertions, deletions, and substitutions
@@ -266,8 +266,8 @@ where
 ///
 /// assert_eq!(3, levenshtein("kitten", "sitting"));
 /// ```
-pub fn levenshtein(a: &str, b: &str) -> usize {
-    generic_levenshtein(&StringWrapper(a), &StringWrapper(b))
+pub fn levenshtein(a: &str, b: &str) -> usize { unreachable!() 
+
 }
 
 /// Calculates a normalized score of the Levenshtein algorithm between 0.0 and
@@ -282,11 +282,11 @@ pub fn levenshtein(a: &str, b: &str) -> usize {
 /// assert!(normalized_levenshtein("first", "").abs() < 0.00001);
 /// assert!((normalized_levenshtein("string", "string") - 1.0).abs() < 0.00001);
 /// ```
-pub fn normalized_levenshtein(a: &str, b: &str) -> f64 {
-    if a.is_empty() && b.is_empty() {
-        return 1.0;
-    }
-    1.0 - (levenshtein(a, b) as f64) / (a.chars().count().max(b.chars().count()) as f64)
+pub fn normalized_levenshtein(a: &str, b: &str) -> f64 { unreachable!() 
+
+
+
+
 }
 
 /// Like Levenshtein but allows for adjacent transpositions. Each substring can
@@ -297,49 +297,49 @@ pub fn normalized_levenshtein(a: &str, b: &str) -> f64 {
 ///
 /// assert_eq!(3, osa_distance("ab", "bca"));
 /// ```
-pub fn osa_distance(a: &str, b: &str) -> usize {
-    let b_len = b.chars().count();
-    // 0..=b_len behaves like 0..b_len.saturating_add(1) which could be a different size
-    // this leads to significantly worse code gen when swapping the vectors below
-    let mut prev_two_distances: Vec<usize> = (0..b_len + 1).collect();
-    let mut prev_distances: Vec<usize> = (0..b_len + 1).collect();
-    let mut curr_distances: Vec<usize> = vec![0; b_len + 1];
+pub fn osa_distance(a: &str, b: &str) -> usize { unreachable!() 
 
-    let mut prev_a_char = char::MAX;
-    let mut prev_b_char = char::MAX;
 
-    for (i, a_char) in a.chars().enumerate() {
-        curr_distances[0] = i + 1;
 
-        for (j, b_char) in b.chars().enumerate() {
-            let cost = usize::from(a_char != b_char);
-            curr_distances[j + 1] = min(
-                curr_distances[j] + 1,
-                min(prev_distances[j + 1] + 1, prev_distances[j] + cost),
-            );
-            if i > 0 && j > 0 && a_char != b_char && a_char == prev_b_char && b_char == prev_a_char
-            {
-                curr_distances[j + 1] = min(curr_distances[j + 1], prev_two_distances[j - 1] + 1);
-            }
 
-            prev_b_char = b_char;
-        }
 
-        mem::swap(&mut prev_two_distances, &mut prev_distances);
-        mem::swap(&mut prev_distances, &mut curr_distances);
-        prev_a_char = a_char;
-    }
 
-    // access prev_distances instead of curr_distances since we swapped
-    // them above. In case a is empty this would still contain the correct value
-    // from initializing the last element to b_len
-    prev_distances[b_len]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /* Returns the final index for a value in a single vector that represents a fixed
 2d grid */
-fn flat_index(i: usize, j: usize, width: usize) -> usize {
-    j * width + i
+fn flat_index(i: usize, j: usize, width: usize) -> usize { unreachable!() 
+
 }
 
 /// Like optimal string alignment, but substrings can be edited an unlimited
@@ -353,64 +353,64 @@ fn flat_index(i: usize, j: usize, width: usize) -> usize {
 pub fn generic_damerau_levenshtein<Elem>(a_elems: &[Elem], b_elems: &[Elem]) -> usize
 where
     Elem: Eq + Hash + Clone,
-{
-    let a_len = a_elems.len();
-    let b_len = b_elems.len();
+{ unreachable!() 
 
-    if a_len == 0 {
-        return b_len;
-    }
-    if b_len == 0 {
-        return a_len;
-    }
 
-    let width = a_len + 2;
-    let mut distances = vec![0; (a_len + 2) * (b_len + 2)];
-    let max_distance = a_len + b_len;
-    distances[0] = max_distance;
 
-    for i in 0..(a_len + 1) {
-        distances[flat_index(i + 1, 0, width)] = max_distance;
-        distances[flat_index(i + 1, 1, width)] = i;
-    }
 
-    for j in 0..(b_len + 1) {
-        distances[flat_index(0, j + 1, width)] = max_distance;
-        distances[flat_index(1, j + 1, width)] = j;
-    }
 
-    let mut elems: HashMap<Elem, usize> = HashMap::with_capacity(64);
 
-    for i in 1..(a_len + 1) {
-        let mut db = 0;
 
-        for j in 1..(b_len + 1) {
-            let k = match elems.get(&b_elems[j - 1]) {
-                Some(&value) => value,
-                None => 0,
-            };
 
-            let insertion_cost = distances[flat_index(i, j + 1, width)] + 1;
-            let deletion_cost = distances[flat_index(i + 1, j, width)] + 1;
-            let transposition_cost =
-                distances[flat_index(k, db, width)] + (i - k - 1) + 1 + (j - db - 1);
 
-            let mut substitution_cost = distances[flat_index(i, j, width)] + 1;
-            if a_elems[i - 1] == b_elems[j - 1] {
-                db = j;
-                substitution_cost -= 1;
-            }
 
-            distances[flat_index(i + 1, j + 1, width)] = min(
-                substitution_cost,
-                min(insertion_cost, min(deletion_cost, transposition_cost)),
-            );
-        }
 
-        elems.insert(a_elems[i - 1].clone(), i);
-    }
 
-    distances[flat_index(a_len + 1, b_len + 1, width)]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -419,9 +419,9 @@ struct RowId {
 }
 
 impl Default for RowId {
-    fn default() -> Self {
-        Self { val: -1 }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Default, Clone)]
@@ -448,120 +448,120 @@ impl<ValueType> Default for GrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Eq,
 {
-    fn default() -> Self {
-        Self {
-            used: 0,
-            fill: 0,
-            mask: -1,
-            map: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<ValueType> GrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Eq + Copy,
 {
-    fn get(&self, key: u32) -> ValueType {
-        self.map
-            .as_ref()
-            .map_or_else(|| Default::default(), |map| map[self.lookup(key)].value)
-    }
+    fn get(&self, key: u32) -> ValueType { unreachable!() 
 
-    fn get_mut(&mut self, key: u32) -> &mut ValueType {
-        if self.map.is_none() {
-            self.allocate();
-        }
 
-        let mut i = self.lookup(key);
-        if self
-            .map
-            .as_ref()
-            .expect("map should have been created above")[i]
-            .value
-            == Default::default()
-        {
-            self.fill += 1;
-            // resize when 2/3 full
-            if self.fill * 3 >= (self.mask + 1) * 2 {
-                self.grow((self.used + 1) * 2);
-                i = self.lookup(key);
-            }
 
-            self.used += 1;
-        }
+}
 
-        let elem = &mut self
-            .map
-            .as_mut()
-            .expect("map should have been created above")[i];
-        elem.key = key;
-        &mut elem.value
-    }
+    fn get_mut(&mut self, key: u32) -> &mut ValueType { unreachable!() 
 
-    fn allocate(&mut self) {
-        self.mask = 8 - 1;
-        self.map = Some(vec![GrowingHashmapMapElemChar::default(); 8]);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn allocate(&mut self) { unreachable!() 
+
+
+}
 
     /// lookup key inside the hashmap using a similar collision resolution
     /// strategy to `CPython` and `Ruby`
-    fn lookup(&self, key: u32) -> usize {
-        let hash = key;
-        let mut i = hash as usize & self.mask as usize;
+    fn lookup(&self, key: u32) -> usize { unreachable!() 
 
-        let map = self
-            .map
-            .as_ref()
-            .expect("callers have to ensure map is allocated");
 
-        if map[i].value == Default::default() || map[i].key == key {
-            return i;
-        }
 
-        let mut perturb = key;
-        loop {
-            i = (i * 5 + perturb as usize + 1) & self.mask as usize;
 
-            if map[i].value == Default::default() || map[i].key == key {
-                return i;
-            }
 
-            perturb >>= 5;
-        }
-    }
 
-    fn grow(&mut self, min_used: i32) {
-        let mut new_size = self.mask + 1;
-        while new_size <= min_used {
-            new_size <<= 1;
-        }
 
-        self.fill = self.used;
-        self.mask = new_size - 1;
 
-        let old_map = std::mem::replace(
-            self.map
-                .as_mut()
-                .expect("callers have to ensure map is allocated"),
-            vec![GrowingHashmapMapElemChar::<ValueType>::default(); new_size as usize],
-        );
 
-        for elem in old_map {
-            if elem.value != Default::default() {
-                let j = self.lookup(elem.key);
-                let new_elem = &mut self.map.as_mut().expect("map created above")[j];
-                new_elem.key = elem.key;
-                new_elem.value = elem.value;
-                self.used -= 1;
-                if self.used == 0 {
-                    break;
-                }
-            }
-        }
 
-        self.used = self.fill;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn grow(&mut self, min_used: i32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct HybridGrowingHashmapChar<ValueType> {
@@ -573,97 +573,97 @@ impl<ValueType> HybridGrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Copy + Eq,
 {
-    fn get(&self, key: char) -> ValueType {
-        let value = key as u32;
-        if value <= 255 {
-            let val_u8 = u8::try_from(value).expect("we check the bounds above");
-            self.extended_ascii[usize::from(val_u8)]
-        } else {
-            self.map.get(value)
-        }
-    }
+    fn get(&self, key: char) -> ValueType { unreachable!() 
 
-    fn get_mut(&mut self, key: char) -> &mut ValueType {
-        let value = key as u32;
-        if value <= 255 {
-            let val_u8 = u8::try_from(value).expect("we check the bounds above");
-            &mut self.extended_ascii[usize::from(val_u8)]
-        } else {
-            self.map.get_mut(value)
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn get_mut(&mut self, key: char) -> &mut ValueType { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<ValueType> Default for HybridGrowingHashmapChar<ValueType>
 where
     ValueType: Default + Clone + Copy + Eq,
 {
-    fn default() -> Self {
-        HybridGrowingHashmapChar {
-            map: GrowingHashmapChar::default(),
-            extended_ascii: [Default::default(); 256],
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 fn damerau_levenshtein_impl<Iter1, Iter2>(s1: Iter1, len1: usize, s2: Iter2, len2: usize) -> usize
 where
     Iter1: Iterator<Item = char> + Clone,
     Iter2: Iterator<Item = char> + Clone,
-{
-    // The implementations is based on the paper
-    // `Linear space string correction algorithm using the Damerau-Levenshtein distance`
-    // from Chunchun Zhao and Sartaj Sahni
-    //
-    // It has a runtime complexity of `O(N*M)` and a memory usage of `O(N+M)`.
-    let max_val = max(len1, len2) as isize + 1;
+{ unreachable!() 
 
-    let mut last_row_id = HybridGrowingHashmapChar::<RowId>::default();
 
-    let size = len2 + 2;
-    let mut fr = vec![max_val; size];
-    let mut r1 = vec![max_val; size];
-    let mut r: Vec<isize> = (max_val..max_val + 1)
-        .chain(0..(size - 1) as isize)
-        .collect();
 
-    for (i, ch1) in s1.enumerate().map(|(i, ch1)| (i + 1, ch1)) {
-        mem::swap(&mut r, &mut r1);
-        let mut last_col_id: isize = -1;
-        let mut last_i2l1 = r[1];
-        r[1] = i as isize;
-        let mut t = max_val;
 
-        for (j, ch2) in s2.clone().enumerate().map(|(j, ch2)| (j + 1, ch2)) {
-            let diag = r1[j] + isize::from(ch1 != ch2);
-            let left = r[j] + 1;
-            let up = r1[j + 1] + 1;
-            let mut temp = min(diag, min(left, up));
 
-            if ch1 == ch2 {
-                last_col_id = j as isize; // last occurence of s1_i
-                fr[j + 1] = r1[j - 1]; // save H_k-1,j-2
-                t = last_i2l1; // save H_i-2,l-1
-            } else {
-                let k = last_row_id.get(ch2).val;
-                let l = last_col_id;
 
-                if j as isize - l == 1 {
-                    let transpose = fr[j + 1] + (i as isize - k);
-                    temp = min(temp, transpose);
-                } else if i as isize - k == 1 {
-                    let transpose = t + (j as isize - l);
-                    temp = min(temp, transpose);
-                }
-            }
 
-            last_i2l1 = r[j + 1];
-            r[j + 1] = temp;
-        }
-        last_row_id.get_mut(ch1).val = i as isize;
-    }
 
-    r[len2 + 1] as usize
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Like optimal string alignment, but substrings can be edited an unlimited
@@ -674,8 +674,8 @@ where
 ///
 /// assert_eq!(2, damerau_levenshtein("ab", "bca"));
 /// ```
-pub fn damerau_levenshtein(a: &str, b: &str) -> usize {
-    damerau_levenshtein_impl(a.chars(), a.chars().count(), b.chars(), b.chars().count())
+pub fn damerau_levenshtein(a: &str, b: &str) -> usize { unreachable!() 
+
 }
 
 /// Calculates a normalized score of the Damerau–Levenshtein algorithm between
@@ -690,15 +690,15 @@ pub fn damerau_levenshtein(a: &str, b: &str) -> usize {
 /// assert!(normalized_damerau_levenshtein("tree", "").abs() < 0.00001);
 /// assert!((normalized_damerau_levenshtein("sunglasses", "sunglasses") - 1.0).abs() < 0.00001);
 /// ```
-pub fn normalized_damerau_levenshtein(a: &str, b: &str) -> f64 {
-    if a.is_empty() && b.is_empty() {
-        return 1.0;
-    }
+pub fn normalized_damerau_levenshtein(a: &str, b: &str) -> f64 { unreachable!() 
 
-    let len1 = a.chars().count();
-    let len2 = b.chars().count();
-    let dist = damerau_levenshtein_impl(a.chars(), len1, b.chars(), len2);
-    1.0 - (dist as f64) / (max(len1, len2) as f64)
+
+
+
+
+
+
+
 }
 
 /// Returns an Iterator of char tuples.
@@ -718,39 +718,39 @@ fn bigrams(s: &str) -> impl Iterator<Item = (char, char)> + '_ {
 /// assert_eq!(1.0, sorensen_dice("ferris", "ferris"));
 /// assert_eq!(0.8888888888888888, sorensen_dice("feris", "ferris"));
 /// ```
-pub fn sorensen_dice(a: &str, b: &str) -> f64 {
-    // implementation guided by
-    // https://github.com/aceakash/string-similarity/blob/f83ba3cd7bae874c20c429774e911ae8cff8bced/src/index.js#L6
+pub fn sorensen_dice(a: &str, b: &str) -> f64 { unreachable!() 
 
-    let a: String = a.chars().filter(|&x| !char::is_whitespace(x)).collect();
-    let b: String = b.chars().filter(|&x| !char::is_whitespace(x)).collect();
 
-    if a == b {
-        return 1.0;
-    }
 
-    if a.len() < 2 || b.len() < 2 {
-        return 0.0;
-    }
 
-    let mut a_bigrams: HashMap<(char, char), usize> = HashMap::new();
 
-    for bigram in bigrams(&a) {
-        *a_bigrams.entry(bigram).or_insert(0) += 1;
-    }
 
-    let mut intersection_size = 0_usize;
 
-    for bigram in bigrams(&b) {
-        a_bigrams.entry(bigram).and_modify(|bi| {
-            if *bi > 0 {
-                *bi -= 1;
-                intersection_size += 1;
-            }
-        });
-    }
 
-    (2 * intersection_size) as f64 / (a.len() + b.len() - 2) as f64
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

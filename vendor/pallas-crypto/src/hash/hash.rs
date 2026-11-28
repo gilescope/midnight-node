@@ -23,11 +23,11 @@ impl<const BYTES: usize> From<[u8; BYTES]> for Hash<BYTES> {
 }
 
 impl<const BYTES: usize> From<&[u8]> for Hash<BYTES> {
-    fn from(value: &[u8]) -> Self {
-        let mut hash = [0; BYTES];
-        hash.copy_from_slice(value);
-        Self::new(hash)
-    }
+    fn from(value: &[u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<const BYTES: usize> AsRef<[u8]> for Hash<BYTES> {
@@ -47,9 +47,9 @@ impl<const BYTES: usize> Deref for Hash<BYTES> {
 }
 
 impl<const BYTES: usize> PartialEq<[u8]> for Hash<BYTES> {
-    fn eq(&self, other: &[u8]) -> bool {
-        self.0.eq(other)
-    }
+    fn eq(&self, other: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl<const BYTES: usize> fmt::Debug for Hash<BYTES> {
@@ -68,11 +68,11 @@ impl<const BYTES: usize> fmt::Display for Hash<BYTES> {
 
 impl<const BYTES: usize> FromStr for Hash<BYTES> {
     type Err = hex::FromHexError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut bytes = [0; BYTES];
-        hex::decode_to_slice(s, &mut bytes)?;
-        Ok(Self::new(bytes))
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl<C, const BYTES: usize> minicbor::Encode<C> for Hash<BYTES> {

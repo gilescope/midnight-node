@@ -47,14 +47,14 @@ impl Default for Vary {
 }
 
 impl<const N: usize> From<[HeaderName; N]> for Vary {
-    fn from(arr: [HeaderName; N]) -> Self {
-        #[allow(deprecated)] // Can be changed when MSRV >= 1.53
-        Self::list(array::IntoIter::new(arr))
-    }
+    fn from(arr: [HeaderName; N]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Vec<HeaderName>> for Vary {
-    fn from(vec: Vec<HeaderName>) -> Self {
-        Self::list(vec)
-    }
+    fn from(vec: Vec<HeaderName>) -> Self { unreachable!() 
+
+}
 }

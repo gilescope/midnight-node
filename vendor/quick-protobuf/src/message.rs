@@ -16,22 +16,22 @@ use crate::writer::{Writer, WriterBackend};
 /// A trait to handle deserialization based on parsed `Field`s
 pub trait MessageWrite: Sized {
     /// Writes `Self` into W writer
-    fn write_message<W: WriterBackend>(&self, _: &mut Writer<W>) -> Result<()> {
-        Ok(())
-    }
+    fn write_message<W: WriterBackend>(&self, _: &mut Writer<W>) -> Result<()> { unreachable!() 
+
+}
 
     /// Computes necessary binary size of self once serialized in protobuf
-    fn get_size(&self) -> usize {
-        0
-    }
+    fn get_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Writes self into a file
     #[cfg(feature = "std")]
-    fn write_file<P: AsRef<Path>>(&self, p: P) -> Result<()> {
-        let file = BufWriter::new(File::create(p)?);
-        let mut writer = Writer::new(file);
-        self.write_message(&mut writer)
-    }
+    fn write_file<P: AsRef<Path>>(&self, p: P) -> Result<()> { unreachable!() 
+
+
+
+}
 }
 
 /// A trait to handle deserialization from protocol buffers.

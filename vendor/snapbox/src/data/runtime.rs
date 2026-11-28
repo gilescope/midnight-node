@@ -23,20 +23,20 @@ impl Runtime {
         }
     }
 
-    pub(crate) fn count(&mut self, path_prefix: &str) -> usize {
-        if let Some(entry) = self
-            .path_count
-            .iter_mut()
-            .find(|entry| entry.is(path_prefix))
-        {
-            entry.next()
-        } else {
-            let entry = PathRuntime::new(path_prefix);
-            let next = entry.count();
-            self.path_count.push(entry);
-            next
-        }
-    }
+    pub(crate) fn count(&mut self, path_prefix: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn write(&mut self, actual: &Data, inline: &Inline) -> std::io::Result<()> {
         let actual = actual.render().expect("`actual` must be UTF-8");
@@ -355,25 +355,25 @@ struct PathRuntime {
 }
 
 impl PathRuntime {
-    fn new(path_prefix: &str) -> Self {
-        Self {
-            path_prefix: path_prefix.to_owned(),
-            count: 0,
-        }
-    }
+    fn new(path_prefix: &str) -> Self { unreachable!() 
 
-    fn is(&self, path_prefix: &str) -> bool {
-        self.path_prefix == path_prefix
-    }
 
-    fn next(&mut self) -> usize {
-        self.count += 1;
-        self.count
-    }
 
-    fn count(&self) -> usize {
-        self.count
-    }
+
+}
+
+    fn is(&self, path_prefix: &str) -> bool { unreachable!() 
+
+}
+
+    fn next(&mut self) -> usize { unreachable!() 
+
+
+}
+
+    fn count(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

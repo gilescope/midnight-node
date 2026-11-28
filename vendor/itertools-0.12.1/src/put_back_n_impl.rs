@@ -20,11 +20,11 @@ pub struct PutBackN<I: Iterator> {
 pub fn put_back_n<I>(iterable: I) -> PutBackN<I::IntoIter>
 where
     I: IntoIterator,
-{
-    PutBackN {
-        top: Vec::new(),
-        iter: iterable.into_iter(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I: Iterator> PutBackN<I> {
@@ -43,28 +43,28 @@ impl<I: Iterator> PutBackN<I> {
     /// assert!(itertools::equal(it, 0..5));
     /// ```
     #[inline]
-    pub fn put_back(&mut self, x: I::Item) {
-        self.top.push(x);
-    }
+    pub fn put_back(&mut self, x: I::Item) { unreachable!() 
+
+}
 }
 
 impl<I: Iterator> Iterator for PutBackN<I> {
     type Item = I::Item;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.top.pop().or_else(|| self.iter.next())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        size_hint::add_scalar(self.iter.size_hint(), self.top.len())
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        init = self.top.into_iter().rfold(init, &mut f);
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+
+}
 }

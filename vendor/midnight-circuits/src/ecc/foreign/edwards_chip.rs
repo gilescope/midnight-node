@@ -391,13 +391,13 @@ where
     C: EdwardsCurve,
     B: FieldEmulationParams<F, C::Base>,
 {
-    fn inner_zero() -> C::CryptographicGroup {
-        C::CryptographicGroup::identity()
-    }
+    fn inner_zero() -> C::CryptographicGroup { unreachable!() 
 
-    fn inner_one() -> Self::Element {
-        C::CryptographicGroup::generator()
-    }
+}
+
+    fn inner_one() -> Self::Element { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -423,12 +423,12 @@ where
 {
     type Config = ForeignEdwardsEccConfig<C>;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F, C, B, S, N> ForeignEdwardsEccChip<F, C, B, S, N>
@@ -614,11 +614,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        self.as_public_input(layouter, assigned)?
-            .iter()
-            .try_for_each(|c| self.native_gadget.constrain_as_public_input(layouter, c))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Inherit assignment instructions for [AssignedField], from the
@@ -637,17 +637,17 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<<S::Scalar as InnerValue>::Element>,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign(layouter, value)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         constant: <S::Scalar as InnerValue>::Element,
-    ) -> Result<S::Scalar, Error> {
-        self.scalar_field_chip().assign_fixed(layouter, constant)
-    }
+    ) -> Result<S::Scalar, Error> { unreachable!() 
+
+}
 }
 
 impl<F, C, B, S, N> AssertionInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -675,31 +675,31 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         q: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<(), Error> {
-        let p_eq_q = self.is_equal(layouter, p, q)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &p_eq_q, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        let coordinates = constant.into().coordinates().expect("Edwards coordinates cannot fail");
-        self.base_field_chip().assert_equal_to_fixed(layouter, &p.x, coordinates.0)?;
-        self.base_field_chip().assert_equal_to_fixed(layouter, &p.y, coordinates.1)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        let p_eq_constant = self.is_equal_to_fixed(layouter, p, constant)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &p_eq_constant, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, C, B, S, N> EqualityInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -728,32 +728,32 @@ where
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
         constant: <AssignedForeignEdwardsPoint<F, C, B> as InnerValue>::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let coordinates = constant.into().coordinates().expect("Edwards coordinates cannot fail");
-        let eq_x = self.base_field_chip().is_equal_to_fixed(layouter, &p.x, coordinates.0)?;
-        let eq_y = self.base_field_chip().is_equal_to_fixed(layouter, &p.y, coordinates.1)?;
-        self.native_gadget.and(layouter, &[eq_x, eq_y])
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+
+
+}
 
     fn is_not_equal(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedForeignEdwardsPoint<F, C, B>,
         y: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal(layouter, x, y)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedForeignEdwardsPoint<F, C, B>,
         constant: <AssignedForeignEdwardsPoint<F, C, B> as InnerValue>::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, C, B, S, N> ZeroInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -770,9 +770,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         p: &AssignedForeignEdwardsPoint<F, C, B>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.is_equal_to_fixed(layouter, p, C::CryptographicGroup::identity())
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 impl<F, C, B, S, N> ControlFlowInstructions<F, AssignedForeignEdwardsPoint<F, C, B>>
@@ -1088,13 +1088,13 @@ where
         Ok(p)
     }
 
-    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.x.clone()
-    }
+    fn x_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
 
-    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate {
-        point.y.clone()
-    }
+}
+
+    fn y_coordinate(&self, point: &Self::Point) -> Self::Coordinate { unreachable!() 
+
+}
 
     fn x(
         &self,
@@ -1120,11 +1120,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<C::CryptographicGroup>,
-    ) -> Result<Self::Point, Error> {
-        let p = self.assign_point_unchecked(layouter, value)?;
-        self.assert_on_curve(layouter, &p.x, &p.y)?;
-        Ok(p)
-    }
+    ) -> Result<Self::Point, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Precomputed table of points for windowed MSM.

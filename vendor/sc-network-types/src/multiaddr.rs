@@ -68,9 +68,9 @@ impl Multiaddr {
 	}
 
 	/// Return a copy of this [`Multiaddr`]'s byte representation.
-	pub fn to_vec(&self) -> Vec<u8> {
-		self.multiaddr.to_vec()
-	}
+	pub fn to_vec(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl Display for Multiaddr {
@@ -87,9 +87,9 @@ impl Debug for Multiaddr {
 }
 
 impl AsRef<[u8]> for Multiaddr {
-	fn as_ref(&self) -> &[u8] {
-		self.multiaddr.as_ref()
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<LiteP2pMultiaddr> for Multiaddr {
@@ -127,10 +127,10 @@ impl From<Ipv6Addr> for Multiaddr {
 impl TryFrom<Vec<u8>> for Multiaddr {
 	type Error = ParseError;
 
-	fn try_from(v: Vec<u8>) -> Result<Self, ParseError> {
-		let multiaddr = LiteP2pMultiaddr::try_from(v)?;
-		Ok(Self { multiaddr })
-	}
+	fn try_from(v: Vec<u8>) -> Result<Self, ParseError> { unreachable!() 
+
+
+}
 }
 
 /// Error when parsing a [`Multiaddr`] from string.
@@ -186,17 +186,17 @@ impl FromStr for Multiaddr {
 impl TryFrom<String> for Multiaddr {
 	type Error = ParseError;
 
-	fn try_from(s: String) -> Result<Multiaddr, Self::Error> {
-		Self::from_str(&s)
-	}
+	fn try_from(s: String) -> Result<Multiaddr, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Multiaddr {
 	type Error = ParseError;
 
-	fn try_from(s: &'a str) -> Result<Multiaddr, Self::Error> {
-		Self::from_str(s)
-	}
+	fn try_from(s: &'a str) -> Result<Multiaddr, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Iterator over `Multiaddr` [`Protocol`]s.
@@ -220,9 +220,9 @@ impl<'a> IntoIterator for &'a Multiaddr {
 	type Item = Protocol<'a>;
 	type IntoIter = Iter<'a>;
 
-	fn into_iter(self) -> Iter<'a> {
-		self.multiaddr.into_iter().into()
-	}
+	fn into_iter(self) -> Iter<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> FromIterator<Protocol<'a>> for Multiaddr {

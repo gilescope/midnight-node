@@ -13,10 +13,10 @@ struct Args {
     count: u8,
 }
 
-fn main() {
-    let args = Args::parse();
+fn main() { unreachable!() 
 
-    for _ in 0..args.count {
-        println!("Hello {}!", args.name);
-    }
+
+
+
+
 }

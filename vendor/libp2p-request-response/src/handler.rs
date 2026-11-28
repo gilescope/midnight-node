@@ -255,9 +255,9 @@ where
             <Self as ConnectionHandler>::InboundOpenInfo,
             <Self as ConnectionHandler>::InboundProtocol,
         >,
-    ) {
-        void::unreachable(error)
-    }
+    ) { unreachable!() 
+
+}
 }
 
 /// The events emitted by the [`Handler`].
@@ -300,55 +300,55 @@ where
 }
 
 impl<TCodec: Codec> fmt::Debug for Event<TCodec> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Event::Request {
-                request_id,
-                request: _,
-                sender: _,
-            } => f
-                .debug_struct("Event::Request")
-                .field("request_id", request_id)
-                .finish(),
-            Event::Response {
-                request_id,
-                response: _,
-            } => f
-                .debug_struct("Event::Response")
-                .field("request_id", request_id)
-                .finish(),
-            Event::ResponseSent(request_id) => f
-                .debug_tuple("Event::ResponseSent")
-                .field(request_id)
-                .finish(),
-            Event::ResponseOmission(request_id) => f
-                .debug_tuple("Event::ResponseOmission")
-                .field(request_id)
-                .finish(),
-            Event::OutboundTimeout(request_id) => f
-                .debug_tuple("Event::OutboundTimeout")
-                .field(request_id)
-                .finish(),
-            Event::OutboundUnsupportedProtocols(request_id) => f
-                .debug_tuple("Event::OutboundUnsupportedProtocols")
-                .field(request_id)
-                .finish(),
-            Event::OutboundStreamFailed { request_id, error } => f
-                .debug_struct("Event::OutboundStreamFailed")
-                .field("request_id", &request_id)
-                .field("error", &error)
-                .finish(),
-            Event::InboundTimeout(request_id) => f
-                .debug_tuple("Event::InboundTimeout")
-                .field(request_id)
-                .finish(),
-            Event::InboundStreamFailed { request_id, error } => f
-                .debug_struct("Event::InboundStreamFailed")
-                .field("request_id", &request_id)
-                .field("error", &error)
-                .finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct OutboundMessage<TCodec: Codec> {
@@ -361,9 +361,9 @@ impl<TCodec> fmt::Debug for OutboundMessage<TCodec>
 where
     TCodec: Codec,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OutboundMessage").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<TCodec> ConnectionHandler for Handler<TCodec>

@@ -51,87 +51,87 @@ pub enum DisputeStatus {
 
 impl DisputeStatus {
 	/// Initialize the status to the active state.
-	pub fn active() -> DisputeStatus {
-		DisputeStatus::Active
-	}
+	pub fn active() -> DisputeStatus { unreachable!() 
+
+}
 
 	/// Move status to confirmed status, if not yet concluded/confirmed already.
-	pub fn confirm(self) -> DisputeStatus {
-		match self {
-			DisputeStatus::Active => DisputeStatus::Confirmed,
-			DisputeStatus::Confirmed => DisputeStatus::Confirmed,
-			DisputeStatus::ConcludedFor(_) | DisputeStatus::ConcludedAgainst(_) => self,
-		}
-	}
+	pub fn confirm(self) -> DisputeStatus { unreachable!() 
+
+
+
+
+
+}
 
 	/// Check whether the dispute is not a spam dispute.
-	pub fn is_confirmed_concluded(&self) -> bool {
-		match self {
-			&DisputeStatus::Confirmed |
-			&DisputeStatus::ConcludedFor(_) |
-			DisputeStatus::ConcludedAgainst(_) => true,
-			&DisputeStatus::Active => false,
-		}
-	}
+	pub fn is_confirmed_concluded(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Concluded valid?
-	pub fn has_concluded_for(&self) -> bool {
-		match self {
-			&DisputeStatus::ConcludedFor(_) => true,
-			_ => false,
-		}
-	}
+	pub fn has_concluded_for(&self) -> bool { unreachable!() 
+
+
+
+
+}
 	/// Concluded invalid?
-	pub fn has_concluded_against(&self) -> bool {
-		match self {
-			&DisputeStatus::ConcludedAgainst(_) => true,
-			_ => false,
-		}
-	}
+	pub fn has_concluded_against(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Transition the status to a new status after observing the dispute has concluded for the
 	/// candidate. This may be a no-op if the status was already concluded.
-	pub fn conclude_for(self, now: Timestamp) -> DisputeStatus {
-		match self {
-			DisputeStatus::Active | DisputeStatus::Confirmed => DisputeStatus::ConcludedFor(now),
-			DisputeStatus::ConcludedFor(at) => DisputeStatus::ConcludedFor(std::cmp::min(at, now)),
-			against => against,
-		}
-	}
+	pub fn conclude_for(self, now: Timestamp) -> DisputeStatus { unreachable!() 
+
+
+
+
+
+}
 
 	/// Transition the status to a new status after observing the dispute has concluded against the
 	/// candidate. This may be a no-op if the status was already concluded.
-	pub fn conclude_against(self, now: Timestamp) -> DisputeStatus {
-		match self {
-			DisputeStatus::Active | DisputeStatus::Confirmed => {
-				DisputeStatus::ConcludedAgainst(now)
-			},
-			DisputeStatus::ConcludedFor(at) => {
-				DisputeStatus::ConcludedAgainst(std::cmp::min(at, now))
-			},
-			DisputeStatus::ConcludedAgainst(at) => {
-				DisputeStatus::ConcludedAgainst(std::cmp::min(at, now))
-			},
-		}
-	}
+	pub fn conclude_against(self, now: Timestamp) -> DisputeStatus { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Whether the disputed candidate is possibly invalid.
-	pub fn is_possibly_invalid(&self) -> bool {
-		match self {
-			DisputeStatus::Active |
-			DisputeStatus::Confirmed |
-			DisputeStatus::ConcludedAgainst(_) => true,
-			DisputeStatus::ConcludedFor(_) => false,
-		}
-	}
+	pub fn is_possibly_invalid(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Yields the timestamp this dispute concluded at, if any.
-	pub fn concluded_at(&self) -> Option<Timestamp> {
-		match self {
-			DisputeStatus::Active | DisputeStatus::Confirmed => None,
-			DisputeStatus::ConcludedFor(at) | DisputeStatus::ConcludedAgainst(at) => Some(*at),
-		}
-	}
+	pub fn concluded_at(&self) -> Option<Timestamp> { unreachable!() 
+
+
+
+
+}
 }
 
 /// The choice here is fairly arbitrary. But any dispute that concluded more than a few minutes ago
@@ -141,8 +141,8 @@ impl DisputeStatus {
 pub const ACTIVE_DURATION_SECS: Timestamp = 180;
 
 /// Returns true if the dispute has concluded for longer than [`ACTIVE_DURATION_SECS`].
-pub fn dispute_is_inactive(status: &DisputeStatus, now: &Timestamp) -> bool {
-	let at = status.concluded_at();
+pub fn dispute_is_inactive(status: &DisputeStatus, now: &Timestamp) -> bool { unreachable!() 
 
-	at.is_some() && at.unwrap() + ACTIVE_DURATION_SECS < *now
+
+
 }

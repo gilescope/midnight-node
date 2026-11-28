@@ -15,27 +15,27 @@ impl<'data, T: Sync + 'data, const N: usize> IntoParallelIterator for &'data [T;
     type Item = &'data T;
     type Iter = Iter<'data, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        <&[T]>::into_par_iter(self)
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<'data, T: Send + 'data, const N: usize> IntoParallelIterator for &'data mut [T; N] {
     type Item = &'data mut T;
     type Iter = IterMut<'data, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        <&mut [T]>::into_par_iter(self)
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<T: Send, const N: usize> IntoParallelIterator for [T; N] {
     type Item = T;
     type Iter = IntoIter<T, N>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IntoIter { array: self }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 /// Parallel iterator that moves out of an array.
@@ -50,36 +50,36 @@ impl<T: Send, const N: usize> ParallelIterator for IntoIter<T, N> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(N)
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send, const N: usize> IndexedParallelIterator for IntoIter<T, N> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        N
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        unsafe {
-            // Drain every item, and then the local array can just fall out of scope.
-            let mut array = ManuallyDrop::new(self.array);
-            let producer = DrainProducer::new(array.as_mut_slice());
-            callback.callback(producer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

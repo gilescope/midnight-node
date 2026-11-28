@@ -20,12 +20,12 @@ pub enum LazyBool<T> {
 }
 
 impl<T> From<bool> for LazyBool<T> {
-    fn from(value: bool) -> Self {
-        match value {
-            false => Self::False,
-            true => Self::True,
-        }
-    }
+    fn from(value: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Helper to implement various binary operations on [`LazyBool`].
@@ -133,7 +133,7 @@ where
 {
     type Output = LazyBool<T>;
 
-    fn not(self) -> Self::Output {
-        !self.clone()
-    }
+    fn not(self) -> Self::Output { unreachable!() 
+
+}
 }

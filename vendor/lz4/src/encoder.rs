@@ -34,186 +34,186 @@ pub struct Encoder<W> {
 }
 
 impl EncoderBuilder {
-    pub fn new() -> Self {
-        EncoderBuilder {
-            block_size: BlockSize::Default,
-            block_mode: BlockMode::Linked,
-            checksum: ContentChecksum::ChecksumEnabled,
-            block_checksum: BlockChecksum::BlockChecksumEnabled,
-            level: 0,
-            auto_flush: false,
-            favor_dec_speed: false,
-            content_size: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn block_size(&mut self, block_size: BlockSize) -> &mut Self {
-        self.block_size = block_size;
-        self
-    }
 
-    pub fn block_mode(&mut self, block_mode: BlockMode) -> &mut Self {
-        self.block_mode = block_mode;
-        self
-    }
 
-    pub fn block_checksum(&mut self, block_checksum: BlockChecksum) -> &mut Self {
-        self.block_checksum = block_checksum;
-        self
-    }
 
-    pub fn checksum(&mut self, checksum: ContentChecksum) -> &mut Self {
-        self.checksum = checksum;
-        self
-    }
 
-    pub fn level(&mut self, level: u32) -> &mut Self {
-        self.level = level;
-        self
-    }
 
-    pub fn auto_flush(&mut self, auto_flush: bool) -> &mut Self {
-        self.auto_flush = auto_flush;
-        self
-    }
+
+
+
+
+}
+
+    pub fn block_size(&mut self, block_size: BlockSize) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn block_mode(&mut self, block_mode: BlockMode) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn block_checksum(&mut self, block_checksum: BlockChecksum) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn checksum(&mut self, checksum: ContentChecksum) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn level(&mut self, level: u32) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn auto_flush(&mut self, auto_flush: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Favor decompression speed over compression ratio. Requires compression
     /// level >=10.
-    pub fn favor_dec_speed(&mut self, favor_dec_speed: bool) -> &mut Self {
-        self.favor_dec_speed = favor_dec_speed;
-        self
-    }
+    pub fn favor_dec_speed(&mut self, favor_dec_speed: bool) -> &mut Self { unreachable!() 
 
-    pub fn content_size(&mut self, content_size: u64) -> &mut Self {
-        self.content_size = content_size;
-        self
-    }
 
-    pub fn build<W: Write>(&self, w: W) -> Result<Encoder<W>> {
-        let block_size = self.block_size.get_size();
-        let preferences = LZ4FPreferences {
-            frame_info: LZ4FFrameInfo {
-                block_size_id: self.block_size.clone(),
-                block_mode: self.block_mode.clone(),
-                content_checksum_flag: self.checksum.clone(),
-                content_size: self.content_size.clone(),
-                frame_type: FrameType::Frame,
-                dict_id: 0,
-                block_checksum_flag: self.block_checksum.clone(),
-            },
-            compression_level: self.level,
-            auto_flush: if self.auto_flush { 1 } else { 0 },
-            favor_dec_speed: if self.favor_dec_speed { 1 } else { 0 },
-            reserved: [0; 3],
-        };
-        let mut encoder = Encoder {
-            w,
-            c: EncoderContext::new()?,
-            limit: block_size,
-            buffer: Vec::with_capacity(check_error(unsafe {
-                LZ4F_compressBound(block_size as size_t, &preferences)
-            })?),
-        };
-        encoder.write_header(&preferences)?;
-        Ok(encoder)
-    }
+}
+
+    pub fn content_size(&mut self, content_size: u64) -> &mut Self { unreachable!() 
+
+
+}
+
+    pub fn build<W: Write>(&self, w: W) -> Result<Encoder<W>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<W: Write> Encoder<W> {
-    fn write_header(&mut self, preferences: &LZ4FPreferences) -> Result<()> {
-        unsafe {
-            let len = check_error(LZ4F_compressBegin(
-                self.c.c,
-                self.buffer.as_mut_ptr(),
-                self.buffer.capacity() as size_t,
-                preferences,
-            ))?;
-            self.buffer.set_len(len);
-        }
-        self.w.write_all(&self.buffer)
-    }
+    fn write_header(&mut self, preferences: &LZ4FPreferences) -> Result<()> { unreachable!() 
 
-    fn write_end(&mut self) -> Result<()> {
-        unsafe {
-            let len = check_error(LZ4F_compressEnd(
-                self.c.c,
-                self.buffer.as_mut_ptr(),
-                self.buffer.capacity() as size_t,
-                ptr::null(),
-            ))?;
-            self.buffer.set_len(len);
-        };
-        self.w.write_all(&self.buffer)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_end(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Immutable writer reference.
-    pub fn writer(&self) -> &W {
-        &self.w
-    }
+    pub fn writer(&self) -> &W { unreachable!() 
+
+}
 
     /// This function is used to flag that this session of compression is done
     /// with. The stream is finished up (final bytes are written), and then the
     /// wrapped writer is returned.
-    pub fn finish(mut self) -> (W, Result<()>) {
-        let result = self.write_end();
-        (self.w, result)
-    }
+    pub fn finish(mut self) -> (W, Result<()>) { unreachable!() 
+
+
+}
 }
 
 impl<W: Write> Write for Encoder<W> {
-    fn write(&mut self, buffer: &[u8]) -> Result<usize> {
-        let mut offset = 0;
-        while offset < buffer.len() {
-            let size = cmp::min(buffer.len() - offset, self.limit);
-            unsafe {
-                let len = check_error(LZ4F_compressUpdate(
-                    self.c.c,
-                    self.buffer.as_mut_ptr(),
-                    self.buffer.capacity() as size_t,
-                    buffer[offset..].as_ptr(),
-                    size as size_t,
-                    ptr::null(),
-                ))?;
-                self.buffer.set_len(len);
-                self.w.write_all(&self.buffer)?;
-            }
-            offset += size;
-        }
-        Ok(buffer.len())
-    }
+    fn write(&mut self, buffer: &[u8]) -> Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> Result<()> {
-        loop {
-            unsafe {
-                let len = check_error(LZ4F_flush(
-                    self.c.c,
-                    self.buffer.as_mut_ptr(),
-                    self.buffer.capacity() as size_t,
-                    ptr::null(),
-                ))?;
-                if len == 0 {
-                    break;
-                }
-                self.buffer.set_len(len);
-            };
-            self.w.write_all(&self.buffer)?;
-        }
-        self.w.flush()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn flush(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncoderContext {
-    fn new() -> Result<EncoderContext> {
-        let mut context = LZ4FCompressionContext(ptr::null_mut());
-        check_error(unsafe { LZ4F_createCompressionContext(&mut context, LZ4F_VERSION) })?;
-        Ok(EncoderContext { c: context })
-    }
+    fn new() -> Result<EncoderContext> { unreachable!() 
+
+
+
+}
 }
 
 impl Drop for EncoderContext {
-    fn drop(&mut self) {
-        unsafe { LZ4F_freeCompressionContext(self.c) };
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

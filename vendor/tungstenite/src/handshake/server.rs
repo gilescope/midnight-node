@@ -33,118 +33,118 @@ pub type Response = HttpResponse<()>;
 /// Server error response type.
 pub type ErrorResponse = HttpResponse<Option<String>>;
 
-fn create_parts<T>(request: &HttpRequest<T>) -> Result<Builder> {
-    if request.method() != http::Method::GET {
-        return Err(Error::Protocol(ProtocolError::WrongHttpMethod));
-    }
+fn create_parts<T>(request: &HttpRequest<T>) -> Result<Builder> { unreachable!() 
 
-    if request.version() < http::Version::HTTP_11 {
-        return Err(Error::Protocol(ProtocolError::WrongHttpVersion));
-    }
 
-    if !request
-        .headers()
-        .get("Connection")
-        .and_then(|h| h.to_str().ok())
-        .map(|h| h.split([' ', ',']).any(|p| p.eq_ignore_ascii_case("Upgrade")))
-        .unwrap_or(false)
-    {
-        return Err(Error::Protocol(ProtocolError::MissingConnectionUpgradeHeader));
-    }
 
-    if !request
-        .headers()
-        .get("Upgrade")
-        .and_then(|h| h.to_str().ok())
-        .map(|h| h.eq_ignore_ascii_case("websocket"))
-        .unwrap_or(false)
-    {
-        return Err(Error::Protocol(ProtocolError::MissingUpgradeWebSocketHeader));
-    }
 
-    if !request.headers().get("Sec-WebSocket-Version").map(|h| h == "13").unwrap_or(false) {
-        return Err(Error::Protocol(ProtocolError::MissingSecWebSocketVersionHeader));
-    }
 
-    let key = request
-        .headers()
-        .get("Sec-WebSocket-Key")
-        .ok_or(Error::Protocol(ProtocolError::MissingSecWebSocketKey))?;
 
-    let builder = Response::builder()
-        .status(StatusCode::SWITCHING_PROTOCOLS)
-        .version(request.version())
-        .header("Connection", "Upgrade")
-        .header("Upgrade", "websocket")
-        .header("Sec-WebSocket-Accept", derive_accept_key(key.as_bytes()));
 
-    Ok(builder)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create a response for the request.
-pub fn create_response(request: &Request) -> Result<Response> {
-    Ok(create_parts(request)?.body(())?)
+pub fn create_response(request: &Request) -> Result<Response> { unreachable!() 
+
 }
 
 /// Create a response for the request with a custom body.
 pub fn create_response_with_body<T1, T2>(
     request: &HttpRequest<T1>,
     generate_body: impl FnOnce() -> T2,
-) -> Result<HttpResponse<T2>> {
-    Ok(create_parts(request)?.body(generate_body())?)
+) -> Result<HttpResponse<T2>> { unreachable!() 
+
 }
 
 /// Write `response` to the stream `w`.
-pub fn write_response<T>(mut w: impl io::Write, response: &HttpResponse<T>) -> Result<()> {
-    writeln!(
-        w,
-        "{version} {status}\r",
-        version = version_as_str(response.version())?,
-        status = response.status()
-    )?;
+pub fn write_response<T>(mut w: impl io::Write, response: &HttpResponse<T>) -> Result<()> { unreachable!() 
 
-    for (k, v) in response.headers() {
-        writeln!(w, "{}: {}\r", k, v.to_str()?)?;
-    }
 
-    writeln!(w, "\r")?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl TryParse for Request {
-    fn try_parse(buf: &[u8]) -> Result<Option<(usize, Self)>> {
-        let mut hbuffer = [httparse::EMPTY_HEADER; MAX_HEADERS];
-        let mut req = httparse::Request::new(&mut hbuffer);
-        Ok(match req.parse(buf)? {
-            Status::Partial => None,
-            Status::Complete(size) => Some((size, Request::from_httparse(req)?)),
-        })
-    }
+    fn try_parse(buf: &[u8]) -> Result<Option<(usize, Self)>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'h, 'b: 'h> FromHttparse<httparse::Request<'h, 'b>> for Request {
-    fn from_httparse(raw: httparse::Request<'h, 'b>) -> Result<Self> {
-        if raw.method.expect("Bug: no method in header") != "GET" {
-            return Err(Error::Protocol(ProtocolError::WrongHttpMethod));
-        }
+    fn from_httparse(raw: httparse::Request<'h, 'b>) -> Result<Self> { unreachable!() 
 
-        if raw.version.expect("Bug: no HTTP version") < /*1.*/1 {
-            return Err(Error::Protocol(ProtocolError::WrongHttpVersion));
-        }
 
-        let headers = HeaderMap::from_httparse(raw.headers)?;
 
-        let mut request = Request::new(());
-        *request.method_mut() = http::Method::GET;
-        *request.headers_mut() = headers;
-        *request.uri_mut() = raw.path.expect("Bug: no path in header").parse()?;
-        // TODO: httparse only supports HTTP 0.9/1.0/1.1 but not HTTP 2.0
-        // so the only valid value we could get in the response would be 1.1.
-        *request.version_mut() = http::Version::HTTP_11;
 
-        Ok(request)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The callback trait.
@@ -172,9 +172,9 @@ where
         self,
         request: &Request,
         response: Response,
-    ) -> StdResult<Response, ErrorResponse> {
-        self(request, response)
-    }
+    ) -> StdResult<Response, ErrorResponse> { unreachable!() 
+
+}
 }
 
 /// Stub for callback that does nothing.
@@ -186,9 +186,9 @@ impl Callback for NoCallback {
         self,
         _request: &Request,
         response: Response,
-    ) -> StdResult<Response, ErrorResponse> {
-        Ok(response)
-    }
+    ) -> StdResult<Response, ErrorResponse> { unreachable!() 
+
+}
 }
 
 /// Server handshake role.
@@ -212,18 +212,18 @@ impl<S: Read + Write, C: Callback> ServerHandshake<S, C> {
     /// the handshake, this callback will be called when the a websocket client connects to the
     /// server, you can specify the callback if you want to add additional header to the client
     /// upon join based on the incoming headers.
-    pub fn start(stream: S, callback: C, config: Option<WebSocketConfig>) -> MidHandshake<Self> {
-        trace!("Server handshake initiated.");
-        MidHandshake {
-            machine: HandshakeMachine::start_read(stream),
-            role: ServerHandshake {
-                callback: Some(callback),
-                config,
-                error_response: None,
-                _marker: PhantomData,
-            },
-        }
-    }
+    pub fn start(stream: S, callback: C, config: Option<WebSocketConfig>) -> MidHandshake<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Read + Write, C: Callback> HandshakeRole for ServerHandshake<S, C> {
@@ -234,62 +234,62 @@ impl<S: Read + Write, C: Callback> HandshakeRole for ServerHandshake<S, C> {
     fn stage_finished(
         &mut self,
         finish: StageResult<Self::IncomingData, Self::InternalStream>,
-    ) -> Result<ProcessingResult<Self::InternalStream, Self::FinalResult>> {
-        Ok(match finish {
-            StageResult::DoneReading { stream, result, tail } => {
-                if !tail.is_empty() {
-                    return Err(Error::Protocol(ProtocolError::JunkAfterRequest));
-                }
+    ) -> Result<ProcessingResult<Self::InternalStream, Self::FinalResult>> { unreachable!() 
 
-                let response = create_response(&result)?;
-                let callback_result = if let Some(callback) = self.callback.take() {
-                    callback.on_request(&result, response)
-                } else {
-                    Ok(response)
-                };
 
-                match callback_result {
-                    Ok(response) => {
-                        let mut output = vec![];
-                        write_response(&mut output, &response)?;
-                        ProcessingResult::Continue(HandshakeMachine::start_write(stream, output))
-                    }
 
-                    Err(resp) => {
-                        if resp.status().is_success() {
-                            return Err(Error::Protocol(ProtocolError::CustomResponseSuccessful));
-                        }
 
-                        self.error_response = Some(resp);
-                        let resp = self.error_response.as_ref().unwrap();
 
-                        let mut output = vec![];
-                        write_response(&mut output, resp)?;
 
-                        if let Some(body) = resp.body() {
-                            output.extend_from_slice(body.as_bytes());
-                        }
 
-                        ProcessingResult::Continue(HandshakeMachine::start_write(stream, output))
-                    }
-                }
-            }
 
-            StageResult::DoneWriting(stream) => {
-                if let Some(err) = self.error_response.take() {
-                    debug!("Server handshake failed.");
 
-                    let (parts, body) = err.into_parts();
-                    let body = body.map(|b| b.as_bytes().to_vec());
-                    return Err(Error::Http(http::Response::from_parts(parts, body).into()));
-                } else {
-                    debug!("Server handshake done.");
-                    let websocket = WebSocket::from_raw_socket(stream, Role::Server, self.config);
-                    ProcessingResult::Done(websocket)
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

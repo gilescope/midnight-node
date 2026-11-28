@@ -181,43 +181,43 @@ pub struct Xdg {
 
 impl Xdg {
     /// Create a new Xdg AppStrategy
-    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> {
-        Ok(Self {
-            base_strategy: base_strategy::Xdg::new()?,
-            unixy_name: args.unixy_name(),
-        })
-    }
+    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl super::AppStrategy for Xdg {
-    fn home_dir(&self) -> &Path {
-        self.base_strategy.home_dir()
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        self.base_strategy.config_dir().join(&self.unixy_name)
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        self.base_strategy.data_dir().join(&self.unixy_name)
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        self.base_strategy.cache_dir().join(&self.unixy_name)
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        Some(
-            self.base_strategy
-                .state_dir()
-                .unwrap()
-                .join(&self.unixy_name),
-        )
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
 
-    fn runtime_dir(&self) -> Option<PathBuf> {
-        self.base_strategy
-            .runtime_dir()
-            .map(|runtime_dir| runtime_dir.join(&self.unixy_name))
-    }
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn runtime_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+
+
+}
 }

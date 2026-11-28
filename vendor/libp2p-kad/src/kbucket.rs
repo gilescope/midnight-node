@@ -106,16 +106,16 @@ impl Default for KBucketConfig {
 
 impl KBucketConfig {
     /// Modifies the maximal number of nodes that a bucket can contain.
-    pub(crate) fn set_bucket_size(&mut self, bucket_size: NonZeroUsize) {
-        self.bucket_size = bucket_size.get();
-    }
+    pub(crate) fn set_bucket_size(&mut self, bucket_size: NonZeroUsize) { unreachable!() 
+
+}
 
     /// Modifies the duration after creation of a [`PendingEntry`] after which
     /// it becomes eligible for insertion into a full bucket, replacing the
     /// least-recently (dis)connected node.
-    pub(crate) fn set_pending_timeout(&mut self, pending_timeout: Duration) {
-        self.pending_timeout = pending_timeout;
-    }
+    pub(crate) fn set_pending_timeout(&mut self, pending_timeout: Duration) { unreachable!() 
+
+}
 }
 
 /// A `KBucketsTable` represents a Kademlia routing table.
@@ -167,18 +167,18 @@ impl BucketIndex {
     }
 
     /// Generates a random distance that falls into the bucket for this index.
-    fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance {
-        let mut bytes = [0u8; 32];
-        let quot = self.0 / 8;
-        for i in 0..quot {
-            bytes[31 - i] = rng.gen();
-        }
-        let rem = (self.0 % 8) as u32;
-        let lower = usize::pow(2, rem);
-        let upper = usize::pow(2, rem + 1);
-        bytes[31 - quot] = rng.gen_range(lower..upper) as u8;
-        Distance(U256::from(bytes))
-    }
+    fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<TKey, TVal> KBucketsTable<TKey, TVal>
@@ -528,9 +528,9 @@ where
     }
 
     /// Returns true if the bucket has a pending node.
-    pub fn has_pending(&self) -> bool {
-        self.bucket.pending().map_or(false, |n| !n.is_ready())
-    }
+    pub fn has_pending(&self) -> bool { unreachable!() 
+
+}
 
     /// Tests whether the given distance falls into this bucket.
     pub fn contains(&self, d: &Distance) -> bool {
@@ -543,9 +543,9 @@ where
     /// this bucket w.r.t `k` gives rise to the corresponding (random) key `b` s.t.
     /// the XOR distance between `a` and `b` is `d`. In other words, it gives
     /// rise to a random key falling into this bucket. See [`key::Key::for_distance`].
-    pub fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance {
-        self.index.rand_distance(rng)
-    }
+    pub fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance { unreachable!() 
+
+}
 
     /// Returns an iterator over the entries in the bucket.
     pub fn iter(&'a self) -> impl Iterator<Item = EntryRefView<'a, TKey, TVal>> {

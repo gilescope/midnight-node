@@ -12,14 +12,14 @@ pub struct ByteString(Bytes);
 /// read only string backed by a `Bytes` buffer
 impl ByteString {
     /// will panic if `string` is not contained in `origin`
-    pub(crate) fn new(origin: &Bytes, string: &str) -> Self {
-        ByteString(origin.slice_ref(string.as_bytes()))
-    }
+    pub(crate) fn new(origin: &Bytes, string: &str) -> Self { unreachable!() 
 
-    pub fn as_str(&self) -> &str {
-        // `ByteString` can only be created from a valid `&str`
-        unsafe { std::str::from_utf8_unchecked(&self.0) }
-    }
+}
+
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+
+}
 
     pub const fn inner(&self) -> &Bytes {
         &self.0
@@ -27,39 +27,39 @@ impl ByteString {
 }
 
 impl From<String> for ByteString {
-    fn from(s: String) -> Self {
-        ByteString(s.into())
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for ByteString {
-    fn from(s: &str) -> Self {
-        ByteString(s.to_string().into())
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<ByteString> for String {
-    fn eq(&self, other: &ByteString) -> bool {
-        self.as_bytes() == other.0
-    }
+    fn eq(&self, other: &ByteString) -> bool { unreachable!() 
+
+}
 }
 
 impl Borrow<str> for ByteString {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for ByteString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl hash::Hash for ByteString {
-    fn hash<H: hash::Hasher>(&self, hasher: &mut H) {
-        self.as_str().hash(hasher)
-    }
+    fn hash<H: hash::Hasher>(&self, hasher: &mut H) { unreachable!() 
+
+}
 }
 
 struct ByteStringVisitor;
@@ -67,32 +67,32 @@ struct ByteStringVisitor;
 impl<'de> Visitor<'de> for ByteStringVisitor {
     type Value = ByteString;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("a string")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(v.into())
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: Error,
-    {
-        Ok(v.into())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for ByteString {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_str(ByteStringVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Serialize for ByteString {
@@ -100,7 +100,7 @@ impl Serialize for ByteString {
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
     where
         S: ::serde::Serializer,
-    {
-        serializer.serialize_str(self.as_str())
-    }
+    { unreachable!() 
+
+}
 }

@@ -47,68 +47,68 @@ from! {
 }
 
 impl<const N: usize> From<[Self; N]> for crate::Value {
-    fn from(value: [Self; N]) -> Self {
-        crate::ListValue::from(value).into()
-    }
+    fn from(value: [Self; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl Serialize for crate::Value {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.kind.serialize(ser)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for crate::Value {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Ok(Self {
-            kind: <_>::deserialize(deserializer)?,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Serialize for Kind {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match self {
-            Self::NullValue(_) => ().serialize(ser),
-            Self::StringValue(value) => value.serialize(ser),
-            Self::BoolValue(value) => value.serialize(ser),
-            Self::StructValue(value) => value.serialize(ser),
-            Self::ListValue(list) => list.serialize(ser),
-            Self::NumberValue(value) => {
-                // Kind does not allow NaN's or Infinity as they are
-                // indistinguishable from strings.
-                if value.is_nan() {
-                    Err(ser::Error::custom(
-                        "Cannot serialize NaN as google.protobuf.Value.number_value",
-                    ))
-                } else if value.is_infinite() {
-                    Err(ser::Error::custom(
-                        "Cannot serialize infinity as google.protobuf.Value.number_value",
-                    ))
-                } else {
-                    value.serialize(ser)
-                }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Kind {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_any(KindVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct KindVisitor;
@@ -116,187 +116,187 @@ struct KindVisitor;
 impl<'de> serde::de::Visitor<'de> for KindVisitor {
     type Value = Kind;
 
-    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("google.protobuf.Value")
-    }
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_bool<E>(self, v: bool) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::BoolValue(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i8<E>(self, v: i8) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i16<E>(self, v: i16) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i32<E>(self, v: i32) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_i64<E>(self, v: i64) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        if v > -(1 << f64::MANTISSA_DIGITS) && v < 1 << f64::MANTISSA_DIGITS {
-            return Ok(Kind::NumberValue(v as f64));
-        }
+    { unreachable!() 
 
-        Err(de::Error::custom(
-            "out of range integral type conversion attempted",
-        ))
-    }
+
+
+
+
+
+
+}
 
     fn visit_i128<E>(self, v: i128) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        self.visit_i64(v.try_into().map_err(de::Error::custom)?)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u8<E>(self, v: u8) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u16<E>(self, v: u16) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u32<E>(self, v: u32) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_u64<E>(self, v: u64) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        if v < 1 << f64::MANTISSA_DIGITS {
-            return Ok(Kind::NumberValue(v as f64));
-        }
+    { unreachable!() 
 
-        Err(de::Error::custom(
-            "out of range integral type conversion attempted",
-        ))
-    }
+
+
+
+
+
+
+}
 
     fn visit_u128<E>(self, v: u128) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        self.visit_u64(v.try_into().map_err(de::Error::custom)?)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f32<E>(self, v: f32) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_f64<E>(self, v: f64) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NumberValue(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_char<E>(self, v: char) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::StringValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::StringValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::StringValue(v.into()))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::StringValue(v))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_none<E>(self) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NullValue(0))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_some<D>(self, de: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(de)
-    }
+    { unreachable!() 
+
+}
 
     fn visit_unit<E>(self) -> Result<Self::Value, E>
     where
         E: de::Error,
-    {
-        Ok(Kind::NullValue(0))
-    }
+    { unreachable!() 
+
+}
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let mut list = Vec::new();
+    { unreachable!() 
 
-        while let Some(value) = seq.next_element()? {
-            list.push(value);
-        }
 
-        Ok(Kind::ListValue(list.into()))
-    }
+
+
+
+
+
+}
 
     fn visit_map<A>(self, mut map_access: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        let mut map = std::collections::HashMap::new();
+    { unreachable!() 
 
-        while let Some((key, value)) = map_access.next_entry()? {
-            map.insert(key, value);
-        }
 
-        Ok(Kind::StructValue(map.into()))
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

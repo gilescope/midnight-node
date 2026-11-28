@@ -67,30 +67,30 @@ pub struct AssignedBigUint<F: PrimeField> {
 impl<F: PrimeField> InnerValue for AssignedBigUint<F> {
     type Element = BigUint;
 
-    fn value(&self) -> Value<BigUint> {
-        let base = BigUint::one() << LOG2_BASE;
-        let limbs_as_big = self.limbs.iter().map(|l| l.value().copied().map(fe_to_big));
-        let value: Value<Vec<BigUint>> = Value::from_iter(limbs_as_big);
-        value.map(|limbs| big_from_limbs(&base, &limbs))
-    }
+    fn value(&self) -> Value<BigUint> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F: PrimeField> InnerConstants for AssignedBigUint<F> {
-    fn inner_zero() -> BigUint {
-        BigUint::zero()
-    }
+    fn inner_zero() -> BigUint { unreachable!() 
 
-    fn inner_one() -> Self::Element {
-        BigUint::one()
-    }
+}
+
+    fn inner_one() -> Self::Element { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> AssignedBigUint<F> {
     /// This function is the off-circuit analog of
     /// [crate::biguint::biguint_gadget::BigUintGadget::constrain_as_public_input].
-    pub fn as_public_input(element: &BigUint, nb_bits: u32) -> Vec<F> {
-        biguint_to_limbs(element, Some(nb_bits.div_ceil(LOG2_BASE)))
-    }
+    pub fn as_public_input(element: &BigUint, nb_bits: u32) -> Vec<F> { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -111,37 +111,37 @@ impl<F: PrimeField> AssignedBigUint<F> {
     /// This function does not simply return `nb_limbs * LOG2_BASE` because it
     /// can also deal with big unsigned integers that are not normalized i.e.
     /// whose bounds are allowed to exceed LOG2_BASE.
-    pub fn nb_bits(&self) -> u32 {
-        self.limb_size_bounds
-            .iter()
-            .rev()
-            .fold(BigUint::zero(), |acc, bound| {
-                (acc << LOG2_BASE) + (BigUint::one() << bound) - BigUint::one()
-            })
-            .bits() as u32
-    }
+    pub fn nb_bits(&self) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` iff all the limb bounds of this `AssignedBigUint` are
     /// lower than or equal to LOG2_BASE.
-    pub fn is_normalized(&self) -> bool {
-        self.limb_size_bounds.iter().all(|bound| *bound <= LOG2_BASE)
-    }
+    pub fn is_normalized(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Given bounds which limit the size of two integers, returns a bound on the
 /// size of their sum. Concretely, it returns the smallest integer `bound` such
 /// that the sum of an integer in the range `[0, 2^bound1)` with an integer in
 /// the range `[0, 2^bound2)` is guaranteed to be in the range `[0, 2^bound)`.
-pub(crate) fn bound_of_addition(bound1: u32, bound2: u32) -> u32 {
-    if bound1 == 0 {
-        return bound2;
-    }
+pub(crate) fn bound_of_addition(bound1: u32, bound2: u32) -> u32 { unreachable!() 
 
-    if bound2 == 0 {
-        return bound1;
-    }
 
-    1 + max(bound1, bound2)
+
+
+
+
+
+
+
 }
 
 /// Breaks the given BigUint into `nb_limbs` limbs (over the underlying prime
@@ -152,10 +152,10 @@ pub(crate) fn bound_of_addition(bound1: u32, bound2: u32) -> u32 {
 ///
 /// If `nb_limbs` is provided, this function will panic if the conversion is not
 /// possible.
-pub(crate) fn biguint_to_limbs<F: PrimeField>(value: &BigUint, nb_limbs: Option<u32>) -> Vec<F> {
-    let nb_limbs = nb_limbs.unwrap_or(value.bits().div_ceil(LOG2_BASE as u64) as u32);
-    big_to_limbs(nb_limbs, &(BigUint::from(1u8) << LOG2_BASE), value)
-        .into_iter()
-        .map(big_to_fe::<F>)
-        .collect()
+pub(crate) fn biguint_to_limbs<F: PrimeField>(value: &BigUint, nb_limbs: Option<u32>) -> Vec<F> { unreachable!() 
+
+
+
+
+
 }

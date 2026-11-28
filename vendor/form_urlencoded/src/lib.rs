@@ -94,9 +94,9 @@ fn replace_plus(input: &[u8]) -> Cow<'_, [u8]> {
 
 impl<'a> Parse<'a> {
     /// Return a new iterator that yields pairs of `String` instead of pairs of `Cow<str>`.
-    pub fn into_owned(self) -> ParseIntoOwned<'a> {
-        ParseIntoOwned { inner: self }
-    }
+    pub fn into_owned(self) -> ParseIntoOwned<'a> { unreachable!() 
+
+}
 }
 
 /// Like `Parse`, but yields pairs of `String` instead of pairs of `Cow<str>`.
@@ -107,11 +107,11 @@ pub struct ParseIntoOwned<'a> {
 impl Iterator for ParseIntoOwned<'_> {
     type Item = (String, String);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next()
-            .map(|(k, v)| (k.into_owned(), v.into_owned()))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 /// The [`application/x-www-form-urlencoded` byte serializer](
@@ -162,13 +162,13 @@ impl<'a> Iterator for ByteSerialize<'a> {
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.bytes.is_empty() {
-            (0, Some(0))
-        } else {
-            (1, Some(self.bytes.len()))
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The [`application/x-www-form-urlencoded` serializer](
@@ -196,12 +196,12 @@ impl Target for String {
 }
 
 impl Target for &mut String {
-    fn as_mut_string(&mut self) -> &mut String {
-        self
-    }
-    fn finish(self) -> Self {
-        self
-    }
+    fn as_mut_string(&mut self) -> &mut String { unreachable!() 
+
+}
+    fn finish(self) -> Self { unreachable!() 
+
+}
     type Finished = Self;
 }
 
@@ -238,16 +238,16 @@ impl<'a, T: Target> Serializer<'a, T> {
     /// Remove any existing name/value pair.
     ///
     /// Panics if called after `.finish()`.
-    pub fn clear(&mut self) -> &mut Self {
-        string(&mut self.target).truncate(self.start_position);
-        self
-    }
+    pub fn clear(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the character encoding to be used for names and values before percent-encoding.
-    pub fn encoding_override(&mut self, new: EncodingOverride<'a>) -> &mut Self {
-        self.encoding = new;
-        self
-    }
+    pub fn encoding_override(&mut self, new: EncodingOverride<'a>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Serialize and append a name/value pair.
     ///
@@ -266,15 +266,15 @@ impl<'a, T: Target> Serializer<'a, T> {
     /// Serialize and append a name of parameter without any value.
     ///
     /// Panics if called after `.finish()`.
-    pub fn append_key_only(&mut self, name: &str) -> &mut Self {
-        append_key_only(
-            string(&mut self.target),
-            self.start_position,
-            self.encoding,
-            name,
-        );
-        self
-    }
+    pub fn append_key_only(&mut self, name: &str) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Serialize and append a number of name/value pairs.
     ///
@@ -289,22 +289,22 @@ impl<'a, T: Target> Serializer<'a, T> {
         I::Item: Borrow<(K, V)>,
         K: AsRef<str>,
         V: AsRef<str>,
-    {
-        {
-            let string = string(&mut self.target);
-            for pair in iter {
-                let (k, v) = pair.borrow();
-                append_pair(
-                    string,
-                    self.start_position,
-                    self.encoding,
-                    k.as_ref(),
-                    v.as_ref(),
-                );
-            }
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize and append a number of names without values.
     ///
@@ -318,16 +318,16 @@ impl<'a, T: Target> Serializer<'a, T> {
         I: IntoIterator,
         I::Item: Borrow<K>,
         K: AsRef<str>,
-    {
-        {
-            let string = string(&mut self.target);
-            for key in iter {
-                let k = key.borrow().as_ref();
-                append_key_only(string, self.start_position, self.encoding, k);
-            }
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// If this serializer was constructed with a string, take and return that string.
     ///
@@ -380,9 +380,9 @@ fn append_key_only(
     start_position: usize,
     encoding: EncodingOverride,
     name: &str,
-) {
-    append_separator_if_needed(string, start_position);
-    append_encoded(name, string, encoding);
+) { unreachable!() 
+
+
 }
 
 fn append_encoded(s: &str, string: &mut String, encoding: EncodingOverride<'_>) {

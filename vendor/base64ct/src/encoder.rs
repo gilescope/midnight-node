@@ -39,19 +39,19 @@ impl<'o, E: Encoding> Encoder<'o, E> {
     /// Create a new encoder which writes output to the given byte slice.
     ///
     /// Output constructed using this method is not line-wrapped.
-    pub fn new(output: &'o mut [u8]) -> Result<Self, Error> {
-        if output.is_empty() {
-            return Err(InvalidLength);
-        }
+    pub fn new(output: &'o mut [u8]) -> Result<Self, Error> { unreachable!() 
 
-        Ok(Self {
-            output,
-            position: 0,
-            block_buffer: BlockBuffer::default(),
-            line_wrapper: None,
-            encoding: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new encoder which writes line-wrapped output to the given byte
     /// slice.
@@ -65,117 +65,117 @@ impl<'o, E: Encoding> Encoder<'o, E> {
         output: &'o mut [u8],
         width: usize,
         ending: LineEnding,
-    ) -> Result<Self, Error> {
-        let mut encoder = Self::new(output)?;
-        encoder.line_wrapper = Some(LineWrapper::new(width, ending)?);
-        Ok(encoder)
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Encode the provided buffer as Base64, writing it to the output buffer.
     ///
     /// # Returns
     /// - `Ok(())` if the expected amount of data was read
     /// - `Err(Error::InvalidLength)` if there is insufficient space in the output buffer
-    pub fn encode(&mut self, mut input: &[u8]) -> Result<(), Error> {
-        // If there's data in the block buffer, fill it
-        if !self.block_buffer.is_empty() {
-            self.process_buffer(&mut input)?;
-        }
+    pub fn encode(&mut self, mut input: &[u8]) -> Result<(), Error> { unreachable!() 
 
-        while !input.is_empty() {
-            // Attempt to encode a stride of block-aligned data
-            let in_blocks = input.len() / 3;
-            let out_blocks = self.remaining().len() / 4;
-            let mut blocks = cmp::min(in_blocks, out_blocks);
 
-            // When line wrapping, cap the block-aligned stride at near/at line length
-            if let Some(line_wrapper) = &self.line_wrapper {
-                line_wrapper.wrap_blocks(&mut blocks)?;
-            }
 
-            if blocks > 0 {
-                let len = blocks.checked_mul(3).ok_or(InvalidLength)?;
-                let (in_aligned, in_rem) = input.split_at(len);
-                input = in_rem;
-                self.perform_encode(in_aligned)?;
-            }
 
-            // If there's remaining non-aligned data, fill the block buffer
-            if !input.is_empty() {
-                self.process_buffer(&mut input)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the position inside of the output buffer where the write cursor
     /// is currently located.
-    pub fn position(&self) -> usize {
-        self.position
-    }
+    pub fn position(&self) -> usize { unreachable!() 
+
+}
 
     /// Finish encoding data, returning the resulting Base64 as a `str`.
-    pub fn finish(self) -> Result<&'o str, Error> {
-        self.finish_with_remaining().map(|(base64, _)| base64)
-    }
+    pub fn finish(self) -> Result<&'o str, Error> { unreachable!() 
+
+}
 
     /// Finish encoding data, returning the resulting Base64 as a `str`
     /// along with the remaining space in the output buffer.
-    pub fn finish_with_remaining(mut self) -> Result<(&'o str, &'o mut [u8]), Error> {
-        if !self.block_buffer.is_empty() {
-            let buffer_len = self.block_buffer.position;
-            let block = self.block_buffer.bytes;
-            self.perform_encode(&block[..buffer_len])?;
-        }
+    pub fn finish_with_remaining(mut self) -> Result<(&'o str, &'o mut [u8]), Error> { unreachable!() 
 
-        let (base64, remaining) = self.output.split_at_mut(self.position);
-        Ok((str::from_utf8(base64)?, remaining))
-    }
+
+
+
+
+
+
+
+}
 
     /// Borrow the remaining data in the buffer.
-    fn remaining(&mut self) -> &mut [u8] {
-        &mut self.output[self.position..]
-    }
+    fn remaining(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 
     /// Fill the block buffer with data, consuming and encoding it when the
     /// buffer is full.
-    fn process_buffer(&mut self, input: &mut &[u8]) -> Result<(), Error> {
-        self.block_buffer.fill(input)?;
+    fn process_buffer(&mut self, input: &mut &[u8]) -> Result<(), Error> { unreachable!() 
 
-        if self.block_buffer.is_full() {
-            let block = self.block_buffer.take();
-            self.perform_encode(&block)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     /// Perform Base64 encoding operation.
-    fn perform_encode(&mut self, input: &[u8]) -> Result<usize, Error> {
-        let mut len = E::encode(input, self.remaining())?.len();
+    fn perform_encode(&mut self, input: &[u8]) -> Result<usize, Error> { unreachable!() 
 
-        // Insert newline characters into the output as needed
-        if let Some(line_wrapper) = &mut self.line_wrapper {
-            line_wrapper.insert_newlines(&mut self.output[self.position..], &mut len)?;
-        }
 
-        self.position = self.position.checked_add(len).ok_or(InvalidLength)?;
-        Ok(len)
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<E: Encoding> io::Write for Encoder<'_, E> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.encode(buf)?;
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        // TODO(tarcieri): return an error if there's still data remaining in the buffer?
-        Ok(())
-    }
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 /// Base64 encode buffer for a 1-block output.
@@ -196,32 +196,32 @@ impl BlockBuffer {
     const SIZE: usize = 3;
 
     /// Fill the remaining space in the buffer with the input data.
-    fn fill(&mut self, input: &mut &[u8]) -> Result<(), Error> {
-        let remaining = Self::SIZE.checked_sub(self.position).ok_or(InvalidLength)?;
-        let len = cmp::min(input.len(), remaining);
-        self.bytes[self.position..][..len].copy_from_slice(&input[..len]);
-        self.position = self.position.checked_add(len).ok_or(InvalidLength)?;
-        *input = &input[len..];
-        Ok(())
-    }
+    fn fill(&mut self, input: &mut &[u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Take the output buffer, resetting the position to 0.
-    fn take(&mut self) -> [u8; Self::SIZE] {
-        debug_assert!(self.is_full());
-        let result = self.bytes;
-        *self = Default::default();
-        result
-    }
+    fn take(&mut self) -> [u8; Self::SIZE] { unreachable!() 
+
+
+
+
+}
 
     /// Is the buffer empty?
-    fn is_empty(&self) -> bool {
-        self.position == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Is the buffer full?
-    fn is_full(&self) -> bool {
-        self.position == Self::SIZE
-    }
+    fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Helper for wrapping Base64 at a given line width.
@@ -239,68 +239,68 @@ struct LineWrapper {
 
 impl LineWrapper {
     /// Create a new linewrapper.
-    fn new(width: usize, ending: LineEnding) -> Result<Self, Error> {
-        if width < MIN_LINE_WIDTH {
-            return Err(InvalidLength);
-        }
+    fn new(width: usize, ending: LineEnding) -> Result<Self, Error> { unreachable!() 
 
-        Ok(Self {
-            remaining: width,
-            width,
-            ending,
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Wrap the number of blocks to encode near/at EOL.
-    fn wrap_blocks(&self, blocks: &mut usize) -> Result<(), Error> {
-        if blocks.checked_mul(4).ok_or(InvalidLength)? >= self.remaining {
-            *blocks = self.remaining / 4;
-        }
+    fn wrap_blocks(&self, blocks: &mut usize) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Insert newlines into the output buffer as needed.
-    fn insert_newlines(&mut self, mut buffer: &mut [u8], len: &mut usize) -> Result<(), Error> {
-        let mut buffer_len = *len;
+    fn insert_newlines(&mut self, mut buffer: &mut [u8], len: &mut usize) -> Result<(), Error> { unreachable!() 
 
-        if buffer_len <= self.remaining {
-            self.remaining = self
-                .remaining
-                .checked_sub(buffer_len)
-                .ok_or(InvalidLength)?;
 
-            return Ok(());
-        }
 
-        buffer = &mut buffer[self.remaining..];
-        buffer_len = buffer_len
-            .checked_sub(self.remaining)
-            .ok_or(InvalidLength)?;
 
-        // The `wrap_blocks` function should ensure the buffer is no larger than a Base64 block
-        debug_assert!(buffer_len <= 4, "buffer too long: {buffer_len}");
 
-        // Ensure space in buffer to add newlines
-        let buffer_end = buffer_len
-            .checked_add(self.ending.len())
-            .ok_or(InvalidLength)?;
 
-        if buffer_end >= buffer.len() {
-            return Err(InvalidLength);
-        }
 
-        // Shift the buffer contents to make space for the line ending
-        for i in (0..buffer_len).rev() {
-            buffer[i.checked_add(self.ending.len()).ok_or(InvalidLength)?] = buffer[i];
-        }
 
-        buffer[..self.ending.len()].copy_from_slice(self.ending.as_bytes());
-        *len = (*len).checked_add(self.ending.len()).ok_or(InvalidLength)?;
-        self.remaining = self.width.checked_sub(buffer_len).ok_or(InvalidLength)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

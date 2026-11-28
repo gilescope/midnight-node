@@ -133,44 +133,44 @@ pub fn diff_paths<P, B>(path: P, base: B) -> Option<PathBuf>
 /// assert_eq!(c1.cli_colors, false);
 /// assert_eq!(c2.cli_colors, false);
 /// ```
-pub fn bool_from_str_or_int<'de, D: Deserializer<'de>>(de: D) -> Result<bool, D::Error> {
-    struct Visitor;
+pub fn bool_from_str_or_int<'de, D: Deserializer<'de>>(de: D) -> Result<bool, D::Error> { unreachable!() 
 
-    impl<'de> de::Visitor<'de> for Visitor {
-        type Value = bool;
 
-        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.write_str("a boolean")
-        }
 
-        fn visit_str<E: de::Error>(self, val: &str) -> Result<bool, E> {
-            match val {
-                v if uncased::eq(v, "true") => Ok(true),
-                v if uncased::eq(v, "false") => Ok(false),
-                s => Err(E::invalid_value(Unexpected::Str(s), &"true or false"))
-            }
-        }
 
-        fn visit_u64<E: de::Error>(self, n: u64) -> Result<bool, E> {
-            match n {
-                0 | 1 => Ok(n != 0),
-                n => Err(E::invalid_value(Unexpected::Unsigned(n), &"0 or 1"))
-            }
-        }
 
-        fn visit_i64<E: de::Error>(self, n: i64) -> Result<bool, E> {
-            match n {
-                0 | 1 => Ok(n != 0),
-                n => Err(E::invalid_value(Unexpected::Signed(n), &"0 or 1"))
-            }
-        }
 
-        fn visit_bool<E: de::Error>(self, b: bool) -> Result<bool, E> {
-            Ok(b)
-        }
-    }
 
-    de.deserialize_any(Visitor)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A helper to serialize and deserialize a map as a vector of `(key, value)`
@@ -204,39 +204,39 @@ pub mod vec_tuple_map {
     /// The serializer half.
     pub fn serialize<S, K, V>(vec: &[(K, V)], se: S) -> Result<S::Ok, S::Error>
         where S: Serializer, K: Serialize, V: Serialize
-    {
-        se.collect_map(vec.iter().map(|(ref k, ref v)| (k, v)))
-    }
+    { unreachable!() 
+
+}
 
     /// The deserializer half.
     pub fn deserialize<'de, K, V, D>(de: D) -> Result<Vec<(K, V)>, D::Error>
         where D: Deserializer<'de>, K: Deserialize<'de>, V: Deserialize<'de>
-    {
-        struct Visitor<K, V>(std::marker::PhantomData<Vec<(K, V)>>);
+    { unreachable!() 
 
-        impl<'de, K, V> de::Visitor<'de> for Visitor<K, V>
-            where K: Deserialize<'de>, V: Deserialize<'de>,
-        {
-            type Value = Vec<(K, V)>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a map")
-            }
 
-            fn visit_map<A>(self, mut map: A) -> Result<Vec<(K, V)>, A::Error>
-                where A: de::MapAccess<'de>
-            {
-                let mut vec = Vec::with_capacity(map.size_hint().unwrap_or(0));
-                while let Some((k, v)) = map.next_entry()? {
-                    vec.push((k, v));
-                }
 
-                Ok(vec)
-            }
-        }
 
-        de.deserialize_map(Visitor(std::marker::PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 use crate::value::{Value, Dict};

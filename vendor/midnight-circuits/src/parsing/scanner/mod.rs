@@ -135,54 +135,54 @@ impl<F> From<&Automaton> for NativeAutomaton<F>
 where
     F: CircuitField + Ord,
 {
-    fn from(value: &Automaton) -> Self {
-        let mut transitions = BTreeMap::new();
-        for (&source, inner) in &value.transitions {
-            let native_inner: BTreeMap<F, (F, F)> = inner
-                .iter()
-                .map(|(&letter, &(target, output))| {
-                    (
-                        F::from(letter as u64),
-                        (F::from(target as u64), F::from(output as u64)),
-                    )
-                })
-                .collect();
-            transitions.insert(F::from(source as u64), native_inner);
-        }
+    fn from(value: &Automaton) -> Self { unreachable!() 
 
-        let initial_state = F::from(value.initial_state as u64);
-        let final_states: BTreeSet<F> =
-            (value.final_states.iter()).map(|s| F::from(*s as u64)).collect();
 
-        // Self-loop transitions on the filler letter (ALPHABET_MAX_SIZE) for
-        // the initial and final states. These allow `parse_varlen` to skip
-        // filler elements in [`ScannerVec`] buffers, and are also loaded into
-        // the fixed lookup table unconditionally.
-        let filler = F::from(ALPHABET_MAX_SIZE as u64);
-        transitions
-            .entry(initial_state)
-            .or_default()
-            .insert(filler, (initial_state, F::ZERO));
-        for &state in &final_states {
-            transitions.entry(state).or_default().insert(filler, (state, F::ZERO));
-        }
 
-        NativeAutomaton {
-            nb_states: value.nb_states,
-            initial_state,
-            final_states,
-            transitions,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> From<Automaton> for NativeAutomaton<F>
 where
     F: CircuitField + Ord,
 {
-    fn from(value: Automaton) -> Self {
-        (&value).into()
-    }
+    fn from(value: Automaton) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> NativeAutomaton<F>
@@ -190,9 +190,9 @@ where
     F: CircuitField + Ord,
 {
     /// Looks up the transition from `state` reading `letter`.
-    fn get_transition(&self, state: &F, letter: &F) -> Option<(F, F)> {
-        self.transitions.get(state).and_then(|inner| inner.get(letter)).copied()
-    }
+    fn get_transition(&self, state: &F, letter: &F) -> Option<(F, F)> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -212,21 +212,21 @@ pub enum AutomatonParser {
 }
 
 impl From<&StdLibParser> for AutomatonParser {
-    fn from(value: &StdLibParser) -> Self {
-        AutomatonParser::Static(*value)
-    }
+    fn from(value: &StdLibParser) -> Self { unreachable!() 
+
+}
 }
 
 impl From<StdLibParser> for AutomatonParser {
-    fn from(value: StdLibParser) -> Self {
-        AutomatonParser::from(&value)
-    }
+    fn from(value: StdLibParser) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Regex> for AutomatonParser {
-    fn from(value: Regex) -> Self {
-        AutomatonParser::Dynamic(value)
-    }
+    fn from(value: Regex) -> Self { unreachable!() 
+
+}
 }
 
 /// A static library of serialised automata for parsing common regexes. The
@@ -319,14 +319,14 @@ where
 {
     /// Gets the regex associated to a `StdLibParser`, as stored in the static
     /// library of `self`.
-    pub fn specs_regex(&self, parser: &StdLibParser) -> &Regex {
-        let (regex, _) = self
-            .config
-            .static_library
-            .get(parser)
-            .unwrap_or_else(|| panic!("parser {:?} not found", parser));
-        regex
-    }
+    pub fn specs_regex(&self, parser: &StdLibParser) -> &Regex { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F> Chip<F> for ScannerChip<F>
@@ -335,12 +335,12 @@ where
 {
     type Config = ScannerConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F> ComposableChip<F> for ScannerChip<F>

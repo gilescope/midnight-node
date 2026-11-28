@@ -19,11 +19,11 @@ pub struct JsonPathInst {
 }
 
 impl JsonPathInst {
-    pub fn new(path: &str) -> Result<Self, JsonPathParserError> {
-        Ok(JsonPathInst {
-            path: parse_json_path(path)?,
-        })
-    }
+    pub fn new(path: &str) -> Result<Self, JsonPathParserError> { unreachable!() 
+
+
+
+}
 
     pub fn select<'path: 'value, 'value>(
         &'path self,
@@ -40,41 +40,41 @@ impl JsonPathInst {
             .map(|(opt_path, value)| (opt_path.unwrap(), value))
     }
 
-    pub fn find<'path: 'value, 'value>(&'path self, value: &'value Value) -> Value {
-        let mut v: Vec<_> = select(&self.path, value, value, None)
-            .map(|(_, value)| value.into_owned())
-            .collect();
-        if v.is_empty() {
-            Value::Null
-        } else if v.len() == 1 {
-            v.pop()
-                .expect("already checked the array had a length of 1; qed")
-        } else {
-            Value::Array(v)
-        }
-    }
+    pub fn find<'path: 'value, 'value>(&'path self, value: &'value Value) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for JsonPathInst {
     type Err = String;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok(JsonPathInst {
-            path: s.try_into()?,
-        })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
-fn root_path(path: &Option<String>) -> Option<String> {
-    path.as_ref().map(|s| format!("{s}$"))
+fn root_path(path: &Option<String>) -> Option<String> { unreachable!() 
+
 }
 
-fn index_path(path: &Option<String>, index: usize) -> Option<String> {
-    path.as_ref().map(|s| format!("{s}[{index}]"))
+fn index_path(path: &Option<String>, index: usize) -> Option<String> { unreachable!() 
+
 }
 
-fn key_path(path: &Option<String>, key: &str) -> Option<String> {
-    path.as_ref().map(|s| format!("{s}.['{key}']"))
+fn key_path(path: &Option<String>, key: &str) -> Option<String> { unreachable!() 
+
 }
 
 fn select<'value, 'path: 'value>(
@@ -82,94 +82,94 @@ fn select<'value, 'path: 'value>(
     root: &'path Value,
     value: &'value Value,
     selected_path: Option<String>,
-) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> {
-    match path {
-        JsonPath::Root => Box::new(once((root_path(&selected_path), Cow::Borrowed(root)))),
-        JsonPath::Empty => Box::new(once((selected_path, Cow::Borrowed(value)))),
-        JsonPath::Field(f) => match value {
-            Value::Object(o) => match o.get(f.as_str()) {
-                Some(v) => Box::new(once((
-                    key_path(&selected_path, f.as_str()),
-                    Cow::Borrowed(v),
-                ))),
-                None => Box::new(empty()),
-            },
-            _ => Box::new(empty()),
-        },
-        JsonPath::Chain(chain) => Box::new(select_chain(&chain[..], root, value, selected_path)),
-        JsonPath::Wildcard => match value {
-            Value::Object(o) => Box::new(o.into_iter().map(move |(key, value)| {
-                (key_path(&selected_path, key.as_str()), Cow::Borrowed(value))
-            })),
-            Value::Array(a) => Box::new(a.iter().enumerate().map(move |(index, value)| {
-                (index_path(&selected_path, index), Cow::Borrowed(value))
-            })),
-            _ => Box::new(empty()),
-        },
-        JsonPath::Descent(descent) => match value {
-            Value::Array(a) => Box::new(a.iter().enumerate().flat_map(move |(index, v)| {
-                select(path, root, v, index_path(&selected_path, index))
-            })),
-            Value::Object(o) => match o.get(descent.as_str()) {
-                Some(v) => Box::new(
-                    once((key_path(&selected_path, descent.as_str()), Cow::Borrowed(v))).chain(
-                        o.into_iter().flat_map(move |(key, v)| {
-                            select(path, root, v, key_path(&selected_path, key.as_str()))
-                        }),
-                    ),
-                ),
-                None => Box::new(o.into_iter().flat_map(move |(key, v)| {
-                    select(path, root, v, key_path(&selected_path, key.as_str()))
-                })),
-            },
-            _ => Box::new(empty()),
-        },
-        JsonPath::DescentW => match value {
-            Value::Array(a) => {
-                let selected_path2 = selected_path.clone();
-                Box::new(
-                    a.iter()
-                        .enumerate()
-                        .map(move |(index, v)| {
-                            (index_path(&selected_path, index), Cow::Borrowed(v))
-                        })
-                        .chain(a.iter().enumerate().flat_map(move |(index, v)| {
-                            select(path, root, v, index_path(&selected_path2, index))
-                        })),
-                )
-            }
-            Value::Object(o) => {
-                let selected_path2 = selected_path.clone();
+) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> { unreachable!() 
 
-                Box::new(
-                    o.into_iter()
-                        .map(move |(key, v)| {
-                            (key_path(&selected_path, key.as_str()), Cow::Borrowed(v))
-                        })
-                        .chain(o.into_iter().flat_map(move |(key, v)| {
-                            select(path, root, v, key_path(&selected_path2, key.as_str()))
-                        })),
-                )
-            }
-            _ => Box::new(empty()),
-        },
-        JsonPath::Index(index) => select_index(index, root, value, selected_path),
-        JsonPath::Current(current) => match current.as_ref() {
-            JsonPath::Empty => Box::new(once((root_path(&selected_path), Cow::Borrowed(value)))),
-            path => select(path, root, value, selected_path),
-        },
 
-        JsonPath::Fn(Function::Length) => {
-            if let Value::Array(a) = value {
-                Box::new(once((
-                    selected_path,
-                    Cow::Owned(Value::Number(a.len().into())),
-                )))
-            } else {
-                Box::new(empty())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn select_chain<'value, 'path: 'value>(
@@ -178,27 +178,27 @@ fn select_chain<'value, 'path: 'value>(
 
     value: &'value Value,
     selected_path: Option<String>,
-) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> {
-    match paths.first() {
-        None => Box::new(once((selected_path, Cow::Borrowed(value)))),
-        Some(p) => Box::new(select(p, root, value, selected_path).flat_map(
-            move |(prefix_path, v)| {
-                match v {
-                    Cow::Borrowed(v) => select_chain(&paths[1..], root, v, prefix_path),
-                    Cow::Owned(v) => {
-                        // here we need to select all values because we would get a different lifetime as a result
-                        let values = select_chain(&paths[1..], root, &v, prefix_path)
-                            .map(|(path, v)| (path, Cow::Owned(v.into_owned())))
-                            .collect::<Vec<_>>();
-                        Box::new(values.into_iter())
-                            as Box<
-                                dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value,
-                            >
-                    }
-                }
-            },
-        )),
-    }
+) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn select_index<'value, 'path: 'value>(
@@ -206,88 +206,88 @@ fn select_index<'value, 'path: 'value>(
     root: &'path Value,
     value: &'value Value,
     selected_path: Option<String>,
-) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> {
-    match index {
-        JsonPathIndex::Single(index) => {
-            let index = index.as_u64().unwrap() as usize;
-            Box::new(
-                value
-                    .as_array()
-                    .and_then(|a| a.get(index))
-                    .into_iter()
-                    .map(move |v| (index_path(&selected_path, index), Cow::Borrowed(v))),
-            )
-        }
-        JsonPathIndex::UnionIndex(indexes) => Box::new(indexes.iter().flat_map(move |index| {
-            let index = index.as_u64().unwrap() as usize;
-            value
-                .as_array()
-                .and_then(|a| a.get(index))
-                .map(|v| (index_path(&selected_path, index), Cow::Borrowed(v)))
-                .into_iter()
-        })),
-        JsonPathIndex::UnionKeys(keys) => Box::new(keys.iter().flat_map(move |key| {
-            value
-                .as_object()
-                .and_then(|o| o.get(key.as_str()))
-                .map(|v| (key_path(&selected_path, key), Cow::Borrowed(v)))
-                .into_iter()
-        })),
-        JsonPathIndex::Slice(start, end, step) => match value.as_array() {
-            None => Box::new(empty()),
-            Some(a) => {
-                let mut index = None;
-                let len = a.len();
-                let start = if *start >= 0 {
-                    (*start as usize).min(len)
-                } else {
-                    len.saturating_sub(-*start as usize)
-                };
+) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> { unreachable!() 
 
-                let end = if *end == 0 {
-                    len
-                } else if *end > 0 {
-                    (*end as usize).min(len)
-                } else {
-                    len.saturating_sub(-*end as usize)
-                };
 
-                Box::new(
-                    std::iter::from_fn(move || {
-                        let new_index = index.map_or(start, |i| i + step);
 
-                        if new_index >= a.len() || new_index >= end {
-                            None
-                        } else {
-                            index = Some(new_index);
-                            Some(new_index)
-                        }
-                    })
-                    .flat_map(move |index| {
-                        a.get(index)
-                            .map(|v| (index_path(&selected_path, index), Cow::Borrowed(v)))
-                            .into_iter()
-                    }),
-                )
-            }
-        },
-        JsonPathIndex::Filter(filter) => match value {
-            Value::Array(a) => Box::new(a.iter().enumerate().filter_map(move |(index, v)| {
-                if select_filter(filter, root, v) {
-                    Some((index_path(&selected_path, index), Cow::Borrowed(v)))
-                } else {
-                    None
-                }
-            })),
-            value => {
-                if select_filter(filter, root, value) {
-                    Box::new(once((selected_path, Cow::Borrowed(value))))
-                } else {
-                    Box::new(empty())
-                }
-            }
-        },
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn select_filter<'value, 'path: 'value>(
@@ -295,36 +295,36 @@ fn select_filter<'value, 'path: 'value>(
     root: &'path Value,
 
     value: &'value Value,
-) -> bool {
-    match filter {
-        FilterExpression::And(left, right) => {
-            select_filter(left, root, value) && select_filter(right, root, value)
-        }
-        FilterExpression::Or(left, right) => {
-            select_filter(left, root, value) || select_filter(right, root, value)
-        }
-        FilterExpression::Not(expr) => !select_filter(expr, root, value),
-        FilterExpression::Atom(left, op, right) => {
-            let left = select_operand(left, root, value);
-            let right = select_operand(right, root, value);
-            match op {
-                FilterSign::Equal => left == right,
-                FilterSign::Unequal => left != right,
-                FilterSign::Less => less(&left, &right),
-                FilterSign::Greater => less(&right, &left),
-                FilterSign::LeOrEq => less(&left, &right) || (left == right),
-                FilterSign::GrOrEq => less(&right, &left) || (left == right),
-                FilterSign::Regex => regex(&left, &right),
-                FilterSign::In => inside(&left, &right),
-                FilterSign::Nin => !inside(&left, &right),
-                FilterSign::Size => size(&left, &right),
-                FilterSign::NoneOf => !any_of(&left, &right),
-                FilterSign::AnyOf => any_of(&left, &right),
-                FilterSign::SubSetOf => sub_set_of(&left, &right),
-                FilterSign::Exists => !left.is_empty(),
-            }
-        }
-    }
+) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn select_operand<'value, 'path: 'value>(
@@ -332,165 +332,165 @@ fn select_operand<'value, 'path: 'value>(
     root: &'path Value,
 
     value: &'value Value,
-) -> Vec<Cow<'value, Value>> {
-    match operand {
-        Operand::Static(s) => vec![Cow::Owned(s.to_owned().into())],
-        Operand::Dynamic(path) => select(path, root, value, None).map(|t| t.1).collect(),
-    }
+) -> Vec<Cow<'value, Value>> { unreachable!() 
+
+
+
+
 }
 
-pub fn less<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if left.len() == 1 && right.len() == 1 {
-        match (
-            left.first().map(|v| v.as_ref()),
-            right.first().map(|v| v.as_ref()),
-        ) {
-            (Some(Value::Number(l)), Some(Value::Number(r))) => l
-                .as_f64()
-                .and_then(|v1| r.as_f64().map(|v2| v1 < v2))
-                .unwrap_or(false),
-            _ => false,
-        }
-    } else {
-        false
-    }
+pub fn less<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn inside<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if left.is_empty() {
-        return false;
-    }
+pub fn inside<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
 
-    match right.first().map(|v| v.as_ref()) {
-        Some(Value::Array(elems)) => {
-            for el in left.iter() {
-                if elems.contains(el) {
-                    return true;
-                }
-            }
-            false
-        }
-        Some(Value::Object(elems)) => {
-            for el in left.iter().map(|v| v.as_ref()) {
-                for r in elems.values() {
-                    if el.eq(r) {
-                        return true;
-                    }
-                }
-            }
-            false
-        }
-        _ => false,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// compare sizes of json elements
 /// The method expects to get a number on the right side and array or string or object on the left
 /// where the number of characters, elements or fields will be compared respectively.
-pub fn size<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if let Some(Value::Number(n)) = right.first().map(|v| v.as_ref()) {
-        if let Some(sz) = n.as_f64() {
-            for el in left.iter().map(|v| v.as_ref()) {
-                match el {
-                    Value::String(v) if v.as_str().len() == sz as usize => true,
-                    Value::Array(elems) if elems.len() == sz as usize => true,
-                    Value::Object(fields) if fields.len() == sz as usize => true,
-                    _ => return false,
-                };
-            }
-            return true;
-        }
-    }
-    false
+pub fn size<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn sub_set_of<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if left.is_empty() {
-        return true;
-    }
-    if right.is_empty() {
-        return false;
-    }
+pub fn sub_set_of<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
 
-    if let Some(elems) = left.first().and_then(|e| e.as_array()) {
-        if let Some(Value::Array(right_elems)) = right.first().map(|v| v.as_ref()) {
-            if right_elems.is_empty() {
-                return false;
-            }
 
-            for el in elems {
-                let mut res = false;
 
-                for r in right_elems.iter() {
-                    if el.eq(r) {
-                        res = true
-                    }
-                }
-                if !res {
-                    return false;
-                }
-            }
-            return true;
-        }
-    }
-    false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn any_of<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if left.is_empty() {
-        return true;
-    }
-    if right.is_empty() {
-        return false;
-    }
+pub fn any_of<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
 
-    if let Some(Value::Array(elems)) = right.first().map(|v| v.as_ref()) {
-        if elems.is_empty() {
-            return false;
-        }
 
-        for el in left.iter().map(|v| v.as_ref()) {
-            if let Some(left_elems) = el.as_array() {
-                for l in left_elems.iter() {
-                    for r in elems.iter() {
-                        if l.eq(r) {
-                            return true;
-                        }
-                    }
-                }
-            } else {
-                for r in elems.iter() {
-                    if el.eq(r) {
-                        return true;
-                    }
-                }
-            }
-        }
-    }
 
-    false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn regex<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool {
-    if left.is_empty() || right.is_empty() {
-        return false;
-    }
+pub fn regex<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
 
-    match right.first().map(|v| v.as_ref()) {
-        Some(Value::String(str)) => {
-            if let Ok(regex) = Regex::new(str.as_str()) {
-                for el in left.iter() {
-                    if let Some(v) = el.as_str() {
-                        if regex.is_match(v) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            false
-        }
-        _ => false,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

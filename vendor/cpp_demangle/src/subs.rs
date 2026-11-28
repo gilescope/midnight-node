@@ -82,16 +82,16 @@ pub struct SubstitutionTable {
 }
 
 impl fmt::Debug for SubstitutionTable {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.pad("SubstitutionTable ")?;
-        f.debug_map()
-            .entries(self.substitutions.iter().enumerate())
-            .finish()?;
-        f.pad("non_substitutions ")?;
-        f.debug_map()
-            .entries(self.non_substitutions.iter().enumerate())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl SubstitutionTable {
@@ -137,10 +137,10 @@ impl SubstitutionTable {
 
     /// Remove the last entry from the substitutions table and return it, or
     /// `None` if the table is empty.
-    pub fn pop(&mut self) -> Option<Substitutable> {
-        log!("SubstitutionTable::pop @ {}: {:?}", self.len(), self.last());
-        self.substitutions.pop()
-    }
+    pub fn pop(&mut self) -> Option<Substitutable> { unreachable!() 
+
+
+}
 
     /// Get the `idx`th entity that is not a candidate for substitution. Panics
     /// if `idx` is out of bounds.
@@ -156,12 +156,12 @@ impl SubstitutionTable {
 }
 
 impl FromIterator<Substitutable> for SubstitutionTable {
-    fn from_iter<I: IntoIterator<Item = Substitutable>>(iter: I) -> Self {
-        SubstitutionTable {
-            substitutions: Vec::from_iter(iter),
-            non_substitutions: vec![],
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = Substitutable>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Deref for SubstitutionTable {

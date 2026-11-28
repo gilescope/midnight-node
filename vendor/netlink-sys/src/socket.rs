@@ -64,15 +64,15 @@ impl AsRawFd for Socket {
 }
 
 impl AsFd for Socket {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        unsafe { BorrowedFd::borrow_raw(self.0) }
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl FromRawFd for Socket {
-    unsafe fn from_raw_fd(fd: RawFd) -> Self {
-        Socket(fd)
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> Self { unreachable!() 
+
+}
 }
 
 impl Drop for Socket {
@@ -112,27 +112,27 @@ impl Socket {
 
     /// Bind the socket to an address assigned by the kernel, and return that
     /// address.
-    pub fn bind_auto(&mut self) -> Result<SocketAddr> {
-        let mut addr = SocketAddr::new(0, 0);
-        self.bind(&addr)?;
-        self.get_address(&mut addr)?;
-        Ok(addr)
-    }
+    pub fn bind_auto(&mut self) -> Result<SocketAddr> { unreachable!() 
+
+
+
+
+}
 
     /// Get the socket address
-    pub fn get_address(&self, addr: &mut SocketAddr) -> Result<()> {
-        let (addr_ptr, mut addr_len) = addr.as_raw_mut();
-        let addr_len_copy = addr_len;
-        let addr_len_ptr = &mut addr_len as *mut libc::socklen_t;
-        let res = unsafe {
-            libc::getsockname(self.as_raw_fd(), addr_ptr, addr_len_ptr)
-        };
-        if res < 0 {
-            return Err(Error::last_os_error());
-        }
-        assert_eq!(addr_len, addr_len_copy);
-        Ok(())
-    }
+    pub fn get_address(&self, addr: &mut SocketAddr) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // when building with --features smol we don't need this
     #[allow(dead_code)]
@@ -196,44 +196,44 @@ impl Socket {
     ///     }
     /// }
     /// ```
-    pub fn connect(&self, remote_addr: &SocketAddr) -> Result<()> {
-        // FIXME:
-        //
-        // Event though for SOCK_DGRAM sockets there's no IO, if our socket is
-        // non-blocking, connect() might return EINPROGRESS. In theory,
-        // the right way to treat EINPROGRESS would be to ignore the
-        // error, and let the user poll the socket to check when it becomes
-        // writable, indicating that the connection succeeded. The code already
-        // exists in mio for TcpStream:
-        //
-        // > pub fn connect(stream: net::TcpStream, addr: &SocketAddr) ->
-        // > io::Result<TcpStream> {
-        // > set_non_block(stream.as_raw_fd())?;
-        // > match stream.connect(addr) {
-        // > Ok(..) => {}
-        // > Err(ref e) if e.raw_os_error() == Some(libc::EINPROGRESS) => {}
-        // > Err(e) => return Err(e),
-        // > }
-        // > Ok(TcpStream {  inner: stream })
-        // > }
-        //
-        // In practice, since the connection does not require any IO for
-        // SOCK_DGRAM sockets, it almost never returns EINPROGRESS and
-        // so for now, we just return whatever libc::connect returns. If
-        // it returns EINPROGRESS, the caller will have to handle the error
-        // themself
-        //
-        // Refs:
-        //
-        // - https://stackoverflow.com/a/14046386/1836144
-        // - https://lists.isc.org/pipermail/bind-users/2009-August/077527.html
-        let (addr, addr_len) = remote_addr.as_raw();
-        let res = unsafe { libc::connect(self.as_raw_fd(), addr, addr_len) };
-        if res < 0 {
-            return Err(Error::last_os_error());
-        }
-        Ok(())
-    }
+    pub fn connect(&self, remote_addr: &SocketAddr) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Most of the comments in this method come from a discussion on rust users
     // forum. [thread]: https://users.rust-lang.org/t/help-understanding-libc-call/17308/9
@@ -331,41 +331,41 @@ impl Socket {
     pub fn recv<B>(&self, buf: &mut B, flags: libc::c_int) -> Result<usize>
     where
         B: bytes::BufMut,
-    {
-        let chunk = buf.chunk_mut();
-        let buf_ptr = chunk.as_mut_ptr() as *mut libc::c_void;
-        let buf_len = chunk.len() as libc::size_t;
+    { unreachable!() 
 
-        let res =
-            unsafe { libc::recv(self.as_raw_fd(), buf_ptr, buf_len, flags) };
-        if res < 0 {
-            return Err(Error::last_os_error());
-        } else {
-            // with `MSG_TRUNC` `res` might exceed `buf_len`
-            let written = std::cmp::min(buf_len, res as usize);
-            unsafe {
-                buf.advance_mut(written);
-            }
-        }
-        Ok(res as usize)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Receive a full message. Unlike [`Socket::recv_from`], which truncates
     /// messages that exceed the length of the buffer passed as argument,
     /// this method always reads a whole message, no matter its size.
-    pub fn recv_from_full(&self) -> Result<(Vec<u8>, SocketAddr)> {
-        // Peek
-        let mut buf: Vec<u8> = Vec::new();
-        let (peek_len, _) =
-            self.recv_from(&mut buf, libc::MSG_PEEK | libc::MSG_TRUNC)?;
+    pub fn recv_from_full(&self) -> Result<(Vec<u8>, SocketAddr)> { unreachable!() 
 
-        // Receive
-        buf.clear();
-        buf.reserve(peek_len);
-        let (rlen, addr) = self.recv_from(&mut buf, 0)?;
-        assert_eq!(rlen, peek_len);
-        Ok((buf, addr))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Send the given buffer `buf` to the remote peer with address `addr`. The
     /// supported flags are the `MSG_*` values documented in `man 2 send`.
@@ -398,54 +398,54 @@ impl Socket {
     /// For a connected socket, `send` sends the given buffer `buf` to the
     /// remote peer the socket is connected to. See also [`Socket::connect`]
     /// and [`Socket::send_to`].
-    pub fn send(&self, buf: &[u8], flags: libc::c_int) -> Result<usize> {
-        let buf_ptr = buf.as_ptr() as *const libc::c_void;
-        let buf_len = buf.len() as libc::size_t;
+    pub fn send(&self, buf: &[u8], flags: libc::c_int) -> Result<usize> { unreachable!() 
 
-        let res =
-            unsafe { libc::send(self.as_raw_fd(), buf_ptr, buf_len, flags) };
-        if res < 0 {
-            return Err(Error::last_os_error());
-        }
-        Ok(res as usize)
-    }
 
-    pub fn set_pktinfo(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_PKTINFO,
-            value,
-        )
-    }
 
-    pub fn get_pktinfo(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_PKTINFO,
-        )?;
-        Ok(res == 1)
-    }
 
-    pub fn add_membership(&self, group: u32) -> Result<()> {
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_ADD_MEMBERSHIP,
-            group,
-        )
-    }
 
-    pub fn drop_membership(&self, group: u32) -> Result<()> {
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_DROP_MEMBERSHIP,
-            group,
-        )
-    }
+
+
+
+
+}
+
+    pub fn set_pktinfo(&self, value: bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn get_pktinfo(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn add_membership(&self, group: u32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn drop_membership(&self, group: u32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     // pub fn list_membership(&self) -> Vec<u32> {
     //     unimplemented!();
@@ -457,69 +457,69 @@ impl Socket {
     /// `NETLINK_BROADCAST_ERROR` (since Linux 2.6.30). When not set,
     /// `netlink_broadcast()` only reports `ESRCH` errors and silently
     /// ignore `NOBUFS` errors.
-    pub fn set_broadcast_error(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_BROADCAST_ERROR,
-            value,
-        )
-    }
+    pub fn set_broadcast_error(&self, value: bool) -> Result<()> { unreachable!() 
 
-    pub fn get_broadcast_error(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_BROADCAST_ERROR,
-        )?;
-        Ok(res == 1)
-    }
+
+
+
+
+
+
+}
+
+    pub fn get_broadcast_error(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// `NETLINK_NO_ENOBUFS` (since Linux 2.6.30). This flag can be used by
     /// unicast and broadcast listeners to avoid receiving `ENOBUFS` errors.
-    pub fn set_no_enobufs(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_NO_ENOBUFS,
-            value,
-        )
-    }
+    pub fn set_no_enobufs(&self, value: bool) -> Result<()> { unreachable!() 
 
-    pub fn get_no_enobufs(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_NO_ENOBUFS,
-        )?;
-        Ok(res == 1)
-    }
+
+
+
+
+
+
+}
+
+    pub fn get_no_enobufs(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// `NETLINK_LISTEN_ALL_NSID` (since Linux 4.2). When set, this socket will
     /// receive netlink notifications from  all  network  namespaces that
     /// have an nsid assigned into the network namespace where the socket
     /// has been opened. The nsid is sent to user space via an ancillary
     /// data.
-    pub fn set_listen_all_namespaces(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_LISTEN_ALL_NSID,
-            value,
-        )
-    }
+    pub fn set_listen_all_namespaces(&self, value: bool) -> Result<()> { unreachable!() 
 
-    pub fn get_listen_all_namespaces(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_LISTEN_ALL_NSID,
-        )?;
-        Ok(res == 1)
-    }
+
+
+
+
+
+
+}
+
+    pub fn get_listen_all_namespaces(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// `NETLINK_CAP_ACK` (since Linux 4.2). The kernel may fail to allocate the
     /// necessary room for the acknowledgment message back to user space.
@@ -527,46 +527,46 @@ impl Socket {
     /// The netlink message header is still included, so the user can
     /// guess from the sequence  number which message triggered the
     /// acknowledgment.
-    pub fn set_cap_ack(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_CAP_ACK,
-            value,
-        )
-    }
+    pub fn set_cap_ack(&self, value: bool) -> Result<()> { unreachable!() 
 
-    pub fn get_cap_ack(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_CAP_ACK,
-        )?;
-        Ok(res == 1)
-    }
+
+
+
+
+
+
+}
+
+    pub fn get_cap_ack(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// `NETLINK_EXT_ACK`
     /// Extended ACK controls reporting of additional error/warning TLVs in
     /// NLMSG_ERROR and NLMSG_DONE messages.
-    pub fn set_ext_ack(&self, value: bool) -> Result<()> {
-        let value: libc::c_int = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_EXT_ACK,
-            value,
-        )
-    }
+    pub fn set_ext_ack(&self, value: bool) -> Result<()> { unreachable!() 
 
-    pub fn get_ext_ack(&self) -> Result<bool> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_EXT_ACK,
-        )?;
-        Ok(res == 1)
-    }
+
+
+
+
+
+
+}
+
+    pub fn get_ext_ack(&self) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets socket receive buffer in bytes.
     /// The kernel doubles this value (to allow space for bookkeeping overhead),
@@ -574,31 +574,31 @@ impl Socket {
     /// The default value is set by the proc/sys/net/core/rmem_default file, and
     /// the maximum allowed value is set by the /proc/sys/net/core/rmem_max
     /// file. The minimum (doubled) value for this option is 256.
-    pub fn set_rx_buf_sz<T>(&self, size: T) -> Result<()> {
-        setsockopt(self.as_raw_fd(), libc::SOL_SOCKET, libc::SO_RCVBUF, size)
-    }
+    pub fn set_rx_buf_sz<T>(&self, size: T) -> Result<()> { unreachable!() 
+
+}
 
     /// Gets socket receive buffer in bytes
-    pub fn get_rx_buf_sz(&self) -> Result<usize> {
-        let res = getsockopt::<libc::c_int>(
-            self.as_raw_fd(),
-            libc::SOL_SOCKET,
-            libc::SO_RCVBUF,
-        )?;
-        Ok(res as usize)
-    }
+    pub fn get_rx_buf_sz(&self) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set strict input checking(`NETLINK_GET_STRICT_CHK`) in netlink route
     /// protocol. By default, `NETLINK_GET_STRICT_CHK` is not enabled.
-    pub fn set_netlink_get_strict_chk(&self, value: bool) -> Result<()> {
-        let value: u32 = value.into();
-        setsockopt(
-            self.as_raw_fd(),
-            libc::SOL_NETLINK,
-            libc::NETLINK_GET_STRICT_CHK,
-            value,
-        )
-    }
+    pub fn set_netlink_get_strict_chk(&self, value: bool) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Wrapper around `getsockopt`:
@@ -610,34 +610,34 @@ pub(crate) fn getsockopt<T: Copy>(
     fd: RawFd,
     level: libc::c_int,
     option: libc::c_int,
-) -> Result<T> {
-    // Create storage for the options we're fetching
-    let mut slot: T = unsafe { mem::zeroed() };
+) -> Result<T> { unreachable!() 
 
-    // Create a mutable raw pointer to the storage so that getsockopt can fill
-    // the value
-    let slot_ptr = &mut slot as *mut T as *mut libc::c_void;
 
-    // Let getsockopt know how big our storage is
-    let mut slot_len = mem::size_of::<T>() as libc::socklen_t;
 
-    // getsockopt takes a mutable pointer to the length, because for some
-    // options like NETLINK_LIST_MEMBERSHIP where the option value is a list
-    // with arbitrary length, getsockopt uses this parameter to signal how
-    // big the storage needs to be.
-    let slot_len_ptr = &mut slot_len as *mut libc::socklen_t;
 
-    let res =
-        unsafe { libc::getsockopt(fd, level, option, slot_ptr, slot_len_ptr) };
-    if res < 0 {
-        return Err(Error::last_os_error());
-    }
 
-    // Ignore the options that require the legnth to be set by getsockopt.
-    // We'll deal with them individually.
-    assert_eq!(slot_len as usize, mem::size_of::<T>());
 
-    Ok(slot)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // adapted from rust standard library
@@ -646,16 +646,16 @@ fn setsockopt<T>(
     level: libc::c_int,
     option: libc::c_int,
     payload: T,
-) -> Result<()> {
-    let payload = &payload as *const T as *const libc::c_void;
-    let payload_len = mem::size_of::<T>() as libc::socklen_t;
+) -> Result<()> { unreachable!() 
 
-    let res =
-        unsafe { libc::setsockopt(fd, level, option, payload, payload_len) };
-    if res < 0 {
-        return Err(Error::last_os_error());
-    }
-    Ok(())
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

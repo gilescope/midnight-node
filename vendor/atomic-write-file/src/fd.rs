@@ -6,14 +6,14 @@ use std::os::fd::RawFd;
 
 impl AsFd for AtomicWriteFile {
     #[inline]
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.temporary_file.file.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 impl AsRawFd for AtomicWriteFile {
     #[inline]
-    fn as_raw_fd(&self) -> RawFd {
-        self.temporary_file.file.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }

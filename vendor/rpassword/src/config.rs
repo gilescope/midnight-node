@@ -138,76 +138,76 @@ impl ConfigBuilder {
     }
 
     /// Sets the visual feedback to a mask with the given character.
-    pub fn password_feedback_mask(self, mask: char) -> ConfigBuilder {
-        ConfigBuilder {
-            feedback: PasswordFeedback::Mask(mask),
-            ..self
-        }
-    }
+    pub fn password_feedback_mask(self, mask: char) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Sets the visual feedback to a mask with the given character.
-    pub fn password_feedback_partial_mask(self, mask: char, length: usize) -> ConfigBuilder {
-        ConfigBuilder {
-            feedback: PasswordFeedback::PartialMask(mask, length),
-            ..self
-        }
-    }
+    pub fn password_feedback_partial_mask(self, mask: char, length: usize) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Sets the visual feedback none, hides the password entirely.
-    pub fn password_feedback_hide(self) -> ConfigBuilder {
-        ConfigBuilder {
-            feedback: PasswordFeedback::Hide,
-            ..self
-        }
-    }
+    pub fn password_feedback_hide(self) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Reads the password from the file at the given path.
-    pub fn input_file_path(self, file_path: impl Into<String>) -> ConfigBuilder {
-        ConfigBuilder {
-            input: InputTarget::FilePath(file_path.into()),
-            ..self
-        }
-    }
+    pub fn input_file_path(self, file_path: impl Into<String>) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Reads the passwords from the data.
-    pub fn input_data(self, data: impl Into<Vec<u8>>) -> ConfigBuilder {
-        ConfigBuilder {
-            input: InputTarget::Reader(Box::new(Cursor::new(data.into()))),
-            ..self
-        }
-    }
+    pub fn input_data(self, data: impl Into<Vec<u8>>) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Reads the passwords from a custom Read implementation.
-    pub fn input_reader(self, reader: impl Read + 'static) -> ConfigBuilder {
-        ConfigBuilder {
-            input: InputTarget::Reader(Box::new(reader)),
-            ..self
-        }
-    }
+    pub fn input_reader(self, reader: impl Read + 'static) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Sends the output to the file at the given path.
-    pub fn output_file_path(self, file_path: impl Into<String>) -> ConfigBuilder {
-        ConfigBuilder {
-            output: OutputTarget::FilePath(file_path.into()),
-            ..self
-        }
-    }
+    pub fn output_file_path(self, file_path: impl Into<String>) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Sends output to a custom Write implementation.
-    pub fn output_writer(self, writer: impl Write + 'static) -> ConfigBuilder {
-        ConfigBuilder {
-            output: OutputTarget::Writer(Box::new(writer)),
-            ..self
-        }
-    }
+    pub fn output_writer(self, writer: impl Write + 'static) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Discards any output.
-    pub fn output_discard(self) -> ConfigBuilder {
-        ConfigBuilder {
-            output: OutputTarget::Void,
-            ..self
-        }
-    }
+    pub fn output_discard(self) -> ConfigBuilder { unreachable!() 
+
+
+
+
+}
 
     /// Builds the final [`Config`].
     pub fn build(self) -> Config {

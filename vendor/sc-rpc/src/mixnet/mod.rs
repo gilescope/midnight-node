@@ -29,9 +29,9 @@ pub struct Mixnet(futures::lock::Mutex<Api>);
 
 impl Mixnet {
 	/// Create a new mixnet API instance.
-	pub fn new(api: Api) -> Self {
-		Self(futures::lock::Mutex::new(api))
-	}
+	pub fn new(api: Api) -> Self { unreachable!() 
+
+}
 }
 
 #[async_trait]

@@ -12,14 +12,14 @@ pub struct IsleCompilations {
 }
 
 impl IsleCompilations {
-    pub fn lookup(&self, name: &str) -> Option<&IsleCompilation> {
-        for compilation in &self.items {
-            if compilation.name == name {
-                return Some(compilation);
-            }
-        }
-        None
-    }
+    pub fn lookup(&self, name: &str) -> Option<&IsleCompilation> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -31,25 +31,25 @@ pub struct IsleCompilation {
 }
 
 impl IsleCompilation {
-    pub fn inputs(&self) -> Vec<std::path::PathBuf> {
-        self.inputs
-            .iter()
-            .chain(self.untracked_inputs.iter())
-            .cloned()
-            .collect()
-    }
+    pub fn inputs(&self) -> Vec<std::path::PathBuf> { unreachable!() 
+
+
+
+
+
+}
 }
 
-pub fn shared_isle_lower_paths(codegen_crate_dir: &std::path::Path) -> Vec<std::path::PathBuf> {
-    let inst_specs_isle = codegen_crate_dir.join("src").join("inst_specs.isle");
-    let prelude_isle = codegen_crate_dir.join("src").join("prelude.isle");
-    let prelude_lower_isle = codegen_crate_dir.join("src").join("prelude_lower.isle");
-    // The shared instruction selector logic.
-    vec![
-        inst_specs_isle.clone(),
-        prelude_isle.clone(),
-        prelude_lower_isle.clone(),
-    ]
+pub fn shared_isle_lower_paths(codegen_crate_dir: &std::path::Path) -> Vec<std::path::PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Construct the list of compilations (transformations from ISLE

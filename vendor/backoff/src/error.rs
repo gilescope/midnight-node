@@ -39,105 +39,105 @@ impl<E> Error<E> {
 
     /// Creates a transient error which is retried after the specified duration.
     /// Useful for handling ratelimits like a HTTP 429 response.
-    pub fn retry_after(err: E, duration: Duration) -> Self {
-        Error::Transient {
-            err,
-            retry_after: Some(duration),
-        }
-    }
+    pub fn retry_after(err: E, duration: Duration) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E> fmt::Display for Error<E>
 where
     E: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        match *self {
-            Error::Permanent(ref err)
-            | Error::Transient {
-                ref err,
-                retry_after: _,
-            } => err.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<E> fmt::Debug for Error<E>
 where
     E: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        let (name, err) = match *self {
-            Error::Permanent(ref err) => ("Permanent", err as &dyn fmt::Debug),
-            Error::Transient {
-                ref err,
-                retry_after: _,
-            } => ("Transient", err as &dyn fmt::Debug),
-        };
-        f.debug_tuple(name).field(err).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<E> error::Error for Error<E>
 where
     E: error::Error,
 {
-    fn description(&self) -> &str {
-        match *self {
-            Error::Permanent(_) => "permanent error",
-            Error::Transient { .. } => "transient error",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match *self {
-            Error::Permanent(ref err)
-            | Error::Transient {
-                ref err,
-                retry_after: _,
-            } => err.source(),
-        }
-    }
 
-    fn cause(&self) -> Option<&dyn error::Error> {
-        self.source()
-    }
+
+
+}
+
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn cause(&self) -> Option<&dyn error::Error> { unreachable!() 
+
+}
 }
 
 /// By default all errors are transient. Permanent errors can
 /// be constructed explicitly. This implementation is for making
 /// the question mark operator (?) and the `try!` macro to work.
 impl<E> From<E> for Error<E> {
-    fn from(err: E) -> Error<E> {
-        Error::Transient {
-            err,
-            retry_after: None,
-        }
-    }
+    fn from(err: E) -> Error<E> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E> PartialEq for Error<E>
 where
     E: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Error::Permanent(ref self_err), Error::Permanent(ref other_err)) => {
-                self_err == other_err
-            }
-            (
-                Error::Transient {
-                    err: self_err,
-                    retry_after: self_retry_after,
-                },
-                Error::Transient {
-                    err: other_err,
-                    retry_after: other_retry_after,
-                },
-            ) => self_err == other_err && self_retry_after == other_retry_after,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

@@ -30,29 +30,29 @@ impl RrKey {
     ///
     /// A new key to access the Authorities.
     /// TODO: make all cloned params pass by value.
-    pub fn new(name: LowerName, record_type: RecordType) -> Self {
-        Self { name, record_type }
-    }
+    pub fn new(name: LowerName, record_type: RecordType) -> Self { unreachable!() 
+
+}
 
     /// Returns the name of the key
-    pub fn name(&self) -> &LowerName {
-        &self.name
-    }
+    pub fn name(&self) -> &LowerName { unreachable!() 
+
+}
 }
 
 impl PartialOrd for RrKey {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for RrKey {
-    fn cmp(&self, other: &Self) -> Ordering {
-        let order = self.name.cmp(&other.name);
-        if order == Ordering::Equal {
-            self.record_type.cmp(&other.record_type)
-        } else {
-            order
-        }
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+}
 }

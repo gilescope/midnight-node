@@ -77,56 +77,56 @@ pub struct WatchStream<T> {
 
 async fn make_future<T: Clone + Send + Sync>(
     mut rx: Receiver<T>,
-) -> (Result<(), RecvError>, Receiver<T>) {
-    let result = rx.changed().await;
-    (result, rx)
+) -> (Result<(), RecvError>, Receiver<T>) { unreachable!() 
+
+
 }
 
 impl<T: 'static + Clone + Send + Sync> WatchStream<T> {
     /// Create a new `WatchStream`.
-    pub fn new(rx: Receiver<T>) -> Self {
-        Self {
-            inner: ReusableBoxFuture::new(async move { (Ok(()), rx) }),
-        }
-    }
+    pub fn new(rx: Receiver<T>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new `WatchStream` that waits for the value to be changed.
-    pub fn from_changes(rx: Receiver<T>) -> Self {
-        Self {
-            inner: ReusableBoxFuture::new(make_future(rx)),
-        }
-    }
+    pub fn from_changes(rx: Receiver<T>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Clone + 'static + Send + Sync> Stream for WatchStream<T> {
     type Item = T;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let (result, mut rx) = ready!(self.inner.poll(cx));
-        match result {
-            Ok(_) => {
-                let received = (*rx.borrow_and_update()).clone();
-                self.inner.set(make_future(rx));
-                Poll::Ready(Some(received))
-            }
-            Err(_) => {
-                self.inner.set(make_future(rx));
-                Poll::Ready(None)
-            }
-        }
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Unpin for WatchStream<T> {}
 
 impl<T> fmt::Debug for WatchStream<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("WatchStream").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: 'static + Clone + Send + Sync> From<Receiver<T>> for WatchStream<T> {
-    fn from(recv: Receiver<T>) -> Self {
-        Self::new(recv)
-    }
+    fn from(recv: Receiver<T>) -> Self { unreachable!() 
+
+}
 }

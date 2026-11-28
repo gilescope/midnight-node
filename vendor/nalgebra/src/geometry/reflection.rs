@@ -15,10 +15,10 @@ pub struct Reflection<T, D, S> {
 impl<T: ComplexField, S: Storage<T, Const<D>>, const D: usize> Reflection<T, Const<D>, S> {
     /// Creates a new reflection wrt. the plane orthogonal to the given axis and that contains the
     /// point `pt`.
-    pub fn new_containing_point(axis: Unit<Vector<T, Const<D>, S>>, pt: &Point<T, D>) -> Self {
-        let bias = axis.dotc(&pt.coords);
-        Self::new(axis, bias)
-    }
+    pub fn new_containing_point(axis: Unit<Vector<T, Const<D>, S>>, pt: &Point<T, D>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: ComplexField, D: Dim, S: Storage<T, D>> Reflection<T, D, S> {
@@ -44,9 +44,9 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D>> Reflection<T, D, S> {
     /// The bias is the position of the plane on the axis. In particular, a bias equal to zero
     /// represents a plane that passes through the origin.
     #[must_use]
-    pub fn bias(&self) -> T {
-        self.bias.clone()
-    }
+    pub fn bias(&self) -> T { unreachable!() 
+
+}
 
     // TODO: naming convention: reflect_to, reflect_assign ?
     /// Applies the reflection to the columns of `rhs`.

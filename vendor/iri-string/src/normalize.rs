@@ -294,74 +294,74 @@ impl<'a> NormalizationInput<'a> {
 }
 
 impl<'a, S: Spec> From<&'a RiStr<S>> for NormalizationInput<'a> {
-    fn from(iri: &'a RiStr<S>) -> Self {
-        let components = RiReferenceComponents::<S>::from(iri.as_ref());
-        let (scheme, authority, path, query, fragment) = components.to_major();
-        let scheme = scheme.expect("`absolute IRI must have `scheme`");
-        let path = Path::NeedsProcessing(PathToNormalize::from_single_path(path));
+    fn from(iri: &'a RiStr<S>) -> Self { unreachable!() 
 
-        NormalizationInput {
-            scheme,
-            authority,
-            path,
-            query,
-            fragment,
-            op: NormalizationOp {
-                mode: NormalizationMode::None,
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, S: Spec> From<&'a RiString<S>> for NormalizationInput<'a> {
     #[inline]
-    fn from(iri: &'a RiString<S>) -> Self {
-        Self::from(iri.as_slice())
-    }
+    fn from(iri: &'a RiString<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiAbsoluteStr<S>> for NormalizationInput<'a> {
-    fn from(iri: &'a RiAbsoluteStr<S>) -> Self {
-        let components = RiReferenceComponents::<S>::from(iri.as_ref());
-        let (scheme, authority, path, query, fragment) = components.to_major();
-        let scheme = scheme.expect("`absolute IRI must have `scheme`");
-        let path = Path::NeedsProcessing(PathToNormalize::from_single_path(path));
+    fn from(iri: &'a RiAbsoluteStr<S>) -> Self { unreachable!() 
 
-        NormalizationInput {
-            scheme,
-            authority,
-            path,
-            query,
-            fragment,
-            op: NormalizationOp {
-                mode: NormalizationMode::None,
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, S: Spec> From<&'a RiAbsoluteString<S>> for NormalizationInput<'a> {
     #[inline]
-    fn from(iri: &'a RiAbsoluteString<S>) -> Self {
-        Self::from(iri.as_slice())
-    }
+    fn from(iri: &'a RiAbsoluteString<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl NormalizationInput<'_> {
     /// Checks if the path is normalizable by RFC 3986 algorithm.
     ///
     /// Returns `Ok(())` when normalizable, returns `Err(_)` if not.
-    pub(crate) fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> {
-        if self.authority.is_some() {
-            return Ok(());
-        }
-        match self.path {
-            Path::Done(_) => Ok(()),
-            Path::NeedsProcessing(path) => path.ensure_rfc3986_normalizable_with_authority_absent(),
-        }
-    }
+    pub(crate) fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Writable as a normalized IRI.
@@ -380,11 +380,11 @@ struct NormalizedInner<'a, S> {
 }
 
 impl<S: Spec> fmt::Debug for NormalizedInner<'_, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Normalized")
-            .field("input", &self.input)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, S: Spec> NormalizedInner<'a, S> {
@@ -553,11 +553,11 @@ pub struct Normalized<'a, T: ?Sized> {
 }
 
 impl<T: ?Sized> fmt::Debug for Normalized<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Normalized")
-            .field("input", &self.input)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: ?Sized> Normalized<'a, T> {
@@ -576,9 +576,9 @@ impl<'a, T: ?Sized> Normalized<'a, T> {
     /// This lets the normalizer apply the case normalization, percent-encoding
     /// normalization, and dot segments removal.
     #[inline]
-    pub fn enable_normalization(&mut self) {
-        self.input.op.mode = NormalizationMode::Default;
-    }
+    pub fn enable_normalization(&mut self) { unreachable!() 
+
+}
 
     /// Enables the normalization that preserve relative path under some condition.
     ///
@@ -588,17 +588,17 @@ impl<'a, T: ?Sized> Normalized<'a, T> {
     /// See [`RiStr::normalize_but_preserve_authorityless_relative_path()`]
     /// for detail.
     #[inline]
-    pub fn enable_normalization_preserving_authorityless_relative_path(&mut self) {
-        self.input.op.mode = NormalizationMode::PreserveAuthoritylessRelativePath;
-    }
+    pub fn enable_normalization_preserving_authorityless_relative_path(&mut self) { unreachable!() 
+
+}
 
     /// Returns `Self` with normalization enabled.
     #[inline]
     #[must_use]
-    pub fn and_normalize(mut self) -> Self {
-        self.enable_normalization();
-        self
-    }
+    pub fn and_normalize(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Returns `Self` with special normalization enabled.
     ///
@@ -609,18 +609,18 @@ impl<'a, T: ?Sized> Normalized<'a, T> {
     /// for detail.
     #[inline]
     #[must_use]
-    pub fn and_normalize_but_preserve_authorityless_relative_path(mut self) -> Self {
-        self.enable_normalization_preserving_authorityless_relative_path();
-        self
-    }
+    pub fn and_normalize_but_preserve_authorityless_relative_path(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Checks if the path is normalizable by RFC 3986 algorithm.
     ///
     /// Returns `Ok(())` when normalizable, returns `Err(_)` if not.
     #[inline]
-    pub fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> {
-        self.input.ensure_rfc3986_normalizable()
-    }
+    pub fn ensure_rfc3986_normalizable(&self) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<S: Spec> fmt::Display for Normalized<'_, RiStr<S>> {
@@ -632,74 +632,74 @@ impl<S: Spec> fmt::Display for Normalized<'_, RiStr<S>> {
 
 impl<S: Spec> fmt::Display for Normalized<'_, RiAbsoluteStr<S>> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        NormalizedInner::<S>::from_input(self.input).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> ToDedicatedString for Normalized<'_, RiStr<S>> {
     type Target = RiString<S>;
 
-    fn try_to_dedicated_string(&self) -> Result<Self::Target, TryReserveError> {
-        let s = self.try_to_string()?;
-        // SAFETY: Normalization provided by this crate must always succeed for
-        // URIs/IRIs. "Fallible" normalization in this crate mean that the
-        // resulting URIs/IRIs can point to the semantically different resources,
-        // but in such cases they are still syntactically valid as URIs/IRIs.
-        Ok(unsafe {
-            Self::Target::new_unchecked_justified(s, "the normalization result must be a valid IRI")
-        })
-    }
+    fn try_to_dedicated_string(&self) -> Result<Self::Target, TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> From<Normalized<'_, RiStr<S>>> for RiString<S> {
     #[inline]
-    fn from(v: Normalized<'_, RiStr<S>>) -> Self {
-        v.to_dedicated_string()
-    }
+    fn from(v: Normalized<'_, RiStr<S>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> From<&Normalized<'_, RiStr<S>>> for RiString<S> {
     #[inline]
-    fn from(v: &Normalized<'_, RiStr<S>>) -> Self {
-        v.to_dedicated_string()
-    }
+    fn from(v: &Normalized<'_, RiStr<S>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> ToDedicatedString for Normalized<'_, RiAbsoluteStr<S>> {
     type Target = RiAbsoluteString<S>;
 
-    fn try_to_dedicated_string(&self) -> Result<Self::Target, TryReserveError> {
-        let s = self.try_to_string()?;
-        // SAFETY: Normalization provided by this crate must always succeed for
-        // URIs/IRIs. "Fallible" normalization in this crate mean that the
-        // resulting URIs/IRIs can point to the semantically different resources,
-        // but in such cases they are still syntactically valid as URIs/IRIs.
-        Ok(unsafe {
-            Self::Target::new_unchecked_justified(
-                s,
-                "the normalization result must be a valid absolute IRI",
-            )
-        })
-    }
+    fn try_to_dedicated_string(&self) -> Result<Self::Target, TryReserveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> From<Normalized<'_, RiAbsoluteStr<S>>> for RiAbsoluteString<S> {
     #[inline]
-    fn from(v: Normalized<'_, RiAbsoluteStr<S>>) -> Self {
-        v.to_dedicated_string()
-    }
+    fn from(v: Normalized<'_, RiAbsoluteStr<S>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<S: Spec> From<&Normalized<'_, RiAbsoluteStr<S>>> for RiAbsoluteString<S> {
     #[inline]
-    fn from(v: &Normalized<'_, RiAbsoluteStr<S>>) -> Self {
-        v.to_dedicated_string()
-    }
+    fn from(v: &Normalized<'_, RiAbsoluteStr<S>>) -> Self { unreachable!() 
+
+}
 }

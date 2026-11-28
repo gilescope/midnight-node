@@ -30,27 +30,27 @@ pub struct DummyTransport<TOut = DummyStream>(PhantomData<TOut>);
 
 impl<TOut> DummyTransport<TOut> {
     /// Builds a new `DummyTransport`.
-    pub fn new() -> Self {
-        DummyTransport(PhantomData)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<TOut> Default for DummyTransport<TOut> {
-    fn default() -> Self {
-        DummyTransport::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<TOut> fmt::Debug for DummyTransport<TOut> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "DummyTransport")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<TOut> Clone for DummyTransport<TOut> {
-    fn clone(&self) -> Self {
-        DummyTransport(PhantomData)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<TOut> Transport for DummyTransport<TOut> {
@@ -63,37 +63,37 @@ impl<TOut> Transport for DummyTransport<TOut> {
         &mut self,
         _id: ListenerId,
         addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> {
-        Err(TransportError::MultiaddrNotSupported(addr))
-    }
+    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
 
-    fn remove_listener(&mut self, _id: ListenerId) -> bool {
-        false
-    }
+}
+
+    fn remove_listener(&mut self, _id: ListenerId) -> bool { unreachable!() 
+
+}
 
     fn dial(
         &mut self,
         addr: Multiaddr,
         _opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> {
-        Err(TransportError::MultiaddrNotSupported(addr))
-    }
+    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
+
+}
 
     fn poll(
         self: Pin<&mut Self>,
         _: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> {
-        Poll::Pending
-    }
+    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
+
+}
 }
 
 /// Implementation of `AsyncRead` and `AsyncWrite`. Not meant to be instantiated.
 pub struct DummyStream(());
 
 impl fmt::Debug for DummyStream {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "DummyStream")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsyncRead for DummyStream {
@@ -101,9 +101,9 @@ impl AsyncRead for DummyStream {
         self: Pin<&mut Self>,
         _: &mut Context<'_>,
         _: &mut [u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        Poll::Ready(Err(io::ErrorKind::Other.into()))
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
+
+}
 }
 
 impl AsyncWrite for DummyStream {
@@ -111,15 +111,15 @@ impl AsyncWrite for DummyStream {
         self: Pin<&mut Self>,
         _: &mut Context<'_>,
         _: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        Poll::Ready(Err(io::ErrorKind::Other.into()))
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        Poll::Ready(Err(io::ErrorKind::Other.into()))
-    }
+}
 
-    fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        Poll::Ready(Err(io::ErrorKind::Other.into()))
-    }
+    fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 }

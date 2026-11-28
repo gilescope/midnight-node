@@ -11,9 +11,9 @@ impl Sub<OffsetDateTime> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: OffsetDateTime) -> Self::Output {
-        OffsetDateTime::from(self) - rhs
-    }
+    fn sub(self, rhs: OffsetDateTime) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<UtcDateTime> for OffsetDateTime {
@@ -24,37 +24,37 @@ impl Sub<UtcDateTime> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: UtcDateTime) -> Self::Output {
-        self - Self::from(rhs)
-    }
+    fn sub(self, rhs: UtcDateTime) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl PartialEq<OffsetDateTime> for UtcDateTime {
     #[inline]
-    fn eq(&self, other: &OffsetDateTime) -> bool {
-        OffsetDateTime::from(*self) == *other
-    }
+    fn eq(&self, other: &OffsetDateTime) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<UtcDateTime> for OffsetDateTime {
     #[inline]
-    fn eq(&self, other: &UtcDateTime) -> bool {
-        *self == Self::from(*other)
-    }
+    fn eq(&self, other: &UtcDateTime) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<OffsetDateTime> for UtcDateTime {
     #[inline]
-    fn partial_cmp(&self, other: &OffsetDateTime) -> Option<Ordering> {
-        OffsetDateTime::from(*self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &OffsetDateTime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<UtcDateTime> for OffsetDateTime {
     #[inline]
-    fn partial_cmp(&self, other: &UtcDateTime) -> Option<Ordering> {
-        self.partial_cmp(&Self::from(*other))
-    }
+    fn partial_cmp(&self, other: &UtcDateTime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl From<OffsetDateTime> for UtcDateTime {
@@ -63,9 +63,9 @@ impl From<OffsetDateTime> for UtcDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn from(datetime: OffsetDateTime) -> Self {
-        datetime.to_utc()
-    }
+    fn from(datetime: OffsetDateTime) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UtcDateTime> for OffsetDateTime {
@@ -74,7 +74,7 @@ impl From<UtcDateTime> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn from(datetime: UtcDateTime) -> Self {
-        datetime.as_primitive().assume_utc()
-    }
+    fn from(datetime: UtcDateTime) -> Self { unreachable!() 
+
+}
 }

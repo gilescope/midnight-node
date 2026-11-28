@@ -32,9 +32,9 @@ where
     fn from_json_reader<R>(reader: R) -> Result<Self, crate::Error<serde_json::Error>>
     where
         R: std::io::Read,
-    {
-        let model: T = serde_json::from_reader(reader)?;
-        model.validate().map_err(crate::Error::ValidationError)?;
-        Ok(model)
-    }
+    { unreachable!() 
+
+
+
+}
 }

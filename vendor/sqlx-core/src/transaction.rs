@@ -121,12 +121,12 @@ where
     }
 
     /// Aborts this transaction or savepoint.
-    pub async fn rollback(mut self) -> Result<(), Error> {
-        DB::TransactionManager::rollback(&mut self.connection).await?;
-        self.open = false;
+    pub async fn rollback(mut self) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+}
 }
 
 // NOTE: fails to compile due to lack of lazy normalization
@@ -203,10 +203,10 @@ impl<'c, DB> Debug for Transaction<'c, DB>
 where
     DB: Database,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        // TODO: Show the full type <..<..<..
-        f.debug_struct("Transaction").finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<'c, DB> Deref for Transaction<'c, DB>
@@ -216,9 +216,9 @@ where
     type Target = DB::Connection;
 
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        &self.connection
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'c, DB> DerefMut for Transaction<'c, DB>
@@ -236,9 +236,9 @@ where
 //
 // See: https://github.com/launchbadge/sqlx/issues/2520
 impl<'c, DB: Database> AsMut<DB::Connection> for Transaction<'c, DB> {
-    fn as_mut(&mut self) -> &mut DB::Connection {
-        &mut self.connection
-    }
+    fn as_mut(&mut self) -> &mut DB::Connection { unreachable!() 
+
+}
 }
 
 impl<'c, 't, DB: Database> crate::acquire::Acquire<'t> for &'t mut Transaction<'c, DB> {
@@ -247,14 +247,14 @@ impl<'c, 't, DB: Database> crate::acquire::Acquire<'t> for &'t mut Transaction<'
     type Connection = &'t mut <DB as Database>::Connection;
 
     #[inline]
-    fn acquire(self) -> BoxFuture<'t, Result<Self::Connection, Error>> {
-        Box::pin(futures_util::future::ok(&mut **self))
-    }
+    fn acquire(self) -> BoxFuture<'t, Result<Self::Connection, Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn begin(self) -> BoxFuture<'t, Result<Transaction<'t, DB>, Error>> {
-        Transaction::begin(&mut **self, None)
-    }
+    fn begin(self) -> BoxFuture<'t, Result<Transaction<'t, DB>, Error>> { unreachable!() 
+
+}
 }
 
 impl<'c, DB> Drop for Transaction<'c, DB>

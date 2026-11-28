@@ -29,9 +29,9 @@ impl<T: ?Sized + RustType> With<T> {
 
 impl<T: ?Sized> Deref for With<T> {
     type Target = Without;
-    fn deref(&self) -> &Self::Target {
-        &Without
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 pub trait SliceOfExternType {

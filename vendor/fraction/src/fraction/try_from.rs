@@ -53,20 +53,20 @@ pub mod with_bigint {
     {
         type Error = ();
 
-        fn try_from(value: GenericFraction<T>) -> Result<Self, Self::Error> {
-            match value {
-                GenericFraction::NaN => Err(()),
-                GenericFraction::Infinity(_) => Err(()),
-                GenericFraction::Rational(Sign::Plus, ref r) if *r.denom() == T::one() => {
-                    if let Some((Sign::Plus, v)) = read_generic_integer(r.numer().clone()) {
-                        Ok(v)
-                    } else {
-                        Err(())
-                    }
-                }
-                _ => Err(()),
-            }
-        }
+        fn try_from(value: GenericFraction<T>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<T> TryFrom<GenericFraction<T>> for BigInt
@@ -75,25 +75,25 @@ pub mod with_bigint {
     {
         type Error = ();
 
-        fn try_from(value: GenericFraction<T>) -> Result<Self, Self::Error> {
-            match value {
-                GenericFraction::NaN => Err(()),
-                GenericFraction::Infinity(_) => Err(()),
-                GenericFraction::Rational(sign, ref r) if *r.denom() == T::one() => {
-                    if let Some((s, v)) = read_generic_integer(r.numer().clone()) {
-                        // Numerator must always be positive, but let's do this for hygiene
-                        let sign = sign * s;
+        fn try_from(value: GenericFraction<T>) -> Result<Self, Self::Error> { unreachable!() 
 
-                        let result = if sign.is_negative() { v * -1 } else { v };
 
-                        Ok(result)
-                    } else {
-                        Err(())
-                    }
-                }
-                _ => Err(()),
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

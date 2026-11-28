@@ -405,9 +405,9 @@ pub trait DynamicContext: Sized {
 
 impl<C: Context> DynamicContext for C {
     #[inline]
-    fn visit_dynamic<V: Visitor>(&mut self, visitor: V) -> V::Result {
-        self.visit(visitor)
-    }
+    fn visit_dynamic<V: Visitor>(&mut self, visitor: V) -> V::Result { unreachable!() 
+
+}
 }
 
 /// A purpose of a visit.
@@ -477,9 +477,9 @@ pub trait Visitor: Sized + private::Sealed {
     where
         I: IntoIterator<Item = T>,
         T: fmt::Display,
-    {
-        self.visit_list().visit_items_and_finish(items)
-    }
+    { unreachable!() 
+
+}
 
     /// Visits just a single associative array and finishes the visit right away.
     fn visit_assoc_direct<I, K, T>(self, entries: I) -> Self::Result
@@ -487,9 +487,9 @@ pub trait Visitor: Sized + private::Sealed {
         I: IntoIterator<Item = (K, T)>,
         K: fmt::Display,
         T: fmt::Display,
-    {
-        self.visit_assoc().visit_entries_and_finish(entries)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// List visitor.
@@ -518,12 +518,12 @@ pub trait ListVisitor: Sized + private::Sealed {
     where
         T: fmt::Display,
         I: IntoIterator<Item = T>,
-    {
-        match items.into_iter().try_for_each(|item| self.visit_item(item)) {
-            ControlFlow::Break(v) => v,
-            ControlFlow::Continue(()) => self.finish(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Associative array visitor.
@@ -558,15 +558,15 @@ pub trait AssocVisitor: Sized + private::Sealed {
         K: fmt::Display,
         V: fmt::Display,
         I: IntoIterator<Item = (K, V)>,
-    {
-        match entries
-            .into_iter()
-            .try_for_each(|(key, value)| self.visit_entry(key, value))
-        {
-            ControlFlow::Break(v) => v,
-            ControlFlow::Continue(()) => self.finish(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Private module to put the trait to seal.

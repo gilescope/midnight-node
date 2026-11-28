@@ -30,13 +30,13 @@ impl fmt::Display for Error {
 }
 
 impl error::Error for Error {
-    fn description(&self) -> &str {
-        &self.msg
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for Error {
-    fn eq(&self, other: &str) -> bool {
-        self.msg == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }

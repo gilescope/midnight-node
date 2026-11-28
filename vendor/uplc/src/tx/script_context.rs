@@ -84,13 +84,13 @@ pub enum PlutusScript {
 impl Deref for PlutusScript {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        match self {
-            PlutusScript::V1(script) => script.as_ref(),
-            PlutusScript::V2(script) => script.as_ref(),
-            PlutusScript::V3(script) => script.as_ref(),
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub struct DataLookupTable {
@@ -100,9 +100,9 @@ pub struct DataLookupTable {
 }
 
 impl DataLookupTable {
-    pub fn override_script(&mut self, key: ScriptHash, value: PlutusScript) {
-        self.overriden_scripts.insert(key, value);
-    }
+    pub fn override_script(&mut self, key: ScriptHash, value: PlutusScript) { unreachable!() 
+
+}
 
     pub fn from_transaction(tx: &MintedTx, utxos: &[ResolvedInput]) -> DataLookupTable {
         let mut datum = HashMap::new();
@@ -437,37 +437,37 @@ impl TxInfo {
         }
     }
 
-    pub fn inputs(&self) -> &[TxInInfo] {
-        match self {
-            TxInfo::V1(info) => &info.inputs,
-            TxInfo::V2(info) => &info.inputs,
-            TxInfo::V3(info) => &info.inputs,
-        }
-    }
+    pub fn inputs(&self) -> &[TxInInfo] { unreachable!() 
 
-    pub fn mint(&self) -> &MintValue {
-        match self {
-            TxInfo::V1(info) => &info.mint,
-            TxInfo::V2(info) => &info.mint,
-            TxInfo::V3(info) => &info.mint,
-        }
-    }
 
-    pub fn withdrawals(&self) -> &[(Address, Coin)] {
-        match self {
-            TxInfo::V1(info) => &info.withdrawals[..],
-            TxInfo::V2(info) => &info.withdrawals[..],
-            TxInfo::V3(info) => &info.withdrawals[..],
-        }
-    }
 
-    pub fn certificates(&self) -> &[Certificate] {
-        match self {
-            TxInfo::V1(info) => &info.certificates[..],
-            TxInfo::V2(info) => &info.certificates[..],
-            TxInfo::V3(info) => &info.certificates[..],
-        }
-    }
+
+
+}
+
+    pub fn mint(&self) -> &MintValue { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn withdrawals(&self) -> &[(Address, Coin)] { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn certificates(&self) -> &[Certificate] { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -497,13 +497,13 @@ pub struct SlotConfig {
 }
 
 impl Default for SlotConfig {
-    fn default() -> Self {
-        Self {
-            slot_length: 1000,
-            zero_slot: 4492800,
-            zero_time: 1596059091000,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // --------------------- Translations

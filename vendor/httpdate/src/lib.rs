@@ -34,15 +34,15 @@ pub struct Error(());
 impl error::Error for Error {}
 
 impl Display for Error {
-    fn fmt(&self, f: &mut Formatter) -> Result<(), fmt::Error> {
-        f.write_str("string contains no or an invalid date")
-    }
+    fn fmt(&self, f: &mut Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl From<Error> for io::Error {
-    fn from(e: Error) -> io::Error {
-        io::Error::new(io::ErrorKind::Other, e)
-    }
+    fn from(e: Error) -> io::Error { unreachable!() 
+
+}
 }
 
 /// Parse a date from an HTTP header field.
@@ -50,15 +50,15 @@ impl From<Error> for io::Error {
 /// Supports the preferred IMF-fixdate and the legacy RFC 805 and
 /// ascdate formats. Two digit years are mapped to dates between
 /// 1970 and 2069.
-pub fn parse_http_date(s: &str) -> Result<SystemTime, Error> {
-    s.parse::<HttpDate>().map(|d| d.into())
+pub fn parse_http_date(s: &str) -> Result<SystemTime, Error> { unreachable!() 
+
 }
 
 /// Format a date to be used in a HTTP header field.
 ///
 /// Dates are formatted as IMF-fixdate: `Fri, 15 May 2015 15:34:21 GMT`.
-pub fn fmt_http_date(d: SystemTime) -> String {
-    format!("{}", HttpDate::from(d))
+pub fn fmt_http_date(d: SystemTime) -> String { unreachable!() 
+
 }
 
 #[cfg(test)]

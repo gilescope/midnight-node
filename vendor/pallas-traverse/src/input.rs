@@ -7,99 +7,99 @@ use pallas_primitives::{alonzo, byron};
 use crate::{MultiEraInput, OutputRef};
 
 impl OutputRef {
-    pub fn new(hash: Hash<32>, index: u64) -> Self {
-        Self(hash, index)
-    }
+    pub fn new(hash: Hash<32>, index: u64) -> Self { unreachable!() 
 
-    pub fn hash(&self) -> &Hash<32> {
-        &self.0
-    }
+}
 
-    pub fn index(&self) -> u64 {
-        self.1
-    }
+    pub fn hash(&self) -> &Hash<32> { unreachable!() 
+
+}
+
+    pub fn index(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl Display for OutputRef {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}#{}", self.hash(), self.index())
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for OutputRef {
     type Err = crate::Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let parts: Vec<_> = s.trim().split('#').collect();
-        let (hash, idx) = match &parts[..] {
-            &[a, b] => (
-                Hash::<32>::from_str(a).map_err(|_| crate::Error::invalid_utxo_ref(s))?,
-                u64::from_str(b).map_err(|_| crate::Error::invalid_utxo_ref(s))?,
-            ),
-            _ => return Err(crate::Error::invalid_utxo_ref(s)),
-        };
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        Ok(Self::new(hash, idx))
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b> MultiEraInput<'b> {
-    pub fn from_byron(input: &'b byron::TxIn) -> Self {
-        Self::Byron(Box::new(Cow::Borrowed(input)))
-    }
+    pub fn from_byron(input: &'b byron::TxIn) -> Self { unreachable!() 
 
-    pub fn from_alonzo_compatible(input: &'b alonzo::TransactionInput) -> Self {
-        Self::AlonzoCompatible(Box::new(Cow::Borrowed(input)))
-    }
+}
 
-    pub fn output_ref(&self) -> OutputRef {
-        match self {
-            MultiEraInput::Byron(x) => match x.deref().deref() {
-                byron::TxIn::Variant0(CborWrap((tx, idx))) => OutputRef(*tx, *idx as u64),
-                byron::TxIn::Other(_, _) => unreachable!(),
-            },
-            MultiEraInput::AlonzoCompatible(x) => OutputRef(x.transaction_id, x.index),
-        }
-    }
+    pub fn from_alonzo_compatible(input: &'b alonzo::TransactionInput) -> Self { unreachable!() 
+
+}
+
+    pub fn output_ref(&self) -> OutputRef { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the key used for lexicographical ordering of the input
-    pub fn lexicographical_key(&self) -> String {
-        format!("{}#{}", self.hash(), self.index())
-    }
+    pub fn lexicographical_key(&self) -> String { unreachable!() 
 
-    pub fn hash(&self) -> &Hash<32> {
-        match self {
-            MultiEraInput::Byron(x) => match x.deref().deref() {
-                byron::TxIn::Variant0(CborWrap((x, _))) => x,
-                byron::TxIn::Other(_, _) => unreachable!(),
-            },
-            MultiEraInput::AlonzoCompatible(x) => &x.transaction_id,
-        }
-    }
+}
 
-    pub fn index(&self) -> u64 {
-        match self {
-            MultiEraInput::Byron(x) => match x.deref().deref() {
-                byron::TxIn::Variant0(CborWrap((_, x))) => *x as u64,
-                byron::TxIn::Other(_, _) => unreachable!(),
-            },
-            MultiEraInput::AlonzoCompatible(x) => x.index,
-        }
-    }
+    pub fn hash(&self) -> &Hash<32> { unreachable!() 
 
-    pub fn as_alonzo(&self) -> Option<&alonzo::TransactionInput> {
-        match self {
-            MultiEraInput::Byron(_) => None,
-            MultiEraInput::AlonzoCompatible(x) => Some(x),
-        }
-    }
 
-    pub fn as_byron(&self) -> Option<&byron::TxIn> {
-        match self {
-            MultiEraInput::Byron(x) => Some(x),
-            MultiEraInput::AlonzoCompatible(_) => None,
-        }
-    }
+
+
+
+
+
+}
+
+    pub fn index(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn as_alonzo(&self) -> Option<&alonzo::TransactionInput> { unreachable!() 
+
+
+
+
+}
+
+    pub fn as_byron(&self) -> Option<&byron::TxIn> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

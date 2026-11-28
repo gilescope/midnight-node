@@ -48,8 +48,8 @@ pub fn html_escape(data: &str) -> String {
 
 /// `EscapeFn` that does not change anything. Useful when using in a non-html
 /// environment.
-pub fn no_escape(data: &str) -> String {
-    data.to_owned()
+pub fn no_escape(data: &str) -> String { unreachable!() 
+
 }
 
 /// The single entry point of your Handlebars templates
@@ -77,26 +77,26 @@ pub struct Registry<'reg> {
 }
 
 impl<'reg> Debug for Registry<'reg> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("Handlebars")
-            .field("templates", &self.templates)
-            .field("helpers", &self.helpers.keys())
-            .field("decorators", &self.decorators.keys())
-            .field("strict_mode", &self.strict_mode)
-            .field("dev_mode", &self.dev_mode)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'reg> Default for Registry<'reg> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "script_helper")]
-fn rhai_engine() -> Engine {
-    Engine::new()
+fn rhai_engine() -> Engine { unreachable!() 
+
 }
 
 /// Options for importing template files from a directory.
@@ -112,30 +112,30 @@ pub struct DirectorySourceOptions {
 
 #[cfg(feature = "dir_source")]
 impl DirectorySourceOptions {
-    fn ignore_file(&self, name: &str) -> bool {
-        self.ignored_as_hidden_file(name) || self.ignored_as_temporary_file(name)
-    }
+    fn ignore_file(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ignored_as_hidden_file(&self, name: &str) -> bool {
-        !self.hidden && name.starts_with('.')
-    }
+    fn ignored_as_hidden_file(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ignored_as_temporary_file(&self, name: &str) -> bool {
-        !self.temporary && name.starts_with('#')
-    }
+    fn ignored_as_temporary_file(&self, name: &str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "dir_source")]
 impl Default for DirectorySourceOptions {
-    fn default() -> Self {
-        DirectorySourceOptions {
-            tpl_extension: ".hbs".to_owned(),
-            hidden: false,
-            temporary: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'reg> Registry<'reg> {
@@ -192,9 +192,9 @@ impl<'reg> Registry<'reg> {
     /// language, we offer strict mode in handlebars-rust.  In strict
     /// mode, if you were to render a value that doesn't exist, a
     /// `RenderError` will be raised.
-    pub fn set_strict_mode(&mut self, enabled: bool) {
-        self.strict_mode = enabled;
-    }
+    pub fn set_strict_mode(&mut self, enabled: bool) { unreachable!() 
+
+}
 
     /// Return strict mode state, default is false.
     ///
@@ -211,9 +211,9 @@ impl<'reg> Registry<'reg> {
     ///
     /// With dev mode turned on, handlebars enables a set of development
     /// friendly features, that may affect its performance.
-    pub fn dev_mode(&self) -> bool {
-        self.dev_mode
-    }
+    pub fn dev_mode(&self) -> bool { unreachable!() 
+
+}
 
     /// Enable or disable dev mode
     ///
@@ -222,27 +222,27 @@ impl<'reg> Registry<'reg> {
     ///
     /// **Note that you have to enable dev mode before adding templates to
     /// the registry**. Otherwise it won't take effect at all.
-    pub fn set_dev_mode(&mut self, enabled: bool) {
-        self.dev_mode = enabled;
+    pub fn set_dev_mode(&mut self, enabled: bool) { unreachable!() 
 
-        // clear template source when disabling dev mode
-        if !enabled {
-            self.template_sources.clear();
-        }
-    }
+
+
+
+
+
+}
 
     /// Enable or disable indent for partial include tag `{{>}}`
     ///
     /// By default handlebars keeps indent whitespaces for partial
     /// include tag, to change this behaviour, set this toggle to `true`.
-    pub fn set_prevent_indent(&mut self, enable: bool) {
-        self.prevent_indent = enable;
-    }
+    pub fn set_prevent_indent(&mut self, enable: bool) { unreachable!() 
+
+}
 
     /// Return state for `prevent_indent` option, default to `false`.
-    pub fn prevent_indent(&self) -> bool {
-        self.prevent_indent
-    }
+    pub fn prevent_indent(&self) -> bool { unreachable!() 
+
+}
 
     /// Register a `Template`
     ///
@@ -252,9 +252,9 @@ impl<'reg> Registry<'reg> {
     ///
     /// Dev mode doesn't apply for pre-compiled template because it's lifecycle
     /// is not managed by the registry.
-    pub fn register_template(&mut self, name: &str, tpl: Template) {
-        self.templates.insert(name.to_string(), tpl);
-    }
+    pub fn register_template(&mut self, name: &str, tpl: Template) { unreachable!() 
+
+}
 
     /// Register a template string
     ///
@@ -266,17 +266,17 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), TemplateError>
     where
         S: AsRef<str>,
-    {
-        let template = Template::compile2(
-            tpl_str.as_ref(),
-            TemplateOptions {
-                name: Some(name.to_owned()),
-                prevent_indent: self.prevent_indent,
-            },
-        )?;
-        self.register_template(name, template);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Register a partial string
     ///
@@ -285,9 +285,9 @@ impl<'reg> Registry<'reg> {
     pub fn register_partial<S>(&mut self, name: &str, partial_str: S) -> Result<(), TemplateError>
     where
         S: AsRef<str>,
-    {
-        self.register_template_string(name, partial_str)
-    }
+    { unreachable!() 
+
+}
 
     /// Register a template from a path on file system
     ///
@@ -300,20 +300,20 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), TemplateError>
     where
         P: AsRef<Path>,
-    {
-        let source = FileSource::new(tpl_path.as_ref().into());
-        let template_string = source
-            .load()
-            .map_err(|err| TemplateError::from((err, name.to_owned())))?;
+    { unreachable!() 
 
-        self.register_template_string(name, template_string)?;
-        if self.dev_mode {
-            self.template_sources
-                .insert(name.to_owned(), Arc::new(source));
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Register templates from a directory
     ///
@@ -340,52 +340,52 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), TemplateError>
     where
         P: AsRef<Path>,
-    {
-        let dir_path = dir_path.as_ref();
+    { unreachable!() 
 
-        let walker = WalkDir::new(dir_path);
-        let dir_iter = walker
-            .min_depth(1)
-            .into_iter()
-            .filter_map(|e| e.ok().map(|e| e.into_path()))
-            // Checks if extension matches
-            .filter(|tpl_path| {
-                tpl_path
-                    .to_string_lossy()
-                    .ends_with(options.tpl_extension.as_str())
-            })
-            // Rejects any hidden or temporary files.
-            .filter(|tpl_path| {
-                tpl_path
-                    .file_stem()
-                    .map(|stem| !options.ignore_file(&stem.to_string_lossy()))
-                    .unwrap_or(false)
-            })
-            .filter_map(|tpl_path| {
-                tpl_path
-                    .strip_prefix(dir_path)
-                    .ok()
-                    .map(|tpl_canonical_name| {
-                        let tpl_name = tpl_canonical_name
-                            .components()
-                            .map(|component| component.as_os_str().to_string_lossy())
-                            .collect::<Vec<_>>()
-                            .join("/");
 
-                        tpl_name
-                            .strip_suffix(options.tpl_extension.as_str())
-                            .map(|s| s.to_owned())
-                            .unwrap_or(tpl_name)
-                    })
-                    .map(|tpl_canonical_name| (tpl_canonical_name, tpl_path))
-            });
 
-        for (tpl_canonical_name, tpl_path) in dir_iter {
-            self.register_template_file(&tpl_canonical_name, &tpl_path)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Register templates using a
     /// [RustEmbed](https://github.com/pyros2097/rust-embed) type
@@ -408,9 +408,9 @@ impl<'reg> Registry<'reg> {
     pub fn register_embed_templates<E>(&mut self) -> Result<(), TemplateError>
     where
         E: RustEmbed,
-    {
-        self.register_embed_templates_with_extension::<E>("")
-    }
+    { unreachable!() 
+
+}
 
     /// Register templates using a
     /// [RustEmbed](https://github.com/pyros2097/rust-embed) type
@@ -438,34 +438,34 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), TemplateError>
     where
         E: RustEmbed,
-    {
-        for file_name in E::iter().filter(|x| x.ends_with(tpl_extension)) {
-            let tpl_name = file_name
-                .strip_suffix(tpl_extension)
-                .unwrap_or(&file_name)
-                .to_owned();
-            let source = LazySource::new(move || {
-                E::get(&file_name)
-                    .map(|file| file.data.to_vec())
-                    .and_then(|data| String::from_utf8(data).ok())
-            });
-            let tpl_content = source
-                .load()
-                .map_err(|e| (e, "Template load error".to_owned()))?;
-            self.register_template_string(&tpl_name, &tpl_content)?;
+    { unreachable!() 
 
-            if self.dev_mode {
-                self.template_sources.insert(tpl_name, Arc::new(source));
-            }
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove a template from the registry
-    pub fn unregister_template(&mut self, name: &str) {
-        self.templates.remove(name);
-        self.template_sources.remove(name);
-    }
+    pub fn unregister_template(&mut self, name: &str) { unreachable!() 
+
+
+}
 
     /// Register a helper
     pub fn register_helper(&mut self, name: &str, def: Box<dyn HelperDef + Send + Sync + 'reg>) {
@@ -494,13 +494,13 @@ impl<'reg> Registry<'reg> {
     ///
     #[cfg(feature = "script_helper")]
     #[cfg_attr(docsrs, doc(cfg(feature = "script_helper")))]
-    pub fn register_script_helper(&mut self, name: &str, script: &str) -> Result<(), ScriptError> {
-        let compiled = self.engine.compile(script)?;
-        let script_helper = ScriptHelper { script: compiled };
-        self.helpers
-            .insert(name.to_string(), Arc::new(script_helper));
-        Ok(())
-    }
+    pub fn register_script_helper(&mut self, name: &str, script: &str) -> Result<(), ScriptError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Register a [rhai](https://docs.rs/rhai/) script from file
     ///
@@ -515,30 +515,30 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), ScriptError>
     where
         P: AsRef<Path>,
-    {
-        let source = FileSource::new(script_path.as_ref().into());
-        let script = source.load()?;
+    { unreachable!() 
 
-        self.script_sources
-            .insert(name.to_owned(), Arc::new(source));
-        self.register_script_helper(name, &script)
-    }
+
+
+
+
+
+}
 
     /// Borrow a read-only reference to current rhai engine
     #[cfg(feature = "script_helper")]
     #[cfg_attr(docsrs, doc(cfg(feature = "script_helper")))]
-    pub fn engine(&self) -> &Engine {
-        self.engine.as_ref()
-    }
+    pub fn engine(&self) -> &Engine { unreachable!() 
+
+}
 
     /// Set a custom rhai engine for the registry.
     ///
     /// *Note that* you need to set custom engine before adding scripts.
     #[cfg(feature = "script_helper")]
     #[cfg_attr(docsrs, doc(cfg(feature = "script_helper")))]
-    pub fn set_engine(&mut self, engine: Engine) {
-        self.engine = Arc::new(engine);
-    }
+    pub fn set_engine(&mut self, engine: Engine) { unreachable!() 
+
+}
 
     /// Register a decorator
     pub fn register_decorator(
@@ -558,9 +558,9 @@ impl<'reg> Registry<'reg> {
     }
 
     /// Restore the default *escape fn*.
-    pub fn unregister_escape_fn(&mut self) {
-        self.escape_fn = Arc::new(html_escape);
-    }
+    pub fn unregister_escape_fn(&mut self) { unreachable!() 
+
+}
 
     /// Get a reference to the current *escape fn*.
     pub fn get_escape_fn(&self) -> &dyn Fn(&str) -> String {
@@ -568,14 +568,14 @@ impl<'reg> Registry<'reg> {
     }
 
     /// Return `true` if a template is registered for the given name
-    pub fn has_template(&self, name: &str) -> bool {
-        self.get_template(name).is_some()
-    }
+    pub fn has_template(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     /// Return a registered template,
-    pub fn get_template(&self, name: &str) -> Option<&Template> {
-        self.templates.get(name)
-    }
+    pub fn get_template(&self, name: &str) -> Option<&Template> { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) fn get_or_load_template_optional(
@@ -607,13 +607,13 @@ impl<'reg> Registry<'reg> {
     pub(crate) fn get_or_load_template(
         &'reg self,
         name: &str,
-    ) -> Result<Cow<'reg, Template>, RenderError> {
-        if let Some(result) = self.get_or_load_template_optional(name) {
-            result
-        } else {
-            Err(RenderErrorReason::TemplateNotFound(name.to_owned()).into())
-        }
-    }
+    ) -> Result<Cow<'reg, Template>, RenderError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return a registered helper
     #[inline]
@@ -657,15 +657,15 @@ impl<'reg> Registry<'reg> {
     /// **Note that** in dev mode, the template returned from this method may
     /// not reflect its latest state. This method doesn't try to reload templates
     /// from its source.
-    pub fn get_templates(&self) -> &HashMap<String, Template> {
-        &self.templates
-    }
+    pub fn get_templates(&self) -> &HashMap<String, Template> { unreachable!() 
+
+}
 
     /// Unregister all templates
-    pub fn clear_templates(&mut self) {
-        self.templates.clear();
-        self.template_sources.clear();
-    }
+    pub fn clear_templates(&mut self) { unreachable!() 
+
+
+}
 
     #[inline]
     fn render_to_output<O>(
@@ -676,12 +676,12 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), RenderError>
     where
         O: Output,
-    {
-        self.get_or_load_template(name).and_then(|t| {
-            let mut render_context = RenderContext::new(t.name.as_ref());
-            t.render(self, ctx, &mut render_context, output)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Render a registered template with some data into a string
     ///
@@ -692,30 +692,30 @@ impl<'reg> Registry<'reg> {
     pub fn render<T>(&self, name: &str, data: &T) -> Result<String, RenderError>
     where
         T: Serialize,
-    {
-        let mut output = StringOutput::new();
-        let ctx = Context::wraps(data)?;
-        self.render_to_output(name, &ctx, &mut output)?;
-        output.into_string().map_err(RenderError::from)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Render a registered template with reused context
-    pub fn render_with_context(&self, name: &str, ctx: &Context) -> Result<String, RenderError> {
-        let mut output = StringOutput::new();
-        self.render_to_output(name, ctx, &mut output)?;
-        output.into_string().map_err(RenderError::from)
-    }
+    pub fn render_with_context(&self, name: &str, ctx: &Context) -> Result<String, RenderError> { unreachable!() 
+
+
+
+}
 
     /// Render a registered template and write data to the `std::io::Write`
     pub fn render_to_write<T, W>(&self, name: &str, data: &T, writer: W) -> Result<(), RenderError>
     where
         T: Serialize,
         W: Write,
-    {
-        let mut output = WriteOutput::new(writer);
-        let ctx = Context::wraps(data)?;
-        self.render_to_output(name, &ctx, &mut output)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Render a registered template using reusable `Context`, and write data to
     /// the `std::io::Write`
@@ -727,44 +727,44 @@ impl<'reg> Registry<'reg> {
     ) -> Result<(), RenderError>
     where
         W: Write,
-    {
-        let mut output = WriteOutput::new(writer);
-        self.render_to_output(name, ctx, &mut output)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Render a template string using current registry without registering it
     pub fn render_template<T>(&self, template_string: &str, data: &T) -> Result<String, RenderError>
     where
         T: Serialize,
-    {
-        let mut writer = StringWriter::new();
-        self.render_template_to_write(template_string, data, &mut writer)?;
-        Ok(writer.into_string())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Render a template string using reusable context data
     pub fn render_template_with_context(
         &self,
         template_string: &str,
         ctx: &Context,
-    ) -> Result<String, RenderError> {
-        let tpl = Template::compile2(
-            template_string,
-            TemplateOptions {
-                prevent_indent: self.prevent_indent,
-                ..Default::default()
-            },
-        )
-        .map_err(RenderError::from)?;
+    ) -> Result<String, RenderError> { unreachable!() 
 
-        let mut out = StringOutput::new();
-        {
-            let mut render_context = RenderContext::new(None);
-            tpl.render(self, ctx, &mut render_context, &mut out)?;
-        }
 
-        out.into_string().map_err(RenderError::from)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Render a template string using resuable context, and write data into
     /// `std::io::Write`
@@ -807,21 +807,21 @@ impl<'reg> Registry<'reg> {
 
     #[cfg(feature = "string_helpers")]
     #[inline]
-    fn register_string_helpers(&mut self) {
-        use helpers::string_helpers::{
-            kebab_case, lower_camel_case, shouty_kebab_case, shouty_snake_case, snake_case,
-            title_case, train_case, upper_camel_case,
-        };
+    fn register_string_helpers(&mut self) { unreachable!() 
 
-        self.register_helper("lowerCamelCase", Box::new(lower_camel_case));
-        self.register_helper("upperCamelCase", Box::new(upper_camel_case));
-        self.register_helper("snakeCase", Box::new(snake_case));
-        self.register_helper("kebabCase", Box::new(kebab_case));
-        self.register_helper("shoutySnakeCase", Box::new(shouty_snake_case));
-        self.register_helper("shoutyKebabCase", Box::new(shouty_kebab_case));
-        self.register_helper("titleCase", Box::new(title_case));
-        self.register_helper("trainCase", Box::new(train_case));
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

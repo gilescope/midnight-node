@@ -35,17 +35,17 @@ pub enum LockError {
 }
 
 impl From<LockError> for XcmError {
-	fn from(e: LockError) -> XcmError {
-		use LockError::*;
-		match e {
-			NotApplicable => XcmError::AssetNotFound,
-			BadOrigin => XcmError::BadOrigin,
-			WouldClobber | NotLocked | NotEnoughLocked | Unimplemented | NotTrusted |
-			BadOwner | UnknownAsset | AssetNotOwned | NoResources | UnexpectedState | InUse => {
-				XcmError::LockError
-			},
-		}
-	}
+	fn from(e: LockError) -> XcmError { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait Enact {
@@ -55,9 +55,9 @@ pub trait Enact {
 }
 
 impl Enact for Infallible {
-	fn enact(self) -> Result<(), LockError> {
-		unreachable!()
-	}
+	fn enact(self) -> Result<(), LockError> { unreachable!() 
+
+}
 }
 
 /// Define a handler for notification of an asset being locked and for the unlock instruction.
@@ -122,20 +122,20 @@ impl AssetLock for () {
 	type LockTicket = Infallible;
 	type UnlockTicket = Infallible;
 	type ReduceTicket = Infallible;
-	fn prepare_lock(_: Location, _: Asset, _: Location) -> Result<Self::LockTicket, LockError> {
-		Err(LockError::NotApplicable)
-	}
-	fn prepare_unlock(_: Location, _: Asset, _: Location) -> Result<Self::UnlockTicket, LockError> {
-		Err(LockError::NotApplicable)
-	}
-	fn note_unlockable(_: Location, _: Asset, _: Location) -> Result<(), LockError> {
-		Err(LockError::NotApplicable)
-	}
+	fn prepare_lock(_: Location, _: Asset, _: Location) -> Result<Self::LockTicket, LockError> { unreachable!() 
+
+}
+	fn prepare_unlock(_: Location, _: Asset, _: Location) -> Result<Self::UnlockTicket, LockError> { unreachable!() 
+
+}
+	fn note_unlockable(_: Location, _: Asset, _: Location) -> Result<(), LockError> { unreachable!() 
+
+}
 	fn prepare_reduce_unlockable(
 		_: Location,
 		_: Asset,
 		_: Location,
-	) -> Result<Self::ReduceTicket, LockError> {
-		Err(LockError::NotApplicable)
-	}
+	) -> Result<Self::ReduceTicket, LockError> { unreachable!() 
+
+}
 }

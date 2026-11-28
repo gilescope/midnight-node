@@ -13,17 +13,17 @@ pub trait MulBackend<C: PrimeCurveParams> {
     ///
     /// This is overridable to make it possible to plug in a basepoint table.
     #[inline]
-    fn mul_by_generator(k: &Scalar<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::GENERATOR * k
-    }
+    fn mul_by_generator(k: &Scalar<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 
     /// Variable-time multiplication by the generator.
     ///
     /// This is overridable to make it possible to plug in a basepoint table.
     #[inline]
-    fn mul_by_generator_vartime(k: &Scalar<C>) -> ProjectivePoint<C> {
-        ProjectivePoint::GENERATOR.mul_vartime(k)
-    }
+    fn mul_by_generator_vartime(k: &Scalar<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 
     /// Multiply `a` by the generator of the prime-order subgroup, adding the result to the point
     /// `P` multiplied by the scalar `b`, i.e. compute `aG + bP`.
@@ -32,12 +32,12 @@ pub trait MulBackend<C: PrimeCurveParams> {
         a: &Scalar<C>,
         b_scalar: &Scalar<C>,
         b_point: &ProjectivePoint<C>,
-    ) -> ProjectivePoint<C> {
-        ProjectivePoint::<C>::lincomb_vartime(&[
-            (ProjectivePoint::GENERATOR, *a),
-            (*b_point, *b_scalar),
-        ])
-    }
+    ) -> ProjectivePoint<C> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Simple backend that only supports variable-base scalar multiplication.
@@ -57,12 +57,12 @@ where
     C: PrimeCurveParams + PrimeCurveWithBasepointTable<WINDOW_SIZE>,
 {
     #[inline]
-    fn mul_by_generator(k: &Scalar<C>) -> ProjectivePoint<C> {
-        C::BASEPOINT_TABLE.mul(k)
-    }
+    fn mul_by_generator(k: &Scalar<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 
     #[inline]
-    fn mul_by_generator_vartime(k: &Scalar<C>) -> ProjectivePoint<C> {
-        C::BASEPOINT_TABLE.mul_vartime(k)
-    }
+    fn mul_by_generator_vartime(k: &Scalar<C>) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }

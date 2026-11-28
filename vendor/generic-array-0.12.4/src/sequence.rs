@@ -35,25 +35,25 @@ pub unsafe trait GenericSequence<T>: Sized + IntoIterator {
         Self: MappedGenericSequence<T, U>,
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         F: FnMut(B, Self::Item) -> U,
-    {
-        unsafe {
-            let mut left = ArrayConsumer::new(lhs);
+    { unreachable!() 
 
-            let (left_array_iter, left_position) = left.iter_position();
 
-            FromIterator::from_iter(
-                left_array_iter
-                    .zip(self.into_iter())
-                    .map(|(l, right_value)| {
-                        let left_value = ptr::read(l);
 
-                        *left_position += 1;
 
-                        f(left_value, right_value)
-                    })
-            )
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     fn inverted_zip2<B, Lhs, U, F>(self, lhs: Lhs, mut f: F) -> MappedSequence<Lhs, B, U>
@@ -62,9 +62,9 @@ pub unsafe trait GenericSequence<T>: Sized + IntoIterator {
         Self: MappedGenericSequence<T, U>,
         Self::Length: ArrayLength<B> + ArrayLength<U>,
         F: FnMut(Lhs::Item, Self::Item) -> U,
-    {
-        FromIterator::from_iter(lhs.into_iter().zip(self.into_iter()).map(|(l, r)| f(l, r)))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Accessor for `GenericSequence` item type, which is really `IntoIterator::Item`
@@ -84,9 +84,9 @@ where
     fn generate<F>(f: F) -> Self::Sequence
     where
         F: FnMut(usize) -> T,
-    {
-        S::generate(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, T: 'a, S: GenericSequence<T>> GenericSequence<T> for &'a mut S
@@ -100,9 +100,9 @@ where
     fn generate<F>(f: F) -> Self::Sequence
     where
         F: FnMut(usize) -> T,
-    {
-        S::generate(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Defines any `GenericSequence` which can be lengthened or extended by appending
@@ -185,29 +185,29 @@ where
 {
     type Longer = GenericArray<T, Add1<N>>;
 
-    fn append(self, last: T) -> Self::Longer {
-        let mut longer: Self::Longer = unsafe { mem::uninitialized() };
+    fn append(self, last: T) -> Self::Longer { unreachable!() 
 
-        unsafe {
-            ptr::write(longer.as_mut_ptr() as *mut _, self);
-            ptr::write(&mut longer[N::to_usize()], last);
-        }
 
-        longer
-    }
 
-    fn prepend(self, first: T) -> Self::Longer {
-        let mut longer: Self::Longer = unsafe { mem::uninitialized() };
 
-        let longer_ptr = longer.as_mut_ptr();
 
-        unsafe {
-            ptr::write(longer_ptr as *mut _, first);
-            ptr::write(longer_ptr.offset(1) as *mut _, self);
-        }
 
-        longer
-    }
+
+
+}
+
+    fn prepend(self, first: T) -> Self::Longer { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T, N: ArrayLength<T>> Shorten<T> for GenericArray<T, N>
@@ -219,29 +219,29 @@ where
 {
     type Shorter = GenericArray<T, Sub1<N>>;
 
-    fn pop_back(self) -> (Self::Shorter, T) {
-        let init_ptr = self.as_ptr();
-        let last_ptr = unsafe { init_ptr.offset(Sub1::<N>::to_usize() as isize) };
+    fn pop_back(self) -> (Self::Shorter, T) { unreachable!() 
 
-        let init = unsafe { ptr::read(init_ptr as _) };
-        let last = unsafe { ptr::read(last_ptr as _) };
 
-        mem::forget(self);
 
-        (init, last)
-    }
 
-    fn pop_front(self) -> (T, Self::Shorter) {
-        let head_ptr = self.as_ptr();
-        let tail_ptr = unsafe { head_ptr.offset(1) };
 
-        let head = unsafe { ptr::read(head_ptr as _) };
-        let tail = unsafe { ptr::read(tail_ptr as _) };
 
-        mem::forget(self);
 
-        (head, tail)
-    }
+
+
+}
+
+    fn pop_front(self) -> (T, Self::Shorter) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Defines a `GenericSequence` that can be split into two parts at a given pivot index.
@@ -268,17 +268,17 @@ where
     type First = GenericArray<T, K>;
     type Second = GenericArray<T, Diff<N, K>>;
 
-    fn split(self) -> (Self::First, Self::Second) {
-        let head_ptr = self.as_ptr();
-        let tail_ptr = unsafe { head_ptr.offset(K::to_usize() as isize) };
+    fn split(self) -> (Self::First, Self::Second) { unreachable!() 
 
-        let head = unsafe { ptr::read(head_ptr as _) };
-        let tail = unsafe { ptr::read(tail_ptr as _) };
 
-        mem::forget(self);
 
-        (head, tail)
-    }
+
+
+
+
+
+
+}
 }
 
 /// Defines `GenericSequence`s which can be joined together, forming a larger array.
@@ -305,16 +305,16 @@ where
     type Rest = GenericArray<T, M>;
     type Output = GenericArray<T, Sum<N, M>>;
 
-    fn concat(self, rest: Self::Rest) -> Self::Output {
-        let mut output: Self::Output = unsafe { mem::uninitialized() };
+    fn concat(self, rest: Self::Rest) -> Self::Output { unreachable!() 
 
-        let output_ptr = output.as_mut_ptr();
 
-        unsafe {
-            ptr::write(output_ptr as *mut _, self);
-            ptr::write(output_ptr.offset(N::to_usize() as isize) as *mut _, rest);
-        }
 
-        output
-    }
+
+
+
+
+
+
+
+}
 }

@@ -46,17 +46,17 @@ impl<'a> NewArchiveMember<'a> {
         buf: T,
         object_reader: &'static ObjectReader,
         member_name: String,
-    ) -> Self {
-        Self {
-            buf: Box::new(buf),
-            object_reader,
-            member_name,
-            mtime: 0,
-            uid: 0,
-            gid: 0,
-            perms: 0o644,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn is_darwin(kind: ArchiveKind) -> bool {

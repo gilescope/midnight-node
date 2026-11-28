@@ -462,15 +462,15 @@ mod local_manager {
     where
         T::Data: 'static + Finaly,
     {
-        fn take_next(&self) -> Option<&'static Node> {
-            Sequential::sequentializer(self).0.next.take()
-        }
-        fn execute(&self) {
-            <SubSequentializer<Tol> as FinalizableLazySequentializer<T>>::finalize_callback(
-                self,
-                Finaly::finaly,
-            );
-        }
+        fn take_next(&self) -> Option<&'static Node> { unreachable!() 
+
+}
+        fn execute(&self) { unreachable!() 
+
+
+
+
+}
     }
 
     #[cfg(coff_thread_at_exit)]
@@ -538,15 +538,15 @@ mod local_manager {
         ) -> bool
         where
             T::Data: 'static + Finaly,
-        {
-            if DONE.get() {
-                false
-            } else {
-                Sequential::sequentializer(st).0.next.set(REGISTER.take());
-                REGISTER.set(Some(st as &Node));
-                true
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
     }
     #[cfg(coff_thread_at_exit)]
     use windows::finalize_at_thread_exit;

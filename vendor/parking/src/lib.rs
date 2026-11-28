@@ -76,10 +76,10 @@ use sync::{Condvar, Mutex};
 /// ```
 /// let (p, u) = parking::pair();
 /// ```
-pub fn pair() -> (Parker, Unparker) {
-    let p = Parker::new();
-    let u = p.unparker();
-    (p, u)
+pub fn pair() -> (Parker, Unparker) { unreachable!() 
+
+
+
 }
 
 /// Waits for a notification.
@@ -99,18 +99,18 @@ impl Parker {
     /// let p = Parker::new();
     /// ```
     ///
-    pub fn new() -> Parker {
-        Parker {
-            unparker: Unparker {
-                inner: Arc::new(Inner {
-                    state: AtomicUsize::new(EMPTY),
-                    lock: Mutex::new(()),
-                    cvar: Condvar::new(),
-                }),
-            },
-            _marker: PhantomData,
-        }
-    }
+    pub fn new() -> Parker { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Blocks until notified and then goes back into unnotified state.
     ///
@@ -128,9 +128,9 @@ impl Parker {
     /// // Wakes up immediately because the parker is notified.
     /// p.park();
     /// ```
-    pub fn park(&self) {
-        self.unparker.inner.park(None);
-    }
+    pub fn park(&self) { unreachable!() 
+
+}
 
     /// Blocks until notified and then goes back into unnotified state, or times out after
     /// `duration`.
@@ -149,9 +149,9 @@ impl Parker {
     /// p.park_timeout(Duration::from_millis(500));
     /// ```
     #[cfg(not(loom))]
-    pub fn park_timeout(&self, duration: Duration) -> bool {
-        self.unparker.inner.park(Some(duration))
-    }
+    pub fn park_timeout(&self, duration: Duration) -> bool { unreachable!() 
+
+}
 
     /// Blocks until notified and then goes back into unnotified state, or times out at `instant`.
     ///
@@ -169,11 +169,11 @@ impl Parker {
     /// p.park_deadline(Instant::now() + Duration::from_millis(500));
     /// ```
     #[cfg(not(loom))]
-    pub fn park_deadline(&self, instant: Instant) -> bool {
-        self.unparker
-            .inner
-            .park(Some(instant.saturating_duration_since(Instant::now())))
-    }
+    pub fn park_deadline(&self, instant: Instant) -> bool { unreachable!() 
+
+
+
+}
 
     /// Notifies the parker.
     ///
@@ -195,9 +195,9 @@ impl Parker {
     /// // Wakes up immediately.
     /// p.park();
     /// ```
-    pub fn unpark(&self) -> bool {
-        self.unparker.unpark()
-    }
+    pub fn unpark(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a handle for unparking.
     ///
@@ -217,21 +217,21 @@ impl Parker {
     /// // Wakes up immediately because the parker is notified.
     /// p.park();
     /// ```
-    pub fn unparker(&self) -> Unparker {
-        self.unparker.clone()
-    }
+    pub fn unparker(&self) -> Unparker { unreachable!() 
+
+}
 }
 
 impl Default for Parker {
-    fn default() -> Parker {
-        Parker::new()
-    }
+    fn default() -> Parker { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Parker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Parker { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Notifies a parker.
@@ -281,9 +281,9 @@ impl Unparker {
     ///
     /// assert!(u.will_unpark(&p));
     /// ```
-    pub fn will_unpark(&self, parker: &Parker) -> bool {
-        Arc::ptr_eq(&self.inner, &parker.unparker.inner)
-    }
+    pub fn will_unpark(&self, parker: &Parker) -> bool { unreachable!() 
+
+}
 
     /// Indicates whether two unparkers will unpark the same parker.
     ///
@@ -298,15 +298,15 @@ impl Unparker {
     ///
     /// assert!(u1.same_parker(&u2));
     /// ```
-    pub fn same_parker(&self, other: &Unparker) -> bool {
-        Arc::ptr_eq(&self.inner, &other.inner)
-    }
+    pub fn same_parker(&self, other: &Unparker) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Unparker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Unparker { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Clone for Unparker {
@@ -318,9 +318,9 @@ impl Clone for Unparker {
 }
 
 impl From<Unparker> for Waker {
-    fn from(up: Unparker) -> Self {
-        Waker::from(up.inner)
-    }
+    fn from(up: Unparker) -> Self { unreachable!() 
+
+}
 }
 
 const EMPTY: usize = 0;
@@ -334,81 +334,81 @@ struct Inner {
 }
 
 impl Inner {
-    fn park(&self, timeout: Option<Duration>) -> bool {
-        // If we were previously notified then we consume this notification and return quickly.
-        if self
-            .state
-            .compare_exchange(NOTIFIED, EMPTY, SeqCst, SeqCst)
-            .is_ok()
-        {
-            return true;
-        }
+    fn park(&self, timeout: Option<Duration>) -> bool { unreachable!() 
 
-        // If the timeout is zero, then there is no need to actually block.
-        if let Some(dur) = timeout {
-            if dur == Duration::from_millis(0) {
-                return false;
-            }
-        }
 
-        // Otherwise we need to coordinate going to sleep.
-        let mut m = self.lock.lock().unwrap();
 
-        match self.state.compare_exchange(EMPTY, PARKED, SeqCst, SeqCst) {
-            Ok(_) => {}
-            // Consume this notification to avoid spurious wakeups in the next park.
-            Err(NOTIFIED) => {
-                // We must read `state` here, even though we know it will be `NOTIFIED`. This is
-                // because `unpark` may have been called again since we read `NOTIFIED` in the
-                // `compare_exchange` above. We must perform an acquire operation that synchronizes
-                // with that `unpark` to observe any writes it made before the call to `unpark`. To
-                // do that we must read from the write it made to `state`.
-                let old = self.state.swap(EMPTY, SeqCst);
-                assert_eq!(old, NOTIFIED, "park state changed unexpectedly");
-                return true;
-            }
-            Err(n) => panic!("inconsistent park_timeout state: {}", n),
-        }
 
-        match timeout {
-            None => {
-                loop {
-                    // Block the current thread on the conditional variable.
-                    m = self.cvar.wait(m).unwrap();
 
-                    if self
-                        .state
-                        .compare_exchange(NOTIFIED, EMPTY, SeqCst, SeqCst)
-                        .is_ok()
-                    {
-                        // got a notification
-                        return true;
-                    }
-                }
-            }
-            Some(timeout) => {
-                #[cfg(not(loom))]
-                {
-                    // Wait with a timeout, and if we spuriously wake up or otherwise wake up from a
-                    // notification we just want to unconditionally set `state` back to `EMPTY`, either
-                    // consuming a notification or un-flagging ourselves as parked.
-                    let (_m, _result) = self.cvar.wait_timeout(m, timeout).unwrap();
 
-                    match self.state.swap(EMPTY, SeqCst) {
-                        NOTIFIED => true, // got a notification
-                        PARKED => false,  // no notification
-                        n => panic!("inconsistent park_timeout state: {}", n),
-                    }
-                }
 
-                #[cfg(loom)]
-                {
-                    let _ = timeout;
-                    panic!("park_timeout is not supported under loom");
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn unpark(&self) -> bool {
         // To ensure the unparked thread will observe any writes we made before this call, we must
@@ -438,12 +438,12 @@ impl Inner {
 
 impl Wake for Inner {
     #[inline]
-    fn wake(self: Arc<Self>) {
-        self.unpark();
-    }
+    fn wake(self: Arc<Self>) { unreachable!() 
+
+}
 
     #[inline]
-    fn wake_by_ref(self: &Arc<Self>) {
-        self.unpark();
-    }
+    fn wake_by_ref(self: &Arc<Self>) { unreachable!() 
+
+}
 }

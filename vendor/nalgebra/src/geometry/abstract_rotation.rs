@@ -18,9 +18,9 @@ pub trait AbstractRotation<T: Scalar, const D: usize>: PartialEq + ClosedMulAssi
     /// Apply the inverse rotation to the given vector.
     fn inverse_transform_vector(&self, v: &OVector<T, Const<D>>) -> OVector<T, Const<D>>;
     /// Apply the inverse rotation to the given unit vector.
-    fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> {
-        Unit::new_unchecked(self.inverse_transform_vector(&**v))
-    }
+    fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> { unreachable!() 
+
+}
     /// Apply the inverse rotation to the given point.
     fn inverse_transform_point(&self, p: &Point<T, D>) -> Point<T, D>;
 }
@@ -30,44 +30,44 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn identity() -> Self {
-        Self::identity()
-    }
+    fn identity() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse(&self) -> Self {
-        self.inverse()
-    }
+    fn inverse(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_mut(&mut self) {
-        self.inverse_mut()
-    }
+    fn inverse_mut(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self * v
-    }
+    fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_point(&self, p: &Point<T, D>) -> Point<T, D> {
-        self * p
-    }
+    fn transform_point(&self, p: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self.inverse_transform_vector(v)
-    }
+    fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> {
-        self.inverse_transform_unit_vector(v)
-    }
+    fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_point(&self, p: &Point<T, D>) -> Point<T, D> {
-        self.inverse_transform_point(p)
-    }
+    fn inverse_transform_point(&self, p: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> AbstractRotation<T, 3> for UnitQuaternion<T>
@@ -75,39 +75,39 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn identity() -> Self {
-        Self::identity()
-    }
+    fn identity() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse(&self) -> Self {
-        self.inverse()
-    }
+    fn inverse(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_mut(&mut self) {
-        self.inverse_mut()
-    }
+    fn inverse_mut(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_vector(&self, v: &SVector<T, 3>) -> SVector<T, 3> {
-        self * v
-    }
+    fn transform_vector(&self, v: &SVector<T, 3>) -> SVector<T, 3> { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_point(&self, p: &Point<T, 3>) -> Point<T, 3> {
-        self * p
-    }
+    fn transform_point(&self, p: &Point<T, 3>) -> Point<T, 3> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_vector(&self, v: &SVector<T, 3>) -> SVector<T, 3> {
-        self.inverse_transform_vector(v)
-    }
+    fn inverse_transform_vector(&self, v: &SVector<T, 3>) -> SVector<T, 3> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_point(&self, p: &Point<T, 3>) -> Point<T, 3> {
-        self.inverse_transform_point(p)
-    }
+    fn inverse_transform_point(&self, p: &Point<T, 3>) -> Point<T, 3> { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> AbstractRotation<T, 2> for UnitComplex<T>
@@ -115,37 +115,37 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn identity() -> Self {
-        Self::identity()
-    }
+    fn identity() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse(&self) -> Self {
-        self.inverse()
-    }
+    fn inverse(&self) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_mut(&mut self) {
-        self.inverse_mut()
-    }
+    fn inverse_mut(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_vector(&self, v: &SVector<T, 2>) -> SVector<T, 2> {
-        self * v
-    }
+    fn transform_vector(&self, v: &SVector<T, 2>) -> SVector<T, 2> { unreachable!() 
+
+}
 
     #[inline]
-    fn transform_point(&self, p: &Point<T, 2>) -> Point<T, 2> {
-        self * p
-    }
+    fn transform_point(&self, p: &Point<T, 2>) -> Point<T, 2> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_vector(&self, v: &SVector<T, 2>) -> SVector<T, 2> {
-        self.inverse_transform_vector(v)
-    }
+    fn inverse_transform_vector(&self, v: &SVector<T, 2>) -> SVector<T, 2> { unreachable!() 
+
+}
 
     #[inline]
-    fn inverse_transform_point(&self, p: &Point<T, 2>) -> Point<T, 2> {
-        self.inverse_transform_point(p)
-    }
+    fn inverse_transform_point(&self, p: &Point<T, 2>) -> Point<T, 2> { unreachable!() 
+
+}
 }

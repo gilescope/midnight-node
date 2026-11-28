@@ -35,9 +35,9 @@ impl Engine for Bls12 {
     type G2Affine = G2Affine;
     type Gt = Gt;
 
-    fn pairing(p: &Self::G1Affine, q: &Self::G2Affine) -> Self::Gt {
-        pairing(p, q)
-    }
+    fn pairing(p: &Self::G1Affine, q: &Self::G2Affine) -> Self::Gt { unreachable!() 
+
+}
 }
 
 impl MultiMillerLoop for Bls12 {

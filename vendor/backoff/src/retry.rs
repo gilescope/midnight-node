@@ -24,14 +24,14 @@ pub fn retry<F, B, T, E>(backoff: B, op: F) -> Result<T, Error<E>>
 where
     F: FnMut() -> Result<T, Error<E>>,
     B: Backoff,
-{
-    let mut retry = Retry {
-        backoff,
-        notify: NoopNotify,
-        sleep: ThreadSleep,
-    };
+{ unreachable!() 
 
-    retry.retry_notify(op)
+
+
+
+
+
+
 }
 
 /// Retries this operation according to the backoff policy.
@@ -58,14 +58,14 @@ where
     F: FnMut() -> Result<T, Error<E>>,
     B: Backoff,
     N: Notify<E>,
-{
-    let mut retry = Retry {
-        backoff,
-        notify,
-        sleep: ThreadSleep,
-    };
+{ unreachable!() 
 
-    retry.retry_notify(op)
+
+
+
+
+
+
 }
 
 struct Retry<B, N, S> {
@@ -81,30 +81,30 @@ impl<B, N, S> Retry<B, N, S> {
         B: Backoff,
         N: Notify<E>,
         S: Sleep,
-    {
-        self.backoff.reset();
+    { unreachable!() 
 
-        loop {
-            let err = match op() {
-                Ok(v) => return Ok(v),
-                Err(err) => err,
-            };
 
-            let (err, next) = match err {
-                Error::Permanent(err) => return Err(Error::Permanent(err)),
-                Error::Transient { err, retry_after } => {
-                    match retry_after.or_else(|| self.backoff.next_backoff()) {
-                        Some(next) => (err, next),
-                        None => return Err(Error::transient(err)),
-                    }
-                }
-            };
 
-            self.notify.notify(err, next);
 
-            self.sleep.sleep(next);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 trait Sleep {
@@ -114,9 +114,9 @@ trait Sleep {
 struct ThreadSleep;
 
 impl Sleep for ThreadSleep {
-    fn sleep(&mut self, dur: Duration) {
-        thread::sleep(dur);
-    }
+    fn sleep(&mut self, dur: Duration) { unreachable!() 
+
+}
 }
 
 /// Notify is called in [`retry_notify`](trait.Operation.html#method.retry_notify) in case of errors.

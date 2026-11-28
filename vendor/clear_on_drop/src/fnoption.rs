@@ -18,14 +18,14 @@ where
 {
     /// Wraps a `FnOnce` with an `Option`.
     #[inline]
-    pub fn new(f: F) -> Self {
-        FnOption { f: Some(f) }
-    }
+    pub fn new(f: F) -> Self { unreachable!() 
+
+}
 
     /// Calls the `FnOnce`. This function should be called only once.
     /// It will always return `None` after the first time.
     #[inline]
-    pub fn call_mut(&mut self) -> Option<R> {
-        self.f.take().map(|f| f())
-    }
+    pub fn call_mut(&mut self) -> Option<R> { unreachable!() 
+
+}
 }

@@ -30,8 +30,8 @@ pub use serde::de::value::Error;
 pub fn from_bytes<'de, T>(input: &'de [u8]) -> Result<T, Error>
 where
     T: de::Deserialize<'de>,
-{
-    T::deserialize(Deserializer::new(parse(input)))
+{ unreachable!() 
+
 }
 
 /// Deserializes a `application/x-www-form-urlencoded` value from a `&str`.
@@ -52,8 +52,8 @@ where
 pub fn from_str<'de, T>(input: &'de str) -> Result<T, Error>
 where
     T: de::Deserialize<'de>,
-{
-    from_bytes(input.as_bytes())
+{ unreachable!() 
+
 }
 
 /// Convenience function that reads all bytes from `reader` and deserializes
@@ -62,12 +62,12 @@ pub fn from_reader<T, R>(mut reader: R) -> Result<T, Error>
 where
     T: de::DeserializeOwned,
     R: Read,
-{
-    let mut buf = vec![];
-    reader.read_to_end(&mut buf).map_err(|e| {
-        de::Error::custom(format_args!("could not read input: {}", e))
-    })?;
-    from_bytes(&buf)
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// A deserializer for the `application/x-www-form-urlencoded` format.
@@ -85,11 +85,11 @@ pub struct Deserializer<'de> {
 
 impl<'de> Deserializer<'de> {
     /// Returns a new `Deserializer`.
-    pub fn new(parser: UrlEncodedParse<'de>) -> Self {
-        Deserializer {
-            inner: MapDeserializer::new(PartIterator(parser)),
-        }
-    }
+    pub fn new(parser: UrlEncodedParse<'de>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> de::Deserializer<'de> for Deserializer<'de> {
@@ -98,31 +98,31 @@ impl<'de> de::Deserializer<'de> for Deserializer<'de> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_map(self.inner)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_seq(self.inner)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        self.inner.end()?;
-        visitor.visit_unit()
-    }
+    { unreachable!() 
+
+
+}
 
     forward_to_deserialize_any! {
         bool
@@ -158,9 +158,9 @@ struct PartIterator<'de>(UrlEncodedParse<'de>);
 impl<'de> Iterator for PartIterator<'de> {
     type Item = (Part<'de>, Part<'de>);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next().map(|(k, v)| (Part(k), Part(v)))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 struct Part<'de>(Cow<'de, str>);
@@ -168,9 +168,9 @@ struct Part<'de>(Cow<'de, str>);
 impl<'de> IntoDeserializer<'de> for Part<'de> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 macro_rules! forward_parsed_value {
@@ -194,19 +194,19 @@ impl<'de> de::Deserializer<'de> for Part<'de> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Cow::Borrowed(value) => visitor.visit_borrowed_str(value),
-            Cow::Owned(value) => visitor.visit_string(value),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_some(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -216,9 +216,9 @@ impl<'de> de::Deserializer<'de> for Part<'de> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(ValueEnumAccess(self.0))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -227,9 +227,9 @@ impl<'de> de::Deserializer<'de> for Part<'de> {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         char
@@ -275,10 +275,10 @@ impl<'de> de::EnumAccess<'de> for ValueEnumAccess<'de> {
     ) -> Result<(V::Value, Self::Variant), Self::Error>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        let variant = seed.deserialize(self.0.into_deserializer())?;
-        Ok((variant, UnitOnlyVariantAccess))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 struct UnitOnlyVariantAccess;
@@ -286,16 +286,16 @@ struct UnitOnlyVariantAccess;
 impl<'de> de::VariantAccess<'de> for UnitOnlyVariantAccess {
     type Error = Error;
 
-    fn unit_variant(self) -> Result<(), Self::Error> {
-        Ok(())
-    }
+    fn unit_variant(self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(self, _seed: T) -> Result<T::Value, Self::Error>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        Err(Error::custom("expected unit variant"))
-    }
+    { unreachable!() 
+
+}
 
     fn tuple_variant<V>(
         self,
@@ -304,9 +304,9 @@ impl<'de> de::VariantAccess<'de> for UnitOnlyVariantAccess {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Err(Error::custom("expected unit variant"))
-    }
+    { unreachable!() 
+
+}
 
     fn struct_variant<V>(
         self,
@@ -315,7 +315,7 @@ impl<'de> de::VariantAccess<'de> for UnitOnlyVariantAccess {
     ) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Err(Error::custom("expected unit variant"))
-    }
+    { unreachable!() 
+
+}
 }

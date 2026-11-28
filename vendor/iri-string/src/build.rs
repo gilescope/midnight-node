@@ -32,38 +32,38 @@ pub struct PortBuilder<'a>(PortBuilderRepr<'a>);
 
 impl Default for PortBuilder<'_> {
     #[inline]
-    fn default() -> Self {
-        Self(PortBuilderRepr::Empty)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<u8> for PortBuilder<'_> {
     #[inline]
-    fn from(v: u8) -> Self {
-        Self(PortBuilderRepr::Integer(v.into()))
-    }
+    fn from(v: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for PortBuilder<'_> {
     #[inline]
-    fn from(v: u16) -> Self {
-        Self(PortBuilderRepr::Integer(v))
-    }
+    fn from(v: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for PortBuilder<'a> {
     #[inline]
-    fn from(v: &'a str) -> Self {
-        Self(PortBuilderRepr::String(v))
-    }
+    fn from(v: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> From<&'a alloc::string::String> for PortBuilder<'a> {
     #[inline]
-    fn from(v: &'a alloc::string::String) -> Self {
-        Self(PortBuilderRepr::String(v.as_str()))
-    }
+    fn from(v: &'a alloc::string::String) -> Self { unreachable!() 
+
+}
 }
 
 /// Internal representation of a port builder.
@@ -90,72 +90,72 @@ pub struct UserinfoBuilder<'a>(UserinfoRepr<'a>);
 
 impl Default for UserinfoBuilder<'_> {
     #[inline]
-    fn default() -> Self {
-        Self(UserinfoRepr::None)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UserinfoBuilder<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut debug = f.debug_struct("UserinfoBuilder");
-        if let Some((user, password)) = self.to_user_password() {
-            debug.field("user", &user);
-            // > Applications should not render as clear text any data after
-            // > the first colon (":") character found within a userinfo
-            // > subcomponent unless the data after the colon is the empty
-            // > string (indicating no password).
-            if matches!(password, None | Some("")) {
-                debug.field("password", &password);
-            } else {
-                debug.field("password", &Some(Censored));
-            }
-        }
-        debug.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> UserinfoBuilder<'a> {
     /// Decomposes the userinfo into `user` and `password`.
     #[must_use]
-    fn to_user_password(&self) -> Option<(&'a str, Option<&'a str>)> {
-        match &self.0 {
-            UserinfoRepr::None => None,
-            UserinfoRepr::Direct(s) => match find_split(s, b':') {
-                None => Some((s, None)),
-                Some((user, password)) => Some((user, Some(password))),
-            },
-            UserinfoRepr::UserPass(user, password) => Some((*user, *password)),
-        }
-    }
+    fn to_user_password(&self) -> Option<(&'a str, Option<&'a str>)> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a str> for UserinfoBuilder<'a> {
     #[inline]
-    fn from(direct: &'a str) -> Self {
-        Self(UserinfoRepr::Direct(direct))
-    }
+    fn from(direct: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<(&'a str, &'a str)> for UserinfoBuilder<'a> {
     #[inline]
-    fn from((user, password): (&'a str, &'a str)) -> Self {
-        Self(UserinfoRepr::UserPass(user, Some(password)))
-    }
+    fn from((user, password): (&'a str, &'a str)) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<(&'a str, Option<&'a str>)> for UserinfoBuilder<'a> {
     #[inline]
-    fn from((user, password): (&'a str, Option<&'a str>)) -> Self {
-        Self(UserinfoRepr::UserPass(user, password))
-    }
+    fn from((user, password): (&'a str, Option<&'a str>)) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> From<&'a alloc::string::String> for UserinfoBuilder<'a> {
     #[inline]
-    fn from(v: &'a alloc::string::String) -> Self {
-        Self::from(v.as_str())
-    }
+    fn from(v: &'a alloc::string::String) -> Self { unreachable!() 
+
+}
 }
 
 /// Internal representation of a userinfo builder.
@@ -182,63 +182,63 @@ struct AuthorityBuilder<'a> {
 
 impl AuthorityBuilder<'_> {
     /// Writes the authority to the given formatter.
-    fn fmt_write_to<S: Spec>(&self, f: &mut fmt::Formatter<'_>, normalize: bool) -> fmt::Result {
-        match &self.userinfo.0 {
-            UserinfoRepr::None => {}
-            UserinfoRepr::Direct(userinfo) => {
-                if normalize {
-                    PctCaseNormalized::<S>::new(userinfo).fmt(f)?;
-                } else {
-                    userinfo.fmt(f)?;
-                }
-                f.write_char('@')?;
-            }
-            UserinfoRepr::UserPass(user, password) => {
-                if normalize {
-                    PctCaseNormalized::<S>::new(user).fmt(f)?;
-                } else {
-                    f.write_str(user)?;
-                }
-                if let Some(password) = password {
-                    f.write_char(':')?;
-                    if normalize {
-                        PctCaseNormalized::<S>::new(password).fmt(f)?;
-                    } else {
-                        password.fmt(f)?;
-                    }
-                }
-                f.write_char('@')?;
-            }
-        }
+    fn fmt_write_to<S: Spec>(&self, f: &mut fmt::Formatter<'_>, normalize: bool) -> fmt::Result { unreachable!() 
 
-        match self.host {
-            HostRepr::String(host) => {
-                if normalize {
-                    normalize::normalize_host_port::<S>(f, host)?;
-                } else {
-                    f.write_str(host)?;
-                }
-            }
-            #[cfg(feature = "std")]
-            HostRepr::IpAddr(ipaddr) => match ipaddr {
-                std::net::IpAddr::V4(v) => v.fmt(f)?,
-                std::net::IpAddr::V6(v) => write!(f, "[{v}]")?,
-            },
-        }
 
-        match self.port.0 {
-            PortBuilderRepr::Empty => {}
-            PortBuilderRepr::Integer(v) => write!(f, ":{v}")?,
-            PortBuilderRepr::String(v) => {
-                // Omit empty port if the normalization is enabled.
-                if !(v.is_empty() && normalize) {
-                    write!(f, ":{v}")?;
-                }
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Host representation.
@@ -253,9 +253,9 @@ enum HostRepr<'a> {
 
 impl Default for HostRepr<'_> {
     #[inline]
-    fn default() -> Self {
-        Self::String("")
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// URI/IRI reference builder.
@@ -340,9 +340,9 @@ impl<'a> Builder<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Writes the authority to the given formatter.
     ///
@@ -357,61 +357,61 @@ impl<'a> Builder<'a> {
         &self,
         f: &mut fmt::Formatter<'_>,
         path_is_absolute: bool,
-    ) -> fmt::Result {
-        if let Some(scheme) = self.scheme {
-            // Write the scheme.
-            if self.normalize {
-                normalize::normalize_scheme(f, scheme)?;
-            } else {
-                f.write_str(scheme)?;
-            }
-            f.write_char(':')?;
-        }
+    ) -> fmt::Result { unreachable!() 
 
-        if let Some(authority) = &self.authority {
-            f.write_str("//")?;
-            authority.fmt_write_to::<S>(f, self.normalize)?;
-        }
 
-        if !self.normalize {
-            // No normalization.
-            f.write_str(self.path)?;
-        } else if self.scheme.is_some() || self.authority.is_some() || path_is_absolute {
-            // Apply full syntax-based normalization.
-            let op = normalize::NormalizationOp {
-                mode: NormalizationMode::Default,
-            };
-            normalize::PathToNormalize::from_single_path(self.path).fmt_write_normalize::<S, _>(
-                f,
-                op,
-                self.authority.is_some(),
-            )?;
-        } else {
-            // The IRI reference starts with `path` component, and the path is relative.
-            // Skip path segment normalization.
-            PctCaseNormalized::<S>::new(self.path).fmt(f)?;
-        }
 
-        if let Some(query) = self.query {
-            f.write_char('?')?;
-            if self.normalize {
-                normalize::normalize_query::<S>(f, query)?;
-            } else {
-                f.write_str(query)?;
-            }
-        }
 
-        if let Some(fragment) = self.fragment {
-            f.write_char('#')?;
-            if self.normalize {
-                normalize::normalize_fragment::<S>(f, fragment)?;
-            } else {
-                f.write_str(fragment)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds the proxy object that can be converted to the desired IRI string type.
     ///
@@ -447,9 +447,9 @@ impl<'a> Builder<'a> {
     pub fn build<T>(self) -> Result<Built<'a, T>, Error>
     where
         T: ?Sized + Buildable<'a>,
-    {
-        <T as private::Sealed<'a>>::validate_builder(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // Setters does not return `&mut Self` or `Self` since it introduces needless
@@ -483,9 +483,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn scheme(&mut self, v: &'a str) {
-        self.scheme = Some(v);
-    }
+    pub fn scheme(&mut self, v: &'a str) { unreachable!() 
+
+}
 
     /// Unsets the scheme.
     ///
@@ -507,9 +507,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_scheme(&mut self) {
-        self.scheme = None;
-    }
+    pub fn unset_scheme(&mut self) { unreachable!() 
+
+}
 
     /// Sets the path.
     ///
@@ -534,15 +534,15 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn path(&mut self, v: &'a str) {
-        self.path = v;
-    }
+    pub fn path(&mut self, v: &'a str) { unreachable!() 
+
+}
 
     /// Initializes the authority builder.
     #[inline]
-    fn authority_builder(&mut self) -> &mut AuthorityBuilder<'a> {
-        self.authority.get_or_insert_with(AuthorityBuilder::default)
-    }
+    fn authority_builder(&mut self) -> &mut AuthorityBuilder<'a> { unreachable!() 
+
+}
 
     /// Unsets the authority.
     ///
@@ -564,9 +564,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_authority(&mut self) {
-        self.authority = None;
-    }
+    pub fn unset_authority(&mut self) { unreachable!() 
+
+}
 
     /// Sets the userinfo.
     ///
@@ -629,9 +629,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn userinfo<T: Into<UserinfoBuilder<'a>>>(&mut self, v: T) {
-        self.authority_builder().userinfo = v.into();
-    }
+    pub fn userinfo<T: Into<UserinfoBuilder<'a>>>(&mut self, v: T) { unreachable!() 
+
+}
 
     /// Unsets the port.
     ///
@@ -655,9 +655,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_userinfo(&mut self) {
-        self.authority_builder().userinfo = UserinfoBuilder::default();
-    }
+    pub fn unset_userinfo(&mut self) { unreachable!() 
+
+}
 
     /// Sets the reg-name or IP address (i.e. host) without port.
     ///
@@ -717,9 +717,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn host(&mut self, v: &'a str) {
-        self.authority_builder().host = HostRepr::String(v);
-    }
+    pub fn host(&mut self, v: &'a str) { unreachable!() 
+
+}
 
     /// Sets the IP address as a host.
     ///
@@ -748,9 +748,9 @@ impl<'a> Builder<'a> {
     /// ```
     #[cfg(feature = "std")]
     #[inline]
-    pub fn ip_address<T: Into<std::net::IpAddr>>(&mut self, addr: T) {
-        self.authority_builder().host = HostRepr::IpAddr(addr.into());
-    }
+    pub fn ip_address<T: Into<std::net::IpAddr>>(&mut self, addr: T) { unreachable!() 
+
+}
 
     /// Sets the port.
     ///
@@ -774,9 +774,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn port<T: Into<PortBuilder<'a>>>(&mut self, v: T) {
-        self.authority_builder().port = v.into();
-    }
+    pub fn port<T: Into<PortBuilder<'a>>>(&mut self, v: T) { unreachable!() 
+
+}
 
     /// Unsets the port.
     ///
@@ -800,9 +800,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_port(&mut self) {
-        self.authority_builder().port = PortBuilder::default();
-    }
+    pub fn unset_port(&mut self) { unreachable!() 
+
+}
 
     /// Sets the query.
     ///
@@ -825,9 +825,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn query(&mut self, v: &'a str) {
-        self.query = Some(v);
-    }
+    pub fn query(&mut self, v: &'a str) { unreachable!() 
+
+}
 
     /// Unsets the query.
     ///
@@ -849,9 +849,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_query(&mut self) {
-        self.query = None;
-    }
+    pub fn unset_query(&mut self) { unreachable!() 
+
+}
 
     /// Sets the fragment.
     ///
@@ -874,9 +874,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn fragment(&mut self, v: &'a str) {
-        self.fragment = Some(v);
-    }
+    pub fn fragment(&mut self, v: &'a str) { unreachable!() 
+
+}
 
     /// Unsets the fragment.
     ///
@@ -898,9 +898,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_fragment(&mut self) {
-        self.fragment = None;
-    }
+    pub fn unset_fragment(&mut self) { unreachable!() 
+
+}
 
     /// Stop normalizing the result.
     ///
@@ -931,9 +931,9 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn unset_normalize(&mut self) {
-        self.normalize = false;
-    }
+    pub fn unset_normalize(&mut self) { unreachable!() 
+
+}
 
     /// Normalizes the result using RFC 3986 syntax-based normalization and
     /// WHATWG URL Standard algorithm.
@@ -1011,59 +1011,59 @@ impl<'a> Builder<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn normalize(&mut self) {
-        self.normalize = true;
-    }
+    pub fn normalize(&mut self) { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiReferenceStr<S>> for Builder<'a> {
-    fn from(iri: &'a RiReferenceStr<S>) -> Self {
-        let (scheme, authority_str, path, query, fragment) =
-            trusted_parser::decompose_iri_reference(iri).to_major();
-        let authority = authority_str.map(|authority_str| {
-            let authority_components =
-                trusted_parser::authority::decompose_authority(authority_str);
+    fn from(iri: &'a RiReferenceStr<S>) -> Self { unreachable!() 
 
-            AuthorityBuilder {
-                host: HostRepr::String(authority_components.host()),
-                port: authority_components
-                    .port()
-                    .map_or_else(Default::default, Into::into),
-                userinfo: authority_components
-                    .userinfo()
-                    .map_or_else(Default::default, Into::into),
-            }
-        });
-        Self {
-            scheme,
-            authority,
-            path,
-            query,
-            fragment,
-            normalize: false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiAbsoluteStr<S>> for Builder<'a> {
     #[inline]
-    fn from(iri: &'a RiAbsoluteStr<S>) -> Self {
-        Self::from(AsRef::<RiReferenceStr<S>>::as_ref(iri))
-    }
+    fn from(iri: &'a RiAbsoluteStr<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiRelativeStr<S>> for Builder<'a> {
     #[inline]
-    fn from(iri: &'a RiRelativeStr<S>) -> Self {
-        Self::from(AsRef::<RiReferenceStr<S>>::as_ref(iri))
-    }
+    fn from(iri: &'a RiRelativeStr<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, S: Spec> From<&'a RiStr<S>> for Builder<'a> {
     #[inline]
-    fn from(iri: &'a RiStr<S>) -> Self {
-        Self::from(AsRef::<RiReferenceStr<S>>::as_ref(iri))
-    }
+    fn from(iri: &'a RiStr<S>) -> Self { unreachable!() 
+
+}
 }
 
 /// [`Display`]-able IRI build result.
@@ -1092,13 +1092,13 @@ pub struct Built<'a, T: ?Sized> {
 
 impl<T: ?Sized> Clone for Built<'_, T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            builder: self.builder.clone(),
-            path_is_absolute: self.path_is_absolute,
-            _ty_str: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Implements conversions to a string.
@@ -1173,173 +1173,173 @@ impl_stringifiers!(RiRelativeStr, RiRelativeString);
 pub trait Buildable<'a>: private::Sealed<'a> {}
 
 impl<'a, S: Spec> private::Sealed<'a> for RiReferenceStr<S> {
-    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> {
-        let path_is_absolute = validate_builder_for_iri_reference::<S>(&builder)?;
+    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> { unreachable!() 
 
-        Ok(Built {
-            builder,
-            path_is_absolute,
-            _ty_str: PhantomData,
-        })
-    }
+
+
+
+
+
+
+}
 }
 impl<S: Spec> Buildable<'_> for RiReferenceStr<S> {}
 
 impl<'a, S: Spec> private::Sealed<'a> for RiStr<S> {
-    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> {
-        if builder.scheme.is_none() {
-            return Err(Error::with_kind(ErrorKind::InvalidScheme));
-        }
-        let path_is_absolute = validate_builder_for_iri_reference::<S>(&builder)?;
+    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> { unreachable!() 
 
-        Ok(Built {
-            builder,
-            path_is_absolute,
-            _ty_str: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 impl<S: Spec> Buildable<'_> for RiStr<S> {}
 
 impl<'a, S: Spec> private::Sealed<'a> for RiAbsoluteStr<S> {
-    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> {
-        if builder.scheme.is_none() {
-            return Err(Error::with_kind(ErrorKind::InvalidScheme));
-        }
-        if builder.fragment.is_some() {
-            return Err(Error::with_kind(ErrorKind::UnexpectedFragment));
-        }
-        let path_is_absolute = validate_builder_for_iri_reference::<S>(&builder)?;
+    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> { unreachable!() 
 
-        Ok(Built {
-            builder,
-            path_is_absolute,
-            _ty_str: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<S: Spec> Buildable<'_> for RiAbsoluteStr<S> {}
 
 impl<'a, S: Spec> private::Sealed<'a> for RiRelativeStr<S> {
-    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> {
-        if builder.scheme.is_some() {
-            return Err(Error::with_kind(ErrorKind::UnexpectedAbsolute));
-        }
-        let path_is_absolute = validate_builder_for_iri_reference::<S>(&builder)?;
+    fn validate_builder(builder: Builder<'a>) -> Result<Built<'a, Self>, Error> { unreachable!() 
 
-        Ok(Built {
-            builder,
-            path_is_absolute,
-            _ty_str: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 impl<S: Spec> Buildable<'_> for RiRelativeStr<S> {}
 
 /// Checks whether the builder output is valid IRI reference.
 ///
 /// Returns whether the path is absolute.
-fn validate_builder_for_iri_reference<S: Spec>(builder: &Builder<'_>) -> Result<bool, Error> {
-    if let Some(scheme) = builder.scheme {
-        parser::validate_scheme(scheme)?;
-    }
+fn validate_builder_for_iri_reference<S: Spec>(builder: &Builder<'_>) -> Result<bool, Error> { unreachable!() 
 
-    if let Some(authority) = &builder.authority {
-        match &authority.userinfo.0 {
-            UserinfoRepr::None => {}
-            UserinfoRepr::Direct(userinfo) => {
-                parser::validate_userinfo::<S>(userinfo)?;
-            }
-            UserinfoRepr::UserPass(user, password) => {
-                // `user` is not allowed to have a colon, since the characters
-                // after the colon is parsed as the password.
-                if user.contains(':') {
-                    return Err(Error::with_kind(ErrorKind::InvalidUserInfo));
-                }
 
-                // Note that the syntax of components inside `authority`
-                // (`user` and `password`) is not specified by RFC 3986.
-                parser::validate_userinfo::<S>(user)?;
-                if let Some(password) = password {
-                    parser::validate_userinfo::<S>(password)?;
-                }
-            }
-        }
 
-        match authority.host {
-            HostRepr::String(s) => parser::validate_host::<S>(s)?,
-            #[cfg(feature = "std")]
-            HostRepr::IpAddr(_) => {}
-        }
 
-        if let PortBuilderRepr::String(s) = authority.port.0 {
-            if !s.bytes().all(|b| b.is_ascii_digit()) {
-                return Err(Error::with_kind(ErrorKind::InvalidPort));
-            }
-        }
-    }
 
-    let path_is_absolute: bool;
-    let mut is_path_acceptable;
-    if builder.normalize {
-        if builder.scheme.is_some() || builder.authority.is_some() || builder.path.starts_with('/')
-        {
-            if builder.authority.is_some() {
-                // Note that the path should already be in an absolute form before normalization.
-                is_path_acceptable = builder.path.is_empty() || builder.path.starts_with('/');
-            } else {
-                is_path_acceptable = true;
-            }
-            let op = normalize::NormalizationOp {
-                mode: NormalizationMode::Default,
-            };
-            let path_characteristic = PathCharacteristic::from_path_to_display::<S>(
-                &normalize::PathToNormalize::from_single_path(builder.path),
-                op,
-                builder.authority.is_some(),
-            );
-            path_is_absolute = path_characteristic.is_absolute();
-            is_path_acceptable = is_path_acceptable
-                && match path_characteristic {
-                    PathCharacteristic::CommonAbsolute | PathCharacteristic::CommonRelative => true,
-                    PathCharacteristic::StartsWithDoubleSlash
-                    | PathCharacteristic::RelativeFirstSegmentHasColon => {
-                        builder.scheme.is_some() || builder.authority.is_some()
-                    }
-                };
-        } else {
-            path_is_absolute = false;
-            // If the path is relative (where neither scheme nor authority is
-            // available), the first segment should not contain a colon.
-            is_path_acceptable = prior_byte2(builder.path.as_bytes(), b'/', b':') != Some(b':');
-        }
-    } else {
-        path_is_absolute = builder.path.starts_with('/');
-        is_path_acceptable = if builder.authority.is_some() {
-            // The path should be absolute or empty.
-            path_is_absolute || builder.path.is_empty()
-        } else if builder.scheme.is_some() || path_is_absolute {
-            // The path should not start with '//'.
-            !builder.path.starts_with("//")
-        } else {
-            // If the path is relative (where neither scheme nor authority is
-            // available), the first segment should not contain a colon.
-            prior_byte2(builder.path.as_bytes(), b'/', b':') != Some(b':')
-        };
-    }
-    if !is_path_acceptable {
-        return Err(Error::with_kind(ErrorKind::InvalidPath));
-    }
 
-    if let Some(query) = builder.query {
-        parser::validate_query::<S>(query)?;
-    }
 
-    if let Some(fragment) = builder.fragment {
-        parser::validate_fragment::<S>(fragment)?;
-    }
 
-    Ok(path_is_absolute)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Private module to put the trait to seal.

@@ -35,11 +35,11 @@ impl AllowHeaders {
     pub fn list<I>(headers: I) -> Self
     where
         I: IntoIterator<Item = HeaderName>,
-    {
-        Self(AllowHeadersInner::Const(separated_by_commas(
-            headers.into_iter().map(Into::into),
-        )))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Allow any headers, by mirroring the preflight [`Access-Control-Request-Headers`][mdn]
     /// header.
@@ -49,9 +49,9 @@ impl AllowHeaders {
     /// [`CorsLayer::allow_headers`]: super::CorsLayer::allow_headers
     ///
     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Headers
-    pub fn mirror_request() -> Self {
-        Self(AllowHeadersInner::MirrorRequest)
-    }
+    pub fn mirror_request() -> Self { unreachable!() 
+
+}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {
@@ -72,12 +72,12 @@ impl AllowHeaders {
 }
 
 impl fmt::Debug for AllowHeaders {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            AllowHeadersInner::Const(inner) => f.debug_tuple("Const").field(inner).finish(),
-            AllowHeadersInner::MirrorRequest => f.debug_tuple("MirrorRequest").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Any> for AllowHeaders {
@@ -87,16 +87,16 @@ impl From<Any> for AllowHeaders {
 }
 
 impl<const N: usize> From<[HeaderName; N]> for AllowHeaders {
-    fn from(arr: [HeaderName; N]) -> Self {
-        #[allow(deprecated)] // Can be changed when MSRV >= 1.53
-        Self::list(array::IntoIter::new(arr))
-    }
+    fn from(arr: [HeaderName; N]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Vec<HeaderName>> for AllowHeaders {
-    fn from(vec: Vec<HeaderName>) -> Self {
-        Self::list(vec)
-    }
+    fn from(vec: Vec<HeaderName>) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

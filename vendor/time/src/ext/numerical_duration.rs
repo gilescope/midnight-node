@@ -75,92 +75,92 @@ pub trait NumericalDuration: sealed::Sealed {
 
 impl NumericalDuration for i64 {
     #[inline]
-    fn nanoseconds(self) -> Duration {
-        Duration::nanoseconds(self)
-    }
+    fn nanoseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn microseconds(self) -> Duration {
-        Duration::microseconds(self)
-    }
+    fn microseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn milliseconds(self) -> Duration {
-        Duration::milliseconds(self)
-    }
+    fn milliseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn seconds(self) -> Duration {
-        Duration::seconds(self)
-    }
+    fn seconds(self) -> Duration { unreachable!() 
 
-    #[inline]
-    #[track_caller]
-    fn minutes(self) -> Duration {
-        Duration::minutes(self)
-    }
+}
 
     #[inline]
     #[track_caller]
-    fn hours(self) -> Duration {
-        Duration::hours(self)
-    }
+    fn minutes(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn days(self) -> Duration {
-        Duration::days(self)
-    }
+    fn hours(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn weeks(self) -> Duration {
-        Duration::weeks(self)
-    }
+    fn days(self) -> Duration { unreachable!() 
+
+}
+
+    #[inline]
+    #[track_caller]
+    fn weeks(self) -> Duration { unreachable!() 
+
+}
 }
 
 impl NumericalDuration for f64 {
     #[inline]
-    fn nanoseconds(self) -> Duration {
-        Duration::nanoseconds(self as i64)
-    }
+    fn nanoseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn microseconds(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Microsecond)) as i64)
-    }
+    fn microseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn milliseconds(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Millisecond)) as i64)
-    }
+    fn milliseconds(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
-    fn seconds(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Second)) as i64)
-    }
+    fn seconds(self) -> Duration { unreachable!() 
 
-    #[inline]
-    #[track_caller]
-    fn minutes(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Minute)) as i64)
-    }
+}
 
     #[inline]
     #[track_caller]
-    fn hours(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Hour)) as i64)
-    }
+    fn minutes(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn days(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Day)) as i64)
-    }
+    fn hours(self) -> Duration { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn weeks(self) -> Duration {
-        Duration::nanoseconds((self * Nanosecond::per_t::<Self>(Week)) as i64)
-    }
+    fn days(self) -> Duration { unreachable!() 
+
+}
+
+    #[inline]
+    #[track_caller]
+    fn weeks(self) -> Duration { unreachable!() 
+
+}
 }

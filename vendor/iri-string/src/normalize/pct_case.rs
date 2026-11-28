@@ -14,8 +14,8 @@ use crate::spec::Spec;
 ///
 /// Note that normalization of ASCII-only host requires additional case
 /// normalization, so checking by this function is not sufficient for that case.
-pub(crate) fn is_pct_case_normalized<S: Spec>(s: &str) -> bool {
-    eq_str_display(s, &PctCaseNormalized::<S>::new(s))
+pub(crate) fn is_pct_case_normalized<S: Spec>(s: &str) -> bool { unreachable!() 
+
 }
 
 /// Returns a character for the slice.

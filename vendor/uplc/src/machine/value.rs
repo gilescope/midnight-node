@@ -216,13 +216,13 @@ impl Value {
         Ok(element)
     }
 
-    pub fn is_integer(&self) -> bool {
-        matches!(self, Value::Con(i) if matches!(i.as_ref(), Constant::Integer(_)))
-    }
+    pub fn is_integer(&self) -> bool { unreachable!() 
 
-    pub fn is_bool(&self) -> bool {
-        matches!(self, Value::Con(b) if matches!(b.as_ref(), Constant::Bool(_)))
-    }
+}
+
+    pub fn is_bool(&self) -> bool { unreachable!() 
+
+}
 
     pub fn cost_as_size(&self, func: DefaultFunction) -> Result<i64, Error> {
         let size = self.unwrap_integer()?;
@@ -352,87 +352,87 @@ impl Value {
         total
     }
 
-    pub fn expect_type(&self, r#type: Type) -> Result<(), Error> {
-        let constant: Constant = self.clone().try_into()?;
+    pub fn expect_type(&self, r#type: Type) -> Result<(), Error> { unreachable!() 
 
-        let constant_type = Type::from(&constant);
 
-        if constant_type == r#type {
-            Ok(())
-        } else {
-            Err(Error::TypeMismatch(r#type, constant_type))
-        }
-    }
 
-    pub fn expect_list(&self) -> Result<(), Error> {
-        let constant: Constant = self.clone().try_into()?;
 
-        let constant_type = Type::from(&constant);
 
-        if matches!(constant_type, Type::List(_)) {
-            Ok(())
-        } else {
-            Err(Error::ListTypeMismatch(constant_type))
-        }
-    }
 
-    pub fn expect_pair(&self) -> Result<(), Error> {
-        let constant: Constant = self.clone().try_into()?;
 
-        let constant_type = Type::from(&constant);
 
-        if matches!(constant_type, Type::Pair(_, _)) {
-            Ok(())
-        } else {
-            Err(Error::PairTypeMismatch(constant_type))
-        }
-    }
+
+}
+
+    pub fn expect_list(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn expect_pair(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<Value> for Type {
     type Error = Error;
 
-    fn try_from(value: Value) -> Result<Self, Self::Error> {
-        let constant: Constant = value.try_into()?;
+    fn try_from(value: Value) -> Result<Self, Self::Error> { unreachable!() 
 
-        let constant_type = Type::from(&constant);
 
-        Ok(constant_type)
-    }
+
+
+
+}
 }
 
 impl TryFrom<&Value> for Type {
     type Error = Error;
 
-    fn try_from(value: &Value) -> Result<Self, Self::Error> {
-        let constant: Constant = value.try_into()?;
+    fn try_from(value: &Value) -> Result<Self, Self::Error> { unreachable!() 
 
-        let constant_type = Type::from(&constant);
 
-        Ok(constant_type)
-    }
+
+
+
+}
 }
 
 impl TryFrom<Value> for Constant {
     type Error = Error;
 
-    fn try_from(value: Value) -> Result<Self, Self::Error> {
-        match value {
-            Value::Con(constant) => Ok(constant.as_ref().clone()),
-            rest => Err(Error::NotAConstant(rest)),
-        }
-    }
+    fn try_from(value: Value) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<&Value> for Constant {
     type Error = Error;
 
-    fn try_from(value: &Value) -> Result<Self, Self::Error> {
-        match value {
-            Value::Con(constant) => Ok(constant.as_ref().clone()),
-            rest => Err(Error::NotAConstant(rest.clone())),
-        }
-    }
+    fn try_from(value: &Value) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 pub fn integer_log2(i: BigInt) -> i64 {

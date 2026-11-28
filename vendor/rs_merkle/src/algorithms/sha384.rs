@@ -38,9 +38,9 @@ pub struct Sha384Algorithm {}
 impl Hasher for Sha384Algorithm {
     type Hash = [u8; 48];
 
-    fn hash(data: &[u8]) -> [u8; 48] {
-        let mut hasher = Sha384::new();
-        hasher.update(data);
-        <[u8; 48]>::from(hasher.finalize_fixed())
-    }
+    fn hash(data: &[u8]) -> [u8; 48] { unreachable!() 
+
+
+
+}
 }

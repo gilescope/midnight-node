@@ -76,112 +76,112 @@ pub struct UncheckedMigrateToV12<T>(core::marker::PhantomData<T>);
 
 impl<T: Config> UncheckedOnRuntimeUpgrade for UncheckedMigrateToV12<T> {
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running pre_upgrade() for HostConfiguration MigrateToV12");
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-	fn on_runtime_upgrade() -> Weight {
-		log::info!(target: configuration::LOG_TARGET, "HostConfiguration MigrateToV12 started");
-		let weight_consumed = migrate_to_v12::<T>();
 
-		log::info!(target: configuration::LOG_TARGET, "HostConfiguration MigrateToV12 executed successfully");
-
-		weight_consumed
-	}
-
-	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running post_upgrade() for HostConfiguration MigrateToV12");
-		ensure!(
-			StorageVersion::get::<Pallet<T>>() >= 12,
-			"Storage version should be >= 12 after the migration"
-		);
-
-		Ok(())
-	}
 }
 
-fn migrate_to_v12<T: Config>() -> Weight {
-	// Unusual formatting is justified:
-	// - make it easier to verify that fields assign what they supposed to assign.
-	// - this code is transient and will be removed after all migrations are done.
-	// - this code is important enough to optimize for legibility sacrificing consistency.
-	#[rustfmt::skip]
-		let translate =
-		|pre: V11HostConfiguration<BlockNumberFor<T>>| ->
-		V12HostConfiguration<BlockNumberFor<T>>
-			{
-				V12HostConfiguration {
-					max_code_size                            : pre.max_code_size,
-					max_head_data_size                       : pre.max_head_data_size,
-					max_upward_queue_count                   : pre.max_upward_queue_count,
-					max_upward_queue_size                    : pre.max_upward_queue_size,
-					max_upward_message_size                  : pre.max_upward_message_size,
-					max_upward_message_num_per_candidate     : pre.max_upward_message_num_per_candidate,
-					hrmp_max_message_num_per_candidate       : pre.hrmp_max_message_num_per_candidate,
-					validation_upgrade_cooldown              : pre.validation_upgrade_cooldown,
-					validation_upgrade_delay                 : pre.validation_upgrade_delay,
-					max_pov_size                             : pre.max_pov_size,
-					max_downward_message_size                : pre.max_downward_message_size,
-					hrmp_sender_deposit                      : pre.hrmp_sender_deposit,
-					hrmp_recipient_deposit                   : pre.hrmp_recipient_deposit,
-					hrmp_channel_max_capacity                : pre.hrmp_channel_max_capacity,
-					hrmp_channel_max_total_size              : pre.hrmp_channel_max_total_size,
-					hrmp_max_parachain_inbound_channels      : pre.hrmp_max_parachain_inbound_channels,
-					hrmp_max_parachain_outbound_channels     : pre.hrmp_max_parachain_outbound_channels,
-					hrmp_channel_max_message_size            : pre.hrmp_channel_max_message_size,
-					code_retention_period                    : pre.code_retention_period,
-					max_validators                           : pre.max_validators,
-					dispute_period                           : pre.dispute_period,
-					dispute_post_conclusion_acceptance_period: pre.dispute_post_conclusion_acceptance_period,
-					no_show_slots                            : pre.no_show_slots,
-					n_delay_tranches                         : pre.n_delay_tranches,
-					zeroth_delay_tranche_width               : pre.zeroth_delay_tranche_width,
-					needed_approvals                         : pre.needed_approvals,
-					relay_vrf_modulo_samples                 : pre.relay_vrf_modulo_samples,
-					pvf_voting_ttl                           : pre.pvf_voting_ttl,
-					minimum_validation_upgrade_delay         : pre.minimum_validation_upgrade_delay,
-					async_backing_params                     : pre.async_backing_params,
-					executor_params                          : pre.executor_params,
-					minimum_backing_votes                    : pre.minimum_backing_votes,
-					node_features                            : pre.node_features,
-					approval_voting_params                   : pre.approval_voting_params,
-					#[allow(deprecated)]
-					scheduler_params: V12SchedulerParams {
-							group_rotation_frequency             : pre.group_rotation_frequency,
-							paras_availability_period            : pre.paras_availability_period,
-							max_validators_per_core              : pre.max_validators_per_core,
-							lookahead                            : pre.scheduling_lookahead,
-							num_cores                            : pre.coretime_cores,
-							max_availability_timeouts            : pre.on_demand_retries,
-							on_demand_queue_max_size             : pre.on_demand_queue_max_size,
-							on_demand_target_queue_utilization   : pre.on_demand_target_queue_utilization,
-							on_demand_fee_variability            : pre.on_demand_fee_variability,
-							on_demand_base_fee                   : pre.on_demand_base_fee,
-							ttl                                  : pre.on_demand_ttl,
-					}
-				}
-			};
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-	let v11 = v11::ActiveConfig::<T>::get()
-		.defensive_proof("Could not decode old config")
-		.unwrap_or_default();
-	let v12 = translate(v11);
-	v12::ActiveConfig::<T>::set(Some(v12));
 
-	// Allowed to be empty.
-	let pending_v11 = v11::PendingConfigs::<T>::get().unwrap_or_default();
-	let mut pending_v12 = Vec::new();
 
-	for (session, v11) in pending_v11.into_iter() {
-		let v12 = translate(v11);
-		pending_v12.push((session, v12));
-	}
-	v12::PendingConfigs::<T>::set(Some(pending_v12.clone()));
 
-	let num_configs = (pending_v12.len() + 1) as u64;
-	T::DbWeight::get().reads_writes(num_configs, num_configs)
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+}
+}
+
+fn migrate_to_v12<T: Config>() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

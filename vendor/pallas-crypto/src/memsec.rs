@@ -23,10 +23,10 @@ pub trait Scrubbed {
 /// The destination memory (`dst` to `dst+count`) must be properly allocated
 /// and ready to use.
 #[inline(never)]
-pub unsafe fn memset(dst: *mut u8, val: u8, count: usize) {
-    for i in 0..count {
-        ptr::write_volatile(dst.add(i), val);
-    }
+pub unsafe fn memset(dst: *mut u8, val: u8, count: usize) { unreachable!() 
+
+
+
 }
 
 /// compare the equality of the 2 given arrays, constant in time
@@ -40,24 +40,24 @@ pub unsafe fn memset(dst: *mut u8, val: u8, count: usize) {
 /// Expecting to have both valid pointer and the count to fit in
 /// both the allocated memories
 #[inline(never)]
-pub unsafe fn memeq(v1: *const u8, v2: *const u8, len: usize) -> bool {
-    let mut sum = 0;
+pub unsafe fn memeq(v1: *const u8, v2: *const u8, len: usize) -> bool { unreachable!() 
 
-    assert!(
-        len != 0,
-        "Cannot perform equality comparison if the length is 0"
-    );
 
-    for i in 0..len {
-        let val1 = ptr::read_volatile(v1.add(i));
-        let val2 = ptr::read_volatile(v2.add(i));
 
-        let xor = val1 ^ val2;
 
-        sum |= xor;
-    }
 
-    sum == 0
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Constant time comparison
@@ -71,23 +71,23 @@ pub unsafe fn memeq(v1: *const u8, v2: *const u8, len: usize) -> bool {
 /// Expecting to have both valid pointer and the count to fit in
 /// both the allocated memories
 #[inline(never)]
-pub unsafe fn memcmp(v1: *const u8, v2: *const u8, len: usize) -> std::cmp::Ordering {
-    let mut res = 0;
+pub unsafe fn memcmp(v1: *const u8, v2: *const u8, len: usize) -> std::cmp::Ordering { unreachable!() 
 
-    assert!(
-        len != 0,
-        "Cannot perform ordering comparison if the length is 0"
-    );
 
-    for i in (0..len).rev() {
-        let val1 = ptr::read_volatile(v1.add(i)) as i32;
-        let val2 = ptr::read_volatile(v2.add(i)) as i32;
-        let diff = val1 - val2;
-        res = (res & (((diff - 1) & !diff) >> 8)) | diff;
-    }
-    let res = ((res - 1) >> 8) + (res >> 8) + 1;
 
-    res.cmp(&0)
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 macro_rules! impl_scrubbed_primitive {
@@ -128,39 +128,39 @@ impl_scrubbed_array!([u8]);
 impl_scrubbed_array!(str);
 
 impl<const N: usize> Scrubbed for [u8; N] {
-    fn scrub(&mut self) {
-        unsafe { memset(self.as_mut_ptr(), 0, self.len()) }
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Scrubbed> Scrubbed for Option<T> {
-    fn scrub(&mut self) {
-        self.as_mut().map(Scrubbed::scrub);
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Scrubbed> Scrubbed for Vec<T> {
-    fn scrub(&mut self) {
-        self.iter_mut().for_each(Scrubbed::scrub)
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Scrubbed> Scrubbed for Box<T> {
-    fn scrub(&mut self) {
-        self.as_mut().scrub()
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Scrubbed> Scrubbed for std::cell::Cell<T> {
-    fn scrub(&mut self) {
-        self.get_mut().scrub()
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Scrubbed> Scrubbed for std::cell::RefCell<T> {
-    fn scrub(&mut self) {
-        self.get_mut().scrub()
-    }
+    fn scrub(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

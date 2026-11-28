@@ -134,9 +134,9 @@ pub trait ObjectValue {
     /// In many cases this should never happen,
     /// such as when writing resolvers for a fixed, known schema.
     /// Still, this method generates a GraphQL field error without Rust panick in case of a bug.
-    fn unknown_field_error(&self, info: &ResolveInfo<'_>) -> FieldError {
-        FieldError::unknown_field(info.field_name(), self.type_name())
-    }
+    fn unknown_field_error(&self, info: &ResolveInfo<'_>) -> FieldError { unreachable!() 
+
+}
 }
 
 /// A concrete GraphQL object whose fields can be resolved asynchronously during execution.
@@ -175,9 +175,9 @@ pub trait AsyncObjectValue: Send {
     /// In many cases this should never happen,
     /// such as when writing resolvers for a fixed, known schema.
     /// Still, this method generates a GraphQL field error without Rust panick in case of a bug.
-    fn unknown_field_error(&self, info: &ResolveInfo<'_>) -> FieldError {
-        FieldError::unknown_field(info.field_name(), self.type_name())
-    }
+    fn unknown_field_error(&self, info: &ResolveInfo<'_>) -> FieldError { unreachable!() 
+
+}
 }
 
 /// The successful return type of [`ObjectValue::resolve_field`].
@@ -236,28 +236,28 @@ impl<'a> Execution<'a> {
     /// Create a new builder for configuring GraphQL execution
     ///
     /// See [module-level documentation][self].
-    pub fn new(schema: &'a Valid<Schema>, document: &'a Valid<ExecutableDocument>) -> Self {
-        Self {
-            schema,
-            document,
-            operation: None,
-            implementers_map: None,
-            variable_values: None,
-            enable_schema_introspection: None,
-        }
-    }
+    pub fn new(schema: &'a Valid<Schema>, document: &'a Valid<ExecutableDocument>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets the operation to execute.
     ///
     /// Mutually exclusive with [`operation_name`][Self::operation_name].
-    pub fn operation(mut self, operation: &'a Operation) -> Self {
-        assert!(
-            self.operation.is_none(),
-            "operation to execute already provided"
-        );
-        self.operation = Some(operation);
-        self
-    }
+    pub fn operation(mut self, operation: &'a Operation) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the operation to execute.
     ///
@@ -266,27 +266,27 @@ impl<'a> Execution<'a> {
     /// If neither is called or if `None` is passed here,
     /// the document is expected to contain exactly one operation.
     /// See [`document.operations.get()``][executable::OperationMap::get].
-    pub fn operation_name(mut self, operation_name: Option<&str>) -> Result<Self, RequestError> {
-        assert!(
-            self.operation.is_none(),
-            "operation to execute already provided"
-        );
-        self.operation = Some(self.document.operations.get(operation_name)?);
-        Ok(self)
-    }
+    pub fn operation_name(mut self, operation_name: Option<&str>) -> Result<Self, RequestError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Provide a pre-computed result of [`Schema::implementers_map`].
     ///
     /// If not provided here, it will be computed lazily on demand
     /// and cached for the duration of execution.
-    pub fn implementers_map(mut self, implementers_map: &'a HashMap<Name, Implementers>) -> Self {
-        assert!(
-            self.implementers_map.is_none(),
-            "implementers map already provided"
-        );
-        self.implementers_map = Some(implementers_map);
-        self
-    }
+    pub fn implementers_map(mut self, implementers_map: &'a HashMap<Name, Implementers>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Provide values of the request’s variables,
     /// having already gone through [`coerce_variable_values`].
@@ -294,28 +294,28 @@ impl<'a> Execution<'a> {
     /// Mutually exclusive with [`raw_variable_values`][Self::raw_variable_values].
     ///
     /// If neither is used, an empty map is assumed.
-    pub fn coerced_variable_values(mut self, variable_values: &'a Valid<JsonMap>) -> Self {
-        assert!(
-            self.variable_values.is_none(),
-            "variable values already provided"
-        );
-        self.variable_values = Some(VariableValues::Coerced(variable_values));
-        self
-    }
+    pub fn coerced_variable_values(mut self, variable_values: &'a Valid<JsonMap>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Provide values of the request’s variables.
     ///
     /// Mutually exclusive with [`coerced_variable_values`][Self::coerced_variable_values].
     ///
     /// If neither is used, an empty map is assumed.
-    pub fn raw_variable_values(mut self, variable_values: &'a JsonMap) -> Self {
-        assert!(
-            self.variable_values.is_none(),
-            "variable values already provided"
-        );
-        self.variable_values = Some(VariableValues::Raw(variable_values));
-        self
-    }
+    pub fn raw_variable_values(mut self, variable_values: &'a JsonMap) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// By default, schema introspection is _disabled_ per the [recommendation] to do so in production:
     /// the meta-field `__schema` and `__type` return a field error.
@@ -329,193 +329,193 @@ impl<'a> Execution<'a> {
     /// They are always handled implicitly.
     ///
     /// [recommendation]: https://www.apollographql.com/blog/why-you-should-disable-graphql-introspection-in-production/
-    pub fn enable_schema_introspection(mut self, enable_schema_introspection: bool) -> Self {
-        assert!(
-            self.enable_schema_introspection.is_none(),
-            "schema introspection already configured"
-        );
-        self.enable_schema_introspection = Some(enable_schema_introspection);
-        self
-    }
+    pub fn enable_schema_introspection(mut self, enable_schema_introspection: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Perform execution with synchronous resolvers
     pub fn execute_sync(
         &self,
         initial_value: &dyn ObjectValue,
-    ) -> Result<ExecutionResponse, RequestError> {
-        // To avoid code duplication, we call the same `async fn`s here as in `execute_async`.
-        let future = self.execute_common(MaybeAsync::Sync(initial_value));
+    ) -> Result<ExecutionResponse, RequestError> { unreachable!() 
 
-        // An `async fn` returns a future whose `poll` method returns:
-        //
-        // * `Poll::Ready(R)` when the function returns
-        // * `Poll::Pending` when it `.await`s an inner future that returns `Poll::Pending`
-        //
-        // When we use `MaybeAsync::Sync`, there are no manually-written implementations
-        // of the `Future` trait involved at all, only `async fn`s that call each other.
-        // Therefore we expect `Poll::Pending` to never be generated.
-        // Instead all futures should be immediately ready,
-        // and this `expect` should therefore never panic.
-        future
-            .now_or_never()
-            .expect("expected async fn with sync resolvers to never be pending")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Perform execution with asynchronous resolvers
     pub async fn execute_async(
         &self,
         initial_value: &dyn AsyncObjectValue,
-    ) -> Result<ExecutionResponse, RequestError> {
-        self.execute_common(MaybeAsync::Async(initial_value)).await
-    }
+    ) -> Result<ExecutionResponse, RequestError> { unreachable!() 
+
+}
 
     async fn execute_common(
         &self,
         initial_value: MaybeAsyncObject<'_>,
-    ) -> Result<ExecutionResponse, RequestError> {
-        let operation = if let Some(op) = self.operation {
-            op
-        } else {
-            self.document.operations.get(None)?
-        };
+    ) -> Result<ExecutionResponse, RequestError> { unreachable!() 
 
-        let object_type_name = operation.object_type();
-        let Some(root_operation_object_type_def) = self.schema.get_object(object_type_name) else {
-            return Err(RequestError {
-                message: "Undefined root operation type".to_owned(),
-                location: object_type_name.location(),
-                is_suspected_validation_bug: true,
-            });
-        };
 
-        let map;
-        let variable_values = match self.variable_values {
-            None => {
-                map = Valid::assume_valid(JsonMap::new());
-                &map
-            }
-            Some(VariableValues::Raw(v)) => {
-                map = coerce_variable_values(self.schema, operation, v)?;
-                &map
-            }
-            Some(VariableValues::Coerced(v)) => v,
-        };
-        let lock;
-        let implementers_map = match self.implementers_map {
-            None => {
-                lock = OnceLock::new();
-                MaybeLazy::Lazy(&lock)
-            }
-            Some(map) => MaybeLazy::Eager(map),
-        };
-        let enable_schema_introspection = self
-            .enable_schema_introspection
-            .unwrap_or(DEFAULT_ENABLE_SCHEMA_INTROSPECTION);
-        let mut errors = Vec::new();
-        let mut context = ExecutionContext {
-            schema: self.schema,
-            document: self.document,
-            variable_values,
-            errors: &mut errors,
-            implementers_map,
-            enable_schema_introspection,
-        };
-        let mode = match operation.operation_type {
-            executable::OperationType::Query | executable::OperationType::Subscription => {
-                ExecutionMode::Normal
-            }
-            executable::OperationType::Mutation => ExecutionMode::Sequential,
-        };
-        let result = execute_selection_set(
-            &mut context,
-            None,
-            mode,
-            root_operation_object_type_def,
-            initial_value,
-            &operation.selection_set.selections,
-        )
-        .await;
-        let data = result
-            // If `Result::ok` converts an error to `None` that’s a field error on a non-null,
-            // field propagated all the way to the root,
-            // so that the JSON response should contain `"data": null`.
-            //
-            // No-op to witness the error type:
-            .inspect_err(|_: &PropagateNull| {})
-            .ok();
-        Ok(ExecutionResponse { data, errors })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> ResolveInfo<'a> {
     // https://github.com/graphql/graphql-js/blob/v16.11.0/src/type/definition.ts#L980-L991
 
     /// The schema originally passed to [`Execution::new`]
-    pub fn schema(&self) -> &'a Valid<Schema> {
-        self.schema
-    }
+    pub fn schema(&self) -> &'a Valid<Schema> { unreachable!() 
 
-    pub fn implementers_map(&self) -> &'a HashMap<Name, Implementers> {
-        match self.implementers_map {
-            MaybeLazy::Eager(map) => map,
-            MaybeLazy::Lazy(cell) => cell.get_or_init(|| self.schema.implementers_map()),
-        }
-    }
+}
+
+    pub fn implementers_map(&self) -> &'a HashMap<Name, Implementers> { unreachable!() 
+
+
+
+
+}
 
     /// The executable document originally passed to [`Execution::new`]
-    pub fn document(&self) -> &'a Valid<ExecutableDocument> {
-        self.document
-    }
+    pub fn document(&self) -> &'a Valid<ExecutableDocument> { unreachable!() 
+
+}
 
     /// The name of the field being resolved
-    pub fn field_name(&self) -> &'a str {
-        &self.fields[0].name
-    }
+    pub fn field_name(&self) -> &'a str { unreachable!() 
+
+}
 
     /// The field definition in the schema
-    pub fn field_definition(&self) -> &'a schema::FieldDefinition {
-        &self.fields[0].definition
-    }
+    pub fn field_definition(&self) -> &'a schema::FieldDefinition { unreachable!() 
+
+}
 
     /// The field selections being resolved.
     ///
     /// There is always at least one, but there may be more in case of
     /// [field merging](https://spec.graphql.org/draft/#sec-Field-Selection-Merging).
-    pub fn field_selections(&self) -> &'a [&'a executable::Field] {
-        self.fields
-    }
+    pub fn field_selections(&self) -> &'a [&'a executable::Field] { unreachable!() 
+
+}
 
     /// The arguments passed to this field, after
     /// [`CoerceArgumentValues()`](https://spec.graphql.org/draft/#sec-Coercing-Field-Arguments`):
     /// this matches the argument definitions in the schema.
-    pub fn arguments(&self) -> &'a JsonMap {
-        self.arguments
-    }
+    pub fn arguments(&self) -> &'a JsonMap { unreachable!() 
+
+}
 }
 
 impl<'a> ResolvedValue<'a> {
     /// Construct a null leaf resolved value
-    pub fn null() -> Self {
-        Self::Leaf(JsonValue::Null)
-    }
+    pub fn null() -> Self { unreachable!() 
+
+}
 
     /// Construct a leaf resolved value from something that is convertible to JSON
-    pub fn leaf(json: impl Into<JsonValue>) -> Self {
-        Self::Leaf(json.into())
-    }
+    pub fn leaf(json: impl Into<JsonValue>) -> Self { unreachable!() 
+
+}
 
     /// Construct an object resolved value
-    pub fn object(object: impl ObjectValue + 'a) -> Self {
-        Self::Object(Box::new(object))
-    }
+    pub fn object(object: impl ObjectValue + 'a) -> Self { unreachable!() 
+
+}
 
     /// Construct an object resolved value or null
-    pub fn nullable_object(opt_object: Option<impl ObjectValue + 'a>) -> Self {
-        match opt_object {
-            Some(object) => Self::Object(Box::new(object)),
-            None => Self::null(),
-        }
-    }
+    pub fn nullable_object(opt_object: Option<impl ObjectValue + 'a>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Construct a list resolved value from an iterator
     ///
@@ -525,34 +525,34 @@ impl<'a> ResolvedValue<'a> {
     where
         I: IntoIterator<Item = Self>,
         I::IntoIter: 'a,
-    {
-        Self::List(Box::new(iter.into_iter().map(Ok)))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> AsyncResolvedValue<'a> {
     /// Construct a null leaf resolved value
-    pub fn null() -> Self {
-        Self::Leaf(JsonValue::Null)
-    }
+    pub fn null() -> Self { unreachable!() 
+
+}
 
     /// Construct a leaf resolved value from something that is convertible to JSON
-    pub fn leaf(json: impl Into<JsonValue>) -> Self {
-        Self::Leaf(json.into())
-    }
+    pub fn leaf(json: impl Into<JsonValue>) -> Self { unreachable!() 
+
+}
 
     /// Construct an object resolved value
-    pub fn object(object: impl AsyncObjectValue + 'a) -> Self {
-        Self::Object(Box::new(object))
-    }
+    pub fn object(object: impl AsyncObjectValue + 'a) -> Self { unreachable!() 
+
+}
 
     /// Construct an object resolved value or null
-    pub fn nullable_object(opt_object: Option<impl AsyncObjectValue + 'a>) -> Self {
-        match opt_object {
-            Some(object) => Self::Object(Box::new(object)),
-            None => Self::null(),
-        }
-    }
+    pub fn nullable_object(opt_object: Option<impl AsyncObjectValue + 'a>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Construct a list resolved value from an iterator
     ///
@@ -562,24 +562,24 @@ impl<'a> AsyncResolvedValue<'a> {
     where
         I: IntoIterator<Item = Self>,
         I::IntoIter: 'a + Send,
-    {
-        Self::List(Box::pin(futures::stream::iter(iter.into_iter().map(Ok))))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl MaybeAsync<Box<dyn AsyncObjectValue + '_>, Box<dyn ObjectValue + '_>> {
-    pub(crate) fn type_name(&self) -> &str {
-        match self {
-            MaybeAsync::Async(obj) => obj.type_name(),
-            MaybeAsync::Sync(obj) => obj.type_name(),
-        }
-    }
+    pub(crate) fn type_name(&self) -> &str { unreachable!() 
+
+
+
+
+}
 }
 
 impl FieldError {
-    fn unknown_field(field_name: &str, type_name: &str) -> Self {
-        Self {
-            message: format!("unexpected field name: {field_name} in type {type_name}"),
-        }
-    }
+    fn unknown_field(field_name: &str, type_name: &str) -> Self { unreachable!() 
+
+
+
+}
 }

@@ -73,15 +73,15 @@ impl Sealed for super::Lazy {
     type Overhead = U1;
     const NAME: &'static str = "BlockBuffer<Lazy>";
 
-    fn get_pos<N: ArraySize>(_buf_val: &Block<N>, pos: &Self::Pos) -> usize {
-        *pos as usize
-    }
+    fn get_pos<N: ArraySize>(_buf_val: &Block<N>, pos: &Self::Pos) -> usize { unreachable!() 
+
+}
 
     #[allow(clippy::cast_possible_truncation)]
-    fn set_pos<N: ArraySize>(_: &mut Block<N>, pos: &mut Self::Pos, val: usize) {
-        debug_assert!(u8::try_from(val).is_ok());
-        *pos = val as u8;
-    }
+    fn set_pos<N: ArraySize>(_: &mut Block<N>, pos: &mut Self::Pos, val: usize) { unreachable!() 
+
+
+}
 
     #[inline(always)]
     fn invariant(pos: usize, block_size: usize) -> bool {

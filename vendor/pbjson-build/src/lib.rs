@@ -123,10 +123,10 @@ impl Builder {
     pub fn out_dir<P>(&mut self, path: P) -> &mut Self
     where
         P: Into<PathBuf>,
-    {
-        self.out_dir = Some(path.into());
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Register an encoded `FileDescriptorSet` with this `Builder`
     pub fn register_descriptors(&mut self, descriptors: &[u8]) -> Result<&mut Self> {
@@ -135,10 +135,10 @@ impl Builder {
     }
 
     /// Register a decoded `FileDescriptor` with this `Builder`
-    pub fn register_file_descriptor(&mut self, file: FileDescriptorProto) -> &mut Self {
-        self.descriptors.register_file_descriptor(file);
-        self
-    }
+    pub fn register_file_descriptor(&mut self, file: FileDescriptorProto) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Don't generate code for the following type prefixes
     pub fn exclude<S: Into<String>, I: IntoIterator<Item = S>>(
@@ -150,55 +150,55 @@ impl Builder {
     }
 
     /// Configures the code generator to not strip the enum name from variant names.
-    pub fn retain_enum_prefix(&mut self) -> &mut Self {
-        self.retain_enum_prefix = true;
-        self
-    }
+    pub fn retain_enum_prefix(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Declare an externally provided Protobuf package or type
     pub fn extern_path(
         &mut self,
         proto_path: impl Into<String>,
         rust_path: impl Into<String>,
-    ) -> &mut Self {
-        self.extern_paths
-            .push((proto_path.into(), rust_path.into()));
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Don't error out in the presence of unknown fields when deserializing,
     /// instead skip the field.
-    pub fn ignore_unknown_fields(&mut self) -> &mut Self {
-        self.ignore_unknown_fields = true;
+    pub fn ignore_unknown_fields(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Generate Rust BTreeMap implementations for Protobuf map type fields.
-    pub fn btree_map<S: Into<String>, I: IntoIterator<Item = S>>(&mut self, paths: I) -> &mut Self {
-        self.btree_map_paths
-            .extend(paths.into_iter().map(Into::into));
-        self
-    }
+    pub fn btree_map<S: Into<String>, I: IntoIterator<Item = S>>(&mut self, paths: I) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Output fields with their default values.
-    pub fn emit_fields(&mut self) -> &mut Self {
-        self.emit_fields = true;
-        self
-    }
+    pub fn emit_fields(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Print integers instead of enum names.
-    pub fn use_integers_for_enums(&mut self) -> &mut Self {
-        self.use_integers_for_enums = true;
-        self
-    }
+    pub fn use_integers_for_enums(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Output fields with their original names as defined in their proto schemas, instead of
     /// lowerCamelCase
-    pub fn preserve_proto_field_names(&mut self) -> &mut Self {
-        self.preserve_proto_field_names = true;
-        self
-    }
+    pub fn preserve_proto_field_names(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Generates code for all registered types where `prefixes` contains a prefix of
     /// the fully-qualified path of the type

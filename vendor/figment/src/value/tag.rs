@@ -96,9 +96,9 @@ impl Tag {
 }
 
 impl Default for Tag {
-    fn default() -> Self {
-        Tag::Default
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq for Tag {
@@ -110,9 +110,9 @@ impl PartialEq for Tag {
 impl Eq for Tag {  }
 
 impl PartialOrd for Tag {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.metadata_id().partial_cmp(&other.metadata_id())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Tag {
@@ -122,9 +122,9 @@ impl Ord for Tag {
 }
 
 impl std::hash::Hash for Tag {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        state.write_u64(self.metadata_id())
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl From<Tag> for crate::value::Value {
@@ -156,9 +156,9 @@ impl<'de> de::Deserialize<'de> for Tag {
 }
 
 impl ser::Serialize for Tag {
-    fn serialize<S: ser::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        ser.serialize_u64(self.0)
-    }
+    fn serialize<S: ser::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Tag {

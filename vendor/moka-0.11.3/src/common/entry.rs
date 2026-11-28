@@ -28,13 +28,13 @@ where
     K: Debug,
     V: Debug,
 {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Entry")
-            .field("key", self.key())
-            .field("value", &self.value)
-            .field("is_fresh", &self.is_fresh)
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V> Entry<K, V> {
@@ -47,17 +47,17 @@ impl<K, V> Entry<K, V> {
     }
 
     /// Returns a reference to the wrapped key.
-    pub fn key(&self) -> &K {
-        self.key.as_ref().expect("Bug: Key is None")
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Returns a reference to the wrapped value.
     ///
     /// Note that the returned reference is _not_ pointing to the original value in
     /// the cache. Instead, it is pointing to the cloned value in this `Entry`.
-    pub fn value(&self) -> &V {
-        &self.value
-    }
+    pub fn value(&self) -> &V { unreachable!() 
+
+}
 
     /// Consumes this `Entry`, returning the wrapped value.
     ///
@@ -69,7 +69,7 @@ impl<K, V> Entry<K, V> {
 
     /// Returns `true` if the value in this `Entry` was not cached and was freshly
     /// computed.
-    pub fn is_fresh(&self) -> bool {
-        self.is_fresh
-    }
+    pub fn is_fresh(&self) -> bool { unreachable!() 
+
+}
 }

@@ -54,9 +54,9 @@ pub struct Adhoc;
 
 pub trait AdhocKind: Sized {
     #[inline]
-    fn miette_kind(&self) -> Adhoc {
-        Adhoc
-    }
+    fn miette_kind(&self) -> Adhoc { unreachable!() 
+
+}
 }
 
 impl<T> AdhocKind for &T where T: ?Sized + Display + Debug + Send + Sync + 'static {}
@@ -66,18 +66,18 @@ impl Adhoc {
     pub fn new<M>(self, message: M) -> Report
     where
         M: Display + Debug + Send + Sync + 'static,
-    {
-        Report::from_adhoc(message)
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct Trait;
 
 pub trait TraitKind: Sized {
     #[inline]
-    fn miette_kind(&self) -> Trait {
-        Trait
-    }
+    fn miette_kind(&self) -> Trait { unreachable!() 
+
+}
 }
 
 impl<E> TraitKind for E where E: Into<Report> {}
@@ -87,25 +87,25 @@ impl Trait {
     pub fn new<E>(self, error: E) -> Report
     where
         E: Into<Report>,
-    {
-        error.into()
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct Boxed;
 
 pub trait BoxedKind: Sized {
     #[inline]
-    fn miette_kind(&self) -> Boxed {
-        Boxed
-    }
+    fn miette_kind(&self) -> Boxed { unreachable!() 
+
+}
 }
 
 impl BoxedKind for Box<dyn Diagnostic + Send + Sync> {}
 
 impl Boxed {
     #[cfg_attr(track_caller, track_caller)]
-    pub fn new(self, error: Box<dyn Diagnostic + Send + Sync>) -> Report {
-        Report::from_boxed(error)
-    }
+    pub fn new(self, error: Box<dyn Diagnostic + Send + Sync>) -> Report { unreachable!() 
+
+}
 }

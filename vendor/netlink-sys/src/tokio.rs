@@ -16,23 +16,23 @@ use crate::{AsyncSocket, Socket, SocketAddr};
 pub struct TokioSocket(AsyncFd<Socket>);
 
 impl FromRawFd for TokioSocket {
-    unsafe fn from_raw_fd(fd: RawFd) -> Self {
-        let socket = Socket::from_raw_fd(fd);
-        socket.set_non_blocking(true).unwrap();
-        TokioSocket(AsyncFd::new(socket).unwrap())
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl AsRawFd for TokioSocket {
-    fn as_raw_fd(&self) -> RawFd {
-        self.0.get_ref().as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl AsyncSocket for TokioSocket {
-    fn socket_ref(&self) -> &Socket {
-        self.0.get_ref()
-    }
+    fn socket_ref(&self) -> &Socket { unreachable!() 
+
+}
 
     /// Mutable access to underyling [`Socket`]
     fn socket_mut(&mut self) -> &mut Socket {
@@ -49,21 +49,21 @@ impl AsyncSocket for TokioSocket {
         &self,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        loop {
-            // Check if the socket it writable. If
-            // AsyncFd::poll_write_ready returns NotReady, it will
-            // already have arranged for the current task to be
-            // notified when the socket becomes writable, so we can
-            // just return Pending
-            let mut guard = ready!(self.0.poll_write_ready(cx))?;
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-            match guard.try_io(|inner| inner.get_ref().send(buf, 0)) {
-                Ok(x) => return Poll::Ready(x),
-                Err(_would_block) => continue,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn poll_send_to(
         &self,
@@ -88,20 +88,20 @@ impl AsyncSocket for TokioSocket {
     ) -> Poll<io::Result<()>>
     where
         B: bytes::BufMut,
-    {
-        loop {
-            // Check if the socket is readable. If not,
-            // AsyncFd::poll_read_ready would have arranged for the
-            // current task to be polled again when the socket becomes
-            // readable, so we can just return Pending
-            let mut guard = ready!(self.0.poll_read_ready(cx))?;
+    { unreachable!() 
 
-            match guard.try_io(|inner| inner.get_ref().recv(buf, 0)) {
-                Ok(x) => return Poll::Ready(x.map(|_len| ())),
-                Err(_would_block) => continue,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn poll_recv_from<B>(
         &self,
@@ -132,22 +132,22 @@ impl AsyncSocket for TokioSocket {
     fn poll_recv_from_full(
         &self,
         cx: &mut Context<'_>,
-    ) -> Poll<io::Result<(Vec<u8>, SocketAddr)>> {
-        loop {
-            trace!("poll_recv_from_full called");
-            let mut guard = ready!(self.0.poll_read_ready(cx))?;
-            trace!("poll_recv_from_full socket is ready for reading");
+    ) -> Poll<io::Result<(Vec<u8>, SocketAddr)>> { unreachable!() 
 
-            match guard.try_io(|inner| inner.get_ref().recv_from_full()) {
-                Ok(x) => {
-                    trace!("poll_recv_from_full {:?} bytes read", x);
-                    return Poll::Ready(x);
-                }
-                Err(_would_block) => {
-                    trace!("poll_recv_from_full socket would block");
-                    continue;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

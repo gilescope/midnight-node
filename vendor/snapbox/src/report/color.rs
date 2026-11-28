@@ -24,9 +24,9 @@ impl Palette {
         }
     }
 
-    pub fn plain() -> Self {
-        Self::default()
-    }
+    pub fn plain() -> Self { unreachable!() 
+
+}
 
     pub fn info<D: std::fmt::Display>(self, item: D) -> Styled<D> {
         Styled::new(item, self.info)
@@ -44,13 +44,13 @@ impl Palette {
         Styled::new(item, self.hint)
     }
 
-    pub fn expected<D: std::fmt::Display>(self, item: D) -> Styled<D> {
-        Styled::new(item, self.expected)
-    }
+    pub fn expected<D: std::fmt::Display>(self, item: D) -> Styled<D> { unreachable!() 
 
-    pub fn actual<D: std::fmt::Display>(self, item: D) -> Styled<D> {
-        Styled::new(item, self.actual)
-    }
+}
+
+    pub fn actual<D: std::fmt::Display>(self, item: D) -> Styled<D> { unreachable!() 
+
+}
 }
 
 pub(crate) use anstyle::Style;

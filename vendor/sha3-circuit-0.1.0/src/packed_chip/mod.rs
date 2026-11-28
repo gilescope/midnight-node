@@ -335,12 +335,12 @@ pub struct PackedChip<F: PrimeField> {
 impl<F: PrimeField> Chip<F> for PackedChip<F> {
     type Config = PackedConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> PackedChip<F> {
@@ -353,19 +353,19 @@ impl<F: PrimeField> PackedChip<F> {
     }
 
     /// Configures [`PackedConfig`] using fresh columns
-    pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig {
-        let constant_column = meta.fixed_column();
-        // simpy create the needed columns and call configure
-        let advice_columns =
-            (0..PACKED_ADVICE_COLS).map(|_| meta.advice_column()).collect::<Vec<_>>();
-        let fixed_columns = (0..PACKED_FIXED_COLS).map(|_| meta.fixed_column()).collect::<Vec<_>>();
-        PackedChip::configure(
-            meta,
-            constant_column,
-            advice_columns.try_into().unwrap(),
-            fixed_columns.try_into().unwrap(),
-        )
-    }
+    pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(clippy::too_many_arguments)]
     /// Given the needed columns creates the [`PackedConfig`]
@@ -622,9 +622,9 @@ pub struct AbsorbedBlock<F: PrimeField> {
 }
 
 impl<F: PrimeField> From<AbsorbedBlock<F>> for Vec<AssignedDenseBits<F>> {
-    fn from(block: AbsorbedBlock<F>) -> Self {
-        block.dense_bytes.into()
-    }
+    fn from(block: AbsorbedBlock<F>) -> Self { unreachable!() 
+
+}
 }
 
 // implement the keccak-f instruction
@@ -641,193 +641,193 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
 
     type AssignedByte = AssignedDenseBits<F>;
 
-    fn min_k(len: usize) -> u32 {
-        let num_absorbed_blocks = len / KECCAK_ABSORB_BYTES + 1;
+    fn min_k(len: usize) -> u32 { unreachable!() 
 
-        // the number of rows is
-        // - 4 rows per absorbed lane to absorb the input lanes
-        //   (4*17*num_absorbed_blocks)
-        // - 4105 for each permutation (4105 * num_absorbed_blocks)
-        // - 4 rows per squeezed lane (16)
-        let nr_rows_log_f = num_absorbed_blocks
-            * (KECCAK_ROWS_PER_PERMUTATION + 4 * KECCAK_ABSORB_LANES)
-            + KECCAK_SQUEEZE_BYTES / 4;
 
-        // the number of rows needed for the lookup table
-        let nr_rows_log_table = (1 << (MAX_BIT_LENGTH + 1)) as u32;
-        let nr_rows = nr_rows_log_table.max(nr_rows_log_f as u32);
 
-        // we remove some rows (more than enough) for zero knowledge
-        32 - (nr_rows - 10).leading_zeros()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_message_block(
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[Value<Self::UnassignedByte>; KECCAK_ABSORB_BYTES],
-    ) -> Result<Self::AbsorbedBlock, Error> {
-        // group 8 bytes to a spread lane
-        let spread_lanes = bytes
-            .chunks(8)
-            .map(|bytes| {
-                bytes.iter().rev().fold(Value::known(0u64), |acc, v| {
-                    acc.zip(v.clone()).map(|(acc, v)| acc * 256 + v.to_lane())
-                })
-            })
-            .map(|lane| lane.map(|lane| SpreadBits::try_from_u64(lane, 64).unwrap()))
-            .collect::<Vec<_>>();
+    ) -> Result<Self::AbsorbedBlock, Error> { unreachable!() 
 
-        // convert bytes to chunks of dense bytes
-        let dense_bytes: Vec<[_; 8]> = bytes
-            .chunks(8)
-            .map(|bytes| bytes.to_vec().try_into().unwrap())
-            .collect::<Vec<_>>();
 
-        // sanity check
-        debug_assert_eq!(spread_lanes.len(), dense_bytes.len());
 
-        // Assign the dense bytes-spread lane pairs.
-        // Note that this guarantees
-        // 1. the dense bytes are indeed bytes
-        // 2. the spread lane correspond to the sread value of the combined bytes
-        let (assigned_block, assigned_zero) = layouter.assign_region(
-            || "assign message block to be absorbed",
-            |mut region| {
-                let assigned_block = spread_lanes
-                    .iter()
-                    .zip(dense_bytes.iter())
-                    .enumerate()
-                    .map(|(i, (lane, bytes))| {
-                        // assign bytes/lanes. Returns the assigned values.
-                        self.assign_bytes_and_spread(
-                            &mut region,
-                            // need 4 rows per lane
-                            4 * i,
-                            bytes,
-                            lane,
-                        )
-                    })
-                    .collect::<Result<Vec<_>, Error>>()?;
 
-                // we assign a fixed value 0 on an unused cell outside the permutation region
-                // we do this in the intermediate column, first row of bytes_to_spread_subconfig
-                let spread_zero = SpreadBits::try_from_u64(0, 64).unwrap();
-                let assigned_zero = region.assign_advice_from_constant(
-                    || "assign zero spread lane",
-                    self.config().bytes_to_spread_subconfig.intermediate,
-                    0,
-                    spread_zero,
-                )?;
-                Ok((assigned_block, assigned_zero))
-            },
-        )?;
 
-        let spread_lanes = assigned_block.iter().map(|v| v.0.clone()).collect::<Vec<_>>();
-        let dense_bytes = assigned_block.iter().flat_map(|v| v.1.clone()).collect::<Vec<_>>();
 
-        // convert to an assigned block and return
-        Ok(AbsorbedBlock {
-            dense_bytes: dense_bytes.try_into().unwrap(),
-            spread_lanes: spread_lanes.try_into().unwrap(),
-            assigned_zero,
-        })
-    }
 
-    fn initialize(&self, _layouter: &mut impl Layouter<F>) -> Result<Self::State, Error> {
-        // We do not implement it since this introduces unneeded overhead. One should
-        // always use `initialize_and_absorb`
-        unimplemented!()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn initialize(&self, _layouter: &mut impl Layouter<F>) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+}
 
     fn initialize_and_absorb(
         &self,
         _layouter: &mut impl Layouter<F>,
         block: &Self::AbsorbedBlock,
-    ) -> Result<Self::State, Error> {
-        let assigned_zero = &block.assigned_zero;
+    ) -> Result<Self::State, Error> { unreachable!() 
 
-        // initialize the state with zeros
-        let mut inner =
-            [[0u64; KECCAK_WIDTH]; KECCAK_WIDTH].map(|lanes| lanes.map(|_| assigned_zero.clone()));
 
-        // replace the (i,j)-th element with the  (i + 5j)-th assigned lane
-        block.spread_lanes.iter().enumerate().for_each(|(k, m)| {
-            inner[k % 5][k / 5] = m.clone();
-        });
 
-        Ok(AssignedKeccakState { inner })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn absorb(
         &self,
         _layouter: &mut impl Layouter<F>,
         _state: &Self::State,
         _ms: &Self::AbsorbedBlock,
-    ) -> Result<Self::State, Error> {
-        // we always perform the absorbing together with the permutation or during
-        // initialization for efficiency reasons
-        unimplemented!()
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+}
 
     fn keccakf(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
-    ) -> Result<Self::State, Error> {
-        layouter.assign_region(
-            || "keccakf permutation region",
-            |mut region| {
-                // apply the rounds
-                (0..KECCAK_NUM_ROUNDS).try_fold(state.clone(), |old_state, round| {
-                    self.keccakf_round(&mut region, round, &old_state, None)
-                })
-            },
-        )
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn keccakf_and_absorb(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
         ms: Option<&Self::AbsorbedBlock>,
-    ) -> Result<Self::State, Error> {
-        layouter.assign_region(
-            || "keccakf permutation with absorb region",
-            |mut region| {
-                // apply all rounds except the last
-                let state = (0..KECCAK_NUM_ROUNDS - 1)
-                    .try_fold(state.clone(), |old_state, round| {
-                        self.keccakf_round(&mut region, round, &old_state, None)
-                    })?;
+    ) -> Result<Self::State, Error> { unreachable!() 
 
-                // apply the last round and absorb
-                let ms = ms.map(|block| &block.spread_lanes);
-                self.keccakf_round(&mut region, KECCAK_NUM_ROUNDS - 1, &state, ms)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn squeeze(
         &self,
         layouter: &mut impl Layouter<F>,
         state: &Self::State,
-    ) -> Result<Self::Digest, Error> {
-        let result = layouter.assign_region(
-            || "keccakf squeeze region",
-            |mut region| {
-                // 4 lanes as output
-                (0..4)
-                    .map(|i| {
-                        let lane = state.inner[i][0].clone();
-                        self.convert_spread_lane_to_bytes(&mut region, 4 * i, &lane)
-                    })
-                    .collect::<Result<Vec<_>, _>>()
-            },
-        )?;
+    ) -> Result<Self::Digest, Error> { unreachable!() 
 
-        // convert to an array of AssignedDenseBits and return
-        let digest = result.iter().flat_map(|v| v.to_vec()).collect::<Vec<_>>().try_into().unwrap();
 
-        Ok(digest)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

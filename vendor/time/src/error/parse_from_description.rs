@@ -37,19 +37,19 @@ impl core::error::Error for ParseFromDescription {}
 
 impl From<ParseFromDescription> for crate::Error {
     #[inline]
-    fn from(original: ParseFromDescription) -> Self {
-        Self::ParseFromDescription(original)
-    }
+    fn from(original: ParseFromDescription) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<crate::Error> for ParseFromDescription {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::ParseFromDescription(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }

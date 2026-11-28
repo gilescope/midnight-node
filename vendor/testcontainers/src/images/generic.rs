@@ -67,10 +67,10 @@ impl GenericImage {
         self
     }
 
-    pub fn with_entrypoint(mut self, entrypoint: &str) -> Self {
-        self.entrypoint = Some(entrypoint.to_string());
-        self
-    }
+    pub fn with_entrypoint(mut self, entrypoint: &str) -> Self { unreachable!() 
+
+
+}
 
     pub fn with_exposed_port(mut self, port: ContainerPort) -> Self {
         self.exposed_ports.push(port);

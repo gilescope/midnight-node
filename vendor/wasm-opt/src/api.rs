@@ -233,9 +233,9 @@ impl OptimizationOptions {
     /// - [`Passes::add_default_passes`],
     /// - [`OptimizeLevel::Level2`],
     /// - [`ShrinkLevel::Level1`].
-    pub fn new_optimize_for_size() -> Self {
-        Profile::optimize_for_size().into_opts()
-    }
+    pub fn new_optimize_for_size() -> Self { unreachable!() 
+
+}
 
     /// Optimize for size, but even more.
     ///
@@ -245,9 +245,9 @@ impl OptimizationOptions {
     /// - [`ShrinkLevel::Level2`].
     ///
     /// This corresponds to the `-Oz` argument to `wasm-opt`.
-    pub fn new_optimize_for_size_aggressively() -> Self {
-        Profile::optimize_for_size_aggressively().into_opts()
-    }
+    pub fn new_optimize_for_size_aggressively() -> Self { unreachable!() 
+
+}
 
     /// Do not optimize.
     ///
@@ -273,9 +273,9 @@ impl OptimizationOptions {
     /// - [`ShrinkLevel::Level0`].
     ///
     /// This corresponds to the `-O1` argument to `wasm-opt`.
-    pub fn new_opt_level_1() -> Self {
-        Profile::opt_level_1().into_opts()
-    }
+    pub fn new_opt_level_1() -> Self { unreachable!() 
+
+}
 
     /// Apply most optimizations.
     ///
@@ -289,9 +289,9 @@ impl OptimizationOptions {
     /// - [`ShrinkLevel::Level0`].
     ///
     /// This corresponds to the `-O2` argument to `wasm-opt`.
-    pub fn new_opt_level_2() -> Self {
-        Profile::opt_level_2().into_opts()
-    }
+    pub fn new_opt_level_2() -> Self { unreachable!() 
+
+}
 
     /// Apply slower optimizations.
     ///
@@ -303,9 +303,9 @@ impl OptimizationOptions {
     /// - [`ShrinkLevel::Level0`].
     ///
     /// This corresponds to the `-O3` argument to `wasm-opt`.
-    pub fn new_opt_level_3() -> Self {
-        Profile::opt_level_3().into_opts()
-    }
+    pub fn new_opt_level_3() -> Self { unreachable!() 
+
+}
 
     /// Apply the most aggressive optimizations.
     ///
@@ -318,9 +318,9 @@ impl OptimizationOptions {
     /// - [`ShrinkLevel::Level0`].
     ///
     /// This corresponds to the `-O4` argument to `wasm-opt`.
-    pub fn new_opt_level_4() -> Self {
-        Profile::opt_level_4().into_opts()
-    }
+    pub fn new_opt_level_4() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ReaderOptions {

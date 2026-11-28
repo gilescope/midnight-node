@@ -259,108 +259,108 @@ impl CodePointSetData {
     ///
     /// [ecma]: https://tc39.es/ecma262/#table-binary-unicode-properties
     #[cfg(feature = "compiled_data")]
-    pub fn new_for_ecma262(prop: &[u8]) -> Option<crate::CodePointSetDataBorrowed<'static>> {
-        use crate::props::*;
-        Some(match prop {
-            AsciiHexDigit::NAME | AsciiHexDigit::SHORT_NAME => Self::new::<AsciiHexDigit>(),
-            Alphabetic::NAME | Alphabetic::SHORT_NAME => Self::new::<Alphabetic>(),
-            BidiControl::NAME | BidiControl::SHORT_NAME => Self::new::<BidiControl>(),
-            BidiMirrored::NAME | BidiMirrored::SHORT_NAME => Self::new::<BidiMirrored>(),
-            CaseIgnorable::NAME | CaseIgnorable::SHORT_NAME => Self::new::<CaseIgnorable>(),
-            #[allow(unreachable_patterns)] // no short name
-            Cased::NAME | Cased::SHORT_NAME => Self::new::<Cased>(),
-            ChangesWhenCasefolded::NAME | ChangesWhenCasefolded::SHORT_NAME => {
-                Self::new::<ChangesWhenCasefolded>()
-            }
-            ChangesWhenCasemapped::NAME | ChangesWhenCasemapped::SHORT_NAME => {
-                Self::new::<ChangesWhenCasemapped>()
-            }
-            ChangesWhenLowercased::NAME | ChangesWhenLowercased::SHORT_NAME => {
-                Self::new::<ChangesWhenLowercased>()
-            }
-            ChangesWhenNfkcCasefolded::NAME | ChangesWhenNfkcCasefolded::SHORT_NAME => {
-                Self::new::<ChangesWhenNfkcCasefolded>()
-            }
-            ChangesWhenTitlecased::NAME | ChangesWhenTitlecased::SHORT_NAME => {
-                Self::new::<ChangesWhenTitlecased>()
-            }
-            ChangesWhenUppercased::NAME | ChangesWhenUppercased::SHORT_NAME => {
-                Self::new::<ChangesWhenUppercased>()
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Dash::NAME | Dash::SHORT_NAME => Self::new::<Dash>(),
-            DefaultIgnorableCodePoint::NAME | DefaultIgnorableCodePoint::SHORT_NAME => {
-                Self::new::<DefaultIgnorableCodePoint>()
-            }
-            Deprecated::NAME | Deprecated::SHORT_NAME => Self::new::<Deprecated>(),
-            Diacritic::NAME | Diacritic::SHORT_NAME => Self::new::<Diacritic>(),
-            #[allow(unreachable_patterns)] // no short name
-            Emoji::NAME | Emoji::SHORT_NAME => Self::new::<Emoji>(),
-            EmojiComponent::NAME | EmojiComponent::SHORT_NAME => Self::new::<EmojiComponent>(),
-            EmojiModifier::NAME | EmojiModifier::SHORT_NAME => Self::new::<EmojiModifier>(),
-            EmojiModifierBase::NAME | EmojiModifierBase::SHORT_NAME => {
-                Self::new::<EmojiModifierBase>()
-            }
-            EmojiPresentation::NAME | EmojiPresentation::SHORT_NAME => {
-                Self::new::<EmojiPresentation>()
-            }
-            ExtendedPictographic::NAME | ExtendedPictographic::SHORT_NAME => {
-                Self::new::<ExtendedPictographic>()
-            }
-            Extender::NAME | Extender::SHORT_NAME => Self::new::<Extender>(),
-            GraphemeBase::NAME | GraphemeBase::SHORT_NAME => Self::new::<GraphemeBase>(),
-            GraphemeExtend::NAME | GraphemeExtend::SHORT_NAME => Self::new::<GraphemeExtend>(),
-            HexDigit::NAME | HexDigit::SHORT_NAME => Self::new::<HexDigit>(),
-            IdsBinaryOperator::NAME | IdsBinaryOperator::SHORT_NAME => {
-                Self::new::<IdsBinaryOperator>()
-            }
-            IdsTrinaryOperator::NAME | IdsTrinaryOperator::SHORT_NAME => {
-                Self::new::<IdsTrinaryOperator>()
-            }
-            IdContinue::NAME | IdContinue::SHORT_NAME => Self::new::<IdContinue>(),
-            IdStart::NAME | IdStart::SHORT_NAME => Self::new::<IdStart>(),
-            Ideographic::NAME | Ideographic::SHORT_NAME => Self::new::<Ideographic>(),
-            JoinControl::NAME | JoinControl::SHORT_NAME => Self::new::<JoinControl>(),
-            LogicalOrderException::NAME | LogicalOrderException::SHORT_NAME => {
-                Self::new::<LogicalOrderException>()
-            }
-            Lowercase::NAME | Lowercase::SHORT_NAME => Self::new::<Lowercase>(),
-            #[allow(unreachable_patterns)] // no short name
-            Math::NAME | Math::SHORT_NAME => Self::new::<Math>(),
-            NoncharacterCodePoint::NAME | NoncharacterCodePoint::SHORT_NAME => {
-                Self::new::<NoncharacterCodePoint>()
-            }
-            PatternSyntax::NAME | PatternSyntax::SHORT_NAME => Self::new::<PatternSyntax>(),
-            PatternWhiteSpace::NAME | PatternWhiteSpace::SHORT_NAME => {
-                Self::new::<PatternWhiteSpace>()
-            }
-            QuotationMark::NAME | QuotationMark::SHORT_NAME => Self::new::<QuotationMark>(),
-            #[allow(unreachable_patterns)] // no short name
-            Radical::NAME | Radical::SHORT_NAME => Self::new::<Radical>(),
-            RegionalIndicator::NAME | RegionalIndicator::SHORT_NAME => {
-                Self::new::<RegionalIndicator>()
-            }
-            SentenceTerminal::NAME | SentenceTerminal::SHORT_NAME => {
-                Self::new::<SentenceTerminal>()
-            }
-            SoftDotted::NAME | SoftDotted::SHORT_NAME => Self::new::<SoftDotted>(),
-            TerminalPunctuation::NAME | TerminalPunctuation::SHORT_NAME => {
-                Self::new::<TerminalPunctuation>()
-            }
-            UnifiedIdeograph::NAME | UnifiedIdeograph::SHORT_NAME => {
-                Self::new::<UnifiedIdeograph>()
-            }
-            Uppercase::NAME | Uppercase::SHORT_NAME => Self::new::<Uppercase>(),
-            VariationSelector::NAME | VariationSelector::SHORT_NAME => {
-                Self::new::<VariationSelector>()
-            }
-            WhiteSpace::NAME | WhiteSpace::SHORT_NAME => Self::new::<WhiteSpace>(),
-            XidContinue::NAME | XidContinue::SHORT_NAME => Self::new::<XidContinue>(),
-            XidStart::NAME | XidStart::SHORT_NAME => Self::new::<XidStart>(),
-            // Not an ECMA-262 property
-            _ => return None,
-        })
-    }
+    pub fn new_for_ecma262(prop: &[u8]) -> Option<crate::CodePointSetDataBorrowed<'static>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     icu_provider::gen_buffer_data_constructors!(
         (prop: &[u8]) -> result: Option<Result<Self, DataError>>,
@@ -429,148 +429,148 @@ impl CodePointSetData {
             + DataProvider<PropertyBinaryWhiteSpaceV1>
             + DataProvider<PropertyBinaryXidContinueV1>
             + DataProvider<PropertyBinaryXidStartV1>,
-    {
-        use crate::props::*;
-        Some(match prop {
-            AsciiHexDigit::NAME | AsciiHexDigit::SHORT_NAME => {
-                Self::try_new_unstable::<AsciiHexDigit>(provider)
-            }
-            Alphabetic::NAME | Alphabetic::SHORT_NAME => {
-                Self::try_new_unstable::<Alphabetic>(provider)
-            }
-            BidiControl::NAME | BidiControl::SHORT_NAME => {
-                Self::try_new_unstable::<BidiControl>(provider)
-            }
-            BidiMirrored::NAME | BidiMirrored::SHORT_NAME => {
-                Self::try_new_unstable::<BidiMirrored>(provider)
-            }
-            CaseIgnorable::NAME | CaseIgnorable::SHORT_NAME => {
-                Self::try_new_unstable::<CaseIgnorable>(provider)
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Cased::NAME | Cased::SHORT_NAME => Self::try_new_unstable::<Cased>(provider),
-            ChangesWhenCasefolded::NAME | ChangesWhenCasefolded::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenCasefolded>(provider)
-            }
-            ChangesWhenCasemapped::NAME | ChangesWhenCasemapped::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenCasemapped>(provider)
-            }
-            ChangesWhenLowercased::NAME | ChangesWhenLowercased::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenLowercased>(provider)
-            }
-            ChangesWhenNfkcCasefolded::NAME | ChangesWhenNfkcCasefolded::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenNfkcCasefolded>(provider)
-            }
-            ChangesWhenTitlecased::NAME | ChangesWhenTitlecased::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenTitlecased>(provider)
-            }
-            ChangesWhenUppercased::NAME | ChangesWhenUppercased::SHORT_NAME => {
-                Self::try_new_unstable::<ChangesWhenUppercased>(provider)
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Dash::NAME | Dash::SHORT_NAME => Self::try_new_unstable::<Dash>(provider),
-            DefaultIgnorableCodePoint::NAME | DefaultIgnorableCodePoint::SHORT_NAME => {
-                Self::try_new_unstable::<DefaultIgnorableCodePoint>(provider)
-            }
-            Deprecated::NAME | Deprecated::SHORT_NAME => {
-                Self::try_new_unstable::<Deprecated>(provider)
-            }
-            Diacritic::NAME | Diacritic::SHORT_NAME => {
-                Self::try_new_unstable::<Diacritic>(provider)
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Emoji::NAME | Emoji::SHORT_NAME => Self::try_new_unstable::<Emoji>(provider),
-            EmojiComponent::NAME | EmojiComponent::SHORT_NAME => {
-                Self::try_new_unstable::<EmojiComponent>(provider)
-            }
-            EmojiModifier::NAME | EmojiModifier::SHORT_NAME => {
-                Self::try_new_unstable::<EmojiModifier>(provider)
-            }
-            EmojiModifierBase::NAME | EmojiModifierBase::SHORT_NAME => {
-                Self::try_new_unstable::<EmojiModifierBase>(provider)
-            }
-            EmojiPresentation::NAME | EmojiPresentation::SHORT_NAME => {
-                Self::try_new_unstable::<EmojiPresentation>(provider)
-            }
-            ExtendedPictographic::NAME | ExtendedPictographic::SHORT_NAME => {
-                Self::try_new_unstable::<ExtendedPictographic>(provider)
-            }
-            Extender::NAME | Extender::SHORT_NAME => Self::try_new_unstable::<Extender>(provider),
-            GraphemeBase::NAME | GraphemeBase::SHORT_NAME => {
-                Self::try_new_unstable::<GraphemeBase>(provider)
-            }
-            GraphemeExtend::NAME | GraphemeExtend::SHORT_NAME => {
-                Self::try_new_unstable::<GraphemeExtend>(provider)
-            }
-            HexDigit::NAME | HexDigit::SHORT_NAME => Self::try_new_unstable::<HexDigit>(provider),
-            IdsBinaryOperator::NAME | IdsBinaryOperator::SHORT_NAME => {
-                Self::try_new_unstable::<IdsBinaryOperator>(provider)
-            }
-            IdsTrinaryOperator::NAME | IdsTrinaryOperator::SHORT_NAME => {
-                Self::try_new_unstable::<IdsTrinaryOperator>(provider)
-            }
-            IdContinue::NAME | IdContinue::SHORT_NAME => {
-                Self::try_new_unstable::<IdContinue>(provider)
-            }
-            IdStart::NAME | IdStart::SHORT_NAME => Self::try_new_unstable::<IdStart>(provider),
-            Ideographic::NAME | Ideographic::SHORT_NAME => {
-                Self::try_new_unstable::<Ideographic>(provider)
-            }
-            JoinControl::NAME | JoinControl::SHORT_NAME => {
-                Self::try_new_unstable::<JoinControl>(provider)
-            }
-            LogicalOrderException::NAME | LogicalOrderException::SHORT_NAME => {
-                Self::try_new_unstable::<LogicalOrderException>(provider)
-            }
-            Lowercase::NAME | Lowercase::SHORT_NAME => {
-                Self::try_new_unstable::<Lowercase>(provider)
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Math::NAME | Math::SHORT_NAME => Self::try_new_unstable::<Math>(provider),
-            NoncharacterCodePoint::NAME | NoncharacterCodePoint::SHORT_NAME => {
-                Self::try_new_unstable::<NoncharacterCodePoint>(provider)
-            }
-            PatternSyntax::NAME | PatternSyntax::SHORT_NAME => {
-                Self::try_new_unstable::<PatternSyntax>(provider)
-            }
-            PatternWhiteSpace::NAME | PatternWhiteSpace::SHORT_NAME => {
-                Self::try_new_unstable::<PatternWhiteSpace>(provider)
-            }
-            QuotationMark::NAME | QuotationMark::SHORT_NAME => {
-                Self::try_new_unstable::<QuotationMark>(provider)
-            }
-            #[allow(unreachable_patterns)] // no short name
-            Radical::NAME | Radical::SHORT_NAME => Self::try_new_unstable::<Radical>(provider),
-            RegionalIndicator::NAME | RegionalIndicator::SHORT_NAME => {
-                Self::try_new_unstable::<RegionalIndicator>(provider)
-            }
-            SentenceTerminal::NAME | SentenceTerminal::SHORT_NAME => {
-                Self::try_new_unstable::<SentenceTerminal>(provider)
-            }
-            SoftDotted::NAME | SoftDotted::SHORT_NAME => {
-                Self::try_new_unstable::<SoftDotted>(provider)
-            }
-            TerminalPunctuation::NAME | TerminalPunctuation::SHORT_NAME => {
-                Self::try_new_unstable::<TerminalPunctuation>(provider)
-            }
-            UnifiedIdeograph::NAME | UnifiedIdeograph::SHORT_NAME => {
-                Self::try_new_unstable::<UnifiedIdeograph>(provider)
-            }
-            Uppercase::NAME | Uppercase::SHORT_NAME => {
-                Self::try_new_unstable::<Uppercase>(provider)
-            }
-            VariationSelector::NAME | VariationSelector::SHORT_NAME => {
-                Self::try_new_unstable::<VariationSelector>(provider)
-            }
-            WhiteSpace::NAME | WhiteSpace::SHORT_NAME => {
-                Self::try_new_unstable::<WhiteSpace>(provider)
-            }
-            XidContinue::NAME | XidContinue::SHORT_NAME => {
-                Self::try_new_unstable::<XidContinue>(provider)
-            }
-            XidStart::NAME | XidStart::SHORT_NAME => Self::try_new_unstable::<XidStart>(provider),
-            // Not an ECMA-262 property
-            _ => return None,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

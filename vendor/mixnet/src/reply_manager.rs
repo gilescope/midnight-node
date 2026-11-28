@@ -47,14 +47,14 @@ pub struct Config {
 }
 
 impl Default for Config {
-	fn default() -> Self {
-		Self {
-			log_target: "mixnet",
-			capacity: 400,
-			max_posts: 2,
-			cooldown: Duration::from_secs(10),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct Reply {
@@ -64,11 +64,11 @@ struct Reply {
 }
 
 impl Reply {
-	fn new(data: Vec<u8>) -> Self {
-		let mut message_id = [0; MESSAGE_ID_SIZE];
-		rand::thread_rng().fill_bytes(&mut message_id);
-		Self { message_id, data }
-	}
+	fn new(data: Vec<u8>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Context needed to reply to a request.
@@ -81,25 +81,25 @@ pub struct ReplyContext {
 
 impl ReplyContext {
 	/// Returns a reference to the request message ID.
-	pub fn message_id(&self) -> &MessageId {
-		&self.message_id
-	}
+	pub fn message_id(&self) -> &MessageId { unreachable!() 
 
-	fn post_reply<X>(&mut self, reply: &Reply, mixnet: &mut Mixnet<X>, config: &Config) {
-		for _ in 0..config.max_posts {
-			if let Err(err) = mixnet.post_reply(
-				&mut self.surbs,
-				self.session_index,
-				&reply.message_id,
-				reply.data.as_slice().into(),
-			) {
-				debug!(target: config.log_target,
-					"Failed to post reply to request with message ID {:x?}: {err}",
-					self.message_id);
-				break
-			}
-		}
-	}
+}
+
+	fn post_reply<X>(&mut self, reply: &Reply, mixnet: &mut Mixnet<X>, config: &Config) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 enum ReplyState {
@@ -117,20 +117,20 @@ pub struct ReplyManager {
 
 impl ReplyManager {
 	/// Create a new `ReplyManager` with the given configuration.
-	pub fn new(config: Config) -> Self {
-		let states = LinkedHashMap::with_capacity(
-			// Plus one because we only evict _after_ going over the limit
-			config.capacity.saturating_add(1),
-		);
-		Self { config, states }
-	}
+	pub fn new(config: Config) -> Self { unreachable!() 
 
-	fn maybe_evict(&mut self) {
-		if self.states.len() > self.config.capacity {
-			self.states.pop_front();
-			debug_assert_eq!(self.states.len(), self.config.capacity);
-		}
-	}
+
+
+
+
+}
+
+	fn maybe_evict(&mut self) { unreachable!() 
+
+
+
+
+}
 
 	/// Attempt to insert a request.
 	///
@@ -144,58 +144,58 @@ impl ReplyManager {
 		&mut self,
 		message: RequestMessage,
 		mixnet: &mut Mixnet<X>,
-	) -> Option<(ReplyContext, Vec<u8>)> {
-		let mut reply_context = ReplyContext {
-			session_index: message.session_index,
-			message_id: message.id,
-			surbs: message.surbs,
-		};
+	) -> Option<(ReplyContext, Vec<u8>)> { unreachable!() 
 
-		match self.states.entry(message.id) {
-			Entry::Occupied(mut entry) => {
-				match entry.get_mut() {
-					ReplyState::Pending => trace!(target: self.config.log_target,
-						"Ignoring repeat request with message ID {:x?}; currently handling", message.id),
-					ReplyState::Complete { reply, last_post } => {
-						let now = Instant::now();
-						let since_last = now.saturating_duration_since(*last_post);
-						if since_last < self.config.cooldown {
-							trace!(target: self.config.log_target,
-								"Ignoring repeat request with message ID {:x?}; posted a reply {:.1}s ago",
-								message.id, since_last.as_secs_f32());
-						} else {
-							*last_post = now;
-							reply_context.post_reply(reply, mixnet, &self.config);
-						}
-					},
-				}
-				None
-			},
-			Entry::Vacant(entry) => {
-				entry.insert(ReplyState::Pending);
-				self.maybe_evict();
-				Some((reply_context, message.data))
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Abandon a request. This should be called if you do not wish to reply at this time. If
 	/// [`insert`](Self::insert) is called again with a matching message (same ID), it will return
 	/// `Some`, and you will have another chance to handle the request.
-	pub fn abandon(&mut self, reply_context: ReplyContext) {
-		if let Entry::Occupied(entry) = self.states.entry(reply_context.message_id) {
-			match entry.get() {
-				ReplyState::Pending => {
-					entry.remove();
-				},
-				ReplyState::Complete { .. } => debug!(
-					target: self.config.log_target,
-					"Ignoring abandon of request with message ID {:x?}; already completed",
-					reply_context.message_id
-				),
-			}
-		}
-	}
+	pub fn abandon(&mut self, reply_context: ReplyContext) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Complete a request. This will post the reply and cache it for repeat requests.
 	pub fn complete<X>(
@@ -203,24 +203,24 @@ impl ReplyManager {
 		mut reply_context: ReplyContext,
 		data: Vec<u8>,
 		mixnet: &mut Mixnet<X>,
-	) {
-		let state = match self.states.entry(reply_context.message_id) {
-			Entry::Occupied(entry) => match entry.into_mut() {
-				state @ ReplyState::Pending => state,
-				ReplyState::Complete { .. } => {
-					debug!(target: self.config.log_target,
-						"Request with message ID {:x?} completed twice",
-						reply_context.message_id);
-					return
-				},
-			},
-			Entry::Vacant(entry) => entry.insert(ReplyState::Pending),
-		};
+	) { unreachable!() 
 
-		let reply = Reply::new(data);
-		reply_context.post_reply(&reply, mixnet, &self.config);
-		*state = ReplyState::Complete { reply, last_post: Instant::now() };
 
-		self.maybe_evict();
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -7,12 +7,12 @@ where
     R: Fn(T, T) -> T + Sync,
     ID: Fn() -> T + Sync,
     T: Send,
-{
-    let consumer = ReduceConsumer {
-        identity: &identity,
-        reduce_op: &reduce_op,
-    };
-    pi.drive_unindexed(consumer)
+{ unreachable!() 
+
+
+
+
+
 }
 
 struct ReduceConsumer<'r, R, ID> {
@@ -23,9 +23,9 @@ struct ReduceConsumer<'r, R, ID> {
 impl<'r, R, ID> Copy for ReduceConsumer<'r, R, ID> {}
 
 impl<'r, R, ID> Clone for ReduceConsumer<'r, R, ID> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> Consumer<T> for ReduceConsumer<'r, R, ID>
@@ -38,20 +38,20 @@ where
     type Reducer = Self;
     type Result = T;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self) {
-        (self, self, self)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        ReduceFolder {
-            reduce_op: self.reduce_op,
-            item: (self.identity)(),
-        }
-    }
+}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> UnindexedConsumer<T> for ReduceConsumer<'r, R, ID>
@@ -60,22 +60,22 @@ where
     ID: Fn() -> T + Sync,
     T: Send,
 {
-    fn split_off_left(&self) -> Self {
-        *self
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        *self
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl<'r, R, ID, T> Reducer<T> for ReduceConsumer<'r, R, ID>
 where
     R: Fn(T, T) -> T + Sync,
 {
-    fn reduce(self, left: T, right: T) -> T {
-        (self.reduce_op)(left, right)
-    }
+    fn reduce(self, left: T, right: T) -> T { unreachable!() 
+
+}
 }
 
 struct ReduceFolder<'r, R, T> {
@@ -89,28 +89,28 @@ where
 {
     type Result = T;
 
-    fn consume(self, item: T) -> Self {
-        ReduceFolder {
-            reduce_op: self.reduce_op,
-            item: (self.reduce_op)(self.item, item),
-        }
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        ReduceFolder {
-            reduce_op: self.reduce_op,
-            item: iter.into_iter().fold(self.item, self.reduce_op),
-        }
-    }
+    { unreachable!() 
 
-    fn complete(self) -> T {
-        self.item
-    }
 
-    fn full(&self) -> bool {
-        false
-    }
+
+
+}
+
+    fn complete(self) -> T { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

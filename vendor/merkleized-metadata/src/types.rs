@@ -54,13 +54,13 @@ pub enum TypeRef {
 }
 
 impl TypeRef {
-	pub fn id(&self) -> Option<u32> {
-		if let Self::ById(id) = self {
-			Some(id.0)
-		} else {
-			None
-		}
-	}
+	pub fn id(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The hash type.
@@ -137,9 +137,9 @@ pub struct Type {
 
 impl Type {
 	/// Returns the hash of this type.
-	pub fn hash(&self) -> Hash {
-		blake3::hash(&self.encode()).into()
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+}
 }
 
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Debug, Encode)]

@@ -197,9 +197,9 @@ pub trait Tuple<I, O, E> {
 impl<Input, Output, Error: ParseError<Input>, F: Parser<Input, Output, Error>>
   Tuple<Input, (Output,), Error> for (F,)
 {
-  fn parse(&mut self, input: Input) -> IResult<Input, (Output,), Error> {
-    self.0.parse(input).map(|(i, o)| (i, (o,)))
-  }
+  fn parse(&mut self, input: Input) -> IResult<Input, (Output,), Error> { unreachable!() 
+
+}
 }
 
 macro_rules! tuple_trait(
@@ -256,9 +256,9 @@ tuple_trait!(FnA A, FnB B, FnC C, FnD D, FnE E, FnF F, FnG G, FnH H, FnI I, FnJ 
 // This can come up in macros which accept a variable number of arguments.
 // Literally, `()` is an empty tuple, so it should simply parse nothing.
 impl<I, E: ParseError<I>> Tuple<I, (), E> for () {
-  fn parse(&mut self, input: I) -> IResult<I, (), E> {
-    Ok((input, ()))
-  }
+  fn parse(&mut self, input: I) -> IResult<I, (), E> { unreachable!() 
+
+}
 }
 
 ///Applies a tuple of parsers one by one and returns their results as a tuple.

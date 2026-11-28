@@ -88,11 +88,11 @@ where
     type Output = OMatrix<T, R, C>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        let mut res = self.into_owned();
-        res.neg_mut();
-        res
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, S> Neg for &'a Matrix<T, R, C, S>
@@ -104,9 +104,9 @@ where
     type Output = OMatrix<T, R, C>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        -self.clone_owned()
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> Matrix<T, R, C, S>
@@ -371,9 +371,9 @@ where
     T: Scalar + ClosedAddAssign + Zero,
     DefaultAllocator: Allocator<R, C>,
 {
-    fn sum<I: Iterator<Item = OMatrix<T, R, C>>>(iter: I) -> OMatrix<T, R, C> {
-        iter.fold(Matrix::zero(), |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = OMatrix<T, R, C>>>(iter: I) -> OMatrix<T, R, C> { unreachable!() 
+
+}
 }
 
 impl<T, C: Dim> iter::Sum for OMatrix<T, Dyn, C>
@@ -397,13 +397,13 @@ where
     /// # use nalgebra::DMatrix;
     /// iter::empty::<DMatrix<f64>>().sum::<DMatrix<f64>>(); // panics!
     /// ```
-    fn sum<I: Iterator<Item = OMatrix<T, Dyn, C>>>(mut iter: I) -> OMatrix<T, Dyn, C> {
-        if let Some(first) = iter.next() {
-            iter.fold(first, |acc, x| acc + x)
-        } else {
-            panic!("Cannot compute `sum` of empty iterator.")
-        }
-    }
+    fn sum<I: Iterator<Item = OMatrix<T, Dyn, C>>>(mut iter: I) -> OMatrix<T, Dyn, C> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T, R: DimName, C: DimName> iter::Sum<&'a OMatrix<T, R, C>> for OMatrix<T, R, C>
@@ -411,9 +411,9 @@ where
     T: Scalar + ClosedAddAssign + Zero,
     DefaultAllocator: Allocator<R, C>,
 {
-    fn sum<I: Iterator<Item = &'a OMatrix<T, R, C>>>(iter: I) -> OMatrix<T, R, C> {
-        iter.fold(Matrix::zero(), |acc, x| acc + x)
-    }
+    fn sum<I: Iterator<Item = &'a OMatrix<T, R, C>>>(iter: I) -> OMatrix<T, R, C> { unreachable!() 
+
+}
 }
 
 impl<'a, T, C: Dim> iter::Sum<&'a OMatrix<T, Dyn, C>> for OMatrix<T, Dyn, C>
@@ -437,13 +437,13 @@ where
     /// # use nalgebra::DMatrix;
     /// iter::empty::<&DMatrix<f64>>().sum::<DMatrix<f64>>(); // panics!
     /// ```
-    fn sum<I: Iterator<Item = &'a OMatrix<T, Dyn, C>>>(mut iter: I) -> OMatrix<T, Dyn, C> {
-        if let Some(first) = iter.next() {
-            iter.fold(first.clone(), |acc, x| acc + x)
-        } else {
-            panic!("Cannot compute `sum` of empty iterator.")
-        }
-    }
+    fn sum<I: Iterator<Item = &'a OMatrix<T, Dyn, C>>>(mut iter: I) -> OMatrix<T, Dyn, C> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /*
@@ -584,9 +584,9 @@ where
     type Output = OMatrix<T, R1, C2>;
 
     #[inline]
-    fn mul(self, rhs: Matrix<T, R2, C2, SB>) -> Self::Output {
-        self * &rhs
-    }
+    fn mul(self, rhs: Matrix<T, R2, C2, SB>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'b, T, R1: Dim, C1: Dim, R2: Dim, C2: Dim, SA, SB> Mul<&'b Matrix<T, R2, C2, SB>>
@@ -601,9 +601,9 @@ where
     type Output = OMatrix<T, R1, C2>;
 
     #[inline]
-    fn mul(self, rhs: &'b Matrix<T, R2, C2, SB>) -> Self::Output {
-        &self * rhs
-    }
+    fn mul(self, rhs: &'b Matrix<T, R2, C2, SB>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T, R1: Dim, C1: Dim, R2: Dim, C2: Dim, SA, SB> Mul<Matrix<T, R2, C2, SB>>
@@ -638,9 +638,9 @@ where
     DefaultAllocator: Allocator<R1, C1, Buffer<T> = SA>,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: Matrix<T, R2, C1, SB>) {
-        *self = &*self * rhs
-    }
+    fn mul_assign(&mut self, rhs: Matrix<T, R2, C1, SB>) { unreachable!() 
+
+}
 }
 
 impl<'b, T, R1, C1, R2, SA, SB> MulAssign<&'b Matrix<T, R2, C1, SB>> for Matrix<T, R1, C1, SA>
@@ -656,9 +656,9 @@ where
     DefaultAllocator: Allocator<R1, C1, Buffer<T> = SA>,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &'b Matrix<T, R2, C1, SB>) {
-        *self = &*self * rhs
-    }
+    fn mul_assign(&mut self, rhs: &'b Matrix<T, R2, C1, SB>) { unreachable!() 
+
+}
 }
 
 /// # Special multiplications.
@@ -691,12 +691,12 @@ where
         SB: Storage<T, R2, C2>,
         DefaultAllocator: Allocator<C1, C2>,
         ShapeConstraint: SameNumberOfRows<R1, R2>,
-    {
-        let mut res = Matrix::uninit(self.shape_generic().1, rhs.shape_generic().1);
-        self.xx_mul_to_uninit(Uninit, rhs, &mut res, |a, b| a.dotc(b));
-        // SAFETY: this is OK because the result is now initialized.
-        unsafe { res.assume_init() }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline(always)]
     fn xx_mul_to_uninit<Status, R2: Dim, C2: Dim, SB, R3: Dim, C3: Dim, SC>(
@@ -757,9 +757,9 @@ where
         SB: Storage<T, R2, C2>,
         SC: StorageMut<T, R3, C3>,
         ShapeConstraint: SameNumberOfRows<R1, R2> + DimEq<C1, R3> + DimEq<C2, C3>,
-    {
-        self.xx_mul_to_uninit(Init, rhs, out, |a, b| a.dot(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Equivalent to `self.adjoint() * rhs` but stores the result into `out` to avoid
     /// allocations.
@@ -773,9 +773,9 @@ where
         SB: Storage<T, R2, C2>,
         SC: StorageMut<T, R3, C3>,
         ShapeConstraint: SameNumberOfRows<R1, R2> + DimEq<C1, R3> + DimEq<C2, C3>,
-    {
-        self.xx_mul_to_uninit(Init, rhs, out, |a, b| a.dotc(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Equivalent to `self * rhs` but stores the result into `out` to avoid allocations.
     #[inline]
@@ -806,33 +806,33 @@ where
         C1: DimMul<C2>,
         SB: Storage<T, R2, C2>,
         DefaultAllocator: Allocator<DimProd<R1, R2>, DimProd<C1, C2>>,
-    {
-        let (nrows1, ncols1) = self.shape_generic();
-        let (nrows2, ncols2) = rhs.shape_generic();
+    { unreachable!() 
 
-        let mut res = Matrix::uninit(nrows1.mul(nrows2), ncols1.mul(ncols2));
-        let mut data_res = res.data.ptr_mut();
 
-        unsafe {
-            for j1 in 0..ncols1.value() {
-                for j2 in 0..ncols2.value() {
-                    for i1 in 0..nrows1.value() {
-                        let coeff = self.get_unchecked((i1, j1)).clone();
 
-                        for i2 in 0..nrows2.value() {
-                            *data_res = MaybeUninit::new(
-                                coeff.clone() * rhs.get_unchecked((i2, j2)).clone(),
-                            );
-                            data_res = data_res.offset(1);
-                        }
-                    }
-                }
-            }
 
-            // SAFETY: the result matrix has been initialized by the loop above.
-            res.assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, D: DimName> iter::Product for OMatrix<T, D, D>
@@ -840,9 +840,9 @@ where
     T: Scalar + Zero + One + ClosedMulAssign + ClosedAddAssign,
     DefaultAllocator: Allocator<D, D>,
 {
-    fn product<I: Iterator<Item = OMatrix<T, D, D>>>(iter: I) -> OMatrix<T, D, D> {
-        iter.fold(Matrix::one(), |acc, x| acc * x)
-    }
+    fn product<I: Iterator<Item = OMatrix<T, D, D>>>(iter: I) -> OMatrix<T, D, D> { unreachable!() 
+
+}
 }
 
 impl<'a, T, D: DimName> iter::Product<&'a OMatrix<T, D, D>> for OMatrix<T, D, D>
@@ -850,7 +850,7 @@ where
     T: Scalar + Zero + One + ClosedMulAssign + ClosedAddAssign,
     DefaultAllocator: Allocator<D, D>,
 {
-    fn product<I: Iterator<Item = &'a OMatrix<T, D, D>>>(iter: I) -> OMatrix<T, D, D> {
-        iter.fold(Matrix::one(), |acc, x| acc * x)
-    }
+    fn product<I: Iterator<Item = &'a OMatrix<T, D, D>>>(iter: I) -> OMatrix<T, D, D> { unreachable!() 
+
+}
 }

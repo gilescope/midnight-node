@@ -200,71 +200,71 @@ pub trait DB: Default + Sync + Send + Debug + DummyArbitrary + 'static {
     ) -> std::vec::Vec<(ArenaHash<Self::Hasher>, OnDiskObject<Self::Hasher>)>
     where
         C: Fn(&ArenaHash<Self::Hasher>) -> Option<OnDiskObject<Self::Hasher>>,
-    {
-        // The key-value pairs to return.
-        let mut kvs = vec![];
-        // The keys that we've already checked for cache membership. We check
-        // for membership here to avoid processing duplicates.
-        let mut visited = HashSet::new();
-        let mut current_depth = 0;
-        // The to-be-processed keys at the current depth.
-        let mut current_keys = vec![key.clone()];
-        while !current_keys.is_empty()
-            && max_depth.is_none_or(|max_depth| current_depth <= max_depth)
-        {
-            // The unvisited keys at the next depth.
-            let mut next_keys = vec![];
-            // The `current_keys` that aren't already in `kvs` or the cache, in
-            // the order bfs observed them, with duplicates eliminated.
-            let mut unknown_keys = vec![];
+    { unreachable!() 
 
-            // Attempt to get keys from `cache_get` if not already in `nodes`,
-            // collecting misses into `unknown_keys`.
-            for k in current_keys {
-                if !visited.contains(&k) {
-                    visited.insert(k.clone());
-                    match cache_get(&k) {
-                        Some(node) => {
-                            if !truncate {
-                                next_keys
-                                    .extend(node.children.iter().flat_map(ArenaKey::refs).cloned());
-                            }
-                        }
-                        _ => {
-                            unknown_keys.push(k);
-                        }
-                    }
-                }
-            }
 
-            // For remaining, unknown keys, try to batch get them from db, being
-            // careful not to end up with more than `max_count` results.
-            if let Some(max_count) = max_count {
-                // This is a no-op if `unknown_keys.len() + kvs.len() <= max_count`.
-                unknown_keys.truncate(max_count - kvs.len());
-            }
-            for (k, v) in self.batch_get_nodes(unknown_keys.into_iter()) {
-                match v {
-                    Some(node) => {
-                        next_keys.extend(node.children.iter().flat_map(ArenaKey::refs).cloned());
-                        kvs.push((k, node));
-                    }
-                    None => {
-                        // We allow the root key to not be found, but not any
-                        // descendant keys.
-                        if current_depth > 0 {
-                            panic!("child key {k:?} must be in memory or db");
-                        }
-                    }
-                }
-            }
 
-            // Prepare next iteration.
-            current_depth += 1;
-            current_keys = next_keys;
-        }
-        kvs
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the number of times the node with key `key` has been marked as a GC
     /// root. Returns 0 if the node is not a GC root.
@@ -308,15 +308,15 @@ pub trait DB: Default + Sync + Send + Debug + DummyArbitrary + 'static {
 pub fn dubious_batch_update<D: DB, I>(db: &mut D, iter: I)
 where
     I: Iterator<Item = (ArenaHash<D::Hasher>, Update<D::Hasher>)>,
-{
-    use Update::*;
-    for (k, v) in iter {
-        match v {
-            InsertNode(value) => db.insert_node(k, value),
-            DeleteNode => db.delete_node(&k),
-            SetRootCount(count) => db.set_root_count(k, count),
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// A dubious default implementation of `DB::batch_get_nodes`.
@@ -330,8 +330,8 @@ pub fn dubious_batch_get_nodes<D: DB, I>(
 ) -> Vec<(ArenaHash<D::Hasher>, Option<OnDiskObject<D::Hasher>>)>
 where
     I: Iterator<Item = ArenaHash<D::Hasher>>,
-{
-    keys.map(|k| (k.clone(), db.get_node(&k))).collect()
+{ unreachable!() 
+
 }
 
 #[derive(Clone, Debug)]
@@ -411,52 +411,52 @@ impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
     }
 
     #[cfg(not(feature = "layout-v2"))]
-    fn get_unreachable_keys(&self) -> std::vec::Vec<ArenaHash<Self::Hasher>> {
-        let nodes_guard = self.lock_nodes();
-        let roots_guard = self.lock_roots();
-        let mut unreachable = vec![];
-        for (key, node) in nodes_guard.iter() {
-            if node.ref_count == 0 && !roots_guard.contains_key(key) {
-                unreachable.push(key.clone());
-            }
-        }
-        unreachable
-    }
+    fn get_unreachable_keys(&self) -> std::vec::Vec<ArenaHash<Self::Hasher>> { unreachable!() 
 
-    fn insert_node(&mut self, key: ArenaHash<H>, object: OnDiskObject<H>) {
-        self.lock_nodes().insert(key, object);
-    }
 
-    fn delete_node(&mut self, key: &ArenaHash<H>) {
-        self.lock_nodes().remove(key);
-    }
+
+
+
+
+
+
+
+}
+
+    fn insert_node(&mut self, key: ArenaHash<H>, object: OnDiskObject<H>) { unreachable!() 
+
+}
+
+    fn delete_node(&mut self, key: &ArenaHash<H>) { unreachable!() 
+
+}
 
     fn get_root_count(&self, key: &ArenaHash<Self::Hasher>) -> u32 {
         self.lock_roots().get(key).cloned().unwrap_or(0)
     }
 
-    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) {
-        if count > 0 {
-            self.lock_roots().insert(key, count);
-        } else {
-            self.lock_roots().remove(&key);
-        }
-    }
+    fn set_root_count(&mut self, key: ArenaHash<Self::Hasher>, count: u32) { unreachable!() 
+
+
+
+
+
+}
 
     fn get_roots(&self) -> HashMap<ArenaHash<Self::Hasher>, u32> {
         self.lock_roots().clone()
     }
 
-    fn size(&self) -> usize {
-        self.lock_nodes().len()
-    }
+    fn size(&self) -> usize { unreachable!() 
+
+}
 
     fn batch_update<I>(&mut self, iter: I)
     where
         I: Iterator<Item = (ArenaHash<Self::Hasher>, Update<Self::Hasher>)>,
-    {
-        dubious_batch_update(self, iter);
-    }
+    { unreachable!() 
+
+}
 
     fn batch_get_nodes<I>(
         &self,
@@ -464,9 +464,9 @@ impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
     ) -> Vec<(ArenaHash<Self::Hasher>, Option<OnDiskObject<Self::Hasher>>)>
     where
         I: Iterator<Item = ArenaHash<Self::Hasher>>,
-    {
-        dubious_batch_get_nodes(self, keys)
-    }
+    { unreachable!() 
+
+}
 
     #[cfg(feature = "gc-v1")]
     fn scan(
@@ -476,20 +476,20 @@ impl<H: WellBehavedHasher> DB for InMemoryDB<H> {
     ) -> (
         Vec<(ArenaHash<Self::Hasher>, OnDiskObject<Self::Hasher>)>,
         Option<Self::ScanResumeHandle>,
-    ) {
-        let start = match resume_from {
-            Some(handle) => std::ops::Bound::Excluded(handle),
-            None => std::ops::Bound::Unbounded,
-        };
-        let batch = self
-            .lock_nodes()
-            .range((start, std::ops::Bound::Unbounded))
-            .take(batch_size)
-            .map(|(k, v)| (k.clone(), v.clone()))
-            .collect::<Vec<_>>();
-        let handle = batch.last().map(|(k, _)| k.clone());
-        (batch, handle)
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: WellBehavedHasher> Default for InMemoryDB<H> {

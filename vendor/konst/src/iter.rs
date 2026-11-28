@@ -553,9 +553,9 @@ pub enum __ConstIntoIterKindWitness<Kind> {
 impl<Kind> Copy for __ConstIntoIterKindWitness<Kind> {}
 
 impl<Kind> Clone for __ConstIntoIterKindWitness<Kind> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 impl<Kind> __ConstIntoIterKindWitness<Kind> {
     const fn to_coercion_witness<T>(self) -> __CoercionWitness<T>

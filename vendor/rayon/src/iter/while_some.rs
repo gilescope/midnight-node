@@ -16,9 +16,9 @@ pub struct WhileSome<I> {
 
 impl<I> WhileSome<I> {
     /// Creates a new `WhileSome` iterator.
-    pub(super) fn new(base: I) -> Self {
-        WhileSome { base }
-    }
+    pub(super) fn new(base: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, T> ParallelIterator for WhileSome<I>
@@ -31,14 +31,14 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let full = AtomicBool::new(false);
-        let consumer1 = WhileSomeConsumer {
-            base: consumer,
-            full: &full,
-        };
-        self.base.drive_unindexed(consumer1)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -58,28 +58,28 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            WhileSomeConsumer { base: left, ..self },
-            WhileSomeConsumer {
-                base: right,
-                ..self
-            },
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        WhileSomeFolder {
-            base: self.base.into_folder(),
-            full: self.full,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.full.load(Ordering::Relaxed) || self.base.full()
-    }
+
+
+
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'f, T, C> UnindexedConsumer<Option<T>> for WhileSomeConsumer<'f, C>
@@ -87,16 +87,16 @@ where
     C: UnindexedConsumer<T>,
     T: Send,
 {
-    fn split_off_left(&self) -> Self {
-        WhileSomeConsumer {
-            base: self.base.split_off_left(),
-            ..*self
-        }
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct WhileSomeFolder<'f, C> {
@@ -110,41 +110,41 @@ where
 {
     type Result = C::Result;
 
-    fn consume(mut self, item: Option<T>) -> Self {
-        match item {
-            Some(item) => self.base = self.base.consume(item),
-            None => self.full.store(true, Ordering::Relaxed),
-        }
-        self
-    }
+    fn consume(mut self, item: Option<T>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = Option<T>>,
-    {
-        fn some<T>(full: &AtomicBool) -> impl Fn(&Option<T>) -> bool + '_ {
-            move |x| match *x {
-                Some(_) => !full.load(Ordering::Relaxed),
-                None => {
-                    full.store(true, Ordering::Relaxed);
-                    false
-                }
-            }
-        }
+    { unreachable!() 
 
-        self.base = self.base.consume_iter(
-            iter.into_iter()
-                .take_while(some(self.full))
-                .map(Option::unwrap),
-        );
-        self
-    }
 
-    fn complete(self) -> C::Result {
-        self.base.complete()
-    }
 
-    fn full(&self) -> bool {
-        self.full.load(Ordering::Relaxed) || self.base.full()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> C::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

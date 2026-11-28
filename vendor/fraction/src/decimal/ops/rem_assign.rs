@@ -10,18 +10,18 @@ where
     P: Copy + GenericInteger + Into<usize>,
     O: Into<Self>,
 {
-    fn rem_assign(&mut self, other: O) {
-        let other: Self = other.into();
+    fn rem_assign(&mut self, other: O) { unreachable!() 
 
-        match *self {
-            GenericDecimal(ref mut sf, ref mut sp) => match other {
-                GenericDecimal(of, op) => {
-                    RemAssign::rem_assign(sf, of);
-                    *sp = cmp::max(*sp, op);
-                }
-            },
-        };
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> RemAssign<&'a Self> for GenericDecimal<T, P>
@@ -29,16 +29,16 @@ where
     T: Clone + GenericInteger,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn rem_assign(&mut self, other: &'a Self) {
-        match *self {
-            GenericDecimal(ref mut sf, ref mut sp) => match other {
-                GenericDecimal(of, op) => {
-                    RemAssign::rem_assign(sf, of);
-                    *sp = cmp::max(*sp, *op);
-                }
-            },
-        };
-    }
+    fn rem_assign(&mut self, other: &'a Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

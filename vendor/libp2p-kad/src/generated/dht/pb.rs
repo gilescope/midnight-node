@@ -188,17 +188,17 @@ impl From<i32> for MessageType {
 }
 
 impl<'a> From<&'a str> for MessageType {
-    fn from(s: &'a str) -> Self {
-        match s {
-            "PUT_VALUE" => MessageType::PUT_VALUE,
-            "GET_VALUE" => MessageType::GET_VALUE,
-            "ADD_PROVIDER" => MessageType::ADD_PROVIDER,
-            "GET_PROVIDERS" => MessageType::GET_PROVIDERS,
-            "FIND_NODE" => MessageType::FIND_NODE,
-            "PING" => MessageType::PING,
-            _ => Self::default(),
-        }
-    }
+    fn from(s: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
@@ -228,15 +228,15 @@ impl From<i32> for ConnectionType {
 }
 
 impl<'a> From<&'a str> for ConnectionType {
-    fn from(s: &'a str) -> Self {
-        match s {
-            "NOT_CONNECTED" => ConnectionType::NOT_CONNECTED,
-            "CONNECTED" => ConnectionType::CONNECTED,
-            "CAN_CONNECT" => ConnectionType::CAN_CONNECT,
-            "CANNOT_CONNECT" => ConnectionType::CANNOT_CONNECT,
-            _ => Self::default(),
-        }
-    }
+    fn from(s: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 }

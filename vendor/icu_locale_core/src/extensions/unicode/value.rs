@@ -57,33 +57,33 @@ impl Value {
     /// up to two (non-`true`) subtags, and will return an error for
     /// longer strings.
     #[inline]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut v = ShortBoxSlice::new();
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        if !code_units.is_empty() {
-            for chunk in SubtagIterator::new(code_units) {
-                let subtag = Subtag::try_from_utf8(chunk)?;
-                if subtag != TRUE_VALUE {
-                    #[cfg(feature = "alloc")]
-                    v.push(subtag);
-                    #[cfg(not(feature = "alloc"))]
-                    if v.is_empty() {
-                        v = ShortBoxSlice::new_single(subtag);
-                    } else if let &[prev] = &*v {
-                        v = ShortBoxSlice::new_double(prev, subtag);
-                    } else {
-                        return Err(ParseError::InvalidSubtag);
-                    }
-                }
-            }
-        }
-        Ok(Self(v))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to a single [`Subtag`] if the [`Value`] contains exactly one
     /// subtag, or `None` otherwise.
@@ -119,14 +119,14 @@ impl Value {
     /// assert!(value1.into_single_subtag().is_some());
     /// assert!(value2.into_single_subtag().is_none());
     /// ```
-    pub fn into_single_subtag(self) -> Option<Subtag> {
-        self.0.into_single()
-    }
+    pub fn into_single_subtag(self) -> Option<Subtag> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn as_subtags_slice(&self) -> &[Subtag] {
-        &self.0
-    }
+    pub fn as_subtags_slice(&self) -> &[Subtag] { unreachable!() 
+
+}
 
     /// Appends a subtag to the back of a [`Value`].
     ///
@@ -145,11 +145,11 @@ impl Value {
     /// assert_eq!(v, "foo-bar");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn push_subtag(&mut self, subtag: Subtag) {
-        if subtag != TRUE_VALUE {
-            self.0.push(subtag);
-        }
-    }
+    pub fn push_subtag(&mut self, subtag: Subtag) { unreachable!() 
+
+
+
+}
 
     /// Returns the number of subtags in the [`Value`].
     ///
@@ -163,9 +163,9 @@ impl Value {
     /// v.push_subtag(subtag!("foo"));
     /// assert_eq!(v.subtag_count(), 1);
     /// ```
-    pub fn subtag_count(&self) -> usize {
-        self.0.len()
-    }
+    pub fn subtag_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Creates an empty [`Value`], which corresponds to a "true" value.
     ///
@@ -190,9 +190,9 @@ impl Value {
     /// let mut v = Value::default();
     /// assert!(v.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Removes and returns the subtag at position `index` within the value,
     /// shifting all subtags after it to the left.
@@ -209,14 +209,14 @@ impl Value {
     /// assert_eq!(v.remove_subtag(1), Some(subtag!("bar")));
     /// assert_eq!(v, "foo-baz");
     /// ```
-    pub fn remove_subtag(&mut self, idx: usize) -> Option<Subtag> {
-        if self.0.len() < idx {
-            None
-        } else {
-            let item = self.0.remove(idx);
-            Some(item)
-        }
-    }
+    pub fn remove_subtag(&mut self, idx: usize) -> Option<Subtag> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns a reference to a subtag at index.
     ///
@@ -232,9 +232,9 @@ impl Value {
     /// assert_eq!(v.get_subtag(1), Some(&subtag!("bar")));
     /// assert_eq!(v.get_subtag(3), None);
     /// ```
-    pub fn get_subtag(&self, idx: usize) -> Option<&Subtag> {
-        self.0.get(idx)
-    }
+    pub fn get_subtag(&self, idx: usize) -> Option<&Subtag> { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub const fn from_subtag(subtag: Option<Subtag>) -> Self {
@@ -245,9 +245,9 @@ impl Value {
     }
 
     #[doc(hidden)]
-    pub fn from_two_subtags(f: Subtag, s: Subtag) -> Self {
-        Self(ShortBoxSlice::new_double(f, s))
-    }
+    pub fn from_two_subtags(f: Subtag, s: Subtag) -> Self { unreachable!() 
+
+}
 
     /// A constructor which takes a pre-sorted list of [`Value`] elements.
     ///
@@ -272,14 +272,14 @@ impl Value {
     /// for the caller to use [`binary_search`](slice::binary_search) instead of [`sort`](slice::sort)
     /// and [`dedup`](Vec::dedup()).
     #[cfg(feature = "alloc")]
-    pub fn from_vec_unchecked(input: Vec<Subtag>) -> Self {
-        Self(input.into())
-    }
+    pub fn from_vec_unchecked(input: Vec<Subtag>) -> Self { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Subtag>) -> Self {
-        Self(input)
-    }
+    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Subtag>) -> Self { unreachable!() 
+
+}
 
     pub(crate) const fn parse_subtag_from_utf8(t: &[u8]) -> Result<Option<Subtag>, ParseError> {
         match Subtag::try_from_utf8(t) {
@@ -292,9 +292,9 @@ impl Value {
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        self.0.iter().map(Subtag::as_str).try_for_each(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl IntoIterator for Value {
@@ -302,27 +302,27 @@ impl IntoIterator for Value {
 
     type IntoIter = ShortBoxSliceIntoIter<Subtag>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
 #[cfg(feature = "alloc")]
 impl FromIterator<Subtag> for Value {
-    fn from_iter<T: IntoIterator<Item = Subtag>>(iter: T) -> Self {
-        Self(ShortBoxSlice::from_iter(iter))
-    }
+    fn from_iter<T: IntoIterator<Item = Subtag>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
 #[cfg(feature = "alloc")]
 impl Extend<Subtag> for Value {
-    fn extend<T: IntoIterator<Item = Subtag>>(&mut self, iter: T) {
-        for i in iter {
-            self.0.push(i);
-        }
-    }
+    fn extend<T: IntoIterator<Item = Subtag>>(&mut self, iter: T) { unreachable!() 
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -331,15 +331,15 @@ impl FromStr for Value {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl PartialEq<&str> for Value {
-    fn eq(&self, other: &&str) -> bool {
-        writeable::cmp_utf8(self, other.as_bytes()).is_eq()
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl_writeable_for_subtag_list!(Value, "islamic", "civil");

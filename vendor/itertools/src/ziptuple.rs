@@ -39,8 +39,8 @@ pub struct Zip<T> {
 pub fn multizip<T, U>(t: U) -> Zip<T>
 where
     Zip<T>: From<U> + Iterator,
-{
-    Zip::from(t)
+{ unreachable!() 
+
 }
 
 macro_rules! impl_zip_iter {

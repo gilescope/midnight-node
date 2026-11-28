@@ -82,10 +82,10 @@ pub mod auth_client {
         where
             D: TryInto<tonic::transport::Endpoint>,
             D::Error: Into<StdError>,
-        {
-            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
-            Ok(Self::new(conn))
-        }
+        { unreachable!() 
+
+
+}
     }
     impl<T> AuthClient<T>
     where
@@ -94,14 +94,14 @@ pub mod auth_client {
         T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
         <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
     {
-        pub fn new(inner: T) -> Self {
-            let inner = tonic::client::Grpc::new(inner);
-            Self { inner }
-        }
-        pub fn with_origin(inner: T, origin: Uri) -> Self {
-            let inner = tonic::client::Grpc::with_origin(inner, origin);
-            Self { inner }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+
+}
+        pub fn with_origin(inner: T, origin: Uri) -> Self { unreachable!() 
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
@@ -118,138 +118,138 @@ pub mod auth_client {
             <T as tonic::codegen::Service<
                 http::Request<tonic::body::Body>,
             >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
-        {
-            AuthClient::new(InterceptedService::new(inner, interceptor))
-        }
+        { unreachable!() 
+
+}
         /// Compress requests with the given encoding.
         ///
         /// This requires the server to support it otherwise it might respond with an
         /// error.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.send_compressed(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Enable decompressing responses.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.accept_compressed(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_decoding_message_size(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_encoding_message_size(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         pub async fn credentials(
             &mut self,
             request: impl tonic::IntoRequest<super::CredentialsRequest>,
         ) -> std::result::Result<
             tonic::Response<super::CredentialsResponse>,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.Auth/Credentials",
-            );
-            let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.Auth", "Credentials"));
-            self.inner.unary(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         pub async fn fetch_token(
             &mut self,
             request: impl tonic::IntoRequest<super::FetchTokenRequest>,
         ) -> std::result::Result<
             tonic::Response<super::FetchTokenResponse>,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.Auth/FetchToken",
-            );
-            let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.Auth", "FetchToken"));
-            self.inner.unary(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         pub async fn get_token_authority(
             &mut self,
             request: impl tonic::IntoRequest<super::GetTokenAuthorityRequest>,
         ) -> std::result::Result<
             tonic::Response<super::GetTokenAuthorityResponse>,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.Auth/GetTokenAuthority",
-            );
-            let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.Auth", "GetTokenAuthority"));
-            self.inner.unary(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         pub async fn verify_token_authority(
             &mut self,
             request: impl tonic::IntoRequest<super::VerifyTokenAuthorityRequest>,
         ) -> std::result::Result<
             tonic::Response<super::VerifyTokenAuthorityResponse>,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.Auth/VerifyTokenAuthority",
-            );
-            let mut req = request.into_request();
-            req.extensions_mut()
-                .insert(
-                    GrpcMethod::new("moby.filesync.v1.Auth", "VerifyTokenAuthority"),
-                );
-            self.inner.unary(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 /// Generated server implementations.
@@ -303,55 +303,55 @@ pub mod auth_server {
         max_encoding_message_size: Option<usize>,
     }
     impl<T> AuthServer<T> {
-        pub fn new(inner: T) -> Self {
-            Self::from_arc(Arc::new(inner))
-        }
-        pub fn from_arc(inner: Arc<T>) -> Self {
-            Self {
-                inner,
-                accept_compression_encodings: Default::default(),
-                send_compression_encodings: Default::default(),
-                max_decoding_message_size: None,
-                max_encoding_message_size: None,
-            }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+}
+        pub fn from_arc(inner: Arc<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
         ) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
-        {
-            InterceptedService::new(Self::new(inner), interceptor)
-        }
+        { unreachable!() 
+
+}
         /// Enable decompressing requests with the given encoding.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.accept_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Compress responses with the given encoding, if the client supports it.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.send_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.max_decoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.max_encoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
     }
     impl<T, B> tonic::codegen::Service<http::Request<B>> for AuthServer<T>
     where
@@ -365,220 +365,220 @@ pub mod auth_server {
         fn poll_ready(
             &mut self,
             _cx: &mut Context<'_>,
-        ) -> Poll<std::result::Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
-        fn call(&mut self, req: http::Request<B>) -> Self::Future {
-            match req.uri().path() {
-                "/moby.filesync.v1.Auth/Credentials" => {
-                    #[allow(non_camel_case_types)]
-                    struct CredentialsSvc<T: Auth>(pub Arc<T>);
-                    impl<T: Auth> tonic::server::UnaryService<super::CredentialsRequest>
-                    for CredentialsSvc<T> {
-                        type Response = super::CredentialsResponse;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<super::CredentialsRequest>,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as Auth>::credentials(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = CredentialsSvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.unary(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                "/moby.filesync.v1.Auth/FetchToken" => {
-                    #[allow(non_camel_case_types)]
-                    struct FetchTokenSvc<T: Auth>(pub Arc<T>);
-                    impl<T: Auth> tonic::server::UnaryService<super::FetchTokenRequest>
-                    for FetchTokenSvc<T> {
-                        type Response = super::FetchTokenResponse;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<super::FetchTokenRequest>,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as Auth>::fetch_token(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = FetchTokenSvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.unary(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                "/moby.filesync.v1.Auth/GetTokenAuthority" => {
-                    #[allow(non_camel_case_types)]
-                    struct GetTokenAuthoritySvc<T: Auth>(pub Arc<T>);
-                    impl<
-                        T: Auth,
-                    > tonic::server::UnaryService<super::GetTokenAuthorityRequest>
-                    for GetTokenAuthoritySvc<T> {
-                        type Response = super::GetTokenAuthorityResponse;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<super::GetTokenAuthorityRequest>,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as Auth>::get_token_authority(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = GetTokenAuthoritySvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.unary(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                "/moby.filesync.v1.Auth/VerifyTokenAuthority" => {
-                    #[allow(non_camel_case_types)]
-                    struct VerifyTokenAuthoritySvc<T: Auth>(pub Arc<T>);
-                    impl<
-                        T: Auth,
-                    > tonic::server::UnaryService<super::VerifyTokenAuthorityRequest>
-                    for VerifyTokenAuthoritySvc<T> {
-                        type Response = super::VerifyTokenAuthorityResponse;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<super::VerifyTokenAuthorityRequest>,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as Auth>::verify_token_authority(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = VerifyTokenAuthoritySvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.unary(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                _ => {
-                    Box::pin(async move {
-                        let mut response = http::Response::new(
-                            tonic::body::Body::default(),
-                        );
-                        let headers = response.headers_mut();
-                        headers
-                            .insert(
-                                tonic::Status::GRPC_STATUS,
-                                (tonic::Code::Unimplemented as i32).into(),
-                            );
-                        headers
-                            .insert(
-                                http::header::CONTENT_TYPE,
-                                tonic::metadata::GRPC_CONTENT_TYPE,
-                            );
-                        Ok(response)
-                    })
-                }
-            }
-        }
+        ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
+
+}
+        fn call(&mut self, req: http::Request<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
     impl<T> Clone for AuthServer<T> {
-        fn clone(&self) -> Self {
-            let inner = self.inner.clone();
-            Self {
-                inner,
-                accept_compression_encodings: self.accept_compression_encodings,
-                send_compression_encodings: self.send_compression_encodings,
-                max_decoding_message_size: self.max_decoding_message_size,
-                max_encoding_message_size: self.max_encoding_message_size,
-            }
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
     /// Generated gRPC service name
     pub const SERVICE_NAME: &str = "moby.filesync.v1.Auth";
@@ -614,10 +614,10 @@ pub mod file_sync_client {
         where
             D: TryInto<tonic::transport::Endpoint>,
             D::Error: Into<StdError>,
-        {
-            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
-            Ok(Self::new(conn))
-        }
+        { unreachable!() 
+
+
+}
     }
     impl<T> FileSyncClient<T>
     where
@@ -626,14 +626,14 @@ pub mod file_sync_client {
         T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
         <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
     {
-        pub fn new(inner: T) -> Self {
-            let inner = tonic::client::Grpc::new(inner);
-            Self { inner }
-        }
-        pub fn with_origin(inner: T, origin: Uri) -> Self {
-            let inner = tonic::client::Grpc::with_origin(inner, origin);
-            Self { inner }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+
+}
+        pub fn with_origin(inner: T, origin: Uri) -> Self { unreachable!() 
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
@@ -650,40 +650,40 @@ pub mod file_sync_client {
             <T as tonic::codegen::Service<
                 http::Request<tonic::body::Body>,
             >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
-        {
-            FileSyncClient::new(InterceptedService::new(inner, interceptor))
-        }
+        { unreachable!() 
+
+}
         /// Compress requests with the given encoding.
         ///
         /// This requires the server to support it otherwise it might respond with an
         /// error.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.send_compressed(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Enable decompressing responses.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.accept_compressed(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_decoding_message_size(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_encoding_message_size(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         pub async fn diff_copy(
             &mut self,
             request: impl tonic::IntoStreamingRequest<
@@ -696,24 +696,24 @@ pub mod file_sync_client {
                 >,
             >,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.FileSync/DiffCopy",
-            );
-            let mut req = request.into_streaming_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.FileSync", "DiffCopy"));
-            self.inner.streaming(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         pub async fn tar_stream(
             &mut self,
             request: impl tonic::IntoStreamingRequest<
@@ -726,24 +726,24 @@ pub mod file_sync_client {
                 >,
             >,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.FileSync/TarStream",
-            );
-            let mut req = request.into_streaming_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.FileSync", "TarStream"));
-            self.inner.streaming(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 /// Generated server implementations.
@@ -800,55 +800,55 @@ pub mod file_sync_server {
         max_encoding_message_size: Option<usize>,
     }
     impl<T> FileSyncServer<T> {
-        pub fn new(inner: T) -> Self {
-            Self::from_arc(Arc::new(inner))
-        }
-        pub fn from_arc(inner: Arc<T>) -> Self {
-            Self {
-                inner,
-                accept_compression_encodings: Default::default(),
-                send_compression_encodings: Default::default(),
-                max_decoding_message_size: None,
-                max_encoding_message_size: None,
-            }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+}
+        pub fn from_arc(inner: Arc<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
         ) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
-        {
-            InterceptedService::new(Self::new(inner), interceptor)
-        }
+        { unreachable!() 
+
+}
         /// Enable decompressing requests with the given encoding.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.accept_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Compress responses with the given encoding, if the client supports it.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.send_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.max_decoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.max_encoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
     }
     impl<T, B> tonic::codegen::Service<http::Request<B>> for FileSyncServer<T>
     where
@@ -862,146 +862,146 @@ pub mod file_sync_server {
         fn poll_ready(
             &mut self,
             _cx: &mut Context<'_>,
-        ) -> Poll<std::result::Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
-        fn call(&mut self, req: http::Request<B>) -> Self::Future {
-            match req.uri().path() {
-                "/moby.filesync.v1.FileSync/DiffCopy" => {
-                    #[allow(non_camel_case_types)]
-                    struct DiffCopySvc<T: FileSync>(pub Arc<T>);
-                    impl<
-                        T: FileSync,
-                    > tonic::server::StreamingService<
-                        super::super::super::super::fsutil::types::Packet,
-                    > for DiffCopySvc<T> {
-                        type Response = super::super::super::super::fsutil::types::Packet;
-                        type ResponseStream = T::DiffCopyStream;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::ResponseStream>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<
-                                tonic::Streaming<
-                                    super::super::super::super::fsutil::types::Packet,
-                                >,
-                            >,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as FileSync>::diff_copy(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = DiffCopySvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.streaming(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                "/moby.filesync.v1.FileSync/TarStream" => {
-                    #[allow(non_camel_case_types)]
-                    struct TarStreamSvc<T: FileSync>(pub Arc<T>);
-                    impl<
-                        T: FileSync,
-                    > tonic::server::StreamingService<
-                        super::super::super::super::fsutil::types::Packet,
-                    > for TarStreamSvc<T> {
-                        type Response = super::super::super::super::fsutil::types::Packet;
-                        type ResponseStream = T::TarStreamStream;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::ResponseStream>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<
-                                tonic::Streaming<
-                                    super::super::super::super::fsutil::types::Packet,
-                                >,
-                            >,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as FileSync>::tar_stream(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = TarStreamSvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.streaming(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                _ => {
-                    Box::pin(async move {
-                        let mut response = http::Response::new(
-                            tonic::body::Body::default(),
-                        );
-                        let headers = response.headers_mut();
-                        headers
-                            .insert(
-                                tonic::Status::GRPC_STATUS,
-                                (tonic::Code::Unimplemented as i32).into(),
-                            );
-                        headers
-                            .insert(
-                                http::header::CONTENT_TYPE,
-                                tonic::metadata::GRPC_CONTENT_TYPE,
-                            );
-                        Ok(response)
-                    })
-                }
-            }
-        }
+        ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
+
+}
+        fn call(&mut self, req: http::Request<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
     impl<T> Clone for FileSyncServer<T> {
-        fn clone(&self) -> Self {
-            let inner = self.inner.clone();
-            Self {
-                inner,
-                accept_compression_encodings: self.accept_compression_encodings,
-                send_compression_encodings: self.send_compression_encodings,
-                max_decoding_message_size: self.max_decoding_message_size,
-                max_encoding_message_size: self.max_encoding_message_size,
-            }
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
     /// Generated gRPC service name
     pub const SERVICE_NAME: &str = "moby.filesync.v1.FileSync";
@@ -1031,10 +1031,10 @@ pub mod file_send_client {
         where
             D: TryInto<tonic::transport::Endpoint>,
             D::Error: Into<StdError>,
-        {
-            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
-            Ok(Self::new(conn))
-        }
+        { unreachable!() 
+
+
+}
     }
     impl<T> FileSendClient<T>
     where
@@ -1043,14 +1043,14 @@ pub mod file_send_client {
         T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
         <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
     {
-        pub fn new(inner: T) -> Self {
-            let inner = tonic::client::Grpc::new(inner);
-            Self { inner }
-        }
-        pub fn with_origin(inner: T, origin: Uri) -> Self {
-            let inner = tonic::client::Grpc::with_origin(inner, origin);
-            Self { inner }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+
+}
+        pub fn with_origin(inner: T, origin: Uri) -> Self { unreachable!() 
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
@@ -1067,64 +1067,64 @@ pub mod file_send_client {
             <T as tonic::codegen::Service<
                 http::Request<tonic::body::Body>,
             >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
-        {
-            FileSendClient::new(InterceptedService::new(inner, interceptor))
-        }
+        { unreachable!() 
+
+}
         /// Compress requests with the given encoding.
         ///
         /// This requires the server to support it otherwise it might respond with an
         /// error.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.send_compressed(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Enable decompressing responses.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.inner = self.inner.accept_compressed(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_decoding_message_size(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.inner = self.inner.max_encoding_message_size(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         pub async fn diff_copy(
             &mut self,
             request: impl tonic::IntoStreamingRequest<Message = super::BytesMessage>,
         ) -> std::result::Result<
             tonic::Response<tonic::codec::Streaming<super::BytesMessage>>,
             tonic::Status,
-        > {
-            self.inner
-                .ready()
-                .await
-                .map_err(|e| {
-                    tonic::Status::unknown(
-                        format!("Service was not ready: {}", e.into()),
-                    )
-                })?;
-            let codec = tonic_prost::ProstCodec::default();
-            let path = http::uri::PathAndQuery::from_static(
-                "/moby.filesync.v1.FileSend/DiffCopy",
-            );
-            let mut req = request.into_streaming_request();
-            req.extensions_mut()
-                .insert(GrpcMethod::new("moby.filesync.v1.FileSend", "DiffCopy"));
-            self.inner.streaming(req, path, codec).await
-        }
+        > { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 /// Generated server implementations.
@@ -1161,55 +1161,55 @@ pub mod file_send_server {
         max_encoding_message_size: Option<usize>,
     }
     impl<T> FileSendServer<T> {
-        pub fn new(inner: T) -> Self {
-            Self::from_arc(Arc::new(inner))
-        }
-        pub fn from_arc(inner: Arc<T>) -> Self {
-            Self {
-                inner,
-                accept_compression_encodings: Default::default(),
-                send_compression_encodings: Default::default(),
-                max_decoding_message_size: None,
-                max_encoding_message_size: None,
-            }
-        }
+        pub fn new(inner: T) -> Self { unreachable!() 
+
+}
+        pub fn from_arc(inner: Arc<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
         pub fn with_interceptor<F>(
             inner: T,
             interceptor: F,
         ) -> InterceptedService<Self, F>
         where
             F: tonic::service::Interceptor,
-        {
-            InterceptedService::new(Self::new(inner), interceptor)
-        }
+        { unreachable!() 
+
+}
         /// Enable decompressing requests with the given encoding.
         #[must_use]
-        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.accept_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Compress responses with the given encoding, if the client supports it.
         #[must_use]
-        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
-            self.send_compression_encodings.enable(encoding);
-            self
-        }
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of a decoded message.
         ///
         /// Default: `4MB`
         #[must_use]
-        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
-            self.max_decoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
         /// Limits the maximum size of an encoded message.
         ///
         /// Default: `usize::MAX`
         #[must_use]
-        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
-            self.max_encoding_message_size = Some(limit);
-            self
-        }
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self { unreachable!() 
+
+
+}
     }
     impl<T, B> tonic::codegen::Service<http::Request<B>> for FileSendServer<T>
     where
@@ -1223,92 +1223,92 @@ pub mod file_send_server {
         fn poll_ready(
             &mut self,
             _cx: &mut Context<'_>,
-        ) -> Poll<std::result::Result<(), Self::Error>> {
-            Poll::Ready(Ok(()))
-        }
-        fn call(&mut self, req: http::Request<B>) -> Self::Future {
-            match req.uri().path() {
-                "/moby.filesync.v1.FileSend/DiffCopy" => {
-                    #[allow(non_camel_case_types)]
-                    struct DiffCopySvc<T: FileSend>(pub Arc<T>);
-                    impl<
-                        T: FileSend,
-                    > tonic::server::StreamingService<super::BytesMessage>
-                    for DiffCopySvc<T> {
-                        type Response = super::BytesMessage;
-                        type ResponseStream = T::DiffCopyStream;
-                        type Future = BoxFuture<
-                            tonic::Response<Self::ResponseStream>,
-                            tonic::Status,
-                        >;
-                        fn call(
-                            &mut self,
-                            request: tonic::Request<
-                                tonic::Streaming<super::BytesMessage>,
-                            >,
-                        ) -> Self::Future {
-                            let inner = Arc::clone(&self.0);
-                            let fut = async move {
-                                <T as FileSend>::diff_copy(&inner, request).await
-                            };
-                            Box::pin(fut)
-                        }
-                    }
-                    let accept_compression_encodings = self.accept_compression_encodings;
-                    let send_compression_encodings = self.send_compression_encodings;
-                    let max_decoding_message_size = self.max_decoding_message_size;
-                    let max_encoding_message_size = self.max_encoding_message_size;
-                    let inner = self.inner.clone();
-                    let fut = async move {
-                        let method = DiffCopySvc(inner);
-                        let codec = tonic_prost::ProstCodec::default();
-                        let mut grpc = tonic::server::Grpc::new(codec)
-                            .apply_compression_config(
-                                accept_compression_encodings,
-                                send_compression_encodings,
-                            )
-                            .apply_max_message_size_config(
-                                max_decoding_message_size,
-                                max_encoding_message_size,
-                            );
-                        let res = grpc.streaming(method, req).await;
-                        Ok(res)
-                    };
-                    Box::pin(fut)
-                }
-                _ => {
-                    Box::pin(async move {
-                        let mut response = http::Response::new(
-                            tonic::body::Body::default(),
-                        );
-                        let headers = response.headers_mut();
-                        headers
-                            .insert(
-                                tonic::Status::GRPC_STATUS,
-                                (tonic::Code::Unimplemented as i32).into(),
-                            );
-                        headers
-                            .insert(
-                                http::header::CONTENT_TYPE,
-                                tonic::metadata::GRPC_CONTENT_TYPE,
-                            );
-                        Ok(response)
-                    })
-                }
-            }
-        }
+        ) -> Poll<std::result::Result<(), Self::Error>> { unreachable!() 
+
+}
+        fn call(&mut self, req: http::Request<B>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
     impl<T> Clone for FileSendServer<T> {
-        fn clone(&self) -> Self {
-            let inner = self.inner.clone();
-            Self {
-                inner,
-                accept_compression_encodings: self.accept_compression_encodings,
-                send_compression_encodings: self.send_compression_encodings,
-                max_decoding_message_size: self.max_decoding_message_size,
-                max_encoding_message_size: self.max_encoding_message_size,
-            }
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
     /// Generated gRPC service name
     pub const SERVICE_NAME: &str = "moby.filesync.v1.FileSend";

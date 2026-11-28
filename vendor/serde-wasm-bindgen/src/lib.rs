@@ -15,46 +15,46 @@ pub use ser::Serializer;
 
 type Result<T> = std::result::Result<T, Error>;
 
-fn static_str_to_js(s: &'static str) -> JsString {
-    use std::cell::RefCell;
-    use std::collections::HashMap;
+fn static_str_to_js(s: &'static str) -> JsString { unreachable!() 
 
-    #[derive(Default)]
-    struct PtrHasher {
-        addr: usize,
-    }
 
-    impl std::hash::Hasher for PtrHasher {
-        fn write(&mut self, _bytes: &[u8]) {
-            unreachable!();
-        }
 
-        fn write_usize(&mut self, addr_or_len: usize) {
-            if self.addr == 0 {
-                self.addr = addr_or_len;
-            }
-        }
 
-        fn finish(&self) -> u64 {
-            self.addr as _
-        }
-    }
 
-    type PtrBuildHasher = std::hash::BuildHasherDefault<PtrHasher>;
 
-    thread_local! {
-        // Since we're mainly optimising for converting the exact same string literal over and over again,
-        // which will always have the same pointer, we can speed things up by indexing by the string's pointer
-        // instead of its value.
-        static CACHE: RefCell<HashMap<*const str, JsString, PtrBuildHasher>> = Default::default();
-    }
-    CACHE.with(|cache| {
-        cache
-            .borrow_mut()
-            .entry(s)
-            .or_insert_with(|| s.into())
-            .clone()
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Custom bindings to avoid using fallible `Reflect` for plain objects.
@@ -70,13 +70,13 @@ extern "C" {
 }
 
 /// Converts [`JsValue`] into a Rust type.
-pub fn from_value<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T> {
-    T::deserialize(Deserializer::from(value))
+pub fn from_value<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T> { unreachable!() 
+
 }
 
 /// Converts a Rust value into a [`JsValue`].
-pub fn to_value<T: serde::ser::Serialize + ?Sized>(value: &T) -> Result<JsValue> {
-    value.serialize(&Serializer::new())
+pub fn to_value<T: serde::ser::Serialize + ?Sized>(value: &T) -> Result<JsValue> { unreachable!() 
+
 }
 
 /// Serialization and deserialization functions that pass JavaScript objects through unchanged.
@@ -114,27 +114,27 @@ pub mod preserve {
     struct Magic;
 
     impl<'de> serde::de::Deserialize<'de> for Magic {
-        fn deserialize<D: serde::de::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-            struct Visitor;
+        fn deserialize<D: serde::de::Deserializer<'de>>(de: D) -> Result<Self, D::Error> { unreachable!() 
 
-            impl<'de> serde::de::Visitor<'de> for Visitor {
-                type Value = Magic;
 
-                fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
-                    formatter.write_str("serde-wasm-bindgen's magic string")
-                }
 
-                fn visit_str<E: Error>(self, s: &str) -> Result<Self::Value, E> {
-                    if s == PRESERVED_VALUE_MAGIC {
-                        Ok(Magic)
-                    } else {
-                        Err(E::invalid_value(serde::de::Unexpected::Str(s), &self))
-                    }
-                }
-            }
 
-            de.deserialize_str(Visitor)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[derive(Serialize)]
@@ -152,12 +152,12 @@ pub mod preserve {
     /// passing it through as a `JsValue`.
     ///
     /// This function is compatible with the `serde(serialize_with)` derive annotation.
-    pub fn serialize<S: serde::Serializer, T: JsCast>(val: &T, ser: S) -> Result<S::Ok, S::Error> {
-        // It's responsibility of serde-wasm-bindgen's Serializer to clone the value.
-        // For all other serializers, using reference instead of cloning here will ensure that we don't
-        // create accidental leaks.
-        PreservedValueSerWrapper(val.as_ref().into_abi()).serialize(ser)
-    }
+    pub fn serialize<S: serde::Serializer, T: JsCast>(val: &T, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Deserialize any `JsCast` value.
     ///
@@ -165,23 +165,23 @@ pub mod preserve {
     /// passing it through as a `JsValue` and casting it.
     ///
     /// This function is compatible with the `serde(deserialize_with)` derive annotation.
-    pub fn deserialize<'de, D: serde::Deserializer<'de>, T: JsCast>(de: D) -> Result<T, D::Error> {
-        let wrap = PreservedValueDeWrapper::deserialize(de)?;
-        // When used with our deserializer this unsafe is correct, because the
-        // deserializer just converted a JsValue into_abi.
-        //
-        // Other deserializers are unlikely to end up here, thanks
-        // to the asymmetry between PreservedValueSerWrapper and
-        // PreservedValueDeWrapper. Even if some other deserializer ends up
-        // here, this may be incorrect but it shouldn't be UB because JsValues
-        // are represented using indices into a JS-side (i.e. bounds-checked)
-        // array.
-        let val: JsValue = unsafe { FromWasmAbi::from_abi(wrap.1) };
-        val.dyn_into().map_err(|e| {
-            D::Error::custom(format_args!(
-                "incompatible JS value {e:?} for type {}",
-                std::any::type_name::<T>()
-            ))
-        })
-    }
+    pub fn deserialize<'de, D: serde::Deserializer<'de>, T: JsCast>(de: D) -> Result<T, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

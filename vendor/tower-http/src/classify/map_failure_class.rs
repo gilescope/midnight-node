@@ -14,21 +14,21 @@ pub struct MapFailureClass<C, F> {
 }
 
 impl<C, F> MapFailureClass<C, F> {
-    pub(super) fn new(classify: C, f: F) -> Self {
-        Self { inner: classify, f }
-    }
+    pub(super) fn new(classify: C, f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<C, F> fmt::Debug for MapFailureClass<C, F>
 where
     C: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapFailureClass")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, F, NewClass> ClassifyResponse for MapFailureClass<C, F>
@@ -42,22 +42,22 @@ where
     fn classify_response<B>(
         self,
         res: &Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> {
-        match self.inner.classify_response(res) {
-            ClassifiedResponse::Ready(result) => ClassifiedResponse::Ready(result.map_err(self.f)),
-            ClassifiedResponse::RequiresEos(classify_eos) => {
-                let mapped_classify_eos = MapFailureClass::new(classify_eos, self.f);
-                ClassifiedResponse::RequiresEos(mapped_classify_eos)
-            }
-        }
-    }
+    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: std::fmt::Display + 'static,
-    {
-        (self.f)(self.inner.classify_error(error))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<C, F, NewClass> ClassifyEos for MapFailureClass<C, F>
@@ -67,14 +67,14 @@ where
 {
     type FailureClass = NewClass;
 
-    fn classify_eos(self, trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> {
-        self.inner.classify_eos(trailers).map_err(self.f)
-    }
+    fn classify_eos(self, trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> { unreachable!() 
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: std::fmt::Display + 'static,
-    {
-        (self.f)(self.inner.classify_error(error))
-    }
+    { unreachable!() 
+
+}
 }

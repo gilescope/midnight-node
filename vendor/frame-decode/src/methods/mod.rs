@@ -49,12 +49,12 @@ pub enum Entry<In, Name> {
 
 impl<T> Entry<T, T> {
     /// Map the values in the entry, assuming they are the same.
-    pub fn map<R, F: FnOnce(T) -> R>(self, f: F) -> Entry<R, R> {
-        match self {
-            Entry::In(t) => Entry::In(f(t)),
-            Entry::Name(t) => Entry::Name(f(t)),
-        }
-    }
+    pub fn map<R, F: FnOnce(T) -> R>(self, f: F) -> Entry<R, R> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<In, Name> Entry<In, Name> {

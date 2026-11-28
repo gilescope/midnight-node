@@ -32,38 +32,38 @@ pub struct MemorySection {
 
 impl MemorySection {
     /// Create a new memory section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of memories in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a memory.
-    pub fn memory(&mut self, memory_type: MemoryType) -> &mut Self {
-        memory_type.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn memory(&mut self, memory_type: MemoryType) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for MemorySection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for MemorySection {
-    fn id(&self) -> u8 {
-        SectionId::Memory.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A memory's type.
@@ -90,27 +90,27 @@ pub struct MemoryType {
 }
 
 impl Encode for MemoryType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let mut flags = 0;
-        if self.maximum.is_some() {
-            flags |= 0b0001;
-        }
-        if self.shared {
-            flags |= 0b0010;
-        }
-        if self.memory64 {
-            flags |= 0b0100;
-        }
-        if self.page_size_log2.is_some() {
-            flags |= 0b1000;
-        }
-        sink.push(flags);
-        self.minimum.encode(sink);
-        if let Some(max) = self.maximum {
-            max.encode(sink);
-        }
-        if let Some(p) = self.page_size_log2 {
-            p.encode(sink);
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

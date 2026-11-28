@@ -186,34 +186,34 @@ impl Message {
     pub fn binary<B>(bin: B) -> Message
     where
         B: Into<Bytes>,
-    {
-        Message::Binary(bin.into())
-    }
+    { unreachable!() 
+
+}
 
     /// Indicates whether a message is a text message.
-    pub fn is_text(&self) -> bool {
-        matches!(*self, Message::Text(_))
-    }
+    pub fn is_text(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates whether a message is a binary message.
-    pub fn is_binary(&self) -> bool {
-        matches!(*self, Message::Binary(_))
-    }
+    pub fn is_binary(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates whether a message is a ping message.
-    pub fn is_ping(&self) -> bool {
-        matches!(*self, Message::Ping(_))
-    }
+    pub fn is_ping(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates whether a message is a pong message.
-    pub fn is_pong(&self) -> bool {
-        matches!(*self, Message::Pong(_))
-    }
+    pub fn is_pong(&self) -> bool { unreachable!() 
+
+}
 
     /// Indicates whether a message is a close message.
-    pub fn is_close(&self) -> bool {
-        matches!(*self, Message::Close(_))
-    }
+    pub fn is_close(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the length of the WebSocket message.
     pub fn len(&self) -> usize {
@@ -229,33 +229,33 @@ impl Message {
 
     /// Returns true if the WebSocket message has no content.
     /// For example, if the other side of the connection sent an empty string.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Consume the WebSocket message and return it as binary data.
-    pub fn into_data(self) -> Bytes {
-        match self {
-            Message::Text(utf8) => utf8.into(),
-            Message::Binary(data) | Message::Ping(data) | Message::Pong(data) => data,
-            Message::Close(None) => <_>::default(),
-            Message::Close(Some(frame)) => frame.reason.into(),
-            Message::Frame(frame) => frame.into_payload(),
-        }
-    }
+    pub fn into_data(self) -> Bytes { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempt to consume the WebSocket message and convert it to a String.
-    pub fn into_text(self) -> Result<Utf8Bytes> {
-        match self {
-            Message::Text(txt) => Ok(txt),
-            Message::Binary(data) | Message::Ping(data) | Message::Pong(data) => {
-                Ok(data.try_into()?)
-            }
-            Message::Close(None) => Ok(<_>::default()),
-            Message::Close(Some(frame)) => Ok(frame.reason),
-            Message::Frame(frame) => Ok(frame.into_text()?),
-        }
-    }
+    pub fn into_text(self) -> Result<Utf8Bytes> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempt to get a &str from the WebSocket message,
     /// this will try to convert binary data to utf8.
@@ -274,43 +274,43 @@ impl Message {
 
 impl From<String> for Message {
     #[inline]
-    fn from(string: String) -> Self {
-        Message::text(string)
-    }
+    fn from(string: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'s> From<&'s str> for Message {
     #[inline]
-    fn from(string: &'s str) -> Self {
-        Message::text(string)
-    }
+    fn from(string: &'s str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'b> From<&'b [u8]> for Message {
     #[inline]
-    fn from(data: &'b [u8]) -> Self {
-        Message::binary(Bytes::copy_from_slice(data))
-    }
+    fn from(data: &'b [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Bytes> for Message {
-    fn from(data: Bytes) -> Self {
-        Message::binary(data)
-    }
+    fn from(data: Bytes) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Message {
     #[inline]
-    fn from(data: Vec<u8>) -> Self {
-        Message::binary(data)
-    }
+    fn from(data: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Message> for Bytes {
     #[inline]
-    fn from(message: Message) -> Self {
-        message.into_data()
-    }
+    fn from(message: Message) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Message {

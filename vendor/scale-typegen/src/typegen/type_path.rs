@@ -69,9 +69,9 @@ impl TypePath {
     }
 
     /// Returns true, if this is a concrete string type.
-    pub fn is_string(&self) -> bool {
-        matches!(&self.0, TypePathInner::Type(ty) if ty.is_string())
-    }
+    pub fn is_string(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true, if this is an unsigned integer (anywhere between u8 and u128).
     pub fn is_uint_up_to_u128(&self) -> bool {
@@ -114,17 +114,17 @@ impl TypePath {
     /// Gets the vector type parameter if the data is represented as `TypeDef::Sequence`.
     ///
     /// **Note:** Utilized for transforming `std::vec::Vec<T>` into slices `&[T]` for the storage API.
-    pub fn vec_type_param(&self) -> Option<&TypePath> {
-        let ty = match &self.0 {
-            TypePathInner::Type(ty) => ty,
-            _ => return None,
-        };
+    pub fn vec_type_param(&self) -> Option<&TypePath> { unreachable!() 
 
-        match ty {
-            TypePathType::Vec { of } => Some(of),
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// The path of a Concrete type
@@ -275,14 +275,14 @@ impl TypePathType {
     }
 
     /// Returns true, if this is a string type.
-    pub fn is_string(&self) -> bool {
-        matches!(
-            self,
-            TypePathType::Primitive {
-                def: TypeDefPrimitive::Str
-            }
-        )
-    }
+    pub fn is_string(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     fn to_syn_type(&self, alloc_crate_path: &AllocCratePath) -> syn::Type {
         match &self {

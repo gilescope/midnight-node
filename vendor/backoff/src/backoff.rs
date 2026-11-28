@@ -11,15 +11,15 @@ pub trait Backoff {
 }
 
 impl<B: Backoff + ?Sized> Backoff for Box<B> {
-    fn next_backoff(&mut self) -> Option<Duration> {
-        let this: &mut B = self;
-        this.next_backoff()
-    }
+    fn next_backoff(&mut self) -> Option<Duration> { unreachable!() 
 
-    fn reset(&mut self) {
-        let this: &mut B = self;
-        this.reset()
-    }
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+
+}
 }
 
 /// Immediately retry the operation.
@@ -27,9 +27,9 @@ impl<B: Backoff + ?Sized> Backoff for Box<B> {
 pub struct Zero {}
 
 impl Backoff for Zero {
-    fn next_backoff(&mut self) -> Option<Duration> {
-        Some(Duration::default())
-    }
+    fn next_backoff(&mut self) -> Option<Duration> { unreachable!() 
+
+}
 }
 
 /// The operation should never be retried.
@@ -37,9 +37,9 @@ impl Backoff for Zero {
 pub struct Stop {}
 
 impl Backoff for Stop {
-    fn next_backoff(&mut self) -> Option<Duration> {
-        None
-    }
+    fn next_backoff(&mut self) -> Option<Duration> { unreachable!() 
+
+}
 }
 
 /// Contant is a backoff policy which always returns
@@ -52,13 +52,13 @@ pub struct Constant {
 impl Constant {
     /// Creates a new Constant backoff with `interval` contant
     /// backoff.
-    pub fn new(interval: Duration) -> Constant {
-        Constant { interval }
-    }
+    pub fn new(interval: Duration) -> Constant { unreachable!() 
+
+}
 }
 
 impl Backoff for Constant {
-    fn next_backoff(&mut self) -> Option<Duration> {
-        Some(self.interval)
-    }
+    fn next_backoff(&mut self) -> Option<Duration> { unreachable!() 
+
+}
 }

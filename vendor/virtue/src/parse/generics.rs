@@ -69,9 +69,9 @@ impl Generics {
     }
 
     /// Returns `true` if any of the generics is a [`Generic::Lifetime`]
-    pub fn has_lifetime(&self) -> bool {
-        self.iter().any(|lt| lt.is_lifetime())
-    }
+    pub fn has_lifetime(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns an iterator which contains only the simple type generics
     pub fn iter_generics(&self) -> impl Iterator<Item = &SimpleGeneric> {
@@ -97,22 +97,22 @@ impl Generics {
         })
     }
 
-    pub(crate) fn impl_generics(&self) -> StreamBuilder {
-        let mut result = StreamBuilder::new();
-        result.punct('<');
+    pub(crate) fn impl_generics(&self) -> StreamBuilder { unreachable!() 
 
-        for (idx, generic) in self.iter().enumerate() {
-            if idx > 0 {
-                result.punct(',');
-            }
 
-            generic.append_to_result_with_constraints(&mut result);
-        }
 
-        result.punct('>');
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn impl_generics_with_additional(
         &self,
@@ -469,9 +469,9 @@ impl SimpleGeneric {
     }
 
     /// The name of this generic, e.g. `T`
-    pub fn name(&self) -> Ident {
-        self.ident.clone()
-    }
+    pub fn name(&self) -> Ident { unreachable!() 
+
+}
 }
 
 /// a const generic parameter, e.g. `struct Foo<const N: usize> { .. }`

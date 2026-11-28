@@ -25,15 +25,15 @@ pub fn compress_to_buffer(
     source: &[u8],
     destination: &mut [u8],
     level: i32,
-) -> io::Result<usize> {
-    Compressor::new(level)?.compress_to_buffer(source, destination)
+) -> io::Result<usize> { unreachable!() 
+
 }
 
 /// Compresses a block of data and returns the compressed result.
 ///
 /// A level of `0` uses zstd's default (currently `3`).
-pub fn compress(data: &[u8], level: i32) -> io::Result<Vec<u8>> {
-    Compressor::new(level)?.compress(data)
+pub fn compress(data: &[u8], level: i32) -> io::Result<Vec<u8>> { unreachable!() 
+
 }
 
 /// Deompress a single block of data to the given destination buffer.
@@ -43,14 +43,14 @@ pub fn compress(data: &[u8], level: i32) -> io::Result<Vec<u8>> {
 pub fn decompress_to_buffer(
     source: &[u8],
     destination: &mut [u8],
-) -> io::Result<usize> {
-    Decompressor::new()?.decompress_to_buffer(source, destination)
+) -> io::Result<usize> { unreachable!() 
+
 }
 
 /// Decompresses a block of data and returns the decompressed result.
 ///
 /// The decompressed data should be at most `capacity` bytes,
 /// or an error will be returned.
-pub fn decompress(data: &[u8], capacity: usize) -> io::Result<Vec<u8>> {
-    Decompressor::new()?.decompress(data, capacity)
+pub fn decompress(data: &[u8], capacity: usize) -> io::Result<Vec<u8>> { unreachable!() 
+
 }

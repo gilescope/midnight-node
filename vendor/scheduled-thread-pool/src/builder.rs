@@ -45,10 +45,10 @@ impl<'a> FinalStage<'a> {
     /// the pool is dropped.
     ///
     /// Defaults to [OnPoolDropBehavior::CompletePendingScheduled].
-    pub fn on_drop_behavior(mut self, on_drop_behavior: OnPoolDropBehavior) -> Self {
-        self.on_drop_behavior = on_drop_behavior;
-        self
-    }
+    pub fn on_drop_behavior(mut self, on_drop_behavior: OnPoolDropBehavior) -> Self { unreachable!() 
+
+
+}
 
     /// Consumes the builder, returning the constructed thread pool.
     pub fn build(self) -> ScheduledThreadPool {

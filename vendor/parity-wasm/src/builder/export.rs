@@ -11,39 +11,39 @@ pub struct ExportBuilder<F = Identity> {
 
 impl ExportBuilder {
 	/// New export builder
-	pub fn new() -> Self {
-		ExportBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ExportBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ExportBuilder<F> {
 	/// New export entry builder in the specified chained context
-	pub fn with_callback(callback: F) -> Self {
-		ExportBuilder { callback, field: String::new(), binding: elements::Internal::Function(0) }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Set the field name of the export entry
-	pub fn field(mut self, field: &str) -> Self {
-		self.field = field.to_owned();
-		self
-	}
+	pub fn field(mut self, field: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Specify the internal module mapping for this entry
-	pub fn with_internal(mut self, external: elements::Internal) -> Self {
-		self.binding = external;
-		self
-	}
+	pub fn with_internal(mut self, external: elements::Internal) -> Self { unreachable!() 
+
+
+}
 
 	/// Start the internal builder for this export entry
-	pub fn internal(self) -> ExportInternalBuilder<Self> {
-		ExportInternalBuilder::with_callback(self)
-	}
+	pub fn internal(self) -> ExportInternalBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl<F> ExportBuilder<F>
@@ -51,16 +51,16 @@ where
 	F: Invoke<elements::ExportEntry>,
 {
 	/// Finalize export entry builder spawning the resulting struct
-	pub fn build(self) -> F::Result {
-		self.callback.invoke(elements::ExportEntry::new(self.field, self.binding))
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::Internal> for ExportBuilder<F> {
 	type Result = Self;
-	fn invoke(self, val: elements::Internal) -> Self {
-		self.with_internal(val)
-	}
+	fn invoke(self, val: elements::Internal) -> Self { unreachable!() 
+
+}
 }
 
 /// Internal mapping builder for export entry
@@ -74,38 +74,38 @@ where
 	F: Invoke<elements::Internal>,
 {
 	/// New export entry internal mapping for the chained context
-	pub fn with_callback(callback: F) -> Self {
-		ExportInternalBuilder { callback, binding: elements::Internal::Function(0) }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Map to function by index
-	pub fn func(mut self, index: u32) -> F::Result {
-		self.binding = elements::Internal::Function(index);
-		self.callback.invoke(self.binding)
-	}
+	pub fn func(mut self, index: u32) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Map to memory
-	pub fn memory(mut self, index: u32) -> F::Result {
-		self.binding = elements::Internal::Memory(index);
-		self.callback.invoke(self.binding)
-	}
+	pub fn memory(mut self, index: u32) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Map to table
-	pub fn table(mut self, index: u32) -> F::Result {
-		self.binding = elements::Internal::Table(index);
-		self.callback.invoke(self.binding)
-	}
+	pub fn table(mut self, index: u32) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Map to global
-	pub fn global(mut self, index: u32) -> F::Result {
-		self.binding = elements::Internal::Global(index);
-		self.callback.invoke(self.binding)
-	}
+	pub fn global(mut self, index: u32) -> F::Result { unreachable!() 
+
+
+}
 }
 
 /// New builder for export entry
-pub fn export() -> ExportBuilder {
-	ExportBuilder::new()
+pub fn export() -> ExportBuilder { unreachable!() 
+
 }
 
 #[cfg(test)]

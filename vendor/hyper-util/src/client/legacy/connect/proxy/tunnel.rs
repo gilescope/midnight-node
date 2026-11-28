@@ -126,10 +126,10 @@ where
     type Error = TunnelError;
     type Future = Tunneling<C::Future, C::Response>;
 
-    fn poll_ready(&mut self, cx: &mut task::Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ready!(self.inner.poll_ready(cx)).map_err(|e| TunnelError::ConnectFailed(e.into()))?;
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, cx: &mut task::Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 
     fn call(&mut self, dst: Uri) -> Self::Future {
         let connecting = self.inner.call(self.proxy_dst.clone());

@@ -42,17 +42,17 @@ impl RecordSet {
     ///
     /// The newly created Resource Record Set
     /// TODO: make all cloned params pass by value
-    pub fn new(name: &Name, record_type: RecordType, serial: u32) -> Self {
-        Self {
-            name: name.clone(),
-            record_type,
-            dns_class: DNSClass::IN,
-            ttl: 0,
-            records: Vec::new(),
-            rrsigs: Vec::new(),
-            serial,
-        }
-    }
+    pub fn new(name: &Name, record_type: RecordType, serial: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new Resource Record Set.
     ///
@@ -67,56 +67,56 @@ impl RecordSet {
     ///
     /// The newly created Resource Record Set
     /// TODO: make all cloned params pass by value
-    pub fn with_ttl(name: Name, record_type: RecordType, ttl: u32) -> Self {
-        Self {
-            name,
-            record_type,
-            dns_class: DNSClass::IN,
-            ttl,
-            records: Vec::new(),
-            rrsigs: Vec::new(),
-            serial: 0,
-        }
-    }
+    pub fn with_ttl(name: Name, record_type: RecordType, ttl: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// # Return value
     ///
     /// Label of the Resource Record Set
-    pub fn name(&self) -> &Name {
-        &self.name
-    }
+    pub fn name(&self) -> &Name { unreachable!() 
+
+}
 
     /// # Return value
     ///
     /// `RecordType` of the Resource Record Set
-    pub fn record_type(&self) -> RecordType {
-        self.record_type
-    }
+    pub fn record_type(&self) -> RecordType { unreachable!() 
+
+}
 
     /// Sets the DNSClass to the specified value
     ///
     /// This will traverse every record and associate with it the specified dns_class
-    pub fn set_dns_class(&mut self, dns_class: DNSClass) {
-        self.dns_class = dns_class;
-        for r in &mut self.records {
-            r.set_dns_class(dns_class);
-        }
-    }
+    pub fn set_dns_class(&mut self, dns_class: DNSClass) { unreachable!() 
+
+
+
+
+}
 
     /// Returns the `DNSClass` of the RecordSet
-    pub fn dns_class(&self) -> DNSClass {
-        self.dns_class
-    }
+    pub fn dns_class(&self) -> DNSClass { unreachable!() 
+
+}
 
     /// Sets the TTL, in seconds, to the specified value
     ///
     /// This will traverse every record and associate with it the specified ttl
-    pub fn set_ttl(&mut self, ttl: u32) {
-        self.ttl = ttl;
-        for r in &mut self.records {
-            r.set_ttl(ttl);
-        }
-    }
+    pub fn set_ttl(&mut self, ttl: u32) { unreachable!() 
+
+
+
+
+}
 
     /// Returns the time-to-live for the record.
     ///
@@ -124,9 +124,9 @@ impl RecordSet {
     ///
     /// TTL, time-to-live, of the Resource Record Set, this is the maximum length of time that an
     /// RecordSet should be cached.
-    pub fn ttl(&self) -> u32 {
-        self.ttl
-    }
+    pub fn ttl(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns a Vec of all records in the set.
     ///
@@ -141,13 +141,13 @@ impl RecordSet {
         &self,
         and_rrsigs: bool,
         supported_algorithms: SupportedAlgorithms,
-    ) -> RrsetRecords<'_> {
-        if and_rrsigs {
-            self.records_with_rrsigs(supported_algorithms)
-        } else {
-            self.records_without_rrsigs()
-        }
-    }
+    ) -> RrsetRecords<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a Vec of all records in the set, with RRSIGs, if present.
     ///
@@ -159,45 +159,45 @@ impl RecordSet {
     pub fn records_with_rrsigs(
         &self,
         _supported_algorithms: SupportedAlgorithms,
-    ) -> RrsetRecords<'_> {
-        if self.records.is_empty() {
-            RrsetRecords::Empty
-        } else {
-            RrsetRecords::RecordsAndRrsigs(RecordsAndRrsigsIter(
-                self.records.iter().chain(self.rrsigs.iter()),
-            ))
-        }
-    }
+    ) -> RrsetRecords<'_> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns a Vec of all records in the set, without any RRSIGs.
-    pub fn records_without_rrsigs(&self) -> RrsetRecords<'_> {
-        if self.records.is_empty() {
-            RrsetRecords::Empty
-        } else {
-            RrsetRecords::RecordsOnly(self.records.iter())
-        }
-    }
+    pub fn records_without_rrsigs(&self) -> RrsetRecords<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns an iterator over the records in the set
     #[deprecated(note = "see `records_without_rrsigs`")]
-    pub fn iter(&self) -> Iter<'_, Record> {
-        self.records.iter()
-    }
+    pub fn iter(&self) -> Iter<'_, Record> { unreachable!() 
+
+}
 
     /// Returns true if there are no records in this set
-    pub fn is_empty(&self) -> bool {
-        self.records.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the serial number at which the record was updated.
-    pub fn serial(&self) -> u32 {
-        self.serial
-    }
+    pub fn serial(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns a slice of all the Records signatures in the RecordSet
-    pub fn rrsigs(&self) -> &[Record] {
-        &self.rrsigs
-    }
+    pub fn rrsigs(&self) -> &[Record] { unreachable!() 
+
+}
 
     /// Inserts a Signature for the Record set
     ///
@@ -206,40 +206,40 @@ impl RecordSet {
     /// # Arguments
     ///
     /// * `rrsig` - A signature which covers the RecordSet.
-    pub fn insert_rrsig(&mut self, rrsig: Record) {
-        self.rrsigs.push(rrsig)
-    }
+    pub fn insert_rrsig(&mut self, rrsig: Record) { unreachable!() 
+
+}
 
     /// Useful for clearing all signatures when the RecordSet is updated, or keys are rotated.
-    pub fn clear_rrsigs(&mut self) {
-        self.rrsigs.clear()
-    }
+    pub fn clear_rrsigs(&mut self) { unreachable!() 
 
-    fn updated(&mut self, serial: u32) {
-        self.serial = serial;
-        self.rrsigs.clear(); // on updates, the rrsigs are invalid
-    }
+}
+
+    fn updated(&mut self, serial: u32) { unreachable!() 
+
+
+}
 
     /// creates a new Record as part of this RecordSet, adding the associated RData
     ///
     /// this interface may be deprecated in the future.
-    pub fn new_record(&mut self, rdata: &RData) -> &Record {
-        self.add_rdata(rdata.clone());
+    pub fn new_record(&mut self, rdata: &RData) -> &Record { unreachable!() 
 
-        self.records
-            .iter()
-            .find(|r| r.data().map(|r| r == rdata).unwrap_or(false))
-            .expect("insert failed")
-    }
+
+
+
+
+
+}
 
     /// creates a new Record as part of this RecordSet, adding the associated RData
-    pub fn add_rdata(&mut self, rdata: RData) -> bool {
-        debug_assert_eq!(self.record_type, rdata.record_type());
+    pub fn add_rdata(&mut self, rdata: RData) -> bool { unreachable!() 
 
-        let mut record = Record::with(self.name.clone(), self.record_type, self.ttl);
-        record.set_data(Some(rdata));
-        self.insert(record, 0)
-    }
+
+
+
+
+}
 
     /// Inserts a new Resource Record into the Set.
     ///
@@ -274,113 +274,113 @@ impl RecordSet {
     /// True if the record was inserted.
     ///
     /// TODO: make a default add without serial number for basic usage
-    pub fn insert(&mut self, record: Record, serial: u32) -> bool {
-        assert_eq!(record.name(), &self.name);
-        assert_eq!(record.record_type(), self.record_type);
+    pub fn insert(&mut self, record: Record, serial: u32) -> bool { unreachable!() 
 
-        // RFC 2136                       DNS Update                     April 1997
-        //
-        // 1.1.5. The following RR types cannot be appended to an RRset.  If the
-        //  following comparison rules are met, then an attempt to add the new RR
-        //  will result in the replacement of the previous RR:
-        match record.record_type() {
-            // SOA    compare only NAME, CLASS and TYPE -- it is not possible to
-            //         have more than one SOA per zone, even if any of the data
-            //         fields differ.
-            RecordType::SOA => {
-                assert!(self.records.len() <= 1);
 
-                if let Some(soa_record) = self.records.first() {
-                    match soa_record.data() {
-                        Some(RData::SOA(ref existing_soa)) => {
-                            if let Some(RData::SOA(ref new_soa)) = record.data() {
-                                if new_soa.serial() <= existing_soa.serial() {
-                                    info!(
-                                        "update ignored serial out of data: {:?} <= {:?}",
-                                        new_soa, existing_soa
-                                    );
-                                    return false;
-                                }
-                            } else {
-                                // not panicking here, b/c this is a bad record from the client or something, ignore
-                                info!("wrong rdata for SOA update: {:?}", record.data());
-                                return false;
-                            }
-                        }
-                        rdata => {
-                            warn!("wrong rdata: {:?}, expected SOA", rdata);
-                            return false;
-                        }
-                    }
-                }
 
-                // if we got here, we're updating...
-                self.records.clear();
-            }
-            // RFC 1034/1035
-            // CNAME  compare only NAME, CLASS, and TYPE -- it is not possible
-            //         to have more than one CNAME RR, even if their data fields
-            //         differ.
-            //
-            // ANAME https://tools.ietf.org/html/draft-ietf-dnsop-aname-02
-            //    2.2.  Coexistence with other types
-            //
-            //   Only one ANAME <target> can be defined per <owner>.  An ANAME RRset
-            //   MUST NOT contain more than one resource record.
-            //
-            //   An ANAME's sibling address records are under the control of ANAME
-            //   processing (see Section 5) and are not first-class records in their
-            //   own right.  They MAY exist in zone files, but they can subsequently
-            //   be altered by ANAME processing.
-            //
-            //   ANAME records MAY freely coexist at the same owner name with other RR
-            //   types, except they MUST NOT coexist with CNAME or any other RR type
-            //   that restricts the types with which it can itself coexist.
-            //
-            //   Like other types, ANAME records can coexist with DNAME records at the
-            //   same owner name; in fact, the two can be used cooperatively to
-            //   redirect both the owner name address records (via ANAME) and
-            //   everything under it (via DNAME).
-            RecordType::CNAME | RecordType::ANAME => {
-                assert!(self.records.len() <= 1);
-                self.records.clear();
-            }
-            _ => (),
-        }
 
-        // collect any records to update based on rdata
-        let to_replace: Vec<usize> = self
-            .records
-            .iter()
-            .enumerate()
-            .filter(|&(_, rr)| rr.data() == record.data())
-            .map(|(i, _)| i)
-            .collect::<Vec<usize>>();
 
-        // if the Records are identical, ignore the update, update all that are not (ttl, etc.)
-        let mut replaced = false;
-        for i in to_replace {
-            if self.records[i] == record {
-                return false;
-            }
 
-            // TODO: this shouldn't really need a clone since there should only be one...
-            self.records.push(record.clone());
-            self.records.swap_remove(i);
-            self.ttl = record.ttl();
-            self.updated(serial);
-            replaced = true;
-        }
 
-        if !replaced {
-            self.ttl = record.ttl();
-            self.updated(serial);
-            self.records.push(record);
-            true
-        } else {
-            replaced
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the Resource Record if it exists.
     ///
@@ -395,51 +395,51 @@ impl RecordSet {
     /// # Return value
     ///
     /// True if a record was removed.
-    pub fn remove(&mut self, record: &Record, serial: u32) -> bool {
-        assert_eq!(record.name(), &self.name);
-        assert!(
-            record.record_type() == self.record_type || record.record_type() == RecordType::ANY
-        );
+    pub fn remove(&mut self, record: &Record, serial: u32) -> bool { unreachable!() 
 
-        match record.record_type() {
-            // never delete the last NS record
-            RecordType::NS => {
-                if self.records.len() <= 1 {
-                    info!("ignoring delete of last NS record: {:?}", record);
-                    return false;
-                }
-            }
-            // never delete SOA
-            RecordType::SOA => {
-                info!("ignored delete of SOA");
-                return false;
-            }
-            _ => (), // move on to the delete
-        }
 
-        // remove the records, first collect all the indexes, then remove the records
-        let to_remove: Vec<usize> = self
-            .records
-            .iter()
-            .enumerate()
-            .filter(|&(_, rr)| rr.data() == record.data())
-            .map(|(i, _)| i)
-            .collect::<Vec<usize>>();
 
-        let mut removed = false;
-        for i in to_remove {
-            self.records.remove(i);
-            removed = true;
-            self.updated(serial);
-        }
 
-        removed
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consumes `RecordSet` and returns its components
-    pub fn into_parts(self) -> RecordSetParts {
-        self.into()
-    }
+    pub fn into_parts(self) -> RecordSetParts { unreachable!() 
+
+}
 }
 
 /// Consumes `RecordSet` giving public access to fields of `RecordSet` so they can
@@ -456,40 +456,40 @@ pub struct RecordSetParts {
 }
 
 impl From<RecordSet> for RecordSetParts {
-    fn from(rset: RecordSet) -> Self {
-        let RecordSet {
-            name,
-            record_type,
-            dns_class,
-            ttl,
-            records,
-            rrsigs,
-            serial,
-        } = rset;
-        Self {
-            name,
-            record_type,
-            dns_class,
-            ttl,
-            records,
-            rrsigs,
-            serial,
-        }
-    }
+    fn from(rset: RecordSet) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Record> for RecordSet {
-    fn from(record: Record) -> Self {
-        Self {
-            name: record.name().clone(),
-            record_type: record.record_type(),
-            dns_class: record.dns_class(),
-            ttl: record.ttl(),
-            records: vec![record],
-            rrsigs: vec![],
-            serial: 0,
-        }
-    }
+    fn from(record: Record) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Types which implement this can be converted into a RecordSet
@@ -501,18 +501,18 @@ pub trait IntoRecordSet: Sized {
 
 #[allow(deprecated)]
 impl IntoRecordSet for RecordSet {
-    fn into_record_set(self) -> Self {
-        self
-    }
+    fn into_record_set(self) -> Self { unreachable!() 
+
+}
 }
 
 impl IntoIterator for RecordSet {
     type Item = Record;
     type IntoIter = Chain<vec::IntoIter<Record>, vec::IntoIter<Record>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.records.into_iter().chain(self.rrsigs)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over all the records and their signatures
@@ -526,9 +526,9 @@ pub struct RecordsAndRrsigsIter<'r>(Chain<Iter<'r, Record>, Iter<'r, Record>>);
 impl<'r> Iterator for RecordsAndRrsigsIter<'r> {
     type Item = &'r Record;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator over the RecordSet data
@@ -546,22 +546,22 @@ pub enum RrsetRecords<'r> {
 
 impl RrsetRecords<'_> {
     /// This is a best effort emptiness check
-    pub fn is_empty(&self) -> bool {
-        matches!(*self, RrsetRecords::Empty)
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'r> Iterator for RrsetRecords<'r> {
     type Item = &'r Record;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self {
-            RrsetRecords::Empty => None,
-            RrsetRecords::RecordsOnly(i) => i.next(),
-            #[cfg(feature = "dnssec")]
-            RrsetRecords::RecordsAndRrsigs(i) => i.next(),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

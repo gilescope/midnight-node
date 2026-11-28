@@ -21,17 +21,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_14")]
@@ -41,17 +41,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_15")]
@@ -61,17 +61,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_16")]
@@ -81,17 +81,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_17")]
@@ -101,17 +101,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "indexmap_1")]
@@ -121,17 +121,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "indexmap_2")]
@@ -141,17 +141,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PreventDuplicateInsertsSet<T> for BTreeSet<T>
@@ -159,14 +159,14 @@ where
     T: Ord,
 {
     #[inline]
-    fn new(_size_hint: Option<usize>) -> Self {
-        Self::new()
-    }
+    fn new(_size_hint: Option<usize>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn insert(&mut self, value: T) -> bool {
-        self.insert(value)
-    }
+    fn insert(&mut self, value: T) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -176,17 +176,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_14")]
@@ -196,17 +196,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_15")]
@@ -216,17 +216,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_16")]
@@ -236,17 +236,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_17")]
@@ -256,17 +256,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "indexmap_1")]
@@ -276,17 +276,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "indexmap_2")]
@@ -296,17 +296,17 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }
 
 impl<K, V> PreventDuplicateInsertsMap<K, V> for BTreeMap<K, V>
@@ -314,12 +314,12 @@ where
     K: Ord,
 {
     #[inline]
-    fn new(_size_hint: Option<usize>) -> Self {
-        Self::new()
-    }
+    fn new(_size_hint: Option<usize>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) -> bool {
-        self.insert(key, value).is_none()
-    }
+    fn insert(&mut self, key: K, value: V) -> bool { unreachable!() 
+
+}
 }

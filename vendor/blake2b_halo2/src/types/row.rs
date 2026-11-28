@@ -15,7 +15,7 @@ pub(crate) struct AssignedRow<F: PrimeField> {
 }
 
 impl<F: PrimeField> AssignedRow<F> {
-    pub(crate) fn new(full_number: AssignedBlake2bWord<F>, limbs: [AssignedByte<F>; 8]) -> Self {
-        Self { full_number, limbs }
-    }
+    pub(crate) fn new(full_number: AssignedBlake2bWord<F>, limbs: [AssignedByte<F>; 8]) -> Self { unreachable!() 
+
+}
 }

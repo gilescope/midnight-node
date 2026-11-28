@@ -69,11 +69,11 @@ where
     /// assert_eq!(longest_prefix, 3);
     /// ```
     #[inline]
-    pub fn cursor(&self) -> ZeroTrieSimpleAsciiCursor<'_> {
-        ZeroTrieSimpleAsciiCursor {
-            trie: self.as_borrowed_slice(),
-        }
-    }
+    pub fn cursor(&self) -> ZeroTrieSimpleAsciiCursor<'_> { unreachable!() 
+
+
+
+}
 }
 
 impl<Store> ZeroAsciiIgnoreCaseTrie<Store>
@@ -106,29 +106,29 @@ where
     ///
     /// For more examples, see [`ZeroTrieSimpleAscii::cursor`].
     #[inline]
-    pub fn cursor(&self) -> ZeroAsciiIgnoreCaseTrieCursor<'_> {
-        ZeroAsciiIgnoreCaseTrieCursor {
-            trie: self.as_borrowed_slice(),
-        }
-    }
+    pub fn cursor(&self) -> ZeroAsciiIgnoreCaseTrieCursor<'_> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> ZeroTrieSimpleAscii<&'a [u8]> {
     /// Same as [`ZeroTrieSimpleAscii::cursor()`] but moves self to avoid
     /// having to doubly anchor the trie to the stack.
     #[inline]
-    pub fn into_cursor(self) -> ZeroTrieSimpleAsciiCursor<'a> {
-        ZeroTrieSimpleAsciiCursor { trie: self }
-    }
+    pub fn into_cursor(self) -> ZeroTrieSimpleAsciiCursor<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> ZeroAsciiIgnoreCaseTrie<&'a [u8]> {
     /// Same as [`ZeroAsciiIgnoreCaseTrie::cursor()`] but moves self to avoid
     /// having to doubly anchor the trie to the stack.
     #[inline]
-    pub fn into_cursor(self) -> ZeroAsciiIgnoreCaseTrieCursor<'a> {
-        ZeroAsciiIgnoreCaseTrieCursor { trie: self }
-    }
+    pub fn into_cursor(self) -> ZeroAsciiIgnoreCaseTrieCursor<'a> { unreachable!() 
+
+}
 }
 
 /// A cursor into a [`ZeroTrieSimpleAscii`], useful for stepwise lookup.
@@ -210,9 +210,9 @@ impl ZeroTrieSimpleAsciiCursor<'_> {
     /// assert_eq!(cursor.take_value(), None);
     /// ```
     #[inline]
-    pub fn step(&mut self, byte: u8) {
-        reader::step_parameterized::<ZeroTrieSimpleAscii<[u8]>>(&mut self.trie.store, byte);
-    }
+    pub fn step(&mut self, byte: u8) { unreachable!() 
+
+}
 
     /// Takes the value at the current position.
     ///
@@ -233,9 +233,9 @@ impl ZeroTrieSimpleAsciiCursor<'_> {
     /// assert_eq!(None, cursor.take_value());
     /// ```
     #[inline]
-    pub fn take_value(&mut self) -> Option<usize> {
-        reader::take_value(&mut self.trie.store)
-    }
+    pub fn take_value(&mut self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Steps the cursor one character into the trie based on an edge index,
     /// returning the corresponding character as a byte.
@@ -330,17 +330,17 @@ impl ZeroTrieSimpleAsciiCursor<'_> {
     ///
     /// assert_eq!(&results, data);
     /// ```
-    pub fn probe(&mut self, index: usize) -> Option<AsciiProbeResult> {
-        reader::probe_parameterized::<ZeroTrieSimpleAscii<[u8]>>(&mut self.trie.store, index)
-    }
+    pub fn probe(&mut self, index: usize) -> Option<AsciiProbeResult> { unreachable!() 
+
+}
 
     /// Checks whether the cursor points to an empty trie.
     ///
     /// Use this to determine when to stop iterating.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.trie.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl ZeroAsciiIgnoreCaseTrieCursor<'_> {
@@ -383,32 +383,32 @@ impl ZeroAsciiIgnoreCaseTrieCursor<'_> {
     ///
     /// For more examples, see [`ZeroTrieSimpleAsciiCursor::step`].
     #[inline]
-    pub fn step(&mut self, byte: u8) -> Option<u8> {
-        reader::step_parameterized::<ZeroAsciiIgnoreCaseTrie<[u8]>>(&mut self.trie.store, byte)
-    }
+    pub fn step(&mut self, byte: u8) -> Option<u8> { unreachable!() 
+
+}
 
     /// Takes the value at the current position.
     ///
     /// For more details, see [`ZeroTrieSimpleAsciiCursor::take_value`].
     #[inline]
-    pub fn take_value(&mut self) -> Option<usize> {
-        reader::take_value(&mut self.trie.store)
-    }
+    pub fn take_value(&mut self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Probes the next byte in the cursor.
     ///
     /// For more details, see [`ZeroTrieSimpleAsciiCursor::probe`].
-    pub fn probe(&mut self, index: usize) -> Option<AsciiProbeResult> {
-        reader::probe_parameterized::<ZeroAsciiIgnoreCaseTrie<[u8]>>(&mut self.trie.store, index)
-    }
+    pub fn probe(&mut self, index: usize) -> Option<AsciiProbeResult> { unreachable!() 
+
+}
 
     /// Checks whether the cursor points to an empty trie.
     ///
     /// For more details, see [`ZeroTrieSimpleAsciiCursor::is_empty`].
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.trie.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Write for ZeroTrieSimpleAsciiCursor<'_> {
@@ -429,15 +429,15 @@ impl fmt::Write for ZeroTrieSimpleAsciiCursor<'_> {
     /// cursor.write_str("abcdxy").expect("all ASCII");
     /// cursor.write_str("🚂").expect_err("non-ASCII");
     /// ```
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        for b in s.bytes() {
-            if !b.is_ascii() {
-                return Err(fmt::Error);
-            }
-            self.step(b);
-        }
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Equivalent to [`ZeroTrieSimpleAsciiCursor::step()`], except returns
     /// an error if the char is non-ASCII.
@@ -456,36 +456,36 @@ impl fmt::Write for ZeroTrieSimpleAsciiCursor<'_> {
     /// cursor.write_char('x').expect("ASCII");
     /// cursor.write_char('🚂').expect_err("non-ASCII");
     /// ```
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        if !c.is_ascii() {
-            return Err(fmt::Error);
-        }
-        self.step(c as u8);
-        Ok(())
-    }
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Write for ZeroAsciiIgnoreCaseTrieCursor<'_> {
     /// Steps the cursor through each ASCII byte of the string.
     ///
     /// If the string contains non-ASCII chars, an error is returned.
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        for b in s.bytes() {
-            if !b.is_ascii() {
-                return Err(fmt::Error);
-            }
-            self.step(b);
-        }
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Equivalent to [`ZeroAsciiIgnoreCaseTrieCursor::step()`], except returns
     /// an error if the char is non-ASCII.
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        if !c.is_ascii() {
-            return Err(fmt::Error);
-        }
-        self.step(c as u8);
-        Ok(())
-    }
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

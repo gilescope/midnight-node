@@ -37,11 +37,11 @@ pub(crate) struct UdsConnector {
 }
 
 impl UdsConnector {
-    pub(crate) fn new(uds_filepath: &str) -> Self {
-        UdsConnector {
-            uds_filepath: uds_filepath.to_string(),
-        }
-    }
+    pub(crate) fn new(uds_filepath: &str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Service<Uri> for UdsConnector {
@@ -49,20 +49,20 @@ impl Service<Uri> for UdsConnector {
     type Error = ConnectError;
     type Future = UdsConnecting;
 
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, _: Uri) -> Self::Future {
-        let uds_path = self.uds_filepath.clone();
-        let fut = async move {
-            let stream = connect_uds(uds_path).await?;
-            Ok(TokioIo::new(stream))
-        };
-        UdsConnecting {
-            inner: Box::pin(fut),
-        }
-    }
+}
+
+    fn call(&mut self, _: Uri) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 type ConnectResult = Result<TokioIo<UnixStream>, ConnectError>;
@@ -74,7 +74,7 @@ pub(crate) struct UdsConnecting {
 impl Future for UdsConnecting {
     type Output = ConnectResult;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.get_mut().inner.as_mut().poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }

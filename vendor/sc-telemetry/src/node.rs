@@ -314,23 +314,23 @@ where
 		}
 	}
 
-	fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-		match &mut self.socket {
-			NodeSocket::Connected(conn) => conn.sink.poll_close_unpin(cx).map(|_| Ok(())),
-			_ => Poll::Ready(Ok(())),
-		}
-	}
+	fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<TTrans: Transport> fmt::Debug for NodeSocket<TTrans> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		use NodeSocket::*;
-		f.write_str(match self {
-			Connected(_) => "Connected",
-			Dialing(_) => "Dialing",
-			ReconnectNow => "ReconnectNow",
-			WaitingReconnect(_) => "WaitingReconnect",
-			Poisoned => "Poisoned",
-		})
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

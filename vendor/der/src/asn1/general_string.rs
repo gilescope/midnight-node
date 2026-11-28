@@ -9,9 +9,9 @@ pub struct GeneralStringRef<'a> {
 impl<'a> GeneralStringRef<'a> {
     /// This is currently `&[u8]` internally, as `GeneralString` is not fully implemented yet
     #[must_use]
-    pub fn as_bytes(&self) -> &'a [u8] {
-        self.inner.as_slice()
-    }
+    pub fn as_bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl FixedTag for GeneralStringRef<'_> {
@@ -20,18 +20,18 @@ impl FixedTag for GeneralStringRef<'_> {
 impl<'a> DecodeValue<'a> for GeneralStringRef<'a> {
     type Error = crate::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> {
-        Ok(Self {
-            inner: <&'a BytesRef>::decode_value(reader, header)?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 impl EncodeValue for GeneralStringRef<'_> {
-    fn value_len(&self) -> crate::Result<Length> {
-        self.inner.value_len()
-    }
+    fn value_len(&self) -> crate::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> crate::Result<()> {
-        self.inner.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> crate::Result<()> { unreachable!() 
+
+}
 }

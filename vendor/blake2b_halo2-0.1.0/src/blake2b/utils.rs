@@ -8,22 +8,22 @@ use crate::types::row::AssignedRow;
 /// Enforces the output and key sizes.
 /// Output size must be between 1 and 64 bytes.
 /// Key size must be between 0 and 64 bytes.
-pub(crate) fn enforce_input_sizes(output_size: usize, key_size: usize) {
-    assert!(output_size <= 64, "Output size must be between 1 and 64 bytes");
-    assert!(output_size > 0, "Output size must be between 1 and 64 bytes");
-    assert!(key_size <= 64, "Key size must be between 1 and 64 bytes");
+pub(crate) fn enforce_input_sizes(output_size: usize, key_size: usize) { unreachable!() 
+
+
+
 }
 
 /// Extracts the full number cell of each of the state rows
 pub(crate) fn full_number_of_each_state_row<F: PrimeField>(
     current_block_rows: [AssignedRow<F>; 16],
-) -> [AssignedBlake2bWord<F>; 16] {
-    current_block_rows
-        .iter()
-        .map(|row| row.full_number.clone())
-        .collect::<Vec<_>>()
-        .try_into()
-        .unwrap()
+) -> [AssignedBlake2bWord<F>; 16] { unreachable!() 
+
+
+
+
+
+
 }
 
 /// The 'processed_bytes_count' is a variable in the algorithm that changes with every iteration,
@@ -33,14 +33,14 @@ pub(crate) fn compute_processed_bytes_count_value_for_iteration(
     is_last_block: bool,
     input_size: usize,
     empty_key: bool,
-) -> u64 {
-    let processed_bytes_count = if is_last_block {
-        input_size + if empty_key { 0 } else { 128 }
-    } else {
-        128 * (iteration + 1)
-    };
+) -> u64 { unreachable!() 
 
-    processed_bytes_count as u64
+
+
+
+
+
+
 }
 
 /// This function will return 0 in most cases, except in 3 opportunities:
@@ -52,22 +52,22 @@ pub(crate) fn zeros_to_pad_in_current_block<F: PrimeField>(
     input_size: usize,
     is_last_block: bool,
     is_key_block: bool,
-) -> usize {
-    if is_last_block && !is_key_block {
-        if input_size == 0 {
-            // Border case, the input and the key are empty
-            128
-        } else {
-            // Last block, need to complete the block with zeroes
-            (BLAKE2B_BLOCK_SIZE - input_size % BLAKE2B_BLOCK_SIZE) % BLAKE2B_BLOCK_SIZE
-        }
-    } else if is_key_block {
-        // First block when there's a key, need to complete the block with zeroes
-        BLAKE2B_BLOCK_SIZE - key.len()
-    } else {
-        // Middle block, no need to pad anything
-        0
-    }
+) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the edge cases in the amount of blocks to process.
@@ -75,21 +75,21 @@ pub(crate) fn get_total_blocks_count(
     input_blocks: usize,
     is_input_empty: bool,
     is_key_empty: bool,
-) -> usize {
-    if is_key_empty {
-        if is_input_empty {
-            // If there's no input and no key, we still need to process one block of zeroes.
-            1
-        } else {
-            input_blocks
-        }
-    } else if is_input_empty {
-        // If there's no input but there's key, key is processed in the first and only block.
-        1
-    } else {
-        // Key needs to be processed in a block alone, then come the input blocks.
-        input_blocks + 1
-    }
+) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This method constrains the padding cells to equal zero. The amount of constraints
@@ -103,20 +103,20 @@ pub(crate) fn constrain_padding_cells_to_equal_zero<F: PrimeField>(
     zeros_amount: usize,
     current_block_rows: &[AssignedRow<F>; 16],
     zero_constant_cell: &AssignedNative<F>,
-) -> Result<(), Error> {
-    let mut constrained_padding_cells = 0;
-    for row in (0..16).rev() {
-        for limb in (0..8).rev() {
-            if constrained_padding_cells < zeros_amount {
-                region.constrain_equal(
-                    current_block_rows[row].limbs[limb].cell(),
-                    zero_constant_cell.cell(),
-                )?;
-                constrained_padding_cells += 1;
-            }
-        }
-    }
-    Ok(())
+) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // ----- Blake2b constants -----

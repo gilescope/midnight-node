@@ -441,9 +441,9 @@ pub trait Itertools: Iterator {
     where
         J: IntoIterator<Item = Self::Item>,
         Self: Sized,
-    {
-        interleave(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Alternate elements from two iterators until at least one of them has run
     /// out.
@@ -460,9 +460,9 @@ pub trait Itertools: Iterator {
     where
         J: IntoIterator<Item = Self::Item>,
         Self: Sized,
-    {
-        adaptors::interleave_shortest(self, other.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// An iterator adaptor to insert a particular value
     /// between each element of the adapted iterator.
@@ -480,9 +480,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        intersperse::intersperse(self, element)
-    }
+    { unreachable!() 
+
+}
 
     /// An iterator adaptor to insert a particular value created by a function
     /// between each element of the adapted iterator.
@@ -502,9 +502,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut() -> Self::Item,
-    {
-        intersperse::intersperse_with(self, element)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns an iterator over a subsection of the iterator.
     ///
@@ -552,9 +552,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         R: traits::IteratorIndex<Self>,
-    {
-        iter_index::get(self, index)
-    }
+    { unreachable!() 
+
+}
 
     /// Create an iterator which iterates over both this and the specified
     /// iterator simultaneously, yielding pairs of two optional elements.
@@ -601,9 +601,9 @@ pub trait Itertools: Iterator {
     where
         J: IntoIterator,
         Self: Sized,
-    {
-        zip_eq(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// A “meta iterator adaptor”. Its closure receives a reference to the
     /// iterator and may pick off as many elements as it likes, to produce the
@@ -632,9 +632,9 @@ pub trait Itertools: Iterator {
     where
         F: FnMut(&mut Self) -> Option<B>,
         Self: Sized,
-    {
-        adaptors::batching(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an *iterable* that can group iterator elements.
     /// Consecutive elements that map to the same key (“runs”), are assigned
@@ -676,9 +676,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         F: FnMut(&Self::Item) -> K,
         K: PartialEq,
-    {
-        groupbylazy::new(self, key)
-    }
+    { unreachable!() 
+
+}
 
     /// See [`.chunk_by()`](Itertools::chunk_by).
     #[deprecated(note = "Use .chunk_by() instead", since = "0.13.0")]
@@ -688,9 +688,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         F: FnMut(&Self::Item) -> K,
         K: PartialEq,
-    {
-        self.chunk_by(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an *iterable* that can chunk the iterator.
     ///
@@ -723,10 +723,10 @@ pub trait Itertools: Iterator {
     fn chunks(self, size: usize) -> IntoChunks<Self>
     where
         Self: Sized,
-    {
-        assert!(size != 0);
-        groupbylazy::new_chunks(self, size)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Return an iterator over all contiguous windows producing tuples of
     /// a specific size (up to 12).
@@ -766,9 +766,9 @@ pub trait Itertools: Iterator {
         Self: Sized + Iterator<Item = T::Item>,
         T: traits::HomogeneousTuple,
         T::Item: Clone,
-    {
-        tuple_impl::tuple_windows(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator over all windows, wrapping back to the first
     /// elements when the window would otherwise exceed the length of the
@@ -802,9 +802,9 @@ pub trait Itertools: Iterator {
         Self: Sized + Clone + Iterator<Item = T::Item> + ExactSizeIterator,
         T: tuple_impl::TupleCollect + Clone,
         T::Item: Clone,
-    {
-        tuple_impl::circular_tuple_windows(self)
-    }
+    { unreachable!() 
+
+}
     /// Return an iterator that groups the items in tuples of a specific size
     /// (up to 12).
     ///
@@ -840,9 +840,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + Iterator<Item = T::Item>,
         T: traits::HomogeneousTuple,
-    {
-        tuple_impl::tuples(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Split into an iterator pair that both yield all elements from
     /// the original iterator.
@@ -866,9 +866,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        tee::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Convert each item of the iterator using the [`Into`] trait.
     ///
@@ -881,9 +881,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Into<R>,
-    {
-        adaptors::map_into(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that applies the provided closure
     /// to every `Result::Ok` value. `Result::Err` values are
@@ -900,9 +900,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<T, E>> + Sized,
         F: FnMut(T) -> U,
-    {
-        adaptors::map_ok(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that filters every `Result::Ok`
     /// value with the provided closure. `Result::Err` values are
@@ -919,9 +919,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<T, E>> + Sized,
         F: FnMut(&T) -> bool,
-    {
-        adaptors::filter_ok(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that filters and transforms every
     /// `Result::Ok` value with the provided closure. `Result::Err`
@@ -938,9 +938,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<T, E>> + Sized,
         F: FnMut(T) -> Option<U>,
-    {
-        adaptors::filter_map_ok(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that flattens every `Result::Ok` value into
     /// a series of `Result::Ok` values. `Result::Err` values are unchanged.
@@ -963,9 +963,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<T, E>> + Sized,
         T: IntoIterator,
-    {
-        flatten_ok::flatten_ok(self)
-    }
+    { unreachable!() 
+
+}
 
     /// “Lift” a function of the values of the current iterator so as to process
     /// an iterator of `Result` values instead.
@@ -1001,9 +1001,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<T, E>> + Sized,
         F: FnOnce(ProcessResults<Self, E>) -> R,
-    {
-        process_results(self, processor)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that merges the two base iterators in
     /// ascending order.  If both base iterators are sorted (ascending), the
@@ -1024,9 +1024,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item: PartialOrd,
         J: IntoIterator<Item = Self::Item>,
-    {
-        merge(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that merges the two base iterators in order.
     /// This is much like [`.merge()`](Itertools::merge) but allows for a custom ordering.
@@ -1049,9 +1049,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         J: IntoIterator<Item = Self::Item>,
         F: FnMut(&Self::Item, &Self::Item) -> bool,
-    {
-        merge_join::merge_by_new(self, other, is_first)
-    }
+    { unreachable!() 
+
+}
 
     /// Create an iterator that merges items from both this and the specified
     /// iterator in ascending order.
@@ -1116,9 +1116,9 @@ pub trait Itertools: Iterator {
         J: IntoIterator,
         F: FnMut(&Self::Item, &J::Item) -> T,
         Self: Sized,
-    {
-        merge_join_by(self, other, cmp_fn)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that flattens an iterator of iterators by
     /// merging them in ascending order.
@@ -1142,9 +1142,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item: IntoIterator,
         <Self::Item as IntoIterator>::Item: PartialOrd,
-    {
-        kmerge(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that flattens an iterator of iterators by
     /// merging them according to the given closure.
@@ -1172,9 +1172,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item: IntoIterator,
         F: FnMut(&<Self::Item as IntoIterator>::Item, &<Self::Item as IntoIterator>::Item) -> bool,
-    {
-        kmerge_by(self, first)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that iterates over the cartesian product of
     /// the element sets of two iterators `self` and `J`.
@@ -1193,9 +1193,9 @@ pub trait Itertools: Iterator {
         Self::Item: Clone,
         J: IntoIterator,
         J::IntoIter: Clone,
-    {
-        adaptors::cartesian_product(self, other.into_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that iterates over the cartesian product of
     /// all subiterators returned by meta-iterator `self`.
@@ -1240,9 +1240,9 @@ pub trait Itertools: Iterator {
         Self::Item: IntoIterator,
         <Self::Item as IntoIterator>::IntoIter: Clone,
         <Self::Item as IntoIterator>::Item: Clone,
-    {
-        adaptors::multi_cartesian_product(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that uses the passed-in closure to
     /// optionally merge together consecutive elements.
@@ -1276,9 +1276,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(Self::Item, Self::Item) -> Result<Self::Item, (Self::Item, Self::Item)>,
-    {
-        adaptors::coalesce(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove duplicates from sections of consecutive identical elements.
     /// If the iterator is sorted, all elements will be unique.
@@ -1298,9 +1298,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: PartialEq,
-    {
-        adaptors::dedup(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove duplicates from sections of consecutive identical elements,
     /// determining equality using a comparison function.
@@ -1321,9 +1321,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Cmp: FnMut(&Self::Item, &Self::Item) -> bool,
-    {
-        adaptors::dedup_by(self, cmp)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove duplicates from sections of consecutive identical elements, while keeping a count of
     /// how many repeated elements were present.
@@ -1343,9 +1343,9 @@ pub trait Itertools: Iterator {
     fn dedup_with_count(self) -> DedupWithCount<Self>
     where
         Self: Sized,
-    {
-        adaptors::dedup_with_count(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Remove duplicates from sections of consecutive identical elements, while keeping a count of
     /// how many repeated elements were present.
@@ -1367,9 +1367,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Cmp: FnMut(&Self::Item, &Self::Item) -> bool,
-    {
-        adaptors::dedup_by_with_count(self, cmp)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that produces elements that appear more than once during the
     /// iteration. Duplicates are detected using hash and equality.
@@ -1390,9 +1390,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Eq + Hash,
-    {
-        duplicates_impl::duplicates(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that produces elements that appear more than once during the
     /// iteration. Duplicates are detected using hash and equality.
@@ -1417,9 +1417,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         V: Eq + Hash,
         F: FnMut(&Self::Item) -> V,
-    {
-        duplicates_impl::duplicates_by(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that filters out elements that have
     /// already been produced once during the iteration. Duplicates
@@ -1444,9 +1444,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone + Eq + Hash,
-    {
-        unique_impl::unique(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that filters out elements that have
     /// already been produced once during the iteration.
@@ -1472,9 +1472,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         V: Eq + Hash,
         F: FnMut(&Self::Item) -> V,
-    {
-        unique_impl::unique_by(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that borrows from this iterator and
     /// takes items while the closure `accept` returns `true`.
@@ -1492,9 +1492,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + PeekingNext,
         F: FnMut(&Self::Item) -> bool,
-    {
-        peeking_take_while::peeking_take_while(self, accept)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that borrows from a `Clone`-able iterator
     /// to only pick off elements while the predicate `accept` returns `true`.
@@ -1518,9 +1518,9 @@ pub trait Itertools: Iterator {
     where
         Self: Clone,
         F: FnMut(&Self::Item) -> bool,
-    {
-        adaptors::take_while_ref(self, accept)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns an iterator adaptor that consumes elements while the given
     /// predicate is `true`, *including* the element for which the predicate
@@ -1586,9 +1586,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item) -> bool,
-    {
-        take_while_inclusive::TakeWhileInclusive::new(self, accept)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that filters `Option<A>` iterator elements
     /// and produces `A`. Stops on the first `None` encountered.
@@ -1607,9 +1607,9 @@ pub trait Itertools: Iterator {
     fn while_some<A>(self) -> WhileSome<Self>
     where
         Self: Sized + Iterator<Item = Option<A>>,
-    {
-        adaptors::while_some(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that iterates over the combinations of the
     /// elements from an iterator.
@@ -1654,9 +1654,9 @@ pub trait Itertools: Iterator {
         Self: Sized + Clone,
         Self::Item: Clone,
         T: adaptors::HasCombination<Self>,
-    {
-        adaptors::tuple_combinations(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that iterates over the `k`-length combinations of
     /// the elements from an iterator.
@@ -1697,9 +1697,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        combinations::combinations(self, k)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator that iterates over the `k`-length combinations of
     /// the elements from an iterator, with replacement.
@@ -1725,9 +1725,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        combinations_with_replacement::combinations_with_replacement(self, k)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that iterates over all k-permutations of the
     /// elements from an iterator.
@@ -1774,9 +1774,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        permutations::permutations(self, k)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator that iterates through the powerset of the elements from an
     /// iterator.
@@ -1811,9 +1811,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Clone,
-    {
-        powerset::powerset(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that pads the sequence to a minimum length of
     /// `min` by filling missing elements using a closure `f`.
@@ -1836,9 +1836,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(usize) -> Self::Item,
-    {
-        pad_tail::pad_using(self, min, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that combines each element with a `Position` to
     /// ease special-case handling of the first or last elements.
@@ -1862,9 +1862,9 @@ pub trait Itertools: Iterator {
     fn with_position(self) -> WithPosition<Self>
     where
         Self: Sized,
-    {
-        with_position::with_position(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that yields the indices of all elements
     /// satisfying a predicate, counted from the start of the iterator.
@@ -1883,9 +1883,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         P: FnMut(Self::Item) -> bool,
-    {
-        adaptors::positions(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an iterator adaptor that applies a mutating function
     /// to each element before yielding it.
@@ -1901,9 +1901,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&mut Self::Item),
-    {
-        adaptors::update(self, updater)
-    }
+    { unreachable!() 
+
+}
 
     // non-adaptor methods
     /// Advances the iterator and returns the next items grouped in a tuple of
@@ -1923,9 +1923,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + Iterator<Item = T::Item>,
         T: traits::HomogeneousTuple,
-    {
-        T::collect_from_iter_no_buf(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Collects all items from the iterator into a tuple of a specific size
     /// (up to 12).
@@ -1949,15 +1949,15 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + Iterator<Item = T::Item>,
         T: traits::HomogeneousTuple,
-    {
-        match self.next_tuple() {
-            elt @ Some(_) => match self.next() {
-                Some(_) => None,
-                None => elt,
-            },
-            _ => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Find the position and value of the first element satisfying a predicate.
     ///
@@ -1972,9 +1972,9 @@ pub trait Itertools: Iterator {
     fn find_position<P>(&mut self, mut pred: P) -> Option<(usize, Self::Item)>
     where
         P: FnMut(&Self::Item) -> bool,
-    {
-        self.enumerate().find(|(_, elt)| pred(elt))
-    }
+    { unreachable!() 
+
+}
     /// Find the value of the first element satisfying a predicate or return the last element, if any.
     ///
     /// The iterator is not advanced past the first element found.
@@ -1991,18 +1991,18 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         P: FnMut(&Self::Item) -> bool,
-    {
-        let mut prev = None;
-        self.find_map(|x| {
-            if predicate(&x) {
-                Some(x)
-            } else {
-                prev = Some(x);
-                None
-            }
-        })
-        .or(prev)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     /// Find the value of the first element satisfying a predicate or return the first element, if any.
     ///
     /// The iterator is not advanced past the first element found.
@@ -2019,14 +2019,14 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         P: FnMut(&Self::Item) -> bool,
-    {
-        let first = self.next()?;
-        Some(if predicate(&first) {
-            first
-        } else {
-            self.find(|x| predicate(x)).unwrap_or(first)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
     /// Returns `true` if the given item is present in this iterator.
     ///
     /// This method is short-circuiting. If the given item is present in this
@@ -2057,9 +2057,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item: Borrow<Q>,
         Q: PartialEq,
-    {
-        self.any(|x| x.borrow() == query)
-    }
+    { unreachable!() 
+
+}
 
     /// Check whether all elements compare equal.
     ///
@@ -2081,12 +2081,12 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: PartialEq,
-    {
-        match self.next() {
-            None => true,
-            Some(a) => self.all(|x| a == x),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// If there are elements and they are all equal, return a single copy of that element.
     /// If there are no elements, return an Error containing None.
@@ -2110,15 +2110,15 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: PartialEq,
-    {
-        let first = self.next().ok_or(None)?;
-        let other = self.find(|x| x != &first);
-        if let Some(other) = other {
-            Err(Some((first, other)))
-        } else {
-            Ok(first)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Check whether all elements are unique (non equal).
     ///
@@ -2140,10 +2140,10 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Eq + Hash,
-    {
-        let mut used = HashSet::new();
-        self.all(move |elt| used.insert(elt))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Consume the first `n` elements from the iterator eagerly,
     /// and return the same iterator again.
@@ -2163,12 +2163,12 @@ pub trait Itertools: Iterator {
     fn dropping(mut self, n: usize) -> Self
     where
         Self: Sized,
-    {
-        if n > 0 {
-            self.nth(n - 1);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Consume the last `n` elements from the iterator eagerly,
     /// and return the same iterator again.
@@ -2188,12 +2188,12 @@ pub trait Itertools: Iterator {
     fn dropping_back(mut self, n: usize) -> Self
     where
         Self: Sized + DoubleEndedIterator,
-    {
-        if n > 0 {
-            (&mut self).rev().nth(n - 1);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Combine all an iterator's elements into one element by using [`Extend`].
     ///
@@ -2213,9 +2213,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item:
             Extend<<<Self as Iterator>::Item as IntoIterator>::Item> + IntoIterator + Default,
-    {
-        concat(self)
-    }
+    { unreachable!() 
+
+}
 
     /// `.collect_vec()` is simply a type specialization of [`Iterator::collect`],
     /// for convenience.
@@ -2223,9 +2223,9 @@ pub trait Itertools: Iterator {
     fn collect_vec(self) -> Vec<Self::Item>
     where
         Self: Sized,
-    {
-        self.collect()
-    }
+    { unreachable!() 
+
+}
 
     /// `.try_collect()` is more convenient way of writing
     /// `.collect::<Result<_, _>>()`
@@ -2251,9 +2251,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + Iterator<Item = Result<T, E>>,
         Result<U, E>: FromIterator<Result<T, E>>,
-    {
-        self.collect()
-    }
+    { unreachable!() 
+
+}
 
     /// Assign to each reference in `self` from the `from` iterator,
     /// stopping at the shortest of the two iterators.
@@ -2275,12 +2275,12 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = &'a mut A>,
         J: IntoIterator<Item = A>,
-    {
-        from.into_iter()
-            .zip(self)
-            .map(|(new, old)| *old = new)
-            .count()
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Combine all iterator elements into one `String`, separated by `sep`.
     ///
@@ -2296,22 +2296,22 @@ pub trait Itertools: Iterator {
     fn join(&mut self, sep: &str) -> String
     where
         Self::Item: std::fmt::Display,
-    {
-        match self.next() {
-            None => String::new(),
-            Some(first_elt) => {
-                // estimate lower bound of capacity needed
-                let (lower, _) = self.size_hint();
-                let mut result = String::with_capacity(sep.len() * lower);
-                write!(&mut result, "{}", first_elt).unwrap();
-                self.for_each(|elt| {
-                    result.push_str(sep);
-                    write!(&mut result, "{}", elt).unwrap();
-                });
-                result
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Format all iterator elements, separated by `sep`.
     ///
@@ -2331,9 +2331,9 @@ pub trait Itertools: Iterator {
     fn format(self, sep: &str) -> Format<Self>
     where
         Self: Sized,
-    {
-        format::new_format_default(self, sep)
-    }
+    { unreachable!() 
+
+}
 
     /// Format all iterator elements, separated by `sep`.
     ///
@@ -2371,9 +2371,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(Self::Item, &mut dyn FnMut(&dyn fmt::Display) -> fmt::Result) -> fmt::Result,
-    {
-        format::new_format(self, sep, format)
-    }
+    { unreachable!() 
+
+}
 
     /// Fold `Result` values from an iterator.
     ///
@@ -2423,15 +2423,15 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Result<A, E>>,
         F: FnMut(B, A) -> B,
-    {
-        for elt in self {
-            match elt {
-                Ok(v) => start = f(start, v),
-                Err(u) => return Err(u),
-            }
-        }
-        Ok(start)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Fold `Option` values from an iterator.
     ///
@@ -2456,15 +2456,15 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = Option<A>>,
         F: FnMut(B, A) -> B,
-    {
-        for elt in self {
-            match elt {
-                Some(v) => start = f(start, v),
-                None => return None,
-            }
-        }
-        Some(start)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Accumulator of the elements in the iterator.
     ///
@@ -2486,9 +2486,9 @@ pub trait Itertools: Iterator {
     where
         F: FnMut(Self::Item, Self::Item) -> Self::Item,
         Self: Sized,
-    {
-        self.next().map(move |x| self.fold(x, f))
-    }
+    { unreachable!() 
+
+}
 
     /// Accumulate the elements in the iterator in a tree-like manner.
     ///
@@ -2553,64 +2553,64 @@ pub trait Itertools: Iterator {
     where
         F: FnMut(Self::Item, Self::Item) -> Self::Item,
         Self: Sized,
-    {
-        type State<T> = Result<T, Option<T>>;
+    { unreachable!() 
 
-        fn inner0<T, II, FF>(it: &mut II, f: &mut FF) -> State<T>
-        where
-            II: Iterator<Item = T>,
-            FF: FnMut(T, T) -> T,
-        {
-            // This function could be replaced with `it.next().ok_or(None)`,
-            // but half the useful tree_reduce work is combining adjacent items,
-            // so put that in a form that LLVM is more likely to optimize well.
 
-            let a = if let Some(v) = it.next() {
-                v
-            } else {
-                return Err(None);
-            };
-            let b = if let Some(v) = it.next() {
-                v
-            } else {
-                return Err(Some(a));
-            };
-            Ok(f(a, b))
-        }
 
-        fn inner<T, II, FF>(stop: usize, it: &mut II, f: &mut FF) -> State<T>
-        where
-            II: Iterator<Item = T>,
-            FF: FnMut(T, T) -> T,
-        {
-            let mut x = inner0(it, f)?;
-            for height in 0..stop {
-                // Try to get another tree the same size with which to combine it,
-                // creating a new tree that's twice as big for next time around.
-                let next = if height == 0 {
-                    inner0(it, f)
-                } else {
-                    inner(height, it, f)
-                };
-                match next {
-                    Ok(y) => x = f(x, y),
 
-                    // If we ran out of items, combine whatever we did manage
-                    // to get.  It's better combined with the current value
-                    // than something in a parent frame, because the tree in
-                    // the parent is always as least as big as this one.
-                    Err(None) => return Err(Some(x)),
-                    Err(Some(y)) => return Err(Some(f(x, y))),
-                }
-            }
-            Ok(x)
-        }
 
-        match inner(usize::MAX, &mut self, &mut f) {
-            Err(x) => x,
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// See [`.tree_reduce()`](Itertools::tree_reduce).
     #[deprecated(note = "Use .tree_reduce() instead", since = "0.13.0")]
@@ -2618,9 +2618,9 @@ pub trait Itertools: Iterator {
     where
         F: FnMut(Self::Item, Self::Item) -> Self::Item,
         Self: Sized,
-    {
-        self.tree_reduce(f)
-    }
+    { unreachable!() 
+
+}
 
     /// An iterator method that applies a function, producing a single, final value.
     ///
@@ -2665,23 +2665,23 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> FoldWhile<B>,
-    {
-        use Result::{Err as Break, Ok as Continue};
+    { unreachable!() 
 
-        let result = self.try_fold(
-            init,
-            #[inline(always)]
-            |acc, v| match f(acc, v) {
-                FoldWhile::Continue(acc) => Continue(acc),
-                FoldWhile::Done(acc) => Break(acc),
-            },
-        );
 
-        match result {
-            Continue(acc) => FoldWhile::Continue(acc),
-            Break(acc) => FoldWhile::Done(acc),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over the entire iterator and add all the elements.
     ///
@@ -2708,9 +2708,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         S: std::iter::Sum<Self::Item>,
-    {
-        self.next().map(|first| once(first).chain(self).sum())
-    }
+    { unreachable!() 
+
+}
 
     /// Iterate over the entire iterator and multiply all the elements.
     ///
@@ -2736,9 +2736,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         P: std::iter::Product<Self::Item>,
-    {
-        self.next().map(|first| once(first).chain(self).product())
-    }
+    { unreachable!() 
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2764,13 +2764,13 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        // Use .sort_unstable() directly since it is not quite identical with
-        // .sort_by(Ord::cmp)
-        let mut v = Vec::from_iter(self);
-        v.sort_unstable();
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2802,11 +2802,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        let mut v = Vec::from_iter(self);
-        v.sort_unstable_by(cmp);
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2839,11 +2839,11 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        let mut v = Vec::from_iter(self);
-        v.sort_unstable_by_key(f);
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2869,13 +2869,13 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        // Use .sort() directly since it is not quite identical with
-        // .sort_by(Ord::cmp)
-        let mut v = Vec::from_iter(self);
-        v.sort();
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2907,11 +2907,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        let mut v = Vec::from_iter(self);
-        v.sort_by(cmp);
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order.
     ///
@@ -2944,11 +2944,11 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        let mut v = Vec::from_iter(self);
-        v.sort_by_key(f);
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort all iterator elements into a new iterator in ascending order. The key function is
     /// called exactly once per key.
@@ -2982,11 +2982,11 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        let mut v = Vec::from_iter(self);
-        v.sort_by_cached_key(f);
-        v.into_iter()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sort the k smallest elements into a new iterator, in ascending order.
     ///
@@ -3020,35 +3020,35 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        // The stdlib heap has optimised handling of "holes", which is not included in our heap implementation in k_smallest_general.
-        // While the difference is unlikely to have practical impact unless `Self::Item` is very large, this method uses the stdlib structure
-        // to maintain performance compared to previous versions of the crate.
-        use alloc::collections::BinaryHeap;
+    { unreachable!() 
 
-        if k == 0 {
-            self.last();
-            return Vec::new().into_iter();
-        }
-        if k == 1 {
-            return self.min().into_iter().collect_vec().into_iter();
-        }
 
-        let mut iter = self.fuse();
-        let mut heap: BinaryHeap<_> = iter.by_ref().take(k).collect();
 
-        iter.for_each(|i| {
-            debug_assert_eq!(heap.len(), k);
-            // Equivalent to heap.push(min(i, heap.pop())) but more efficient.
-            // This should be done with a single `.peek_mut().unwrap()` but
-            //  `PeekMut` sifts-down unconditionally on Rust 1.46.0 and prior.
-            if *heap.peek().unwrap() > i {
-                *heap.peek_mut().unwrap() = i;
-            }
-        });
 
-        heap.into_sorted_vec().into_iter()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sort the k smallest elements into a new iterator using the provided comparison.
     ///
@@ -3078,9 +3078,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        k_smallest::k_smallest_general(self, k, cmp).into_iter()
-    }
+    { unreachable!() 
+
+}
 
     /// Return the elements producing the k smallest outputs of the provided function.
     ///
@@ -3111,9 +3111,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         F: FnMut(&Self::Item) -> K,
         K: Ord,
-    {
-        self.k_smallest_by(k, k_smallest::key_to_cmp(key))
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the k largest elements into a new iterator, in descending order.
     ///
@@ -3142,9 +3142,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        self.k_largest_by(k, Self::Item::cmp)
-    }
+    { unreachable!() 
+
+}
 
     /// Sort the k largest elements into a new iterator using the provided comparison.
     ///
@@ -3171,9 +3171,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        self.k_smallest_by(k, move |a, b| cmp(b, a))
-    }
+    { unreachable!() 
+
+}
 
     /// Return the elements producing the k largest outputs of the provided function.
     ///
@@ -3201,9 +3201,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         F: FnMut(&Self::Item) -> K,
         K: Ord,
-    {
-        self.k_largest_by(k, k_smallest::key_to_cmp(key))
-    }
+    { unreachable!() 
+
+}
 
     /// Consumes the iterator and return an iterator of the last `n` elements.
     ///
@@ -3233,38 +3233,38 @@ pub trait Itertools: Iterator {
     fn tail(self, n: usize) -> VecDequeIntoIter<Self::Item>
     where
         Self: Sized,
-    {
-        match n {
-            0 => {
-                self.last();
-                VecDeque::new()
-            }
-            1 => self.last().into_iter().collect(),
-            _ => {
-                // Skip the starting part of the iterator if possible.
-                let (low, _) = self.size_hint();
-                let mut iter = self.fuse().skip(low.saturating_sub(n));
-                // TODO: If VecDeque has a more efficient method than
-                // `.pop_front();.push_back(val)` in the future then maybe revisit this.
-                let mut data: Vec<_> = iter.by_ref().take(n).collect();
-                // Update `data` cyclically.
-                let idx = iter.fold(0, |i, val| {
-                    debug_assert_eq!(data.len(), n);
-                    data[i] = val;
-                    if i + 1 == n {
-                        0
-                    } else {
-                        i + 1
-                    }
-                });
-                // Respect the insertion order, efficiently.
-                let mut data = VecDeque::from(data);
-                data.rotate_left(idx);
-                data
-            }
-        }
-        .into_iter()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Collect all iterator elements into one of two
     /// partitions. Unlike [`Iterator::partition`], each partition may
@@ -3293,17 +3293,17 @@ pub trait Itertools: Iterator {
         F: FnMut(Self::Item) -> Either<L, R>,
         A: Default + Extend<L>,
         B: Default + Extend<R>,
-    {
-        let mut left = A::default();
-        let mut right = B::default();
+    { unreachable!() 
 
-        self.for_each(|val| match predicate(val) {
-            Either::Left(v) => left.extend(Some(v)),
-            Either::Right(v) => right.extend(Some(v)),
-        });
 
-        (left, right)
-    }
+
+
+
+
+
+
+
+}
 
     /// Partition a sequence of `Result`s into one list of all the `Ok` elements
     /// and another list of all the `Err` elements.
@@ -3325,12 +3325,12 @@ pub trait Itertools: Iterator {
         Self: Iterator<Item = Result<T, E>> + Sized,
         A: Default + Extend<T>,
         B: Default + Extend<E>,
-    {
-        self.partition_map(|r| match r {
-            Ok(v) => Either::Left(v),
-            Err(v) => Either::Right(v),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Return a `HashMap` of keys mapped to `Vec`s of values. Keys and values
     /// are taken from `(Key, Value)` tuple pairs yielded by the input iterator.
@@ -3353,9 +3353,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = (K, V)> + Sized,
         K: Hash + Eq,
-    {
-        group_map::into_group_map(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Return an `Iterator` on a `HashMap`. Keys mapped to `Vec`s of values. The key is specified
     /// in the closure.
@@ -3390,9 +3390,9 @@ pub trait Itertools: Iterator {
         Self: Iterator<Item = V> + Sized,
         K: Hash + Eq,
         F: FnMut(&V) -> K,
-    {
-        group_map::into_group_map_by(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Constructs a `GroupingMap` to be used later with one of the efficient
     /// group-and-fold operations it allows to perform.
@@ -3408,9 +3408,9 @@ pub trait Itertools: Iterator {
     where
         Self: Iterator<Item = (K, V)> + Sized,
         K: Hash + Eq,
-    {
-        grouping_map::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Constructs a `GroupingMap` to be used later with one of the efficient
     /// group-and-fold operations it allows to perform.
@@ -3426,9 +3426,9 @@ pub trait Itertools: Iterator {
         Self: Iterator<Item = V> + Sized,
         K: Hash + Eq,
         F: FnMut(&V) -> K,
-    {
-        grouping_map::new(grouping_map::new_map_for_grouping(self, key_mapper))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all minimum elements of an iterator.
     ///
@@ -3457,9 +3457,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        extrema_set::min_set_impl(self, |_| (), |x, y, _, _| x.cmp(y))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all minimum elements of an iterator, as determined by
     /// the specified function.
@@ -3490,9 +3490,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        extrema_set::min_set_impl(self, |_| (), |x, y, _, _| compare(x, y))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all minimum elements of an iterator, as determined by
     /// the specified function.
@@ -3523,9 +3523,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        extrema_set::min_set_impl(self, key, |_, _, kx, ky| kx.cmp(ky))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all maximum elements of an iterator.
     ///
@@ -3554,9 +3554,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        extrema_set::max_set_impl(self, |_| (), |x, y, _, _| x.cmp(y))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all maximum elements of an iterator, as determined by
     /// the specified function.
@@ -3587,9 +3587,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        extrema_set::max_set_impl(self, |_| (), |x, y, _, _| compare(x, y))
-    }
+    { unreachable!() 
+
+}
 
     /// Return all maximum elements of an iterator, as determined by
     /// the specified function.
@@ -3620,9 +3620,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        extrema_set::max_set_impl(self, key, |_, _, kx, ky| kx.cmp(ky))
-    }
+    { unreachable!() 
+
+}
 
     /// Return the minimum and maximum elements in the iterator.
     ///
@@ -3663,9 +3663,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: PartialOrd,
-    {
-        minmax::minmax_impl(self, |_| (), |x, y, _, _| x < y)
-    }
+    { unreachable!() 
+
+}
 
     /// Return the minimum and maximum element of an iterator, as determined by
     /// the specified function.
@@ -3683,9 +3683,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: PartialOrd,
         F: FnMut(&Self::Item) -> K,
-    {
-        minmax::minmax_impl(self, key, |_, _, xk, yk| xk < yk)
-    }
+    { unreachable!() 
+
+}
 
     /// Return the minimum and maximum element of an iterator, as determined by
     /// the specified comparison function.
@@ -3699,9 +3699,9 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        minmax::minmax_impl(self, |_| (), |x, y, _, _| Ordering::Less == compare(x, y))
-    }
+    { unreachable!() 
+
+}
 
     /// Return the position of the maximum element in the iterator.
     ///
@@ -3726,11 +3726,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        self.enumerate()
-            .max_by(|x, y| Ord::cmp(&x.1, &y.1))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the position of the maximum element in the iterator, as
     /// determined by the specified function.
@@ -3757,11 +3757,11 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        self.enumerate()
-            .max_by(|x, y| Ord::cmp(&key(&x.1), &key(&y.1)))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the position of the maximum element in the iterator, as
     /// determined by the specified comparison function.
@@ -3787,11 +3787,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        self.enumerate()
-            .max_by(|x, y| compare(&x.1, &y.1))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the position of the minimum element in the iterator.
     ///
@@ -3816,11 +3816,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Ord,
-    {
-        self.enumerate()
-            .min_by(|x, y| Ord::cmp(&x.1, &y.1))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the position of the minimum element in the iterator, as
     /// determined by the specified function.
@@ -3847,11 +3847,11 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Ord,
         F: FnMut(&Self::Item) -> K,
-    {
-        self.enumerate()
-            .min_by(|x, y| Ord::cmp(&key(&x.1), &key(&y.1)))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the position of the minimum element in the iterator, as
     /// determined by the specified comparison function.
@@ -3877,11 +3877,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        self.enumerate()
-            .min_by(|x, y| compare(&x.1, &y.1))
-            .map(|x| x.0)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return the positions of the minimum and maximum elements in
     /// the iterator.
@@ -3929,14 +3929,14 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: PartialOrd,
-    {
-        use crate::MinMaxResult::{MinMax, NoElements, OneElement};
-        match minmax::minmax_impl(self.enumerate(), |_| (), |x, y, _, _| x.1 < y.1) {
-            NoElements => NoElements,
-            OneElement(x) => OneElement(x.0),
-            MinMax(x, y) => MinMax(x.0, y.0),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the postions of the minimum and maximum elements of an
     /// iterator, as determined by the specified function.
@@ -3977,14 +3977,14 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: PartialOrd,
         F: FnMut(&Self::Item) -> K,
-    {
-        use crate::MinMaxResult::{MinMax, NoElements, OneElement};
-        match self.enumerate().minmax_by_key(|e| key(&e.1)) {
-            NoElements => NoElements,
-            OneElement(x) => OneElement(x.0),
-            MinMax(x, y) => MinMax(x.0, y.0),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the postions of the minimum and maximum elements of an
     /// iterator, as determined by the specified comparison function.
@@ -4021,14 +4021,14 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         F: FnMut(&Self::Item, &Self::Item) -> Ordering,
-    {
-        use crate::MinMaxResult::{MinMax, NoElements, OneElement};
-        match self.enumerate().minmax_by(|x, y| compare(&x.1, &y.1)) {
-            NoElements => NoElements,
-            OneElement(x) => OneElement(x.0),
-            MinMax(x, y) => MinMax(x.0, y.0),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// If the iterator yields exactly one element, that element will be returned, otherwise
     /// an error will be returned containing an iterator that has the same output as the input
@@ -4050,18 +4050,18 @@ pub trait Itertools: Iterator {
     fn exactly_one(mut self) -> Result<Self::Item, ExactlyOneError<Self>>
     where
         Self: Sized,
-    {
-        match self.next() {
-            Some(first) => match self.next() {
-                Some(second) => Err(ExactlyOneError::new(
-                    Some(Either::Left([first, second])),
-                    self,
-                )),
-                None => Ok(first),
-            },
-            None => Err(ExactlyOneError::new(None, self)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If the iterator yields no elements, `Ok(None)` will be returned. If the iterator yields
     /// exactly one element, that element will be returned, otherwise an error will be returned
@@ -4083,18 +4083,18 @@ pub trait Itertools: Iterator {
     fn at_most_one(mut self) -> Result<Option<Self::Item>, ExactlyOneError<Self>>
     where
         Self: Sized,
-    {
-        match self.next() {
-            Some(first) => match self.next() {
-                Some(second) => Err(ExactlyOneError::new(
-                    Some(Either::Left([first, second])),
-                    self,
-                )),
-                None => Ok(Some(first)),
-            },
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// An iterator adaptor that allows the user to peek at multiple `.next()`
     /// values without advancing the base iterator.
@@ -4114,9 +4114,9 @@ pub trait Itertools: Iterator {
     fn multipeek(self) -> MultiPeek<Self>
     where
         Self: Sized,
-    {
-        multipeek_impl::multipeek(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Collect the items in this iterator and return a `HashMap` which
     /// contains each item that appears in the iterator and the number
@@ -4136,11 +4136,11 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
         Self::Item: Eq + Hash,
-    {
-        let mut counts = HashMap::new();
-        self.for_each(|item| *counts.entry(item).or_default() += 1);
-        counts
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Collect the items in this iterator and return a `HashMap` which
     /// contains each item that appears in the iterator and the number
@@ -4180,9 +4180,9 @@ pub trait Itertools: Iterator {
         Self: Sized,
         K: Eq + Hash,
         F: FnMut(Self::Item) -> K,
-    {
-        self.map(f).counts()
-    }
+    { unreachable!() 
+
+}
 
     /// Converts an iterator of tuples into a tuple of containers.
     ///
@@ -4207,9 +4207,9 @@ pub trait Itertools: Iterator {
     fn multiunzip<FromI>(self) -> FromI
     where
         Self: Sized + MultiUnzip<FromI>,
-    {
-        MultiUnzip::multiunzip(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the length of the iterator if one exists.
     /// Otherwise return `self.size_hint()`.
@@ -4227,13 +4227,13 @@ pub trait Itertools: Iterator {
     /// assert_eq!((10..).try_len(), Err((usize::MAX, None)));
     /// assert_eq!((10..15).filter(|x| x % 2 == 0).try_len(), Err((0, Some(5))));
     /// ```
-    fn try_len(&self) -> Result<usize, size_hint::SizeHint> {
-        let sh = self.size_hint();
-        match sh {
-            (lo, Some(hi)) if lo == hi => Ok(lo),
-            _ => Err(sh),
-        }
-    }
+    fn try_len(&self) -> Result<usize, size_hint::SizeHint> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Itertools for T where T: Iterator + ?Sized {}
@@ -4253,8 +4253,8 @@ where
     I: IntoIterator,
     J: IntoIterator,
     I::Item: PartialEq<J::Item>,
-{
-    a.into_iter().eq(b)
+{ unreachable!() 
+
 }
 
 /// Assert that two iterables produce equal sequences, with the same
@@ -4274,29 +4274,29 @@ where
     J: IntoIterator,
     I::Item: fmt::Debug + PartialEq<J::Item>,
     J::Item: fmt::Debug,
-{
-    let mut ia = a.into_iter();
-    let mut ib = b.into_iter();
-    let mut i: usize = 0;
-    loop {
-        match (ia.next(), ib.next()) {
-            (None, None) => return,
-            (a, b) => {
-                let equal = match (&a, &b) {
-                    (Some(a), Some(b)) => a == b,
-                    _ => false,
-                };
-                assert!(
-                    equal,
-                    "Failed assertion {a:?} == {b:?} for iteration {i}",
-                    i = i,
-                    a = a,
-                    b = b
-                );
-                i += 1;
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Partition a sequence using predicate `pred` so that elements
@@ -4321,19 +4321,19 @@ where
     I: IntoIterator<Item = &'a mut A>,
     I::IntoIter: DoubleEndedIterator,
     F: FnMut(&A) -> bool,
-{
-    let mut split_index = 0;
-    let mut iter = iter.into_iter();
-    while let Some(front) = iter.next() {
-        if !pred(front) {
-            match iter.rfind(|back| pred(back)) {
-                Some(back) => std::mem::swap(front, back),
-                None => break,
-            }
-        }
-        split_index += 1;
-    }
-    split_index
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An enum used for controlling the execution of `fold_while`.
@@ -4349,17 +4349,17 @@ pub enum FoldWhile<T> {
 
 impl<T> FoldWhile<T> {
     /// Return the value in the continue or done.
-    pub fn into_inner(self) -> T {
-        match self {
-            Self::Continue(x) | Self::Done(x) => x,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+}
 
     /// Return true if `self` is `Done`, false if it is `Continue`.
-    pub fn is_done(&self) -> bool {
-        match *self {
-            Self::Continue(_) => false,
-            Self::Done(_) => true,
-        }
-    }
+    pub fn is_done(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }

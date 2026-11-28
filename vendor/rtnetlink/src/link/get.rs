@@ -26,26 +26,26 @@ pub struct LinkGetRequest {
 }
 
 impl LinkGetRequest {
-    pub(crate) fn new(handle: Handle) -> Self {
-        LinkGetRequest {
-            handle,
-            message: LinkMessage::default(),
-            dump: true,
-        }
-    }
+    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Setting filter mask
     pub fn set_filter_mask(
         mut self,
         family: AddressFamily,
         filter_mask: Vec<LinkExtentMask>,
-    ) -> Self {
-        self.message.header.interface_family = family;
-        self.message
-            .attributes
-            .push(LinkAttribute::ExtMask(filter_mask));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Execute the request
     pub fn execute(self) -> impl Stream<Item = Result<LinkMessage, Error>> {
@@ -75,24 +75,24 @@ impl LinkGetRequest {
     }
 
     /// Return a mutable reference to the request
-    pub fn message_mut(&mut self) -> &mut LinkMessage {
-        &mut self.message
-    }
+    pub fn message_mut(&mut self) -> &mut LinkMessage { unreachable!() 
+
+}
 
     /// Lookup a link by index
-    pub fn match_index(mut self, index: u32) -> Self {
-        self.dump = false;
-        self.message.header.index = index;
-        self
-    }
+    pub fn match_index(mut self, index: u32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Lookup a link by name
     ///
     /// This function requires support from your kernel (>= 2.6.33). If yours is
     /// older, consider filtering the resulting stream of links.
-    pub fn match_name(mut self, name: String) -> Self {
-        self.dump = false;
-        self.message.attributes.push(LinkAttribute::IfName(name));
-        self
-    }
+    pub fn match_name(mut self, name: String) -> Self { unreachable!() 
+
+
+
+}
 }

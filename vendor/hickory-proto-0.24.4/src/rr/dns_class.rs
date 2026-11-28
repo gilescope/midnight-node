@@ -52,17 +52,17 @@ impl FromStr for DNSClass {
     /// let var: DNSClass = DNSClass::from_str("IN").unwrap();
     /// assert_eq!(DNSClass::IN, var);
     /// ```
-    fn from_str(str: &str) -> ProtoResult<Self> {
-        debug_assert!(str.chars().all(|x| !char::is_ascii_lowercase(&x)));
-        match str {
-            "IN" => Ok(Self::IN),
-            "CH" => Ok(Self::CH),
-            "HS" => Ok(Self::HS),
-            "NONE" => Ok(Self::NONE),
-            "ANY" | "*" => Ok(Self::ANY),
-            _ => Err(ProtoErrorKind::UnknownDnsClassStr(str.to_string()).into()),
-        }
-    }
+    fn from_str(str: &str) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DNSClass {
@@ -75,16 +75,16 @@ impl DNSClass {
     /// assert_eq!(DNSClass::IN, var);
     /// ```
     #[deprecated(note = "use u16::into instead, this is now infallible")]
-    pub fn from_u16(value: u16) -> ProtoResult<Self> {
-        match value {
-            1 => Ok(Self::IN),
-            3 => Ok(Self::CH),
-            4 => Ok(Self::HS),
-            254 => Ok(Self::NONE),
-            255 => Ok(Self::ANY),
-            _ => Ok(Self::Unknown(value)),
-        }
-    }
+    pub fn from_u16(value: u16) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the OPT version from value
     pub fn for_opt(value: u16) -> Self {
@@ -101,13 +101,13 @@ impl BinEncodable for DNSClass {
 }
 
 impl BinDecodable<'_> for DNSClass {
-    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> {
-        let this = Self::from(
-            decoder.read_u16()?.unverified(/*DNSClass is verified as safe in processing this*/),
-        );
+    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> { unreachable!() 
 
-        Ok(this)
-    }
+
+
+
+
+}
 }
 
 // TODO make these a macro or annotation
@@ -179,15 +179,15 @@ impl From<DNSClass> for u16 {
 }
 
 impl PartialOrd<Self> for DNSClass {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for DNSClass {
-    fn cmp(&self, other: &Self) -> Ordering {
-        u16::from(*self).cmp(&u16::from(*other))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Display for DNSClass {

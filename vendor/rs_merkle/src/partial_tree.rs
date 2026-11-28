@@ -18,9 +18,9 @@ pub struct PartialTree<T: Hasher> {
 }
 
 impl<T: Hasher> Default for PartialTree<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Hasher> PartialTree<T> {
@@ -32,11 +32,11 @@ impl<T: Hasher> PartialTree<T> {
 
     /// This is a helper function to build a full tree from a full set of leaves without any
     /// helper indices
-    pub fn from_leaves(leaves: &[T::Hash]) -> Result<Self, Error> {
-        let leaf_tuples: Vec<(usize, T::Hash)> = leaves.iter().cloned().enumerate().collect();
+    pub fn from_leaves(leaves: &[T::Hash]) -> Result<Self, Error> { unreachable!() 
 
-        Self::build(vec![leaf_tuples], utils::indices::tree_depth(leaves.len()))
-    }
+
+
+}
 
     pub fn build(partial_layers: Vec<Vec<(usize, T::Hash)>>, depth: usize) -> Result<Self, Error> {
         let layers = Self::build_tree(partial_layers, depth)?;
@@ -95,14 +95,14 @@ impl<T: Hasher> PartialTree<T> {
     }
 
     /// Returns how many layers there is between leaves and the root
-    pub fn depth(&self) -> usize {
-        self.layers.len() - 1
-    }
+    pub fn depth(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the root of the tree
-    pub fn root(&self) -> Option<&T::Hash> {
-        Some(&self.layers.last()?.first()?.1)
-    }
+    pub fn root(&self) -> Option<&T::Hash> { unreachable!() 
+
+}
 
     pub fn contains(&self, layer_index: usize, node_index: usize) -> bool {
         match self.layers().get(layer_index) {
@@ -160,15 +160,15 @@ impl<T: Hasher> PartialTree<T> {
         }
     }
 
-    pub fn layer_nodes(&self) -> Vec<Vec<T::Hash>> {
-        let hashes: Vec<Vec<T::Hash>> = self
-            .layers()
-            .iter()
-            .map(|layer| layer.iter().cloned().map(|(_, hash)| hash).collect())
-            .collect();
+    pub fn layer_nodes(&self) -> Vec<Vec<T::Hash>> { unreachable!() 
 
-        hashes
-    }
+
+
+
+
+
+
+}
 
     /// Returns partial tree layers
     pub fn layers(&self) -> &[Vec<(usize, T::Hash)>] {
@@ -176,7 +176,7 @@ impl<T: Hasher> PartialTree<T> {
     }
 
     /// Clears all elements in the ree
-    pub fn clear(&mut self) {
-        self.layers.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }

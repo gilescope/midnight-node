@@ -14,9 +14,9 @@ pub fn parse(lexer: Lexer) -> Result<Vec<Def>> {
 
 /// Parse without positional information. Provided mainly to support testing, to
 /// enable equality testing on structure alone.
-pub fn parse_without_pos(lexer: Lexer) -> Result<Vec<Def>> {
-    let parser = Parser::new_without_pos_tracking(lexer);
-    parser.parse_defs()
+pub fn parse_without_pos(lexer: Lexer) -> Result<Vec<Def>> { unreachable!() 
+
+
 }
 
 /// The ISLE parser.
@@ -45,12 +45,12 @@ impl<'a> Parser<'a> {
         }
     }
 
-    fn new_without_pos_tracking(lexer: Lexer<'a>) -> Parser<'a> {
-        Parser {
-            lexer,
-            disable_pos: true,
-        }
-    }
+    fn new_without_pos_tracking(lexer: Lexer<'a>) -> Parser<'a> { unreachable!() 
+
+
+
+
+}
 
     fn error(&self, pos: Pos, msg: String) -> Error {
         Error::ParseError {

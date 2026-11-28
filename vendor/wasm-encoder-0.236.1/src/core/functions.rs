@@ -29,36 +29,36 @@ pub struct FunctionSection {
 
 impl FunctionSection {
     /// Construct a new module function section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of functions in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a function in a module's function section.
-    pub fn function(&mut self, type_index: u32) -> &mut Self {
-        type_index.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn function(&mut self, type_index: u32) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for FunctionSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for FunctionSection {
-    fn id(&self) -> u8 {
-        SectionId::Function.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

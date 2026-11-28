@@ -42,28 +42,28 @@ pub struct ResolverConfig {
 
 impl ResolverConfig {
     /// Creates a new empty configuration
-    pub fn new() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google).
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
     ///
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn google() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::google(),
-        }
-    }
+    pub fn google() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just TLS lookups
     ///
@@ -72,14 +72,14 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn google_tls() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::google_tls(),
-        }
-    }
+    pub fn google_tls() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just HTTPS lookups
     ///
@@ -88,14 +88,14 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn google_https() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::google_https(),
-        }
-    }
+    pub fn google_https() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just HTTP/3 lookups
     ///
@@ -104,28 +104,28 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-h3")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-h3")))]
-    pub fn google_h3() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::google_h3(),
-        }
-    }
+    pub fn google_h3() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare).
     ///
     /// Please see: <https://www.cloudflare.com/dns/>
     ///
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn cloudflare() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::cloudflare(),
-        }
-    }
+    pub fn cloudflare() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just TLS lookups
     ///
@@ -134,14 +134,14 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn cloudflare_tls() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::cloudflare_tls(),
-        }
-    }
+    pub fn cloudflare_tls() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just HTTPS lookups
     ///
@@ -150,28 +150,28 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn cloudflare_https() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::cloudflare_https(),
-        }
-    }
+    pub fn cloudflare_https() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings (thank you, Quad9).
     ///
     /// Please see: <https://www.quad9.net/faq/>
     ///
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
-    pub fn quad9() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::quad9(),
-        }
-    }
+    pub fn quad9() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just TLS lookups
     ///
@@ -180,14 +180,14 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn quad9_tls() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::quad9_tls(),
-        }
-    }
+    pub fn quad9_tls() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just HTTPS lookups
     ///
@@ -196,14 +196,14 @@ impl ResolverConfig {
     /// NameServerConfigGroups can be combined to use a set of different providers, see `NameServerConfigGroup` and `ResolverConfig::from_parts`
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn quad9_https() -> Self {
-        Self {
-            // TODO: this should get the hostname and use the basename as the default
-            domain: None,
-            search: vec![],
-            name_servers: NameServerConfigGroup::quad9_https(),
-        }
-    }
+    pub fn quad9_https() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Create a ResolverConfig with all parts specified
     ///
@@ -232,10 +232,10 @@ impl ResolverConfig {
     }
 
     /// Set the domain of the entity querying results.
-    pub fn set_domain(&mut self, domain: Name) {
-        self.domain = Some(domain.clone());
-        self.search = vec![domain];
-    }
+    pub fn set_domain(&mut self, domain: Name) { unreachable!() 
+
+
+}
 
     /// Returns the search domains
     ///
@@ -245,15 +245,15 @@ impl ResolverConfig {
     }
 
     /// Add a search domain
-    pub fn add_search(&mut self, search: Name) {
-        self.search.push(search)
-    }
+    pub fn add_search(&mut self, search: Name) { unreachable!() 
+
+}
 
     // TODO: consider allowing options per NameServer... like different timeouts?
     /// Add the configuration for a name server
-    pub fn add_name_server(&mut self, name_server: NameServerConfig) {
-        self.name_servers.push(name_server);
-    }
+    pub fn add_name_server(&mut self, name_server: NameServerConfig) { unreachable!() 
+
+}
 
     /// Returns a reference to the name servers
     pub fn name_servers(&self) -> &[NameServerConfig] {
@@ -263,9 +263,9 @@ impl ResolverConfig {
     /// return the associated TlsClientConfig
     #[cfg(feature = "dns-over-rustls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-rustls")))]
-    pub fn client_config(&self) -> &Option<TlsClientConfig> {
-        &self.name_servers.1
-    }
+    pub fn client_config(&self) -> &Option<TlsClientConfig> { unreachable!() 
+
+}
 
     /// adds the `rustls::ClientConf` for every configured NameServer
     /// of the Resolver.
@@ -301,18 +301,18 @@ impl ResolverConfig {
     /// ```
     #[cfg(feature = "dns-over-rustls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-rustls")))]
-    pub fn set_tls_client_config(&mut self, client_config: Arc<ClientConfig>) {
-        self.name_servers = self.name_servers.clone().with_client_config(client_config);
-    }
+    pub fn set_tls_client_config(&mut self, client_config: Arc<ClientConfig>) { unreachable!() 
+
+}
 }
 
 impl Default for ResolverConfig {
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google).
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
-    fn default() -> Self {
-        Self::google()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// The protocol on which a NameServer should be communicated with
@@ -347,22 +347,22 @@ pub enum Protocol {
 }
 
 impl fmt::Display for Protocol {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let protocol = match self {
-            Self::Udp => "udp",
-            Self::Tcp => "tcp",
-            #[cfg(feature = "dns-over-tls")]
-            Self::Tls => "tls",
-            #[cfg(feature = "dns-over-https")]
-            Self::Https => "https",
-            #[cfg(feature = "dns-over-quic")]
-            Self::Quic => "quic",
-            #[cfg(feature = "dns-over-h3")]
-            Self::H3 => "h3",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.write_str(protocol)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Protocol {
@@ -389,27 +389,27 @@ impl Protocol {
     }
 
     /// Is this an encrypted protocol, i.e. TLS or HTTPS
-    pub fn is_encrypted(self) -> bool {
-        match self {
-            Self::Udp => false,
-            Self::Tcp => false,
-            #[cfg(feature = "dns-over-tls")]
-            Self::Tls => true,
-            #[cfg(feature = "dns-over-https")]
-            Self::Https => true,
-            #[cfg(feature = "dns-over-quic")]
-            Self::Quic => true,
-            #[cfg(feature = "dns-over-h3")]
-            Self::H3 => true,
-        }
-    }
+    pub fn is_encrypted(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Protocol {
     /// Default protocol should be UDP, which is supported by all DNS servers
-    fn default() -> Self {
-        Self::Udp
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// a compatibility wrapper around rustls
@@ -421,9 +421,9 @@ pub struct TlsClientConfig(pub Arc<ClientConfig>);
 
 #[cfg(feature = "dns-over-rustls")]
 impl std::cmp::PartialEq for TlsClientConfig {
-    fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.0, &other.0)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "dns-over-rustls")]
@@ -431,9 +431,9 @@ impl std::cmp::Eq for TlsClientConfig {}
 
 #[cfg(feature = "dns-over-rustls")]
 impl std::fmt::Debug for TlsClientConfig {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "rustls client config")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Configuration for the NameServer
@@ -476,29 +476,29 @@ pub struct NameServerConfig {
 
 impl NameServerConfig {
     /// Constructs a Nameserver configuration with some basic defaults
-    pub fn new(socket_addr: SocketAddr, protocol: Protocol) -> Self {
-        Self {
-            socket_addr,
-            protocol,
-            trust_negative_responses: true,
-            tls_dns_name: None,
-            #[cfg(feature = "dns-over-rustls")]
-            tls_config: None,
-            bind_addr: None,
-        }
-    }
+    pub fn new(socket_addr: SocketAddr, protocol: Protocol) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for NameServerConfig {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}:", self.protocol)?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if let Some(ref tls_dns_name) = self.tls_dns_name {
-            write!(f, "{tls_dns_name}@")?;
-        }
 
-        write!(f, "{}", self.socket_addr)
-    }
+
+
+
+
+
+}
 }
 
 /// A set of name_servers to associate with a [`ResolverConfig`].
@@ -517,9 +517,9 @@ impl SerializeT for NameServerConfigGroup {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "serde-config", feature = "dns-over-rustls"))]
@@ -527,65 +527,65 @@ impl<'de> DeserializeT<'de> for NameServerConfigGroup {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Vec::deserialize(deserializer).map(|nameservers| Self(nameservers, None))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl NameServerConfigGroup {
     /// Creates a new `NameServerConfigGroup` with a default size of 2
-    pub fn new() -> Self {
-        // this might be a nice opportunity for SmallVec
-        //   most name_server configs will be 2.
-        Self::with_capacity(2)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new `NameServiceConfigGroup` with the specified capacity
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self(
-            Vec::with_capacity(capacity),
-            #[cfg(feature = "dns-over-rustls")]
-            None,
-        )
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the inner vec of configs
-    pub fn into_inner(self) -> Vec<NameServerConfig> {
-        self.0
-    }
+    pub fn into_inner(self) -> Vec<NameServerConfig> { unreachable!() 
+
+}
 
     /// Configure a NameServer address and port
     ///
     /// This will create UDP and TCP connections, using the same port.
-    pub fn from_ips_clear(ips: &[IpAddr], port: u16, trust_negative_responses: bool) -> Self {
-        let mut name_servers = Self::with_capacity(ips.len());
+    pub fn from_ips_clear(ips: &[IpAddr], port: u16, trust_negative_responses: bool) -> Self { unreachable!() 
 
-        for ip in ips {
-            let udp = NameServerConfig {
-                socket_addr: SocketAddr::new(*ip, port),
-                protocol: Protocol::Udp,
-                tls_dns_name: None,
-                trust_negative_responses,
-                #[cfg(feature = "dns-over-rustls")]
-                tls_config: None,
-                bind_addr: None,
-            };
-            let tcp = NameServerConfig {
-                socket_addr: SocketAddr::new(*ip, port),
-                protocol: Protocol::Tcp,
-                tls_dns_name: None,
-                trust_negative_responses,
-                #[cfg(feature = "dns-over-rustls")]
-                tls_config: None,
-                bind_addr: None,
-            };
 
-            name_servers.push(udp);
-            name_servers.push(tcp);
-        }
 
-        name_servers
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(any(feature = "dns-over-tls", feature = "dns-over-https"))]
     fn from_ips_encrypted(
@@ -594,27 +594,27 @@ impl NameServerConfigGroup {
         tls_dns_name: String,
         protocol: Protocol,
         trust_negative_responses: bool,
-    ) -> Self {
-        assert!(protocol.is_encrypted());
+    ) -> Self { unreachable!() 
 
-        let mut name_servers = Self::with_capacity(ips.len());
 
-        for ip in ips {
-            let config = NameServerConfig {
-                socket_addr: SocketAddr::new(*ip, port),
-                protocol,
-                tls_dns_name: Some(tls_dns_name.clone()),
-                trust_negative_responses,
-                #[cfg(feature = "dns-over-rustls")]
-                tls_config: None,
-                bind_addr: None,
-            };
 
-            name_servers.push(config);
-        }
 
-        name_servers
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Configure a NameServer address and port for DNS-over-TLS
     ///
@@ -626,15 +626,15 @@ impl NameServerConfigGroup {
         port: u16,
         tls_dns_name: String,
         trust_negative_responses: bool,
-    ) -> Self {
-        Self::from_ips_encrypted(
-            ips,
-            port,
-            tls_dns_name,
-            Protocol::Tls,
-            trust_negative_responses,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Configure a NameServer address and port for DNS-over-HTTPS
     ///
@@ -646,15 +646,15 @@ impl NameServerConfigGroup {
         port: u16,
         tls_dns_name: String,
         trust_negative_responses: bool,
-    ) -> Self {
-        Self::from_ips_encrypted(
-            ips,
-            port,
-            tls_dns_name,
-            Protocol::Https,
-            trust_negative_responses,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Configure a NameServer address and port for DNS-over-QUIC
     ///
@@ -666,15 +666,15 @@ impl NameServerConfigGroup {
         port: u16,
         tls_dns_name: String,
         trust_negative_responses: bool,
-    ) -> Self {
-        Self::from_ips_encrypted(
-            ips,
-            port,
-            tls_dns_name,
-            Protocol::Quic,
-            trust_negative_responses,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Configure a NameServer address and port for DNS-over-HTTP/3
     ///
@@ -686,99 +686,99 @@ impl NameServerConfigGroup {
         port: u16,
         tls_dns_name: String,
         trust_negative_responses: bool,
-    ) -> Self {
-        Self::from_ips_encrypted(
-            ips,
-            port,
-            tls_dns_name,
-            Protocol::H3,
-            trust_negative_responses,
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google).
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
-    pub fn google() -> Self {
-        Self::from_ips_clear(GOOGLE_IPS, 53, true)
-    }
+    pub fn google() -> Self { unreachable!() 
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just TLS lookups
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn google_tls() -> Self {
-        Self::from_ips_tls(GOOGLE_IPS, 853, "dns.google".to_string(), true)
-    }
+    pub fn google_tls() -> Self { unreachable!() 
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just HTTPS lookups
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn google_https() -> Self {
-        Self::from_ips_https(GOOGLE_IPS, 443, "dns.google".to_string(), true)
-    }
+    pub fn google_https() -> Self { unreachable!() 
+
+}
 
     /// Creates a default configuration, using `8.8.8.8`, `8.8.4.4` and `2001:4860:4860::8888`, `2001:4860:4860::8844` (thank you, Google). This limits the registered connections to just HTTP/3 lookups
     ///
     /// Please see Google's [privacy statement](https://developers.google.com/speed/public-dns/privacy) for important information about what they track, many ISP's track similar information in DNS. To use the system configuration see: `Resolver::from_system_conf` and `AsyncResolver::from_system_conf`
     #[cfg(feature = "dns-over-h3")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-h3")))]
-    pub fn google_h3() -> Self {
-        Self::from_ips_h3(GOOGLE_IPS, 443, "dns.google".to_string(), true)
-    }
+    pub fn google_h3() -> Self { unreachable!() 
+
+}
 
     /// Creates a default configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare).
     ///
     /// Please see: <https://www.cloudflare.com/dns/>
-    pub fn cloudflare() -> Self {
-        Self::from_ips_clear(CLOUDFLARE_IPS, 53, true)
-    }
+    pub fn cloudflare() -> Self { unreachable!() 
+
+}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just TLS lookups
     ///
     /// Please see: <https://www.cloudflare.com/dns/>
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn cloudflare_tls() -> Self {
-        Self::from_ips_tls(CLOUDFLARE_IPS, 853, "cloudflare-dns.com".to_string(), true)
-    }
+    pub fn cloudflare_tls() -> Self { unreachable!() 
+
+}
 
     /// Creates a configuration, using `1.1.1.1`, `1.0.0.1` and `2606:4700:4700::1111`, `2606:4700:4700::1001` (thank you, Cloudflare). This limits the registered connections to just HTTPS lookups
     ///
     /// Please see: <https://www.cloudflare.com/dns/>
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn cloudflare_https() -> Self {
-        Self::from_ips_https(CLOUDFLARE_IPS, 443, "cloudflare-dns.com".to_string(), true)
-    }
+    pub fn cloudflare_https() -> Self { unreachable!() 
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings (thank you, Quad9).
     ///
     /// Please see: <https://www.quad9.net/faq/>
-    pub fn quad9() -> Self {
-        Self::from_ips_clear(QUAD9_IPS, 53, true)
-    }
+    pub fn quad9() -> Self { unreachable!() 
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just TLS lookups
     ///
     /// Please see: <https://www.quad9.net/faq/>
     #[cfg(feature = "dns-over-tls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-tls")))]
-    pub fn quad9_tls() -> Self {
-        Self::from_ips_tls(QUAD9_IPS, 853, "dns.quad9.net".to_string(), true)
-    }
+    pub fn quad9_tls() -> Self { unreachable!() 
+
+}
 
     /// Creates a configuration, using `9.9.9.9`, `149.112.112.112` and `2620:fe::fe`, `2620:fe::fe:9`, the "secure" variants of the quad9 settings. This limits the registered connections to just HTTPS lookups
     ///
     /// Please see: <https://www.quad9.net/faq/>
     #[cfg(feature = "dns-over-https")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-https")))]
-    pub fn quad9_https() -> Self {
-        Self::from_ips_https(QUAD9_IPS, 443, "dns.quad9.net".to_string(), true)
-    }
+    pub fn quad9_https() -> Self { unreachable!() 
+
+}
 
     /// Merges this set of [`NameServerConfig`]s with the other
     ///
@@ -794,37 +794,37 @@ impl NameServerConfigGroup {
     /// assert!(group.iter().any(|c| c.socket_addr == SocketAddr::new(Ipv4Addr::new(1, 1, 1, 1).into(), 53)));
     /// assert!(group.iter().any(|c| c.socket_addr == SocketAddr::new(Ipv4Addr::new(9, 9, 9, 9).into(), 53)));
     /// ```
-    pub fn merge(&mut self, mut other: Self) {
-        #[cfg(not(feature = "dns-over-rustls"))]
-        {
-            self.append(&mut other);
-        }
-        #[cfg(feature = "dns-over-rustls")]
-        {
-            self.0.append(&mut other);
-        }
-    }
+    pub fn merge(&mut self, mut other: Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// add a [`rustls::ClientConfig`]
     #[cfg(feature = "dns-over-rustls")]
     #[cfg_attr(docsrs, doc(cfg(feature = "dns-over-rustls")))]
-    pub fn with_client_config(self, client_config: Arc<ClientConfig>) -> Self {
-        Self(self.0, Some(TlsClientConfig(client_config)))
-    }
+    pub fn with_client_config(self, client_config: Arc<ClientConfig>) -> Self { unreachable!() 
+
+}
 
     /// Sets the client address (IP and port) to connect from on all name servers.
-    pub fn with_bind_addr(mut self, bind_addr: Option<SocketAddr>) -> Self {
-        for server in &mut self.0 {
-            server.bind_addr = bind_addr;
-        }
-        self
-    }
+    pub fn with_bind_addr(mut self, bind_addr: Option<SocketAddr>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for NameServerConfigGroup {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for NameServerConfigGroup {
@@ -835,9 +835,9 @@ impl Deref for NameServerConfigGroup {
 }
 
 impl DerefMut for NameServerConfigGroup {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl From<Vec<NameServerConfig>> for NameServerConfigGroup {

@@ -162,9 +162,9 @@ alt_trait!(A B C D E F G H I J K L M N O P Q R S T U);
 impl<Input, Output, Error: ParseError<Input>, A: Parser<Input, Output, Error>>
   Alt<Input, Output, Error> for (A,)
 {
-  fn choice(&mut self, input: Input) -> IResult<Input, Output, Error> {
-    self.0.parse(input)
-  }
+  fn choice(&mut self, input: Input) -> IResult<Input, Output, Error> { unreachable!() 
+
+}
 }
 
 macro_rules! permutation_trait(

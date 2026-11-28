@@ -68,9 +68,9 @@ impl<const CHUNK_SIZE: usize> ReadBuffer<CHUNK_SIZE> {
 }
 
 impl<const CHUNK_SIZE: usize> Buf for ReadBuffer<CHUNK_SIZE> {
-    fn remaining(&self) -> usize {
-        Buf::remaining(self.as_cursor())
-    }
+    fn remaining(&self) -> usize { unreachable!() 
+
+}
 
     fn chunk(&self) -> &[u8] {
         Buf::chunk(self.as_cursor())
@@ -82,9 +82,9 @@ impl<const CHUNK_SIZE: usize> Buf for ReadBuffer<CHUNK_SIZE> {
 }
 
 impl<const CHUNK_SIZE: usize> Default for ReadBuffer<CHUNK_SIZE> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

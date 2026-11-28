@@ -13,9 +13,9 @@ impl OfflineTxEvaluator {
 }
 
 impl Default for OfflineTxEvaluator {
-    fn default() -> Self {
-        OfflineTxEvaluator::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl OfflineTxEvaluator {

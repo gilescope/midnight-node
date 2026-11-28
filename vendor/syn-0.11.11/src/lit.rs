@@ -42,27 +42,27 @@ impl<'a> From<&'a str> for Lit {
 }
 
 impl From<Vec<u8>> for Lit {
-    fn from(input: Vec<u8>) -> Lit {
-        Lit::ByteStr(input, StrStyle::Cooked)
-    }
+    fn from(input: Vec<u8>) -> Lit { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for Lit {
-    fn from(input: &[u8]) -> Lit {
-        Lit::ByteStr(input.into(), StrStyle::Cooked)
-    }
+    fn from(input: &[u8]) -> Lit { unreachable!() 
+
+}
 }
 
 impl From<char> for Lit {
-    fn from(input: char) -> Lit {
-        Lit::Char(input)
-    }
+    fn from(input: char) -> Lit { unreachable!() 
+
+}
 }
 
 impl From<bool> for Lit {
-    fn from(input: bool) -> Lit {
-        Lit::Bool(input)
-    }
+    fn from(input: bool) -> Lit { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]

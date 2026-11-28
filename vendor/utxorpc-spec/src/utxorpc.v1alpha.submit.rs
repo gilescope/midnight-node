@@ -194,26 +194,26 @@ impl Stage {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Stage::Unspecified => "STAGE_UNSPECIFIED",
-            Stage::Acknowledged => "STAGE_ACKNOWLEDGED",
-            Stage::Mempool => "STAGE_MEMPOOL",
-            Stage::Network => "STAGE_NETWORK",
-            Stage::Confirmed => "STAGE_CONFIRMED",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "STAGE_UNSPECIFIED" => Some(Self::Unspecified),
-            "STAGE_ACKNOWLEDGED" => Some(Self::Acknowledged),
-            "STAGE_MEMPOOL" => Some(Self::Mempool),
-            "STAGE_NETWORK" => Some(Self::Network),
-            "STAGE_CONFIRMED" => Some(Self::Confirmed),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 /// Encoded file descriptor set for the `utxorpc.v1alpha.submit` package
 pub const FILE_DESCRIPTOR_SET: &[u8] = &[

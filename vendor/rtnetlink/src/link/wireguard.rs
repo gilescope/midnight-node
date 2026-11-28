@@ -26,17 +26,17 @@ pub struct LinkWireguard;
 
 impl LinkWireguard {
     /// Equal to `LinkMessageBuilder::<LinkWireguard>::new()`
-    pub fn new(name: &str) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkWireguard>::new(name)
-    }
+    pub fn new(name: &str) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl LinkMessageBuilder<LinkWireguard> {
     /// Create [LinkMessageBuilder] for wireguard
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkWireguard>::new_with_info_kind(
-            InfoKind::Wireguard,
-        )
-        .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
+
+
+
+
+}
 }

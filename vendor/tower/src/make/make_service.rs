@@ -79,12 +79,12 @@ pub trait MakeService<Target, Request>: Sealed<(Target, Request)> {
     fn into_service(self) -> IntoService<Self, Request>
     where
         Self: Sized,
-    {
-        IntoService {
-            make: self,
-            _marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Convert this [`MakeService`] into a [`Service`] without consuming the original [`MakeService`].
     ///
@@ -121,12 +121,12 @@ pub trait MakeService<Target, Request>: Sealed<(Target, Request)> {
     fn as_service(&mut self) -> AsService<'_, Self, Request>
     where
         Self: Sized,
-    {
-        AsService {
-            make: self,
-            _marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M, S, Target, Request> Sealed<(Target, Request)> for M
@@ -147,13 +147,13 @@ where
     type MakeError = M::Error;
     type Future = M::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::MakeError>> {
-        Service::poll_ready(self, cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::MakeError>> { unreachable!() 
 
-    fn make_service(&mut self, target: Target) -> Self::Future {
-        Service::call(self, target)
-    }
+}
+
+    fn make_service(&mut self, target: Target) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// Service returned by [`MakeService::into_service`][into].
@@ -170,23 +170,23 @@ impl<M, Request> Clone for IntoService<M, Request>
 where
     M: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            make: self.make.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M, Request> fmt::Debug for IntoService<M, Request>
 where
     M: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("IntoService")
-            .field("make", &self.make)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<M, S, Target, Request> Service<Target> for IntoService<M, Request>
@@ -199,14 +199,14 @@ where
     type Future = M::Future;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.make.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, target: Target) -> Self::Future {
-        self.make.make_service(target)
-    }
+    fn call(&mut self, target: Target) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// Service returned by [`MakeService::as_service`][as].
@@ -223,11 +223,11 @@ impl<M, Request> fmt::Debug for AsService<'_, M, Request>
 where
     M: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AsService")
-            .field("make", &self.make)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<M, S, Target, Request> Service<Target> for AsService<'_, M, Request>
@@ -240,12 +240,12 @@ where
     type Future = M::Future;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.make.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, target: Target) -> Self::Future {
-        self.make.make_service(target)
-    }
+    fn call(&mut self, target: Target) -> Self::Future { unreachable!() 
+
+}
 }

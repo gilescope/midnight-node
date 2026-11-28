@@ -209,9 +209,9 @@ pub struct PoolIds {
 }
 
 impl From<Pools> for PoolIds {
-    fn from(hashes: Pools) -> Self {
-        Self { hashes }
-    }
+    fn from(hashes: Pools) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Encode, Decode, PartialEq, Clone)]
@@ -280,9 +280,9 @@ pub struct StakeAddr {
 }
 
 impl From<(u8, Bytes)> for StakeAddr {
-    fn from((addr_type, payload): (u8, Bytes)) -> Self {
-        Self { addr_type, payload }
-    }
+    fn from((addr_type, payload): (u8, Bytes)) -> Self { unreachable!() 
+
+}
 }
 
 pub type StakeAddrs = BTreeSet<StakeAddr>;
@@ -443,73 +443,73 @@ pub struct GenesisConfig {
 }
 
 /// Get the current tip of the ledger.
-pub async fn get_chain_point(client: &mut Client) -> Result<Point, ClientError> {
-    let query = Request::GetChainPoint;
-    let result = client.query(query).await?;
+pub async fn get_chain_point(client: &mut Client) -> Result<Point, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
 }
 
 /// Get the current era.
-pub async fn get_current_era(client: &mut Client) -> Result<Era, ClientError> {
-    let query = HardForkQuery::GetCurrentEra;
-    let query = LedgerQuery::HardForkQuery(query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+pub async fn get_current_era(client: &mut Client) -> Result<Era, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the system start time.
-pub async fn get_system_start(client: &mut Client) -> Result<SystemStart, ClientError> {
-    let query = Request::GetSystemStart;
-    let result = client.query(query).await?;
+pub async fn get_system_start(client: &mut Client) -> Result<SystemStart, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
 }
 
 /// Get the block number for the current tip.
-pub async fn get_chain_block_no(client: &mut Client) -> Result<ChainBlockNumber, ClientError> {
-    let query = Request::GetChainBlockNo;
-    let result = client.query(query).await?;
+pub async fn get_chain_block_no(client: &mut Client) -> Result<ChainBlockNumber, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
 }
 
 /// Get the current protocol parameters.
 pub async fn get_current_pparams(
     client: &mut Client,
     era: u16,
-) -> Result<Vec<ProtocolParam>, ClientError> {
-    let query = BlockQuery::GetCurrentPParams;
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<Vec<ProtocolParam>, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the block number for the current tip.
-pub async fn get_block_epoch_number(client: &mut Client, era: u16) -> Result<u32, ClientError> {
-    let query = BlockQuery::GetEpochNo;
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let (result,): (_,) = client.query(query).await?;
+pub async fn get_block_epoch_number(client: &mut Client, era: u16) -> Result<u32, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the current stake distribution for the given era.
 pub async fn get_stake_distribution(
     client: &mut Client,
     era: u16,
-) -> Result<StakeDistribution, ClientError> {
-    let query = BlockQuery::GetStakeDistribution;
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<StakeDistribution, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the UTxO set for the given era.
@@ -517,13 +517,13 @@ pub async fn get_utxo_by_address(
     client: &mut Client,
     era: u16,
     addrs: Addrs,
-) -> Result<UTxOByAddress, ClientError> {
-    let query = BlockQuery::GetUTxOByAddress(addrs);
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<UTxOByAddress, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get stake snapshots for the given era and stake pools.
@@ -534,26 +534,26 @@ pub async fn get_stake_snapshots(
     client: &mut Client,
     era: u16,
     pools: BTreeSet<Bytes>,
-) -> Result<StakeSnapshot, ClientError> {
-    let query = BlockQuery::GetStakeSnapshots(pools);
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<StakeSnapshot, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 pub async fn get_cbor(
     client: &mut Client,
     era: u16,
     query: BlockQuery,
-) -> Result<Vec<TagWrap<Bytes, 24>>, ClientError> {
-    let query = BlockQuery::GetCBOR(Box::new(query));
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<Vec<TagWrap<Bytes, 24>>, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get parameters for the given pools.
@@ -561,26 +561,26 @@ pub async fn get_stake_pool_params(
     client: &mut Client,
     era: u16,
     pool_ids: PoolIds,
-) -> Result<BTreeMap<Bytes, PoolParams>, ClientError> {
-    let query = BlockQuery::GetStakePoolParams(pool_ids);
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result: (_,) = client.query(query).await?;
+) -> Result<BTreeMap<Bytes, PoolParams>, ClientError> { unreachable!() 
 
-    Ok(result.0)
+
+
+
+
+
 }
 
 /// Get the genesis configuration for the given era.
 pub async fn get_genesis_config(
     client: &mut Client,
     era: u16,
-) -> Result<Vec<GenesisConfig>, ClientError> {
-    let query = BlockQuery::GetGenesisConfig;
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<Vec<GenesisConfig>, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the delegations and rewards for the given stake addresses.
@@ -588,13 +588,13 @@ pub async fn get_filtered_delegations_rewards(
     client: &mut Client,
     era: u16,
     addrs: StakeAddrs,
-) -> Result<FilteredDelegsRewards, ClientError> {
-    let query = BlockQuery::GetFilteredDelegationsAndRewardAccounts(addrs);
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<FilteredDelegsRewards, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get a subset of the UTxO, filtered by transaction input.
@@ -602,21 +602,21 @@ pub async fn get_utxo_by_txin(
     client: &mut Client,
     era: u16,
     txins: TxIns,
-) -> Result<UTxOByTxin, ClientError> {
-    let query = BlockQuery::GetUTxOByTxIn(txins);
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+) -> Result<UTxOByTxin, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }
 
 /// Get the /entire/ UTxO.
-pub async fn get_utxo_whole(client: &mut Client, era: u16) -> Result<UTxOWhole, ClientError> {
-    let query = BlockQuery::GetUTxOWhole;
-    let query = LedgerQuery::BlockQuery(era, query);
-    let query = Request::LedgerQuery(query);
-    let result = client.query(query).await?;
+pub async fn get_utxo_whole(client: &mut Client, era: u16) -> Result<UTxOWhole, ClientError> { unreachable!() 
 
-    Ok(result)
+
+
+
+
+
 }

@@ -72,39 +72,39 @@ pub struct ActiveLeavesUpdate {
 
 impl ActiveLeavesUpdate {
 	/// Create a `ActiveLeavesUpdate` with a single activated hash
-	pub fn start_work(activated: ActivatedLeaf) -> Self {
-		Self { activated: Some(activated), ..Default::default() }
-	}
+	pub fn start_work(activated: ActivatedLeaf) -> Self { unreachable!() 
+
+}
 
 	/// Create a `ActiveLeavesUpdate` with a single deactivated hash
-	pub fn stop_work(hash: Hash) -> Self {
-		Self { deactivated: [hash][..].into(), ..Default::default() }
-	}
+	pub fn stop_work(hash: Hash) -> Self { unreachable!() 
+
+}
 
 	/// Is this update empty and doesn't contain any information?
-	pub fn is_empty(&self) -> bool {
-		self.activated.is_none() && self.deactivated.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq for ActiveLeavesUpdate {
 	/// Equality for `ActiveLeavesUpdate` doesn't imply bitwise equality.
 	///
 	/// Instead, it means equality when `activated` and `deactivated` are considered as sets.
-	fn eq(&self, other: &Self) -> bool {
-		self.activated.as_ref().map(|a| a.hash) == other.activated.as_ref().map(|a| a.hash) &&
-			self.deactivated.len() == other.deactivated.len() &&
-			self.deactivated.iter().all(|a| other.deactivated.contains(a))
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for ActiveLeavesUpdate {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.debug_struct("ActiveLeavesUpdate")
-			.field("activated", &self.activated)
-			.field("deactivated", &self.deactivated)
-			.finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Signals sent by an overseer to a subsystem.

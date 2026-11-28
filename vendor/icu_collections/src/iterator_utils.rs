@@ -15,9 +15,9 @@ impl<I, T: Eq> RangeListIteratorCoalescer<I, T>
 where
     I: Iterator<Item = CodePointMapRange<T>>,
 {
-    pub fn new(iter: I) -> Self {
-        Self { iter, peek: None }
-    }
+    pub fn new(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, T: Eq> Iterator for RangeListIteratorCoalescer<I, T>
@@ -26,36 +26,36 @@ where
 {
     type Item = CodePointMapRange<T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        // Get the initial range we're working with: either a leftover
-        // range from last time, or the next range
-        let mut ret = if let Some(peek) = self.peek.take() {
-            peek
-        } else if let Some(next) = self.iter.next() {
-            next
-        } else {
-            // No ranges, exit early
-            return None;
-        };
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        // Keep pulling ranges
-        #[expect(clippy::while_let_on_iterator)]
-        // can't move the iterator, also we want it to be explicit that we're not draining the iterator
-        while let Some(next) = self.iter.next() {
-            if *next.range.start() == ret.range.end() + 1 && next.value == ret.value {
-                // Range has no gap, coalesce
-                ret.range = *ret.range.start()..=*next.range.end();
-            } else {
-                // Range has a gap, return what we have so far, update
-                // peek
-                self.peek = Some(next);
-                return Some(ret);
-            }
-        }
 
-        // Ran out of elements, exit
-        Some(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

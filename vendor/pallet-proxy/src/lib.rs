@@ -798,9 +798,9 @@ impl<T: Config> Pallet<T> {
 	) -> (
 		BoundedVec<ProxyDefinition<T::AccountId, T::ProxyType, BlockNumberFor<T>>, T::MaxProxies>,
 		BalanceOf<T>,
-	) {
-		Proxies::<T>::get(account)
-	}
+	) { unreachable!() 
+
+}
 
 	/// Public function to announcements storage.
 	pub fn announcements(
@@ -808,9 +808,9 @@ impl<T: Config> Pallet<T> {
 	) -> (
 		BoundedVec<Announcement<T::AccountId, CallHashOf<T>, BlockNumberFor<T>>, T::MaxPending>,
 		BalanceOf<T>,
-	) {
-		Announcements::<T>::get(account)
-	}
+	) { unreachable!() 
+
+}
 
 	/// Calculate the address of an pure account.
 	///
@@ -828,19 +828,19 @@ impl<T: Config> Pallet<T> {
 		proxy_type: &T::ProxyType,
 		index: u16,
 		maybe_when: Option<(BlockNumberFor<T>, u32)>,
-	) -> T::AccountId {
-		let (height, ext_index) = maybe_when.unwrap_or_else(|| {
-			(
-				T::BlockNumberProvider::current_block_number(),
-				frame_system::Pallet::<T>::extrinsic_index().unwrap_or_default(),
-			)
-		});
+	) -> T::AccountId { unreachable!() 
 
-		let entropy = (b"modlpy/proxy____", who, height, ext_index, proxy_type, index)
-			.using_encoded(blake2_256);
-		Decode::decode(&mut TrailingZeroInput::new(entropy.as_ref()))
-			.expect("infinite length input; no invalid inputs for type; qed")
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Register a proxy account for the delegator that is able to make calls on its behalf.
 	///
@@ -855,32 +855,32 @@ impl<T: Config> Pallet<T> {
 		delegatee: T::AccountId,
 		proxy_type: T::ProxyType,
 		delay: BlockNumberFor<T>,
-	) -> DispatchResult {
-		ensure!(delegator != &delegatee, Error::<T>::NoSelfProxy);
-		Proxies::<T>::try_mutate(delegator, |(ref mut proxies, ref mut deposit)| {
-			let proxy_def = ProxyDefinition {
-				delegate: delegatee.clone(),
-				proxy_type: proxy_type.clone(),
-				delay,
-			};
-			let i = proxies.binary_search(&proxy_def).err().ok_or(Error::<T>::Duplicate)?;
-			proxies.try_insert(i, proxy_def).map_err(|_| Error::<T>::TooMany)?;
-			let new_deposit = Self::deposit(proxies.len() as u32);
-			if new_deposit > *deposit {
-				T::Currency::reserve(delegator, new_deposit - *deposit)?;
-			} else if new_deposit < *deposit {
-				T::Currency::unreserve(delegator, *deposit - new_deposit);
-			}
-			*deposit = new_deposit;
-			Self::deposit_event(Event::<T>::ProxyAdded {
-				delegator: delegator.clone(),
-				delegatee,
-				proxy_type,
-				delay,
-			});
-			Ok(())
-		})
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Unregister a proxy account for the delegator.
 	///
@@ -895,42 +895,42 @@ impl<T: Config> Pallet<T> {
 		delegatee: T::AccountId,
 		proxy_type: T::ProxyType,
 		delay: BlockNumberFor<T>,
-	) -> DispatchResult {
-		Proxies::<T>::try_mutate_exists(delegator, |x| {
-			let (mut proxies, old_deposit) = x.take().ok_or(Error::<T>::NotFound)?;
-			let proxy_def = ProxyDefinition {
-				delegate: delegatee.clone(),
-				proxy_type: proxy_type.clone(),
-				delay,
-			};
-			let i = proxies.binary_search(&proxy_def).ok().ok_or(Error::<T>::NotFound)?;
-			proxies.remove(i);
-			let new_deposit = Self::deposit(proxies.len() as u32);
-			if new_deposit > old_deposit {
-				T::Currency::reserve(delegator, new_deposit - old_deposit)?;
-			} else if new_deposit < old_deposit {
-				T::Currency::unreserve(delegator, old_deposit - new_deposit);
-			}
-			if !proxies.is_empty() {
-				*x = Some((proxies, new_deposit))
-			}
-			Self::deposit_event(Event::<T>::ProxyRemoved {
-				delegator: delegator.clone(),
-				delegatee,
-				proxy_type,
-				delay,
-			});
-			Ok(())
-		})
-	}
+	) -> DispatchResult { unreachable!() 
 
-	pub fn deposit(num_proxies: u32) -> BalanceOf<T> {
-		if num_proxies == 0 {
-			Zero::zero()
-		} else {
-			T::ProxyDepositBase::get() + T::ProxyDepositFactor::get() * num_proxies.into()
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub fn deposit(num_proxies: u32) -> BalanceOf<T> { unreachable!() 
+
+
+
+
+
+}
 
 	fn rejig_deposit(
 		who: &T::AccountId,
@@ -938,107 +938,107 @@ impl<T: Config> Pallet<T> {
 		base: BalanceOf<T>,
 		factor: BalanceOf<T>,
 		len: usize,
-	) -> Result<Option<BalanceOf<T>>, DispatchError> {
-		let new_deposit =
-			if len == 0 { BalanceOf::<T>::zero() } else { base + factor * (len as u32).into() };
-		if new_deposit > old_deposit {
-			T::Currency::reserve(who, new_deposit.saturating_sub(old_deposit))?;
-		} else if new_deposit < old_deposit {
-			let excess = old_deposit.saturating_sub(new_deposit);
-			let remaining_unreserved = T::Currency::unreserve(who, excess);
-			if !remaining_unreserved.is_zero() {
-				defensive!(
-					"Failed to unreserve full amount. (Requested, Actual)",
-					(excess, excess.saturating_sub(remaining_unreserved))
-				);
-			}
-		}
-		Ok(if len == 0 { None } else { Some(new_deposit) })
-	}
+	) -> Result<Option<BalanceOf<T>>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn edit_announcements<
 		F: FnMut(&Announcement<T::AccountId, CallHashOf<T>, BlockNumberFor<T>>) -> bool,
 	>(
 		delegate: &T::AccountId,
 		f: F,
-	) -> DispatchResult {
-		Announcements::<T>::try_mutate_exists(delegate, |x| {
-			let (mut pending, old_deposit) = x.take().ok_or(Error::<T>::NotFound)?;
-			let orig_pending_len = pending.len();
-			pending.retain(f);
-			ensure!(orig_pending_len > pending.len(), Error::<T>::NotFound);
-			*x = Self::rejig_deposit(
-				delegate,
-				old_deposit,
-				T::AnnouncementDepositBase::get(),
-				T::AnnouncementDepositFactor::get(),
-				pending.len(),
-			)?
-			.map(|deposit| (pending, deposit));
-			Ok(())
-		})
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn find_proxy(
 		real: &T::AccountId,
 		delegate: &T::AccountId,
 		force_proxy_type: Option<T::ProxyType>,
-	) -> Result<ProxyDefinition<T::AccountId, T::ProxyType, BlockNumberFor<T>>, DispatchError> {
-		let f = |x: &ProxyDefinition<T::AccountId, T::ProxyType, BlockNumberFor<T>>| -> bool {
-			&x.delegate == delegate &&
-				force_proxy_type.as_ref().map_or(true, |y| &x.proxy_type == y)
-		};
-		Ok(Proxies::<T>::get(real).0.into_iter().find(f).ok_or(Error::<T>::NotProxy)?)
-	}
+	) -> Result<ProxyDefinition<T::AccountId, T::ProxyType, BlockNumberFor<T>>, DispatchError> { unreachable!() 
+
+
+
+
+
+}
 
 	fn do_proxy(
 		def: ProxyDefinition<T::AccountId, T::ProxyType, BlockNumberFor<T>>,
 		real: T::AccountId,
 		call: <T as Config>::RuntimeCall,
-	) {
-		use frame::traits::{InstanceFilter as _, OriginTrait as _};
-		// This is a freshly authenticated new account, the origin restrictions doesn't apply.
-		let mut origin: T::RuntimeOrigin = frame_system::RawOrigin::Signed(real).into();
-		origin.add_filter(move |c: &<T as frame_system::Config>::RuntimeCall| {
-			let c = <T as Config>::RuntimeCall::from_ref(c);
-			// We make sure the proxy call does access this pallet to change modify proxies.
-			match c.is_sub_type() {
-				// Proxy call cannot add or remove a proxy with more permissions than it already
-				// has.
-				Some(Call::add_proxy { ref proxy_type, .. }) |
-				Some(Call::remove_proxy { ref proxy_type, .. })
-					if !def.proxy_type.is_superset(proxy_type) =>
-				{
-					false
-				},
-				// Proxy call cannot remove all proxies or kill pure proxies unless it has full
-				// permissions.
-				Some(Call::remove_proxies { .. }) | Some(Call::kill_pure { .. })
-					if def.proxy_type != T::ProxyType::default() =>
-				{
-					false
-				},
-				_ => def.proxy_type.filter(c),
-			}
-		});
-		let e = call.dispatch(origin);
-		Self::deposit_event(Event::ProxyExecuted { result: e.map(|_| ()).map_err(|e| e.error) });
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes all proxy delegates for a given delegator.
 	///
 	/// Parameters:
 	/// - `delegator`: The delegator account.
-	pub fn remove_all_proxy_delegates(delegator: &T::AccountId) {
-		let (proxies, old_deposit) = Proxies::<T>::take(delegator);
-		T::Currency::unreserve(delegator, old_deposit);
-		proxies.into_iter().for_each(|proxy_def| {
-			Self::deposit_event(Event::<T>::ProxyRemoved {
-				delegator: delegator.clone(),
-				delegatee: proxy_def.delegate,
-				proxy_type: proxy_def.proxy_type,
-				delay: proxy_def.delay,
-			});
-		});
-	}
+	pub fn remove_all_proxy_delegates(delegator: &T::AccountId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

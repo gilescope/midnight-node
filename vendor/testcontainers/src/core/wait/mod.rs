@@ -55,9 +55,9 @@ impl WaitFor {
     }
 
     /// Wait for the message to appear on either container's stdout or stderr.
-    pub fn message_on_either_std(message: impl AsRef<[u8]>) -> WaitFor {
-        Self::log(LogWaitStrategy::new(LogSource::BothStd, message))
-    }
+    pub fn message_on_either_std(message: impl AsRef<[u8]>) -> WaitFor { unreachable!() 
+
+}
 
     /// Wait for the message to appear on the container's stdout.
     pub fn log(log_strategy: LogWaitStrategy) -> WaitFor {
@@ -68,63 +68,63 @@ impl WaitFor {
     ///
     /// If you need to customize polling interval, use [`HealthWaitStrategy::with_poll_interval`]
     /// and create the strategy [`WaitFor::Healthcheck`] manually.
-    pub fn healthcheck() -> WaitFor {
-        WaitFor::Healthcheck(HealthWaitStrategy::default())
-    }
+    pub fn healthcheck() -> WaitFor { unreachable!() 
+
+}
 
     /// Wait for a certain HTTP response.
     #[cfg(feature = "http_wait_plain")]
     #[cfg_attr(docsrs, doc(cfg(feature = "http_wait_plain")))]
-    pub fn http(http_strategy: HttpWaitStrategy) -> WaitFor {
-        WaitFor::Http(Box::new(http_strategy))
-    }
+    pub fn http(http_strategy: HttpWaitStrategy) -> WaitFor { unreachable!() 
+
+}
 
     /// Wait for the container to exit.
-    pub fn exit(exit_strategy: ExitWaitStrategy) -> WaitFor {
-        WaitFor::Exit(exit_strategy)
-    }
+    pub fn exit(exit_strategy: ExitWaitStrategy) -> WaitFor { unreachable!() 
+
+}
 
     /// Wait for a certain amount of seconds.
     ///
     /// Generally, it's not recommended to use this method, as it's better to wait for a specific condition to be met.
-    pub fn seconds(length: u64) -> WaitFor {
-        WaitFor::Duration {
-            length: Duration::from_secs(length),
-        }
-    }
+    pub fn seconds(length: u64) -> WaitFor { unreachable!() 
+
+
+
+}
 
     /// Wait for a certain amount of millis.
     ///
     /// Generally, it's not recommended to use this method, as it's better to wait for a specific condition to be met.
-    pub fn millis(length: u64) -> WaitFor {
-        WaitFor::Duration {
-            length: Duration::from_millis(length),
-        }
-    }
+    pub fn millis(length: u64) -> WaitFor { unreachable!() 
+
+
+
+}
 
     /// Wait for a certain amount of millis specified in the environment variable.
     ///
     /// Generally, it's not recommended to use this method, as it's better to wait for a specific condition to be met.
-    pub fn millis_in_env_var(name: &'static str) -> WaitFor {
-        let additional_sleep_period = var(name).map(|value| value.parse());
+    pub fn millis_in_env_var(name: &'static str) -> WaitFor { unreachable!() 
 
-        (|| {
-            let length = additional_sleep_period.ok()?.ok()?;
 
-            Some(WaitFor::Duration {
-                length: Duration::from_millis(length),
-            })
-        })()
-        .unwrap_or(WaitFor::Nothing)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "http_wait_plain")]
 #[cfg_attr(docsrs, doc(cfg(feature = "http_wait_plain")))]
 impl From<HttpWaitStrategy> for WaitFor {
-    fn from(value: HttpWaitStrategy) -> Self {
-        Self::Http(Box::new(value))
-    }
+    fn from(value: HttpWaitStrategy) -> Self { unreachable!() 
+
+}
 }
 
 impl WaitStrategy for WaitFor {

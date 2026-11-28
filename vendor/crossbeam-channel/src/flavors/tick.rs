@@ -26,12 +26,12 @@ pub(crate) struct Channel {
 impl Channel {
     /// Creates a channel that delivers messages periodically.
     #[inline]
-    pub(crate) fn new(delivery_time: Instant, dur: Duration) -> Self {
-        Channel {
-            delivery_time: AtomicCell::new(delivery_time),
-            duration: dur,
-        }
-    }
+    pub(crate) fn new(delivery_time: Instant, dur: Duration) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to receive a message without blocking.
     #[inline]
@@ -56,38 +56,38 @@ impl Channel {
 
     /// Receives a message from the channel.
     #[inline]
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<Instant, RecvTimeoutError> {
-        loop {
-            let delivery_time = self.delivery_time.load();
-            let now = Instant::now();
+    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<Instant, RecvTimeoutError> { unreachable!() 
 
-            if let Some(d) = deadline {
-                if d < delivery_time {
-                    if now < d {
-                        thread::sleep(d - now);
-                    }
-                    return Err(RecvTimeoutError::Timeout);
-                }
-            }
 
-            if self
-                .delivery_time
-                .compare_exchange(delivery_time, delivery_time.max(now) + self.duration)
-                .is_ok()
-            {
-                if now < delivery_time {
-                    thread::sleep(delivery_time - now);
-                }
-                return Ok(delivery_time);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads a message from the channel.
     #[inline]
-    pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<Instant, ()> {
-        token.tick.ok_or(())
-    }
+    pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<Instant, ()> { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
     #[inline]
@@ -97,9 +97,9 @@ impl Channel {
 
     /// Returns `true` if the channel is full.
     #[inline]
-    pub(crate) fn is_full(&self) -> bool {
-        !self.is_empty()
-    }
+    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     #[inline]
@@ -113,54 +113,54 @@ impl Channel {
 
     /// Returns the capacity of the channel.
     #[inline]
-    pub(crate) fn capacity(&self) -> Option<usize> {
-        Some(1)
-    }
+    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl SelectHandle for Channel {
     #[inline]
-    fn try_select(&self, token: &mut Token) -> bool {
-        match self.try_recv() {
-            Ok(msg) => {
-                token.tick = Some(msg);
-                true
-            }
-            Err(TryRecvError::Disconnected) => {
-                token.tick = None;
-                true
-            }
-            Err(TryRecvError::Empty) => false,
-        }
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn deadline(&self) -> Option<Instant> {
-        Some(self.delivery_time.load())
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
+
+}
 
     #[inline]
-    fn register(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn register(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn unregister(&self, _oper: Operation) {}
 
     #[inline]
-    fn accept(&self, token: &mut Token, _cx: &Context) -> bool {
-        self.try_select(token)
-    }
+    fn accept(&self, token: &mut Token, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_ready(&self) -> bool {
-        !self.is_empty()
-    }
+    fn is_ready(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn watch(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn watch(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn unwatch(&self, _oper: Operation) {}

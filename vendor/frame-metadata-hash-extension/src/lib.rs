@@ -124,24 +124,24 @@ pub struct CheckMetadataHash<T> {
 
 impl<T> CheckMetadataHash<T> {
 	/// Creates new `TransactionExtension` to check metadata hash.
-	pub fn new(enable: bool) -> Self {
-		Self {
-			_phantom: core::marker::PhantomData,
-			mode: if enable { Mode::Enabled } else { Mode::Disabled },
-			metadata_hash: MetadataHash::FetchFromEnv,
-		}
-	}
+	pub fn new(enable: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Create an instance that uses the given `metadata_hash`.
 	///
 	/// This is useful for testing the extension.
-	pub fn new_with_custom_hash(metadata_hash: [u8; 32]) -> Self {
-		Self {
-			_phantom: core::marker::PhantomData,
-			mode: Mode::Enabled,
-			metadata_hash: MetadataHash::Custom(metadata_hash),
-		}
-	}
+	pub fn new_with_custom_hash(metadata_hash: [u8; 32]) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Config + Send + Sync> TransactionExtension<T::RuntimeCall> for CheckMetadataHash<T> {

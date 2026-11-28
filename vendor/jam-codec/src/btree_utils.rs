@@ -21,25 +21,25 @@ const CAPACITY: usize = 2 * B - 1;
 const MIN_LEN_AFTER_SPLIT: usize = B - 1;
 
 /// Estimate the mem size of a btree.
-pub fn mem_size_of_btree<T>(len: u32) -> usize {
-	if len == 0 {
-		return 0;
-	}
+pub fn mem_size_of_btree<T>(len: u32) -> usize { unreachable!() 
 
-	// We try to estimate the size of the `InternalNode` struct from:
-	// https://doc.rust-lang.org/src/alloc/collections/btree/node.rs.html#97
-	// A btree `LeafNode` has 2*B - 1 (K,V) pairs and (usize, u16, u16) overhead.
-	let leaf_node_size = size_of::<(usize, u16, u16, [T; CAPACITY])>();
-	// An `InternalNode` additionally has 2*B `usize` overhead.
-	let internal_node_size = leaf_node_size + size_of::<[usize; 2 * B]>();
-	// A node can contain between B - 1 and 2*B - 1 elements. We assume 2/3 occupancy.
-	let num_nodes = (len as usize).saturating_div((CAPACITY + MIN_LEN_AFTER_SPLIT) * 2 / 3);
 
-	// If the tree has only one node, it's a leaf node.
-	if num_nodes == 0 {
-		return leaf_node_size;
-	}
-	num_nodes.saturating_mul(internal_node_size)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

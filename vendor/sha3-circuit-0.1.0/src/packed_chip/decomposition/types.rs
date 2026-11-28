@@ -26,34 +26,34 @@ struct DecomposedDense {
 impl DecomposedDense {
     /// Represents a lane (u64) as a [`DecomposedDense`] word
     /// in a way that it can be easily (right) rotated by rot
-    fn new(v: u64, rot: usize) -> Self {
-        // get the limb sizes based on the rotation and rotate them so full limbs
-        // appear first
-        let (mut limb_sizes, q) = limb_sizes(rot);
-        limb_sizes.rotate_right(q);
-        let limbs = lane_limbs(v, rot)
-            .iter()
-            .zip(limb_sizes)
-            .map(|(&limb, limb_size)| Bits::try_from_u64(limb, limb_size).unwrap())
-            .map(DenseBits::from)
-            .collect::<Vec<_>>();
+    fn new(v: u64, rot: usize) -> Self { unreachable!() 
 
-        // never panics since upper_bound is always 64
-        let result: DenseBits = Bits::try_from_u64(v, KECCAK_LANE_SIZE).unwrap().into();
-        let full_limbs = limbs[0..NUM_FULL_LIMBS].to_owned();
-        let lo_limb = limbs[NUM_FULL_LIMBS].to_owned();
-        let small_limb_1 = limbs[NUM_FULL_LIMBS + 1].to_owned();
-        let small_limb_2 = limbs[NUM_FULL_LIMBS + 2].to_owned();
 
-        DecomposedDense {
-            _rot: rot,
-            full_limbs: full_limbs.try_into().unwrap(),
-            lo_limb,
-            small_limb_1,
-            small_limb_2,
-            result,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// struct representing a spread-decomposed lane.
@@ -73,20 +73,20 @@ pub(super) struct DecomposedSpread {
 impl DecomposedSpread {
     /// Represents a lane (u64) as a [`DecomposedSpread`] word
     /// in a way that it can be easily (right) rotated by rot
-    pub(super) fn new(v: u64, rot: usize) -> Self {
-        // get the dense form
-        let dense = DecomposedDense::new(v, rot);
+    pub(super) fn new(v: u64, rot: usize) -> Self { unreachable!() 
 
-        // convert its parts to spread bits
-        DecomposedSpread {
-            _rot: rot,
-            full_limbs: dense.full_limbs.map(|l| l.spread()),
-            lo_limb: dense.lo_limb.spread(),
-            small_limb_1: dense.small_limb_1.spread(),
-            small_limb_2: dense.small_limb_2.spread(),
-            result: dense.result.spread(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// struct representing the spreaded version of [[AssignedDecomposedDense]].

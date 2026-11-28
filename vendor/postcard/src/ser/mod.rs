@@ -48,11 +48,11 @@ pub(crate) mod serializer;
 pub fn to_slice_cobs<'a, 'b, T>(value: &'b T, buf: &'a mut [u8]) -> Result<&'a mut [u8]>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, Cobs<Slice<'a>>, &'a mut [u8]>(
-        value,
-        Cobs::try_new(Slice::new(buf))?,
-    )
+{ unreachable!() 
+
+
+
+
 }
 
 /// Serialize a `T` to the given slice, with the resulting slice containing
@@ -85,8 +85,8 @@ where
 pub fn to_slice<'a, 'b, T>(value: &'b T, buf: &'a mut [u8]) -> Result<&'a mut [u8]>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, Slice<'a>, &'a mut [u8]>(value, Slice::new(buf))
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to a `heapless::Vec<u8>`, with the `Vec` containing
@@ -120,8 +120,8 @@ where
 pub fn to_vec_cobs<T, const B: usize>(value: &T) -> Result<Vec<u8, B>>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, Cobs<HVec<B>>, Vec<u8, B>>(value, Cobs::try_new(HVec::default())?)
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to a `heapless::Vec<u8>`, with the `Vec` containing
@@ -154,8 +154,8 @@ where
 pub fn to_vec<T, const B: usize>(value: &T) -> Result<Vec<u8, B>>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, HVec<B>, Vec<u8, B>>(value, HVec::default())
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to a `std::vec::Vec<u8>`.
@@ -177,8 +177,8 @@ where
 pub fn to_stdvec<T>(value: &T) -> Result<std::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    to_allocvec(value)
+{ unreachable!() 
+
 }
 
 /// Serialize and COBS encode a `T` to a `std::vec::Vec<u8>`.
@@ -202,8 +202,8 @@ where
 pub fn to_stdvec_cobs<T>(value: &T) -> Result<std::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    to_allocvec_cobs(value)
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to an `alloc::vec::Vec<u8>`.
@@ -248,11 +248,11 @@ where
 pub fn to_allocvec_cobs<T>(value: &T) -> Result<alloc::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, Cobs<AllocVec>, alloc::vec::Vec<u8>>(
-        value,
-        Cobs::try_new(AllocVec::new())?,
-    )
+{ unreachable!() 
+
+
+
+
 }
 
 /// Serialize a `T` to a [`core::iter::Extend`],
@@ -270,8 +270,8 @@ pub fn to_extend<T, W>(value: &T, writer: W) -> Result<W>
 where
     T: Serialize + ?Sized,
     W: core::iter::Extend<u8>,
-{
-    serialize_with_flavor::<T, _, _>(value, flavors::ExtendFlavor::new(writer))
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to an [`embedded_io Write`](crate::eio::Write),
@@ -291,8 +291,8 @@ pub fn to_eio<T, W>(value: &T, writer: W) -> Result<W>
 where
     T: Serialize + ?Sized,
     W: crate::eio::Write,
-{
-    serialize_with_flavor::<T, _, _>(value, flavors::eio::WriteFlavor::new(writer))
+{ unreachable!() 
+
 }
 
 /// Serialize a `T` to a [`std::io::Write`],
@@ -312,8 +312,8 @@ pub fn to_io<T, W>(value: &T, writer: W) -> Result<W>
 where
     T: Serialize + ?Sized,
     W: std::io::Write,
-{
-    serialize_with_flavor::<T, _, _>(value, flavors::io::WriteFlavor::new(writer))
+{ unreachable!() 
+
 }
 
 /// Conveniently serialize a `T` to the given slice, with the resulting slice containing
@@ -346,8 +346,8 @@ pub fn to_slice_crc32<'a, T>(
 ) -> Result<&'a mut [u8]>
 where
     T: Serialize + ?Sized,
-{
-    flavors::crc::to_slice_u32(value, buf, digest)
+{ unreachable!() 
+
 }
 
 /// Conveniently serialize a `T` to a `heapless::Vec<u8>`, with the `Vec` containing
@@ -381,8 +381,8 @@ pub fn to_vec_crc32<T, const B: usize>(
 ) -> Result<heapless::Vec<u8, B>>
 where
     T: Serialize + ?Sized,
-{
-    flavors::crc::to_vec_u32(value, digest)
+{ unreachable!() 
+
 }
 
 /// Conveniently serialize a `T` to a `heapless::Vec<u8>`, with the `Vec` containing
@@ -412,8 +412,8 @@ where
 pub fn to_stdvec_crc32<T>(value: &T, digest: crc::Digest<'_, u32>) -> Result<std::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    flavors::crc::to_allocvec_u32(value, digest)
+{ unreachable!() 
+
 }
 
 /// Conveniently serialize a `T` to a `heapless::Vec<u8>`, with the `Vec` containing
@@ -443,8 +443,8 @@ where
 pub fn to_allocvec_crc32<T>(value: &T, digest: crc::Digest<'_, u32>) -> Result<alloc::vec::Vec<u8>>
 where
     T: Serialize + ?Sized,
-{
-    flavors::crc::to_allocvec_u32(value, digest)
+{ unreachable!() 
+
 }
 
 /// `serialize_with_flavor()` has three generic parameters, `T, F, O`.
@@ -490,8 +490,8 @@ where
 pub fn serialized_size<T>(value: &T) -> Result<usize>
 where
     T: Serialize + ?Sized,
-{
-    serialize_with_flavor::<T, flavors::Size, usize>(value, flavors::Size::default())
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "heapless")]

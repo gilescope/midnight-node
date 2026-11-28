@@ -26,9 +26,9 @@ pub struct Configuration {
 }
 
 impl Configuration {
-    pub fn builder() -> ConfigurationBuilder {
-        ConfigurationBuilder::default()
-    }
+    pub fn builder() -> ConfigurationBuilder { unreachable!() 
+
+}
 
     pub fn delivery_mode(&self) -> DeliveryMode {
         self.mode
@@ -47,13 +47,13 @@ pub struct ConfigurationBuilder {
 }
 
 impl ConfigurationBuilder {
-    pub fn build(self) -> Configuration {
-        Configuration { mode: self.mode }
-    }
+    pub fn build(self) -> Configuration { unreachable!() 
 
-    pub fn delivery_mode(self, mode: DeliveryMode) -> Self {
-        Self { mode }
-    }
+}
+
+    pub fn delivery_mode(self, mode: DeliveryMode) -> Self { unreachable!() 
+
+}
 }
 
 /// Specifies how and when an eviction notification should be delivered to an
@@ -108,9 +108,9 @@ pub enum RemovalCause {
 }
 
 impl RemovalCause {
-    pub fn was_evicted(&self) -> bool {
-        matches!(self, Self::Expired | Self::Size)
-    }
+    pub fn was_evicted(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "sync"))]

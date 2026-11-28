@@ -72,61 +72,61 @@ pub trait UpdateMessage: Debug {
 /// to reduce errors in using the Message struct as an Update, this will do the call throughs
 ///   to properly do that.
 impl UpdateMessage for Message {
-    fn id(&self) -> u16 {
-        self.id()
-    }
+    fn id(&self) -> u16 { unreachable!() 
 
-    fn add_zone(&mut self, query: Query) {
-        self.add_query(query);
-    }
+}
 
-    fn add_pre_requisite(&mut self, record: Record) {
-        self.add_answer(record);
-    }
+    fn add_zone(&mut self, query: Query) { unreachable!() 
+
+}
+
+    fn add_pre_requisite(&mut self, record: Record) { unreachable!() 
+
+}
 
     fn add_pre_requisites<R, I>(&mut self, records: R)
     where
         R: IntoIterator<Item = Record, IntoIter = I>,
         I: Iterator<Item = Record>,
-    {
-        self.add_answers(records);
-    }
+    { unreachable!() 
 
-    fn add_update(&mut self, record: Record) {
-        self.add_name_server(record);
-    }
+}
+
+    fn add_update(&mut self, record: Record) { unreachable!() 
+
+}
 
     fn add_updates<R, I>(&mut self, records: R)
     where
         R: IntoIterator<Item = Record, IntoIter = I>,
         I: Iterator<Item = Record>,
-    {
-        self.add_name_servers(records);
-    }
+    { unreachable!() 
 
-    fn add_additional(&mut self, record: Record) {
-        self.add_additional(record);
-    }
+}
 
-    fn zones(&self) -> &[Query] {
-        self.queries()
-    }
+    fn add_additional(&mut self, record: Record) { unreachable!() 
 
-    fn prerequisites(&self) -> &[Record] {
-        self.answers()
-    }
+}
 
-    fn updates(&self) -> &[Record] {
-        self.name_servers()
-    }
+    fn zones(&self) -> &[Query] { unreachable!() 
 
-    fn additionals(&self) -> &[Record] {
-        self.additionals()
-    }
+}
 
-    fn sig0(&self) -> &[Record] {
-        self.sig0()
-    }
+    fn prerequisites(&self) -> &[Record] { unreachable!() 
+
+}
+
+    fn updates(&self) -> &[Record] { unreachable!() 
+
+}
+
+    fn additionals(&self) -> &[Record] { unreachable!() 
+
+}
+
+    fn sig0(&self) -> &[Record] { unreachable!() 
+
+}
 }
 
 /// Sends a record to create on the server, this will fail if the record exists (atomicity
@@ -162,40 +162,40 @@ impl UpdateMessage for Message {
 /// * `zone_origin` - the zone name to update, i.e. SOA name
 ///
 /// The update must go to a zone authority (i.e. the server used in the ClientConnection)
-pub fn create(rrset: RecordSet, zone_origin: Name, use_edns: bool) -> Message {
-    // TODO: assert non-empty rrset?
-    assert!(zone_origin.zone_of(rrset.name()));
+pub fn create(rrset: RecordSet, zone_origin: Name, use_edns: bool) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(rrset.dns_class())
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    let mut prerequisite = Record::with(rrset.name().clone(), rrset.record_type(), 0);
-    prerequisite.set_dns_class(DNSClass::NONE);
-    message.add_pre_requisite(prerequisite);
-    message.add_updates(rrset);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Appends a record to an existing rrset, optionally require the rrset to exist (atomicity
@@ -232,42 +232,42 @@ pub fn create(rrset: RecordSet, zone_origin: Name, use_edns: bool) -> Message {
 ///
 /// The update must go to a zone authority (i.e. the server used in the ClientConnection). If
 /// the rrset does not exist and must_exist is false, then the RRSet will be created.
-pub fn append(rrset: RecordSet, zone_origin: Name, must_exist: bool, use_edns: bool) -> Message {
-    assert!(zone_origin.zone_of(rrset.name()));
+pub fn append(rrset: RecordSet, zone_origin: Name, must_exist: bool, use_edns: bool) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(rrset.dns_class())
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    if must_exist {
-        let mut prerequisite = Record::with(rrset.name().clone(), rrset.record_type(), 0);
-        prerequisite.set_dns_class(DNSClass::ANY);
-        message.add_pre_requisite(prerequisite);
-    }
 
-    message.add_updates(rrset);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Compares and if it matches, swaps it for the new value (atomicity depends on the server)
@@ -316,51 +316,51 @@ pub fn compare_and_swap(
     new: RecordSet,
     zone_origin: Name,
     use_edns: bool,
-) -> Message {
-    assert!(zone_origin.zone_of(current.name()));
-    assert!(zone_origin.zone_of(new.name()));
+) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(new.dns_class())
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    // make sure the record is what is expected
-    let mut prerequisite = current.clone();
-    prerequisite.set_ttl(0);
-    message.add_pre_requisites(prerequisite);
 
-    // add the delete for the old record
-    let mut delete = current;
-    // the class must be none for delete
-    delete.set_dns_class(DNSClass::NONE);
-    // the TTL should be 0
-    delete.set_ttl(0);
-    message.add_updates(delete);
 
-    // insert the new record...
-    message.add_updates(new);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deletes a record (by rdata) from an rrset, optionally require the rrset to exist.
@@ -399,40 +399,40 @@ pub fn compare_and_swap(
 ///
 /// The update must go to a zone authority (i.e. the server used in the ClientConnection). If
 /// the rrset does not exist and must_exist is false, then the RRSet will be deleted.
-pub fn delete_by_rdata(mut rrset: RecordSet, zone_origin: Name, use_edns: bool) -> Message {
-    assert!(zone_origin.zone_of(rrset.name()));
+pub fn delete_by_rdata(mut rrset: RecordSet, zone_origin: Name, use_edns: bool) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(rrset.dns_class())
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    // the class must be none for delete
-    rrset.set_dns_class(DNSClass::NONE);
-    // the TTL should be 0
-    rrset.set_ttl(0);
-    message.add_updates(rrset);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert(Edns::new())
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deletes an entire rrset, optionally require the rrset to exist.
@@ -469,42 +469,42 @@ pub fn delete_by_rdata(mut rrset: RecordSet, zone_origin: Name, use_edns: bool) 
 ///
 /// The update must go to a zone authority (i.e. the server used in the ClientConnection). If
 /// the rrset does not exist and must_exist is false, then the RRSet will be deleted.
-pub fn delete_rrset(mut record: Record, zone_origin: Name, use_edns: bool) -> Message {
-    assert!(zone_origin.zone_of(record.name()));
+pub fn delete_rrset(mut record: Record, zone_origin: Name, use_edns: bool) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(record.dns_class())
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    // the class must be none for an rrset delete
-    record.set_dns_class(DNSClass::ANY);
-    // the TTL should be 0
-    record.set_ttl(0);
-    // the rdata must be null to delete all rrsets
-    record.set_data(Some(RData::NULL(NULL::new())));
-    message.add_update(record);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deletes all records at the specified name
@@ -536,44 +536,44 @@ pub fn delete_all(
     zone_origin: Name,
     dns_class: DNSClass,
     use_edns: bool,
-) -> Message {
-    assert!(zone_origin.zone_of(&name_of_records));
+) -> Message { unreachable!() 
 
-    // for updates, the query section is used for the zone
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin)
-        .set_query_class(dns_class)
-        .set_query_type(RecordType::SOA);
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_op_code(OpCode::Update)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    // the TTL should be 0
-    // the rdata must be null to delete all rrsets
-    // the record type must be any
-    let mut record = Record::with(name_of_records, RecordType::ANY, 0);
 
-    // the class must be none for an rrset delete
-    record.set_dns_class(DNSClass::ANY);
 
-    message.add_update(record);
 
-    // Extended dns
-    if use_edns {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // not an update per-se, but it fits nicely with other functions here
@@ -584,43 +584,43 @@ pub fn delete_all(
 /// # Arguments
 /// * `zone_origin` - the zone name to update, i.e. SOA name
 /// * `last_soa` - the last SOA known, if any. If provided, name must match `zone_origin`
-pub fn zone_transfer(zone_origin: Name, last_soa: Option<SOA>) -> Message {
-    if let Some(ref soa) = last_soa {
-        assert_eq!(zone_origin, *soa.mname());
-    }
+pub fn zone_transfer(zone_origin: Name, last_soa: Option<SOA>) -> Message { unreachable!() 
 
-    let mut zone: Query = Query::new();
-    zone.set_name(zone_origin).set_query_class(DNSClass::IN);
-    if last_soa.is_some() {
-        zone.set_query_type(RecordType::IXFR);
-    } else {
-        zone.set_query_type(RecordType::AXFR);
-    }
 
-    // build the message
-    let mut message: Message = Message::new();
-    message
-        .set_id(rand::random())
-        .set_message_type(MessageType::Query)
-        .set_recursion_desired(false);
-    message.add_zone(zone);
 
-    if let Some(soa) = last_soa {
-        // for IXFR, old SOA is put as authority to indicate last known version
-        let record = Record::from_rdata(soa.mname().clone(), 0, RData::SOA(soa));
-        message.add_name_server(record);
-    }
 
-    // Extended dns
-    {
-        message
-            .extensions_mut()
-            .get_or_insert_with(Edns::new)
-            .set_max_payload(MAX_PAYLOAD_LEN)
-            .set_version(0);
-    }
 
-    message
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // TODO: this should be configurable

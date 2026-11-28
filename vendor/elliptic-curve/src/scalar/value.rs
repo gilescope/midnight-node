@@ -94,9 +94,9 @@ where
     }
 
     /// Borrow the inner limbs as a slice.
-    pub fn as_limbs(&self) -> &[Limb] {
-        self.inner.as_ref()
-    }
+    pub fn as_limbs(&self) -> &[Limb] { unreachable!() 
+
+}
 
     /// Is this [`ScalarValue`] value equal to zero?
     pub fn is_zero(&self) -> Choice {
@@ -104,14 +104,14 @@ where
     }
 
     /// Is this [`ScalarValue`] value even?
-    pub fn is_even(&self) -> Choice {
-        self.inner.is_even().into()
-    }
+    pub fn is_even(&self) -> Choice { unreachable!() 
+
+}
 
     /// Is this [`ScalarValue`] value odd?
-    pub fn is_odd(&self) -> Choice {
-        self.inner.is_odd().into()
-    }
+    pub fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     /// Encode [`ScalarValue`] as a serialized field element.
     pub fn to_bytes(&self) -> FieldBytes<C> {
@@ -119,26 +119,26 @@ where
     }
 
     /// Convert to a `C::Uint`.
-    pub fn to_uint(&self) -> C::Uint {
-        self.inner
-    }
+    pub fn to_uint(&self) -> C::Uint { unreachable!() 
+
+}
 
     /// Deprecated: Generate a random [`ScalarValue`].
     #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        Self::generate_from_rng(rng)
-    }
+    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> From<u64> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn from(n: u64) -> Self {
-        Self {
-            inner: C::Uint::from(n),
-        }
-    }
+    fn from(n: u64) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> FromUintUnchecked for ScalarValue<C>
@@ -147,9 +147,9 @@ where
 {
     type Uint = C::Uint;
 
-    fn from_uint_unchecked(uint: C::Uint) -> Self {
-        Self { inner: uint }
-    }
+    fn from_uint_unchecked(uint: C::Uint) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> Generate for ScalarValue<C>
@@ -158,11 +158,11 @@ where
 {
     fn try_generate_from_rng<R: TryCryptoRng + ?Sized>(
         rng: &mut R,
-    ) -> core::result::Result<Self, R::Error> {
-        Ok(Self {
-            inner: C::Uint::try_random_mod_vartime(rng, Self::MODULUS.as_nz_ref())?,
-        })
-    }
+    ) -> core::result::Result<Self, R::Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -181,9 +181,9 @@ impl<C> AsRef<[Limb]> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn as_ref(&self) -> &[Limb] {
-        self.as_limbs()
-    }
+    fn as_ref(&self) -> &[Limb] { unreachable!() 
+
+}
 }
 
 impl<C> ConditionallySelectable for ScalarValue<C>
@@ -201,65 +201,65 @@ impl<C> ConstantTimeEq for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.inner.ct_eq(&other.inner).into()
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> ConstantTimeLess for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_lt(&self, other: &Self) -> Choice {
-        self.inner.ct_lt(&other.inner).into()
-    }
+    fn ct_lt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> ConstantTimeGreater for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_gt(&self, other: &Self) -> Choice {
-        self.inner.ct_gt(&other.inner).into()
-    }
+    fn ct_gt(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> CtSelect for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self {
-        Self {
-            inner: C::Uint::ct_select(&self.inner, &other.inner, choice),
-        }
-    }
+    fn ct_select(&self, other: &Self, choice: ctutils::Choice) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> CtEq for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_eq(&self, other: &Self) -> ctutils::Choice {
-        self.inner.ct_eq(&other.inner)
-    }
+    fn ct_eq(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl<C> CtGt for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_gt(&self, other: &Self) -> ctutils::Choice {
-        self.inner.ct_gt(&other.inner)
-    }
+    fn ct_gt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl<C> CtLt for ScalarValue<C>
 where
     C: Curve,
 {
-    fn ct_lt(&self, other: &Self) -> ctutils::Choice {
-        self.inner.ct_lt(&other.inner)
-    }
+    fn ct_lt(&self, other: &Self) -> ctutils::Choice { unreachable!() 
+
+}
 }
 
 impl<C: Curve> DefaultIsZeroes for ScalarValue<C> {}
@@ -270,27 +270,27 @@ impl<C> PartialEq for ScalarValue<C>
 where
     C: Curve,
 {
-    fn eq(&self, other: &Self) -> bool {
-        CtEq::ct_eq(self, other).to_bool()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> PartialOrd for ScalarValue<C>
 where
     C: Curve,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<C> Ord for ScalarValue<C>
 where
     C: Curve,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.inner.cmp(&other.inner)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<C> Add<ScalarValue<C>> for ScalarValue<C>
@@ -299,9 +299,9 @@ where
 {
     type Output = Self;
 
-    fn add(self, other: Self) -> Self {
-        self.add(&other)
-    }
+    fn add(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> Add<&ScalarValue<C>> for ScalarValue<C>
@@ -310,29 +310,29 @@ where
 {
     type Output = Self;
 
-    fn add(self, other: &Self) -> Self {
-        Self {
-            inner: self.inner.add_mod(&other.inner, Self::MODULUS.as_nz_ref()),
-        }
-    }
+    fn add(self, other: &Self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> AddAssign<ScalarValue<C>> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<C> AddAssign<&ScalarValue<C>> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn add_assign(&mut self, other: &Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<C> Sub<ScalarValue<C>> for ScalarValue<C>
@@ -341,9 +341,9 @@ where
 {
     type Output = Self;
 
-    fn sub(self, other: Self) -> Self {
-        self.sub(&other)
-    }
+    fn sub(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> Sub<&ScalarValue<C>> for ScalarValue<C>
@@ -352,29 +352,29 @@ where
 {
     type Output = Self;
 
-    fn sub(self, other: &Self) -> Self {
-        Self {
-            inner: self.inner.sub_mod(&other.inner, Self::MODULUS.as_nz_ref()),
-        }
-    }
+    fn sub(self, other: &Self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> SubAssign<ScalarValue<C>> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn sub_assign(&mut self, other: Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl<C> SubAssign<&ScalarValue<C>> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn sub_assign(&mut self, other: &Self) {
-        *self = *self - other;
-    }
+    fn sub_assign(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<C> Neg for ScalarValue<C>
@@ -383,11 +383,11 @@ where
 {
     type Output = Self;
 
-    fn neg(self) -> Self {
-        Self {
-            inner: self.inner.neg_mod(Self::MODULUS.as_nz_ref()),
-        }
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> Neg for &ScalarValue<C>
@@ -396,18 +396,18 @@ where
 {
     type Output = ScalarValue<C>;
 
-    fn neg(self) -> ScalarValue<C> {
-        -*self
-    }
+    fn neg(self) -> ScalarValue<C> { unreachable!() 
+
+}
 }
 
 impl<C> ShrAssign<usize> for ScalarValue<C>
 where
     C: Curve,
 {
-    fn shr_assign(&mut self, rhs: usize) {
-        self.inner >>= rhs;
-    }
+    fn shr_assign(&mut self, rhs: usize) { unreachable!() 
+
+}
 }
 
 impl<C> IsHigh for ScalarValue<C>
@@ -424,27 +424,27 @@ impl<C> fmt::Display for ScalarValue<C>
 where
     C: Curve,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{self:X}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> fmt::LowerHex for ScalarValue<C>
 where
     C: Curve,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:x}", HexDisplay(&self.to_bytes()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> fmt::UpperHex for ScalarValue<C>
 where
     C: Curve,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:X}", HexDisplay(&self.to_bytes()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> str::FromStr for ScalarValue<C>
@@ -453,11 +453,11 @@ where
 {
     type Err = Error;
 
-    fn from_str(hex: &str) -> Result<Self> {
-        let mut bytes = FieldBytes::<C>::default();
-        base16ct::mixed::decode(hex, &mut bytes)?;
-        Self::from_bytes(&bytes).into_option().ok_or(Error)
-    }
+    fn from_str(hex: &str) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -468,9 +468,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        serdect::array::serialize_hex_upper_or_bin(&self.to_bytes(), serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -481,11 +481,11 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let mut bytes = FieldBytes::<C>::default();
-        serdect::array::deserialize_hex_or_bin(&mut bytes, deserializer)?;
-        Self::from_bytes(&bytes)
-            .into_option()
-            .ok_or_else(|| de::Error::custom("scalar out of range"))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }

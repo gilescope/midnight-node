@@ -41,9 +41,9 @@ pub trait ExtField: ff::Field {
 
     /// Multiply this element by the non-residue.
     #[must_use]
-    fn mul_by_nonresidue(&self) -> Self {
-        Self::NON_RESIDUE * self
-    }
+    fn mul_by_nonresidue(&self) -> Self { unreachable!() 
+
+}
 
     /// Apply the Frobenius endomorphism.
     fn frobenius_map(&mut self, power: usize);

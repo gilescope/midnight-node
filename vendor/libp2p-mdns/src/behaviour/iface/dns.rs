@@ -377,17 +377,17 @@ enum MdnsResponseError {
 }
 
 impl fmt::Display for MdnsResponseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            MdnsResponseError::TxtRecordTooLong => {
-                write!(f, "TXT record invalid because it is too long")
-            }
-            MdnsResponseError::NonAsciiMultiaddr => write!(
-                f,
-                "A multiaddr contains non-ASCII characters when serialized"
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl error::Error for MdnsResponseError {}

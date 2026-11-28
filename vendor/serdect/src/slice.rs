@@ -25,8 +25,8 @@ pub fn serialize_hex_lower_or_bin<S, T>(value: &T, serializer: S) -> Result<S::O
 where
     S: Serializer,
     T: AsRef<[u8]>,
-{
-    common::serialize_hex_lower_or_bin(value, serializer)
+{ unreachable!() 
+
 }
 
 /// Serialize the given type as upper case hex when using human-readable
@@ -35,26 +35,26 @@ pub fn serialize_hex_upper_or_bin<S, T>(value: &T, serializer: S) -> Result<S::O
 where
     S: Serializer,
     T: AsRef<[u8]>,
-{
-    common::serialize_hex_upper_or_bin(value, serializer)
+{ unreachable!() 
+
 }
 
 struct UpperBound;
 
 impl LengthCheck for UpperBound {
-    fn length_check(buffer_length: usize, data_length: usize) -> bool {
-        buffer_length >= data_length
-    }
+    fn length_check(buffer_length: usize, data_length: usize) -> bool { unreachable!() 
+
+}
     fn expecting(
         formatter: &mut fmt::Formatter<'_>,
         data_type: &str,
         data_length: usize,
-    ) -> fmt::Result {
-        write!(
-            formatter,
-            "{data_type} with a maximum length of {data_length}"
-        )
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Deserialize from hex when using human-readable formats or binary if the
@@ -63,12 +63,12 @@ impl LengthCheck for UpperBound {
 pub fn deserialize_hex_or_bin<'de, D>(buffer: &mut [u8], deserializer: D) -> Result<&[u8], D::Error>
 where
     D: Deserializer<'de>,
-{
-    if deserializer.is_human_readable() {
-        deserializer.deserialize_str(StrIntoBufVisitor::<UpperBound>(buffer, PhantomData))
-    } else {
-        deserializer.deserialize_byte_buf(SliceVisitor::<UpperBound>(buffer, PhantomData))
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Deserialize from hex when using human-readable formats or binary if the
@@ -77,12 +77,12 @@ where
 pub fn deserialize_hex_or_bin_vec<'de, D>(deserializer: D) -> Result<Vec<u8>, D::Error>
 where
     D: Deserializer<'de>,
-{
-    if deserializer.is_human_readable() {
-        deserializer.deserialize_str(StrIntoVecVisitor)
-    } else {
-        deserializer.deserialize_byte_buf(VecVisitor)
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// [`HexOrBin`] serializer which uses lower case.
@@ -102,30 +102,30 @@ pub struct HexOrBin<const UPPERCASE: bool>(pub Vec<u8>);
 
 #[cfg(feature = "alloc")]
 impl<const UPPERCASE: bool> AsRef<[u8]> for HexOrBin<UPPERCASE> {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const UPPERCASE: bool> From<&[u8]> for HexOrBin<UPPERCASE> {
-    fn from(bytes: &[u8]) -> HexOrBin<UPPERCASE> {
-        Self(bytes.into())
-    }
+    fn from(bytes: &[u8]) -> HexOrBin<UPPERCASE> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const UPPERCASE: bool> From<Vec<u8>> for HexOrBin<UPPERCASE> {
-    fn from(vec: Vec<u8>) -> HexOrBin<UPPERCASE> {
-        Self(vec)
-    }
+    fn from(vec: Vec<u8>) -> HexOrBin<UPPERCASE> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const UPPERCASE: bool> From<HexOrBin<UPPERCASE>> for Vec<u8> {
-    fn from(vec: HexOrBin<UPPERCASE>) -> Vec<u8> {
-        vec.0
-    }
+    fn from(vec: HexOrBin<UPPERCASE>) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -133,13 +133,13 @@ impl<const UPPERCASE: bool> Serialize for HexOrBin<UPPERCASE> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if UPPERCASE {
-            serialize_hex_upper_or_bin(self, serializer)
-        } else {
-            serialize_hex_lower_or_bin(self, serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -147,14 +147,14 @@ impl<'de, const UPPERCASE: bool> Deserialize<'de> for HexOrBin<UPPERCASE> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserialize_hex_or_bin_vec(deserializer).map(Self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "zeroize"))]
 impl<const UPPERCASE: bool> Zeroize for HexOrBin<UPPERCASE> {
-    fn zeroize(&mut self) {
-        self.0.as_mut_slice().zeroize();
-    }
+    fn zeroize(&mut self) { unreachable!() 
+
+}
 }

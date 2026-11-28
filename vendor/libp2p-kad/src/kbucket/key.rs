@@ -78,18 +78,18 @@ impl<T> Key<T> {
     }
 
     /// Exposing the hashed bytes.
-    pub fn hashed_bytes(&self) -> &[u8] {
-        &self.bytes.0
-    }
+    pub fn hashed_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Returns the uniquely determined key with the given distance to `self`.
     ///
     /// This implements the following equivalence:
     ///
     /// `self xor other = distance <==> other = self xor distance`
-    pub fn for_distance(&self, d: Distance) -> KeyBytes {
-        self.bytes.for_distance(d)
-    }
+    pub fn for_distance(&self, d: Distance) -> KeyBytes { unreachable!() 
+
+}
 }
 
 impl<T> From<Key<T>> for KeyBytes {
@@ -99,10 +99,10 @@ impl<T> From<Key<T>> for KeyBytes {
 }
 
 impl<const S: usize> From<Multihash<S>> for Key<Multihash<S>> {
-    fn from(m: Multihash<S>) -> Self {
-        let bytes = KeyBytes(Sha256::digest(m.to_bytes()));
-        Key { preimage: m, bytes }
-    }
+    fn from(m: Multihash<S>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<PeerId> for Key<PeerId> {
@@ -113,9 +113,9 @@ impl From<PeerId> for Key<PeerId> {
 }
 
 impl From<Vec<u8>> for Key<Vec<u8>> {
-    fn from(b: Vec<u8>) -> Self {
-        Key::new(b)
-    }
+    fn from(b: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<record::Key> for Key<record::Key> {
@@ -139,9 +139,9 @@ impl<T, U> PartialEq<Key<U>> for Key<T> {
 impl<T> Eq for Key<T> {}
 
 impl<T> Hash for Key<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.bytes.0.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 /// The raw bytes of a key in the DHT keyspace.
@@ -173,10 +173,10 @@ impl KeyBytes {
     /// This implements the following equivalence:
     ///
     /// `self xor other = distance <==> other = self xor distance`
-    pub fn for_distance(&self, d: Distance) -> KeyBytes {
-        let key_int = U256::from(self.0.as_slice()) ^ d.0;
-        KeyBytes(GenericArray::from(<[u8; 32]>::from(key_int)))
-    }
+    pub fn for_distance(&self, d: Distance) -> KeyBytes { unreachable!() 
+
+
+}
 }
 
 impl AsRef<KeyBytes> for KeyBytes {

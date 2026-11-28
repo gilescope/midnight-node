@@ -5,36 +5,36 @@ use serde::Serialize;
 
 impl TryFrom<Timestamp> for DateTime<Utc> {
     type Error = &'static str;
-    fn try_from(value: Timestamp) -> Result<Self, Self::Error> {
-        let Timestamp { seconds, nanos } = value;
+    fn try_from(value: Timestamp) -> Result<Self, Self::Error> { unreachable!() 
 
-        Self::from_timestamp(
-            seconds,
-            nanos
-                .try_into()
-                .map_err(|_| "out of range integral type conversion attempted")?,
-        )
-        .ok_or("invalid or out-of-range datetime")
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<DateTime<Utc>> for Timestamp {
-    fn from(value: DateTime<Utc>) -> Self {
-        Self {
-            seconds: value.timestamp(),
-            nanos: value.timestamp_subsec_nanos() as i32,
-        }
-    }
+    fn from(value: DateTime<Utc>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Serialize for Timestamp {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        let t: DateTime<Utc> = (*self).try_into().map_err(serde::ser::Error::custom)?;
-        serializer.serialize_str(t.to_rfc3339().as_str())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 struct TimestampVisitor;
@@ -42,27 +42,27 @@ struct TimestampVisitor;
 impl<'de> Visitor<'de> for TimestampVisitor {
     type Value = Timestamp;
 
-    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("a date string")
-    }
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        let d = DateTime::parse_from_rfc3339(s).map_err(serde::de::Error::custom)?;
-        let d: DateTime<Utc> = d.into();
-        Ok(d.into())
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Timestamp {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_str(TimestampVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

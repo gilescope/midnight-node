@@ -64,32 +64,32 @@ impl KeySizeUser for GHash {
 impl GHash {
     /// Initialize GHASH with the given `H` field element and initial block
     #[inline]
-    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self {
-        let mut h = *h;
-        h.reverse();
+    pub fn new_with_init_block(h: &Key, init_block: u128) -> Self { unreachable!() 
 
-        #[allow(unused_mut)]
-        let mut h_polyval = polyval::mulx(&h);
 
-        #[cfg(feature = "zeroize")]
-        h.zeroize();
 
-        #[allow(clippy::let_and_return)]
-        let result = GHash(Polyval::new_with_init_block(&h_polyval, init_block));
 
-        #[cfg(feature = "zeroize")]
-        h_polyval.zeroize();
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl KeyInit for GHash {
     /// Initialize GHASH with the given `H` field element
     #[inline]
-    fn new(h: &Key) -> Self {
-        Self::new_with_init_block(h, 0)
-    }
+    fn new(h: &Key) -> Self { unreachable!() 
+
+}
 }
 
 struct GHashBackend<'b, B: UhfBackend>(&'b mut B);
@@ -103,11 +103,11 @@ impl<'b, B: UhfBackend> ParBlocksSizeUser for GHashBackend<'b, B> {
 }
 
 impl<'b, B: UhfBackend> UhfBackend for GHashBackend<'b, B> {
-    fn proc_block(&mut self, x: &universal_hash::Block<B>) {
-        let mut x = x.clone();
-        x.reverse();
-        self.0.proc_block(&x);
-    }
+    fn proc_block(&mut self, x: &universal_hash::Block<B>) { unreachable!() 
+
+
+
+}
 }
 
 impl BlockSizeUser for GHash {
@@ -115,29 +115,29 @@ impl BlockSizeUser for GHash {
 }
 
 impl UniversalHash for GHash {
-    fn update_with_backend(&mut self, f: impl UhfClosure<BlockSize = Self::BlockSize>) {
-        struct GHashClosure<C: UhfClosure>(C);
+    fn update_with_backend(&mut self, f: impl UhfClosure<BlockSize = Self::BlockSize>) { unreachable!() 
 
-        impl<C: UhfClosure> BlockSizeUser for GHashClosure<C> {
-            type BlockSize = C::BlockSize;
-        }
 
-        impl<C: UhfClosure> UhfClosure for GHashClosure<C> {
-            fn call<B: UhfBackend<BlockSize = Self::BlockSize>>(self, backend: &mut B) {
-                self.0.call(&mut GHashBackend(backend));
-            }
-        }
 
-        self.0.update_with_backend(GHashClosure(f));
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get GHASH output
     #[inline]
-    fn finalize(self) -> Tag {
-        let mut output = self.0.finalize();
-        output.reverse();
-        output
-    }
+    fn finalize(self) -> Tag { unreachable!() 
+
+
+
+}
 }
 
 opaque_debug::implement!(GHash);

@@ -14,15 +14,15 @@ impl<T: Update> io::Write for IoWrapper<T> {
     }
 
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<T: XofReader> io::Read for IoWrapper<T> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        XofReader::read(&mut self.0, buf);
-        Ok(buf.len())
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+
+}
 }

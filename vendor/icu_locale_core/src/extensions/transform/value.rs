@@ -51,72 +51,72 @@ impl Value {
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut v = ShortBoxSlice::default();
-        let mut has_value = false;
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        for subtag in SubtagIterator::new(code_units) {
-            if !Self::is_type_subtag(subtag) {
-                return Err(ParseError::InvalidExtension);
-            }
-            has_value = true;
-            let val = Subtag::try_from_utf8(subtag).map_err(|_| ParseError::InvalidExtension)?;
-            if val != TRUE_TVALUE {
-                v.push(val);
-            }
-        }
 
-        if !has_value {
-            return Err(ParseError::InvalidExtension);
-        }
-        Ok(Self(v))
-    }
 
-    #[allow(dead_code)]
-    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Subtag>) -> Self {
-        Self(input)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn is_type_subtag(t: &[u8]) -> bool {
-        TYPE_LENGTH.contains(&t.len()) && t.iter().all(u8::is_ascii_alphanumeric)
-    }
+    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Subtag>) -> Self { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn parse_subtag(t: &[u8]) -> Result<Option<Subtag>, ParseError> {
-        if !TYPE_LENGTH.contains(&t.len()) {
-            return Err(ParseError::InvalidExtension);
-        }
-        let s = Subtag::try_from_utf8(t).map_err(|_| ParseError::InvalidSubtag)?;
+    pub(crate) fn is_type_subtag(t: &[u8]) -> bool { unreachable!() 
 
-        let s = s.to_ascii_lowercase();
+}
 
-        if s == TRUE_TVALUE {
-            Ok(None)
-        } else {
-            Ok(Some(s))
-        }
-    }
+    #[allow(dead_code)]
+    pub(crate) fn parse_subtag(t: &[u8]) -> Result<Option<Subtag>, ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        if self.0.is_empty() {
-            f(TRUE_TVALUE.as_str())?;
-        } else {
-            self.0.iter().map(Subtag::as_str).try_for_each(f)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -125,9 +125,9 @@ impl FromStr for Value {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl_writeable_for_each_subtag_str_no_test!(Value, selff, selff.0.is_empty() => Some("true"));

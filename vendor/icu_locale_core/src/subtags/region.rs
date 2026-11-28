@@ -57,7 +57,7 @@ impl Region {
     ///
     /// assert!(region!("us").is_alphabetic());
     /// ```
-    pub fn is_alphabetic(&self) -> bool {
-        self.0.len() == 2
-    }
+    pub fn is_alphabetic(&self) -> bool { unreachable!() 
+
+}
 }

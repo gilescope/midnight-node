@@ -38,14 +38,14 @@ pub enum Error {
 const BASE_ERROR: i32 = crate::error::base::STATEMENT;
 
 impl From<Error> for ErrorObjectOwned {
-	fn from(e: Error) -> Self {
-		match e {
-			Error::StatementStore(message) => ErrorObject::owned(
-				BASE_ERROR + 1,
-				format!("Statement store error: {message}"),
-				None::<()>,
-			),
-			Error::UnsafeRpcCalled(e) => e.into(),
-		}
-	}
+	fn from(e: Error) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

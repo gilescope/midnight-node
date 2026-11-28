@@ -115,7 +115,7 @@ impl<Payload> Stream for NotificationReceiver<Payload> {
 }
 
 impl<Payload> FusedStream for NotificationReceiver<Payload> {
-	fn is_terminated(&self) -> bool {
-		self.receiver.is_terminated()
-	}
+	fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

@@ -48,11 +48,11 @@ type Threshold = ExtendedBalance;
 pub fn standard_threshold(
 	committee_size: usize,
 	weights: impl IntoIterator<Item = ExtendedBalance>,
-) -> Threshold {
-	weights
-		.into_iter()
-		.fold(Threshold::zero(), |acc, elem| acc.saturating_add(elem)) /
-		committee_size.max(1) as Threshold
+) -> Threshold { unreachable!() 
+
+
+
+
 }
 
 /// Check a solution to be PJR.
@@ -62,12 +62,12 @@ pub fn pjr_check<AccountId: IdentifierT>(
 	supports: &Supports<AccountId>,
 	all_candidates: Vec<AccountId>,
 	all_voters: Vec<(AccountId, VoteWeight, Vec<AccountId>)>,
-) -> Result<(), AccountId> {
-	let t = standard_threshold(
-		supports.len(),
-		all_voters.iter().map(|voter| voter.1 as ExtendedBalance),
-	);
-	t_pjr_check(supports, all_candidates, all_voters, t)
+) -> Result<(), AccountId> { unreachable!() 
+
+
+
+
+
 }
 
 /// Check a solution to be t-PJR.
@@ -109,11 +109,11 @@ pub fn t_pjr_check<AccountId: IdentifierT>(
 	all_candidates: Vec<AccountId>,
 	all_voters: Vec<(AccountId, VoteWeight, Vec<AccountId>)>,
 	t: Threshold,
-) -> Result<(), AccountId> {
-	// First order of business: derive `(candidates, voters)` from `supports`.
-	let (candidates, voters) = prepare_pjr_input(supports, all_candidates, all_voters);
-	// compute with threshold t.
-	pjr_check_core(candidates.as_ref(), voters.as_ref(), t)
+) -> Result<(), AccountId> { unreachable!() 
+
+
+
+
 }
 
 /// The internal implementation of the PJR check after having the data converted.
@@ -126,16 +126,16 @@ pub fn pjr_check_core<AccountId: IdentifierT>(
 	candidates: &[CandidatePtr<AccountId>],
 	voters: &[Voter<AccountId>],
 	t: Threshold,
-) -> Result<(), AccountId> {
-	let unelected = candidates.iter().filter(|c| !c.borrow().elected);
-	let maybe_max_pre_score = unelected
-		.map(|c| (pre_score(Rc::clone(c), voters, t), c.borrow().who.clone()))
-		.max();
-	// if unelected is empty then the solution is indeed PJR.
-	match maybe_max_pre_score {
-		Some((max_pre_score, counter_example)) if max_pre_score >= t => Err(counter_example),
-		_ => Ok(()),
-	}
+) -> Result<(), AccountId> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Validate a challenge to an election result.
@@ -153,12 +153,12 @@ pub fn validate_pjr_challenge<AccountId: IdentifierT>(
 	supports: &Supports<AccountId>,
 	all_candidates: Vec<AccountId>,
 	all_voters: Vec<(AccountId, VoteWeight, Vec<AccountId>)>,
-) -> bool {
-	let threshold = standard_threshold(
-		supports.len(),
-		all_voters.iter().map(|voter| voter.1 as ExtendedBalance),
-	);
-	validate_t_pjr_challenge(counter_example, supports, all_candidates, all_voters, threshold)
+) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Validate a challenge to an election result.
@@ -177,9 +177,9 @@ pub fn validate_t_pjr_challenge<AccountId: IdentifierT>(
 	all_candidates: Vec<AccountId>,
 	all_voters: Vec<(AccountId, VoteWeight, Vec<AccountId>)>,
 	threshold: Threshold,
-) -> bool {
-	let (candidates, voters) = prepare_pjr_input(supports, all_candidates, all_voters);
-	validate_pjr_challenge_core(counter_example, &candidates, &voters, threshold)
+) -> bool { unreachable!() 
+
+
 }
 
 /// Validate a challenge to an election result.
@@ -195,24 +195,24 @@ fn validate_pjr_challenge_core<AccountId: IdentifierT>(
 	candidates: &[CandidatePtr<AccountId>],
 	voters: &[Voter<AccountId>],
 	threshold: Threshold,
-) -> bool {
-	// Performing a linear search of the candidate list is not great, for obvious reasons. However,
-	// the alternatives are worse:
-	//
-	// - we could pre-sort the candidates list in `prepare_pjr_input` (n log n) which would let us
-	//   binary search for the appropriate one here (log n). Overall runtime is `n log n` which is
-	//   worse than the current runtime of `n`.
-	//
-	// - we could probably pre-sort the candidates list in `n` in `prepare_pjr_input` using some
-	//   unsafe code leveraging the existing `candidates_index`: allocate an uninitialized vector of
-	//   appropriate length, then copy in all the elements. We'd really prefer to avoid unsafe code
-	//   in the runtime, though.
-	let candidate =
-		match candidates.iter().find(|candidate| candidate.borrow().who == counter_example) {
-			None => return false,
-			Some(candidate) => candidate.clone(),
-		};
-	pre_score(candidate, voters, threshold) >= threshold
+) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convert the data types that the user runtime has into ones that can be used by this module.
@@ -246,95 +246,95 @@ fn prepare_pjr_input<AccountId: IdentifierT>(
 	supports: &Supports<AccountId>,
 	all_candidates: Vec<AccountId>,
 	all_voters: Vec<(AccountId, VoteWeight, Vec<AccountId>)>,
-) -> (Vec<CandidatePtr<AccountId>>, Vec<Voter<AccountId>>) {
-	let mut candidates_index: BTreeMap<AccountId, usize> = BTreeMap::new();
+) -> (Vec<CandidatePtr<AccountId>>, Vec<Voter<AccountId>>) { unreachable!() 
 
-	// dump the staked assignments in a voter-major map for faster access down the road.
-	let mut assignment_map: BTreeMap<AccountId, Vec<(AccountId, ExtendedBalance)>> =
-		BTreeMap::new();
-	for (winner_id, Support { voters, .. }) in supports.iter() {
-		for (voter_id, support) in voters.iter() {
-			assignment_map
-				.entry(voter_id.clone())
-				.or_default()
-				.push((winner_id.clone(), *support));
-		}
-	}
 
-	// Convert Supports into a SupportMap
-	//
-	// As a flat list, we're limited to linear search. That gives the production of `candidates`,
-	// below, a complexity of `O(s*c)`, where `s == supports.len()` and `c == all_candidates.len()`.
-	// For large lists, that's pretty bad.
-	//
-	// A `SupportMap`, as a `BTreeMap`, has access timing of `O(lg n)`. This means that constructing
-	// the map and then indexing from it gives us timing of `O((s + c) * lg(s))`. If in the future
-	// we get access to a deterministic `HashMap`, we can further improve that to `O(s+c)`.
-	//
-	// However, it does mean allocating sufficient space to store all the data again.
-	let supports: SupportMap<AccountId> = supports.iter().cloned().collect();
 
-	// collect all candidates and winners into a unified `Vec<CandidatePtr>`.
-	let candidates = all_candidates
-		.into_iter()
-		.enumerate()
-		.map(|(i, c)| {
-			candidates_index.insert(c.clone(), i);
 
-			// set the backing value and elected flag if the candidate is among the winners.
-			let who = c;
-			let maybe_support = supports.get(&who);
-			let elected = maybe_support.is_some();
-			let backed_stake = maybe_support.map(|support| support.total).unwrap_or_default();
 
-			Candidate {
-				who,
-				elected,
-				backed_stake,
-				score: Default::default(),
-				approval_stake: Default::default(),
-				round: Default::default(),
-			}
-			.to_ptr()
-		})
-		.collect::<Vec<_>>();
 
-	// collect all voters into a unified Vec<Voters>.
-	let voters = all_voters
-		.into_iter()
-		.map(|(v, w, ts)| {
-			let mut edges: Vec<Edge<AccountId>> = Vec::with_capacity(ts.len());
-			for t in ts {
-				if edges.iter().any(|e| e.who == t) {
-					// duplicate edge.
-					continue;
-				}
 
-				if let Some(idx) = candidates_index.get(&t) {
-					// if this edge is among the assignments, set the weight as well.
-					let weight = assignment_map
-						.get(&v)
-						.and_then(|d| {
-							d.iter().find_map(|(x, y)| if x == &t { Some(y) } else { None })
-						})
-						.cloned()
-						.unwrap_or_default();
-					edges.push(Edge {
-						who: t,
-						candidate: Rc::clone(&candidates[*idx]),
-						weight,
-						load: Default::default(),
-					});
-				}
-			}
 
-			let who = v;
-			let budget: ExtendedBalance = w.into();
-			Voter { who, budget, edges, load: Default::default() }
-		})
-		.collect::<Vec<_>>();
 
-	(candidates, voters)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The pre-score of an unelected candidate.
@@ -347,12 +347,12 @@ fn pre_score<AccountId: IdentifierT>(
 	unelected: CandidatePtr<AccountId>,
 	voters: &[Voter<AccountId>],
 	t: Threshold,
-) -> ExtendedBalance {
-	debug_assert!(!unelected.borrow().elected);
-	voters
-		.iter()
-		.filter(|v| v.votes_for(&unelected.borrow().who))
-		.fold(Zero::zero(), |acc: ExtendedBalance, voter| acc.saturating_add(slack(voter, t)))
+) -> ExtendedBalance { unreachable!() 
+
+
+
+
+
 }
 
 /// The slack of a voter at a given state.
@@ -366,22 +366,22 @@ fn pre_score<AccountId: IdentifierT>(
 ///
 /// 1. If `c` exactly has `t` backing or less, then we don't generate any slack.
 /// 2. If `c` has more than `t`, then we reduce it to `t`.
-fn slack<AccountId: IdentifierT>(voter: &Voter<AccountId>, t: Threshold) -> ExtendedBalance {
-	let budget = voter.budget;
-	let leftover = voter.edges.iter().fold(Zero::zero(), |acc: ExtendedBalance, edge| {
-		let candidate = edge.candidate.borrow();
-		if candidate.elected {
-			let extra =
-				Perbill::one().min(Perbill::from_rational(t, candidate.backed_stake)) * edge.weight;
-			acc.saturating_add(extra)
-		} else {
-			// No slack generated here.
-			acc
-		}
-	});
+fn slack<AccountId: IdentifierT>(voter: &Voter<AccountId>, t: Threshold) -> ExtendedBalance { unreachable!() 
 
-	// NOTE: candidate for saturating_log_sub(). Defensive-only.
-	budget.saturating_sub(leftover)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

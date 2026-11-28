@@ -33,15 +33,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Signed,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let mut res = self.clone_owned();
+    { unreachable!() 
 
-        for e in res.iter_mut() {
-            *e = e.abs();
-        }
 
-        res
-    }
+
+
+
+
+
+}
 
     // TODO: add other operators like component_ln, component_pow, etc. ?
 }
@@ -258,9 +258,9 @@ impl<T: Scalar, R1: Dim, C1: Dim, SA: Storage<T, R1, C1>> Matrix<T, R1, C1, SA> 
     where
         T: SimdPartialOrd,
         DefaultAllocator: Allocator<R1, C1>,
-    {
-        self.zip_map(other, |a, b| a.simd_min(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the supremum (aka. componentwise max) of two matrices/vectors.
     ///
@@ -279,9 +279,9 @@ impl<T: Scalar, R1: Dim, C1: Dim, SA: Storage<T, R1, C1>> Matrix<T, R1, C1, SA> 
     where
         T: SimdPartialOrd,
         DefaultAllocator: Allocator<R1, C1>,
-    {
-        self.zip_map(other, |a, b| a.simd_max(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the (infimum, supremum) of two matrices/vectors.
     ///
@@ -300,10 +300,10 @@ impl<T: Scalar, R1: Dim, C1: Dim, SA: Storage<T, R1, C1>> Matrix<T, R1, C1, SA> 
     where
         T: SimdPartialOrd,
         DefaultAllocator: Allocator<R1, C1>,
-    {
-        // TODO: can this be optimized?
-        (self.inf(other), self.sup(other))
-    }
+    { unreachable!() 
+
+
+}
 
     /// Adds a scalar to `self`.
     ///
@@ -322,11 +322,11 @@ impl<T: Scalar, R1: Dim, C1: Dim, SA: Storage<T, R1, C1>> Matrix<T, R1, C1, SA> 
     where
         T: ClosedAddAssign,
         DefaultAllocator: Allocator<R1, C1>,
-    {
-        let mut res = self.clone_owned();
-        res.add_scalar_mut(rhs);
-        res
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Adds a scalar to `self` in-place.
     ///

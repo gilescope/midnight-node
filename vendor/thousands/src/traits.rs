@@ -26,9 +26,9 @@ pub trait Separable {
     /// # use thousands::*;
     /// assert_eq!( 12345.separate_with_spaces(), "12 345" );
     /// ```
-    fn separate_with_spaces(&self) -> String {
-        self.separate_by_policy(policies::SPACE_SEPARATOR)
-    }
+    fn separate_with_spaces(&self) -> String { unreachable!() 
+
+}
 
     /// Inserts a period every three digits from the right.
     ///
@@ -40,9 +40,9 @@ pub trait Separable {
     /// # use thousands::*;
     /// assert_eq!( 12345.separate_with_dots(), "12.345" );
     /// ```
-    fn separate_with_dots(&self) -> String {
-        self.separate_by_policy(policies::DOT_SEPARATOR)
-    }
+    fn separate_with_dots(&self) -> String { unreachable!() 
+
+}
 
     /// Inserts an underscore every three digits from the right.
     ///
@@ -54,9 +54,9 @@ pub trait Separable {
     /// # use thousands::*;
     /// assert_eq!( 12345.separate_with_underscores(), "12_345" );
     /// ```
-    fn separate_with_underscores(&self) -> String {
-        self.separate_by_policy(policies::UNDERSCORE_SEPARATOR)
-    }
+    fn separate_with_underscores(&self) -> String { unreachable!() 
+
+}
 
     /// Adds separators according to the given [`SeparatorPolicy`].
     ///

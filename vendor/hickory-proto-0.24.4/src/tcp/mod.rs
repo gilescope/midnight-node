@@ -29,26 +29,26 @@ pub mod tokio {
     use tokio::net::TcpSocket as TokioTcpSocket;
     use tokio::net::TcpStream as TokioTcpStream;
 
-    pub async fn connect(addr: &SocketAddr) -> Result<TokioTcpStream, io::Error> {
-        connect_with_bind(addr, &None).await
-    }
+    pub async fn connect(addr: &SocketAddr) -> Result<TokioTcpStream, io::Error> { unreachable!() 
+
+}
 
     pub async fn connect_with_bind(
         addr: &SocketAddr,
         bind_addr: &Option<SocketAddr>,
-    ) -> Result<TokioTcpStream, io::Error> {
-        let stream = match bind_addr {
-            Some(bind_addr) => {
-                let socket = match bind_addr {
-                    SocketAddr::V4(_) => TokioTcpSocket::new_v4()?,
-                    SocketAddr::V6(_) => TokioTcpSocket::new_v6()?,
-                };
-                socket.bind(*bind_addr)?;
-                socket.connect(*addr).await?
-            }
-            None => TokioTcpStream::connect(addr).await?,
-        };
-        stream.set_nodelay(true)?;
-        Ok(stream)
-    }
+    ) -> Result<TokioTcpStream, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

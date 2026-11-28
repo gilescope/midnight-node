@@ -34,9 +34,9 @@ impl BuildContextBuilder {
     /// # Arguments
     ///
     /// * `source` - Path to the Dockerfile on the local filesystem
-    pub fn with_dockerfile(self, source: impl Into<PathBuf>) -> Self {
-        self.with_file(source.into(), "Dockerfile")
-    }
+    pub fn with_dockerfile(self, source: impl Into<PathBuf>) -> Self { unreachable!() 
+
+}
 
     /// Adds a Dockerfile from a string to the build context.
     ///
@@ -46,9 +46,9 @@ impl BuildContextBuilder {
     /// # Arguments
     ///
     /// * `content` - The complete Dockerfile content as a string
-    pub fn with_dockerfile_string(self, content: impl Into<String>) -> Self {
-        self.with_data(content.into(), "Dockerfile")
-    }
+    pub fn with_dockerfile_string(self, content: impl Into<String>) -> Self { unreachable!() 
+
+}
 
     /// Adds a file or directory from the filesystem to the build context.
     ///
@@ -60,11 +60,11 @@ impl BuildContextBuilder {
     ///
     /// * `source` - Path to the file or directory on the local filesystem
     /// * `target` - Path where the file should be placed in the build context
-    pub fn with_file(mut self, source: impl Into<PathBuf>, target: impl Into<String>) -> Self {
-        self.build_context_parts
-            .push(CopyToContainer::new(source.into(), target));
-        self
-    }
+    pub fn with_file(mut self, source: impl Into<PathBuf>, target: impl Into<String>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Adds data directly to the build context as a file.
     ///
@@ -76,11 +76,11 @@ impl BuildContextBuilder {
     ///
     /// * `data` - The file content as bytes
     /// * `target` - Path where the file should be placed in the build context
-    pub fn with_data(mut self, data: impl Into<Vec<u8>>, target: impl Into<String>) -> Self {
-        self.build_context_parts
-            .push(CopyToContainer::new(data.into(), target));
-        self
-    }
+    pub fn with_data(mut self, data: impl Into<Vec<u8>>, target: impl Into<String>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Consumes the builder and returns the collected build context.  
     ///   
@@ -90,9 +90,9 @@ impl BuildContextBuilder {
     /// # Returns  
     ///   
     /// A [`CopyToContainerCollection`] containing all the build context materials.  
-    pub fn collect(self) -> CopyToContainerCollection {
-        CopyToContainerCollection::new(self.build_context_parts)
-    }
+    pub fn collect(self) -> CopyToContainerCollection { unreachable!() 
+
+}
 
     /// Returns the build context without consuming the builder.
     ///
@@ -102,7 +102,7 @@ impl BuildContextBuilder {
     /// # Returns
     ///
     /// A [`CopyToContainerCollection`] containing all the current build context materials.
-    pub fn as_copy_to_container_collection(&self) -> CopyToContainerCollection {
-        CopyToContainerCollection::new(self.build_context_parts.clone())
-    }
+    pub fn as_copy_to_container_collection(&self) -> CopyToContainerCollection { unreachable!() 
+
+}
 }

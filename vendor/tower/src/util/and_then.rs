@@ -20,12 +20,12 @@ impl<S, F> fmt::Debug for AndThen<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("AndThen")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 pin_project_lite::pin_project! {
@@ -39,17 +39,17 @@ pin_project_lite::pin_project! {
 }
 
 impl<F1, F2: TryFuture, N> AndThenFuture<F1, F2, N> {
-    pub(crate) fn new(inner: future::AndThen<future::ErrInto<F1, F2::Error>, F2, N>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: future::AndThen<future::ErrInto<F1, F2::Error>, F2, N>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F1, F2: TryFuture, N> std::fmt::Debug for AndThenFuture<F1, F2, N> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("AndThenFuture")
-            .field(&format_args!("..."))
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<F1, F2: TryFuture, N> Future for AndThenFuture<F1, F2, N>
@@ -59,9 +59,9 @@ where
     type Output = <future::AndThen<future::ErrInto<F1, F2::Error>, F2, N> as Future>::Output;
 
     #[inline]
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.project().inner.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// A [`Layer`] that produces a [`AndThen`] service.
@@ -83,9 +83,9 @@ impl<S, F> AndThen<S, F> {
     /// This is a convenience function that simply calls [`AndThenLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> AndThenLayer<F> {
-        AndThenLayer { f }
-    }
+    pub fn layer(f: F) -> AndThenLayer<F> { unreachable!() 
+
+}
 }
 
 impl<S, F, Request, Fut> Service<Request> for AndThen<S, F>
@@ -99,13 +99,13 @@ where
     type Error = Fut::Error;
     type Future = AndThenFuture<S::Future, Fut, F>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx).map_err(Into::into)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, request: Request) -> Self::Future {
-        AndThenFuture::new(self.inner.call(request).err_into().and_then(self.f.clone()))
-    }
+}
+
+    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<F> AndThenLayer<F> {
@@ -121,10 +121,10 @@ where
 {
     type Service = AndThen<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        AndThen {
-            f: self.f.clone(),
-            inner,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }

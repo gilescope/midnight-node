@@ -67,15 +67,15 @@ where
 {
     /// Create a `Dot` formatting wrapper with default configuration.
     #[inline]
-    pub fn new(graph: G) -> Self {
-        Self::with_config(graph, &[])
-    }
+    pub fn new(graph: G) -> Self { unreachable!() 
+
+}
 
     /// Create a `Dot` formatting wrapper with custom configuration.
     #[inline]
-    pub fn with_config(graph: G, config: &'a [Config]) -> Self {
-        Self::with_attr_getters(graph, config, &|_, _| String::new(), &|_, _| String::new())
-    }
+    pub fn with_config(graph: G, config: &'a [Config]) -> Self { unreachable!() 
+
+}
 
     #[inline]
     pub fn with_attr_getters(
@@ -83,15 +83,15 @@ where
         config: &'a [Config],
         get_edge_attributes: &'a dyn Fn(G, G::EdgeRef) -> String,
         get_node_attributes: &'a dyn Fn(G, G::NodeRef) -> String,
-    ) -> Self {
-        let config = Configs::extract(config);
-        Dot {
-            graph,
-            get_edge_attributes,
-            get_node_attributes,
-            config,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// `Dot` configuration.
@@ -152,53 +152,53 @@ where
     where
         NF: Fn(&G::NodeWeight, &mut fmt::Formatter) -> fmt::Result,
         EF: Fn(&G::EdgeWeight, &mut fmt::Formatter) -> fmt::Result,
-    {
-        let g = self.graph;
-        if !self.config.GraphContentOnly {
-            writeln!(f, "{} {{", TYPE[g.is_directed() as usize])?;
-        }
+    { unreachable!() 
 
-        // output all labels
-        for node in g.node_references() {
-            write!(f, "{}{} [ ", INDENT, g.to_index(node.id()),)?;
-            if !self.config.NodeNoLabel {
-                write!(f, "label = \"")?;
-                if self.config.NodeIndexLabel {
-                    write!(f, "{}", g.to_index(node.id()))?;
-                } else {
-                    Escaped(FnFmt(node.weight(), &node_fmt)).fmt(f)?;
-                }
-                write!(f, "\" ")?;
-            }
-            writeln!(f, "{}]", (self.get_node_attributes)(g, node))?;
-        }
-        // output all edges
-        for (i, edge) in g.edge_references().enumerate() {
-            write!(
-                f,
-                "{}{} {} {} [ ",
-                INDENT,
-                g.to_index(edge.source()),
-                EDGE[g.is_directed() as usize],
-                g.to_index(edge.target()),
-            )?;
-            if !self.config.EdgeNoLabel {
-                write!(f, "label = \"")?;
-                if self.config.EdgeIndexLabel {
-                    write!(f, "{}", i)?;
-                } else {
-                    Escaped(FnFmt(edge.weight(), &edge_fmt)).fmt(f)?;
-                }
-                write!(f, "\" ")?;
-            }
-            writeln!(f, "{}]", (self.get_edge_attributes)(g, edge))?;
-        }
 
-        if !self.config.GraphContentOnly {
-            writeln!(f, "}}")?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<G> fmt::Display for Dot<'_, G>
@@ -207,9 +207,9 @@ where
     G::EdgeWeight: fmt::Display,
     G::NodeWeight: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.graph_fmt(f, fmt::Display::fmt, fmt::Display::fmt)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<G> fmt::LowerHex for Dot<'_, G>
@@ -218,9 +218,9 @@ where
     G::EdgeWeight: fmt::LowerHex,
     G::NodeWeight: fmt::LowerHex,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.graph_fmt(f, fmt::LowerHex::fmt, fmt::LowerHex::fmt)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<G> fmt::UpperHex for Dot<'_, G>
@@ -229,9 +229,9 @@ where
     G::EdgeWeight: fmt::UpperHex,
     G::NodeWeight: fmt::UpperHex,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.graph_fmt(f, fmt::UpperHex::fmt, fmt::UpperHex::fmt)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<G> fmt::Debug for Dot<'_, G>
@@ -240,9 +240,9 @@ where
     G::EdgeWeight: fmt::Debug,
     G::NodeWeight: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.graph_fmt(f, fmt::Debug::fmt, fmt::Debug::fmt)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Escape for Graphviz
@@ -252,22 +252,22 @@ impl<W> fmt::Write for Escaper<W>
 where
     W: fmt::Write,
 {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        for c in s.chars() {
-            self.write_char(c)?;
-        }
-        Ok(())
-    }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
 
-    fn write_char(&mut self, c: char) -> fmt::Result {
-        match c {
-            '"' | '\\' => self.0.write_char('\\')?,
-            // \l is for left justified linebreak
-            '\n' => return self.0.write_str("\\l"),
-            _ => {}
-        }
-        self.0.write_char(c)
-    }
+
+
+
+}
+
+    fn write_char(&mut self, c: char) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Pass Display formatting through a simple escaping filter
@@ -277,13 +277,13 @@ impl<T> fmt::Display for Escaped<T>
 where
     T: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if f.alternate() {
-            writeln!(&mut Escaper(f), "{:#}", &self.0)
-        } else {
-            write!(&mut Escaper(f), "{}", &self.0)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Format data using a specific format function
@@ -293,9 +293,9 @@ impl<'a, T, F> fmt::Display for FnFmt<'a, T, F>
 where
     F: Fn(&'a T, &mut fmt::Formatter<'_>) -> fmt::Result,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.1(self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

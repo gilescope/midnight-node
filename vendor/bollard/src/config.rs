@@ -47,18 +47,18 @@ impl Docker {
     pub async fn list_configs(
         &self,
         options: Option<crate::query_parameters::ListConfigsOptions>,
-    ) -> Result<Vec<Config>, Error> {
-        let url = "/configs";
+    ) -> Result<Vec<Config>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -93,18 +93,18 @@ impl Docker {
     ///
     /// docker.create_config(config_spec);
     /// ```
-    pub async fn create_config(&self, config_spec: ConfigSpec) -> Result<IdResponse, Error> {
-        let url = "/configs/create";
+    pub async fn create_config(&self, config_spec: ConfigSpec) -> Result<IdResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config_spec)),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -129,18 +129,18 @@ impl Docker {
     /// docker.inspect_config("config-id");
     /// docker.inspect_config("config-name");
     /// ```
-    pub async fn inspect_config(&self, config_id: &str) -> Result<Config, Error> {
-        let url = format!("/configs/{config_id}");
+    pub async fn inspect_config(&self, config_id: &str) -> Result<Config, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -165,18 +165,18 @@ impl Docker {
     /// docker.delete_config("config-id");
     /// docker.delete_config("config-name");
     /// ```
-    pub async fn delete_config(&self, config_id: &str) -> Result<(), Error> {
-        let url = format!("/configs/{config_id}");
+    pub async fn delete_config(&self, config_id: &str) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -223,16 +223,16 @@ impl Docker {
         config_id: &str,
         config_spec: ConfigSpec,
         options: crate::query_parameters::UpdateConfigOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/configs/{config_id}/update");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Docker::serialize_payload(Some(config_spec)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

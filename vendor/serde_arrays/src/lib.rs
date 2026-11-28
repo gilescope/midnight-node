@@ -166,8 +166,8 @@ where
     A: Serializable<T, N>,
     S: Serializer,
     T: Serialize,
-{
-    data.serialize(ser)
+{ unreachable!() 
+
 }
 
 /// A Serde Deserializer `Visitor` for [T; N] arrays
@@ -183,64 +183,64 @@ where
     type Value = [T; N];
 
     /// Format a message stating we expect an array of size `N`
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "an array of size {}", N)
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     /// Process a sequence into an array
     fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        // Safety: `assume_init` is sound because the type we are claiming to have
-        // initialized here is a bunch of `MaybeUninit`s, which do not require
-        // initialization.
-        let mut arr: [MaybeUninit<T>; N] = unsafe { MaybeUninit::uninit().assume_init() };
+    { unreachable!() 
 
-        // Iterate over the array and fill the elemenets with the ones obtained from
-        // `seq`.
-        let mut place_iter = arr.iter_mut();
-        let mut cnt_filled = 0;
-        let err = loop {
-            match (seq.next_element(), place_iter.next()) {
-                (Ok(Some(val)), Some(place)) => *place = MaybeUninit::new(val),
-                // no error, we're done
-                (Ok(None), None) => break None,
-                // error from serde, propagate it
-                (Err(e), _) => break Some(e),
-                // lengths do not match, report invalid_length
-                (Ok(None), Some(_)) | (Ok(Some(_)), None) => {
-                    break Some(de::Error::invalid_length(cnt_filled, &self))
-                }
-            }
-            cnt_filled += 1;
-        };
-        if let Some(err) = err {
-            if core::mem::needs_drop::<T>() {
-                #[allow(deprecated)]
-                // The alternative IntoIterator::into_iter is not available in 1.51.0, our MSRV
-                for elem in core::array::IntoIter::new(arr).take(cnt_filled) {
-                    // Safety: `assume_init()` is sound because we did initialize CNT_FILLED
-                    // elements. We call it to drop the deserialized values.
-                    unsafe {
-                        elem.assume_init();
-                    }
-                }
-            }
-            return Err(err);
-        }
 
-        // Safety: everything is initialized and we are ready to transmute to the
-        // initialized array type.
 
-        // See https://github.com/rust-lang/rust/issues/62875#issuecomment-513834029
-        //let ret = unsafe { core::mem::transmute::<_, [T; N]>(arr) };
 
-        let ret = unsafe { core::mem::transmute_copy(&arr) };
-        // core::mem::forget(arr); // MaybeUninit doesn't need to be forgotten
 
-        Ok(ret)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Deserialize const generic or arbitrarily-large arrays
@@ -255,13 +255,13 @@ pub fn deserialize<'de, D, T, const N: usize>(deserialize: D) -> Result<[T; N], 
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
-{
-    deserialize.deserialize_tuple(
-        N,
-        ArrayVisitor {
-            _marker: PhantomData,
-        },
-    )
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Hacky way to include README in doc-tests, but works until #[doc(include...)] is stabilized

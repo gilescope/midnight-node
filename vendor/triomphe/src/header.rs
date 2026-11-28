@@ -28,41 +28,41 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
     pub fn from_header_and_iter<I>(header: H, mut items: I) -> Self
     where
         I: Iterator<Item = T> + ExactSizeIterator,
-    {
-        assert_ne!(mem::size_of::<T>(), 0, "Need to think about ZST");
+    { unreachable!() 
 
-        let num_items = items.len();
 
-        let inner = Arc::allocate_for_header_and_slice(num_items);
 
-        unsafe {
-            // Write the data.
-            //
-            // Note that any panics here (i.e. from the iterator) are safe, since
-            // we'll just leak the uninitialized memory.
-            ptr::write(&mut ((*inner.as_ptr()).data.header), header);
-            let mut current = (*inner.as_ptr()).data.slice.as_mut_ptr();
-            for _ in 0..num_items {
-                ptr::write(
-                    current,
-                    items
-                        .next()
-                        .expect("ExactSizeIterator over-reported length"),
-                );
-                current = current.offset(1);
-            }
-            assert!(
-                items.next().is_none(),
-                "ExactSizeIterator under-reported length"
-            );
-        }
 
-        // Safety: ptr is valid & the inner structure is fully initialized
-        Arc {
-            p: inner,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an Arc for a HeaderSlice using the given header struct and
     /// iterator to generate the slice. The resulting Arc will be fat.
@@ -92,43 +92,43 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 
     /// Creates an Arc for a HeaderSlice using the given header struct and
     /// vec to generate the slice. The resulting Arc will be fat.
-    pub fn from_header_and_vec(header: H, mut v: Vec<T>) -> Self {
-        let len = v.len();
+    pub fn from_header_and_vec(header: H, mut v: Vec<T>) -> Self { unreachable!() 
 
-        let inner = Arc::allocate_for_header_and_slice(len);
 
-        unsafe {
-            // Safety: inner is a valid pointer, so this can't go out of bounds
-            let dst = addr_of_mut!((*inner.as_ptr()).data.header);
 
-            // Safety: `dst` is valid for writes (just allocated)
-            ptr::write(dst, header);
-        }
 
-        unsafe {
-            let src = v.as_mut_ptr();
 
-            // Safety: inner is a valid pointer, so this can't go out of bounds
-            let dst = addr_of_mut!((*inner.as_ptr()).data.slice) as *mut T;
 
-            // Safety:
-            // - `src` is valid for reads for `len` (got from `Vec`)
-            // - `dst` is valid for writes for `len` (just allocated, with layout for appropriate slice)
-            // - `src` and `dst` don't overlap (separate allocations)
-            ptr::copy_nonoverlapping(src, dst, len);
 
-            // Deallocate vec without dropping `T`
-            //
-            // Safety: 0..0 elements are always initialized, 0 <= cap for any cap
-            v.set_len(0);
-        }
 
-        // Safety: ptr is valid & the inner structure is fully initialized
-        Arc {
-            p: inner,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H> Arc<HeaderSlice<H, str>> {
@@ -160,89 +160,89 @@ pub struct HeaderWithLength<H> {
 impl<H> HeaderWithLength<H> {
     /// Creates a new HeaderWithLength.
     #[inline]
-    pub fn new(header: H, length: usize) -> Self {
-        HeaderWithLength { header, length }
-    }
+    pub fn new(header: H, length: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> From<Arc<HeaderSlice<(), T>>> for Arc<T> {
-    fn from(this: Arc<HeaderSlice<(), T>>) -> Self {
-        debug_assert_eq!(
-            Layout::for_value::<HeaderSlice<(), T>>(&this),
-            Layout::for_value::<T>(&this.slice)
-        );
+    fn from(this: Arc<HeaderSlice<(), T>>) -> Self { unreachable!() 
 
-        // Safety: `HeaderSlice<(), T>` and `T` has the same layout
-        unsafe { Arc::from_raw_inner(Arc::into_raw_inner(this) as _) }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T: ?Sized> From<Arc<T>> for Arc<HeaderSlice<(), T>> {
-    fn from(this: Arc<T>) -> Self {
-        // Safety: `T` and `HeaderSlice<(), T>` has the same layout
-        unsafe { Arc::from_raw_inner(Arc::into_raw_inner(this) as _) }
-    }
+    fn from(this: Arc<T>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: Copy> From<&[T]> for Arc<[T]> {
-    fn from(slice: &[T]) -> Self {
-        Arc::from_header_and_slice((), slice).into()
-    }
+    fn from(slice: &[T]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for Arc<str> {
-    fn from(s: &str) -> Self {
-        Arc::from_header_and_str((), s).into()
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Arc<str> {
-    fn from(s: String) -> Self {
-        Self::from(&s[..])
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 // FIXME: once `pointer::with_metadata_of` is stable or
 //        implementable on stable without assuming ptr layout
 //        this will be able to accept `T: ?Sized`.
 impl<T> From<Box<T>> for Arc<T> {
-    fn from(b: Box<T>) -> Self {
-        let layout = Layout::for_value::<T>(&b);
+    fn from(b: Box<T>) -> Self { unreachable!() 
 
-        // Safety: the closure only changes the type of the pointer
-        let inner = unsafe { Self::allocate_for_layout(layout, |mem| mem as *mut ArcInner<T>) };
 
-        unsafe {
-            let src = Box::into_raw(b);
 
-            // Safety: inner is a valid pointer, so this can't go out of bounds
-            let dst = addr_of_mut!((*inner.as_ptr()).data);
 
-            // Safety:
-            // - `src` is valid for reads (got from `Box`)
-            // - `dst` is valid for writes (just allocated)
-            // - `src` and `dst` don't overlap (separate allocations)
-            ptr::copy_nonoverlapping(src, dst, 1);
 
-            // Deallocate box without dropping `T`
-            //
-            // Safety:
-            // - `src` has been got from `Box::into_raw`
-            // - `ManuallyDrop<T>` is guaranteed to have the same layout as `T`
-            drop(Box::<ManuallyDrop<T>>::from_raw(src as _));
-        }
 
-        Arc {
-            p: inner,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<Vec<T>> for Arc<[T]> {
-    fn from(v: Vec<T>) -> Self {
-        Arc::from_header_and_vec((), v).into()
-    }
+    fn from(v: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 /// A type wrapping `HeaderSlice<HeaderWithLength<H>, T>` that is used internally in `ThinArc`.
@@ -263,40 +263,40 @@ pub struct HeaderSliceWithLengthProtected<H, T> {
 pub(crate) type HeaderSliceWithLengthUnchecked<H, T> = HeaderSlice<HeaderWithLength<H>, [T]>;
 
 impl<H, T> HeaderSliceWithLengthProtected<H, T> {
-    pub fn header(&self) -> &H {
-        &self.inner.header.header
-    }
-    pub fn header_mut(&mut self) -> &mut H {
-        // Safety: only the length is unsafe to mutate
-        &mut self.inner.header.header
-    }
-    pub fn length(&self) -> usize {
-        self.inner.header.length
-    }
+    pub fn header(&self) -> &H { unreachable!() 
 
-    pub fn slice(&self) -> &[T] {
-        &self.inner.slice
-    }
-    pub fn slice_mut(&mut self) -> &mut [T] {
-        // Safety: only the length is unsafe to mutate
-        &mut self.inner.slice
-    }
-    pub(crate) fn inner(&self) -> &HeaderSliceWithLengthUnchecked<H, T> {
-        // This is safe in an immutable context
-        &self.inner
-    }
+}
+    pub fn header_mut(&mut self) -> &mut H { unreachable!() 
+
+
+}
+    pub fn length(&self) -> usize { unreachable!() 
+
+}
+
+    pub fn slice(&self) -> &[T] { unreachable!() 
+
+}
+    pub fn slice_mut(&mut self) -> &mut [T] { unreachable!() 
+
+
+}
+    pub(crate) fn inner(&self) -> &HeaderSliceWithLengthUnchecked<H, T> { unreachable!() 
+
+
+}
 }
 
 impl<H: PartialOrd, T: ?Sized + PartialOrd> PartialOrd for HeaderSlice<HeaderWithLength<H>, T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        (&self.header.header, &self.slice).partial_cmp(&(&other.header.header, &other.slice))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<H: Ord, T: ?Sized + Ord> Ord for HeaderSlice<HeaderWithLength<H>, T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        (&self.header.header, &self.slice).cmp(&(&other.header.header, &other.slice))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -26,14 +26,14 @@ unsafe impl<A: Sync + Send, B: Send + Sync> Sync for ArcUnion<A, B> {}
 impl<A: RefUnwindSafe, B: RefUnwindSafe> UnwindSafe for ArcUnion<A, B> {}
 
 impl<A: PartialEq, B: PartialEq> PartialEq for ArcUnion<A, B> {
-    fn eq(&self, other: &Self) -> bool {
-        use crate::ArcUnionBorrow::*;
-        match (self.borrow(), other.borrow()) {
-            (First(x), First(y)) => x == y,
-            (Second(x), Second(y)) => x == y,
-            (_, _) => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// This represents a borrow of an `ArcUnion`.
@@ -44,106 +44,106 @@ pub enum ArcUnionBorrow<'a, A: 'a, B: 'a> {
 }
 
 impl<A, B> ArcUnion<A, B> {
-    unsafe fn new(ptr: *mut ()) -> Self {
-        ArcUnion {
-            p: ptr::NonNull::new_unchecked(ptr),
-            phantom_a: PhantomData,
-            phantom_b: PhantomData,
-        }
-    }
+    unsafe fn new(ptr: *mut ()) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the two values are pointer-equal.
     #[inline]
-    pub fn ptr_eq(this: &Self, other: &Self) -> bool {
-        this.p == other.p
-    }
+    pub fn ptr_eq(this: &Self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Reference count.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        ArcUnionBorrow::strong_count(&this.borrow())
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+}
 
     /// Returns an enum representing a borrow of either A or B.
-    pub fn borrow(&self) -> ArcUnionBorrow<'_, A, B> {
-        if self.is_first() {
-            let ptr = self.p.as_ptr() as *const A;
-            let borrow = unsafe { ArcBorrow::from_ptr(ptr) };
-            ArcUnionBorrow::First(borrow)
-        } else {
-            let ptr = ((self.p.as_ptr() as usize) & !0x1) as *const B;
-            let borrow = unsafe { ArcBorrow::from_ptr(ptr) };
-            ArcUnionBorrow::Second(borrow)
-        }
-    }
+    pub fn borrow(&self) -> ArcUnionBorrow<'_, A, B> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an `ArcUnion` from an instance of the first type.
     #[inline]
-    pub fn from_first(other: Arc<A>) -> Self {
-        unsafe { Self::new(Arc::into_raw(other) as *mut _) }
-    }
+    pub fn from_first(other: Arc<A>) -> Self { unreachable!() 
+
+}
 
     /// Creates an `ArcUnion` from an instance of the second type.
     #[inline]
-    pub fn from_second(other: Arc<B>) -> Self {
-        unsafe { Self::new(((Arc::into_raw(other) as usize) | 0x1) as *mut _) }
-    }
+    pub fn from_second(other: Arc<B>) -> Self { unreachable!() 
+
+}
 
     /// Returns true if this `ArcUnion` contains the first type.
     #[inline]
-    pub fn is_first(&self) -> bool {
-        self.p.as_ptr() as usize & 0x1 == 0
-    }
+    pub fn is_first(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this `ArcUnion` contains the second type.
     #[inline]
-    pub fn is_second(&self) -> bool {
-        !self.is_first()
-    }
+    pub fn is_second(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a borrow of the first type if applicable, otherwise `None`.
-    pub fn as_first(&self) -> Option<ArcBorrow<'_, A>> {
-        match self.borrow() {
-            ArcUnionBorrow::First(x) => Some(x),
-            ArcUnionBorrow::Second(_) => None,
-        }
-    }
+    pub fn as_first(&self) -> Option<ArcBorrow<'_, A>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a borrow of the second type if applicable, otherwise None.
-    pub fn as_second(&self) -> Option<ArcBorrow<'_, B>> {
-        match self.borrow() {
-            ArcUnionBorrow::First(_) => None,
-            ArcUnionBorrow::Second(x) => Some(x),
-        }
-    }
+    pub fn as_second(&self) -> Option<ArcBorrow<'_, B>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B> Clone for ArcUnion<A, B> {
-    fn clone(&self) -> Self {
-        match self.borrow() {
-            ArcUnionBorrow::First(x) => ArcUnion::from_first(x.clone_arc()),
-            ArcUnionBorrow::Second(x) => ArcUnion::from_second(x.clone_arc()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B> Drop for ArcUnion<A, B> {
-    fn drop(&mut self) {
-        match self.borrow() {
-            ArcUnionBorrow::First(x) => unsafe {
-                let _ = Arc::from_raw(&*x);
-            },
-            ArcUnionBorrow::Second(x) => unsafe {
-                let _ = Arc::from_raw(&*x);
-            },
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: fmt::Debug, B: fmt::Debug> fmt::Debug for ArcUnion<A, B> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.borrow(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, A, B> ArcUnionBorrow<'a, A, B> {
@@ -156,10 +156,10 @@ impl<'a, A, B> ArcUnionBorrow<'a, A, B> {
     /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
     /// however `triomphe::Arc` does not support weak references.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        match this {
-            ArcUnionBorrow::First(arc) => ArcBorrow::strong_count(arc),
-            ArcUnionBorrow::Second(arc) => ArcBorrow::strong_count(arc),
-        }
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+
+
+
+}
 }

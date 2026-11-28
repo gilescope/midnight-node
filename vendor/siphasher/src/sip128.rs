@@ -28,27 +28,27 @@ pub struct Hash128 {
 
 impl PartialEq for Hash128 {
     /// Constant-time equality comparison to prevent timing attacks.
-    fn eq(&self, other: &Self) -> bool {
-        let x = (self.h1 ^ other.h1) | (self.h2 ^ other.h2);
-        unsafe { core::ptr::read_volatile(&x) == 0 }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Eq for Hash128 {}
 
 impl From<u128> for Hash128 {
-    fn from(v: u128) -> Self {
-        Hash128 {
-            h1: v as u64,
-            h2: (v >> 64) as u64,
-        }
-    }
+    fn from(v: u128) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Hash128> for u128 {
-    fn from(h: Hash128) -> u128 {
-        (h.h1 as u128) | ((h.h2 as u128) << 64)
-    }
+    fn from(h: Hash128) -> u128 { unreachable!() 
+
+}
 }
 
 /// An implementation of SipHash128 1-3.
@@ -112,63 +112,63 @@ pub trait Hasher128 {
 impl SipHasher {
     /// Creates a new `SipHasher` with the two initial keys set to 0.
     #[inline]
-    pub fn new() -> SipHasher {
-        SipHasher::new_with_keys(0, 0)
-    }
+    pub fn new() -> SipHasher { unreachable!() 
+
+}
 
     /// Creates a `SipHasher` that is keyed off the provided keys.
     #[inline]
-    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher {
-        SipHasher(SipHasher24::new_with_keys(key0, key1))
-    }
+    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher { unreachable!() 
+
+}
 
     /// Creates a `SipHasher` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher {
-        let mut b0 = [0u8; 8];
-        let mut b1 = [0u8; 8];
-        b0.copy_from_slice(&key[0..8]);
-        b1.copy_from_slice(&key[8..16]);
-        let key0 = u64::from_le_bytes(b0);
-        let key1 = u64::from_le_bytes(b1);
-        Self::new_with_keys(key0, key1)
-    }
+    pub fn new_with_key(key: &[u8; 16]) -> SipHasher { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.0.hasher.k0, self.0.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.0.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.0.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 {
-        let mut hasher = self.0.hasher;
-        hasher.write(bytes);
-        hasher.finish128()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
+
+
+
+}
 }
 
 impl Hasher128 for SipHasher {
     /// Return a 128-bit hash
     #[inline]
-    fn finish128(&self) -> Hash128 {
-        self.0.finish128()
-    }
+    fn finish128(&self) -> Hash128 { unreachable!() 
+
+}
 }
 
 impl SipHasher13 {
     /// Creates a new `SipHasher13` with the two initial keys set to 0.
     #[inline]
-    pub fn new() -> SipHasher13 {
-        SipHasher13::new_with_keys(0, 0)
-    }
+    pub fn new() -> SipHasher13 { unreachable!() 
+
+}
 
     /// Creates a `SipHasher13` that is keyed off the provided keys.
     #[inline]
@@ -190,25 +190,25 @@ impl SipHasher13 {
     }
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.hasher.k0, self.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 {
-        let mut hasher = self.hasher;
-        hasher.write(bytes);
-        hasher.finish128()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
+
+
+
+}
 }
 
 impl Hasher128 for SipHasher13 {
@@ -222,57 +222,57 @@ impl Hasher128 for SipHasher13 {
 impl SipHasher24 {
     /// Creates a new `SipHasher24` with the two initial keys set to 0.
     #[inline]
-    pub fn new() -> SipHasher24 {
-        SipHasher24::new_with_keys(0, 0)
-    }
+    pub fn new() -> SipHasher24 { unreachable!() 
+
+}
 
     /// Creates a `SipHasher24` that is keyed off the provided keys.
     #[inline]
-    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher24 {
-        SipHasher24 {
-            hasher: Hasher::new_with_keys(key0, key1),
-        }
-    }
+    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher24 { unreachable!() 
+
+
+
+}
 
     /// Creates a `SipHasher24` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher24 {
-        let mut b0 = [0u8; 8];
-        let mut b1 = [0u8; 8];
-        b0.copy_from_slice(&key[0..8]);
-        b1.copy_from_slice(&key[8..16]);
-        let key0 = u64::from_le_bytes(b0);
-        let key1 = u64::from_le_bytes(b1);
-        Self::new_with_keys(key0, key1)
-    }
+    pub fn new_with_key(key: &[u8; 16]) -> SipHasher24 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.hasher.k0, self.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> Hash128 {
-        let mut hasher = self.hasher;
-        hasher.write(bytes);
-        hasher.finish128()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> Hash128 { unreachable!() 
+
+
+
+}
 }
 
 impl Hasher128 for SipHasher24 {
     /// Return a 128-bit hash
     #[inline]
-    fn finish128(&self) -> Hash128 {
-        self.hasher.finish128()
-    }
+    fn finish128(&self) -> Hash128 { unreachable!() 
+
+}
 }
 
 impl<S: Sip> Hasher<S> {
@@ -318,30 +318,30 @@ impl<S: Sip> Hasher<S> {
     // 64-bits. The caller is responsible for the byte-swapping and
     // zero-extension.
     #[inline]
-    fn short_write<T>(&mut self, _x: T, x: u64) {
-        let size = mem::size_of::<T>();
-        self.length += size;
+    fn short_write<T>(&mut self, _x: T, x: u64) { unreachable!() 
 
-        // The original number must be zero-extended, not sign-extended.
-        debug_assert!(if size < 8 { x >> (8 * size) == 0 } else { true });
 
-        // The number of bytes needed to fill `self.tail`.
-        let needed = 8 - self.ntail;
 
-        self.tail |= x << (8 * self.ntail);
-        if size < needed {
-            self.ntail += size;
-            return;
-        }
 
-        // `self.tail` is full, process it.
-        self.state.v3 ^= self.tail;
-        S::c_rounds(&mut self.state);
-        self.state.v0 ^= self.tail;
 
-        self.ntail = size - needed;
-        self.tail = if needed < 8 { x >> (8 * needed) } else { 0 };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Sip> Hasher<S> {
@@ -369,39 +369,39 @@ impl<S: Sip> Hasher<S> {
 
 impl hash::Hasher for SipHasher {
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        self.0.write(msg)
-    }
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn finish(&self) -> u64 {
-        self.0.finish()
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.0.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.0.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.0.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.0.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.0.write_u64(i);
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
 }
 
 impl hash::Hasher for SipHasher13 {
@@ -411,93 +411,93 @@ impl hash::Hasher for SipHasher13 {
     }
 
     #[inline]
-    fn finish(&self) -> u64 {
-        self.hasher.finish()
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.hasher.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.hasher.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.hasher.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.hasher.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.hasher.write_u64(i);
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
 }
 
 impl hash::Hasher for SipHasher24 {
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        self.hasher.write(msg)
-    }
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn finish(&self) -> u64 {
-        self.hasher.finish()
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.hasher.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.hasher.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.hasher.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.hasher.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.hasher.write_u64(i);
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
 }
 
 impl<S: Sip> hash::Hasher for Hasher<S> {
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.short_write(i, i.to_le() as u64);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.short_write(i, i as u64);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.short_write(i, i.to_le() as u64);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.short_write(i, i.to_le());
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
 
     #[inline]
     fn write(&mut self, msg: &[u8]) {
@@ -540,32 +540,32 @@ impl<S: Sip> hash::Hasher for Hasher<S> {
     }
 
     #[inline]
-    fn finish(&self) -> u64 {
-        self.finish128().h2
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<S: Sip> Clone for Hasher<S> {
     #[inline]
-    fn clone(&self) -> Hasher<S> {
-        Hasher {
-            k0: self.k0,
-            k1: self.k1,
-            length: self.length,
-            state: self.state,
-            tail: self.tail,
-            ntail: self.ntail,
-            _marker: self._marker,
-        }
-    }
+    fn clone(&self) -> Hasher<S> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Sip> Default for Hasher<S> {
     /// Creates a `Hasher<S>` with the two initial keys set to 0.
     #[inline]
-    fn default() -> Hasher<S> {
-        Hasher::new_with_keys(0, 0)
-    }
+    fn default() -> Hasher<S> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -596,42 +596,42 @@ struct Sip24Rounds;
 
 impl Sip for Sip24Rounds {
     #[inline]
-    fn c_rounds(state: &mut State) {
-        compress!(state);
-        compress!(state);
-    }
+    fn c_rounds(state: &mut State) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn d_rounds(state: &mut State) {
-        compress!(state);
-        compress!(state);
-        compress!(state);
-        compress!(state);
-    }
+    fn d_rounds(state: &mut State) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Hash128 {
     /// Convert into a 16-bytes vector
-    pub fn as_bytes(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.h1.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.h2.to_le_bytes());
-        bytes
-    }
+    pub fn as_bytes(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Convert into a `u128`
     #[inline]
-    pub fn as_u128(&self) -> u128 {
-        let h1 = self.h1.to_le();
-        let h2 = self.h2.to_le();
-        h1 as u128 | ((h2 as u128) << 64)
-    }
+    pub fn as_u128(&self) -> u128 { unreachable!() 
+
+
+
+}
 
     /// Convert into `(u64, u64)`
     #[inline]
-    pub fn as_u64(&self) -> (u64, u64) {
-        let h1 = self.h1.to_le();
-        let h2 = self.h2.to_le();
-        (h1, h2)
-    }
+    pub fn as_u64(&self) -> (u64, u64) { unreachable!() 
+
+
+
+}
 }

@@ -10,18 +10,18 @@ pub struct Router<T> {
 }
 
 impl<T> Default for Router<T> {
-    fn default() -> Self {
-        Self {
-            root: Node::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Router<T> {
     /// Construct a new router.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Insert a route into the router.
     ///
@@ -36,9 +36,9 @@ impl<T> Router<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn insert(&mut self, route: impl Into<String>, value: T) -> Result<(), InsertError> {
-        self.root.insert(route.into(), value)
-    }
+    pub fn insert(&mut self, route: impl Into<String>, value: T) -> Result<(), InsertError> { unreachable!() 
+
+}
 
     /// Tries to find a value in the router matching the given path.
     ///
@@ -55,16 +55,16 @@ impl<T> Router<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn at<'path>(&self, path: &'path str) -> Result<Match<'_, 'path, &T>, MatchError> {
-        match self.root.at(path.as_bytes()) {
-            Ok((value, params)) => Ok(Match {
-                // Safety: We only expose `&mut T` through `&mut self`
-                value: unsafe { &*value.get() },
-                params,
-            }),
-            Err(e) => Err(e),
-        }
-    }
+    pub fn at<'path>(&self, path: &'path str) -> Result<Match<'_, 'path, &T>, MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Tries to find a value in the router matching the given path,
     /// returning a mutable reference.
@@ -85,16 +85,16 @@ impl<T> Router<T> {
     pub fn at_mut<'path>(
         &mut self,
         path: &'path str,
-    ) -> Result<Match<'_, 'path, &mut T>, MatchError> {
-        match self.root.at(path.as_bytes()) {
-            Ok((value, params)) => Ok(Match {
-                // Safety: We have `&mut self`
-                value: unsafe { &mut *value.get() },
-                params,
-            }),
-            Err(e) => Err(e),
-        }
-    }
+    ) -> Result<Match<'_, 'path, &mut T>, MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Remove a given route from the router.
     ///
@@ -125,9 +125,9 @@ impl<T> Router<T> {
     /// assert_eq!(router.remove("/home/{id"), None);
     /// assert_eq!(router.remove("/home/{id}/"), Some("Hello!"));
     /// ```
-    pub fn remove(&mut self, path: impl Into<String>) -> Option<T> {
-        self.root.remove(path.into())
-    }
+    pub fn remove(&mut self, path: impl Into<String>) -> Option<T> { unreachable!() 
+
+}
 
     #[cfg(feature = "__test_helpers")]
     pub fn check_priorities(&self) -> Result<u32, (u32, u32)> {

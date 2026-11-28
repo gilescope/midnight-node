@@ -58,16 +58,16 @@ type UsedBuiltinAndOptimized<'i> = (Vec<&'i str>, Vec<optimizer::OptimizedRule>)
 /// Parses, validates, processes and optimizes the provided grammar.
 pub fn parse_and_optimize(
     grammar: &str,
-) -> Result<UsedBuiltinAndOptimized<'_>, Vec<Error<parser::Rule>>> {
-    let pairs = match parser::parse(parser::Rule::grammar_rules, grammar) {
-        Ok(pairs) => Ok(pairs),
-        Err(error) => Err(vec![error]),
-    }?;
+) -> Result<UsedBuiltinAndOptimized<'_>, Vec<Error<parser::Rule>>> { unreachable!() 
 
-    let defaults = validator::validate_pairs(pairs.clone())?;
-    let ast = parser::consume_rules(pairs)?;
 
-    Ok((defaults, optimizer::optimize(ast)))
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]

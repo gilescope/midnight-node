@@ -21,8 +21,8 @@ use crate::iter::*;
 /// assert_eq!(pi.clone().filter(|&x| x < 0).count(), 1);
 /// assert_eq!(pi.position_any(|x| x < 0), Some(1234));
 /// ```
-pub fn once<T: Send>(item: T) -> Once<T> {
-    Once { item }
+pub fn once<T: Send>(item: T) -> Once<T> { unreachable!() 
+
 }
 
 /// Iterator adaptor for [the `once()` function].
@@ -39,32 +39,32 @@ impl<T: Send> ParallelIterator for Once<T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.drive(consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(1)
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for Once<T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        consumer.into_folder().consume(self.item).complete()
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        1
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        // Let `OptionProducer` handle it.
-        Some(self.item).into_par_iter().with_producer(callback)
-    }
+    { unreachable!() 
+
+
+}
 }

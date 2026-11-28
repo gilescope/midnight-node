@@ -10,10 +10,10 @@ pub type DefaultBuildHasher = core::hash::BuildHasherDefault<core::hash::SipHash
 pub fn replace<T: Clone, P>(dest: &mut T, mut src: SharedPointer<T, P>)
 where
     P: SharedPointerKind,
-{
-    // To avoid unnecessary cloning we do this trick.  If we have exclusive ownership of the
-    // data pointed to by `src` then no clone is done.
-    core::mem::swap(dest, SharedPointer::make_mut(&mut src));
+{ unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

@@ -105,9 +105,9 @@ where
 
     /// A regular expression consisting of a single, arbitrary, and unmarked
     /// byte.
-    fn any_byte() -> Self {
-        Self::byte_from(0..=(ALPHABET_MAX_SIZE - 1) as u8)
-    }
+    fn any_byte() -> Self { unreachable!() 
+
+}
 
     /// Regular expression matching a single string.
     fn word(word: &str) -> Self {
@@ -120,9 +120,9 @@ where
     }
 
     /// Regular expression matching any lowercase letter (['a'..'z']).
-    fn lowercase_letter() -> Self {
-        Self::byte_from(b'a'..=b'z')
-    }
+    fn lowercase_letter() -> Self { unreachable!() 
+
+}
 
     /// Regular expression matching any uppercase letter (['A'..'Z']).
     fn uppercase_letter() -> Self {
@@ -130,15 +130,15 @@ where
     }
 
     /// Regular expression matching any letter (['a'..'z' 'A'..'Z']).
-    fn letter() -> Self {
-        Self::byte_from((b'a'..=b'z').chain(b'A'..=b'Z'))
-    }
+    fn letter() -> Self { unreachable!() 
+
+}
 
     /// Regular expression matching any alphanumeric character (['a'..'z'
     /// 'A'..'Z' '0'..'9']).
-    fn alphanumeric() -> Self {
-        Self::byte_from((b'a'..=b'z').chain(b'A'..=b'Z').chain(b'0'..=b'9'))
-    }
+    fn alphanumeric() -> Self { unreachable!() 
+
+}
 
     /// A blank character (space, newline, or tab).
     fn one_blank() -> Self {
@@ -146,9 +146,9 @@ where
     }
 
     /// Regular expression matching any sequence of 1 or more spaces.
-    fn blanks_strict() -> Self {
-        Self::one_blank().non_empty_list()
-    }
+    fn blanks_strict() -> Self { unreachable!() 
+
+}
 
     /// Regular expression matching any sequence of 0 or more spaces.
     fn blanks() -> Self {
@@ -192,9 +192,9 @@ where
     /// Similar as `Self::list`, but inserts (0 or more) blank characters
     /// between each consecutive iteration. Spaces are not inserted when
     /// considering only 0 or 1 iteration.
-    fn spaced_list(self) -> Self {
-        Self::epsilon().or(self.spaced_non_empty_list())
-    }
+    fn spaced_list(self) -> Self { unreachable!() 
+
+}
 
     /// Regular expression matching the empty string.
     fn epsilon() -> Self {
@@ -208,9 +208,9 @@ where
     /// Similar as `Self::list`, but inserts (0 or more) blank characters
     /// between each consecutive iteration. Spaces are not inserted when
     /// considering only 0 or 1 iteration.
-    fn spaced_non_empty_list(self) -> Self {
-        self.clone().terminated(Self::blanks().terminated(self).list())
-    }
+    fn spaced_non_empty_list(self) -> Self { unreachable!() 
+
+}
 
     /// Concatenates `other` after `self`. This is the binary version of
     /// `Self::cat`.
@@ -220,9 +220,9 @@ where
 
     /// Concatenates `self`, 0 or more blank characters, and `other`. This is
     /// the binary version of `Self::spaced_cat`.
-    fn spaced_terminated(self, other: Self) -> Self {
-        Self::cat([self, Self::blanks(), other])
-    }
+    fn spaced_terminated(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// Union of the two languages represented by `self` and `other`. This is
     /// the binary version of `Self::union`.
@@ -239,17 +239,17 @@ where
 
     /// A regular expression accepting any unmarked string. This is equivalent
     /// to `Self::any_byte().list()`, but more efficient to process.
-    fn any() -> Self {
-        Self::inter([])
-    }
+    fn any() -> Self { unreachable!() 
+
+}
 
     /// Accepts any word accepted by `self` but not `other`. Is equivalent to
     /// `and([self, other.neg()])`, in particular regarding outputs being
     /// forbidden in `other`, and outputs of `self` not being erased because of
     /// the absence of outputs in `other`.
-    fn minus(self, other: Self) -> Self {
-        self.and(other.neg())
-    }
+    fn minus(self, other: Self) -> Self { unreachable!() 
+
+}
 
     /// Regular expression accepting any word of `self` and the empty string.
     fn optional(self) -> Self {
@@ -284,9 +284,9 @@ where
 
     /// Similar to `self.list`, except that two consecutive occurrences of
     /// `self` are separated by the separator `sep`.
-    fn separated_list(self, sep: Self) -> Self {
-        Self::epsilon().or(self.separated_non_empty_list(sep))
-    }
+    fn separated_list(self, sep: Self) -> Self { unreachable!() 
+
+}
 
     /// Similar to `self.separated_list`, except that 0 or more blank characters
     /// may surround the separator `sep`.
@@ -317,49 +317,49 @@ where
 
     /// Concatenates `self` exactly `n` times, with 0 or more blank characters
     /// between each copy.
-    fn spaced_repeat(self, n: usize) -> Self {
-        Self::spaced_cat(vec![self; n])
-    }
+    fn spaced_repeat(self, n: usize) -> Self { unreachable!() 
+
+}
 
     /// Concatenates `self` between 0 and `n` times (inclusive). The cost of its
     /// determinisation (happens during the circuit configuration) is
     /// exponential in `n`.
-    fn repeat_at_most(self, n: usize) -> Self {
-        Self::union((0..=n).map(|i| self.clone().repeat(i)))
-    }
+    fn repeat_at_most(self, n: usize) -> Self { unreachable!() 
+
+}
 
     /// Concatenates `self` between 0 and `n` times (inclusive), with 0 or more
     /// blank characters between each copy. The cost of its determinisation
     /// (happens during the circuit configuration) is exponential in `n`.
-    fn spaced_repeat_at_most(self, n: usize) -> Self {
-        Self::union((0..=n).map(|i| self.clone().spaced_repeat(i)))
-    }
+    fn spaced_repeat_at_most(self, n: usize) -> Self { unreachable!() 
+
+}
 
     /// Same as `Self::repeat`, but uses `Self::separated_cat` instead of
     /// `Self::cat`.
-    fn separated_repeat(self, n: usize, sep: Self) -> Self {
-        Self::separated_cat(vec![self; n], sep)
-    }
+    fn separated_repeat(self, n: usize, sep: Self) -> Self { unreachable!() 
+
+}
 
     /// Same as `Self::repeat`, but uses `Self::spaced_separated_cat` instead of
     /// `Self::cat`.
-    fn spaced_separated_repeat(self, n: usize, sep: Self) -> Self {
-        Self::spaced_separated_cat(vec![self; n], sep)
-    }
+    fn spaced_separated_repeat(self, n: usize, sep: Self) -> Self { unreachable!() 
+
+}
 
     /// Same as `Self::repeat_at_most`, but uses `Self::separated_cat` instead
     /// of `Self::cat`. The cost of its determinisation (happens during the
     /// circuit configuration) is exponential in `n`.
-    fn separated_repeat_at_most(self, n: usize, sep: Self) -> Self {
-        Self::union((0..=n).map(|i| self.clone().separated_repeat(i, sep.clone())))
-    }
+    fn separated_repeat_at_most(self, n: usize, sep: Self) -> Self { unreachable!() 
+
+}
 
     /// Same as `Self::repeat_at_most`, but uses `Self::spaced_separated_cat`
     /// instead of `Self::cat`. The cost of its determinisation (happens during
     /// the circuit configuration) is exponential in `n`.
-    fn spaced_separated_repeat_at_most(self, n: usize, sep: Self) -> Self {
-        Self::union((0..=n).map(|i| self.clone().spaced_separated_repeat(i, sep.clone())))
-    }
+    fn spaced_separated_repeat_at_most(self, n: usize, sep: Self) -> Self { unreachable!() 
+
+}
 
     /// Code Point Sequences of UTF-8 encodings. They are patterns of 1 to 4
     /// bytes at the base of UTF-8 (a sequence of bytes corresponds to a valid
@@ -417,9 +417,9 @@ where
 
     /// Accepts any sequence of bytes that represents a (possibly-empty) UTF-8
     /// encoded string. That is, a sequence of UTF-8 code point sequence.
-    fn utf8() -> Self {
-        Self::utf8_cps().list()
-    }
+    fn utf8() -> Self { unreachable!() 
+
+}
 
     /// Accepts any JSON string, as defined in RFC 8259 §7:
     ///
@@ -466,15 +466,15 @@ where
 
 impl Regex {
     /// Checks if `self` contains a non-0 output.
-    fn contains_outputs(&self) -> bool {
-        match &self.content {
-            RegexInternal::Single(bytes) => bytes.iter().any(|b| b.output != 0),
-            RegexInternal::Concat(v) | RegexInternal::Union(v) | RegexInternal::Inter(v) => {
-                v.iter().any(|r| r.contains_outputs())
-            }
-            RegexInternal::Star(_, r) | RegexInternal::Complement(r) => r.contains_outputs(),
-        }
-    }
+    fn contains_outputs(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Regex {
@@ -520,13 +520,13 @@ impl RegexInstructions for Regex {
         })
     }
 
-    fn output_bytes(&self, bytes: impl IntoIterator<Item = u8>, output: usize) -> Self {
-        let mut output_update = [None; ALPHABET_MAX_SIZE];
-        for b in bytes {
-            output_update[b as usize] = Some(output)
-        }
-        self.output(&|b| output_update[b as usize])
-    }
+    fn output_bytes(&self, bytes: impl IntoIterator<Item = u8>, output: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn replace_outputs(&self, upd: &impl Fn(usize) -> Option<usize>) -> Self {
         self.map(&|&letter| Letter {
@@ -551,16 +551,16 @@ impl RegexInstructions for Regex {
         RegexInternal::Union(l.into_iter().collect::<Vec<_>>()).into()
     }
 
-    fn neg(self) -> Self {
-        // Checks that no outputs appear, so that the semantic of negation is properly
-        // defined.
-        assert!(
-            !self.contains_outputs(),
-            "in regular expressions, outputs are not allowed under complement/negation ({:?})",
-            self
-        );
-        RegexInternal::Complement(Box::new(self)).into()
-    }
+    fn neg(self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     // When calling `Regex::list()`, the internal optimisations will put the boolean
     // argument to false (see `Regex::flatten_union`).
@@ -582,15 +582,15 @@ impl From<&str> for Regex {
 }
 
 impl From<u8> for Regex {
-    fn from(value: u8) -> Self {
-        Self::byte_from([value])
-    }
+    fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&u8> for Regex {
-    fn from(value: &u8) -> Self {
-        Self::byte_from([*value])
-    }
+    fn from(value: &u8) -> Self { unreachable!() 
+
+}
 }
 
 impl Regex {
@@ -599,96 +599,96 @@ impl Regex {
     /// be translated as a smaller automaton. This makes determinisation
     /// significant more efficient for Regex defined with many nested
     /// unions.
-    fn flatten_union(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> {
-        let mut res = Vec::with_capacity(l.len());
-        let mut pending = Vec::from_iter(l.iter().cloned());
-        let mut singles: FxHashSet<Letter> =
-            FxHashSet::with_capacity_and_hasher(ALPHABET_MAX_SIZE, FxBuildHasher);
-        let mut contains_epsilon = false;
-        // Main loop flattening the `Union` structure of `pending` into a single
-        // vector, and gathers all `Single` bytes and outputs into `singles`.
-        while let Some(r) = pending.pop() {
-            match r.content {
-                RegexInternal::Union(v) => pending.extend(v),
-                RegexInternal::Concat(v) if v.is_empty() => contains_epsilon = true,
-                RegexInternal::Single(bytes) => singles.extend(bytes),
-                _ => res.push(r),
-            }
-        }
-        if !singles.is_empty() {
-            res.push(RegexInternal::Single(singles.into_iter().collect()).into());
-        }
-        // Adds to all `Star` constructors of the disjunction that they can be
-        // considered as not strict anymore. Non-strict iterations are usually cheaper
-        // to translate.
-        if contains_epsilon {
-            for r in res.iter_mut() {
-                if let RegexInternal::Star(_, rr) = &r.content {
-                    r.content = RegexInternal::Star(false, rr.clone());
-                    contains_epsilon = false
-                }
-            }
-        }
-        // Converts all regex to automata.
-        if contains_epsilon {
-            let last = match res.pop() {
-                None => RawAutomaton::epsilon(),
-                Some(regex) => regex.to_raw_automaton(alphabet_size).make_optional(),
-            };
-            res.iter()
-                .map(|r| r.to_raw_automaton(alphabet_size))
-                .chain(once(last))
-                .collect::<Vec<_>>()
-        } else {
-            res.iter().map(|r| r.to_raw_automaton(alphabet_size)).collect::<Vec<_>>()
-        }
-    }
+    fn flatten_union(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Flattens out `Concat` structures, and converts all its elements to
     /// `RawAutomaton`. When several `Single` ranges are adjacent in the
     /// flattened structure, they are merged to be converted into a single
     /// automaton using `RawAutomaton::byte_concat`.
-    fn flatten_concat(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> {
-        let mut rev_flattened = Vec::with_capacity(l.len());
-        let mut pending = Vec::from_iter(l.iter().cloned());
+    fn flatten_concat(l: &[Self], alphabet_size: usize) -> Vec<RawAutomaton> { unreachable!() 
 
-        // Flattening the Concat structure (reverses the order).
-        while let Some(regex) = pending.pop() {
-            if let RegexInternal::Concat(v) = regex.content {
-                pending.extend(v)
-            } else {
-                rev_flattened.push(regex)
-            }
-        }
 
-        // Conversion into RawAutomaton, grouping adjacent Singles together.
-        // Before the loop below, `res` contains the flattened version of `l`,
-        // in reversed order.
-        let mut res = Vec::with_capacity(rev_flattened.len());
-        let mut consecutive_singles = Vec::with_capacity(rev_flattened.len());
-        for regex in rev_flattened.into_iter().rev() {
-            if let RegexInternal::Single(bytes) = regex.content {
-                consecutive_singles.push(bytes);
-            } else {
-                if !consecutive_singles.is_empty() {
-                    res.push(RawAutomaton::byte_concat(
-                        &consecutive_singles,
-                        alphabet_size,
-                    ));
-                    consecutive_singles.clear();
-                }
-                res.push(regex.to_raw_automaton(alphabet_size));
-            }
-        }
-        if !consecutive_singles.is_empty() {
-            res.push(RawAutomaton::byte_concat(
-                &consecutive_singles,
-                alphabet_size,
-            ));
-            consecutive_singles.clear();
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Straightforward conversion of a regular expression into a
     /// non-deterministic automaton, using the constructions provided in the
@@ -699,63 +699,63 @@ impl Regex {
     /// This function always returns an automaton without dead states (all
     /// states are reacheable from the initial state, and can reach the final
     /// state).
-    fn to_raw_automaton(&self, alphabet_size: usize) -> RawAutomaton {
-        match &self.content {
-            RegexInternal::Single(bytes) => {
-                RawAutomaton::byte_concat(std::slice::from_ref(bytes), alphabet_size)
-            }
-            RegexInternal::Concat(l) => {
-                RawAutomaton::concat(&Self::flatten_concat(l, alphabet_size))
-            }
-            RegexInternal::Union(l) => {
-                RawAutomaton::union(&Self::flatten_union(l, alphabet_size), alphabet_size)
-            }
-            RegexInternal::Inter(l) => {
-                l.iter().fold(RawAutomaton::universal(alphabet_size), |accu, r| {
-                    accu.inter(&r.to_raw_automaton(alphabet_size))
-                })
-            }
-            RegexInternal::Star(strict, e) => {
-                let automaton = e.to_raw_automaton(alphabet_size);
-                if *strict {
-                    automaton.strict_repeat()
-                } else {
-                    automaton.weak_repeat()
-                }
-            }
-            RegexInternal::Complement(e) => {
-                if let RegexInternal::Complement(ee) = &e.content {
-                    // Cancelling out involutive complements.
-                    ee.to_raw_automaton(alphabet_size)
-                } else {
-                    // Note: `complement()` requires that the argument is complete (and
-                    // deterministic), but will remove the resulting dead states afterwards.
-                    e.to_raw_automaton(alphabet_size).determinise(true, alphabet_size).complement()
-                }
-            }
-        }
-    }
+    fn to_raw_automaton(&self, alphabet_size: usize) -> RawAutomaton { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a regular expression into a state automaton. This function can
     /// specify the alphabet size, so that smaller alphabets can be considered
     /// for more readable testing purpose. Only the instanciation with
     /// `alphabet_size == ALPPHABET_MAX_SIZE` is accessible outside of this
     /// module.
-    pub(super) fn to_automaton_param(&self, alphabet_size: usize) -> Automaton {
-        assert!(
-            alphabet_size <= ALPHABET_MAX_SIZE,
-            "Attempt to generate an automaton with an alphabet of size {alphabet_size}. Letters are represented by bytes, hence the maximal alphabet size is {ALPHABET_MAX_SIZE}"
-        );
-        self.to_raw_automaton(alphabet_size).normalise()
-    }
+    pub(super) fn to_automaton_param(&self, alphabet_size: usize) -> Automaton { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts a regular expression into a state automaton. All states of the
     /// automaton are reachable from the initial state, and can reach a final
     /// state. Being unable to find a transition from a given state upon reading
     /// a given letter means that the word is to be rejected.
-    pub fn to_automaton(&self) -> Automaton {
-        self.to_automaton_param(ALPHABET_MAX_SIZE)
-    }
+    pub fn to_automaton(&self) -> Automaton { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

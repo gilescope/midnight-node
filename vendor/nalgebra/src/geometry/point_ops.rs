@@ -30,9 +30,9 @@ where
     type Output = T;
 
     #[inline]
-    fn index(&self, i: usize) -> &Self::Output {
-        &self.coords[i]
-    }
+    fn index(&self, i: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, D: DimName> IndexMut<usize> for OPoint<T, D>
@@ -40,9 +40,9 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn index_mut(&mut self, i: usize) -> &mut Self::Output {
-        &mut self.coords[i]
-    }
+    fn index_mut(&mut self, i: usize) -> &mut Self::Output { unreachable!() 
+
+}
 }
 
 /*
@@ -57,9 +57,9 @@ where
     type Output = Self;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self::Output::from(-self.coords)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar + ClosedNeg, D: DimName> Neg for &'a OPoint<T, D>
@@ -69,9 +69,9 @@ where
     type Output = OPoint<T, D>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self::Output::from(-&self.coords)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /*

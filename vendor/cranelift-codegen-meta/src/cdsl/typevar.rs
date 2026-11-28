@@ -285,17 +285,17 @@ impl From<ValueType> for TypeVar {
 // There might be a better way to do this, but since TypeVar's content (namely TypeSet) can be
 // mutated, it makes sense to use pointer equality/hashing here.
 impl hash::Hash for TypeVar {
-    fn hash<H: hash::Hasher>(&self, h: &mut H) {
-        match &self.base {
-            Some(base) => {
-                base.type_var.hash(h);
-                base.derived_func.hash(h);
-            }
-            None => {
-                (&**self as *const TypeVarContent).hash(h);
-            }
-        }
-    }
+    fn hash<H: hash::Hasher>(&self, h: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for TypeVar {

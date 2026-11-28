@@ -195,10 +195,10 @@ impl CloseCode {
 }
 
 impl fmt::Display for CloseCode {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let code: u16 = self.into();
-        write!(f, "{code}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl From<CloseCode> for u16 {
@@ -227,9 +227,9 @@ impl From<CloseCode> for u16 {
 }
 
 impl<'t> From<&'t CloseCode> for u16 {
-    fn from(code: &'t CloseCode) -> u16 {
-        (*code).into()
-    }
+    fn from(code: &'t CloseCode) -> u16 { unreachable!() 
+
+}
 }
 
 impl From<u16> for CloseCode {

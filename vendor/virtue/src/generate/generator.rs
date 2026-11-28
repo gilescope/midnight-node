@@ -37,18 +37,18 @@ impl Generator {
     /// Generate an `impl <target_name>` implementation. See [`Impl`] for more information.
     ///
     /// This will default to the type that is associated with this generator. If you need to generate an impl for another type you can use `impl_for_other_type`
-    pub fn r#impl(&mut self) -> Impl<Self> {
-        Impl::with_parent_name(self)
-    }
+    pub fn r#impl(&mut self) -> Impl<Self> { unreachable!() 
+
+}
 
     /// Generate an `impl <target_name>` implementation. See [`Impl`] for more information.
     ///
     /// Alias for [`impl`] which doesn't need a `r#` prefix.
     ///
     /// [`impl`]: #method.impl
-    pub fn generate_impl(&mut self) -> Impl<Self> {
-        Impl::with_parent_name(self)
-    }
+    pub fn generate_impl(&mut self) -> Impl<Self> { unreachable!() 
+
+}
 
     /// Generate an `for <trait_name> for <target_name>` implementation. See [ImplFor] for more information.
     ///
@@ -71,9 +71,9 @@ impl Generator {
     /// // impl Foo { }
     /// # generator.assert_eq("impl Foo { }");
     /// ```
-    pub fn impl_for_other_type(&mut self, type_name: impl Into<StringOrIdent>) -> ImplFor<Self> {
-        ImplFor::new(self, type_name.into(), None)
-    }
+    pub fn impl_for_other_type(&mut self, type_name: impl Into<StringOrIdent>) -> ImplFor<Self> { unreachable!() 
+
+}
 
     /// Generate an `impl <trait_name> for <type_name>` block. See [ImplFor] for more information.
     /// ```
@@ -89,9 +89,9 @@ impl Generator {
         &mut self,
         trait_name: impl Into<StringOrIdent>,
         type_name: impl Into<StringOrIdent>,
-    ) -> ImplFor<Self> {
-        ImplFor::new(self, type_name.into(), Some(trait_name.into()))
-    }
+    ) -> ImplFor<Self> { unreachable!() 
+
+}
 
     /// Generate an `for <..lifetimes> <trait_name> for <target_name>` implementation. See [ImplFor] for more information.
     ///
@@ -136,19 +136,19 @@ impl Generator {
     }
 
     /// Generate a struct with the given name. See [`GenStruct`] for more info.
-    pub fn generate_struct(&mut self, name: impl Into<String>) -> GenStruct<Self> {
-        GenStruct::new(self, name)
-    }
+    pub fn generate_struct(&mut self, name: impl Into<String>) -> GenStruct<Self> { unreachable!() 
+
+}
 
     /// Generate an enum with the given name. See [`GenEnum`] for more info.
-    pub fn generate_enum(&mut self, name: impl Into<String>) -> GenEnum<Self> {
-        GenEnum::new(self, name)
-    }
+    pub fn generate_enum(&mut self, name: impl Into<String>) -> GenEnum<Self> { unreachable!() 
+
+}
 
     /// Generate a `mod <name> { ... }`. See [`GenerateMod`] for more info.
-    pub fn generate_mod(&mut self, mod_name: impl Into<String>) -> GenerateMod<Self> {
-        GenerateMod::new(self, mod_name)
-    }
+    pub fn generate_mod(&mut self, mod_name: impl Into<String>) -> GenerateMod<Self> { unreachable!() 
+
+}
 
     /// Export the current stream to a file, making it very easy to debug the output of a derive macro.
     /// This will try to find rust's `target` directory, and write `target/generated/<crate_name>/<name>_<file_postfix>.rs`.
@@ -197,27 +197,27 @@ impl Generator {
 #[cfg(feature = "proc-macro2")]
 impl Generator {
     /// Create a new generator with the name `name`. This is useful for testing purposes in combination with the `assert_eq` function.
-    pub fn with_name(name: &str) -> Self {
-        Self::new(
-            Ident::new(name, crate::prelude::Span::call_site()),
-            None,
-            None,
-        )
-    }
+    pub fn with_name(name: &str) -> Self { unreachable!() 
+
+
+
+
+
+}
     /// Add a lifetime to this generator.
-    pub fn with_lifetime(mut self, lt: &str) -> Self {
-        self.generics
-            .get_or_insert_with(|| Generics(Vec::new()))
-            .push(crate::parse::Generic::Lifetime(crate::parse::Lifetime {
-                ident: crate::prelude::Ident::new(lt, crate::prelude::Span::call_site()),
-                constraint: Vec::new(),
-            }));
-        self
-    }
+    pub fn with_lifetime(mut self, lt: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Assert that the generated code in this generator matches the given string. This is useful for testing purposes in combination with the `with_name` function.
-    pub fn assert_eq(&self, expected: &str) {
-        assert_eq!(expected, self.stream.stream.to_string());
-    }
+    pub fn assert_eq(&self, expected: &str) { unreachable!() 
+
+}
 }
 
 impl Drop for Generator {
@@ -233,9 +233,9 @@ impl super::Parent for Generator {
         self.stream.append(builder);
     }
 
-    fn name(&self) -> &Ident {
-        &self.name
-    }
+    fn name(&self) -> &Ident { unreachable!() 
+
+}
 
     fn generics(&self) -> Option<&Generics> {
         self.generics.as_ref()

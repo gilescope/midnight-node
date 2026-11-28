@@ -30,19 +30,19 @@ impl<T> Timeout<T> {
     }
 
     /// Get a reference to the inner service
-    pub fn get_ref(&self) -> &T {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner service
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consume `self`, returning the inner service
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<S, Request> Service<Request> for Timeout<S>

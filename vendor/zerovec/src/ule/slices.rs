@@ -13,22 +13,22 @@ use crate::ule::*;
 //  6. [T; N] byte equality is semantic equality since T is ULE
 unsafe impl<T: ULE, const N: usize> ULE for [T; N] {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        // a slice of multiple Selfs is equivalent to just a larger slice of Ts
-        T::validate_bytes(bytes)
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+}
 }
 
 impl<T: AsULE, const N: usize> AsULE for [T; N] {
     type ULE = [T::ULE; N];
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self.map(T::to_unaligned)
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned.map(T::from_unaligned)
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl<T: EqULE, const N: usize> EqULE for [T; N] {}
@@ -43,21 +43,21 @@ unsafe impl<T: EqULE, const N: usize> EqULE for [T; N] {}
 //  7. str byte equality is semantic equality
 unsafe impl VarULE for str {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        core::str::from_utf8(bytes).map_err(|_| UleError::parse::<Self>())?;
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> {
-        core::str::from_utf8(bytes).map_err(|_| UleError::parse::<Self>())
-    }
+    fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> { unreachable!() 
+
+}
     /// Invariant: must be safe to call when called on a slice that previously
     /// succeeded with `parse_bytes`
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        core::str::from_utf8_unchecked(bytes)
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+}
 }
 
 /// Note: [`VarULE`] is well-defined for all `[T] where T: ULE`, but [`ZeroSlice`] is more ergonomic
@@ -91,12 +91,12 @@ where
     T: ULE,
 {
     #[inline]
-    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> {
-        T::validate_bytes(slice)
-    }
+    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        T::slice_from_bytes_unchecked(bytes)
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+}
 }

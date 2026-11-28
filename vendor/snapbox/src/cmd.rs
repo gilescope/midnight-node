@@ -27,9 +27,9 @@ impl Command {
     /// # Panic
     ///
     /// Panics if no binary is found
-    pub fn cargo_bin(name: &str) -> Self {
-        Self::new(cargo_bin(name))
-    }
+    pub fn cargo_bin(name: &str) -> Self { unreachable!() 
+
+}
 
     pub fn new(program: impl AsRef<std::ffi::OsStr>) -> Self {
         Self {
@@ -42,21 +42,21 @@ impl Command {
     }
 
     /// Constructs a new `Command` from a `std` `Command`.
-    pub fn from_std(cmd: std::process::Command) -> Self {
-        Self {
-            cmd,
-            stdin: None,
-            timeout: None,
-            _stderr_to_stdout: false,
-            config: crate::Assert::new().action_env(crate::assert::DEFAULT_ACTION_ENV),
-        }
-    }
+    pub fn from_std(cmd: std::process::Command) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Customize the assertion behavior
-    pub fn with_assert(mut self, config: crate::Assert) -> Self {
-        self.config = config;
-        self
-    }
+    pub fn with_assert(mut self, config: crate::Assert) -> Self { unreachable!() 
+
+
+}
 
     /// Adds an argument to pass to the program.
     ///
@@ -94,10 +94,10 @@ impl Command {
     ///         .assert()
     ///         .success();
     /// ```
-    pub fn arg(mut self, arg: impl AsRef<std::ffi::OsStr>) -> Self {
-        self.cmd.arg(arg);
-        self
-    }
+    pub fn arg(mut self, arg: impl AsRef<std::ffi::OsStr>) -> Self { unreachable!() 
+
+
+}
 
     /// Adds multiple arguments to pass to the program.
     ///
@@ -143,10 +143,10 @@ impl Command {
         mut self,
         key: impl AsRef<std::ffi::OsStr>,
         value: impl AsRef<std::ffi::OsStr>,
-    ) -> Self {
-        self.cmd.env(key, value);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Adds or updates multiple environment variable mappings.
     ///
@@ -305,15 +305,15 @@ impl Command {
     /// ```
     #[track_caller]
     #[must_use]
-    pub fn assert(self) -> OutputAssert {
-        let config = self.config.clone();
-        match self.output() {
-            Ok(output) => OutputAssert::new(output).with_assert(config),
-            Err(err) => {
-                panic!("Failed to spawn: {}", err)
-            }
-        }
-    }
+    pub fn assert(self) -> OutputAssert { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Run the command and capture the `Output`
     #[cfg(feature = "cmd")]
@@ -326,9 +326,9 @@ impl Command {
     }
 
     #[cfg(not(feature = "cmd"))]
-    pub fn output(self) -> Result<std::process::Output, std::io::Error> {
-        self.split_output()
-    }
+    pub fn output(self) -> Result<std::process::Output, std::io::Error> { unreachable!() 
+
+}
 
     #[cfg(feature = "cmd")]
     fn single_output(mut self) -> Result<std::process::Output, std::io::Error> {
@@ -449,9 +449,9 @@ where
 }
 
 impl From<std::process::Command> for Command {
-    fn from(cmd: std::process::Command) -> Self {
-        Self::from_std(cmd)
-    }
+    fn from(cmd: std::process::Command) -> Self { unreachable!() 
+
+}
 }
 
 /// Assert the state of a [`Command`]'s [`Output`].
@@ -468,25 +468,25 @@ impl OutputAssert {
     /// Create an `Assert` for a given [`Output`].
     ///
     /// [`Output`]: std::process::Output
-    pub fn new(output: std::process::Output) -> Self {
-        Self {
-            output,
-            config: crate::Assert::new().action_env(crate::assert::DEFAULT_ACTION_ENV),
-        }
-    }
+    pub fn new(output: std::process::Output) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Customize the assertion behavior
-    pub fn with_assert(mut self, config: crate::Assert) -> Self {
-        self.config = config;
-        self
-    }
+    pub fn with_assert(mut self, config: crate::Assert) -> Self { unreachable!() 
+
+
+}
 
     /// Access the contained [`Output`].
     ///
     /// [`Output`]: std::process::Output
-    pub fn get_output(&self) -> &std::process::Output {
-        &self.output
-    }
+    pub fn get_output(&self) -> &std::process::Output { unreachable!() 
+
+}
 
     /// Ensure the command succeeded.
     ///
@@ -499,25 +499,25 @@ impl OutputAssert {
     ///     .success();
     /// ```
     #[track_caller]
-    pub fn success(self) -> Self {
-        if !self.output.status.success() {
-            let desc = format!(
-                "Expected {}, was {}",
-                self.config.palette.info("success"),
-                self.config
-                    .palette
-                    .error(display_exit_status(self.output.status))
-            );
+    pub fn success(self) -> Self { unreachable!() 
 
-            use std::fmt::Write;
-            let mut buf = String::new();
-            writeln!(&mut buf, "{desc}").unwrap();
-            self.write_stdout(&mut buf).unwrap();
-            self.write_stderr(&mut buf).unwrap();
-            panic!("{}", buf);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensure the command failed.
     ///
@@ -531,45 +531,45 @@ impl OutputAssert {
     ///     .failure();
     /// ```
     #[track_caller]
-    pub fn failure(self) -> Self {
-        if self.output.status.success() {
-            let desc = format!(
-                "Expected {}, was {}",
-                self.config.palette.info("failure"),
-                self.config.palette.error("success")
-            );
+    pub fn failure(self) -> Self { unreachable!() 
 
-            use std::fmt::Write;
-            let mut buf = String::new();
-            writeln!(&mut buf, "{desc}").unwrap();
-            self.write_stdout(&mut buf).unwrap();
-            self.write_stderr(&mut buf).unwrap();
-            panic!("{}", buf);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensure the command aborted before returning a code.
     #[track_caller]
-    pub fn interrupted(self) -> Self {
-        if self.output.status.code().is_some() {
-            let desc = format!(
-                "Expected {}, was {}",
-                self.config.palette.info("interrupted"),
-                self.config
-                    .palette
-                    .error(display_exit_status(self.output.status))
-            );
+    pub fn interrupted(self) -> Self { unreachable!() 
 
-            use std::fmt::Write;
-            let mut buf = String::new();
-            writeln!(&mut buf, "{desc}").unwrap();
-            self.write_stdout(&mut buf).unwrap();
-            self.write_stderr(&mut buf).unwrap();
-            panic!("{}", buf);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensure the command returned the expected code.
     ///
@@ -583,25 +583,25 @@ impl OutputAssert {
     ///     .code(42);
     /// ```
     #[track_caller]
-    pub fn code(self, expected: i32) -> Self {
-        if self.output.status.code() != Some(expected) {
-            let desc = format!(
-                "Expected {}, was {}",
-                self.config.palette.info(expected),
-                self.config
-                    .palette
-                    .error(display_exit_status(self.output.status))
-            );
+    pub fn code(self, expected: i32) -> Self { unreachable!() 
 
-            use std::fmt::Write;
-            let mut buf = String::new();
-            writeln!(&mut buf, "{desc}").unwrap();
-            self.write_stdout(&mut buf).unwrap();
-            self.write_stderr(&mut buf).unwrap();
-            panic!("{}", buf);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensure the command wrote the expected data to `stdout`.
     ///
@@ -642,26 +642,26 @@ impl OutputAssert {
     ///     .stdout_eq(file!["stdout.log"]);
     /// ```
     #[track_caller]
-    pub fn stdout_eq(self, expected: impl IntoData) -> Self {
-        let expected = expected.into_data();
-        self.stdout_eq_inner(expected)
-    }
+    pub fn stdout_eq(self, expected: impl IntoData) -> Self { unreachable!() 
+
+
+}
 
     #[track_caller]
     #[deprecated(since = "0.6.0", note = "Replaced with `OutputAssert::stdout_eq`")]
-    pub fn stdout_eq_(self, expected: impl IntoData) -> Self {
-        self.stdout_eq(expected)
-    }
+    pub fn stdout_eq_(self, expected: impl IntoData) -> Self { unreachable!() 
+
+}
 
     #[track_caller]
-    fn stdout_eq_inner(self, expected: crate::Data) -> Self {
-        let actual = self.output.stdout.as_slice().into_data();
-        if let Err(err) = self.config.try_eq(Some(&"stdout"), actual, expected) {
-            err.panic();
-        }
+    fn stdout_eq_inner(self, expected: crate::Data) -> Self { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+}
 
     /// Ensure the command wrote the expected data to `stderr`.
     ///
@@ -702,52 +702,52 @@ impl OutputAssert {
     ///     .stderr_eq(file!["stderr.log"]);
     /// ```
     #[track_caller]
-    pub fn stderr_eq(self, expected: impl IntoData) -> Self {
-        let expected = expected.into_data();
-        self.stderr_eq_inner(expected)
-    }
+    pub fn stderr_eq(self, expected: impl IntoData) -> Self { unreachable!() 
+
+
+}
 
     #[track_caller]
     #[deprecated(since = "0.6.0", note = "Replaced with `OutputAssert::stderr_eq`")]
-    pub fn stderr_eq_(self, expected: impl IntoData) -> Self {
-        self.stderr_eq(expected)
-    }
+    pub fn stderr_eq_(self, expected: impl IntoData) -> Self { unreachable!() 
+
+}
 
     #[track_caller]
-    fn stderr_eq_inner(self, expected: crate::Data) -> Self {
-        let actual = self.output.stderr.as_slice().into_data();
-        if let Err(err) = self.config.try_eq(Some(&"stderr"), actual, expected) {
-            err.panic();
-        }
+    fn stderr_eq_inner(self, expected: crate::Data) -> Self { unreachable!() 
 
-        self
-    }
 
-    fn write_stdout(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> {
-        if !self.output.stdout.is_empty() {
-            writeln!(writer, "stdout:")?;
-            writeln!(writer, "```")?;
-            writeln!(writer, "{}", String::from_utf8_lossy(&self.output.stdout))?;
-            writeln!(writer, "```")?;
-        }
-        Ok(())
-    }
 
-    fn write_stderr(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> {
-        if !self.output.stderr.is_empty() {
-            writeln!(writer, "stderr:")?;
-            writeln!(writer, "```")?;
-            writeln!(writer, "{}", String::from_utf8_lossy(&self.output.stderr))?;
-            writeln!(writer, "```")?;
-        }
-        Ok(())
-    }
+
+
+
+}
+
+    fn write_stdout(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn write_stderr(&self, writer: &mut dyn std::fmt::Write) -> Result<(), std::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Converts an [`std::process::ExitStatus`]  to a human-readable value
 #[cfg(not(feature = "cmd"))]
-pub fn display_exit_status(status: std::process::ExitStatus) -> String {
-    basic_exit_status(status)
+pub fn display_exit_status(status: std::process::ExitStatus) -> String { unreachable!() 
+
 }
 
 /// Converts an [`std::process::ExitStatus`]  to a human-readable value
@@ -856,8 +856,8 @@ fn wait(
 fn wait(
     mut child: std::process::Child,
     _timeout: Option<std::time::Duration>,
-) -> std::io::Result<std::process::ExitStatus> {
-    child.wait()
+) -> std::io::Result<std::process::ExitStatus> { unreachable!() 
+
 }
 
 #[doc(inline)]
@@ -873,8 +873,8 @@ pub use crate::cargo_bin;
 /// # Panic
 ///
 /// Panics if no binary is found
-pub fn cargo_bin(name: &str) -> std::path::PathBuf {
-    cargo_bin_opt(name).unwrap_or_else(|| missing_cargo_bin(name))
+pub fn cargo_bin(name: &str) -> std::path::PathBuf { unreachable!() 
+
 }
 
 /// Look up the path to a cargo-built binary within an integration test
@@ -908,25 +908,25 @@ pub fn cargo_bins() -> impl Iterator<Item = (String, std::path::PathBuf)> {
 
 const CARGO_BIN_EXE_: &str = "CARGO_BIN_EXE_";
 
-fn missing_cargo_bin(name: &str) -> ! {
-    let possible_names: Vec<_> = cargo_bins().map(|(k, _)| k).collect();
-    if possible_names.is_empty() {
-        panic!("`CARGO_BIN_EXE_{name}` is unset
-help: if this is running within a unit test, move it to an integration test to gain access to `CARGO_BIN_EXE_{name}`")
-    } else {
-        let mut names = String::new();
-        for (i, name) in possible_names.iter().enumerate() {
-            use std::fmt::Write as _;
-            if i != 0 {
-                let _ = write!(&mut names, ", ");
-            }
-            let _ = write!(&mut names, "\"{name}\"");
-        }
-        panic!(
-            "`CARGO_BIN_EXE_{name}` is unset
-help: available binary names are {names}"
-        )
-    }
+fn missing_cargo_bin(name: &str) -> ! { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn legacy_cargo_bin(name: &str) -> Option<std::path::PathBuf> {
@@ -969,32 +969,32 @@ pub(crate) mod examples {
     pub fn compile_example<'a>(
         target_name: &str,
         args: impl IntoIterator<Item = &'a str>,
-    ) -> crate::assert::Result<std::path::PathBuf> {
-        crate::debug!("Compiling example {}", target_name);
-        let messages = escargot::CargoBuild::new()
-            .current_target()
-            .current_release()
-            .example(target_name)
-            .args(args)
-            .exec()
-            .map_err(|e| crate::assert::Error::new(e.to_string()))?;
-        for message in messages {
-            let message = message.map_err(|e| crate::assert::Error::new(e.to_string()))?;
-            let message = message
-                .decode()
-                .map_err(|e| crate::assert::Error::new(e.to_string()))?;
-            crate::debug!("Message: {:?}", message);
-            if let Some(bin) = decode_example_message(&message) {
-                let (name, bin) = bin?;
-                assert_eq!(target_name, name);
-                return bin;
-            }
-        }
+    ) -> crate::assert::Result<std::path::PathBuf> { unreachable!() 
 
-        Err(crate::assert::Error::new(format!(
-            "Unknown error building example {target_name}"
-        )))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Prepare all examples for testing
     ///
@@ -1041,48 +1041,48 @@ pub(crate) mod examples {
     #[allow(clippy::type_complexity)]
     fn decode_example_message<'m>(
         message: &'m escargot::format::Message<'_>,
-    ) -> Option<crate::assert::Result<(&'m str, crate::assert::Result<std::path::PathBuf>)>> {
-        match message {
-            escargot::format::Message::CompilerMessage(msg) => {
-                let level = msg.message.level;
-                if level == escargot::format::diagnostic::DiagnosticLevel::Ice
-                    || level == escargot::format::diagnostic::DiagnosticLevel::Error
-                {
-                    let output = msg
-                        .message
-                        .rendered
-                        .as_deref()
-                        .unwrap_or_else(|| msg.message.message.as_ref())
-                        .to_owned();
-                    if is_example_target(&msg.target) {
-                        let bin = Err(crate::assert::Error::new(output));
-                        Some(Ok((msg.target.name.as_ref(), bin)))
-                    } else {
-                        Some(Err(crate::assert::Error::new(output)))
-                    }
-                } else {
-                    None
-                }
-            }
-            escargot::format::Message::CompilerArtifact(artifact) => {
-                if !artifact.profile.test && is_example_target(&artifact.target) {
-                    let path = artifact
-                        .executable
-                        .clone()
-                        .expect("cargo is new enough for this to be present");
-                    let bin = Ok(path.into_owned());
-                    Some(Ok((artifact.target.name.as_ref(), bin)))
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        }
-    }
+    ) -> Option<crate::assert::Result<(&'m str, crate::assert::Result<std::path::PathBuf>)>> { unreachable!() 
 
-    fn is_example_target(target: &escargot::format::Target<'_>) -> bool {
-        target.crate_types == ["bin"] && target.kind == ["example"]
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_example_target(target: &escargot::format::Target<'_>) -> bool { unreachable!() 
+
+}
 }
 
 #[test]

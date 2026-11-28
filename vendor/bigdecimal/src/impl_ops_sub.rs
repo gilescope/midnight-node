@@ -9,100 +9,100 @@ impl Sub<BigDecimal> for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal {
-        if rhs.is_zero() {
-            return self;
-        }
+    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
 
-        if self.is_zero() {
-            return rhs.neg();
-        }
 
-        let mut lhs = self;
-        match lhs.scale.cmp(&rhs.scale) {
-            Ordering::Equal => {
-                lhs.int_val -= rhs.int_val;
-                lhs
-            }
-            Ordering::Less => {
-                lhs.take_and_scale(rhs.scale) - rhs
-            }
-            Ordering::Greater => {
-                let rhs = rhs.take_and_scale(lhs.scale);
-                lhs - rhs
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub<BigDecimal> for &'_ BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal {
-        self.to_ref() - rhs
-    }
+    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Sub<BigDecimal> for BigDecimalRef<'_> {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal {
-        (rhs - self).neg()
-    }
+    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for BigDecimal {
     type Output = BigDecimal;
 
-    fn sub(mut self, rhs: T) -> BigDecimal {
-        self.sub_assign(rhs);
-        self
-    }
+    fn sub(mut self, rhs: T) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for &'_ BigDecimal {
     type Output = BigDecimal;
 
-    fn sub(self, rhs: T) -> BigDecimal {
-        let rhs = rhs.into();
+    fn sub(self, rhs: T) -> BigDecimal { unreachable!() 
 
-        match self.scale.cmp(&rhs.scale) {
-            Ordering::Equal => {
-                self.clone() - rhs
-            }
-            Ordering::Less => {
-                self.with_scale(rhs.scale) - rhs
-            }
-            Ordering::Greater => {
-                self - rhs.to_owned_with_scale(self.scale)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Into<BigDecimalRef<'a>>> Sub<T> for BigDecimalRef<'_> {
     type Output = BigDecimal;
 
-    fn sub(self, rhs: T) -> BigDecimal {
-        let rhs = rhs.into();
+    fn sub(self, rhs: T) -> BigDecimal { unreachable!() 
 
-        match self.scale.cmp(&rhs.scale) {
-            Ordering::Equal => self.to_owned() - rhs,
-            Ordering::Less => self.to_owned_with_scale(rhs.scale) - rhs,
-            Ordering::Greater => self - rhs.to_owned_with_scale(self.scale),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl Sub<BigInt> for BigDecimal {
     type Output = BigDecimal;
 
-    fn sub(mut self, rhs: BigInt) -> BigDecimal {
-        self.sub_assign(rhs);
-        self
-    }
+    fn sub(mut self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 
@@ -110,45 +110,45 @@ impl Sub<BigInt> for &'_ BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigInt) -> BigDecimal {
-        self.to_ref() - rhs
-    }
+    fn sub(self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Sub<BigInt> for BigDecimalRef<'_> {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigInt) -> BigDecimal {
-        self - BigDecimal::from(rhs)
-    }
+    fn sub(self, rhs: BigInt) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Sub<BigDecimal> for BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal {
-        (rhs - self).neg()
-    }
+    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Sub<BigDecimal> for &BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimal) -> BigDecimal {
-        (rhs - self).neg()
-    }
+    fn sub(self, rhs: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl<'a> Sub<BigDecimalRef<'a>> for BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimalRef<'a>) -> BigDecimal {
-        (rhs - &self).neg()
-    }
+    fn sub(self, rhs: BigDecimalRef<'a>) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
@@ -156,66 +156,66 @@ impl<'a> Sub<BigDecimalRef<'a>> for &BigInt {
     type Output = BigDecimal;
 
     #[inline]
-    fn sub(self, rhs: BigDecimalRef<'a>) -> BigDecimal {
-        (rhs - self).neg()
-    }
+    fn sub(self, rhs: BigDecimalRef<'a>) -> BigDecimal { unreachable!() 
+
+}
 }
 
 
 impl SubAssign<BigDecimal> for BigDecimal {
     #[inline]
-    fn sub_assign(&mut self, rhs: BigDecimal) {
-        if rhs.is_zero() {
-            return;
-        }
-        if self.is_zero() {
-            *self = rhs.neg();
-            return;
-        }
-        match self.scale.cmp(&rhs.scale) {
-            Ordering::Equal => {
-                self.int_val -= rhs.int_val;
-            }
-            Ordering::Less => {
-                self.int_val *= ten_to_the((rhs.scale - self.scale) as u64);
-                self.int_val -= rhs.int_val;
-                self.scale = rhs.scale;
-            }
-            Ordering::Greater => {
-                let mut rhs_int_val = rhs.int_val;
-                rhs_int_val *= ten_to_the((self.scale - rhs.scale) as u64);
-                self.int_val -= rhs_int_val;
-            }
-        }
-    }
+    fn sub_assign(&mut self, rhs: BigDecimal) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'rhs, T: Into<BigDecimalRef<'rhs>>> SubAssign<T> for BigDecimal {
     #[inline]
-    fn sub_assign(&mut self, rhs: T) {
-        let rhs = rhs.into();
-        if rhs.is_zero() {
-            return;
-        }
-        if self.is_zero() {
-            *self = rhs.neg().to_owned();
-            return;
-        }
+    fn sub_assign(&mut self, rhs: T) { unreachable!() 
 
-        match self.scale.cmp(&rhs.scale) {
-            Ordering::Equal => {
-                self.int_val -= rhs.to_owned().int_val;
-            }
-            Ordering::Less => {
-                self.int_val *= ten_to_the((rhs.scale - self.scale) as u64);
-                self.int_val -= rhs.to_owned().int_val;
-                self.scale = rhs.scale;
-            }
-            Ordering::Greater => {
-                *self -= rhs.to_owned_with_scale(self.scale);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SubAssign<BigInt> for BigDecimal {

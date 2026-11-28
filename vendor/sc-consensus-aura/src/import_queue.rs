@@ -341,16 +341,16 @@ where
 	S: sp_core::traits::SpawnEssentialNamed,
 	CIDP: CreateInherentDataProviders<Block, ()> + Sync + Send + 'static,
 	CIDP::InherentDataProviders: InherentDataProviderExt + Send + Sync,
-{
-	let verifier = build_verifier::<P, _, _, _>(BuildVerifierParams {
-		client,
-		create_inherent_data_providers,
-		check_for_equivocation,
-		telemetry,
-		compatibility_mode,
-	});
+{ unreachable!() 
 
-	Ok(BasicQueue::new(verifier, Box::new(block_import), justification_import, spawner, registry))
+
+
+
+
+
+
+
+
 }
 
 /// Parameters of [`build_verifier`].

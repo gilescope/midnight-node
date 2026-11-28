@@ -33,9 +33,9 @@ impl AsyncRead for GrpcTransport {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<std::io::Result<()>> {
-        Pin::new(&mut self.read).poll_read(cx, buf)
-    }
+    ) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 }
 
 impl Read for GrpcTransport {
@@ -43,20 +43,20 @@ impl Read for GrpcTransport {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         mut buf: hyper::rt::ReadBufCursor<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        let n = unsafe {
-            let mut tbuf = tokio::io::ReadBuf::uninit(buf.as_mut());
-            match tokio::io::AsyncRead::poll_read(self, cx, &mut tbuf) {
-                Poll::Ready(Ok(())) => tbuf.filled().len(),
-                other => return other,
-            }
-        };
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
 
-        unsafe {
-            buf.advance(n);
-        }
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncWrite for GrpcTransport {
@@ -64,20 +64,20 @@ impl AsyncWrite for GrpcTransport {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<std::io::Result<usize>> {
-        Pin::new(&mut self.write).poll_write(cx, buf)
-    }
+    ) -> Poll<std::io::Result<usize>> { unreachable!() 
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
-        Pin::new(&mut self.write).poll_flush(cx)
-    }
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        Pin::new(&mut self.write).poll_shutdown(cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 }
 
 impl Write for GrpcTransport {
@@ -85,20 +85,20 @@ impl Write for GrpcTransport {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        tokio::io::AsyncWrite::poll_write(self, cx, buf)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_flush(self, cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_shutdown(self, cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 }
 
 #[allow(missing_debug_implementations)]
@@ -113,11 +113,11 @@ impl GrpcFramedTransport {
         read: Pin<Box<dyn AsyncRead + Send>>,
         write: Pin<Box<dyn AsyncWrite + Send>>,
         capacity: usize,
-    ) -> Self {
-        let output = FramedRead::with_capacity(read, NewlineLogOutputDecoder::new(true), capacity);
-        let read = IntoAsyncRead::new(output);
-        Self { read, write }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Connected for GrpcFramedTransport {
@@ -131,9 +131,9 @@ impl AsyncRead for GrpcFramedTransport {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<std::io::Result<()>> {
-        Pin::new(&mut self.read).poll_read(cx, buf)
-    }
+    ) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 }
 
 impl Read for GrpcFramedTransport {
@@ -141,20 +141,20 @@ impl Read for GrpcFramedTransport {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         mut buf: hyper::rt::ReadBufCursor<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        let n = unsafe {
-            let mut tbuf = tokio::io::ReadBuf::uninit(buf.as_mut());
-            match tokio::io::AsyncRead::poll_read(self, cx, &mut tbuf) {
-                Poll::Ready(Ok(())) => tbuf.filled().len(),
-                other => return other,
-            }
-        };
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
 
-        unsafe {
-            buf.advance(n);
-        }
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncWrite for GrpcFramedTransport {
@@ -162,20 +162,20 @@ impl AsyncWrite for GrpcFramedTransport {
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<std::io::Result<usize>> {
-        Pin::new(&mut self.write).poll_write(cx, buf)
-    }
+    ) -> Poll<std::io::Result<usize>> { unreachable!() 
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
-        Pin::new(&mut self.write).poll_flush(cx)
-    }
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        Pin::new(&mut self.write).poll_shutdown(cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 }
 
 impl Write for GrpcFramedTransport {
@@ -183,18 +183,18 @@ impl Write for GrpcFramedTransport {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, std::io::Error>> {
-        tokio::io::AsyncWrite::poll_write(self, cx, buf)
-    }
+    ) -> Poll<Result<usize, std::io::Error>> { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_flush(self, cx)
-    }
+}
+
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), std::io::Error>> {
-        tokio::io::AsyncWrite::poll_shutdown(self, cx)
-    }
+    ) -> Poll<Result<(), std::io::Error>> { unreachable!() 
+
+}
 }

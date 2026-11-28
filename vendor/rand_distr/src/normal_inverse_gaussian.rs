@@ -13,12 +13,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::AlphaNegativeOrNull => "alpha <= 0 or is NaN in normal inverse Gaussian distribution",
-            Error::AbsoluteBetaNotLessThanAlpha => "|beta| >= alpha or is NaN in normal inverse Gaussian distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -47,27 +47,27 @@ where
 {
     /// Construct a new `NormalInverseGaussian` distribution with the given alpha (tail heaviness) and
     /// beta (asymmetry) parameters.
-    pub fn new(alpha: F, beta: F) -> Result<NormalInverseGaussian<F>, Error> {
-        if !(alpha > F::zero()) {
-            return Err(Error::AlphaNegativeOrNull);
-        }
+    pub fn new(alpha: F, beta: F) -> Result<NormalInverseGaussian<F>, Error> { unreachable!() 
 
-        if !(beta.abs() < alpha) {
-            return Err(Error::AbsoluteBetaNotLessThanAlpha);
-        }
 
-        let gamma = (alpha * alpha - beta * beta).sqrt();
 
-        let mu = F::one() / gamma;
 
-        let inverse_gaussian = InverseGaussian::new(mu, F::one()).unwrap();
 
-        Ok(Self {
-            alpha,
-            beta,
-            inverse_gaussian,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for NormalInverseGaussian<F>
@@ -77,11 +77,11 @@ where
     Standard: Distribution<F>,
 {
     fn sample<R>(&self, rng: &mut R) -> F
-    where R: Rng + ?Sized {
-        let inv_gauss = rng.sample(&self.inverse_gaussian);
+    where R: Rng + ?Sized { unreachable!() 
 
-        self.beta * inv_gauss + inv_gauss.sqrt() * rng.sample(StandardNormal)
-    }
+
+
+}
 }
 
 #[cfg(test)]

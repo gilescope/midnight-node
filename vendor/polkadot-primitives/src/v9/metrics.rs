@@ -41,38 +41,38 @@ pub struct RuntimeMetricUpdate {
 	pub op: RuntimeMetricOp,
 }
 
-fn vec_to_str<'a>(v: &'a Vec<u8>, default: &'static str) -> &'a str {
-	return alloc::str::from_utf8(v).unwrap_or(default);
+fn vec_to_str<'a>(v: &'a Vec<u8>, default: &'static str) -> &'a str { unreachable!() 
+
 }
 
 impl RuntimeMetricLabels {
 	/// Returns a labels as `Vec<&str>`.
-	pub fn as_str_vec(&self) -> Vec<&str> {
-		self.0
-			.iter()
-			.map(|label_vec| vec_to_str(&label_vec.0, "invalid_label"))
-			.collect()
-	}
+	pub fn as_str_vec(&self) -> Vec<&str> { unreachable!() 
+
+
+
+
+}
 
 	/// Return the inner values as vec.
-	pub fn clear(&mut self) {
-		self.0.clear();
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl From<&[&'static str]> for RuntimeMetricLabels {
-	fn from(v: &[&'static str]) -> RuntimeMetricLabels {
-		RuntimeMetricLabels(
-			v.iter().map(|label| RuntimeMetricLabel(label.as_bytes().to_vec())).collect(),
-		)
-	}
+	fn from(v: &[&'static str]) -> RuntimeMetricLabels { unreachable!() 
+
+
+
+}
 }
 
 impl RuntimeMetricUpdate {
 	/// Returns the metric name.
-	pub fn metric_name(&self) -> &str {
-		vec_to_str(&self.metric_name, "invalid_metric_name")
-	}
+	pub fn metric_name(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// A set of metric labels.
@@ -92,9 +92,9 @@ pub type RuntimeMetricLabelValue = RuntimeMetricLabel;
 pub type RuntimeMetricLabelValues = RuntimeMetricLabels;
 
 impl From<&'static str> for RuntimeMetricLabel {
-	fn from(s: &'static str) -> Self {
-		Self(s.as_bytes().to_vec())
-	}
+	fn from(s: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 /// Contains all runtime metrics defined as constants.

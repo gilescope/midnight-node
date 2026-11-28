@@ -23,9 +23,9 @@ impl<E> Error<E> {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(not(feature = "alloc"))]
-    pub fn message(msg: &'static str) -> Self {
-        Error { err: ErrorImpl::Message, msg }
-    }
+    pub fn message(msg: &'static str) -> Self { unreachable!() 
+
+}
 
     /// Construct an error with a generic message.
     ///
@@ -33,22 +33,22 @@ impl<E> Error<E> {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(feature = "alloc")]
-    pub fn message<T: fmt::Display>(msg: T) -> Self {
-        Error { err: ErrorImpl::Message, msg: msg.to_string() }
-    }
+    pub fn message<T: fmt::Display>(msg: T) -> Self { unreachable!() 
+
+}
 
     /// A write error happened.
-    pub fn write(e: E) -> Self {
-        Error { err: ErrorImpl::Write(e), msg: Default::default() }
-    }
+    pub fn write(e: E) -> Self { unreachable!() 
+
+}
 
     /// A custom error.
     ///
     /// *Requires feature* `"alloc"`.
     #[cfg(feature = "alloc")]
-    pub fn custom<T: core::error::Error + Send + Sync + 'static>(err: T) -> Self {
-        Error { err: ErrorImpl::Custom(Box::new(err)), msg: Default::default() }
-    }
+    pub fn custom<T: core::error::Error + Send + Sync + 'static>(err: T) -> Self { unreachable!() 
+
+}
 
     /// Add a message to this error value.
     ///
@@ -56,10 +56,10 @@ impl<E> Error<E> {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(not(feature = "alloc"))]
-    pub fn with_message(mut self, msg: &'static str) -> Self {
-        self.msg = msg;
-        self
-    }
+    pub fn with_message(mut self, msg: &'static str) -> Self { unreachable!() 
+
+
+}
 
     /// Add a message to this error value.
     ///
@@ -67,23 +67,23 @@ impl<E> Error<E> {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(feature = "alloc")]
-    pub fn with_message<T: fmt::Display>(mut self, msg: T) -> Self {
-        self.msg = msg.to_string();
-        self
-    }
+    pub fn with_message<T: fmt::Display>(mut self, msg: T) -> Self { unreachable!() 
 
-    pub fn is_message(&self) -> bool {
-        matches!(self.err, ErrorImpl::Message)
-    }
 
-    pub fn is_write(&self) -> bool {
-        matches!(self.err, ErrorImpl::Write(_))
-    }
+}
+
+    pub fn is_message(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_write(&self) -> bool { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub fn is_custom(&self) -> bool {
-        matches!(self.err, ErrorImpl::Custom(_))
-    }
+    pub fn is_custom(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Internal error representation.

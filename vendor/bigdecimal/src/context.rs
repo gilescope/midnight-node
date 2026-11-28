@@ -38,91 +38,91 @@ pub struct Context {
 
 impl Context {
     /// Create context with precision and rounding mode
-    pub fn new(precision: NonZeroU64, rounding: RoundingMode) -> Self {
-        Context {
-            precision: precision,
-            rounding: rounding,
-        }
-    }
+    pub fn new(precision: NonZeroU64, rounding: RoundingMode) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Copy context with new precision value
-    pub fn with_precision(&self, precision: NonZeroU64) -> Self {
-        Self {
-            precision: precision,
-            ..*self
-        }
-    }
+    pub fn with_precision(&self, precision: NonZeroU64) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Copy context with new precision value
-    pub fn with_prec<T: ToPrimitive>(&self, precision: T) -> Option<Self> {
-        precision
-            .to_u64()
-            .and_then(NonZeroU64::new)
-            .map(|prec| self.with_precision(prec))
-    }
+    pub fn with_prec<T: ToPrimitive>(&self, precision: T) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Copy context with new rounding mode
-    pub fn with_rounding_mode(&self, mode: RoundingMode) -> Self {
-        Self {
-            rounding: mode,
-            ..*self
-        }
-    }
+    pub fn with_rounding_mode(&self, mode: RoundingMode) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Rounding mode 'Down' for truncating results when
     /// proper rounding is not necessary
-    pub(crate) fn new_truncating(prec: u64) -> Self {
-        Self {
-            rounding: RoundingMode::Down,
-            precision: NonZeroU64::new(prec.max(1)).unwrap(),
-        }
-    }
+    pub(crate) fn new_truncating(prec: u64) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return maximum precision
-    pub fn precision(&self) -> NonZeroU64 {
-        self.precision
-    }
+    pub fn precision(&self) -> NonZeroU64 { unreachable!() 
+
+}
 
     /// Return rounding mode
-    pub fn rounding_mode(&self) -> RoundingMode {
-        self.rounding
-    }
+    pub fn rounding_mode(&self) -> RoundingMode { unreachable!() 
+
+}
 
     /// Round decimal to precision in this context, using rounding-mode
-    pub fn round_decimal(&self, n: BigDecimal) -> BigDecimal {
-        n.with_precision_round(self.precision(), self.rounding_mode())
-    }
+    pub fn round_decimal(&self, n: BigDecimal) -> BigDecimal { unreachable!() 
+
+}
 
     /// Round decimal to precision in this context, using rounding-mode
-    pub fn round_decimal_ref<'a, D: Into<BigDecimalRef<'a>>>(&self, n: D) -> BigDecimal {
-        let d = n.into().to_owned();
-        d.with_precision_round(self.precision(), self.rounding_mode())
-    }
+    pub fn round_decimal_ref<'a, D: Into<BigDecimalRef<'a>>>(&self, n: D) -> BigDecimal { unreachable!() 
+
+
+}
 
     /// Round the bigint to the context's precision, returning it along with
     /// the scale indicating how man digits were removed
     #[allow(dead_code)]
     pub(crate) fn round_bigint(
         self, n: num_bigint::BigInt
-    ) -> WithScale<num_bigint::BigInt> {
-        self.rounding.round_bigint_to_prec(n, self.precision)
-    }
+    ) -> WithScale<num_bigint::BigInt> { unreachable!() 
+
+}
 
     /// Round the biguint to the context's precision, returning it along with
     /// the scale indicating how man digits were removed
     #[allow(dead_code)]
     pub(crate) fn round_biguint(
         self, n: num_bigint::BigUint
-    ) -> WithScale<num_bigint::BigUint> {
-        let ndrd = NonDigitRoundingData { mode: self.rounding, sign: Sign::Plus };
-        ndrd.round_biguint_to_prec(n, self.precision)
-    }
+    ) -> WithScale<num_bigint::BigUint> { unreachable!() 
+
+
+}
 
     /// Round digits x and y with the rounding mode
     #[allow(dead_code)]
-    pub(crate) fn round_pair(&self, sign: Sign, x: u8, y: u8, trailing_zeros: bool) -> u8 {
-        self.rounding.round_pair(sign, (x, y), trailing_zeros)
-    }
+    pub(crate) fn round_pair(&self, sign: Sign, x: u8, y: u8, trailing_zeros: bool) -> u8 { unreachable!() 
+
+}
 
     /// Round digits x and y with the rounding mode
     #[allow(dead_code)]
@@ -133,9 +133,9 @@ impl Context {
         y: u8,
         trailing_zeros: bool,
         carry: &mut u8,
-    ) -> u8 {
-        self.rounding.round_pair_with_carry(sign, (x, y), trailing_zeros, carry)
-    }
+    ) -> u8 { unreachable!() 
+
+}
 
     /// Multiply two decimals, returning product rounded to this Context's precision
     ///
@@ -157,13 +157,13 @@ impl Context {
     where
         L: Into<BigDecimalRef<'a>>,
         R: Into<BigDecimalRef<'a>>,
-    {
-        use arithmetic::multiplication::multiply_decimals_with_context;
+    { unreachable!() 
 
-        let mut result = BigDecimal::zero();
-        multiply_decimals_with_context(&mut result, lhs, rhs, self);
-        result
-    }
+
+
+
+
+}
 
     /// Calculate `1/n`, rounding at this Context's precision
     ///
@@ -180,18 +180,18 @@ impl Context {
     /// assert_eq!(one_over_three, "0.33333".parse::<BigDecimal>().unwrap());
     /// ```
     ///
-    pub fn invert<'a, T: Into<BigDecimalRef<'a>>>(&self, n: T) -> BigDecimal {
-        n.into().inverse_with_context(self)
-    }
+    pub fn invert<'a, T: Into<BigDecimalRef<'a>>>(&self, n: T) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl stdlib::default::Default for Context {
-    fn default() -> Self {
-        Self {
-            precision: NonZeroU64::new(DEFAULT_PRECISION).unwrap(),
-            rounding: RoundingMode::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Context {
@@ -200,21 +200,21 @@ impl Context {
     where
         A: Into<BigDecimalRef<'a>>,
         B: Into<BigDecimalRef<'b>>,
-    {
-        let mut sum = BigDecimal::zero();
-        self.add_refs_into(a, b, &mut sum);
-        sum
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Add two decimal refs, storing value in dest
     pub fn add_refs_into<'a, 'b, A, B>(&self, a: A, b: B, dest: &mut BigDecimal)
     where
         A: Into<BigDecimalRef<'a>>,
         B: Into<BigDecimalRef<'b>>,
-    {
-        let sum = a.into() + b.into();
-        *dest = sum.with_precision_round(self.precision, self.rounding)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 

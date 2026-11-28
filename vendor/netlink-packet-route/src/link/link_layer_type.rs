@@ -232,80 +232,80 @@ impl From<LinkLayerType> for u16 {
 }
 
 impl std::fmt::Display for LinkLayerType {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}",
-            match self {
-                Self::Netrom => "NETROM",
-                Self::Ether => "ETHER",
-                Self::Eether => "EETHER",
-                Self::Ax25 => "AX25",
-                Self::Pronet => "PRONET",
-                Self::Chaos => "CHAOS",
-                Self::Ieee802 => "IEEE802",
-                Self::Arcnet => "ARCNET",
-                Self::Appletlk => "APPLETLK",
-                Self::Dlci => "DLCI",
-                Self::Atm => "ATM",
-                Self::Metricom => "METRICOM",
-                Self::Ieee1394 => "IEEE1394",
-                Self::Eui64 => "EUI64",
-                Self::Infiniband => "INFINIBAND",
-                Self::Slip => "SLIP",
-                Self::Cslip => "CSLIP",
-                Self::Slip6 => "SLIP6",
-                Self::Cslip6 => "CSLIP6",
-                Self::Rsrvd => "RSRVD",
-                Self::Adapt => "ADAPT",
-                Self::Rose => "ROSE",
-                Self::X25 => "X25",
-                Self::Hwx25 => "HWX25",
-                Self::Can => "CAN",
-                Self::Ppp => "PPP",
-                Self::Hdlc => "HDLC",
-                Self::Lapb => "LAPB",
-                Self::Ddcmp => "DDCMP",
-                Self::Rawhdlc => "RAWHDLC",
-                Self::Rawip => "RAWIP",
-                Self::Tunnel => "TUNNEL",
-                Self::Tunnel6 => "TUNNEL6",
-                Self::Frad => "FRAD",
-                Self::Skip => "SKIP",
-                Self::Loopback => "LOOPBACK",
-                Self::Localtlk => "LOCALTLK",
-                Self::Fddi => "FDDI",
-                Self::Bif => "BIF",
-                Self::Sit => "SIT",
-                Self::Ipddp => "IPDDP",
-                Self::Ipgre => "IPGRE",
-                Self::Pimreg => "PIMREG",
-                Self::Hippi => "HIPPI",
-                Self::Ash => "ASH",
-                Self::Econet => "ECONET",
-                Self::Irda => "IRDA",
-                Self::Fcpp => "FCPP",
-                Self::Fcal => "FCAL",
-                Self::Fcpl => "FCPL",
-                Self::Fcfabric => "FCFABRIC",
-                Self::Ieee802Tr => "IEEE802_TR",
-                Self::Ieee80211 => "IEEE80211",
-                Self::Ieee80211Prism => "IEEE80211_PRISM",
-                Self::Ieee80211Radiotap => "IEEE80211_RADIOTAP",
-                Self::Ieee802154 => "IEEE802154",
-                Self::Ieee802154Monitor => "IEEE802154_MONITOR",
-                Self::Phonet => "PHONET",
-                Self::PhonetPipe => "PHONET_PIPE",
-                Self::Caif => "CAIF",
-                Self::Ip6gre => "IP6GRE",
-                Self::Netlink => "NETLINK",
-                Self::Sixlowpan => "6LOWPAN",
-                Self::Vsockmon => "VSOCKMON",
-                Self::Void => "VOID",
-                Self::None => "NONE",
-            }
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl LinkLayerType {

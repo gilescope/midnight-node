@@ -59,19 +59,19 @@ where
     B: Writeable,
 {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        self.0.write_to(sink)?;
-        self.1.write_to(sink)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+
+}
     #[inline]
-    fn write_to_parts<S: crate::PartsWrite + ?Sized>(&self, sink: &mut S) -> fmt::Result {
-        self.0.write_to_parts(sink)?;
-        self.1.write_to_parts(sink)
-    }
+    fn write_to_parts<S: crate::PartsWrite + ?Sized>(&self, sink: &mut S) -> fmt::Result { unreachable!() 
+
+
+}
     #[inline]
-    fn writeable_length_hint(&self) -> crate::LengthHint {
-        self.0.writeable_length_hint() + self.1.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> crate::LengthHint { unreachable!() 
+
+}
 }
 
 impl<A, B, E> TryWriteable for Concat<A, B>
@@ -84,26 +84,26 @@ where
     fn try_write_to<W: fmt::Write + ?Sized>(
         &self,
         sink: &mut W,
-    ) -> Result<Result<(), Self::Error>, fmt::Error> {
-        if let Err(e) = self.0.try_write_to(sink)? {
-            return Ok(Err(e));
-        }
-        self.1.try_write_to(sink)
-    }
+    ) -> Result<Result<(), Self::Error>, fmt::Error> { unreachable!() 
+
+
+
+
+}
     #[inline]
     fn try_write_to_parts<S: crate::PartsWrite + ?Sized>(
         &self,
         sink: &mut S,
-    ) -> Result<Result<(), Self::Error>, fmt::Error> {
-        if let Err(e) = self.0.try_write_to_parts(sink)? {
-            return Ok(Err(e));
-        }
-        self.1.try_write_to_parts(sink)
-    }
+    ) -> Result<Result<(), Self::Error>, fmt::Error> { unreachable!() 
+
+
+
+
+}
     #[inline]
-    fn writeable_length_hint(&self) -> crate::LengthHint {
-        self.0.writeable_length_hint() + self.1.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> crate::LengthHint { unreachable!() 
+
+}
 }
 
 impl<A, B> fmt::Display for Concat<A, B>
@@ -112,10 +112,10 @@ where
     B: Writeable,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.write_to(f)?;
-        self.1.write_to(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// Returns a [`Writeable`] concatenating any number of [`Writeable`]s.

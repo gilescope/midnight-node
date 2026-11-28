@@ -83,36 +83,36 @@ pub trait BlockEncrypt: BlockSizeUser + Sized {
 
     /// Encrypt single `inout` block.
     #[inline]
-    fn encrypt_block_inout(&self, block: InOut<'_, '_, Block<Self>>) {
-        self.encrypt_with_backend(BlockCtx { block });
-    }
+    fn encrypt_block_inout(&self, block: InOut<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Encrypt `inout` blocks.
     #[inline]
-    fn encrypt_blocks_inout(&self, blocks: InOutBuf<'_, '_, Block<Self>>) {
-        self.encrypt_with_backend(BlocksCtx { blocks });
-    }
+    fn encrypt_blocks_inout(&self, blocks: InOutBuf<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Encrypt single block in-place.
     #[inline]
-    fn encrypt_block(&self, block: &mut Block<Self>) {
-        let block = block.into();
-        self.encrypt_with_backend(BlockCtx { block });
-    }
+    fn encrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Encrypt `in_block` and write result to `out_block`.
     #[inline]
-    fn encrypt_block_b2b(&self, in_block: &Block<Self>, out_block: &mut Block<Self>) {
-        let block = (in_block, out_block).into();
-        self.encrypt_with_backend(BlockCtx { block });
-    }
+    fn encrypt_block_b2b(&self, in_block: &Block<Self>, out_block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Encrypt blocks in-place.
     #[inline]
-    fn encrypt_blocks(&self, blocks: &mut [Block<Self>]) {
-        let blocks = blocks.into();
-        self.encrypt_with_backend(BlocksCtx { blocks });
-    }
+    fn encrypt_blocks(&self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+
+}
 
     /// Encrypt blocks buffer-to-buffer.
     ///
@@ -123,10 +123,10 @@ pub trait BlockEncrypt: BlockSizeUser + Sized {
         &self,
         in_blocks: &[Block<Self>],
         out_blocks: &mut [Block<Self>],
-    ) -> Result<(), NotEqualError> {
-        InOutBuf::new(in_blocks, out_blocks)
-            .map(|blocks| self.encrypt_with_backend(BlocksCtx { blocks }))
-    }
+    ) -> Result<(), NotEqualError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt. Returns resulting ciphertext slice.
     ///
@@ -137,14 +137,14 @@ pub trait BlockEncrypt: BlockSizeUser + Sized {
     fn encrypt_padded_inout<'inp, 'out, P: Padding<Self::BlockSize>>(
         &self,
         data: InOutBufReserved<'inp, 'out, u8>,
-    ) -> Result<&'out [u8], PadError> {
-        let mut buf = data.into_padded_blocks::<P, Self::BlockSize>()?;
-        self.encrypt_blocks_inout(buf.get_blocks());
-        if let Some(block) = buf.get_tail_block() {
-            self.encrypt_block_inout(block);
-        }
-        Ok(buf.into_out())
-    }
+    ) -> Result<&'out [u8], PadError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Pad input and encrypt in-place. Returns resulting ciphertext slice.
     ///
@@ -156,10 +156,10 @@ pub trait BlockEncrypt: BlockSizeUser + Sized {
         &self,
         buf: &'a mut [u8],
         msg_len: usize,
-    ) -> Result<&'a [u8], PadError> {
-        let buf = InOutBufReserved::from_mut_slice(buf, msg_len).map_err(|_| PadError)?;
-        self.encrypt_padded_inout::<P>(buf)
-    }
+    ) -> Result<&'a [u8], PadError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt buffer-to-buffer. Returns resulting ciphertext slice.
     ///
@@ -171,24 +171,24 @@ pub trait BlockEncrypt: BlockSizeUser + Sized {
         &self,
         msg: &[u8],
         out_buf: &'a mut [u8],
-    ) -> Result<&'a [u8], PadError> {
-        let buf = InOutBufReserved::from_slices(msg, out_buf).map_err(|_| PadError)?;
-        self.encrypt_padded_inout::<P>(buf)
-    }
+    ) -> Result<&'a [u8], PadError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt into a newly allocated Vec. Returns resulting ciphertext Vec.
     #[cfg(all(feature = "block-padding", feature = "alloc"))]
     #[cfg_attr(docsrs, doc(cfg(all(feature = "block-padding", feature = "alloc"))))]
     #[inline]
-    fn encrypt_padded_vec<P: Padding<Self::BlockSize>>(&self, msg: &[u8]) -> Vec<u8> {
-        let mut out = allocate_out_vec::<Self>(msg.len());
-        let len = self
-            .encrypt_padded_b2b::<P>(msg, &mut out)
-            .expect("enough space for encrypting is allocated")
-            .len();
-        out.truncate(len);
-        out
-    }
+    fn encrypt_padded_vec<P: Padding<Self::BlockSize>>(&self, msg: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Decrypt-only functionality for block ciphers.
@@ -198,36 +198,36 @@ pub trait BlockDecrypt: BlockSizeUser {
 
     /// Decrypt single `inout` block.
     #[inline]
-    fn decrypt_block_inout(&self, block: InOut<'_, '_, Block<Self>>) {
-        self.decrypt_with_backend(BlockCtx { block });
-    }
+    fn decrypt_block_inout(&self, block: InOut<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Decrypt `inout` blocks.
     #[inline]
-    fn decrypt_blocks_inout(&self, blocks: InOutBuf<'_, '_, Block<Self>>) {
-        self.decrypt_with_backend(BlocksCtx { blocks });
-    }
+    fn decrypt_blocks_inout(&self, blocks: InOutBuf<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Decrypt single block in-place.
     #[inline]
-    fn decrypt_block(&self, block: &mut Block<Self>) {
-        let block = block.into();
-        self.decrypt_with_backend(BlockCtx { block });
-    }
+    fn decrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Decrypt `in_block` and write result to `out_block`.
     #[inline]
-    fn decrypt_block_b2b(&self, in_block: &Block<Self>, out_block: &mut Block<Self>) {
-        let block = (in_block, out_block).into();
-        self.decrypt_with_backend(BlockCtx { block });
-    }
+    fn decrypt_block_b2b(&self, in_block: &Block<Self>, out_block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Decrypt blocks in-place.
     #[inline]
-    fn decrypt_blocks(&self, blocks: &mut [Block<Self>]) {
-        let blocks = blocks.into();
-        self.decrypt_with_backend(BlocksCtx { blocks });
-    }
+    fn decrypt_blocks(&self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+
+}
 
     /// Decrypt blocks buffer-to-buffer.
     ///
@@ -238,10 +238,10 @@ pub trait BlockDecrypt: BlockSizeUser {
         &self,
         in_blocks: &[Block<Self>],
         out_blocks: &mut [Block<Self>],
-    ) -> Result<(), NotEqualError> {
-        InOutBuf::new(in_blocks, out_blocks)
-            .map(|blocks| self.decrypt_with_backend(BlocksCtx { blocks }))
-    }
+    ) -> Result<(), NotEqualError> { unreachable!() 
+
+
+}
 
     /// Decrypt input and unpad it. Returns resulting ciphertext slice.
     ///
@@ -253,14 +253,14 @@ pub trait BlockDecrypt: BlockSizeUser {
     fn decrypt_padded_inout<'inp, 'out, P: Padding<Self::BlockSize>>(
         &self,
         data: InOutBuf<'inp, 'out, u8>,
-    ) -> Result<&'out [u8], UnpadError> {
-        let (mut blocks, tail) = data.into_chunks();
-        if !tail.is_empty() {
-            return Err(UnpadError);
-        }
-        self.decrypt_blocks_inout(blocks.reborrow());
-        P::unpad_blocks(blocks.into_out())
-    }
+    ) -> Result<&'out [u8], UnpadError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Decrypt input and unpad it in-place. Returns resulting ciphertext slice.
     ///
@@ -272,9 +272,9 @@ pub trait BlockDecrypt: BlockSizeUser {
     fn decrypt_padded<'a, P: Padding<Self::BlockSize>>(
         &self,
         buf: &'a mut [u8],
-    ) -> Result<&'a [u8], UnpadError> {
-        self.decrypt_padded_inout::<P>(buf.into())
-    }
+    ) -> Result<&'a [u8], UnpadError> { unreachable!() 
+
+}
 
     /// Decrypt input and unpad it buffer-to-buffer. Returns resulting
     /// ciphertext slice.
@@ -288,15 +288,15 @@ pub trait BlockDecrypt: BlockSizeUser {
         &self,
         in_buf: &[u8],
         out_buf: &'a mut [u8],
-    ) -> Result<&'a [u8], UnpadError> {
-        if out_buf.len() < in_buf.len() {
-            return Err(UnpadError);
-        }
-        let n = in_buf.len();
-        // note: `new` always returns `Ok` here
-        let buf = InOutBuf::new(in_buf, &mut out_buf[..n]).map_err(|_| UnpadError)?;
-        self.decrypt_padded_inout::<P>(buf)
-    }
+    ) -> Result<&'a [u8], UnpadError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Decrypt input and unpad it in a newly allocated Vec. Returns resulting
     /// ciphertext Vec.
@@ -309,12 +309,12 @@ pub trait BlockDecrypt: BlockSizeUser {
     fn decrypt_padded_vec<P: Padding<Self::BlockSize>>(
         &self,
         buf: &[u8],
-    ) -> Result<Vec<u8>, UnpadError> {
-        let mut out = vec![0; buf.len()];
-        let len = self.decrypt_padded_b2b::<P>(buf, &mut out)?.len();
-        out.truncate(len);
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, UnpadError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Encrypt-only functionality for block ciphers and modes with mutable access to `self`.
@@ -328,36 +328,36 @@ pub trait BlockEncryptMut: BlockSizeUser + Sized {
 
     /// Encrypt single `inout` block.
     #[inline]
-    fn encrypt_block_inout_mut(&mut self, block: InOut<'_, '_, Block<Self>>) {
-        self.encrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn encrypt_block_inout_mut(&mut self, block: InOut<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Encrypt `inout` blocks.
     #[inline]
-    fn encrypt_blocks_inout_mut(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) {
-        self.encrypt_with_backend_mut(BlocksCtx { blocks });
-    }
+    fn encrypt_blocks_inout_mut(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Encrypt single block in-place.
     #[inline]
-    fn encrypt_block_mut(&mut self, block: &mut Block<Self>) {
-        let block = block.into();
-        self.encrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn encrypt_block_mut(&mut self, block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Encrypt `in_block` and write result to `out_block`.
     #[inline]
-    fn encrypt_block_b2b_mut(&mut self, in_block: &Block<Self>, out_block: &mut Block<Self>) {
-        let block = (in_block, out_block).into();
-        self.encrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn encrypt_block_b2b_mut(&mut self, in_block: &Block<Self>, out_block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Encrypt blocks in-place.
     #[inline]
-    fn encrypt_blocks_mut(&mut self, blocks: &mut [Block<Self>]) {
-        let blocks = blocks.into();
-        self.encrypt_with_backend_mut(BlocksCtx { blocks });
-    }
+    fn encrypt_blocks_mut(&mut self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+
+}
 
     /// Encrypt blocks buffer-to-buffer.
     ///
@@ -368,10 +368,10 @@ pub trait BlockEncryptMut: BlockSizeUser + Sized {
         &mut self,
         in_blocks: &[Block<Self>],
         out_blocks: &mut [Block<Self>],
-    ) -> Result<(), NotEqualError> {
-        InOutBuf::new(in_blocks, out_blocks)
-            .map(|blocks| self.encrypt_with_backend_mut(BlocksCtx { blocks }))
-    }
+    ) -> Result<(), NotEqualError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt. Returns resulting ciphertext slice.
     ///
@@ -382,14 +382,14 @@ pub trait BlockEncryptMut: BlockSizeUser + Sized {
     fn encrypt_padded_inout_mut<'inp, 'out, P: Padding<Self::BlockSize>>(
         mut self,
         data: InOutBufReserved<'inp, 'out, u8>,
-    ) -> Result<&'out [u8], PadError> {
-        let mut buf = data.into_padded_blocks::<P, Self::BlockSize>()?;
-        self.encrypt_blocks_inout_mut(buf.get_blocks());
-        if let Some(block) = buf.get_tail_block() {
-            self.encrypt_block_inout_mut(block);
-        }
-        Ok(buf.into_out())
-    }
+    ) -> Result<&'out [u8], PadError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Pad input and encrypt in-place. Returns resulting ciphertext slice.
     ///
@@ -401,10 +401,10 @@ pub trait BlockEncryptMut: BlockSizeUser + Sized {
         self,
         buf: &mut [u8],
         msg_len: usize,
-    ) -> Result<&[u8], PadError> {
-        let buf = InOutBufReserved::from_mut_slice(buf, msg_len).map_err(|_| PadError)?;
-        self.encrypt_padded_inout_mut::<P>(buf)
-    }
+    ) -> Result<&[u8], PadError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt buffer-to-buffer. Returns resulting ciphertext slice.
     ///
@@ -416,24 +416,24 @@ pub trait BlockEncryptMut: BlockSizeUser + Sized {
         self,
         msg: &[u8],
         out_buf: &'a mut [u8],
-    ) -> Result<&'a [u8], PadError> {
-        let buf = InOutBufReserved::from_slices(msg, out_buf).map_err(|_| PadError)?;
-        self.encrypt_padded_inout_mut::<P>(buf)
-    }
+    ) -> Result<&'a [u8], PadError> { unreachable!() 
+
+
+}
 
     /// Pad input and encrypt into a newly allocated Vec. Returns resulting ciphertext Vec.
     #[cfg(all(feature = "block-padding", feature = "alloc"))]
     #[cfg_attr(docsrs, doc(cfg(all(feature = "block-padding", feature = "alloc"))))]
     #[inline]
-    fn encrypt_padded_vec_mut<P: Padding<Self::BlockSize>>(self, msg: &[u8]) -> Vec<u8> {
-        let mut out = allocate_out_vec::<Self>(msg.len());
-        let len = self
-            .encrypt_padded_b2b_mut::<P>(msg, &mut out)
-            .expect("enough space for encrypting is allocated")
-            .len();
-        out.truncate(len);
-        out
-    }
+    fn encrypt_padded_vec_mut<P: Padding<Self::BlockSize>>(self, msg: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Decrypt-only functionality for block ciphers and modes with mutable access to `self`.
@@ -447,36 +447,36 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
 
     /// Decrypt single `inout` block.
     #[inline]
-    fn decrypt_block_inout_mut(&mut self, block: InOut<'_, '_, Block<Self>>) {
-        self.decrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn decrypt_block_inout_mut(&mut self, block: InOut<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Decrypt `inout` blocks.
     #[inline]
-    fn decrypt_blocks_inout_mut(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) {
-        self.decrypt_with_backend_mut(BlocksCtx { blocks });
-    }
+    fn decrypt_blocks_inout_mut(&mut self, blocks: InOutBuf<'_, '_, Block<Self>>) { unreachable!() 
+
+}
 
     /// Decrypt single block in-place.
     #[inline]
-    fn decrypt_block_mut(&mut self, block: &mut Block<Self>) {
-        let block = block.into();
-        self.decrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn decrypt_block_mut(&mut self, block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Decrypt `in_block` and write result to `out_block`.
     #[inline]
-    fn decrypt_block_b2b_mut(&mut self, in_block: &Block<Self>, out_block: &mut Block<Self>) {
-        let block = (in_block, out_block).into();
-        self.decrypt_with_backend_mut(BlockCtx { block });
-    }
+    fn decrypt_block_b2b_mut(&mut self, in_block: &Block<Self>, out_block: &mut Block<Self>) { unreachable!() 
+
+
+}
 
     /// Decrypt blocks in-place.
     #[inline]
-    fn decrypt_blocks_mut(&mut self, blocks: &mut [Block<Self>]) {
-        let blocks = blocks.into();
-        self.decrypt_with_backend_mut(BlocksCtx { blocks });
-    }
+    fn decrypt_blocks_mut(&mut self, blocks: &mut [Block<Self>]) { unreachable!() 
+
+
+}
 
     /// Decrypt blocks buffer-to-buffer.
     ///
@@ -487,10 +487,10 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
         &mut self,
         in_blocks: &[Block<Self>],
         out_blocks: &mut [Block<Self>],
-    ) -> Result<(), NotEqualError> {
-        InOutBuf::new(in_blocks, out_blocks)
-            .map(|blocks| self.decrypt_with_backend_mut(BlocksCtx { blocks }))
-    }
+    ) -> Result<(), NotEqualError> { unreachable!() 
+
+
+}
 
     /// Decrypt input and unpad it. Returns resulting ciphertext slice.
     ///
@@ -502,14 +502,14 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
     fn decrypt_padded_inout_mut<'inp, 'out, P: Padding<Self::BlockSize>>(
         mut self,
         data: InOutBuf<'inp, 'out, u8>,
-    ) -> Result<&'out [u8], UnpadError> {
-        let (mut blocks, tail) = data.into_chunks();
-        if !tail.is_empty() {
-            return Err(UnpadError);
-        }
-        self.decrypt_blocks_inout_mut(blocks.reborrow());
-        P::unpad_blocks(blocks.into_out())
-    }
+    ) -> Result<&'out [u8], UnpadError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Decrypt input and unpad it in-place. Returns resulting ciphertext slice.
     ///
@@ -521,9 +521,9 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
     fn decrypt_padded_mut<P: Padding<Self::BlockSize>>(
         self,
         buf: &mut [u8],
-    ) -> Result<&[u8], UnpadError> {
-        self.decrypt_padded_inout_mut::<P>(buf.into())
-    }
+    ) -> Result<&[u8], UnpadError> { unreachable!() 
+
+}
 
     /// Decrypt input and unpad it buffer-to-buffer. Returns resulting
     /// ciphertext slice.
@@ -537,15 +537,15 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
         self,
         in_buf: &[u8],
         out_buf: &'a mut [u8],
-    ) -> Result<&'a [u8], UnpadError> {
-        if out_buf.len() < in_buf.len() {
-            return Err(UnpadError);
-        }
-        let n = in_buf.len();
-        // note: `new` always returns `Ok` here
-        let buf = InOutBuf::new(in_buf, &mut out_buf[..n]).map_err(|_| UnpadError)?;
-        self.decrypt_padded_inout_mut::<P>(buf)
-    }
+    ) -> Result<&'a [u8], UnpadError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Decrypt input and unpad it in a newly allocated Vec. Returns resulting
     /// ciphertext Vec.
@@ -558,38 +558,38 @@ pub trait BlockDecryptMut: BlockSizeUser + Sized {
     fn decrypt_padded_vec_mut<P: Padding<Self::BlockSize>>(
         self,
         buf: &[u8],
-    ) -> Result<Vec<u8>, UnpadError> {
-        let mut out = vec![0; buf.len()];
-        let len = self.decrypt_padded_b2b_mut::<P>(buf, &mut out)?.len();
-        out.truncate(len);
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, UnpadError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Alg: BlockEncrypt> BlockEncryptMut for Alg {
-    fn encrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) {
-        self.encrypt_with_backend(f);
-    }
+    fn encrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
+
+}
 }
 
 impl<Alg: BlockDecrypt> BlockDecryptMut for Alg {
-    fn decrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) {
-        self.decrypt_with_backend(f);
-    }
+    fn decrypt_with_backend_mut(&mut self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
+
+}
 }
 
 impl<Alg: BlockCipher> BlockCipher for &Alg {}
 
 impl<Alg: BlockEncrypt> BlockEncrypt for &Alg {
-    fn encrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) {
-        Alg::encrypt_with_backend(self, f);
-    }
+    fn encrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
+
+}
 }
 
 impl<Alg: BlockDecrypt> BlockDecrypt for &Alg {
-    fn decrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) {
-        Alg::decrypt_with_backend(self, f);
-    }
+    fn decrypt_with_backend(&self, f: impl BlockClosure<BlockSize = Self::BlockSize>) { unreachable!() 
+
+}
 }
 
 /// Closure used in methods which operate over separate blocks.
@@ -635,9 +635,9 @@ impl<'inp, 'out, BS: ArrayLength<u8>> BlockClosure for BlocksCtx<'inp, 'out, BS>
 }
 
 #[cfg(all(feature = "block-padding", feature = "alloc"))]
-fn allocate_out_vec<BS: BlockSizeUser>(len: usize) -> Vec<u8> {
-    let bs = BS::BlockSize::USIZE;
-    vec![0; bs * (len / bs + 1)]
+fn allocate_out_vec<BS: BlockSizeUser>(len: usize) -> Vec<u8> { unreachable!() 
+
+
 }
 
 /// Implement simple block backend

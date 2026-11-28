@@ -129,9 +129,9 @@ impl<T> Drop for Entry<T> {
 unsafe impl<T: Send> Sync for ThreadLocal<T> {}
 
 impl<T: Send> Default for ThreadLocal<T> {
-    fn default() -> ThreadLocal<T> {
-        ThreadLocal::new()
-    }
+    fn default() -> ThreadLocal<T> { unreachable!() 
+
+}
 }
 
 impl<T: Send> Drop for ThreadLocal<T> {
@@ -164,21 +164,21 @@ impl<T: Send> ThreadLocal<T> {
     /// Creates a new `ThreadLocal` with an initial capacity. If less than the capacity threads
     /// access the thread local it will never reallocate. The capacity may be rounded up to the
     /// nearest power of two.
-    pub fn with_capacity(capacity: usize) -> ThreadLocal<T> {
-        let allocated_buckets = usize::from(POINTER_WIDTH) - (capacity.leading_zeros() as usize);
+    pub fn with_capacity(capacity: usize) -> ThreadLocal<T> { unreachable!() 
 
-        let mut buckets = [ptr::null_mut(); BUCKETS];
-        for (i, bucket) in buckets[..allocated_buckets].iter_mut().enumerate() {
-            *bucket = allocate_bucket::<T>(1 << i);
-        }
 
-        Self {
-            // Safety: AtomicPtr has the same representation as a pointer and arrays have the same
-            // representation as a sequence of their inner type.
-            buckets: unsafe { mem::transmute(buckets) },
-            values: AtomicUsize::new(0),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the element for the current thread, if it exists.
     pub fn get(&self) -> Option<&T> {
@@ -274,12 +274,12 @@ impl<T: Send> ThreadLocal<T> {
     pub fn iter(&self) -> Iter<'_, T>
     where
         T: Sync,
-    {
-        Iter {
-            thread_local: self,
-            raw: RawIter::new(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a mutable iterator over the local values of all threads in
     /// unspecified order.
@@ -287,12 +287,12 @@ impl<T: Send> ThreadLocal<T> {
     /// Since this call borrows the `ThreadLocal` mutably, this operation can
     /// be done safely---the mutable borrow statically guarantees no other
     /// threads are currently accessing their associated values.
-    pub fn iter_mut(&mut self) -> IterMut<T> {
-        IterMut {
-            thread_local: self,
-            raw: RawIter::new(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<T> { unreachable!() 
+
+
+
+
+}
 
     /// Removes all thread-specific values from the `ThreadLocal`, effectively
     /// reseting it to its original state.
@@ -300,39 +300,39 @@ impl<T: Send> ThreadLocal<T> {
     /// Since this call borrows the `ThreadLocal` mutably, this operation can
     /// be done safely---the mutable borrow statically guarantees no other
     /// threads are currently accessing their associated values.
-    pub fn clear(&mut self) {
-        *self = ThreadLocal::new();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Send> IntoIterator for ThreadLocal<T> {
     type Item = T;
     type IntoIter = IntoIter<T>;
 
-    fn into_iter(self) -> IntoIter<T> {
-        IntoIter {
-            thread_local: self,
-            raw: RawIter::new(),
-        }
-    }
+    fn into_iter(self) -> IntoIter<T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T: Send + Sync> IntoIterator for &'a ThreadLocal<T> {
     type Item = &'a T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, T: Send> IntoIterator for &'a mut ThreadLocal<T> {
     type Item = &'a mut T;
     type IntoIter = IterMut<'a, T>;
 
-    fn into_iter(self) -> IterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T: Send + Default> ThreadLocal<T> {
@@ -344,9 +344,9 @@ impl<T: Send + Default> ThreadLocal<T> {
 }
 
 impl<T: Send + fmt::Debug> fmt::Debug for ThreadLocal<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ThreadLocal {{ local_data: {:?} }}", self.get())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Send + UnwindSafe> UnwindSafe for ThreadLocal<T> {}
@@ -360,78 +360,78 @@ struct RawIter {
 }
 impl RawIter {
     #[inline]
-    fn new() -> Self {
-        Self {
-            yielded: 0,
-            bucket: 0,
-            bucket_size: 1,
-            index: 0,
-        }
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn next<'a, T: Send + Sync>(&mut self, thread_local: &'a ThreadLocal<T>) -> Option<&'a T> {
-        while self.bucket < BUCKETS {
-            let bucket = unsafe { thread_local.buckets.get_unchecked(self.bucket) };
-            let bucket = bucket.load(Ordering::Acquire);
 
-            if !bucket.is_null() {
-                while self.index < self.bucket_size {
-                    let entry = unsafe { &*bucket.add(self.index) };
-                    self.index += 1;
-                    if entry.present.load(Ordering::Acquire) {
-                        self.yielded += 1;
-                        return Some(unsafe { &*(&*entry.value.get()).as_ptr() });
-                    }
-                }
-            }
 
-            self.next_bucket();
-        }
-        None
-    }
+
+
+
+}
+
+    fn next<'a, T: Send + Sync>(&mut self, thread_local: &'a ThreadLocal<T>) -> Option<&'a T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn next_mut<'a, T: Send>(
         &mut self,
         thread_local: &'a mut ThreadLocal<T>,
-    ) -> Option<&'a mut Entry<T>> {
-        if *thread_local.values.get_mut() == self.yielded {
-            return None;
-        }
+    ) -> Option<&'a mut Entry<T>> { unreachable!() 
 
-        loop {
-            let bucket = unsafe { thread_local.buckets.get_unchecked_mut(self.bucket) };
-            let bucket = *bucket.get_mut();
 
-            if !bucket.is_null() {
-                while self.index < self.bucket_size {
-                    let entry = unsafe { &mut *bucket.add(self.index) };
-                    self.index += 1;
-                    if *entry.present.get_mut() {
-                        self.yielded += 1;
-                        return Some(entry);
-                    }
-                }
-            }
 
-            self.next_bucket();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn next_bucket(&mut self) {
-        self.bucket_size <<= 1;
-        self.bucket += 1;
-        self.index = 0;
-    }
+    fn next_bucket(&mut self) { unreachable!() 
 
-    fn size_hint<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) {
-        let total = thread_local.values.load(Ordering::Acquire);
-        (total - self.yielded, None)
-    }
-    fn size_hint_frozen<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) {
-        let total = unsafe { *(&thread_local.values as *const AtomicUsize as *const usize) };
-        let remaining = total - self.yielded;
-        (remaining, Some(remaining))
-    }
+
+
+}
+
+    fn size_hint<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
+    fn size_hint_frozen<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+}
 }
 
 /// Iterator over the contents of a `ThreadLocal`.
@@ -443,12 +443,12 @@ pub struct Iter<'a, T: Send + Sync> {
 
 impl<'a, T: Send + Sync> Iterator for Iter<'a, T> {
     type Item = &'a T;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.raw.next(self.thread_local)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.raw.size_hint(self.thread_local)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 impl<T: Send + Sync> FusedIterator for Iter<'_, T> {}
 
@@ -460,14 +460,14 @@ pub struct IterMut<'a, T: Send> {
 
 impl<'a, T: Send> Iterator for IterMut<'a, T> {
     type Item = &'a mut T;
-    fn next(&mut self) -> Option<&'a mut T> {
-        self.raw
-            .next_mut(self.thread_local)
-            .map(|entry| unsafe { &mut *(&mut *entry.value.get()).as_mut_ptr() })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.raw.size_hint_frozen(self.thread_local)
-    }
+    fn next(&mut self) -> Option<&'a mut T> { unreachable!() 
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T: Send> ExactSizeIterator for IterMut<'_, T> {}
@@ -476,9 +476,9 @@ impl<T: Send> FusedIterator for IterMut<'_, T> {}
 // Manual impl so we don't call Debug on the ThreadLocal, as doing so would create a reference to
 // this thread's value that potentially aliases with a mutable reference we have given out.
 impl<'a, T: Send + fmt::Debug> fmt::Debug for IterMut<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("IterMut").field("raw", &self.raw).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An iterator that moves out of a `ThreadLocal`.
@@ -490,17 +490,17 @@ pub struct IntoIter<T: Send> {
 
 impl<T: Send> Iterator for IntoIter<T> {
     type Item = T;
-    fn next(&mut self) -> Option<T> {
-        self.raw.next_mut(&mut self.thread_local).map(|entry| {
-            *entry.present.get_mut() = false;
-            unsafe {
-                std::mem::replace(&mut *entry.value.get(), MaybeUninit::uninit()).assume_init()
-            }
-        })
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.raw.size_hint_frozen(&self.thread_local)
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T: Send> ExactSizeIterator for IntoIter<T> {}

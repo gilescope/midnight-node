@@ -51,14 +51,14 @@ pub enum TriangularError {
 }
 
 impl fmt::Display for TriangularError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            TriangularError::RangeTooSmall => {
-                "requirement min <= max is not met in triangular distribution"
-            }
-            TriangularError::ModeRange => "mode is outside [min, max] in triangular distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -70,32 +70,32 @@ where F: Float, Standard: Distribution<F>
 {
     /// Set up the Triangular distribution with defined `min`, `max` and `mode`.
     #[inline]
-    pub fn new(min: F, max: F, mode: F) -> Result<Triangular<F>, TriangularError> {
-        if !(max >= min) {
-            return Err(TriangularError::RangeTooSmall);
-        }
-        if !(mode >= min && max >= mode) {
-            return Err(TriangularError::ModeRange);
-        }
-        Ok(Triangular { min, max, mode })
-    }
+    pub fn new(min: F, max: F, mode: F) -> Result<Triangular<F>, TriangularError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Triangular<F>
 where F: Float, Standard: Distribution<F>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let f: F = rng.sample(Standard);
-        let diff_mode_min = self.mode - self.min;
-        let range = self.max - self.min;
-        let f_range = f * range;
-        if f_range < diff_mode_min {
-            self.min + (f_range * diff_mode_min).sqrt()
-        } else {
-            self.max - ((range - f_range) * (self.max - self.mode)).sqrt()
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

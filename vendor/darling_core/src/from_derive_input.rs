@@ -14,13 +14,13 @@ pub trait FromDeriveInput: Sized {
 }
 
 impl FromDeriveInput for () {
-    fn from_derive_input(_: &DeriveInput) -> Result<Self> {
-        Ok(())
-    }
+    fn from_derive_input(_: &DeriveInput) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromDeriveInput for DeriveInput {
-    fn from_derive_input(input: &DeriveInput) -> Result<Self> {
-        Ok(input.clone())
-    }
+    fn from_derive_input(input: &DeriveInput) -> Result<Self> { unreachable!() 
+
+}
 }

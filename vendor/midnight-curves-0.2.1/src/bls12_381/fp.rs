@@ -322,25 +322,25 @@ pub const FROBENIUS_COEFF_FP6_C2: [Fp2; 6] = [
 ];
 
 impl From<u64> for Fp {
-    fn from(val: u64) -> Fp {
-        let mut repr = [0u8; 48];
-        repr[..8].copy_from_slice(&val.to_le_bytes());
-        Self::from_bytes_le(&repr).unwrap()
-    }
+    fn from(val: u64) -> Fp { unreachable!() 
+
+
+
+}
 }
 
 impl Ord for Fp {
     #[allow(clippy::comparison_chain)]
-    fn cmp(&self, other: &Fp) -> cmp::Ordering {
-        for (a, b) in self.to_bytes_be().iter().zip(other.to_bytes_be().iter()) {
-            if a > b {
-                return cmp::Ordering::Greater;
-            } else if a < b {
-                return cmp::Ordering::Less;
-            }
-        }
-        cmp::Ordering::Equal
-    }
+    fn cmp(&self, other: &Fp) -> cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Fp {
@@ -363,27 +363,27 @@ impl fmt::Debug for Fp {
 }
 
 impl fmt::Display for Fp {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::hash::Hash for Fp {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.0.l.hash::<H>(state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl From<Fp> for blst_fp {
-    fn from(val: Fp) -> blst_fp {
-        val.0
-    }
+    fn from(val: Fp) -> blst_fp { unreachable!() 
+
+}
 }
 
 impl From<blst_fp> for Fp {
-    fn from(val: blst_fp) -> Fp {
-        Fp(val)
-    }
+    fn from(val: blst_fp) -> Fp { unreachable!() 
+
+}
 }
 
 impl Default for Fp {
@@ -431,11 +431,11 @@ impl Neg for &Fp {
     type Output = Fp;
 
     #[inline]
-    fn neg(self) -> Fp {
-        let mut out = *self;
-        unsafe { blst_fp_cneg(&mut out.0, &self.0, true) };
-        out
-    }
+    fn neg(self) -> Fp { unreachable!() 
+
+
+
+}
 }
 
 impl Neg for Fp {
@@ -512,42 +512,42 @@ impl_product!(Fp);
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
 #[allow(clippy::comparison_chain)]
-fn is_valid(le_bytes: &[u8; 48]) -> bool {
-    for (a, b) in le_bytes.iter().zip(MODULUS_REPR.iter()).rev() {
-        if a > b {
-            return false;
-        } else if a < b {
-            return true;
-        }
-    }
-    // false if matching the modulus
-    false
+fn is_valid(le_bytes: &[u8; 48]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 // Returns `true` if  `le_bytes` is less than the modulus (both are in
 // non-Montgomery form).
 #[allow(clippy::comparison_chain)]
-fn is_valid_u64(le_bytes: &[u64; 6]) -> bool {
-    for (a, b) in le_bytes.iter().zip(MODULUS.iter()).rev() {
-        if a > b {
-            return false;
-        } else if a < b {
-            return true;
-        }
-    }
-    // false if matching the modulus
-    false
+fn is_valid_u64(le_bytes: &[u64; 6]) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn u64s_from_bytes(bytes: &[u8; 48]) -> [u64; 6] {
-    [
-        u64::from_le_bytes(bytes[0..8].try_into().unwrap()),
-        u64::from_le_bytes(bytes[8..16].try_into().unwrap()),
-        u64::from_le_bytes(bytes[16..24].try_into().unwrap()),
-        u64::from_le_bytes(bytes[24..32].try_into().unwrap()),
-        u64::from_le_bytes(bytes[32..40].try_into().unwrap()),
-        u64::from_le_bytes(bytes[40..].try_into().unwrap()),
-    ]
+fn u64s_from_bytes(bytes: &[u8; 48]) -> [u64; 6] { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 const NUM_BITS: u32 = 381;
@@ -559,30 +559,30 @@ const SIZE: usize = 48;
 const REPR_SHAVE_BITS: usize = 384 - NUM_BITS as usize;
 
 impl Field for Fp {
-    fn random(mut rng: impl RngCore) -> Self {
-        loop {
-            let mut raw = [0u64; 6];
-            for int in raw.iter_mut() {
-                *int = rng.next_u64();
-            }
+    fn random(mut rng: impl RngCore) -> Self { unreachable!() 
 
-            // Mask away the unused most-significant bits.
-            raw[5] &= 0xffffffffffffffff >> REPR_SHAVE_BITS;
 
-            if let Some(fp) = Fp::from_u64s_le(&raw).into() {
-                return fp;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const ZERO: Self = ZERO;
 
     // Returns `1 mod p` in Montgomery form `1 * R mod p`;
     const ONE: Self = R;
 
-    fn is_zero(&self) -> Choice {
-        self.ct_eq(&ZERO)
-    }
+    fn is_zero(&self) -> Choice { unreachable!() 
+
+}
 
     fn square(&self) -> Self {
         let mut sq = *self;
@@ -590,11 +590,11 @@ impl Field for Fp {
         sq
     }
 
-    fn double(&self) -> Self {
-        let mut out = *self;
-        out += self;
-        out
-    }
+    fn double(&self) -> Self { unreachable!() 
+
+
+
+}
 
     fn invert(&self) -> CtOption<Self> {
         let mut inv = Self::default();
@@ -603,41 +603,41 @@ impl Field for Fp {
         CtOption::new(inv, is_invertible)
     }
 
-    fn sqrt(&self) -> CtOption<Self> {
-        let mut out = Self::default();
-        let is_quad_res = unsafe { blst_fp_sqrt(&mut out.0, &self.0) };
-        CtOption::new(out, Choice::from(is_quad_res as u8))
-    }
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) {
-        // ff::helpers::sqrt_ratio_generic(num, div)
-        unimplemented!()
-    }
+
+
+}
+
+    fn sqrt_ratio(_num: &Self, _div: &Self) -> (Choice, Self) { unreachable!() 
+
+
+}
 }
 
 impl Fp {
-    pub fn char() -> [u8; 48] {
-        MODULUS_REPR
-    }
+    pub fn char() -> [u8; 48] { unreachable!() 
+
+}
 
     /// Attempts to convert a little-endian byte representation of
     /// a scalar into an `Fp`, failing if the input is not canonical.
-    pub fn from_bytes_le(bytes: &[u8; 48]) -> CtOption<Fp> {
-        // TODO: constant time
-        let is_some = Choice::from(is_valid(bytes) as u8);
-        let mut out = blst_fp::default();
-        unsafe { blst_fp_from_lendian(&mut out, bytes.as_ptr()) };
+    pub fn from_bytes_le(bytes: &[u8; 48]) -> CtOption<Fp> { unreachable!() 
 
-        CtOption::new(Fp(out), is_some)
-    }
+
+
+
+
+
+}
 
     /// Attempts to convert a big-endian byte representation of
     /// a scalar into an `Fp`, failing if the input is not canonical.
-    pub fn from_bytes_be(be_bytes: &[u8; 48]) -> CtOption<Fp> {
-        let mut le_bytes = *be_bytes;
-        le_bytes.reverse();
-        Self::from_bytes_le(&le_bytes)
-    }
+    pub fn from_bytes_be(be_bytes: &[u8; 48]) -> CtOption<Fp> { unreachable!() 
+
+
+
+}
 
     /// Converts an element of `Fp` into a byte representation in
     /// little-endian byte order.
@@ -658,51 +658,51 @@ impl Fp {
     /// Constructs an element of `Fp` from a little-endian array of limbs
     /// without checking that it is canonical and without converting it to
     /// Montgomery form (i.e. without multiplying by `R`).
-    pub(super) fn from_mont_unchecked(l: [u64; 6]) -> Fp {
-        Fp(blst_fp { l })
-    }
+    pub(super) fn from_mont_unchecked(l: [u64; 6]) -> Fp { unreachable!() 
+
+}
 
     /// `u64s` represent a little-endian non-Montgomery form integer mod p.
-    pub fn from_u64s_le(bytes: &[u64; 6]) -> CtOption<Self> {
-        let is_some = Choice::from(is_valid_u64(bytes) as u8);
-        let mut out = blst_fp::default();
-        unsafe { blst_fp_from_uint64(&mut out, bytes.as_ptr()) };
-        CtOption::new(Fp(out), is_some)
-    }
+    pub fn from_u64s_le(bytes: &[u64; 6]) -> CtOption<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Multiplies `self` with `3`, returning the result.
-    pub fn mul3(&self) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp_mul_by_3(&mut out.0, &self.0) };
-        out
-    }
+    pub fn mul3(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Multiplies `self` with `8`, returning the result.
-    pub fn mul8(&self) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp_mul_by_8(&mut out.0, &self.0) };
-        out
-    }
+    pub fn mul8(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Left shift `self` by `count`, returning the result.
-    pub fn shl(&self, count: usize) -> Self {
-        let mut out = *self;
-        unsafe { blst_fp_lshift(&mut out.0, &self.0, count) };
-        out
-    }
+    pub fn shl(&self, count: usize) -> Self { unreachable!() 
 
-    pub fn num_bits(&self) -> u32 {
-        let mut ret = 384;
-        for i in self.to_bytes_be().iter() {
-            let leading = i.leading_zeros();
-            ret -= leading;
-            if leading != 8 {
-                break;
-            }
-        }
 
-        ret
-    }
+
+}
+
+    pub fn num_bits(&self) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     // Returns the Jacobi symbol, where the numerator and denominator
     // are the element and the characteristic of the field, respectively.
@@ -721,9 +721,9 @@ impl Fp {
     }
 
     #[inline]
-    pub fn square_assign(&mut self) {
-        unsafe { blst_fp_sqr(&mut self.0, &self.0) };
-    }
+    pub fn square_assign(&mut self) { unreachable!() 
+
+}
 }
 
 // Wrapper needed, because we don't have Default implemented for [0u8; 48]
@@ -731,23 +731,23 @@ impl Fp {
 pub struct FpRepr([u8; 48]);
 
 impl From<[u8; 48]> for FpRepr {
-    fn from(bytes: [u8; 48]) -> Self {
-        Self(bytes)
-    }
+    fn from(bytes: [u8; 48]) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for FpRepr {
-    fn default() -> Self {
-        Self([0u8; 48])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for FpRepr {
     type Target = [u8; 48];
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for FpRepr {
@@ -757,9 +757,9 @@ impl AsRef<[u8]> for FpRepr {
 }
 
 impl AsMut<[u8]> for FpRepr {
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.0.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 /// `ZETA^3 = 1 mod r` where `ZETA^2 != 1 mod r`
@@ -817,17 +817,17 @@ impl WithSmallOrderMulGroup<3> for Fp {
 impl PrimeField for Fp {
     type Repr = FpRepr;
 
-    fn from_repr(repr: Self::Repr) -> CtOption<Self> {
-        Fp::from_bytes_le(&repr)
-    }
+    fn from_repr(repr: Self::Repr) -> CtOption<Self> { unreachable!() 
+
+}
 
     fn to_repr(&self) -> Self::Repr {
         FpRepr(self.to_bytes_le())
     }
 
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.to_repr()[0] & 1)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     const MODULUS: &'static str = "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab";
     const NUM_BITS: u32 = NUM_BITS;
@@ -848,93 +848,93 @@ impl PrimeFieldBits for Fp {
     #[cfg(not(target_pointer_width = "64"))]
     type ReprBits = [u32; 2 * NUM_LIMBS];
 
-    fn to_le_bits(&self) -> ff::FieldBits<Self::ReprBits> {
-        let bytes: [u8; 48] = self.to_repr().0;
+    fn to_le_bits(&self) -> ff::FieldBits<Self::ReprBits> { unreachable!() 
 
-        #[cfg(target_pointer_width = "64")]
-        const STEP: usize = 8;
-        #[cfg(not(target_pointer_width = "64"))]
-        const STEP: usize = 4;
 
-        let limbs = (0..NUM_LIMBS * 8 / STEP)
-            .map(|off| {
-                #[cfg(target_pointer_width = "64")]
-                let limb =
-                    u64::from_le_bytes(bytes[off * STEP..(off + 1) * STEP].try_into().unwrap());
-                #[cfg(not(target_pointer_width = "64"))]
-                let limb =
-                    u32::from_le_bytes(bytes[off * STEP..(off + 1) * STEP].try_into().unwrap());
 
-                limb
-            })
-            .collect::<Vec<_>>();
 
-        ff::FieldBits::new(limbs.try_into().unwrap())
-    }
 
-    fn char_le_bits() -> ff::FieldBits<Self::ReprBits> {
-        #[cfg(target_pointer_width = "64")]
-        let bits = ff::FieldBits::new(MODULUS);
-        #[cfg(not(target_pointer_width = "64"))]
-        let bits = ff::FieldBits::new(MODULUS_32);
 
-        bits
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn char_le_bits() -> ff::FieldBits<Self::ReprBits> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl SerdeObject for Fp {
     // Don't call this method with untrusted input. No checks performed before
     // unsafe block.
-    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self {
-        debug_assert_eq!(bytes.len(), SIZE);
-        let bytes: [u8; SIZE] = bytes.try_into().unwrap();
-        let inner = u64s_from_bytes(&bytes);
-        Fp(blst_fp { l: inner })
-    }
+    fn from_raw_bytes_unchecked(bytes: &[u8]) -> Self { unreachable!() 
 
-    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() != SIZE {
-            return None;
-        }
-        Some(Self::from_raw_bytes_unchecked(bytes))
-    }
 
-    fn to_raw_bytes(&self) -> Vec<u8> {
-        let mut res = Vec::with_capacity(NUM_LIMBS * 8);
-        for limb in self.0.l.iter() {
-            res.extend_from_slice(&limb.to_le_bytes());
-        }
-        res
-    }
+
+
+}
+
+    fn from_raw_bytes(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+}
+
+    fn to_raw_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+}
 
     // Don't call this method with untrusted input. No checks performed before
     // unsafe block.
-    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self {
-        let mut bytes = [0u8; SIZE];
-        reader
-            .read_exact(&mut bytes)
-            .unwrap_or_else(|_| panic!("Expected {} bytes.", SIZE));
-        Self::from_raw_bytes_unchecked(&bytes)
-    }
+    fn read_raw_unchecked<R: std::io::Read>(reader: &mut R) -> Self { unreachable!() 
 
-    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
-        use std::io::{Error, ErrorKind};
-        let mut bytes = [0u8; SIZE];
-        reader.read_exact(&mut bytes)?;
-        let out = Self::from_raw_bytes(&bytes);
-        if let Some(out) = out {
-            Ok(out)
-        } else {
-            Err(Error::new(ErrorKind::InvalidData, "Invalid data."))
-        }
-    }
 
-    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        for limb in self.0.l.iter() {
-            writer.write_all(&limb.to_le_bytes())?;
-        }
-        Ok(())
-    }
+
+
+
+}
+
+    fn read_raw<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_raw<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

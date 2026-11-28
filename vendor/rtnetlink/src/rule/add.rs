@@ -29,179 +29,179 @@ pub struct RuleAddRequest<T = ()> {
 }
 
 impl<T> RuleAddRequest<T> {
-    pub(crate) fn new(handle: Handle) -> Self {
-        let mut message = RuleMessage::default();
+    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
 
-        message.header.table = RouteHeader::RT_TABLE_MAIN;
-        message.header.action = RuleAction::Unspec;
 
-        RuleAddRequest {
-            handle,
-            message,
-            replace: false,
-            _phantom: Default::default(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the input interface name.
-    pub fn input_interface(mut self, ifname: String) -> Self {
-        self.message.attributes.push(RuleAttribute::Iifname(ifname));
-        self
-    }
+    pub fn input_interface(mut self, ifname: String) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the output interface name.
-    pub fn output_interface(mut self, ifname: String) -> Self {
-        self.message.attributes.push(RuleAttribute::Oifname(ifname));
-        self
-    }
+    pub fn output_interface(mut self, ifname: String) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the rule table.
     ///
     /// Default is main rule table.
     #[deprecated(note = "Please use `table_id` instead")]
-    pub fn table(mut self, table: u8) -> Self {
-        self.message.header.table = table;
-        self
-    }
+    pub fn table(mut self, table: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the rule table ID.
     ///
     /// Default is main rule table.
-    pub fn table_id(mut self, table: u32) -> Self {
-        if table > 255 {
-            self.message.attributes.push(RuleAttribute::Table(table));
-        } else {
-            self.message.header.table = table as u8;
-        }
-        self
-    }
+    pub fn table_id(mut self, table: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Set the tos.
-    pub fn tos(mut self, tos: u8) -> Self {
-        self.message.header.tos = tos;
-        self
-    }
+    pub fn tos(mut self, tos: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Set action.
-    pub fn action(mut self, action: RuleAction) -> Self {
-        self.message.header.action = action;
-        self
-    }
+    pub fn action(mut self, action: RuleAction) -> Self { unreachable!() 
+
+
+}
 
     /// Set the priority.
-    pub fn priority(mut self, priority: u32) -> Self {
-        self.message
-            .attributes
-            .push(RuleAttribute::Priority(priority));
-        self
-    }
+    pub fn priority(mut self, priority: u32) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set the fwmark
-    pub fn fw_mark(mut self, fw_mark: u32) -> Self {
-        self.message.attributes.push(RuleAttribute::FwMark(fw_mark));
-        self
-    }
+    pub fn fw_mark(mut self, fw_mark: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Build an IP v4 rule
-    pub fn v4(mut self) -> RuleAddRequest<Ipv4Addr> {
-        self.message.header.family = AddressFamily::Inet;
-        RuleAddRequest {
-            handle: self.handle,
-            message: self.message,
-            replace: false,
-            _phantom: Default::default(),
-        }
-    }
+    pub fn v4(mut self) -> RuleAddRequest<Ipv4Addr> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Build an IP v6 rule
-    pub fn v6(mut self) -> RuleAddRequest<Ipv6Addr> {
-        self.message.header.family = AddressFamily::Inet6;
-        RuleAddRequest {
-            handle: self.handle,
-            message: self.message,
-            replace: false,
-            _phantom: Default::default(),
-        }
-    }
+    pub fn v6(mut self) -> RuleAddRequest<Ipv6Addr> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Replace existing matching rule.
-    pub fn replace(self) -> Self {
-        Self {
-            replace: true,
-            ..self
-        }
-    }
+    pub fn replace(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Execute the request.
-    pub async fn execute(self) -> Result<(), Error> {
-        let RuleAddRequest {
-            mut handle,
-            message,
-            replace,
-            ..
-        } = self;
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::NewRule(message));
-        let replace = if replace { NLM_F_REPLACE } else { NLM_F_EXCL };
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK | replace | NLM_F_CREATE;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
 
-        Ok(())
-    }
 
-    pub fn message_mut(&mut self) -> &mut RuleMessage {
-        &mut self.message
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut RuleMessage { unreachable!() 
+
+}
 }
 
 impl RuleAddRequest<Ipv4Addr> {
     /// Sets the source address prefix.
-    pub fn source_prefix(mut self, addr: Ipv4Addr, prefix_length: u8) -> Self {
-        self.message.header.src_len = prefix_length;
-        self.message
-            .attributes
-            .push(RuleAttribute::Source(addr.into()));
-        self
-    }
+    pub fn source_prefix(mut self, addr: Ipv4Addr, prefix_length: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the destination address prefix.
     pub fn destination_prefix(
         mut self,
         addr: Ipv4Addr,
         prefix_length: u8,
-    ) -> Self {
-        self.message.header.dst_len = prefix_length;
-        self.message
-            .attributes
-            .push(RuleAttribute::Destination(addr.into()));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl RuleAddRequest<Ipv6Addr> {
     /// Sets the source address prefix.
-    pub fn source_prefix(mut self, addr: Ipv6Addr, prefix_length: u8) -> Self {
-        self.message.header.src_len = prefix_length;
-        self.message
-            .attributes
-            .push(RuleAttribute::Source(addr.into()));
-        self
-    }
+    pub fn source_prefix(mut self, addr: Ipv6Addr, prefix_length: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the destination address prefix.
     pub fn destination_prefix(
         mut self,
         addr: Ipv6Addr,
         prefix_length: u8,
-    ) -> Self {
-        self.message.header.dst_len = prefix_length;
-        self.message
-            .attributes
-            .push(RuleAttribute::Destination(addr.into()));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

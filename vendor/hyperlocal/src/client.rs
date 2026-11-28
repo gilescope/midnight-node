@@ -40,35 +40,35 @@ impl AsyncWrite for UnixStream {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        self.project().unix_stream.poll_write(cx, buf)
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
+
+}
 
     fn poll_flush(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), io::Error>> {
-        self.project().unix_stream.poll_flush(cx)
-    }
+    ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 
     fn poll_shutdown(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), io::Error>> {
-        self.project().unix_stream.poll_shutdown(cx)
-    }
+    ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<Result<usize, Error>> {
-        self.project().unix_stream.poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<Result<usize, Error>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        self.unix_stream.is_write_vectored()
-    }
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl hyper::rt::Write for UnixStream {
@@ -100,9 +100,9 @@ impl AsyncRead for UnixStream {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        self.project().unix_stream.poll_read(cx, buf)
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+}
 }
 
 impl hyper::rt::Read for UnixStream {
@@ -215,9 +215,9 @@ pub trait UnixClientExt<B: Body + Send> {
     fn unix() -> Client<UnixConnector, B>
     where
         B::Data: Send,
-    {
-        Client::builder(TokioExecutor::new()).build(UnixConnector)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<B: Body + Send> UnixClientExt<B> for Client<UnixConnector, B> {}

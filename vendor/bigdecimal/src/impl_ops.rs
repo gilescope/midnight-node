@@ -426,29 +426,29 @@ impl Neg for BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn neg(mut self) -> BigDecimal {
-        self.int_val = -self.int_val;
-        self
-    }
+    fn neg(mut self) -> BigDecimal { unreachable!() 
+
+
+}
 }
 
 impl Neg for &BigDecimal {
     type Output = BigDecimal;
 
     #[inline]
-    fn neg(self) -> BigDecimal {
-        -self.clone()
-    }
+    fn neg(self) -> BigDecimal { unreachable!() 
+
+}
 }
 
 impl Neg for BigDecimalRef<'_> {
     type Output = Self;
 
-    fn neg(self) -> Self::Output {
-        Self {
-            sign: self.sign.neg(),
-            digits: self.digits,
-            scale: self.scale,
-        }
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }

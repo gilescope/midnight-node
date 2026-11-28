@@ -10,15 +10,15 @@ pub trait Output {
     /// Designed to be used with `write!` macro.
     /// for backward compatibility and to avoid breakage the default implementation
     /// uses `format!` this may be not what you want.
-    fn write_fmt(&mut self, args: std::fmt::Arguments<'_>) -> Result<(), IOError> {
-        // Check if there is nothing to format to avoid allocation on case like
-        // write!(out, "hey")?;
-        if let Some(content) = args.as_str() {
-            self.write(content)
-        } else {
-            self.write(&std::fmt::format(args))
-        }
-    }
+    fn write_fmt(&mut self, args: std::fmt::Arguments<'_>) -> Result<(), IOError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct WriteOutput<W: Write> {
@@ -69,7 +69,7 @@ impl StringOutput {
 }
 
 impl Default for StringOutput {
-    fn default() -> Self {
-        StringOutput::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

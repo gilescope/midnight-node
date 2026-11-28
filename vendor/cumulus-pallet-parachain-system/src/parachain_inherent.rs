@@ -87,32 +87,32 @@ pub struct InboundMessagesCollection<Message: InboundMessage> {
 
 impl<Message: InboundMessage> InboundMessagesCollection<Message> {
 	/// Creates a new instance of `InboundMessagesCollection` that contains the provided `messages`.
-	pub fn new(messages: Vec<Message>) -> Self {
-		Self { messages }
-	}
+	pub fn new(messages: Vec<Message>) -> Self { unreachable!() 
+
+}
 
 	/// Drop all the messages up to `last_processed_msg`.
-	pub fn drop_processed_messages(&mut self, last_processed_msg: &InboundMessageId) {
-		let mut last_processed_msg_idx = None;
-		let messages = &mut self.messages;
-		for (idx, message) in messages.iter().enumerate().rev() {
-			let sent_at = message.sent_at();
-			if sent_at == last_processed_msg.sent_at {
-				last_processed_msg_idx = idx.checked_sub(last_processed_msg.reverse_idx as usize);
-				break;
-			}
-			// If we build on the same relay parent twice, we will receive the same messages again
-			// while `last_processed_msg` may have been increased. We need this check to make sure
-			// that the old messages are dropped.
-			if sent_at < last_processed_msg.sent_at {
-				last_processed_msg_idx = Some(idx);
-				break;
-			}
-		}
-		if let Some(last_processed_msg_idx) = last_processed_msg_idx {
-			messages.drain(..=last_processed_msg_idx);
-		}
-	}
+	pub fn drop_processed_messages(&mut self, last_processed_msg: &InboundMessageId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Converts `self` into an [`AbridgedInboundMessagesCollection`].
 	///
@@ -122,24 +122,24 @@ impl<Message: InboundMessage> InboundMessagesCollection<Message> {
 	pub fn into_abridged(
 		self,
 		size_limit: &mut usize,
-	) -> AbridgedInboundMessagesCollection<Message> {
-		let mut messages = self.messages;
+	) -> AbridgedInboundMessagesCollection<Message> { unreachable!() 
 
-		let mut split_off_pos = messages.len();
-		for (idx, message) in messages.iter().enumerate() {
-			if *size_limit < message.data().len() {
-				break;
-			}
-			*size_limit -= message.data().len();
 
-			split_off_pos = idx + 1;
-		}
 
-		let extra_messages = messages.split_off(split_off_pos);
-		let hashed_messages = extra_messages.iter().map(|msg| msg.to_compressed()).collect();
 
-		AbridgedInboundMessagesCollection { full_messages: messages, hashed_messages }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A struct containing some info about the expected size of the abridged inbound messages.
@@ -165,23 +165,23 @@ pub struct AbridgedInboundMessagesCollection<Message: InboundMessage> {
 impl<Message: InboundMessage> AbridgedInboundMessagesCollection<Message> {
 	/// Gets a tuple containing both the full messages and the hashed messages
 	/// stored by the current collection.
-	pub fn messages(&self) -> (&[Message], &[Message::CompressedMessage]) {
-		(&self.full_messages, &self.hashed_messages)
-	}
+	pub fn messages(&self) -> (&[Message], &[Message::CompressedMessage]) { unreachable!() 
+
+}
 
 	/// Check that the current collection contains at least 1 full message if needed.
-	pub fn check_enough_messages_included_basic(&self, collection_name: &str) {
-		if self.hashed_messages.is_empty() {
-			return;
-		}
+	pub fn check_enough_messages_included_basic(&self, collection_name: &str) { unreachable!() 
 
-		// Here we just check that there is at least 1 full message.
-		assert!(
-			self.full_messages.len() >= 1,
-			"[{}] Advancement rule violation: full messages missing",
-			collection_name,
-		);
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Check that the current collection contains as many full messages as possible, taking into
 	/// consideration the collection constraints.
@@ -193,51 +193,51 @@ impl<Message: InboundMessage> AbridgedInboundMessagesCollection<Message> {
 		&self,
 		collection_name: &str,
 		size_info: AbridgedInboundMessagesSizeInfo,
-	) {
-		// We should check that the collection contains as many full messages as possible
-		// without exceeding the max expected size.
-		let AbridgedInboundMessagesSizeInfo { max_full_messages_size, first_hashed_msg_max_size } =
-			size_info;
+	) { unreachable!() 
 
-		let mut full_messages_size = 0usize;
-		for msg in &self.full_messages {
-			full_messages_size = full_messages_size.saturating_add(msg.data().len());
-		}
 
-		// The worst case scenario is that were the first message that had to be hashed
-		// is a max size message.
-		assert!(
-			full_messages_size.saturating_add(first_hashed_msg_max_size) > max_full_messages_size,
-			"[{}] Advancement rule violation: full messages size smaller than expected. \
-			full msgs size: {}, first hashed msg max size: {}, max full msgs size: {}",
-			collection_name,
-			full_messages_size,
-			first_hashed_msg_max_size,
-			max_full_messages_size
-		);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Message: InboundMessage> Default for AbridgedInboundMessagesCollection<Message> {
-	fn default() -> Self {
-		Self { full_messages: vec![], hashed_messages: vec![] }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl InboundMessage for InboundDownwardMessage<RelayChainBlockNumber> {
 	type CompressedMessage = HashedMessage;
 
-	fn data(&self) -> &[u8] {
-		&self.msg
-	}
+	fn data(&self) -> &[u8] { unreachable!() 
 
-	fn sent_at(&self) -> RelayChainBlockNumber {
-		self.sent_at
-	}
+}
 
-	fn to_compressed(&self) -> Self::CompressedMessage {
-		self.into()
-	}
+	fn sent_at(&self) -> RelayChainBlockNumber { unreachable!() 
+
+}
+
+	fn to_compressed(&self) -> Self::CompressedMessage { unreachable!() 
+
+}
 }
 
 pub type InboundDownwardMessages =
@@ -268,18 +268,18 @@ impl AbridgedInboundDownwardMessages {
 impl InboundMessage for (ParaId, InboundHrmpMessage) {
 	type CompressedMessage = (ParaId, HashedMessage);
 
-	fn data(&self) -> &[u8] {
-		&self.1.data
-	}
+	fn data(&self) -> &[u8] { unreachable!() 
 
-	fn sent_at(&self) -> RelayChainBlockNumber {
-		self.1.sent_at
-	}
+}
 
-	fn to_compressed(&self) -> Self::CompressedMessage {
-		let (sender, message) = self;
-		(*sender, message.into())
-	}
+	fn sent_at(&self) -> RelayChainBlockNumber { unreachable!() 
+
+}
+
+	fn to_compressed(&self) -> Self::CompressedMessage { unreachable!() 
+
+
+}
 }
 
 pub type InboundHrmpMessages = InboundMessagesCollection<(ParaId, InboundHrmpMessage)>;
@@ -291,20 +291,20 @@ impl InboundHrmpMessages {
 	// list of tuples `(sender, message)` first ordered by `sent_at` (the relay chain block
 	// number in which the message hit the relay-chain) and second ordered by para id
 	// ascending.
-	pub fn from_map(messages_map: BTreeMap<ParaId, Vec<InboundHrmpMessage>>) -> Self {
-		let mut messages = messages_map
-			.into_iter()
-			.flat_map(|(sender, channel_contents)| {
-				channel_contents.into_iter().map(move |message| (sender, message))
-			})
-			.collect::<Vec<_>>();
-		messages.sort_by(|(sender_a, msg_a), (sender_b, msg_b)| {
-			// first sort by sent-at and then by the para id
-			(msg_a.sent_at, sender_a).cmp(&(msg_b.sent_at, sender_b))
-		});
+	pub fn from_map(messages_map: BTreeMap<ParaId, Vec<InboundHrmpMessage>>) -> Self { unreachable!() 
 
-		Self { messages }
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type AbridgedInboundHrmpMessages =
@@ -346,25 +346,25 @@ impl InboundMessagesData {
 	pub fn new(
 		dmq_msgs: AbridgedInboundDownwardMessages,
 		hrmp_msgs: AbridgedInboundHrmpMessages,
-	) -> Self {
-		Self { downward_messages: dmq_msgs, horizontal_messages: hrmp_msgs }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// Deconstructs a `ParachainInherentData` instance.
 pub fn deconstruct_parachain_inherent_data(
 	data: ParachainInherentData,
-) -> (BasicParachainInherentData, InboundDownwardMessages, InboundHrmpMessages) {
-	(
-		BasicParachainInherentData {
-			validation_data: data.validation_data,
-			relay_chain_state: data.relay_chain_state,
-			relay_parent_descendants: data.relay_parent_descendants,
-			collator_peer_id: data.collator_peer_id,
-		},
-		InboundDownwardMessages::new(data.downward_messages),
-		InboundHrmpMessages::from_map(data.horizontal_messages),
-	)
+) -> (BasicParachainInherentData, InboundDownwardMessages, InboundHrmpMessages) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -240,9 +240,9 @@ pub mod pallet {
 		/// Get the accumulation account derived from the pallet ID.
 		///
 		/// This account accumulates funds locally before they are forwarded to the destination.
-		pub fn accumulation_account() -> T::AccountId {
-			T::PalletId::get().into_account_truncating()
-		}
+		pub fn accumulation_account() -> T::AccountId { unreachable!() 
+
+}
 	}
 }
 
@@ -286,24 +286,24 @@ where
 	AccumulatedPercent: Get<Percent>,
 	OtherHandler: OnUnbalanced<CreditOf<T>>,
 {
-	fn on_unbalanceds(mut fees_then_tips: impl Iterator<Item = CreditOf<T>>) {
-		if let Some(fees) = fees_then_tips.next() {
-			let accumulated_percent = AccumulatedPercent::get();
-			let other_percent = Percent::one().saturating_sub(accumulated_percent);
-			let mut split = fees.ration(
-				accumulated_percent.deconstruct() as u32,
-				other_percent.deconstruct() as u32,
-			);
-			if let Some(tips) = fees_then_tips.next() {
-				// Tips go 100% to other handler.
-				tips.merge_into(&mut split.1);
-			}
-			if !accumulated_percent.is_zero() {
-				<Pallet<T> as OnUnbalanced<_>>::on_unbalanced(split.0);
-			}
-			OtherHandler::on_unbalanced(split.1);
-		}
-	}
+	fn on_unbalanceds(mut fees_then_tips: impl Iterator<Item = CreditOf<T>>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of `OnUnbalanced` for the `fungible::Balanced` trait.
@@ -315,25 +315,25 @@ where
 /// For pallets still using the legacy `Currency` trait (e.g. `pallet_identity`), use
 /// [`LegacyAdapter`] instead.
 impl<T: Config> OnUnbalanced<CreditOf<T>> for Pallet<T> {
-	fn on_nonzero_unbalanced(amount: CreditOf<T>) {
-		let accumulation_account = Self::accumulation_account();
-		let numeric_amount = amount.peek();
+	fn on_nonzero_unbalanced(amount: CreditOf<T>) { unreachable!() 
 
-		// Resolve should never fail because:
-		// - can_deposit on destination succeeds assuming accumulation account is pre-funded with ED
-		// - amount is guaranteed non-zero by the trait method signature
-		// The only failure would be overflow on destination or unfunded account.
-		let _ = T::Currency::resolve(&accumulation_account, amount).inspect_err(|_| {
-			frame_support::defensive!(
-				"🚨 Failed to deposit to accumulation account - funds burned, it should never happen!"
-			);
-		});
 
-		log::debug!(
-			target: LOG_TARGET,
-			"💸 Deposited {numeric_amount:?} to accumulation account"
-		);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Type alias for legacy `NegativeImbalance` from the `Currency` trait.
@@ -358,25 +358,25 @@ impl<T: Config, C> OnUnbalanced<LegacyNegativeImbalance<T::AccountId, C>> for Le
 where
 	C: Currency<T::AccountId>,
 {
-	fn on_nonzero_unbalanced(amount: LegacyNegativeImbalance<T::AccountId, C>) {
-		let accumulation_account = Pallet::<T>::accumulation_account();
-		let numeric_amount = amount.peek();
-		// NOTE: `resolve_creating` is "infallible" because it returns `()`, but it silently burns
-		// the imbalance if it is less than ED and the destination is empty. We guard against this
-		// by making misconfigured runtimes clearly visible. See crate-level docs for the
-		// pre-funding requirement.
-		if C::total_balance(&accumulation_account).saturating_add(numeric_amount) <
-			C::minimum_balance()
-		{
-			frame_support::defensive!(
-				"🚨 LegacyAdapter: deposit to accumulation account will be silently burned — \
-				 ensure the accumulation account is pre-funded with at least ED!"
-			);
-		}
-		C::resolve_creating(&accumulation_account, amount);
-		log::debug!(
-			target: LOG_TARGET,
-			"💸 Deposited (legacy) {numeric_amount:?} to accumulation account"
-		);
-	}
+	fn on_nonzero_unbalanced(amount: LegacyNegativeImbalance<T::AccountId, C>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

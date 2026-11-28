@@ -27,11 +27,11 @@ use sp_application_crypto::RuntimeAppPublic;
 const SESSION_INDEX: SessionIndex = 1;
 const VALIDATOR_NUM: usize = 800;
 const CAUSES_NUM: usize = 100;
-fn validation_code() -> ValidationCode {
-	ValidationCode(vec![1, 2, 3, 4, 5, 6, 7, 8, 9])
+fn validation_code() -> ValidationCode { unreachable!() 
+
 }
-fn old_validation_code() -> ValidationCode {
-	ValidationCode(vec![9, 8, 7, 6, 5, 4, 3, 2, 1])
+fn old_validation_code() -> ValidationCode { unreachable!() 
+
 }
 
 /// Prepares the PVF check statement and the validator signature to pass into
@@ -42,18 +42,18 @@ fn old_validation_code() -> ValidationCode {
 pub fn prepare_inclusion_bench<T>() -> (PvfCheckStatement, ValidatorSignature)
 where
 	T: Config + shared::Config,
-{
-	initialize::<T>();
-	// we do not plan to trigger finalization, thus the cause is inconsequential.
-	initialize_pvf_active_vote::<T>(VoteCause::Onboarding, CAUSES_NUM);
+{ unreachable!() 
 
-	// `unwrap` cannot panic here since the `initialize` function should initialize validators count
-	// to be more than 0.
-	//
-	// VoteDirection doesn't matter here as well.
-	let stmt_n_sig = generate_statements::<T>(VoteOutcome::Accept).next().unwrap();
 
-	stmt_n_sig
+
+
+
+
+
+
+
+
+
 }
 
 /// Prepares conditions for benchmarking of the finalization part of `include_pvf_check_statement`.
@@ -68,23 +68,23 @@ pub fn prepare_finalization_bench<T>(
 ) -> (PvfCheckStatement, ValidatorSignature)
 where
 	T: Config + shared::Config,
-{
-	initialize::<T>();
-	initialize_pvf_active_vote::<T>(cause, CAUSES_NUM);
+{ unreachable!() 
 
-	let mut stmts = generate_statements::<T>(outcome).collect::<Vec<_>>();
-	// this should be ensured by the `initialize` function.
-	assert!(stmts.len() > 2);
 
-	// stash the last statement to be used in the benchmarking phase.
-	let stmt_n_sig = stmts.pop().unwrap();
 
-	for (stmt, sig) in stmts {
-		let r = Pallet::<T>::include_pvf_check_statement(RawOrigin::None.into(), stmt, sig);
-		assert!(r.is_ok());
-	}
 
-	stmt_n_sig
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Prepares storage for invoking `add_trusted_validation_code` with several paras initializing to
@@ -92,22 +92,22 @@ where
 pub fn prepare_bypassing_bench<T>(validation_code: ValidationCode)
 where
 	T: Config + shared::Config,
-{
-	// Suppose a sensible number of paras initialize to the same code.
-	const PARAS_NUM: usize = 10;
+{ unreachable!() 
 
-	initialize::<T>();
-	for i in 0..PARAS_NUM {
-		let id = ParaId::from(i as u32);
-		assert_ok!(Pallet::<T>::schedule_para_initialize(
-			id,
-			ParaGenesisArgs {
-				para_kind: ParaKind::Parachain,
-				genesis_head: HeadData(vec![1, 2, 3, 4]),
-				validation_code: validation_code.clone(),
-			},
-		));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// What caused the PVF pre-checking vote?
@@ -127,19 +127,19 @@ pub enum VoteOutcome {
 fn initialize<T>()
 where
 	T: Config + shared::Config,
-{
-	// 0. generate a list of validators
-	let validators = (0..VALIDATOR_NUM)
-		.map(|_| <ValidatorId as RuntimeAppPublic>::generate_pair(None))
-		.collect::<Vec<_>>();
+{ unreachable!() 
 
-	// 1. Make sure PVF pre-checking is enabled in the config.
-	let config = configuration::ActiveConfig::<T>::get();
-	configuration::Pallet::<T>::force_set_active_config(config.clone());
 
-	// 2. initialize a new session with deterministic validator set.
-	ParasShared::<T>::set_active_validators_ascending(validators.clone());
-	ParasShared::<T>::set_session_index(SESSION_INDEX);
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Creates a new PVF pre-checking active vote.
@@ -149,50 +149,50 @@ where
 fn initialize_pvf_active_vote<T>(vote_cause: VoteCause, causes_num: usize)
 where
 	T: Config + shared::Config,
-{
-	for i in 0..causes_num {
-		let id = ParaId::from(i as u32);
+{ unreachable!() 
 
-		if vote_cause == VoteCause::Upgrade {
-			// we do care about validation code being actually different, since there is a check
-			// that prevents upgrading to the same code.
-			let old_validation_code = old_validation_code();
-			let validation_code = validation_code();
 
-			let mut parachains = ParachainsCache::new();
-			Pallet::<T>::initialize_para_now(
-				&mut parachains,
-				id,
-				&ParaGenesisArgs {
-					para_kind: ParaKind::Parachain,
-					genesis_head: HeadData(vec![1, 2, 3, 4]),
-					validation_code: old_validation_code,
-				},
-			);
-			// don't care about performance here, but we do care about robustness. So dump the cache
-			// asap.
-			drop(parachains);
 
-			Pallet::<T>::schedule_code_upgrade(
-				id,
-				validation_code,
-				// relay_parent_number
-				1u32.into(),
-				&configuration::ActiveConfig::<T>::get(),
-				UpgradeStrategy::SetGoAheadSignal,
-			);
-		} else {
-			let r = Pallet::<T>::schedule_para_initialize(
-				id,
-				ParaGenesisArgs {
-					para_kind: ParaKind::Parachain,
-					genesis_head: HeadData(vec![1, 2, 3, 4]),
-					validation_code: validation_code(),
-				},
-			);
-			assert!(r.is_ok());
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generates a list of votes combined with signatures for the active validator set. The number of

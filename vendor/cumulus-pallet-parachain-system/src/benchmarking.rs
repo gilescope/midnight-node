@@ -38,9 +38,9 @@ use frame_system::RawOrigin;
 use sp_core::ConstU32;
 use sp_runtime::traits::{BlakeTwo256, DispatchTransaction, Dispatchable};
 
-fn has_use_full_core_digest<T: Config>() -> bool {
-	let digest = frame_system::Pallet::<T>::digest();
-	CumulusDigestItem::contains_use_full_core(&digest)
+fn has_use_full_core_digest<T: Config>() -> bool { unreachable!() 
+
+
 }
 
 #[benchmarks(where
@@ -76,14 +76,14 @@ mod benchmarks {
 	}
 
 	/// Re-implements an easy version of the `MessageQueueChain` for testing purposes.
-	fn mqp_head(msgs: &Vec<InboundDownwardMessage>) -> RelayHash {
-		let mut head = Default::default();
-		for msg in msgs.iter() {
-			let msg_hash = BlakeTwo256::hash_of(&msg.msg);
-			head = BlakeTwo256::hash_of(&(head, msg.sent_at, msg_hash));
-		}
-		head
-	}
+	fn mqp_head(msgs: &Vec<InboundDownwardMessage>) -> RelayHash { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// The worst-case scenario for the block weight transaction extension.
 	///

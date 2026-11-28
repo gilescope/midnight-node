@@ -56,39 +56,39 @@ fn deserialize_timestamp<'de, D: Deserializer<'de>>(
 #[cfg(not(feature = "time"))]
 fn deserialize_timestamp<'de, D: Deserializer<'de>>(
     d: D
-) -> Result<Option<BollardDate>, D::Error> {
-    serde::Deserialize::deserialize(d)
+) -> Result<Option<BollardDate>, D::Error> { unreachable!() 
+
 }
 
 #[cfg(feature = "time")]
-fn serialize_timestamp<S: Serializer>(date: &Option<BollardDate>, s: S) -> Result<S::Ok, S::Error> {
-    match date {
-        Some(inner) => Ok(s.serialize_str(&inner.format(&time::format_description::well_known::Rfc3339)
-                                          .map_err(|e| serde::ser::Error::custom(format!("{:?}", e)))?)?),
-        None => Ok(s.serialize_str("")?)
-    }
+fn serialize_timestamp<S: Serializer>(date: &Option<BollardDate>, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(not(feature = "time"))]
-fn serialize_timestamp<S: Serializer>(date: &Option<BollardDate>, s: S) -> Result<S::Ok, S::Error> {
-    match date {
-        Some(inner) => s.serialize_some(inner),
-        None => s.serialize_none()
-    }
+fn serialize_timestamp<S: Serializer>(date: &Option<BollardDate>, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
 }
 
 #[cfg(feature = "buildkit")]
 fn deserialize_buildinfo_aux<'de, D: Deserializer<'de>>(
     d: D,
-) -> Result<crate::moby::buildkit::v1::StatusResponse, D::Error> {
-    let aux: String = serde::Deserialize::deserialize(d)?;
-    let raw = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, &aux)
-        .map_err(|e| serde::de::Error::custom(format!("{:?}", e)))?;
-    let buf = bytes::BytesMut::from(&raw[..]);
+) -> Result<crate::moby::buildkit::v1::StatusResponse, D::Error> { unreachable!() 
 
-    let res = crate::moby::buildkit::v1::StatusResponse::decode(buf)
-        .map_err(|e| serde::de::Error::custom(format!("{:?}", e)))?;
-    Ok(res)
+
+
+
+
+
+
+
 }
 
 pub fn serialize_hashmap_string_hashmap_empty<S: Serializer>(
@@ -271,48 +271,48 @@ pub enum BuildCacheTypeEnum {
 }
 
 impl ::std::fmt::Display for BuildCacheTypeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            BuildCacheTypeEnum::EMPTY => write!(f, ""),
-            BuildCacheTypeEnum::INTERNAL => write!(f, "{}", "internal"),
-            BuildCacheTypeEnum::FRONTEND => write!(f, "{}", "frontend"),
-            BuildCacheTypeEnum::SOURCE_LOCAL => write!(f, "{}", "source.local"),
-            BuildCacheTypeEnum::SOURCE_GIT_CHECKOUT => write!(f, "{}", "source.git.checkout"),
-            BuildCacheTypeEnum::EXEC_CACHEMOUNT => write!(f, "{}", "exec.cachemount"),
-            BuildCacheTypeEnum::REGULAR => write!(f, "{}", "regular"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for BuildCacheTypeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(BuildCacheTypeEnum::EMPTY),
-            "internal" => Ok(BuildCacheTypeEnum::INTERNAL),
-            "frontend" => Ok(BuildCacheTypeEnum::FRONTEND),
-            "source.local" => Ok(BuildCacheTypeEnum::SOURCE_LOCAL),
-            "source.git.checkout" => Ok(BuildCacheTypeEnum::SOURCE_GIT_CHECKOUT),
-            "exec.cachemount" => Ok(BuildCacheTypeEnum::EXEC_CACHEMOUNT),
-            "regular" => Ok(BuildCacheTypeEnum::REGULAR),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for BuildCacheTypeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            BuildCacheTypeEnum::EMPTY => "",
-            BuildCacheTypeEnum::INTERNAL => "internal",
-            BuildCacheTypeEnum::FRONTEND => "frontend",
-            BuildCacheTypeEnum::SOURCE_LOCAL => "source.local",
-            BuildCacheTypeEnum::SOURCE_GIT_CHECKOUT => "source.git.checkout",
-            BuildCacheTypeEnum::EXEC_CACHEMOUNT => "exec.cachemount",
-            BuildCacheTypeEnum::REGULAR => "regular",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// represents system data usage for build cache resources. 
@@ -426,19 +426,19 @@ pub enum ChangeType {
 }
 
 impl ::std::fmt::Display for ChangeType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ChangeType::_0 => write!(f, "{}", 0),
-            ChangeType::_1 => write!(f, "{}", 1),
-            ChangeType::_2 => write!(f, "{}", 2),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::default::Default for ChangeType {
-    fn default() -> Self { 
-        ChangeType::_0
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// ClusterInfo represents information about the swarm as is returned by the \"/info\" endpoint. Join-tokens are not included. 
@@ -608,42 +608,42 @@ pub enum ClusterVolumePublishStatusStateEnum {
 }
 
 impl ::std::fmt::Display for ClusterVolumePublishStatusStateEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ClusterVolumePublishStatusStateEnum::EMPTY => write!(f, ""),
-            ClusterVolumePublishStatusStateEnum::PENDING_PUBLISH => write!(f, "{}", "pending-publish"),
-            ClusterVolumePublishStatusStateEnum::PUBLISHED => write!(f, "{}", "published"),
-            ClusterVolumePublishStatusStateEnum::PENDING_NODE_UNPUBLISH => write!(f, "{}", "pending-node-unpublish"),
-            ClusterVolumePublishStatusStateEnum::PENDING_CONTROLLER_UNPUBLISH => write!(f, "{}", "pending-controller-unpublish"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ClusterVolumePublishStatusStateEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ClusterVolumePublishStatusStateEnum::EMPTY),
-            "pending-publish" => Ok(ClusterVolumePublishStatusStateEnum::PENDING_PUBLISH),
-            "published" => Ok(ClusterVolumePublishStatusStateEnum::PUBLISHED),
-            "pending-node-unpublish" => Ok(ClusterVolumePublishStatusStateEnum::PENDING_NODE_UNPUBLISH),
-            "pending-controller-unpublish" => Ok(ClusterVolumePublishStatusStateEnum::PENDING_CONTROLLER_UNPUBLISH),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ClusterVolumePublishStatusStateEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ClusterVolumePublishStatusStateEnum::EMPTY => "",
-            ClusterVolumePublishStatusStateEnum::PENDING_PUBLISH => "pending-publish",
-            ClusterVolumePublishStatusStateEnum::PUBLISHED => "published",
-            ClusterVolumePublishStatusStateEnum::PENDING_NODE_UNPUBLISH => "pending-node-unpublish",
-            ClusterVolumePublishStatusStateEnum::PENDING_CONTROLLER_UNPUBLISH => "pending-controller-unpublish",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Cluster-specific options used to create the volume. 
@@ -710,36 +710,36 @@ pub enum ClusterVolumeSpecAccessModeScopeEnum {
 }
 
 impl ::std::fmt::Display for ClusterVolumeSpecAccessModeScopeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ClusterVolumeSpecAccessModeScopeEnum::EMPTY => write!(f, ""),
-            ClusterVolumeSpecAccessModeScopeEnum::SINGLE => write!(f, "{}", "single"),
-            ClusterVolumeSpecAccessModeScopeEnum::MULTI => write!(f, "{}", "multi"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ClusterVolumeSpecAccessModeScopeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ClusterVolumeSpecAccessModeScopeEnum::EMPTY),
-            "single" => Ok(ClusterVolumeSpecAccessModeScopeEnum::SINGLE),
-            "multi" => Ok(ClusterVolumeSpecAccessModeScopeEnum::MULTI),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ClusterVolumeSpecAccessModeScopeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ClusterVolumeSpecAccessModeScopeEnum::EMPTY => "",
-            ClusterVolumeSpecAccessModeScopeEnum::SINGLE => "single",
-            ClusterVolumeSpecAccessModeScopeEnum::MULTI => "multi",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -758,42 +758,42 @@ pub enum ClusterVolumeSpecAccessModeSharingEnum {
 }
 
 impl ::std::fmt::Display for ClusterVolumeSpecAccessModeSharingEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ClusterVolumeSpecAccessModeSharingEnum::EMPTY => write!(f, ""),
-            ClusterVolumeSpecAccessModeSharingEnum::NONE => write!(f, "{}", "none"),
-            ClusterVolumeSpecAccessModeSharingEnum::READONLY => write!(f, "{}", "readonly"),
-            ClusterVolumeSpecAccessModeSharingEnum::ONEWRITER => write!(f, "{}", "onewriter"),
-            ClusterVolumeSpecAccessModeSharingEnum::ALL => write!(f, "{}", "all"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ClusterVolumeSpecAccessModeSharingEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ClusterVolumeSpecAccessModeSharingEnum::EMPTY),
-            "none" => Ok(ClusterVolumeSpecAccessModeSharingEnum::NONE),
-            "readonly" => Ok(ClusterVolumeSpecAccessModeSharingEnum::READONLY),
-            "onewriter" => Ok(ClusterVolumeSpecAccessModeSharingEnum::ONEWRITER),
-            "all" => Ok(ClusterVolumeSpecAccessModeSharingEnum::ALL),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ClusterVolumeSpecAccessModeSharingEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ClusterVolumeSpecAccessModeSharingEnum::EMPTY => "",
-            ClusterVolumeSpecAccessModeSharingEnum::NONE => "none",
-            ClusterVolumeSpecAccessModeSharingEnum::READONLY => "readonly",
-            ClusterVolumeSpecAccessModeSharingEnum::ONEWRITER => "onewriter",
-            ClusterVolumeSpecAccessModeSharingEnum::ALL => "all",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -810,39 +810,39 @@ pub enum ClusterVolumeSpecAccessModeAvailabilityEnum {
 }
 
 impl ::std::fmt::Display for ClusterVolumeSpecAccessModeAvailabilityEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ClusterVolumeSpecAccessModeAvailabilityEnum::EMPTY => write!(f, ""),
-            ClusterVolumeSpecAccessModeAvailabilityEnum::ACTIVE => write!(f, "{}", "active"),
-            ClusterVolumeSpecAccessModeAvailabilityEnum::PAUSE => write!(f, "{}", "pause"),
-            ClusterVolumeSpecAccessModeAvailabilityEnum::DRAIN => write!(f, "{}", "drain"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ClusterVolumeSpecAccessModeAvailabilityEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ClusterVolumeSpecAccessModeAvailabilityEnum::EMPTY),
-            "active" => Ok(ClusterVolumeSpecAccessModeAvailabilityEnum::ACTIVE),
-            "pause" => Ok(ClusterVolumeSpecAccessModeAvailabilityEnum::PAUSE),
-            "drain" => Ok(ClusterVolumeSpecAccessModeAvailabilityEnum::DRAIN),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ClusterVolumeSpecAccessModeAvailabilityEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ClusterVolumeSpecAccessModeAvailabilityEnum::EMPTY => "",
-            ClusterVolumeSpecAccessModeAvailabilityEnum::ACTIVE => "active",
-            ClusterVolumeSpecAccessModeAvailabilityEnum::PAUSE => "pause",
-            ClusterVolumeSpecAccessModeAvailabilityEnum::DRAIN => "drain",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Requirements for the accessible topology of the volume. These fields are optional. For an in-depth description of what these fields mean, see the CSI specification. 
@@ -1707,54 +1707,54 @@ pub enum ContainerStateStatusEnum {
 }
 
 impl ::std::fmt::Display for ContainerStateStatusEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ContainerStateStatusEnum::EMPTY => write!(f, ""),
-            ContainerStateStatusEnum::CREATED => write!(f, "{}", "created"),
-            ContainerStateStatusEnum::RUNNING => write!(f, "{}", "running"),
-            ContainerStateStatusEnum::PAUSED => write!(f, "{}", "paused"),
-            ContainerStateStatusEnum::RESTARTING => write!(f, "{}", "restarting"),
-            ContainerStateStatusEnum::REMOVING => write!(f, "{}", "removing"),
-            ContainerStateStatusEnum::EXITED => write!(f, "{}", "exited"),
-            ContainerStateStatusEnum::DEAD => write!(f, "{}", "dead"),
-            ContainerStateStatusEnum::STOPPING => write!(f, "{}", "stopping"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ContainerStateStatusEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ContainerStateStatusEnum::EMPTY),
-            "created" => Ok(ContainerStateStatusEnum::CREATED),
-            "running" => Ok(ContainerStateStatusEnum::RUNNING),
-            "paused" => Ok(ContainerStateStatusEnum::PAUSED),
-            "restarting" => Ok(ContainerStateStatusEnum::RESTARTING),
-            "removing" => Ok(ContainerStateStatusEnum::REMOVING),
-            "exited" => Ok(ContainerStateStatusEnum::EXITED),
-            "dead" => Ok(ContainerStateStatusEnum::DEAD),
-            "stopping" => Ok(ContainerStateStatusEnum::STOPPING),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ContainerStateStatusEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ContainerStateStatusEnum::EMPTY => "",
-            ContainerStateStatusEnum::CREATED => "created",
-            ContainerStateStatusEnum::RUNNING => "running",
-            ContainerStateStatusEnum::PAUSED => "paused",
-            ContainerStateStatusEnum::RESTARTING => "restarting",
-            ContainerStateStatusEnum::REMOVING => "removing",
-            ContainerStateStatusEnum::EXITED => "exited",
-            ContainerStateStatusEnum::DEAD => "dead",
-            ContainerStateStatusEnum::STOPPING => "stopping",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Statistics sample for a container. 
@@ -1979,54 +1979,54 @@ pub enum ContainerSummaryStateEnum {
 }
 
 impl ::std::fmt::Display for ContainerSummaryStateEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ContainerSummaryStateEnum::EMPTY => write!(f, ""),
-            ContainerSummaryStateEnum::CREATED => write!(f, "{}", "created"),
-            ContainerSummaryStateEnum::RUNNING => write!(f, "{}", "running"),
-            ContainerSummaryStateEnum::PAUSED => write!(f, "{}", "paused"),
-            ContainerSummaryStateEnum::RESTARTING => write!(f, "{}", "restarting"),
-            ContainerSummaryStateEnum::EXITED => write!(f, "{}", "exited"),
-            ContainerSummaryStateEnum::REMOVING => write!(f, "{}", "removing"),
-            ContainerSummaryStateEnum::DEAD => write!(f, "{}", "dead"),
-            ContainerSummaryStateEnum::STOPPING => write!(f, "{}", "stopping"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ContainerSummaryStateEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ContainerSummaryStateEnum::EMPTY),
-            "created" => Ok(ContainerSummaryStateEnum::CREATED),
-            "running" => Ok(ContainerSummaryStateEnum::RUNNING),
-            "paused" => Ok(ContainerSummaryStateEnum::PAUSED),
-            "restarting" => Ok(ContainerSummaryStateEnum::RESTARTING),
-            "exited" => Ok(ContainerSummaryStateEnum::EXITED),
-            "removing" => Ok(ContainerSummaryStateEnum::REMOVING),
-            "dead" => Ok(ContainerSummaryStateEnum::DEAD),
-            "stopping" => Ok(ContainerSummaryStateEnum::STOPPING),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ContainerSummaryStateEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ContainerSummaryStateEnum::EMPTY => "",
-            ContainerSummaryStateEnum::CREATED => "created",
-            ContainerSummaryStateEnum::RUNNING => "running",
-            ContainerSummaryStateEnum::PAUSED => "paused",
-            ContainerSummaryStateEnum::RESTARTING => "restarting",
-            ContainerSummaryStateEnum::EXITED => "exited",
-            ContainerSummaryStateEnum::REMOVING => "removing",
-            ContainerSummaryStateEnum::DEAD => "dead",
-            ContainerSummaryStateEnum::STOPPING => "stopping",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Summary of health status  Added in v1.52, before that version all container summary not include Health. After this attribute introduced, it includes containers with no health checks configured, or containers that are not running with none
@@ -2060,42 +2060,42 @@ pub enum ContainerSummaryHealthStatusEnum {
 }
 
 impl ::std::fmt::Display for ContainerSummaryHealthStatusEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ContainerSummaryHealthStatusEnum::EMPTY => write!(f, ""),
-            ContainerSummaryHealthStatusEnum::NONE => write!(f, "{}", "none"),
-            ContainerSummaryHealthStatusEnum::STARTING => write!(f, "{}", "starting"),
-            ContainerSummaryHealthStatusEnum::HEALTHY => write!(f, "{}", "healthy"),
-            ContainerSummaryHealthStatusEnum::UNHEALTHY => write!(f, "{}", "unhealthy"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ContainerSummaryHealthStatusEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ContainerSummaryHealthStatusEnum::EMPTY),
-            "none" => Ok(ContainerSummaryHealthStatusEnum::NONE),
-            "starting" => Ok(ContainerSummaryHealthStatusEnum::STARTING),
-            "healthy" => Ok(ContainerSummaryHealthStatusEnum::HEALTHY),
-            "unhealthy" => Ok(ContainerSummaryHealthStatusEnum::UNHEALTHY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ContainerSummaryHealthStatusEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ContainerSummaryHealthStatusEnum::EMPTY => "",
-            ContainerSummaryHealthStatusEnum::NONE => "none",
-            ContainerSummaryHealthStatusEnum::STARTING => "starting",
-            ContainerSummaryHealthStatusEnum::HEALTHY => "healthy",
-            ContainerSummaryHealthStatusEnum::UNHEALTHY => "unhealthy",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Summary of host-specific runtime information of the container. This is a reduced set of information in the container's \"HostConfig\" as available in the container \"inspect\" response.
@@ -2587,39 +2587,39 @@ pub enum EndpointPortConfigProtocolEnum {
 }
 
 impl ::std::fmt::Display for EndpointPortConfigProtocolEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            EndpointPortConfigProtocolEnum::EMPTY => write!(f, ""),
-            EndpointPortConfigProtocolEnum::TCP => write!(f, "{}", "tcp"),
-            EndpointPortConfigProtocolEnum::UDP => write!(f, "{}", "udp"),
-            EndpointPortConfigProtocolEnum::SCTP => write!(f, "{}", "sctp"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for EndpointPortConfigProtocolEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(EndpointPortConfigProtocolEnum::EMPTY),
-            "tcp" => Ok(EndpointPortConfigProtocolEnum::TCP),
-            "udp" => Ok(EndpointPortConfigProtocolEnum::UDP),
-            "sctp" => Ok(EndpointPortConfigProtocolEnum::SCTP),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for EndpointPortConfigProtocolEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            EndpointPortConfigProtocolEnum::EMPTY => "",
-            EndpointPortConfigProtocolEnum::TCP => "tcp",
-            EndpointPortConfigProtocolEnum::UDP => "udp",
-            EndpointPortConfigProtocolEnum::SCTP => "sctp",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -2634,36 +2634,36 @@ pub enum EndpointPortConfigPublishModeEnum {
 }
 
 impl ::std::fmt::Display for EndpointPortConfigPublishModeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            EndpointPortConfigPublishModeEnum::EMPTY => write!(f, ""),
-            EndpointPortConfigPublishModeEnum::INGRESS => write!(f, "{}", "ingress"),
-            EndpointPortConfigPublishModeEnum::HOST => write!(f, "{}", "host"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for EndpointPortConfigPublishModeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(EndpointPortConfigPublishModeEnum::EMPTY),
-            "ingress" => Ok(EndpointPortConfigPublishModeEnum::INGRESS),
-            "host" => Ok(EndpointPortConfigPublishModeEnum::HOST),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for EndpointPortConfigPublishModeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            EndpointPortConfigPublishModeEnum::EMPTY => "",
-            EndpointPortConfigPublishModeEnum::INGRESS => "ingress",
-            EndpointPortConfigPublishModeEnum::HOST => "host",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// contains network resources allocated and used for a container in a network. 
@@ -2795,36 +2795,36 @@ pub enum EndpointSpecModeEnum {
 }
 
 impl ::std::fmt::Display for EndpointSpecModeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            EndpointSpecModeEnum::EMPTY => write!(f, ""),
-            EndpointSpecModeEnum::VIP => write!(f, "{}", "vip"),
-            EndpointSpecModeEnum::DNSRR => write!(f, "{}", "dnsrr"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for EndpointSpecModeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(EndpointSpecModeEnum::EMPTY),
-            "vip" => Ok(EndpointSpecModeEnum::VIP),
-            "dnsrr" => Ok(EndpointSpecModeEnum::DNSRR),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for EndpointSpecModeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            EndpointSpecModeEnum::EMPTY => "",
-            EndpointSpecModeEnum::VIP => "vip",
-            EndpointSpecModeEnum::DNSRR => "dnsrr",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// EngineDescription provides information about an engine.
@@ -2956,63 +2956,63 @@ pub enum EventMessageTypeEnum {
 }
 
 impl ::std::fmt::Display for EventMessageTypeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            EventMessageTypeEnum::EMPTY => write!(f, ""),
-            EventMessageTypeEnum::BUILDER => write!(f, "{}", "builder"),
-            EventMessageTypeEnum::CONFIG => write!(f, "{}", "config"),
-            EventMessageTypeEnum::CONTAINER => write!(f, "{}", "container"),
-            EventMessageTypeEnum::DAEMON => write!(f, "{}", "daemon"),
-            EventMessageTypeEnum::IMAGE => write!(f, "{}", "image"),
-            EventMessageTypeEnum::NETWORK => write!(f, "{}", "network"),
-            EventMessageTypeEnum::NODE => write!(f, "{}", "node"),
-            EventMessageTypeEnum::PLUGIN => write!(f, "{}", "plugin"),
-            EventMessageTypeEnum::SECRET => write!(f, "{}", "secret"),
-            EventMessageTypeEnum::SERVICE => write!(f, "{}", "service"),
-            EventMessageTypeEnum::VOLUME => write!(f, "{}", "volume"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for EventMessageTypeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(EventMessageTypeEnum::EMPTY),
-            "builder" => Ok(EventMessageTypeEnum::BUILDER),
-            "config" => Ok(EventMessageTypeEnum::CONFIG),
-            "container" => Ok(EventMessageTypeEnum::CONTAINER),
-            "daemon" => Ok(EventMessageTypeEnum::DAEMON),
-            "image" => Ok(EventMessageTypeEnum::IMAGE),
-            "network" => Ok(EventMessageTypeEnum::NETWORK),
-            "node" => Ok(EventMessageTypeEnum::NODE),
-            "plugin" => Ok(EventMessageTypeEnum::PLUGIN),
-            "secret" => Ok(EventMessageTypeEnum::SECRET),
-            "service" => Ok(EventMessageTypeEnum::SERVICE),
-            "volume" => Ok(EventMessageTypeEnum::VOLUME),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for EventMessageTypeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            EventMessageTypeEnum::EMPTY => "",
-            EventMessageTypeEnum::BUILDER => "builder",
-            EventMessageTypeEnum::CONFIG => "config",
-            EventMessageTypeEnum::CONTAINER => "container",
-            EventMessageTypeEnum::DAEMON => "daemon",
-            EventMessageTypeEnum::IMAGE => "image",
-            EventMessageTypeEnum::NETWORK => "network",
-            EventMessageTypeEnum::NODE => "node",
-            EventMessageTypeEnum::PLUGIN => "plugin",
-            EventMessageTypeEnum::SECRET => "secret",
-            EventMessageTypeEnum::SERVICE => "service",
-            EventMessageTypeEnum::VOLUME => "volume",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -3027,36 +3027,36 @@ pub enum EventMessageScopeEnum {
 }
 
 impl ::std::fmt::Display for EventMessageScopeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            EventMessageScopeEnum::EMPTY => write!(f, ""),
-            EventMessageScopeEnum::LOCAL => write!(f, "{}", "local"),
-            EventMessageScopeEnum::SWARM => write!(f, "{}", "swarm"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for EventMessageScopeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(EventMessageScopeEnum::EMPTY),
-            "local" => Ok(EventMessageScopeEnum::LOCAL),
-            "swarm" => Ok(EventMessageScopeEnum::SWARM),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for EventMessageScopeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            EventMessageScopeEnum::EMPTY => "",
-            EventMessageScopeEnum::LOCAL => "local",
-            EventMessageScopeEnum::SWARM => "swarm",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3289,42 +3289,42 @@ pub enum HealthStatusEnum {
 }
 
 impl ::std::fmt::Display for HealthStatusEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            HealthStatusEnum::EMPTY => write!(f, ""),
-            HealthStatusEnum::NONE => write!(f, "{}", "none"),
-            HealthStatusEnum::STARTING => write!(f, "{}", "starting"),
-            HealthStatusEnum::HEALTHY => write!(f, "{}", "healthy"),
-            HealthStatusEnum::UNHEALTHY => write!(f, "{}", "unhealthy"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for HealthStatusEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(HealthStatusEnum::EMPTY),
-            "none" => Ok(HealthStatusEnum::NONE),
-            "starting" => Ok(HealthStatusEnum::STARTING),
-            "healthy" => Ok(HealthStatusEnum::HEALTHY),
-            "unhealthy" => Ok(HealthStatusEnum::UNHEALTHY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for HealthStatusEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            HealthStatusEnum::EMPTY => "",
-            HealthStatusEnum::NONE => "none",
-            HealthStatusEnum::STARTING => "starting",
-            HealthStatusEnum::HEALTHY => "healthy",
-            HealthStatusEnum::UNHEALTHY => "unhealthy",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A test to perform to check that the container is healthy. Healthcheck commands should be side-effect free. 
@@ -3756,36 +3756,36 @@ pub enum HostConfigCgroupnsModeEnum {
 }
 
 impl ::std::fmt::Display for HostConfigCgroupnsModeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            HostConfigCgroupnsModeEnum::EMPTY => write!(f, ""),
-            HostConfigCgroupnsModeEnum::PRIVATE => write!(f, "{}", "private"),
-            HostConfigCgroupnsModeEnum::HOST => write!(f, "{}", "host"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for HostConfigCgroupnsModeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(HostConfigCgroupnsModeEnum::EMPTY),
-            "private" => Ok(HostConfigCgroupnsModeEnum::PRIVATE),
-            "host" => Ok(HostConfigCgroupnsModeEnum::HOST),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for HostConfigCgroupnsModeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            HostConfigCgroupnsModeEnum::EMPTY => "",
-            HostConfigCgroupnsModeEnum::PRIVATE => "private",
-            HostConfigCgroupnsModeEnum::HOST => "host",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -3802,39 +3802,39 @@ pub enum HostConfigIsolationEnum {
 }
 
 impl ::std::fmt::Display for HostConfigIsolationEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            HostConfigIsolationEnum::DEFAULT => write!(f, "{}", "default"),
-            HostConfigIsolationEnum::PROCESS => write!(f, "{}", "process"),
-            HostConfigIsolationEnum::HYPERV => write!(f, "{}", "hyperv"),
-            HostConfigIsolationEnum::EMPTY => write!(f, "{}", ""),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for HostConfigIsolationEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "default" => Ok(HostConfigIsolationEnum::DEFAULT),
-            "process" => Ok(HostConfigIsolationEnum::PROCESS),
-            "hyperv" => Ok(HostConfigIsolationEnum::HYPERV),
-            "" => Ok(HostConfigIsolationEnum::EMPTY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for HostConfigIsolationEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            HostConfigIsolationEnum::DEFAULT => "default",
-            HostConfigIsolationEnum::PROCESS => "process",
-            HostConfigIsolationEnum::HYPERV => "hyperv",
-            HostConfigIsolationEnum::EMPTY => "",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The logging configuration for this container
@@ -4171,39 +4171,39 @@ pub enum ImageManifestSummaryKindEnum {
 }
 
 impl ::std::fmt::Display for ImageManifestSummaryKindEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ImageManifestSummaryKindEnum::EMPTY => write!(f, ""),
-            ImageManifestSummaryKindEnum::IMAGE => write!(f, "{}", "image"),
-            ImageManifestSummaryKindEnum::ATTESTATION => write!(f, "{}", "attestation"),
-            ImageManifestSummaryKindEnum::UNKNOWN => write!(f, "{}", "unknown"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ImageManifestSummaryKindEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ImageManifestSummaryKindEnum::EMPTY),
-            "image" => Ok(ImageManifestSummaryKindEnum::IMAGE),
-            "attestation" => Ok(ImageManifestSummaryKindEnum::ATTESTATION),
-            "unknown" => Ok(ImageManifestSummaryKindEnum::UNKNOWN),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ImageManifestSummaryKindEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ImageManifestSummaryKindEnum::EMPTY => "",
-            ImageManifestSummaryKindEnum::IMAGE => "image",
-            ImageManifestSummaryKindEnum::ATTESTATION => "attestation",
-            ImageManifestSummaryKindEnum::UNKNOWN => "unknown",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The image data for the attestation manifest. This field is only populated when Kind is \"attestation\". 
@@ -4474,27 +4474,27 @@ pub enum KnownSignerIdentity {
 }
 
 impl ::std::fmt::Display for KnownSignerIdentity {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            KnownSignerIdentity::DHI => write!(f, "{}", "DHI"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl ::std::str::FromStr for KnownSignerIdentity {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "DHI" => Ok(KnownSignerIdentity::DHI),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::default::Default for KnownSignerIdentity {
-    fn default() -> Self { 
-        KnownSignerIdentity::DHI
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// An object describing a limit on resources which can be requested by a task. 
@@ -4538,37 +4538,37 @@ pub enum LocalNodeState {
 }
 
 impl ::std::fmt::Display for LocalNodeState {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            LocalNodeState::EMPTY => write!(f, "{}", ""),
-            LocalNodeState::INACTIVE => write!(f, "{}", "inactive"),
-            LocalNodeState::PENDING => write!(f, "{}", "pending"),
-            LocalNodeState::ACTIVE => write!(f, "{}", "active"),
-            LocalNodeState::ERROR => write!(f, "{}", "error"),
-            LocalNodeState::LOCKED => write!(f, "{}", "locked"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for LocalNodeState {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "" => Ok(LocalNodeState::EMPTY),
-            "inactive" => Ok(LocalNodeState::INACTIVE),
-            "pending" => Ok(LocalNodeState::PENDING),
-            "active" => Ok(LocalNodeState::ACTIVE),
-            "error" => Ok(LocalNodeState::ERROR),
-            "locked" => Ok(LocalNodeState::LOCKED),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::default::Default for LocalNodeState {
-    fn default() -> Self { 
-        LocalNodeState::EMPTY
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// ManagerStatus represents the status of a manager.  It provides the current status of a node's manager component, if the node is a manager. 
@@ -4683,48 +4683,48 @@ pub enum MountBindOptionsPropagationEnum {
 }
 
 impl ::std::fmt::Display for MountBindOptionsPropagationEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            MountBindOptionsPropagationEnum::EMPTY => write!(f, ""),
-            MountBindOptionsPropagationEnum::PRIVATE => write!(f, "{}", "private"),
-            MountBindOptionsPropagationEnum::RPRIVATE => write!(f, "{}", "rprivate"),
-            MountBindOptionsPropagationEnum::SHARED => write!(f, "{}", "shared"),
-            MountBindOptionsPropagationEnum::RSHARED => write!(f, "{}", "rshared"),
-            MountBindOptionsPropagationEnum::SLAVE => write!(f, "{}", "slave"),
-            MountBindOptionsPropagationEnum::RSLAVE => write!(f, "{}", "rslave"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for MountBindOptionsPropagationEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(MountBindOptionsPropagationEnum::EMPTY),
-            "private" => Ok(MountBindOptionsPropagationEnum::PRIVATE),
-            "rprivate" => Ok(MountBindOptionsPropagationEnum::RPRIVATE),
-            "shared" => Ok(MountBindOptionsPropagationEnum::SHARED),
-            "rshared" => Ok(MountBindOptionsPropagationEnum::RSHARED),
-            "slave" => Ok(MountBindOptionsPropagationEnum::SLAVE),
-            "rslave" => Ok(MountBindOptionsPropagationEnum::RSLAVE),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for MountBindOptionsPropagationEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            MountBindOptionsPropagationEnum::EMPTY => "",
-            MountBindOptionsPropagationEnum::PRIVATE => "private",
-            MountBindOptionsPropagationEnum::RPRIVATE => "rprivate",
-            MountBindOptionsPropagationEnum::SHARED => "shared",
-            MountBindOptionsPropagationEnum::RSHARED => "rshared",
-            MountBindOptionsPropagationEnum::SLAVE => "slave",
-            MountBindOptionsPropagationEnum::RSLAVE => "rslave",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Optional configuration for the `image` type.
@@ -4827,37 +4827,37 @@ pub enum MountType {
 }
 
 impl ::std::fmt::Display for MountType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            MountType::BIND => write!(f, "{}", "bind"),
-            MountType::CLUSTER => write!(f, "{}", "cluster"),
-            MountType::IMAGE => write!(f, "{}", "image"),
-            MountType::NPIPE => write!(f, "{}", "npipe"),
-            MountType::TMPFS => write!(f, "{}", "tmpfs"),
-            MountType::VOLUME => write!(f, "{}", "volume"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for MountType {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "bind" => Ok(MountType::BIND),
-            "cluster" => Ok(MountType::CLUSTER),
-            "image" => Ok(MountType::IMAGE),
-            "npipe" => Ok(MountType::NPIPE),
-            "tmpfs" => Ok(MountType::TMPFS),
-            "volume" => Ok(MountType::VOLUME),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::default::Default for MountType {
-    fn default() -> Self { 
-        MountType::BIND
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Optional configuration for the `volume` type.
@@ -5490,36 +5490,36 @@ pub enum NodeSpecRoleEnum {
 }
 
 impl ::std::fmt::Display for NodeSpecRoleEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            NodeSpecRoleEnum::EMPTY => write!(f, ""),
-            NodeSpecRoleEnum::WORKER => write!(f, "{}", "worker"),
-            NodeSpecRoleEnum::MANAGER => write!(f, "{}", "manager"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for NodeSpecRoleEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(NodeSpecRoleEnum::EMPTY),
-            "worker" => Ok(NodeSpecRoleEnum::WORKER),
-            "manager" => Ok(NodeSpecRoleEnum::MANAGER),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for NodeSpecRoleEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            NodeSpecRoleEnum::EMPTY => "",
-            NodeSpecRoleEnum::WORKER => "worker",
-            NodeSpecRoleEnum::MANAGER => "manager",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -5536,39 +5536,39 @@ pub enum NodeSpecAvailabilityEnum {
 }
 
 impl ::std::fmt::Display for NodeSpecAvailabilityEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            NodeSpecAvailabilityEnum::EMPTY => write!(f, ""),
-            NodeSpecAvailabilityEnum::ACTIVE => write!(f, "{}", "active"),
-            NodeSpecAvailabilityEnum::PAUSE => write!(f, "{}", "pause"),
-            NodeSpecAvailabilityEnum::DRAIN => write!(f, "{}", "drain"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for NodeSpecAvailabilityEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(NodeSpecAvailabilityEnum::EMPTY),
-            "active" => Ok(NodeSpecAvailabilityEnum::ACTIVE),
-            "pause" => Ok(NodeSpecAvailabilityEnum::PAUSE),
-            "drain" => Ok(NodeSpecAvailabilityEnum::DRAIN),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for NodeSpecAvailabilityEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            NodeSpecAvailabilityEnum::EMPTY => "",
-            NodeSpecAvailabilityEnum::ACTIVE => "active",
-            NodeSpecAvailabilityEnum::PAUSE => "pause",
-            NodeSpecAvailabilityEnum::DRAIN => "drain",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// NodeState represents the state of a node.
@@ -5590,33 +5590,33 @@ pub enum NodeState {
 }
 
 impl ::std::fmt::Display for NodeState {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            NodeState::UNKNOWN => write!(f, "{}", "unknown"),
-            NodeState::DOWN => write!(f, "{}", "down"),
-            NodeState::READY => write!(f, "{}", "ready"),
-            NodeState::DISCONNECTED => write!(f, "{}", "disconnected"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for NodeState {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "unknown" => Ok(NodeState::UNKNOWN),
-            "down" => Ok(NodeState::DOWN),
-            "ready" => Ok(NodeState::READY),
-            "disconnected" => Ok(NodeState::DISCONNECTED),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl std::default::Default for NodeState {
-    fn default() -> Self { 
-        NodeState::UNKNOWN
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// NodeStatus represents the status of a node.  It provides the current status of the node, as seen by the manager. 
@@ -5902,33 +5902,33 @@ pub enum PluginConfigInterfaceProtocolSchemeEnum {
 }
 
 impl ::std::fmt::Display for PluginConfigInterfaceProtocolSchemeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            PluginConfigInterfaceProtocolSchemeEnum::EMPTY => write!(f, "{}", ""),
-            PluginConfigInterfaceProtocolSchemeEnum::MOBY_PLUGINS_HTTP_V1 => write!(f, "{}", "moby.plugins.http/v1"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for PluginConfigInterfaceProtocolSchemeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(PluginConfigInterfaceProtocolSchemeEnum::EMPTY),
-            "moby.plugins.http/v1" => Ok(PluginConfigInterfaceProtocolSchemeEnum::MOBY_PLUGINS_HTTP_V1),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for PluginConfigInterfaceProtocolSchemeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            PluginConfigInterfaceProtocolSchemeEnum::EMPTY => "",
-            PluginConfigInterfaceProtocolSchemeEnum::MOBY_PLUGINS_HTTP_V1 => "moby.plugins.http/v1",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6166,39 +6166,39 @@ pub enum PortSummaryTypeEnum {
 }
 
 impl ::std::fmt::Display for PortSummaryTypeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            PortSummaryTypeEnum::EMPTY => write!(f, ""),
-            PortSummaryTypeEnum::TCP => write!(f, "{}", "tcp"),
-            PortSummaryTypeEnum::UDP => write!(f, "{}", "udp"),
-            PortSummaryTypeEnum::SCTP => write!(f, "{}", "sctp"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for PortSummaryTypeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(PortSummaryTypeEnum::EMPTY),
-            "tcp" => Ok(PortSummaryTypeEnum::TCP),
-            "udp" => Ok(PortSummaryTypeEnum::UDP),
-            "sctp" => Ok(PortSummaryTypeEnum::SCTP),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for PortSummaryTypeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            PortSummaryTypeEnum::EMPTY => "",
-            PortSummaryTypeEnum::TCP => "tcp",
-            PortSummaryTypeEnum::UDP => "udp",
-            PortSummaryTypeEnum::SCTP => "sctp",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -6280,31 +6280,31 @@ pub enum Reachability {
 }
 
 impl ::std::fmt::Display for Reachability {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            Reachability::UNKNOWN => write!(f, "{}", "unknown"),
-            Reachability::UNREACHABLE => write!(f, "{}", "unreachable"),
-            Reachability::REACHABLE => write!(f, "{}", "reachable"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for Reachability {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "unknown" => Ok(Reachability::UNKNOWN),
-            "unreachable" => Ok(Reachability::UNREACHABLE),
-            "reachable" => Ok(Reachability::REACHABLE),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::default::Default for Reachability {
-    fn default() -> Self { 
-        Reachability::UNKNOWN
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// RegistryServiceConfig stores daemon registry services configuration. 
@@ -6560,42 +6560,42 @@ pub enum RestartPolicyNameEnum {
 }
 
 impl ::std::fmt::Display for RestartPolicyNameEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            RestartPolicyNameEnum::EMPTY => write!(f, "{}", ""),
-            RestartPolicyNameEnum::NO => write!(f, "{}", "no"),
-            RestartPolicyNameEnum::ALWAYS => write!(f, "{}", "always"),
-            RestartPolicyNameEnum::UNLESS_STOPPED => write!(f, "{}", "unless-stopped"),
-            RestartPolicyNameEnum::ON_FAILURE => write!(f, "{}", "on-failure"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for RestartPolicyNameEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(RestartPolicyNameEnum::EMPTY),
-            "no" => Ok(RestartPolicyNameEnum::NO),
-            "always" => Ok(RestartPolicyNameEnum::ALWAYS),
-            "unless-stopped" => Ok(RestartPolicyNameEnum::UNLESS_STOPPED),
-            "on-failure" => Ok(RestartPolicyNameEnum::ON_FAILURE),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for RestartPolicyNameEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            RestartPolicyNameEnum::EMPTY => "",
-            RestartPolicyNameEnum::NO => "no",
-            RestartPolicyNameEnum::ALWAYS => "always",
-            RestartPolicyNameEnum::UNLESS_STOPPED => "unless-stopped",
-            RestartPolicyNameEnum::ON_FAILURE => "on-failure",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Information about the storage used for the container's root filesystem. 
@@ -6987,36 +6987,36 @@ pub enum ServiceSpecRollbackConfigFailureActionEnum {
 }
 
 impl ::std::fmt::Display for ServiceSpecRollbackConfigFailureActionEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ServiceSpecRollbackConfigFailureActionEnum::EMPTY => write!(f, ""),
-            ServiceSpecRollbackConfigFailureActionEnum::CONTINUE => write!(f, "{}", "continue"),
-            ServiceSpecRollbackConfigFailureActionEnum::PAUSE => write!(f, "{}", "pause"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ServiceSpecRollbackConfigFailureActionEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ServiceSpecRollbackConfigFailureActionEnum::EMPTY),
-            "continue" => Ok(ServiceSpecRollbackConfigFailureActionEnum::CONTINUE),
-            "pause" => Ok(ServiceSpecRollbackConfigFailureActionEnum::PAUSE),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ServiceSpecRollbackConfigFailureActionEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ServiceSpecRollbackConfigFailureActionEnum::EMPTY => "",
-            ServiceSpecRollbackConfigFailureActionEnum::CONTINUE => "continue",
-            ServiceSpecRollbackConfigFailureActionEnum::PAUSE => "pause",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -7031,36 +7031,36 @@ pub enum ServiceSpecRollbackConfigOrderEnum {
 }
 
 impl ::std::fmt::Display for ServiceSpecRollbackConfigOrderEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ServiceSpecRollbackConfigOrderEnum::EMPTY => write!(f, ""),
-            ServiceSpecRollbackConfigOrderEnum::STOP_FIRST => write!(f, "{}", "stop-first"),
-            ServiceSpecRollbackConfigOrderEnum::START_FIRST => write!(f, "{}", "start-first"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ServiceSpecRollbackConfigOrderEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ServiceSpecRollbackConfigOrderEnum::EMPTY),
-            "stop-first" => Ok(ServiceSpecRollbackConfigOrderEnum::STOP_FIRST),
-            "start-first" => Ok(ServiceSpecRollbackConfigOrderEnum::START_FIRST),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ServiceSpecRollbackConfigOrderEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ServiceSpecRollbackConfigOrderEnum::EMPTY => "",
-            ServiceSpecRollbackConfigOrderEnum::STOP_FIRST => "stop-first",
-            ServiceSpecRollbackConfigOrderEnum::START_FIRST => "start-first",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Specification for the update strategy of the service.
@@ -7112,39 +7112,39 @@ pub enum ServiceSpecUpdateConfigFailureActionEnum {
 }
 
 impl ::std::fmt::Display for ServiceSpecUpdateConfigFailureActionEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ServiceSpecUpdateConfigFailureActionEnum::EMPTY => write!(f, ""),
-            ServiceSpecUpdateConfigFailureActionEnum::CONTINUE => write!(f, "{}", "continue"),
-            ServiceSpecUpdateConfigFailureActionEnum::PAUSE => write!(f, "{}", "pause"),
-            ServiceSpecUpdateConfigFailureActionEnum::ROLLBACK => write!(f, "{}", "rollback"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ServiceSpecUpdateConfigFailureActionEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ServiceSpecUpdateConfigFailureActionEnum::EMPTY),
-            "continue" => Ok(ServiceSpecUpdateConfigFailureActionEnum::CONTINUE),
-            "pause" => Ok(ServiceSpecUpdateConfigFailureActionEnum::PAUSE),
-            "rollback" => Ok(ServiceSpecUpdateConfigFailureActionEnum::ROLLBACK),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ServiceSpecUpdateConfigFailureActionEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ServiceSpecUpdateConfigFailureActionEnum::EMPTY => "",
-            ServiceSpecUpdateConfigFailureActionEnum::CONTINUE => "continue",
-            ServiceSpecUpdateConfigFailureActionEnum::PAUSE => "pause",
-            ServiceSpecUpdateConfigFailureActionEnum::ROLLBACK => "rollback",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -7159,36 +7159,36 @@ pub enum ServiceSpecUpdateConfigOrderEnum {
 }
 
 impl ::std::fmt::Display for ServiceSpecUpdateConfigOrderEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ServiceSpecUpdateConfigOrderEnum::EMPTY => write!(f, ""),
-            ServiceSpecUpdateConfigOrderEnum::STOP_FIRST => write!(f, "{}", "stop-first"),
-            ServiceSpecUpdateConfigOrderEnum::START_FIRST => write!(f, "{}", "start-first"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ServiceSpecUpdateConfigOrderEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ServiceSpecUpdateConfigOrderEnum::EMPTY),
-            "stop-first" => Ok(ServiceSpecUpdateConfigOrderEnum::STOP_FIRST),
-            "start-first" => Ok(ServiceSpecUpdateConfigOrderEnum::START_FIRST),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ServiceSpecUpdateConfigOrderEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ServiceSpecUpdateConfigOrderEnum::EMPTY => "",
-            ServiceSpecUpdateConfigOrderEnum::STOP_FIRST => "stop-first",
-            ServiceSpecUpdateConfigOrderEnum::START_FIRST => "start-first",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -7251,48 +7251,48 @@ pub enum ServiceUpdateStatusStateEnum {
 }
 
 impl ::std::fmt::Display for ServiceUpdateStatusStateEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            ServiceUpdateStatusStateEnum::EMPTY => write!(f, ""),
-            ServiceUpdateStatusStateEnum::UPDATING => write!(f, "{}", "updating"),
-            ServiceUpdateStatusStateEnum::PAUSED => write!(f, "{}", "paused"),
-            ServiceUpdateStatusStateEnum::COMPLETED => write!(f, "{}", "completed"),
-            ServiceUpdateStatusStateEnum::ROLLBACK_STARTED => write!(f, "{}", "rollback_started"),
-            ServiceUpdateStatusStateEnum::ROLLBACK_PAUSED => write!(f, "{}", "rollback_paused"),
-            ServiceUpdateStatusStateEnum::ROLLBACK_COMPLETED => write!(f, "{}", "rollback_completed"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for ServiceUpdateStatusStateEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(ServiceUpdateStatusStateEnum::EMPTY),
-            "updating" => Ok(ServiceUpdateStatusStateEnum::UPDATING),
-            "paused" => Ok(ServiceUpdateStatusStateEnum::PAUSED),
-            "completed" => Ok(ServiceUpdateStatusStateEnum::COMPLETED),
-            "rollback_started" => Ok(ServiceUpdateStatusStateEnum::ROLLBACK_STARTED),
-            "rollback_paused" => Ok(ServiceUpdateStatusStateEnum::ROLLBACK_PAUSED),
-            "rollback_completed" => Ok(ServiceUpdateStatusStateEnum::ROLLBACK_COMPLETED),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for ServiceUpdateStatusStateEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            ServiceUpdateStatusStateEnum::EMPTY => "",
-            ServiceUpdateStatusStateEnum::UPDATING => "updating",
-            ServiceUpdateStatusStateEnum::PAUSED => "paused",
-            ServiceUpdateStatusStateEnum::COMPLETED => "completed",
-            ServiceUpdateStatusStateEnum::ROLLBACK_STARTED => "rollback_started",
-            ServiceUpdateStatusStateEnum::ROLLBACK_PAUSED => "rollback_paused",
-            ServiceUpdateStatusStateEnum::ROLLBACK_COMPLETED => "rollback_completed",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// SignatureIdentity contains the properties of verified signatures for the image.
@@ -7377,29 +7377,29 @@ pub enum SignatureTimestampType {
 }
 
 impl ::std::fmt::Display for SignatureTimestampType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SignatureTimestampType::TLOG => write!(f, "{}", "Tlog"),
-            SignatureTimestampType::TIMESTAMPAUTHORITY => write!(f, "{}", "TimestampAuthority"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SignatureTimestampType {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "Tlog" => Ok(SignatureTimestampType::TLOG),
-            "TimestampAuthority" => Ok(SignatureTimestampType::TIMESTAMPAUTHORITY),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::default::Default for SignatureTimestampType {
-    fn default() -> Self { 
-        SignatureTimestampType::TLOG
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// SignatureType is the type of signature format.
@@ -7417,29 +7417,29 @@ pub enum SignatureType {
 }
 
 impl ::std::fmt::Display for SignatureType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SignatureType::BUNDLE_V0_3 => write!(f, "{}", "bundle-v0.3"),
-            SignatureType::SIMPLESIGNING_V1 => write!(f, "{}", "simplesigning-v1"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SignatureType {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "bundle-v0.3" => Ok(SignatureType::BUNDLE_V0_3),
-            "simplesigning-v1" => Ok(SignatureType::SIMPLESIGNING_V1),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl std::default::Default for SignatureType {
-    fn default() -> Self { 
-        SignatureType::BUNDLE_V0_3
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// SignerIdentity contains information about the signer certificate used to sign the image.
@@ -7842,33 +7842,33 @@ pub enum SwarmSpecCaConfigExternalCasProtocolEnum {
 }
 
 impl ::std::fmt::Display for SwarmSpecCaConfigExternalCasProtocolEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SwarmSpecCaConfigExternalCasProtocolEnum::EMPTY => write!(f, ""),
-            SwarmSpecCaConfigExternalCasProtocolEnum::CFSSL => write!(f, "{}", "cfssl"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SwarmSpecCaConfigExternalCasProtocolEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(SwarmSpecCaConfigExternalCasProtocolEnum::EMPTY),
-            "cfssl" => Ok(SwarmSpecCaConfigExternalCasProtocolEnum::CFSSL),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for SwarmSpecCaConfigExternalCasProtocolEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            SwarmSpecCaConfigExternalCasProtocolEnum::EMPTY => "",
-            SwarmSpecCaConfigExternalCasProtocolEnum::CFSSL => "cfssl",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+}
 }
 
 /// Dispatcher configuration.
@@ -8302,39 +8302,39 @@ pub enum SystemInfoCgroupDriverEnum {
 }
 
 impl ::std::fmt::Display for SystemInfoCgroupDriverEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SystemInfoCgroupDriverEnum::EMPTY => write!(f, ""),
-            SystemInfoCgroupDriverEnum::CGROUPFS => write!(f, "{}", "cgroupfs"),
-            SystemInfoCgroupDriverEnum::SYSTEMD => write!(f, "{}", "systemd"),
-            SystemInfoCgroupDriverEnum::NONE => write!(f, "{}", "none"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SystemInfoCgroupDriverEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(SystemInfoCgroupDriverEnum::EMPTY),
-            "cgroupfs" => Ok(SystemInfoCgroupDriverEnum::CGROUPFS),
-            "systemd" => Ok(SystemInfoCgroupDriverEnum::SYSTEMD),
-            "none" => Ok(SystemInfoCgroupDriverEnum::NONE),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for SystemInfoCgroupDriverEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            SystemInfoCgroupDriverEnum::EMPTY => "",
-            SystemInfoCgroupDriverEnum::CGROUPFS => "cgroupfs",
-            SystemInfoCgroupDriverEnum::SYSTEMD => "systemd",
-            SystemInfoCgroupDriverEnum::NONE => "none",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -8349,36 +8349,36 @@ pub enum SystemInfoCgroupVersionEnum {
 }
 
 impl ::std::fmt::Display for SystemInfoCgroupVersionEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SystemInfoCgroupVersionEnum::EMPTY => write!(f, ""),
-            SystemInfoCgroupVersionEnum::_1 => write!(f, "{}", "1"),
-            SystemInfoCgroupVersionEnum::_2 => write!(f, "{}", "2"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SystemInfoCgroupVersionEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(SystemInfoCgroupVersionEnum::EMPTY),
-            "1" => Ok(SystemInfoCgroupVersionEnum::_1),
-            "2" => Ok(SystemInfoCgroupVersionEnum::_2),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for SystemInfoCgroupVersionEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            SystemInfoCgroupVersionEnum::EMPTY => "",
-            SystemInfoCgroupVersionEnum::_1 => "1",
-            SystemInfoCgroupVersionEnum::_2 => "2",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[allow(non_camel_case_types)]
@@ -8395,39 +8395,39 @@ pub enum SystemInfoIsolationEnum {
 }
 
 impl ::std::fmt::Display for SystemInfoIsolationEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            SystemInfoIsolationEnum::DEFAULT => write!(f, "{}", "default"),
-            SystemInfoIsolationEnum::HYPERV => write!(f, "{}", "hyperv"),
-            SystemInfoIsolationEnum::PROCESS => write!(f, "{}", "process"),
-            SystemInfoIsolationEnum::EMPTY => write!(f, "{}", ""),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for SystemInfoIsolationEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "default" => Ok(SystemInfoIsolationEnum::DEFAULT),
-            "hyperv" => Ok(SystemInfoIsolationEnum::HYPERV),
-            "process" => Ok(SystemInfoIsolationEnum::PROCESS),
-            "" => Ok(SystemInfoIsolationEnum::EMPTY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for SystemInfoIsolationEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            SystemInfoIsolationEnum::DEFAULT => "default",
-            SystemInfoIsolationEnum::HYPERV => "hyperv",
-            SystemInfoIsolationEnum::PROCESS => "process",
-            SystemInfoIsolationEnum::EMPTY => "",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -8812,39 +8812,39 @@ pub enum TaskSpecContainerSpecIsolationEnum {
 }
 
 impl ::std::fmt::Display for TaskSpecContainerSpecIsolationEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            TaskSpecContainerSpecIsolationEnum::DEFAULT => write!(f, "{}", "default"),
-            TaskSpecContainerSpecIsolationEnum::PROCESS => write!(f, "{}", "process"),
-            TaskSpecContainerSpecIsolationEnum::HYPERV => write!(f, "{}", "hyperv"),
-            TaskSpecContainerSpecIsolationEnum::EMPTY => write!(f, "{}", ""),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for TaskSpecContainerSpecIsolationEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "default" => Ok(TaskSpecContainerSpecIsolationEnum::DEFAULT),
-            "process" => Ok(TaskSpecContainerSpecIsolationEnum::PROCESS),
-            "hyperv" => Ok(TaskSpecContainerSpecIsolationEnum::HYPERV),
-            "" => Ok(TaskSpecContainerSpecIsolationEnum::EMPTY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for TaskSpecContainerSpecIsolationEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            TaskSpecContainerSpecIsolationEnum::DEFAULT => "default",
-            TaskSpecContainerSpecIsolationEnum::PROCESS => "process",
-            TaskSpecContainerSpecIsolationEnum::HYPERV => "hyperv",
-            TaskSpecContainerSpecIsolationEnum::EMPTY => "",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -8987,36 +8987,36 @@ pub enum TaskSpecContainerSpecPrivilegesAppArmorModeEnum {
 }
 
 impl ::std::fmt::Display for TaskSpecContainerSpecPrivilegesAppArmorModeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::EMPTY => write!(f, ""),
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DEFAULT => write!(f, "{}", "default"),
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DISABLED => write!(f, "{}", "disabled"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for TaskSpecContainerSpecPrivilegesAppArmorModeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(TaskSpecContainerSpecPrivilegesAppArmorModeEnum::EMPTY),
-            "default" => Ok(TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DEFAULT),
-            "disabled" => Ok(TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DISABLED),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for TaskSpecContainerSpecPrivilegesAppArmorModeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::EMPTY => "",
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DEFAULT => "default",
-            TaskSpecContainerSpecPrivilegesAppArmorModeEnum::DISABLED => "disabled",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// CredentialSpec for managed service account (Windows only)
@@ -9097,39 +9097,39 @@ pub enum TaskSpecContainerSpecPrivilegesSeccompModeEnum {
 }
 
 impl ::std::fmt::Display for TaskSpecContainerSpecPrivilegesSeccompModeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::EMPTY => write!(f, ""),
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::DEFAULT => write!(f, "{}", "default"),
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::UNCONFINED => write!(f, "{}", "unconfined"),
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::CUSTOM => write!(f, "{}", "custom"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for TaskSpecContainerSpecPrivilegesSeccompModeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(TaskSpecContainerSpecPrivilegesSeccompModeEnum::EMPTY),
-            "default" => Ok(TaskSpecContainerSpecPrivilegesSeccompModeEnum::DEFAULT),
-            "unconfined" => Ok(TaskSpecContainerSpecPrivilegesSeccompModeEnum::UNCONFINED),
-            "custom" => Ok(TaskSpecContainerSpecPrivilegesSeccompModeEnum::CUSTOM),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for TaskSpecContainerSpecPrivilegesSeccompModeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::EMPTY => "",
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::DEFAULT => "default",
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::UNCONFINED => "unconfined",
-            TaskSpecContainerSpecPrivilegesSeccompModeEnum::CUSTOM => "custom",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -9302,39 +9302,39 @@ pub enum TaskSpecRestartPolicyConditionEnum {
 }
 
 impl ::std::fmt::Display for TaskSpecRestartPolicyConditionEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            TaskSpecRestartPolicyConditionEnum::EMPTY => write!(f, ""),
-            TaskSpecRestartPolicyConditionEnum::NONE => write!(f, "{}", "none"),
-            TaskSpecRestartPolicyConditionEnum::ON_FAILURE => write!(f, "{}", "on-failure"),
-            TaskSpecRestartPolicyConditionEnum::ANY => write!(f, "{}", "any"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for TaskSpecRestartPolicyConditionEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(TaskSpecRestartPolicyConditionEnum::EMPTY),
-            "none" => Ok(TaskSpecRestartPolicyConditionEnum::NONE),
-            "on-failure" => Ok(TaskSpecRestartPolicyConditionEnum::ON_FAILURE),
-            "any" => Ok(TaskSpecRestartPolicyConditionEnum::ANY),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for TaskSpecRestartPolicyConditionEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            TaskSpecRestartPolicyConditionEnum::EMPTY => "",
-            TaskSpecRestartPolicyConditionEnum::NONE => "none",
-            TaskSpecRestartPolicyConditionEnum::ON_FAILURE => "on-failure",
-            TaskSpecRestartPolicyConditionEnum::ANY => "any",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Enumeration of values.
@@ -9377,55 +9377,55 @@ pub enum TaskState {
 }
 
 impl ::std::fmt::Display for TaskState {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            TaskState::NEW => write!(f, "{}", "new"),
-            TaskState::ALLOCATED => write!(f, "{}", "allocated"),
-            TaskState::PENDING => write!(f, "{}", "pending"),
-            TaskState::ASSIGNED => write!(f, "{}", "assigned"),
-            TaskState::ACCEPTED => write!(f, "{}", "accepted"),
-            TaskState::PREPARING => write!(f, "{}", "preparing"),
-            TaskState::READY => write!(f, "{}", "ready"),
-            TaskState::STARTING => write!(f, "{}", "starting"),
-            TaskState::RUNNING => write!(f, "{}", "running"),
-            TaskState::COMPLETE => write!(f, "{}", "complete"),
-            TaskState::SHUTDOWN => write!(f, "{}", "shutdown"),
-            TaskState::FAILED => write!(f, "{}", "failed"),
-            TaskState::REJECTED => write!(f, "{}", "rejected"),
-            TaskState::REMOVE => write!(f, "{}", "remove"),
-            TaskState::ORPHANED => write!(f, "{}", "orphaned"),
-        }
-    }
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for TaskState {
     type Err = ();
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "new" => Ok(TaskState::NEW),
-            "allocated" => Ok(TaskState::ALLOCATED),
-            "pending" => Ok(TaskState::PENDING),
-            "assigned" => Ok(TaskState::ASSIGNED),
-            "accepted" => Ok(TaskState::ACCEPTED),
-            "preparing" => Ok(TaskState::PREPARING),
-            "ready" => Ok(TaskState::READY),
-            "starting" => Ok(TaskState::STARTING),
-            "running" => Ok(TaskState::RUNNING),
-            "complete" => Ok(TaskState::COMPLETE),
-            "shutdown" => Ok(TaskState::SHUTDOWN),
-            "failed" => Ok(TaskState::FAILED),
-            "rejected" => Ok(TaskState::REJECTED),
-            "remove" => Ok(TaskState::REMOVE),
-            "orphaned" => Ok(TaskState::ORPHANED),
-            _ => Err(()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::default::Default for TaskState {
-    fn default() -> Self { 
-        TaskState::NEW
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// represents the status of a task.
@@ -9582,36 +9582,36 @@ pub enum VolumeScopeEnum {
 }
 
 impl ::std::fmt::Display for VolumeScopeEnum {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
-        match *self { 
-            VolumeScopeEnum::EMPTY => write!(f, ""),
-            VolumeScopeEnum::LOCAL => write!(f, "{}", "local"),
-            VolumeScopeEnum::GLOBAL => write!(f, "{}", "global"),
+    fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result { unreachable!() 
 
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl ::std::str::FromStr for VolumeScopeEnum {
     type Err = String;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s { 
-            "" => Ok(VolumeScopeEnum::EMPTY),
-            "local" => Ok(VolumeScopeEnum::LOCAL),
-            "global" => Ok(VolumeScopeEnum::GLOBAL),
-            x => Err(format!("Invalid enum type: {}", x)),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ::std::convert::AsRef<str> for VolumeScopeEnum {
-    fn as_ref(&self) -> &str {
-        match self { 
-            VolumeScopeEnum::EMPTY => "",
-            VolumeScopeEnum::LOCAL => "local",
-            VolumeScopeEnum::GLOBAL => "global",
-        }
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Volume configuration

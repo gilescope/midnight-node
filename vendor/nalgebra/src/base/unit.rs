@@ -40,9 +40,9 @@ pub struct Unit<T> {
 }
 
 impl<T: fmt::Debug> fmt::Debug for Unit<T> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.value.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -56,9 +56,9 @@ impl<T: Serialize> Serialize for Unit<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -66,9 +66,9 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Unit<T> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        T::deserialize(deserializer).map(|x| Unit { value: x })
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, R, C, S> PartialEq for Unit<Matrix<T, R, C, S>>
@@ -79,9 +79,9 @@ where
     S: RawStorage<T, R, C>,
 {
     #[inline]
-    fn eq(&self, rhs: &Self) -> bool {
-        self.value.eq(&rhs.value)
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, R, C, S> Eq for Unit<Matrix<T, R, C, S>>
@@ -111,9 +111,9 @@ pub trait Normed {
 impl<T: Normed> Unit<T> {
     /// Normalize the given vector and return it wrapped on a `Unit` structure.
     #[inline]
-    pub fn new_normalize(value: T) -> Self {
-        Self::new_and_get(value).0
-    }
+    pub fn new_normalize(value: T) -> Self { unreachable!() 
+
+}
 
     /// Attempts to normalize the given vector and return it wrapped on a `Unit` structure.
     ///
@@ -122,17 +122,17 @@ impl<T: Normed> Unit<T> {
     pub fn try_new(value: T, min_norm: T::Norm) -> Option<Self>
     where
         T::Norm: RealField,
-    {
-        Self::try_new_and_get(value, min_norm).map(|res| res.0)
-    }
+    { unreachable!() 
+
+}
 
     /// Normalize the given vector and return it wrapped on a `Unit` structure and its norm.
     #[inline]
-    pub fn new_and_get(mut value: T) -> (Self, T::Norm) {
-        let n = value.norm();
-        value.unscale_mut(n.clone());
-        (Unit { value }, n)
-    }
+    pub fn new_and_get(mut value: T) -> (Self, T::Norm) { unreachable!() 
+
+
+
+}
 
     /// Normalize the given vector and return it wrapped on a `Unit` structure and its norm.
     ///
@@ -141,17 +141,17 @@ impl<T: Normed> Unit<T> {
     pub fn try_new_and_get(mut value: T, min_norm: T::Norm) -> Option<(Self, T::Norm)>
     where
         T::Norm: RealField,
-    {
-        let sq_norm = value.norm_squared();
+    { unreachable!() 
 
-        if sq_norm > min_norm.clone() * min_norm {
-            let n = sq_norm.simd_sqrt();
-            value.unscale_mut(n.clone());
-            Some((Unit { value }, n))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Normalizes this vector again. This is useful when repeated computations
     /// might cause a drift in the norm because of float inaccuracies.
@@ -159,22 +159,22 @@ impl<T: Normed> Unit<T> {
     /// Returns the norm before re-normalization. See `.renormalize_fast` for a faster alternative
     /// that may be slightly less accurate if `self` drifted significantly from having a unit length.
     #[inline]
-    pub fn renormalize(&mut self) -> T::Norm {
-        let n = self.norm();
-        self.value.unscale_mut(n.clone());
-        n
-    }
+    pub fn renormalize(&mut self) -> T::Norm { unreachable!() 
+
+
+
+}
 
     /// Normalizes this vector again using a first-order Taylor approximation.
     /// This is useful when repeated computations might cause a drift in the norm
     /// because of float inaccuracies.
     #[inline]
-    pub fn renormalize_fast(&mut self) {
-        let sq_norm = self.value.norm_squared();
-        let three: T::Norm = crate::convert(3.0);
-        let half: T::Norm = crate::convert(0.5);
-        self.value.scale_mut(half * (three - sq_norm));
-    }
+    pub fn renormalize_fast(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Data extraction and construction without normalization
@@ -187,9 +187,9 @@ impl<T> Unit<T> {
 
     /// Wraps the given reference, assuming it is already normalized.
     #[inline]
-    pub fn from_ref_unchecked(value: &T) -> &Self {
-        unsafe { &*(value as *const T as *const Self) }
-    }
+    pub fn from_ref_unchecked(value: &T) -> &Self { unreachable!() 
+
+}
 
     /// Retrieves the underlying value.
     #[inline]
@@ -201,24 +201,24 @@ impl<T> Unit<T> {
     /// Deprecated: use [`Unit::into_inner`] instead.
     #[deprecated(note = "use `.into_inner()` instead")]
     #[inline]
-    pub fn unwrap(self) -> T {
-        self.value
-    }
+    pub fn unwrap(self) -> T { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying value. This is `_unchecked` because modifying
     /// the underlying value in such a way that it no longer has unit length may lead to unexpected
     /// results.
     #[inline]
-    pub fn as_mut_unchecked(&mut self) -> &mut T {
-        &mut self.value
-    }
+    pub fn as_mut_unchecked(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<T> for Unit<T> {
     #[inline]
-    fn as_ref(&self) -> &T {
-        &self.value
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 /*
@@ -290,9 +290,9 @@ impl<T> Deref for Unit<T> {
     type Target = T;
 
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*(self as *const Self as *const T) }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 // NOTE: we can't use a generic implementation for `Unit<T>` because
@@ -306,12 +306,12 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 2]) -> Self {
-        Self::new_unchecked(OMatrix::from([
-            arr[0].clone().into_inner(),
-            arr[1].clone().into_inner(),
-        ]))
-    }
+    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 2]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Scalar + simba::simd::PrimitiveSimdValue, R: Dim, C: Dim>
@@ -322,14 +322,14 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 4]) -> Self {
-        Self::new_unchecked(OMatrix::from([
-            arr[0].clone().into_inner(),
-            arr[1].clone().into_inner(),
-            arr[2].clone().into_inner(),
-            arr[3].clone().into_inner(),
-        ]))
-    }
+    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 4]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + simba::simd::PrimitiveSimdValue, R: Dim, C: Dim>
@@ -340,18 +340,18 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 8]) -> Self {
-        Self::new_unchecked(OMatrix::from([
-            arr[0].clone().into_inner(),
-            arr[1].clone().into_inner(),
-            arr[2].clone().into_inner(),
-            arr[3].clone().into_inner(),
-            arr[4].clone().into_inner(),
-            arr[5].clone().into_inner(),
-            arr[6].clone().into_inner(),
-            arr[7].clone().into_inner(),
-        ]))
-    }
+    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + simba::simd::PrimitiveSimdValue, R: Dim, C: Dim>
@@ -362,24 +362,24 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 16]) -> Self {
-        Self::new_unchecked(OMatrix::from([
-            arr[0].clone().into_inner(),
-            arr[1].clone().into_inner(),
-            arr[2].clone().into_inner(),
-            arr[3].clone().into_inner(),
-            arr[4].clone().into_inner(),
-            arr[5].clone().into_inner(),
-            arr[6].clone().into_inner(),
-            arr[7].clone().into_inner(),
-            arr[8].clone().into_inner(),
-            arr[9].clone().into_inner(),
-            arr[10].clone().into_inner(),
-            arr[11].clone().into_inner(),
-            arr[12].clone().into_inner(),
-            arr[13].clone().into_inner(),
-            arr[14].clone().into_inner(),
-            arr[15].clone().into_inner(),
-        ]))
-    }
+    fn from(arr: [Unit<OMatrix<T::Element, R, C>>; 16]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

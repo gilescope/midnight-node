@@ -77,19 +77,19 @@ impl Ipv4Network {
     /// assert_eq!(ip_network.netmask(), 24);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn new_truncate(network_address: Ipv4Addr, netmask: u8) -> Result<Self, IpNetworkError> {
-        if netmask > Self::LENGTH {
-            return Err(IpNetworkError::NetmaskError(netmask));
-        }
+    pub fn new_truncate(network_address: Ipv4Addr, netmask: u8) -> Result<Self, IpNetworkError> { unreachable!() 
 
-        let network_address =
-            Ipv4Addr::from(u32::from(network_address) & helpers::bite_mask(netmask));
 
-        Ok(Self {
-            network_address,
-            netmask,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns network IP address (first address in range).
     ///
@@ -104,9 +104,9 @@ impl Ipv4Network {
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
     #[inline]
-    pub fn network_address(&self) -> Ipv4Addr {
-        self.network_address
-    }
+    pub fn network_address(&self) -> Ipv4Addr { unreachable!() 
+
+}
 
     /// Returns broadcast address of network (last address in range).
     ///
@@ -120,9 +120,9 @@ impl Ipv4Network {
     /// assert_eq!(ip_network.broadcast_address(), Ipv4Addr::new(192, 168, 1, 255));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn broadcast_address(&self) -> Ipv4Addr {
-        Ipv4Addr::from(u32::from(self.network_address) | !helpers::bite_mask(self.netmask))
-    }
+    pub fn broadcast_address(&self) -> Ipv4Addr { unreachable!() 
+
+}
 
     /// Returns network mask as integer.
     ///
@@ -137,9 +137,9 @@ impl Ipv4Network {
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
     #[inline]
-    pub fn netmask(&self) -> u8 {
-        self.netmask
-    }
+    pub fn netmask(&self) -> u8 { unreachable!() 
+
+}
 
     /// Returns network mask as IPv4 address.
     ///
@@ -153,9 +153,9 @@ impl Ipv4Network {
     /// assert_eq!(ip_network.full_netmask(), Ipv4Addr::new(255, 255, 255, 0));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn full_netmask(&self) -> Ipv4Addr {
-        Ipv4Addr::from(helpers::bite_mask(self.netmask))
-    }
+    pub fn full_netmask(&self) -> Ipv4Addr { unreachable!() 
+
+}
 
     /// Returns [`true`] if given [`IPv4Addr`] is inside this network.
     ///
@@ -213,13 +213,13 @@ impl Ipv4Network {
     /// assert_eq!(hosts.supernet(), Some(Ipv4Network::new(Ipv4Addr::new(192, 168, 0, 0), 23)?));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn supernet(&self) -> Option<Self> {
-        if self.netmask == 0 {
-            None
-        } else {
-            Some(Self::new_truncate(self.network_address, self.netmask - 1).unwrap())
-        }
-    }
+    pub fn supernet(&self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns iterator over networks with bigger netmask by one. If netmask is already 32,
     /// iterator is empty.
@@ -276,9 +276,9 @@ impl Ipv4Network {
     /// assert!(Ipv4Network::new(Ipv4Addr::new(0, 0, 0, 0), 0)?.is_default_route());
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn is_default_route(&self) -> bool {
-        self.netmask == 0
-    }
+    pub fn is_default_route(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns [`true`] for network in local identification range (0.0.0.0/8).
     ///
@@ -317,9 +317,9 @@ impl Ipv4Network {
     /// assert!(Ipv4Network::new(Ipv4Addr::new(0, 0, 0, 0), 32)?.is_unspecified());
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn is_unspecified(&self) -> bool {
-        self.netmask == Self::LENGTH && self.network_address.is_unspecified()
-    }
+    pub fn is_unspecified(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns [`true`] if this network is inside loopback address range (127.0.0.0/8).
     ///
@@ -470,9 +470,9 @@ impl Ipv4Network {
     /// assert!(Ipv4Network::new(Ipv4Addr::new(224, 168, 1, 0), 24)?.is_multicast());
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn is_multicast(&self) -> bool {
-        self.network_address.octets()[0] & 0xf0 == 224 && self.netmask >= 4
-    }
+    pub fn is_multicast(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns [`true`] if this whole network is inside benchmarking address range (198.18.0.0/15).
     ///
@@ -616,38 +616,38 @@ impl Ipv4Network {
     /// assert_eq!(Ipv4Network::new(Ipv4Addr::new(10, 254, 0, 0), 15)?, ranges[0]);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn summarize_address_range(first: Ipv4Addr, last: Ipv4Addr) -> Vec<Self> {
-        let mut first_int = u32::from(first);
-        let last_int = u32::from(last);
+    pub fn summarize_address_range(first: Ipv4Addr, last: Ipv4Addr) -> Vec<Self> { unreachable!() 
 
-        let mut vector = vec![];
 
-        while first_int <= last_int {
-            let bit_length_diff = if last_int - first_int == u32::MAX {
-                Self::LENGTH
-            } else {
-                helpers::bit_length(last_int - first_int + 1) - 1
-            };
 
-            let nbits = cmp::min(first_int.trailing_zeros() as u8, bit_length_diff);
 
-            vector.push(Self {
-                network_address: Ipv4Addr::from(first_int),
-                netmask: Self::LENGTH - nbits,
-            });
 
-            if nbits == Self::LENGTH {
-                break;
-            }
 
-            match first_int.checked_add(1 << nbits) {
-                Some(x) => first_int = x,
-                None => break,
-            }
-        }
 
-        vector
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of the collapsed Ipv4Networks.
     ///
@@ -669,40 +669,40 @@ impl Ipv4Network {
     /// assert_eq!(Ipv4Network::new(Ipv4Addr::new(192, 0, 2, 0), 24)?, collapsed[0]);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> {
-        let mut subnets = HashMap::new();
+    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
 
-        let mut to_merge = addresses.to_vec();
-        while let Some(net) = to_merge.pop() {
-            let supernet = net.supernet().unwrap_or(Ipv4Network::DEFAULT_ROUTE);
-            match subnets.entry(supernet) {
-                Entry::Vacant(vacant) => {
-                    vacant.insert(net);
-                }
-                Entry::Occupied(occupied) => {
-                    if *occupied.get() != net {
-                        occupied.remove();
-                        to_merge.push(supernet);
-                    }
-                }
-            }
-        }
 
-        let mut output: Vec<Ipv4Network> = vec![];
-        let mut values = subnets.values().collect::<Vec<_>>();
-        values.sort_unstable();
 
-        for net in values {
-            if let Some(last) = output.last() {
-                // Since they are sorted, last.network_address <= net.network_address is a given.
-                if last.broadcast_address() >= net.broadcast_address() {
-                    continue;
-                }
-            }
-            output.push(*net);
-        }
-        output
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts string in format X.X.X.X/Y (CIDR notation) to `Ipv4Network`, but truncating host bits.
     ///
@@ -717,17 +717,17 @@ impl Ipv4Network {
     /// assert_eq!(ip_network.netmask(), 24);
     /// # Ok::<(), ip_network::IpNetworkParseError>(())
     /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> {
-        let (ip, netmask) =
-            helpers::split_ip_netmask(s).ok_or(IpNetworkParseError::InvalidFormatError)?;
+    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
 
-        let network_address =
-            Ipv4Addr::from_str(ip).map_err(|_| IpNetworkParseError::AddrParseError)?;
-        let netmask =
-            u8::from_str(netmask).map_err(|_| IpNetworkParseError::InvalidNetmaskFormat)?;
 
-        Self::new_truncate(network_address, netmask).map_err(IpNetworkParseError::IpNetworkError)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Ipv4Network {
@@ -742,9 +742,9 @@ impl fmt::Display for Ipv4Network {
     /// assert_eq!(Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24)?.to_string(), "192.168.1.0/24");
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "{}/{}", self.network_address, self.netmask)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for Ipv4Network {
@@ -764,17 +764,17 @@ impl FromStr for Ipv4Network {
     /// assert_eq!(ip_network.netmask(), 24);
     /// # Ok::<(), ip_network::IpNetworkParseError>(())
     /// ```
-    fn from_str(s: &str) -> Result<Ipv4Network, IpNetworkParseError> {
-        let (ip, netmask) =
-            helpers::split_ip_netmask(s).ok_or(IpNetworkParseError::InvalidFormatError)?;
+    fn from_str(s: &str) -> Result<Ipv4Network, IpNetworkParseError> { unreachable!() 
 
-        let network_address =
-            Ipv4Addr::from_str(ip).map_err(|_| IpNetworkParseError::AddrParseError)?;
-        let netmask =
-            u8::from_str(netmask).map_err(|_| IpNetworkParseError::InvalidNetmaskFormat)?;
 
-        Self::new(network_address, netmask).map_err(IpNetworkParseError::IpNetworkError)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl From<Ipv4Addr> for Ipv4Network {
@@ -790,16 +790,16 @@ impl From<Ipv4Addr> for Ipv4Network {
 
 impl PartialEq for Ipv4Network {
     #[inline]
-    fn eq(&self, other: &Ipv4Network) -> bool {
-        self.netmask == other.netmask && self.network_address == other.network_address
-    }
+    fn eq(&self, other: &Ipv4Network) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for Ipv4Network {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.network_address.hash(state);
-        self.netmask.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl IntoIterator for Ipv4Network {
@@ -821,9 +821,9 @@ impl IntoIterator for Ipv4Network {
     /// assert_eq!(iter.last().unwrap(), Ipv4Addr::new(192, 168, 1, 255));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    fn into_iter(self) -> Self::IntoIter {
-        Self::IntoIter::new(self.network_address, self.broadcast_address())
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

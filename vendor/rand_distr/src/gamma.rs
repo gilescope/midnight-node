@@ -78,13 +78,13 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ShapeTooSmall => "shape is not positive in gamma distribution",
-            Error::ScaleTooSmall => "scale is not positive in gamma distribution",
-            Error::ScaleTooLarge => "scale is infinity in gamma distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -158,23 +158,23 @@ where
     /// Construct an object representing the `Gamma(shape, scale)`
     /// distribution.
     #[inline]
-    pub fn new(shape: F, scale: F) -> Result<Gamma<F>, Error> {
-        if !(shape > F::zero()) {
-            return Err(Error::ShapeTooSmall);
-        }
-        if !(scale > F::zero()) {
-            return Err(Error::ScaleTooSmall);
-        }
+    pub fn new(shape: F, scale: F) -> Result<Gamma<F>, Error> { unreachable!() 
 
-        let repr = if shape == F::one() {
-            One(Exp::new(F::one() / scale).map_err(|_| Error::ScaleTooLarge)?)
-        } else if shape < F::one() {
-            Small(GammaSmallShape::new_raw(shape, scale))
-        } else {
-            Large(GammaLargeShape::new_raw(shape, scale))
-        };
-        Ok(Gamma { repr })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> GammaSmallShape<F>
@@ -183,12 +183,12 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn new_raw(shape: F, scale: F) -> GammaSmallShape<F> {
-        GammaSmallShape {
-            inv_shape: F::one() / shape,
-            large_shape: GammaLargeShape::new_raw(shape + F::one(), scale),
-        }
-    }
+    fn new_raw(shape: F, scale: F) -> GammaSmallShape<F> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> GammaLargeShape<F>
@@ -197,14 +197,14 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn new_raw(shape: F, scale: F) -> GammaLargeShape<F> {
-        let d = shape - F::from(1. / 3.).unwrap();
-        GammaLargeShape {
-            scale,
-            c: F::one() / (F::from(9.).unwrap() * d).sqrt(),
-            d,
-        }
-    }
+    fn new_raw(shape: F, scale: F) -> GammaLargeShape<F> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Gamma<F>
@@ -214,13 +214,13 @@ where
     Exp1: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        match self.repr {
-            Small(ref g) => g.sample(rng),
-            One(ref g) => g.sample(rng),
-            Large(ref g) => g.sample(rng),
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+}
 }
 impl<F> Distribution<F> for GammaSmallShape<F>
 where
@@ -228,11 +228,11 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let u: F = rng.sample(Open01);
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
 
-        self.large_shape.sample(rng) * u.powf(self.inv_shape)
-    }
+
+
+}
 }
 impl<F> Distribution<F> for GammaLargeShape<F>
 where
@@ -240,27 +240,27 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        // Marsaglia & Tsang method, 2000
-        loop {
-            let x: F = rng.sample(StandardNormal);
-            let v_cbrt = F::one() + self.c * x;
-            if v_cbrt <= F::zero() {
-                // a^3 <= 0 iff a <= 0
-                continue;
-            }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
 
-            let v = v_cbrt * v_cbrt * v_cbrt;
-            let u: F = rng.sample(Open01);
 
-            let x_sqr = x * x;
-            if u < F::one() - F::from(0.0331).unwrap() * x_sqr * x_sqr
-                || u.ln() < F::from(0.5).unwrap() * x_sqr + self.d * (F::one() - v + v.ln())
-            {
-                return self.d * v * self.scale;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The chi-squared distribution `χ²(k)`, where `k` is the degrees of
@@ -301,13 +301,13 @@ pub enum ChiSquaredError {
 }
 
 impl fmt::Display for ChiSquaredError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            ChiSquaredError::DoFTooSmall => {
-                "degrees-of-freedom k is not positive in chi-squared distribution"
-            }
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -339,17 +339,17 @@ where
 {
     /// Create a new chi-squared distribution with degrees-of-freedom
     /// `k`.
-    pub fn new(k: F) -> Result<ChiSquared<F>, ChiSquaredError> {
-        let repr = if k == F::one() {
-            DoFExactlyOne
-        } else {
-            if !(F::from(0.5).unwrap() * k > F::zero()) {
-                return Err(ChiSquaredError::DoFTooSmall);
-            }
-            DoFAnythingElse(Gamma::new(F::from(0.5).unwrap() * k, F::from(2.0).unwrap()).unwrap())
-        };
-        Ok(ChiSquared { repr })
-    }
+    pub fn new(k: F) -> Result<ChiSquared<F>, ChiSquaredError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 impl<F> Distribution<F> for ChiSquared<F>
 where
@@ -358,16 +358,16 @@ where
     Exp1: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        match self.repr {
-            DoFExactlyOne => {
-                // k == 1 => N(0,1)^2
-                let norm: F = rng.sample(StandardNormal);
-                norm * norm
-            }
-            DoFAnythingElse(ref g) => g.sample(rng),
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The Fisher F distribution `F(m, n)`.
@@ -412,12 +412,12 @@ pub enum FisherFError {
 }
 
 impl fmt::Display for FisherFError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            FisherFError::MTooSmall => "m is not positive in Fisher F distribution",
-            FisherFError::NTooSmall => "n is not positive in Fisher F distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -432,21 +432,21 @@ where
     Open01: Distribution<F>,
 {
     /// Create a new `FisherF` distribution, with the given parameter.
-    pub fn new(m: F, n: F) -> Result<FisherF<F>, FisherFError> {
-        let zero = F::zero();
-        if !(m > zero) {
-            return Err(FisherFError::MTooSmall);
-        }
-        if !(n > zero) {
-            return Err(FisherFError::NTooSmall);
-        }
+    pub fn new(m: F, n: F) -> Result<FisherF<F>, FisherFError> { unreachable!() 
 
-        Ok(FisherF {
-            numer: ChiSquared::new(m).unwrap(),
-            denom: ChiSquared::new(n).unwrap(),
-            dof_ratio: n / m,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<F> Distribution<F> for FisherF<F>
 where
@@ -455,9 +455,9 @@ where
     Exp1: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        self.numer.sample(rng) / self.denom.sample(rng) * self.dof_ratio
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+}
 }
 
 /// The Student t distribution, `t(nu)`, where `nu` is the degrees of
@@ -494,12 +494,12 @@ where
 {
     /// Create a new Student t distribution with `n` degrees of
     /// freedom.
-    pub fn new(n: F) -> Result<StudentT<F>, ChiSquaredError> {
-        Ok(StudentT {
-            chi: ChiSquared::new(n)?,
-            dof: n,
-        })
-    }
+    pub fn new(n: F) -> Result<StudentT<F>, ChiSquaredError> { unreachable!() 
+
+
+
+
+}
 }
 impl<F> Distribution<F> for StudentT<F>
 where
@@ -508,10 +508,10 @@ where
     Exp1: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let norm: F = rng.sample(StandardNormal);
-        norm * (self.dof / self.chi.sample(rng)).sqrt()
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+}
 }
 
 /// The algorithm used for sampling the Beta distribution.
@@ -582,12 +582,12 @@ pub enum BetaError {
 }
 
 impl fmt::Display for BetaError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            BetaError::AlphaTooSmall => "alpha is not positive in beta distribution",
-            BetaError::BetaTooSmall => "beta is not positive in beta distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -601,56 +601,56 @@ where
 {
     /// Construct an object representing the `Beta(alpha, beta)`
     /// distribution.
-    pub fn new(alpha: F, beta: F) -> Result<Beta<F>, BetaError> {
-        if !(alpha > F::zero()) {
-            return Err(BetaError::AlphaTooSmall);
-        }
-        if !(beta > F::zero()) {
-            return Err(BetaError::BetaTooSmall);
-        }
-        // From now on, we use the notation from the reference,
-        // i.e. `alpha` and `beta` are renamed to `a0` and `b0`.
-        let (a0, b0) = (alpha, beta);
-        let (a, b, switched_params) = if a0 < b0 {
-            (a0, b0, false)
-        } else {
-            (b0, a0, true)
-        };
-        if a > F::one() {
-            // Algorithm BB
-            let alpha = a + b;
-            let beta = ((alpha - F::from(2.).unwrap())
-                        / (F::from(2.).unwrap()*a*b - alpha)).sqrt();
-            let gamma = a + F::one() / beta;
+    pub fn new(alpha: F, beta: F) -> Result<Beta<F>, BetaError> { unreachable!() 
 
-            Ok(Beta {
-                a, b, switched_params,
-                algorithm: BetaAlgorithm::BB(BB {
-                    alpha, beta, gamma,
-                })
-            })
-        } else {
-            // Algorithm BC
-            //
-            // Here `a` is the maximum instead of the minimum.
-            let (a, b, switched_params) = (b, a, !switched_params);
-            let alpha = a + b;
-            let beta = F::one() / b;
-            let delta = F::one() + a - b;
-            let kappa1 = delta
-                * (F::from(1. / 18. / 4.).unwrap() + F::from(3. / 18. / 4.).unwrap()*b)
-                / (a*beta - F::from(14. / 18.).unwrap());
-            let kappa2 = F::from(0.25).unwrap()
-                + (F::from(0.5).unwrap() + F::from(0.25).unwrap()/delta)*b;
 
-            Ok(Beta {
-                a, b, switched_params,
-                algorithm: BetaAlgorithm::BC(BC {
-                    alpha, beta, delta, kappa1, kappa2,
-                })
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Beta<F>
@@ -658,82 +658,82 @@ where
     F: Float,
     Open01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let mut w;
-        match self.algorithm {
-            BetaAlgorithm::BB(algo) => {
-                loop {
-                    // 1.
-                    let u1 = rng.sample(Open01);
-                    let u2 = rng.sample(Open01);
-                    let v = algo.beta * (u1 / (F::one() - u1)).ln();
-                    w = self.a * v.exp();
-                    let z = u1*u1 * u2;
-                    let r = algo.gamma * v - F::from(4.).unwrap().ln();
-                    let s = self.a + r - w;
-                    // 2.
-                    if s + F::one() + F::from(5.).unwrap().ln()
-                        >= F::from(5.).unwrap() * z {
-                        break;
-                    }
-                    // 3.
-                    let t = z.ln();
-                    if s >= t {
-                        break;
-                    }
-                    // 4.
-                    if !(r + algo.alpha * (algo.alpha / (self.b + w)).ln() < t) {
-                        break;
-                    }
-                }
-            },
-            BetaAlgorithm::BC(algo) => {
-                loop {
-                    let z;
-                    // 1.
-                    let u1 = rng.sample(Open01);
-                    let u2 = rng.sample(Open01);
-                    if u1 < F::from(0.5).unwrap() {
-                        // 2.
-                        let y = u1 * u2;
-                        z = u1 * y;
-                        if F::from(0.25).unwrap() * u2 + z - y >= algo.kappa1 {
-                            continue;
-                        }
-                    } else {
-                        // 3.
-                        z = u1 * u1 * u2;
-                        if z <= F::from(0.25).unwrap() {
-                            let v = algo.beta * (u1 / (F::one() - u1)).ln();
-                            w = self.a * v.exp();
-                            break;
-                        }
-                        // 4.
-                        if z >= algo.kappa2 {
-                            continue;
-                        }
-                    }
-                    // 5.
-                    let v = algo.beta * (u1 / (F::one() - u1)).ln();
-                    w = self.a * v.exp();
-                    if !(algo.alpha * ((algo.alpha / (self.b + w)).ln() + v)
-                         - F::from(4.).unwrap().ln() < z.ln()) {
-                        break;
-                    };
-                }
-            },
-        };
-        // 5. for BB, 6. for BC
-        if !self.switched_params {
-            if w == F::infinity() {
-                // Assuming `b` is finite, for large `w`:
-                return F::one();
-            }
-            w / (self.b + w)
-        } else {
-            self.b / (self.b + w)
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

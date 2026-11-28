@@ -119,24 +119,24 @@ impl Transform {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut iter = SubtagIterator::new(code_units);
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        let ext = iter.next().ok_or(ParseError::InvalidExtension)?;
-        if let ExtensionType::Transform = ExtensionType::try_from_byte_slice(ext)? {
-            return Self::try_from_iter(&mut iter);
-        }
 
-        Err(ParseError::InvalidExtension)
-    }
+
+
+
+
+
+
+}
 
     /// Returns `true` if there are no tfields and no tlang in the `TransformExtensionList`.
     ///
@@ -149,9 +149,9 @@ impl Transform {
     ///
     /// assert!(!loc.extensions.transform.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.lang.is_none() && self.fields.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the transform extension, effectively removing it from the locale.
     ///
@@ -164,10 +164,10 @@ impl Transform {
     /// loc.extensions.transform.clear();
     /// assert_eq!(loc, "en-US".parse().unwrap());
     /// ```
-    pub fn clear(&mut self) {
-        self.lang = None;
-        self.fields.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+}
 
     #[expect(clippy::type_complexity)]
     pub(crate) fn as_tuple(
@@ -180,9 +180,9 @@ impl Transform {
             &subtags::Variants,
         )>,
         &Fields,
-    ) {
-        (self.lang.as_ref().map(|l| l.as_tuple()), &self.fields)
-    }
+    ) { unreachable!() 
+
+}
 
     /// Returns an ordering suitable for use in [`BTreeSet`].
     ///
@@ -190,86 +190,86 @@ impl Transform {
     /// may or may not be stable across ICU4X releases.
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> {
-        let mut tlang = None;
-        let mut tfields = LiteMap::new();
+    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> { unreachable!() 
 
-        if let Some(subtag) = iter.peek() {
-            if subtags::Language::try_from_utf8(subtag).is_ok() {
-                tlang = Some(parse_language_identifier_from_iter(
-                    iter,
-                    ParserMode::Partial,
-                )?);
-            }
-        }
 
-        let mut current_tkey = None;
-        let mut current_tvalue = ShortBoxSlice::new();
-        let mut has_current_tvalue = false;
 
-        while let Some(subtag) = iter.peek() {
-            if let Some(tkey) = current_tkey {
-                if let Ok(val) = Value::parse_subtag(subtag) {
-                    has_current_tvalue = true;
-                    if let Some(val) = val {
-                        current_tvalue.push(val);
-                    }
-                } else {
-                    if !has_current_tvalue {
-                        return Err(ParseError::InvalidExtension);
-                    }
-                    tfields.try_insert(tkey, Value::from_short_slice_unchecked(current_tvalue));
-                    current_tkey = None;
-                    current_tvalue = ShortBoxSlice::new();
-                    has_current_tvalue = false;
-                    continue;
-                }
-            } else if let Ok(tkey) = Key::try_from_utf8(subtag) {
-                current_tkey = Some(tkey);
-            } else {
-                break;
-            }
 
-            iter.next();
-        }
 
-        if let Some(tkey) = current_tkey {
-            if !has_current_tvalue {
-                return Err(ParseError::InvalidExtension);
-            }
-            tfields.try_insert(tkey, Value::from_short_slice_unchecked(current_tvalue));
-        }
 
-        if tlang.is_none() && tfields.is_empty() {
-            Err(ParseError::InvalidExtension)
-        } else {
-            Ok(Self {
-                lang: tlang,
-                fields: tfields.into(),
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F, with_ext: bool) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        if self.is_empty() {
-            return Ok(());
-        }
-        if with_ext {
-            f(TRANSFORM_EXT_STR)?;
-        }
-        if let Some(lang) = &self.lang {
-            lang.for_each_subtag_str_lowercased(f)?;
-        }
-        self.fields.for_each_subtag_str(f)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -278,43 +278,43 @@ impl FromStr for Transform {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 writeable::impl_display_with_writeable!(Transform, #[cfg(feature = "alloc")]);
 
 impl writeable::Writeable for Transform {
-    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result {
-        if self.is_empty() {
-            return Ok(());
-        }
-        sink.write_char(TRANSFORM_EXT_CHAR)?;
-        if let Some(lang) = &self.lang {
-            sink.write_char('-')?;
-            lang.write_lowercased_to(sink)?;
-        }
-        if !self.fields.is_empty() {
-            sink.write_char('-')?;
-            writeable::Writeable::write_to(&self.fields, sink)?;
-        }
-        Ok(())
-    }
+    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result { unreachable!() 
 
-    fn writeable_length_hint(&self) -> writeable::LengthHint {
-        if self.is_empty() {
-            return writeable::LengthHint::exact(0);
-        }
-        let mut result = writeable::LengthHint::exact(1);
-        if let Some(lang) = &self.lang {
-            result += writeable::Writeable::writeable_length_hint(lang) + 1;
-        }
-        if !self.fields.is_empty() {
-            result += writeable::Writeable::writeable_length_hint(&self.fields) + 1;
-        }
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn writeable_length_hint(&self) -> writeable::LengthHint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

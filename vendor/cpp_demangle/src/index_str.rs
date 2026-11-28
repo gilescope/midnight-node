@@ -108,12 +108,12 @@ impl<'a> IndexStr<'a> {
     /// Take the given `start..end` range of the underlying string and return a
     /// new `IndexStr`.
     #[inline]
-    pub fn range(&self, idx: Range<usize>) -> IndexStr<'a> {
-        IndexStr {
-            idx: self.idx + idx.start,
-            string: &self.string[idx],
-        }
-    }
+    pub fn range(&self, idx: Range<usize>) -> IndexStr<'a> { unreachable!() 
+
+
+
+
+}
 
     /// Take the given `start..` range of the underlying string and return a new
     /// `IndexStr`.
@@ -144,15 +144,15 @@ impl<'a> AsRef<[u8]> for IndexStr<'a> {
 }
 
 impl<'a> From<&'a [u8]> for IndexStr<'a> {
-    fn from(s: &'a [u8]) -> IndexStr<'a> {
-        IndexStr::new(s)
-    }
+    fn from(s: &'a [u8]) -> IndexStr<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> Into<&'a [u8]> for IndexStr<'a> {
-    fn into(self) -> &'a [u8] {
-        self.string
-    }
+    fn into(self) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> PartialEq<&'a [u8]> for IndexStr<'b> {
@@ -162,12 +162,12 @@ impl<'a, 'b> PartialEq<&'a [u8]> for IndexStr<'b> {
 }
 
 impl<'a> fmt::Debug for IndexStr<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "IndexStr {{ idx: {}, string: \"{}\" }}",
-            self.idx,
-            String::from_utf8_lossy(self.as_ref())
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

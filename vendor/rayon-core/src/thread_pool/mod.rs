@@ -51,19 +51,19 @@ impl ThreadPool {
     #[deprecated(note = "Use `ThreadPoolBuilder::build`")]
     #[allow(deprecated)]
     /// Deprecated in favor of `ThreadPoolBuilder::build`.
-    pub fn new(configuration: crate::Configuration) -> Result<ThreadPool, Box<dyn Error>> {
-        Self::build(configuration.into_builder()).map_err(Box::from)
-    }
+    pub fn new(configuration: crate::Configuration) -> Result<ThreadPool, Box<dyn Error>> { unreachable!() 
+
+}
 
     pub(super) fn build<S>(
         builder: ThreadPoolBuilder<S>,
     ) -> Result<ThreadPool, ThreadPoolBuildError>
     where
         S: ThreadSpawn,
-    {
-        let registry = Registry::new(builder)?;
-        Ok(ThreadPool { registry })
-    }
+    { unreachable!() 
+
+
+}
 
     /// Executes `op` within the thread pool. Any attempts to use
     /// `join`, `scope`, or parallel iterators will then operate
@@ -138,9 +138,9 @@ impl ThreadPool {
     where
         OP: FnOnce() -> R + Send,
         R: Send,
-    {
-        self.registry.in_worker(|_, _| op())
-    }
+    { unreachable!() 
+
+}
 
     /// Executes `op` within every thread in the thread pool. Any attempts to use
     /// `join`, `scope`, or parallel iterators will then operate within that
@@ -188,10 +188,10 @@ impl ThreadPool {
     where
         OP: Fn(BroadcastContext<'_>) -> R + Sync,
         R: Send,
-    {
-        // We assert that `self.registry` has not terminated.
-        unsafe { broadcast::broadcast_in(op, &self.registry) }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns the (current) number of threads in the thread pool.
     ///
@@ -204,9 +204,9 @@ impl ThreadPool {
     ///
     /// [snt]: ThreadPoolBuilder::num_threads()
     #[inline]
-    pub fn current_num_threads(&self) -> usize {
-        self.registry.num_threads()
-    }
+    pub fn current_num_threads(&self) -> usize { unreachable!() 
+
+}
 
     /// If called from a Rayon worker thread in this thread pool,
     /// returns the index of that thread; if not called from a Rayon
@@ -229,10 +229,10 @@ impl ThreadPool {
     ///
     /// [snt]: ThreadPoolBuilder::num_threads()
     #[inline]
-    pub fn current_thread_index(&self) -> Option<usize> {
-        let curr = self.registry.current_thread()?;
-        Some(curr.index())
-    }
+    pub fn current_thread_index(&self) -> Option<usize> { unreachable!() 
+
+
+}
 
     /// Returns true if the current worker thread currently has "local
     /// tasks" pending. This can be useful as part of a heuristic for
@@ -256,10 +256,10 @@ impl ThreadPool {
     /// [work-stealing]: https://en.wikipedia.org/wiki/Work_stealing
     /// [deque]: https://en.wikipedia.org/wiki/Double-ended_queue
     #[inline]
-    pub fn current_thread_has_pending_tasks(&self) -> Option<bool> {
-        let curr = self.registry.current_thread()?;
-        Some(!curr.local_deque_is_empty())
-    }
+    pub fn current_thread_has_pending_tasks(&self) -> Option<bool> { unreachable!() 
+
+
+}
 
     /// Execute `oper_a` and `oper_b` in the thread pool and return
     /// the results. Equivalent to `self.install(|| join(oper_a,
@@ -270,9 +270,9 @@ impl ThreadPool {
         B: FnOnce() -> RB + Send,
         RA: Send,
         RB: Send,
-    {
-        self.install(|| join(oper_a, oper_b))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a scope that executes within this thread pool.
     /// Equivalent to `self.install(|| scope(...))`.
@@ -284,9 +284,9 @@ impl ThreadPool {
     where
         OP: FnOnce(&Scope<'scope>) -> R + Send,
         R: Send,
-    {
-        self.install(|| scope(op))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a scope that executes within this thread pool.
     /// Spawns from the same thread are prioritized in relative FIFO order.
@@ -299,9 +299,9 @@ impl ThreadPool {
     where
         OP: FnOnce(&ScopeFifo<'scope>) -> R + Send,
         R: Send,
-    {
-        self.install(|| scope_fifo(op))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a scope that spawns work into this thread pool.
     ///
@@ -311,9 +311,9 @@ impl ThreadPool {
     pub fn in_place_scope<'scope, OP, R>(&self, op: OP) -> R
     where
         OP: FnOnce(&Scope<'scope>) -> R,
-    {
-        do_in_place_scope(Some(&self.registry), op)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a scope that spawns work into this thread pool in FIFO order.
     ///
@@ -323,9 +323,9 @@ impl ThreadPool {
     pub fn in_place_scope_fifo<'scope, OP, R>(&self, op: OP) -> R
     where
         OP: FnOnce(&ScopeFifo<'scope>) -> R,
-    {
-        do_in_place_scope_fifo(Some(&self.registry), op)
-    }
+    { unreachable!() 
+
+}
 
     /// Spawns an asynchronous task in this thread pool. This task will
     /// run in the implicit, global scope, which means that it may outlast
@@ -338,10 +338,10 @@ impl ThreadPool {
     pub fn spawn<OP>(&self, op: OP)
     where
         OP: FnOnce() + Send + 'static,
-    {
-        // We assert that `self.registry` has not terminated.
-        unsafe { spawn::spawn_in(op, &self.registry) }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Spawns an asynchronous task in this thread pool. This task will
     /// run in the implicit, global scope, which means that it may outlast
@@ -354,10 +354,10 @@ impl ThreadPool {
     pub fn spawn_fifo<OP>(&self, op: OP)
     where
         OP: FnOnce() + Send + 'static,
-    {
-        // We assert that `self.registry` has not terminated.
-        unsafe { spawn::spawn_fifo_in(op, &self.registry) }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Spawns an asynchronous task on every thread in this thread pool. This task
     /// will run in the implicit, global scope, which means that it may outlast the
@@ -366,10 +366,10 @@ impl ThreadPool {
     pub fn spawn_broadcast<OP>(&self, op: OP)
     where
         OP: Fn(BroadcastContext<'_>) + Send + Sync + 'static,
-    {
-        // We assert that `self.registry` has not terminated.
-        unsafe { broadcast::spawn_broadcast_in(op, &self.registry) }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Cooperatively yields execution to Rayon.
     ///
@@ -378,10 +378,10 @@ impl ThreadPool {
     ///
     /// Returns `Some(Yield::Executed)` if anything was executed, `Some(Yield::Idle)` if
     /// nothing was available, or `None` if the current thread is not part this pool.
-    pub fn yield_now(&self) -> Option<Yield> {
-        let curr = self.registry.current_thread()?;
-        Some(curr.yield_now())
-    }
+    pub fn yield_now(&self) -> Option<Yield> { unreachable!() 
+
+
+}
 
     /// Cooperatively yields execution to local Rayon work.
     ///
@@ -390,25 +390,25 @@ impl ThreadPool {
     ///
     /// Returns `Some(Yield::Executed)` if anything was executed, `Some(Yield::Idle)` if
     /// nothing was available, or `None` if the current thread is not part this pool.
-    pub fn yield_local(&self) -> Option<Yield> {
-        let curr = self.registry.current_thread()?;
-        Some(curr.yield_local())
-    }
+    pub fn yield_local(&self) -> Option<Yield> { unreachable!() 
+
+
+}
 }
 
 impl Drop for ThreadPool {
-    fn drop(&mut self) {
-        self.registry.terminate();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ThreadPool {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("ThreadPool")
-            .field("num_threads", &self.current_num_threads())
-            .field("id", &self.registry.id())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// If called from a Rayon worker thread, returns the index of that
@@ -435,11 +435,11 @@ impl fmt::Debug for ThreadPool {
 ///
 /// [snt]: ThreadPoolBuilder::num_threads()
 #[inline]
-pub fn current_thread_index() -> Option<usize> {
-    unsafe {
-        let curr = WorkerThread::current().as_ref()?;
-        Some(curr.index())
-    }
+pub fn current_thread_index() -> Option<usize> { unreachable!() 
+
+
+
+
 }
 
 /// If called from a Rayon worker thread, indicates whether that
@@ -449,11 +449,11 @@ pub fn current_thread_index() -> Option<usize> {
 ///
 /// [m]: ThreadPool::current_thread_has_pending_tasks()
 #[inline]
-pub fn current_thread_has_pending_tasks() -> Option<bool> {
-    unsafe {
-        let curr = WorkerThread::current().as_ref()?;
-        Some(!curr.local_deque_is_empty())
-    }
+pub fn current_thread_has_pending_tasks() -> Option<bool> { unreachable!() 
+
+
+
+
 }
 
 /// Cooperatively yields execution to Rayon.
@@ -468,11 +468,11 @@ pub fn current_thread_has_pending_tasks() -> Option<bool> {
 ///
 /// Returns `Some(Yield::Executed)` if anything was executed, `Some(Yield::Idle)` if
 /// nothing was available, or `None` if this thread is not part of any pool at all.
-pub fn yield_now() -> Option<Yield> {
-    unsafe {
-        let thread = WorkerThread::current().as_ref()?;
-        Some(thread.yield_now())
-    }
+pub fn yield_now() -> Option<Yield> { unreachable!() 
+
+
+
+
 }
 
 /// Cooperatively yields execution to local Rayon work.
@@ -485,11 +485,11 @@ pub fn yield_now() -> Option<Yield> {
 ///
 /// Returns `Some(Yield::Executed)` if anything was executed, `Some(Yield::Idle)` if
 /// nothing was available, or `None` if this thread is not part of any pool at all.
-pub fn yield_local() -> Option<Yield> {
-    unsafe {
-        let thread = WorkerThread::current().as_ref()?;
-        Some(thread.yield_local())
-    }
+pub fn yield_local() -> Option<Yield> { unreachable!() 
+
+
+
+
 }
 
 /// Result of [`yield_now()`] or [`yield_local()`].

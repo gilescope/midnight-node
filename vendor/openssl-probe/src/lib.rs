@@ -22,45 +22,45 @@ use std::path::{Path, PathBuf};
 /// methods instead of relying on environment variables.
 ///
 /// [doc]: https://doc.rust-lang.org/stable/std/env/fn.set_var.html#safety
-pub unsafe fn try_init_openssl_env_vars() -> bool {
-    let ProbeResult {
-        cert_file,
-        cert_dir,
-    } = probe();
-    // we won't be overwriting existing env variables because if they're valid probe() will have
-    // returned them unchanged
-    if let Some(path) = &cert_file {
-        unsafe {
-            put(ENV_CERT_FILE, path.as_os_str());
-        }
-    }
+pub unsafe fn try_init_openssl_env_vars() -> bool { unreachable!() 
 
-    if !cert_dir.is_empty() {
-        let mut joined = OsString::new();
-        for (i, path) in cert_dir.iter().enumerate() {
-            if i != 0 {
-                joined.push(":");
-            }
-            joined.push(path.as_os_str());
-        }
 
-        unsafe {
-            put(ENV_CERT_DIR, &joined);
-        }
-    }
 
-    unsafe fn put(var: &str, path: &OsStr) {
-        // Avoid calling `setenv` if the variable already has the same contents. This avoids a
-        // crash when called from out of perl <5.38 (Debian Bookworm is at 5.36), as old versions
-        // of perl tend to manipulate the `environ` pointer directly.
-        if env::var_os(var).as_deref() != Some(path) {
-            unsafe {
-                env::set_var(var, path);
-            }
-        }
-    }
 
-    cert_file.is_some() || !cert_dir.is_empty()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Probe the current system for the "cert file" and "cert dir" variables that
@@ -106,9 +106,9 @@ pub fn candidate_cert_dirs() -> impl Iterator<Item = &'static Path> {
 /// That being the case would indicate that certificates will be found successfully by OpenSSL.
 ///
 /// Returns `true` if either variable is set to an existing file or directory.
-pub fn has_ssl_cert_env_vars() -> bool {
-    let probe = ProbeResult::from_env();
-    probe.cert_file.is_some() || !probe.cert_dir.is_empty()
+pub fn has_ssl_cert_env_vars() -> bool { unreachable!() 
+
+
 }
 
 pub struct ProbeResult {

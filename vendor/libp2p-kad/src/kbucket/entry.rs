@@ -45,15 +45,15 @@ impl<TKey, TVal> EntryRefView<'_, TKey, TVal> {
     where
         TKey: Clone,
         TVal: Clone,
-    {
-        EntryView {
-            node: Node {
-                key: self.node.key.clone(),
-                value: self.node.value.clone(),
-            },
-            status: self.status,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A cloned, immutable view of an entry that is either present in a bucket
@@ -174,14 +174,14 @@ where
     }
 
     /// Removes the entry from the bucket.
-    pub(crate) fn remove(self) -> EntryView<TKey, TVal> {
-        let (node, status, _pos) = self
-            .0
-            .bucket
-            .remove(self.0.key)
-            .expect("We can only build a PresentEntry if the entry is in the bucket; QED");
-        EntryView { node, status }
-    }
+    pub(crate) fn remove(self) -> EntryView<TKey, TVal> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An entry waiting for a slot to be available in a bucket.
@@ -212,15 +212,15 @@ where
     }
 
     /// Removes the pending entry from the bucket.
-    pub(crate) fn remove(self) -> EntryView<TKey, TVal> {
-        let pending = self.0.bucket.remove_pending().expect(
-            "We can only build a PendingEntry if the entry is pending insertion
-                    into the bucket; QED",
-        );
-        let status = pending.status();
-        let node = pending.into_node();
-        EntryView { node, status }
-    }
+    pub(crate) fn remove(self) -> EntryView<TKey, TVal> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An entry that is not present in any bucket.

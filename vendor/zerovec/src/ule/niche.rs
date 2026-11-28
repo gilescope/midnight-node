@@ -61,60 +61,60 @@ pub union NichedOptionULE<U: NicheBytes<N> + ULE, const N: usize> {
 impl<U: NicheBytes<N> + ULE + core::fmt::Debug, const N: usize> core::fmt::Debug
     for NichedOptionULE<U, N>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.get().fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<U: NicheBytes<N> + ULE, const N: usize> NichedOptionULE<U, N> {
     /// New `NichedOptionULE<U, N>` from `Option<U>`
-    pub fn new(opt: Option<U>) -> Self {
-        assert!(N == size_of::<U>());
-        match opt {
-            Some(u) => Self { valid: u },
-            None => Self {
-                niche: <U as NicheBytes<N>>::NICHE_BIT_PATTERN,
-            },
-        }
-    }
+    pub fn new(opt: Option<U>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Convert to an `Option<U>`
-    pub fn get(self) -> Option<U> {
-        // Safety: The union stores NICHE_BIT_PATTERN when None otherwise a valid U
-        unsafe {
-            if self.niche == <U as NicheBytes<N>>::NICHE_BIT_PATTERN {
-                None
-            } else {
-                Some(self.valid)
-            }
-        }
-    }
+    pub fn get(self) -> Option<U> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Borrows as an `Option<&U>`.
-    pub fn as_ref(&self) -> Option<&U> {
-        // Safety: The union stores NICHE_BIT_PATTERN when None otherwise a valid U
-        unsafe {
-            if self.niche == <U as NicheBytes<N>>::NICHE_BIT_PATTERN {
-                None
-            } else {
-                Some(&self.valid)
-            }
-        }
-    }
+    pub fn as_ref(&self) -> Option<&U> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<U: NicheBytes<N> + ULE, const N: usize> Copy for NichedOptionULE<U, N> {}
 
 impl<U: NicheBytes<N> + ULE, const N: usize> Clone for NichedOptionULE<U, N> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<U: NicheBytes<N> + ULE + PartialEq, const N: usize> PartialEq for NichedOptionULE<U, N> {
-    fn eq(&self, other: &Self) -> bool {
-        self.get().eq(&other.get())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<U: NicheBytes<N> + ULE + Eq, const N: usize> Eq for NichedOptionULE<U, N> {}
@@ -132,26 +132,26 @@ impl<U: NicheBytes<N> + ULE + Eq, const N: usize> Eq for NichedOptionULE<U, N> {
 /// 6. `NichedOptionULE` equality is based on ULE equality of the subfield, assuming that `NicheBytes`
 ///    has been implemented correctly (this is a correctness but not a safety guarantee).
 unsafe impl<U: NicheBytes<N> + ULE, const N: usize> ULE for NichedOptionULE<U, N> {
-    fn validate_bytes(bytes: &[u8]) -> Result<(), crate::ule::UleError> {
-        let size = size_of::<Self>();
-        // The implemention is only correct if NICHE_BIT_PATTERN has same number of bytes as the
-        // type.
-        debug_assert!(N == size_of::<U>());
+    fn validate_bytes(bytes: &[u8]) -> Result<(), crate::ule::UleError> { unreachable!() 
 
-        // The bytes should fully transmute to a collection of Self
-        if bytes.len() % size != 0 {
-            return Err(crate::ule::UleError::length::<Self>(bytes.len()));
-        }
-        bytes.chunks(size).try_for_each(|chunk| {
-            // Associated const cannot be referenced in a pattern
-            // https://doc.rust-lang.org/error-index.html#E0158
-            if chunk == <U as NicheBytes<N>>::NICHE_BIT_PATTERN {
-                Ok(())
-            } else {
-                U::validate_bytes(chunk)
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Optional type which uses [`NichedOptionULE<U,N>`] as ULE type.
@@ -165,9 +165,9 @@ unsafe impl<U: NicheBytes<N> + ULE, const N: usize> ULE for NichedOptionULE<U, N
 pub struct NichedOption<U, const N: usize>(pub Option<U>);
 
 impl<U, const N: usize> Default for NichedOption<U, N> {
-    fn default() -> Self {
-        Self(None)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<U: AsULE, const N: usize> AsULE for NichedOption<U, N>
@@ -176,13 +176,13 @@ where
 {
     type ULE = NichedOptionULE<U::ULE, N>;
 
-    fn to_unaligned(self) -> Self::ULE {
-        NichedOptionULE::new(self.0.map(U::to_unaligned))
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
 
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        Self(unaligned.get().map(U::from_unaligned))
-    }
+}
+
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -200,7 +200,7 @@ impl<T, const N: usize> IntoIterator for NichedOption<T, N> {
     type IntoIter = <Option<T> as IntoIterator>::IntoIter;
     type Item = T;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }

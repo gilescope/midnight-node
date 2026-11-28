@@ -13,9 +13,9 @@ pub struct Flatten<I> {
 
 impl<I> Flatten<I> {
     /// Creates a new `Flatten` iterator.
-    pub(super) fn new(base: I) -> Self {
-        Flatten { base }
-    }
+    pub(super) fn new(base: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<I> ParallelIterator for Flatten<I>
@@ -27,10 +27,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer = FlattenConsumer::new(consumer);
-        self.base.drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -41,9 +41,9 @@ struct FlattenConsumer<C> {
 }
 
 impl<C> FlattenConsumer<C> {
-    fn new(base: C) -> Self {
-        FlattenConsumer { base }
-    }
+    fn new(base: C) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, C> Consumer<T> for FlattenConsumer<C>
@@ -55,25 +55,25 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            FlattenConsumer::new(left),
-            FlattenConsumer::new(right),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FlattenFolder {
-            base: self.base,
-            previous: None,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, C> UnindexedConsumer<T> for FlattenConsumer<C>
@@ -81,13 +81,13 @@ where
     C: UnindexedConsumer<T::Item>,
     T: IntoParallelIterator,
 {
-    fn split_off_left(&self) -> Self {
-        FlattenConsumer::new(self.base.split_off_left())
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FlattenFolder<C, R> {
@@ -102,33 +102,33 @@ where
 {
     type Result = C::Result;
 
-    fn consume(self, item: T) -> Self {
-        let par_iter = item.into_par_iter();
-        let consumer = self.base.split_off_left();
-        let result = par_iter.drive_unindexed(consumer);
+    fn consume(self, item: T) -> Self { unreachable!() 
 
-        let previous = match self.previous {
-            None => Some(result),
-            Some(previous) => {
-                let reducer = self.base.to_reducer();
-                Some(reducer.reduce(previous, result))
-            }
-        };
 
-        FlattenFolder {
-            base: self.base,
-            previous,
-        }
-    }
 
-    fn complete(self) -> Self::Result {
-        match self.previous {
-            Some(previous) => previous,
-            None => self.base.into_folder().complete(),
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

@@ -48,13 +48,13 @@ pub(crate) struct KeyDateLite<K> {
 }
 
 impl<K> Clone for KeyDateLite<K> {
-    fn clone(&self) -> Self {
-        Self {
-            key: Arc::clone(&self.key),
-            hash: self.hash,
-            timestamp: self.timestamp,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K> KeyDateLite<K> {
@@ -145,30 +145,30 @@ impl<K, V, S> Invalidator<K, V, S> {
         &self,
         predicate: PredicateFun<K, V>,
         registered_at: Instant,
-    ) -> Result<PredicateId, PredicateError> {
-        const MAX_RETRY: usize = 1_000;
-        let mut tries = 0;
-        let mut preds = self.predicates.write();
+    ) -> Result<PredicateId, PredicateError> { unreachable!() 
 
-        while tries < MAX_RETRY {
-            let id = Uuid::new_v4().as_hyphenated().to_string();
-            if preds.contains_key(&id) {
-                tries += 1;
 
-                continue; // Retry
-            }
-            let pred = Predicate::new(&id, predicate, registered_at);
-            preds.insert(id.clone(), pred);
-            self.is_empty.store(false, Ordering::Release);
 
-            return Ok(id);
-        }
 
-        // Since we are using 128-bit UUID for the ID and we do retries for MAX_RETRY
-        // times, this panic should extremely unlikely occur (unless there is a bug in
-        // UUID generation).
-        panic!("Cannot assign a new PredicateId to a predicate");
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // This method will be called by the get method of Cache.
     #[inline]
@@ -328,13 +328,13 @@ impl<K, V> Clone for Predicate<K, V> {
 }
 
 impl<K, V> Predicate<K, V> {
-    fn new(id: PredicateIdStr<'_>, f: PredicateFun<K, V>, registered_at: Instant) -> Self {
-        Self {
-            id: id.to_string(),
-            f,
-            registered_at,
-        }
-    }
+    fn new(id: PredicateIdStr<'_>, f: PredicateFun<K, V>, registered_at: Instant) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn id(&self) -> PredicateIdStr<'_> {
         &self.id

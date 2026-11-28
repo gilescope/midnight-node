@@ -14,25 +14,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use std::collections::hash_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_14")]
@@ -42,25 +42,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use hashbrown_0_14::hash_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_15")]
@@ -70,25 +70,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use hashbrown_0_15::hash_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_16")]
@@ -98,25 +98,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use hashbrown_0_16::hash_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "hashbrown_0_17")]
@@ -126,25 +126,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use hashbrown_0_17::hash_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "indexmap_1")]
@@ -154,25 +154,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use indexmap_1::map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "indexmap_2")]
@@ -182,25 +182,25 @@ where
     S: BuildHasher + Default,
 {
     #[inline]
-    fn new(size_hint: Option<usize>) -> Self {
-        match size_hint {
-            Some(size) => Self::with_capacity_and_hasher(size, S::default()),
-            None => Self::with_hasher(S::default()),
-        }
-    }
+    fn new(size_hint: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use indexmap_2::map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> DuplicateInsertsFirstWinsMap<K, V> for BTreeMap<K, V>
@@ -208,20 +208,20 @@ where
     K: Ord,
 {
     #[inline]
-    fn new(_size_hint: Option<usize>) -> Self {
-        Self::new()
-    }
+    fn new(_size_hint: Option<usize>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn insert(&mut self, key: K, value: V) {
-        use alloc::collections::btree_map::Entry;
+    fn insert(&mut self, key: K, value: V) { unreachable!() 
 
-        match self.entry(key) {
-            // we want to keep the first value, so do nothing
-            Entry::Occupied(_) => {}
-            Entry::Vacant(vacant) => {
-                vacant.insert(value);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }

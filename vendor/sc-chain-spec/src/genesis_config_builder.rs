@@ -156,9 +156,9 @@ where
 	pub fn get_storage_for_named_preset(
 		&self,
 		name: Option<&String>,
-	) -> core::result::Result<Storage, String> {
-		self.get_storage_for_patch(self.get_named_preset(name)?)
-	}
+	) -> core::result::Result<Storage, String> { unreachable!() 
+
+}
 
 	pub fn preset_names(&self) -> core::result::Result<Vec<PresetId>, String> {
 		let mut t = BasicExternalities::new_empty();

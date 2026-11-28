@@ -33,46 +33,46 @@ pub struct GlobalSection {
 
 impl GlobalSection {
     /// Create a new global section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of globals in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a global.
-    pub fn global(&mut self, global_type: GlobalType, init_expr: &ConstExpr) -> &mut Self {
-        global_type.encode(&mut self.bytes);
-        init_expr.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn global(&mut self, global_type: GlobalType, init_expr: &ConstExpr) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     /// Add a raw byte slice into this code section as a global.
-    pub fn raw(&mut self, data: &[u8]) -> &mut Self {
-        self.bytes.extend(data);
-        self.num_added += 1;
-        self
-    }
+    pub fn raw(&mut self, data: &[u8]) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for GlobalSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for GlobalSection {
-    fn id(&self) -> u8 {
-        SectionId::Global.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A global's type.
@@ -87,15 +87,15 @@ pub struct GlobalType {
 }
 
 impl Encode for GlobalType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.val_type.encode(sink);
-        let mut flag = 0;
-        if self.mutable {
-            flag |= 0b01;
-        }
-        if self.shared {
-            flag |= 0b10;
-        }
-        sink.push(flag);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

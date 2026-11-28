@@ -11,13 +11,13 @@ pub trait Render {
 
     fn write_str(&mut self, s: &str) -> Result<usize, Self::Error>;
 
-    fn write_str_all(&mut self, mut s: &str) -> Result<(), Self::Error> {
-        while !s.is_empty() {
-            let count = self.write_str(s)?;
-            s = &s[count..];
-        }
-        Ok(())
-    }
+    fn write_str_all(&mut self, mut s: &str) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn fail_doc(&self) -> Self::Error;
 }
@@ -58,9 +58,9 @@ pub struct FmtWrite<W> {
 }
 
 impl<W> FmtWrite<W> {
-    pub fn new(upstream: W) -> FmtWrite<W> {
-        FmtWrite { upstream }
-    }
+    pub fn new(upstream: W) -> FmtWrite<W> { unreachable!() 
+
+}
 }
 
 impl<W> Render for FmtWrite<W>
@@ -69,17 +69,17 @@ where
 {
     type Error = fmt::Error;
 
-    fn write_str(&mut self, s: &str) -> Result<usize, fmt::Error> {
-        self.write_str_all(s).map(|_| s.len())
-    }
+    fn write_str(&mut self, s: &str) -> Result<usize, fmt::Error> { unreachable!() 
 
-    fn write_str_all(&mut self, s: &str) -> fmt::Result {
-        self.upstream.write_str(s)
-    }
+}
 
-    fn fail_doc(&self) -> Self::Error {
-        fmt::Error
-    }
+    fn write_str_all(&mut self, s: &str) -> fmt::Result { unreachable!() 
+
+}
+
+    fn fail_doc(&self) -> Self::Error { unreachable!() 
+
+}
 }
 
 /// Trait representing the operations necessary to write an annotated document.
@@ -105,13 +105,13 @@ impl<A, W> RenderAnnotated<'_, A> for FmtWrite<W>
 where
     W: fmt::Write,
 {
-    fn push_annotation(&mut self, _: &A) -> Result<(), Self::Error> {
-        Ok(())
-    }
+    fn push_annotation(&mut self, _: &A) -> Result<(), Self::Error> { unreachable!() 
 
-    fn pop_annotation(&mut self) -> Result<(), Self::Error> {
-        Ok(())
-    }
+}
+
+    fn pop_annotation(&mut self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "termcolor")]
@@ -122,12 +122,12 @@ pub struct TermColored<W> {
 
 #[cfg(feature = "termcolor")]
 impl<W> TermColored<W> {
-    pub fn new(upstream: W) -> TermColored<W> {
-        TermColored {
-            color_stack: Vec::new(),
-            upstream,
-        }
-    }
+    pub fn new(upstream: W) -> TermColored<W> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "termcolor")]
@@ -137,17 +137,17 @@ where
 {
     type Error = io::Error;
 
-    fn write_str(&mut self, s: &str) -> io::Result<usize> {
-        self.upstream.write(s.as_bytes())
-    }
+    fn write_str(&mut self, s: &str) -> io::Result<usize> { unreachable!() 
 
-    fn write_str_all(&mut self, s: &str) -> io::Result<()> {
-        self.upstream.write_all(s.as_bytes())
-    }
+}
 
-    fn fail_doc(&self) -> Self::Error {
-        io::Error::new(io::ErrorKind::Other, "Document failed to render")
-    }
+    fn write_str_all(&mut self, s: &str) -> io::Result<()> { unreachable!() 
+
+}
+
+    fn fail_doc(&self) -> Self::Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "termcolor")]
@@ -155,18 +155,18 @@ impl<W> RenderAnnotated<'_, ColorSpec> for TermColored<W>
 where
     W: WriteColor,
 {
-    fn push_annotation(&mut self, color: &ColorSpec) -> Result<(), Self::Error> {
-        self.color_stack.push(color.clone());
-        self.upstream.set_color(color)
-    }
+    fn push_annotation(&mut self, color: &ColorSpec) -> Result<(), Self::Error> { unreachable!() 
 
-    fn pop_annotation(&mut self) -> Result<(), Self::Error> {
-        self.color_stack.pop();
-        match self.color_stack.last() {
-            Some(previous) => self.upstream.set_color(previous),
-            None => self.upstream.reset(),
-        }
-    }
+
+}
+
+    fn pop_annotation(&mut self) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 enum Annotation<'a, A> {

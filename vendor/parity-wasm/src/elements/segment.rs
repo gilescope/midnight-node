@@ -28,16 +28,16 @@ pub struct ElementSegment {
 
 impl ElementSegment {
 	/// New element segment.
-	pub fn new(index: u32, offset: Option<InitExpr>, members: Vec<u32>) -> Self {
-		ElementSegment {
-			index,
-			offset,
-			members,
+	pub fn new(index: u32, offset: Option<InitExpr>, members: Vec<u32>) -> Self { unreachable!() 
 
-			#[cfg(feature = "bulk")]
-			passive: false,
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Sequence of function indices.
 	pub fn members(&self) -> &[u32] {
@@ -50,41 +50,41 @@ impl ElementSegment {
 	}
 
 	/// Table index (currently valid only value of `0`)
-	pub fn index(&self) -> u32 {
-		self.index
-	}
+	pub fn index(&self) -> u32 { unreachable!() 
+
+}
 
 	/// An i32 initializer expression that computes the offset at which to place the elements.
 	///
 	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset(&self) -> &Option<InitExpr> {
-		&self.offset
-	}
+	pub fn offset(&self) -> &Option<InitExpr> { unreachable!() 
+
+}
 
 	/// An i32 initializer expression that computes the offset at which to place the elements (mutable)
 	///
 	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> {
-		&mut self.offset
-	}
+	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bulk")]
 impl ElementSegment {
 	/// Whether or not this table segment is "passive"
-	pub fn passive(&self) -> bool {
-		self.passive
-	}
+	pub fn passive(&self) -> bool { unreachable!() 
+
+}
 
 	/// Whether or not this table segment is "passive"
-	pub fn passive_mut(&mut self) -> &mut bool {
-		&mut self.passive
-	}
+	pub fn passive_mut(&mut self) -> &mut bool { unreachable!() 
+
+}
 
 	/// Set whether or not this table segment is "passive"
-	pub fn set_passive(&mut self, passive: bool) {
-		self.passive = passive;
-	}
+	pub fn set_passive(&mut self, passive: bool) { unreachable!() 
+
+}
 }
 
 impl Deserialize for ElementSegment {
@@ -104,28 +104,28 @@ impl Deserialize for ElementSegment {
 	}
 
 	#[cfg(feature = "bulk")]
-	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> {
-		// This piece of data was treated as `index` [of the table], but was repurposed
-		// for flags in bulk-memory operations proposal.
-		let flags: u32 = VarUint32::deserialize(reader)?.into();
-		let index = if flags == FLAG_MEMZERO || flags == FLAG_PASSIVE {
-			0u32
-		} else if flags == FLAG_MEM_NONZERO {
-			VarUint32::deserialize(reader)?.into()
-		} else {
-			return Err(Error::InvalidSegmentFlags(flags))
-		};
-		let offset =
-			if flags == FLAG_PASSIVE { None } else { Some(InitExpr::deserialize(reader)?) };
+	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> { unreachable!() 
 
-		let members: Vec<u32> = CountedList::<VarUint32>::deserialize(reader)?
-			.into_inner()
-			.into_iter()
-			.map(Into::into)
-			.collect();
 
-		Ok(ElementSegment { index, offset, members, passive: flags == FLAG_PASSIVE })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for ElementSegment {
@@ -170,63 +170,63 @@ pub struct DataSegment {
 
 impl DataSegment {
 	/// New data segments.
-	pub fn new(index: u32, offset: Option<InitExpr>, value: Vec<u8>) -> Self {
-		DataSegment {
-			index,
-			offset,
-			value,
+	pub fn new(index: u32, offset: Option<InitExpr>, value: Vec<u8>) -> Self { unreachable!() 
 
-			#[cfg(feature = "bulk")]
-			passive: false,
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Linear memory index (currently the only valid value is `0`).
-	pub fn index(&self) -> u32 {
-		self.index
-	}
+	pub fn index(&self) -> u32 { unreachable!() 
+
+}
 
 	/// An i32 initializer expression that computes the offset at which to place the data.
 	///
 	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset(&self) -> &Option<InitExpr> {
-		&self.offset
-	}
+	pub fn offset(&self) -> &Option<InitExpr> { unreachable!() 
+
+}
 
 	/// An i32 initializer expression that computes the offset at which to place the data (mutable)
 	///
 	/// Note that this return `None` if the segment is `passive`.
-	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> {
-		&mut self.offset
-	}
+	pub fn offset_mut(&mut self) -> &mut Option<InitExpr> { unreachable!() 
+
+}
 
 	/// Initial value of the data segment.
-	pub fn value(&self) -> &[u8] {
-		&self.value
-	}
+	pub fn value(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Initial value of the data segment (mutable).
-	pub fn value_mut(&mut self) -> &mut Vec<u8> {
-		&mut self.value
-	}
+	pub fn value_mut(&mut self) -> &mut Vec<u8> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bulk")]
 impl DataSegment {
 	/// Whether or not this data segment is "passive".
-	pub fn passive(&self) -> bool {
-		self.passive
-	}
+	pub fn passive(&self) -> bool { unreachable!() 
+
+}
 
 	/// Whether or not this data segment is "passive" (mutable).
-	pub fn passive_mut(&mut self) -> &mut bool {
-		&mut self.passive
-	}
+	pub fn passive_mut(&mut self) -> &mut bool { unreachable!() 
+
+}
 
 	/// Set whether or not this table segment is "passive"
-	pub fn set_passive(&mut self, passive: bool) {
-		self.passive = passive;
-	}
+	pub fn set_passive(&mut self, passive: bool) { unreachable!() 
+
+}
 }
 
 impl Deserialize for DataSegment {
@@ -243,22 +243,22 @@ impl Deserialize for DataSegment {
 	}
 
 	#[cfg(feature = "bulk")]
-	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> {
-		let flags: u32 = VarUint32::deserialize(reader)?.into();
-		let index = if flags == FLAG_MEMZERO || flags == FLAG_PASSIVE {
-			0u32
-		} else if flags == FLAG_MEM_NONZERO {
-			VarUint32::deserialize(reader)?.into()
-		} else {
-			return Err(Error::InvalidSegmentFlags(flags))
-		};
-		let offset =
-			if flags == FLAG_PASSIVE { None } else { Some(InitExpr::deserialize(reader)?) };
-		let value_len = u32::from(VarUint32::deserialize(reader)?) as usize;
-		let value = buffered_read!(VALUES_BUFFER_LENGTH, value_len, reader);
+	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> { unreachable!() 
 
-		Ok(DataSegment { index, offset, value, passive: flags == FLAG_PASSIVE })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for DataSegment {

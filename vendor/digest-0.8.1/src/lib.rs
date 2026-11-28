@@ -44,10 +44,10 @@ pub trait Input {
     fn input<B: AsRef<[u8]>>(&mut self, data: B);
 
     /// Digest input data in a chained manner.
-    fn chain<B: AsRef<[u8]>>(mut self, data: B) -> Self where Self: Sized {
-        self.input(data);
-        self
-    }
+    fn chain<B: AsRef<[u8]>>(mut self, data: B) -> Self where Self: Sized { unreachable!() 
+
+
+}
 }
 
 /// Trait to indicate that digest function processes data in blocks of size
@@ -86,11 +86,11 @@ pub trait VariableOutput: core::marker::Sized {
 
     /// Retrieve result into vector and consume hasher.
     #[cfg(feature = "std")]
-    fn vec_result(self) -> Vec<u8> {
-        let mut buf = Vec::with_capacity(self.output_size());
-        self.variable_result(|res| buf.extend_from_slice(res));
-        buf
-    }
+    fn vec_result(self) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for describing readers which are used to extract extendable output
@@ -109,11 +109,11 @@ pub trait ExtendableOutput: core::marker::Sized {
 
     /// Retrieve result into vector of specified length.
     #[cfg(feature = "std")]
-    fn vec_result(self, n: usize) -> Vec<u8> {
-        let mut buf = vec![0u8; n];
-        self.xof_result().read(&mut buf);
-        buf
-    }
+    fn vec_result(self, n: usize) -> Vec<u8> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for resetting hash instances

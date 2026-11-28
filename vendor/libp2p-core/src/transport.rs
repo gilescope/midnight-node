@@ -200,9 +200,9 @@ pub trait Transport {
     where
         Self: Sized,
         F: FnOnce(Self::Error) -> E,
-    {
-        map_err::MapErr::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Adds a fallback transport that is used when encountering errors
     /// while establishing inbound or outbound connections.
@@ -257,9 +257,9 @@ impl ListenerId {
 }
 
 impl fmt::Display for ListenerId {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Event produced by [`Transport`]s.
@@ -397,123 +397,123 @@ impl<TUpgr, TErr> TransportEvent<TUpgr, TErr> {
     }
 
     /// Returns `true` if this is an [`Incoming`](TransportEvent::Incoming) transport event.
-    pub fn is_upgrade(&self) -> bool {
-        matches!(self, TransportEvent::Incoming { .. })
-    }
+    pub fn is_upgrade(&self) -> bool { unreachable!() 
+
+}
 
     /// Try to turn this transport event into the upgrade parts of the
     /// incoming connection.
     ///
     /// Returns `None` if the event is not actually an incoming connection,
     /// otherwise the upgrade and the remote address.
-    pub fn into_incoming(self) -> Option<(TUpgr, Multiaddr)> {
-        let TransportEvent::Incoming {
-            upgrade,
-            send_back_addr,
-            ..
-        } = self
-        else {
-            return None;
-        };
+    pub fn into_incoming(self) -> Option<(TUpgr, Multiaddr)> { unreachable!() 
 
-        Some((upgrade, send_back_addr))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if this is a [`TransportEvent::NewAddress`].
-    pub fn is_new_address(&self) -> bool {
-        matches!(self, TransportEvent::NewAddress { .. })
-    }
+    pub fn is_new_address(&self) -> bool { unreachable!() 
+
+}
 
     /// Try to turn this transport event into the new `Multiaddr`.
     ///
     /// Returns `None` if the event is not actually a [`TransportEvent::NewAddress`],
     /// otherwise the address.
-    pub fn into_new_address(self) -> Option<Multiaddr> {
-        if let TransportEvent::NewAddress { listen_addr, .. } = self {
-            Some(listen_addr)
-        } else {
-            None
-        }
-    }
+    pub fn into_new_address(self) -> Option<Multiaddr> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if this is an [`TransportEvent::AddressExpired`].
-    pub fn is_address_expired(&self) -> bool {
-        matches!(self, TransportEvent::AddressExpired { .. })
-    }
+    pub fn is_address_expired(&self) -> bool { unreachable!() 
+
+}
 
     /// Try to turn this transport event into the expire `Multiaddr`.
     ///
     /// Returns `None` if the event is not actually a [`TransportEvent::AddressExpired`],
     /// otherwise the address.
-    pub fn into_address_expired(self) -> Option<Multiaddr> {
-        if let TransportEvent::AddressExpired { listen_addr, .. } = self {
-            Some(listen_addr)
-        } else {
-            None
-        }
-    }
+    pub fn into_address_expired(self) -> Option<Multiaddr> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if this is an [`TransportEvent::ListenerError`] transport event.
-    pub fn is_listener_error(&self) -> bool {
-        matches!(self, TransportEvent::ListenerError { .. })
-    }
+    pub fn is_listener_error(&self) -> bool { unreachable!() 
+
+}
 
     /// Try to turn this transport event into the listener error.
     ///
     /// Returns `None` if the event is not actually a [`TransportEvent::ListenerError`]`,
     /// otherwise the error.
-    pub fn into_listener_error(self) -> Option<TErr> {
-        if let TransportEvent::ListenerError { error, .. } = self {
-            Some(error)
-        } else {
-            None
-        }
-    }
+    pub fn into_listener_error(self) -> Option<TErr> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<TUpgr, TErr: fmt::Debug> fmt::Debug for TransportEvent<TUpgr, TErr> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        match self {
-            TransportEvent::NewAddress {
-                listener_id,
-                listen_addr,
-            } => f
-                .debug_struct("TransportEvent::NewAddress")
-                .field("listener_id", listener_id)
-                .field("listen_addr", listen_addr)
-                .finish(),
-            TransportEvent::AddressExpired {
-                listener_id,
-                listen_addr,
-            } => f
-                .debug_struct("TransportEvent::AddressExpired")
-                .field("listener_id", listener_id)
-                .field("listen_addr", listen_addr)
-                .finish(),
-            TransportEvent::Incoming {
-                listener_id,
-                local_addr,
-                ..
-            } => f
-                .debug_struct("TransportEvent::Incoming")
-                .field("listener_id", listener_id)
-                .field("local_addr", local_addr)
-                .finish(),
-            TransportEvent::ListenerClosed {
-                listener_id,
-                reason,
-            } => f
-                .debug_struct("TransportEvent::Closed")
-                .field("listener_id", listener_id)
-                .field("reason", reason)
-                .finish(),
-            TransportEvent::ListenerError { listener_id, error } => f
-                .debug_struct("TransportEvent::ListenerError")
-                .field("listener_id", listener_id)
-                .field("error", error)
-                .finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error during [dialing][Transport::dial] or [listening][Transport::listen_on]

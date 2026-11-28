@@ -71,9 +71,9 @@ pub struct Location {
 }
 
 impl Default for Location {
-	fn default() -> Self {
-		Self { parents: 0, interior: Junctions::Here }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A relative location which is constrained to be an interior location of the context.
@@ -83,9 +83,9 @@ pub type InteriorLocation = Junctions;
 
 impl Location {
 	/// Creates a new `Location` with the given number of parents and interior junctions.
-	pub fn new(parents: u8, interior: impl Into<Junctions>) -> Location {
-		Location { parents, interior: interior.into() }
-	}
+	pub fn new(parents: u8, interior: impl Into<Junctions>) -> Location { unreachable!() 
+
+}
 
 	/// Consume `self` and return the equivalent `VersionedLocation` value.
 	pub const fn into_versioned(self) -> VersionedLocation {
@@ -110,24 +110,24 @@ impl Location {
 	}
 
 	/// Whether the `Location` has no parents and has a `Here` interior.
-	pub fn is_here(&self) -> bool {
-		self.parents == 0 && self.interior.len() == 0
-	}
+	pub fn is_here(&self) -> bool { unreachable!() 
+
+}
 
 	/// Remove the `NetworkId` value in any interior `Junction`s.
-	pub fn remove_network_id(&mut self) {
-		self.interior.remove_network_id();
-	}
+	pub fn remove_network_id(&mut self) { unreachable!() 
+
+}
 
 	/// Return a reference to the interior field.
-	pub fn interior(&self) -> &Junctions {
-		&self.interior
-	}
+	pub fn interior(&self) -> &Junctions { unreachable!() 
+
+}
 
 	/// Return a mutable reference to the interior field.
-	pub fn interior_mut(&mut self) -> &mut Junctions {
-		&mut self.interior
-	}
+	pub fn interior_mut(&mut self) -> &mut Junctions { unreachable!() 
+
+}
 
 	/// Returns the number of `Parent` junctions at the beginning of `self`.
 	pub const fn parent_count(&self) -> u8 {
@@ -147,9 +147,9 @@ impl Location {
 	///     }
 	/// }
 	/// ```
-	pub fn unpack(&self) -> (u8, &[Junction]) {
-		(self.parents, self.interior.as_slice())
-	}
+	pub fn unpack(&self) -> (u8, &[Junction]) { unreachable!() 
+
+}
 
 	/// Returns boolean indicating whether `self` contains only the specified amount of
 	/// parents and no interior junctions.
@@ -158,115 +158,115 @@ impl Location {
 	}
 
 	/// Returns the number of parents and junctions in `self`.
-	pub fn len(&self) -> usize {
-		self.parent_count() as usize + self.interior.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the first interior junction, or `None` if the location is empty or contains only
 	/// parents.
-	pub fn first_interior(&self) -> Option<&Junction> {
-		self.interior.first()
-	}
+	pub fn first_interior(&self) -> Option<&Junction> { unreachable!() 
+
+}
 
 	/// Returns last junction, or `None` if the location is empty or contains only parents.
-	pub fn last(&self) -> Option<&Junction> {
-		self.interior.last()
-	}
+	pub fn last(&self) -> Option<&Junction> { unreachable!() 
+
+}
 
 	/// Splits off the first interior junction, returning the remaining suffix (first item in tuple)
 	/// and the first element (second item in tuple) or `None` if it was empty.
-	pub fn split_first_interior(self) -> (Location, Option<Junction>) {
-		let Location { parents, interior: junctions } = self;
-		let (suffix, first) = junctions.split_first();
-		let location = Location { parents, interior: suffix };
-		(location, first)
-	}
+	pub fn split_first_interior(self) -> (Location, Option<Junction>) { unreachable!() 
+
+
+
+
+}
 
 	/// Splits off the last interior junction, returning the remaining prefix (first item in tuple)
 	/// and the last element (second item in tuple) or `None` if it was empty or if `self` only
 	/// contains parents.
-	pub fn split_last_interior(self) -> (Location, Option<Junction>) {
-		let Location { parents, interior: junctions } = self;
-		let (prefix, last) = junctions.split_last();
-		let location = Location { parents, interior: prefix };
-		(location, last)
-	}
+	pub fn split_last_interior(self) -> (Location, Option<Junction>) { unreachable!() 
+
+
+
+
+}
 
 	/// Mutates `self`, suffixing its interior junctions with `new`. Returns `Err` with `new` in
 	/// case of overflow.
-	pub fn push_interior(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> {
-		self.interior.push(new)
-	}
+	pub fn push_interior(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> { unreachable!() 
+
+}
 
 	/// Mutates `self`, prefixing its interior junctions with `new`. Returns `Err` with `new` in
 	/// case of overflow.
 	pub fn push_front_interior(
 		&mut self,
 		new: impl Into<Junction>,
-	) -> result::Result<(), Junction> {
-		self.interior.push_front(new)
-	}
+	) -> result::Result<(), Junction> { unreachable!() 
+
+}
 
 	/// Consumes `self` and returns a `Location` suffixed with `new`, or an `Err` with
 	/// the original value of `self` in case of overflow.
 	pub fn pushed_with_interior(
 		self,
 		new: impl Into<Junction>,
-	) -> result::Result<Self, (Self, Junction)> {
-		match self.interior.pushed_with(new) {
-			Ok(i) => Ok(Location { interior: i, parents: self.parents }),
-			Err((i, j)) => Err((Location { interior: i, parents: self.parents }, j)),
-		}
-	}
+	) -> result::Result<Self, (Self, Junction)> { unreachable!() 
+
+
+
+
+}
 
 	/// Consumes `self` and returns a `Location` prefixed with `new`, or an `Err` with the
 	/// original value of `self` in case of overflow.
 	pub fn pushed_front_with_interior(
 		self,
 		new: impl Into<Junction>,
-	) -> result::Result<Self, (Self, Junction)> {
-		match self.interior.pushed_front_with(new) {
-			Ok(i) => Ok(Location { interior: i, parents: self.parents }),
-			Err((i, j)) => Err((Location { interior: i, parents: self.parents }, j)),
-		}
-	}
+	) -> result::Result<Self, (Self, Junction)> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns the junction at index `i`, or `None` if the location is a parent or if the location
 	/// does not contain that many elements.
-	pub fn at(&self, i: usize) -> Option<&Junction> {
-		let num_parents = self.parents as usize;
-		if i < num_parents {
-			return None;
-		}
-		self.interior.at(i - num_parents)
-	}
+	pub fn at(&self, i: usize) -> Option<&Junction> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns a mutable reference to the junction at index `i`, or `None` if the location is a
 	/// parent or if it doesn't contain that many elements.
-	pub fn at_mut(&mut self, i: usize) -> Option<&mut Junction> {
-		let num_parents = self.parents as usize;
-		if i < num_parents {
-			return None;
-		}
-		self.interior.at_mut(i - num_parents)
-	}
+	pub fn at_mut(&mut self, i: usize) -> Option<&mut Junction> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Decrements the parent count by 1.
-	pub fn dec_parent(&mut self) {
-		self.parents = self.parents.saturating_sub(1);
-	}
+	pub fn dec_parent(&mut self) { unreachable!() 
+
+}
 
 	/// Removes the first interior junction from `self`, returning it
 	/// (or `None` if it was empty or if `self` contains only parents).
-	pub fn take_first_interior(&mut self) -> Option<Junction> {
-		self.interior.take_first()
-	}
+	pub fn take_first_interior(&mut self) -> Option<Junction> { unreachable!() 
+
+}
 
 	/// Removes the last element from `interior`, returning it (or `None` if it was empty or if
 	/// `self` only contains parents).
-	pub fn take_last(&mut self) -> Option<Junction> {
-		self.interior.take_last()
-	}
+	pub fn take_last(&mut self) -> Option<Junction> { unreachable!() 
+
+}
 
 	/// Ensures that `self` has the same number of parents as `prefix`, its junctions begins with
 	/// the junctions of `prefix` and that it has a single `Junction` item following.
@@ -284,16 +284,16 @@ impl Location {
 	/// assert_eq!(m.match_and_split(&Location::new(1, Here)), None);
 	/// # }
 	/// ```
-	pub fn match_and_split(&self, prefix: &Location) -> Option<&Junction> {
-		if self.parents != prefix.parents {
-			return None;
-		}
-		self.interior.match_and_split(&prefix.interior)
-	}
+	pub fn match_and_split(&self, prefix: &Location) -> Option<&Junction> { unreachable!() 
 
-	pub fn starts_with(&self, prefix: &Location) -> bool {
-		self.parents == prefix.parents && self.interior.starts_with(&prefix.interior)
-	}
+
+
+
+}
+
+	pub fn starts_with(&self, prefix: &Location) -> bool { unreachable!() 
+
+}
 
 	/// Mutate `self` so that it is suffixed with `suffix`.
 	///
@@ -308,13 +308,13 @@ impl Location {
 	/// assert_eq!(m, Location::new(1, [Parachain(21), PalletInstance(3)]));
 	/// # }
 	/// ```
-	pub fn append_with(&mut self, suffix: impl Into<Self>) -> Result<(), Self> {
-		let prefix = core::mem::replace(self, suffix.into());
-		match self.prepend_with(prefix) {
-			Ok(()) => Ok(()),
-			Err(prefix) => Err(core::mem::replace(self, prefix)),
-		}
-	}
+	pub fn append_with(&mut self, suffix: impl Into<Self>) -> Result<(), Self> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Consume `self` and return its value suffixed with `suffix`.
 	///
@@ -329,12 +329,12 @@ impl Location {
 	/// assert_eq!(r, Location::new(1, [Parachain(21), PalletInstance(3)]));
 	/// # }
 	/// ```
-	pub fn appended_with(mut self, suffix: impl Into<Self>) -> Result<Self, (Self, Self)> {
-		match self.append_with(suffix) {
-			Ok(()) => Ok(self),
-			Err(suffix) => Err((self, suffix)),
-		}
-	}
+	pub fn appended_with(mut self, suffix: impl Into<Self>) -> Result<Self, (Self, Self)> { unreachable!() 
+
+
+
+
+}
 
 	/// Mutate `self` so that it is prefixed with `prefix`.
 	///
@@ -349,41 +349,41 @@ impl Location {
 	/// assert_eq!(m, Location::new(1, [PalletInstance(3)]));
 	/// # }
 	/// ```
-	pub fn prepend_with(&mut self, prefix: impl Into<Self>) -> Result<(), Self> {
-		//     prefix     self (suffix)
-		// P .. P I .. I  p .. p i .. i
-		let mut prefix = prefix.into();
-		let prepend_interior = prefix.interior.len().saturating_sub(self.parents as usize);
-		let final_interior = self.interior.len().saturating_add(prepend_interior);
-		if final_interior > super::junctions::MAX_JUNCTIONS {
-			return Err(prefix);
-		}
-		let suffix_parents = (self.parents as usize).saturating_sub(prefix.interior.len());
-		let final_parents = (prefix.parents as usize).saturating_add(suffix_parents);
-		if final_parents > 255 {
-			return Err(prefix);
-		}
+	pub fn prepend_with(&mut self, prefix: impl Into<Self>) -> Result<(), Self> { unreachable!() 
 
-		// cancel out the final item on the prefix interior for one of the suffix's parents.
-		while self.parents > 0 && prefix.take_last().is_some() {
-			self.dec_parent();
-		}
 
-		// now we have either removed all suffix's parents or prefix interior.
-		// this means we can combine the prefix's and suffix's remaining parents/interior since
-		// we know that with at least one empty, the overall order will be respected:
-		//     prefix     self (suffix)
-		// P .. P   (I)   p .. p i .. i => P + p .. (no I) i
-		//  -- or --
-		// P .. P I .. I    (p)  i .. i => P (no p) .. I + i
 
-		self.parents = self.parents.saturating_add(prefix.parents);
-		for j in prefix.interior.into_iter().rev() {
-			self.push_front_interior(j)
-				.expect("final_interior no greater than MAX_JUNCTIONS; qed");
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consume `self` and return its value prefixed with `prefix`.
 	///
@@ -398,46 +398,46 @@ impl Location {
 	/// assert_eq!(r, Location::new(1, [PalletInstance(3)]));
 	/// # }
 	/// ```
-	pub fn prepended_with(mut self, prefix: impl Into<Self>) -> Result<Self, (Self, Self)> {
-		match self.prepend_with(prefix) {
-			Ok(()) => Ok(self),
-			Err(prefix) => Err((self, prefix)),
-		}
-	}
+	pub fn prepended_with(mut self, prefix: impl Into<Self>) -> Result<Self, (Self, Self)> { unreachable!() 
+
+
+
+
+}
 
 	/// Remove any unneeded parents/junctions in `self` based on the given context it will be
 	/// interpreted in.
-	pub fn simplify(&mut self, context: &Junctions) {
-		if context.len() < self.parents as usize {
-			// Not enough context
-			return;
-		}
-		while self.parents > 0 {
-			let maybe = context.at(context.len() - (self.parents as usize));
-			match (self.interior.first(), maybe) {
-				(Some(i), Some(j)) if i == j => {
-					self.interior.take_first();
-					self.parents -= 1;
-				},
-				_ => break,
-			}
-		}
-	}
+	pub fn simplify(&mut self, context: &Junctions) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the Location subsection identifying the chain that `self` points to.
-	pub fn chain_location(&self) -> Location {
-		let mut clone = self.clone();
-		// start popping junctions until we reach chain identifier
-		while let Some(j) = clone.last() {
-			if matches!(j, Junction::Parachain(_) | Junction::GlobalConsensus(_)) {
-				// return chain subsection
-				return clone;
-			} else {
-				(clone, _) = clone.split_last_interior();
-			}
-		}
-		Location::new(clone.parents, Junctions::Here)
-	}
+	pub fn chain_location(&self) -> Location { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Reanchorable for Location {
@@ -447,70 +447,70 @@ impl Reanchorable for Location {
 	/// The context of `self` is provided as `context`.
 	///
 	/// Does not modify `self` in case of overflow.
-	fn reanchor(&mut self, target: &Location, context: &InteriorLocation) -> Result<(), ()> {
-		// TODO: https://github.com/paritytech/polkadot/issues/4489 Optimize this.
+	fn reanchor(&mut self, target: &Location, context: &InteriorLocation) -> Result<(), ()> { unreachable!() 
 
-		// 1. Use our `context` to figure out how the `target` would address us.
-		let inverted_target = context.invert_target(target)?;
 
-		// 2. Prepend `inverted_target` to `self` to get self's location from the perspective of
-		// `target`.
-		self.prepend_with(inverted_target).map_err(|_| ())?;
 
-		// 3. Given that we know some of `target` context, ensure that any parents in `self` are
-		// strictly needed.
-		self.simplify(target.interior());
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consume `self` and return a new value representing the same location from the point of view
 	/// of `target`. The context of `self` is provided as `context`.
 	///
 	/// Returns the original `self` in case of overflow.
-	fn reanchored(mut self, target: &Location, context: &InteriorLocation) -> Result<Self, Self> {
-		match self.reanchor(target, context) {
-			Ok(()) => Ok(self),
-			Err(()) => Err(self),
-		}
-	}
+	fn reanchored(mut self, target: &Location, context: &InteriorLocation) -> Result<Self, Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<OldLocation> for Option<Location> {
 	type Error = ();
-	fn try_from(value: OldLocation) -> result::Result<Self, Self::Error> {
-		Ok(Some(Location::try_from(value)?))
-	}
+	fn try_from(value: OldLocation) -> result::Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<OldLocation> for Location {
 	type Error = ();
-	fn try_from(x: OldLocation) -> result::Result<Self, ()> {
-		Ok(Location { parents: x.parents, interior: x.interior.try_into()? })
-	}
+	fn try_from(x: OldLocation) -> result::Result<Self, ()> { unreachable!() 
+
+}
 }
 
 impl TryFrom<NewLocation> for Option<Location> {
 	type Error = ();
-	fn try_from(new: NewLocation) -> result::Result<Self, Self::Error> {
-		Ok(Some(Location::try_from(new)?))
-	}
+	fn try_from(new: NewLocation) -> result::Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<NewLocation> for Location {
 	type Error = ();
-	fn try_from(new: NewLocation) -> result::Result<Self, ()> {
-		Ok(Location { parents: new.parent_count(), interior: new.interior().clone().try_into()? })
-	}
+	fn try_from(new: NewLocation) -> result::Result<Self, ()> { unreachable!() 
+
+}
 }
 
 /// A unit struct which can be converted into a `Location` of `parents` value 1.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub struct Parent;
 impl From<Parent> for Location {
-	fn from(_: Parent) -> Self {
-		Location { parents: 1, interior: Junctions::Here }
-	}
+	fn from(_: Parent) -> Self { unreachable!() 
+
+}
 }
 
 /// A tuple struct which can be converted into a `Location` of `parents` value 1 with the inner
@@ -518,18 +518,18 @@ impl From<Parent> for Location {
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub struct ParentThen(pub Junctions);
 impl From<ParentThen> for Location {
-	fn from(ParentThen(interior): ParentThen) -> Self {
-		Location { parents: 1, interior }
-	}
+	fn from(ParentThen(interior): ParentThen) -> Self { unreachable!() 
+
+}
 }
 
 /// A unit struct which can be converted into a `Location` of the inner `parents` value.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub struct Ancestor(pub u8);
 impl From<Ancestor> for Location {
-	fn from(Ancestor(parents): Ancestor) -> Self {
-		Location { parents, interior: Junctions::Here }
-	}
+	fn from(Ancestor(parents): Ancestor) -> Self { unreachable!() 
+
+}
 }
 
 /// A unit struct which can be converted into a `Location` of the inner `parents` value and the
@@ -537,22 +537,22 @@ impl From<Ancestor> for Location {
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub struct AncestorThen<Interior>(pub u8, pub Interior);
 impl<Interior: Into<Junctions>> From<AncestorThen<Interior>> for Location {
-	fn from(AncestorThen(parents, interior): AncestorThen<Interior>) -> Self {
-		Location { parents, interior: interior.into() }
-	}
+	fn from(AncestorThen(parents, interior): AncestorThen<Interior>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for Location {
-	fn from(bytes: [u8; 32]) -> Self {
-		let junction: Junction = bytes.into();
-		junction.into()
-	}
+	fn from(bytes: [u8; 32]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<sp_runtime::AccountId32> for Location {
-	fn from(id: sp_runtime::AccountId32) -> Self {
-		Junction::AccountId32 { network: None, id: id.into() }.into()
-	}
+	fn from(id: sp_runtime::AccountId32) -> Self { unreachable!() 
+
+}
 }
 
 xcm_procedural::impl_conversion_functions_for_location_v4!();

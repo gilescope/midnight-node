@@ -24,21 +24,21 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn to_superset(&self) -> OPoint<T2, D> {
-        OPoint::from(self.coords.to_superset())
-    }
+    fn to_superset(&self) -> OPoint<T2, D> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_in_subset(m: &OPoint<T2, D>) -> bool {
-        // TODO: is there a way to reuse the `.is_in_subset` from the matrix implementation of
-        // SubsetOf?
-        m.iter().all(|e| e.is_in_subset())
-    }
+    fn is_in_subset(m: &OPoint<T2, D>) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn from_superset_unchecked(m: &OPoint<T2, D>) -> Self {
-        Self::from(Matrix::from_superset_unchecked(&m.coords))
-    }
+    fn from_superset_unchecked(m: &OPoint<T2, D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T1, T2, D> SubsetOf<OVector<T2, DimNameSum<D, U1>>> for OPoint<T1, D>
@@ -51,23 +51,23 @@ where
     // + Allocator<D>,
 {
     #[inline]
-    fn to_superset(&self) -> OVector<T2, DimNameSum<D, U1>> {
-        let p: OPoint<T2, D> = self.to_superset();
-        p.to_homogeneous()
-    }
+    fn to_superset(&self) -> OVector<T2, DimNameSum<D, U1>> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn is_in_subset(v: &OVector<T2, DimNameSum<D, U1>>) -> bool {
-        crate::is_convertible::<_, OVector<T1, DimNameSum<D, U1>>>(v) && !v[D::dim()].is_zero()
-    }
+    fn is_in_subset(v: &OVector<T2, DimNameSum<D, U1>>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn from_superset_unchecked(v: &OVector<T2, DimNameSum<D, U1>>) -> Self {
-        let coords = v.generic_view((0, 0), (D::name(), Const::<1>)) / v[D::dim()].clone();
-        Self {
-            coords: crate::convert_unchecked(coords),
-        }
-    }
+    fn from_superset_unchecked(v: &OVector<T2, DimNameSum<D, U1>>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Scalar + Zero + One, D: DimName> From<OPoint<T, D>> for OVector<T, DimNameSum<D, U1>>
@@ -76,25 +76,25 @@ where
     DefaultAllocator: Allocator<DimNameSum<D, U1>> + Allocator<D>,
 {
     #[inline]
-    fn from(t: OPoint<T, D>) -> Self {
-        t.to_homogeneous()
-    }
+    fn from(t: OPoint<T, D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<[T; D]> for Point<T, D> {
     #[inline]
-    fn from(coords: [T; D]) -> Self {
-        Point {
-            coords: coords.into(),
-        }
-    }
+    fn from(coords: [T; D]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Scalar, const D: usize> From<Point<T, D>> for [T; D] {
     #[inline]
-    fn from(p: Point<T, D>) -> Self {
-        p.coords.into()
-    }
+    fn from(p: Point<T, D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, D: DimName> From<OVector<T, D>> for OPoint<T, D>
@@ -102,9 +102,9 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn from(coords: OVector<T, D>) -> Self {
-        OPoint { coords }
-    }
+    fn from(coords: OVector<T, D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Copy + PrimitiveSimdValue, const D: usize> From<[Point<T::Element, D>; 2]>
@@ -115,9 +115,9 @@ where
     <DefaultAllocator as Allocator<Const<D>>>::Buffer<T::Element>: Copy,
 {
     #[inline]
-    fn from(arr: [Point<T::Element, D>; 2]) -> Self {
-        Self::from(OVector::from([arr[0].coords, arr[1].coords]))
-    }
+    fn from(arr: [Point<T::Element, D>; 2]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Copy + PrimitiveSimdValue, const D: usize> From<[Point<T::Element, D>; 4]>
@@ -128,14 +128,14 @@ where
     <DefaultAllocator as Allocator<Const<D>>>::Buffer<T::Element>: Copy,
 {
     #[inline]
-    fn from(arr: [Point<T::Element, D>; 4]) -> Self {
-        Self::from(OVector::from([
-            arr[0].coords,
-            arr[1].coords,
-            arr[2].coords,
-            arr[3].coords,
-        ]))
-    }
+    fn from(arr: [Point<T::Element, D>; 4]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + Copy + PrimitiveSimdValue, const D: usize> From<[Point<T::Element, D>; 8]>
@@ -146,18 +146,18 @@ where
     <DefaultAllocator as Allocator<Const<D>>>::Buffer<T::Element>: Copy,
 {
     #[inline]
-    fn from(arr: [Point<T::Element, D>; 8]) -> Self {
-        Self::from(OVector::from([
-            arr[0].coords,
-            arr[1].coords,
-            arr[2].coords,
-            arr[3].coords,
-            arr[4].coords,
-            arr[5].coords,
-            arr[6].coords,
-            arr[7].coords,
-        ]))
-    }
+    fn from(arr: [Point<T::Element, D>; 8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + Copy + PrimitiveSimdValue, const D: usize> From<[Point<T::Element, D>; 16]>
@@ -168,24 +168,24 @@ where
     <DefaultAllocator as Allocator<Const<D>>>::Buffer<T::Element>: Copy,
 {
     #[inline]
-    fn from(arr: [Point<T::Element, D>; 16]) -> Self {
-        Self::from(OVector::from([
-            arr[0].coords,
-            arr[1].coords,
-            arr[2].coords,
-            arr[3].coords,
-            arr[4].coords,
-            arr[5].coords,
-            arr[6].coords,
-            arr[7].coords,
-            arr[8].coords,
-            arr[9].coords,
-            arr[10].coords,
-            arr[11].coords,
-            arr[12].coords,
-            arr[13].coords,
-            arr[14].coords,
-            arr[15].coords,
-        ]))
-    }
+    fn from(arr: [Point<T::Element, D>; 16]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

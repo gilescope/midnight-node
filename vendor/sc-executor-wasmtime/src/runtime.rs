@@ -535,8 +535,8 @@ pub unsafe fn create_runtime_from_artifact<H>(
 ) -> std::result::Result<WasmtimeRuntime, WasmError>
 where
 	H: HostFunctions,
-{
-	do_create_runtime::<H>(CodeSupplyMode::Precompiled(compiled_artifact_path), config)
+{ unreachable!() 
+
 }
 
 /// The same as [`create_runtime`] but takes the bytes of a precompiled artifact,
@@ -560,8 +560,8 @@ pub unsafe fn create_runtime_from_artifact_bytes<H>(
 ) -> std::result::Result<WasmtimeRuntime, WasmError>
 where
 	H: HostFunctions,
-{
-	do_create_runtime::<H>(CodeSupplyMode::PrecompiledBytes(compiled_artifact_bytes), config)
+{ unreachable!() 
+
 }
 
 /// # Safety
@@ -667,18 +667,18 @@ fn prepare_blob_for_compilation(
 pub fn prepare_runtime_artifact(
 	blob: RuntimeBlob,
 	semantics: &Semantics,
-) -> std::result::Result<Vec<u8>, WasmError> {
-	let mut semantics = semantics.clone();
-	replace_strategy_if_broken(&mut semantics.instantiation_strategy);
+) -> std::result::Result<Vec<u8>, WasmError> { unreachable!() 
 
-	let blob = prepare_blob_for_compilation(blob, &semantics)?;
 
-	let engine = Engine::new(&common_config(&semantics)?)
-		.map_err(|e| WasmError::Other(format!("cannot create the engine: {:#}", e)))?;
 
-	engine
-		.precompile_module(&blob.serialize())
-		.map_err(|e| WasmError::Other(format!("cannot precompile module: {:#}", e)))
+
+
+
+
+
+
+
+
 }
 
 fn perform_call(

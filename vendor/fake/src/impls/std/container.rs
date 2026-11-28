@@ -33,16 +33,16 @@ where
     T: Dummy<U> + Deref,
     <T as Deref>::Target: Unpin,
 {
-    fn dummy_with_rng<R: Rng + ?Sized>(config: &U, rng: &mut R) -> Self {
-        Pin::new(T::dummy_with_rng(config, rng))
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(config: &U, rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, U> Dummy<U> for Cow<'a, T>
 where
     T: Dummy<U> + Clone,
 {
-    fn dummy_with_rng<R: Rng + ?Sized>(config: &U, rng: &mut R) -> Self {
-        Cow::Owned(T::dummy_with_rng(config, rng))
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(config: &U, rng: &mut R) -> Self { unreachable!() 
+
+}
 }

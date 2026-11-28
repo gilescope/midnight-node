@@ -58,30 +58,30 @@ pub mod emoji {
 
         /// Checks whether this character is recommended for use as emoji, i.e. `Emoji=YES`.
         #[allow(clippy::wrong_self_convention)]
-        fn is_emoji_char(self) -> bool {
-            crate::tables::emoji::is_emoji_status_for_emoji_char(self.emoji_status())
-        }
+        fn is_emoji_char(self) -> bool { unreachable!() 
+
+}
 
         /// Checks whether this character are used in emoji sequences where they're not
         /// intended for independent, direct input, i.e. `Emoji_Component=YES`.
         #[allow(clippy::wrong_self_convention)]
-        fn is_emoji_component(self) -> bool {
-            crate::tables::emoji::is_emoji_status_for_emoji_component(self.emoji_status())
-        }
+        fn is_emoji_component(self) -> bool { unreachable!() 
+
+}
 
         /// Checks whether this character occurs in emoji sequences, i.e. `Emoji=YES | Emoji_Component=YES`
         #[allow(clippy::wrong_self_convention)]
-        fn is_emoji_char_or_emoji_component(self) -> bool {
-            crate::tables::emoji::is_emoji_status_for_emoji_char_or_emoji_component(
-                self.emoji_status(),
-            )
-        }
+        fn is_emoji_char_or_emoji_component(self) -> bool { unreachable!() 
+
+
+
+}
     }
 
     impl UnicodeEmoji for char {
-        fn emoji_status(self) -> EmojiStatus {
-            crate::tables::emoji::emoji_status(self)
-        }
+        fn emoji_status(self) -> EmojiStatus { unreachable!() 
+
+}
     }
 
     #[inline]
@@ -89,39 +89,39 @@ pub mod emoji {
     ///
     /// It can be used between the elements of a sequence of characters to indicate that
     /// a single glyph should be presented if available.
-    pub fn is_zwj(c: char) -> bool {
-        c == '\u{200D}'
-    }
+    pub fn is_zwj(c: char) -> bool { unreachable!() 
+
+}
 
     #[inline]
     /// Checks whether this character is the U+FE0F VARIATION SELECTOR-16 (VS16) character, used to
     /// request an emoji presentation for an emoji character.
-    pub fn is_emoji_presentation_selector(c: char) -> bool {
-        c == '\u{FE0F}'
-    }
+    pub fn is_emoji_presentation_selector(c: char) -> bool { unreachable!() 
+
+}
 
     #[inline]
     /// Checks whether this character is the U+FE0E VARIATION SELECTOR-15 (VS15) character, used to
     /// request a text presentation for an emoji character.
-    pub fn is_text_presentation_selector(c: char) -> bool {
-        c == '\u{FE0E}'
-    }
+    pub fn is_text_presentation_selector(c: char) -> bool { unreachable!() 
+
+}
 
     #[inline]
     /// Checks whether this character is one of the Regional Indicator characters.
     ///
     /// A pair of REGIONAL INDICATOR symbols is referred to as an emoji_flag_sequence.
-    pub fn is_regional_indicator(c: char) -> bool {
-        matches!(c, '\u{1F1E6}'..='\u{1F1FF}')
-    }
+    pub fn is_regional_indicator(c: char) -> bool { unreachable!() 
+
+}
 
     #[inline]
     /// Checks whether this character is one of the Tag Characters.
     ///
     /// These can be used in indicating variants or extensions of emoji characters.
-    pub fn is_tag_character(c: char) -> bool {
-        matches!(c, '\u{E0020}'..='\u{E007F}')
-    }
+    pub fn is_tag_character(c: char) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "general-category")]
@@ -137,26 +137,26 @@ pub mod general_category {
         fn general_category(self) -> GeneralCategory;
 
         /// Queries the grouping of the most general classification of a character.
-        fn general_category_group(self) -> GeneralCategoryGroup {
-            crate::tables::general_category::general_category_group(self.general_category())
-        }
+        fn general_category_group(self) -> GeneralCategoryGroup { unreachable!() 
+
+}
 
         /// Queries whether the most general classification of a character belongs to the `LetterCased` group
         ///
         /// The `LetterCased` group includes `LetterUppercase`, `LetterLowercase`, and `LetterTitlecase`
         /// categories, and is a subset of the `Letter` group.
         #[allow(clippy::wrong_self_convention)]
-        fn is_letter_cased(self) -> bool {
-            crate::tables::general_category::general_category_is_letter_cased(
-                self.general_category(),
-            )
-        }
+        fn is_letter_cased(self) -> bool { unreachable!() 
+
+
+
+}
     }
 
     impl UnicodeGeneralCategory for char {
-        fn general_category(self) -> GeneralCategory {
-            crate::tables::general_category::general_category_of_char(self)
-        }
+        fn general_category(self) -> GeneralCategory { unreachable!() 
+
+}
     }
 }
 

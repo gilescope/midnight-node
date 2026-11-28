@@ -40,9 +40,9 @@ where
 }
 
 impl<C: CurveArithmetic> fmt::Debug for NonZeroScalar<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("NonZeroScalar").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> NonZeroScalar<C>
@@ -60,36 +60,36 @@ where
     }
 
     /// Create a [`NonZeroScalar`] from a `C::Uint`.
-    pub fn from_uint(uint: C::Uint) -> CtOption<Self> {
-        ScalarValue::new(uint).and_then(|scalar| Self::new(scalar.into()))
-    }
+    pub fn from_uint(uint: C::Uint) -> CtOption<Self> { unreachable!() 
+
+}
 
     /// Transform array reference containing [`NonZeroScalar`]s to an array reference to the inner
     /// scalar type.
-    pub fn cast_array_as_inner<const N: usize>(scalars: &[Self; N]) -> &[Scalar<C>; N] {
-        // SAFETY: `NonZeroScalar` is a `repr(transparent)` newtype for `Scalar<C>` so it's safe to
-        // cast to the inner scalar type.
-        #[allow(unsafe_code)]
-        unsafe {
-            &*scalars.as_ptr().cast()
-        }
-    }
+    pub fn cast_array_as_inner<const N: usize>(scalars: &[Self; N]) -> &[Scalar<C>; N] { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Transform slice containing [`NonZeroScalar`]s to a slice of the inner scalar type.
-    pub fn cast_slice_as_inner(scalars: &[Self]) -> &[Scalar<C>] {
-        // SAFETY: `NonZeroScalar` is a `repr(transparent)` newtype for `Scalar<C>` so it's safe to
-        // cast to the inner scalar type.
-        #[allow(unsafe_code)]
-        unsafe {
-            &*(core::ptr::from_ref(scalars) as *const [Scalar<C>])
-        }
-    }
+    pub fn cast_slice_as_inner(scalars: &[Self]) -> &[Scalar<C>] { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Deprecated: Generate a random [`NonZeroScalar`].
     #[deprecated(since = "0.14.0", note = "use the `Generate` trait instead")]
-    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self {
-        Self::generate_from_rng(rng)
-    }
+    pub fn random<R: CryptoRng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> AsRef<Scalar<C>> for NonZeroScalar<C>
@@ -116,9 +116,9 @@ impl<C> ConstantTimeEq for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.scalar.ct_eq(&other.scalar)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> Copy for NonZeroScalar<C> where C: CurveArithmetic {}
@@ -140,18 +140,18 @@ impl<C> From<NonZeroScalar<C>> for FieldBytes<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: NonZeroScalar<C>) -> FieldBytes<C> {
-        Self::from(&scalar)
-    }
+    fn from(scalar: NonZeroScalar<C>) -> FieldBytes<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&NonZeroScalar<C>> for FieldBytes<C>
 where
     C: CurveArithmetic,
 {
-    fn from(scalar: &NonZeroScalar<C>) -> FieldBytes<C> {
-        scalar.to_repr()
-    }
+    fn from(scalar: &NonZeroScalar<C>) -> FieldBytes<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<NonZeroScalar<C>> for ScalarValue<C>
@@ -177,9 +177,9 @@ impl<C> From<SecretKey<C>> for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn from(sk: SecretKey<C>) -> NonZeroScalar<C> {
-        Self::from(&sk)
-    }
+    fn from(sk: SecretKey<C>) -> NonZeroScalar<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&SecretKey<C>> for NonZeroScalar<C>
@@ -260,9 +260,9 @@ where
     type Output = Self;
 
     #[inline]
-    fn mul(self, other: Self) -> Self {
-        Self::mul(self, &other)
-    }
+    fn mul(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<C> Mul<&NonZeroScalar<C>> for NonZeroScalar<C>
@@ -271,13 +271,13 @@ where
 {
     type Output = Self;
 
-    fn mul(self, other: &Self) -> Self {
-        // Multiplication is modulo a prime, so the product of two non-zero
-        // scalars is also non-zero.
-        let scalar = self.scalar * other.scalar;
-        debug_assert!(!bool::from(scalar.is_zero()));
-        NonZeroScalar { scalar }
-    }
+    fn mul(self, other: &Self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C, P> Mul<NonIdentity<P>> for NonZeroScalar<C>
@@ -287,9 +287,9 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: NonIdentity<P>) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: NonIdentity<P>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<C, P> Mul<&NonIdentity<P>> for NonZeroScalar<C>
@@ -299,9 +299,9 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<C, P> Mul<NonIdentity<P>> for &NonZeroScalar<C>
@@ -311,9 +311,9 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: NonIdentity<P>) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: NonIdentity<P>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<C, P> Mul<&NonIdentity<P>> for &NonZeroScalar<C>
@@ -323,27 +323,27 @@ where
 {
     type Output = NonIdentity<P>;
 
-    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output {
-        rhs * self
-    }
+    fn mul(self, rhs: &NonIdentity<P>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<C> MulAssign for NonZeroScalar<C>
 where
     C: PrimeCurve + CurveArithmetic,
 {
-    fn mul_assign(&mut self, rhs: Self) {
-        *self = *self * rhs;
-    }
+    fn mul_assign(&mut self, rhs: Self) { unreachable!() 
+
+}
 }
 
 impl<C> PartialEq for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.scalar.eq(&other.scalar)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C, T> Reduce<T> for NonZeroScalar<C>
@@ -351,9 +351,9 @@ where
     C: CurveArithmetic,
     Scalar<C>: ReduceNonZero<T>,
 {
-    fn reduce(n: &T) -> Self {
-        <Self as ReduceNonZero<T>>::reduce_nonzero(n)
-    }
+    fn reduce(n: &T) -> Self { unreachable!() 
+
+}
 }
 
 impl<C, T> ReduceNonZero<T> for NonZeroScalar<C>
@@ -361,11 +361,11 @@ where
     C: CurveArithmetic,
     Scalar<C>: ReduceNonZero<T>,
 {
-    fn reduce_nonzero(n: &T) -> Self {
-        let scalar = Scalar::<C>::reduce_nonzero(n);
-        debug_assert!(!bool::from(scalar.is_zero()));
-        Self { scalar }
-    }
+    fn reduce_nonzero(n: &T) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<C> TryFrom<&[u8]> for NonZeroScalar<C>
@@ -399,27 +399,27 @@ impl<C> fmt::Display for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{self:X}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> fmt::LowerHex for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:x}", HexDisplay(&self.to_repr()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> fmt::UpperHex for NonZeroScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:}", HexDisplay(&self.to_repr()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> str::FromStr for NonZeroScalar<C>
@@ -428,15 +428,15 @@ where
 {
     type Err = Error;
 
-    fn from_str(hex: &str) -> Result<Self, Error> {
-        let mut bytes = FieldBytes::<C>::default();
+    fn from_str(hex: &str) -> Result<Self, Error> { unreachable!() 
 
-        if base16ct::mixed::decode(hex, &mut bytes)?.len() == bytes.len() {
-            Self::from_repr(bytes).into_option().ok_or(Error)
-        } else {
-            Err(Error)
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -447,9 +447,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        ScalarValue::from(self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -460,12 +460,12 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        let scalar = ScalarValue::deserialize(deserializer)?;
-        Self::new(scalar.into())
-            .into_option()
-            .ok_or_else(|| de::Error::custom("expected non-zero scalar"))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "dev"))]

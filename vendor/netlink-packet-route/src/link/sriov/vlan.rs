@@ -13,13 +13,13 @@ pub struct VfInfoVlan {
 }
 
 impl VfInfoVlan {
-    pub fn new(vf_id: u32, vlan_id: u32, qos: u32) -> Self {
-        Self {
-            vf_id,
-            vlan_id,
-            qos,
-        }
-    }
+    pub fn new(vf_id: u32, vlan_id: u32, qos: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 buffer!(VfInfoVlanBuffer(VF_INFO_VLAN_LEN) {

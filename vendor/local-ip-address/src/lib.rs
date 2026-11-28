@@ -176,64 +176,64 @@ pub fn local_ip() -> Result<IpAddr, Error> {
 ///
 /// For Windows systems Win32's IP Helper is used to gather the Local IP
 /// address
-pub fn local_ipv6() -> Result<IpAddr, Error> {
-    #[cfg(target_os = "linux")]
-    {
-        crate::linux::local_ipv6()
-    }
+pub fn local_ipv6() -> Result<IpAddr, Error> { unreachable!() 
 
-    #[cfg(any(
-        target_os = "freebsd",
-        target_os = "openbsd",
-        target_os = "netbsd",
-        target_os = "dragonfly",
-        target_os = "macos",
-        target_os = "android",
-        target_os = "ios",
-    ))]
-    {
-        let ifas = crate::unix::list_afinet_netifas_info()?;
 
-        ifas.into_iter()
-            .find_map(|ifa| {
-                if !ifa.is_loopback && ifa.addr.is_ipv6() && !ifa.is_mobile_data() {
-                    Some(ifa.addr)
-                } else {
-                    None
-                }
-            })
-            .ok_or(Error::LocalIpAddressNotFound)
-    }
 
-    #[cfg(target_os = "windows")]
-    {
-        use windows_sys::Win32::Networking::WinSock::AF_INET6;
 
-        let ip_addresses = crate::windows::list_local_ip_addresses(AF_INET6)?;
 
-        ip_addresses
-            .into_iter()
-            .find(|ip_address| matches!(ip_address, IpAddr::V6(_)))
-            .ok_or(Error::LocalIpAddressNotFound)
-    }
 
-    // A catch-all case to error if not implemented for OS
-    #[cfg(not(any(
-        target_os = "linux",
-        target_os = "windows",
-        target_os = "macos",
-        target_os = "freebsd",
-        target_os = "openbsd",
-        target_os = "netbsd",
-        target_os = "dragonfly",
-        target_os = "android",
-        target_os = "ios",
-    )))]
-    {
-        Err(Error::PlatformNotSupported(
-            std::env::consts::OS.to_string(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // A catch-all function to error if not implemented for OS

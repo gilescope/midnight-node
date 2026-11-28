@@ -56,13 +56,13 @@ pub enum PertError {
 }
 
 impl fmt::Display for PertError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            PertError::RangeTooSmall => "requirement min < max is not met in PERT distribution",
-            PertError::ModeRange => "mode is outside [min, max] in PERT distribution",
-            PertError::ShapeTooSmall => "shape < 0 or is NaN in PERT distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -80,34 +80,34 @@ where
     ///
     /// This is equivalent to calling `Pert::new_shape` with `shape == 4.0`.
     #[inline]
-    pub fn new(min: F, max: F, mode: F) -> Result<Pert<F>, PertError> {
-        Pert::new_with_shape(min, max, mode, F::from(4.).unwrap())
-    }
+    pub fn new(min: F, max: F, mode: F) -> Result<Pert<F>, PertError> { unreachable!() 
+
+}
 
     /// Set up the PERT distribution with defined `min`, `max`, `mode` and
     /// `shape`.
-    pub fn new_with_shape(min: F, max: F, mode: F, shape: F) -> Result<Pert<F>, PertError> {
-        if !(max > min) {
-            return Err(PertError::RangeTooSmall);
-        }
-        if !(mode >= min && max >= mode) {
-            return Err(PertError::ModeRange);
-        }
-        if !(shape >= F::from(0.).unwrap()) {
-            return Err(PertError::ShapeTooSmall);
-        }
+    pub fn new_with_shape(min: F, max: F, mode: F, shape: F) -> Result<Pert<F>, PertError> { unreachable!() 
 
-        let range = max - min;
-        let mu = (min + max + shape * mode) / (shape + F::from(2.).unwrap());
-        let v = if mu == mode {
-            shape * F::from(0.5).unwrap() + F::from(1.).unwrap()
-        } else {
-            (mu - min) * (F::from(2.).unwrap() * mode - min - max) / ((mode - mu) * (max - min))
-        };
-        let w = v * (max - mu) / (mu - min);
-        let beta = Beta::new(v, w).map_err(|_| PertError::RangeTooSmall)?;
-        Ok(Pert { min, range, beta })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Pert<F>
@@ -118,9 +118,9 @@ where
     Open01: Distribution<F>,
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        self.beta.sample(rng) * self.range + self.min
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

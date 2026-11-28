@@ -56,12 +56,12 @@ pub fn commonly_mapped_to_nothing(c: char) -> bool {
 }
 
 /// B.2 Mapping for case-folding used with NFKC.
-pub fn case_fold_for_nfkc(c: char) -> CaseFoldForNfkc {
-    let inner = match rfc3454::B_2.binary_search_by_key(&c, |e| e.0) {
-        Ok(idx) => FoldInner::Chars(rfc3454::B_2[idx].1.chars()),
-        Err(_) => FoldInner::Char(Some(c)),
-    };
-    CaseFoldForNfkc(inner)
+pub fn case_fold_for_nfkc(c: char) -> CaseFoldForNfkc { unreachable!() 
+
+
+
+
+
 }
 
 enum FoldInner {
@@ -75,17 +75,17 @@ pub struct CaseFoldForNfkc(FoldInner);
 impl Iterator for CaseFoldForNfkc {
     type Item = char;
 
-    fn next(&mut self) -> Option<char> {
-        match self.0 {
-            FoldInner::Chars(ref mut it) => it.next(),
-            FoldInner::Char(ref mut ch) => ch.take(),
-        }
-    }
+    fn next(&mut self) -> Option<char> { unreachable!() 
+
+
+
+
+}
 }
 
 /// C.1.1 ASCII space characters
-pub fn ascii_space_character(c: char) -> bool {
-    c == ' '
+pub fn ascii_space_character(c: char) -> bool { unreachable!() 
+
 }
 
 /// C.1.2 Non-ASCII space characters
@@ -226,26 +226,26 @@ pub fn bidi_l(c: char) -> bool {
 
 /// Determines if `c` is to be removed according to section 7.2 of
 /// [ITU-T Recommendation X.520 (2019)](https://www.itu.int/rec/T-REC-X.520-201910-I/en).
-pub fn x520_mapped_to_nothing(c: char) -> bool {
-    match c {
-        '\u{00AD}'
-        | '\u{1806}'
-        | '\u{034F}'
-        | '\u{180B}'..='\u{180D}'
-        | '\u{FE00}'..='\u{FE0F}'
-        | '\u{FFFC}'
-        | '\u{200B}' => true,
-        // Technically control characters, but mapped to whitespace in X.520.
-        '\u{09}' | '\u{0A}'..='\u{0D}' | '\u{85}' => false,
-        _ => c.is_control(),
-    }
+pub fn x520_mapped_to_nothing(c: char) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Determines if `c` is to be replaced by SPACE (0x20) according to section 7.2 of
 /// [ITU-T Recommendation X.520 (2019)](https://www.itu.int/rec/T-REC-X.520-201910-I/en).
-pub fn x520_mapped_to_space(c: char) -> bool {
-    match c {
-        '\u{09}' | '\u{0A}'..='\u{0D}' | '\u{85}' => true,
-        _ => c.general_category_group() == GeneralCategoryGroup::Separator,
-    }
+pub fn x520_mapped_to_space(c: char) -> bool { unreachable!() 
+
+
+
+
 }

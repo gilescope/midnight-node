@@ -19,9 +19,9 @@ use std::error::Error;
 use std::fmt::{self, Debug, Display, Formatter};
 
 impl<T: Clone + Into<Value>> From<&T> for Value {
-    fn from(val: &T) -> Value {
-        val.clone().into()
-    }
+    fn from(val: &T) -> Value { unreachable!() 
+
+}
 }
 
 macro_rules! forward_primitive_value {
@@ -132,19 +132,19 @@ impl TryFrom<&ValueAtom> for HashOutput {
 }
 
 impl From<&[u8]> for ValueAtom {
-    fn from(val: &[u8]) -> ValueAtom {
-        let mut vec = val.to_vec();
-        while let Some(0u8) = vec.last() {
-            vec.pop();
-        }
-        ValueAtom(vec)
-    }
+    fn from(val: &[u8]) -> ValueAtom { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<&ValueAtom> for Vec<u8> {
-    fn from(value: &ValueAtom) -> Vec<u8> {
-        value.0.clone()
-    }
+    fn from(value: &ValueAtom) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl From<()> for ValueAtom {
@@ -166,12 +166,12 @@ impl TryFrom<&ValueAtom> for () {
 }
 
 impl From<Vec<u8>> for ValueAtom {
-    fn from(mut value: Vec<u8>) -> ValueAtom {
-        while let Some(0u8) = value.last() {
-            value.pop();
-        }
-        ValueAtom(value)
-    }
+    fn from(mut value: Vec<u8>) -> ValueAtom { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! tuple_conversions {
@@ -242,9 +242,9 @@ tuple_conversions!(A, B, C, D, E, F, G, H, I, J, K);
 
 #[allow(clippy::from_over_into)]
 impl Into<Value> for AlignedValue {
-    fn into(self) -> Value {
-        self.value.clone()
-    }
+    fn into(self) -> Value { unreachable!() 
+
+}
 }
 
 // Implemented via From instead of into to allow Into<Value> impl above
@@ -270,45 +270,45 @@ impl<T: Into<Value> + Default> From<Option<T>> for Value {
 }
 
 impl<const N: usize> From<[u8; N]> for ValueAtom {
-    fn from(inp: [u8; N]) -> ValueAtom {
-        let mut vec = inp.to_vec();
-        while let Some(0) = vec.last() {
-            vec.pop();
-        }
-        ValueAtom(vec)
-    }
+    fn from(inp: [u8; N]) -> ValueAtom { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> TryFrom<ValueAtom> for [u8; N] {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(atom: ValueAtom) -> Result<[u8; N], InvalidBuiltinDecode> {
-        let mut buf = [0u8; N];
-        if atom.0.len() <= buf.len() {
-            buf[..atom.0.len()].copy_from_slice(&atom.0);
-            Ok(buf)
-        } else {
-            Err(InvalidBuiltinDecode(std::any::type_name::<[u8; N]>()))
-        }
-    }
+    fn try_from(atom: ValueAtom) -> Result<[u8; N], InvalidBuiltinDecode> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const N: usize> From<[u8; N]> for Value {
-    fn from(inp: [u8; N]) -> Value {
-        Value(vec![inp.into()])
-    }
+    fn from(inp: [u8; N]) -> Value { unreachable!() 
+
+}
 }
 
 impl<const N: usize> TryFrom<Value> for [u8; N] {
     type Error = InvalidBuiltinDecode;
 
-    fn try_from(mut value: Value) -> Result<[u8; N], InvalidBuiltinDecode> {
-        if value.0.len() == 1 {
-            value.0.remove(0).try_into()
-        } else {
-            Err(InvalidBuiltinDecode(std::any::type_name::<[u8; N]>()))
-        }
-    }
+    fn try_from(mut value: Value) -> Result<[u8; N], InvalidBuiltinDecode> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An error decoding data from a field-aligned binary format into a builtin
@@ -327,9 +327,9 @@ impl Display for InvalidBuiltinDecode {
 }
 
 impl From<Infallible> for InvalidBuiltinDecode {
-    fn from(e: Infallible) -> InvalidBuiltinDecode {
-        match e {}
-    }
+    fn from(e: Infallible) -> InvalidBuiltinDecode { unreachable!() 
+
+}
 }
 
 impl Error for InvalidBuiltinDecode {}

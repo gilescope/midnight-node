@@ -89,9 +89,9 @@ pub struct BlockCollection<B: BlockT> {
 
 impl<B: BlockT> BlockCollection<B> {
 	/// Create a new instance.
-	pub fn new() -> Self {
-		Self::with_metrics(None)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	pub(crate) fn with_metrics(metrics: Option<Metrics>) -> Self {
 		Self {

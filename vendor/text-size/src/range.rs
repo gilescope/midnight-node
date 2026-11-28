@@ -19,9 +19,9 @@ pub struct TextRange {
 }
 
 impl fmt::Debug for TextRange {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}..{}", self.start().raw, self.end().raw)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl TextRange {
@@ -160,9 +160,9 @@ impl TextRange {
     /// assert!(!range.contains(end));
     /// ```
     #[inline]
-    pub fn contains(self, offset: TextSize) -> bool {
-        self.start() <= offset && offset < self.end()
-    }
+    pub fn contains(self, offset: TextSize) -> bool { unreachable!() 
+
+}
 
     /// Check if this range contains an offset.
     ///
@@ -179,9 +179,9 @@ impl TextRange {
     /// assert!(range.contains_inclusive(end));
     /// ```
     #[inline]
-    pub fn contains_inclusive(self, offset: TextSize) -> bool {
-        self.start() <= offset && offset <= self.end()
-    }
+    pub fn contains_inclusive(self, offset: TextSize) -> bool { unreachable!() 
+
+}
 
     /// Check if this range completely contains another range.
     ///
@@ -199,9 +199,9 @@ impl TextRange {
     /// assert!(smaller.contains_range(smaller));
     /// ```
     #[inline]
-    pub fn contains_range(self, other: TextRange) -> bool {
-        self.start() <= other.start() && other.end() <= self.end()
-    }
+    pub fn contains_range(self, other: TextRange) -> bool { unreachable!() 
+
+}
 
     /// The range covered by both ranges, if it exists.
     /// If the ranges touch but do not overlap, the output range is empty.
@@ -219,14 +219,14 @@ impl TextRange {
     /// );
     /// ```
     #[inline]
-    pub fn intersect(self, other: TextRange) -> Option<TextRange> {
-        let start = cmp::max(self.start(), other.start());
-        let end = cmp::min(self.end(), other.end());
-        if end < start {
-            return None;
-        }
-        Some(TextRange::new(start, end))
-    }
+    pub fn intersect(self, other: TextRange) -> Option<TextRange> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Extends the range to cover `other` as well.
     ///
@@ -243,11 +243,11 @@ impl TextRange {
     /// );
     /// ```
     #[inline]
-    pub fn cover(self, other: TextRange) -> TextRange {
-        let start = cmp::min(self.start(), other.start());
-        let end = cmp::max(self.end(), other.end());
-        TextRange::new(start, end)
-    }
+    pub fn cover(self, other: TextRange) -> TextRange { unreachable!() 
+
+
+
+}
 
     /// Extends the range to cover `other` offsets as well.
     ///
@@ -261,9 +261,9 @@ impl TextRange {
     /// )
     /// ```
     #[inline]
-    pub fn cover_offset(self, offset: TextSize) -> TextRange {
-        self.cover(TextRange::empty(offset))
-    }
+    pub fn cover_offset(self, offset: TextSize) -> TextRange { unreachable!() 
+
+}
 
     /// Add an offset to this range.
     ///
@@ -274,12 +274,12 @@ impl TextRange {
     /// The unchecked version (`Add::add`) will _always_ panic on overflow,
     /// in contrast to primitive integers, which check in debug mode only.
     #[inline]
-    pub fn checked_add(self, offset: TextSize) -> Option<TextRange> {
-        Some(TextRange {
-            start: self.start.checked_add(offset)?,
-            end: self.end.checked_add(offset)?,
-        })
-    }
+    pub fn checked_add(self, offset: TextSize) -> Option<TextRange> { unreachable!() 
+
+
+
+
+}
 
     /// Subtract an offset from this range.
     ///
@@ -290,12 +290,12 @@ impl TextRange {
     /// The unchecked version (`Sub::sub`) will _always_ panic on overflow,
     /// in contrast to primitive integers, which check in debug mode only.
     #[inline]
-    pub fn checked_sub(self, offset: TextSize) -> Option<TextRange> {
-        Some(TextRange {
-            start: self.start.checked_sub(offset)?,
-            end: self.end.checked_sub(offset)?,
-        })
-    }
+    pub fn checked_sub(self, offset: TextSize) -> Option<TextRange> { unreachable!() 
+
+
+
+
+}
 
     /// Relative order of the two ranges (overlapping ranges are considered
     /// equal).
@@ -331,55 +331,55 @@ impl TextRange {
     /// assert_eq!(a.ordering(b), Ordering::Greater);
     /// ```
     #[inline]
-    pub fn ordering(self, other: TextRange) -> Ordering {
-        if self.end() <= other.start() {
-            Ordering::Less
-        } else if other.end() <= self.start() {
-            Ordering::Greater
-        } else {
-            Ordering::Equal
-        }
-    }
+    pub fn ordering(self, other: TextRange) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Index<TextRange> for str {
     type Output = str;
     #[inline]
-    fn index(&self, index: TextRange) -> &str {
-        &self[Range::<usize>::from(index)]
-    }
+    fn index(&self, index: TextRange) -> &str { unreachable!() 
+
+}
 }
 
 impl Index<TextRange> for String {
     type Output = str;
     #[inline]
-    fn index(&self, index: TextRange) -> &str {
-        &self[Range::<usize>::from(index)]
-    }
+    fn index(&self, index: TextRange) -> &str { unreachable!() 
+
+}
 }
 
 impl IndexMut<TextRange> for str {
     #[inline]
-    fn index_mut(&mut self, index: TextRange) -> &mut str {
-        &mut self[Range::<usize>::from(index)]
-    }
+    fn index_mut(&mut self, index: TextRange) -> &mut str { unreachable!() 
+
+}
 }
 
 impl IndexMut<TextRange> for String {
     #[inline]
-    fn index_mut(&mut self, index: TextRange) -> &mut str {
-        &mut self[Range::<usize>::from(index)]
-    }
+    fn index_mut(&mut self, index: TextRange) -> &mut str { unreachable!() 
+
+}
 }
 
 impl RangeBounds<TextSize> for TextRange {
-    fn start_bound(&self) -> Bound<&TextSize> {
-        Bound::Included(&self.start)
-    }
+    fn start_bound(&self) -> Bound<&TextSize> { unreachable!() 
 
-    fn end_bound(&self) -> Bound<&TextSize> {
-        Bound::Excluded(&self.end)
-    }
+}
+
+    fn end_bound(&self) -> Bound<&TextSize> { unreachable!() 
+
+}
 }
 
 impl<T> From<TextRange> for Range<T>
@@ -387,9 +387,9 @@ where
     T: From<TextSize>,
 {
     #[inline]
-    fn from(r: TextRange) -> Self {
-        r.start().into()..r.end().into()
-    }
+    fn from(r: TextRange) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! ops {
@@ -417,19 +417,19 @@ macro_rules! ops {
 impl Add<TextSize> for TextRange {
     type Output = TextRange;
     #[inline]
-    fn add(self, offset: TextSize) -> TextRange {
-        self.checked_add(offset)
-            .expect("TextRange +offset overflowed")
-    }
+    fn add(self, offset: TextSize) -> TextRange { unreachable!() 
+
+
+}
 }
 
 impl Sub<TextSize> for TextRange {
     type Output = TextRange;
     #[inline]
-    fn sub(self, offset: TextSize) -> TextRange {
-        self.checked_sub(offset)
-            .expect("TextRange -offset overflowed")
-    }
+    fn sub(self, offset: TextSize) -> TextRange { unreachable!() 
+
+
+}
 }
 
 ops!(impl Add for TextRange by fn add = +);
@@ -440,9 +440,9 @@ where
     TextRange: Add<A, Output = TextRange>,
 {
     #[inline]
-    fn add_assign(&mut self, rhs: A) {
-        *self = *self + rhs
-    }
+    fn add_assign(&mut self, rhs: A) { unreachable!() 
+
+}
 }
 
 impl<S> SubAssign<S> for TextRange
@@ -450,7 +450,7 @@ where
     TextRange: Sub<S, Output = TextRange>,
 {
     #[inline]
-    fn sub_assign(&mut self, rhs: S) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: S) { unreachable!() 
+
+}
 }

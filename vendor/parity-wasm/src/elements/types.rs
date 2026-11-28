@@ -83,16 +83,16 @@ impl Serialize for ValueType {
 }
 
 impl fmt::Display for ValueType {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match *self {
-			ValueType::I32 => write!(f, "i32"),
-			ValueType::I64 => write!(f, "i64"),
-			ValueType::F32 => write!(f, "f32"),
-			ValueType::F64 => write!(f, "f64"),
-			#[cfg(feature = "simd")]
-			ValueType::V128 => write!(f, "v128"),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Block type which is basically `ValueType` + NoResult (to define blocks that have no return type)
@@ -169,13 +169,13 @@ impl Default for FunctionType {
 
 impl FunctionType {
 	/// New function type given the params and results as vectors
-	pub fn new(params: Vec<ValueType>, results: Vec<ValueType>) -> Self {
-		FunctionType { form: 0x60, params, results }
-	}
+	pub fn new(params: Vec<ValueType>, results: Vec<ValueType>) -> Self { unreachable!() 
+
+}
 	/// Function form (currently only valid value is `0x60`)
-	pub fn form(&self) -> u8 {
-		self.form
-	}
+	pub fn form(&self) -> u8 { unreachable!() 
+
+}
 	/// Parameters in the function signature.
 	pub fn params(&self) -> &[ValueType] {
 		&self.params

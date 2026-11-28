@@ -16,70 +16,70 @@ pub struct LoggingConsumer {
 
 impl LoggingConsumer {
     /// Creates a new instance of the logging consumer.
-    pub fn new() -> Self {
-        Self {
-            stdout_level: log::Level::Info,
-            stderr_level: log::Level::Info,
-            prefix: None,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the log level for standard out. By default, this is `INFO`.
-    pub fn with_stdout_level(mut self, level: log::Level) -> Self {
-        self.stdout_level = level;
-        self
-    }
+    pub fn with_stdout_level(mut self, level: log::Level) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the log level for standard error. By default, this is `INFO`.
-    pub fn with_stderr_level(mut self, level: log::Level) -> Self {
-        self.stderr_level = level;
-        self
-    }
+    pub fn with_stderr_level(mut self, level: log::Level) -> Self { unreachable!() 
+
+
+}
 
     /// Sets a prefix to be added to each log message (space will be added between prefix and message).
-    pub fn with_prefix(mut self, prefix: impl Into<String>) -> Self {
-        self.prefix = Some(prefix.into());
-        self
-    }
+    pub fn with_prefix(mut self, prefix: impl Into<String>) -> Self { unreachable!() 
 
-    fn format_message<'a>(&self, message: &'a str) -> Cow<'a, str> {
-        // Remove trailing newlines
-        let message = message.trim_end_matches(['\n', '\r']);
 
-        if let Some(prefix) = &self.prefix {
-            Cow::Owned(format!("{prefix} {message}"))
-        } else {
-            Cow::Borrowed(message)
-        }
-    }
+}
+
+    fn format_message<'a>(&self, message: &'a str) -> Cow<'a, str> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for LoggingConsumer {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl LogConsumer for LoggingConsumer {
-    fn accept<'a>(&'a self, record: &'a LogFrame) -> BoxFuture<'a, ()> {
-        async move {
-            match record {
-                LogFrame::StdOut(bytes) => {
-                    log::log!(
-                        self.stdout_level,
-                        "{}",
-                        self.format_message(&String::from_utf8_lossy(bytes))
-                    );
-                }
-                LogFrame::StdErr(bytes) => {
-                    log::log!(
-                        self.stderr_level,
-                        "{}",
-                        self.format_message(&String::from_utf8_lossy(bytes))
-                    );
-                }
-            }
-        }
-        .boxed()
-    }
+    fn accept<'a>(&'a self, record: &'a LogFrame) -> BoxFuture<'a, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

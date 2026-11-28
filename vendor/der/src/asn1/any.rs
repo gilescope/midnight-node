@@ -48,21 +48,21 @@ impl<'a> AnyRef<'a> {
     }
 
     /// Infallible creation of an [`AnyRef`] from a [`BytesRef`].
-    pub(crate) fn from_tag_and_value(tag: Tag, value: &'a BytesRef) -> Self {
-        Self { tag, value }
-    }
+    pub(crate) fn from_tag_and_value(tag: Tag, value: &'a BytesRef) -> Self { unreachable!() 
+
+}
 
     /// Get the raw value for this [`AnyRef`] type as a byte slice.
     #[must_use]
-    pub fn value(self) -> &'a [u8] {
-        self.value.as_slice()
-    }
+    pub fn value(self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Returns [`Tag`] and [`Length`] of self.
     #[must_use]
-    pub fn header(&self) -> Header {
-        Header::new(self.tag, self.value.len())
-    }
+    pub fn header(&self) -> Header { unreachable!() 
+
+}
 
     /// Attempt to decode this [`AnyRef`] type into the inner value.
     ///
@@ -71,9 +71,9 @@ impl<'a> AnyRef<'a> {
     pub fn decode_as<T>(self) -> Result<T, <T as DecodeValue<'a>>::Error>
     where
         T: Choice<'a> + DecodeValue<'a>,
-    {
-        self.decode_as_encoding(EncodingRules::Der)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to decode this [`AnyRef`] type into the inner value.
     ///
@@ -85,22 +85,22 @@ impl<'a> AnyRef<'a> {
     ) -> Result<T, <T as DecodeValue<'a>>::Error>
     where
         T: Choice<'a> + DecodeValue<'a>,
-    {
-        if !T::can_decode(self.tag) {
-            return Err(self.tag.unexpected_error(None).to_error().into());
-        }
+    { unreachable!() 
 
-        let mut decoder = SliceReader::new_with_encoding_rules(self.value(), encoding)?;
-        let result = T::decode_value(&mut decoder, self.header())?;
-        decoder.finish()?;
-        Ok(result)
-    }
+
+
+
+
+
+
+
+}
 
     /// Is this value an ASN.1 `NULL` value?
     #[must_use]
-    pub fn is_null(self) -> bool {
-        self == Self::NULL
-    }
+    pub fn is_null(self) -> bool { unreachable!() 
+
+}
 
     /// Attempt to decode this value an ASN.1 `SEQUENCE`, creating a new
     /// nested reader and calling the provided argument with it.
@@ -111,75 +111,75 @@ impl<'a> AnyRef<'a> {
     where
         F: FnOnce(&mut SliceReader<'a>) -> Result<T, E>,
         E: From<Error>,
-    {
-        self.tag.assert_eq(Tag::Sequence)?;
-        let mut reader = SliceReader::new(self.value.as_slice())?;
-        let result = f(&mut reader)?;
-        reader.finish()?;
-        Ok(result)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Choice<'a> for AnyRef<'a> {
-    fn can_decode(_: Tag) -> bool {
-        true
-    }
+    fn can_decode(_: Tag) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> Decode<'a> for AnyRef<'a> {
     type Error = Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<AnyRef<'a>, Error> {
-        let header = Header::decode(reader)?;
-        Self::decode_value(reader, header)
-    }
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<AnyRef<'a>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'a> DecodeValue<'a> for AnyRef<'a> {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> {
-        Ok(Self {
-            tag: header.tag(),
-            value: <&'a BytesRef>::decode_value(reader, header)?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl EncodeValue for AnyRef<'_> {
-    fn value_len(&self) -> Result<Length, Error> {
-        Ok(self.value.len())
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        writer.write(self.value())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl Tagged for AnyRef<'_> {
-    fn tag(&self) -> Tag {
-        self.tag
-    }
+    fn tag(&self) -> Tag { unreachable!() 
+
+}
 }
 
 impl ValueOrd for AnyRef<'_> {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        self.value.der_cmp(other.value)
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 impl<'a> From<AnyRef<'a>> for &'a BytesRef {
-    fn from(any: AnyRef<'a>) -> &'a BytesRef {
-        any.value
-    }
+    fn from(any: AnyRef<'a>) -> &'a BytesRef { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for AnyRef<'a> {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<AnyRef<'a>, Error> {
-        AnyRef::from_der(bytes)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<AnyRef<'a>, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -210,22 +210,22 @@ mod allocating {
         ///
         /// # Errors
         /// If `bytes` is too long.
-        pub fn new(tag: Tag, bytes: impl Into<Box<[u8]>>) -> Result<Self, Error> {
-            let value = BytesOwned::new(bytes)?;
-            Ok(Self { tag, value })
-        }
+        pub fn new(tag: Tag, bytes: impl Into<Box<[u8]>>) -> Result<Self, Error> { unreachable!() 
+
+
+}
 
         /// Allow access to value
         #[must_use]
-        pub fn value(&self) -> &[u8] {
-            self.value.as_slice()
-        }
+        pub fn value(&self) -> &[u8] { unreachable!() 
+
+}
 
         /// Returns [`Tag`] and [`Length`] of self.
         #[must_use]
-        pub fn header(&self) -> Header {
-            Header::new(self.tag, self.value.len())
-        }
+        pub fn header(&self) -> Header { unreachable!() 
+
+}
 
         /// Attempt to decode this [`Any`] type into the inner value.
         ///
@@ -234,9 +234,9 @@ mod allocating {
         pub fn decode_as<'a, T>(&'a self) -> Result<T, <T as DecodeValue<'a>>::Error>
         where
             T: Choice<'a> + DecodeValue<'a>,
-        {
-            self.decode_as_encoding(EncodingRules::Der)
-        }
+        { unreachable!() 
+
+}
 
         /// Attempt to decode this [`Any`] type into the inner value with the given encoding rules.
         ///
@@ -248,9 +248,9 @@ mod allocating {
         ) -> Result<T, <T as DecodeValue<'a>>::Error>
         where
             T: Choice<'a> + DecodeValue<'a>,
-        {
-            self.to_ref().decode_as_encoding(encoding)
-        }
+        { unreachable!() 
+
+}
 
         /// Encode the provided type as an [`Any`] value.
         ///
@@ -259,12 +259,12 @@ mod allocating {
         pub fn encode_from<T>(msg: &T) -> Result<Self, Error>
         where
             T: Tagged + EncodeValue,
-        {
-            let encoded_len = usize::try_from(msg.value_len()?)?;
-            let mut buf = vec![0u8; encoded_len];
-            encode_value_to_slice(&mut buf, msg)?;
-            Any::new(msg.tag(), buf)
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         /// Attempt to decode this value an ASN.1 `SEQUENCE`, creating a new
         /// nested reader and calling the provided argument with it.
@@ -275,118 +275,118 @@ mod allocating {
         where
             F: FnOnce(&mut SliceReader<'a>) -> Result<T, E>,
             E: From<Error>,
-        {
-            AnyRef::from(self).sequence(f)
-        }
+        { unreachable!() 
+
+}
 
         /// [`Any`] representation of the ASN.1 `NULL` type.
         #[must_use]
-        pub fn null() -> Self {
-            Self {
-                tag: Tag::Null,
-                value: BytesOwned::default(),
-            }
-        }
+        pub fn null() -> Self { unreachable!() 
+
+
+
+
+}
 
         /// Create a new [`AnyRef`] from the provided [`Any`] owned tag and bytes.
         #[must_use]
-        pub fn to_ref(&self) -> AnyRef<'_> {
-            AnyRef {
-                tag: self.tag,
-                value: self.value.as_ref(),
-            }
-        }
+        pub fn to_ref(&self) -> AnyRef<'_> { unreachable!() 
+
+
+
+
+}
     }
 
     impl Choice<'_> for Any {
-        fn can_decode(_: Tag) -> bool {
-            true
-        }
+        fn can_decode(_: Tag) -> bool { unreachable!() 
+
+}
     }
 
     impl<'a> Decode<'a> for Any {
         type Error = Error;
 
-        fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self, Error> {
-            let header = Header::decode(reader)?;
-            read_value(reader, header, Self::decode_value)
-        }
+        fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self, Error> { unreachable!() 
+
+
+}
     }
 
     impl<'a> DecodeValue<'a> for Any {
         type Error = Error;
 
-        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> {
-            Ok(Self {
-                tag: header.tag(),
-                value: BytesOwned::decode_value(reader, header)?,
-            })
-        }
+        fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
     }
 
     impl EncodeValue for Any {
-        fn value_len(&self) -> Result<Length, Error> {
-            Ok(self.value.len())
-        }
+        fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-        fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-            writer.write(self.value.as_slice())
-        }
+}
+
+        fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
     }
 
     impl<'a> From<&'a Any> for AnyRef<'a> {
-        fn from(any: &'a Any) -> AnyRef<'a> {
-            any.to_ref()
-        }
+        fn from(any: &'a Any) -> AnyRef<'a> { unreachable!() 
+
+}
     }
 
     impl Tagged for Any {
-        fn tag(&self) -> Tag {
-            self.tag
-        }
+        fn tag(&self) -> Tag { unreachable!() 
+
+}
     }
 
     impl ValueOrd for Any {
-        fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-            self.value.der_cmp(&other.value)
-        }
+        fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
     }
 
     impl<'a, T> From<T> for Any
     where
         T: Into<AnyRef<'a>>,
     {
-        fn from(input: T) -> Any {
-            let anyref: AnyRef<'a> = input.into();
-            Self {
-                tag: anyref.tag(),
-                value: BytesOwned::from(anyref.value),
-            }
-        }
+        fn from(input: T) -> Any { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<'a> RefToOwned<'a> for AnyRef<'a> {
         type Owned = Any;
-        fn ref_to_owned(&self) -> Self::Owned {
-            Any {
-                tag: self.tag(),
-                value: BytesOwned::from(self.value),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+
+}
     }
 
     impl OwnedToRef for Any {
         type Borrowed<'a> = AnyRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            self.into()
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+}
     }
 
     impl Any {
         /// Is this value an ASN.1 `NULL` value?
         #[must_use]
-        pub fn is_null(&self) -> bool {
-            self.owned_to_ref() == AnyRef::NULL
-        }
+        pub fn is_null(&self) -> bool { unreachable!() 
+
+}
     }
 }

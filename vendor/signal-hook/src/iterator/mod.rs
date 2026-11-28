@@ -160,9 +160,9 @@ impl<E: Exfiltrator> SignalsInfo<E> {
     ///
     /// The same restrictions (panics, errors) apply as for the [`Handle::add_signal`]
     /// method.
-    pub fn add_signal(&self, signal: c_int) -> Result<(), Error> {
-        self.handle().add_signal(signal)
-    }
+    pub fn add_signal(&self, signal: c_int) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Returns an iterator of already received signals.
     ///
@@ -173,9 +173,9 @@ impl<E: Exfiltrator> SignalsInfo<E> {
     ///
     /// This method returns immediately (does not block) and may produce an empty iterator if there
     /// are no signals ready.
-    pub fn pending(&mut self) -> Pending<E> {
-        self.0.pending()
-    }
+    pub fn pending(&mut self) -> Pending<E> { unreachable!() 
+
+}
 
     /// Block until the stream contains some bytes.
     ///
@@ -205,25 +205,25 @@ impl<E: Exfiltrator> SignalsInfo<E> {
     /// another thread this method will return immediately.
     ///
     /// Note that the blocking is done in this method, not in the iterator.
-    pub fn wait(&mut self) -> Pending<E> {
-        match self.0.poll_pending(&mut Self::has_signals) {
-            Ok(Some(pending)) => pending,
-            // Because of the blocking has_signals method the poll_pending method
-            // only returns None if the instance is closed. But we want to return
-            // a possibly empty pending object anyway.
-            Ok(None) => self.pending(),
-            // Users can't manipulate the internal file descriptors and the way we use them
-            // shouldn't produce any errors. So it is OK to panic.
-            Err(error) => panic!("Unexpected error: {}", error),
-        }
-    }
+    pub fn wait(&mut self) -> Pending<E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Is it closed?
     ///
     /// See [`close`][Handle::close].
-    pub fn is_closed(&self) -> bool {
-        self.handle().is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Get an infinite iterator over arriving signals.
     ///
@@ -271,9 +271,9 @@ impl<E: Exfiltrator> SignalsInfo<E> {
     /// Get a shareable handle to a [`Handle`] for this instance.
     ///
     /// This can be used to add further signals or close the [`Signals`] instance.
-    pub fn handle(&self) -> Handle {
-        self.0.handle()
-    }
+    pub fn handle(&self) -> Handle { unreachable!() 
+
+}
 }
 
 impl<E> Debug for SignalsInfo<E>
@@ -281,9 +281,9 @@ where
     E: Debug + Exfiltrator,
     E::Storage: Debug,
 {
-    fn fmt(&self, fmt: &mut Formatter) -> FmtResult {
-        fmt.debug_tuple("Signals").field(&self.0).finish()
-    }
+    fn fmt(&self, fmt: &mut Formatter) -> FmtResult { unreachable!() 
+
+}
 }
 
 impl<'a, E: Exfiltrator> IntoIterator for &'a mut SignalsInfo<E> {

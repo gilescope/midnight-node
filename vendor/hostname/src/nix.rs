@@ -43,46 +43,46 @@ fn wrap_buffer(mut bytes: Vec<u8>) -> OsString {
 }
 
 #[cfg(feature = "set")]
-pub fn set(hostname: &OsStr) -> io::Result<()> {
-    #[cfg(not(any(
-        target_os = "dragonfly",
-        target_os = "freebsd",
-        target_os = "ios",
-        target_os = "macos",
-        target_os = "solaris",
-        target_os = "illumos"
-    )))]
-    #[allow(non_camel_case_types)]
-    type hostname_len_t = libc::size_t;
+pub fn set(hostname: &OsStr) -> io::Result<()> { unreachable!() 
 
-    #[cfg(any(
-        target_os = "dragonfly",
-        target_os = "freebsd",
-        target_os = "ios",
-        target_os = "macos",
-        target_os = "solaris",
-        target_os = "illumos"
-    ))]
-    #[allow(non_camel_case_types)]
-    type hostname_len_t = libc::c_int;
 
-    #[allow(clippy::unnecessary_cast)]
-    // Cast is needed for the `libc::c_int` type
-    if hostname.len() > hostname_len_t::MAX as usize {
-        return Err(io::Error::other("hostname too long"));
-    }
 
-    let size = hostname.len() as hostname_len_t;
 
-    #[allow(trivial_casts)]
-    let result =
-        unsafe { libc::sethostname(hostname.as_bytes().as_ptr() as *const libc::c_char, size) };
 
-    if result != 0 {
-        Err(io::Error::last_os_error())
-    } else {
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

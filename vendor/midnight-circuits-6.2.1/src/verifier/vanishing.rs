@@ -58,12 +58,12 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
 pub(crate) fn read_commitments_before_y<S: SelfEmulation>(
     layouter: &mut impl Layouter<S::F>,
     transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> {
-    let random_poly_commitment = transcript_gadget.read_point(layouter)?;
+) -> Result<Committed<S>, Error> { unreachable!() 
 
-    Ok(Committed {
-        random_poly_commitment,
-    })
+
+
+
+
 }
 
 impl<S: SelfEmulation> Committed<S> {
@@ -72,16 +72,16 @@ impl<S: SelfEmulation> Committed<S> {
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
         quotient_poly_degree: usize,
-    ) -> Result<Constructed<S>, Error> {
-        let h_commitments = (0..quotient_poly_degree)
-            .map(|_| transcript_gadget.read_point(layouter))
-            .collect::<Result<Vec<_>, Error>>()?;
+    ) -> Result<Constructed<S>, Error> { unreachable!() 
 
-        Ok(Constructed {
-            h_commitments,
-            random_poly_commitment: self.random_poly_commitment,
-        })
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> Constructed<S> {
@@ -89,15 +89,15 @@ impl<S: SelfEmulation> Constructed<S> {
         self,
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<PartiallyEvaluated<S>, Error> {
-        let random_eval = transcript_gadget.read_scalar(layouter)?;
+    ) -> Result<PartiallyEvaluated<S>, Error> { unreachable!() 
 
-        Ok(PartiallyEvaluated {
-            h_commitments: self.h_commitments,
-            random_poly_commitment: self.random_poly_commitment,
-            random_eval,
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> PartiallyEvaluated<S> {
@@ -109,32 +109,32 @@ impl<S: SelfEmulation> PartiallyEvaluated<S> {
         y: &AssignedNative<S::F>,
         xn: &AssignedNative<S::F>,
         splitting_factor: &AssignedNative<S::F>,
-    ) -> Result<Evaluated<S>, Error> {
-        let expected_h_eval = {
-            let num = try_reduce(expressions.iter().cloned(), |h_eval, v| {
-                // h_eval * y + v
-                mul_add(layouter, scalar_chip, &h_eval, y, &v)
-            })?;
-            let den = scalar_chip.add_constant(layouter, xn, -S::F::ONE)?;
-            scalar_chip.div(layouter, &num, &den)?
-        };
+    ) -> Result<Evaluated<S>, Error> { unreachable!() 
 
-        let splitting_factor = AssignedBoundedScalar::new(splitting_factor, None);
-        let mut acc = AssignedBoundedScalar::one(layouter, scalar_chip)?;
 
-        let mut h_commitment = AssignedMsm::from_term(&acc, &self.h_commitments[0]);
-        for h_com in self.h_commitments.iter().skip(1) {
-            acc = mul_bounded_scalars(layouter, scalar_chip, &acc, &splitting_factor)?;
-            h_commitment.add_term(&acc, h_com);
-        }
 
-        Ok(Evaluated {
-            h_commitment,
-            random_poly_commitment: self.random_poly_commitment.clone(),
-            expected_h_eval,
-            random_eval: self.random_eval.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> Evaluated<S> {
@@ -142,10 +142,10 @@ impl<S: SelfEmulation> Evaluated<S> {
         &self,
         one: &AssignedBoundedScalar<S::F>, // 1
         x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> {
-        vec![
-            VerifierQuery::new_from_msm(x, &self.h_commitment, &self.expected_h_eval),
-            VerifierQuery::new(one, x, &self.random_poly_commitment, &self.random_eval),
-        ]
-    }
+    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+
+
+
+
+}
 }

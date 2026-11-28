@@ -52,9 +52,9 @@ impl From<ExprClosure> for Callable {
 }
 
 impl From<Callable> for Expr {
-    fn from(value: Callable) -> Self {
-        value.call
-    }
+    fn from(value: Callable) -> Self { unreachable!() 
+
+}
 }
 
 impl FromMeta for Callable {

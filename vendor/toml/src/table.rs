@@ -21,9 +21,9 @@ impl Table {
     pub fn try_from<T>(value: T) -> Result<Self, crate::ser::Error>
     where
         T: ser::Serialize,
-    {
-        value.serialize(TableSerializer)
-    }
+    { unreachable!() 
+
+}
 
     /// Interpret a `toml::Table` as an instance of type `T`.
     ///
@@ -35,18 +35,18 @@ impl Table {
     pub fn try_into<'de, T>(self) -> Result<T, crate::de::Error>
     where
         T: de::Deserialize<'de>,
-    {
-        de::Deserialize::deserialize(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "display")]
 impl core::fmt::Display for Table {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        crate::ser::to_string(self)
-            .expect("Unable to represent value as string")
-            .fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "parse")]
@@ -61,15 +61,15 @@ impl ser::Serialize for Table {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        use serde_core::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.len()))?;
-        for (k, v) in self {
-            map.serialize_key(k)?;
-            map.serialize_value(v)?;
-        }
-        map.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::Deserialize<'de> for Table {
@@ -120,9 +120,9 @@ impl<'de> de::Deserializer<'de> for Table {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, crate::de::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Value::Table(self).deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn deserialize_enum<V>(
@@ -133,18 +133,18 @@ impl<'de> de::Deserializer<'de> for Table {
     ) -> Result<V::Value, crate::de::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Value::Table(self).deserialize_enum(name, variants, visitor)
-    }
+    { unreachable!() 
+
+}
 
     // `None` is interpreted as a missing field so be sure to implement `Some`
     // as a present field.
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, crate::de::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Value::Table(self).deserialize_option(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -153,9 +153,9 @@ impl<'de> de::Deserializer<'de> for Table {
     ) -> Result<V::Value, crate::de::Error>
     where
         V: de::Visitor<'de>,
-    {
-        Value::Table(self).deserialize_newtype_struct(name, visitor)
-    }
+    { unreachable!() 
+
+}
 
     serde_core::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string unit seq
@@ -167,9 +167,9 @@ impl<'de> de::Deserializer<'de> for Table {
 impl de::IntoDeserializer<'_, crate::de::Error> for Table {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self {
-        self
-    }
+    fn into_deserializer(self) -> Self { unreachable!() 
+
+}
 }
 
 pub(crate) struct TableSerializer;
@@ -186,78 +186,78 @@ impl ser::Serializer for TableSerializer {
     type SerializeStruct = SerializeMap;
     type SerializeStructVariant = ser::Impossible<Self::Ok, Self::Error>;
 
-    fn serialize_bool(self, _value: bool) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_bool(self, _value: bool) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_i8(self, _value: i8) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_i16(self, _value: i16) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_i8(self, _value: i8) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_i32(self, _value: i32) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_i64(self, _value: i64) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_i16(self, _value: i16) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_u8(self, _value: u8) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_u16(self, _value: u16) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_i32(self, _value: i32) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_u32(self, _value: u32) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_u64(self, _value: u64) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_i64(self, _value: i64) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_f32(self, _value: f32) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_f64(self, _value: f64) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_u8(self, _value: u8) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_char(self, _value: char) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_str(self, _value: &str) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_u16(self, _value: u16) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_bytes(self, _value: &[u8]) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_unit(self) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_u32(self, _value: u32) -> Result<Table, crate::ser::Error> { unreachable!() 
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
+
+    fn serialize_u64(self, _value: u64) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _value: f32) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _value: f64) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _value: char) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _value: &str) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _value: &[u8]) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit(self) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(Some(name)))
-    }
+    ) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -266,9 +266,9 @@ impl ser::Serializer for TableSerializer {
     ) -> Result<Table, crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        value.serialize(self)
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -279,39 +279,39 @@ impl ser::Serializer for TableSerializer {
     ) -> Result<Table, crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        let value = value.serialize(crate::value::ValueSerializer)?;
-        let mut table = Table::new();
-        table.insert(variant.to_owned(), value);
-        Ok(table)
-    }
+    { unreachable!() 
 
-    fn serialize_none(self) -> Result<Table, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_none())
-    }
+
+
+
+}
+
+    fn serialize_none(self) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<Table, crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        value.serialize(self)
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(None))
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, crate::ser::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(Some(name)))
-    }
+    ) -> Result<Self::SerializeTupleStruct, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -319,21 +319,21 @@ impl ser::Serializer for TableSerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(Some(name)))
-    }
+    ) -> Result<Self::SerializeTupleVariant, crate::ser::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, crate::ser::Error> {
-        Ok(SerializeMap::new())
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStruct, crate::ser::Error> {
-        self.serialize_map(Some(len))
-    }
+    ) -> Result<Self::SerializeStruct, crate::ser::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -341,9 +341,9 @@ impl ser::Serializer for TableSerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, crate::ser::Error> {
-        Err(crate::ser::Error::unsupported_type(Some(name)))
-    }
+    ) -> Result<Self::SerializeStructVariant, crate::ser::Error> { unreachable!() 
+
+}
 }
 
 pub(crate) struct SerializeMap {
@@ -352,19 +352,19 @@ pub(crate) struct SerializeMap {
 }
 
 impl SerializeMap {
-    pub(crate) fn new() -> Self {
-        Self {
-            map: Table::new(),
-            next_key: None,
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
 
-    pub(crate) fn with_capacity(capacity: usize) -> Self {
-        Self {
-            map: Table::with_capacity(capacity),
-            next_key: None,
-        }
-    }
+
+
+
+}
+
+    pub(crate) fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl ser::SerializeMap for SerializeMap {
@@ -374,35 +374,35 @@ impl ser::SerializeMap for SerializeMap {
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        match Value::try_from(key)? {
-            Value::String(s) => self.next_key = Some(s),
-            _ => return Err(crate::ser::Error::key_not_string()),
-        };
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        let key = self.next_key.take();
-        let key = key.expect("serialize_value called before serialize_key");
-        match Value::try_from(value) {
-            Ok(value) => {
-                self.map.insert(key, value);
-            }
-            Err(crate::ser::Error {
-                inner: crate::ser::ErrorInner::UnsupportedNone,
-            }) => {}
-            Err(e) => return Err(e),
-        }
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Table, crate::ser::Error> {
-        Ok(self.map)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
 }
 
 impl ser::SerializeStruct for SerializeMap {
@@ -412,12 +412,12 @@ impl ser::SerializeStruct for SerializeMap {
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), crate::ser::Error>
     where
         T: ser::Serialize + ?Sized,
-    {
-        ser::SerializeMap::serialize_key(self, key)?;
-        ser::SerializeMap::serialize_value(self, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Table, crate::ser::Error> {
-        ser::SerializeMap::end(self)
-    }
+
+}
+
+    fn end(self) -> Result<Table, crate::ser::Error> { unreachable!() 
+
+}
 }

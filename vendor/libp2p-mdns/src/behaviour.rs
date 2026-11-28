@@ -83,19 +83,19 @@ pub mod async_io {
         type Watcher = IfWatcher;
         type TaskHandle = JoinHandle<()>;
 
-        fn new_watcher() -> Result<Self::Watcher, std::io::Error> {
-            IfWatcher::new()
-        }
+        fn new_watcher() -> Result<Self::Watcher, std::io::Error> { unreachable!() 
 
-        fn spawn(task: impl Future<Output = ()> + Send + 'static) -> JoinHandle<()> {
-            async_std::task::spawn(task)
-        }
+}
+
+        fn spawn(task: impl Future<Output = ()> + Send + 'static) -> JoinHandle<()> { unreachable!() 
+
+}
     }
 
     impl Abort for JoinHandle<()> {
-        fn abort(self) {
-            async_std::task::spawn(self.cancel());
-        }
+        fn abort(self) { unreachable!() 
+
+}
     }
 
     pub type Behaviour = super::Behaviour<AsyncIo>;
@@ -199,9 +199,9 @@ where
 
     /// Returns true if the given `PeerId` is in the list of nodes discovered through mDNS.
     #[deprecated(note = "Use `discovered_nodes` iterator instead.")]
-    pub fn has_node(&self, peer_id: &PeerId) -> bool {
-        self.discovered_nodes().any(|p| p == peer_id)
-    }
+    pub fn has_node(&self, peer_id: &PeerId) -> bool { unreachable!() 
+
+}
 
     /// Returns the list of nodes that we have discovered through mDNS and that are not expired.
     pub fn discovered_nodes(&self) -> impl ExactSizeIterator<Item = &PeerId> {
@@ -210,15 +210,15 @@ where
 
     /// Expires a node before the ttl.
     #[deprecated(note = "Unused API. Will be removed in the next release.")]
-    pub fn expire_node(&mut self, peer_id: &PeerId) {
-        let now = Instant::now();
-        for (peer, _addr, expires) in &mut self.discovered_nodes {
-            if peer == peer_id {
-                *expires = now;
-            }
-        }
-        self.closest_expiration = Some(P::Timer::at(now));
-    }
+    pub fn expire_node(&mut self, peer_id: &PeerId) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<P> NetworkBehaviour for Behaviour<P>
@@ -234,9 +234,9 @@ where
         _: PeerId,
         _: &Multiaddr,
         _: &Multiaddr,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        Ok(dummy::ConnectionHandler)
-    }
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
+
+}
 
     fn handle_pending_outbound_connection(
         &mut self,
@@ -265,18 +265,18 @@ where
         _: &Multiaddr,
         _: Endpoint,
         _: PortUse,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        Ok(dummy::ConnectionHandler)
-    }
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
+
+}
 
     fn on_connection_handler_event(
         &mut self,
         _: PeerId,
         _: ConnectionId,
         ev: THandlerOutEvent<Self>,
-    ) {
-        void::unreachable(ev)
-    }
+    ) { unreachable!() 
+
+}
 
     fn on_swarm_event(&mut self, event: FromSwarm) {
         self.listen_addresses

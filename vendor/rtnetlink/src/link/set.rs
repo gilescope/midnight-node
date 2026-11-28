@@ -14,25 +14,25 @@ pub struct LinkSetRequest {
 }
 
 impl LinkSetRequest {
-    pub(crate) fn new(handle: Handle, message: LinkMessage) -> Self {
-        LinkSetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: LinkMessage) -> Self { unreachable!() 
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let LinkSetRequest {
-            mut handle,
-            message,
-        } = self;
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::SetLink(message));
-        req.header.flags =
-            NLM_F_REQUEST | NLM_F_ACK | NLM_F_EXCL | NLM_F_CREATE;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

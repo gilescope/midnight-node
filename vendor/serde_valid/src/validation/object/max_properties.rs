@@ -55,13 +55,13 @@ impl<T> ValidateMaxProperties for T
 where
     T: Size,
 {
-    fn validate_max_properties(&self, max_properties: usize) -> Result<(), MaxPropertiesError> {
-        if max_properties >= self.size() {
-            Ok(())
-        } else {
-            Err(MaxPropertiesError::new(max_properties))
-        }
-    }
+    fn validate_max_properties(&self, max_properties: usize) -> Result<(), MaxPropertiesError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

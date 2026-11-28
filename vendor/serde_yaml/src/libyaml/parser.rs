@@ -161,37 +161,37 @@ unsafe fn optional_tag(tag: *const u8) -> Option<Tag> {
 }
 
 impl<'input> Debug for Scalar<'input> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let Scalar {
-            anchor,
-            tag,
-            value,
-            style,
-            repr: _,
-        } = self;
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        struct LossySlice<'a>(&'a [u8]);
 
-        impl<'a> Debug for LossySlice<'a> {
-            fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                cstr::debug_lossy(self.0, formatter)
-            }
-        }
 
-        formatter
-            .debug_struct("Scalar")
-            .field("anchor", anchor)
-            .field("tag", tag)
-            .field("value", &LossySlice(value))
-            .field("style", style)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for Anchor {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        cstr::debug_lossy(&self.0, formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'input> Drop for ParserPinned<'input> {

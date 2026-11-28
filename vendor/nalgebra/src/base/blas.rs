@@ -250,26 +250,26 @@ where
     where
         SB: RawStorage<T, R2, C2>,
         ShapeConstraint: DimEq<C, R2> + DimEq<R, C2>,
-    {
-        let (nrows, ncols) = self.shape();
-        assert_eq!(
-            (ncols, nrows),
-            rhs.shape(),
-            "Transposed dot product dimension mismatch."
-        );
+    { unreachable!() 
 
-        let mut res = T::zero();
 
-        for j in 0..self.nrows() {
-            for i in 0..self.ncols() {
-                res += unsafe {
-                    self.get_unchecked((j, i)).clone() * rhs.get_unchecked((i, j)).clone()
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # BLAS functions
@@ -350,10 +350,10 @@ where
         SB: Storage<T, R2, C2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<D, R2> + AreMultipliable<R2, C2, D3, U1>,
-    {
-        // Safety: this is safe because we are passing Status == Init.
-        unsafe { gemv_uninit(Init, self, alpha, a, x, beta) }
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline(always)]
     fn xxgemv<D2: Dim, D3: Dim, SB, SC>(
@@ -451,9 +451,9 @@ where
         SB: Storage<T, D2, D2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<D, D2> + AreMultipliable<D2, D2, D3, U1>,
-    {
-        self.xxgemv(alpha, a, x, beta, |a, b| a.dot(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Computes `self = alpha * a * x + beta * self`, where `a` is an **hermitian** matrix, `x` a
     /// vector, and `alpha, beta` two scalars.
@@ -568,9 +568,9 @@ where
         SB: Storage<T, R2, C2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<D, C2> + AreMultipliable<C2, R2, D3, U1>,
-    {
-        self.gemv_xx(alpha, a, x, beta, |a, b| a.dot(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Computes `self = alpha * a.adjoint() * x + beta * self`, where `a` is a matrix, `x` a vector, and
     /// `alpha, beta` two scalars.
@@ -602,9 +602,9 @@ where
         SB: Storage<T, R2, C2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<D, C2> + AreMultipliable<C2, R2, D3, U1>,
-    {
-        self.gemv_xx(alpha, a, x, beta, |a, b| a.dotc(b))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, R1: Dim, C1: Dim, S: StorageMut<T, R1, C1>> Matrix<T, R1, C1, S>
@@ -669,9 +669,9 @@ where
         SB: Storage<T, D2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<R1, D2> + DimEq<C1, D3>,
-    {
-        self.gerx(alpha, x, y, beta, |e| e)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes `self = alpha * x * y.adjoint() + beta * self`.
     ///
@@ -780,27 +780,27 @@ where
         ShapeConstraint: SameNumberOfRows<R1, C2>
             + SameNumberOfColumns<C1, C3>
             + AreMultipliable<C2, R2, R3, C3>,
-    {
-        let (nrows1, ncols1) = self.shape();
-        let (nrows2, ncols2) = a.shape();
-        let (nrows3, ncols3) = b.shape();
+    { unreachable!() 
 
-        assert_eq!(
-            nrows2, nrows3,
-            "gemm: dimensions mismatch for multiplication."
-        );
-        assert_eq!(
-            (nrows1, ncols1),
-            (ncols2, ncols3),
-            "gemm: dimensions mismatch for addition."
-        );
 
-        for j1 in 0..ncols1 {
-            // TODO: avoid bound checks.
-            self.column_mut(j1)
-                .gemv_tr(alpha.clone(), a, &b.column(j1), beta.clone());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes `self = alpha * a.adjoint() * b + beta * self`, where `a, b, self` are matrices.
     /// `alpha` and `beta` are scalar.
@@ -837,27 +837,27 @@ where
         ShapeConstraint: SameNumberOfRows<R1, C2>
             + SameNumberOfColumns<C1, C3>
             + AreMultipliable<C2, R2, R3, C3>,
-    {
-        let (nrows1, ncols1) = self.shape();
-        let (nrows2, ncols2) = a.shape();
-        let (nrows3, ncols3) = b.shape();
+    { unreachable!() 
 
-        assert_eq!(
-            nrows2, nrows3,
-            "gemm: dimensions mismatch for multiplication."
-        );
-        assert_eq!(
-            (nrows1, ncols1),
-            (ncols2, ncols3),
-            "gemm: dimensions mismatch for addition."
-        );
 
-        for j1 in 0..ncols1 {
-            // TODO: avoid bound checks.
-            self.column_mut(j1)
-                .gemv_ad(alpha.clone(), a, &b.column(j1), beta.clone());
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, R1: Dim, C1: Dim, S: StorageMut<T, R1, C1>> Matrix<T, R1, C1, S>
@@ -932,9 +932,9 @@ where
         SB: Storage<T, D2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<R1, D2> + DimEq<C1, D3>,
-    {
-        self.syger(alpha, x, y, beta)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes `self = alpha * x * y.transpose() + beta * self`, where `self` is a **symmetric**
     /// matrix.
@@ -968,9 +968,9 @@ where
         SB: Storage<T, D2>,
         SC: Storage<T, D3>,
         ShapeConstraint: DimEq<R1, D2> + DimEq<C1, D3>,
-    {
-        self.xxgerx(alpha, x, y, beta, |e| e)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes `self = alpha * x * y.adjoint() + beta * self`, where `self` is an **hermitian**
     /// matrix.
@@ -1054,15 +1054,15 @@ where
         S3: Storage<T, R3, C3>,
         S4: Storage<T, D4, D4>,
         ShapeConstraint: DimEq<D1, D2> + DimEq<D1, R3> + DimEq<D2, R3> + DimEq<C3, D4>,
-    {
-        work.gemv(T::one(), lhs, &mid.column(0), T::zero());
-        self.ger(alpha.clone(), work, &lhs.column(0), beta);
+    { unreachable!() 
 
-        for j in 1..mid.ncols() {
-            work.gemv(T::one(), lhs, &mid.column(j), T::zero());
-            self.ger(alpha.clone(), work, &lhs.column(j), T::one());
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Computes the quadratic form `self = alpha * lhs * mid * lhs.transpose() + beta * self`.
     ///
@@ -1099,11 +1099,11 @@ where
         S4: Storage<T, D4, D4>,
         ShapeConstraint: DimEq<D1, D1> + DimEq<D1, R3> + DimEq<C3, D4>,
         DefaultAllocator: Allocator<D1>,
-    {
-        // TODO: would it be useful to avoid the zero-initialization of the workspace data?
-        let mut work = Matrix::zeros_generic(self.shape_generic().0, Const::<1>);
-        self.quadform_tr_with_workspace(&mut work, alpha, lhs, mid, beta)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Computes the quadratic form `self = alpha * rhs.transpose() * mid * rhs + beta * self`.
     ///
@@ -1149,17 +1149,17 @@ where
         S4: Storage<T, R4, C4>,
         ShapeConstraint:
             DimEq<D3, R4> + DimEq<D1, C4> + DimEq<D2, D3> + AreMultipliable<C4, R4, D2, U1>,
-    {
-        work.gemv(T::one(), mid, &rhs.column(0), T::zero());
-        self.column_mut(0)
-            .gemv_tr(alpha.clone(), rhs, work, beta.clone());
+    { unreachable!() 
 
-        for j in 1..rhs.ncols() {
-            work.gemv(T::one(), mid, &rhs.column(j), T::zero());
-            self.column_mut(j)
-                .gemv_tr(alpha.clone(), rhs, work, beta.clone());
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Computes the quadratic form `self = alpha * rhs.transpose() * mid * rhs + beta * self`.
     ///
@@ -1197,9 +1197,9 @@ where
         S3: Storage<T, R3, C3>,
         ShapeConstraint: DimEq<D2, R3> + DimEq<D1, C3> + AreMultipliable<C3, R3, D2, U1>,
         DefaultAllocator: Allocator<D2>,
-    {
-        // TODO: would it be useful to avoid the zero-initialization of the workspace data?
-        let mut work = Vector::zeros_generic(mid.shape_generic().0, Const::<1>);
-        self.quadform_with_workspace(&mut work, alpha, mid, rhs, beta)
-    }
+    { unreachable!() 
+
+
+
+}
 }

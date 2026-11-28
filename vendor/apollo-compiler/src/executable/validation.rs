@@ -21,8 +21,8 @@ pub(crate) fn validate_executable_document(
 pub(crate) fn validate_standalone_executable(
     errors: &mut DiagnosticList,
     document: &ExecutableDocument,
-) {
-    validate_with_or_without_schema(errors, None, document);
+) { unreachable!() 
+
 }
 
 fn validate_with_schema(
@@ -53,14 +53,14 @@ pub(crate) fn validate_field_set(
     diagnostics: &mut DiagnosticList,
     schema: &Valid<Schema>,
     field_set: &FieldSet,
-) {
-    let document = &ExecutableDocument::new(); // No fragment definitions
-    let context = ExecutableValidationContext::new(Some(schema));
-    crate::validation::selection::validate_selection_set(
-        diagnostics,
-        document,
-        Some((schema, &field_set.selection_set.ty)),
-        &field_set.selection_set,
-        &mut context.operation_context(&[]),
-    )
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }

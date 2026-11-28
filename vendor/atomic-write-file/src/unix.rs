@@ -15,16 +15,16 @@ use std::io::IoSliceMut;
 
 impl fs::OpenOptionsExt for OpenOptions {
     #[inline]
-    fn mode(&mut self, mode: u32) -> &mut Self {
-        self.inner.mode = mode as mode_t;
-        self
-    }
+    fn mode(&mut self, mode: u32) -> &mut Self { unreachable!() 
+
+
+}
 
     #[inline]
-    fn custom_flags(&mut self, flags: i32) -> &mut Self {
-        self.inner.custom_flags = flags;
-        self
-    }
+    fn custom_flags(&mut self, flags: i32) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 /// Unix-specific extensions to [`OpenOptions`].
@@ -165,39 +165,39 @@ pub trait OpenOptionsExt {
 
 impl OpenOptionsExt for OpenOptions {
     #[inline]
-    fn preserve_mode(&mut self, preserve_mode: bool) -> &mut Self {
-        self.inner.preserve_mode = preserve_mode;
-        self
-    }
+    fn preserve_mode(&mut self, preserve_mode: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     #[inline]
-    fn preserve_owner(&mut self, preserve_owner: bool) -> &mut Self {
-        self.inner.preserve_owner = match preserve_owner {
-            true => Preserve::Yes,
-            false => Preserve::No,
-        };
-        self
-    }
+    fn preserve_owner(&mut self, preserve_owner: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn try_preserve_owner(&mut self, try_preserve_owner: bool) -> &mut Self {
-        self.inner.preserve_owner = match try_preserve_owner {
-            true => Preserve::Try,
-            false => Preserve::No,
-        };
-        self
-    }
+    fn try_preserve_owner(&mut self, try_preserve_owner: bool) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fs::FileExt for AtomicWriteFile {
     #[inline]
-    fn read_at(&self, buf: &mut [u8], offset: u64) -> Result<usize> {
-        self.temporary_file.file.read_at(buf, offset)
-    }
+    fn read_at(&self, buf: &mut [u8], offset: u64) -> Result<usize> { unreachable!() 
+
+}
     #[inline]
-    fn write_at(&self, buf: &[u8], offset: u64) -> Result<usize> {
-        self.temporary_file.file.write_at(buf, offset)
-    }
+    fn write_at(&self, buf: &[u8], offset: u64) -> Result<usize> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "unstable-unix_file_vectored_at")]
@@ -206,9 +206,9 @@ impl fs::FileExt for AtomicWriteFile {
     }
 
     #[inline]
-    fn read_exact_at(&self, buf: &mut [u8], offset: u64) -> Result<()> {
-        self.temporary_file.file.read_exact_at(buf, offset)
-    }
+    fn read_exact_at(&self, buf: &mut [u8], offset: u64) -> Result<()> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "unstable-unix_file_vectored_at")]
@@ -217,7 +217,7 @@ impl fs::FileExt for AtomicWriteFile {
     }
 
     #[inline]
-    fn write_all_at(&self, buf: &[u8], offset: u64) -> Result<()> {
-        self.temporary_file.file.write_all_at(buf, offset)
-    }
+    fn write_all_at(&self, buf: &[u8], offset: u64) -> Result<()> { unreachable!() 
+
+}
 }

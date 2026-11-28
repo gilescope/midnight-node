@@ -39,24 +39,24 @@ impl EncodingRules {
 impl FromStr for EncodingRules {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Error> {
-        match s {
-            #[cfg(feature = "ber")]
-            "ber" | "BER" => Ok(EncodingRules::Ber),
-            "der" | "DER" => Ok(EncodingRules::Der),
-            _ => Err(ErrorKind::EncodingRules.into()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for EncodingRules {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            #[cfg(feature = "ber")]
-            Self::Ber => "BER",
-            Self::Der => "DER",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

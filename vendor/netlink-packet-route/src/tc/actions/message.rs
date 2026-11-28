@@ -62,13 +62,13 @@ pub struct TcActionMessageFlagsWithSelector {
 }
 
 impl Nla for TcActionMessageFlagsWithSelector {
-    fn value_len(&self) -> usize {
-        8
-    }
+    fn value_len(&self) -> usize { unreachable!() 
 
-    fn kind(&self) -> u16 {
-        TCA_ROOT_FLAGS
-    }
+}
+
+    fn kind(&self) -> u16 { unreachable!() 
+
+}
 
     fn emit_value(&self, buffer: &mut [u8]) {
         buffer[..4].copy_from_slice(&self.flags.bits().to_ne_bytes());
@@ -85,12 +85,12 @@ impl TcActionMessageFlagsWithSelector {
     /// [`flags`]: #structfield.flags
     /// [`selector`]: #structfield.selector
     #[must_use]
-    pub fn new(flags: TcActionMessageFlags) -> Self {
-        Self {
-            flags,
-            selector: flags,
-        }
-    }
+    pub fn new(flags: TcActionMessageFlags) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Create a new [`TcActionMessageFlagsWithSelector`] with the given
     /// [`flags`] and [`selector`].

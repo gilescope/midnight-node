@@ -109,9 +109,9 @@ impl From<String> for Error {
 }
 
 impl From<crypto::PublicError> for Error {
-	fn from(e: crypto::PublicError) -> Error {
-		Error::InvalidUri(e)
-	}
+	fn from(e: crypto::PublicError) -> Error { unreachable!() 
+
+}
 }
 
 impl From<array_bytes::Error> for Error {

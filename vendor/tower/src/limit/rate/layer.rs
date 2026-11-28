@@ -20,7 +20,7 @@ impl RateLimitLayer {
 impl<S> Layer<S> for RateLimitLayer {
     type Service = RateLimit<S>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        RateLimit::new(service, self.rate)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }

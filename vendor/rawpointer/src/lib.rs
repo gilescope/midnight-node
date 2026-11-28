@@ -78,9 +78,9 @@ pub trait PointerExt : Copy {
         self.offset(i as isize)
     }
 
-    unsafe fn sub(self, i: usize) -> Self {
-        self.offset((i as isize).wrapping_neg())
-    }
+    unsafe fn sub(self, i: usize) -> Self { unreachable!() 
+
+}
 
     /// Increment the pointer by 1, and return its new value.
     ///
@@ -147,14 +147,14 @@ impl<T> PointerExt for *const T {
 
     // Call inherent version of add/sub
     #[inline]
-    unsafe fn add(self, i: usize) -> Self {
-        self.add(i)
-    }
+    unsafe fn add(self, i: usize) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn sub(self, i: usize) -> Self {
-        self.sub(i)
-    }
+    unsafe fn sub(self, i: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> PointerExt for *mut T {
@@ -164,14 +164,14 @@ impl<T> PointerExt for *mut T {
     }
 
     #[inline]
-    unsafe fn add(self, i: usize) -> Self {
-        self.add(i)
-    }
+    unsafe fn add(self, i: usize) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn sub(self, i: usize) -> Self {
-        self.sub(i)
-    }
+    unsafe fn sub(self, i: usize) -> Self { unreachable!() 
+
+}
 }
 
 /// `NonNull<T>` supports the same offsetting methods under the same

@@ -401,32 +401,32 @@ impl From<io::Error> for ProtoErrorKind {
 }
 
 impl<T> From<sync::PoisonError<T>> for ProtoError {
-    fn from(_e: sync::PoisonError<T>) -> Self {
-        ProtoErrorKind::Poisoned.into()
-    }
+    fn from(_e: sync::PoisonError<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ProtoError> for io::Error {
-    fn from(e: ProtoError) -> Self {
-        match *e.kind() {
-            ProtoErrorKind::Timeout => Self::new(io::ErrorKind::TimedOut, e),
-            _ => Self::new(io::ErrorKind::Other, e),
-        }
-    }
+    fn from(e: ProtoError) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<ProtoError> for String {
-    fn from(e: ProtoError) -> Self {
-        e.to_string()
-    }
+    fn from(e: ProtoError) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "wasm-bindgen")]
 #[cfg_attr(docsrs, doc(cfg(feature = "wasm-bindgen")))]
 impl From<ProtoError> for wasm_bindgen_crate::JsValue {
-    fn from(e: ProtoError) -> Self {
-        js_sys::Error::new(&e.to_string()).into()
-    }
+    fn from(e: ProtoError) -> Self { unreachable!() 
+
+}
 }
 
 impl Clone for ProtoErrorKind {
@@ -564,20 +564,20 @@ pub enum DnsSecErrorKind {
 }
 
 impl Clone for DnsSecErrorKind {
-    fn clone(&self) -> Self {
-        use DnsSecErrorKind::*;
-        match self {
-            Message(msg) => Message(msg),
-            Msg(ref msg) => Msg(msg.clone()),
+    fn clone(&self) -> Self { unreachable!() 
 
-            // foreign
-            Proto(proto) => Proto(proto.clone()),
-            RingKeyRejected(r) => Msg(format!("Ring rejected key: {r}")),
-            RingUnspecified(_r) => RingUnspecified(Unspecified),
-            SSL(ssl) => Msg(format!("SSL had an error: {ssl}")),
-            Timeout => Timeout,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The error type for dnssec errors that get returned in the crate
@@ -590,75 +590,75 @@ pub struct DnsSecError {
 
 impl DnsSecError {
     /// Get the kind of the error
-    pub fn kind(&self) -> &DnsSecErrorKind {
-        &self.kind
-    }
+    pub fn kind(&self) -> &DnsSecErrorKind { unreachable!() 
+
+}
 }
 
 impl fmt::Display for DnsSecError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        cfg_if::cfg_if! {
-            if #[cfg(feature = "backtrace")] {
-                if let Some(ref backtrace) = self.backtrack {
-                    fmt::Display::fmt(&self.kind, f)?;
-                    fmt::Debug::fmt(backtrace, f)
-                } else {
-                    fmt::Display::fmt(&self.kind, f)
-                }
-            } else {
-                fmt::Display::fmt(&self.kind, f)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<DnsSecErrorKind> for DnsSecError {
-    fn from(kind: DnsSecErrorKind) -> Self {
-        Self {
-            kind,
-            #[cfg(feature = "backtrace")]
-            backtrack: trace!(),
-        }
-    }
+    fn from(kind: DnsSecErrorKind) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<&'static str> for DnsSecError {
-    fn from(msg: &'static str) -> Self {
-        DnsSecErrorKind::Message(msg).into()
-    }
+    fn from(msg: &'static str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for DnsSecError {
-    fn from(msg: String) -> Self {
-        DnsSecErrorKind::Msg(msg).into()
-    }
+    fn from(msg: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ProtoError> for DnsSecError {
-    fn from(e: ProtoError) -> Self {
-        match *e.kind() {
-            ProtoErrorKind::Timeout => DnsSecErrorKind::Timeout.into(),
-            _ => DnsSecErrorKind::from(e).into(),
-        }
-    }
+    fn from(e: ProtoError) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<KeyRejected> for DnsSecError {
-    fn from(e: KeyRejected) -> Self {
-        DnsSecErrorKind::from(e).into()
-    }
+    fn from(e: KeyRejected) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Unspecified> for DnsSecError {
-    fn from(e: Unspecified) -> Self {
-        DnsSecErrorKind::from(e).into()
-    }
+    fn from(e: Unspecified) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SslErrorStack> for DnsSecError {
-    fn from(e: SslErrorStack) -> Self {
-        DnsSecErrorKind::from(e).into()
-    }
+    fn from(e: SslErrorStack) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -678,9 +678,9 @@ pub mod not_openssl {
     }
 
     impl std::error::Error for SslErrorStack {
-        fn description(&self) -> &str {
-            "openssl feature not enabled"
-        }
+        fn description(&self) -> &str { unreachable!() 
+
+}
     }
 }
 
@@ -698,15 +698,15 @@ pub mod not_ring {
     pub struct Unspecified;
 
     impl std::fmt::Display for KeyRejected {
-        fn fmt(&self, _: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
-            Ok(())
-        }
+        fn fmt(&self, _: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> { unreachable!() 
+
+}
     }
 
     impl std::error::Error for KeyRejected {
-        fn description(&self) -> &str {
-            "ring feature not enabled"
-        }
+        fn description(&self) -> &str { unreachable!() 
+
+}
     }
 
     impl std::fmt::Display for Unspecified {
@@ -716,8 +716,8 @@ pub mod not_ring {
     }
 
     impl std::error::Error for Unspecified {
-        fn description(&self) -> &str {
-            "ring feature not enabled"
-        }
+        fn description(&self) -> &str { unreachable!() 
+
+}
     }
 }

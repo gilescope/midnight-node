@@ -35,11 +35,11 @@ where
 pub fn with_position<I>(iter: I) -> WithPosition<I>
 where
     I: Iterator,
-{
-    WithPosition {
-        handled_first: false,
-        peekable: iter.fuse().peekable(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 /// The first component of the value yielded by `WithPosition`.
@@ -61,62 +61,62 @@ pub enum Position {
 impl<I: Iterator> Iterator for WithPosition<I> {
     type Item = (Position, I::Item);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.peekable.next() {
-            Some(item) => {
-                if !self.handled_first {
-                    // Haven't seen the first item yet, and there is one to give.
-                    self.handled_first = true;
-                    // Peek to see if this is also the last item,
-                    // in which case tag it as `Only`.
-                    match self.peekable.peek() {
-                        Some(_) => Some((Position::First, item)),
-                        None => Some((Position::Only, item)),
-                    }
-                } else {
-                    // Have seen the first item, and there's something left.
-                    // Peek to see if this is the last item.
-                    match self.peekable.peek() {
-                        Some(_) => Some((Position::Middle, item)),
-                        None => Some((Position::Last, item)),
-                    }
-                }
-            }
-            // Iterator is finished.
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.peekable.size_hint()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(mut self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        if let Some(mut head) = self.peekable.next() {
-            if !self.handled_first {
-                // The current head is `First` or `Only`,
-                // it depends if there is another item or not.
-                match self.peekable.next() {
-                    Some(second) => {
-                        let first = std::mem::replace(&mut head, second);
-                        init = f(init, (Position::First, first));
-                    }
-                    None => return f(init, (Position::Only, head)),
-                }
-            }
-            // Have seen the first item, and there's something left.
-            init = self.peekable.fold(init, |acc, mut item| {
-                std::mem::swap(&mut head, &mut item);
-                f(acc, (Position::Middle, item))
-            });
-            // The "head" is now the last item.
-            init = f(init, (Position::Last, head));
-        }
-        init
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> ExactSizeIterator for WithPosition<I> where I: ExactSizeIterator {}

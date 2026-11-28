@@ -38,33 +38,33 @@ impl<T: Encoder, U: Stream> EncodedBytes<T, U> {
         compression_encoding: Option<CompressionEncoding>,
         compression_override: SingleMessageCompressionOverride,
         max_message_size: Option<usize>,
-    ) -> Self {
-        let buffer_settings = encoder.buffer_settings();
-        let buf = BytesMut::with_capacity(buffer_settings.buffer_size);
+    ) -> Self { unreachable!() 
 
-        let compression_encoding =
-            if compression_override == SingleMessageCompressionOverride::Disable {
-                None
-            } else {
-                compression_encoding
-            };
 
-        let uncompression_buf = if compression_encoding.is_some() {
-            BytesMut::with_capacity(buffer_settings.buffer_size)
-        } else {
-            BytesMut::new()
-        };
 
-        Self {
-            source: source.fuse(),
-            encoder,
-            compression_encoding,
-            max_message_size,
-            buf,
-            uncompression_buf,
-            error: None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> Stream for EncodedBytes<T, U>
@@ -74,60 +74,60 @@ where
 {
     type Item = Result<Bytes, Status>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let EncodedBytesProj {
-            mut source,
-            encoder,
-            compression_encoding,
-            max_message_size,
-            buf,
-            uncompression_buf,
-            error,
-        } = self.project();
-        let buffer_settings = encoder.buffer_settings();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if let Some(status) = error.take() {
-            return Poll::Ready(Some(Err(status)));
-        }
 
-        loop {
-            match source.as_mut().poll_next(cx) {
-                Poll::Pending if buf.is_empty() => {
-                    return Poll::Pending;
-                }
-                Poll::Ready(None) if buf.is_empty() => {
-                    return Poll::Ready(None);
-                }
-                Poll::Pending | Poll::Ready(None) => {
-                    return Poll::Ready(Some(Ok(buf.split_to(buf.len()).freeze())));
-                }
-                Poll::Ready(Some(Ok(item))) => {
-                    if let Err(status) = encode_item(
-                        encoder,
-                        buf,
-                        uncompression_buf,
-                        *compression_encoding,
-                        *max_message_size,
-                        buffer_settings,
-                        item,
-                    ) {
-                        return Poll::Ready(Some(Err(status)));
-                    }
 
-                    if buf.len() >= buffer_settings.yield_threshold {
-                        return Poll::Ready(Some(Ok(buf.split_to(buf.len()).freeze())));
-                    }
-                }
-                Poll::Ready(Some(Err(status))) => {
-                    if buf.is_empty() {
-                        return Poll::Ready(Some(Err(status)));
-                    }
-                    *error = Some(status);
-                    return Poll::Ready(Some(Ok(buf.split_to(buf.len()).freeze())));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn encode_item<T>(
@@ -141,68 +141,68 @@ fn encode_item<T>(
 ) -> Result<(), Status>
 where
     T: Encoder<Error = Status>,
-{
-    let offset = buf.len();
+{ unreachable!() 
 
-    buf.reserve(HEADER_SIZE);
-    unsafe {
-        buf.advance_mut(HEADER_SIZE);
-    }
 
-    if let Some(encoding) = compression_encoding {
-        uncompression_buf.clear();
 
-        encoder
-            .encode(item, &mut EncodeBuf::new(uncompression_buf))
-            .map_err(|err| Status::internal(format!("Error encoding: {err}")))?;
 
-        let uncompressed_len = uncompression_buf.len();
 
-        compress(
-            CompressionSettings {
-                encoding,
-                buffer_growth_interval: buffer_settings.buffer_size,
-            },
-            uncompression_buf,
-            buf,
-            uncompressed_len,
-        )
-        .map_err(|err| Status::internal(format!("Error compressing: {err}")))?;
-    } else {
-        encoder
-            .encode(item, &mut EncodeBuf::new(buf))
-            .map_err(|err| Status::internal(format!("Error encoding: {err}")))?;
-    }
 
-    // now that we know length, we can write the header
-    finish_encoding(compression_encoding, max_message_size, &mut buf[offset..])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn finish_encoding(
     compression_encoding: Option<CompressionEncoding>,
     max_message_size: Option<usize>,
     buf: &mut [u8],
-) -> Result<(), Status> {
-    let len = buf.len() - HEADER_SIZE;
-    let limit = max_message_size.unwrap_or(DEFAULT_MAX_SEND_MESSAGE_SIZE);
-    if len > limit {
-        return Err(Status::out_of_range(format!(
-            "Error, encoded message length too large: found {len} bytes, the limit is: {limit} bytes"
-        )));
-    }
+) -> Result<(), Status> { unreachable!() 
 
-    if len > u32::MAX as usize {
-        return Err(Status::resource_exhausted(format!(
-            "Cannot return body with more than 4GB of data but got {len} bytes"
-        )));
-    }
-    {
-        let mut buf = &mut buf[..HEADER_SIZE];
-        buf.put_u8(compression_encoding.is_some() as u8);
-        buf.put_u32(len as u32);
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug)]
@@ -235,22 +235,22 @@ impl<T: Encoder, U: Stream> EncodeBody<T, U> {
         source: U,
         compression_encoding: Option<CompressionEncoding>,
         max_message_size: Option<usize>,
-    ) -> Self {
-        Self {
-            inner: EncodedBytes::new(
-                encoder,
-                source,
-                compression_encoding,
-                SingleMessageCompressionOverride::default(),
-                max_message_size,
-            ),
-            state: EncodeState {
-                error: None,
-                role: Role::Client,
-                is_end_stream: false,
-            },
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Turns a stream of grpc results (message or error status) into [EncodeBody] which is used by grpc
     /// servers for turning the messages into http frames for sending over the network.
@@ -260,43 +260,43 @@ impl<T: Encoder, U: Stream> EncodeBody<T, U> {
         compression_encoding: Option<CompressionEncoding>,
         compression_override: SingleMessageCompressionOverride,
         max_message_size: Option<usize>,
-    ) -> Self {
-        Self {
-            inner: EncodedBytes::new(
-                encoder,
-                source,
-                compression_encoding,
-                compression_override,
-                max_message_size,
-            ),
-            state: EncodeState {
-                error: None,
-                role: Role::Server,
-                is_end_stream: false,
-            },
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeState {
-    fn trailers(&mut self) -> Option<Result<HeaderMap, Status>> {
-        match self.role {
-            Role::Client => None,
-            Role::Server => {
-                if self.is_end_stream {
-                    return None;
-                }
+    fn trailers(&mut self) -> Option<Result<HeaderMap, Status>> { unreachable!() 
 
-                self.is_end_stream = true;
-                let status = if let Some(status) = self.error.take() {
-                    status
-                } else {
-                    Status::ok("")
-                };
-                Some(status.to_header_map())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> Body for EncodeBody<T, U>
@@ -307,29 +307,29 @@ where
     type Data = Bytes;
     type Error = Status;
 
-    fn is_end_stream(&self) -> bool {
-        self.state.is_end_stream
-    }
+    fn is_end_stream(&self) -> bool { unreachable!() 
+
+}
 
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
-        let self_proj = self.project();
-        match ready!(self_proj.inner.poll_next(cx)) {
-            Some(Ok(d)) => Some(Ok(Frame::data(d))).into(),
-            Some(Err(status)) => match self_proj.state.role {
-                Role::Client => Some(Err(status)).into(),
-                Role::Server => {
-                    self_proj.state.is_end_stream = true;
-                    Some(Ok(Frame::trailers(status.to_header_map()?))).into()
-                }
-            },
-            None => self_proj
-                .state
-                .trailers()
-                .map(|t| t.map(Frame::trailers))
-                .into(),
-        }
-    }
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

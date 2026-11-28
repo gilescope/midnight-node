@@ -125,12 +125,12 @@ where
     U: ?Sized,
 {
     /// Create new instance with provided value.
-    pub fn new(value: &'a T) -> Self {
-        Self {
-            value,
-            marker: PhantomData,
-        }
-    }
+    pub fn new(value: &'a T) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, U> Serialize for SerializeAsWrap<'_, T, U>
@@ -142,9 +142,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        U::serialize_as(self.value, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, T, U> From<&'a T> for SerializeAsWrap<'a, T, U>
@@ -153,9 +153,9 @@ where
     U: ?Sized,
     U: SerializeAs<T>,
 {
-    fn from(value: &'a T) -> Self {
-        Self::new(value)
-    }
+    fn from(value: &'a T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> As<T> {
@@ -169,7 +169,7 @@ impl<T: ?Sized> As<T> {
         S: Serializer,
         T: SerializeAs<I>,
         I: ?Sized,
-    {
-        T::serialize_as(value, serializer)
-    }
+    { unreachable!() 
+
+}
 }

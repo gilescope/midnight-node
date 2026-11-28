@@ -42,12 +42,12 @@ struct WaitQueueEntry {
 
 impl WaitQueueEntry {
     /// Creates a new WaitQueueEntry
-    fn new() -> WaitQueueEntry {
-        WaitQueueEntry {
-            task: None,
-            state: PollState::New,
-        }
-    }
+    fn new() -> WaitQueueEntry { unreachable!() 
+
+
+
+
+}
 }
 
 /// Internal state of the `Mutex`
@@ -58,75 +58,75 @@ struct MutexState {
 }
 
 impl MutexState {
-    fn new(is_fair: bool) -> Self {
-        MutexState {
-            is_fair,
-            is_locked: false,
-            waiters: LinkedList::new(),
-        }
-    }
+    fn new(is_fair: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the `Waker` associated with the up the last waiter
     ///
     /// If the Mutex is not fair, removes the associated wait node also from
     /// the wait queue
-    fn return_last_waiter(&mut self) -> Option<Waker> {
-        let last_waiter = if self.is_fair {
-            self.waiters.peek_last_mut()
-        } else {
-            self.waiters.remove_last()
-        };
+    fn return_last_waiter(&mut self) -> Option<Waker> { unreachable!() 
 
-        if let Some(last_waiter) = last_waiter {
-            // Notify the waiter that it can try to lock the mutex again.
-            // The notification gets tracked inside the waiter.
-            // If the waiter aborts it's wait (drops the future), another task
-            // must be woken.
-            last_waiter.state = PollState::Notified;
 
-            let task = &mut last_waiter.task;
-            return task.take();
-        }
 
-        None
-    }
 
-    fn is_locked(&self) -> bool {
-        self.is_locked
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_locked(&self) -> bool { unreachable!() 
+
+}
 
     /// Unlocks the mutex
     ///
     /// This is expected to be only called from the current holder of the mutex.
     /// The method returns the `Waker` which is associated with the task that
     /// needs to get woken due to the unlock.
-    fn unlock(&mut self) -> Option<Waker> {
-        if self.is_locked {
-            self.is_locked = false;
-            // TODO: Does this require a memory barrier for the actual data,
-            // or is this covered by unlocking the mutex which protects the data?
-            // Wakeup the last waiter
-            self.return_last_waiter()
-        } else {
-            None
-        }
-    }
+    fn unlock(&mut self) -> Option<Waker> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to lock the mutex synchronously.
     ///
     /// Returns true if the lock obtained and false otherwise.
-    fn try_lock_sync(&mut self) -> bool {
-        // The lock can only be obtained synchronously if
-        // - it is not locked
-        // - the Semaphore is either not fair, or there are no waiters
-        // - required_permits == 0
-        if !self.is_locked && (!self.is_fair || self.waiters.is_empty()) {
-            self.is_locked = true;
-            true
-        } else {
-            false
-        }
-    }
+    fn try_lock_sync(&mut self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to acquire the Mutex from a WaitQueueEntry.
     ///
@@ -138,96 +138,96 @@ impl MutexState {
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        match wait_node.state {
-            PollState::New => {
-                // The fast path - the Mutex isn't locked by anyone else.
-                // If the mutex is fair, noone must be in the wait list before us.
-                if self.try_lock_sync() {
-                    wait_node.state = PollState::Done;
-                    Poll::Ready(())
-                } else {
-                    // Add the task to the wait queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Waiting;
-                    self.waiters.add_front(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Waiting => {
-                // The MutexLockFuture is already in the queue.
-                if self.is_fair {
-                    // The task needs to wait until it gets notified in order to
-                    // maintain the ordering. However the caller might have
-                    // passed a different `Waker`. In this case we need to update it.
-                    update_waker_ref(&mut wait_node.task, cx);
-                    Poll::Pending
-                } else {
-                    // For throughput improvement purposes, grab the lock immediately
-                    // if it's available.
-                    if !self.is_locked {
-                        self.is_locked = true;
-                        wait_node.state = PollState::Done;
-                        // Since this waiter has been registered before, it must
-                        // get removed from the waiter list.
-                        // Safety: Due to the state, we know that the node must be part
-                        // of the waiter list
-                        self.force_remove_waiter(wait_node);
-                        Poll::Ready(())
-                    } else {
-                        // The caller might have passed a different `Waker`.
-                        // In this case we need to update it.
-                        update_waker_ref(&mut wait_node.task, cx);
-                        Poll::Pending
-                    }
-                }
-            }
-            PollState::Notified => {
-                // We had been woken by the mutex, since the mutex is available again.
-                // The mutex thereby removed us from the waiters list.
-                // Just try to lock again. If the mutex isn't available,
-                // we need to add it to the wait queue again.
-                if !self.is_locked {
-                    if self.is_fair {
-                        // In a fair Mutex, the WaitQueueEntry is kept in the
-                        // linked list and must be removed here
-                        // Safety: Due to the state, we know that the node must be part
-                        // of the waiter list
-                        self.force_remove_waiter(wait_node);
-                    }
-                    self.is_locked = true;
-                    wait_node.state = PollState::Done;
-                    Poll::Ready(())
-                } else {
-                    // Fair mutexes should always be able to acquire the lock
-                    // after they had been notified
-                    debug_assert!(!self.is_fair);
-                    // Add to queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Waiting;
-                    self.waiters.add_front(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Done => {
-                // The future had been polled to completion before
-                panic!("polled Mutex after completion");
-            }
-        }
-    }
+    ) -> Poll<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to remove a waiter from the wait queue, and panics if the
     /// waiter is no longer valid.
     unsafe fn force_remove_waiter(
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
-    ) {
-        if !self.waiters.remove(wait_node) {
-            // Panic if the address isn't found. This can only happen if the contract was
-            // violated, e.g. the WaitQueueEntry got moved after the initial poll.
-            panic!("Future could not be removed from wait queue");
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     /// Removes the waiter from the list.
     ///
@@ -240,35 +240,35 @@ impl MutexState {
     fn remove_waiter(
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
-    ) -> Option<Waker> {
-        // MutexLockFuture only needs to get removed if it had been added to
-        // the wait queue of the Mutex. This has happened in the PollState::Waiting case.
-        // If the current waiter was notified, another waiter must get notified now.
-        match wait_node.state {
-            PollState::Notified => {
-                if self.is_fair {
-                    // In a fair Mutex, the WaitQueueEntry is kept in the
-                    // linked list and must be removed here
-                    // Safety: Due to the state, we know that the node must be part
-                    // of the waiter list
-                    unsafe { self.force_remove_waiter(wait_node) };
-                }
-                wait_node.state = PollState::Done;
-                // Since the task was notified but did not lock the Mutex,
-                // another task gets the chance to run.
-                self.return_last_waiter()
-            }
-            PollState::Waiting => {
-                // Remove the WaitQueueEntry from the linked list
-                // Safety: Due to the state, we know that the node must be part
-                // of the waiter list
-                unsafe { self.force_remove_waiter(wait_node) };
-                wait_node.state = PollState::Done;
-                None
-            }
-            PollState::New | PollState::Done => None,
-        }
-    }
+    ) -> Option<Waker> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An RAII guard returned by the `lock` and `try_lock` methods.
@@ -282,32 +282,32 @@ pub struct GenericMutexGuard<'a, MutexType: RawMutex, T: 'a> {
 impl<MutexType: RawMutex, T: core::fmt::Debug> core::fmt::Debug
     for GenericMutexGuard<'_, MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericMutexGuard").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex, T> Drop for GenericMutexGuard<'_, MutexType, T> {
-    fn drop(&mut self) {
-        // Release the mutex
-        let waker = { self.mutex.state.lock().unlock() };
-        if let Some(waker) = waker {
-            waker.wake();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<MutexType: RawMutex, T> Deref for GenericMutexGuard<'_, MutexType, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        unsafe { &*self.mutex.value.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex, T> DerefMut for GenericMutexGuard<'_, MutexType, T> {
-    fn deref_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.mutex.value.get() }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // Safety: GenericMutexGuard may only be used across threads if the underlying
@@ -337,9 +337,9 @@ unsafe impl<'a, MutexType: RawMutex + Sync, T: 'a> Send
 impl<'a, MutexType: RawMutex, T: core::fmt::Debug> core::fmt::Debug
     for GenericMutexLockFuture<'a, MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericMutexLockFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex, T> Future
@@ -347,58 +347,58 @@ impl<'a, MutexType: RawMutex, T> Future
 {
     type Output = GenericMutexGuard<'a, MutexType, T>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside GenericMutexLockFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut GenericMutexLockFuture<MutexType, T> =
-            unsafe { Pin::get_unchecked_mut(self) };
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        let mutex = mut_self
-            .mutex
-            .expect("polled GenericMutexLockFuture after completion");
-        let mut mutex_state = mutex.state.lock();
 
-        let poll_res =
-            unsafe { mutex_state.try_lock(&mut mut_self.wait_node, cx) };
 
-        match poll_res {
-            Poll::Pending => Poll::Pending,
-            Poll::Ready(()) => {
-                // The mutex was acquired
-                mut_self.mutex = None;
-                Poll::Ready(GenericMutexGuard::<'a, MutexType, T> { mutex })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType: RawMutex, T> FusedFuture
     for GenericMutexLockFuture<'a, MutexType, T>
 {
-    fn is_terminated(&self) -> bool {
-        self.mutex.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex, T> Drop
     for GenericMutexLockFuture<'a, MutexType, T>
 {
-    fn drop(&mut self) {
-        // If this GenericMutexLockFuture has been polled and it was added to the
-        // wait queue at the mutex, it must be removed before dropping.
-        // Otherwise the mutex would access invalid memory.
-        let waker = if let Some(mutex) = self.mutex {
-            let mut mutex_state = mutex.state.lock();
-            mutex_state.remove_waiter(&mut self.wait_node)
-        } else {
-            None
-        };
+    fn drop(&mut self) { unreachable!() 
 
-        if let Some(waker) = waker {
-            waker.wake();
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A futures-aware mutex.
@@ -422,11 +422,11 @@ unsafe impl<T: Send, MutexType: RawMutex + Sync> Sync
 impl<MutexType: RawMutex, T: core::fmt::Debug> core::fmt::Debug
     for GenericMutex<MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Mutex")
-            .field("is_locked", &self.is_locked())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<MutexType: RawMutex, T> GenericMutex<MutexType, T> {
@@ -438,23 +438,23 @@ impl<MutexType: RawMutex, T> GenericMutex<MutexType, T> {
     /// Other waiters must wait until either this locking attempt completes, and
     /// the `Mutex` gets unlocked again, or until the `MutexLockFuture` which
     /// tried to gain the lock is dropped.
-    pub fn new(value: T, is_fair: bool) -> GenericMutex<MutexType, T> {
-        GenericMutex::<MutexType, T> {
-            value: UnsafeCell::new(value),
-            state: LockApiMutex::new(MutexState::new(is_fair)),
-        }
-    }
+    pub fn new(value: T, is_fair: bool) -> GenericMutex<MutexType, T> { unreachable!() 
+
+
+
+
+}
 
     /// Acquire the mutex asynchronously.
     ///
     /// This method returns a future that will resolve once the mutex has been
     /// successfully acquired.
-    pub fn lock(&self) -> GenericMutexLockFuture<'_, MutexType, T> {
-        GenericMutexLockFuture::<MutexType, T> {
-            mutex: Some(&self),
-            wait_node: ListNode::new(WaitQueueEntry::new()),
-        }
-    }
+    pub fn lock(&self) -> GenericMutexLockFuture<'_, MutexType, T> { unreachable!() 
+
+
+
+
+}
 
     /// Tries to acquire the mutex
     ///
@@ -462,18 +462,18 @@ impl<MutexType: RawMutex, T> GenericMutex<MutexType, T> {
     /// will be returned, which allows to access the contained data.
     ///
     /// Otherwise `None` will be returned.
-    pub fn try_lock(&self) -> Option<GenericMutexGuard<'_, MutexType, T>> {
-        if self.state.lock().try_lock_sync() {
-            Some(GenericMutexGuard { mutex: self })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock(&self) -> Option<GenericMutexGuard<'_, MutexType, T>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns whether the mutex is locked.
-    pub fn is_locked(&self) -> bool {
-        self.state.lock().is_locked()
-    }
+    pub fn is_locked(&self) -> bool { unreachable!() 
+
+}
 }
 
 // Export a non thread-safe version using NoopLock

@@ -71,38 +71,38 @@ where
 		asset_kind: Self::AssetKind,
 		amount: Self::Balance,
 		remote_fee: Option<Self::RemoteFeeAsset>,
-	) -> Result<Self::Id, Self::Error> {
-		let from_location = TransactorRefToLocation::try_convert(from).map_err(|error| {
-			tracing::error!(target: LOG_TARGET, ?error, "Failed to convert `Sender` to location");
-			Error::InvalidLocation
-		})?;
+	) -> Result<Self::Id, Self::Error> { unreachable!() 
 
-		TransferOverXcmHelper::send_remote_transfer_xcm(
-			from_location.clone(),
-			to,
-			asset_kind,
-			amount,
-			remote_fee,
-		)
-	}
 
-	fn check_transfer(id: Self::Id) -> TransferStatus {
-		TransferOverXcmHelper::check_transfer(id)
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn check_transfer(id: Self::Id) -> TransferStatus { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful(
 		beneficiary: &Self::Beneficiary,
 		asset_kind: Self::AssetKind,
 		balance: Self::Balance,
-	) {
-		TransferOverXcmHelper::ensure_successful(beneficiary, asset_kind, balance);
-	}
+	) { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_concluded(id: Self::Id) {
-		TransferOverXcmHelper::ensure_concluded(id);
-	}
+	fn ensure_concluded(id: Self::Id) { unreachable!() 
+
+}
 }
 
 /// Helper type to make a transfer on another chain via XCM.
@@ -190,76 +190,76 @@ impl<
 		asset_kind: AssetKind,
 		amount: Self::Balance,
 		remote_fee: Option<Asset>,
-	) -> Result<QueryId, Error> {
-		let locatable = Self::locatable_asset_id(asset_kind)?;
-		let LocatableAssetId { asset_id, location: asset_location } = locatable;
-		tracing::trace!(
-			target: LOG_TARGET,
-			?from_location, ?asset_id, ?asset_location, ?amount, ?remote_fee, "send_remote_transfer_xcm"
-		);
+	) -> Result<QueryId, Error> { unreachable!() 
 
-		let origin_location_on_remote = Self::origin_location_on_remote(&asset_location)?;
-		let beneficiary = BeneficiaryRefToLocation::try_convert(to).map_err(|error| {
-			tracing::debug!(target: LOG_TARGET, ?error, "Failed to convert beneficiary to location");
-			Error::InvalidLocation
-		})?;
-		let query_id = Querier::new_query(
-			asset_location.clone(),
-			Timeout::get(),
-			from_location.interior.clone(),
-		);
-		let message = match remote_fee {
-			None => remote_transfer_xcm_free_execution(
-				from_location.clone(),
-				origin_location_on_remote,
-				beneficiary,
-				asset_id,
-				amount,
-				query_id,
-			)?,
-			Some(fee_asset) => remote_transfer_xcm_paying_fees(
-				from_location.clone(),
-				origin_location_on_remote,
-				beneficiary,
-				asset_id,
-				amount,
-				fee_asset,
-				query_id,
-			)?,
-		};
 
-		let (ticket, delivery_fees) =
-			XcmConfig::XcmSender::validate(&mut Some(asset_location), &mut Some(message))?;
-		xcm_executor::XcmExecutor::<XcmConfig>::charge_fees(from_location, delivery_fees)?;
-		XcmConfig::XcmSender::deliver(ticket)?;
 
-		Ok(query_id)
-	}
 
-	fn check_transfer(id: Self::QueryId) -> TransferStatus {
-		use QueryResponseStatus::*;
-		match Querier::take_response(id) {
-			Ready { response, .. } => match response {
-				Response::ExecutionResult(None) => TransferStatus::Success,
-				Response::ExecutionResult(Some(_)) => TransferStatus::Failure,
-				_ => TransferStatus::Unknown,
-			},
-			Pending { .. } => TransferStatus::InProgress,
-			NotFound | UnexpectedVersion => TransferStatus::Unknown,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn check_transfer(id: Self::QueryId) -> TransferStatus { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful(_: &Self::Beneficiary, asset_kind: Self::AssetKind, _: Self::Balance) {
-		let locatable = AssetKindToLocatableAsset::try_convert(asset_kind).unwrap();
-		XcmConfig::XcmSender::ensure_successful_delivery(Some(locatable.location));
-	}
+	fn ensure_successful(_: &Self::Beneficiary, asset_kind: Self::AssetKind, _: Self::Balance) { unreachable!() 
+
+
+}
 	/// Ensure that a call to `check_payment` with the given parameters will return either `Success`
 	/// or `Failure`.
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_concluded(id: Self::QueryId) {
-		Querier::expect_response(id, Response::ExecutionResult(None));
-	}
+	fn ensure_concluded(id: Self::QueryId) { unreachable!() 
+
+}
 }
 
 impl<
@@ -287,34 +287,34 @@ impl<
 	pub fn from_relative_to_asset_location(
 		from: &Beneficiary,
 		asset_kind: AssetKind,
-	) -> Result<Location, Error> {
-		let from_location = BeneficiaryRefToLocation::try_convert(from).map_err(|error| {
-			tracing::error!(target: LOG_TARGET, ?error, "Failed to convert from to location");
-			Error::InvalidLocation
-		})?;
+	) -> Result<Location, Error> { unreachable!() 
 
-		let locatable = Self::locatable_asset_id(asset_kind)?;
 
-		let origin_location_on_remote = Self::origin_location_on_remote(&locatable.location)?;
-		append_from_to_target(from_location, origin_location_on_remote)
-	}
 
-	fn origin_location_on_remote(asset_location: &Location) -> Result<Location, Error> {
-		let origin_on_remote =
-			Querier::UniversalLocation::get().invert_target(asset_location).map_err(|()| {
-				tracing::debug!(target: LOG_TARGET, "Failed to invert asset location");
-				Error::LocationNotInvertible
-			})?;
-		tracing::trace!(target: LOG_TARGET, ?origin_on_remote, "Origin on destination");
-		Ok(origin_on_remote)
-	}
 
-	fn locatable_asset_id(asset_kind: AssetKind) -> Result<LocatableAssetId, Error> {
-		AssetKindToLocatableAsset::try_convert(asset_kind).map_err(|error| {
-			tracing::debug!(target: LOG_TARGET, ?error, "Failed to convert asset kind to locatable asset");
-			Error::InvalidLocation
-		})
-	}
+
+
+
+
+
+}
+
+	fn origin_location_on_remote(asset_location: &Location) -> Result<Location, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn locatable_asset_id(asset_kind: AssetKind) -> Result<LocatableAssetId, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 fn remote_transfer_xcm_paying_fees(
@@ -325,27 +325,27 @@ fn remote_transfer_xcm_paying_fees(
 	amount: u128,
 	remote_fee: Asset,
 	_: QueryId,
-) -> Result<Xcm<()>, Error> {
-	// Transform `from` into Location::new(1, XX([Parachain(source), from.interior }])
-	// We need this one for the refunds.
-	let from_at_target =
-		append_from_to_target(from_location.clone(), origin_relative_to_remote.clone())?;
-	tracing::trace!(target: LOG_TARGET, ?from_at_target, "From at target");
+) -> Result<Xcm<()>, Error> { unreachable!() 
 
-	let xcm = Xcm(vec![
-		// Transform origin into Location::new(1, X2([Parachain(SourceParaId), from.interior }])
-		DescendOrigin(from_location.interior.clone()),
-		WithdrawAsset(vec![remote_fee.clone()].into()),
-		PayFees { asset: remote_fee },
-		SetAppendix(Xcm(vec![
-			// Todo: add error reporting after fixing https://github.com/paritytech/polkadot-sdk/issues/10078
-			RefundSurplus,
-			DepositAsset { assets: AssetFilter::Wild(WildAsset::All), beneficiary: from_at_target },
-		])),
-		TransferAsset { beneficiary, assets: (asset_id, amount).into() },
-	]);
 
-	Ok(xcm)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn remote_transfer_xcm_free_execution(
@@ -355,28 +355,28 @@ fn remote_transfer_xcm_free_execution(
 	asset_id: AssetId,
 	amount: u128,
 	query_id: QueryId,
-) -> Result<Xcm<()>, Error> {
-	let xcm = Xcm(vec![
-		DescendOrigin(from_location.interior),
-		UnpaidExecution { weight_limit: Unlimited, check_origin: None },
-		SetAppendix(Xcm(vec![
-			SetFeesMode { jit_withdraw: true },
-			ReportError(QueryResponseInfo {
-				destination: origin_relative_to_remote,
-				query_id,
-				max_weight: Weight::zero(),
-			}),
-		])),
-		TransferAsset {
-			beneficiary,
-			assets: vec![Asset { id: asset_id, fun: Fungibility::Fungible(amount) }].into(),
-		},
-	]);
+) -> Result<Xcm<()>, Error> { unreachable!() 
 
-	Ok(xcm)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn append_from_to_target(from: Location, target: Location) -> Result<Location, Error> {
-	let from_at_target = target.appended_with(from).map_err(|_| Error::LocationFull)?;
-	Ok(from_at_target)
+fn append_from_to_target(from: Location, target: Location) -> Result<Location, Error> { unreachable!() 
+
+
 }

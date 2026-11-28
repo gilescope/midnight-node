@@ -40,15 +40,15 @@ impl ToHex for [u8] {
     ///     println!("{}", str);
     /// }
     /// ```
-    fn to_hex<T: FromIterator<char>>(&self) -> T {
-        ToHexIter::new(self.iter()).collect()
-    }
+    fn to_hex<T: FromIterator<char>>(&self) -> T { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized + ToHex> ToHex for &'a T {
-    fn to_hex<U: FromIterator<char>>(&self) -> U {
-        (**self).to_hex()
-    }
+    fn to_hex<U: FromIterator<char>>(&self) -> U { unreachable!() 
+
+}
 }
 
 /// An iterator converting byte slice to a set of hex characters.
@@ -92,20 +92,20 @@ impl<'a, T: Iterator<Item = &'a u8>> Iterator for ToHexIter<T> {
         })
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (a, b) = self.inner.size_hint();
-        (a.saturating_mul(2), b.map(|b| b.saturating_mul(2)))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: iter::ExactSizeIterator + Iterator<Item = &'a u8>> iter::ExactSizeIterator for ToHexIter<T> {
-    fn len(&self) -> usize {
-        let mut len = self.inner.len() * 2;
-        if self.live.is_some() {
-            len += 1;
-        }
-        len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A from-hex conversion trait.
@@ -136,12 +136,12 @@ impl fmt::Debug for FromHexError {
 
 #[cfg(feature = "std")]
 impl ::std::error::Error for FromHexError {
-    fn description(&self) -> &str {
-        match *self {
-            InvalidHexCharacter(_, _) => "invalid character",
-            InvalidHexLength => "invalid length",
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -153,17 +153,17 @@ impl fmt::Display for FromHexError {
 
 #[cfg(not(feature = "std"))]
 impl fmt::Display for FromHexError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            InvalidHexCharacter(ch, idx) => {
-                f.write_str("invalid character: ")?;
-                ch.fmt(f)?;
-                f.write_str(" at index ")?;
-                idx.fmt(f)
-            }
-            InvalidHexLength => f.write_str("invalid length"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromHex for str {
@@ -190,15 +190,15 @@ impl FromHex for str {
     ///     println!("{}", result_str);
     /// }
     /// ```
-    fn from_hex<T: FromIterator<u8>>(&self) -> Result<T, FromHexError> {
-        FromHexIter::new(self).collect()
-    }
+    fn from_hex<T: FromIterator<u8>>(&self) -> Result<T, FromHexError> { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized + FromHex> FromHex for &'a T {
-    fn from_hex<U: FromIterator<u8>>(&self) -> Result<U, FromHexError> {
-        (**self).from_hex()
-    }
+    fn from_hex<U: FromIterator<u8>>(&self) -> Result<U, FromHexError> { unreachable!() 
+
+}
 }
 
 /// An iterator decoding hex-encoded characters into bytes.
@@ -271,10 +271,10 @@ impl<'a> Iterator for FromHexIter<'a> {
         None
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (a, b) = self.iter.size_hint();
-        (a / 2, b.map(|b| b / 2))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -80,9 +80,9 @@ impl<'rc> BlockContext<'rc> {
     }
 
     /// Get mutable access to the local variables
-    pub fn local_variables_mut(&mut self) -> &mut LocalVars {
-        &mut self.local_variables
-    }
+    pub fn local_variables_mut(&mut self) -> &mut LocalVars { unreachable!() 
+
+}
 
     /// get a local variable from current scope
     pub fn get_local_var(&self, name: &str) -> Option<&Json> {

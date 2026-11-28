@@ -80,14 +80,14 @@ impl Variants {
     /// for the caller to use [`binary_search`](slice::binary_search) instead of [`sort`](slice::sort)
     /// and [`dedup`](Vec::dedup()).
     #[cfg(feature = "alloc")]
-    pub fn from_vec_unchecked(input: Vec<Variant>) -> Self {
-        Self(input.into())
-    }
+    pub fn from_vec_unchecked(input: Vec<Variant>) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Variant>) -> Self {
-        Self(input)
-    }
+    pub(crate) fn from_short_slice_unchecked(input: ShortBoxSlice<Variant>) -> Self { unreachable!() 
+
+}
 
     /// Empties the [`Variants`] list.
     ///
@@ -110,9 +110,9 @@ impl Variants {
     ///
     /// assert_eq!(variants, Variants::default());
     /// ```
-    pub fn clear(&mut self) -> Self {
-        core::mem::take(self)
-    }
+    pub fn clear(&mut self) -> Self { unreachable!() 
+
+}
 
     /// Whether the list of variants is empty.
     pub const fn is_empty(&self) -> bool {
@@ -137,15 +137,15 @@ impl Variants {
     /// assert_eq!(variants.to_string(), "macos-posix");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn push(&mut self, variant: Variant) -> bool {
-        match self.binary_search(&variant) {
-            Ok(_) => false, // Already present
-            Err(i) => {
-                self.0.insert(i, variant);
-                true
-            }
-        }
-    }
+    pub fn push(&mut self, variant: Variant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Removes a variant from the list.
     ///
@@ -161,22 +161,22 @@ impl Variants {
     /// assert!(!variants.remove(&variant!("posix"))); // Already removed
     /// assert!(variants.is_empty());
     /// ```
-    pub fn remove(&mut self, variant: &Variant) -> bool {
-        match self.binary_search(variant) {
-            Ok(i) => {
-                self.0.remove(i);
-                true
-            }
-            Err(_) => false,
-        }
-    }
+    pub fn remove(&mut self, variant: &Variant) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        self.deref().iter().map(|t| t.as_str()).try_for_each(f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl_writeable_for_subtag_list!(Variants, "macos", "posix");
@@ -184,7 +184,7 @@ impl_writeable_for_subtag_list!(Variants, "macos", "posix");
 impl Deref for Variants {
     type Target = [Variant];
 
-    fn deref(&self) -> &[Variant] {
-        self.0.deref()
-    }
+    fn deref(&self) -> &[Variant] { unreachable!() 
+
+}
 }

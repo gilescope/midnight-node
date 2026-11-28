@@ -13,16 +13,16 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        match self {
-            Left(iter) => iter.drive_unindexed(consumer),
-            Right(iter) => iter.drive_unindexed(consumer),
-        }
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        self.as_ref().either(L::opt_len, R::opt_len)
-    }
+
+
+
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<L, R> IndexedParallelIterator for Either<L, R>
@@ -33,26 +33,26 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        match self {
-            Left(iter) => iter.drive(consumer),
-            Right(iter) => iter.drive(consumer),
-        }
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.as_ref().either(L::len, R::len)
-    }
+
+
+
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        match self {
-            Left(iter) => iter.with_producer(callback),
-            Right(iter) => iter.with_producer(callback),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// `Either<L, R>` can be extended if both `L` and `R` are parallel extendable.
@@ -65,10 +65,10 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        match self.as_mut() {
-            Left(collection) => collection.par_extend(par_iter),
-            Right(collection) => collection.par_extend(par_iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

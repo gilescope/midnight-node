@@ -27,14 +27,14 @@ pub struct StartSection {
 }
 
 impl Encode for StartSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encoding_size(self.function_index).encode(sink);
-        self.function_index.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Section for StartSection {
-    fn id(&self) -> u8 {
-        SectionId::Start.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

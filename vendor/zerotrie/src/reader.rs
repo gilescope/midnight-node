@@ -221,45 +221,45 @@ use alloc::string::String;
 /// - `n` = the number of items in the offset table
 /// - `w` = the width of the offset table items minus one
 #[inline]
-fn get_branch(mut trie: &[u8], i: usize, n: usize, mut w: usize) -> &[u8] {
-    let mut p = 0usize;
-    let mut q = 0usize;
-    loop {
-        let indices;
-        (indices, trie) = trie.debug_split_at(n - 1);
-        p = (p << 8)
-            + if i == 0 {
-                0
-            } else {
-                *indices.get(i - 1).debug_unwrap_or(&0) as usize
-            };
-        q = match indices.get(i) {
-            Some(x) => (q << 8) + *x as usize,
-            None => trie.len(),
-        };
-        if w == 0 {
-            break;
-        }
-        w -= 1;
-    }
-    trie.get(p..q).debug_unwrap_or(&[])
+fn get_branch(mut trie: &[u8], i: usize, n: usize, mut w: usize) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Version of [`get_branch()`] specialized for the case `w == 0` for performance
 #[inline]
-fn get_branch_w0(mut trie: &[u8], i: usize, n: usize) -> &[u8] {
-    let indices;
-    (indices, trie) = trie.debug_split_at(n - 1);
-    let p = if i == 0 {
-        0
-    } else {
-        *indices.get(i - 1).debug_unwrap_or(&0) as usize
-    };
-    let q = match indices.get(i) {
-        Some(x) => *x as usize,
-        None => trie.len(),
-    };
-    trie.get(p..q).debug_unwrap_or(&[])
+fn get_branch_w0(mut trie: &[u8], i: usize, n: usize) -> &[u8] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The node type. See the module-level docs for more explanation of the four node types.
@@ -275,127 +275,127 @@ enum NodeType {
 }
 
 impl core::fmt::Debug for NodeType {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        use NodeType::*;
-        f.write_str(match *self {
-            Ascii => "a",
-            Span => "s",
-            Value => "v",
-            Branch => "m",
-        })
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[inline]
-fn byte_type(b: u8) -> NodeType {
-    match b & 0b11100000 {
-        0b10000000 => NodeType::Value,
-        0b10100000 => NodeType::Span,
-        0b11000000 => NodeType::Branch,
-        0b11100000 => NodeType::Branch,
-        _ => NodeType::Ascii,
-    }
+fn byte_type(b: u8) -> NodeType { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[inline]
 pub(crate) fn get_parameterized<T: ZeroTrieWithOptions + ?Sized>(
     mut trie: &[u8],
     mut ascii: &[u8],
-) -> Option<usize> {
-    loop {
-        let (b, x, i, search);
-        (b, trie) = trie.split_first()?;
-        let byte_type = byte_type(*b);
-        (x, trie) = match byte_type {
-            NodeType::Ascii => (0, trie),
-            NodeType::Span => {
-                if matches!(T::OPTIONS.ascii_mode, AsciiMode::BinarySpans) {
-                    read_varint_meta3(*b, trie)
-                } else {
-                    debug_assert!(false, "Span node found in ASCII trie!");
-                    return None;
-                }
-            }
-            NodeType::Value => read_varint_meta3(*b, trie),
-            NodeType::Branch => read_varint_meta2(*b, trie),
-        };
-        if let Some((c, temp)) = ascii.split_first() {
-            if matches!(byte_type, NodeType::Ascii) {
-                let is_match = if matches!(T::OPTIONS.case_sensitivity, CaseSensitivity::IgnoreCase)
-                {
-                    b.eq_ignore_ascii_case(c)
-                } else {
-                    b == c
-                };
-                if is_match {
-                    // Matched a byte
-                    ascii = temp;
-                    continue;
-                } else {
-                    // Byte that doesn't match
-                    return None;
-                }
-            }
-            if matches!(byte_type, NodeType::Value) {
-                // Value node, but not at end of string
-                continue;
-            }
-            if matches!(T::OPTIONS.ascii_mode, AsciiMode::BinarySpans)
-                && matches!(byte_type, NodeType::Span)
-            {
-                let (trie_span, ascii_span);
-                (trie_span, trie) = trie.debug_split_at(x);
-                (ascii_span, ascii) = ascii.split_at_checked(x)?;
-                if trie_span == ascii_span {
-                    // Matched a byte span
-                    continue;
-                } else {
-                    // Byte span that doesn't match
-                    return None;
-                }
-            }
-            // Branch node
-            let (x, w) = if x >= 256 { (x & 0xff, x >> 8) } else { (x, 0) };
-            let w = if matches!(T::OPTIONS.capacity_mode, CapacityMode::Extended) {
-                w
-            } else {
-                // See the table below regarding this assertion
-                debug_assert!(w <= 3, "get: w > 3 but we assume w <= 3");
-                w & 0x3
-            };
-            let x = if x == 0 { 256 } else { x };
-            if matches!(T::OPTIONS.phf_mode, PhfMode::BinaryOnly) || x < 16 {
-                // binary search
-                (search, trie) = trie.debug_split_at(x);
-                let bsearch_result =
-                    if matches!(T::OPTIONS.case_sensitivity, CaseSensitivity::IgnoreCase) {
-                        search.binary_search_by_key(&c.to_ascii_lowercase(), |x| {
-                            x.to_ascii_lowercase()
-                        })
-                    } else {
-                        search.binary_search(c)
-                    };
-                i = bsearch_result.ok()?;
-            } else {
-                // phf
-                (search, trie) = trie.debug_split_at(x * 2 + 1);
-                i = PerfectByteHashMap::from_store(search).get(*c)?;
-            }
-            trie = if w == 0 {
-                get_branch_w0(trie, i, x)
-            } else {
-                get_branch(trie, i, x, w)
-            };
-            ascii = temp;
-            continue;
-        } else {
-            if matches!(byte_type, NodeType::Value) {
-                // Value node at end of string
-                return Some(x);
-            }
-            return None;
-        }
-    }
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // DISCUSS: This function is 7% faster *on aarch64* if we assert a max on w.
@@ -415,98 +415,98 @@ pub(crate) fn get_parameterized<T: ZeroTrieWithOptions + ?Sized>(
 pub(crate) fn step_parameterized<T: ZeroTrieWithOptions + ?Sized>(
     trie: &mut &[u8],
     c: u8,
-) -> Option<u8> {
-    // Currently, the only option `step_parameterized` supports is `CaseSensitivity::IgnoreCase`.
-    // `AsciiMode::BinarySpans` is tricky because the state can no longer be simply a trie.
-    // If a span node is encountered, `None` is returned later in this function.
-    debug_assert!(
-        matches!(T::OPTIONS.ascii_mode, AsciiMode::AsciiOnly),
-        "Spans not yet implemented in step function"
-    );
-    // PHF can be easily implemented but the code is not yet reachable
-    debug_assert!(
-        matches!(T::OPTIONS.phf_mode, PhfMode::BinaryOnly),
-        "PHF not yet implemented in step function"
-    );
-    // Extended Capacity can be easily implemented but the code is not yet reachable
-    debug_assert!(
-        matches!(T::OPTIONS.capacity_mode, CapacityMode::Normal),
-        "Extended capacity not yet implemented in step function"
-    );
-    let (mut b, x, search);
-    loop {
-        (b, *trie) = match trie.split_first() {
-            Some(v) => v,
-            None => {
-                // Empty trie or only a value node
-                return None;
-            }
-        };
-        match byte_type(*b) {
-            NodeType::Ascii => {
-                let is_match = if matches!(T::OPTIONS.case_sensitivity, CaseSensitivity::IgnoreCase)
-                {
-                    b.eq_ignore_ascii_case(&c)
-                } else {
-                    *b == c
-                };
-                if is_match {
-                    // Matched a byte
-                    return Some(*b);
-                } else {
-                    // Byte that doesn't match
-                    *trie = &[];
-                    return None;
-                }
-            }
-            NodeType::Branch => {
-                // Proceed to the branch node logic below
-                (x, *trie) = read_varint_meta2(*b, trie);
-                break;
-            }
-            NodeType::Span => {
-                // Question: Should we put the trie back into a valid state?
-                // Currently this code is unreachable so let's not worry about it.
-                debug_assert!(false, "Span node found in ASCII trie!");
-                return None;
-            }
-            NodeType::Value => {
-                // Skip the value node and go to the next node
-                (_, *trie) = read_varint_meta3(*b, trie);
-                continue;
-            }
-        };
-    }
-    // Branch node
-    let (x, w) = if x >= 256 { (x & 0xff, x >> 8) } else { (x, 0) };
-    // See comment above regarding this assertion
-    debug_assert!(w <= 3, "get: w > 3 but we assume w <= 3");
-    let w = w & 0x3;
-    let x = if x == 0 { 256 } else { x };
-    // Always use binary search
-    (search, *trie) = trie.debug_split_at(x);
-    let bsearch_result = if matches!(T::OPTIONS.case_sensitivity, CaseSensitivity::IgnoreCase) {
-        search.binary_search_by_key(&c.to_ascii_lowercase(), |x| x.to_ascii_lowercase())
-    } else {
-        search.binary_search(&c)
-    };
-    match bsearch_result {
-        Ok(i) => {
-            // Matched a byte
-            *trie = if w == 0 {
-                get_branch_w0(trie, i, x)
-            } else {
-                get_branch(trie, i, x, w)
-            };
-            #[allow(clippy::indexing_slicing)] // i is from a binary search
-            Some(search[i])
-        }
-        Err(_) => {
-            // Byte that doesn't match
-            *trie = &[];
-            None
-        }
-    }
+) -> Option<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Steps one node into the trie, assuming all branch nodes are binary search and that
@@ -518,85 +518,85 @@ pub(crate) fn step_parameterized<T: ZeroTrieWithOptions + ?Sized>(
 pub(crate) fn probe_parameterized<T: ZeroTrieWithOptions + ?Sized>(
     trie: &mut &[u8],
     index: usize,
-) -> Option<AsciiProbeResult> {
-    // Currently, the only option `step_parameterized` supports is `CaseSensitivity::IgnoreCase`.
-    // `AsciiMode::BinarySpans` is tricky because the state can no longer be simply a trie.
-    // If a span node is encountered, `None` is returned later in this function.
-    debug_assert!(
-        matches!(T::OPTIONS.ascii_mode, AsciiMode::AsciiOnly),
-        "Spans not yet implemented in step function"
-    );
-    // PHF can be easily implemented but the code is not yet reachable
-    debug_assert!(
-        matches!(T::OPTIONS.phf_mode, PhfMode::BinaryOnly),
-        "PHF not yet implemented in step function"
-    );
-    // Extended Capacity can be easily implemented but the code is not yet reachable
-    debug_assert!(
-        matches!(T::OPTIONS.capacity_mode, CapacityMode::Normal),
-        "Extended capacity not yet implemented in step function"
-    );
-    let (mut b, x, search);
-    loop {
-        (b, *trie) = match trie.split_first() {
-            Some(v) => v,
-            None => {
-                // Empty trie or only a value node
-                return None;
-            }
-        };
-        match byte_type(*b) {
-            NodeType::Ascii => {
-                if index > 0 {
-                    *trie = &[];
-                    return None;
-                }
-                return Some(AsciiProbeResult {
-                    byte: *b,
-                    total_siblings: 1,
-                });
-            }
-            NodeType::Branch => {
-                // Proceed to the branch node logic below
-                (x, *trie) = read_varint_meta2(*b, trie);
-                break;
-            }
-            NodeType::Span => {
-                // Question: Should we put the trie back into a valid state?
-                // Currently this code is unreachable so let's not worry about it.
-                debug_assert!(false, "Span node found in ASCII trie!");
-                return None;
-            }
-            NodeType::Value => {
-                // Skip the value node and go to the next node
-                (_, *trie) = read_varint_meta3(*b, trie);
-                continue;
-            }
-        };
-    }
-    // Branch node
-    let (x, w) = if x >= 256 { (x & 0xff, x >> 8) } else { (x, 0) };
-    debug_assert!(u8::try_from(x).is_ok());
-    let total_siblings = x as u8;
-    // See comment above regarding this assertion
-    debug_assert!(w <= 3, "get: w > 3 but we assume w <= 3");
-    let w = w & 0x3;
-    let x = if x == 0 { 256 } else { x };
-    if index >= x {
-        *trie = &[];
-        return None;
-    }
-    (search, *trie) = trie.debug_split_at(x);
-    *trie = if w == 0 {
-        get_branch_w0(trie, index, x)
-    } else {
-        get_branch(trie, index, x, w)
-    };
-    Some(AsciiProbeResult {
-        #[allow(clippy::indexing_slicing)] // index < x, the length of search
-        byte: search[index],
-        total_siblings,
-    })
+) -> Option<AsciiProbeResult> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Steps one node into the trie if the head node is a value node, returning the value.
@@ -604,16 +604,16 @@ pub(crate) fn probe_parameterized<T: ZeroTrieWithOptions + ?Sized>(
 ///
 /// The input-output argument `trie` starts at the original trie and ends pointing to
 /// the sub-trie with the value node removed.
-pub(crate) fn take_value(trie: &mut &[u8]) -> Option<usize> {
-    let (b, new_trie) = trie.split_first()?;
-    match byte_type(*b) {
-        NodeType::Ascii | NodeType::Span | NodeType::Branch => None,
-        NodeType::Value => {
-            let x;
-            (x, *trie) = read_varint_meta3(*b, new_trie);
-            Some(x)
-        }
-    }
+pub(crate) fn take_value(trie: &mut &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
@@ -636,84 +636,84 @@ pub struct ZeroTrieIterator<'a> {
 
 #[cfg(feature = "alloc")]
 impl<'a> ZeroTrieIterator<'a> {
-    pub(crate) fn new<S: AsRef<[u8]> + ?Sized>(store: &'a S, use_phf: bool) -> Self {
-        ZeroTrieIterator {
-            use_phf,
-            state: alloc::vec![(store.as_ref(), alloc::vec![], 0)],
-        }
-    }
+    pub(crate) fn new<S: AsRef<[u8]> + ?Sized>(store: &'a S, use_phf: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Iterator for ZeroTrieIterator<'_> {
     type Item = (Vec<u8>, usize);
-    fn next(&mut self) -> Option<Self::Item> {
-        let (mut trie, mut string, mut branch_idx);
-        (trie, string, branch_idx) = self.state.pop()?;
-        loop {
-            let (b, x, span, search);
-            let return_trie = trie;
-            (b, trie) = match trie.split_first() {
-                Some(tpl) => tpl,
-                None => {
-                    // At end of current branch; step back to the branch node.
-                    // If there are no more branches, we are finished.
-                    (trie, string, branch_idx) = self.state.pop()?;
-                    continue;
-                }
-            };
-            let byte_type = byte_type(*b);
-            if matches!(byte_type, NodeType::Ascii) {
-                string.push(*b);
-                continue;
-            }
-            (x, trie) = match byte_type {
-                NodeType::Ascii => (0, trie),
-                NodeType::Span | NodeType::Value => read_varint_meta3(*b, trie),
-                NodeType::Branch => read_varint_meta2(*b, trie),
-            };
-            if matches!(byte_type, NodeType::Span) {
-                (span, trie) = trie.debug_split_at(x);
-                string.extend(span);
-                continue;
-            }
-            if matches!(byte_type, NodeType::Value) {
-                let retval = string.clone();
-                // Return to this position on the next step
-                self.state.push((trie, string, 0));
-                return Some((retval, x));
-            }
-            // Match node
-            let (x, w) = if x >= 256 { (x & 0xff, x >> 8) } else { (x, 0) };
-            let x = if x == 0 { 256 } else { x };
-            if branch_idx + 1 < x {
-                // Return to this branch node at the next index
-                self.state
-                    .push((return_trie, string.clone(), branch_idx + 1));
-            }
-            let byte = if x < 16 || !self.use_phf {
-                // binary search
-                (search, trie) = trie.debug_split_at(x);
-                debug_unwrap!(search.get(branch_idx), return None)
-            } else {
-                // phf
-                (search, trie) = trie.debug_split_at(x * 2 + 1);
-                debug_unwrap!(search.get(branch_idx + x + 1), return None)
-            };
-            string.push(*byte);
-            trie = if w == 0 {
-                get_branch_w0(trie, branch_idx, x)
-            } else {
-                get_branch(trie, branch_idx, x, w)
-            };
-            branch_idx = 0;
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
-pub(crate) fn get_iter_phf<S: AsRef<[u8]> + ?Sized>(store: &S) -> ZeroTrieIterator<'_> {
-    ZeroTrieIterator::new(store, true)
+pub(crate) fn get_iter_phf<S: AsRef<[u8]> + ?Sized>(store: &S) -> ZeroTrieIterator<'_> { unreachable!() 
+
 }
 
 /// # Panics
@@ -722,10 +722,10 @@ pub(crate) fn get_iter_phf<S: AsRef<[u8]> + ?Sized>(store: &S) -> ZeroTrieIterat
 #[expect(clippy::type_complexity)]
 pub(crate) fn get_iter_ascii_or_panic<S: AsRef<[u8]> + ?Sized>(
     store: &S,
-) -> core::iter::Map<ZeroTrieIterator<'_>, fn((Vec<u8>, usize)) -> (String, usize)> {
-    ZeroTrieIterator::new(store, false).map(|(k, v)| {
-        #[expect(clippy::unwrap_used)] // in signature of function
-        let ascii_str = String::from_utf8(k).unwrap();
-        (ascii_str, v)
-    })
+) -> core::iter::Map<ZeroTrieIterator<'_>, fn((Vec<u8>, usize)) -> (String, usize)> { unreachable!() 
+
+
+
+
+
 }

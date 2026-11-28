@@ -37,55 +37,55 @@ fn create_candidate_commitments<T: crate::hrmp::pallet::Config>(
 	ump_msg_count: u32,
 	hrmp_msg_count: u32,
 	code_upgrade: bool,
-) -> CandidateCommitments {
-	let upward_messages = {
-		let unbounded = create_messages(max_msg_len, ump_msg_count as _);
-		BoundedVec::truncate_from(unbounded)
-	};
+) -> CandidateCommitments { unreachable!() 
 
-	let horizontal_messages = {
-		let unbounded = create_messages(max_msg_len, hrmp_msg_count as _);
 
-		for n in 0..unbounded.len() {
-			let channel_id = HrmpChannelId { sender: para_id, recipient: para_id + n as u32 + 1 };
-			HrmpChannels::<T>::insert(
-				&channel_id,
-				HrmpChannel {
-					sender_deposit: 42,
-					recipient_deposit: 42,
-					max_capacity: 10_000_000,
-					max_total_size: 1_000_000_000,
-					max_message_size: 10_000_000,
-					msg_count: 0,
-					total_size: 0,
-					mqc_head: None,
-				},
-			);
-		}
 
-		let unbounded = unbounded
-			.into_iter()
-			.enumerate()
-			.map(|(n, data)| OutboundHrmpMessage { recipient: para_id + n as u32 + 1, data })
-			.collect();
-		BoundedVec::truncate_from(unbounded)
-	};
 
-	let new_validation_code = code_upgrade.then_some(ValidationCode(vec![42_u8; 1024]));
 
-	CandidateCommitments::<u32> {
-		upward_messages,
-		horizontal_messages,
-		new_validation_code,
-		head_data,
-		processed_downward_messages: 0,
-		hrmp_watermark: 10,
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn create_messages(msg_len: usize, n_msgs: usize) -> Vec<Vec<u8>> {
-	let best_number = 73_u8; // Chuck Norris of numbers
-	vec![vec![best_number; msg_len]; n_msgs]
+fn create_messages(msg_len: usize, n_msgs: usize) -> Vec<Vec<u8>> { unreachable!() 
+
+
 }
 
 #[benchmarks(where T: mq::Config + configuration::Config + initializer::Config)]

@@ -1,8 +1,8 @@
 use std::{error, fmt, mem, slice};
 
-fn naive(x: &[u8], y: &[u8]) -> u64 {
-    assert_eq!(x.len(), y.len());
-    x.iter().zip(y).fold(0, |a, (b, c)| a + (*b ^ *c).count_ones() as u64)
+fn naive(x: &[u8], y: &[u8]) -> u64 { unreachable!() 
+
+
 }
 
 #[derive(PartialEq, Eq, Ord, PartialOrd, Hash, Clone)]
@@ -10,19 +10,19 @@ pub struct DistanceError {
     _x: ()
 }
 impl fmt::Debug for DistanceError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "hamming::distance_fast: called with slices with different 8-byte alignments")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl fmt::Display for DistanceError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 impl error::Error for DistanceError {
-    fn description(&self) -> &str {
-        "hamming::distance_fast: called with slices with different 8-byte alignments"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Computes the bitwise [Hamming
@@ -80,76 +80,76 @@ impl error::Error for DistanceError {
 /// // differing alignments
 /// assert!(hamming::distance_fast(&x[1..], &y[..999]).is_err());
 /// ```
-pub fn distance_fast(x: &[u8], y: &[u8]) -> Result<u64, DistanceError> {
-    assert_eq!(x.len(), y.len());
+pub fn distance_fast(x: &[u8], y: &[u8]) -> Result<u64, DistanceError> { unreachable!() 
 
-    const M1: u64 = 0x5555555555555555;
-    const M2: u64 = 0x3333333333333333;
-    const M4: u64 = 0x0F0F0F0F0F0F0F0F;
-    const M8: u64 = 0x00FF00FF00FF00FF;
 
-    type T30 = [u64; 30];
-    let size = mem::size_of::<T30>();
-    let alignment = mem::align_of::<T30>();
 
-    let ptr1 = x.as_ptr() as usize;
-    let ptr2 = y.as_ptr() as usize;
 
-    // round up to the nearest multiple
-    let aligned1 = (ptr1 + alignment - 1) / alignment * alignment;
-    let aligned2 = (ptr2 + alignment - 1) / alignment * alignment;
-    let distance1 = aligned1 - ptr1;
-    let distance2 = aligned2 - ptr2;
 
-    // can't fit a single T30 in
-    if x.len() < size + distance1 {
-        return Ok(naive(x, y))
-    }
 
-    if distance1 != distance2 {
-        return Err(DistanceError { _x: () });
-    }
 
-    let (head1, middle1) = x.split_at(distance1);
-    let (head2, middle2) = y.split_at(distance2);
 
-    assert!(middle1.as_ptr() as usize % alignment == 0);
-    assert!(middle2.as_ptr() as usize % alignment == 0);
-    let (thirty1, thirty2) = unsafe {
-        (slice::from_raw_parts(middle1.as_ptr() as *const T30,
-                               middle1.len() / size),
-         slice::from_raw_parts(middle2.as_ptr() as *const T30,
-                               middle2.len() / size))
-    };
-    debug_assert_eq!(thirty1.len(), thirty2.len());
 
-    let tail1 = &middle1[thirty1.len() * size..];
-    let tail2 = &middle2[thirty2.len() * size..];
-    let mut count = naive(head1, head2) + naive(tail1, tail2);
-    for (array1, array2) in thirty1.iter().zip(thirty2) {
-        let mut acc = 0;
-        for j_ in 0..10 {
-            let j = j_ * 3;
-            let mut count1 = array1[j] ^ array2[j];
-            let mut count2 = array1[j + 1] ^ array2[j + 1];
-            let mut half1 = array1[j + 2] ^ array2[j + 2];
-            let mut half2 = half1;
-            half1 &= M1;
-            half2 = (half2 >> 1) & M1;
-            count1 -= (count1 >> 1) & M1;
-            count2 -= (count2 >> 1) & M1;
-            count1 += half1;
-            count2 += half2;
-            count1 = (count1 & M2) + ((count1 >> 2) & M2);
-            count1 += (count2 & M2) + ((count2 >> 2) & M2);
-            acc += (count1 & M4) + ((count1 >> 4) & M4);
-        }
-        acc = (acc & M8) + ((acc >> 8) & M8);
-        acc =  acc       +  (acc >> 16);
-        acc =  acc       +  (acc >> 32);
-        count += acc & 0xFFFF;
-    }
-    Ok(count)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the bitwise [Hamming
@@ -199,10 +199,10 @@ pub fn distance_fast(x: &[u8], y: &[u8]) -> Result<u64, DistanceError> {
 /// let y = vec![0; 1000];
 /// assert_eq!(hamming::distance(&x, &y), 8 * 1000);
 /// ```
-pub fn distance(x: &[u8], y: &[u8]) -> u64 {
-    distance_fast(x, y)
-        .ok()
-        .unwrap_or_else(|| naive(x, y))
+pub fn distance(x: &[u8], y: &[u8]) -> u64 { unreachable!() 
+
+
+
 }
 
 #[cfg(all(test, feature = "unstable"))]

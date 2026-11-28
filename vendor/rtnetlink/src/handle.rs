@@ -34,18 +34,18 @@ impl Handle {
     pub fn notify(
         &mut self,
         msg: NetlinkMessage<RouteNetlinkMessage>,
-    ) -> Result<(), Error> {
-        self.0
-            .notify(msg, SocketAddr::new(0, 0))
-            .map_err(|_| Error::RequestFailed)?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Create a new handle, specifically for link requests (equivalent to `ip
     /// link` commands)
-    pub fn link(&self) -> LinkHandle {
-        LinkHandle::new(self.clone())
-    }
+    pub fn link(&self) -> LinkHandle { unreachable!() 
+
+}
 
     /// Create a new handle, specifically for address requests (equivalent to
     /// `ip addr` commands)
@@ -55,21 +55,21 @@ impl Handle {
 
     /// Create a new handle, specifically for routing table requests (equivalent
     /// to `ip route` commands)
-    pub fn route(&self) -> RouteHandle {
-        RouteHandle::new(self.clone())
-    }
+    pub fn route(&self) -> RouteHandle { unreachable!() 
+
+}
 
     /// Create a new handle, specifically for routing rule requests (equivalent
     /// to `ip rule` commands)
-    pub fn rule(&self) -> RuleHandle {
-        RuleHandle::new(self.clone())
-    }
+    pub fn rule(&self) -> RuleHandle { unreachable!() 
+
+}
 
     /// Create a new handle, specifically for routing neighbours requests
     /// (equivalent to `ip neighbour` commands)
-    pub fn neighbours(&self) -> NeighbourHandle {
-        NeighbourHandle::new(self.clone())
-    }
+    pub fn neighbours(&self) -> NeighbourHandle { unreachable!() 
+
+}
 
     /// Create a new handle, specifically for traffic control qdisc requests
     /// (equivalent to `tc qdisc show` commands)

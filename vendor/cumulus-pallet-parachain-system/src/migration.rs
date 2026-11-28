@@ -28,32 +28,32 @@ pub const STORAGE_VERSION: StorageVersion = StorageVersion::new(3);
 pub struct Migration<T: Config>(PhantomData<T>);
 
 impl<T: Config> OnRuntimeUpgrade for Migration<T> {
-	fn on_runtime_upgrade() -> Weight {
-		let mut weight: Weight = T::DbWeight::get().reads(2);
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-		if StorageVersion::get::<Pallet<T>>() == 0 {
-			weight = weight
-				.saturating_add(v1::migrate::<T>())
-				.saturating_add(T::DbWeight::get().writes(1));
-			StorageVersion::new(1).put::<Pallet<T>>();
-		}
 
-		if StorageVersion::get::<Pallet<T>>() == 1 {
-			weight = weight
-				.saturating_add(v2::migrate::<T>())
-				.saturating_add(T::DbWeight::get().writes(1));
-			StorageVersion::new(2).put::<Pallet<T>>();
-		}
 
-		if StorageVersion::get::<Pallet<T>>() == 2 {
-			// Runtime upgrades are in their own PoV so there is no issue with killing this.
-			crate::PoVMessagesTracker::<T>::kill();
-			weight = weight.saturating_add(T::DbWeight::get().reads_writes(1, 1));
-			StorageVersion::new(3).put::<Pallet<T>>();
-		}
 
-		weight
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// V2: Migrate to 2D weights for ReservedXcmpWeightOverride and ReservedDmpWeightOverride.
@@ -61,25 +61,25 @@ mod v2 {
 	use super::*;
 	const DEFAULT_POV_SIZE: u64 = 64 * 1024; // 64 KB
 
-	pub fn migrate<T: Config>() -> Weight {
-		let translate = |pre: u64| -> Weight { Weight::from_parts(pre, DEFAULT_POV_SIZE) };
+	pub fn migrate<T: Config>() -> Weight { unreachable!() 
 
-		if ReservedXcmpWeightOverride::<T>::translate(|pre| pre.map(translate)).is_err() {
-			log::error!(
-				target: "parachain_system",
-				"unexpected error when performing translation of the ReservedXcmpWeightOverride type during storage upgrade to v2"
-			);
-		}
 
-		if ReservedDmpWeightOverride::<T>::translate(|pre| pre.map(translate)).is_err() {
-			log::error!(
-				target: "parachain_system",
-				"unexpected error when performing translation of the ReservedDmpWeightOverride type during storage upgrade to v2"
-			);
-		}
 
-		T::DbWeight::get().reads_writes(2, 2)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// V1: `LastUpgrade` block number is removed from the storage since the upgrade
@@ -88,9 +88,9 @@ mod v1 {
 	use crate::{Config, Pallet};
 	use frame_support::{migration::clear_storage_prefix, pallet_prelude::*};
 
-	pub fn migrate<T: Config>() -> Weight {
-		let _ =
-			clear_storage_prefix(<Pallet<T>>::name().as_bytes(), b"LastUpgrade", b"", None, None);
-		T::DbWeight::get().writes(1)
-	}
+	pub fn migrate<T: Config>() -> Weight { unreachable!() 
+
+
+
+}
 }

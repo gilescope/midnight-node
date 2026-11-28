@@ -137,50 +137,50 @@ where
     K: Clone,
     V: Clone,
 {
-    fn clone(&self) -> Self {
-        Bucket {
-            hash: self.hash,
-            key: self.key.clone(),
-            value: self.value.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, other: &Self) {
-        self.hash = other.hash;
-        self.key.clone_from(&other.key);
-        self.value.clone_from(&other.value);
-    }
+
+
+
+
+}
+
+    fn clone_from(&mut self, other: &Self) { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V> Bucket<K, V> {
     // field accessors -- used for `f` instead of closures in `.map(f)`
-    fn key_ref(&self) -> &K {
-        &self.key
-    }
-    fn value_ref(&self) -> &V {
-        &self.value
-    }
-    fn value_mut(&mut self) -> &mut V {
-        &mut self.value
-    }
-    fn key(self) -> K {
-        self.key
-    }
-    fn value(self) -> V {
-        self.value
-    }
-    fn key_value(self) -> (K, V) {
-        (self.key, self.value)
-    }
-    fn refs(&self) -> (&K, &V) {
-        (&self.key, &self.value)
-    }
-    fn ref_mut(&mut self) -> (&K, &mut V) {
-        (&self.key, &mut self.value)
-    }
-    fn muts(&mut self) -> (&mut K, &mut V) {
-        (&mut self.key, &mut self.value)
-    }
+    fn key_ref(&self) -> &K { unreachable!() 
+
+}
+    fn value_ref(&self) -> &V { unreachable!() 
+
+}
+    fn value_mut(&mut self) -> &mut V { unreachable!() 
+
+}
+    fn key(self) -> K { unreachable!() 
+
+}
+    fn value(self) -> V { unreachable!() 
+
+}
+    fn key_value(self) -> (K, V) { unreachable!() 
+
+}
+    fn refs(&self) -> (&K, &V) { unreachable!() 
+
+}
+    fn ref_mut(&mut self) -> (&K, &mut V) { unreachable!() 
+
+}
+    fn muts(&mut self) -> (&mut K, &mut V) { unreachable!() 
+
+}
 }
 
 trait Entries {

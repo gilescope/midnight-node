@@ -293,9 +293,9 @@ impl Nla for InfoKind {
         buffer[s.len()] = 0;
     }
 
-    fn kind(&self) -> u16 {
-        IFLA_INFO_KIND
-    }
+    fn kind(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsRef<[u8]> + ?Sized> Parseable<NlaBuffer<&'a T>> for InfoKind {

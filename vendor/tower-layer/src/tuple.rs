@@ -3,9 +3,9 @@ use crate::Layer;
 impl<S> Layer<S> for () {
     type Service = S;
 
-    fn layer(&self, service: S) -> Self::Service {
-        service
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<S, L1> Layer<S> for (L1,)
@@ -14,10 +14,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1,) = self;
-        l1.layer(service)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2> Layer<S> for (L1, L2)
@@ -27,10 +27,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2) = self;
-        l1.layer(l2.layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3> Layer<S> for (L1, L2, L3)
@@ -41,10 +41,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3) = self;
-        l1.layer((l2, l3).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4> Layer<S> for (L1, L2, L3, L4)
@@ -56,10 +56,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4) = self;
-        l1.layer((l2, l3, l4).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5> Layer<S> for (L1, L2, L3, L4, L5)
@@ -72,10 +72,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5) = self;
-        l1.layer((l2, l3, l4, l5).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6> Layer<S> for (L1, L2, L3, L4, L5, L6)
@@ -89,10 +89,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6) = self;
-        l1.layer((l2, l3, l4, l5, l6).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7> Layer<S> for (L1, L2, L3, L4, L5, L6, L7)
@@ -107,10 +107,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8> Layer<S> for (L1, L2, L3, L4, L5, L6, L7, L8)
@@ -126,10 +126,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9> Layer<S> for (L1, L2, L3, L4, L5, L6, L7, L8, L9)
@@ -146,10 +146,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10> Layer<S>
@@ -168,10 +168,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9, l10) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9, l10).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11> Layer<S>
@@ -191,10 +191,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9, l10, l11).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12> Layer<S>
@@ -215,10 +215,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13> Layer<S>
@@ -240,10 +240,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 impl<S, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14> Layer<S>
@@ -266,10 +266,10 @@ where
 {
     type Service = L1::Service;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let (l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14) = self;
-        l1.layer((l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14).layer(service))
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }
 
 #[rustfmt::skip]

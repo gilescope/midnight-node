@@ -61,11 +61,11 @@ where
         &self,
         message: NetlinkMessage<T>,
         destination: SocketAddr,
-    ) -> Result<(), Error<T>> {
-        let (tx, _rx) = unbounded::<NetlinkMessage<T>>();
-        let request = Request::from((message, destination, tx));
-        trace!("handle: forwarding new request to connection");
-        UnboundedSender::unbounded_send(&self.requests_tx, request)
-            .map_err(|_| Error::ConnectionClosed)
-    }
+    ) -> Result<(), Error<T>> { unreachable!() 
+
+
+
+
+
+}
 }

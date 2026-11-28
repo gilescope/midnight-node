@@ -68,9 +68,9 @@ impl Signals {
 	}
 
 	/// A dummy signal that never returns.
-	pub fn dummy() -> Self {
-		Self(future::pending().boxed())
-	}
+	pub fn dummy() -> Self { unreachable!() 
+
+}
 
 	/// Run a future task until receive a signal.
 	pub async fn run_until_signal<F, E>(self, func: F) -> Result<(), E>
@@ -94,14 +94,14 @@ impl Signals {
 	pub async fn try_until_signal<F, T>(self, func: F) -> Result<T, ()>
 	where
 		F: Future<Output = T> + future::FusedFuture,
-	{
-		let signals = self.future().fuse();
+	{ unreachable!() 
 
-		pin_mut!(func, signals);
 
-		select! {
-			s = signals => Err(s),
-			res = func => Ok(res),
-		}
-	}
+
+
+
+
+
+
+}
 }

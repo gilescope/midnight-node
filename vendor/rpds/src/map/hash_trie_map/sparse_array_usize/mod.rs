@@ -46,19 +46,19 @@ impl<T> SparseArrayUsize<T> {
     }
 
     #[inline]
-    pub fn first(&self) -> Option<&T> {
-        self.array.first()
-    }
+    pub fn first(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn pop(&mut self) -> Option<T> {
-        self.array.pop()
-    }
+    pub fn pop(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     #[cfg(feature = "rayon")]
-    pub(crate) fn as_slice(&self) -> &[T] {
-        self.array.as_slice()
-    }
+    pub(crate) fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     pub fn set(&mut self, index: usize, value: T) {
         debug_assert!(index < 8 * size_of_val(&self.bitmap));
@@ -74,21 +74,21 @@ impl<T> SparseArrayUsize<T> {
         }
     }
 
-    pub fn remove(&mut self, index: usize) {
-        if let Some(i) = map_index(self.bitmap, index) {
-            self.bitmap ^= 1 << index;
-            self.array.remove(i);
-        }
-    }
+    pub fn remove(&mut self, index: usize) { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn size(&self) -> usize {
-        self.bitmap.count_ones() as usize
-    }
+    pub fn size(&self) -> usize { unreachable!() 
 
-    pub fn iter(&self) -> slice::Iter<'_, T> {
-        self.array.iter()
-    }
+}
+
+    pub fn iter(&self) -> slice::Iter<'_, T> { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Clone for SparseArrayUsize<T> {

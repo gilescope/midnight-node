@@ -114,9 +114,9 @@ where
 	}
 
 	/// Clone the inner `AuthoritySet`.
-	pub fn clone_inner(&self) -> AuthoritySet<H, N> {
-		self.inner().clone()
-	}
+	pub fn clone_inner(&self) -> AuthoritySet<H, N> { unreachable!() 
+
+}
 
 	/// Clone the inner `AuthoritySetChanges`.
 	pub fn authority_set_changes(&self) -> AuthoritySetChanges<N> {
@@ -714,9 +714,9 @@ pub enum AuthoritySetChangeId<N> {
 }
 
 impl<N> From<Vec<(u64, N)>> for AuthoritySetChanges<N> {
-	fn from(changes: Vec<(u64, N)>) -> AuthoritySetChanges<N> {
-		AuthoritySetChanges(changes)
-	}
+	fn from(changes: Vec<(u64, N)>) -> AuthoritySetChanges<N> { unreachable!() 
+
+}
 }
 
 impl<N: Ord + Clone> AuthoritySetChanges<N> {

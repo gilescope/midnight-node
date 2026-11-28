@@ -82,24 +82,24 @@ mod private {
         }
 
         #[inline]
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            let (_, hi) = self.iter.size_hint();
-            let hi = hi.map(|hi| {
-                if hi <= self.meta.pending {
-                    // fewer or equally many iter-remaining elements than pending elements
-                    // => at most, each iter-remaining element is matched
-                    hi
-                } else {
-                    // fewer pending elements than iter-remaining elements
-                    // => at most:
-                    //    * each pending element is matched
-                    //    * the other iter-remaining elements come in pairs
-                    self.meta.pending + (hi - self.meta.pending) / 2
-                }
-            });
-            // The lower bound is always 0 since we might only get unique items from now on
-            (0, hi)
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<I, Key, F> DoubleEndedIterator for DuplicatesBy<I, Key, F>
@@ -108,10 +108,10 @@ mod private {
         Key: Eq + Hash,
         F: KeyMethod<Key, I::Item>,
     {
-        fn next_back(&mut self) -> Option<Self::Item> {
-            let Self { iter, meta } = self;
-            iter.rev().find_map(|v| meta.filter(v))
-        }
+        fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
     }
 
     /// A keying method for use with `DuplicatesBy`
@@ -144,9 +144,9 @@ mod private {
     {
         type Container = KeyValue<K, V>;
 
-        fn make(&mut self, v: V) -> Self::Container {
-            KeyValue((self.0)(&v), v)
-        }
+        fn make(&mut self, v: V) -> Self::Container { unreachable!() 
+
+}
     }
 
     // Implementors of this trait can hold onto a key and a value but only give access to one of them
@@ -160,15 +160,15 @@ mod private {
     #[derive(Debug)]
     pub struct KeyValue<K, V>(K, V);
     impl<K, V> KeyXorValue<K, V> for KeyValue<K, V> {
-        fn key_ref(&self) -> &K {
-            &self.0
-        }
-        fn key(self) -> K {
-            self.0
-        }
-        fn value(self) -> V {
-            self.1
-        }
+        fn key_ref(&self) -> &K { unreachable!() 
+
+}
+        fn key(self) -> K { unreachable!() 
+
+}
+        fn value(self) -> V { unreachable!() 
+
+}
     }
 
     #[derive(Debug)]
@@ -197,8 +197,8 @@ where
     Key: Eq + Hash,
     F: FnMut(&I::Item) -> Key,
     I: Iterator,
-{
-    DuplicatesBy::new(iter, private::ByFn(f))
+{ unreachable!() 
+
 }
 
 /// An iterator adapter to filter out duplicate elements.

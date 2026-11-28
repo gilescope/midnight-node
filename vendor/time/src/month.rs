@@ -188,70 +188,70 @@ impl SmartDisplay for Month {
     type Metadata = MonthMetadata;
 
     #[inline]
-    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> {
-        match self {
-            January => Metadata::new(7, self, MonthMetadata),
-            February => Metadata::new(8, self, MonthMetadata),
-            March => Metadata::new(5, self, MonthMetadata),
-            April => Metadata::new(5, self, MonthMetadata),
-            May => Metadata::new(3, self, MonthMetadata),
-            June => Metadata::new(4, self, MonthMetadata),
-            July => Metadata::new(4, self, MonthMetadata),
-            August => Metadata::new(6, self, MonthMetadata),
-            September => Metadata::new(9, self, MonthMetadata),
-            October => Metadata::new(7, self, MonthMetadata),
-            November => Metadata::new(8, self, MonthMetadata),
-            December => Metadata::new(8, self, MonthMetadata),
-        }
-    }
+    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(match self {
-            January => "January",
-            February => "February",
-            March => "March",
-            April => "April",
-            May => "May",
-            June => "June",
-            July => "July",
-            August => "August",
-            September => "September",
-            October => "October",
-            November => "November",
-            December => "December",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Month {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for Month {
     type Err = error::InvalidVariant;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "January" => Ok(January),
-            "February" => Ok(February),
-            "March" => Ok(March),
-            "April" => Ok(April),
-            "May" => Ok(May),
-            "June" => Ok(June),
-            "July" => Ok(July),
-            "August" => Ok(August),
-            "September" => Ok(September),
-            "October" => Ok(October),
-            "November" => Ok(November),
-            "December" => Ok(December),
-            _ => Err(error::InvalidVariant),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Month> for u8 {
@@ -265,10 +265,10 @@ impl TryFrom<u8> for Month {
     type Error = error::ComponentRange;
 
     #[inline]
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match NonZero::new(value) {
-            Some(value) => Self::from_number(value),
-            None => Err(error::ComponentRange::unconditional("month")),
-        }
-    }
+    fn try_from(value: u8) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }

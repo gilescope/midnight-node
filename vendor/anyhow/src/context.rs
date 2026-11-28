@@ -104,12 +104,12 @@ impl<T> Context<T, Infallible> for Option<T> {
     where
         C: Display + Send + Sync + 'static,
         F: FnOnce() -> C,
-    {
-        match self {
-            Some(ok) => Ok(ok),
-            None => Err(Error::construct_from_display(context(), backtrace!())),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, E> Debug for ContextError<C, E>
@@ -144,9 +144,9 @@ where
     }
 
     #[cfg(error_generic_member_access)]
-    fn provide<'a>(&'a self, request: &mut Request<'a>) {
-        nightly::provide(&self.error, request);
-    }
+    fn provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 }
 
 impl<C> StdError for ContextError<C, Error>
@@ -158,9 +158,9 @@ where
     }
 
     #[cfg(error_generic_member_access)]
-    fn provide<'a>(&'a self, request: &mut Request<'a>) {
-        Error::provide(&self.error, request);
-    }
+    fn provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 }
 
 struct Quoted<C>(C);

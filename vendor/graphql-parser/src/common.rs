@@ -101,9 +101,9 @@ impl Number {
 }
 
 impl From<i32> for Number {
-    fn from(i: i32) -> Self {
-        Number(i as i64)
-    }
+    fn from(i: i32) -> Self { unreachable!() 
+
+}
 }
 
 pub fn directives<'a, T>(

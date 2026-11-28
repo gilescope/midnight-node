@@ -59,13 +59,13 @@ impl CharacterClass {
         Ascii(u64::max_value(), u64::max_value(), true)
     }
 
-    pub fn valid(string: &str) -> Self {
-        ValidChars(Self::str_to_set(string))
-    }
+    pub fn valid(string: &str) -> Self { unreachable!() 
 
-    pub fn invalid(string: &str) -> Self {
-        InvalidChars(Self::str_to_set(string))
-    }
+}
+
+    pub fn invalid(string: &str) -> Self { unreachable!() 
+
+}
 
     pub fn valid_char(char: char) -> Self {
         let val = char as u32 - 1;
@@ -114,13 +114,13 @@ impl CharacterClass {
         set
     }
 
-    fn str_to_set(string: &str) -> CharSet {
-        let mut set = CharSet::new();
-        for char in string.chars() {
-            set.insert(char);
-        }
-        set
-    }
+    fn str_to_set(string: &str) -> CharSet { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -170,9 +170,9 @@ pub struct State<T> {
 }
 
 impl<T> PartialEq for State<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.index == other.index
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> State<T> {

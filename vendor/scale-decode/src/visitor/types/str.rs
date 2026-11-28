@@ -38,21 +38,21 @@ impl<'scale> Str<'scale> {
         Ok(Str { len, bytes, compact_len })
     }
     /// The length of the string.
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
     /// The bytes left in the input, starting from this string.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes remaining in the input after this string.
     pub fn bytes_after(&self) -> Result<&'scale [u8], DecodeError> {
         self.bytes.get(self.compact_len + self.len..).ok_or(DecodeError::NotEnoughInput)
     }
     /// Is the string zero bytes long?
-    pub fn is_empty(&self) -> bool {
-        self.len == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
     /// return a string, failing if the bytes could not be properly utf8-decoded.
     pub fn as_str(&self) -> Result<&'scale str, DecodeError> {
         let start = self.compact_len;

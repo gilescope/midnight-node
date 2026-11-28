@@ -89,10 +89,10 @@ impl<'de> Deserializer<'de> {
     pub fn from_reader<R>(rdr: R) -> Self
     where
         R: io::Read + 'de,
-    {
-        let progress = Progress::Read(Box::new(rdr));
-        Deserializer { progress }
-    }
+    { unreachable!() 
+
+
+}
 
     fn de<T>(
         self,
@@ -147,39 +147,39 @@ impl<'de> Deserializer<'de> {
 impl<'de> Iterator for Deserializer<'de> {
     type Item = Self;
 
-    fn next(&mut self) -> Option<Self> {
-        match &mut self.progress {
-            Progress::Iterable(loader) => {
-                let document = loader.next_document()?;
-                return Some(Deserializer {
-                    progress: Progress::Document(document),
-                });
-            }
-            Progress::Document(_) => return None,
-            Progress::Fail(err) => {
-                return Some(Deserializer {
-                    progress: Progress::Fail(Arc::clone(err)),
-                });
-            }
-            _ => {}
-        }
+    fn next(&mut self) -> Option<Self> { unreachable!() 
 
-        let dummy = Progress::Str("");
-        let input = mem::replace(&mut self.progress, dummy);
-        match Loader::new(input) {
-            Ok(loader) => {
-                self.progress = Progress::Iterable(loader);
-                self.next()
-            }
-            Err(err) => {
-                let fail = err.shared();
-                self.progress = Progress::Fail(Arc::clone(&fail));
-                Some(Deserializer {
-                    progress: Progress::Fail(fail),
-                })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::Deserializer<'de> for Deserializer<'de> {
@@ -188,177 +188,177 @@ impl<'de> de::Deserializer<'de> for Deserializer<'de> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_any(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_bool(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_i8(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_i16(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_i32(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_i64(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_i128(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_u8(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_u16(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_u32(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_u64(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_u128(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_f32(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_f64(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_char(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_str(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_string<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_string(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_bytes(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_byte_buf(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_option(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_unit(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_unit_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_unit_struct(name, visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_newtype_struct(name, visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_seq(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_tuple(len, visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -368,16 +368,16 @@ impl<'de> de::Deserializer<'de> for Deserializer<'de> {
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_tuple_struct(name, len, visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_map(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -399,23 +399,23 @@ impl<'de> de::Deserializer<'de> for Deserializer<'de> {
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_enum(name, variants, visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_identifier(visitor))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.de(|state| state.deserialize_ignored_any(visitor))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -752,51 +752,51 @@ impl<'de, 'document, 'variant> de::EnumAccess<'de> for EnumAccess<'de, 'document
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant)>
     where
         V: DeserializeSeed<'de>,
-    {
-        let str_de = StrDeserializer::<Error>::new(self.tag);
-        let variant = seed.deserialize(str_de)?;
-        let visitor = DeserializerFromEvents {
-            document: self.de.document,
-            pos: self.de.pos,
-            jumpcount: self.de.jumpcount,
-            path: self.de.path,
-            remaining_depth: self.de.remaining_depth,
-            current_enum: Some(CurrentEnum {
-                name: self.name,
-                tag: self.tag,
-            }),
-        };
-        Ok((variant, visitor))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, 'document> de::VariantAccess<'de> for DeserializerFromEvents<'de, 'document> {
     type Error = Error;
 
-    fn unit_variant(mut self) -> Result<()> {
-        Deserialize::deserialize(&mut self)
-    }
+    fn unit_variant(mut self) -> Result<()> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value>
     where
         T: DeserializeSeed<'de>,
-    {
-        seed.deserialize(&mut self)
-    }
+    { unreachable!() 
+
+}
 
     fn tuple_variant<V>(mut self, _len: usize, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        de::Deserializer::deserialize_seq(&mut self, visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn struct_variant<V>(mut self, fields: &'static [&'static str], visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        de::Deserializer::deserialize_struct(&mut self, "", fields, visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct UnitVariantAccess<'de, 'document, 'variant> {
@@ -810,9 +810,9 @@ impl<'de, 'document, 'variant> de::EnumAccess<'de> for UnitVariantAccess<'de, 'd
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant)>
     where
         V: DeserializeSeed<'de>,
-    {
-        Ok((seed.deserialize(&mut *self.de)?, self))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, 'document, 'variant> de::VariantAccess<'de>
@@ -820,39 +820,39 @@ impl<'de, 'document, 'variant> de::VariantAccess<'de>
 {
     type Error = Error;
 
-    fn unit_variant(self) -> Result<()> {
-        Ok(())
-    }
+    fn unit_variant(self) -> Result<()> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(self, _seed: T) -> Result<T::Value>
     where
         T: DeserializeSeed<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"newtype variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn tuple_variant<V>(self, _len: usize, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"tuple variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn struct_variant<V>(self, _fields: &'static [&'static str], _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        Err(de::Error::invalid_type(
-            Unexpected::UnitVariant,
-            &"struct variant",
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 fn visit_scalar<'de, V>(visitor: V, scalar: &Scalar<'de>, tagged_already: bool) -> Result<V::Value>
@@ -978,61 +978,61 @@ fn parse_unsigned_int<T>(
 fn parse_signed_int<T>(
     scalar: &str,
     from_str_radix: fn(&str, radix: u32) -> Result<T, ParseIntError>,
-) -> Option<T> {
-    let unpositive = if let Some(unpositive) = scalar.strip_prefix('+') {
-        if unpositive.starts_with(['+', '-']) {
-            return None;
-        }
-        unpositive
-    } else {
-        scalar
-    };
-    if let Some(rest) = unpositive.strip_prefix("0x") {
-        if rest.starts_with(['+', '-']) {
-            return None;
-        }
-        if let Ok(int) = from_str_radix(rest, 16) {
-            return Some(int);
-        }
-    }
-    if let Some(rest) = scalar.strip_prefix("-0x") {
-        let negative = format!("-{}", rest);
-        if let Ok(int) = from_str_radix(&negative, 16) {
-            return Some(int);
-        }
-    }
-    if let Some(rest) = unpositive.strip_prefix("0o") {
-        if rest.starts_with(['+', '-']) {
-            return None;
-        }
-        if let Ok(int) = from_str_radix(rest, 8) {
-            return Some(int);
-        }
-    }
-    if let Some(rest) = scalar.strip_prefix("-0o") {
-        let negative = format!("-{}", rest);
-        if let Ok(int) = from_str_radix(&negative, 8) {
-            return Some(int);
-        }
-    }
-    if let Some(rest) = unpositive.strip_prefix("0b") {
-        if rest.starts_with(['+', '-']) {
-            return None;
-        }
-        if let Ok(int) = from_str_radix(rest, 2) {
-            return Some(int);
-        }
-    }
-    if let Some(rest) = scalar.strip_prefix("-0b") {
-        let negative = format!("-{}", rest);
-        if let Ok(int) = from_str_radix(&negative, 2) {
-            return Some(int);
-        }
-    }
-    if digits_but_not_number(scalar) {
-        return None;
-    }
-    from_str_radix(unpositive, 10).ok()
+) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn parse_negative_int<T>(
@@ -1266,98 +1266,98 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        loop {
-            match next {
-                Event::Alias(mut pos) => break self.jump(&mut pos)?.deserialize_bool(visitor),
-                Event::Scalar(scalar)
-                    if is_plain_or_tagged_literal_scalar(Tag::BOOL, scalar, tagged_already) =>
-                {
-                    if let Ok(value) = str::from_utf8(&scalar.value) {
-                        if let Some(boolean) = parse_bool(value) {
-                            break visitor.visit_bool(boolean);
-                        }
-                    }
-                }
-                _ => {}
-            }
-            break Err(invalid_type(next, &visitor));
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_i64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_i64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_i64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        loop {
-            match next {
-                Event::Alias(mut pos) => break self.jump(&mut pos)?.deserialize_i64(visitor),
-                Event::Scalar(scalar)
-                    if is_plain_or_tagged_literal_scalar(Tag::INT, scalar, tagged_already) =>
-                {
-                    if let Ok(value) = str::from_utf8(&scalar.value) {
-                        if let Some(int) = parse_signed_int(value, i64::from_str_radix) {
-                            break visitor.visit_i64(int);
-                        }
-                    }
-                }
-                _ => {}
-            }
-            break Err(invalid_type(next, &visitor));
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        loop {
-            match next {
-                Event::Alias(mut pos) => break self.jump(&mut pos)?.deserialize_i128(visitor),
-                Event::Scalar(scalar)
-                    if is_plain_or_tagged_literal_scalar(Tag::INT, scalar, tagged_already) =>
-                {
-                    if let Ok(value) = str::from_utf8(&scalar.value) {
-                        if let Some(int) = parse_signed_int(value, i128::from_str_radix) {
-                            break visitor.visit_i128(int);
-                        }
-                    }
-                }
-                _ => {}
-            }
-            break Err(invalid_type(next, &visitor));
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1369,16 +1369,16 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_u64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_u64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1408,66 +1408,66 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        loop {
-            match next {
-                Event::Alias(mut pos) => break self.jump(&mut pos)?.deserialize_u128(visitor),
-                Event::Scalar(scalar)
-                    if is_plain_or_tagged_literal_scalar(Tag::INT, scalar, tagged_already) =>
-                {
-                    if let Ok(value) = str::from_utf8(&scalar.value) {
-                        if let Some(int) = parse_unsigned_int(value, u128::from_str_radix) {
-                            break visitor.visit_u128(int);
-                        }
-                    }
-                }
-                _ => {}
-            }
-            break Err(invalid_type(next, &visitor));
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_f64(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        loop {
-            match next {
-                Event::Alias(mut pos) => break self.jump(&mut pos)?.deserialize_f64(visitor),
-                Event::Scalar(scalar)
-                    if is_plain_or_tagged_literal_scalar(Tag::FLOAT, scalar, tagged_already) =>
-                {
-                    if let Ok(value) = str::from_utf8(&scalar.value) {
-                        if let Some(float) = parse_f64(value) {
-                            break visitor.visit_f64(float);
-                        }
-                    }
-                }
-                _ => {}
-            }
-            break Err(invalid_type(next, &visitor));
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_char<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_str(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_str<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1502,16 +1502,16 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     fn deserialize_bytes<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        Err(error::new(ErrorImpl::BytesUnsupported))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_byte_buf<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        Err(error::new(ErrorImpl::BytesUnsupported))
-    }
+    { unreachable!() 
+
+}
 
     /// Parses `null` as None and any other values as `Some(...)`.
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
@@ -1563,51 +1563,51 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let tagged_already = self.current_enum.is_some();
-        let (next, mark) = self.next_event_mark()?;
-        match next {
-            Event::Scalar(scalar) => {
-                let is_null = if scalar.style != ScalarStyle::Plain {
-                    false
-                } else if let (Some(tag), false) = (&scalar.tag, tagged_already) {
-                    tag == Tag::NULL && parse_null(&scalar.value).is_some()
-                } else {
-                    scalar.value.is_empty() || parse_null(&scalar.value).is_some()
-                };
-                if is_null {
-                    visitor.visit_unit()
-                } else if let Ok(v) = str::from_utf8(&scalar.value) {
-                    Err(de::Error::invalid_value(Unexpected::Str(v), &"null"))
-                } else {
-                    Err(de::Error::invalid_value(
-                        Unexpected::Bytes(&scalar.value),
-                        &"null",
-                    ))
-                }
-            }
-            Event::Alias(mut pos) => self.jump(&mut pos)?.deserialize_unit(visitor),
-            Event::Void => visitor.visit_unit(),
-            other => Err(invalid_type(other, &visitor)),
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_unit(visitor)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses a newtype struct as the underlying value.
     fn deserialize_newtype_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let (_event, mark) = self.peek_event_mark()?;
-        self.recursion_check(mark, |de| visitor.visit_newtype_struct(de))
-    }
+    { unreachable!() 
+
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1653,9 +1653,9 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1710,75 +1710,75 @@ impl<'de, 'document> de::Deserializer<'de> for &mut DeserializerFromEvents<'de, 
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
-    {
-        let (next, mark) = self.peek_event_mark()?;
-        loop {
-            if let Some(current_enum) = self.current_enum {
-                if let Event::Scalar(scalar) = next {
-                    if !scalar.value.is_empty() {
-                        break visitor.visit_enum(UnitVariantAccess { de: self });
-                    }
-                }
-                let message = if let Some(name) = current_enum.name {
-                    format!(
-                        "deserializing nested enum in {}::{} from YAML is not supported yet",
-                        name, current_enum.tag,
-                    )
-                } else {
-                    format!(
-                        "deserializing nested enum in !{} from YAML is not supported yet",
-                        current_enum.tag,
-                    )
-                };
-                break Err(error::new(ErrorImpl::Message(message, None)));
-            }
-            break match next {
-                Event::Alias(mut pos) => {
-                    *self.pos += 1;
-                    self.jump(&mut pos)?
-                        .deserialize_enum(name, variants, visitor)
-                }
-                Event::Scalar(scalar) => {
-                    if let Some(tag) = parse_tag(&scalar.tag) {
-                        return visitor.visit_enum(EnumAccess {
-                            de: self,
-                            name: Some(name),
-                            tag,
-                        });
-                    }
-                    visitor.visit_enum(UnitVariantAccess { de: self })
-                }
-                Event::MappingStart(mapping) => {
-                    if let Some(tag) = parse_tag(&mapping.tag) {
-                        return visitor.visit_enum(EnumAccess {
-                            de: self,
-                            name: Some(name),
-                            tag,
-                        });
-                    }
-                    let err =
-                        de::Error::invalid_type(Unexpected::Map, &"a YAML tag starting with '!'");
-                    Err(error::fix_mark(err, mark, self.path))
-                }
-                Event::SequenceStart(sequence) => {
-                    if let Some(tag) = parse_tag(&sequence.tag) {
-                        return visitor.visit_enum(EnumAccess {
-                            de: self,
-                            name: Some(name),
-                            tag,
-                        });
-                    }
-                    let err =
-                        de::Error::invalid_type(Unexpected::Seq, &"a YAML tag starting with '!'");
-                    Err(error::fix_mark(err, mark, self.path))
-                }
-                Event::SequenceEnd => panic!("unexpected end of sequence"),
-                Event::MappingEnd => panic!("unexpected end of mapping"),
-                Event::Void => Err(error::new(ErrorImpl::EndOfStream)),
-            };
-        }
-        .map_err(|err| error::fix_mark(err, mark, self.path))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value>
     where
@@ -1825,8 +1825,8 @@ pub fn from_reader<R, T>(rdr: R) -> Result<T>
 where
     R: io::Read,
     T: DeserializeOwned,
-{
-    T::deserialize(Deserializer::from_reader(rdr))
+{ unreachable!() 
+
 }
 
 /// Deserialize an instance of type `T` from bytes of YAML text.

@@ -12,55 +12,55 @@ pub struct ImportBuilder<F = Identity> {
 
 impl ImportBuilder {
 	/// New import builder
-	pub fn new() -> Self {
-		ImportBuilder::with_callback(Identity)
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for ImportBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ImportBuilder<F> {
 	/// New import builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self {
-		ImportBuilder {
-			callback,
-			module: String::new(),
-			field: String::new(),
-			binding: elements::External::Function(0),
-		}
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Set/override module name
-	pub fn module(mut self, name: &str) -> Self {
-		self.module = name.to_owned();
-		self
-	}
+	pub fn module(mut self, name: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Set/override field name
-	pub fn field(mut self, name: &str) -> Self {
-		self.field = name.to_owned();
-		self
-	}
+	pub fn field(mut self, name: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Set/override both module name and field name
-	pub fn path(self, module: &str, field: &str) -> Self {
-		self.module(module).field(field)
-	}
+	pub fn path(self, module: &str, field: &str) -> Self { unreachable!() 
+
+}
 
 	/// Set/override external mapping for this import
-	pub fn with_external(mut self, external: elements::External) -> Self {
-		self.binding = external;
-		self
-	}
+	pub fn with_external(mut self, external: elements::External) -> Self { unreachable!() 
+
+
+}
 
 	/// Start new external mapping builder
-	pub fn external(self) -> ImportExternalBuilder<Self> {
-		ImportExternalBuilder::with_callback(self)
-	}
+	pub fn external(self) -> ImportExternalBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl<F> ImportBuilder<F>
@@ -68,17 +68,17 @@ where
 	F: Invoke<elements::ImportEntry>,
 {
 	/// Finalize current builder spawning the resulting struct
-	pub fn build(self) -> F::Result {
-		self.callback
-			.invoke(elements::ImportEntry::new(self.module, self.field, self.binding))
-	}
+	pub fn build(self) -> F::Result { unreachable!() 
+
+
+}
 }
 
 impl<F> Invoke<elements::External> for ImportBuilder<F> {
 	type Result = Self;
-	fn invoke(self, val: elements::External) -> Self {
-		self.with_external(val)
-	}
+	fn invoke(self, val: elements::External) -> Self { unreachable!() 
+
+}
 }
 
 /// Import to external mapping builder
@@ -92,38 +92,38 @@ where
 	F: Invoke<elements::External>,
 {
 	/// New import to external mapping builder with callback (in chained context)
-	pub fn with_callback(callback: F) -> Self {
-		ImportExternalBuilder { callback, binding: elements::External::Function(0) }
-	}
+	pub fn with_callback(callback: F) -> Self { unreachable!() 
+
+}
 
 	/// Function mapping with type reference
-	pub fn func(mut self, index: u32) -> F::Result {
-		self.binding = elements::External::Function(index);
-		self.callback.invoke(self.binding)
-	}
+	pub fn func(mut self, index: u32) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Memory mapping with specified limits
-	pub fn memory(mut self, min: u32, max: Option<u32>) -> F::Result {
-		self.binding = elements::External::Memory(elements::MemoryType::new(min, max));
-		self.callback.invoke(self.binding)
-	}
+	pub fn memory(mut self, min: u32, max: Option<u32>) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Table mapping with specified limits
-	pub fn table(mut self, min: u32, max: Option<u32>) -> F::Result {
-		self.binding = elements::External::Table(elements::TableType::new(min, max));
-		self.callback.invoke(self.binding)
-	}
+	pub fn table(mut self, min: u32, max: Option<u32>) -> F::Result { unreachable!() 
+
+
+}
 
 	/// Global mapping with speciifed type and mutability
-	pub fn global(mut self, value_type: elements::ValueType, is_mut: bool) -> F::Result {
-		self.binding = elements::External::Global(elements::GlobalType::new(value_type, is_mut));
-		self.callback.invoke(self.binding)
-	}
+	pub fn global(mut self, value_type: elements::ValueType, is_mut: bool) -> F::Result { unreachable!() 
+
+
+}
 }
 
 /// New builder for import entry
-pub fn import() -> ImportBuilder {
-	ImportBuilder::new()
+pub fn import() -> ImportBuilder { unreachable!() 
+
 }
 
 #[cfg(test)]

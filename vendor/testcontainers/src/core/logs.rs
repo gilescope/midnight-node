@@ -43,19 +43,19 @@ impl LogSource {
 }
 
 impl LogFrame {
-    pub fn source(&self) -> LogSource {
-        match self {
-            LogFrame::StdOut(_) => LogSource::StdOut,
-            LogFrame::StdErr(_) => LogSource::StdErr,
-        }
-    }
+    pub fn source(&self) -> LogSource { unreachable!() 
 
-    pub fn bytes(&self) -> &Bytes {
-        match self {
-            LogFrame::StdOut(bytes) => bytes,
-            LogFrame::StdErr(bytes) => bytes,
-        }
-    }
+
+
+
+}
+
+    pub fn bytes(&self) -> &Bytes { unreachable!() 
+
+
+
+
+}
 }
 
 // TODO: extract caching functionality to a separate wrapper
@@ -119,17 +119,17 @@ impl WaitingStreamWrapper {
     }
 }
 
-fn display_bytes(bytes: &[Bytes]) -> Vec<Cow<'_, str>> {
-    bytes
-        .iter()
-        .map(|m| String::from_utf8_lossy(m.as_ref()))
-        .collect::<Vec<_>>()
+fn display_bytes(bytes: &[Bytes]) -> Vec<Cow<'_, str>> { unreachable!() 
+
+
+
+
 }
 
 impl fmt::Debug for WaitingStreamWrapper {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("LogStreamAsync").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

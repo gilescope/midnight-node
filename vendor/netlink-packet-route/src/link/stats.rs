@@ -114,9 +114,9 @@ impl<T: AsRef<[u8]>> Parseable<StatsBuffer<T>> for Stats {
 }
 
 impl Emitable for Stats {
-    fn buffer_len(&self) -> usize {
-        LINK_STATS_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut buffer = StatsBuffer::new(buffer);

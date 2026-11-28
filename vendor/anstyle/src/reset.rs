@@ -14,9 +14,9 @@ impl Reset {
 }
 
 impl core::fmt::Display for Reset {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str(RESET)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) const RESET: &str = "\x1B[0m";

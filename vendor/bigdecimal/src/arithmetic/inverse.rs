@@ -5,96 +5,96 @@ use super::exp2;
 use arithmetic::decimal::get_power_of_ten_u64;
 
 /// Implementation of inverse: (1/n)
-pub(crate) fn impl_inverse_uint_scale(n: &BigUint, scale: i64, ctx: &Context) -> BigDecimal {
+pub(crate) fn impl_inverse_uint_scale(n: &BigUint, scale: i64, ctx: &Context) -> BigDecimal { unreachable!() 
 
-    if let Some(small_pow_ten) = n.to_u64().and_then(get_power_of_ten_u64) {
-        // optimized inversion for small power of ten:
-        //  1/10^{pow - scale} = 10^{scale - pow}
 
-        // create bigint with requested precision
-        let prec = ctx.precision().get();
-        let inv_int = BigInt::from(10u8).pow(prec as u32 - 1);
 
-        // increase inverted scale by requested precision
-        let inv_scale = small_pow_ten as i64 - scale + prec as i64 - 1;
 
-        return BigDecimal::new(inv_int, inv_scale);
-    }
 
-    // use f64 approximation to guess initial inverse
-    let guess = n.to_f64()
-        .filter(|f| f.is_normal())
-        .map(|f| 1.0 / f)
-        .filter(|&f| f != 0.0 && f.is_finite())
-        .and_then(BigDecimal::from_f64)
-        .map(|mut d| { d.scale -= scale; d })
-        .unwrap_or_else(
-            // couldn't use floating point, so just approximate with number of bits
-            || make_inv_guess(n.bits(), scale));
 
-    let max_precision = ctx.precision().get();
 
-    let s = BigDecimal::new(BigInt::from_biguint(Sign::Plus, n.clone()), scale);
-    let two = BigDecimal::from(2);
 
-    let next_iteration = move |r: BigDecimal| {
-        let tmp = &two - &s * &r;
-        r * tmp
-    };
 
-    // calculate first iteration
-    let mut running_result = next_iteration(guess);
-    debug_assert!(!running_result.is_zero(), "Zero detected in inverse calculation of {}e{}", n, -scale);
 
-    let mut prev_result = BigDecimal::one();
-    let mut result = BigDecimal::zero();
 
-    // TODO: Prove that we don't need to arbitrarily limit iterations
-    // and that convergence can be calculated
-    while prev_result != result {
-        // store current result to test for convergence
-        prev_result = result;
 
-        // calculate next iteration
-        running_result = next_iteration(running_result).with_prec(max_precision + 2);
 
-        // 'result' has clipped precision, 'running_result' has full precision
-        result = if running_result.digits() > max_precision {
-            running_result.with_precision_round(ctx.precision(), ctx.rounding_mode())
-        } else {
-            running_result.clone()
-        };
-    }
 
-    return result;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 
 /// guess inverse based on the number of bits in the integer and decimal's scale
-fn make_inv_guess(bit_count: u64, scale: i64) -> BigDecimal {
-    // scale by ln(2)
-    let magic_factor = stdlib::f64::consts::LN_2;
+fn make_inv_guess(bit_count: u64, scale: i64) -> BigDecimal { unreachable!() 
 
-    let bit_count = bit_count as f64;
-    let initial_guess = magic_factor * exp2(-bit_count);
-    if initial_guess.is_finite() && initial_guess != 0.0 {
-        if let Ok(mut result) = BigDecimal::try_from(initial_guess) {
-            result.scale -= scale;
-            return result;
-        }
-    }
 
-    // backup guess for out-of-range integers
 
-    let approx_scale = bit_count * stdlib::f64::consts::LOG10_2;
-    let approx_scale_int = approx_scale.trunc();
-    let approx_scale_frac = approx_scale - approx_scale_int;
 
-    let recip = libm::exp10(-approx_scale_frac);
-    let mut res = BigDecimal::from_f32((magic_factor * recip) as f32).unwrap();
-    res.scale += approx_scale_int as i64;
-    res.scale -= scale;
-    return res;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

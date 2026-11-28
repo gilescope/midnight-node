@@ -56,11 +56,11 @@ pub struct ServiceFn<T> {
 }
 
 impl<T> fmt::Debug for ServiceFn<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ServiceFn")
-            .field("f", &format_args!("{}", std::any::type_name::<T>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<T, F, Request, R, E> Service<Request> for ServiceFn<T>
@@ -72,9 +72,9 @@ where
     type Error = E;
     type Future = F;
 
-    fn poll_ready(&mut self, _: &mut Context<'_>) -> Poll<Result<(), E>> {
-        Ok(()).into()
-    }
+    fn poll_ready(&mut self, _: &mut Context<'_>) -> Poll<Result<(), E>> { unreachable!() 
+
+}
 
     fn call(&mut self, req: Request) -> Self::Future {
         (self.f)(req)

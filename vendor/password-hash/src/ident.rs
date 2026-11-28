@@ -86,23 +86,23 @@ impl<'a> Ident<'a> {
     }
 
     /// Borrow this ident as a `str`
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl<'a> AsRef<str> for Ident<'a> {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> Deref for Ident<'a> {
     type Target = str;
 
-    fn deref(&self) -> &str {
-        self.as_str()
-    }
+    fn deref(&self) -> &str { unreachable!() 
+
+}
 }
 
 // Note: this uses `TryFrom` instead of `FromStr` to support a lifetime on
@@ -110,21 +110,21 @@ impl<'a> Deref for Ident<'a> {
 impl<'a> TryFrom<&'a str> for Ident<'a> {
     type Error = Error;
 
-    fn try_from(s: &'a str) -> Result<Self> {
-        Self::new(s)
-    }
+    fn try_from(s: &'a str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Display for Ident<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for Ident<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Ident").field(&self.as_ref()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

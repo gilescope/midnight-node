@@ -27,10 +27,10 @@ impl ModuleReader {
         ModuleReader(wasm::newModuleReader())
     }
 
-    pub fn set_debug_info(&mut self, debug: bool) {
-        let this = self.0.pin_mut();
-        this.setDebugInfo(debug);
-    }
+    pub fn set_debug_info(&mut self, debug: bool) { unreachable!() 
+
+
+}
 
     pub fn set_dwarf(&mut self, dwarf: bool) {
         let this = self.0.pin_mut();
@@ -136,33 +136,33 @@ pub mod pass_registry {
     use wocxx::cxx::let_cxx_string;
     use wocxx::wasm;
 
-    pub fn get_registered_names() -> Vec<String> {
-        let names = wasm::getRegisteredNames();
+    pub fn get_registered_names() -> Vec<String> { unreachable!() 
 
-        let name_vec: Vec<String> = names
-            .iter()
-            .map(|name| name.to_string_lossy().into_owned())
-            .collect();
 
-        name_vec
-    }
 
-    /// Aborts if `name` is invalid.
-    pub fn get_pass_description(name: &str) -> String {
-        let_cxx_string!(name = name);
 
-        let description = wasm::getPassDescription(name);
-        let description = description.as_ref().expect("non-null");
 
-        description.to_str().expect("utf8").to_string()
-    }
+
+
+
+}
 
     /// Aborts if `name` is invalid.
-    pub fn is_pass_hidden(name: &str) -> bool {
-        let_cxx_string!(name = name);
+    pub fn get_pass_description(name: &str) -> String { unreachable!() 
 
-        wasm::isPassHidden(name)
-    }
+
+
+
+
+
+}
+
+    /// Aborts if `name` is invalid.
+    pub fn is_pass_hidden(name: &str) -> bool { unreachable!() 
+
+
+
+}
 }
 
 pub struct InliningOptions(cxx::UniquePtr<wasm::InliningOptions>);
@@ -286,23 +286,23 @@ impl FeatureSet {
         this.set(feature as u32, val);
     }
 
-    pub fn has(&self, features: &FeatureSet) -> bool {
-        //let this = self.0.pin();
-        //let other = features.0.pin();
-        self.0.has(&*features.0)
-    }
+    pub fn has(&self, features: &FeatureSet) -> bool { unreachable!() 
 
-    pub fn as_int(&self) -> u32 {
-        self.0.as_int()
-    }
+
+
 }
 
-pub fn get_feature_array() -> Vec<u32> {
-    let f = wasm::getFeatureArray();
+    pub fn as_int(&self) -> u32 { unreachable!() 
 
-    let feature_vec: Vec<u32> = f.iter().map(|f| *f).collect();
+}
+}
 
-    feature_vec
+pub fn get_feature_array() -> Vec<u32> { unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone, Debug, EnumIter)]
@@ -336,10 +336,10 @@ pub enum Feature {
 pub struct PassRunner<'wasm>(cxx::UniquePtr<wasm::PassRunner<'wasm>>);
 
 impl<'wasm> PassRunner<'wasm> {
-    pub fn new(wasm: &'wasm mut Module) -> PassRunner<'wasm> {
-        let wasm = wasm.0.pin_mut();
-        PassRunner(wasm::newPassRunner(wasm))
-    }
+    pub fn new(wasm: &'wasm mut Module) -> PassRunner<'wasm> { unreachable!() 
+
+
+}
 
     pub fn new_with_options(wasm: &'wasm mut Module, options: PassOptions) -> PassRunner<'wasm> {
         let wasm = wasm.0.pin_mut();
@@ -374,16 +374,16 @@ pub fn validate_wasm(wasm: &mut Module) -> bool {
     wasm::validateWasm(wasm.0.pin_mut())
 }
 
-pub fn check_inlining_options_defaults(inlining_options: InliningOptions) -> bool {
-    wasm::checkInliningOptionsDefaults(inlining_options.0)
+pub fn check_inlining_options_defaults(inlining_options: InliningOptions) -> bool { unreachable!() 
+
 }
 
-pub fn check_pass_options_defaults(pass_options: PassOptions) -> bool {
-    wasm::checkPassOptionsDefaults(pass_options.0)
+pub fn check_pass_options_defaults(pass_options: PassOptions) -> bool { unreachable!() 
+
 }
 
-pub fn check_pass_options_defaults_os(pass_options: PassOptions) -> bool {
-    wasm::checkPassOptionsDefaultsOs(pass_options.0)
+pub fn check_pass_options_defaults_os(pass_options: PassOptions) -> bool { unreachable!() 
+
 }
 
 // FIXME binaryen unicode path handling is broken on windows

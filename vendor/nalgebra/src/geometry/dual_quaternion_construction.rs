@@ -20,9 +20,9 @@ impl<T: Scalar> DualQuaternion<T> {
     /// assert_eq!(dq.real.w, 1.0);
     /// ```
     #[inline]
-    pub fn from_real_and_dual(real: Quaternion<T>, dual: Quaternion<T>) -> Self {
-        Self { real, dual }
-    }
+    pub fn from_real_and_dual(real: Quaternion<T>, dual: Quaternion<T>) -> Self { unreachable!() 
+
+}
 
     /// The dual quaternion multiplicative identity.
     ///
@@ -43,12 +43,12 @@ impl<T: Scalar> DualQuaternion<T> {
     pub fn identity() -> Self
     where
         T: SimdRealField,
-    {
-        Self::from_real_and_dual(
-            Quaternion::from_real(T::one()),
-            Quaternion::from_real(T::zero()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -62,9 +62,9 @@ impl<T: Scalar> DualQuaternion<T> {
     pub fn cast<To: Scalar>(self) -> DualQuaternion<To>
     where
         DualQuaternion<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> DualQuaternion<T>
@@ -84,12 +84,12 @@ where
     /// assert_eq!(dq.dual.w, 0.0);
     /// ```
     #[inline]
-    pub fn from_real(real: Quaternion<T>) -> Self {
-        Self {
-            real,
-            dual: Quaternion::zero(),
-        }
-    }
+    pub fn from_real(real: Quaternion<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> One for DualQuaternion<T>
@@ -97,9 +97,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Zero for DualQuaternion<T>
@@ -107,14 +107,14 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn zero() -> Self {
-        DualQuaternion::from_real_and_dual(Quaternion::zero(), Quaternion::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_zero(&self) -> bool {
-        self.real.is_zero() && self.dual.is_zero()
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -124,9 +124,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        Self::from_real_and_dual(Arbitrary::arbitrary(rng), Arbitrary::arbitrary(rng))
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> UnitDualQuaternion<T> {
@@ -143,9 +143,9 @@ impl<T: SimdRealField> UnitDualQuaternion<T> {
     /// assert_eq!(ident, ident.inverse());
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::new_unchecked(DualQuaternion::identity())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -159,9 +159,9 @@ impl<T: SimdRealField> UnitDualQuaternion<T> {
     pub fn cast<To: Scalar>(self) -> UnitDualQuaternion<To>
     where
         UnitDualQuaternion<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> UnitDualQuaternion<T>
@@ -184,15 +184,15 @@ where
     /// assert_relative_eq!(dq * point, Point3::new(1.0, 0.0, 2.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn from_parts(translation: Translation3<T>, rotation: UnitQuaternion<T>) -> Self {
-        let half: T = crate::convert(0.5f64);
-        UnitDualQuaternion::new_unchecked(DualQuaternion {
-            real: rotation.clone().into_inner(),
-            dual: Quaternion::from_parts(T::zero(), translation.vector)
-                * rotation.into_inner()
-                * half,
-        })
-    }
+    pub fn from_parts(translation: Translation3<T>, rotation: UnitQuaternion<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return a unit dual quaternion representing the translation and orientation
     /// given by the provided isometry.
@@ -211,11 +211,11 @@ where
     /// assert_relative_eq!(dq * point, iso * point, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn from_isometry(isometry: &Isometry3<T>) -> Self {
-        // TODO: take the isometry by-move instead of cloning it.
-        let isometry = isometry.clone();
-        UnitDualQuaternion::from_parts(isometry.translation, isometry.rotation)
-    }
+    pub fn from_isometry(isometry: &Isometry3<T>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a dual quaternion from a unit quaternion rotation.
     ///
@@ -231,9 +231,9 @@ where
     /// assert_eq!(dq.as_ref().dual.norm(), 0.0);
     /// ```
     #[inline]
-    pub fn from_rotation(rotation: UnitQuaternion<T>) -> Self {
-        Self::new_unchecked(DualQuaternion::from_real(rotation.into_inner()))
-    }
+    pub fn from_rotation(rotation: UnitQuaternion<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> One for UnitDualQuaternion<T>
@@ -241,9 +241,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -253,7 +253,7 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        Self::new_normalize(Arbitrary::arbitrary(rng))
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
+
+}
 }

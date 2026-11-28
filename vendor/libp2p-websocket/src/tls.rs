@@ -29,9 +29,9 @@ pub struct Config {
 }
 
 impl fmt::Debug for Config {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Config")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Private key, DER-encoded ASN.1 in either PKCS#8 or PKCS#1 format.
@@ -39,18 +39,18 @@ pub struct PrivateKey(rustls::pki_types::PrivateKeyDer<'static>);
 
 impl PrivateKey {
     /// Assert the given bytes are DER-encoded ASN.1 in either PKCS#8 or PKCS#1 format.
-    pub fn new(bytes: Vec<u8>) -> Self {
-        PrivateKey(
-            rustls::pki_types::PrivateKeyDer::try_from(bytes)
-                .expect("unknown or invalid key format"),
-        )
-    }
+    pub fn new(bytes: Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Clone for PrivateKey {
-    fn clone(&self) -> Self {
-        Self(self.0.clone_key())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Certificate, DER-encoded X.509 format.
@@ -59,9 +59,9 @@ pub struct Certificate(rustls::pki_types::CertificateDer<'static>);
 
 impl Certificate {
     /// Assert the given bytes are in DER-encoded X.509 format.
-    pub fn new(bytes: Vec<u8>) -> Self {
-        Certificate(rustls::pki_types::CertificateDer::from(bytes))
-    }
+    pub fn new(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl Config {
@@ -69,11 +69,11 @@ impl Config {
     pub fn new<I>(key: PrivateKey, certs: I) -> Result<Self, Error>
     where
         I: IntoIterator<Item = Certificate>,
-    {
-        let mut builder = Config::builder();
-        builder.server(key, certs)?;
-        Ok(builder.finish())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a client-only configuration.
     pub fn client() -> Self {
@@ -90,12 +90,12 @@ impl Config {
     }
 
     /// Create a new TLS configuration builder.
-    pub fn builder() -> Builder {
-        Builder {
-            client_root_store: client_root_store(),
-            server: None,
-        }
-    }
+    pub fn builder() -> Builder { unreachable!() 
+
+
+
+
+}
 }
 
 /// Setup the rustls client configuration.
@@ -122,41 +122,41 @@ impl Builder {
     pub fn server<I>(&mut self, key: PrivateKey, certs: I) -> Result<&mut Self, Error>
     where
         I: IntoIterator<Item = Certificate>,
-    {
-        let certs = certs.into_iter().map(|c| c.0).collect();
-        let provider = rustls::crypto::ring::default_provider();
-        let server = rustls::ServerConfig::builder_with_provider(provider.into())
-            .with_safe_default_protocol_versions()
-            .unwrap()
-            .with_no_client_auth()
-            .with_single_cert(certs, key.0)
-            .map_err(|e| Error::Tls(Box::new(e)))?;
-        self.server = Some(server);
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add an additional trust anchor.
-    pub fn add_trust(&mut self, cert: &Certificate) -> Result<&mut Self, Error> {
-        self.client_root_store
-            .add(cert.0.to_owned())
-            .map_err(|e| Error::Tls(Box::new(e)))?;
-        Ok(self)
-    }
+    pub fn add_trust(&mut self, cert: &Certificate) -> Result<&mut Self, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Finish configuration.
-    pub fn finish(self) -> Config {
-        let provider = rustls::crypto::ring::default_provider();
-        let client = rustls::ClientConfig::builder_with_provider(provider.into())
-            .with_safe_default_protocol_versions()
-            .unwrap()
-            .with_root_certificates(self.client_root_store)
-            .with_no_client_auth();
+    pub fn finish(self) -> Config { unreachable!() 
 
-        Config {
-            client: Arc::new(client).into(),
-            server: self.server.map(|s| Arc::new(s).into()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) fn dns_name_ref(name: &str) -> Result<rustls::pki_types::ServerName<'static>, Error> {

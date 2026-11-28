@@ -40,30 +40,30 @@ pub enum Error {
 
 impl Error {
     /// Generate error to show top-level type cannot be deserialized.
-    pub fn top_level(object: &'static str) -> Self {
-        Error::Custom(format!(
-            "cannot deserialize {} at the top level.\
-             Try deserializing into a struct.",
-            object
-        ))
-    }
+    pub fn top_level(object: &'static str) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Generate a parsing error message with position.
     pub fn parse_err<T>(msg: T, position: usize) -> Self
     where
         T: Display,
-    {
-        Error::Parse(msg.to_string(), position)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl de::Error for Error {
     fn custom<T>(msg: T) -> Self
     where
         T: Display,
-    {
-        Error::Custom(msg.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 pub type Result<T, E = Error> = core::result::Result<T, E>;

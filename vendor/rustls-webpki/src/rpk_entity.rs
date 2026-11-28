@@ -15,18 +15,18 @@ impl<'a> TryFrom<&'a SubjectPublicKeyInfoDer<'a>> for RawPublicKeyEntity<'a> {
 
     /// Parse the ASN.1 DER-encoded SPKI encoding of the raw public key `spki`.
     /// Since we are parsing a raw public key, we first strip the outer sequence tag.
-    fn try_from(spki: &'a SubjectPublicKeyInfoDer<'a>) -> Result<Self, Self::Error> {
-        let input = untrusted::Input::from(spki.as_ref());
-        let spki = input.read_all(
-            Error::TrailingData(DerTypeId::SubjectPublicKeyInfo),
-            |reader| {
-                let untagged_spki = der::expect_tag(reader, der::Tag::Sequence)?;
-                der::read_all::<SubjectPublicKeyInfo<'_>>(untagged_spki)?;
-                Ok(untagged_spki)
-            },
-        )?;
-        Ok(Self { inner: spki })
-    }
+    fn try_from(spki: &'a SubjectPublicKeyInfoDer<'a>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RawPublicKeyEntity<'_> {
@@ -39,14 +39,14 @@ impl RawPublicKeyEntity<'_> {
         signature_alg: &dyn SignatureVerificationAlgorithm,
         msg: &[u8],
         signature: &[u8],
-    ) -> Result<(), Error> {
-        signed_data::verify_signature(
-            signature_alg,
-            self.inner,
-            untrusted::Input::from(msg),
-            untrusted::Input::from(signature),
-        )
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

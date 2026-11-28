@@ -110,9 +110,9 @@ pub struct SoftForkRule {
 }
 
 impl From<SoftForkRule> for (u64, u64, u64) {
-    fn from(value: SoftForkRule) -> Self {
-        (value.init_thd, value.min_thd, value.thd_decrement)
-    }
+    fn from(value: SoftForkRule) -> Self { unreachable!() 
+
+}
 }
 
 #[serde_as]
@@ -125,65 +125,65 @@ pub struct TxFeePolicy {
     pub summand: u64,
 }
 
-pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> {
-    let file = std::fs::File::open(path)?;
-    let reader = std::io::BufReader::new(file);
-    let parsed: GenesisFile = serde_json::from_reader(reader)?;
+pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> { unreachable!() 
 
-    Ok(parsed)
+
+
+
+
 }
 
 use base64::Engine;
 
 pub type GenesisUtxo = (Hash<32>, ByronAddress, u64);
 
-pub fn genesis_avvm_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> {
-    config
-        .avvm_distr
-        .iter()
-        .map(|(pubkey, amount)| {
-            let amount = amount.parse().unwrap();
-            let pubkey = base64::engine::general_purpose::URL_SAFE
-                .decode(pubkey)
-                .unwrap();
+pub fn genesis_avvm_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> { unreachable!() 
 
-            let pubkey = pallas_crypto::key::ed25519::PublicKey::try_from(&pubkey[..]).unwrap();
 
-            // TODO: network tag
-            //let network_tag = Some(config.protocol_consts.protocol_magic);
-            let network_tag = None;
 
-            let addr = pallas_addresses::byron::AddressPayload::new_redeem(pubkey, network_tag);
 
-            let addr: pallas_addresses::ByronAddress = addr.into();
 
-            let txid = pallas_crypto::hash::Hasher::<256>::hash_cbor(&addr);
 
-            (txid, addr, amount)
-        })
-        .collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn genesis_non_avvm_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> {
-    config
-        .non_avvm_balances
-        .iter()
-        .map(|(addr, amount)| {
-            let amount = amount.parse().unwrap();
-            let addr = ByronAddress::from_base58(addr).unwrap();
+pub fn genesis_non_avvm_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> { unreachable!() 
 
-            let txid = pallas_crypto::hash::Hasher::<256>::hash_cbor(&addr);
 
-            (txid, addr, amount)
-        })
-        .collect()
+
+
+
+
+
+
+
+
+
+
 }
 
-pub fn genesis_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> {
-    let avvm = genesis_avvm_utxos(config);
-    let non_avvm = genesis_non_avvm_utxos(config);
+pub fn genesis_utxos(config: &GenesisFile) -> Vec<GenesisUtxo> { unreachable!() 
 
-    [avvm, non_avvm].concat().to_vec()
+
+
+
 }
 
 #[cfg(test)]

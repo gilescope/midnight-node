@@ -46,20 +46,20 @@ impl<C> Sender<C> {
     }
 
     /// Acquires another sender reference.
-    pub(crate) fn acquire(&self) -> Sender<C> {
-        let count = self.counter().senders.fetch_add(1, Ordering::Relaxed);
+    pub(crate) fn acquire(&self) -> Sender<C> { unreachable!() 
 
-        // Cloning senders and calling `mem::forget` on the clones could potentially overflow the
-        // counter. It's very difficult to recover sensibly from such degenerate scenarios so we
-        // just abort when the count becomes very large.
-        if count > isize::MAX as usize {
-            process::abort();
-        }
 
-        Sender {
-            counter: self.counter,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Releases the sender reference.
     ///
@@ -84,9 +84,9 @@ impl<C> ops::Deref for Sender<C> {
 }
 
 impl<C> PartialEq for Sender<C> {
-    fn eq(&self, other: &Sender<C>) -> bool {
-        self.counter == other.counter
-    }
+    fn eq(&self, other: &Sender<C>) -> bool { unreachable!() 
+
+}
 }
 
 /// The receiving side.
@@ -101,20 +101,20 @@ impl<C> Receiver<C> {
     }
 
     /// Acquires another receiver reference.
-    pub(crate) fn acquire(&self) -> Receiver<C> {
-        let count = self.counter().receivers.fetch_add(1, Ordering::Relaxed);
+    pub(crate) fn acquire(&self) -> Receiver<C> { unreachable!() 
 
-        // Cloning receivers and calling `mem::forget` on the clones could potentially overflow the
-        // counter. It's very difficult to recover sensibly from such degenerate scenarios so we
-        // just abort when the count becomes very large.
-        if count > isize::MAX as usize {
-            process::abort();
-        }
 
-        Receiver {
-            counter: self.counter,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Releases the receiver reference.
     ///
@@ -139,7 +139,7 @@ impl<C> ops::Deref for Receiver<C> {
 }
 
 impl<C> PartialEq for Receiver<C> {
-    fn eq(&self, other: &Receiver<C>) -> bool {
-        self.counter == other.counter
-    }
+    fn eq(&self, other: &Receiver<C>) -> bool { unreachable!() 
+
+}
 }

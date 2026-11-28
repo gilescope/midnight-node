@@ -47,16 +47,16 @@ use std::fmt;
 pub struct DecodeError;
 
 impl fmt::Display for DecodeError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Failed to decode the given data")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for DecodeError {
-    fn description(&self) -> &str {
-        "Can not decode the provided data"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Encode an input vector using the given alphabet.

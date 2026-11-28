@@ -91,92 +91,92 @@ impl SipHasher {
     }
 
     /// Creates a `SipHasher` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher {
-        let mut b0 = [0u8; 8];
-        let mut b1 = [0u8; 8];
-        b0.copy_from_slice(&key[0..8]);
-        b1.copy_from_slice(&key[8..16]);
-        let key0 = u64::from_le_bytes(b0);
-        let key1 = u64::from_le_bytes(b1);
-        Self::new_with_keys(key0, key1)
-    }
+    pub fn new_with_key(key: &[u8; 16]) -> SipHasher { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.0.hasher.k0, self.0.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.0.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.0.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> u64 {
-        let mut hasher = self.0.hasher;
-        hasher.write(bytes);
-        hasher.finish()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> u64 { unreachable!() 
+
+
+
+}
 }
 
 impl SipHasher13 {
     /// Creates a new `SipHasher13` with the two initial keys set to 0.
     #[inline]
-    pub fn new() -> SipHasher13 {
-        SipHasher13::new_with_keys(0, 0)
-    }
+    pub fn new() -> SipHasher13 { unreachable!() 
+
+}
 
     /// Creates a `SipHasher13` that is keyed off the provided keys.
     #[inline]
-    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher13 {
-        SipHasher13 {
-            hasher: Hasher::new_with_keys(key0, key1),
-        }
-    }
+    pub fn new_with_keys(key0: u64, key1: u64) -> SipHasher13 { unreachable!() 
+
+
+
+}
 
     /// Creates a `SipHasher13` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher13 {
-        let mut b0 = [0u8; 8];
-        let mut b1 = [0u8; 8];
-        b0.copy_from_slice(&key[0..8]);
-        b1.copy_from_slice(&key[8..16]);
-        let key0 = u64::from_le_bytes(b0);
-        let key1 = u64::from_le_bytes(b1);
-        Self::new_with_keys(key0, key1)
-    }
+    pub fn new_with_key(key: &[u8; 16]) -> SipHasher13 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.hasher.k0, self.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> u64 {
-        let mut hasher = self.hasher;
-        hasher.write(bytes);
-        hasher.finish()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> u64 { unreachable!() 
+
+
+
+}
 }
 
 impl SipHasher24 {
     /// Creates a new `SipHasher24` with the two initial keys set to 0.
     #[inline]
-    pub fn new() -> SipHasher24 {
-        SipHasher24::new_with_keys(0, 0)
-    }
+    pub fn new() -> SipHasher24 { unreachable!() 
+
+}
 
     /// Creates a `SipHasher24` that is keyed off the provided keys.
     #[inline]
@@ -187,36 +187,36 @@ impl SipHasher24 {
     }
 
     /// Creates a `SipHasher24` from a 16 byte key.
-    pub fn new_with_key(key: &[u8; 16]) -> SipHasher24 {
-        let mut b0 = [0u8; 8];
-        let mut b1 = [0u8; 8];
-        b0.copy_from_slice(&key[0..8]);
-        b1.copy_from_slice(&key[8..16]);
-        let key0 = u64::from_le_bytes(b0);
-        let key1 = u64::from_le_bytes(b1);
-        Self::new_with_keys(key0, key1)
-    }
+    pub fn new_with_key(key: &[u8; 16]) -> SipHasher24 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get the keys used by this hasher
-    pub fn keys(&self) -> (u64, u64) {
-        (self.hasher.k0, self.hasher.k1)
-    }
+    pub fn keys(&self) -> (u64, u64) { unreachable!() 
+
+}
 
     /// Get the key used by this hasher as a 16 byte vector
-    pub fn key(&self) -> [u8; 16] {
-        let mut bytes = [0u8; 16];
-        bytes[0..8].copy_from_slice(&self.hasher.k0.to_le_bytes());
-        bytes[8..16].copy_from_slice(&self.hasher.k1.to_le_bytes());
-        bytes
-    }
+    pub fn key(&self) -> [u8; 16] { unreachable!() 
+
+
+
+
+}
 
     /// Hash a byte array - This is the easiest and safest way to use SipHash.
     #[inline]
-    pub fn hash(&self, bytes: &[u8]) -> u64 {
-        let mut hasher = self.hasher;
-        hasher.write(bytes);
-        hasher.finish()
-    }
+    pub fn hash(&self, bytes: &[u8]) -> u64 { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Sip> Hasher<S> {
@@ -290,9 +290,9 @@ impl<S: Sip> Hasher<S> {
 
 impl hash::Hasher for SipHasher {
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        self.0.write(msg)
-    }
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
     fn finish(&self) -> u64 {
@@ -300,24 +300,24 @@ impl hash::Hasher for SipHasher {
     }
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.0.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.0.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.0.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.0.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(&mut self, i: u64) {
@@ -327,46 +327,46 @@ impl hash::Hasher for SipHasher {
 
 impl hash::Hasher for SipHasher13 {
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        self.hasher.write(msg)
-    }
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn finish(&self) -> u64 {
-        self.hasher.finish()
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.hasher.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.hasher.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.hasher.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.hasher.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.hasher.write_u64(i);
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
 }
 
 impl hash::Hasher for SipHasher24 {
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        self.hasher.write(msg)
-    }
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
     fn finish(&self) -> u64 {
@@ -374,24 +374,24 @@ impl hash::Hasher for SipHasher24 {
     }
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.hasher.write_usize(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.hasher.write_u8(i);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.hasher.write_u16(i);
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.hasher.write_u32(i);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(&mut self, i: u64) {
@@ -401,19 +401,19 @@ impl hash::Hasher for SipHasher24 {
 
 impl<S: Sip> hash::Hasher for Hasher<S> {
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.short_write(i, i.to_le() as u64);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.short_write(i, i as u64);
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.short_write(i, i.to_le() as u64);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[inline]
     fn write_u64(&mut self, i: u64) {
@@ -421,44 +421,44 @@ impl<S: Sip> hash::Hasher for Hasher<S> {
     }
 
     #[inline]
-    fn write(&mut self, msg: &[u8]) {
-        let length = msg.len();
-        self.length += length;
+    fn write(&mut self, msg: &[u8]) { unreachable!() 
 
-        let mut needed = 0;
 
-        if self.ntail != 0 {
-            needed = 8 - self.ntail;
-            self.tail |= unsafe { u8to64_le(msg, 0, cmp::min(length, needed)) } << (8 * self.ntail);
-            if length < needed {
-                self.ntail += length;
-                return;
-            } else {
-                self.state.v3 ^= self.tail;
-                S::c_rounds(&mut self.state);
-                self.state.v0 ^= self.tail;
-                self.ntail = 0;
-            }
-        }
 
-        // Buffered tail is now flushed, process new input.
-        let len = length - needed;
-        let left = len & 0x7;
 
-        let mut i = needed;
-        while i < len - left {
-            let mi = unsafe { load_int_le!(msg, i, u64) };
 
-            self.state.v3 ^= mi;
-            S::c_rounds(&mut self.state);
-            self.state.v0 ^= mi;
 
-            i += 8;
-        }
 
-        self.tail = unsafe { u8to64_le(msg, i, left) };
-        self.ntail = left;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn finish(&self) -> u64 {
@@ -480,9 +480,9 @@ impl<S: Sip> hash::Hasher for Hasher<S> {
 impl<S: Sip> Default for Hasher<S> {
     /// Creates a `Hasher<S>` with the two initial keys set to 0.
     #[inline]
-    fn default() -> Hasher<S> {
-        Hasher::new_with_keys(0, 0)
-    }
+    fn default() -> Hasher<S> { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -496,16 +496,16 @@ struct Sip13Rounds;
 
 impl Sip for Sip13Rounds {
     #[inline]
-    fn c_rounds(state: &mut State) {
-        compress!(state);
-    }
+    fn c_rounds(state: &mut State) { unreachable!() 
+
+}
 
     #[inline]
-    fn d_rounds(state: &mut State) {
-        compress!(state);
-        compress!(state);
-        compress!(state);
-    }
+    fn d_rounds(state: &mut State) { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Default)]

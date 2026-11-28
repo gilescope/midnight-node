@@ -10,22 +10,22 @@ use core::cmp::Ordering;
 pub struct EncodeRef<'a, T>(pub &'a T);
 
 impl<T> AsRef<T> for EncodeRef<'_, T> {
-    fn as_ref(&self) -> &T {
-        self.0
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> Encode for EncodeRef<'_, T>
 where
     T: Encode,
 {
-    fn encoded_len(&self) -> Result<Length> {
-        self.0.encoded_len()
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        self.0.encode(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// Reference value encoder: wrapper type which impls `EncodeValue` and `Tagged`
@@ -36,38 +36,38 @@ where
 pub struct EncodeValueRef<'a, T>(pub &'a T);
 
 impl<T> AsRef<T> for EncodeValueRef<'_, T> {
-    fn as_ref(&self) -> &T {
-        self.0
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> EncodeValue for EncodeValueRef<'_, T>
 where
     T: EncodeValue,
 {
-    fn value_len(&self) -> Result<Length> {
-        self.0.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        self.0.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<T> Tagged for EncodeValueRef<'_, T>
 where
     T: Tagged,
 {
-    fn tag(&self) -> Tag {
-        self.0.tag()
-    }
+    fn tag(&self) -> Tag { unreachable!() 
+
+}
 }
 
 impl<T> ValueOrd for EncodeValueRef<'_, T>
 where
     T: ValueOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        self.0.value_cmp(other.0)
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+}
 }

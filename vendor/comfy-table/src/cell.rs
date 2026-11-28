@@ -51,19 +51,19 @@ impl Cell {
     }
 
     /// Return a copy of the content contained in this cell.
-    pub fn content(&self) -> String {
-        self.content.join("\n")
-    }
+    pub fn content(&self) -> String { unreachable!() 
+
+}
 
     /// Set the delimiter used to split text for this cell. \
     /// Normal text uses spaces (` `) as delimiters. This is necessary to help comfy-table
     /// understand the concept of _words_.
     #[must_use]
-    pub fn set_delimiter(mut self, delimiter: char) -> Self {
-        self.delimiter = Some(delimiter);
+    pub fn set_delimiter(mut self, delimiter: char) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Set the alignment of content for this cell.
     ///
@@ -75,11 +75,11 @@ impl Cell {
     /// let mut cell = Cell::new("Some content").set_alignment(CellAlignment::Center);
     /// ```
     #[must_use]
-    pub fn set_alignment(mut self, alignment: CellAlignment) -> Self {
-        self.alignment = Some(alignment);
+    pub fn set_alignment(mut self, alignment: CellAlignment) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Set the foreground text color for this cell.
     ///
@@ -91,11 +91,11 @@ impl Cell {
     /// ```
     #[cfg(feature = "tty")]
     #[must_use]
-    pub fn fg(mut self, color: Color) -> Self {
-        self.fg = Some(color);
+    pub fn fg(mut self, color: Color) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Set the background color for this cell.
     ///
@@ -107,11 +107,11 @@ impl Cell {
     /// ```
     #[cfg(feature = "tty")]
     #[must_use]
-    pub fn bg(mut self, color: Color) -> Self {
-        self.bg = Some(color);
+    pub fn bg(mut self, color: Color) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Add a styling attribute to the content cell.\
     /// Those can be **bold**, _italic_, blinking and many more.
@@ -124,20 +124,20 @@ impl Cell {
     /// ```
     #[cfg(feature = "tty")]
     #[must_use]
-    pub fn add_attribute(mut self, attribute: Attribute) -> Self {
-        self.attributes.push(attribute);
+    pub fn add_attribute(mut self, attribute: Attribute) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Same as add_attribute, but you can pass a vector of [Attributes](Attribute)
     #[cfg(feature = "tty")]
     #[must_use]
-    pub fn add_attributes(mut self, mut attribute: Vec<Attribute>) -> Self {
-        self.attributes.append(&mut attribute);
+    pub fn add_attributes(mut self, mut attribute: Vec<Attribute>) -> Self { unreachable!() 
 
-        self
-    }
+
+
+}
 }
 
 /// Convert anything with [ToString] to a new [Cell].

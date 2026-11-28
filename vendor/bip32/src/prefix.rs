@@ -73,50 +73,50 @@ impl Prefix {
     /// Create a new prefix from the given encoded bytes.
     ///
     /// These bytes represent the big endian serialization of a [`Version`] integer.
-    pub fn from_bytes(bytes: [u8; Self::LENGTH]) -> Result<Self> {
-        Self::from_version(Version::from_be_bytes(bytes))
-    }
+    pub fn from_bytes(bytes: [u8; Self::LENGTH]) -> Result<Self> { unreachable!() 
+
+}
 
     /// Parse a [`Prefix`] from a 32-bit integer "version", e.g.:
     ///
     /// - 0x0488B21E => `xpub`
     /// - 0x0488ADE4 => `xprv`
-    fn from_version(version: Version) -> Result<Self> {
-        let mut bytes = [0u8; ExtendedKey::BYTE_SIZE];
-        bytes[..4].copy_from_slice(&version.to_be_bytes());
+    fn from_version(version: Version) -> Result<Self> { unreachable!() 
 
-        let mut buffer = [0u8; ExtendedKey::MAX_BASE58_SIZE];
-        bs58::encode(&bytes).with_check().onto(buffer.as_mut())?;
 
-        let s = str::from_utf8(&buffer[..4]).map_err(|_| Error::Base58)?;
-        Self::validate_str(s)?;
-        Ok(Self::from_parts_unchecked(s, version))
-    }
+
+
+
+
+
+
+
+}
 
     /// Get the prefix as a string.
-    pub fn as_str(&self) -> &str {
-        str::from_utf8(&self.chars).expect("prefix encoding error")
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Is this a public key?
-    pub fn is_public(self) -> bool {
-        &self.chars[1..] == b"pub"
-    }
+    pub fn is_public(self) -> bool { unreachable!() 
+
+}
 
     /// Is this a private key?
-    pub fn is_private(self) -> bool {
-        &self.chars[1..] == b"prv"
-    }
+    pub fn is_private(self) -> bool { unreachable!() 
+
+}
 
     /// Get the [`Version`] number.
-    pub fn version(self) -> Version {
-        self.version
-    }
+    pub fn version(self) -> Version { unreachable!() 
+
+}
 
     /// Serialize the [`Version`] number as big-endian bytes.
-    pub fn to_bytes(self) -> [u8; Self::LENGTH] {
-        self.version.to_be_bytes()
-    }
+    pub fn to_bytes(self) -> [u8; Self::LENGTH] { unreachable!() 
+
+}
 
     /// Validate that the given prefix string is well-formed.
     // TODO(tarcieri): validate the string ends with `prv` or `pub`?
@@ -140,52 +140,52 @@ impl Prefix {
 }
 
 impl AsRef<str> for Prefix {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Debug for Prefix {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Prefix")
-            .field("chars", &self.as_str())
-            .field("version", &DebugVersion(self.version))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Display for Prefix {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<Prefix> for Version {
-    fn from(prefix: Prefix) -> Version {
-        prefix.version()
-    }
+    fn from(prefix: Prefix) -> Version { unreachable!() 
+
+}
 }
 
 impl From<&Prefix> for Version {
-    fn from(prefix: &Prefix) -> Version {
-        prefix.version()
-    }
+    fn from(prefix: &Prefix) -> Version { unreachable!() 
+
+}
 }
 
 impl TryFrom<Version> for Prefix {
     type Error = Error;
 
-    fn try_from(version: Version) -> Result<Self> {
-        Self::from_version(version)
-    }
+    fn try_from(version: Version) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for Prefix {
     type Error = Error;
 
-    fn try_from(bytes: &[u8]) -> Result<Prefix> {
-        Self::from_bytes(bytes.try_into()?)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Prefix> { unreachable!() 
+
+}
 }
 
 /// Debugging formatting helper for [`Version`] with a `Debug` impl that
@@ -193,9 +193,9 @@ impl TryFrom<&[u8]> for Prefix {
 struct DebugVersion(Version);
 
 impl Debug for DebugVersion {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:#010x}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

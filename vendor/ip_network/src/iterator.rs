@@ -39,61 +39,61 @@ impl Ipv4RangeIterator {
     /// assert_eq!(iterator.next().unwrap(), Ipv4Addr::new(192, 168, 2, 1));
     /// assert_eq!(iterator.last().unwrap(), Ipv4Addr::new(192, 168, 2, 255));
     /// ```
-    pub fn new(from: Ipv4Addr, to: Ipv4Addr) -> Self {
-        let current = u32::from(from);
-        let to = u32::from(to);
-        assert!(to >= current);
-        Self {
-            current,
-            to,
-            is_done: false,
-        }
-    }
+    pub fn new(from: Ipv4Addr, to: Ipv4Addr) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Constructs new `Ipv4RangeIterator` that iterates host (without network and broadcast address)
     /// IPs in Ipv4Network.
-    pub fn hosts(network: Ipv4Network) -> Self {
-        if network.netmask() >= 31 {
-            // Network doesn't contains any host IPs, create empty iterator.
-            Self {
-                current: 0,
-                to: 0,
-                is_done: true,
-            }
-        } else {
-            let from = Ipv4Addr::from(u32::from(network.network_address()) + 1);
-            let to = Ipv4Addr::from(u32::from(network.broadcast_address()) - 1);
-            Self::new(from, to)
-        }
-    }
+    pub fn hosts(network: Ipv4Network) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for Ipv4RangeIterator {
     type Item = Ipv4Addr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.current <= self.to && !self.is_done {
-            let output = self.current;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            match self.current.checked_add(1) {
-                Some(x) => self.current = x,
-                None => self.is_done = true,
-            };
 
-            Some(Self::Item::from(output))
-        } else {
-            None
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.is_done {
-            return (0, Some(0));
-        }
 
-        let remaining = (self.to - self.current + 1) as usize;
-        (remaining, Some(remaining))
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for Ipv4RangeIterator {}
@@ -114,67 +114,67 @@ impl Ipv4NetworkIterator {
     /// # Panics
     ///
     /// When `new_netmask` is smaller than `network` netmask or when `net_netmask` is bigger than 32.
-    pub fn new(network: Ipv4Network, new_netmask: u8) -> Self {
-        assert!(new_netmask <= Ipv4Network::LENGTH);
+    pub fn new(network: Ipv4Network, new_netmask: u8) -> Self { unreachable!() 
 
-        if network.netmask() == Ipv4Network::LENGTH || network.netmask() == new_netmask {
-            return Self {
-                current: 0,
-                to: 0,
-                new_netmask: 0,
-                is_done: true,
-            };
-        }
 
-        assert!(network.netmask() < new_netmask);
 
-        let current = u32::from(network.network_address());
-        let mask =
-            !helpers::bite_mask(32 - (new_netmask - network.netmask())) << (32 - new_netmask);
-        let to = current | mask;
 
-        Self {
-            current,
-            to,
-            new_netmask,
-            is_done: false,
-        }
-    }
 
-    fn step(&self) -> u32 {
-        1 << (32 - self.new_netmask)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn step(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Iterator for Ipv4NetworkIterator {
     type Item = Ipv4Network;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.current <= self.to && !self.is_done {
-            let output = self.current;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            match self.current.checked_add(self.step()) {
-                Some(x) => self.current = x,
-                None => self.is_done = true,
-            };
 
-            Some(Self::Item {
-                network_address: Ipv4Addr::from(output),
-                netmask: self.new_netmask,
-            })
-        } else {
-            None
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.is_done {
-            return (0, Some(0));
-        }
 
-        let remaining = ((self.to - self.current) / self.step() + 1) as usize;
-        (remaining, Some(remaining))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for Ipv4NetworkIterator {}
@@ -195,77 +195,77 @@ impl Ipv6NetworkIterator {
     /// # Panics
     ///
     /// When `new_netmask` is smaller than `network` netmask or when `net_netmask` is bigger than 128.
-    pub fn new(network: Ipv6Network, new_netmask: u8) -> Self {
-        assert!(new_netmask <= Ipv6Network::LENGTH);
+    pub fn new(network: Ipv6Network, new_netmask: u8) -> Self { unreachable!() 
 
-        if network.netmask() == Ipv6Network::LENGTH || network.netmask() == new_netmask {
-            return Self {
-                current: 0,
-                to: 0,
-                new_netmask: 0,
-                is_done: true,
-            };
-        }
 
-        assert!(network.netmask() < new_netmask);
 
-        let current = u128::from(network.network_address());
-        let mask = !helpers::bite_mask_u128(128 - (new_netmask - network.netmask()))
-            << (128 - new_netmask);
-        let to = current | mask;
 
-        Self {
-            current,
-            to,
-            new_netmask,
-            is_done: false,
-        }
-    }
 
-    fn step(&self) -> u128 {
-        1 << (128 - self.new_netmask)
-    }
 
-    pub fn real_len(&self) -> u128 {
-        if self.is_done {
-            return 0;
-        }
 
-        ((self.to - self.current) / self.step()).saturating_add(1)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn step(&self) -> u128 { unreachable!() 
+
+}
+
+    pub fn real_len(&self) -> u128 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Iterator for Ipv6NetworkIterator {
     type Item = Ipv6Network;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.current <= self.to && !self.is_done {
-            let output = self.current;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            match self.current.checked_add(self.step()) {
-                Some(x) => self.current = x,
-                None => self.is_done = true,
-            };
 
-            Some(Self::Item {
-                network_address: Ipv6Addr::from(output),
-                netmask: self.new_netmask,
-            })
-        } else {
-            None
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let remaining = self.real_len();
 
-        if 128 - remaining.leading_zeros() > POINTER_WIDTH {
-            (usize::MAX, None)
-        } else {
-            let remaining_u64 = remaining as u64;
-            (remaining_u64 as usize, Some(remaining_u64 as usize))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl ExactSizeIterator for Ipv6NetworkIterator {}

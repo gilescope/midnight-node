@@ -7,19 +7,19 @@ pub struct Ref<'a, K, S = RandomState> {
 }
 
 impl<'a, K: Eq + Hash, S: BuildHasher> Ref<'a, K, S> {
-    pub(crate) fn new(inner: mapref::one::Ref<'a, K, (), S>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: mapref::one::Ref<'a, K, (), S>) -> Self { unreachable!() 
 
-    pub fn key(&self) -> &K {
-        self.inner.key()
-    }
+}
+
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 }
 
 impl<'a, K: Eq + Hash, S: BuildHasher> Deref for Ref<'a, K, S> {
     type Target = K;
 
-    fn deref(&self) -> &K {
-        self.key()
-    }
+    fn deref(&self) -> &K { unreachable!() 
+
+}
 }

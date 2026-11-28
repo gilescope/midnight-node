@@ -9,20 +9,20 @@ pub struct AnyQueryResult {
 }
 
 impl AnyQueryResult {
-    pub fn rows_affected(&self) -> u64 {
-        self.rows_affected
-    }
+    pub fn rows_affected(&self) -> u64 { unreachable!() 
 
-    pub fn last_insert_id(&self) -> Option<i64> {
-        self.last_insert_id
-    }
+}
+
+    pub fn last_insert_id(&self) -> Option<i64> { unreachable!() 
+
+}
 }
 
 impl Extend<AnyQueryResult> for AnyQueryResult {
-    fn extend<T: IntoIterator<Item = AnyQueryResult>>(&mut self, iter: T) {
-        for elem in iter {
-            self.rows_affected += elem.rows_affected;
-            self.last_insert_id = elem.last_insert_id;
-        }
-    }
+    fn extend<T: IntoIterator<Item = AnyQueryResult>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+}
 }

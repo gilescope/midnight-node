@@ -60,9 +60,9 @@ where
     where
         D: DimSub<U1>,
         DefaultAllocator: Allocator<DimDiff<D, U1>> + Allocator<DimDiff<D, U1>>,
-    {
-        Self::try_new(m, T::RealField::default_epsilon(), 0).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the eigendecomposition of the given symmetric matrix with user-specified
     /// convergence parameters.
@@ -286,15 +286,15 @@ where
     ///
     /// This is useful if some of the eigenvalues have been manually modified.
     #[must_use]
-    pub fn recompose(&self) -> OMatrix<T, D, D> {
-        let mut u_t = self.eigenvectors.clone();
-        for i in 0..self.eigenvalues.len() {
-            let val = self.eigenvalues[i].clone();
-            u_t.column_mut(i).scale_mut(val);
-        }
-        u_t.adjoint_mut();
-        &self.eigenvectors * u_t
-    }
+    pub fn recompose(&self) -> OMatrix<T, D, D> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Computes the wilkinson shift, i.e., the 2x2 symmetric matrix eigenvalue to its tailing
@@ -328,16 +328,16 @@ where
     ///
     /// Only the lower-triangular part of the matrix is read.
     #[must_use]
-    pub fn symmetric_eigenvalues(&self) -> OVector<T::RealField, D> {
-        SymmetricEigen::do_decompose(
-            self.clone_owned(),
-            false,
-            T::RealField::default_epsilon(),
-            0,
-        )
-        .unwrap()
-        .0
-    }
+    pub fn symmetric_eigenvalues(&self) -> OVector<T::RealField, D> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

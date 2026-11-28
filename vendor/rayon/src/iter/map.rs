@@ -17,9 +17,9 @@ pub struct Map<I, F> {
 }
 
 impl<I: Debug, F> Debug for Map<I, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Map").field("base", &self.base).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, F> Map<I, F> {
@@ -59,49 +59,49 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        let consumer1 = MapConsumer::new(consumer, &self.map_op);
-        self.base.drive(consumer1)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.base.len()
-    }
+
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        return self.base.with_producer(Callback {
-            callback,
-            map_op: self.map_op,
-        });
+    { unreachable!() 
 
-        struct Callback<CB, F> {
-            callback: CB,
-            map_op: F,
-        }
 
-        impl<T, F, R, CB> ProducerCallback<T> for Callback<CB, F>
-        where
-            CB: ProducerCallback<R>,
-            F: Fn(T) -> R + Sync,
-            R: Send,
-        {
-            type Output = CB::Output;
 
-            fn callback<P>(self, base: P) -> CB::Output
-            where
-                P: Producer<Item = T>,
-            {
-                let producer = MapProducer {
-                    base,
-                    map_op: &self.map_op,
-                };
-                self.callback.callback(producer)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -120,41 +120,41 @@ where
     type Item = F::Output;
     type IntoIter = iter::Map<P::IntoIter, &'f F>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.base.into_iter().map(self.map_op)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn min_len(&self) -> usize {
-        self.base.min_len()
-    }
-    fn max_len(&self) -> usize {
-        self.base.max_len()
-    }
+}
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let (left, right) = self.base.split_at(index);
-        (
-            MapProducer {
-                base: left,
-                map_op: self.map_op,
-            },
-            MapProducer {
-                base: right,
-                map_op: self.map_op,
-            },
-        )
-    }
+    fn min_len(&self) -> usize { unreachable!() 
+
+}
+    fn max_len(&self) -> usize { unreachable!() 
+
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<G>(self, folder: G) -> G
     where
         G: Folder<Self::Item>,
-    {
-        let folder1 = MapFolder {
-            base: folder,
-            map_op: self.map_op,
-        };
-        self.base.fold_with(folder1).base
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -208,13 +208,13 @@ where
     F: Fn(T) -> R + Sync,
     R: Send,
 {
-    fn split_off_left(&self) -> Self {
-        MapConsumer::new(self.base.split_off_left(), self.map_op)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct MapFolder<'f, C, F> {

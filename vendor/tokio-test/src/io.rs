@@ -77,78 +77,78 @@ struct Inner {
 
 impl Builder {
     /// Return a new, empty `Builder`.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Sequence a `read` operation.
     ///
     /// The next operation in the mock's script will be to expect a `read` call
     /// and return `buf`.
-    pub fn read(&mut self, buf: &[u8]) -> &mut Self {
-        self.actions.push_back(Action::Read(buf.into()));
-        self
-    }
+    pub fn read(&mut self, buf: &[u8]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sequence a `read` operation that produces an error.
     ///
     /// The next operation in the mock's script will be to expect a `read` call
     /// and return `error`.
-    pub fn read_error(&mut self, error: io::Error) -> &mut Self {
-        let error = Some(error.into());
-        self.actions.push_back(Action::ReadError(error));
-        self
-    }
+    pub fn read_error(&mut self, error: io::Error) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Sequence a `write` operation.
     ///
     /// The next operation in the mock's script will be to expect a `write`
     /// call.
-    pub fn write(&mut self, buf: &[u8]) -> &mut Self {
-        self.actions.push_back(Action::Write(buf.into()));
-        self
-    }
+    pub fn write(&mut self, buf: &[u8]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sequence a `write` operation that produces an error.
     ///
     /// The next operation in the mock's script will be to expect a `write`
     /// call that provides `error`.
-    pub fn write_error(&mut self, error: io::Error) -> &mut Self {
-        let error = Some(error.into());
-        self.actions.push_back(Action::WriteError(error));
-        self
-    }
+    pub fn write_error(&mut self, error: io::Error) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Sequence a wait.
     ///
     /// The next operation in the mock's script will be to wait without doing so
     /// for `duration` amount of time.
-    pub fn wait(&mut self, duration: Duration) -> &mut Self {
-        let duration = cmp::max(duration, Duration::from_millis(1));
-        self.actions.push_back(Action::Wait(duration));
-        self
-    }
+    pub fn wait(&mut self, duration: Duration) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Set name of the mock IO object to include in panic messages and debug output
-    pub fn name(&mut self, name: impl Into<String>) -> &mut Self {
-        self.name = name.into();
-        self
-    }
+    pub fn name(&mut self, name: impl Into<String>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Build a `Mock` value according to the defined script.
-    pub fn build(&mut self) -> Mock {
-        let (mock, _) = self.build_with_handle();
-        mock
-    }
+    pub fn build(&mut self) -> Mock { unreachable!() 
+
+
+}
 
     /// Build a `Mock` value paired with a handle
-    pub fn build_with_handle(&mut self) -> (Mock, Handle) {
-        let (inner, handle) = Inner::new(self.actions.clone(), self.name.clone());
+    pub fn build_with_handle(&mut self) -> (Mock, Handle) { unreachable!() 
 
-        let mock = Mock { inner };
 
-        (mock, handle)
-    }
+
+
+
+}
 }
 
 impl Handle {
@@ -156,204 +156,204 @@ impl Handle {
     ///
     /// The next operation in the mock's script will be to expect a `read` call
     /// and return `buf`.
-    pub fn read(&mut self, buf: &[u8]) -> &mut Self {
-        self.tx.send(Action::Read(buf.into())).unwrap();
-        self
-    }
+    pub fn read(&mut self, buf: &[u8]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sequence a `read` operation error.
     ///
     /// The next operation in the mock's script will be to expect a `read` call
     /// and return `error`.
-    pub fn read_error(&mut self, error: io::Error) -> &mut Self {
-        let error = Some(error.into());
-        self.tx.send(Action::ReadError(error)).unwrap();
-        self
-    }
+    pub fn read_error(&mut self, error: io::Error) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Sequence a `write` operation.
     ///
     /// The next operation in the mock's script will be to expect a `write`
     /// call.
-    pub fn write(&mut self, buf: &[u8]) -> &mut Self {
-        self.tx.send(Action::Write(buf.into())).unwrap();
-        self
-    }
+    pub fn write(&mut self, buf: &[u8]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sequence a `write` operation error.
     ///
     /// The next operation in the mock's script will be to expect a `write`
     /// call error.
-    pub fn write_error(&mut self, error: io::Error) -> &mut Self {
-        let error = Some(error.into());
-        self.tx.send(Action::WriteError(error)).unwrap();
-        self
-    }
+    pub fn write_error(&mut self, error: io::Error) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Inner {
-    fn new(actions: VecDeque<Action>, name: String) -> (Inner, Handle) {
-        let (tx, rx) = mpsc::unbounded_channel();
+    fn new(actions: VecDeque<Action>, name: String) -> (Inner, Handle) { unreachable!() 
 
-        let rx = UnboundedReceiverStream::new(rx);
 
-        let inner = Inner {
-            actions,
-            sleep: None,
-            read_wait: None,
-            rx,
-            waiting: None,
-            name,
-        };
 
-        let handle = Handle { tx };
 
-        (inner, handle)
-    }
 
-    fn poll_action(&mut self, cx: &mut task::Context<'_>) -> Poll<Option<Action>> {
-        Pin::new(&mut self.rx).poll_next(cx)
-    }
 
-    fn read(&mut self, dst: &mut ReadBuf<'_>) -> io::Result<()> {
-        match self.action() {
-            Some(&mut Action::Read(ref mut data)) => {
-                // Figure out how much to copy
-                let n = cmp::min(dst.remaining(), data.len());
 
-                // Copy the data into the `dst` slice
-                dst.put_slice(&data[..n]);
 
-                // Drain the data from the source
-                data.drain(..n);
 
-                Ok(())
-            }
-            Some(&mut Action::ReadError(ref mut err)) => {
-                // As the
-                let err = err.take().expect("Should have been removed from actions.");
-                let err = Arc::try_unwrap(err).expect("There are no other references.");
-                Err(err)
-            }
-            Some(_) => {
-                // Either waiting or expecting a write
-                Err(io::ErrorKind::WouldBlock.into())
-            }
-            None => Ok(()),
-        }
-    }
 
-    fn write(&mut self, mut src: &[u8]) -> io::Result<usize> {
-        let mut ret = 0;
 
-        if self.actions.is_empty() {
-            return Err(io::ErrorKind::BrokenPipe.into());
-        }
 
-        if let Some(&mut Action::Wait(..)) = self.action() {
-            return Err(io::ErrorKind::WouldBlock.into());
-        }
 
-        if let Some(&mut Action::WriteError(ref mut err)) = self.action() {
-            let err = err.take().expect("Should have been removed from actions.");
-            let err = Arc::try_unwrap(err).expect("There are no other references.");
-            return Err(err);
-        }
 
-        for i in 0..self.actions.len() {
-            match self.actions[i] {
-                Action::Write(ref mut expect) => {
-                    let n = cmp::min(src.len(), expect.len());
 
-                    assert_eq!(&src[..n], &expect[..n], "name={} i={}", self.name, i);
 
-                    // Drop data that was matched
-                    expect.drain(..n);
-                    src = &src[n..];
+}
 
-                    ret += n;
+    fn poll_action(&mut self, cx: &mut task::Context<'_>) -> Poll<Option<Action>> { unreachable!() 
 
-                    if src.is_empty() {
-                        return Ok(ret);
-                    }
-                }
-                Action::Wait(..) | Action::WriteError(..) => {
-                    break;
-                }
-                _ => {}
-            }
+}
 
-            // TODO: remove write
-        }
+    fn read(&mut self, dst: &mut ReadBuf<'_>) -> io::Result<()> { unreachable!() 
 
-        Ok(ret)
-    }
 
-    fn remaining_wait(&mut self) -> Option<Duration> {
-        match self.action() {
-            Some(&mut Action::Wait(dur)) => Some(dur),
-            _ => None,
-        }
-    }
 
-    fn action(&mut self) -> Option<&mut Action> {
-        loop {
-            if self.actions.is_empty() {
-                return None;
-            }
 
-            match self.actions[0] {
-                Action::Read(ref mut data) => {
-                    if !data.is_empty() {
-                        break;
-                    }
-                }
-                Action::Write(ref mut data) => {
-                    if !data.is_empty() {
-                        break;
-                    }
-                }
-                Action::Wait(ref mut dur) => {
-                    if let Some(until) = self.waiting {
-                        let now = Instant::now();
 
-                        if now < until {
-                            break;
-                        } else {
-                            self.waiting = None;
-                        }
-                    } else {
-                        self.waiting = Some(Instant::now() + *dur);
-                        break;
-                    }
-                }
-                Action::ReadError(ref mut error) | Action::WriteError(ref mut error) => {
-                    if error.is_some() {
-                        break;
-                    }
-                }
-            }
 
-            let _action = self.actions.pop_front();
-        }
 
-        self.actions.front_mut()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn write(&mut self, mut src: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remaining_wait(&mut self) -> Option<Duration> { unreachable!() 
+
+
+
+
+}
+
+    fn action(&mut self) -> Option<&mut Action> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Inner =====
 
 impl Mock {
-    fn maybe_wakeup_reader(&mut self) {
-        match self.inner.action() {
-            Some(&mut Action::Read(_)) | Some(&mut Action::ReadError(_)) | None => {
-                if let Some(waker) = self.inner.read_wait.take() {
-                    waker.wake();
-                }
-            }
-            _ => {}
-        }
-    }
+    fn maybe_wakeup_reader(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncRead for Mock {
@@ -361,47 +361,47 @@ impl AsyncRead for Mock {
         mut self: Pin<&mut Self>,
         cx: &mut task::Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        loop {
-            if let Some(ref mut sleep) = self.inner.sleep {
-                ready!(Pin::new(sleep).poll(cx));
-            }
+    ) -> Poll<io::Result<()>> { unreachable!() 
 
-            // If a sleep is set, it has already fired
-            self.inner.sleep = None;
 
-            // Capture 'filled' to monitor if it changed
-            let filled = buf.filled().len();
 
-            match self.inner.read(buf) {
-                Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
-                    if let Some(rem) = self.inner.remaining_wait() {
-                        let until = Instant::now() + rem;
-                        self.inner.sleep = Some(Box::pin(time::sleep_until(until)));
-                    } else {
-                        self.inner.read_wait = Some(cx.waker().clone());
-                        return Poll::Pending;
-                    }
-                }
-                Ok(()) => {
-                    if buf.filled().len() == filled {
-                        match ready!(self.inner.poll_action(cx)) {
-                            Some(action) => {
-                                self.inner.actions.push_back(action);
-                                continue;
-                            }
-                            None => {
-                                return Poll::Ready(Ok(()));
-                            }
-                        }
-                    } else {
-                        return Poll::Ready(Ok(()));
-                    }
-                }
-                Err(e) => return Poll::Ready(Err(e)),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsyncWrite for Mock {
@@ -409,94 +409,94 @@ impl AsyncWrite for Mock {
         mut self: Pin<&mut Self>,
         cx: &mut task::Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        loop {
-            if let Some(ref mut sleep) = self.inner.sleep {
-                ready!(Pin::new(sleep).poll(cx));
-            }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-            // If a sleep is set, it has already fired
-            self.inner.sleep = None;
 
-            if self.inner.actions.is_empty() {
-                match self.inner.poll_action(cx) {
-                    Poll::Pending => {
-                        // do not propagate pending
-                    }
-                    Poll::Ready(Some(action)) => {
-                        self.inner.actions.push_back(action);
-                    }
-                    Poll::Ready(None) => {
-                        panic!("unexpected write {}", self.pmsg());
-                    }
-                }
-            }
 
-            match self.inner.write(buf) {
-                Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
-                    if let Some(rem) = self.inner.remaining_wait() {
-                        let until = Instant::now() + rem;
-                        self.inner.sleep = Some(Box::pin(time::sleep_until(until)));
-                    } else {
-                        panic!("unexpected WouldBlock {}", self.pmsg());
-                    }
-                }
-                Ok(0) => {
-                    // TODO: Is this correct?
-                    if !self.inner.actions.is_empty() {
-                        return Poll::Pending;
-                    }
 
-                    // TODO: Extract
-                    match ready!(self.inner.poll_action(cx)) {
-                        Some(action) => {
-                            self.inner.actions.push_back(action);
-                            continue;
-                        }
-                        None => {
-                            panic!("unexpected write {}", self.pmsg());
-                        }
-                    }
-                }
-                ret => {
-                    self.maybe_wakeup_reader();
-                    return Poll::Ready(ret);
-                }
-            }
-        }
-    }
 
-    fn poll_flush(self: Pin<&mut Self>, _cx: &mut task::Context<'_>) -> Poll<io::Result<()>> {
-        Poll::Ready(Ok(()))
-    }
 
-    fn poll_shutdown(self: Pin<&mut Self>, _cx: &mut task::Context<'_>) -> Poll<io::Result<()>> {
-        Poll::Ready(Ok(()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn poll_flush(self: Pin<&mut Self>, _cx: &mut task::Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+}
+
+    fn poll_shutdown(self: Pin<&mut Self>, _cx: &mut task::Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+}
 }
 
 /// Ensures that Mock isn't dropped with data "inside".
 impl Drop for Mock {
-    fn drop(&mut self) {
-        // Avoid double panicking, since makes debugging much harder.
-        if std::thread::panicking() {
-            return;
-        }
+    fn drop(&mut self) { unreachable!() 
 
-        self.inner.actions.iter().for_each(|a| match a {
-            Action::Read(data) => assert!(
-                data.is_empty(),
-                "There is still data left to read. {}",
-                self.pmsg()
-            ),
-            Action::Write(data) => assert!(
-                data.is_empty(),
-                "There is still data left to write. {}",
-                self.pmsg()
-            ),
-            _ => (),
-        });
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 /*
 /// Returns `true` if called from the context of a futures-rs Task
@@ -521,34 +521,34 @@ fn is_task_ctx() -> bool {
 */
 
 impl fmt::Debug for Inner {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.name.is_empty() {
-            write!(f, "Inner {{...}}")
-        } else {
-            write!(f, "Inner {{name={}, ...}}", self.name)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct PanicMsgSnippet<'a>(&'a Inner);
 
 impl<'a> fmt::Display for PanicMsgSnippet<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.0.name.is_empty() {
-            write!(f, "({} actions remain)", self.0.actions.len())
-        } else {
-            write!(
-                f,
-                "(name {}, {} actions remain)",
-                self.0.name,
-                self.0.actions.len()
-            )
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Mock {
-    fn pmsg(&self) -> PanicMsgSnippet<'_> {
-        PanicMsgSnippet(&self.inner)
-    }
+    fn pmsg(&self) -> PanicMsgSnippet<'_> { unreachable!() 
+
+}
 }

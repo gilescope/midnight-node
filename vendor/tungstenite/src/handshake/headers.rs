@@ -29,13 +29,13 @@ impl<'b: 'h, 'h> FromHttparse<&'b [httparse::Header<'h>]> for HeaderMap {
     }
 }
 impl TryParse for HeaderMap {
-    fn try_parse(buf: &[u8]) -> Result<Option<(usize, Self)>> {
-        let mut hbuffer = [httparse::EMPTY_HEADER; MAX_HEADERS];
-        Ok(match httparse::parse_headers(buf, &mut hbuffer)? {
-            Status::Partial => None,
-            Status::Complete((size, hdr)) => Some((size, HeaderMap::from_httparse(hdr)?)),
-        })
-    }
+    fn try_parse(buf: &[u8]) -> Result<Option<(usize, Self)>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -23,14 +23,14 @@ impl GlobalType {
 	}
 
 	/// Type of the global entry
-	pub fn content_type(&self) -> ValueType {
-		self.content_type
-	}
+	pub fn content_type(&self) -> ValueType { unreachable!() 
+
+}
 
 	/// Is global entry is declared as mutable
-	pub fn is_mutable(&self) -> bool {
-		self.is_mutable
-	}
+	pub fn is_mutable(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Deserialize for GlobalType {
@@ -62,19 +62,19 @@ pub struct TableType {
 
 impl TableType {
 	/// New table definition
-	pub fn new(min: u32, max: Option<u32>) -> Self {
-		TableType { elem_type: TableElementType::AnyFunc, limits: ResizableLimits::new(min, max) }
-	}
+	pub fn new(min: u32, max: Option<u32>) -> Self { unreachable!() 
+
+}
 
 	/// Table memory specification
-	pub fn limits(&self) -> &ResizableLimits {
-		&self.limits
-	}
+	pub fn limits(&self) -> &ResizableLimits { unreachable!() 
+
+}
 
 	/// Table element type
-	pub fn elem_type(&self) -> TableElementType {
-		self.elem_type
-	}
+	pub fn elem_type(&self) -> TableElementType { unreachable!() 
+
+}
 }
 
 impl Deserialize for TableType {
@@ -120,15 +120,15 @@ impl ResizableLimits {
 		self.initial
 	}
 	/// Maximum size.
-	pub fn maximum(&self) -> Option<u32> {
-		self.maximum
-	}
+	pub fn maximum(&self) -> Option<u32> { unreachable!() 
+
+}
 
 	#[cfg(feature = "atomics")]
 	/// Whether or not this is a shared array buffer.
-	pub fn shared(&self) -> bool {
-		self.shared
-	}
+	pub fn shared(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Deserialize for ResizableLimits {
@@ -206,9 +206,9 @@ impl MemoryType {
 	///
 	/// `false` by default. This is only available if the `atomics` feature is enabled.
 	#[cfg(feature = "atomics")]
-	pub fn set_shared(&mut self, shared: bool) {
-		self.0.shared = shared;
-	}
+	pub fn set_shared(&mut self, shared: bool) { unreachable!() 
+
+}
 
 	/// Limits of the memory entry.
 	pub fn limits(&self) -> &ResizableLimits {
@@ -300,19 +300,19 @@ pub struct ImportEntry {
 
 impl ImportEntry {
 	/// New import entry.
-	pub fn new(module_str: String, field_str: String, external: External) -> Self {
-		ImportEntry { module_str, field_str, external }
-	}
+	pub fn new(module_str: String, field_str: String, external: External) -> Self { unreachable!() 
+
+}
 
 	/// Module reference of the import entry.
-	pub fn module(&self) -> &str {
-		&self.module_str
-	}
+	pub fn module(&self) -> &str { unreachable!() 
+
+}
 
 	/// Module reference of the import entry (mutable).
-	pub fn module_mut(&mut self) -> &mut String {
-		&mut self.module_str
-	}
+	pub fn module_mut(&mut self) -> &mut String { unreachable!() 
+
+}
 
 	/// Field reference of the import entry.
 	pub fn field(&self) -> &str {
@@ -320,9 +320,9 @@ impl ImportEntry {
 	}
 
 	/// Field reference of the import entry (mutable)
-	pub fn field_mut(&mut self) -> &mut String {
-		&mut self.field_str
-	}
+	pub fn field_mut(&mut self) -> &mut String { unreachable!() 
+
+}
 
 	/// Local binidng of the import entry.
 	pub fn external(&self) -> &External {
@@ -330,9 +330,9 @@ impl ImportEntry {
 	}
 
 	/// Local binidng of the import entry (mutable)
-	pub fn external_mut(&mut self) -> &mut External {
-		&mut self.external
-	}
+	pub fn external_mut(&mut self) -> &mut External { unreachable!() 
+
+}
 }
 
 impl Deserialize for ImportEntry {

@@ -26,18 +26,18 @@ use core::{
 
 /// Compares `a` and `b` without unwinding.
 /// This is necessary to avoid reentrancy in the heap.
-fn safe_lesser<T: Ord>(a: &T, b: &T) -> bool {
-    struct DropBomb;
-    impl Drop for DropBomb {
-        fn drop(&mut self) {
-            panic!("Panicked while comparing");
-        }
-    }
-    // If `T::cmp` panics, force a double-panic (and therefore an abort).
-    let bomb = DropBomb;
-    let ordering = a < b;
-    mem::forget(bomb);
-    ordering
+fn safe_lesser<T: Ord>(a: &T, b: &T) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A node which carries data of type `T` and is stored in an intrusive heap.
@@ -63,96 +63,96 @@ pub struct HeapNode<T> {
 
 impl<T> HeapNode<T> {
     /// Creates a new node with the associated data
-    pub fn new(data: T) -> HeapNode<T> {
-        HeapNode::<T> {
-            parent: None,
-            prev: None,
-            next: None,
-            first_child: None,
-            data,
-            _pin: PhantomPinned,
-        }
-    }
+    pub fn new(data: T) -> HeapNode<T> { unreachable!() 
 
-    fn is_root(&self) -> bool {
-        if self.parent.is_none() {
-            debug_assert_eq!(self.prev, None);
-            debug_assert_eq!(self.next, None);
-            true
-        } else {
-            false
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn is_root(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Deref for HeapNode<T> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.data
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for HeapNode<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.data
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 /// Add a child to a node.
 unsafe fn add_child<T: Ord>(
     mut parent: NonNull<HeapNode<T>>,
     mut child: NonNull<HeapNode<T>>,
-) {
-    // require parent <= child
-    debug_assert!(!safe_lesser(&child.as_ref().data, &parent.as_ref().data));
-    if let Some(mut old_first_child) = parent.as_mut().first_child.take() {
-        child.as_mut().next = Some(old_first_child);
-        debug_assert_eq!(old_first_child.as_ref().prev, None);
-        old_first_child.as_mut().prev = Some(child);
-    }
-    parent.as_mut().first_child = Some(child);
-    child.as_mut().parent = Some(parent);
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Merge two root heaps. Returns the new root.
 unsafe fn meld<T: Ord>(
     left: NonNull<HeapNode<T>>,
     right: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> {
-    debug_assert!(left.as_ref().is_root());
-    debug_assert!(right.as_ref().is_root());
-    // The lesser node should become the root.
-    if safe_lesser(&left.as_ref().data, &right.as_ref().data) {
-        add_child(left, right);
-        left
-    } else {
-        add_child(right, left);
-        right
-    }
+) -> NonNull<HeapNode<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Merge two root heaps, where the left might be empty. Returns the new root.
 unsafe fn maybe_meld<T: Ord>(
     left: Option<NonNull<HeapNode<T>>>,
     right: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> {
-    if let Some(left) = left {
-        meld(left, right)
-    } else {
-        right
-    }
+) -> NonNull<HeapNode<T>> { unreachable!() 
+
+
+
+
+
 }
 
 /// Given the first child in a child list, traverse and find the last child.
 unsafe fn last_child<T>(
     first_child: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> {
-    let mut cur = first_child;
-    while let Some(next) = cur.as_ref().next {
-        cur = next;
-    }
-    cur
+) -> NonNull<HeapNode<T>> { unreachable!() 
+
+
+
+
+
 }
 
 /// Given a pointer to the last node in a child list, unlink it and return the
@@ -166,61 +166,61 @@ unsafe fn last_child<T>(
 /// Parent/child pointers are untouched.
 unsafe fn unlink_prev<T>(
     mut node: NonNull<HeapNode<T>>,
-) -> Option<NonNull<HeapNode<T>>> {
-    debug_assert_eq!(node.as_ref().next, None);
-    let mut prev = node.as_mut().prev.take()?;
-    debug_assert_eq!(prev.as_ref().next, Some(node));
-    prev.as_mut().next = None;
-    Some(prev)
+) -> Option<NonNull<HeapNode<T>>> { unreachable!() 
+
+
+
+
+
 }
 
 /// Merge together a child list. Each child in the child list is expected to
 /// have an equal `parent`. Returns the new merged root, whose `parent` will be unset.
 unsafe fn merge_children<T: Ord>(
     first_child: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> {
-    let common_parent = first_child.as_ref().parent;
-    debug_assert!(common_parent.is_some());
+) -> NonNull<HeapNode<T>> { unreachable!() 
 
-    // Traverse the children right-to-left. This is important for the analysis
-    // to work. Reading: "Pairing heaps: the forward variant",
-    // https://arxiv.org/pdf/1709.01152.pdf
-    let mut node = last_child(first_child);
-    let mut current = None;
-    // Loop invariant: `node` is the first unprocessed child, `current`
-    // is the merged result of all processed children.
-    loop {
-        // All nodes in the list should have the same parent.
-        let node_parent = node.as_mut().parent.take();
-        debug_assert_eq!(node_parent, common_parent);
 
-        // Grab the last two unprocessed elements.
-        let mut prev = if let Some(prev) = unlink_prev(node) {
-            prev
-        } else {
-            // Odd case.
-            return maybe_meld(current, node);
-        };
 
-        // All nodes in the list should have the same parent.
-        let prev_parent = prev.as_mut().parent.take();
-        debug_assert_eq!(prev_parent, common_parent);
 
-        // Unlink `prev` from `prev.prev`.
-        let prev_prev = unlink_prev(prev);
 
-        // Meld the pair, then meld it into the accumulator.
-        let cur = maybe_meld(current, meld(prev, node));
 
-        if let Some(prev_prev) = prev_prev {
-            node = prev_prev;
-            current = Some(cur);
-            continue;
-        } else {
-            // Even case.
-            return cur;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An intrusive min-heap of nodes, where each node carries associated data
@@ -232,73 +232,73 @@ pub struct PairingHeap<T> {
 
 impl<T: Ord> PairingHeap<T> {
     /// Creates an empty heap
-    pub fn new() -> Self {
-        PairingHeap::<T> { root: None }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Adds a node to the heap.
     /// Safety: This function is only safe as long as `node` is guaranteed to
     /// get removed from the list before it gets moved or dropped.
     /// In addition to this `node` may not be added to another other heap before
     /// it is removed from the current one.
-    pub unsafe fn insert(&mut self, node: &mut HeapNode<T>) {
-        // The node should not already be in a heap.
-        debug_assert!(node.is_root());
-        debug_assert_eq!(node.first_child, None);
+    pub unsafe fn insert(&mut self, node: &mut HeapNode<T>) { unreachable!() 
 
-        if let Some(root) = self.root {
-            self.root = Some(meld(root, node.into()));
-        } else {
-            self.root = Some(node.into());
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns the smallest element in the heap without removing it.
     /// The function is only safe as long as valid pointers are stored inside
     /// the heap.
     /// The returned pointer is only guaranteed to be valid as long as the heap
     /// is not mutated
-    pub fn peek_min(&self) -> Option<NonNull<HeapNode<T>>> {
-        self.root
-    }
+    pub fn peek_min(&self) -> Option<NonNull<HeapNode<T>>> { unreachable!() 
+
+}
 
     /// Removes the given node from the heap.
     /// The node must be a member of this heap, and not a member of any other
     /// heap.
-    pub unsafe fn remove(&mut self, node: &mut HeapNode<T>) {
-        let parent = node.parent.take();
-        if let Some(mut parent) = parent {
-            // Unlink this node from its parent.
-            if let Some(mut prev) = node.prev {
-                prev.as_mut().next = node.next;
-            } else {
-                parent.as_mut().first_child = node.next;
-            }
-            if let Some(mut next) = node.next {
-                next.as_mut().prev = node.prev;
-            }
-            node.next = None;
-            node.prev = None;
-        } else {
-            debug_assert_eq!(node.next, None);
-            debug_assert_eq!(node.prev, None);
-            debug_assert_eq!(self.root, Some(node.into()));
-            self.root = None;
-        }
-        if let Some(first_child) = node.first_child.take() {
-            // Merge together the children.
-            let children = merge_children(first_child);
-            // Add the children back into the parent.
-            if let Some(parent) = parent {
-                // The heap property is preserved because we had `parent.data`
-                // <= `node.data`, and `node.data` <= `child.data` for all
-                // children.
-                add_child(parent, children);
-            } else {
-                self.root = Some(children);
-            }
-        }
-    }
+    pub unsafe fn remove(&mut self, node: &mut HeapNode<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(test, feature = "std"))]

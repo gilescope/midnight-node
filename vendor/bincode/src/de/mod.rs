@@ -160,12 +160,12 @@ pub trait Decoder: Sealed {
     fn context(&mut self) -> &mut Self::Context;
 
     /// Wraps decoder with a context
-    fn with_context<C>(&mut self, context: C) -> WithContext<Self, C> {
-        WithContext {
-            decoder: self,
-            context,
-        }
-    }
+    fn with_context<C>(&mut self, context: C) -> WithContext<Self, C> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a mutable reference to the reader
     fn reader(&mut self) -> &mut Self::R;
@@ -179,16 +179,16 @@ pub trait Decoder: Sealed {
 
     /// Claim that we're going to read a container which contains `len` entries of `T`.
     /// This will correctly handle overflowing if `len * size_of::<T>() > usize::max_value`
-    fn claim_container_read<T>(&mut self, len: usize) -> Result<(), DecodeError> {
-        if <Self::C as InternalLimitConfig>::LIMIT.is_some() {
-            match len.checked_mul(core::mem::size_of::<T>()) {
-                Some(val) => self.claim_bytes_read(val),
-                None => Err(DecodeError::LimitExceeded),
-            }
-        } else {
-            Ok(())
-        }
-    }
+    fn claim_container_read<T>(&mut self, len: usize) -> Result<(), DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Notify the decoder that `n` bytes are being reclaimed.
     ///
@@ -273,27 +273,27 @@ where
 
     type Context = T::Context;
 
-    fn reader(&mut self) -> &mut Self::R {
-        T::reader(self)
-    }
+    fn reader(&mut self) -> &mut Self::R { unreachable!() 
 
-    fn config(&self) -> &Self::C {
-        T::config(self)
-    }
+}
 
-    #[inline]
-    fn claim_bytes_read(&mut self, n: usize) -> Result<(), DecodeError> {
-        T::claim_bytes_read(self, n)
-    }
+    fn config(&self) -> &Self::C { unreachable!() 
+
+}
 
     #[inline]
-    fn unclaim_bytes_read(&mut self, n: usize) {
-        T::unclaim_bytes_read(self, n)
-    }
+    fn claim_bytes_read(&mut self, n: usize) -> Result<(), DecodeError> { unreachable!() 
 
-    fn context(&mut self) -> &mut Self::Context {
-        T::context(self)
-    }
+}
+
+    #[inline]
+    fn unclaim_bytes_read(&mut self, n: usize) { unreachable!() 
+
+}
+
+    fn context(&mut self) -> &mut Self::Context { unreachable!() 
+
+}
 }
 
 impl<'de, T> BorrowDecoder<'de> for &mut T
@@ -302,9 +302,9 @@ where
 {
     type BR = T::BR;
 
-    fn borrow_reader(&mut self) -> &mut Self::BR {
-        T::borrow_reader(self)
-    }
+    fn borrow_reader(&mut self) -> &mut Self::BR { unreachable!() 
+
+}
 }
 
 /// Decodes only the option variant from the decoder. Will not read any more data than that.
@@ -312,23 +312,23 @@ where
 pub(crate) fn decode_option_variant<D: Decoder>(
     decoder: &mut D,
     type_name: &'static str,
-) -> Result<Option<()>, DecodeError> {
-    let is_some = u8::decode(decoder)?;
-    match is_some {
-        0 => Ok(None),
-        1 => Ok(Some(())),
-        x => Err(DecodeError::UnexpectedVariant {
-            found: x as u32,
-            allowed: &crate::error::AllowedEnumVariants::Range { max: 1, min: 0 },
-            type_name,
-        }),
-    }
+) -> Result<Option<()>, DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decodes the length of any slice, container, etc from the decoder
 #[inline]
-pub(crate) fn decode_slice_len<D: Decoder>(decoder: &mut D) -> Result<usize, DecodeError> {
-    let v = u64::decode(decoder)?;
+pub(crate) fn decode_slice_len<D: Decoder>(decoder: &mut D) -> Result<usize, DecodeError> { unreachable!() 
 
-    v.try_into().map_err(|_| DecodeError::OutsideUsizeRange(v))
+
+
 }

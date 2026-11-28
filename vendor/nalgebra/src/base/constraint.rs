@@ -22,13 +22,13 @@ pub trait DimEq<D1: Dim, D2: Dim> {
 
     /// This constructs a value of type `Representative` with the
     /// correct value
-    fn representative(d1: D1, d2: D2) -> Option<Self::Representative> {
-        if d1.value() != d2.value() {
-            None
-        } else {
-            Some(Self::Representative::from_usize(d1.value()))
-        }
-    }
+    fn representative(d1: D1, d2: D2) -> Option<Self::Representative> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<D: Dim> DimEq<D, D> for ShapeConstraint {

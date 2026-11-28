@@ -36,41 +36,41 @@ pub struct ExpIncInterval {
 
 impl ExpIncInterval {
 	/// Create a new [`ExpIncInterval`].
-	pub fn new(start: Duration, max: Duration) -> Self {
-		let delay = Delay::new(start);
-		Self { start, max, next: start * 2, delay }
-	}
+	pub fn new(start: Duration, max: Duration) -> Self { unreachable!() 
+
+
+}
 
 	/// Fast forward the exponentially increasing interval to the configured maximum, if not already
 	/// set.
-	pub fn set_to_max(&mut self) {
-		if self.next == self.max {
-			return;
-		}
+	pub fn set_to_max(&mut self) { unreachable!() 
 
-		self.next = self.max;
-		self.delay = Delay::new(self.next);
-	}
+
+
+
+
+
+}
 
 	/// Rewind the exponentially increasing interval to the configured start, if not already set.
-	pub fn set_to_start(&mut self) {
-		if self.next == self.start * 2 {
-			return;
-		}
+	pub fn set_to_start(&mut self) { unreachable!() 
 
-		self.next = self.start * 2;
-		self.delay = Delay::new(self.start);
-	}
+
+
+
+
+
+}
 }
 
 impl Stream for ExpIncInterval {
 	type Item = ();
 
-	fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> {
-		ready!(self.delay.poll_unpin(cx));
-		self.delay = Delay::new(self.next);
-		self.next = std::cmp::min(self.max, self.next * 2);
+	fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> { unreachable!() 
 
-		Poll::Ready(Some(()))
-	}
+
+
+
+
+}
 }

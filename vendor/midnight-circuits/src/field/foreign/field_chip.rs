@@ -202,13 +202,13 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    fn inner_zero() -> K {
-        K::ZERO
-    }
+    fn inner_zero() -> K { unreachable!() 
 
-    fn inner_one() -> K {
-        K::ONE
-    }
+}
+
+    fn inner_one() -> K { unreachable!() 
+
+}
 }
 
 impl<F, K, P> AssignedField<F, K, P>
@@ -409,9 +409,9 @@ where
     fn config(&self) -> &Self::Config {
         &self.config
     }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F, K, P, N> AssignmentInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -494,9 +494,9 @@ where
     K: CircuitField,
     P: FieldEmulationParams<F, K>,
 {
-    fn from(x: AssignedField<F, K, P>) -> Self {
-        x.limb_values()
-    }
+    fn from(x: AssignedField<F, K, P>) -> Self { unreachable!() 
+
+}
 }
 
 impl<F, K, P, N> PublicInputInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -547,11 +547,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedField<F, K, P>,
-    ) -> Result<(), Error> {
-        self.as_public_input(layouter, assigned)?
-            .iter()
-            .try_for_each(|c| self.native_gadget.constrain_as_public_input(layouter, c))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<F, K, P, N> AssertionInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -587,47 +587,47 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<(), Error> {
-        let diff = self.sub(layouter, x, y)?;
-        self.assert_non_zero(layouter, &diff)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         constant: K,
-    ) -> Result<(), Error> {
-        // We normalize x before comparing it to the constant.
-        // Even though field elements may admit several representations in
-        // well-formed limbs form, an honest prover will use the canonical one,
-        // which allows them to always pass the following equality assertion if the x
-        // is indeed equal to the given constant.
-        let x = self.normalize(layouter, x)?;
-        let constant_limbs = {
-            let constant = (constant - K::ONE).to_biguint().into();
-            let base = BI::from(2).pow(P::LOG2_BASE);
-            bi_to_limbs(P::NB_LIMBS, &base, &constant)
-        };
-        x.limb_values
-            .iter()
-            .zip(constant_limbs.iter())
-            .map(|(xi, ki)| {
-                self.native_gadget.assert_equal_to_fixed(layouter, xi, bigint_to_fe::<F>(ki))
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         constant: K,
-    ) -> Result<(), Error> {
-        let diff = self.add_constant(layouter, x, -constant)?;
-        self.assert_non_zero(layouter, &diff)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, K, P, N> EqualityInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -652,30 +652,30 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal(layouter, x, y)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         constant: <AssignedField<F, K, P> as InnerValue>::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let diff = self.add_constant(layouter, x, -constant)?;
-        self.is_zero(layouter, &diff)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         constant: <AssignedField<F, K, P> as InnerValue>::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, K, P, N> ZeroInstructions<F, AssignedField<F, K, P>> for FieldChip<F, K, P, N>
@@ -689,10 +689,10 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<(), Error> {
-        let b = self.is_zero(layouter, x)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &b, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn is_zero(
         &self,
@@ -939,16 +939,16 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
         y: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let one: AssignedField<F, K, P> = self.assign_fixed(layouter, K::ONE)?;
-        if y == &one {
-            return Ok(x.clone());
-        }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
 
-        let y = self.normalize(layouter, y)?;
-        self.assert_non_zero(layouter, &y)?;
-        self.assign_mul(layouter, x, &y, true)
-    }
+
+
+
+
+
+
+
+}
 
     fn neg(
         &self,
@@ -1012,14 +1012,14 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedField<F, K, P>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let is_zero = self.is_zero(layouter, x)?;
-        let zero = self.assign_fixed(layouter, K::ZERO)?;
-        let one = self.assign_fixed(layouter, K::ONE)?;
-        let invertible = self.select(layouter, &is_zero, &one, x)?;
-        let inverse = self.assign_mul(layouter, &one, &invertible, true)?;
-        self.select(layouter, &is_zero, &zero, &inverse)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn add_constant(
         &self,
@@ -1252,28 +1252,28 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let mut coeff = K::ONE;
-        let mut terms = vec![];
-        for chunk in bits.chunks(P::LOG2_BASE as usize) {
-            let mut native_coeff = F::ONE;
-            let mut native_terms = vec![];
-            for b in chunk.iter() {
-                let bit: AssignedNative<F> = b.clone().into();
-                native_terms.push((native_coeff, bit));
-                native_coeff = native_coeff + native_coeff;
-            }
-            let term = {
-                let limb =
-                    self.native_gadget.linear_combination(layouter, &native_terms, F::ZERO)?;
-                self.assigned_field_from_limb(layouter, &limb)?
-            };
-            terms.push((coeff, term));
-            coeff = bigint_to_fe::<K>(&BI::from(2).pow(P::LOG2_BASE)) * coeff;
-        }
-        let x = self.linear_combination(layouter, &terms, K::ZERO)?;
-        self.normalize(layouter, &x)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assigned_from_le_bytes(
         &self,
@@ -1672,9 +1672,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<bool>,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.assign(layouter, value)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn assign_fixed(
         &self,
@@ -1698,18 +1698,18 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal(layouter, x, y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_not_equal(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         y: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_not_equal(layouter, x, y)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_equal_to_fixed(
         &self,
@@ -1725,9 +1725,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
         constant: bool,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_not_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<F, K, P, N> ConversionInstructions<F, AssignedBit<F>, AssignedField<F, K, P>>
@@ -1738,18 +1738,18 @@ where
     P: FieldEmulationParams<F, K>,
     N: NativeInstructions<F>,
 {
-    fn convert_value(&self, x: &bool) -> Option<K> {
-        Some(if *x { K::ONE } else { K::ZERO })
-    }
+    fn convert_value(&self, x: &bool) -> Option<K> { unreachable!() 
+
+}
 
     fn convert(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBit<F>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let x: AssignedNative<F> = x.clone().into();
-        self.assigned_field_from_limb(layouter, &x)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, K, P, N> ConversionInstructions<F, AssignedByte<F>, AssignedField<F, K, P>>
@@ -1760,18 +1760,18 @@ where
     P: FieldEmulationParams<F, K>,
     N: NativeInstructions<F>,
 {
-    fn convert_value(&self, x: &u8) -> Option<K> {
-        Some(K::from(*x as u64))
-    }
+    fn convert_value(&self, x: &u8) -> Option<K> { unreachable!() 
+
+}
 
     fn convert(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedByte<F>,
-    ) -> Result<AssignedField<F, K, P>, Error> {
-        let x: AssignedNative<F> = x.clone().into();
-        self.assigned_field_from_limb(layouter, &x)
-    }
+    ) -> Result<AssignedField<F, K, P>, Error> { unreachable!() 
+
+
+}
 }
 
 // Inherit Canonicity Instructions from NativeGadget.
@@ -1796,9 +1796,9 @@ where
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.le_bits_geq_than(layouter, bits, bound)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]

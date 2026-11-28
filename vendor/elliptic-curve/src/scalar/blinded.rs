@@ -31,9 +31,9 @@ where
 }
 
 impl<C: CurveArithmetic> fmt::Debug for BlindedScalar<C> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BlindedScalar").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<C> BlindedScalar<C>
@@ -42,24 +42,24 @@ where
 {
     /// Create a new [`BlindedScalar`] using the system's ambient secure RNG.
     #[cfg(feature = "getrandom")]
-    pub fn new(scalar: Scalar<C>) -> Self {
-        Self::new_from_rng(scalar, &mut UnwrapErr(SysRng))
-    }
+    pub fn new(scalar: Scalar<C>) -> Self { unreachable!() 
+
+}
 
     /// Create a new [`BlindedScalar`] using the system's ambient secure RNG.
     ///
     /// # Errors
     /// Returns [`getrandom::Error`] if there is an internal failure in the system's secure RNG.
     #[cfg(feature = "getrandom")]
-    pub fn try_new(scalar: Scalar<C>) -> Result<Self, getrandom::Error> {
-        Self::try_new_from_rng(scalar, &mut SysRng)
-    }
+    pub fn try_new(scalar: Scalar<C>) -> Result<Self, getrandom::Error> { unreachable!() 
+
+}
 
     /// Create a new [`BlindedScalar`] from a scalar and a [`CryptoRng`].
-    pub fn new_from_rng<R: CryptoRng + ?Sized>(scalar: Scalar<C>, rng: &mut R) -> Self {
-        let Ok(ret) = Self::try_new_from_rng(scalar, rng);
-        ret
-    }
+    pub fn new_from_rng<R: CryptoRng + ?Sized>(scalar: Scalar<C>, rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Create a new [`BlindedScalar`] from a scalar and a [`CryptoRng`].
     ///
@@ -68,19 +68,19 @@ where
     pub fn try_new_from_rng<R>(scalar: Scalar<C>, rng: &mut R) -> Result<Self, R::Error>
     where
         R: TryCryptoRng + ?Sized,
-    {
-        let mask = Scalar::<C>::try_generate_from_rng(rng)?;
-        Ok(Self { scalar, mask })
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<C> AsRef<Scalar<C>> for BlindedScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn as_ref(&self) -> &Scalar<C> {
-        &self.scalar
-    }
+    fn as_ref(&self) -> &Scalar<C> { unreachable!() 
+
+}
 }
 
 impl<C> Invert for BlindedScalar<C>
@@ -89,21 +89,21 @@ where
 {
     type Output = CtOption<Scalar<C>>;
 
-    fn invert(&self) -> CtOption<Scalar<C>> {
-        // prevent side channel analysis of scalar inversion by pre-and-post-multiplying
-        // with the random masking scalar
-        (self.scalar * self.mask)
-            .invert_vartime()
-            .map(|s| s * self.mask)
-    }
+    fn invert(&self) -> CtOption<Scalar<C>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Drop for BlindedScalar<C>
 where
     C: CurveArithmetic,
 {
-    fn drop(&mut self) {
-        self.scalar.zeroize();
-        self.mask.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }

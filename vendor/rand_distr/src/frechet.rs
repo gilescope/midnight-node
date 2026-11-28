@@ -51,13 +51,13 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::LocationNotFinite => "location is not finite in Frechet distribution",
-            Error::ScaleNotPositive => "scale is not positive and finite in Frechet distribution",
-            Error::ShapeNotPositive => "shape is not positive and finite in Frechet distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -70,22 +70,22 @@ where
     OpenClosed01: Distribution<F>,
 {
     /// Construct a new `Frechet` distribution with given `location`, `scale`, and `shape`.
-    pub fn new(location: F, scale: F, shape: F) -> Result<Frechet<F>, Error> {
-        if scale <= F::zero() || scale.is_infinite() || scale.is_nan() {
-            return Err(Error::ScaleNotPositive);
-        }
-        if shape <= F::zero() || shape.is_infinite() || shape.is_nan() {
-            return Err(Error::ShapeNotPositive);
-        }
-        if location.is_infinite() || location.is_nan() {
-            return Err(Error::LocationNotFinite);
-        }
-        Ok(Frechet {
-            location,
-            scale,
-            shape,
-        })
-    }
+    pub fn new(location: F, scale: F, shape: F) -> Result<Frechet<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Frechet<F>
@@ -93,10 +93,10 @@ where
     F: Float,
     OpenClosed01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let x: F = rng.sample(OpenClosed01);
-        self.location + self.scale * (-x.ln()).powf(-self.shape.recip())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

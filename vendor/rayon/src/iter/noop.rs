@@ -7,49 +7,49 @@ impl<T> Consumer<T> for NoopConsumer {
     type Reducer = NoopReducer;
     type Result = ();
 
-    fn split_at(self, _index: usize) -> (Self, Self, NoopReducer) {
-        (NoopConsumer, NoopConsumer, NoopReducer)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, NoopReducer) { unreachable!() 
 
-    fn into_folder(self) -> Self {
-        self
-    }
+}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn into_folder(self) -> Self { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Folder<T> for NoopConsumer {
     type Result = ();
 
-    fn consume(self, _item: T) -> Self {
-        self
-    }
+    fn consume(self, _item: T) -> Self { unreachable!() 
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        iter.into_iter().for_each(drop);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     fn complete(self) {}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> UnindexedConsumer<T> for NoopConsumer {
-    fn split_off_left(&self) -> Self {
-        NoopConsumer
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> NoopReducer {
-        NoopReducer
-    }
+}
+
+    fn to_reducer(&self) -> NoopReducer { unreachable!() 
+
+}
 }
 
 pub(super) struct NoopReducer;

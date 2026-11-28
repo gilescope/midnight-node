@@ -59,13 +59,13 @@ where
     T: ?Sized,
 {
     type Target = T;
-    fn deref(&self) -> &T {
-        use EitherCart::*;
-        match self {
-            A(a) => a.deref(),
-            B(b) => b.deref(),
-        }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+
+
+
+
+}
 }
 
 // Safety: Safe because both sub-types implement the trait.

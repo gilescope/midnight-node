@@ -27,13 +27,13 @@ where
     type Error = S::Error;
     type Future = S::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Req) -> Self::Future {
-        self.inner.call(req)
-    }
+}
+
+    fn call(&mut self, req: Req) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// Extension trait which adds utility methods to types which implement [`tower_layer::Layer`].
@@ -48,12 +48,12 @@ impl<L> LayerExt<L> for L {
     fn named_layer<S>(&self, service: S) -> Layered<<L>::Service, S>
     where
         L: Layer<S>,
-    {
-        Layered {
-            inner: self.layer(service),
-            _ty: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 mod sealed {

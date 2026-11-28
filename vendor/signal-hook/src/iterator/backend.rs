@@ -216,10 +216,10 @@ impl Handle {
     ///   returned, these are real signals that happened.
     ///
     /// The goal is to be able to shut down any background thread that handles only the signals.
-    pub fn close(&self) {
-        self.delivery_state.closed.store(true, Ordering::SeqCst);
-        self.write.wake_readers();
-    }
+    pub fn close(&self) { unreachable!() 
+
+
+}
 
     /// Is it closed?
     ///
@@ -287,9 +287,9 @@ where
     /// bytes in the pipe. If the event system reports the file descriptor
     /// ready for reading you can then call [`pending`][SignalDelivery::pending]
     /// to get the arrived signals.
-    pub fn get_read(&self) -> &R {
-        &self.read
-    }
+    pub fn get_read(&self) -> &R { unreachable!() 
+
+}
 
     /// Get a mutable reference to the read end of the self pipe
     ///
@@ -365,9 +365,9 @@ where
     ///
     /// This can be used to add further signals or close the whole
     /// signal delivery mechanism.
-    pub fn handle(&self) -> Handle {
-        self.handle.clone()
-    }
+    pub fn handle(&self) -> Handle { unreachable!() 
+
+}
 }
 
 /// The iterator of one batch of signals.
@@ -480,9 +480,9 @@ impl<SD, E: Exfiltrator> SignalIterator<SD, E> {
     where
         SD: Borrow<SignalDelivery<R, E>>,
         R: 'static + AsRawFd + Send + Sync,
-    {
-        self.signals.borrow().handle()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A signal iterator which consumes a [`SignalDelivery`] instance and takes

@@ -55,9 +55,9 @@ impl From<Arc<ClientConfig>> for TlsConnector {
 }
 
 impl From<Arc<ServerConfig>> for TlsAcceptor {
-    fn from(inner: Arc<ServerConfig>) -> TlsAcceptor {
-        TlsAcceptor { inner }
-    }
+    fn from(inner: Arc<ServerConfig>) -> TlsAcceptor { unreachable!() 
+
+}
 }
 
 impl TlsConnector {
@@ -66,10 +66,10 @@ impl TlsConnector {
     /// If you want to use 0-RTT,
     /// You must also set `ClientConfig.enable_early_data` to `true`.
     #[cfg(feature = "early-data")]
-    pub fn early_data(mut self, flag: bool) -> TlsConnector {
-        self.early_data = flag;
-        self
-    }
+    pub fn early_data(mut self, flag: bool) -> TlsConnector { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn connect<IO>(&self, domain: pki_types::ServerName<'static>, stream: IO) -> Connect<IO>
@@ -169,13 +169,13 @@ where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
     #[inline]
-    pub fn new(acceptor: rustls::server::Acceptor, io: IO) -> Self {
-        Self {
-            acceptor,
-            io: Some(io),
-            alert: None,
-        }
-    }
+    pub fn new(acceptor: rustls::server::Acceptor, io: IO) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<IO> Future for LazyConfigAcceptor<IO>
@@ -184,55 +184,55 @@ where
 {
     type Output = Result<StartHandshake<IO>, io::Error>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.get_mut();
-        loop {
-            let io = match this.io.as_mut() {
-                Some(io) => io,
-                None => {
-                    return Poll::Ready(Err(io::Error::new(
-                        io::ErrorKind::Other,
-                        "acceptor cannot be polled after acceptance",
-                    )))
-                }
-            };
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            if let Some((err, mut alert)) = this.alert.take() {
-                match alert.write(&mut common::SyncWriteAdapter { io, cx }) {
-                    Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
-                        this.alert = Some((err, alert));
-                        return Poll::Pending;
-                    }
-                    Ok(0) | Err(_) => {
-                        return Poll::Ready(Err(io::Error::new(io::ErrorKind::InvalidData, err)))
-                    }
-                    Ok(_) => {
-                        this.alert = Some((err, alert));
-                        continue;
-                    }
-                };
-            }
 
-            let mut reader = common::SyncReadAdapter { io, cx };
-            match this.acceptor.read_tls(&mut reader) {
-                Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()).into(),
-                Ok(_) => {}
-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => return Poll::Pending,
-                Err(e) => return Err(e).into(),
-            }
 
-            match this.acceptor.accept() {
-                Ok(Some(accepted)) => {
-                    let io = this.io.take().unwrap();
-                    return Poll::Ready(Ok(StartHandshake { accepted, io }));
-                }
-                Ok(None) => {}
-                Err((err, alert)) => {
-                    this.alert = Some((err, alert));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct StartHandshake<IO> {
@@ -244,38 +244,38 @@ impl<IO> StartHandshake<IO>
 where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
-    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> {
-        self.accepted.client_hello()
-    }
+    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> { unreachable!() 
 
-    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> {
-        self.into_stream_with(config, |_| ())
-    }
+}
+
+    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> { unreachable!() 
+
+}
 
     pub fn into_stream_with<F>(self, config: Arc<ServerConfig>, f: F) -> Accept<IO>
     where
         F: FnOnce(&mut ServerConnection),
-    {
-        let mut conn = match self.accepted.into_connection(config) {
-            Ok(conn) => conn,
-            Err((error, alert)) => {
-                return Accept(MidHandshake::SendAlert {
-                    io: self.io,
-                    // TODO(eliza): should this really return an `io::Error`?
-                    // Probably not...
-                    error: io::Error::new(io::ErrorKind::Other, error),
-                    alert,
-                });
-            }
-        };
-        f(&mut conn);
+    { unreachable!() 
 
-        Accept(MidHandshake::Handshaking(server::TlsStream {
-            session: conn,
-            io: self.io,
-            state: TlsState::Stream,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Future returned from `TlsConnector::connect` which will resolve
@@ -294,16 +294,16 @@ pub struct FallibleAccept<IO>(MidHandshake<server::TlsStream<IO>>);
 
 impl<IO> Connect<IO> {
     #[inline]
-    pub fn into_fallible(self) -> FallibleConnect<IO> {
-        FallibleConnect(self.0)
-    }
+    pub fn into_fallible(self) -> FallibleConnect<IO> { unreachable!() 
+
+}
 }
 
 impl<IO> Accept<IO> {
     #[inline]
-    pub fn into_fallible(self) -> FallibleAccept<IO> {
-        FallibleAccept(self.0)
-    }
+    pub fn into_fallible(self) -> FallibleAccept<IO> { unreachable!() 
+
+}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin> Future for Connect<IO> {
@@ -328,18 +328,18 @@ impl<IO: AsyncRead + AsyncWrite + Unpin> Future for FallibleConnect<IO> {
     type Output = Result<client::TlsStream<IO>, (io::Error, IO)>;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin> Future for FallibleAccept<IO> {
     type Output = Result<server::TlsStream<IO>, (io::Error, IO)>;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Unified TLS stream type
@@ -353,45 +353,45 @@ pub enum TlsStream<T> {
 }
 
 impl<T> TlsStream<T> {
-    pub fn get_ref(&self) -> (&T, &CommonState) {
-        use TlsStream::*;
-        match self {
-            Client(io) => {
-                let (io, session) = io.get_ref();
-                (io, session)
-            }
-            Server(io) => {
-                let (io, session) = io.get_ref();
-                (io, session)
-            }
-        }
-    }
+    pub fn get_ref(&self) -> (&T, &CommonState) { unreachable!() 
 
-    pub fn get_mut(&mut self) -> (&mut T, &mut CommonState) {
-        use TlsStream::*;
-        match self {
-            Client(io) => {
-                let (io, session) = io.get_mut();
-                (io, &mut *session)
-            }
-            Server(io) => {
-                let (io, session) = io.get_mut();
-                (io, &mut *session)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn get_mut(&mut self) -> (&mut T, &mut CommonState) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<client::TlsStream<T>> for TlsStream<T> {
-    fn from(s: client::TlsStream<T>) -> Self {
-        Self::Client(s)
-    }
+    fn from(s: client::TlsStream<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<server::TlsStream<T>> for TlsStream<T> {
-    fn from(s: server::TlsStream<T>) -> Self {
-        Self::Server(s)
-    }
+    fn from(s: server::TlsStream<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(unix)]
@@ -423,12 +423,12 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut [u8],
-    ) -> Poll<io::Result<usize>> {
-        match self.get_mut() {
-            TlsStream::Client(x) => Pin::new(x).poll_read(cx, buf),
-            TlsStream::Server(x) => Pin::new(x).poll_read(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> AsyncWrite for TlsStream<T>
@@ -440,38 +440,38 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        match self.get_mut() {
-            TlsStream::Client(x) => Pin::new(x).poll_write(cx, buf),
-            TlsStream::Server(x) => Pin::new(x).poll_write(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            TlsStream::Client(x) => Pin::new(x).poll_flush(cx),
-            TlsStream::Server(x) => Pin::new(x).poll_flush(cx),
-        }
-    }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            TlsStream::Client(x) => Pin::new(x).poll_close(cx),
-            TlsStream::Server(x) => Pin::new(x).poll_close(cx),
-        }
-    }
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        match self.get_mut() {
-            TlsStream::Client(x) => Pin::new(x).poll_write_vectored(cx, bufs),
-            TlsStream::Server(x) => Pin::new(x).poll_write_vectored(cx, bufs),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 }

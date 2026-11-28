@@ -47,15 +47,15 @@ pub enum Error {
 const BASE_ERROR: i32 = crate::error::base::DEV;
 
 impl From<Error> for ErrorObjectOwned {
-	fn from(e: Error) -> Self {
-		let msg = e.to_string();
+	fn from(e: Error) -> Self { unreachable!() 
 
-		match e {
-			Error::BlockQueryError(_) => ErrorObject::owned(BASE_ERROR + 1, msg, None::<()>),
-			Error::BlockExecutionFailed => ErrorObject::owned(BASE_ERROR + 3, msg, None::<()>),
-			Error::WitnessCompactionFailed => ErrorObject::owned(BASE_ERROR + 4, msg, None::<()>),
-			Error::ProofExtractionFailed => ErrorObject::owned(BASE_ERROR + 5, msg, None::<()>),
-			Error::UnsafeRpcCalled(e) => e.into(),
-		}
-	}
+
+
+
+
+
+
+
+
+}
 }

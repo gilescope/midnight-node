@@ -43,25 +43,25 @@ pub enum ParseError {
 
 #[cfg(feature = "std")]
 impl std::fmt::Display for ParseError {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> Result<(), std::fmt::Error> {
-        // We could use our macro here, but this way we don't take a dependency on the
-        // macros crate.
-        match self {
-            ParseError::VariantNotFound => write!(f, "Matching variant not found"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> Result<(), std::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for ParseError {
-    fn description(&self) -> &str {
-        match self {
-            ParseError::VariantNotFound => {
-                "Unable to find a variant of the given enum matching the string given. Matching \
-                 can be extended with the Serialize attribute and is case sensitive."
-            }
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// This trait designates that an `Enum` can be iterated over. It can
@@ -163,13 +163,13 @@ pub trait EnumMessage {
 /// ```
 pub trait EnumProperty {
     fn get_str(&self, prop: &str) -> Option<&'static str>;
-    fn get_int(&self, _prop: &str) -> Option<usize> {
-        Option::None
-    }
+    fn get_int(&self, _prop: &str) -> Option<usize> { unreachable!() 
 
-    fn get_bool(&self, _prop: &str) -> Option<bool> {
-        Option::None
-    }
+}
+
+    fn get_bool(&self, _prop: &str) -> Option<bool> { unreachable!() 
+
+}
 }
 
 /// A cheap reference-to-reference conversion. Used to convert a value to a

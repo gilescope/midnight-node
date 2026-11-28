@@ -54,34 +54,34 @@ pub fn try_invert_to<T: ComplexField, D: Dim, S>(
 where
     S: StorageMut<T, D, D>,
     DefaultAllocator: Allocator<D, D>,
-{
-    assert!(
-        matrix.is_square(),
-        "LU inversion: unable to invert a rectangular matrix."
-    );
-    let dim = matrix.nrows();
+{ unreachable!() 
 
-    out.fill_with_identity();
 
-    for i in 0..dim {
-        let piv = matrix.view_range(i.., i).icamax() + i;
-        let diag = matrix[(piv, i)].clone();
 
-        if diag.is_zero() {
-            return false;
-        }
 
-        if piv != i {
-            out.swap_rows(i, piv);
-            matrix.columns_range_mut(..i).swap_rows(i, piv);
-            gauss_step_swap(&mut matrix, diag, i, piv);
-        } else {
-            gauss_step(&mut matrix, diag, i);
-        }
-    }
 
-    let _ = matrix.solve_lower_triangular_with_diag_mut(out, T::one());
-    matrix.solve_upper_triangular_mut(out)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T: ComplexField, R: DimMin<C>, C: Dim> LU<T, R, C>
@@ -89,41 +89,41 @@ where
     DefaultAllocator: Allocator<R, C> + Allocator<DimMinimum<R, C>>,
 {
     /// Computes the LU decomposition with partial (row) pivoting of `matrix`.
-    pub fn new(mut matrix: OMatrix<T, R, C>) -> Self {
-        let (nrows, ncols) = matrix.shape_generic();
-        let min_nrows_ncols = nrows.min(ncols);
+    pub fn new(mut matrix: OMatrix<T, R, C>) -> Self { unreachable!() 
 
-        let mut p = PermutationSequence::identity_generic(min_nrows_ncols);
 
-        if min_nrows_ncols.value() == 0 {
-            return LU { lu: matrix, p };
-        }
 
-        for i in 0..min_nrows_ncols.value() {
-            let piv = matrix.view_range(i.., i).icamax() + i;
-            let diag = matrix[(piv, i)].clone();
 
-            if diag.is_zero() {
-                // No non-zero entries on this column.
-                continue;
-            }
 
-            if piv != i {
-                p.append_permutation(i, piv);
-                matrix.columns_range_mut(..i).swap_rows(i, piv);
-                gauss_step_swap(&mut matrix, diag, i, piv);
-            } else {
-                gauss_step(&mut matrix, diag, i);
-            }
-        }
 
-        LU { lu: matrix, p }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
-    pub fn lu_internal(&self) -> &OMatrix<T, R, C> {
-        &self.lu
-    }
+    pub fn lu_internal(&self) -> &OMatrix<T, R, C> { unreachable!() 
+
+}
 
     /// The lower triangular matrix of this decomposition.
     #[inline]
@@ -131,13 +131,13 @@ where
     pub fn l(&self) -> OMatrix<T, R, DimMinimum<R, C>>
     where
         DefaultAllocator: Allocator<R, DimMinimum<R, C>>,
-    {
-        let (nrows, ncols) = self.lu.shape_generic();
-        let mut m = self.lu.columns_generic(0, nrows.min(ncols)).into_owned();
-        m.fill_upper_triangle(T::zero(), 1);
-        m.fill_diagonal(T::one());
-        m
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// The lower triangular matrix of this decomposition.
     fn l_unpack_with_p(
@@ -148,26 +148,26 @@ where
     )
     where
         DefaultAllocator: Reallocator<T, R, C, R, DimMinimum<R, C>>,
-    {
-        let (nrows, ncols) = self.lu.shape_generic();
-        let mut m = self.lu.resize_generic(nrows, nrows.min(ncols), T::zero());
-        m.fill_upper_triangle(T::zero(), 1);
-        m.fill_diagonal(T::one());
-        (m, self.p)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// The lower triangular matrix of this decomposition.
     #[inline]
     pub fn l_unpack(self) -> OMatrix<T, R, DimMinimum<R, C>>
     where
         DefaultAllocator: Reallocator<T, R, C, R, DimMinimum<R, C>>,
-    {
-        let (nrows, ncols) = self.lu.shape_generic();
-        let mut m = self.lu.resize_generic(nrows, nrows.min(ncols), T::zero());
-        m.fill_upper_triangle(T::zero(), 1);
-        m.fill_diagonal(T::one());
-        m
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// The upper triangular matrix of this decomposition.
     #[inline]
@@ -175,17 +175,17 @@ where
     pub fn u(&self) -> OMatrix<T, DimMinimum<R, C>, C>
     where
         DefaultAllocator: Allocator<DimMinimum<R, C>, C>,
-    {
-        let (nrows, ncols) = self.lu.shape_generic();
-        self.lu.rows_generic(0, nrows.min(ncols)).upper_triangle()
-    }
+    { unreachable!() 
+
+
+}
 
     /// The row permutations of this decomposition.
     #[inline]
     #[must_use]
-    pub fn p(&self) -> &PermutationSequence<DimMinimum<R, C>> {
-        &self.p
-    }
+    pub fn p(&self) -> &PermutationSequence<DimMinimum<R, C>> { unreachable!() 
+
+}
 
     /// The row permutations and two triangular matrices of this decomposition: `(P, L, U)`.
     #[inline]
@@ -200,13 +200,13 @@ where
         DefaultAllocator: Allocator<R, DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>, C>
             + Reallocator<T, R, C, R, DimMinimum<R, C>>,
-    {
-        // Use reallocation for either l or u.
-        let u = self.u();
-        let (l, p) = self.l_unpack_with_p();
+    { unreachable!() 
 
-        (p, l, u)
-    }
+
+
+
+
+}
 }
 
 impl<T: ComplexField, D: DimMin<D, Output = D>> LU<T, D, D>
@@ -225,14 +225,14 @@ where
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R2, D>,
         DefaultAllocator: Allocator<R2, C2>,
-    {
-        let mut res = b.clone_owned();
-        if self.solve_mut(&mut res) {
-            Some(res)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Solves the linear system `self * x = b`, where `x` is the unknown to be determined.
     ///
@@ -242,92 +242,92 @@ where
     where
         S2: StorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        assert_eq!(
-            self.lu.nrows(),
-            b.nrows(),
-            "LU solve matrix dimension mismatch."
-        );
-        assert!(
-            self.lu.is_square(),
-            "LU solve: unable to solve a non-square system."
-        );
+    { unreachable!() 
 
-        self.p.permute_rows(b);
-        let _ = self.lu.solve_lower_triangular_with_diag_mut(b, T::one());
-        self.lu.solve_upper_triangular_mut(b)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the inverse of the decomposed matrix.
     ///
     /// Returns `None` if the matrix is not invertible.
     #[must_use]
-    pub fn try_inverse(&self) -> Option<OMatrix<T, D, D>> {
-        assert!(
-            self.lu.is_square(),
-            "LU inverse: unable to compute the inverse of a non-square matrix."
-        );
+    pub fn try_inverse(&self) -> Option<OMatrix<T, D, D>> { unreachable!() 
 
-        let (nrows, ncols) = self.lu.shape_generic();
-        let mut res = OMatrix::identity_generic(nrows, ncols);
-        if self.try_inverse_to(&mut res) {
-            Some(res)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the inverse of the decomposed matrix and outputs the result to `out`.
     ///
     /// If the decomposed matrix is not invertible, this returns `false` and `out` may be
     /// overwritten with garbage.
-    pub fn try_inverse_to<S2: StorageMut<T, D, D>>(&self, out: &mut Matrix<T, D, D, S2>) -> bool {
-        assert!(
-            self.lu.is_square(),
-            "LU inverse: unable to compute the inverse of a non-square matrix."
-        );
-        assert!(
-            self.lu.shape() == out.shape(),
-            "LU inverse: mismatched output shape."
-        );
+    pub fn try_inverse_to<S2: StorageMut<T, D, D>>(&self, out: &mut Matrix<T, D, D, S2>) -> bool { unreachable!() 
 
-        out.fill_with_identity();
-        self.solve_mut(out)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the determinant of the decomposed matrix.
     #[must_use]
-    pub fn determinant(&self) -> T {
-        let dim = self.lu.nrows();
-        assert!(
-            self.lu.is_square(),
-            "LU determinant: unable to compute the determinant of a non-square matrix."
-        );
+    pub fn determinant(&self) -> T { unreachable!() 
 
-        let mut res = T::one();
-        for i in 0..dim {
-            res *= unsafe { self.lu.get_unchecked((i, i)).clone() };
-        }
 
-        res * self.p.determinant()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Indicates if the decomposed matrix is invertible.
     #[must_use]
-    pub fn is_invertible(&self) -> bool {
-        assert!(
-            self.lu.is_square(),
-            "LU: unable to test the invertibility of a non-square matrix."
-        );
+    pub fn is_invertible(&self) -> bool { unreachable!() 
 
-        for i in 0..self.lu.nrows() {
-            if self.lu[(i, i)].is_zero() {
-                return false;
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]
@@ -337,22 +337,22 @@ pub fn gauss_step<T, R: Dim, C: Dim, S>(matrix: &mut Matrix<T, R, C, S>, diag: T
 where
     T: Scalar + Field,
     S: StorageMut<T, R, C>,
-{
-    let mut submat = matrix.view_range_mut(i.., i..);
+{ unreachable!() 
 
-    let inv_diag = T::one() / diag;
 
-    let (mut coeffs, mut submat) = submat.columns_range_pair_mut(0, 1..);
 
-    let mut coeffs = coeffs.rows_range_mut(1..);
-    coeffs *= inv_diag;
 
-    let (pivot_row, mut down) = submat.rows_range_pair_mut(0, 1..);
 
-    for k in 0..pivot_row.ncols() {
-        down.column_mut(k)
-            .axpy(-pivot_row[k].clone(), &coeffs, T::one());
-    }
+
+
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]
@@ -366,23 +366,23 @@ pub fn gauss_step_swap<T, R: Dim, C: Dim, S>(
 ) where
     T: Scalar + Field,
     S: StorageMut<T, R, C>,
-{
-    let piv = piv - i;
-    let mut submat = matrix.view_range_mut(i.., i..);
+{ unreachable!() 
 
-    let inv_diag = T::one() / diag;
 
-    let (mut coeffs, mut submat) = submat.columns_range_pair_mut(0, 1..);
 
-    coeffs.swap((0, 0), (piv, 0));
-    let mut coeffs = coeffs.rows_range_mut(1..);
-    coeffs *= inv_diag;
 
-    let (mut pivot_row, mut down) = submat.rows_range_pair_mut(0, 1..);
 
-    for k in 0..pivot_row.ncols() {
-        mem::swap(&mut pivot_row[k], &mut down[(piv - 1, k)]);
-        down.column_mut(k)
-            .axpy(-pivot_row[k].clone(), &coeffs, T::one());
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

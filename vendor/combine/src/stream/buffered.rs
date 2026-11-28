@@ -41,22 +41,22 @@ where
 {
     type Checkpoint = usize;
 
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.offset
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
 
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        if checkpoint < self.buffer_offset - self.buffer.len() {
-            // We have backtracked to far
-            Err(Self::Error::from_error(
-                self.position(),
-                StreamErrorFor::<Self>::message_static_message("Backtracked to far"),
-            ))
-        } else {
-            self.offset = checkpoint;
-            Ok(())
-        }
-    }
+}
+
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Input> Stream<Input>
@@ -67,14 +67,14 @@ where
 {
     /// Constructs a new `BufferedStream` from a `StreamOnce` instance with a `lookahead`
     /// number of elements that can be stored in the buffer.
-    pub fn new(iter: Input, lookahead: usize) -> Stream<Input> {
-        Stream {
-            offset: 0,
-            iter,
-            buffer_offset: 0,
-            buffer: VecDeque::with_capacity(lookahead),
-        }
-    }
+    pub fn new(iter: Input, lookahead: usize) -> Stream<Input> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Input> Positioned for Stream<Input>
@@ -82,21 +82,21 @@ where
     Input: StreamOnce + Positioned,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        if self.offset >= self.buffer_offset {
-            self.iter.position()
-        } else if self.offset < self.buffer_offset - self.buffer.len() {
-            self.buffer
-                .front()
-                .expect("At least 1 element in the buffer")
-                .1
-                .clone()
-        } else {
-            self.buffer[self.buffer.len() - (self.buffer_offset - self.offset)]
-                .1
-                .clone()
-        }
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Input> StreamOnce for Stream<Input>
@@ -110,32 +110,32 @@ where
     type Error = Input::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<Input::Token, StreamErrorFor<Self>> {
-        if self.offset >= self.buffer_offset {
-            let position = self.iter.position();
-            let token = self.iter.uncons()?;
-            self.buffer_offset += 1;
-            // We want the VecDeque to only keep the last .capacity() elements so we need to remove
-            // an element if it gets to large
-            if self.buffer.len() == self.buffer.capacity() {
-                self.buffer.pop_front();
-            }
-            self.buffer.push_back((token.clone(), position));
-            self.offset += 1;
-            Ok(token)
-        } else if self.offset < self.buffer_offset - self.buffer.len() {
-            // We have backtracked to far
-            Err(StreamError::message_static_message("Backtracked to far"))
-        } else {
-            let value = self.buffer[self.buffer.len() - (self.buffer_offset - self.offset)]
-                .0
-                .clone();
-            self.offset += 1;
-            Ok(value)
-        }
-    }
+    fn uncons(&mut self) -> Result<Input::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        self.iter.is_partial()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }

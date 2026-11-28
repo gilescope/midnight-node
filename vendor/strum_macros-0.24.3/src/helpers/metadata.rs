@@ -77,14 +77,14 @@ impl Parse for EnumMeta {
 }
 
 impl Spanned for EnumMeta {
-    fn span(&self) -> Span {
-        match self {
-            EnumMeta::SerializeAll { kw, .. } => kw.span(),
-            EnumMeta::AsciiCaseInsensitive(kw) => kw.span(),
-            EnumMeta::Crate { kw, .. } => kw.span(),
-            EnumMeta::UsePhf(use_phf) => use_phf.span(),
-        }
-    }
+    fn span(&self) -> Span { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub enum EnumDiscriminantsMeta {
@@ -128,14 +128,14 @@ impl Parse for EnumDiscriminantsMeta {
 }
 
 impl Spanned for EnumDiscriminantsMeta {
-    fn span(&self) -> Span {
-        match self {
-            EnumDiscriminantsMeta::Derive { kw, .. } => kw.span,
-            EnumDiscriminantsMeta::Name { kw, .. } => kw.span,
-            EnumDiscriminantsMeta::Vis { kw, .. } => kw.span,
-            EnumDiscriminantsMeta::Other { path, .. } => path.span(),
-        }
-    }
+    fn span(&self) -> Span { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub trait DeriveInputExt {
@@ -257,19 +257,19 @@ impl Parse for Prop {
 }
 
 impl Spanned for VariantMeta {
-    fn span(&self) -> Span {
-        match self {
-            VariantMeta::Message { kw, .. } => kw.span,
-            VariantMeta::DetailedMessage { kw, .. } => kw.span,
-            VariantMeta::Documentation { value } => value.span(),
-            VariantMeta::Serialize { kw, .. } => kw.span,
-            VariantMeta::ToString { kw, .. } => kw.span,
-            VariantMeta::Disabled(kw) => kw.span,
-            VariantMeta::Default(kw) => kw.span,
-            VariantMeta::AsciiCaseInsensitive { kw, .. } => kw.span,
-            VariantMeta::Props { kw, .. } => kw.span,
-        }
-    }
+    fn span(&self) -> Span { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait VariantExt {

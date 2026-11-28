@@ -85,11 +85,11 @@ pub struct ArrayVec<A: Array> {
 }
 
 impl<A: Array> Drop for ArrayVec<A> {
-    fn drop(&mut self) {
-        self.clear();
+    fn drop(&mut self) { unreachable!() 
 
-        // MaybeUninit inhibits array's drop
-    }
+
+
+}
 }
 
 macro_rules! panic_oob {
@@ -114,11 +114,11 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(array.capacity(), 16);
     /// ```
     #[cfg(not(feature="unstable-const-fn"))]
-    pub fn new() -> ArrayVec<A> {
-        unsafe {
-            ArrayVec { xs: MaybeUninit::uninitialized(), len: Index::ZERO }
-        }
-    }
+    pub fn new() -> ArrayVec<A> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature="unstable-const-fn")]
     pub const fn new() -> ArrayVec<A> {
@@ -183,9 +183,9 @@ impl<A: Array> ArrayVec<A> {
     /// array.pop();
     /// assert_eq!(array.remaining_capacity(), 1);
     /// ```
-    pub fn remaining_capacity(&self) -> usize {
-        self.capacity() - self.len()
-    }
+    pub fn remaining_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Push `element` to the end of the vector.
     ///
@@ -201,9 +201,9 @@ impl<A: Array> ArrayVec<A> {
     ///
     /// assert_eq!(&array[..], &[1, 2]);
     /// ```
-    pub fn push(&mut self, element: A::Item) {
-        self.try_push(element).unwrap()
-    }
+    pub fn push(&mut self, element: A::Item) { unreachable!() 
+
+}
 
     /// Push `element` to the end of the vector.
     ///
@@ -227,16 +227,16 @@ impl<A: Array> ArrayVec<A> {
     ///
     /// assert!(overflow.is_err());
     /// ```
-    pub fn try_push(&mut self, element: A::Item) -> Result<(), CapacityError<A::Item>> {
-        if self.len() < A::CAPACITY {
-            unsafe {
-                self.push_unchecked(element);
-            }
-            Ok(())
-        } else {
-            Err(CapacityError::new(element))
-        }
-    }
+    pub fn try_push(&mut self, element: A::Item) -> Result<(), CapacityError<A::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 
     /// Push `element` to the end of the vector without checking the capacity.
@@ -260,17 +260,17 @@ impl<A: Array> ArrayVec<A> {
     ///
     /// assert_eq!(&array[..], &[1, 2]);
     /// ```
-    pub unsafe fn push_unchecked(&mut self, element: A::Item) {
-        let len = self.len();
-        debug_assert!(len < A::CAPACITY);
-        ptr::write(self.get_unchecked_ptr(len), element);
-        self.set_len(len + 1);
-    }
+    pub unsafe fn push_unchecked(&mut self, element: A::Item) { unreachable!() 
+
+
+
+
+}
 
     /// Get pointer to where element at `index` would be
-    unsafe fn get_unchecked_ptr(&mut self, index: usize) -> *mut A::Item {
-        self.xs.ptr_mut().add(index)
-    }
+    unsafe fn get_unchecked_ptr(&mut self, index: usize) -> *mut A::Item { unreachable!() 
+
+}
 
     /// Insert `element` at position `index`.
     ///
@@ -292,9 +292,9 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(&array[..], &["y", "x"]);
     ///
     /// ```
-    pub fn insert(&mut self, index: usize, element: A::Item) {
-        self.try_insert(index, element).unwrap()
-    }
+    pub fn insert(&mut self, index: usize, element: A::Item) { unreachable!() 
+
+}
 
     /// Insert `element` at position `index`.
     ///
@@ -316,31 +316,31 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(&array[..], &["y", "x"]);
     ///
     /// ```
-    pub fn try_insert(&mut self, index: usize, element: A::Item) -> Result<(), CapacityError<A::Item>> {
-        if index > self.len() {
-            panic_oob!("try_insert", index, self.len())
-        }
-        if self.len() == self.capacity() {
-            return Err(CapacityError::new(element));
-        }
-        let len = self.len();
+    pub fn try_insert(&mut self, index: usize, element: A::Item) -> Result<(), CapacityError<A::Item>> { unreachable!() 
 
-        // follows is just like Vec<T>
-        unsafe { // infallible
-            // The spot to put the new value
-            {
-                let p: *mut _ = self.get_unchecked_ptr(index);
-                // Shift everything over to make space. (Duplicating the
-                // `index`th element into two consecutive places.)
-                ptr::copy(p, p.offset(1), len - index);
-                // Write it in, overwriting the first copy of the `index`th
-                // element.
-                ptr::write(p, element);
-            }
-            self.set_len(len + 1);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the last element in the vector and return it.
     ///
@@ -356,16 +356,16 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(array.pop(), Some(1));
     /// assert_eq!(array.pop(), None);
     /// ```
-    pub fn pop(&mut self) -> Option<A::Item> {
-        if self.len() == 0 {
-            return None;
-        }
-        unsafe {
-            let new_len = self.len() - 1;
-            self.set_len(new_len);
-            Some(ptr::read(self.get_unchecked_ptr(new_len)))
-        }
-    }
+    pub fn pop(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Remove the element at `index` and swap the last element into its place.
     ///
@@ -386,12 +386,12 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(array.swap_remove(1), 2);
     /// assert_eq!(&array[..], &[3]);
     /// ```
-    pub fn swap_remove(&mut self, index: usize) -> A::Item {
-        self.swap_pop(index)
-            .unwrap_or_else(|| {
-                panic_oob!("swap_remove", index, self.len())
-            })
-    }
+    pub fn swap_remove(&mut self, index: usize) -> A::Item { unreachable!() 
+
+
+
+
+}
 
     /// Remove the element at `index` and swap the last element into its place.
     ///
@@ -410,14 +410,14 @@ impl<A: Array> ArrayVec<A> {
     ///
     /// assert_eq!(array.swap_pop(10), None);
     /// ```
-    pub fn swap_pop(&mut self, index: usize) -> Option<A::Item> {
-        let len = self.len();
-        if index >= len {
-            return None;
-        }
-        self.swap(index, len - 1);
-        self.pop()
-    }
+    pub fn swap_pop(&mut self, index: usize) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Remove the element at `index` and shift down the following elements.
     ///
@@ -434,12 +434,12 @@ impl<A: Array> ArrayVec<A> {
     /// assert_eq!(removed_elt, 1);
     /// assert_eq!(&array[..], &[2, 3]);
     /// ```
-    pub fn remove(&mut self, index: usize) -> A::Item {
-        self.pop_at(index)
-            .unwrap_or_else(|| {
-                panic_oob!("remove", index, self.len())
-            })
-    }
+    pub fn remove(&mut self, index: usize) -> A::Item { unreachable!() 
+
+
+
+
+}
 
     /// Remove the element at `index` and shift down the following elements.
     ///
@@ -457,13 +457,13 @@ impl<A: Array> ArrayVec<A> {
     /// assert!(array.pop_at(2).is_none());
     /// assert!(array.pop_at(10).is_none());
     /// ```
-    pub fn pop_at(&mut self, index: usize) -> Option<A::Item> {
-        if index >= self.len() {
-            None
-        } else {
-            self.drain(index..index + 1).next()
-        }
-    }
+    pub fn pop_at(&mut self, index: usize) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+}
 
     /// Shortens the vector, keeping the first `len` elements and dropping
     /// the rest.
@@ -480,20 +480,20 @@ impl<A: Array> ArrayVec<A> {
     /// array.truncate(4);
     /// assert_eq!(&array[..], &[1, 2, 3]);
     /// ```
-    pub fn truncate(&mut self, new_len: usize) {
-        unsafe {
-            if new_len < self.len() {
-                let tail: *mut [_] = &mut self[new_len..];
-                self.len = Index::from(new_len);
-                ptr::drop_in_place(tail);
-            }
-        }
-    }
+    pub fn truncate(&mut self, new_len: usize) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Remove all elements in the vector.
-    pub fn clear(&mut self) {
-        self.truncate(0)
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -510,24 +510,24 @@ impl<A: Array> ArrayVec<A> {
     /// ```
     pub fn retain<F>(&mut self, mut f: F)
         where F: FnMut(&mut A::Item) -> bool
-    {
-        let len = self.len();
-        let mut del = 0;
-        {
-            let v = &mut **self;
+    { unreachable!() 
 
-            for i in 0..len {
-                if !f(&mut v[i]) {
-                    del += 1;
-                } else if del > 0 {
-                    v.swap(i - del, i);
-                }
-            }
-        }
-        if del > 0 {
-            self.drain(len - del..);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the vector’s length without dropping or moving out elements
     ///
@@ -536,10 +536,10 @@ impl<A: Array> ArrayVec<A> {
     ///
     /// This method uses *debug assertions* to check that `length` is
     /// not greater than the capacity.
-    pub unsafe fn set_len(&mut self, length: usize) {
-        debug_assert!(length <= self.capacity());
-        self.len = Index::from(length);
-    }
+    pub unsafe fn set_len(&mut self, length: usize) { unreachable!() 
+
+
+}
 
     /// Copy and appends all elements in a slice to the `ArrayVec`.
     ///
@@ -561,21 +561,21 @@ impl<A: Array> ArrayVec<A> {
     /// [`remaining_capacity`]: #method.remaining_capacity
     pub fn try_extend_from_slice(&mut self, other: &[A::Item]) -> Result<(), CapacityError>
         where A::Item: Copy,
-    {
-        if self.remaining_capacity() < other.len() {
-            return Err(CapacityError::new(()));
-        }
+    { unreachable!() 
 
-        let self_len = self.len();
-        let other_len = other.len();
 
-        unsafe {
-            let dst = self.xs.ptr_mut().add(self_len);
-            ptr::copy_nonoverlapping(other.as_ptr(), dst, other_len);
-            self.set_len(self_len + other_len);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a draining iterator that removes the specified range in the vector
     /// and yields the removed items from start to end. The element range is
@@ -597,114 +597,114 @@ impl<A: Array> ArrayVec<A> {
     /// ```
     pub fn drain<R>(&mut self, range: R) -> Drain<A>
         where R: RangeBounds<usize>
-    {
-        // Memory safety
-        //
-        // When the Drain is first created, it shortens the length of
-        // the source vector to make sure no uninitialized or moved-from elements
-        // are accessible at all if the Drain's destructor never gets to run.
-        //
-        // Drain will ptr::read out the values to remove.
-        // When finished, remaining tail of the vec is copied back to cover
-        // the hole, and the vector length is restored to the new length.
-        //
-        let len = self.len();
-        let start = match range.start_bound() {
-            Bound::Unbounded => 0,
-            Bound::Included(&i) => i,
-            Bound::Excluded(&i) => i.saturating_add(1),
-        };
-        let end = match range.end_bound() {
-            Bound::Excluded(&j) => j,
-            Bound::Included(&j) => j.saturating_add(1),
-            Bound::Unbounded => len,
-        };
-        self.drain_range(start, end)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn drain_range(&mut self, start: usize, end: usize) -> Drain<A>
-    {
-        let len = self.len();
+    { unreachable!() 
 
-        // bounds check happens here (before length is changed!)
-        let range_slice: *const _ = &self[start..end];
 
-        // Calling `set_len` creates a fresh and thus unique mutable references, making all
-        // older aliases we created invalid. So we cannot call that function.
-        self.len = Index::from(start);
 
-        unsafe {
-            Drain {
-                tail_start: end,
-                tail_len: len - end,
-                iter: (*range_slice).iter(),
-                vec: self as *mut _,
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the inner fixed size array, if it is full to its capacity.
     ///
     /// Return an `Ok` value with the array if length equals capacity,
     /// return an `Err` with self otherwise.
-    pub fn into_inner(self) -> Result<A, Self> {
-        if self.len() < self.capacity() {
-            Err(self)
-        } else {
-            unsafe {
-                let array = ptr::read(self.xs.ptr() as *const A);
-                mem::forget(self);
-                Ok(array)
-            }
-        }
-    }
+    pub fn into_inner(self) -> Result<A, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Dispose of `self` (same as drop)
     #[deprecated="Use std::mem::drop instead, if at all needed."]
-    pub fn dispose(mut self) {
-        self.clear();
-        mem::forget(self);
-    }
+    pub fn dispose(mut self) { unreachable!() 
+
+
+}
 
     /// Return a slice containing all elements of the vector.
-    pub fn as_slice(&self) -> &[A::Item] {
-        self
-    }
+    pub fn as_slice(&self) -> &[A::Item] { unreachable!() 
+
+}
 
     /// Return a mutable slice containing all elements of the vector.
-    pub fn as_mut_slice(&mut self) -> &mut [A::Item] {
-        self
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [A::Item] { unreachable!() 
+
+}
 
     /// Return a raw pointer to the vector's buffer.
-    pub fn as_ptr(&self) -> *const A::Item {
-        self.xs.ptr()
-    }
+    pub fn as_ptr(&self) -> *const A::Item { unreachable!() 
+
+}
 
     /// Return a raw mutable pointer to the vector's buffer.
-    pub fn as_mut_ptr(&mut self) -> *mut A::Item {
-        self.xs.ptr_mut()
-    }
+    pub fn as_mut_ptr(&mut self) -> *mut A::Item { unreachable!() 
+
+}
 }
 
 impl<A: Array> Deref for ArrayVec<A> {
     type Target = [A::Item];
     #[inline]
-    fn deref(&self) -> &[A::Item] {
-        unsafe {
-            slice::from_raw_parts(self.xs.ptr(), self.len())
-        }
-    }
+    fn deref(&self) -> &[A::Item] { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array> DerefMut for ArrayVec<A> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut [A::Item] {
-        let len = self.len();
-        unsafe {
-            slice::from_raw_parts_mut(self.xs.ptr_mut(), len)
-        }
-    }
+    fn deref_mut(&mut self) -> &mut [A::Item] { unreachable!() 
+
+
+
+
+}
 }
 
 /// Create an `ArrayVec` from an array.
@@ -717,9 +717,9 @@ impl<A: Array> DerefMut for ArrayVec<A> {
 /// assert_eq!(array.capacity(), 3);
 /// ```
 impl<A: Array> From<A> for ArrayVec<A> {
-    fn from(array: A) -> Self {
-        ArrayVec { xs: MaybeUninit::from(array), len: Index::from(A::CAPACITY) }
-    }
+    fn from(array: A) -> Self { unreachable!() 
+
+}
 }
 
 
@@ -740,15 +740,15 @@ impl<A: Array> std::convert::TryFrom<&[A::Item]> for ArrayVec<A>
 {
     type Error = CapacityError;
 
-    fn try_from(slice: &[A::Item]) -> Result<Self, Self::Error> {
-        if A::CAPACITY < slice.len() {
-            Err(CapacityError::new(()))
-        } else {
-            let mut array = Self::new();
-            array.extend(slice.iter().cloned());
-            Ok(array)
-        }
-    }
+    fn try_from(slice: &[A::Item]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 
@@ -800,9 +800,9 @@ impl<'a, A: Array> IntoIterator for &'a mut ArrayVec<A> {
 impl<A: Array> IntoIterator for ArrayVec<A> {
     type Item = A::Item;
     type IntoIter = IntoIter<A>;
-    fn into_iter(self) -> IntoIter<A> {
-        IntoIter { index: Index::from(0), v: self, }
-    }
+    fn into_iter(self) -> IntoIter<A> { unreachable!() 
+
+}
 }
 
 
@@ -815,77 +815,77 @@ pub struct IntoIter<A: Array> {
 impl<A: Array> Iterator for IntoIter<A> {
     type Item = A::Item;
 
-    fn next(&mut self) -> Option<A::Item> {
-        if self.index == self.v.len {
-            None
-        } else {
-            unsafe {
-                let index = self.index.to_usize();
-                self.index = Index::from(index + 1);
-                Some(ptr::read(self.v.get_unchecked_ptr(index)))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<A::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.v.len() - self.index.to_usize();
-        (len, Some(len))
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<A: Array> DoubleEndedIterator for IntoIter<A> {
-    fn next_back(&mut self) -> Option<A::Item> {
-        if self.index == self.v.len {
-            None
-        } else {
-            unsafe {
-                let new_len = self.v.len() - 1;
-                self.v.set_len(new_len);
-                Some(ptr::read(self.v.get_unchecked_ptr(new_len)))
-            }
-        }
-    }
+    fn next_back(&mut self) -> Option<A::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> ExactSizeIterator for IntoIter<A> { }
 
 impl<A: Array> Drop for IntoIter<A> {
-    fn drop(&mut self) {
-        // panic safety: Set length to 0 before dropping elements.
-        let index = self.index.to_usize();
-        let len = self.v.len();
-        unsafe {
-            self.v.set_len(0);
-            let elements = slice::from_raw_parts_mut(
-                self.v.get_unchecked_ptr(index),
-                len - index);
-            ptr::drop_in_place(elements);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Clone for IntoIter<A>
 where
     A::Item: Clone,
 {
-    fn clone(&self) -> IntoIter<A> {
-        self.v[self.index.to_usize()..]
-            .iter()
-            .cloned()
-            .collect::<ArrayVec<A>>()
-            .into_iter()
-    }
+    fn clone(&self) -> IntoIter<A> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Array> fmt::Debug for IntoIter<A>
 where
     A::Item: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_list()
-            .entries(&self.v[self.index.to_usize()..])
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A draining iterator for `ArrayVec`.
@@ -910,29 +910,29 @@ impl<'a, A: Array> Iterator for Drain<'a, A>
 {
     type Item = A::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|elt|
-            unsafe {
-                ptr::read(elt as *const _)
-            }
-        )
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, A: Array> DoubleEndedIterator for Drain<'a, A>
     where A::Item: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back().map(|elt|
-            unsafe {
-                ptr::read(elt as *const _)
-            }
-        )
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, A: Array> ExactSizeIterator for Drain<'a, A> where A::Item: 'a {}
@@ -940,25 +940,25 @@ impl<'a, A: Array> ExactSizeIterator for Drain<'a, A> where A::Item: 'a {}
 impl<'a, A: Array> Drop for Drain<'a, A> 
     where A::Item: 'a
 {
-    fn drop(&mut self) {
-        // len is currently 0 so panicking while dropping will not cause a double drop.
+    fn drop(&mut self) { unreachable!() 
 
-        // exhaust self first
-        while let Some(_) = self.next() { }
 
-        if self.tail_len > 0 {
-            unsafe {
-                let source_vec = &mut *self.vec;
-                // memmove back untouched tail, update to new length
-                let start = source_vec.len();
-                let tail = self.tail_start;
-                let src = source_vec.as_ptr().add(tail);
-                let dst = source_vec.as_mut_ptr().add(start);
-                ptr::copy(src, dst, self.tail_len);
-                source_vec.set_len(start + self.tail_len);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct ScopeExitGuard<T, Data, F>
@@ -972,9 +972,9 @@ struct ScopeExitGuard<T, Data, F>
 impl<T, Data, F> Drop for ScopeExitGuard<T, Data, F>
     where F: FnMut(&Data, &mut T)
 {
-    fn drop(&mut self) {
-        (self.f)(&self.data, &mut self.value)
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 
@@ -984,54 +984,54 @@ impl<T, Data, F> Drop for ScopeExitGuard<T, Data, F>
 /// Does not extract more items than there is space for. No error
 /// occurs if there are more iterator elements.
 impl<A: Array> Extend<A::Item> for ArrayVec<A> {
-    fn extend<T: IntoIterator<Item=A::Item>>(&mut self, iter: T) {
-        let take = self.capacity() - self.len();
-        unsafe {
-            let len = self.len();
-            let mut ptr = raw_ptr_add(self.as_mut_ptr(), len);
-            let end_ptr = raw_ptr_add(ptr, take);
-            // Keep the length in a separate variable, write it back on scope
-            // exit. To help the compiler with alias analysis and stuff.
-            // We update the length to handle panic in the iteration of the
-            // user's iterator, without dropping any elements on the floor.
-            let mut guard = ScopeExitGuard {
-                value: &mut self.len,
-                data: len,
-                f: move |&len, self_len| {
-                    **self_len = Index::from(len);
-                }
-            };
-            let mut iter = iter.into_iter();
-            loop {
-                if ptr == end_ptr { break; }
-                if let Some(elt) = iter.next() {
-                    raw_ptr_write(ptr, elt);
-                    ptr = raw_ptr_add(ptr, 1);
-                    guard.data += 1;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
+    fn extend<T: IntoIterator<Item=A::Item>>(&mut self, iter: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Rawptr add but uses arithmetic distance for ZST
-unsafe fn raw_ptr_add<T>(ptr: *mut T, offset: usize) -> *mut T {
-    if mem::size_of::<T>() == 0 {
-        // Special case for ZST
-        (ptr as usize).wrapping_add(offset) as _
-    } else {
-        ptr.add(offset)
-    }
+unsafe fn raw_ptr_add<T>(ptr: *mut T, offset: usize) -> *mut T { unreachable!() 
+
+
+
+
+
+
 }
 
-unsafe fn raw_ptr_write<T>(ptr: *mut T, value: T) {
-    if mem::size_of::<T>() == 0 {
-        /* nothing */
-    } else {
-        ptr::write(ptr, value)
-    }
+unsafe fn raw_ptr_write<T>(ptr: *mut T, value: T) { unreachable!() 
+
+
+
+
+
 }
 
 /// Create an `ArrayVec` from an iterator.
@@ -1039,59 +1039,59 @@ unsafe fn raw_ptr_write<T>(ptr: *mut T, value: T) {
 /// Does not extract more items than there is space for. No error
 /// occurs if there are more iterator elements.
 impl<A: Array> iter::FromIterator<A::Item> for ArrayVec<A> {
-    fn from_iter<T: IntoIterator<Item=A::Item>>(iter: T) -> Self {
-        let mut array = ArrayVec::new();
-        array.extend(iter);
-        array
-    }
+    fn from_iter<T: IntoIterator<Item=A::Item>>(iter: T) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<A: Array> Clone for ArrayVec<A>
     where A::Item: Clone
 {
-    fn clone(&self) -> Self {
-        self.iter().cloned().collect()
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, rhs: &Self) {
-        // recursive case for the common prefix
-        let prefix = cmp::min(self.len(), rhs.len());
-        self[..prefix].clone_from_slice(&rhs[..prefix]);
+}
 
-        if prefix < self.len() {
-            // rhs was shorter
-            for _ in 0..self.len() - prefix {
-                self.pop();
-            }
-        } else {
-            let rhs_elems = rhs[self.len()..].iter().cloned();
-            self.extend(rhs_elems);
-        }
-    }
+    fn clone_from(&mut self, rhs: &Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Array> Hash for ArrayVec<A>
     where A::Item: Hash
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        Hash::hash(&**self, state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq for ArrayVec<A>
     where A::Item: PartialEq
 {
-    fn eq(&self, other: &Self) -> bool {
-        **self == **other
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialEq<[A::Item]> for ArrayVec<A>
     where A::Item: PartialEq
 {
-    fn eq(&self, other: &[A::Item]) -> bool {
-        **self == *other
-    }
+    fn eq(&self, other: &[A::Item]) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> Eq for ArrayVec<A> where A::Item: Eq { }
@@ -1118,37 +1118,37 @@ impl<A: Array> fmt::Debug for ArrayVec<A> where A::Item: fmt::Debug {
 
 impl<A: Array> Default for ArrayVec<A> {
     /// Return an empty array
-    fn default() -> ArrayVec<A> {
-        ArrayVec::new()
-    }
+    fn default() -> ArrayVec<A> { unreachable!() 
+
+}
 }
 
 impl<A: Array> PartialOrd for ArrayVec<A> where A::Item: PartialOrd {
-    fn partial_cmp(&self, other: &ArrayVec<A>) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &ArrayVec<A>) -> Option<cmp::Ordering> { unreachable!() 
 
-    fn lt(&self, other: &Self) -> bool {
-        (**self).lt(other)
-    }
+}
 
-    fn le(&self, other: &Self) -> bool {
-        (**self).le(other)
-    }
+    fn lt(&self, other: &Self) -> bool { unreachable!() 
 
-    fn ge(&self, other: &Self) -> bool {
-        (**self).ge(other)
-    }
+}
 
-    fn gt(&self, other: &Self) -> bool {
-        (**self).gt(other)
-    }
+    fn le(&self, other: &Self) -> bool { unreachable!() 
+
+}
+
+    fn ge(&self, other: &Self) -> bool { unreachable!() 
+
+}
+
+    fn gt(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<A: Array> Ord for ArrayVec<A> where A::Item: Ord {
-    fn cmp(&self, other: &ArrayVec<A>) -> cmp::Ordering {
-        (**self).cmp(other)
-    }
+    fn cmp(&self, other: &ArrayVec<A>) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(feature="std")]
@@ -1156,12 +1156,12 @@ impl<A: Array> Ord for ArrayVec<A> where A::Item: Ord {
 ///
 /// Requires `features="std"`.
 impl<A: Array<Item=u8>> io::Write for ArrayVec<A> {
-    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-        let len = cmp::min(self.remaining_capacity(), data.len());
-        let _result = self.try_extend_from_slice(&data[..len]);
-        debug_assert!(_result.is_ok());
-        Ok(len)
-    }
+    fn write(&mut self, data: &[u8]) -> io::Result<usize> { unreachable!() 
+
+
+
+
+}
     fn flush(&mut self) -> io::Result<()> { Ok(()) }
 }
 
@@ -1170,9 +1170,9 @@ impl<A: Array<Item=u8>> io::Write for ArrayVec<A> {
 impl<T: Serialize, A: Array<Item=T>> Serialize for ArrayVec<A> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where S: Serializer
-    {
-        serializer.collect_seq(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature="serde")]
@@ -1180,34 +1180,34 @@ impl<T: Serialize, A: Array<Item=T>> Serialize for ArrayVec<A> {
 impl<'de, T: Deserialize<'de>, A: Array<Item=T>> Deserialize<'de> for ArrayVec<A> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where D: Deserializer<'de>
-    {
-        use serde::de::{Visitor, SeqAccess, Error};
-        use std::marker::PhantomData;
+    { unreachable!() 
 
-        struct ArrayVecVisitor<'de, T: Deserialize<'de>, A: Array<Item=T>>(PhantomData<(&'de (), T, A)>);
 
-        impl<'de, T: Deserialize<'de>, A: Array<Item=T>> Visitor<'de> for ArrayVecVisitor<'de, T, A> {
-            type Value = ArrayVec<A>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                write!(formatter, "an array with no more than {} items", A::CAPACITY)
-            }
 
-            fn visit_seq<SA>(self, mut seq: SA) -> Result<Self::Value, SA::Error>
-                where SA: SeqAccess<'de>,
-            {
-                let mut values = ArrayVec::<A>::new();
 
-                while let Some(value) = seq.next_element()? {
-                    if let Err(_) = values.try_push(value) {
-                        return Err(SA::Error::invalid_length(A::CAPACITY + 1, &self));
-                    }
-                }
 
-                Ok(values)
-            }
-        }
 
-        deserializer.deserialize_seq(ArrayVecVisitor::<T, A>(PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

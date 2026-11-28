@@ -73,42 +73,42 @@ pub trait WeightInfo {
 pub struct TestWeightInfo;
 
 impl WeightInfo for TestWeightInfo {
-	fn hrmp_accept_open_channel() -> Weight {
-		Weight::MAX
-	}
-	fn force_clean_hrmp(_: u32, _: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_process_hrmp_close(_: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_process_hrmp_open(_: u32) -> Weight {
-		Weight::MAX
-	}
-	fn hrmp_cancel_open_request(_: u32) -> Weight {
-		Weight::MAX
-	}
-	fn hrmp_close_channel() -> Weight {
-		Weight::MAX
-	}
-	fn hrmp_init_open_channel() -> Weight {
-		Weight::MAX
-	}
-	fn clean_open_channel_requests(_: u32) -> Weight {
-		Weight::MAX
-	}
-	fn force_open_hrmp_channel(_: u32) -> Weight {
-		Weight::MAX
-	}
-	fn establish_system_channel() -> Weight {
-		Weight::MAX
-	}
-	fn poke_channel_deposits() -> Weight {
-		Weight::MAX
-	}
-	fn establish_channel_with_system() -> Weight {
-		Weight::MAX
-	}
+	fn hrmp_accept_open_channel() -> Weight { unreachable!() 
+
+}
+	fn force_clean_hrmp(_: u32, _: u32) -> Weight { unreachable!() 
+
+}
+	fn force_process_hrmp_close(_: u32) -> Weight { unreachable!() 
+
+}
+	fn force_process_hrmp_open(_: u32) -> Weight { unreachable!() 
+
+}
+	fn hrmp_cancel_open_request(_: u32) -> Weight { unreachable!() 
+
+}
+	fn hrmp_close_channel() -> Weight { unreachable!() 
+
+}
+	fn hrmp_init_open_channel() -> Weight { unreachable!() 
+
+}
+	fn clean_open_channel_requests(_: u32) -> Weight { unreachable!() 
+
+}
+	fn force_open_hrmp_channel(_: u32) -> Weight { unreachable!() 
+
+}
+	fn establish_system_channel() -> Weight { unreachable!() 
+
+}
+	fn poke_channel_deposits() -> Weight { unreachable!() 
+
+}
+	fn establish_channel_with_system() -> Weight { unreachable!() 
+
+}
 }
 
 /// A description of a request to open an HRMP channel.
@@ -188,62 +188,62 @@ impl<BlockNumber> fmt::Debug for HrmpWatermarkAcceptanceErr<BlockNumber>
 where
 	BlockNumber: fmt::Debug,
 {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		use HrmpWatermarkAcceptanceErr::*;
-		match self {
-			AdvancementRule { new_watermark, last_watermark } => write!(
-				fmt,
-				"the HRMP watermark is not advanced relative to the last watermark ({:?} > {:?})",
-				new_watermark, last_watermark,
-			),
-			AheadRelayParent { new_watermark, relay_chain_parent_number } => write!(
-				fmt,
-				"the HRMP watermark is ahead the relay-parent ({:?} > {:?})",
-				new_watermark, relay_chain_parent_number
-			),
-			LandsOnBlockWithNoMessages { new_watermark } => write!(
-				fmt,
-				"the HRMP watermark ({:?}) doesn't land on a block with messages received",
-				new_watermark
-			),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for OutboundHrmpAcceptanceErr {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		use OutboundHrmpAcceptanceErr::*;
-		match self {
-			MoreMessagesThanPermitted { sent, permitted } => write!(
-				fmt,
-				"more HRMP messages than permitted by config ({} > {})",
-				sent, permitted,
-			),
-			NotSorted { idx } => {
-				write!(fmt, "the HRMP messages are not sorted (first unsorted is at index {})", idx,)
-			},
-			NoSuchChannel { idx, channel_id } => write!(
-				fmt,
-				"the HRMP message at index {} is sent to a non existent channel {:?}->{:?}",
-				idx, channel_id.sender, channel_id.recipient,
-			),
-			MaxMessageSizeExceeded { idx, msg_size, max_size } => write!(
-				fmt,
-				"the HRMP message at index {} exceeds the negotiated channel maximum message size ({} > {})",
-				idx, msg_size, max_size,
-			),
-			TotalSizeExceeded { idx, total_size, limit } => write!(
-				fmt,
-				"sending the HRMP message at index {} would exceed the negotiated channel total size  ({} > {})",
-				idx, total_size, limit,
-			),
-			CapacityExceeded { idx, count, limit } => write!(
-				fmt,
-				"sending the HRMP message at index {} would exceed the negotiated channel capacity  ({} > {})",
-				idx, count, limit,
-			),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[frame_support::pallet]
@@ -901,16 +901,16 @@ pub mod pallet {
 	}
 }
 
-fn initialize_storage<T: Config>(preopen_hrmp_channels: &[(ParaId, ParaId, u32, u32)]) {
-	let host_config = configuration::ActiveConfig::<T>::get();
-	for &(sender, recipient, max_capacity, max_message_size) in preopen_hrmp_channels {
-		if let Err(err) =
-			preopen_hrmp_channel::<T>(sender, recipient, max_capacity, max_message_size)
-		{
-			panic!("failed to initialize the genesis storage: {:?}", err);
-		}
-	}
-	Pallet::<T>::process_hrmp_open_channel_requests(&host_config);
+fn initialize_storage<T: Config>(preopen_hrmp_channels: &[(ParaId, ParaId, u32, u32)]) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 fn preopen_hrmp_channel<T: Config>(
@@ -918,18 +918,18 @@ fn preopen_hrmp_channel<T: Config>(
 	recipient: ParaId,
 	max_capacity: u32,
 	max_message_size: u32,
-) -> DispatchResult {
-	Pallet::<T>::init_open_channel(sender, recipient, max_capacity, max_message_size)?;
-	Pallet::<T>::accept_open_channel(recipient, sender)?;
-	Ok(())
+) -> DispatchResult { unreachable!() 
+
+
+
 }
 
 /// Routines and getters related to HRMP.
 impl<T: Config> Pallet<T> {
 	/// Block initialization logic, called by initializer.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Block finalization logic, called by initializer.
 	pub(crate) fn initializer_finalize() {}
@@ -938,41 +938,41 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn initializer_on_new_session(
 		notification: &initializer::SessionChangeNotification<BlockNumberFor<T>>,
 		outgoing_paras: &[ParaId],
-	) -> Weight {
-		let w1 = Self::perform_outgoing_para_cleanup(&notification.prev_config, outgoing_paras);
-		Self::process_hrmp_open_channel_requests(&notification.prev_config);
-		Self::process_hrmp_close_channel_requests();
-		w1.saturating_add(<T as Config>::WeightInfo::force_process_hrmp_open(
-			outgoing_paras.len() as u32
-		))
-		.saturating_add(<T as Config>::WeightInfo::force_process_hrmp_close(
-			outgoing_paras.len() as u32,
-		))
-	}
+	) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Iterate over all paras that were noted for offboarding and remove all the data
 	/// associated with them.
 	fn perform_outgoing_para_cleanup(
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		outgoing: &[ParaId],
-	) -> Weight {
-		let mut w = Self::clean_open_channel_requests(config, outgoing);
-		for outgoing_para in outgoing {
-			Self::clean_hrmp_after_outgoing(outgoing_para);
+	) -> Weight { unreachable!() 
 
-			// we need a few extra bits of data to weigh this -- all of this is read internally
-			// anyways, so no overhead.
-			let ingress_count =
-				HrmpIngressChannelsIndex::<T>::decode_len(outgoing_para).unwrap_or_default() as u32;
-			let egress_count =
-				HrmpEgressChannelsIndex::<T>::decode_len(outgoing_para).unwrap_or_default() as u32;
-			w = w.saturating_add(<T as Config>::WeightInfo::force_clean_hrmp(
-				ingress_count,
-				egress_count,
-			));
-		}
-		w
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Go over the HRMP open channel requests and remove all in which offboarding paras participate.
 	//
@@ -980,154 +980,154 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn clean_open_channel_requests(
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		outgoing: &[ParaId],
-	) -> Weight {
-		// First collect all the channel ids of the open requests in which there is at least one
-		// party presents in the outgoing list.
-		//
-		// Both the open channel request list and outgoing list are expected to be small enough.
-		// In the most common case there will be only single outgoing para.
-		let open_channel_reqs = HrmpOpenChannelRequestsList::<T>::get();
-		let (go, stay): (Vec<HrmpChannelId>, Vec<HrmpChannelId>) = open_channel_reqs
-			.into_iter()
-			.partition(|req_id| outgoing.iter().any(|id| req_id.is_participant(*id)));
-		HrmpOpenChannelRequestsList::<T>::put(stay);
+	) -> Weight { unreachable!() 
 
-		// Then iterate over all open requests to be removed, pull them out of the set and perform
-		// the refunds if applicable.
-		for req_id in go {
-			let req_data = match HrmpOpenChannelRequests::<T>::take(&req_id) {
-				Some(req_data) => req_data,
-				None => {
-					// Can't normally happen but no need to panic.
-					continue;
-				},
-			};
 
-			// Return the deposit of the sender, but only if it is not the para being offboarded.
-			if !outgoing.contains(&req_id.sender) {
-				T::Currency::unreserve(
-					&req_id.sender.into_account_truncating(),
-					req_data.sender_deposit.unique_saturated_into(),
-				);
-			}
 
-			// If the request was confirmed, then it means it was confirmed in the finished session.
-			// Therefore, the config's hrmp_recipient_deposit represents the actual value of the
-			// deposit.
-			//
-			// We still want to refund the deposit only if the para is not being offboarded.
-			if req_data.confirmed {
-				if !outgoing.contains(&req_id.recipient) {
-					T::Currency::unreserve(
-						&req_id.recipient.into_account_truncating(),
-						config.hrmp_recipient_deposit.unique_saturated_into(),
-					);
-				}
-				Self::decrease_accepted_channel_request_count(req_id.recipient);
-			}
-		}
 
-		<T as Config>::WeightInfo::clean_open_channel_requests(outgoing.len() as u32)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove all storage entries associated with the given para.
-	fn clean_hrmp_after_outgoing(outgoing_para: &ParaId) {
-		HrmpOpenChannelRequestCount::<T>::remove(outgoing_para);
-		HrmpAcceptedChannelRequestCount::<T>::remove(outgoing_para);
+	fn clean_hrmp_after_outgoing(outgoing_para: &ParaId) { unreachable!() 
 
-		let ingress = HrmpIngressChannelsIndex::<T>::take(outgoing_para)
-			.into_iter()
-			.map(|sender| HrmpChannelId { sender, recipient: *outgoing_para });
-		let egress = HrmpEgressChannelsIndex::<T>::take(outgoing_para)
-			.into_iter()
-			.map(|recipient| HrmpChannelId { sender: *outgoing_para, recipient });
-		let mut to_close = ingress.chain(egress).collect::<Vec<_>>();
-		to_close.sort();
-		to_close.dedup();
 
-		for channel in to_close {
-			Self::close_hrmp_channel(&channel);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Iterate over all open channel requests and:
 	///
 	/// - prune the stale requests
 	/// - enact the confirmed requests
-	fn process_hrmp_open_channel_requests(config: &HostConfiguration<BlockNumberFor<T>>) {
-		let mut open_req_channels = HrmpOpenChannelRequestsList::<T>::get();
-		if open_req_channels.is_empty() {
-			return;
-		}
+	fn process_hrmp_open_channel_requests(config: &HostConfiguration<BlockNumberFor<T>>) { unreachable!() 
 
-		// iterate the vector starting from the end making our way to the beginning. This way we
-		// can leverage `swap_remove` to efficiently remove an item during iteration.
-		let mut idx = open_req_channels.len();
-		loop {
-			// bail if we've iterated over all items.
-			if idx == 0 {
-				break;
-			}
 
-			idx -= 1;
-			let channel_id = open_req_channels[idx].clone();
-			let request = HrmpOpenChannelRequests::<T>::get(&channel_id).expect(
-				"can't be `None` due to the invariant that the list contains the same items as the set; qed",
-			);
 
-			let system_channel = channel_id.sender.is_system() || channel_id.recipient.is_system();
-			let sender_deposit = request.sender_deposit;
-			let recipient_deposit = if system_channel { 0 } else { config.hrmp_recipient_deposit };
 
-			if request.confirmed {
-				if paras::Pallet::<T>::is_valid_para(channel_id.sender) &&
-					paras::Pallet::<T>::is_valid_para(channel_id.recipient)
-				{
-					HrmpChannels::<T>::insert(
-						&channel_id,
-						HrmpChannel {
-							sender_deposit,
-							recipient_deposit,
-							max_capacity: request.max_capacity,
-							max_total_size: request.max_total_size,
-							max_message_size: request.max_message_size,
-							msg_count: 0,
-							total_size: 0,
-							mqc_head: None,
-						},
-					);
 
-					HrmpIngressChannelsIndex::<T>::mutate(&channel_id.recipient, |v| {
-						if let Err(i) = v.binary_search(&channel_id.sender) {
-							v.insert(i, channel_id.sender);
-						}
-					});
-					HrmpEgressChannelsIndex::<T>::mutate(&channel_id.sender, |v| {
-						if let Err(i) = v.binary_search(&channel_id.recipient) {
-							v.insert(i, channel_id.recipient);
-						}
-					});
-				}
 
-				Self::decrease_open_channel_request_count(channel_id.sender);
-				Self::decrease_accepted_channel_request_count(channel_id.recipient);
 
-				let _ = open_req_channels.swap_remove(idx);
-				HrmpOpenChannelRequests::<T>::remove(&channel_id);
-			}
-		}
 
-		HrmpOpenChannelRequestsList::<T>::put(open_req_channels);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Iterate over all close channel requests unconditionally closing the channels.
-	fn process_hrmp_close_channel_requests() {
-		let close_reqs = HrmpCloseChannelRequestsList::<T>::take();
-		for condemned_ch_id in close_reqs {
-			HrmpCloseChannelRequests::<T>::remove(&condemned_ch_id);
-			Self::close_hrmp_channel(&condemned_ch_id);
-		}
-	}
+	fn process_hrmp_close_channel_requests() { unreachable!() 
+
+
+
+
+
+}
 
 	/// Close and remove the designated HRMP channel.
 	///
@@ -1135,303 +1135,303 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This function is idempotent, meaning that after the first application it should have no
 	/// effect (i.e. it won't return the deposits twice).
-	fn close_hrmp_channel(channel_id: &HrmpChannelId) {
-		if let Some(HrmpChannel { sender_deposit, recipient_deposit, .. }) =
-			HrmpChannels::<T>::take(channel_id)
-		{
-			T::Currency::unreserve(
-				&channel_id.sender.into_account_truncating(),
-				sender_deposit.unique_saturated_into(),
-			);
-			T::Currency::unreserve(
-				&channel_id.recipient.into_account_truncating(),
-				recipient_deposit.unique_saturated_into(),
-			);
-		}
+	fn close_hrmp_channel(channel_id: &HrmpChannelId) { unreachable!() 
 
-		HrmpChannelContents::<T>::remove(channel_id);
 
-		HrmpEgressChannelsIndex::<T>::mutate(&channel_id.sender, |v| {
-			if let Ok(i) = v.binary_search(&channel_id.recipient) {
-				v.remove(i);
-			}
-		});
-		HrmpIngressChannelsIndex::<T>::mutate(&channel_id.recipient, |v| {
-			if let Ok(i) = v.binary_search(&channel_id.sender) {
-				v.remove(i);
-			}
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Check that the candidate of the given recipient controls the HRMP watermark properly.
 	pub(crate) fn check_hrmp_watermark(
 		recipient: ParaId,
 		relay_chain_parent_number: BlockNumberFor<T>,
 		new_hrmp_watermark: BlockNumberFor<T>,
-	) -> Result<(), HrmpWatermarkAcceptanceErr<BlockNumberFor<T>>> {
-		// First, check where the watermark CANNOT legally land.
-		//
-		// (a) For ensuring that messages are eventually processed, we require each parablock's
-		//     watermark to be greater than the last one. The exception to this is if the previous
-		//     watermark was already equal to the current relay-parent number.
-		//
-		// (b) However, a parachain cannot read into "the future", therefore the watermark should
-		//     not be greater than the relay-chain context block which the parablock refers to.
-		if new_hrmp_watermark == relay_chain_parent_number {
-			return Ok(());
-		}
+	) -> Result<(), HrmpWatermarkAcceptanceErr<BlockNumberFor<T>>> { unreachable!() 
 
-		if new_hrmp_watermark > relay_chain_parent_number {
-			return Err(HrmpWatermarkAcceptanceErr::AheadRelayParent {
-				new_watermark: new_hrmp_watermark,
-				relay_chain_parent_number,
-			});
-		}
 
-		if let Some(last_watermark) = HrmpWatermarks::<T>::get(&recipient) {
-			if new_hrmp_watermark < last_watermark {
-				return Err(HrmpWatermarkAcceptanceErr::AdvancementRule {
-					new_watermark: new_hrmp_watermark,
-					last_watermark,
-				});
-			}
 
-			if new_hrmp_watermark == last_watermark {
-				return Ok(());
-			}
-		}
 
-		// Second, check where the watermark CAN land. It's one of the following:
-		//
-		// (a) The relay parent block number (checked above).
-		// (b) A relay-chain block in which this para received at least one message (checked here)
-		let digest = HrmpChannelDigests::<T>::get(&recipient);
-		if !digest
-			.binary_search_by_key(&new_hrmp_watermark, |(block_no, _)| *block_no)
-			.is_ok()
-		{
-			return Err(HrmpWatermarkAcceptanceErr::LandsOnBlockWithNoMessages {
-				new_watermark: new_hrmp_watermark,
-			});
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns HRMP watermarks of previously sent messages to a given para.
-	pub(crate) fn valid_watermarks(recipient: ParaId) -> Vec<BlockNumberFor<T>> {
-		let mut valid_watermarks: Vec<_> = HrmpChannelDigests::<T>::get(&recipient)
-			.into_iter()
-			.map(|(block_no, _)| block_no)
-			.collect();
+	pub(crate) fn valid_watermarks(recipient: ParaId) -> Vec<BlockNumberFor<T>> { unreachable!() 
 
-		// The current watermark will remain valid until updated.
-		if let Some(last_watermark) = HrmpWatermarks::<T>::get(&recipient) {
-			if valid_watermarks.first().map_or(false, |w| w > &last_watermark) {
-				valid_watermarks.insert(0, last_watermark);
-			}
-		}
 
-		valid_watermarks
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub(crate) fn check_outbound_hrmp(
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		sender: ParaId,
 		out_hrmp_msgs: &[OutboundHrmpMessage<ParaId>],
-	) -> Result<(), OutboundHrmpAcceptanceErr> {
-		if out_hrmp_msgs.len() as u32 > config.hrmp_max_message_num_per_candidate {
-			return Err(OutboundHrmpAcceptanceErr::MoreMessagesThanPermitted {
-				sent: out_hrmp_msgs.len() as u32,
-				permitted: config.hrmp_max_message_num_per_candidate,
-			});
-		}
+	) -> Result<(), OutboundHrmpAcceptanceErr> { unreachable!() 
 
-		let mut last_recipient = None::<ParaId>;
 
-		for (idx, out_msg) in
-			out_hrmp_msgs.iter().enumerate().map(|(idx, out_msg)| (idx as u32, out_msg))
-		{
-			match last_recipient {
-				// the messages must be sorted in ascending order and there must be no two messages
-				// sent to the same recipient. Thus we can check that every recipient is strictly
-				// greater than the previous one.
-				Some(last_recipient) if out_msg.recipient <= last_recipient => {
-					return Err(OutboundHrmpAcceptanceErr::NotSorted { idx })
-				},
-				_ => last_recipient = Some(out_msg.recipient),
-			}
 
-			let channel_id = HrmpChannelId { sender, recipient: out_msg.recipient };
 
-			let channel = match HrmpChannels::<T>::get(&channel_id) {
-				Some(channel) => channel,
-				None => return Err(OutboundHrmpAcceptanceErr::NoSuchChannel { channel_id, idx }),
-			};
 
-			let msg_size = out_msg.data.len() as u32;
-			if msg_size > channel.max_message_size {
-				return Err(OutboundHrmpAcceptanceErr::MaxMessageSizeExceeded {
-					idx,
-					msg_size,
-					max_size: channel.max_message_size,
-				});
-			}
 
-			let new_total_size = channel.total_size + out_msg.data.len() as u32;
-			if new_total_size > channel.max_total_size {
-				return Err(OutboundHrmpAcceptanceErr::TotalSizeExceeded {
-					idx,
-					total_size: new_total_size,
-					limit: channel.max_total_size,
-				});
-			}
 
-			let new_msg_count = channel.msg_count + 1;
-			if new_msg_count > channel.max_capacity {
-				return Err(OutboundHrmpAcceptanceErr::CapacityExceeded {
-					idx,
-					count: new_msg_count,
-					limit: channel.max_capacity,
-				});
-			}
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns remaining outbound channels capacity in messages and in bytes per recipient para.
-	pub(crate) fn outbound_remaining_capacity(sender: ParaId) -> Vec<(ParaId, (u32, u32))> {
-		let recipients = HrmpEgressChannelsIndex::<T>::get(&sender);
-		let mut remaining = Vec::with_capacity(recipients.len());
+	pub(crate) fn outbound_remaining_capacity(sender: ParaId) -> Vec<(ParaId, (u32, u32))> { unreachable!() 
 
-		for recipient in recipients {
-			let Some(channel) = HrmpChannels::<T>::get(&HrmpChannelId { sender, recipient }) else {
-				continue;
-			};
-			remaining.push((
-				recipient,
-				(
-					channel.max_capacity - channel.msg_count,
-					channel.max_total_size - channel.total_size,
-				),
-			));
-		}
 
-		remaining
-	}
 
-	pub(crate) fn prune_hrmp(recipient: ParaId, new_hrmp_watermark: BlockNumberFor<T>) {
-		// sift through the incoming messages digest to collect the paras that sent at least one
-		// message to this parachain between the old and new watermarks.
-		let senders = HrmpChannelDigests::<T>::mutate(&recipient, |digest| {
-			let mut senders = BTreeSet::new();
-			let mut leftover = Vec::with_capacity(digest.len());
-			for (block_no, paras_sent_msg) in mem::replace(digest, Vec::new()) {
-				if block_no <= new_hrmp_watermark {
-					senders.extend(paras_sent_msg);
-				} else {
-					leftover.push((block_no, paras_sent_msg));
-				}
-			}
-			*digest = leftover;
-			senders
-		});
 
-		// having all senders we can trivially find out the channels which we need to prune.
-		let channels_to_prune =
-			senders.into_iter().map(|sender| HrmpChannelId { sender, recipient });
-		for channel_id in channels_to_prune {
-			// prune each channel up to the new watermark keeping track how many messages we removed
-			// and what is the total byte size of them.
-			let (mut pruned_cnt, mut pruned_size) = (0, 0);
 
-			let contents = HrmpChannelContents::<T>::get(&channel_id);
-			let mut leftover = Vec::with_capacity(contents.len());
-			for msg in contents {
-				if msg.sent_at <= new_hrmp_watermark {
-					pruned_cnt += 1;
-					pruned_size += msg.data.len();
-				} else {
-					leftover.push(msg);
-				}
-			}
-			if !leftover.is_empty() {
-				HrmpChannelContents::<T>::insert(&channel_id, leftover);
-			} else {
-				HrmpChannelContents::<T>::remove(&channel_id);
-			}
 
-			// update the channel metadata.
-			HrmpChannels::<T>::mutate(&channel_id, |channel| {
-				if let Some(ref mut channel) = channel {
-					channel.msg_count -= pruned_cnt as u32;
-					channel.total_size -= pruned_size as u32;
-				}
-			});
-		}
 
-		HrmpWatermarks::<T>::insert(&recipient, new_hrmp_watermark);
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub(crate) fn prune_hrmp(recipient: ParaId, new_hrmp_watermark: BlockNumberFor<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process the outbound HRMP messages by putting them into the appropriate recipient queues.
-	pub(crate) fn queue_outbound_hrmp(sender: ParaId, out_hrmp_msgs: HorizontalMessages) {
-		let now = frame_system::Pallet::<T>::block_number();
+	pub(crate) fn queue_outbound_hrmp(sender: ParaId, out_hrmp_msgs: HorizontalMessages) { unreachable!() 
 
-		for out_msg in out_hrmp_msgs {
-			let channel_id = HrmpChannelId { sender, recipient: out_msg.recipient };
 
-			let mut channel = match HrmpChannels::<T>::get(&channel_id) {
-				Some(channel) => channel,
-				None => {
-					// apparently, that since acceptance of this candidate the recipient was
-					// offboarded and the channel no longer exists.
-					continue;
-				},
-			};
 
-			let inbound = InboundHrmpMessage { sent_at: now, data: out_msg.data };
 
-			// book keeping
-			channel.msg_count += 1;
-			channel.total_size += inbound.data.len() as u32;
 
-			// compute the new MQC head of the channel
-			let prev_head = channel.mqc_head.unwrap_or(Default::default());
-			let new_head = BlakeTwo256::hash_of(&(
-				prev_head,
-				inbound.sent_at,
-				T::Hashing::hash_of(&inbound.data),
-			));
-			channel.mqc_head = Some(new_head);
 
-			HrmpChannels::<T>::insert(&channel_id, channel);
-			HrmpChannelContents::<T>::append(&channel_id, inbound);
 
-			// The digests are sorted in ascending by block number order. There are only two
-			// possible scenarios here ("the current" is the block of candidate's inclusion):
-			//
-			// (a) It's the first time anybody sends a message to this recipient within this block.
-			//     In this case, the digest vector would be empty or the block number of the latest
-			//     entry is smaller than the current.
-			//
-			// (b) Somebody has already sent a message within the current block. That means that
-			//     the block number of the latest entry is equal to the current.
-			//
-			// Note that having the latest entry greater than the current block number is a logical
-			// error.
-			let mut recipient_digest = HrmpChannelDigests::<T>::get(&channel_id.recipient);
-			if let Some(cur_block_digest) = recipient_digest
-				.last_mut()
-				.filter(|(block_no, _)| *block_no == now)
-				.map(|(_, ref mut d)| d)
-			{
-				cur_block_digest.push(sender);
-			} else {
-				recipient_digest.push((now, vec![sender]));
-			}
-			HrmpChannelDigests::<T>::insert(&channel_id.recipient, recipient_digest);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Initiate opening a channel from a parachain to a given recipient with given channel
 	/// parameters. If neither chain is part of the system, then a deposit from the `Configuration`
@@ -1445,205 +1445,205 @@ impl<T: Config> Pallet<T> {
 		recipient: ParaId,
 		proposed_max_capacity: u32,
 		proposed_max_message_size: u32,
-	) -> DispatchResult {
-		ensure!(origin != recipient, Error::<T>::OpenHrmpChannelToSelf);
-		ensure!(
-			paras::Pallet::<T>::is_valid_para(recipient),
-			Error::<T>::OpenHrmpChannelInvalidRecipient,
-		);
+	) -> DispatchResult { unreachable!() 
 
-		let config = configuration::ActiveConfig::<T>::get();
-		ensure!(proposed_max_capacity > 0, Error::<T>::OpenHrmpChannelZeroCapacity);
-		ensure!(
-			proposed_max_capacity <= config.hrmp_channel_max_capacity,
-			Error::<T>::OpenHrmpChannelCapacityExceedsLimit,
-		);
-		ensure!(proposed_max_message_size > 0, Error::<T>::OpenHrmpChannelZeroMessageSize);
-		ensure!(
-			proposed_max_message_size <= config.hrmp_channel_max_message_size,
-			Error::<T>::OpenHrmpChannelMessageSizeExceedsLimit,
-		);
 
-		let channel_id = HrmpChannelId { sender: origin, recipient };
-		ensure!(
-			HrmpOpenChannelRequests::<T>::get(&channel_id).is_none(),
-			Error::<T>::OpenHrmpChannelAlreadyRequested,
-		);
-		ensure!(
-			HrmpChannels::<T>::get(&channel_id).is_none(),
-			Error::<T>::OpenHrmpChannelAlreadyExists,
-		);
 
-		let egress_cnt = HrmpEgressChannelsIndex::<T>::decode_len(&origin).unwrap_or(0) as u32;
-		let open_req_cnt = HrmpOpenChannelRequestCount::<T>::get(&origin);
-		let channel_num_limit = config.hrmp_max_parachain_outbound_channels;
-		ensure!(
-			egress_cnt + open_req_cnt < channel_num_limit,
-			Error::<T>::OpenHrmpChannelLimitExceeded,
-		);
 
-		// Do not require deposits for channels with or amongst the system.
-		let is_system = origin.is_system() || recipient.is_system();
-		let deposit = if is_system { 0 } else { config.hrmp_sender_deposit };
-		if !deposit.is_zero() {
-			T::Currency::reserve(
-				&origin.into_account_truncating(),
-				deposit.unique_saturated_into(),
-			)?;
-		}
 
-		// mutating storage directly now -- shall not bail henceforth.
 
-		HrmpOpenChannelRequestCount::<T>::insert(&origin, open_req_cnt + 1);
-		HrmpOpenChannelRequests::<T>::insert(
-			&channel_id,
-			HrmpOpenChannelRequest {
-				confirmed: false,
-				_age: 0,
-				sender_deposit: deposit,
-				max_capacity: proposed_max_capacity,
-				max_message_size: proposed_max_message_size,
-				max_total_size: config.hrmp_channel_max_total_size,
-			},
-		);
-		HrmpOpenChannelRequestsList::<T>::append(channel_id);
 
-		Self::send_to_para(
-			"init_open_channel",
-			&config,
-			recipient,
-			Self::wrap_notification(|| {
-				use xcm::opaque::latest::{prelude::*, Xcm};
-				Xcm(vec![HrmpNewChannelOpenRequest {
-					sender: origin.into(),
-					max_capacity: proposed_max_capacity,
-					max_message_size: proposed_max_message_size,
-				}])
-			}),
-		);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Accept a pending open channel request from the given sender.
 	///
 	/// Basically the same as [`hrmp_accept_open_channel`](Pallet::hrmp_accept_open_channel) but
 	/// intended for calling directly from other pallets rather than dispatched.
-	pub fn accept_open_channel(origin: ParaId, sender: ParaId) -> DispatchResult {
-		let channel_id = HrmpChannelId { sender, recipient: origin };
-		let mut channel_req = HrmpOpenChannelRequests::<T>::get(&channel_id)
-			.ok_or(Error::<T>::AcceptHrmpChannelDoesntExist)?;
-		ensure!(!channel_req.confirmed, Error::<T>::AcceptHrmpChannelAlreadyConfirmed);
+	pub fn accept_open_channel(origin: ParaId, sender: ParaId) -> DispatchResult { unreachable!() 
 
-		// check if by accepting this open channel request, this parachain would exceed the
-		// number of inbound channels.
-		let config = configuration::ActiveConfig::<T>::get();
-		let channel_num_limit = config.hrmp_max_parachain_inbound_channels;
-		let ingress_cnt = HrmpIngressChannelsIndex::<T>::decode_len(&origin).unwrap_or(0) as u32;
-		let accepted_cnt = HrmpAcceptedChannelRequestCount::<T>::get(&origin);
-		ensure!(
-			ingress_cnt + accepted_cnt < channel_num_limit,
-			Error::<T>::AcceptHrmpChannelLimitExceeded,
-		);
 
-		// Do not require deposits for channels with or amongst the system.
-		let is_system = origin.is_system() || sender.is_system();
-		let deposit = if is_system { 0 } else { config.hrmp_recipient_deposit };
-		if !deposit.is_zero() {
-			T::Currency::reserve(
-				&origin.into_account_truncating(),
-				deposit.unique_saturated_into(),
-			)?;
-		}
 
-		// persist the updated open channel request and then increment the number of accepted
-		// channels.
-		channel_req.confirmed = true;
-		HrmpOpenChannelRequests::<T>::insert(&channel_id, channel_req);
-		HrmpAcceptedChannelRequestCount::<T>::insert(&origin, accepted_cnt + 1);
 
-		Self::send_to_para(
-			"accept_open_channel",
-			&config,
-			sender,
-			Self::wrap_notification(|| {
-				use xcm::opaque::latest::{prelude::*, Xcm};
-				Xcm(vec![HrmpChannelAccepted { recipient: origin.into() }])
-			}),
-		);
 
-		Ok(())
-	}
 
-	fn cancel_open_request(origin: ParaId, channel_id: HrmpChannelId) -> DispatchResult {
-		// check if the origin is allowed to close the channel.
-		ensure!(channel_id.is_participant(origin), Error::<T>::CancelHrmpOpenChannelUnauthorized);
 
-		let open_channel_req = HrmpOpenChannelRequests::<T>::get(&channel_id)
-			.ok_or(Error::<T>::OpenHrmpChannelDoesntExist)?;
-		ensure!(!open_channel_req.confirmed, Error::<T>::OpenHrmpChannelAlreadyConfirmed);
 
-		// Remove the request by the channel id and sync the accompanying list with the set.
-		HrmpOpenChannelRequests::<T>::remove(&channel_id);
-		HrmpOpenChannelRequestsList::<T>::mutate(|open_req_channels| {
-			if let Some(pos) = open_req_channels.iter().position(|x| x == &channel_id) {
-				open_req_channels.swap_remove(pos);
-			}
-		});
 
-		Self::decrease_open_channel_request_count(channel_id.sender);
-		// Don't decrease `HrmpAcceptedChannelRequestCount` because we don't consider confirmed
-		// requests here.
 
-		// Unreserve the sender's deposit. The recipient could not have left their deposit because
-		// we ensured that the request is not confirmed.
-		T::Currency::unreserve(
-			&channel_id.sender.into_account_truncating(),
-			open_channel_req.sender_deposit.unique_saturated_into(),
-		);
 
-		Ok(())
-	}
 
-	fn close_channel(origin: ParaId, channel_id: HrmpChannelId) -> Result<(), Error<T>> {
-		// check if the origin is allowed to close the channel.
-		ensure!(channel_id.is_participant(origin), Error::<T>::CloseHrmpChannelUnauthorized);
 
-		// check if the channel requested to close does exist.
-		ensure!(
-			HrmpChannels::<T>::get(&channel_id).is_some(),
-			Error::<T>::CloseHrmpChannelDoesntExist,
-		);
 
-		// check that there is no outstanding close request for this channel
-		ensure!(
-			HrmpCloseChannelRequests::<T>::get(&channel_id).is_none(),
-			Error::<T>::CloseHrmpChannelAlreadyUnderway,
-		);
 
-		HrmpCloseChannelRequests::<T>::insert(&channel_id, ());
-		HrmpCloseChannelRequestsList::<T>::append(channel_id.clone());
 
-		let config = configuration::ActiveConfig::<T>::get();
-		let opposite_party =
-			if origin == channel_id.sender { channel_id.recipient } else { channel_id.sender };
 
-		Self::send_to_para(
-			"close_channel",
-			&config,
-			opposite_party,
-			Self::wrap_notification(|| {
-				use xcm::opaque::latest::{prelude::*, Xcm};
-				Xcm(vec![HrmpChannelClosing {
-					initiator: origin.into(),
-					sender: channel_id.sender.into(),
-					recipient: channel_id.recipient.into(),
-				}])
-			}),
-		);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn cancel_open_request(origin: ParaId, channel_id: HrmpChannelId) -> DispatchResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn close_channel(origin: ParaId, channel_id: HrmpChannelId) -> Result<(), Error<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the list of MQC heads for the inbound channels of the given recipient para paired
 	/// with the sender para ids. This vector is sorted ascending by the para id and doesn't contain
@@ -1669,42 +1669,42 @@ impl<T: Config> Pallet<T> {
 	/// messages in them are also included.
 	pub(crate) fn inbound_hrmp_channels_contents(
 		recipient: ParaId,
-	) -> BTreeMap<ParaId, Vec<InboundHrmpMessage<BlockNumberFor<T>>>> {
-		let sender_set = HrmpIngressChannelsIndex::<T>::get(&recipient);
+	) -> BTreeMap<ParaId, Vec<InboundHrmpMessage<BlockNumberFor<T>>>> { unreachable!() 
 
-		let mut inbound_hrmp_channels_contents = BTreeMap::new();
-		for sender in sender_set {
-			let channel_contents =
-				HrmpChannelContents::<T>::get(&HrmpChannelId { sender, recipient });
-			inbound_hrmp_channels_contents.insert(sender, channel_contents);
-		}
 
-		inbound_hrmp_channels_contents
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Decreases the open channel request count for the given sender. If the value reaches zero
 	/// it is removed completely.
-	fn decrease_open_channel_request_count(sender: ParaId) {
-		HrmpOpenChannelRequestCount::<T>::mutate_exists(&sender, |opt_rc| {
-			*opt_rc = opt_rc.and_then(|rc| match rc.saturating_sub(1) {
-				0 => None,
-				n => Some(n),
-			});
-		});
-	}
+	fn decrease_open_channel_request_count(sender: ParaId) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Decreases the accepted channel request count for the given sender. If the value reaches
 	/// zero it is removed completely.
-	fn decrease_accepted_channel_request_count(recipient: ParaId) {
-		HrmpAcceptedChannelRequestCount::<T>::mutate_exists(&recipient, |opt_rc| {
-			*opt_rc = opt_rc.and_then(|rc| match rc.saturating_sub(1) {
-				0 => None,
-				n => Some(n),
-			});
-		});
-	}
+	fn decrease_accepted_channel_request_count(recipient: ParaId) { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(any(feature = "runtime-benchmarks", test))]
 	fn assert_storage_consistency_exhaustive() {
@@ -1894,21 +1894,21 @@ impl<T: Config> Pallet<T> {
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		dest: ParaId,
 		notification_bytes_for: impl FnOnce(ParaId) -> polkadot_primitives::DownwardMessage,
-	) {
-		// prepare notification
-		let notification_bytes = notification_bytes_for(dest);
+	) { unreachable!() 
 
-		// try to enqueue
-		if let Err(dmp::QueueDownwardMessageError::ExceedsMaxMessageSize) =
-			dmp::Pallet::<T>::queue_downward_message(&config, dest, notification_bytes)
-		{
-			// this should never happen unless the max downward message size is configured to a
-			// jokingly small number.
-			log::error!(
-				target: "runtime::hrmp",
-				"sending '{log_label}::notification_bytes' failed."
-			);
-			debug_assert!(false);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

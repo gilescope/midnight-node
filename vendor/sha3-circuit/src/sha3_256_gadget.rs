@@ -198,12 +198,12 @@ where
 {
     type Config = <KeccakF as Chip<F>>::Config;
     type Loaded = <KeccakF as Chip<F>>::Loaded;
-    fn config(&self) -> &Self::Config {
-        self.chip.config()
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        self.chip.loaded()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F, KeccakF> Sha3_256<F, KeccakF>
@@ -248,12 +248,12 @@ where
 {
     type Config = <KeccakF as Chip<F>>::Config;
     type Loaded = <KeccakF as Chip<F>>::Loaded;
-    fn config(&self) -> &Self::Config {
-        self.chip.config()
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        self.chip.loaded()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F, KeccakF> Keccak256<F, KeccakF>

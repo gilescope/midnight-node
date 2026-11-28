@@ -13,18 +13,18 @@ use crate::{mark_initialized, uninit_buf};
 ///
 /// For builder functions which might fail, consider using [`build_array_result`] or
 /// [`build_array_option`]
-pub fn build_array<T, F: FnMut(usize) -> T, const N: usize>(mut f: F) -> [T; N] {
-    let mut result = uninit_buf();
+pub fn build_array<T, F: FnMut(usize) -> T, const N: usize>(mut f: F) -> [T; N] { unreachable!() 
 
-    for (index, slot) in result.iter_mut().enumerate() {
-        let value = f(index);
-        slot.write(value);
-    }
 
-    // SAFETY:
-    // We have iterated over every element in result and called `.write()` on it, so every element
-    // is initialized
-    unsafe { mark_initialized(result) }
+
+
+
+
+
+
+
+
+
 }
 
 /// Build an array with a function that creates elements based on their value, short-circuiting if
@@ -44,29 +44,29 @@ pub fn build_array<T, F: FnMut(usize) -> T, const N: usize>(mut f: F) -> [T; N] 
 /// This is similar to the nightly-only [`core::array::try_from_fn`]
 pub fn build_array_result<T, E, F: FnMut(usize) -> Result<T, E>, const N: usize>(
     mut f: F,
-) -> Result<[T; N], E> {
-    let mut result = uninit_buf();
+) -> Result<[T; N], E> { unreachable!() 
 
-    for (index, slot) in result.iter_mut().enumerate() {
-        match f(index) {
-            Ok(value) => slot.write(value),
-            Err(e) => {
-                // SAFETY:
-                // We have failed at `index` which is the `index + 1`th element, so the first
-                // `index` elements are safe to drop
-                result
-                    .iter_mut()
-                    .take(index)
-                    .for_each(|slot| unsafe { slot.assume_init_drop() });
-                return Err(e);
-            }
-        };
-    }
 
-    // SAFETY:
-    // We have iterated over every element in result and called `.write()` on it, so every element
-    // is initialized
-    Ok(unsafe { mark_initialized(result) })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Build an array with a function that creates elements based on their value, short-circuiting if
@@ -85,13 +85,13 @@ pub fn build_array_result<T, E, F: FnMut(usize) -> Result<T, E>, const N: usize>
 /// This is similar to the nightly-only [`core::array::try_from_fn`]
 pub fn build_array_option<T, F: FnMut(usize) -> Option<T>, const N: usize>(
     mut f: F,
-) -> Option<[T; N]> {
-    let actual_f = |i: usize| -> Result<T, ()> { f(i).ok_or(()) };
+) -> Option<[T; N]> { unreachable!() 
 
-    match build_array_result(actual_f) {
-        Ok(array) => Some(array),
-        Err(()) => None,
-    }
+
+
+
+
+
 }
 
 #[cfg(test)]

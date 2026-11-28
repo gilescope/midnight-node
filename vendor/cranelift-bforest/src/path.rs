@@ -129,33 +129,33 @@ impl<F: Forest> Path<F> {
     /// If the path is at the off-the-end position, go to the last key-value pair.
     ///
     /// If the path is already at the first key-value pair, leave it there and return `None`.
-    pub fn prev(&mut self, root: Node, pool: &NodePool<F>) -> Option<(F::Key, F::Value)> {
-        // We use `size == 0` as a generic off-the-end position.
-        if self.size == 0 {
-            self.goto_subtree_last(0, root, pool);
-            let (node, entry) = self.leaf_pos().unwrap();
-            let (keys, vals) = pool[node].unwrap_leaf();
-            return Some((keys[entry], vals[entry]));
-        }
+    pub fn prev(&mut self, root: Node, pool: &NodePool<F>) -> Option<(F::Key, F::Value)> { unreachable!() 
 
-        match self.leaf_pos() {
-            None => return None,
-            Some((node, entry)) => {
-                if entry > 0 {
-                    self.entry[self.size - 1] -= 1;
-                    let (keys, vals) = pool[node].unwrap_leaf();
-                    return Some((keys[entry - 1], vals[entry - 1]));
-                }
-            }
-        }
 
-        // The current leaf node is exhausted. Move to the previous one.
-        self.prev_leaf(pool).map(|node| {
-            let (keys, vals) = pool[node].unwrap_leaf();
-            let e = self.leaf_entry();
-            (keys[e], vals[e])
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Move path to the first entry of the next node at level, if one exists.
     ///
@@ -191,35 +191,35 @@ impl<F: Forest> Path<F> {
     /// Returns the new leaf node if it exists.
     ///
     /// Leave the path unchanged and returns `None` if we are already at the first leaf node.
-    fn prev_leaf(&mut self, pool: &NodePool<F>) -> Option<Node> {
-        self.left_sibling_branch_level(self.size - 1).map(|bl| {
-            let entry = self.entry[bl] - 1;
-            self.entry[bl] = entry;
-            let (_, bnodes) = pool[self.node[bl]].unwrap_inner();
-            self.goto_subtree_last(bl + 1, bnodes[usize::from(entry)], pool)
-        })
-    }
+    fn prev_leaf(&mut self, pool: &NodePool<F>) -> Option<Node> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Move this path to the last position for the sub-tree at `level, root`.
-    fn goto_subtree_last(&mut self, level: usize, root: Node, pool: &NodePool<F>) -> Node {
-        let mut node = root;
-        for l in level.. {
-            self.node[l] = node;
-            match pool[node] {
-                NodeData::Inner { size, ref tree, .. } => {
-                    self.entry[l] = size;
-                    node = tree[usize::from(size)];
-                }
-                NodeData::Leaf { size, .. } => {
-                    self.entry[l] = size - 1;
-                    self.size = l + 1;
-                    break;
-                }
-                NodeData::Free { .. } => panic!("Free {} reached from {}", node, root),
-            }
-        }
-        node
-    }
+    fn goto_subtree_last(&mut self, level: usize, root: Node, pool: &NodePool<F>) -> Node { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the root node and point the path at the first entry of the node.
     pub fn set_root_node(&mut self, root: Node) {
@@ -634,14 +634,14 @@ impl<F: Forest> Path<F> {
 
     /// Normalize the path position such that it is either pointing at a real entry or `size=0`
     /// indicating "off-the-end".
-    pub fn normalize(&mut self, pool: &mut NodePool<F>) {
-        if let Some((leaf, entry)) = self.leaf_pos() {
-            if entry >= pool[leaf].entries() {
-                let leaf_level = self.size - 1;
-                self.next_node(leaf_level, pool);
-            }
-        }
-    }
+    pub fn normalize(&mut self, pool: &mut NodePool<F>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

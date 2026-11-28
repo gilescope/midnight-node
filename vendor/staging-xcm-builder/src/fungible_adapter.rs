@@ -57,27 +57,27 @@ impl<
 		from: &Location,
 		to: &Location,
 		_context: &XcmContext,
-	) -> result::Result<Asset, XcmError> {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?what, ?from, ?to,
-			"internal_transfer_asset",
-		);
-		// Check we handle the asset
-		let amount = Matcher::matches_fungible(what).ok_or(MatchError::AssetNotHandled)?;
-		let source = AccountIdConverter::convert_location(from)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
-		let dest = AccountIdConverter::convert_location(to)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
-		Fungible::transfer(&source, &dest, amount, Expendable).map_err(|error| {
-			tracing::debug!(
-				target: "xcm::fungible_adapter", ?error, ?source, ?dest, ?amount,
-				"Failed to transfer asset",
-			);
-			XcmError::FailedToTransactAsset(error.into())
-		})?;
-		Ok(what.clone())
-	}
+	) -> result::Result<Asset, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`TransactAsset`] implementation that allows the use of a [`fungible`] implementation for
@@ -95,40 +95,40 @@ impl<
 		CheckingAccount: Get<Option<(AccountId, MintLocation)>>,
 	> FungibleMutateAdapter<Fungible, Matcher, AccountIdConverter, AccountId, CheckingAccount>
 {
-	fn can_accrue_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult {
-		Fungible::can_deposit(&checking_account, amount, Minted)
-			.into_result()
-			.map_err(|error| {
-				tracing::debug!(
-					target: "xcm::fungible_adapter", ?error, ?checking_account, ?amount,
-					"Failed to deposit funds into account",
-				);
-				XcmError::NotDepositable
-			})
-	}
+	fn can_accrue_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult { unreachable!() 
 
-	fn can_reduce_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult {
-		Fungible::can_withdraw(&checking_account, amount)
-			.into_result(false)
-			.map_err(|error| {
-				tracing::debug!(
-					target: "xcm::fungible_adapter", ?error, ?checking_account, ?amount,
-					"Failed to withdraw funds from account",
-				);
-				XcmError::NotWithdrawable
-			})
-			.map(|_| ())
-	}
 
-	fn accrue_checked(checking_account: AccountId, amount: Fungible::Balance) {
-		let ok = Fungible::mint_into(&checking_account, amount).is_ok();
-		debug_assert!(ok, "`can_accrue_checked` must have returned `true` immediately prior; qed");
-	}
 
-	fn reduce_checked(checking_account: AccountId, amount: Fungible::Balance) {
-		let ok = Fungible::burn_from(&checking_account, amount, Expendable, Exact, Polite).is_ok();
-		debug_assert!(ok, "`can_reduce_checked` must have returned `true` immediately prior; qed");
-	}
+
+
+
+
+
+
+}
+
+	fn can_reduce_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn accrue_checked(checking_account: AccountId, amount: Fungible::Balance) { unreachable!() 
+
+
+}
+
+	fn reduce_checked(checking_account: AccountId, amount: Fungible::Balance) { unreachable!() 
+
+
+}
 }
 
 impl<
@@ -148,151 +148,151 @@ where
 		<Fungible as fungible::Balanced<AccountId>>::OnDropDebt,
 	>: ImbalanceAccounting<u128>,
 {
-	fn can_check_in(origin: &Location, what: &Asset, _context: &XcmContext) -> XcmResult {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?origin, ?what,
-			"can_check_in origin",
-		);
-		// Check we handle this asset
-		let amount = Matcher::matches_fungible(what).ok_or(MatchError::AssetNotHandled)?;
-		match CheckingAccount::get() {
-			Some((checking_account, MintLocation::Local)) => {
-				Self::can_reduce_checked(checking_account, amount)
-			},
-			Some((checking_account, MintLocation::NonLocal)) => {
-				Self::can_accrue_checked(checking_account, amount)
-			},
-			None => Ok(()),
-		}
-	}
+	fn can_check_in(origin: &Location, what: &Asset, _context: &XcmContext) -> XcmResult { unreachable!() 
 
-	fn check_in(origin: &Location, what: &Asset, _context: &XcmContext) {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?origin, ?what,
-			"check_in origin",
-		);
-		if let Some(amount) = Matcher::matches_fungible(what) {
-			match CheckingAccount::get() {
-				Some((checking_account, MintLocation::Local)) => {
-					Self::reduce_checked(checking_account, amount)
-				},
-				Some((checking_account, MintLocation::NonLocal)) => {
-					Self::accrue_checked(checking_account, amount)
-				},
-				None => (),
-			}
-		}
-	}
 
-	fn can_check_out(dest: &Location, what: &Asset, _context: &XcmContext) -> XcmResult {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?dest,
-			?what,
-			"can_check_out",
-		);
-		let amount = Matcher::matches_fungible(what).ok_or(MatchError::AssetNotHandled)?;
-		match CheckingAccount::get() {
-			Some((checking_account, MintLocation::Local)) => {
-				Self::can_accrue_checked(checking_account, amount)
-			},
-			Some((checking_account, MintLocation::NonLocal)) => {
-				Self::can_reduce_checked(checking_account, amount)
-			},
-			None => Ok(()),
-		}
-	}
 
-	fn check_out(dest: &Location, what: &Asset, _context: &XcmContext) {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?dest,
-			?what,
-			"check_out",
-		);
-		if let Some(amount) = Matcher::matches_fungible(what) {
-			match CheckingAccount::get() {
-				Some((checking_account, MintLocation::Local)) => {
-					Self::accrue_checked(checking_account, amount)
-				},
-				Some((checking_account, MintLocation::NonLocal)) => {
-					Self::reduce_checked(checking_account, amount)
-				},
-				None => (),
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn check_in(origin: &Location, what: &Asset, _context: &XcmContext) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn can_check_out(dest: &Location, what: &Asset, _context: &XcmContext) -> XcmResult { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn check_out(dest: &Location, what: &Asset, _context: &XcmContext) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn deposit_asset(
 		mut what: AssetsInHolding,
 		who: &Location,
 		_context: Option<&XcmContext>,
-	) -> Result<(), (AssetsInHolding, XcmError)> {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?what, ?who,
-			"deposit_asset",
-		);
-		defensive_assert!(what.len() == 1, "Trying to deposit more than one asset!");
-		// Check we handle this asset.
-		let maybe = what
-			.fungible_assets_iter()
-			.next()
-			.and_then(|asset| Matcher::matches_fungible(&asset).map(|amount| (asset.id, amount)));
-		let Some((asset_id, amount)) = maybe else {
-			return Err((what, MatchError::AssetNotHandled.into()));
-		};
-		let Some(who) = AccountIdConverter::convert_location(who) else {
-			return Err((what, MatchError::AccountIdConversionFailed.into()));
-		};
-		let Some(imbalance) = what.fungible.remove(&asset_id) else {
-			return Err((what, MatchError::AssetNotHandled.into()));
-		};
-		// "manually" build the concrete credit and move the imbalance there.
-		let mut credit = fungible::Credit::<AccountId, Fungible>::zero();
-		credit.saturating_subsume(imbalance);
-		Fungible::resolve(&who, credit).map_err(|unspent| {
-			tracing::debug!(target: "xcm::fungible_adapter", ?asset_id, ?who, ?amount, "Failed to deposit asset");
-			(
-				AssetsInHolding::new_from_fungible_credit(asset_id, Box::new(unspent)),
-				XcmError::FailedToTransactAsset("")
-			)
-		})?;
-		Ok(())
-	}
+	) -> Result<(), (AssetsInHolding, XcmError)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn withdraw_asset(
 		what: &Asset,
 		who: &Location,
 		_context: Option<&XcmContext>,
-	) -> result::Result<AssetsInHolding, XcmError> {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?what, ?who,
-			"withdraw_asset",
-		);
-		let amount = Matcher::matches_fungible(what).ok_or(MatchError::AssetNotHandled)?;
-		let who = AccountIdConverter::convert_location(who)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
-		let credit = Fungible::withdraw(&who, amount, Exact, Expendable, Polite).map_err(|error| {
-			tracing::debug!(target: "xcm::fungibles_adapter", ?error, ?who, ?amount, "Failed to withdraw asset");
-			XcmError::FailedToTransactAsset(error.into())
-		})?;
-		Ok(AssetsInHolding::new_from_fungible_credit(what.id.clone(), Box::new(credit)))
-	}
+	) -> result::Result<AssetsInHolding, XcmError> { unreachable!() 
 
-	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> {
-		tracing::trace!(
-			target: "xcm::fungible_adapter",
-			?what, ?context,
-			"mint_asset",
-		);
-		let amount = Matcher::matches_fungible(what).ok_or(MatchError::AssetNotHandled)?;
-		let credit = Fungible::issue(amount);
-		Ok(AssetsInHolding::new_from_fungible_credit(what.id.clone(), Box::new(credit)))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`TransactAsset`] implementation that allows the use of a [`fungible`] implementation for
@@ -318,94 +318,94 @@ where
 		<Fungible as fungible::Balanced<AccountId>>::OnDropDebt,
 	>: ImbalanceAccounting<u128>,
 {
-	fn can_check_in(origin: &Location, what: &Asset, context: &XcmContext) -> XcmResult {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::can_check_in(origin, what, context)
-	}
+	fn can_check_in(origin: &Location, what: &Asset, context: &XcmContext) -> XcmResult { unreachable!() 
 
-	fn check_in(origin: &Location, what: &Asset, context: &XcmContext) {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::check_in(origin, what, context)
-	}
 
-	fn can_check_out(dest: &Location, what: &Asset, context: &XcmContext) -> XcmResult {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::can_check_out(dest, what, context)
-	}
 
-	fn check_out(dest: &Location, what: &Asset, context: &XcmContext) {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::check_out(dest, what, context)
-	}
+
+
+
+
+}
+
+	fn check_in(origin: &Location, what: &Asset, context: &XcmContext) { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn can_check_out(dest: &Location, what: &Asset, context: &XcmContext) -> XcmResult { unreachable!() 
+
+
+
+
+
+
+
+}
+
+	fn check_out(dest: &Location, what: &Asset, context: &XcmContext) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn deposit_asset(
 		what: AssetsInHolding,
 		who: &Location,
 		context: Option<&XcmContext>,
-	) -> Result<(), (AssetsInHolding, XcmError)> {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::deposit_asset(what, who, context)
-	}
+	) -> Result<(), (AssetsInHolding, XcmError)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn withdraw_asset(
 		what: &Asset,
 		who: &Location,
 		maybe_context: Option<&XcmContext>,
-	) -> result::Result<AssetsInHolding, XcmError> {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::withdraw_asset(what, who, maybe_context)
-	}
+	) -> result::Result<AssetsInHolding, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn internal_transfer_asset(
 		what: &Asset,
 		from: &Location,
 		to: &Location,
 		context: &XcmContext,
-	) -> result::Result<Asset, XcmError> {
-		FungibleTransferAdapter::<Fungible, Matcher, AccountIdConverter, AccountId>::internal_transfer_asset(
-			what, from, to, context
-		)
-	}
+	) -> result::Result<Asset, XcmError> { unreachable!() 
 
-	fn mint_asset(what: &Asset, context: &XcmContext) -> result::Result<AssetsInHolding, XcmError> {
-		FungibleMutateAdapter::<
-			Fungible,
-			Matcher,
-			AccountIdConverter,
-			AccountId,
-			CheckingAccount,
-		>::mint_asset(
-			what, context,
-		)
-	}
+
+
+}
+
+	fn mint_asset(what: &Asset, context: &XcmContext) -> result::Result<AssetsInHolding, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

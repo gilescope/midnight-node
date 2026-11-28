@@ -65,14 +65,14 @@ impl<R: Clone, D: DB> DagMemo<R, D> {
     }
 
     /// The number of distinct nodes computed so far.
-    pub fn len(&self) -> usize {
-        self.results.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Whether no node has been computed yet.
-    pub fn is_empty(&self) -> bool {
-        self.results.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// State per invariant check, usually a [`DagMemo`], shared by every check

@@ -149,36 +149,36 @@ pub(crate) enum VarZeroVecInner<'a, T: ?Sized, F = Index16> {
 }
 
 impl<'a, T: ?Sized, F> Clone for VarZeroVec<'a, T, F> {
-    fn clone(&self) -> Self {
-        match self.0 {
-            #[cfg(feature = "alloc")]
-            VarZeroVecInner::Owned(ref o) => o.clone().into(),
-            VarZeroVecInner::Borrowed(b) => b.into(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: VarULE + ?Sized, F: VarZeroVecFormat> fmt::Debug for VarZeroVec<'_, T, F>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        VarZeroSlice::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, T: ?Sized, F> From<VarZeroVecOwned<T, F>> for VarZeroVec<'a, T, F> {
     #[inline]
-    fn from(other: VarZeroVecOwned<T, F>) -> Self {
-        Self(VarZeroVecInner::Owned(other))
-    }
+    fn from(other: VarZeroVecOwned<T, F>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized, F> From<&'a VarZeroSlice<T, F>> for VarZeroVec<'a, T, F> {
-    fn from(other: &'a VarZeroSlice<T, F>) -> Self {
-        Self(VarZeroVecInner::Borrowed(other))
-    }
+    fn from(other: &'a VarZeroSlice<T, F>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -186,26 +186,26 @@ impl<'a, T: ?Sized + VarULE, F: VarZeroVecFormat> From<VarZeroVec<'a, T, F>>
     for VarZeroVecOwned<T, F>
 {
     #[inline]
-    fn from(other: VarZeroVec<'a, T, F>) -> Self {
-        match other.0 {
-            VarZeroVecInner::Owned(o) => o,
-            VarZeroVecInner::Borrowed(b) => b.into(),
-        }
-    }
+    fn from(other: VarZeroVec<'a, T, F>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: VarULE + ?Sized, F: VarZeroVecFormat> Default for VarZeroVec<'_, T, F> {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: VarULE + ?Sized, F: VarZeroVecFormat> Deref for VarZeroVec<'_, T, F> {
     type Target = VarZeroSlice<T, F>;
-    fn deref(&self) -> &VarZeroSlice<T, F> {
-        self.as_slice()
-    }
+    fn deref(&self) -> &VarZeroSlice<T, F> { unreachable!() 
+
+}
 }
 
 impl<'a, T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroVec<'a, T, F> {
@@ -241,11 +241,11 @@ impl<'a, T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroVec<'a, T, F> {
     /// assert_eq!(&vec[2], "baz");
     /// assert_eq!(&vec[3], "quux");
     /// ```
-    pub fn parse_bytes(slice: &'a [u8]) -> Result<Self, UleError> {
-        let borrowed = VarZeroSlice::<T, F>::parse_bytes(slice)?;
+    pub fn parse_bytes(slice: &'a [u8]) -> Result<Self, UleError> { unreachable!() 
 
-        Ok(Self(VarZeroVecInner::Borrowed(borrowed)))
-    }
+
+
+}
 
     /// Uses a `&[u8]` buffer as a `VarZeroVec<T>` without any verification.
     ///
@@ -284,17 +284,17 @@ impl<'a, T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroVec<'a, T, F> {
     // This function is crate-public for now since we don't yet want to stabilize
     // the internal implementation details
     #[cfg(feature = "alloc")]
-    pub fn make_mut(&mut self) -> &mut VarZeroVecOwned<T, F> {
-        match self.0 {
-            VarZeroVecInner::Owned(ref mut vec) => vec,
-            VarZeroVecInner::Borrowed(slice) => {
-                let new_self = VarZeroVecOwned::from_slice(slice);
-                *self = new_self.into();
-                // recursion is limited since we are guaranteed to hit the Owned branch
-                self.make_mut()
-            }
-        }
-    }
+    pub fn make_mut(&mut self) -> &mut VarZeroVecOwned<T, F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a borrowed [`VarZeroVec`] to an owned [`VarZeroVec`]. No-op if already owned.
     ///
@@ -313,22 +313,22 @@ impl<'a, T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroVec<'a, T, F> {
     /// let owned = vec.into_owned();
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn into_owned(mut self) -> VarZeroVec<'static, T, F> {
-        self.make_mut();
-        match self.0 {
-            VarZeroVecInner::Owned(vec) => vec.into(),
-            _ => unreachable!(),
-        }
-    }
+    pub fn into_owned(mut self) -> VarZeroVec<'static, T, F> { unreachable!() 
+
+
+
+
+
+}
 
     /// Obtain this [`VarZeroVec`] as a [`VarZeroSlice`]
-    pub fn as_slice(&self) -> &VarZeroSlice<T, F> {
-        match self.0 {
-            #[cfg(feature = "alloc")]
-            VarZeroVecInner::Owned(ref owned) => owned,
-            VarZeroVecInner::Borrowed(b) => b,
-        }
-    }
+    pub fn as_slice(&self) -> &VarZeroSlice<T, F> { unreachable!() 
+
+
+
+
+
+}
 
     /// Takes the byte vector representing the encoded data of this [`VarZeroVec`]. If borrowed,
     /// this function allocates a byte vector and copies the borrowed bytes into it.
@@ -352,28 +352,28 @@ impl<'a, T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroVec<'a, T, F> {
     /// assert_eq!(borrowed, &*strings);
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn into_bytes(self) -> Vec<u8> {
-        match self.0 {
-            VarZeroVecInner::Owned(vec) => vec.into_bytes(),
-            VarZeroVecInner::Borrowed(vec) => vec.as_bytes().to_vec(),
-        }
-    }
+    pub fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
     /// Return whether the [`VarZeroVec`] is operating on owned or borrowed
     /// data. [`VarZeroVec::into_owned()`] and [`VarZeroVec::make_mut()`] can
     /// be used to force it into an owned type
-    pub fn is_owned(&self) -> bool {
-        match self.0 {
-            #[cfg(feature = "alloc")]
-            VarZeroVecInner::Owned(..) => true,
-            VarZeroVecInner::Borrowed(..) => false,
-        }
-    }
+    pub fn is_owned(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     #[doc(hidden)]
-    pub fn as_components<'b>(&'b self) -> VarZeroVecComponents<'b, T, F> {
-        self.as_slice().as_components()
-    }
+    pub fn as_components<'b>(&'b self) -> VarZeroVecComponents<'b, T, F> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -384,9 +384,9 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn from(elements: &Vec<A>) -> Self {
-        Self::from(elements.as_slice())
-    }
+    fn from(elements: &Vec<A>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -397,14 +397,14 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn from(elements: &[A]) -> Self {
-        if elements.is_empty() {
-            VarZeroSlice::new_empty().into()
-        } else {
-            #[expect(clippy::unwrap_used)] // TODO(#1410) Better story for fallibility
-            VarZeroVecOwned::try_from_elements(elements).unwrap().into()
-        }
-    }
+    fn from(elements: &[A]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -415,9 +415,9 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn from(elements: &[A; N]) -> Self {
-        Self::from(elements.as_slice())
-    }
+    fn from(elements: &[A; N]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, 'b, T, F> PartialEq<VarZeroVec<'b, T, F>> for VarZeroVec<'a, T, F>
@@ -428,17 +428,17 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn eq(&self, other: &VarZeroVec<'b, T, F>) -> bool {
-        // VZV::from_elements used to produce a non-canonical representation of the
-        // empty VZV, so we cannot use byte equality for empty vecs.
-        if self.is_empty() || other.is_empty() {
-            return self.is_empty() && other.is_empty();
-        }
-        // VarULE has an API guarantee that byte equality is semantic equality.
-        // For non-empty VZVs, there's only a single metadata representation,
-        // so this guarantee extends to the whole VZV representation.
-        self.as_bytes().eq(other.as_bytes())
-    }
+    fn eq(&self, other: &VarZeroVec<'b, T, F>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, F> Eq for VarZeroVec<'a, T, F>
@@ -458,9 +458,9 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn eq(&self, other: &&[A]) -> bool {
-        self.iter().eq(other.iter().map(|t| t.as_ref()))
-    }
+    fn eq(&self, other: &&[A]) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, A, F, const N: usize> PartialEq<[A; N]> for VarZeroVec<'_, T, F>
@@ -471,21 +471,21 @@ where
     F: VarZeroVecFormat,
 {
     #[inline]
-    fn eq(&self, other: &[A; N]) -> bool {
-        self.iter().eq(other.iter().map(|t| t.as_ref()))
-    }
+    fn eq(&self, other: &[A; N]) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: VarULE + ?Sized + PartialOrd, F: VarZeroVecFormat> PartialOrd for VarZeroVec<'a, T, F> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, T: VarULE + ?Sized + Ord, F: VarZeroVecFormat> Ord for VarZeroVec<'a, T, F> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[test]

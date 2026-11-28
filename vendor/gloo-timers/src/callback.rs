@@ -35,11 +35,11 @@ pub struct Timeout {
 impl Drop for Timeout {
     /// Disposes of the timeout, dually cancelling this timeout by calling
     /// `clearTimeout` directly.
-    fn drop(&mut self) {
-        if let Some(id) = self.id.take() {
-            clear_timeout(id);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl Timeout {
@@ -58,20 +58,20 @@ impl Timeout {
     pub fn new<F>(millis: u32, callback: F) -> Timeout
     where
         F: 'static + FnOnce(),
-    {
-        let closure = Closure::once(callback);
+    { unreachable!() 
 
-        let id = set_timeout(
-            closure.as_ref().unchecked_ref::<js_sys::Function>(),
-            millis as i32,
-        )
-        .unwrap_throw();
 
-        Timeout {
-            id: Some(id),
-            closure: Some(closure),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Forgets this resource without clearing the timeout.
     ///
@@ -90,11 +90,11 @@ impl Timeout {
     ///     // Do stuff...
     /// }).forget();
     /// ```
-    pub fn forget(mut self) -> JsValue {
-        let id = self.id.take().unwrap_throw();
-        self.closure.take().unwrap_throw().forget();
-        id
-    }
+    pub fn forget(mut self) -> JsValue { unreachable!() 
+
+
+
+}
 
     /// Cancel this timeout so that the callback is not invoked after the time
     /// is up.
@@ -116,9 +116,9 @@ impl Timeout {
     /// }
     /// # fn nevermind() -> bool { true }
     /// ```
-    pub fn cancel(mut self) -> Closure<dyn FnMut()> {
-        self.closure.take().unwrap_throw()
-    }
+    pub fn cancel(mut self) -> Closure<dyn FnMut()> { unreachable!() 
+
+}
 }
 
 /// A scheduled interval.
@@ -137,11 +137,11 @@ pub struct Interval {
 impl Drop for Interval {
     /// Disposes of the interval, dually cancelling this interval by calling
     /// `clearInterval` directly.
-    fn drop(&mut self) {
-        if let Some(id) = self.id.take() {
-            clear_interval(id);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 impl Interval {
@@ -159,20 +159,20 @@ impl Interval {
     pub fn new<F>(millis: u32, callback: F) -> Interval
     where
         F: 'static + FnMut(),
-    {
-        let closure = Closure::wrap(Box::new(callback) as Box<dyn FnMut()>);
+    { unreachable!() 
 
-        let id = set_interval(
-            closure.as_ref().unchecked_ref::<js_sys::Function>(),
-            millis as i32,
-        )
-        .unwrap_throw();
 
-        Interval {
-            id: Some(id),
-            closure: Some(closure),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Forget this resource without clearing the interval.
     ///
@@ -190,11 +190,11 @@ impl Interval {
     ///     // Do stuff...
     /// }).forget();
     /// ```
-    pub fn forget(mut self) -> JsValue {
-        let id = self.id.take().unwrap_throw();
-        self.closure.take().unwrap_throw().forget();
-        id
-    }
+    pub fn forget(mut self) -> JsValue { unreachable!() 
+
+
+
+}
 
     /// Cancel this interval so that the callback is no longer periodically
     /// invoked.
@@ -216,7 +216,7 @@ impl Interval {
     /// }
     /// # fn nevermind() -> bool { true }
     /// ```
-    pub fn cancel(mut self) -> Closure<dyn FnMut()> {
-        self.closure.take().unwrap_throw()
-    }
+    pub fn cancel(mut self) -> Closure<dyn FnMut()> { unreachable!() 
+
+}
 }

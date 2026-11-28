@@ -78,126 +78,126 @@ pub enum Binary {}
 // ===== impl ValueEncoding =====
 
 impl self::value_encoding::Sealed for Ascii {
-    fn is_empty(value: &[u8]) -> bool {
-        value.is_empty()
-    }
+    fn is_empty(value: &[u8]) -> bool { unreachable!() 
 
-    fn from_bytes(value: &[u8]) -> Result<HeaderValue, InvalidMetadataValueBytes> {
-        HeaderValue::from_bytes(value).map_err(|_| InvalidMetadataValueBytes::new())
-    }
+}
 
-    fn from_shared(value: Bytes) -> Result<HeaderValue, InvalidMetadataValueBytes> {
-        HeaderValue::from_maybe_shared(value).map_err(|_| InvalidMetadataValueBytes::new())
-    }
+    fn from_bytes(value: &[u8]) -> Result<HeaderValue, InvalidMetadataValueBytes> { unreachable!() 
 
-    fn from_static(value: &'static str) -> HeaderValue {
-        HeaderValue::from_static(value)
-    }
+}
 
-    fn decode(value: &[u8]) -> Result<Bytes, InvalidMetadataValueBytes> {
-        Ok(Bytes::copy_from_slice(value))
-    }
+    fn from_shared(value: Bytes) -> Result<HeaderValue, InvalidMetadataValueBytes> { unreachable!() 
 
-    fn equals(a: &HeaderValue, b: &[u8]) -> bool {
-        a.as_bytes() == b
-    }
+}
 
-    fn values_equal(a: &HeaderValue, b: &HeaderValue) -> bool {
-        a == b
-    }
+    fn from_static(value: &'static str) -> HeaderValue { unreachable!() 
 
-    fn fmt(value: &HeaderValue, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(value, f)
-    }
+}
+
+    fn decode(value: &[u8]) -> Result<Bytes, InvalidMetadataValueBytes> { unreachable!() 
+
+}
+
+    fn equals(a: &HeaderValue, b: &[u8]) -> bool { unreachable!() 
+
+}
+
+    fn values_equal(a: &HeaderValue, b: &HeaderValue) -> bool { unreachable!() 
+
+}
+
+    fn fmt(value: &HeaderValue, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl ValueEncoding for Ascii {
-    fn is_valid_key(key: &str) -> bool {
-        !Binary::is_valid_key(key)
-    }
+    fn is_valid_key(key: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl self::value_encoding::Sealed for Binary {
-    fn is_empty(value: &[u8]) -> bool {
-        for c in value {
-            if *c != b'=' {
-                return false;
-            }
-        }
-        true
-    }
+    fn is_empty(value: &[u8]) -> bool { unreachable!() 
 
-    fn from_bytes(value: &[u8]) -> Result<HeaderValue, InvalidMetadataValueBytes> {
-        let encoded_value: String = crate::util::base64::STANDARD_NO_PAD.encode(value);
-        HeaderValue::from_maybe_shared(Bytes::from(encoded_value))
-            .map_err(|_| InvalidMetadataValueBytes::new())
-    }
 
-    fn from_shared(value: Bytes) -> Result<HeaderValue, InvalidMetadataValueBytes> {
-        Self::from_bytes(value.as_ref())
-    }
 
-    fn from_static(value: &'static str) -> HeaderValue {
-        if crate::util::base64::STANDARD.decode(value).is_err() {
-            panic!("Invalid base64 passed to from_static: {}", value);
-        }
-        unsafe {
-            // Because this is valid base64 this must be a valid HTTP header value,
-            // no need to check again by calling from_shared.
-            HeaderValue::from_maybe_shared_unchecked(Bytes::from_static(value.as_ref()))
-        }
-    }
 
-    fn decode(value: &[u8]) -> Result<Bytes, InvalidMetadataValueBytes> {
-        crate::util::base64::STANDARD
-            .decode(value)
-            .map(|bytes_vec| bytes_vec.into())
-            .map_err(|_| InvalidMetadataValueBytes::new())
-    }
 
-    fn equals(a: &HeaderValue, b: &[u8]) -> bool {
-        if let Ok(decoded) = crate::util::base64::STANDARD.decode(a.as_bytes()) {
-            decoded == b
-        } else {
-            a.as_bytes() == b
-        }
-    }
 
-    fn values_equal(a: &HeaderValue, b: &HeaderValue) -> bool {
-        match (Self::decode(a.as_bytes()), Self::decode(b.as_bytes())) {
-            (Ok(a), Ok(b)) => a == b,
-            (Err(_), Err(_)) => true,
-            _ => false,
-        }
-    }
+}
 
-    fn fmt(value: &HeaderValue, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Ok(decoded) = Self::decode(value.as_bytes()) {
-            write!(f, "{:?}", decoded)
-        } else {
-            write!(f, "b[invalid]{:?}", value)
-        }
-    }
+    fn from_bytes(value: &[u8]) -> Result<HeaderValue, InvalidMetadataValueBytes> { unreachable!() 
+
+
+
+}
+
+    fn from_shared(value: Bytes) -> Result<HeaderValue, InvalidMetadataValueBytes> { unreachable!() 
+
+}
+
+    fn from_static(value: &'static str) -> HeaderValue { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn decode(value: &[u8]) -> Result<Bytes, InvalidMetadataValueBytes> { unreachable!() 
+
+
+
+
+}
+
+    fn equals(a: &HeaderValue, b: &[u8]) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn values_equal(a: &HeaderValue, b: &HeaderValue) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn fmt(value: &HeaderValue, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ValueEncoding for Binary {
-    fn is_valid_key(key: &str) -> bool {
-        key.ends_with("-bin")
-    }
+    fn is_valid_key(key: &str) -> bool { unreachable!() 
+
+}
 }
 
 // ===== impl InvalidMetadataValue =====
 
 impl InvalidMetadataValue {
-    pub(crate) fn new() -> Self {
-        InvalidMetadataValue { _priv: () }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for InvalidMetadataValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("failed to parse metadata value")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for InvalidMetadataValue {}
@@ -210,15 +210,15 @@ pub struct InvalidMetadataValueBytes(InvalidMetadataValue);
 // ===== impl InvalidMetadataValueBytes =====
 
 impl InvalidMetadataValueBytes {
-    pub(crate) fn new() -> Self {
-        InvalidMetadataValueBytes(InvalidMetadataValue::new())
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for InvalidMetadataValueBytes {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for InvalidMetadataValueBytes {}

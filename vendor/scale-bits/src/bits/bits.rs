@@ -125,9 +125,9 @@ pub struct Bits {
 
 impl Bits {
 	/// Create a new empty list of bits. This does not allocate.
-	pub fn new() -> Self {
-		Self::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Create a new empty list of bits. Pre-allocates enough space for
 	/// the number of bits provided here.
@@ -160,9 +160,9 @@ impl Bits {
 	/// bits.pop();
 	/// assert!(bits.is_empty());
 	/// ```
-	pub fn is_empty(&self) -> bool {
-		self.storage.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Return the number of bits stored.
 	///
@@ -250,38 +250,38 @@ impl Bits {
 	/// assert_eq!(bs.pop(), None);
 	/// assert_eq!(bs.pop(), None);
 	/// ```
-	pub fn pop(&mut self) -> Option<bool> {
-		let last_byte = self.storage.last_mut()?;
+	pub fn pop(&mut self) -> Option<bool> { unreachable!() 
 
-		// 0 bits in last byte should never happen. minus one so:
-		// - bits == 1? don't right shift
-		// - bits == 2? shift the one bit before it off
-		// - .. and so on.
-		let right_shift_amount = self.bits_in_last_byte - 1;
 
-		let res = match (*last_byte >> right_shift_amount) & 1 {
-			1 => true,
-			0 => false,
-			_ => unreachable!("Can only be 0 or 1 owing to &1"),
-		};
 
-		// zero out the entry we're returning.
-		*last_byte ^= 1 << right_shift_amount;
 
-		// decrement our count of bits in the last byte:
-		self.bits_in_last_byte -= 1;
-		// if 0, remove the byte from the vec entirely:
-		if self.bits_in_last_byte == 0 {
-			self.storage.pop();
-			if self.storage.is_empty() {
-				self.bits_in_last_byte = 0;
-			} else {
-				self.bits_in_last_byte = 8;
-			}
-		}
 
-		Some(res)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Retrieve a bit at a given index, returning `None` if no bit exists
 	/// at that index.
@@ -349,18 +349,18 @@ impl Bits {
 	/// let bs = bits![true, false, true, true].to_vec();
 	/// assert_eq!(bs, vec![true, false, true, true]);
 	/// ```
-	pub fn to_vec(self) -> Vec<bool> {
-		self.into_iter().collect()
-	}
+	pub fn to_vec(self) -> Vec<bool> { unreachable!() 
+
+}
 }
 
 impl core::iter::IntoIterator for Bits {
 	type Item = bool;
 	type IntoIter = BitsIntoIter;
 
-	fn into_iter(self) -> Self::IntoIter {
-		BitsIntoIter { pos: 0, bits: self }
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Returned from calling `into_iter` on [`Bits`] via the
@@ -374,15 +374,15 @@ pub struct BitsIntoIter {
 
 impl Iterator for BitsIntoIter {
 	type Item = bool;
-	fn next(&mut self) -> Option<Self::Item> {
-		let next = self.bits.get(self.pos)?;
-		self.pos += 1;
-		Some(next)
-	}
-	fn size_hint(&self) -> (usize, Option<usize>) {
-		let len = self.bits.len() - self.pos;
-		(len, Some(len))
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+	fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 impl ExactSizeIterator for BitsIntoIter {}
 
@@ -428,55 +428,55 @@ impl core::iter::FromIterator<bool> for Bits {
 }
 
 impl Decode for Bits {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let len_bits = Compact::<u32>::decode(input)?.0 as usize;
-		let remainder = len_bits & 0b111;
-		let len = len_bits / 8 + if remainder > 0 { 1 } else { 0 };
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-		// Just a little safety in case the encoding is naff/malicious; don't
-		// pre-allocate more than 1kb to store the bits into.
-		const MAX_PRE_ALLOC_BYTES: usize = 1024;
-		let prealloc_len = len.min(MAX_PRE_ALLOC_BYTES);
-		let mut storage = Vec::with_capacity(prealloc_len);
 
-		for _ in 0..len {
-			// THe "native" decoding/encoding of bits is equal to a BitVec<u8, Lsb0>.
-			// We just push/read the stored bytes to encode/decode to this format.
-			let byte = input.read_byte()?;
-			storage.push(byte);
-		}
 
-		// if length was greater than 0 and remainder == 0, bits_in_last_byte must be
-		// 8 (ie the last byte is full and no remainder). Else, bits_in_last_byte is
-		// equal to the remainder.
-		let bits_in_last_byte = if !storage.is_empty() && remainder == 0 { 8 } else { remainder };
 
-		Ok(Bits { storage, bits_in_last_byte })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Bits {
-	fn size_hint(&self) -> usize {
-		self.encoded_size()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode(&self) -> Vec<u8> {
-		let mut r = Vec::with_capacity(self.size_hint());
+}
 
-		Compact(self.len() as u32).encode_to(&mut r);
-		for byte in &self.storage {
-			r.push(*byte);
-		}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
 
-		r
-	}
 
-	fn encoded_size(&self) -> usize {
-		// encoding is just compact encoded number of bits and then the bytes to store them all,
-		// rounded to u8 because we mirror the encoding for a BitVec<u8, Lsb0>.
-		let compact_byte_len = Compact(self.len() as u32).encoded_size();
-		compact_byte_len + self.storage.len()
-	}
+
+
+
+
+
+
+}
+
+	fn encoded_size(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "scale-info")]
@@ -486,20 +486,20 @@ mod type_info {
 	impl TypeInfo for super::Bits {
 		type Identity = Self;
 
-		fn type_info() -> Type {
-			// Copied from `scale-info`'s bitvec impls; this avoids us needing
-			// to import bitvec but ensures we're compatible in terms of the type def.
-			enum Lsb0 {}
-			impl TypeInfo for Lsb0 {
-				type Identity = Self;
-				fn type_info() -> Type {
-					Type::builder()
-						.path(Path::new("Lsb0", "bitvec::order"))
-						.composite(Fields::unit())
-				}
-			}
+		fn type_info() -> Type { unreachable!() 
 
-			TypeDefBitSequence::new::<u8, Lsb0>().into()
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }

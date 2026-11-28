@@ -88,30 +88,30 @@ where
         max: time::Duration,
         jitter: f64,
         rng: R,
-    ) -> Result<Self, InvalidBackoff> {
-        if min > max {
-            return Err(InvalidBackoff("maximum must not be less than minimum"));
-        }
-        if max == time::Duration::from_millis(0) {
-            return Err(InvalidBackoff("maximum must be non-zero"));
-        }
-        if jitter < 0.0 {
-            return Err(InvalidBackoff("jitter must not be negative"));
-        }
-        if jitter > 100.0 {
-            return Err(InvalidBackoff("jitter must not be greater than 100"));
-        }
-        if jitter.is_nan() {
-            return Err(InvalidBackoff("jitter must not be NaN"));
-        }
+    ) -> Result<Self, InvalidBackoff> { unreachable!() 
 
-        Ok(ExponentialBackoffMaker {
-            min,
-            max,
-            jitter,
-            rng,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R> MakeBackoff for ExponentialBackoffMaker<R>
@@ -120,51 +120,51 @@ where
 {
     type Backoff = ExponentialBackoff<R>;
 
-    fn make_backoff(&mut self) -> Self::Backoff {
-        ExponentialBackoff {
-            max: self.max,
-            min: self.min,
-            jitter: self.jitter,
-            rng: self.rng.clone(),
-            iterations: 0,
-        }
-    }
+    fn make_backoff(&mut self) -> Self::Backoff { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Rng> ExponentialBackoff<R> {
-    fn base(&self) -> time::Duration {
-        debug_assert!(
-            self.min <= self.max,
-            "maximum backoff must not be less than minimum backoff"
-        );
-        debug_assert!(
-            self.max > time::Duration::from_millis(0),
-            "Maximum backoff must be non-zero"
-        );
-        self.min
-            .checked_mul(2_u32.saturating_pow(self.iterations))
-            .unwrap_or(self.max)
-            .min(self.max)
-    }
+    fn base(&self) -> time::Duration { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a random, uniform duration on `[0, base*self.jitter]` no greater
     /// than `self.max`.
-    fn jitter(&mut self, base: time::Duration) -> time::Duration {
-        if self.jitter == 0.0 {
-            time::Duration::default()
-        } else {
-            let jitter_factor = self.rng.next_f64();
-            debug_assert!(
-                jitter_factor > 0.0,
-                "rng returns values between 0.0 and 1.0"
-            );
-            let rand_jitter = jitter_factor * self.jitter;
-            let secs = (base.as_secs() as f64) * rand_jitter;
-            let nanos = (base.subsec_nanos() as f64) * rand_jitter;
-            let remaining = self.max - base;
-            time::Duration::new(secs as u64, nanos as u32).min(remaining)
-        }
-    }
+    fn jitter(&mut self, base: time::Duration) -> time::Duration { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R> Backoff for ExponentialBackoff<R>
@@ -173,26 +173,26 @@ where
 {
     type Future = tokio::time::Sleep;
 
-    fn next_backoff(&mut self) -> Self::Future {
-        let base = self.base();
-        let next = base + self.jitter(base);
+    fn next_backoff(&mut self) -> Self::Future { unreachable!() 
 
-        self.iterations += 1;
 
-        tokio::time::sleep(next)
-    }
+
+
+
+
+}
 }
 
 impl Default for ExponentialBackoffMaker {
-    fn default() -> Self {
-        ExponentialBackoffMaker::new(
-            Duration::from_millis(50),
-            Duration::from_millis(u64::MAX),
-            0.99,
-            HasherRng::default(),
-        )
-        .expect("Unable to create ExponentialBackoff")
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Backoff validation error.
@@ -200,9 +200,9 @@ impl Default for ExponentialBackoffMaker {
 pub struct InvalidBackoff(&'static str);
 
 impl Display for InvalidBackoff {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "invalid backoff: {}", self.0)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for InvalidBackoff {}

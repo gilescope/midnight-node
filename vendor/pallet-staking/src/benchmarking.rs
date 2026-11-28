@@ -48,20 +48,20 @@ type MaxNominators<T> = <<T as Config>::BenchmarkingConfig as BenchmarkingConfig
 
 // Add slashing spans to a user account. Not relevant for actual use, only to benchmark
 // read and write operations.
-pub fn add_slashing_spans<T: Config>(who: &T::AccountId, spans: u32) {
-	if spans == 0 {
-		return;
-	}
+pub fn add_slashing_spans<T: Config>(who: &T::AccountId, spans: u32) { unreachable!() 
 
-	// For the first slashing span, we initialize
-	let mut slashing_spans = crate::slashing::SlashingSpans::new(0);
-	SpanSlash::<T>::insert((who, 0), crate::slashing::SpanRecord::default());
 
-	for i in 1..spans {
-		assert!(slashing_spans.end_span(i));
-		SpanSlash::<T>::insert((who, i), crate::slashing::SpanRecord::default());
-	}
-	SlashingSpans::<T>::insert(who, slashing_spans);
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // This function clears all existing validators and nominators from the set, and generates one new
@@ -73,71 +73,71 @@ pub fn create_validator_with_nominators<T: Config>(
 	dead_controller: bool,
 	unique_controller: bool,
 	destination: RewardDestination<T::AccountId>,
-) -> Result<(T::AccountId, Vec<(T::AccountId, T::AccountId)>), &'static str> {
-	// Clean up any existing state.
-	clear_validators_and_nominators::<T>();
-	let mut points_total = 0;
-	let mut points_individual = Vec::new();
+) -> Result<(T::AccountId, Vec<(T::AccountId, T::AccountId)>), &'static str> { unreachable!() 
 
-	let (v_stash, v_controller) = if unique_controller {
-		create_unique_stash_controller::<T>(0, 100, destination.clone(), false)?
-	} else {
-		create_stash_controller::<T>(0, 100, destination.clone())?
-	};
 
-	let validator_prefs =
-		ValidatorPrefs { commission: Perbill::from_percent(50), ..Default::default() };
-	Staking::<T>::validate(RawOrigin::Signed(v_controller).into(), validator_prefs)?;
-	let stash_lookup = T::Lookup::unlookup(v_stash.clone());
 
-	points_total += 10;
-	points_individual.push((v_stash.clone(), 10));
 
-	let original_nominator_count = Nominators::<T>::count();
-	let mut nominators = Vec::new();
 
-	// Give the validator n nominators, but keep total users in the system the same.
-	for i in 0..upper_bound {
-		let (n_stash, n_controller) = if !dead_controller {
-			create_stash_controller::<T>(u32::MAX - i, 100, destination.clone())?
-		} else {
-			create_unique_stash_controller::<T>(u32::MAX - i, 100, destination.clone(), true)?
-		};
-		if i < n {
-			Staking::<T>::nominate(
-				RawOrigin::Signed(n_controller.clone()).into(),
-				vec![stash_lookup.clone()],
-			)?;
-			nominators.push((n_stash, n_controller));
-		}
-	}
 
-	ValidatorCount::<T>::put(1);
 
-	// Start a new Era
-	let new_validators = Staking::<T>::try_trigger_new_era(SessionIndex::one(), true).unwrap();
 
-	assert_eq!(new_validators.len(), 1);
-	assert_eq!(new_validators[0], v_stash, "Our validator was not selected!");
-	assert_ne!(Validators::<T>::count(), 0);
-	assert_eq!(Nominators::<T>::count(), original_nominator_count + nominators.len() as u32);
 
-	// Give Era Points
-	let reward = EraRewardPoints::<T::AccountId> {
-		total: points_total,
-		individual: points_individual.into_iter().collect(),
-	};
 
-	let current_era = CurrentEra::<T>::get().unwrap();
-	ErasRewardPoints::<T>::insert(current_era, reward);
 
-	// Create reward pool
-	let total_payout = asset::existential_deposit::<T>()
-		.saturating_mul(upper_bound.into())
-		.saturating_mul(1000u32.into());
-	<ErasValidatorReward<T>>::insert(current_era, total_payout);
 
-	Ok((v_stash, nominators))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct ListScenario<T: Config> {
@@ -163,58 +163,58 @@ impl<T: Config> ListScenario<T> {
 	/// NOTE: while this scenario specifically targets a worst case for the bags-list, it should
 	/// also elicit a worst case for other known `VoterList` implementations; although
 	/// this may not be true against unknown `VoterList` implementations.
-	fn new(origin_weight: BalanceOf<T>, is_increase: bool) -> Result<Self, &'static str> {
-		ensure!(!origin_weight.is_zero(), "origin weight must be greater than 0");
+	fn new(origin_weight: BalanceOf<T>, is_increase: bool) -> Result<Self, &'static str> { unreachable!() 
 
-		// burn the entire issuance.
-		let i = asset::burn::<T>(asset::total_issuance::<T>());
-		core::mem::forget(i);
 
-		// create accounts with the origin weight
 
-		let (origin_stash1, origin_controller1) = create_stash_controller_with_balance::<T>(
-			USER_SEED + 2,
-			origin_weight,
-			RewardDestination::Staked,
-		)?;
-		Staking::<T>::nominate(
-			RawOrigin::Signed(origin_controller1.clone()).into(),
-			// NOTE: these don't really need to be validators.
-			vec![T::Lookup::unlookup(account("random_validator", 0, SEED))],
-		)?;
 
-		let (_origin_stash2, origin_controller2) = create_stash_controller_with_balance::<T>(
-			USER_SEED + 3,
-			origin_weight,
-			RewardDestination::Staked,
-		)?;
-		Staking::<T>::nominate(
-			RawOrigin::Signed(origin_controller2).into(),
-			vec![T::Lookup::unlookup(account("random_validator", 0, SEED))],
-		)?;
 
-		// find a destination weight that will trigger the worst case scenario
-		let dest_weight_as_vote =
-			T::VoterList::score_update_worst_case(&origin_stash1, is_increase);
 
-		let total_issuance = asset::total_issuance::<T>();
 
-		let dest_weight =
-			T::CurrencyToVote::to_currency(dest_weight_as_vote as u128, total_issuance);
 
-		// create an account with the worst case destination weight
-		let (_dest_stash1, dest_controller1) = create_stash_controller_with_balance::<T>(
-			USER_SEED + 1,
-			dest_weight,
-			RewardDestination::Staked,
-		)?;
-		Staking::<T>::nominate(
-			RawOrigin::Signed(dest_controller1).into(),
-			vec![T::Lookup::unlookup(account("random_validator", 0, SEED))],
-		)?;
 
-		Ok(ListScenario { origin_stash1, origin_controller1, dest_weight })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 const USER_SEED: u32 = 999666;

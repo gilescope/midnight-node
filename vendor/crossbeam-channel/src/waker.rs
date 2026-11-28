@@ -45,35 +45,35 @@ impl Waker {
 
     /// Registers a select operation.
     #[inline]
-    pub(crate) fn register(&mut self, oper: Operation, cx: &Context) {
-        self.register_with_packet(oper, ptr::null_mut(), cx);
-    }
+    pub(crate) fn register(&mut self, oper: Operation, cx: &Context) { unreachable!() 
+
+}
 
     /// Registers a select operation and a packet.
     #[inline]
-    pub(crate) fn register_with_packet(&mut self, oper: Operation, packet: *mut (), cx: &Context) {
-        self.selectors.push(Entry {
-            oper,
-            packet,
-            cx: cx.clone(),
-        });
-    }
+    pub(crate) fn register_with_packet(&mut self, oper: Operation, packet: *mut (), cx: &Context) { unreachable!() 
+
+
+
+
+
+}
 
     /// Unregisters a select operation.
     #[inline]
-    pub(crate) fn unregister(&mut self, oper: Operation) -> Option<Entry> {
-        if let Some((i, _)) = self
-            .selectors
-            .iter()
-            .enumerate()
-            .find(|&(_, entry)| entry.oper == oper)
-        {
-            let entry = self.selectors.remove(i);
-            Some(entry)
-        } else {
-            None
-        }
-    }
+    pub(crate) fn unregister(&mut self, oper: Operation) -> Option<Entry> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to find another thread's entry, select the operation, and wake it up.
     #[inline]
@@ -108,33 +108,33 @@ impl Waker {
 
     /// Returns `true` if there is an entry which can be selected by the current thread.
     #[inline]
-    pub(crate) fn can_select(&self) -> bool {
-        if self.selectors.is_empty() {
-            false
-        } else {
-            let thread_id = current_thread_id();
+    pub(crate) fn can_select(&self) -> bool { unreachable!() 
 
-            self.selectors.iter().any(|entry| {
-                entry.cx.thread_id() != thread_id && entry.cx.selected() == Selected::Waiting
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Registers an operation waiting to be ready.
     #[inline]
-    pub(crate) fn watch(&mut self, oper: Operation, cx: &Context) {
-        self.observers.push(Entry {
-            oper,
-            packet: ptr::null_mut(),
-            cx: cx.clone(),
-        });
-    }
+    pub(crate) fn watch(&mut self, oper: Operation, cx: &Context) { unreachable!() 
+
+
+
+
+
+}
 
     /// Unregisters an operation waiting to be ready.
     #[inline]
-    pub(crate) fn unwatch(&mut self, oper: Operation) {
-        self.observers.retain(|e| e.oper != oper);
-    }
+    pub(crate) fn unwatch(&mut self, oper: Operation) { unreachable!() 
+
+}
 
     /// Notifies all operations waiting to be ready.
     #[inline]
@@ -195,26 +195,26 @@ impl SyncWaker {
 
     /// Registers the current thread with an operation.
     #[inline]
-    pub(crate) fn register(&self, oper: Operation, cx: &Context) {
-        let mut inner = self.inner.lock().unwrap();
-        inner.register(oper, cx);
-        self.is_empty.store(
-            inner.selectors.is_empty() && inner.observers.is_empty(),
-            Ordering::SeqCst,
-        );
-    }
+    pub(crate) fn register(&self, oper: Operation, cx: &Context) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Unregisters an operation previously registered by the current thread.
     #[inline]
-    pub(crate) fn unregister(&self, oper: Operation) -> Option<Entry> {
-        let mut inner = self.inner.lock().unwrap();
-        let entry = inner.unregister(oper);
-        self.is_empty.store(
-            inner.selectors.is_empty() && inner.observers.is_empty(),
-            Ordering::SeqCst,
-        );
-        entry
-    }
+    pub(crate) fn unregister(&self, oper: Operation) -> Option<Entry> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempts to find one thread (not the current one), select its operation, and wake it up.
     #[inline]
@@ -234,25 +234,25 @@ impl SyncWaker {
 
     /// Registers an operation waiting to be ready.
     #[inline]
-    pub(crate) fn watch(&self, oper: Operation, cx: &Context) {
-        let mut inner = self.inner.lock().unwrap();
-        inner.watch(oper, cx);
-        self.is_empty.store(
-            inner.selectors.is_empty() && inner.observers.is_empty(),
-            Ordering::SeqCst,
-        );
-    }
+    pub(crate) fn watch(&self, oper: Operation, cx: &Context) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Unregisters an operation waiting to be ready.
     #[inline]
-    pub(crate) fn unwatch(&self, oper: Operation) {
-        let mut inner = self.inner.lock().unwrap();
-        inner.unwatch(oper);
-        self.is_empty.store(
-            inner.selectors.is_empty() && inner.observers.is_empty(),
-            Ordering::SeqCst,
-        );
-    }
+    pub(crate) fn unwatch(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Notifies all threads that the channel is disconnected.
     #[inline]

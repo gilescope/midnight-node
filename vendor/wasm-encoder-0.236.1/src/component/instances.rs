@@ -12,13 +12,13 @@ pub enum ModuleArg {
 }
 
 impl Encode for ModuleArg {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let (sort, idx) = match self {
-            Self::Instance(idx) => (CORE_INSTANCE_SORT, *idx),
-        };
-        sink.push(sort);
-        idx.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An encoder for the core instance section of WebAssembly components.
@@ -45,19 +45,19 @@ pub struct InstanceSection {
 
 impl InstanceSection {
     /// Create a new core instance section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of instances in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an instance by instantiating a core module.
     pub fn instantiate<A, S>(&mut self, module_index: u32, args: A) -> &mut Self
@@ -65,18 +65,18 @@ impl InstanceSection {
         A: IntoIterator<Item = (S, ModuleArg)>,
         A::IntoIter: ExactSizeIterator,
         S: AsRef<str>,
-    {
-        let args = args.into_iter();
-        self.bytes.push(0x00);
-        module_index.encode(&mut self.bytes);
-        args.len().encode(&mut self.bytes);
-        for (name, arg) in args {
-            name.as_ref().encode(&mut self.bytes);
-            arg.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define an instance by exporting core WebAssembly items.
     pub fn export_items<E, S>(&mut self, exports: E) -> &mut Self
@@ -84,30 +84,30 @@ impl InstanceSection {
         E: IntoIterator<Item = (S, ExportKind, u32)>,
         E::IntoIter: ExactSizeIterator,
         S: AsRef<str>,
-    {
-        let exports = exports.into_iter();
-        self.bytes.push(0x01);
-        exports.len().encode(&mut self.bytes);
-        for (name, kind, index) in exports {
-            name.as_ref().encode(&mut self.bytes);
-            kind.encode(&mut self.bytes);
-            index.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for InstanceSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for InstanceSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::CoreInstance.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// An encoder for the instance section of WebAssembly components.
@@ -134,19 +134,19 @@ pub struct ComponentInstanceSection {
 
 impl ComponentInstanceSection {
     /// Create a new instance section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of instances in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an instance by instantiating a component.
     pub fn instantiate<A, S>(&mut self, component_index: u32, args: A) -> &mut Self
@@ -154,47 +154,47 @@ impl ComponentInstanceSection {
         A: IntoIterator<Item = (S, ComponentExportKind, u32)>,
         A::IntoIter: ExactSizeIterator,
         S: AsRef<str>,
-    {
-        let args = args.into_iter();
-        self.bytes.push(0x00);
-        component_index.encode(&mut self.bytes);
-        args.len().encode(&mut self.bytes);
-        for (name, kind, index) in args {
-            name.as_ref().encode(&mut self.bytes);
-            kind.encode(&mut self.bytes);
-            index.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define an instance by exporting items.
     pub fn export_items<'a, E>(&mut self, exports: E) -> &mut Self
     where
         E: IntoIterator<Item = (&'a str, ComponentExportKind, u32)>,
         E::IntoIter: ExactSizeIterator,
-    {
-        let exports = exports.into_iter();
-        self.bytes.push(0x01);
-        exports.len().encode(&mut self.bytes);
-        for (name, kind, index) in exports {
-            crate::encode_component_export_name(&mut self.bytes, name);
-            kind.encode(&mut self.bytes);
-            index.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for ComponentInstanceSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ComponentInstanceSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Instance.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

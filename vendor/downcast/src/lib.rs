@@ -68,18 +68,18 @@ pub struct TypeMismatch {
 impl TypeMismatch {
     pub fn new<T, O>(found_obj: &O) -> Self
         where T: Any + ?Sized, O: Any + ?Sized
-    {
-        TypeMismatch {
-            expected: type_name::<T>(),
-            found: found_obj.type_name(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl Display for TypeMismatch {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "Type mismatch: Expected '{}', found '{}'!", self.expected, self.found)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -93,25 +93,25 @@ pub struct DowncastError<O> {
 }
 
 impl<O> DowncastError<O> {
-    pub fn new(mismatch: TypeMismatch, object: O) -> Self {
-        Self{ mismatch, object }
-    }
+    pub fn new(mismatch: TypeMismatch, object: O) -> Self { unreachable!() 
+
+}
     pub fn type_mismatch(&self) -> TypeMismatch { self.mismatch }
     pub fn into_object(self) -> O { self.object }
 }
 
 impl<O> Debug for DowncastError<O> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("DowncastError")
-            .field("mismatch", &self.mismatch)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<O> Display for DowncastError<O> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(&self.mismatch, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -124,55 +124,55 @@ pub trait Downcast<T>: Any
 {
     fn is_type(&self) -> bool { self.type_id() == TypeId::of::<T>() }
 
-    fn downcast_ref(&self) -> Result<&T, TypeMismatch> {
-        if self.is_type() {
-            Ok(self.as_any().downcast_ref().unwrap())
-        } else {
-            Err(TypeMismatch::new::<T, Self>(self))
-        }
-    }
+    fn downcast_ref(&self) -> Result<&T, TypeMismatch> { unreachable!() 
 
-    fn downcast_mut(&mut self) -> Result<&mut T, TypeMismatch> {
-        if self.is_type() {
-            Ok(self.as_any_mut().downcast_mut().unwrap())
-        } else {
-            Err(TypeMismatch::new::<T, Self>(self))
-        }
-    }
 
-    #[cfg(feature = "std")]
-    fn downcast(self: Box<Self>) -> Result<Box<T>, DowncastError<Box<Self>>> {
-        if self.is_type() {
-            Ok(self.into_any().downcast().unwrap())
-        } else {
-            let mismatch = TypeMismatch::new::<T, Self>(&*self);
-            Err(DowncastError::new(mismatch, self))
-        }
-    }
+
+
+
+}
+
+    fn downcast_mut(&mut self) -> Result<&mut T, TypeMismatch> { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(feature = "std")]
-    fn downcast_rc(self: Rc<Self>) -> Result<Rc<T>, DowncastError<Rc<Self>>> {
-        if self.is_type() {
-            Ok(self.into_any_rc().downcast().unwrap())
-        } else {
-            let mismatch = TypeMismatch::new::<T, Self>(&*self);
-            Err(DowncastError::new(mismatch, self))
-        }
-    }
+    fn downcast(self: Box<Self>) -> Result<Box<T>, DowncastError<Box<Self>>> { unreachable!() 
+
+
+
+
+
+
+}
+
+    #[cfg(feature = "std")]
+    fn downcast_rc(self: Rc<Self>) -> Result<Rc<T>, DowncastError<Rc<Self>>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 pub trait DowncastSync<T>: Downcast<T> + AnySync
     where T: AnySync
 {
-    fn downcast_arc(self: Arc<Self>) -> Result<Arc<T>, DowncastError<Arc<Self>>> {
-        if self.is_type() {
-            Ok(self.into_any_arc().downcast().unwrap())
-        } else {
-            let mismatch = TypeMismatch::new::<T, Self>(&*self);
-            Err(DowncastError::new(mismatch, self))
-        }
-    }
+    fn downcast_arc(self: Arc<Self>) -> Result<Arc<T>, DowncastError<Arc<Self>>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ++++++++++++++++++++ macros ++++++++++++++++++++

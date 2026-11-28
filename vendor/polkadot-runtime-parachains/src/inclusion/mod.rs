@@ -75,15 +75,15 @@ pub trait WeightInfo {
 
 pub struct TestWeightInfo;
 impl WeightInfo for TestWeightInfo {
-	fn enact_candidate(_u: u32, _h: u32, _c: u32) -> Weight {
-		Weight::zero()
-	}
+	fn enact_candidate(_u: u32, _h: u32, _c: u32) -> Weight { unreachable!() 
+
+}
 }
 
 impl WeightInfo for () {
-	fn enact_candidate(_u: u32, _h: u32, _c: u32) -> Weight {
-		Weight::zero()
-	}
+	fn enact_candidate(_u: u32, _h: u32, _c: u32) -> Weight { unreachable!() 
+
+}
 }
 
 /// Maximum value that `config.max_upward_message_size` can be set to.
@@ -118,45 +118,45 @@ pub struct CandidatePendingAvailability<H, N> {
 
 impl<H, N> CandidatePendingAvailability<H, N> {
 	/// Get the availability votes on the candidate.
-	pub(crate) fn availability_votes(&self) -> &BitVec<u8, BitOrderLsb0> {
-		&self.availability_votes
-	}
+	pub(crate) fn availability_votes(&self) -> &BitVec<u8, BitOrderLsb0> { unreachable!() 
+
+}
 
 	/// Get the relay-chain block number this was backed in.
 	pub(crate) fn backed_in_number(&self) -> N
 	where
 		N: Clone,
-	{
-		self.backed_in_number.clone()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Get the core index.
-	pub(crate) fn core_occupied(&self) -> CoreIndex {
-		self.core
-	}
+	pub(crate) fn core_occupied(&self) -> CoreIndex { unreachable!() 
+
+}
 
 	/// Get the candidate hash.
-	pub(crate) fn candidate_hash(&self) -> CandidateHash {
-		self.hash
-	}
+	pub(crate) fn candidate_hash(&self) -> CandidateHash { unreachable!() 
+
+}
 
 	/// Get the candidate descriptor.
-	pub(crate) fn candidate_descriptor(&self) -> &CandidateDescriptor<H> {
-		&self.descriptor
-	}
+	pub(crate) fn candidate_descriptor(&self) -> &CandidateDescriptor<H> { unreachable!() 
+
+}
 
 	/// Get the candidate commitments.
-	pub(crate) fn candidate_commitments(&self) -> &CandidateCommitments {
-		&self.commitments
-	}
+	pub(crate) fn candidate_commitments(&self) -> &CandidateCommitments { unreachable!() 
+
+}
 
 	/// Get the candidate's relay parent's number.
 	pub(crate) fn relay_parent_number(&self) -> N
 	where
 		N: Clone,
-	{
-		self.relay_parent_number.clone()
-	}
+	{ unreachable!() 
+
+}
 
 	#[cfg(any(feature = "runtime-benchmarks", test))]
 	pub(crate) fn new(
@@ -209,9 +209,9 @@ pub trait QueueFootprinter {
 impl QueueFootprinter for () {
 	type Origin = UmpQueueId;
 
-	fn message_count(_: Self::Origin) -> u64 {
-		0
-	}
+	fn message_count(_: Self::Origin) -> u64 { unreachable!() 
+
+}
 }
 
 /// Aggregate message origin for the `MessageQueue` pallet.
@@ -242,10 +242,10 @@ pub enum UmpQueueId {
 
 #[cfg(feature = "runtime-benchmarks")]
 impl From<u32> for AggregateMessageOrigin {
-	fn from(n: u32) -> Self {
-		// Some dummy for the benchmarks.
-		Self::Ump(UmpQueueId::Para(n.into()))
-	}
+	fn from(n: u32) -> Self { unreachable!() 
+
+
+}
 }
 
 /// The maximal length of a UMP message.
@@ -384,27 +384,27 @@ enum AcceptanceCheckErr {
 }
 
 impl From<dmp::ProcessedDownwardMessagesAcceptanceErr> for AcceptanceCheckErr {
-	fn from(_: dmp::ProcessedDownwardMessagesAcceptanceErr) -> Self {
-		Self::ProcessedDownwardMessages
-	}
+	fn from(_: dmp::ProcessedDownwardMessagesAcceptanceErr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UmpAcceptanceCheckErr> for AcceptanceCheckErr {
-	fn from(_: UmpAcceptanceCheckErr) -> Self {
-		Self::UpwardMessages
-	}
+	fn from(_: UmpAcceptanceCheckErr) -> Self { unreachable!() 
+
+}
 }
 
 impl<BlockNumber> From<hrmp::HrmpWatermarkAcceptanceErr<BlockNumber>> for AcceptanceCheckErr {
-	fn from(_: hrmp::HrmpWatermarkAcceptanceErr<BlockNumber>) -> Self {
-		Self::HrmpWatermark
-	}
+	fn from(_: hrmp::HrmpWatermarkAcceptanceErr<BlockNumber>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<hrmp::OutboundHrmpAcceptanceErr> for AcceptanceCheckErr {
-	fn from(_: hrmp::OutboundHrmpAcceptanceErr) -> Self {
-		Self::OutboundHrmp
-	}
+	fn from(_: hrmp::OutboundHrmpAcceptanceErr) -> Self { unreachable!() 
+
+}
 }
 
 /// An error returned by [`Pallet::check_upward_messages`] that indicates a violation of one of
@@ -425,40 +425,40 @@ pub(crate) enum UmpAcceptanceCheckErr {
 }
 
 impl fmt::Debug for UmpAcceptanceCheckErr {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		match *self {
-			UmpAcceptanceCheckErr::MoreMessagesThanPermitted { sent, permitted } => write!(
-				fmt,
-				"more upward messages than permitted by config ({} > {})",
-				sent, permitted,
-			),
-			UmpAcceptanceCheckErr::MessageSize { idx, msg_size, max_size } => write!(
-				fmt,
-				"upward message idx {} larger than permitted by config ({} > {})",
-				idx, msg_size, max_size,
-			),
-			UmpAcceptanceCheckErr::CapacityExceeded { count, limit } => write!(
-				fmt,
-				"the ump queue would have more items than permitted by config ({} > {})",
-				count, limit,
-			),
-			UmpAcceptanceCheckErr::TotalSizeExceeded { total_size, limit } => write!(
-				fmt,
-				"the ump queue would have grown past the max size permitted by config ({} > {})",
-				total_size, limit,
-			),
-			UmpAcceptanceCheckErr::IsOffboarding => {
-				write!(fmt, "upward message rejected because the para is off-boarding")
-			},
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Block initialization logic, called by initializer.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Block finalization logic, called by initializer.
 	pub(crate) fn initializer_finalize() {}
@@ -467,23 +467,23 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn initializer_on_new_session(
 		_notification: &crate::initializer::SessionChangeNotification<BlockNumberFor<T>>,
 		outgoing_paras: &[ParaId],
-	) {
-		// unlike most drain methods, drained elements are not cleared on `Drop` of the iterator
-		// and require consumption.
-		for _ in PendingAvailability::<T>::drain() {}
+	) { unreachable!() 
 
-		Self::cleanup_outgoing_ump_dispatch_queues(outgoing_paras);
-	}
 
-	pub(crate) fn cleanup_outgoing_ump_dispatch_queues(outgoing: &[ParaId]) {
-		for outgoing_para in outgoing {
-			Self::cleanup_outgoing_ump_dispatch_queue(*outgoing_para);
-		}
-	}
 
-	pub(crate) fn cleanup_outgoing_ump_dispatch_queue(para: ParaId) {
-		T::MessageQueue::sweep_queue(AggregateMessageOrigin::Ump(UmpQueueId::Para(para)));
-	}
+
+
+}
+
+	pub(crate) fn cleanup_outgoing_ump_dispatch_queues(outgoing: &[ParaId]) { unreachable!() 
+
+
+
+}
+
+	pub(crate) fn cleanup_outgoing_ump_dispatch_queue(para: ParaId) { unreachable!() 
+
+}
 
 	pub(crate) fn get_occupied_cores(
 	) -> impl Iterator<Item = (CoreIndex, CandidatePendingAvailability<T::Hash, BlockNumberFor<T>>)>
@@ -504,112 +504,112 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn update_pending_availability_and_get_freed_cores(
 		validators: &[ValidatorId],
 		signed_bitfields: SignedAvailabilityBitfields,
-	) -> (Weight, Vec<(CoreIndex, CandidateHash)>) {
-		let threshold = availability_threshold(validators.len());
+	) -> (Weight, Vec<(CoreIndex, CandidateHash)>) { unreachable!() 
 
-		let mut votes_per_core: BTreeMap<CoreIndex, BTreeSet<ValidatorIndex>> = BTreeMap::new();
 
-		for (checked_bitfield, validator_index) in
-			signed_bitfields.into_iter().map(|signed_bitfield| {
-				let validator_idx = signed_bitfield.validator_index();
-				let checked_bitfield = signed_bitfield.into_payload();
-				(checked_bitfield, validator_idx)
-			}) {
-			for (bit_idx, _) in checked_bitfield.0.iter().enumerate().filter(|(_, is_av)| **is_av) {
-				let core_index = CoreIndex(bit_idx as u32);
-				votes_per_core
-					.entry(core_index)
-					.or_insert_with(|| BTreeSet::new())
-					.insert(validator_index);
-			}
-		}
 
-		let mut freed_cores = vec![];
-		let mut weight = Weight::zero();
 
-		let pending_paraids: Vec<_> = PendingAvailability::<T>::iter_keys().collect();
-		for paraid in pending_paraids {
-			PendingAvailability::<T>::mutate(paraid, |candidates| {
-				if let Some(candidates) = candidates {
-					let mut last_enacted_index: Option<usize> = None;
 
-					for (candidate_index, candidate) in candidates.iter_mut().enumerate() {
-						if let Some(validator_indices) = votes_per_core.remove(&candidate.core) {
-							for validator_index in validator_indices.iter() {
-								// defensive check - this is constructed by loading the
-								// availability bitfield record, which is always `Some` if
-								// the core is occupied - that's why we're here.
-								if let Some(mut bit) =
-									candidate.availability_votes.get_mut(validator_index.0 as usize)
-								{
-									*bit = true;
-								}
-							}
-						}
 
-						// We check for the candidate's availability even if we didn't get any new
-						// bitfields for its core, as it may have already been available at a
-						// previous block but wasn't enacted due to its predecessors not being
-						// available.
-						if candidate.availability_votes.count_ones() >= threshold {
-							// We can only enact a candidate if we've enacted all of its
-							// predecessors already.
-							let can_enact = if candidate_index == 0 {
-								last_enacted_index == None
-							} else {
-								let prev_candidate_index = usize::try_from(candidate_index - 1)
-									.expect("Previous `if` would have caught a 0 candidate index.");
-								matches!(last_enacted_index, Some(old_index) if old_index == prev_candidate_index)
-							};
 
-							if can_enact {
-								last_enacted_index = Some(candidate_index);
-							}
-						}
-					}
 
-					// Trim the pending availability candidates storage and enact candidates of this
-					// para now.
-					if let Some(last_enacted_index) = last_enacted_index {
-						let evicted_candidates = candidates.drain(0..=last_enacted_index);
-						for candidate in evicted_candidates {
-							freed_cores.push((candidate.core, candidate.hash));
 
-							let receipt = CommittedCandidateReceipt {
-								descriptor: candidate.descriptor,
-								commitments: candidate.commitments,
-							};
 
-							let has_runtime_upgrade =
-								receipt.commitments.new_validation_code.as_ref().map_or(0, |_| 1);
-							let u = receipt.commitments.upward_messages.len() as u32;
-							let h = receipt.commitments.horizontal_messages.len() as u32;
-							let enact_weight = <T as Config>::WeightInfo::enact_candidate(
-								u,
-								h,
-								has_runtime_upgrade,
-							);
-							Self::enact_candidate(
-								candidate.relay_parent_number,
-								receipt,
-								candidate.backers,
-								candidate.availability_votes,
-								candidate.core,
-								candidate.backing_group,
-							);
-							weight.saturating_accrue(enact_weight);
-						}
-					}
-				}
-			});
-		}
-		// For relay chain blocks, we're (ab)using the proof size
-		// to limit the raw transaction size of `ParaInherent` and
-		// there's no state proof (aka PoV) associated with it.
-		// Since we already accounted for bitfields size, we should
-		// not include `enact_candidate` PoV impact here.
-		(weight.set_proof_size(0), freed_cores)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Process candidates that have been backed. Provide a set of
 	/// candidates along with their scheduled cores.
@@ -633,216 +633,216 @@ impl<T: Config> Pallet<T> {
 	>
 	where
 		GV: Fn(GroupIndex) -> Option<Vec<ValidatorIndex>>,
-	{
-		if candidates.is_empty() {
-			return Ok(Default::default());
-		}
+	{ unreachable!() 
 
-		let now = frame_system::Pallet::<T>::block_number();
-		let validators = shared::ActiveValidatorKeys::<T>::get();
 
-		// Collect candidate receipts with backers.
-		let mut candidate_receipt_with_backing_validator_indices =
-			Vec::with_capacity(candidates.len());
 
-		for (para_id, para_candidates) in candidates {
-			let mut latest_head_data = match Self::para_latest_head_data(para_id) {
-				None => {
-					defensive!("Latest included head data for paraid {:?} is None", para_id);
-					continue;
-				},
-				Some(latest_head_data) => latest_head_data,
-			};
 
-			for (candidate, core) in para_candidates.iter() {
-				let candidate_hash = candidate.candidate().hash();
 
-				// The previous context is None, as it's already checked during candidate
-				// sanitization.
-				let check_ctx = CandidateCheckContext::<T>::new(None);
-				let relay_parent_number = check_ctx
-					.verify_backed_candidate(candidate.candidate(), latest_head_data.clone())?;
 
-				let scheduling_parent = candidate.descriptor().scheduling_parent();
 
-				let (_, scheduling_parent_number) = allowed_scheduling_parents
-					.acquire_info(scheduling_parent)
-					.ok_or(Error::<T>::DisallowedSchedulingParent)?;
 
-				// The candidate based upon scheduling parent `N` should be backed by a
-				// group assigned to core at block `N + 1`. Thus,
-				// `scheduling_parent_number + 1` will always land in the current
-				// session.
-				let group_idx = scheduler::Pallet::<T>::group_assigned_to_core(
-					*core,
-					scheduling_parent_number + One::one(),
-				)
-				.ok_or_else(|| {
-					log::warn!(
-						target: LOG_TARGET,
-						"Failed to compute group index for candidate {:?}",
-						candidate_hash
-					);
-					Error::<T>::InvalidAssignment
-				})?;
-				let group_vals =
-					group_validators(group_idx).ok_or_else(|| Error::<T>::InvalidGroupIndex)?;
 
-				// Check backing vote count and validity.
-				let (backers, backer_idx_and_attestation) =
-					Self::check_backing_votes(candidate, &validators, group_vals)?;
 
-				// Found a valid candidate.
-				latest_head_data = candidate.candidate().commitments.head_data.clone();
-				candidate_receipt_with_backing_validator_indices
-					.push((candidate.receipt(), backer_idx_and_attestation));
 
-				// Update storage now
-				PendingAvailability::<T>::mutate(&para_id, |pending_availability| {
-					let new_candidate = CandidatePendingAvailability {
-						core: *core,
-						hash: candidate_hash,
-						descriptor: candidate.candidate().descriptor.clone(),
-						commitments: candidate.candidate().commitments.clone(),
-						// initialize all availability votes to 0.
-						availability_votes: bitvec::bitvec![u8, BitOrderLsb0; 0; validators.len()],
-						relay_parent_number,
-						backers: backers.to_bitvec(),
-						backed_in_number: now,
-						backing_group: group_idx,
-					};
 
-					if let Some(pending_availability) = pending_availability {
-						pending_availability.push_back(new_candidate);
-					} else {
-						*pending_availability =
-							Some([new_candidate].into_iter().collect::<VecDeque<_>>())
-					}
-				});
 
-				// Deposit backed event.
-				Self::deposit_event(Event::<T>::CandidateBacked(
-					candidate.candidate().to_plain(),
-					candidate.candidate().commitments.head_data.clone(),
-					*core,
-					group_idx,
-				));
-			}
-		}
 
-		Ok(candidate_receipt_with_backing_validator_indices)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Get the latest backed output head data of this para (including pending availability).
-	pub(crate) fn para_latest_head_data(para_id: &ParaId) -> Option<HeadData> {
-		match PendingAvailability::<T>::get(para_id).and_then(|pending_candidates| {
-			pending_candidates.back().map(|x| x.commitments.head_data.clone())
-		}) {
-			Some(head_data) => Some(head_data),
-			None => paras::Heads::<T>::get(para_id),
-		}
-	}
+	pub(crate) fn para_latest_head_data(para_id: &ParaId) -> Option<HeadData> { unreachable!() 
+
+
+
+
+
+
+}
 
 	// Get the relay parent number of the most recent candidate (including pending availability).
-	pub(crate) fn para_most_recent_context(para_id: &ParaId) -> Option<BlockNumberFor<T>> {
-		match PendingAvailability::<T>::get(para_id)
-			.and_then(|pending_candidates| pending_candidates.back().map(|x| x.relay_parent_number))
-		{
-			Some(relay_parent_number) => Some(relay_parent_number),
-			None => paras::MostRecentContext::<T>::get(para_id),
-		}
-	}
+	pub(crate) fn para_most_recent_context(para_id: &ParaId) -> Option<BlockNumberFor<T>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn check_backing_votes(
 		backed_candidate: &BackedCandidate<T::Hash>,
 		validators: &[ValidatorId],
 		group_vals: Vec<ValidatorIndex>,
-	) -> Result<(BitVec<u8, BitOrderLsb0>, Vec<(ValidatorIndex, ValidityAttestation)>), Error<T>> {
-		let minimum_backing_votes = configuration::ActiveConfig::<T>::get().minimum_backing_votes;
+	) -> Result<(BitVec<u8, BitOrderLsb0>, Vec<(ValidatorIndex, ValidityAttestation)>), Error<T>> { unreachable!() 
 
-		let mut backers = bitvec::bitvec![u8, BitOrderLsb0; 0; validators.len()];
-		let signing_context = SigningContext {
-			parent_hash: backed_candidate.candidate().descriptor.scheduling_parent(),
-			session_index: shared::CurrentSessionIndex::<T>::get(),
-		};
 
-		let (validator_indices, _) = backed_candidate.validator_indices_and_core_index();
 
-		// check the signatures in the backing and that it is a majority.
-		let maybe_amount_validated = polkadot_primitives::check_candidate_backing(
-			backed_candidate.candidate().hash(),
-			backed_candidate.validity_votes(),
-			validator_indices,
-			&signing_context,
-			group_vals.len(),
-			|intra_group_vi| {
-				group_vals
-					.get(intra_group_vi)
-					.and_then(|vi| validators.get(vi.0 as usize))
-					.map(|v| v.clone())
-			},
-		);
 
-		match maybe_amount_validated {
-			Ok(amount_validated) => ensure!(
-				amount_validated >=
-					effective_minimum_backing_votes(group_vals.len(), minimum_backing_votes),
-				Error::<T>::InsufficientBacking,
-			),
-			Err(()) => {
-				Err(Error::<T>::InvalidBacking)?;
-			},
-		}
 
-		let mut backer_idx_and_attestation =
-			Vec::<(ValidatorIndex, ValidityAttestation)>::with_capacity(
-				validator_indices.count_ones(),
-			);
 
-		for ((bit_idx, _), attestation) in validator_indices
-			.iter()
-			.enumerate()
-			.filter(|(_, signed)| **signed)
-			.zip(backed_candidate.validity_votes().iter().cloned())
-		{
-			let val_idx = group_vals.get(bit_idx).expect("this query succeeded above; qed");
-			backer_idx_and_attestation.push((*val_idx, attestation));
 
-			backers.set(val_idx.0 as _, true);
-		}
 
-		Ok((backers, backer_idx_and_attestation))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Run the acceptance criteria checks on the given candidate commitments.
 	pub(crate) fn check_validation_outputs_for_runtime_api(
 		para_id: ParaId,
 		relay_parent_number: BlockNumberFor<T>,
 		validation_outputs: polkadot_primitives::CandidateCommitments,
-	) -> bool {
-		let prev_context = Self::para_most_recent_context(&para_id);
-		let check_ctx = CandidateCheckContext::<T>::new(prev_context);
+	) -> bool { unreachable!() 
 
-		if let Err(err) = check_ctx.check_validation_outputs(
-			para_id,
-			relay_parent_number,
-			&validation_outputs.head_data,
-			&validation_outputs.new_validation_code,
-			validation_outputs.processed_downward_messages,
-			&validation_outputs.upward_messages,
-			BlockNumberFor::<T>::from(validation_outputs.hrmp_watermark),
-			&validation_outputs.horizontal_messages,
-		) {
-			log::debug!(
-				target: LOG_TARGET,
-				"Validation outputs checking for parachain `{}` failed, error: {:?}",
-				u32::from(para_id), err
-			);
-			false
-		} else {
-			true
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn enact_candidate(
 		relay_parent_number: BlockNumberFor<T>,
@@ -851,197 +851,197 @@ impl<T: Config> Pallet<T> {
 		availability_votes: BitVec<u8, BitOrderLsb0>,
 		core_index: CoreIndex,
 		backing_group: GroupIndex,
-	) {
-		let plain = receipt.to_plain();
-		let commitments = receipt.commitments;
-		let config = configuration::ActiveConfig::<T>::get();
+	) { unreachable!() 
 
-		T::RewardValidators::reward_backing(
-			backers
-				.iter()
-				.enumerate()
-				.filter(|(_, backed)| **backed)
-				.map(|(i, _)| ValidatorIndex(i as _)),
-		);
 
-		T::RewardValidators::reward_bitfields(
-			availability_votes
-				.iter()
-				.enumerate()
-				.filter(|(_, voted)| **voted)
-				.map(|(i, _)| ValidatorIndex(i as _)),
-		);
 
-		if let Some(new_code) = commitments.new_validation_code {
-			// Block number of candidate's inclusion.
-			let now = frame_system::Pallet::<T>::block_number();
 
-			paras::Pallet::<T>::schedule_code_upgrade(
-				receipt.descriptor.para_id(),
-				new_code,
-				now,
-				&config,
-				UpgradeStrategy::SetGoAheadSignal,
-			);
-		}
 
-		// enact the messaging facet of the candidate.
-		dmp::Pallet::<T>::prune_dmq(
-			receipt.descriptor.para_id(),
-			commitments.processed_downward_messages,
-		);
-		Self::receive_upward_messages(
-			receipt.descriptor.para_id(),
-			commitments.upward_messages.as_slice(),
-		);
-		hrmp::Pallet::<T>::prune_hrmp(
-			receipt.descriptor.para_id(),
-			BlockNumberFor::<T>::from(commitments.hrmp_watermark),
-		);
-		hrmp::Pallet::<T>::queue_outbound_hrmp(
-			receipt.descriptor.para_id(),
-			commitments.horizontal_messages,
-		);
 
-		Self::deposit_event(Event::<T>::CandidateIncluded(
-			plain,
-			commitments.head_data.clone(),
-			core_index,
-			backing_group,
-		));
 
-		paras::Pallet::<T>::note_new_head(
-			receipt.descriptor.para_id(),
-			commitments.head_data,
-			relay_parent_number,
-		);
-	}
 
-	pub(crate) fn relay_dispatch_queue_size(para_id: ParaId) -> (u32, u32) {
-		let fp = T::MessageQueue::footprint(AggregateMessageOrigin::Ump(UmpQueueId::Para(para_id)));
-		(fp.storage.count as u32, fp.storage.size as u32)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub(crate) fn relay_dispatch_queue_size(para_id: ParaId) -> (u32, u32) { unreachable!() 
+
+
+}
 
 	/// Check that all the upward messages sent by a candidate pass the acceptance criteria.
 	pub(crate) fn check_upward_messages(
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		para: ParaId,
 		upward_messages: &[UpwardMessage],
-	) -> Result<(), UmpAcceptanceCheckErr> {
-		// Filter any pending UMP signals and the separator.
-		let upward_messages = skip_ump_signals(upward_messages.iter()).collect::<Vec<_>>();
+	) -> Result<(), UmpAcceptanceCheckErr> { unreachable!() 
 
-		// Cannot send UMP messages while off-boarding.
-		if paras::Pallet::<T>::is_offboarding(para) {
-			ensure!(upward_messages.is_empty(), UmpAcceptanceCheckErr::IsOffboarding);
-		}
 
-		let additional_msgs = upward_messages.len() as u32;
-		if additional_msgs > config.max_upward_message_num_per_candidate {
-			return Err(UmpAcceptanceCheckErr::MoreMessagesThanPermitted {
-				sent: additional_msgs,
-				permitted: config.max_upward_message_num_per_candidate,
-			});
-		}
 
-		let (para_queue_count, mut para_queue_size) = Self::relay_dispatch_queue_size(para);
 
-		if para_queue_count.saturating_add(additional_msgs) > config.max_upward_queue_count {
-			return Err(UmpAcceptanceCheckErr::CapacityExceeded {
-				count: para_queue_count.saturating_add(additional_msgs).into(),
-				limit: config.max_upward_queue_count.into(),
-			});
-		}
 
-		for (idx, msg) in upward_messages.into_iter().enumerate() {
-			let msg_size = msg.len() as u32;
-			if msg_size > config.max_upward_message_size {
-				return Err(UmpAcceptanceCheckErr::MessageSize {
-					idx: idx as u32,
-					msg_size,
-					max_size: config.max_upward_message_size,
-				});
-			}
-			// make sure that the queue is not overfilled.
-			// we do it here only once since returning false invalidates the whole relay-chain
-			// block.
-			if para_queue_size.saturating_add(msg_size) > config.max_upward_queue_size {
-				return Err(UmpAcceptanceCheckErr::TotalSizeExceeded {
-					total_size: para_queue_size.saturating_add(msg_size).into(),
-					limit: config.max_upward_queue_size.into(),
-				});
-			}
-			para_queue_size.saturating_accrue(msg_size);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enqueues `upward_messages` from a `para`'s accepted candidate block.
 	///
 	/// This function is infallible since the candidate was already accepted and we therefore need
 	/// to deal with the messages as given. Messages that are too long will be ignored since such
 	/// candidates should have already been rejected in [`Self::check_upward_messages`].
-	pub(crate) fn receive_upward_messages(para: ParaId, upward_messages: &[Vec<u8>]) {
-		let bounded = skip_ump_signals(upward_messages.iter())
-			.filter_map(|d| {
-				BoundedSlice::try_from(&d[..])
-					.inspect_err(|_| {
-						defensive!("Accepted candidate contains too long msg, len=", d.len());
-					})
-					.ok()
-			})
-			.collect();
-		Self::receive_bounded_upward_messages(para, bounded)
-	}
+	pub(crate) fn receive_upward_messages(para: ParaId, upward_messages: &[Vec<u8>]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enqueues storage-bounded `upward_messages` from a `para`'s accepted candidate block.
 	pub(crate) fn receive_bounded_upward_messages(
 		para: ParaId,
 		messages: Vec<BoundedSlice<'_, u8, MaxUmpMessageLenOf<T>>>,
-	) {
-		let count = messages.len() as u32;
-		if count == 0 {
-			return;
-		}
+	) { unreachable!() 
 
-		T::MessageQueue::enqueue_messages(
-			messages.into_iter(),
-			AggregateMessageOrigin::Ump(UmpQueueId::Para(para)),
-		);
-		Self::deposit_event(Event::UpwardMessagesReceived { from: para, count });
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Cleans up all timed out candidates as well as their descendant candidates.
 	///
 	/// Returns a vector of cleaned-up core IDs.
-	pub(crate) fn free_timedout() -> Vec<CoreIndex> {
-		let timeout_pred = scheduler::Pallet::<T>::availability_timeout_predicate();
+	pub(crate) fn free_timedout() -> Vec<CoreIndex> { unreachable!() 
 
-		let timed_out: Vec<_> = Self::free_failed_cores(
-			|candidate| timeout_pred(candidate.backed_in_number).timed_out,
-			None,
-		)
-		.collect();
 
-		let mut timed_out_cores = Vec::with_capacity(timed_out.len());
-		for candidate in timed_out.iter() {
-			timed_out_cores.push(candidate.core);
 
-			let receipt = CandidateReceipt {
-				descriptor: candidate.descriptor.clone(),
-				commitments_hash: candidate.commitments.hash(),
-			};
 
-			Self::deposit_event(Event::<T>::CandidateTimedOut(
-				receipt,
-				candidate.commitments.head_data.clone(),
-				candidate.core,
-			));
-		}
 
-		timed_out_cores
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Cleans up all cores pending availability occupied by one of the disputed candidates or which
 	/// are descendants of a disputed candidate.
@@ -1049,14 +1049,14 @@ impl<T: Config> Pallet<T> {
 	/// Returns a vector of cleaned-up core IDs, along with the evicted candidate hashes.
 	pub(crate) fn free_disputed(
 		disputed: &BTreeSet<CandidateHash>,
-	) -> Vec<(CoreIndex, CandidateHash)> {
-		Self::free_failed_cores(
-			|candidate| disputed.contains(&candidate.hash),
-			Some(disputed.len()),
-		)
-		.map(|candidate| (candidate.core, candidate.hash))
-		.collect()
-	}
+	) -> Vec<(CoreIndex, CandidateHash)> { unreachable!() 
+
+
+
+
+
+
+}
 
 	// Clean up cores whose candidates are deemed as failed by the predicate. `pred` returns true if
 	// a candidate is considered failed.
@@ -1110,27 +1110,27 @@ impl<T: Config> Pallet<T> {
 	/// If there are multiple candidates pending availability for this para-id, it will enact all of
 	/// them. This should generally not be used but it is useful during execution of Runtime APIs,
 	/// where the changes to the state are expected to be discarded directly after.
-	pub(crate) fn force_enact(para: ParaId) {
-		PendingAvailability::<T>::mutate(&para, |candidates| {
-			if let Some(candidates) = candidates {
-				for candidate in candidates.drain(..) {
-					let receipt = CommittedCandidateReceipt {
-						descriptor: candidate.descriptor,
-						commitments: candidate.commitments,
-					};
+	pub(crate) fn force_enact(para: ParaId) { unreachable!() 
 
-					Self::enact_candidate(
-						candidate.relay_parent_number,
-						receipt,
-						candidate.backers,
-						candidate.availability_votes,
-						candidate.core,
-						candidate.backing_group,
-					);
-				}
-			}
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the first `CommittedCandidateReceipt` pending availability for the para provided, if
 	/// any.
@@ -1138,32 +1138,32 @@ impl<T: Config> Pallet<T> {
 	/// scaling. These candidates form a chain. This function returns the first in the chain.
 	pub(crate) fn first_candidate_pending_availability(
 		para: ParaId,
-	) -> Option<CommittedCandidateReceipt<T::Hash>> {
-		PendingAvailability::<T>::get(&para).and_then(|p| {
-			p.get(0).map(|p| CommittedCandidateReceipt {
-				descriptor: p.descriptor.clone(),
-				commitments: p.commitments.clone(),
-			})
-		})
-	}
+	) -> Option<CommittedCandidateReceipt<T::Hash>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns all the `CommittedCandidateReceipt` pending availability for the para provided, if
 	/// any.
 	pub(crate) fn candidates_pending_availability(
 		para: ParaId,
-	) -> Vec<CommittedCandidateReceipt<T::Hash>> {
-		<PendingAvailability<T>>::get(&para)
-			.map(|candidates| {
-				candidates
-					.into_iter()
-					.map(|candidate| CommittedCandidateReceipt {
-						descriptor: candidate.descriptor.clone(),
-						commitments: candidate.commitments.clone(),
-					})
-					.collect()
-			})
-			.unwrap_or_default()
-	}
+	) -> Vec<CommittedCandidateReceipt<T::Hash>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 const fn availability_threshold(n_validators: usize) -> usize {
@@ -1173,38 +1173,38 @@ const fn availability_threshold(n_validators: usize) -> usize {
 impl AcceptanceCheckErr {
 	/// Returns the same error so that it can be threaded through a needle of `DispatchError` and
 	/// ultimately returned from a `Dispatchable`.
-	fn strip_into_dispatch_err<T: Config>(self) -> Error<T> {
-		use AcceptanceCheckErr::*;
-		match self {
-			HeadDataTooLarge => Error::<T>::HeadDataTooLarge,
-			PrematureCodeUpgrade => Error::<T>::PrematureCodeUpgrade,
-			NewCodeTooLarge => Error::<T>::NewCodeTooLarge,
-			ProcessedDownwardMessages => Error::<T>::IncorrectDownwardMessageHandling,
-			UpwardMessages => Error::<T>::InvalidUpwardMessages,
-			HrmpWatermark => Error::<T>::HrmpWatermarkMishandling,
-			OutboundHrmp => Error::<T>::InvalidOutboundHrmp,
-		}
-	}
+	fn strip_into_dispatch_err<T: Config>(self) -> Error<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> OnQueueChanged<AggregateMessageOrigin> for Pallet<T> {
 	// Write back the remaining queue capacity into `relay_dispatch_queue_remaining_capacity`.
-	fn on_queue_changed(origin: AggregateMessageOrigin, fp: QueueFootprint) {
-		let para = match origin {
-			AggregateMessageOrigin::Ump(UmpQueueId::Para(p)) => p,
-		};
-		let QueueFootprint { storage: Footprint { count, size }, .. } = fp;
-		let (count, size) = (count.saturated_into(), size.saturated_into());
-		// TODO paritytech/polkadot#6283: Remove all usages of `relay_dispatch_queue_size`
-		#[allow(deprecated)]
-		well_known_keys::relay_dispatch_queue_size_typed(para).set((count, size));
+	fn on_queue_changed(origin: AggregateMessageOrigin, fp: QueueFootprint) { unreachable!() 
 
-		let config = configuration::ActiveConfig::<T>::get();
-		let remaining_count = config.max_upward_queue_count.saturating_sub(count);
-		let remaining_size = config.max_upward_queue_size.saturating_sub(size);
-		well_known_keys::relay_dispatch_queue_remaining_capacity(para)
-			.set((remaining_count, remaining_size));
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A collection of data required for checking a candidate.
@@ -1214,9 +1214,9 @@ pub(crate) struct CandidateCheckContext<T: Config> {
 }
 
 impl<T: Config> CandidateCheckContext<T> {
-	pub(crate) fn new(prev_context: Option<BlockNumberFor<T>>) -> Self {
-		Self { config: configuration::ActiveConfig::<T>::get(), prev_context }
-	}
+	pub(crate) fn new(prev_context: Option<BlockNumberFor<T>>) -> Self { unreachable!() 
+
+}
 
 	/// Execute verification of the candidate.
 	///
@@ -1237,85 +1237,85 @@ impl<T: Config> CandidateCheckContext<T> {
 		&self,
 		backed_candidate_receipt: &CommittedCandidateReceipt<<T as frame_system::Config>::Hash>,
 		parent_head_data: HeadData,
-	) -> Result<BlockNumberFor<T>, Error<T>> {
-		let para_id = backed_candidate_receipt.descriptor.para_id();
-		let relay_parent = backed_candidate_receipt.descriptor.relay_parent();
+	) -> Result<BlockNumberFor<T>, Error<T>> { unreachable!() 
 
-		// For V1: session_index() returns None, falls back to current session.
-		// For V2: session_index() returns the embedded value, which
-		//   check_descriptor_version_and_signals already verified == current session.
-		// For V3: session_index() returns the embedded value, which may differ from
-		//   current session (cross-session relay parents).
-		let session_index = backed_candidate_receipt
-			.descriptor
-			.session_index()
-			.unwrap_or_else(|| shared::CurrentSessionIndex::<T>::get());
 
-		// Check that the relay-parent is one of the allowed relay-parents.
-		let (state_root, relay_parent_number) = {
-			match shared::Pallet::<T>::get_relay_parent_info(session_index, relay_parent) {
-				None => return Err(Error::<T>::DisallowedRelayParent),
-				Some(info) => (info.state_root, info.number),
-			}
-		};
 
-		// Candidate's relay parent cannot move backwards.
-		if let Some(prev_context) = self.prev_context {
-			if relay_parent_number < prev_context {
-				return Err(Error::<T>::DisallowedRelayParent);
-			}
-		}
 
-		{
-			let persisted_validation_data = make_persisted_validation_data_with_parent::<T>(
-				relay_parent_number,
-				state_root,
-				parent_head_data,
-			);
 
-			let expected = persisted_validation_data.hash();
 
-			ensure!(
-				expected == backed_candidate_receipt.descriptor.persisted_validation_data_hash(),
-				Error::<T>::ValidationDataHashMismatch,
-			);
-		}
 
-		let validation_code_hash = paras::CurrentCodeHash::<T>::get(para_id)
-			// A candidate for a parachain without current validation code is not scheduled.
-			.ok_or_else(|| Error::<T>::UnscheduledCandidate)?;
-		ensure!(
-			backed_candidate_receipt.descriptor.validation_code_hash() == validation_code_hash,
-			Error::<T>::InvalidValidationCodeHash,
-		);
 
-		ensure!(
-			backed_candidate_receipt.descriptor.para_head() ==
-				backed_candidate_receipt.commitments.head_data.hash(),
-			Error::<T>::ParaHeadMismatch,
-		);
 
-		if let Err(err) = self.check_validation_outputs(
-			para_id,
-			relay_parent_number,
-			&backed_candidate_receipt.commitments.head_data,
-			&backed_candidate_receipt.commitments.new_validation_code,
-			backed_candidate_receipt.commitments.processed_downward_messages,
-			&backed_candidate_receipt.commitments.upward_messages,
-			BlockNumberFor::<T>::from(backed_candidate_receipt.commitments.hrmp_watermark),
-			&backed_candidate_receipt.commitments.horizontal_messages,
-		) {
-			log::debug!(
-				target: LOG_TARGET,
-				"Validation outputs checking during inclusion of a candidate {:?} for parachain `{}` failed, error: {:?}",
-				backed_candidate_receipt.hash(),
-				u32::from(para_id),
-				err
-			);
-			Err(err.strip_into_dispatch_err::<T>())?;
-		};
-		Ok(relay_parent_number)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Check the given outputs after candidate validation on whether it passes the acceptance
 	/// criteria.
@@ -1343,85 +1343,85 @@ impl<T: Config> CandidateCheckContext<T> {
 		upward_messages: &[polkadot_primitives::UpwardMessage],
 		hrmp_watermark: BlockNumberFor<T>,
 		horizontal_messages: &[polkadot_primitives::OutboundHrmpMessage<ParaId>],
-	) -> Result<(), AcceptanceCheckErr> {
-		// Safe convertions when `self.config.max_head_data_size` is in bounds of `usize` type.
-		let max_head_data_size = usize::try_from(self.config.max_head_data_size)
-			.map_err(|_| AcceptanceCheckErr::HeadDataTooLarge)?;
-		ensure!(head_data.0.len() <= max_head_data_size, AcceptanceCheckErr::HeadDataTooLarge);
+	) -> Result<(), AcceptanceCheckErr> { unreachable!() 
 
-		// if any, the code upgrade attempt is allowed.
-		if let Some(new_validation_code) = new_validation_code {
-			// Safe convertions when `self.config.max_code_size` is in bounds of `usize` type.
-			let max_code_size = usize::try_from(self.config.max_code_size)
-				.map_err(|_| AcceptanceCheckErr::NewCodeTooLarge)?;
 
-			ensure!(
-				paras::Pallet::<T>::can_upgrade_validation_code(para_id),
-				AcceptanceCheckErr::PrematureCodeUpgrade,
-			);
-			ensure!(
-				new_validation_code.0.len() <= max_code_size,
-				AcceptanceCheckErr::NewCodeTooLarge,
-			);
-		}
 
-		// check if the candidate passes the messaging acceptance criteria
-		dmp::Pallet::<T>::check_processed_downward_messages(
-			para_id,
-			relay_parent_number,
-			processed_downward_messages,
-		)
-		.map_err(|e| {
-			log::debug!(
-				target: LOG_TARGET,
-				"Check processed downward messages for parachain `{}` on relay parent number `{:?}` failed, error: {:?}",
-				u32::from(para_id),
-				relay_parent_number,
-				e
-			);
-			e
-		})?;
-		Pallet::<T>::check_upward_messages(&self.config, para_id, upward_messages).map_err(
-			|e| {
-				log::debug!(
-					target: LOG_TARGET,
-					"Check upward messages for parachain `{}` failed, error: {:?}",
-					u32::from(para_id),
-					e
-				);
-				e
-			},
-		)?;
-		hrmp::Pallet::<T>::check_hrmp_watermark(para_id, relay_parent_number, hrmp_watermark)
-			.map_err(|e| {
-				log::debug!(
-					target: LOG_TARGET,
-					"Check hrmp watermark for parachain `{}` on relay parent number `{:?}` failed, error: {:?}",
-					u32::from(para_id),
-					relay_parent_number,
-					e
-				);
-				e
-			})?;
-		hrmp::Pallet::<T>::check_outbound_hrmp(&self.config, para_id, horizontal_messages)
-			.map_err(|e| {
-				log::debug!(
-					target: LOG_TARGET,
-					"Check outbound hrmp for parachain `{}` failed, error: {:?}",
-					u32::from(para_id),
-					e
-				);
-				e
-			})?;
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> QueueFootprinter for Pallet<T> {
 	type Origin = UmpQueueId;
 
-	fn message_count(origin: Self::Origin) -> u64 {
-		T::MessageQueue::footprint(AggregateMessageOrigin::Ump(origin)).storage.count
-	}
+	fn message_count(origin: Self::Origin) -> u64 { unreachable!() 
+
+}
 }

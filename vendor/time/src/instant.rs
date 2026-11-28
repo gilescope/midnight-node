@@ -45,9 +45,9 @@ impl Instant {
     /// println!("{:?}", Instant::now());
     /// ```
     #[inline]
-    pub fn now() -> Self {
-        Self(StdInstant::now())
-    }
+    pub fn now() -> Self { unreachable!() 
+
+}
 
     /// Returns the amount of time elapsed since this instant was created. The duration will always
     /// be nonnegative if the instant is not synthetically created.
@@ -61,9 +61,9 @@ impl Instant {
     /// assert!(instant.elapsed() >= 1.milliseconds());
     /// ```
     #[inline]
-    pub fn elapsed(self) -> Duration {
-        Self::now() - self
-    }
+    pub fn elapsed(self) -> Duration { unreachable!() 
+
+}
 
     /// Returns `Some(t)` where `t` is the time `self + duration` if `t` can be represented as
     /// `Instant` (which means it's inside the bounds of the underlying data structure), `None`
@@ -77,16 +77,16 @@ impl Instant {
     /// assert_eq!(now.checked_add((-5).seconds()), Some(now + (-5).seconds()));
     /// ```
     #[inline]
-    pub fn checked_add(self, duration: Duration) -> Option<Self> {
-        if duration.is_zero() {
-            Some(self)
-        } else if duration.is_positive() {
-            self.0.checked_add(duration.unsigned_abs()).map(Self)
-        } else {
-            debug_assert!(duration.is_negative());
-            self.0.checked_sub(duration.unsigned_abs()).map(Self)
-        }
-    }
+    pub fn checked_add(self, duration: Duration) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `Some(t)` where `t` is the time `self - duration` if `t` can be represented as
     /// `Instant` (which means it's inside the bounds of the underlying data structure), `None`
@@ -100,16 +100,16 @@ impl Instant {
     /// assert_eq!(now.checked_sub((-5).seconds()), Some(now - (-5).seconds()));
     /// ```
     #[inline]
-    pub fn checked_sub(self, duration: Duration) -> Option<Self> {
-        if duration.is_zero() {
-            Some(self)
-        } else if duration.is_positive() {
-            self.0.checked_sub(duration.unsigned_abs()).map(Self)
-        } else {
-            debug_assert!(duration.is_negative());
-            self.0.checked_add(duration.unsigned_abs()).map(Self)
-        }
-    }
+    pub fn checked_sub(self, duration: Duration) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Obtain the inner [`std::time::Instant`].
     ///
@@ -127,16 +127,16 @@ impl Instant {
 
 impl From<StdInstant> for Instant {
     #[inline]
-    fn from(instant: StdInstant) -> Self {
-        Self(instant)
-    }
+    fn from(instant: StdInstant) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Instant> for StdInstant {
     #[inline]
-    fn from(instant: Instant) -> Self {
-        instant.0
-    }
+    fn from(instant: Instant) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub for Instant {
@@ -146,34 +146,34 @@ impl Sub for Instant {
     ///
     /// This may panic if an overflow occurs.
     #[inline]
-    fn sub(self, other: Self) -> Self::Output {
-        match self.0.cmp(&other.0) {
-            Ordering::Equal => Duration::ZERO,
-            Ordering::Greater => (self.0 - other.0)
-                .try_into()
-                .expect("overflow converting `std::time::Duration` to `time::Duration`"),
-            Ordering::Less => -Duration::try_from(other.0 - self.0)
-                .expect("overflow converting `std::time::Duration` to `time::Duration`"),
-        }
-    }
+    fn sub(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub<StdInstant> for Instant {
     type Output = Duration;
 
     #[inline]
-    fn sub(self, other: StdInstant) -> Self::Output {
-        self - Self(other)
-    }
+    fn sub(self, other: StdInstant) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<Instant> for StdInstant {
     type Output = Duration;
 
     #[inline]
-    fn sub(self, other: Instant) -> Self::Output {
-        Instant(self) - other
-    }
+    fn sub(self, other: Instant) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for Instant {
@@ -184,17 +184,17 @@ impl Add<Duration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add(self, duration: Duration) -> Self::Output {
-        if duration.is_positive() {
-            Self(self.0 + duration.unsigned_abs())
-        } else if duration.is_negative() {
-            #[expect(clippy::unchecked_time_subtraction)]
-            Self(self.0 - duration.unsigned_abs())
-        } else {
-            debug_assert!(duration.is_zero());
-            self
-        }
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Add<Duration> for StdInstant {
@@ -205,9 +205,9 @@ impl Add<Duration> for StdInstant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add(self, duration: Duration) -> Self::Output {
-        (Instant(self) + duration).0
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Add<StdDuration> for Instant {
@@ -218,9 +218,9 @@ impl Add<StdDuration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        Self(self.0 + duration)
-    }
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign<Duration> for Instant {
@@ -229,9 +229,9 @@ impl AddAssign<Duration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for Instant {
@@ -240,9 +240,9 @@ impl AddAssign<StdDuration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<Duration> for StdInstant {
@@ -251,9 +251,9 @@ impl AddAssign<Duration> for StdInstant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for Instant {
@@ -264,17 +264,17 @@ impl Sub<Duration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub(self, duration: Duration) -> Self::Output {
-        if duration.is_positive() {
-            #[expect(clippy::unchecked_time_subtraction)]
-            Self(self.0 - duration.unsigned_abs())
-        } else if duration.is_negative() {
-            Self(self.0 + duration.unsigned_abs())
-        } else {
-            debug_assert!(duration.is_zero());
-            self
-        }
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Sub<Duration> for StdInstant {
@@ -285,9 +285,9 @@ impl Sub<Duration> for StdInstant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub(self, duration: Duration) -> Self::Output {
-        (Instant(self) - duration).0
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<StdDuration> for Instant {
@@ -298,10 +298,10 @@ impl Sub<StdDuration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        #[expect(clippy::unchecked_time_subtraction)]
-        Self(self.0 - duration)
-    }
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl SubAssign<Duration> for Instant {
@@ -310,9 +310,9 @@ impl SubAssign<Duration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for Instant {
@@ -321,9 +321,9 @@ impl SubAssign<StdDuration> for Instant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<Duration> for StdInstant {
@@ -332,49 +332,49 @@ impl SubAssign<Duration> for StdInstant {
     /// This function may panic if the resulting point in time cannot be represented by the
     /// underlying data structure.
     #[inline]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl PartialEq<StdInstant> for Instant {
     #[inline]
-    fn eq(&self, rhs: &StdInstant) -> bool {
-        self.0.eq(rhs)
-    }
+    fn eq(&self, rhs: &StdInstant) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Instant> for StdInstant {
     #[inline]
-    fn eq(&self, rhs: &Instant) -> bool {
-        self.eq(&rhs.0)
-    }
+    fn eq(&self, rhs: &Instant) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<StdInstant> for Instant {
     #[inline]
-    fn partial_cmp(&self, rhs: &StdInstant) -> Option<Ordering> {
-        self.0.partial_cmp(rhs)
-    }
+    fn partial_cmp(&self, rhs: &StdInstant) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Instant> for StdInstant {
     #[inline]
-    fn partial_cmp(&self, rhs: &Instant) -> Option<Ordering> {
-        self.partial_cmp(&rhs.0)
-    }
+    fn partial_cmp(&self, rhs: &Instant) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl AsRef<StdInstant> for Instant {
     #[inline]
-    fn as_ref(&self) -> &StdInstant {
-        &self.0
-    }
+    fn as_ref(&self) -> &StdInstant { unreachable!() 
+
+}
 }
 
 impl Borrow<StdInstant> for Instant {
     #[inline]
-    fn borrow(&self) -> &StdInstant {
-        &self.0
-    }
+    fn borrow(&self) -> &StdInstant { unreachable!() 
+
+}
 }

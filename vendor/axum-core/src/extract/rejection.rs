@@ -18,23 +18,23 @@ impl FailedToBufferBody {
     pub(crate) fn from_err<E>(err: E) -> Self
     where
         E: Into<BoxError>,
-    {
-        // two layers of boxes here because `with_limited_body`
-        // wraps the `http_body_util::Limited` in a `axum_core::Body`
-        // which also wraps the error type
-        let box_error = match err.into().downcast::<Error>() {
-            Ok(err) => err.into_inner(),
-            Err(err) => err,
-        };
-        let box_error = match box_error.downcast::<Error>() {
-            Ok(err) => err.into_inner(),
-            Err(err) => err,
-        };
-        match box_error.downcast::<http_body_util::LengthLimitError>() {
-            Ok(err) => Self::LengthLimitError(LengthLimitError::from_err(err)),
-            Err(err) => Self::UnknownBodyError(UnknownBodyError::from_err(err)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 define_rejection! {

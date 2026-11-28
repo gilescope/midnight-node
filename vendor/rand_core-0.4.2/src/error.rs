@@ -53,27 +53,27 @@ impl ErrorKind {
     /// True if this kind of error may resolve itself on retry.
     /// 
     /// See also `should_wait()`.
-    pub fn should_retry(self) -> bool {
-        self != ErrorKind::Unavailable
-    }
+    pub fn should_retry(self) -> bool { unreachable!() 
+
+}
     
     /// True if we should retry but wait before retrying
     /// 
     /// This implies `should_retry()` is true.
-    pub fn should_wait(self) -> bool {
-        self == ErrorKind::NotReady
-    }
+    pub fn should_wait(self) -> bool { unreachable!() 
+
+}
     
     /// A description of this error kind
-    pub fn description(self) -> &'static str {
-        match self {
-            ErrorKind::Unavailable => "permanently unavailable",
-            ErrorKind::Unexpected => "unexpected failure",
-            ErrorKind::Transient => "transient failure",
-            ErrorKind::NotReady => "not ready yet",
-            ErrorKind::__Nonexhaustive => unreachable!(),
-        }
-    }
+    pub fn description(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 
@@ -97,14 +97,14 @@ pub struct Error {
 
 impl Error {
     /// Create a new instance, with specified kind and a message.
-    pub fn new(kind: ErrorKind, msg: &'static str) -> Self {
-        #[cfg(feature="std")] {
-            Error { kind, msg, cause: None }
-        }
-        #[cfg(not(feature="std"))] {
-            Error { kind, msg }
-        }
-    }
+    pub fn new(kind: ErrorKind, msg: &'static str) -> Self { unreachable!() 
+
+
+
+
+
+
+}
     
     /// Create a new instance, with specified kind, message, and a
     /// chained cause.
@@ -118,60 +118,60 @@ impl Error {
     #[cfg(feature="std")]
     pub fn with_cause<E>(kind: ErrorKind, msg: &'static str, cause: E) -> Self
         where E: Into<Box<stdError + Send + Sync>>
-    {
-        Error { kind, msg, cause: Some(cause.into()) }
-    }
+    { unreachable!() 
+
+}
     
     /// Create a new instance, with specified kind, message, and a
     /// chained cause.
     /// 
     /// In `no_std` mode the *cause* is ignored.
     #[cfg(not(feature="std"))]
-    pub fn with_cause<E>(kind: ErrorKind, msg: &'static str, _cause: E) -> Self {
-        Error { kind, msg }
-    }
+    pub fn with_cause<E>(kind: ErrorKind, msg: &'static str, _cause: E) -> Self { unreachable!() 
+
+}
     
     /// Take the cause, if any. This allows the embedded cause to be extracted.
     /// This uses `Option::take`, leaving `self` with no cause.
     #[cfg(feature="std")]
-    pub fn take_cause(&mut self) -> Option<Box<stdError + Send + Sync>> {
-        self.cause.take()
-    }
+    pub fn take_cause(&mut self) -> Option<Box<stdError + Send + Sync>> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        #[cfg(feature="std")] {
-            if let Some(ref cause) = self.cause {
-                return write!(f, "{} ({}); cause: {}",
-                        self.msg, self.kind.description(), cause);
-            }
-        }
-        write!(f, "{} ({})", self.msg, self.kind.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature="std")]
 impl stdError for Error {
-    fn description(&self) -> &str {
-        self.msg
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn cause(&self) -> Option<&stdError> {
-        self.cause.as_ref().map(|e| e.as_ref() as &stdError)
-    }
+}
+
+    fn cause(&self) -> Option<&stdError> { unreachable!() 
+
+}
 }
 
 #[cfg(feature="std")]
 impl From<Error> for io::Error {
-    fn from(error: Error) -> Self {
-        use std::io::ErrorKind::*;
-        match error.kind {
-            ErrorKind::Unavailable => io::Error::new(NotFound, error),
-            ErrorKind::Unexpected |
-            ErrorKind::Transient => io::Error::new(Other, error),
-            ErrorKind::NotReady => io::Error::new(WouldBlock, error),
-            ErrorKind::__Nonexhaustive => unreachable!(),
-        }
-    }
+    fn from(error: Error) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

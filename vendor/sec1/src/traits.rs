@@ -25,26 +25,26 @@ pub trait DecodeEcPrivateKey: Sized {
     /// -----BEGIN EC PRIVATE KEY-----
     /// ```
     #[cfg(feature = "pem")]
-    fn from_sec1_pem(s: &str) -> Result<Self> {
-        let (label, doc) = SecretDocument::from_pem(s)?;
-        EcPrivateKey::validate_pem_label(label)?;
-        Self::from_sec1_der(doc.as_bytes())
-    }
+    fn from_sec1_pem(s: &str) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Load SEC1 private key from an ASN.1 DER-encoded file on the local
     /// filesystem (binary format).
     #[cfg(feature = "std")]
-    fn read_sec1_der_file(path: impl AsRef<Path>) -> Result<Self> {
-        Self::from_sec1_der(SecretDocument::read_der_file(path)?.as_bytes())
-    }
+    fn read_sec1_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+}
 
     /// Load SEC1 private key from a PEM-encoded file on the local filesystem.
     #[cfg(all(feature = "pem", feature = "std"))]
-    fn read_sec1_pem_file(path: impl AsRef<Path>) -> Result<Self> {
-        let (label, doc) = SecretDocument::read_pem_file(path)?;
-        EcPrivateKey::validate_pem_label(&label)?;
-        Self::from_sec1_der(doc.as_bytes())
-    }
+    fn read_sec1_pem_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Serialize a [`EcPrivateKey`] to a SEC1 encoded document.
@@ -57,21 +57,21 @@ pub trait EncodeEcPrivateKey {
     ///
     /// To use the OS's native line endings, pass `Default::default()`.
     #[cfg(feature = "pem")]
-    fn to_sec1_pem(&self, line_ending: LineEnding) -> Result<Zeroizing<String>> {
-        let doc = self.to_sec1_der()?;
-        Ok(doc.to_pem(EcPrivateKey::PEM_LABEL, line_ending)?)
-    }
+    fn to_sec1_pem(&self, line_ending: LineEnding) -> Result<Zeroizing<String>> { unreachable!() 
+
+
+}
 
     /// Write ASN.1 DER-encoded SEC1 private key to the given path.
     #[cfg(feature = "std")]
-    fn write_sec1_der_file(&self, path: impl AsRef<Path>) -> Result<()> {
-        Ok(self.to_sec1_der()?.write_der_file(path)?)
-    }
+    fn write_sec1_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+}
 
     /// Write ASN.1 PEM-encoded SEC1 private key to the given path.
     #[cfg(all(feature = "pem", feature = "std"))]
-    fn write_sec1_pem_file(&self, path: impl AsRef<Path>, line_ending: LineEnding) -> Result<()> {
-        let doc = self.to_sec1_der()?;
-        Ok(doc.write_pem_file(path, EcPrivateKey::PEM_LABEL, line_ending)?)
-    }
+    fn write_sec1_pem_file(&self, path: impl AsRef<Path>, line_ending: LineEnding) -> Result<()> { unreachable!() 
+
+
+}
 }

@@ -7,64 +7,64 @@ use crate::LengthHint;
 impl core::ops::Add<LengthHint> for LengthHint {
     type Output = Self;
 
-    fn add(self, other: LengthHint) -> Self {
-        LengthHint(
-            self.0.saturating_add(other.0),
-            match (self.1, other.1) {
-                (Some(c), Some(d)) => c.checked_add(d),
-                _ => None,
-            },
-        )
-    }
+    fn add(self, other: LengthHint) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::ops::AddAssign<LengthHint> for LengthHint {
-    fn add_assign(&mut self, other: Self) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl core::iter::Sum<LengthHint> for LengthHint {
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = LengthHint>,
-    {
-        iter.fold(LengthHint::exact(0), core::ops::Add::add)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<usize> for LengthHint {
     type Output = Self;
 
-    fn add(self, other: usize) -> Self {
-        Self(
-            self.0.saturating_add(other),
-            self.1.and_then(|upper| upper.checked_add(other)),
-        )
-    }
+    fn add(self, other: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::ops::AddAssign<usize> for LengthHint {
-    fn add_assign(&mut self, other: usize) {
-        *self = *self + other;
-    }
+    fn add_assign(&mut self, other: usize) { unreachable!() 
+
+}
 }
 
 impl core::ops::Mul<usize> for LengthHint {
     type Output = Self;
 
-    fn mul(self, other: usize) -> Self {
-        Self(
-            self.0.saturating_mul(other),
-            self.1.and_then(|upper| upper.checked_mul(other)),
-        )
-    }
+    fn mul(self, other: usize) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::ops::MulAssign<usize> for LengthHint {
-    fn mul_assign(&mut self, other: usize) {
-        *self = *self * other;
-    }
+    fn mul_assign(&mut self, other: usize) { unreachable!() 
+
+}
 }
 
 impl core::ops::BitOr<LengthHint> for LengthHint {
@@ -96,30 +96,30 @@ impl core::ops::BitOr<LengthHint> for LengthHint {
     ///
     /// writeable::impl_display_with_writeable!(NonDeterministicWriteable);
     /// ```
-    fn bitor(self, other: LengthHint) -> Self {
-        LengthHint(
-            Ord::min(self.0, other.0),
-            match (self.1, other.1) {
-                (Some(c), Some(d)) => Some(Ord::max(c, d)),
-                _ => None,
-            },
-        )
-    }
+    fn bitor(self, other: LengthHint) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::ops::BitOrAssign<LengthHint> for LengthHint {
-    fn bitor_assign(&mut self, other: Self) {
-        *self = *self | other;
-    }
+    fn bitor_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 impl core::iter::Sum<usize> for LengthHint {
     fn sum<I>(iter: I) -> Self
     where
         I: Iterator<Item = usize>,
-    {
-        LengthHint::exact(iter.sum::<usize>())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

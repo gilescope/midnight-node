@@ -82,17 +82,17 @@ pub struct ProposerFactory<A, C> {
 }
 
 impl<A, C> Clone for ProposerFactory<A, C> {
-	fn clone(&self) -> Self {
-		Self {
-			spawn_handle: self.spawn_handle.clone(),
-			client: self.client.clone(),
-			transaction_pool: self.transaction_pool.clone(),
-			metrics: self.metrics.clone(),
-			default_block_size_limit: self.default_block_size_limit,
-			soft_deadline_percent: self.soft_deadline_percent,
-			telemetry: self.telemetry.clone(),
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A, C> ProposerFactory<A, C> {
@@ -123,9 +123,9 @@ impl<A, C> ProposerFactory<A, C> {
 		transaction_pool: Arc<A>,
 		prometheus: Option<&PrometheusRegistry>,
 		telemetry: Option<TelemetryHandle>,
-	) -> Self {
-		Self::new(spawn_handle, client, transaction_pool, prometheus, telemetry)
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Set the default block size limit in bytes.
 	///
@@ -134,9 +134,9 @@ impl<A, C> ProposerFactory<A, C> {
 	///
 	/// If there is no block size limit passed to [`sp_consensus::Proposer::propose`], this value
 	/// will be used.
-	pub fn set_default_block_size_limit(&mut self, limit: usize) {
-		self.default_block_size_limit = limit;
-	}
+	pub fn set_default_block_size_limit(&mut self, limit: usize) { unreachable!() 
+
+}
 
 	/// Set soft deadline percentage.
 	///
@@ -150,9 +150,9 @@ impl<A, C> ProposerFactory<A, C> {
 	/// we try in case they exhaust resources. Setting the value too high can
 	/// potentially open a DoS vector, where many "exhaust resources" transactions
 	/// are being tried with no success, hence block producer ends up creating an empty block.
-	pub fn set_soft_deadline(&mut self, percent: Percent) {
-		self.soft_deadline_percent = percent;
-	}
+	pub fn set_soft_deadline(&mut self, percent: Percent) { unreachable!() 
+
+}
 }
 
 impl<Block, C, A> ProposerFactory<A, C>

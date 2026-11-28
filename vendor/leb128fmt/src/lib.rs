@@ -455,19 +455,19 @@ enum InnerError {
 pub struct Error(InnerError);
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.0 {
-            InnerError::NeedMoreBytes => f.write_str("need more bytes"),
-            InnerError::InvalidEncoding => f.write_str("invalid encoding"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        None
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 impl Error {
@@ -546,39 +546,39 @@ where
         + UInt,
     <T as core::ops::Shr<u32>>::Output: PartialEq<T>,
     u8: TryFrom<<T as core::ops::BitAnd<T>>::Output>,
-{
-    if BITS < T::BITS && value >> BITS != T::from(0) {
-        return None;
-    }
+{ unreachable!() 
 
-    let mut index = *pos;
-    loop {
-        if output.len() <= index {
-            return None;
-        }
 
-        let mut b = match u8::try_from(value & T::from(0x7f)) {
-            Ok(b) => b,
-            Err(_) => unreachable!(),
-        };
 
-        value >>= 7;
 
-        let done = value == T::from(0);
 
-        if !done {
-            b |= 0x80;
-        }
 
-        output[index] = b;
-        index += 1;
 
-        if done {
-            let len = index - *pos;
-            *pos = index;
-            return Some(len);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encodes a given value into an output slice using a fixed set of bytes.
@@ -626,40 +626,40 @@ where
     T: Copy + core::ops::BitAnd + core::ops::Shr<u32> + core::ops::ShrAssign<u32> + From<u8> + UInt,
     <T as core::ops::Shr<u32>>::Output: PartialEq<T>,
     u8: TryFrom<<T as core::ops::BitAnd>::Output>,
-{
-    if BITS < T::BITS && value >> BITS != T::from(0) {
-        return None;
-    }
+{ unreachable!() 
 
-    if output[*pos..].len() < max_len::<BITS>() {
-        return None;
-    }
 
-    let mut index = *pos;
-    for _ in 0..(max_len::<BITS>() - 1) {
-        let mut b = match u8::try_from(value & T::from(0x7f)) {
-            Ok(b) => b,
-            Err(_) => unreachable!(),
-        };
 
-        b |= 0x80;
 
-        value >>= 7;
 
-        output[index] = b;
-        index += 1;
-    }
 
-    let b = match u8::try_from(value & T::from(0x7f)) {
-        Ok(b) => b,
-        Err(_) => unreachable!(),
-    };
-    output[index] = b;
-    index += 1;
 
-    let len = index - *pos;
-    *pos = index;
-    Some(len)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decodes an unsigned integer from a slice of bytes and starting at a given position.
@@ -684,59 +684,59 @@ where
 pub fn decode_uint_slice<T, const BITS: u32>(input: &[u8], pos: &mut usize) -> Result<T, Error>
 where
     T: core::ops::Shl<u32, Output = T> + core::ops::BitOrAssign + From<u8> + UInt,
-{
-    assert!(BITS <= T::BITS);
-    if input.len() <= *pos {
-        return Err(Error(InnerError::NeedMoreBytes));
-    }
+{ unreachable!() 
 
-    let n = input[*pos];
-    if is_last(n) {
-        *pos += 1;
-        return Ok(T::from(n));
-    }
 
-    let mut result = T::from(n & 0x7f);
-    let mut shift: u32 = 7;
 
-    let mut idx = *pos + 1;
-    loop {
-        if input.len() <= idx {
-            return Err(Error(InnerError::NeedMoreBytes));
-        }
 
-        let n = input[idx];
 
-        // If unnecessary bits are set (the bits would be dropped when
-        // the value is shifted), then return an error.
-        //
-        // This error may be too strict.
-        //
-        // There should be at least a simple check to quickly
-        // determine that the decoding has failed instead of
-        // misinterpreting further data.
-        //
-        // For a less strict check, the && condition could be:
-        //
-        // (n & 0x80) != 0
-        //
-        // Another stricter condition is if the last byte has a 0 value.
-        // The encoding is correct but not the minimal number of bytes
-        // was used to express the final value.
-        if shift == BITS - (BITS % 7) && 1 << (BITS % 7) <= n {
-            return Err(Error(InnerError::InvalidEncoding));
-        }
 
-        if is_last(n) {
-            result |= T::from(n) << shift;
-            *pos = idx + 1;
-            return Ok(result);
-        }
 
-        result |= T::from(n & 0x7f) << shift;
-        shift += 7;
-        idx += 1;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Builds custom signed integer encode functions.
@@ -1126,38 +1126,38 @@ where
         + SInt,
     <T as core::ops::Shr<u32>>::Output: PartialEq<T>,
     u8: TryFrom<<T as core::ops::BitAnd<T>>::Output>,
-{
-    if BITS < T::BITS {
-        let v = value >> BITS;
-        if v != T::from(0) && v != T::from(-1) {
-            return None;
-        }
-    }
+{ unreachable!() 
 
-    let mut index = *pos;
-    loop {
-        if output.len() <= index {
-            return None;
-        }
 
-        let b = match u8::try_from(value & T::from(0x7f)) {
-            Ok(b) => b,
-            Err(_) => unreachable!(),
-        };
 
-        value >>= 7;
 
-        if (value == T::from(0) && b & 0x40 == 0) || (value == T::from(-1) && (b & 0x40) != 0) {
-            output[index] = b;
-            index += 1;
-            let len = index - *pos;
-            *pos = index;
-            return Some(len);
-        }
 
-        output[index] = b | 0x80;
-        index += 1;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encodes a given value into an output slice using a fixed set of bytes.
@@ -1211,56 +1211,56 @@ where
         + SInt,
     <T as core::ops::Shr<u32>>::Output: PartialEq<T>,
     u8: TryFrom<<T as core::ops::BitAnd>::Output>,
-{
-    if BITS < T::BITS {
-        let v = value >> BITS;
-        if v != T::from(0) && v != T::from(-1) {
-            return None;
-        }
-    }
+{ unreachable!() 
 
-    if output[*pos..].len() < max_len::<BITS>() {
-        return None;
-    }
 
-    let mut index = *pos;
-    let mut extend_negative = false;
-    loop {
-        let b = match u8::try_from(value & T::from(0x7f)) {
-            Ok(b) => b,
-            Err(_) => unreachable!(),
-        };
 
-        value >>= 7;
 
-        output[index] = b | 0x80;
-        index += 1;
 
-        if value == T::from(0) && b & 0x40 == 0 {
-            break;
-        }
-        if value == T::from(-1) && (b & 0x40) != 0 {
-            extend_negative = true;
-            break;
-        }
-    }
 
-    loop {
-        if index == *pos + max_len::<BITS>() {
-            output[index - 1] &= 0x7F;
-            let len = index - *pos;
-            *pos = index;
-            return Some(len);
-        }
 
-        if extend_negative {
-            output[index] = 0xFF;
-        } else {
-            output[index] = 0x80;
-        }
 
-        index += 1;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decodes an unsigned integer from a slice of bytes and starting at a given position.
@@ -1285,115 +1285,115 @@ where
 pub fn decode_sint_slice<T, const BITS: u32>(input: &[u8], pos: &mut usize) -> Result<T, Error>
 where
     T: core::ops::Shl<u32, Output = T> + core::ops::BitOrAssign + From<i8> + From<u8> + SInt,
-{
-    assert!(BITS <= T::BITS);
+{ unreachable!() 
 
-    let mut result = T::from(0i8);
-    let mut shift = 0;
-    let mut n;
 
-    let mut idx = *pos;
-    loop {
-        if input.len() <= idx {
-            return Err(Error(InnerError::NeedMoreBytes));
-        }
 
-        n = input[idx];
-        let more = n & 0x80 != 0;
 
-        // For the last valid shift, perform some checks to ensure the
-        // encoding is valid.
-        //
-        // Notably, the one bit that MUST NOT be set is the high order bit
-        // indicating there are more bytes to decode.
-        //
-        // For a signed integer, depending on if the value is positive or negative,
-        // some bits SHOULD or SHOULD NOT be set.
-        //
-        // The expectation is that if this is a negative number, then
-        // there should have been a sign extension so that all the bits
-        // greater than the highest order bit is a 1.
-        //
-        // 32-bit
-        // ------
-        //
-        // The maximum shift value is 28 meaning a 32-bit number is
-        // encoded in a maximum of 5 bytes. If the shift value is 35 or
-        // greater, then, the byte's value will be shifted out beyond the
-        // 32-bit value.
-        //
-        // With 28 being the highest valid shift value, the highest
-        // order relevant bit in the final byte should be 0x08 or:
-        //
-        // 0000 1000
-        //
-        // Any higher bit is "lost" during the bitshift.
-        //
-        // Due to the encoding rules and two's complement, if the
-        // highest order relevant bit is set, then the number is
-        // negative and the `1` is extended to the higher bits like:
-        //
-        // 0111 1000
-        //
-        // Note that the highest order bit (the first bit from left to right)
-        // MUST BE a 0. It is the bit which indicates more bytes should
-        // be processed. For the maximum final byte (byte #5 for a
-        // 32-bit number)), it MUST be 0. There are no additional bytes
-        // to decode.
-        //
-        // If the highest order relevant bit is not set, then the
-        // integer is positive. Any of the lower bits can be set.
-        //
-        // 0000 0111
-        //
-        // So the conditions to check are:
-        //
-        // 1. The highest order bit is not set (so there are no more
-        //    bytes to decode). If it is set, the encoding is invalid.
-        //    This is the "more" check.
-        //
-        // 2. Determine if any sign extended negative bit is set.
-        //    So is any bit in:
-        //
-        //    0111 1000
-        //
-        //    set. If none of the bits are set, then the number is
-        //    positive, and the encoding is valid.
-        //    This is the "(n & mask != 0)" check.
-        // 3. If any sign extended negative bits are set, the number is
-        //    negative, and ALL of the bits MUST be set for a valid negative number.
-        //    This is the "(n < mask)"" check.
-        //    An equivalent check would be that "(n < mask) || (n >= 0x80)"
-        //    But the earlier check for "more" removes the need for the additional check.
-        //
-        //    The check could also be "(n & mask) != mask".
-        //
-        // Another stricter condition is if the last byte has a 0 value.
-        // The encoding is correct but not the minimal number of bytes
-        // was used to express the final value.
-        if shift == BITS - (BITS % 7) {
-            #[allow(clippy::cast_sign_loss)]
-            let mask = ((-1i8 << ((BITS % 7).saturating_sub(1))) & 0x7f) as u8;
-            if more || (n & mask != 0 && n < mask) {
-                return Err(Error(InnerError::InvalidEncoding));
-            }
-        }
 
-        result |= T::from(n & 0x7f) << shift;
-        shift += 7;
-        idx += 1;
 
-        if !more {
-            break;
-        }
-    }
 
-    if shift < T::BITS && n & 0x40 != 0 {
-        result |= T::from(-1i8) << shift;
-    }
 
-    *pos = idx;
-    Ok(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

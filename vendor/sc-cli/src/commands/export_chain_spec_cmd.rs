@@ -55,14 +55,14 @@ pub struct ExportChainSpecCmd {
 
 impl ExportChainSpecCmd {
 	/// Run the export-chain-spec command
-	pub fn run(&self, spec: Box<dyn ChainSpec>) -> Result<()> {
-		let json = chain_ops::build_spec(spec.as_ref(), self.raw)?;
-		if let Some(ref path) = self.output {
-			fs::write(path, json)?;
-			println!("Exported chain spec to {}", path.display());
-		} else {
-			io::stdout().write_all(json.as_bytes()).map_err(|e| format!("{}", e))?;
-		}
-		Ok(())
-	}
+	pub fn run(&self, spec: Box<dyn ChainSpec>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

@@ -24,69 +24,69 @@ pub(crate) enum Kind {
 }
 
 impl Error {
-    pub(crate) fn new(kind: Kind) -> Self {
-        Self {
-            inner: ErrorImpl { kind, source: None },
-        }
-    }
+    pub(crate) fn new(kind: Kind) -> Self { unreachable!() 
 
-    pub(crate) fn with(mut self, source: impl Into<Source>) -> Self {
-        self.inner.source = Some(source.into());
-        self
-    }
 
-    pub(crate) fn from_source(source: impl Into<crate::BoxError>) -> Self {
-        Error::new(Kind::Transport).with(source)
-    }
 
-    #[cfg(feature = "channel")]
-    pub(crate) fn new_invalid_uri() -> Self {
-        Error::new(Kind::InvalidUri)
-    }
+}
+
+    pub(crate) fn with(mut self, source: impl Into<Source>) -> Self { unreachable!() 
+
+
+}
+
+    pub(crate) fn from_source(source: impl Into<crate::BoxError>) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "channel")]
-    pub(crate) fn new_invalid_user_agent() -> Self {
-        Error::new(Kind::InvalidUserAgent)
-    }
+    pub(crate) fn new_invalid_uri() -> Self { unreachable!() 
 
-    fn description(&self) -> &str {
-        match &self.inner.kind {
-            Kind::Transport => "transport error",
-            #[cfg(feature = "channel")]
-            Kind::InvalidUri => "invalid URI",
-            #[cfg(feature = "channel")]
-            Kind::InvalidUserAgent => "user agent is not a valid header value",
-            #[cfg(all(feature = "_tls-any", feature = "channel"))]
-            Kind::InvalidTlsConfigForUds => "cannot apply TLS config for unix domain socket",
-        }
-    }
+}
+
+    #[cfg(feature = "channel")]
+    pub(crate) fn new_invalid_user_agent() -> Self { unreachable!() 
+
+}
+
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut f = f.debug_tuple("tonic::transport::Error");
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        f.field(&self.inner.kind);
 
-        if let Some(source) = &self.inner.source {
-            f.field(source);
-        }
 
-        f.finish()
-    }
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl StdError for Error {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.inner
-            .source
-            .as_ref()
-            .map(|source| &**source as &(dyn StdError + 'static))
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+
+
+
+}
 }

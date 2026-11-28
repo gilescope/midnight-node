@@ -18,17 +18,17 @@ pub struct RawBytesULE<const N: usize>(pub [u8; N]);
 
 impl<const N: usize> RawBytesULE<N> {
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.0
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[inline]
-    pub fn from_bytes_unchecked_mut(bytes: &mut [u8]) -> &mut [Self] {
-        let data = bytes.as_mut_ptr();
-        let len = bytes.len() / N;
-        // Safe because Self is transparent over [u8; N]
-        unsafe { slice::from_raw_parts_mut(data as *mut Self, len) }
-    }
+    pub fn from_bytes_unchecked_mut(bytes: &mut [u8]) -> &mut [Self] { unreachable!() 
+
+
+
+
+}
 }
 
 // Safety (based on the safety checklist on the ULE trait):
@@ -42,21 +42,21 @@ impl<const N: usize> RawBytesULE<N> {
 //  6. RawBytesULE byte equality is semantic equality
 unsafe impl<const N: usize> ULE for RawBytesULE<N> {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        if bytes.len() % N == 0 {
-            // Safe because Self is transparent over [u8; N]
-            Ok(())
-        } else {
-            Err(UleError::length::<Self>(bytes.len()))
-        }
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<const N: usize> From<[u8; N]> for RawBytesULE<N> {
     #[inline]
-    fn from(le_bytes: [u8; N]) -> Self {
-        Self(le_bytes)
-    }
+    fn from(le_bytes: [u8; N]) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_numbers_with_raw_bytes_ule {
@@ -191,17 +191,17 @@ impl_numbers_with_raw_bytes_ule!(u128, i128);
 //  6. u8 byte equality is semantic equality
 unsafe impl ULE for u8 {
     #[inline]
-    fn validate_bytes(_bytes: &[u8]) -> Result<(), UleError> {
-        Ok(())
-    }
+    fn validate_bytes(_bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+}
 }
 
 impl AsULE for u8 {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
     fn from_unaligned(unaligned: Self::ULE) -> Self {
         unaligned
@@ -222,27 +222,27 @@ impl_const_constructors!(u8);
 //  6. NonZeroU8 byte equality is semantic equality
 unsafe impl ULE for NonZeroU8 {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        bytes.iter().try_for_each(|b| {
-            if *b == 0x00 {
-                Err(UleError::parse::<Self>())
-            } else {
-                Ok(())
-            }
-        })
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl AsULE for NonZeroU8 {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl EqULE for NonZeroU8 {}
@@ -260,21 +260,21 @@ impl NicheBytes<1> for NonZeroU8 {
 //  6. i8 byte equality is semantic equality
 unsafe impl ULE for i8 {
     #[inline]
-    fn validate_bytes(_bytes: &[u8]) -> Result<(), UleError> {
-        Ok(())
-    }
+    fn validate_bytes(_bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+}
 }
 
 impl AsULE for i8 {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 // EqULE is true because i8 is its own ULE.
@@ -283,18 +283,18 @@ unsafe impl EqULE for i8 {}
 impl AsULE for NonZeroI8 {
     type ULE = NonZeroU8;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        // TODO: use cast_signed at 1.87 MSRV
-        // Safety: .get() is non-zero
-        unsafe { NonZeroU8::new_unchecked(self.get() as u8) }
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        // TODO: use cast_unsigned at 1.87 MSRV
-        // Safety: .get() is non-zero
-        unsafe { NonZeroI8::new_unchecked(unaligned.get() as i8) }
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+
+
+}
 }
 
 // The bool impl is not as efficient as it could be
@@ -310,28 +310,28 @@ impl AsULE for NonZeroI8 {
 //  6. bool byte equality is semantic equality
 unsafe impl ULE for bool {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        for byte in bytes {
-            // https://doc.rust-lang.org/reference/types/boolean.html
-            // Rust booleans are always size 1, align 1 values with valid bit patterns 0x0 or 0x1
-            if *byte > 1 {
-                return Err(UleError::parse::<Self>());
-            }
-        }
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsULE for bool {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 // EqULE is true because bool is its own ULE.
@@ -348,25 +348,25 @@ impl_const_constructors!(bool);
 //  6. () byte equality is semantic equality
 unsafe impl ULE for () {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        if bytes.is_empty() {
-            Ok(())
-        } else {
-            Err(UleError::length::<Self>(bytes.len()))
-        }
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsULE for () {
     type ULE = Self;
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        self
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        unaligned
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 // EqULE is true because () is its own ULE.

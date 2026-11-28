@@ -79,17 +79,17 @@ pub enum StorageType {
 
 impl StorageType {
     /// Is this storage type defaultable?
-    pub fn is_defaultable(&self) -> bool {
-        self.unpack().is_defaultable()
-    }
+    pub fn is_defaultable(&self) -> bool { unreachable!() 
+
+}
 
     /// Unpack this storage type into a value type.
-    pub fn unpack(&self) -> ValType {
-        match self {
-            StorageType::I8 | StorageType::I16 => ValType::I32,
-            StorageType::Val(v) => *v,
-        }
-    }
+    pub fn unpack(&self) -> ValType { unreachable!() 
+
+
+
+
+}
 }
 
 /// Represents a type of a continuation in a WebAssembly module.
@@ -121,28 +121,28 @@ pub enum ValType {
 
 impl ValType {
     /// Is this a numeric value type?
-    pub fn is_numeric(&self) -> bool {
-        match self {
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 => true,
-            ValType::V128 | ValType::Ref(_) => false,
-        }
-    }
+    pub fn is_numeric(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Is this a vector type?
-    pub fn is_vector(&self) -> bool {
-        match self {
-            ValType::V128 => true,
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 | ValType::Ref(_) => false,
-        }
-    }
+    pub fn is_vector(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Is this a reference type?
-    pub fn is_reference(&self) -> bool {
-        match self {
-            ValType::Ref(_) => true,
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 | ValType::V128 => false,
-        }
-    }
+    pub fn is_reference(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl FuncType {
@@ -151,32 +151,32 @@ impl FuncType {
     where
         P: IntoIterator<Item = ValType>,
         R: IntoIterator<Item = ValType>,
-    {
-        let mut buffer = params.into_iter().collect::<Vec<_>>();
-        let len_params = buffer.len();
-        buffer.extend(results);
-        Self::from_parts(buffer.into(), len_params)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn from_parts(params_results: Box<[ValType]>, len_params: usize) -> Self {
-        Self {
-            params_results,
-            len_params,
-        }
-    }
+    pub(crate) fn from_parts(params_results: Box<[ValType]>, len_params: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns a shared slice to the parameter types of the [`FuncType`].
     #[inline]
-    pub fn params(&self) -> &[ValType] {
-        &self.params_results[..self.len_params]
-    }
+    pub fn params(&self) -> &[ValType] { unreachable!() 
+
+}
 
     /// Returns a shared slice to the result types of the [`FuncType`].
     #[inline]
-    pub fn results(&self) -> &[ValType] {
-        &self.params_results[self.len_params..]
-    }
+    pub fn results(&self) -> &[ValType] { unreachable!() 
+
+}
 }
 
 impl ValType {
@@ -188,35 +188,35 @@ impl ValType {
     pub const EXNREF: ValType = ValType::Ref(RefType::EXNREF);
 
     /// Is this value defaultable?
-    pub fn is_defaultable(&self) -> bool {
-        match self {
-            ValType::Ref(r) => r.nullable,
-            ValType::I32 | ValType::I64 | ValType::F32 | ValType::F64 | ValType::V128 => true,
-        }
-    }
+    pub fn is_defaultable(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl Encode for StorageType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            StorageType::I8 => sink.push(0x78),
-            StorageType::I16 => sink.push(0x77),
-            StorageType::Val(vt) => vt.encode(sink),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for ValType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            ValType::I32 => sink.push(0x7F),
-            ValType::I64 => sink.push(0x7E),
-            ValType::F32 => sink.push(0x7D),
-            ValType::F64 => sink.push(0x7C),
-            ValType::V128 => sink.push(0x7B),
-            ValType::Ref(rt) => rt.encode(sink),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A reference type.
@@ -296,57 +296,57 @@ impl RefType {
     };
 
     /// Create a new abstract reference type.
-    pub fn new_abstract(ty: AbstractHeapType, nullable: bool, shared: bool) -> Self {
-        Self {
-            nullable,
-            heap_type: HeapType::Abstract { shared, ty },
-        }
-    }
+    pub fn new_abstract(ty: AbstractHeapType, nullable: bool, shared: bool) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set the nullability of this reference type.
-    pub fn nullable(mut self, nullable: bool) -> Self {
-        self.nullable = nullable;
-        self
-    }
+    pub fn nullable(mut self, nullable: bool) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Encode for RefType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            // Binary abbreviations (i.e., short form), for when the ref is
-            // nullable.
-            RefType {
-                nullable: true,
-                heap_type: heap @ HeapType::Abstract { .. },
-            } => {
-                heap.encode(sink);
-            }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
 
-            // Generic 'ref null <heaptype>' encoding (i.e., long form).
-            RefType {
-                nullable: true,
-                heap_type,
-            } => {
-                sink.push(0x63);
-                heap_type.encode(sink);
-            }
 
-            // Generic 'ref <heaptype>' encoding.
-            RefType {
-                nullable: false,
-                heap_type,
-            } => {
-                sink.push(0x64);
-                heap_type.encode(sink);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<RefType> for ValType {
-    fn from(ty: RefType) -> ValType {
-        ValType::Ref(ty)
-    }
+    fn from(ty: RefType) -> ValType { unreachable!() 
+
+}
 }
 
 /// Part of the function references proposal.
@@ -391,19 +391,19 @@ impl HeapType {
 }
 
 impl Encode for HeapType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            HeapType::Abstract { shared, ty } => {
-                if *shared {
-                    sink.push(0x65);
-                }
-                ty.encode(sink);
-            }
-            // Note that this is encoded as a signed type rather than unsigned
-            // as it's decoded as an s33
-            HeapType::Concrete(i) => i64::from(*i).encode(sink),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An abstract heap type.
@@ -468,25 +468,25 @@ pub enum AbstractHeapType {
 }
 
 impl Encode for AbstractHeapType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        use AbstractHeapType::*;
-        match self {
-            Func => sink.push(0x70),
-            Extern => sink.push(0x6F),
-            Any => sink.push(0x6E),
-            None => sink.push(0x71),
-            NoExtern => sink.push(0x72),
-            NoFunc => sink.push(0x73),
-            Eq => sink.push(0x6D),
-            Struct => sink.push(0x6B),
-            Array => sink.push(0x6A),
-            I31 => sink.push(0x6C),
-            Exn => sink.push(0x69),
-            NoExn => sink.push(0x74),
-            Cont => sink.push(0x68),
-            NoCont => sink.push(0x75),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An encoder for the type section of WebAssembly modules.
@@ -513,41 +513,41 @@ pub struct TypeSection {
 
 impl TypeSection {
     /// Create a new module type section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of types in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Encode a function type in this type section.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> CoreTypeEncoder<'_> {
-        self.num_added += 1;
-        CoreTypeEncoder {
-            bytes: &mut self.bytes,
-            push_prefix_if_component_core_type: false,
-        }
-    }
+    pub fn ty(&mut self) -> CoreTypeEncoder<'_> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for TypeSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for TypeSection {
-    fn id(&self) -> u8 {
-        SectionId::Type.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A single-use encoder for encoding a type; this forces all encoding for a
@@ -572,14 +572,14 @@ impl<'a> CoreTypeEncoder<'a> {
         P::IntoIter: ExactSizeIterator,
         R: IntoIterator<Item = ValType>,
         R::IntoIter: ExactSizeIterator,
-    {
-        self.encode_function(params, results);
-    }
+    { unreachable!() 
+
+}
 
     /// Define a function type in this type section.
-    pub fn func_type(mut self, ty: &FuncType) {
-        self.encode_function(ty.params().iter().cloned(), ty.results().iter().cloned());
-    }
+    pub fn func_type(mut self, ty: &FuncType) { unreachable!() 
+
+}
 
     fn encode_function<P, R>(&mut self, params: P, results: R)
     where
@@ -587,117 +587,117 @@ impl<'a> CoreTypeEncoder<'a> {
         P::IntoIter: ExactSizeIterator,
         R: IntoIterator<Item = ValType>,
         R::IntoIter: ExactSizeIterator,
-    {
-        let params = params.into_iter();
-        let results = results.into_iter();
+    { unreachable!() 
 
-        self.bytes.push(0x60);
-        params.len().encode(self.bytes);
-        params.for_each(|p| p.encode(self.bytes));
-        results.len().encode(self.bytes);
-        results.for_each(|p| p.encode(self.bytes));
-    }
+
+
+
+
+
+
+
+}
 
     /// Define an array type in this type section.
-    pub fn array(mut self, ty: &StorageType, mutable: bool) {
-        self.encode_array(ty, mutable);
-    }
+    pub fn array(mut self, ty: &StorageType, mutable: bool) { unreachable!() 
 
-    fn encode_array(&mut self, ty: &StorageType, mutable: bool) {
-        self.bytes.push(0x5e);
-        self.encode_field(ty, mutable);
-    }
+}
 
-    fn encode_field(&mut self, ty: &StorageType, mutable: bool) {
-        ty.encode(self.bytes);
-        self.bytes.push(mutable as u8);
-    }
+    fn encode_array(&mut self, ty: &StorageType, mutable: bool) { unreachable!() 
+
+
+}
+
+    fn encode_field(&mut self, ty: &StorageType, mutable: bool) { unreachable!() 
+
+
+}
 
     /// Define a struct type in this type section.
     pub fn struct_<F>(mut self, fields: F)
     where
         F: IntoIterator<Item = FieldType>,
         F::IntoIter: ExactSizeIterator,
-    {
-        self.encode_struct(fields);
-    }
+    { unreachable!() 
+
+}
 
     fn encode_struct<F>(&mut self, fields: F)
     where
         F: IntoIterator<Item = FieldType>,
         F::IntoIter: ExactSizeIterator,
-    {
-        let fields = fields.into_iter();
-        self.bytes.push(0x5f);
-        fields.len().encode(self.bytes);
-        for f in fields {
-            self.encode_field(&f.element_type, f.mutable);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Define a continuation type in this subsection
-    pub fn cont(mut self, ty: &ContType) {
-        self.encode_cont(ty)
-    }
+    pub fn cont(mut self, ty: &ContType) { unreachable!() 
 
-    fn encode_cont(&mut self, ty: &ContType) {
-        self.bytes.push(0x5d);
-        i64::from(ty.0).encode(self.bytes);
-    }
+}
 
-    /// Define an explicit subtype in this type section.
-    pub fn subtype(mut self, ty: &SubType) {
-        self.encode_subtype(ty)
-    }
+    fn encode_cont(&mut self, ty: &ContType) { unreachable!() 
+
+
+}
 
     /// Define an explicit subtype in this type section.
-    fn encode_subtype(&mut self, ty: &SubType) {
-        // We only need to emit a prefix byte before the actual composite type
-        // when either the `sub` type is not final or it has a declared super
-        // type (see notes on `push_prefix_if_component_core_type`).
-        if ty.supertype_idx.is_some() || !ty.is_final {
-            if ty.is_final {
-                self.bytes.push(0x4f);
-            } else {
-                if self.push_prefix_if_component_core_type {
-                    self.bytes.push(0x00);
-                }
-                self.bytes.push(0x50);
-            }
-            ty.supertype_idx.encode(self.bytes);
-        }
-        if ty.composite_type.shared {
-            self.bytes.push(0x65);
-        }
-        match &ty.composite_type.inner {
-            CompositeInnerType::Func(ty) => {
-                self.encode_function(ty.params().iter().copied(), ty.results().iter().copied())
-            }
-            CompositeInnerType::Array(ArrayType(ty)) => {
-                self.encode_array(&ty.element_type, ty.mutable)
-            }
-            CompositeInnerType::Struct(ty) => self.encode_struct(ty.fields.iter().cloned()),
-            CompositeInnerType::Cont(ty) => self.encode_cont(ty),
-        }
-    }
+    pub fn subtype(mut self, ty: &SubType) { unreachable!() 
+
+}
+
+    /// Define an explicit subtype in this type section.
+    fn encode_subtype(&mut self, ty: &SubType) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define an explicit recursion group in this type section.
     pub fn rec<T>(mut self, types: T)
     where
         T: IntoIterator<Item = SubType>,
         T::IntoIter: ExactSizeIterator,
-    {
-        // When emitting a `rec` group, we will never emit `sub`'s special
-        // `0x00` prefix; that is only necessary when `sub` is not wrapped by
-        // `rec` (see notes on `push_prefix_if_component_core_type`).
-        self.push_prefix_if_component_core_type = false;
-        let types = types.into_iter();
-        self.bytes.push(0x4e);
-        types.len().encode(self.bytes);
-        types.for_each(|t| {
-            self.encode_subtype(&t);
-        });
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

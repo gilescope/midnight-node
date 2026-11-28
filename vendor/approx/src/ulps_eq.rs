@@ -20,9 +20,9 @@ where
     fn ulps_eq(&self, other: &Rhs, epsilon: Self::Epsilon, max_ulps: u32) -> bool;
 
     /// The inverse of [`UlpsEq::ulps_eq`].
-    fn ulps_ne(&self, other: &Rhs, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        !Self::ulps_eq(self, other, epsilon, max_ulps)
-    }
+    fn ulps_ne(&self, other: &Rhs, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -76,50 +76,50 @@ impl_ulps_eq!(f64, u64);
 
 impl<'a, T: UlpsEq + ?Sized> UlpsEq for &'a T {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &&'a T, epsilon: T::Epsilon, max_ulps: u32) -> bool {
-        T::ulps_eq(*self, *other, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &&'a T, epsilon: T::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: UlpsEq + ?Sized> UlpsEq for &'a mut T {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &&'a mut T, epsilon: T::Epsilon, max_ulps: u32) -> bool {
-        T::ulps_eq(*self, *other, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &&'a mut T, epsilon: T::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: UlpsEq + Copy> UlpsEq for cell::Cell<T> {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &cell::Cell<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool {
-        T::ulps_eq(&self.get(), &other.get(), epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &cell::Cell<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: UlpsEq + ?Sized> UlpsEq for cell::RefCell<T> {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &cell::RefCell<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool {
-        T::ulps_eq(&self.borrow(), &other.borrow(), epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &cell::RefCell<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<A, B> UlpsEq<[B]> for [A]
@@ -128,16 +128,16 @@ where
     A::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        A::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &[B], epsilon: A::Epsilon, max_ulps: u32) -> bool {
-        self.len() == other.len()
-            && Iterator::zip(self.iter(), other)
-                .all(|(x, y)| A::ulps_eq(x, y, epsilon.clone(), max_ulps))
-    }
+    fn ulps_eq(&self, other: &[B], epsilon: A::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "num-complex")]
@@ -146,13 +146,13 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Complex<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool {
-        T::ulps_eq(&self.re, &other.re, epsilon.clone(), max_ulps)
-            && T::ulps_eq(&self.im, &other.im, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Complex<T>, epsilon: T::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+}
 }

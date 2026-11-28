@@ -88,10 +88,10 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
     }
 
     #[inline]
-    fn chain_update(mut self, data: impl AsRef<[u8]>) -> Self {
-        Update::update(&mut self, data.as_ref());
-        self
-    }
+    fn chain_update(mut self, data: impl AsRef<[u8]>) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
     fn finalize(self) -> CtOutput<Self> {
@@ -110,74 +110,74 @@ impl<T: Update + FixedOutput + MacMarker> Mac for T {
     fn reset(&mut self)
     where
         Self: Reset,
-    {
-        Reset::reset(self);
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn verify(self, tag: &Output<Self>) -> Result<(), MacError> {
-        if self.finalize() == tag.into() {
-            Ok(())
-        } else {
-            Err(MacError)
-        }
-    }
+    fn verify(self, tag: &Output<Self>) -> Result<(), MacError> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn verify_reset(&mut self, tag: &Output<Self>) -> Result<(), MacError>
     where
         Self: FixedOutputReset,
-    {
-        if self.finalize_reset() == tag.into() {
-            Ok(())
-        } else {
-            Err(MacError)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn verify_slice(self, tag: &[u8]) -> Result<(), MacError> {
-        let n = tag.len();
-        if n != Self::OutputSize::USIZE {
-            return Err(MacError);
-        }
-        let choice = self.finalize_fixed().as_slice().ct_eq(tag);
-        if choice.into() { Ok(()) } else { Err(MacError) }
-    }
+    fn verify_slice(self, tag: &[u8]) -> Result<(), MacError> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     fn verify_slice_reset(&mut self, tag: &[u8]) -> Result<(), MacError>
     where
         Self: FixedOutputReset,
-    {
-        let n = tag.len();
-        if n != Self::OutputSize::USIZE {
-            return Err(MacError);
-        }
-        let choice = self.finalize_fixed_reset().as_slice().ct_eq(tag);
-        if choice.into() { Ok(()) } else { Err(MacError) }
-    }
+    { unreachable!() 
 
-    fn verify_truncated_left(self, tag: &[u8]) -> Result<(), MacError> {
-        let n = tag.len();
-        if n == 0 || n > Self::OutputSize::USIZE {
-            return Err(MacError);
-        }
-        let choice = self.finalize_fixed()[..n].ct_eq(tag);
 
-        if choice.into() { Ok(()) } else { Err(MacError) }
-    }
 
-    fn verify_truncated_right(self, tag: &[u8]) -> Result<(), MacError> {
-        let n = tag.len();
-        if n == 0 || n > Self::OutputSize::USIZE {
-            return Err(MacError);
-        }
-        let m = Self::OutputSize::USIZE - n;
-        let choice = self.finalize_fixed()[m..].ct_eq(tag);
 
-        if choice.into() { Ok(()) } else { Err(MacError) }
-    }
+
+
+}
+
+    fn verify_truncated_left(self, tag: &[u8]) -> Result<(), MacError> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn verify_truncated_right(self, tag: &[u8]) -> Result<(), MacError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Fixed size output value which provides a safe [`Eq`] implementation that
@@ -233,9 +233,9 @@ impl<T: OutputSizeUser> PartialEq for CtOutput<T> {
 impl<T: OutputSizeUser> Eq for CtOutput<T> {}
 
 impl<T: OutputSizeUser> fmt::Debug for CtOutput<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("CtOutput { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: OutputSizeUser> Drop for CtOutput<T> {
@@ -258,9 +258,9 @@ impl<T: OutputSizeUser> zeroize::ZeroizeOnDrop for CtOutput<T> {}
 pub struct MacError;
 
 impl fmt::Display for MacError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("MAC tag mismatch")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for MacError {}

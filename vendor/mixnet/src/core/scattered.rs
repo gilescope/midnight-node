@@ -30,121 +30,121 @@ pub struct Scattered<'a, T> {
 
 impl<'a, T> Scattered<'a, T> {
 	/// Returns the total number of elements.
-	pub fn len(&self) -> usize {
-		self.len
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns `true` if there are no elements.
-	pub fn is_empty(&self) -> bool {
-		self.len == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// Just like [`slice::split_at`].
-	pub fn split_at(&self, mid: usize) -> (Self, Self) {
-		let right_len = self.len.checked_sub(mid).expect("mid must be <= len");
+	pub fn split_at(&self, mid: usize) -> (Self, Self) { unreachable!() 
 
-		// Split first_slice case
-		let Some(mut mid_in_remaining) = mid.checked_sub(self.first_slice.len()) else {
-			let (first_slice_left, first_slice_right) = self.first_slice.split_at(mid);
-			return (
-				Self { len: mid, first_slice: first_slice_left, mid_slices: &[], last_slice: &[] },
-				Self {
-					len: right_len,
-					first_slice: first_slice_right,
-					mid_slices: self.mid_slices,
-					last_slice: self.last_slice,
-				},
-			)
-		};
 
-		// Split mid_slices case
-		for (i, mid_slice) in self.mid_slices.iter().enumerate() {
-			mid_in_remaining = match mid_in_remaining.checked_sub(mid_slice.len()) {
-				Some(mid_in_remaining) => mid_in_remaining,
-				None => {
-					let (mid_slices_left, mid_slices_right) = self.mid_slices.split_at(i);
-					let mid_slices_right =
-						mid_slices_right.split_first().expect("i < self.mid_slices.len()").1;
-					let (mid_slice_left, mid_slice_right) = mid_slice.split_at(mid_in_remaining);
-					return (
-						Self {
-							len: mid,
-							first_slice: self.first_slice,
-							mid_slices: mid_slices_left,
-							last_slice: mid_slice_left,
-						},
-						Self {
-							len: right_len,
-							first_slice: mid_slice_right,
-							mid_slices: mid_slices_right,
-							last_slice: self.last_slice,
-						},
-					)
-				},
-			};
-		}
 
-		// Split last_slice case
-		let (last_slice_left, last_slice_right) = self.last_slice.split_at(mid_in_remaining);
-		(
-			Self {
-				len: mid,
-				first_slice: self.first_slice,
-				mid_slices: self.mid_slices,
-				last_slice: last_slice_left,
-			},
-			Self {
-				len: right_len,
-				first_slice: last_slice_right,
-				mid_slices: &[],
-				last_slice: &[],
-			},
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Copy> Scattered<'a, T> {
 	/// Copy all elements into `dst`. `dst.len()` must equal `self.len()`.
-	pub fn copy_to_slice(&self, dst: &mut [T]) {
-		let (dst_first_slice, mut dst) = dst.split_at_mut(self.first_slice.len());
-		dst_first_slice.copy_from_slice(self.first_slice);
-		for mid_slice in self.mid_slices {
-			let (dst_mid_slice, remaining_dst) = dst.split_at_mut(mid_slice.len());
-			dst_mid_slice.copy_from_slice(mid_slice);
-			dst = remaining_dst;
-		}
-		dst.copy_from_slice(self.last_slice);
-	}
+	pub fn copy_to_slice(&self, dst: &mut [T]) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Clone> Scattered<'a, T> {
 	/// Copy all elements to a new [`Vec`].
-	pub fn to_vec(&self) -> Vec<T> {
-		let mut vec = Vec::with_capacity(self.len);
-		vec.extend_from_slice(self.first_slice);
-		for mid_slice in self.mid_slices {
-			vec.extend_from_slice(mid_slice);
-		}
-		vec.extend_from_slice(self.last_slice);
-		vec
-	}
+	pub fn to_vec(&self) -> Vec<T> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> From<&'a [T]> for Scattered<'a, T> {
-	fn from(slice: &'a [T]) -> Self {
-		Self { len: slice.len(), first_slice: slice, mid_slices: &[], last_slice: &[] }
-	}
+	fn from(slice: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> From<&'a [&'a [T]]> for Scattered<'a, T> {
-	fn from(slices: &'a [&'a [T]]) -> Self {
-		Self {
-			len: slices.iter().map(|slice| slice.len()).sum(),
-			first_slice: &[],
-			mid_slices: slices,
-			last_slice: &[],
-		}
-	}
+	fn from(slices: &'a [&'a [T]]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

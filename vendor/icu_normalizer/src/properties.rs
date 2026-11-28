@@ -51,9 +51,9 @@ pub struct CanonicalCompositionBorrowed<'a> {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalCompositionBorrowed<'static> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalCompositionBorrowed<'static> {
@@ -121,18 +121,18 @@ pub struct CanonicalComposition {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalComposition {
-    fn default() -> Self {
-        Self::new().static_to_owned()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalComposition {
     /// Constructs a borrowed version of this type for more efficient querying.
-    pub fn as_borrowed(&self) -> CanonicalCompositionBorrowed<'_> {
-        CanonicalCompositionBorrowed {
-            canonical_compositions: self.canonical_compositions.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> CanonicalCompositionBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Constructs a new `CanonicalCompositionBorrowed` using compiled data.
     ///
@@ -158,13 +158,13 @@ impl CanonicalComposition {
     pub fn try_new_unstable<D>(provider: &D) -> Result<Self, DataError>
     where
         D: DataProvider<NormalizerNfcV1> + ?Sized,
-    {
-        let canonical_compositions: DataPayload<NormalizerNfcV1> =
-            provider.load(Default::default())?.payload;
-        Ok(CanonicalComposition {
-            canonical_compositions,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The outcome of non-recursive canonical decomposition of a character.
@@ -194,9 +194,9 @@ pub struct CanonicalDecompositionBorrowed<'a> {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalDecompositionBorrowed<'static> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalDecompositionBorrowed<'static> {
@@ -256,36 +256,36 @@ impl CanonicalDecompositionBorrowed<'_> {
     ///     assert_eq!(decomp.decompose('\u{1F71}'), Decomposed::Singleton('ά')); // oxia
     /// ```
     #[inline]
-    pub fn decompose(&self, c: char) -> Decomposed {
-        let lvt = u32::from(c).wrapping_sub(HANGUL_S_BASE);
-        if lvt >= HANGUL_S_COUNT {
-            return self.decompose_non_hangul(c);
-        }
-        // Invariant: lvt ≤ HANGUL_S_COUNT = 1172
-        let t = lvt % HANGUL_T_COUNT;
-        // Invariant: t ≤ (1172 / HANGUL_T_COUNT = 1172 / 28 = 41)
-        if t == 0 {
-            let l = lvt / HANGUL_N_COUNT;
-            // Invariant: v ≤ (1172 / HANGUL_N_COUNT = 1172 / 588 ≈ 2)
-            let v = (lvt % HANGUL_N_COUNT) / HANGUL_T_COUNT;
-            // Invariant: v < (HANGUL_N_COUNT / HANGUL_T_COUNT = 588 / 28 = 21)
-            return Decomposed::Expansion(
-                // Safety: HANGUL_*_BASE are 0x1nnn, addding numbers that are 21 and 41
-                // max will keep it in range, less than 0xD800
-                unsafe { char::from_u32_unchecked(HANGUL_L_BASE + l) },
-                unsafe { char::from_u32_unchecked(HANGUL_V_BASE + v) },
-            );
-        }
-        let lv = lvt - t;
-        // Invariant: lvt < 1172
-        // Safe because values known to be in range
-        Decomposed::Expansion(
-            // Safety: HANGUL_*_BASE are 0x1nnn, addding numbers that are 1172 and 41
-            // max will keep it in range, less than 0xD800
-            unsafe { char::from_u32_unchecked(HANGUL_S_BASE + lv) },
-            unsafe { char::from_u32_unchecked(HANGUL_T_BASE + t) },
-        )
-    }
+    pub fn decompose(&self, c: char) -> Decomposed { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs non-recursive canonical decomposition except Hangul syllables
     /// are reported as `Decomposed::Default`.
@@ -446,20 +446,20 @@ pub struct CanonicalDecomposition {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalDecomposition {
-    fn default() -> Self {
-        Self::new().static_to_owned()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalDecomposition {
     /// Constructs a borrowed version of this type for more efficient querying.
-    pub fn as_borrowed(&self) -> CanonicalDecompositionBorrowed<'_> {
-        CanonicalDecompositionBorrowed {
-            decompositions: self.decompositions.get(),
-            tables: self.tables.get(),
-            non_recursive: self.non_recursive.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> CanonicalDecompositionBorrowed<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct from compiled data.
     ///
@@ -488,30 +488,30 @@ impl CanonicalDecomposition {
             + DataProvider<NormalizerNfdTablesV1>
             + DataProvider<NormalizerNfdSupplementV1>
             + ?Sized,
-    {
-        let decompositions: DataPayload<NormalizerNfdDataV1> =
-            provider.load(Default::default())?.payload;
-        let tables: DataPayload<NormalizerNfdTablesV1> = provider.load(Default::default())?.payload;
+    { unreachable!() 
 
-        if tables.get().scalars16.len() + tables.get().scalars24.len() > 0xFFF {
-            // The data is from a future where there exists a normalization flavor whose
-            // complex decompositions take more than 0xFFF but fewer than 0x1FFF code points
-            // of space. If a good use case from such a decomposition flavor arises, we can
-            // dynamically change the bit masks so that the length mask becomes 0x1FFF instead
-            // of 0xFFF and the all-non-starters mask becomes 0 instead of 0x1000. However,
-            // since for now the masks are hard-coded, error out.
-            return Err(DataError::custom("future extension"));
-        }
 
-        let non_recursive: DataPayload<NormalizerNfdSupplementV1> =
-            provider.load(Default::default())?.payload;
 
-        Ok(CanonicalDecomposition {
-            decompositions,
-            tables,
-            non_recursive,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Borrowed version of lookup of the `Canonical_Combining_Class` Unicode property.
@@ -534,9 +534,9 @@ pub struct CanonicalCombiningClassMapBorrowed<'a> {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalCombiningClassMapBorrowed<'static> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalCombiningClassMapBorrowed<'static> {
@@ -586,14 +586,14 @@ impl CanonicalCombiningClassMapBorrowed<'_> {
     /// The return value is a u8 representing the canonical combining class,
     /// you may enable the `"icu_properties"` feature if you would like to use a typed
     /// `CanonicalCombiningClass`.
-    pub fn get32_u8(&self, c: u32) -> u8 {
-        let trie_value = self.decompositions.trie.get32(c);
-        if trie_value_has_ccc(trie_value) {
-            trie_value as u8
-        } else {
-            ccc!(NotReordered, 0).to_icu4c_value()
-        }
-    }
+    pub fn get32_u8(&self, c: u32) -> u8 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Look up the canonical combining class for a scalar value
     ///
@@ -610,9 +610,9 @@ impl CanonicalCombiningClassMapBorrowed<'_> {
     ///
     /// ✨ *Enabled with the `icu_properties` Cargo feature.*
     #[cfg(feature = "icu_properties")]
-    pub fn get32(&self, c: u32) -> CanonicalCombiningClass {
-        CanonicalCombiningClass::from_icu4c_value(self.get32_u8(c))
-    }
+    pub fn get32(&self, c: u32) -> CanonicalCombiningClass { unreachable!() 
+
+}
 }
 
 /// Lookup of the `Canonical_Combining_Class` Unicode property.
@@ -624,18 +624,18 @@ pub struct CanonicalCombiningClassMap {
 
 #[cfg(feature = "compiled_data")]
 impl Default for CanonicalCombiningClassMap {
-    fn default() -> Self {
-        Self::new().static_to_owned()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl CanonicalCombiningClassMap {
     /// Constructs a borrowed version of this type for more efficient querying.
-    pub fn as_borrowed(&self) -> CanonicalCombiningClassMapBorrowed<'_> {
-        CanonicalCombiningClassMapBorrowed {
-            decompositions: self.decompositions.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> CanonicalCombiningClassMapBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Construct from compiled data.
     ///
@@ -660,9 +660,9 @@ impl CanonicalCombiningClassMap {
     pub fn try_new_unstable<D>(provider: &D) -> Result<Self, DataError>
     where
         D: DataProvider<NormalizerNfdDataV1> + ?Sized,
-    {
-        let decompositions: DataPayload<NormalizerNfdDataV1> =
-            provider.load(Default::default())?.payload;
-        Ok(CanonicalCombiningClassMap { decompositions })
-    }
+    { unreachable!() 
+
+
+
+}
 }

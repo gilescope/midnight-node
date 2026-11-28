@@ -3,9 +3,9 @@ pub(crate) trait ForceAdd: Sized {
 }
 
 impl ForceAdd for u8 {
-    fn force_add(self, rhs: Self) -> Self {
-        self.checked_add(rhs).unwrap_or_else(die)
-    }
+    fn force_add(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl ForceAdd for i32 {
@@ -49,9 +49,9 @@ impl ForceMul for i64 {
 }
 
 impl ForceMul for u64 {
-    fn force_mul(self, rhs: Self) -> Self {
-        self.checked_mul(rhs).unwrap_or_else(die)
-    }
+    fn force_mul(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 pub(crate) trait ForceInto {

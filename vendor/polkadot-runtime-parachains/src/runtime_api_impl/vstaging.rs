@@ -25,18 +25,18 @@ use polkadot_primitives::{
 };
 
 /// Implementation of `para_ids` runtime API
-pub fn para_ids<T: initializer::Config>() -> Vec<ParaId> {
-	paras::Heads::<T>::iter_keys().collect()
+pub fn para_ids<T: initializer::Config>() -> Vec<ParaId> { unreachable!() 
+
 }
 
 /// Implementation of `unapplied_slashes_v2` runtime API
 pub fn unapplied_slashes_v2<T: disputes::slashing::Config>(
-) -> Vec<(SessionIndex, CandidateHash, slashing::PendingSlashes)> {
-	disputes::slashing::Pallet::<T>::unapplied_slashes()
+) -> Vec<(SessionIndex, CandidateHash, slashing::PendingSlashes)> { unreachable!() 
+
 }
 /// Implementation of `max_relay_parent_session_age` runtime API.
-pub fn max_relay_parent_session_age<T: initializer::Config>() -> u32 {
-	configuration::ActiveConfig::<T>::get().max_relay_parent_session_age
+pub fn max_relay_parent_session_age<T: initializer::Config>() -> u32 { unreachable!() 
+
 }
 
 /// Implementation of `ancestor_relay_parent_info` runtime API.
@@ -47,6 +47,6 @@ pub fn max_relay_parent_session_age<T: initializer::Config>() -> u32 {
 pub fn ancestor_relay_parent_info<T: shared::Config>(
 	session_index: SessionIndex,
 	relay_parent: T::Hash,
-) -> Option<RelayParentInfo<T::Hash, BlockNumberFor<T>>> {
-	shared::Pallet::<T>::get_relay_parent_info(session_index, relay_parent)
+) -> Option<RelayParentInfo<T::Hash, BlockNumberFor<T>>> { unreachable!() 
+
 }

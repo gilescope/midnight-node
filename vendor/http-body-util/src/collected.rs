@@ -24,9 +24,9 @@ impl<B: Buf> Collected<B> {
     /// If there is a trailers frame buffered, returns a reference to it.
     ///
     /// Returns `None` if the body contained no trailers.
-    pub fn trailers(&self) -> Option<&HeaderMap> {
-        self.trailers.as_ref()
-    }
+    pub fn trailers(&self) -> Option<&HeaderMap> { unreachable!() 
+
+}
 
     /// Aggregate this buffered into a [`Buf`].
     pub fn aggregate(self) -> impl Buf {
@@ -68,17 +68,17 @@ impl<B: Buf> Body for Collected<B> {
     fn poll_frame(
         mut self: Pin<&mut Self>,
         _: &mut Context<'_>,
-    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
-        let frame = if let Some(data) = self.bufs.pop() {
-            Frame::data(data)
-        } else if let Some(trailers) = self.trailers.take() {
-            Frame::trailers(trailers)
-        } else {
-            return Poll::Ready(None);
-        };
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> { unreachable!() 
 
-        Poll::Ready(Some(Ok(frame)))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B> Default for Collected<B> {

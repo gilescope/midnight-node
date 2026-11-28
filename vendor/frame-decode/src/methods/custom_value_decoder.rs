@@ -49,12 +49,12 @@ where
     Resolver: TypeResolver<TypeId = Info::TypeId>,
     V: scale_decode::Visitor<TypeResolver = Resolver>,
     V::Error: core::fmt::Debug,
-{
-    let info = info
-        .custom_value_info(name)
-        .map_err(CustomValueDecodeError::CannotGetInfo)?;
+{ unreachable!() 
 
-    decode_custom_value_with_info(&info, type_resolver, visitor)
+
+
+
+
 }
 
 /// Decode a custom value given the [`CustomValueInfo`] and a resolver to resolve the custom value type.
@@ -69,21 +69,21 @@ pub fn decode_custom_value_with_info<'info, 'resolver, V>(
 where
     V: scale_decode::Visitor,
     V::Error: core::fmt::Debug,
-{
-    let type_id = info.type_id.clone();
-    let cursor = &mut &*info.bytes;
+{ unreachable!() 
 
-    let value = decode_with_error_tracing(cursor, type_id.clone(), type_resolver, visitor)
-        .map_err(|e| CustomValueDecodeError::CannotDecodeValue {
-            ty: type_id,
-            reason: e,
-        })?;
 
-    if !cursor.is_empty() {
-        Err(CustomValueDecodeError::LeftoverBytes {
-            bytes: cursor.to_vec(),
-        })
-    } else {
-        Ok(value)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

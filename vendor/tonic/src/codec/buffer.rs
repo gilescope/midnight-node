@@ -15,47 +15,47 @@ pub struct EncodeBuf<'a> {
 }
 
 impl<'a> DecodeBuf<'a> {
-    pub(crate) fn new(buf: &'a mut BytesMut, len: usize) -> Self {
-        DecodeBuf { buf, len }
-    }
+    pub(crate) fn new(buf: &'a mut BytesMut, len: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl Buf for DecodeBuf<'_> {
     #[inline]
-    fn remaining(&self) -> usize {
-        self.len
-    }
+    fn remaining(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn chunk(&self) -> &[u8] {
-        let ret = self.buf.chunk();
+    fn chunk(&self) -> &[u8] { unreachable!() 
 
-        if ret.len() > self.len {
-            &ret[..self.len]
-        } else {
-            ret
-        }
-    }
 
-    #[inline]
-    fn advance(&mut self, cnt: usize) {
-        assert!(cnt <= self.len);
-        self.buf.advance(cnt);
-        self.len -= cnt;
-    }
+
+
+
+
+
+}
 
     #[inline]
-    fn copy_to_bytes(&mut self, len: usize) -> Bytes {
-        assert!(len <= self.len);
-        self.len -= len;
-        self.buf.copy_to_bytes(len)
-    }
+    fn advance(&mut self, cnt: usize) { unreachable!() 
+
+
+
+}
+
+    #[inline]
+    fn copy_to_bytes(&mut self, len: usize) -> Bytes { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> EncodeBuf<'a> {
-    pub(crate) fn new(buf: &'a mut BytesMut) -> Self {
-        EncodeBuf { buf }
-    }
+    pub(crate) fn new(buf: &'a mut BytesMut) -> Self { unreachable!() 
+
+}
 }
 
 impl EncodeBuf<'_> {
@@ -65,44 +65,44 @@ impl EncodeBuf<'_> {
     /// More than `additional` bytes may be reserved in order to avoid frequent
     /// reallocations. A call to `reserve` may result in an allocation.
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        self.buf.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 unsafe impl BufMut for EncodeBuf<'_> {
     #[inline]
-    fn remaining_mut(&self) -> usize {
-        self.buf.remaining_mut()
-    }
+    fn remaining_mut(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn advance_mut(&mut self, cnt: usize) {
-        self.buf.advance_mut(cnt)
-    }
+    unsafe fn advance_mut(&mut self, cnt: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn chunk_mut(&mut self) -> &mut UninitSlice {
-        self.buf.chunk_mut()
-    }
+    fn chunk_mut(&mut self) -> &mut UninitSlice { unreachable!() 
+
+}
 
     #[inline]
     fn put<T: Buf>(&mut self, src: T)
     where
         Self: Sized,
-    {
-        self.buf.put(src)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn put_slice(&mut self, src: &[u8]) {
-        self.buf.put_slice(src)
-    }
+    fn put_slice(&mut self, src: &[u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn put_bytes(&mut self, val: u8, cnt: usize) {
-        self.buf.put_bytes(val, cnt);
-    }
+    fn put_bytes(&mut self, val: u8, cnt: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

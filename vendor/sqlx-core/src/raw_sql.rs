@@ -159,9 +159,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.execute_many(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string and return the generated results as a stream.
     ///
@@ -174,9 +174,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.fetch(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string and return the generated results as a stream.
     ///
@@ -196,9 +196,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.fetch_many(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string and return all the resulting rows collected into a [`Vec`].
     ///
@@ -215,9 +215,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.fetch_all(self).await
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string, returning the first row or [`Error::RowNotFound`] otherwise.
     ///
@@ -239,9 +239,9 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.fetch_one(self).await
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the SQL string, returning the first row or [`None`] otherwise.
     ///
@@ -263,7 +263,7 @@ impl<'q> RawSql<'q> {
     where
         'q: 'e,
         E: Executor<'e>,
-    {
-        executor.fetch_one(self).await
-    }
+    { unreachable!() 
+
+}
 }

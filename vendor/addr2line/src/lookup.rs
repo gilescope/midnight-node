@@ -107,12 +107,12 @@ impl<L: LookupContinuation> LookupResult<L> {
         }
     }
 
-    pub(crate) fn unwrap(self) -> L::Output {
-        match self {
-            LookupResult::Output(t) => t,
-            LookupResult::Load { .. } => unreachable!("Internal API misuse"),
-        }
-    }
+    pub(crate) fn unwrap(self) -> L::Output { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct SimpleLookup<T, R, F>

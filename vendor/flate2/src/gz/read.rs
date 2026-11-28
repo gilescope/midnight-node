@@ -36,8 +36,8 @@ pub struct GzEncoder<R> {
     inner: bufread::GzEncoder<BufReader<R>>,
 }
 
-pub fn gz_encoder<R: Read>(inner: bufread::GzEncoder<BufReader<R>>) -> GzEncoder<R> {
-    GzEncoder { inner }
+pub fn gz_encoder<R: Read>(inner: bufread::GzEncoder<BufReader<R>>) -> GzEncoder<R> { unreachable!() 
+
 }
 
 impl<R: Read> GzEncoder<R> {
@@ -48,45 +48,45 @@ impl<R: Read> GzEncoder<R> {
     ///
     /// The data read from the stream `r` will be compressed and available
     /// through the returned reader.
-    pub fn new(r: R, level: Compression) -> GzEncoder<R> {
-        GzBuilder::new().read(r, level)
-    }
+    pub fn new(r: R, level: Compression) -> GzEncoder<R> { unreachable!() 
+
+}
 }
 
 impl<R> GzEncoder<R> {
     /// Acquires a reference to the underlying reader.
-    pub fn get_ref(&self) -> &R {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying reader.
     ///
     /// Note that mutation of the reader may result in surprising results if
     /// this encoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Returns the underlying stream, consuming this encoder
-    pub fn into_inner(self) -> R {
-        self.inner.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for GzEncoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        self.inner.read(into)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<R: Read + Write> Write for GzEncoder<R> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.get_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.get_mut().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// A decoder for a single member of a [gzip file].
@@ -149,17 +149,17 @@ impl<R: Read> GzDecoder<R> {
 
 impl<R> GzDecoder<R> {
     /// Returns the header associated with this stream, if it was valid.
-    pub fn header(&self) -> Option<&GzHeader> {
-        self.inner.header()
-    }
+    pub fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying reader.
     ///
     /// Note that the decoder may have read past the end of the gzip data.
     /// To prevent this use [`bufread::GzDecoder`] instead.
-    pub fn get_ref(&self) -> &R {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying stream.
     ///
@@ -168,18 +168,18 @@ impl<R> GzDecoder<R> {
     ///
     /// Note that the decoder may have read past the end of the gzip data.
     /// To prevent this use [`bufread::GzDecoder`] instead.
-    pub fn get_mut(&mut self) -> &mut R {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Consumes this decoder, returning the underlying reader.
     ///
     /// Note that the decoder may have read past the end of the gzip data.
     /// Subsequent reads will skip those bytes. To prevent this use
     /// [`bufread::GzDecoder`] instead.
-    pub fn into_inner(self) -> R {
-        self.inner.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for GzDecoder<R> {
@@ -189,13 +189,13 @@ impl<R: Read> Read for GzDecoder<R> {
 }
 
 impl<R: Read + Write> Write for GzDecoder<R> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.get_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.get_mut().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// A gzip streaming decoder that decodes a [gzip file] that may have multiple members.
@@ -248,52 +248,52 @@ impl<R: Read> MultiGzDecoder<R> {
     /// Creates a new decoder from the given reader, immediately parsing the
     /// (first) gzip header. If the gzip stream contains multiple members all will
     /// be decoded.
-    pub fn new(r: R) -> MultiGzDecoder<R> {
-        MultiGzDecoder {
-            inner: bufread::MultiGzDecoder::new(BufReader::new(r)),
-        }
-    }
+    pub fn new(r: R) -> MultiGzDecoder<R> { unreachable!() 
+
+
+
+}
 }
 
 impl<R> MultiGzDecoder<R> {
     /// Returns the current header associated with this stream, if it's valid.
-    pub fn header(&self) -> Option<&GzHeader> {
-        self.inner.header()
-    }
+    pub fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+}
 
     /// Acquires a reference to the underlying reader.
-    pub fn get_ref(&self) -> &R {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying stream.
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this decoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Consumes this decoder, returning the underlying reader.
-    pub fn into_inner(self) -> R {
-        self.inner.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for MultiGzDecoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        self.inner.read(into)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<R: Read + Write> Write for MultiGzDecoder<R> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.get_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.get_mut().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

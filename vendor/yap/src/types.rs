@@ -19,64 +19,64 @@ pub struct SliceTokens<'a, Item> {
 pub struct SliceTokensLocation(usize);
 
 impl TokenLocation for SliceTokensLocation {
-    fn offset(&self) -> usize {
-        self.0
-    }
+    fn offset(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, Item> SliceTokens<'a, Item> {
     /// Return the parsed portion of the slice.
-    pub fn consumed(&self) -> &'a [Item] {
-        &self.slice[..self.cursor]
-    }
+    pub fn consumed(&self) -> &'a [Item] { unreachable!() 
+
+}
 
     /// Return the unparsed remainder of the slice.
-    pub fn remaining(&self) -> &'a [Item] {
-        &self.slice[self.cursor..]
-    }
+    pub fn remaining(&self) -> &'a [Item] { unreachable!() 
+
+}
 }
 
 impl<'a, Item> From<SliceTokens<'a, Item>> for &'a [Item] {
-    fn from(toks: SliceTokens<'a, Item>) -> Self {
-        toks.slice
-    }
+    fn from(toks: SliceTokens<'a, Item>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Item> Tokens for SliceTokens<'a, Item> {
     type Item = &'a Item;
     type Location = SliceTokensLocation;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let res = self.slice.get(self.cursor);
-        self.cursor += 1;
-        res
-    }
-    fn location(&self) -> Self::Location {
-        SliceTokensLocation(self.cursor)
-    }
-    fn set_location(&mut self, location: Self::Location) {
-        self.cursor = location.0;
-    }
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.cursor == location.0
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+    fn location(&self) -> Self::Location { unreachable!() 
+
+}
+    fn set_location(&mut self, location: Self::Location) { unreachable!() 
+
+}
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, Item> IntoTokens<&'a Item> for SliceTokens<'a, Item> {
     type Tokens = Self;
-    fn into_tokens(self) -> Self {
-        self
-    }
+    fn into_tokens(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Item> IntoTokens<&'a Item> for &'a [Item] {
     type Tokens = SliceTokens<'a, Item>;
-    fn into_tokens(self) -> Self::Tokens {
-        SliceTokens {
-            slice: self,
-            cursor: 0,
-        }
-    }
+    fn into_tokens(self) -> Self::Tokens { unreachable!() 
+
+
+
+
+}
 }
 
 /// This is what we are given back if we call `into_tokens()` on
@@ -101,9 +101,9 @@ impl TokenLocation for StrTokensLocation {
 
 impl<'a> StrTokens<'a> {
     /// Return the parsed portion of the str.
-    pub fn consumed(&self) -> &'a str {
-        &self.str[..self.cursor]
-    }
+    pub fn consumed(&self) -> &'a str { unreachable!() 
+
+}
 
     /// Return the unparsed remainder of the str.
     pub fn remaining(&self) -> &'a str {
@@ -112,9 +112,9 @@ impl<'a> StrTokens<'a> {
 }
 
 impl<'a> From<StrTokens<'a>> for &'a str {
-    fn from(toks: StrTokens<'a>) -> Self {
-        toks.str
-    }
+    fn from(toks: StrTokens<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Tokens for StrTokens<'a> {
@@ -155,9 +155,9 @@ impl<'a> Tokens for StrTokens<'a> {
         self.cursor = location.0;
     }
 
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.cursor == location.0
-    }
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 
     // We can do better than the default impl here; we have a &str that we
     // can call parse on without needing to buffer anything,
@@ -166,12 +166,12 @@ impl<'a> Tokens for StrTokens<'a> {
     where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
-    {
-        let res = self.remaining().parse()?;
-        // If parse succeeds, consume all remaining tokens:
-        self.cursor = self.str.len();
-        Ok(res)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn parse_slice<Out, Buf>(
         &mut self,
@@ -181,29 +181,29 @@ impl<'a> Tokens for StrTokens<'a> {
     where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
-    {
-        // Don't change the location; slices never consume the underlying Tokens.
-        self.str[from.0..to.0].parse()
-    }
+    { unreachable!() 
+
+
+}
 
     fn parse_take<Out, Buf>(&mut self, n: usize) -> Result<Out, <Out as core::str::FromStr>::Err>
     where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
-    {
-        // Consume the n tokens.
-        let from = self.location();
-        self.take(n).consume();
-        let to = self.location();
+    { unreachable!() 
 
-        let res = self.str[from.0..to.0].parse();
 
-        // Reset location on error.
-        if res.is_err() {
-            self.set_location(from);
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn parse_take_while<Out, Buf, F>(
         &mut self,
@@ -231,9 +231,9 @@ impl<'a> Tokens for StrTokens<'a> {
 
 impl<'a> IntoTokens<char> for StrTokens<'a> {
     type Tokens = Self;
-    fn into_tokens(self) -> Self {
-        self
-    }
+    fn into_tokens(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> IntoTokens<char> for &'a str {
@@ -261,24 +261,24 @@ pub struct IterTokens<I> {
 pub struct IterTokensLocation<I>(IterTokens<I>);
 
 impl<I> core::fmt::Debug for IterTokensLocation<I> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "IterTokensLocation(cursor = {})", self.0.cursor)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 // Locations match as long as the cursors do. This is as strong as the guarantee
 // for string or slice locations, and in all cases, locations from StrTokens/SliceTokens
 // may be equal even if the underlying tokens are different.
 impl<I> PartialEq for IterTokensLocation<I> {
-    fn eq(&self, other: &Self) -> bool {
-        self.0.cursor == other.0.cursor
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<I> TokenLocation for IterTokensLocation<I> {
-    fn offset(&self) -> usize {
-        self.0.cursor
-    }
+    fn offset(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I> IterTokens<I> {
@@ -311,14 +311,14 @@ impl<I> IterTokens<I> {
     /// tokens.set_location(loc);
     /// assert!(tokens.tokens("hello".chars()));
     /// ```
-    pub fn new(iter: I) -> Self {
-        IterTokens { iter, cursor: 0 }
-    }
+    pub fn new(iter: I) -> Self { unreachable!() 
+
+}
 
     /// Return the inner iterator, consuming self.
-    pub fn into_inner(self) -> I {
-        self.iter
-    }
+    pub fn into_inner(self) -> I { unreachable!() 
+
+}
 }
 
 impl<I> Tokens for IterTokens<I>
@@ -328,25 +328,25 @@ where
     type Item = I::Item;
     type Location = IterTokensLocation<I>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.cursor += 1;
-        self.iter.next()
-    }
-    fn location(&self) -> Self::Location {
-        IterTokensLocation(self.clone())
-    }
-    fn set_location(&mut self, location: Self::Location) {
-        *self = location.0;
-    }
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.cursor == location.0.cursor
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
+    fn location(&self) -> Self::Location { unreachable!() 
+
+}
+    fn set_location(&mut self, location: Self::Location) { unreachable!() 
+
+}
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 
     // Override the default impl to avoid a clone when calling
     // `self.location().offset()`:
-    fn offset(&self) -> usize {
-        self.cursor
-    }
+    fn offset(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I> IntoTokens<I::Item> for IterTokens<I>
@@ -354,9 +354,9 @@ where
     I: Iterator + Clone,
 {
     type Tokens = Self;
-    fn into_tokens(self) -> Self {
-        self
-    }
+    fn into_tokens(self) -> Self { unreachable!() 
+
+}
 }
 
 /// Embed some context with your [`Tokens`] implementation to

@@ -19,7 +19,7 @@ impl<T> FromRef<T> for T
 where
     T: Clone,
 {
-    fn from_ref(input: &T) -> Self {
-        input.clone()
-    }
+    fn from_ref(input: &T) -> Self { unreachable!() 
+
+}
 }

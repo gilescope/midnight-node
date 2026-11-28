@@ -114,16 +114,16 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<Assigned, Error> {
-        self.linear_combination(
-            layouter,
-            &[
-                (Assigned::Element::from(1), x.clone()),
-                (-Assigned::Element::from(1), y.clone()),
-            ],
-            Assigned::Element::from(0),
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Multiplication, possibly with an additional multiplying constant.
     ///
@@ -282,13 +282,13 @@ where
         layouter: &mut impl Layouter<F>,
         xs: &[Assigned],
         constants: &[Assigned::Element],
-    ) -> Result<Vec<Assigned>, Error> {
-        assert_eq!(xs.len(), constants.len());
+    ) -> Result<Vec<Assigned>, Error> { unreachable!() 
 
-        (xs.iter().zip(constants.iter()))
-            .map(|(x, c)| self.add_constant(layouter, x, c.clone()))
-            .collect()
-    }
+
+
+
+
+}
 
     /// Multiplication by a constant.
     /// This function is potentially more efficient than composing
@@ -323,9 +323,9 @@ where
     }
 
     /// Multiplication of an element by itself.
-    fn square(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<Assigned, Error> {
-        self.mul(layouter, x, x, None)
-    }
+    fn square(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<Assigned, Error> { unreachable!() 
+
+}
 
     /// Exponentiate the given assigned element to the given (constant) n.
     /// `pow(zero, 0)` is `one` by definition.
@@ -334,34 +334,34 @@ where
         layouter: &mut impl Layouter<F>,
         x: &Assigned,
         n: u64,
-    ) -> Result<Assigned, Error> {
-        if n == 0 {
-            return self.assign_fixed(layouter, Assigned::Element::from(1));
-        }
+    ) -> Result<Assigned, Error> { unreachable!() 
 
-        let mut n = n;
-        let mut tmp = x.clone();
-        let mut res = None;
 
-        // This is a simple square-and-multiply.
-        // TODO: It could be optimized with windows.
-        while n > 0 {
-            if n & 1 != 0 {
-                res = match res {
-                    None => Some(tmp.clone()),
-                    Some(acc) => Some(self.mul(layouter, &acc, &tmp, None)?),
-                };
-            }
 
-            n >>= 1;
 
-            if n > 0 {
-                tmp = self.square(layouter, &tmp)?;
-            }
-        }
 
-        Ok(res.unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes `a*x + b*y + c*z + k + m*x*y`.
     fn add_and_mul(
@@ -372,14 +372,14 @@ where
         (c, z): (Assigned::Element, &Assigned),
         k: Assigned::Element,
         m: Assigned::Element,
-    ) -> Result<Assigned, Error> {
-        let p = self.mul(layouter, x, y, None)?;
-        self.linear_combination(
-            layouter,
-            &[(a, x.clone()), (b, y.clone()), (c, z.clone()), (m, p)],
-            k,
-        )
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

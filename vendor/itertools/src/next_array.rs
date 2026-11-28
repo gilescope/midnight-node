@@ -15,13 +15,13 @@ struct ArrayBuilder<T, const N: usize> {
 
 impl<T, const N: usize> ArrayBuilder<T, N> {
     /// Initializes a new, empty `ArrayBuilder`.
-    pub fn new() -> Self {
-        // SAFETY: The safety invariant of `arr` trivially holds for `len = 0`.
-        Self {
-            arr: [(); N].map(|_| MaybeUninit::uninit()),
-            len: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Pushes `value` onto the end of the array.
     ///
@@ -67,36 +67,36 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
     /// `[T; N]`.
     ///
     /// If `self.len() < N`, this returns `None`.
-    pub fn take(&mut self) -> Option<[T; N]> {
-        if self.len == N {
-            // SAFETY: Decreasing the value of `self.len` cannot violate the
-            // safety invariant on `self.arr`.
-            self.len = 0;
+    pub fn take(&mut self) -> Option<[T; N]> { unreachable!() 
 
-            // SAFETY: Since `self.len` is 0, `self.arr` may safely contain
-            // uninitialized elements.
-            let arr = mem::replace(&mut self.arr, [(); N].map(|_| MaybeUninit::uninit()));
 
-            Some(arr.map(|v| {
-                // SAFETY: We know that all elements of `arr` are valid because
-                // we checked that `len == N`.
-                unsafe { v.assume_init() }
-            }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> AsMut<[T]> for ArrayBuilder<T, N> {
-    fn as_mut(&mut self) -> &mut [T] {
-        let valid = &mut self.arr[..self.len];
-        // SAFETY: By invariant on `self.arr`, the elements of `self.arr` at
-        // indices `0..self.len` are in a valid state. Since `valid` references
-        // only these elements, the safety precondition of
-        // `slice_assume_init_mut` is satisfied.
-        unsafe { slice_assume_init_mut(valid) }
-    }
+    fn as_mut(&mut self) -> &mut [T] { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> Drop for ArrayBuilder<T, N> {
@@ -105,18 +105,18 @@ impl<T, const N: usize> Drop for ArrayBuilder<T, N> {
     // so it can only forget its contents. By leveraging the safety invariant of
     // `self.arr`, we do know which elements of `self.arr` are valid, and can
     // selectively run their destructors.
-    fn drop(&mut self) {
-        // SAFETY:
-        // - by invariant on `&mut [T]`, `self.as_mut()` is:
-        //   - valid for reads and writes
-        //   - properly aligned
-        //   - non-null
-        // - the dropped `T` are valid for dropping; they do not have any
-        //   additional library invariants that we've violated
-        // - no other pointers to `valid` exist (since we're in the context of
-        //   `drop`)
-        unsafe { core::ptr::drop_in_place(self.as_mut()) }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Assuming all the elements are initialized, get a mutable slice to them.
@@ -125,24 +125,24 @@ impl<T, const N: usize> Drop for ArrayBuilder<T, N> {
 ///
 /// The caller guarantees that the elements `T` referenced by `slice` are in a
 /// valid state.
-unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T] {
-    // SAFETY: Casting `&mut [MaybeUninit<T>]` to `&mut [T]` is sound, because
-    // `MaybeUninit<T>` is guaranteed to have the same size, alignment and ABI
-    // as `T`, and because the caller has guaranteed that `slice` is in the
-    // valid state.
-    unsafe { &mut *(slice as *mut [MaybeUninit<T>] as *mut [T]) }
+unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T] { unreachable!() 
+
+
+
+
+
 }
 
 /// Equivalent to `it.next_array()`.
 pub(crate) fn next_array<I, const N: usize>(it: &mut I) -> Option<[I::Item; N]>
 where
     I: Iterator,
-{
-    let mut builder = ArrayBuilder::new();
-    for _ in 0..N {
-        builder.push(it.next()?);
-    }
-    builder.take()
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -44,10 +44,10 @@ impl<R, const E: u8> Fixed<R, E> {
 }
 
 impl<R: AsReg, const E: u8> AsReg for Fixed<R, E> {
-    fn new(reg: u8) -> Self {
-        assert!(reg == E);
-        Self(R::new(reg))
-    }
+    fn new(reg: u8) -> Self { unreachable!() 
+
+
+}
 
     fn enc(&self) -> u8 {
         assert!(self.0.enc() == E);

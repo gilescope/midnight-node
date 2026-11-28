@@ -61,10 +61,10 @@ pub use format::Format;
 ///     Format::new(StoreFormat::U8, OrderFormat::Msb0)
 /// );
 /// ```
-pub fn encode_using_format<I: ExactSizeIterator<Item = bool>>(it: I, format: Format) -> Vec<u8> {
-	let mut out = Vec::new();
-	encode_using_format_to(it, format, &mut out);
-	out
+pub fn encode_using_format<I: ExactSizeIterator<Item = bool>>(it: I, format: Format) -> Vec<u8> { unreachable!() 
+
+
+
 }
 
 /// SCALE encode an iterator of booleans with a known size into a bit sequence using the
@@ -262,9 +262,9 @@ impl<'a> Decoder<'a> {
 	}
 
 	/// Return the remaining bytes.
-	pub fn remaining_bytes(&self) -> &[u8] {
-		decode_iter_arms!(self, i => i.remaining_bytes())
-	}
+	pub fn remaining_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -7,12 +7,12 @@ where
     K: Dummy<Faker> + Ord,
     V: Dummy<Faker>,
 {
-    fn dummy_with_rng<R: Rng + ?Sized>(config: &Faker, rng: &mut R) -> Self {
-        let len = super::get_len(config, rng);
-        let mut m = BTreeMap::new();
-        for _ in 0..len {
-            m.insert(config.fake_with_rng(rng), config.fake_with_rng(rng));
-        }
-        m
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(config: &Faker, rng: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

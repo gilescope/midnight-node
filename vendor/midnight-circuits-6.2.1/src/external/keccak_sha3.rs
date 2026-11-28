@@ -50,12 +50,12 @@ pub struct KeccakSha3Wrapper<F: PrimeField> {
 impl<F: PrimeField> Chip<F> for KeccakSha3Wrapper<F> {
     type Config = PackedConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        self.keccak_chip.config()
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        self.keccak_chip.loaded()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 impl<F: PrimeField> ComposableChip<F> for KeccakSha3Wrapper<F> {
     type SharedResources = (
@@ -78,14 +78,14 @@ impl<F: PrimeField> ComposableChip<F> for KeccakSha3Wrapper<F> {
     fn configure(
         meta: &mut ConstraintSystem<F>,
         shared_resources: &Self::SharedResources,
-    ) -> Self::Config {
-        keccak_sha3::packed_chip::PackedChip::configure(
-            meta,
-            shared_resources.0,
-            shared_resources.1,
-            shared_resources.2,
-        )
-    }
+    ) -> Self::Config { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> KeccakSha3Wrapper<F> {
@@ -97,51 +97,51 @@ impl<F: PrimeField> KeccakSha3Wrapper<F> {
         keccak: bool,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        // The Keccak implementation requires `Value<u8>` inputs, instead of assigned
-        // bytes. We extract these values from `input`, and bridge the broken link with
-        // `assert_equal` below.
-        let raw_input = input.iter().map(|b| b.value()).collect::<Vec<Value<u8>>>();
-        let (reassigned_input, digest) = if keccak {
-            self.keccak_chip.digest(layouter, &raw_input)
-        } else {
-            self.sha3_chip.digest(layouter, &raw_input)
-        }?;
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
-        // Rebuilding the broken link between the re-assigned input and the original
-        // one. The unsafe conversion is sound since we are asserting equality below
-        // with `input` which is range-checked.
-        let reassigned_input =
-            unsafe_convert_to_bytes(layouter, &self.native_gadget, &reassigned_input)?;
-        for (original_byte, reassigned_byte) in input.iter().zip(reassigned_input.iter()) {
-            self.native_gadget.assert_equal(layouter, original_byte, reassigned_byte)?
-        }
-        // Sanity check.
-        assert_eq!(input.len(), reassigned_input.len());
 
-        // We use a safe conversion to catch potential soundness issues in the
-        // range-checks of the external implementation.
-        let digest = convert_to_bytes(layouter, &self.native_gadget, &digest)?;
-        Ok(digest.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Wrapper for the main method of Keccak.
     pub fn keccak_256_digest(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        self.digest(true, layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+}
 
     /// Wrapper for the main method of sha3.
     pub fn sha3_256_digest(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        self.digest(false, layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

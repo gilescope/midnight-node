@@ -266,7 +266,7 @@ where
 		&self,
 		at: Block::Hash,
 		call_context: CallContext,
-	) -> Result<sp_version::RuntimeVersion, String> {
-		CallExecutor::runtime_version(self, at, call_context).map_err(|e| e.to_string())
-	}
+	) -> Result<sp_version::RuntimeVersion, String> { unreachable!() 
+
+}
 }

@@ -8,16 +8,16 @@ pub struct Asset {
 }
 
 impl Asset {
-    pub fn unit_to_tuple(unit: &str) -> (String, String) {
-        let unit = if unit == "lovelace" {
-            "".to_string()
-        } else {
-            unit.to_string()
-        };
-        let policy = unit.chars().take(56).collect();
-        let name = unit.chars().skip(56).collect();
-        (policy, name)
-    }
+    pub fn unit_to_tuple(unit: &str) -> (String, String) { unreachable!() 
+
+
+
+
+
+
+
+
+}
     pub fn new(unit: String, quantity: String) -> Self {
         Asset { unit, quantity }
     }
@@ -30,16 +30,16 @@ impl Asset {
     pub fn unit(&self) -> String {
         self.unit.clone()
     }
-    pub fn policy(&self) -> String {
-        self.unit.chars().take(56).collect()
-    }
-    pub fn name(&self) -> String {
-        self.unit.chars().skip(56).collect()
-    }
+    pub fn policy(&self) -> String { unreachable!() 
+
+}
+    pub fn name(&self) -> String { unreachable!() 
+
+}
     pub fn quantity(&self) -> String {
         self.quantity.clone()
     }
-    pub fn quantity_i128(&self) -> i128 {
-        self.quantity.parse().unwrap()
-    }
+    pub fn quantity_i128(&self) -> i128 { unreachable!() 
+
+}
 }

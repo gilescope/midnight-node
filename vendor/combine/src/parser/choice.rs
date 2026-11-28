@@ -114,17 +114,17 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        if mode.is_first() {
-            (**self).parse_first(input, state)
-        } else {
-            (**self).parse_partial(input, state)
-        }
-    }
+    { unreachable!() 
 
-    fn add_error_choice(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) {
-        (**self).add_error_choice(error)
-    }
+
+
+
+
+}
+
+    fn add_error_choice(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 macro_rules! merge {
@@ -392,81 +392,81 @@ where
     P: Parser<Input>,
     Input: Stream,
     M: ParseMode,
-{
-    let mut prev_err = None;
-    let mut last_parser_having_non_1_offset = 0;
-    let before = input.checkpoint();
+{ unreachable!() 
 
-    let (ref mut index_state, ref mut child_state) = *state;
-    if !mode.is_first() && *index_state != 0 {
-        return self_[*index_state - 1]
-            .parse_partial(input, child_state)
-            .map(|x| {
-                *index_state = 0;
-                x
-            });
-    }
 
-    for i in 0..self_.len() {
-        ctry!(input.reset(before.clone()).committed());
 
-        match self_[i].parse_mode(mode, input, child_state) {
-            committed_err @ CommitErr(_) => {
-                *index_state = i + 1;
-                return committed_err;
-            }
-            PeekErr(err) => {
-                prev_err = match prev_err {
-                    None => Some(err),
-                    Some(mut prev_err) => {
-                        if prev_err.offset != ErrorOffset(1) {
-                            // First add the errors of all the preceding parsers which did not
-                            // have a sequence of parsers returning `PeekOk` before failing
-                            // with `PeekErr`.
-                            let offset = prev_err.offset;
-                            for p in &mut self_[last_parser_having_non_1_offset..(i - 1)] {
-                                prev_err.offset = ErrorOffset(1);
-                                p.add_error(&mut prev_err);
-                            }
-                            // Then add the errors if the current parser
-                            prev_err.offset = offset;
-                            self_[i - 1].add_error(&mut prev_err);
-                            last_parser_having_non_1_offset = i;
-                        }
-                        Some(Tracked {
-                            error: prev_err.error.merge(err.error),
-                            offset: err.offset,
-                        })
-                    }
-                };
-            }
-            ok @ CommitOk(_) | ok @ PeekOk(_) => {
-                *index_state = 0;
-                return ok;
-            }
-        }
-    }
-    PeekErr(match prev_err {
-        None => Input::Error::from_error(
-            input.position(),
-            StreamError::message_static_message("parser choice is empty"),
-        )
-        .into(),
-        Some(mut prev_err) => {
-            if prev_err.offset != ErrorOffset(1) {
-                let offset = prev_err.offset;
-                let len = self_.len();
-                for p in &mut self_[last_parser_having_non_1_offset..(len - 1)] {
-                    prev_err.offset = ErrorOffset(1);
-                    p.add_error(&mut prev_err);
-                }
-                prev_err.offset = offset;
-                self_.last_mut().unwrap().add_error(&mut prev_err);
-                prev_err.offset = ErrorOffset(0);
-            }
-            prev_err
-        }
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<Input, O, P> ChoiceParser<Input> for [P]
@@ -482,18 +482,18 @@ where
         &mut self,
         input: &mut Input,
         state: &mut Self::PartialState,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        slice_parse_mode(self, crate::parser::PartialMode::default(), input, state)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     #[inline]
     fn parse_first(
         &mut self,
         input: &mut Input,
         state: &mut Self::PartialState,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        slice_parse_mode(self, crate::parser::FirstMode, input, state)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     #[inline]
     fn parse_mode_choice<M>(
@@ -504,18 +504,18 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        unreachable!()
-    }
+    { unreachable!() 
 
-    fn add_error_choice(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) {
-        if error.offset != ErrorOffset(0) {
-            for p in self {
-                error.offset = ErrorOffset(1);
-                p.add_error(error);
-            }
-        }
-    }
+}
+
+    fn add_error_choice(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Takes a tuple, a slice or an array of parsers and tries to apply them each in order.

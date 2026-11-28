@@ -101,12 +101,12 @@ impl MdnsQuery {
 }
 
 impl fmt::Debug for MdnsQuery {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MdnsQuery")
-            .field("from", self.remote_addr())
-            .field("query_id", &self.query_id)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A received mDNS service discovery query.
@@ -130,12 +130,12 @@ impl MdnsServiceDiscovery {
 }
 
 impl fmt::Debug for MdnsServiceDiscovery {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MdnsServiceDiscovery")
-            .field("from", self.remote_addr())
-            .field("query_id", &self.query_id)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A received mDNS response.
@@ -209,11 +209,11 @@ impl MdnsResponse {
 }
 
 impl fmt::Debug for MdnsResponse {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MdnsResponse")
-            .field("from", self.remote_addr())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A peer discovered by the service.
@@ -298,11 +298,11 @@ impl MdnsPeer {
 }
 
 impl fmt::Debug for MdnsPeer {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MdnsPeer")
-            .field("peer_id", &self.peer_id)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

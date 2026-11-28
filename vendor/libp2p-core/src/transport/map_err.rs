@@ -34,9 +34,9 @@ pub struct MapErr<T, F> {
 
 impl<T, F> MapErr<T, F> {
     /// Internal function that builds a `MapErr`.
-    pub(crate) fn new(transport: T, map: F) -> MapErr<T, F> {
-        MapErr { transport, map }
-    }
+    pub(crate) fn new(transport: T, map: F) -> MapErr<T, F> { unreachable!() 
+
+}
 }
 
 impl<T, F, TErr> Transport for MapErr<T, F>
@@ -54,46 +54,46 @@ where
         &mut self,
         id: ListenerId,
         addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> {
-        let map = self.map.clone();
-        self.transport
-            .listen_on(id, addr)
-            .map_err(|err| err.map(map))
-    }
+    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
 
-    fn remove_listener(&mut self, id: ListenerId) -> bool {
-        self.transport.remove_listener(id)
-    }
+
+
+
+}
+
+    fn remove_listener(&mut self, id: ListenerId) -> bool { unreachable!() 
+
+}
 
     fn dial(
         &mut self,
         addr: Multiaddr,
         opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> {
-        let map = self.map.clone();
-        match self.transport.dial(addr, opts) {
-            Ok(future) => Ok(MapErrDial {
-                inner: future,
-                map: Some(map),
-            }),
-            Err(err) => Err(err.map(map)),
-        }
-    }
+    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> {
-        let this = self.project();
-        let map = &*this.map;
-        this.transport.poll(cx).map(|ev| {
-            ev.map_upgrade(move |value| MapErrListenerUpgrade {
-                inner: value,
-                map: Some(map.clone()),
-            })
-            .map_err(map.clone())
-        })
-    }
+    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Listening upgrade future for `MapErr`.
@@ -111,17 +111,17 @@ where
 {
     type Output = Result<T::Output, TErr>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        match Future::poll(this.inner, cx) {
-            Poll::Ready(Ok(value)) => Poll::Ready(Ok(value)),
-            Poll::Pending => Poll::Pending,
-            Poll::Ready(Err(err)) => {
-                let map = this.map.take().expect("poll() called again after error");
-                Poll::Ready(Err(map(err)))
-            }
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Dialing future for `MapErr`.
@@ -139,15 +139,15 @@ where
 {
     type Output = Result<T::Output, TErr>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        match Future::poll(this.inner, cx) {
-            Poll::Ready(Ok(value)) => Poll::Ready(Ok(value)),
-            Poll::Pending => Poll::Pending,
-            Poll::Ready(Err(err)) => {
-                let map = this.map.take().expect("poll() called again after error");
-                Poll::Ready(Err(map(err)))
-            }
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

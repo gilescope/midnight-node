@@ -32,9 +32,9 @@ impl From<bool> for Value {
     /// let b = false;
     /// let x: Value = b.into();
     /// ```
-    fn from(f: bool) -> Self {
-        Value::Bool(f)
-    }
+    fn from(f: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
@@ -48,9 +48,9 @@ impl From<String> for Value {
     /// let s: String = "lorem".to_string();
     /// let x: Value = s.into();
     /// ```
-    fn from(f: String) -> Self {
-        Value::String(f)
-    }
+    fn from(f: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for Value {
@@ -64,9 +64,9 @@ impl<'a> From<&'a str> for Value {
     /// let s: &str = "lorem";
     /// let x: Value = s.into();
     /// ```
-    fn from(f: &str) -> Self {
-        Value::String(f.to_string())
-    }
+    fn from(f: &str) -> Self { unreachable!() 
+
+}
 }
 
 use std::borrow::Cow;
@@ -91,9 +91,9 @@ impl<'a> From<Cow<'a, str>> for Value {
     /// let s: Cow<str> = Cow::Owned("lorem".to_string());
     /// let x: Value = s.into();
     /// ```
-    fn from(f: Cow<'a, str>) -> Self {
-        Value::String(f.to_string())
-    }
+    fn from(f: Cow<'a, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Mapping> for Value {
@@ -108,9 +108,9 @@ impl From<Mapping> for Value {
     /// m.insert("Lorem".into(), "ipsum".into());
     /// let x: Value = m.into();
     /// ```
-    fn from(f: Mapping) -> Self {
-        Value::Mapping(f)
-    }
+    fn from(f: Mapping) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> From<Vec<T>> for Value {
@@ -124,9 +124,9 @@ impl<T: Into<Value>> From<Vec<T>> for Value {
     /// let v = vec!["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: Vec<T>) -> Self {
-        Value::Sequence(f.into_iter().map(Into::into).collect())
-    }
+    fn from(f: Vec<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: Clone + Into<Value>> From<&'a [T]> for Value {
@@ -140,9 +140,9 @@ impl<'a, T: Clone + Into<Value>> From<&'a [T]> for Value {
     /// let v: &[&str] = &["lorem", "ipsum", "dolor"];
     /// let x: Value = v.into();
     /// ```
-    fn from(f: &'a [T]) -> Self {
-        Value::Sequence(f.iter().cloned().map(Into::into).collect())
-    }
+    fn from(f: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Into<Value>> FromIterator<T> for Value {
@@ -170,9 +170,9 @@ impl<T: Into<Value>> FromIterator<T> for Value {
     ///
     /// let x: Value = Value::from_iter(vec!["lorem", "ipsum", "dolor"]);
     /// ```
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        let vec = iter.into_iter().map(T::into).collect();
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
 
-        Value::Sequence(vec)
-    }
+
+
+}
 }

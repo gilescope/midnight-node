@@ -24,20 +24,20 @@ pub struct InOutBufReserved<'inp, 'out, T> {
 
 impl<'a, T> InOutBufReserved<'a, 'a, T> {
     /// Crate [`InOutBufReserved`] from a single mutable slice.
-    pub fn from_mut_slice(buf: &'a mut [T], msg_len: usize) -> Result<Self, OutIsTooSmallError> {
-        if msg_len > buf.len() {
-            return Err(OutIsTooSmallError);
-        }
-        let p = buf.as_mut_ptr();
-        let out_len = buf.len();
-        Ok(Self {
-            in_ptr: p,
-            out_ptr: p,
-            in_len: msg_len,
-            out_len,
-            _pd: PhantomData,
-        })
-    }
+    pub fn from_mut_slice(buf: &'a mut [T], msg_len: usize) -> Result<Self, OutIsTooSmallError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create [`InOutBufReserved`] from raw input and output pointers.
     ///
@@ -100,18 +100,18 @@ impl<'inp, 'out, T> InOutBufReserved<'inp, 'out, T> {
     pub fn from_slices(
         in_buf: &'inp [T],
         out_buf: &'out mut [T],
-    ) -> Result<Self, OutIsTooSmallError> {
-        if in_buf.len() > out_buf.len() {
-            return Err(OutIsTooSmallError);
-        }
-        Ok(Self {
-            in_ptr: in_buf.as_ptr(),
-            out_ptr: out_buf.as_mut_ptr(),
-            in_len: in_buf.len(),
-            out_len: out_buf.len(),
-            _pd: PhantomData,
-        })
-    }
+    ) -> Result<Self, OutIsTooSmallError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get input slice.
     #[inline(always)]

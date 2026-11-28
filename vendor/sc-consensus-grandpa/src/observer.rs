@@ -63,9 +63,9 @@ where
 		&self,
 		base: Block::Hash,
 		block: Block::Hash,
-	) -> Result<Vec<Block::Hash>, GrandpaError> {
-		environment::ancestry(self.client, base, block)
-	}
+	) -> Result<Vec<Block::Hash>, GrandpaError> { unreachable!() 
+
+}
 }
 
 fn grandpa_observer<BE, Block: BlockT, Client, S, F>(
@@ -247,111 +247,111 @@ where
 		voter_commands_rx: TracingUnboundedReceiver<VoterCommand<B::Hash, NumberFor<B>>>,
 		justification_sender: Option<GrandpaJustificationSender<B>>,
 		telemetry: Option<TelemetryHandle>,
-	) -> Self {
-		let mut work = ObserverWork {
-			// `observer` is set to a temporary value and replaced below when
-			// calling `rebuild_observer`.
-			observer: Box::pin(future::pending()) as Pin<Box<_>>,
-			client,
-			network,
-			persistent_data,
-			keystore: keystore.clone(),
-			voter_commands_rx,
-			justification_sender,
-			telemetry,
-			_phantom: PhantomData,
-		};
-		work.rebuild_observer();
-		work
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Rebuilds the `self.observer` field using the current authority set
 	/// state. This method should be called when we know that the authority set
 	/// has changed (e.g. as signalled by a voter command).
-	fn rebuild_observer(&mut self) {
-		let set_id = self.persistent_data.authority_set.set_id();
-		let voters = Arc::new(self.persistent_data.authority_set.current_authorities());
+	fn rebuild_observer(&mut self) { unreachable!() 
 
-		// start global communication stream for the current set
-		let (global_in, _) = global_communication(
-			set_id,
-			&voters,
-			self.client.clone(),
-			&self.network,
-			self.keystore.as_ref(),
-			None,
-		);
 
-		let last_finalized_number = self.client.info().finalized_number;
 
-		// NOTE: since we are not using `round_communication` we have to
-		// manually note the round with the gossip validator, otherwise we won't
-		// relay round messages. we want all full nodes to contribute to vote
-		// availability.
-		let note_round = {
-			let network = self.network.clone();
-			let voters = voters.clone();
 
-			move |round| {
-				network.note_round(
-					crate::communication::Round(round),
-					crate::communication::SetId(set_id),
-					&voters,
-				)
-			}
-		};
 
-		// create observer for the current set
-		let observer = grandpa_observer(
-			&self.client,
-			&self.persistent_data.authority_set,
-			&voters,
-			&self.justification_sender,
-			last_finalized_number,
-			global_in,
-			note_round,
-			self.telemetry.clone(),
-		);
 
-		self.observer = Box::pin(observer);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn handle_voter_command(
 		&mut self,
 		command: VoterCommand<B::Hash, NumberFor<B>>,
-	) -> Result<(), Error> {
-		// the observer doesn't use the voter set state, but we need to
-		// update it on-disk in case we restart as validator in the future.
-		self.persistent_data.set_state = match command {
-			VoterCommand::Pause(reason) => {
-				info!(target: LOG_TARGET, "Pausing old validator set: {}", reason);
+	) -> Result<(), Error> { unreachable!() 
 
-				let completed_rounds = self.persistent_data.set_state.read().completed_rounds();
-				let set_state = VoterSetState::Paused { completed_rounds };
 
-				crate::aux_schema::write_voter_set_state(&*self.client, &set_state)?;
 
-				set_state
-			},
-			VoterCommand::ChangeAuthorities(new) => {
-				// start the new authority set using the block where the
-				// set changed (not where the signal happened!) as the base.
-				let set_state = VoterSetState::live(
-					new.set_id,
-					&*self.persistent_data.authority_set.inner(),
-					(new.canon_hash, new.canon_number),
-				);
 
-				crate::aux_schema::write_voter_set_state(&*self.client, &set_state)?;
 
-				set_state
-			},
-		}
-		.into();
 
-		self.rebuild_observer();
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, BE, C, N, S> Future for ObserverWork<B, BE, C, N, S>
@@ -365,40 +365,40 @@ where
 {
 	type Output = Result<(), Error>;
 
-	fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
-		match Future::poll(Pin::new(&mut self.observer), cx) {
-			Poll::Pending => {},
-			Poll::Ready(Ok(())) => {
-				// observer commit stream doesn't conclude naturally; this could reasonably be an
-				// error.
-				return Poll::Ready(Ok(()));
-			},
-			Poll::Ready(Err(CommandOrError::Error(e))) => {
-				// return inner observer error
-				return Poll::Ready(Err(e));
-			},
-			Poll::Ready(Err(CommandOrError::VoterCommand(command))) => {
-				// some command issued internally
-				self.handle_voter_command(command)?;
-				cx.waker().wake_by_ref();
-			},
-		}
+	fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> { unreachable!() 
 
-		match Stream::poll_next(Pin::new(&mut self.voter_commands_rx), cx) {
-			Poll::Pending => {},
-			Poll::Ready(None) => {
-				// the `voter_commands_rx` stream should never conclude since it's never closed.
-				return Poll::Ready(Ok(()));
-			},
-			Poll::Ready(Some(command)) => {
-				// some command issued externally
-				self.handle_voter_command(command)?;
-				cx.waker().wake_by_ref();
-			},
-		}
 
-		Future::poll(Pin::new(&mut self.network), cx)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

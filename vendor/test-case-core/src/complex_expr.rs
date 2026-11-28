@@ -439,13 +439,13 @@ fn empty_assertion() -> TokenStream {
 }
 
 #[cfg(feature = "with-regex")]
-fn regex_assertion(expected_regex: &Expr) -> TokenStream {
-    quote! {
-        {
-            let re = ::test_case::Regex::new(#expected_regex).expect("Regex::new");
-            re.is_match(_result)
-        }
-    }
+fn regex_assertion(expected_regex: &Expr) -> TokenStream { unreachable!() 
+
+
+
+
+
+
 }
 
 fn not_assertion(not: &ComplexTestCase) -> TokenStream {

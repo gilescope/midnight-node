@@ -1374,9 +1374,9 @@ impl Date {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `Date` using the provided [format description](crate::format_description).
     ///
@@ -1388,9 +1388,9 @@ impl Date {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -1409,9 +1409,9 @@ impl Date {
     pub fn parse(
         input: &str,
         description: &(impl Parsable + ?Sized),
-    ) -> Result<Self, error::Parse> {
-        description.parse_date(input.as_bytes())
-    }
+    ) -> Result<Self, error::Parse> { unreachable!() 
+
+}
 }
 
 mod private {
@@ -1506,9 +1506,9 @@ impl fmt::Display for Date {
 
 impl fmt::Debug for Date {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for Date {
@@ -1519,10 +1519,10 @@ impl Add<Duration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: Duration) -> Self::Output {
-        self.checked_add(duration)
-            .expect("overflow adding duration to date")
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Add<StdDuration> for Date {
@@ -1533,10 +1533,10 @@ impl Add<StdDuration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        self.checked_add_std(duration)
-            .expect("overflow adding duration to date")
-    }
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl AddAssign<Duration> for Date {
@@ -1545,9 +1545,9 @@ impl AddAssign<Duration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for Date {
@@ -1556,9 +1556,9 @@ impl AddAssign<StdDuration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for Date {
@@ -1569,10 +1569,10 @@ impl Sub<Duration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: Duration) -> Self::Output {
-        self.checked_sub(duration)
-            .expect("overflow subtracting duration from date")
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<StdDuration> for Date {
@@ -1583,10 +1583,10 @@ impl Sub<StdDuration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        self.checked_sub_std(duration)
-            .expect("overflow subtracting duration from date")
-    }
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl SubAssign<Duration> for Date {
@@ -1595,9 +1595,9 @@ impl SubAssign<Duration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for Date {
@@ -1606,16 +1606,16 @@ impl SubAssign<StdDuration> for Date {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub for Date {
     type Output = Duration;
 
     #[inline]
-    fn sub(self, other: Self) -> Self::Output {
-        Duration::days((self.to_julian_day() - other.to_julian_day()).extend())
-    }
+    fn sub(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }

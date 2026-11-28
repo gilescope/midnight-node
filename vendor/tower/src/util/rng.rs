@@ -23,44 +23,44 @@ pub trait Rng {
     fn next_u64(&mut self) -> u64;
 
     /// Generate a random [`f64`] between `[0, 1)`.
-    fn next_f64(&mut self) -> f64 {
-        // Borrowed from:
-        // https://github.com/rust-random/rand/blob/master/src/distr/float.rs#L108
-        let float_size = std::mem::size_of::<f64>() as u32 * 8;
-        let precision = 52 + 1;
-        let scale = 1.0 / ((1u64 << precision) as f64);
+    fn next_f64(&mut self) -> f64 { unreachable!() 
 
-        let value = self.next_u64();
-        let value = value >> (float_size - precision);
 
-        scale * value as f64
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Randomly pick a value within the range.
     ///
     /// # Panic
     ///
     /// - If `range.start >= range.end` this will panic in debug mode.
-    fn next_range(&mut self, range: Range<u64>) -> u64 {
-        debug_assert!(
-            range.start < range.end,
-            "The range start must be smaller than the end"
-        );
-        let start = range.start;
-        let end = range.end;
+    fn next_range(&mut self, range: Range<u64>) -> u64 { unreachable!() 
 
-        let range = end - start;
 
-        let n = self.next_u64();
 
-        (n % range) + start
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Rng + ?Sized> Rng for Box<R> {
-    fn next_u64(&mut self) -> u64 {
-        (**self).next_u64()
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+}
 }
 
 /// A [`Rng`] implementation that uses a [`Hasher`] to generate the random
@@ -79,34 +79,34 @@ pub struct HasherRng<H = RandomState> {
 
 impl HasherRng {
     /// Create a new default [`HasherRng`].
-    pub fn new() -> Self {
-        HasherRng::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl Default for HasherRng {
-    fn default() -> Self {
-        HasherRng::with_hasher(RandomState::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<H> HasherRng<H> {
     /// Create a new [`HasherRng`] with the provided hasher.
-    pub fn with_hasher(hasher: H) -> Self {
-        HasherRng { hasher, counter: 0 }
-    }
+    pub fn with_hasher(hasher: H) -> Self { unreachable!() 
+
+}
 }
 
 impl<H> Rng for HasherRng<H>
 where
     H: BuildHasher,
 {
-    fn next_u64(&mut self) -> u64 {
-        let mut hasher = self.hasher.build_hasher();
-        hasher.write_u64(self.counter);
-        self.counter = self.counter.wrapping_add(1);
-        hasher.finish()
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+
+
+
+}
 }
 
 /// A sampler modified from the Rand implementation for use internally for the balance middleware.
@@ -117,12 +117,12 @@ where
 /// ref: This was borrowed and modified from the following Rand implementation
 /// https://github.com/rust-random/rand/blob/b73640705d6714509f8ceccc49e8df996fa19f51/src/seq/index.rs#L375-L411
 #[cfg(feature = "balance")]
-pub(crate) fn sample_floyd2<R: Rng>(rng: &mut R, length: u64) -> [u64; 2] {
-    debug_assert!(2 <= length);
-    let aidx = rng.next_range(0..length - 1);
-    let bidx = rng.next_range(0..length);
-    let aidx = if aidx == bidx { length - 1 } else { aidx };
-    [aidx, bidx]
+pub(crate) fn sample_floyd2<R: Rng>(rng: &mut R, length: u64) -> [u64; 2] { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

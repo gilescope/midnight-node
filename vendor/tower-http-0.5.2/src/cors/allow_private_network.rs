@@ -21,9 +21,9 @@ impl AllowPrivateNetwork {
     /// See [`CorsLayer::allow_private_network`] for more details.
     ///
     /// [`CorsLayer::allow_private_network`]: super::CorsLayer::allow_private_network
-    pub fn yes() -> Self {
-        Self(AllowPrivateNetworkInner::Yes)
-    }
+    pub fn yes() -> Self { unreachable!() 
+
+}
 
     /// Allow requests via private network for some requests, based on a given predicate
     ///
@@ -35,9 +35,9 @@ impl AllowPrivateNetwork {
     pub fn predicate<F>(f: F) -> Self
     where
         F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    {
-        Self(AllowPrivateNetworkInner::Predicate(Arc::new(f)))
-    }
+    { unreachable!() 
+
+}
 
     #[allow(
         clippy::declare_interior_mutable_const,
@@ -80,22 +80,22 @@ impl AllowPrivateNetwork {
 }
 
 impl From<bool> for AllowPrivateNetwork {
-    fn from(v: bool) -> Self {
-        match v {
-            true => Self(AllowPrivateNetworkInner::Yes),
-            false => Self(AllowPrivateNetworkInner::No),
-        }
-    }
+    fn from(v: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for AllowPrivateNetwork {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.0 {
-            AllowPrivateNetworkInner::Yes => f.debug_tuple("Yes").finish(),
-            AllowPrivateNetworkInner::No => f.debug_tuple("No").finish(),
-            AllowPrivateNetworkInner::Predicate(_) => f.debug_tuple("Predicate").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone)]

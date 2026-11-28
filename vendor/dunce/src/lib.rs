@@ -50,13 +50,13 @@ use std::path::{Path, PathBuf};
 ///
 /// To check if a path remained as UNC, use `path.as_os_str().as_encoded_bytes().starts_with(b"\\\\")`.
 #[inline]
-pub fn simplified(path: &Path) -> &Path {
-    if is_safe_to_strip_unc(path) {
-        // unfortunately we can't safely strip prefix from a non-Unicode path
-        path.to_str().and_then(|s| s.get(4..)).map_or(path, Path::new)
-    } else {
-        path
-    }
+pub fn simplified(path: &Path) -> &Path { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Like `std::fs::canonicalize()`, but on Windows it outputs the most

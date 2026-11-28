@@ -69,8 +69,8 @@ pub fn serialize<T, S>(d: &T, s: S) -> Result<S::Ok, S::Error>
 where
     for<'a> Serde<&'a T>: Serialize,
     S: Serializer,
-{
-    Serde::from(d).serialize(s)
+{ unreachable!() 
+
 }
 
 /// A wrapper type which implements `Serialize` and `Deserialize` for
@@ -82,23 +82,23 @@ impl<T> fmt::Debug for Serde<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        self.0.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T> Deref for Serde<T> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.0
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for Serde<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T> Serde<T> {
@@ -109,9 +109,9 @@ impl<T> Serde<T> {
 }
 
 impl<T> From<T> for Serde<T> {
-    fn from(val: T) -> Serde<T> {
-        Serde(val)
-    }
+    fn from(val: T) -> Serde<T> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Serde<Duration> {
@@ -146,28 +146,28 @@ impl<'de> Deserialize<'de> for Serde<SystemTime> {
     fn deserialize<D>(d: D) -> Result<Serde<SystemTime>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct V;
+    { unreachable!() 
 
-        impl<'de2> de::Visitor<'de2> for V {
-            type Value = SystemTime;
 
-            fn expecting(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-                fmt.write_str("a timestamp")
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<SystemTime, E>
-            where
-                E: de::Error,
-            {
-                humantime::parse_rfc3339_weak(v).map_err(|_| {
-                    E::invalid_value(de::Unexpected::Str(v), &self)
-                })
-            }
-        }
 
-        d.deserialize_str(V).map(Serde)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Serde<Option<Duration>> {
@@ -186,98 +186,98 @@ impl<'de> Deserialize<'de> for Serde<Option<SystemTime>> {
     fn deserialize<D>(d: D) -> Result<Serde<Option<SystemTime>>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        match Option::<Serde<SystemTime>>::deserialize(d)? {
-            Some(Serde(dur)) => Ok(Serde(Some(dur))),
-            None => Ok(Serde(None)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> ser::Serialize for Serde<&'a Duration> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        humantime::format_duration(*self.0)
-            .to_string()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl ser::Serialize for Serde<Duration> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        humantime::format_duration(self.0)
-            .to_string()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> ser::Serialize for Serde<&'a SystemTime> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        humantime::format_rfc3339(*self.0)
-            .to_string()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl ser::Serialize for Serde<SystemTime> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        humantime::format_rfc3339(self.0)
-            .to_string()
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> ser::Serialize for Serde<&'a Option<Duration>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *self.0 {
-            Some(dur) => serializer.serialize_some(&Serde(dur)),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl ser::Serialize for Serde<Option<Duration>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        Serde(&self.0).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a> ser::Serialize for Serde<&'a Option<SystemTime>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        match *self.0 {
-            Some(tm) => serializer.serialize_some(&Serde(tm)),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl ser::Serialize for Serde<Option<SystemTime>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        Serde(&self.0).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

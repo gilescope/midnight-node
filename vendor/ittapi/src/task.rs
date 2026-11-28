@@ -28,29 +28,29 @@ use crate::{domain::Domain, string::StringHandle};
 pub struct Task<'a>(&'a Domain);
 impl<'a> Task<'a> {
     /// Start a task on the current thread.
-    pub fn begin(domain: &'a Domain, name: impl Into<StringHandle>) -> Self {
-        if let Some(create_fn) = unsafe { ittapi_sys::__itt_task_begin_ptr__3_0 } {
-            // Currently the `taskid` and `parentid` parameters are unimplemented (TODO).
-            unsafe { create_fn(domain.as_ptr(), ITT_NULL, ITT_NULL, name.into().as_ptr()) };
-        }
-        Self(domain)
-    }
+    pub fn begin(domain: &'a Domain, name: impl Into<StringHandle>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Finish the task.
     #[allow(clippy::unused_self)]
-    pub fn end(self) {
-        // Do nothing; the `Drop` implementation does the work. See discussion at
-        // https://stackoverflow.com/questions/53254645.
-    }
+    pub fn end(self) { unreachable!() 
+
+
+}
 }
 
 impl<'a> Drop for Task<'a> {
-    fn drop(&mut self) {
-        // If `ittnotify` has not been initialized, this function may not be wired up.
-        if let Some(end_fn) = unsafe { ittapi_sys::__itt_task_end_ptr__3_0 } {
-            unsafe { end_fn(self.0.as_ptr()) }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Using the `__itt_null` symbol results in errors so we redefine it here.

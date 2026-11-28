@@ -64,36 +64,36 @@ pub(crate) fn undiagonalize<V: LaneWords4>(mut x: State<V>) -> State<V> {
 }
 
 impl ChaCha {
-    pub fn new(key: &[u8; 32], nonce: &[u8]) -> Self {
-        let ctr_nonce = [
-            0,
-            if nonce.len() == 12 {
-                read_u32le(&nonce[0..4])
-            } else {
-                0
-            },
-            read_u32le(&nonce[nonce.len() - 8..nonce.len() - 4]),
-            read_u32le(&nonce[nonce.len() - 4..]),
-        ];
-        let key0 = [
-            read_u32le(&key[0..4]),
-            read_u32le(&key[4..8]),
-            read_u32le(&key[8..12]),
-            read_u32le(&key[12..16]),
-        ];
-        let key1 = [
-            read_u32le(&key[16..20]),
-            read_u32le(&key[20..24]),
-            read_u32le(&key[24..28]),
-            read_u32le(&key[28..32]),
-        ];
+    pub fn new(key: &[u8; 32], nonce: &[u8]) -> Self { unreachable!() 
 
-        ChaCha {
-            b: key0.into(),
-            c: key1.into(),
-            d: ctr_nonce.into(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline(always)]
     fn pos64<M: Machine>(&self, m: M) -> u64 {
@@ -156,42 +156,42 @@ impl ChaCha {
     }
 
     #[inline]
-    pub fn set_stream_param(&mut self, param: u32, value: u64) {
-        let mut d: [u32; 4] = self.d.into();
-        let p0 = ((param << 1) | 1) as usize;
-        let p1 = (param << 1) as usize;
-        d[p0] = (value >> 32) as u32;
-        d[p1] = value as u32;
-        self.d = d.into();
-    }
+    pub fn set_stream_param(&mut self, param: u32, value: u64) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    pub fn get_stream_param(&self, param: u32) -> u64 {
-        let d: [u32; 4] = self.d.into();
-        let p0 = ((param << 1) | 1) as usize;
-        let p1 = (param << 1) as usize;
-        ((d[p0] as u64) << 32) | d[p1] as u64
-    }
+    pub fn get_stream_param(&self, param: u32) -> u64 { unreachable!() 
+
+
+
+
+}
 
     /// Return whether rhs represents the same stream, irrespective of current 32-bit position.
     #[inline]
-    pub fn stream32_eq(&self, rhs: &Self) -> bool {
-        let self_d: [u32; 4] = self.d.into();
-        let rhs_d: [u32; 4] = rhs.d.into();
-        self.b == rhs.b
-            && self.c == rhs.c
-            && self_d[3] == rhs_d[3]
-            && self_d[2] == rhs_d[2]
-            && self_d[1] == rhs_d[1]
-    }
+    pub fn stream32_eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Return whether rhs represents the same stream, irrespective of current 64-bit position.
     #[inline]
-    pub fn stream64_eq(&self, rhs: &Self) -> bool {
-        let self_d: [u32; 4] = self.d.into();
-        let rhs_d: [u32; 4] = rhs.d.into();
-        self.b == rhs.b && self.c == rhs.c && self_d[3] == rhs_d[3] && self_d[2] == rhs_d[2]
-    }
+    pub fn stream64_eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 // This implementation is platform-independent.
@@ -310,9 +310,9 @@ dispatch!(m, Mach, {
     }
 });
 
-fn read_u32le(xs: &[u8]) -> u32 {
-    assert_eq!(xs.len(), 4);
-    u32::from(xs[0]) | (u32::from(xs[1]) << 8) | (u32::from(xs[2]) << 16) | (u32::from(xs[3]) << 24)
+fn read_u32le(xs: &[u8]) -> u32 { unreachable!() 
+
+
 }
 
 dispatch_light128!(m, Mach, {

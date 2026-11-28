@@ -148,9 +148,9 @@ impl<T: Config> Swap<T::AccountId> for Pallet<T> {
 	type Balance = T::Balance;
 	type AssetKind = T::AssetKind;
 
-	fn max_path_len() -> u32 {
-		T::MaxSwapPathLength::get()
-	}
+	fn max_path_len() -> u32 { unreachable!() 
+
+}
 
 	#[transactional]
 	fn swap_exact_tokens_for_tokens(
@@ -196,47 +196,47 @@ impl<T: Config> SwapCredit<T::AccountId> for Pallet<T> {
 	type AssetKind = T::AssetKind;
 	type Credit = CreditOf<T>;
 
-	fn max_path_len() -> u32 {
-		T::MaxSwapPathLength::get()
-	}
+	fn max_path_len() -> u32 { unreachable!() 
+
+}
 
 	fn swap_exact_tokens_for_tokens(
 		path: Vec<Self::AssetKind>,
 		credit_in: Self::Credit,
 		amount_out_min: Option<Self::Balance>,
-	) -> Result<Self::Credit, (Self::Credit, DispatchError)> {
-		let credit_asset = credit_in.asset();
-		with_transaction(|| -> TransactionOutcome<Result<_, DispatchError>> {
-			let res = Self::do_swap_exact_credit_tokens_for_tokens(path, credit_in, amount_out_min);
-			match &res {
-				Ok(_) => TransactionOutcome::Commit(Ok(res)),
-				// wrapping `res` with `Ok`, since our `Err` doesn't satisfy the
-				// `From<DispatchError>` bound of the `with_transaction` function.
-				Err(_) => TransactionOutcome::Rollback(Ok(res)),
-			}
-		})
-		// should never map an error since `with_transaction` above never returns it.
-		.map_err(|_| (Self::Credit::zero(credit_asset), DispatchError::Corruption))?
-	}
+	) -> Result<Self::Credit, (Self::Credit, DispatchError)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn swap_tokens_for_exact_tokens(
 		path: Vec<Self::AssetKind>,
 		credit_in: Self::Credit,
 		amount_out: Self::Balance,
-	) -> Result<(Self::Credit, Self::Credit), (Self::Credit, DispatchError)> {
-		let credit_asset = credit_in.asset();
-		with_transaction(|| -> TransactionOutcome<Result<_, DispatchError>> {
-			let res = Self::do_swap_credit_tokens_for_exact_tokens(path, credit_in, amount_out);
-			match &res {
-				Ok(_) => TransactionOutcome::Commit(Ok(res)),
-				// wrapping `res` with `Ok`, since our `Err` doesn't satisfy the
-				// `From<DispatchError>` bound of the `with_transaction` function.
-				Err(_) => TransactionOutcome::Rollback(Ok(res)),
-			}
-		})
-		// should never map an error since `with_transaction` above never returns it.
-		.map_err(|_| (Self::Credit::zero(credit_asset), DispatchError::Corruption))?
-	}
+	) -> Result<(Self::Credit, Self::Credit), (Self::Credit, DispatchError)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> QuotePrice for Pallet<T> {
@@ -247,15 +247,15 @@ impl<T: Config> QuotePrice for Pallet<T> {
 		asset2: Self::AssetKind,
 		amount: Self::Balance,
 		include_fee: bool,
-	) -> Option<Self::Balance> {
-		Self::quote_price_exact_tokens_for_tokens(asset1, asset2, amount, include_fee)
-	}
+	) -> Option<Self::Balance> { unreachable!() 
+
+}
 	fn quote_price_tokens_for_exact_tokens(
 		asset1: Self::AssetKind,
 		asset2: Self::AssetKind,
 		amount: Self::Balance,
 		include_fee: bool,
-	) -> Option<Self::Balance> {
-		Self::quote_price_tokens_for_exact_tokens(asset1, asset2, amount, include_fee)
-	}
+	) -> Option<Self::Balance> { unreachable!() 
+
+}
 }

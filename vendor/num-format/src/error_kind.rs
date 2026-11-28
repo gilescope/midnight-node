@@ -67,47 +67,47 @@ pub enum ErrorKind {
 }
 
 impl fmt::Display for ErrorKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use self::ErrorKind::*;
-        match self {
-            Capacity { len, cap } => write!(
-                f,
-                "Attempted to write input of length {} bytes into a buffer with \
-                 capacity {} bytes.",
-                len, cap
-            ),
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            #[cfg(all(feature = "with-system-locale", any(unix, windows)))]
-            InteriorNulByte(ref locale_name) => write!(
-                f,
-                "Locale name {} contains an interior nul byte, which is not allowed.",
-                locale_name
-            ),
 
-            Other(ref message) => write!(f, "{}", message),
 
-            ParseLocale(ref input) => write!(f, "Failed to parse {} into a valid locale.", input),
 
-            ParseNumber(ref input) => write!(f, "Failed to parse {} into a number.", input),
 
-            #[cfg(all(feature = "with-system-locale", any(unix, windows)))]
-            SystemInvalidReturn { message, .. } => write!(f, "{}", message),
 
-            #[cfg(all(feature = "with-system-locale", unix))]
-            SystemUnsupportedEncoding(ref encoding_name) => write!(
-                f,
-                "Attempted to use a system locale that relies on an encoding that is not \
-                 currently supported by num-format. The unsupported encoding is {}.",
-                encoding_name
-            ),
 
-            #[cfg(all(feature = "with-system-locale", any(unix, windows)))]
-            SystemUnsupportedGrouping(ref bytes) => write!(
-                f,
-                "The operating system returned grouping data of {:?}, which is not currently \
-                 suppported by num-format.",
-                bytes
-            ),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

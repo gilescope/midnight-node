@@ -63,17 +63,17 @@ impl<T: Config> StakingLedger<T> {
 	///
 	/// Note: as the controller accounts are being deprecated, the stash account is the same as the
 	/// controller account.
-	pub fn new(stash: T::AccountId, stake: BalanceOf<T>) -> Self {
-		Self {
-			stash: stash.clone(),
-			active: stake,
-			total: stake,
-			unlocking: Default::default(),
-			legacy_claimed_rewards: Default::default(),
-			// controllers are deprecated and mapped 1-1 to stashes.
-			controller: Some(stash),
-		}
-	}
+	pub fn new(stash: T::AccountId, stake: BalanceOf<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the paired account, if any.
 	///
@@ -83,22 +83,22 @@ impl<T: Config> StakingLedger<T> {
 	///
 	/// This method is meant to abstract from the runtime development the difference between stash
 	/// and controller. This will be deprecated once the controller is fully deprecated as well.
-	pub(crate) fn paired_account(account: StakingAccount<T::AccountId>) -> Option<T::AccountId> {
-		match account {
-			StakingAccount::Stash(stash) => <Bonded<T>>::get(stash),
-			StakingAccount::Controller(controller) => {
-				<Ledger<T>>::get(&controller).map(|ledger| ledger.stash)
-			},
-		}
-	}
+	pub(crate) fn paired_account(account: StakingAccount<T::AccountId>) -> Option<T::AccountId> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns whether a given account is bonded.
-	pub(crate) fn is_bonded(account: StakingAccount<T::AccountId>) -> bool {
-		match account {
-			StakingAccount::Stash(stash) => <Bonded<T>>::contains_key(stash),
-			StakingAccount::Controller(controller) => <Ledger<T>>::contains_key(controller),
-		}
-	}
+	pub(crate) fn is_bonded(account: StakingAccount<T::AccountId>) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Returns a staking ledger, if it is bonded and it exists in storage.
 	///
@@ -108,38 +108,38 @@ impl<T: Config> StakingLedger<T> {
 	///
 	/// Returns [`Error::BadState`] when a bond is in "bad state". A bond is in a bad state when a
 	/// stash has a controller which is bonding a ledger associated with another stash.
-	pub(crate) fn get(account: StakingAccount<T::AccountId>) -> Result<StakingLedger<T>, Error<T>> {
-		let (stash, controller) = match account.clone() {
-			StakingAccount::Stash(stash) => {
-				(stash.clone(), <Bonded<T>>::get(&stash).ok_or(Error::<T>::NotStash)?)
-			},
-			StakingAccount::Controller(controller) => (
-				Ledger::<T>::get(&controller)
-					.map(|l| l.stash)
-					.ok_or(Error::<T>::NotController)?,
-				controller,
-			),
-		};
+	pub(crate) fn get(account: StakingAccount<T::AccountId>) -> Result<StakingLedger<T>, Error<T>> { unreachable!() 
 
-		let ledger = <Ledger<T>>::get(&controller)
-			.map(|mut ledger| {
-				ledger.controller = Some(controller.clone());
-				ledger
-			})
-			.ok_or(Error::<T>::NotController)?;
 
-		// if ledger bond is in a bad state, return error to prevent applying operations that may
-		// further spoil the ledger's state. A bond is in bad state when the bonded controller is
-		// associated with a different ledger (i.e. a ledger with a different stash).
-		//
-		// See <https://github.com/paritytech/polkadot-sdk/issues/3245> for more details.
-		ensure!(
-			Bonded::<T>::get(&stash) == Some(controller) && ledger.stash == stash,
-			Error::<T>::BadState
-		);
 
-		Ok(ledger)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the reward destination of a staking ledger, stored in [`Payee`].
 	///
@@ -147,21 +147,21 @@ impl<T: Config> StakingLedger<T> {
 	/// default reward destination.
 	pub(crate) fn reward_destination(
 		account: StakingAccount<T::AccountId>,
-	) -> Option<RewardDestination<T::AccountId>> {
-		let stash = match account {
-			StakingAccount::Stash(stash) => Some(stash),
-			StakingAccount::Controller(controller) => {
-				Self::paired_account(StakingAccount::Controller(controller))
-			},
-		};
+	) -> Option<RewardDestination<T::AccountId>> { unreachable!() 
 
-		if let Some(stash) = stash {
-			<Payee<T>>::get(stash)
-		} else {
-			defensive!("fetched reward destination from unbonded stash {}", stash);
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the controller account of a staking ledger.
 	///
@@ -169,12 +169,12 @@ impl<T: Config> StakingLedger<T> {
 	/// controller is not set in `self`, which most likely means that self was fetched directly from
 	/// [`Ledger`] instead of through the methods exposed in [`StakingLedger`]. If the ledger does
 	/// not exist in storage, it returns `None`.
-	pub fn controller(&self) -> Option<T::AccountId> {
-		self.controller.clone().or_else(|| {
-			defensive!("fetched a controller on a ledger instance without it.");
-			Self::paired_account(StakingAccount::Stash(self.stash.clone()))
-		})
-	}
+	pub fn controller(&self) -> Option<T::AccountId> { unreachable!() 
+
+
+
+
+}
 
 	/// Inserts/updates a staking ledger account.
 	///
@@ -183,95 +183,95 @@ impl<T: Config> StakingLedger<T> {
 	///
 	/// Note: To ensure lock consistency, all the [`Ledger`] storage updates should be made through
 	/// this helper function.
-	pub(crate) fn update(self) -> Result<(), Error<T>> {
-		if !<Bonded<T>>::contains_key(&self.stash) {
-			return Err(Error::<T>::NotStash);
-		}
+	pub(crate) fn update(self) -> Result<(), Error<T>> { unreachable!() 
 
-		// We skip locking virtual stakers.
-		if !Pallet::<T>::is_virtual_staker(&self.stash) {
-			// for direct stakers, update lock on stash based on ledger.
-			asset::update_stake::<T>(&self.stash, self.total)
-				.map_err(|_| Error::<T>::NotEnoughFunds)?;
-		}
 
-		Ledger::<T>::insert(
-			&self.controller().ok_or_else(|| {
-				defensive!("update called on a ledger that is not bonded.");
-				Error::<T>::NotController
-			})?,
-			&self,
-		);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Bonds a ledger.
 	///
 	/// It sets the reward preferences for the bonded stash.
-	pub(crate) fn bond(self, payee: RewardDestination<T::AccountId>) -> Result<(), Error<T>> {
-		if <Bonded<T>>::contains_key(&self.stash) {
-			return Err(Error::<T>::AlreadyBonded);
-		}
+	pub(crate) fn bond(self, payee: RewardDestination<T::AccountId>) -> Result<(), Error<T>> { unreachable!() 
 
-		<Payee<T>>::insert(&self.stash, payee);
-		<Bonded<T>>::insert(&self.stash, &self.stash);
-		self.update()
-	}
+
+
+
+
+
+
+}
 
 	/// Sets the ledger Payee.
-	pub(crate) fn set_payee(self, payee: RewardDestination<T::AccountId>) -> Result<(), Error<T>> {
-		if !<Bonded<T>>::contains_key(&self.stash) {
-			return Err(Error::<T>::NotStash);
-		}
+	pub(crate) fn set_payee(self, payee: RewardDestination<T::AccountId>) -> Result<(), Error<T>> { unreachable!() 
 
-		<Payee<T>>::insert(&self.stash, payee);
-		Ok(())
-	}
+
+
+
+
+
+}
 
 	/// Sets the ledger controller to its stash.
-	pub(crate) fn set_controller_to_stash(self) -> Result<(), Error<T>> {
-		let controller = self.controller.as_ref()
-            .defensive_proof("Ledger's controller field didn't exist. The controller should have been fetched using StakingLedger.")
-            .ok_or(Error::<T>::NotController)?;
+	pub(crate) fn set_controller_to_stash(self) -> Result<(), Error<T>> { unreachable!() 
 
-		ensure!(self.stash != *controller, Error::<T>::AlreadyPaired);
 
-		// check if the ledger's stash is a controller of another ledger.
-		if let Some(bonded_ledger) = Ledger::<T>::get(&self.stash) {
-			// there is a ledger bonded by the stash. In this case, the stash of the bonded ledger
-			// should be the same as the ledger's stash. Otherwise fail to prevent data
-			// inconsistencies. See <https://github.com/paritytech/polkadot-sdk/pull/3639> for more
-			// details.
-			ensure!(bonded_ledger.stash == self.stash, Error::<T>::BadState);
-		}
 
-		<Ledger<T>>::remove(&controller);
-		<Ledger<T>>::insert(&self.stash, &self);
-		<Bonded<T>>::insert(&self.stash, &self.stash);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Clears all data related to a staking ledger and its bond in both [`Ledger`] and [`Bonded`]
 	/// storage items and updates the stash staking lock.
-	pub(crate) fn kill(stash: &T::AccountId) -> DispatchResult {
-		let controller = <Bonded<T>>::get(stash).ok_or(Error::<T>::NotStash)?;
+	pub(crate) fn kill(stash: &T::AccountId) -> DispatchResult { unreachable!() 
 
-		<Ledger<T>>::get(&controller).ok_or(Error::<T>::NotController).map(|ledger| {
-			Ledger::<T>::remove(controller);
-			<Bonded<T>>::remove(&stash);
-			<Payee<T>>::remove(&stash);
 
-			// kill virtual staker if it exists.
-			if <VirtualStakers<T>>::take(&ledger.stash).is_none() {
-				// if not virtual staker, clear locks.
-				asset::kill_stake::<T>(&ledger.stash)?;
-			}
 
-			Ok(())
-		})?
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

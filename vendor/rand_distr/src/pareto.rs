@@ -42,12 +42,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ScaleTooSmall => "scale is not positive in Pareto distribution",
-            Error::ShapeTooSmall => "shape is not positive in Pareto distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -61,29 +61,29 @@ where F: Float, OpenClosed01: Distribution<F>
     ///
     /// In the literature, `scale` is commonly written as x<sub>m</sub> or k and
     /// `shape` is often written as α.
-    pub fn new(scale: F, shape: F) -> Result<Pareto<F>, Error> {
-        let zero = F::zero();
+    pub fn new(scale: F, shape: F) -> Result<Pareto<F>, Error> { unreachable!() 
 
-        if !(scale > zero) {
-            return Err(Error::ScaleTooSmall);
-        }
-        if !(shape > zero) {
-            return Err(Error::ShapeTooSmall);
-        }
-        Ok(Pareto {
-            scale,
-            inv_neg_shape: F::from(-1.0).unwrap() / shape,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Pareto<F>
 where F: Float, OpenClosed01: Distribution<F>
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let u: F = OpenClosed01.sample(rng);
-        self.scale * u.powf(self.inv_neg_shape)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

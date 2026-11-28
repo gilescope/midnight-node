@@ -25,15 +25,15 @@ enum_keyword!(
 });
 
 /// Handles aliases present in `v`. If found, returns a [`CalendarAlgorithm`], else returns None
-fn handle_aliases(v: &Value) -> Option<CalendarAlgorithm> {
-    if *v == value!("islamicc") {
-        return Some(CalendarAlgorithm::Hijri(Some(
-            HijriCalendarAlgorithm::Civil,
-        )));
-    } else if v.as_subtags_slice() == [subtag!("ethiopic"), subtag!("amete"), subtag!("alem")] {
-        return Some(CalendarAlgorithm::Ethioaa);
-    }
-    None
+fn handle_aliases(v: &Value) -> Option<CalendarAlgorithm> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 enum_keyword!(

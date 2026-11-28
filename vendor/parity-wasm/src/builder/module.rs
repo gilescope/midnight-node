@@ -170,9 +170,9 @@ impl ModuleBuilder {
 }
 
 impl Default for ModuleBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> ModuleBuilder<F>
@@ -194,22 +194,22 @@ where
 	pub fn with_sections<I>(mut self, sections: I) -> Self
 	where
 		I: IntoIterator<Item = elements::Section>,
-	{
-		self.module.other.extend(sections);
-		self
-	}
+	{ unreachable!() 
+
+
+}
 
 	/// Add additional section
-	pub fn with_section(mut self, section: elements::Section) -> Self {
-		self.module.other.push(section);
-		self
-	}
+	pub fn with_section(mut self, section: elements::Section) -> Self { unreachable!() 
+
+
+}
 
 	/// Binds to the type section, creates additional types when required
-	pub fn with_signatures(mut self, bindings: code::SignatureBindings) -> Self {
-		self.push_signatures(bindings);
-		self
-	}
+	pub fn with_signatures(mut self, bindings: code::SignatureBindings) -> Self { unreachable!() 
+
+
+}
 
 	/// Push stand-alone function definition, creating sections, signature and code blocks
 	/// in corresponding sections.
@@ -233,41 +233,41 @@ where
 	}
 
 	/// Push linear memory region
-	pub fn push_memory(&mut self, mut memory: memory::MemoryDefinition) -> u32 {
-		let entries = self.module.memory.entries_mut();
-		entries.push(elements::MemoryType::new(memory.min, memory.max));
-		let memory_index = (entries.len() - 1) as u32;
-		for data in memory.data.drain(..) {
-			self.module.data.entries_mut().push(elements::DataSegment::new(
-				memory_index,
-				Some(data.offset),
-				data.values,
-			))
-		}
-		memory_index
-	}
+	pub fn push_memory(&mut self, mut memory: memory::MemoryDefinition) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Push table
-	pub fn push_table(&mut self, mut table: table::TableDefinition) -> u32 {
-		let entries = self.module.table.entries_mut();
-		entries.push(elements::TableType::new(table.min, table.max));
-		let table_index = (entries.len() - 1) as u32;
-		for entry in table.elements.drain(..) {
-			self.module.element.entries_mut().push(elements::ElementSegment::new(
-				table_index,
-				Some(entry.offset),
-				entry.values,
-			))
-		}
-		table_index
-	}
+	pub fn push_table(&mut self, mut table: table::TableDefinition) -> u32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Push global.
-	pub fn push_global(&mut self, global: elements::GlobalEntry) -> u32 {
-		let entries = self.module.global.entries_mut();
-		entries.push(global);
-		entries.len() as u32 - 1
-	}
+	pub fn push_global(&mut self, global: elements::GlobalEntry) -> u32 { unreachable!() 
+
+
+
+}
 
 	fn resolve_type_ref(&mut self, signature: code::Signature) -> u32 {
 		match signature {
@@ -288,30 +288,30 @@ where
 
 	/// Push one function signature, returning it's calling index.
 	/// Can create corresponding type in type section.
-	pub fn push_signature(&mut self, signature: code::Signature) -> u32 {
-		self.resolve_type_ref(signature)
-	}
+	pub fn push_signature(&mut self, signature: code::Signature) -> u32 { unreachable!() 
+
+}
 
 	/// Push signatures in the module, returning corresponding indices of pushed signatures
-	pub fn push_signatures(&mut self, signatures: code::SignatureBindings) -> Vec<u32> {
-		signatures.into_iter().map(|binding| self.resolve_type_ref(binding)).collect()
-	}
+	pub fn push_signatures(&mut self, signatures: code::SignatureBindings) -> Vec<u32> { unreachable!() 
+
+}
 
 	/// Push import entry to module. Note that this does not update calling indices in
 	/// function bodies.
-	pub fn push_import(&mut self, import: elements::ImportEntry) -> u32 {
-		self.module.import.entries_mut().push(import);
-		// todo: actually update calling addresses in function bodies
-		// todo: also batch push
+	pub fn push_import(&mut self, import: elements::ImportEntry) -> u32 { unreachable!() 
 
-		self.module.import.entries_mut().len() as u32 - 1
-	}
+
+
+
+
+}
 
 	/// Push export entry to module.
-	pub fn push_export(&mut self, export: elements::ExportEntry) -> u32 {
-		self.module.export.entries_mut().push(export);
-		self.module.export.entries_mut().len() as u32 - 1
-	}
+	pub fn push_export(&mut self, export: elements::ExportEntry) -> u32 { unreachable!() 
+
+
+}
 
 	/// Add new function using dedicated builder
 	pub fn function(self) -> FunctionBuilder<Self> {
@@ -319,31 +319,31 @@ where
 	}
 
 	/// Add new linear memory using dedicated builder
-	pub fn memory(self) -> MemoryBuilder<Self> {
-		MemoryBuilder::with_callback(self)
-	}
+	pub fn memory(self) -> MemoryBuilder<Self> { unreachable!() 
+
+}
 
 	/// Add new table using dedicated builder
-	pub fn table(self) -> TableBuilder<Self> {
-		TableBuilder::with_callback(self)
-	}
+	pub fn table(self) -> TableBuilder<Self> { unreachable!() 
+
+}
 
 	/// Define functions section
-	pub fn functions(self) -> SignaturesBuilder<Self> {
-		SignaturesBuilder::with_callback(self)
-	}
+	pub fn functions(self) -> SignaturesBuilder<Self> { unreachable!() 
+
+}
 
 	/// With inserted export entry
-	pub fn with_export(mut self, entry: elements::ExportEntry) -> Self {
-		self.module.export.entries_mut().push(entry);
-		self
-	}
+	pub fn with_export(mut self, entry: elements::ExportEntry) -> Self { unreachable!() 
+
+
+}
 
 	/// With inserted import entry
-	pub fn with_import(mut self, entry: elements::ImportEntry) -> Self {
-		self.module.import.entries_mut().push(entry);
-		self
-	}
+	pub fn with_import(mut self, entry: elements::ImportEntry) -> Self { unreachable!() 
+
+
+}
 
 	/// Import entry builder
 	/// # Examples
@@ -360,21 +360,21 @@ where
 	///
 	/// assert_eq!(module.import_section().expect("import section to exist").entries().len(), 1);
 	/// ```
-	pub fn import(self) -> import::ImportBuilder<Self> {
-		import::ImportBuilder::with_callback(self)
-	}
+	pub fn import(self) -> import::ImportBuilder<Self> { unreachable!() 
+
+}
 
 	/// With global variable
-	pub fn with_global(mut self, global: elements::GlobalEntry) -> Self {
-		self.module.global.entries_mut().push(global);
-		self
-	}
+	pub fn with_global(mut self, global: elements::GlobalEntry) -> Self { unreachable!() 
+
+
+}
 
 	/// With table
-	pub fn with_table(mut self, table: elements::TableType) -> Self {
-		self.module.table.entries_mut().push(table);
-		self
-	}
+	pub fn with_table(mut self, table: elements::TableType) -> Self { unreachable!() 
+
+
+}
 
 	/// Export entry builder
 	/// # Examples
@@ -395,9 +395,9 @@ where
 	///
 	/// assert_eq!(module.export_section().expect("export section to exist").entries().len(), 1);
 	/// ```
-	pub fn export(self) -> export::ExportBuilder<Self> {
-		export::ExportBuilder::with_callback(self)
-	}
+	pub fn export(self) -> export::ExportBuilder<Self> { unreachable!() 
+
+}
 
 	/// Glboal entry builder
 	/// # Examples
@@ -414,20 +414,20 @@ where
 	///
 	/// assert_eq!(module.global_section().expect("global section to exist").entries().len(), 1);
 	/// ```
-	pub fn global(self) -> global::GlobalBuilder<Self> {
-		global::GlobalBuilder::with_callback(self)
-	}
+	pub fn global(self) -> global::GlobalBuilder<Self> { unreachable!() 
+
+}
 
 	/// Add data segment to the builder
-	pub fn with_data_segment(mut self, segment: elements::DataSegment) -> Self {
-		self.module.data.entries_mut().push(segment);
-		self
-	}
+	pub fn with_data_segment(mut self, segment: elements::DataSegment) -> Self { unreachable!() 
+
+
+}
 
 	/// Data entry builder
-	pub fn data(self) -> data::DataSegmentBuilder<Self> {
-		data::DataSegmentBuilder::with_callback(self)
-	}
+	pub fn data(self) -> data::DataSegmentBuilder<Self> { unreachable!() 
+
+}
 
 	/// Build module (final step)
 	pub fn build(self) -> F::Result {
@@ -441,9 +441,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, section: elements::FunctionSection) -> Self {
-		self.with_section(elements::Section::Function(section))
-	}
+	fn invoke(self, section: elements::FunctionSection) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<code::SignatureBindings> for ModuleBuilder<F>
@@ -452,9 +452,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, bindings: code::SignatureBindings) -> Self {
-		self.with_signatures(bindings)
-	}
+	fn invoke(self, bindings: code::SignatureBindings) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<code::FunctionDefinition> for ModuleBuilder<F>
@@ -476,11 +476,11 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, def: memory::MemoryDefinition) -> Self {
-		let mut b = self;
-		b.push_memory(def);
-		b
-	}
+	fn invoke(self, def: memory::MemoryDefinition) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F> Invoke<table::TableDefinition> for ModuleBuilder<F>
@@ -489,11 +489,11 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, def: table::TableDefinition) -> Self {
-		let mut b = self;
-		b.push_table(def);
-		b
-	}
+	fn invoke(self, def: table::TableDefinition) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F> Invoke<elements::ImportEntry> for ModuleBuilder<F>
@@ -502,9 +502,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, entry: elements::ImportEntry) -> Self::Result {
-		self.with_import(entry)
-	}
+	fn invoke(self, entry: elements::ImportEntry) -> Self::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::ExportEntry> for ModuleBuilder<F>
@@ -513,9 +513,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, entry: elements::ExportEntry) -> Self::Result {
-		self.with_export(entry)
-	}
+	fn invoke(self, entry: elements::ExportEntry) -> Self::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::GlobalEntry> for ModuleBuilder<F>
@@ -524,9 +524,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, entry: elements::GlobalEntry) -> Self::Result {
-		self.with_global(entry)
-	}
+	fn invoke(self, entry: elements::GlobalEntry) -> Self::Result { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<elements::DataSegment> for ModuleBuilder<F>
@@ -535,9 +535,9 @@ where
 {
 	type Result = Self;
 
-	fn invoke(self, segment: elements::DataSegment) -> Self {
-		self.with_data_segment(segment)
-	}
+	fn invoke(self, segment: elements::DataSegment) -> Self { unreachable!() 
+
+}
 }
 
 /// Start new module builder
@@ -557,8 +557,8 @@ where
 /// assert_eq!(module.function_section().expect("function section to exist").entries().len(), 1);
 /// assert_eq!(module.code_section().expect("code section to exist").bodies().len(), 1);
 /// ```
-pub fn module() -> ModuleBuilder {
-	ModuleBuilder::new()
+pub fn module() -> ModuleBuilder { unreachable!() 
+
 }
 
 /// Start builder to extend existing module

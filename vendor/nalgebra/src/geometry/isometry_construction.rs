@@ -25,9 +25,9 @@ impl<T: SimdRealField, R: AbstractRotation<T, D>, const D: usize> Default for Is
 where
     T::Element: SimdRealField,
 {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField, R: AbstractRotation<T, D>, const D: usize> Isometry<T, R, D>
@@ -50,9 +50,9 @@ where
     /// assert_eq!(iso * pt, pt);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::from_parts(Translation::identity(), R::identity())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// The isometry that applies the rotation `r` with its axis passing through the point `p`.
     /// This effectively lets `p` invariant.
@@ -71,10 +71,10 @@ where
     /// assert_relative_eq!(iso * Point2::new(1.0, 2.0), Point2::new(1.0, -2.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn rotation_wrt_point(r: R, p: Point<T, D>) -> Self {
-        let shift = r.transform_vector(&-&p.coords);
-        Self::from_parts(Translation::from(shift + p.coords), r)
-    }
+    pub fn rotation_wrt_point(r: R, p: Point<T, D>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T: SimdRealField, R: AbstractRotation<T, D>, const D: usize> One for Isometry<T, R, D>
@@ -83,9 +83,9 @@ where
 {
     /// Creates a new identity isometry.
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -95,9 +95,9 @@ where
     Standard: Distribution<T> + Distribution<R>,
 {
     #[inline]
-    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Isometry<T, R, D> {
-        Isometry::from_parts(rng.gen(), rng.gen())
-    }
+    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Isometry<T, R, D> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -109,9 +109,9 @@ where
     Owned<T, crate::Const<D>>: Send,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        Self::from_parts(Arbitrary::arbitrary(rng), Arbitrary::arbitrary(rng))
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
+
+}
 }
 
 /*
@@ -139,21 +139,21 @@ where
     /// assert_eq!(iso * Point2::new(3.0, 4.0), Point2::new(-3.0, 5.0));
     /// ```
     #[inline]
-    pub fn new(translation: Vector2<T>, angle: T) -> Self {
-        Self::from_parts(Translation::from(translation), Rotation::<T, 2>::new(angle))
-    }
+    pub fn new(translation: Vector2<T>, angle: T) -> Self { unreachable!() 
+
+}
 
     /// Creates a new isometry from the given translation coordinates.
     #[inline]
-    pub fn translation(x: T, y: T) -> Self {
-        Self::new(Vector2::new(x, y), T::zero())
-    }
+    pub fn translation(x: T, y: T) -> Self { unreachable!() 
+
+}
 
     /// Creates a new isometry from the given rotation angle.
     #[inline]
-    pub fn rotation(angle: T) -> Self {
-        Self::new(Vector2::zeros(), angle)
-    }
+    pub fn rotation(angle: T) -> Self { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -167,9 +167,9 @@ where
     pub fn cast<To: Scalar>(self) -> IsometryMatrix2<To>
     where
         IsometryMatrix2<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Isometry2<T>
@@ -190,24 +190,24 @@ where
     /// assert_eq!(iso * Point2::new(3.0, 4.0), Point2::new(-3.0, 5.0));
     /// ```
     #[inline]
-    pub fn new(translation: Vector2<T>, angle: T) -> Self {
-        Self::from_parts(
-            Translation::from(translation),
-            UnitComplex::from_angle(angle),
-        )
-    }
+    pub fn new(translation: Vector2<T>, angle: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new isometry from the given translation coordinates.
     #[inline]
-    pub fn translation(x: T, y: T) -> Self {
-        Self::from_parts(Translation2::new(x, y), UnitComplex::identity())
-    }
+    pub fn translation(x: T, y: T) -> Self { unreachable!() 
+
+}
 
     /// Creates a new isometry from the given rotation angle.
     #[inline]
-    pub fn rotation(angle: T) -> Self {
-        Self::new(Vector2::zeros(), angle)
-    }
+    pub fn rotation(angle: T) -> Self { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -221,9 +221,9 @@ where
     pub fn cast<To: Scalar>(self) -> Isometry2<To>
     where
         Isometry2<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // 3D rotation.
@@ -433,9 +433,9 @@ where
     pub fn cast<To: Scalar>(self) -> Isometry3<To>
     where
         Isometry3<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> IsometryMatrix3<T>
@@ -456,9 +456,9 @@ where
     pub fn cast<To: Scalar>(self) -> IsometryMatrix3<To>
     where
         IsometryMatrix3<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// # Construction from a 3D eye position and target point

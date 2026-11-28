@@ -38,21 +38,21 @@ use thiserror::Error as DeriveError;
 pub struct AccountId32(pub [u8; 32]);
 
 impl AsRef<[u8]> for AccountId32 {
-    fn as_ref(&self) -> &[u8] {
-        &self.0[..]
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8; 32]> for AccountId32 {
-    fn as_ref(&self) -> &[u8; 32] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8; 32] { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for AccountId32 {
-    fn from(x: [u8; 32]) -> Self {
-        AccountId32(x)
-    }
+    fn from(x: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl AccountId32 {
@@ -78,35 +78,35 @@ impl AccountId32 {
     // This isn't strictly needed, but to give our AccountId32 a little more usefulness, we also
     // implement the logic needed to decode an AccountId32 from an SS58 encoded string. This is exposed
     // via a `FromStr` impl.
-    fn from_ss58(s: &str) -> Result<Self, FromSs58Error> {
-        const CHECKSUM_LEN: usize = 2;
-        let body_len = 32;
+    fn from_ss58(s: &str) -> Result<Self, FromSs58Error> { unreachable!() 
 
-        use base58::FromBase58;
-        let data = s.from_base58().map_err(|_| FromSs58Error::BadBase58)?;
-        if data.len() < 2 {
-            return Err(FromSs58Error::BadLength);
-        }
-        let prefix_len = match data[0] {
-            0..=63 => 1,
-            64..=127 => 2,
-            _ => return Err(FromSs58Error::InvalidPrefix),
-        };
-        if data.len() != prefix_len + body_len + CHECKSUM_LEN {
-            return Err(FromSs58Error::BadLength);
-        }
-        let hash = ss58hash(&data[0..body_len + prefix_len]);
-        let checksum = &hash[0..CHECKSUM_LEN];
-        if data[body_len + prefix_len..body_len + prefix_len + CHECKSUM_LEN] != *checksum {
-            // Invalid checksum.
-            return Err(FromSs58Error::InvalidChecksum);
-        }
 
-        let result = data[prefix_len..body_len + prefix_len]
-            .try_into()
-            .map_err(|_| FromSs58Error::BadLength)?;
-        Ok(AccountId32(result))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error obtained from trying to interpret an SS58 encoded string into an AccountId32
@@ -146,23 +146,23 @@ impl<'de> Deserialize<'de> for AccountId32 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        AccountId32::from_ss58(&String::deserialize(deserializer)?)
-            .map_err(|e| serde::de::Error::custom(format!("{e:?}")))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl core::fmt::Display for AccountId32 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        write!(f, "{}", self.ss58())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::str::FromStr for AccountId32 {
     type Err = FromSs58Error;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        AccountId32::from_ss58(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

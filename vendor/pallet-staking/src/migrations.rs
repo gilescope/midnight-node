@@ -44,9 +44,9 @@ enum ObsoleteReleases {
 }
 
 impl Default for ObsoleteReleases {
-	fn default() -> Self {
-		ObsoleteReleases::V12_0_0
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Alias to the old storage item used for release versioning. Obsolete since v13.
@@ -66,13 +66,13 @@ pub mod v17 {
 		for MigrateDisabledToSession<T>
 	{
 		#[cfg(feature = "try-runtime")]
-		fn peek_disabled() -> Vec<(u32, OffenceSeverity)> {
-			DisabledValidators::<T>::get().into()
-		}
+		fn peek_disabled() -> Vec<(u32, OffenceSeverity)> { unreachable!() 
 
-		fn take_disabled() -> Vec<(u32, OffenceSeverity)> {
-			DisabledValidators::<T>::take().into()
-		}
+}
+
+		fn take_disabled() -> Vec<(u32, OffenceSeverity)> { unreachable!() 
+
+}
 	}
 }
 
@@ -89,59 +89,59 @@ pub mod v16 {
 	pub struct VersionUncheckedMigrateV15ToV16<T>(core::marker::PhantomData<T>);
 	impl<T: Config> UncheckedOnRuntimeUpgrade for VersionUncheckedMigrateV15ToV16<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			let old_disabled_validators = v15::DisabledValidators::<T>::get();
-			Ok(old_disabled_validators.encode())
-		}
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-		fn on_runtime_upgrade() -> Weight {
-			// Migrating `DisabledValidators` from `Vec<u32>` to `Vec<(u32, OffenceSeverity)>`.
-			// Using max severity (PerBill 100%) for the migration which effectively makes it so
-			// offenders before the migration will not be re-enabled this era unless there are
-			// other 100% offenders.
-			let max_offence = OffenceSeverity(Perbill::from_percent(100));
-			// Inject severity
-			let migrated = v15::DisabledValidators::<T>::take()
-				.into_iter()
-				.map(|v| (v, max_offence))
-				.collect::<Vec<_>>();
 
-			v16::DisabledValidators::<T>::set(migrated);
+}
 
-			log!(info, "v16 applied successfully.");
-			T::DbWeight::get().reads_writes(1, 1)
-		}
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			// Decode state to get old_disabled_validators in a format of Vec<u32>
-			let old_disabled_validators =
-				Vec::<u32>::decode(&mut state.as_slice()).expect("Failed to decode state");
-			let new_disabled_validators = v17::DisabledValidators::<T>::get();
+		fn post_upgrade(state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
 
-			// Compare lengths
-			frame_support::ensure!(
-				old_disabled_validators.len() == new_disabled_validators.len(),
-				"DisabledValidators length mismatch"
-			);
 
-			// Compare contents
-			let new_disabled_validators =
-				new_disabled_validators.into_iter().map(|(v, _)| v).collect::<Vec<_>>();
-			frame_support::ensure!(
-				old_disabled_validators == new_disabled_validators,
-				"DisabledValidator ids mismatch"
-			);
 
-			// Verify severity
-			let max_severity = OffenceSeverity(Perbill::from_percent(100));
-			let new_disabled_validators = v17::DisabledValidators::<T>::get();
-			for (_, severity) in new_disabled_validators {
-				frame_support::ensure!(severity == max_severity, "Severity mismatch");
-			}
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	pub type MigrateV15ToV16<T> = VersionedMigration<
@@ -165,32 +165,32 @@ pub mod v15 {
 
 	pub struct VersionUncheckedMigrateV14ToV15<T>(core::marker::PhantomData<T>);
 	impl<T: Config> UncheckedOnRuntimeUpgrade for VersionUncheckedMigrateV14ToV15<T> {
-		fn on_runtime_upgrade() -> Weight {
-			let mut migrated = v14::OffendingValidators::<T>::take()
-				.into_iter()
-				.filter(|p| p.1) // take only disabled validators
-				.map(|p| p.0)
-				.collect::<Vec<_>>();
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-			// Respect disabling limit
-			migrated.truncate(DefaultDisablingStrategy::disable_limit(
-				T::SessionInterface::validators().len(),
-			));
 
-			DisabledValidators::<T>::set(migrated);
 
-			log!(info, "v15 applied successfully.");
-			T::DbWeight::get().reads_writes(1, 1)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			frame_support::ensure!(
-				v14::OffendingValidators::<T>::decode_len().is_none(),
-				"OffendingValidators is not empty after the migration"
-			);
-			Ok(())
-		}
+		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+
+
+
+
+}
 	}
 
 	pub type MigrateV14ToV15<T> = VersionedMigration<
@@ -213,29 +213,29 @@ pub mod v14 {
 
 	pub struct MigrateToV14<T>(core::marker::PhantomData<T>);
 	impl<T: Config> OnRuntimeUpgrade for MigrateToV14<T> {
-		fn on_runtime_upgrade() -> Weight {
-			let in_code = Pallet::<T>::in_code_storage_version();
-			let on_chain = Pallet::<T>::on_chain_storage_version();
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-			if in_code == 14 && on_chain == 13 {
-				in_code.put::<Pallet<T>>();
 
-				log!(info, "staking v14 applied successfully.");
-				T::DbWeight::get().reads_writes(1, 1)
-			} else {
-				log!(warn, "staking v14 not applied.");
-				T::DbWeight::get().reads(1)
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			frame_support::ensure!(
-				Pallet::<T>::on_chain_storage_version() >= 14,
-				"v14 not applied"
-			);
-			Ok(())
-		}
+		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -245,45 +245,45 @@ pub mod v13 {
 	pub struct MigrateToV13<T>(core::marker::PhantomData<T>);
 	impl<T: Config> OnRuntimeUpgrade for MigrateToV13<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-			frame_support::ensure!(
-				StorageVersion::<T>::get() == ObsoleteReleases::V12_0_0,
-				"Required v12 before upgrading to v13"
-			);
+		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
 
-			Ok(Default::default())
-		}
 
-		fn on_runtime_upgrade() -> Weight {
-			let in_code = Pallet::<T>::in_code_storage_version();
-			let onchain = StorageVersion::<T>::get();
 
-			if in_code == 13 && onchain == ObsoleteReleases::V12_0_0 {
-				StorageVersion::<T>::kill();
-				in_code.put::<Pallet<T>>();
 
-				log!(info, "v13 applied successfully");
-				T::DbWeight::get().reads_writes(1, 2)
-			} else {
-				log!(warn, "Skipping v13, should be removed");
-				T::DbWeight::get().reads(1)
-			}
-		}
+
+
+}
+
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			frame_support::ensure!(
-				Pallet::<T>::on_chain_storage_version() == 13,
-				"v13 not applied"
-			);
+		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
 
-			frame_support::ensure!(
-				!StorageVersion::<T>::exists(),
-				"Storage version not migrated correctly"
-			);
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 
@@ -301,45 +301,45 @@ pub mod v12 {
 	pub struct MigrateToV12<T>(core::marker::PhantomData<T>);
 	impl<T: Config> OnRuntimeUpgrade for MigrateToV12<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-			frame_support::ensure!(
-				StorageVersion::<T>::get() == ObsoleteReleases::V11_0_0,
-				"Expected v11 before upgrading to v12"
-			);
+		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
 
-			if HistoryDepth::<T>::exists() {
-				frame_support::ensure!(
-					T::HistoryDepth::get() == HistoryDepth::<T>::get(),
-					"Provided value of HistoryDepth should be same as the existing storage value"
-				);
-			} else {
-				log::info!("No HistoryDepth in storage; nothing to remove");
-			}
 
-			Ok(Default::default())
-		}
 
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			if StorageVersion::<T>::get() == ObsoleteReleases::V11_0_0 {
-				HistoryDepth::<T>::kill();
-				StorageVersion::<T>::put(ObsoleteReleases::V12_0_0);
 
-				log!(info, "v12 applied successfully");
-				T::DbWeight::get().reads_writes(1, 2)
-			} else {
-				log!(warn, "Skipping v12, should be removed");
-				T::DbWeight::get().reads(1)
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+}
+
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			frame_support::ensure!(
-				StorageVersion::<T>::get() == ObsoleteReleases::V12_0_0,
-				"v12 not applied"
-			);
-			Ok(())
-		}
+		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -357,20 +357,20 @@ pub mod v11 {
 		for MigrateToV11<T, P, N>
 	{
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> {
-			frame_support::ensure!(
-				StorageVersion::<T>::get() == ObsoleteReleases::V10_0_0,
-				"must upgrade linearly"
-			);
-			let old_pallet_prefix = twox_128(N::get().as_bytes());
+		fn pre_upgrade() -> Result<Vec<u8>, TryRuntimeError> { unreachable!() 
 
-			frame_support::ensure!(
-				sp_io::storage::next_key(&old_pallet_prefix).is_some(),
-				"no data for the old pallet name has been detected"
-			);
 
-			Ok(Default::default())
-		}
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Migrate the entire storage of this pallet to a new prefix.
 		///
@@ -380,60 +380,60 @@ pub mod v11 {
 		///
 		/// The migration will look into the storage version in order to avoid triggering a
 		/// migration on an up to date storage.
-		fn on_runtime_upgrade() -> Weight {
-			let old_pallet_name = N::get();
-			let new_pallet_name = <P as PalletInfoAccess>::name();
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-			if StorageVersion::<T>::get() == ObsoleteReleases::V10_0_0 {
-				// bump version anyway, even if we don't need to move the prefix
-				StorageVersion::<T>::put(ObsoleteReleases::V11_0_0);
-				if new_pallet_name == old_pallet_name {
-					log!(
-						warn,
-						"new bags-list name is equal to the old one, only bumping the version"
-					);
-					return T::DbWeight::get()
-						.reads(1)
-						.saturating_add(T::DbWeight::get().writes(1));
-				}
 
-				move_pallet(old_pallet_name.as_bytes(), new_pallet_name.as_bytes());
-				<T as frame_system::Config>::BlockWeights::get().max_block
-			} else {
-				log!(warn, "v11::migrate should be removed.");
-				T::DbWeight::get().reads(1)
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> {
-			frame_support::ensure!(
-				StorageVersion::<T>::get() == ObsoleteReleases::V11_0_0,
-				"wrong version after the upgrade"
-			);
+		fn post_upgrade(_state: Vec<u8>) -> Result<(), TryRuntimeError> { unreachable!() 
 
-			let old_pallet_name = N::get();
-			let new_pallet_name = <P as PalletInfoAccess>::name();
 
-			// skip storage prefix checks for the same pallet names
-			if new_pallet_name == old_pallet_name {
-				return Ok(());
-			}
 
-			let old_pallet_prefix = twox_128(N::get().as_bytes());
-			frame_support::ensure!(
-				sp_io::storage::next_key(&old_pallet_prefix).is_none(),
-				"old pallet data hasn't been removed"
-			);
 
-			let new_pallet_name = <P as PalletInfoAccess>::name();
-			let new_pallet_prefix = twox_128(new_pallet_name.as_bytes());
-			frame_support::ensure!(
-				sp_io::storage::next_key(&new_pallet_prefix).is_some(),
-				"new pallet data hasn't been created"
-			);
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }

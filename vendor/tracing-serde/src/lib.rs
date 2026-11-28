@@ -212,9 +212,9 @@ impl<'a> Serialize for SerializeField<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(self.0.name())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -224,13 +224,13 @@ impl<'a> Serialize for SerializeFieldSet<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
-        for element in self.0 {
-            seq.serialize_element(&SerializeField(&element))?;
-        }
-        seq.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -264,11 +264,11 @@ impl<'a> Serialize for SerializeId<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut state = serializer.serialize_tuple_struct("Id", 1)?;
-        state.serialize_field(&self.0.into_u64())?;
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -278,19 +278,19 @@ impl<'a> Serialize for SerializeMetadata<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut state = serializer.serialize_struct("Metadata", 9)?;
-        state.serialize_field("name", self.0.name())?;
-        state.serialize_field("target", self.0.target())?;
-        state.serialize_field("level", &SerializeLevel(self.0.level()))?;
-        state.serialize_field("module_path", &self.0.module_path())?;
-        state.serialize_field("file", &self.0.file())?;
-        state.serialize_field("line", &self.0.line())?;
-        state.serialize_field("fields", &SerializeFieldSet(self.0.fields()))?;
-        state.serialize_field("is_span", &self.0.is_span())?;
-        state.serialize_field("is_event", &self.0.is_event())?;
-        state.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements `serde::Serialize` to write `Event` data to a serializer.
@@ -301,16 +301,16 @@ impl<'a> Serialize for SerializeEvent<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut serializer = serializer.serialize_struct("Event", 2)?;
-        serializer.serialize_field("metadata", &SerializeMetadata(self.0.metadata()))?;
-        let mut visitor = SerdeStructVisitor {
-            serializer,
-            state: Ok(()),
-        };
-        self.0.record(&mut visitor);
-        visitor.finish()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements `serde::Serialize` to write `Attributes` data to a serializer.
@@ -321,19 +321,19 @@ impl<'a> Serialize for SerializeAttributes<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut serializer = serializer.serialize_struct("Attributes", 3)?;
-        serializer.serialize_field("metadata", &SerializeMetadata(self.0.metadata()))?;
-        serializer.serialize_field("parent", &self.0.parent().map(SerializeId))?;
-        serializer.serialize_field("is_root", &self.0.is_root())?;
+    { unreachable!() 
 
-        let mut visitor = SerdeStructVisitor {
-            serializer,
-            state: Ok(()),
-        };
-        self.0.record(&mut visitor);
-        visitor.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implements `serde::Serialize` to write `Record` data to a serializer.
@@ -344,12 +344,12 @@ impl<'a> Serialize for SerializeRecord<'a> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let serializer = serializer.serialize_map(None)?;
-        let mut visitor = SerdeMapVisitor::new(serializer);
-        self.0.record(&mut visitor);
-        visitor.finish()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implements `tracing_core::field::Visit` for some `serde::ser::SerializeMap`.
@@ -394,13 +394,13 @@ where
 {
     #[cfg(all(tracing_unstable, feature = "valuable"))]
     #[cfg_attr(docsrs, doc(cfg(all(tracing_unstable, feature = "valuable"))))]
-    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) {
-        if self.state.is_ok() {
-            self.state = self
-                .serializer
-                .serialize_entry(field.name(), &valuable_serde::Serializable::new(value));
-        }
-    }
+    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) { unreachable!() 
+
+
+
+
+
+}
 
     fn record_bool(&mut self, field: &Field, value: bool) {
         // If previous fields serialized successfully, continue serializing,
@@ -456,63 +456,63 @@ where
 {
     #[cfg(all(tracing_unstable, feature = "valuable"))]
     #[cfg_attr(docsrs, doc(cfg(all(tracing_unstable, feature = "valuable"))))]
-    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) {
-        if self.state.is_ok() {
-            self.state = self
-                .serializer
-                .serialize_field(field.name(), &valuable_serde::Serializable::new(value));
-        }
-    }
+    fn record_value(&mut self, field: &Field, value: valuable_crate::Value<'_>) { unreachable!() 
 
-    fn record_bool(&mut self, field: &Field, value: bool) {
-        // If previous fields serialized successfully, continue serializing,
-        // otherwise, short-circuit and do nothing.
-        if self.state.is_ok() {
-            self.state = self.serializer.serialize_field(field.name(), &value)
-        }
-    }
 
-    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
-        if self.state.is_ok() {
-            self.state = self
-                .serializer
-                .serialize_field(field.name(), &format_args!("{:?}", value))
-        }
-    }
 
-    fn record_u64(&mut self, field: &Field, value: u64) {
-        if self.state.is_ok() {
-            self.state = self.serializer.serialize_field(field.name(), &value)
-        }
-    }
 
-    fn record_i64(&mut self, field: &Field, value: i64) {
-        if self.state.is_ok() {
-            self.state = self.serializer.serialize_field(field.name(), &value)
-        }
-    }
 
-    fn record_f64(&mut self, field: &Field, value: f64) {
-        if self.state.is_ok() {
-            self.state = self.serializer.serialize_field(field.name(), &value)
-        }
-    }
+}
 
-    fn record_str(&mut self, field: &Field, value: &str) {
-        if self.state.is_ok() {
-            self.state = self.serializer.serialize_field(field.name(), &value)
-        }
-    }
+    fn record_bool(&mut self, field: &Field, value: bool) { unreachable!() 
+
+
+
+
+
+}
+
+    fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) { unreachable!() 
+
+
+
+
+
+}
+
+    fn record_u64(&mut self, field: &Field, value: u64) { unreachable!() 
+
+
+
+}
+
+    fn record_i64(&mut self, field: &Field, value: i64) { unreachable!() 
+
+
+
+}
+
+    fn record_f64(&mut self, field: &Field, value: f64) { unreachable!() 
+
+
+
+}
+
+    fn record_str(&mut self, field: &Field, value: &str) { unreachable!() 
+
+
+
+}
 }
 
 impl<S: SerializeStruct> SerdeStructVisitor<S> {
     /// Completes serializing the visited object, returning `Ok(())` if all
     /// fields were serialized correctly, or `Error(S::Error)` if a field could
     /// not be serialized.
-    pub fn finish(self) -> Result<S::Ok, S::Error> {
-        self.state?;
-        self.serializer.end()
-    }
+    pub fn finish(self) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+}
 }
 
 pub trait AsSerde<'a>: self::sealed::Sealed {
@@ -525,41 +525,41 @@ pub trait AsSerde<'a>: self::sealed::Sealed {
 impl<'a> AsSerde<'a> for tracing_core::Metadata<'a> {
     type Serializable = SerializeMetadata<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeMetadata(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for tracing_core::Event<'a> {
     type Serializable = SerializeEvent<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeEvent(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for tracing_core::span::Attributes<'a> {
     type Serializable = SerializeAttributes<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeAttributes(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for tracing_core::span::Id {
     type Serializable = SerializeId<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeId(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for tracing_core::span::Record<'a> {
     type Serializable = SerializeRecord<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeRecord(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for Level {
@@ -573,17 +573,17 @@ impl<'a> AsSerde<'a> for Level {
 impl<'a> AsSerde<'a> for Field {
     type Serializable = SerializeField<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeField(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> AsSerde<'a> for FieldSet {
     type Serializable = SerializeFieldSet<'a>;
 
-    fn as_serde(&'a self) -> Self::Serializable {
-        SerializeFieldSet(self)
-    }
+    fn as_serde(&'a self) -> Self::Serializable { unreachable!() 
+
+}
 }
 
 impl<'a> self::sealed::Sealed for Event<'a> {}

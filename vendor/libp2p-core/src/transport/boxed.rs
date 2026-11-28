@@ -115,9 +115,9 @@ where
 }
 
 impl<O> fmt::Debug for Boxed<O> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "BoxedTransport")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<O> Transport for Boxed<O> {
@@ -157,15 +157,15 @@ impl<O> Transport for Boxed<O> {
 impl<O> Stream for Boxed<O> {
     type Item = TransportEvent<ListenerUpgrade<O>, io::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        Transport::poll(self, cx).map(Some)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<O> FusedStream for Boxed<O> {
-    fn is_terminated(&self) -> bool {
-        false
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 fn box_err<E: Error + Send + Sync + 'static>(e: E) -> io::Error {

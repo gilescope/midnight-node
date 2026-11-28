@@ -22,19 +22,19 @@ impl<F> std::fmt::Debug for GroupingMapFn<F> {
 
 impl<V, K, F: FnMut(&V) -> K> MapSpecialCaseFn<V> for GroupingMapFn<F> {
     type Out = (K, V);
-    fn call(&mut self, v: V) -> Self::Out {
-        ((self.0)(&v), v)
-    }
+    fn call(&mut self, v: V) -> Self::Out { unreachable!() 
+
+}
 }
 
 pub(crate) fn new_map_for_grouping<K, I: Iterator, F: FnMut(&I::Item) -> K>(
     iter: I,
     key_mapper: F,
-) -> MapForGrouping<I, F> {
-    MapSpecialCase {
-        iter,
-        f: GroupingMapFn(key_mapper),
-    }
+) -> MapForGrouping<I, F> { unreachable!() 
+
+
+
+
 }
 
 /// Creates a new `GroupingMap` from `iter`
@@ -42,8 +42,8 @@ pub fn new<I, K, V>(iter: I) -> GroupingMap<I>
 where
     I: Iterator<Item = (K, V)>,
     K: Hash + Eq,
-{
-    GroupingMap { iter }
+{ unreachable!() 
+
 }
 
 /// `GroupingMapBy` is an intermediate struct for efficient group-and-fold operations.
@@ -110,18 +110,18 @@ where
     pub fn aggregate<FO, R>(self, mut operation: FO) -> HashMap<K, R>
     where
         FO: FnMut(Option<R>, &K, V) -> Option<R>,
-    {
-        let mut destination_map = HashMap::new();
+    { unreachable!() 
 
-        self.iter.for_each(|(key, val)| {
-            let acc = destination_map.remove(&key);
-            if let Some(op_res) = operation(acc, &key, val) {
-                destination_map.insert(key, op_res);
-            }
-        });
 
-        destination_map
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and applies `operation` to the elements
     /// of each group sequentially, passing the previously accumulated value, a reference to the key
@@ -160,12 +160,12 @@ where
     where
         FI: FnMut(&K, &V) -> R,
         FO: FnMut(R, &K, V) -> R,
-    {
-        self.aggregate(|acc, key, val| {
-            let acc = acc.unwrap_or_else(|| init(key, &val));
-            Some(operation(acc, key, val))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and applies `operation` to the elements
     /// of each group sequentially, passing the previously accumulated value, a reference to the key
@@ -196,9 +196,9 @@ where
     where
         R: Clone,
         FO: FnMut(R, &K, V) -> R,
-    {
-        self.fold_with(|_, _| init.clone(), operation)
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and applies `operation` to the elements
     /// of each group sequentially, passing the previously accumulated value, a reference to the key
@@ -230,23 +230,23 @@ where
     pub fn reduce<FO>(self, mut operation: FO) -> HashMap<K, V>
     where
         FO: FnMut(V, &K, V) -> V,
-    {
-        self.aggregate(|acc, key, val| {
-            Some(match acc {
-                Some(acc) => operation(acc, key, val),
-                None => val,
-            })
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// See [`.reduce()`](GroupingMap::reduce).
     #[deprecated(note = "Use .reduce() instead", since = "0.13.0")]
     pub fn fold_first<FO>(self, operation: FO) -> HashMap<K, V>
     where
         FO: FnMut(V, &K, V) -> V,
-    {
-        self.reduce(operation)
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and collects the elements of each group in
     /// an instance of `C`. The iteration order is preserved when inserting elements.
@@ -269,18 +269,18 @@ where
     pub fn collect<C>(self) -> HashMap<K, C>
     where
         C: Default + Extend<V>,
-    {
-        let mut destination_map = HashMap::new();
+    { unreachable!() 
 
-        self.iter.for_each(|(key, val)| {
-            destination_map
-                .entry(key)
-                .or_insert_with(C::default)
-                .extend(Some(val));
-        });
 
-        destination_map
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the maximum of each group.
     ///
@@ -303,9 +303,9 @@ where
     pub fn max(self) -> HashMap<K, V>
     where
         V: Ord,
-    {
-        self.max_by(|_, v1, v2| V::cmp(v1, v2))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the maximum of each group
     /// with respect to the specified comparison function.
@@ -329,12 +329,12 @@ where
     pub fn max_by<F>(self, mut compare: F) -> HashMap<K, V>
     where
         F: FnMut(&K, &V, &V) -> Ordering,
-    {
-        self.reduce(|acc, key, val| match compare(key, &acc, &val) {
-            Ordering::Less | Ordering::Equal => val,
-            Ordering::Greater => acc,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the element of each group
     /// that gives the maximum from the specified function.
@@ -359,9 +359,9 @@ where
     where
         F: FnMut(&K, &V) -> CK,
         CK: Ord,
-    {
-        self.max_by(|key, v1, v2| f(key, v1).cmp(&f(key, v2)))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the minimum of each group.
     ///
@@ -384,9 +384,9 @@ where
     pub fn min(self) -> HashMap<K, V>
     where
         V: Ord,
-    {
-        self.min_by(|_, v1, v2| V::cmp(v1, v2))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the minimum of each group
     /// with respect to the specified comparison function.
@@ -410,12 +410,12 @@ where
     pub fn min_by<F>(self, mut compare: F) -> HashMap<K, V>
     where
         F: FnMut(&K, &V, &V) -> Ordering,
-    {
-        self.reduce(|acc, key, val| match compare(key, &acc, &val) {
-            Ordering::Less | Ordering::Equal => acc,
-            Ordering::Greater => val,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and finds the element of each group
     /// that gives the minimum from the specified function.
@@ -440,9 +440,9 @@ where
     where
         F: FnMut(&K, &V) -> CK,
         CK: Ord,
-    {
-        self.min_by(|key, v1, v2| f(key, v1).cmp(&f(key, v2)))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and find the maximum and minimum of
     /// each group.
@@ -474,9 +474,9 @@ where
     pub fn minmax(self) -> HashMap<K, MinMaxResult<V>>
     where
         V: Ord,
-    {
-        self.minmax_by(|_, v1, v2| V::cmp(v1, v2))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and find the maximum and minimum of
     /// each group with respect to the specified comparison function.
@@ -504,30 +504,30 @@ where
     pub fn minmax_by<F>(self, mut compare: F) -> HashMap<K, MinMaxResult<V>>
     where
         F: FnMut(&K, &V, &V) -> Ordering,
-    {
-        self.aggregate(|acc, key, val| {
-            Some(match acc {
-                Some(MinMaxResult::OneElement(e)) => {
-                    if compare(key, &val, &e) == Ordering::Less {
-                        MinMaxResult::MinMax(val, e)
-                    } else {
-                        MinMaxResult::MinMax(e, val)
-                    }
-                }
-                Some(MinMaxResult::MinMax(min, max)) => {
-                    if compare(key, &val, &min) == Ordering::Less {
-                        MinMaxResult::MinMax(val, max)
-                    } else if compare(key, &val, &max) != Ordering::Less {
-                        MinMaxResult::MinMax(min, val)
-                    } else {
-                        MinMaxResult::MinMax(min, max)
-                    }
-                }
-                None => MinMaxResult::OneElement(val),
-                Some(MinMaxResult::NoElements) => unreachable!(),
-            })
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and find the elements of each group
     /// that gives the minimum and maximum from the specified function.
@@ -556,9 +556,9 @@ where
     where
         F: FnMut(&K, &V) -> CK,
         CK: Ord,
-    {
-        self.minmax_by(|key, v1, v2| f(key, v1).cmp(&f(key, v2)))
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and sums them.
     ///
@@ -582,9 +582,9 @@ where
     pub fn sum(self) -> HashMap<K, V>
     where
         V: Add<V, Output = V>,
-    {
-        self.reduce(|acc, _, val| acc + val)
-    }
+    { unreachable!() 
+
+}
 
     /// Groups elements from the `GroupingMap` source by key and multiply them.
     ///
@@ -608,7 +608,7 @@ where
     pub fn product(self) -> HashMap<K, V>
     where
         V: Mul<V, Output = V>,
-    {
-        self.reduce(|acc, _, val| acc * val)
-    }
+    { unreachable!() 
+
+}
 }

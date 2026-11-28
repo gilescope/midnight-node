@@ -50,27 +50,27 @@ pub trait Alphabet: 'static + Copy + Debug + Eq + Send + Sized + Sync {
     }
 
     /// Decode 6-bits of a Base64 message.
-    fn decode_6bits(src: u8) -> i16 {
-        let mut ret: i16 = -1;
+    fn decode_6bits(src: u8) -> i16 { unreachable!() 
 
-        for step in Self::DECODER {
-            ret += match step {
-                DecodeStep::Range(range, offset) => {
-                    // Compute exclusive range from inclusive one
-                    let start = *range.start() as i16 - 1;
-                    let end = *range.end() as i16 + 1;
-                    (((start - src as i16) & (src as i16 - end)) >> 8) & (src as i16 + *offset)
-                }
-                DecodeStep::Eq(value, offset) => {
-                    let start = *value as i16 - 1;
-                    let end = *value as i16 + 1;
-                    (((start - src as i16) & (src as i16 - end)) >> 8) & *offset
-                }
-            };
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Encode 3-bytes of a Base64 message.
     #[inline(always)]

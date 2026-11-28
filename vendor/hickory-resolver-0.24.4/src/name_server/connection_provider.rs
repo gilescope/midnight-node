@@ -240,9 +240,9 @@ pub struct GenericConnector<P: RuntimeProvider> {
 
 impl<P: RuntimeProvider> GenericConnector<P> {
     /// Create a new instance.
-    pub fn new(runtime_provider: P) -> Self {
-        Self { runtime_provider }
-    }
+    pub fn new(runtime_provider: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<P: RuntimeProvider + Default> Default for GenericConnector<P> {
@@ -442,9 +442,9 @@ pub mod tokio_runtime {
 
     impl TokioRuntimeProvider {
         /// Create a Tokio runtime
-        pub fn new() -> Self {
-            Self::default()
-        }
+        pub fn new() -> Self { unreachable!() 
+
+}
     }
 
     impl RuntimeProvider for TokioRuntimeProvider {

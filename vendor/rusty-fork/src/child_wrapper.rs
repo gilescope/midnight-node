@@ -49,11 +49,11 @@ impl ExitStatusWrapper {
     /// On Unix, this will return `None` if the process was terminated by a
     /// signal; `std::os::unix` provides an extension trait for extracting the
     /// signal and other details from the `ExitStatus`.
-    pub fn code(&self) -> Option<i32> {
-        match self.0 {
-            ExitStatusEnum::Std(es) => es.code(),
-        }
-    }
+    pub fn code(&self) -> Option<i32> { unreachable!() 
+
+
+
+}
 
     /// Returns the Unix signal which terminated this process.
     ///
@@ -85,11 +85,11 @@ impl ExitStatusWrapper {
 }
 
 impl fmt::Debug for ExitStatusWrapper {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self.0 {
-            ExitStatusEnum::Std(ref es) => fmt::Debug::fmt(es, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Display for ExitStatusWrapper {
@@ -126,18 +126,18 @@ impl ChildWrapper {
     /// Use care on the returned object, as it does not necessarily reference
     /// the correct process unless you know the child process has not exited
     /// and no wait calls have succeeded.
-    pub fn inner(&self) -> &Child {
-        &self.child
-    }
+    pub fn inner(&self) -> &Child { unreachable!() 
+
+}
 
     /// Return a mutable reference to the inner `std::process::Child`.
     ///
     /// Use care on the returned object, as it does not necessarily reference
     /// the correct process unless you know the child process has not exited
     /// and no wait calls have succeeded.
-    pub fn inner_mut(&mut self) -> &mut Child {
-        &mut self.child
-    }
+    pub fn inner_mut(&mut self) -> &mut Child { unreachable!() 
+
+}
 
     /// Forces the child to exit. This is equivalent to sending a SIGKILL on
     /// unix platforms.
@@ -157,9 +157,9 @@ impl ChildWrapper {
     /// This succeeds even if the child has already been reaped. In this case,
     /// the process id may reference no process at all or even an unrelated
     /// process.
-    pub fn id(&self) -> u32 {
-        self.child.id()
-    }
+    pub fn id(&self) -> u32 { unreachable!() 
+
+}
 
     /// Waits for the child to exit completely, returning the status that it
     /// exited with. This function will continue to have the same return value
@@ -193,15 +193,15 @@ impl ChildWrapper {
     /// If the child has exited, then `Ok(Some(status))` is returned. If the
     /// exit status is not available at this time then `Ok(None)` is returned.
     /// If an error occurs, then that error is returned.
-    pub fn try_wait(&mut self) -> io::Result<Option<ExitStatusWrapper>> {
-        if let Some(status) = self.exit_status {
-            Ok(Some(status))
-        } else {
-            let status = self.child.try_wait()?.map(ExitStatusWrapper::std);
-            self.exit_status = status;
-            Ok(status)
-        }
-    }
+    pub fn try_wait(&mut self) -> io::Result<Option<ExitStatusWrapper>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Simultaneously waits for the child to exit and collect all remaining
     /// output on the stdout/stderr handles, returning an `Output` instance.
@@ -218,14 +218,14 @@ impl ChildWrapper {
     /// `stdout(Stdio::piped())` or `stderr(Stdio::piped())`, respectively.
     ///
     /// If the process has already been reaped, returns a `NotFound` error.
-    pub fn wait_with_output(self) -> io::Result<Output> {
-        if self.exit_status.is_some() {
-            return Err(io::Error::new(
-                io::ErrorKind::NotFound, "Process already reaped"));
-        }
+    pub fn wait_with_output(self) -> io::Result<Output> { unreachable!() 
 
-        self.child.wait_with_output()
-    }
+
+
+
+
+
+}
 
     /// Wait for the child to exit, but only up to the given maximum duration.
     ///

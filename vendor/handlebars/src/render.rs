@@ -76,20 +76,20 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
         }
     }
 
-    pub(crate) fn new_for_block(&self) -> RenderContext<'reg, 'rc> {
-        let inner = self.inner.clone();
+    pub(crate) fn new_for_block(&self) -> RenderContext<'reg, 'rc> { unreachable!() 
 
-        let mut blocks = VecDeque::with_capacity(2);
-        blocks.push_front(BlockContext::new());
 
-        let modified_context = self.modified_context.clone();
 
-        RenderContext {
-            inner,
-            blocks,
-            modified_context,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Push a block context into render context stack. This is typically
     /// called when you entering a block scope.
@@ -134,9 +134,9 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
     /// Set new context data into the render process.
     /// This is typically called in decorators where user can modify
     /// the data they were rendering.
-    pub fn set_context(&mut self, ctx: Context) {
-        self.modified_context = Some(Rc::new(ctx))
-    }
+    pub fn set_context(&mut self, ctx: Context) { unreachable!() 
+
+}
 
     /// Evaluate a Json path in current scope.
     ///
@@ -147,10 +147,10 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
         &self,
         context: &'rc Context,
         relative_path: &str,
-    ) -> Result<ScopedJson<'rc>, RenderError> {
-        let path = Path::parse(relative_path)?;
-        self.evaluate2(context, &path)
-    }
+    ) -> Result<ScopedJson<'rc>, RenderError> { unreachable!() 
+
+
+}
 
     pub(crate) fn evaluate2(
         &self,
@@ -212,9 +212,9 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
     }
 
     /// Remove a registered partial
-    pub fn remove_partial(&mut self, name: &str) {
-        self.inner_mut().partials.remove(name);
-    }
+    pub fn remove_partial(&mut self, name: &str) { unreachable!() 
+
+}
 
     fn get_local_var(&self, level: usize, name: &str) -> Option<&Json> {
         self.blocks
@@ -237,16 +237,16 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
         &mut self,
         name: &str,
         def: Box<dyn HelperDef + Send + Sync + 'rc>,
-    ) {
-        self.inner_mut()
-            .local_helpers
-            .insert(name.to_string(), def.into());
-    }
+    ) { unreachable!() 
+
+
+
+}
 
     /// Remove a helper from render context
-    pub fn unregister_local_helper(&mut self, name: &str) {
-        self.inner_mut().local_helpers.remove(name);
-    }
+    pub fn unregister_local_helper(&mut self, name: &str) { unreachable!() 
+
+}
 
     /// Attempt to get a helper from current render context.
     pub fn get_local_helper(&self, name: &str) -> Option<Rc<dyn HelperDef + Send + Sync + 'rc>> {
@@ -261,9 +261,9 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
     /// Returns the current template name.
     /// Note that the name can be vary from root template when you are rendering
     /// from partials.
-    pub fn get_current_template_name(&self) -> Option<&'rc String> {
-        self.inner().current_template
-    }
+    pub fn get_current_template_name(&self) -> Option<&'rc String> { unreachable!() 
+
+}
 
     /// Set the current template name.
     pub fn set_current_template_name(&mut self, name: Option<&'rc String>) {
@@ -272,9 +272,9 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
 
     /// Get root template name if any.
     /// This is the template name that you call `render` from `Handlebars`.
-    pub fn get_root_template_name(&self) -> Option<&'reg String> {
-        self.inner().root_template
-    }
+    pub fn get_root_template_name(&self) -> Option<&'reg String> { unreachable!() 
+
+}
 
     /// Get the escape toggle
     pub fn is_disable_escape(&self) -> bool {
@@ -289,16 +289,16 @@ impl<'reg: 'rc, 'rc> RenderContext<'reg, 'rc> {
 }
 
 impl<'reg, 'rc> fmt::Debug for RenderContextInner<'reg, 'rc> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("RenderContextInner")
-            .field("partials", &self.partials)
-            .field("partial_block_stack", &self.partial_block_stack)
-            .field("partial_block_depth", &self.partial_block_depth)
-            .field("root_template", &self.root_template)
-            .field("current_template", &self.current_template)
-            .field("disable_escape", &self.disable_escape)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Render-time Helper data when using in a helper definition
@@ -417,14 +417,14 @@ impl<'reg: 'rc, 'rc> Helper<'rc> {
     }
 
     /// Returns if the helper is a block one `{{#helper}}{{/helper}}` or not `{{helper 123}}`
-    pub fn is_block(&self) -> bool {
-        self.block
-    }
+    pub fn is_block(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns if the helper has either a block param or block param pair
-    pub fn has_block_param(&self) -> bool {
-        self.block_param.is_some()
-    }
+    pub fn has_block_param(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns block param if any
     pub fn block_param(&self) -> Option<&'rc str> {
@@ -493,9 +493,9 @@ impl<'reg: 'rc, 'rc> Decorator<'rc> {
     }
 
     /// Returns all helper params, resolved within the context
-    pub fn params(&self) -> &Vec<PathAndJson<'rc>> {
-        &self.params
-    }
+    pub fn params(&self) -> &Vec<PathAndJson<'rc>> { unreachable!() 
+
+}
 
     /// Returns nth helper param, resolved within the context
     pub fn param(&self, idx: usize) -> Option<&PathAndJson<'rc>> {
@@ -508,9 +508,9 @@ impl<'reg: 'rc, 'rc> Decorator<'rc> {
     }
 
     /// Return hash value of a given key, resolved within the context
-    pub fn hash_get(&self, key: &str) -> Option<&PathAndJson<'rc>> {
-        self.hash.get(key)
-    }
+    pub fn hash_get(&self, key: &str) -> Option<&PathAndJson<'rc>> { unreachable!() 
+
+}
 
     /// Returns the default inner template if any
     pub fn template(&self) -> Option<&'rc Template> {
@@ -539,12 +539,12 @@ pub trait Renderable {
         registry: &'reg Registry<'reg>,
         ctx: &'rc Context,
         rc: &mut RenderContext<'reg, 'rc>,
-    ) -> Result<String, RenderError> {
-        let mut so = StringOutput::new();
-        self.render(registry, ctx, rc, &mut so)?;
-        so.into_string()
-            .map_err(|e| RenderErrorReason::from(e).into())
-    }
+    ) -> Result<String, RenderError> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Evaluate decorator

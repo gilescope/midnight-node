@@ -44,13 +44,13 @@ pub trait NewBlockCipher: Sized {
     ///
     /// Default implementation will accept only keys with length equal to
     /// `KeySize`, but some ciphers can accept range of key lengths.
-    fn new_varkey(key: &[u8]) -> Result<Self, InvalidKeyLength> {
-        if key.len() != Self::KeySize::to_usize() {
-            Err(InvalidKeyLength)
-        } else {
-            Ok(Self::new(GenericArray::from_slice(key)))
-        }
-    }
+    fn new_varkey(key: &[u8]) -> Result<Self, InvalidKeyLength> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The trait which defines in-place encryption and decryption
@@ -74,62 +74,62 @@ pub trait BlockCipher {
     ///
     /// If `ParBlocks` equals to 1 it's equivalent to `encrypt_block`.
     #[inline]
-    fn encrypt_blocks(&self, blocks: &mut ParBlocks<Self>) {
-        for block in blocks.iter_mut() {
-            self.encrypt_block(block);
-        }
-    }
+    fn encrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
+
+
+
+}
 
     /// Encrypt a slice of blocks, leveraging parallelism when available.
     #[inline]
-    fn encrypt_slice(&self, mut blocks: &mut [Block<Self>]) {
-        let pb = Self::ParBlocks::to_usize();
+    fn encrypt_slice(&self, mut blocks: &mut [Block<Self>]) { unreachable!() 
 
-        if pb > 1 {
-            let mut iter = blocks.chunks_exact_mut(pb);
 
-            for chunk in &mut iter {
-                self.encrypt_blocks(chunk.try_into().unwrap())
-            }
 
-            blocks = iter.into_remainder();
-        }
 
-        for block in blocks {
-            self.encrypt_block(block);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decrypt several blocks in parallel using instruction level parallelism
     /// if possible.
     ///
     /// If `ParBlocks` equals to 1 it's equivalent to `decrypt_block`.
     #[inline]
-    fn decrypt_blocks(&self, blocks: &mut ParBlocks<Self>) {
-        for block in blocks.iter_mut() {
-            self.decrypt_block(block);
-        }
-    }
+    fn decrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
+
+
+
+}
 
     /// Decrypt a slice of blocks, leveraging parallelism when available.
     #[inline]
-    fn decrypt_slice(&self, mut blocks: &mut [Block<Self>]) {
-        let pb = Self::ParBlocks::to_usize();
+    fn decrypt_slice(&self, mut blocks: &mut [Block<Self>]) { unreachable!() 
 
-        if pb > 1 {
-            let mut iter = blocks.chunks_exact_mut(pb);
 
-            for chunk in &mut iter {
-                self.decrypt_blocks(chunk.try_into().unwrap())
-            }
 
-            blocks = iter.into_remainder();
-        }
 
-        for block in blocks {
-            self.decrypt_block(block);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Stateful block cipher which permits `&mut self` access.
@@ -151,14 +151,14 @@ impl<Alg: BlockCipher> BlockCipherMut for Alg {
     type BlockSize = Alg::BlockSize;
 
     #[inline]
-    fn encrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) {
-        <Self as BlockCipher>::encrypt_block(self, block);
-    }
+    fn encrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn decrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) {
-        <Self as BlockCipher>::decrypt_block(self, block);
-    }
+    fn decrypt_block(&mut self, block: &mut GenericArray<u8, Self::BlockSize>) { unreachable!() 
+
+}
 }
 
 impl<Alg: BlockCipher> BlockCipher for &Alg {
@@ -166,22 +166,22 @@ impl<Alg: BlockCipher> BlockCipher for &Alg {
     type ParBlocks = Alg::ParBlocks;
 
     #[inline]
-    fn encrypt_block(&self, block: &mut Block<Self>) {
-        Alg::encrypt_block(self, block);
-    }
+    fn encrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
+
+}
 
     #[inline]
-    fn decrypt_block(&self, block: &mut Block<Self>) {
-        Alg::decrypt_block(self, block);
-    }
+    fn decrypt_block(&self, block: &mut Block<Self>) { unreachable!() 
+
+}
 
     #[inline]
-    fn encrypt_blocks(&self, blocks: &mut ParBlocks<Self>) {
-        Alg::encrypt_blocks(self, blocks);
-    }
+    fn encrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
+
+}
 
     #[inline]
-    fn decrypt_blocks(&self, blocks: &mut ParBlocks<Self>) {
-        Alg::decrypt_blocks(self, blocks);
-    }
+    fn decrypt_blocks(&self, blocks: &mut ParBlocks<Self>) { unreachable!() 
+
+}
 }

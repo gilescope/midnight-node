@@ -179,9 +179,9 @@ impl Error {
     /// let error = Error::from(Kind::MissingField("path".into()));
     /// assert!(error.missing());
     /// ```
-    pub fn missing(&self) -> bool {
-        matches!(self.kind, Kind::MissingField(..))
-    }
+    pub fn missing(&self) -> bool { unreachable!() 
+
+}
 
     /// Append the string `path` to the error's path.
     ///
@@ -196,14 +196,14 @@ impl Error {
     /// let error = Error::from("an error message").with_path("some.path");
     /// assert_eq!(error.path, vec!["some", "path"]);
     /// ```
-    pub fn with_path(mut self, path: &str) -> Self {
-        let paths = path.split('.')
-            .filter(|v| !v.is_empty())
-            .map(|v| v.to_string());
+    pub fn with_path(mut self, path: &str) -> Self { unreachable!() 
 
-        self.path.extend(paths);
-        self
-    }
+
+
+
+
+
+}
 
     /// Prepends `self` to `error` and returns `error`.
     ///
@@ -265,9 +265,9 @@ impl Error {
     ///     Ok(())
     /// });
     /// ```
-    pub fn count(&self) -> usize {
-        1 + self.prev.as_ref().map_or(0, |e| e.count())
-    }
+    pub fn count(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator over all errors in an [`Error`].
@@ -276,23 +276,23 @@ pub struct IntoIter(Option<Error>);
 impl Iterator for IntoIter {
     type Item = Error;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some(mut error) = self.0.take() {
-            self.0 = error.prev.take().map(|e| *e);
-            Some(error)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl IntoIterator for Error {
     type Item = Error;
     type IntoIter = IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter(Some(self))
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// A type that enumerates all of serde's types, used to indicate that a value
@@ -371,9 +371,9 @@ impl From<de::Unexpected<'_>> for Actual {
 }
 
 impl de::Error for Error {
-    fn custom<T: Display>(msg: T) -> Self {
-        Kind::Message(msg.to_string()).into()
-    }
+    fn custom<T: Display>(msg: T) -> Self { unreachable!() 
+
+}
 
     fn invalid_type(unexp: de::Unexpected, exp: &dyn de::Expected) -> Self {
         Kind::InvalidType(unexp.into(), exp.to_string()).into()
@@ -387,13 +387,13 @@ impl de::Error for Error {
         Kind::InvalidLength(len, exp.to_string()).into()
     }
 
-    fn unknown_variant(variant: &str, expected: &'static [&'static str]) -> Self {
-        Kind::UnknownVariant(variant.into(), expected).into()
-    }
+    fn unknown_variant(variant: &str, expected: &'static [&'static str]) -> Self { unreachable!() 
 
-    fn unknown_field(field: &str, expected: &'static [&'static str]) -> Self {
-        Kind::UnknownField(field.into(), expected).into()
-    }
+}
+
+    fn unknown_field(field: &str, expected: &'static [&'static str]) -> Self { unreachable!() 
+
+}
 
     fn missing_field(field: &'static str) -> Self {
         Kind::MissingField(field.into()).into()
@@ -405,9 +405,9 @@ impl de::Error for Error {
 }
 
 impl ser::Error for Error {
-    fn custom<T: Display>(msg: T) -> Self {
-        Kind::Message(msg.to_string()).into()
-    }
+    fn custom<T: Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Kind> for Error {
@@ -424,9 +424,9 @@ impl From<Kind> for Error {
 }
 
 impl From<&str> for Error {
-    fn from(string: &str) -> Error {
-        Kind::Message(string.into()).into()
-    }
+    fn from(string: &str) -> Error { unreachable!() 
+
+}
 }
 
 impl From<String> for Error {
@@ -529,7 +529,7 @@ impl fmt::Display for OneOf {
 }
 
 impl de::Expected for OneOf {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

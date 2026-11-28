@@ -47,10 +47,10 @@ impl<T: TrieValue> CodePointMapData<T> {
     ) -> Result<Self, DataError>
     where
         T: EnumeratedProperty + for<'a> serde::Deserialize<'a>,
-    {
-        use icu_provider::buf::AsDeserializingBufferProvider;
-        Self::try_new_unstable(&provider.as_deserializing())
-    }
+    { unreachable!() 
+
+
+}
 
     #[doc = icu_provider::gen_buffer_unstable_docs!(UNSTABLE, Self::new)]
     pub fn try_new_unstable(
@@ -58,11 +58,11 @@ impl<T: TrieValue> CodePointMapData<T> {
     ) -> Result<Self, DataError>
     where
         T: EnumeratedProperty,
-    {
-        Ok(Self {
-            data: provider.load(Default::default())?.payload.cast(),
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
@@ -71,11 +71,11 @@ impl<T: TrieValue> CodePointMapData<T> {
     ///
     /// This owned version if returned by functions that use a runtime data provider.
     #[inline]
-    pub fn as_borrowed(&self) -> CodePointMapDataBorrowed<'_, T> {
-        CodePointMapDataBorrowed {
-            map: self.data.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> CodePointMapDataBorrowed<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Convert this map to a map around another type
     ///
@@ -104,11 +104,11 @@ impl<T: TrieValue> CodePointMapData<T> {
     pub fn try_into_converted<P>(self) -> Result<CodePointMapData<P>, zerovec::ule::UleError>
     where
         P: TrieValue,
-    {
-        self.data
-            .try_map_project(|data, _| data.try_into_converted())
-            .map(CodePointMapData::from_data::<ErasedMarker<PropertyCodePointMap<'static, P>>>)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Construct a new one from loaded data
     ///
@@ -116,17 +116,17 @@ impl<T: TrieValue> CodePointMapData<T> {
     pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
     where
         M: DynamicDataMarker<DataStruct = PropertyCodePointMap<'static, T>>,
-    {
-        Self { data: data.cast() }
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new one an owned [`CodePointTrie`]
-    pub fn from_code_point_trie(trie: CodePointTrie<'static, T>) -> Self {
-        let set = PropertyCodePointMap::from_code_point_trie(trie);
-        CodePointMapData::from_data(
-            DataPayload::<ErasedMarker<PropertyCodePointMap<'static, T>>>::from_owned(set),
-        )
-    }
+    pub fn from_code_point_trie(trie: CodePointTrie<'static, T>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert this type to a [`CodePointTrie`] as a borrowed value.
     ///
@@ -137,9 +137,9 @@ impl<T: TrieValue> CodePointMapData<T> {
     /// This method returns an `Option` in order to return `None` when the backing data provider
     /// cannot return a [`CodePointTrie`], or cannot do so within the expected constant time
     /// constraint.
-    pub fn as_code_point_trie(&self) -> Option<&CodePointTrie<'_, T>> {
-        self.data.get().as_code_point_trie()
-    }
+    pub fn as_code_point_trie(&self) -> Option<&CodePointTrie<'_, T>> { unreachable!() 
+
+}
 
     /// Convert this type to a [`CodePointTrie`], borrowing if possible,
     /// otherwise allocating a new [`CodePointTrie`].
@@ -150,9 +150,9 @@ impl<T: TrieValue> CodePointMapData<T> {
     ///
     /// The performance of the conversion to this specific return type will vary
     /// depending on the data structure that is backing `self`.
-    pub fn to_code_point_trie(&self) -> CodePointTrie<'_, T> {
-        self.data.get().to_code_point_trie()
-    }
+    pub fn to_code_point_trie(&self) -> CodePointTrie<'_, T> { unreachable!() 
+
+}
 }
 
 /// A borrowed wrapper around code point set data, returned by
@@ -183,9 +183,9 @@ impl<'a, T: TrieValue> CodePointMapDataBorrowed<'a, T> {
 
     /// See [`Self::get`].
     #[inline]
-    pub fn get32(self, ch: u32) -> T {
-        self.map.get32(ch)
-    }
+    pub fn get32(self, ch: u32) -> T { unreachable!() 
+
+}
 
     /// Get a [`CodePointSetData`] for all elements corresponding to a particular value
     ///
@@ -207,10 +207,10 @@ impl<'a, T: TrieValue> CodePointMapDataBorrowed<'a, T> {
     /// assert!(!other_letter_set.contains('🎃')); // U+1F383 JACK-O-LANTERN
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn get_set_for_value(self, value: T) -> CodePointSetData {
-        let set = self.map.get_set_for_value(value);
-        CodePointSetData::from_code_point_inversion_list(set)
-    }
+    pub fn get_set_for_value(self, value: T) -> CodePointSetData { unreachable!() 
+
+
+}
 
     /// Yields an [`Iterator`] returning ranges of consecutive code points that
     /// share the same value in the [`CodePointMapData`].
@@ -303,20 +303,20 @@ impl CodePointMapDataBorrowed<'_, GeneralCategory> {
     /// assert!(!other_letter_set.contains('🎃')); // U+1F383 JACK-O-LANTERN
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn get_set_for_value_group(self, value: GeneralCategoryGroup) -> CodePointSetData {
-        let matching_gc_ranges = self
-            .iter_ranges()
-            .filter(|cpm_range| (1 << cpm_range.value as u32) & value.0 != 0)
-            .map(|cpm_range| cpm_range.range);
-        CodePointSetData::from_code_point_inversion_list(matching_gc_ranges.collect())
-    }
+    pub fn get_set_for_value_group(self, value: GeneralCategoryGroup) -> CodePointSetData { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "compiled_data")]
 impl<T: EnumeratedProperty> Default for CodePointMapDataBorrowed<'static, T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: TrieValue> CodePointMapDataBorrowed<'static, T> {
@@ -403,7 +403,7 @@ pub trait EnumeratedProperty: crate::private::Sealed + TrieValue {
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn for_char(ch: char) -> Self {
-        CodePointMapData::new().get(ch)
-    }
+    fn for_char(ch: char) -> Self { unreachable!() 
+
+}
 }

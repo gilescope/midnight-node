@@ -150,9 +150,9 @@ impl RawArgs {
     /// let mut paths = raw.remaining(&mut cursor).map(PathBuf::from).collect::<Vec<_>>();
     /// println!("{paths:?}");
     /// ```
-    pub fn from_args() -> Self {
-        Self::new(std::env::args_os())
-    }
+    pub fn from_args() -> Self { unreachable!() 
+
+}
 
     //// Create an argument list to parse
     ///
@@ -254,9 +254,9 @@ impl RawArgs {
     }
 
     /// Any remaining args?
-    pub fn is_end(&self, cursor: &ArgCursor) -> bool {
-        self.peek_os(cursor).is_none()
-    }
+    pub fn is_end(&self, cursor: &ArgCursor) -> bool { unreachable!() 
+
+}
 }
 
 impl<I, T> From<I> for RawArgs
@@ -295,9 +295,9 @@ impl<'s> ParsedArg<'s> {
     }
 
     /// Argument is length of 0
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Does the argument look like a stdio argument (`-`)
     pub fn is_stdio(&self) -> bool {

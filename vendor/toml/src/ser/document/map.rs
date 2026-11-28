@@ -22,19 +22,19 @@ pub struct SerializeDocumentTable<'d> {
 }
 
 impl<'d> SerializeDocumentTable<'d> {
-    pub(crate) fn map(buf: &'d mut Buffer, table: Table, style: Style) -> Result<Self, Error> {
-        Ok(Self {
-            buf,
-            table,
-            key: None,
-            style,
-        })
-    }
+    pub(crate) fn map(buf: &'d mut Buffer, table: Table, style: Style) -> Result<Self, Error> { unreachable!() 
 
-    fn end(self) -> Result<&'d mut Buffer, Error> {
-        self.buf.push(self.table);
-        Ok(self.buf)
-    }
+
+
+
+
+
+}
+
+    fn end(self) -> Result<&'d mut Buffer, Error> { unreachable!() 
+
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeMap for SerializeDocumentTable<'d> {
@@ -44,60 +44,60 @@ impl<'d> serde_core::ser::SerializeMap for SerializeDocumentTable<'d> {
     fn serialize_key<T>(&mut self, input: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        let mut encoded_key = String::new();
-        input.serialize(KeySerializer {
-            dst: &mut encoded_key,
-        })?;
-        self.key = Some(encoded_key);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        let encoded_key = self
-            .key
-            .take()
-            .expect("always called after `serialize_key`");
-        match SerializationStrategy::from(value) {
-            SerializationStrategy::Value => {
-                let dst = self.table.body_mut();
+    { unreachable!() 
 
-                write!(dst, "{encoded_key}")?;
-                dst.space()?;
-                dst.keyval_sep()?;
-                dst.space()?;
-                let value_serializer = ValueSerializer::with_style(dst, self.style);
-                let dst = value.serialize(value_serializer)?;
-                dst.newline()?;
-            }
-            SerializationStrategy::ArrayOfTables => {
-                self.table.has_children(true);
-                let value_serializer = ArrayOfTablesSerializer::new(
-                    self.buf,
-                    self.table.clone(),
-                    encoded_key,
-                    self.style,
-                );
-                value.serialize(value_serializer)?;
-            }
-            SerializationStrategy::Table | SerializationStrategy::Unknown => {
-                let child = self.buf.child_table(&mut self.table, encoded_key);
-                let value_serializer = Serializer::with_table(self.buf, child, self.style);
-                value.serialize(value_serializer)?;
-            }
-            SerializationStrategy::Skip => {
-                // silently drop these key-value pairs
-            }
-        }
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeStruct for SerializeDocumentTable<'d> {
@@ -107,45 +107,45 @@ impl<'d> serde_core::ser::SerializeStruct for SerializeDocumentTable<'d> {
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        match SerializationStrategy::from(value) {
-            SerializationStrategy::Value => {
-                let dst = self.table.body_mut();
+    { unreachable!() 
 
-                dst.key(key)?;
-                dst.space()?;
-                dst.keyval_sep()?;
-                dst.space()?;
-                let value_serializer = ValueSerializer::with_style(dst, self.style);
-                let dst = value.serialize(value_serializer)?;
-                dst.newline()?;
-            }
-            SerializationStrategy::ArrayOfTables => {
-                self.table.has_children(true);
-                let value_serializer = ArrayOfTablesSerializer::new(
-                    self.buf,
-                    self.table.clone(),
-                    key.to_owned(),
-                    self.style,
-                );
-                value.serialize(value_serializer)?;
-            }
-            SerializationStrategy::Table | SerializationStrategy::Unknown => {
-                let child = self.buf.child_table(&mut self.table, key.to_owned());
-                let value_serializer = Serializer::with_table(self.buf, child, self.style);
-                value.serialize(value_serializer)?;
-            }
-            SerializationStrategy::Skip => {
-                // silently drop these key-value pairs
-            }
-        }
 
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'d> serde_core::ser::SerializeStructVariant for SerializeDocumentTable<'d> {
@@ -156,12 +156,12 @@ impl<'d> serde_core::ser::SerializeStructVariant for SerializeDocumentTable<'d> 
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: serde_core::ser::Serialize + ?Sized,
-    {
-        serde_core::ser::SerializeStruct::serialize_field(self, key, value)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.end()
-    }
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }

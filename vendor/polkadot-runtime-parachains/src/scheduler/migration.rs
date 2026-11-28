@@ -42,12 +42,12 @@ pub(super) mod v3 {
 	}
 
 	impl Assignment {
-		pub fn para_id(&self) -> ParaId {
-			match self {
-				Self::Pool { para_id, .. } => *para_id,
-				Self::Bulk(para_id) => *para_id,
-			}
-		}
+		pub fn para_id(&self) -> ParaId { unreachable!() 
+
+
+
+
+}
 	}
 
 	#[storage_alias]
@@ -240,140 +240,140 @@ impl<T: Config> UncheckedMigrateToV4<T> {
 }
 
 impl<T: Config> UncheckedOnRuntimeUpgrade for UncheckedMigrateToV4<T> {
-	fn on_runtime_upgrade() -> Weight {
-		let mut weight: Weight = Weight::zero();
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-		// Get the actual number of cores from configuration
-		let num_cores = configuration::ActiveConfig::<T>::get().scheduler_params.num_cores;
-		weight.saturating_accrue(T::DbWeight::get().reads(1));
 
-		// Step 1 & 2: Migrate CoreDescriptors and CoreSchedules together by enumerating cores
-		let mut schedule_count = 0u64;
-		let mut descriptor_count = 0u64;
-		let mut new_descriptors: BTreeMap<CoreIndex, CoreDescriptor<BlockNumberFor<T>>> =
-			BTreeMap::new();
 
-		for core_idx in 0..num_cores {
-			let core_index = CoreIndex(core_idx);
 
-			// Take the descriptor for this core (read and remove in one operation)
-			let old_descriptor = v3::CoreDescriptors::<T>::take(core_index);
-			weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-			// Check if this core has a non-default descriptor
-			if old_descriptor.queue().is_none() && old_descriptor.current_work().is_none() {
-				continue; // Skip empty/default descriptors
-			}
 
-			descriptor_count += 1;
 
-			// Migrate schedules for this core by following the queue linked list
-			if let Some(queue) = old_descriptor.queue() {
-				let mut current_block = Some(queue.first);
 
-				while let Some(block_number) = current_block {
-					let key = (block_number, core_index);
 
-					if let Some(schedule) = v3::CoreSchedules::<T>::take(key) {
-						schedule_count += 1;
-						weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-						// Save next_schedule before moving schedule
-						let next = schedule.next_schedule();
 
-						// Insert into new storage with new hasher (Twox64Concat)
-						super::CoreSchedules::<T>::insert(key, schedule);
-						weight.saturating_accrue(T::DbWeight::get().writes(1));
 
-						// Move to next schedule in queue
-						current_block = next;
-					} else {
-						// Queue is broken or reached the end
 
-						log::error!(
-							target: super::LOG_TARGET,
-							"Next queue entry was missing - this is unexpected, (core, block): {:?}",
-							key,
-						);
-						break;
-					}
-				}
-			}
 
-			// Descriptor can be used as-is since types are binary-compatible
-			new_descriptors.insert(core_index, old_descriptor);
-		}
 
-		// Defensive check: verify descriptor count matches what we collected
-		if descriptor_count > 0 && new_descriptors.len() as u64 != descriptor_count {
-			log::error!(
-				target: super::LOG_TARGET,
-				"Descriptor count mismatch during migration: expected {} but got {}",
-				descriptor_count,
-				new_descriptors.len()
-			);
-		}
 
-		// Write all descriptors at once
-		super::CoreDescriptors::<T>::put(new_descriptors);
-		weight.saturating_accrue(T::DbWeight::get().writes(1));
 
-		// Clear all old v3 storage completely to handle any orphaned entries
-		// (e.g., from previous higher num_cores or broken linked lists)
-		let _ = v3::CoreDescriptors::<T>::clear(u32::MAX, None);
-		let _ = v3::CoreSchedules::<T>::clear(u32::MAX, None);
-		weight.saturating_accrue(T::DbWeight::get().writes(2));
 
-		// Step 3: Migrate ClaimQueue - preserve pool assignments
-		let old_claim_queue = v3::ClaimQueue::<T>::take();
-		weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-		let mut total_assignments = 0u32;
-		let mut migrated_pool_assignments = 0u32;
 
-		// Extract and preserve only Pool (on-demand) assignments.
-		// Bulk assignments will be repopulated from the broker chain via CoreSchedules.
-		for (_core_idx, assignments) in old_claim_queue.iter() {
-			for assignment in assignments {
-				total_assignments = total_assignments.saturating_add(1);
-				if let v3::Assignment::Pool { para_id, .. } = assignment {
-					// Push the on-demand order back to the on-demand pallet.
-					// This ensures user-paid orders are not lost.
-					on_demand::Pallet::<T>::push_back_order(*para_id);
-					migrated_pool_assignments = migrated_pool_assignments.saturating_add(1);
-				}
-				// Bulk assignments are intentionally dropped - this is
-				// technically not fully correct, but will not matter in
-				// practice as virtually nobody is sharing cores right now
-				// and even if so, this lack in preciseness would hardly be
-				// noticable.
-			}
-		}
 
-		// Account for writes to on-demand storage for pool assignments
-		weight.saturating_accrue(T::DbWeight::get().writes(migrated_pool_assignments as u64));
 
-		log::info!(
-			target: super::LOG_TARGET,
-			"Migrated para scheduler storage to v4: {} CoreSchedules, {} CoreDescriptors migrated from AssignerCoretime to Scheduler; removed ClaimQueue ({} total assignments, {} pool assignments migrated to on-demand)",
-			schedule_count,
-			descriptor_count,
-			total_assignments,
-			migrated_pool_assignments
-		);
 
-		weight
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::DispatchError> {
-		Self::pre_upgrade()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::DispatchError> {
-		Self::post_upgrade(state)
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::DispatchError> { unreachable!() 
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::DispatchError> { unreachable!() 
+
+}
 }
 
 /// Migrate `V3` to `V4` of the storage format.

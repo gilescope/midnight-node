@@ -47,9 +47,9 @@ pub struct LinkingSection {
 
 impl LinkingSection {
     /// Construct a new encoder for the linking custom section.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     // TODO: `fn segment_info` for the `WASM_SEGMENT_INFO` linking subsection.
 
@@ -58,34 +58,34 @@ impl LinkingSection {
     // TODO: `fn comdat_info` for the `WASM_COMDAT_INFO` linking subsection.
 
     /// Add a symbol table subsection.
-    pub fn symbol_table(&mut self, symbol_table: &SymbolTable) -> &mut Self {
-        symbol_table.encode(&mut self.bytes);
-        self
-    }
+    pub fn symbol_table(&mut self, symbol_table: &SymbolTable) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl Default for LinkingSection {
-    fn default() -> Self {
-        let mut bytes = Vec::new();
-        VERSION.encode(&mut bytes);
-        Self { bytes }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for LinkingSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        CustomSection {
-            name: "linking".into(),
-            data: Cow::Borrowed(&self.bytes),
-        }
-        .encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Section for LinkingSection {
-    fn id(&self) -> u8 {
-        SectionId::Custom.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 #[allow(unused)]
@@ -116,42 +116,42 @@ const SYMTAB_TABLE: u32 = 5;
 
 impl SymbolTable {
     /// Construct a new symbol table subsection encoder.
-    pub fn new() -> Self {
-        SymbolTable {
-            bytes: vec![],
-            num_added: 0,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Define a function symbol in this symbol table.
     ///
     /// The `name` must be omitted if `index` references an imported table and
     /// the `WASM_SYM_EXPLICIT_NAME` flag is not set.
-    pub fn function(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self {
-        SYMTAB_FUNCTION.encode(&mut self.bytes);
-        flags.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        if let Some(name) = name {
-            name.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    pub fn function(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Define a global symbol in this symbol table.
     ///
     /// The `name` must be omitted if `index` references an imported table and
     /// the `WASM_SYM_EXPLICIT_NAME` flag is not set.
-    pub fn global(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self {
-        SYMTAB_GLOBAL.encode(&mut self.bytes);
-        flags.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        if let Some(name) = name {
-            name.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    pub fn global(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     // TODO: tags
 
@@ -159,16 +159,16 @@ impl SymbolTable {
     ///
     /// The `name` must be omitted if `index` references an imported table and
     /// the `WASM_SYM_EXPLICIT_NAME` flag is not set.
-    pub fn table(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self {
-        SYMTAB_TABLE.encode(&mut self.bytes);
-        flags.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        if let Some(name) = name {
-            name.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    pub fn table(&mut self, flags: u32, index: u32, name: Option<&str>) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Add a data symbol to this symbol table.
     pub fn data(
@@ -176,18 +176,18 @@ impl SymbolTable {
         flags: u32,
         name: &str,
         definition: Option<DataSymbolDefinition>,
-    ) -> &mut Self {
-        SYMTAB_DATA.encode(&mut self.bytes);
-        flags.encode(&mut self.bytes);
-        name.encode(&mut self.bytes);
-        if let Some(def) = definition {
-            def.index.encode(&mut self.bytes);
-            def.offset.encode(&mut self.bytes);
-            def.size.encode(&mut self.bytes);
-        }
-        self.num_added += 1;
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     // TODO: sections
 
@@ -243,10 +243,10 @@ impl SymbolTable {
 }
 
 impl Encode for SymbolTable {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(WASM_SYMBOL_TABLE);
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 /// The definition of a data symbol within a symbol table.

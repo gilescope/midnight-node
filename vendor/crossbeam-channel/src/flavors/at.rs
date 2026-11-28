@@ -26,12 +26,12 @@ pub(crate) struct Channel {
 impl Channel {
     /// Creates a channel that delivers a message at a certain instant in time.
     #[inline]
-    pub(crate) fn new_deadline(when: Instant) -> Self {
-        Channel {
-            delivery_time: when,
-            received: AtomicBool::new(false),
-        }
-    }
+    pub(crate) fn new_deadline(when: Instant) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to receive a message without blocking.
     #[inline]
@@ -59,48 +59,48 @@ impl Channel {
 
     /// Receives a message from the channel.
     #[inline]
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<Instant, RecvTimeoutError> {
-        // We use relaxed ordering because this is just an optional optimistic check.
-        if self.received.load(Ordering::Relaxed) {
-            // The message has already been received.
-            utils::sleep_until(deadline);
-            return Err(RecvTimeoutError::Timeout);
-        }
+    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<Instant, RecvTimeoutError> { unreachable!() 
 
-        // Wait until the message is received or the deadline is reached.
-        loop {
-            let now = Instant::now();
 
-            let deadline = match deadline {
-                // Check if we can receive the next message.
-                _ if now >= self.delivery_time => break,
-                // Check if the timeout deadline has been reached.
-                Some(d) if now >= d => return Err(RecvTimeoutError::Timeout),
 
-                // Sleep until one of the above happens
-                Some(d) if d < self.delivery_time => d,
-                _ => self.delivery_time,
-            };
 
-            thread::sleep(deadline - now);
-        }
 
-        // Try receiving the message if it is still available.
-        if !self.received.swap(true, Ordering::SeqCst) {
-            // Success! Return the message, which is the instant at which it was delivered.
-            Ok(self.delivery_time)
-        } else {
-            // The message was already received. Block forever.
-            utils::sleep_until(None);
-            unreachable!()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads a message from the channel.
     #[inline]
-    pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<Instant, ()> {
-        token.at.ok_or(())
-    }
+    pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<Instant, ()> { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
     #[inline]
@@ -122,9 +122,9 @@ impl Channel {
 
     /// Returns `true` if the channel is full.
     #[inline]
-    pub(crate) fn is_full(&self) -> bool {
-        !self.is_empty()
-    }
+    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     #[inline]
@@ -138,59 +138,59 @@ impl Channel {
 
     /// Returns the capacity of the channel.
     #[inline]
-    pub(crate) fn capacity(&self) -> Option<usize> {
-        Some(1)
-    }
+    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl SelectHandle for Channel {
     #[inline]
-    fn try_select(&self, token: &mut Token) -> bool {
-        match self.try_recv() {
-            Ok(msg) => {
-                token.at = Some(msg);
-                true
-            }
-            Err(TryRecvError::Disconnected) => {
-                token.at = None;
-                true
-            }
-            Err(TryRecvError::Empty) => false,
-        }
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn deadline(&self) -> Option<Instant> {
-        // We use relaxed ordering because this is just an optional optimistic check.
-        if self.received.load(Ordering::Relaxed) {
-            None
-        } else {
-            Some(self.delivery_time)
-        }
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn register(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn register(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn unregister(&self, _oper: Operation) {}
 
     #[inline]
-    fn accept(&self, token: &mut Token, _cx: &Context) -> bool {
-        self.try_select(token)
-    }
+    fn accept(&self, token: &mut Token, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_ready(&self) -> bool {
-        !self.is_empty()
-    }
+    fn is_ready(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn watch(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn watch(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn unwatch(&self, _oper: Operation) {}

@@ -96,24 +96,24 @@ unsigned_impl!(usize => Integer, "uint");
 impl JsonSchema for char {
     no_ref_schema!();
 
-    fn schema_name() -> String {
-        "Character".to_owned()
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Borrowed("char")
-    }
+}
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        SchemaObject {
-            instance_type: Some(InstanceType::String.into()),
-            string: Some(Box::new(StringValidation {
-                min_length: Some(1),
-                max_length: Some(1),
-                ..Default::default()
-            })),
-            ..Default::default()
-        }
-        .into()
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

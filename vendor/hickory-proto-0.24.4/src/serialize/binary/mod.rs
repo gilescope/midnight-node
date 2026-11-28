@@ -27,15 +27,15 @@ pub trait BinEncodable {
     fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()>;
 
     /// Returns the object in binary form
-    fn to_bytes(&self) -> ProtoResult<Vec<u8>> {
-        let mut bytes = Vec::<u8>::new();
-        {
-            let mut encoder = BinEncoder::new(&mut bytes);
-            self.emit(&mut encoder)?;
-        }
+    fn to_bytes(&self) -> ProtoResult<Vec<u8>> { unreachable!() 
 
-        Ok(bytes)
-    }
+
+
+
+
+
+
+}
 }
 
 /// A trait for types which are serializable to and from DNS binary formats
@@ -44,10 +44,10 @@ pub trait BinDecodable<'r>: Sized {
     fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self>;
 
     /// Returns the object in binary form
-    fn from_bytes(bytes: &'r [u8]) -> ProtoResult<Self> {
-        let mut decoder = BinDecoder::new(bytes);
-        Self::read(&mut decoder)
-    }
+    fn from_bytes(bytes: &'r [u8]) -> ProtoResult<Self> { unreachable!() 
+
+
+}
 }
 
 impl BinEncodable for u16 {
@@ -57,46 +57,46 @@ impl BinEncodable for u16 {
 }
 
 impl BinDecodable<'_> for u16 {
-    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> {
-        decoder
-            .read_u16()
-            .map(Restrict::unverified)
-            .map_err(Into::into)
-    }
+    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl BinEncodable for i32 {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        encoder.emit_i32(*self)
-    }
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
+
+}
 }
 
 impl<'r> BinDecodable<'r> for i32 {
-    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> {
-        decoder
-            .read_i32()
-            .map(Restrict::unverified)
-            .map_err(Into::into)
-    }
+    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl BinEncodable for u32 {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        encoder.emit_u32(*self)
-    }
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
+
+}
 }
 
 impl BinDecodable<'_> for u32 {
-    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> {
-        decoder
-            .read_u32()
-            .map(Restrict::unverified)
-            .map_err(Into::into)
-    }
+    fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl BinEncodable for Vec<u8> {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        encoder.emit_vec(self)
-    }
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
+
+}
 }

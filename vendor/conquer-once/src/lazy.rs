@@ -39,15 +39,15 @@ impl<T, B, F> Lazy<T, B, F> {
 
     /// Returns `true` if the [`Lazy`] has been successfully initialized.
     #[inline]
-    pub fn is_initialized(lazy: &Self) -> bool {
-        lazy.cell.is_initialized()
-    }
+    pub fn is_initialized(lazy: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the [`Lazy`] has been poisoned.
     #[inline]
-    pub fn is_poisoned(lazy: &Self) -> bool {
-        lazy.cell.is_poisoned()
-    }
+    pub fn is_poisoned(lazy: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, B, F> Lazy<T, B, F>
@@ -81,9 +81,9 @@ where
     F: FnOnce() -> T,
 {
     #[inline]
-    fn as_ref(&self) -> &T {
-        Lazy::get_or_init(self)
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, B, F> Borrow<T> for Lazy<T, B, F>
@@ -92,9 +92,9 @@ where
     F: FnOnce() -> T,
 {
     #[inline]
-    fn borrow(&self) -> &T {
-        Lazy::get_or_init(self)
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, B, F> fmt::Debug for Lazy<T, B, F>
@@ -104,9 +104,9 @@ where
     F: FnOnce() -> T,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.cell, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, B, F> fmt::Display for Lazy<T, B, F>
@@ -116,9 +116,9 @@ where
     F: FnOnce() -> T,
 {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(Self::get_or_init(self), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, B, F> Deref for Lazy<T, B, F>

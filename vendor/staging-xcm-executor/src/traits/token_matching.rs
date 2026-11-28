@@ -63,18 +63,18 @@ pub enum Error {
 }
 
 impl From<Error> for XcmError {
-	fn from(e: Error) -> Self {
-		use XcmError::FailedToTransactAsset;
-		match e {
-			Error::AssetNotHandled => XcmError::AssetNotFound,
-			Error::AccountIdConversionFailed => FailedToTransactAsset("AccountIdConversionFailed"),
-			Error::AmountToBalanceConversionFailed => {
-				FailedToTransactAsset("AmountToBalanceConversionFailed")
-			},
-			Error::AssetIdConversionFailed => FailedToTransactAsset("AssetIdConversionFailed"),
-			Error::InstanceConversionFailed => FailedToTransactAsset("InstanceConversionFailed"),
-		}
-	}
+	fn from(e: Error) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub trait MatchesFungibles<AssetId, Balance> {

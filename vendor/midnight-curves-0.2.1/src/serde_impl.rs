@@ -14,160 +14,160 @@ use crate::bls12_381::{
 const ERR_CODE: &str = "deserialized bytes don't encode a group element";
 
 impl Serialize for G1Projective {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.to_affine().serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for G1Projective {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        Ok(G1Affine::deserialize(d)?.to_curve())
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 impl Serialize for G1Affine {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        serialize_affine(self, s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for G1Affine {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        deserialize_affine(d)
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 impl Serialize for G2Projective {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.to_affine().serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for G2Projective {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        Ok(G2Affine::deserialize(d)?.to_curve())
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 impl Serialize for G2Affine {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        serialize_affine(self, s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for G2Affine {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        deserialize_affine(d)
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 /// Serialize a group element using its compressed representation.
-fn serialize_affine<S: Serializer, C: PrimeCurveAffine>(c: &C, s: S) -> Result<S::Ok, S::Error> {
-    let compressed_bytes = c.to_bytes();
-    let len = compressed_bytes.as_ref().len();
-    let mut tup = s.serialize_tuple(len)?;
-    for byte in compressed_bytes.as_ref() {
-        tup.serialize_element(byte)?;
-    }
-    tup.end()
+fn serialize_affine<S: Serializer, C: PrimeCurveAffine>(c: &C, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Deserializes the compressed representation of a group element.
-fn deserialize_affine<'de, D: Deserializer<'de>, C: PrimeCurveAffine>(d: D) -> Result<C, D::Error> {
-    struct TupleVisitor<C> {
-        _ph: PhantomData<C>,
-    }
+fn deserialize_affine<'de, D: Deserializer<'de>, C: PrimeCurveAffine>(d: D) -> Result<C, D::Error> { unreachable!() 
 
-    impl<'de, C: PrimeCurveAffine> Visitor<'de> for TupleVisitor<C> {
-        type Value = C;
 
-        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            let len = C::Repr::default().as_ref().len();
-            write!(f, "a tuple of {} bytes", len)
-        }
 
-        #[inline]
-        fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<C, A::Error> {
-            let mut compressed = C::Repr::default();
-            for (i, byte) in compressed.as_mut().iter_mut().enumerate() {
-                let len_err = || DeserializeError::invalid_length(i, &self);
-                *byte = seq.next_element()?.ok_or_else(len_err)?;
-            }
-            let opt = C::from_bytes(&compressed);
-            if opt.is_some().into() {
-                Ok(opt.unwrap())
-            } else {
-                Err(DeserializeError::custom(ERR_CODE))
-            }
-        }
-    }
 
-    let len = C::Repr::default().as_ref().len();
-    d.deserialize_tuple(len, TupleVisitor { _ph: PhantomData })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Serialize for Fq {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let bytes = self.to_bytes_le();
-        let u64s = [
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[0..8]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[8..16]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[16..24]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[24..32]).unwrap()),
-        ];
-        u64s.serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Fq {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let deser = <[u64; 4]>::deserialize(d)?;
-        match Fq::from_u64s_le(&deser).into() {
-            Some(scalar) => Ok(scalar),
-            None => Err(D::Error::custom(ERR_CODE)),
-        }
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Fp {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        let bytes = self.to_bytes_le();
-        let u64s = [
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[0..8]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[8..16]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[16..24]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[24..32]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[32..40]).unwrap()),
-            u64::from_le_bytes(<[u8; 8]>::try_from(&bytes[40..48]).unwrap()),
-        ];
-        u64s.serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for MillerLoopResult {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let fp12 = Fp12::deserialize(d)?;
-        Ok(MillerLoopResult(fp12))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+}
 }
 
 impl Serialize for MillerLoopResult {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.0.serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Gt {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let fp12 = Fp12::deserialize(d)?;
-        Ok(Gt(fp12))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+}
 }
 
 impl Serialize for Gt {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        self.0.serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 #[derive(Serialize, Deserialize)]
@@ -190,65 +190,65 @@ struct Fp12Ser {
 }
 
 impl Serialize for Fp2 {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        Fp2Ser {
-            c0: self.c0(),
-            c1: self.c1(),
-        }
-        .serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Fp12 {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        Fp12Ser {
-            c0: self.c0(),
-            c1: self.c1(),
-        }
-        .serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Fp6 {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        Fp6Ser {
-            c0: self.c0(),
-            c1: self.c1(),
-            c2: self.c2(),
-        }
-        .serialize(s)
-    }
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Fp {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let deser = <[u64; 6]>::deserialize(d)?;
-        match Fp::from_u64s_le(&deser).into() {
-            Some(fp) => Ok(fp),
-            None => Err(D::Error::custom(ERR_CODE)),
-        }
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Fp2 {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let Fp2Ser { c0, c1 } = Fp2Ser::deserialize(d)?;
-        Ok(Fp2::new(c0, c1))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Fp6 {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let Fp6Ser { c0, c1, c2 } = Fp6Ser::deserialize(d)?;
-        Ok(Fp6::new(c0, c1, c2))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Fp12 {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        let Fp12Ser { c0, c1 } = Fp12Ser::deserialize(d)?;
-        Ok(Fp12::new(c0, c1))
-    }
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -12,27 +12,27 @@ pub struct InvalidKeyLength;
 
 
 impl fmt::Display for MacError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("failed MAC verification")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for InvalidKeyLength {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("invalid key length")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl error::Error for MacError {
-    fn description(&self) -> &str {
-        "failed MAC verification"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl error::Error for InvalidKeyLength {
-    fn description(&self) -> &str {
-        "invalid key length"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }

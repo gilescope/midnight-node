@@ -162,9 +162,9 @@ pub struct AccessError {
 }
 
 impl Display for AccessError {
-    fn fmt(&self, ft: &mut Formatter<'_>) -> fmt::Result {
-        write!(ft, "Error: inaccessible lazy in {}", self.phase)
-    }
+    fn fmt(&self, ft: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parking_lot_core")]
@@ -545,9 +545,9 @@ where
     <T as Deref>::Target: LazyData,
     <<T as Deref>::Target as LazyData>::Target: Debug,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("WriteGuard").field(&**self).finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[must_use = "If unused the read lock is immediatly released"]
@@ -572,9 +572,9 @@ where
     <T as Deref>::Target: LazyData,
     <<T as Deref>::Target as LazyData>::Target: Debug,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ReadGuard").field(&**self).finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, U> From<WriteGuard<T>> for ReadGuard<U>

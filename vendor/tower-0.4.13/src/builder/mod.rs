@@ -108,9 +108,9 @@ pub struct ServiceBuilder<L> {
 }
 
 impl Default for ServiceBuilder<Identity> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ServiceBuilder<Identity> {
@@ -165,9 +165,9 @@ impl<L> ServiceBuilder<L> {
     /// See the documentation for [`layer_fn`] for more details.
     ///
     /// [`layer_fn`]: crate::layer::layer_fn
-    pub fn layer_fn<F>(self, f: F) -> ServiceBuilder<Stack<crate::layer::LayerFn<F>, L>> {
-        self.layer(crate::layer::layer_fn(f))
-    }
+    pub fn layer_fn<F>(self, f: F) -> ServiceBuilder<Stack<crate::layer::LayerFn<F>, L>> { unreachable!() 
+
+}
 
     /// Buffer requests when the next layer is not ready.
     ///
@@ -180,9 +180,9 @@ impl<L> ServiceBuilder<L> {
     pub fn buffer<Request>(
         self,
         bound: usize,
-    ) -> ServiceBuilder<Stack<crate::buffer::BufferLayer<Request>, L>> {
-        self.layer(crate::buffer::BufferLayer::new(bound))
-    }
+    ) -> ServiceBuilder<Stack<crate::buffer::BufferLayer<Request>, L>> { unreachable!() 
+
+}
 
     /// Limit the max number of in-flight requests.
     ///
@@ -199,9 +199,9 @@ impl<L> ServiceBuilder<L> {
     pub fn concurrency_limit(
         self,
         max: usize,
-    ) -> ServiceBuilder<Stack<crate::limit::ConcurrencyLimitLayer, L>> {
-        self.layer(crate::limit::ConcurrencyLimitLayer::new(max))
-    }
+    ) -> ServiceBuilder<Stack<crate::limit::ConcurrencyLimitLayer, L>> { unreachable!() 
+
+}
 
     /// Drop requests when the next layer is unable to respond to requests.
     ///
@@ -220,9 +220,9 @@ impl<L> ServiceBuilder<L> {
     /// [`Pending`]: std::task::Poll::Pending
     #[cfg(feature = "load-shed")]
     #[cfg_attr(docsrs, doc(cfg(feature = "load-shed")))]
-    pub fn load_shed(self) -> ServiceBuilder<Stack<crate::load_shed::LoadShedLayer, L>> {
-        self.layer(crate::load_shed::LoadShedLayer::new())
-    }
+    pub fn load_shed(self) -> ServiceBuilder<Stack<crate::load_shed::LoadShedLayer, L>> { unreachable!() 
+
+}
 
     /// Limit requests to at most `num` per the given duration.
     ///
@@ -236,9 +236,9 @@ impl<L> ServiceBuilder<L> {
         self,
         num: u64,
         per: std::time::Duration,
-    ) -> ServiceBuilder<Stack<crate::limit::RateLimitLayer, L>> {
-        self.layer(crate::limit::RateLimitLayer::new(num, per))
-    }
+    ) -> ServiceBuilder<Stack<crate::limit::RateLimitLayer, L>> { unreachable!() 
+
+}
 
     /// Retry failed requests according to the given [retry policy][policy].
     ///
@@ -252,9 +252,9 @@ impl<L> ServiceBuilder<L> {
     /// [policy]: crate::retry::Policy
     #[cfg(feature = "retry")]
     #[cfg_attr(docsrs, doc(cfg(feature = "retry")))]
-    pub fn retry<P>(self, policy: P) -> ServiceBuilder<Stack<crate::retry::RetryLayer<P>, L>> {
-        self.layer(crate::retry::RetryLayer::new(policy))
-    }
+    pub fn retry<P>(self, policy: P) -> ServiceBuilder<Stack<crate::retry::RetryLayer<P>, L>> { unreachable!() 
+
+}
 
     /// Fail requests that take longer than `timeout`.
     ///
@@ -270,9 +270,9 @@ impl<L> ServiceBuilder<L> {
     pub fn timeout(
         self,
         timeout: std::time::Duration,
-    ) -> ServiceBuilder<Stack<crate::timeout::TimeoutLayer, L>> {
-        self.layer(crate::timeout::TimeoutLayer::new(timeout))
-    }
+    ) -> ServiceBuilder<Stack<crate::timeout::TimeoutLayer, L>> { unreachable!() 
+
+}
 
     /// Conditionally reject requests based on `predicate`.
     ///
@@ -288,9 +288,9 @@ impl<L> ServiceBuilder<L> {
     pub fn filter<P>(
         self,
         predicate: P,
-    ) -> ServiceBuilder<Stack<crate::filter::FilterLayer<P>, L>> {
-        self.layer(crate::filter::FilterLayer::new(predicate))
-    }
+    ) -> ServiceBuilder<Stack<crate::filter::FilterLayer<P>, L>> { unreachable!() 
+
+}
 
     /// Conditionally reject requests based on an asynchronous `predicate`.
     ///
@@ -306,9 +306,9 @@ impl<L> ServiceBuilder<L> {
     pub fn filter_async<P>(
         self,
         predicate: P,
-    ) -> ServiceBuilder<Stack<crate::filter::AsyncFilterLayer<P>, L>> {
-        self.layer(crate::filter::AsyncFilterLayer::new(predicate))
-    }
+    ) -> ServiceBuilder<Stack<crate::filter::AsyncFilterLayer<P>, L>> { unreachable!() 
+
+}
 
     /// Map one request type to another.
     ///
@@ -378,9 +378,9 @@ impl<L> ServiceBuilder<L> {
     ) -> ServiceBuilder<Stack<crate::util::MapRequestLayer<F>, L>>
     where
         F: FnMut(R1) -> R2 + Clone,
-    {
-        self.layer(crate::util::MapRequestLayer::new(f))
-    }
+    { unreachable!() 
+
+}
 
     /// Map one response type to another.
     ///
@@ -396,9 +396,9 @@ impl<L> ServiceBuilder<L> {
     pub fn map_response<F>(
         self,
         f: F,
-    ) -> ServiceBuilder<Stack<crate::util::MapResponseLayer<F>, L>> {
-        self.layer(crate::util::MapResponseLayer::new(f))
-    }
+    ) -> ServiceBuilder<Stack<crate::util::MapResponseLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Map one error type to another.
     ///
@@ -411,9 +411,9 @@ impl<L> ServiceBuilder<L> {
     /// [`map_err` combinator]: crate::util::ServiceExt::map_err
     #[cfg(feature = "util")]
     #[cfg_attr(docsrs, doc(cfg(feature = "util")))]
-    pub fn map_err<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapErrLayer<F>, L>> {
-        self.layer(crate::util::MapErrLayer::new(f))
-    }
+    pub fn map_err<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapErrLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Composes a function that transforms futures produced by the service.
     ///
@@ -425,9 +425,9 @@ impl<L> ServiceBuilder<L> {
     /// [`map_future`]: crate::util::ServiceExt::map_future
     #[cfg(feature = "util")]
     #[cfg_attr(docsrs, doc(cfg(feature = "util")))]
-    pub fn map_future<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapFutureLayer<F>, L>> {
-        self.layer(crate::util::MapFutureLayer::new(f))
-    }
+    pub fn map_future<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapFutureLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Apply an asynchronous function after the service, regardless of whether the future
     /// succeeds or fails.
@@ -449,9 +449,9 @@ impl<L> ServiceBuilder<L> {
     /// [`map_err`]: ServiceBuilder::map_err
     #[cfg(feature = "util")]
     #[cfg_attr(docsrs, doc(cfg(feature = "util")))]
-    pub fn then<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::ThenLayer<F>, L>> {
-        self.layer(crate::util::ThenLayer::new(f))
-    }
+    pub fn then<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::ThenLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Executes a new future after this service's future resolves. This does
     /// not alter the behaviour of the [`poll_ready`] method.
@@ -471,9 +471,9 @@ impl<L> ServiceBuilder<L> {
     /// [`AndThen`]: crate::util::AndThen
     #[cfg(feature = "util")]
     #[cfg_attr(docsrs, doc(cfg(feature = "util")))]
-    pub fn and_then<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::AndThenLayer<F>, L>> {
-        self.layer(crate::util::AndThenLayer::new(f))
-    }
+    pub fn and_then<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::AndThenLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Maps this service's result type (`Result<Self::Response, Self::Error>`)
     /// to a different value, regardless of whether the future succeeds or
@@ -488,14 +488,14 @@ impl<L> ServiceBuilder<L> {
     /// [`MapResult`]: crate::util::MapResult
     #[cfg(feature = "util")]
     #[cfg_attr(docsrs, doc(cfg(feature = "util")))]
-    pub fn map_result<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapResultLayer<F>, L>> {
-        self.layer(crate::util::MapResultLayer::new(f))
-    }
+    pub fn map_result<F>(self, f: F) -> ServiceBuilder<Stack<crate::util::MapResultLayer<F>, L>> { unreachable!() 
+
+}
 
     /// Returns the underlying `Layer` implementation.
-    pub fn into_inner(self) -> L {
-        self.layer
-    }
+    pub fn into_inner(self) -> L { unreachable!() 
+
+}
 
     /// Wrap the service `S` with the middleware provided by this
     /// [`ServiceBuilder`]'s [`Layer`]'s, returning a new [`Service`].
@@ -557,9 +557,9 @@ impl<L> ServiceBuilder<L> {
     pub fn service_fn<F>(self, f: F) -> L::Service
     where
         L: Layer<crate::util::ServiceFn<F>>,
-    {
-        self.service(crate::util::service_fn(f))
-    }
+    { unreachable!() 
+
+}
 
     /// Check that the builder implements `Clone`.
     ///
@@ -590,9 +590,9 @@ impl<L> ServiceBuilder<L> {
     pub fn check_clone(self) -> Self
     where
         Self: Clone,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     /// Check that the builder when given a service of type `S` produces a service that implements
     /// `Clone`.
@@ -628,9 +628,9 @@ impl<L> ServiceBuilder<L> {
     where
         L: Layer<S>,
         L::Service: Clone,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     /// Check that the builder when given a service of type `S` produces a service with the given
     /// request, response, and error types.
@@ -685,9 +685,9 @@ impl<L> ServiceBuilder<L> {
     where
         L: Layer<S>,
         L::Service: Service<T, Response = U, Error = E>,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     /// This wraps the inner service with the [`Layer`] returned by [`BoxService::layer()`].
     ///
@@ -741,9 +741,9 @@ impl<L> ServiceBuilder<L> {
         L: Layer<S>,
         L::Service: Service<R> + Send + 'static,
         <L::Service as Service<R>>::Future: Send + 'static,
-    {
-        self.layer(crate::util::BoxService::layer())
-    }
+    { unreachable!() 
+
+}
 
     /// This wraps the inner service with the [`Layer`] returned by [`BoxCloneService::layer()`].
     ///
@@ -805,15 +805,15 @@ impl<L> ServiceBuilder<L> {
         L: Layer<S>,
         L::Service: Service<R> + Clone + Send + 'static,
         <L::Service as Service<R>>::Future: Send + 'static,
-    {
-        self.layer(crate::util::BoxCloneService::layer())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<L: fmt::Debug> fmt::Debug for ServiceBuilder<L> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("ServiceBuilder").field(&self.layer).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<S, L> Layer<S> for ServiceBuilder<L>
@@ -822,7 +822,7 @@ where
 {
     type Service = L::Service;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        self.layer.layer(inner)
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }

@@ -99,17 +99,17 @@ impl<B: BlockT> SlotInfo<B> {
 		chain_head: B::Header,
 		block_size_limit: Option<usize>,
 		storage_proof_recorder: Recorder<HashingFor<B>>,
-	) -> Self {
-		Self {
-			slot,
-			create_inherent_data,
-			duration,
-			chain_head,
-			block_size_limit,
-			ends_at: Instant::now() + time_until_next_slot(duration),
-			storage_proof_recorder: Some(storage_proof_recorder),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A stream that returns every time there is a new slot.

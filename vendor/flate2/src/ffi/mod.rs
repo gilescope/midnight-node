@@ -34,9 +34,9 @@ pub trait InflateBackend: Backend {
         input: &[u8],
         output: &mut [MaybeUninit<u8>],
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        self.decompress(input, initialize_buffer(output), flush)
-    }
+    ) -> Result<Status, DecompressError> { unreachable!() 
+
+}
     fn reset(&mut self, zlib_header: bool);
 }
 

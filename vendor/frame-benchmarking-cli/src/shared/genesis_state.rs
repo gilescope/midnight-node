@@ -83,19 +83,19 @@ impl GenesisStateHandler {
 	}
 
 	/// Get the runtime code blob.
-	pub fn get_code_bytes(&self) -> Result<Cow<'_, [u8]>> {
-		match self {
-			GenesisStateHandler::ChainSpec(chain_spec, _) => {
-				let mut storage = chain_spec.build_storage()?;
-				storage
-					.top
-					.remove(CODE)
-					.map(|code| Cow::from(code))
-					.ok_or("chain spec genesis does not contain code".into())
-			},
-			GenesisStateHandler::Runtime(code_bytes, _) => Ok(code_bytes.into()),
-		}
-	}
+	pub fn get_code_bytes(&self) -> Result<Cow<'_, [u8]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub fn chain_spec_from_path<HF: HostFunctions>(

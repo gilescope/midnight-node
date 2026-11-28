@@ -238,40 +238,40 @@ enum EscapeStyle {
 }
 
 /// Determines escaping style to use.
-fn escape_style(s: &str) -> EscapeStyle {
-    if s.is_empty() {
-        return EscapeStyle::SingleQuoted;
-    }
+fn escape_style(s: &str) -> EscapeStyle { unreachable!() 
 
-    let mut special = false;
-    let mut newline = false;
-    let mut single_quote = false;
 
-    for c in s.chars() {
-        match c {
-            '\n' => {
-                newline = true;
-                special = true;
-            }
-            '\'' => {
-                single_quote = true;
-                special = true;
-            }
-            '|' | '&' | ';' | '<' | '>' | '(' | ')' | '$' | '`' | '\\' | '"' | ' ' | '\t' | '*'
-            | '?' | '[' | '#' | '~' | '=' | '%' => {
-                special = true;
-            }
-            _ => continue,
-        }
-    }
 
-    if !special {
-        EscapeStyle::None
-    } else if newline && !single_quote {
-        EscapeStyle::SingleQuoted
-    } else {
-        EscapeStyle::Mixed
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Escapes special characters in a string, so that it will retain its literal
@@ -279,26 +279,26 @@ fn escape_style(s: &str) -> EscapeStyle {
 ///
 /// It tries to avoid introducing any unnecessary quotes or escape characters,
 /// but specifics regarding quoting style are left unspecified.
-pub fn quote(s: &str) -> Cow<str> {
-    // We are going somewhat out of the way to provide
-    // minimal amount of quoting in typical cases.
-    match escape_style(s) {
-        EscapeStyle::None => s.into(),
-        EscapeStyle::SingleQuoted => format!("'{}'", s).into(),
-        EscapeStyle::Mixed => {
-            let mut quoted = String::new();
-            quoted.push('\'');
-            for c in s.chars() {
-                if c == '\'' {
-                    quoted.push_str("'\\''");
-                } else {
-                    quoted.push(c);
-                }
-            }
-            quoted.push('\'');
-            quoted.into()
-        }
-    }
+pub fn quote(s: &str) -> Cow<str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Joins arguments into a single command line suitable for execution in Unix
@@ -335,15 +335,15 @@ pub fn join<I, S>(words: I) -> String
 where
     I: IntoIterator<Item = S>,
     S: AsRef<str>,
-{
-    let mut line = words.into_iter().fold(String::new(), |mut line, word| {
-        let quoted = quote(word.as_ref());
-        line.push_str(quoted.as_ref());
-        line.push(' ');
-        line
-    });
-    line.pop();
-    line
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

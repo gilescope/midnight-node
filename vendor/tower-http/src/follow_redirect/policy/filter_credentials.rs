@@ -23,33 +23,33 @@ const BLOCKLIST: &[HeaderName] = &[
 impl FilterCredentials {
     /// Create a new [`FilterCredentials`] that removes blocklisted request headers in cross-origin
     /// redirections.
-    pub fn new() -> Self {
-        FilterCredentials {
-            block_cross_origin: true,
-            block_any: false,
-            remove_blocklisted: true,
-            remove_all: false,
-            blocked: false,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Configure `self` to mark cross-origin redirections as "blocked".
-    pub fn block_cross_origin(mut self, enable: bool) -> Self {
-        self.block_cross_origin = enable;
-        self
-    }
+    pub fn block_cross_origin(mut self, enable: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Configure `self` to mark every redirection as "blocked".
-    pub fn block_any(mut self) -> Self {
-        self.block_any = true;
-        self
-    }
+    pub fn block_any(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Configure `self` to mark no redirections as "blocked".
-    pub fn block_none(mut self) -> Self {
-        self.block_any = false;
-        self.block_cross_origin(false)
-    }
+    pub fn block_none(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Configure `self` to remove blocklisted headers in "blocked" redirections.
     ///
@@ -58,49 +58,49 @@ impl FilterCredentials {
     /// - `Authorization`
     /// - `Cookie`
     /// - `Proxy-Authorization`
-    pub fn remove_blocklisted(mut self, enable: bool) -> Self {
-        self.remove_blocklisted = enable;
-        self
-    }
+    pub fn remove_blocklisted(mut self, enable: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Configure `self` to remove all headers in "blocked" redirections.
-    pub fn remove_all(mut self) -> Self {
-        self.remove_all = true;
-        self
-    }
+    pub fn remove_all(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Configure `self` to remove no headers in "blocked" redirections.
-    pub fn remove_none(mut self) -> Self {
-        self.remove_all = false;
-        self.remove_blocklisted(false)
-    }
+    pub fn remove_none(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Default for FilterCredentials {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<B, E> Policy<B, E> for FilterCredentials {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        self.blocked = self.block_any
-            || (self.block_cross_origin && !eq_origin(attempt.previous(), attempt.location()));
-        Ok(Action::Follow)
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
 
-    fn on_request(&mut self, request: &mut Request<B>) {
-        if self.blocked {
-            let headers = request.headers_mut();
-            if self.remove_all {
-                headers.clear();
-            } else if self.remove_blocklisted {
-                for key in BLOCKLIST {
-                    headers.remove(key);
-                }
-            }
-        }
-    }
+
+
+}
+
+    fn on_request(&mut self, request: &mut Request<B>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

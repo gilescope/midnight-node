@@ -21,9 +21,9 @@ impl GlobalBuilder {
 }
 
 impl Default for GlobalBuilder {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<F> GlobalBuilder<F> {

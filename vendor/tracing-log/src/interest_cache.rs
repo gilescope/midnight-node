@@ -45,10 +45,10 @@ impl InterestCacheConfig {
     /// you shouldn't ever have to change this.
     ///
     /// By default this is set to `Debug`.
-    pub fn with_min_verbosity(mut self, level: Level) -> Self {
-        self.min_verbosity = level;
-        self
-    }
+    pub fn with_min_verbosity(mut self, level: Level) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the number of entries in the LRU cache used to cache interests
     /// for `log` records.
@@ -75,10 +75,10 @@ impl InterestCacheConfig {
     ///
     /// [level]: log::Metadata::level
     /// [target]: log::Metadata::target
-    pub fn with_lru_cache_size(mut self, size: usize) -> Self {
-        self.lru_cache_size = size;
-        self
-    }
+    pub fn with_lru_cache_size(mut self, size: usize) -> Self { unreachable!() 
+
+
+}
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, Hash)]

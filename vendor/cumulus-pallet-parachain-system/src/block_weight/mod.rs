@@ -143,45 +143,45 @@ pub enum BlockWeightMode<T: Config> {
 
 impl<T: Config> BlockWeightMode<T> {
 	/// Check if this mode is stale, aka was set in a previous block.
-	fn is_stale(&self) -> bool {
-		let context = self.context();
+	fn is_stale(&self) -> bool { unreachable!() 
 
-		context < frame_system::Pallet::<T>::block_number()
-	}
+
+
+}
 
 	/// Returns the context (block) in which this mode was set.
-	fn context(&self) -> BlockNumberFor<T> {
-		match self {
-			Self::FullCore { context } |
-			Self::PotentialFullCore { context, .. } |
-			Self::FractionOfCore { context, .. } => *context,
-		}
-	}
+	fn context(&self) -> BlockNumberFor<T> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Create a new instance of `Self::FullCore`.
-	pub(crate) fn full_core() -> Self {
-		Self::FullCore { context: frame_system::Pallet::<T>::block_number() }
-	}
+	pub(crate) fn full_core() -> Self { unreachable!() 
+
+}
 
 	/// Create new instance of `Self::FractionOfCore`.
-	pub(crate) fn fraction_of_core(first_transaction_index: Option<u32>) -> Self {
-		Self::FractionOfCore {
-			context: frame_system::Pallet::<T>::block_number(),
-			first_transaction_index,
-		}
-	}
+	pub(crate) fn fraction_of_core(first_transaction_index: Option<u32>) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Create new instance of `Self::PotentialFullCore`.
 	pub(crate) fn potential_full_core(
 		first_transaction_index: Option<u32>,
 		target_weight: Weight,
-	) -> Self {
-		Self::PotentialFullCore {
-			context: frame_system::Pallet::<T>::block_number(),
-			first_transaction_index,
-			target_weight,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Calculates the maximum block weight for a parachain.
@@ -197,120 +197,120 @@ impl<Config: crate::Config, TargetBlockRate: Get<u32>>
 	MaxParachainBlockWeight<Config, TargetBlockRate>
 {
 	/// Returns the target block weight for one block.
-	pub(crate) fn target_block_weight() -> Weight {
-		let digest = frame_system::Pallet::<Config>::digest();
-		Self::target_block_weight_with_digest(&digest)
-	}
+	pub(crate) fn target_block_weight() -> Weight { unreachable!() 
+
+
+}
 
 	/// Same as [`Self::target_block_weight`], but takes the `digests` directly.
-	fn target_block_weight_with_digest(digest: &Digest) -> Weight {
-		let number_of_cores = CumulusDigestItem::find_core_info(&digest).map_or_else(
-			|| PreviousCoreCount::<Config>::get().map_or(1, |pc| pc.0),
-			|ci| ci.number_of_cores.0,
-		) as u64;
+	fn target_block_weight_with_digest(digest: &Digest) -> Weight { unreachable!() 
 
-		let target_blocks = TargetBlockRate::get() as u64;
 
-		// Ensure we have at least one core and valid target blocks
-		if number_of_cores == 0 || target_blocks == 0 {
-			return FULL_CORE_WEIGHT;
-		}
 
-		let blocks_per_core = target_blocks.div_ceil(number_of_cores);
 
-		// At maximum we want to allow `6s` of ref time, because we don't want to overload nodes
-		// that are running with standard hardware. These nodes need to be able to import all the
-		// blocks in `6s`.
-		let ref_time_per_block = core::cmp::min(
-			MAX_REF_TIME_PER_CORE_NS / blocks_per_core, // Core allocation limit
-			(6 * WEIGHT_REF_TIME_PER_SECOND) / target_blocks, // Full node import limit
-		);
 
-		// PoV size we can use as much as we can get from the cores, but at maximum it is one block
-		// per core. Or in other words, one block can not span across multiple cores.
-		let proof_size_per_block = MAX_POV_SIZE as u64 / blocks_per_core;
 
-		Weight::from_parts(ref_time_per_block, proof_size_per_block)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Config: crate::Config, TargetBlockRate: Get<u32>> Get<Weight>
 	for MaxParachainBlockWeight<Config, TargetBlockRate>
 {
-	fn get() -> Weight {
-		let digest = frame_system::Pallet::<Config>::digest();
-		let target_block_weight = Self::target_block_weight_with_digest(&digest);
+	fn get() -> Weight { unreachable!() 
 
-		let maybe_full_core_weight = if is_first_block_in_core_with_digest(&digest).unwrap_or(false)
-		{
-			FULL_CORE_WEIGHT
-		} else {
-			target_block_weight
-		};
 
-		// Check if we are inside `pre_validate_extrinsic` of the transaction extension.
-		//
-		// When `pre_validate_extrinsic` calls this code, it is interested to know the
-		// fractional `target_block_weight` which is then used to calculate the weight for each
-		// dispatch class. Fractional weight is returned to detect transactions exceeding the
-		// fractional target, enabling proper transition to `PotentialFullCore` mode.
-		//
-		// If `FullCore` mode is already enabled, the fractional target weight is not important
-		// anymore.
-		let in_pre_validate = inside_pre_validate::with(|v| *v).unwrap_or(false);
 
-		match crate::BlockWeightMode::<Config>::get().filter(|m| !m.is_stale()) {
-			// We allow the full core.
-			Some(
-				BlockWeightMode::<Config>::FullCore { .. } |
-				BlockWeightMode::<Config>::PotentialFullCore { .. },
-			) => FULL_CORE_WEIGHT,
-			// We are in `pre_validate`.
-			_ if in_pre_validate => target_block_weight,
-			// Only use the fraction of a core.
-			Some(BlockWeightMode::<Config>::FractionOfCore { first_transaction_index, .. }) => {
-				let is_phase_finalization = frame_system::Pallet::<Config>::execution_phase()
-					.map_or(false, |p| matches!(p, frame_system::Phase::Finalization));
-				let inherents_applied = frame_system::Pallet::<Config>::inherents_applied();
 
-				if first_transaction_index.is_none() && !is_phase_finalization && !inherents_applied
-				{
-					// We are running in the context of inherents, here we allow the
-					// full core weight.
-					maybe_full_core_weight
-				} else {
-					// If we are finalizing the block (e.g. `on_idle` is running and
-					// `finalize_block`), running `on_poll` or nothing required more than the target
-					// block weight, we only allow the target block weight.
-					target_block_weight
-				}
-			},
-			// We are in `on_initialize` or in an offchain context.
-			None => maybe_full_core_weight,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Is this the first block in a core?
-fn is_first_block_in_core<T: Config>() -> Option<bool> {
-	let digest = frame_system::Pallet::<T>::digest();
-	is_first_block_in_core_with_digest(&digest)
+fn is_first_block_in_core<T: Config>() -> Option<bool> { unreachable!() 
+
+
 }
 
 /// Is this the first block in a core? (takes digest as parameter)
 ///
 /// Returns `None` if the [`CumulusDigestItem::BlockBundleInfo`] digest is not set.
-fn is_first_block_in_core_with_digest(digest: &Digest) -> Option<bool> {
-	CumulusDigestItem::find_block_bundle_info(digest).map(|bi| bi.index == 0)
+fn is_first_block_in_core_with_digest(digest: &Digest) -> Option<bool> { unreachable!() 
+
 }
 
 /// Is the `BlockWeight` already above the target block weight?
 ///
 /// Returns `None` if the [`CumulusDigestItem::BlockBundleInfo`] digest is not set.
-fn block_weight_over_target_block_weight<T: Config, TargetBlockRate: Get<u32>>() -> bool {
-	let target_block_weight = MaxParachainBlockWeight::<T, TargetBlockRate>::target_block_weight();
+fn block_weight_over_target_block_weight<T: Config, TargetBlockRate: Get<u32>>() -> bool { unreachable!() 
 
-	frame_system::Pallet::<T>::remaining_block_weight()
-		.consumed()
-		.any_gt(target_block_weight)
+
+
+
+
 }

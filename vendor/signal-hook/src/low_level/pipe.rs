@@ -100,29 +100,29 @@ struct WakeFd {
 }
 
 impl WakeFd {
-    fn wake(&self) {
-        wake(self.fd.as_fd(), self.method);
-    }
+    fn wake(&self) { unreachable!() 
+
+}
 }
 
 impl AsFd for WakeFd {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        self.fd.as_fd()
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+}
 }
 
 /// Reads flags with the `get` command and writes them back with `flag` added using `set`.
-fn add_fcntl_flag(fd: c_int, get: c_int, set: c_int, flag: c_int) -> Result<(), Error> {
-    unsafe {
-        let flags = libc::fcntl(fd, get);
-        if flags == -1 {
-            return Err(Error::last_os_error());
-        }
-        if libc::fcntl(fd, set, flags | flag) == -1 {
-            return Err(Error::last_os_error());
-        }
-    }
-    Ok(())
+fn add_fcntl_flag(fd: c_int, get: c_int, set: c_int, flag: c_int) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn wake(pipe: BorrowedFd<'_>, method: WakeMethod) {
@@ -169,20 +169,20 @@ pub(crate) fn wake(pipe: BorrowedFd<'_>, method: WakeMethod) {
 ///   on the socket type, this might wake the read end with an empty message).
 /// * If it is not possible, the [`O_NONBLOCK`][libc::O_NONBLOCK] will be set on the file
 ///   descriptor and [`write`][libc::write] will be used instead.
-pub fn register_raw(signal: c_int, pipe: OwnedFd) -> Result<SigId, Error> {
-    let raw = pipe.as_raw_fd();
-    add_fcntl_flag(raw, libc::F_GETFD, libc::F_SETFD, libc::FD_CLOEXEC)?;
-    let res = unsafe { libc::send(raw, &[] as *const _, 0, MSG_NOWAIT) };
-    let method = match (res, Error::last_os_error().kind()) {
-        (0, _) | (-1, ErrorKind::WouldBlock) => WakeMethod::Send,
-        _ => {
-            add_fcntl_flag(raw, libc::F_GETFL, libc::F_SETFL, libc::O_NONBLOCK)?;
-            WakeMethod::Write
-        }
-    };
-    let fd = WakeFd { fd: pipe, method };
-    let action = move || fd.wake();
-    unsafe { super::register(signal, action) }
+pub fn register_raw(signal: c_int, pipe: OwnedFd) -> Result<SigId, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Registers a write to a self-pipe whenever there's the signal.
@@ -196,8 +196,8 @@ pub fn register_raw(signal: c_int, pipe: OwnedFd) -> Result<SigId, Error> {
 pub fn register<P>(signal: c_int, pipe: P) -> Result<SigId, Error>
 where
     P: Into<OwnedFd> + 'static,
-{
-    register_raw(signal, pipe.into())
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

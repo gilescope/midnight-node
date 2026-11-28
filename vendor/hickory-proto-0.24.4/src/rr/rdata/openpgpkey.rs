@@ -64,27 +64,27 @@ impl<'r> RecordDataDecodable<'r> for OPENPGPKEY {
 }
 
 impl RecordData for OPENPGPKEY {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::OPENPGPKEY(csync) => Ok(csync),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::OPENPGPKEY(csync) => Some(csync),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::OPENPGPKEY
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::OPENPGPKEY(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// Parse the RData from a set of tokens.

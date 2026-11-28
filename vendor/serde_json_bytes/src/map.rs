@@ -30,35 +30,35 @@ type MapImpl<K, V> = IndexMap<K, V, RandomState>;
 impl Map<ByteString, Value> {
     /// Makes a new empty Map.
     #[inline]
-    pub fn new() -> Self {
-        Map {
-            #[cfg(not(feature = "preserve_order"))]
-            map: MapImpl::new(),
-            #[cfg(feature = "preserve_order")]
-            map: MapImpl::with_capacity_and_hasher(0, Default::default()),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Makes a new empty Map with the given initial capacity.
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Map {
-            #[cfg(not(feature = "preserve_order"))]
-            map: {
-                // does not support with_capacity
-                let _ = capacity;
-                BTreeMap::new()
-            },
-            #[cfg(feature = "preserve_order")]
-            map: IndexMap::with_capacity_and_hasher(capacity, Default::default()),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clears the map, removing all values.
     #[inline]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     ///
@@ -69,9 +69,9 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns true if the map contains a value for the specified key.
     ///
@@ -82,9 +82,9 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -95,9 +95,9 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the key-value pair matching the given key.
     ///
@@ -108,9 +108,9 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -122,9 +122,9 @@ impl Map<ByteString, Value> {
     pub fn insert<K>(&mut self, k: K, v: Value) -> Option<Value>
     where
         K: Into<ByteString>,
-    {
-        self.map.insert(k.into(), v)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes a key from the map, returning the value at the key if the key
     /// was previously in the map.
@@ -136,12 +136,12 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        #[cfg(feature = "preserve_order")]
-        return self.map.swap_remove(key);
-        #[cfg(not(feature = "preserve_order"))]
-        return self.map.remove(key);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Removes a key from the map, returning the stored key and value if the
     /// key was previously in the map.
@@ -152,92 +152,92 @@ impl Map<ByteString, Value> {
     where
         ByteString: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        #[cfg(feature = "preserve_order")]
-        return self.map.swap_remove_entry(key);
-        #[cfg(not(feature = "preserve_order"))]
-        return self.map.remove_entry(key);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Moves all elements from other into Self, leaving other empty.
     #[inline]
-    pub fn append(&mut self, other: &mut Self) {
-        #[cfg(feature = "preserve_order")]
-        for (k, v) in std::mem::take(&mut other.map) {
-            self.map.insert(k, v);
-        }
-        #[cfg(not(feature = "preserve_order"))]
-        self.map.append(&mut other.map);
-    }
+    pub fn append(&mut self, other: &mut Self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Gets the given key's corresponding entry in the map for in-place
     /// manipulation.
     pub fn entry<S>(&mut self, key: S) -> Entry
     where
         S: Into<ByteString>,
-    {
-        #[cfg(not(feature = "preserve_order"))]
-        use crate::lib::btree_map::Entry as EntryImpl;
-        #[cfg(feature = "preserve_order")]
-        use indexmap::map::Entry as EntryImpl;
+    { unreachable!() 
 
-        match self.map.entry(key.into()) {
-            EntryImpl::Vacant(vacant) => Entry::Vacant(VacantEntry { vacant }),
-            EntryImpl::Occupied(occupied) => Entry::Occupied(OccupiedEntry { occupied }),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of elements in the map.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the map contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets an iterator over the entries of the map.
     #[inline]
-    pub fn iter(&self) -> Iter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter { unreachable!() 
+
+
+
+}
 
     /// Gets a mutable iterator over the entries of the map.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over the keys of the map.
     #[inline]
-    pub fn keys(&self) -> Keys {
-        Keys {
-            iter: self.map.keys(),
-        }
-    }
+    pub fn keys(&self) -> Keys { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over the values of the map.
     #[inline]
-    pub fn values(&self) -> Values {
-        Values {
-            iter: self.map.values(),
-        }
-    }
+    pub fn values(&self) -> Values { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over mutable values of the map.
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut {
-        ValuesMut {
-            iter: self.map.values_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut { unreachable!() 
+
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     ///
@@ -247,55 +247,55 @@ impl Map<ByteString, Value> {
     pub fn retain<F>(&mut self, f: F)
     where
         F: FnMut(&ByteString, &mut Value) -> bool,
-    {
-        self.map.retain(f);
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    pub fn sort_keys(&mut self) {
-        #[cfg(feature = "preserve_order")]
-        self.map.sort_unstable_keys();
-    }
+    pub fn sort_keys(&mut self) { unreachable!() 
+
+
+}
 }
 
 #[allow(clippy::derivable_impls)] // clippy bug: https://github.com/rust-lang/rust-clippy/issues/7655
 impl Default for Map<ByteString, Value> {
     #[inline]
-    fn default() -> Self {
-        Map {
-            #[cfg(not(feature = "preserve_order"))]
-            map: MapImpl::new(),
-            #[cfg(feature = "preserve_order")]
-            map: MapImpl::with_capacity_and_hasher(0, Default::default()),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Clone for Map<ByteString, Value> {
     #[inline]
-    fn clone(&self) -> Self {
-        Map {
-            map: self.map.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl PartialEq for Map<ByteString, Value> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.map.eq(&other.map)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Map<ByteString, Value> {}
 
 impl<K: Hash, V: Hash> Hash for Map<K, V> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.map.len().hash(state);
-        for elt in &self.map {
-            elt.hash(state);
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Access an element of this map. Panics if the given key is not present in the
@@ -321,9 +321,9 @@ where
 {
     type Output = Value;
 
-    fn index(&self, index: &Q) -> &Value {
-        self.map.index(index)
-    }
+    fn index(&self, index: &Q) -> &Value { unreachable!() 
+
+}
 }
 
 /// Mutably access an element of this map. Panics if the given key is not
@@ -342,16 +342,16 @@ where
     ByteString: Borrow<Q>,
     Q: ?Sized + Ord + Eq + Hash,
 {
-    fn index_mut(&mut self, index: &Q) -> &mut Value {
-        self.map.get_mut(index).expect("no entry found for key")
-    }
+    fn index_mut(&mut self, index: &Q) -> &mut Value { unreachable!() 
+
+}
 }
 
 impl Debug for Map<ByteString, Value> {
     #[inline]
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        self.map.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -360,14 +360,14 @@ impl serde::ser::Serialize for Map<ByteString, Value> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::ser::Serializer,
-    {
-        use serde::ser::SerializeMap;
-        let mut map = tri!(serializer.serialize_map(Some(self.len())));
-        for (k, v) in self {
-            tri!(map.serialize_entry(k, v));
-        }
-        map.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::Deserialize<'de> for Map<ByteString, Value> {
@@ -375,63 +375,63 @@ impl<'de> de::Deserialize<'de> for Map<ByteString, Value> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        struct Visitor;
+    { unreachable!() 
 
-        impl<'de> de::Visitor<'de> for Visitor {
-            type Value = Map<ByteString, Value>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a map")
-            }
 
-            #[inline]
-            fn visit_unit<E>(self) -> Result<Self::Value, E>
-            where
-                E: de::Error,
-            {
-                Ok(Map::new())
-            }
 
-            #[cfg(any(feature = "std", feature = "alloc"))]
-            #[inline]
-            fn visit_map<V>(self, mut visitor: V) -> Result<Self::Value, V::Error>
-            where
-                V: de::MapAccess<'de>,
-            {
-                let mut values = Map::new();
 
-                while let Some((key, value)) = tri!(visitor.next_entry()) {
-                    let k: String = key;
-                    values.insert(k, value);
-                }
 
-                Ok(values)
-            }
-        }
 
-        deserializer.deserialize_map(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromIterator<(ByteString, Value)> for Map<ByteString, Value> {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = (ByteString, Value)>,
-    {
-        Map {
-            map: FromIterator::from_iter(iter),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Extend<(ByteString, Value)> for Map<ByteString, Value> {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (ByteString, Value)>,
-    {
-        self.map.extend(iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! delegate_iterator {
@@ -513,12 +513,12 @@ impl<'a> Entry<'a> {
     /// let mut map = serde_json::Map::new();
     /// assert_eq!(map.entry("serde").key(), &"serde");
     /// ```
-    pub fn key(&self) -> &ByteString {
-        match *self {
-            Entry::Vacant(ref e) => e.key(),
-            Entry::Occupied(ref e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &ByteString { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and
     /// returns a mutable reference to the value in the entry.
@@ -533,12 +533,12 @@ impl<'a> Entry<'a> {
     ///
     /// assert_eq!(map["serde"], 12);
     /// ```
-    pub fn or_insert(self, default: Value) -> &'a mut Value {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    pub fn or_insert(self, default: Value) -> &'a mut Value { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default
     /// function if empty, and returns a mutable reference to the value in the
@@ -557,12 +557,12 @@ impl<'a> Entry<'a> {
     pub fn or_insert_with<F>(self, default: F) -> &'a mut Value
     where
         F: FnOnce() -> Value,
-    {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default()),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
@@ -588,15 +588,15 @@ impl<'a> Entry<'a> {
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut Value),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> VacantEntry<'a> {
@@ -618,9 +618,9 @@ impl<'a> VacantEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn key(&self) -> &ByteString {
-        self.vacant.key()
-    }
+    pub fn key(&self) -> &ByteString { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the VacantEntry's key, and returns a
     /// mutable reference to it.
@@ -642,9 +642,9 @@ impl<'a> VacantEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn insert(self, value: Value) -> &'a mut Value {
-        self.vacant.insert(value)
-    }
+    pub fn insert(self, value: Value) -> &'a mut Value { unreachable!() 
+
+}
 }
 
 impl<'a> OccupiedEntry<'a> {
@@ -668,9 +668,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn key(&self) -> &ByteString {
-        self.occupied.key()
-    }
+    pub fn key(&self) -> &ByteString { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     ///
@@ -692,9 +692,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn get(&self) -> &Value {
-        self.occupied.get()
-    }
+    pub fn get(&self) -> &Value { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     ///
@@ -718,9 +718,9 @@ impl<'a> OccupiedEntry<'a> {
     /// assert_eq!(map["serde"].as_array().unwrap().len(), 4);
     /// ```
     #[inline]
-    pub fn get_mut(&mut self) -> &mut Value {
-        self.occupied.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut Value { unreachable!() 
+
+}
 
     /// Converts the entry into a mutable reference to its value.
     ///
@@ -744,9 +744,9 @@ impl<'a> OccupiedEntry<'a> {
     /// assert_eq!(map["serde"].as_array().unwrap().len(), 4);
     /// ```
     #[inline]
-    pub fn into_mut(self) -> &'a mut Value {
-        self.occupied.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut Value { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `OccupiedEntry`'s key, and returns
     /// the entry's old value.
@@ -770,9 +770,9 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn insert(&mut self, value: Value) -> Value {
-        self.occupied.insert(value)
-    }
+    pub fn insert(&mut self, value: Value) -> Value { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     ///
@@ -794,12 +794,12 @@ impl<'a> OccupiedEntry<'a> {
     /// }
     /// ```
     #[inline]
-    pub fn remove(self) -> Value {
-        #[cfg(feature = "preserve_order")]
-        return self.occupied.swap_remove();
-        #[cfg(not(feature = "preserve_order"))]
-        return self.occupied.remove();
-    }
+    pub fn remove(self) -> Value { unreachable!() 
+
+
+
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -808,11 +808,11 @@ impl<'a> IntoIterator for &'a Map<ByteString, Value> {
     type Item = (&'a ByteString, &'a Value);
     type IntoIter = Iter<'a>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over a serde_json::Map's entries.
@@ -833,11 +833,11 @@ impl<'a> IntoIterator for &'a mut Map<ByteString, Value> {
     type Item = (&'a ByteString, &'a mut Value);
     type IntoIter = IterMut<'a>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// A mutable iterator over a serde_json::Map's entries.
@@ -858,11 +858,11 @@ impl IntoIterator for Map<ByteString, Value> {
     type Item = (ByteString, Value);
     type IntoIter = IntoIter;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            iter: self.map.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An owning iterator over a serde_json::Map's entries.

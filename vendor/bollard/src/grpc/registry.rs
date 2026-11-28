@@ -25,73 +25,73 @@ pub struct ImageRegistryOutput {
 impl ImageRegistryOutput {
     /// Creates a Builder instance for the [`ImageRegistryOutput`] Registry exporter
     /// configuration instance.
-    pub fn builder(name: &str) -> ImageRegistryOutputBuilder {
-        ImageRegistryOutputBuilder::new(name)
-    }
+    pub fn builder(name: &str) -> ImageRegistryOutputBuilder { unreachable!() 
 
-    fn new(name: &str) -> Self {
-        Self {
-            name: String::from(name),
-            ..Default::default()
-        }
-    }
+}
 
-    pub(crate) fn into_map(self) -> HashMap<String, String> {
-        let mut attrs = HashMap::new();
+    fn new(name: &str) -> Self { unreachable!() 
 
-        attrs.insert(String::from("name"), self.name);
 
-        attrs.insert(String::from("push"), self.push.to_string());
 
-        attrs.insert(
-            String::from("push-by-digest"),
-            self.push_by_digest.to_string(),
-        );
 
-        attrs.insert(
-            String::from("registry.insecure"),
-            self.insecure_registry.to_string(),
-        );
+}
 
-        attrs.insert(
-            String::from("dangling_name_prefix"),
-            self.dangling_name_prefix,
-        );
+    pub(crate) fn into_map(self) -> HashMap<String, String> { unreachable!() 
 
-        attrs.insert(
-            String::from("name_canonical"),
-            self.name_canonical.to_string(),
-        );
 
-        attrs.insert(String::from("compression"), self.compression.to_string());
 
-        if let Some(compression_level) = self.compression_level {
-            attrs.insert(
-                String::from("compression-level"),
-                compression_level.to_string(),
-            );
-        }
 
-        attrs.insert(
-            String::from("force-compression"),
-            self.force_compression.to_string(),
-        );
 
-        attrs.insert(
-            String::from("oci-mediatypes"),
-            self.oci_mediatypes.to_string(),
-        );
 
-        attrs.insert(String::from("unpack"), self.unpack.to_string());
 
-        attrs.insert(String::from("store"), self.store.to_string());
 
-        for (key, value) in self.annotation {
-            attrs.insert(format!("annotation.{}", key), value);
-        }
 
-        attrs
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder instance for the [`ImageRegistryOutput`] Registry exporter configuration instance.
@@ -103,100 +103,100 @@ pub struct ImageRegistryOutputBuilder {
 impl ImageRegistryOutputBuilder {
     /// Creates a Builder instance for the [`ImageRegistryOutput`] Registry exporter
     /// configuration instance.
-    pub fn new(name: &str) -> Self {
-        Self {
-            inner: ImageRegistryOutput {
-                name: String::from(name),
-                ..Default::default()
-            },
-        }
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Push after creating the image.
-    pub fn push(mut self, push: bool) -> Self {
-        self.inner.push = push;
-        self
-    }
+    pub fn push(mut self, push: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Push image without name.
-    pub fn push_by_digest(mut self, push_by_digest: bool) -> Self {
-        self.inner.push_by_digest = push_by_digest;
-        self
-    }
+    pub fn push_by_digest(mut self, push_by_digest: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Allow pushing to insecure registry.
-    pub fn insecure_registry(mut self, insecure_registry: bool) -> Self {
-        self.inner.insecure_registry = insecure_registry;
-        self
-    }
+    pub fn insecure_registry(mut self, insecure_registry: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Name image with `prefix@<digest>`, used for anonymous images
-    pub fn dangling_name_prefix(mut self, dangling_name_prefix: &str) -> Self {
-        self.inner.dangling_name_prefix = String::from(dangling_name_prefix);
-        self
-    }
+    pub fn dangling_name_prefix(mut self, dangling_name_prefix: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Add additional canonical name `name@<digest>`
-    pub fn name_canonical(mut self, name_canonical: bool) -> Self {
-        self.inner.name_canonical = name_canonical;
-        self
-    }
+    pub fn name_canonical(mut self, name_canonical: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Compression type, see [buildkit compression
     /// docs](https://docs.docker.com/build/exporters/#compression)
-    pub fn compression(mut self, compression: &ImageBuildOutputCompression) -> Self {
-        compression.clone_into(&mut self.inner.compression);
-        self
-    }
+    pub fn compression(mut self, compression: &ImageBuildOutputCompression) -> Self { unreachable!() 
+
+
+}
 
     /// Compression level, see [buildkit compression
     /// docs](https://docs.docker.com/build/exporters/#compression)
-    pub fn compression_level(mut self, compression_level: u8) -> Self {
-        self.inner.compression_level = Some(compression_level);
-        self
-    }
+    pub fn compression_level(mut self, compression_level: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Forcefully apply compression, see [buildkit compression
     /// docs](https://docs.docker.com/build/exporters/#compression)
-    pub fn force_compression(mut self, force_compression: bool) -> Self {
-        self.inner.force_compression = force_compression;
-        self
-    }
+    pub fn force_compression(mut self, force_compression: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Use OCI media types in exporter manifests. Defaults to `true` for `type=oci`, and `false`
     /// for `type=docker`. See [buildkit OCI media types
     /// docs](https://docs.docker.com/build/exporters/#oci-media-types)
-    pub fn oci_mediatypes(mut self, oci_mediatypes: bool) -> Self {
-        self.inner.oci_mediatypes = oci_mediatypes;
-        self
-    }
+    pub fn oci_mediatypes(mut self, oci_mediatypes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Unpack image after creation (for use with containerd)
-    pub fn unpack(mut self, unpack: bool) -> Self {
-        self.inner.unpack = unpack;
-        self
-    }
+    pub fn unpack(mut self, unpack: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Store the result images to the worker's (for example, containerd) image store, and ensures
     /// that the image has all blobs in the content store. Ignored if the worker doesn't have image
     /// store (when using OCI workers, for example).
-    pub fn store(mut self, store: bool) -> Self {
-        self.inner.store = store;
-        self
-    }
+    pub fn store(mut self, store: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach an annotation with the respective `key` and `value` to the built image, see
     /// [buildkit annotations
     /// docs](https://docs.docker.com/build/exporters/oci-docker/#annotations)
-    pub fn annotation(mut self, key: &str, value: &str) -> Self {
-        self.inner
-            .annotation
-            .insert(String::from(key), String::from(value));
-        self
-    }
+    pub fn annotation(mut self, key: &str, value: &str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Consume this Builder instance to create an [`ImageRegistryOutput`] instance
-    pub fn consume(self) -> ImageRegistryOutput {
-        self.inner
-    }
+    pub fn consume(self) -> ImageRegistryOutput { unreachable!() 
+
+}
 }

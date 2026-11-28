@@ -253,9 +253,9 @@ where
     S: ThreadSpawn,
 {
     /// Creates a new `ThreadPool` initialized using this configuration.
-    pub fn build(self) -> Result<ThreadPool, ThreadPoolBuildError> {
-        ThreadPool::build(self)
-    }
+    pub fn build(self) -> Result<ThreadPool, ThreadPoolBuildError> { unreachable!() 
+
+}
 
     /// Initializes the global thread pool. This initialization is
     /// **optional**.  If you do not call this function, the thread pool
@@ -323,24 +323,24 @@ impl ThreadPoolBuilder {
     where
         W: Fn(ThreadBuilder) + Sync, // expected to call `run()`
         F: FnOnce(&ThreadPool) -> R,
-    {
-        std::thread::scope(|scope| {
-            let pool = self
-                .spawn_handler(|thread| {
-                    let mut builder = std::thread::Builder::new();
-                    if let Some(name) = thread.name() {
-                        builder = builder.name(name.to_string());
-                    }
-                    if let Some(size) = thread.stack_size() {
-                        builder = builder.stack_size(size);
-                    }
-                    builder.spawn_scoped(scope, || wrapper(thread))?;
-                    Ok(())
-                })
-                .build()?;
-            Ok(with_pool(&pool))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S> ThreadPoolBuilder<S> {
@@ -433,20 +433,20 @@ impl<S> ThreadPoolBuilder<S> {
     pub fn spawn_handler<F>(self, spawn: F) -> ThreadPoolBuilder<CustomSpawn<F>>
     where
         F: FnMut(ThreadBuilder) -> io::Result<()>,
-    {
-        ThreadPoolBuilder {
-            spawn_handler: CustomSpawn::new(spawn),
-            // ..self
-            num_threads: self.num_threads,
-            use_current_thread: self.use_current_thread,
-            panic_handler: self.panic_handler,
-            get_thread_name: self.get_thread_name,
-            stack_size: self.stack_size,
-            start_handler: self.start_handler,
-            exit_handler: self.exit_handler,
-            breadth_first: self.breadth_first,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the current spawn handler.
     fn get_spawn_handler(&mut self) -> &mut S {
@@ -496,10 +496,10 @@ impl<S> ThreadPoolBuilder<S> {
     pub fn thread_name<F>(mut self, closure: F) -> Self
     where
         F: FnMut(usize) -> String + 'static,
-    {
-        self.get_thread_name = Some(Box::new(closure));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sets the number of threads to be used in the rayon thread pool.
     ///
@@ -571,10 +571,10 @@ impl<S> ThreadPoolBuilder<S> {
     pub fn panic_handler<H>(mut self, panic_handler: H) -> Self
     where
         H: Fn(Box<dyn Any + Send>) + Send + Sync + 'static,
-    {
-        self.panic_handler = Some(Box::new(panic_handler));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Get the stack size of the worker threads
     fn get_stack_size(&self) -> Option<usize> {
@@ -582,10 +582,10 @@ impl<S> ThreadPoolBuilder<S> {
     }
 
     /// Sets the stack size of the worker threads
-    pub fn stack_size(mut self, stack_size: usize) -> Self {
-        self.stack_size = Some(stack_size);
-        self
-    }
+    pub fn stack_size(mut self, stack_size: usize) -> Self { unreachable!() 
+
+
+}
 
     /// **(DEPRECATED)** Suggest to worker threads that they execute
     /// spawned jobs in a "breadth-first" fashion.
@@ -615,10 +615,10 @@ impl<S> ThreadPoolBuilder<S> {
     ///
     /// [RFC #1]: https://github.com/rayon-rs/rfcs/blob/main/accepted/rfc0001-scope-scheduling.md
     #[deprecated(note = "use `scope_fifo` and `spawn_fifo` for similar effect")]
-    pub fn breadth_first(mut self) -> Self {
-        self.breadth_first = true;
-        self
-    }
+    pub fn breadth_first(mut self) -> Self { unreachable!() 
+
+
+}
 
     fn get_breadth_first(&self) -> bool {
         self.breadth_first
@@ -638,10 +638,10 @@ impl<S> ThreadPoolBuilder<S> {
     pub fn start_handler<H>(mut self, start_handler: H) -> Self
     where
         H: Fn(usize) + Send + Sync + 'static,
-    {
-        self.start_handler = Some(Box::new(start_handler));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a current thread exit callback, leaving `None`.
     fn take_exit_handler(&mut self) -> Option<Box<ExitHandler>> {
@@ -657,84 +657,84 @@ impl<S> ThreadPoolBuilder<S> {
     pub fn exit_handler<H>(mut self, exit_handler: H) -> Self
     where
         H: Fn(usize) + Send + Sync + 'static,
-    {
-        self.exit_handler = Some(Box::new(exit_handler));
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[allow(deprecated)]
 impl Configuration {
     /// Creates and return a valid rayon thread pool configuration, but does not initialize it.
-    pub fn new() -> Configuration {
-        Configuration {
-            builder: ThreadPoolBuilder::new(),
-        }
-    }
+    pub fn new() -> Configuration { unreachable!() 
+
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::build`.
-    pub fn build(self) -> Result<ThreadPool, Box<dyn Error + 'static>> {
-        self.builder.build().map_err(Box::from)
-    }
+    pub fn build(self) -> Result<ThreadPool, Box<dyn Error + 'static>> { unreachable!() 
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::thread_name`.
     pub fn thread_name<F>(mut self, closure: F) -> Self
     where
         F: FnMut(usize) -> String + 'static,
-    {
-        self.builder = self.builder.thread_name(closure);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::num_threads`.
-    pub fn num_threads(mut self, num_threads: usize) -> Configuration {
-        self.builder = self.builder.num_threads(num_threads);
-        self
-    }
+    pub fn num_threads(mut self, num_threads: usize) -> Configuration { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::panic_handler`.
     pub fn panic_handler<H>(mut self, panic_handler: H) -> Configuration
     where
         H: Fn(Box<dyn Any + Send>) + Send + Sync + 'static,
-    {
-        self.builder = self.builder.panic_handler(panic_handler);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::stack_size`.
-    pub fn stack_size(mut self, stack_size: usize) -> Self {
-        self.builder = self.builder.stack_size(stack_size);
-        self
-    }
+    pub fn stack_size(mut self, stack_size: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::breadth_first`.
-    pub fn breadth_first(mut self) -> Self {
-        self.builder = self.builder.breadth_first();
-        self
-    }
+    pub fn breadth_first(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::start_handler`.
     pub fn start_handler<H>(mut self, start_handler: H) -> Configuration
     where
         H: Fn(usize) + Send + Sync + 'static,
-    {
-        self.builder = self.builder.start_handler(start_handler);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Deprecated in favor of `ThreadPoolBuilder::exit_handler`.
     pub fn exit_handler<H>(mut self, exit_handler: H) -> Configuration
     where
         H: Fn(usize) + Send + Sync + 'static,
-    {
-        self.builder = self.builder.exit_handler(exit_handler);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a ThreadPoolBuilder with identical parameters.
-    fn into_builder(self) -> ThreadPoolBuilder {
-        self.builder
-    }
+    fn into_builder(self) -> ThreadPoolBuilder { unreachable!() 
+
+}
 }
 
 impl ThreadPoolBuildError {
@@ -755,84 +755,84 @@ const CURRENT_THREAD_ALREADY_IN_POOL: &str =
 
 impl Error for ThreadPoolBuildError {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        match self.kind {
-            ErrorKind::GlobalPoolAlreadyInitialized => GLOBAL_POOL_ALREADY_INITIALIZED,
-            ErrorKind::CurrentThreadAlreadyInPool => CURRENT_THREAD_ALREADY_IN_POOL,
-            ErrorKind::IOError(ref e) => e.description(),
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match &self.kind {
-            ErrorKind::GlobalPoolAlreadyInitialized | ErrorKind::CurrentThreadAlreadyInPool => None,
-            ErrorKind::IOError(e) => Some(e),
-        }
-    }
+
+
+
+
+}
+
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for ThreadPoolBuildError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.kind {
-            ErrorKind::CurrentThreadAlreadyInPool => CURRENT_THREAD_ALREADY_IN_POOL.fmt(f),
-            ErrorKind::GlobalPoolAlreadyInitialized => GLOBAL_POOL_ALREADY_INITIALIZED.fmt(f),
-            ErrorKind::IOError(e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Deprecated in favor of `ThreadPoolBuilder::build_global`.
 #[deprecated(note = "use `ThreadPoolBuilder::build_global`")]
 #[allow(deprecated)]
-pub fn initialize(config: Configuration) -> Result<(), Box<dyn Error>> {
-    config.into_builder().build_global().map_err(Box::from)
+pub fn initialize(config: Configuration) -> Result<(), Box<dyn Error>> { unreachable!() 
+
 }
 
 impl<S> fmt::Debug for ThreadPoolBuilder<S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let ThreadPoolBuilder {
-            ref num_threads,
-            ref use_current_thread,
-            ref get_thread_name,
-            ref panic_handler,
-            ref stack_size,
-            ref start_handler,
-            ref exit_handler,
-            spawn_handler: _,
-            ref breadth_first,
-        } = *self;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        // Just print `Some(<closure>)` or `None` to the debug
-        // output.
-        struct ClosurePlaceholder;
-        impl fmt::Debug for ClosurePlaceholder {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.write_str("<closure>")
-            }
-        }
-        let get_thread_name = get_thread_name.as_ref().map(|_| ClosurePlaceholder);
-        let panic_handler = panic_handler.as_ref().map(|_| ClosurePlaceholder);
-        let start_handler = start_handler.as_ref().map(|_| ClosurePlaceholder);
-        let exit_handler = exit_handler.as_ref().map(|_| ClosurePlaceholder);
 
-        f.debug_struct("ThreadPoolBuilder")
-            .field("num_threads", num_threads)
-            .field("use_current_thread", use_current_thread)
-            .field("get_thread_name", &get_thread_name)
-            .field("panic_handler", &panic_handler)
-            .field("stack_size", &stack_size)
-            .field("start_handler", &start_handler)
-            .field("exit_handler", &exit_handler)
-            .field("breadth_first", &breadth_first)
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(deprecated)]
 impl fmt::Debug for Configuration {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.builder.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Provides the calling context to a closure called by `join_context`.

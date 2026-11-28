@@ -22,8 +22,8 @@ use crate::error::ComponentRange;
 pub fn serialize<S>(datetime: &OffsetDateTime, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
-{
-    datetime.unix_timestamp().serialize(serializer)
+{ unreachable!() 
+
 }
 
 /// Deserialize an `OffsetDateTime` from its Unix timestamp
@@ -31,9 +31,9 @@ where
 pub fn deserialize<'a, D>(deserializer: D) -> Result<OffsetDateTime, D::Error>
 where
     D: Deserializer<'a>,
-{
-    OffsetDateTime::from_unix_timestamp(<_>::deserialize(deserializer)?)
-        .map_err(ComponentRange::into_de_error)
+{ unreachable!() 
+
+
 }
 
 /// Treat an `Option<OffsetDateTime>` as a [Unix timestamp] for the purposes of
@@ -57,21 +57,21 @@ pub mod option {
     pub fn serialize<S>(option: &Option<OffsetDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        option
-            .map(OffsetDateTime::unix_timestamp)
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Deserialize an `Option<OffsetDateTime>` from its Unix timestamp
     #[inline]
     pub fn deserialize<'a, D>(deserializer: D) -> Result<Option<OffsetDateTime>, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        Option::deserialize(deserializer)?
-            .map(OffsetDateTime::from_unix_timestamp)
-            .transpose()
-            .map_err(ComponentRange::into_de_error)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

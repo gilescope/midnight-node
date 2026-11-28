@@ -21,9 +21,9 @@ pub trait ToTrainCase: ToOwned {
 }
 
 impl ToTrainCase for str {
-    fn to_train_case(&self) -> Self::Owned {
-        AsTrainCase(self).to_string()
-    }
+    fn to_train_case(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 /// This wrapper performs a train case conversion in [`fmt::Display`].
@@ -39,9 +39,9 @@ impl ToTrainCase for str {
 pub struct AsTrainCase<T: AsRef<str>>(pub T);
 
 impl<T: AsRef<str>> fmt::Display for AsTrainCase<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        transform(self.0.as_ref(), capitalize, |f| write!(f, "-"), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

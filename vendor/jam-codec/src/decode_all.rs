@@ -27,15 +27,15 @@ pub trait DecodeAll: Sized {
 }
 
 impl<T: Decode> DecodeAll for T {
-	fn decode_all(input: &mut &[u8]) -> Result<Self, Error> {
-		let res = T::decode(input)?;
+	fn decode_all(input: &mut &[u8]) -> Result<Self, Error> { unreachable!() 
 
-		if input.is_empty() {
-			Ok(res)
-		} else {
-			Err(DECODE_ALL_ERR_MSG.into())
-		}
-	}
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

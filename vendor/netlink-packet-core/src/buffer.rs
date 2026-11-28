@@ -340,11 +340,11 @@ impl<T: AsRef<[u8]> + AsMut<[u8]> + ?Sized> NetlinkBuffer<&mut T> {
     /// field in the header is set to a value that exceeds the storage
     /// length (see [`new_checked()`](struct.NetlinkBuffer.html#method.
     /// new_checked))
-    pub fn payload_mut(&mut self) -> &mut [u8] {
-        let range = PAYLOAD.start..self.length() as usize;
-        let data = self.buffer.as_mut();
-        &mut data[range]
-    }
+    pub fn payload_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

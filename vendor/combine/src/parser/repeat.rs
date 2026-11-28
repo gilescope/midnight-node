@@ -93,27 +93,27 @@ where
     type Item = I::Item;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iterator.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.min, self.max)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 fn suggest_size_hint<I>(iterator: I, (min, max): (usize, Option<usize>)) -> SuggestSizeHint<I>
 where
     I: Iterator,
-{
-    SuggestSizeHint {
-        iterator,
-        // Invalid input may report an extreme size so we guard against that (while still
-        // optimizing by preallocating for the expected case of success)
-        min: cmp::min(min, 4096),
-        max,
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl<Input, P, F> Parser<Input> for CountMinMax<F, P>
@@ -135,33 +135,33 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let (count, elements, child_state) = state;
+    { unreachable!() 
 
-        let mut iter = self.parser.by_ref().partial_iter(mode, input, child_state);
-        let remaining_min = self.min.saturating_sub(*count);
-        let remaining_max = self.max - *count;
-        elements.extend(suggest_size_hint(
-            iter.by_ref().take(remaining_max).inspect(|_| *count += 1),
-            (remaining_min, Some(remaining_max)),
-        ));
-        if *count < self.min {
-            let err = StreamError::message_format(format_args!(
-                "expected {} more elements",
-                self.min - *count
-            ));
-            iter.fail(err)
-        } else {
-            iter.into_result_fast(elements).map(|x| {
-                *count = 0;
-                x
-            })
-        }
-    }
 
-    fn add_error(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.parser.add_error(error)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses `parser` from `min` to `max` times (including `min` and `max`).
@@ -188,15 +188,15 @@ where
     Input: Stream,
     P: Parser<Input>,
     F: Extend<P::Output> + Default,
-{
-    assert!(min <= max);
+{ unreachable!() 
 
-    CountMinMax {
-        parser,
-        min,
-        max,
-        _marker: PhantomData,
-    }
+
+
+
+
+
+
+
 }
 
 parser! {
@@ -267,22 +267,22 @@ where
     }
     /// Converts the iterator to a `ParseResult`, returning `Ok` if the parsing so far has be done
     /// without any errors which committed data.
-    pub fn into_result<O>(self, value: O) -> StdParseResult<O, Input> {
-        self.into_result_(value).into()
-    }
+    pub fn into_result<O>(self, value: O) -> StdParseResult<O, Input> { unreachable!() 
 
-    fn into_result_<O>(self, value: O) -> ParseResult<O, Input::Error> {
-        match self.state {
-            State::Ok | State::PeekErr(_) => {
-                if self.committed {
-                    CommitOk(value)
-                } else {
-                    PeekOk(value)
-                }
-            }
-            State::CommitErr(e) => CommitErr(e),
-        }
-    }
+}
+
+    fn into_result_<O>(self, value: O) -> ParseResult<O, Input::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn into_result_fast<O>(self, value: &mut O) -> ParseResult<O, Input::Error>
     where
@@ -308,31 +308,31 @@ where
             <Input as StreamOnce>::Range,
             <Input as StreamOnce>::Position,
         >>::StreamError,
-    ) -> ParseResult<T, Input::Error> {
-        match self.state {
-            State::Ok => {
-                let err = <Input as StreamOnce>::Error::from_error(self.input.position(), err);
-                if self.committed {
-                    CommitErr(err)
-                } else {
-                    PeekErr(err.into())
-                }
-            }
-            State::PeekErr(mut e) => {
-                let err = <Input as StreamOnce>::Error::from_error(self.input.position(), err);
-                e = e.merge(err);
-                if self.committed {
-                    CommitErr(e)
-                } else {
-                    PeekErr(e.into())
-                }
-            }
-            State::CommitErr(mut e) => {
-                e.add(err);
-                CommitErr(e)
-            }
-        }
-    }
+    ) -> ParseResult<T, Input::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, Input, P, S, M> Iterator for Iter<'a, Input, P, S, M>
@@ -541,18 +541,18 @@ where
 pub struct Sink;
 
 impl Default for Sink {
-    fn default() -> Self {
-        Sink
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<A> Extend<A> for Sink {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = A>,
-    {
-        for _ in iter {}
-    }
+    { unreachable!() 
+
+}
 }
 
 parser! {
@@ -638,15 +638,15 @@ where
     ) -> ParseResult<F, Input::Error>
     where
         M: ParseMode,
-    {
-        sep_by1(&mut self.parser, &mut self.separator)
-            .or(parser(|_| Ok((F::default(), Commit::Peek(())))))
-            .parse_mode(mode, input, state)
-    }
+    { unreachable!() 
 
-    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.separator.add_error(errors)
-    }
+
+
+}
+
+    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 
     forward_parser!(Input, add_error parser_count, parser);
 }
@@ -676,12 +676,12 @@ where
     F: Extend<P::Output> + Default,
     P: Parser<Input>,
     S: Parser<Input>,
-{
-    SepBy {
-        parser,
-        separator,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -821,15 +821,15 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        sep_end_by1(&mut self.parser, &mut self.separator)
-            .or(parser(|_| Ok((F::default(), Commit::Peek(())))))
-            .parse_mode(mode, input, state)
-    }
+    { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.parser.add_error(errors)
-    }
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses `parser` zero or more times separated and ended by `separator`, returning a collection
@@ -857,12 +857,12 @@ where
     F: Extend<P::Output> + Default,
     P: Parser<Input>,
     S: Parser<Input>,
-{
-    SepEndBy {
-        parser,
-        separator,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -896,43 +896,43 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut parsed_one, ref mut elements, ref mut child_state) = *state;
+    { unreachable!() 
 
-        let rest = match *parsed_one {
-            Some(rest) => rest,
-            None => {
-                let (first, rest) =
-                    ctry!(self
-                        .parser
-                        .parse_mode(mode, input, &mut child_state.B.state));
-                *parsed_one = Some(rest);
-                elements.extend(Some(first));
-                rest
-            }
-        };
 
-        rest.combine_commit(|_| {
-            let rest = (&mut self.separator).with(optional(&mut self.parser));
-            let mut iter = Iter::new(rest, mode, input, child_state);
 
-            // Parse elements until `self.parser` returns `None`
-            elements.extend(iter.by_ref().scan((), |_, x| x));
 
-            if iter.committed {
-                *parsed_one = Some(Commit::Commit(()));
-            }
 
-            iter.into_result_fast(elements).map(|x| {
-                *parsed_one = None;
-                x
-            })
-        })
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.parser.add_error(errors)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses `parser` one or more times separated and ended by `separator`, returning a collection
@@ -969,12 +969,12 @@ where
     F: Extend<P::Output> + Default,
     P: Parser<Input>,
     S: Parser<Input>,
-{
-    SepEndBy1 {
-        parser,
-        separator,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone)]
@@ -1002,45 +1002,45 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut l_state, ref mut child_state) = *state;
+    { unreachable!() 
 
-        let (mut l, mut committed) = match l_state.take() {
-            Some(x) => x,
-            None => {
-                let x = ctry!(self.0.parse_partial(input, &mut child_state.B.state));
-                mode.set_first();
-                x
-            }
-        };
 
-        loop {
-            let before = input.checkpoint();
-            match (&mut self.1, &mut self.0)
-                .parse_mode(mode, input, child_state)
-                .into()
-            {
-                Ok(((op, r), rest)) => {
-                    l = op(l, r);
-                    committed = committed.merge(rest);
-                    mode.set_first();
-                }
-                Err(Commit::Commit(err)) => {
-                    *l_state = Some((l, committed));
-                    return CommitErr(err.error);
-                }
-                Err(Commit::Peek(_)) => {
-                    ctry!(input.reset(before).committed());
-                    break;
-                }
-            }
-        }
-        Ok((l, committed)).into()
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses `p` 1 or more times separated by `op`. The value returned is the one produced by the
@@ -1063,8 +1063,8 @@ where
     P: Parser<Input>,
     Op: Parser<Input>,
     Op::Output: FnOnce(P::Output, P::Output) -> P::Output,
-{
-    Chainl1(parser, op)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -1079,40 +1079,40 @@ where
     type Output = P::Output;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<P::Output, Input::Error> {
-        // FIXME FastResult
-        let (mut l, mut committed) = ctry!(self.0.parse_lazy(input));
-        loop {
-            let before = input.checkpoint();
-            let op = match self.1.parse_lazy(input).into() {
-                Ok((x, rest)) => {
-                    committed = committed.merge(rest);
-                    x
-                }
-                Err(Commit::Commit(err)) => return CommitErr(err.error),
-                Err(Commit::Peek(_)) => {
-                    ctry!(input.reset(before).committed());
-                    break;
-                }
-            };
-            let before = input.checkpoint();
-            match self.parse_lazy(input).into() {
-                Ok((r, rest)) => {
-                    l = op(l, r);
-                    committed = committed.merge(rest);
-                }
-                Err(Commit::Commit(err)) => return CommitErr(err.error),
-                Err(Commit::Peek(_)) => {
-                    ctry!(input.reset(before).committed());
-                    break;
-                }
-            }
-        }
-        Ok((l, committed)).into()
-    }
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<P::Output, Input::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Parses `p` one or more times separated by `op`. The value returned is the one produced by the
@@ -1135,8 +1135,8 @@ where
     P: Parser<Input>,
     Op: Parser<Input>,
     Op::Output: FnOnce(P::Output, P::Output) -> P::Output,
-{
-    Chainr1(parser, op)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -1163,32 +1163,32 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut output, ref mut end_state) = *state;
+    { unreachable!() 
 
-        let mut committed = Commit::Peek(());
-        loop {
-            let before = input.checkpoint();
-            match self.end.parse_mode(mode, input, end_state).into() {
-                Ok((_, rest)) => {
-                    ctry!(input.reset(before).committed());
-                    return match committed.merge(rest) {
-                        Commit::Commit(()) => CommitOk(mem::take(output)),
-                        Commit::Peek(()) => PeekOk(mem::take(output)),
-                    };
-                }
-                Err(Commit::Peek(_)) => {
-                    ctry!(input.reset(before).committed());
-                    output.extend(Some(ctry!(uncons(input)).0));
-                    committed = Commit::Commit(());
-                }
-                Err(Commit::Commit(e)) => {
-                    ctry!(input.reset(before).committed());
-                    return CommitErr(e.error);
-                }
-            };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Takes input until `end` is encountered or `end` indicates that it has committed input before
@@ -1219,11 +1219,11 @@ where
     Input: Stream,
     F: Extend<<Input as StreamOnce>::Token> + Default,
     P: Parser<Input>,
-{
-    TakeUntil {
-        end,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 parser! {
@@ -1287,39 +1287,39 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let (output, is_parse, parse_state, end_state) = state;
+    { unreachable!() 
 
-        let mut committed = Commit::Peek(());
-        loop {
-            if *is_parse {
-                let (token, c) = ctry!(self.parser.parse_mode(mode, input, parse_state));
-                output.extend(Some(token));
-                committed = committed.merge(c);
-                *is_parse = false;
-            } else {
-                let before = input.checkpoint();
-                match self.end.parse_mode(mode, input, end_state).into() {
-                    Ok((_, rest)) => {
-                        ctry!(input.reset(before).committed());
-                        return match committed.merge(rest) {
-                            Commit::Commit(()) => CommitOk(mem::take(output)),
-                            Commit::Peek(()) => PeekOk(mem::take(output)),
-                        };
-                    }
-                    Err(Commit::Peek(_)) => {
-                        ctry!(input.reset(before).committed());
-                        mode.set_first();
-                        *is_parse = true;
-                    }
-                    Err(Commit::Commit(e)) => {
-                        ctry!(input.reset(before).committed());
-                        return CommitErr(e.error);
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub fn repeat_until<F, Input, P, E>(parser: P, end: E) -> RepeatUntil<F, P, E>
@@ -1328,12 +1328,12 @@ where
     F: Extend<P::Output> + Default,
     P: Parser<Input>,
     E: Parser<Input>,
-{
-    RepeatUntil {
-        parser,
-        end,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 parser! {
@@ -1391,58 +1391,58 @@ where
     type Output = ();
     type PartialState = EscapedState<P::PartialState, Q::PartialState>;
 
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Self::Output, Input::Error> {
-        let mut committed = Commit::Peek(());
-        loop {
-            match self.parser.parse_lazy(input) {
-                PeekOk(_) => {}
-                CommitOk(_) => {
-                    committed = Commit::Commit(());
-                }
-                PeekErr(_) => {
-                    let checkpoint = input.checkpoint();
-                    match uncons(input) {
-                        CommitOk(ref c) | PeekOk(ref c) if *c == self.escape => {
-                            match self.escape_parser.parse_committed_mode(
-                                FirstMode,
-                                input,
-                                &mut Default::default(),
-                            ) {
-                                PeekOk(_) => {}
-                                CommitOk(_) => {
-                                    committed = Commit::Commit(());
-                                }
-                                CommitErr(err) => return CommitErr(err),
-                                PeekErr(err) => {
-                                    return CommitErr(err.error);
-                                }
-                            }
-                        }
-                        CommitErr(err) => {
-                            return CommitErr(err);
-                        }
-                        _ => {
-                            ctry!(input.reset(checkpoint).committed());
-                            return if committed.is_peek() {
-                                PeekOk(())
-                            } else {
-                                CommitOk(())
-                            };
-                        }
-                    }
-                }
-                CommitErr(err) => return CommitErr(err),
-            }
-        }
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<Self::Output, Input::Error> { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        use crate::error;
 
-        self.parser.add_error(errors);
 
-        errors.error.add_expected(error::Token(self.escape.clone()));
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parses an escaped string by first applying `parser` which accept the normal characters which do
@@ -1479,12 +1479,12 @@ where
     P: Parser<Input>,
     <Input as StreamOnce>::Token: PartialEq,
     Q: Parser<Input>,
-{
-    Escaped {
-        parser,
-        escape,
-        escape_parser,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 pub struct Iterate<F, I, P> {
@@ -1518,80 +1518,80 @@ where
     ) -> ParseResult<Self::Output, I::Error>
     where
         M: ParseMode,
-    {
-        let (opt_iter, committed, buf, next) = state;
-        let (iter, next_item) = match opt_iter {
-            Some(iter) if !mode.is_first() => iter,
-            _ => {
-                *opt_iter = Some((self.iterable.clone().into_iter(), None));
-                opt_iter.as_mut().unwrap()
-            }
-        };
+    { unreachable!() 
 
-        let mut consume = |item: J::Item| {
-            let mut parser = (self.parser)(&item, input);
-            let before = input.checkpoint();
-            match parser.parse_mode(mode, input, next) {
-                PeekOk(v) => {
-                    mode.set_first();
-                    Ok(v)
-                }
-                CommitOk(v) => {
-                    mode.set_first();
-                    *committed = true;
-                    Ok(v)
-                }
-                PeekErr(err) => {
-                    if let Err(err) = input.reset(before) {
-                        return Err((item, CommitErr(err)));
-                    }
-                    Err((
-                        item,
-                        if *committed {
-                            CommitErr(err.error)
-                        } else {
-                            PeekErr(err)
-                        },
-                    ))
-                }
-                CommitErr(err) => Err((item, CommitErr(err))),
-            }
-        };
 
-        let result = (|| {
-            if let Some(item) = next_item.take() {
-                buf.extend(Some(consume(item)?));
-            }
-            let mut result = Ok(());
-            let size_hint = iter.size_hint();
-            buf.extend(suggest_size_hint(
-                iter.scan((), |_, item| match consume(item) {
-                    Ok(item) => Some(item),
-                    Err(err) => {
-                        result = Err(err);
-                        None
-                    }
-                }),
-                size_hint,
-            ));
-            result
-        })();
 
-        if let Err((item, err)) = result {
-            *next_item = Some(item);
-            return err;
-        }
 
-        opt_iter.take();
 
-        let value = mem::take(buf);
-        if *committed {
-            *committed = false;
-            CommitOk(value)
-        } else {
-            PeekOk(value)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 ///
@@ -1611,10 +1611,10 @@ where
     I: Stream,
     J: IntoIterator + Clone,
     F: Extend<Q::Output> + Default,
-{
-    Iterate {
-        parser,
-        iterable,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }

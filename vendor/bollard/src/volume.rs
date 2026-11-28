@@ -44,18 +44,18 @@ impl Docker {
     pub async fn list_volumes(
         &self,
         options: Option<impl Into<crate::query_parameters::ListVolumesOptions>>,
-    ) -> Result<VolumeListResponse, Error> {
-        let url = "/volumes";
+    ) -> Result<VolumeListResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -92,18 +92,18 @@ impl Docker {
     pub async fn create_volume(
         &self,
         config: impl Into<VolumeCreateRequest>,
-    ) -> Result<Volume, Error> {
-        let url = "/volumes/create";
+    ) -> Result<Volume, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config.into())),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -126,18 +126,18 @@ impl Docker {
     ///
     /// docker.inspect_volume("my_volume_name");
     /// ```
-    pub async fn inspect_volume(&self, volume_name: &str) -> Result<Volume, Error> {
-        let url = format!("/volumes/{volume_name}");
+    pub async fn inspect_volume(&self, volume_name: &str) -> Result<Volume, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -171,18 +171,18 @@ impl Docker {
         &self,
         volume_name: &str,
         options: Option<impl Into<crate::query_parameters::RemoveVolumeOptions>>,
-    ) -> Result<(), Error> {
-        let url = format!("/volumes/{volume_name}");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -218,16 +218,16 @@ impl Docker {
     pub async fn prune_volumes(
         &self,
         options: Option<impl Into<crate::query_parameters::PruneVolumesOptions>>,
-    ) -> Result<VolumePruneResponse, Error> {
-        let url = "/volumes/prune";
+    ) -> Result<VolumePruneResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options.map(Into::into),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

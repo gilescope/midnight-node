@@ -27,24 +27,24 @@ where
     A: 'q + IntoArguments<'q, DB>,
 {
     #[inline]
-    fn sql(&self) -> &'q str {
-        self.inner.sql()
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
+
+}
 
     #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> {
-        self.inner.statement()
-    }
+    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
+
+}
 
     #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        self.inner.take_arguments()
-    }
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
 
     #[inline]
-    fn persistent(&self) -> bool {
-        self.inner.persistent()
-    }
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'q, DB: Database, O> QueryAs<'q, DB, O, <DB as Database>::Arguments<'q>> {
@@ -71,10 +71,10 @@ where
     /// If `false`, the prepared statement will be closed after execution.
     ///
     /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self {
-        self.inner = self.inner.persistent(value);
-        self
-    }
+    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 }
 
 // FIXME: This is very close, nearly 1:1 with `Map`
@@ -362,8 +362,8 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     O: for<'r> FromRow<'r, DB::Row>,
-{
-    query_as_with_result(sql, Ok(arguments))
+{ unreachable!() 
+
 }
 
 /// Same as [`query_as_with`] but takes arguments as a Result
@@ -376,11 +376,11 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     O: for<'r> FromRow<'r, DB::Row>,
-{
-    QueryAs {
-        inner: query_with_result(sql, arguments),
-        output: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 // Make a SQL query from a statement, that is mapped to a concrete type.
@@ -390,11 +390,11 @@ pub fn query_statement_as<'q, DB, O>(
 where
     DB: Database,
     O: for<'r> FromRow<'r, DB::Row>,
-{
-    QueryAs {
-        inner: query_statement(statement),
-        output: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 // Make a SQL query from a statement, with the given arguments, that is mapped to a concrete type.
@@ -406,9 +406,9 @@ where
     DB: Database,
     A: IntoArguments<'q, DB>,
     O: for<'r> FromRow<'r, DB::Row>,
-{
-    QueryAs {
-        inner: query_statement_with(statement, arguments),
-        output: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }

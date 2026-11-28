@@ -91,24 +91,24 @@ pub struct PoolOptions<DB: Database> {
 //
 // See: https://github.com/launchbadge/sqlx/issues/2548
 impl<DB: Database> Clone for PoolOptions<DB> {
-    fn clone(&self) -> Self {
-        PoolOptions {
-            test_before_acquire: self.test_before_acquire,
-            after_connect: self.after_connect.clone(),
-            before_acquire: self.before_acquire.clone(),
-            after_release: self.after_release.clone(),
-            max_connections: self.max_connections,
-            acquire_time_level: self.acquire_time_level,
-            acquire_slow_threshold: self.acquire_slow_threshold,
-            acquire_slow_level: self.acquire_slow_level,
-            acquire_timeout: self.acquire_timeout,
-            min_connections: self.min_connections,
-            max_lifetime: self.max_lifetime,
-            idle_timeout: self.idle_timeout,
-            fair: self.fair,
-            parent_pool: self.parent_pool.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Metadata for the connection being processed by a [`PoolOptions`] callback.
@@ -128,9 +128,9 @@ pub struct PoolConnectionMetadata {
 }
 
 impl<DB: Database> Default for PoolOptions<DB> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<DB: Database> PoolOptions<DB> {
@@ -176,9 +176,9 @@ impl<DB: Database> PoolOptions<DB> {
     }
 
     /// Get the maximum number of connections that this pool should maintain
-    pub fn get_max_connections(&self) -> u32 {
-        self.max_connections
-    }
+    pub fn get_max_connections(&self) -> u32 { unreachable!() 
+
+}
 
     /// Set the minimum number of connections to maintain at all times.
     ///
@@ -202,48 +202,48 @@ impl<DB: Database> PoolOptions<DB> {
     /// [`max_lifetime`]: Self::max_lifetime
     /// [`idle_timeout`]: Self::idle_timeout
     /// [`max_connections`]: Self::max_connections
-    pub fn min_connections(mut self, min: u32) -> Self {
-        self.min_connections = min;
-        self
-    }
+    pub fn min_connections(mut self, min: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Get the minimum number of connections to maintain at all times.
-    pub fn get_min_connections(&self) -> u32 {
-        self.min_connections
-    }
+    pub fn get_min_connections(&self) -> u32 { unreachable!() 
+
+}
 
     /// Enable logging of time taken to acquire a connection from the connection pool via
     /// [`Pool::acquire()`].
     ///
     /// If slow acquire logging is also enabled, this level is used for acquires that are not
     /// considered slow.
-    pub fn acquire_time_level(mut self, level: LevelFilter) -> Self {
-        self.acquire_time_level = level;
-        self
-    }
+    pub fn acquire_time_level(mut self, level: LevelFilter) -> Self { unreachable!() 
+
+
+}
 
     /// Log excessive time taken to acquire a connection at a different log level than time taken
     /// for faster connection acquires via [`Pool::acquire()`].
-    pub fn acquire_slow_level(mut self, level: LevelFilter) -> Self {
-        self.acquire_slow_level = level;
-        self
-    }
+    pub fn acquire_slow_level(mut self, level: LevelFilter) -> Self { unreachable!() 
+
+
+}
 
     /// Set a threshold for reporting excessive time taken to acquire a connection from
     /// the connection pool via [`Pool::acquire()`]. When the threshold is exceeded, a warning is logged.
     ///
     /// Defaults to a value that should not typically be exceeded by the pool enlarging
     /// itself with an additional new connection.
-    pub fn acquire_slow_threshold(mut self, threshold: Duration) -> Self {
-        self.acquire_slow_threshold = threshold;
-        self
-    }
+    pub fn acquire_slow_threshold(mut self, threshold: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Get the threshold for reporting excessive time taken to acquire a connection via
     /// [`Pool::acquire()`].
-    pub fn get_acquire_slow_threshold(&self) -> Duration {
-        self.acquire_slow_threshold
-    }
+    pub fn get_acquire_slow_threshold(&self) -> Duration { unreachable!() 
+
+}
 
     /// Set the maximum amount of time to spend waiting for a connection in [`Pool::acquire()`].
     ///
@@ -264,9 +264,9 @@ impl<DB: Database> PoolOptions<DB> {
     }
 
     /// Get the maximum amount of time to spend waiting for a connection in [`Pool::acquire()`].
-    pub fn get_acquire_timeout(&self) -> Duration {
-        self.acquire_timeout
-    }
+    pub fn get_acquire_timeout(&self) -> Duration { unreachable!() 
+
+}
 
     /// Set the maximum lifetime of individual connections.
     ///
@@ -282,44 +282,44 @@ impl<DB: Database> PoolOptions<DB> {
     /// session.
     ///
     /// [`idle_timeout`]: Self::idle_timeout
-    pub fn max_lifetime(mut self, lifetime: impl Into<Option<Duration>>) -> Self {
-        self.max_lifetime = lifetime.into();
-        self
-    }
+    pub fn max_lifetime(mut self, lifetime: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Get the maximum lifetime of individual connections.
-    pub fn get_max_lifetime(&self) -> Option<Duration> {
-        self.max_lifetime
-    }
+    pub fn get_max_lifetime(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Set a maximum idle duration for individual connections.
     ///
     /// Any connection that remains in the idle queue longer than this will be closed.
     ///
     /// For usage-based database server billing, this can be a cost saver.
-    pub fn idle_timeout(mut self, timeout: impl Into<Option<Duration>>) -> Self {
-        self.idle_timeout = timeout.into();
-        self
-    }
+    pub fn idle_timeout(mut self, timeout: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Get the maximum idle duration for individual connections.
-    pub fn get_idle_timeout(&self) -> Option<Duration> {
-        self.idle_timeout
-    }
+    pub fn get_idle_timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// If true, the health of a connection will be verified by a call to [`Connection::ping`]
     /// before returning the connection.
     ///
     /// Defaults to `true`.
-    pub fn test_before_acquire(mut self, test: bool) -> Self {
-        self.test_before_acquire = test;
-        self
-    }
+    pub fn test_before_acquire(mut self, test: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Get whether `test_before_acquire` is currently set.
-    pub fn get_test_before_acquire(&self) -> bool {
-        self.test_before_acquire
-    }
+    pub fn get_test_before_acquire(&self) -> bool { unreachable!() 
+
+}
 
     /// If set to `true`, calls to `acquire()` are fair and connections  are issued
     /// in first-come-first-serve order. If `false`, "drive-by" tasks may steal idle connections
@@ -334,10 +334,10 @@ impl<DB: Database> PoolOptions<DB> {
     /// Currently only exposed for benchmarking; `fair = true` seems to be the superior option
     /// in most cases.
     #[doc(hidden)]
-    pub fn __fair(mut self, fair: bool) -> Self {
-        self.fair = fair;
-        self
-    }
+    pub fn __fair(mut self, fair: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Perform an asynchronous action after connecting to the database.
     ///
@@ -385,10 +385,10 @@ impl<DB: Database> PoolOptions<DB> {
             + 'static
             + Send
             + Sync,
-    {
-        self.after_connect = Some(Arc::new(callback));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Perform an asynchronous action on a previously idle connection before giving it out.
     ///
@@ -438,10 +438,10 @@ impl<DB: Database> PoolOptions<DB> {
             + 'static
             + Send
             + Sync,
-    {
-        self.before_acquire = Some(Arc::new(callback));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Perform an asynchronous action on a connection before it is returned to the pool.
     ///
@@ -495,10 +495,10 @@ impl<DB: Database> PoolOptions<DB> {
             + 'static
             + Send
             + Sync,
-    {
-        self.after_release = Some(Arc::new(callback));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the parent `Pool` from which the new pool will inherit its semaphore.
     ///
@@ -508,10 +508,10 @@ impl<DB: Database> PoolOptions<DB> {
     /// If `self.max_connections` is greater than the setting the given pool was created with,
     /// or `self.fair` differs from the setting the given pool was created with.
     #[doc(hidden)]
-    pub fn parent(mut self, pool: Pool<DB>) -> Self {
-        self.parent_pool = Some(pool);
-        self
-    }
+    pub fn parent(mut self, pool: Pool<DB>) -> Self { unreachable!() 
+
+
+}
 
     /// Create a new pool from this `PoolOptions` and immediately open at least one connection.
     ///
@@ -568,18 +568,18 @@ impl<DB: Database> PoolOptions<DB> {
     /// * MySQL: [`MySqlConnectOptions`][crate::mysql::MySqlConnectOptions]
     /// * SQLite: [`SqliteConnectOptions`][crate::sqlite::SqliteConnectOptions]
     /// * MSSQL: [`MssqlConnectOptions`][crate::mssql::MssqlConnectOptions]
-    pub fn connect_lazy(self, url: &str) -> Result<Pool<DB>, Error> {
-        Ok(self.connect_lazy_with(url.parse()?))
-    }
+    pub fn connect_lazy(self, url: &str) -> Result<Pool<DB>, Error> { unreachable!() 
+
+}
 
     /// Create a new pool from this `PoolOptions`, but don't open any connections right now.
     ///
     /// If [`min_connections`][Self::min_connections] is set, a background task will be spawned to
     /// optimistically establish that many connections for the pool.
-    pub fn connect_lazy_with(self, options: <DB::Connection as Connection>::Options) -> Pool<DB> {
-        // `min_connections` is guaranteed by the idle reaper now.
-        Pool(PoolInner::new_arc(self, options))
-    }
+    pub fn connect_lazy_with(self, options: <DB::Connection as Connection>::Options) -> Pool<DB> { unreachable!() 
+
+
+}
 }
 
 impl<DB: Database> Debug for PoolOptions<DB> {

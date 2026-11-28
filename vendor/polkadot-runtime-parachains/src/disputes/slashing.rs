@@ -131,25 +131,25 @@ where
 
 	type Slot = DisputesTimeSlot;
 
-	fn offenders(&self) -> Vec<Offender> {
-		self.offenders.clone()
-	}
+	fn offenders(&self) -> Vec<Offender> { unreachable!() 
 
-	fn session_index(&self) -> SessionIndex {
-		self.time_slot.session_index
-	}
+}
 
-	fn validator_set_count(&self) -> ValidatorSetCount {
-		self.validator_set_count
-	}
+	fn session_index(&self) -> SessionIndex { unreachable!() 
 
-	fn slot(&self) -> Self::Slot {
-		self.time_slot.clone()
-	}
+}
 
-	fn slash_fraction(&self, _offenders: u32) -> Perbill {
-		self.slash_fraction
-	}
+	fn validator_set_count(&self) -> ValidatorSetCount { unreachable!() 
+
+}
+
+	fn slot(&self) -> Self::Slot { unreachable!() 
+
+}
+
+	fn slash_fraction(&self, _offenders: u32) -> Perbill { unreachable!() 
+
+}
 }
 
 impl<KeyOwnerIdentification> SlashingOffence<KeyOwnerIdentification> {
@@ -159,15 +159,15 @@ impl<KeyOwnerIdentification> SlashingOffence<KeyOwnerIdentification> {
 		validator_set_count: ValidatorSetCount,
 		offenders: Vec<KeyOwnerIdentification>,
 		kind: DisputeOffenceKind,
-	) -> Self {
-		let time_slot = DisputesTimeSlot::new(session_index, candidate_hash);
-		let slash_fraction = match kind {
-			DisputeOffenceKind::ForInvalidBacked => SLASH_FOR_INVALID_BACKED,
-			DisputeOffenceKind::ForInvalidApproved => SLASH_FOR_INVALID_APPROVED,
-			DisputeOffenceKind::AgainstValid => SLASH_AGAINST_VALID,
-		};
-		Self { time_slot, validator_set_count, offenders, slash_fraction, kind }
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// This type implements `SlashingHandler`.
@@ -176,9 +176,9 @@ pub struct SlashValidatorsForDisputes<C> {
 }
 
 impl<C> Default for SlashValidatorsForDisputes<C> {
-	fn default() -> Self {
-		Self { _phantom: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> SlashValidatorsForDisputes<Pallet<T>>
@@ -190,79 +190,79 @@ where
 	fn maybe_identify_validators(
 		session_index: SessionIndex,
 		validators: impl IntoIterator<Item = ValidatorIndex>,
-	) -> Option<Vec<IdentificationTuple<T>>> {
-		// We use `ValidatorSet::session_index` and not
-		// `shared::CurrentSessionIndex::<T>::get()` because at the first block of a new era,
-		// the `IdentificationOf` of a validator in the previous session might be
-		// missing, while `shared` pallet would return the same session index as being
-		// updated at the end of the block.
-		let current_session = T::ValidatorSet::session_index();
-		if session_index == current_session {
-			let account_keys = crate::session_info::AccountKeys::<T>::get(session_index);
-			let account_ids = account_keys.defensive_unwrap_or_default();
+	) -> Option<Vec<IdentificationTuple<T>>> { unreachable!() 
 
-			let fully_identified = validators
-				.into_iter()
-				.flat_map(|i| account_ids.get(i.0 as usize).cloned())
-				.filter_map(|id| {
-					<T::ValidatorSet as ValidatorSetWithIdentification<T::AccountId>>::IdentificationOf::convert(
-						id.clone()
-					).map(|full_id| (id, full_id))
-				})
-				.collect::<Vec<IdentificationTuple<T>>>();
-			return Some(fully_identified);
-		}
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn do_punish(
 		session_index: SessionIndex,
 		candidate_hash: CandidateHash,
 		kind: DisputeOffenceKind,
 		losers: impl IntoIterator<Item = ValidatorIndex>,
-	) {
-		let losers: BTreeSet<_> = losers.into_iter().collect();
-		if losers.is_empty() {
-			return;
-		}
-		let session_info = crate::session_info::Sessions::<T>::get(session_index);
-		let session_info = match session_info.defensive_proof(DEFENSIVE_PROOF) {
-			Some(info) => info,
-			None => return,
-		};
+	) { unreachable!() 
 
-		let maybe_offenders =
-			Self::maybe_identify_validators(session_index, losers.iter().cloned());
-		if let Some(offenders) = maybe_offenders {
-			let validator_set_count = session_info.discovery_keys.len() as ValidatorSetCount;
-			let offence = SlashingOffence::new(
-				session_index,
-				candidate_hash,
-				validator_set_count,
-				offenders,
-				kind,
-			);
-			// This is the first time we report an offence for this dispute,
-			// so it is not a duplicate.
-			let _ = T::HandleReports::report_offence(offence);
-			return;
-		}
 
-		let keys = losers
-			.into_iter()
-			.filter_map(|i| session_info.validators.get(i).cloned().map(|id| (i, id)))
-			.collect();
-		let unapplied = PendingSlashes { keys, kind };
 
-		let append = |old: &mut Option<PendingSlashes>| {
-			let old = old
-				.get_or_insert(PendingSlashes { keys: Default::default(), kind: unapplied.kind });
-			debug_assert_eq!(old.kind, unapplied.kind);
 
-			old.keys.extend(unapplied.keys)
-		};
-		<UnappliedSlashes<T>>::mutate(session_index, candidate_hash, append);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> disputes::SlashingHandler<BlockNumberFor<T>> for SlashValidatorsForDisputes<Pallet<T>>
@@ -274,56 +274,56 @@ where
 		candidate_hash: CandidateHash,
 		losers: impl IntoIterator<Item = ValidatorIndex>,
 		backers: impl IntoIterator<Item = ValidatorIndex>,
-	) {
-		let losers: Vec<_> = losers.into_iter().collect();
-		let backers: BTreeSet<_> = backers.into_iter().collect();
+	) { unreachable!() 
 
-		if losers.is_empty() || backers.is_empty() {
-			return;
-		}
 
-		let (loosing_backers, loosing_approvers): (Vec<_>, Vec<_>) =
-			losers.into_iter().partition(|v| backers.contains(v));
 
-		if !loosing_backers.is_empty() {
-			Self::do_punish(
-				session_index,
-				candidate_hash,
-				DisputeOffenceKind::ForInvalidBacked,
-				loosing_backers,
-			);
-		}
-		if !loosing_approvers.is_empty() {
-			Self::do_punish(
-				session_index,
-				candidate_hash,
-				DisputeOffenceKind::ForInvalidApproved,
-				loosing_approvers,
-			);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn punish_against_valid(
 		session_index: SessionIndex,
 		candidate_hash: CandidateHash,
 		losers: impl IntoIterator<Item = ValidatorIndex>,
 		_backers: impl IntoIterator<Item = ValidatorIndex>,
-	) {
-		let kind = DisputeOffenceKind::AgainstValid;
-		Self::do_punish(session_index, candidate_hash, kind, losers);
-	}
+	) { unreachable!() 
 
-	fn initializer_initialize(now: BlockNumberFor<T>) -> Weight {
-		Pallet::<T>::initializer_initialize(now)
-	}
 
-	fn initializer_finalize() {
-		Pallet::<T>::initializer_finalize()
-	}
+}
 
-	fn initializer_on_new_session(session_index: SessionIndex) {
-		Pallet::<T>::initializer_on_new_session(session_index)
-	}
+	fn initializer_initialize(now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
+
+	fn initializer_finalize() { unreachable!() 
+
+}
+
+	fn initializer_on_new_session(session_index: SessionIndex) { unreachable!() 
+
+}
 }
 
 /// A trait that defines methods to report an offence (after the slashing report
@@ -360,23 +360,23 @@ impl<T: Config> HandleReports<T> for () {
 
 	fn report_offence(
 		_offence: SlashingOffence<T::KeyOwnerIdentification>,
-	) -> Result<(), OffenceError> {
-		Ok(())
-	}
+	) -> Result<(), OffenceError> { unreachable!() 
+
+}
 
 	fn is_known_offence(
 		_offenders: &[T::KeyOwnerIdentification],
 		_time_slot: &DisputesTimeSlot,
-	) -> bool {
-		true
-	}
+	) -> bool { unreachable!() 
+
+}
 
 	fn submit_unsigned_slashing_report(
 		_dispute_proof: DisputeProof,
 		_key_owner_proof: T::KeyOwnerProof,
-	) -> Result<(), sp_runtime::TryRuntimeError> {
-		Ok(())
-	}
+	) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
 }
 
 pub trait WeightInfo {
@@ -385,9 +385,9 @@ pub trait WeightInfo {
 
 pub struct TestWeightInfo;
 impl WeightInfo for TestWeightInfo {
-	fn report_dispute_lost_unsigned(_validator_count: ValidatorSetCount) -> Weight {
-		Weight::zero()
-	}
+	fn report_dispute_lost_unsigned(_validator_count: ValidatorSetCount) -> Weight { unreachable!() 
+
+}
 }
 
 pub use pallet::*;
@@ -555,39 +555,39 @@ pub mod pallet {
 
 impl<T: Config> Pallet<T> {
 	/// Called by the initializer to initialize the disputes slashing module.
-	fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Called by the initializer to finalize the disputes slashing pallet.
 	fn initializer_finalize() {}
 
 	/// Called by the initializer to note a new session in the disputes slashing
 	/// pallet.
-	fn initializer_on_new_session(session_index: SessionIndex) {
-		// This should be small, as disputes are limited by spam slots, so no limit is
-		// fine.
-		const REMOVE_LIMIT: u32 = u32::MAX;
+	fn initializer_on_new_session(session_index: SessionIndex) { unreachable!() 
 
-		let config = crate::configuration::ActiveConfig::<T>::get();
-		if session_index <= config.dispute_period + 1 {
-			return;
-		}
 
-		let old_session = session_index - config.dispute_period - 1;
-		let _ = <UnappliedSlashes<T>>::clear_prefix(old_session, REMOVE_LIMIT, None);
-	}
 
-	pub(crate) fn unapplied_slashes() -> Vec<(SessionIndex, CandidateHash, PendingSlashes)> {
-		<UnappliedSlashes<T>>::iter().collect()
-	}
+
+
+
+
+
+
+
+
+}
+
+	pub(crate) fn unapplied_slashes() -> Vec<(SessionIndex, CandidateHash, PendingSlashes)> { unreachable!() 
+
+}
 
 	pub(crate) fn submit_unsigned_slashing_report(
 		dispute_proof: DisputeProof,
 		key_ownership_proof: <T as Config>::KeyOwnerProof,
-	) -> Option<()> {
-		T::HandleReports::submit_unsigned_slashing_report(dispute_proof, key_ownership_proof).ok()
-	}
+	) -> Option<()> { unreachable!() 
+
+}
 }
 
 /// Methods for the `ValidateUnsigned` implementation:
@@ -596,81 +596,81 @@ impl<T: Config> Pallet<T> {
 /// extrinsics generated on this node) or that already in a block. This
 /// guarantees that only block authors can include unsigned slashing reports.
 impl<T: Config> Pallet<T> {
-	pub fn validate_unsigned(source: TransactionSource, call: &Call<T>) -> TransactionValidity {
-		if let Call::report_dispute_lost_unsigned { dispute_proof, key_owner_proof } = call {
-			// discard slashing report not coming from the local node
-			match source {
-				TransactionSource::Local | TransactionSource::InBlock => { /* allowed */ },
-				_ => {
-					log::warn!(
-						target: LOG_TARGET,
-						"rejecting unsigned transaction because it is not local/in-block."
-					);
+	pub fn validate_unsigned(source: TransactionSource, call: &Call<T>) -> TransactionValidity { unreachable!() 
 
-					return InvalidTransaction::Call.into();
-				},
-			}
 
-			// check report staleness
-			is_known_offence::<T>(dispute_proof, key_owner_proof)?;
 
-			let longevity = <T::HandleReports as HandleReports<T>>::ReportLongevity::get();
 
-			let tag_prefix = match dispute_proof.kind {
-				DisputeOffenceKind::ForInvalidBacked => "DisputeForInvalidBacked",
-				DisputeOffenceKind::ForInvalidApproved => "DisputeForInvalidApproved",
-				DisputeOffenceKind::AgainstValid => "DisputeAgainstValid",
-			};
 
-			ValidTransaction::with_tag_prefix(tag_prefix)
-				// We assign the maximum priority for any report.
-				.priority(TransactionPriority::max_value())
-				// Only one report for the same offender at the same slot.
-				.and_provides((dispute_proof.time_slot.clone(), dispute_proof.validator_id.clone()))
-				.longevity(longevity)
-				// We don't propagate this. This can never be included on a remote node.
-				.propagate(false)
-				.build()
-		} else {
-			InvalidTransaction::Call.into()
-		}
-	}
 
-	pub fn pre_dispatch(call: &Call<T>) -> Result<(), TransactionValidityError> {
-		if let Call::report_dispute_lost_unsigned { dispute_proof, key_owner_proof } = call {
-			is_known_offence::<T>(dispute_proof, key_owner_proof)
-		} else {
-			Err(InvalidTransaction::Call.into())
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	pub fn pre_dispatch(call: &Call<T>) -> Result<(), TransactionValidityError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 fn is_known_offence<T: Config>(
 	dispute_proof: &DisputeProof,
 	key_owner_proof: &T::KeyOwnerProof,
-) -> Result<(), TransactionValidityError> {
-	// The membership proof must be for the same session as the dispute.
-	if key_owner_proof.session() != dispute_proof.time_slot.session_index {
-		return Err(InvalidTransaction::BadProof.into());
-	}
+) -> Result<(), TransactionValidityError> { unreachable!() 
 
-	let key = (polkadot_primitives::PARACHAIN_KEY_TYPE_ID, dispute_proof.validator_id.clone());
 
-	let offender = T::KeyOwnerProofSystem::check_proof(key, key_owner_proof.clone())
-		.ok_or(InvalidTransaction::BadProof)?;
 
-	// check if the offence has already been reported,
-	// and if so then we can discard the report.
-	let is_known_offence = <T::HandleReports as HandleReports<T>>::is_known_offence(
-		&[offender],
-		&dispute_proof.time_slot,
-	);
 
-	if is_known_offence {
-		Err(InvalidTransaction::Stale.into())
-	} else {
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Actual `HandleReports` implementation.
@@ -682,9 +682,9 @@ pub struct SlashingReportHandler<I, R, L> {
 }
 
 impl<I, R, L> Default for SlashingReportHandler<I, R, L> {
-	fn default() -> Self {
-		Self { _phantom: Default::default() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, R, L> HandleReports<T> for SlashingReportHandler<T::KeyOwnerIdentification, R, L>
@@ -701,59 +701,59 @@ where
 
 	fn report_offence(
 		offence: SlashingOffence<T::KeyOwnerIdentification>,
-	) -> Result<(), OffenceError> {
-		let reporters = Vec::new();
-		R::report_offence(reporters, offence)
-	}
+	) -> Result<(), OffenceError> { unreachable!() 
+
+
+}
 
 	fn is_known_offence(
 		offenders: &[T::KeyOwnerIdentification],
 		time_slot: &DisputesTimeSlot,
-	) -> bool {
-		<R as ReportOffence<
-			T::AccountId,
-			T::KeyOwnerIdentification,
-			SlashingOffence<T::KeyOwnerIdentification>,
-		>>::is_known_offence(offenders, time_slot)
-	}
+	) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	fn submit_unsigned_slashing_report(
 		dispute_proof: DisputeProof,
 		key_owner_proof: <T as Config>::KeyOwnerProof,
-	) -> Result<(), sp_runtime::TryRuntimeError> {
-		use frame_system::offchain::{CreateBare, SubmitTransaction};
+	) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-		let session_index = dispute_proof.time_slot.session_index;
-		let validator_index = dispute_proof.validator_index.0;
-		let kind = dispute_proof.kind;
 
-		let call = Call::report_dispute_lost_unsigned {
-			dispute_proof: Box::new(dispute_proof),
-			key_owner_proof,
-		};
 
-		let xt = <T as CreateBare<Call<T>>>::create_bare(call.into());
-		match SubmitTransaction::<T, Call<T>>::submit_transaction(xt) {
-			Ok(()) => {
-				log::info!(
-					target: LOG_TARGET,
-					"Submitted dispute slashing report, session({}), index({}), kind({:?})",
-					session_index,
-					validator_index,
-					kind,
-				);
-				Ok(())
-			},
-			Err(()) => {
-				log::error!(
-					target: LOG_TARGET,
-					"Error submitting dispute slashing report, session({}), index({}), kind({:?})",
-					session_index,
-					validator_index,
-					kind,
-				);
-				Err(sp_runtime::DispatchError::Other(""))
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

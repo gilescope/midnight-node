@@ -84,29 +84,29 @@ pub struct DataLocale {
 }
 
 impl PartialEq for DataLocale {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_tuple() == other.as_tuple()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for DataLocale {}
 
 impl Hash for DataLocale {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        self.as_tuple().hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Default for DataLocale {
-    fn default() -> Self {
-        Self {
-            language: Language::UNKNOWN,
-            script: None,
-            region: None,
-            variant: None,
-            subdivision: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl DataLocale {
@@ -123,48 +123,48 @@ impl DataLocale {
 }
 
 impl Default for &DataLocale {
-    fn default() -> Self {
-        static DEFAULT: DataLocale = DataLocale::default();
-        &DEFAULT
-    }
+    fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 impl fmt::Debug for DataLocale {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "DataLocale{{{self}}}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl_writeable_for_each_subtag_str_no_test!(DataLocale, selff, selff.script.is_none() && selff.region.is_none() && selff.variant.is_none() && selff.subdivision.is_none() => Some(selff.language.as_str()));
 
 impl From<LanguageIdentifier> for DataLocale {
-    fn from(langid: LanguageIdentifier) -> Self {
-        Self::from(&langid)
-    }
+    fn from(langid: LanguageIdentifier) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Locale> for DataLocale {
-    fn from(locale: Locale) -> Self {
-        Self::from(&locale)
-    }
+    fn from(locale: Locale) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&LanguageIdentifier> for DataLocale {
-    fn from(langid: &LanguageIdentifier) -> Self {
-        Self {
-            language: langid.language,
-            script: langid.script,
-            region: langid.region,
-            variant: langid.variants.iter().copied().next(),
-            subdivision: None,
-        }
-    }
+    fn from(langid: &LanguageIdentifier) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<&Locale> for DataLocale {
-    fn from(locale: &Locale) -> Self {
-        LocalePreferences::from(locale).to_data_locale_language_priority()
-    }
+    fn from(locale: &Locale) -> Self { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -172,9 +172,9 @@ impl From<&Locale> for DataLocale {
 impl FromStr for DataLocale {
     type Err = ParseError;
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl DataLocale {
@@ -183,71 +183,71 @@ impl DataLocale {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// Parses a [`DataLocale`] from a UTF-8 byte slice.
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let locale = Locale::try_from_utf8(code_units)?;
-        if locale.id.variants.len() > 1
-            || !locale.extensions.transform.is_empty()
-            || !locale.extensions.private.is_empty()
-            || !locale.extensions.other.is_empty()
-            || !locale.extensions.unicode.attributes.is_empty()
-        {
-            return Err(ParseError::InvalidExtension);
-        }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        let unicode_extensions_count = locale.extensions.unicode.keywords.iter().count();
 
-        if unicode_extensions_count != 0
-            && (unicode_extensions_count != 1
-                || !locale
-                    .extensions
-                    .unicode
-                    .keywords
-                    .contains_key(&RegionalSubdivision::UNICODE_EXTENSION_KEY))
-        {
-            return Err(ParseError::InvalidExtension);
-        }
 
-        Ok(locale.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        f(self.language.as_str())?;
-        if let Some(ref script) = self.script {
-            f(script.as_str())?;
-        }
-        if let Some(ref region) = self.region {
-            f(region.as_str())?;
-        }
-        if let Some(ref single_variant) = self.variant {
-            f(single_variant.as_str())?;
-        }
-        if let Some(extensions) = self.extensions() {
-            extensions.for_each_subtag_str(f)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn region_and_subdivision(&self) -> Option<unicode_ext::SubdivisionId> {
-        self.subdivision
-            .and_then(|s| unicode_ext::SubdivisionId::try_from_str(s.as_str()).ok())
-            .or_else(|| {
-                self.region.map(|region| unicode_ext::SubdivisionId {
-                    region,
-                    suffix: unicode_ext::SubdivisionSuffix::UNKNOWN,
-                })
-            })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn region_and_subdivision(&self) -> Option<unicode_ext::SubdivisionId> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn as_tuple(
         &self,
@@ -256,14 +256,14 @@ impl DataLocale {
         Option<Script>,
         Option<unicode_ext::SubdivisionId>,
         Option<Variant>,
-    ) {
-        (
-            self.language,
-            self.script,
-            self.region_and_subdivision(),
-            self.variant,
-        )
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) const fn from_parts(
         language: Language,
@@ -291,9 +291,9 @@ impl DataLocale {
     /// Returns an ordering suitable for use in [`BTreeSet`].
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     /// Compare this [`DataLocale`] with BCP-47 bytes.
     ///
@@ -380,9 +380,9 @@ impl DataLocale {
     ///     assert_eq!(expected_ordering, actual_ordering, "{}", s);
     /// }
     /// ```
-    pub fn strict_cmp(&self, other: &[u8]) -> Ordering {
-        writeable::cmp_utf8(self, other)
-    }
+    pub fn strict_cmp(&self, other: &[u8]) -> Ordering { unreachable!() 
+
+}
 
     /// Returns whether this [`DataLocale`] is `und` in the locale and extensions portion.
     ///
@@ -395,46 +395,46 @@ impl DataLocale {
     /// assert!(!"de-u-sd-denw".parse::<DataLocale>().unwrap().is_unknown());
     /// assert!(!"und-ES".parse::<DataLocale>().unwrap().is_unknown());
     /// ```
-    pub fn is_unknown(&self) -> bool {
-        self.language.is_unknown()
-            && self.script.is_none()
-            && self.region.is_none()
-            && self.variant.is_none()
-            && self.subdivision.is_none()
-    }
+    pub fn is_unknown(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Converts this `DataLocale` into a [`Locale`].
-    pub fn into_locale(self) -> Locale {
-        Locale {
-            id: LanguageIdentifier {
-                language: self.language,
-                script: self.script,
-                region: self.region,
-                variants: self
-                    .variant
-                    .map(crate::subtags::Variants::from_variant)
-                    .unwrap_or_default(),
-            },
-            extensions: self.extensions().unwrap_or_default(),
-        }
-    }
+    pub fn into_locale(self) -> Locale { unreachable!() 
 
-    fn extensions(&self) -> Option<crate::extensions::Extensions> {
-        Some(crate::extensions::Extensions {
-            unicode: unicode_ext::Unicode {
-                keywords: unicode_ext::Keywords::new_single(
-                    RegionalSubdivision::UNICODE_EXTENSION_KEY,
-                    RegionalSubdivision(
-                        self.region_and_subdivision()
-                            .filter(|sd| !sd.suffix.is_unknown())?,
-                    )
-                    .into(),
-                ),
-                ..Default::default()
-            },
-            ..Default::default()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn extensions(&self) -> Option<crate::extensions::Extensions> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

@@ -68,24 +68,24 @@ impl Other {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut iter = SubtagIterator::new(code_units);
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        let ext = iter.next().ok_or(ParseError::InvalidExtension)?;
-        if let ExtensionType::Other(b) = ExtensionType::try_from_byte_slice(ext)? {
-            return Self::try_from_iter(b, &mut iter);
-        }
 
-        Err(ParseError::InvalidExtension)
-    }
+
+
+
+
+
+
+}
 
     /// A constructor which takes a pre-sorted list of [`Subtag`].
     ///
@@ -108,41 +108,41 @@ impl Other {
     /// assert_eq!(&other.to_string(), "a-foo-bar");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn from_vec_unchecked(ext: u8, keys: Vec<Subtag>) -> Self {
-        Self::from_short_slice_unchecked(ext, keys.into())
-    }
+    pub fn from_vec_unchecked(ext: u8, keys: Vec<Subtag>) -> Self { unreachable!() 
+
+}
 
     #[allow(dead_code)]
-    pub(crate) fn from_short_slice_unchecked(ext: u8, keys: ShortBoxSlice<Subtag>) -> Self {
-        assert!(ext.is_ascii_alphabetic());
-        // Safety invariant upheld here: ext checked as ASCII above
-        Self { ext, keys }
-    }
+    pub(crate) fn from_short_slice_unchecked(ext: u8, keys: ShortBoxSlice<Subtag>) -> Self { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn try_from_iter(ext: u8, iter: &mut SubtagIterator) -> Result<Self, ParseError> {
-        debug_assert!(matches!(
-            ExtensionType::try_from_byte(ext),
-            Ok(ExtensionType::Other(_)),
-        ));
+    pub(crate) fn try_from_iter(ext: u8, iter: &mut SubtagIterator) -> Result<Self, ParseError> { unreachable!() 
 
-        let mut keys = ShortBoxSlice::new();
-        while let Some(subtag) = iter.peek() {
-            if !Subtag::valid_key(subtag) {
-                break;
-            }
-            if let Ok(key) = Subtag::try_from_utf8(subtag) {
-                keys.push(key);
-            }
-            iter.next();
-        }
 
-        if keys.is_empty() {
-            Err(ParseError::InvalidExtension)
-        } else {
-            Ok(Self::from_short_slice_unchecked(ext, keys))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the tag character for this extension as a &str.
     ///
@@ -155,11 +155,11 @@ impl Other {
     /// let other_ext = &loc.extensions.other[0];
     /// assert_eq!(other_ext.get_ext_str(), "a");
     /// ```
-    pub fn get_ext_str(&self) -> &str {
-        debug_assert!(self.ext.is_ascii_alphabetic());
-        // Safety: from safety invariant on self.ext (that it is ASCII)
-        unsafe { core::str::from_utf8_unchecked(core::slice::from_ref(&self.ext)) }
-    }
+    pub fn get_ext_str(&self) -> &str { unreachable!() 
+
+
+
+}
 
     /// Gets the tag character for this extension as a char.
     ///
@@ -172,9 +172,9 @@ impl Other {
     /// let other_ext = &loc.extensions.other[0];
     /// assert_eq!(other_ext.get_ext(), 'a');
     /// ```
-    pub fn get_ext(&self) -> char {
-        self.ext as char
-    }
+    pub fn get_ext(&self) -> char { unreachable!() 
+
+}
 
     /// Gets the tag character for this extension as a byte.
     ///
@@ -187,23 +187,23 @@ impl Other {
     /// let other_ext = &loc.extensions.other[0];
     /// assert_eq!(other_ext.get_ext_byte(), b'a');
     /// ```
-    pub fn get_ext_byte(&self) -> u8 {
-        self.ext
-    }
+    pub fn get_ext_byte(&self) -> u8 { unreachable!() 
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F, with_ext: bool) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        if self.keys.is_empty() {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        if with_ext {
-            f(self.get_ext_str())?;
-        }
-        self.keys.iter().map(|t| t.as_str()).try_for_each(f)
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -212,37 +212,37 @@ impl FromStr for Other {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 writeable::impl_display_with_writeable!(Other, #[cfg(feature = "alloc")]);
 
 impl writeable::Writeable for Other {
-    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result {
-        if self.keys.is_empty() {
-            return Ok(());
-        }
-        sink.write_str(self.get_ext_str())?;
-        for key in self.keys.iter() {
-            sink.write_char('-')?;
-            writeable::Writeable::write_to(key, sink)?;
-        }
+    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result { unreachable!() 
 
-        Ok(())
-    }
 
-    fn writeable_length_hint(&self) -> writeable::LengthHint {
-        if self.keys.is_empty() {
-            return writeable::LengthHint::exact(0);
-        };
-        let mut result = writeable::LengthHint::exact(1);
-        for key in self.keys.iter() {
-            result += writeable::Writeable::writeable_length_hint(key) + 1;
-        }
-        result
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn writeable_length_hint(&self) -> writeable::LengthHint { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

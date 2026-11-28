@@ -105,12 +105,12 @@ pub enum StartExecResults {
 }
 
 impl Debug for StartExecResults {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        match self {
-            StartExecResults::Attached { .. } => write!(f, "StartExecResults::Attached"),
-            StartExecResults::Detached => write!(f, "StartExecResults::Detached"),
-        }
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Resize configuration used in the [Resize Exec API](Docker::resize_exec())
@@ -126,12 +126,12 @@ pub struct ResizeExecOptions {
 }
 
 impl From<ResizeExecOptions> for crate::query_parameters::ResizeExecOptions {
-    fn from(opts: ResizeExecOptions) -> Self {
-        crate::query_parameters::ResizeExecOptionsBuilder::default()
-            .w(opts.width as i32)
-            .h(opts.height as i32)
-            .build()
-    }
+    fn from(opts: ResizeExecOptions) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Docker {
@@ -363,16 +363,16 @@ impl Docker {
         &self,
         exec_id: &str,
         options: impl Into<crate::query_parameters::ResizeExecOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/exec/{exec_id}/resize");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options.into()),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

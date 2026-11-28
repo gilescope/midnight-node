@@ -100,9 +100,9 @@ mod unordered {
         where
             K: Borrow<Q>,
             Q: ?Sized + Hash + Eq,
-        {
-            self.0.remove(key)
-        }
+        { unreachable!() 
+
+}
 
         pub(crate) fn keys(&self) -> UnorderedSet<K>
         where
@@ -118,9 +118,9 @@ mod unordered {
 }
 
 impl<K, V> Default for UnorderedMap<K, V> {
-    fn default() -> Self {
-        UnorderedMap::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Q, K, V> Index<&Q> for UnorderedMap<K, V>

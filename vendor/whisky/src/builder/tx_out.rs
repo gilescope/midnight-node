@@ -40,23 +40,23 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_out_datum_hash_value(&mut self, data: &WData) -> &mut Self {
-        let tx_output = self.tx_output.take();
-        if tx_output.is_none() {
-            panic!("Undefined output")
-        }
-        let mut tx_output = tx_output.unwrap();
-        match data.to_cbor() {
-            Ok(raw_data) => {
-                tx_output.datum = Some(Datum::Hash(raw_data));
-                self.tx_output = Some(tx_output);
-            }
-            Err(_) => {
-                panic!("Error converting datum to CBOR");
-            }
-        }
-        self
-    }
+    pub fn tx_out_datum_hash_value(&mut self, data: &WData) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -69,23 +69,23 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_out_datum_embed_value(&mut self, data: &WData) -> &mut Self {
-        let tx_output = self.tx_output.take();
-        if tx_output.is_none() {
-            panic!("Undefined output")
-        }
-        let mut tx_output = tx_output.unwrap();
-        match data.to_cbor() {
-            Ok(raw_data) => {
-                tx_output.datum = Some(Datum::Embedded(raw_data));
-                self.tx_output = Some(tx_output);
-            }
-            Err(_) => {
-                panic!("Error converting datum to CBOR");
-            }
-        }
-        self
-    }
+    pub fn tx_out_datum_embed_value(&mut self, data: &WData) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -132,31 +132,31 @@ impl TxBuilder {
         &mut self,
         script_cbor: &str,
         version: Option<LanguageVersion>,
-    ) -> &mut Self {
-        let tx_output = self.tx_output.take();
-        if tx_output.is_none() {
-            panic!("Undefined output")
-        }
-        let mut tx_output = tx_output.unwrap();
-        match version {
-            Some(language_version) => {
-                tx_output.reference_script = Some(OutputScriptSource::ProvidedScriptSource(
-                    ProvidedScriptSource {
-                        script_cbor: script_cbor.to_string(),
-                        language_version,
-                    },
-                ));
-            }
-            None => {
-                tx_output.reference_script = Some(OutputScriptSource::ProvidedSimpleScriptSource(
-                    ProvidedSimpleScriptSource {
-                        script_cbor: script_cbor.to_string(),
-                    },
-                ))
-            }
-        }
+    ) -> &mut Self { unreachable!() 
 
-        self.tx_output = Some(tx_output);
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

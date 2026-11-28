@@ -109,15 +109,15 @@ impl GraphQLError {
         message: impl Into<String>,
         location: Option<SourceSpan>,
         sources: &SourceMap,
-    ) -> Self {
-        Self {
-            message: message.into(),
-            locations: location
-                .into_iter()
-                .filter_map(|location| location.line_column(sources))
-                .collect(),
-            path: Default::default(),
-            extensions: Default::default(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

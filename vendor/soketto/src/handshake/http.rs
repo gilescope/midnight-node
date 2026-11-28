@@ -43,21 +43,21 @@ impl Server {
 	}
 
 	/// Override the buffer to use for request/response handling.
-	pub fn set_buffer(&mut self, b: BytesMut) -> &mut Self {
-		self.buffer = b;
-		self
-	}
+	pub fn set_buffer(&mut self, b: BytesMut) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Extract the buffer.
-	pub fn take_buffer(&mut self) -> BytesMut {
-		mem::take(&mut self.buffer)
-	}
+	pub fn take_buffer(&mut self) -> BytesMut { unreachable!() 
+
+}
 
 	/// Add an extension the server supports.
-	pub fn add_extension(&mut self, e: Box<dyn Extension + Send>) -> &mut Self {
-		self.extensions.push(e);
-		self
-	}
+	pub fn add_extension(&mut self, e: Box<dyn Extension + Send>) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Get back all extensions.
 	pub fn drain_extensions(&mut self) -> impl Iterator<Item = Box<dyn Extension + Send>> + '_ {

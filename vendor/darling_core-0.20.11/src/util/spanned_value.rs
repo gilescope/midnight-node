@@ -36,9 +36,9 @@ impl<T> SpannedValue<T> {
     }
 
     /// Apply a mapping function to a reference to the spanned value.
-    pub fn map_ref<U>(&self, map_fn: impl FnOnce(&T) -> U) -> SpannedValue<U> {
-        SpannedValue::new(map_fn(&self.value), self.span)
-    }
+    pub fn map_ref<U>(&self, map_fn: impl FnOnce(&T) -> U) -> SpannedValue<U> { unreachable!() 
+
+}
 }
 
 impl<T: Default> Default for SpannedValue<T> {
@@ -56,15 +56,15 @@ impl<T> Deref for SpannedValue<T> {
 }
 
 impl<T> DerefMut for SpannedValue<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.value
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<T> for SpannedValue<T> {
-    fn as_ref(&self) -> &T {
-        &self.value
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 macro_rules! spanned {
@@ -98,23 +98,23 @@ impl<T: FromMeta> FromMeta for SpannedValue<T> {
         Ok(Self::new(value, span))
     }
 
-    fn from_nested_meta(item: &crate::ast::NestedMeta) -> Result<Self> {
-        T::from_nested_meta(item)
-            .map(|value| Self::new(value, item.span()))
-            .map_err(|e| e.with_span(item))
-    }
+    fn from_nested_meta(item: &crate::ast::NestedMeta) -> Result<Self> { unreachable!() 
 
-    fn from_value(literal: &syn::Lit) -> Result<Self> {
-        T::from_value(literal)
-            .map(|value| Self::new(value, literal.span()))
-            .map_err(|e| e.with_span(literal))
-    }
 
-    fn from_expr(expr: &syn::Expr) -> Result<Self> {
-        T::from_expr(expr)
-            .map(|value| Self::new(value, expr.span()))
-            .map_err(|e| e.with_span(expr))
-    }
+
+}
+
+    fn from_value(literal: &syn::Lit) -> Result<Self> { unreachable!() 
+
+
+
+}
+
+    fn from_expr(expr: &syn::Expr) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 spanned!(FromGenericParam, from_generic_param, syn::GenericParam);
@@ -125,10 +125,10 @@ spanned!(FromField, from_field, syn::Field);
 spanned!(FromVariant, from_variant, syn::Variant);
 
 impl<T: Spanned> From<T> for SpannedValue<T> {
-    fn from(value: T) -> Self {
-        let span = value.span();
-        SpannedValue::new(value, span)
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

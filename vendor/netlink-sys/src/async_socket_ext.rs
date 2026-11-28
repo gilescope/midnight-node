@@ -14,30 +14,30 @@ use crate::{AsyncSocket, SocketAddr};
 /// Provides awaitable variants of the poll functions from [`AsyncSocket`].
 pub trait AsyncSocketExt: AsyncSocket {
     /// `async fn send(&self, buf: &[u8]) -> io::Result<usize>`
-    fn send<'a, 'b>(&'a self, buf: &'b [u8]) -> PollSend<'a, 'b, Self> {
-        PollSend { socket: self, buf }
-    }
+    fn send<'a, 'b>(&'a self, buf: &'b [u8]) -> PollSend<'a, 'b, Self> { unreachable!() 
+
+}
 
     /// `async fn send(&self, buf: &[u8]) -> io::Result<usize>`
     fn send_to<'a, 'b>(
         &'a self,
         buf: &'b [u8],
         addr: &'b SocketAddr,
-    ) -> PollSendTo<'a, 'b, Self> {
-        PollSendTo {
-            socket: self,
-            buf,
-            addr,
-        }
-    }
+    ) -> PollSendTo<'a, 'b, Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// `async fn recv<B>(&self, buf: &mut [u8]) -> io::Result<()>`
     fn recv<'a, 'b, B>(&'a self, buf: &'b mut B) -> PollRecv<'a, 'b, Self, B>
     where
         B: bytes::BufMut,
-    {
-        PollRecv { socket: self, buf }
-    }
+    { unreachable!() 
+
+}
 
     /// `async fn recv<B>(&self, buf: &mut [u8]) -> io::Result<SocketAddr>`
     fn recv_from<'a, 'b, B>(
@@ -46,15 +46,15 @@ pub trait AsyncSocketExt: AsyncSocket {
     ) -> PollRecvFrom<'a, 'b, Self, B>
     where
         B: bytes::BufMut,
-    {
-        PollRecvFrom { socket: self, buf }
-    }
+    { unreachable!() 
+
+}
 
     /// `async fn recrecv_from_full(&self) -> io::Result<(Vec<u8>,
     /// SocketAddr)>`
-    fn recv_from_full(&self) -> PollRecvFromFull<'_, Self> {
-        PollRecvFromFull { socket: self }
-    }
+    fn recv_from_full(&self) -> PollRecvFromFull<'_, Self> { unreachable!() 
+
+}
 }
 
 impl<S: AsyncSocket> AsyncSocketExt for S {}
@@ -70,10 +70,10 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this: &mut Self = Pin::into_inner(self);
-        this.socket.poll_send(cx, this.buf)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 pub struct PollSendTo<'a, 'b, S> {
@@ -88,10 +88,10 @@ where
 {
     type Output = io::Result<usize>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this: &mut Self = Pin::into_inner(self);
-        this.socket.poll_send_to(cx, this.buf, this.addr)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 pub struct PollRecv<'a, 'b, S, B> {
@@ -106,10 +106,10 @@ where
 {
     type Output = io::Result<()>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this: &mut Self = Pin::into_inner(self);
-        this.socket.poll_recv(cx, this.buf)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 pub struct PollRecvFrom<'a, 'b, S, B> {
@@ -124,10 +124,10 @@ where
 {
     type Output = io::Result<SocketAddr>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this: &mut Self = Pin::into_inner(self);
-        this.socket.poll_recv_from(cx, this.buf)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 pub struct PollRecvFromFull<'a, S> {
@@ -140,8 +140,8 @@ where
 {
     type Output = io::Result<(Vec<u8>, SocketAddr)>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this: &mut Self = Pin::into_inner(self);
-        this.socket.poll_recv_from_full(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }

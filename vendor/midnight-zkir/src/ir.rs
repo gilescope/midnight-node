@@ -104,33 +104,33 @@ impl Zkir for IrSource {
         Ok((Proof(proof), pis.into_iter().map(Fr).collect(), pi_skips))
     }
 
-    fn k(&self) -> u8 {
-        midnight_zk_stdlib::optimal_k(self) as u8
-    }
+    fn k(&self) -> u8 { unreachable!() 
+
+}
 
     async fn keygen_vk(
         &self,
         params: &impl ParamsProverProvider,
-    ) -> Result<transient_crypto::proofs::VerifierKey, anyhow::Error> {
-        use midnight_zk_stdlib::setup_vk;
-        Ok(transient_crypto::proofs::VerifierKey::from(setup_vk(
-            params.get_params(self.k()).await?.as_ref(),
-            self,
-        )))
-    }
+    ) -> Result<transient_crypto::proofs::VerifierKey, anyhow::Error> { unreachable!() 
+
+
+
+
+
+}
 
     async fn keygen(
         &self,
         params: &impl ParamsProverProvider,
-    ) -> Result<(ProverKey<Self>, transient_crypto::proofs::VerifierKey), anyhow::Error> {
-        use midnight_zk_stdlib::{setup_pk, setup_vk};
-        let vk = setup_vk(params.get_params(self.k()).await?.as_ref(), self);
-        let pk = setup_pk(self, &vk);
-        Ok((
-            ProverKey::from_raw(pk),
-            transient_crypto::proofs::VerifierKey::from(vk),
-        ))
-    }
+    ) -> Result<(ProverKey<Self>, transient_crypto::proofs::VerifierKey), anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn load_ir_from_tagged(reader: impl Read + std::io::Seek) -> std::io::Result<Self> {
         serialize::tagged_deserialize(reader)
@@ -149,12 +149,12 @@ impl Zkir for IrSource {
         )
     }
 
-    fn write_raw_pk(writer: impl std::io::Write, pk: &Self::ProverKey) -> std::io::Result<()> {
-        pk.write(
-            &mut { writer },
-            midnight_proofs::utils::SerdeFormat::RawBytesUnchecked,
-        )
-    }
+    fn write_raw_pk(writer: impl std::io::Write, pk: &Self::ProverKey) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An identifier for a variable in the circuit memory
@@ -188,101 +188,101 @@ pub enum Operand {
 }
 
 impl serde::Serialize for Operand {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        match self {
-            Operand::Variable(id) => serde::Serialize::serialize(&id.0, serializer),
-            Operand::Immediate(imm) => {
-                let mut repr = imm.as_le_bytes();
-                while repr.last() == Some(&0) && repr.len() > 1 {
-                    repr.pop();
-                }
-                serializer.serialize_str(&format!("0x{}", const_hex::encode(&repr)))
-            }
-        }
-    }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Operand {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let s = <String as serde::Deserialize>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        // Check if this looks like a hex immediate (starts with "0x" or "-0x")
-        let mut repr = s.as_bytes();
-        let negate = if !repr.is_empty() && repr[0] == b'-' {
-            repr = &repr[1..];
-            true
-        } else {
-            false
-        };
 
-        if repr.starts_with(b"0x") || repr.starts_with(b"0X") {
-            let hex_str = &repr[2..];
-            if hex_str.is_empty() {
-                return Err(<D::Error as serde::de::Error>::custom(
-                    "Invalid operand format: hex immediate must have at least one digit after '0x'",
-                ));
-            }
 
-            let bytes = const_hex::decode(hex_str)
-                .map_err(<D::Error as serde::de::Error>::custom)?
-                .into_iter()
-                .collect::<Vec<_>>();
-            let field = Fr::from_le_bytes(&bytes).ok_or_else(|| {
-                <D::Error as serde::de::Error>::custom("Out of range for field element")
-            })?;
-            Ok(Operand::Immediate(if negate { -field } else { field }))
-        } else {
-            // Variables must start with '%' in v3
-            if !s.starts_with('%') {
-                return Err(<D::Error as serde::de::Error>::custom(format!(
-                    "Invalid operand format: '{}'. Variables must start with '%', immediates must start with '0x'",
-                    s
-                )));
-            }
-            Ok(Operand::Variable(Identifier(s)))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serializable for Operand {
-    fn serialize(&self, sink: &mut impl std::io::Write) -> Result<(), std::io::Error> {
-        match self {
-            Operand::Variable(id) => {
-                // Write variant tag 0 for Variable
-                Serializable::serialize(&0u8, sink)?;
-                Serializable::serialize(id, sink)
-            }
-            Operand::Immediate(imm) => {
-                // Write variant tag 1 for Immediate
-                Serializable::serialize(&1u8, sink)?;
-                let mut repr = imm.as_le_bytes();
-                while repr.last() == Some(&0) && repr.len() > 1 {
-                    repr.pop();
-                }
-                let s = format!("0x{}", const_hex::encode(&repr));
-                Serializable::serialize(&s, sink)
-            }
-        }
-    }
+    fn serialize(&self, sink: &mut impl std::io::Write) -> Result<(), std::io::Error> { unreachable!() 
 
-    fn serialized_size(&self) -> usize {
-        let variant_size = 1; // 1 byte for the variant tag
-        variant_size
-            + match self {
-                Operand::Variable(id) => id.serialized_size(),
-                Operand::Immediate(imm) => {
-                    let mut repr = imm.as_le_bytes();
-                    while repr.last() == Some(&0) && repr.len() > 1 {
-                        repr.pop();
-                    }
-                    let s = format!("0x{}", const_hex::encode(&repr));
-                    s.serialized_size()
-                }
-            }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Deserializable for Operand {
@@ -344,13 +344,13 @@ impl Deserializable for Operand {
 }
 
 impl Tagged for Operand {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("zkir-operand[v1]")
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
 
-    fn tag_unique_factor() -> String {
-        "[zkir-identifier,fr]".to_string()
-    }
+}
+
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Operand);
 
@@ -364,24 +364,24 @@ mod constant_encoding {
     pub(super) fn serialize<S: Serializer>(
         values: &[Fr],
         serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        let immediates: Vec<Operand> = values.iter().map(|f| Operand::Immediate(*f)).collect();
-        immediates.serialize(serializer)
-    }
+    ) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+}
 
     pub(super) fn deserialize<'de, D: Deserializer<'de>>(
         deserializer: D,
-    ) -> Result<Vec<Fr>, D::Error> {
-        Vec::<Operand>::deserialize(deserializer)?
-            .into_iter()
-            .map(|op| match op {
-                Operand::Immediate(f) => Ok(f),
-                Operand::Variable(_) => Err(de::Error::custom(
-                    "constant encoding entries must be hex immediates (0x..), not variables",
-                )),
-            })
-            .collect()
-    }
+    ) -> Result<Vec<Fr>, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An individual ZK IR instruction
@@ -1284,59 +1284,59 @@ pub struct Model {
 
 impl Model {
     /// The minimum value of `k` needed for this circuit
-    pub fn k(&self) -> u8 {
-        self.model.k as u8
-    }
+    pub fn k(&self) -> u8 { unreachable!() 
+
+}
 
     /// The number of rows needed by this circuit, not counting custom gates and lookups
-    pub fn rows(&self) -> usize {
-        self.model.rows
-    }
+    pub fn rows(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl IrSource {
     /// Retrieves a model representation of this circuit.
-    pub fn model(&self) -> Model {
-        Model {
-            model: midnight_zk_stdlib::cost_model(self, None),
-        }
-    }
+    pub fn model(&self) -> Model { unreachable!() 
+
+
+
+}
 
     /// Attempts to parse an arbitrary input as IR.
-    pub fn load<R: Read>(reader: R) -> io::Result<Self> {
-        let value: serde_json::Value = serde_json::from_reader(reader)?;
-        match value {
-            serde_json::Value::Object(mut obj) => {
-                let ver = serde_json::from_value(
-                    obj.get("version")
-                        .ok_or_else(|| {
-                            io::Error::new(io::ErrorKind::InvalidData, "Expected a version entry")
-                        })?
-                        .clone(),
-                )?;
-                match ver {
-                    SerdeVersion {
-                        major: 3,
-                        minor: 0..=2,
-                    } => {
-                        obj.insert(
-                            "version".into(),
-                            serde_json::Value::Number(ver.minor.into()),
-                        );
-                        Ok(serde_json::from_value(serde_json::Value::Object(obj))?)
-                    }
-                    SerdeVersion { major, minor } => Err(io::Error::new(
-                        io::ErrorKind::InvalidData,
-                        format!("Unhandled version: {major}.{minor}"),
-                    )),
-                }
-            }
-            _ => Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                "Expected a JSON object",
-            )),
-        }
-    }
+    pub fn load<R: Read>(reader: R) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Intended for testing only. This method enables fully controlling the inputs passed to
     /// proving, to test malicious prover behavior.
@@ -1346,20 +1346,20 @@ impl IrSource {
         params: &impl ParamsProverProvider,
         pk: ProverKey<IrSource>,
         preproc: super::ir_vm::Preprocessed,
-    ) -> Result<Proof> {
-        use midnight_zk_stdlib::prove;
+    ) -> Result<Proof> { unreachable!() 
 
-        let params_k = params.get_params(pk.init()?.k()).await?;
-        let pis = preproc.pis.clone();
 
-        let pk = pk
-            .init()
-            .map_err(|_| anyhow::anyhow!("Could not init pk"))?;
 
-        let proof = prove::<_, TranscriptHash>(params_k.as_ref(), &pk, self, &pis, preproc, rng)?;
 
-        Ok(Proof(proof))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "proptest")]

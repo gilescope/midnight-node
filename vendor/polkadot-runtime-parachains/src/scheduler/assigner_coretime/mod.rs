@@ -67,9 +67,9 @@ impl PartsOf57600 {
 	pub const ZERO: Self = Self(0);
 	pub const FULL: Self = Self(57600);
 
-	pub fn new_saturating(v: u16) -> Self {
-		Self::ZERO.saturating_add(Self(v))
-	}
+	pub fn new_saturating(v: u16) -> Self { unreachable!() 
+
+}
 
 	/// Returns the inner value (test-only accessor).
 	#[cfg(test)]
@@ -77,31 +77,31 @@ impl PartsOf57600 {
 		self.0
 	}
 
-	pub fn is_full(&self) -> bool {
-		*self == Self::FULL
-	}
+	pub fn is_full(&self) -> bool { unreachable!() 
 
-	pub fn saturating_add(self, rhs: Self) -> Self {
-		let inner = self.0.saturating_add(rhs.0);
-		if inner > 57600 {
-			Self(57600)
-		} else {
-			Self(inner)
-		}
-	}
+}
 
-	pub fn saturating_sub(self, rhs: Self) -> Self {
-		Self(self.0.saturating_sub(rhs.0))
-	}
+	pub fn saturating_add(self, rhs: Self) -> Self { unreachable!() 
 
-	pub fn checked_add(self, rhs: Self) -> Option<Self> {
-		let inner = self.0.saturating_add(rhs.0);
-		if inner > 57600 {
-			None
-		} else {
-			Some(Self(inner))
-		}
-	}
+
+
+
+
+
+}
+
+	pub fn saturating_sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
+
+	pub fn checked_add(self, rhs: Self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Assignments as they are scheduled by block number
@@ -137,9 +137,9 @@ impl<N> Schedule<N> {
 	}
 
 	/// Accessor for assignments (needed by tests).
-	pub fn assignments(&self) -> &[(CoreAssignment, PartsOf57600)] {
-		&self.assignments
-	}
+	pub fn assignments(&self) -> &[(CoreAssignment, PartsOf57600)] { unreachable!() 
+
+}
 
 	/// Accessor for end_hint (needed by tests).
 	#[cfg(test)]
@@ -154,9 +154,9 @@ impl<N> Schedule<N> {
 	pub(super) fn next_schedule(&self) -> Option<N>
 	where
 		N: Copy,
-	{
-		self.next_schedule
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Descriptor for a core.
@@ -185,19 +185,19 @@ impl<N: PartialOrd> CoreDescriptor<N> {
 	/// Any work currently on that core?
 	///
 	/// Params: until - until (exclusive) which block number we are interested.
-	fn has_assignments_until(&self, until: N) -> bool {
-		self.current_work.is_some() || self.queue.as_ref().map_or(false, |q| q.first < until)
-	}
+	fn has_assignments_until(&self, until: N) -> bool { unreachable!() 
+
+}
 
 	/// Accessor for queue (needed by migrations, tests, and try-runtime).
-	pub fn queue(&self) -> Option<&QueueDescriptor<N>> {
-		self.queue.as_ref()
-	}
+	pub fn queue(&self) -> Option<&QueueDescriptor<N>> { unreachable!() 
+
+}
 
 	/// Accessor for current_work (needed by migrations, tests, and try-runtime).
-	pub fn current_work(&self) -> Option<&WorkState<N>> {
-		self.current_work.as_ref()
-	}
+	pub fn current_work(&self) -> Option<&WorkState<N>> { unreachable!() 
+
+}
 }
 
 /// Pointers into `CoreSchedules` for a particular core.
@@ -266,14 +266,14 @@ enum AccessMode<'a, T: Config> {
 
 impl<'a, T: Config> AccessMode<'a, T> {
 	/// Construct a peeking access mode.
-	fn peek(on_demand_orders: &'a mut on_demand::OrderQueue<BlockNumberFor<T>>) -> Self {
-		Self::Peek { on_demand_orders }
-	}
+	fn peek(on_demand_orders: &'a mut on_demand::OrderQueue<BlockNumberFor<T>>) -> Self { unreachable!() 
+
+}
 
 	/// Construct popping/modifying access mode.
-	fn pop() -> Self {
-		Self::Pop
-	}
+	fn pop() -> Self { unreachable!() 
+
+}
 
 	/// Pop pool assignments according to access mode.
 	fn pop_assignment_for_ondemand_cores(
@@ -297,12 +297,12 @@ impl<'a, T: Config> AccessMode<'a, T> {
 		&self,
 		next_scheduled: BlockNumberFor<T>,
 		core_idx: CoreIndex,
-	) -> Option<Schedule<BlockNumberFor<T>>> {
-		match self {
-			Self::Peek { .. } => super::CoreSchedules::<T>::get((next_scheduled, core_idx)),
-			Self::Pop => super::CoreSchedules::<T>::take((next_scheduled, core_idx)),
-		}
-	}
+	) -> Option<Schedule<BlockNumberFor<T>>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Assignments that got advanced.
@@ -319,23 +319,23 @@ impl AdvancedAssignments {
 }
 
 impl<N> From<Schedule<N>> for WorkState<N> {
-	fn from(schedule: Schedule<N>) -> Self {
-		let Schedule { assignments, end_hint, next_schedule: _ } = schedule;
-		let step =
-			if let Some(min_step_assignment) = assignments.iter().min_by(|a, b| a.1.cmp(&b.1)) {
-				min_step_assignment.1
-			} else {
-				// Assignments empty, should not exist. In any case step size does not matter here:
-				log::debug!("assignments of a `Schedule` should never be empty.");
-				PartsOf57600(1)
-			};
-		let assignments = assignments
-			.into_iter()
-			.map(|(a, ratio)| (a, AssignmentState { ratio, remaining: ratio }))
-			.collect();
+	fn from(schedule: Schedule<N>) -> Self { unreachable!() 
 
-		Self { assignments, end_hint, pos: 0, step }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -365,9 +365,9 @@ pub enum Error {
 /// block after the current one to show an accurate prediction of upcoming schedules.
 pub(super) fn peek_next_block<T: super::Config>(
 	num_entries: u32,
-) -> BTreeMap<CoreIndex, VecDeque<ParaId>> {
-	let now = frame_system::Pallet::<T>::block_number().saturating_plus_one();
-	peek_impl::<T>(now, num_entries)
+) -> BTreeMap<CoreIndex, VecDeque<ParaId>> { unreachable!() 
+
+
 }
 
 /// Advance assignments.
@@ -383,45 +383,45 @@ pub(super) fn peek_next_block<T: super::Config>(
 /// contained in the output.
 pub(super) fn advance_assignments<T: Config, F: Fn(CoreIndex) -> bool>(
 	is_blocked: F,
-) -> BTreeMap<CoreIndex, ParaId> {
-	let now = frame_system::Pallet::<T>::block_number();
+) -> BTreeMap<CoreIndex, ParaId> { unreachable!() 
 
-	let assignments = super::CoreDescriptors::<T>::mutate(|core_states| {
-		advance_assignments_single_impl::<T>(now, core_states, AccessMode::<T>::pop())
-	});
 
-	// Give blocked on-demand orders another chance:
-	for blocked in assignments.pool_assignments.iter().filter_map(|(core_idx, para_id)| {
-		if is_blocked(*core_idx) {
-			Some(*para_id)
-		} else {
-			None
-		}
-	}) {
-		on_demand::Pallet::<T>::push_back_order(blocked);
-	}
 
-	let mut assignments: BTreeMap<CoreIndex, ParaId> =
-		assignments.into_iter().filter(|(core_idx, _)| !is_blocked(*core_idx)).collect();
 
-	// Try to fill missing assignments from the next position (duplication to allow asynchronous
-	// backing even for first assignment coming in on a previously empty core):
-	let next = now.saturating_plus_one();
-	let mut core_states = super::CoreDescriptors::<T>::get();
-	let mut on_demand_orders = on_demand::Pallet::<T>::peek_order_queue();
-	let next_assignments = advance_assignments_single_impl(
-		next,
-		&mut core_states,
-		AccessMode::<T>::peek(&mut on_demand_orders),
-	)
-	.into_iter();
 
-	for (core_idx, next_assignment) in
-		next_assignments.filter(|(core_idx, _)| !is_blocked(*core_idx))
-	{
-		assignments.entry(core_idx).or_insert_with(|| next_assignment);
-	}
-	assignments
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Append another assignment for a core.
@@ -451,109 +451,109 @@ pub(super) fn assign_core<T: Config>(
 	mut begin: BlockNumberFor<T>,
 	mut assignments: Vec<(CoreAssignment, PartsOf57600)>,
 	end_hint: Option<BlockNumberFor<T>>,
-) -> Result<(), Error> {
-	// There should be at least one assignment.
-	ensure!(!assignments.is_empty(), Error::AssignmentsEmpty);
+) -> Result<(), Error> { unreachable!() 
 
-	super::CoreDescriptors::<T>::mutate(|core_descriptors| {
-		let core_descriptor = core_descriptors.entry(core_idx).or_default();
 
-		let config = configuration::ActiveConfig::<T>::get();
-		// Plus 1 because claim queue is always 1 block ahead:
-		let now = frame_system::Pallet::<T>::block_number().saturating_plus_one();
-		let lookahead = config.scheduler_params.lookahead.into();
-		let claim_queue_end = now.saturating_add(lookahead);
-		let assignments_exist = core_descriptor.has_assignments_until(claim_queue_end);
-		// Maintain invariant of stable claim queue (existing visible assignments not getting
-		// replaced):
-		if assignments_exist && begin < claim_queue_end {
-			log::debug!(
-				target: "runtime::parachains::assigner-coretime",
-				"Claim queue needs to be stable, schedule change within claim queue length is not supported. Adjusting begin from {:?} to {:?}",
-				begin,
-				claim_queue_end
-			);
-			begin = claim_queue_end;
-		}
 
-		let new_queue = match core_descriptor.queue {
-			Some(queue) => {
-				ensure!(begin >= queue.last, Error::DisallowedInsert);
 
-				// Update queue if we are appending:
-				if begin > queue.last {
-					super::CoreSchedules::<T>::mutate((queue.last, core_idx), |schedule| {
-						if let Some(schedule) = schedule.as_mut() {
-							debug_assert!(schedule.next_schedule.is_none(), "queue.end was supposed to be the end, so the next item must be `None`!");
-							schedule.next_schedule = Some(begin);
-						} else {
-							defensive!("Queue end entry does not exist?");
-						}
-					});
-				}
 
-				super::CoreSchedules::<T>::mutate((begin, core_idx), |schedule| {
-					let assignments = if let Some(mut old_schedule) = schedule.take() {
-						old_schedule.assignments.append(&mut assignments);
-						old_schedule.assignments
-					} else {
-						assignments
-					};
-					*schedule = Some(Schedule { assignments, end_hint, next_schedule: None });
-				});
 
-				QueueDescriptor { first: queue.first, last: begin }
-			},
-			None => {
-				// Queue empty, just insert:
-				super::CoreSchedules::<T>::insert(
-					(begin, core_idx),
-					Schedule { assignments, end_hint, next_schedule: None },
-				);
-				QueueDescriptor { first: begin, last: begin }
-			},
-		};
-		core_descriptor.queue = Some(new_queue);
-		Ok(())
-	})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn num_coretime_cores<T: Config>() -> u32 {
-	configuration::ActiveConfig::<T>::get().scheduler_params.num_cores
+fn num_coretime_cores<T: Config>() -> u32 { unreachable!() 
+
 }
 
 fn peek_impl<T: Config>(
 	mut now: BlockNumberFor<T>,
 	num_entries: u32,
-) -> BTreeMap<CoreIndex, VecDeque<ParaId>> {
-	let mut core_states = super::CoreDescriptors::<T>::get();
-	let mut result = BTreeMap::new();
-	let mut on_demand_orders = on_demand::Pallet::<T>::peek_order_queue();
-	for i in 0..num_entries {
-		let assignments = advance_assignments_single_impl(
-			now,
-			&mut core_states,
-			AccessMode::<T>::peek(&mut on_demand_orders),
-		)
-		.into_iter();
-		for (core_idx, para_id) in assignments {
-			let claim_queue: &mut VecDeque<ParaId> = result.entry(core_idx).or_default();
-			// Stop filling on holes, otherwise we get claims at the wrong positions.
-			if claim_queue.len() == i as usize {
-				claim_queue.push_back(para_id)
-			} else if claim_queue.len() == 0 && i == 1 {
-				// Except for position 1: Claim queue was empty before. We now have an incoming
-				// assignment on position 1: Duplicate it to position 0 so the chain will
-				// get a full asynchronous backing opportunity (and a bonus synchronous
-				// backing opportunity).
-				claim_queue.push_back(para_id);
-				// And fill position 1:
-				claim_queue.push_back(para_id);
-			}
-		}
-		now.saturating_inc();
-	}
-	result
+) -> BTreeMap<CoreIndex, VecDeque<ParaId>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Pop assignments for `now`.
@@ -561,41 +561,41 @@ fn advance_assignments_single_impl<T: Config>(
 	now: BlockNumberFor<T>,
 	core_states: &mut BTreeMap<CoreIndex, CoreDescriptor<BlockNumberFor<T>>>,
 	mut mode: AccessMode<T>,
-) -> AdvancedAssignments {
-	let mut bulk_assignments = Vec::with_capacity(num_coretime_cores::<T>() as _);
-	let mut pool_cores = Vec::with_capacity(num_coretime_cores::<T>() as _);
-	for (core_idx, core_state) in core_states.iter_mut() {
-		ensure_workload::<T>(now, *core_idx, core_state, &mode);
+) -> AdvancedAssignments { unreachable!() 
 
-		let Some(work_state) = core_state.current_work.as_mut() else { continue };
 
-		// Wrap around:
-		work_state.pos = work_state.pos % work_state.assignments.len() as u16;
-		let (a_type, a_state) = &mut work_state
-			.assignments
-			.get_mut(work_state.pos as usize)
-			.expect("We limited pos to the size of the vec one line above. qed");
 
-		// advance for next pop:
-		a_state.remaining = a_state.remaining.saturating_sub(work_state.step);
-		if a_state.remaining < work_state.step {
-			// Assignment exhausted, need to move to the next and credit remaining for
-			// next round.
-			work_state.pos += 1;
-			// Reset to ratio + still remaining "credits":
-			a_state.remaining = a_state.remaining.saturating_add(a_state.ratio);
-		}
-		match *a_type {
-			CoreAssignment::Pool => pool_cores.push(*core_idx),
-			CoreAssignment::Task(para_id) => bulk_assignments.push((*core_idx, para_id.into())),
-			CoreAssignment::Idle => {},
-		}
-	}
 
-	let pool_assignments = mode.pop_assignment_for_ondemand_cores(now, pool_cores.len() as _);
-	let pool_assignments = pool_cores.into_iter().zip(pool_assignments).collect();
 
-	AdvancedAssignments { bulk_assignments, pool_assignments }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Ensure given workload for core is up to date.
@@ -604,53 +604,53 @@ fn ensure_workload<T: Config>(
 	core_idx: CoreIndex,
 	descriptor: &mut CoreDescriptor<BlockNumberFor<T>>,
 	mode: &AccessMode<T>,
-) {
-	// Workload expired?
-	if descriptor
-		.current_work
-		.as_ref()
-		.and_then(|w| w.end_hint)
-		.map_or(false, |e| e <= now)
-	{
-		descriptor.current_work = None;
-	}
+) { unreachable!() 
 
-	let Some(queue) = descriptor.queue else {
-		// No queue.
-		return;
-	};
 
-	let mut next_scheduled = queue.first;
 
-	if next_scheduled > now {
-		// Not yet ready.
-		return;
-	}
 
-	// Update is needed:
-	let update = loop {
-		let Some(update) = mode.get_core_schedule(next_scheduled, core_idx) else { break None };
 
-		// Still good?
-		if update.end_hint.map_or(true, |e| e > now) {
-			break Some(update);
-		}
-		// Move on if possible:
-		if let Some(n) = update.next_schedule {
-			next_scheduled = n;
-		} else {
-			break None;
-		}
-	};
 
-	let new_first = update.as_ref().and_then(|u| u.next_schedule);
-	descriptor.current_work = update.map(Into::into);
 
-	descriptor.queue = new_first.map(|new_first| {
-		QueueDescriptor {
-			first: new_first,
-			// `last` stays unaffected, if not empty:
-			last: queue.last,
-		}
-	});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -125,11 +125,11 @@ where
 	pub fn map_registry_for_tests<MapF, Ret>(&self, map: MapF) -> Ret
 	where
 		MapF: FnOnce(&R) -> Ret,
-	{
-		let shared_locked = self.shared.lock();
-		let shared_borrowed = shared_locked.borrow();
-		map(&shared_borrowed.registry)
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 impl<M, R> Drop for Receiver<M, R>
@@ -254,7 +254,7 @@ impl<Ch, R> FusedStream for Receiver<Ch, R>
 where
 	R: Unsubscribe,
 {
-	fn is_terminated(&self) -> bool {
-		self.rx.is_terminated()
-	}
+	fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }

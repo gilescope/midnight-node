@@ -18,27 +18,27 @@ pub struct IdentString {
 
 impl IdentString {
     /// Create a new `IdentString`.
-    pub fn new(ident: Ident) -> Self {
-        IdentString {
-            string: ident.to_string(),
-            ident,
-        }
-    }
+    pub fn new(ident: Ident) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the ident as a `proc_macro2::Ident`.
-    pub fn as_ident(&self) -> &Ident {
-        &self.ident
-    }
+    pub fn as_ident(&self) -> &Ident { unreachable!() 
+
+}
 
     /// Get the ident as a string.
-    pub fn as_str(&self) -> &str {
-        &self.string
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Get the location of this `Ident` in source.
-    pub fn span(&self) -> Span {
-        self.ident.span()
-    }
+    pub fn span(&self) -> Span { unreachable!() 
+
+}
 
     /// Apply some transform to the ident's string representation.
     ///
@@ -48,91 +48,91 @@ impl IdentString {
     where
         F: FnOnce(String) -> S,
         S: AsRef<str>,
-    {
-        let span = self.span();
-        let string = map_fn(self.string);
-        Ident::new(string.as_ref(), span).into()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl AsRef<Ident> for IdentString {
-    fn as_ref(&self) -> &Ident {
-        self.as_ident()
-    }
+    fn as_ref(&self) -> &Ident { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for IdentString {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl From<Ident> for IdentString {
-    fn from(ident: Ident) -> Self {
-        IdentString::new(ident)
-    }
+    fn from(ident: Ident) -> Self { unreachable!() 
+
+}
 }
 
 impl From<IdentString> for Ident {
-    fn from(v: IdentString) -> Ident {
-        v.ident
-    }
+    fn from(v: IdentString) -> Ident { unreachable!() 
+
+}
 }
 
 impl From<IdentString> for String {
-    fn from(v: IdentString) -> String {
-        v.string
-    }
+    fn from(v: IdentString) -> String { unreachable!() 
+
+}
 }
 
 impl Eq for IdentString {}
 
 impl PartialEq for IdentString {
-    fn eq(&self, rhs: &Self) -> bool {
-        self.ident == rhs.ident
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for IdentString {
-    fn eq(&self, rhs: &String) -> bool {
-        self.as_str() == rhs
-    }
+    fn eq(&self, rhs: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&str> for IdentString {
-    fn eq(&self, rhs: &&str) -> bool {
-        self.as_str() == *rhs
-    }
+    fn eq(&self, rhs: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl Hash for IdentString {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.ident.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl ToTokens for IdentString {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        self.ident.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for IdentString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:?}", self.ident)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for IdentString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.ident)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromMeta for IdentString {
-    fn from_meta(item: &Meta) -> Result<Self> {
-        Ident::from_meta(item).map(IdentString::from)
-    }
+    fn from_meta(item: &Meta) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

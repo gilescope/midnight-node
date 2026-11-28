@@ -56,9 +56,9 @@ impl Timestamp {
 }
 
 impl rand::distributions::Distribution<Timestamp> for rand::distributions::Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Timestamp {
-        Timestamp(rng.r#gen())
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> Timestamp { unreachable!() 
+
+}
 }
 
 impl Aligned for Timestamp {
@@ -88,9 +88,9 @@ impl Sub<Self> for Timestamp {
 }
 
 impl AddAssign<Duration> for Timestamp {
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for Timestamp {
@@ -169,15 +169,15 @@ impl Duration {
 impl Add<Duration> for Duration {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self::Output {
-        Duration(self.0.saturating_add(rhs.0))
-    }
+    fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<Self> for Duration {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Self::Output {
-        Duration(self.0.saturating_sub(rhs.0))
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }

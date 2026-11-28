@@ -43,12 +43,12 @@ pub fn interleave<I, J>(
 where
     I: IntoIterator,
     J: IntoIterator<Item = I::Item>,
-{
-    Interleave {
-        i: i.into_iter().fuse(),
-        j: j.into_iter().fuse(),
-        next_coming_from_j: false,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<I, J> Iterator for Interleave<I, J>
@@ -58,52 +58,52 @@ where
 {
     type Item = I::Item;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next_coming_from_j = !self.next_coming_from_j;
-        if self.next_coming_from_j {
-            match self.i.next() {
-                None => self.j.next(),
-                r => r,
-            }
-        } else {
-            match self.j.next() {
-                None => self.i.next(),
-                r => r,
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        size_hint::add(self.i.size_hint(), self.j.size_hint())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        let Self {
-            mut i,
-            mut j,
-            next_coming_from_j,
-        } = self;
-        if next_coming_from_j {
-            match j.next() {
-                Some(y) => init = f(init, y),
-                None => return i.fold(init, f),
-            }
-        }
-        let res = i.try_fold(init, |mut acc, x| {
-            acc = f(acc, x);
-            match j.next() {
-                Some(y) => Ok(f(acc, y)),
-                None => Err(acc),
-            }
-        });
-        match res {
-            Ok(acc) => j.fold(acc, f),
-            Err(acc) => i.fold(acc, f),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, J> FusedIterator for Interleave<I, J>
@@ -137,12 +137,12 @@ pub fn interleave_shortest<I, J>(i: I, j: J) -> InterleaveShortest<I, J>
 where
     I: Iterator,
     J: Iterator<Item = I::Item>,
-{
-    InterleaveShortest {
-        i,
-        j,
-        next_coming_from_j: false,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<I, J> Iterator for InterleaveShortest<I, J>
@@ -153,80 +153,80 @@ where
     type Item = I::Item;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let e = if self.next_coming_from_j {
-            self.j.next()
-        } else {
-            self.i.next()
-        };
-        if e.is_some() {
-            self.next_coming_from_j = !self.next_coming_from_j;
-        }
-        e
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (curr_hint, next_hint) = {
-            let i_hint = self.i.size_hint();
-            let j_hint = self.j.size_hint();
-            if self.next_coming_from_j {
-                (j_hint, i_hint)
-            } else {
-                (i_hint, j_hint)
-            }
-        };
-        let (curr_lower, curr_upper) = curr_hint;
-        let (next_lower, next_upper) = next_hint;
-        let (combined_lower, combined_upper) =
-            size_hint::mul_scalar(size_hint::min(curr_hint, next_hint), 2);
-        let lower = if curr_lower > next_lower {
-            combined_lower + 1
-        } else {
-            combined_lower
-        };
-        let upper = {
-            let extra_elem = match (curr_upper, next_upper) {
-                (_, None) => false,
-                (None, Some(_)) => true,
-                (Some(curr_max), Some(next_max)) => curr_max > next_max,
-            };
-            if extra_elem {
-                combined_upper.and_then(|x| x.checked_add(1))
-            } else {
-                combined_upper
-            }
-        };
-        (lower, upper)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        let Self {
-            mut i,
-            mut j,
-            next_coming_from_j,
-        } = self;
-        if next_coming_from_j {
-            match j.next() {
-                Some(y) => init = f(init, y),
-                None => return init,
-            }
-        }
-        let res = i.try_fold(init, |mut acc, x| {
-            acc = f(acc, x);
-            match j.next() {
-                Some(y) => Ok(f(acc, y)),
-                None => Err(acc),
-            }
-        });
-        match res {
-            Ok(val) => val,
-            Err(val) => val,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, J> FusedIterator for InterleaveShortest<I, J>
@@ -254,11 +254,11 @@ where
 pub fn put_back<I>(iterable: I) -> PutBack<I::IntoIter>
 where
     I: IntoIterator,
-{
-    PutBack {
-        top: None,
-        iter: iterable.into_iter(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I> PutBack<I>
@@ -266,25 +266,25 @@ where
     I: Iterator,
 {
     /// put back value `value` (builder method)
-    pub fn with_value(mut self, value: I::Item) -> Self {
-        self.put_back(value);
-        self
-    }
+    pub fn with_value(mut self, value: I::Item) -> Self { unreachable!() 
+
+
+}
 
     /// Split the `PutBack` into its parts.
     #[inline]
-    pub fn into_parts(self) -> (Option<I::Item>, I) {
-        let Self { top, iter } = self;
-        (top, iter)
-    }
+    pub fn into_parts(self) -> (Option<I::Item>, I) { unreachable!() 
+
+
+}
 
     /// Put back a single value to the front of the iterator.
     ///
     /// If a value is already in the put back slot, it is overwritten.
     #[inline]
-    pub fn put_back(&mut self, x: I::Item) {
-        self.top = Some(x);
-    }
+    pub fn put_back(&mut self, x: I::Item) { unreachable!() 
+
+}
 }
 
 impl<I> Iterator for PutBack<I>
@@ -293,62 +293,62 @@ where
 {
     type Item = I::Item;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.top {
-            None => self.iter.next(),
-            ref mut some => some.take(),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // Not ExactSizeIterator because size may be larger than usize
-        size_hint::add_scalar(self.iter.size_hint(), self.top.is_some() as usize)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn count(self) -> usize {
-        self.iter.count() + (self.top.is_some() as usize)
-    }
 
-    fn last(self) -> Option<Self::Item> {
-        self.iter.last().or(self.top)
-    }
+}
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        match self.top {
-            None => self.iter.nth(n),
-            ref mut some => {
-                if n == 0 {
-                    some.take()
-                } else {
-                    *some = None;
-                    self.iter.nth(n - 1)
-                }
-            }
-        }
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn all<G>(&mut self, mut f: G) -> bool
     where
         G: FnMut(Self::Item) -> bool,
-    {
-        if let Some(elt) = self.top.take() {
-            if !f(elt) {
-                return false;
-            }
-        }
-        self.iter.all(f)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn fold<Acc, G>(mut self, init: Acc, mut f: G) -> Acc
     where
         G: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut accum = init;
-        if let Some(elt) = self.top.take() {
-            accum = f(accum, elt);
-        }
-        self.iter.fold(accum, f)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -380,13 +380,13 @@ where
     I: Iterator,
     J: Clone + Iterator,
     I::Item: Clone,
-{
-    Product {
-        a_cur: None,
-        a: i,
-        b: j.clone(),
-        b_orig: j,
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 impl<I, J> Iterator for Product<I, J>
@@ -397,69 +397,69 @@ where
 {
     type Item = (I::Item, J::Item);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let Self {
-            a,
-            a_cur,
-            b,
-            b_orig,
-        } = self;
-        let elt_b = match b.next() {
-            None => {
-                *b = b_orig.clone();
-                match b.next() {
-                    None => return None,
-                    Some(x) => {
-                        *a_cur = Some(a.next());
-                        x
-                    }
-                }
-            }
-            Some(x) => x,
-        };
-        a_cur
-            .get_or_insert_with(|| a.next())
-            .as_ref()
-            .map(|a| (a.clone(), elt_b))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // Not ExactSizeIterator because size may be larger than usize
-        // Compute a * b_orig + b for both lower and upper bound
-        let mut sh = size_hint::mul(self.a.size_hint(), self.b_orig.size_hint());
-        if matches!(self.a_cur, Some(Some(_))) {
-            sh = size_hint::add(sh, self.b.size_hint());
-        }
-        sh
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold<Acc, G>(self, mut accum: Acc, mut f: G) -> Acc
     where
         G: FnMut(Acc, Self::Item) -> Acc,
-    {
-        // use a split loop to handle the loose a_cur as well as avoiding to
-        // clone b_orig at the end.
-        let Self {
-            mut a,
-            a_cur,
-            mut b,
-            b_orig,
-        } = self;
-        if let Some(mut elt_a) = a_cur.unwrap_or_else(|| a.next()) {
-            loop {
-                accum = b.fold(accum, |acc, elt| f(acc, (elt_a.clone(), elt)));
+    { unreachable!() 
 
-                // we can only continue iterating a if we had a first element;
-                if let Some(next_elt_a) = a.next() {
-                    b = b_orig.clone();
-                    elt_a = next_elt_a;
-                } else {
-                    break;
-                }
-            }
-        }
-        accum
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, J> FusedIterator for Product<I, J>
@@ -491,8 +491,8 @@ where
 }
 
 /// Create a new Batching iterator.
-pub fn batching<I, F>(iter: I, f: F) -> Batching<I, F> {
-    Batching { f, iter }
+pub fn batching<I, F>(iter: I, f: F) -> Batching<I, F> { unreachable!() 
+
 }
 
 impl<B, F, I> Iterator for Batching<I, F>
@@ -502,9 +502,9 @@ where
 {
     type Item = B;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        (self.f)(&mut self.iter)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator adaptor that steps a number elements in the base iterator
@@ -530,12 +530,12 @@ pub struct Step<I> {
 pub fn step<I>(iter: I, step: usize) -> Step<I>
 where
     I: Iterator,
-{
-    assert!(step != 0);
-    Step {
-        iter: iter.fuse(),
-        skip: step - 1,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[allow(deprecated)]
@@ -545,25 +545,25 @@ where
 {
     type Item = I::Item;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let elt = self.iter.next();
-        if self.skip > 0 {
-            self.iter.nth(self.skip - 1);
-        }
-        elt
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (low, high) = self.iter.size_hint();
-        let div = |x: usize| {
-            if x == 0 {
-                0
-            } else {
-                1 + (x - 1) / (self.skip + 1)
-            }
-        };
-        (div(low), high.map(div))
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // known size
@@ -591,8 +591,8 @@ where
 pub fn take_while_ref<I, F>(iter: &mut I, f: F) -> TakeWhileRef<I, F>
 where
     I: Iterator + Clone,
-{
-    TakeWhileRef { iter, f }
+{ unreachable!() 
+
 }
 
 impl<'a, I, F> Iterator for TakeWhileRef<'a, I, F>
@@ -602,24 +602,24 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let old = self.iter.clone();
-        match self.iter.next() {
-            None => None,
-            Some(elt) => {
-                if (self.f)(&elt) {
-                    Some(elt)
-                } else {
-                    *self.iter = old;
-                    None
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// An iterator adaptor that filters `Option<A>` iterator elements
@@ -633,8 +633,8 @@ pub struct WhileSome<I> {
 }
 
 /// Create a new `WhileSome<I>`.
-pub fn while_some<I>(iter: I) -> WhileSome<I> {
-    WhileSome { iter }
+pub fn while_some<I>(iter: I) -> WhileSome<I> { unreachable!() 
+
 }
 
 impl<I, A> Iterator for WhileSome<I>
@@ -643,32 +643,32 @@ where
 {
     type Item = A;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.iter.next() {
-            None | Some(None) => None,
-            Some(elt) => elt,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(mut self, acc: B, mut f: F) -> B
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        let res = self.iter.try_fold(acc, |acc, item| match item {
-            Some(item) => Ok(f(acc, item)),
-            None => Err(acc),
-        });
+    { unreachable!() 
 
-        match res {
-            Ok(val) => val,
-            Err(val) => val,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator to iterate through all combinations in a `Clone`-able iterator that produces tuples
@@ -697,11 +697,11 @@ where
     I: Iterator + Clone,
     I::Item: Clone,
     T: HasCombination<I>,
-{
-    TupleCombinations {
-        iter: T::Combination::from(iter),
-        _mi: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I, T> Iterator for TupleCombinations<I, T>
@@ -711,24 +711,24 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> SizeHint {
-        self.iter.size_hint()
-    }
+}
 
-    fn count(self) -> usize {
-        self.iter.count()
-    }
+    fn size_hint(&self) -> SizeHint { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<I, T> FusedIterator for TupleCombinations<I, T>
@@ -744,32 +744,32 @@ pub struct Tuple1Combination<I> {
 }
 
 impl<I> From<I> for Tuple1Combination<I> {
-    fn from(iter: I) -> Self {
-        Self { iter }
-    }
+    fn from(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<I: Iterator> Iterator for Tuple1Combination<I> {
     type Item = (I::Item,);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|x| (x,))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> SizeHint {
-        self.iter.size_hint()
-    }
+}
 
-    fn count(self) -> usize {
-        self.iter.count()
-    }
+    fn size_hint(&self) -> SizeHint { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 
     fn fold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.iter.map(|x| (x,)).fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<I: Iterator> HasCombination<I> for (I::Item,) {
@@ -888,20 +888,20 @@ impl_tuple_combination!(Tuple11Combination Tuple10Combination; a b c d e f g h i
 impl_tuple_combination!(Tuple12Combination Tuple11Combination; a b c d e f g h i j k);
 
 // https://en.wikipedia.org/wiki/Binomial_coefficient#In_programming_languages
-pub(crate) fn checked_binomial(mut n: usize, mut k: usize) -> Option<usize> {
-    if n < k {
-        return Some(0);
-    }
-    // `factorial(n) / factorial(n - k) / factorial(k)` but trying to avoid it overflows:
-    k = (n - k).min(k); // symmetry
-    let mut c = 1;
-    for i in 1..=k {
-        c = (c / i)
-            .checked_mul(n)?
-            .checked_add((c % i).checked_mul(n)? / i)?;
-        n -= 1;
-    }
-    Some(c)
+pub(crate) fn checked_binomial(mut n: usize, mut k: usize) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[test]
@@ -945,8 +945,8 @@ pub fn filter_ok<I, F, T, E>(iter: I, f: F) -> FilterOk<I, F>
 where
     I: Iterator<Item = Result<T, E>>,
     F: FnMut(&T) -> bool,
-{
-    FilterOk { iter, f }
+{ unreachable!() 
+
 }
 
 impl<I, F, T, E> Iterator for FilterOk<I, F>
@@ -956,37 +956,37 @@ where
 {
     type Item = Result<T, E>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = &mut self.f;
-        self.iter.find(|res| match res {
-            Ok(t) => f(t),
-            _ => true,
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<Acc, Fold>(self, init: Acc, fold_f: Fold) -> Acc
     where
         Fold: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut f = self.f;
-        self.iter
-            .filter(|v| v.as_ref().map(&mut f).unwrap_or(true))
-            .fold(init, fold_f)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn collect<C>(self) -> C
     where
         C: FromIterator<Self::Item>,
-    {
-        let mut f = self.f;
-        self.iter
-            .filter(|v| v.as_ref().map(&mut f).unwrap_or(true))
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I, F, T, E> FusedIterator for FilterOk<I, F>
@@ -1013,12 +1013,12 @@ where
     debug_fmt_fields!(FilterMapOk, iter);
 }
 
-fn transpose_result<T, E>(result: Result<Option<T>, E>) -> Option<Result<T, E>> {
-    match result {
-        Ok(Some(v)) => Some(Ok(v)),
-        Ok(None) => None,
-        Err(e) => Some(Err(e)),
-    }
+fn transpose_result<T, E>(result: Result<Option<T>, E>) -> Option<Result<T, E>> { unreachable!() 
+
+
+
+
+
 }
 
 /// Create a new `FilterOk` iterator.
@@ -1026,8 +1026,8 @@ pub fn filter_map_ok<I, F, T, U, E>(iter: I, f: F) -> FilterMapOk<I, F>
 where
     I: Iterator<Item = Result<T, E>>,
     F: FnMut(T) -> Option<U>,
-{
-    FilterMapOk { iter, f }
+{ unreachable!() 
+
 }
 
 impl<I, F, T, U, E> Iterator for FilterMapOk<I, F>
@@ -1037,37 +1037,37 @@ where
 {
     type Item = Result<U, E>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = &mut self.f;
-        self.iter.find_map(|res| match res {
-            Ok(t) => f(t).map(Ok),
-            Err(e) => Some(Err(e)),
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<Acc, Fold>(self, init: Acc, fold_f: Fold) -> Acc
     where
         Fold: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut f = self.f;
-        self.iter
-            .filter_map(|v| transpose_result(v.map(&mut f)))
-            .fold(init, fold_f)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn collect<C>(self) -> C
     where
         C: FromIterator<Self::Item>,
-    {
-        let mut f = self.f;
-        self.iter
-            .filter_map(|v| transpose_result(v.map(&mut f)))
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I, F, T, U, E> FusedIterator for FilterMapOk<I, F>
@@ -1099,9 +1099,9 @@ pub fn positions<I, F>(iter: I, f: F) -> Positions<I, F>
 where
     I: Iterator,
     F: FnMut(I::Item) -> bool,
-{
-    let iter = iter.enumerate();
-    Positions { iter, f }
+{ unreachable!() 
+
+
 }
 
 impl<I, F> Iterator for Positions<I, F>
@@ -1111,29 +1111,29 @@ where
 {
     type Item = usize;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = &mut self.f;
-        // TODO: once MSRV >= 1.62, use `then_some`.
-        self.iter
-            .find_map(|(count, val)| if f(val) { Some(count) } else { None })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, G>(self, init: B, mut func: G) -> B
     where
         G: FnMut(B, Self::Item) -> B,
-    {
-        let mut f = self.f;
-        self.iter.fold(init, |mut acc, (count, val)| {
-            if f(val) {
-                acc = func(acc, count);
-            }
-            acc
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, F> DoubleEndedIterator for Positions<I, F>
@@ -1141,27 +1141,27 @@ where
     I: DoubleEndedIterator + ExactSizeIterator,
     F: FnMut(I::Item) -> bool,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let f = &mut self.f;
-        // TODO: once MSRV >= 1.62, use `then_some`.
-        self.iter
-            .by_ref()
-            .rev()
-            .find_map(|(count, val)| if f(val) { Some(count) } else { None })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn rfold<B, G>(self, init: B, mut func: G) -> B
     where
         G: FnMut(B, Self::Item) -> B,
-    {
-        let mut f = self.f;
-        self.iter.rfold(init, |mut acc, (count, val)| {
-            if f(val) {
-                acc = func(acc, count);
-            }
-            acc
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, F> FusedIterator for Positions<I, F>
@@ -1193,8 +1193,8 @@ pub fn update<I, F>(iter: I, f: F) -> Update<I, F>
 where
     I: Iterator,
     F: FnMut(&mut I::Item),
-{
-    Update { iter, f }
+{ unreachable!() 
+
 }
 
 impl<I, F> Iterator for Update<I, F>
@@ -1204,43 +1204,43 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some(mut v) = self.iter.next() {
-            (self.f)(&mut v);
-            Some(v)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<Acc, G>(self, init: Acc, mut g: G) -> Acc
     where
         G: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut f = self.f;
-        self.iter.fold(init, move |acc, mut v| {
-            f(&mut v);
-            g(acc, v)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     // if possible, re-use inner iterator specializations in collect
     fn collect<C>(self) -> C
     where
         C: FromIterator<Self::Item>,
-    {
-        let mut f = self.f;
-        self.iter
-            .map(move |mut v| {
-                f(&mut v);
-                v
-            })
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<I, F> ExactSizeIterator for Update<I, F>
@@ -1255,14 +1255,14 @@ where
     I: DoubleEndedIterator,
     F: FnMut(&mut I::Item),
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if let Some(mut v) = self.iter.next_back() {
-            (self.f)(&mut v);
-            Some(v)
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<I, F> FusedIterator for Update<I, F>

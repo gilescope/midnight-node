@@ -26,41 +26,41 @@ use core::iter::FromIterator;
 pub struct ArrayFromIter<T, const N: usize>(pub Option<[T; N]>);
 
 impl<T, const N: usize> FromIterator<T> for ArrayFromIter<T, N> {
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        let mut buffer = uninit_buf::<T, N>();
-        let mut iter = iter.into_iter();
-        let mut buf_iter = buffer.iter_mut();
-        let mut num_written = 0;
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
 
-        loop {
-            let item = iter.next();
-            let slot = buf_iter.next();
 
-            match (item, slot) {
-                (Some(item), Some(slot)) => {
-                    num_written += 1;
-                    slot.write(item);
-                }
-                // error case, we should free the previous ones and continue
-                (Some(_), None) | (None, Some(_)) => {
-                    // SAFETY:
-                    // There are `num_written` elements fully initialized, so we can safely drop
-                    // them
-                    buffer
-                        .iter_mut()
-                        .take(num_written)
-                        .for_each(|slot| unsafe { slot.assume_init_drop() });
 
-                    return Self(None);
-                }
-                // SAFETY
-                // If this is reached, every prior iteration of the loop has matched
-                // (Some(_), Some(_)). As such, both iterators have yielded the same number of
-                // elements, so every slot has been written to
-                (None, None) => return Self(Some(unsafe { mark_initialized(buffer) })),
-            };
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

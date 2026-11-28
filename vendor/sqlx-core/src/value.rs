@@ -29,9 +29,9 @@ pub trait Value {
     fn decode<'r, T>(&'r self) -> T
     where
         T: Decode<'r, Self::Database> + Type<Self::Database>,
-    {
-        self.try_decode::<T>().unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Decode this single value into the requested type.
     ///
@@ -47,9 +47,9 @@ pub trait Value {
     fn decode_unchecked<'r, T>(&'r self) -> T
     where
         T: Decode<'r, Self::Database>,
-    {
-        self.try_decode_unchecked::<T>().unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Decode this single value into the requested type.
     ///
@@ -63,17 +63,17 @@ pub trait Value {
     fn try_decode<'r, T>(&'r self) -> Result<T, Error>
     where
         T: Decode<'r, Self::Database> + Type<Self::Database>,
-    {
-        if !self.is_null() {
-            let ty = self.type_info();
+    { unreachable!() 
 
-            if !ty.is_null() && !T::compatible(&ty) {
-                return Err(Error::Decode(mismatched_types::<Self::Database, T>(&ty)));
-            }
-        }
 
-        self.try_decode_unchecked()
-    }
+
+
+
+
+
+
+
+}
 
     /// Decode this single value into the requested type.
     ///
@@ -90,9 +90,9 @@ pub trait Value {
     fn try_decode_unchecked<'r, T>(&'r self) -> Result<T, Error>
     where
         T: Decode<'r, Self::Database>,
-    {
-        T::decode(self.as_ref()).map_err(Error::Decode)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// A reference to a single value from the database.

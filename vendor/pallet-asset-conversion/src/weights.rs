@@ -99,15 +99,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `PoolAssets::NextAssetId` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn create_pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1015`
-		//  Estimated: `6360`
-		// Minimum execution time: 100_805_000 picoseconds.
-		Weight::from_parts(105_415_000, 6360)
-			.saturating_add(T::DbWeight::get().reads(9_u64))
-			.saturating_add(T::DbWeight::get().writes(5_u64))
-	}
+	fn create_pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:1)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:2 w:1)
@@ -124,28 +124,28 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// Storage: `AssetConversion::PoolFees` (r:0 w:1)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn create_pool_with_fee() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1015`
-		//  Estimated: `6360`
-		// Minimum execution time: 104_258_000 picoseconds.
-		Weight::from_parts(108_930_000, 6360)
-			.saturating_add(T::DbWeight::get().reads(9_u64))
-			.saturating_add(T::DbWeight::get().writes(6_u64))
-	}
+	fn create_pool_with_fee() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `AssetConversion::PoolFees` (r:0 w:1)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_pool_fee() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `157`
-		//  Estimated: `3495`
-		// Minimum execution time: 16_359_000 picoseconds.
-		Weight::from_parts(17_732_000, 3495)
-			.saturating_add(T::DbWeight::get().reads(1_u64))
-			.saturating_add(T::DbWeight::get().writes(1_u64))
-	}
+	fn set_pool_fee() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -158,15 +158,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `PoolAssets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:2 w:2)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn add_liquidity() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1612`
-		//  Estimated: `11426`
-		// Minimum execution time: 156_705_000 picoseconds.
-		Weight::from_parts(164_075_000, 11426)
-			.saturating_add(T::DbWeight::get().reads(11_u64))
-			.saturating_add(T::DbWeight::get().writes(10_u64))
-	}
+	fn add_liquidity() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -177,15 +177,15 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Proof: `PoolAssets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn remove_liquidity() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1716`
-		//  Estimated: `11426`
-		// Minimum execution time: 139_667_000 picoseconds.
-		Weight::from_parts(145_676_000, 11426)
-			.saturating_add(T::DbWeight::get().reads(9_u64))
-			.saturating_add(T::DbWeight::get().writes(8_u64))
-	}
+	fn remove_liquidity() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::PoolFees` (r:3 w:0)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:4 w:4)
@@ -193,19 +193,19 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Assets::Account` (r:8 w:8)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 4]`.
-	fn swap_exact_tokens_for_tokens(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `271 + n * (419 ±0)`
-		//  Estimated: `3495 + n * (5218 ±0)`
-		// Minimum execution time: 100_422_000 picoseconds.
-		Weight::from_parts(103_421_000, 3495)
-			// Standard Error: 121_516
-			.saturating_add(Weight::from_parts(13_428_385, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(7_u64))
-			.saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(n.into())))
-			.saturating_add(T::DbWeight::get().writes((3_u64).saturating_mul(n.into())))
-			.saturating_add(Weight::from_parts(0, 5218).saturating_mul(n.into()))
-	}
+	fn swap_exact_tokens_for_tokens(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::PoolFees` (r:3 w:0)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:4 w:4)
@@ -213,19 +213,19 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `Assets::Account` (r:8 w:8)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 4]`.
-	fn swap_tokens_for_exact_tokens(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `271 + n * (419 ±0)`
-		//  Estimated: `3495 + n * (5218 ±25)`
-		// Minimum execution time: 100_804_000 picoseconds.
-		Weight::from_parts(103_507_000, 3495)
-			// Standard Error: 121_464
-			.saturating_add(Weight::from_parts(13_470_638, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(7_u64))
-			.saturating_add(T::DbWeight::get().reads((1_u64).saturating_mul(n.into())))
-			.saturating_add(T::DbWeight::get().writes((3_u64).saturating_mul(n.into())))
-			.saturating_add(Weight::from_parts(0, 5218).saturating_mul(n.into()))
-	}
+	fn swap_tokens_for_exact_tokens(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -239,29 +239,29 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 3]`.
-	fn touch(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1676`
-		//  Estimated: `6360`
-		// Minimum execution time: 53_122_000 picoseconds.
-		Weight::from_parts(57_344_527, 6360)
-			// Standard Error: 25_964
-			.saturating_add(Weight::from_parts(21_340_234, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(8_u64))
-			.saturating_add(T::DbWeight::get().writes((2_u64).saturating_mul(n.into())))
-	}
+	fn touch(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Assets::Asset` (r:2 w:0)
 	/// Proof: `Assets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Account` (r:2 w:0)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn get_reserves() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `915`
-		//  Estimated: `6360`
-		// Minimum execution time: 23_606_000 picoseconds.
-		Weight::from_parts(25_001_000, 6360)
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-	}
+	fn get_reserves() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.
@@ -280,15 +280,15 @@ impl WeightInfo for () {
 	/// Proof: `PoolAssets::NextAssetId` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn create_pool() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1015`
-		//  Estimated: `6360`
-		// Minimum execution time: 100_805_000 picoseconds.
-		Weight::from_parts(105_415_000, 6360)
-			.saturating_add(RocksDbWeight::get().reads(9_u64))
-			.saturating_add(RocksDbWeight::get().writes(5_u64))
-	}
+	fn create_pool() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:1)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `System::Account` (r:2 w:1)
@@ -305,28 +305,28 @@ impl WeightInfo for () {
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// Storage: `AssetConversion::PoolFees` (r:0 w:1)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn create_pool_with_fee() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1015`
-		//  Estimated: `6360`
-		// Minimum execution time: 104_258_000 picoseconds.
-		Weight::from_parts(108_930_000, 6360)
-			.saturating_add(RocksDbWeight::get().reads(9_u64))
-			.saturating_add(RocksDbWeight::get().writes(6_u64))
-	}
+	fn create_pool_with_fee() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `AssetConversion::PoolFees` (r:0 w:1)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
-	fn set_pool_fee() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `157`
-		//  Estimated: `3495`
-		// Minimum execution time: 16_359_000 picoseconds.
-		Weight::from_parts(17_732_000, 3495)
-			.saturating_add(RocksDbWeight::get().reads(1_u64))
-			.saturating_add(RocksDbWeight::get().writes(1_u64))
-	}
+	fn set_pool_fee() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -339,15 +339,15 @@ impl WeightInfo for () {
 	/// Proof: `PoolAssets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:2 w:2)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn add_liquidity() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1612`
-		//  Estimated: `11426`
-		// Minimum execution time: 156_705_000 picoseconds.
-		Weight::from_parts(164_075_000, 11426)
-			.saturating_add(RocksDbWeight::get().reads(11_u64))
-			.saturating_add(RocksDbWeight::get().writes(10_u64))
-	}
+	fn add_liquidity() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -358,15 +358,15 @@ impl WeightInfo for () {
 	/// Proof: `PoolAssets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn remove_liquidity() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1716`
-		//  Estimated: `11426`
-		// Minimum execution time: 139_667_000 picoseconds.
-		Weight::from_parts(145_676_000, 11426)
-			.saturating_add(RocksDbWeight::get().reads(9_u64))
-			.saturating_add(RocksDbWeight::get().writes(8_u64))
-	}
+	fn remove_liquidity() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::PoolFees` (r:3 w:0)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:4 w:4)
@@ -374,19 +374,19 @@ impl WeightInfo for () {
 	/// Storage: `Assets::Account` (r:8 w:8)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 4]`.
-	fn swap_exact_tokens_for_tokens(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `271 + n * (419 ±0)`
-		//  Estimated: `3495 + n * (5218 ±0)`
-		// Minimum execution time: 100_422_000 picoseconds.
-		Weight::from_parts(103_421_000, 3495)
-			// Standard Error: 121_516
-			.saturating_add(Weight::from_parts(13_428_385, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(7_u64))
-			.saturating_add(RocksDbWeight::get().reads((1_u64).saturating_mul(n.into())))
-			.saturating_add(RocksDbWeight::get().writes((3_u64).saturating_mul(n.into())))
-			.saturating_add(Weight::from_parts(0, 5218).saturating_mul(n.into()))
-	}
+	fn swap_exact_tokens_for_tokens(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::PoolFees` (r:3 w:0)
 	/// Proof: `AssetConversion::PoolFees` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:4 w:4)
@@ -394,19 +394,19 @@ impl WeightInfo for () {
 	/// Storage: `Assets::Account` (r:8 w:8)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[2, 4]`.
-	fn swap_tokens_for_exact_tokens(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `271 + n * (419 ±0)`
-		//  Estimated: `3495 + n * (5218 ±25)`
-		// Minimum execution time: 100_804_000 picoseconds.
-		Weight::from_parts(103_507_000, 3495)
-			// Standard Error: 121_464
-			.saturating_add(Weight::from_parts(13_470_638, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(7_u64))
-			.saturating_add(RocksDbWeight::get().reads((1_u64).saturating_mul(n.into())))
-			.saturating_add(RocksDbWeight::get().writes((3_u64).saturating_mul(n.into())))
-			.saturating_add(Weight::from_parts(0, 5218).saturating_mul(n.into()))
-	}
+	fn swap_tokens_for_exact_tokens(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `AssetConversion::Pools` (r:1 w:0)
 	/// Proof: `AssetConversion::Pools` (`max_values`: None, `max_size`: Some(30), added: 2505, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Asset` (r:2 w:2)
@@ -420,27 +420,27 @@ impl WeightInfo for () {
 	/// Storage: `PoolAssets::Account` (r:1 w:1)
 	/// Proof: `PoolAssets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
 	/// The range of component `n` is `[0, 3]`.
-	fn touch(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `1676`
-		//  Estimated: `6360`
-		// Minimum execution time: 53_122_000 picoseconds.
-		Weight::from_parts(57_344_527, 6360)
-			// Standard Error: 25_964
-			.saturating_add(Weight::from_parts(21_340_234, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(8_u64))
-			.saturating_add(RocksDbWeight::get().writes((2_u64).saturating_mul(n.into())))
-	}
+	fn touch(n: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 	/// Storage: `Assets::Asset` (r:2 w:0)
 	/// Proof: `Assets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
 	/// Storage: `Assets::Account` (r:2 w:0)
 	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
-	fn get_reserves() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `915`
-		//  Estimated: `6360`
-		// Minimum execution time: 23_606_000 picoseconds.
-		Weight::from_parts(25_001_000, 6360)
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-	}
+	fn get_reserves() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 }

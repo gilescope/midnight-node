@@ -134,30 +134,30 @@ macro_rules! READ_LINE {
 /// An application must not alternate the calls of yaml_parser_scan() with the
 /// calls of yaml_parser_parse() or yaml_parser_load(). Doing this will break
 /// the parser.
-pub unsafe fn yaml_parser_scan(parser: *mut yaml_parser_t, token: *mut yaml_token_t) -> Success {
-    __assert!(!parser.is_null());
-    __assert!(!token.is_null());
-    memset(
-        token as *mut libc::c_void,
-        0,
-        size_of::<yaml_token_t>() as libc::c_ulong,
-    );
-    if (*parser).stream_end_produced || (*parser).error != YAML_NO_ERROR {
-        return OK;
-    }
-    if !(*parser).token_available {
-        if yaml_parser_fetch_more_tokens(parser).fail {
-            return FAIL;
-        }
-    }
-    *token = DEQUEUE!((*parser).tokens);
-    (*parser).token_available = false;
-    let fresh2 = addr_of_mut!((*parser).tokens_parsed);
-    *fresh2 = (*fresh2).force_add(1);
-    if (*token).type_ == YAML_STREAM_END_TOKEN {
-        (*parser).stream_end_produced = true;
-    }
-    OK
+pub unsafe fn yaml_parser_scan(parser: *mut yaml_parser_t, token: *mut yaml_token_t) -> Success { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 unsafe fn yaml_parser_set_scanner_error(

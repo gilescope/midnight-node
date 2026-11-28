@@ -8,25 +8,25 @@ pub trait FromTypeParam: Sized {
 }
 
 impl FromTypeParam for () {
-    fn from_type_param(_: &TypeParam) -> Result<Self> {
-        Ok(())
-    }
+    fn from_type_param(_: &TypeParam) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromTypeParam for TypeParam {
-    fn from_type_param(type_param: &TypeParam) -> Result<Self> {
-        Ok(type_param.clone())
-    }
+    fn from_type_param(type_param: &TypeParam) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromTypeParam for Vec<syn::Attribute> {
-    fn from_type_param(type_param: &TypeParam) -> Result<Self> {
-        Ok(type_param.attrs.clone())
-    }
+    fn from_type_param(type_param: &TypeParam) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromTypeParam for syn::Ident {
-    fn from_type_param(type_param: &TypeParam) -> Result<Self> {
-        Ok(type_param.ident.clone())
-    }
+    fn from_type_param(type_param: &TypeParam) -> Result<Self> { unreachable!() 
+
+}
 }

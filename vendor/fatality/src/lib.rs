@@ -57,15 +57,15 @@ where
 impl<T, E: Split> Nested<T, E> for std::result::Result<T, E> {
     fn into_nested(
         self,
-    ) -> std::result::Result<std::result::Result<T, <E as Split>::Jfyi>, <E as Split>::Fatal> {
-        match self {
-            Ok(t) => Ok(Ok(t)),
-            Err(e) => match e.split() {
-                Ok(jfyi) => Ok(Err(jfyi)),
-                Err(fatal) => Err(fatal),
-            },
-        }
-    }
+    ) -> std::result::Result<std::result::Result<T, <E as Split>::Jfyi>, <E as Split>::Fatal> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

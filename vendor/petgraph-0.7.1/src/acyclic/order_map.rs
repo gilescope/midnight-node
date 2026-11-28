@@ -37,53 +37,53 @@ pub(super) struct OrderMap<N> {
 }
 
 impl<N> Default for OrderMap<N> {
-    fn default() -> Self {
-        Self {
-            pos_to_node: Default::default(),
-            node_to_pos: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<N: fmt::Debug> fmt::Debug for OrderMap<N> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("OrderMap")
-            .field("order", &self.pos_to_node)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<N: Copy> OrderMap<N> {
     pub(super) fn try_from_graph<G>(graph: G) -> Result<Self, Cycle<G::NodeId>>
     where
         G: NodeIndexable<NodeId = N> + IntoNeighborsDirected + IntoNodeIdentifiers + Visitable,
-    {
-        // Compute the topological order.
-        let topo_vec = toposort(graph, None)?;
+    { unreachable!() 
 
-        // Create the two map directions.
-        let mut pos_to_node = BTreeMap::new();
-        let mut node_to_pos = vec![TopologicalPosition::default(); graph.node_bound()];
 
-        // Populate the maps.
-        for (i, &id) in topo_vec.iter().enumerate() {
-            let pos = TopologicalPosition(i);
-            pos_to_node.insert(pos, id);
-            node_to_pos[graph.to_index(id)] = pos;
-        }
 
-        Ok(Self {
-            pos_to_node,
-            node_to_pos,
-        })
-    }
 
-    pub(super) fn with_capacity(nodes: usize) -> Self {
-        Self {
-            pos_to_node: BTreeMap::new(),
-            node_to_pos: Vec::with_capacity(nodes),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(super) fn with_capacity(nodes: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Map a node to its position in the topological order.
     ///
@@ -92,16 +92,16 @@ impl<N: Copy> OrderMap<N> {
         &self,
         id: N,
         graph: impl NodeIndexable<NodeId = N>,
-    ) -> TopologicalPosition {
-        let idx = graph.to_index(id);
-        assert!(idx < self.node_to_pos.len());
-        self.node_to_pos[idx]
-    }
+    ) -> TopologicalPosition { unreachable!() 
+
+
+
+}
 
     /// Map a position in the topological order to a node, if it exists.
-    pub(super) fn at_position(&self, pos: TopologicalPosition) -> Option<N> {
-        self.pos_to_node.get(&pos).copied()
-    }
+    pub(super) fn at_position(&self, pos: TopologicalPosition) -> Option<N> { unreachable!() 
+
+}
 
     /// Get an iterator over the nodes, ordered by their position.
     pub(super) fn nodes_iter(&self) -> impl Iterator<Item = N> + '_ {
@@ -123,40 +123,40 @@ impl<N: Copy> OrderMap<N> {
         &mut self,
         id: N,
         graph: impl NodeIndexable<NodeId = N>,
-    ) -> TopologicalPosition {
-        // The position and node index
-        let new_pos = self
-            .pos_to_node
-            .iter()
-            .next_back()
-            .map(|(TopologicalPosition(idx), _)| TopologicalPosition(idx + 1))
-            .unwrap_or_default();
-        let idx = graph.to_index(id);
+    ) -> TopologicalPosition { unreachable!() 
 
-        // Make sure the order_inv is large enough.
-        if idx >= self.node_to_pos.len() {
-            self.node_to_pos
-                .resize(graph.node_bound(), TopologicalPosition::default());
-        }
 
-        // Insert both map directions.
-        self.pos_to_node.insert(new_pos, id);
-        self.node_to_pos[idx] = new_pos;
 
-        new_pos
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove a node from the order map.
     ///
     /// Panics if the node index is out of bounds.
-    pub(super) fn remove_node(&mut self, id: N, graph: impl NodeIndexable<NodeId = N>) {
-        let idx = graph.to_index(id);
-        assert!(idx < self.node_to_pos.len());
+    pub(super) fn remove_node(&mut self, id: N, graph: impl NodeIndexable<NodeId = N>) { unreachable!() 
 
-        let pos = self.node_to_pos[idx];
-        self.node_to_pos[idx] = TopologicalPosition::default();
-        self.pos_to_node.remove(&pos);
-    }
+
+
+
+
+
+}
 
     /// Set the position of a node.
     ///
@@ -166,13 +166,13 @@ impl<N: Copy> OrderMap<N> {
         id: N,
         pos: TopologicalPosition,
         graph: impl NodeIndexable<NodeId = N>,
-    ) {
-        let idx = graph.to_index(id);
-        assert!(idx < self.node_to_pos.len());
+    ) { unreachable!() 
 
-        self.pos_to_node.insert(pos, id);
-        self.node_to_pos[idx] = pos;
-    }
+
+
+
+
+}
 }
 
 impl<G: Visitable> super::Acyclic<G> {
@@ -182,12 +182,12 @@ impl<G: Visitable> super::Acyclic<G> {
     pub fn get_position<'a>(&'a self, id: G::NodeId) -> TopologicalPosition
     where
         &'a G: NodeIndexable + GraphBase<NodeId = G::NodeId>,
-    {
-        self.order_map.get_position(id, &self.graph)
-    }
+    { unreachable!() 
+
+}
 
     /// Get the node at a given position in the topological sort, if it exists.
-    pub fn at_position(&self, pos: TopologicalPosition) -> Option<G::NodeId> {
-        self.order_map.at_position(pos)
-    }
+    pub fn at_position(&self, pos: TopologicalPosition) -> Option<G::NodeId> { unreachable!() 
+
+}
 }

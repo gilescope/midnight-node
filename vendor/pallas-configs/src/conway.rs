@@ -69,20 +69,20 @@ pub struct Fraction {
 }
 
 impl From<Fraction> for pallas_primitives::conway::RationalNumber {
-    fn from(value: Fraction) -> Self {
-        Self {
-            numerator: value.numerator,
-            denominator: value.denominator,
-        }
-    }
+    fn from(value: Fraction) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
-pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> {
-    let file = std::fs::File::open(path)?;
-    let reader = std::io::BufReader::new(file);
-    let parsed: GenesisFile = serde_json::from_reader(reader)?;
+pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> { unreachable!() 
 
-    Ok(parsed)
+
+
+
+
 }
 
 #[cfg(test)]

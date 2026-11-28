@@ -332,9 +332,9 @@ struct IteratorIndex(usize);
 impl Index<IteratorIndex> for Vec<ClosestPeersIter> {
     type Output = ClosestPeersIter;
 
-    fn index(&self, index: IteratorIndex) -> &Self::Output {
-        &self[index.0]
-    }
+    fn index(&self, index: IteratorIndex) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl IndexMut<IteratorIndex> for Vec<ClosestPeersIter> {

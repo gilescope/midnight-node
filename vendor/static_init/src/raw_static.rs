@@ -34,9 +34,9 @@ mod static_impl {
 
     #[doc(hidden)]
     #[inline]
-    pub fn __set_init_prio(v: i32) {
-        CUR_INIT_PRIO.store(v, Ordering::Relaxed);
-    }
+    pub fn __set_init_prio(v: i32) { unreachable!() 
+
+}
 
     impl<T> Static<T> {
         #[inline]
@@ -58,90 +58,90 @@ mod static_impl {
         /// # Safety
         /// this shall referer to Self and shall not
         /// be used when the variable is otherwise borrowed
-        pub fn set_to(this: &mut Self, v: T) {
-                this.0 = MaybeUninit::new(v);
-                this.2.store(1, Ordering::Relaxed);
-        }
+        pub fn set_to(this: &mut Self, v: T) { unreachable!() 
+
+
+}
 
         #[inline]
         /// # Safety
         ///
         /// The objet should not be accessed after this call
-        pub unsafe fn drop(this: &mut Self) {
-            if let FinalyMode::ProgramDestructor(prio) = (*this).1.drop_mode {
-                CUR_DROP_PRIO.store(prio as i32, Ordering::Relaxed);
-                this.0.as_mut_ptr().drop_in_place();
-                CUR_DROP_PRIO.store(i32::MIN, Ordering::Relaxed);
-            } else {
-                this.0.as_mut_ptr().drop_in_place();
-            };
-            this.2.store(2, Ordering::Relaxed);
-        }
+        pub unsafe fn drop(this: &mut Self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 
     #[inline]
-    fn check_access(info: &StaticInfo, status: i32) {
-        if status == 0 {
-            core::panic!(
-                "Attempt to access variable {:#?} before it is initialized during initialization \
-                 priority {prio}. Tip: increase init priority of this static to a value larger than \
-                 {prio} (attribute syntax: `#[dynamic(init=<prio>)]`)",
-                info,
-                prio = CUR_INIT_PRIO.load(Ordering::Relaxed)
-            )
-        }
-        if status == 2 {
-            core::panic!(
-                "Attempt to access variable {:#?} after it was destroyed during destruction \
-                 priority {prio}. Tip increase drop priority of this static to a value larger \
-                 than {prio} (attribute syntax: `#[dynamic(drop=<prio>)]`)",
-                info,
-                prio = CUR_DROP_PRIO.load(Ordering::Relaxed)
-            )
-        }
-        let init_prio = CUR_INIT_PRIO.load(Ordering::Relaxed);
-        let drop_prio = CUR_DROP_PRIO.load(Ordering::Relaxed);
+    fn check_access(info: &StaticInfo, status: i32) { unreachable!() 
 
-        if let FinalyMode::ProgramDestructor(prio) = &info.drop_mode {
-            match drop_prio.cmp(&(*prio as i32)) {
-                Equal => core::panic!(
-                    "This access to variable {:#?} is not sequenced before to its drop. Tip \
-                     increase drop priority of this static to a value larger than {prio} \
-                     (attribute syntax: `#[dynamic(drop=<prio>)]`)",
-                    info,
-                    prio = drop_prio
-                ),
-                Greater => core::panic!(
-                    "Unexpected initialization order while accessing {:#?} from drop priority {}. \
-                     This is a bug of `static_init` library, please report \"
-             the issue inside `static_init` repository.",
-                    info,
-                    drop_prio
-                ),
-                Less => (),
-            }
-        }
 
-        if let InitMode::ProgramConstructor(prio) = &info.init_mode {
-            match init_prio.cmp(&(*prio as i32)) {
-                Equal => core::panic!(
-                    "This access to variable {:#?} is not sequenced after construction of this \
-                     static. Tip increase init priority of this static to a value larger than \
-                     {prio} (attribute syntax: `#[dynamic(init=<prio>)]`)",
-                    info,
-                    prio = init_prio
-                ),
-                Greater => core::panic!(
-                    "Unexpected initialization order while accessing {:#?} from init priority {}. \
-                     This is a bug of `static_init` library, please report \"
-             the issue inside `static_init` repository.",
-                    info,
-                    init_prio,
-                ),
-                Less => (),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     impl<T> Deref for Static<T> {
         type Target = T;
@@ -186,16 +186,16 @@ mod static_impl {
         /// # Safety
         ///
         /// The reference to self should be unique.
-        pub fn set_to(this: &mut Self, v: T) {
-            Static::set_to(&mut this.0, v)
-        }
+        pub fn set_to(this: &mut Self, v: T) { unreachable!() 
+
+}
         #[inline]
         /// # Safety
         ///
         /// The objet should not be accessed after this call
-        pub unsafe fn drop(this: &mut Self) {
-            Static::<T>::drop(&mut this.0);
-        }
+        pub unsafe fn drop(this: &mut Self) { unreachable!() 
+
+}
     }
 
     impl<T> Deref for ConstStatic<T> {
@@ -257,9 +257,9 @@ mod static_impl {
         #[inline]
         /// # Safety
         /// The object shall not already be borrowed
-        pub fn set_to(this: &mut Self, v: T) {
-                this.0.write(v);
-        }
+        pub fn set_to(this: &mut Self, v: T) { unreachable!() 
+
+}
 
         #[inline]
         /// Drop the inner object
@@ -267,15 +267,15 @@ mod static_impl {
         /// # Safety
         ///
         /// The object should have been previously initialized
-        pub unsafe fn drop(this: &mut Self) {
-            unsafe {
-                // SAFETY:
-                // as long as it has been initialized, => requirement from safety section
-                // and the static is not borowed otherwise => requirement from the use of 
-                // the static
-                core::ptr::drop_in_place(this.0.as_mut_ptr());
-            }
-        }
+        pub unsafe fn drop(this: &mut Self) { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl<T> Deref for Static<T> {
@@ -318,16 +318,16 @@ mod static_impl {
         /// # Safety
         ///
         /// this shall no already be borrowed
-        pub fn set_to(this: &mut Self, v: T) {
-            Static::<T>::set_to(&mut this.0, v) 
-        }
+        pub fn set_to(this: &mut Self, v: T) { unreachable!() 
+
+}
         #[inline]
         /// # Safety
         ///
         /// The object should have been previously initialized
-        pub unsafe fn drop(this: &mut Self) {
-            Static::<T>::drop(&mut this.0);
-        }
+        pub unsafe fn drop(this: &mut Self) { unreachable!() 
+
+}
     }
 
     impl<T> Deref for ConstStatic<T> {

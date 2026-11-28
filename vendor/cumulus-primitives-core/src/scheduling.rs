@@ -68,9 +68,9 @@ impl SchedulingInfoPayload {
 		claim_queue_offset: u8,
 		peer_id: ApprovedPeerId,
 		internal_scheduling_parent: polkadot_primitives::Hash,
-	) -> Self {
-		Self { core_selector, claim_queue_offset, peer_id, internal_scheduling_parent }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 /// V3 scheduling proof included in the POV.
@@ -114,12 +114,12 @@ impl SchedulingProof {
 	/// Returns the hash of the first/newest header in `header_chain` if non-empty, otherwise
 	/// falls back to `internal_scheduling_parent_header.hash()` (the ISP coincides with the
 	/// scheduling parent when the parachain runs with `relay_parent_offset = 0`).
-	pub fn scheduling_parent(&self) -> polkadot_primitives::Hash {
-		self.header_chain
-			.first()
-			.map(BlakeTwo256::hash_of)
-			.unwrap_or_else(|| self.internal_scheduling_parent_header.hash())
-	}
+	pub fn scheduling_parent(&self) -> polkadot_primitives::Hash { unreachable!() 
+
+
+
+
+}
 }
 
 /// Verifier for V3 scheduling.
@@ -142,7 +142,7 @@ pub trait VerifySchedulingSignature {
 impl VerifySchedulingSignature for () {
 	const V3_SCHEDULING_ENABLED: bool = false;
 
-	fn verify(_signed_info: &SignedSchedulingInfo, _relay_slot: Slot) -> bool {
-		true
-	}
+	fn verify(_signed_info: &SignedSchedulingInfo, _relay_slot: Slot) -> bool { unreachable!() 
+
+}
 }

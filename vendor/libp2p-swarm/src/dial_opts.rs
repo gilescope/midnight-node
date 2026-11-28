@@ -106,9 +106,9 @@ impl DialOpts {
     ///      .address("/ip6/::1/tcp/12345".parse().unwrap())
     ///      .build();
     ///   ```
-    pub fn unknown_peer_id() -> WithoutPeerId {
-        WithoutPeerId {}
-    }
+    pub fn unknown_peer_id() -> WithoutPeerId { unreachable!() 
+
+}
 
     /// Retrieves the [`PeerId`] from the [`DialOpts`] if specified or otherwise tries to extract it
     /// from the multihash in the `/p2p` part of the address, if present.
@@ -161,9 +161,9 @@ impl DialOpts {
 }
 
 impl From<Multiaddr> for DialOpts {
-    fn from(address: Multiaddr) -> Self {
-        DialOpts::unknown_peer_id().address(address).build()
-    }
+    fn from(address: Multiaddr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PeerId> for DialOpts {
@@ -183,30 +183,30 @@ pub struct WithPeerId {
 
 impl WithPeerId {
     /// Specify a [`PeerCondition`] for the dial.
-    pub fn condition(mut self, condition: PeerCondition) -> Self {
-        self.condition = condition;
-        self
-    }
+    pub fn condition(mut self, condition: PeerCondition) -> Self { unreachable!() 
+
+
+}
 
     /// Override
     /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub fn override_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self {
-        self.dial_concurrency_factor_override = Some(factor);
-        self
-    }
+    pub fn override_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
+
+
+}
 
     /// Specify a set of addresses to be used to dial the known peer.
-    pub fn addresses(self, addresses: Vec<Multiaddr>) -> WithPeerIdWithAddresses {
-        WithPeerIdWithAddresses {
-            peer_id: self.peer_id,
-            condition: self.condition,
-            addresses,
-            extend_addresses_through_behaviour: false,
-            role_override: self.role_override,
-            dial_concurrency_factor_override: self.dial_concurrency_factor_override,
-            port_use: self.port_use,
-        }
-    }
+    pub fn addresses(self, addresses: Vec<Multiaddr>) -> WithPeerIdWithAddresses { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn_override_role!();
     fn_allocate_new_port!();
@@ -239,41 +239,41 @@ pub struct WithPeerIdWithAddresses {
 
 impl WithPeerIdWithAddresses {
     /// Specify a [`PeerCondition`] for the dial.
-    pub fn condition(mut self, condition: PeerCondition) -> Self {
-        self.condition = condition;
-        self
-    }
+    pub fn condition(mut self, condition: PeerCondition) -> Self { unreachable!() 
+
+
+}
 
     /// In addition to the provided addresses, extend the set via
     /// [`NetworkBehaviour::handle_pending_outbound_connection`](crate::behaviour::NetworkBehaviour::handle_pending_outbound_connection).
-    pub fn extend_addresses_through_behaviour(mut self) -> Self {
-        self.extend_addresses_through_behaviour = true;
-        self
-    }
+    pub fn extend_addresses_through_behaviour(mut self) -> Self { unreachable!() 
+
+
+}
 
     fn_override_role!();
     fn_allocate_new_port!();
 
     /// Override
     /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub fn override_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self {
-        self.dial_concurrency_factor_override = Some(factor);
-        self
-    }
+    pub fn override_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
+
+
+}
 
     /// Build the final [`DialOpts`].
-    pub fn build(self) -> DialOpts {
-        DialOpts {
-            peer_id: Some(self.peer_id),
-            condition: self.condition,
-            addresses: self.addresses,
-            extend_addresses_through_behaviour: self.extend_addresses_through_behaviour,
-            role_override: self.role_override,
-            dial_concurrency_factor_override: self.dial_concurrency_factor_override,
-            connection_id: ConnectionId::next(),
-            port_use: self.port_use,
-        }
-    }
+    pub fn build(self) -> DialOpts { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -281,13 +281,13 @@ pub struct WithoutPeerId {}
 
 impl WithoutPeerId {
     /// Specify a single address to dial the unknown peer.
-    pub fn address(self, address: Multiaddr) -> WithoutPeerIdWithAddress {
-        WithoutPeerIdWithAddress {
-            address,
-            role_override: Endpoint::Dialer,
-            port_use: PortUse::Reuse,
-        }
-    }
+    pub fn address(self, address: Multiaddr) -> WithoutPeerIdWithAddress { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -302,18 +302,18 @@ impl WithoutPeerIdWithAddress {
     fn_allocate_new_port!();
 
     /// Build the final [`DialOpts`].
-    pub fn build(self) -> DialOpts {
-        DialOpts {
-            peer_id: None,
-            condition: PeerCondition::Always,
-            addresses: vec![self.address],
-            extend_addresses_through_behaviour: false,
-            role_override: self.role_override,
-            dial_concurrency_factor_override: None,
-            connection_id: ConnectionId::next(),
-            port_use: self.port_use,
-        }
-    }
+    pub fn build(self) -> DialOpts { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The available conditions under which a new dialing attempt to

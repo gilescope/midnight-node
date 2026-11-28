@@ -155,9 +155,9 @@ where
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        (**self).encode_as_type_to(type_id, types, out)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T> EncodeAsType for [T]
@@ -191,9 +191,9 @@ impl<T> EncodeAsType for PhantomData<T> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        ().encode_as_type_to(type_id, types, out)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T: EncodeAsType, E: EncodeAsType> EncodeAsType for Result<T, E> {
@@ -202,20 +202,20 @@ impl<T: EncodeAsType, E: EncodeAsType> EncodeAsType for Result<T, E> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        match self {
-            Ok(v) => Variant {
-                name: "Ok",
-                fields: Composite::new([(None, CompositeField::new(v))].iter().copied()),
-            }
-            .encode_variant_as_type_to(type_id, types, out),
-            Err(e) => Variant {
-                name: "Err",
-                fields: Composite::new([(None, CompositeField::new(e))].iter().copied()),
-            }
-            .encode_variant_as_type_to(type_id, types, out),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: EncodeAsType> EncodeAsType for Option<T> {
@@ -224,20 +224,20 @@ impl<T: EncodeAsType> EncodeAsType for Option<T> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        match self {
-            Some(v) => Variant {
-                name: "Some",
-                fields: Composite::new([(None, CompositeField::new(v))].iter().copied()),
-            }
-            .encode_variant_as_type_to(type_id, types, out),
-            None => Variant {
-                name: "None",
-                fields: Composite::new([].iter().copied()),
-            }
-            .encode_variant_as_type_to(type_id, types, out),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Encode any numeric type implementing ToNumber, above, into the type ID given.
@@ -420,23 +420,23 @@ impl<K: AsRef<str>, V: EncodeAsType> EncodeAsType for BTreeMap<K, V> {
         type_id: R::TypeId,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        let v = visitor::new((type_id.clone(), out), |(type_id, out), _| {
-            Composite::new(
-                self.iter()
-                    .map(|(k, v)| (Some(k.as_ref()), CompositeField::new(v))),
-            )
-            .encode_composite_as_type_to(type_id, types, out)
-        })
-        .visit_array(|(type_id, out), _, _| {
-            encode_iterable_sequence_to(self.len(), self.values(), type_id, types, out)
-        })
-        .visit_sequence(|(type_id, out), _, _| {
-            encode_iterable_sequence_to(self.len(), self.values(), type_id, types, out)
-        });
+    ) -> Result<(), Error> { unreachable!() 
 
-        resolve_type_and_encode(types, type_id, v)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<K: AsRef<str>, V: EncodeAsType> EncodeAsFields for BTreeMap<K, V> {
     fn encode_as_fields_to<R: TypeResolver>(
@@ -444,13 +444,13 @@ impl<K: AsRef<str>, V: EncodeAsType> EncodeAsFields for BTreeMap<K, V> {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        Composite::new(
-            self.iter()
-                .map(|(k, v)| (Some(k.as_ref()), CompositeField::new(v))),
-        )
-        .encode_composite_fields_to(fields, types, out)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize, V: EncodeAsType> EncodeAsFields for [V; N] {
@@ -459,10 +459,10 @@ impl<const N: usize, V: EncodeAsType> EncodeAsFields for [V; N] {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        Composite::new(self.iter().map(|v| (None, CompositeField::new(v))))
-            .encode_composite_fields_to(fields, types, out)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 impl<V: EncodeAsType> EncodeAsFields for &[V] {
@@ -471,10 +471,10 @@ impl<V: EncodeAsType> EncodeAsFields for &[V] {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        Composite::new(self.iter().map(|v| (None, CompositeField::new(v))))
-            .encode_composite_fields_to(fields, types, out)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 impl<V: EncodeAsType> EncodeAsFields for Vec<V> {
@@ -529,16 +529,16 @@ impl EncodeAsFields for () {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         _types: &R,
         _out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        if fields.len() != 0 {
-            Err(Error::new(ErrorKind::WrongLength {
-                actual_len: 0,
-                expected_len: fields.len(),
-            }))
-        } else {
-            Ok(())
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Generate EncodeAsType impls for simple types that can be easily transformed

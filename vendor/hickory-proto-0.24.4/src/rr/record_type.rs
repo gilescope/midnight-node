@@ -159,34 +159,34 @@ impl RecordType {
 
     /// Returns true if this is a DNSSEC RecordType
     #[inline]
-    pub fn is_dnssec(self) -> bool {
-        matches!(
-            self,
-            Self::DNSKEY
-                | Self::CDNSKEY
-                | Self::CDS
-                | Self::DS
-                | Self::KEY
-                | Self::NSEC
-                | Self::NSEC3
-                | Self::NSEC3PARAM
-                | Self::RRSIG
-                | Self::SIG
-                | Self::TSIG
-        )
-    }
+    pub fn is_dnssec(self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if this is an RRSIG RecordType
     #[inline]
-    pub fn is_rrsig(self) -> bool {
-        self == Self::RRSIG
-    }
+    pub fn is_rrsig(self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if this is a Zero (unspecified) RecordType
     #[inline]
-    pub fn is_zero(self) -> bool {
-        self == Self::ZERO
-    }
+    pub fn is_zero(self) -> bool { unreachable!() 
+
+}
 }
 
 impl FromStr for RecordType {
@@ -201,46 +201,46 @@ impl FromStr for RecordType {
     /// let var: RecordType = RecordType::from_str("A").unwrap();
     /// assert_eq!(RecordType::A, var);
     /// ```
-    fn from_str(str: &str) -> ProtoResult<Self> {
-        // TODO missing stuff?
-        debug_assert!(str.chars().all(|x| !char::is_ascii_lowercase(&x)));
-        match str {
-            "A" => Ok(Self::A),
-            "AAAA" => Ok(Self::AAAA),
-            "ANAME" => Ok(Self::ANAME),
-            "AXFR" => Ok(Self::AXFR),
-            "CAA" => Ok(Self::CAA),
-            "CDNSKEY" => Ok(Self::CDNSKEY),
-            "CDS" => Ok(Self::CDS),
-            "CNAME" => Ok(Self::CNAME),
-            "CSYNC" => Ok(Self::CSYNC),
-            "DNSKEY" => Ok(Self::DNSKEY),
-            "DS" => Ok(Self::DS),
-            "HINFO" => Ok(Self::HINFO),
-            "HTTPS" => Ok(Self::HTTPS),
-            "KEY" => Ok(Self::KEY),
-            "MX" => Ok(Self::MX),
-            "NAPTR" => Ok(Self::NAPTR),
-            "NSEC" => Ok(Self::NSEC),
-            "NSEC3" => Ok(Self::NSEC3),
-            "NSEC3PARAM" => Ok(Self::NSEC3PARAM),
-            "NS" => Ok(Self::NS),
-            "NULL" => Ok(Self::NULL),
-            "OPENPGPKEY" => Ok(Self::OPENPGPKEY),
-            "PTR" => Ok(Self::PTR),
-            "RRSIG" => Ok(Self::RRSIG),
-            "SIG" => Ok(Self::SIG),
-            "SOA" => Ok(Self::SOA),
-            "SRV" => Ok(Self::SRV),
-            "SSHFP" => Ok(Self::SSHFP),
-            "SVCB" => Ok(Self::SVCB),
-            "TLSA" => Ok(Self::TLSA),
-            "TXT" => Ok(Self::TXT),
-            "TSIG" => Ok(Self::TSIG),
-            "ANY" | "*" => Ok(Self::ANY),
-            _ => Err(ProtoErrorKind::UnknownRecordTypeStr(str.to_string()).into()),
-        }
-    }
+    fn from_str(str: &str) -> ProtoResult<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<u16> for RecordType {

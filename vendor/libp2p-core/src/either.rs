@@ -41,51 +41,51 @@ where
     fn poll_inbound(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<Self::Substream, Self::Error>> {
-        match self.as_pin_mut() {
-            future::Either::Left(inner) => inner
-                .poll_inbound(cx)
-                .map_ok(future::Either::Left)
-                .map_err(Either::Left),
-            future::Either::Right(inner) => inner
-                .poll_inbound(cx)
-                .map_ok(future::Either::Right)
-                .map_err(Either::Right),
-        }
-    }
+    ) -> Poll<Result<Self::Substream, Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn poll_outbound(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<Self::Substream, Self::Error>> {
-        match self.as_pin_mut() {
-            future::Either::Left(inner) => inner
-                .poll_outbound(cx)
-                .map_ok(future::Either::Left)
-                .map_err(Either::Left),
-            future::Either::Right(inner) => inner
-                .poll_outbound(cx)
-                .map_ok(future::Either::Right)
-                .map_err(Either::Right),
-        }
-    }
+    ) -> Poll<Result<Self::Substream, Self::Error>> { unreachable!() 
 
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        match self.as_pin_mut() {
-            future::Either::Left(inner) => inner.poll_close(cx).map_err(Either::Left),
-            future::Either::Right(inner) => inner.poll_close(cx).map_err(Either::Right),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+
+}
 
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<StreamMuxerEvent, Self::Error>> {
-        match self.as_pin_mut() {
-            future::Either::Left(inner) => inner.poll(cx).map_err(Either::Left),
-            future::Either::Right(inner) => inner.poll(cx).map_err(Either::Right),
-        }
-    }
+    ) -> Poll<Result<StreamMuxerEvent, Self::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implements `Future` and dispatches all method calls to either `First` or `Second`.

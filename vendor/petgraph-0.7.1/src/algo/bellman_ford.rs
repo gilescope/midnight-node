@@ -85,27 +85,27 @@ pub fn bellman_ford<G>(
 where
     G: NodeCount + IntoNodeIdentifiers + IntoEdges + NodeIndexable,
     G::EdgeWeight: FloatMeasure,
-{
-    let ix = |i| g.to_index(i);
+{ unreachable!() 
 
-    // Step 1 and Step 2: initialize and relax
-    let (distances, predecessors) = bellman_ford_initialize_relax(g, source);
 
-    // Step 3: check for negative weight cycle
-    for i in g.node_identifiers() {
-        for edge in g.edges(i) {
-            let j = edge.target();
-            let w = *edge.weight();
-            if distances[ix(i)] + w < distances[ix(j)] {
-                return Err(NegativeCycle(()));
-            }
-        }
-    }
 
-    Ok(Paths {
-        distances,
-        predecessors,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// \[Generic\] Find the path of a negative cycle reachable from node `source`.
@@ -145,65 +145,65 @@ pub fn find_negative_cycle<G>(g: G, source: G::NodeId) -> Option<Vec<G::NodeId>>
 where
     G: NodeCount + IntoNodeIdentifiers + IntoEdges + NodeIndexable + Visitable,
     G::EdgeWeight: FloatMeasure,
-{
-    let ix = |i| g.to_index(i);
-    let mut path = Vec::<G::NodeId>::new();
+{ unreachable!() 
 
-    // Step 1: initialize and relax
-    let (distance, predecessor) = bellman_ford_initialize_relax(g, source);
 
-    // Step 2: Check for negative weight cycle
-    'outer: for i in g.node_identifiers() {
-        for edge in g.edges(i) {
-            let j = edge.target();
-            let w = *edge.weight();
-            if distance[ix(i)] + w < distance[ix(j)] {
-                // Step 3: negative cycle found
-                let start = j;
-                let mut node = start;
-                let mut visited = g.visit_map();
-                // Go backward in the predecessor chain
-                loop {
-                    let ancestor = match predecessor[ix(node)] {
-                        Some(predecessor_node) => predecessor_node,
-                        None => node, // no predecessor, self cycle
-                    };
-                    // We have only 2 ways to find the cycle and break the loop:
-                    // 1. start is reached
-                    if ancestor == start {
-                        path.push(ancestor);
-                        break;
-                    }
-                    // 2. some node was reached twice
-                    else if visited.is_visited(&ancestor) {
-                        // Drop any node in path that is before the first ancestor
-                        let pos = path
-                            .iter()
-                            .position(|&p| p == ancestor)
-                            .expect("we should always have a position");
-                        path = path[pos..path.len()].to_vec();
 
-                        break;
-                    }
 
-                    // None of the above, some middle path node
-                    path.push(ancestor);
-                    visited.visit(ancestor);
-                    node = ancestor;
-                }
-                // We are done here
-                break 'outer;
-            }
-        }
-    }
-    if !path.is_empty() {
-        // Users will probably need to follow the path of the negative cycle
-        // so it should be in the reverse order than it was found by the algorithm.
-        path.reverse();
-        Some(path)
-    } else {
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Perform Step 1 and Step 2 of the Bellman-Ford algorithm.

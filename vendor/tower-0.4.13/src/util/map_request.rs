@@ -16,28 +16,28 @@ impl<S, F> fmt::Debug for MapRequest<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapRequest")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, F> MapRequest<S, F> {
     /// Creates a new [`MapRequest`] service.
-    pub fn new(inner: S, f: F) -> Self {
-        MapRequest { inner, f }
-    }
+    pub fn new(inner: S, f: F) -> Self { unreachable!() 
+
+}
 
     /// Returns a new [`Layer`] that produces [`MapRequest`] services.
     ///
     /// This is a convenience function that simply calls [`MapRequestLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapRequestLayer<F> {
-        MapRequestLayer { f }
-    }
+    pub fn layer(f: F) -> MapRequestLayer<F> { unreachable!() 
+
+}
 }
 
 impl<S, F, R1, R2> Service<R1> for MapRequest<S, F>
@@ -50,14 +50,14 @@ where
     type Future = S::Future;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), S::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, request: R1) -> S::Future {
-        self.inner.call((self.f)(request))
-    }
+    fn call(&mut self, request: R1) -> S::Future { unreachable!() 
+
+}
 }
 
 /// A [`Layer`] that produces [`MapRequest`] services.
@@ -70,9 +70,9 @@ pub struct MapRequestLayer<F> {
 
 impl<F> MapRequestLayer<F> {
     /// Creates a new [`MapRequestLayer`].
-    pub fn new(f: F) -> Self {
-        MapRequestLayer { f }
-    }
+    pub fn new(f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, F> Layer<S> for MapRequestLayer<F>
@@ -81,10 +81,10 @@ where
 {
     type Service = MapRequest<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        MapRequest {
-            f: self.f.clone(),
-            inner,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }

@@ -125,15 +125,15 @@ use sp_core::traits::SpawnNamed;
 pub struct SpawnGlue<S>(pub S);
 
 impl<S> AsRef<S> for SpawnGlue<S> {
-	fn as_ref(&self) -> &S {
-		&self.0
-	}
+	fn as_ref(&self) -> &S { unreachable!() 
+
+}
 }
 
 impl<S: Clone> Clone for SpawnGlue<S> {
-	fn clone(&self) -> Self {
-		Self(self.0.clone())
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<S: SpawnNamed + Clone + Send + Sync> crate::gen::Spawner for SpawnGlue<S> {
@@ -142,17 +142,17 @@ impl<S: SpawnNamed + Clone + Send + Sync> crate::gen::Spawner for SpawnGlue<S> {
 		name: &'static str,
 		group: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		SpawnNamed::spawn_blocking(&self.0, name, group, future)
-	}
+	) { unreachable!() 
+
+}
 	fn spawn(
 		&self,
 		name: &'static str,
 		group: Option<&'static str>,
 		future: futures::future::BoxFuture<'static, ()>,
-	) {
-		SpawnNamed::spawn(&self.0, name, group, future)
-	}
+	) { unreachable!() 
+
+}
 }
 
 /// Whether a header supports parachain consensus or not.
@@ -181,19 +181,19 @@ pub struct Handle(OverseerHandle);
 
 impl Handle {
 	/// Create a new [`Handle`].
-	pub fn new(raw: OverseerHandle) -> Self {
-		Self(raw)
-	}
+	pub fn new(raw: OverseerHandle) -> Self { unreachable!() 
+
+}
 
 	/// Inform the `Overseer` that that some block was imported.
-	pub async fn block_imported(&mut self, block: BlockInfo) {
-		self.send_and_log_error(Event::BlockImported(block)).await
-	}
+	pub async fn block_imported(&mut self, block: BlockInfo) { unreachable!() 
+
+}
 
 	/// Send some message with normal priority to one of the `Subsystem`s.
-	pub async fn send_msg(&mut self, msg: impl Into<AllMessages>, origin: &'static str) {
-		self.send_msg_with_priority(msg, origin, PriorityLevel::Normal).await
-	}
+	pub async fn send_msg(&mut self, msg: impl Into<AllMessages>, origin: &'static str) { unreachable!() 
+
+}
 
 	/// Send some message with the specified priority to one of the `Subsystem`s.
 	pub async fn send_msg_with_priority(
@@ -201,10 +201,10 @@ impl Handle {
 		msg: impl Into<AllMessages>,
 		origin: &'static str,
 		priority: PriorityLevel,
-	) {
-		self.send_and_log_error(Event::MsgToSubsystem { msg: msg.into(), origin, priority })
-			.await
-	}
+	) { unreachable!() 
+
+
+}
 
 	/// Send a message not providing an origin.
 	#[inline(always)]
@@ -213,9 +213,9 @@ impl Handle {
 	}
 
 	/// Inform the `Overseer` that some block was finalized.
-	pub async fn block_finalized(&mut self, block: BlockInfo) {
-		self.send_and_log_error(Event::BlockFinalized(block)).await
-	}
+	pub async fn block_finalized(&mut self, block: BlockInfo) { unreachable!() 
+
+}
 
 	/// Wait for a block with the given hash to be in the active-leaves set.
 	///
@@ -227,25 +227,25 @@ impl Handle {
 		&mut self,
 		hash: Hash,
 		response_channel: oneshot::Sender<SubsystemResult<()>>,
-	) {
-		self.send_and_log_error(Event::ExternalRequest(ExternalRequest::WaitForActivation {
-			hash,
-			response_channel,
-		}))
-		.await;
-	}
+	) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Tell `Overseer` to shutdown.
-	pub async fn stop(&mut self) {
-		self.send_and_log_error(Event::Stop).await;
-	}
+	pub async fn stop(&mut self) { unreachable!() 
+
+}
 
 	/// Most basic operation, to stop a server.
-	async fn send_and_log_error(&mut self, event: Event) {
-		if self.0.send(event).await.is_err() {
-			gum::info!(target: LOG_TARGET, "Failed to send an event to Overseer");
-		}
-	}
+	async fn send_and_log_error(&mut self, event: Event) { unreachable!() 
+
+
+
+}
 }
 
 /// An event telling the `Overseer` on the particular block
@@ -267,25 +267,25 @@ pub struct BlockInfo {
 }
 
 impl From<BlockImportNotification<Block>> for BlockInfo {
-	fn from(n: BlockImportNotification<Block>) -> Self {
-		let hash = n.hash;
-		let parent_hash = n.header.parent_hash;
-		let number = n.header.number;
-		let unpin_handle = n.into_unpin_handle();
+	fn from(n: BlockImportNotification<Block>) -> Self { unreachable!() 
 
-		BlockInfo { hash, parent_hash, number, unpin_handle }
-	}
+
+
+
+
+
+}
 }
 
 impl From<FinalityNotification<Block>> for BlockInfo {
-	fn from(n: FinalityNotification<Block>) -> Self {
-		let hash = n.hash;
-		let parent_hash = n.header.parent_hash;
-		let number = n.header.number;
-		let unpin_handle = n.into_unpin_handle();
+	fn from(n: FinalityNotification<Block>) -> Self { unreachable!() 
 
-		BlockInfo { hash, parent_hash, number, unpin_handle }
-	}
+
+
+
+
+
+}
 }
 
 /// An event from outside the overseer scope, such
@@ -331,31 +331,31 @@ pub enum ExternalRequest {
 
 /// Glues together the [`Overseer`] and `BlockchainEvents` by forwarding
 /// import and finality notifications into the [`OverseerHandle`].
-pub async fn forward_events<P: BlockchainEvents<Block>>(client: Arc<P>, mut handle: Handle) {
-	let mut finality = client.finality_notification_stream();
-	let mut imports = client.import_notification_stream();
+pub async fn forward_events<P: BlockchainEvents<Block>>(client: Arc<P>, mut handle: Handle) { unreachable!() 
 
-	loop {
-		select! {
-			f = finality.next() => {
-				match f {
-					Some(block) => {
-						handle.block_finalized(block.into()).await;
-					}
-					None => break,
-				}
-			},
-			i = imports.next() => {
-				match i {
-					Some(block) => {
-						handle.block_imported(block.into()).await;
-					}
-					None => break,
-				}
-			},
-			complete => break,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create a new instance of the [`Overseer`] with a fixed set of [`Subsystem`]s.
@@ -680,73 +680,73 @@ pub fn spawn_metronome_metrics<S, SupportsParachains>(
 where
 	S: Spawner,
 	SupportsParachains: HeadSupportsParachains,
-{
-	struct ExtractNameAndMeters;
+{ unreachable!() 
 
-	impl<'a, T: 'a> MapSubsystem<&'a OrchestratedSubsystem<T>> for ExtractNameAndMeters {
-		type Output = Option<(&'static str, SubsystemMeters)>;
 
-		fn map_subsystem(&self, subsystem: &'a OrchestratedSubsystem<T>) -> Self::Output {
-			subsystem
-				.instance
-				.as_ref()
-				.map(|instance| (instance.name, instance.meters.clone()))
-		}
-	}
-	let subsystem_meters = overseer.map_subsystems(ExtractNameAndMeters);
 
-	#[cfg(any(target_os = "linux", feature = "jemalloc-allocator"))]
-	let collect_memory_stats: Box<dyn Fn(&OverseerMetrics) + Send> =
-		match memory_stats::MemoryAllocationTracker::new() {
-			Ok(memory_stats) => {
-				Box::new(move |metrics: &OverseerMetrics| match memory_stats.snapshot() {
-					Ok(memory_stats_snapshot) => {
-						gum::trace!(
-							target: LOG_TARGET,
-							"memory_stats: {:?}",
-							&memory_stats_snapshot
-						);
-						metrics.memory_stats_snapshot(memory_stats_snapshot);
-					},
-					Err(e) => {
-						gum::debug!(target: LOG_TARGET, "Failed to obtain memory stats: {:?}", e)
-					},
-				})
-			},
-			Err(_) => {
-				gum::debug!(
-					target: LOG_TARGET,
-					"Memory allocation tracking is not supported by the allocator.",
-				);
 
-				Box::new(|_| {})
-			},
-		};
 
-	#[cfg(not(any(target_os = "linux", feature = "jemalloc-allocator")))]
-	let collect_memory_stats: Box<dyn Fn(&OverseerMetrics) + Send> = Box::new(|_| {});
 
-	let metronome = Metronome::new(std::time::Duration::from_millis(950)).for_each(move |_| {
-		collect_memory_stats(&metronome_metrics);
 
-		// We combine the amount of messages from subsystems to the overseer
-		// as well as the amount of messages from external sources to the overseer
-		// into one `to_overseer` value.
-		metronome_metrics.channel_metrics_snapshot(
-			subsystem_meters
-				.iter()
-				.cloned()
-				.flatten()
-				.map(|(name, ref meters)| (name, meters.read())),
-		);
 
-		futures::future::ready(())
-	});
-	overseer
-		.spawner()
-		.spawn("metrics-metronome", Some("overseer"), Box::pin(metronome));
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<S, SupportsParachains> Overseer<S, SupportsParachains>
@@ -755,217 +755,217 @@ where
 	S: Spawner,
 {
 	/// Stop the `Overseer`.
-	async fn stop(mut self) {
-		let _ = self.wait_terminate(OverseerSignal::Conclude, Duration::from_secs(1_u64)).await;
-	}
+	async fn stop(mut self) { unreachable!() 
+
+}
 
 	/// Run the `Overseer`.
 	///
 	/// Logging any errors.
-	pub async fn run(self) {
-		if let Err(err) = self.run_inner().await {
-			gum::error!(target: LOG_TARGET, ?err, "Overseer exited with error");
-		}
-	}
+	pub async fn run(self) { unreachable!() 
 
-	async fn run_inner(mut self) -> SubsystemResult<()> {
-		let metrics = self.metrics.clone();
-		spawn_metronome_metrics(&mut self, metrics)?;
 
-		loop {
-			select! {
-				msg = self.events_rx.select_next_some() => {
-					match msg {
-						Event::MsgToSubsystem { msg, origin, priority } => {
-							match priority {
-								PriorityLevel::Normal => {
-									self.route_message(msg.into(), origin).await?;
-								},
-								PriorityLevel::High => {
-									self.route_message_with_priority::<HighPriority>(msg.into(), origin).await?;
-								},
-							}
-							self.metrics.on_message_relayed();
-						}
-						Event::Stop => {
-							self.stop().await;
-							return Ok(());
-						}
-						Event::BlockImported(block) => {
-							self.block_imported(block).await?;
-						}
-						Event::BlockFinalized(block) => {
-							self.block_finalized(block).await?;
-						}
-						Event::ExternalRequest(request) => {
-							self.handle_external_request(request);
-						}
-					}
-				},
-				msg = self.to_orchestra_rx.select_next_some() => {
-					match msg {
-						ToOrchestra::SpawnJob { name, subsystem, s } => {
-							self.spawn_job(name, subsystem, s);
-						}
-						ToOrchestra::SpawnBlockingJob { name, subsystem, s } => {
-							self.spawn_blocking_job(name, subsystem, s);
-						}
-					}
-				},
-				res = self.running_subsystems.select_next_some() => {
-					gum::error!(
-						target: LOG_TARGET,
-						subsystem = ?res,
-						"subsystem finished unexpectedly",
-					);
-					self.stop().await;
-					return res;
-				},
-			}
-		}
-	}
 
-	async fn block_imported(&mut self, block: BlockInfo) -> SubsystemResult<()> {
-		match self.active_leaves.entry(block.hash) {
-			hash_map::Entry::Vacant(entry) => entry.insert(block.number),
-			hash_map::Entry::Occupied(entry) => {
-				debug_assert_eq!(*entry.get(), block.number);
-				return Ok(());
-			},
-		};
+}
 
-		let mut update = match self.on_head_activated(&block.hash, Some(block.parent_hash)).await {
-			Some(_) => ActiveLeavesUpdate::start_work(ActivatedLeaf {
-				hash: block.hash,
-				number: block.number,
-				unpin_handle: block.unpin_handle,
-			}),
-			None => ActiveLeavesUpdate::default(),
-		};
+	async fn run_inner(mut self) -> SubsystemResult<()> { unreachable!() 
 
-		if let Some(number) = self.active_leaves.remove(&block.parent_hash) {
-			debug_assert_eq!(block.number.saturating_sub(1), number);
-			update.deactivated.push(block.parent_hash);
-			self.on_head_deactivated(&block.parent_hash);
-		}
 
-		self.clean_up_external_listeners();
 
-		if !update.is_empty() {
-			self.broadcast_signal(OverseerSignal::ActiveLeaves(update)).await?;
-		}
-		Ok(())
-	}
 
-	async fn block_finalized(&mut self, block: BlockInfo) -> SubsystemResult<()> {
-		let mut update = ActiveLeavesUpdate::default();
 
-		self.active_leaves.retain(|h, n| {
-			// prune all orphaned leaves, but don't prune
-			// the finalized block if it is itself a leaf.
-			if *n <= block.number && *h != block.hash {
-				update.deactivated.push(*h);
-				false
-			} else {
-				true
-			}
-		});
 
-		for deactivated in &update.deactivated {
-			self.on_head_deactivated(deactivated)
-		}
 
-		self.broadcast_signal(OverseerSignal::BlockFinalized(block.hash, block.number))
-			.await?;
 
-		// If there are no leaves being deactivated, we don't need to send an update.
-		//
-		// Our peers will be informed about our finalized block the next time we
-		// activating/deactivating some leaf.
-		if !update.is_empty() {
-			self.broadcast_signal(OverseerSignal::ActiveLeaves(update)).await?;
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	async fn block_imported(&mut self, block: BlockInfo) -> SubsystemResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	async fn block_finalized(&mut self, block: BlockInfo) -> SubsystemResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Handles a header activation. If the header's state doesn't support the parachains API,
 	/// this returns `None`.
-	async fn on_head_activated(&mut self, hash: &Hash, _parent_hash: Option<Hash>) -> Option<()> {
-		if !self.supports_parachains.head_supports_parachains(hash).await {
-			return None;
-		}
+	async fn on_head_activated(&mut self, hash: &Hash, _parent_hash: Option<Hash>) -> Option<()> { unreachable!() 
 
-		self.metrics.on_head_activated();
-		if let Some(listeners) = self.activation_external_listeners.remove(hash) {
-			gum::trace!(
-				target: LOG_TARGET,
-				relay_parent = ?hash,
-				"Leaf got activated, notifying external listeners"
-			);
-			for listener in listeners {
-				// it's fine if the listener is no longer interested
-				let _ = listener.send(Ok(()));
-			}
-		}
 
-		Some(())
-	}
 
-	fn on_head_deactivated(&mut self, hash: &Hash) {
-		self.metrics.on_head_deactivated();
-		self.activation_external_listeners.remove(hash);
-	}
 
-	fn clean_up_external_listeners(&mut self) {
-		self.activation_external_listeners.retain(|_, v| {
-			// remove dead listeners
-			v.retain(|c| !c.is_canceled());
-			!v.is_empty()
-		})
-	}
 
-	fn handle_external_request(&mut self, request: ExternalRequest) {
-		match request {
-			ExternalRequest::WaitForActivation { hash, response_channel } => {
-				if self.active_leaves.get(&hash).is_some() {
-					gum::trace!(
-						target: LOG_TARGET,
-						relay_parent = ?hash,
-						"Leaf was already ready - answering `WaitForActivation`"
-					);
-					// it's fine if the listener is no longer interested
-					let _ = response_channel.send(Ok(()));
-				} else {
-					gum::trace!(
-						target: LOG_TARGET,
-						relay_parent = ?hash,
-						"Leaf not yet ready - queuing `WaitForActivation` sender"
-					);
-					self.activation_external_listeners
-						.entry(hash)
-						.or_default()
-						.push(response_channel);
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn on_head_deactivated(&mut self, hash: &Hash) { unreachable!() 
+
+
+}
+
+	fn clean_up_external_listeners(&mut self) { unreachable!() 
+
+
+
+
+
+}
+
+	fn handle_external_request(&mut self, request: ExternalRequest) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn spawn_job(
 		&mut self,
 		task_name: &'static str,
 		subsystem_name: Option<&'static str>,
 		j: BoxFuture<'static, ()>,
-	) {
-		self.spawner.spawn(task_name, subsystem_name, j);
-	}
+	) { unreachable!() 
+
+}
 
 	fn spawn_blocking_job(
 		&mut self,
 		task_name: &'static str,
 		subsystem_name: Option<&'static str>,
 		j: BoxFuture<'static, ()>,
-	) {
-		self.spawner.spawn_blocking(task_name, subsystem_name, j);
-	}
+	) { unreachable!() 
+
+}
 }

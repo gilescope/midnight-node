@@ -28,86 +28,86 @@ impl NameSection {
 		module: Option<ModuleNameSubsection>,
 		functions: Option<FunctionNameSubsection>,
 		locals: Option<LocalNameSubsection>,
-	) -> Self {
-		Self { module, functions, locals }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Module name subsection of this section.
-	pub fn module(&self) -> Option<&ModuleNameSubsection> {
-		self.module.as_ref()
-	}
+	pub fn module(&self) -> Option<&ModuleNameSubsection> { unreachable!() 
+
+}
 
 	/// Module name subsection of this section (mutable).
-	pub fn module_mut(&mut self) -> &mut Option<ModuleNameSubsection> {
-		&mut self.module
-	}
+	pub fn module_mut(&mut self) -> &mut Option<ModuleNameSubsection> { unreachable!() 
+
+}
 
 	/// Functions name subsection of this section.
-	pub fn functions(&self) -> Option<&FunctionNameSubsection> {
-		self.functions.as_ref()
-	}
+	pub fn functions(&self) -> Option<&FunctionNameSubsection> { unreachable!() 
+
+}
 
 	/// Functions name subsection of this section (mutable).
-	pub fn functions_mut(&mut self) -> &mut Option<FunctionNameSubsection> {
-		&mut self.functions
-	}
+	pub fn functions_mut(&mut self) -> &mut Option<FunctionNameSubsection> { unreachable!() 
+
+}
 
 	/// Local name subsection of this section.
-	pub fn locals(&self) -> Option<&LocalNameSubsection> {
-		self.locals.as_ref()
-	}
+	pub fn locals(&self) -> Option<&LocalNameSubsection> { unreachable!() 
+
+}
 
 	/// Local name subsection of this section (mutable).
-	pub fn locals_mut(&mut self) -> &mut Option<LocalNameSubsection> {
-		&mut self.locals
-	}
+	pub fn locals_mut(&mut self) -> &mut Option<LocalNameSubsection> { unreachable!() 
+
+}
 }
 
 impl NameSection {
 	/// Deserialize a name section.
-	pub fn deserialize<R: io::Read>(module: &Module, rdr: &mut R) -> Result<Self, Error> {
-		let mut module_name: Option<ModuleNameSubsection> = None;
-		let mut function_names: Option<FunctionNameSubsection> = None;
-		let mut local_names: Option<LocalNameSubsection> = None;
+	pub fn deserialize<R: io::Read>(module: &Module, rdr: &mut R) -> Result<Self, Error> { unreachable!() 
 
-		while let Ok(raw_subsection_type) = VarUint7::deserialize(rdr) {
-			let subsection_type = raw_subsection_type.into();
-			// deserialize the section size
-			let size: usize = VarUint32::deserialize(rdr)?.into();
 
-			match subsection_type {
-				NAME_TYPE_MODULE => {
-					if module_name.is_some() {
-						return Err(Error::DuplicatedNameSubsections(NAME_TYPE_FUNCTION))
-					}
-					module_name = Some(ModuleNameSubsection::deserialize(rdr)?);
-				},
 
-				NAME_TYPE_FUNCTION => {
-					if function_names.is_some() {
-						return Err(Error::DuplicatedNameSubsections(NAME_TYPE_FUNCTION))
-					}
-					function_names = Some(FunctionNameSubsection::deserialize(module, rdr)?);
-				},
 
-				NAME_TYPE_LOCAL => {
-					if local_names.is_some() {
-						return Err(Error::DuplicatedNameSubsections(NAME_TYPE_LOCAL))
-					}
-					local_names = Some(LocalNameSubsection::deserialize(module, rdr)?);
-				},
 
-				_ => {
-					// Consume the entire subsection size and drop it. This allows other sections to still be
-					// consumed if there are any.
-					let mut buf = vec![0; size];
-					rdr.read(&mut buf)?;
-				},
-			};
-		}
 
-		Ok(Self { module: module_name, functions: function_names, locals: local_names })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for NameSection {
@@ -154,19 +154,19 @@ pub struct ModuleNameSubsection {
 
 impl ModuleNameSubsection {
 	/// Create a new module name section with the specified name.
-	pub fn new<S: Into<String>>(name: S) -> ModuleNameSubsection {
-		ModuleNameSubsection { name: name.into() }
-	}
+	pub fn new<S: Into<String>>(name: S) -> ModuleNameSubsection { unreachable!() 
+
+}
 
 	/// The name of this module.
-	pub fn name(&self) -> &str {
-		&self.name
-	}
+	pub fn name(&self) -> &str { unreachable!() 
+
+}
 
 	/// The name of this module (mutable).
-	pub fn name_mut(&mut self) -> &mut String {
-		&mut self.name
-	}
+	pub fn name_mut(&mut self) -> &mut String { unreachable!() 
+
+}
 }
 
 impl Serialize for ModuleNameSubsection {
@@ -180,10 +180,10 @@ impl Serialize for ModuleNameSubsection {
 impl Deserialize for ModuleNameSubsection {
 	type Error = Error;
 
-	fn deserialize<R: io::Read>(rdr: &mut R) -> Result<ModuleNameSubsection, Error> {
-		let name = String::deserialize(rdr)?;
-		Ok(ModuleNameSubsection { name })
-	}
+	fn deserialize<R: io::Read>(rdr: &mut R) -> Result<ModuleNameSubsection, Error> { unreachable!() 
+
+
+}
 }
 
 /// The names of the functions in this module.
@@ -194,23 +194,23 @@ pub struct FunctionNameSubsection {
 
 impl FunctionNameSubsection {
 	/// A map from function indices to names.
-	pub fn names(&self) -> &NameMap {
-		&self.names
-	}
+	pub fn names(&self) -> &NameMap { unreachable!() 
+
+}
 
 	/// A map from function indices to names (mutable).
-	pub fn names_mut(&mut self) -> &mut NameMap {
-		&mut self.names
-	}
+	pub fn names_mut(&mut self) -> &mut NameMap { unreachable!() 
+
+}
 
 	/// Deserialize names, making sure that all names correspond to functions.
 	pub fn deserialize<R: io::Read>(
 		module: &Module,
 		rdr: &mut R,
-	) -> Result<FunctionNameSubsection, Error> {
-		let names = IndexMap::deserialize(module.functions_space(), rdr)?;
-		Ok(FunctionNameSubsection { names })
-	}
+	) -> Result<FunctionNameSubsection, Error> { unreachable!() 
+
+
+}
 }
 
 impl Serialize for FunctionNameSubsection {
@@ -229,56 +229,56 @@ pub struct LocalNameSubsection {
 
 impl LocalNameSubsection {
 	/// A map from function indices to a map from variables indices to names.
-	pub fn local_names(&self) -> &IndexMap<NameMap> {
-		&self.local_names
-	}
+	pub fn local_names(&self) -> &IndexMap<NameMap> { unreachable!() 
+
+}
 
 	/// A map from function indices to a map from variables indices to names
 	/// (mutable).
-	pub fn local_names_mut(&mut self) -> &mut IndexMap<NameMap> {
-		&mut self.local_names
-	}
+	pub fn local_names_mut(&mut self) -> &mut IndexMap<NameMap> { unreachable!() 
+
+}
 
 	/// Deserialize names, making sure that all names correspond to local
 	/// variables.
 	pub fn deserialize<R: io::Read>(
 		module: &Module,
 		rdr: &mut R,
-	) -> Result<LocalNameSubsection, Error> {
-		let max_entry_space = module.functions_space();
+	) -> Result<LocalNameSubsection, Error> { unreachable!() 
 
-		let max_signature_args = module
-			.type_section()
-			.map(|ts| {
-				ts.types()
-					.iter()
-					.map(|x| {
-						let Type::Function(ref func) = *x;
-						func.params().len()
-					})
-					.max()
-					.unwrap_or(0)
-			})
-			.unwrap_or(0);
 
-		let max_locals = module
-			.code_section()
-			.map(|cs| {
-				cs.bodies()
-					.iter()
-					.map(|f| f.locals().iter().map(|l| l.count() as usize).sum())
-					.max()
-					.unwrap_or(0)
-			})
-			.unwrap_or(0);
 
-		let max_space = max_signature_args + max_locals;
 
-		let deserialize_locals = |_: u32, rdr: &mut R| IndexMap::deserialize(max_space, rdr);
 
-		let local_names = IndexMap::deserialize_with(max_entry_space, &deserialize_locals, rdr)?;
-		Ok(LocalNameSubsection { local_names })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for LocalNameSubsection {

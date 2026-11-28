@@ -18,8 +18,8 @@ pub use pallas_primitives::{
 };
 pub use tx::redeemer_tag_to_string;
 
-pub fn plutus_data(bytes: &[u8]) -> Result<PlutusData, Error> {
-    PlutusData::decode_fragment(bytes)
+pub fn plutus_data(bytes: &[u8]) -> Result<PlutusData, Error> { unreachable!() 
+
 }
 
 pub fn plutus_data_to_bytes(data: &PlutusData) -> Result<Vec<u8>, Error> {

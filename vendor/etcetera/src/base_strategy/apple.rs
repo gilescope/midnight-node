@@ -44,35 +44,35 @@ pub struct Apple {
 }
 impl Apple {
     /// Create a new Apple BaseStrategy
-    pub fn new() -> Result<Self, HomeDirError> {
-        Ok(Self {
-            home_dir: crate::home_dir()?,
-        })
-    }
+    pub fn new() -> Result<Self, HomeDirError> { unreachable!() 
+
+
+
+}
 }
 
 impl super::BaseStrategy for Apple {
-    fn home_dir(&self) -> &Path {
-        &self.home_dir
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        self.home_dir.join("Library/Preferences/")
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        self.home_dir.join("Library/Application Support/")
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        self.home_dir.join("Library/Caches/")
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        None
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
 
-    fn runtime_dir(&self) -> Option<PathBuf> {
-        None
-    }
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
+
+    fn runtime_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 }

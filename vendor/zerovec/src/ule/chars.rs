@@ -77,29 +77,29 @@ impl CharULE {
 //  6. CharULE byte equality is semantic equality
 unsafe impl ULE for CharULE {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        if bytes.len() % 3 != 0 {
-            return Err(UleError::length::<Self>(bytes.len()));
-        }
-        // Validate the bytes
-        for chunk in bytes.chunks_exact(3) {
-            // TODO: Use slice::as_chunks() when stabilized
-            #[expect(clippy::indexing_slicing)]
-            // Won't panic because the chunks are always 3 bytes long
-            let u = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], 0]);
-            char::try_from(u).map_err(|_| UleError::parse::<Self>())?;
-        }
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsULE for char {
     type ULE = CharULE;
 
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        CharULE::from_aligned(self)
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
 
     #[inline]
     fn from_unaligned(unaligned: Self::ULE) -> Self {
@@ -108,15 +108,15 @@ impl AsULE for char {
 }
 
 impl PartialOrd for CharULE {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for CharULE {
-    fn cmp(&self, other: &Self) -> Ordering {
-        char::from_unaligned(*self).cmp(&char::from_unaligned(*other))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

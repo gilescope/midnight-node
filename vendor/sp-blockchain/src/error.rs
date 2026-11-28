@@ -183,9 +183,9 @@ pub enum Error {
 }
 
 impl From<Box<dyn sp_state_machine::Error + Send + Sync + 'static>> for Error {
-	fn from(e: Box<dyn sp_state_machine::Error + Send + Sync + 'static>) -> Self {
-		Self::from_state(e)
-	}
+	fn from(e: Box<dyn sp_state_machine::Error + Send + Sync + 'static>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Box<dyn sp_state_machine::Error>> for Error {
@@ -206,9 +206,9 @@ impl From<Error> for ApiError {
 
 impl Error {
 	/// Chain a blockchain error.
-	pub fn from_blockchain(e: Box<Error>) -> Self {
-		Error::Blockchain(e)
-	}
+	pub fn from_blockchain(e: Box<Error>) -> Self { unreachable!() 
+
+}
 
 	/// Chain a state error.
 	pub fn from_state(e: Box<dyn sp_state_machine::Error>) -> Self {

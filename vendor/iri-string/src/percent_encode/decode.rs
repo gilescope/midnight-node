@@ -29,8 +29,8 @@ use crate::parser::str::strip_decode_xdigits2;
 /// ```
 #[inline]
 #[must_use]
-pub fn decode_whatwg_bytes(bytes: &[u8]) -> PercentDecodedWhatwgBytes<'_> {
-    PercentDecodedWhatwgBytes::from_raw(bytes)
+pub fn decode_whatwg_bytes(bytes: &[u8]) -> PercentDecodedWhatwgBytes<'_> { unreachable!() 
+
 }
 
 /// A percent-decoded string based on [`percent-decode`] algorithm of the WHATWG URL standard.
@@ -53,9 +53,9 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// Creates a `PercentDecodedWhatwgBytes` from the possibly non-decoded raw bytes.
     #[inline]
     #[must_use]
-    fn from_raw(not_yet_decoded: &'a [u8]) -> Self {
-        Self { not_yet_decoded }
-    }
+    fn from_raw(not_yet_decoded: &'a [u8]) -> Self { unreachable!() 
+
+}
 
     /// Returns the not-yet-decoded input bytes.
     ///
@@ -70,9 +70,9 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn not_yet_decoded(&self) -> &'a [u8] {
-        self.not_yet_decoded
-    }
+    pub fn not_yet_decoded(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Decodes the bytes as much as possible.
     ///
@@ -83,32 +83,32 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// 1. the first decoded byte, and
     /// 1. the suffix after the decoded percent-encoded triplet.
     #[must_use]
-    fn try_non_allocating_decode(&self) -> Option<(usize, u8, &'a [u8])> {
-        let mut len_before_pct;
-        let mut rest = self.not_yet_decoded;
+    fn try_non_allocating_decode(&self) -> Option<(usize, u8, &'a [u8])> { unreachable!() 
 
-        while !rest.is_empty() {
-            #[cfg(feature = "memchr")]
-            let pct_pos = memchr::memchr(b'%', rest);
-            #[cfg(not(feature = "memchr"))]
-            let pct_pos = rest.iter().position(|&b| b == b'%');
 
-            let after_pct;
-            (len_before_pct, after_pct) = match pct_pos {
-                None => return None,
-                Some(pos) => (pos, &rest[(pos + 1)..]),
-            };
 
-            let decoded;
-            (decoded, rest) = strip_decode_xdigits2(after_pct);
-            if let Some(decoded) = decoded {
-                return Some((len_before_pct, decoded, rest));
-            }
-            rest = after_pct;
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the decoded bytes as a slice if no memory allocation is needed.
     ///
@@ -125,12 +125,12 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_bytes(&self) -> Option<&'a [u8]> {
-        match self.try_non_allocating_decode() {
-            None => Some(self.not_yet_decoded),
-            _ => None,
-        }
-    }
+    pub fn to_bytes(&self) -> Option<&'a [u8]> { unreachable!() 
+
+
+
+
+}
 
     /// Decodes the bytes, based on [`percent-decode`] algorithm of the WHATWG URL standard.
     ///
@@ -147,34 +147,34 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     #[cfg(feature = "alloc")]
     #[inline]
     #[must_use]
-    pub fn into_bytes(&self) -> Cow<'a, [u8]> {
-        use crate::parser::str::find_split_hole;
+    pub fn into_bytes(&self) -> Cow<'a, [u8]> { unreachable!() 
 
-        let (mut result, mut rest) = match self.try_non_allocating_decode() {
-            Some((prefix_len, decoded, rest)) => {
-                let mut prefix = alloc::vec::Vec::from(&self.not_yet_decoded[..prefix_len]);
-                prefix.push(decoded);
-                (prefix, rest)
-            }
-            None => return Cow::Borrowed(self.not_yet_decoded),
-        };
 
-        while !rest.is_empty() {
-            let after_pct = if let Some((no_pct, after_pct)) = find_split_hole(rest, b'%') {
-                result.extend(no_pct);
-                after_pct
-            } else {
-                result.extend(core::mem::take(&mut rest));
-                break;
-            };
 
-            let decoded;
-            (decoded, rest) = strip_decode_xdigits2(after_pct);
-            result.extend(decoded);
-        }
 
-        Cow::Owned(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decodes the bytes into a string, based on [`percent-decode`] algorithm
     /// of the WHATWG URL standard.
@@ -194,9 +194,9 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// [`percent-decode`]: https://url.spec.whatwg.org/#percent-decode
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn into_string(&self) -> Result<String, FromUtf8Error> {
-        String::from_utf8(self.into_bytes().into_owned())
-    }
+    pub fn into_string(&self) -> Result<String, FromUtf8Error> { unreachable!() 
+
+}
 
     /// Returns an iterator of decoded fragments.
     ///
@@ -219,23 +219,23 @@ impl<'a> PercentDecodedWhatwgBytes<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn bytes_fragments(&self) -> PercentDecodedBytesFragments<'a> {
-        PercentDecodedBytesFragments {
-            rest: self.not_yet_decoded,
-        }
-    }
+    pub fn bytes_fragments(&self) -> PercentDecodedBytesFragments<'a> { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for PercentDecodedWhatwgBytes<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut f = f.debug_struct("PercentDecodedWhatwgBytes");
-        // Print as a string if possible.
-        match core::str::from_utf8(self.not_yet_decoded) {
-            Ok(s) => f.field("not_yet_decoded", &s),
-            Err(_) => f.field("not_yet_decoded", &self.not_yet_decoded),
-        };
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Fragments in a percent-decodable byte sequence.
@@ -259,15 +259,15 @@ pub struct PercentDecodedBytesFragments<'a> {
 }
 
 impl fmt::Debug for PercentDecodedBytesFragments<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut f = f.debug_struct("PercentDecodedBytesFragments");
-        // Print as a string if possible.
-        match core::str::from_utf8(self.rest) {
-            Ok(s) => f.field("rest", &s),
-            Err(_) => f.field("rest", &self.rest),
-        };
-        f.finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> PercentDecodedBytesFragments<'a> {
@@ -288,43 +288,43 @@ impl<'a> PercentDecodedBytesFragments<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn not_yet_decoded(&self) -> &'a [u8] {
-        self.rest
-    }
+    pub fn not_yet_decoded(&self) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for PercentDecodedBytesFragments<'a> {
     type Item = DecodedFragment<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let mut rest = self.rest;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        match rest {
-            [] => None,
-            [b'%', after_pct @ ..] => {
-                let decoded;
-                (decoded, rest) = strip_decode_xdigits2(after_pct);
-                if let Some(decoded) = decoded {
-                    self.rest = rest;
-                    Some(DecodedFragment::DecodedByte(decoded))
-                } else {
-                    self.rest = after_pct;
-                    Some(DecodedFragment::StrayPercent)
-                }
-            }
-            [_, after_first @ ..] => {
-                #[cfg(feature = "memchr")]
-                let pct_pos_minus_one = memchr::memchr(b'%', after_first);
-                #[cfg(not(feature = "memchr"))]
-                let pct_pos_minus_one = after_first.iter().position(|&b| b == b'%');
 
-                let before_pct;
-                (before_pct, self.rest) = match pct_pos_minus_one {
-                    None => (rest, &rest[rest.len()..]),
-                    Some(pct_pos_minus_one) => rest.split_at(pct_pos_minus_one + 1),
-                };
-                Some(DecodedFragment::Direct(before_pct))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

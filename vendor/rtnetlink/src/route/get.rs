@@ -29,22 +29,22 @@ pub enum IpVersion {
 }
 
 impl IpVersion {
-    pub(crate) fn family(self) -> AddressFamily {
-        match self {
-            IpVersion::V4 => AddressFamily::Inet,
-            IpVersion::V6 => AddressFamily::Inet6,
-        }
-    }
+    pub(crate) fn family(self) -> AddressFamily { unreachable!() 
+
+
+
+
+}
 }
 
 impl RouteGetRequest {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self {
-        RouteGetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
 
-    pub fn message_mut(&mut self) -> &mut RouteMessage {
-        &mut self.message
-    }
+}
+
+    pub fn message_mut(&mut self) -> &mut RouteMessage { unreachable!() 
+
+}
 
     pub fn execute(self) -> impl Stream<Item = Result<RouteMessage, Error>> {
         let RouteGetRequest {

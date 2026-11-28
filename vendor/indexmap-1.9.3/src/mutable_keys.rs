@@ -58,18 +58,18 @@ where
     fn get_full_mut2<Q: ?Sized>(&mut self, key: &Q) -> Option<(usize, &mut K, &mut V)>
     where
         Q: Hash + Equivalent<K>,
-    {
-        self.get_full_mut2_impl(key)
-    }
+    { unreachable!() 
+
+}
 
     fn retain2<F>(&mut self, keep: F)
     where
         F: FnMut(&mut K, &mut V) -> bool,
-    {
-        self.retain_mut(keep)
-    }
+    { unreachable!() 
 
-    fn __private_marker(&self) -> PrivateMarker {
-        PrivateMarker {}
-    }
+}
+
+    fn __private_marker(&self) -> PrivateMarker { unreachable!() 
+
+}
 }

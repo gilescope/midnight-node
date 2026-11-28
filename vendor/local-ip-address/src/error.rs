@@ -13,22 +13,22 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::LocalIpAddressNotFound => write!(
-                f,
-                "The Local IP Address wasn't available in the network interfaces list/table"
-            ),
-            Error::StrategyError(msg) => write!(
-                f,
-                "An error occurred executing the underlying strategy error.\n{}",
-                msg
-            ),
-            Error::PlatformNotSupported(platform) => {
-                write!(f, "The current platform: `{}`, is not supported", platform)
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for Error {}

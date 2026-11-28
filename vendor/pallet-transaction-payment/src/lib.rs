@@ -162,18 +162,18 @@ pub trait MultiplierUpdate: Convert<Multiplier, Multiplier> {
 }
 
 impl MultiplierUpdate for () {
-	fn min() -> Multiplier {
-		Default::default()
-	}
-	fn max() -> Multiplier {
-		<Multiplier as sp_runtime::traits::Bounded>::max_value()
-	}
-	fn target() -> Perquintill {
-		Default::default()
-	}
-	fn variability() -> Multiplier {
-		Default::default()
-	}
+	fn min() -> Multiplier { unreachable!() 
+
+}
+	fn max() -> Multiplier { unreachable!() 
+
+}
+	fn target() -> Perquintill { unreachable!() 
+
+}
+	fn variability() -> Multiplier { unreachable!() 
+
+}
 }
 
 impl<T, S, V, M, X> MultiplierUpdate for TargetedFeeAdjustment<T, S, V, M, X>
@@ -184,18 +184,18 @@ where
 	M: Get<Multiplier>,
 	X: Get<Multiplier>,
 {
-	fn min() -> Multiplier {
-		M::get()
-	}
-	fn max() -> Multiplier {
-		X::get()
-	}
-	fn target() -> Perquintill {
-		S::get()
-	}
-	fn variability() -> Multiplier {
-		V::get()
-	}
+	fn min() -> Multiplier { unreachable!() 
+
+}
+	fn max() -> Multiplier { unreachable!() 
+
+}
+	fn target() -> Perquintill { unreachable!() 
+
+}
+	fn variability() -> Multiplier { unreachable!() 
+
+}
 }
 
 impl<T, S, V, M, X> Convert<Multiplier, Multiplier> for TargetedFeeAdjustment<T, S, V, M, X>
@@ -206,98 +206,98 @@ where
 	M: Get<Multiplier>,
 	X: Get<Multiplier>,
 {
-	fn convert(previous: Multiplier) -> Multiplier {
-		// Defensive only. The multiplier in storage should always be at most positive. Nonetheless
-		// we recover here in case of errors, because any value below this would be stale and can
-		// never change.
-		let min_multiplier = M::get();
-		let max_multiplier = X::get();
-		let previous = previous.max(min_multiplier);
+	fn convert(previous: Multiplier) -> Multiplier { unreachable!() 
 
-		let weights = T::BlockWeights::get();
-		// the computed ratio is only among the normal class.
-		let normal_max_weight =
-			weights.get(DispatchClass::Normal).max_total.unwrap_or(weights.max_block);
-		let current_block_weight = frame_system::Pallet::<T>::block_weight();
-		let normal_block_weight =
-			current_block_weight.get(DispatchClass::Normal).min(normal_max_weight);
 
-		// Normalize dimensions so they can be compared. Ensure (defensive) max weight is non-zero.
-		let normalized_ref_time = Perbill::from_rational(
-			normal_block_weight.ref_time(),
-			normal_max_weight.ref_time().max(1),
-		);
-		let normalized_proof_size = Perbill::from_rational(
-			normal_block_weight.proof_size(),
-			normal_max_weight.proof_size().max(1),
-		);
 
-		// Pick the limiting dimension. If the proof size is the limiting dimension, then the
-		// multiplier is adjusted by the proof size. Otherwise, it is adjusted by the ref time.
-		let (normal_limiting_dimension, max_limiting_dimension) =
-			if normalized_ref_time < normalized_proof_size {
-				(normal_block_weight.proof_size(), normal_max_weight.proof_size())
-			} else {
-				(normal_block_weight.ref_time(), normal_max_weight.ref_time())
-			};
 
-		let target_block_fullness = S::get();
-		let adjustment_variable = V::get();
 
-		let target_weight = (target_block_fullness * max_limiting_dimension) as u128;
-		let block_weight = normal_limiting_dimension as u128;
 
-		// determines if the first_term is positive
-		let positive = block_weight >= target_weight;
-		let diff_abs = block_weight.max(target_weight) - block_weight.min(target_weight);
 
-		// defensive only, a test case assures that the maximum weight diff can fit in Multiplier
-		// without any saturation.
-		let diff = Multiplier::saturating_from_rational(diff_abs, max_limiting_dimension.max(1));
-		let diff_squared = diff.saturating_mul(diff);
 
-		let v_squared_2 = adjustment_variable.saturating_mul(adjustment_variable) /
-			Multiplier::saturating_from_integer(2);
 
-		let first_term = adjustment_variable.saturating_mul(diff);
-		let second_term = v_squared_2.saturating_mul(diff_squared);
 
-		if positive {
-			let excess = first_term.saturating_add(second_term).saturating_mul(previous);
-			previous.saturating_add(excess).clamp(min_multiplier, max_multiplier)
-		} else {
-			// Defensive-only: first_term > second_term. Safe subtraction.
-			let negative = first_term.saturating_sub(second_term).saturating_mul(previous);
-			previous.saturating_sub(negative).clamp(min_multiplier, max_multiplier)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A struct to make the fee multiplier a constant
 pub struct ConstFeeMultiplier<M: Get<Multiplier>>(core::marker::PhantomData<M>);
 
 impl<M: Get<Multiplier>> MultiplierUpdate for ConstFeeMultiplier<M> {
-	fn min() -> Multiplier {
-		M::get()
-	}
-	fn max() -> Multiplier {
-		M::get()
-	}
-	fn target() -> Perquintill {
-		Default::default()
-	}
-	fn variability() -> Multiplier {
-		Default::default()
-	}
+	fn min() -> Multiplier { unreachable!() 
+
+}
+	fn max() -> Multiplier { unreachable!() 
+
+}
+	fn target() -> Perquintill { unreachable!() 
+
+}
+	fn variability() -> Multiplier { unreachable!() 
+
+}
 }
 
 impl<M> Convert<Multiplier, Multiplier> for ConstFeeMultiplier<M>
 where
 	M: Get<Multiplier>,
 {
-	fn convert(_previous: Multiplier) -> Multiplier {
-		Self::min()
-	}
+	fn convert(_previous: Multiplier) -> Multiplier { unreachable!() 
+
+}
 }
 
 /// Storage releases of the pallet.
@@ -310,9 +310,9 @@ pub enum Releases {
 }
 
 impl Default for Releases {
-	fn default() -> Self {
-		Releases::V1Ancient
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Default value for NextFeeMultiplier. This is used in genesis and is also used in
@@ -432,9 +432,9 @@ pub mod pallet {
 	}
 
 	impl<T: Config> Default for GenesisConfig<T> {
-		fn default() -> Self {
-			Self { multiplier: MULTIPLIER_DEFAULT_VALUE, _config: Default::default() }
-		}
+		fn default() -> Self { unreachable!() 
+
+}
 	}
 
 	#[pallet::genesis_build]
@@ -517,9 +517,9 @@ pub mod pallet {
 
 impl<T: Config> Pallet<T> {
 	/// Public function to access the next fee multiplier.
-	pub fn next_fee_multiplier() -> Multiplier {
-		NextFeeMultiplier::<T>::get()
-	}
+	pub fn next_fee_multiplier() -> Multiplier { unreachable!() 
+
+}
 
 	/// Query the data that we know about the fee of a given `call`.
 	///
@@ -535,25 +535,25 @@ impl<T: Config> Pallet<T> {
 	) -> RuntimeDispatchInfo<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo>,
-	{
-		// NOTE: we can actually make it understand `ChargeTransactionPayment`, but would be some
-		// hassle for sure. We have to make it aware of the index of `ChargeTransactionPayment` in
-		// `Extra`. Alternatively, we could actually execute the tx's per-dispatch and record the
-		// balance of the sender before and after the pipeline.. but this is way too much hassle for
-		// a very very little potential gain in the future.
-		let dispatch_info = <Extrinsic as GetDispatchInfo>::get_dispatch_info(&unchecked_extrinsic);
+	{ unreachable!() 
 
-		let partial_fee = if unchecked_extrinsic.is_bare() {
-			// Bare extrinsics have no partial fee.
-			0u32.into()
-		} else {
-			Self::compute_fee(len, &dispatch_info, 0u32.into())
-		};
 
-		let DispatchInfo { class, .. } = dispatch_info;
 
-		RuntimeDispatchInfo { weight: dispatch_info.total_weight(), class, partial_fee }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Query the detailed fee of a given `call`.
 	pub fn query_fee_details<Extrinsic: sp_runtime::traits::ExtrinsicLike + GetDispatchInfo>(
@@ -562,44 +562,44 @@ impl<T: Config> Pallet<T> {
 	) -> FeeDetails<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo>,
-	{
-		let dispatch_info = <Extrinsic as GetDispatchInfo>::get_dispatch_info(&unchecked_extrinsic);
+	{ unreachable!() 
 
-		let tip = 0u32.into();
 
-		if unchecked_extrinsic.is_bare() {
-			// Bare extrinsics have no inclusion fee.
-			FeeDetails { inclusion_fee: None, tip }
-		} else {
-			Self::compute_fee_details(len, &dispatch_info, tip)
-		}
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Query information of a dispatch class, weight, and fee of a given encoded `Call`.
 	pub fn query_call_info(call: T::RuntimeCall, len: u32) -> RuntimeDispatchInfo<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo> + GetDispatchInfo,
-	{
-		let dispatch_info = <T::RuntimeCall as GetDispatchInfo>::get_dispatch_info(&call);
-		let DispatchInfo { class, .. } = dispatch_info;
+	{ unreachable!() 
 
-		RuntimeDispatchInfo {
-			weight: dispatch_info.total_weight(),
-			class,
-			partial_fee: Self::compute_fee(len, &dispatch_info, 0u32.into()),
-		}
-	}
+
+
+
+
+
+
+
+}
 
 	/// Query fee details of a given encoded `Call`.
 	pub fn query_call_fee_details(call: T::RuntimeCall, len: u32) -> FeeDetails<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo> + GetDispatchInfo,
-	{
-		let dispatch_info = <T::RuntimeCall as GetDispatchInfo>::get_dispatch_info(&call);
-		let tip = 0u32.into();
+	{ unreachable!() 
 
-		Self::compute_fee_details(len, &dispatch_info, tip)
-	}
+
+
+
+}
 
 	/// Compute the final fee value (including tip) for a particular transaction.
 	pub fn compute_fee(
@@ -609,9 +609,9 @@ impl<T: Config> Pallet<T> {
 	) -> BalanceOf<T>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo>,
-	{
-		Self::compute_fee_details(len, info, tip).final_fee()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Compute the fee details for a particular transaction.
 	pub fn compute_fee_details(
@@ -621,9 +621,9 @@ impl<T: Config> Pallet<T> {
 	) -> FeeDetails<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo>,
-	{
-		Self::compute_fee_raw(len, info.total_weight(), tip, info.pays_fee, info.class)
-	}
+	{ unreachable!() 
+
+}
 
 	/// Compute the actual post dispatch fee for a particular transaction.
 	///
@@ -637,9 +637,9 @@ impl<T: Config> Pallet<T> {
 	) -> BalanceOf<T>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
-	{
-		Self::compute_actual_fee_details(len, info, post_info, tip).final_fee()
-	}
+	{ unreachable!() 
+
+}
 
 	/// Compute the actual post dispatch fee details for a particular transaction.
 	pub fn compute_actual_fee_details(
@@ -650,15 +650,15 @@ impl<T: Config> Pallet<T> {
 	) -> FeeDetails<BalanceOf<T>>
 	where
 		T::RuntimeCall: Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
-	{
-		Self::compute_fee_raw(
-			len,
-			post_info.calc_actual_weight(info),
-			tip,
-			post_info.pays_fee(info),
-			info.class,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 
 	fn compute_fee_raw(
 		len: u32,
@@ -666,45 +666,45 @@ impl<T: Config> Pallet<T> {
 		tip: BalanceOf<T>,
 		pays_fee: Pays,
 		class: DispatchClass,
-	) -> FeeDetails<BalanceOf<T>> {
-		if pays_fee == Pays::Yes {
-			// the adjustable part of the fee.
-			let unadjusted_weight_fee = Self::weight_to_fee(weight);
-			let multiplier = NextFeeMultiplier::<T>::get();
-			// final adjusted weight fee.
-			let adjusted_weight_fee = multiplier.saturating_mul_int(unadjusted_weight_fee);
+	) -> FeeDetails<BalanceOf<T>> { unreachable!() 
 
-			// length fee. this is adjusted via `LengthToFee`.
-			let len_fee = Self::length_to_fee(len);
 
-			let base_fee = Self::weight_to_fee(T::BlockWeights::get().get(class).base_extrinsic);
-			FeeDetails {
-				inclusion_fee: Some(InclusionFee { base_fee, len_fee, adjusted_weight_fee }),
-				tip,
-			}
-		} else {
-			FeeDetails { inclusion_fee: None, tip }
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Compute the length portion of a fee by invoking the configured `LengthToFee` impl.
-	pub fn length_to_fee(length: u32) -> BalanceOf<T> {
-		T::LengthToFee::weight_to_fee(&Weight::from_parts(length as u64, 0))
-	}
+	pub fn length_to_fee(length: u32) -> BalanceOf<T> { unreachable!() 
+
+}
 
 	/// Compute the unadjusted portion of the weight fee by invoking the configured `WeightToFee`
 	/// impl. Note that the input `weight` is capped by the maximum block weight before computation.
-	pub fn weight_to_fee(weight: Weight) -> BalanceOf<T> {
-		// cap the weight to the maximum defined in runtime, otherwise it will be the
-		// `Bounded` maximum of its data type, which is not desired.
-		let capped_weight = weight.min(T::BlockWeights::get().max_block);
-		T::WeightToFee::weight_to_fee(&capped_weight)
-	}
+	pub fn weight_to_fee(weight: Weight) -> BalanceOf<T> { unreachable!() 
+
+
+
+
+}
 
 	/// Deposit the [`Event::TransactionFeePaid`] event.
-	pub fn deposit_fee_paid_event(who: T::AccountId, actual_fee: BalanceOf<T>, tip: BalanceOf<T>) {
-		Self::deposit_event(Event::TransactionFeePaid { who, actual_fee, tip });
-	}
+	pub fn deposit_fee_paid_event(who: T::AccountId, actual_fee: BalanceOf<T>, tip: BalanceOf<T>) { unreachable!() 
+
+}
 
 	/// Withdraw `amount` from the currents transaction's fees.
 	///
@@ -727,29 +727,29 @@ impl<T: Config> Pallet<T> {
 	where
 		CreditOf<T>: Imbalance<Balance>,
 		Balance: PartialOrd,
-	{
-		<TxPaymentCredit<T>>::mutate(|credit| {
-			let credit = SuppressedDrop::as_mut(credit.as_mut()?);
-			if amount > credit.peek() {
-				return None;
-			}
-			Some(credit.extract(amount))
-		})
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Deposit some additional balance.
 	pub fn deposit_txfee<Balance>(deposit: CreditOf<T>)
 	where
 		CreditOf<T>: Imbalance<Balance>,
-	{
-		<TxPaymentCredit<T>>::mutate(|credit| {
-			if let Some(credit) = credit.as_mut().map(SuppressedDrop::as_mut) {
-				credit.subsume(deposit);
-			} else {
-				*credit = Some(SuppressedDrop::new(deposit))
-			}
-		});
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Return how much balance is currently available to pay for the transaction.
 	///
@@ -760,11 +760,11 @@ impl<T: Config> Pallet<T> {
 	where
 		CreditOf<T>: Imbalance<Balance>,
 		Balance: Default,
-	{
-		<TxPaymentCredit<T>>::get()
-			.map(|c| SuppressedDrop::as_ref(&c).peek())
-			.unwrap_or_default()
-	}
+	{ unreachable!() 
+
+
+
+}
 }
 
 impl<T> Convert<Weight, BalanceOf<T>> for Pallet<T>
@@ -776,9 +776,9 @@ where
 	/// This fee is already adjusted by the per block fee adjustment factor and is therefore the
 	/// share that the weight contributes to the overall fee of a transaction. It is mainly
 	/// for informational purposes and not used in the actual fee calculation.
-	fn convert(weight: Weight) -> BalanceOf<T> {
-		NextFeeMultiplier::<T>::get().saturating_mul_int(Self::weight_to_fee(weight))
-	}
+	fn convert(weight: Weight) -> BalanceOf<T> { unreachable!() 
+
+}
 }
 
 /// Require the transactor pay for themselves and maybe include a tip to gain additional priority
@@ -801,14 +801,14 @@ where
 	BalanceOf<T>: Send + Sync,
 {
 	/// utility constructor. Used only in client/factory code.
-	pub fn from(fee: BalanceOf<T>) -> Self {
-		Self(fee)
-	}
+	pub fn from(fee: BalanceOf<T>) -> Self { unreachable!() 
+
+}
 
 	/// Returns the tip as being chosen by the transaction sender.
-	pub fn tip(&self) -> BalanceOf<T> {
-		self.0
-	}
+	pub fn tip(&self) -> BalanceOf<T> { unreachable!() 
+
+}
 
 	fn withdraw_fee(
 		&self,
@@ -822,18 +822,18 @@ where
 			<<T as Config>::OnChargeTransaction as OnChargeTransaction<T>>::LiquidityInfo,
 		),
 		TransactionValidityError,
-	> {
-		let tip = self.0;
+	> { unreachable!() 
 
-		<<T as Config>::OnChargeTransaction as OnChargeTransaction<T>>::withdraw_fee(
-			who,
-			call,
-			info,
-			fee_with_tip,
-			tip,
-		)
-		.map(|liquidity_info| (fee_with_tip, liquidity_info))
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	fn can_withdraw_fee(
 		&self,
@@ -841,19 +841,19 @@ where
 		call: &T::RuntimeCall,
 		info: &DispatchInfoOf<T::RuntimeCall>,
 		len: usize,
-	) -> Result<BalanceOf<T>, TransactionValidityError> {
-		let tip = self.0;
-		let fee_with_tip = Pallet::<T>::compute_fee(len as u32, info, tip);
+	) -> Result<BalanceOf<T>, TransactionValidityError> { unreachable!() 
 
-		<<T as Config>::OnChargeTransaction as OnChargeTransaction<T>>::can_withdraw_fee(
-			who,
-			call,
-			info,
-			fee_with_tip,
-			tip,
-		)?;
-		Ok(fee_with_tip)
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get an appropriate priority for a transaction with the given `DispatchInfo`, encoded length
 	/// and user-included tip.
@@ -873,73 +873,73 @@ where
 		len: usize,
 		tip: BalanceOf<T>,
 		final_fee_with_tip: BalanceOf<T>,
-	) -> TransactionPriority {
-		// Calculate how many such extrinsics we could fit into an empty block and take the
-		// limiting factor.
-		let max_block_weight = T::BlockWeights::get().max_block;
-		let max_block_length = *T::BlockLength::get().max.get(info.class) as u64;
+	) -> TransactionPriority { unreachable!() 
 
-		// bounded_weight is used as a divisor later so we keep it non-zero.
-		let bounded_weight =
-			info.total_weight().max(Weight::from_parts(1, 1)).min(max_block_weight);
-		let bounded_length = (len as u64).clamp(1, max_block_length);
 
-		// returns the scarce resource, i.e. the one that is limiting the number of transactions.
-		let max_tx_per_block_weight = max_block_weight
-			.checked_div_per_component(&bounded_weight)
-			.defensive_proof("bounded_weight is non-zero; qed")
-			.unwrap_or(1);
-		let max_tx_per_block_length = max_block_length / bounded_length;
-		// Given our current knowledge this value is going to be in a reasonable range - i.e.
-		// less than 10^9 (2^30), so multiplying by the `tip` value is unlikely to overflow the
-		// balance type. We still use saturating ops obviously, but the point is to end up with some
-		// `priority` distribution instead of having all transactions saturate the priority.
-		let max_tx_per_block = max_tx_per_block_length
-			.min(max_tx_per_block_weight)
-			.saturated_into::<BalanceOf<T>>();
-		let max_reward = |val: BalanceOf<T>| val.saturating_mul(max_tx_per_block);
 
-		// To distribute no-tip transactions a little bit, we increase the tip value by one.
-		// This means that given two transactions without a tip, smaller one will be preferred.
-		let tip = tip.saturating_add(One::one());
-		let scaled_tip = max_reward(tip);
 
-		match info.class {
-			DispatchClass::Normal => {
-				// For normal class we simply take the `tip_per_weight`.
-				scaled_tip
-			},
-			DispatchClass::Mandatory => {
-				// Mandatory extrinsics should be prohibited (e.g. by the [`CheckWeight`]
-				// extensions), but just to be safe let's return the same priority as `Normal` here.
-				scaled_tip
-			},
-			DispatchClass::Operational => {
-				// A "virtual tip" value added to an `Operational` extrinsic.
-				// This value should be kept high enough to allow `Operational` extrinsics
-				// to get in even during congestion period, but at the same time low
-				// enough to prevent a possible spam attack by sending invalid operational
-				// extrinsics which push away regular transactions from the pool.
-				let fee_multiplier = T::OperationalFeeMultiplier::get().saturated_into();
-				let virtual_tip = final_fee_with_tip.saturating_mul(fee_multiplier);
-				let scaled_virtual_tip = max_reward(virtual_tip);
 
-				scaled_tip.saturating_add(scaled_virtual_tip)
-			},
-		}
-		.saturated_into::<TransactionPriority>()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> core::fmt::Debug for ChargeTransactionPayment<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		write!(f, "ChargeTransactionPayment<{:?}>", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 	#[cfg(not(feature = "std"))]
-	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result {
-		Ok(())
-	}
+	fn fmt(&self, _: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// The info passed between the validate and prepare steps for the `ChargeAssetTxPayment` extension.
@@ -974,19 +974,19 @@ pub enum Pre<T: Config> {
 
 impl<T: Config> core::fmt::Debug for Pre<T> {
 	#[cfg(feature = "std")]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		match self {
-			Pre::Charge { tip, who, liquidity_info: _ } => {
-				write!(f, "Charge {{ tip: {:?}, who: {:?}, imbalance: <stripped> }}", tip, who)
-			},
-			Pre::NoCharge { refund } => write!(f, "NoCharge {{ refund: {:?} }}", refund),
-		}
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(not(feature = "std"))]
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		f.write_str("<wasm:stripped>")
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Config> TransactionExtension<T::RuntimeCall> for ChargeTransactionPayment<T>
@@ -998,9 +998,9 @@ where
 	type Val = Val<T>;
 	type Pre = Pre<T>;
 
-	fn weight(&self, _: &T::RuntimeCall) -> Weight {
-		T::WeightInfo::charge_transaction_payment()
-	}
+	fn weight(&self, _: &T::RuntimeCall) -> Weight { unreachable!() 
+
+}
 
 	fn validate(
 		&self,
@@ -1014,21 +1014,21 @@ where
 	) -> Result<
 		(ValidTransaction, Self::Val, <T::RuntimeCall as Dispatchable>::RuntimeOrigin),
 		TransactionValidityError,
-	> {
-		let Ok(who) = frame_system::ensure_signed(origin.clone()) else {
-			return Ok((ValidTransaction::default(), Val::NoCharge, origin));
-		};
-		let fee_with_tip = self.can_withdraw_fee(&who, call, info, len)?;
-		let tip = self.0;
-		Ok((
-			ValidTransaction {
-				priority: Self::get_priority(info, len, tip, fee_with_tip),
-				..Default::default()
-			},
-			Val::Charge { tip: self.0, who, fee_with_tip },
-			origin,
-		))
-	}
+	> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn prepare(
 		self,
@@ -1037,17 +1037,17 @@ where
 		call: &T::RuntimeCall,
 		info: &DispatchInfoOf<T::RuntimeCall>,
 		_len: usize,
-	) -> Result<Self::Pre, TransactionValidityError> {
-		match val {
-			Val::Charge { tip, who, fee_with_tip } => {
-				// Mutating call to `withdraw_fee` to actually charge for the transaction.
-				let (_fee_with_tip, liquidity_info) =
-					self.withdraw_fee(&who, call, info, fee_with_tip)?;
-				Ok(Pre::Charge { tip, who, liquidity_info })
-			},
-			Val::NoCharge => Ok(Pre::NoCharge { refund: self.weight(call) }),
-		}
-	}
+	) -> Result<Self::Pre, TransactionValidityError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	fn post_dispatch_details(
 		pre: Self::Pre,
@@ -1055,31 +1055,31 @@ where
 		post_info: &PostDispatchInfoOf<T::RuntimeCall>,
 		len: usize,
 		_result: &DispatchResult,
-	) -> Result<Weight, TransactionValidityError> {
-		let (tip, who, liquidity_info) = match pre {
-			Pre::Charge { tip, who, liquidity_info } => (tip, who, liquidity_info),
-			Pre::NoCharge { refund } => {
-				// No-op: Refund everything
-				return Ok(refund);
-			},
-		};
-		let actual_fee_with_tip =
-			Pallet::<T>::compute_actual_fee(len as u32, info, &post_info, tip);
-		T::OnChargeTransaction::correct_and_deposit_fee(
-			&who,
-			info,
-			&post_info,
-			actual_fee_with_tip,
-			tip,
-			liquidity_info,
-		)?;
-		Pallet::<T>::deposit_event(Event::<T>::TransactionFeePaid {
-			who,
-			actual_fee: actual_fee_with_tip,
-			tip,
-		});
-		Ok(Weight::zero())
-	}
+	) -> Result<Weight, TransactionValidityError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config, AnyCall: GetDispatchInfo + Encode> EstimateCallFee<AnyCall, BalanceOf<T>>
@@ -1087,18 +1087,18 @@ impl<T: Config, AnyCall: GetDispatchInfo + Encode> EstimateCallFee<AnyCall, Bala
 where
 	T::RuntimeCall: Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
 {
-	fn estimate_call_fee(call: &AnyCall, post_info: PostDispatchInfo) -> BalanceOf<T> {
-		let len = call.encoded_size() as u32;
-		let info = call.get_dispatch_info();
-		Self::compute_actual_fee(len, &info, &post_info, Zero::zero())
-	}
+	fn estimate_call_fee(call: &AnyCall, post_info: PostDispatchInfo) -> BalanceOf<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Config> EstimateFee<BalanceOf<T>> for Pallet<T>
 where
 	T::RuntimeCall: Dispatchable<Info = DispatchInfo, PostInfo = PostDispatchInfo>,
 {
-	fn estimate_fee(len: u32, info: &DispatchInfo) -> BalanceOf<T> {
-		Self::compute_fee(len, info, Zero::zero())
-	}
+	fn estimate_fee(len: u32, info: &DispatchInfo) -> BalanceOf<T> { unreachable!() 
+
+}
 }

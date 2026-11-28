@@ -56,9 +56,9 @@ impl serde::Serialize for Topic {
 	fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer,
-	{
-		sp_core::bytes::serialize(&self.0, serializer)
-	}
+	{ unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -66,46 +66,46 @@ impl<'de> serde::Deserialize<'de> for Topic {
 	fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>,
-	{
-		let mut arr = [0u8; 32];
-		sp_core::bytes::deserialize_check_len(
-			deserializer,
-			sp_core::bytes::ExpectedLen::Exact(&mut arr[..]),
-		)?;
-		Ok(Topic(arr))
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<[u8; 32]> for Topic {
-	fn from(inner: [u8; 32]) -> Self {
-		Topic(inner)
-	}
+	fn from(inner: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Topic> for [u8; 32] {
-	fn from(topic: Topic) -> Self {
-		topic.0
-	}
+	fn from(topic: Topic) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8; 32]> for Topic {
-	fn as_ref(&self) -> &[u8; 32] {
-		&self.0
-	}
+	fn as_ref(&self) -> &[u8; 32] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Topic {
-	fn as_ref(&self) -> &[u8] {
-		&self.0
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Deref for Topic {
 	type Target = [u8; 32];
 
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// Decryption key identifier.
@@ -154,9 +154,9 @@ pub struct StatementAllowance {
 
 impl StatementAllowance {
 	/// Create a new statement allowance.
-	pub fn new(max_count: u32, max_size: u32) -> Self {
-		Self { max_count, max_size }
-	}
+	pub fn new(max_count: u32, max_size: u32) -> Self { unreachable!() 
+
+}
 
 	/// Saturating addition of statement allowances.
 	pub const fn saturating_add(self, rhs: StatementAllowance) -> StatementAllowance {
@@ -176,9 +176,9 @@ impl StatementAllowance {
 
 	/// Returns `true` if the allowance is exhausted on either axis — that is, if `max_count` or
 	/// `max_size` has reached zero.
-	pub fn is_depleted(&self) -> bool {
-		self.max_count == 0 || self.max_size == 0
-	}
+	pub fn is_depleted(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Storage key prefix for per-account statement allowances.
@@ -191,36 +191,36 @@ pub const STATEMENT_ALLOWANCE_PREFIX: &[u8] = b":statement_allowance:";
 ///
 /// # Returns
 /// Storage key: `":statement_allowance:" ++ account_id`
-pub fn statement_allowance_key(account_id: impl AsRef<[u8]>) -> Vec<u8> {
-	let mut key = STATEMENT_ALLOWANCE_PREFIX.to_vec();
-	key.extend_from_slice(account_id.as_ref());
-	key
+pub fn statement_allowance_key(account_id: impl AsRef<[u8]>) -> Vec<u8> { unreachable!() 
+
+
+
 }
 
 /// Increase the statement allowance by the given amount.
-pub fn increase_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) {
-	let key = statement_allowance_key(account_id);
-	let mut allowance: StatementAllowance = frame_support::storage::unhashed::get_or_default(&key);
-	allowance = allowance.saturating_add(by);
-	frame_support::storage::unhashed::put(&key, &allowance);
+pub fn increase_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) { unreachable!() 
+
+
+
+
 }
 
 /// Decrease the statement allowance by the given amount.
-pub fn decrease_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) {
-	let key = statement_allowance_key(account_id);
-	let mut allowance: StatementAllowance = frame_support::storage::unhashed::get_or_default(&key);
-	allowance = allowance.saturating_sub(by);
-	if allowance.is_depleted() {
-		frame_support::storage::unhashed::kill(&key);
-	} else {
-		frame_support::storage::unhashed::put(&key, &allowance);
-	}
+pub fn decrease_allowance_by(account_id: impl AsRef<[u8]>, by: StatementAllowance) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Get the statement allowance for the given account.
-pub fn get_allowance(account_id: impl AsRef<[u8]>) -> StatementAllowance {
-	let key = statement_allowance_key(account_id);
-	frame_support::storage::unhashed::get_or_default(&key)
+pub fn get_allowance(account_id: impl AsRef<[u8]>) -> StatementAllowance { unreachable!() 
+
+
 }
 
 pub use event::{
@@ -271,8 +271,8 @@ mod ecdsa {
 
 /// Returns blake2-256 hash for the encoded statement.
 #[cfg(feature = "std")]
-pub fn hash_encoded(data: &[u8]) -> [u8; 32] {
-	sp_crypto_hashing::blake2_256(data)
+pub fn hash_encoded(data: &[u8]) -> [u8; 32] { unreachable!() 
+
 }
 
 /// Statement proof.
@@ -305,15 +305,15 @@ pub enum Proof {
 
 impl Proof {
 	/// Return account id for the proof creator.
-	pub fn account_id(&self) -> AccountId {
-		match self {
-			Proof::Sr25519 { signer, .. } => *signer,
-			Proof::Ed25519 { signer, .. } => *signer,
-			Proof::Secp256k1Ecdsa { signer, .. } => {
-				<sp_runtime::traits::BlakeTwo256 as sp_core::Hasher>::hash(signer).into()
-			},
-		}
-	}
+	pub fn account_id(&self) -> AccountId { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Statement attributes. Each statement is a list of 0 or more fields. Fields may only appear once
@@ -342,11 +342,11 @@ pub enum Field {
 }
 
 impl Field {
-	fn discriminant(&self) -> u8 {
-		// This is safe for repr(u8)
-		// see https://doc.rust-lang.org/reference/items/enumerations.html#pointer-casting
-		unsafe { *(self as *const Self as *const u8) }
-	}
+	fn discriminant(&self) -> u8 { unreachable!() 
+
+
+
+}
 }
 
 /// Statement structure.
@@ -396,48 +396,48 @@ pub struct Statement {
 impl TypeInfo for Statement {
 	type Identity = Self;
 
-	fn type_info() -> Type {
-		// Statement encodes as Vec<Field>, so we report the same type info
-		Type::builder()
-			.path(Path::new("Statement", module_path!()))
-			.docs(&["Statement structure"])
-			.composite(Fields::unnamed().field(|f| f.ty::<Vec<Field>>()))
-	}
+	fn type_info() -> Type { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Decode for Statement {
-	fn decode<I: codec::Input>(input: &mut I) -> core::result::Result<Self, codec::Error> {
-		// Encoding matches that of Vec<Field>. Basically this just means accepting that there
-		// will be a prefix of vector length.
-		let num_fields: codec::Compact<u32> = Decode::decode(input)?;
-		let mut tag = 0;
-		let mut statement = Statement::new();
-		for i in 0..num_fields.into() {
-			let field: Field = Decode::decode(input)?;
-			if i > 0 && field.discriminant() <= tag {
-				return Err("Invalid field order or duplicate fields".into());
-			}
-			tag = field.discriminant();
-			match field {
-				Field::AuthenticityProof(p) => statement.set_proof(p),
-				Field::DecryptionKey(key) => statement.set_decryption_key(key),
-				Field::Expiry(p) => statement.set_expiry(p),
-				Field::Channel(c) => statement.set_channel(c),
-				Field::Topic1(t) => statement.set_topic(0, t),
-				Field::Topic2(t) => statement.set_topic(1, t),
-				Field::Topic3(t) => statement.set_topic(2, t),
-				Field::Topic4(t) => statement.set_topic(3, t),
-				Field::Data(data) => statement.set_plain_data(data),
-			}
-		}
-		Ok(statement)
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> core::result::Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Statement {
-	fn encode(&self) -> Vec<u8> {
-		self.encoded(false)
-	}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -453,105 +453,105 @@ pub enum SignatureVerificationResult {
 
 impl Statement {
 	/// Create a new empty statement with no proof.
-	pub fn new() -> Statement {
-		Default::default()
-	}
+	pub fn new() -> Statement { unreachable!() 
+
+}
 
 	/// Create a new statement with a proof.
-	pub fn new_with_proof(proof: Proof) -> Statement {
-		let mut statement = Self::new();
-		statement.set_proof(proof);
-		statement
-	}
+	pub fn new_with_proof(proof: Proof) -> Statement { unreachable!() 
+
+
+
+}
 
 	/// Sign with a key that matches given public key in the keystore.
 	///
 	/// Returns `true` if signing worked (private key present etc).
 	///
 	/// NOTE: This can only be called from the runtime.
-	pub fn sign_sr25519_public(&mut self, key: &sr25519::Public) -> bool {
-		let to_sign = self.signature_material();
-		if let Some(signature) = key.sign(&to_sign) {
-			let proof = Proof::Sr25519 {
-				signature: signature.into_inner().into(),
-				signer: key.clone().into_inner().into(),
-			};
-			self.set_proof(proof);
-			true
-		} else {
-			false
-		}
-	}
+	pub fn sign_sr25519_public(&mut self, key: &sr25519::Public) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns slice of all topics set in the statement.
-	pub fn topics(&self) -> &[Topic] {
-		&self.topics[..self.num_topics as usize]
-	}
+	pub fn topics(&self) -> &[Topic] { unreachable!() 
+
+}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
-	pub fn sign_sr25519_private(&mut self, key: &sp_core::sr25519::Pair) {
-		let to_sign = self.signature_material();
-		let proof =
-			Proof::Sr25519 { signature: key.sign(&to_sign).into(), signer: key.public().into() };
-		self.set_proof(proof);
-	}
+	pub fn sign_sr25519_private(&mut self, key: &sp_core::sr25519::Pair) { unreachable!() 
+
+
+
+
+}
 
 	/// Sign with a key that matches given public key in the keystore.
 	///
 	/// Returns `true` if signing worked (private key present etc).
 	///
 	/// NOTE: This can only be called from the runtime.
-	pub fn sign_ed25519_public(&mut self, key: &ed25519::Public) -> bool {
-		let to_sign = self.signature_material();
-		if let Some(signature) = key.sign(&to_sign) {
-			let proof = Proof::Ed25519 {
-				signature: signature.into_inner().into(),
-				signer: key.clone().into_inner().into(),
-			};
-			self.set_proof(proof);
-			true
-		} else {
-			false
-		}
-	}
+	pub fn sign_ed25519_public(&mut self, key: &ed25519::Public) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
-	pub fn sign_ed25519_private(&mut self, key: &sp_core::ed25519::Pair) {
-		let to_sign = self.signature_material();
-		let proof =
-			Proof::Ed25519 { signature: key.sign(&to_sign).into(), signer: key.public().into() };
-		self.set_proof(proof);
-	}
+	pub fn sign_ed25519_private(&mut self, key: &sp_core::ed25519::Pair) { unreachable!() 
+
+
+
+
+}
 
 	/// Sign with a key that matches given public key in the keystore.
 	///
 	/// Returns `true` if signing worked (private key present etc).
 	///
 	/// NOTE: This can only be called from the runtime.
-	pub fn sign_ecdsa_public(&mut self, key: &ecdsa::Public) -> bool {
-		let to_sign = self.signature_material();
-		if let Some(signature) = key.sign(&to_sign) {
-			let proof = Proof::Secp256k1Ecdsa {
-				signature: signature.into_inner().into(),
-				signer: key.clone().into_inner().0,
-			};
-			self.set_proof(proof);
-			true
-		} else {
-			false
-		}
-	}
+	pub fn sign_ecdsa_public(&mut self, key: &ecdsa::Public) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Sign with a given private key and add the signature proof field.
 	#[cfg(feature = "std")]
-	pub fn sign_ecdsa_private(&mut self, key: &sp_core::ecdsa::Pair) {
-		let to_sign = self.signature_material();
-		let proof =
-			Proof::Secp256k1Ecdsa { signature: key.sign(&to_sign).into(), signer: key.public().0 };
-		self.set_proof(proof);
-	}
+	pub fn sign_ecdsa_private(&mut self, key: &sp_core::ecdsa::Pair) { unreachable!() 
+
+
+
+
+}
 
 	/// Verify the proof's signature over the statement's signature material (all fields except the
 	/// proof itself).
@@ -559,45 +559,45 @@ impl Statement {
 	/// Returns [`SignatureVerificationResult::NoSignature`] when there is no proof. On success the
 	/// returned account is the signer for sr25519/ed25519, but for ECDSA it is the BLAKE2-256 hash
 	/// of the signer key, not the key itself.
-	pub fn verify_signature(&self) -> SignatureVerificationResult {
-		use sp_runtime::traits::Verify;
+	pub fn verify_signature(&self) -> SignatureVerificationResult { unreachable!() 
 
-		match self.proof() {
-			None => SignatureVerificationResult::NoSignature,
-			Some(Proof::Sr25519 { signature, signer }) => {
-				let to_sign = self.signature_material();
-				let signature = sp_core::sr25519::Signature::from(*signature);
-				let public = sp_core::sr25519::Public::from(*signer);
-				if signature.verify(to_sign.as_slice(), &public) {
-					SignatureVerificationResult::Valid(*signer)
-				} else {
-					SignatureVerificationResult::Invalid
-				}
-			},
-			Some(Proof::Ed25519 { signature, signer }) => {
-				let to_sign = self.signature_material();
-				let signature = sp_core::ed25519::Signature::from(*signature);
-				let public = sp_core::ed25519::Public::from(*signer);
-				if signature.verify(to_sign.as_slice(), &public) {
-					SignatureVerificationResult::Valid(*signer)
-				} else {
-					SignatureVerificationResult::Invalid
-				}
-			},
-			Some(Proof::Secp256k1Ecdsa { signature, signer }) => {
-				let to_sign = self.signature_material();
-				let signature = sp_core::ecdsa::Signature::from(*signature);
-				let public = sp_core::ecdsa::Public::from(*signer);
-				if signature.verify(to_sign.as_slice(), &public) {
-					let sender_hash =
-						<sp_runtime::traits::BlakeTwo256 as sp_core::Hasher>::hash(signer);
-					SignatureVerificationResult::Valid(sender_hash.into())
-				} else {
-					SignatureVerificationResult::Invalid
-				}
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The statement's hash: the BLAKE2-256 hash of its SCALE encoding.
 	///
@@ -605,130 +605,130 @@ impl Statement {
 	/// network. It covers the full encoding (including the proof), so changing any field changes
 	/// the hash.
 	#[cfg(feature = "std")]
-	pub fn hash(&self) -> [u8; 32] {
-		self.using_encoded(hash_encoded)
-	}
+	pub fn hash(&self) -> [u8; 32] { unreachable!() 
+
+}
 
 	/// Returns a topic by topic index.
-	pub fn topic(&self, index: usize) -> Option<Topic> {
-		if index < self.num_topics as usize {
-			Some(self.topics[index])
-		} else {
-			None
-		}
-	}
+	pub fn topic(&self, index: usize) -> Option<Topic> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns decryption key if any.
 	#[allow(deprecated)]
-	pub fn decryption_key(&self) -> Option<DecryptionKey> {
-		self.decryption_key
-	}
+	pub fn decryption_key(&self) -> Option<DecryptionKey> { unreachable!() 
+
+}
 
 	/// Consume the statement and return its data field (see [`data`](Self::data)).
-	pub fn into_data(self) -> Option<Vec<u8>> {
-		self.data
-	}
+	pub fn into_data(self) -> Option<Vec<u8>> { unreachable!() 
+
+}
 
 	/// Get a reference to the statement proof, if any.
-	pub fn proof(&self) -> Option<&Proof> {
-		self.proof.as_ref()
-	}
+	pub fn proof(&self) -> Option<&Proof> { unreachable!() 
+
+}
 
 	/// Get proof account id, if any
-	pub fn account_id(&self) -> Option<AccountId> {
-		self.proof.as_ref().map(Proof::account_id)
-	}
+	pub fn account_id(&self) -> Option<AccountId> { unreachable!() 
+
+}
 
 	/// Returns the statement's data field, if any. The bytes are plaintext when set via
 	/// [`set_plain_data`](Self::set_plain_data) or ciphertext when set via
 	/// [`encrypt`](Self::encrypt).
-	pub fn data(&self) -> Option<&Vec<u8>> {
-		self.data.as_ref()
-	}
+	pub fn data(&self) -> Option<&Vec<u8>> { unreachable!() 
+
+}
 
 	/// Length in bytes of the statement's data field (`0` if absent).
 	///
 	/// This is the size the per-account quota ([`StatementAllowance::max_size`]) is measured
 	/// against — the data length, not the full SCALE-encoded statement size.
-	pub fn data_len(&self) -> usize {
-		self.data().map_or(0, Vec::len)
-	}
+	pub fn data_len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Get channel, if any.
-	pub fn channel(&self) -> Option<Channel> {
-		self.channel
-	}
+	pub fn channel(&self) -> Option<Channel> { unreachable!() 
+
+}
 
 	/// Get expiry.
-	pub fn expiry(&self) -> u64 {
-		self.expiry
-	}
+	pub fn expiry(&self) -> u64 { unreachable!() 
+
+}
 
 	/// Get expiration timestamp in seconds.
 	///
 	/// The expiration timestamp in seconds is stored in the most significant 32 bits of the expiry
 	/// field.
-	pub fn get_expiration_timestamp_secs(&self) -> u32 {
-		(self.expiry >> 32) as u32
-	}
+	pub fn get_expiration_timestamp_secs(&self) -> u32 { unreachable!() 
+
+}
 
 	/// Whether the statement has expired at `now_secs`, a unix timestamp in seconds.
 	///
 	/// Expired once `now_secs` reaches the expiration timestamp.
-	pub fn is_expired(&self, now_secs: u64) -> bool {
-		now_secs >= u64::from(self.get_expiration_timestamp_secs())
-	}
+	pub fn is_expired(&self, now_secs: u64) -> bool { unreachable!() 
+
+}
 
 	/// Return encoded fields that can be signed to construct or verify a proof
-	fn signature_material(&self) -> Vec<u8> {
-		self.encoded(true)
-	}
+	fn signature_material(&self) -> Vec<u8> { unreachable!() 
+
+}
 
 	/// Remove the proof of this statement.
-	pub fn remove_proof(&mut self) {
-		self.proof = None;
-	}
+	pub fn remove_proof(&mut self) { unreachable!() 
+
+}
 
 	/// Set statement proof. Any existing proof is overwritten.
-	pub fn set_proof(&mut self, proof: Proof) {
-		self.proof = Some(proof)
-	}
+	pub fn set_proof(&mut self, proof: Proof) { unreachable!() 
+
+}
 
 	/// Set statement expiry.
-	pub fn set_expiry(&mut self, expiry: u64) {
-		self.expiry = expiry;
-	}
+	pub fn set_expiry(&mut self, expiry: u64) { unreachable!() 
+
+}
 
 	/// Set statement expiry from its parts. See [`Statement::expiry`] for details on the format.
-	pub fn set_expiry_from_parts(&mut self, expiration_timestamp_secs: u32, sequence_number: u32) {
-		self.expiry = (expiration_timestamp_secs as u64) << 32 | sequence_number as u64;
-	}
+	pub fn set_expiry_from_parts(&mut self, expiration_timestamp_secs: u32, sequence_number: u32) { unreachable!() 
+
+}
 
 	/// Set statement channel.
-	pub fn set_channel(&mut self, channel: Channel) {
-		self.channel = Some(channel)
-	}
+	pub fn set_channel(&mut self, channel: Channel) { unreachable!() 
+
+}
 
 	/// Set topic by index. Does nothing if `index` is at or beyond [`MAX_TOPICS`].
 	///
 	/// Grows the statement's topic count so that `index` becomes addressable.
-	pub fn set_topic(&mut self, index: usize, topic: Topic) {
-		if index < MAX_TOPICS {
-			self.topics[index] = topic;
-			self.num_topics = self.num_topics.max(index as u8 + 1);
-		}
-	}
+	pub fn set_topic(&mut self, index: usize, topic: Topic) { unreachable!() 
+
+
+
+
+}
 
 	/// Set decryption key.
 	#[allow(deprecated)]
-	pub fn set_decryption_key(&mut self, key: DecryptionKey) {
-		self.decryption_key = Some(key);
-	}
+	pub fn set_decryption_key(&mut self, key: DecryptionKey) { unreachable!() 
+
+}
 
 	/// Set unencrypted statement data.
-	pub fn set_plain_data(&mut self, data: Vec<u8>) {
-		self.data = Some(data)
-	}
+	pub fn set_plain_data(&mut self, data: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Estimate the encoded size for preallocation.
 	///
@@ -742,75 +742,75 @@ impl Statement {
 	/// - Each topic: 1 (tag) + max_encoded_len()
 	/// - Data: 1 (tag) + max_encoded_len() (compact len) + data.len()
 	#[allow(deprecated)]
-	fn estimated_encoded_size(&self, for_signing: bool) -> usize {
-		let proof_size =
-			if !for_signing && self.proof.is_some() { 1 + Proof::max_encoded_len() } else { 0 };
-		let decryption_key_size =
-			if self.decryption_key.is_some() { 1 + DecryptionKey::max_encoded_len() } else { 0 };
-		let expiry_size = 1 + u64::max_encoded_len();
-		let channel_size = if self.channel.is_some() { 1 + Channel::max_encoded_len() } else { 0 };
-		let topics_size = self.num_topics as usize * (1 + Topic::max_encoded_len());
-		let data_size = self
-			.data
-			.as_ref()
-			.map_or(0, |d| 1 + Compact::<u32>::max_encoded_len() + d.len());
-		let compact_prefix_size = if !for_signing { Compact::<u32>::max_encoded_len() } else { 0 };
+	fn estimated_encoded_size(&self, for_signing: bool) -> usize { unreachable!() 
 
-		compact_prefix_size +
-			proof_size +
-			decryption_key_size +
-			expiry_size +
-			channel_size +
-			topics_size +
-			data_size
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[allow(deprecated)]
-	fn encoded(&self, for_signing: bool) -> Vec<u8> {
-		// Encoding matches that of Vec<Field>. Basically this just means accepting that there
-		// will be a prefix of vector length.
-		// Expiry field is always present.
-		let num_fields = if !for_signing && self.proof.is_some() { 2 } else { 1 } +
-			if self.decryption_key.is_some() { 1 } else { 0 } +
-			if self.channel.is_some() { 1 } else { 0 } +
-			if self.data.is_some() { 1 } else { 0 } +
-			self.num_topics as u32;
+	fn encoded(&self, for_signing: bool) -> Vec<u8> { unreachable!() 
 
-		let mut output = Vec::with_capacity(self.estimated_encoded_size(for_signing));
-		// When encoding signature payload, the length prefix is omitted.
-		// This is so that the signature for encoded statement can potentially be derived without
-		// needing to re-encode the statement.
-		if !for_signing {
-			let compact_len = codec::Compact::<u32>(num_fields);
-			compact_len.encode_to(&mut output);
 
-			if let Some(proof) = &self.proof {
-				0u8.encode_to(&mut output);
-				proof.encode_to(&mut output);
-			}
-		}
-		if let Some(decryption_key) = &self.decryption_key {
-			1u8.encode_to(&mut output);
-			decryption_key.encode_to(&mut output);
-		}
 
-		2u8.encode_to(&mut output);
-		self.expiry().encode_to(&mut output);
 
-		if let Some(channel) = &self.channel {
-			3u8.encode_to(&mut output);
-			channel.encode_to(&mut output);
-		}
-		for t in 0..self.num_topics {
-			(4u8 + t).encode_to(&mut output);
-			self.topics[t as usize].encode_to(&mut output);
-		}
-		if let Some(data) = &self.data {
-			8u8.encode_to(&mut output);
-			data.encode_to(&mut output);
-		}
-		output
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Encrypt `data` to `key` (ECIES) and store both the ciphertext and the matching decryption
 	/// key on the statement.
@@ -822,12 +822,12 @@ impl Statement {
 		&mut self,
 		data: &[u8],
 		key: &sp_core::ed25519::Public,
-	) -> core::result::Result<(), ecies::Error> {
-		let encrypted = ecies::encrypt_ed25519(key, data)?;
-		self.data = Some(encrypted);
-		self.decryption_key = Some((*key).into());
-		Ok(())
-	}
+	) -> core::result::Result<(), ecies::Error> { unreachable!() 
+
+
+
+
+}
 
 	/// Decrypt the statement's data with the given private key (ECIES).
 	///
@@ -837,9 +837,9 @@ impl Statement {
 	pub fn decrypt_private(
 		&self,
 		key: &sp_core::ed25519::Pair,
-	) -> core::result::Result<Option<Vec<u8>>, ecies::Error> {
-		self.data.as_ref().map(|d| ecies::decrypt_ed25519(key, d)).transpose()
-	}
+	) -> core::result::Result<Option<Vec<u8>>, ecies::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

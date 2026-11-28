@@ -58,9 +58,9 @@ impl<'scale, 'resolver, R: TypeResolver> Variant<'scale, 'resolver, R> {
 
 impl<'scale, 'resolver, R: TypeResolver> Variant<'scale, 'resolver, R> {
     /// Return the name of the enum type that this variant belongs to, if one was given.
-    pub fn enum_name(&self) -> Option<&'resolver str> {
-        self.path.iter().last().copied()
-    }
+    pub fn enum_name(&self) -> Option<&'resolver str> { unreachable!() 
+
+}
     /// Return the full path to the variant type (including the enum name) if one was given.
     pub fn path(&self) -> impl Iterator<Item = &'resolver str> + '_ {
         self.path.iter().copied()
@@ -71,9 +71,9 @@ impl<'scale, 'resolver, R: TypeResolver> Variant<'scale, 'resolver, R> {
         self.fields.skip_decoding()
     }
     /// The bytes representing this sequence and anything following it.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes that have not yet been decoded in this variant (this never includes the
     /// variant index at the front) and anything following it.
     pub fn bytes_from_undecoded(&self) -> &'scale [u8] {
@@ -84,9 +84,9 @@ impl<'scale, 'resolver, R: TypeResolver> Variant<'scale, 'resolver, R> {
         self.variant_name
     }
     /// The index of the variant.
-    pub fn index(&self) -> u8 {
-        self.variant_index
-    }
+    pub fn index(&self) -> u8 { unreachable!() 
+
+}
     /// Access the variant fields.
     pub fn fields(&mut self) -> &mut Composite<'scale, 'resolver, R> {
         &mut self.fields

@@ -40,9 +40,9 @@ impl<P> Debug for NameServer<P>
 where
     P: ConnectionProvider + Send,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(f, "config: {:?}, options: {:?}", self.config, self.options)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<P> NameServer<P>
@@ -67,16 +67,16 @@ where
         options: ResolverOpts,
         client: P::Conn,
         connection_provider: P,
-    ) -> Self {
-        Self {
-            config,
-            options,
-            client: Arc::new(Mutex::new(Some(client))),
-            state: Arc::new(NameServerState::init(None)),
-            stats: Arc::new(NameServerStats::default()),
-            connection_provider,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[cfg(test)]
     #[allow(dead_code)]
@@ -162,9 +162,9 @@ where
     }
 
     /// Specifies that this NameServer will treat negative responses as permanent failures and will not retry
-    pub fn trust_nx_responses(&self) -> bool {
-        self.config.trust_negative_responses
-    }
+    pub fn trust_nx_responses(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<P> DnsHandle for NameServer<P>
@@ -174,9 +174,9 @@ where
     type Response = Pin<Box<dyn Stream<Item = Result<DnsResponse, ResolveError>> + Send>>;
     type Error = ResolveError;
 
-    fn is_verifying_dnssec(&self) -> bool {
-        self.options.validate
-    }
+    fn is_verifying_dnssec(&self) -> bool { unreachable!() 
+
+}
 
     // TODO: there needs to be some way of customizing the connection based on EDNS options from the server side...
     fn send<R: Into<DnsRequest> + Unpin + Send + 'static>(&self, request: R) -> Self::Response {

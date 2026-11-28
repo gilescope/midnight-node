@@ -107,10 +107,10 @@ impl Name {
     }
 
     /// Create a new `Name` from a string with static lifetime
-    pub fn new_static(value: &'static str) -> Result<Self, InvalidNameError> {
-        Self::check_valid_syntax(value)?;
-        Ok(Self::new_static_unchecked(value))
-    }
+    pub fn new_static(value: &'static str) -> Result<Self, InvalidNameError> { unreachable!() 
+
+
+}
 
     /// Create a new `Name` without [validity checking][Self::is_valid_syntax].
     ///
@@ -187,9 +187,9 @@ impl Name {
     }
 
     /// If this string contains a location, convert it to line and column numbers
-    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> {
-        self.location()?.line_column_range(sources)
-    }
+    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> { unreachable!() 
+
+}
 
     #[allow(clippy::len_without_is_empty)] // GraphQL Name is never empty
     #[inline]
@@ -209,16 +209,16 @@ impl Name {
     /// or the [`name!`][crate::name!] macro, return the string with `'static` lifetime.
     ///
     /// Returns `Some` if and only if [`to_cloned_arc`][Self::to_cloned_arc] returns `None`.
-    pub fn as_static_str(&self) -> Option<&'static str> {
-        if self.tagged_file_id.tag() == TAG_STATIC {
-            let raw_slice = NonNull::slice_from_raw_parts(self.ptr, self.len());
-            // SAFETY: the tag indicates `self.ptr` came from `Self::ptr_and_tag_from_static`,
-            // so it has the static lifetime and points to valid UTF-8 of the correct length.
-            Some(unsafe { std::str::from_utf8_unchecked(raw_slice.as_ref()) })
-        } else {
-            None
-        }
-    }
+    pub fn as_static_str(&self) -> Option<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn as_arc(&self) -> Option<ManuallyDrop<Arc<str>>> {
         if self.tagged_file_id.tag() == TAG_ARC {
@@ -242,10 +242,10 @@ impl Name {
     /// If this `Name` contains an `Arc<str>`, return a clone of it (reference count increment)
     ///
     /// Returns `Some` if and only if [`as_static_str`][Self::as_static_str] returns `None`.
-    pub fn to_cloned_arc(&self) -> Option<Arc<str>> {
-        self.as_arc()
-            .map(|manually_drop| Arc::clone(&manually_drop))
-    }
+    pub fn to_cloned_arc(&self) -> Option<Arc<str>> { unreachable!() 
+
+
+}
 
     /// Returns whether the given string is a valid
     /// GraphQL [_Name_](https://spec.graphql.org/October2021/#Name).
@@ -335,9 +335,9 @@ impl std::ops::Deref for Name {
 
 impl AsRef<str> for Name {
     #[inline]
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl std::borrow::Borrow<str> for Name {
@@ -348,9 +348,9 @@ impl std::borrow::Borrow<str> for Name {
 
 impl std::fmt::Debug for Name {
     #[inline]
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.as_str().fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::fmt::Display for Name {
@@ -371,16 +371,16 @@ impl PartialEq for Name {
 
 impl Ord for Name {
     #[inline]
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.as_str().cmp(other.as_str())
-    }
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Name {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for Name {
@@ -392,9 +392,9 @@ impl PartialEq<str> for Name {
 
 impl PartialOrd<str> for Name {
     #[inline]
-    fn partial_cmp(&self, other: &str) -> Option<std::cmp::Ordering> {
-        self.as_str().partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &str) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<&'_ str> for Name {
@@ -406,112 +406,112 @@ impl PartialEq<&'_ str> for Name {
 
 impl PartialOrd<&'_ str> for Name {
     #[inline]
-    fn partial_cmp(&self, other: &&'_ str) -> Option<std::cmp::Ordering> {
-        self.as_str().partial_cmp(*other)
-    }
+    fn partial_cmp(&self, other: &&'_ str) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl From<&'_ Self> for Name {
     #[inline]
-    fn from(value: &'_ Self) -> Self {
-        value.clone()
-    }
+    fn from(value: &'_ Self) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Name> for Arc<str> {
-    fn from(value: Name) -> Self {
-        match value.to_cloned_arc() {
-            Some(arc) => arc,
-            None => value.as_str().into(),
-        }
-    }
+    fn from(value: Name) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Arc<str>> for Name {
     type Error = InvalidNameError;
 
-    fn try_from(value: Arc<str>) -> Result<Self, Self::Error> {
-        Self::check_valid_syntax(&value)?;
-        Ok(Self::from_arc_unchecked(value))
-    }
+    fn try_from(value: Arc<str>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl serde::Serialize for Name {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(self.as_str())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Name {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        const EXPECTING: &str = "a string in GraphQL Name syntax";
-        struct Visitor;
-        impl serde::de::Visitor<'_> for Visitor {
-            type Value = Name;
+    { unreachable!() 
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str(EXPECTING)
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                Name::new(v)
-                    .map_err(|_| E::invalid_value(serde::de::Unexpected::Str(v), &EXPECTING))
-            }
-        }
-        deserializer.deserialize_str(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&str> for Name {
     type Error = InvalidNameError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        Self::new(value)
-    }
+    fn try_from(value: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<String> for Name {
     type Error = InvalidNameError;
 
-    fn try_from(value: String) -> Result<Self, Self::Error> {
-        Self::new(&value)
-    }
+    fn try_from(value: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&'_ String> for Name {
     type Error = InvalidNameError;
 
-    fn try_from(value: &'_ String) -> Result<Self, Self::Error> {
-        Self::new(value)
-    }
+    fn try_from(value: &'_ String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl AsRef<Name> for Name {
-    fn as_ref(&self) -> &Name {
-        self
-    }
+    fn as_ref(&self) -> &Name { unreachable!() 
+
+}
 }
 
 impl ToCliReport for InvalidNameError {
-    fn location(&self) -> Option<SourceSpan> {
-        self.location
-    }
-    fn report(&self, report: &mut CliReport) {
-        report.with_label_opt(self.location, "cannot be parsed as a GraphQL Name");
-    }
+    fn location(&self) -> Option<SourceSpan> { unreachable!() 
+
+}
+    fn report(&self, report: &mut CliReport) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for InvalidNameError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

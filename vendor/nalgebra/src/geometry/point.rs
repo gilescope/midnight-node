@@ -65,18 +65,18 @@ impl<T: Scalar + fmt::Debug, D: DimName> fmt::Debug for OPoint<T, D>
 where
     DefaultAllocator: Allocator<D>,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.coords.as_slice().fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + hash::Hash, D: DimName> hash::Hash for OPoint<T, D>
 where
     DefaultAllocator: Allocator<D>,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.coords.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Copy, D: DimName> Copy for OPoint<T, D>
@@ -112,9 +112,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.coords.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -126,11 +126,11 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let coords = OVector::<T, D>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(Self::from(coords))
-    }
+
+
+}
 }
 
 impl<T: Scalar, D: DimName> OPoint<T, D>
@@ -154,9 +154,9 @@ where
     pub fn map<T2: Scalar, F: FnMut(T) -> T2>(&self, f: F) -> OPoint<T2, D>
     where
         DefaultAllocator: Allocator<D>,
-    {
-        self.coords.map(f).into()
-    }
+    { unreachable!() 
+
+}
 
     /// Replaces each component of `self` by the result of a closure `f` applied on it.
     ///
@@ -173,9 +173,9 @@ where
     /// assert_eq!(p, Point3::new(10.0, 20.0, 30.0));
     /// ```
     #[inline]
-    pub fn apply<F: FnMut(&mut T)>(&mut self, f: F) {
-        self.coords.apply(f)
-    }
+    pub fn apply<F: FnMut(&mut T)>(&mut self, f: F) { unreachable!() 
+
+}
 
     /// Converts this point into a vector in homogeneous coordinates, i.e., appends a `1` at the
     /// end of it.
@@ -199,22 +199,22 @@ where
         T: One,
         D: DimNameAdd<U1>,
         DefaultAllocator: Allocator<DimNameSum<D, U1>>,
-    {
-        // TODO: this is mostly a copy-past from Vector::push.
-        //       But we can’t use Vector::push because of the DimAdd bound
-        //       (which we don’t use because we use DimNameAdd).
-        //       We should find a way to re-use Vector::push.
-        let len = self.len();
-        let mut res = crate::Matrix::uninit(DimNameSum::<D, U1>::name(), Const::<1>);
-        // This is basically a copy_from except that we warp the copied
-        // values into MaybeUninit.
-        res.generic_view_mut((0, 0), self.coords.shape_generic())
-            .zip_apply(&self.coords, |out, e| *out = MaybeUninit::new(e));
-        res[(len, 0)] = MaybeUninit::new(T::one());
+    { unreachable!() 
 
-        // Safety: res has been fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Linear interpolation between two points.
     ///
@@ -235,18 +235,18 @@ where
     pub fn lerp(&self, rhs: &OPoint<T, D>, t: T) -> OPoint<T, D>
     where
         T: Scalar + Zero + One + ClosedAddAssign + ClosedSubAssign + ClosedMulAssign,
-    {
-        OPoint {
-            coords: self.coords.lerp(&rhs.coords, t),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a new point with the given coordinates.
     #[deprecated(note = "Use Point::from(vector) instead.")]
     #[inline]
-    pub fn from_coordinates(coords: OVector<T, D>) -> Self {
-        Self { coords }
-    }
+    pub fn from_coordinates(coords: OVector<T, D>) -> Self { unreachable!() 
+
+}
 
     /// The dimension of this point.
     ///
@@ -262,9 +262,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.coords.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the point contains no elements.
     ///
@@ -276,17 +276,17 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// The stride of this point. This is the number of buffer element separating each component of
     /// this point.
     #[inline]
     #[deprecated(note = "This methods is no longer significant and will always return 1.")]
-    pub fn stride(&self) -> usize {
-        self.coords.strides().0
-    }
+    pub fn stride(&self) -> usize { unreachable!() 
+
+}
 
     /// Iterates through this point coordinates.
     ///
@@ -304,9 +304,9 @@ where
     #[inline]
     pub fn iter(
         &self,
-    ) -> MatrixIter<'_, T, D, Const<1>, <DefaultAllocator as Allocator<D>>::Buffer<T>> {
-        self.coords.iter()
-    }
+    ) -> MatrixIter<'_, T, D, Const<1>, <DefaultAllocator as Allocator<D>>::Buffer<T>> { unreachable!() 
+
+}
 
     /// Gets a reference to i-th element of this point without bound-checking.
     ///
@@ -315,9 +315,9 @@ where
     /// `i` must be less than `self.len()`.
     #[inline]
     #[must_use]
-    pub unsafe fn get_unchecked(&self, i: usize) -> &T {
-        self.coords.vget_unchecked(i)
-    }
+    pub unsafe fn get_unchecked(&self, i: usize) -> &T { unreachable!() 
+
+}
 
     /// Mutably iterates through this point coordinates.
     ///
@@ -335,9 +335,9 @@ where
     #[inline]
     pub fn iter_mut(
         &mut self,
-    ) -> MatrixIterMut<'_, T, D, Const<1>, <DefaultAllocator as Allocator<D>>::Buffer<T>> {
-        self.coords.iter_mut()
-    }
+    ) -> MatrixIterMut<'_, T, D, Const<1>, <DefaultAllocator as Allocator<D>>::Buffer<T>> { unreachable!() 
+
+}
 
     /// Gets a mutable reference to i-th element of this point without bound-checking.
     ///
@@ -346,9 +346,9 @@ where
     /// `i` must be less than `self.len()`.
     #[inline]
     #[must_use]
-    pub unsafe fn get_unchecked_mut(&mut self, i: usize) -> &mut T {
-        self.coords.vget_unchecked_mut(i)
-    }
+    pub unsafe fn get_unchecked_mut(&mut self, i: usize) -> &mut T { unreachable!() 
+
+}
 
     /// Swaps two entries without bound-checking.
     ///
@@ -356,9 +356,9 @@ where
     ///
     /// `i1` and `i2` must be less than `self.len()`.
     #[inline]
-    pub unsafe fn swap_unchecked(&mut self, i1: usize, i2: usize) {
-        self.coords.swap_unchecked((i1, 0), (i2, 0))
-    }
+    pub unsafe fn swap_unchecked(&mut self, i1: usize, i2: usize) { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + AbsDiffEq, D: DimName> AbsDiffEq for OPoint<T, D>
@@ -369,14 +369,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.coords.abs_diff_eq(&other.coords, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + RelativeEq, D: DimName> RelativeEq for OPoint<T, D>
@@ -385,9 +385,9 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -395,10 +395,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.coords
-            .relative_eq(&other.coords, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: Scalar + UlpsEq, D: DimName> UlpsEq for OPoint<T, D>
@@ -407,14 +407,14 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.coords.ulps_eq(&other.coords, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Eq, D: DimName> Eq for OPoint<T, D> where DefaultAllocator: Allocator<D> {}
@@ -424,9 +424,9 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.coords == right.coords
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + PartialOrd, D: DimName> PartialOrd for OPoint<T, D>
@@ -434,29 +434,29 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.coords.partial_cmp(&other.coords)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 
     #[inline]
-    fn lt(&self, right: &Self) -> bool {
-        self.coords.lt(&right.coords)
-    }
+    fn lt(&self, right: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn le(&self, right: &Self) -> bool {
-        self.coords.le(&right.coords)
-    }
+    fn le(&self, right: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn gt(&self, right: &Self) -> bool {
-        self.coords.gt(&right.coords)
-    }
+    fn gt(&self, right: &Self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn ge(&self, right: &Self) -> bool {
-        self.coords.ge(&right.coords)
-    }
+    fn ge(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /*
@@ -469,24 +469,24 @@ where
     /// Computes the infimum (aka. componentwise min) of two points.
     #[inline]
     #[must_use]
-    pub fn inf(&self, other: &Self) -> OPoint<T, D> {
-        self.coords.inf(&other.coords).into()
-    }
+    pub fn inf(&self, other: &Self) -> OPoint<T, D> { unreachable!() 
+
+}
 
     /// Computes the supremum (aka. componentwise max) of two points.
     #[inline]
     #[must_use]
-    pub fn sup(&self, other: &Self) -> OPoint<T, D> {
-        self.coords.sup(&other.coords).into()
-    }
+    pub fn sup(&self, other: &Self) -> OPoint<T, D> { unreachable!() 
+
+}
 
     /// Computes the (infimum, supremum) of two points.
     #[inline]
     #[must_use]
-    pub fn inf_sup(&self, other: &Self) -> (OPoint<T, D>, OPoint<T, D>) {
-        let (inf, sup) = self.coords.inf_sup(&other.coords);
-        (inf.into(), sup.into())
-    }
+    pub fn inf_sup(&self, other: &Self) -> (OPoint<T, D>, OPoint<T, D>) { unreachable!() 
+
+
+}
 }
 
 /*
@@ -498,18 +498,18 @@ impl<T: Scalar + fmt::Display, D: DimName> fmt::Display for OPoint<T, D>
 where
     DefaultAllocator: Allocator<D>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{{")?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        let mut it = self.coords.iter();
 
-        <T as fmt::Display>::fmt(it.next().unwrap(), f)?;
 
-        for comp in it {
-            write!(f, ", ")?;
-            <T as fmt::Display>::fmt(comp, f)?;
-        }
 
-        write!(f, "}}")
-    }
+
+
+
+
+
+
+
+
+}
 }

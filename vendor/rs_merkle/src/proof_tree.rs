@@ -28,11 +28,11 @@ impl<T: Clone> ProofNode<T> {
     }
 
     // Returns a Depth First Search iterator
-    pub fn as_dfs_iterator(&self) -> DfsIterator<T> {
-        let stack = vec![self];
+    pub fn as_dfs_iterator(&self) -> DfsIterator<T> { unreachable!() 
 
-        DfsIterator { stack }
-    }
+
+
+}
 }
 
 pub trait Encoder {
@@ -91,54 +91,54 @@ pub enum ProofItem<Hash> {
 }
 
 impl<T> ProofItem<T> {
-    pub fn into_leaf(proof: ProofNode<T>) -> Option<Self> {
-        match proof {
-            ProofNode::Leaf(leaf) => Some(ProofItem::Leaf(leaf)),
-            ProofNode::Node(_) => None,
-        }
-    }
+    pub fn into_leaf(proof: ProofNode<T>) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Clone> Iterator for DfsIterator<'_, T> {
     type Item = ProofItem<T>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some(node) = self.stack.pop() {
-            match node {
-                ProofNode::Leaf { .. } => return ProofItem::into_leaf(node.clone()),
-                ProofNode::Node(proof_nodes) => match proof_nodes.as_slice() {
-                    [left_child, right_child] => {
-                        match (left_child.as_ref(), right_child.as_ref()) {
-                            (ProofNode::Leaf(l_leaf), ProofNode::Leaf(r_leaf)) => {
-                                return Some(ProofItem::Children(vec![
-                                    l_leaf.clone(),
-                                    r_leaf.clone(),
-                                ]));
-                            }
-                            _ => {}
-                        }
-                        // Popping front of vec is costly; pushing the right child FIRST will
-                        // allow popping the left child FIRST.
-                        self.stack.push(&right_child.as_ref());
-                        self.stack.push(&left_child.as_ref());
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                        return Some(ProofItem::Next);
-                    }
-                    [one_child] => {
-                        if let ProofNode::Leaf(hash) = one_child.as_ref() {
-                            return Some(ProofItem::Leaf(hash.clone()));
-                        }
 
-                        self.stack.push(&one_child.as_ref());
-                    }
-                    _ => {
-                        println!("warning, this variant is not applicable");
-                    }
-                },
-            }
-        }
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone + Into<Vec<u8>>> Debug for ProofNode<T> {

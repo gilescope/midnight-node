@@ -35,27 +35,27 @@ pub enum Error {
 impl core::error::Error for Error {}
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            #[cfg(feature = "der")]
-            Error::Asn1(err) => write!(f, "SEC1 ASN.1 error: {err}"),
-            Error::Crypto => f.write_str("SEC1 cryptographic error"),
-            Error::PointEncoding => f.write_str("elliptic curve point encoding error"),
-            Error::Version => f.write_str("SEC1 version error"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "der")]
 impl From<der::Error> for Error {
-    fn from(err: der::Error) -> Error {
-        Error::Asn1(err)
-    }
+    fn from(err: der::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
 impl From<pem::Error> for Error {
-    fn from(err: pem::Error) -> Error {
-        der::Error::from(err).into()
-    }
+    fn from(err: pem::Error) -> Error { unreachable!() 
+
+}
 }

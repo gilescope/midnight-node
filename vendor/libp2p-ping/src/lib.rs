@@ -100,9 +100,9 @@ impl Behaviour {
 }
 
 impl Default for Behaviour {
-    fn default() -> Self {
-        Self::new(Config::new())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl NetworkBehaviour for Behaviour {

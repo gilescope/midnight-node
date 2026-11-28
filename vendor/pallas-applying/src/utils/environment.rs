@@ -21,96 +21,96 @@ pub enum MultiEraProtocolParameters {
 }
 
 impl MultiEraProtocolParameters {
-    pub fn system_start(&self) -> chrono::DateTime<chrono::FixedOffset> {
-        match self {
-            MultiEraProtocolParameters::Byron(ByronProtParams { start_time, .. }) => {
-                chrono::DateTime::from_timestamp(*start_time as i64, 0)
-                    .expect("valid timestamp")
-                    .fixed_offset()
-            }
-            MultiEraProtocolParameters::Shelley(ShelleyProtParams { system_start, .. }) => {
-                *system_start
-            }
-            MultiEraProtocolParameters::Alonzo(AlonzoProtParams { system_start, .. }) => {
-                *system_start
-            }
-            MultiEraProtocolParameters::Babbage(BabbageProtParams { system_start, .. }) => {
-                *system_start
-            }
-            MultiEraProtocolParameters::Conway(ConwayProtParams { system_start, .. }) => {
-                *system_start
-            }
-        }
-    }
+    pub fn system_start(&self) -> chrono::DateTime<chrono::FixedOffset> { unreachable!() 
 
-    pub fn protocol_version(&self) -> usize {
-        match self {
-            MultiEraProtocolParameters::Byron(ByronProtParams {
-                block_version: (x, ..),
-                ..
-            }) => *x as usize,
-            MultiEraProtocolParameters::Shelley(ShelleyProtParams {
-                protocol_version: (x, ..),
-                ..
-            }) => *x as usize,
-            MultiEraProtocolParameters::Alonzo(AlonzoProtParams {
-                protocol_version: (x, ..),
-                ..
-            }) => *x as usize,
-            MultiEraProtocolParameters::Babbage(BabbageProtParams {
-                protocol_version: (x, ..),
-                ..
-            }) => *x as usize,
-            MultiEraProtocolParameters::Conway(ConwayProtParams {
-                protocol_version: (x, ..),
-                ..
-            }) => *x as usize,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn protocol_version(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     const FIVE_DAYS_IN_SECONDS: u64 = 5 * 24 * 60 * 60;
 
-    pub fn epoch_length(&self) -> u64 {
-        match self {
-            MultiEraProtocolParameters::Byron(ByronProtParams { slot_duration, .. }) => {
-                // TODO: research if Byron epoch length is actually hardcoded or if you can get
-                // it from genesis files somehow
-                Self::FIVE_DAYS_IN_SECONDS / (*slot_duration / 1000)
-            }
-            MultiEraProtocolParameters::Shelley(ShelleyProtParams { epoch_length, .. }) => {
-                *epoch_length
-            }
-            MultiEraProtocolParameters::Alonzo(AlonzoProtParams { epoch_length, .. }) => {
-                *epoch_length
-            }
-            MultiEraProtocolParameters::Babbage(BabbageProtParams { epoch_length, .. }) => {
-                *epoch_length
-            }
-            MultiEraProtocolParameters::Conway(ConwayProtParams { epoch_length, .. }) => {
-                *epoch_length
-            }
-        }
-    }
+    pub fn epoch_length(&self) -> u64 { unreachable!() 
 
-    pub fn slot_length(&self) -> u64 {
-        match self {
-            MultiEraProtocolParameters::Byron(ByronProtParams { slot_duration, .. }) => {
-                *slot_duration / 1000
-            }
-            MultiEraProtocolParameters::Shelley(ShelleyProtParams { slot_length, .. }) => {
-                *slot_length
-            }
-            MultiEraProtocolParameters::Alonzo(AlonzoProtParams { slot_length, .. }) => {
-                *slot_length
-            }
-            MultiEraProtocolParameters::Babbage(BabbageProtParams { slot_length, .. }) => {
-                *slot_length
-            }
-            MultiEraProtocolParameters::Conway(ConwayProtParams { slot_length, .. }) => {
-                *slot_length
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn slot_length(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -274,23 +274,23 @@ pub struct Environment {
 }
 
 impl Environment {
-    pub fn prot_params(&self) -> &MultiEraProtocolParameters {
-        &self.prot_params
-    }
+    pub fn prot_params(&self) -> &MultiEraProtocolParameters { unreachable!() 
 
-    pub fn prot_magic(&self) -> &u32 {
-        &self.prot_magic
-    }
+}
 
-    pub fn block_slot(&self) -> &u64 {
-        &self.block_slot
-    }
+    pub fn prot_magic(&self) -> &u32 { unreachable!() 
 
-    pub fn network_id(&self) -> &u8 {
-        &self.network_id
-    }
+}
 
-    pub fn acnt(&self) -> &Option<AccountState> {
-        &self.acnt
-    }
+    pub fn block_slot(&self) -> &u64 { unreachable!() 
+
+}
+
+    pub fn network_id(&self) -> &u8 { unreachable!() 
+
+}
+
+    pub fn acnt(&self) -> &Option<AccountState> { unreachable!() 
+
+}
 }

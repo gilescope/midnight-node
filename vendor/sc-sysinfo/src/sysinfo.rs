@@ -147,9 +147,9 @@ impl Throughput {
 	}
 
 	/// Construct [`Self`] from gibibyte/s.
-	pub fn from_gibs(gibs: f64) -> Throughput {
-		Throughput(gibs * GIBIBYTE)
-	}
+	pub fn from_gibs(gibs: f64) -> Throughput { unreachable!() 
+
+}
 
 	/// [`Self`] as number of byte/s.
 	pub fn as_bytes(&self) -> f64 {
@@ -218,8 +218,8 @@ where
 fn serialize_throughput_as_f64<S>(throughput: &Throughput, serializer: S) -> Result<S::Ok, S::Error>
 where
 	S: Serializer,
-{
-	serializer.serialize_f64(throughput.as_mibs())
+{ unreachable!() 
+
 }
 
 struct ThroughputVisitor;

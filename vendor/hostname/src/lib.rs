@@ -123,6 +123,6 @@ hostname::set("potato")?;
 pub fn set<T>(hostname: T) -> io::Result<()>
 where
     T: AsRef<OsStr>,
-{
-    sys::set(hostname.as_ref())
+{ unreachable!() 
+
 }

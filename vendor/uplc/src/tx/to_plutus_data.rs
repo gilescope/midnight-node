@@ -256,27 +256,27 @@ impl ToPlutusData for Option<DatumOption> {
 }
 
 impl ToPlutusData for AnyUInt {
-    fn to_plutus_data(&self) -> PlutusData {
-        match self {
-            AnyUInt::U8(n) => PlutusData::BigInt(BigInt::Int(Int::from(*n as i64))),
-            AnyUInt::U16(n) => PlutusData::BigInt(BigInt::Int(Int::from(*n as i64))),
-            AnyUInt::U32(n) => PlutusData::BigInt(BigInt::Int(Int::from(*n as i64))),
-            AnyUInt::U64(n) => PlutusData::BigInt(BigInt::Int(Int::try_from(*n as i128).unwrap())),
-            AnyUInt::MajorByte(n) => PlutusData::BigInt(BigInt::Int(Int::from(*n as i64))), // is this correct? I don't know exactly what is does
-        }
-    }
+    fn to_plutus_data(&self) -> PlutusData { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl ToPlutusData for Int {
-    fn to_plutus_data(&self) -> PlutusData {
-        PlutusData::BigInt(BigInt::Int(*self))
-    }
+    fn to_plutus_data(&self) -> PlutusData { unreachable!() 
+
+}
 }
 
 impl ToPlutusData for BigInt {
-    fn to_plutus_data(&self) -> PlutusData {
-        PlutusData::BigInt(self.clone())
-    }
+    fn to_plutus_data(&self) -> PlutusData { unreachable!() 
+
+}
 }
 
 impl ToPlutusData for i64 {

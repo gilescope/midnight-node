@@ -111,9 +111,9 @@ pub trait StreamAwareFmt: Sized {
 
     #[cfg(not(feature = "concolor"))]
     #[doc(hidden)]
-    fn color_enabled_for(_: StreamType) -> bool {
-        true
-    }
+    fn color_enabled_for(_: StreamType) -> bool { unreachable!() 
+
+}
 
     /// Give this value the specified foreground colour, when color is enabled for the specified stream.
     fn fg<C: Into<Option<Color>>>(self, color: C, stream: StreamType) -> Foreground<Self> {
@@ -125,13 +125,13 @@ pub trait StreamAwareFmt: Sized {
     }
 
     /// Give this value the specified background colour, when color is enabled for the specified stream.
-    fn bg<C: Into<Option<Color>>>(self, color: C, stream: StreamType) -> Background<Self> {
-        if Self::color_enabled_for(stream) {
-            Background(self, color.into())
-        } else {
-            Background(self, None)
-        }
-    }
+    fn bg<C: Into<Option<Color>>>(self, color: C, stream: StreamType) -> Background<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: fmt::Display> StreamAwareFmt for T {}
@@ -148,25 +148,25 @@ pub trait Fmt: Sized {
     fn fg<C: Into<Option<Color>>>(self, color: C) -> Foreground<Self>
     where
         Self: fmt::Display,
-    {
-        if cfg!(feature = "concolor") {
-            StreamAwareFmt::fg(self, color, StreamType::Stderr)
-        } else {
-            Foreground(self, color.into())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Give this value the specified background colour.
     fn bg<C: Into<Option<Color>>>(self, color: C) -> Background<Self>
     where
         Self: fmt::Display,
-    {
-        if cfg!(feature = "concolor") {
-            StreamAwareFmt::bg(self, color, StreamType::Stdout)
-        } else {
-            Background(self, color.into())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: fmt::Display> Fmt for T {}
@@ -178,14 +178,14 @@ impl<T: fmt::Display> Fmt for T {}
 #[cfg(any(feature = "concolor", doc))]
 pub trait StdoutFmt: StreamAwareFmt {
     /// Give this value the specified foreground colour, when color is enabled for `stdout`.
-    fn fg<C: Into<Option<Color>>>(self, color: C) -> Foreground<Self> {
-        StreamAwareFmt::fg(self, color, StreamType::Stdout)
-    }
+    fn fg<C: Into<Option<Color>>>(self, color: C) -> Foreground<Self> { unreachable!() 
+
+}
 
     /// Give this value the specified background colour, when color is enabled for `stdout`.
-    fn bg<C: Into<Option<Color>>>(self, color: C) -> Background<Self> {
-        StreamAwareFmt::bg(self, color, StreamType::Stdout)
-    }
+    fn bg<C: Into<Option<Color>>>(self, color: C) -> Background<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "concolor")]
@@ -206,13 +206,13 @@ impl<T: fmt::Display> fmt::Display for Foreground<T> {
 #[derive(Copy, Clone, Debug)]
 pub struct Background<T>(T, Option<Color>);
 impl<T: fmt::Display> fmt::Display for Background<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        if let Some(col) = self.1 {
-            write!(f, "{}", Paint::new(&self.0).bg(col))
-        } else {
-            write!(f, "{}", self.0)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A type that can generate distinct 8-bit colors.
@@ -222,9 +222,9 @@ pub struct ColorGenerator {
 }
 
 impl Default for ColorGenerator {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ColorGenerator {

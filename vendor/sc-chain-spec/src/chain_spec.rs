@@ -51,13 +51,13 @@ enum GenesisBuildAction<EHF> {
 }
 
 impl<EHF> GenesisBuildAction<EHF> {
-	pub fn merge_patch(&mut self, patch: json::Value) {
-		match self {
-			GenesisBuildAction::Patch(value) |
-			GenesisBuildAction::Full(value) |
-			GenesisBuildAction::NamedPreset(_, value, _) => json_merge(value, patch),
-		}
-	}
+	pub fn merge_patch(&mut self, patch: json::Value) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<EHF> Clone for GenesisBuildAction<EHF> {
@@ -373,28 +373,28 @@ impl<E, EHF> ChainSpecBuilder<E, EHF> {
 	}
 
 	/// Sets a list of bootnode addresses.
-	pub fn with_boot_nodes(mut self, boot_nodes: Vec<MultiaddrWithPeerId>) -> Self {
-		self.boot_nodes = Some(boot_nodes);
-		self
-	}
+	pub fn with_boot_nodes(mut self, boot_nodes: Vec<MultiaddrWithPeerId>) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets telemetry endpoints.
-	pub fn with_telemetry_endpoints(mut self, telemetry_endpoints: TelemetryEndpoints) -> Self {
-		self.telemetry_endpoints = Some(telemetry_endpoints);
-		self
-	}
+	pub fn with_telemetry_endpoints(mut self, telemetry_endpoints: TelemetryEndpoints) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets the network protocol ID.
-	pub fn with_protocol_id(mut self, protocol_id: &str) -> Self {
-		self.protocol_id = Some(protocol_id.into());
-		self
-	}
+	pub fn with_protocol_id(mut self, protocol_id: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets an optional network fork identifier.
-	pub fn with_fork_id(mut self, fork_id: &str) -> Self {
-		self.fork_id = Some(fork_id.into());
-		self
-	}
+	pub fn with_fork_id(mut self, fork_id: &str) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets additional loosely-typed properties of the chain.
 	pub fn with_properties(mut self, properties: Properties) -> Self {
@@ -403,29 +403,29 @@ impl<E, EHF> ChainSpecBuilder<E, EHF> {
 	}
 
 	/// Sets chain spec extensions.
-	pub fn with_extensions(mut self, extensions: E) -> Self {
-		self.extensions = extensions;
-		self
-	}
+	pub fn with_extensions(mut self, extensions: E) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets the code.
-	pub fn with_code(mut self, code: &[u8]) -> Self {
-		self.code = code.into();
-		self
-	}
+	pub fn with_code(mut self, code: &[u8]) -> Self { unreachable!() 
+
+
+}
 
 	/// Applies a patch to whatever genesis build action is set.
-	pub fn with_genesis_config_patch(mut self, patch: json::Value) -> Self {
-		self.genesis_build_action.merge_patch(patch);
-		self
-	}
+	pub fn with_genesis_config_patch(mut self, patch: json::Value) -> Self { unreachable!() 
+
+
+}
 
 	/// Sets the name of runtime-provided JSON patch for runtime's GenesisConfig.
-	pub fn with_genesis_config_preset_name(mut self, name: &str) -> Self {
-		self.genesis_build_action =
-			GenesisBuildAction::NamedPreset(name.to_string(), json::json!({}), Default::default());
-		self
-	}
+	pub fn with_genesis_config_preset_name(mut self, name: &str) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Sets the full runtime's GenesisConfig JSON.
 	pub fn with_genesis_config(mut self, config: json::Value) -> Self {
@@ -545,17 +545,17 @@ impl<E, EHF> ChainSpec<E, EHF> {
 
 impl<E: serde::de::DeserializeOwned, EHF> ChainSpec<E, EHF> {
 	/// Parse json content into a `ChainSpec`
-	pub fn from_json_bytes(json: impl Into<Cow<'static, [u8]>>) -> Result<Self, String> {
-		let json = json.into();
-		let client_spec = json::from_slice(json.as_ref())
-			.map_err(|e| format!("Error parsing spec file: {}", e))?;
+	pub fn from_json_bytes(json: impl Into<Cow<'static, [u8]>>) -> Result<Self, String> { unreachable!() 
 
-		Ok(ChainSpec {
-			client_spec,
-			genesis: GenesisSource::Binary(json),
-			_host_functions: Default::default(),
-		})
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Parse json file into a `ChainSpec`
 	pub fn from_json_file(path: PathBuf) -> Result<Self, String> {
@@ -735,15 +735,15 @@ fn json_eval_value_at_key(
 	doc: &json::Value,
 	path: &mut VecDeque<&str>,
 	fun: &dyn Fn(&json::Value) -> bool,
-) -> bool {
-	let Some(key) = path.pop_front() else { return false };
+) -> bool { unreachable!() 
 
-	if path.is_empty() {
-		doc.as_object().map_or(false, |o| o.get(key).map_or(false, |v| fun(v)))
-	} else {
-		doc.as_object()
-			.map_or(false, |o| o.get(key).map_or(false, |v| json_eval_value_at_key(v, path, fun)))
-	}
+
+
+
+
+
+
+
 }
 
 macro_rules! json_path {
@@ -752,8 +752,8 @@ macro_rules! json_path {
 	};
 }
 
-fn json_contains_path(doc: &json::Value, path: &mut VecDeque<&str>) -> bool {
-	json_eval_value_at_key(doc, path, &|_| true)
+fn json_contains_path(doc: &json::Value, path: &mut VecDeque<&str>) -> bool { unreachable!() 
+
 }
 
 /// This function updates the code in given chain spec.
@@ -763,31 +763,31 @@ fn json_contains_path(doc: &json::Value, path: &mut VecDeque<&str>) -> bool {
 ///
 /// If update was successful `true` is returned, otherwise `false`. Chain spec JSON is modified in
 /// place.
-pub fn update_code_in_json_chain_spec(chain_spec: &mut json::Value, code: &[u8]) -> bool {
-	let mut path = json_path!["genesis", "runtimeGenesis", "code"];
-	let mut raw_path = json_path!["genesis", "raw", "top"];
+pub fn update_code_in_json_chain_spec(chain_spec: &mut json::Value, code: &[u8]) -> bool { unreachable!() 
 
-	if json_contains_path(&chain_spec, &mut path) {
-		#[derive(Serialize)]
-		struct Container<'a> {
-			#[serde(with = "sp_core::bytes")]
-			code: &'a [u8],
-		}
-		let code_patch = json::json!({"genesis":{"runtimeGenesis": Container { code }}});
-		crate::json_patch::merge(chain_spec, code_patch);
-		true
-	} else if json_contains_path(&chain_spec, &mut raw_path) {
-		#[derive(Serialize)]
-		struct Container<'a> {
-			#[serde(with = "sp_core::bytes", rename = "0x3a636f6465")]
-			code: &'a [u8],
-		}
-		let code_patch = json::json!({"genesis":{"raw":{"top": Container { code }}}});
-		crate::json_patch::merge(chain_spec, code_patch);
-		true
-	} else {
-		false
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This function sets a codeSubstitute in the chain spec.
@@ -795,9 +795,9 @@ pub fn set_code_substitute_in_json_chain_spec(
 	chain_spec: &mut json::Value,
 	code: &[u8],
 	block_height: u64,
-) {
-	let substitutes = json::json!({"codeSubstitutes":{ &block_height.to_string(): sp_core::bytes::to_hex(code, false) }});
-	crate::json_patch::merge(chain_spec, substitutes);
+) { unreachable!() 
+
+
 }
 
 #[cfg(test)]

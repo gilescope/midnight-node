@@ -145,17 +145,17 @@ define_tunables! {
 
 impl Tunables {
     /// Returns a `Tunables` configuration assumed for running code on the host.
-    pub fn default_host() -> Self {
-        if cfg!(miri) {
-            Tunables::default_miri()
-        } else if cfg!(target_pointer_width = "32") {
-            Tunables::default_u32()
-        } else if cfg!(target_pointer_width = "64") {
-            Tunables::default_u64()
-        } else {
-            panic!("unsupported target_pointer_width");
-        }
-    }
+    pub fn default_host() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the default set of tunables for the given target triple.
     pub fn default_for_target(target: &Triple) -> Result<Self> {

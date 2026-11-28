@@ -164,9 +164,9 @@ pub trait BlockBackend<Block: BlockT> {
 	fn indexed_transaction(&self, hash: H256) -> sp_blockchain::Result<Option<Vec<u8>>>;
 
 	/// Check if transaction index exists given its BLAKE2b-256 hash.
-	fn has_indexed_transaction(&self, hash: H256) -> sp_blockchain::Result<bool> {
-		Ok(self.indexed_transaction(hash)?.is_some())
-	}
+	fn has_indexed_transaction(&self, hash: H256) -> sp_blockchain::Result<bool> { unreachable!() 
+
+}
 
 	/// Tells whether the current client configuration requires full-sync mode.
 	fn requires_full_sync(&self) -> bool;
@@ -297,9 +297,9 @@ pub struct UnpinHandleInner<Block: BlockT> {
 }
 
 impl<Block: BlockT> Debug for UnpinHandleInner<Block> {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.debug_struct("UnpinHandleInner").field("pinned_block", &self.hash).finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> UnpinHandleInner<Block> {
@@ -349,9 +349,9 @@ impl<Block: BlockT> UnpinHandle<Block> {
 	}
 
 	/// Hash of the block this handle is unpinning on drop
-	pub fn hash(&self) -> Block::Hash {
-		self.0.hash
-	}
+	pub fn hash(&self) -> Block::Hash { unreachable!() 
+
+}
 }
 
 /// Summary of an imported block
@@ -382,23 +382,23 @@ impl<Block: BlockT> BlockImportNotification<Block> {
 		is_new_best: bool,
 		tree_route: Option<Arc<sp_blockchain::TreeRoute<Block>>>,
 		unpin_worker_sender: TracingUnboundedSender<UnpinWorkerMessage<Block>>,
-	) -> Self {
-		Self {
-			hash,
-			origin,
-			header,
-			is_new_best,
-			tree_route,
-			unpin_handle: UnpinHandle::new(hash, unpin_worker_sender),
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Consume this notification and extract the unpin handle.
 	///
 	/// Note: Only use this if you want to keep the block pinned in the backend.
-	pub fn into_unpin_handle(self) -> UnpinHandle<Block> {
-		self.unpin_handle
-	}
+	pub fn into_unpin_handle(self) -> UnpinHandle<Block> { unreachable!() 
+
+}
 }
 
 /// Summary of a finalized block.
@@ -455,9 +455,9 @@ impl<Block: BlockT> FinalityNotification<Block> {
 	/// Consume this notification and extract the unpin handle.
 	///
 	/// Note: Only use this if you want to keep the block pinned in the backend.
-	pub fn into_unpin_handle(self) -> UnpinHandle<Block> {
-		self.unpin_handle
-	}
+	pub fn into_unpin_handle(self) -> UnpinHandle<Block> { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> BlockImportNotification<Block> {

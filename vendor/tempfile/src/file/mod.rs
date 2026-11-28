@@ -95,28 +95,28 @@ pub struct PathPersistError {
 
 impl From<PathPersistError> for io::Error {
     #[inline]
-    fn from(error: PathPersistError) -> io::Error {
-        error.error
-    }
+    fn from(error: PathPersistError) -> io::Error { unreachable!() 
+
+}
 }
 
 impl From<PathPersistError> for TempPath {
     #[inline]
-    fn from(error: PathPersistError) -> TempPath {
-        error.path
-    }
+    fn from(error: PathPersistError) -> TempPath { unreachable!() 
+
+}
 }
 
 impl fmt::Display for PathPersistError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "failed to persist temporary file path: {}", self.error)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for PathPersistError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        Some(&self.error)
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// A path to a named temporary file without an open file handle.
@@ -158,12 +158,12 @@ impl TempPath {
     /// path.close()?;
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn close(mut self) -> io::Result<()> {
-        let result = fs::remove_file(&self.path).with_err_path(|| &*self.path);
-        self.path = PathBuf::new().into_boxed_path();
-        mem::forget(self);
-        result
-    }
+    pub fn close(mut self) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Persist the temporary file at the target path.
     ///
@@ -256,22 +256,22 @@ impl TempPath {
     pub fn persist_noclobber<P: AsRef<Path>>(
         mut self,
         new_path: P,
-    ) -> Result<(), PathPersistError> {
-        match imp::persist(&self.path, new_path.as_ref(), false) {
-            Ok(_) => {
-                // Don't drop `self`. We don't want to try deleting the old
-                // temporary file path. (It'll fail, but the failure is never
-                // seen.)
-                self.path = PathBuf::new().into_boxed_path();
-                mem::forget(self);
-                Ok(())
-            }
-            Err(e) => Err(PathPersistError {
-                error: e,
-                path: self,
-            }),
-        }
-    }
+    ) -> Result<(), PathPersistError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Keep the temporary file from being deleted. This function will turn the
     /// temporary file into a non-temporary file without moving it.
@@ -337,22 +337,22 @@ impl TempPath {
     /// **DEPRECATED:** Use [`TempPath::try_from_path`] instead to handle the case where looking up
     /// the current directory fails.
     #[deprecated = "use TempPath::try_from_path"]
-    pub fn from_path(path: impl Into<PathBuf>) -> Self {
-        let mut path = path.into();
-        // Best effort to resolve a relative path. If we fail, we keep the path as-is to
-        // preserve backwards compatibility.
-        //
-        // Ignore empty paths entirely. There's nothing we can do about them.
-        if path != Path::new("") && !path.is_absolute() {
-            if let Ok(cur_dir) = std::env::current_dir() {
-                path = cur_dir.join(path);
-            }
-        }
-        Self {
-            path: path.into_boxed_path(),
-            disable_cleanup: false,
-        }
-    }
+    pub fn from_path(path: impl Into<PathBuf>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new TempPath from an existing path. This can be done even if no file exists at the
     /// given path.
@@ -365,38 +365,38 @@ impl TempPath {
     /// error.
     ///
     /// **NOTE:** this function does not check if the target path exists.
-    pub fn try_from_path(path: impl Into<PathBuf>) -> io::Result<Self> {
-        let mut path = path.into();
-        if !path.is_absolute() {
-            if path == Path::new("") {
-                return Err(io::Error::new(
-                    io::ErrorKind::InvalidInput,
-                    "cannot construct a TempPath from an empty path",
-                ));
-            }
-            let mut cwd = std::env::current_dir()?;
-            cwd.push(path);
-            path = cwd;
-        };
+    pub fn try_from_path(path: impl Into<PathBuf>) -> io::Result<Self> { unreachable!() 
 
-        Ok(Self {
-            path: path.into_boxed_path(),
-            disable_cleanup: false,
-        })
-    }
 
-    pub(crate) fn new(path: PathBuf, disable_cleanup: bool) -> Self {
-        Self {
-            path: path.into_boxed_path(),
-            disable_cleanup,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn new(path: PathBuf, disable_cleanup: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for TempPath {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.path.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for TempPath {
@@ -416,15 +416,15 @@ impl Deref for TempPath {
 }
 
 impl AsRef<Path> for TempPath {
-    fn as_ref(&self) -> &Path {
-        &self.path
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 impl AsRef<OsStr> for TempPath {
-    fn as_ref(&self) -> &OsStr {
-        self.path.as_os_str()
-    }
+    fn as_ref(&self) -> &OsStr { unreachable!() 
+
+}
 }
 
 /// A named temporary file.
@@ -500,16 +500,16 @@ pub struct NamedTempFile<F = File> {
 }
 
 impl<F> fmt::Debug for NamedTempFile<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "NamedTempFile({:?})", self.path)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F> AsRef<Path> for NamedTempFile<F> {
     #[inline]
-    fn as_ref(&self) -> &Path {
-        self.path()
-    }
+    fn as_ref(&self) -> &Path { unreachable!() 
+
+}
 }
 
 /// Error returned when persisting a temporary file fails.
@@ -528,16 +528,16 @@ impl<F> fmt::Debug for PersistError<F> {
 
 impl<F> From<PersistError<F>> for io::Error {
     #[inline]
-    fn from(error: PersistError<F>) -> io::Error {
-        error.error
-    }
+    fn from(error: PersistError<F>) -> io::Error { unreachable!() 
+
+}
 }
 
 impl<F> From<PersistError<F>> for NamedTempFile<F> {
     #[inline]
-    fn from(error: PersistError<F>) -> NamedTempFile<F> {
-        error.file
-    }
+    fn from(error: PersistError<F>) -> NamedTempFile<F> { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Display for PersistError<F> {
@@ -627,9 +627,9 @@ impl NamedTempFile<File> {
     /// See [`NamedTempFile::new()`] for details.
     ///
     /// [`NamedTempFile::new()`]: #method.new
-    pub fn with_suffix<S: AsRef<OsStr>>(suffix: S) -> io::Result<NamedTempFile> {
-        Builder::new().suffix(&suffix).tempfile()
-    }
+    pub fn with_suffix<S: AsRef<OsStr>>(suffix: S) -> io::Result<NamedTempFile> { unreachable!() 
+
+}
     /// Create a new named temporary file with the specified filename suffix,
     /// in the specified directory.
     ///
@@ -645,18 +645,18 @@ impl NamedTempFile<File> {
     pub fn with_suffix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
         suffix: S,
         dir: P,
-    ) -> io::Result<NamedTempFile> {
-        Builder::new().suffix(&suffix).tempfile_in(dir)
-    }
+    ) -> io::Result<NamedTempFile> { unreachable!() 
+
+}
 
     /// Create a new named temporary file with the specified filename prefix.
     ///
     /// See [`NamedTempFile::new()`] for details.
     ///
     /// [`NamedTempFile::new()`]: #method.new
-    pub fn with_prefix<S: AsRef<OsStr>>(prefix: S) -> io::Result<NamedTempFile> {
-        Builder::new().prefix(&prefix).tempfile()
-    }
+    pub fn with_prefix<S: AsRef<OsStr>>(prefix: S) -> io::Result<NamedTempFile> { unreachable!() 
+
+}
     /// Create a new named temporary file with the specified filename prefix,
     /// in the specified directory.
     ///
@@ -672,9 +672,9 @@ impl NamedTempFile<File> {
     pub fn with_prefix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
         prefix: S,
         dir: P,
-    ) -> io::Result<NamedTempFile> {
-        Builder::new().prefix(&prefix).tempfile_in(dir)
-    }
+    ) -> io::Result<NamedTempFile> { unreachable!() 
+
+}
 }
 
 impl<F> NamedTempFile<F> {
@@ -724,10 +724,10 @@ impl<F> NamedTempFile<F> {
     /// file.close()?;
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn close(self) -> io::Result<()> {
-        let NamedTempFile { path, .. } = self;
-        path.close()
-    }
+    pub fn close(self) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Persist the temporary file at the target path.
     ///
@@ -818,19 +818,19 @@ impl<F> NamedTempFile<F> {
     /// ```
     ///
     /// [hardlink]: https://en.wikipedia.org/wiki/Hard_link
-    pub fn persist_noclobber<P: AsRef<Path>>(self, new_path: P) -> Result<F, PersistError<F>> {
-        let NamedTempFile { path, file } = self;
-        match path.persist_noclobber(new_path) {
-            Ok(_) => Ok(file),
-            Err(err) => {
-                let PathPersistError { error, path } = err;
-                Err(PersistError {
-                    file: NamedTempFile { path, file },
-                    error,
-                })
-            }
-        }
-    }
+    pub fn persist_noclobber<P: AsRef<Path>>(self, new_path: P) -> Result<F, PersistError<F>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Keep the temporary file from being deleted. This function will turn the
     /// temporary file into a non-temporary file without moving it.
@@ -872,9 +872,9 @@ impl<F> NamedTempFile<F> {
     ///
     /// **NOTE:** this method is primarily useful for testing/debugging. If you want to simply turn
     /// a temporary file into a non-temporary file, prefer [`NamedTempFile::keep`].
-    pub fn disable_cleanup(&mut self, disable_cleanup: bool) {
-        self.path.disable_cleanup(disable_cleanup)
-    }
+    pub fn disable_cleanup(&mut self, disable_cleanup: bool) { unreachable!() 
+
+}
 
     /// Get a reference to the underlying file.
     pub fn as_file(&self) -> &F {
@@ -891,33 +891,33 @@ impl<F> NamedTempFile<F> {
     ///
     /// The underlying file will be removed from the filesystem but the returned [`File`]
     /// can still be read/written.
-    pub fn into_file(self) -> F {
-        self.file
-    }
+    pub fn into_file(self) -> F { unreachable!() 
+
+}
 
     /// Closes the file, leaving only the temporary file path.
     ///
     /// This is useful when another process must be able to open the temporary
     /// file.
-    pub fn into_temp_path(self) -> TempPath {
-        self.path
-    }
+    pub fn into_temp_path(self) -> TempPath { unreachable!() 
+
+}
 
     /// Converts the named temporary file into its constituent parts.
     ///
     /// Note: When the path is dropped, the underlying file will be removed from the filesystem but
     /// the returned [`File`] can still be read/written.
-    pub fn into_parts(self) -> (F, TempPath) {
-        (self.file, self.path)
-    }
+    pub fn into_parts(self) -> (F, TempPath) { unreachable!() 
+
+}
 
     /// Creates a `NamedTempFile` from its constituent parts.
     ///
     /// This can be used with [`NamedTempFile::into_parts`] to reconstruct the
     /// `NamedTempFile`.
-    pub fn from_parts(file: F, path: TempPath) -> Self {
-        Self { file, path }
-    }
+    pub fn from_parts(file: F, path: TempPath) -> Self { unreachable!() 
+
+}
 }
 
 impl NamedTempFile<File> {
@@ -948,10 +948,10 @@ impl NamedTempFile<File> {
     /// let another_handle = file.reopen()?;
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn reopen(&self) -> io::Result<File> {
-        imp::reopen(self.as_file(), NamedTempFile::path(self))
-            .with_err_path(|| NamedTempFile::path(self))
-    }
+    pub fn reopen(&self) -> io::Result<File> { unreachable!() 
+
+
+}
 }
 
 impl<F: Read> Read for NamedTempFile<F> {
@@ -959,73 +959,73 @@ impl<F: Read> Read for NamedTempFile<F> {
         self.as_file_mut().read(buf).with_err_path(|| self.path())
     }
 
-    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> {
-        self.as_file_mut()
-            .read_vectored(bufs)
-            .with_err_path(|| self.path())
-    }
+    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
 
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        self.as_file_mut()
-            .read_to_end(buf)
-            .with_err_path(|| self.path())
-    }
 
-    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> {
-        self.as_file_mut()
-            .read_to_string(buf)
-            .with_err_path(|| self.path())
-    }
 
-    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> {
-        self.as_file_mut()
-            .read_exact(buf)
-            .with_err_path(|| self.path())
-    }
+}
+
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl Read for &NamedTempFile<File> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.as_file().read(buf).with_err_path(|| self.path())
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
 
-    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> {
-        self.as_file()
-            .read_vectored(bufs)
-            .with_err_path(|| self.path())
-    }
+}
 
-    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> {
-        self.as_file()
-            .read_to_end(buf)
-            .with_err_path(|| self.path())
-    }
+    fn read_vectored(&mut self, bufs: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> { unreachable!() 
 
-    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> {
-        self.as_file()
-            .read_to_string(buf)
-            .with_err_path(|| self.path())
-    }
 
-    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> {
-        self.as_file().read_exact(buf).with_err_path(|| self.path())
-    }
+
+}
+
+    fn read_to_end(&mut self, buf: &mut Vec<u8>) -> io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn read_to_string(&mut self, buf: &mut String) -> io::Result<usize> { unreachable!() 
+
+
+
+}
+
+    fn read_exact(&mut self, buf: &mut [u8]) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<F: Write> Write for NamedTempFile<F> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.as_file_mut().write(buf).with_err_path(|| self.path())
-    }
-    #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.as_file_mut().flush().with_err_path(|| self.path())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        self.as_file_mut()
-            .write_vectored(bufs)
-            .with_err_path(|| self.path())
-    }
+}
+    #[inline]
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
+
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
         self.as_file_mut()
@@ -1041,27 +1041,27 @@ impl<F: Write> Write for NamedTempFile<F> {
 }
 
 impl Write for &NamedTempFile<File> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.as_file().write(buf).with_err_path(|| self.path())
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
+
+}
     #[inline]
-    fn flush(&mut self) -> io::Result<()> {
-        self.as_file().flush().with_err_path(|| self.path())
-    }
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
-    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> {
-        self.as_file()
-            .write_vectored(bufs)
-            .with_err_path(|| self.path())
-    }
+}
 
-    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> {
-        self.as_file().write_all(buf).with_err_path(|| self.path())
-    }
+    fn write_vectored(&mut self, bufs: &[io::IoSlice<'_>]) -> io::Result<usize> { unreachable!() 
 
-    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> io::Result<()> {
-        self.as_file().write_fmt(fmt).with_err_path(|| self.path())
-    }
+
+
+}
+
+    fn write_all(&mut self, buf: &[u8]) -> io::Result<()> { unreachable!() 
+
+}
+
+    fn write_fmt(&mut self, fmt: fmt::Arguments<'_>) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<F: Seek> Seek for NamedTempFile<F> {
@@ -1071,9 +1071,9 @@ impl<F: Seek> Seek for NamedTempFile<F> {
 }
 
 impl Seek for &NamedTempFile<File> {
-    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
-        self.as_file().seek(pos).with_err_path(|| self.path())
-    }
+    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> { unreachable!() 
+
+}
 }
 
 #[cfg(any(unix, target_os = "wasi"))]

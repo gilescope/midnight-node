@@ -157,11 +157,11 @@ impl CheckAssociatedRelayNumber for RelayNumberStrictlyIncreases {
 	fn check_associated_relay_number(
 		current: RelayChainBlockNumber,
 		previous: RelayChainBlockNumber,
-	) {
-		if current <= previous {
-			panic!("Relay chain block number needs to strictly increase between Parachain blocks!")
-		}
-	}
+	) { unreachable!() 
+
+
+
+}
 }
 
 /// Provides an implementation of [`CheckAssociatedRelayNumber`].
@@ -184,13 +184,13 @@ impl CheckAssociatedRelayNumber for RelayNumberMonotonicallyIncreases {
 	fn check_associated_relay_number(
 		current: RelayChainBlockNumber,
 		previous: RelayChainBlockNumber,
-	) {
-		if current < previous {
-			panic!(
-				"Relay chain block number needs to monotonically increase between Parachain blocks!"
-			)
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The max length of a DMP message.
@@ -211,12 +211,12 @@ const V2_CLAIM_QUEUE_LOOKAHEAD: u8 = 1;
 /// With V3 the collator reads the claim queue at the scheduling parent, which is the fresh tip, so
 /// the bound is just the V3 lookahead. Without V3 it reads at the relay parent, which sits
 /// `relay_parent_offset` blocks behind the tip, so the bound grows by that much.
-fn max_allowed_claim_queue_offset(v3_enabled: bool, relay_parent_offset: u8) -> u8 {
-	if v3_enabled {
-		V3_CLAIM_QUEUE_LOOKAHEAD
-	} else {
-		V2_CLAIM_QUEUE_LOOKAHEAD.saturating_add(relay_parent_offset)
-	}
+fn max_allowed_claim_queue_offset(v3_enabled: bool, relay_parent_offset: u8) -> u8 { unreachable!() 
+
+
+
+
+
 }
 
 #[frame_support::pallet]
@@ -1172,98 +1172,98 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This is intended to be used for determining how long the unincluded segment _would be_
 	/// in runtime APIs related to authoring.
-	pub fn unincluded_segment_size_after(included_hash: T::Hash) -> u32 {
-		let segment = UnincludedSegment::<T>::get();
-		crate::unincluded_segment::size_after_included(included_hash, &segment)
-	}
+	pub fn unincluded_segment_size_after(included_hash: T::Hash) -> u32 { unreachable!() 
+
+
+}
 
 	/// Returns the configured maximum claim queue offset.
 	///
 	/// This is used by the [cumulus_primitives_core::RelayParentOffsetApi::max_claim_queue_offset]
 	/// runtime API to expose the value to collators.
-	pub fn max_claim_queue_offset() -> u8 {
-		if !T::SchedulingSignatureVerifier::V3_SCHEDULING_ENABLED {
-			return V2_CLAIM_QUEUE_LOOKAHEAD;
-		}
+	pub fn max_claim_queue_offset() -> u8 { unreachable!() 
 
-		V3_CLAIM_QUEUE_LOOKAHEAD
-	}
+
+
+
+
+}
 }
 
 impl<T: Config> FeeTracker for Pallet<T> {
 	type Id = ();
 
-	fn get_fee_factor(_id: Self::Id) -> FixedU128 {
-		UpwardDeliveryFeeFactor::<T>::get()
-	}
+	fn get_fee_factor(_id: Self::Id) -> FixedU128 { unreachable!() 
 
-	fn set_fee_factor(_id: Self::Id, val: FixedU128) {
-		UpwardDeliveryFeeFactor::<T>::set(val);
-	}
+}
+
+	fn set_fee_factor(_id: Self::Id, val: FixedU128) { unreachable!() 
+
+}
 }
 
 impl<T: Config> ListChannelInfos for Pallet<T> {
-	fn outgoing_channels() -> Vec<ParaId> {
-		let Some(state) = RelevantMessagingState::<T>::get() else { return Vec::new() };
-		state.egress_channels.into_iter().map(|(id, _)| id).collect()
-	}
+	fn outgoing_channels() -> Vec<ParaId> { unreachable!() 
+
+
+}
 }
 
 impl<T: Config> GetChannelInfo for Pallet<T> {
-	fn get_channel_status(id: ParaId) -> ChannelStatus {
-		// Note, that we are using `relevant_messaging_state` which may be from the previous
-		// block, in case this is called from `on_initialize`, i.e. before the inherent with
-		// fresh data is submitted.
-		//
-		// That shouldn't be a problem though because this is anticipated and already can
-		// happen. This is because sending implies that a message is buffered until there is
-		// space to send a message in the candidate. After a while waiting in a buffer, it may
-		// be discovered that the channel to which a message were addressed is now closed.
-		// Another possibility, is that the maximum message size was decreased so that a
-		// message in the buffer doesn't fit. Should any of that happen the sender should be
-		// notified about the message was discarded.
-		//
-		// Here it a similar case, with the difference that the realization that the channel is
-		// closed came the same block.
-		let channels = match RelevantMessagingState::<T>::get() {
-			None => {
-				log::warn!("calling `get_channel_status` with no RelevantMessagingState?!");
-				return ChannelStatus::Closed;
-			},
-			Some(d) => d.egress_channels,
-		};
-		// ^^^ NOTE: This storage field should carry over from the previous block. So if it's
-		// None then it must be that this is an edge-case where a message is attempted to be
-		// sent at the first block. It should be safe to assume that there are no channels
-		// opened at all so early. At least, relying on this assumption seems to be a better
-		// trade-off, compared to introducing an error variant that the clients should be
-		// prepared to handle.
-		let index = match channels.binary_search_by_key(&id, |item| item.0) {
-			Err(_) => return ChannelStatus::Closed,
-			Ok(i) => i,
-		};
-		let meta = &channels[index].1;
-		if meta.msg_count + 1 > meta.max_capacity {
-			// The channel is at its capacity. Skip it for now.
-			return ChannelStatus::Full;
-		}
-		let max_size_now = meta.max_total_size - meta.total_size;
-		let max_size_ever = meta.max_message_size;
-		ChannelStatus::Ready(max_size_now as usize, max_size_ever as usize)
-	}
+	fn get_channel_status(id: ParaId) -> ChannelStatus { unreachable!() 
 
-	fn get_channel_info(id: ParaId) -> Option<ChannelInfo> {
-		let channels = RelevantMessagingState::<T>::get()?.egress_channels;
-		let index = channels.binary_search_by_key(&id, |item| item.0).ok()?;
-		let info = ChannelInfo {
-			max_capacity: channels[index].1.max_capacity,
-			max_total_size: channels[index].1.max_total_size,
-			max_message_size: channels[index].1.max_message_size,
-			msg_count: channels[index].1.msg_count,
-			total_size: channels[index].1.total_size,
-		};
-		Some(info)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn get_channel_info(id: ParaId) -> Option<ChannelInfo> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
@@ -1276,46 +1276,46 @@ impl<T: Config> Pallet<T> {
 	/// the parachain from the relay chain doesn't exceed the block size. Currently each message
 	/// passing mechanism can use 1/6 of the total block PoV which means that in total 1/3
 	/// of the block PoV can be used for message passing.
-	fn messages_collection_size_limit() -> usize {
-		let max_block_weight = <T as frame_system::Config>::BlockWeights::get().max_block;
-		let max_block_pov = max_block_weight.proof_size();
+	fn messages_collection_size_limit() -> usize { unreachable!() 
 
-		let remaining_proof_size =
-			frame_system::Pallet::<T>::remaining_block_weight().remaining().proof_size();
 
-		(max_block_pov / 6).min(remaining_proof_size).saturated_into()
-	}
+
+
+
+
+
+}
 
 	/// Updates inherent data to only include the messages that weren't already processed
 	/// by the runtime and to compress (hash) the messages that exceed the allocated size.
 	///
 	/// This method doesn't check for mqc heads mismatch. If the MQC doesn't match after
 	/// dropping messages, the runtime will panic when executing the inherent.
-	fn do_create_inherent(data: ParachainInherentData) -> Call<T> {
-		let (data, mut downward_messages, mut horizontal_messages) =
-			deconstruct_parachain_inherent_data(data);
-		let last_relay_block_number = LastRelayChainBlockNumber::<T>::get();
+	fn do_create_inherent(data: ParachainInherentData) -> Call<T> { unreachable!() 
 
-		let messages_collection_size_limit = Self::messages_collection_size_limit();
-		// DMQ.
-		let last_processed_msg = LastProcessedDownwardMessage::<T>::get()
-			.unwrap_or(InboundMessageId { sent_at: last_relay_block_number, reverse_idx: 0 });
-		downward_messages.drop_processed_messages(&last_processed_msg);
-		let mut size_limit = messages_collection_size_limit;
-		let downward_messages = downward_messages.into_abridged(&mut size_limit);
 
-		// HRMP.
-		let last_processed_msg = LastProcessedHrmpMessage::<T>::get()
-			.unwrap_or(InboundMessageId { sent_at: last_relay_block_number, reverse_idx: 0 });
-		horizontal_messages.drop_processed_messages(&last_processed_msg);
-		size_limit = size_limit.saturating_add(messages_collection_size_limit);
-		let horizontal_messages = horizontal_messages.into_abridged(&mut size_limit);
 
-		let inbound_messages_data =
-			InboundMessagesData::new(downward_messages, horizontal_messages);
 
-		Call::set_validation_data { data, inbound_messages_data }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enqueue all inbound downward messages relayed by the collator into the MQ pallet.
 	///
@@ -1329,89 +1329,89 @@ impl<T: Config> Pallet<T> {
 	fn enqueue_inbound_downward_messages(
 		expected_dmq_mqc_head: relay_chain::Hash,
 		downward_messages: AbridgedInboundDownwardMessages,
-	) -> Weight {
-		downward_messages.check_enough_messages_included_basic("DMQ");
+	) -> Weight { unreachable!() 
 
-		let mut dmq_head = <LastDmqMqcHead<T>>::get();
 
-		let (messages, hashed_messages) = downward_messages.messages();
-		let message_count = messages.len() as u32;
-		let weight_used = T::WeightInfo::enqueue_inbound_downward_messages(message_count);
-		if let Some(last_msg) = messages.last() {
-			Self::deposit_event(Event::DownwardMessagesReceived { count: message_count });
 
-			// Eagerly update the MQC head hash:
-			for msg in messages {
-				dmq_head.extend_downward(msg);
-			}
-			<LastDmqMqcHead<T>>::put(&dmq_head);
-			Self::deposit_event(Event::DownwardMessagesProcessed {
-				weight_used,
-				dmq_head: dmq_head.head(),
-			});
 
-			let mut last_processed_msg =
-				InboundMessageId { sent_at: last_msg.sent_at, reverse_idx: 0 };
-			for msg in hashed_messages {
-				dmq_head.extend_with_hashed_msg(msg);
 
-				if msg.sent_at == last_processed_msg.sent_at {
-					last_processed_msg.reverse_idx += 1;
-				}
-			}
-			LastProcessedDownwardMessage::<T>::put(last_processed_msg);
 
-			T::DmpQueue::handle_messages(downward_messages.bounded_msgs_iter());
-		}
 
-		// After hashing each message in the message queue chain submitted by the collator, we
-		// should arrive to the MQC head provided by the relay chain.
-		//
-		// A mismatch means that at least some of the submitted messages were altered, omitted or
-		// added improperly.
-		assert_eq!(dmq_head.head(), expected_dmq_mqc_head, "DMQ head mismatch");
 
-		ProcessedDownwardMessages::<T>::put(message_count);
 
-		weight_used
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn get_ingress_channel_or_panic(
 		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
 		sender: ParaId,
-	) -> &cumulus_primitives_core::AbridgedHrmpChannel {
-		let maybe_channel_idx = ingress_channels
-			.binary_search_by_key(&sender, |&(channel_sender, _)| channel_sender)
-			.ok();
-		let maybe_channel = maybe_channel_idx
-			.and_then(|channel_idx| ingress_channels.get(channel_idx))
-			.map(|(_, channel)| channel);
-		maybe_channel.unwrap_or_else(|| {
-			panic!(
-				"One of the messages submitted by the collator was sent from a sender ({}) \
-				that doesn't have a channel opened to this parachain",
-				<ParaId as Into<u32>>::into(sender)
-			)
-		})
-	}
+	) -> &cumulus_primitives_core::AbridgedHrmpChannel { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn check_hrmp_mcq_heads(
 		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
 		mqc_heads: &mut BTreeMap<ParaId, MessageQueueChain>,
-	) {
-		// Check that the MQC heads for each channel provided by the relay chain match the MQC
-		// heads we have after processing all incoming messages.
-		//
-		// Along the way we also carry over the relevant entries from the `last_mqc_heads` to
-		// `running_mqc_heads`. Otherwise, in a block where no messages were sent in a channel
-		// it won't get into next block's `last_mqc_heads` and thus will be all zeros, which
-		// would corrupt the message queue chain.
-		for (sender, channel) in ingress_channels {
-			let cur_head = mqc_heads.entry(*sender).or_default().head();
-			let target_head = channel.mqc_head.unwrap_or_default();
-			assert_eq!(cur_head, target_head, "HRMP head mismatch");
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Performs some checks related to the sender and the `sent_at` field of an HRMP message.
 	///
@@ -1421,16 +1421,16 @@ impl<T: Config> Pallet<T> {
 		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
 		maybe_prev_msg_metadata: &mut Option<(u32, ParaId)>,
 		msg_metadata: (u32, ParaId),
-	) {
-		// Check that the message is properly ordered.
-		if let Some(prev_msg) = maybe_prev_msg_metadata {
-			assert!(&msg_metadata >= prev_msg, "[HRMP] Messages order violation");
-		}
-		*maybe_prev_msg_metadata = Some(msg_metadata);
+	) { unreachable!() 
 
-		// Check that the message is sent from an existing channel.
-		Self::get_ingress_channel_or_panic(ingress_channels, msg_metadata.1);
-	}
+
+
+
+
+
+
+
+}
 
 	/// Process all inbound horizontal messages relayed by the collator.
 	///
@@ -1446,253 +1446,253 @@ impl<T: Config> Pallet<T> {
 		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
 		horizontal_messages: AbridgedInboundHrmpMessages,
 		relay_parent_number: relay_chain::BlockNumber,
-	) -> Weight {
-		let mut mqc_heads = <LastHrmpMqcHeads<T>>::get();
-		let (messages, hashed_messages) = horizontal_messages.messages();
+	) -> Weight { unreachable!() 
 
-		// First, check the HRMP advancement rule.
-		let maybe_first_hashed_msg_sender = hashed_messages.first().map(|(sender, _msg)| *sender);
-		if let Some(first_hashed_msg_sender) = maybe_first_hashed_msg_sender {
-			let channel =
-				Self::get_ingress_channel_or_panic(ingress_channels, first_hashed_msg_sender);
-			horizontal_messages.check_enough_messages_included_advanced(
-				"HRMP",
-				AbridgedInboundMessagesSizeInfo {
-					max_full_messages_size: Self::messages_collection_size_limit(),
-					first_hashed_msg_max_size: channel.max_message_size as usize,
-				},
-			);
-		}
 
-		Self::prune_closed_mqc_heads(ingress_channels, &mut mqc_heads);
 
-		if messages.is_empty() {
-			Self::check_hrmp_mcq_heads(ingress_channels, &mut mqc_heads);
-			let last_processed_msg =
-				InboundMessageId { sent_at: relay_parent_number, reverse_idx: 0 };
 
-			LastProcessedHrmpMessage::<T>::put(last_processed_msg);
-			HrmpWatermark::<T>::put(relay_parent_number);
-			LastHrmpMqcHeads::<T>::put(&mqc_heads); // write back in case of modification
 
-			return T::DbWeight::get().reads_writes(1, 2);
-		}
 
-		let mut prev_msg_metadata = None;
-		let mut last_processed_block = HrmpWatermark::<T>::get();
-		let mut last_processed_msg = InboundMessageId { sent_at: 0, reverse_idx: 0 };
-		for (sender, msg) in messages {
-			Self::check_hrmp_message_metadata(
-				ingress_channels,
-				&mut prev_msg_metadata,
-				(msg.sent_at, *sender),
-			);
-			mqc_heads.entry(*sender).or_default().extend_hrmp(msg);
 
-			if msg.sent_at > last_processed_msg.sent_at && last_processed_msg.sent_at > 0 {
-				last_processed_block = last_processed_msg.sent_at;
-			}
-			last_processed_msg.sent_at = msg.sent_at;
-		}
 
-		LastHrmpMqcHeads::<T>::put(&mqc_heads);
 
-		for (sender, msg) in hashed_messages {
-			Self::check_hrmp_message_metadata(
-				ingress_channels,
-				&mut prev_msg_metadata,
-				(msg.sent_at, *sender),
-			);
-			mqc_heads.entry(*sender).or_default().extend_with_hashed_msg(msg);
 
-			if msg.sent_at == last_processed_msg.sent_at {
-				last_processed_msg.reverse_idx += 1;
-			}
-		}
-		if last_processed_msg.sent_at > 0 && last_processed_msg.reverse_idx == 0 {
-			last_processed_block = last_processed_msg.sent_at;
-		}
-		LastProcessedHrmpMessage::<T>::put(&last_processed_msg);
-		Self::check_hrmp_mcq_heads(ingress_channels, &mut mqc_heads);
 
-		let max_weight =
-			<ReservedXcmpWeightOverride<T>>::get().unwrap_or_else(T::ReservedXcmpWeight::get);
-		let weight_used = T::XcmpMessageHandler::handle_xcmp_messages(
-			horizontal_messages.flat_msgs_iter(),
-			max_weight,
-		);
 
-		// Update watermark
-		HrmpWatermark::<T>::put(last_processed_block);
 
-		weight_used.saturating_add(T::DbWeight::get().reads_writes(2, 3))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove all MQC heads that do not correspond to an open channel.
 	fn prune_closed_mqc_heads(
 		ingress_channels: &[(ParaId, cumulus_primitives_core::AbridgedHrmpChannel)],
 		mqc_heads: &mut BTreeMap<ParaId, MessageQueueChain>,
-	) {
-		// Complexity is O(N * lg N) but could be optimized for O(N)
-		mqc_heads.retain(|para, _| {
-			ingress_channels
-				.binary_search_by_key(para, |&(channel_sender, _)| channel_sender)
-				.is_ok()
-		});
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Drop blocks from the unincluded segment with respect to the latest parachain head.
 	fn maybe_drop_included_ancestors(
 		relay_state_proof: &RelayChainStateProof,
 		capacity: consensus_hook::UnincludedSegmentCapacity,
-	) -> Weight {
-		let mut weight_used = Weight::zero();
-		// If the unincluded segment length is nonzero, then the parachain head must be present.
-		let para_head =
-			relay_state_proof.read_included_para_head().ok().map(|h| T::Hashing::hash(&h.0));
+	) -> Weight { unreachable!() 
 
-		let unincluded_segment_len = <UnincludedSegment<T>>::decode_len().unwrap_or(0);
-		weight_used += T::DbWeight::get().reads(1);
 
-		// Clean up unincluded segment if nonempty.
-		let included_head = match (para_head, capacity.is_expecting_included_parent()) {
-			(Some(h), true) => {
-				assert_eq!(
-					h,
-					frame_system::Pallet::<T>::parent_hash(),
-					"expected parent to be included"
-				);
 
-				h
-			},
-			(Some(h), false) => h,
-			(None, true) => {
-				// All this logic is essentially a workaround to support collators which
-				// might still not provide the included block with the state proof.
-				frame_system::Pallet::<T>::parent_hash()
-			},
-			(None, false) => panic!("included head not present in relay storage proof"),
-		};
 
-		let new_len = {
-			let para_head_hash = included_head;
-			let dropped: Vec<Ancestor<T::Hash>> = <UnincludedSegment<T>>::mutate(|chain| {
-				// Drop everything up to (inclusive) the block with an included para head, if
-				// present.
-				let idx = chain
-					.iter()
-					.position(|block| {
-						let head_hash = block
-							.para_head_hash()
-							.expect("para head hash is updated during block initialization; qed");
-						head_hash == &para_head_hash
-					})
-					.map_or(0, |idx| idx + 1); // inclusive.
 
-				chain.drain(..idx).collect()
-			});
-			weight_used += T::DbWeight::get().reads_writes(1, 1);
 
-			let new_len = unincluded_segment_len - dropped.len();
-			if !dropped.is_empty() {
-				<AggregatedUnincludedSegment<T>>::mutate(|agg| {
-					let agg = agg.as_mut().expect(
-						"dropped part of the segment wasn't empty, hence value exists; qed",
-					);
-					for block in dropped {
-						agg.subtract(&block);
-					}
-				});
-				weight_used += T::DbWeight::get().reads_writes(1, 1);
-			}
 
-			new_len as u32
-		};
 
-		// Current block validity check: ensure there is space in the unincluded segment.
-		//
-		// If this fails, the parachain needs to wait for ancestors to be included before
-		// a new block is allowed.
-		assert!(
-			new_len < capacity.get(),
-			"No space left for the block in the unincluded segment: new_len({new_len}) < capacity({})",
-			capacity.get()
-		);
-		weight_used
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// This adjusts the `RelevantMessagingState` according to the bandwidth limits in the
 	/// unincluded segment.
 	// Reads: 2
 	// Writes: 1
-	fn adjust_egress_bandwidth_limits() {
-		let Some(unincluded_segment) = AggregatedUnincludedSegment::<T>::get() else { return };
+	fn adjust_egress_bandwidth_limits() { unreachable!() 
 
-		<RelevantMessagingState<T>>::mutate(|messaging_state| {
-			let Some(messaging_state) = messaging_state else { return };
 
-			let used_bandwidth = unincluded_segment.used_bandwidth();
 
-			let channels = &mut messaging_state.egress_channels;
-			for (para_id, used) in used_bandwidth.hrmp_outgoing.iter() {
-				let Ok(i) = channels.binary_search_by_key(para_id, |item| item.0) else {
-					continue; // indicates channel closed.
-				};
 
-				let c = &mut channels[i].1;
 
-				c.total_size = (c.total_size + used.total_bytes).min(c.max_total_size);
-				c.msg_count = (c.msg_count + used.msg_count).min(c.max_capacity);
-			}
 
-			let upward_capacity = &mut messaging_state.relay_dispatch_queue_remaining_capacity;
-			upward_capacity.remaining_count =
-				upward_capacity.remaining_count.saturating_sub(used_bandwidth.ump_msg_count);
-			upward_capacity.remaining_size =
-				upward_capacity.remaining_size.saturating_sub(used_bandwidth.ump_total_bytes);
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Put a new validation function into a particular location where polkadot
 	/// monitors for updates. Calling this function notifies polkadot that a new
 	/// upgrade has been scheduled.
-	fn notify_polkadot_of_pending_upgrade(code: &[u8]) {
-		NewValidationCode::<T>::put(code);
-		<DidSetValidationCode<T>>::put(true);
-	}
+	fn notify_polkadot_of_pending_upgrade(code: &[u8]) { unreachable!() 
+
+
+}
 
 	/// The maximum code size permitted, in bytes.
 	///
 	/// Returns `None` if the relay chain parachain host configuration hasn't been submitted yet.
-	pub fn max_code_size() -> Option<u32> {
-		<HostConfiguration<T>>::get().map(|cfg| cfg.max_code_size)
-	}
+	pub fn max_code_size() -> Option<u32> { unreachable!() 
+
+}
 
 	/// The implementation of the runtime upgrade functionality for parachains.
-	pub fn schedule_code_upgrade(validation_function: Vec<u8>) -> DispatchResult {
-		// Ensure that `ValidationData` exists. We do not care about the validation data per se,
-		// but we do care about the [`UpgradeRestrictionSignal`] which arrives with the same
-		// inherent.
-		ensure!(<ValidationData<T>>::exists(), Error::<T>::ValidationDataNotAvailable);
-		ensure!(<UpgradeRestrictionSignal<T>>::get().is_none(), Error::<T>::ProhibitedByPolkadot);
+	pub fn schedule_code_upgrade(validation_function: Vec<u8>) -> DispatchResult { unreachable!() 
 
-		ensure!(!<PendingValidationCode<T>>::exists(), Error::<T>::OverlappingUpgrades);
-		let cfg = HostConfiguration::<T>::get().ok_or(Error::<T>::HostConfigurationNotAvailable)?;
-		ensure!(validation_function.len() <= cfg.max_code_size as usize, Error::<T>::TooBig);
 
-		// When a code upgrade is scheduled, it has to be applied in two
-		// places, synchronized: both polkadot and the individual parachain
-		// have to upgrade on the same relay chain block.
-		//
-		// `notify_polkadot_of_pending_upgrade` notifies polkadot; the `PendingValidationCode`
-		// storage keeps track locally for the parachain upgrade, which will
-		// be applied later: when the relay-chain communicates go-ahead signal to us.
-		Self::notify_polkadot_of_pending_upgrade(&validation_function);
-		<PendingValidationCode<T>>::put(validation_function);
-		Self::deposit_event(Event::ValidationFunctionStored);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the [`CollationInfo`] of the current active block.
 	///
@@ -1701,20 +1701,20 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This is expected to be used by the
 	/// [`CollectCollationInfo`](cumulus_primitives_core::CollectCollationInfo) runtime api.
-	pub fn collect_collation_info(header: &HeaderFor<T>) -> CollationInfo {
-		CollationInfo {
-			hrmp_watermark: HrmpWatermark::<T>::get(),
-			horizontal_messages: HrmpOutboundMessages::<T>::get(),
-			upward_messages: UpwardMessages::<T>::get(),
-			processed_downward_messages: ProcessedDownwardMessages::<T>::get(),
-			new_validation_code: NewValidationCode::<T>::get().map(Into::into),
-			// Check if there is a custom header that will also be returned by the validation phase.
-			// If so, we need to also return it here.
-			head_data: CustomValidationHeadData::<T>::get()
-				.map_or_else(|| header.encode(), |v| v)
-				.into(),
-		}
-	}
+	pub fn collect_collation_info(header: &HeaderFor<T>) -> CollationInfo { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Set a custom head data that should be returned as result of `validate_block`.
 	///
@@ -1728,53 +1728,53 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This should only be used when you are sure what you are doing as this can brick
 	/// your Parachain.
-	pub fn set_custom_validation_head_data(head_data: Vec<u8>) {
-		CustomValidationHeadData::<T>::put(head_data);
-	}
+	pub fn set_custom_validation_head_data(head_data: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Send the pending ump signals
-	fn send_ump_signals(core_info: Option<CoreInfo>) {
-		let mut ump_signals = PendingUpwardSignals::<T>::take();
+	fn send_ump_signals(core_info: Option<CoreInfo>) { unreachable!() 
 
-		if let Some(core_info) = core_info {
-			ump_signals.push(
-				UMPSignal::SelectCore(core_info.selector, core_info.claim_queue_offset).encode(),
-			);
-		}
 
-		if let Some(approved_peer) = PendingApprovedPeer::<T>::take() {
-			ump_signals.push(UMPSignal::ApprovedPeer(approved_peer).encode());
-		}
 
-		if !ump_signals.is_empty() {
-			UpwardMessages::<T>::append(UMP_SEPARATOR);
-			ump_signals.into_iter().for_each(|s| UpwardMessages::<T>::append(s));
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Open HRMP channel for using it in benchmarks or tests.
 	///
 	/// The caller assumes that the pallet will accept regular outbound message to the sibling
 	/// `target_parachain` after this call. No other assumptions are made.
 	#[cfg(any(feature = "runtime-benchmarks", feature = "std"))]
-	pub fn open_outbound_hrmp_channel_for_benchmarks_or_tests(target_parachain: ParaId) {
-		RelevantMessagingState::<T>::put(MessagingStateSnapshot {
-			dmq_mqc_head: Default::default(),
-			relay_dispatch_queue_remaining_capacity: Default::default(),
-			ingress_channels: Default::default(),
-			egress_channels: vec![(
-				target_parachain,
-				cumulus_primitives_core::AbridgedHrmpChannel {
-					max_capacity: 10,
-					max_total_size: 10_000_000_u32,
-					max_message_size: 10_000_000_u32,
-					msg_count: 5,
-					total_size: 5_000_000_u32,
-					mqc_head: None,
-				},
-			)],
-		})
-	}
+	pub fn open_outbound_hrmp_channel_for_benchmarks_or_tests(target_parachain: ParaId) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Open HRMP channel for using it in benchmarks or tests.
 	///
@@ -1784,53 +1784,53 @@ impl<T: Config> Pallet<T> {
 	pub fn open_custom_outbound_hrmp_channel_for_benchmarks_or_tests(
 		target_parachain: ParaId,
 		channel: cumulus_primitives_core::AbridgedHrmpChannel,
-	) {
-		RelevantMessagingState::<T>::put(MessagingStateSnapshot {
-			dmq_mqc_head: Default::default(),
-			relay_dispatch_queue_remaining_capacity: Default::default(),
-			ingress_channels: Default::default(),
-			egress_channels: vec![(target_parachain, channel)],
-		})
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Prepare/insert relevant data for `schedule_code_upgrade` for benchmarks.
 	#[cfg(feature = "runtime-benchmarks")]
-	pub fn initialize_for_set_code_benchmark(max_code_size: u32) {
-		// insert dummy ValidationData
-		let vfp = PersistedValidationData {
-			parent_head: polkadot_parachain_primitives::primitives::HeadData(Default::default()),
-			relay_parent_number: 1,
-			relay_parent_storage_root: Default::default(),
-			max_pov_size: 1_000,
-		};
-		<ValidationData<T>>::put(&vfp);
+	pub fn initialize_for_set_code_benchmark(max_code_size: u32) { unreachable!() 
 
-		// insert dummy HostConfiguration with
-		let host_config = AbridgedHostConfiguration {
-			max_code_size,
-			max_head_data_size: 32 * 1024,
-			max_upward_queue_count: 8,
-			max_upward_queue_size: 1024 * 1024,
-			max_upward_message_size: 4 * 1024,
-			max_upward_message_num_per_candidate: 2,
-			hrmp_max_message_num_per_candidate: 2,
-			validation_upgrade_cooldown: 2,
-			validation_upgrade_delay: 2,
-			async_backing_params: relay_chain::AsyncBackingParams {
-				allowed_ancestry_len: 0,
-				max_candidate_depth: 0,
-			},
-		};
-		<HostConfiguration<T>>::put(host_config);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Type that implements `SetCode`.
 pub struct ParachainSetCode<T>(core::marker::PhantomData<T>);
 impl<T: Config> frame_system::SetCode<T> for ParachainSetCode<T> {
-	fn set_code(code: Vec<u8>) -> DispatchResult {
-		Pallet::<T>::schedule_code_upgrade(code)
-	}
+	fn set_code(code: Vec<u8>) -> DispatchResult { unreachable!() 
+
+}
 }
 
 impl<T: Config> Pallet<T> {
@@ -1839,77 +1839,77 @@ impl<T: Config> Pallet<T> {
 	/// Checks host configuration to see if message is too big.
 	/// Increases the delivery fee factor if the queue is sufficiently (see
 	/// [`ump_constants::THRESHOLD_FACTOR`]) congested.
-	pub fn send_upward_message(message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> {
-		let message_len = message.len();
-		// Check if the message fits into the relay-chain constraints.
-		//
-		// Note, that we are using `host_configuration` here which may be from the previous
-		// block, in case this is called from `on_initialize`, i.e. before the inherent with fresh
-		// data is submitted.
-		//
-		// That shouldn't be a problem since this is a preliminary check and the actual check would
-		// be performed just before submitting the message from the candidate, and it already can
-		// happen that during the time the message is buffered for sending the relay-chain setting
-		// may change so that the message is no longer valid.
-		//
-		// However, changing this setting is expected to be rare.
-		if let Some(cfg) = HostConfiguration::<T>::get() {
-			if message_len > cfg.max_upward_message_size as usize {
-				return Err(MessageSendError::TooBig);
-			}
-			let threshold =
-				cfg.max_upward_queue_size.saturating_div(ump_constants::THRESHOLD_FACTOR);
-			// We check the threshold against total size and not number of messages since messages
-			// could be big or small.
-			<PendingUpwardMessages<T>>::append(message.clone());
-			let pending_messages = PendingUpwardMessages::<T>::get();
-			let total_size: usize = pending_messages.iter().map(UpwardMessage::len).sum();
-			if total_size > threshold as usize {
-				// We increase the fee factor by a factor based on the new message's size in KB
-				Self::increase_fee_factor((), message_len as u128);
-			}
-		} else {
-			// This storage field should carry over from the previous block. So if it's None
-			// then it must be that this is an edge-case where a message is attempted to be
-			// sent at the first block.
-			//
-			// Let's pass this message through. I think it's not unreasonable to expect that
-			// the message is not huge and it comes through, but if it doesn't it can be
-			// returned back to the sender.
-			//
-			// Thus fall through here.
-			<PendingUpwardMessages<T>>::append(message.clone());
-		};
+	pub fn send_upward_message(message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> { unreachable!() 
 
-		// The relay ump does not use using_encoded
-		// We apply the same this to use the same hash
-		let hash = sp_io::hashing::blake2_256(&message);
-		Self::deposit_event(Event::UpwardMessageSent { message_hash: Some(hash) });
-		Ok((0, hash))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get the relay chain block number which was used as an anchor for the last block in this
 	/// chain.
-	pub fn last_relay_block_number() -> RelayChainBlockNumber {
-		LastRelayChainBlockNumber::<T>::get()
-	}
+	pub fn last_relay_block_number() -> RelayChainBlockNumber { unreachable!() 
+
+}
 }
 
 impl<T: Config> UpwardMessageSender for Pallet<T> {
-	fn send_upward_message(message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> {
-		Self::send_upward_message(message)
-	}
+	fn send_upward_message(message: UpwardMessage) -> Result<(u32, XcmHash), MessageSendError> { unreachable!() 
 
-	fn can_send_upward_message(message: &UpwardMessage) -> Result<(), MessageSendError> {
-		let max_upward_message_size = HostConfiguration::<T>::get()
-			.map(|cfg| cfg.max_upward_message_size)
-			.ok_or(MessageSendError::Other)?;
-		if message.len() > max_upward_message_size as usize {
-			Err(MessageSendError::TooBig)
-		} else {
-			Ok(())
-		}
-	}
+}
+
+	fn can_send_upward_message(message: &UpwardMessage) -> Result<(), MessageSendError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(any(feature = "std", feature = "runtime-benchmarks", test))]
 	fn ensure_successful_delivery() {
@@ -1939,36 +1939,36 @@ impl<T: Config> UpwardMessageSender for Pallet<T> {
 }
 
 impl<T: Config> InspectMessageQueues for Pallet<T> {
-	fn clear_messages() {
-		PendingUpwardMessages::<T>::kill();
-	}
+	fn clear_messages() { unreachable!() 
 
-	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> {
-		use xcm::prelude::*;
+}
 
-		let messages: Vec<VersionedXcm<()>> = PendingUpwardMessages::<T>::get()
-			.iter()
-			.map(|encoded_message| {
-				VersionedXcm::<()>::decode_all_with_mem_and_depth_limit(&mut &encoded_message[..])
-					.unwrap()
-			})
-			.collect();
+	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> { unreachable!() 
 
-		if messages.is_empty() {
-			vec![]
-		} else {
-			vec![(VersionedLocation::from(Location::parent()), messages)]
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "runtime-benchmarks")]
 impl<T: Config> polkadot_runtime_parachains::EnsureForParachain for Pallet<T> {
-	fn ensure(para_id: ParaId) {
-		if let ChannelStatus::Closed = Self::get_channel_status(para_id) {
-			Self::open_outbound_hrmp_channel_for_benchmarks_or_tests(para_id)
-		}
-	}
+	fn ensure(para_id: ParaId) { unreachable!() 
+
+
+
+}
 }
 
 /// Something that should be informed about system related events.
@@ -2055,11 +2055,11 @@ pub struct RelaychainDataProvider<T>(core::marker::PhantomData<T>);
 impl<T: Config> BlockNumberProvider for RelaychainDataProvider<T> {
 	type BlockNumber = relay_chain::BlockNumber;
 
-	fn current_block_number() -> relay_chain::BlockNumber {
-		ValidationData::<T>::get()
-			.map(|d| d.relay_parent_number)
-			.unwrap_or_else(|| Pallet::<T>::last_relay_block_number())
-	}
+	fn current_block_number() -> relay_chain::BlockNumber { unreachable!() 
+
+
+
+}
 
 	#[cfg(any(feature = "std", feature = "runtime-benchmarks", test))]
 	fn set_block_number(block: Self::BlockNumber) {
@@ -2077,27 +2077,27 @@ impl<T: Config> BlockNumberProvider for RelaychainDataProvider<T> {
 }
 
 impl<T: Config> RelaychainStateProvider for RelaychainDataProvider<T> {
-	fn current_relay_chain_state() -> RelayChainState {
-		ValidationData::<T>::get()
-			.map(|d| RelayChainState {
-				number: d.relay_parent_number,
-				state_root: d.relay_parent_storage_root,
-			})
-			.unwrap_or_default()
-	}
+	fn current_relay_chain_state() -> RelayChainState { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn set_current_relay_chain_state(state: RelayChainState) {
-		let mut validation_data = ValidationData::<T>::get().unwrap_or_else(||
-			// PersistedValidationData does not impl default in non-std
-			PersistedValidationData {
-				parent_head: vec![].into(),
-				relay_parent_number: Default::default(),
-				max_pov_size: Default::default(),
-				relay_parent_storage_root: Default::default(),
-			});
-		validation_data.relay_parent_number = state.number;
-		validation_data.relay_parent_storage_root = state.state_root;
-		ValidationData::<T>::put(validation_data)
-	}
+	fn set_current_relay_chain_state(state: RelayChainState) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

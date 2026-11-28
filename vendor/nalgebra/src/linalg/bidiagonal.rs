@@ -178,10 +178,10 @@ where
         DefaultAllocator: Allocator<DimMinimum<R, C>, DimMinimum<R, C>>
             + Allocator<R, DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>, C>,
-    {
-        // TODO: optimize by calling a reallocator.
-        (self.u(), self.d(), self.v_t())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Retrieves the upper trapezoidal submatrix `R` of this decomposition.
     #[inline]
@@ -189,26 +189,26 @@ where
     pub fn d(&self) -> OMatrix<T, DimMinimum<R, C>, DimMinimum<R, C>>
     where
         DefaultAllocator: Allocator<DimMinimum<R, C>, DimMinimum<R, C>>,
-    {
-        let (nrows, ncols) = self.uv.shape_generic();
+    { unreachable!() 
 
-        let d = nrows.min(ncols);
-        let mut res = OMatrix::identity_generic(d, d);
-        res.set_partial_diagonal(
-            self.diagonal
-                .iter()
-                .map(|e| T::from_real(e.clone().modulus())),
-        );
 
-        let start = self.axis_shift();
-        res.view_mut(start, (d.value() - 1, d.value() - 1))
-            .set_partial_diagonal(
-                self.off_diagonal
-                    .iter()
-                    .map(|e| T::from_real(e.clone().modulus())),
-            );
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the orthogonal matrix `U` of this `U * D * V` decomposition.
     // TODO: code duplication with householder::assemble_q.
@@ -306,9 +306,9 @@ where
     }
 
     #[doc(hidden)]
-    pub fn uv_internal(&self) -> &OMatrix<T, R, C> {
-        &self.uv
-    }
+    pub fn uv_internal(&self) -> &OMatrix<T, R, C> { unreachable!() 
+
+}
 }
 
 // impl<T: ComplexField, D: DimMin<D, Output = D> + DimSub<Dyn>> Bidiagonal<T, D, D>

@@ -12,16 +12,16 @@ pub struct ArrayWrap<'a, T: Serialize, const N: usize> {
 }
 
 impl<'a, T: Serialize, const N: usize> ArrayWrap<'a, T, N> {
-    pub fn new(array: &'a [T; N]) -> ArrayWrap<'a, T, N> {
-        ArrayWrap { inner: array }
-    }
+    pub fn new(array: &'a [T; N]) -> ArrayWrap<'a, T, N> { unreachable!() 
+
+}
 }
 
 impl<T: Serialize, const N: usize> Serialize for ArrayWrap<'_, T, N> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        super::serialize(self.inner, serializer)
-    }
+    { unreachable!() 
+
+}
 }

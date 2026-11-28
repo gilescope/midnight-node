@@ -86,43 +86,43 @@ use crate::{
 /// Computes the array of limb sizes (in big-endian) for 64 bits
 /// lanes depending on the rotation bit length, and the number of full size
 /// limbs that will be rotated to get the representation in circuit.
-pub(super) fn limb_sizes(rot: usize) -> ([usize; NUM_LIMBS], usize) {
-    // do mod KECCAK_LANE_SIZE to handle the case rot = 64
-    // we do this because rot = 0 signals that we need no rotation
-    let rot = rot % KECCAK_LANE_SIZE;
+pub(super) fn limb_sizes(rot: usize) -> ([usize; NUM_LIMBS], usize) { unreachable!() 
 
-    // last two limb-sizes should add to MAX_BIT_LENGTH
-    let mut a = rot % MAX_BIT_LENGTH;
-    let mut b = MAX_BIT_LENGTH - a;
 
-    let shift = rot / MAX_BIT_LENGTH;
 
-    // initialize the result array
-    let mut result = [MAX_BIT_LENGTH; NUM_LIMBS];
 
-    // handle the 2nd case where rot > |W| - |LO| = k * MAX_BIT_LENGTH
-    if shift > NUM_FULL_LIMBS {
-        let diff = MAX_BIT_LENGTH - LAST_FIXED_LIMB_LENGTH;
-        a += diff;
-        b -= diff;
-    }
 
-    // handle the case where r = 0
-    if a == 0 {
-        a += 1;
-        b -= 1;
-    }
 
-    // position the smaller limbs in the last positions
-    result[NUM_LIMBS - 3] = LAST_FIXED_LIMB_LENGTH;
-    result[NUM_LIMBS - 2] = b;
-    result[NUM_LIMBS - 1] = a;
 
-    // rotate to get the limb-sizes in the representation of the initial word:
-    // w = | FLq+1 | ... | FLk | LO | SL1 | SL2 | FL1 | ...| FLq |
-    result.rotate_left(shift);
 
-    (result, shift)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given a rotation bit length `rot`, computes the array of coefficients
@@ -132,46 +132,46 @@ pub(super) fn limb_sizes(rot: usize) -> ([usize; NUM_LIMBS], usize) {
 pub(super) fn get_dense_limb_coefficients<F: PrimeField>(
     rot: usize,
     rotate: bool,
-) -> [F; NUM_LIMBS] {
-    // get the needed limb sizes
-    let (mut rotated_limb_sizes, q) = limb_sizes(rot);
+) -> [F; NUM_LIMBS] { unreachable!() 
 
-    // find the shift of the limb_sizes array that gives the rotation
-    // this can be explictly computed but it is cleaner to just take the
-    // last limb sizes that sum to rot, which always exists.
-    let array_rotation = if rotate {
-        let mut shift = 0;
-        let mut rotated_bits = 0;
-        while rotated_bits != rot {
-            rotated_bits += rotated_limb_sizes[NUM_LIMBS - 1 - shift];
-            shift += 1
-        }
-        shift
-    } else {
-        0
-    };
 
-    // Rotate right the limb sizes to compute the rotated word coefficients.
-    rotated_limb_sizes.rotate_right(array_rotation);
 
-    // compute a running sum of the rotated limb sizes
-    let mut sums = Vec::with_capacity(NUM_LIMBS);
-    rotated_limb_sizes.iter().rfold(0, |sum, &x| {
-        sums.push(sum);
-        sum + x
-    });
-    sums.reverse();
 
-    // compute the limb coefficients
-    let coefficients = sums.iter().map(|&x| F::from(1 << x)).collect::<Vec<_>>();
-    let mut coefficients: [F; NUM_LIMBS] = coefficients.try_into().unwrap();
 
-    // rotate coefficients back to match the representation of the initial word
-    coefficients.rotate_left(array_rotation);
-    // get the representation used in circuit
-    coefficients.rotate_right(q);
 
-    coefficients
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Same as [`get_dense_limb_coefficients`] for the spread limb coefficients.
@@ -180,36 +180,36 @@ pub(super) fn get_dense_limb_coefficients<F: PrimeField>(
 pub(super) fn get_spread_limb_coefficients<F: PrimeField>(
     rot: usize,
     rotate: bool,
-) -> [F; NUM_LIMBS] {
-    get_dense_limb_coefficients::<F>(rot, rotate).map(|x| x * x * x)
+) -> [F; NUM_LIMBS] { unreachable!() 
+
 }
 
 /// Computes the limbs of a u64 word for the rotation bit length `rot`,
 /// and reorders the limbs to match the representation used in circuit.
-pub(super) fn lane_limbs(v: u64, rot: usize) -> [u64; NUM_LIMBS] {
-    let (limb_sizes, q) = limb_sizes(rot);
+pub(super) fn lane_limbs(v: u64, rot: usize) -> [u64; NUM_LIMBS] { unreachable!() 
 
-    // tmp will be shifted to the right to compute the next limb
-    let mut tmp = v;
-    let mut limbs = Vec::with_capacity(NUM_LIMBS);
-    for limb_size in limb_sizes.into_iter().rev() {
-        let mask = (1 << limb_size) - 1;
-        let limb = tmp & mask;
-        limbs.push(limb);
-        tmp >>= limb_size;
-    }
-    limbs.reverse();
-    // match the representation to be used in-circuit
-    limbs.rotate_right(q);
-    limbs.try_into().unwrap()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the variable limb sizes in a decomposed lane.
 /// This contains two corresponding to the SL1, SL2
-pub(super) fn limb_size_tags(rot: usize) -> [usize; TAG_COLS] {
-    let (mut limb_sizes, q) = limb_sizes(rot);
-    // get the representation used in circuit
-    limb_sizes.rotate_right(q);
-    // take the last 2 limb sizes which correspond to the small limbs
-    [limb_sizes[NUM_LIMBS - 2], limb_sizes[NUM_LIMBS - 1]]
+pub(super) fn limb_size_tags(rot: usize) -> [usize; TAG_COLS] { unreachable!() 
+
+
+
+
+
 }

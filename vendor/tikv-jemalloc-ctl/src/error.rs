@@ -47,18 +47,18 @@ use std::error::Error as StdError;
 
 #[cfg(feature = "use_std")]
 impl StdError for Error {
-    fn description(&self) -> &str {
-        match description(self.0.get() as c_int) {
-            Some(m) => m,
-            None => "Unknown error",
-        }
-    }
-    fn cause(&self) -> Option<&dyn StdError> {
-        None
-    }
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        None
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+}
+    fn cause(&self) -> Option<&dyn StdError> { unreachable!() 
+
+}
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 fn description(code: c_int) -> Option<&'static str> {

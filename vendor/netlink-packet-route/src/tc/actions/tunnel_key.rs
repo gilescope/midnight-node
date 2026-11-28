@@ -175,9 +175,9 @@ buffer!(TcTunnelKeyBuffer(TC_TUNNEL_KEY_BUF_LEN) {
 });
 
 impl Emitable for TcTunnelKey {
-    fn buffer_len(&self) -> usize {
-        TC_TUNNEL_KEY_BUF_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut packet = TcTunnelKeyBuffer::new(buffer);

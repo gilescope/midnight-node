@@ -392,9 +392,9 @@ impl<Client> DefaultSubsystemClient<Client> {
 	pub fn new(
 		client: Arc<Client>,
 		offchain_transaction_pool_factory: OffchainTransactionPoolFactory<Block>,
-	) -> Self {
-		Self { client, offchain_transaction_pool_factory }
-	}
+	) -> Self { unreachable!() 
+
+}
 }
 
 #[async_trait]
@@ -708,32 +708,32 @@ where
 	fn header(
 		&self,
 		hash: Block::Hash,
-	) -> sc_client_api::blockchain::Result<Option<Block::Header>> {
-		self.client.header(hash)
-	}
+	) -> sc_client_api::blockchain::Result<Option<Block::Header>> { unreachable!() 
 
-	fn info(&self) -> Info<Block> {
-		self.client.info()
-	}
+}
 
-	fn status(&self, hash: Block::Hash) -> sc_client_api::blockchain::Result<BlockStatus> {
-		self.client.status(hash)
-	}
+	fn info(&self) -> Info<Block> { unreachable!() 
+
+}
+
+	fn status(&self, hash: Block::Hash) -> sc_client_api::blockchain::Result<BlockStatus> { unreachable!() 
+
+}
 
 	fn number(
 		&self,
 		hash: Block::Hash,
 	) -> sc_client_api::blockchain::Result<Option<<<Block as BlockT>::Header as HeaderT>::Number>>
-	{
-		self.client.number(hash)
-	}
+	{ unreachable!() 
+
+}
 
 	fn hash(
 		&self,
 		number: NumberFor<Block>,
-	) -> sc_client_api::blockchain::Result<Option<Block::Hash>> {
-		self.client.hash(number)
-	}
+	) -> sc_client_api::blockchain::Result<Option<Block::Hash>> { unreachable!() 
+
+}
 }
 
 impl<Client> AuxStore for DefaultSubsystemClient<Client>
@@ -750,11 +750,11 @@ where
 		&self,
 		insert: I,
 		delete: D,
-	) -> sp_blockchain::Result<()> {
-		self.client.insert_aux(insert, delete)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		self.client.get_aux(key)
-	}
+}
+
+	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
 }

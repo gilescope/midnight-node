@@ -51,16 +51,16 @@ pub use polkadot_core_primitives::BlockNumber as RelayChainBlockNumber;
 pub struct HeadData(#[serde(with = "bytes")] pub Vec<u8>);
 
 impl core::fmt::Debug for HeadData {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "HeadData({})", array_bytes::bytes2hex("0x", &self.0))
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl HeadData {
 	/// Returns the hash of this head data.
-	pub fn hash(&self) -> Hash {
-		sp_runtime::traits::BlakeTwo256::hash(&self.0)
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+}
 }
 
 impl codec::EncodeLike<HeadData> for alloc::vec::Vec<u8> {}
@@ -82,16 +82,16 @@ impl codec::EncodeLike<HeadData> for alloc::vec::Vec<u8> {}
 pub struct ValidationCode(#[serde(with = "bytes")] pub Vec<u8>);
 
 impl core::fmt::Debug for ValidationCode {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "ValidationCode({})", array_bytes::bytes2hex("0x", &self.0))
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl ValidationCode {
 	/// Get the blake2-256 hash of the validation code bytes.
-	pub fn hash(&self) -> ValidationCodeHash {
-		ValidationCodeHash(sp_runtime::traits::BlakeTwo256::hash(&self.0[..]))
-	}
+	pub fn hash(&self) -> ValidationCodeHash { unreachable!() 
+
+}
 }
 
 /// Unit type wrapper around [`type@Hash`] that represents the blake2-256 hash
@@ -116,39 +116,39 @@ impl ValidationCode {
 pub struct ValidationCodeHash(Hash);
 
 impl core::fmt::Display for ValidationCodeHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for ValidationCodeHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "{:?}", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for ValidationCodeHash {
-	fn as_ref(&self) -> &[u8] {
-		self.0.as_ref()
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<Hash> for ValidationCodeHash {
-	fn from(hash: Hash) -> ValidationCodeHash {
-		ValidationCodeHash(hash)
-	}
+	fn from(hash: Hash) -> ValidationCodeHash { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for ValidationCodeHash {
-	fn from(hash: [u8; 32]) -> ValidationCodeHash {
-		ValidationCodeHash(hash.into())
-	}
+	fn from(hash: [u8; 32]) -> ValidationCodeHash { unreachable!() 
+
+}
 }
 
 impl core::fmt::LowerHex for ValidationCodeHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		core::fmt::LowerHex::fmt(&self.0, f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Parachain block data.
@@ -181,9 +181,9 @@ pub struct BlockData(#[cfg_attr(feature = "std", serde(with = "bytes"))] pub Vec
 pub struct Id(u32);
 
 impl core::fmt::Debug for Id {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl codec::EncodeLike<u32> for Id {}
@@ -194,24 +194,24 @@ impl TypeId for Id {
 }
 
 impl From<Id> for u32 {
-	fn from(x: Id) -> Self {
-		x.0
-	}
+	fn from(x: Id) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for Id {
-	fn from(x: u32) -> Self {
-		Id(x)
-	}
+	fn from(x: u32) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "runtime-benchmarks"))]
 impl From<usize> for Id {
-	fn from(x: usize) -> Self {
-		// can't panic, so need to truncate
-		let x = x.try_into().unwrap_or(u32::MAX);
-		Id(x)
-	}
+	fn from(x: usize) -> Self { unreachable!() 
+
+
+
+}
 }
 
 // When we added a second From impl for Id, type inference could no longer
@@ -230,9 +230,9 @@ impl From<usize> for Id {
 // never matters whether the actual contained ID is `-1` or `4294967295`. Nobody
 // does arithmetic on a `ParaId`; doing so would be a bug.
 impl From<i32> for Id {
-	fn from(x: i32) -> Self {
-		Id(x as u32)
-	}
+	fn from(x: i32) -> Self { unreachable!() 
+
+}
 }
 
 // System parachain ID is considered `< 2000`.
@@ -256,46 +256,46 @@ pub trait IsSystem {
 }
 
 impl IsSystem for Id {
-	fn is_system(&self) -> bool {
-		self.0 <= SYSTEM_INDEX_END
-	}
+	fn is_system(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl core::ops::Add<u32> for Id {
 	type Output = Self;
 
-	fn add(self, other: u32) -> Self {
-		Self(self.0 + other)
-	}
+	fn add(self, other: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl core::ops::Sub<u32> for Id {
 	type Output = Self;
 
-	fn sub(self, other: u32) -> Self {
-		Self(self.0 - other)
-	}
+	fn sub(self, other: u32) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Copy, Default, Encode, Decode, Eq, PartialEq, Ord, PartialOrd, Debug, TypeInfo)]
 pub struct Sibling(pub Id);
 
 impl From<Id> for Sibling {
-	fn from(i: Id) -> Self {
-		Self(i)
-	}
+	fn from(i: Id) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Sibling> for Id {
-	fn from(i: Sibling) -> Self {
-		i.0
-	}
+	fn from(i: Sibling) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<Id> for Sibling {
-	fn as_ref(&self) -> &Id {
-		&self.0
-	}
+	fn as_ref(&self) -> &Id { unreachable!() 
+
+}
 }
 
 impl TypeId for Sibling {
@@ -303,21 +303,21 @@ impl TypeId for Sibling {
 }
 
 impl From<Sibling> for u32 {
-	fn from(x: Sibling) -> Self {
-		x.0.into()
-	}
+	fn from(x: Sibling) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for Sibling {
-	fn from(x: u32) -> Self {
-		Sibling(x.into())
-	}
+	fn from(x: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl IsSystem for Sibling {
-	fn is_system(&self) -> bool {
-		IsSystem::is_system(&self.0)
-	}
+	fn is_system(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A type that uniquely identifies an HRMP channel. An HRMP channel is established between two
@@ -340,9 +340,9 @@ pub struct HrmpChannelId {
 
 impl HrmpChannelId {
 	/// Returns true if the given id corresponds to either the sender or the recipient.
-	pub fn is_participant(&self, id: Id) -> bool {
-		id == self.sender || id == self.recipient
-	}
+	pub fn is_participant(&self, id: Id) -> bool { unreachable!() 
+
+}
 }
 
 /// A message from a parachain to its Relay Chain.
@@ -362,10 +362,10 @@ impl DmpMessageHandler for () {
 	fn handle_dmp_messages(
 		iter: impl Iterator<Item = (RelayChainBlockNumber, Vec<u8>)>,
 		_max_weight: Weight,
-	) -> Weight {
-		iter.for_each(drop);
-		Weight::zero()
-	}
+	) -> Weight { unreachable!() 
+
+
+}
 }
 
 /// The aggregate XCMP message format.
@@ -399,10 +399,10 @@ impl XcmpMessageHandler for () {
 	fn handle_xcmp_messages<'a, I: Iterator<Item = (Id, RelayChainBlockNumber, &'a [u8])>>(
 		iter: I,
 		_max_weight: Weight,
-	) -> Weight {
-		for _ in iter {}
-		Weight::zero()
-	}
+	) -> Weight { unreachable!() 
+
+
+}
 }
 
 /// Extension to ValidationParams for V3+ candidates.
@@ -462,30 +462,30 @@ pub enum ValidationParamsExtension {
 pub struct TrailingOption<T>(pub Option<T>);
 
 impl<T: Decode> Decode for TrailingOption<T> {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		// Check if input is exhausted - return None instead of failing
-		if input.remaining_len()? == Some(0) {
-			return Ok(TrailingOption(None));
-		}
-		// Bytes remain - decode T (the ValidationParamsExtension enum)
-		Ok(TrailingOption(Some(T::decode(input)?)))
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Encode> Encode for TrailingOption<T> {
-	fn encode(&self) -> Vec<u8> {
-		match &self.0 {
-			Some(inner) => inner.encode(),
-			None => Vec::new(), // Encode nothing for None
-		}
-	}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> TrailingOption<T> {
 	/// Extract the inner `Option<T>`.
-	pub fn into_inner(self) -> Option<T> {
-		self.0
-	}
+	pub fn into_inner(self) -> Option<T> { unreachable!() 
+
+}
 }
 
 /// Validation parameters for evaluating the parachain validity function.

@@ -46,85 +46,85 @@ impl<
 		origin: Self::Origin,
 		meter: &mut WeightMeter,
 		id: &mut XcmHash,
-	) -> Result<bool, ProcessMessageError> {
-		let versioned_message = VersionedXcm::<Call>::decode_all_with_mem_and_depth_limit(
-			&mut &message[..],
-		)
-		.map_err(|e| {
-			tracing::trace!(
-				target: LOG_TARGET,
-				?e,
-				"`VersionedXcm` failed to decode",
-			);
+	) -> Result<bool, ProcessMessageError> { unreachable!() 
 
-			ProcessMessageError::Corrupt
-		})?;
-		let message = Xcm::<Call>::try_from(versioned_message).map_err(|_| {
-			tracing::trace!(
-				target: LOG_TARGET,
-				"Failed to convert `VersionedXcm` into `xcm::prelude::Xcm`!",
-			);
 
-			ProcessMessageError::Unsupported
-		})?;
-		let pre = XcmExecutor::prepare(message, Weight::MAX).map_err(|_| {
-			tracing::trace!(
-				target: LOG_TARGET,
-				"Failed to prepare message.",
-			);
 
-			ProcessMessageError::Unsupported
-		})?;
-		// The worst-case weight:
-		let required = pre.weight_of();
-		if !meter.can_consume(required) {
-			tracing::trace!(
-				target: LOG_TARGET,
-				"Xcm required {required} more than remaining {}",
-				meter.remaining(),
-			);
 
-			return Err(ProcessMessageError::Overweight(required));
-		}
 
-		let (consumed, result) = match XcmExecutor::execute(origin.into(), pre, id, Weight::zero())
-		{
-			Outcome::Complete { used } => {
-				tracing::trace!(
-					target: LOG_TARGET,
-					"XCM message execution complete, used weight: {used}",
-				);
-				(used, Ok(true))
-			},
-			Outcome::Incomplete { used, error: InstructionError { index, error } } => {
-				tracing::trace!(
-					target: LOG_TARGET,
-					?error,
-					?index,
-					?used,
-					"XCM message execution incomplete",
-				);
-				(used, Ok(false))
-			},
-			// In the error-case we assume the worst case and consume all possible weight.
-			Outcome::Error(InstructionError { error, index }) => {
-				tracing::trace!(
-					target: LOG_TARGET,
-					?error,
-					?index,
-					"XCM message execution error",
-				);
-				let error = match error {
-					xcm::latest::Error::ExceedsStackLimit => ProcessMessageError::StackLimitReached,
-					_ => ProcessMessageError::Unsupported,
-				};
 
-				(required, Err(error))
-			},
-		};
-		meter.consume(consumed);
-		result
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

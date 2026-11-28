@@ -96,12 +96,12 @@ where
     type Error = Either<EA, EB>;
     type Future = EitherFuture<A::Future, B::Future>;
 
-    fn upgrade_inbound(self, sock: C, info: Self::Info) -> Self::Future {
-        match info {
-            Either::Left(info) => EitherFuture::First(self.0.upgrade_inbound(sock, info)),
-            Either::Right(info) => EitherFuture::Second(self.1.upgrade_inbound(sock, info)),
-        }
-    }
+    fn upgrade_inbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, A, B, TA, TB, EA, EB> OutboundUpgrade<C> for SelectUpgrade<A, B>
@@ -113,12 +113,12 @@ where
     type Error = Either<EA, EB>;
     type Future = EitherFuture<A::Future, B::Future>;
 
-    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future {
-        match info {
-            Either::Left(info) => EitherFuture::First(self.0.upgrade_outbound(sock, info)),
-            Either::Right(info) => EitherFuture::Second(self.1.upgrade_outbound(sock, info)),
-        }
-    }
+    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, A, B, TA, TB, EA, EB> OutboundConnectionUpgrade<C> for SelectUpgrade<A, B>
@@ -130,10 +130,10 @@ where
     type Error = Either<EA, EB>;
     type Future = EitherFuture<A::Future, B::Future>;
 
-    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future {
-        match info {
-            Either::Left(info) => EitherFuture::First(self.0.upgrade_outbound(sock, info)),
-            Either::Right(info) => EitherFuture::Second(self.1.upgrade_outbound(sock, info)),
-        }
-    }
+    fn upgrade_outbound(self, sock: C, info: Self::Info) -> Self::Future { unreachable!() 
+
+
+
+
+}
 }

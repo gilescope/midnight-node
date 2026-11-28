@@ -34,22 +34,22 @@ pub enum Identifier {
 }
 
 impl From<semver_parser::version::Identifier> for Identifier {
-    fn from(other: semver_parser::version::Identifier) -> Identifier {
-        match other {
-            semver_parser::version::Identifier::Numeric(n) => Identifier::Numeric(n),
-            semver_parser::version::Identifier::AlphaNumeric(s) => Identifier::AlphaNumeric(s),
-        }
-    }
+    fn from(other: semver_parser::version::Identifier) -> Identifier { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for Identifier {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Identifier::Numeric(ref n) => fmt::Display::fmt(n, f),
-            Identifier::AlphaNumeric(ref s) => fmt::Display::fmt(s, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Represents a version number conforming to the semantic versioning scheme.
@@ -70,15 +70,15 @@ pub struct Version {
 }
 
 impl From<semver_parser::version::Version> for Version {
-    fn from(other: semver_parser::version::Version) -> Version {
-        Version {
-            major: other.major,
-            minor: other.minor,
-            patch: other.patch,
-            pre: other.pre.into_iter().map(From::from).collect(),
-            build: other.build.into_iter().map(From::from).collect(),
-        }
-    }
+    fn from(other: semver_parser::version::Version) -> Version { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An error type for this crate
@@ -91,19 +91,19 @@ pub enum SemVerError {
 }
 
 impl fmt::Display for SemVerError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            &SemVerError::ParseError(ref m) => write!(f, "{}", m),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl Error for SemVerError {
-    fn description(&self) -> &str {
-        match self {
-            &SemVerError::ParseError(ref m) => m,
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+}
 }
 
 /// A Result type for errors
@@ -111,141 +111,141 @@ pub type Result<T> = result::Result<T, SemVerError>;
 
 impl Version {
     /// Parse a string into a semver object.
-    pub fn parse(version: &str) -> Result<Version> {
-        let res = semver_parser::version::parse(version);
+    pub fn parse(version: &str) -> Result<Version> { unreachable!() 
 
-        match res {
-            // Convert plain String error into proper ParseError
-            Err(e) => Err(SemVerError::ParseError(e)),
-            Ok(v) => Ok(From::from(v)),
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Clears the build metadata
-    fn clear_metadata(&mut self) {
-        self.build = Vec::new();
-        self.pre = Vec::new();
-    }
+    fn clear_metadata(&mut self) { unreachable!() 
+
+
+}
 
     /// Increments the patch number for this Version (Must be mutable)
-    pub fn increment_patch(&mut self) {
-        self.patch += 1;
-        self.clear_metadata();
-    }
+    pub fn increment_patch(&mut self) { unreachable!() 
+
+
+}
 
     /// Increments the minor version number for this Version (Must be mutable)
     ///
     /// As instructed by section 7 of the spec, the patch number is reset to 0.
-    pub fn increment_minor(&mut self) {
-        self.minor += 1;
-        self.patch = 0;
-        self.clear_metadata();
-    }
+    pub fn increment_minor(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Increments the major version number for this Version (Must be mutable)
     ///
     /// As instructed by section 8 of the spec, the minor and patch numbers are
     /// reset to 0
-    pub fn increment_major(&mut self) {
-        self.major += 1;
-        self.minor = 0;
-        self.patch = 0;
-        self.clear_metadata();
-    }
+    pub fn increment_major(&mut self) { unreachable!() 
+
+
+
+
+}
 
     /// Checks to see if the current Version is in pre-release status
-    pub fn is_prerelease(&self) -> bool {
-        !self.pre.is_empty()
-    }
+    pub fn is_prerelease(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl str::FromStr for Version {
     type Err = SemVerError;
 
-    fn from_str(s: &str) -> Result<Version> {
-        Version::parse(s)
-    }
+    fn from_str(s: &str) -> Result<Version> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Version {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        try!(write!(f, "{}.{}.{}", self.major, self.minor, self.patch));
-        if !self.pre.is_empty() {
-            try!(write!(f, "-"));
-            for (i, x) in self.pre.iter().enumerate() {
-                if i != 0 {
-                    try!(write!(f, "."))
-                }
-                try!(write!(f, "{}", x));
-            }
-        }
-        if !self.build.is_empty() {
-            try!(write!(f, "+"));
-            for (i, x) in self.build.iter().enumerate() {
-                if i != 0 {
-                    try!(write!(f, "."))
-                }
-                try!(write!(f, "{}", x));
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl cmp::PartialEq for Version {
     #[inline]
-    fn eq(&self, other: &Version) -> bool {
-        // We should ignore build metadata here, otherwise versions v1 and v2
-        // can exist such that !(v1 < v2) && !(v1 > v2) && v1 != v2, which
-        // violate strict total ordering rules.
-        self.major == other.major && self.minor == other.minor && self.patch == other.patch &&
-        self.pre == other.pre
-    }
+    fn eq(&self, other: &Version) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl cmp::PartialOrd for Version {
-    fn partial_cmp(&self, other: &Version) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Version) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl cmp::Ord for Version {
-    fn cmp(&self, other: &Version) -> Ordering {
-        match self.major.cmp(&other.major) {
-            Ordering::Equal => {}
-            r => return r,
-        }
+    fn cmp(&self, other: &Version) -> Ordering { unreachable!() 
 
-        match self.minor.cmp(&other.minor) {
-            Ordering::Equal => {}
-            r => return r,
-        }
 
-        match self.patch.cmp(&other.patch) {
-            Ordering::Equal => {}
-            r => return r,
-        }
 
-        // NB: semver spec says 0.0.0-pre < 0.0.0
-        // but the version of ord defined for vec
-        // says that [] < [pre] so we alter it here
-        match (self.pre.len(), other.pre.len()) {
-            (0, 0) => Ordering::Equal,
-            (0, _) => Ordering::Greater,
-            (_, 0) => Ordering::Less,
-            (_, _) => self.pre.cmp(&other.pre),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl hash::Hash for Version {
-    fn hash<H: hash::Hasher>(&self, into: &mut H) {
-        self.major.hash(into);
-        self.minor.hash(into);
-        self.patch.hash(into);
-        self.pre.hash(into);
-    }
+    fn hash<H: hash::Hasher>(&self, into: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

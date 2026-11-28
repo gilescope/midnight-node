@@ -52,9 +52,9 @@ impl<B> Clone for ExtendedPeerInfo<B>
 where
 	B: BlockT,
 {
-	fn clone(&self) -> Self {
-		Self { roles: self.roles, best_hash: self.best_hash, best_number: self.best_number }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<B> Copy for ExtendedPeerInfo<B> where B: BlockT {}
@@ -99,9 +99,9 @@ pub struct SyncStatus<Block: BlockT> {
 pub struct BadPeer(pub PeerId, pub ReputationChange);
 
 impl fmt::Display for BadPeer {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		write!(f, "Bad peer {}; Reputation change: {:?}", self.0, self.1)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for BadPeer {}

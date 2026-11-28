@@ -111,15 +111,15 @@ pub(crate) struct PoisonPill {
 }
 
 impl fmt::Debug for PoisonPill {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        // print the address of the pill—this makes debugging issues much easier
-        write!(
-            f,
-            "PoisonPill@{:p} {{ poisoned: {} }}",
-            self.poisoned,
-            self.poisoned.load(Ordering::Relaxed)
-        )
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl PoisonPill {
@@ -128,9 +128,9 @@ impl PoisonPill {
             poisoned: Arc::new(AtomicBool::new(false)),
         }
     }
-    pub(crate) fn poison(&self) {
-        self.poisoned.store(true, Ordering::Relaxed)
-    }
+    pub(crate) fn poison(&self) { unreachable!() 
+
+}
 
     pub(crate) fn poisoned(&self) -> bool {
         self.poisoned.load(Ordering::Relaxed)
@@ -180,9 +180,9 @@ impl Connected {
     }
 
     /// Determines if the connected transport is to an HTTP proxy.
-    pub fn is_proxied(&self) -> bool {
-        self.is_proxied
-    }
+    pub fn is_proxied(&self) -> bool { unreachable!() 
+
+}
 
     /// Set extra connection information to be set in the extensions of every `Response`.
     pub fn extra<T: Clone + Send + Sync + 'static>(mut self, extra: T) -> Connected {
@@ -195,11 +195,11 @@ impl Connected {
     }
 
     /// Copies the extra connection information into an `Extensions` map.
-    pub fn get_extras(&self, extensions: &mut Extensions) {
-        if let Some(extra) = &self.extra {
-            extra.set(extensions);
-        }
-    }
+    pub fn get_extras(&self, extensions: &mut Extensions) { unreachable!() 
+
+
+
+}
 
     /// Set that the connected transport negotiated HTTP/2 as its next protocol.
     pub fn negotiated_h2(mut self) -> Connected {
@@ -208,19 +208,19 @@ impl Connected {
     }
 
     /// Determines if the connected transport negotiated HTTP/2 as its next protocol.
-    pub fn is_negotiated_h2(&self) -> bool {
-        self.alpn == Alpn::H2
-    }
+    pub fn is_negotiated_h2(&self) -> bool { unreachable!() 
+
+}
 
     /// Poison this connection
     ///
     /// A poisoned connection will not be reused for subsequent requests by the pool
-    pub fn poison(&self) {
-        self.poisoned.poison();
-        tracing::debug!(
-            poison_pill = ?self.poisoned, "connection was poisoned. this connection will not be reused for subsequent requests"
-        );
-    }
+    pub fn poison(&self) { unreachable!() 
+
+
+
+
+}
 
     // Don't public expose that `Connected` is `Clone`, unsure if we want to
     // keep that contract...
@@ -249,9 +249,9 @@ impl Clone for Extra {
 }
 
 impl fmt::Debug for Extra {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Extra").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 trait ExtraInner: Send + Sync {
@@ -361,9 +361,9 @@ pub(super) mod sealed {
         type Error = S::Error;
         type Future = crate::service::Oneshot<S, Uri>;
 
-        fn connect(self, _: Internal, dst: Uri) -> Self::Future {
-            crate::service::Oneshot::new(self, dst)
-        }
+        fn connect(self, _: Internal, dst: Uri) -> Self::Future { unreachable!() 
+
+}
     }
 
     impl<S, T> Sealed for S

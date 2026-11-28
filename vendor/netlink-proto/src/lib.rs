@@ -233,8 +233,8 @@ where
         + packet::NetlinkSerializable
         + packet::NetlinkDeserializable
         + Unpin,
-{
-    new_connection_with_codec(protocol)
+{ unreachable!() 
+
 }
 
 /// Variant of [`new_connection`] that allows specifying a socket type to use
@@ -302,13 +302,13 @@ where
         + Unpin,
     S: sys::AsyncSocket,
     C: NetlinkMessageCodec,
-{
-    let (requests_tx, requests_rx) = unbounded::<Request<T>>();
-    let (messages_tx, messages_rx) =
-        unbounded::<(packet::NetlinkMessage<T>, sys::SocketAddr)>();
-    (
-        Connection::from_socket(requests_rx, messages_tx, socket),
-        ConnectionHandle::new(requests_tx),
-        messages_rx,
-    )
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }

@@ -20,12 +20,12 @@ pub struct QDiscGetRequest {
 }
 
 impl QDiscGetRequest {
-    pub(crate) fn new(handle: Handle) -> Self {
-        QDiscGetRequest {
-            handle,
-            message: TcMessage::default(),
-        }
-    }
+    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Execute the request
     pub fn execute(self) -> impl Stream<Item = Result<TcMessage, Error>> {
@@ -49,16 +49,16 @@ impl QDiscGetRequest {
         }
     }
 
-    pub fn index(mut self, index: i32) -> Self {
-        self.message.header.index = index;
-        self
-    }
+    pub fn index(mut self, index: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Get ingress qdisc
-    pub fn ingress(mut self) -> Self {
-        self.message.header.parent = TcHandle::INGRESS;
-        self
-    }
+    pub fn ingress(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -68,11 +68,11 @@ pub struct TrafficClassGetRequest {
 }
 
 impl TrafficClassGetRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self {
-        let mut message = TcMessage::default();
-        message.header.index = ifindex;
-        TrafficClassGetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Execute the request
     pub fn execute(self) -> impl Stream<Item = Result<TcMessage, Error>> {
@@ -103,11 +103,11 @@ pub struct TrafficFilterGetRequest {
 }
 
 impl TrafficFilterGetRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self {
-        let mut message = TcMessage::default();
-        message.header.index = ifindex;
-        TrafficFilterGetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Execute the request
     pub fn execute(self) -> impl Stream<Item = Result<TcMessage, Error>> {
@@ -132,28 +132,28 @@ impl TrafficFilterGetRequest {
     }
 
     /// Set parent to root.
-    pub fn root(mut self) -> Self {
-        self.message.header.parent = TcHandle::ROOT;
-        self
-    }
+    pub fn root(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to ingress.
-    pub fn ingress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_INGRESS,
-        };
-        self
-    }
+    pub fn ingress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set parent to egress.
-    pub fn egress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_EGRESS,
-        };
-        self
-    }
+    pub fn egress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -163,11 +163,11 @@ pub struct TrafficChainGetRequest {
 }
 
 impl TrafficChainGetRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self {
-        let mut message = TcMessage::default();
-        message.header.index = ifindex;
-        TrafficChainGetRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self { unreachable!() 
+
+
+
+}
 
     /// Execute the request
     pub fn execute(self) -> impl Stream<Item = Result<TcMessage, Error>> {

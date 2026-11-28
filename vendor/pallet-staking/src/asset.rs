@@ -29,40 +29,40 @@ use frame_support::traits::{
 use sp_runtime::{DispatchResult, Saturating};
 
 /// Existential deposit for the chain.
-pub fn existential_deposit<T: Config>() -> BalanceOf<T> {
-	T::Currency::minimum_balance()
+pub fn existential_deposit<T: Config>() -> BalanceOf<T> { unreachable!() 
+
 }
 
 /// Total issuance of the chain.
-pub fn total_issuance<T: Config>() -> BalanceOf<T> {
-	T::Currency::total_issuance()
+pub fn total_issuance<T: Config>() -> BalanceOf<T> { unreachable!() 
+
 }
 
 /// Total balance of `who`. Includes both free and staked.
-pub fn total_balance<T: Config>(who: &T::AccountId) -> BalanceOf<T> {
-	T::Currency::total_balance(who)
+pub fn total_balance<T: Config>(who: &T::AccountId) -> BalanceOf<T> { unreachable!() 
+
 }
 
 /// Stakeable balance of `who`.
 ///
 /// This includes balance free to stake along with any balance that is already staked.
-pub fn stakeable_balance<T: Config>(who: &T::AccountId) -> BalanceOf<T> {
-	free_to_stake::<T>(who).saturating_add(staked::<T>(who))
+pub fn stakeable_balance<T: Config>(who: &T::AccountId) -> BalanceOf<T> { unreachable!() 
+
 }
 
 /// Balance of `who` that is currently at stake.
 ///
 /// The staked amount is on hold and cannot be transferred out of `who`s account.
-pub fn staked<T: Config>(who: &T::AccountId) -> BalanceOf<T> {
-	T::Currency::balance_on_hold(&HoldReason::Staking.into(), who)
+pub fn staked<T: Config>(who: &T::AccountId) -> BalanceOf<T> { unreachable!() 
+
 }
 
 /// Balance of who that can be staked additionally.
 ///
 /// Does not include the current stake.
-pub fn free_to_stake<T: Config>(who: &T::AccountId) -> BalanceOf<T> {
-	// since we want to be able to use frozen funds for staking, we force the reduction.
-	T::Currency::reducible_balance(who, Preservation::Preserve, Fortitude::Force)
+pub fn free_to_stake<T: Config>(who: &T::AccountId) -> BalanceOf<T> { unreachable!() 
+
+
 }
 
 /// Set balance that can be staked for `who`.
@@ -97,15 +97,15 @@ pub fn set_stakeable_balance<T: Config>(who: &T::AccountId, value: BalanceOf<T>)
 ///
 /// Overwrites the existing stake amount. If passed amount is lower than the existing stake, the
 /// difference is unlocked.
-pub fn update_stake<T: Config>(who: &T::AccountId, amount: BalanceOf<T>) -> DispatchResult {
-	T::Currency::set_on_hold(&HoldReason::Staking.into(), who, amount)
+pub fn update_stake<T: Config>(who: &T::AccountId, amount: BalanceOf<T>) -> DispatchResult { unreachable!() 
+
 }
 
 /// Release all staked amount to `who`.
 ///
 /// Fails if there are consumers left on `who` that restricts it from being reaped.
-pub fn kill_stake<T: Config>(who: &T::AccountId) -> DispatchResult {
-	T::Currency::release_all(&HoldReason::Staking.into(), who, Precision::BestEffort).map(|_| ())
+pub fn kill_stake<T: Config>(who: &T::AccountId) -> DispatchResult { unreachable!() 
+
 }
 
 /// Slash the value from `who`.
@@ -114,8 +114,8 @@ pub fn kill_stake<T: Config>(who: &T::AccountId) -> DispatchResult {
 pub fn slash<T: Config>(
 	who: &T::AccountId,
 	value: BalanceOf<T>,
-) -> (NegativeImbalanceOf<T>, BalanceOf<T>) {
-	T::Currency::slash(&HoldReason::Staking.into(), who, value)
+) -> (NegativeImbalanceOf<T>, BalanceOf<T>) { unreachable!() 
+
 }
 
 /// Mint `value` into an existing account `who`.
@@ -124,9 +124,9 @@ pub fn slash<T: Config>(
 pub fn mint_into_existing<T: Config>(
 	who: &T::AccountId,
 	value: BalanceOf<T>,
-) -> Option<PositiveImbalanceOf<T>> {
-	// since the account already exists, we mint exact value even if value is below ED.
-	T::Currency::deposit(who, value, Precision::Exact).ok()
+) -> Option<PositiveImbalanceOf<T>> { unreachable!() 
+
+
 }
 
 /// Mint `value` and create account for `who` if it does not exist.
@@ -134,24 +134,24 @@ pub fn mint_into_existing<T: Config>(
 /// If value is below existential deposit, the account is not created.
 ///
 /// Note: This does not increase the total issuance.
-pub fn mint_creating<T: Config>(who: &T::AccountId, value: BalanceOf<T>) -> PositiveImbalanceOf<T> {
-	T::Currency::deposit(who, value, Precision::BestEffort).unwrap_or_default()
+pub fn mint_creating<T: Config>(who: &T::AccountId, value: BalanceOf<T>) -> PositiveImbalanceOf<T> { unreachable!() 
+
 }
 
 /// Deposit newly issued or slashed `value` into `who`.
-pub fn deposit_slashed<T: Config>(who: &T::AccountId, value: NegativeImbalanceOf<T>) {
-	let _ = T::Currency::resolve(who, value);
+pub fn deposit_slashed<T: Config>(who: &T::AccountId, value: NegativeImbalanceOf<T>) { unreachable!() 
+
 }
 
 /// Issue `value` increasing total issuance.
 ///
 /// Creates a negative imbalance.
-pub fn issue<T: Config>(value: BalanceOf<T>) -> NegativeImbalanceOf<T> {
-	T::Currency::issue(value)
+pub fn issue<T: Config>(value: BalanceOf<T>) -> NegativeImbalanceOf<T> { unreachable!() 
+
 }
 
 /// Burn the amount from the total issuance.
 #[cfg(feature = "runtime-benchmarks")]
-pub fn burn<T: Config>(amount: BalanceOf<T>) -> PositiveImbalanceOf<T> {
-	T::Currency::rescind(amount)
+pub fn burn<T: Config>(amount: BalanceOf<T>) -> PositiveImbalanceOf<T> { unreachable!() 
+
 }

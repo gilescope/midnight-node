@@ -50,9 +50,9 @@ impl<T: JsonSchema> JsonSchema for Option<T> {
         schema
     }
 
-    fn _schemars_private_non_optional_json_schema(generator: &mut SchemaGenerator) -> Schema {
-        T::_schemars_private_non_optional_json_schema(generator)
-    }
+    fn _schemars_private_non_optional_json_schema(generator: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+}
 
     fn _schemars_private_is_option() -> bool {
         true
@@ -70,106 +70,106 @@ fn add_null_type(instance_type: &mut SingleOrVec<InstanceType>) {
 }
 
 impl<T: JsonSchema, E: JsonSchema> JsonSchema for Result<T, E> {
-    fn schema_name() -> String {
-        format!("Result_of_{}_or_{}", T::schema_name(), E::schema_name())
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Owned(format!("Result<{}, {}>", T::schema_id(), E::schema_id()))
-    }
+}
 
-    fn json_schema(generator: &mut SchemaGenerator) -> Schema {
-        let mut ok_schema = SchemaObject {
-            instance_type: Some(InstanceType::Object.into()),
-            ..Default::default()
-        };
-        let obj = ok_schema.object();
-        obj.required.insert("Ok".to_owned());
-        obj.properties
-            .insert("Ok".to_owned(), generator.subschema_for::<T>());
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
 
-        let mut err_schema = SchemaObject {
-            instance_type: Some(InstanceType::Object.into()),
-            ..Default::default()
-        };
-        let obj = err_schema.object();
-        obj.required.insert("Err".to_owned());
-        obj.properties
-            .insert("Err".to_owned(), generator.subschema_for::<E>());
+}
 
-        let mut schema = SchemaObject::default();
-        schema.subschemas().one_of = Some(vec![ok_schema.into(), err_schema.into()]);
-        schema.into()
-    }
+    fn json_schema(generator: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: JsonSchema> JsonSchema for Bound<T> {
-    fn schema_name() -> String {
-        format!("Bound_of_{}", T::schema_name())
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Owned(format!("Bound<{}>", T::schema_id()))
-    }
+}
 
-    fn json_schema(generator: &mut SchemaGenerator) -> Schema {
-        let mut included_schema = SchemaObject {
-            instance_type: Some(InstanceType::Object.into()),
-            ..Default::default()
-        };
-        let obj = included_schema.object();
-        obj.required.insert("Included".to_owned());
-        obj.properties
-            .insert("Included".to_owned(), generator.subschema_for::<T>());
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
 
-        let mut excluded_schema = SchemaObject {
-            instance_type: Some(InstanceType::Object.into()),
-            ..Default::default()
-        };
-        let obj = excluded_schema.object();
-        obj.required.insert("Excluded".to_owned());
-        obj.properties
-            .insert("Excluded".to_owned(), generator.subschema_for::<T>());
+}
 
-        let unbounded_schema = SchemaObject {
-            instance_type: Some(InstanceType::String.into()),
-            const_value: Some(json!("Unbounded")),
-            ..Default::default()
-        };
+    fn json_schema(generator: &mut SchemaGenerator) -> Schema { unreachable!() 
 
-        let mut schema = SchemaObject::default();
-        schema.subschemas().one_of = Some(vec![
-            included_schema.into(),
-            excluded_schema.into(),
-            unbounded_schema.into(),
-        ]);
-        schema.into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: JsonSchema> JsonSchema for Range<T> {
-    fn schema_name() -> String {
-        format!("Range_of_{}", T::schema_name())
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Owned(format!("Range<{}>", T::schema_id()))
-    }
+}
 
-    fn json_schema(generator: &mut SchemaGenerator) -> Schema {
-        let mut schema = SchemaObject {
-            instance_type: Some(InstanceType::Object.into()),
-            ..Default::default()
-        };
-        let obj = schema.object();
-        obj.required.insert("start".to_owned());
-        obj.required.insert("end".to_owned());
-        obj.properties
-            .insert("start".to_owned(), generator.subschema_for::<T>());
-        obj.properties
-            .insert("end".to_owned(), generator.subschema_for::<T>());
-        schema.into()
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(generator: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 forward_impl!((<T: JsonSchema> JsonSchema for RangeInclusive<T>) => Range<T>);

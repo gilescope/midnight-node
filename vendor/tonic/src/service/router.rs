@@ -33,24 +33,24 @@ impl RoutesBuilder {
             + 'static,
         S::Response: axum::response::IntoResponse,
         S::Future: Send + 'static,
-    {
-        let routes = self.routes.take().unwrap_or_default();
-        self.routes.replace(routes.add_service(svc));
-        self
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns the routes with added services or empty [`Routes`] if no service was added
-    pub fn routes(self) -> Routes {
-        self.routes.unwrap_or_default()
-    }
+    pub fn routes(self) -> Routes { unreachable!() 
+
+}
 }
 
 impl Default for Routes {
-    fn default() -> Self {
-        Self {
-            router: axum::Router::new().fallback(unimplemented),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Routes {
@@ -65,14 +65,14 @@ impl Routes {
             + 'static,
         S::Response: axum::response::IntoResponse,
         S::Future: Send + 'static,
-    {
-        Self::default().add_service(svc)
-    }
+    { unreachable!() 
+
+}
 
     /// Create a new empty builder.
-    pub fn builder() -> RoutesBuilder {
-        RoutesBuilder::default()
-    }
+    pub fn builder() -> RoutesBuilder { unreachable!() 
+
+}
 
     /// Add a new service.
     pub fn add_service<S>(mut self, svc: S) -> Self
@@ -85,59 +85,59 @@ impl Routes {
             + 'static,
         S::Response: axum::response::IntoResponse,
         S::Future: Send + 'static,
-    {
-        self.router = self.router.route_service(
-            &format!("/{}/{{*rest}}", S::NAME),
-            svc.map_request(|req: Request<axum::body::Body>| req.map(Body::new)),
-        );
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// This makes axum perform update some internals of the router that improves perf.
     ///
     /// See <https://docs.rs/axum/latest/axum/routing/struct.Router.html#a-note-about-performance>
-    pub fn prepare(self) -> Self {
-        Self {
-            router: self.router.with_state(()),
-        }
-    }
+    pub fn prepare(self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Convert this `Routes` into an [`axum::Router`].
-    pub fn into_axum_router(self) -> axum::Router {
-        self.router
-    }
+    pub fn into_axum_router(self) -> axum::Router { unreachable!() 
+
+}
 
     /// Get a mutable reference to the [`axum::Router`].
-    pub fn axum_router_mut(&mut self) -> &mut axum::Router {
-        &mut self.router
-    }
+    pub fn axum_router_mut(&mut self) -> &mut axum::Router { unreachable!() 
+
+}
 }
 
 impl From<Routes> for RoutesBuilder {
-    fn from(routes: Routes) -> Self {
-        Self {
-            routes: Some(routes),
-        }
-    }
+    fn from(routes: Routes) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<axum::Router> for RoutesBuilder {
-    fn from(router: axum::Router) -> Self {
-        Self {
-            routes: Some(router.into()),
-        }
-    }
+    fn from(router: axum::Router) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<axum::Router> for Routes {
-    fn from(router: axum::Router) -> Self {
-        Self { router }
-    }
+    fn from(router: axum::Router) -> Self { unreachable!() 
+
+}
 }
 
-async fn unimplemented() -> Response<Body> {
-    let (parts, ()) = Status::unimplemented("").into_http::<()>().into_parts();
-    Response::from_parts(parts, Body::empty())
+async fn unimplemented() -> Response<Body> { unreachable!() 
+
+
 }
 
 impl<B> Service<Request<B>> for Routes
@@ -150,29 +150,29 @@ where
     type Future = RoutesFuture;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Service::<Request<B>>::poll_ready(&mut self.router, cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request<B>) -> Self::Future {
-        RoutesFuture(self.router.call(req))
-    }
+}
+
+    fn call(&mut self, req: Request<B>) -> Self::Future { unreachable!() 
+
+}
 }
 
 pub struct RoutesFuture(axum::routing::future::RouteFuture<Infallible>);
 
 impl fmt::Debug for RoutesFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("RoutesFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Future for RoutesFuture {
     type Output = Result<Response<Body>, Infallible>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.as_mut().0)
-            .poll(cx)
-            .map_ok(|res| res.map(Body::new))
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+}
 }

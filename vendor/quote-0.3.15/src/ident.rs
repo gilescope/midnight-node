@@ -7,9 +7,9 @@ use std::fmt;
 pub struct Ident(String);
 
 impl Ident {
-    pub fn new<T: Into<Ident>>(t: T) -> Self {
-        t.into()
-    }
+    pub fn new<T: Into<Ident>>(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for Ident {
@@ -19,15 +19,15 @@ impl<'a> From<&'a str> for Ident {
 }
 
 impl<'a> From<Cow<'a, str>> for Ident {
-    fn from(s: Cow<'a, str>) -> Self {
-        Ident(s.into_owned())
-    }
+    fn from(s: Cow<'a, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Ident {
-    fn from(s: String) -> Self {
-        Ident(s)
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Ident {
@@ -37,17 +37,17 @@ impl AsRef<str> for Ident {
 }
 
 impl fmt::Display for Ident {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        self.0.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> PartialEq<T> for Ident
     where T: AsRef<str>
 {
-    fn eq(&self, other: &T) -> bool {
-        self.0 == other.as_ref()
-    }
+    fn eq(&self, other: &T) -> bool { unreachable!() 
+
+}
 }
 
 impl ToTokens for Ident {

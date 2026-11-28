@@ -55,40 +55,40 @@ pub trait XcmAssetTransfers {
 	type AssetTransactor: TransactAsset;
 
 	/// Determine transfer type to be used for transferring `asset` from local chain to `dest`.
-	fn determine_for(asset: &Asset, dest: &Location) -> Result<TransferType, Error> {
-		if Self::IsTeleporter::contains(asset, dest) {
-			// we trust destination for teleporting asset
-			return Ok(TransferType::Teleport);
-		} else if Self::IsReserve::contains(asset, dest) {
-			// we trust destination as asset reserve location
-			return Ok(TransferType::DestinationReserve);
-		}
+	fn determine_for(asset: &Asset, dest: &Location) -> Result<TransferType, Error> { unreachable!() 
 
-		// try to determine reserve location based on asset id/location
-		let asset_location = asset.id.0.chain_location();
-		if asset_location == Location::here() ||
-			Self::IsTeleporter::contains(asset, &asset_location)
-		{
-			// if the asset is local, then it's a local reserve
-			// it's also a local reserve if the asset's location is not `here` but it's a location
-			// where it can be teleported to `here` => local reserve
-			Ok(TransferType::LocalReserve)
-		} else if Self::IsReserve::contains(asset, &asset_location) {
-			// remote location that is recognized as reserve location for asset
-			Ok(TransferType::RemoteReserve(asset_location.into()))
-		} else {
-			// remote location that is not configured either as teleporter or reserve => cannot
-			// determine asset reserve
-			Err(Error::UnknownReserve)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl XcmAssetTransfers for () {
 	type IsReserve = ();
 	type IsTeleporter = ();
 	type AssetTransactor = ();
-	fn determine_for(_: &Asset, _: &Location) -> Result<TransferType, Error> {
-		return Err(Error::UnknownReserve);
-	}
+	fn determine_for(_: &Asset, _: &Location) -> Result<TransferType, Error> { unreachable!() 
+
+}
 }

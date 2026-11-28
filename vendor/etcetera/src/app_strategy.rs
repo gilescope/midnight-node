@@ -31,17 +31,17 @@ impl AppStrategyArgs {
     ///
     /// assert_eq!(strategy_args.bundle_id(), "org.acme-corp.Frobnicator-Plus".to_string());
     /// ```
-    pub fn bundle_id(&self) -> String {
-        let author = self.author.to_lowercase().replace(' ', "-");
-        let app_name = self.app_name.replace(' ', "-");
-        let mut parts = vec![
-            self.top_level_domain.as_str(),
-            author.as_str(),
-            app_name.as_str(),
-        ];
-        parts.retain(|part| !part.is_empty());
-        parts.join(".")
-    }
+    pub fn bundle_id(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a ‘unixy’ version of the application’s name, akin to what would usually be used as a binary name.
     ///
@@ -56,9 +56,9 @@ impl AppStrategyArgs {
     ///
     /// assert_eq!(strategy_args.unixy_name(), "frobnicator-plus".to_string());
     /// ```
-    pub fn unixy_name(&self) -> String {
-        self.app_name.to_lowercase().replace(' ', "-")
-    }
+    pub fn unixy_name(&self) -> String { unreachable!() 
+
+}
 }
 
 macro_rules! in_dir_method {
@@ -105,35 +105,35 @@ pub trait AppStrategy {
     fn runtime_dir(&self) -> Option<PathBuf>;
 
     /// Constructs a path inside your application’s configuration directory to which a path of your choice has been appended.
-    fn in_config_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf {
-        in_dir_method!(self, path, config_dir)
-    }
+    fn in_config_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf { unreachable!() 
+
+}
 
     /// Constructs a path inside your application’s data directory to which a path of your choice has been appended.
-    fn in_data_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf {
-        in_dir_method!(self, path, data_dir)
-    }
+    fn in_data_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf { unreachable!() 
+
+}
 
     /// Constructs a path inside your application’s cache directory to which a path of your choice has been appended.
-    fn in_cache_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf {
-        in_dir_method!(self, path, cache_dir)
-    }
+    fn in_cache_dir<P: AsRef<OsStr>>(&self, path: P) -> PathBuf { unreachable!() 
+
+}
 
     /// Constructs a path inside your application’s state directory to which a path of your choice has been appended.
     ///
     /// Currently, this is only implemented for the [`Xdg`](struct.Xdg.html) strategy.
-    fn in_state_dir<P: AsRef<OsStr>>(&self, path: P) -> Option<PathBuf> {
-        in_dir_method!(opt: self, path, state_dir)
-    }
+    fn in_state_dir<P: AsRef<OsStr>>(&self, path: P) -> Option<PathBuf> { unreachable!() 
+
+}
 
     /// Constructs a path inside your application’s runtime directory to which a path of your choice has been appended.
     /// Currently, only the [`Xdg`](struct.Xdg.html) & [`Unix`](struct.Unix.html) strategies support
     /// this.
     ///
     /// See the note in [`runtime_dir`](#method.runtime_dir) for more information.
-    fn in_runtime_dir<P: AsRef<OsStr>>(&self, path: P) -> Option<PathBuf> {
-        in_dir_method!(opt: self, path, runtime_dir)
-    }
+    fn in_runtime_dir<P: AsRef<OsStr>>(&self, path: P) -> Option<PathBuf> { unreachable!() 
+
+}
 }
 
 macro_rules! create_strategies {

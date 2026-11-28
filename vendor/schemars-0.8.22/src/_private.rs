@@ -8,20 +8,20 @@ use serde_json::Value;
 pub fn json_schema_for_flatten<T: ?Sized + JsonSchema>(
     generator: &mut SchemaGenerator,
     required: bool,
-) -> Schema {
-    let mut schema = T::_schemars_private_non_optional_json_schema(generator);
+) -> Schema { unreachable!() 
 
-    if T::_schemars_private_is_option() && !required {
-        if let Schema::Object(SchemaObject {
-            object: Some(ref mut object_validation),
-            ..
-        }) = schema
-        {
-            object_validation.required.clear();
-        }
-    }
 
-    schema
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Hack to simulate specialization:
@@ -42,26 +42,26 @@ macro_rules! _schemars_maybe_to_value {
 pub struct MaybeSerializeWrapper<T>(pub T);
 
 pub trait NoSerialize: Sized {
-    fn maybe_to_value(self) -> Option<Value> {
-        None
-    }
+    fn maybe_to_value(self) -> Option<Value> { unreachable!() 
+
+}
 }
 
 impl<T> NoSerialize for T {}
 
 impl<T: Serialize> MaybeSerializeWrapper<T> {
-    pub fn maybe_to_value(self) -> Option<Value> {
-        serde_json::value::to_value(self.0).ok()
-    }
+    pub fn maybe_to_value(self) -> Option<Value> { unreachable!() 
+
+}
 }
 
 /// Create a schema for a unit enum
-pub fn new_unit_enum(variant: &str) -> Schema {
-    Schema::Object(SchemaObject {
-        instance_type: Some(InstanceType::String.into()),
-        enum_values: Some(vec![variant.into()]),
-        ..SchemaObject::default()
-    })
+pub fn new_unit_enum(variant: &str) -> Schema { unreachable!() 
+
+
+
+
+
 }
 
 /// Create a schema for an externally tagged enum
@@ -97,30 +97,30 @@ pub fn new_internally_tagged_enum(
     tag_name: &str,
     variant: &str,
     deny_unknown_fields: bool,
-) -> Schema {
-    let tag_schema = Schema::Object(SchemaObject {
-        instance_type: Some(InstanceType::String.into()),
-        enum_values: Some(vec![variant.into()]),
-        ..Default::default()
-    });
-    Schema::Object(SchemaObject {
-        instance_type: Some(InstanceType::Object.into()),
-        object: Some(Box::new(ObjectValidation {
-            properties: {
-                let mut props = Map::new();
-                props.insert(tag_name.to_owned(), tag_schema);
-                props
-            },
-            required: {
-                let mut required = Set::new();
-                required.insert(tag_name.to_owned());
-                required
-            },
-            additional_properties: deny_unknown_fields.then(|| Box::new(false.into())),
-            ..Default::default()
-        })),
-        ..SchemaObject::default()
-    })
+) -> Schema { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn insert_object_property<T: ?Sized + JsonSchema>(
@@ -163,9 +163,9 @@ pub mod metadata {
     add_metadata_fn!(add_write_only, write_only, bool);
     add_metadata_fn!(add_default, default, Option<Value>);
 
-    pub fn add_examples<I: IntoIterator<Item = Value>>(schema: Schema, examples: I) -> Schema {
-        let mut schema_obj = schema.into_object();
-        schema_obj.metadata().examples.extend(examples);
-        Schema::Object(schema_obj)
-    }
+    pub fn add_examples<I: IntoIterator<Item = Value>>(schema: Schema, examples: I) -> Schema { unreachable!() 
+
+
+
+}
 }

@@ -176,9 +176,9 @@ bitflags! {
 }
 
 impl Default for IpVlanFlags {
-    fn default() -> Self {
-        Self::empty()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 pub type IpVtapFlags = IpVlanFlags;

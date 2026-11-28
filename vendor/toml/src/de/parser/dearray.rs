@@ -58,36 +58,36 @@ impl<'i> core::ops::DerefMut for DeArray<'i> {
 }
 
 impl<'i> AsRef<[Spanned<DeValue<'i>>]> for DeArray<'i> {
-    fn as_ref(&self) -> &[Spanned<DeValue<'i>>] {
-        &self.items
-    }
+    fn as_ref(&self) -> &[Spanned<DeValue<'i>>] { unreachable!() 
+
+}
 }
 
 impl<'i> AsMut<[Spanned<DeValue<'i>>]> for DeArray<'i> {
-    fn as_mut(&mut self) -> &mut [Spanned<DeValue<'i>>] {
-        &mut self.items
-    }
+    fn as_mut(&mut self) -> &mut [Spanned<DeValue<'i>>] { unreachable!() 
+
+}
 }
 
 impl<'i> core::borrow::Borrow<[Spanned<DeValue<'i>>]> for DeArray<'i> {
-    fn borrow(&self) -> &[Spanned<DeValue<'i>>] {
-        &self.items[..]
-    }
+    fn borrow(&self) -> &[Spanned<DeValue<'i>>] { unreachable!() 
+
+}
 }
 
 impl<'i> core::borrow::BorrowMut<[Spanned<DeValue<'i>>]> for DeArray<'i> {
-    fn borrow_mut(&mut self) -> &mut [Spanned<DeValue<'i>>] {
-        &mut self.items[..]
-    }
+    fn borrow_mut(&mut self) -> &mut [Spanned<DeValue<'i>>] { unreachable!() 
+
+}
 }
 
 impl<'i, I: core::slice::SliceIndex<[Spanned<DeValue<'i>>]>> core::ops::Index<I> for DeArray<'i> {
     type Output = I::Output;
 
     #[inline]
-    fn index(&self, index: I) -> &Self::Output {
-        self.items.index(index)
-    }
+    fn index(&self, index: I) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, 'i> IntoIterator for &'a DeArray<'i> {
@@ -95,9 +95,9 @@ impl<'a, 'i> IntoIterator for &'a DeArray<'i> {
 
     type IntoIter = core::slice::Iter<'a, Spanned<DeValue<'i>>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'i> IntoIterator for DeArray<'i> {
@@ -114,27 +114,27 @@ impl<'i> IntoIterator for DeArray<'i> {
 impl<'i> FromIterator<Spanned<DeValue<'i>>> for DeArray<'i> {
     #[inline]
     #[track_caller]
-    fn from_iter<I: IntoIterator<Item = Spanned<DeValue<'i>>>>(iter: I) -> Self {
-        Self {
-            items: iter.into_iter().collect(),
-            array_of_tables: false,
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = Spanned<DeValue<'i>>>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for DeArray<'static> {
     #[inline]
-    fn default() -> Self {
-        Self {
-            items: Default::default(),
-            array_of_tables: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for DeArray<'_> {
     #[inline]
-    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.items.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }

@@ -56,18 +56,18 @@ where
     /// Note that `RangeInclusive` does not specify the bounds of an exhausted iterator,
     /// so this is a way for us to figure out what we've got.  Thankfully, all of the
     /// integer types we care about can be trivially cloned.
-    fn bounds(&self) -> Option<(T, T)> {
-        let start = *self.range.start();
-        let end = *self.range.end();
-        if start <= end && self.range == (start..=end) {
-            // If the range is still nonempty, this is obviously true
-            // If the range is exhausted, either start > end or
-            // the range does not equal start..=end.
-            Some((start, end))
-        } else {
-            None
-        }
-    }
+    fn bounds(&self) -> Option<(T, T)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implemented for ranges of all primitive integer types and `char`.
@@ -78,9 +78,9 @@ where
     type Item = <Iter<T> as ParallelIterator>::Item;
     type Iter = Iter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        Iter { range: self }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 /// These traits help drive integer type inference. Without them, an unknown `{integer}` type only
@@ -127,35 +127,35 @@ impl<T: RangeInteger> ParallelIterator for Iter<T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<T>,
-    {
-        T::drive_unindexed(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn opt_len(&self) -> Option<usize> {
-        T::opt_len(self)
-    }
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: IndexedRangeInteger> IndexedParallelIterator for Iter<T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<T>,
-    {
-        T::drive(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn len(&self) -> usize {
-        T::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<T>,
-    {
-        T::with_producer(self, callback)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! convert {
@@ -267,13 +267,13 @@ impl ParallelIterator for Iter<char> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        convert_char!(self.drive(consumer))
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 // Range<u32> is broken on 16 bit platforms, may as well benefit from it
@@ -282,31 +282,31 @@ impl IndexedParallelIterator for Iter<char> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        convert_char!(self.drive(consumer))
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        if let Some((start, end)) = self.bounds() {
-            // Taken from <char as Step>::steps_between
-            let start = start as u32;
-            let end = end as u32;
-            let mut count = end - start;
-            if start < 0xD800 && 0xE000 <= end {
-                count -= 0x800
-            }
-            (count + 1) as usize // add one for inclusive
-        } else {
-            0
-        }
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        convert_char!(self.with_producer(callback))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[test]

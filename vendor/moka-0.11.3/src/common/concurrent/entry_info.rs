@@ -87,9 +87,9 @@ impl<K> EntryInfo<K> {
 
 #[cfg(feature = "unstable-debug-counters")]
 impl<K> Drop for EntryInfo<K> {
-    fn drop(&mut self) {
-        super::debug_counters::InternalGlobalDebugCounters::entry_info_dropped();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<K> AccessTime for EntryInfo<K> {

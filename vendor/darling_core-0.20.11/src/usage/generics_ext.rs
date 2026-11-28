@@ -14,11 +14,11 @@ pub trait GenericsExt {
 }
 
 impl GenericsExt for Generics {
-    fn declared_lifetimes(&self) -> LifetimeSet {
-        self.lifetimes().map(|lt| lt.lifetime.clone()).collect()
-    }
+    fn declared_lifetimes(&self) -> LifetimeSet { unreachable!() 
 
-    fn declared_type_params(&self) -> IdentSet {
-        self.type_params().map(|tp| tp.ident.clone()).collect()
-    }
+}
+
+    fn declared_type_params(&self) -> IdentSet { unreachable!() 
+
+}
 }

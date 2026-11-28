@@ -109,16 +109,16 @@ impl<L: ?Sized, R: ?Sized> TypeCmp<L, R> {
     where
         L: Sized + Any,
         R: Sized + Any,
-    {
-        #[allow(deprecated)]
-        if let Some(equal) = TypeEq::with_any() {
-            TypeCmp::Eq(equal)
-        } else if let Some(unequal) = TypeNe::with_any() {
-            TypeCmp::Ne(unequal)
-        } else {
-            unreachable!()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Swaps the type arguments of this `TypeCmp`
     /// 
@@ -555,36 +555,36 @@ include!{"./type_cmp/extra_type_cmp_methods.rs"}
 impl<L: ?Sized, R: ?Sized> Copy for TypeCmp<L, R> {}
 
 impl<L: ?Sized, R: ?Sized> Clone for TypeCmp<L, R> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Debug for TypeCmp<L, R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            TypeCmp::Eq(x) => Debug::fmt(x, f),
-            TypeCmp::Ne(x) => Debug::fmt(x, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialEq for TypeCmp<L, R> {
-    fn eq(&self, other: &Self) -> bool {
-        self.is_eq() == other.is_eq()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialOrd for TypeCmp<L, R> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.is_eq().partial_cmp(&other.is_eq())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Ord for TypeCmp<L, R> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.is_eq().cmp(&other.is_eq())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Eq for TypeCmp<L, R> {}
@@ -592,12 +592,12 @@ impl<L: ?Sized, R: ?Sized> Eq for TypeCmp<L, R> {}
 impl<L: ?Sized, R: ?Sized> Hash for TypeCmp<L, R> {
     fn hash<H>(&self, state: &mut H)
     where H: Hasher
-    {
-        match self {
-            TypeCmp::Eq(x) => Hash::hash(x, state),
-            TypeCmp::Ne(x) => Hash::hash(x, state),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 

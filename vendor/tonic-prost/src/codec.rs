@@ -12,15 +12,15 @@ pub struct ProstCodec<T, U> {
 impl<T, U> ProstCodec<T, U> {
     /// Configure a ProstCodec with encoder/decoder buffer settings. This is used to control
     /// how memory is allocated and grows per RPC.
-    pub fn new() -> Self {
-        Self { _pd: PhantomData }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, U> Default for ProstCodec<T, U> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, U> ProstCodec<T, U>
@@ -30,21 +30,21 @@ where
 {
     /// A tool for building custom codecs based on prost encoding and decoding.
     /// See the codec_buffers example for one possible way to use this.
-    pub fn raw_encoder(buffer_settings: BufferSettings) -> <Self as Codec>::Encoder {
-        ProstEncoder {
-            _pd: PhantomData,
-            buffer_settings,
-        }
-    }
+    pub fn raw_encoder(buffer_settings: BufferSettings) -> <Self as Codec>::Encoder { unreachable!() 
+
+
+
+
+}
 
     /// A tool for building custom codecs based on prost encoding and decoding.
     /// See the codec_buffers example for one possible way to use this.
-    pub fn raw_decoder(buffer_settings: BufferSettings) -> <Self as Codec>::Decoder {
-        ProstDecoder {
-            _pd: PhantomData,
-            buffer_settings,
-        }
-    }
+    pub fn raw_decoder(buffer_settings: BufferSettings) -> <Self as Codec>::Decoder { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, U> Codec for ProstCodec<T, U>
@@ -58,19 +58,19 @@ where
     type Encoder = ProstEncoder<T>;
     type Decoder = ProstDecoder<U>;
 
-    fn encoder(&mut self) -> Self::Encoder {
-        ProstEncoder {
-            _pd: PhantomData,
-            buffer_settings: BufferSettings::default(),
-        }
-    }
+    fn encoder(&mut self) -> Self::Encoder { unreachable!() 
 
-    fn decoder(&mut self) -> Self::Decoder {
-        ProstDecoder {
-            _pd: PhantomData,
-            buffer_settings: BufferSettings::default(),
-        }
-    }
+
+
+
+}
+
+    fn decoder(&mut self) -> Self::Decoder { unreachable!() 
+
+
+
+
+}
 }
 
 /// A [`Encoder`] that knows how to encode `T`.
@@ -82,28 +82,28 @@ pub struct ProstEncoder<T> {
 
 impl<T> ProstEncoder<T> {
     /// Get a new encoder with explicit buffer settings
-    pub fn new(buffer_settings: BufferSettings) -> Self {
-        Self {
-            _pd: PhantomData,
-            buffer_settings,
-        }
-    }
+    pub fn new(buffer_settings: BufferSettings) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Message> Encoder for ProstEncoder<T> {
     type Item = T;
     type Error = Status;
 
-    fn encode(&mut self, item: Self::Item, buf: &mut EncodeBuf<'_>) -> Result<(), Self::Error> {
-        item.encode(buf)
-            .expect("Message only errors if not enough space");
+    fn encode(&mut self, item: Self::Item, buf: &mut EncodeBuf<'_>) -> Result<(), Self::Error> { unreachable!() 
 
-        Ok(())
-    }
 
-    fn buffer_settings(&self) -> BufferSettings {
-        self.buffer_settings
-    }
+
+
+}
+
+    fn buffer_settings(&self) -> BufferSettings { unreachable!() 
+
+}
 }
 
 /// A [`Decoder`] that knows how to decode `U`.
@@ -115,35 +115,35 @@ pub struct ProstDecoder<U> {
 
 impl<U> ProstDecoder<U> {
     /// Get a new decoder with explicit buffer settings
-    pub fn new(buffer_settings: BufferSettings) -> Self {
-        Self {
-            _pd: PhantomData,
-            buffer_settings,
-        }
-    }
+    pub fn new(buffer_settings: BufferSettings) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<U: Message + Default> Decoder for ProstDecoder<U> {
     type Item = U;
     type Error = Status;
 
-    fn decode(&mut self, buf: &mut DecodeBuf<'_>) -> Result<Option<Self::Item>, Self::Error> {
-        let item = Message::decode(buf)
-            .map(Option::Some)
-            .map_err(from_decode_error)?;
+    fn decode(&mut self, buf: &mut DecodeBuf<'_>) -> Result<Option<Self::Item>, Self::Error> { unreachable!() 
 
-        Ok(item)
-    }
 
-    fn buffer_settings(&self) -> BufferSettings {
-        self.buffer_settings
-    }
+
+
+
 }
 
-fn from_decode_error(error: prost::DecodeError) -> Status {
-    // Map Protobuf parse errors to an INTERNAL status code, as per
-    // https://github.com/grpc/grpc/blob/master/doc/statuscodes.md
-    Status::internal(error.to_string())
+    fn buffer_settings(&self) -> BufferSettings { unreachable!() 
+
+}
+}
+
+fn from_decode_error(error: prost::DecodeError) -> Status { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

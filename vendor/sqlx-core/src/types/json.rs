@@ -87,47 +87,47 @@ use crate::types::Type;
 pub struct Json<T: ?Sized>(pub T);
 
 impl<T> From<T> for Json<T> {
-    fn from(value: T) -> Self {
-        Self(value)
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Deref for Json<T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for Json<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<T> for Json<T> {
-    fn as_ref(&self) -> &T {
-        &self.0
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> AsMut<T> for Json<T> {
-    fn as_mut(&mut self) -> &mut T {
-        &mut self.0
-    }
+    fn as_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // UNSTABLE: for driver use only!
 #[doc(hidden)]
 impl<T: Serialize> Json<T> {
-    pub fn encode_to_string(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string(self)
-    }
+    pub fn encode_to_string(&self) -> Result<String, serde_json::Error> { unreachable!() 
 
-    pub fn encode_to(&self, buf: &mut Vec<u8>) -> Result<(), serde_json::Error> {
-        serde_json::to_writer(buf, self)
-    }
+}
+
+    pub fn encode_to(&self, buf: &mut Vec<u8>) -> Result<(), serde_json::Error> { unreachable!() 
+
+}
 }
 
 // UNSTABLE: for driver use only!
@@ -136,13 +136,13 @@ impl<'a, T: 'a> Json<T>
 where
     T: Deserialize<'a>,
 {
-    pub fn decode_from_string(s: &'a str) -> Result<Self, BoxDynError> {
-        serde_json::from_str(s).map_err(Into::into)
-    }
+    pub fn decode_from_string(s: &'a str) -> Result<Self, BoxDynError> { unreachable!() 
 
-    pub fn decode_from_bytes(bytes: &'a [u8]) -> Result<Self, BoxDynError> {
-        serde_json::from_slice(bytes).map_err(Into::into)
-    }
+}
+
+    pub fn decode_from_bytes(bytes: &'a [u8]) -> Result<Self, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl<DB> Type<DB> for JsonValue
@@ -167,9 +167,9 @@ where
     fn encode_by_ref(
         &self,
         buf: &mut <DB as Database>::ArgumentBuffer<'q>,
-    ) -> Result<IsNull, BoxDynError> {
-        <Json<&Self> as Encode<'q, DB>>::encode(Json(self), buf)
-    }
+    ) -> Result<IsNull, BoxDynError> { unreachable!() 
+
+}
 }
 
 impl<'r, DB> Decode<'r, DB> for JsonValue
@@ -187,13 +187,13 @@ where
     for<'a> Json<&'a Self>: Type<DB>,
     DB: Database,
 {
-    fn type_info() -> DB::TypeInfo {
-        <Json<&Self> as Type<DB>>::type_info()
-    }
+    fn type_info() -> DB::TypeInfo { unreachable!() 
 
-    fn compatible(ty: &DB::TypeInfo) -> bool {
-        <Json<&Self> as Type<DB>>::compatible(ty)
-    }
+}
+
+    fn compatible(ty: &DB::TypeInfo) -> bool { unreachable!() 
+
+}
 }
 
 // We don't have to implement Encode for JsonRawValue because that's covered by the default
@@ -203,7 +203,7 @@ where
     Json<Self>: Decode<'r, DB>,
     DB: Database,
 {
-    fn decode(value: <DB as Database>::ValueRef<'r>) -> Result<Self, BoxDynError> {
-        <Json<Self> as Decode<DB>>::decode(value).map(|item| item.0)
-    }
+    fn decode(value: <DB as Database>::ValueRef<'r>) -> Result<Self, BoxDynError> { unreachable!() 
+
+}
 }

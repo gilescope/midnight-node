@@ -108,18 +108,18 @@ const Q_REAL_MAX: u8 = 127;
 /// assert_eq!(7, f1(19, 1, N));
 /// ```
 #[inline]
-pub fn f1(byte: u8, p: u8, n: u8) -> u8 {
-    if n == 0 {
-        byte
-    } else if p == 0 {
-        byte % n
-    } else {
-        // `p` always uses the below constant-time operation. If needed, we
-        // could add some other operation here with `p > P_FAST_MAX` to solve
-        // difficult cases if the need arises.
-        let result = byte ^ p ^ byte.wrapping_shr(p as u32);
-        result % n
-    }
+pub fn f1(byte: u8, p: u8, n: u8) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculates the function `f2` for the PHF. For the exact formula, please read the code.
@@ -156,18 +156,18 @@ pub fn f1(byte: u8, p: u8, n: u8) -> u8 {
 /// assert_eq!(8, f2(19, 1, N));
 /// ```
 #[inline]
-pub fn f2(byte: u8, q: u8, n: u8) -> u8 {
-    if n == 0 {
-        return byte;
-    }
-    let mut result = byte ^ q;
-    // In almost all cases, the PHF works with the above constant-time operation.
-    // However, to crack a few difficult cases, we fall back to the linear-time
-    // operation shown below.
-    for _ in Q_FAST_MAX..q {
-        result = result ^ (result << 1) ^ (result >> 1);
-    }
-    result % n
+pub fn f2(byte: u8, q: u8, n: u8) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A constant-time map from bytes to unique indices.
@@ -182,9 +182,9 @@ pub struct PerfectByteHashMap<Store: ?Sized>(Store);
 impl<Store> PerfectByteHashMap<Store> {
     /// Creates an instance from a pre-existing store. See [`Self::as_bytes`].
     #[inline]
-    pub fn from_store(store: Store) -> Self {
-        Self(store)
-    }
+    pub fn from_store(store: Store) -> Self { unreachable!() 
+
+}
 }
 
 impl<Store> PerfectByteHashMap<Store>
@@ -192,36 +192,36 @@ where
     Store: AsRef<[u8]> + ?Sized,
 {
     /// Gets the usize for the given byte, or `None` if it is not in the map.
-    pub fn get(&self, key: u8) -> Option<usize> {
-        let (p, buffer) = self.0.as_ref().split_first()?;
-        // Note: there are N buckets followed by N keys
-        let n_usize = buffer.len() / 2;
-        if n_usize == 0 {
-            return None;
-        }
-        let n = n_usize as u8;
-        let (qq, eks) = buffer.debug_split_at(n_usize);
-        debug_assert_eq!(qq.len(), eks.len());
-        let l1 = f1(key, *p, n) as usize;
-        let q = debug_unwrap!(qq.get(l1), return None);
-        let l2 = f2(key, *q, n) as usize;
-        let ek = debug_unwrap!(eks.get(l2), return None);
-        if *ek == key {
-            Some(l2)
-        } else {
-            None
-        }
-    }
+    pub fn get(&self, key: u8) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// This is called `num_items` because `len` is ambiguous: it could refer
     /// to the number of items or the number of bytes.
-    pub fn num_items(&self) -> usize {
-        self.0.as_ref().len() / 2
-    }
+    pub fn num_items(&self) -> usize { unreachable!() 
+
+}
     /// Get an iterator over the keys in the order in which they are stored in the map.
-    pub fn keys(&self) -> &[u8] {
-        let n = self.num_items();
-        self.0.as_ref().debug_split_at(1 + n).1
-    }
+    pub fn keys(&self) -> &[u8] { unreachable!() 
+
+
+}
     /// Diagnostic function that returns `p` and the maximum value of `q`
     #[cfg(test)]
     pub fn p_qmax(&self) -> Option<(u8, u8)> {
@@ -235,9 +235,9 @@ where
     }
     /// Returns the map as bytes. The map can be recovered with [`Self::from_store`]
     /// or [`Self::from_bytes`].
-    pub fn as_bytes(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[cfg(all(feature = "alloc", test))]
     pub(crate) fn check(&self) -> Result<(), (&'static str, u8)> {
@@ -264,10 +264,10 @@ impl PerfectByteHashMap<[u8]> {
     /// Creates an instance from pre-existing bytes. See [`Self::as_bytes`].
     #[inline]
     #[allow(unsafe_code)] // transparent newtype casts are documented
-    pub fn from_bytes(bytes: &[u8]) -> &Self {
-        // Safety: Self is repr(transparent) over [u8]
-        unsafe { &*(bytes as *const [u8] as *const Self) }
-    }
+    pub fn from_bytes(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+}
 }
 
 impl<Store> PerfectByteHashMap<Store>
@@ -276,9 +276,9 @@ where
 {
     /// Converts from `PerfectByteHashMap<AsRef<[u8]>>` to `&PerfectByteHashMap<[u8]>`
     #[inline]
-    pub fn as_borrowed(&self) -> &PerfectByteHashMap<[u8]> {
-        PerfectByteHashMap::from_bytes(self.0.as_ref())
-    }
+    pub fn as_borrowed(&self) -> &PerfectByteHashMap<[u8]> { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "alloc"))]

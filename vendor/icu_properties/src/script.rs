@@ -55,14 +55,14 @@ impl AsULE for ScriptWithExt {
     type ULE = <u16 as AsULE>::ULE;
 
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        Script(self.0).to_unaligned()
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
 
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        ScriptWithExt(Script::from_unaligned(unaligned).0)
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 #[doc(hidden)] // `ScriptWithExt` not intended as public-facing but for `ScriptWithExtensionsProperty` constructor
@@ -87,9 +87,9 @@ impl ScriptWithExt {
     /// assert!(!ScriptWithExt(0xFF).is_common());
     /// assert!(!ScriptWithExt(0x0).is_common());
     /// ```
-    pub fn is_common(&self) -> bool {
-        self.0 >> SCRIPT_VAL_LENGTH == 1
-    }
+    pub fn is_common(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the [`ScriptWithExt`] value has `Script_Extensions` and
     /// also indicates a Script value of [`Script::Inherited`].
@@ -111,9 +111,9 @@ impl ScriptWithExt {
     /// assert!(!ScriptWithExt(0xFF).is_inherited());
     /// assert!(!ScriptWithExt(0x0).is_inherited());
     /// ```
-    pub fn is_inherited(&self) -> bool {
-        self.0 >> SCRIPT_VAL_LENGTH == 2
-    }
+    pub fn is_inherited(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the [`ScriptWithExt`] value has `Script_Extensions` and
     /// also indicates that the Script value is neither [`Script::Common`] nor
@@ -136,9 +136,9 @@ impl ScriptWithExt {
     /// assert!(!ScriptWithExt(0xFF).is_other());
     /// assert!(!ScriptWithExt(0x0).is_other());
     /// ```
-    pub fn is_other(&self) -> bool {
-        self.0 >> SCRIPT_VAL_LENGTH == 3
-    }
+    pub fn is_other(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns whether the [`ScriptWithExt`] value has `Script_Extensions`.
     ///
@@ -159,22 +159,22 @@ impl ScriptWithExt {
     /// assert!(!ScriptWithExt(0xFF).has_extensions());
     /// assert!(!ScriptWithExt(0x0).has_extensions());
     /// ```
-    pub fn has_extensions(&self) -> bool {
-        let high_order_bits = self.0 >> SCRIPT_VAL_LENGTH;
-        high_order_bits > 0
-    }
+    pub fn has_extensions(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl From<ScriptWithExt> for u32 {
-    fn from(swe: ScriptWithExt) -> Self {
-        swe.0 as u32
-    }
+    fn from(swe: ScriptWithExt) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ScriptWithExt> for Script {
-    fn from(swe: ScriptWithExt) -> Self {
-        Script(swe.0)
-    }
+    fn from(swe: ScriptWithExt) -> Self { unreachable!() 
+
+}
 }
 
 /// A struct that wraps a [`Script`] array, such as in the return value for
@@ -198,9 +198,9 @@ impl<'a> ScriptExtensionsSet<'a> {
     ///     .get_script_extensions_val('\u{11303}') // GRANTHA SIGN VISARGA
     ///     .contains(&Script::Grantha));
     /// ```
-    pub fn contains(&self, x: &Script) -> bool {
-        ZeroSlice::binary_search(self.values, x).is_ok()
-    }
+    pub fn contains(&self, x: &Script) -> bool { unreachable!() 
+
+}
 
     /// Gets an iterator over the elements.
     ///
@@ -224,14 +224,14 @@ impl<'a> ScriptExtensionsSet<'a> {
 
     /// For accessing this set as an array instead of an iterator
     #[doc(hidden)] // used by FFI code
-    pub fn array_len(&self) -> usize {
-        self.values.len()
-    }
+    pub fn array_len(&self) -> usize { unreachable!() 
+
+}
     /// For accessing this set as an array instead of an iterator
     #[doc(hidden)] // used by FFI code
-    pub fn array_get(&self, index: usize) -> Option<Script> {
-        self.values.get(index)
-    }
+    pub fn array_get(&self, index: usize) -> Option<Script> { unreachable!() 
+
+}
 }
 
 /// A struct that represents the data for the Script and `Script_Extensions` properties.
@@ -314,9 +314,9 @@ impl ScriptWithExtensions {
     /// [📚 Help choosing a constructor](icu_provider::constructors)
     #[cfg(feature = "compiled_data")]
     #[expect(clippy::new_ret_no_self)]
-    pub fn new() -> ScriptWithExtensionsBorrowed<'static> {
-        ScriptWithExtensionsBorrowed::new()
-    }
+    pub fn new() -> ScriptWithExtensionsBorrowed<'static> { unreachable!() 
+
+}
 
     icu_provider::gen_buffer_data_constructors!(
         () -> result: Result<ScriptWithExtensions, DataError>,
@@ -331,29 +331,29 @@ impl ScriptWithExtensions {
     #[doc = icu_provider::gen_buffer_unstable_docs!(UNSTABLE, Self::new)]
     pub fn try_new_unstable(
         provider: &(impl DataProvider<PropertyScriptWithExtensionsV1> + ?Sized),
-    ) -> Result<Self, DataError> {
-        Ok(ScriptWithExtensions::from_data(
-            provider.load(Default::default())?.payload,
-        ))
-    }
+    ) -> Result<Self, DataError> { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This avoids a potential small underlying cost per API call (ex: `contains()`) by consolidating it
     /// up front.
     #[inline]
-    pub fn as_borrowed(&self) -> ScriptWithExtensionsBorrowed<'_> {
-        ScriptWithExtensionsBorrowed {
-            data: self.data.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> ScriptWithExtensionsBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Construct a new one from loaded data
     ///
     /// Typically it is preferable to use getters like [`load_script_with_extensions_unstable()`] instead
-    pub(crate) fn from_data(data: DataPayload<PropertyScriptWithExtensionsV1>) -> Self {
-        Self { data }
-    }
+    pub(crate) fn from_data(data: DataPayload<PropertyScriptWithExtensionsV1>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> ScriptWithExtensionsBorrowed<'a> {
@@ -391,31 +391,31 @@ impl<'a> ScriptWithExtensionsBorrowed<'a> {
     /// assert_ne!(swe.get_script_val('ﷲ'), Script::Syriac);
     /// assert_ne!(swe.get_script_val('ﷲ'), Script::Thaana);
     /// ```
-    pub fn get_script_val(self, ch: char) -> Script {
-        self.get_script_val32(ch as u32)
-    }
+    pub fn get_script_val(self, ch: char) -> Script { unreachable!() 
+
+}
 
     /// See [`Self::get_script_val`].
-    pub fn get_script_val32(self, code_point: u32) -> Script {
-        let sc_with_ext = self.data.trie.get32(code_point);
+    pub fn get_script_val32(self, code_point: u32) -> Script { unreachable!() 
 
-        if sc_with_ext.is_other() {
-            let ext_idx = sc_with_ext.0 & SCRIPT_X_SCRIPT_VAL;
-            let scx_val = self.data.extensions.get(ext_idx as usize);
-            let scx_first_sc = scx_val.and_then(|scx| scx.get(0));
 
-            let default_sc_val = Script::Unknown;
 
-            scx_first_sc.unwrap_or(default_sc_val)
-        } else if sc_with_ext.is_common() {
-            Script::Common
-        } else if sc_with_ext.is_inherited() {
-            Script::Inherited
-        } else {
-            let script_val = sc_with_ext.0;
-            Script(script_val)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     // Returns the Script_Extensions value for a code_point when the trie value
     // is already known.
     // This private helper method exists to prevent code duplication in callers like
@@ -423,30 +423,30 @@ impl<'a> ScriptWithExtensionsBorrowed<'a> {
     fn get_scx_val_using_trie_val(
         self,
         sc_with_ext_ule: &'a <ScriptWithExt as AsULE>::ULE,
-    ) -> &'a ZeroSlice<Script> {
-        let sc_with_ext = ScriptWithExt::from_unaligned(*sc_with_ext_ule);
-        if sc_with_ext.is_other() {
-            let ext_idx = sc_with_ext.0 & SCRIPT_X_SCRIPT_VAL;
-            let ext_subarray = self.data.extensions.get(ext_idx as usize);
-            // In the OTHER case, where the 2 higher-order bits of the
-            // `ScriptWithExt` value in the trie doesn't indicate the Script value,
-            // the Script value is copied/inserted into the first position of the
-            // `extensions` array. So we must remove it to return the actual scx array val.
-            let scx_slice = ext_subarray
-                .and_then(|zslice| zslice.as_ule_slice().get(1..))
-                .unwrap_or_default();
-            ZeroSlice::from_ule_slice(scx_slice)
-        } else if sc_with_ext.is_common() || sc_with_ext.is_inherited() {
-            let ext_idx = sc_with_ext.0 & SCRIPT_X_SCRIPT_VAL;
-            let scx_val = self.data.extensions.get(ext_idx as usize);
-            scx_val.unwrap_or_default()
-        } else {
-            // Note: `Script` and `ScriptWithExt` are both represented as the same
-            // u16 value when the `ScriptWithExt` has no higher-order bits set.
-            let script_ule_slice = core::slice::from_ref(sc_with_ext_ule);
-            ZeroSlice::from_ule_slice(script_ule_slice)
-        }
-    }
+    ) -> &'a ZeroSlice<Script> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Return the `Script_Extensions` property value for this code point.
     ///
     /// If `code_point` has `Script_Extensions`, then return the Script codes in
@@ -491,21 +491,21 @@ impl<'a> ScriptWithExtensionsBorrowed<'a> {
     ///     [Script::Tamil, Script::Grantha]
     /// );
     /// ```
-    pub fn get_script_extensions_val(self, ch: char) -> ScriptExtensionsSet<'a> {
-        self.get_script_extensions_val32(ch as u32)
-    }
+    pub fn get_script_extensions_val(self, ch: char) -> ScriptExtensionsSet<'a> { unreachable!() 
+
+}
 
     /// See [`Self::get_script_extensions_val`].
-    pub fn get_script_extensions_val32(self, code_point: u32) -> ScriptExtensionsSet<'a> {
-        let sc_with_ext_ule = self.data.trie.get32_ule(code_point);
+    pub fn get_script_extensions_val32(self, code_point: u32) -> ScriptExtensionsSet<'a> { unreachable!() 
 
-        ScriptExtensionsSet {
-            values: match sc_with_ext_ule {
-                Some(ule_ref) => self.get_scx_val_using_trie_val(ule_ref),
-                None => ZeroSlice::from_ule_slice(&[]),
-            },
-        }
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns whether `script` is contained in the `Script_Extensions`
     /// property value if the `code_point` has `Script_Extensions`, otherwise
@@ -541,28 +541,28 @@ impl<'a> ScriptWithExtensionsBorrowed<'a> {
     /// assert!(!swe.has_script('ﷲ', Script::Syriac));
     /// assert!(swe.has_script('ﷲ', Script::Thaana));
     /// ```
-    pub fn has_script(self, ch: char, script: Script) -> bool {
-        self.has_script32(ch as u32, script)
-    }
+    pub fn has_script(self, ch: char, script: Script) -> bool { unreachable!() 
+
+}
 
     /// See [`Self::has_script`].
-    pub fn has_script32(self, code_point: u32, script: Script) -> bool {
-        let sc_with_ext_ule = if let Some(scwe_ule) = self.data.trie.get32_ule(code_point) {
-            scwe_ule
-        } else {
-            return false;
-        };
-        let sc_with_ext = <ScriptWithExt as AsULE>::from_unaligned(*sc_with_ext_ule);
+    pub fn has_script32(self, code_point: u32, script: Script) -> bool { unreachable!() 
 
-        if !sc_with_ext.has_extensions() {
-            let script_val = sc_with_ext.0;
-            script == Script(script_val)
-        } else {
-            let scx_val = self.get_scx_val_using_trie_val(sc_with_ext_ule);
-            let script_find = scx_val.iter().find(|&sc| sc == script);
-            script_find.is_some()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns all of the matching `CodePointMapRange`s for the given [`Script`]
     /// in which `has_script` will return true for all of the contained code points.
@@ -655,16 +655,16 @@ impl<'a> ScriptWithExtensionsBorrowed<'a> {
     /// assert!(!syriac.contains('\u{1DFB}')); // COMBINING DELETION MARK
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn get_script_extensions_set(self, script: Script) -> CodePointInversionList<'a> {
-        CodePointInversionList::from_iter(self.get_script_extensions_ranges(script))
-    }
+    pub fn get_script_extensions_set(self, script: Script) -> CodePointInversionList<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "compiled_data")]
 impl Default for ScriptWithExtensionsBorrowed<'static> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ScriptWithExtensionsBorrowed<'static> {
@@ -674,11 +674,11 @@ impl ScriptWithExtensionsBorrowed<'static> {
     ///
     /// [📚 Help choosing a constructor](icu_provider::constructors)
     #[cfg(feature = "compiled_data")]
-    pub fn new() -> Self {
-        Self {
-            data: Baked::SINGLETON_PROPERTY_SCRIPT_WITH_EXTENSIONS_V1,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Cheaply converts a [`ScriptWithExtensionsBorrowed<'static>`] into a [`ScriptWithExtensions`].
     ///

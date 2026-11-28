@@ -42,60 +42,60 @@ impl CustomFormat {
     /// Constructs a [`CustomFormatBuilder`].
     ///
     /// [`CustomFormatBuilder`]: struct.CustomFormatBuilder.html
-    pub fn builder() -> CustomFormatBuilder {
-        CustomFormatBuilder::new()
-    }
+    pub fn builder() -> CustomFormatBuilder { unreachable!() 
+
+}
 
     /// Turns `self` into a [`CustomFormatBuilder`].
     ///
     /// [`CustomFormatBuilder`]: struct.CustomFormatBuilder.html
-    pub fn into_builder(self) -> CustomFormatBuilder {
-        self.into()
-    }
+    pub fn into_builder(self) -> CustomFormatBuilder { unreachable!() 
+
+}
 
     /// Returns this format's representation of decimal points.
-    pub fn decimal(&self) -> &str {
-        &self.dec
-    }
+    pub fn decimal(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns this format's [`Grouping`], which governs how digits are separated (see [`Grouping`]).
     ///
     /// [`Grouping`]: enum.Grouping.html
-    pub fn grouping(&self) -> Grouping {
-        self.grp
-    }
+    pub fn grouping(&self) -> Grouping { unreachable!() 
+
+}
 
     /// Returns this format's representation of infinity.
-    pub fn infinity(&self) -> &str {
-        &self.inf
-    }
+    pub fn infinity(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns this format's representation of minus signs.
-    pub fn minus_sign(&self) -> &str {
-        &self.min
-    }
+    pub fn minus_sign(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns this format's representation of NaN.
-    pub fn nan(&self) -> &str {
-        &self.nan
-    }
+    pub fn nan(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns this format's representation of plus signs.
-    pub fn plus_sign(&self) -> &str {
-        &self.plus
-    }
+    pub fn plus_sign(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns this format's representation of separators.
-    pub fn separator(&self) -> &str {
-        &self.sep
-    }
+    pub fn separator(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Default for CustomFormat {
     /// Returns a `CustomFormat` with settings equal to `Locale::en`.
-    fn default() -> Self {
-        Locale::en.into()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Format for CustomFormat {
@@ -136,17 +136,17 @@ impl Format for CustomFormat {
 }
 
 impl From<Locale> for CustomFormat {
-    fn from(locale: Locale) -> Self {
-        Self {
-            dec: DecString::new(locale.decimal()).unwrap(),
-            grp: locale.grouping(),
-            inf: InfString::new(locale.infinity()).unwrap(),
-            min: MinString::new(locale.minus_sign()).unwrap(),
-            nan: NanString::new(locale.nan()).unwrap(),
-            plus: PlusString::new(locale.plus_sign()).unwrap(),
-            sep: SepString::new(locale.separator()).unwrap(),
-        }
-    }
+    fn from(locale: Locale) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "with-system-locale", any(unix, windows)))]

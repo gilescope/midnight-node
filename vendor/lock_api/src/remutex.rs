@@ -136,16 +136,16 @@ impl<R: RawMutex, G: GetThreadId> RawReentrantMutex<R, G> {
 
     /// Checks whether the mutex is currently locked.
     #[inline]
-    pub fn is_locked(&self) -> bool {
-        self.mutex.is_locked()
-    }
+    pub fn is_locked(&self) -> bool { unreachable!() 
+
+}
 
     /// Checks whether the mutex is currently held by the current thread.
     #[inline]
-    pub fn is_owned_by_current_thread(&self) -> bool {
-        let id = self.get_thread_id.nonzero_thread_id().get();
-        self.owner.load(Ordering::Relaxed) == id
-    }
+    pub fn is_owned_by_current_thread(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<R: RawMutexFair, G: GetThreadId> RawReentrantMutex<R, G> {
@@ -157,14 +157,14 @@ impl<R: RawMutexFair, G: GetThreadId> RawReentrantMutex<R, G> {
     ///
     /// This method may only be called if the mutex is held by the current thread.
     #[inline]
-    pub unsafe fn unlock_fair(&self) {
-        let lock_count = self.lock_count.get() - 1;
-        self.lock_count.set(lock_count);
-        if lock_count == 0 {
-            self.owner.store(0, Ordering::Relaxed);
-            self.mutex.unlock_fair();
-        }
-    }
+    pub unsafe fn unlock_fair(&self) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the mutex to a waiting thread if there is one.
     ///
@@ -176,30 +176,30 @@ impl<R: RawMutexFair, G: GetThreadId> RawReentrantMutex<R, G> {
     ///
     /// This method may only be called if the mutex is held by the current thread.
     #[inline]
-    pub unsafe fn bump(&self) {
-        if self.lock_count.get() == 1 {
-            let id = self.owner.load(Ordering::Relaxed);
-            self.owner.store(0, Ordering::Relaxed);
-            self.lock_count.set(0);
-            self.mutex.bump();
-            self.owner.store(id, Ordering::Relaxed);
-            self.lock_count.set(1);
-        }
-    }
+    pub unsafe fn bump(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: RawMutexTimed, G: GetThreadId> RawReentrantMutex<R, G> {
     /// Attempts to acquire this lock until a timeout is reached.
     #[inline]
-    pub fn try_lock_until(&self, timeout: R::Instant) -> bool {
-        self.lock_internal(|| self.mutex.try_lock_until(timeout))
-    }
+    pub fn try_lock_until(&self, timeout: R::Instant) -> bool { unreachable!() 
+
+}
 
     /// Attempts to acquire this lock until a timeout is reached.
     #[inline]
-    pub fn try_lock_for(&self, timeout: R::Duration) -> bool {
-        self.lock_internal(|| self.mutex.try_lock_for(timeout))
-    }
+    pub fn try_lock_for(&self, timeout: R::Duration) -> bool { unreachable!() 
+
+}
 }
 
 /// A mutex which can be recursively locked by a single thread.
@@ -244,9 +244,9 @@ impl<R: RawMutex, G: GetThreadId, T> ReentrantMutex<R, G, T> {
 
     /// Consumes this mutex, returning the underlying data.
     #[inline]
-    pub fn into_inner(self) -> T {
-        self.data.into_inner()
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<R, G, T> ReentrantMutex<R, G, T> {
@@ -336,23 +336,23 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// Since this call borrows the `ReentrantMutex` mutably, no actual locking needs to
     /// take place---the mutable borrow statically guarantees no locks exist.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.data.get() }
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Checks whether the mutex is currently locked.
     #[inline]
     #[track_caller]
-    pub fn is_locked(&self) -> bool {
-        self.raw.is_locked()
-    }
+    pub fn is_locked(&self) -> bool { unreachable!() 
+
+}
 
     /// Checks whether the mutex is currently held by the current thread.
     #[inline]
     #[track_caller]
-    pub fn is_owned_by_current_thread(&self) -> bool {
-        self.raw.is_owned_by_current_thread()
-    }
+    pub fn is_owned_by_current_thread(&self) -> bool { unreachable!() 
+
+}
 
     /// Forcibly unlocks the mutex.
     ///
@@ -367,9 +367,9 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// Behavior is undefined if a mutex is unlocked when not locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock(&self) {
-        self.raw.unlock();
-    }
+    pub unsafe fn force_unlock(&self) { unreachable!() 
+
+}
 
     /// Returns the underlying raw mutex object.
     ///
@@ -381,9 +381,9 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// This method is unsafe because it allows unlocking a mutex while
     /// still holding a reference to a `ReentrantMutexGuard`.
     #[inline]
-    pub unsafe fn raw(&self) -> &R {
-        &self.raw.mutex
-    }
+    pub unsafe fn raw(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns a raw pointer to the underlying data.
     ///
@@ -398,9 +398,9 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// `ReentrantMutexGuard` but that guard has been discarded using
     /// `mem::forget`.
     #[inline]
-    pub fn data_ptr(&self) -> *mut T {
-        self.data.get()
-    }
+    pub fn data_ptr(&self) -> *mut T { unreachable!() 
+
+}
 
     /// Creates a new `ArcReentrantMutexGuard` without checking if the lock is held.
     ///
@@ -412,12 +412,12 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// the guard was forgotten with `mem::forget`.
     #[cfg(feature = "arc_lock")]
     #[inline]
-    pub unsafe fn make_arc_guard_unchecked(self: &Arc<Self>) -> ArcReentrantMutexGuard<R, G, T> {
-        ArcReentrantMutexGuard {
-            remutex: self.clone(),
-            marker: PhantomData,
-        }
-    }
+    pub unsafe fn make_arc_guard_unchecked(self: &Arc<Self>) -> ArcReentrantMutexGuard<R, G, T> { unreachable!() 
+
+
+
+
+}
 
     /// Acquires a reentrant mutex through an `Arc`.
     ///
@@ -426,11 +426,11 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn lock_arc(self: &Arc<Self>) -> ArcReentrantMutexGuard<R, G, T> {
-        self.raw.lock();
-        // SAFETY: locking guarantee is upheld
-        unsafe { self.make_arc_guard_unchecked() }
-    }
+    pub fn lock_arc(self: &Arc<Self>) -> ArcReentrantMutexGuard<R, G, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to acquire a reentrant mutex through an `Arc`.
     ///
@@ -439,14 +439,14 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_lock_arc(self: &Arc<Self>) -> Option<ArcReentrantMutexGuard<R, G, T>> {
-        if self.raw.try_lock() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_arc(self: &Arc<Self>) -> Option<ArcReentrantMutexGuard<R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawMutexFair, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
@@ -463,9 +463,9 @@ impl<R: RawMutexFair, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// Behavior is undefined if a mutex is unlocked when not locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_fair(&self) {
-        self.raw.unlock_fair();
-    }
+    pub unsafe fn force_unlock_fair(&self) { unreachable!() 
+
+}
 }
 
 impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
@@ -476,14 +476,14 @@ impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// be unlocked when the guard is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_lock_for(&self, timeout: R::Duration) -> Option<ReentrantMutexGuard<'_, R, G, T>> {
-        if self.raw.try_lock_for(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_for(&self, timeout: R::Duration) -> Option<ReentrantMutexGuard<'_, R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this lock until a timeout is reached.
     ///
@@ -492,14 +492,14 @@ impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     /// be unlocked when the guard is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_lock_until(&self, timeout: R::Instant) -> Option<ReentrantMutexGuard<'_, R, G, T>> {
-        if self.raw.try_lock_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_until(&self, timeout: R::Instant) -> Option<ReentrantMutexGuard<'_, R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this lock until a timeout is reached, through an `Arc`.
     ///
@@ -511,14 +511,14 @@ impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     pub fn try_lock_arc_for(
         self: &Arc<Self>,
         timeout: R::Duration,
-    ) -> Option<ArcReentrantMutexGuard<R, G, T>> {
-        if self.raw.try_lock_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcReentrantMutexGuard<R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this lock until a timeout is reached, through an `Arc`.
     ///
@@ -530,28 +530,28 @@ impl<R: RawMutexTimed, G: GetThreadId, T: ?Sized> ReentrantMutex<R, G, T> {
     pub fn try_lock_arc_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcReentrantMutexGuard<R, G, T>> {
-        if self.raw.try_lock_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcReentrantMutexGuard<R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawMutex, G: GetThreadId, T: ?Sized + Default> Default for ReentrantMutex<R, G, T> {
     #[inline]
-    fn default() -> ReentrantMutex<R, G, T> {
-        ReentrantMutex::new(Default::default())
-    }
+    fn default() -> ReentrantMutex<R, G, T> { unreachable!() 
+
+}
 }
 
 impl<R: RawMutex, G: GetThreadId, T> From<T> for ReentrantMutex<R, G, T> {
     #[inline]
-    fn from(t: T) -> ReentrantMutex<R, G, T> {
-        ReentrantMutex::new(t)
-    }
+    fn from(t: T) -> ReentrantMutex<R, G, T> { unreachable!() 
+
+}
 }
 
 impl<R: RawMutex, G: GetThreadId, T: ?Sized + fmt::Debug> fmt::Debug for ReentrantMutex<R, G, T> {
@@ -588,9 +588,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.lock().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -603,9 +603,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(ReentrantMutex::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// An RAII implementation of a "scoped lock" of a reentrant mutex. When this structure
@@ -627,9 +627,9 @@ unsafe impl<'a, R: RawMutex + Sync + 'a, G: GetThreadId + Sync + 'a, T: ?Sized +
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGuard<'a, R, G, T> {
     /// Returns a reference to the original `ReentrantMutex` object.
-    pub fn remutex(s: &Self) -> &'a ReentrantMutex<R, G, T> {
-        s.remutex
-    }
+    pub fn remutex(s: &Self) -> &'a ReentrantMutex<R, G, T> { unreachable!() 
+
+}
 
     /// Makes a new `MappedReentrantMutexGuard` for a component of the locked data.
     ///
@@ -643,16 +643,16 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGu
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedReentrantMutexGuard<'a, R, G, U>
     where
         F: FnOnce(&T) -> &U,
-    {
-        let raw = &s.remutex.raw;
-        let data = f(unsafe { &*s.remutex.data.get() });
-        mem::forget(s);
-        MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
     /// locked data. The original guard is return if the closure returns `None`.
@@ -670,19 +670,19 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGu
     ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, Self>
     where
         F: FnOnce(&T) -> Option<&U>,
-    {
-        let raw = &s.remutex.raw;
-        let data = match f(unsafe { &*s.remutex.data.get() }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -701,19 +701,19 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGu
     ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, (Self, E)>
     where
         F: FnOnce(&T) -> Result<&U, E>,
-    {
-        let raw = &s.remutex.raw;
-        let data = match f(unsafe { &*s.remutex.data.get() }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -724,14 +724,14 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> ReentrantMutexGu
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A ReentrantMutexGuard always holds the lock.
-        unsafe {
-            s.remutex.raw.unlock();
-        }
-        defer!(s.remutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
@@ -751,13 +751,13 @@ impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     /// using this method instead of dropping the `ReentrantMutexGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A ReentrantMutexGuard always holds the lock
-        unsafe {
-            s.remutex.raw.unlock_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -770,14 +770,14 @@ impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A ReentrantMutexGuard always holds the lock
-        unsafe {
-            s.remutex.raw.unlock_fair();
-        }
-        defer!(s.remutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the mutex to a waiting thread if there is one.
     ///
@@ -786,12 +786,12 @@ impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     /// are no waiting threads.
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: A ReentrantMutexGuard always holds the lock
-        unsafe {
-            s.remutex.raw.bump();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Deref
@@ -819,17 +819,17 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Drop
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug
     for ReentrantMutexGuard<'a, R, G, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for ReentrantMutexGuard<'a, R, G, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]
@@ -854,20 +854,20 @@ pub struct ArcReentrantMutexGuard<R: RawMutex, G: GetThreadId, T: ?Sized> {
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, G: GetThreadId, T: ?Sized> ArcReentrantMutexGuard<R, G, T> {
     /// Returns a reference to the `ReentrantMutex` this object is guarding, contained in its `Arc`.
-    pub fn remutex(s: &Self) -> &Arc<ReentrantMutex<R, G, T>> {
-        &s.remutex
-    }
+    pub fn remutex(s: &Self) -> &Arc<ReentrantMutex<R, G, T>> { unreachable!() 
+
+}
 
     /// Unlocks the mutex and returns the `Arc` that was held by the [`ArcReentrantMutexGuard`].
     #[inline]
-    pub fn into_arc(s: Self) -> Arc<ReentrantMutex<R, G, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the mutex.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.remutex.raw.unlock();
-            ptr::read(&s.remutex)
-        }
-    }
+    pub fn into_arc(s: Self) -> Arc<ReentrantMutex<R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -878,14 +878,14 @@ impl<R: RawMutex, G: GetThreadId, T: ?Sized> ArcReentrantMutexGuard<R, G, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A ReentrantMutexGuard always holds the lock.
-        unsafe {
-            s.remutex.raw.unlock();
-        }
-        defer!(s.remutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -895,20 +895,20 @@ impl<R: RawMutexFair, G: GetThreadId, T: ?Sized> ArcReentrantMutexGuard<R, G, T>
     /// This is functionally identical to the `unlock_fair` method on [`ReentrantMutexGuard`].
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        drop(Self::into_arc_fair(s));
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+}
 
     /// Unlocks the mutex using a fair unlock protocol and returns the `Arc` that was held by the [`ArcReentrantMutexGuard`].
     #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<ReentrantMutex<R, G, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the mutex.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.remutex.raw.unlock_fair();
-            ptr::read(&s.remutex)
-        }
-    }
+    pub fn into_arc_fair(s: Self) -> Arc<ReentrantMutex<R, G, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -918,46 +918,46 @@ impl<R: RawMutexFair, G: GetThreadId, T: ?Sized> ArcReentrantMutexGuard<R, G, T>
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A ReentrantMutexGuard always holds the lock
-        unsafe {
-            s.remutex.raw.unlock_fair();
-        }
-        defer!(s.remutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the mutex to a waiting thread if there is one.
     ///
     /// This is functionally equivalent to the `bump` method on [`ReentrantMutexGuard`].
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: A ReentrantMutexGuard always holds the lock
-        unsafe {
-            s.remutex.raw.bump();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, G: GetThreadId, T: ?Sized> Deref for ArcReentrantMutexGuard<R, G, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.remutex.data.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, G: GetThreadId, T: ?Sized> Drop for ArcReentrantMutexGuard<R, G, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: A ReentrantMutexGuard always holds the lock.
-        unsafe {
-            self.remutex.raw.unlock();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// An RAII mutex guard returned by `ReentrantMutexGuard::map`, which can point to a
@@ -995,16 +995,16 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedReentrantMutexGuard<'a, R, G, U>
     where
         F: FnOnce(&T) -> &U,
-    {
-        let raw = s.raw;
-        let data = f(unsafe { &*s.data });
-        mem::forget(s);
-        MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
     /// locked data. The original guard is return if the closure returns `None`.
@@ -1022,19 +1022,19 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, Self>
     where
         F: FnOnce(&T) -> Option<&U>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &*s.data }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedReentrantMutexGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -1053,19 +1053,19 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     ) -> Result<MappedReentrantMutexGuard<'a, R, G, U>, (Self, E)>
     where
         F: FnOnce(&T) -> Result<&U, E>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &*s.data }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedReentrantMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
@@ -1085,13 +1085,13 @@ impl<'a, R: RawMutexFair + 'a, G: GetThreadId + 'a, T: ?Sized + 'a>
     /// using this method instead of dropping the `ReentrantMutexGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A MappedReentrantMutexGuard always holds the lock
-        unsafe {
-            s.raw.unlock_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Deref
@@ -1099,37 +1099,37 @@ impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Deref
 {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.data }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: ?Sized + 'a> Drop
     for MappedReentrantMutexGuard<'a, R, G, T>
 {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: A MappedReentrantMutexGuard always holds the lock.
-        unsafe {
-            self.raw.unlock();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug
     for MappedReentrantMutexGuard<'a, R, G, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, G: GetThreadId + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for MappedReentrantMutexGuard<'a, R, G, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]

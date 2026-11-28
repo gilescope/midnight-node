@@ -100,65 +100,65 @@ mod parsing {
     }
 
     #[cfg(feature = "full")]
-    pub fn parse_crate(input: &str) -> Result<Crate, String> {
-        unwrap("crate", krate::parsing::krate, input)
-    }
+    pub fn parse_crate(input: &str) -> Result<Crate, String> { unreachable!() 
+
+}
 
     #[cfg(feature = "full")]
-    pub fn parse_item(input: &str) -> Result<Item, String> {
-        unwrap("item", item::parsing::item, input)
-    }
+    pub fn parse_item(input: &str) -> Result<Item, String> { unreachable!() 
+
+}
 
     #[cfg(feature = "full")]
-    pub fn parse_items(input: &str) -> Result<Vec<Item>, String> {
-        unwrap("items", item::parsing::items, input)
-    }
+    pub fn parse_items(input: &str) -> Result<Vec<Item>, String> { unreachable!() 
+
+}
 
     #[cfg(feature = "full")]
-    pub fn parse_expr(input: &str) -> Result<Expr, String> {
-        unwrap("expression", expr::parsing::expr, input)
-    }
+    pub fn parse_expr(input: &str) -> Result<Expr, String> { unreachable!() 
 
-    pub fn parse_type(input: &str) -> Result<Ty, String> {
-        unwrap("type", ty::parsing::ty, input)
-    }
+}
 
-    pub fn parse_path(input: &str) -> Result<Path, String> {
-        unwrap("path", ty::parsing::path, input)
-    }
+    pub fn parse_type(input: &str) -> Result<Ty, String> { unreachable!() 
 
-    pub fn parse_where_clause(input: &str) -> Result<WhereClause, String> {
-        unwrap("where clause", generics::parsing::where_clause, input)
-    }
+}
 
-    pub fn parse_token_trees(input: &str) -> Result<Vec<TokenTree>, String> {
-        unwrap("token trees", mac::parsing::token_trees, input)
-    }
+    pub fn parse_path(input: &str) -> Result<Path, String> { unreachable!() 
 
-    pub fn parse_ident(input: &str) -> Result<Ident, String> {
-        unwrap("identifier", ident::parsing::ident, input)
-    }
+}
 
-    pub fn parse_ty_param_bound(input: &str) -> Result<TyParamBound, String> {
-        unwrap("type parameter bound",
-               generics::parsing::ty_param_bound,
-               input)
-    }
+    pub fn parse_where_clause(input: &str) -> Result<WhereClause, String> { unreachable!() 
 
-    pub fn parse_outer_attr(input: &str) -> Result<Attribute, String> {
-        unwrap("outer attribute", attr::parsing::outer_attr, input)
-    }
+}
+
+    pub fn parse_token_trees(input: &str) -> Result<Vec<TokenTree>, String> { unreachable!() 
+
+}
+
+    pub fn parse_ident(input: &str) -> Result<Ident, String> { unreachable!() 
+
+}
+
+    pub fn parse_ty_param_bound(input: &str) -> Result<TyParamBound, String> { unreachable!() 
+
+
+
+}
+
+    pub fn parse_outer_attr(input: &str) -> Result<Attribute, String> { unreachable!() 
+
+}
 
     #[cfg(feature = "full")]
-    pub fn parse_inner_attr(input: &str) -> Result<Attribute, String> {
-        unwrap("inner attribute", attr::parsing::inner_attr, input)
-    }
+    pub fn parse_inner_attr(input: &str) -> Result<Attribute, String> { unreachable!() 
+
+}
 
     // Deprecated. Use `parse_derive_input` instead.
     #[doc(hidden)]
-    pub fn parse_macro_input(input: &str) -> Result<MacroInput, String> {
-        parse_derive_input(input)
-    }
+    pub fn parse_macro_input(input: &str) -> Result<MacroInput, String> { unreachable!() 
+
+}
 
     fn unwrap<T>(name: &'static str,
                  f: fn(&str) -> IResult<&str, T>,

@@ -9,15 +9,15 @@ where
     T: Clone + GenericInteger,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn checked_add(&self, other: &Self) -> Option<Self> {
-        match *self {
-            GenericDecimal(ref sf, sp) => match *other {
-                GenericDecimal(ref of, op) => {
-                    CheckedAdd::checked_add(sf, of).map(|val| GenericDecimal(val, cmp::max(sp, op)))
-                }
-            },
-        }
-    }
+    fn checked_add(&self, other: &Self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

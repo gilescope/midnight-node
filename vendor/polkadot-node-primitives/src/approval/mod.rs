@@ -102,9 +102,9 @@ pub mod v1 {
 
 	impl UnsafeVRFPreOutput {
 		/// Get the slot.
-		pub fn slot(&self) -> Slot {
-			self.slot
-		}
+		pub fn slot(&self) -> Slot { unreachable!() 
+
+}
 
 		/// Compute the randomness associated with this VRF output.
 		pub fn compute_randomness(
@@ -112,25 +112,25 @@ pub mod v1 {
 			authorities: &[(babe_primitives::AuthorityId, babe_primitives::BabeAuthorityWeight)],
 			randomness: &babe_primitives::Randomness,
 			epoch_index: u64,
-		) -> Result<RelayVRFStory, ApprovalError> {
-			let author = match authorities.get(self.authority_index as usize) {
-				None => return Err(ApprovalError::AuthorityOutOfBounds(self.authority_index as _)),
-				Some(x) => &x.0,
-			};
+		) -> Result<RelayVRFStory, ApprovalError> { unreachable!() 
 
-			let pubkey = schnorrkel::PublicKey::from_bytes(author.as_slice())
-				.map_err(ApprovalError::SchnorrkelSignature)?;
 
-			let transcript =
-				sp_consensus_babe::make_vrf_transcript(randomness, self.slot, epoch_index);
 
-			let inout = self
-				.vrf_pre_output
-				.0
-				.attach_input_hash(&pubkey, transcript.0)
-				.map_err(ApprovalError::SchnorrkelSignature)?;
-			Ok(RelayVRFStory(inout.make_bytes(super::v1::RELAY_VRF_STORY_CONTEXT)))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	/// Extract the slot number and relay VRF from a header.
@@ -138,24 +138,24 @@ pub mod v1 {
 	/// This fails if either there is no BABE `PreRuntime` digest or
 	/// the digest has type `SecondaryPlain`, which Substrate nodes do
 	/// not produce or accept anymore.
-	pub fn babe_unsafe_vrf_info(header: &Header) -> Option<UnsafeVRFPreOutput> {
-		use babe_primitives::digests::CompatibleDigestItem;
+	pub fn babe_unsafe_vrf_info(header: &Header) -> Option<UnsafeVRFPreOutput> { unreachable!() 
 
-		for digest in &header.digest.logs {
-			if let Some(pre) = digest.as_babe_pre_digest() {
-				let slot = pre.slot();
-				let authority_index = pre.authority_index();
 
-				return pre.vrf_signature().map(|sig| UnsafeVRFPreOutput {
-					vrf_pre_output: sig.pre_output.clone(),
-					slot,
-					authority_index,
-				});
-			}
-		}
 
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A list of primitives introduced by v2.
@@ -207,77 +207,77 @@ pub mod v2 {
 	impl<T> Bitfield<T> {
 		/// Returns the bit value at specified `index`. If `index` is greater than bitfield size,
 		/// returns `false`.
-		pub fn bit_at(&self, index: BitIndex) -> bool {
-			if self.0.len() <= index.0 {
-				false
-			} else {
-				self.0[index.0]
-			}
-		}
+		pub fn bit_at(&self, index: BitIndex) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 		/// Returns number of bits.
-		pub fn len(&self) -> usize {
-			self.0.len()
-		}
+		pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 		/// Returns the number of 1 bits.
-		pub fn count_ones(&self) -> usize {
-			self.0.count_ones()
-		}
+		pub fn count_ones(&self) -> usize { unreachable!() 
+
+}
 
 		/// Returns the index of the first 1 bit.
-		pub fn first_one(&self) -> Option<usize> {
-			self.0.first_one()
-		}
+		pub fn first_one(&self) -> Option<usize> { unreachable!() 
+
+}
 
 		/// Returns an iterator over inner bits.
-		pub fn iter_ones(&self) -> bitvec::slice::IterOnes<'_, u8, bitvec::order::Lsb0> {
-			self.0.iter_ones()
-		}
+		pub fn iter_ones(&self) -> bitvec::slice::IterOnes<'_, u8, bitvec::order::Lsb0> { unreachable!() 
+
+}
 
 		/// For testing purpose, we want a inner mutable ref.
-		pub fn inner_mut(&mut self) -> &mut BitVec<u8, bitvec::order::Lsb0> {
-			&mut self.0
-		}
+		pub fn inner_mut(&mut self) -> &mut BitVec<u8, bitvec::order::Lsb0> { unreachable!() 
+
+}
 
 		/// Returns the inner bitfield and consumes `self`.
-		pub fn into_inner(self) -> BitVec<u8, bitvec::order::Lsb0> {
-			self.0
-		}
+		pub fn into_inner(self) -> BitVec<u8, bitvec::order::Lsb0> { unreachable!() 
+
+}
 	}
 
 	impl AsBitIndex for CandidateIndex {
-		fn as_bit_index(&self) -> BitIndex {
-			BitIndex(*self as usize)
-		}
+		fn as_bit_index(&self) -> BitIndex { unreachable!() 
+
+}
 	}
 
 	impl AsBitIndex for CoreIndex {
-		fn as_bit_index(&self) -> BitIndex {
-			BitIndex(self.0 as usize)
-		}
+		fn as_bit_index(&self) -> BitIndex { unreachable!() 
+
+}
 	}
 
 	impl AsBitIndex for usize {
-		fn as_bit_index(&self) -> BitIndex {
-			BitIndex(*self)
-		}
+		fn as_bit_index(&self) -> BitIndex { unreachable!() 
+
+}
 	}
 
 	impl<T> From<T> for Bitfield<T>
 	where
 		T: AsBitIndex,
 	{
-		fn from(value: T) -> Self {
-			Self(
-				{
-					let mut bv = bitvec::bitvec![u8, Lsb0; 0; value.as_bit_index().0 + 1];
-					bv.set(value.as_bit_index().0, true);
-					bv
-				},
-				Default::default(),
-			)
-		}
+		fn from(value: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	}
 
 	impl<T> TryFrom<Vec<T>> for Bitfield<T>
@@ -286,25 +286,25 @@ pub mod v2 {
 	{
 		type Error = BitfieldError;
 
-		fn try_from(mut value: Vec<T>) -> Result<Self, Self::Error> {
-			if value.is_empty() {
-				return Err(BitfieldError::NullAssignment);
-			}
+		fn try_from(mut value: Vec<T>) -> Result<Self, Self::Error> { unreachable!() 
 
-			let initial_bitfield =
-				value.pop().expect("Just checked above it's not empty; qed").into();
 
-			Ok(Self(
-				value.into_iter().fold(initial_bitfield.0, |initial_bitfield, element| {
-					let mut bitfield: Bitfield<T> = element.into();
-					bitfield
-						.0
-						.resize(std::cmp::max(initial_bitfield.len(), bitfield.0.len()), false);
-					bitfield.0.bitor(initial_bitfield)
-				}),
-				Default::default(),
-			))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	/// The criterion which is claimed to be met by an assignment cert.

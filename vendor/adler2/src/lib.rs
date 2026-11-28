@@ -92,9 +92,9 @@ pub struct Adler32 {
 impl Adler32 {
     /// Creates a new Adler-32 instance with default state.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates an `Adler32` instance from a precomputed Adler-32 checksum.
     ///
@@ -131,35 +131,35 @@ impl Adler32 {
 
     /// Returns the calculated checksum at this point in time.
     #[inline]
-    pub fn checksum(&self) -> u32 {
-        (u32::from(self.b) << 16) | u32::from(self.a)
-    }
+    pub fn checksum(&self) -> u32 { unreachable!() 
+
+}
 
     /// Adds `bytes` to the checksum calculation.
     ///
     /// If efficiency matters, this should be called with Byte slices that contain at least a few
     /// thousand Bytes.
-    pub fn write_slice(&mut self, bytes: &[u8]) {
-        self.compute(bytes);
-    }
+    pub fn write_slice(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
 }
 
 impl Default for Adler32 {
     #[inline]
-    fn default() -> Self {
-        Adler32 { a: 1, b: 0 }
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Hasher for Adler32 {
     #[inline]
-    fn finish(&self) -> u64 {
-        u64::from(self.checksum())
-    }
+    fn finish(&self) -> u64 { unreachable!() 
 
-    fn write(&mut self, bytes: &[u8]) {
-        self.write_slice(bytes);
-    }
+}
+
+    fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
 }
 
 /// Calculates the Adler-32 checksum of a byte slice.
@@ -167,10 +167,10 @@ impl Hasher for Adler32 {
 /// This is a convenience function around the [`Adler32`] type.
 ///
 /// [`Adler32`]: struct.Adler32.html
-pub fn adler32_slice(data: &[u8]) -> u32 {
-    let mut h = Adler32::new();
-    h.write_slice(data);
-    h.checksum()
+pub fn adler32_slice(data: &[u8]) -> u32 { unreachable!() 
+
+
+
 }
 
 /// Calculates the Adler-32 checksum of a `BufRead`'s contents.
@@ -203,20 +203,20 @@ pub fn adler32_slice(data: &[u8]) -> u32 {
 /// ```
 #[cfg(feature = "std")]
 #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
-pub fn adler32<R: BufRead>(mut reader: R) -> io::Result<u32> {
-    let mut h = Adler32::new();
-    loop {
-        let len = {
-            let buf = reader.fill_buf()?;
-            if buf.is_empty() {
-                return Ok(h.checksum());
-            }
+pub fn adler32<R: BufRead>(mut reader: R) -> io::Result<u32> { unreachable!() 
 
-            h.write_slice(buf);
-            buf.len()
-        };
-        reader.consume(len);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

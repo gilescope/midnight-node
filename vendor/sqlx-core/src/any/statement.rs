@@ -23,42 +23,42 @@ pub struct AnyStatement<'q> {
 impl<'q> Statement<'q> for AnyStatement<'q> {
     type Database = Any;
 
-    fn to_owned(&self) -> AnyStatement<'static> {
-        AnyStatement::<'static> {
-            sql: Cow::Owned(self.sql.clone().into_owned()),
-            column_names: self.column_names.clone(),
-            parameters: self.parameters.clone(),
-            columns: self.columns.clone(),
-        }
-    }
+    fn to_owned(&self) -> AnyStatement<'static> { unreachable!() 
 
-    fn sql(&self) -> &str {
-        &self.sql
-    }
 
-    fn parameters(&self) -> Option<Either<&[AnyTypeInfo], usize>> {
-        match &self.parameters {
-            Some(Either::Left(types)) => Some(Either::Left(types)),
-            Some(Either::Right(count)) => Some(Either::Right(*count)),
-            None => None,
-        }
-    }
 
-    fn columns(&self) -> &[AnyColumn] {
-        &self.columns
-    }
+
+
+
+}
+
+    fn sql(&self) -> &str { unreachable!() 
+
+}
+
+    fn parameters(&self) -> Option<Either<&[AnyTypeInfo], usize>> { unreachable!() 
+
+
+
+
+
+}
+
+    fn columns(&self) -> &[AnyColumn] { unreachable!() 
+
+}
 
     impl_statement_query!(AnyArguments<'_>);
 }
 
 impl<'i> ColumnIndex<AnyStatement<'_>> for &'i str {
-    fn index(&self, statement: &AnyStatement<'_>) -> Result<usize, Error> {
-        statement
-            .column_names
-            .get(*self)
-            .ok_or_else(|| Error::ColumnNotFound((*self).into()))
-            .copied()
-    }
+    fn index(&self, statement: &AnyStatement<'_>) -> Result<usize, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'q> AnyStatement<'q> {
@@ -72,29 +72,29 @@ impl<'q> AnyStatement<'q> {
         S: Statement<'q>,
         AnyTypeInfo: for<'a> TryFrom<&'a <S::Database as Database>::TypeInfo, Error = Error>,
         AnyColumn: for<'a> TryFrom<&'a <S::Database as Database>::Column, Error = Error>,
-    {
-        let parameters = match statement.parameters() {
-            Some(Either::Left(parameters)) => Some(Either::Left(
-                parameters
-                    .iter()
-                    .map(AnyTypeInfo::try_from)
-                    .collect::<Result<Vec<_>, _>>()?,
-            )),
-            Some(Either::Right(count)) => Some(Either::Right(count)),
-            None => None,
-        };
+    { unreachable!() 
 
-        let columns = statement
-            .columns()
-            .iter()
-            .map(AnyColumn::try_from)
-            .collect::<Result<Vec<_>, _>>()?;
 
-        Ok(Self {
-            sql: query.into(),
-            columns,
-            column_names,
-            parameters,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -28,9 +28,9 @@ impl NetworkBehaviour for Behaviour {
         _: PeerId,
         _: &Multiaddr,
         _: &Multiaddr,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        Ok(ConnectionHandler)
-    }
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
+
+}
 
     fn handle_established_outbound_connection(
         &mut self,
@@ -39,22 +39,22 @@ impl NetworkBehaviour for Behaviour {
         _: &Multiaddr,
         _: Endpoint,
         _: PortUse,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        Ok(ConnectionHandler)
-    }
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
+
+}
 
     fn on_connection_handler_event(
         &mut self,
         _: PeerId,
         _: ConnectionId,
         event: THandlerOutEvent<Self>,
-    ) {
-        void::unreachable(event)
-    }
+    ) { unreachable!() 
 
-    fn poll(&mut self, _: &mut Context<'_>) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> {
-        Poll::Pending
-    }
+}
+
+    fn poll(&mut self, _: &mut Context<'_>) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> { unreachable!() 
+
+}
 
     fn on_swarm_event(&mut self, _event: FromSwarm) {}
 }
@@ -75,9 +75,9 @@ impl crate::handler::ConnectionHandler for ConnectionHandler {
         SubstreamProtocol::new(DeniedUpgrade, ())
     }
 
-    fn on_behaviour_event(&mut self, event: Self::FromBehaviour) {
-        void::unreachable(event)
-    }
+    fn on_behaviour_event(&mut self, event: Self::FromBehaviour) { unreachable!() 
+
+}
 
     fn poll(
         &mut self,

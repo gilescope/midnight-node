@@ -12,17 +12,17 @@ pub struct HealthWaitStrategy {
 
 impl HealthWaitStrategy {
     /// Create a new `HealthWaitStrategy` with default settings.
-    pub fn new() -> Self {
-        Self {
-            poll_interval: Duration::from_millis(100),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Set the poll interval for checking the container's health status.
-    pub fn with_poll_interval(mut self, poll_interval: Duration) -> Self {
-        self.poll_interval = poll_interval;
-        self
-    }
+    pub fn with_poll_interval(mut self, poll_interval: Duration) -> Self { unreachable!() 
+
+
+}
 }
 
 impl WaitStrategy for HealthWaitStrategy {
@@ -56,7 +56,7 @@ impl WaitStrategy for HealthWaitStrategy {
 }
 
 impl Default for HealthWaitStrategy {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

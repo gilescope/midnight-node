@@ -18,17 +18,17 @@ pub struct Mapping {
 impl Mapping {
     /// Creates an empty YAML map.
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates an empty YAML map with the given initial capacity.
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Mapping {
-            map: IndexMap::with_capacity(capacity),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+}
 
     /// Reserves capacity for at least `additional` more elements to be inserted
     /// into the map. The map may reserve more space to avoid frequent
@@ -38,52 +38,52 @@ impl Mapping {
     ///
     /// Panics if the new allocation size overflows `usize`.
     #[inline]
-    pub fn reserve(&mut self, additional: usize) {
-        self.map.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the map as much as possible. It will drop down
     /// as much as possible while maintaining the internal rules and possibly
     /// leaving some space in accordance with the resize policy.
     #[inline]
-    pub fn shrink_to_fit(&mut self) {
-        self.map.shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the map. If the key already existed, the
     /// old value is returned.
     #[inline]
-    pub fn insert(&mut self, k: Value, v: Value) -> Option<Value> {
-        self.map.insert(k, v)
-    }
+    pub fn insert(&mut self, k: Value, v: Value) -> Option<Value> { unreachable!() 
+
+}
 
     /// Checks if the map contains the given key.
     #[inline]
-    pub fn contains_key<I: Index>(&self, index: I) -> bool {
-        index.is_key_into(self)
-    }
+    pub fn contains_key<I: Index>(&self, index: I) -> bool { unreachable!() 
+
+}
 
     /// Returns the value corresponding to the key in the map.
     #[inline]
-    pub fn get<I: Index>(&self, index: I) -> Option<&Value> {
-        index.index_into(self)
-    }
+    pub fn get<I: Index>(&self, index: I) -> Option<&Value> { unreachable!() 
+
+}
 
     /// Returns the mutable reference corresponding to the key in the map.
     #[inline]
-    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> {
-        index.index_into_mut(self)
-    }
+    pub fn get_mut<I: Index>(&mut self, index: I) -> Option<&mut Value> { unreachable!() 
+
+}
 
     /// Gets the given key's corresponding entry in the map for insertion and/or
     /// in-place manipulation.
     #[inline]
-    pub fn entry(&mut self, k: Value) -> Entry {
-        match self.map.entry(k) {
-            indexmap::map::Entry::Occupied(occupied) => Entry::Occupied(OccupiedEntry { occupied }),
-            indexmap::map::Entry::Vacant(vacant) => Entry::Vacant(VacantEntry { vacant }),
-        }
-    }
+    pub fn entry(&mut self, k: Value) -> Entry { unreachable!() 
+
+
+
+
+}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -92,9 +92,9 @@ impl Mapping {
     /// preserve the relative order of the keys in the map, use
     /// [`.shift_remove(key)`][Self::shift_remove] instead.
     #[inline]
-    pub fn remove<I: Index>(&mut self, index: I) -> Option<Value> {
-        self.swap_remove(index)
-    }
+    pub fn remove<I: Index>(&mut self, index: I) -> Option<Value> { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair.
     ///
@@ -103,9 +103,9 @@ impl Mapping {
     /// preserve the relative order of the keys in the map, use
     /// [`.shift_remove_entry(key)`][Self::shift_remove_entry] instead.
     #[inline]
-    pub fn remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> {
-        self.swap_remove_entry(index)
-    }
+    pub fn remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> { unreachable!() 
+
+}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -113,9 +113,9 @@ impl Mapping {
     /// last element of the map and popping it off. This perturbs the position
     /// of what used to be the last element!
     #[inline]
-    pub fn swap_remove<I: Index>(&mut self, index: I) -> Option<Value> {
-        index.swap_remove_from(self)
-    }
+    pub fn swap_remove<I: Index>(&mut self, index: I) -> Option<Value> { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair.
     ///
@@ -123,9 +123,9 @@ impl Mapping {
     /// last element of the map and popping it off. This perturbs the position
     /// of what used to be the last element!
     #[inline]
-    pub fn swap_remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> {
-        index.swap_remove_entry_from(self)
-    }
+    pub fn swap_remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> { unreachable!() 
+
+}
 
     /// Removes and returns the value corresponding to the key from the map.
     ///
@@ -133,9 +133,9 @@ impl Mapping {
     /// elements that follow it, preserving their relative order. This perturbs
     /// the index of all of those elements!
     #[inline]
-    pub fn shift_remove<I: Index>(&mut self, index: I) -> Option<Value> {
-        index.shift_remove_from(self)
-    }
+    pub fn shift_remove<I: Index>(&mut self, index: I) -> Option<Value> { unreachable!() 
+
+}
 
     /// Remove and return the key-value pair.
     ///
@@ -143,9 +143,9 @@ impl Mapping {
     /// elements that follow it, preserving their relative order. This perturbs
     /// the index of all of those elements!
     #[inline]
-    pub fn shift_remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> {
-        index.shift_remove_entry_from(self)
-    }
+    pub fn shift_remove_entry<I: Index>(&mut self, index: I) -> Option<(Value, Value)> { unreachable!() 
+
+}
 
     /// Scan through each key-value pair in the map and keep those where the
     /// closure `keep` returns true.
@@ -153,87 +153,87 @@ impl Mapping {
     pub fn retain<F>(&mut self, keep: F)
     where
         F: FnMut(&Value, &mut Value) -> bool,
-    {
-        self.map.retain(keep);
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the maximum number of key-value pairs the map can hold without
     /// reallocating.
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.map.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of key-value pairs in the map.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the map is currently empty.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the map of all key-value pairs.
     #[inline]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a double-ended iterator visiting all key-value pairs in order of
     /// insertion. Iterator element type is `(&'a Value, &'a Value)`.
     #[inline]
-    pub fn iter(&self) -> Iter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter { unreachable!() 
+
+
+
+}
 
     /// Returns a double-ended iterator visiting all key-value pairs in order of
     /// insertion. Iterator element type is `(&'a Value, &'a mut ValuE)`.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut { unreachable!() 
+
+
+
+}
 
     /// Return an iterator over the keys of the map.
-    pub fn keys(&self) -> Keys {
-        Keys {
-            iter: self.map.keys(),
-        }
-    }
+    pub fn keys(&self) -> Keys { unreachable!() 
+
+
+
+}
 
     /// Return an owning iterator over the keys of the map.
-    pub fn into_keys(self) -> IntoKeys {
-        IntoKeys {
-            iter: self.map.into_keys(),
-        }
-    }
+    pub fn into_keys(self) -> IntoKeys { unreachable!() 
+
+
+
+}
 
     /// Return an iterator over the values of the map.
-    pub fn values(&self) -> Values {
-        Values {
-            iter: self.map.values(),
-        }
-    }
+    pub fn values(&self) -> Values { unreachable!() 
+
+
+
+}
 
     /// Return an iterator over mutable references to the values of the map.
-    pub fn values_mut(&mut self) -> ValuesMut {
-        ValuesMut {
-            iter: self.map.values_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut { unreachable!() 
+
+
+
+}
 
     /// Return an owning iterator over the values of the map.
-    pub fn into_values(self) -> IntoValues {
-        IntoValues {
-            iter: self.map.into_values(),
-        }
-    }
+    pub fn into_values(self) -> IntoValues { unreachable!() 
+
+
+
+}
 }
 
 /// A type that can be used to index into a `serde_yaml::Mapping`. See the
@@ -267,221 +267,221 @@ pub trait Index: private::Sealed {
 struct HashLikeValue<'a>(&'a str);
 
 impl<'a> indexmap::Equivalent<Value> for HashLikeValue<'a> {
-    fn equivalent(&self, key: &Value) -> bool {
-        match key {
-            Value::String(string) => self.0 == string,
-            _ => false,
-        }
-    }
+    fn equivalent(&self, key: &Value) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 // NOTE: This impl must be consistent with Value's Hash impl.
 impl<'a> Hash for HashLikeValue<'a> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        const STRING: Value = Value::String(String::new());
-        mem::discriminant(&STRING).hash(state);
-        self.0.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 impl Index for Value {
-    fn is_key_into(&self, v: &Mapping) -> bool {
-        v.map.contains_key(self)
-    }
-    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> {
-        v.map.get(self)
-    }
-    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> {
-        v.map.get_mut(self)
-    }
-    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        v.map.swap_remove(self)
-    }
-    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        v.map.swap_remove_entry(self)
-    }
-    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        v.map.shift_remove(self)
-    }
-    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        v.map.shift_remove_entry(self)
-    }
+    fn is_key_into(&self, v: &Mapping) -> bool { unreachable!() 
+
+}
+    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> { unreachable!() 
+
+}
+    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> { unreachable!() 
+
+}
+    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
+    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
 }
 
 impl Index for str {
-    fn is_key_into(&self, v: &Mapping) -> bool {
-        v.map.contains_key(&HashLikeValue(self))
-    }
-    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> {
-        v.map.get(&HashLikeValue(self))
-    }
-    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> {
-        v.map.get_mut(&HashLikeValue(self))
-    }
-    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        v.map.swap_remove(&HashLikeValue(self))
-    }
-    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        v.map.swap_remove_entry(&HashLikeValue(self))
-    }
-    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        v.map.shift_remove(&HashLikeValue(self))
-    }
-    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        v.map.shift_remove_entry(&HashLikeValue(self))
-    }
+    fn is_key_into(&self, v: &Mapping) -> bool { unreachable!() 
+
+}
+    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> { unreachable!() 
+
+}
+    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> { unreachable!() 
+
+}
+    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
+    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
 }
 
 impl Index for String {
-    fn is_key_into(&self, v: &Mapping) -> bool {
-        self.as_str().is_key_into(v)
-    }
-    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> {
-        self.as_str().index_into(v)
-    }
-    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> {
-        self.as_str().index_into_mut(v)
-    }
-    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        self.as_str().swap_remove_from(v)
-    }
-    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        self.as_str().swap_remove_entry_from(v)
-    }
-    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        self.as_str().shift_remove_from(v)
-    }
-    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        self.as_str().shift_remove_entry_from(v)
-    }
+    fn is_key_into(&self, v: &Mapping) -> bool { unreachable!() 
+
+}
+    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> { unreachable!() 
+
+}
+    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> { unreachable!() 
+
+}
+    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
+    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
 }
 
 impl<T> Index for &T
 where
     T: ?Sized + Index,
 {
-    fn is_key_into(&self, v: &Mapping) -> bool {
-        (**self).is_key_into(v)
-    }
-    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> {
-        (**self).index_into(v)
-    }
-    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> {
-        (**self).index_into_mut(v)
-    }
-    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        (**self).swap_remove_from(v)
-    }
-    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        (**self).swap_remove_entry_from(v)
-    }
-    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> {
-        (**self).shift_remove_from(v)
-    }
-    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> {
-        (**self).shift_remove_entry_from(v)
-    }
+    fn is_key_into(&self, v: &Mapping) -> bool { unreachable!() 
+
+}
+    fn index_into<'a>(&self, v: &'a Mapping) -> Option<&'a Value> { unreachable!() 
+
+}
+    fn index_into_mut<'a>(&self, v: &'a mut Mapping) -> Option<&'a mut Value> { unreachable!() 
+
+}
+    fn swap_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn swap_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
+    fn shift_remove_from(&self, v: &mut Mapping) -> Option<Value> { unreachable!() 
+
+}
+    fn shift_remove_entry_from(&self, v: &mut Mapping) -> Option<(Value, Value)> { unreachable!() 
+
+}
 }
 
 #[allow(clippy::derived_hash_with_manual_eq)]
 impl Hash for Mapping {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        // Hash the kv pairs in a way that is not sensitive to their order.
-        let mut xor = 0;
-        for (k, v) in self {
-            let mut hasher = DefaultHasher::new();
-            k.hash(&mut hasher);
-            v.hash(&mut hasher);
-            xor ^= hasher.finish();
-        }
-        xor.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Mapping {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        let mut self_entries = Vec::from_iter(self);
-        let mut other_entries = Vec::from_iter(other);
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
 
-        // Sort in an arbitrary order that is consistent with Value's PartialOrd
-        // impl.
-        fn total_cmp(a: &Value, b: &Value) -> Ordering {
-            match (a, b) {
-                (Value::Null, Value::Null) => Ordering::Equal,
-                (Value::Null, _) => Ordering::Less,
-                (_, Value::Null) => Ordering::Greater,
 
-                (Value::Bool(a), Value::Bool(b)) => a.cmp(b),
-                (Value::Bool(_), _) => Ordering::Less,
-                (_, Value::Bool(_)) => Ordering::Greater,
 
-                (Value::Number(a), Value::Number(b)) => a.total_cmp(b),
-                (Value::Number(_), _) => Ordering::Less,
-                (_, Value::Number(_)) => Ordering::Greater,
 
-                (Value::String(a), Value::String(b)) => a.cmp(b),
-                (Value::String(_), _) => Ordering::Less,
-                (_, Value::String(_)) => Ordering::Greater,
 
-                (Value::Sequence(a), Value::Sequence(b)) => iter_cmp_by(a, b, total_cmp),
-                (Value::Sequence(_), _) => Ordering::Less,
-                (_, Value::Sequence(_)) => Ordering::Greater,
 
-                (Value::Mapping(a), Value::Mapping(b)) => {
-                    iter_cmp_by(a, b, |(ak, av), (bk, bv)| {
-                        total_cmp(ak, bk).then_with(|| total_cmp(av, bv))
-                    })
-                }
-                (Value::Mapping(_), _) => Ordering::Less,
-                (_, Value::Mapping(_)) => Ordering::Greater,
 
-                (Value::Tagged(a), Value::Tagged(b)) => a
-                    .tag
-                    .cmp(&b.tag)
-                    .then_with(|| total_cmp(&a.value, &b.value)),
-            }
-        }
 
-        fn iter_cmp_by<I, F>(this: I, other: I, mut cmp: F) -> Ordering
-        where
-            I: IntoIterator,
-            F: FnMut(I::Item, I::Item) -> Ordering,
-        {
-            let mut this = this.into_iter();
-            let mut other = other.into_iter();
 
-            loop {
-                let x = match this.next() {
-                    None => {
-                        if other.next().is_none() {
-                            return Ordering::Equal;
-                        } else {
-                            return Ordering::Less;
-                        }
-                    }
-                    Some(val) => val,
-                };
 
-                let y = match other.next() {
-                    None => return Ordering::Greater,
-                    Some(val) => val,
-                };
 
-                match cmp(x, y) {
-                    Ordering::Equal => {}
-                    non_eq => return non_eq,
-                }
-            }
-        }
 
-        // While sorting by map key, we get to assume that no two keys are
-        // equal, otherwise they wouldn't both be in the map. This is not a safe
-        // assumption outside of this situation.
-        let total_cmp = |&(a, _): &_, &(b, _): &_| total_cmp(a, b);
-        self_entries.sort_by(total_cmp);
-        other_entries.sort_by(total_cmp);
-        self_entries.partial_cmp(&other_entries)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> std::ops::Index<I> for Mapping
@@ -492,9 +492,9 @@ where
 
     #[inline]
     #[track_caller]
-    fn index(&self, index: I) -> &Value {
-        index.index_into(self).unwrap()
-    }
+    fn index(&self, index: I) -> &Value { unreachable!() 
+
+}
 }
 
 impl<I> std::ops::IndexMut<I> for Mapping
@@ -503,25 +503,25 @@ where
 {
     #[inline]
     #[track_caller]
-    fn index_mut(&mut self, index: I) -> &mut Value {
-        index.index_into_mut(self).unwrap()
-    }
+    fn index_mut(&mut self, index: I) -> &mut Value { unreachable!() 
+
+}
 }
 
 impl Extend<(Value, Value)> for Mapping {
     #[inline]
-    fn extend<I: IntoIterator<Item = (Value, Value)>>(&mut self, iter: I) {
-        self.map.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = (Value, Value)>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 impl FromIterator<(Value, Value)> for Mapping {
     #[inline]
-    fn from_iter<I: IntoIterator<Item = (Value, Value)>>(iter: I) -> Self {
-        Mapping {
-            map: IndexMap::from_iter(iter),
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = (Value, Value)>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! delegate_iterator {
@@ -558,11 +558,11 @@ impl<'a> IntoIterator for &'a Mapping {
     type Item = (&'a Value, &'a Value);
     type IntoIter = Iter<'a>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// Iterator over `&mut serde_yaml::Mapping`.
@@ -576,11 +576,11 @@ impl<'a> IntoIterator for &'a mut Mapping {
     type Item = (&'a Value, &'a mut Value);
     type IntoIter = IterMut<'a>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// Iterator over `serde_yaml::Mapping` by value.
@@ -594,11 +594,11 @@ impl IntoIterator for Mapping {
     type Item = (Value, Value);
     type IntoIter = IntoIter;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter {
-            iter: self.map.into_iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// Iterator of the keys of a `&serde_yaml::Mapping`.
@@ -658,21 +658,21 @@ pub struct VacantEntry<'a> {
 
 impl<'a> Entry<'a> {
     /// Returns a reference to this entry's key.
-    pub fn key(&self) -> &Value {
-        match self {
-            Entry::Vacant(e) => e.key(),
-            Entry::Occupied(e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &Value { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and
     /// returns a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: Value) -> &'a mut Value {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    pub fn or_insert(self, default: Value) -> &'a mut Value { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default
     /// function if empty, and returns a mutable reference to the value in the
@@ -680,155 +680,155 @@ impl<'a> Entry<'a> {
     pub fn or_insert_with<F>(self, default: F) -> &'a mut Value
     where
         F: FnOnce() -> Value,
-    {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default()),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut Value),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> OccupiedEntry<'a> {
     /// Gets a reference to the key in the entry.
     #[inline]
-    pub fn key(&self) -> &Value {
-        self.occupied.key()
-    }
+    pub fn key(&self) -> &Value { unreachable!() 
+
+}
 
     /// Gets a reference to the value in the entry.
     #[inline]
-    pub fn get(&self) -> &Value {
-        self.occupied.get()
-    }
+    pub fn get(&self) -> &Value { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut Value {
-        self.occupied.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut Value { unreachable!() 
+
+}
 
     /// Converts the entry into a mutable reference to its value.
     #[inline]
-    pub fn into_mut(self) -> &'a mut Value {
-        self.occupied.into_mut()
-    }
+    pub fn into_mut(self) -> &'a mut Value { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `OccupiedEntry`'s key, and returns
     /// the entry's old value.
     #[inline]
-    pub fn insert(&mut self, value: Value) -> Value {
-        self.occupied.insert(value)
-    }
+    pub fn insert(&mut self, value: Value) -> Value { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     #[inline]
-    pub fn remove(self) -> Value {
-        self.occupied.swap_remove()
-    }
+    pub fn remove(self) -> Value { unreachable!() 
+
+}
 
     /// Remove and return the key, value pair stored in the map for this entry.
     #[inline]
-    pub fn remove_entry(self) -> (Value, Value) {
-        self.occupied.swap_remove_entry()
-    }
+    pub fn remove_entry(self) -> (Value, Value) { unreachable!() 
+
+}
 }
 
 impl<'a> VacantEntry<'a> {
     /// Gets a reference to the key that would be used when inserting a value
     /// through the VacantEntry.
     #[inline]
-    pub fn key(&self) -> &Value {
-        self.vacant.key()
-    }
+    pub fn key(&self) -> &Value { unreachable!() 
+
+}
 
     /// Takes ownership of the key, leaving the entry vacant.
     #[inline]
-    pub fn into_key(self) -> Value {
-        self.vacant.into_key()
-    }
+    pub fn into_key(self) -> Value { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the VacantEntry's key, and returns a
     /// mutable reference to it.
     #[inline]
-    pub fn insert(self, value: Value) -> &'a mut Value {
-        self.vacant.insert(value)
-    }
+    pub fn insert(self, value: Value) -> &'a mut Value { unreachable!() 
+
+}
 }
 
 impl Serialize for Mapping {
     #[inline]
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeMap;
-        let mut map_serializer = serializer.serialize_map(Some(self.len()))?;
-        for (k, v) in self {
-            map_serializer.serialize_entry(k, v)?;
-        }
-        map_serializer.end()
-    }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Mapping {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct Visitor;
+    { unreachable!() 
 
-        impl<'de> serde::de::Visitor<'de> for Visitor {
-            type Value = Mapping;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str("a YAML mapping")
-            }
 
-            #[inline]
-            fn visit_unit<E>(self) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                Ok(Mapping::new())
-            }
 
-            #[inline]
-            fn visit_map<A>(self, mut data: A) -> Result<Self::Value, A::Error>
-            where
-                A: serde::de::MapAccess<'de>,
-            {
-                let mut mapping = Mapping::new();
 
-                while let Some(key) = data.next_key()? {
-                    match mapping.entry(key) {
-                        Entry::Occupied(entry) => {
-                            return Err(serde::de::Error::custom(DuplicateKeyError { entry }));
-                        }
-                        Entry::Vacant(entry) => {
-                            let value = data.next_value()?;
-                            entry.insert(value);
-                        }
-                    }
-                }
 
-                Ok(mapping)
-            }
-        }
 
-        deserializer.deserialize_map(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct DuplicateKeyError<'a> {
@@ -836,16 +836,16 @@ struct DuplicateKeyError<'a> {
 }
 
 impl<'a> Display for DuplicateKeyError<'a> {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("duplicate entry ")?;
-        match self.entry.key() {
-            Value::Null => formatter.write_str("with null key"),
-            Value::Bool(boolean) => write!(formatter, "with key `{}`", boolean),
-            Value::Number(number) => write!(formatter, "with key {}", number),
-            Value::String(string) => write!(formatter, "with key {:?}", string),
-            Value::Sequence(_) | Value::Mapping(_) | Value::Tagged(_) => {
-                formatter.write_str("in YAML map")
-            }
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

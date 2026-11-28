@@ -33,23 +33,23 @@ impl<'a> Serialize for SerializeFieldMap<'a, Attributes<'_>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let len = self.0.metadata().fields().len();
-        let serializer = serializer.serialize_map(Some(len))?;
-        let mut visitor = SerdeMapVisitor::new(serializer);
-        self.0.record(&mut visitor);
-        visitor.finish()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Serialize for SerializeFieldMap<'a, Record<'_>> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let serializer = serializer.serialize_map(None)?;
-        let mut visitor = SerdeMapVisitor::new(serializer);
-        self.0.record(&mut visitor);
-        visitor.finish()
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

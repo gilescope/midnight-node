@@ -138,9 +138,9 @@ where
     Callback: Fn(BollardRequest) -> ReturnTy + Send + Sync,
     ReturnTy: Future<Output = Result<Response<Incoming>, Error>> + Send + 'static,
 {
-    fn request(&self, request: BollardRequest) -> TransportReturnTy {
-        Box::pin(self(request))
-    }
+    fn request(&self, request: BollardRequest) -> TransportReturnTy { unreachable!() 
+
+}
 }
 
 /// Transport is the type representing the means of communication
@@ -179,23 +179,23 @@ pub(crate) enum Transport {
 }
 
 impl fmt::Debug for Transport {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            #[cfg(feature = "http")]
-            Transport::Http { .. } => write!(f, "HTTP"),
-            #[cfg(feature = "ssl_providerless")]
-            Transport::Https { .. } => write!(f, "HTTPS(rustls)"),
-            #[cfg(all(feature = "pipe", unix))]
-            Transport::Unix { .. } => write!(f, "Unix"),
-            #[cfg(all(feature = "pipe", windows))]
-            Transport::NamedPipe { .. } => write!(f, "NamedPipe"),
-            #[cfg(feature = "ssh")]
-            Transport::Ssh { .. } => write!(f, "SSH"),
-            #[cfg(test)]
-            Transport::Mock { .. } => write!(f, "Mock"),
-            Transport::Custom { .. } => write!(f, "Custom"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Copy, Clone, PartialEq)]
@@ -218,36 +218,36 @@ pub(crate) enum MaybeClientVersion {
 }
 
 impl<T: Into<String>> From<T> for MaybeClientVersion {
-    fn from(s: T) -> MaybeClientVersion {
-        match s
-            .into()
-            .split('.')
-            .map(|v| v.parse::<usize>())
-            .collect::<Vec<Result<usize, std::num::ParseIntError>>>()
-            .as_slice()
-        {
-            [Ok(first), Ok(second)] => MaybeClientVersion::Some(ClientVersion {
-                major_version: first.to_owned(),
-                minor_version: second.to_owned(),
-            }),
-            _ => MaybeClientVersion::None,
-        }
-    }
+    fn from(s: T) -> MaybeClientVersion { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ClientVersion {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}.{}", self.major_version, self.minor_version)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialOrd for ClientVersion {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        match self.major_version.partial_cmp(&other.major_version) {
-            Some(cmp::Ordering::Equal) => self.minor_version.partial_cmp(&other.minor_version),
-            res => res,
-        }
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&(AtomicUsize, AtomicUsize)> for ClientVersion {
@@ -284,32 +284,32 @@ pub struct Docker {
 }
 
 impl fmt::Debug for Docker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Docker")
-            .field("transport", &self.transport)
-            .field("client_type", &self.client_type)
-            .field("client_addr", &self.client_addr)
-            .field("client_timeout", &self.client_timeout)
-            .field("version", &self.version)
-            .field(
-                "request_modifier",
-                &self.request_modifier.as_ref().map(|_| "<callback>"),
-            )
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Clone for Docker {
-    fn clone(&self) -> Docker {
-        Docker {
-            transport: self.transport.clone(),
-            client_type: self.client_type.clone(),
-            client_addr: self.client_addr.clone(),
-            client_timeout: self.client_timeout,
-            version: self.version.clone(),
-            request_modifier: self.request_modifier.clone(),
-        }
-    }
+    fn clone(&self) -> Docker { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Internal model: Docker Server JSON payload when an error is emitted
@@ -329,15 +329,15 @@ struct DockerClientCertResolver {
 impl DockerClientCertResolver {
     /// The default directory in which to look for our Docker certificate
     /// files.
-    pub fn default_cert_path() -> Result<PathBuf, Error> {
-        let from_env = env::var("DOCKER_CERT_PATH").or_else(|_| env::var("DOCKER_CONFIG"));
-        if let Ok(ref path) = from_env {
-            Ok(Path::new(path).to_owned())
-        } else {
-            let home = home::home_dir().ok_or_else(|| NoHomePathError)?;
-            Ok(home.join(".docker"))
-        }
-    }
+    pub fn default_cert_path() -> Result<PathBuf, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn open_buffered(path: &Path) -> Result<io::BufReader<fs::File>, Error> {
         Ok(io::BufReader::new(fs::File::open(path)?))
@@ -441,23 +441,23 @@ impl Docker {
     /// This function will panic if neither `ssl` nor `aws-lc-rs` features are activated,
     /// or if you are using the `ssl_providerless` feature without installing the custom cryptographic
     /// provider before with [`rustls::crypto::CryptoProvider::install_default()`]
-    pub fn connect_with_ssl_defaults() -> Result<Docker, Error> {
-        let host = env::var("DOCKER_HOST").unwrap_or_else(|_| DEFAULT_TCP_ADDRESS.to_string());
-        Self::connect_with_ssl_default_certs(&host)
-    }
+    pub fn connect_with_ssl_defaults() -> Result<Docker, Error> { unreachable!() 
+
+
+}
 
     /// Connect to a custom host using secure HTTPS, but with the default certificates.
-    fn connect_with_ssl_default_certs(host: &str) -> Result<Docker, Error> {
-        let cert_path = DockerClientCertResolver::default_cert_path()?;
-        Docker::connect_with_ssl(
-            host,
-            &cert_path.join("key.pem"),
-            &cert_path.join("cert.pem"),
-            &cert_path.join("ca.pem"),
-            DEFAULT_TIMEOUT,
-            API_DEFAULT_VERSION,
-        )
-    }
+    fn connect_with_ssl_default_certs(host: &str) -> Result<Docker, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Connect using secure HTTPS.
     ///
@@ -596,10 +596,10 @@ impl Docker {
     /// connection.ping()
     ///   .map_ok(|_| Ok::<_, ()>(println!("Connected!")));
     /// ```
-    pub fn connect_with_http_defaults() -> Result<Docker, Error> {
-        let host = env::var("DOCKER_HOST").unwrap_or_else(|_| DEFAULT_TCP_ADDRESS.to_string());
-        Docker::connect_with_http(&host, DEFAULT_TIMEOUT, API_DEFAULT_VERSION)
-    }
+    pub fn connect_with_http_defaults() -> Result<Docker, Error> { unreachable!() 
+
+
+}
 
     /// Connect using unsecured HTTP.
     ///
@@ -706,30 +706,30 @@ impl Docker {
         client_addr: Option<S>,
         timeout: u64,
         client_version: &ClientVersion,
-    ) -> Result<Docker, Error> {
-        let client_addr = client_addr.map(Into::into).unwrap_or_default();
-        let (scheme, client_addr) = client_addr
-            .split_once("://")
-            .unwrap_or(("", client_addr.as_str()));
-        let client_addr = client_addr.to_owned();
-        let scheme = scheme.to_owned();
-        let transport = Transport::Custom {
-            transport: Box::new(transport),
-        };
-        let docker = Docker {
-            transport: Arc::new(transport),
-            client_type: ClientType::Custom { scheme },
-            client_addr,
-            client_timeout: timeout,
-            version: Arc::new((
-                AtomicUsize::new(client_version.major_version),
-                AtomicUsize::new(client_version.minor_version),
-            )),
-            request_modifier: None,
-        };
+    ) -> Result<Docker, Error> { unreachable!() 
 
-        Ok(docker)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A Docker implementation that wraps away which local implementation we are calling.
@@ -849,10 +849,10 @@ impl Docker {
     /// let connection = Docker::connect_with_defaults().unwrap();
     /// connection.ping().map_ok(|_| Ok::<_, ()>(println!("Connected!")));
     /// ```
-    pub fn connect_with_defaults() -> Result<Docker, Error> {
-        let host = env::var("DOCKER_HOST").unwrap_or_else(|_| DEFAULT_DOCKER_HOST.to_string());
-        Self::connect_with_host(&host)
-    }
+    pub fn connect_with_defaults() -> Result<Docker, Error> { unreachable!() 
+
+
+}
 
     /// Connect using a Unix socket, a Windows named pipe, or via HTTP.
     /// The connection method is determined by `host` parameter.
@@ -867,35 +867,35 @@ impl Docker {
     /// let connection = Docker::connect_with_host("unix:///var/run/docker.sock").unwrap();
     /// connection.ping().map_ok(|_| Ok::<_, ()>(println!("Connected!")));
     /// ```
-    pub fn connect_with_host(host: &str) -> Result<Docker, Error> {
-        match host {
-            #[cfg(all(feature = "pipe", unix))]
-            h if h.starts_with("unix://") => {
-                Docker::connect_with_unix(h, DEFAULT_TIMEOUT, API_DEFAULT_VERSION)
-            }
-            #[cfg(all(feature = "pipe", windows))]
-            h if h.starts_with("npipe://") => {
-                Docker::connect_with_named_pipe(h, DEFAULT_TIMEOUT, API_DEFAULT_VERSION)
-            }
-            #[cfg(feature = "http")]
-            h if h.starts_with("tcp://") || h.starts_with("http://") => {
-                #[cfg(feature = "ssl_providerless")]
-                if env::var("DOCKER_TLS_VERIFY").is_ok() {
-                    return Docker::connect_with_ssl_default_certs(host);
-                }
-                Docker::connect_with_http(h, DEFAULT_TIMEOUT, API_DEFAULT_VERSION)
-            }
-            #[cfg(feature = "ssl_providerless")]
-            h if h.starts_with("https://") => Docker::connect_with_ssl_default_certs(host),
-            #[cfg(feature = "ssh")]
-            h if h.starts_with("ssh://") => {
-                Docker::connect_with_ssh(h, DEFAULT_TIMEOUT, API_DEFAULT_VERSION, None)
-            }
-            _ => Err(UnsupportedURISchemeError {
-                uri: host.to_string(),
-            }),
-        }
-    }
+    pub fn connect_with_host(host: &str) -> Result<Docker, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "pipe", unix))]
@@ -1175,10 +1175,10 @@ impl Docker {
     /// connection.ping()
     ///   .map_ok(|_| Ok::<_, ()>(println!("Connected!")));
     /// ```
-    pub fn connect_with_ssh_defaults() -> Result<Docker, Error> {
-        let host = env::var("DOCKER_HOST").unwrap_or_else(|_| DEFAULT_SSH_ADDRESS.to_string());
-        Docker::connect_with_ssh(&host, DEFAULT_TIMEOUT, API_DEFAULT_VERSION, None)
-    }
+    pub fn connect_with_ssh_defaults() -> Result<Docker, Error> { unreachable!() 
+
+
+}
 
     /// Connect using SSH.
     ///
@@ -1206,32 +1206,32 @@ impl Docker {
         timeout: u64,
         client_version: &ClientVersion,
         keypair_path: Option<String>,
-    ) -> Result<Docker, Error> {
-        let client_addr = addr.replacen("ssh://", "", 1);
+    ) -> Result<Docker, Error> { unreachable!() 
 
-        let ssh_connector = match keypair_path {
-            Some(path) => crate::ssh::SshConnector::with_keypair(path.to_string()),
-            None => crate::ssh::SshConnector::new(),
-        };
 
-        let client_builder = Client::builder(TokioExecutor::new());
 
-        let client = client_builder.build(ssh_connector);
-        let transport = Transport::Ssh { client };
-        let docker = Docker {
-            transport: Arc::new(transport),
-            client_type: ClientType::Ssh,
-            client_addr,
-            client_timeout: timeout,
-            version: Arc::new((
-                AtomicUsize::new(client_version.major_version),
-                AtomicUsize::new(client_version.minor_version),
-            )),
-            request_modifier: None,
-        };
 
-        Ok(docker)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -1297,26 +1297,26 @@ impl Docker {
     /// This timeout is shared by all requests to the Docker Engine API.
     ///
     /// By default, 2 minutes.
-    pub fn with_timeout(mut self, timeout: Duration) -> Self {
-        self.set_timeout(timeout);
-        self
-    }
+    pub fn with_timeout(mut self, timeout: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Get the current timeout.
     ///
     /// This timeout is shared by all requests to the Docker Engine API.
-    pub fn timeout(&self) -> Duration {
-        Duration::from_secs(self.client_timeout)
-    }
+    pub fn timeout(&self) -> Duration { unreachable!() 
+
+}
 
     /// Set the request timeout.
     ///
     /// This timeout is shared by all requests to the Docker Engine API.
     ///
     /// By default, 2 minutes.
-    pub fn set_timeout(&mut self, timeout: Duration) {
-        self.client_timeout = timeout.as_secs();
-    }
+    pub fn set_timeout(&mut self, timeout: Duration) { unreachable!() 
+
+}
 
     /// Set a request modifier callback that runs before each request.
     ///
@@ -1534,40 +1534,40 @@ impl Docker {
     ///         &docker.negotiate_version().await.unwrap().version();
     ///     };
     /// ```
-    pub async fn negotiate_version(self) -> Result<Self, Error> {
-        let req = self.build_request(
-            "/version",
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
+    pub async fn negotiate_version(self) -> Result<Self, Error> { unreachable!() 
 
-        let res = self
-            .process_into_value::<crate::models::SystemVersion>(req)
-            .await?;
 
-        let server_version: ClientVersion = if let Some(api_version) = res.api_version {
-            match api_version.into() {
-                MaybeClientVersion::Some(client_version) => client_version,
-                MaybeClientVersion::None => {
-                    return Err(APIVersionParseError {});
-                }
-            }
-        } else {
-            return Err(APIVersionParseError {});
-        };
 
-        if server_version < self.client_version() {
-            self.version
-                .0
-                .store(server_version.major_version, Ordering::Relaxed);
-            self.version
-                .1
-                .store(server_version.minor_version, Ordering::Relaxed);
-        }
 
-        Ok(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn process_request(
         &self,
@@ -1759,15 +1759,15 @@ pub(crate) type BodyType = http_body_util::Either<
 >;
 
 /// Convenience method to wrap a stream of bytes into frames for a bollard BodyType
-pub fn body_stream(body: impl Stream<Item = Bytes> + Send + 'static) -> BodyType {
-    BodyType::Right(StreamBody::new(Box::pin(body.map(|a| Ok(Frame::data(a))))))
+pub fn body_stream(body: impl Stream<Item = Bytes> + Send + 'static) -> BodyType { unreachable!() 
+
 }
 
 /// Convenience method to wrap a stream of failable bytes into frames for a bollard BodyType
 pub fn body_try_stream(
     body: impl Stream<Item = Result<Bytes, std::io::Error>> + Send + 'static,
-) -> BodyType {
-    BodyType::Right(StreamBody::new(Box::pin(body.map_ok(Frame::data))))
+) -> BodyType { unreachable!() 
+
 }
 
 /// Convenience method to wrap bytes into a bollard BodyType

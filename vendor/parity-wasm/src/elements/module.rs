@@ -54,14 +54,14 @@ impl Module {
 	}
 
 	/// Construct a module from a slice.
-	pub fn from_bytes<T: AsRef<[u8]>>(input: T) -> Result<Self, Error> {
-		deserialize_buffer::<Module>(input.as_ref())
-	}
+	pub fn from_bytes<T: AsRef<[u8]>>(input: T) -> Result<Self, Error> { unreachable!() 
+
+}
 
 	/// Serialize a module to a vector.
-	pub fn into_bytes(self) -> Result<Vec<u8>, Error> {
-		serialize::<Module>(self)
-	}
+	pub fn into_bytes(self) -> Result<Vec<u8>, Error> { unreachable!() 
+
+}
 
 	/// Destructure the module, yielding sections
 	pub fn into_sections(self) -> Vec<Section> {
@@ -69,9 +69,9 @@ impl Module {
 	}
 
 	/// Version of module.
-	pub fn version(&self) -> u32 {
-		self.version
-	}
+	pub fn version(&self) -> u32 { unreachable!() 
+
+}
 
 	/// Sections list.
 	///
@@ -124,14 +124,14 @@ impl Module {
 	}
 
 	/// Code section mutable reference, if any.
-	pub fn code_section_mut(&mut self) -> Option<&mut CodeSection> {
-		for section in self.sections_mut() {
-			if let Section::Code(ref mut code_section) = *section {
-				return Some(code_section)
-			}
-		}
-		None
-	}
+	pub fn code_section_mut(&mut self) -> Option<&mut CodeSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Types section reference, if any.
 	pub fn type_section(&self) -> Option<&TypeSection> {
@@ -144,14 +144,14 @@ impl Module {
 	}
 
 	/// Types section mutable reference, if any.
-	pub fn type_section_mut(&mut self) -> Option<&mut TypeSection> {
-		for section in self.sections_mut() {
-			if let Section::Type(ref mut type_section) = *section {
-				return Some(type_section)
-			}
-		}
-		None
-	}
+	pub fn type_section_mut(&mut self) -> Option<&mut TypeSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Imports section reference, if any.
 	pub fn import_section(&self) -> Option<&ImportSection> {
@@ -174,24 +174,24 @@ impl Module {
 	}
 
 	/// Globals section reference, if any.
-	pub fn global_section(&self) -> Option<&GlobalSection> {
-		for section in self.sections() {
-			if let Section::Global(ref section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn global_section(&self) -> Option<&GlobalSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Globals section mutable reference, if any.
-	pub fn global_section_mut(&mut self) -> Option<&mut GlobalSection> {
-		for section in self.sections_mut() {
-			if let Section::Global(ref mut section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn global_section_mut(&mut self) -> Option<&mut GlobalSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Exports section reference, if any.
 	pub fn export_section(&self) -> Option<&ExportSection> {
@@ -214,44 +214,44 @@ impl Module {
 	}
 
 	/// Table section reference, if any.
-	pub fn table_section(&self) -> Option<&TableSection> {
-		for section in self.sections() {
-			if let Section::Table(ref section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn table_section(&self) -> Option<&TableSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Table section mutable reference, if any.
-	pub fn table_section_mut(&mut self) -> Option<&mut TableSection> {
-		for section in self.sections_mut() {
-			if let Section::Table(ref mut section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn table_section_mut(&mut self) -> Option<&mut TableSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Data section reference, if any.
-	pub fn data_section(&self) -> Option<&DataSection> {
-		for section in self.sections() {
-			if let Section::Data(ref section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn data_section(&self) -> Option<&DataSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Data section mutable reference, if any.
-	pub fn data_section_mut(&mut self) -> Option<&mut DataSection> {
-		for section in self.sections_mut() {
-			if let Section::Data(ref mut section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn data_section_mut(&mut self) -> Option<&mut DataSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Element section reference, if any.
 	pub fn elements_section(&self) -> Option<&ElementSection> {
@@ -264,24 +264,24 @@ impl Module {
 	}
 
 	/// Element section mutable reference, if any.
-	pub fn elements_section_mut(&mut self) -> Option<&mut ElementSection> {
-		for section in self.sections_mut() {
-			if let Section::Element(ref mut section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn elements_section_mut(&mut self) -> Option<&mut ElementSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Memory section reference, if any.
-	pub fn memory_section(&self) -> Option<&MemorySection> {
-		for section in self.sections() {
-			if let Section::Memory(ref section) = *section {
-				return Some(section)
-			}
-		}
-		None
-	}
+	pub fn memory_section(&self) -> Option<&MemorySection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Memory section mutable reference, if any.
 	pub fn memory_section_mut(&mut self) -> Option<&mut MemorySection> {
@@ -304,14 +304,14 @@ impl Module {
 	}
 
 	/// Functions signatures section mutable reference, if any.
-	pub fn function_section_mut(&mut self) -> Option<&mut FunctionSection> {
-		for section in self.sections_mut() {
-			if let Section::Function(ref mut sect) = *section {
-				return Some(sect)
-			}
-		}
-		None
-	}
+	pub fn function_section_mut(&mut self) -> Option<&mut FunctionSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Start section, if any.
 	pub fn start_section(&self) -> Option<u32> {
@@ -324,32 +324,32 @@ impl Module {
 	}
 
 	/// Changes the module's start section.
-	pub fn set_start_section(&mut self, new_start: u32) {
-		for section in self.sections_mut().iter_mut() {
-			if let Section::Start(_sect) = *section {
-				*section = Section::Start(new_start);
-				return
-			}
-		}
-		// This should not fail, because we update the existing section above.
-		self.insert_section(Section::Start(new_start))
-			.expect("insert_section should not fail");
-	}
+	pub fn set_start_section(&mut self, new_start: u32) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the module's start section.
-	pub fn clear_start_section(&mut self) {
-		let sections = self.sections_mut();
-		let mut rmidx = sections.len();
-		for (index, section) in sections.iter_mut().enumerate() {
-			if let Section::Start(_sect) = section {
-				rmidx = index;
-				break
-			}
-		}
-		if rmidx < sections.len() {
-			sections.remove(rmidx);
-		}
-	}
+	pub fn clear_start_section(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns an iterator over the module's custom sections
 	pub fn custom_sections(&self) -> impl Iterator<Item = &CustomSection> {
@@ -360,173 +360,173 @@ impl Module {
 
 	/// Sets the payload associated with the given custom section, or adds a new custom section,
 	/// as appropriate.
-	pub fn set_custom_section(&mut self, name: impl Into<String>, payload: Vec<u8>) {
-		let name: String = name.into();
-		for section in self.sections_mut() {
-			if let Section::Custom(ref mut sect) = *section {
-				if sect.name() == name {
-					*sect = CustomSection::new(name, payload);
-					return
-				}
-			}
-		}
-		self.sections_mut().push(Section::Custom(CustomSection::new(name, payload)));
-	}
+	pub fn set_custom_section(&mut self, name: impl Into<String>, payload: Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the given custom section, if it exists.
 	/// Returns the removed section if it existed, or None otherwise.
-	pub fn clear_custom_section(&mut self, name: impl AsRef<str>) -> Option<CustomSection> {
-		let name: &str = name.as_ref();
+	pub fn clear_custom_section(&mut self, name: impl AsRef<str>) -> Option<CustomSection> { unreachable!() 
 
-		let sections = self.sections_mut();
 
-		for i in 0..sections.len() {
-			let mut remove = false;
-			if let Section::Custom(ref sect) = sections[i] {
-				if sect.name() == name {
-					remove = true;
-				}
-			}
 
-			if remove {
-				let removed = sections.remove(i);
-				match removed {
-					Section::Custom(sect) => return Some(sect),
-					_ => unreachable!(), // This is the section we just matched on, so...
-				}
-			}
-		}
-		None
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// True if a name section is present.
 	///
 	/// NOTE: this can return true even if the section was not parsed, hence `names_section()` may return `None`
 	///       even if this returns `true`
-	pub fn has_names_section(&self) -> bool {
-		self.sections().iter().any(|e| {
-			match e {
-				// The default case, when the section was not parsed
-				Section::Custom(custom) => custom.name() == "name",
-				// This is the case, when the section was parsed
-				Section::Name(_) => true,
-				_ => false,
-			}
-		})
-	}
+	pub fn has_names_section(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Functions signatures section reference, if any.
 	///
 	/// NOTE: name section is not parsed by default so `names_section` could return None even if name section exists.
 	/// Call `parse_names` to parse name section
-	pub fn names_section(&self) -> Option<&NameSection> {
-		for section in self.sections() {
-			if let Section::Name(ref sect) = *section {
-				return Some(sect)
-			}
-		}
-		None
-	}
+	pub fn names_section(&self) -> Option<&NameSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Functions signatures section mutable reference, if any.
 	///
 	/// NOTE: name section is not parsed by default so `names_section` could return None even if name section exists.
 	/// Call `parse_names` to parse name section
-	pub fn names_section_mut(&mut self) -> Option<&mut NameSection> {
-		for section in self.sections_mut() {
-			if let Section::Name(ref mut sect) = *section {
-				return Some(sect)
-			}
-		}
-		None
-	}
+	pub fn names_section_mut(&mut self) -> Option<&mut NameSection> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Try to parse name section in place.
 	///
 	/// Corresponding custom section with proper header will convert to name sections
 	/// If some of them will fail to be decoded, Err variant is returned with the list of
 	/// (index, Error) tuples of failed sections.
-	pub fn parse_names(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> {
-		let mut parse_errors = Vec::new();
+	pub fn parse_names(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> { unreachable!() 
 
-		for i in 0..self.sections.len() {
-			if let Some(name_section) = {
-				let section =
-					self.sections.get(i).expect("cannot fail because i in range 0..len; qed");
-				if let Section::Custom(ref custom) = *section {
-					if custom.name() == "name" {
-						let mut rdr = io::Cursor::new(custom.payload());
-						let name_section = match NameSection::deserialize(&self, &mut rdr) {
-							Ok(ns) => ns,
-							Err(e) => {
-								parse_errors.push((i, e));
-								continue
-							},
-						};
-						Some(name_section)
-					} else {
-						None
-					}
-				} else {
-					None
-				}
-			} {
-				// todo: according to the spec a Wasm binary can contain only one name section
-				*self.sections.get_mut(i).expect("cannot fail because i in range 0..len; qed") =
-					Section::Name(name_section);
-			}
-		}
 
-		if !parse_errors.is_empty() {
-			Err((parse_errors, self))
-		} else {
-			Ok(self)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try to parse reloc section in place.
 	///
 	/// Corresponding custom section with proper header will convert to reloc sections
 	/// If some of them will fail to be decoded, Err variant is returned with the list of
 	/// (index, Error) tuples of failed sections.
-	pub fn parse_reloc(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> {
-		let mut parse_errors = Vec::new();
+	pub fn parse_reloc(mut self) -> Result<Self, (Vec<(usize, Error)>, Self)> { unreachable!() 
 
-		for (i, section) in self.sections.iter_mut().enumerate() {
-			if let Some(relocation_section) = {
-				if let Section::Custom(ref custom) = *section {
-					if custom.name().starts_with("reloc.") {
-						let mut rdr = io::Cursor::new(custom.payload());
-						let reloc_section =
-							match RelocSection::deserialize(custom.name().to_owned(), &mut rdr) {
-								Ok(reloc_section) => reloc_section,
-								Err(e) => {
-									parse_errors.push((i, e));
-									continue
-								},
-							};
-						if rdr.position() != custom.payload().len() {
-							parse_errors.push((i, io::Error::InvalidData.into()));
-							continue
-						}
-						Some(Section::Reloc(reloc_section))
-					} else {
-						None
-					}
-				} else {
-					None
-				}
-			} {
-				*section = relocation_section;
-			}
-		}
 
-		if !parse_errors.is_empty() {
-			Err((parse_errors, self))
-		} else {
-			Ok(self)
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Count imports by provided type.
 	pub fn import_count(&self, count_type: ImportCountType) -> usize {
@@ -555,22 +555,22 @@ impl Module {
 	}
 
 	/// Query globals space.
-	pub fn globals_space(&self) -> usize {
-		self.import_count(ImportCountType::Global) +
-			self.global_section().map(|gs| gs.entries().len()).unwrap_or(0)
-	}
+	pub fn globals_space(&self) -> usize { unreachable!() 
+
+
+}
 
 	/// Query table space.
-	pub fn table_space(&self) -> usize {
-		self.import_count(ImportCountType::Table) +
-			self.table_section().map(|ts| ts.entries().len()).unwrap_or(0)
-	}
+	pub fn table_space(&self) -> usize { unreachable!() 
+
+
+}
 
 	/// Query memory space.
-	pub fn memory_space(&self) -> usize {
-		self.import_count(ImportCountType::Memory) +
-			self.memory_section().map(|ms| ms.entries().len()).unwrap_or(0)
-	}
+	pub fn memory_space(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl Deserialize for Module {
@@ -646,60 +646,60 @@ struct PeekSection<'a> {
 }
 
 impl<'a> io::Read for PeekSection<'a> {
-	fn read(&mut self, buf: &mut [u8]) -> io::Result<()> {
-		let available = cmp::min(buf.len(), self.region.len() - self.cursor);
-		if available < buf.len() {
-			return Err(io::Error::UnexpectedEof)
-		}
+	fn read(&mut self, buf: &mut [u8]) -> io::Result<()> { unreachable!() 
 
-		let range = self.cursor..self.cursor + buf.len();
-		buf.copy_from_slice(&self.region[range]);
 
-		self.cursor += available;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returns size of the module in the provided stream.
-pub fn peek_size(source: &[u8]) -> usize {
-	if source.len() < 9 {
-		return 0
-	}
+pub fn peek_size(source: &[u8]) -> usize { unreachable!() 
 
-	let mut cursor = 8;
-	loop {
-		let (new_cursor, section_id, section_len) = {
-			let mut peek_section = PeekSection { cursor: 0, region: &source[cursor..] };
-			let section_id: u8 = match super::VarUint7::deserialize(&mut peek_section) {
-				Ok(res) => res.into(),
-				Err(_) => break,
-			};
-			let section_len: u32 = match super::VarUint32::deserialize(&mut peek_section) {
-				Ok(res) => res.into(),
-				Err(_) => break,
-			};
 
-			(peek_section.cursor, section_id, section_len)
-		};
 
-		if section_id <= 11 && section_len > 0 {
-			let next_cursor = cursor + new_cursor + section_len as usize;
 
-			match next_cursor {
-				x if x > source.len() => break,
-				x if x == source.len() => {
-					cursor = next_cursor;
-					break
-				},
-				_ => {},
-			}
-			cursor = next_cursor;
-		} else {
-			break
-		}
-	}
 
-	cursor
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

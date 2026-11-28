@@ -40,9 +40,9 @@ pub trait ContextError<I>: Sized {
   /// Creates a new error from an input position, a static string and an existing error.
   /// This is used mainly in the [context] combinator, to add user friendly information
   /// to errors when backtracking through a parse tree
-  fn add_context(_input: I, _ctx: &'static str, other: Self) -> Self {
-    other
-  }
+  fn add_context(_input: I, _ctx: &'static str, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 /// This trait is required by the `map_res` combinator to integrate
@@ -64,9 +64,9 @@ pub struct Error<I> {
 
 impl<I> Error<I> {
   /// creates a new basic error
-  pub fn new(input: I, code: ErrorKind) -> Error<I> {
-    Error { input, code }
-  }
+  pub fn new(input: I, code: ErrorKind) -> Error<I> { unreachable!() 
+
+}
 }
 
 impl<I> ParseError<I> for Error<I> {
@@ -90,9 +90,9 @@ impl<I, E> FromExternalError<I, E> for Error<I> {
 
 /// The Display implementation allows the std::error::Error implementation
 impl<I: fmt::Display> fmt::Display for Error<I> {
-  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    write!(f, "error {:?} at: {}", self.code, self.input)
-  }
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -101,21 +101,21 @@ impl<I: fmt::Debug + fmt::Display> std::error::Error for Error<I> {}
 // for backward compatibility, keep those trait implementations
 // for the previously used error type
 impl<I> ParseError<I> for (I, ErrorKind) {
-  fn from_error_kind(input: I, kind: ErrorKind) -> Self {
-    (input, kind)
-  }
+  fn from_error_kind(input: I, kind: ErrorKind) -> Self { unreachable!() 
 
-  fn append(_: I, _: ErrorKind, other: Self) -> Self {
-    other
-  }
+}
+
+  fn append(_: I, _: ErrorKind, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<I> ContextError<I> for (I, ErrorKind) {}
 
 impl<I, E> FromExternalError<I, E> for (I, ErrorKind) {
-  fn from_external_error(input: I, kind: ErrorKind, _e: E) -> Self {
-    (input, kind)
-  }
+  fn from_external_error(input: I, kind: ErrorKind, _e: E) -> Self { unreachable!() 
+
+}
 }
 
 impl<I> ParseError<I> for () {
@@ -131,15 +131,15 @@ impl<I, E> FromExternalError<I, E> for () {
 }
 
 /// Creates an error from the input position and an [ErrorKind]
-pub fn make_error<I, E: ParseError<I>>(input: I, kind: ErrorKind) -> E {
-  E::from_error_kind(input, kind)
+pub fn make_error<I, E: ParseError<I>>(input: I, kind: ErrorKind) -> E { unreachable!() 
+
 }
 
 /// Combines an existing error with a new one created from the input
 /// position and an [ErrorKind]. This is useful when backtracking
 /// through a parse tree, accumulating error context on the way
-pub fn append_error<I, E: ParseError<I>>(input: I, kind: ErrorKind, other: E) -> E {
-  E::append(input, kind, other)
+pub fn append_error<I, E: ParseError<I>>(input: I, kind: ErrorKind, other: E) -> E { unreachable!() 
+
 }
 
 /// This error type accumulates errors and their position when backtracking
@@ -170,56 +170,56 @@ pub enum VerboseErrorKind {
 #[cfg(feature = "alloc")]
 #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
 impl<I> ParseError<I> for VerboseError<I> {
-  fn from_error_kind(input: I, kind: ErrorKind) -> Self {
-    VerboseError {
-      errors: vec![(input, VerboseErrorKind::Nom(kind))],
-    }
-  }
+  fn from_error_kind(input: I, kind: ErrorKind) -> Self { unreachable!() 
 
-  fn append(input: I, kind: ErrorKind, mut other: Self) -> Self {
-    other.errors.push((input, VerboseErrorKind::Nom(kind)));
-    other
-  }
 
-  fn from_char(input: I, c: char) -> Self {
-    VerboseError {
-      errors: vec![(input, VerboseErrorKind::Char(c))],
-    }
-  }
+
+}
+
+  fn append(input: I, kind: ErrorKind, mut other: Self) -> Self { unreachable!() 
+
+
+}
+
+  fn from_char(input: I, c: char) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
 impl<I> ContextError<I> for VerboseError<I> {
-  fn add_context(input: I, ctx: &'static str, mut other: Self) -> Self {
-    other.errors.push((input, VerboseErrorKind::Context(ctx)));
-    other
-  }
+  fn add_context(input: I, ctx: &'static str, mut other: Self) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
 impl<I, E> FromExternalError<I, E> for VerboseError<I> {
   /// Create a new error from an input position and an external error
-  fn from_external_error(input: I, kind: ErrorKind, _e: E) -> Self {
-    Self::from_error_kind(input, kind)
-  }
+  fn from_external_error(input: I, kind: ErrorKind, _e: E) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<I: fmt::Display> fmt::Display for VerboseError<I> {
-  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    writeln!(f, "Parse error:")?;
-    for (input, error) in &self.errors {
-      match error {
-        VerboseErrorKind::Nom(e) => writeln!(f, "{:?} at: {}", e, input)?,
-        VerboseErrorKind::Char(c) => writeln!(f, "expected '{}' at: {}", c, input)?,
-        VerboseErrorKind::Context(s) => writeln!(f, "in section '{}', at: {}", s, input)?,
-      }
-    }
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-    Ok(())
-  }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -251,112 +251,112 @@ where
 pub fn convert_error<I: core::ops::Deref<Target = str>>(
   input: I,
   e: VerboseError<I>,
-) -> crate::lib::std::string::String {
-  use crate::lib::std::fmt::Write;
-  use crate::traits::Offset;
+) -> crate::lib::std::string::String { unreachable!() 
 
-  let mut result = crate::lib::std::string::String::new();
 
-  for (i, (substring, kind)) in e.errors.iter().enumerate() {
-    let offset = input.offset(substring);
 
-    if input.is_empty() {
-      match kind {
-        VerboseErrorKind::Char(c) => {
-          write!(&mut result, "{}: expected '{}', got empty input\n\n", i, c)
-        }
-        VerboseErrorKind::Context(s) => write!(&mut result, "{}: in {}, got empty input\n\n", i, s),
-        VerboseErrorKind::Nom(e) => write!(&mut result, "{}: in {:?}, got empty input\n\n", i, e),
-      }
-    } else {
-      let prefix = &input.as_bytes()[..offset];
 
-      // Count the number of newlines in the first `offset` bytes of input
-      let line_number = prefix.iter().filter(|&&b| b == b'\n').count() + 1;
 
-      // Find the line that includes the subslice:
-      // Find the *last* newline before the substring starts
-      let line_begin = prefix
-        .iter()
-        .rev()
-        .position(|&b| b == b'\n')
-        .map(|pos| offset - pos)
-        .unwrap_or(0);
 
-      // Find the full line after that newline
-      let line = input[line_begin..]
-        .lines()
-        .next()
-        .unwrap_or(&input[line_begin..])
-        .trim_end();
 
-      // The (1-indexed) column number is the offset of our substring into that line
-      let column_number = line.offset(substring) + 1;
 
-      match kind {
-        VerboseErrorKind::Char(c) => {
-          if let Some(actual) = substring.chars().next() {
-            write!(
-              &mut result,
-              "{i}: at line {line_number}:\n\
-               {line}\n\
-               {caret:>column$}\n\
-               expected '{expected}', found {actual}\n\n",
-              i = i,
-              line_number = line_number,
-              line = line,
-              caret = '^',
-              column = column_number,
-              expected = c,
-              actual = actual,
-            )
-          } else {
-            write!(
-              &mut result,
-              "{i}: at line {line_number}:\n\
-               {line}\n\
-               {caret:>column$}\n\
-               expected '{expected}', got end of input\n\n",
-              i = i,
-              line_number = line_number,
-              line = line,
-              caret = '^',
-              column = column_number,
-              expected = c,
-            )
-          }
-        }
-        VerboseErrorKind::Context(s) => write!(
-          &mut result,
-          "{i}: at line {line_number}, in {context}:\n\
-             {line}\n\
-             {caret:>column$}\n\n",
-          i = i,
-          line_number = line_number,
-          context = s,
-          line = line,
-          caret = '^',
-          column = column_number,
-        ),
-        VerboseErrorKind::Nom(e) => write!(
-          &mut result,
-          "{i}: at line {line_number}, in {nom_err:?}:\n\
-             {line}\n\
-             {caret:>column$}\n\n",
-          i = i,
-          line_number = line_number,
-          nom_err = e,
-          line = line,
-          caret = '^',
-          column = column_number,
-        ),
-      }
-    }
-    // Because `write!` to a `String` is infallible, this `unwrap` is fine.
-    .unwrap();
-  }
 
-  result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Indicates which parser returned an error

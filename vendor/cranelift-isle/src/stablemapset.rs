@@ -47,9 +47,9 @@ impl<K, V> StableMap<K, V> {
 
 // NOTE: Can't auto-derive this
 impl<K, V> Default for StableMap<K, V> {
-    fn default() -> Self {
-        StableMap(HashMap::new())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V> StableMap<K, V> {
@@ -73,15 +73,15 @@ impl<K: Hash + Eq, V> StableMap<K, V> {
 impl<K: Hash + Eq, V> Index<&K> for StableMap<K, V> {
     type Output = V;
 
-    fn index(&self, index: &K) -> &Self::Output {
-        self.0.index(index)
-    }
+    fn index(&self, index: &K) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<K, V> From<HashMap<K, V>> for StableMap<K, V> {
-    fn from(map: HashMap<K, V>) -> Self {
-        StableMap(map)
-    }
+    fn from(map: HashMap<K, V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V> FromIterator<(K, V)> for StableMap<K, V> {

@@ -43,13 +43,13 @@ impl<T, F> Map<T, F> {
         Map { transport, fun }
     }
 
-    pub fn inner(&self) -> &T {
-        &self.transport
-    }
+    pub fn inner(&self) -> &T { unreachable!() 
 
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.transport
-    }
+}
+
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T, F, D> Transport for Map<T, F>

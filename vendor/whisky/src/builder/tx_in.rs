@@ -14,13 +14,13 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_plutus_script(&mut self, language_version: &LanguageVersion) -> &mut Self {
-        match language_version {
-            LanguageVersion::V1 => self.spending_plutus_script_v1(),
-            LanguageVersion::V2 => self.spending_plutus_script_v2(),
-            LanguageVersion::V3 => self.spending_plutus_script_v3(),
-        }
-    }
+    pub fn spending_plutus_script(&mut self, language_version: &LanguageVersion) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -29,10 +29,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_plutus_script_v1(&mut self) -> &mut Self {
-        self.adding_script_input = Some(LanguageVersion::V1);
-        self
-    }
+    pub fn spending_plutus_script_v1(&mut self) -> &mut Self { unreachable!() 
+
+
+}
     /// ## Transaction building method
     ///
     /// Indicate that the transaction is spending a Plutus script v2 in the TxBuilder instance
@@ -40,10 +40,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_plutus_script_v2(&mut self) -> &mut Self {
-        self.adding_script_input = Some(LanguageVersion::V2);
-        self
-    }
+    pub fn spending_plutus_script_v2(&mut self) -> &mut Self { unreachable!() 
+
+
+}
     /// ## Transaction building method
     ///
     /// Indicate that the transaction is spending a Plutus script v3 in the TxBuilder instance
@@ -51,10 +51,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_plutus_script_v3(&mut self) -> &mut Self {
-        self.adding_script_input = Some(LanguageVersion::V3);
-        self
-    }
+    pub fn spending_plutus_script_v3(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -124,48 +124,48 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_in_script(&mut self, script_cbor: &str) -> &mut Self {
-        let tx_in_item = self.tx_in_item.take();
-        if tx_in_item.is_none() {
-            panic!("Undefined input")
-        }
-        let tx_in_item = tx_in_item.unwrap();
-        match tx_in_item {
-            TxIn::PubKeyTxIn(input) => {
-                self.tx_in_item = Some(TxIn::SimpleScriptTxIn(SimpleScriptTxIn {
-                    tx_in: input.tx_in,
-                    simple_script_tx_in: SimpleScriptTxInParameter::ProvidedSimpleScriptSource(
-                        ProvidedSimpleScriptSource {
-                            script_cbor: script_cbor.to_string(),
-                        },
-                    ),
-                }))
-            }
-            TxIn::ScriptTxIn(mut input) => {
-                input.script_tx_in.script_source =
-                    Some(ScriptSource::ProvidedScriptSource(ProvidedScriptSource {
-                        script_cbor: script_cbor.to_string(),
-                        language_version: self
-                            .adding_script_input
-                            .clone()
-                            .expect("Plutus script must have version specified"),
-                    }));
-                self.adding_script_input = None;
-                self.tx_in_item = Some(TxIn::ScriptTxIn(input));
-            }
+    pub fn tx_in_script(&mut self, script_cbor: &str) -> &mut Self { unreachable!() 
 
-            // Technically this should be unreachable, but it's here for completeness
-            TxIn::SimpleScriptTxIn(mut input) => {
-                input.simple_script_tx_in = SimpleScriptTxInParameter::ProvidedSimpleScriptSource(
-                    ProvidedSimpleScriptSource {
-                        script_cbor: script_cbor.to_string(),
-                    },
-                );
-                self.tx_in_item = Some(TxIn::SimpleScriptTxIn(input));
-            }
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -178,32 +178,32 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_in_datum_value(&mut self, data: &WData) -> &mut Self {
-        let tx_in_item = self.tx_in_item.take();
-        if tx_in_item.is_none() {
-            panic!("Undefined input")
-        }
-        let tx_in_item = tx_in_item.unwrap();
-        match tx_in_item {
-            TxIn::PubKeyTxIn(_) => panic!("Datum cannot be defined for a pubkey tx in"),
-            TxIn::SimpleScriptTxIn(_) => {
-                panic!("Datum cannot be defined for a simple script tx in")
-            }
-            TxIn::ScriptTxIn(mut input) => match data.to_cbor() {
-                Ok(raw_data) => {
-                    input.script_tx_in.datum_source =
-                        Some(DatumSource::ProvidedDatumSource(ProvidedDatumSource {
-                            data: raw_data.to_string(),
-                        }));
-                    self.tx_in_item = Some(TxIn::ScriptTxIn(input));
-                }
-                Err(_) => {
-                    panic!("Error converting datum to CBOR");
-                }
-            },
-        }
-        self
-    }
+    pub fn tx_in_datum_value(&mut self, data: &WData) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -212,28 +212,28 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_in_inline_datum_present(&mut self) -> &mut Self {
-        let tx_in_item = self.tx_in_item.take();
-        if tx_in_item.is_none() {
-            panic!("Undefined input")
-        }
-        let tx_in_item = tx_in_item.unwrap();
-        match tx_in_item {
-            TxIn::PubKeyTxIn(_) => panic!("Datum cannot be defined for a pubkey tx in"),
-            TxIn::SimpleScriptTxIn(_) => {
-                panic!("Datum cannot be defined for a simple script tx in")
-            }
-            TxIn::ScriptTxIn(mut input) => {
-                input.script_tx_in.datum_source =
-                    Some(DatumSource::InlineDatumSource(InlineDatumSource {
-                        tx_hash: input.tx_in.tx_hash.clone(),
-                        tx_index: input.tx_in.tx_index,
-                    }));
-                self.tx_in_item = Some(TxIn::ScriptTxIn(input));
-            }
-        }
-        self
-    }
+    pub fn tx_in_inline_datum_present(&mut self) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -246,32 +246,32 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self {
-        let tx_in_item = self.tx_in_item.take();
-        if tx_in_item.is_none() {
-            panic!("Undefined input")
-        }
-        let tx_in_item = tx_in_item.unwrap();
-        match tx_in_item {
-            TxIn::PubKeyTxIn(_) => panic!("Redeemer cannot be defined for a pubkey tx in"),
-            TxIn::SimpleScriptTxIn(_) => {
-                panic!("Redeemer cannot be defined for a simple script tx in")
-            }
-            TxIn::ScriptTxIn(mut input) => match redeemer.data.to_cbor() {
-                Ok(raw_redeemer) => {
-                    input.script_tx_in.redeemer = Some(Redeemer {
-                        data: raw_redeemer,
-                        ex_units: redeemer.clone().ex_units,
-                    });
-                    self.tx_in_item = Some(TxIn::ScriptTxIn(input));
-                }
-                Err(_) => {
-                    panic!("Error converting redeemer to CBOR");
-                }
-            },
-        }
-        self
-    }
+    pub fn tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -293,38 +293,38 @@ impl TxBuilder {
         tx_index: u32,
         script_hash: &str,
         script_size: usize,
-    ) -> &mut Self {
-        let tx_in_item = self.tx_in_item.take();
-        if tx_in_item.is_none() {
-            panic!("Undefined output")
-        }
-        let tx_in_item = tx_in_item.unwrap();
-        match tx_in_item {
-            TxIn::PubKeyTxIn(_) => panic!("Script reference cannot be defined for a pubkey tx in"),
-            TxIn::SimpleScriptTxIn(_) => {
-                panic!("Script reference cannot be defined for a simple script tx in")
-            }
-            TxIn::ScriptTxIn(mut input) => {
-                input.script_tx_in.script_source =
-                    Some(ScriptSource::InlineScriptSource(InlineScriptSource {
-                        ref_tx_in: RefTxIn {
-                            tx_hash: tx_hash.to_string(),
-                            tx_index,
-                            // Script size is already accounted for in script source
-                            script_size: None,
-                        },
-                        script_hash: script_hash.to_string(),
-                        language_version: self
-                            .adding_script_input
-                            .clone()
-                            .expect("Plutus script must have version specified"),
-                        script_size,
-                    }));
-                self.tx_in_item = Some(TxIn::ScriptTxIn(input));
-            }
-        }
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -333,9 +333,9 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_reference_tx_in_inline_datum_present(&mut self) -> &mut Self {
-        self.tx_in_inline_datum_present()
-    }
+    pub fn spending_reference_tx_in_inline_datum_present(&mut self) -> &mut Self { unreachable!() 
+
+}
 
     /// ## Transaction building method
     ///
@@ -348,9 +348,9 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn spending_reference_tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self {
-        self.tx_in_redeemer_value(redeemer)
-    }
+    pub fn spending_reference_tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self { unreachable!() 
+
+}
 
     /// ## Transaction building method
     ///
@@ -370,14 +370,14 @@ impl TxBuilder {
         tx_hash: &str,
         tx_index: u32,
         script_size: Option<usize>,
-    ) -> &mut Self {
-        self.tx_builder_body.reference_inputs.push(RefTxIn {
-            tx_hash: tx_hash.to_string(),
-            tx_index,
-            script_size,
-        });
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///

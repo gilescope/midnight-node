@@ -45,22 +45,22 @@ impl Keypair {
 	/// produced by [`Keypair::to_bytes`], zeroing the input on success.
 	///
 	/// Note that this binary format is the same as `ed25519_dalek`'s and `ed25519_zebra`'s.
-	pub fn try_from_bytes(kp: &mut [u8]) -> Result<Keypair, DecodingError> {
-		let bytes = <[u8; 64]>::try_from(&*kp)
-			.map_err(|e| DecodingError::KeypairParseError(Box::new(e)))?;
+	pub fn try_from_bytes(kp: &mut [u8]) -> Result<Keypair, DecodingError> { unreachable!() 
 
-		ed25519::SigningKey::from_keypair_bytes(&bytes)
-			.map(|k| {
-				kp.zeroize();
-				Keypair(k)
-			})
-			.map_err(|e| DecodingError::KeypairParseError(Box::new(e)))
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Sign a message using the private key of this keypair.
-	pub fn sign(&self, msg: &[u8]) -> Vec<u8> {
-		self.0.sign(msg).to_bytes().to_vec()
-	}
+	pub fn sign(&self, msg: &[u8]) -> Vec<u8> { unreachable!() 
+
+}
 
 	/// Get the public key of this keypair.
 	pub fn public(&self) -> PublicKey {
@@ -68,24 +68,24 @@ impl Keypair {
 	}
 
 	/// Get the secret key of this keypair.
-	pub fn secret(&self) -> SecretKey {
-		SecretKey(self.0.to_bytes())
-	}
+	pub fn secret(&self) -> SecretKey { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Keypair {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.debug_struct("Keypair").field("public", &self.0.verifying_key()).finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 
 
 impl From<libp2p_ed25519::Keypair> for Keypair {
-	fn from(kp: libp2p_ed25519::Keypair) -> Self {
-		Self::try_from_bytes(&mut kp.to_bytes())
-			.expect("ed25519_dalek in substrate & libp2p to use the same format")
-	}
+	fn from(kp: libp2p_ed25519::Keypair) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Keypair> for libp2p_ed25519::Keypair {
@@ -97,9 +97,9 @@ impl From<Keypair> for libp2p_ed25519::Keypair {
 
 /// Demote an Ed25519 keypair to a secret key.
 impl From<Keypair> for SecretKey {
-	fn from(kp: Keypair) -> SecretKey {
-		SecretKey(kp.0.to_bytes())
-	}
+	fn from(kp: Keypair) -> SecretKey { unreachable!() 
+
+}
 }
 
 /// Promote an Ed25519 secret key into a keypair.
@@ -115,44 +115,44 @@ impl From<SecretKey> for Keypair {
 pub struct PublicKey(ed25519::VerifyingKey);
 
 impl fmt::Debug for PublicKey {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.write_str("PublicKey(compressed): ")?;
-		for byte in self.0.as_bytes() {
-			write!(f, "{byte:x}")?;
-		}
-		Ok(())
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl cmp::PartialEq for PublicKey {
-	fn eq(&self, other: &Self) -> bool {
-		self.0.as_bytes().eq(other.0.as_bytes())
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl hash::Hash for PublicKey {
-	fn hash<H: hash::Hasher>(&self, state: &mut H) {
-		self.0.as_bytes().hash(state);
-	}
+	fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl cmp::PartialOrd for PublicKey {
-	fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl cmp::Ord for PublicKey {
-	fn cmp(&self, other: &Self) -> cmp::Ordering {
-		self.0.as_bytes().cmp(other.0.as_bytes())
-	}
+	fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl PublicKey {
 	/// Verify the Ed25519 signature on a message using the public key.
-	pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool {
-		ed25519::Signature::try_from(sig).and_then(|s| self.0.verify(msg, &s)).is_ok()
-	}
+	pub fn verify(&self, msg: &[u8], sig: &[u8]) -> bool { unreachable!() 
+
+}
 
 	/// Convert the public key to a byte array in compressed form, i.e.
 	/// where one coordinate is represented by a single bit.
@@ -162,13 +162,13 @@ impl PublicKey {
 
 	/// Try to parse a public key from a byte array containing the actual key as produced by
 	/// `to_bytes`.
-	pub fn try_from_bytes(k: &[u8]) -> Result<PublicKey, DecodingError> {
-		let k =
-			<[u8; 32]>::try_from(k).map_err(|e| DecodingError::PublicKeyParseError(Box::new(e)))?;
-		ed25519::VerifyingKey::from_bytes(&k)
-			.map_err(|e| DecodingError::PublicKeyParseError(Box::new(e)))
-			.map(PublicKey)
-	}
+	pub fn try_from_bytes(k: &[u8]) -> Result<PublicKey, DecodingError> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Convert public key to `PeerId`.
 	pub fn to_peer_id(&self) -> PeerId {
@@ -181,10 +181,10 @@ impl PublicKey {
 
 
 impl From<libp2p_ed25519::PublicKey> for PublicKey {
-	fn from(k: libp2p_ed25519::PublicKey) -> Self {
-		Self::try_from_bytes(&k.to_bytes())
-			.expect("ed25519_dalek in substrate & libp2p to use the same format")
-	}
+	fn from(k: libp2p_ed25519::PublicKey) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<PublicKey> for libp2p_ed25519::PublicKey {
@@ -206,9 +206,9 @@ impl AsRef<[u8]> for SecretKey {
 }
 
 impl fmt::Debug for SecretKey {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "SecretKey")
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl SecretKey {
@@ -230,9 +230,9 @@ impl SecretKey {
 		Ok(SecretKey(secret))
 	}
 
-	pub fn to_bytes(&self) -> [u8; 32] {
-		self.0
-	}
+	pub fn to_bytes(&self) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 impl Drop for SecretKey {
@@ -244,17 +244,17 @@ impl Drop for SecretKey {
 
 
 impl From<libp2p_ed25519::SecretKey> for SecretKey {
-	fn from(sk: libp2p_ed25519::SecretKey) -> Self {
-		Self::try_from_bytes(&mut sk.as_ref().to_owned())
-			.expect("Ed25519 key to be 32 bytes length")
-	}
+	fn from(sk: libp2p_ed25519::SecretKey) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<SecretKey> for libp2p_ed25519::SecretKey {
-	fn from(sk: SecretKey) -> Self {
-		Self::try_from_bytes(&mut sk.to_bytes())
-			.expect("libp2p `SecretKey` to accept 32 bytes as Ed25519 key")
-	}
+	fn from(sk: SecretKey) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Error when decoding `ed25519`-related types.

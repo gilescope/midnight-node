@@ -55,30 +55,30 @@ pub struct Location {
 
 impl Location {
     /// The byte index of the error
-    pub fn index(&self) -> usize {
-        self.index
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// The line of the error
-    pub fn line(&self) -> usize {
-        self.line
-    }
+    pub fn line(&self) -> usize { unreachable!() 
+
+}
 
     /// The column of the error
-    pub fn column(&self) -> usize {
-        self.column
-    }
+    pub fn column(&self) -> usize { unreachable!() 
+
+}
 
     // This is to keep decoupled with the yaml crate
     #[doc(hidden)]
-    fn from_mark(mark: libyaml::Mark) -> Self {
-        Location {
-            index: mark.index() as usize,
-            // `line` and `column` returned from libyaml are 0-indexed but all error messages add +1 to this value
-            line: mark.line() as usize + 1,
-            column: mark.column() as usize + 1,
-        }
-    }
+    fn from_mark(mark: libyaml::Mark) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Error {
@@ -99,9 +99,9 @@ impl Error {
     /// assert_eq!(location.line(), 1);
     /// assert_eq!(location.column(), 1);
     /// ```
-    pub fn location(&self) -> Option<Location> {
-        self.0.location()
-    }
+    pub fn location(&self) -> Option<Location> { unreachable!() 
+
+}
 }
 
 pub(crate) fn new(inner: ErrorImpl) -> Error {
@@ -139,24 +139,24 @@ impl From<libyaml::Error> for Error {
 }
 
 impl From<emitter::Error> for Error {
-    fn from(err: emitter::Error) -> Self {
-        match err {
-            emitter::Error::Libyaml(err) => Self::from(err),
-            emitter::Error::Io(err) => new(ErrorImpl::Io(err)),
-        }
-    }
+    fn from(err: emitter::Error) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl StdError for Error {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        self.0.source()
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 impl Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.0.display(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Remove two layers of verbosity from the debug representation. Humans often
@@ -168,9 +168,9 @@ impl Debug for Error {
 }
 
 impl ser::Error for Error {
-    fn custom<T: Display>(msg: T) -> Self {
-        Error(Box::new(ErrorImpl::Message(msg.to_string(), None)))
-    }
+    fn custom<T: Display>(msg: T) -> Self { unreachable!() 
+
+}
 }
 
 impl de::Error for Error {
@@ -180,18 +180,18 @@ impl de::Error for Error {
 }
 
 impl ErrorImpl {
-    fn location(&self) -> Option<Location> {
-        self.mark().map(Location::from_mark)
-    }
+    fn location(&self) -> Option<Location> { unreachable!() 
 
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        match self {
-            ErrorImpl::Io(err) => err.source(),
-            ErrorImpl::FromUtf8(err) => err.source(),
-            ErrorImpl::Shared(err) => err.source(),
-            _ => None,
-        }
-    }
+}
+
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn mark(&self) -> Option<libyaml::Mark> {
         match self {
@@ -245,21 +245,21 @@ impl ErrorImpl {
         }
     }
 
-    fn display(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            ErrorImpl::Libyaml(err) => Display::fmt(err, f),
-            ErrorImpl::Shared(err) => err.display(f),
-            _ => {
-                self.message_no_mark(f)?;
-                if let Some(mark) = self.mark() {
-                    if mark.line() != 0 || mark.column() != 0 {
-                        write!(f, " at {}", mark)?;
-                    }
-                }
-                Ok(())
-            }
-        }
-    }
+    fn display(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn debug(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {

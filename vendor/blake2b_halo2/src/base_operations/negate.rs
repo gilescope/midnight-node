@@ -46,25 +46,25 @@ impl NegateConfig {
         offset: &mut usize,
         input: &AssignedBlake2bWord<F>,
         full_number_column: Column<Advice>,
-    ) -> Result<AssignedBlake2bWord<F>, Error> {
-        self.q_negate.enable(region, *offset)?;
-        AssignedBlake2bWord::copy_advice_word(
-            input,
-            region,
-            full_number_column,
-            *offset,
-            "Negation input",
-        )?;
-        *offset += 1;
+    ) -> Result<AssignedBlake2bWord<F>, Error> { unreachable!() 
 
-        let result_value: Value<Blake2bWord> =
-            input.value().map(|input| Blake2bWord(u64::MAX) - input);
 
-        let result_cell = region
-            .assign_advice(|| "Negation output", full_number_column, *offset, || result_value)?
-            .into();
 
-        *offset += 1;
-        Ok(result_cell)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

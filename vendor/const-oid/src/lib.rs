@@ -107,29 +107,29 @@ impl ObjectIdentifier {
     }
 
     /// Parse an OID from a slice of [`Arc`] values (i.e. integers).
-    pub fn from_arcs(arcs: impl IntoIterator<Item = Arc>) -> Result<Self> {
-        let mut encoder = Encoder::new();
+    pub fn from_arcs(arcs: impl IntoIterator<Item = Arc>) -> Result<Self> { unreachable!() 
 
-        for arc in arcs {
-            encoder = encoder.arc(arc)?;
-        }
 
-        encoder.finish()
-    }
+
+
+
+
+
+}
 
     /// Parse an OID from from its BER/DER encoding.
-    pub fn from_bytes(ber_bytes: &[u8]) -> Result<Self> {
-        Self::from_bytes_sized(ber_bytes)
-    }
+    pub fn from_bytes(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<const MAX_SIZE: usize> ObjectIdentifier<MAX_SIZE> {
     /// Parse an OID from from its BER/DER encoding.
     ///
     /// Returns `Err(Error::Length)` if bytes do not fit in `MAX_SIZE`.
-    pub fn from_bytes_sized(ber_bytes: &[u8]) -> Result<Self> {
-        ObjectIdentifierRef::from_bytes(ber_bytes)?.try_into()
-    }
+    pub fn from_bytes_sized(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 
     /// Get the BER/DER serialization of this OID as bytes.
     ///
@@ -145,16 +145,16 @@ impl<const MAX_SIZE: usize> ObjectIdentifier<MAX_SIZE> {
     }
 
     /// Get the parent OID of this one (if applicable).
-    pub fn parent(&self) -> Option<Self> {
-        let num_arcs = self.len().checked_sub(1)?;
-        let mut encoder = Encoder::new();
+    pub fn parent(&self) -> Option<Self> { unreachable!() 
 
-        for arc in self.arcs().take(num_arcs) {
-            encoder = encoder.arc(arc).ok()?;
-        }
 
-        encoder.finish().ok()
-    }
+
+
+
+
+
+
+}
 
     /// Push an additional arc onto this OID, returning the child OID.
     pub const fn push_arc(self, arc: Arc) -> Result<Self> {
@@ -190,67 +190,67 @@ impl<const MAX_SIZE: usize> ObjectIdentifier<MAX_SIZE> {
 }
 
 impl<const MAX_SIZE: usize> AsRef<[u8]> for ObjectIdentifier<MAX_SIZE> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<const MAX_SIZE: usize> AsRef<ObjectIdentifierRef> for ObjectIdentifier<MAX_SIZE> {
-    fn as_ref(&self) -> &ObjectIdentifierRef {
-        self.as_oid_ref()
-    }
+    fn as_ref(&self) -> &ObjectIdentifierRef { unreachable!() 
+
+}
 }
 
 impl<const MAX_SIZE: usize> Borrow<ObjectIdentifierRef> for ObjectIdentifier<MAX_SIZE> {
-    fn borrow(&self) -> &ObjectIdentifierRef {
-        self.as_oid_ref()
-    }
+    fn borrow(&self) -> &ObjectIdentifierRef { unreachable!() 
+
+}
 }
 
 impl<const MAX_SIZE: usize> Deref for ObjectIdentifier<MAX_SIZE> {
     type Target = ObjectIdentifierRef;
 
-    fn deref(&self) -> &ObjectIdentifierRef {
-        self.as_oid_ref()
-    }
+    fn deref(&self) -> &ObjectIdentifierRef { unreachable!() 
+
+}
 }
 
 impl FromStr for ObjectIdentifier {
     type Err = Error;
 
-    fn from_str(string: &str) -> Result<Self> {
-        Self::new(string)
-    }
+    fn from_str(string: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for ObjectIdentifier {
     type Error = Error;
 
-    fn try_from(ber_bytes: &[u8]) -> Result<Self> {
-        Self::from_bytes(ber_bytes)
-    }
+    fn try_from(ber_bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<const MAX_SIZE: usize> TryFrom<&ObjectIdentifierRef> for ObjectIdentifier<MAX_SIZE> {
     type Error = Error;
 
-    fn try_from(oid_ref: &ObjectIdentifierRef) -> Result<Self> {
-        let len = oid_ref.as_bytes().len();
+    fn try_from(oid_ref: &ObjectIdentifierRef) -> Result<Self> { unreachable!() 
 
-        if len > MAX_SIZE {
-            return Err(Error::Length);
-        }
 
-        let mut bytes = [0u8; MAX_SIZE];
-        bytes[..len].copy_from_slice(oid_ref.as_bytes());
 
-        let ber = Buffer {
-            bytes,
-            length: len as u8,
-        };
 
-        Ok(Self { ber })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const MAX_SIZE: usize> fmt::Debug for ObjectIdentifier<MAX_SIZE> {
@@ -269,26 +269,26 @@ impl<const MAX_SIZE: usize> fmt::Display for ObjectIdentifier<MAX_SIZE> {
 // Use the constructor to create a valid oid with at least 3 arcs.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for ObjectIdentifier {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        let first = u.int_in_range(0..=arcs::ARC_MAX_FIRST)?;
-        let second = u.int_in_range(0..=arcs::ARC_MAX_SECOND)?;
-        let third = u.arbitrary()?;
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-        let mut oid = Self::from_arcs([first, second, third])
-            .map_err(|_| arbitrary::Error::IncorrectFormat)?;
 
-        for arc in u.arbitrary_iter()? {
-            oid = oid
-                .push_arc(arc?)
-                .map_err(|_| arbitrary::Error::IncorrectFormat)?;
-        }
 
-        Ok(oid)
-    }
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        (Arc::size_hint(depth).0.saturating_mul(3), None)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// OID reference type: wrapper for the BER serialization.
@@ -303,12 +303,12 @@ impl ObjectIdentifierRef {
     /// Create an [`ObjectIdentifierRef`], validating that the provided byte slice contains a valid
     /// BER/DER encoding.
     // TODO(tarcieri): `const fn` support
-    pub fn from_bytes(ber: &[u8]) -> Result<&Self> {
-        // Ensure arcs are well-formed
-        let mut arcs = Arcs::new(ber);
-        while arcs.try_next()?.is_some() {}
-        Ok(Self::from_bytes_unchecked(ber))
-    }
+    pub fn from_bytes(ber: &[u8]) -> Result<&Self> { unreachable!() 
+
+
+
+
+}
 
     /// Create an [`ObjectIdentifierRef`] from the given byte slice without first checking that it
     /// contains valid BER/DER.
@@ -331,9 +331,9 @@ impl ObjectIdentifierRef {
     }
 
     /// Return the arc with the given index, if it exists.
-    pub fn arc(&self, index: usize) -> Option<Arc> {
-        self.arcs().nth(index)
-    }
+    pub fn arc(&self, index: usize) -> Option<Arc> { unreachable!() 
+
+}
 
     /// Iterate over the arcs (a.k.a. nodes) of an [`ObjectIdentifier`].
     ///
@@ -343,35 +343,35 @@ impl ObjectIdentifierRef {
     }
 
     /// Get the length of this [`ObjectIdentifier`] in arcs.
-    pub fn len(&self) -> usize {
-        self.arcs().count()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for ObjectIdentifierRef {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a, const MAX_SIZE: usize> From<&'a ObjectIdentifier<MAX_SIZE>> for &'a ObjectIdentifierRef {
-    fn from(oid: &'a ObjectIdentifier<MAX_SIZE>) -> &'a ObjectIdentifierRef {
-        oid.as_oid_ref()
-    }
+    fn from(oid: &'a ObjectIdentifier<MAX_SIZE>) -> &'a ObjectIdentifierRef { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for &'a ObjectIdentifierRef {
     type Error = Error;
 
-    fn try_from(ber_bytes: &'a [u8]) -> Result<Self> {
-        ObjectIdentifierRef::from_bytes(ber_bytes)
-    }
+    fn try_from(ber_bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ObjectIdentifierRef {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "ObjectIdentifierRef({self})")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ObjectIdentifierRef {
@@ -393,7 +393,7 @@ impl fmt::Display for ObjectIdentifierRef {
 }
 
 impl<const MAX_SIZE: usize> PartialEq<ObjectIdentifier<MAX_SIZE>> for ObjectIdentifierRef {
-    fn eq(&self, other: &ObjectIdentifier<MAX_SIZE>) -> bool {
-        self.as_bytes().eq(other.as_bytes())
-    }
+    fn eq(&self, other: &ObjectIdentifier<MAX_SIZE>) -> bool { unreachable!() 
+
+}
 }

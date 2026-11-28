@@ -61,9 +61,9 @@ impl HelperDef for LogHelper {
         _: &Context,
         _: &mut RenderContext<'reg, 'rc>,
         _: &mut dyn Output,
-    ) -> HelperResult {
-        Ok(())
-    }
+    ) -> HelperResult { unreachable!() 
+
+}
 }
 
 pub static LOG_HELPER: LogHelper = LogHelper;

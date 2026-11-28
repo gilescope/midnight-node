@@ -42,17 +42,17 @@ pub trait NewStreamCipher: Sized {
 
     /// Create new stream cipher instance from variable length key and nonce.
     #[inline]
-    fn new_var(key: &[u8], nonce: &[u8]) -> Result<Self, InvalidKeyNonceLength> {
-        let kl = Self::KeySize::to_usize();
-        let nl = Self::NonceSize::to_usize();
-        if key.len() != kl || nonce.len() != nl {
-            Err(InvalidKeyNonceLength)
-        } else {
-            let key = GenericArray::from_slice(key);
-            let nonce = GenericArray::from_slice(nonce);
-            Ok(Self::new(key, nonce))
-        }
-    }
+    fn new_var(key: &[u8], nonce: &[u8]) -> Result<Self, InvalidKeyNonceLength> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Synchronous stream cipher core trait.
@@ -66,12 +66,12 @@ pub trait SyncStreamCipher {
     /// If end of the keystream will be reached with the given data length,
     /// method will panic without modifying the provided `data`.
     #[inline]
-    fn apply_keystream(&mut self, data: &mut [u8]) {
-        let res = self.try_apply_keystream(data);
-        if res.is_err() {
-            panic!("stream cipher loop detected");
-        }
-    }
+    fn apply_keystream(&mut self, data: &mut [u8]) { unreachable!() 
+
+
+
+
+}
 
     /// Apply keystream to the data, but return an error if end of a keystream
     /// will be reached.
@@ -102,17 +102,17 @@ pub trait SyncStreamCipherSeek {
     ///
     /// # Panics
     /// If position can not be represented by type `T`
-    fn current_pos<T: SeekNum>(&self) -> T {
-        self.try_current_pos().unwrap()
-    }
+    fn current_pos<T: SeekNum>(&self) -> T { unreachable!() 
+
+}
 
     /// Seek to the given position
     ///
     /// # Panics
     /// If provided position value is bigger than keystream leangth
-    fn seek<T: SeekNum>(&mut self, pos: T) {
-        self.try_seek(pos).unwrap()
-    }
+    fn seek<T: SeekNum>(&mut self, pos: T) { unreachable!() 
+
+}
 }
 
 /// Stream cipher core trait which covers both synchronous and asynchronous
@@ -142,14 +142,14 @@ impl<C: SyncStreamCipher> StreamCipher for C {
 
 impl<C: SyncStreamCipher> SyncStreamCipher for &mut C {
     #[inline]
-    fn apply_keystream(&mut self, data: &mut [u8]) {
-        C::apply_keystream(self, data);
-    }
+    fn apply_keystream(&mut self, data: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn try_apply_keystream(&mut self, data: &mut [u8]) -> Result<(), LoopError> {
-        C::try_apply_keystream(self, data)
-    }
+    fn try_apply_keystream(&mut self, data: &mut [u8]) -> Result<(), LoopError> { unreachable!() 
+
+}
 }
 
 /// Trait for initializing a stream cipher from a block cipher
@@ -190,9 +190,9 @@ where
     fn from_block_cipher_mut(
         cipher: Self::BlockCipher,
         nonce: &GenericArray<u8, Self::NonceSize>,
-    ) -> C {
-        C::from_block_cipher(cipher, nonce)
-    }
+    ) -> C { unreachable!() 
+
+}
 }
 
 impl<C> NewStreamCipher for C
@@ -203,25 +203,25 @@ where
     type KeySize = <<Self as FromBlockCipherMut>::BlockCipher as NewBlockCipher>::KeySize;
     type NonceSize = <Self as FromBlockCipherMut>::NonceSize;
 
-    fn new(key: &Key<Self>, nonce: &Nonce<Self>) -> C {
-        C::from_block_cipher_mut(
-            <<Self as FromBlockCipherMut>::BlockCipher as NewBlockCipher>::new(key),
-            nonce,
-        )
-    }
+    fn new(key: &Key<Self>, nonce: &Nonce<Self>) -> C { unreachable!() 
 
-    fn new_var(key: &[u8], nonce: &[u8]) -> Result<Self, InvalidKeyNonceLength> {
-        if nonce.len() != Self::NonceSize::USIZE {
-            Err(InvalidKeyNonceLength)
-        } else {
-            C::BlockCipher::new_varkey(key)
-                .map_err(|_| InvalidKeyNonceLength)
-                .map(|cipher| {
-                    let nonce = GenericArray::from_slice(nonce);
-                    Self::from_block_cipher_mut(cipher, nonce)
-                })
-        }
-    }
+
+
+
+}
+
+    fn new_var(key: &[u8], nonce: &[u8]) -> Result<Self, InvalidKeyNonceLength> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trait implemented for numeric types which can be used with the

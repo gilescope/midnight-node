@@ -32,48 +32,48 @@ pub struct ProducersSection {
 
 impl ProducersSection {
     /// Construct an empty encoder for the producers custom section.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add a field to the section. The spec recommends names for this section
     /// are "language", "processed-by", and "sdk".  Each field in section must
     /// have a unique name.
-    pub fn field(&mut self, name: &str, values: &ProducersField) -> &mut Self {
-        name.encode(&mut self.bytes);
-        values.encode(&mut self.bytes);
-        self.num_fields += 1;
-        self
-    }
+    pub fn field(&mut self, name: &str, values: &ProducersField) -> &mut Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for ProducersSection {
-    fn default() -> Self {
-        Self {
-            bytes: Vec::new(),
-            num_fields: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Encode for ProducersSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let mut data = Vec::new();
-        self.num_fields.encode(&mut data);
-        data.extend(&self.bytes);
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
 
-        CustomSection {
-            name: "producers".into(),
-            data: Cow::Borrowed(&data),
-        }
-        .encode(sink);
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl Section for ProducersSection {
-    fn id(&self) -> u8 {
-        SectionId::Custom.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// The value of a field in the producers custom section
@@ -85,35 +85,35 @@ pub struct ProducersField {
 
 impl ProducersField {
     /// Construct an empty encoder for a producers field value
-    pub fn new() -> Self {
-        ProducersField::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add a value to the field encoder. Each value in a field must have a
     /// unique name. If there is no sensible value for `version`, use the
     /// empty string.
-    pub fn value(&mut self, name: &str, version: &str) -> &mut Self {
-        name.encode(&mut self.bytes);
-        version.encode(&mut self.bytes);
-        self.num_values += 1;
-        self
-    }
+    pub fn value(&mut self, name: &str, version: &str) -> &mut Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for ProducersField {
-    fn default() -> Self {
-        Self {
-            bytes: Vec::new(),
-            num_values: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Encode for ProducersField {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.num_values.encode(sink);
-        sink.extend(&self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

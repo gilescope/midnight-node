@@ -66,11 +66,11 @@ impl<D: FixedOutput + Default + Update + HashMarker> Digest for D {
     fn new_with_prefix(data: impl AsRef<[u8]>) -> Self
     where
         Self: Default + Sized,
-    {
-        let mut h = Self::default();
-        h.update(data.as_ref());
-        h
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn update(&mut self, data: impl AsRef<[u8]>) {
@@ -97,30 +97,30 @@ impl<D: FixedOutput + Default + Update + HashMarker> Digest for D {
     fn finalize_reset(&mut self) -> Output<Self>
     where
         Self: FixedOutputReset,
-    {
-        FixedOutputReset::finalize_fixed_reset(self)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn finalize_into_reset(&mut self, out: &mut Output<Self>)
     where
         Self: FixedOutputReset,
-    {
-        FixedOutputReset::finalize_into_reset(self, out);
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn reset(&mut self)
     where
         Self: Reset,
-    {
-        Reset::reset(self);
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn output_size() -> usize {
-        Self::OutputSize::to_usize()
-    }
+    fn output_size() -> usize { unreachable!() 
+
+}
 
     #[inline]
     fn digest(data: impl AsRef<[u8]>) -> Output<Self> {
@@ -139,21 +139,21 @@ pub trait DynDigest {
 
     /// Retrieve result and reset hasher instance
     #[cfg(feature = "alloc")]
-    fn finalize_reset(&mut self) -> Box<[u8]> {
-        let mut result = vec![0; self.output_size()];
-        self.finalize_into_reset(&mut result).unwrap();
-        result.into_boxed_slice()
-    }
+    fn finalize_reset(&mut self) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 
     /// Retrieve result and consume boxed hasher instance
     #[cfg(feature = "alloc")]
     #[allow(clippy::boxed_local)]
     #[must_use]
-    fn finalize(mut self: Box<Self>) -> Box<[u8]> {
-        let mut result = vec![0; self.output_size()];
-        self.finalize_into_reset(&mut result).unwrap();
-        result.into_boxed_slice()
-    }
+    fn finalize(mut self: Box<Self>) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 
     /// Write result into provided array and consume the hasher instance.
     ///
@@ -179,55 +179,55 @@ pub trait DynDigest {
 }
 
 impl<D: Update + FixedOutputReset + Reset + Clone + 'static> DynDigest for D {
-    fn update(&mut self, data: &[u8]) {
-        Update::update(self, data);
-    }
+    fn update(&mut self, data: &[u8]) { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    fn finalize_reset(&mut self) -> Box<[u8]> {
-        FixedOutputReset::finalize_fixed_reset(self)
-            .to_vec()
-            .into_boxed_slice()
-    }
+    fn finalize_reset(&mut self) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "alloc")]
-    fn finalize(self: Box<Self>) -> Box<[u8]> {
-        FixedOutput::finalize_fixed(*self)
-            .to_vec()
-            .into_boxed_slice()
-    }
+    fn finalize(self: Box<Self>) -> Box<[u8]> { unreachable!() 
 
-    fn finalize_into(self, buf: &mut [u8]) -> Result<(), InvalidBufferSize> {
-        buf.try_into()
-            .map_err(|_| InvalidBufferSize)
-            .map(|buf| FixedOutput::finalize_into(self, buf))
-    }
 
-    fn finalize_into_reset(&mut self, buf: &mut [u8]) -> Result<(), InvalidBufferSize> {
-        let buf = <&mut Output<Self>>::try_from(buf).map_err(|_| InvalidBufferSize)?;
-        FixedOutputReset::finalize_into_reset(self, buf);
-        Ok(())
-    }
 
-    fn reset(&mut self) {
-        Reset::reset(self);
-    }
+}
 
-    fn output_size(&self) -> usize {
-        <Self as OutputSizeUser>::OutputSize::to_usize()
-    }
+    fn finalize_into(self, buf: &mut [u8]) -> Result<(), InvalidBufferSize> { unreachable!() 
+
+
+
+}
+
+    fn finalize_into_reset(&mut self, buf: &mut [u8]) -> Result<(), InvalidBufferSize> { unreachable!() 
+
+
+
+}
+
+    fn reset(&mut self) { unreachable!() 
+
+}
+
+    fn output_size(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    fn box_clone(&self) -> Box<dyn DynDigest> {
-        Box::new(self.clone())
-    }
+    fn box_clone(&self) -> Box<dyn DynDigest> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Clone for Box<dyn DynDigest> {
-    fn clone(&self) -> Self {
-        self.box_clone()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Convenience wrapper trait around [DynDigest] and [DynAssociatedOid].

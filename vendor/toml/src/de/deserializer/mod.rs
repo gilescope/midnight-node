@@ -47,9 +47,9 @@ impl<'i> Deserializer<'i> {
 
     /// Deprecated, replaced with [`Deserializer::parse`]
     #[deprecated(since = "0.9.0", note = "replaced with `Deserializer::parse`")]
-    pub fn new(raw: &'i str) -> Result<Self, Error> {
-        Self::parse(raw)
-    }
+    pub fn new(raw: &'i str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     fn into_table_de(self) -> ValueDeserializer<'i> {
         ValueDeserializer::with_parts(DeValue::Table(self.root), self.span)
@@ -57,15 +57,15 @@ impl<'i> Deserializer<'i> {
 }
 
 impl<'i> From<Spanned<DeTable<'i>>> for Deserializer<'i> {
-    fn from(root: Spanned<DeTable<'i>>) -> Self {
-        let span = root.span();
-        let root = root.into_inner();
-        Self {
-            span,
-            root,
-            raw: None,
-        }
-    }
+    fn from(root: Spanned<DeTable<'i>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
@@ -89,15 +89,15 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let raw = self.raw;
-        self.into_table_de()
-            .deserialize_option(visitor)
-            .map_err(|mut e: Self::Error| {
-                e.set_input(raw);
-                e
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -106,15 +106,15 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let raw = self.raw;
-        self.into_table_de()
-            .deserialize_newtype_struct(name, visitor)
-            .map_err(|mut e: Self::Error| {
-                e.set_input(raw);
-                e
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -143,15 +143,15 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let raw = self.raw;
-        self.into_table_de()
-            .deserialize_enum(name, variants, visitor)
-            .map_err(|mut e: Self::Error| {
-                e.set_input(raw);
-                e
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     serde_core::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string seq
@@ -163,15 +163,15 @@ impl<'de> serde_core::Deserializer<'de> for Deserializer<'de> {
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Deserializer<'de> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeTable<'de>> {
     type Deserializer = Deserializer<'de>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        Deserializer::from(self)
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }

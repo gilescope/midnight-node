@@ -89,108 +89,108 @@ mod v1 {
 
 	impl<T: Config> UncheckedOnRuntimeUpgrade for VersionUncheckedMigrateToV1<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			log::trace!(target: crate::inclusion::LOG_TARGET, "Running pre_upgrade() for inclusion MigrateToV1");
-			let candidates_before_upgrade = V0PendingAvailability::<T>::iter().count();
-			let commitments_before_upgrade = V0PendingAvailabilityCommitments::<T>::iter().count();
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-			if candidates_before_upgrade != commitments_before_upgrade {
-				log::warn!(
-					target: crate::inclusion::LOG_TARGET,
-					"Number of pending candidates differ from the number of pending commitments. {} vs {}",
-					candidates_before_upgrade,
-					commitments_before_upgrade
-				);
-			}
 
-			Ok((candidates_before_upgrade as u32).encode())
-		}
 
-		fn on_runtime_upgrade() -> Weight {
-			let mut weight: Weight = Weight::zero();
 
-			let v0_candidates: Vec<_> = V0PendingAvailability::<T>::drain().collect();
 
-			for (para_id, candidate) in v0_candidates {
-				let commitments = V0PendingAvailabilityCommitments::<T>::take(para_id);
-				// One write for each removal (one candidate and one commitment).
-				weight = weight.saturating_add(T::DbWeight::get().writes(2));
 
-				if let Some(commitments) = commitments {
-					let mut per_para = VecDeque::new();
-					per_para.push_back(V1CandidatePendingAvailability {
-						core: candidate.core,
-						hash: candidate.hash,
-						descriptor: candidate.descriptor,
-						availability_votes: candidate.availability_votes,
-						backers: candidate.backers,
-						relay_parent_number: candidate.relay_parent_number,
-						backed_in_number: candidate.backed_in_number,
-						backing_group: candidate.backing_group,
-						commitments,
-					});
-					V1PendingAvailability::<T>::insert(para_id, per_para);
 
-					weight = weight.saturating_add(T::DbWeight::get().writes(1));
-				}
-			}
 
-			// should've already been drained by the above for loop, but as a sanity check, in case
-			// there are more commitments than candidates.
-			// V0PendingAvailabilityCommitments should not contain too many keys so removing
-			// everything at once should be safe
-			let res = V0PendingAvailabilityCommitments::<T>::clear(u32::MAX, None);
-			weight = weight.saturating_add(
-				T::DbWeight::get().reads_writes(res.loops as u64, res.backend as u64),
-			);
 
-			// AvailabilityBitfields should not contain too many keys so removing everything at once
-			// should be safe.
-			let res = AvailabilityBitfields::<T>::clear(u32::MAX, None);
-			weight = weight.saturating_add(
-				T::DbWeight::get().reads_writes(res.loops as u64, res.backend as u64),
-			);
 
-			weight
-		}
+
+
+
+
+}
+
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			log::trace!(target: crate::inclusion::LOG_TARGET, "Running post_upgrade() for inclusion MigrateToV1");
-			ensure!(
-				Pallet::<T>::on_chain_storage_version() >= StorageVersion::new(1),
-				"Storage version should be >= 1 after the migration"
-			);
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-			let candidates_before_upgrade =
-				u32::decode(&mut &state[..]).expect("Was properly encoded") as usize;
-			let candidates_after_upgrade = V1PendingAvailability::<T>::iter().fold(
-				0usize,
-				|mut acc, (_paraid, para_candidates)| {
-					acc += para_candidates.len();
-					acc
-				},
-			);
 
-			ensure!(
-				candidates_before_upgrade == candidates_after_upgrade,
-				"Number of pending candidates should be the same as the one before the upgrade."
-			);
-			ensure!(
-				V0PendingAvailability::<T>::iter().next() == None,
-				"Pending availability candidates storage v0 should have been removed"
-			);
-			ensure!(
-				V0PendingAvailabilityCommitments::<T>::iter().next() == None,
-				"Pending availability commitments storage should have been removed"
-			);
-			ensure!(
-				AvailabilityBitfields::<T>::iter().next() == None,
-				"Availability bitfields storage should have been removed"
-			);
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	/// Migrate to v1 inclusion module storage.

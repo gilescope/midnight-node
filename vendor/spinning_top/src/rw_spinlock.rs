@@ -29,28 +29,28 @@ const EXCLUSIVE: usize = 1;
 
 impl<R: Relax> RawRwSpinlock<R> {
     #[inline]
-    fn is_locked_shared(&self) -> bool {
-        self.lock.load(Ordering::Relaxed) & !(EXCLUSIVE | UPGRADABLE) != 0
-    }
+    fn is_locked_shared(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn is_locked_upgradable(&self) -> bool {
-        self.lock.load(Ordering::Relaxed) & UPGRADABLE == UPGRADABLE
-    }
+    fn is_locked_upgradable(&self) -> bool { unreachable!() 
+
+}
 
     /// Acquire a shared lock, returning the new lock value.
     #[inline]
-    fn acquire_shared(&self) -> usize {
-        let value = self.lock.fetch_add(SHARED, Ordering::Acquire);
+    fn acquire_shared(&self) -> usize { unreachable!() 
 
-        // An arbitrary cap that allows us to catch overflows long before they happen
-        if value > usize::MAX / 2 {
-            self.lock.fetch_sub(SHARED, Ordering::Relaxed);
-            panic!("Too many shared locks, cannot safely proceed");
-        }
 
-        value
-    }
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<R: Relax> RawRwLock for RawRwSpinlock<R> {
@@ -63,160 +63,160 @@ unsafe impl<R: Relax> RawRwLock for RawRwSpinlock<R> {
     type GuardMarker = GuardSend;
 
     #[inline]
-    fn lock_shared(&self) {
-        let mut relax = R::default();
+    fn lock_shared(&self) { unreachable!() 
 
-        while !self.try_lock_shared() {
-            relax.relax();
-        }
-    }
 
-    #[inline]
-    fn try_lock_shared(&self) -> bool {
-        let value = self.acquire_shared();
 
-        let acquired = value & EXCLUSIVE != EXCLUSIVE;
 
-        if !acquired {
-            unsafe {
-                self.unlock_shared();
-            }
-        }
 
-        acquired
-    }
+}
 
     #[inline]
-    unsafe fn unlock_shared(&self) {
-        debug_assert!(self.is_locked_shared());
+    fn try_lock_shared(&self) -> bool { unreachable!() 
 
-        self.lock.fetch_sub(SHARED, Ordering::Release);
-    }
 
-    #[inline]
-    fn lock_exclusive(&self) {
-        let mut relax = R::default();
 
-        while !self.try_lock_exclusive() {
-            relax.relax();
-        }
-    }
 
-    #[inline]
-    fn try_lock_exclusive(&self) -> bool {
-        self.lock
-            .compare_exchange(0, EXCLUSIVE, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn unlock_exclusive(&self) {
-        debug_assert!(self.is_locked_exclusive());
+    unsafe fn unlock_shared(&self) { unreachable!() 
 
-        self.lock.fetch_and(!EXCLUSIVE, Ordering::Release);
-    }
 
-    #[inline]
-    fn is_locked(&self) -> bool {
-        self.lock.load(Ordering::Relaxed) != 0
-    }
+
+}
 
     #[inline]
-    fn is_locked_exclusive(&self) -> bool {
-        self.lock.load(Ordering::Relaxed) & EXCLUSIVE == EXCLUSIVE
-    }
+    fn lock_exclusive(&self) { unreachable!() 
+
+
+
+
+
+}
+
+    #[inline]
+    fn try_lock_exclusive(&self) -> bool { unreachable!() 
+
+
+
+}
+
+    #[inline]
+    unsafe fn unlock_exclusive(&self) { unreachable!() 
+
+
+
+}
+
+    #[inline]
+    fn is_locked(&self) -> bool { unreachable!() 
+
+}
+
+    #[inline]
+    fn is_locked_exclusive(&self) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl<R: Relax> RawRwLockRecursive for RawRwSpinlock<R> {
     #[inline]
-    fn lock_shared_recursive(&self) {
-        self.lock_shared();
-    }
+    fn lock_shared_recursive(&self) { unreachable!() 
+
+}
 
     #[inline]
-    fn try_lock_shared_recursive(&self) -> bool {
-        self.try_lock_shared()
-    }
+    fn try_lock_shared_recursive(&self) -> bool { unreachable!() 
+
+}
 }
 
 unsafe impl<R: Relax> RawRwLockDowngrade for RawRwSpinlock<R> {
     #[inline]
-    unsafe fn downgrade(&self) {
-        // Reserve the shared guard for ourselves
-        self.acquire_shared();
+    unsafe fn downgrade(&self) { unreachable!() 
 
-        unsafe {
-            self.unlock_exclusive();
-        }
-    }
+
+
+
+
+
+}
 }
 
 unsafe impl<R: Relax> RawRwLockUpgrade for RawRwSpinlock<R> {
     #[inline]
-    fn lock_upgradable(&self) {
-        let mut relax = R::default();
+    fn lock_upgradable(&self) { unreachable!() 
 
-        while !self.try_lock_upgradable() {
-            relax.relax();
-        }
-    }
 
-    #[inline]
-    fn try_lock_upgradable(&self) -> bool {
-        let value = self.lock.fetch_or(UPGRADABLE, Ordering::Acquire);
 
-        let acquired = value & (UPGRADABLE | EXCLUSIVE) == 0;
 
-        if !acquired && value & UPGRADABLE == 0 {
-            unsafe {
-                self.unlock_upgradable();
-            }
-        }
 
-        acquired
-    }
+}
 
     #[inline]
-    unsafe fn unlock_upgradable(&self) {
-        debug_assert!(self.is_locked_upgradable());
+    fn try_lock_upgradable(&self) -> bool { unreachable!() 
 
-        self.lock.fetch_and(!UPGRADABLE, Ordering::Release);
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn upgrade(&self) {
-        let mut relax = R::default();
+    unsafe fn unlock_upgradable(&self) { unreachable!() 
 
-        while !self.try_upgrade() {
-            relax.relax();
-        }
-    }
+
+
+}
 
     #[inline]
-    unsafe fn try_upgrade(&self) -> bool {
-        self.lock
-            .compare_exchange(UPGRADABLE, EXCLUSIVE, Ordering::Acquire, Ordering::Relaxed)
-            .is_ok()
-    }
+    unsafe fn upgrade(&self) { unreachable!() 
+
+
+
+
+
+}
+
+    #[inline]
+    unsafe fn try_upgrade(&self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl<R: Relax> RawRwLockUpgradeDowngrade for RawRwSpinlock<R> {
     #[inline]
-    unsafe fn downgrade_upgradable(&self) {
-        self.acquire_shared();
+    unsafe fn downgrade_upgradable(&self) { unreachable!() 
 
-        unsafe {
-            self.unlock_upgradable();
-        }
-    }
+
+
+
+
+}
 
     #[inline]
-    unsafe fn downgrade_to_upgradable(&self) {
-        debug_assert!(self.is_locked_exclusive());
+    unsafe fn downgrade_to_upgradable(&self) { unreachable!() 
 
-        self.lock
-            .fetch_xor(UPGRADABLE | EXCLUSIVE, Ordering::Release);
-    }
+
+
+
+}
 }
 
 /// A [`lock_api::RwLock`] based on [`RawRwSpinlock`].

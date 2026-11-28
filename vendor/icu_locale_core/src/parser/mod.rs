@@ -84,11 +84,11 @@ impl<'a> SubtagIterator<'a> {
 impl<'a> Iterator for SubtagIterator<'a> {
     type Item = &'a [u8];
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let (s, res) = self.next_const();
-        *self = s;
-        res
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

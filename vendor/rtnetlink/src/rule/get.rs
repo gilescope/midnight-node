@@ -21,22 +21,22 @@ pub struct RuleGetRequest {
 }
 
 impl RuleGetRequest {
-    pub(crate) fn new(handle: Handle, ip_version: IpVersion) -> Self {
-        let mut message = RuleMessage::default();
-        message.header.family = ip_version.family();
+    pub(crate) fn new(handle: Handle, ip_version: IpVersion) -> Self { unreachable!() 
 
-        message.header.dst_len = 0;
-        message.header.src_len = 0;
-        message.header.tos = 0;
-        message.header.action = RuleAction::Unspec;
-        message.header.table = RouteHeader::RT_TABLE_UNSPEC;
 
-        RuleGetRequest { handle, message }
-    }
 
-    pub fn message_mut(&mut self) -> &mut RuleMessage {
-        &mut self.message
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut RuleMessage { unreachable!() 
+
+}
 
     pub fn execute(self) -> impl Stream<Item = Result<RuleMessage, Error>> {
         let RuleGetRequest {

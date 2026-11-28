@@ -39,26 +39,26 @@ pub struct LookupIp(Lookup);
 
 impl LookupIp {
     /// Returns a borrowed iterator of the returned IPs
-    pub fn iter(&self) -> LookupIpIter<'_> {
-        LookupIpIter(self.0.iter())
-    }
+    pub fn iter(&self) -> LookupIpIter<'_> { unreachable!() 
+
+}
 
     /// Returns a reference to the `Query` that was used to produce this result.
-    pub fn query(&self) -> &Query {
-        self.0.query()
-    }
+    pub fn query(&self) -> &Query { unreachable!() 
+
+}
 
     /// Returns the `Instant` at which this lookup is no longer valid.
-    pub fn valid_until(&self) -> Instant {
-        self.0.valid_until()
-    }
+    pub fn valid_until(&self) -> Instant { unreachable!() 
+
+}
 
     /// Return a reference to the inner lookup
     ///
     /// This can be useful for getting all records from the request
-    pub fn as_lookup(&self) -> &Lookup {
-        &self.0
-    }
+    pub fn as_lookup(&self) -> &Lookup { unreachable!() 
+
+}
 }
 
 impl From<Lookup> for LookupIp {
@@ -68,9 +68,9 @@ impl From<Lookup> for LookupIp {
 }
 
 impl From<LookupIp> for Lookup {
-    fn from(lookup: LookupIp) -> Self {
-        lookup.0
-    }
+    fn from(lookup: LookupIp) -> Self { unreachable!() 
+
+}
 }
 
 /// Borrowed view of set of IPs returned from a LookupIp
@@ -79,15 +79,15 @@ pub struct LookupIpIter<'i>(pub(crate) LookupIter<'i>);
 impl Iterator for LookupIpIter<'_> {
     type Item = IpAddr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let iter: &mut _ = &mut self.0;
-        iter.filter_map(|rdata| match *rdata {
-            RData::A(ip) => Some(IpAddr::from(Ipv4Addr::from(ip))),
-            RData::AAAA(ip) => Some(IpAddr::from(Ipv6Addr::from(ip))),
-            _ => None,
-        })
-        .next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl IntoIterator for LookupIp {

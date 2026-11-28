@@ -25,9 +25,9 @@ where
     type Response = M2;
     type Future = T::Future;
 
-    fn call(&mut self, request: Request<M1>) -> Self::Future {
-        Service::call(self, request)
-    }
+    fn call(&mut self, request: Request<M1>) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// A specialization of tower_service::Service.
@@ -57,9 +57,9 @@ where
     type ResponseStream = S;
     type Future = T::Future;
 
-    fn call(&mut self, request: Request<M1>) -> Self::Future {
-        Service::call(self, request)
-    }
+    fn call(&mut self, request: Request<M1>) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// A specialization of tower_service::Service.
@@ -84,9 +84,9 @@ where
     type Response = M2;
     type Future = T::Future;
 
-    fn call(&mut self, request: Request<Streaming<M1>>) -> Self::Future {
-        Service::call(self, request)
-    }
+    fn call(&mut self, request: Request<Streaming<M1>>) -> Self::Future { unreachable!() 
+
+}
 }
 
 /// A specialization of tower_service::Service.
@@ -116,7 +116,7 @@ where
     type ResponseStream = S;
     type Future = T::Future;
 
-    fn call(&mut self, request: Request<Streaming<M1>>) -> Self::Future {
-        Service::call(self, request)
-    }
+    fn call(&mut self, request: Request<Streaming<M1>>) -> Self::Future { unreachable!() 
+
+}
 }

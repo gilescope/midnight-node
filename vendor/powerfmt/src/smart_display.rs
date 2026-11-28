@@ -280,18 +280,18 @@ pub struct FormatterOptions {
 }
 
 impl Debug for FormatterOptions {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        f.debug_struct("FormatterOptions")
-            .field("fill", &self.fill)
-            .field("align", &self.align())
-            .field("width", &self.width())
-            .field("precision", &self.precision())
-            .field("sign_plus", &self.sign_plus())
-            .field("sign_minus", &self.sign_minus())
-            .field("alternate", &self.alternate())
-            .field("sign_aware_zero_pad", &self.sign_aware_zero_pad())
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for FormatterOptions {
@@ -511,12 +511,12 @@ where
     T: SmartDisplay,
     T::Metadata: Debug,
 {
-    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        f.debug_struct("Metadata")
-            .field("unpadded_width", &self.unpadded_width)
-            .field("metadata", &self.metadata)
-            .finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Clone for Metadata<'_, T>
@@ -524,13 +524,13 @@ where
     T: SmartDisplay,
     T::Metadata: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            unpadded_width: self.unpadded_width,
-            metadata: self.metadata.clone(),
-            _value: self._value,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Copy for Metadata<'_, T>
@@ -587,9 +587,9 @@ impl Metadata<'_, Infallible> {
     pub fn unpadded_width_of<T>(value: T, f: FormatterOptions) -> usize
     where
         T: SmartDisplay,
-    {
-        value.metadata(f).unpadded_width
-    }
+    { unreachable!() 
+
+}
 
     /// Obtain the width of the value after padding, given the formatter options.
     pub fn padded_width_of<T>(value: T, f: FormatterOptions) -> usize
@@ -679,9 +679,9 @@ pub trait SmartDisplay: Display {
     /// formatter.
     ///
     /// If the metadata is not needed, you should implement the `fmt` method instead.
-    fn fmt_with_metadata(&self, f: &mut Formatter<'_>, _metadata: Metadata<'_, Self>) -> Result {
-        SmartDisplay::fmt(self, f)
-    }
+    fn fmt_with_metadata(&self, f: &mut Formatter<'_>, _metadata: Metadata<'_, Self>) -> Result { unreachable!() 
+
+}
 
     /// Format the value using the given formatter. This is the same as [`Display::fmt`].
     ///

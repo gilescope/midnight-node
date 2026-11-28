@@ -40,10 +40,10 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
 pub(crate) fn read_committed<S: SelfEmulation>(
     layouter: &mut impl Layouter<S::F>,
     transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<Committed<S>, Error> {
-    let trash_commitment = transcript_gadget.read_point(layouter)?;
+) -> Result<Committed<S>, Error> { unreachable!() 
 
-    Ok(Committed { trash_commitment })
+
+
 }
 
 impl<S: SelfEmulation> Committed<S> {
@@ -51,14 +51,14 @@ impl<S: SelfEmulation> Committed<S> {
         self,
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Evaluated<S>, Error> {
-        let trash_eval = transcript_gadget.read_scalar(layouter)?;
+    ) -> Result<Evaluated<S>, Error> { unreachable!() 
 
-        Ok(Evaluated {
-            committed: self,
-            trash_eval,
-        })
-    }
+
+
+
+
+
+}
 }
 
 // "expressions" is implemented in `expressions/trash.rs`
@@ -68,12 +68,12 @@ impl<S: SelfEmulation> Evaluated<S> {
         &self,
         one: &AssignedBoundedScalar<S::F>, // 1
         x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> {
-        vec![VerifierQuery::new(
-            one,
-            x,
-            &self.committed.trash_commitment,
-            &self.trash_eval,
-        )]
-    }
+    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+
+
+
+
+
+
+}
 }

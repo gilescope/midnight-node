@@ -17,12 +17,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn amax(&self) -> T
     where
         T: Zero + SimdSigned + SimdPartialOrd,
-    {
-        self.fold_with(
-            |e| e.unwrap_or(&T::zero()).simd_abs(),
-            |a, b| a.simd_max(b.simd_abs()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the the 1-norm of the complex component with the largest 1-norm.
     /// # Example
@@ -58,12 +58,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn max(&self) -> T
     where
         T: SimdPartialOrd + Zero,
-    {
-        self.fold_with(
-            |e| e.cloned().unwrap_or_else(T::zero),
-            |a, b| a.simd_max(b.clone()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the absolute value of the component with the smallest absolute value.
     /// # Example
@@ -77,12 +77,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn amin(&self) -> T
     where
         T: Zero + SimdPartialOrd + SimdSigned,
-    {
-        self.fold_with(
-            |e| e.map(|e| e.simd_abs()).unwrap_or_else(T::zero),
-            |a, b| a.simd_min(b.simd_abs()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the the 1-norm of the complex component with the smallest 1-norm.
     /// # Example
@@ -98,15 +98,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn camin(&self) -> T::SimdRealField
     where
         T: SimdComplexField,
-    {
-        self.fold_with(
-            |e| {
-                e.map(|e| e.clone().simd_norm1())
-                    .unwrap_or_else(T::SimdRealField::zero)
-            },
-            |a, b| a.simd_min(b.clone().simd_norm1()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the component with the smallest value.
     /// # Example
@@ -121,12 +121,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn min(&self) -> T
     where
         T: SimdPartialOrd + Zero,
-    {
-        self.fold_with(
-            |e| e.cloned().unwrap_or_else(T::zero),
-            |a, b| a.simd_min(b.clone()),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Computes the index of the matrix component with the largest absolute value.
     ///
@@ -146,25 +146,25 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn icamax_full(&self) -> (usize, usize)
     where
         T: ComplexField,
-    {
-        assert!(!self.is_empty(), "The input matrix must not be empty.");
+    { unreachable!() 
 
-        let mut the_max = unsafe { self.get_unchecked((0, 0)).clone().norm1() };
-        let mut the_ij = (0, 0);
 
-        for j in 0..self.ncols() {
-            for i in 0..self.nrows() {
-                let val = unsafe { self.get_unchecked((i, j)).clone().norm1() };
 
-                if val > the_max {
-                    the_max = val;
-                    the_ij = (i, j);
-                }
-            }
-        }
 
-        the_ij
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + PartialOrd + Signed, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
@@ -180,25 +180,25 @@ impl<T: Scalar + PartialOrd + Signed, R: Dim, C: Dim, S: RawStorage<T, R, C>> Ma
     /// ```
     #[inline]
     #[must_use]
-    pub fn iamax_full(&self) -> (usize, usize) {
-        assert!(!self.is_empty(), "The input matrix must not be empty.");
+    pub fn iamax_full(&self) -> (usize, usize) { unreachable!() 
 
-        let mut the_max = unsafe { self.get_unchecked((0, 0)).abs() };
-        let mut the_ij = (0, 0);
 
-        for j in 0..self.ncols() {
-            for i in 0..self.nrows() {
-                let val = unsafe { self.get_unchecked((i, j)).abs() };
 
-                if val > the_max {
-                    the_max = val;
-                    the_ij = (i, j);
-                }
-            }
-        }
 
-        the_ij
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // TODO: find a way to avoid code duplication just for complex number support.
@@ -221,23 +221,23 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn icamax(&self) -> usize
     where
         T: ComplexField,
-    {
-        assert!(!self.is_empty(), "The input vector must not be empty.");
+    { unreachable!() 
 
-        let mut the_max = unsafe { self.vget_unchecked(0).clone().norm1() };
-        let mut the_i = 0;
 
-        for i in 1..self.nrows() {
-            let val = unsafe { self.vget_unchecked(i).clone().norm1() };
 
-            if val > the_max {
-                the_max = val;
-                the_i = i;
-            }
-        }
 
-        the_i
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the index and value of the vector component with the largest value.
     ///
@@ -253,23 +253,23 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn argmax(&self) -> (usize, T)
     where
         T: PartialOrd,
-    {
-        assert!(!self.is_empty(), "The input vector must not be empty.");
+    { unreachable!() 
 
-        let mut the_max = unsafe { self.vget_unchecked(0) };
-        let mut the_i = 0;
 
-        for i in 1..self.nrows() {
-            let val = unsafe { self.vget_unchecked(i) };
 
-            if val > the_max {
-                the_max = val;
-                the_i = i;
-            }
-        }
 
-        (the_i, the_max.clone())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the index of the vector component with the largest value.
     ///
@@ -285,9 +285,9 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn imax(&self) -> usize
     where
         T: PartialOrd,
-    {
-        self.argmax().0
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the index of the vector component with the largest absolute value.
     ///
@@ -303,23 +303,23 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn iamax(&self) -> usize
     where
         T: PartialOrd + Signed,
-    {
-        assert!(!self.is_empty(), "The input vector must not be empty.");
+    { unreachable!() 
 
-        let mut the_max = unsafe { self.vget_unchecked(0).abs() };
-        let mut the_i = 0;
 
-        for i in 1..self.nrows() {
-            let val = unsafe { self.vget_unchecked(i).abs() };
 
-            if val > the_max {
-                the_max = val;
-                the_i = i;
-            }
-        }
 
-        the_i
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the index and value of the vector component with the smallest value.
     ///
@@ -335,23 +335,23 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn argmin(&self) -> (usize, T)
     where
         T: PartialOrd,
-    {
-        assert!(!self.is_empty(), "The input vector must not be empty.");
+    { unreachable!() 
 
-        let mut the_min = unsafe { self.vget_unchecked(0) };
-        let mut the_i = 0;
 
-        for i in 1..self.nrows() {
-            let val = unsafe { self.vget_unchecked(i) };
 
-            if val < the_min {
-                the_min = val;
-                the_i = i;
-            }
-        }
 
-        (the_i, the_min.clone())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the index of the vector component with the smallest value.
     ///
@@ -367,9 +367,9 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn imin(&self) -> usize
     where
         T: PartialOrd,
-    {
-        self.argmin().0
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the index of the vector component with the smallest absolute value.
     ///
@@ -385,21 +385,21 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn iamin(&self) -> usize
     where
         T: PartialOrd + Signed,
-    {
-        assert!(!self.is_empty(), "The input vector must not be empty.");
+    { unreachable!() 
 
-        let mut the_min = unsafe { self.vget_unchecked(0).abs() };
-        let mut the_i = 0;
 
-        for i in 1..self.nrows() {
-            let val = unsafe { self.vget_unchecked(i).abs() };
 
-            if val < the_min {
-                the_min = val;
-                the_i = i;
-            }
-        }
 
-        the_i
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }

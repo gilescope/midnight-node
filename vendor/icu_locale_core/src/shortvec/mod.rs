@@ -60,10 +60,10 @@ pub(crate) enum ShortBoxSliceInner<T> {
 }
 
 impl<T> Default for ShortBoxSliceInner<T> {
-    fn default() -> Self {
-        use ShortBoxSliceInner::*;
-        ZeroOne(None)
-    }
+    fn default() -> Self { unreachable!() 
+
+
+}
 }
 
 /// A boxed slice that supports no-allocation, constant values if length 0 or 1.
@@ -73,9 +73,9 @@ impl<T> Default for ShortBoxSliceInner<T> {
 pub(crate) struct ShortBoxSlice<T>(ShortBoxSliceInner<T>);
 
 impl<T> Default for ShortBoxSlice<T> {
-    fn default() -> Self {
-        Self(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> ShortBoxSlice<T> {
@@ -93,30 +93,30 @@ impl<T> ShortBoxSlice<T> {
         Self(ZeroOne(Some(item)))
     }
 
-    pub fn new_double(first: T, second: T) -> Self {
-        use ShortBoxSliceInner::*;
-        #[cfg(feature = "alloc")]
-        return Self(Multi(vec![first, second].into_boxed_slice()));
-        #[cfg(not(feature = "alloc"))]
-        return Self(Two([first, second]));
-    }
+    pub fn new_double(first: T, second: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Pushes an element onto this [`ShortBoxSlice`].
     ///
     /// Reallocs if more than 1 item is already in the collection.
     #[cfg(feature = "alloc")]
-    pub fn push(&mut self, item: T) {
-        use ShortBoxSliceInner::*;
-        self.0 = match core::mem::replace(&mut self.0, ZeroOne(None)) {
-            ZeroOne(None) => ZeroOne(Some(item)),
-            ZeroOne(Some(prev_item)) => Multi(vec![prev_item, item].into_boxed_slice()),
-            Multi(items) => {
-                let mut items = items.into_vec();
-                items.push(item);
-                Multi(items.into_boxed_slice())
-            }
-        };
-    }
+    pub fn push(&mut self, item: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets a single element from the [`ShortBoxSlice`].
     ///
@@ -133,27 +133,27 @@ impl<T> ShortBoxSlice<T> {
     /// Destruct into a single element of the [`ShortBoxSlice`].
     ///
     /// Returns `None` if empty or more than one element.
-    pub fn into_single(self) -> Option<T> {
-        use ShortBoxSliceInner::*;
-        match self.0 {
-            ZeroOne(Some(v)) => Some(v),
-            _ => None,
-        }
-    }
+    pub fn into_single(self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of elements in the collection.
     #[inline]
-    pub fn len(&self) -> usize {
-        use ShortBoxSliceInner::*;
-        match self.0 {
-            ZeroOne(None) => 0,
-            ZeroOne(_) => 1,
-            #[cfg(feature = "alloc")]
-            Multi(ref v) => v.len(),
-            #[cfg(not(feature = "alloc"))]
-            Two(_) => 2,
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns whether the collection is empty.
     #[inline]
@@ -166,162 +166,162 @@ impl<T> ShortBoxSlice<T> {
     ///
     /// Reallocs if more than 1 item is already in the collection.
     #[cfg(feature = "alloc")]
-    pub fn insert(&mut self, index: usize, elt: T) {
-        use ShortBoxSliceInner::*;
-        assert!(
-            index <= self.len(),
-            "insertion index (is {}) should be <= len (is {})",
-            index,
-            self.len()
-        );
+    pub fn insert(&mut self, index: usize, elt: T) { unreachable!() 
 
-        self.0 = match core::mem::replace(&mut self.0, ZeroOne(None)) {
-            ZeroOne(None) => ZeroOne(Some(elt)),
-            ZeroOne(Some(item)) => {
-                let items = if index == 0 {
-                    vec![elt, item].into_boxed_slice()
-                } else {
-                    vec![item, elt].into_boxed_slice()
-                };
-                Multi(items)
-            }
-            Multi(items) => {
-                let mut items = items.into_vec();
-                items.insert(index, elt);
-                Multi(items.into_boxed_slice())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes the element at the specified index from the collection.
     ///
     /// Reallocs if more than 2 items are in the collection.
-    pub fn remove(&mut self, index: usize) -> T {
-        use ShortBoxSliceInner::*;
-        assert!(
-            index < self.len(),
-            "removal index (is {}) should be < len (is {})",
-            index,
-            self.len()
-        );
+    pub fn remove(&mut self, index: usize) -> T { unreachable!() 
 
-        let (replaced, removed_item) = match core::mem::replace(&mut self.0, ZeroOne(None)) {
-            ZeroOne(None) => unreachable!(),
-            ZeroOne(Some(v)) => (ZeroOne(None), v),
-            #[cfg(feature = "alloc")]
-            Multi(v) => {
-                let mut v = v.into_vec();
-                let removed_item = v.remove(index);
-                match v.len() {
-                    #[expect(clippy::unwrap_used)]
-                    // we know that the vec has exactly one element left
-                    1 => (ZeroOne(Some(v.pop().unwrap())), removed_item),
-                    // v has at least 2 elements, create a Multi variant
-                    _ => (Multi(v.into_boxed_slice()), removed_item),
-                }
-            }
-            #[cfg(not(feature = "alloc"))]
-            Two([f, s]) => (ZeroOne(Some(f)), s),
-        };
-        self.0 = replaced;
-        removed_item
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes all elements from the collection.
     #[inline]
-    pub fn clear(&mut self) {
-        use ShortBoxSliceInner::*;
-        let _ = core::mem::replace(&mut self.0, ZeroOne(None));
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+
+}
 
     /// Retains only the elements specified by the predicate.
     #[allow(dead_code)]
     pub fn retain<F>(&mut self, mut f: F)
     where
         F: FnMut(&T) -> bool,
-    {
-        use ShortBoxSliceInner::*;
-        match core::mem::take(&mut self.0) {
-            ZeroOne(Some(one)) if f(&one) => self.0 = ZeroOne(Some(one)),
-            ZeroOne(_) => self.0 = ZeroOne(None),
-            #[cfg(feature = "alloc")]
-            Multi(slice) => {
-                let mut vec = slice.into_vec();
-                vec.retain(f);
-                *self = ShortBoxSlice::from(vec)
-            }
-            #[cfg(not(feature = "alloc"))]
-            Two([first, second]) => {
-                *self = match (Some(first).filter(&mut f), Some(second).filter(&mut f)) {
-                    (None, None) => ShortBoxSlice::new(),
-                    (None, Some(x)) | (Some(x), None) => ShortBoxSlice::new_single(x),
-                    (Some(f), Some(s)) => ShortBoxSlice::new_double(f, s),
-                }
-            }
-        };
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Deref for ShortBoxSlice<T> {
     type Target = [T];
 
-    fn deref(&self) -> &Self::Target {
-        use ShortBoxSliceInner::*;
-        match self.0 {
-            ZeroOne(None) => &[],
-            ZeroOne(Some(ref v)) => core::slice::from_ref(v),
-            #[cfg(feature = "alloc")]
-            Multi(ref v) => v,
-            #[cfg(not(feature = "alloc"))]
-            Two(ref v) => v,
-        }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> DerefMut for ShortBoxSlice<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        use ShortBoxSliceInner::*;
-        match self.0 {
-            ZeroOne(None) => &mut [],
-            ZeroOne(Some(ref mut v)) => core::slice::from_mut(v),
-            #[cfg(feature = "alloc")]
-            Multi(ref mut v) => v,
-            #[cfg(not(feature = "alloc"))]
-            Two(ref mut v) => v,
-        }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T> From<Vec<T>> for ShortBoxSlice<T> {
-    fn from(v: Vec<T>) -> Self {
-        use ShortBoxSliceInner::*;
-        match v.len() {
-            0 => Self(ZeroOne(None)),
-            #[expect(clippy::unwrap_used)] // we know that the vec is not empty
-            1 => Self(ZeroOne(Some(v.into_iter().next().unwrap()))),
-            _ => Self(Multi(v.into_boxed_slice())),
-        }
-    }
+    fn from(v: Vec<T>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T> FromIterator<T> for ShortBoxSlice<T> {
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        use ShortBoxSliceInner::*;
-        let mut iter = iter.into_iter();
-        match (iter.next(), iter.next()) {
-            (Some(first), Some(second)) => {
-                // Size hint behaviour same as `Vec::extend` + 2
-                let mut vec = Vec::with_capacity(iter.size_hint().0.saturating_add(3));
-                vec.push(first);
-                vec.push(second);
-                vec.extend(iter);
-                Self(Multi(vec.into_boxed_slice()))
-            }
-            (first, _) => Self(ZeroOne(first)),
-        }
-    }
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator that yields elements from a [`ShortBoxSlice`].
@@ -339,39 +339,39 @@ pub(crate) enum ShortBoxSliceIntoIterInner<T> {
 
 impl<T> Iterator for ShortBoxSliceIntoIter<T> {
     type Item = T;
-    fn next(&mut self) -> Option<T> {
-        use ShortBoxSliceIntoIterInner::*;
-        match &mut self.0 {
-            ZeroOne(option) => option.take(),
-            #[cfg(feature = "alloc")]
-            Multi(into_iter) => into_iter.next(),
-            #[cfg(not(feature = "alloc"))]
-            Two(into_iter) => into_iter.next(),
-        }
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> IntoIterator for ShortBoxSlice<T> {
     type Item = T;
     type IntoIter = ShortBoxSliceIntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        match self.0 {
-            ShortBoxSliceInner::ZeroOne(option) => {
-                ShortBoxSliceIntoIter(ShortBoxSliceIntoIterInner::ZeroOne(option))
-            }
-            // TODO: Use a boxed slice IntoIter impl when available:
-            // <https://github.com/rust-lang/rust/issues/59878>
-            #[cfg(feature = "alloc")]
-            ShortBoxSliceInner::Multi(boxed_slice) => ShortBoxSliceIntoIter(
-                ShortBoxSliceIntoIterInner::Multi(boxed_slice.into_vec().into_iter()),
-            ),
-            #[cfg(not(feature = "alloc"))]
-            ShortBoxSliceInner::Two(arr) => {
-                ShortBoxSliceIntoIter(ShortBoxSliceIntoIterInner::Two(arr.into_iter()))
-            }
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

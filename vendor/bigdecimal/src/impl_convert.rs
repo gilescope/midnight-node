@@ -44,37 +44,37 @@ impl TryFrom<f32> for BigDecimal {
     type Error = super::ParseBigDecimalError;
 
     #[inline]
-    fn try_from(n: f32) -> Result<Self, Self::Error> {
-        crate::parsing::try_parse_from_f32(n)
-    }
+    fn try_from(n: f32) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<f64> for BigDecimal {
     type Error = super::ParseBigDecimalError;
 
     #[inline]
-    fn try_from(n: f64) -> Result<Self, Self::Error> {
-        crate::parsing::try_parse_from_f64(n)
-    }
+    fn try_from(n: f64) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 
 impl From<BigInt> for BigDecimal {
-    fn from(int_val: BigInt) -> Self {
-        BigDecimal {
-            int_val: int_val,
-            scale: 0,
-        }
-    }
+    fn from(int_val: BigInt) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 // Anything that may be a big-integer paired with a scale
 // parameter may be a bigdecimal
 impl<T: Into<BigInt>> From<(T, i64)> for BigDecimal {
-    fn from((int_val, scale): (T, i64)) -> Self {
-        Self {
-            int_val: int_val.into(),
-            scale: scale,
-        }
-    }
+    fn from((int_val, scale): (T, i64)) -> Self { unreachable!() 
+
+
+
+
+}
 }

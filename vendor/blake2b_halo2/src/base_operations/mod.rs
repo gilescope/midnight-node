@@ -15,12 +15,12 @@ pub mod rotate_63;
 
 /// Given a [Blake2bWord], it returns another [Blake2bWord] with the original word rotated to the
 /// right by 'rotation_degree' bits.
-fn rotate_right_field_element(value_to_rotate: Blake2bWord, rotation_degree: usize) -> Blake2bWord {
-    let value_to_rotate = value_to_rotate.0;
-    let rotation_degree = rotation_degree % 64;
-    let rotated_value = ((value_to_rotate as u128) >> rotation_degree)
-        | ((value_to_rotate as u128) << (64 - rotation_degree));
-    (rotated_value as u64).into()
+fn rotate_right_field_element(value_to_rotate: Blake2bWord, rotation_degree: usize) -> Blake2bWord { unreachable!() 
+
+
+
+
+
 }
 
 /// Given an array of [AssignedNative] byte-values, it puts in the circuit a full row with those
@@ -32,45 +32,45 @@ pub(crate) fn generate_row_from_assigned_bytes<F: PrimeField>(
     offset: usize,
     full_number_u64: Column<Advice>,
     limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> {
-    // Compute the full number from the limbs
-    let full_number_cell = AssignedBlake2bWord::assign_advice_word_from_field(
-        region,
-        "full number",
-        full_number_u64,
-        offset,
-        compute_full_value_u64_from_bytes(bytes),
-    )?;
+) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-    let mut assigned_limbs = vec![];
 
-    // Fill the row with copies of the limbs
-    for (index, byte_cell) in bytes.iter().enumerate() {
-        let assigned_byte = AssignedByte::copy_advice_byte_from_native(
-            region,
-            "Copied input byte",
-            limbs[index],
-            offset,
-            byte_cell.clone(),
-        )?;
-        assigned_limbs.push(assigned_byte)
-    }
 
-    Ok(AssignedRow::new(full_number_cell, assigned_limbs.try_into().unwrap()))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given a list of limb values, it returns the full number value that the limbs build up to.
-fn compute_full_value_u64_from_bytes<F: PrimeField>(bytes: &[AssignedNative<F>; 8]) -> Value<F> {
-    let mut full_number = F::ZERO;
-    // We process the limbs from the most significant to the least significant
-    for byte_cell in bytes.iter().rev() {
-        byte_cell.value().and_then(|v| {
-            full_number *= F::from(256u64);
-            full_number += *v;
-            Value::<F>::unknown()
-        });
-    }
-    Value::known(full_number)
+fn compute_full_value_u64_from_bytes<F: PrimeField>(bytes: &[AssignedNative<F>; 8]) -> Value<F> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given a cell with a 64-bit value, it creates a new row with the copied full number and the
@@ -82,12 +82,12 @@ fn generate_row_from_cell<F: PrimeField>(
     offset: usize,
     full_number_u64: Column<Advice>,
     limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> {
-    let value = cell.value();
-    let new_cells =
-        generate_row_from_word_and_keep_row(region, value, offset, full_number_u64, limbs)?;
-    region.constrain_equal(cell.cell(), new_cells.full_number.cell())?;
-    Ok(new_cells)
+) -> Result<AssignedRow<F>, Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Given a value of 64 bits, it generates a row with the assigned cells for the full number
@@ -99,8 +99,8 @@ pub(crate) fn generate_row_from_word_value<F: PrimeField>(
     offset: usize,
     full_number_u64: Column<Advice>,
     limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> {
-    generate_row_from_word_and_keep_row(region, value, offset, full_number_u64, limbs)
+) -> Result<AssignedRow<F>, Error> { unreachable!() 
+
 }
 
 /// Method for generating a row from a value and returning the full row.
@@ -114,18 +114,18 @@ pub(crate) fn generate_row_from_word_and_keep_row<F: PrimeField>(
     offset: usize,
     full_number_u64: Column<Advice>,
     limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> {
-    let limb_values: [Value<Byte>; 8] =
-        (0..8).map(|i| get_limb_from(value, i)).collect::<Vec<_>>().try_into().unwrap();
-    create_row_with_word_and_limbs(region, value, limb_values, offset, full_number_u64, limbs)
+) -> Result<AssignedRow<F>, Error> { unreachable!() 
+
+
+
 }
 
 /// Given a value and a limb index, it returns the value of the limb
-fn get_limb_from(value: Value<Blake2bWord>, limb_number: usize) -> Value<Byte> {
-    value.map(|v| {
-        let number = v.to_le_bytes()[limb_number];
-        Byte(number)
-    })
+fn get_limb_from(value: Value<Blake2bWord>, limb_number: usize) -> Value<Byte> { unreachable!() 
+
+
+
+
 }
 
 /// Given a full number and the values of the limbs. It creates a new row with these values.
@@ -137,24 +137,24 @@ pub(crate) fn create_row_with_word_and_limbs<F: PrimeField>(
     offset: usize,
     full_number_u64: Column<Advice>,
     limbs: [Column<Advice>; 8],
-) -> Result<AssignedRow<F>, Error> {
-    let full_number_cell = AssignedBlake2bWord::assign_advice_word(
-        region,
-        "full number",
-        full_number_u64,
-        offset,
-        full_value,
-    )?;
+) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-    let assigned_limbs: Vec<AssignedByte<F>> = limb_values
-        .iter()
-        .enumerate()
-        .map(|(i, limb)| {
-            AssignedByte::assign_advice_byte(region, "limb", limbs[i], offset, *limb).unwrap()
-        })
-        .collect::<Vec<_>>();
 
-    Ok(AssignedRow::new(full_number_cell, assigned_limbs.try_into().unwrap()))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Creates a gate that constraints that a given 64-bit word decomposition is correct.

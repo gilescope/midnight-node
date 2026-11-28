@@ -45,9 +45,9 @@ pub struct AssignedVector<F: PrimeField, T: Vectorizable, const M: usize, const 
 }
 
 /// Returns the range where the data should be placed in the buffer.
-pub fn get_lims<const M: usize, const A: usize>(len: usize) -> Range<usize> {
-    let final_pad_len = (A - (len % A)) % A;
-    M - len - final_pad_len..M - final_pad_len
+pub fn get_lims<const M: usize, const A: usize>(len: usize) -> Range<usize> { unreachable!() 
+
+
 }
 
 impl<F: PrimeField, const M: usize, T: Vectorizable, const A: usize> InnerValue
@@ -55,16 +55,16 @@ impl<F: PrimeField, const M: usize, T: Vectorizable, const A: usize> InnerValue
 {
     type Element = Vec<T::Element>;
 
-    fn value(&self) -> Value<Self::Element> {
-        let data = Value::<Vec<T::Element>>::from_iter(self.buffer.iter().map(|v| v.value()));
-        let idxs: Value<_> = self.len.value().map(|len| {
-            let len: usize = fe_to_big(*len).try_into().unwrap();
+    fn value(&self) -> Value<Self::Element> { unreachable!() 
 
-            let end_pad = (A - (len % A)) % A;
-            (M - len - end_pad, M - end_pad)
-        });
-        data.zip(idxs).map(|(data, idxs)| data[idxs.0..idxs.1].to_vec())
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Trait for the individual elements of an AssignedVector.

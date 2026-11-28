@@ -30,21 +30,21 @@ pub(crate) type Array = Vec<Value>;
 pub(crate) type Table = Map<String, Value>;
 
 impl Default for ValueKind {
-    fn default() -> Self {
-        Self::Nil
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Option<T>> for ValueKind
 where
     T: Into<Self>,
 {
-    fn from(value: Option<T>) -> Self {
-        match value {
-            Some(value) => value.into(),
-            None => Self::Nil,
-        }
-    }
+    fn from(value: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<String> for ValueKind {
@@ -60,21 +60,21 @@ impl<'a> From<&'a str> for ValueKind {
 }
 
 impl From<i8> for ValueKind {
-    fn from(value: i8) -> Self {
-        Self::I64(value.into())
-    }
+    fn from(value: i8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i16> for ValueKind {
-    fn from(value: i16) -> Self {
-        Self::I64(value.into())
-    }
+    fn from(value: i16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i32> for ValueKind {
-    fn from(value: i32) -> Self {
-        Self::I64(value.into())
-    }
+    fn from(value: i32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i64> for ValueKind {
@@ -90,33 +90,33 @@ impl From<i128> for ValueKind {
 }
 
 impl From<u8> for ValueKind {
-    fn from(value: u8) -> Self {
-        Self::U64(value.into())
-    }
+    fn from(value: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for ValueKind {
-    fn from(value: u16) -> Self {
-        Self::U64(value.into())
-    }
+    fn from(value: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for ValueKind {
-    fn from(value: u32) -> Self {
-        Self::U64(value.into())
-    }
+    fn from(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for ValueKind {
-    fn from(value: u64) -> Self {
-        Self::U64(value)
-    }
+    fn from(value: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for ValueKind {
-    fn from(value: u128) -> Self {
-        Self::U128(value)
-    }
+    fn from(value: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for ValueKind {
@@ -219,14 +219,14 @@ impl Value {
     }
 
     /// Get the description of the original location of the value.
-    pub fn origin(&self) -> Option<&str> {
-        self.origin.as_ref().map(AsRef::as_ref)
-    }
+    pub fn origin(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Attempt to deserialize this value into the requested type.
-    pub fn try_deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> {
-        T::deserialize(self)
-    }
+    pub fn try_deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> { unreachable!() 
+
+}
 
     /// Returns `self` as a bool, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -274,122 +274,122 @@ impl Value {
 
     /// Returns `self` into an i64, if possible.
     // FIXME: Should this not be `try_into_*` ?
-    pub fn into_int(self) -> Result<i64> {
-        match self.kind {
-            ValueKind::I64(value) => Ok(value),
-            ValueKind::I128(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::I128(value),
-                    "an signed 64 bit or less integer",
-                )
-            }),
-            ValueKind::U64(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::U64(value),
-                    "an signed 64 bit or less integer",
-                )
-            }),
-            ValueKind::U128(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::U128(value),
-                    "an signed 64 bit or less integer",
-                )
-            }),
+    pub fn into_int(self) -> Result<i64> { unreachable!() 
 
-            ValueKind::String(ref s) => {
-                match s.to_lowercase().as_ref() {
-                    "true" | "on" | "yes" => Ok(1),
-                    "false" | "off" | "no" => Ok(0),
-                    _ => {
-                        s.parse().map_err(|_| {
-                            // Unexpected string
-                            ConfigError::invalid_type(
-                                self.origin.clone(),
-                                Unexpected::Str(s.clone()),
-                                "an integer",
-                            )
-                        })
-                    }
-                }
-            }
 
-            ValueKind::Boolean(value) => Ok(i64::from(value)),
-            ValueKind::Float(value) => Ok(value.round() as i64),
 
-            // Unexpected type
-            ValueKind::Nil => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Unit,
-                "an integer",
-            )),
-            ValueKind::Table(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Map,
-                "an integer",
-            )),
-            ValueKind::Array(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Seq,
-                "an integer",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `self` into an i128, if possible.
-    pub fn into_int128(self) -> Result<i128> {
-        match self.kind {
-            ValueKind::I64(value) => Ok(value.into()),
-            ValueKind::I128(value) => Ok(value),
-            ValueKind::U64(value) => Ok(value.into()),
-            ValueKind::U128(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::U128(value),
-                    "an signed 128 bit integer",
-                )
-            }),
+    pub fn into_int128(self) -> Result<i128> { unreachable!() 
 
-            ValueKind::String(ref s) => {
-                match s.to_lowercase().as_ref() {
-                    "true" | "on" | "yes" => Ok(1),
-                    "false" | "off" | "no" => Ok(0),
-                    _ => {
-                        s.parse().map_err(|_| {
-                            // Unexpected string
-                            ConfigError::invalid_type(
-                                self.origin.clone(),
-                                Unexpected::Str(s.clone()),
-                                "an integer",
-                            )
-                        })
-                    }
-                }
-            }
 
-            ValueKind::Boolean(value) => Ok(i128::from(value)),
-            ValueKind::Float(value) => Ok(value.round() as i128),
 
-            // Unexpected type
-            ValueKind::Nil => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Unit,
-                "an integer",
-            )),
-            ValueKind::Table(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Map,
-                "an integer",
-            )),
-            ValueKind::Array(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Seq,
-                "an integer",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `self` into an u64, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -458,63 +458,63 @@ impl Value {
     }
 
     /// Returns `self` into an u128, if possible.
-    pub fn into_uint128(self) -> Result<u128> {
-        match self.kind {
-            ValueKind::U64(value) => Ok(value.into()),
-            ValueKind::U128(value) => Ok(value),
-            ValueKind::I64(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::I64(value),
-                    "an unsigned 128 bit or less integer",
-                )
-            }),
-            ValueKind::I128(value) => value.try_into().map_err(|_| {
-                ConfigError::invalid_type(
-                    self.origin,
-                    Unexpected::I128(value),
-                    "an unsigned 128 bit or less integer",
-                )
-            }),
+    pub fn into_uint128(self) -> Result<u128> { unreachable!() 
 
-            ValueKind::String(ref s) => {
-                match s.to_lowercase().as_ref() {
-                    "true" | "on" | "yes" => Ok(1),
-                    "false" | "off" | "no" => Ok(0),
-                    _ => {
-                        s.parse().map_err(|_| {
-                            // Unexpected string
-                            ConfigError::invalid_type(
-                                self.origin.clone(),
-                                Unexpected::Str(s.clone()),
-                                "an integer",
-                            )
-                        })
-                    }
-                }
-            }
 
-            ValueKind::Boolean(value) => Ok(u128::from(value)),
-            ValueKind::Float(value) => Ok(value.round() as u128),
 
-            // Unexpected type
-            ValueKind::Nil => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Unit,
-                "an integer",
-            )),
-            ValueKind::Table(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Map,
-                "an integer",
-            )),
-            ValueKind::Array(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Seq,
-                "an integer",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `self` into a f64, if possible.
     // FIXME: Should this not be `try_into_*` ?
@@ -598,58 +598,58 @@ impl Value {
 
     /// Returns `self` into an array, if possible
     // FIXME: Should this not be `try_into_*` ?
-    pub fn into_array(self) -> Result<Vec<Self>> {
-        match self.kind {
-            ValueKind::Array(value) => Ok(value),
+    pub fn into_array(self) -> Result<Vec<Self>> { unreachable!() 
 
-            // Cannot convert
-            ValueKind::Float(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Float(value),
-                "an array",
-            )),
-            ValueKind::String(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Str(value),
-                "an array",
-            )),
-            ValueKind::I64(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::I64(value),
-                "an array",
-            )),
-            ValueKind::I128(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::I128(value),
-                "an array",
-            )),
-            ValueKind::U64(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::U64(value),
-                "an array",
-            )),
-            ValueKind::U128(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::U128(value),
-                "an array",
-            )),
-            ValueKind::Boolean(value) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Bool(value),
-                "an array",
-            )),
-            ValueKind::Nil => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Unit,
-                "an array",
-            )),
-            ValueKind::Table(_) => Err(ConfigError::invalid_type(
-                self.origin,
-                Unexpected::Map,
-                "an array",
-            )),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If the `Value` is a Table, returns the associated Map.
     // FIXME: Should this not be `try_into_*` ?

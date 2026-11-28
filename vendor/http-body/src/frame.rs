@@ -35,16 +35,16 @@ impl<T> Frame<T> {
     pub fn map_data<F, D>(self, f: F) -> Frame<D>
     where
         F: FnOnce(T) -> D,
-    {
-        match self.kind {
-            Kind::Data(data) => Frame {
-                kind: Kind::Data(f(data)),
-            },
-            Kind::Trailers(trailers) => Frame {
-                kind: Kind::Trailers(trailers),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns whether this is a DATA frame.
     pub fn is_data(&self) -> bool {
@@ -75,12 +75,12 @@ impl<T> Frame<T> {
     /// If this is a DATA frame, returns a mutable reference to it.
     ///
     /// Returns `None` if not a DATA frame.
-    pub fn data_mut(&mut self) -> Option<&mut T> {
-        match self.kind {
-            Kind::Data(ref mut data) => Some(data),
-            _ => None,
-        }
-    }
+    pub fn data_mut(&mut self) -> Option<&mut T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether this is a trailers frame.
     pub fn is_trailers(&self) -> bool {
@@ -101,20 +101,20 @@ impl<T> Frame<T> {
     /// If this is a trailers frame, returns a reference to it.
     ///
     /// Returns `None` if not a trailers frame.
-    pub fn trailers_ref(&self) -> Option<&HeaderMap> {
-        match self.kind {
-            Kind::Trailers(ref trailers) => Some(trailers),
-            _ => None,
-        }
-    }
+    pub fn trailers_ref(&self) -> Option<&HeaderMap> { unreachable!() 
+
+
+
+
+}
 
     /// If this is a trailers frame, returns a mutable reference to it.
     ///
     /// Returns `None` if not a trailers frame.
-    pub fn trailers_mut(&mut self) -> Option<&mut HeaderMap> {
-        match self.kind {
-            Kind::Trailers(ref mut trailers) => Some(trailers),
-            _ => None,
-        }
-    }
+    pub fn trailers_mut(&mut self) -> Option<&mut HeaderMap> { unreachable!() 
+
+
+
+
+}
 }

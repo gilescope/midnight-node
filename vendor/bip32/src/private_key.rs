@@ -70,13 +70,13 @@ pub trait PrivateKey: Sized {
 impl PrivateKey for k256::SecretKey {
     type PublicKey = k256::PublicKey;
 
-    fn from_bytes(bytes: &PrivateKeyBytes) -> Result<Self> {
-        Ok(k256::SecretKey::from_slice(bytes)?)
-    }
+    fn from_bytes(bytes: &PrivateKeyBytes) -> Result<Self> { unreachable!() 
 
-    fn to_bytes(&self) -> PrivateKeyBytes {
-        k256::SecretKey::to_bytes(self).into()
-    }
+}
+
+    fn to_bytes(&self) -> PrivateKeyBytes { unreachable!() 
+
+}
 
     fn derive_child(&self, other: PrivateKeyBytes) -> Result<Self> {
         let child_scalar =
@@ -90,9 +90,9 @@ impl PrivateKey for k256::SecretKey {
             .ok_or(Error::Crypto)
     }
 
-    fn public_key(&self) -> Self::PublicKey {
-        k256::SecretKey::public_key(self)
-    }
+    fn public_key(&self) -> Self::PublicKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
@@ -120,40 +120,40 @@ impl PrivateKey for k256::ecdsa::SigningKey {
 
 #[cfg(feature = "secp256k1")]
 impl From<XPrv> for k256::ecdsa::SigningKey {
-    fn from(xprv: XPrv) -> k256::ecdsa::SigningKey {
-        k256::ecdsa::SigningKey::from(&xprv)
-    }
+    fn from(xprv: XPrv) -> k256::ecdsa::SigningKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl From<&XPrv> for k256::ecdsa::SigningKey {
-    fn from(xprv: &XPrv) -> k256::ecdsa::SigningKey {
-        xprv.private_key().clone()
-    }
+    fn from(xprv: &XPrv) -> k256::ecdsa::SigningKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1-ffi")]
 impl PrivateKey for secp256k1_ffi::SecretKey {
     type PublicKey = secp256k1_ffi::PublicKey;
 
-    fn from_bytes(bytes: &PrivateKeyBytes) -> Result<Self> {
-        Ok(secp256k1_ffi::SecretKey::from_slice(bytes)?)
-    }
+    fn from_bytes(bytes: &PrivateKeyBytes) -> Result<Self> { unreachable!() 
 
-    fn to_bytes(&self) -> PrivateKeyBytes {
-        *self.as_ref()
-    }
+}
 
-    fn derive_child(&self, bytes: PrivateKeyBytes) -> Result<Self> {
-        let scalar = secp256k1_ffi::Scalar::from_be_bytes(bytes)?;
-        Ok(self.add_tweak(&scalar)?)
-    }
+    fn to_bytes(&self) -> PrivateKeyBytes { unreachable!() 
 
-    fn public_key(&self) -> Self::PublicKey {
-        use secp256k1_ffi::{Secp256k1, SignOnly};
-        let engine = Secp256k1::<SignOnly>::signing_only();
-        secp256k1_ffi::PublicKey::from_secret_key(&engine, self)
-    }
+}
+
+    fn derive_child(&self, bytes: PrivateKeyBytes) -> Result<Self> { unreachable!() 
+
+
+}
+
+    fn public_key(&self) -> Self::PublicKey { unreachable!() 
+
+
+
+}
 }
 
 /// `secp256k1-ffi` smoke tests

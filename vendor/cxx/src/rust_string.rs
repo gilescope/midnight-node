@@ -12,35 +12,35 @@ pub struct RustString {
 }
 
 impl RustString {
-    pub fn from(s: String) -> Self {
-        unsafe { mem::transmute::<String, RustString>(s) }
-    }
+    pub fn from(s: String) -> Self { unreachable!() 
 
-    pub fn from_ref(s: &String) -> &Self {
-        unsafe { &*(ptr::from_ref::<String>(s).cast::<RustString>()) }
-    }
+}
 
-    pub fn from_mut(s: &mut String) -> &mut Self {
-        unsafe { &mut *(ptr::from_mut::<String>(s).cast::<RustString>()) }
-    }
+    pub fn from_ref(s: &String) -> &Self { unreachable!() 
 
-    pub fn into_string(self) -> String {
-        unsafe { mem::transmute::<RustString, String>(self) }
-    }
+}
 
-    pub fn as_string(&self) -> &String {
-        unsafe { &*(ptr::from_ref::<RustString>(self).cast::<String>()) }
-    }
+    pub fn from_mut(s: &mut String) -> &mut Self { unreachable!() 
 
-    pub fn as_mut_string(&mut self) -> &mut String {
-        unsafe { &mut *(ptr::from_mut::<RustString>(self).cast::<String>()) }
-    }
+}
+
+    pub fn into_string(self) -> String { unreachable!() 
+
+}
+
+    pub fn as_string(&self) -> &String { unreachable!() 
+
+}
+
+    pub fn as_mut_string(&mut self) -> &mut String { unreachable!() 
+
+}
 }
 
 impl Drop for RustString {
-    fn drop(&mut self) {
-        unsafe { ptr::drop_in_place(self.as_mut_string()) }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 const_assert_eq!(mem::size_of::<[usize; 3]>(), mem::size_of::<RustString>());

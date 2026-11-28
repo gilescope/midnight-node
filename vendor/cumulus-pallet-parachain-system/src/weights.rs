@@ -76,29 +76,29 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: MessageQueue Pages (r:0 w:16)
 	/// Proof: MessageQueue Pages (max_values: None, max_size: Some(65585), added: 68060, mode: MaxEncodedLen)
 	/// The range of component `n` is `[0, 1000]`.
-	fn enqueue_inbound_downward_messages(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `12`
-		//  Estimated: `8013`
-		// Minimum execution time: 1_625_000 picoseconds.
-		Weight::from_parts(1_735_000, 8013)
-			// Standard Error: 14_563
-			.saturating_add(Weight::from_parts(25_300_108, 0).saturating_mul(n.into()))
-			.saturating_add(T::DbWeight::get().reads(4_u64))
-			.saturating_add(T::DbWeight::get().writes(4_u64))
-	}
+	fn enqueue_inbound_downward_messages(n: u32, ) -> Weight { unreachable!() 
 
-	fn block_weight_tx_extension_max_weight() -> Weight {
-		Weight::zero()
-	}
 
-	fn block_weight_tx_extension_stays_fraction_of_core() -> Weight {
-		Weight::zero()
-	}
 
-	fn block_weight_tx_extension_full_core() -> Weight {
-		Weight::zero()
-	}
+
+
+
+
+
+
+}
+
+	fn block_weight_tx_extension_max_weight() -> Weight { unreachable!() 
+
+}
+
+	fn block_weight_tx_extension_stays_fraction_of_core() -> Weight { unreachable!() 
+
+}
+
+	fn block_weight_tx_extension_full_core() -> Weight { unreachable!() 
+
+}
 }
 
 // For backwards compatibility and tests
@@ -116,28 +116,28 @@ impl WeightInfo for () {
 	/// Storage: MessageQueue Pages (r:0 w:16)
 	/// Proof: MessageQueue Pages (max_values: None, max_size: Some(65585), added: 68060, mode: MaxEncodedLen)
 	/// The range of component `n` is `[0, 1000]`.
-	fn enqueue_inbound_downward_messages(n: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `12`
-		//  Estimated: `8013`
-		// Minimum execution time: 1_625_000 picoseconds.
-		Weight::from_parts(1_735_000, 8013)
-			// Standard Error: 14_563
-			.saturating_add(Weight::from_parts(25_300_108, 0).saturating_mul(n.into()))
-			.saturating_add(RocksDbWeight::get().reads(4_u64))
-			.saturating_add(RocksDbWeight::get().writes(4_u64))
-	}
+	fn enqueue_inbound_downward_messages(n: u32, ) -> Weight { unreachable!() 
 
-	fn block_weight_tx_extension_max_weight() -> Weight {
-		Weight::zero()
-	}
 
-	fn block_weight_tx_extension_stays_fraction_of_core() -> Weight {
-		Weight::zero()
-	}
 
-	fn block_weight_tx_extension_full_core() -> Weight {
-		Weight::zero()
-	}
+
+
+
+
+
+
+}
+
+	fn block_weight_tx_extension_max_weight() -> Weight { unreachable!() 
+
+}
+
+	fn block_weight_tx_extension_stays_fraction_of_core() -> Weight { unreachable!() 
+
+}
+
+	fn block_weight_tx_extension_full_core() -> Weight { unreachable!() 
+
+}
 
 }

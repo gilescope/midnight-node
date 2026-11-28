@@ -298,15 +298,15 @@ impl<R> HttpConnector<R> {
 
     /// Sets the value of the SO_SNDBUF option on the socket.
     #[inline]
-    pub fn set_send_buffer_size(&mut self, size: Option<usize>) {
-        self.config_mut().send_buffer_size = size;
-    }
+    pub fn set_send_buffer_size(&mut self, size: Option<usize>) { unreachable!() 
+
+}
 
     /// Sets the value of the SO_RCVBUF option on the socket.
     #[inline]
-    pub fn set_recv_buffer_size(&mut self, size: Option<usize>) {
-        self.config_mut().recv_buffer_size = size;
-    }
+    pub fn set_recv_buffer_size(&mut self, size: Option<usize>) { unreachable!() 
+
+}
 
     /// Set that all sockets are bound to the configured address before connection.
     ///
@@ -330,12 +330,12 @@ impl<R> HttpConnector<R> {
     /// Set that all sockets are bound to the configured IPv4 or IPv6 address (depending on host's
     /// preferences) before connection.
     #[inline]
-    pub fn set_local_addresses(&mut self, addr_ipv4: Ipv4Addr, addr_ipv6: Ipv6Addr) {
-        let cfg = self.config_mut();
+    pub fn set_local_addresses(&mut self, addr_ipv4: Ipv4Addr, addr_ipv6: Ipv6Addr) { unreachable!() 
 
-        cfg.local_address_ipv4 = Some(addr_ipv4);
-        cfg.local_address_ipv6 = Some(addr_ipv6);
-    }
+
+
+
+}
 
     /// Set the connect timeout.
     ///
@@ -361,18 +361,18 @@ impl<R> HttpConnector<R> {
     ///
     /// [RFC 6555]: https://tools.ietf.org/html/rfc6555
     #[inline]
-    pub fn set_happy_eyeballs_timeout(&mut self, dur: Option<Duration>) {
-        self.config_mut().happy_eyeballs_timeout = dur;
-    }
+    pub fn set_happy_eyeballs_timeout(&mut self, dur: Option<Duration>) { unreachable!() 
+
+}
 
     /// Set that all socket have `SO_REUSEADDR` set to the supplied value `reuse_address`.
     ///
     /// Default is `false`.
     #[inline]
-    pub fn set_reuse_address(&mut self, reuse_address: bool) -> &mut Self {
-        self.config_mut().reuse_address = reuse_address;
-        self
-    }
+    pub fn set_reuse_address(&mut self, reuse_address: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Sets the name of the interface to bind sockets produced by this
     /// connector.
@@ -449,9 +449,9 @@ static INVALID_MISSING_HOST: &str = "invalid URL, host is missing";
 
 // R: Debug required for now to allow adding it to debug output later...
 impl<R: fmt::Debug> fmt::Debug for HttpConnector<R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("HttpConnector").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<R> tower_service::Service<Uri> for HttpConnector<R>
@@ -606,14 +606,14 @@ where
 
 impl HttpInfo {
     /// Get the remote address of the transport used.
-    pub fn remote_addr(&self) -> SocketAddr {
-        self.remote_addr
-    }
+    pub fn remote_addr(&self) -> SocketAddr { unreachable!() 
+
+}
 
     /// Get the local address of the transport used.
-    pub fn local_addr(&self) -> SocketAddr {
-        self.local_addr
-    }
+    pub fn local_addr(&self) -> SocketAddr { unreachable!() 
+
+}
 }
 
 pin_project! {

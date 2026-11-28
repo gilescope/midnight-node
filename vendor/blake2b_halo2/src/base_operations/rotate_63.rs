@@ -67,17 +67,17 @@ impl Rotate63Config {
         input: &AssignedBlake2bWord<F>,
         full_number_u64: Column<Advice>,
         limbs: [Column<Advice>; 8],
-    ) -> Result<AssignedBlake2bWord<F>, Error> {
-        self.q_rot63.enable(region, *offset)?;
-        let result_value = input.value().map(|input| rotate_right_field_element(input, 63));
+    ) -> Result<AssignedBlake2bWord<F>, Error> { unreachable!() 
 
-        self.q_decompose.enable(region, *offset)?;
-        self.q_range.enable(region, *offset)?;
-        let result_row =
-            generate_row_from_word_value(region, result_value, *offset, full_number_u64, limbs)?;
-        *offset += 1;
-        Ok(result_row.full_number)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Enforces the field's modulus to be greater than 2^65. This is necessary to preserve the
     /// soundness of a circuit that uses this operation.

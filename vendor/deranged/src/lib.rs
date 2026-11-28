@@ -80,9 +80,9 @@ pub struct TryFromIntError;
 
 impl fmt::Display for TryFromIntError {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("out of range integral type conversion attempted")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 impl Error for TryFromIntError {}
 
@@ -124,17 +124,17 @@ impl ParseIntError {
 
 impl fmt::Display for ParseIntError {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.kind {
-            IntErrorKind::Empty => "cannot parse integer from empty string",
-            IntErrorKind::InvalidDigit => "invalid digit found in string",
-            IntErrorKind::PosOverflow => "number too large to fit in target type",
-            IntErrorKind::NegOverflow => "number too small to fit in target type",
-            IntErrorKind::Zero => "number would be zero for non-zero type",
-            _ => "Unknown Int error kind",
-        }
-        .fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Error for ParseIntError {}
@@ -2033,26 +2033,26 @@ impl<const MIN: usize, const MAX: usize> rand09::distr::Distribution<RangedUsize
     for rand09::distr::StandardUniform
 {
     #[inline]
-    fn sample<R: rand09::Rng + ?Sized>(&self, rng: &mut R) -> RangedUsize<MIN, MAX> {
-        const {
-            assert!(MIN <= MAX);
-        }
+    fn sample<R: rand09::Rng + ?Sized>(&self, rng: &mut R) -> RangedUsize<MIN, MAX> { unreachable!() 
 
-        #[cfg(target_pointer_width = "16")]
-        let value = rng.random_range(MIN as u16..=MAX as u16) as usize;
-        #[cfg(target_pointer_width = "32")]
-        let value = rng.random_range(MIN as u32..=MAX as u32) as usize;
-        #[cfg(target_pointer_width = "64")]
-        let value = rng.random_range(MIN as u64..=MAX as u64) as usize;
-        #[cfg(not(any(
-            target_pointer_width = "16",
-            target_pointer_width = "32",
-            target_pointer_width = "64"
-        )))]
-        compile_error("platform has unusual (and unsupported) pointer width");
 
-        RangedUsize::new(value).expect("rand failed to generate a valid value")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand09")]
@@ -2060,26 +2060,26 @@ impl<const MIN: isize, const MAX: isize> rand09::distr::Distribution<RangedIsize
     for rand09::distr::StandardUniform
 {
     #[inline]
-    fn sample<R: rand09::Rng + ?Sized>(&self, rng: &mut R) -> RangedIsize<MIN, MAX> {
-        const {
-            assert!(MIN <= MAX);
-        }
+    fn sample<R: rand09::Rng + ?Sized>(&self, rng: &mut R) -> RangedIsize<MIN, MAX> { unreachable!() 
 
-        #[cfg(target_pointer_width = "16")]
-        let value = rng.random_range(MIN as i16..=MAX as i16) as isize;
-        #[cfg(target_pointer_width = "32")]
-        let value = rng.random_range(MIN as i32..=MAX as i32) as isize;
-        #[cfg(target_pointer_width = "64")]
-        let value = rng.random_range(MIN as i64..=MAX as i64) as isize;
-        #[cfg(not(any(
-            target_pointer_width = "16",
-            target_pointer_width = "32",
-            target_pointer_width = "64"
-        )))]
-        compile_error("platform has unusual (and unsupported) pointer width");
 
-        RangedIsize::new(value).expect("rand failed to generate a valid value")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand010")]
@@ -2087,28 +2087,28 @@ impl<const MIN: usize, const MAX: usize> rand010::distr::Distribution<RangedUsiz
     for rand010::distr::StandardUniform
 {
     #[inline]
-    fn sample<R: rand010::Rng + ?Sized>(&self, rng: &mut R) -> RangedUsize<MIN, MAX> {
-        const {
-            assert!(MIN <= MAX);
-        }
+    fn sample<R: rand010::Rng + ?Sized>(&self, rng: &mut R) -> RangedUsize<MIN, MAX> { unreachable!() 
 
-        use rand010::RngExt as _;
 
-        #[cfg(target_pointer_width = "16")]
-        let value = rng.random_range(MIN as u16..=MAX as u16) as usize;
-        #[cfg(target_pointer_width = "32")]
-        let value = rng.random_range(MIN as u32..=MAX as u32) as usize;
-        #[cfg(target_pointer_width = "64")]
-        let value = rng.random_range(MIN as u64..=MAX as u64) as usize;
-        #[cfg(not(any(
-            target_pointer_width = "16",
-            target_pointer_width = "32",
-            target_pointer_width = "64"
-        )))]
-        compile_error("platform has unusual (and unsupported) pointer width");
 
-        RangedUsize::new(value).expect("rand failed to generate a valid value")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand010")]
@@ -2116,26 +2116,26 @@ impl<const MIN: isize, const MAX: isize> rand010::distr::Distribution<RangedIsiz
     for rand010::distr::StandardUniform
 {
     #[inline]
-    fn sample<R: rand010::Rng + ?Sized>(&self, rng: &mut R) -> RangedIsize<MIN, MAX> {
-        const {
-            assert!(MIN <= MAX);
-        }
+    fn sample<R: rand010::Rng + ?Sized>(&self, rng: &mut R) -> RangedIsize<MIN, MAX> { unreachable!() 
 
-        use rand010::RngExt as _;
 
-        #[cfg(target_pointer_width = "16")]
-        let value = rng.random_range(MIN as i16..=MAX as i16) as isize;
-        #[cfg(target_pointer_width = "32")]
-        let value = rng.random_range(MIN as i32..=MAX as i32) as isize;
-        #[cfg(target_pointer_width = "64")]
-        let value = rng.random_range(MIN as i64..=MAX as i64) as isize;
-        #[cfg(not(any(
-            target_pointer_width = "16",
-            target_pointer_width = "32",
-            target_pointer_width = "64"
-        )))]
-        compile_error("platform has unusual (and unsupported) pointer width");
 
-        RangedIsize::new(value).expect("rand failed to generate a valid value")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

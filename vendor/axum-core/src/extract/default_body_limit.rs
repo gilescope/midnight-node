@@ -179,20 +179,20 @@ impl DefaultBodyLimit {
     ///     }
     /// }
     /// ```
-    pub fn apply<B>(self, req: &mut Request<B>) {
-        req.extensions_mut().insert(self.kind);
-    }
+    pub fn apply<B>(self, req: &mut Request<B>) { unreachable!() 
+
+}
 }
 
 impl<S> Layer<S> for DefaultBodyLimit {
     type Service = DefaultBodyLimitService<S>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        DefaultBodyLimitService {
-            inner,
-            kind: self.kind,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }
 
 mod private {
@@ -216,14 +216,14 @@ mod private {
         type Future = S::Future;
 
         #[inline]
-        fn poll_ready(&mut self, cx: &mut Context<'_>) -> std::task::Poll<Result<(), Self::Error>> {
-            self.inner.poll_ready(cx)
-        }
+        fn poll_ready(&mut self, cx: &mut Context<'_>) -> std::task::Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
         #[inline]
-        fn call(&mut self, mut req: Request<B>) -> Self::Future {
-            req.extensions_mut().insert(self.kind);
-            self.inner.call(req)
-        }
+        fn call(&mut self, mut req: Request<B>) -> Self::Future { unreachable!() 
+
+
+}
     }
 }

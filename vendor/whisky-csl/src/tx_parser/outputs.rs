@@ -4,9 +4,9 @@ use whisky_common::*;
 use super::CSLParser;
 
 impl CSLParser {
-    pub fn get_outputs(&self) -> &Vec<Output> {
-        &self.tx_body.outputs
-    }
+    pub fn get_outputs(&self) -> &Vec<Output> { unreachable!() 
+
+}
 
     pub fn extract_output_utxos(tx_hex: &str) -> Result<Vec<UTxO>, WError> {
         let tx = csl::FixedTransaction::from_hex(tx_hex)
@@ -21,24 +21,24 @@ impl CSLParser {
         Ok(output_utxos)
     }
 
-    pub fn extract_output_cbors(tx_hex: &str) -> Result<Vec<String>, WError> {
-        let mut output_cbors = Vec::new();
-        let csl_tx = csl::FixedTransaction::from_hex(tx_hex)
-            .map_err(WError::from_err("extract_output_cbors"))?;
-        let csl_outputs = csl_tx.body().outputs();
-        let len = csl_outputs.len();
-        for i in 0..len {
-            let output = csl_outputs.get(i);
-            output_cbors.push(output.to_hex());
-        }
-        Ok(output_cbors)
-    }
+    pub fn extract_output_cbors(tx_hex: &str) -> Result<Vec<String>, WError> { unreachable!() 
 
-    pub(super) fn extract_outputs(&mut self) -> Result<(), WError> {
-        let outputs = self.csl_tx_body.outputs();
-        self.tx_body.outputs = csl_outputs_to_outputs(&outputs)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub(super) fn extract_outputs(&mut self) -> Result<(), WError> { unreachable!() 
+
+
+
+}
 }
 
 fn output_to_utxo(output: &Output, tx_hash: &String, index: u32) -> Result<UTxO, WError> {

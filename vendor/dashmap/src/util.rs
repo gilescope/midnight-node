@@ -7,31 +7,31 @@ pub const fn ptr_size_bits() -> usize {
     mem::size_of::<usize>() * 8
 }
 
-pub fn map_in_place_2<T, U, F: FnOnce(U, T) -> T>((k, v): (U, &mut T), f: F) {
-    unsafe {
-        // # Safety
-        //
-        // If the closure panics, we must abort otherwise we could double drop `T`
-        let _promote_panic_to_abort = AbortOnPanic;
+pub fn map_in_place_2<T, U, F: FnOnce(U, T) -> T>((k, v): (U, &mut T), f: F) { unreachable!() 
 
-        ptr::write(v, f(k, ptr::read(v)));
-    }
+
+
+
+
+
+
+
 }
 
 /// # Safety
 ///
 /// Requires that you ensure the reference does not become invalid.
 /// The object has to outlive the reference.
-pub unsafe fn change_lifetime_const<'a, 'b, T>(x: &'a T) -> &'b T {
-    &*(x as *const T)
+pub unsafe fn change_lifetime_const<'a, 'b, T>(x: &'a T) -> &'b T { unreachable!() 
+
 }
 
 /// # Safety
 ///
 /// Requires that you ensure the reference does not become invalid.
 /// The object has to outlive the reference.
-pub unsafe fn change_lifetime_mut<'a, 'b, T>(x: &'a mut T) -> &'b mut T {
-    &mut *(x as *mut T)
+pub unsafe fn change_lifetime_mut<'a, 'b, T>(x: &'a mut T) -> &'b mut T { unreachable!() 
+
 }
 
 /// A simple wrapper around `T`
@@ -49,13 +49,13 @@ pub struct SharedValue<T> {
 }
 
 impl<T: Clone> Clone for SharedValue<T> {
-    fn clone(&self) -> Self {
-        let inner = self.get().clone();
+    fn clone(&self) -> Self { unreachable!() 
 
-        Self {
-            value: UnsafeCell::new(inner),
-        }
-    }
+
+
+
+
+}
 }
 
 unsafe impl<T: Send> Send for SharedValue<T> {}
@@ -71,32 +71,32 @@ impl<T> SharedValue<T> {
     }
 
     /// Get a shared reference to `T`
-    pub fn get(&self) -> &T {
-        unsafe { &*self.value.get() }
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+}
 
     /// Get an unique reference to `T`
-    pub fn get_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.value.get() }
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Unwraps the value
-    pub fn into_inner(self) -> T {
-        self.value.into_inner()
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Get a mutable raw pointer to the underlying value
-    pub(crate) fn as_ptr(&self) -> *mut T {
-        self.value.get()
-    }
+    pub(crate) fn as_ptr(&self) -> *mut T { unreachable!() 
+
+}
 }
 
 struct AbortOnPanic;
 
 impl Drop for AbortOnPanic {
-    fn drop(&mut self) {
-        if std::thread::panicking() {
-            std::process::abort()
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }

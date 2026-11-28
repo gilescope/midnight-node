@@ -14,24 +14,24 @@ impl<T> Tuple<T>
 where
     T: Clone + PlutusDataJson,
 {
-    pub fn new(items: T) -> Self {
-        Tuple { items }
-    }
+    pub fn new(items: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> PlutusDataJson for Tuple<T>
 where
     T: Clone + PlutusDataJson,
 {
-    fn to_json(&self) -> Value {
-        let items_json = self.items.to_constr_field();
-        tuple(items_json)
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+
+}
 }
 
-pub fn tuple<T: Into<Value>>(p_tuple: Vec<T>) -> Value {
-    let list: Vec<Value> = p_tuple.into_iter().map(|item| item.into()).collect();
-    json!({ "list": list })
+pub fn tuple<T: Into<Value>>(p_tuple: Vec<T>) -> Value { unreachable!() 
+
+
 }
 
 #[macro_export]

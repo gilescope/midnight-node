@@ -158,48 +158,48 @@ impl Zkir for IrSource {
         }
     }
 
-    fn k(&self) -> u8 {
-        match self.version {
-            IrMinorVersion::V0 | IrMinorVersion::V1 => {
-                use transient_crypto_old::proofs::Zkir as V1Zkir;
-                V1Zkir::k(self)
-            }
-            IrMinorVersion::V2 => midnight_zk_stdlib::optimal_k(self) as u8,
-        }
-    }
+    fn k(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+}
 
     async fn keygen_vk(
         &self,
         params: &impl ParamsProverProvider,
-    ) -> Result<VerifierKey, anyhow::Error> {
-        match self.version {
-            IrMinorVersion::V0 | IrMinorVersion::V1 => {
-                anyhow::bail!(
-                    "V0/V1 circuits must use transient_crypto_old::proofs::Zkir for keygen_vk"
-                )
-            }
-            IrMinorVersion::V2 => {
-                use midnight_zk_stdlib::setup_vk;
-                let k = midnight_zk_stdlib::optimal_k(self) as u8;
-                let vk = setup_vk(params.get_params(k).await?.as_ref(), self);
-                Ok(VerifierKey::from(vk))
-            }
-        }
-    }
+    ) -> Result<VerifierKey, anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn keygen(
         &self,
         params: &impl ParamsProverProvider,
-    ) -> Result<(ProverKey<Self>, VerifierKey), anyhow::Error> {
-        match self.version {
-            IrMinorVersion::V0 | IrMinorVersion::V1 => {
-                anyhow::bail!(
-                    "V0/V1 circuits must use transient_crypto_old::proofs::Zkir for keygen"
-                )
-            }
-            IrMinorVersion::V2 => self.v2_keygen(params).await,
-        }
-    }
+    ) -> Result<(ProverKey<Self>, VerifierKey), anyhow::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn read_raw_pk(reader: impl Read) -> io::Result<Self::ProverKey> {
         let mut reader = flate2::read::GzDecoder::new(reader);
@@ -248,30 +248,30 @@ impl Zkir for IrSource {
 /// An index referring to the circuit memory of the IR machine
 pub type Index = u32;
 
-fn field_ser<S: serde::Serializer>(field: &Fr, serializer: S) -> Result<S::Ok, S::Error> {
-    let mut repr = field.as_le_bytes();
-    while repr.last() == Some(&0) && repr.len() > 1 {
-        repr.pop();
-    }
-    serde::Serializer::serialize_str(serializer, &const_hex::encode(&repr))
+fn field_ser<S: serde::Serializer>(field: &Fr, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
 }
 
-fn field_deser<'a, D: serde::Deserializer<'a>>(deserializer: D) -> Result<Fr, D::Error> {
-    let repr_str: String = serde::Deserialize::deserialize(deserializer)?;
-    let mut repr = repr_str.as_bytes();
-    let negate = if !repr.is_empty() && repr[0] == b'-' {
-        repr = &repr[1..];
-        true
-    } else {
-        false
-    };
-    let bytes = const_hex::decode(repr)
-        .map_err(<D::Error as serde::de::Error>::custom)?
-        .into_iter()
-        .collect::<Vec<_>>();
-    let field = Fr::from_le_bytes(&bytes)
-        .ok_or_else(|| <D::Error as serde::de::Error>::custom("Out of range for field element"))?;
-    Ok(if negate { -field } else { field })
+fn field_deser<'a, D: serde::Deserializer<'a>>(deserializer: D) -> Result<Fr, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An individual ZK IR instruction
@@ -536,14 +536,14 @@ pub struct Model {
 
 impl Model {
     /// The minimum value of `k` needed for this circuit
-    pub fn k(&self) -> u8 {
-        self.model.k as u8
-    }
+    pub fn k(&self) -> u8 { unreachable!() 
+
+}
 
     /// The number of rows needed by this circuit, not counting custom gates and lookups
-    pub fn rows(&self) -> usize {
-        self.model.rows
-    }
+    pub fn rows(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl IrSource {
@@ -551,20 +551,20 @@ impl IrSource {
     pub async fn v2_keygen(
         &self,
         params: &impl ParamsProverProvider,
-    ) -> Result<(ProverKey<Self>, VerifierKey), anyhow::Error> {
-        use midnight_zk_stdlib::{setup_pk, setup_vk};
-        let k = midnight_zk_stdlib::optimal_k(self) as u8;
-        let vk = setup_vk(params.get_params(k).await?.as_ref(), self);
-        let pk = setup_pk(self, &vk);
-        Ok((ProverKey::from_raw(pk), VerifierKey::from(vk)))
-    }
+    ) -> Result<(ProverKey<Self>, VerifierKey), anyhow::Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Retrieves a model representation of this circuit.
-    pub fn model(&self) -> Model {
-        Model {
-            model: midnight_zk_stdlib::cost_model(self, None),
-        }
-    }
+    pub fn model(&self) -> Model { unreachable!() 
+
+
+
+}
 
     /// Attempts to load from a tagged source, accepting both
     /// `ir-source[v2-generic]` (current, with version field) and `ir-source[v2]`
@@ -588,86 +588,86 @@ impl IrSource {
     }
 
     /// Writes out with tag, preserving v0's old tag structure.
-    pub fn serialize_to_tagged<W: Write>(&self, writer: W) -> io::Result<()> {
-        if let Ok(old_ir) = OldIrSource::try_from(self) {
-            serialize::tagged_serialize(&old_ir, writer)
-        } else {
-            serialize::tagged_serialize(self, writer)
-        }
-    }
+    pub fn serialize_to_tagged<W: Write>(&self, writer: W) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     /// Writes out a prover key with tag, preserving v0's old tag structure.
     pub fn serialize_prover_key_to_tagged<W: Write>(
         version: IrMinorVersion,
         pk: &ProverKey<Self>,
         writer: W,
-    ) -> io::Result<()> {
-        match version {
-            IrMinorVersion::V0 => {
-                let mut raw = Vec::new();
-                Serializable::serialize(pk, &mut raw)?;
-                let container = <Vec<u8> as Deserializable>::deserialize(&mut &raw[..], 0)?;
-                let facade = FacadeProverKey(container);
-                tagged_serialize(&facade, writer)
-            }
-            IrMinorVersion::V1 | IrMinorVersion::V2 => tagged_serialize(pk, writer),
-        }
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes out a stdlib-v1 prover key with tag, preserving v0's old tag structure.
     pub fn serialize_stdlib_v1_prover_key_to_tagged<W: Write>(
         version: IrMinorVersion,
         pk: &transient_crypto_old::proofs::ProverKey<Self>,
         writer: W,
-    ) -> io::Result<()> {
-        match version {
-            IrMinorVersion::V0 => {
-                let mut raw = Vec::new();
-                Serializable::serialize(pk, &mut raw)?;
-                let container = <Vec<u8> as Deserializable>::deserialize(&mut &raw[..], 0)?;
-                let facade = FacadeProverKey(container);
-                tagged_serialize(&facade, writer)
-            }
-            IrMinorVersion::V1 | IrMinorVersion::V2 => tagged_serialize(pk, writer),
-        }
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to parse an arbitrary input as IR.
-    pub fn load<R: Read>(reader: R) -> io::Result<Self> {
-        let value: serde_json::Value = serde_json::from_reader(reader)?;
-        match value {
-            serde_json::Value::Object(mut obj) => {
-                let ver = serde_json::from_value(
-                    obj.get("version")
-                        .ok_or(io::Error::new(
-                            io::ErrorKind::InvalidData,
-                            "Expected a version entry",
-                        ))?
-                        .clone(),
-                )?;
-                match ver {
-                    SerdeVersion {
-                        major: 2,
-                        minor: 0..=2,
-                    } => {
-                        obj.insert(
-                            "version".into(),
-                            serde_json::Value::Number(ver.minor.into()),
-                        );
-                        Ok(serde_json::from_value(serde_json::Value::Object(obj))?)
-                    }
-                    SerdeVersion { major, minor } => Err(io::Error::new(
-                        io::ErrorKind::InvalidData,
-                        format!("Unhandled version: {major}.{minor}"),
-                    )),
-                }
-            }
-            _ => Err(io::Error::new(
-                io::ErrorKind::InvalidData,
-                "Expected a JSON object",
-            )),
-        }
-    }
+    pub fn load<R: Read>(reader: R) -> io::Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Intended for testing only. This method enables fully controlling the inputs passed to
     /// proving, to test malicious prover behavior.
@@ -677,21 +677,21 @@ impl IrSource {
         params: &impl ParamsProverProvider,
         pk: ProverKey<IrSource>,
         preproc: super::ir_vm::Preprocessed,
-    ) -> Result<Proof> {
-        use midnight_zk_stdlib::prove;
+    ) -> Result<Proof> { unreachable!() 
 
-        let inner_pk = pk
-            .init()
-            .map_err(|_| anyhow::anyhow!("Could not init pk"))?;
 
-        let params_k = params.get_params(inner_pk.k()).await?;
-        let pis = preproc.pis.clone();
 
-        let proof =
-            prove::<_, TranscriptHash>(params_k.as_ref(), &inner_pk, self, &pis, preproc, rng)?;
 
-        Ok(Proof(proof))
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "proptest")]

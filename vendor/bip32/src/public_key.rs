@@ -52,58 +52,58 @@ pub trait PublicKey: Sized {
         &self,
         chain_code: &ChainCode,
         child_number: ChildNumber,
-    ) -> Result<(PrivateKeyBytes, ChainCode)> {
-        if child_number.is_hardened() {
-            // Cannot derive child public keys for hardened `ChildNumber`s
-            return Err(Error::ChildNumber);
-        }
+    ) -> Result<(PrivateKeyBytes, ChainCode)> { unreachable!() 
 
-        let mut hmac = HmacSha512::new_from_slice(chain_code).map_err(|_| Error::Crypto)?;
 
-        hmac.update(&self.to_bytes());
-        hmac.update(&child_number.to_bytes());
 
-        let result = hmac.finalize().into_bytes();
-        let (tweak_bytes, chain_code_bytes) = result.split_at(KEY_SIZE);
 
-        // Note that at this point we are only asserting that `tweak_bytes` have the expected size.
-        // Checking if it actually fits the curve scalar happens in `derive_child()`.
-        let tweak = tweak_bytes.try_into()?;
 
-        let chain_code = chain_code_bytes.try_into()?;
 
-        Ok((tweak, chain_code))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl PublicKey for k256::PublicKey {
-    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> {
-        Ok(k256::PublicKey::from_sec1_bytes(&bytes)?)
-    }
+    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> { unreachable!() 
 
-    fn to_bytes(&self) -> PublicKeyBytes {
-        self.to_encoded_point(true)
-            .as_bytes()
-            .try_into()
-            .expect("malformed public key")
-    }
+}
 
-    fn derive_child(&self, other: PrivateKeyBytes) -> Result<Self> {
-        let child_scalar =
-            Option::<k256::NonZeroScalar>::from(k256::NonZeroScalar::from_repr(other.into()))
-                .ok_or(Error::Crypto)?;
+    fn to_bytes(&self) -> PublicKeyBytes { unreachable!() 
 
-        let child_point = self.to_projective() + (k256::AffinePoint::generator() * *child_scalar);
-        Self::from_affine(child_point.into()).map_err(|_| Error::Crypto)
-    }
+
+
+
+}
+
+    fn derive_child(&self, other: PrivateKeyBytes) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl PublicKey for k256::ecdsa::VerifyingKey {
-    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> {
-        Ok(k256::ecdsa::VerifyingKey::from_sec1_bytes(&bytes)?)
-    }
+    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> { unreachable!() 
+
+}
 
     fn to_bytes(&self) -> PublicKeyBytes {
         k256::CompressedPoint::from(self)
@@ -112,44 +112,44 @@ impl PublicKey for k256::ecdsa::VerifyingKey {
             .expect("malformed key")
     }
 
-    fn derive_child(&self, other: PrivateKeyBytes) -> Result<Self> {
-        k256::PublicKey::from(self)
-            .derive_child(other)
-            .map(Into::into)
-    }
+    fn derive_child(&self, other: PrivateKeyBytes) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl From<XPub> for k256::ecdsa::VerifyingKey {
-    fn from(xpub: XPub) -> k256::ecdsa::VerifyingKey {
-        k256::ecdsa::VerifyingKey::from(&xpub)
-    }
+    fn from(xpub: XPub) -> k256::ecdsa::VerifyingKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1")]
 impl From<&XPub> for k256::ecdsa::VerifyingKey {
-    fn from(xpub: &XPub) -> k256::ecdsa::VerifyingKey {
-        *xpub.public_key()
-    }
+    fn from(xpub: &XPub) -> k256::ecdsa::VerifyingKey { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "secp256k1-ffi")]
 impl PublicKey for secp256k1_ffi::PublicKey {
-    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> {
-        Ok(secp256k1_ffi::PublicKey::from_slice(&bytes)?)
-    }
+    fn from_bytes(bytes: PublicKeyBytes) -> Result<Self> { unreachable!() 
 
-    fn to_bytes(&self) -> PublicKeyBytes {
-        self.serialize()
-    }
+}
 
-    fn derive_child(&self, bytes: PrivateKeyBytes) -> Result<Self> {
-        use secp256k1_ffi::{Secp256k1, VerifyOnly};
+    fn to_bytes(&self) -> PublicKeyBytes { unreachable!() 
 
-        let engine = Secp256k1::<VerifyOnly>::verification_only();
-        let scalar = secp256k1_ffi::Scalar::from_be_bytes(bytes)?;
-        Ok(self.add_exp_tweak(&engine, &scalar)?)
-    }
+}
+
+    fn derive_child(&self, bytes: PrivateKeyBytes) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// `secp256k1-ffi` smoke tests

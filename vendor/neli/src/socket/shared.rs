@@ -73,13 +73,13 @@ impl NlSocket {
     }
 
     /// Determines if underlying file descriptor is blocking.
-    pub fn is_blocking(&self) -> Result<bool, io::Error> {
-        let is_blocking = match unsafe { libc::fcntl(self.fd, libc::F_GETFL, 0) } {
-            i if i >= 0 => i & libc::O_NONBLOCK == 0,
-            _ => return Err(io::Error::last_os_error()),
-        };
-        Ok(is_blocking)
-    }
+    pub fn is_blocking(&self) -> Result<bool, io::Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Use this function to bind to a netlink ID and subscribe to
     /// groups. See netlink(7) man pages for more information on
@@ -115,21 +115,21 @@ impl NlSocket {
     /// The default value is `/proc/sys/net/core/rmem_default`
     ///
     /// See `socket(7)` documentation for `SO_RCVBUF` for more information.
-    pub fn set_recv_buffer_size(&self, size: usize) -> Result<(), io::Error> {
-        let size = size as c_int;
-        match unsafe {
-            libc::setsockopt(
-                self.fd,
-                libc::SOL_SOCKET,
-                libc::SO_RCVBUF,
-                &size as *const _ as *const c_void,
-                size_of::<c_int>() as libc::socklen_t,
-            )
-        } {
-            0 => Ok(()),
-            _ => Err(io::Error::last_os_error()),
-        }
-    }
+    pub fn set_recv_buffer_size(&self, size: usize) -> Result<(), io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Join multicast groups for a socket.
     pub fn add_mcast_membership(&self, groups: Groups) -> Result<(), io::Error> {
@@ -151,57 +151,57 @@ impl NlSocket {
     }
 
     /// Leave multicast groups for a socket.
-    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), io::Error> {
-        for group in groups.as_groups() {
-            match unsafe {
-                libc::setsockopt(
-                    self.fd,
-                    libc::SOL_NETLINK,
-                    libc::NETLINK_DROP_MEMBERSHIP,
-                    &group as *const _ as *const libc::c_void,
-                    size_of::<u32>() as libc::socklen_t,
-                )
-            } {
-                0 => (),
-                _ => return Err(io::Error::last_os_error()),
-            }
-        }
-        Ok(())
-    }
+    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// List joined groups for a socket.
-    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, io::Error> {
-        let mut bit_array = NetlinkBitArray::new(4);
-        let mut len: libc::socklen_t = bit_array.len() as libc::socklen_t;
-        if unsafe {
-            libc::getsockopt(
-                self.fd,
-                libc::SOL_NETLINK,
-                libc::NETLINK_LIST_MEMBERSHIPS,
-                bit_array.as_mut_slice() as *mut _ as *mut libc::c_void,
-                &mut len as *mut _ as *mut libc::socklen_t,
-            )
-        } != 0
-        {
-            return Err(io::Error::last_os_error());
-        }
-        if len > bit_array.len() as libc::socklen_t {
-            bit_array.resize(len as usize);
-            if unsafe {
-                libc::getsockopt(
-                    self.fd,
-                    libc::SOL_NETLINK,
-                    libc::NETLINK_LIST_MEMBERSHIPS,
-                    bit_array.as_mut_slice() as *mut _ as *mut libc::c_void,
-                    &mut len as *mut _ as *mut libc::socklen_t,
-                )
-            } != 0
-            {
-                return Err(io::Error::last_os_error());
-            }
-        }
-        Ok(bit_array)
-    }
+    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Send message encoded as byte slice to the netlink ID
     /// specified in the netlink header
@@ -266,91 +266,91 @@ impl NlSocket {
 
     /// If [`true`] is passed in, enable extended ACKs for this socket. If [`false`]
     /// is passed in, disable extended ACKs for this socket.
-    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), io::Error> {
-        match unsafe {
-            libc::setsockopt(
-                self.fd,
-                libc::SOL_NETLINK,
-                libc::NETLINK_EXT_ACK,
-                &c_int::from(enable) as *const _ as *const libc::c_void,
-                size_of::<i32>() as libc::socklen_t,
-            )
-        } {
-            0 => Ok(()),
-            _ => Err(io::Error::last_os_error()),
-        }
-    }
+    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return [`true`] if an extended ACK is enabled for this socket.
-    pub fn get_ext_ack_enabled(&self) -> Result<bool, io::Error> {
-        let mut sock_len = size_of::<libc::c_int>() as libc::socklen_t;
-        let mut sock_val: MaybeUninit<libc::c_int> = MaybeUninit::uninit();
-        match unsafe {
-            libc::getsockopt(
-                self.fd,
-                libc::SOL_NETLINK,
-                libc::NETLINK_EXT_ACK,
-                &mut sock_val as *mut _ as *mut libc::c_void,
-                &mut sock_len as *mut _ as *mut libc::socklen_t,
-            )
-        } {
-            0 => Ok(unsafe { sock_val.assume_init() } != 0),
-            _ => Err(io::Error::last_os_error()),
-        }
-    }
+    pub fn get_ext_ack_enabled(&self) -> Result<bool, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// If [`true`] is passed in, enable strict checking for this socket. If [`false`]
     /// is passed in, disable strict checking for for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), io::Error> {
-        match unsafe {
-            libc::setsockopt(
-                self.fd,
-                libc::SOL_NETLINK,
-                libc::NETLINK_GET_STRICT_CHK,
-                &libc::c_int::from(enable) as *const _ as *const libc::c_void,
-                size_of::<libc::c_int>() as libc::socklen_t,
-            )
-        } {
-            0 => Ok(()),
-            _ => Err(io::Error::last_os_error()),
-        }
-    }
+    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return [`true`] if strict checking is enabled for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn get_strict_checking_enabled(&self) -> Result<bool, io::Error> {
-        let mut sock_len = size_of::<libc::c_int>() as libc::socklen_t;
-        let mut sock_val: MaybeUninit<libc::c_int> = MaybeUninit::uninit();
-        match unsafe {
-            libc::getsockopt(
-                self.fd,
-                libc::SOL_NETLINK,
-                libc::NETLINK_GET_STRICT_CHK,
-                &mut sock_val as *mut _ as *mut libc::c_void,
-                &mut sock_len as *mut _ as *mut libc::socklen_t,
-            )
-        } {
-            0 => Ok(unsafe { sock_val.assume_init() } != 0),
-            _ => Err(io::Error::last_os_error()),
-        }
-    }
+    pub fn get_strict_checking_enabled(&self) -> Result<bool, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "sync")]
 impl From<synchronous::NlSocketHandle> for NlSocket {
-    fn from(s: synchronous::NlSocketHandle) -> Self {
-        s.socket
-    }
+    fn from(s: synchronous::NlSocketHandle) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "async")]
 impl From<asynchronous::NlSocketHandle> for NlSocket {
-    fn from(s: asynchronous::NlSocketHandle) -> Self {
-        s.socket.into_inner()
-    }
+    fn from(s: asynchronous::NlSocketHandle) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRawFd for NlSocket {
@@ -360,17 +360,17 @@ impl AsRawFd for NlSocket {
 }
 
 impl IntoRawFd for NlSocket {
-    fn into_raw_fd(self) -> RawFd {
-        let fd = self.fd;
-        std::mem::forget(self);
-        fd
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+
+
+}
 }
 
 impl FromRawFd for NlSocket {
-    unsafe fn from_raw_fd(fd: RawFd) -> Self {
-        NlSocket { fd }
-    }
+    unsafe fn from_raw_fd(fd: RawFd) -> Self { unreachable!() 
+
+}
 }
 
 impl Drop for NlSocket {

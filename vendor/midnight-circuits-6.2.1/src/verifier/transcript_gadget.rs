@@ -53,16 +53,16 @@ impl<S: SelfEmulation> TranscriptGadget<S> {
         scalar_chip: &S::ScalarChip,
         curve_chip: &S::CurveChip,
         sponge_chip: &S::SpongeChip,
-    ) -> Self {
-        Self {
-            scalar_chip: scalar_chip.clone(),
-            curve_chip: curve_chip.clone(),
-            sponge_chip: sponge_chip.clone(),
-            sponge_state: None,
-            input_len: 0,
-            transcript_reader: None,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Initialises the `TranscriptGadget`, by initialising the sponge buffer,
     /// from a given witnessed proof in the form of `Value<Vec<u8>>`.
@@ -70,95 +70,95 @@ impl<S: SelfEmulation> TranscriptGadget<S> {
         &mut self,
         layouter: &mut impl Layouter<S::F>,
         proof: Value<Vec<u8>>,
-    ) -> Result<(), Error> {
-        self.sponge_state = Some(self.sponge_chip.init(layouter, None)?);
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Unwrapping the witness. The amount of points read from the proof is
-        // fixed for a given `Architecture`, and does not depend on the size of
-        // the proof.
-        // The caveat with this approach is that our in-circuit verifier will not
-        // be able to verify that the proof did not include extra bytes after
-        // all the relevant bytes have been read. This is not an issue anyway.
-        let mut proof_bytes = Vec::new();
-        proof.clone().map(|pi| proof_bytes.extend_from_slice(&pi));
-        self.transcript_reader = Some(CircuitTranscript::init_from_bytes(&proof_bytes));
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Absorbs a scalar into the transcript.
     pub fn common_scalar(
         &mut self,
         layouter: &mut impl Layouter<S::F>,
         scalar: &AssignedNative<S::F>,
-    ) -> Result<(), Error> {
-        self.input_len += 1;
-        let state = self.sponge_state.as_mut().expect("You must init the transcript gadget");
-        self.sponge_chip.absorb(layouter, state, &[scalar.clone()])
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// Absorbs a point into the transcript.
     pub fn common_point(
         &mut self,
         layouter: &mut impl Layouter<S::F>,
         point: &S::AssignedPoint,
-    ) -> Result<(), Error> {
-        let pis = self.curve_chip.as_public_input(layouter, point)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        self.input_len += pis.len();
 
-        let state = self.sponge_state.as_mut().expect("You must init the transcript gadget");
-        self.sponge_chip.absorb(layouter, state, &pis)
-    }
+
+
+
+
+}
 
     /// Derives a scalar challenge from the current transcript.
     pub fn squeeze_challenge(
         &mut self,
         layouter: &mut impl Layouter<S::F>,
-    ) -> Result<AssignedNative<S::F>, Error> {
-        let state = self.sponge_state.as_mut().expect("You must init the transcript gadget");
-        self.sponge_chip.squeeze(layouter, state)
-    }
+    ) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
+
+
+}
 
     /// Reads a point from the reader buffer, and adds it to the transcript.
     /// Think of the read point as a witness freely chosen by the prover.
     pub fn read_point(
         &mut self,
         layouter: &mut impl Layouter<S::F>,
-    ) -> Result<S::AssignedPoint, Error> {
-        let reader = self.transcript_reader.as_mut().expect("You must init the transcript gadget");
-        // If an error, do not fail, assign a default point instead.
-        // (This allows us to parse dummy proofs.)
-        let point: Value<S::C> = match reader.read::<S::C>() {
-            Ok(point) => Value::known(point),
-            Err(_) => Value::known(S::C::default()),
-        };
+    ) -> Result<S::AssignedPoint, Error> { unreachable!() 
 
-        let assigned_point = self.curve_chip.assign(layouter, point)?;
-        self.common_point(layouter, &assigned_point)?;
 
-        Ok(assigned_point)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads a scalar from the reader buffer, and adds it to the transcript.
     /// Think of the read scalar as a witness freely chosen by the prover.
     pub fn read_scalar(
         &mut self,
         layouter: &mut impl Layouter<S::F>,
-    ) -> Result<AssignedNative<S::F>, Error> {
-        let reader = self.transcript_reader.as_mut().expect("You must init the transcript gadget");
-        // If an error, do not fail, assign a default scalar instead.
-        // (This allows us to parse dummy proofs.)
-        let scalar: Value<S::F> = match reader.read::<S::F>() {
-            Ok(scalar) => Value::known(scalar),
-            Err(_) => Value::known(S::F::ZERO),
-        };
+    ) -> Result<AssignedNative<S::F>, Error> { unreachable!() 
 
-        let assigned_scalar = self.scalar_chip.assign(layouter, scalar)?;
-        self.common_scalar(layouter, &assigned_scalar)?;
 
-        Ok(assigned_scalar)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

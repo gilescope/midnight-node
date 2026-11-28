@@ -56,45 +56,45 @@ impl<F> File<FileSourceFile, F>
 where
     F: FileStoredFormat + 'static,
 {
-    pub fn new(name: &str, format: F) -> Self {
-        Self {
-            format: Some(format),
-            required: true,
-            source: FileSourceFile::new(name.into()),
-        }
-    }
+    pub fn new(name: &str, format: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl File<FileSourceFile, FileFormat> {
     /// Given the basename of a file, will attempt to locate a file by setting its
     /// extension to a registered format.
-    pub fn with_name(name: &str) -> Self {
-        Self {
-            format: None,
-            required: true,
-            source: FileSourceFile::new(name.into()),
-        }
-    }
+    pub fn with_name(name: &str) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a Path> for File<FileSourceFile, FileFormat> {
-    fn from(path: &'a Path) -> Self {
-        Self {
-            format: None,
-            required: true,
-            source: FileSourceFile::new(path.to_path_buf()),
-        }
-    }
+    fn from(path: &'a Path) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<PathBuf> for File<FileSourceFile, FileFormat> {
-    fn from(path: PathBuf) -> Self {
-        Self {
-            format: None,
-            required: true,
-            source: FileSourceFile::new(path),
-        }
-    }
+    fn from(path: PathBuf) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, F> File<T, F>
@@ -102,10 +102,10 @@ where
     F: FileStoredFormat + 'static,
     T: FileSource<F>,
 {
-    pub fn format(mut self, format: F) -> Self {
-        self.format = Some(format);
-        self
-    }
+    pub fn format(mut self, format: F) -> Self { unreachable!() 
+
+
+}
 
     /// Set required to false to make a file optional when building the config.
     pub fn required(mut self, required: bool) -> Self {

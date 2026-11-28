@@ -44,29 +44,29 @@ impl CodePointSetData {
     #[doc = icu_provider::gen_buffer_unstable_docs!(BUFFER, Self::new)]
     pub fn try_new_with_buffer_provider<P: BinaryProperty>(
         provider: &(impl BufferProvider + ?Sized),
-    ) -> Result<CodePointSetData, DataError> {
-        use icu_provider::buf::AsDeserializingBufferProvider;
-        Self::try_new_unstable::<P>(&provider.as_deserializing())
-    }
+    ) -> Result<CodePointSetData, DataError> { unreachable!() 
+
+
+}
 
     #[doc = icu_provider::gen_buffer_unstable_docs!(UNSTABLE, Self::new)]
     pub fn try_new_unstable<P: BinaryProperty>(
         provider: &(impl DataProvider<P::DataMarker> + ?Sized),
-    ) -> Result<CodePointSetData, DataError> {
-        Ok(CodePointSetData::from_data(
-            provider.load(Default::default())?.payload,
-        ))
-    }
+    ) -> Result<CodePointSetData, DataError> { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This owned version if returned by functions that use a runtime data provider.
     #[inline]
-    pub fn as_borrowed(&self) -> CodePointSetDataBorrowed<'_> {
-        CodePointSetDataBorrowed {
-            set: self.data.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> CodePointSetDataBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Construct a new one from loaded data
     ///
@@ -74,17 +74,17 @@ impl CodePointSetData {
     pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
     where
         M: DynamicDataMarker<DataStruct = PropertyCodePointSet<'static>>,
-    {
-        Self { data: data.cast() }
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new owned [`CodePointInversionList`]
-    pub fn from_code_point_inversion_list(set: CodePointInversionList<'static>) -> Self {
-        let set = PropertyCodePointSet::from_code_point_inversion_list(set);
-        CodePointSetData::from_data(
-            DataPayload::<ErasedMarker<PropertyCodePointSet<'static>>>::from_owned(set),
-        )
-    }
+    pub fn from_code_point_inversion_list(set: CodePointInversionList<'static>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert this type to a [`CodePointInversionList`] as a borrowed value.
     ///
@@ -95,9 +95,9 @@ impl CodePointSetData {
     /// This method returns an `Option` in order to return `None` when the backing data provider
     /// cannot return a [`CodePointInversionList`], or cannot do so within the expected constant time
     /// constraint.
-    pub fn as_code_point_inversion_list(&self) -> Option<&CodePointInversionList<'_>> {
-        self.data.get().as_code_point_inversion_list()
-    }
+    pub fn as_code_point_inversion_list(&self) -> Option<&CodePointInversionList<'_>> { unreachable!() 
+
+}
 
     /// Convert this type to a [`CodePointInversionList`], borrowing if possible,
     /// otherwise allocating a new [`CodePointInversionList`].
@@ -108,9 +108,9 @@ impl CodePointSetData {
     ///
     /// The performance of the conversion to this specific return type will vary
     /// depending on the data structure that is backing `self`.
-    pub fn to_code_point_inversion_list(&self) -> CodePointInversionList<'_> {
-        self.data.get().to_code_point_inversion_list()
-    }
+    pub fn to_code_point_inversion_list(&self) -> CodePointInversionList<'_> { unreachable!() 
+
+}
 }
 
 /// A borrowed wrapper around code point set data, returned by
@@ -157,15 +157,15 @@ impl<'a> CodePointSetDataBorrowed<'a> {
     /// assert!(alphabetic.contains('Ä'));  // U+00C4 LATIN CAPITAL LETTER A WITH DIAERESIS
     /// ```
     #[inline]
-    pub fn contains(self, ch: char) -> bool {
-        self.set.contains(ch)
-    }
+    pub fn contains(self, ch: char) -> bool { unreachable!() 
+
+}
 
     /// See [`Self::contains`].
     #[inline]
-    pub fn contains32(self, ch: u32) -> bool {
-        self.set.contains32(ch)
-    }
+    pub fn contains32(self, ch: u32) -> bool { unreachable!() 
+
+}
 
     // Yields an [`Iterator`] returning the ranges of the code points that are
     /// included in the [`CodePointSetData`]
@@ -245,9 +245,9 @@ pub trait BinaryProperty: crate::private::Sealed + Sized {
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn for_char(ch: char) -> bool {
-        CodePointSetData::new::<Self>().contains(ch)
-    }
+    fn for_char(ch: char) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -45,38 +45,38 @@ impl OurAssignment {
 		tranche: DelayTranche,
 		validator_index: ValidatorIndex,
 		triggered: bool,
-	) -> Self {
-		OurAssignment { cert, tranche, validator_index, triggered }
-	}
+	) -> Self { unreachable!() 
+
+}
 	/// Returns a reference to the assignment cert.
-	pub fn cert(&self) -> &AssignmentCertV2 {
-		&self.cert
-	}
+	pub fn cert(&self) -> &AssignmentCertV2 { unreachable!() 
+
+}
 
 	/// Returns the assignment cert.
-	pub fn into_cert(self) -> AssignmentCertV2 {
-		self.cert
-	}
+	pub fn into_cert(self) -> AssignmentCertV2 { unreachable!() 
+
+}
 
 	/// Returns the delay tranche of the assignment.
-	pub fn tranche(&self) -> DelayTranche {
-		self.tranche
-	}
+	pub fn tranche(&self) -> DelayTranche { unreachable!() 
+
+}
 
 	/// Returns the validator index of the assignment.
-	pub fn validator_index(&self) -> ValidatorIndex {
-		self.validator_index
-	}
+	pub fn validator_index(&self) -> ValidatorIndex { unreachable!() 
+
+}
 
 	/// Returns whether the assignment has been triggered.
-	pub fn triggered(&self) -> bool {
-		self.triggered
-	}
+	pub fn triggered(&self) -> bool { unreachable!() 
+
+}
 
 	/// Marks the assignment as triggered.
-	pub fn mark_triggered(&mut self) {
-		self.triggered = true;
-	}
+	pub fn mark_triggered(&mut self) { unreachable!() 
+
+}
 }
 
 /// Information about the world assignments are being produced in.
@@ -97,16 +97,16 @@ pub struct Config {
 }
 
 impl<'a> From<&'a SessionInfo> for Config {
-	fn from(s: &'a SessionInfo) -> Self {
-		Config {
-			assignment_keys: s.assignment_keys.clone(),
-			validator_groups: s.validator_groups.clone(),
-			n_cores: s.n_cores,
-			zeroth_delay_tranche_width: s.zeroth_delay_tranche_width,
-			relay_vrf_modulo_samples: s.relay_vrf_modulo_samples,
-			n_delay_tranches: s.n_delay_tranches,
-		}
-	}
+	fn from(s: &'a SessionInfo) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A trait for producing and checking assignments.
@@ -141,9 +141,9 @@ pub trait AssignmentCriteria {
 pub struct InvalidAssignment(pub InvalidAssignmentReason);
 
 impl std::fmt::Display for InvalidAssignment {
-	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-		write!(f, "Invalid Assignment: {:?}", self.0)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for InvalidAssignment {}

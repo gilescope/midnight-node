@@ -6,13 +6,13 @@ use rounding::NonDigitRoundingData;
 use stdlib::num::NonZeroU64;
 
 
-pub(crate) fn impl_cbrt_int_scale(n: &BigInt, scale: i64, ctx: &Context) -> BigDecimal {
-    let rounding_data = NonDigitRoundingData {
-        sign: n.sign(),
-        mode: ctx.rounding_mode(),
-    };
+pub(crate) fn impl_cbrt_int_scale(n: &BigInt, scale: i64, ctx: &Context) -> BigDecimal { unreachable!() 
 
-    impl_cbrt_uint_scale((n.magnitude(), scale).into(), ctx.precision(), rounding_data)
+
+
+
+
+
 }
 
 /// implementation of cuberoot - always positive
@@ -21,93 +21,93 @@ pub(crate) fn impl_cbrt_uint_scale(
     precision: NonZeroU64,
     // contains sign and rounding mode
     rounding_data: NonDigitRoundingData,
-) -> BigDecimal {
-    if n.is_zero() {
-        let biguint = BigInt::from_biguint(Sign::Plus, n.value.clone());
-        return BigDecimal::new(biguint, n.scale / 3);
-    }
+) -> BigDecimal { unreachable!() 
 
-    // count number of digits in the decimal
-    let integer_digit_count = count_decimal_digits_uint(n.value);
 
-    // extra digits to use for rounding
-    let extra_rounding_digit_count = 4;
 
-    // required number of digits for precision and rounding
-    let required_precision = precision.get() + extra_rounding_digit_count;
-    let required_precision = 3 * required_precision;
 
-    // number of extra zeros to add to end of integer_digits
-    let mut exp_shift = required_precision.saturating_sub(integer_digit_count);
 
-    // effective scale after multiplying by 10^exp_shift
-    // (we've added that many trailing zeros after)
-    let shifted_scale = n.scale + exp_shift as i64;
 
-    let (mut new_scale, remainder) = shifted_scale.div_rem(&3);
 
-    match remainder.cmp(&0) {
-        Ordering::Greater => {
-            new_scale += 1;
-            exp_shift += (3 - remainder) as u64;
-        }
-        Ordering::Less => {
-            exp_shift += remainder.neg() as u64;
-        }
-        Ordering::Equal => {
-        }
-    }
 
-    // clone-on-write copy of digits
-    let mut integer_digits = stdlib::borrow::Cow::Borrowed(n.value);
 
-    // add required trailing zeros to integer_digits
-    if exp_shift > 0 {
-        arithmetic::multiply_by_ten_to_the_uint(
-            integer_digits.to_mut(), exp_shift
-        );
-    }
 
-    let result_digits = integer_digits.nth_root(3);
-    let result_digits_count = count_decimal_digits_uint(&result_digits);
-    debug_assert!(result_digits_count > precision.get());
 
-    let digits_to_trim = result_digits_count - precision.get();
-    debug_assert_ne!(digits_to_trim, 0);
-    debug_assert!((result_digits_count as i64 - count_decimal_digits_uint(&integer_digits) as i64 / 3).abs() < 2);
 
-    new_scale -= digits_to_trim as i64;
 
-    let divisor = ten_to_the_uint(digits_to_trim);
-    let (mut result_digits, remainder) = result_digits.div_rem(&divisor);
 
-    let remainder_digits = remainder.to_radix_le(10);
-    let insig_digit0;
-    let trailing_digits;
-    if remainder_digits.len() < digits_to_trim as usize {
-        // leading zeros
-        insig_digit0 = 0;
-        trailing_digits = remainder_digits.as_slice();
-    } else {
-        let (&d, rest) = remainder_digits.split_last().unwrap();
-        insig_digit0 = d;
-        trailing_digits = rest;
-    }
 
-    let insig_data = rounding::InsigData::from_digit_and_lazy_trailing_zeros(
-        rounding_data, insig_digit0, || { trailing_digits.iter().all(Zero::is_zero) }
-    );
 
-    // lowest digit to round
-    let sig_digit = (&result_digits % 10u8).to_u8().unwrap();
-    let rounded_digit = insig_data.round_digit(sig_digit);
 
-    let rounding_term = rounded_digit - sig_digit;
-    result_digits += rounding_term;
 
-    let result = BigInt::from_biguint(rounding_data.sign, result_digits);
 
-    BigDecimal::new(result, new_scale)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

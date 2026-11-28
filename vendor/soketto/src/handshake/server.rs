@@ -43,27 +43,27 @@ impl<'a, T: AsyncRead + AsyncWrite + Unpin> Server<'a, T> {
 	}
 
 	/// Override the buffer to use for request/response handling.
-	pub fn set_buffer(&mut self, b: BytesMut) -> &mut Self {
-		self.buffer = b;
-		self
-	}
+	pub fn set_buffer(&mut self, b: BytesMut) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Extract the buffer.
-	pub fn take_buffer(&mut self) -> BytesMut {
-		mem::take(&mut self.buffer)
-	}
+	pub fn take_buffer(&mut self) -> BytesMut { unreachable!() 
+
+}
 
 	/// Add a protocol the server supports.
-	pub fn add_protocol(&mut self, p: &'a str) -> &mut Self {
-		self.protocols.push(p);
-		self
-	}
+	pub fn add_protocol(&mut self, p: &'a str) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Add an extension the server supports.
-	pub fn add_extension(&mut self, e: Box<dyn Extension + Send>) -> &mut Self {
-		self.extensions.push(e);
-		self
-	}
+	pub fn add_extension(&mut self, e: Box<dyn Extension + Send>) -> &mut Self { unreachable!() 
+
+
+}
 
 	/// Get back all extensions.
 	pub fn drain_extensions(&mut self) -> impl Iterator<Item = Box<dyn Extension + Send>> + '_ {
@@ -121,9 +121,9 @@ impl<'a, T: AsyncRead + AsyncWrite + Unpin> Server<'a, T> {
 	}
 
 	/// Get out the inner socket of the server.
-	pub fn into_inner(self) -> T {
-		self.socket
-	}
+	pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
 	// Decode client handshake request.
 	fn decode_request(&mut self) -> Result<ClientRequest, Error> {
@@ -248,14 +248,14 @@ impl<'a> ClientRequest<'a> {
 	}
 
 	/// The path the client is requesting.
-	pub fn path(&self) -> &str {
-		self.path
-	}
+	pub fn path(&self) -> &str { unreachable!() 
+
+}
 
 	/// Select HTTP headers sent by the client.
-	pub fn headers(&self) -> RequestHeaders {
-		self.headers
-	}
+	pub fn headers(&self) -> RequestHeaders { unreachable!() 
+
+}
 }
 
 /// Handshake response the server sends back to the client.

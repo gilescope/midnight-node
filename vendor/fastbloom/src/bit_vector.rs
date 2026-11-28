@@ -114,56 +114,56 @@ impl BitVec {
 
 impl AtomicBitVec {
     #[inline]
-    fn new(x: u64) -> AtomicU64 {
-        AtomicU64::new(x)
-    }
+    fn new(x: u64) -> AtomicU64 { unreachable!() 
+
+}
 
     #[inline]
-    fn fetch(x: &AtomicU64) -> u64 {
-        x.load(Relaxed)
-    }
+    fn fetch(x: &AtomicU64) -> u64 { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn set(&self, index: usize) -> bool {
-        let (index, bit) = coord(index);
-        self.bits[index].fetch_or(bit, Relaxed) & bit > 0
-    }
+    pub(crate) fn set(&self, index: usize) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
-    pub(crate) fn clear(&self) {
-        for i in 0..self.len() {
-            self.bits[i].store(0, Relaxed);
-        }
-    }
+    pub(crate) fn clear(&self) { unreachable!() 
+
+
+
+}
 
     #[inline]
-    pub(crate) fn union(&self, other: &AtomicBitVec) {
-        assert_eq!(self.len(), other.len(), "expected same length");
-        for i in 0..self.len() {
-            let x = other.bits[i].load(Relaxed);
-            self.bits[i].fetch_or(x, Relaxed);
-        }
-    }
+    pub(crate) fn union(&self, other: &AtomicBitVec) { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    pub(crate) fn intersect(&self, other: &AtomicBitVec) {
-        assert_eq!(self.len(), other.len(), "expected same length");
-        for i in 0..self.len() {
-            let x = other.bits[i].load(Relaxed);
-            self.bits[i].fetch_and(x, Relaxed);
-        }
-    }
+    pub(crate) fn intersect(&self, other: &AtomicBitVec) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Clone for AtomicBitVec {
-    fn clone(&self) -> Self {
-        self.iter().collect()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[inline]
-fn coord(index: usize) -> (usize, u64) {
-    (index >> 6, 1u64 << (index & 0b111111))
+fn coord(index: usize) -> (usize, u64) { unreachable!() 
+
 }
 
 macro_rules! impl_tests {

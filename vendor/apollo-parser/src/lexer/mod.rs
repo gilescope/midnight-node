@@ -106,19 +106,19 @@ impl<'a> Lexer<'a> {
     }
 
     /// Lex the full source text, consuming the lexer.
-    pub fn lex(self) -> (Vec<Token<'a>>, Vec<Error>) {
-        let mut tokens = vec![];
-        let mut errors = vec![];
+    pub fn lex(self) -> (Vec<Token<'a>>, Vec<Error>) { unreachable!() 
 
-        for item in self {
-            match item {
-                Ok(token) => tokens.push(token),
-                Err(error) => errors.push(error),
-            }
-        }
 
-        (tokens, errors)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Iterator for Lexer<'a> {

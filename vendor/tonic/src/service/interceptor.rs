@@ -47,9 +47,9 @@ impl<F> Interceptor for F
 where
     F: FnMut(crate::Request<()>) -> Result<crate::Request<()>, Status>,
 {
-    fn call(&mut self, request: crate::Request<()>) -> Result<crate::Request<()>, Status> {
-        self(request)
-    }
+    fn call(&mut self, request: crate::Request<()>) -> Result<crate::Request<()>, Status> { unreachable!() 
+
+}
 }
 
 /// A gRPC interceptor that can be used as a [`Layer`],
@@ -64,9 +64,9 @@ impl<I> InterceptorLayer<I> {
     /// Create a new interceptor layer.
     ///
     /// See [`Interceptor`] for more details.
-    pub fn new(interceptor: I) -> Self {
-        Self { interceptor }
-    }
+    pub fn new(interceptor: I) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, I> Layer<S> for InterceptorLayer<I>
@@ -75,9 +75,9 @@ where
 {
     type Service = InterceptedService<S, I>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        InterceptedService::new(service, self.interceptor.clone())
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 /// A service wrapped in an interceptor middleware.
@@ -92,24 +92,24 @@ pub struct InterceptedService<S, I> {
 impl<S, I> InterceptedService<S, I> {
     /// Create a new `InterceptedService` that wraps `S` and intercepts each request with the
     /// function `F`.
-    pub fn new(service: S, interceptor: I) -> Self {
-        Self {
-            inner: service,
-            interceptor,
-        }
-    }
+    pub fn new(service: S, interceptor: I) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, I> fmt::Debug for InterceptedService<S, I>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("InterceptedService")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<I>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, I, ReqBody, ResBody> Service<http::Request<ReqBody>> for InterceptedService<S, I>
@@ -122,35 +122,35 @@ where
     type Future = ResponseFuture<S::Future>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: http::Request<ReqBody>) -> Self::Future {
-        // It is bad practice to modify the body (i.e. Message) of the request via an interceptor.
-        // To avoid exposing the body of the request to the interceptor function, we first remove it
-        // here, allow the interceptor to modify the metadata and extensions, and then recreate the
-        // HTTP request with the body. Tonic requests do not preserve the URI, HTTP version, and
-        // HTTP method of the HTTP request, so we extract them here and then add them back in below.
-        let uri = req.uri().clone();
-        let method = req.method().clone();
-        let version = req.version();
-        let req = crate::Request::from_http(req);
-        let (metadata, extensions, msg) = req.into_parts();
+}
 
-        match self
-            .interceptor
-            .call(crate::Request::from_parts(metadata, extensions, ()))
-        {
-            Ok(req) => {
-                let (metadata, extensions, _) = req.into_parts();
-                let req = crate::Request::from_parts(metadata, extensions, msg);
-                let req = req.into_http(uri, method, version, SanitizeHeaders::No);
-                ResponseFuture::future(self.inner.call(req))
-            }
-            Err(status) => ResponseFuture::status(status),
-        }
-    }
+    fn call(&mut self, req: http::Request<ReqBody>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // required to use `InterceptedService` with `Router`
@@ -170,17 +170,17 @@ pub struct ResponseFuture<F> {
 }
 
 impl<F> ResponseFuture<F> {
-    fn future(future: F) -> Self {
-        Self {
-            kind: Kind::Future(future),
-        }
-    }
+    fn future(future: F) -> Self { unreachable!() 
 
-    fn status(status: Status) -> Self {
-        Self {
-            kind: Kind::Status(Some(status)),
-        }
-    }
+
+
+}
+
+    fn status(status: Status) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[pin_project(project = KindProj)]
@@ -196,16 +196,16 @@ where
 {
     type Output = Result<http::Response<ResponseBody<B>>, E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match self.project().kind.project() {
-            KindProj::Future(future) => future.poll(cx).map_ok(|res| res.map(ResponseBody::wrap)),
-            KindProj::Status(status) => {
-                let (parts, ()) = status.take().unwrap().into_http::<()>().into_parts();
-                let response = http::Response::from_parts(parts, ResponseBody::<B>::empty());
-                Poll::Ready(Ok(response))
-            }
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Response body for [`InterceptedService`].
@@ -224,17 +224,17 @@ enum ResponseBodyKind<B> {
 }
 
 impl<B> ResponseBody<B> {
-    fn new(kind: ResponseBodyKind<B>) -> Self {
-        Self { kind }
-    }
+    fn new(kind: ResponseBodyKind<B>) -> Self { unreachable!() 
 
-    fn empty() -> Self {
-        Self::new(ResponseBodyKind::Empty)
-    }
+}
 
-    fn wrap(body: B) -> Self {
-        Self::new(ResponseBodyKind::Wrap(body))
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
+
+    fn wrap(body: B) -> Self { unreachable!() 
+
+}
 }
 
 impl<B: http_body::Body> http_body::Body for ResponseBody<B> {
@@ -244,26 +244,26 @@ impl<B: http_body::Body> http_body::Body for ResponseBody<B> {
     fn poll_frame(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<http_body::Frame<Self::Data>, Self::Error>>> {
-        match self.project().kind.project() {
-            ResponseBodyKindProj::Empty => Poll::Ready(None),
-            ResponseBodyKindProj::Wrap(body) => body.poll_frame(cx),
-        }
-    }
+    ) -> Poll<Option<Result<http_body::Frame<Self::Data>, Self::Error>>> { unreachable!() 
 
-    fn size_hint(&self) -> http_body::SizeHint {
-        match &self.kind {
-            ResponseBodyKind::Empty => http_body::SizeHint::with_exact(0),
-            ResponseBodyKind::Wrap(body) => body.size_hint(),
-        }
-    }
 
-    fn is_end_stream(&self) -> bool {
-        match &self.kind {
-            ResponseBodyKind::Empty => true,
-            ResponseBodyKind::Wrap(body) => body.is_end_stream(),
-        }
-    }
+
+
+}
+
+    fn size_hint(&self) -> http_body::SizeHint { unreachable!() 
+
+
+
+
+}
+
+    fn is_end_stream(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

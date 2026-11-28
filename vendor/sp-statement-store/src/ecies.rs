@@ -47,84 +47,84 @@ const NONCE_LEN: usize = 12;
 const PK_LEN: usize = 32;
 const AES_KEY_LEN: usize = 32;
 
-fn aes_encrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], plaintext: &[u8]) -> Result<Vec<u8>, Error> {
-	let enc = aes_gcm::Aes256Gcm::new(key.into());
+fn aes_encrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
 
-	enc.encrypt(nonce.into(), aes_gcm::aead::Payload { msg: plaintext, aad: b"" })
-		.map_err(|_| Error::Encryption)
+
+
+
 }
 
-fn aes_decrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, Error> {
-	let dec = aes_gcm::Aes256Gcm::new(key.into());
-	dec.decrypt(nonce.into(), aes_gcm::aead::Payload { msg: ciphertext, aad: b"" })
-		.map_err(|_| Error::Decryption)
+fn aes_decrypt(key: &[u8; AES_KEY_LEN], nonce: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
 }
 
-fn kdf(shared_secret: &[u8]) -> [u8; AES_KEY_LEN] {
-	let hkdf = hkdf::Hkdf::<sha2::Sha256>::new(None, shared_secret);
-	let mut aes_key = [0u8; AES_KEY_LEN];
-	hkdf.expand(b"", &mut aes_key)
-		.expect("There's always enough data for derivation. qed.");
-	aes_key
+fn kdf(shared_secret: &[u8]) -> [u8; AES_KEY_LEN] { unreachable!() 
+
+
+
+
+
 }
 
 /// Encrypt `plaintext` with the given public x25519 public key. Decryption can be performed with
 /// the matching secret key.
-pub fn encrypt_x25519(pk: &PublicKey, plaintext: &[u8]) -> Result<Vec<u8>, Error> {
-	let ephemeral_sk = x25519_dalek::StaticSecret::random_from_rng(OsRng);
-	let ephemeral_pk = x25519_dalek::PublicKey::from(&ephemeral_sk);
+pub fn encrypt_x25519(pk: &PublicKey, plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
 
-	let mut shared_secret = ephemeral_sk.diffie_hellman(pk).to_bytes().to_vec();
-	shared_secret.extend_from_slice(ephemeral_pk.as_bytes());
 
-	let aes_key = kdf(&shared_secret);
 
-	let nonce = aes_gcm::Aes256Gcm::generate_nonce(OsRng);
-	let ciphertext = aes_encrypt(&aes_key, &nonce, plaintext)?;
 
-	let mut out = Vec::with_capacity(ciphertext.len() + PK_LEN + NONCE_LEN);
-	out.extend_from_slice(ephemeral_pk.as_bytes());
-	out.extend_from_slice(nonce.as_slice());
-	out.extend_from_slice(ciphertext.as_slice());
 
-	Ok(out)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encrypt `plaintext` with the given ed25519 public key. Decryption can be performed with the
 /// matching secret key.
-pub fn encrypt_ed25519(pk: &sp_core::ed25519::Public, plaintext: &[u8]) -> Result<Vec<u8>, Error> {
-	let ed25519 = curve25519_dalek::edwards::CompressedEdwardsY(pk.0);
-	let x25519 = ed25519.decompress().ok_or(Error::BadData)?.to_montgomery();
-	let montgomery = x25519_dalek::PublicKey::from(x25519.to_bytes());
-	encrypt_x25519(&montgomery, plaintext)
+pub fn encrypt_ed25519(pk: &sp_core::ed25519::Public, plaintext: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+
 }
 
 /// Decrypt with the given x25519 secret key.
-pub fn decrypt_x25519(sk: &SecretKey, encrypted: &[u8]) -> Result<Vec<u8>, Error> {
-	if encrypted.len() < PK_LEN + NONCE_LEN {
-		return Err(Error::BadData);
-	}
-	let mut ephemeral_pk: [u8; PK_LEN] = Default::default();
-	ephemeral_pk.copy_from_slice(&encrypted[0..PK_LEN]);
-	let ephemeral_pk = PublicKey::from(ephemeral_pk);
+pub fn decrypt_x25519(sk: &SecretKey, encrypted: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
 
-	let mut shared_secret = sk.diffie_hellman(&ephemeral_pk).to_bytes().to_vec();
-	shared_secret.extend_from_slice(ephemeral_pk.as_bytes());
 
-	let aes_key = kdf(&shared_secret);
 
-	let nonce = &encrypted[PK_LEN..PK_LEN + NONCE_LEN];
-	aes_decrypt(&aes_key, &nonce, &encrypted[PK_LEN + NONCE_LEN..])
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decrypt with the given ed25519 key pair.
-pub fn decrypt_ed25519(pair: &sp_core::ed25519::Pair, encrypted: &[u8]) -> Result<Vec<u8>, Error> {
-	let raw = pair.to_raw_vec();
-	let hash: [u8; 32] = sha2::Sha512::digest(&raw).as_slice()[..32]
-		.try_into()
-		.map_err(|_| Error::Decryption)?;
-	let secret = x25519_dalek::StaticSecret::from(hash);
-	decrypt_x25519(&secret, encrypted)
+pub fn decrypt_ed25519(pair: &sp_core::ed25519::Pair, encrypted: &[u8]) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(test)]

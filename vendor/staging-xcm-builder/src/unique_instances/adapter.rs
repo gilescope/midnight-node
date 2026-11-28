@@ -66,97 +66,97 @@ where
 		what: AssetsInHolding,
 		who: &Location,
 		context: Option<&XcmContext>,
-	) -> Result<(), (AssetsInHolding, XcmError)> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what,
-			?who,
-			?context,
-			"deposit_asset",
-		);
-		defensive_assert!(what.len() == 1, "Trying to deposit more than one asset!");
-		let maybe = what
-			.non_fungible_assets_iter()
-			.next()
-			.and_then(|asset| Matcher::matches_instance(&asset).ok());
-		let Some(instance_id) = maybe else {
-			return Err((what, MatchError::AssetNotHandled.into()));
-		};
-		let Some(who) = AccountIdConverter::convert_location(who) else {
-			return Err((what, MatchError::AccountIdConversionFailed.into()));
-		};
+	) -> Result<(), (AssetsInHolding, XcmError)> { unreachable!() 
 
-		InstanceOps::restore(&instance_id, WithConfig::from(Owner::with_config_value(who)))
-			.map_err(|e| (what, XcmError::FailedToTransactAsset(e.into())))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn withdraw_asset(
 		what: &Asset,
 		who: &Location,
 		maybe_context: Option<&XcmContext>,
-	) -> Result<AssetsInHolding, XcmError> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what,
-			?who,
-			?maybe_context,
-			"withdraw_asset",
-		);
+	) -> Result<AssetsInHolding, XcmError> { unreachable!() 
 
-		let instance_id = Matcher::matches_instance(what)?;
-		let who = AccountIdConverter::convert_location(who)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
-		let asset_instance = match what.fun {
-			NonFungible(instance) => instance,
-			_ => return Err(MatchError::AssetNotHandled.into()),
-		};
 
-		InstanceOps::stash(&instance_id, IfOwnedBy::check(who))
-			.map_err(|e| XcmError::FailedToTransactAsset(e.into()))?;
 
-		Ok(AssetsInHolding::new_from_non_fungible(what.id.clone(), asset_instance))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn internal_transfer_asset(
 		what: &Asset,
 		from: &Location,
 		to: &Location,
 		context: &XcmContext,
-	) -> Result<Asset, XcmError> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what,
-			?from,
-			?to,
-			?context,
-			"internal_transfer_asset",
-		);
+	) -> Result<Asset, XcmError> { unreachable!() 
 
-		let instance_id = Matcher::matches_instance(what)?;
-		let from = AccountIdConverter::convert_location(from)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
-		let to = AccountIdConverter::convert_location(to)
-			.ok_or(MatchError::AccountIdConversionFailed)?;
 
-		InstanceOps::update(&instance_id, ChangeOwnerFrom::check(from), &to)
-			.map_err(|e| XcmError::FailedToTransactAsset(e.into()))?;
 
-		Ok(what.clone())
-	}
 
-	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what, ?context,
-			"mint_asset",
-		);
-		let asset_instance = match what.fun {
-			NonFungible(instance) => instance,
-			_ => return Err(MatchError::AssetNotHandled.into()),
-		};
-		Matcher::matches_instance(what)?;
-		Ok(AssetsInHolding::new_from_non_fungible(what.id.clone(), asset_instance))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The `UniqueInstancesDepositAdapter` implements the [`TransactAsset`] to create unique instances
@@ -179,54 +179,54 @@ where
 		what: AssetsInHolding,
 		who: &Location,
 		context: Option<&XcmContext>,
-	) -> Result<(), (AssetsInHolding, XcmError)> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what,
-			?who,
-			?context,
-			"UniqueInstancesDepositAdapter::deposit_asset",
-		);
+	) -> Result<(), (AssetsInHolding, XcmError)> { unreachable!() 
 
-		let (id, instance) = match what.non_fungible.first() {
-			Some(inner) => inner,
-			None => return Err((what, MatchError::AssetNotHandled.into())),
-		};
-		let asset = (id.clone(), *instance);
-		let who = match AccountIdConverter::convert_location(who) {
-			Some(inner) => inner,
-			None => return Err((what, MatchError::AccountIdConversionFailed.into())),
-		};
 
-		InstanceCreateOp::create(WithConfig::new(
-			Owner::with_config_value(who),
-			DeriveAndReportId::from(asset),
-		))
-		.map(|_reported_id| ())
-		.map_err(|e| (what, XcmError::FailedToTransactAsset(e.into())))
-	}
 
-	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> {
-		tracing::trace!(
-			target: LOG_TARGET,
-			?what,
-			?context,
-			"UniqueInstancesDepositAdapter::mint_asset",
-		);
 
-		let asset_instance = match what.fun {
-			NonFungible(instance) => instance,
-			_ => return Err(MatchError::AssetNotHandled.into()),
-		};
 
-		let nonfungible_asset = (what.id.clone(), asset_instance);
-		let can_create =
-			InstanceCreateOp::inspect(&nonfungible_asset, CanCreate::default()).unwrap_or(false);
 
-		if !can_create {
-			return Err(MatchError::AssetNotHandled.into());
-		}
 
-		Ok(AssetsInHolding::new_from_non_fungible(nonfungible_asset.0, nonfungible_asset.1))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn mint_asset(what: &Asset, context: &XcmContext) -> Result<AssetsInHolding, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -11,9 +11,9 @@ impl Sub<SystemTime> for OffsetDateTime {
     ///
     /// This may panic if an overflow occurs.
     #[inline]
-    fn sub(self, rhs: SystemTime) -> Self::Output {
-        self - Self::from(rhs)
-    }
+    fn sub(self, rhs: SystemTime) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub<OffsetDateTime> for SystemTime {
@@ -23,47 +23,47 @@ impl Sub<OffsetDateTime> for SystemTime {
     ///
     /// This may panic if an overflow occurs.
     #[inline]
-    fn sub(self, rhs: OffsetDateTime) -> Self::Output {
-        OffsetDateTime::from(self) - rhs
-    }
+    fn sub(self, rhs: OffsetDateTime) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl PartialEq<SystemTime> for OffsetDateTime {
     #[inline]
-    fn eq(&self, rhs: &SystemTime) -> bool {
-        self == &Self::from(*rhs)
-    }
+    fn eq(&self, rhs: &SystemTime) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<OffsetDateTime> for SystemTime {
     #[inline]
-    fn eq(&self, rhs: &OffsetDateTime) -> bool {
-        &OffsetDateTime::from(*self) == rhs
-    }
+    fn eq(&self, rhs: &OffsetDateTime) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<SystemTime> for OffsetDateTime {
     #[inline]
-    fn partial_cmp(&self, other: &SystemTime) -> Option<Ordering> {
-        self.partial_cmp(&Self::from(*other))
-    }
+    fn partial_cmp(&self, other: &SystemTime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialOrd<OffsetDateTime> for SystemTime {
     #[inline]
-    fn partial_cmp(&self, other: &OffsetDateTime) -> Option<Ordering> {
-        OffsetDateTime::from(*self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &OffsetDateTime) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl From<SystemTime> for OffsetDateTime {
     #[inline]
-    fn from(system_time: SystemTime) -> Self {
-        match system_time.duration_since(SystemTime::UNIX_EPOCH) {
-            Ok(duration) => Self::UNIX_EPOCH + duration,
-            Err(err) => Self::UNIX_EPOCH - err.duration(),
-        }
-    }
+    fn from(system_time: SystemTime) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<OffsetDateTime> for SystemTime {
@@ -71,16 +71,16 @@ impl From<OffsetDateTime> for SystemTime {
     ///
     /// This may panic if the resulting `SystemTime` cannot be represented.
     #[inline]
-    fn from(datetime: OffsetDateTime) -> Self {
-        let duration = datetime - OffsetDateTime::UNIX_EPOCH;
+    fn from(datetime: OffsetDateTime) -> Self { unreachable!() 
 
-        if duration.is_zero() {
-            Self::UNIX_EPOCH
-        } else if duration.is_positive() {
-            Self::UNIX_EPOCH + duration.unsigned_abs()
-        } else {
-            debug_assert!(duration.is_negative());
-            Self::UNIX_EPOCH - duration.unsigned_abs()
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }

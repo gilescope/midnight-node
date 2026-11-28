@@ -80,9 +80,9 @@ where
 	fn unique_targets(&self) -> Vec<Self::TargetIndex>;
 
 	/// Get the average edge count.
-	fn average_edge_count(&self) -> usize {
-		self.edge_count().checked_div(self.voter_count()).unwrap_or(0)
-	}
+	fn average_edge_count(&self) -> usize { unreachable!() 
+
+}
 
 	/// Compute the score of this solution type.
 	fn score<A, FS>(
@@ -94,13 +94,13 @@ where
 	where
 		for<'r> FS: Fn(&'r A) -> VoteWeight,
 		A: IdentifierT,
-	{
-		let ratio = self.into_assignment(voter_at, target_at)?;
-		let staked =
-			sp_npos_elections::helpers::assignment_ratio_to_staked_normalized(ratio, stake_of)?;
-		let supports = sp_npos_elections::to_supports(&staked);
-		Ok(supports.evaluate())
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 
 	/// Remove a certain voter.
 	///

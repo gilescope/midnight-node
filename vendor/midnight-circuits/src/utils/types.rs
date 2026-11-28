@@ -47,12 +47,12 @@ pub trait InnerValue: Clone + Debug {
 impl<T: InnerValue, const L: usize> InnerValue for [T; L] {
     type Element = [T::Element; L];
 
-    fn value(&self) -> Value<Self::Element> {
-        let val = Value::from_iter(self.iter().map(|val| val.value()));
-        // We know sizes will match due to the type system. The problem is
-        // that the type Value is not right enough.
-        val.map(|v: Vec<T::Element>| v.try_into().unwrap())
-    }
+    fn value(&self) -> Value<Self::Element> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Trait for accessing constant values of the inner value type of an assigned

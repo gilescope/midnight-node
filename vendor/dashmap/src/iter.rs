@@ -30,13 +30,13 @@ pub struct OwningIter<K, V, S = RandomState> {
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> OwningIter<K, V, S> {
-    pub(crate) fn new(map: DashMap<K, V, S>) -> Self {
-        Self {
-            map,
-            shard_i: 0,
-            current: None,
-        }
-    }
+    pub(crate) fn new(map: DashMap<K, V, S>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 type GuardOwningIter<K, V> = hash_map::IntoIter<K, SharedValue<V>>;
@@ -44,35 +44,35 @@ type GuardOwningIter<K, V> = hash_map::IntoIter<K, SharedValue<V>>;
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> Iterator for OwningIter<K, V, S> {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if let Some(current) = self.current.as_mut() {
-                if let Some((k, v)) = current.next() {
-                    return Some((k, v.into_inner()));
-                }
-            }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            if self.shard_i == self.map._shard_count() {
-                return None;
-            }
 
-            //let guard = unsafe { self.map._yield_read_shard(self.shard_i) };
-            let mut shard_wl = unsafe { self.map._yield_write_shard(self.shard_i) };
 
-            let hasher = self.map._hasher();
 
-            let map = mem::replace(&mut *shard_wl, HashMap::with_hasher(hasher));
 
-            drop(shard_wl);
 
-            let iter = map.into_iter();
 
-            //unsafe { ptr::write(&mut self.current, Some((arcee, iter))); }
-            self.current = Some(iter);
 
-            self.shard_i += 1;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<K, V, S> Send for OwningIter<K, V, S>
@@ -119,9 +119,9 @@ pub struct Iter<'a, K, V, S = RandomState, M = DashMap<K, V, S>> {
 }
 
 impl<'i, K: Clone + Hash + Eq, V: Clone, S: Clone + BuildHasher> Clone for Iter<'i, K, V, S> {
-    fn clone(&self) -> Self {
-        Iter::new(self.map)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 unsafe impl<'a, 'i, K, V, S, M> Send for Iter<'i, K, V, S, M>
@@ -143,13 +143,13 @@ where
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iter<'a, K, V, S, M> {
-    pub(crate) fn new(map: &'a M) -> Self {
-        Self {
-            map,
-            shard_i: 0,
-            current: None,
-        }
-    }
+    pub(crate) fn new(map: &'a M) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iterator
@@ -157,31 +157,31 @@ impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iter
 {
     type Item = RefMulti<'a, K, V, S>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if let Some(current) = self.current.as_mut() {
-                if let Some((k, v)) = current.1.next() {
-                    let guard = current.0.clone();
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                    return unsafe { Some(RefMulti::new(guard, k, v.get())) };
-                }
-            }
 
-            if self.shard_i == self.map._shard_count() {
-                return None;
-            }
 
-            let guard = unsafe { self.map._yield_read_shard(self.shard_i) };
 
-            let sref: &HashMap<K, V, S> = unsafe { util::change_lifetime_const(&*guard) };
 
-            let iter = sref.iter();
 
-            self.current = Some((Arc::new(guard), iter));
 
-            self.shard_i += 1;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over a DashMap yielding mutable references.
@@ -223,13 +223,13 @@ where
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>>
     IterMut<'a, K, V, S, M>
 {
-    pub(crate) fn new(map: &'a M) -> Self {
-        Self {
-            map,
-            shard_i: 0,
-            current: None,
-        }
-    }
+    pub(crate) fn new(map: &'a M) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iterator
@@ -237,37 +237,37 @@ impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iter
 {
     type Item = RefMutMulti<'a, K, V, S>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if let Some(current) = self.current.as_mut() {
-                if let Some((k, v)) = current.1.next() {
-                    let guard = current.0.clone();
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                    unsafe {
-                        let k = util::change_lifetime_const(k);
 
-                        let v = &mut *v.as_ptr();
 
-                        return Some(RefMutMulti::new(guard, k, v));
-                    }
-                }
-            }
 
-            if self.shard_i == self.map._shard_count() {
-                return None;
-            }
 
-            let mut guard = unsafe { self.map._yield_write_shard(self.shard_i) };
 
-            let sref: &mut HashMap<K, V, S> = unsafe { util::change_lifetime_mut(&mut *guard) };
 
-            let iter = sref.iter_mut();
 
-            self.current = Some((Arc::new(guard), iter));
 
-            self.shard_i += 1;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

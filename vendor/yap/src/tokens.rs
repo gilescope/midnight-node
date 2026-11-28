@@ -121,9 +121,9 @@ pub trait Tokens: Sized {
     }
 
     /// Like [`Tokens::as_iter()`], except it consumes `self`, which can be useful in some situations.
-    fn into_iter(self) -> TokensIntoIter<Self> {
-        TokensIntoIter { tokens: self }
-    }
+    fn into_iter(self) -> TokensIntoIter<Self> { unreachable!() 
+
+}
 
     /// Attempt to parse the remaining tokens into the first `Out` generic using [`str::parse()`].
     /// The second generic type may be used to buffer tokens, and can be any type that implements
@@ -162,9 +162,9 @@ pub trait Tokens: Sized {
     where
         Out: FromStr,
         Buf: FromIterator<Self::Item> + Deref<Target = str>,
-    {
-        self.optional_err(|toks| toks.collect::<Buf>().parse::<Out>())
-    }
+    { unreachable!() 
+
+}
 
     /// This is called when `tokens.slice(..).parse()` is called, and exists so that `Tokens`
     /// impls have the chance to override/optimise this behaviour.
@@ -179,9 +179,9 @@ pub trait Tokens: Sized {
     where
         Out: FromStr,
         Buf: FromIterator<Self::Item> + Deref<Target = str>,
-    {
-        self.slice(from, to).collect::<Buf>().parse::<Out>()
-    }
+    { unreachable!() 
+
+}
 
     /// This is called when `tokens.take_while(..).parse()` is called, and exists so that `Tokens`
     /// impls have the chance to override/optimise this behaviour.
@@ -193,9 +193,9 @@ pub trait Tokens: Sized {
         Out: FromStr,
         Buf: FromIterator<Self::Item> + Deref<Target = str>,
         F: FnMut(&Self::Item) -> bool,
-    {
-        self.optional_err(|toks| toks.take_while(take_while).collect::<Buf>().parse::<Out>())
-    }
+    { unreachable!() 
+
+}
 
     /// This is called when `tokens.take(..).parse()` is called, and exists so that `Tokens`
     /// impls have the chance to override/optimise this behaviour.
@@ -206,9 +206,9 @@ pub trait Tokens: Sized {
     where
         Out: FromStr,
         Buf: FromIterator<Self::Item> + Deref<Target = str>,
-    {
-        self.optional_err(|toks| toks.take(n).collect::<Buf>().parse::<Out>())
-    }
+    { unreachable!() 
+
+}
 
     /// Attach some context to your tokens. The returned struct, [`WithContext`], also implements
     /// [`Tokens`], and so has can be used in much the same way. Since this consumes your tokens, it's
@@ -234,9 +234,9 @@ pub trait Tokens: Sized {
     ///
     /// assert_eq!(*tokens.context(), 6);
     /// ```
-    fn with_context<C>(self, context: C) -> WithContext<Self, C> {
-        WithContext::new(self, context)
-    }
+    fn with_context<C>(self, context: C) -> WithContext<Self, C> { unreachable!() 
+
+}
 
     /// Unlike [`Tokens::with_context`], which consumes the tokens, this borrows them mutably, allowing it to
     /// be used when you only have a mutable reference to tokens (which is a common function signature to use),
@@ -280,9 +280,9 @@ pub trait Tokens: Sized {
     /// // Attempted to parse seps 6 times; failure on last ends it:
     /// assert_eq!(seps, 6);
     /// ```
-    fn with_context_mut<C>(&mut self, context: C) -> WithContextMut<&mut Self, C> {
-        WithContextMut::new(self, context)
-    }
+    fn with_context_mut<C>(&mut self, context: C) -> WithContextMut<&mut Self, C> { unreachable!() 
+
+}
 
     /// Return a slice of tokens starting at the `to` location provided and ending just prior to
     /// the `from` location provided (ie equivalent to the range `to..from`).
@@ -327,9 +327,9 @@ pub trait Tokens: Sized {
     /// assert_eq!(s.next(), Some('o'));
     /// assert_eq!(s.next(), Some('p'));
     /// ```
-    fn slice(&'_ mut self, from: Self::Location, to: Self::Location) -> Slice<'_, Self> {
-        Slice::new(self, self.location(), from, to)
-    }
+    fn slice(&'_ mut self, from: Self::Location, to: Self::Location) -> Slice<'_, Self> { unreachable!() 
+
+}
 
     /// Return the current offset into the tokens that we've parsed up to so far.
     /// The exact meaning of this can vary by implementation; when parsing slices, it
@@ -348,9 +348,9 @@ pub trait Tokens: Sized {
     /// s.next();
     /// assert_eq!(s.offset(), 2);
     /// ```
-    fn offset(&self) -> usize {
-        self.location().offset()
-    }
+    fn offset(&self) -> usize { unreachable!() 
+
+}
 
     /// Return the next item in the input without consuming it.
     ///
@@ -472,18 +472,18 @@ pub trait Tokens: Sized {
         Self::Item: PartialEq,
         It: IntoIterator,
         It::Item: Borrow<Self::Item>,
-    {
-        for expected in ts.into_iter() {
-            let location = self.location();
-            match self.next() {
-                Some(token) if &token == expected.borrow() => return Some(token),
-                _ => {
-                    self.set_location(location);
-                }
-            }
-        }
-        None
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a [`Tokens`] impl that will take the next `n` tokens from the input (ending early
     /// if the input runs early).
@@ -498,9 +498,9 @@ pub trait Tokens: Sized {
     /// assert_eq!(&*digits, "123");
     /// assert_eq!(s.remaining(), "45abc");
     /// ```
-    fn take(&'_ mut self, n: usize) -> Take<'_, Self> {
-        Take::new(self, n)
-    }
+    fn take(&'_ mut self, n: usize) -> Take<'_, Self> { unreachable!() 
+
+}
 
     /// Return a [`Tokens`] impl that will consume tokens until the provided function returns false.
     ///
@@ -583,9 +583,9 @@ pub trait Tokens: Sized {
     fn many<F, Output>(&mut self, parser: F) -> Many<Self, F>
     where
         F: FnMut(&mut Self) -> Option<Output>,
-    {
-        Many::new(self, parser)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a [`Tokens`] impl that runs the provided parser again and again, returning
     /// an output from it each time until it returns [`None`]. If the parser returns an error,
@@ -620,9 +620,9 @@ pub trait Tokens: Sized {
     fn many_err<F, Output, E>(&'_ mut self, parser: F) -> ManyErr<'_, Self, F>
     where
         F: FnMut(&mut Self) -> Result<Output, E>,
-    {
-        ManyErr::new(self, parser)
-    }
+    { unreachable!() 
+
+}
 
     /// Ignore 0 or more instances of some parser.
     ///
@@ -651,9 +651,9 @@ pub trait Tokens: Sized {
     fn skip_many<F>(&mut self, mut parser: F) -> usize
     where
         F: FnMut(&mut Self) -> bool,
-    {
-        self.many(|t| parser(t).then_some(())).as_iter().count()
-    }
+    { unreachable!() 
+
+}
 
     /// Ignore 1 or more instances of some parser. If the provided parser
     /// fails immediately, return the error that it produced.
@@ -690,19 +690,19 @@ pub trait Tokens: Sized {
     fn skip_many1<F, E, Ignored>(&mut self, parser: F) -> Result<usize, E>
     where
         F: FnMut(&mut Self) -> Result<Ignored, E>,
-    {
-        let mut toks = self.many_err(parser);
-        // Return error if immediate fail:
-        if let Some(Err(e)) = toks.next() {
-            return Err(e);
-        }
-        // Else just consume whatever we can and count it all up.
-        // Note: the last iteration of `many_err` will return an Error
-        // and not a value, so where we'd otherwise `+1` this count to
-        // account for the `iter.next()` above, we don't have to.
-        let n_skipped = toks.as_iter().count();
-        Ok(n_skipped)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a [`Tokens`] impl that parses anything matching the first `parser` function,
     /// and expects to parse something matching the second `separator` function between each
@@ -765,9 +765,9 @@ pub trait Tokens: Sized {
     where
         F: FnMut(&mut Self) -> Result<Output, E>,
         S: FnMut(&mut Self) -> bool,
-    {
-        SepByErr::new(self, parser, separator)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a [`Tokens`] impl that parses anything matching the `parser` function,
     /// and expects to parse something matching the `separator` function between each one.
@@ -823,9 +823,9 @@ pub trait Tokens: Sized {
     where
         F: FnMut(&mut Self) -> Option<Output>,
         S: FnMut(&mut Self) -> Option<Output>,
-    {
-        SepByAll::new(self, parser, separator)
-    }
+    { unreachable!() 
+
+}
 
     /// Similar to [`Tokens::sep_by_all`], except that the [`Tokens`] impl returned also
     /// hands back the first error encountered when attempting to run our `parser`.
@@ -882,9 +882,9 @@ pub trait Tokens: Sized {
     where
         F: FnMut(&mut Self) -> Result<Output, E>,
         S: FnMut(&mut Self) -> Option<Output>,
-    {
-        SepByAllErr::new(self, parser, separator)
-    }
+    { unreachable!() 
+
+}
 
     /// Parse some tokens that are optionally surrounded by the result of a `surrounding` parser.
     ///
@@ -953,15 +953,15 @@ pub trait Tokens: Sized {
     where
         F: FnOnce(&mut Self) -> Output,
         Output: crate::one_of::IsMatch,
-    {
-        let location = self.location();
-        if let Some(output) = f(self).into_match() {
-            output
-        } else {
-            self.set_location(location);
-            crate::one_of::IsMatch::match_failure()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempt to parse some output from the tokens, returning a `Result`.
     /// If the `Result` returned is `Err`, no tokens will be consumed.
@@ -1004,16 +1004,16 @@ pub trait Tokens: Sized {
     fn optional_err<F, Output, Error>(&mut self, f: F) -> Result<Output, Error>
     where
         F: FnOnce(&mut Self) -> Result<Output, Error>,
-    {
-        let location = self.location();
-        match f(self) {
-            Ok(output) => Ok(output),
-            Err(err) => {
-                self.set_location(location);
-                Err(err)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Checks next input is [`None`] and, if true, consumes the `None`.
     ///
@@ -1042,10 +1042,10 @@ pub trait Tokens: Sized {
     /// assert_eq!(toks.eof(), false);
     /// assert_eq!(toks.offset(), 0);
     /// ```
-    fn eof(&mut self) -> bool {
-        self.optional(|t| t.next().is_none().then_some(()))
-            .is_some()
-    }
+    fn eof(&mut self) -> bool { unreachable!() 
+
+
+}
 
     /// Consume all remaining tokens. This is expected to be used in conjunction
     /// with combinators like[`Tokens::take`] and [`Tokens::take_while`]. This is
@@ -1079,9 +1079,9 @@ pub trait Tokens: Sized {
     /// be more optimal in some cases.
     ///
     /// This is just a shorthand for calling `toks.as_iter().collect()`.
-    fn collect<B: FromIterator<Self::Item>>(&mut self) -> B {
-        self.as_iter().collect()
-    }
+    fn collect<B: FromIterator<Self::Item>>(&mut self) -> B { unreachable!() 
+
+}
 }
 
 /// Calling [`Tokens::location()`] returns an object that implements this trait.
@@ -1133,9 +1133,9 @@ pub struct TokensIntoIter<T> {
 }
 impl<T: Tokens> Iterator for TokensIntoIter<T> {
     type Item = T::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.tokens.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "std"))]

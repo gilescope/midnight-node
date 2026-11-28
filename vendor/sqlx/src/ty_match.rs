@@ -21,17 +21,17 @@ pub fn same_type<T>(_1: &T, _2: &T) {}
 pub struct WrapSame<T, U>(PhantomData<T>, PhantomData<U>);
 
 impl<T, U> WrapSame<T, U> {
-    pub fn new(_arg: &U) -> Self {
-        WrapSame(PhantomData, PhantomData)
-    }
+    pub fn new(_arg: &U) -> Self { unreachable!() 
+
+}
 }
 
 pub trait WrapSameExt: Sized {
     type Wrapped;
 
-    fn wrap_same(self) -> Self::Wrapped {
-        panic!("only for type resolution")
-    }
+    fn wrap_same(self) -> Self::Wrapped { unreachable!() 
+
+}
 }
 
 impl<T, U> WrapSameExt for WrapSame<T, Option<U>> {
@@ -45,17 +45,17 @@ impl<T, U> WrapSameExt for &'_ WrapSame<T, U> {
 pub struct MatchBorrow<T, U>(PhantomData<T>, PhantomData<U>);
 
 impl<T, U> MatchBorrow<T, U> {
-    pub fn new(t: T, _u: &U) -> (T, Self) {
-        (t, MatchBorrow(PhantomData, PhantomData))
-    }
+    pub fn new(t: T, _u: &U) -> (T, Self) { unreachable!() 
+
+}
 }
 
 pub trait MatchBorrowExt: Sized {
     type Matched;
 
-    fn match_borrow(self) -> Self::Matched {
-        panic!("only for type resolution")
-    }
+    fn match_borrow(self) -> Self::Matched { unreachable!() 
+
+}
 }
 
 impl<'a> MatchBorrowExt for MatchBorrow<Option<&'a str>, Option<String>> {
@@ -118,12 +118,12 @@ impl<T, U> MatchBorrowExt for &'_ MatchBorrow<T, U> {
     type Matched = U;
 }
 
-pub fn conjure_value<T>() -> T {
-    panic!()
+pub fn conjure_value<T>() -> T { unreachable!() 
+
 }
 
-pub fn dupe_value<T>(_t: &T) -> T {
-    panic!()
+pub fn dupe_value<T>(_t: &T) -> T { unreachable!() 
+
 }
 
 #[test]

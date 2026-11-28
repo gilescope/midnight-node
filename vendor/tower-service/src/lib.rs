@@ -367,9 +367,9 @@ where
         (**self).poll_ready(cx)
     }
 
-    fn call(&mut self, request: Request) -> S::Future {
-        (**self).call(request)
-    }
+    fn call(&mut self, request: Request) -> S::Future { unreachable!() 
+
+}
 }
 
 impl<S, Request> Service<Request> for Box<S>

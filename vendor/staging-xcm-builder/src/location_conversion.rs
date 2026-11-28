@@ -46,42 +46,42 @@ impl DescribeLocation for Tuple {
 
 pub struct DescribeTerminus;
 impl DescribeLocation for DescribeTerminus {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match l.unpack() {
-			(0, []) => Some(Vec::new()),
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct DescribePalletTerminal;
 impl DescribeLocation for DescribePalletTerminal {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match l.unpack() {
-			(0, [PalletInstance(i)]) => Some((b"Pallet", Compact::<u32>::from(*i as u32)).encode()),
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct DescribeAccountId32Terminal;
 impl DescribeLocation for DescribeAccountId32Terminal {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match l.unpack() {
-			(0, [AccountId32 { id, .. }]) => Some((b"AccountId32", id).encode()),
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct DescribeAccountKey20Terminal;
 impl DescribeLocation for DescribeAccountKey20Terminal {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match l.unpack() {
-			(0, [AccountKey20 { key, .. }]) => Some((b"AccountKey20", key).encode()),
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Create a description of the remote treasury `location` if possible. No two locations should have
@@ -89,26 +89,26 @@ impl DescribeLocation for DescribeAccountKey20Terminal {
 pub struct DescribeTreasuryVoiceTerminal;
 
 impl DescribeLocation for DescribeTreasuryVoiceTerminal {
-	fn describe_location(location: &Location) -> Option<Vec<u8>> {
-		match location.unpack() {
-			(0, [Plurality { id: BodyId::Treasury, part: BodyPart::Voice }]) => {
-				Some((b"Treasury", b"Voice").encode())
-			},
-			_ => None,
-		}
-	}
+	fn describe_location(location: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub type DescribeAccountIdTerminal = (DescribeAccountId32Terminal, DescribeAccountKey20Terminal);
 
 pub struct DescribeBodyTerminal;
 impl DescribeLocation for DescribeBodyTerminal {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match l.unpack() {
-			(0, [Plurality { id, part }]) => Some((b"Body", id, part).encode()),
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub type DescribeAllTerminal = (
@@ -122,36 +122,36 @@ pub type DescribeAllTerminal = (
 
 pub struct DescribeFamily<DescribeInterior>(PhantomData<DescribeInterior>);
 impl<Suffix: DescribeLocation> DescribeLocation for DescribeFamily<Suffix> {
-	fn describe_location(l: &Location) -> Option<Vec<u8>> {
-		match (l.parent_count(), l.first_interior()) {
-			(0, Some(Parachain(index))) => {
-				let tail = l.clone().split_first_interior().0;
-				let interior = Suffix::describe_location(&tail.into())?;
-				Some((b"ChildChain", Compact::<u32>::from(*index), interior).encode())
-			},
-			(1, Some(Parachain(index))) => {
-				let tail_junctions = l.interior().clone().split_first().0;
-				let tail = Location::new(0, tail_junctions);
-				let interior = Suffix::describe_location(&tail)?;
-				Some((b"SiblingChain", Compact::<u32>::from(*index), interior).encode())
-			},
-			(1, _) => {
-				let tail = l.interior().clone().into();
-				let interior = Suffix::describe_location(&tail)?;
-				Some((b"ParentChain", interior).encode())
-			},
-			_ => return None,
-		}
-	}
+	fn describe_location(l: &Location) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct HashedDescription<AccountId, Describe>(PhantomData<(AccountId, Describe)>);
 impl<AccountId: From<[u8; 32]> + Clone, Describe: DescribeLocation> ConvertLocation<AccountId>
 	for HashedDescription<AccountId, Describe>
 {
-	fn convert_location(value: &Location) -> Option<AccountId> {
-		Some(blake2_256(&Describe::describe_location(value)?).into())
-	}
+	fn convert_location(value: &Location) -> Option<AccountId> { unreachable!() 
+
+}
 }
 
 /// This is a describer for legacy support of the `ForeignChainAliasAccount` preimage. New chains
@@ -161,37 +161,37 @@ impl<AccountId: From<[u8; 32]> + Clone, Describe: DescribeLocation> ConvertLocat
 #[allow(dead_code)]
 pub struct LegacyDescribeForeignChainAccount;
 impl DescribeLocation for LegacyDescribeForeignChainAccount {
-	fn describe_location(location: &Location) -> Option<Vec<u8>> {
-		Some(match location.unpack() {
-			// Used on the relay chain for sending paras that use 32 byte accounts
-			(0, [Parachain(para_id), AccountId32 { id, .. }]) => {
-				LegacyDescribeForeignChainAccount::from_para_32(para_id, id, 0)
-			},
+	fn describe_location(location: &Location) -> Option<Vec<u8>> { unreachable!() 
 
-			// Used on the relay chain for sending paras that use 20 byte accounts
-			(0, [Parachain(para_id), AccountKey20 { key, .. }]) => {
-				LegacyDescribeForeignChainAccount::from_para_20(para_id, key, 0)
-			},
 
-			// Used on para-chain for sending paras that use 32 byte accounts
-			(1, [Parachain(para_id), AccountId32 { id, .. }]) => {
-				LegacyDescribeForeignChainAccount::from_para_32(para_id, id, 1)
-			},
 
-			// Used on para-chain for sending paras that use 20 byte accounts
-			(1, [Parachain(para_id), AccountKey20 { key, .. }]) => {
-				LegacyDescribeForeignChainAccount::from_para_20(para_id, key, 1)
-			},
 
-			// Used on para-chain for sending from the relay chain
-			(1, [AccountId32 { id, .. }]) => {
-				LegacyDescribeForeignChainAccount::from_relay_32(id, 1)
-			},
 
-			// No other conversions provided
-			_ => return None,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Prefix for generating alias account for accounts coming
@@ -211,67 +211,67 @@ pub const FOREIGN_CHAIN_PREFIX_RELAY: [u8; 36] = *b"ForeignChainAliasAccountPref
 
 #[allow(dead_code)]
 impl LegacyDescribeForeignChainAccount {
-	fn from_para_32(para_id: &u32, id: &[u8; 32], parents: u8) -> Vec<u8> {
-		(FOREIGN_CHAIN_PREFIX_PARA_32, para_id, id, parents).encode()
-	}
+	fn from_para_32(para_id: &u32, id: &[u8; 32], parents: u8) -> Vec<u8> { unreachable!() 
 
-	fn from_para_20(para_id: &u32, id: &[u8; 20], parents: u8) -> Vec<u8> {
-		(FOREIGN_CHAIN_PREFIX_PARA_20, para_id, id, parents).encode()
-	}
+}
 
-	fn from_relay_32(id: &[u8; 32], parents: u8) -> Vec<u8> {
-		(FOREIGN_CHAIN_PREFIX_RELAY, id, parents).encode()
-	}
+	fn from_para_20(para_id: &u32, id: &[u8; 20], parents: u8) -> Vec<u8> { unreachable!() 
+
+}
+
+	fn from_relay_32(id: &[u8; 32], parents: u8) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 pub struct Account32Hash<Network, AccountId>(PhantomData<(Network, AccountId)>);
 impl<Network: Get<Option<NetworkId>>, AccountId: From<[u8; 32]> + Into<[u8; 32]> + Clone>
 	ConvertLocation<AccountId> for Account32Hash<Network, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		Some(("multiloc", location).using_encoded(blake2_256).into())
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+}
 }
 
 /// A [`Location`] consisting of a single `Parent` [`Junction`] will be converted to the
 /// parent `AccountId`.
 pub struct ParentIsPreset<AccountId>(PhantomData<AccountId>);
 impl<AccountId: Decode + Eq + Clone> ConvertLocation<AccountId> for ParentIsPreset<AccountId> {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		if location.contains_parents_only(1) {
-			Some(
-				b"Parent"
-					.using_encoded(|b| AccountId::decode(&mut TrailingZeroInput::new(b)))
-					.expect("infinite length input; no invalid inputs for type; qed"),
-			)
-		} else {
-			None
-		}
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ChildParachainConvertsVia<ParaId, AccountId>(PhantomData<(ParaId, AccountId)>);
 impl<ParaId: From<u32> + Into<u32> + AccountIdConversion<AccountId>, AccountId: Clone>
 	ConvertLocation<AccountId> for ChildParachainConvertsVia<ParaId, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		match location.unpack() {
-			(0, [Parachain(id)]) => Some(ParaId::from(*id).into_account_truncating()),
-			_ => None,
-		}
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct SiblingParachainConvertsVia<ParaId, AccountId>(PhantomData<(ParaId, AccountId)>);
 impl<ParaId: From<u32> + Into<u32> + AccountIdConversion<AccountId>, AccountId: Clone>
 	ConvertLocation<AccountId> for SiblingParachainConvertsVia<ParaId, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		match location.unpack() {
-			(1, [Parachain(id)]) => Some(ParaId::from(*id).into_account_truncating()),
-			_ => None,
-		}
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Extracts the `AccountId32` from the passed `location` if the network matches.
@@ -279,14 +279,14 @@ pub struct AccountId32Aliases<Network, AccountId>(PhantomData<(Network, AccountI
 impl<Network: Get<Option<NetworkId>>, AccountId: From<[u8; 32]> + Into<[u8; 32]> + Clone>
 	ConvertLocation<AccountId> for AccountId32Aliases<Network, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		let id = match location.unpack() {
-			(0, [AccountId32 { id, network: None }]) => id,
-			(0, [AccountId32 { id, network }]) if *network == Network::get() => id,
-			_ => return None,
-		};
-		Some((*id).into())
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Returns specified `TreasuryAccount` as `AccountId32` if passed `location` matches Treasury
@@ -297,14 +297,14 @@ pub struct LocalTreasuryVoiceConvertsVia<TreasuryAccount, AccountId>(
 impl<TreasuryAccount: Get<AccountId>, AccountId: From<[u8; 32]> + Into<[u8; 32]> + Clone>
 	ConvertLocation<AccountId> for LocalTreasuryVoiceConvertsVia<TreasuryAccount, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		match location.unpack() {
-			(0, [Plurality { id: BodyId::Treasury, part: BodyPart::Voice }]) => {
-				Some((TreasuryAccount::get().into() as [u8; 32]).into())
-			},
-			_ => None,
-		}
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Conversion implementation which converts from a `[u8; 32]`-based `AccountId` into a
@@ -314,23 +314,23 @@ pub struct AliasesIntoAccountId32<Network, AccountId>(PhantomData<(Network, Acco
 impl<'a, Network: Get<Option<NetworkId>>, AccountId: Clone + Into<[u8; 32]> + Clone>
 	TryConvert<&'a AccountId, Location> for AliasesIntoAccountId32<Network, AccountId>
 {
-	fn try_convert(who: &AccountId) -> Result<Location, &AccountId> {
-		Ok(AccountId32 { network: Network::get(), id: who.clone().into() }.into())
-	}
+	fn try_convert(who: &AccountId) -> Result<Location, &AccountId> { unreachable!() 
+
+}
 }
 
 pub struct AccountKey20Aliases<Network, AccountId>(PhantomData<(Network, AccountId)>);
 impl<Network: Get<Option<NetworkId>>, AccountId: From<[u8; 20]> + Into<[u8; 20]> + Clone>
 	ConvertLocation<AccountId> for AccountKey20Aliases<Network, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		let key = match location.unpack() {
-			(0, [AccountKey20 { key, network: None }]) => key,
-			(0, [AccountKey20 { key, network }]) if *network == Network::get() => key,
-			_ => return None,
-		};
-		Some((*key).into())
-	}
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Converts a location which is a top-level relay chain (which provides its own consensus) into a
@@ -348,26 +348,26 @@ pub struct GlobalConsensusConvertsFor<UniversalLocation, AccountId>(
 impl<UniversalLocation: Get<InteriorLocation>, AccountId: From<[u8; 32]> + Clone>
 	ConvertLocation<AccountId> for GlobalConsensusConvertsFor<UniversalLocation, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		let universal_source = UniversalLocation::get();
-		tracing::trace!(
-			target: "xcm::location_conversion",
-			?universal_source, ?location,
-			"GlobalConsensusConvertsFor",
-		);
-		let (remote_network, remote_location) =
-			ensure_is_remote(universal_source, location.clone()).ok()?;
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
 
-		match remote_location {
-			Here => Some(AccountId::from(Self::from_params(&remote_network))),
-			_ => None,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<UniversalLocation, AccountId> GlobalConsensusConvertsFor<UniversalLocation, AccountId> {
-	fn from_params(network: &NetworkId) -> [u8; 32] {
-		(b"glblcnsnss_", network).using_encoded(blake2_256)
-	}
+	fn from_params(network: &NetworkId) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 /// Converts a location which is a top-level parachain (i.e. a parachain held on a
@@ -393,30 +393,30 @@ pub struct GlobalConsensusParachainConvertsFor<UniversalLocation, AccountId>(
 impl<UniversalLocation: Get<InteriorLocation>, AccountId: From<[u8; 32]> + Clone>
 	ConvertLocation<AccountId> for GlobalConsensusParachainConvertsFor<UniversalLocation, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		let universal_source = UniversalLocation::get();
-		tracing::trace!(
-			target: "xcm::location_conversion",
-			?universal_source, ?location,
-			"GlobalConsensusParachainConvertsFor",
-		);
-		let devolved = ensure_is_remote(universal_source, location.clone()).ok()?;
-		let (remote_network, remote_location) = devolved;
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
 
-		match remote_location.as_slice() {
-			[Parachain(remote_network_para_id)] => {
-				Some(AccountId::from(Self::from_params(&remote_network, &remote_network_para_id)))
-			},
-			_ => None,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl<UniversalLocation, AccountId>
 	GlobalConsensusParachainConvertsFor<UniversalLocation, AccountId>
 {
-	fn from_params(network: &NetworkId, para_id: &u32) -> [u8; 32] {
-		(b"glblcnsnss/prchn_", network, para_id).using_encoded(blake2_256)
-	}
+	fn from_params(network: &NetworkId, para_id: &u32) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 /// Converts locations from external global consensus systems (e.g., Ethereum, other parachains)
@@ -433,41 +433,41 @@ impl<UniversalLocation: Get<InteriorLocation>, AccountId: From<[u8; 32]> + Clone
 	ConvertLocation<AccountId>
 	for ExternalConsensusLocationsConverterFor<UniversalLocation, AccountId>
 {
-	fn convert_location(location: &Location) -> Option<AccountId> {
-		let universal_source = UniversalLocation::get();
-		tracing::trace!(
-			target: "xcm::location_conversion",
-			"ExternalConsensusLocationsConverterFor universal_source: {:?}, location: {:?}",
-			universal_source, location,
-		);
-		let (remote_network, remote_location) =
-			ensure_is_remote(universal_source, location.clone()).ok()?;
+	fn convert_location(location: &Location) -> Option<AccountId> { unreachable!() 
 
-		// replaces and extends `EthereumLocationsConverterFor` and
-		// `GlobalConsensusParachainConvertsFor`
-		let acc_id: AccountId = if let Ethereum { chain_id } = &remote_network {
-			match remote_location.as_slice() {
-				// equivalent to `EthereumLocationsConverterFor`
-				[] => (b"ethereum-chain", chain_id).using_encoded(blake2_256).into(),
-				// equivalent to `EthereumLocationsConverterFor`
-				[AccountKey20 { network: _, key }] => {
-					(b"ethereum-chain", chain_id, *key).using_encoded(blake2_256).into()
-				},
-				// extends `EthereumLocationsConverterFor`
-				tail => (b"ethereum-chain", chain_id, tail).using_encoded(blake2_256).into(),
-			}
-		} else {
-			match remote_location.as_slice() {
-				// equivalent to `GlobalConsensusParachainConvertsFor`
-				[Parachain(para_id)] => {
-					(b"glblcnsnss/prchn_", remote_network, para_id).using_encoded(blake2_256).into()
-				},
-				// converts everything else based on hash of encoded location tail
-				tail => (b"glblcnsnss", remote_network, tail).using_encoded(blake2_256).into(),
-			}
-		};
-		Some(acc_id)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

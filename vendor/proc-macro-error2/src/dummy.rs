@@ -127,23 +127,23 @@ thread_local! {
 ///
 /// See [guide](../index.html#guide).
 #[allow(clippy::must_use_candidate)] // Mutates thread local state
-pub fn set_dummy(dummy: TokenStream) -> Option<TokenStream> {
-    check_correctness();
-    DUMMY_IMPL.with(|old_dummy| old_dummy.replace(Some(dummy)))
+pub fn set_dummy(dummy: TokenStream) -> Option<TokenStream> { unreachable!() 
+
+
 }
 
 /// Same as [`set_dummy`] but, instead of resetting, appends tokens to the
 /// existing dummy (if any). Behaves as `set_dummy` if no dummy is present.
-pub fn append_dummy(dummy: TokenStream) {
-    check_correctness();
-    DUMMY_IMPL.with(|old_dummy| {
-        let mut cell = old_dummy.borrow_mut();
-        if let Some(ts) = cell.as_mut() {
-            ts.extend(dummy);
-        } else {
-            *cell = Some(dummy);
-        }
-    });
+pub fn append_dummy(dummy: TokenStream) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 pub(crate) fn cleanup() -> Option<TokenStream> {

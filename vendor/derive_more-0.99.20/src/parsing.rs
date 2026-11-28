@@ -1,6 +1,6 @@
 use self::RuleResult::{Failed, Matched};
-fn escape_default(s: &str) -> String {
-    s.chars().flat_map(|c| c.escape_default()).collect()
+fn escape_default(s: &str) -> String { unreachable!() 
+
 }
 fn char_range_at(s: &str, pos: usize) -> (char, usize) {
     let c = &s[pos..].chars().next().unwrap();
@@ -24,30 +24,30 @@ impl ::std::fmt::Display for ParseError {
     fn fmt(
         &self,
         fmt: &mut ::std::fmt::Formatter,
-    ) -> ::std::result::Result<(), ::std::fmt::Error> {
-        write!(fmt, "error at {}:{}: expected ", self.line, self.column)?;
-        if self.expected.len() == 0 {
-            write!(fmt, "EOF")?;
-        } else if self.expected.len() == 1 {
-            write!(
-                fmt,
-                "`{}`",
-                escape_default(self.expected.iter().next().unwrap())
-            )?;
-        } else {
-            let mut iter = self.expected.iter();
-            write!(fmt, "one of `{}`", escape_default(iter.next().unwrap()))?;
-            for elem in iter {
-                write!(fmt, ", `{}`", escape_default(elem))?;
-            }
-        }
-        Ok(())
-    }
+    ) -> ::std::result::Result<(), ::std::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl ::std::error::Error for ParseError {
-    fn description(&self) -> &str {
-        "parse error"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 fn slice_eq(
     input: &str,
@@ -69,19 +69,19 @@ fn slice_eq_case_insensitive(
     state: &mut ParseState,
     pos: usize,
     m: &'static str,
-) -> RuleResult<()> {
-    #![inline]
-    #![allow(dead_code)]
-    let mut used = 0usize;
-    let mut input_iter = input[pos..].chars().flat_map(|x| x.to_uppercase());
-    for m_char_upper in m.chars().flat_map(|x| x.to_uppercase()) {
-        used += m_char_upper.len_utf8();
-        let input_char_result = input_iter.next();
-        if input_char_result.is_none() || input_char_result.unwrap() != m_char_upper {
-            return state.mark_failure(pos, m);
-        }
-    }
-    Matched(pos + used, ())
+) -> RuleResult<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 fn any_char(input: &str, state: &mut ParseState, pos: usize) -> RuleResult<()> {
     #![inline]

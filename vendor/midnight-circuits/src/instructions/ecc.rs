@@ -108,11 +108,11 @@ where
         layouter: &mut impl Layouter<F>,
         scalars: &[(Self::Scalar, usize)],
         bases: &[Self::Point],
-    ) -> Result<Self::Point, Error> {
-        // This blanket implementation simply ignores all bounds.
-        let scalars = scalars.iter().map(|s| s.0.clone()).collect::<Vec<_>>();
-        self.msm(layouter, &scalars, bases)
-    }
+    ) -> Result<Self::Point, Error> { unreachable!() 
+
+
+
+}
 
     /// Variable-base multiplication by a constant.
     /// The base can be the identity point.

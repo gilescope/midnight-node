@@ -53,9 +53,9 @@ pub fn home_dir_with_env(env: &dyn Env) -> Option<PathBuf> {
 /// specifically to support in-process testing scenarios as environment
 /// variables and user home metadata are normally process global state. See the
 /// [`Env`] trait.
-pub fn cargo_home_with_env(env: &dyn Env) -> io::Result<PathBuf> {
-    let cwd = env.current_dir()?;
-    cargo_home_with_cwd_env(env, &cwd)
+pub fn cargo_home_with_env(env: &dyn Env) -> io::Result<PathBuf> { unreachable!() 
+
+
 }
 
 /// Variant of `cargo_home_with_cwd` where the environment source is
@@ -64,20 +64,20 @@ pub fn cargo_home_with_env(env: &dyn Env) -> io::Result<PathBuf> {
 /// This is specifically to support in-process testing scenarios
 /// as environment variables and user home metadata are normally process global
 /// state. See the `OsEnv` trait.
-pub fn cargo_home_with_cwd_env(env: &dyn Env, cwd: &Path) -> io::Result<PathBuf> {
-    match env.var_os("CARGO_HOME").filter(|h| !h.is_empty()) {
-        Some(home) => {
-            let home = PathBuf::from(home);
-            if home.is_absolute() {
-                Ok(home)
-            } else {
-                Ok(cwd.join(&home))
-            }
-        }
-        _ => home_dir_with_env(env)
-            .map(|p| p.join(".cargo"))
-            .ok_or_else(|| io::Error::new(io::ErrorKind::Other, "could not find cargo home dir")),
-    }
+pub fn cargo_home_with_cwd_env(env: &dyn Env, cwd: &Path) -> io::Result<PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Variant of `cargo_home_with_cwd` where the environment source is
@@ -86,9 +86,9 @@ pub fn cargo_home_with_cwd_env(env: &dyn Env, cwd: &Path) -> io::Result<PathBuf>
 /// This is specifically to support in-process testing scenarios
 /// as environment variables and user home metadata are normally process global
 /// state. See the `OsEnv` trait.
-pub fn rustup_home_with_env(env: &dyn Env) -> io::Result<PathBuf> {
-    let cwd = env.current_dir()?;
-    rustup_home_with_cwd_env(env, &cwd)
+pub fn rustup_home_with_env(env: &dyn Env) -> io::Result<PathBuf> { unreachable!() 
+
+
 }
 
 /// Variant of `cargo_home_with_cwd` where the environment source is
@@ -97,18 +97,18 @@ pub fn rustup_home_with_env(env: &dyn Env) -> io::Result<PathBuf> {
 /// This is specifically to support in-process testing scenarios
 /// as environment variables and user home metadata are normally process global
 /// state. See the `OsEnv` trait.
-pub fn rustup_home_with_cwd_env(env: &dyn Env, cwd: &Path) -> io::Result<PathBuf> {
-    match env.var_os("RUSTUP_HOME").filter(|h| !h.is_empty()) {
-        Some(home) => {
-            let home = PathBuf::from(home);
-            if home.is_absolute() {
-                Ok(home)
-            } else {
-                Ok(cwd.join(&home))
-            }
-        }
-        _ => home_dir_with_env(env)
-            .map(|d| d.join(".rustup"))
-            .ok_or_else(|| io::Error::new(io::ErrorKind::Other, "could not find rustup home dir")),
-    }
+pub fn rustup_home_with_cwd_env(env: &dyn Env, cwd: &Path) -> io::Result<PathBuf> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

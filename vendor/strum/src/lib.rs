@@ -44,25 +44,25 @@ pub enum ParseError {
 }
 
 impl core::fmt::Display for ParseError {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> {
-        // We could use our macro here, but this way we don't take a dependency on the
-        // macros crate.
-        match self {
-            ParseError::VariantNotFound => write!(f, "Matching variant not found"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for ParseError {
-    fn description(&self) -> &str {
-        match self {
-            ParseError::VariantNotFound => {
-                "Unable to find a variant of the given enum matching the string given. Matching \
-                 can be extended with the Serialize attribute and is case sensitive."
-            }
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// This trait designates that an `Enum` can be iterated over. It can

@@ -18,19 +18,19 @@ where
     T2::Epsilon: Copy,
 {
     #[inline]
-    fn to_superset(&self) -> Transform<T2, C2, D> {
-        Transform::from_matrix_unchecked(self.to_homogeneous().to_superset())
-    }
+    fn to_superset(&self) -> Transform<T2, C2, D> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_in_subset(t: &Transform<T2, C2, D>) -> bool {
-        <Self as SubsetOf<_>>::is_in_subset(t.matrix())
-    }
+    fn is_in_subset(t: &Transform<T2, C2, D>) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn from_superset_unchecked(t: &Transform<T2, C2, D>) -> Self {
-        Self::from_superset_unchecked(t.matrix())
-    }
+    fn from_superset_unchecked(t: &Transform<T2, C2, D>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T1, T2, C, const D: usize>
@@ -46,21 +46,21 @@ where
     T2::Epsilon: Copy,
 {
     #[inline]
-    fn to_superset(&self) -> OMatrix<T2, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        self.matrix().to_superset()
-    }
+    fn to_superset(&self) -> OMatrix<T2, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_in_subset(m: &OMatrix<T2, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>) -> bool {
-        C::check_homogeneous_invariants(m)
-    }
+    fn is_in_subset(m: &OMatrix<T2, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn from_superset_unchecked(
         m: &OMatrix<T2, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    ) -> Self {
-        Self::from_matrix_unchecked(crate::convert_ref_unchecked(m))
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C, const D: usize> From<Transform<T, C, D>>
@@ -71,7 +71,7 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn from(t: Transform<T, C, D>) -> Self {
-        t.to_homogeneous()
-    }
+    fn from(t: Transform<T, C, D>) -> Self { unreachable!() 
+
+}
 }

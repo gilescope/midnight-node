@@ -15,12 +15,12 @@ use std::sync::OnceLock;
 
 impl Document {
     /// Create an empty document
-    pub fn new() -> Self {
-        Self {
-            sources: Default::default(),
-            definitions: Vec::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return a new configurable parser
     pub fn parser() -> Parser {
@@ -34,66 +34,66 @@ impl Document {
     pub fn parse(
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Self, WithErrors<Self>> {
-        Self::parser().parse_ast(source_text, path)
-    }
+    ) -> Result<Self, WithErrors<Self>> { unreachable!() 
+
+}
 
     /// Validate as an executable document, as much as possible without a schema
-    pub fn validate_standalone_executable(&self) -> Result<(), DiagnosticList> {
-        let mut errors = DiagnosticList::new(self.sources.clone());
-        let type_system_definitions_are_errors = true;
-        let executable = crate::executable::from_ast::document_from_ast(
-            None,
-            self,
-            &mut errors,
-            type_system_definitions_are_errors,
-        );
-        crate::executable::validation::validate_standalone_executable(&mut errors, &executable);
-        errors.into_result()
-    }
+    pub fn validate_standalone_executable(&self) -> Result<(), DiagnosticList> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Build a schema with this AST document as its sole input.
     #[allow(clippy::result_large_err)] // Typically not called very often
-    pub fn to_schema(&self) -> Result<Schema, WithErrors<Schema>> {
-        let mut builder = Schema::builder();
-        let executable_definitions_are_errors = true;
-        builder.add_ast_document(self, executable_definitions_are_errors);
-        builder.build()
-    }
+    pub fn to_schema(&self) -> Result<Schema, WithErrors<Schema>> { unreachable!() 
+
+
+
+
+}
 
     /// Build and validate a schema with this AST document as its sole input.
     #[allow(clippy::result_large_err)] // Typically not called very often
-    pub fn to_schema_validate(&self) -> Result<Valid<Schema>, WithErrors<Schema>> {
-        let mut builder = Schema::builder();
-        let executable_definitions_are_errors = true;
-        builder.add_ast_document(self, executable_definitions_are_errors);
-        let (mut schema, mut errors) = builder.build_inner();
-        crate::schema::validation::validate_schema(&mut errors, &mut schema);
-        errors.into_valid_result(schema)
-    }
+    pub fn to_schema_validate(&self) -> Result<Valid<Schema>, WithErrors<Schema>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Build an executable document from this AST, with the given schema
     #[allow(clippy::result_large_err)] // Typically not called very often
     pub fn to_executable(
         &self,
         schema: &Valid<Schema>,
-    ) -> Result<ExecutableDocument, WithErrors<ExecutableDocument>> {
-        let mut errors = DiagnosticList::new(self.sources.clone());
-        let document = self.to_executable_inner(schema, &mut errors);
-        errors.into_result_with(document)
-    }
+    ) -> Result<ExecutableDocument, WithErrors<ExecutableDocument>> { unreachable!() 
+
+
+
+}
 
     /// Build and validate an executable document from this AST, with the given schema
     #[allow(clippy::result_large_err)] // Typically not called very often
     pub fn to_executable_validate(
         &self,
         schema: &Valid<Schema>,
-    ) -> Result<Valid<ExecutableDocument>, WithErrors<ExecutableDocument>> {
-        let mut errors = DiagnosticList::new(self.sources.clone());
-        let document = self.to_executable_inner(schema, &mut errors);
-        crate::executable::validation::validate_executable_document(&mut errors, schema, &document);
-        errors.into_valid_result(document)
-    }
+    ) -> Result<Valid<ExecutableDocument>, WithErrors<ExecutableDocument>> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn to_executable_inner(
         &self,
@@ -114,86 +114,86 @@ impl Document {
     /// This is mostly useful for unit tests.
     pub fn to_mixed_validate(
         &self,
-    ) -> Result<(Valid<Schema>, Valid<ExecutableDocument>), DiagnosticList> {
-        let mut builder = SchemaBuilder::new();
-        let executable_definitions_are_errors = false;
-        let type_system_definitions_are_errors = false;
-        builder.add_ast_document(self, executable_definitions_are_errors);
-        let (mut schema, mut errors) = builder.build_inner();
-        let executable = crate::executable::from_ast::document_from_ast(
-            Some(&schema),
-            self,
-            &mut errors,
-            type_system_definitions_are_errors,
-        );
-        crate::schema::validation::validate_schema(&mut errors, &mut schema);
-        crate::executable::validation::validate_executable_document(
-            &mut errors,
-            &schema,
-            &executable,
-        );
-        errors
-            .into_result()
-            .map(|()| (Valid(schema), Valid(executable)))
-    }
+    ) -> Result<(Valid<Schema>, Valid<ExecutableDocument>), DiagnosticList> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     serialize_method!();
 }
 
 /// `source` is ignored for comparison
 impl PartialEq for Document {
-    fn eq(&self, other: &Self) -> bool {
-        self.definitions == other.definitions
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for Document {}
 
 impl hash::Hash for Document {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.definitions.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Default for Document {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Document {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Skip two not-useful indentation levels
-        for def in &self.definitions {
-            def.fmt(f)?;
-            f.write_str("\n")?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Definition {
     /// Returns true if this is an executable definition (operation or fragment).
-    pub fn is_executable_definition(&self) -> bool {
-        matches!(
-            self,
-            Self::OperationDefinition(_) | Self::FragmentDefinition(_)
-        )
-    }
+    pub fn is_executable_definition(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if this is an extension of another definition.
-    pub fn is_extension_definition(&self) -> bool {
-        matches!(
-            self,
-            Self::SchemaExtension(_)
-                | Self::ScalarTypeExtension(_)
-                | Self::ObjectTypeExtension(_)
-                | Self::InterfaceTypeExtension(_)
-                | Self::UnionTypeExtension(_)
-                | Self::EnumTypeExtension(_)
-                | Self::InputObjectTypeExtension(_)
-        )
-    }
+    pub fn is_extension_definition(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn describe(&self) -> &'static str {
         match self {
@@ -267,191 +267,191 @@ impl Definition {
         }
     }
 
-    pub fn directives(&self) -> &DirectiveList {
-        static EMPTY: DirectiveList = DirectiveList(Vec::new());
-        match self {
-            Self::DirectiveDefinition(_) => &EMPTY,
-            Self::OperationDefinition(def) => &def.directives,
-            Self::FragmentDefinition(def) => &def.directives,
-            Self::SchemaDefinition(def) => &def.directives,
-            Self::ScalarTypeDefinition(def) => &def.directives,
-            Self::ObjectTypeDefinition(def) => &def.directives,
-            Self::InterfaceTypeDefinition(def) => &def.directives,
-            Self::UnionTypeDefinition(def) => &def.directives,
-            Self::EnumTypeDefinition(def) => &def.directives,
-            Self::InputObjectTypeDefinition(def) => &def.directives,
-            Self::SchemaExtension(def) => &def.directives,
-            Self::ScalarTypeExtension(def) => &def.directives,
-            Self::ObjectTypeExtension(def) => &def.directives,
-            Self::InterfaceTypeExtension(def) => &def.directives,
-            Self::UnionTypeExtension(def) => &def.directives,
-            Self::EnumTypeExtension(def) => &def.directives,
-            Self::InputObjectTypeExtension(def) => &def.directives,
-        }
-    }
+    pub fn directives(&self) -> &DirectiveList { unreachable!() 
 
-    pub fn as_operation_definition(&self) -> Option<&Node<OperationDefinition>> {
-        if let Self::OperationDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_fragment_definition(&self) -> Option<&Node<FragmentDefinition>> {
-        if let Self::FragmentDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_directive_definition(&self) -> Option<&Node<DirectiveDefinition>> {
-        if let Self::DirectiveDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_schema_definition(&self) -> Option<&Node<SchemaDefinition>> {
-        if let Self::SchemaDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_scalar_type_definition(&self) -> Option<&Node<ScalarTypeDefinition>> {
-        if let Self::ScalarTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_object_type_definition(&self) -> Option<&Node<ObjectTypeDefinition>> {
-        if let Self::ObjectTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_interface_type_definition(&self) -> Option<&Node<InterfaceTypeDefinition>> {
-        if let Self::InterfaceTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_union_type_definition(&self) -> Option<&Node<UnionTypeDefinition>> {
-        if let Self::UnionTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_enum_type_definition(&self) -> Option<&Node<EnumTypeDefinition>> {
-        if let Self::EnumTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_input_object_type_definition(&self) -> Option<&Node<InputObjectTypeDefinition>> {
-        if let Self::InputObjectTypeDefinition(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_schema_extension(&self) -> Option<&Node<SchemaExtension>> {
-        if let Self::SchemaExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_scalar_type_extension(&self) -> Option<&Node<ScalarTypeExtension>> {
-        if let Self::ScalarTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_object_type_extension(&self) -> Option<&Node<ObjectTypeExtension>> {
-        if let Self::ObjectTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_interface_type_extension(&self) -> Option<&Node<InterfaceTypeExtension>> {
-        if let Self::InterfaceTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_union_type_extension(&self) -> Option<&Node<UnionTypeExtension>> {
-        if let Self::UnionTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_enum_type_extension(&self) -> Option<&Node<EnumTypeExtension>> {
-        if let Self::EnumTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_input_object_type_extension(&self) -> Option<&Node<InputObjectTypeExtension>> {
-        if let Self::InputObjectTypeExtension(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    pub fn as_operation_definition(&self) -> Option<&Node<OperationDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_fragment_definition(&self) -> Option<&Node<FragmentDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_directive_definition(&self) -> Option<&Node<DirectiveDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_schema_definition(&self) -> Option<&Node<SchemaDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_scalar_type_definition(&self) -> Option<&Node<ScalarTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_object_type_definition(&self) -> Option<&Node<ObjectTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_interface_type_definition(&self) -> Option<&Node<InterfaceTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_union_type_definition(&self) -> Option<&Node<UnionTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_enum_type_definition(&self) -> Option<&Node<EnumTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_input_object_type_definition(&self) -> Option<&Node<InputObjectTypeDefinition>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_schema_extension(&self) -> Option<&Node<SchemaExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_scalar_type_extension(&self) -> Option<&Node<ScalarTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_object_type_extension(&self) -> Option<&Node<ObjectTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_interface_type_extension(&self) -> Option<&Node<InterfaceTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_union_type_extension(&self) -> Option<&Node<UnionTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_enum_type_extension(&self) -> Option<&Node<EnumTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_input_object_type_extension(&self) -> Option<&Node<InputObjectTypeExtension>> { unreachable!() 
+
+
+
+
+
+}
 
     serialize_method!();
 }
 
 impl fmt::Debug for Definition {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Skip the enum variant name as it’s redundant with the struct name in it
-        match self {
-            Self::OperationDefinition(def) => def.fmt(f),
-            Self::FragmentDefinition(def) => def.fmt(f),
-            Self::DirectiveDefinition(def) => def.fmt(f),
-            Self::SchemaDefinition(def) => def.fmt(f),
-            Self::ScalarTypeDefinition(def) => def.fmt(f),
-            Self::ObjectTypeDefinition(def) => def.fmt(f),
-            Self::InterfaceTypeDefinition(def) => def.fmt(f),
-            Self::UnionTypeDefinition(def) => def.fmt(f),
-            Self::EnumTypeDefinition(def) => def.fmt(f),
-            Self::InputObjectTypeDefinition(def) => def.fmt(f),
-            Self::SchemaExtension(def) => def.fmt(f),
-            Self::ScalarTypeExtension(def) => def.fmt(f),
-            Self::ObjectTypeExtension(def) => def.fmt(f),
-            Self::InterfaceTypeExtension(def) => def.fmt(f),
-            Self::UnionTypeExtension(def) => def.fmt(f),
-            Self::EnumTypeExtension(def) => def.fmt(f),
-            Self::InputObjectTypeExtension(def) => def.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl OperationDefinition {
@@ -464,16 +464,16 @@ impl FragmentDefinition {
 
 impl DirectiveDefinition {
     /// Returns the definition of an argument by a given name.
-    pub fn argument_by_name(&self, name: &str) -> Option<&Node<InputValueDefinition>> {
-        self.arguments.iter().find(|argument| argument.name == name)
-    }
+    pub fn argument_by_name(&self, name: &str) -> Option<&Node<InputValueDefinition>> { unreachable!() 
+
+}
 
     /// Returns the definition of an argument by a given name.
-    pub fn argument_by_name_mut(&mut self, name: &str) -> Option<&mut Node<InputValueDefinition>> {
-        self.arguments
-            .iter_mut()
-            .find(|argument| argument.name == name)
-    }
+    pub fn argument_by_name_mut(&mut self, name: &str) -> Option<&mut Node<InputValueDefinition>> { unreachable!() 
+
+
+
+}
 
     serialize_method!();
 }
@@ -565,27 +565,27 @@ impl DirectiveList {
     ///
     /// This method is best for non-repeatable directives.
     /// See also [`get_all`][Self::get_all] for repeatable directives.
-    pub fn get(&self, name: &str) -> Option<&Node<Directive>> {
-        self.get_all(name).next()
-    }
+    pub fn get(&self, name: &str) -> Option<&Node<Directive>> { unreachable!() 
+
+}
 
     /// Returns whether there is a directive with the given name
-    pub fn has(&self, name: &str) -> bool {
-        self.get(name).is_some()
-    }
+    pub fn has(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     /// Accepts either [`Node<Directive>`] or [`Directive`].
-    pub fn push(&mut self, directive: impl Into<Node<Directive>>) {
-        self.0.push(directive.into());
-    }
+    pub fn push(&mut self, directive: impl Into<Node<Directive>>) { unreachable!() 
+
+}
 
     serialize_method!();
 }
 
 impl std::fmt::Debug for DirectiveList {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for DirectiveList {
@@ -607,9 +607,9 @@ impl IntoIterator for DirectiveList {
 
     type IntoIter = std::vec::IntoIter<Node<Directive>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a DirectiveList {
@@ -627,30 +627,30 @@ impl<'a> IntoIterator for &'a mut DirectiveList {
 
     type IntoIter = std::slice::IterMut<'a, Node<Directive>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl FromIterator<Node<Directive>> for DirectiveList {
-    fn from_iter<T: IntoIterator<Item = Node<Directive>>>(iter: T) -> Self {
-        Self(iter.into_iter().collect())
-    }
+    fn from_iter<T: IntoIterator<Item = Node<Directive>>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl FromIterator<Directive> for DirectiveList {
-    fn from_iter<T: IntoIterator<Item = Directive>>(iter: T) -> Self {
-        Self(iter.into_iter().map(Node::new).collect())
-    }
+    fn from_iter<T: IntoIterator<Item = Directive>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl Directive {
-    pub fn new(name: Name) -> Self {
-        Self {
-            name,
-            arguments: Vec::new(),
-        }
-    }
+    pub fn new(name: Name) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns the value of the argument named `name`, accounting for nullability
     /// and for the default value in `schema`’s directive definition.
@@ -658,16 +658,16 @@ impl Directive {
         &'doc_or_schema self,
         name: &str,
         schema: &'doc_or_schema Schema,
-    ) -> Result<&'doc_or_schema Node<Value>, ArgumentByNameError> {
-        Argument::argument_by_name(&self.arguments, name, || {
-            schema
-                .directive_definitions
-                .get(&self.name)
-                .ok_or(ArgumentByNameError::UndefinedDirective)?
-                .argument_by_name(name)
-                .ok_or(ArgumentByNameError::NoSuchArgument)
-        })
-    }
+    ) -> Result<&'doc_or_schema Node<Value>, ArgumentByNameError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value of the argument named `name`, as specified in the directive application.
     ///
@@ -687,9 +687,9 @@ impl Directive {
     ///
     /// If the directive definition makes this argument nullable or defines a default value,
     /// consider using [`argument_by_name`][Self::argument_by_name] instead.
-    pub fn specified_argument_by_name_mut(&mut self, name: &str) -> Option<&mut Node<Value>> {
-        Argument::specified_argument_by_name_mut(&mut self.arguments, name)
-    }
+    pub fn specified_argument_by_name_mut(&mut self, name: &str) -> Option<&mut Node<Value>> { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -699,20 +699,20 @@ impl Argument {
         arguments: &'doc_or_def [Node<Self>],
         name: &str,
         def: impl FnOnce() -> Result<&'doc_or_def Node<InputValueDefinition>, ArgumentByNameError>,
-    ) -> Result<&'doc_or_def Node<Value>, ArgumentByNameError> {
-        if let Some(value) = Self::specified_argument_by_name(arguments, name) {
-            Ok(value)
-        } else {
-            let argument_def = def()?;
-            if let Some(value) = &argument_def.default_value {
-                Ok(value)
-            } else if argument_def.ty.is_non_null() {
-                Err(ArgumentByNameError::RequiredArgumentNotSpecified)
-            } else {
-                Ok(Value::static_null())
-            }
-        }
-    }
+    ) -> Result<&'doc_or_def Node<Value>, ArgumentByNameError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn specified_argument_by_name<'doc>(
         arguments: &'doc [Node<Self>],
@@ -726,11 +726,11 @@ impl Argument {
     pub(crate) fn specified_argument_by_name_mut<'doc>(
         arguments: &'doc mut [Node<Self>],
         name: &str,
-    ) -> Option<&'doc mut Node<Value>> {
-        arguments
-            .iter_mut()
-            .find_map(|arg| (arg.name == name).then_some(&mut arg.make_mut().value))
-    }
+    ) -> Option<&'doc mut Node<Value>> { unreachable!() 
+
+
+
+}
 }
 
 impl OperationType {
@@ -752,17 +752,17 @@ impl OperationType {
         }
     }
 
-    pub fn is_query(&self) -> bool {
-        matches!(self, Self::Query)
-    }
+    pub fn is_query(&self) -> bool { unreachable!() 
 
-    pub fn is_mutation(&self) -> bool {
-        matches!(self, Self::Mutation)
-    }
+}
 
-    pub fn is_subscription(&self) -> bool {
-        matches!(self, Self::Subscription)
-    }
+    pub fn is_mutation(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_subscription(&self) -> bool { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -795,9 +795,9 @@ impl DirectiveLocation {
 }
 
 impl fmt::Debug for DirectiveLocation {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.name().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<OperationType> for DirectiveLocation {
@@ -843,14 +843,14 @@ macro_rules! ty {
 
 impl Type {
     /// Returns this type made non-null, if it isn’t already.
-    pub fn non_null(self) -> Self {
-        match self {
-            Type::Named(name) => Type::NonNullNamed(name),
-            Type::List(inner) => Type::NonNullList(inner),
-            Type::NonNullNamed(_) => self,
-            Type::NonNullList(_) => self,
-        }
-    }
+    pub fn non_null(self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns this type made nullable, if it isn’t already.
     pub fn nullable(self) -> Self {
@@ -863,9 +863,9 @@ impl Type {
     }
 
     /// Returns a list type whose items are this type.
-    pub fn list(self) -> Self {
-        Type::List(Box::new(self))
-    }
+    pub fn list(self) -> Self { unreachable!() 
+
+}
 
     /// If the type is a list type (nullable or not), returns the inner item type.
     ///
@@ -944,18 +944,18 @@ impl Type {
     pub fn parse(
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Self, DiagnosticList> {
-        Parser::new().parse_type(source_text, path)
-    }
+    ) -> Result<Self, DiagnosticList> { unreachable!() 
+
+}
 
     serialize_method!();
 }
 
 impl FieldDefinition {
     /// Returns the definition of an argument by a given name.
-    pub fn argument_by_name(&self, name: &str) -> Option<&Node<InputValueDefinition>> {
-        self.arguments.iter().find(|argument| argument.name == name)
-    }
+    pub fn argument_by_name(&self, name: &str) -> Option<&Node<InputValueDefinition>> { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -980,37 +980,37 @@ impl EnumValueDefinition {
 impl Selection {
     /// If this node was parsed from a source file, returns the file ID and source span
     /// (start and end byte offsets) within that file.
-    pub fn location(&self) -> Option<SourceSpan> {
-        match self {
-            Self::Field(field) => field.location(),
-            Self::FragmentSpread(fragment) => fragment.location(),
-            Self::InlineFragment(fragment) => fragment.location(),
-        }
-    }
+    pub fn location(&self) -> Option<SourceSpan> { unreachable!() 
 
-    pub fn as_field(&self) -> Option<&Node<Field>> {
-        if let Self::Field(x) = self {
-            Some(x)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_fragment_spread(&self) -> Option<&Node<FragmentSpread>> {
-        if let Self::FragmentSpread(x) = self {
-            Some(x)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_inline_fragment(&self) -> Option<&Node<InlineFragment>> {
-        if let Self::InlineFragment(x) = self {
-            Some(x)
-        } else {
-            None
-        }
-    }
+
+
+}
+
+    pub fn as_field(&self) -> Option<&Node<Field>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_fragment_spread(&self) -> Option<&Node<FragmentSpread>> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_inline_fragment(&self) -> Option<&Node<InlineFragment>> { unreachable!() 
+
+
+
+
+
+}
 
     serialize_method!();
 }
@@ -1029,9 +1029,9 @@ impl Field {
     /// ```
     ///
     /// [response `data`]: https://spec.graphql.org/draft/#sec-Response-Format
-    pub fn response_name(&self) -> &Name {
-        self.alias.as_ref().unwrap_or(&self.name)
-    }
+    pub fn response_name(&self) -> &Name { unreachable!() 
+
+}
 
     serialize_method!();
 }
@@ -1049,72 +1049,72 @@ impl Value {
         matches!(self, Value::Null)
     }
 
-    pub fn as_enum(&self) -> Option<&Name> {
-        if let Value::Enum(name) = self {
-            Some(name)
-        } else {
-            None
-        }
-    }
+    pub fn as_enum(&self) -> Option<&Name> { unreachable!() 
 
-    pub fn as_variable(&self) -> Option<&Name> {
-        if let Value::Variable(name) = self {
-            Some(name)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_str(&self) -> Option<&str> {
-        if let Value::String(value) = self {
-            Some(value)
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    pub fn as_variable(&self) -> Option<&Name> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert a [`FloatValue`] **_or [`IntValue`]_** to floating point representation.
     ///
     /// Returns `None` if the value is of a different kind, or if the conversion overflows.
-    pub fn to_f64(&self) -> Option<f64> {
-        match self {
-            Value::Float(value) => value.try_to_f64().ok(),
-            Value::Int(value) => value.try_to_f64().ok(),
-            _ => None,
-        }
-    }
+    pub fn to_f64(&self) -> Option<f64> { unreachable!() 
 
-    pub fn to_i32(&self) -> Option<i32> {
-        if let Value::Int(value) = self {
-            value.try_to_i32().ok()
-        } else {
-            None
-        }
-    }
 
-    pub fn to_bool(&self) -> Option<bool> {
-        if let Value::Boolean(value) = *self {
-            Some(value)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_list(&self) -> Option<&[Node<Value>]> {
-        if let Value::List(value) = self {
-            Some(value)
-        } else {
-            None
-        }
-    }
 
-    pub fn as_object(&self) -> Option<&[(Name, Node<Value>)]> {
-        if let Value::Object(value) = self {
-            Some(value)
-        } else {
-            None
-        }
-    }
+
+}
+
+    pub fn to_i32(&self) -> Option<i32> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn to_bool(&self) -> Option<bool> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_list(&self) -> Option<&[Node<Value>]> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_object(&self) -> Option<&[(Name, Node<Value>)]> { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn describe(&self) -> &'static str {
         match self {
@@ -1130,10 +1130,10 @@ impl Value {
         }
     }
 
-    pub(crate) fn static_null() -> &'static Node<Self> {
-        static NULL: OnceLock<Node<Value>> = OnceLock::new();
-        NULL.get_or_init(|| Value::Null.into())
-    }
+    pub(crate) fn static_null() -> &'static Node<Self> { unreachable!() 
+
+
+}
 
     serialize_method!();
 }
@@ -1243,453 +1243,453 @@ fn try_to_f64(text: &str) -> Result<f64, FloatOverflowError> {
 }
 
 impl From<i32> for IntValue {
-    fn from(value: i32) -> Self {
-        let text = value.to_string();
-        debug_assert!(IntValue::valid_syntax(&text), "{text:?}");
-        Self(text)
-    }
+    fn from(value: i32) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<f64> for FloatValue {
-    fn from(value: f64) -> Self {
-        let mut text = value.to_string();
-        if !text.contains('.') {
-            text.push_str(".0")
-        }
-        debug_assert!(FloatValue::valid_syntax(&text), "{text:?}");
-        Self(text)
-    }
+    fn from(value: f64) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for IntValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for FloatValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for IntValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for FloatValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(&self.0, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for IntValue {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        const EXPECTING: &str = "a string in GraphQL IntValue syntax";
-        struct Visitor;
-        impl serde::de::Visitor<'_> for Visitor {
-            type Value = IntValue;
+    { unreachable!() 
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str(EXPECTING)
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if IntValue::valid_syntax(v) {
-                    Ok(IntValue(v.to_owned()))
-                } else {
-                    Err(E::invalid_value(serde::de::Unexpected::Str(v), &EXPECTING))
-                }
-            }
 
-            fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if IntValue::valid_syntax(&v) {
-                    Ok(IntValue(v))
-                } else {
-                    Err(E::invalid_value(serde::de::Unexpected::Str(&v), &EXPECTING))
-                }
-            }
-        }
-        deserializer.deserialize_string(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for FloatValue {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        const EXPECTING: &str = "a string in GraphQL FloatValue syntax";
-        struct Visitor;
-        impl serde::de::Visitor<'_> for Visitor {
-            type Value = FloatValue;
+    { unreachable!() 
 
-            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-                formatter.write_str(EXPECTING)
-            }
 
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if FloatValue::valid_syntax(v) {
-                    Ok(FloatValue(v.to_owned()))
-                } else {
-                    Err(E::invalid_value(serde::de::Unexpected::Str(v), &EXPECTING))
-                }
-            }
 
-            fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                if FloatValue::valid_syntax(&v) {
-                    Ok(FloatValue(v))
-                } else {
-                    Err(E::invalid_value(serde::de::Unexpected::Str(&v), &EXPECTING))
-                }
-            }
-        }
-        deserializer.deserialize_string(Visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl serde::Serialize for IntValue {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for FloatValue {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl fmt::Display for FloatOverflowError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("value magnitude too large to be converted to `f64`")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for FloatOverflowError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<Node<OperationDefinition>> for Definition {
-    fn from(def: Node<OperationDefinition>) -> Self {
-        Self::OperationDefinition(def)
-    }
+    fn from(def: Node<OperationDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<FragmentDefinition>> for Definition {
-    fn from(def: Node<FragmentDefinition>) -> Self {
-        Self::FragmentDefinition(def)
-    }
+    fn from(def: Node<FragmentDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<DirectiveDefinition>> for Definition {
-    fn from(def: Node<DirectiveDefinition>) -> Self {
-        Self::DirectiveDefinition(def)
-    }
+    fn from(def: Node<DirectiveDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<SchemaDefinition>> for Definition {
-    fn from(def: Node<SchemaDefinition>) -> Self {
-        Self::SchemaDefinition(def)
-    }
+    fn from(def: Node<SchemaDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<ScalarTypeDefinition>> for Definition {
-    fn from(def: Node<ScalarTypeDefinition>) -> Self {
-        Self::ScalarTypeDefinition(def)
-    }
+    fn from(def: Node<ScalarTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<ObjectTypeDefinition>> for Definition {
-    fn from(def: Node<ObjectTypeDefinition>) -> Self {
-        Self::ObjectTypeDefinition(def)
-    }
+    fn from(def: Node<ObjectTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<InterfaceTypeDefinition>> for Definition {
-    fn from(def: Node<InterfaceTypeDefinition>) -> Self {
-        Self::InterfaceTypeDefinition(def)
-    }
+    fn from(def: Node<InterfaceTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<UnionTypeDefinition>> for Definition {
-    fn from(def: Node<UnionTypeDefinition>) -> Self {
-        Self::UnionTypeDefinition(def)
-    }
+    fn from(def: Node<UnionTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<EnumTypeDefinition>> for Definition {
-    fn from(def: Node<EnumTypeDefinition>) -> Self {
-        Self::EnumTypeDefinition(def)
-    }
+    fn from(def: Node<EnumTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<InputObjectTypeDefinition>> for Definition {
-    fn from(def: Node<InputObjectTypeDefinition>) -> Self {
-        Self::InputObjectTypeDefinition(def)
-    }
+    fn from(def: Node<InputObjectTypeDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<SchemaExtension>> for Definition {
-    fn from(def: Node<SchemaExtension>) -> Self {
-        Self::SchemaExtension(def)
-    }
+    fn from(def: Node<SchemaExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<ScalarTypeExtension>> for Definition {
-    fn from(def: Node<ScalarTypeExtension>) -> Self {
-        Self::ScalarTypeExtension(def)
-    }
+    fn from(def: Node<ScalarTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<ObjectTypeExtension>> for Definition {
-    fn from(def: Node<ObjectTypeExtension>) -> Self {
-        Self::ObjectTypeExtension(def)
-    }
+    fn from(def: Node<ObjectTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<InterfaceTypeExtension>> for Definition {
-    fn from(def: Node<InterfaceTypeExtension>) -> Self {
-        Self::InterfaceTypeExtension(def)
-    }
+    fn from(def: Node<InterfaceTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<UnionTypeExtension>> for Definition {
-    fn from(def: Node<UnionTypeExtension>) -> Self {
-        Self::UnionTypeExtension(def)
-    }
+    fn from(def: Node<UnionTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<EnumTypeExtension>> for Definition {
-    fn from(def: Node<EnumTypeExtension>) -> Self {
-        Self::EnumTypeExtension(def)
-    }
+    fn from(def: Node<EnumTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Node<InputObjectTypeExtension>> for Definition {
-    fn from(def: Node<InputObjectTypeExtension>) -> Self {
-        Self::InputObjectTypeExtension(def)
-    }
+    fn from(def: Node<InputObjectTypeExtension>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<OperationDefinition> for Definition {
-    fn from(def: OperationDefinition) -> Self {
-        Self::OperationDefinition(Node::new(def))
-    }
+    fn from(def: OperationDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<FragmentDefinition> for Definition {
-    fn from(def: FragmentDefinition) -> Self {
-        Self::FragmentDefinition(Node::new(def))
-    }
+    fn from(def: FragmentDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<DirectiveDefinition> for Definition {
-    fn from(def: DirectiveDefinition) -> Self {
-        Self::DirectiveDefinition(Node::new(def))
-    }
+    fn from(def: DirectiveDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SchemaDefinition> for Definition {
-    fn from(def: SchemaDefinition) -> Self {
-        Self::SchemaDefinition(Node::new(def))
-    }
+    fn from(def: SchemaDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ScalarTypeDefinition> for Definition {
-    fn from(def: ScalarTypeDefinition) -> Self {
-        Self::ScalarTypeDefinition(Node::new(def))
-    }
+    fn from(def: ScalarTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ObjectTypeDefinition> for Definition {
-    fn from(def: ObjectTypeDefinition) -> Self {
-        Self::ObjectTypeDefinition(Node::new(def))
-    }
+    fn from(def: ObjectTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InterfaceTypeDefinition> for Definition {
-    fn from(def: InterfaceTypeDefinition) -> Self {
-        Self::InterfaceTypeDefinition(Node::new(def))
-    }
+    fn from(def: InterfaceTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UnionTypeDefinition> for Definition {
-    fn from(def: UnionTypeDefinition) -> Self {
-        Self::UnionTypeDefinition(Node::new(def))
-    }
+    fn from(def: UnionTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<EnumTypeDefinition> for Definition {
-    fn from(def: EnumTypeDefinition) -> Self {
-        Self::EnumTypeDefinition(Node::new(def))
-    }
+    fn from(def: EnumTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InputObjectTypeDefinition> for Definition {
-    fn from(def: InputObjectTypeDefinition) -> Self {
-        Self::InputObjectTypeDefinition(Node::new(def))
-    }
+    fn from(def: InputObjectTypeDefinition) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SchemaExtension> for Definition {
-    fn from(def: SchemaExtension) -> Self {
-        Self::SchemaExtension(Node::new(def))
-    }
+    fn from(def: SchemaExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ScalarTypeExtension> for Definition {
-    fn from(def: ScalarTypeExtension) -> Self {
-        Self::ScalarTypeExtension(Node::new(def))
-    }
+    fn from(def: ScalarTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ObjectTypeExtension> for Definition {
-    fn from(def: ObjectTypeExtension) -> Self {
-        Self::ObjectTypeExtension(Node::new(def))
-    }
+    fn from(def: ObjectTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InterfaceTypeExtension> for Definition {
-    fn from(def: InterfaceTypeExtension) -> Self {
-        Self::InterfaceTypeExtension(Node::new(def))
-    }
+    fn from(def: InterfaceTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UnionTypeExtension> for Definition {
-    fn from(def: UnionTypeExtension) -> Self {
-        Self::UnionTypeExtension(Node::new(def))
-    }
+    fn from(def: UnionTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<EnumTypeExtension> for Definition {
-    fn from(def: EnumTypeExtension) -> Self {
-        Self::EnumTypeExtension(Node::new(def))
-    }
+    fn from(def: EnumTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InputObjectTypeExtension> for Definition {
-    fn from(def: InputObjectTypeExtension) -> Self {
-        Self::InputObjectTypeExtension(Node::new(def))
-    }
+    fn from(def: InputObjectTypeExtension) -> Self { unreachable!() 
+
+}
 }
 
 /// The Rust unit value a.k.a empty tuple converts to [`Value::Null`].
 impl From<()> for Value {
-    fn from(_value: ()) -> Self {
-        Value::Null
-    }
+    fn from(_value: ()) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Value {
-    fn from(value: f64) -> Self {
-        Value::Float(value.into())
-    }
+    fn from(value: f64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i32> for Value {
-    fn from(value: i32) -> Self {
-        Value::Int(value.into())
-    }
+    fn from(value: i32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ str> for Value {
-    fn from(value: &'_ str) -> Self {
-        Value::String(value.into())
-    }
+    fn from(value: &'_ str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ String> for Value {
-    fn from(value: &'_ String) -> Self {
-        Value::String(value.into())
-    }
+    fn from(value: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Value {
-    fn from(value: String) -> Self {
-        Value::String(value)
-    }
+    fn from(value: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bool> for Value {
-    fn from(value: bool) -> Self {
-        Value::Boolean(value)
-    }
+    fn from(value: bool) -> Self { unreachable!() 
+
+}
 }
 
 /// The Rust unit value a.k.a empty tuple converts to [`Value::Null`].
 impl From<()> for Node<Value> {
-    fn from(value: ()) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: ()) -> Self { unreachable!() 
+
+}
 }
 
 impl From<f64> for Node<Value> {
-    fn from(value: f64) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: f64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<i32> for Node<Value> {
-    fn from(value: i32) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: i32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ str> for Node<Value> {
-    fn from(value: &'_ str) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: &'_ str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&'_ String> for Node<Value> {
-    fn from(value: &'_ String) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Node<Value> {
-    fn from(value: String) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bool> for Node<Value> {
-    fn from(value: bool) -> Self {
-        Node::new(value.into())
-    }
+    fn from(value: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl<N: Into<Name>, V: Into<Node<Value>>> From<(N, V)> for Node<Argument> {
-    fn from((name, value): (N, V)) -> Self {
-        Node::new(Argument {
-            name: name.into(),
-            value: value.into(),
-        })
-    }
+    fn from((name, value): (N, V)) -> Self { unreachable!() 
+
+
+
+
+}
 }

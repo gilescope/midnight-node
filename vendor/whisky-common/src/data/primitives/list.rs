@@ -14,28 +14,28 @@ impl<T> List<T>
 where
     T: Clone + PlutusDataJson,
 {
-    pub fn new(items: &[T]) -> Self {
-        List {
-            items: items.to_vec(),
-        }
-    }
+    pub fn new(items: &[T]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> PlutusDataJson for List<T>
 where
     T: Clone + PlutusDataJson,
 {
-    fn to_json(&self) -> Value {
-        let items_json = self
-            .items
-            .iter()
-            .map(|item| item.to_json())
-            .collect::<Vec<Value>>();
-        list(items_json)
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-pub fn list<T: Into<Value>>(p_list: Vec<T>) -> Value {
-    let list: Vec<Value> = p_list.into_iter().map(|item| item.into()).collect();
-    json!({ "list": list })
+pub fn list<T: Into<Value>>(p_list: Vec<T>) -> Value { unreachable!() 
+
+
 }

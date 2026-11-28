@@ -45,27 +45,27 @@ pub struct Ports {
 impl Ports {
     pub fn new(
         ports: HashMap<String, Option<Vec<HashMap<String, String>>>>,
-    ) -> Result<Self, PortMappingError> {
-        let port_binding = ports
-            .into_iter()
-            .filter_map(|(internal, external)| {
-                Some((
-                    internal,
-                    Some(
-                        external?
-                            .into_iter()
-                            .map(|external| PortBinding {
-                                host_ip: external.get("HostIp").cloned(),
-                                host_port: external.get("HostPort").cloned(),
-                            })
-                            .collect(),
-                    ),
-                ))
-            })
-            .collect::<HashMap<_, _>>();
+    ) -> Result<Self, PortMappingError> { unreachable!() 
 
-        Self::try_from(port_binding)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the host port for the given internal container's port, on the host's IPv4 interfaces.
     pub fn map_to_host_port_ipv4(&self, container_port: impl Into<ContainerPort>) -> Option<u16> {
@@ -73,21 +73,21 @@ impl Ports {
     }
 
     /// Returns the host port for the given internal container's port, on the host's IPv6 interfaces.
-    pub fn map_to_host_port_ipv6(&self, container_port: impl Into<ContainerPort>) -> Option<u16> {
-        self.ipv6_mapping.get(&container_port.into()).cloned()
-    }
+    pub fn map_to_host_port_ipv6(&self, container_port: impl Into<ContainerPort>) -> Option<u16> { unreachable!() 
+
+}
 
     // It's used under a feature, but feature gate doesn't make a lot of sense here.
     #[allow(dead_code)]
-    pub(crate) fn ipv4_mapping(&self) -> &HashMap<ContainerPort, u16> {
-        &self.ipv4_mapping
-    }
+    pub(crate) fn ipv4_mapping(&self) -> &HashMap<ContainerPort, u16> { unreachable!() 
+
+}
 
     // It's used under a feature, but feature gate doesn't make a lot of sense here.
     #[allow(dead_code)]
-    pub(crate) fn ipv6_mapping(&self) -> &HashMap<ContainerPort, u16> {
-        &self.ipv6_mapping
-    }
+    pub(crate) fn ipv6_mapping(&self) -> &HashMap<ContainerPort, u16> { unreachable!() 
+
+}
 }
 
 impl TryFrom<PortMap> for Ports {
@@ -146,11 +146,11 @@ impl TryFrom<PortMap> for Ports {
 
 impl ContainerPort {
     /// Returns the port number, regardless of the protocol.
-    pub fn as_u16(self) -> u16 {
-        match self {
-            ContainerPort::Tcp(port) | ContainerPort::Udp(port) | ContainerPort::Sctp(port) => port,
-        }
-    }
+    pub fn as_u16(self) -> u16 { unreachable!() 
+
+
+
+}
 }
 
 impl IntoContainerPort for u16 {
@@ -158,13 +158,13 @@ impl IntoContainerPort for u16 {
         ContainerPort::Tcp(self)
     }
 
-    fn udp(self) -> ContainerPort {
-        ContainerPort::Udp(self)
-    }
+    fn udp(self) -> ContainerPort { unreachable!() 
 
-    fn sctp(self) -> ContainerPort {
-        ContainerPort::Sctp(self)
-    }
+}
+
+    fn sctp(self) -> ContainerPort { unreachable!() 
+
+}
 }
 
 impl From<u16> for ContainerPort {

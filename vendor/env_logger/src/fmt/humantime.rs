@@ -21,12 +21,12 @@ impl Formatter {
     ///     writeln!(buf, "{}: {}: {}", ts, record.level(), record.args())
     /// });
     /// ```
-    pub fn timestamp(&self) -> Timestamp {
-        Timestamp {
-            time: SystemTime::now(),
-            precision: TimestampPrecision::Seconds,
-        }
-    }
+    pub fn timestamp(&self) -> Timestamp { unreachable!() 
+
+
+
+
+}
 
     /// Get a [`Timestamp`] for the current date and time in UTC with full
     /// second precision.
@@ -77,20 +77,20 @@ pub struct Timestamp {
 }
 
 impl fmt::Debug for Timestamp {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        /// A `Debug` wrapper for `Timestamp` that uses the `Display` implementation.
-        struct TimestampValue<'a>(&'a Timestamp);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        impl fmt::Debug for TimestampValue<'_> {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                fmt::Display::fmt(&self.0, f)
-            }
-        }
 
-        f.debug_tuple("Timestamp")
-            .field(&TimestampValue(self))
-            .finish()
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Timestamp {

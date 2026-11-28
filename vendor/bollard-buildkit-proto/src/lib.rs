@@ -65,48 +65,48 @@ pub mod pb {
 use std::fmt::{self, Display, Formatter};
 
 impl Display for moby::buildkit::v1::StatusResponse {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        write!(
-            f,
-            "StatusResponse: {{ vertexes: {:?}, statuses: {:?}, logs: ",
-            self.vertexes, self.statuses
-        )
-        .and_then(|_| {
-            if self.logs.is_empty() {
-                write!(f, "[]")
-            } else {
-                let mut iter = self.logs.iter().peekable();
-                let mut next = iter.next();
-                let mut result = Ok(());
-                while next.is_some() {
-                    result = result.and_then(|_| write!(f, "{}", next.unwrap()));
-                    next = iter.next();
-                    if iter.peek().is_some() {
-                        result = result.and_then(|_| write!(f, ", "));
-                    }
-                }
-                result
-            }
-        })
-        .and_then(|_| write!(f, r#", warnings: {:?} }}"#, self.warnings))
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for moby::buildkit::v1::VertexLog {
-    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
-        write!(
-            f,
-            r#"VertexLog: {{ vertex: {:?}, timestamp: {:?}, stream: {:?}, msg: \"{}\" }}"#,
-            self.vertex,
-            self.timestamp,
-            self.stream,
-            String::from_utf8_lossy(&self.msg).trim(),
-        )
-    }
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl AsRef<[u8]> for moby::buildkit::v1::BytesMessage {
-    fn as_ref(&self) -> &[u8] {
-        self.data.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }

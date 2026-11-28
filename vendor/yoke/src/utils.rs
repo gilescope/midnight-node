@@ -16,10 +16,10 @@ where
     // be VERY CAREFUL changing this signature, it is very nuanced
     F: 'static + for<'b> FnOnce(&'b mut Y::Output) -> R,
     R: 'static,
-{
-    // Cast away the lifetime of `Y`
-    // Safety: this is equivalent to f(transmute(yokeable)), and the documentation of
-    // [`Yokeable::transform_mut`] and this function explain why doing so is sound.
-    let y = unsafe { &mut *(yokeable as *mut Y as *mut Y::Output).cast() };
-    f(y)
+{ unreachable!() 
+
+
+
+
+
 }

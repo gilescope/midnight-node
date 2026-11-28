@@ -155,9 +155,9 @@ where
     pub(super) fn into_static_job_ref(self: Box<Self>) -> JobRef
     where
         BODY: 'static,
-    {
-        unsafe { self.into_job_ref() }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<BODY> Job for HeapJob<BODY>
@@ -183,34 +183,34 @@ impl<BODY> ArcJob<BODY>
 where
     BODY: Fn() + Send + Sync,
 {
-    pub(super) fn new(job: BODY) -> Arc<Self> {
-        Arc::new(ArcJob { job })
-    }
+    pub(super) fn new(job: BODY) -> Arc<Self> { unreachable!() 
+
+}
 
     /// Creates a `JobRef` from this job -- note that this hides all
     /// lifetimes, so it is up to you to ensure that this JobRef
     /// doesn't outlive any data that it closes over.
-    pub(super) unsafe fn as_job_ref(this: &Arc<Self>) -> JobRef {
-        JobRef::new(Arc::into_raw(Arc::clone(this)))
-    }
+    pub(super) unsafe fn as_job_ref(this: &Arc<Self>) -> JobRef { unreachable!() 
+
+}
 
     /// Creates a static `JobRef` from this job.
     pub(super) fn as_static_job_ref(this: &Arc<Self>) -> JobRef
     where
         BODY: 'static,
-    {
-        unsafe { Self::as_job_ref(this) }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<BODY> Job for ArcJob<BODY>
 where
     BODY: Fn() + Send + Sync,
 {
-    unsafe fn execute(this: *const ()) {
-        let this = Arc::from_raw(this as *mut Self);
-        (this.job)();
-    }
+    unsafe fn execute(this: *const ()) { unreachable!() 
+
+
+}
 }
 
 impl<T> JobResult<T> {
@@ -246,25 +246,25 @@ impl JobFifo {
         }
     }
 
-    pub(super) unsafe fn push(&self, job_ref: JobRef) -> JobRef {
-        // A little indirection ensures that spawns are always prioritized in FIFO order.  The
-        // jobs in a thread's deque may be popped from the back (LIFO) or stolen from the front
-        // (FIFO), but either way they will end up popping from the front of this queue.
-        self.inner.push(job_ref);
-        JobRef::new(self)
-    }
+    pub(super) unsafe fn push(&self, job_ref: JobRef) -> JobRef { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Job for JobFifo {
-    unsafe fn execute(this: *const ()) {
-        // We "execute" a queue by executing its first job, FIFO.
-        let this = &*(this as *const Self);
-        loop {
-            match this.inner.steal() {
-                Steal::Success(job_ref) => break job_ref.execute(),
-                Steal::Empty => panic!("FIFO is empty"),
-                Steal::Retry => {}
-            }
-        }
-    }
+    unsafe fn execute(this: *const ()) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

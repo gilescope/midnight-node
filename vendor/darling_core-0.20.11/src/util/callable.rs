@@ -25,11 +25,11 @@ impl AsRef<syn::Expr> for Callable {
 }
 
 impl From<syn::ExprPath> for Callable {
-    fn from(value: syn::ExprPath) -> Self {
-        Self {
-            call: syn::Expr::Path(value),
-        }
-    }
+    fn from(value: syn::ExprPath) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl From<syn::ExprClosure> for Callable {
@@ -41,9 +41,9 @@ impl From<syn::ExprClosure> for Callable {
 }
 
 impl From<Callable> for syn::Expr {
-    fn from(value: Callable) -> Self {
-        value.call
-    }
+    fn from(value: Callable) -> Self { unreachable!() 
+
+}
 }
 
 impl FromMeta for Callable {

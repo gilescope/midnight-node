@@ -294,9 +294,9 @@ impl<DB: Database> Pool<DB> {
     /// See [`PoolOptions::new()`] for details.
     pub async fn connect_with(
         options: <DB::Connection as Connection>::Options,
-    ) -> Result<Self, Error> {
-        PoolOptions::<DB>::new().connect_with(options).await
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Create a new connection pool with a default pool configuration and
     /// the given connection URL.
@@ -314,9 +314,9 @@ impl<DB: Database> Pool<DB> {
     /// For production applications, you'll likely want to make at least few tweaks.
     ///
     /// See [`PoolOptions::new()`] for details.
-    pub fn connect_lazy(url: &str) -> Result<Self, Error> {
-        PoolOptions::<DB>::new().connect_lazy(url)
-    }
+    pub fn connect_lazy(url: &str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     /// Create a new connection pool with a default pool configuration and
     /// the given `ConnectOptions`.
@@ -327,9 +327,9 @@ impl<DB: Database> Pool<DB> {
     /// For production applications, you'll likely want to make at least few tweaks.
     ///
     /// See [`PoolOptions::new()`] for details.
-    pub fn connect_lazy_with(options: <DB::Connection as Connection>::Options) -> Self {
-        PoolOptions::<DB>::new().connect_lazy_with(options)
-    }
+    pub fn connect_lazy_with(options: <DB::Connection as Connection>::Options) -> Self { unreachable!() 
+
+}
 
     /// Retrieves a connection from the pool.
     ///
@@ -363,9 +363,9 @@ impl<DB: Database> Pool<DB> {
     ///
     /// Returns `None` immediately if there are no idle connections available in the pool
     /// or there are tasks waiting for a connection which have yet to wake.
-    pub fn try_acquire(&self) -> Option<PoolConnection<DB>> {
-        self.0.try_acquire().map(|conn| conn.into_live().reattach())
-    }
+    pub fn try_acquire(&self) -> Option<PoolConnection<DB>> { unreachable!() 
+
+}
 
     /// Retrieves a connection and immediately begins a new transaction.
     pub async fn begin(&self) -> Result<Transaction<'static, DB>, Error> {
@@ -377,45 +377,45 @@ impl<DB: Database> Pool<DB> {
     }
 
     /// Attempts to retrieve a connection and immediately begins a new transaction if successful.
-    pub async fn try_begin(&self) -> Result<Option<Transaction<'static, DB>>, Error> {
-        match self.try_acquire() {
-            Some(conn) => Transaction::begin(MaybePoolConnection::PoolConnection(conn), None)
-                .await
-                .map(Some),
+    pub async fn try_begin(&self) -> Result<Option<Transaction<'static, DB>>, Error> { unreachable!() 
 
-            None => Ok(None),
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Retrieves a connection and immediately begins a new transaction using `statement`.
     pub async fn begin_with(
         &self,
         statement: impl Into<Cow<'static, str>>,
-    ) -> Result<Transaction<'static, DB>, Error> {
-        Transaction::begin(
-            MaybePoolConnection::PoolConnection(self.acquire().await?),
-            Some(statement.into()),
-        )
-        .await
-    }
+    ) -> Result<Transaction<'static, DB>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempts to retrieve a connection and, if successful, immediately begins a new
     /// transaction using `statement`.
     pub async fn try_begin_with(
         &self,
         statement: impl Into<Cow<'static, str>>,
-    ) -> Result<Option<Transaction<'static, DB>>, Error> {
-        match self.try_acquire() {
-            Some(conn) => Transaction::begin(
-                MaybePoolConnection::PoolConnection(conn),
-                Some(statement.into()),
-            )
-            .await
-            .map(Some),
+    ) -> Result<Option<Transaction<'static, DB>>, Error> { unreachable!() 
 
-            None => Ok(None),
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Shut down the connection pool, immediately waking all tasks waiting for a connection.
     ///
@@ -443,9 +443,9 @@ impl<DB: Database> Pool<DB> {
     }
 
     /// Returns `true` if [`.close()`][Pool::close] has been called on the pool, `false` otherwise.
-    pub fn is_closed(&self) -> bool {
-        self.0.is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Get a future that resolves when [`Pool::close()`] is called.
     ///
@@ -527,41 +527,41 @@ impl<DB: Database> Pool<DB> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn close_event(&self) -> CloseEvent {
-        self.0.close_event()
-    }
+    pub fn close_event(&self) -> CloseEvent { unreachable!() 
+
+}
 
     /// Returns the number of connections currently active. This includes idle connections.
-    pub fn size(&self) -> u32 {
-        self.0.size()
-    }
+    pub fn size(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the number of connections active and idle (not in use).
-    pub fn num_idle(&self) -> usize {
-        self.0.num_idle()
-    }
+    pub fn num_idle(&self) -> usize { unreachable!() 
+
+}
 
     /// Gets a clone of the connection options for this pool
-    pub fn connect_options(&self) -> Arc<<DB::Connection as Connection>::Options> {
-        self.0
-            .connect_options
-            .read()
-            .expect("write-lock holder panicked")
-            .clone()
-    }
+    pub fn connect_options(&self) -> Arc<<DB::Connection as Connection>::Options> { unreachable!() 
+
+
+
+
+
+}
 
     /// Updates the connection options this pool will use when opening any future connections.  Any
     /// existing open connection in the pool will be left as-is.
-    pub fn set_connect_options(&self, connect_options: <DB::Connection as Connection>::Options) {
-        // technically write() could also panic if the current thread already holds the lock,
-        // but because this method can't be re-entered by the same thread that shouldn't be a problem
-        let mut guard = self
-            .0
-            .connect_options
-            .write()
-            .expect("write-lock holder panicked");
-        *guard = Arc::new(connect_options);
-    }
+    pub fn set_connect_options(&self, connect_options: <DB::Connection as Connection>::Options) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Get the options for this pool
     pub fn options(&self) -> &PoolOptions<DB> {
@@ -641,9 +641,9 @@ impl Future for CloseEvent {
 }
 
 impl FusedFuture for CloseEvent {
-    fn is_terminated(&self) -> bool {
-        self.listener.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// get the time between the deadline and now and use that as our timeout

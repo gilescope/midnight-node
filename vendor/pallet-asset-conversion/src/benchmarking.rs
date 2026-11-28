@@ -47,9 +47,9 @@ impl<AssetKind> BenchmarkHelper<AssetKind> for ()
 where
 	AssetKind: From<u32>,
 {
-	fn create_pair(seed1: u32, seed2: u32) -> (AssetKind, AssetKind) {
-		(seed1.into(), seed2.into())
-	}
+	fn create_pair(seed1: u32, seed2: u32) -> (AssetKind, AssetKind) { unreachable!() 
+
+}
 }
 
 /// Factory for creating a valid asset pairs with [`NativeOrWithId::Native`] always leading in the
@@ -58,23 +58,23 @@ pub struct NativeOrWithIdFactory<AssetId>(PhantomData<AssetId>);
 impl<AssetId: From<u32> + Ord> BenchmarkHelper<NativeOrWithId<AssetId>>
 	for NativeOrWithIdFactory<AssetId>
 {
-	fn create_pair(seed1: u32, seed2: u32) -> (NativeOrWithId<AssetId>, NativeOrWithId<AssetId>) {
-		if seed1.is_multiple_of(2) {
-			(NativeOrWithId::WithId(seed2.into()), NativeOrWithId::Native)
-		} else {
-			(NativeOrWithId::Native, NativeOrWithId::WithId(seed2.into()))
-		}
-	}
+	fn create_pair(seed1: u32, seed2: u32) -> (NativeOrWithId<AssetId>, NativeOrWithId<AssetId>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Provides a pair of amounts expected to serve as sufficient initial liquidity for a pool.
 fn valid_liquidity_amount<T: Config>(ed1: T::Balance, ed2: T::Balance) -> (T::Balance, T::Balance)
 where
 	T::Assets: Inspect<T::AccountId>,
-{
-	let l =
-		ed1.max(ed2) + T::MintMinLiquidity::get() + T::MintMinLiquidity::get() + T::Balance::one();
-	(l, l)
+{ unreachable!() 
+
+
+
 }
 
 /// Create the `asset` and mint the `amount` for the `caller`.
@@ -85,36 +85,36 @@ fn create_asset<T: Config>(
 	is_sufficient: bool,
 ) where
 	T::Assets: Create<T::AccountId> + Mutate<T::AccountId>,
-{
-	if !T::Assets::asset_exists(asset.clone()) {
-		assert_ok!(T::Assets::create(
-			asset.clone(),
-			caller.clone(),
-			is_sufficient,
-			T::Balance::one()
-		));
-	}
-	assert_ok!(T::Assets::mint_into(
-		asset.clone(),
-		&caller,
-		amount + T::Assets::minimum_balance(asset.clone())
-	));
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create the designated fee asset for pool creation.
 fn create_fee_asset<T: Config>(caller: &T::AccountId)
 where
 	T::Assets: Create<T::AccountId> + Mutate<T::AccountId>,
-{
-	let fee_asset = T::PoolSetupFeeAsset::get();
-	if !T::Assets::asset_exists(fee_asset.clone()) {
-		assert_ok!(T::Assets::create(fee_asset.clone(), caller.clone(), true, T::Balance::one()));
-	}
-	assert_ok!(T::Assets::mint_into(
-		fee_asset.clone(),
-		&caller,
-		T::Assets::minimum_balance(fee_asset)
-	));
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Mint the fee asset for the `caller` sufficient to cover the fee for creating a new pool.
@@ -125,15 +125,15 @@ fn mint_setup_fee_asset<T: Config>(
 	lp_token: &T::PoolAssetId,
 ) where
 	T::Assets: Create<T::AccountId> + Mutate<T::AccountId>,
-{
-	assert_ok!(T::Assets::mint_into(
-		T::PoolSetupFeeAsset::get(),
-		&caller,
-		T::PoolSetupFee::get() +
-			T::Assets::deposit_required(asset1.clone()) +
-			T::Assets::deposit_required(asset2.clone()) +
-			T::PoolAssets::deposit_required(lp_token.clone())
-	));
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Creates a pool for a given asset pair.
@@ -148,32 +148,32 @@ fn create_asset_and_pool<T: Config>(
 ) -> (T::PoolAssetId, T::Balance, T::Balance)
 where
 	T::Assets: Create<T::AccountId> + Mutate<T::AccountId>,
-{
-	let (liquidity1, liquidity2) = valid_liquidity_amount::<T>(
-		T::Assets::minimum_balance(asset1.clone()),
-		T::Assets::minimum_balance(asset2.clone()),
-	);
-	create_asset::<T>(caller, asset1, liquidity1, true);
-	create_asset::<T>(caller, asset2, liquidity2, true);
-	let lp_token = AssetConversion::<T>::get_next_pool_asset_id();
+{ unreachable!() 
 
-	mint_setup_fee_asset::<T>(caller, asset1, asset2, &lp_token);
 
-	assert_ok!(AssetConversion::<T>::create_pool(
-		SystemOrigin::Signed(caller.clone()).into(),
-		Box::new(asset1.clone()),
-		Box::new(asset2.clone())
-	));
 
-	(lp_token, liquidity1, liquidity2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	let events = frame_system::Pallet::<T>::events();
-	let system_event: <T as frame_system::Config>::RuntimeEvent = generic_event.into();
-	// compare to the last event record
-	let frame_system::EventRecord { event, .. } = &events[events.len() - 1];
-	assert_eq!(event, &system_event);
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
+
+
+
+
 }
 
 #[benchmarks(where T::Assets: Create<T::AccountId> + Mutate<T::AccountId>, T::PoolAssetId: Into<u32>,)]

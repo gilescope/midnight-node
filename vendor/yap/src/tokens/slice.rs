@@ -14,17 +14,17 @@ impl<'a, T: Tokens> Slice<'a, T> {
         current: T::Location,
         from: T::Location,
         to: T::Location,
-    ) -> Slice<'a, T> {
-        // shift tokens to the start location. Dropping
-        // this will reset them back to the original one.
-        tokens.set_location(from.clone());
-        Slice {
-            tokens,
-            from,
-            original: current,
-            to,
-        }
-    }
+    ) -> Slice<'a, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // We can also treat this slice of tokens as tokens, too:
@@ -32,47 +32,47 @@ impl<'a, T: Tokens> Tokens for Slice<'a, T> {
     type Item = T::Item;
     type Location = T::Location;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.tokens.is_at_location(&self.to) {
-            None
-        } else {
-            self.tokens.next()
-        }
-    }
-    fn location(&self) -> Self::Location {
-        self.tokens.location()
-    }
-    fn set_location(&mut self, location: Self::Location) {
-        self.tokens.set_location(location)
-    }
-    fn is_at_location(&self, location: &Self::Location) -> bool {
-        self.tokens.is_at_location(location)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
+    fn location(&self) -> Self::Location { unreachable!() 
+
+}
+    fn set_location(&mut self, location: Self::Location) { unreachable!() 
+
+}
+    fn is_at_location(&self, location: &Self::Location) -> bool { unreachable!() 
+
+}
 
     // Allow toks.slice(..).parse(..) to be optimised.
     fn parse<Out, Buf>(&mut self) -> Result<Out, <Out as core::str::FromStr>::Err>
     where
         Out: core::str::FromStr,
         Buf: FromIterator<Self::Item> + core::ops::Deref<Target = str>,
-    {
-        let res = self
-            .tokens
-            .parse_slice::<Out, Buf>(self.from.clone(), self.to.clone());
-        // If the underlying parse worked, then "consume" the slice in case
-        // we try using it again. If it didn't work then leave as is.
-        if res.is_ok() {
-            self.set_location(self.to.clone());
-        }
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Tokens> Drop for Slice<'a, T> {
-    fn drop(&mut self) {
-        // Reset the location on drop so that the tokens
-        // remain unaffected by this iterator:
-        self.tokens.set_location(self.original.clone());
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -52,17 +52,17 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
 impl<F: PoseidonField> SpongeCPU<F, F> for VarLenPoseidonGadget<F> {
     type StateCPU = PoseidonState<F>;
 
-    fn init(input_len: Option<usize>) -> Self::StateCPU {
-        <PoseidonChip<F> as SpongeCPU<F, F>>::init(input_len)
-    }
+    fn init(input_len: Option<usize>) -> Self::StateCPU { unreachable!() 
 
-    fn absorb(state: &mut Self::StateCPU, inputs: &[F]) {
-        <PoseidonChip<F> as SpongeCPU<F, F>>::absorb(state, inputs)
-    }
+}
 
-    fn squeeze(state: &mut Self::StateCPU) -> F {
-        <PoseidonChip<F> as SpongeCPU<F, F>>::squeeze(state)
-    }
+    fn absorb(state: &mut Self::StateCPU, inputs: &[F]) { unreachable!() 
+
+}
+
+    fn squeeze(state: &mut Self::StateCPU) -> F { unreachable!() 
+
+}
 }
 
 // Implement auxiliary functions for variable length hashing.
@@ -76,23 +76,23 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
         register: &AssignedRegister<F>,
         chunk: &[AssignedNative<F>],
         update: &AssignedBit<F>,
-    ) -> Result<AssignedRegister<F>, Error> {
-        assert_eq!(chunk.len(), RATE);
-        let mut result = register.clone();
+    ) -> Result<AssignedRegister<F>, Error> { unreachable!() 
 
-        // Perform the update and store it in result.
-        for (entry, value) in result.iter_mut().zip(chunk.iter()) {
-            *entry = self.native_gadget.add(layouter, entry, value)?;
-        }
-        result = self.poseidon_chip.permutation(layouter, &result)?;
 
-        // Select the updated version or the original input according to `update`.
-        for (register, result) in register.iter().zip(result.iter_mut()) {
-            *result = self.native_gadget.select(layouter, update, result, register)?;
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Format the last chunk of data so it is zeroed after the effective
     /// payload. Given chunk = [x1, x2, ..., xn], with n = RATE, returns
@@ -103,21 +103,21 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
         layouter: &mut impl Layouter<F>,
         chunk: &[AssignedNative<F>],
         offset: &AssignedNative<F>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert_eq!(chunk.len(), RATE);
-        let ng = &self.native_gadget;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let mut chunk = chunk.to_vec();
-        let zero = ng.assign_fixed(layouter, F::ZERO)?;
-        let mut after_data: AssignedBit<F> = ng.assign_fixed(layouter, false)?;
-        for (i, elem) in chunk.iter_mut().enumerate().skip(1) {
-            let b = ng.is_equal_to_fixed(layouter, offset, F::from(i as u64))?;
-            after_data = ng.xor(layouter, &[b, after_data])?;
-            *elem = ng.select(layouter, &after_data, &zero, elem)?;
-        }
 
-        Ok(chunk)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Hashes the variable-length vector inputs.
     ///
@@ -128,52 +128,52 @@ impl<F: PoseidonField> VarLenPoseidonGadget<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, AssignedNative<F>, MAX_LEN, RATE>,
-    ) -> Result<AssignedNative<F>, Error> {
-        assert_eq!(MAX_LEN % RATE, 0);
-        let ng = &self.native_gadget;
-        let len = &input.len;
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        ng.assert_lower_than_fixed(layouter, len, &BigUint::from(MAX_LEN + 1))?;
 
-        // Initialize state.
-        let zero = ng.assign_fixed(layouter, F::ZERO)?;
-        let mut register: AssignedRegister<F> = vec![zero; WIDTH].try_into().unwrap();
-        register[RATE] = len.clone();
 
-        // Flag that will signal when the hash input starts and chunks need to be
-        // effectively processed and update the state.
-        let mut updating: AssignedBit<F> = self.native_gadget.assign_fixed(layouter, false)?;
 
-        // Last chunk length.
-        let last_chunk_len =
-            self.native_gadget.rem(layouter, len, RATE.into(), Some(MAX_LEN.into()))?;
 
-        // Length of the input rounded up to the chunk size (RATE).
-        let rounded_len = {
-            let is_zero = ng.is_zero(layouter, &last_chunk_len)?;
-            let len_round = ng.sub(layouter, len, &last_chunk_len)?;
-            let len_round_extra = ng.add_constant(layouter, &len_round, F::from(RATE as u64))?;
-            ng.select(layouter, &is_zero, &len_round, &len_round_extra)
-        }?;
 
-        for (i, chunk) in input.buffer.chunks(RATE).enumerate() {
-            // Determines when we have arrived at the first chunk of input.
-            let b = ng.is_equal_to_fixed(
-                layouter,
-                &rounded_len,
-                F::from((MAX_LEN - (i * RATE)) as u64),
-            )?;
-            updating = ng.xor(layouter, &[b, updating])?;
 
-            register = if i == MAX_LEN / RATE - 1 {
-                let last_chunk = self.constrain_last_chunk(layouter, chunk, &last_chunk_len)?;
-                self.cond_update(layouter, &register, &last_chunk, &updating)?
-            } else {
-                self.cond_update(layouter, &register, chunk, &updating)?
-            };
-        }
-        Ok(register[0].clone())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

@@ -49,30 +49,30 @@ where
     fn to_json_writer<W>(&self, writer: W) -> Result<(), serde_json::Error>
     where
         W: std::io::Write,
-    {
-        serde_json::to_writer(writer, self)
-    }
+    { unreachable!() 
+
+}
 
     fn to_json_writer_pretty<W>(&self, writer: W) -> Result<(), serde_json::Error>
     where
         W: std::io::Write,
-    {
-        serde_json::to_writer_pretty(writer, self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl ToJsonWriter for serde_json::Value {
     fn to_json_writer<W>(&self, writer: W) -> Result<(), serde_json::Error>
     where
         W: std::io::Write,
-    {
-        serde_json::to_writer(writer, self)
-    }
+    { unreachable!() 
+
+}
 
     fn to_json_writer_pretty<W>(&self, writer: W) -> Result<(), serde_json::Error>
     where
         W: std::io::Write,
-    {
-        serde_json::to_writer_pretty(writer, self)
-    }
+    { unreachable!() 
+
+}
 }

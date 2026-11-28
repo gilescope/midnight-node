@@ -59,91 +59,91 @@ pub(crate) enum Content {
 }
 
 impl Content {
-    pub(crate) fn as_str(&self) -> Option<&str> {
-        match self {
-            Self::String(x) => Some(x),
-            Self::Bytes(x) => str::from_utf8(x).ok(),
-            _ => None,
-        }
-    }
+    pub(crate) fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Serialize for Content {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match *self {
-            Content::Bool(b) => serializer.serialize_bool(b),
-            Content::U8(u) => serializer.serialize_u8(u),
-            Content::U16(u) => serializer.serialize_u16(u),
-            Content::U32(u) => serializer.serialize_u32(u),
-            Content::U64(u) => serializer.serialize_u64(u),
-            Content::U128(u) => serializer.serialize_u128(u),
-            Content::I8(i) => serializer.serialize_i8(i),
-            Content::I16(i) => serializer.serialize_i16(i),
-            Content::I32(i) => serializer.serialize_i32(i),
-            Content::I64(i) => serializer.serialize_i64(i),
-            Content::I128(i) => serializer.serialize_i128(i),
-            Content::F32(f) => serializer.serialize_f32(f),
-            Content::F64(f) => serializer.serialize_f64(f),
-            Content::Char(c) => serializer.serialize_char(c),
-            Content::String(ref s) => serializer.serialize_str(s),
-            Content::Bytes(ref b) => serializer.serialize_bytes(b),
-            Content::None => serializer.serialize_none(),
-            Content::Some(ref c) => serializer.serialize_some(&**c),
-            Content::Unit => serializer.serialize_unit(),
-            Content::UnitStruct(n) => serializer.serialize_unit_struct(n),
-            Content::UnitVariant(n, i, v) => serializer.serialize_unit_variant(n, i, v),
-            Content::NewtypeStruct(n, ref c) => serializer.serialize_newtype_struct(n, &**c),
-            Content::NewtypeVariant(n, i, v, ref c) => {
-                serializer.serialize_newtype_variant(n, i, v, &**c)
-            }
-            Content::Seq(ref elements) => elements.serialize(serializer),
-            Content::Tuple(ref elements) => {
-                let mut tuple = serializer.serialize_tuple(elements.len())?;
-                for e in elements {
-                    tuple.serialize_element(e)?;
-                }
-                tuple.end()
-            }
-            Content::TupleStruct(n, ref fields) => {
-                let mut ts = serializer.serialize_tuple_struct(n, fields.len())?;
-                for f in fields {
-                    ts.serialize_field(f)?;
-                }
-                ts.end()
-            }
-            Content::TupleVariant(n, i, v, ref fields) => {
-                let mut tv = serializer.serialize_tuple_variant(n, i, v, fields.len())?;
-                for f in fields {
-                    tv.serialize_field(f)?;
-                }
-                tv.end()
-            }
-            Content::Map(ref entries) => {
-                let mut map = serializer.serialize_map(Some(entries.len()))?;
-                for (k, v) in entries {
-                    map.serialize_entry(k, v)?;
-                }
-                map.end()
-            }
-            Content::Struct(n, ref fields) => {
-                let mut s = serializer.serialize_struct(n, fields.len())?;
-                for (k, v) in fields {
-                    s.serialize_field(k, v)?;
-                }
-                s.end()
-            }
-            Content::StructVariant(n, i, v, ref fields) => {
-                let mut sv = serializer.serialize_struct_variant(n, i, v, fields.len())?;
-                for (k, v) in fields {
-                    sv.serialize_field(k, v)?;
-                }
-                sv.end()
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct ContentSerializer<E> {
@@ -152,18 +152,18 @@ pub(crate) struct ContentSerializer<E> {
 }
 
 impl<E> ContentSerializer<E> {
-    pub(crate) fn new(is_human_readable: bool) -> Self {
-        ContentSerializer {
-            is_human_readable,
-            error: PhantomData,
-        }
-    }
+    pub(crate) fn new(is_human_readable: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E> Default for ContentSerializer<E> {
-    fn default() -> Self {
-        Self::new(true)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<E> Serializer for ContentSerializer<E>
@@ -181,111 +181,111 @@ where
     type SerializeStruct = StructSerialize<E>;
     type SerializeStructVariant = StructVariantSerialize<E>;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
 
-    fn serialize_bool(self, v: bool) -> Result<Content, E> {
-        Ok(Content::Bool(v))
-    }
+}
 
-    fn serialize_i8(self, v: i8) -> Result<Content, E> {
-        Ok(Content::I8(v))
-    }
+    fn serialize_bool(self, v: bool) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_i16(self, v: i16) -> Result<Content, E> {
-        Ok(Content::I16(v))
-    }
+}
 
-    fn serialize_i32(self, v: i32) -> Result<Content, E> {
-        Ok(Content::I32(v))
-    }
+    fn serialize_i8(self, v: i8) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_i64(self, v: i64) -> Result<Content, E> {
-        Ok(Content::I64(v))
-    }
+}
 
-    fn serialize_i128(self, v: i128) -> Result<Content, E> {
-        Ok(Content::I128(v))
-    }
+    fn serialize_i16(self, v: i16) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_u8(self, v: u8) -> Result<Content, E> {
-        Ok(Content::U8(v))
-    }
+}
 
-    fn serialize_u16(self, v: u16) -> Result<Content, E> {
-        Ok(Content::U16(v))
-    }
+    fn serialize_i32(self, v: i32) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_u32(self, v: u32) -> Result<Content, E> {
-        Ok(Content::U32(v))
-    }
+}
 
-    fn serialize_u64(self, v: u64) -> Result<Content, E> {
-        Ok(Content::U64(v))
-    }
+    fn serialize_i64(self, v: i64) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_u128(self, v: u128) -> Result<Content, E> {
-        Ok(Content::U128(v))
-    }
+}
 
-    fn serialize_f32(self, v: f32) -> Result<Content, E> {
-        Ok(Content::F32(v))
-    }
+    fn serialize_i128(self, v: i128) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_f64(self, v: f64) -> Result<Content, E> {
-        Ok(Content::F64(v))
-    }
+}
 
-    fn serialize_char(self, v: char) -> Result<Content, E> {
-        Ok(Content::Char(v))
-    }
+    fn serialize_u8(self, v: u8) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_str(self, value: &str) -> Result<Content, E> {
-        Ok(Content::String(value.to_owned()))
-    }
+}
 
-    fn serialize_bytes(self, value: &[u8]) -> Result<Content, E> {
-        Ok(Content::Bytes(value.to_owned()))
-    }
+    fn serialize_u16(self, v: u16) -> Result<Content, E> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Content, E> {
-        Ok(Content::None)
-    }
+}
+
+    fn serialize_u32(self, v: u32) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, v: u64) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, v: u128) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, v: f32) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, v: f64) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_char(self, v: char) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_str(self, value: &str) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, value: &[u8]) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Content, E> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<Content, E>
     where
         T: Serialize + ?Sized,
-    {
-        Ok(Content::Some(Box::new(value.serialize(self)?)))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Content, E> {
-        Ok(Content::Unit)
-    }
+}
 
-    fn serialize_unit_struct(self, name: &'static str) -> Result<Content, E> {
-        Ok(Content::UnitStruct(name))
-    }
+    fn serialize_unit(self) -> Result<Content, E> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, name: &'static str) -> Result<Content, E> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         name: &'static str,
         variant_index: u32,
         variant: &'static str,
-    ) -> Result<Content, E> {
-        Ok(Content::UnitVariant(name, variant_index, variant))
-    }
+    ) -> Result<Content, E> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(self, name: &'static str, value: &T) -> Result<Content, E>
     where
         T: Serialize + ?Sized,
-    {
-        Ok(Content::NewtypeStruct(
-            name,
-            Box::new(value.serialize(self)?),
-        ))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -296,43 +296,43 @@ where
     ) -> Result<Content, E>
     where
         T: Serialize + ?Sized,
-    {
-        Ok(Content::NewtypeVariant(
-            name,
-            variant_index,
-            variant,
-            Box::new(value.serialize(self)?),
-        ))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, E> {
-        Ok(SeqSerialize {
-            is_human_readable: self.is_human_readable,
-            elements: utils::vec_with_capacity_cautious(len),
-            error: PhantomData,
-        })
-    }
 
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, E> {
-        Ok(TupleSerialize {
-            is_human_readable: self.is_human_readable,
-            elements: utils::vec_with_capacity_cautious(Some(len)),
-            error: PhantomData,
-        })
-    }
+
+
+
+
+}
+
+    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, E> { unreachable!() 
+
+
+
+
+
+}
+
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, E> { unreachable!() 
+
+
+
+
+
+}
 
     fn serialize_tuple_struct(
         self,
         name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct, E> {
-        Ok(TupleStructSerialize {
-            is_human_readable: self.is_human_readable,
-            name,
-            fields: utils::vec_with_capacity_cautious(Some(len)),
-            error: PhantomData,
-        })
-    }
+    ) -> Result<Self::SerializeTupleStruct, E> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -340,34 +340,34 @@ where
         variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant, E> {
-        Ok(TupleVariantSerialize {
-            is_human_readable: self.is_human_readable,
-            name,
-            variant_index,
-            variant,
-            fields: utils::vec_with_capacity_cautious(Some(len)),
-            error: PhantomData,
-        })
-    }
+    ) -> Result<Self::SerializeTupleVariant, E> { unreachable!() 
 
-    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, E> {
-        Ok(MapSerialize {
-            is_human_readable: self.is_human_readable,
-            entries: utils::vec_with_capacity_cautious(len),
-            key: None,
-            error: PhantomData,
-        })
-    }
 
-    fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct, E> {
-        Ok(StructSerialize {
-            is_human_readable: self.is_human_readable,
-            name,
-            fields: utils::vec_with_capacity_cautious(Some(len)),
-            error: PhantomData,
-        })
-    }
+
+
+
+
+
+
+}
+
+    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, E> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct, E> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -375,16 +375,16 @@ where
         variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStructVariant, E> {
-        Ok(StructVariantSerialize {
-            is_human_readable: self.is_human_readable,
-            name,
-            variant_index,
-            variant,
-            fields: utils::vec_with_capacity_cautious(Some(len)),
-            error: PhantomData,
-        })
-    }
+    ) -> Result<Self::SerializeStructVariant, E> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct SeqSerialize<E> {
@@ -403,15 +403,15 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.elements.push(value);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::Seq(self.elements))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+}
 }
 
 pub(crate) struct TupleSerialize<E> {
@@ -430,15 +430,15 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.elements.push(value);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::Tuple(self.elements))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+}
 }
 
 pub(crate) struct TupleStructSerialize<E> {
@@ -458,15 +458,15 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.fields.push(value);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::TupleStruct(self.name, self.fields))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+}
 }
 
 pub(crate) struct TupleVariantSerialize<E> {
@@ -488,20 +488,20 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.fields.push(value);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::TupleVariant(
-            self.name,
-            self.variant_index,
-            self.variant,
-            self.fields,
-        ))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct MapSerialize<E> {
@@ -521,39 +521,39 @@ where
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let key = key.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.key = Some(key);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let key = self
-            .key
-            .take()
-            .expect("serialize_value called before serialize_key");
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.entries.push((key, value));
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::Map(self.entries))
-    }
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+}
 
     fn serialize_entry<K, V>(&mut self, key: &K, value: &V) -> Result<(), E>
     where
         K: Serialize + ?Sized,
         V: Serialize + ?Sized,
-    {
-        let key = key.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.entries.push((key, value));
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct StructSerialize<E> {
@@ -573,15 +573,15 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.fields.push((key, value));
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::Struct(self.name, self.fields))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+}
 }
 
 pub(crate) struct StructVariantSerialize<E> {
@@ -603,18 +603,18 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), E>
     where
         T: Serialize + ?Sized,
-    {
-        let value = value.serialize(ContentSerializer::<E>::new(self.is_human_readable))?;
-        self.fields.push((key, value));
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Content, E> {
-        Ok(Content::StructVariant(
-            self.name,
-            self.variant_index,
-            self.variant,
-            self.fields,
-        ))
-    }
+
+
+}
+
+    fn end(self) -> Result<Content, E> { unreachable!() 
+
+
+
+
+
+
+}
 }

@@ -258,20 +258,20 @@ impl<const CAP: usize> ArrayString<CAP> {
 }
 
 impl<const CAP: usize> Debug for ArrayString<CAP> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Debug::fmt(self.to_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const CAP: usize> PartialEq<str> for ArrayString<CAP> {
-    fn eq(&self, str: &str) -> bool {
-        self.to_str() == str
-    }
+    fn eq(&self, str: &str) -> bool { unreachable!() 
+
+}
 }
 impl<const CAP: usize> PartialEq<&str> for ArrayString<CAP> {
-    fn eq(&self, str: &&str) -> bool {
-        self == *str
-    }
+    fn eq(&self, str: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl<const CAP: usize> PanicFmt for ArrayString<CAP> {

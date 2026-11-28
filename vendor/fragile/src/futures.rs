@@ -8,29 +8,29 @@ impl<F: Future> Future for Fragile<F> {
     type Output = F::Output;
 
     #[track_caller]
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        unsafe { self.map_unchecked_mut(|s| s.get_mut()) }.poll(cx)
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl<F: Future> Future for Sticky<F> {
     type Output = F::Output;
 
     #[track_caller]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        stack_token!(tok);
-        unsafe { Pin::new_unchecked(Sticky::get_mut(&mut self, tok)) }.poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 impl<F: Future> Future for SemiSticky<F> {
     type Output = F::Output;
 
     #[track_caller]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        stack_token!(tok);
-        unsafe { Pin::new_unchecked(SemiSticky::get_mut(&mut self, tok)) }.poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "stream")]
@@ -42,55 +42,55 @@ mod stream {
         type Item = S::Item;
 
         #[track_caller]
-        fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-            unsafe { self.map_unchecked_mut(|s| s.get_mut()) }.poll_next(cx)
-        }
+        fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 
         #[inline]
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            match self.try_get() {
-                Ok(x) => x.size_hint(),
-                Err(_) => (0, None),
-            }
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
     }
 
     impl<S: Stream> Stream for Sticky<S> {
         type Item = S::Item;
 
         #[track_caller]
-        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-            stack_token!(tok);
-            unsafe { Pin::new_unchecked(Sticky::get_mut(&mut self, tok)) }.poll_next(cx)
-        }
+        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+}
 
         #[inline]
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            stack_token!(tok);
-            match Sticky::try_get(self, tok) {
-                Ok(x) => x.size_hint(),
-                Err(_) => (0, None),
-            }
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<S: Stream> Stream for SemiSticky<S> {
         type Item = S::Item;
 
         #[track_caller]
-        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-            stack_token!(tok);
-            unsafe { Pin::new_unchecked(SemiSticky::get_mut(&mut self, tok)) }.poll_next(cx)
-        }
+        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+}
 
         #[inline]
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            stack_token!(tok);
-            match SemiSticky::try_get(self, tok) {
-                Ok(x) => x.size_hint(),
-                Err(_) => (0, None),
-            }
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
     }
 
     #[test]

@@ -29,120 +29,120 @@ pub fn local_ip() -> Result<IpAddr, Error> {
 }
 
 /// Retrieves the local IPv6 address for this system
-pub fn local_ipv6() -> Result<IpAddr, Error> {
-    local_ip_impl(Inet6)
+pub fn local_ipv6() -> Result<IpAddr, Error> { unreachable!() 
+
 }
 
 /// Retrieves the local broadcast IPv4 address for this system
-pub fn local_broadcast_ip() -> Result<IpAddr, Error> {
-    local_broadcast_impl(Inet)
+pub fn local_broadcast_ip() -> Result<IpAddr, Error> { unreachable!() 
+
 }
 
-fn local_broadcast_impl(family: RtAddrFamily) -> Result<IpAddr, Error> {
-    let (netlink_socket, _) = NlRouter::connect(NlFamily::Route, None, Groups::empty())
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
+fn local_broadcast_impl(family: RtAddrFamily) -> Result<IpAddr, Error> { unreachable!() 
 
-    let pref_ip = local_ip()?;
 
-    let ifaddrmsg = IfaddrmsgBuilder::default()
-        .ifa_family(family)
-        .build()
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let recv = netlink_socket
-        .send(
-            Rtm::Getaddr,
-            NlmF::REQUEST | NlmF::ROOT,
-            NlPayload::Payload(ifaddrmsg),
-        )
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let mut broadcast_ip = None;
-    for response in recv {
-        let header: Nlmsghdr<Rtm, Ifaddrmsg> = response.map_err(|_| {
-            Error::StrategyError(String::from(
-                "An error occurred retrieving Netlink's socket response",
-            ))
-        })?;
 
-        if let NlPayload::Empty = header.nl_payload() {
-            continue;
-        }
 
-        if *header.nl_type() != Rtm::Newaddr {
-            return Err(Error::StrategyError(String::from(
-                "The Netlink header type is not the expected",
-            )));
-        }
 
-        let p = header.get_payload().ok_or_else(|| {
-            Error::StrategyError(String::from(
-                "An error occurred getting Netlink's header payload",
-            ))
-        })?;
 
-        if *p.ifa_scope() != RtScope::Universe {
-            continue;
-        }
 
-        if *p.ifa_family() != family {
-            Err(Error::StrategyError(format!(
-                "Invalid family in Netlink payload: {:?}",
-                p.ifa_family()
-            )))?
-        }
 
-        let mut is_match = false;
-        for rtattr in p.rtattrs().iter() {
-            if *rtattr.rta_type() == Ifa::Local {
-                if *p.ifa_family() == Inet {
-                    let addr = Ipv4Addr::from(u32::from_be(
-                        rtattr.get_payload_as::<u32>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    is_match = pref_ip == IpAddr::V4(addr);
-                } else {
-                    let addr = Ipv6Addr::from(u128::from_be(
-                        rtattr.get_payload_as::<u128>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    is_match = pref_ip == IpAddr::V6(addr);
-                }
-            }
-            if is_match && *rtattr.rta_type() == Ifa::Broadcast && *p.ifa_family() == Inet {
-                let addr = Ipv4Addr::from(u32::from_be(
-                    rtattr.get_payload_as::<u32>().map_err(|_| {
-                        Error::StrategyError(String::from(
-                            "An error occurred retrieving Netlink's route payload broadcast attribute",
-                        ))
-                    })?,
-                ));
-                return Ok(IpAddr::V4(addr));
-            }
-            if *rtattr.rta_type() == Ifa::Broadcast && *p.ifa_family() == Inet {
-                let addr = Ipv4Addr::from(u32::from_be(rtattr.get_payload_as::<u32>().map_err(
-                    |_| {
-                        Error::StrategyError(String::from(
-                            "An error occurred retrieving Netlink's route payload attribute",
-                        ))
-                    },
-                )?));
-                broadcast_ip = Some(IpAddr::V4(addr));
-            }
-        }
-    }
 
-    if let Some(broadcast_ip) = broadcast_ip {
-        return Ok(broadcast_ip);
-    }
 
-    Err(Error::LocalIpAddressNotFound)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn local_ip_impl(family: RtAddrFamily) -> Result<IpAddr, Error> {
@@ -369,186 +369,186 @@ fn local_ip_impl_addr(family: RtAddrFamily, netlink_socket: &NlRouter) -> Result
 ///     println!("This is your local IP address: {:?}", ipaddr);
 /// }
 /// ```
-pub fn list_afinet_netifas() -> Result<Vec<(String, IpAddr)>, Error> {
-    let (netlink_socket, _) = NlRouter::connect(NlFamily::Route, None, Groups::empty())
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
+pub fn list_afinet_netifas() -> Result<Vec<(String, IpAddr)>, Error> { unreachable!() 
 
-    // First get list of interfaces via RTM_GETLINK
 
-    let ifinfomsg = IfinfomsgBuilder::default()
-        .ifi_family(RtAddrFamily::Unspecified)
-        .build()
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let recv = netlink_socket
-        .send(
-            Rtm::Getlink,
-            NlmF::REQUEST | NlmF::DUMP,
-            NlPayload::Payload(ifinfomsg),
-        )
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let mut if_indexes = HashMap::new();
-    for response in recv {
-        let header: Nlmsghdr<Rtm, Ifinfomsg> = response.map_err(|_| {
-            Error::StrategyError(String::from(
-                "An error occurred retrieving Netlink's socket response",
-            ))
-        })?;
 
-        if let NlPayload::Empty = *header.nl_payload() {
-            continue;
-        }
 
-        if *header.nl_type() != Rtm::Newlink {
-            continue;
-        }
 
-        let p = header.get_payload().ok_or_else(|| {
-            Error::StrategyError(String::from(
-                "An error occurred getting Netlink's header payload",
-            ))
-        })?;
 
-        for rtattr in p.rtattrs().iter() {
-            if *rtattr.rta_type() == Ifla::Ifname {
-                let ifname = parse_ifname(rtattr.payload().as_ref())?;
-                if_indexes.insert(*p.ifi_index(), ifname);
-                break;
-            }
-        }
-    }
 
-    // Secondly get addresses of interfaces via RTM_GETADDR
 
-    let ifaddrmsg = IfaddrmsgBuilder::default()
-        .ifa_family(RtAddrFamily::Unspecified)
-        .ifa_prefixlen(0)
-        .ifa_scope(RtScope::Universe)
-        .ifa_index(0)
-        .build()
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let recv = netlink_socket
-        .send(
-            Rtm::Getaddr,
-            NlmF::REQUEST | NlmF::DUMP,
-            NlPayload::Payload(ifaddrmsg),
-        )
-        .map_err(|err| Error::StrategyError(err.to_string()))?;
 
-    let mut interfaces = Vec::new();
-    for response in recv {
-        let header: Nlmsghdr<Rtm, Ifaddrmsg> = response.map_err(|err| {
-            Error::StrategyError(format!(
-                "An error occurred retrieving Netlink's socket response: {err}"
-            ))
-        })?;
 
-        if let NlPayload::Empty = header.nl_payload() {
-            continue;
-        }
 
-        if *header.nl_type() != Rtm::Newaddr {
-            continue;
-        }
 
-        let p = header.get_payload().ok_or_else(|| {
-            Error::StrategyError(String::from(
-                "An error occurred getting Netlink's header payload",
-            ))
-        })?;
 
-        if *p.ifa_family() != Inet6 && *p.ifa_family() != Inet {
-            Err(Error::StrategyError(format!(
-                "Netlink payload has unsupported family: {:?}",
-                p.ifa_family()
-            )))?
-        }
 
-        let mut ipaddr = None;
-        let mut label = None;
 
-        for rtattr in p.rtattrs().iter() {
-            if *rtattr.rta_type() == Ifa::Label {
-                let ifname = parse_ifname(rtattr.payload().as_ref())?;
-                label = Some(ifname);
-            } else if *rtattr.rta_type() == Ifa::Address {
-                if ipaddr.is_some() {
-                    // do not override IFA_LOCAL
-                    continue;
-                }
-                if *p.ifa_family() == Inet6 {
-                    let rtaddr = Ipv6Addr::from(u128::from_be(
-                        rtattr.get_payload_as::<u128>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    ipaddr = Some(IpAddr::V6(rtaddr));
-                } else {
-                    let rtaddr = Ipv4Addr::from(u32::from_be(
-                        rtattr.get_payload_as::<u32>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    ipaddr = Some(IpAddr::V4(rtaddr));
-                }
-            } else if *rtattr.rta_type() == Ifa::Local {
-                if *p.ifa_family() == Inet6 {
-                    let rtlocal = Ipv6Addr::from(u128::from_be(
-                        rtattr.get_payload_as::<u128>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    ipaddr = Some(IpAddr::V6(rtlocal));
-                } else {
-                    let rtlocal = Ipv4Addr::from(u32::from_be(
-                        rtattr.get_payload_as::<u32>().map_err(|_| {
-                            Error::StrategyError(String::from(
-                                "An error occurred retrieving Netlink's route payload attribute",
-                            ))
-                        })?,
-                    ));
-                    ipaddr = Some(IpAddr::V4(rtlocal));
-                }
-            }
-        }
 
-        if let Some(ipaddr) = ipaddr {
-            if let Some(ifname) = label {
-                interfaces.push((ifname, ipaddr));
-            } else if let Some(ifname) = if_indexes.get(&(*p.ifa_index() as c_int)) {
-                interfaces.push((ifname.clone(), ipaddr));
-            }
-        }
-    }
 
-    Ok(interfaces)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse network interface name of slice type to string type.
 /// If the slice is suffixed with '\0', this suffix will be removed when parsing.
-fn parse_ifname(bytes: &[u8]) -> Result<String, Error> {
-    let ifname = if bytes.ends_with(&[0u8]) {
-        CStr::from_bytes_with_nul(bytes)
-            .map_err(|err| {
-                Error::StrategyError(format!(
-                    "An error occurred converting interface name to string: {err}",
-                ))
-            })?
-            .to_string_lossy()
-            .to_string()
-    } else {
-        String::from_utf8_lossy(bytes).to_string()
-    };
+fn parse_ifname(bytes: &[u8]) -> Result<String, Error> { unreachable!() 
 
-    Ok(ifname)
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

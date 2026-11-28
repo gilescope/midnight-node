@@ -148,13 +148,13 @@ impl CorsLayer {
     /// - The header names received in `Access-Control-Request-Headers` are sent
     ///   back as allowed headers.
     /// - No headers are currently exposed, but this may change in the future.
-    pub fn very_permissive() -> Self {
-        Self::new()
-            .allow_credentials(true)
-            .allow_headers(AllowHeaders::mirror_request())
-            .allow_methods(AllowMethods::mirror_request())
-            .allow_origin(AllowOrigin::mirror_request())
-    }
+    pub fn very_permissive() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the [`Access-Control-Allow-Credentials`][mdn] header.
     ///
@@ -168,10 +168,10 @@ impl CorsLayer {
     pub fn allow_credentials<T>(mut self, allow_credentials: T) -> Self
     where
         T: Into<AllowCredentials>,
-    {
-        self.allow_credentials = allow_credentials.into();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Headers`][mdn] header.
     ///
@@ -247,10 +247,10 @@ impl CorsLayer {
     pub fn max_age<T>(mut self, max_age: T) -> Self
     where
         T: Into<MaxAge>,
-    {
-        self.max_age = max_age.into();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Methods`][mdn] header.
     ///
@@ -379,10 +379,10 @@ impl CorsLayer {
     pub fn allow_private_network<T>(mut self, allow_private_network: T) -> Self
     where
         T: Into<AllowPrivateNetwork>,
-    {
-        self.allow_private_network = allow_private_network.into();
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Set the value(s) of the [`Vary`][mdn] header.
     ///
@@ -397,10 +397,10 @@ impl CorsLayer {
     pub fn vary<T>(mut self, headers: T) -> Self
     where
         T: Into<Vary>,
-    {
-        self.vary = headers.into();
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Represents a wildcard value (`*`) used with some CORS headers such as
@@ -412,33 +412,33 @@ pub struct Any;
 /// Represents a wildcard value (`*`) used with some CORS headers such as
 /// [`CorsLayer::allow_methods`].
 #[deprecated = "Use Any as a unit struct literal instead"]
-pub fn any() -> Any {
-    Any
+pub fn any() -> Any { unreachable!() 
+
 }
 
 fn separated_by_commas<I>(mut iter: I) -> Option<HeaderValue>
 where
     I: Iterator<Item = HeaderValue>,
-{
-    match iter.next() {
-        Some(fst) => {
-            let mut result = BytesMut::from(fst.as_bytes());
-            for val in iter {
-                result.reserve(val.len() + 1);
-                result.put_u8(b',');
-                result.extend_from_slice(val.as_bytes());
-            }
+{ unreachable!() 
 
-            Some(HeaderValue::from_maybe_shared(result.freeze()).unwrap())
-        }
-        None => None,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Default for CorsLayer {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Layer<S> for CorsLayer {
@@ -470,41 +470,41 @@ impl<S> Cors<S> {
     /// Create a new `Cors`.
     ///
     /// See [`CorsLayer::new`] for more details.
-    pub fn new(inner: S) -> Self {
-        Self {
-            inner,
-            layer: CorsLayer::new(),
-        }
-    }
+    pub fn new(inner: S) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// A permissive configuration.
     ///
     /// See [`CorsLayer::permissive`] for more details.
-    pub fn permissive(inner: S) -> Self {
-        Self {
-            inner,
-            layer: CorsLayer::permissive(),
-        }
-    }
+    pub fn permissive(inner: S) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// A very permissive configuration.
     ///
     /// See [`CorsLayer::very_permissive`] for more details.
-    pub fn very_permissive(inner: S) -> Self {
-        Self {
-            inner,
-            layer: CorsLayer::very_permissive(),
-        }
-    }
+    pub fn very_permissive(inner: S) -> Self { unreachable!() 
+
+
+
+
+}
 
     define_inner_service_accessors!();
 
     /// Returns a new [`Layer`] that wraps services with a [`Cors`] middleware.
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer() -> CorsLayer {
-        CorsLayer::new()
-    }
+    pub fn layer() -> CorsLayer { unreachable!() 
+
+}
 
     /// Set the [`Access-Control-Allow-Credentials`][mdn] header.
     ///
@@ -514,9 +514,9 @@ impl<S> Cors<S> {
     pub fn allow_credentials<T>(self, allow_credentials: T) -> Self
     where
         T: Into<AllowCredentials>,
-    {
-        self.map_layer(|layer| layer.allow_credentials(allow_credentials))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Headers`][mdn] header.
     ///
@@ -526,9 +526,9 @@ impl<S> Cors<S> {
     pub fn allow_headers<T>(self, headers: T) -> Self
     where
         T: Into<AllowHeaders>,
-    {
-        self.map_layer(|layer| layer.allow_headers(headers))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Max-Age`][mdn] header.
     ///
@@ -538,9 +538,9 @@ impl<S> Cors<S> {
     pub fn max_age<T>(self, max_age: T) -> Self
     where
         T: Into<MaxAge>,
-    {
-        self.map_layer(|layer| layer.max_age(max_age))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Methods`][mdn] header.
     ///
@@ -550,9 +550,9 @@ impl<S> Cors<S> {
     pub fn allow_methods<T>(self, methods: T) -> Self
     where
         T: Into<AllowMethods>,
-    {
-        self.map_layer(|layer| layer.allow_methods(methods))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Origin`][mdn] header.
     ///
@@ -562,9 +562,9 @@ impl<S> Cors<S> {
     pub fn allow_origin<T>(self, origin: T) -> Self
     where
         T: Into<AllowOrigin>,
-    {
-        self.map_layer(|layer| layer.allow_origin(origin))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Expose-Headers`][mdn] header.
     ///
@@ -574,9 +574,9 @@ impl<S> Cors<S> {
     pub fn expose_headers<T>(self, headers: T) -> Self
     where
         T: Into<ExposeHeaders>,
-    {
-        self.map_layer(|layer| layer.expose_headers(headers))
-    }
+    { unreachable!() 
+
+}
 
     /// Set the value of the [`Access-Control-Allow-Private-Network`][wicg] header.
     ///
@@ -586,17 +586,17 @@ impl<S> Cors<S> {
     pub fn allow_private_network<T>(self, allow_private_network: T) -> Self
     where
         T: Into<AllowPrivateNetwork>,
-    {
-        self.map_layer(|layer| layer.allow_private_network(allow_private_network))
-    }
+    { unreachable!() 
+
+}
 
     fn map_layer<F>(mut self, f: F) -> Self
     where
         F: FnOnce(CorsLayer) -> CorsLayer,
-    {
-        self.layer = f(self.layer);
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<S, ReqBody, ResBody> Service<Request<ReqBody>> for Cors<S>
@@ -608,10 +608,10 @@ where
     type Error = S::Error;
     type Future = ResponseFuture<S::Future>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        ensure_usable_cors_rules(&self.layer);
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+}
 
     fn call(&mut self, req: Request<ReqBody>) -> Self::Future {
         let (parts, body) = req.into_parts();

@@ -103,9 +103,9 @@ pub mod serde {
     /// ```
     pub fn from_value<'de, Ctx, T: serde::Deserialize<'de>>(
         value: crate::Value<Ctx>,
-    ) -> Result<T, DeserializerError> {
-        T::deserialize(value)
-    }
+    ) -> Result<T, DeserializerError> { unreachable!() 
+
+}
 
     /// Attempt to convert some type into a [`crate::Value`] via serde.
     ///
@@ -146,9 +146,9 @@ pub mod serde {
     ///     ("name", Value::string("James")),
     /// ]));
     /// ```
-    pub fn to_value<T: serde::Serialize>(ty: T) -> Result<crate::Value<()>, SerializerError> {
-        ty.serialize(ValueSerializer)
-    }
+    pub fn to_value<T: serde::Serialize>(ty: T) -> Result<crate::Value<()>, SerializerError> { unreachable!() 
+
+}
 }
 
 /// Encoding and decoding SCALE bytes into a [`crate::Value`].
@@ -228,9 +228,9 @@ pub mod scale {
     where
         R: TypeResolver,
         R::TypeId: Clone,
-    {
-        crate::scale_impls::decode_composite_as_fields(input, fields, types)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempt to encode some [`crate::Value<T>`] into SCALE bytes, by providing a pointer to the
     /// type ID that we'd like to encode it as, a type registry from which we'll look
@@ -240,9 +240,9 @@ pub mod scale {
         ty_id: R::TypeId,
         types: &R,
         buf: &mut Vec<u8>,
-    ) -> Result<(), EncodeError> {
-        value.encode_as_type_to(ty_id, types, buf)
-    }
+    ) -> Result<(), EncodeError> { unreachable!() 
+
+}
 
     /// A visitor and function to decode some bytes into a [`crate::Value`] while tracing the current
     /// decoding state so that a more detailed error can be returned in the event of a failure.
@@ -261,14 +261,14 @@ pub mod scale {
         ) -> Result<crate::Value<R::TypeId>, TraceDecodingError<crate::Value<R::TypeId>>>
         where
             R: scale_type_resolver::TypeResolver,
-        {
-            scale_decode::visitor::decode_with_visitor(
-                data,
-                ty_id,
-                types,
-                TraceDecodingVisitor::new(),
-            )
-        }
+        { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 
@@ -362,9 +362,9 @@ pub mod stringify {
     /// );
     /// ```
     #[cfg(feature = "from-string")]
-    pub fn from_str(s: &str) -> (Result<crate::Value<()>, ParseError>, &str) {
-        crate::string_impls::FromStrBuilder::new().parse(s)
-    }
+    pub fn from_str(s: &str) -> (Result<crate::Value<()>, ParseError>, &str) { unreachable!() 
+
+}
 
     /// This is similar to [`from_str`], except that it returns a [`FromStrBuilder`],
     /// which allows for some additional configuration in how strings are parsed.
@@ -432,9 +432,9 @@ pub mod stringify {
     /// # }
     /// ```
     #[cfg(feature = "from-string")]
-    pub fn from_str_custom() -> FromStrBuilder {
-        crate::string_impls::FromStrBuilder::new()
-    }
+    pub fn from_str_custom() -> FromStrBuilder { unreachable!() 
+
+}
 
     /// Identical to calling `to_string()` on the [`crate::Value`], but here just
     /// to make it a little more obvious that this is the inverse of [`from_str`].
@@ -443,9 +443,9 @@ pub mod stringify {
     ///
     /// Panics if a `Primitive::U256`/`Primitive::I256` are a part of the value,
     /// since we cannot properly format and parse those at the moment.
-    pub fn to_string<T>(value: &crate::Value<T>) -> String {
-        value.to_string()
-    }
+    pub fn to_string<T>(value: &crate::Value<T>) -> String { unreachable!() 
+
+}
 
     /// Format a [`crate::Value`] to a string, writing it to the provided writer.
     ///
@@ -468,9 +468,9 @@ pub mod stringify {
     pub fn to_writer<T, W: core::fmt::Write>(
         value: &crate::Value<T>,
         writer: W,
-    ) -> core::fmt::Result {
-        crate::string_impls::ToWriterBuilder::new().write(value, writer)
-    }
+    ) -> core::fmt::Result { unreachable!() 
+
+}
 
     /// Format a [`crate::Value`] to a string. Several options can be configured in the
     /// process, such as the indentation, custom formatters, printing of context, and
@@ -509,7 +509,7 @@ pub mod stringify {
     ///
     /// assert_eq!(s, r#"{foo:TRUE,bar:0x01020304}"#)
     /// ```
-    pub fn to_writer_custom<T, W: core::fmt::Write>() -> ToWriterBuilder<T, W> {
-        crate::string_impls::ToWriterBuilder::new()
-    }
+    pub fn to_writer_custom<T, W: core::fmt::Write>() -> ToWriterBuilder<T, W> { unreachable!() 
+
+}
 }

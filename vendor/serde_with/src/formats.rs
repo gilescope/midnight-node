@@ -104,9 +104,9 @@ pub struct SpaceSeparator;
 
 impl Separator for SpaceSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        " "
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }
 
 /// Predefined separator using a single comma
@@ -114,9 +114,9 @@ pub struct CommaSeparator;
 
 impl Separator for CommaSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        ","
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }
 
 /// Predefined separator using a single semicolon
@@ -124,9 +124,9 @@ pub struct SemicolonSeparator;
 
 impl Separator for SemicolonSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        ";"
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }
 
 /// Predefined separator using a single semicolon
@@ -134,9 +134,9 @@ pub struct ColonSeparator;
 
 impl Separator for ColonSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        ":"
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }
 
 /// Predefined separator using a single linefeed.
@@ -144,9 +144,9 @@ pub struct UnixLineSeparator;
 
 impl Separator for UnixLineSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        "\n"
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }
 
 /// Predefined separator using a DOS/Windows line ending.
@@ -154,7 +154,7 @@ pub struct DosLineSeparator;
 
 impl Separator for DosLineSeparator {
     #[inline]
-    fn separator() -> &'static str {
-        "\r\n"
-    }
+    fn separator() -> &'static str { unreachable!() 
+
+}
 }

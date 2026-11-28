@@ -95,12 +95,12 @@ where
     Resolver: TypeResolver<TypeId = Info::TypeId>,
     V: scale_decode::Visitor<TypeResolver = Resolver>,
     V::Error: core::fmt::Debug,
-{
-    let info = info
-        .constant_info(pallet_name, constant_name)
-        .map_err(|e| ConstantDecodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    decode_constant_with_info(&info, type_resolver, visitor)
+
+
+
+
 }
 
 /// Decode a constant given the [`ConstantInfo`] and a resolver to resolve the constant type.
@@ -137,21 +137,21 @@ pub fn decode_constant_with_info<'info, 'resolver, V>(
 where
     V: scale_decode::Visitor,
     V::Error: core::fmt::Debug,
-{
-    let type_id = info.type_id.clone();
-    let cursor = &mut &*info.bytes;
+{ unreachable!() 
 
-    let value = decode_with_error_tracing(cursor, type_id.clone(), type_resolver, visitor)
-        .map_err(|e| ConstantDecodeError::CannotDecodeValue {
-            ty: type_id,
-            reason: e,
-        })?;
 
-    if !cursor.is_empty() {
-        Err(ConstantDecodeError::LeftoverBytes {
-            bytes: cursor.to_vec(),
-        })
-    } else {
-        Ok(value)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

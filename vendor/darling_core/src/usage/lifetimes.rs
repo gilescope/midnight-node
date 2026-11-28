@@ -25,12 +25,12 @@ pub trait UsesLifetimes {
     ) -> LifetimeRefSet<'a>;
 
     /// Find all used lifetimes, then clone them and return that set.
-    fn uses_lifetimes_cloned(&self, options: &Options, lifetimes: &LifetimeSet) -> LifetimeSet {
-        self.uses_lifetimes(options, lifetimes)
-            .into_iter()
-            .cloned()
-            .collect()
-    }
+    fn uses_lifetimes_cloned(&self, options: &Options, lifetimes: &LifetimeSet) -> LifetimeSet { unreachable!() 
+
+
+
+
+}
 }
 
 /// Searcher for finding lifetimes in an iterator.
@@ -58,20 +58,20 @@ where
         self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.into_iter()
-            .fold(Default::default(), |mut state, value| {
-                state.extend(value.uses_lifetimes(options, lifetimes));
-                state
-            })
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
 
-    fn collect_lifetimes_cloned(self, options: &Options, lifetimes: &LifetimeSet) -> LifetimeSet {
-        self.collect_lifetimes(options, lifetimes)
-            .into_iter()
-            .cloned()
-            .collect()
-    }
+
+
+
+
+}
+
+    fn collect_lifetimes_cloned(self, options: &Options, lifetimes: &LifetimeSet) -> LifetimeSet { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: UsesLifetimes> UsesLifetimes for Vec<T> {
@@ -79,9 +79,9 @@ impl<T: UsesLifetimes> UsesLifetimes for Vec<T> {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.collect_lifetimes(options, lifetimes)
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl<T: UsesLifetimes, U> UsesLifetimes for Punctuated<T, U> {
@@ -89,9 +89,9 @@ impl<T: UsesLifetimes, U> UsesLifetimes for Punctuated<T, U> {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.collect_lifetimes(options, lifetimes)
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl<T: UsesLifetimes> UsesLifetimes for Option<T> {
@@ -99,17 +99,17 @@ impl<T: UsesLifetimes> UsesLifetimes for Option<T> {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.as_ref()
-            .map(|v| v.uses_lifetimes(options, lifetimes))
-            .unwrap_or_default()
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+}
 }
 
 impl UsesLifetimes for Lifetime {
-    fn uses_lifetimes<'a>(&self, _: &Options, lifetimes: &'a LifetimeSet) -> LifetimeRefSet<'a> {
-        lifetimes.iter().filter(|lt| *lt == self).collect()
-    }
+    fn uses_lifetimes<'a>(&self, _: &Options, lifetimes: &'a LifetimeSet) -> LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 uses_lifetimes!(syn::AngleBracketedGenericArguments, args);
@@ -149,13 +149,13 @@ impl UsesLifetimes for syn::Data {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::Data::Struct(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::Data::Enum(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::Data::Union(ref v) => v.uses_lifetimes(options, lifetimes),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for Type {
@@ -163,25 +163,25 @@ impl UsesLifetimes for Type {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            Type::Slice(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Array(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Ptr(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Reference(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::BareFn(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Tuple(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Path(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Paren(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Group(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::TraitObject(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::ImplTrait(ref v) => v.uses_lifetimes(options, lifetimes),
-            Type::Macro(_) | Type::Verbatim(_) | Type::Infer(_) | Type::Never(_) => {
-                Default::default()
-            }
-            _ => panic!("Unknown syn::Type: {:?}", self),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::Fields {
@@ -189,9 +189,9 @@ impl UsesLifetimes for syn::Fields {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.collect_lifetimes(options, lifetimes)
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl UsesLifetimes for syn::TypePath {
@@ -199,15 +199,15 @@ impl UsesLifetimes for syn::TypePath {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        let mut hits = self.path.uses_lifetimes(options, lifetimes);
+    ) -> LifetimeRefSet<'a> { unreachable!() 
 
-        if options.include_type_path_qself() {
-            hits.extend(self.qself.uses_lifetimes(options, lifetimes));
-        }
 
-        hits
-    }
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::ReturnType {
@@ -215,13 +215,13 @@ impl UsesLifetimes for syn::ReturnType {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        if let syn::ReturnType::Type(_, ref ty) = *self {
-            ty.uses_lifetimes(options, lifetimes)
-        } else {
-            Default::default()
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::PathArguments {
@@ -229,13 +229,13 @@ impl UsesLifetimes for syn::PathArguments {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::PathArguments::None => Default::default(),
-            syn::PathArguments::AngleBracketed(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::PathArguments::Parenthesized(ref v) => v.uses_lifetimes(options, lifetimes),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::WherePredicate {
@@ -243,15 +243,15 @@ impl UsesLifetimes for syn::WherePredicate {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::WherePredicate::Type(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::WherePredicate::Lifetime(ref v) => v.uses_lifetimes(options, lifetimes),
-            // non-exhaustive enum
-            // TODO: replace panic with failible function
-            _ => panic!("Unknown syn::WherePredicate: {:?}", self),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::GenericArgument {
@@ -259,20 +259,20 @@ impl UsesLifetimes for syn::GenericArgument {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::GenericArgument::Type(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericArgument::AssocType(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericArgument::Lifetime(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericArgument::Constraint(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericArgument::AssocConst(_) | syn::GenericArgument::Const(_) => {
-                Default::default()
-            }
-            // non-exhaustive enum
-            // TODO: replace panic with failible function
-            _ => panic!("Unknown syn::GenericArgument: {:?}", self),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::GenericParam {
@@ -280,13 +280,13 @@ impl UsesLifetimes for syn::GenericParam {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::GenericParam::Lifetime(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericParam::Type(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::GenericParam::Const(ref v) => v.uses_lifetimes(options, lifetimes),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl UsesLifetimes for syn::TypeParamBound {
@@ -294,15 +294,15 @@ impl UsesLifetimes for syn::TypeParamBound {
         &self,
         options: &Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            syn::TypeParamBound::Trait(ref v) => v.uses_lifetimes(options, lifetimes),
-            syn::TypeParamBound::Lifetime(ref v) => v.uses_lifetimes(options, lifetimes),
-            // non-exhaustive enum
-            // TODO: replace panic with failible function
-            _ => panic!("Unknown syn::TypeParamBound: {:?}", self),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

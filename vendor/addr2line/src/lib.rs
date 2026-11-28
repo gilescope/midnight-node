@@ -115,29 +115,29 @@ impl<R: gimli::Reader> Context<R> {
         debug_str: gimli::DebugStr<R>,
         debug_str_offsets: gimli::DebugStrOffsets<R>,
         default_section: R,
-    ) -> Result<Self, Error> {
-        Self::from_dwarf(gimli::Dwarf {
-            debug_abbrev,
-            debug_addr,
-            debug_aranges,
-            debug_info,
-            debug_line,
-            debug_line_str,
-            debug_macinfo: default_section.clone().into(),
-            debug_macro: default_section.clone().into(),
-            debug_str,
-            debug_str_offsets,
-            debug_types: default_section.clone().into(),
-            locations: gimli::LocationLists::new(
-                default_section.clone().into(),
-                default_section.into(),
-            ),
-            ranges: gimli::RangeLists::new(debug_ranges, debug_rnglists),
-            file_type: gimli::DwarfFileType::Main,
-            sup: None,
-            abbreviations_cache: gimli::AbbreviationsCache::new(),
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a new `Context` from an existing [`gimli::Dwarf`] object.
     #[inline]
@@ -200,14 +200,14 @@ impl<R: gimli::Reader> Context<R> {
     }
 
     /// Find the source file and line corresponding to the given virtual memory address.
-    pub fn find_location(&self, probe: u64) -> Result<Option<Location<'_>>, Error> {
-        for unit in self.units.find(probe) {
-            if let Some(location) = unit.find_location(probe, &self.sections)? {
-                return Ok(Some(location));
-            }
-        }
-        Ok(None)
-    }
+    pub fn find_location(&self, probe: u64) -> Result<Option<Location<'_>>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return source file and lines for a range of addresses. For each location it also
     /// returns the address and size of the range of the underlying instructions.
@@ -215,10 +215,10 @@ impl<R: gimli::Reader> Context<R> {
         &self,
         probe_low: u64,
         probe_high: u64,
-    ) -> Result<LocationRangeIter<'_, R>, Error> {
-        self.units
-            .find_location_range(probe_low, probe_high, &self.sections)
-    }
+    ) -> Result<LocationRangeIter<'_, R>, Error> { unreachable!() 
+
+
+}
 
     /// Return an iterator for the function frames corresponding to the given virtual
     /// memory address.
@@ -314,30 +314,30 @@ impl<R: gimli::Reader> Context<R> {
 
     /// Initialize all line data structures. This is used for benchmarks.
     #[doc(hidden)]
-    pub fn parse_lines(&self) -> Result<(), Error> {
-        for unit in self.units.iter() {
-            unit.parse_lines(&self.sections)?;
-        }
-        Ok(())
-    }
+    pub fn parse_lines(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Initialize all function data structures. This is used for benchmarks.
     #[doc(hidden)]
-    pub fn parse_functions(&self) -> Result<(), Error> {
-        for unit in self.units.iter() {
-            unit.parse_functions(self).skip_all_loads()?;
-        }
-        Ok(())
-    }
+    pub fn parse_functions(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Initialize all inlined function data structures. This is used for benchmarks.
     #[doc(hidden)]
-    pub fn parse_inlined_functions(&self) -> Result<(), Error> {
-        for unit in self.units.iter() {
-            unit.parse_inlined_functions(self).skip_all_loads()?;
-        }
-        Ok(())
-    }
+    pub fn parse_inlined_functions(&self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R: gimli::Reader> Context<R> {

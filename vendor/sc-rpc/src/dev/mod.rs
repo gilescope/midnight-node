@@ -48,9 +48,9 @@ pub struct Dev<Block: BlockT, Client> {
 
 impl<Block: BlockT, Client> Dev<Block, Client> {
 	/// Create a new Dev API.
-	pub fn new(client: Arc<Client>) -> Self {
-		Self { client, _phantom: PhantomData::default() }
-	}
+	pub fn new(client: Arc<Client>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Block, Client> DevApiServer<Block::Hash> for Dev<Block, Client>
@@ -68,49 +68,49 @@ where
 		&self,
 		ext: &Extensions,
 		hash: Block::Hash,
-	) -> Result<Option<BlockStats>, Error> {
-		check_if_safe(ext)?;
+	) -> Result<Option<BlockStats>, Error> { unreachable!() 
 
-		let block = {
-			let block = self.client.block(hash).map_err(|e| Error::BlockQueryError(Box::new(e)))?;
-			if let Some(block) = block {
-				let (mut header, body) = block.block.deconstruct();
-				// Remove the `Seal` to ensure we have the number of digests as expected by the
-				// runtime.
-				header.digest_mut().logs.retain(|item| !matches!(item, DigestItem::Seal(_, _)));
-				Block::new(header, body)
-			} else {
-				return Ok(None);
-			}
-		};
-		let parent_header = {
-			let parent_hash = *block.header().parent_hash();
-			let parent_header = self
-				.client
-				.header(parent_hash)
-				.map_err(|e| Error::BlockQueryError(Box::new(e)))?;
-			if let Some(header) = parent_header {
-				header
-			} else {
-				return Ok(None);
-			}
-		};
-		let block_len = block.encoded_size() as u64;
-		let num_extrinsics = block.extrinsics().len() as u64;
-		let pre_root = *parent_header.state_root();
-		let mut runtime_api = self.client.runtime_api();
-		runtime_api.record_proof();
-		runtime_api
-			.execute_block(parent_header.hash(), block.into())
-			.map_err(|_| Error::BlockExecutionFailed)?;
-		let witness = runtime_api
-			.extract_proof()
-			.expect("We enabled proof recording. A proof must be available; qed");
-		let witness_len = witness.encoded_size() as u64;
-		let witness_compact_len = witness
-			.into_compact_proof::<HasherOf<Block>>(pre_root)
-			.map_err(|_| Error::WitnessCompactionFailed)?
-			.encoded_size() as u64;
-		Ok(Some(BlockStats { witness_len, witness_compact_len, block_len, num_extrinsics }))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

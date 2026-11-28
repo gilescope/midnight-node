@@ -180,46 +180,46 @@ impl Format {
 }
 
 impl Clone for Format {
-    fn clone(&self) -> Self {
-        Format {
-            fill: self.fill(),
-            align: self.cloned_align(),
-            width: *self.width(),
-            precision: *self.precision(),
-            flags: self.flags,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
-pub fn format_sign(sign: Sign, buffer: &mut dyn fmt::Write, format: &Format) -> fmt::Result {
-    if format.sign_plus() || (!format.sign_minus() && sign.is_negative()) {
-        if format.sign_aware_zero_pad() {
-            let format = format.clone().set_sign_aware_zero_pad(false);
-            format_value(
-                buffer,
-                &format,
-                None,
-                |_| 1,
-                |b, _| {
-                    b.write_char(sign.into())?;
-                    Ok(1)
-                },
-            )
-        } else {
-            format_value(
-                buffer,
-                format,
-                None,
-                |_| 1,
-                |b, _| {
-                    b.write_char(sign.into())?;
-                    Ok(1)
-                },
-            )
-        }
-    } else {
-        Ok(())
-    }
+pub fn format_sign(sign: Sign, buffer: &mut dyn fmt::Write, format: &Format) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub fn format_fraction<T>(

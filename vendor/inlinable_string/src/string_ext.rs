@@ -99,9 +99,9 @@ pub trait StringExt<'a>:
     fn from_utf8_lossy(v: &'a [u8]) -> Cow<'a, str>
     where
         Self: Sized,
-    {
-        String::from_utf8_lossy(v)
-    }
+    { unreachable!() 
+
+}
 
     /// Decode a UTF-16 encoded vector `v` into a `InlinableString`, returning `None`
     /// if `v` contains any invalid data.
@@ -449,9 +449,9 @@ pub trait StringExt<'a>:
     /// assert!(!v.is_empty());
     /// ```
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Truncates the string, returning it to 0 length.
     ///
@@ -465,121 +465,121 @@ pub trait StringExt<'a>:
     /// assert!(s.is_empty());
     /// ```
     #[inline]
-    fn clear(&mut self) {
-        self.truncate(0);
-    }
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<'a> StringExt<'a> for String {
     #[inline]
-    fn new() -> Self {
-        String::new()
-    }
+    fn new() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn with_capacity(capacity: usize) -> Self {
-        String::with_capacity(capacity)
-    }
+    fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_utf8(vec: Vec<u8>) -> Result<Self, FromUtf8Error> {
-        String::from_utf8(vec)
-    }
+    fn from_utf8(vec: Vec<u8>) -> Result<Self, FromUtf8Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_utf16(v: &[u16]) -> Result<Self, FromUtf16Error> {
-        String::from_utf16(v)
-    }
+    fn from_utf16(v: &[u16]) -> Result<Self, FromUtf16Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_utf16_lossy(v: &[u16]) -> Self {
-        String::from_utf16_lossy(v)
-    }
+    fn from_utf16_lossy(v: &[u16]) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn from_raw_parts(buf: *mut u8, length: usize, capacity: usize) -> Self {
-        String::from_raw_parts(buf, length, capacity)
-    }
+    unsafe fn from_raw_parts(buf: *mut u8, length: usize, capacity: usize) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn from_utf8_unchecked(bytes: Vec<u8>) -> Self {
-        String::from_utf8_unchecked(bytes)
-    }
+    unsafe fn from_utf8_unchecked(bytes: Vec<u8>) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn into_bytes(self) -> Vec<u8> {
-        String::into_bytes(self)
-    }
+    fn into_bytes(self) -> Vec<u8> { unreachable!() 
+
+}
 
     #[inline]
-    fn push_str(&mut self, string: &str) {
-        String::push_str(self, string)
-    }
+    fn push_str(&mut self, string: &str) { unreachable!() 
+
+}
 
     #[inline]
-    fn capacity(&self) -> usize {
-        String::capacity(self)
-    }
+    fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn reserve(&mut self, additional: usize) {
-        String::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn reserve_exact(&mut self, additional: usize) {
-        String::reserve_exact(self, additional)
-    }
+    fn reserve_exact(&mut self, additional: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn shrink_to_fit(&mut self) {
-        String::shrink_to_fit(self)
-    }
+    fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    fn push(&mut self, ch: char) {
-        String::push(self, ch)
-    }
+    fn push(&mut self, ch: char) { unreachable!() 
+
+}
 
     #[inline]
-    fn as_bytes(&self) -> &[u8] {
-        String::as_bytes(self)
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     #[inline]
-    fn truncate(&mut self, new_len: usize) {
-        String::truncate(self, new_len)
-    }
+    fn truncate(&mut self, new_len: usize) { unreachable!() 
+
+}
 
     #[inline]
-    fn pop(&mut self) -> Option<char> {
-        String::pop(self)
-    }
+    fn pop(&mut self) -> Option<char> { unreachable!() 
+
+}
 
     #[inline]
-    fn remove(&mut self, idx: usize) -> char {
-        String::remove(self, idx)
-    }
+    fn remove(&mut self, idx: usize) -> char { unreachable!() 
+
+}
 
     #[inline]
-    fn insert(&mut self, idx: usize, ch: char) {
-        String::insert(self, idx, ch)
-    }
+    fn insert(&mut self, idx: usize, ch: char) { unreachable!() 
+
+}
 
     #[inline]
-    fn insert_str(&mut self, idx: usize, string: &str) {
-        String::insert_str(self, idx, string)
-    }
+    fn insert_str(&mut self, idx: usize, string: &str) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn as_mut_slice(&mut self) -> &mut [u8] {
-        &mut *(self.as_mut_str() as *mut str as *mut [u8])
-    }
+    unsafe fn as_mut_slice(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 
     #[inline]
-    fn len(&self) -> usize {
-        String::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -23,28 +23,28 @@ impl SmartDisplay for Infallible {
     type Metadata = Self;
 
     #[inline]
-    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> {
-        match *self {}
-    }
+    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result {
-        match *self {}
-    }
+    fn fmt(&self, _: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl SmartDisplay for bool {
     type Metadata = ();
 
     #[inline]
-    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> {
-        Metadata::new(if *self { 4 } else { 5 }, self, ())
-    }
+    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl SmartDisplay for str {
@@ -63,9 +63,9 @@ impl SmartDisplay for str {
     }
 
     #[inline]
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -73,14 +73,14 @@ impl SmartDisplay for String {
     type Metadata = ();
 
     #[inline]
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -91,16 +91,16 @@ where
 {
     type Metadata = B::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        match *self {
-            Cow::Borrowed(ref b) => b.metadata(f).reuse(),
-            Cow::Owned(ref o) => o.metadata(f).reuse(),
-        }
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+
+
+
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for Pin<&T>
@@ -109,13 +109,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        self.get_ref().metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(self.get_ref(), f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for &T
@@ -128,9 +128,9 @@ where
         (**self).metadata(f).reuse()
     }
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(*self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for &mut T
@@ -139,13 +139,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(*self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for Ref<'_, T>
@@ -154,13 +154,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&**self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for RefMut<'_, T>
@@ -169,13 +169,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&**self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SmartDisplay for Wrapping<T>
@@ -184,13 +184,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        self.0.metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&self.0, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -200,13 +200,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&**self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -216,13 +216,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&**self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -232,13 +232,13 @@ where
 {
     type Metadata = T::Metadata;
 
-    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> {
-        (**self).metadata(f).reuse()
-    }
+    fn metadata(&self, f: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(&**self, f)
-    }
+}
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Implement [`SmartDisplay`] for unsigned integers.
@@ -297,7 +297,7 @@ impl SmartDisplay for char {
         Metadata::new(c.len(), self, ())
     }
 
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

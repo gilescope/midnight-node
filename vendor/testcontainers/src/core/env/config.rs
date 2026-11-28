@@ -65,16 +65,16 @@ struct TestcontainersProperties {
 
 #[cfg(feature = "properties-config")]
 impl TestcontainersProperties {
-    async fn load() -> Option<Result<Self, ConfigurationError>> {
-        let home_dir = home_dir()?;
-        let properties_path = home_dir.join(TESTCONTAINERS_PROPERTIES);
+    async fn load() -> Option<Result<Self, ConfigurationError>> { unreachable!() 
 
-        let content = tokio::fs::read(properties_path).await.ok()?;
-        let properties =
-            serde_java_properties::from_slice(&content).map_err(ConfigurationError::from);
 
-        Some(properties)
-    }
+
+
+
+
+
+
+}
 }
 
 impl Config {

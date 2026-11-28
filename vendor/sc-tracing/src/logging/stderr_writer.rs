@@ -151,9 +151,9 @@ impl Default for MakeStderrWriter {
 impl tracing_subscriber::fmt::MakeWriter<'_> for MakeStderrWriter {
 	type Writer = StderrWriter;
 
-	fn make_writer(&self) -> Self::Writer {
-		StderrWriter::new(false)
-	}
+	fn make_writer(&self) -> Self::Writer { unreachable!() 
+
+}
 
 	// The `tracing-subscriber` crate calls this for every line logged.
 	fn make_writer_for(&self, meta: &Metadata<'_>) -> Self::Writer {
@@ -211,9 +211,9 @@ impl Write for StderrWriter {
 		self.write(input).map(|_| ())
 	}
 
-	fn flush(&mut self) -> Result<(), std::io::Error> {
-		Ok(())
-	}
+	fn flush(&mut self) -> Result<(), std::io::Error> { unreachable!() 
+
+}
 }
 
 impl Drop for StderrWriter {

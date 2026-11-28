@@ -35,12 +35,12 @@ pub enum Endpoint {
 impl std::ops::Not for Endpoint {
     type Output = Endpoint;
 
-    fn not(self) -> Self::Output {
-        match self {
-            Endpoint::Dialer => Endpoint::Listener,
-            Endpoint::Listener => Endpoint::Dialer,
-        }
-    }
+    fn not(self) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl Endpoint {
@@ -50,9 +50,9 @@ impl Endpoint {
     }
 
     /// Is this endpoint a listener?
-    pub fn is_listener(self) -> bool {
-        matches!(self, Endpoint::Listener)
-    }
+    pub fn is_listener(self) -> bool { unreachable!() 
+
+}
 }
 
 /// The endpoint roles associated with an established peer-to-peer connection.
@@ -101,55 +101,55 @@ pub enum ConnectedPoint {
 }
 
 impl From<&'_ ConnectedPoint> for Endpoint {
-    fn from(endpoint: &'_ ConnectedPoint) -> Endpoint {
-        endpoint.to_endpoint()
-    }
+    fn from(endpoint: &'_ ConnectedPoint) -> Endpoint { unreachable!() 
+
+}
 }
 
 impl From<ConnectedPoint> for Endpoint {
-    fn from(endpoint: ConnectedPoint) -> Endpoint {
-        endpoint.to_endpoint()
-    }
+    fn from(endpoint: ConnectedPoint) -> Endpoint { unreachable!() 
+
+}
 }
 
 impl ConnectedPoint {
     /// Turns the `ConnectedPoint` into the corresponding `Endpoint`.
-    pub fn to_endpoint(&self) -> Endpoint {
-        match self {
-            ConnectedPoint::Dialer { .. } => Endpoint::Dialer,
-            ConnectedPoint::Listener { .. } => Endpoint::Listener,
-        }
-    }
+    pub fn to_endpoint(&self) -> Endpoint { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if we are `Dialer`.
-    pub fn is_dialer(&self) -> bool {
-        match self {
-            ConnectedPoint::Dialer { .. } => true,
-            ConnectedPoint::Listener { .. } => false,
-        }
-    }
+    pub fn is_dialer(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if we are `Listener`.
-    pub fn is_listener(&self) -> bool {
-        match self {
-            ConnectedPoint::Dialer { .. } => false,
-            ConnectedPoint::Listener { .. } => true,
-        }
-    }
+    pub fn is_listener(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the connection is relayed.
-    pub fn is_relayed(&self) -> bool {
-        match self {
-            ConnectedPoint::Dialer {
-                address,
-                role_override: _,
-                port_use: _,
-            } => address,
-            ConnectedPoint::Listener { local_addr, .. } => local_addr,
-        }
-        .iter()
-        .any(|p| p == Protocol::P2pCircuit)
-    }
+    pub fn is_relayed(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the address of the remote stored in this struct.
     ///

@@ -11,9 +11,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(req)
-    }
+    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 impl<S> FromRequestParts<S> for Method
@@ -22,9 +22,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(parts.method.clone())
-    }
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 impl<S> FromRequestParts<S> for Uri
@@ -33,9 +33,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(parts.uri.clone())
-    }
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 impl<S> FromRequestParts<S> for Version
@@ -44,9 +44,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(parts.version)
-    }
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 /// Clone the headers from the request.
@@ -60,9 +60,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(parts.headers.clone())
-    }
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 #[diagnostic::do_not_recommend] // pretty niche impl
@@ -81,20 +81,20 @@ where
     }
 }
 
-async fn body_to_bytes_mut(body: &mut Body, bytes: &mut BytesMut) -> Result<(), BytesRejection> {
-    while let Some(frame) = body
-        .frame()
-        .await
-        .transpose()
-        .map_err(FailedToBufferBody::from_err)?
-    {
-        let Ok(data) = frame.into_data() else {
-            return Ok(());
-        };
-        bytes.put(data);
-    }
+async fn body_to_bytes_mut(body: &mut Body, bytes: &mut BytesMut) -> Result<(), BytesRejection> { unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<S> FromRequest<S> for Bytes
@@ -103,16 +103,16 @@ where
 {
     type Rejection = BytesRejection;
 
-    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> {
-        let bytes = req
-            .into_limited_body()
-            .collect()
-            .await
-            .map_err(FailedToBufferBody::from_err)?
-            .to_bytes();
+    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
 
-        Ok(bytes)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<S> FromRequest<S> for String
@@ -121,20 +121,20 @@ where
 {
     type Rejection = StringRejection;
 
-    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
-        let bytes = Bytes::from_request(req, state)
-            .await
-            .map_err(|err| match err {
-                BytesRejection::FailedToBufferBody(inner) => {
-                    StringRejection::FailedToBufferBody(inner)
-                }
-            })?;
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
 
-        #[allow(clippy::use_self)]
-        let string = String::from_utf8(bytes.into()).map_err(InvalidUtf8::from_err)?;
 
-        Ok(string)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[diagnostic::do_not_recommend] // pretty niche impl
@@ -167,9 +167,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(req.into_body())
-    }
+    async fn from_request(req: Request, _: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

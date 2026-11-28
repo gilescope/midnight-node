@@ -118,9 +118,9 @@ where
     K: Borrow<D>,
     D: NotKeyRef + ?Sized,
 {
-    fn borrow(&self) -> &D {
-        unsafe { &*self.k }.borrow()
-    }
+    fn borrow(&self) -> &D { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "nightly"))]
@@ -132,23 +132,23 @@ impl<K> Borrow<K> for KeyRef<K> {
 
 #[cfg(not(feature = "nightly"))]
 impl Borrow<str> for KeyRef<alloc::string::String> {
-    fn borrow(&self) -> &str {
-        unsafe { &*self.k }
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "nightly"))]
 impl<T: ?Sized> Borrow<T> for KeyRef<Box<T>> {
-    fn borrow(&self) -> &T {
-        unsafe { &*self.k }
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(not(feature = "nightly"))]
 impl<T> Borrow<[T]> for KeyRef<alloc::vec::Vec<T>> {
-    fn borrow(&self) -> &[T] {
-        unsafe { &*self.k }
-    }
+    fn borrow(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 // Struct used to hold a key value pair. Also contains references to previous and next entries
@@ -216,9 +216,9 @@ impl<K: Hash + Eq, V> LruCache<K, V> {
     /// use lru::LruCache;
     /// let mut cache: LruCache<isize, &str> = LruCache::unbounded();
     /// ```
-    pub fn unbounded() -> LruCache<K, V> {
-        LruCache::construct(usize::MAX, HashMap::default())
-    }
+    pub fn unbounded() -> LruCache<K, V> { unreachable!() 
+
+}
 }
 
 impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
@@ -233,9 +233,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// let s = DefaultHasher::default();
     /// let mut cache: LruCache<isize, &str> = LruCache::with_hasher(10, s);
     /// ```
-    pub fn with_hasher(cap: usize, hash_builder: S) -> LruCache<K, V, S> {
-        LruCache::construct(cap, HashMap::with_capacity_and_hasher(cap, hash_builder))
-    }
+    pub fn with_hasher(cap: usize, hash_builder: S) -> LruCache<K, V, S> { unreachable!() 
+
+}
 
     /// Creates a new LRU Cache that never automatically evicts items and
     /// uses the provided hash builder to hash keys.
@@ -248,9 +248,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// let s = DefaultHasher::default();
     /// let mut cache: LruCache<isize, &str> = LruCache::unbounded_with_hasher(s);
     /// ```
-    pub fn unbounded_with_hasher(hash_builder: S) -> LruCache<K, V, S> {
-        LruCache::construct(usize::MAX, HashMap::with_hasher(hash_builder))
-    }
+    pub fn unbounded_with_hasher(hash_builder: S) -> LruCache<K, V, S> { unreachable!() 
+
+}
 
     /// Creates a new LRU Cache with the given capacity.
     fn construct(cap: usize, map: HashMap<KeyRef<K>, Box<LruEntry<K, V>>, S>) -> LruCache<K, V, S> {
@@ -314,9 +314,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// assert_eq!(cache.get(&2), Some(&"beta"));
     /// assert_eq!(cache.get(&3), Some(&"alpha"));
     /// ```
-    pub fn push(&mut self, k: K, v: V) -> Option<(K, V)> {
-        self.capturing_put(k, v, true)
-    }
+    pub fn push(&mut self, k: K, v: V) -> Option<(K, V)> { unreachable!() 
+
+}
 
     // Used internally by `put` and `push` to add a new entry to the lru.
     // Takes ownership of and returns entries replaced due to the cache's capacity
@@ -437,18 +437,18 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        if let Some(node) = self.map.get_mut(k) {
-            let node_ptr: *mut LruEntry<K, V> = &mut **node;
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            Some(unsafe { &mut (*(*node_ptr).val.as_mut_ptr()) as &mut V })
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value of the key in the cache if it is
     /// present in the cache and moves the key to the head of the LRU list.
@@ -477,31 +477,31 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn get_or_insert<'a, F>(&'a mut self, k: K, f: F) -> Option<&'a V>
     where
         F: FnOnce() -> V,
-    {
-        if let Some(node) = self.map.get_mut(&KeyRef { k: &k }) {
-            let node_ptr: *mut LruEntry<K, V> = &mut **node;
+    { unreachable!() 
 
-            self.detach(node_ptr);
-            self.attach(node_ptr);
 
-            Some(unsafe { &(*(*node_ptr).val.as_ptr()) as &V })
-        } else {
-            // If the capacity is 0 we do nothing,
-            // this is the only circumstance that should return None
-            if self.cap() == 0 {
-                return None;
-            }
-            let v = f();
-            let (_, mut node) = self.replace_or_create_node(k, v);
 
-            let node_ptr: *mut LruEntry<K, V> = &mut *node;
-            self.attach(node_ptr);
 
-            let keyref = unsafe { (*node_ptr).key.as_ptr() };
-            self.map.insert(KeyRef { k: keyref }, node);
-            Some(unsafe { &(*(*node_ptr).val.as_ptr()) as &V })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a reference to the value corresponding to the key in the cache or `None` if it is
     /// not present in the cache. Unlike `get`, `peek` does not update the LRU list so the key's
@@ -523,11 +523,11 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.map
-            .get(k)
-            .map(|node| unsafe { &(*(*node).val.as_ptr()) as &V })
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key in the cache or `None`
     /// if it is not present in the cache. Unlike `get_mut`, `peek_mut` does not update the LRU
@@ -549,12 +549,12 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.map.get_mut(k) {
-            None => None,
-            Some(node) => Some(unsafe { &mut (*(*node).val.as_mut_ptr()) as &mut V }),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns the value corresponding to the least recently used item or `None` if the
     /// cache is empty. Like `peek`, `peek_lru` does not update the LRU list so the item's
@@ -571,20 +571,20 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///
     /// assert_eq!(cache.peek_lru(), Some((&1, &"a")));
     /// ```
-    pub fn peek_lru<'a>(&'_ self) -> Option<(&'a K, &'a V)> {
-        if self.is_empty() {
-            return None;
-        }
+    pub fn peek_lru<'a>(&'_ self) -> Option<(&'a K, &'a V)> { unreachable!() 
 
-        let (key, val);
-        unsafe {
-            let node = (*self.tail).prev;
-            key = &(*(*node).key.as_ptr()) as &K;
-            val = &(*(*node).val.as_ptr()) as &V;
-        }
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a bool indicating whether the given key is in the cache. Does not update the
     /// LRU list.
@@ -607,9 +607,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.map.contains_key(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes and returns the value corresponding to the key from the cache or
     /// `None` if it does not exist.
@@ -631,19 +631,19 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.map.remove(k) {
-            None => None,
-            Some(mut old_node) => {
-                unsafe {
-                    ptr::drop_in_place(old_node.key.as_mut_ptr());
-                }
-                let node_ptr: *mut LruEntry<K, V> = &mut *old_node;
-                self.detach(node_ptr);
-                unsafe { Some(old_node.val.assume_init()) }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes and returns the key and the value corresponding to the key from the cache or
     /// `None` if it does not exist.
@@ -667,16 +667,16 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     where
         KeyRef<K>: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        match self.map.remove(k) {
-            None => None,
-            Some(mut old_node) => {
-                let node_ptr: *mut LruEntry<K, V> = &mut *old_node;
-                self.detach(node_ptr);
-                unsafe { Some((old_node.key.assume_init(), old_node.val.assume_init())) }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Removes and returns the key and value corresponding to the least recently
     /// used item or `None` if the cache is empty.
@@ -697,13 +697,13 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// assert_eq!(cache.pop_lru(), None);
     /// assert_eq!(cache.len(), 0);
     /// ```
-    pub fn pop_lru(&mut self) -> Option<(K, V)> {
-        let node = self.remove_last()?;
-        // N.B.: Can't destructure directly because of https://github.com/rust-lang/rust/issues/28536
-        let node = *node;
-        let LruEntry { key, val, .. } = node;
-        unsafe { Some((key.assume_init(), val.assume_init())) }
-    }
+    pub fn pop_lru(&mut self) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of key-value pairs that are currently in the the cache.
     ///
@@ -739,9 +739,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// cache.put(1, "a");
     /// assert!(!cache.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.map.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the maximum number of key-value pairs the cache can hold.
     ///
@@ -777,19 +777,19 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// assert_eq!(cache.get(&3), Some(&"c"));
     /// assert_eq!(cache.get(&4), Some(&"d"));
     /// ```
-    pub fn resize(&mut self, cap: usize) {
-        // return early if capacity doesn't change
-        if cap == self.cap {
-            return;
-        }
+    pub fn resize(&mut self, cap: usize) { unreachable!() 
 
-        while self.map.len() > cap {
-            self.pop_lru();
-        }
-        self.map.shrink_to_fit();
 
-        self.cap = cap;
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Clears the contents of the cache.
     ///
@@ -809,9 +809,9 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     /// cache.clear();
     /// assert_eq!(cache.len(), 0);
     /// ```
-    pub fn clear(&mut self) {
-        while self.pop_lru().is_some() {}
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// An iterator visiting all entries in most-recently used order. The iterator element type is
     /// `(&K, &V)`.
@@ -830,14 +830,14 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///     println!("key: {} val: {}", key, val);
     /// }
     /// ```
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            len: self.len(),
-            ptr: unsafe { (*self.head).next },
-            end: unsafe { (*self.tail).prev },
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// An iterator visiting all entries in most-recently-used order, giving a mutable reference on
     /// V.  The iterator element type is `(&K, &mut V)`.
@@ -865,30 +865,30 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     ///     }
     /// }
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut {
-            len: self.len(),
-            ptr: unsafe { (*self.head).next },
-            end: unsafe { (*self.tail).prev },
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
 
-    fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> {
-        let prev;
-        unsafe { prev = (*self.tail).prev }
-        if prev != self.head {
-            let old_key = KeyRef {
-                k: unsafe { &(*(*(*self.tail).prev).key.as_ptr()) },
-            };
-            let mut old_node = self.map.remove(&old_key).unwrap();
-            let node_ptr: *mut LruEntry<K, V> = &mut *old_node;
-            self.detach(node_ptr);
-            Some(old_node)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+}
+
+    fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn detach(&mut self, node: *mut LruEntry<K, V>) {
         unsafe {
@@ -926,18 +926,18 @@ impl<'a, K: Hash + Eq, V, S: BuildHasher> IntoIterator for &'a LruCache<K, V, S>
     type Item = (&'a K, &'a V);
     type IntoIter = Iter<'a, K, V>;
 
-    fn into_iter(self) -> Iter<'a, K, V> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K: Hash + Eq, V, S: BuildHasher> IntoIterator for &'a mut LruCache<K, V, S> {
     type Item = (&'a K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
 
-    fn into_iter(self) -> IterMut<'a, K, V> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, K, V> { unreachable!() 
+
+}
 }
 
 // The compiler does not automatically derive Send and Sync for LruCache because it contains
@@ -947,12 +947,12 @@ unsafe impl<K: Send, V: Send, S: Send> Send for LruCache<K, V, S> {}
 unsafe impl<K: Sync, V: Sync, S: Sync> Sync for LruCache<K, V, S> {}
 
 impl<K: Hash + Eq, V> fmt::Debug for LruCache<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("LruCache")
-            .field("len", &self.len())
-            .field("cap", &self.cap())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// An iterator over the entries of a `LruCache`.
@@ -974,57 +974,57 @@ pub struct Iter<'a, K: 'a, V: 'a> {
 impl<'a, K, V> Iterator for Iter<'a, K, V> {
     type Item = (&'a K, &'a V);
 
-    fn next(&mut self) -> Option<(&'a K, &'a V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
 
-        let key = unsafe { &(*(*self.ptr).key.as_ptr()) as &K };
-        let val = unsafe { &(*(*self.ptr).val.as_ptr()) as &V };
 
-        self.len -= 1;
-        self.ptr = unsafe { (*self.ptr).next };
 
-        Some((key, val))
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
 
-    fn count(self) -> usize {
-        self.len
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for Iter<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<(&'a K, &'a V)> { unreachable!() 
 
-        let key = unsafe { &(*(*self.end).key.as_ptr()) as &K };
-        let val = unsafe { &(*(*self.end).val.as_ptr()) as &V };
 
-        self.len -= 1;
-        self.end = unsafe { (*self.end).prev };
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for Iter<'a, K, V> {}
 impl<'a, K, V> FusedIterator for Iter<'a, K, V> {}
 
 impl<'a, K, V> Clone for Iter<'a, K, V> {
-    fn clone(&self) -> Iter<'a, K, V> {
-        Iter {
-            len: self.len,
-            ptr: self.ptr,
-            end: self.end,
-            phantom: PhantomData,
-        }
-    }
+    fn clone(&self) -> Iter<'a, K, V> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // The compiler does not automatically derive Send and Sync for Iter because it contains
@@ -1051,43 +1051,43 @@ pub struct IterMut<'a, K: 'a, V: 'a> {
 impl<'a, K, V> Iterator for IterMut<'a, K, V> {
     type Item = (&'a K, &'a mut V);
 
-    fn next(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
 
-        let key = unsafe { &mut (*(*self.ptr).key.as_mut_ptr()) as &mut K };
-        let val = unsafe { &mut (*(*self.ptr).val.as_mut_ptr()) as &mut V };
 
-        self.len -= 1;
-        self.ptr = unsafe { (*self.ptr).next };
 
-        Some((key, val))
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len, Some(self.len))
-    }
 
-    fn count(self) -> usize {
-        self.len
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> DoubleEndedIterator for IterMut<'a, K, V> {
-    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> {
-        if self.len == 0 {
-            return None;
-        }
+    fn next_back(&mut self) -> Option<(&'a K, &'a mut V)> { unreachable!() 
 
-        let key = unsafe { &mut (*(*self.end).key.as_mut_ptr()) as &mut K };
-        let val = unsafe { &mut (*(*self.end).val.as_mut_ptr()) as &mut V };
 
-        self.len -= 1;
-        self.end = unsafe { (*self.end).prev };
 
-        Some((key, val))
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V> ExactSizeIterator for IterMut<'a, K, V> {}
@@ -1118,18 +1118,18 @@ where
 {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<(K, V)> {
-        self.cache.pop_lru()
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.cache.len();
-        (len, Some(len))
-    }
+}
 
-    fn count(self) -> usize {
-        self.cache.len()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> where K: Hash + Eq {}
@@ -1139,9 +1139,9 @@ impl<K: Hash + Eq, V> IntoIterator for LruCache<K, V> {
     type Item = (K, V);
     type IntoIter = IntoIter<K, V>;
 
-    fn into_iter(self) -> IntoIter<K, V> {
-        IntoIter { cache: self }
-    }
+    fn into_iter(self) -> IntoIter<K, V> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

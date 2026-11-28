@@ -33,15 +33,15 @@ where
     F: CtrFlavor<C::BlockSize>,
 {
     #[inline]
-    fn remaining_blocks(&self) -> Option<usize> {
-        F::remaining(&self.ctr_nonce)
-    }
+    fn remaining_blocks(&self) -> Option<usize> { unreachable!() 
+
+}
 
     #[inline]
-    fn process_with_backend(&mut self, f: impl StreamClosure<BlockSize = Self::BlockSize>) {
-        let Self { cipher, ctr_nonce } = self;
-        cipher.encrypt_with_backend_mut(Closure::<F, _, _> { ctr_nonce, f });
-    }
+    fn process_with_backend(&mut self, f: impl StreamClosure<BlockSize = Self::BlockSize>) { unreachable!() 
+
+
+}
 }
 
 impl<C, F> StreamCipherSeekCore for CtrCore<C, F>
@@ -52,14 +52,14 @@ where
     type Counter = F::Backend;
 
     #[inline]
-    fn get_block_pos(&self) -> Self::Counter {
-        F::as_backend(&self.ctr_nonce)
-    }
+    fn get_block_pos(&self) -> Self::Counter { unreachable!() 
+
+}
 
     #[inline]
-    fn set_block_pos(&mut self, pos: Self::Counter) {
-        F::set_from_backend(&mut self.ctr_nonce, pos);
-    }
+    fn set_block_pos(&mut self, pos: Self::Counter) { unreachable!() 
+
+}
 }
 
 impl<C, F> InnerUser for CtrCore<C, F>
@@ -84,12 +84,12 @@ where
     F: CtrFlavor<C::BlockSize>,
 {
     #[inline]
-    fn inner_iv_init(cipher: C, iv: &Iv<Self>) -> Self {
-        Self {
-            cipher,
-            ctr_nonce: F::from_nonce(iv),
-        }
-    }
+    fn inner_iv_init(cipher: C, iv: &Iv<Self>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, F> IvState for CtrCore<C, F>
@@ -98,9 +98,9 @@ where
     F: CtrFlavor<C::BlockSize>,
 {
     #[inline]
-    fn iv_state(&self) -> Iv<Self> {
-        F::current_block(&self.ctr_nonce)
-    }
+    fn iv_state(&self) -> Iv<Self> { unreachable!() 
+
+}
 }
 
 impl<C, F> AlgorithmName for CtrCore<C, F>
@@ -108,13 +108,13 @@ where
     C: BlockEncryptMut + BlockCipher + AlgorithmName,
     F: CtrFlavor<C::BlockSize>,
 {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Ctr")?;
-        f.write_str(F::NAME)?;
-        f.write_str("<")?;
-        <C as AlgorithmName>::write_alg_name(f)?;
-        f.write_str(">")
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C, F> Clone for CtrCore<C, F>
@@ -123,12 +123,12 @@ where
     F: CtrFlavor<C::BlockSize>,
 {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            cipher: self.cipher.clone(),
-            ctr_nonce: self.ctr_nonce.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C, F> fmt::Debug for CtrCore<C, F>
@@ -136,13 +136,13 @@ where
     C: BlockEncryptMut + BlockCipher + AlgorithmName,
     F: CtrFlavor<C::BlockSize>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Ctr")?;
-        f.write_str(F::NAME)?;
-        f.write_str("<")?;
-        <C as AlgorithmName>::write_alg_name(f)?;
-        f.write_str("> { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]

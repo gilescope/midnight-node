@@ -233,13 +233,13 @@ impl<T> Sender<T> {
     /// assert_eq!(s.send(2).await, Err(SendError(2)));
     /// # });
     /// ```
-    pub fn send(&self, msg: T) -> Send<'_, T> {
-        Send {
-            sender: self,
-            listener: None,
-            msg: Some(msg),
-        }
-    }
+    pub fn send(&self, msg: T) -> Send<'_, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sends a message into this channel using the blocking strategy.
     ///
@@ -266,9 +266,9 @@ impl<T> Sender<T> {
     /// drop(r);
     /// assert_eq!(s.send_blocking(2), Err(SendError(2)));
     /// ```
-    pub fn send_blocking(&self, msg: T) -> Result<(), SendError<T>> {
-        self.send(msg).wait()
-    }
+    pub fn send_blocking(&self, msg: T) -> Result<(), SendError<T>> { unreachable!() 
+
+}
 
     /// Closes the channel.
     ///
@@ -328,9 +328,9 @@ impl<T> Sender<T> {
     /// assert!(!s.is_empty());
     /// # });
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.channel.queue.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -349,9 +349,9 @@ impl<T> Sender<T> {
     /// assert!(s.is_full());
     /// # });
     /// ```
-    pub fn is_full(&self) -> bool {
-        self.channel.queue.is_full()
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -386,9 +386,9 @@ impl<T> Sender<T> {
     /// let (s, r) = unbounded::<i32>();
     /// assert_eq!(s.capacity(), None);
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        self.channel.queue.capacity()
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the number of receivers for the channel.
     ///
@@ -405,9 +405,9 @@ impl<T> Sender<T> {
     /// assert_eq!(s.receiver_count(), 2);
     /// # });
     /// ```
-    pub fn receiver_count(&self) -> usize {
-        self.channel.receiver_count.load(Ordering::SeqCst)
-    }
+    pub fn receiver_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of senders for the channel.
     ///
@@ -424,16 +424,16 @@ impl<T> Sender<T> {
     /// assert_eq!(s.sender_count(), 2);
     /// # });
     /// ```
-    pub fn sender_count(&self) -> usize {
-        self.channel.sender_count.load(Ordering::SeqCst)
-    }
+    pub fn sender_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Downgrade the sender to a weak reference.
-    pub fn downgrade(&self) -> WeakSender<T> {
-        WeakSender {
-            channel: self.channel.clone(),
-        }
-    }
+    pub fn downgrade(&self) -> WeakSender<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Drop for Sender<T> {
@@ -539,12 +539,12 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.recv().await, Err(RecvError));
     /// # });
     /// ```
-    pub fn recv(&self) -> Recv<'_, T> {
-        Recv {
-            receiver: self,
-            listener: None,
-        }
-    }
+    pub fn recv(&self) -> Recv<'_, T> { unreachable!() 
+
+
+
+
+}
 
     /// Receives a message from the channel using the blocking strategy.
     ///
@@ -574,9 +574,9 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.recv_blocking(), Ok(1));
     /// assert_eq!(r.recv_blocking(), Err(RecvError));
     /// ```
-    pub fn recv_blocking(&self) -> Result<T, RecvError> {
-        self.recv().wait()
-    }
+    pub fn recv_blocking(&self) -> Result<T, RecvError> { unreachable!() 
+
+}
 
     /// Closes the channel.
     ///
@@ -617,9 +617,9 @@ impl<T> Receiver<T> {
     /// assert!(r.is_closed());
     /// # });
     /// ```
-    pub fn is_closed(&self) -> bool {
-        self.channel.queue.is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -636,9 +636,9 @@ impl<T> Receiver<T> {
     /// assert!(!s.is_empty());
     /// # });
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.channel.queue.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -657,9 +657,9 @@ impl<T> Receiver<T> {
     /// assert!(r.is_full());
     /// # });
     /// ```
-    pub fn is_full(&self) -> bool {
-        self.channel.queue.is_full()
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -694,9 +694,9 @@ impl<T> Receiver<T> {
     /// let (s, r) = unbounded::<i32>();
     /// assert_eq!(r.capacity(), None);
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        self.channel.queue.capacity()
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the number of receivers for the channel.
     ///
@@ -713,9 +713,9 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.receiver_count(), 2);
     /// # });
     /// ```
-    pub fn receiver_count(&self) -> usize {
-        self.channel.receiver_count.load(Ordering::SeqCst)
-    }
+    pub fn receiver_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of senders for the channel.
     ///
@@ -732,16 +732,16 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.sender_count(), 2);
     /// # });
     /// ```
-    pub fn sender_count(&self) -> usize {
-        self.channel.sender_count.load(Ordering::SeqCst)
-    }
+    pub fn sender_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Downgrade the receiver to a weak reference.
-    pub fn downgrade(&self) -> WeakReceiver<T> {
-        WeakReceiver {
-            channel: self.channel.clone(),
-        }
-    }
+    pub fn downgrade(&self) -> WeakReceiver<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Drop for Receiver<T> {
@@ -760,19 +760,19 @@ impl<T> fmt::Debug for Receiver<T> {
 }
 
 impl<T> Clone for Receiver<T> {
-    fn clone(&self) -> Receiver<T> {
-        let count = self.channel.receiver_count.fetch_add(1, Ordering::Relaxed);
+    fn clone(&self) -> Receiver<T> { unreachable!() 
 
-        // Make sure the count never overflows, even if lots of receiver clones are leaked.
-        if count > usize::MAX / 2 {
-            process::abort();
-        }
 
-        Receiver {
-            channel: self.channel.clone(),
-            listener: None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Stream for Receiver<T> {
@@ -834,40 +834,40 @@ pub struct WeakSender<T> {
 
 impl<T> WeakSender<T> {
     /// Upgrade the [`WeakSender`] into a [`Sender`].
-    pub fn upgrade(&self) -> Option<Sender<T>> {
-        if self.channel.queue.is_closed() {
-            None
-        } else {
-            match self.channel.sender_count.fetch_update(
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-                |count| if count == 0 { None } else { Some(count + 1) },
-            ) {
-                Err(_) => None,
-                Ok(new_value) if new_value > usize::MAX / 2 => {
-                    // Make sure the count never overflows, even if lots of sender clones are leaked.
-                    process::abort();
-                }
-                Ok(_) => Some(Sender {
-                    channel: self.channel.clone(),
-                }),
-            }
-        }
-    }
+    pub fn upgrade(&self) -> Option<Sender<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for WeakSender<T> {
-    fn clone(&self) -> Self {
-        WeakSender {
-            channel: self.channel.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for WeakSender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "WeakSender {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A [`Receiver`] that prevents the channel from not being closed.
@@ -880,41 +880,41 @@ pub struct WeakReceiver<T> {
 
 impl<T> WeakReceiver<T> {
     /// Upgrade the [`WeakReceiver`] into a [`Receiver`].
-    pub fn upgrade(&self) -> Option<Receiver<T>> {
-        if self.channel.queue.is_closed() {
-            None
-        } else {
-            match self.channel.receiver_count.fetch_update(
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-                |count| if count == 0 { None } else { Some(count + 1) },
-            ) {
-                Err(_) => None,
-                Ok(new_value) if new_value > usize::MAX / 2 => {
-                    // Make sure the count never overflows, even if lots of receiver clones are leaked.
-                    process::abort();
-                }
-                Ok(_) => Some(Receiver {
-                    channel: self.channel.clone(),
-                    listener: None,
-                }),
-            }
-        }
-    }
+    pub fn upgrade(&self) -> Option<Receiver<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for WeakReceiver<T> {
-    fn clone(&self) -> Self {
-        WeakReceiver {
-            channel: self.channel.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for WeakReceiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "WeakReceiver {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Sender::send()`].
@@ -925,23 +925,23 @@ pub struct SendError<T>(pub T);
 
 impl<T> SendError<T> {
     /// Unwraps the message that couldn't be sent.
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> error::Error for SendError<T> {}
 
 impl<T> fmt::Debug for SendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "SendError(..)")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for SendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "sending into a closed channel")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Sender::try_send()`].
@@ -956,28 +956,28 @@ pub enum TrySendError<T> {
 
 impl<T> TrySendError<T> {
     /// Unwraps the message that couldn't be sent.
-    pub fn into_inner(self) -> T {
-        match self {
-            TrySendError::Full(t) => t,
-            TrySendError::Closed(t) => t,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is full but not closed.
-    pub fn is_full(&self) -> bool {
-        match self {
-            TrySendError::Full(_) => true,
-            TrySendError::Closed(_) => false,
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            TrySendError::Full(_) => false,
-            TrySendError::Closed(_) => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> error::Error for TrySendError<T> {}
@@ -1009,9 +1009,9 @@ pub struct RecvError;
 impl error::Error for RecvError {}
 
 impl fmt::Display for RecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "receiving from an empty and closed channel")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Receiver::try_recv()`].
@@ -1026,31 +1026,31 @@ pub enum TryRecvError {
 
 impl TryRecvError {
     /// Returns `true` if the channel is empty but not closed.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            TryRecvError::Empty => true,
-            TryRecvError::Closed => false,
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is empty and closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            TryRecvError::Empty => false,
-            TryRecvError::Closed => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for TryRecvError {}
 
 impl fmt::Display for TryRecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TryRecvError::Empty => write!(f, "receiving from an empty channel"),
-            TryRecvError::Closed => write!(f, "receiving from an empty and closed channel"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A future returned by [`Sender::send()`].
@@ -1067,40 +1067,40 @@ impl<'a, T> Send<'a, T> {
     fn run_with_strategy<S: Strategy>(
         &mut self,
         cx: &mut S::Context,
-    ) -> Poll<Result<(), SendError<T>>> {
-        loop {
-            let msg = self.msg.take().unwrap();
-            // Attempt to send a message.
-            match self.sender.try_send(msg) {
-                Ok(()) => return Poll::Ready(Ok(())),
-                Err(TrySendError::Closed(msg)) => return Poll::Ready(Err(SendError(msg))),
-                Err(TrySendError::Full(m)) => self.msg = Some(m),
-            }
+    ) -> Poll<Result<(), SendError<T>>> { unreachable!() 
 
-            // Sending failed - now start listening for notifications or wait for one.
-            match self.listener.take() {
-                None => {
-                    // Start listening and then try sending again.
-                    self.listener = Some(self.sender.channel.send_ops.listen());
-                }
-                Some(l) => {
-                    // Poll using the given strategy
-                    if let Err(l) = S::poll(l, cx) {
-                        self.listener = Some(l);
-                        return Poll::Pending;
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Run using the blocking strategy.
-    fn wait(mut self) -> Result<(), SendError<T>> {
-        match self.run_with_strategy::<Blocking>(&mut ()) {
-            Poll::Ready(res) => res,
-            Poll::Pending => unreachable!(),
-        }
-    }
+    fn wait(mut self) -> Result<(), SendError<T>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T> Unpin for Send<'a, T> {}
@@ -1108,9 +1108,9 @@ impl<'a, T> Unpin for Send<'a, T> {}
 impl<'a, T> Future for Send<'a, T> {
     type Output = Result<(), SendError<T>>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.run_with_strategy::<NonBlocking<'_>>(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// A future returned by [`Receiver::recv()`].
@@ -1128,47 +1128,47 @@ impl<'a, T> Recv<'a, T> {
     fn run_with_strategy<S: Strategy>(
         &mut self,
         cx: &mut S::Context,
-    ) -> Poll<Result<T, RecvError>> {
-        loop {
-            // Attempt to receive a message.
-            match self.receiver.try_recv() {
-                Ok(msg) => return Poll::Ready(Ok(msg)),
-                Err(TryRecvError::Closed) => return Poll::Ready(Err(RecvError)),
-                Err(TryRecvError::Empty) => {}
-            }
+    ) -> Poll<Result<T, RecvError>> { unreachable!() 
 
-            // Receiving failed - now start listening for notifications or wait for one.
-            match self.listener.take() {
-                None => {
-                    // Start listening and then try receiving again.
-                    self.listener = Some(self.receiver.channel.recv_ops.listen());
-                }
-                Some(l) => {
-                    // Poll using the given strategy.
-                    if let Err(l) = S::poll(l, cx) {
-                        self.listener = Some(l);
-                        return Poll::Pending;
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Run with the blocking strategy.
-    fn wait(mut self) -> Result<T, RecvError> {
-        match self.run_with_strategy::<Blocking>(&mut ()) {
-            Poll::Ready(res) => res,
-            Poll::Pending => unreachable!(),
-        }
-    }
+    fn wait(mut self) -> Result<T, RecvError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T> Future for Recv<'a, T> {
     type Output = Result<T, RecvError>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.run_with_strategy::<NonBlocking<'_>>(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// A strategy used to poll an `EventListener`.
@@ -1189,12 +1189,12 @@ struct NonBlocking<'a>(&'a mut ());
 impl<'a> Strategy for NonBlocking<'a> {
     type Context = Context<'a>;
 
-    fn poll(mut evl: EventListener, cx: &mut Context<'a>) -> Result<(), EventListener> {
-        match Pin::new(&mut evl).poll(cx) {
-            Poll::Ready(()) => Ok(()),
-            Poll::Pending => Err(evl),
-        }
-    }
+    fn poll(mut evl: EventListener, cx: &mut Context<'a>) -> Result<(), EventListener> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Blocking strategy for use in synchronous code.
@@ -1203,8 +1203,8 @@ struct Blocking;
 impl Strategy for Blocking {
     type Context = ();
 
-    fn poll(evl: EventListener, _cx: &mut ()) -> Result<(), EventListener> {
-        evl.wait();
-        Ok(())
-    }
+    fn poll(evl: EventListener, _cx: &mut ()) -> Result<(), EventListener> { unreachable!() 
+
+
+}
 }

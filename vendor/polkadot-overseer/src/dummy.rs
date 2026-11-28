@@ -32,26 +32,26 @@ impl<Context> Subsystem<Context, SubsystemError> for DummySubsystem
 where
 	Context: SubsystemContext<Signal = OverseerSignal, Error = SubsystemError>,
 {
-	fn start(self, mut ctx: Context) -> SpawnedSubsystem<SubsystemError> {
-		let future = Box::pin(async move {
-			loop {
-				match ctx.recv().await {
-					Err(_) => return Ok(()),
-					Ok(FromOrchestra::Signal(OverseerSignal::Conclude)) => return Ok(()),
-					Ok(overseer_msg) => {
-						gum::debug!(
-							target: "dummy-subsystem",
-							"Discarding a message sent from overseer {:?}",
-							overseer_msg
-						);
-						continue;
-					},
-				}
-			}
-		});
+	fn start(self, mut ctx: Context) -> SpawnedSubsystem<SubsystemError> { unreachable!() 
 
-		SpawnedSubsystem { name: "dummy-subsystem", future }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create an overseer with all subsystem being `Sub`.
@@ -95,8 +95,8 @@ pub fn dummy_overseer_builder<Spawner, SupportsParachains>(
 where
 	SpawnGlue<Spawner>: orchestra::Spawner + 'static,
 	SupportsParachains: HeadSupportsParachains,
-{
-	one_for_all_overseer_builder(spawner, supports_parachains, DummySubsystem, registry)
+{ unreachable!() 
+
 }
 
 /// Create an overseer with all subsystem being `Sub`.
@@ -164,38 +164,38 @@ where
 		+ Subsystem<OverseerSubsystemContext<ChainSelectionMessage>, SubsystemError>
 		+ Subsystem<OverseerSubsystemContext<PvfCheckerMessage>, SubsystemError>
 		+ Subsystem<OverseerSubsystemContext<ProspectiveParachainsMessage>, SubsystemError>,
-{
-	let metrics = <OverseerMetrics as MetricsTrait>::register(registry)?;
+{ unreachable!() 
 
-	let builder = Overseer::builder()
-		.availability_distribution(subsystem.clone())
-		.availability_recovery(subsystem.clone())
-		.availability_store(subsystem.clone())
-		.bitfield_distribution(subsystem.clone())
-		.bitfield_signing(subsystem.clone())
-		.candidate_backing(subsystem.clone())
-		.candidate_validation(subsystem.clone())
-		.pvf_checker(subsystem.clone())
-		.chain_api(subsystem.clone())
-		.collation_generation(subsystem.clone())
-		.collator_protocol(subsystem.clone())
-		.network_bridge_tx(subsystem.clone())
-		.network_bridge_rx(subsystem.clone())
-		.provisioner(subsystem.clone())
-		.runtime_api(subsystem.clone())
-		.statement_distribution(subsystem.clone())
-		.approval_distribution(subsystem.clone())
-		.approval_voting(subsystem.clone())
-		.approval_voting_parallel(subsystem.clone())
-		.gossip_support(subsystem.clone())
-		.dispute_coordinator(subsystem.clone())
-		.dispute_distribution(subsystem.clone())
-		.chain_selection(subsystem.clone())
-		.prospective_parachains(subsystem.clone())
-		.activation_external_listeners(Default::default())
-		.active_leaves(Default::default())
-		.spawner(SpawnGlue(spawner))
-		.metrics(metrics)
-		.supports_parachains(supports_parachains);
-	Ok(builder)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

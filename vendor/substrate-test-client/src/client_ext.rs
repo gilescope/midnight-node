@@ -75,13 +75,13 @@ where
 		&self,
 		hash: Block::Hash,
 		justification: Option<Justification>,
-	) -> sp_blockchain::Result<()> {
-		Finalizer::finalize_block(self, hash, justification, true)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn genesis_hash(&self) -> <Block as BlockT>::Hash {
-		self.block_hash(0u32.into()).unwrap().unwrap()
-	}
+}
+
+	fn genesis_hash(&self) -> <Block as BlockT>::Hash { unreachable!() 
+
+}
 }
 
 /// This implementation is required, because of the weird api requirements around `BlockImport`.

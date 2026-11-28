@@ -283,36 +283,36 @@ pub trait FinishedObject: Sized {
 
 impl FinishedObject for Vec<u8> {
     type State = ();
-    fn finish_object(obj: ObjectBuilder<'_>, _state: &Self::State) -> Result<Self> {
-        let mut result = ObjectVec::default();
-        obj.finish(&mut result)?;
-        return Ok(result.0);
+    fn finish_object(obj: ObjectBuilder<'_>, _state: &Self::State) -> Result<Self> { unreachable!() 
 
-        #[derive(Default)]
-        struct ObjectVec(Vec<u8>);
 
-        impl WritableBuffer for ObjectVec {
-            fn len(&self) -> usize {
-                self.0.len()
-            }
 
-            fn reserve(&mut self, additional: usize) -> Result<(), ()> {
-                assert_eq!(self.0.len(), 0, "cannot reserve twice");
-                self.0 = Vec::with_capacity(additional);
-                Ok(())
-            }
 
-            fn resize(&mut self, new_len: usize) {
-                if new_len <= self.0.len() {
-                    self.0.truncate(new_len)
-                } else {
-                    self.0.extend(vec![0; new_len - self.0.len()])
-                }
-            }
 
-            fn write_bytes(&mut self, val: &[u8]) {
-                self.0.extend(val);
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

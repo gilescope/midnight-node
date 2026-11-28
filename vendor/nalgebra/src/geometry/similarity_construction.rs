@@ -25,9 +25,9 @@ where
     T::Element: SimdRealField,
     R: AbstractRotation<T, D>,
 {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> Similarity<T, R, D>
@@ -50,9 +50,9 @@ where
     /// assert_eq!(sim * pt, pt);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::from_isometry(Isometry::identity(), T::one())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> One for Similarity<T, R, D>
@@ -62,9 +62,9 @@ where
 {
     /// Creates a new identity similarity.
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -75,14 +75,14 @@ where
 {
     /// Generate an arbitrary random variate for testing purposes.
     #[inline]
-    fn sample<'a, G: Rng + ?Sized>(&self, rng: &mut G) -> Similarity<T, R, D> {
-        let mut s = rng.gen();
-        while relative_eq!(s, T::zero()) {
-            s = rng.gen()
-        }
+    fn sample<'a, G: Rng + ?Sized>(&self, rng: &mut G) -> Similarity<T, R, D> { unreachable!() 
 
-        Similarity::from_isometry(rng.gen(), s)
-    }
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> Similarity<T, R, D>
@@ -105,10 +105,10 @@ where
     /// assert_relative_eq!(sim * Point2::new(1.0, 2.0), Point2::new(-3.0, 3.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn rotation_wrt_point(r: R, p: Point<T, D>, scaling: T) -> Self {
-        let shift = r.transform_vector(&-&p.coords);
-        Self::from_parts(Translation::from(shift + p.coords), r, scaling)
-    }
+    pub fn rotation_wrt_point(r: R, p: Point<T, D>, scaling: T) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -120,14 +120,14 @@ where
     Owned<T, crate::Const<D>>: Send,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        let mut s: T = Arbitrary::arbitrary(rng);
-        while s.is_zero() {
-            s = Arbitrary::arbitrary(rng)
-        }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
 
-        Self::from_isometry(Arbitrary::arbitrary(rng), s)
-    }
+
+
+
+
+
+}
 }
 
 /*
@@ -153,13 +153,13 @@ where
     /// assert_relative_eq!(sim * Point2::new(2.0, 4.0), Point2::new(-11.0, 8.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn new(translation: Vector2<T>, angle: T, scaling: T) -> Self {
-        Self::from_parts(
-            Translation::from(translation),
-            Rotation2::new(angle),
-            scaling,
-        )
-    }
+    pub fn new(translation: Vector2<T>, angle: T, scaling: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -173,9 +173,9 @@ where
     pub fn cast<To: Scalar>(self) -> Similarity<To, Rotation2<To>, 2>
     where
         Similarity<To, Rotation2<To>, 2>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Similarity<T, UnitComplex<T>, 2>
@@ -194,13 +194,13 @@ where
     /// assert_relative_eq!(sim * Point2::new(2.0, 4.0), Point2::new(-11.0, 8.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn new(translation: Vector2<T>, angle: T, scaling: T) -> Self {
-        Self::from_parts(
-            Translation::from(translation),
-            UnitComplex::new(angle),
-            scaling,
-        )
-    }
+    pub fn new(translation: Vector2<T>, angle: T, scaling: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -214,9 +214,9 @@ where
     pub fn cast<To: Scalar>(self) -> Similarity<To, UnitComplex<To>, 2>
     where
         Similarity<To, UnitComplex<To>, 2>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 // 3D rotation.

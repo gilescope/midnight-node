@@ -116,87 +116,87 @@ pub trait AuthorityDiscoveryConfig {
 }
 
 impl<T: pallet_authority_discovery::Config> AuthorityDiscoveryConfig for T {
-	fn authorities() -> Vec<AuthorityDiscoveryId> {
-		pallet_authority_discovery::Pallet::<T>::current_authorities().to_vec()
-	}
+	fn authorities() -> Vec<AuthorityDiscoveryId> { unreachable!() 
+
+}
 }
 
 impl<T: Config> Pallet<T> {
 	/// Handle an incoming session change.
 	pub(crate) fn initializer_on_new_session(
 		notification: &crate::initializer::SessionChangeNotification<BlockNumberFor<T>>,
-	) {
-		let config = configuration::ActiveConfig::<T>::get();
+	) { unreachable!() 
 
-		let dispute_period = config.dispute_period;
 
-		let validators = notification.validators.clone().into();
-		let discovery_keys = <T as AuthorityDiscoveryConfig>::authorities();
-		let assignment_keys = AssignmentKeysUnsafe::<T>::get();
-		let active_set = shared::ActiveValidatorIndices::<T>::get();
 
-		let validator_groups = scheduler::ValidatorGroups::<T>::get();
-		let n_cores = validator_groups.len() as u32;
-		let zeroth_delay_tranche_width = config.zeroth_delay_tranche_width;
-		let relay_vrf_modulo_samples = config.relay_vrf_modulo_samples;
-		let n_delay_tranches = config.n_delay_tranches;
-		let no_show_slots = config.no_show_slots;
-		let needed_approvals = config.needed_approvals;
 
-		let new_session_index = notification.session_index;
-		let random_seed = notification.random_seed;
-		let old_earliest_stored_session = EarliestStoredSession::<T>::get();
-		let new_earliest_stored_session = new_session_index.saturating_sub(dispute_period);
-		let new_earliest_stored_session =
-			core::cmp::max(new_earliest_stored_session, old_earliest_stored_session);
-		// remove all entries from `Sessions` from the previous value up to the new value
-		// avoid a potentially heavy loop when introduced on a live chain
-		if old_earliest_stored_session != 0 || Sessions::<T>::get(0).is_some() {
-			for idx in old_earliest_stored_session..new_earliest_stored_session {
-				Sessions::<T>::remove(&idx);
-				// Idx will be missing for a few sessions after the runtime upgrade.
-				// But it shouldn't be a problem.
-				AccountKeys::<T>::remove(&idx);
-				SessionExecutorParams::<T>::remove(&idx);
-			}
-			// update `EarliestStoredSession` based on `config.dispute_period`
-			EarliestStoredSession::<T>::set(new_earliest_stored_session);
-		} else {
-			// just introduced on a live chain
-			EarliestStoredSession::<T>::set(new_session_index);
-		}
 
-		// The validator set is guaranteed to be of the current session
-		// because we delay `on_new_session` till the end of the block.
-		let account_ids = T::ValidatorSet::validators();
-		let active_account_ids = take_active_subset(&active_set, &account_ids);
-		AccountKeys::<T>::insert(&new_session_index, &active_account_ids);
 
-		// create a new entry in `Sessions` with information about the current session
-		let new_session_info = SessionInfo {
-			validators, // these are from the notification and are thus already correct.
-			discovery_keys: take_active_subset_and_inactive(&active_set, &discovery_keys),
-			assignment_keys: take_active_subset(&active_set, &assignment_keys),
-			validator_groups: validator_groups.into(),
-			n_cores,
-			zeroth_delay_tranche_width,
-			relay_vrf_modulo_samples,
-			n_delay_tranches,
-			no_show_slots,
-			needed_approvals,
-			active_validator_indices: active_set,
-			random_seed,
-			dispute_period,
-		};
-		Sessions::<T>::insert(&new_session_index, &new_session_info);
 
-		SessionExecutorParams::<T>::insert(&new_session_index, config.executor_params);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Called by the initializer to initialize the session info pallet.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Called by the initializer to finalize the session info pallet.
 	pub(crate) fn initializer_finalize() {}
@@ -218,10 +218,10 @@ impl<T: pallet_session::Config + Config> OneSessionHandler<T::AccountId> for Pal
 	fn on_new_session<'a, I: 'a>(_changed: bool, validators: I, _queued: I)
 	where
 		I: Iterator<Item = (&'a T::AccountId, Self::Key)>,
-	{
-		let assignment_keys: Vec<_> = validators.map(|(_, v)| v).collect();
-		AssignmentKeysUnsafe::<T>::set(assignment_keys);
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn on_disabled(_i: u32) {}
 }

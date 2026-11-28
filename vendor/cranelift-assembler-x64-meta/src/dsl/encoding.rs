@@ -118,21 +118,21 @@ pub enum ModRmKind {
 impl ModRmKind {
     /// Return the digit extending the opcode, if available.
     #[must_use]
-    pub fn digit(&self) -> Option<u8> {
-        match self {
-            Self::Digit(digit) => Some(*digit),
-            _ => None,
-        }
-    }
+    pub fn digit(&self) -> Option<u8> { unreachable!() 
+
+
+
+
+}
 
     /// Return the digit extending the opcode.
     ///
     /// # Panics
     ///
     /// Panics if not extension was defined.
-    pub fn unwrap_digit(&self) -> u8 {
-        self.digit().expect("expected an extension digit")
-    }
+    pub fn unwrap_digit(&self) -> u8 { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ModRmKind {
@@ -1119,13 +1119,13 @@ impl Vex {
     ///
     /// Panics if an immediate operand is already set.
     #[must_use]
-    pub fn iw(self) -> Self {
-        assert_eq!(self.imm, Imm::None);
-        Self {
-            imm: Imm::iw,
-            ..self
-        }
-    }
+    pub fn iw(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Append a doubleword-sized immediate operand (32-bit); equivalent to `id`
     /// in the reference manual.
@@ -1134,13 +1134,13 @@ impl Vex {
     ///
     /// Panics if an immediate operand is already set.
     #[must_use]
-    pub fn id(self) -> Self {
-        assert_eq!(self.imm, Imm::None);
-        Self {
-            imm: Imm::id,
-            ..self
-        }
-    }
+    pub fn id(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Append a quadword-sized immediate operand (64-bit); equivalent to `io`
     /// in the reference manual.
@@ -1149,13 +1149,13 @@ impl Vex {
     ///
     /// Panics if an immediate operand is already set.
     #[must_use]
-    pub fn io(self) -> Self {
-        assert_eq!(self.imm, Imm::None);
-        Self {
-            imm: Imm::io,
-            ..self
-        }
-    }
+    pub fn io(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the digit extending the opcode; equivalent to `/<digit>` in the
     /// reference manual.
@@ -1272,13 +1272,13 @@ impl Evex {
 
     /// Set the `pp` field to use [`VexPrefix::_F3`]; equivalent to `.F3` in the
     /// manual.
-    pub fn _f3(self) -> Self {
-        assert!(self.pp.is_none());
-        Self {
-            pp: Some(VexPrefix::_F3),
-            ..self
-        }
-    }
+    pub fn _f3(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the `mmmmmm` field to use [`VexEscape::_0F`]; equivalent to `.0F` in
     /// the manual.
@@ -1292,13 +1292,13 @@ impl Evex {
 
     /// Set the `mmmmmm` field to use [`VexEscape::_0F3A`]; equivalent to
     /// `.0F3A` in the manual.
-    pub fn _0f3a(self) -> Self {
-        assert!(self.mmm.is_none());
-        Self {
-            mmm: Some(VexEscape::_0F3A),
-            ..self
-        }
-    }
+    pub fn _0f3a(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the `mmmmmm` field to use [`VexEscape::_0F38`]; equivalent to
     /// `.0F38` in the manual.
@@ -1329,13 +1329,13 @@ impl Evex {
     }
 
     /// Ignore the `W` bit; equivalent to `.WIG` in the manual.
-    pub fn wig(self) -> Self {
-        assert!(self.w.is_ignored());
-        Self {
-            w: WBit::WIG,
-            ..self
-        }
-    }
+    pub fn wig(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the single opcode for this VEX-encoded instruction.
     pub fn op(self, opcode: u8) -> Self {

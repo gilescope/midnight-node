@@ -10,16 +10,16 @@ pub struct Error(());
 
 impl Error {
     /// Creates a new error.
-    pub(crate) fn new() -> Self {
-        Self(())
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("unresolvable IRI")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

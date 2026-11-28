@@ -225,14 +225,14 @@ impl MetadataMap {
     /// assert!(map.is_empty());
     /// assert_eq!(0, map.capacity());
     /// ```
-    pub fn new() -> Self {
-        MetadataMap::with_capacity(0)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Convert an HTTP HeaderMap to a MetadataMap
-    pub fn from_headers(headers: http::HeaderMap) -> Self {
-        MetadataMap { headers }
-    }
+    pub fn from_headers(headers: http::HeaderMap) -> Self { unreachable!() 
+
+}
 
     /// Convert a MetadataMap into a HTTP HeaderMap
     ///
@@ -247,16 +247,16 @@ impl MetadataMap {
     ///
     /// assert_eq!(http_map.get("x-host").unwrap(), "example.com");
     /// ```
-    pub fn into_headers(self) -> http::HeaderMap {
-        self.headers
-    }
+    pub fn into_headers(self) -> http::HeaderMap { unreachable!() 
 
-    pub(crate) fn into_sanitized_headers(mut self) -> http::HeaderMap {
-        for r in &Self::GRPC_RESERVED_HEADERS {
-            self.headers.remove(r);
-        }
-        self.headers
-    }
+}
+
+    pub(crate) fn into_sanitized_headers(mut self) -> http::HeaderMap { unreachable!() 
+
+
+
+
+}
 
     /// Create an empty `MetadataMap` with the specified capacity.
     ///
@@ -276,11 +276,11 @@ impl MetadataMap {
     /// assert!(map.is_empty());
     /// assert!(map.capacity() >= 10);
     /// ```
-    pub fn with_capacity(capacity: usize) -> MetadataMap {
-        MetadataMap {
-            headers: http::HeaderMap::with_capacity(capacity),
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> MetadataMap { unreachable!() 
+
+
+
+}
 
     /// Returns the number of metadata entries (ascii and binary) stored in the
     /// map.
@@ -306,9 +306,9 @@ impl MetadataMap {
     ///
     /// assert_eq!(3, map.len());
     /// ```
-    pub fn len(&self) -> usize {
-        self.headers.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of keys (ascii and binary) stored in the map.
     ///
@@ -332,9 +332,9 @@ impl MetadataMap {
     ///
     /// assert_eq!(2, map.keys_len());
     /// ```
-    pub fn keys_len(&self) -> usize {
-        self.headers.keys_len()
-    }
+    pub fn keys_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the map contains no elements.
     ///
@@ -350,9 +350,9 @@ impl MetadataMap {
     ///
     /// assert!(!map.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.headers.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears the map, removing all key-value pairs. Keeps the allocated memory
     /// for reuse.
@@ -368,9 +368,9 @@ impl MetadataMap {
     /// assert!(map.is_empty());
     /// assert!(map.capacity() > 0);
     /// ```
-    pub fn clear(&mut self) {
-        self.headers.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns the number of custom metadata entries the map can hold without
     /// reallocating.
@@ -389,9 +389,9 @@ impl MetadataMap {
     /// map.insert("x-host", "hello.world".parse().unwrap());
     /// assert_eq!(6, map.capacity());
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.headers.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Reserves capacity for at least `additional` more custom metadata to be
     /// inserted into the `MetadataMap`.
@@ -414,9 +414,9 @@ impl MetadataMap {
     /// map.reserve(10);
     /// # map.insert("x-host", "bar".parse().unwrap());
     /// ```
-    pub fn reserve(&mut self, additional: usize) {
-        self.headers.reserve(additional);
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 
     /// Returns a reference to the value associated with the key. This method
     /// is for ascii metadata entries (those whose names don't end with
@@ -456,9 +456,9 @@ impl MetadataMap {
     pub fn get<K>(&self, key: K) -> Option<&MetadataValue<Ascii>>
     where
         K: AsMetadataKey<Ascii>,
-    {
-        key.get(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Like get, but for Binary keys (for example "trace-proto-bin").
     ///
@@ -492,9 +492,9 @@ impl MetadataMap {
     pub fn get_bin<K>(&self, key: K) -> Option<&MetadataValue<Binary>>
     where
         K: AsMetadataKey<Binary>,
-    {
-        key.get(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value associated with the key. This
     /// method is for ascii metadata entries (those whose names don't end with
@@ -530,9 +530,9 @@ impl MetadataMap {
     pub fn get_mut<K>(&mut self, key: K) -> Option<&mut MetadataValue<Ascii>>
     where
         K: AsMetadataKey<Ascii>,
-    {
-        key.get_mut(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Like get_mut, but for Binary keys (for example "trace-proto-bin").
     ///
@@ -562,9 +562,9 @@ impl MetadataMap {
     pub fn get_bin_mut<K>(&mut self, key: K) -> Option<&mut MetadataValue<Binary>>
     where
         K: AsMetadataKey<Binary>,
-    {
-        key.get_mut(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a view of all values associated with a key. This method is for
     /// ascii metadata entries (those whose names don't end with "-bin"). For
@@ -610,12 +610,12 @@ impl MetadataMap {
     pub fn get_all<K>(&self, key: K) -> GetAll<'_, Ascii>
     where
         K: AsMetadataKey<Ascii>,
-    {
-        GetAll {
-            inner: key.get_all(self),
-            phantom: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Like get_all, but for Binary keys (for example "trace-proto-bin").
     ///
@@ -653,12 +653,12 @@ impl MetadataMap {
     pub fn get_all_bin<K>(&self, key: K) -> GetAll<'_, Binary>
     where
         K: AsMetadataKey<Binary>,
-    {
-        GetAll {
-            inner: key.get_all(self),
-            phantom: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the map contains a value for the specified key. This
     /// method works for both ascii and binary entries.
@@ -683,9 +683,9 @@ impl MetadataMap {
     pub fn contains_key<K>(&self, key: K) -> bool
     where
         K: AsEncodingAgnosticMetadataKey,
-    {
-        key.contains_key(self)
-    }
+    { unreachable!() 
+
+}
 
     /// An iterator visiting all key-value pairs (both ascii and binary).
     ///
@@ -712,11 +712,11 @@ impl MetadataMap {
     ///     }
     /// }
     /// ```
-    pub fn iter(&self) -> Iter<'_> {
-        Iter {
-            inner: self.headers.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all key-value pairs, with mutable value references.
     ///
@@ -743,11 +743,11 @@ impl MetadataMap {
     ///     }
     /// }
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<'_> {
-        IterMut {
-            inner: self.headers.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all keys.
     ///
@@ -775,11 +775,11 @@ impl MetadataMap {
     ///     println!("{:?}", key);
     /// }
     /// ```
-    pub fn keys(&self) -> Keys<'_> {
-        Keys {
-            inner: self.headers.keys(),
-        }
-    }
+    pub fn keys(&self) -> Keys<'_> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all values (both ascii and binary).
     ///
@@ -806,11 +806,11 @@ impl MetadataMap {
     ///     println!("{:?}", value);
     /// }
     /// ```
-    pub fn values(&self) -> Values<'_> {
-        Values {
-            inner: self.headers.iter(),
-        }
-    }
+    pub fn values(&self) -> Values<'_> { unreachable!() 
+
+
+
+}
 
     /// An iterator visiting all values mutably.
     ///
@@ -836,11 +836,11 @@ impl MetadataMap {
     ///     }
     /// }
     /// ```
-    pub fn values_mut(&mut self) -> ValuesMut<'_> {
-        ValuesMut {
-            inner: self.headers.iter_mut(),
-        }
-    }
+    pub fn values_mut(&mut self) -> ValuesMut<'_> { unreachable!() 
+
+
+
+}
 
     /// Gets the given ascii key's corresponding entry in the map for in-place
     /// manipulation. For binary keys, use `entry_bin`.
@@ -885,9 +885,9 @@ impl MetadataMap {
     pub fn entry<K>(&mut self, key: K) -> Result<Entry<'_, Ascii>, InvalidMetadataKey>
     where
         K: AsMetadataKey<Ascii>,
-    {
-        self.generic_entry::<Ascii, K>(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the given Binary key's corresponding entry in the map for in-place
     /// manipulation.
@@ -930,9 +930,9 @@ impl MetadataMap {
     pub fn entry_bin<K>(&mut self, key: K) -> Result<Entry<'_, Binary>, InvalidMetadataKey>
     where
         K: AsMetadataKey<Binary>,
-    {
-        self.generic_entry::<Binary, K>(key)
-    }
+    { unreachable!() 
+
+}
 
     fn generic_entry<VE: ValueEncoding, K>(
         &mut self,
@@ -940,21 +940,21 @@ impl MetadataMap {
     ) -> Result<Entry<'_, VE>, InvalidMetadataKey>
     where
         K: AsMetadataKey<VE>,
-    {
-        match key.entry(self) {
-            Ok(entry) => Ok(match entry {
-                http::header::Entry::Occupied(e) => Entry::Occupied(OccupiedEntry {
-                    inner: e,
-                    phantom: PhantomData,
-                }),
-                http::header::Entry::Vacant(e) => Entry::Vacant(VacantEntry {
-                    inner: e,
-                    phantom: PhantomData,
-                }),
-            }),
-            Err(err) => Err(err),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts an ascii key-value pair into the map. To insert a binary entry,
     /// use `insert_bin`.
@@ -1003,9 +1003,9 @@ impl MetadataMap {
     pub fn insert<K>(&mut self, key: K, val: MetadataValue<Ascii>) -> Option<MetadataValue<Ascii>>
     where
         K: IntoMetadataKey<Ascii>,
-    {
-        key.insert(self, val)
-    }
+    { unreachable!() 
+
+}
 
     /// Like insert, but for Binary keys (for example "trace-proto-bin").
     ///
@@ -1044,9 +1044,9 @@ impl MetadataMap {
     ) -> Option<MetadataValue<Binary>>
     where
         K: IntoMetadataKey<Binary>,
-    {
-        key.insert(self, val)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts an ascii key-value pair into the map. To insert a binary entry,
     /// use `append_bin`.
@@ -1094,9 +1094,9 @@ impl MetadataMap {
     pub fn append<K>(&mut self, key: K, value: MetadataValue<Ascii>) -> bool
     where
         K: IntoMetadataKey<Ascii>,
-    {
-        key.append(self, value)
-    }
+    { unreachable!() 
+
+}
 
     /// Like append, but for binary keys (for example "trace-proto-bin").
     ///
@@ -1135,9 +1135,9 @@ impl MetadataMap {
     pub fn append_bin<K>(&mut self, key: K, value: MetadataValue<Binary>) -> bool
     where
         K: IntoMetadataKey<Binary>,
-    {
-        key.append(self, value)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes an ascii key from the map, returning the value associated with
     /// the key. To remove a binary key, use `remove_bin`.
@@ -1175,9 +1175,9 @@ impl MetadataMap {
     pub fn remove<K>(&mut self, key: K) -> Option<MetadataValue<Ascii>>
     where
         K: AsMetadataKey<Ascii>,
-    {
-        key.remove(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Like remove, but for Binary keys (for example "trace-proto-bin").
     ///
@@ -1209,13 +1209,13 @@ impl MetadataMap {
     pub fn remove_bin<K>(&mut self, key: K) -> Option<MetadataValue<Binary>>
     where
         K: AsMetadataKey<Binary>,
-    {
-        key.remove(self)
-    }
+    { unreachable!() 
 
-    pub(crate) fn merge(&mut self, other: MetadataMap) {
-        self.headers.extend(other.headers);
-    }
+}
+
+    pub(crate) fn merge(&mut self, other: MetadataMap) { unreachable!() 
+
+}
 }
 
 // ===== impl Iter =====
@@ -1223,26 +1223,26 @@ impl MetadataMap {
 impl<'a> Iterator for Iter<'a> {
     type Item = KeyAndValueRef<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|item| {
-            let (name, value) = item;
-            if Ascii::is_valid_key(name.as_str()) {
-                KeyAndValueRef::Ascii(
-                    MetadataKey::unchecked_from_header_name_ref(name),
-                    MetadataValue::unchecked_from_header_value_ref(value),
-                )
-            } else {
-                KeyAndValueRef::Binary(
-                    MetadataKey::unchecked_from_header_name_ref(name),
-                    MetadataValue::unchecked_from_header_value_ref(value),
-                )
-            }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // ===== impl IterMut =====
@@ -1250,26 +1250,26 @@ impl<'a> Iterator for Iter<'a> {
 impl<'a> Iterator for IterMut<'a> {
     type Item = KeyAndMutValueRef<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|item| {
-            let (name, value) = item;
-            if Ascii::is_valid_key(name.as_str()) {
-                KeyAndMutValueRef::Ascii(
-                    MetadataKey::unchecked_from_header_name_ref(name),
-                    MetadataValue::unchecked_from_mut_header_value_ref(value),
-                )
-            } else {
-                KeyAndMutValueRef::Binary(
-                    MetadataKey::unchecked_from_header_name_ref(name),
-                    MetadataValue::unchecked_from_mut_header_value_ref(value),
-                )
-            }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // ===== impl ValueDrain =====
@@ -1277,15 +1277,15 @@ impl<'a> Iterator for IterMut<'a> {
 impl<'a, VE: ValueEncoding> Iterator for ValueDrain<'a, VE> {
     type Item = MetadataValue<VE>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next()
-            .map(MetadataValue::unchecked_from_header_value)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // ===== impl Keys =====
@@ -1293,19 +1293,19 @@ impl<'a, VE: ValueEncoding> Iterator for ValueDrain<'a, VE> {
 impl<'a> Iterator for Keys<'a> {
     type Item = KeyRef<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|key| {
-            if Ascii::is_valid_key(key.as_str()) {
-                KeyRef::Ascii(MetadataKey::unchecked_from_header_name_ref(key))
-            } else {
-                KeyRef::Binary(MetadataKey::unchecked_from_header_name_ref(key))
-            }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> ExactSizeIterator for Keys<'a> {}
@@ -1315,20 +1315,20 @@ impl<'a> ExactSizeIterator for Keys<'a> {}
 impl<'a> Iterator for Values<'a> {
     type Item = ValueRef<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|item| {
-            let (name, value) = item;
-            if Ascii::is_valid_key(name.as_str()) {
-                ValueRef::Ascii(MetadataValue::unchecked_from_header_value_ref(value))
-            } else {
-                ValueRef::Binary(MetadataValue::unchecked_from_header_value_ref(value))
-            }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // ===== impl Values ====
@@ -1336,20 +1336,20 @@ impl<'a> Iterator for Values<'a> {
 impl<'a> Iterator for ValuesMut<'a> {
     type Item = ValueRefMut<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|item| {
-            let (name, value) = item;
-            if Ascii::is_valid_key(name.as_str()) {
-                ValueRefMut::Ascii(MetadataValue::unchecked_from_mut_header_value_ref(value))
-            } else {
-                ValueRefMut::Binary(MetadataValue::unchecked_from_mut_header_value_ref(value))
-            }
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 // ===== impl ValueIter =====
@@ -1360,35 +1360,35 @@ where
 {
     type Item = &'a MetadataValue<VE>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.inner {
-            Some(ref mut inner) => inner
-                .next()
-                .map(MetadataValue::unchecked_from_header_value_ref),
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match self.inner {
-            Some(ref inner) => inner.size_hint(),
-            None => (0, Some(0)),
-        }
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, VE: ValueEncoding> DoubleEndedIterator for ValueIter<'a, VE>
 where
     VE: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match self.inner {
-            Some(ref mut inner) => inner
-                .next_back()
-                .map(MetadataValue::unchecked_from_header_value_ref),
-            None => None,
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // ===== impl ValueIterMut =====
@@ -1399,22 +1399,22 @@ where
 {
     type Item = &'a mut MetadataValue<VE>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next()
-            .map(MetadataValue::unchecked_from_mut_header_value_ref)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, VE: ValueEncoding> DoubleEndedIterator for ValueIterMut<'a, VE>
 where
     VE: 'a,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.inner
-            .next_back()
-            .map(MetadataValue::unchecked_from_mut_header_value_ref)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
 }
 
 // ===== impl Entry =====
@@ -1447,14 +1447,14 @@ impl<'a, VE: ValueEncoding> Entry<'a, VE> {
     /// assert_eq!(map.get("content-length").unwrap(), "11");
     /// assert_eq!(map.get("x-hello").unwrap(), "1");
     /// ```
-    pub fn or_insert(self, default: MetadataValue<VE>) -> &'a mut MetadataValue<VE> {
-        use self::Entry::*;
+    pub fn or_insert(self, default: MetadataValue<VE>) -> &'a mut MetadataValue<VE> { unreachable!() 
 
-        match self {
-            Occupied(e) => e.into_mut(),
-            Vacant(e) => e.insert(default),
-        }
-    }
+
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default
     /// function if empty.
@@ -1493,14 +1493,14 @@ impl<'a, VE: ValueEncoding> Entry<'a, VE> {
     pub fn or_insert_with<F: FnOnce() -> MetadataValue<VE>>(
         self,
         default: F,
-    ) -> &'a mut MetadataValue<VE> {
-        use self::Entry::*;
+    ) -> &'a mut MetadataValue<VE> { unreachable!() 
 
-        match self {
-            Occupied(e) => e.into_mut(),
-            Vacant(e) => e.insert(default()),
-        }
-    }
+
+
+
+
+
+}
 
     /// Returns a reference to the entry's key
     ///
@@ -1512,14 +1512,14 @@ impl<'a, VE: ValueEncoding> Entry<'a, VE> {
     ///
     /// assert_eq!(map.entry("x-hello").unwrap().key(), "x-hello");
     /// ```
-    pub fn key(&self) -> &MetadataKey<VE> {
-        use self::Entry::*;
+    pub fn key(&self) -> &MetadataKey<VE> { unreachable!() 
 
-        MetadataKey::unchecked_from_header_name_ref(match *self {
-            Vacant(ref e) => e.inner.key(),
-            Occupied(ref e) => e.inner.key(),
-        })
-    }
+
+
+
+
+
+}
 }
 
 // ===== impl VacantEntry =====
@@ -1535,9 +1535,9 @@ impl<'a, VE: ValueEncoding> VacantEntry<'a, VE> {
     ///
     /// assert_eq!(map.entry("x-hello").unwrap().key(), "x-hello");
     /// ```
-    pub fn key(&self) -> &MetadataKey<VE> {
-        MetadataKey::unchecked_from_header_name_ref(self.inner.key())
-    }
+    pub fn key(&self) -> &MetadataKey<VE> { unreachable!() 
+
+}
 
     /// Take ownership of the key
     ///
@@ -1551,9 +1551,9 @@ impl<'a, VE: ValueEncoding> VacantEntry<'a, VE> {
     ///     assert_eq!(v.into_key().as_str(), "x-hello");
     /// }
     /// ```
-    pub fn into_key(self) -> MetadataKey<VE> {
-        MetadataKey::unchecked_from_header_name(self.inner.into_key())
-    }
+    pub fn into_key(self) -> MetadataKey<VE> { unreachable!() 
+
+}
 
     /// Insert the value into the entry.
     ///
@@ -1572,9 +1572,9 @@ impl<'a, VE: ValueEncoding> VacantEntry<'a, VE> {
     ///
     /// assert_eq!(map.get("x-hello").unwrap(), "world");
     /// ```
-    pub fn insert(self, value: MetadataValue<VE>) -> &'a mut MetadataValue<VE> {
-        MetadataValue::unchecked_from_mut_header_value_ref(self.inner.insert(value.inner))
-    }
+    pub fn insert(self, value: MetadataValue<VE>) -> &'a mut MetadataValue<VE> { unreachable!() 
+
+}
 
     /// Insert the value into the entry.
     ///
@@ -1594,12 +1594,12 @@ impl<'a, VE: ValueEncoding> VacantEntry<'a, VE> {
     ///
     /// assert_eq!(map.get("x-hello").unwrap(), "world2");
     /// ```
-    pub fn insert_entry(self, value: MetadataValue<VE>) -> OccupiedEntry<'a, Ascii> {
-        OccupiedEntry {
-            inner: self.inner.insert_entry(value.inner),
-            phantom: PhantomData,
-        }
-    }
+    pub fn insert_entry(self, value: MetadataValue<VE>) -> OccupiedEntry<'a, Ascii> { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== impl OccupiedEntry =====
@@ -1618,9 +1618,9 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///     assert_eq!("host", e.key());
     /// }
     /// ```
-    pub fn key(&self) -> &MetadataKey<VE> {
-        MetadataKey::unchecked_from_header_name_ref(self.inner.key())
-    }
+    pub fn key(&self) -> &MetadataKey<VE> { unreachable!() 
+
+}
 
     /// Get a reference to the first value in the entry.
     ///
@@ -1645,9 +1645,9 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///     assert_eq!(e.get(), &"hello.world");
     /// }
     /// ```
-    pub fn get(&self) -> &MetadataValue<VE> {
-        MetadataValue::unchecked_from_header_value_ref(self.inner.get())
-    }
+    pub fn get(&self) -> &MetadataValue<VE> { unreachable!() 
+
+}
 
     /// Get a mutable reference to the first value in the entry.
     ///
@@ -1670,9 +1670,9 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///     assert!(e.get().is_sensitive());
     /// }
     /// ```
-    pub fn get_mut(&mut self) -> &mut MetadataValue<VE> {
-        MetadataValue::unchecked_from_mut_header_value_ref(self.inner.get_mut())
-    }
+    pub fn get_mut(&mut self) -> &mut MetadataValue<VE> { unreachable!() 
+
+}
 
     /// Converts the `OccupiedEntry` into a mutable reference to the **first**
     /// value.
@@ -1697,9 +1697,9 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///
     /// assert!(map.get("host").unwrap().is_sensitive());
     /// ```
-    pub fn into_mut(self) -> &'a mut MetadataValue<VE> {
-        MetadataValue::unchecked_from_mut_header_value_ref(self.inner.into_mut())
-    }
+    pub fn into_mut(self) -> &'a mut MetadataValue<VE> { unreachable!() 
+
+}
 
     /// Sets the value of the entry.
     ///
@@ -1720,10 +1720,10 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///
     /// assert_eq!("earth", map.get("host").unwrap());
     /// ```
-    pub fn insert(&mut self, value: MetadataValue<VE>) -> MetadataValue<VE> {
-        let header_value = self.inner.insert(value.inner);
-        MetadataValue::unchecked_from_header_value(header_value)
-    }
+    pub fn insert(&mut self, value: MetadataValue<VE>) -> MetadataValue<VE> { unreachable!() 
+
+
+}
 
     /// Sets the value of the entry.
     ///
@@ -1747,12 +1747,12 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///
     /// assert_eq!("earth", map.get("host").unwrap());
     /// ```
-    pub fn insert_mult(&mut self, value: MetadataValue<VE>) -> ValueDrain<'_, VE> {
-        ValueDrain {
-            inner: self.inner.insert_mult(value.inner),
-            phantom: PhantomData,
-        }
-    }
+    pub fn insert_mult(&mut self, value: MetadataValue<VE>) -> ValueDrain<'_, VE> { unreachable!() 
+
+
+
+
+}
 
     /// Insert the value into the entry.
     ///
@@ -1775,9 +1775,9 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     /// assert_eq!("world", *i.next().unwrap());
     /// assert_eq!("earth", *i.next().unwrap());
     /// ```
-    pub fn append(&mut self, value: MetadataValue<VE>) {
-        self.inner.append(value.inner)
-    }
+    pub fn append(&mut self, value: MetadataValue<VE>) { unreachable!() 
+
+}
 
     /// Remove the entry from the map.
     ///
@@ -1798,10 +1798,10 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///
     /// assert!(!map.contains_key("host"));
     /// ```
-    pub fn remove(self) -> MetadataValue<VE> {
-        let value = self.inner.remove();
-        MetadataValue::unchecked_from_header_value(value)
-    }
+    pub fn remove(self) -> MetadataValue<VE> { unreachable!() 
+
+
+}
 
     /// Remove the entry from the map.
     ///
@@ -1824,28 +1824,28 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///
     /// assert!(!map.contains_key("host"));
     /// ```
-    pub fn remove_entry(self) -> (MetadataKey<VE>, MetadataValue<VE>) {
-        let (name, value) = self.inner.remove_entry();
-        (
-            MetadataKey::unchecked_from_header_name(name),
-            MetadataValue::unchecked_from_header_value(value),
-        )
-    }
+    pub fn remove_entry(self) -> (MetadataKey<VE>, MetadataValue<VE>) { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove the entry from the map.
     ///
     /// The key and all values associated with the entry are removed and
     /// returned.
-    pub fn remove_entry_mult(self) -> (MetadataKey<VE>, ValueDrain<'a, VE>) {
-        let (name, value_drain) = self.inner.remove_entry_mult();
-        (
-            MetadataKey::unchecked_from_header_name(name),
-            ValueDrain {
-                inner: value_drain,
-                phantom: PhantomData,
-            },
-        )
-    }
+    pub fn remove_entry_mult(self) -> (MetadataKey<VE>, ValueDrain<'a, VE>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns an iterator visiting all values associated with the entry.
     ///
@@ -1866,12 +1866,12 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     ///     assert!(iter.next().is_none());
     /// }
     /// ```
-    pub fn iter(&self) -> ValueIter<'_, VE> {
-        ValueIter {
-            inner: Some(self.inner.iter()),
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter(&self) -> ValueIter<'_, VE> { unreachable!() 
+
+
+
+
+}
 
     /// Returns an iterator mutably visiting all values associated with the
     /// entry.
@@ -1897,12 +1897,12 @@ impl<'a, VE: ValueEncoding> OccupiedEntry<'a, VE> {
     /// assert!(i.next().unwrap().is_sensitive());
     /// assert!(i.next().unwrap().is_sensitive());
     /// ```
-    pub fn iter_mut(&mut self) -> ValueIterMut<'_, VE> {
-        ValueIterMut {
-            inner: self.inner.iter_mut(),
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter_mut(&mut self) -> ValueIterMut<'_, VE> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, VE: ValueEncoding> IntoIterator for OccupiedEntry<'a, VE>
@@ -1912,30 +1912,30 @@ where
     type Item = &'a mut MetadataValue<VE>;
     type IntoIter = ValueIterMut<'a, VE>;
 
-    fn into_iter(self) -> ValueIterMut<'a, VE> {
-        ValueIterMut {
-            inner: self.inner.into_iter(),
-            phantom: PhantomData,
-        }
-    }
+    fn into_iter(self) -> ValueIterMut<'a, VE> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'b: 'a, VE: ValueEncoding> IntoIterator for &'b OccupiedEntry<'a, VE> {
     type Item = &'a MetadataValue<VE>;
     type IntoIter = ValueIter<'a, VE>;
 
-    fn into_iter(self) -> ValueIter<'a, VE> {
-        self.iter()
-    }
+    fn into_iter(self) -> ValueIter<'a, VE> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, VE: ValueEncoding> IntoIterator for &'b mut OccupiedEntry<'a, VE> {
     type Item = &'a mut MetadataValue<VE>;
     type IntoIter = ValueIterMut<'a, VE>;
 
-    fn into_iter(self) -> ValueIterMut<'a, VE> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> ValueIterMut<'a, VE> { unreachable!() 
+
+}
 }
 
 // ===== impl GetAll =====
@@ -1959,18 +1959,18 @@ impl<'a, VE: ValueEncoding> GetAll<'a, VE> {
     /// assert_eq!(&"hello.earth", iter.next().unwrap());
     /// assert!(iter.next().is_none());
     /// ```
-    pub fn iter(&self) -> ValueIter<'a, VE> {
-        ValueIter {
-            inner: self.inner.as_ref().map(|inner| inner.iter()),
-            phantom: PhantomData,
-        }
-    }
+    pub fn iter(&self) -> ValueIter<'a, VE> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialEq for GetAll<'a, VE> {
-    fn eq(&self, other: &Self) -> bool {
-        self.inner.iter().eq(other.inner.iter())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> IntoIterator for GetAll<'a, VE>
@@ -1980,24 +1980,24 @@ where
     type Item = &'a MetadataValue<VE>;
     type IntoIter = ValueIter<'a, VE>;
 
-    fn into_iter(self) -> ValueIter<'a, VE> {
-        ValueIter {
-            inner: self.inner.map(|inner| inner.into_iter()),
-            phantom: PhantomData,
-        }
-    }
+    fn into_iter(self) -> ValueIter<'a, VE> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'b: 'a, VE: ValueEncoding> IntoIterator for &'b GetAll<'a, VE> {
     type Item = &'a MetadataValue<VE>;
     type IntoIter = ValueIter<'a, VE>;
 
-    fn into_iter(self) -> ValueIter<'a, VE> {
-        ValueIter {
-            inner: self.inner.as_ref().map(|inner| inner.into_iter()),
-            phantom: PhantomData,
-        }
-    }
+    fn into_iter(self) -> ValueIter<'a, VE> { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== impl IntoMetadataKey / AsMetadataKey =====
@@ -2036,17 +2036,17 @@ mod into_metadata_key {
             self,
             map: &mut MetadataMap,
             val: MetadataValue<VE>,
-        ) -> Option<MetadataValue<VE>> {
-            map.headers
-                .insert(self.inner, val.inner)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        ) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool {
-            map.headers.append(self.inner, val.inner)
-        }
+        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool { unreachable!() 
+
+}
     }
 
     impl<VE: ValueEncoding> IntoMetadataKey<VE> for MetadataKey<VE> {}
@@ -2058,16 +2058,16 @@ mod into_metadata_key {
             self,
             map: &mut MetadataMap,
             val: MetadataValue<VE>,
-        ) -> Option<MetadataValue<VE>> {
-            map.headers
-                .insert(&self.inner, val.inner)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        ) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+}
         #[doc(hidden)]
         #[inline]
-        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool {
-            map.headers.append(&self.inner, val.inner)
-        }
+        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool { unreachable!() 
+
+}
     }
 
     impl<'a, VE: ValueEncoding> IntoMetadataKey<VE> for &'a MetadataKey<VE> {}
@@ -2079,22 +2079,22 @@ mod into_metadata_key {
             self,
             map: &mut MetadataMap,
             val: MetadataValue<VE>,
-        ) -> Option<MetadataValue<VE>> {
-            // Perform name validation
-            let key = MetadataKey::<VE>::from_static(self);
+        ) -> Option<MetadataValue<VE>> { unreachable!() 
 
-            map.headers
-                .insert(key.inner, val.inner)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+
+
+
+
+
+}
         #[doc(hidden)]
         #[inline]
-        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool {
-            // Perform name validation
-            let key = MetadataKey::<VE>::from_static(self);
+        fn append(self, map: &mut MetadataMap, val: MetadataValue<VE>) -> bool { unreachable!() 
 
-            map.headers.append(key.inner, val.inner)
-        }
+
+
+
+}
     }
 
     impl<VE: ValueEncoding> IntoMetadataKey<VE> for &'static str {}
@@ -2140,42 +2140,42 @@ mod as_metadata_key {
     impl<VE: ValueEncoding> Sealed<VE> for MetadataKey<VE> {
         #[doc(hidden)]
         #[inline]
-        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> {
-            map.headers
-                .get(self.inner)
-                .map(MetadataValue::unchecked_from_header_value_ref)
-        }
+        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> { unreachable!() 
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> {
-            map.headers
-                .get_mut(self.inner)
-                .map(MetadataValue::unchecked_from_mut_header_value_ref)
-        }
+        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> { unreachable!() 
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> {
-            Some(map.headers.get_all(self.inner))
-        }
+        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> { unreachable!() 
+
+}
 
         #[doc(hidden)]
         #[inline]
         fn entry(
             self,
             map: &mut MetadataMap,
-        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> {
-            Ok(map.headers.entry(self.inner))
-        }
+        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> { unreachable!() 
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> {
-            map.headers
-                .remove(self.inner)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+}
     }
 
     impl<VE: ValueEncoding> AsMetadataKey<VE> for MetadataKey<VE> {}
@@ -2183,42 +2183,42 @@ mod as_metadata_key {
     impl<'a, VE: ValueEncoding> Sealed<VE> for &'a MetadataKey<VE> {
         #[doc(hidden)]
         #[inline]
-        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> {
-            map.headers
-                .get(&self.inner)
-                .map(MetadataValue::unchecked_from_header_value_ref)
-        }
+        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> { unreachable!() 
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> {
-            map.headers
-                .get_mut(&self.inner)
-                .map(MetadataValue::unchecked_from_mut_header_value_ref)
-        }
+        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> { unreachable!() 
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> {
-            Some(map.headers.get_all(&self.inner))
-        }
+        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> { unreachable!() 
+
+}
 
         #[doc(hidden)]
         #[inline]
         fn entry(
             self,
             map: &mut MetadataMap,
-        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> {
-            Ok(map.headers.entry(&self.inner))
-        }
+        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> { unreachable!() 
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> {
-            map.headers
-                .remove(&self.inner)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+}
     }
 
     impl<'a, VE: ValueEncoding> AsMetadataKey<VE> for &'a MetadataKey<VE> {}
@@ -2226,61 +2226,61 @@ mod as_metadata_key {
     impl<'a, VE: ValueEncoding> Sealed<VE> for &'a str {
         #[doc(hidden)]
         #[inline]
-        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .get(self)
-                .map(MetadataValue::unchecked_from_header_value_ref)
-        }
+        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .get_mut(self)
-                .map(MetadataValue::unchecked_from_mut_header_value_ref)
-        }
+        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            Some(map.headers.get_all(self))
-        }
+        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> { unreachable!() 
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
         fn entry(
             self,
             map: &mut MetadataMap,
-        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> {
-            if !VE::is_valid_key(self) {
-                return Err(InvalidMetadataKey::new());
-            }
+        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> { unreachable!() 
 
-            let key = http::header::HeaderName::from_bytes(self.as_bytes())
-                .map_err(|_| InvalidMetadataKey::new())?;
-            let entry = map.headers.entry(key);
-            Ok(entry)
-        }
+
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .remove(self)
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl<'a, VE: ValueEncoding> AsMetadataKey<VE> for &'a str {}
@@ -2288,60 +2288,60 @@ mod as_metadata_key {
     impl<VE: ValueEncoding> Sealed<VE> for String {
         #[doc(hidden)]
         #[inline]
-        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> {
-            if !VE::is_valid_key(self.as_str()) {
-                return None;
-            }
-            map.headers
-                .get(self.as_str())
-                .map(MetadataValue::unchecked_from_header_value_ref)
-        }
+        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> {
-            if !VE::is_valid_key(self.as_str()) {
-                return None;
-            }
-            map.headers
-                .get_mut(self.as_str())
-                .map(MetadataValue::unchecked_from_mut_header_value_ref)
-        }
+        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> {
-            if !VE::is_valid_key(self.as_str()) {
-                return None;
-            }
-            Some(map.headers.get_all(self.as_str()))
-        }
+        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> { unreachable!() 
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
         fn entry(
             self,
             map: &mut MetadataMap,
-        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> {
-            if !VE::is_valid_key(self.as_str()) {
-                return Err(InvalidMetadataKey::new());
-            }
+        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> { unreachable!() 
 
-            let key = http::header::HeaderName::from_bytes(self.as_bytes())
-                .map_err(|_| InvalidMetadataKey::new())?;
-            Ok(map.headers.entry(key))
-        }
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> {
-            if !VE::is_valid_key(self.as_str()) {
-                return None;
-            }
-            map.headers
-                .remove(self.as_str())
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl<VE: ValueEncoding> AsMetadataKey<VE> for String {}
@@ -2349,60 +2349,60 @@ mod as_metadata_key {
     impl<'a, VE: ValueEncoding> Sealed<VE> for &'a String {
         #[doc(hidden)]
         #[inline]
-        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .get(self.as_str())
-                .map(MetadataValue::unchecked_from_header_value_ref)
-        }
+        fn get(self, map: &MetadataMap) -> Option<&MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .get_mut(self.as_str())
-                .map(MetadataValue::unchecked_from_mut_header_value_ref)
-        }
+        fn get_mut(self, map: &mut MetadataMap) -> Option<&mut MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            Some(map.headers.get_all(self.as_str()))
-        }
+        fn get_all(self, map: &MetadataMap) -> Option<GetAll<'_, HeaderValue>> { unreachable!() 
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
         fn entry(
             self,
             map: &mut MetadataMap,
-        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> {
-            if !VE::is_valid_key(self) {
-                return Err(InvalidMetadataKey::new());
-            }
+        ) -> Result<Entry<'_, HeaderValue>, InvalidMetadataKey> { unreachable!() 
 
-            let key = http::header::HeaderName::from_bytes(self.as_bytes())
-                .map_err(|_| InvalidMetadataKey::new())?;
-            Ok(map.headers.entry(key))
-        }
+
+
+
+
+
+
+}
 
         #[doc(hidden)]
         #[inline]
-        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> {
-            if !VE::is_valid_key(self) {
-                return None;
-            }
-            map.headers
-                .remove(self.as_str())
-                .map(MetadataValue::unchecked_from_header_value)
-        }
+        fn remove(self, map: &mut MetadataMap) -> Option<MetadataValue<VE>> { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl<'a, VE: ValueEncoding> AsMetadataKey<VE> for &'a String {}
@@ -2435,9 +2435,9 @@ mod as_encoding_agnostic_metadata_key {
     impl<VE: ValueEncoding> Sealed for MetadataKey<VE> {
         #[doc(hidden)]
         #[inline]
-        fn contains_key(&self, map: &MetadataMap) -> bool {
-            map.headers.contains_key(&self.inner)
-        }
+        fn contains_key(&self, map: &MetadataMap) -> bool { unreachable!() 
+
+}
     }
 
     impl<VE: ValueEncoding> AsEncodingAgnosticMetadataKey for MetadataKey<VE> {}
@@ -2445,9 +2445,9 @@ mod as_encoding_agnostic_metadata_key {
     impl<'a, VE: ValueEncoding> Sealed for &'a MetadataKey<VE> {
         #[doc(hidden)]
         #[inline]
-        fn contains_key(&self, map: &MetadataMap) -> bool {
-            map.headers.contains_key(&self.inner)
-        }
+        fn contains_key(&self, map: &MetadataMap) -> bool { unreachable!() 
+
+}
     }
 
     impl<'a, VE: ValueEncoding> AsEncodingAgnosticMetadataKey for &'a MetadataKey<VE> {}
@@ -2455,9 +2455,9 @@ mod as_encoding_agnostic_metadata_key {
     impl<'a> Sealed for &'a str {
         #[doc(hidden)]
         #[inline]
-        fn contains_key(&self, map: &MetadataMap) -> bool {
-            map.headers.contains_key(*self)
-        }
+        fn contains_key(&self, map: &MetadataMap) -> bool { unreachable!() 
+
+}
     }
 
     impl<'a> AsEncodingAgnosticMetadataKey for &'a str {}
@@ -2465,9 +2465,9 @@ mod as_encoding_agnostic_metadata_key {
     impl Sealed for String {
         #[doc(hidden)]
         #[inline]
-        fn contains_key(&self, map: &MetadataMap) -> bool {
-            map.headers.contains_key(self.as_str())
-        }
+        fn contains_key(&self, map: &MetadataMap) -> bool { unreachable!() 
+
+}
     }
 
     impl AsEncodingAgnosticMetadataKey for String {}
@@ -2475,9 +2475,9 @@ mod as_encoding_agnostic_metadata_key {
     impl<'a> Sealed for &'a String {
         #[doc(hidden)]
         #[inline]
-        fn contains_key(&self, map: &MetadataMap) -> bool {
-            map.headers.contains_key(self.as_str())
-        }
+        fn contains_key(&self, map: &MetadataMap) -> bool { unreachable!() 
+
+}
     }
 
     impl<'a> AsEncodingAgnosticMetadataKey for &'a String {}

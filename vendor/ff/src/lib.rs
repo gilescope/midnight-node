@@ -79,10 +79,10 @@ pub trait Field:
     /// This is a convenience wrapper around [`Field::try_random`] for RNGs that cannot
     /// fail. Use [`Field::try_random`] if your RNG may fail (for example, an OS-backed
     /// entropy source).
-    fn random<R: Rng + ?Sized>(rng: &mut R) -> Self {
-        let Ok(out) = Self::try_random(rng);
-        out
-    }
+    fn random<R: Rng + ?Sized>(rng: &mut R) -> Self { unreachable!() 
+
+
+}
 
     /// Returns an element chosen uniformly at random using a user-provided fallible RNG.
     ///
@@ -102,9 +102,9 @@ pub trait Field:
     ///
     /// This method provides **no** constant-time guarantees. Implementors of the
     /// `Field` trait **may** optimise this method using non-constant-time logic.
-    fn is_zero_vartime(&self) -> bool {
-        self.is_zero().into()
-    }
+    fn is_zero_vartime(&self) -> bool { unreachable!() 
+
+}
 
     /// Squares this element.
     #[must_use]
@@ -112,9 +112,9 @@ pub trait Field:
 
     /// Cubes this element.
     #[must_use]
-    fn cube(&self) -> Self {
-        self.square() * self
-    }
+    fn cube(&self) -> Self { unreachable!() 
+
+}
 
     /// Doubles this element.
     #[must_use]
@@ -147,18 +147,18 @@ pub trait Field:
     /// Equivalent to `Self::sqrt_ratio(self, one())`.
     ///
     /// The provided method is implemented in terms of [`Self::sqrt_ratio`].
-    fn sqrt_alt(&self) -> (Choice, Self) {
-        Self::sqrt_ratio(self, &Self::ONE)
-    }
+    fn sqrt_alt(&self) -> (Choice, Self) { unreachable!() 
+
+}
 
     /// Returns the square root of the field element, if it is
     /// quadratic residue.
     ///
     /// The provided method is implemented in terms of [`Self::sqrt_ratio`].
-    fn sqrt(&self) -> CtOption<Self> {
-        let (is_square, res) = Self::sqrt_ratio(self, &Self::ONE);
-        CtOption::new(res, is_square)
-    }
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     /// Exponentiates `self` by `exp`, where `exp` is a little-endian order integer
     /// exponent.
@@ -168,18 +168,18 @@ pub trait Field:
     /// This operation is constant time with respect to `self`, for all exponents with the
     /// same number of digits (`exp.as_ref().len()`). It is variable time with respect to
     /// the number of digits in the exponent.
-    fn pow<S: AsRef<[u64]>>(&self, exp: S) -> Self {
-        let mut res = Self::ONE;
-        for e in exp.as_ref().iter().rev() {
-            for i in (0..64).rev() {
-                res = res.square();
-                let mut tmp = res;
-                tmp *= self;
-                res.conditional_assign(&tmp, (((*e >> i) & 1) as u8).into());
-            }
-        }
-        res
-    }
+    fn pow<S: AsRef<[u64]>>(&self, exp: S) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Exponentiates `self` by `exp`, where `exp` is a little-endian order integer
     /// exponent.
@@ -189,20 +189,20 @@ pub trait Field:
     /// **This operation is variable time with respect to `self`, for all exponent.** If
     /// the exponent is fixed, this operation is effectively constant time. However, for
     /// stronger constant-time guarantees, [`Field::pow`] should be used.
-    fn pow_vartime<S: AsRef<[u64]>>(&self, exp: S) -> Self {
-        let mut res = Self::ONE;
-        for e in exp.as_ref().iter().rev() {
-            for i in (0..64).rev() {
-                res = res.square();
+    fn pow_vartime<S: AsRef<[u64]>>(&self, exp: S) -> Self { unreachable!() 
 
-                if ((*e >> i) & 1) == 1 {
-                    res.mul_assign(self);
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This represents an element of a non-binary prime field.
@@ -217,43 +217,43 @@ pub trait PrimeField: Field + From<u64> {
     /// # Security
     ///
     /// This method provides **no** constant-time guarantees.
-    fn from_str_vartime(s: &str) -> Option<Self> {
-        if s.is_empty() {
-            return None;
-        }
+    fn from_str_vartime(s: &str) -> Option<Self> { unreachable!() 
 
-        if s == "0" {
-            return Some(Self::ZERO);
-        }
 
-        let mut res = Self::ZERO;
 
-        let ten = Self::from(10);
 
-        let mut first_digit = true;
 
-        for c in s.chars() {
-            match c.to_digit(10) {
-                Some(c) => {
-                    if first_digit {
-                        if c == 0 {
-                            return None;
-                        }
 
-                        first_digit = false;
-                    }
 
-                    res.mul_assign(&ten);
-                    res.add_assign(&Self::from(u64::from(c)));
-                }
-                None => {
-                    return None;
-                }
-            }
-        }
 
-        Some(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Obtains a field element congruent to the integer `v`.
     ///
@@ -265,15 +265,15 @@ pub trait PrimeField: Field + From<u64> {
     ///
     /// If you want to deterministically sample a field element representing a value, use
     /// [`FromUniformBytes`] instead.
-    fn from_u128(v: u128) -> Self {
-        let lower = v as u64;
-        let upper = (v >> 64) as u64;
-        let mut tmp = Self::from(upper);
-        for _ in 0..64 {
-            tmp = tmp.double();
-        }
-        tmp + Self::from(lower)
-    }
+    fn from_u128(v: u128) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempts to convert a byte representation of a field element into an element of
     /// this prime field, failing if the input is not canonical (is not smaller than the
@@ -294,9 +294,9 @@ pub trait PrimeField: Field + From<u64> {
     ///
     /// This method provides **no** constant-time guarantees. Implementors of the
     /// `PrimeField` trait **may** optimise this method using non-constant-time logic.
-    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> {
-        Self::from_repr(repr).into()
-    }
+    fn from_repr_vartime(repr: Self::Repr) -> Option<Self> { unreachable!() 
+
+}
 
     /// Converts an element of the prime field into the standard byte representation for
     /// this field.

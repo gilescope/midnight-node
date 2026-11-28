@@ -15,67 +15,67 @@ pub struct ModuleType {
 
 impl ModuleType {
     /// Creates a new core module type.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Defines an import in this module type.
-    pub fn import(&mut self, module: &str, name: &str, ty: EntityType) -> &mut Self {
-        self.bytes.push(0x00);
-        module.encode(&mut self.bytes);
-        name.encode(&mut self.bytes);
-        ty.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn import(&mut self, module: &str, name: &str, ty: EntityType) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Define a type in this module type.
     ///
     /// The returned encoder must be used before adding another definition.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> CoreTypeEncoder<'_> {
-        self.bytes.push(0x01);
-        self.num_added += 1;
-        self.types_added += 1;
-        CoreTypeEncoder {
-            push_prefix_if_component_core_type: false,
-            bytes: &mut self.bytes,
-        }
-    }
+    pub fn ty(&mut self) -> CoreTypeEncoder<'_> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Defines an outer core type alias in this module type.
-    pub fn alias_outer_core_type(&mut self, count: u32, index: u32) -> &mut Self {
-        self.bytes.push(0x02);
-        self.bytes.push(CORE_TYPE_SORT);
-        self.bytes.push(0x01); // outer
-        count.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        self.num_added += 1;
-        self.types_added += 1;
-        self
-    }
+    pub fn alias_outer_core_type(&mut self, count: u32, index: u32) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Defines an export in this module type.
-    pub fn export(&mut self, name: &str, ty: EntityType) -> &mut Self {
-        self.bytes.push(0x03);
-        name.encode(&mut self.bytes);
-        ty.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn export(&mut self, name: &str, ty: EntityType) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Gets the number of types that have been added to this module type.
-    pub fn type_count(&self) -> u32 {
-        self.types_added
-    }
+    pub fn type_count(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for ModuleType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(0x50);
-        self.num_added.encode(sink);
-        sink.extend(&self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+}
 }
 
 /// Used to encode core types.
@@ -84,18 +84,18 @@ pub struct ComponentCoreTypeEncoder<'a>(pub(crate) &'a mut Vec<u8>);
 
 impl<'a> ComponentCoreTypeEncoder<'a> {
     /// Define a module type.
-    pub fn module(self, ty: &ModuleType) {
-        ty.encode(self.0);
-    }
+    pub fn module(self, ty: &ModuleType) { unreachable!() 
+
+}
 
     /// Define any core type other than a module type.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn core(self) -> CoreTypeEncoder<'a> {
-        CoreTypeEncoder {
-            bytes: self.0,
-            push_prefix_if_component_core_type: true,
-        }
-    }
+    pub fn core(self) -> CoreTypeEncoder<'a> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An encoder for the core type section of WebAssembly components.
@@ -122,40 +122,40 @@ pub struct CoreTypeSection {
 
 impl CoreTypeSection {
     /// Create a new core type section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of types in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Encode a type into this section.
     ///
     /// The returned encoder must be finished before adding another type.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> ComponentCoreTypeEncoder<'_> {
-        self.num_added += 1;
-        ComponentCoreTypeEncoder(&mut self.bytes)
-    }
+    pub fn ty(&mut self) -> ComponentCoreTypeEncoder<'_> { unreachable!() 
+
+
+}
 }
 
 impl Encode for CoreTypeSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for CoreTypeSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::CoreType.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Represents a component type.
@@ -170,111 +170,111 @@ pub struct ComponentType {
 
 impl ComponentType {
     /// Creates a new component type.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Define a core type in this component type.
     ///
     /// The returned encoder must be used before adding another definition.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn core_type(&mut self) -> ComponentCoreTypeEncoder<'_> {
-        self.bytes.push(0x00);
-        self.num_added += 1;
-        self.core_types_added += 1;
-        ComponentCoreTypeEncoder(&mut self.bytes)
-    }
+    pub fn core_type(&mut self) -> ComponentCoreTypeEncoder<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Define a type in this component type.
     ///
     /// The returned encoder must be used before adding another definition.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> {
-        self.bytes.push(0x01);
-        self.num_added += 1;
-        self.types_added += 1;
-        ComponentTypeEncoder(&mut self.bytes)
-    }
+    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Defines an alias for an exported item of a prior instance or an
     /// outer type.
-    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self {
-        self.bytes.push(0x02);
-        alias.encode(&mut self.bytes);
-        self.num_added += 1;
-        match &alias {
-            Alias::InstanceExport {
-                kind: ComponentExportKind::Type,
-                ..
-            }
-            | Alias::Outer {
-                kind: ComponentOuterAliasKind::Type,
-                ..
-            } => self.types_added += 1,
-            Alias::Outer {
-                kind: ComponentOuterAliasKind::CoreType,
-                ..
-            } => self.core_types_added += 1,
-            Alias::InstanceExport {
-                kind: ComponentExportKind::Instance,
-                ..
-            } => self.instances_added += 1,
-            _ => {}
-        }
-        self
-    }
+    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Defines an import in this component type.
-    pub fn import(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self {
-        self.bytes.push(0x03);
-        crate::encode_component_import_name(&mut self.bytes, name);
-        ty.encode(&mut self.bytes);
-        self.num_added += 1;
-        match ty {
-            ComponentTypeRef::Type(..) => self.types_added += 1,
-            ComponentTypeRef::Instance(..) => self.instances_added += 1,
-            _ => {}
-        }
-        self
-    }
+    pub fn import(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Defines an export in this component type.
-    pub fn export(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self {
-        self.bytes.push(0x04);
-        crate::encode_component_export_name(&mut self.bytes, name);
-        ty.encode(&mut self.bytes);
-        self.num_added += 1;
-        match ty {
-            ComponentTypeRef::Type(..) => self.types_added += 1,
-            ComponentTypeRef::Instance(..) => self.instances_added += 1,
-            _ => {}
-        }
-        self
-    }
+    pub fn export(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets the number of core types that have been added to this component type.
-    pub fn core_type_count(&self) -> u32 {
-        self.core_types_added
-    }
+    pub fn core_type_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of types that have been added or aliased in this component type.
-    pub fn type_count(&self) -> u32 {
-        self.types_added
-    }
+    pub fn type_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of instances that have been defined in this component
     /// type through imports, exports, or aliases.
-    pub fn instance_count(&self) -> u32 {
-        self.instances_added
-    }
+    pub fn instance_count(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for ComponentType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(0x41);
-        self.num_added.encode(sink);
-        sink.extend(&self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+}
 }
 
 /// Represents an instance type.
@@ -283,71 +283,71 @@ pub struct InstanceType(ComponentType);
 
 impl InstanceType {
     /// Creates a new instance type.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Define a core type in this instance type.
     ///
     /// The returned encoder must be used before adding another definition.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn core_type(&mut self) -> ComponentCoreTypeEncoder<'_> {
-        self.0.core_type()
-    }
+    pub fn core_type(&mut self) -> ComponentCoreTypeEncoder<'_> { unreachable!() 
+
+}
 
     /// Define a type in this instance type.
     ///
     /// The returned encoder must be used before adding another definition.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> {
-        self.0.ty()
-    }
+    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> { unreachable!() 
+
+}
 
     /// Defines an outer core type alias in this component type.
-    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self {
-        self.0.alias(alias);
-        self
-    }
+    pub fn alias(&mut self, alias: Alias<'_>) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Defines an export in this instance type.
-    pub fn export(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self {
-        self.0.export(name, ty);
-        self
-    }
+    pub fn export(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Gets the number of core types that have been added to this instance type.
-    pub fn core_type_count(&self) -> u32 {
-        self.0.core_types_added
-    }
+    pub fn core_type_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of types that have been added or aliased in this instance type.
-    pub fn type_count(&self) -> u32 {
-        self.0.types_added
-    }
+    pub fn type_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Gets the number of instances that have been imported or exported or
     /// aliased in this instance type.
-    pub fn instance_count(&self) -> u32 {
-        self.0.instances_added
-    }
+    pub fn instance_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns whether or not this instance type is empty.
-    pub fn is_empty(&self) -> bool {
-        self.0.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of entries added to this instance types.
-    pub fn len(&self) -> u32 {
-        self.0.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Encode for InstanceType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(0x42);
-        self.0.num_added.encode(sink);
-        sink.extend(&self.0.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+}
 }
 
 /// Used to encode component function types.
@@ -359,14 +359,14 @@ pub struct ComponentFuncTypeEncoder<'a> {
 }
 
 impl<'a> ComponentFuncTypeEncoder<'a> {
-    fn new(sink: &'a mut Vec<u8>) -> Self {
-        sink.push(0x40);
-        Self {
-            params_encoded: false,
-            results_encoded: false,
-            sink,
-        }
-    }
+    fn new(sink: &'a mut Vec<u8>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Defines named parameters.
     ///
@@ -381,17 +381,17 @@ impl<'a> ComponentFuncTypeEncoder<'a> {
         P: IntoIterator<Item = (&'b str, T)>,
         P::IntoIter: ExactSizeIterator,
         T: Into<ComponentValType>,
-    {
-        assert!(!self.params_encoded);
-        self.params_encoded = true;
-        let params = params.into_iter();
-        params.len().encode(self.sink);
-        for (name, ty) in params {
-            name.encode(self.sink);
-            ty.into().encode(self.sink);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Defines a single unnamed result.
     ///
@@ -401,26 +401,26 @@ impl<'a> ComponentFuncTypeEncoder<'a> {
     ///
     /// This method will panic if the function is called twice, called before
     /// the `params` method, or called in addition to the `results` method.
-    pub fn result(&mut self, ty: Option<ComponentValType>) -> &mut Self {
-        assert!(self.params_encoded);
-        assert!(!self.results_encoded);
-        self.results_encoded = true;
-        encode_resultlist(self.sink, ty);
-        self
-    }
+    pub fn result(&mut self, ty: Option<ComponentValType>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 }
 
-pub(crate) fn encode_resultlist(sink: &mut Vec<u8>, ty: Option<ComponentValType>) {
-    match ty {
-        Some(ty) => {
-            sink.push(0x00);
-            ty.encode(sink);
-        }
-        None => {
-            sink.push(0x01);
-            sink.push(0x00);
-        }
-    }
+pub(crate) fn encode_resultlist(sink: &mut Vec<u8>, ty: Option<ComponentValType>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Used to encode component and instance types.
@@ -429,40 +429,40 @@ pub struct ComponentTypeEncoder<'a>(&'a mut Vec<u8>);
 
 impl<'a> ComponentTypeEncoder<'a> {
     /// Define a component type.
-    pub fn component(self, ty: &ComponentType) {
-        ty.encode(self.0);
-    }
+    pub fn component(self, ty: &ComponentType) { unreachable!() 
+
+}
 
     /// Define an instance type.
-    pub fn instance(self, ty: &InstanceType) {
-        ty.encode(self.0);
-    }
+    pub fn instance(self, ty: &InstanceType) { unreachable!() 
+
+}
 
     /// Define a function type.
-    pub fn function(self) -> ComponentFuncTypeEncoder<'a> {
-        ComponentFuncTypeEncoder::new(self.0)
-    }
+    pub fn function(self) -> ComponentFuncTypeEncoder<'a> { unreachable!() 
+
+}
 
     /// Define a defined component type.
     ///
     /// The returned encoder must be used before adding another type.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn defined_type(self) -> ComponentDefinedTypeEncoder<'a> {
-        ComponentDefinedTypeEncoder(self.0)
-    }
+    pub fn defined_type(self) -> ComponentDefinedTypeEncoder<'a> { unreachable!() 
+
+}
 
     /// Define a resource type.
-    pub fn resource(self, rep: ValType, dtor: Option<u32>) {
-        self.0.push(0x3f);
-        rep.encode(self.0);
-        match dtor {
-            Some(i) => {
-                self.0.push(0x01);
-                i.encode(self.0);
-            }
-            None => self.0.push(0x00),
-        }
-    }
+    pub fn resource(self, rep: ValType, dtor: Option<u32>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a primitive component value type.
@@ -499,24 +499,24 @@ pub enum PrimitiveValType {
 }
 
 impl Encode for PrimitiveValType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(match self {
-            Self::Bool => 0x7f,
-            Self::S8 => 0x7e,
-            Self::U8 => 0x7d,
-            Self::S16 => 0x7c,
-            Self::U16 => 0x7b,
-            Self::S32 => 0x7a,
-            Self::U32 => 0x79,
-            Self::S64 => 0x78,
-            Self::U64 => 0x77,
-            Self::F32 => 0x76,
-            Self::F64 => 0x75,
-            Self::Char => 0x74,
-            Self::String => 0x73,
-            Self::ErrorContext => 0x64,
-        });
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a component value type.
@@ -531,18 +531,18 @@ pub enum ComponentValType {
 }
 
 impl Encode for ComponentValType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Self::Primitive(ty) => ty.encode(sink),
-            Self::Type(index) => (*index as i64).encode(sink),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<PrimitiveValType> for ComponentValType {
-    fn from(ty: PrimitiveValType) -> Self {
-        Self::Primitive(ty)
-    }
+    fn from(ty: PrimitiveValType) -> Self { unreachable!() 
+
+}
 }
 
 /// Used for encoding component defined types.
@@ -551,9 +551,9 @@ pub struct ComponentDefinedTypeEncoder<'a>(&'a mut Vec<u8>);
 
 impl ComponentDefinedTypeEncoder<'_> {
     /// Define a primitive value type.
-    pub fn primitive(self, ty: PrimitiveValType) {
-        ty.encode(self.0);
-    }
+    pub fn primitive(self, ty: PrimitiveValType) { unreachable!() 
+
+}
 
     /// Define a record type.
     pub fn record<'a, F, T>(self, fields: F)
@@ -561,44 +561,44 @@ impl ComponentDefinedTypeEncoder<'_> {
         F: IntoIterator<Item = (&'a str, T)>,
         F::IntoIter: ExactSizeIterator,
         T: Into<ComponentValType>,
-    {
-        let fields = fields.into_iter();
-        self.0.push(0x72);
-        fields.len().encode(self.0);
-        for (name, ty) in fields {
-            name.encode(self.0);
-            ty.into().encode(self.0);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Define a variant type.
     pub fn variant<'a, C>(self, cases: C)
     where
         C: IntoIterator<Item = (&'a str, Option<ComponentValType>, Option<u32>)>,
         C::IntoIter: ExactSizeIterator,
-    {
-        let cases = cases.into_iter();
-        self.0.push(0x71);
-        cases.len().encode(self.0);
-        for (name, ty, refines) in cases {
-            name.encode(self.0);
-            ty.encode(self.0);
-            refines.encode(self.0);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Define a list type.
-    pub fn list(self, ty: impl Into<ComponentValType>) {
-        self.0.push(0x70);
-        ty.into().encode(self.0);
-    }
+    pub fn list(self, ty: impl Into<ComponentValType>) { unreachable!() 
+
+
+}
 
     /// Define a fixed size list type.
-    pub fn fixed_size_list(self, ty: impl Into<ComponentValType>, elements: u32) {
-        self.0.push(0x67);
-        ty.into().encode(self.0);
-        elements.encode(self.0);
-    }
+    pub fn fixed_size_list(self, ty: impl Into<ComponentValType>, elements: u32) { unreachable!() 
+
+
+
+}
 
     /// Define a tuple type.
     pub fn tuple<I, T>(self, types: I)
@@ -606,79 +606,79 @@ impl ComponentDefinedTypeEncoder<'_> {
         I: IntoIterator<Item = T>,
         I::IntoIter: ExactSizeIterator,
         T: Into<ComponentValType>,
-    {
-        let types = types.into_iter();
-        self.0.push(0x6F);
-        types.len().encode(self.0);
-        for ty in types {
-            ty.into().encode(self.0);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Define a flags type.
     pub fn flags<'a, I>(self, names: I)
     where
         I: IntoIterator<Item = &'a str>,
         I::IntoIter: ExactSizeIterator,
-    {
-        let names = names.into_iter();
-        self.0.push(0x6E);
-        names.len().encode(self.0);
-        for name in names {
-            name.encode(self.0);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Define an enum type.
     pub fn enum_type<'a, I>(self, tags: I)
     where
         I: IntoIterator<Item = &'a str>,
         I::IntoIter: ExactSizeIterator,
-    {
-        let tags = tags.into_iter();
-        self.0.push(0x6D);
-        tags.len().encode(self.0);
-        for tag in tags {
-            tag.encode(self.0);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Define an option type.
-    pub fn option(self, ty: impl Into<ComponentValType>) {
-        self.0.push(0x6B);
-        ty.into().encode(self.0);
-    }
+    pub fn option(self, ty: impl Into<ComponentValType>) { unreachable!() 
+
+
+}
 
     /// Define a result type.
-    pub fn result(self, ok: Option<ComponentValType>, err: Option<ComponentValType>) {
-        self.0.push(0x6A);
-        ok.encode(self.0);
-        err.encode(self.0);
-    }
+    pub fn result(self, ok: Option<ComponentValType>, err: Option<ComponentValType>) { unreachable!() 
+
+
+
+}
 
     /// Define a `own` handle type
-    pub fn own(self, idx: u32) {
-        self.0.push(0x69);
-        idx.encode(self.0);
-    }
+    pub fn own(self, idx: u32) { unreachable!() 
+
+
+}
 
     /// Define a `borrow` handle type
-    pub fn borrow(self, idx: u32) {
-        self.0.push(0x68);
-        idx.encode(self.0);
-    }
+    pub fn borrow(self, idx: u32) { unreachable!() 
+
+
+}
 
     /// Define a `future` type with the specified payload.
-    pub fn future(self, payload: Option<ComponentValType>) {
-        self.0.push(0x65);
-        payload.encode(self.0);
-    }
+    pub fn future(self, payload: Option<ComponentValType>) { unreachable!() 
+
+
+}
 
     /// Define a `stream` type with the specified payload.
-    pub fn stream(self, payload: Option<ComponentValType>) {
-        self.0.push(0x66);
-        payload.encode(self.0);
-    }
+    pub fn stream(self, payload: Option<ComponentValType>) { unreachable!() 
+
+
+}
 }
 
 /// An encoder for the type section of WebAssembly components.
@@ -714,69 +714,69 @@ pub struct ComponentTypeSection {
 
 impl ComponentTypeSection {
     /// Create a new component type section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of types in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Encode a type into this section.
     ///
     /// The returned encoder must be finished before adding another type.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> {
-        self.num_added += 1;
-        ComponentTypeEncoder(&mut self.bytes)
-    }
+    pub fn ty(&mut self) -> ComponentTypeEncoder<'_> { unreachable!() 
+
+
+}
 
     /// Define a component type in this type section.
-    pub fn component(&mut self, ty: &ComponentType) -> &mut Self {
-        self.ty().component(ty);
-        self
-    }
+    pub fn component(&mut self, ty: &ComponentType) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Define an instance type in this type section.
-    pub fn instance(&mut self, ty: &InstanceType) -> &mut Self {
-        self.ty().instance(ty);
-        self
-    }
+    pub fn instance(&mut self, ty: &InstanceType) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Define a function type in this type section.
-    pub fn function(&mut self) -> ComponentFuncTypeEncoder<'_> {
-        self.ty().function()
-    }
+    pub fn function(&mut self) -> ComponentFuncTypeEncoder<'_> { unreachable!() 
+
+}
 
     /// Add a component defined type to this type section.
     ///
     /// The returned encoder must be used before adding another type.
     #[must_use = "the encoder must be used to encode the type"]
-    pub fn defined_type(&mut self) -> ComponentDefinedTypeEncoder<'_> {
-        self.ty().defined_type()
-    }
+    pub fn defined_type(&mut self) -> ComponentDefinedTypeEncoder<'_> { unreachable!() 
+
+}
 
     /// Defines a new resource type.
-    pub fn resource(&mut self, rep: ValType, dtor: Option<u32>) -> &mut Self {
-        self.ty().resource(rep, dtor);
-        self
-    }
+    pub fn resource(&mut self, rep: ValType, dtor: Option<u32>) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl Encode for ComponentTypeSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ComponentTypeSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Type.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

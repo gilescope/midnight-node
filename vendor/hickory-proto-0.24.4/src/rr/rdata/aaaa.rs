@@ -49,27 +49,27 @@ impl AAAA {
 }
 
 impl RecordData for AAAA {
-    fn try_from_rdata(data: RData) -> Result<Self, crate::rr::RData> {
-        match data {
-            RData::AAAA(ipv4) => Ok(ipv4),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, crate::rr::RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::AAAA(ipv6) => Some(ipv6),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::A
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::AAAA(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl BinEncodable for AAAA {
@@ -108,14 +108,14 @@ impl<'r> BinDecodable<'r> for AAAA {
 /// Read the RData from the given Decoder
 #[allow(clippy::many_single_char_names)]
 #[deprecated(note = "use the BinDecodable::read method instead")]
-pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<AAAA> {
-    <AAAA as BinDecodable>::read(decoder)
+pub fn read(decoder: &mut BinDecoder<'_>) -> ProtoResult<AAAA> { unreachable!() 
+
 }
 
 /// Write the RData from the given Decoder
 #[deprecated(note = "use the BinEncodable::emit method instead")]
-pub fn emit(encoder: &mut BinEncoder<'_>, address: &Ipv6Addr) -> ProtoResult<()> {
-    BinEncodable::emit(&AAAA::from(*address), encoder)
+pub fn emit(encoder: &mut BinEncoder<'_>, address: &Ipv6Addr) -> ProtoResult<()> { unreachable!() 
+
 }
 
 impl From<Ipv6Addr> for AAAA {
@@ -146,9 +146,9 @@ impl fmt::Display for AAAA {
 
 impl str::FromStr for AAAA {
     type Err = AddrParseError;
-    fn from_str(s: &str) -> Result<Self, AddrParseError> {
-        Ipv6Addr::from_str(s).map(From::from)
-    }
+    fn from_str(s: &str) -> Result<Self, AddrParseError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

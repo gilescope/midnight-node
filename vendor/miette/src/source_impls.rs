@@ -15,86 +15,86 @@ fn context_info<'a>(
     span: &SourceSpan,
     context_lines_before: usize,
     context_lines_after: usize,
-) -> Result<MietteSpanContents<'a>, MietteError> {
-    let mut offset = 0usize;
-    let mut line_count = 0usize;
-    let mut start_line = 0usize;
-    let mut start_column = 0usize;
-    let mut before_lines_starts = VecDeque::new();
-    let mut current_line_start = 0usize;
-    let mut end_lines = 0usize;
-    let mut post_span = false;
-    let mut post_span_got_newline = false;
-    let mut iter = input.iter().copied().peekable();
-    while let Some(char) = iter.next() {
-        if matches!(char, b'\r' | b'\n') {
-            line_count += 1;
-            if char == b'\r' && iter.next_if_eq(&b'\n').is_some() {
-                offset += 1;
-            }
-            if offset < span.offset() {
-                // We're before the start of the span.
-                start_column = 0;
-                before_lines_starts.push_back(current_line_start);
-                if before_lines_starts.len() > context_lines_before {
-                    start_line += 1;
-                    before_lines_starts.pop_front();
-                }
-            } else if offset >= span.offset() + span.len().saturating_sub(1) {
-                // We're after the end of the span, but haven't necessarily
-                // started collecting end lines yet (we might still be
-                // collecting context lines).
-                if post_span {
-                    start_column = 0;
-                    if post_span_got_newline {
-                        end_lines += 1;
-                    } else {
-                        post_span_got_newline = true;
-                    }
-                    if end_lines >= context_lines_after {
-                        offset += 1;
-                        break;
-                    }
-                }
-            }
-            current_line_start = offset + 1;
-        } else if offset < span.offset() {
-            start_column += 1;
-        }
+) -> Result<MietteSpanContents<'a>, MietteError> { unreachable!() 
 
-        if offset >= (span.offset() + span.len()).saturating_sub(1) {
-            post_span = true;
-            if end_lines >= context_lines_after {
-                offset += 1;
-                break;
-            }
-        }
 
-        offset += 1;
-    }
 
-    if offset >= (span.offset() + span.len()).saturating_sub(1) {
-        let starting_offset = before_lines_starts.front().copied().unwrap_or_else(|| {
-            if context_lines_before == 0 {
-                span.offset()
-            } else {
-                0
-            }
-        });
-        Ok(MietteSpanContents::new(
-            &input[starting_offset..offset],
-            (starting_offset, offset - starting_offset).into(),
-            start_line,
-            if context_lines_before == 0 {
-                start_column
-            } else {
-                0
-            },
-            line_count,
-        ))
-    } else {
-        Err(MietteError::OutOfBounds)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl SourceCode for [u8] {
@@ -103,10 +103,10 @@ impl SourceCode for [u8] {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        let contents = context_info(self, span, context_lines_before, context_lines_after)?;
-        Ok(Box::new(contents))
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+
+}
 }
 
 impl<'src> SourceCode for &'src [u8] {
@@ -115,9 +115,9 @@ impl<'src> SourceCode for &'src [u8] {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        <[u8] as SourceCode>::read_span(self, span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+}
 }
 
 impl SourceCode for Vec<u8> {
@@ -126,9 +126,9 @@ impl SourceCode for Vec<u8> {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        <[u8] as SourceCode>::read_span(self, span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+}
 }
 
 impl SourceCode for str {
@@ -137,14 +137,14 @@ impl SourceCode for str {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        <[u8] as SourceCode>::read_span(
-            self.as_bytes(),
-            span,
-            context_lines_before,
-            context_lines_after,
-        )
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Makes `src: &'static str` or `struct S<'a> { src: &'a str }` usable.
@@ -154,9 +154,9 @@ impl<'s> SourceCode for &'s str {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        <str as SourceCode>::read_span(self, span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+}
 }
 
 impl SourceCode for String {
@@ -165,9 +165,9 @@ impl SourceCode for String {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        <str as SourceCode>::read_span(self, span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + SourceCode> SourceCode for Arc<T> {
@@ -176,10 +176,10 @@ impl<T: ?Sized + SourceCode> SourceCode for Arc<T> {
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        self.as_ref()
-            .read_span(span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+
+}
 }
 
 impl<T: ?Sized + SourceCode + ToOwned> SourceCode for Cow<'_, T>
@@ -196,10 +196,10 @@ where
         span: &SourceSpan,
         context_lines_before: usize,
         context_lines_after: usize,
-    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> {
-        self.as_ref()
-            .read_span(span, context_lines_before, context_lines_after)
-    }
+    ) -> Result<Box<dyn SpanContents<'a> + 'a>, MietteError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

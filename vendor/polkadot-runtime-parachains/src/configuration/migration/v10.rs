@@ -81,57 +81,57 @@ pub struct V10HostConfiguration<BlockNumber> {
 }
 
 impl<BlockNumber: Default + From<u32>> Default for V10HostConfiguration<BlockNumber> {
-	fn default() -> Self {
-		Self {
-			async_backing_params: AsyncBackingParams {
-				max_candidate_depth: 0,
-				allowed_ancestry_len: 0,
-			},
-			group_rotation_frequency: 1u32.into(),
-			paras_availability_period: 1u32.into(),
-			no_show_slots: 1u32.into(),
-			validation_upgrade_cooldown: Default::default(),
-			validation_upgrade_delay: 2u32.into(),
-			code_retention_period: Default::default(),
-			max_code_size: Default::default(),
-			max_pov_size: Default::default(),
-			max_head_data_size: Default::default(),
-			on_demand_cores: Default::default(),
-			on_demand_retries: Default::default(),
-			scheduling_lookahead: 1,
-			max_validators_per_core: Default::default(),
-			max_validators: None,
-			dispute_period: 6,
-			dispute_post_conclusion_acceptance_period: 100.into(),
-			n_delay_tranches: Default::default(),
-			zeroth_delay_tranche_width: Default::default(),
-			needed_approvals: Default::default(),
-			relay_vrf_modulo_samples: Default::default(),
-			max_upward_queue_count: Default::default(),
-			max_upward_queue_size: Default::default(),
-			max_downward_message_size: Default::default(),
-			max_upward_message_size: Default::default(),
-			max_upward_message_num_per_candidate: Default::default(),
-			hrmp_sender_deposit: Default::default(),
-			hrmp_recipient_deposit: Default::default(),
-			hrmp_channel_max_capacity: Default::default(),
-			hrmp_channel_max_total_size: Default::default(),
-			hrmp_max_parachain_inbound_channels: Default::default(),
-			hrmp_channel_max_message_size: Default::default(),
-			hrmp_max_parachain_outbound_channels: Default::default(),
-			hrmp_max_message_num_per_candidate: Default::default(),
-			pvf_voting_ttl: 2u32.into(),
-			minimum_validation_upgrade_delay: 2.into(),
-			executor_params: Default::default(),
-			on_demand_queue_max_size: ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
-			on_demand_base_fee: 10_000_000u128,
-			on_demand_fee_variability: Perbill::from_percent(3),
-			on_demand_target_queue_utilization: Perbill::from_percent(25),
-			on_demand_ttl: 5u32.into(),
-			minimum_backing_votes: LEGACY_MIN_BACKING_VOTES,
-			node_features: NodeFeatures::EMPTY,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 mod v9 {
@@ -167,25 +167,25 @@ mod v10 {
 pub struct VersionUncheckedMigrateToV10<T>(core::marker::PhantomData<T>);
 impl<T: Config> UncheckedOnRuntimeUpgrade for VersionUncheckedMigrateToV10<T> {
 	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running pre_upgrade() for HostConfiguration MigrateToV10");
-		Ok(Vec::new())
-	}
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-	fn on_runtime_upgrade() -> Weight {
-		migrate_to_v10::<T>()
-	}
+
+}
+
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		log::trace!(target: crate::configuration::LOG_TARGET, "Running post_upgrade() for HostConfiguration MigrateToV10");
-		ensure!(
-			Pallet::<T>::on_chain_storage_version() >= StorageVersion::new(10),
-			"Storage version should be >= 10 after the migration"
-		);
+	fn post_upgrade(_state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+
+
+}
 }
 
 pub type MigrateToV10<T> = frame_support::migrations::VersionedMigration<
@@ -250,25 +250,25 @@ fn translate<T: Config>(pre: V9HostConfiguration<BlockNumberFor<T>>) -> V10HostC
 	}
 }
 
-fn migrate_to_v10<T: Config>() -> Weight {
-	let v9 = v9::ActiveConfig::<T>::get()
-		.defensive_proof("Could not decode old config")
-		.unwrap_or_default();
-	let v10 = translate::<T>(v9);
-	v10::ActiveConfig::<T>::set(Some(v10));
+fn migrate_to_v10<T: Config>() -> Weight { unreachable!() 
 
-	// Allowed to be empty.
-	let pending_v9 = v9::PendingConfigs::<T>::get().unwrap_or_default();
-	let mut pending_v10 = Vec::new();
 
-	for (session, v9) in pending_v9.into_iter() {
-		let v10 = translate::<T>(v9);
-		pending_v10.push((session, v10));
-	}
-	v10::PendingConfigs::<T>::set(Some(pending_v10.clone()));
 
-	let num_configs = (pending_v10.len() + 1) as u64;
-	T::DbWeight::get().reads_writes(num_configs, num_configs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

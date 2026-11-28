@@ -51,9 +51,9 @@ impl fmt::Display for Table {
 }
 
 impl Default for Table {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Table {
@@ -87,12 +87,12 @@ impl Table {
 
     /// This is an alternative `fmt` function, which simply removes any trailing whitespaces.
     /// Trailing whitespaces often occur, when using tables without a right border.
-    pub fn trim_fmt(&self) -> String {
-        self.lines()
-            .map(|line| line.trim_end().to_string())
-            .collect::<Vec<_>>()
-            .join("\n")
-    }
+    pub fn trim_fmt(&self) -> String { unreachable!() 
+
+
+
+
+}
 
     /// This is an alternative to `fmt`, but rather returns an iterator to each line, rather than
     /// one String separated by newlines.
@@ -132,10 +132,10 @@ impl Table {
     ///
     /// assert_eq!(table.column_count(), 3);
     /// ```
-    pub fn column_count(&mut self) -> usize {
-        self.discover_columns();
-        self.columns.len()
-    }
+    pub fn column_count(&mut self) -> usize { unreachable!() 
+
+
+}
 
     /// Add a new row to the table.
     ///
@@ -166,13 +166,13 @@ impl Table {
     where
         P: Fn(usize, &T) -> bool,
         T: Into<Row>,
-    {
-        if predicate(self.rows.len(), &row) {
-            return self.add_row(row);
-        }
+    { unreachable!() 
 
-        self
-    }
+
+
+
+
+}
 
     /// Add multiple rows to the table.
     ///
@@ -187,16 +187,16 @@ impl Table {
     where
         I: IntoIterator,
         I::Item: Into<Row>,
-    {
-        for row in rows.into_iter() {
-            let mut row = row.into();
-            self.autogenerate_columns(&row);
-            row.index = Some(self.rows.len());
-            self.rows.push(row);
-        }
+    { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+
+}
 
     /// Add multiple rows to the table if the predicate evaluates to `true`.
     ///
@@ -212,13 +212,13 @@ impl Table {
         P: Fn(usize, &I) -> bool,
         I: IntoIterator,
         I::Item: Into<Row>,
-    {
-        if predicate(self.rows.len(), &rows) {
-            return self.add_rows(rows);
-        }
+    { unreachable!() 
 
-        self
-    }
+
+
+
+
+}
 
     /// Returns the number of currently present rows.
     ///
@@ -230,9 +230,9 @@ impl Table {
     ///
     /// assert_eq!(table.row_count(), 1);
     /// ```
-    pub fn row_count(&self) -> usize {
-        self.rows.len()
-    }
+    pub fn row_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns if the table is empty (contains no data rows).
     ///
@@ -245,18 +245,18 @@ impl Table {
     /// table.add_row(vec!["One", "Two"]);
     /// assert!(!table.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.rows.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Enforce a max width that should be used in combination with [dynamic content
     /// arrangement](ContentArrangement::Dynamic).\ This is usually not necessary, if you plan
     /// to output your table to a tty, since the terminal width can be automatically determined.
-    pub fn set_width(&mut self, width: u16) -> &mut Self {
-        self.width = Some(width);
+    pub fn set_width(&mut self, width: u16) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Get the expected width of the table.
     ///
@@ -267,19 +267,19 @@ impl Table {
     /// This implies that both the [Dynamic](ContentArrangement::Dynamic) mode and the
     /// [Percentage](crate::style::Width::Percentage) constraint won't work.
     #[cfg(feature = "tty")]
-    pub fn width(&self) -> Option<u16> {
-        if let Some(width) = self.width {
-            Some(width)
-        } else if self.is_tty() {
-            if let Ok((width, _)) = crossterm::terminal::size() {
-                Some(width)
-            } else {
-                None
-            }
-        } else {
-            None
-        }
-    }
+    pub fn width(&self) -> Option<u16> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(feature = "tty"))]
     pub fn width(&self) -> Option<u16> {
@@ -294,36 +294,36 @@ impl Table {
     /// let mut table = Table::new();
     /// table.set_content_arrangement(ContentArrangement::Dynamic);
     /// ```
-    pub fn set_content_arrangement(&mut self, arrangement: ContentArrangement) -> &mut Self {
-        self.arrangement = arrangement;
+    pub fn set_content_arrangement(&mut self, arrangement: ContentArrangement) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Get the current content arrangement of the table.
-    pub fn content_arrangement(&self) -> ContentArrangement {
-        self.arrangement.clone()
-    }
+    pub fn content_arrangement(&self) -> ContentArrangement { unreachable!() 
+
+}
 
     /// Set the delimiter used to split text in all cells.
     ///
     /// A custom delimiter on a cell in will overwrite the column's delimiter.\
     /// Normal text uses spaces (` `) as delimiters. This is necessary to help comfy-table
     /// understand the concept of _words_.
-    pub fn set_delimiter(&mut self, delimiter: char) -> &mut Self {
-        self.delimiter = Some(delimiter);
+    pub fn set_delimiter(&mut self, delimiter: char) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Set the truncation indicator for cells that are too long to be displayed.
     ///
     /// Set it to "…" for example to use an ellipsis that only takes up one character.
-    pub fn set_truncation_indicator(&mut self, indicator: &str) -> &mut Self {
-        self.truncation_indicator = indicator.to_string();
+    pub fn set_truncation_indicator(&mut self, indicator: &str) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// In case you are sure you don't want export tables to a tty or you experience
     /// problems with tty specific code, you can enforce a non_tty mode.
@@ -336,42 +336,42 @@ impl Table {
     /// If you use the [dynamic content arrangement](ContentArrangement::Dynamic),
     /// you need to set the width of your desired table manually with [set_width](Table::set_width).
     #[cfg(feature = "tty")]
-    pub fn force_no_tty(&mut self) -> &mut Self {
-        self.no_tty = true;
+    pub fn force_no_tty(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Use this function to check whether `stderr` is a tty.
     ///
     /// The default is `stdout`.
     #[cfg(feature = "tty")]
-    pub fn use_stderr(&mut self) -> &mut Self {
-        self.use_stderr = true;
+    pub fn use_stderr(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Returns whether the table will be handled as if it's printed to a tty.
     ///
     /// By default, comfy-table looks at `stdout` and checks whether it's a tty.
     /// This behavior can be changed via [Table::force_no_tty] and [Table::use_stderr].
     #[cfg(feature = "tty")]
-    pub fn is_tty(&self) -> bool {
-        use std::io::IsTerminal;
+    pub fn is_tty(&self) -> bool { unreachable!() 
 
-        if self.no_tty {
-            return false;
-        }
 
-        *self.is_tty_cache.get_or_init(|| {
-            if self.use_stderr {
-                std::io::stderr().is_terminal()
-            } else {
-                std::io::stdout().is_terminal()
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Enforce terminal styling.
     ///
@@ -384,29 +384,29 @@ impl Table {
     /// table.force_no_tty().enforce_styling();
     /// ```
     #[cfg(feature = "tty")]
-    pub fn enforce_styling(&mut self) -> &mut Self {
-        self.enforce_styling = true;
+    pub fn enforce_styling(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Returns whether the content of this table should be styled with the current settings and
     /// environment.
     #[cfg(feature = "tty")]
-    pub fn should_style(&self) -> bool {
-        if self.enforce_styling {
-            return true;
-        }
-        self.is_tty()
-    }
+    pub fn should_style(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// By default, the whole content of a cells will be styled.
     /// Calling this function disables this behavior for all cells, resulting in
     /// only the text of cells being styled.
     #[cfg(feature = "tty")]
-    pub fn style_text_only(&mut self) {
-        self.style_text_only = true;
-    }
+    pub fn style_text_only(&mut self) { unreachable!() 
+
+}
 
     /// Convenience method to set a [ColumnConstraint] for all columns at once.
     /// Constraints are used to influence the way the columns will be arranged.
@@ -429,18 +429,18 @@ impl Table {
     pub fn set_constraints<T: IntoIterator<Item = ColumnConstraint>>(
         &mut self,
         constraints: T,
-    ) -> &mut Self {
-        let mut constraints = constraints.into_iter();
-        for column in self.column_iter_mut() {
-            if let Some(constraint) = constraints.next() {
-                column.set_constraint(constraint);
-            } else {
-                break;
-            }
-        }
+    ) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// This function creates a TableStyle from a given preset string.\
     /// Preset strings can be found in `styling::presets::*`.
@@ -489,19 +489,19 @@ impl Table {
     ///
     /// assert_eq!(UTF8_FULL, table.current_style_as_preset())
     /// ```
-    pub fn current_style_as_preset(&mut self) -> String {
-        let components = TableComponent::iter();
-        let mut preset_string = String::new();
+    pub fn current_style_as_preset(&mut self) -> String { unreachable!() 
 
-        for component in components {
-            match self.style(component) {
-                None => preset_string.push(' '),
-                Some(character) => preset_string.push(character),
-            }
-        }
 
-        preset_string
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Modify a preset with a modifier string from [modifiers](crate::style::modifiers).
     ///
@@ -515,24 +515,24 @@ impl Table {
     /// table.load_preset(UTF8_FULL);
     /// table.apply_modifier(UTF8_ROUND_CORNERS);
     /// ```
-    pub fn apply_modifier(&mut self, modifier: &str) -> &mut Self {
-        let mut components = TableComponent::iter();
+    pub fn apply_modifier(&mut self, modifier: &str) -> &mut Self { unreachable!() 
 
-        for character in modifier.chars() {
-            // Skip spaces while applying modifiers.
-            if character == ' ' {
-                components.next();
-                continue;
-            }
-            if let Some(component) = components.next() {
-                self.set_style(component, character);
-            } else {
-                break;
-            }
-        }
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define the char that will be used to draw a specific component.\
     /// Look at [TableComponent] to see all stylable components
@@ -577,9 +577,9 @@ impl Table {
     /// let mut table = Table::new();
     /// assert_eq!(table.style(TopLeftCorner), Some('+'));
     /// ```
-    pub fn style(&mut self, component: TableComponent) -> Option<char> {
-        self.style.get(&component).copied()
-    }
+    pub fn style(&mut self, component: TableComponent) -> Option<char> { unreachable!() 
+
+}
 
     /// Remove the style for a specific component of the table.\
     /// By default, a space will be used as a placeholder instead.\
@@ -592,19 +592,19 @@ impl Table {
     }
 
     /// Get a reference to a specific column.
-    pub fn column(&self, index: usize) -> Option<&Column> {
-        self.columns.get(index)
-    }
+    pub fn column(&self, index: usize) -> Option<&Column> { unreachable!() 
+
+}
 
     /// Get a mutable reference to a specific column.
-    pub fn column_mut(&mut self, index: usize) -> Option<&mut Column> {
-        self.columns.get_mut(index)
-    }
+    pub fn column_mut(&mut self, index: usize) -> Option<&mut Column> { unreachable!() 
+
+}
 
     /// Iterator over all columns
-    pub fn column_iter(&self) -> Iter<'_, Column> {
-        self.columns.iter()
-    }
+    pub fn column_iter(&self) -> Iter<'_, Column> { unreachable!() 
+
+}
 
     /// Get a mutable iterator over all columns.
     ///
@@ -630,9 +630,9 @@ impl Table {
     ///     column.set_constraint(*constraint);
     /// }
     /// ```
-    pub fn column_iter_mut(&mut self) -> IterMut<'_, Column> {
-        self.columns.iter_mut()
-    }
+    pub fn column_iter_mut(&mut self) -> IterMut<'_, Column> { unreachable!() 
+
+}
 
     /// Get a mutable iterator over cells of a column.
     /// The iterator returns a nested `Option<Option<Cell>>`, since there might be
@@ -652,13 +652,13 @@ impl Table {
     /// assert_eq!(cell_iter.next().unwrap().unwrap().content(), "Fifth");
     /// assert!(cell_iter.next().is_none());
     /// ```
-    pub fn column_cells_iter(&self, column_index: usize) -> ColumnCellIter<'_> {
-        ColumnCellIter {
-            rows: &self.rows,
-            column_index,
-            row_index: 0,
-        }
-    }
+    pub fn column_cells_iter(&self, column_index: usize) -> ColumnCellIter<'_> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get a mutable iterator over cells of a column, including the header cell.
     /// The header cell will be the very first cell returned.
@@ -695,19 +695,19 @@ impl Table {
     }
 
     /// Reference to a specific row
-    pub fn row(&self, index: usize) -> Option<&Row> {
-        self.rows.get(index)
-    }
+    pub fn row(&self, index: usize) -> Option<&Row> { unreachable!() 
+
+}
 
     /// Mutable reference to a specific row
-    pub fn row_mut(&mut self, index: usize) -> Option<&mut Row> {
-        self.rows.get_mut(index)
-    }
+    pub fn row_mut(&mut self, index: usize) -> Option<&mut Row> { unreachable!() 
+
+}
 
     /// Iterator over all rows
-    pub fn row_iter(&self) -> Iter<'_, Row> {
-        self.rows.iter()
-    }
+    pub fn row_iter(&self) -> Iter<'_, Row> { unreachable!() 
+
+}
 
     /// Get a mutable iterator over all rows.
     ///
@@ -722,9 +722,9 @@ impl Table {
     /// }
     /// assert!(table.row_iter_mut().len() == 1);
     /// ```
-    pub fn row_iter_mut(&mut self) -> IterMut<'_, Row> {
-        self.rows.iter_mut()
-    }
+    pub fn row_iter_mut(&mut self) -> IterMut<'_, Row> { unreachable!() 
+
+}
 
     /// Return a vector representing the maximum amount of characters in any line of this column.\
     ///
@@ -788,15 +788,15 @@ impl Table {
     ///
     /// To make sure everything works as expected, just call this function if you're adding cells
     /// to rows that're already added to the table.
-    pub fn discover_columns(&mut self) {
-        for row in self.rows.iter() {
-            if row.cell_count() > self.columns.len() {
-                for index in self.columns.len()..row.cell_count() {
-                    self.columns.push(Column::new(index));
-                }
-            }
-        }
-    }
+    pub fn discover_columns(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over cells of a specific column.
@@ -810,17 +810,17 @@ pub struct ColumnCellIter<'a> {
 
 impl<'a> Iterator for ColumnCellIter<'a> {
     type Item = Option<&'a Cell>;
-    fn next(&mut self) -> Option<Option<&'a Cell>> {
-        // Check if there's a next row
-        if let Some(row) = self.rows.get(self.row_index) {
-            self.row_index += 1;
+    fn next(&mut self) -> Option<Option<&'a Cell>> { unreachable!() 
 
-            // Return the cell (if it exists).
-            return Some(row.cells.get(self.column_index));
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over cells of a specific column.

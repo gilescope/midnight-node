@@ -42,10 +42,10 @@ impl<T: SimdRealField> Rotation2<T> {
     ///
     /// assert_relative_eq!(rot * Point2::new(3.0, 4.0), Point2::new(-4.0, 3.0));
     /// ```
-    pub fn new(angle: T) -> Self {
-        let (sia, coa) = angle.simd_sin_cos();
-        Self::from_matrix_unchecked(Matrix2::new(coa.clone(), -sia.clone(), sia, coa))
-    }
+    pub fn new(angle: T) -> Self { unreachable!() 
+
+
+}
 
     /// Builds a 2 dimensional rotation matrix from an angle in radian wrapped in a 1-dimensional vector.
     ///
@@ -53,9 +53,9 @@ impl<T: SimdRealField> Rotation2<T> {
     /// This is generally used in the context of generic programming. Using
     /// the `::new(angle)` method instead is more common.
     #[inline]
-    pub fn from_scaled_axis<SB: Storage<T, U1>>(axisangle: Vector<T, U1, SB>) -> Self {
-        Self::new(axisangle[0].clone())
-    }
+    pub fn from_scaled_axis<SB: Storage<T, U1>>(axisangle: Vector<T, U1, SB>) -> Self { unreachable!() 
+
+}
 }
 
 /// # Construction from an existing 2D matrix or rotations
@@ -66,10 +66,10 @@ impl<T: SimdRealField> Rotation2<T> {
     /// orthonormal basis, i.e., all vectors are normalized, and the are
     /// all orthogonal to each other. These invariants are not checked
     /// by this method.
-    pub fn from_basis_unchecked(basis: &[Vector2<T>; 2]) -> Self {
-        let mat = Matrix2::from_columns(&basis[..]);
-        Self::from_matrix_unchecked(mat)
-    }
+    pub fn from_basis_unchecked(basis: &[Vector2<T>; 2]) -> Self { unreachable!() 
+
+
+}
 
     /// Builds a rotation matrix by extracting the rotation part of the given transformation `m`.
     ///
@@ -79,9 +79,9 @@ impl<T: SimdRealField> Rotation2<T> {
     pub fn from_matrix(m: &Matrix2<T>) -> Self
     where
         T: RealField,
-    {
-        Self::from_matrix_eps(m, T::default_epsilon(), 0, Self::identity())
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a rotation matrix by extracting the rotation part of the given transformation `m`.
     ///
@@ -98,27 +98,27 @@ impl<T: SimdRealField> Rotation2<T> {
     pub fn from_matrix_eps(m: &Matrix2<T>, eps: T, mut max_iter: usize, guess: Self) -> Self
     where
         T: RealField,
-    {
-        if max_iter == 0 {
-            max_iter = usize::MAX;
-        }
+    { unreachable!() 
 
-        let mut rot = guess.into_inner();
 
-        for _ in 0..max_iter {
-            let axis = rot.column(0).perp(&m.column(0)) + rot.column(1).perp(&m.column(1));
-            let denom = rot.column(0).dot(&m.column(0)) + rot.column(1).dot(&m.column(1));
 
-            let angle = axis / (denom.abs() + T::default_epsilon());
-            if angle.clone().abs() > eps {
-                rot = Self::new(angle) * rot;
-            } else {
-                break;
-            }
-        }
 
-        Self::from_matrix_unchecked(rot)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The rotation matrix required to align `a` and `b` but with its angle.
     ///
@@ -140,9 +140,9 @@ impl<T: SimdRealField> Rotation2<T> {
         T: RealField,
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        crate::convert(UnitComplex::rotation_between(a, b).to_rotation_matrix())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -168,9 +168,9 @@ impl<T: SimdRealField> Rotation2<T> {
         T: RealField,
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        crate::convert(UnitComplex::scaled_rotation_between(a, b, s).to_rotation_matrix())
-    }
+    { unreachable!() 
+
+}
 
     /// The rotation matrix needed to make `self` and `other` coincide.
     ///
@@ -189,9 +189,9 @@ impl<T: SimdRealField> Rotation2<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn rotation_to(&self, other: &Self) -> Self {
-        other * self.inverse()
-    }
+    pub fn rotation_to(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     /// Ensure this rotation is an orthonormal rotation matrix. This is useful when repeated
     /// computations might cause the matrix from progressively not being orthonormal anymore.
@@ -199,12 +199,12 @@ impl<T: SimdRealField> Rotation2<T> {
     pub fn renormalize(&mut self)
     where
         T: RealField,
-    {
-        let mut c = UnitComplex::from(self.clone());
-        let _ = c.renormalize();
+    { unreachable!() 
 
-        *self = Self::from_matrix_eps(self.matrix(), T::default_epsilon(), 0, c.into())
-    }
+
+
+
+}
 
     /// Raise the rotation to a given floating power, i.e., returns the rotation with the angle
     /// of `self` multiplied by `n`.
@@ -219,9 +219,9 @@ impl<T: SimdRealField> Rotation2<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn powf(&self, n: T) -> Self {
-        Self::new(self.angle() * n)
-    }
+    pub fn powf(&self, n: T) -> Self { unreachable!() 
+
+}
 }
 
 /// # 2D angle extraction
@@ -237,11 +237,11 @@ impl<T: SimdRealField> Rotation2<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn angle(&self) -> T {
-        self.matrix()[(1, 0)]
-            .clone()
-            .simd_atan2(self.matrix()[(0, 0)].clone())
-    }
+    pub fn angle(&self) -> T { unreachable!() 
+
+
+
+}
 
     /// The rotation angle needed to make `self` and `other` coincide.
     ///
@@ -255,9 +255,9 @@ impl<T: SimdRealField> Rotation2<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn angle_to(&self, other: &Self) -> T {
-        self.rotation_to(other).angle()
-    }
+    pub fn angle_to(&self, other: &Self) -> T { unreachable!() 
+
+}
 
     /// The rotation angle returned as a 1-dimensional vector.
     ///
@@ -265,9 +265,9 @@ impl<T: SimdRealField> Rotation2<T> {
     /// the `.angle()` method instead is more common.
     #[inline]
     #[must_use]
-    pub fn scaled_axis(&self) -> SVector<T, 1> {
-        Vector1::new(self.angle())
-    }
+    pub fn scaled_axis(&self) -> SVector<T, 1> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -278,10 +278,10 @@ where
 {
     /// Generate a uniformly distributed random rotation.
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Rotation2<T> {
-        let twopi = Uniform::new(T::zero(), T::simd_two_pi());
-        Rotation2::new(rng.sample(twopi))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Rotation2<T> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -291,9 +291,9 @@ where
     Owned<T, U2, U2>: Send,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        Self::new(T::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+}
 }
 
 /*
@@ -329,11 +329,11 @@ where
     /// // A zero vector yields an identity.
     /// assert_eq!(Rotation3::new(Vector3::<f32>::zeros()), Rotation3::identity());
     /// ```
-    pub fn new<SB: Storage<T, U3>>(axisangle: Vector<T, U3, SB>) -> Self {
-        let axisangle = axisangle.into_owned();
-        let (axis, angle) = Unit::new_and_get(axisangle);
-        Self::from_axis_angle(&axis, angle)
-    }
+    pub fn new<SB: Storage<T, U3>>(axisangle: Vector<T, U3, SB>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Builds a 3D rotation matrix from an axis scaled by the rotation angle.
     ///
@@ -356,9 +356,9 @@ where
     /// // A zero vector yields an identity.
     /// assert_eq!(Rotation3::from_scaled_axis(Vector3::<f32>::zeros()), Rotation3::identity());
     /// ```
-    pub fn from_scaled_axis<SB: Storage<T, U3>>(axisangle: Vector<T, U3, SB>) -> Self {
-        Self::new(axisangle)
-    }
+    pub fn from_scaled_axis<SB: Storage<T, U3>>(axisangle: Vector<T, U3, SB>) -> Self { unreachable!() 
+
+}
 
     /// Builds a 3D rotation matrix from an axis and a rotation angle.
     ///
@@ -385,33 +385,33 @@ where
     pub fn from_axis_angle<SB>(axis: &Unit<Vector<T, U3, SB>>, angle: T) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        angle.clone().simd_ne(T::zero()).if_else(
-            || {
-                let ux = axis.as_ref()[0].clone();
-                let uy = axis.as_ref()[1].clone();
-                let uz = axis.as_ref()[2].clone();
-                let sqx = ux.clone() * ux.clone();
-                let sqy = uy.clone() * uy.clone();
-                let sqz = uz.clone() * uz.clone();
-                let (sin, cos) = angle.simd_sin_cos();
-                let one_m_cos = T::one() - cos.clone();
+    { unreachable!() 
 
-                Self::from_matrix_unchecked(SMatrix::<T, 3, 3>::new(
-                    sqx.clone() + (T::one() - sqx) * cos.clone(),
-                    ux.clone() * uy.clone() * one_m_cos.clone() - uz.clone() * sin.clone(),
-                    ux.clone() * uz.clone() * one_m_cos.clone() + uy.clone() * sin.clone(),
-                    ux.clone() * uy.clone() * one_m_cos.clone() + uz.clone() * sin.clone(),
-                    sqy.clone() + (T::one() - sqy) * cos.clone(),
-                    uy.clone() * uz.clone() * one_m_cos.clone() - ux.clone() * sin.clone(),
-                    ux.clone() * uz.clone() * one_m_cos.clone() - uy.clone() * sin.clone(),
-                    uy * uz * one_m_cos + ux * sin,
-                    sqz.clone() + (T::one() - sqz) * cos,
-                ))
-            },
-            Self::identity,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new rotation from Euler angles.
     ///
@@ -427,23 +427,23 @@ where
     /// assert_relative_eq!(euler.1, 0.2, epsilon = 1.0e-6);
     /// assert_relative_eq!(euler.2, 0.3, epsilon = 1.0e-6);
     /// ```
-    pub fn from_euler_angles(roll: T, pitch: T, yaw: T) -> Self {
-        let (sr, cr) = roll.simd_sin_cos();
-        let (sp, cp) = pitch.simd_sin_cos();
-        let (sy, cy) = yaw.simd_sin_cos();
+    pub fn from_euler_angles(roll: T, pitch: T, yaw: T) -> Self { unreachable!() 
 
-        Self::from_matrix_unchecked(SMatrix::<T, 3, 3>::new(
-            cy.clone() * cp.clone(),
-            cy.clone() * sp.clone() * sr.clone() - sy.clone() * cr.clone(),
-            cy.clone() * sp.clone() * cr.clone() + sy.clone() * sr.clone(),
-            sy.clone() * cp.clone(),
-            sy.clone() * sp.clone() * sr.clone() + cy.clone() * cr.clone(),
-            sy * sp.clone() * cr.clone() - cy * sr.clone(),
-            -sp,
-            cp.clone() * sr,
-            cp * cr,
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Construction from a 3D eye position and target point
@@ -477,24 +477,24 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        // Gram–Schmidt process
-        let zaxis = dir.normalize();
-        let xaxis = up.cross(&zaxis).normalize();
-        let yaxis = zaxis.cross(&xaxis);
+    { unreachable!() 
 
-        Self::from_matrix_unchecked(SMatrix::<T, 3, 3>::new(
-            xaxis.x.clone(),
-            yaxis.x.clone(),
-            zaxis.x.clone(),
-            xaxis.y.clone(),
-            yaxis.y.clone(),
-            zaxis.y.clone(),
-            xaxis.z.clone(),
-            yaxis.z.clone(),
-            zaxis.z.clone(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Deprecated: Use [`Rotation3::face_towards`] instead.
     #[deprecated(note = "renamed to `face_towards`")]
@@ -502,9 +502,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(dir, up)
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a right-handed look-at view matrix without translation.
     ///
@@ -533,9 +533,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(&dir.neg(), up).inverse()
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a left-handed look-at view matrix without translation.
     ///
@@ -564,9 +564,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(dir, up).inverse()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// # Construction from an existing 3D matrix or rotations
@@ -594,9 +594,9 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::scaled_rotation_between(a, b, T::one())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -622,27 +622,27 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        // TODO: code duplication with Rotation.
-        if let (Some(na), Some(nb)) = (a.try_normalize(T::zero()), b.try_normalize(T::zero())) {
-            let c = na.cross(&nb);
+    { unreachable!() 
 
-            if let Some(axis) = Unit::try_new(c, T::default_epsilon()) {
-                return Some(Self::from_axis_angle(&axis, na.dot(&nb).acos() * n));
-            }
 
-            // Zero or PI.
-            if na.dot(&nb) < T::zero() {
-                // PI
-                //
-                // The rotation axis is undefined but the angle not zero. This is not a
-                // simple rotation.
-                return None;
-            }
-        }
 
-        Some(Self::identity())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The rotation matrix needed to make `self` and `other` coincide.
     ///
@@ -659,9 +659,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn rotation_to(&self, other: &Self) -> Self {
-        other * self.inverse()
-    }
+    pub fn rotation_to(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     /// Raise the rotation to a given floating power, i.e., returns the rotation with the same
     /// axis as `self` and an angle equal to `self.angle()` multiplied by `n`.
@@ -682,16 +682,16 @@ where
     pub fn powf(&self, n: T) -> Self
     where
         T: RealField,
-    {
-        if let Some(axis) = self.axis() {
-            Self::from_axis_angle(&axis, self.angle() * n)
-        } else if self.matrix()[(0, 0)] < T::zero() {
-            let minus_id = SMatrix::<T, 3, 3>::from_diagonal_element(-T::one());
-            Self::from_matrix_unchecked(minus_id)
-        } else {
-            Self::identity()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Builds a rotation from a basis assumed to be orthonormal.
     ///
@@ -699,10 +699,10 @@ where
     /// orthonormal basis, i.e., all vectors are normalized, and the are
     /// all orthogonal to each other. These invariants are not checked
     /// by this method.
-    pub fn from_basis_unchecked(basis: &[Vector3<T>; 3]) -> Self {
-        let mat = Matrix3::from_columns(&basis[..]);
-        Self::from_matrix_unchecked(mat)
-    }
+    pub fn from_basis_unchecked(basis: &[Vector3<T>; 3]) -> Self { unreachable!() 
+
+
+}
 
     /// Builds a rotation matrix by extracting the rotation part of the given transformation `m`.
     ///
@@ -712,9 +712,9 @@ where
     pub fn from_matrix(m: &Matrix3<T>) -> Self
     where
         T: RealField,
-    {
-        Self::from_matrix_eps(m, T::default_epsilon(), 0, Self::identity())
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a rotation matrix by extracting the rotation part of the given transformation `m`.
     ///
@@ -731,61 +731,61 @@ where
     pub fn from_matrix_eps(m: &Matrix3<T>, eps: T, mut max_iter: usize, guess: Self) -> Self
     where
         T: RealField,
-    {
-        if max_iter == 0 {
-            max_iter = usize::MAX;
-        }
+    { unreachable!() 
 
-        // Using sqrt(eps) ensures we perturb with something larger than eps; clamp to eps to handle the case of eps > 1.0
-        let eps_disturbance = eps.clone().sqrt().max(eps.clone() * eps.clone());
-        let mut perturbation_axes = Vector3::x_axis();
-        let mut rot = guess.into_inner();
 
-        for _ in 0..max_iter {
-            let axis = rot.column(0).cross(&m.column(0))
-                + rot.column(1).cross(&m.column(1))
-                + rot.column(2).cross(&m.column(2));
-            let denom = rot.column(0).dot(&m.column(0))
-                + rot.column(1).dot(&m.column(1))
-                + rot.column(2).dot(&m.column(2));
 
-            let axisangle = axis / (denom.abs() + T::default_epsilon());
 
-            if let Some((axis, angle)) = Unit::try_new_and_get(axisangle, eps.clone()) {
-                rot = Rotation3::from_axis_angle(&axis, angle) * rot;
-            } else {
-                // Check if stuck in a maximum w.r.t. the norm (m - rot).norm()
-                let mut perturbed = rot.clone();
-                let norm_squared = (m - &rot).norm_squared();
-                let mut new_norm_squared: T;
 
-                // Perturb until the new norm is significantly different
-                loop {
-                    perturbed *=
-                        Rotation3::from_axis_angle(&perturbation_axes, eps_disturbance.clone());
-                    new_norm_squared = (m - &perturbed).norm_squared();
-                    if abs_diff_ne!(
-                        norm_squared,
-                        new_norm_squared,
-                        epsilon = T::default_epsilon()
-                    ) {
-                        break;
-                    }
-                }
 
-                // If new norm is larger, it's a minimum
-                if norm_squared < new_norm_squared {
-                    break;
-                }
 
-                // If not, continue from perturbed rotation, but use a different axes for the next perturbation
-                perturbation_axes = UnitVector3::new_unchecked(perturbation_axes.yzx());
-                rot = perturbed;
-            }
-        }
 
-        Self::from_matrix_unchecked(rot)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Ensure this rotation is an orthonormal rotation matrix. This is useful when repeated
     /// computations might cause the matrix from progressively not being orthonormal anymore.
@@ -793,12 +793,12 @@ where
     pub fn renormalize(&mut self)
     where
         T: RealField,
-    {
-        let mut c = UnitQuaternion::from(self.clone());
-        let _ = c.renormalize();
+    { unreachable!() 
 
-        *self = Self::from_matrix_eps(self.matrix(), T::default_epsilon(), 0, c.into())
-    }
+
+
+
+}
 }
 
 /// # 3D axis and angle extraction
@@ -815,14 +815,14 @@ impl<T: SimdRealField> Rotation3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn angle(&self) -> T {
-        ((self.matrix()[(0, 0)].clone()
-            + self.matrix()[(1, 1)].clone()
-            + self.matrix()[(2, 2)].clone()
-            - T::one())
-            / crate::convert(2.0))
-        .simd_acos()
-    }
+    pub fn angle(&self) -> T { unreachable!() 
+
+
+
+
+
+
+}
 
     /// The rotation axis. Returns `None` if the rotation angle is zero or PI.
     ///
@@ -844,16 +844,16 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn axis(&self) -> Option<Unit<Vector3<T>>>
     where
         T: RealField,
-    {
-        let rotmat = self.matrix();
-        let axis = SVector::<T, 3>::new(
-            rotmat[(2, 1)].clone() - rotmat[(1, 2)].clone(),
-            rotmat[(0, 2)].clone() - rotmat[(2, 0)].clone(),
-            rotmat[(1, 0)].clone() - rotmat[(0, 1)].clone(),
-        );
+    { unreachable!() 
 
-        Unit::try_new(axis, T::default_epsilon())
-    }
+
+
+
+
+
+
+
+}
 
     /// The rotation axis multiplied by the rotation angle.
     ///
@@ -870,13 +870,13 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn scaled_axis(&self) -> Vector3<T>
     where
         T: RealField,
-    {
-        if let Some(axis) = self.axis() {
-            axis.into_inner() * self.angle()
-        } else {
-            Vector::zero()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// The rotation axis and angle in (0, pi] of this rotation matrix.
     ///
@@ -902,9 +902,9 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn axis_angle(&self) -> Option<(Unit<Vector3<T>>, T)>
     where
         T: RealField,
-    {
-        self.axis().map(|axis| (axis, self.angle()))
-    }
+    { unreachable!() 
+
+}
 
     /// The rotation angle needed to make `self` and `other` coincide.
     ///
@@ -921,9 +921,9 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn angle_to(&self, other: &Self) -> T
     where
         T::Element: SimdRealField,
-    {
-        self.rotation_to(other).angle()
-    }
+    { unreachable!() 
+
+}
 
     /// Creates Euler angles from a rotation.
     ///
@@ -932,9 +932,9 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn to_euler_angles(self) -> (T, T, T)
     where
         T: RealField,
-    {
-        self.euler_angles()
-    }
+    { unreachable!() 
+
+}
 
     /// Euler angles corresponding to this rotation from a rotation.
     ///
@@ -954,32 +954,32 @@ impl<T: SimdRealField> Rotation3<T> {
     pub fn euler_angles(&self) -> (T, T, T)
     where
         T: RealField,
-    {
-        // Implementation informed by "Computing Euler angles from a rotation matrix", by Gregory G. Slabaugh
-        //  https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.371.6578
-        //  where roll, pitch, yaw angles are referred to as ψ, θ, ϕ,
-        if self[(2, 0)].clone().abs() < T::one() {
-            let pitch = -self[(2, 0)].clone().asin();
-            let theta_cos = pitch.clone().cos();
-            let roll = (self[(2, 1)].clone() / theta_cos.clone())
-                .atan2(self[(2, 2)].clone() / theta_cos.clone());
-            let yaw =
-                (self[(1, 0)].clone() / theta_cos.clone()).atan2(self[(0, 0)].clone() / theta_cos);
-            (roll, pitch, yaw)
-        } else if self[(2, 0)].clone() <= -T::one() {
-            (
-                self[(0, 1)].clone().atan2(self[(0, 2)].clone()),
-                T::frac_pi_2(),
-                T::zero(),
-            )
-        } else {
-            (
-                -self[(0, 1)].clone().atan2(-self[(0, 2)].clone()),
-                -T::frac_pi_2(),
-                T::zero(),
-            )
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Represent this rotation as Euler angles.
     ///
@@ -1055,101 +1055,101 @@ impl<T: SimdRealField> Rotation3<T> {
     ) -> ([T; 3], bool)
     where
         T: RealField + Copy,
-    {
-        let mut angles = [T::zero(); 3];
-        let eps = T::from_subset(&1e-7);
-        let two = T::from_subset(&2.0);
+    { unreachable!() 
 
-        if extrinsic {
-            seq.reverse();
-        }
 
-        let [n1, n2, n3] = &seq;
-        assert_relative_eq!(n1.dot(n2), T::zero(), epsilon = eps);
-        assert_relative_eq!(n3.dot(n1), T::zero(), epsilon = eps);
 
-        let n1_c_n2 = n1.cross(n2);
-        let s1 = n1_c_n2.dot(n3);
-        let c1 = n1.dot(n3);
-        let lambda = s1.atan2(c1);
 
-        let mut c = Matrix3::zeros();
-        c.column_mut(0).copy_from(n2);
-        c.column_mut(1).copy_from(&n1_c_n2);
-        c.column_mut(2).copy_from(n1);
-        c.transpose_mut();
 
-        let r1l = Matrix3::new(
-            T::one(),
-            T::zero(),
-            T::zero(),
-            T::zero(),
-            c1,
-            s1,
-            T::zero(),
-            -s1,
-            c1,
-        );
-        let o_t = c * self.matrix() * (c.transpose() * r1l);
-        angles[1] = o_t.m33.acos();
 
-        let safe1 = angles[1].abs() >= eps;
-        let safe2 = (angles[1] - T::pi()).abs() >= eps;
-        let observable = safe1 && safe2;
-        angles[1] += lambda;
 
-        if observable {
-            angles[0] = o_t.m13.atan2(-o_t.m23);
-            angles[2] = o_t.m31.atan2(o_t.m32);
-        } else {
-            // gimbal lock detected
-            if extrinsic {
-                // angle1 is initialized to zero
-                if !safe1 {
-                    angles[2] = (o_t.m12 - o_t.m21).atan2(o_t.m11 + o_t.m22);
-                } else {
-                    angles[2] = -(o_t.m12 + o_t.m21).atan2(o_t.m11 - o_t.m22);
-                };
-            } else {
-                // angle3 is initialized to zero
-                if !safe1 {
-                    angles[0] = (o_t.m12 - o_t.m21).atan2(o_t.m11 + o_t.m22);
-                } else {
-                    angles[0] = (o_t.m12 + o_t.m21).atan2(o_t.m11 - o_t.m22);
-                };
-            };
-        };
 
-        let adjust = if seq[0] == seq[2] {
-            // lambda = 0, so ensure angle2 -> [0, pi]
-            angles[1] < T::zero() || angles[1] > T::pi()
-        } else {
-            // lambda = + or - pi/2, so ensure angle2 -> [-pi/2, pi/2]
-            angles[1] < -T::frac_pi_2() || angles[1] > T::frac_pi_2()
-        };
 
-        // dont adjust gimbal locked rotation
-        if adjust && observable {
-            angles[0] += T::pi();
-            angles[1] = two * lambda - angles[1];
-            angles[2] -= T::pi();
-        }
 
-        // ensure all angles are within [-pi, pi]
-        for angle in angles.as_mut_slice().iter_mut() {
-            if *angle < -T::pi() {
-                *angle += T::two_pi();
-            } else if *angle > T::pi() {
-                *angle -= T::two_pi();
-            }
-        }
 
-        if extrinsic {
-            angles.reverse();
-        }
 
-        (angles, observable)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -1161,39 +1161,39 @@ where
 {
     /// Generate a uniformly distributed random rotation.
     #[inline]
-    fn sample<'a, R: Rng + ?Sized>(&self, rng: &mut R) -> Rotation3<T> {
-        // James Arvo.
-        // Fast random rotation matrices.
-        // In D. Kirk, editor, Graphics Gems III, pages 117-120. Academic, New York, 1992.
+    fn sample<'a, R: Rng + ?Sized>(&self, rng: &mut R) -> Rotation3<T> { unreachable!() 
 
-        // Compute a random rotation around Z
-        let twopi = Uniform::new(T::zero(), T::simd_two_pi());
-        let theta = rng.sample(&twopi);
-        let (ts, tc) = theta.simd_sin_cos();
-        let a = SMatrix::<T, 3, 3>::new(
-            tc.clone(),
-            ts.clone(),
-            T::zero(),
-            -ts,
-            tc,
-            T::zero(),
-            T::zero(),
-            T::zero(),
-            T::one(),
-        );
 
-        // Compute a random rotation *of* Z
-        let phi = rng.sample(&twopi);
-        let z = rng.sample(OpenClosed01);
-        let (ps, pc) = phi.simd_sin_cos();
-        let sqrt_z = z.clone().simd_sqrt();
-        let v = Vector3::new(pc * sqrt_z.clone(), ps * sqrt_z, (T::one() - z).simd_sqrt());
-        let mut b = v.clone() * v.transpose();
-        b += b.clone();
-        b -= SMatrix::<T, 3, 3>::identity();
 
-        Rotation3::from_matrix_unchecked(b * a)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -1204,7 +1204,7 @@ where
     Owned<T, U3>: Send,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        Self::new(SVector::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+}
 }

@@ -37,8 +37,8 @@ pub use zstd_safe::CLEVEL_DEFAULT as DEFAULT_COMPRESSION_LEVEL;
 
 /// The accepted range of compression levels.
 pub fn compression_level_range(
-) -> std::ops::RangeInclusive<zstd_safe::CompressionLevel> {
-    zstd_safe::min_c_level()..=zstd_safe::max_c_level()
+) -> std::ops::RangeInclusive<zstd_safe::CompressionLevel> { unreachable!() 
+
 }
 
 #[doc(no_inline)]

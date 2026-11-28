@@ -26,27 +26,27 @@ use syn::Expr;
 pub struct PreservedStrExpr(pub Expr);
 
 impl FromMeta for PreservedStrExpr {
-    fn from_expr(expr: &Expr) -> Result<Self> {
-        Ok(Self(expr.clone()))
-    }
+    fn from_expr(expr: &Expr) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl From<Expr> for PreservedStrExpr {
-    fn from(value: Expr) -> Self {
-        Self(value)
-    }
+    fn from(value: Expr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PreservedStrExpr> for Expr {
-    fn from(value: PreservedStrExpr) -> Self {
-        value.0
-    }
+    fn from(value: PreservedStrExpr) -> Self { unreachable!() 
+
+}
 }
 
 impl quote::ToTokens for PreservedStrExpr {
-    fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) {
-        self.0.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

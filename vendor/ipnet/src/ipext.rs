@@ -233,33 +233,33 @@ pub trait IpStep {
 }
 
 impl IpStep for Ipv4Addr {
-    fn replace_one(&mut self) -> Self {
-        mem::replace(self, Ipv4Addr::new(0, 0, 0, 1))
-    }
-    fn replace_zero(&mut self) -> Self {
-        mem::replace(self, Ipv4Addr::new(0, 0, 0, 0))
-    }
-    fn add_one(&self) -> Self {
-        self.saturating_add(1)
-    }
-    fn sub_one(&self) -> Self {
-        self.saturating_sub(1)
-    }
+    fn replace_one(&mut self) -> Self { unreachable!() 
+
+}
+    fn replace_zero(&mut self) -> Self { unreachable!() 
+
+}
+    fn add_one(&self) -> Self { unreachable!() 
+
+}
+    fn sub_one(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl IpStep for Ipv6Addr {
-    fn replace_one(&mut self) -> Self {
-        mem::replace(self, Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 1))
-    }
-    fn replace_zero(&mut self) -> Self {
-        mem::replace(self, Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0))
-    }
-    fn add_one(&self) -> Self {
-        self.saturating_add(1)
-    }
-    fn sub_one(&self) -> Self {
-        self.saturating_sub(1)
-    }
+    fn replace_one(&mut self) -> Self { unreachable!() 
+
+}
+    fn replace_zero(&mut self) -> Self { unreachable!() 
+
+}
+    fn add_one(&self) -> Self { unreachable!() 
+
+}
+    fn sub_one(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// An `Iterator` over a range of IP addresses, either IPv4 or IPv6.
@@ -359,382 +359,382 @@ pub struct Ipv6AddrRange {
 }
 
 impl From<Ipv4AddrRange> for IpAddrRange {
-    fn from(i: Ipv4AddrRange) -> IpAddrRange {
-        IpAddrRange::V4(i)
-    }
+    fn from(i: Ipv4AddrRange) -> IpAddrRange { unreachable!() 
+
+}
 }
 
 impl From<Ipv6AddrRange> for IpAddrRange {
-    fn from(i: Ipv6AddrRange) -> IpAddrRange {
-        IpAddrRange::V6(i)
-    }
+    fn from(i: Ipv6AddrRange) -> IpAddrRange { unreachable!() 
+
+}
 }
 
 impl Ipv4AddrRange {
-    pub fn new(start: Ipv4Addr, end: Ipv4Addr) -> Self {
-        Ipv4AddrRange {
-            start: start,
-            end: end,
-        }
-    }
+    pub fn new(start: Ipv4Addr, end: Ipv4Addr) -> Self { unreachable!() 
+
+
+
+
+}
     /// Counts the number of Ipv4Addr in this range.
     /// This method will never overflow or panic.
-    fn count_u64(&self) -> u64 {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let count: u32 = self.end.saturating_sub(self.start);
-                let count = count as u64 + 1; // Never overflows
-                count
-            },
-            Some(Equal) => 1,
-            _ => 0,
-        }
-    }
+    fn count_u64(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Ipv6AddrRange {
-    pub fn new(start: Ipv6Addr, end: Ipv6Addr) -> Self {
-        Ipv6AddrRange {
-            start: start,
-            end: end,
-        }
-    }
+    pub fn new(start: Ipv6Addr, end: Ipv6Addr) -> Self { unreachable!() 
+
+
+
+
+}
     /// Counts the number of Ipv6Addr in this range.
     /// This method may overflow or panic if start
     /// is 0 and end is u128::MAX
-    fn count_u128(&self) -> u128 {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let count = self.end.saturating_sub(self.start);
-                // May overflow or panic
-                count + 1
-            },
-            Some(Equal) => 1,
-            _ => 0,
-        }
-    }
+    fn count_u128(&self) -> u128 { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
     /// True only if count_u128 does not overflow
-    fn can_count_u128(&self) -> bool {
-        self.start != Ipv6Addr::new(0, 0, 0, 0, 0, 0, 0, 0)
-        || self.end != Ipv6Addr::new(0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff)
-    }
+    fn can_count_u128(&self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl Iterator for IpAddrRange {
     type Item = IpAddr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match *self {
-            IpAddrRange::V4(ref mut a) => a.next().map(IpAddr::V4),
-            IpAddrRange::V6(ref mut a) => a.next().map(IpAddr::V6),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn count(self) -> usize {
-        match self {
-            IpAddrRange::V4(a) => a.count(),
-            IpAddrRange::V6(a) => a.count(),
-        }
-    }
 
-    fn last(self) -> Option<Self::Item> {
-        match self {
-            IpAddrRange::V4(a) => a.last().map(IpAddr::V4),
-            IpAddrRange::V6(a) => a.last().map(IpAddr::V6),
-        }
-    }
 
-    fn max(self) -> Option<Self::Item> {
-        match self {
-            IpAddrRange::V4(a) => Iterator::max(a).map(IpAddr::V4),
-            IpAddrRange::V6(a) => Iterator::max(a).map(IpAddr::V6),
-        }
-    }
 
-    fn min(self) -> Option<Self::Item> {
-        match self {
-            IpAddrRange::V4(a) => Iterator::min(a).map(IpAddr::V4),
-            IpAddrRange::V6(a) => Iterator::min(a).map(IpAddr::V6),
-        }
-    }
+}
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        match *self {
-            IpAddrRange::V4(ref mut a) => a.nth(n).map(IpAddr::V4),
-            IpAddrRange::V6(ref mut a) => a.nth(n).map(IpAddr::V6),
-        }
-    }
+    fn count(self) -> usize { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match *self {
-            IpAddrRange::V4(ref a) => a.size_hint(),
-            IpAddrRange::V6(ref a) => a.size_hint(),
-        }
-    }
+
+
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn max(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn min(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Iterator for Ipv4AddrRange {
     type Item = Ipv4Addr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next = self.start.add_one();
-                Some(mem::replace(&mut self.start, next))
-            },
-            Some(Equal) => {
-                self.end.replace_zero();
-                Some(self.start.replace_one())
-            },
-            _ => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(arithmetic_overflow)]
-    fn count(self) -> usize {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                // Adding one here might overflow u32.
-                // Instead, wait until after converted to usize
-                let count: u32 = self.end.saturating_sub(self.start);
+    fn count(self) -> usize { unreachable!() 
 
-                // usize might only be 16 bits,
-                // so need to explicitly check for overflow.
-                // 'usize::MAX as u32' is okay here - if usize is 64 bits,
-                // value truncates to u32::MAX
-                if count <= core::usize::MAX as u32 {
-                    count as usize + 1
-                // count overflows usize
-                } else {
-                    // emulate standard overflow/panic behavior
-                    core::usize::MAX + 2 + count as usize
-                }
-            },
-            Some(Equal) => 1,
-            _ => 0
-        }
-    }
 
-    fn last(self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) | Some(Equal) => Some(self.end),
-            _ => None,
-        }
-    }
 
-    fn max(self) -> Option<Self::Item> {
-        self.last()
-    }
 
-    fn min(self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) | Some(Equal) => Some(self.start),
-            _ => None
-        }
-    }
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        let n = n as u64;
-        let count = self.count_u64();
-        if n >= count {
-            self.end.replace_zero();
-            self.start.replace_one();
-            None
-        } else if n == count - 1 {
-            self.start.replace_one();
-            Some(self.end.replace_zero())
-        } else {
-            let nth = self.start.saturating_add(n as u32);
-            self.start = nth.add_one();
-            Some(nth)
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let count = self.count_u64();
-        if count > core::usize::MAX as u64 {
-            (core::usize::MAX, None)
-        } else {
-            let count = count as usize;
-            (count, Some(count))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn max(self) -> Option<Self::Item> { unreachable!() 
+
+}
+
+    fn min(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for Ipv6AddrRange {
     type Item = Ipv6Addr;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next = self.start.add_one();
-                Some(mem::replace(&mut self.start, next))
-            },
-            Some(Equal) => {
-                self.end.replace_zero();
-                Some(self.start.replace_one())
-            },
-            _ => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(arithmetic_overflow)]
-    fn count(self) -> usize {
-        let count = self.count_u128();
-        // count fits in usize
-        if count <= core::usize::MAX as u128 {
-            count as usize
-        // count does not fit in usize
-        } else {
-            // emulate standard overflow/panic behavior
-            core::usize::MAX + 1 + count as usize
-        }
-    }
+    fn count(self) -> usize { unreachable!() 
 
-    fn last(self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) | Some(Equal) => Some(self.end),
-            _ => None,
-        }
-    }
 
-    fn max(self) -> Option<Self::Item> {
-        self.last()
-    }
 
-    fn min(self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) | Some(Equal) => Some(self.start),
-            _ => None
-        }
-    }
 
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        let n = n as u128;
-        if self.can_count_u128() {
-            let count = self.count_u128();
-            if n >= count {
-                self.end.replace_zero();
-                self.start.replace_one();
-                None
-            } else if n == count - 1 {
-                self.start.replace_one();
-                Some(self.end.replace_zero())
-            } else {
-                let nth = self.start.saturating_add(n);
-                self.start = nth.add_one();
-                Some(nth)
-            }
-        // count overflows u128; n is 64-bits at most.
-        // therefore, n can never exceed count
-        } else {
-            let nth = self.start.saturating_add(n);
-            self.start = nth.add_one();
-            Some(nth)
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.can_count_u128() {
-            let count = self.count_u128();
-            if count > core::usize::MAX as u128 {
-                (core::usize::MAX, None)
-            } else {
-                let count = count as usize;
-                (count, Some(count))
-            }
-        } else {
-            (core::usize::MAX, None)
-        }
-    }
+
+
+
+
+}
+
+    fn last(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn max(self) -> Option<Self::Item> { unreachable!() 
+
+}
+
+    fn min(self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+
+    fn nth(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for IpAddrRange {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match *self {
-            IpAddrRange::V4(ref mut a) => a.next_back().map(IpAddr::V4),
-            IpAddrRange::V6(ref mut a) => a.next_back().map(IpAddr::V6),
-        }
-    }
-    fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-        match *self {
-            IpAddrRange::V4(ref mut a) => a.nth_back(n).map(IpAddr::V4),
-            IpAddrRange::V6(ref mut a) => a.nth_back(n).map(IpAddr::V6),
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
+    fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for Ipv4AddrRange {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next_back = self.end.sub_one();
-                Some(mem::replace(&mut self.end, next_back))
-            },
-            Some(Equal) => {
-                self.end.replace_zero();
-                Some(self.start.replace_one())
-            },
-            _ => None
-        }
-    }
-    fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-        let n = n as u64;
-        let count = self.count_u64();
-        if n >= count {
-            self.end.replace_zero();
-            self.start.replace_one();
-            None
-        } else if n == count - 1 {
-            self.end.replace_zero();
-            Some(self.start.replace_one())
-        } else {
-            let nth_back = self.end.saturating_sub(n as u32);
-            self.end = nth_back.sub_one();
-            Some(nth_back)
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for Ipv6AddrRange {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next_back = self.end.sub_one();
-                Some(mem::replace(&mut self.end, next_back))
-            },
-            Some(Equal) => {
-                self.end.replace_zero();
-                Some(self.start.replace_one())
-            },
-            _ => None
-        }
-    }
-    fn nth_back(&mut self, n: usize) -> Option<Self::Item> {
-        let n = n as u128;
-        if self.can_count_u128() {
-            let count = self.count_u128();
-            if n >= count {
-                self.end.replace_zero();
-                self.start.replace_one();
-                None
-            }
-            else if n == count - 1 {
-                self.end.replace_zero();
-                Some(self.start.replace_one())
-            } else {
-                let nth_back = self.end.saturating_sub(n);
-                self.end = nth_back.sub_one();
-                Some(nth_back)
-            }
-        // count overflows u128; n is 64-bits at most.
-        // therefore, n can never exceed count
-        } else {
-            let nth_back = self.end.saturating_sub(n);
-            self.end = nth_back.sub_one();
-            Some(nth_back)
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn nth_back(&mut self, n: usize) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FusedIterator for IpAddrRange {}

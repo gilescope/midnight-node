@@ -75,42 +75,42 @@ pub mod async_std {
 
     impl<T> Transport<T> {
         /// Creates a new [`Transport`] from the OS's DNS configuration and defaults.
-        pub async fn system(inner: T) -> Result<Transport<T>, io::Error> {
-            let (cfg, opts) = system_conf::read_system_conf()?;
-            Ok(Self::custom(inner, cfg, opts).await)
-        }
+        pub async fn system(inner: T) -> Result<Transport<T>, io::Error> { unreachable!() 
+
+
+}
 
         /// Creates a [`Transport`] with a custom resolver configuration and options.
-        pub async fn custom(inner: T, cfg: ResolverConfig, opts: ResolverOpts) -> Transport<T> {
-            Transport {
-                inner: Arc::new(Mutex::new(inner)),
-                resolver: async_std_resolver::resolver(cfg, opts).await,
-            }
-        }
+        pub async fn custom(inner: T, cfg: ResolverConfig, opts: ResolverOpts) -> Transport<T> { unreachable!() 
+
+
+
+
+}
 
         // TODO: Replace `system` implementation with this
         #[doc(hidden)]
-        pub fn system2(inner: T) -> Result<Transport<T>, io::Error> {
-            Ok(Transport {
-                inner: Arc::new(Mutex::new(inner)),
-                resolver: async_std_resolver::resolver_from_system_conf()
-                    .now_or_never()
-                    .expect(
-                        "async_std_resolver::resolver_from_system_conf did not resolve immediately",
-                    )?,
-            })
-        }
+        pub fn system2(inner: T) -> Result<Transport<T>, io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         // TODO: Replace `custom` implementation with this
         #[doc(hidden)]
-        pub fn custom2(inner: T, cfg: ResolverConfig, opts: ResolverOpts) -> Transport<T> {
-            Transport {
-                inner: Arc::new(Mutex::new(inner)),
-                resolver: async_std_resolver::resolver(cfg, opts)
-                    .now_or_never()
-                    .expect("async_std_resolver::resolver did not resolve immediately"),
-            }
-        }
+        pub fn custom2(inner: T, cfg: ResolverConfig, opts: ResolverOpts) -> Transport<T> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 

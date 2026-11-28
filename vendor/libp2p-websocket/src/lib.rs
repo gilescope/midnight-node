@@ -149,32 +149,32 @@ where
     }
 
     /// Return the configured maximum number of redirects.
-    pub fn max_redirects(&self) -> u8 {
-        self.transport.inner().max_redirects()
-    }
+    pub fn max_redirects(&self) -> u8 { unreachable!() 
+
+}
 
     /// Set max. number of redirects to follow.
-    pub fn set_max_redirects(&mut self, max: u8) -> &mut Self {
-        self.transport.inner_mut().set_max_redirects(max);
-        self
-    }
+    pub fn set_max_redirects(&mut self, max: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Get the max. frame data size we support.
-    pub fn max_data_size(&self) -> usize {
-        self.transport.inner().max_data_size()
-    }
+    pub fn max_data_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Set the max. frame data size we support.
-    pub fn set_max_data_size(&mut self, size: usize) -> &mut Self {
-        self.transport.inner_mut().set_max_data_size(size);
-        self
-    }
+    pub fn set_max_data_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the TLS configuration if TLS support is desired.
-    pub fn set_tls_config(&mut self, c: tls::Config) -> &mut Self {
-        self.transport.inner_mut().set_tls_config(c);
-        self
-    }
+    pub fn set_tls_config(&mut self, c: tls::Config) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl<T> Transport for WsConfig<T>

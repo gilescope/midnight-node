@@ -12,9 +12,9 @@ pub mod de {
 }
 
 pub trait Flat<'b>: en::Encode + de::Decode<'b> {
-    fn flat(&self) -> Result<Vec<u8>, en::Error> {
-        encode(self)
-    }
+    fn flat(&self) -> Result<Vec<u8>, en::Error> { unreachable!() 
+
+}
 
     fn unflat(bytes: &'b [u8]) -> Result<Self, de::Error> {
         decode(bytes)
@@ -24,13 +24,13 @@ pub trait Flat<'b>: en::Encode + de::Decode<'b> {
 pub fn encode<T>(value: &T) -> Result<Vec<u8>, en::Error>
 where
     T: en::Encode,
-{
-    let mut e = en::Encoder::new();
+{ unreachable!() 
 
-    value.encode(&mut e)?;
-    e.encode(filler::Filler::FillerEnd)?;
 
-    Ok(e.buffer)
+
+
+
+
 }
 
 pub fn decode<'b, T>(bytes: &'b [u8]) -> Result<T, de::Error>

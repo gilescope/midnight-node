@@ -41,34 +41,34 @@ mod v1 {
 	pub(super) struct ReverseQueueIndex(pub u32);
 
 	impl Ord for QueueIndex {
-		fn cmp(&self, other: &Self) -> Ordering {
-			let diff = self.0.overflowing_sub(other.0).0;
-			if diff == 0 {
-				Ordering::Equal
-			} else if diff <= ON_DEMAND_MAX_QUEUE_MAX_SIZE {
-				Ordering::Greater
-			} else {
-				Ordering::Less
-			}
-		}
+		fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	}
 
 	impl PartialOrd for QueueIndex {
-		fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-			Some(self.cmp(other))
-		}
+		fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 	}
 
 	impl Ord for ReverseQueueIndex {
-		fn cmp(&self, other: &Self) -> Ordering {
-			QueueIndex(other.0).cmp(&QueueIndex(self.0))
-		}
+		fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 	}
 
 	impl PartialOrd for ReverseQueueIndex {
-		fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-			Some(self.cmp(other))
-		}
+		fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 	}
 
 	/// Old enqueued order with QueueIndex.
@@ -79,22 +79,22 @@ mod v1 {
 	}
 
 	impl PartialOrd for OldEnqueuedOrder {
-		fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-			match other.idx.partial_cmp(&self.idx) {
-				Some(Ordering::Equal) => other.para_id.partial_cmp(&self.para_id),
-				o => o,
-			}
-		}
+		fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+
+
+
+}
 	}
 
 	impl Ord for OldEnqueuedOrder {
-		fn cmp(&self, other: &Self) -> Ordering {
-			// Note: BinaryHeap is max-heap, but we want min-heap behavior for QueueIndex
-			match other.idx.cmp(&self.idx) {
-				Ordering::Equal => other.para_id.cmp(&self.para_id),
-				o => o,
-			}
-		}
+		fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+}
 	}
 
 	/// Old core affinity count.
@@ -114,14 +114,14 @@ mod v1 {
 	}
 
 	impl Default for OldQueueStatus {
-		fn default() -> Self {
-			Self {
-				traffic: FixedU128::default(),
-				next_index: QueueIndex(0),
-				smallest_index: QueueIndex(0),
-				freed_indices: BinaryHeap::new(),
-			}
-		}
+		fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 	}
 
 	#[storage_alias]
@@ -235,87 +235,87 @@ impl<T: Config> UncheckedMigrateToV2<T> {
 }
 
 impl<T: Config> UncheckedOnRuntimeUpgrade for UncheckedMigrateToV2<T> {
-	fn on_runtime_upgrade() -> Weight {
-		let mut weight: Weight = Weight::zero();
+	fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-		let now = frame_system::Pallet::<T>::block_number();
-		let old_queue_status = v1::QueueStatus::<T>::take().unwrap_or_else(|| v1::OldQueueStatus {
-			traffic: T::TrafficDefaultValue::get(),
-			..Default::default()
-		});
-		weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-		// Collect all orders from both free and affinity queues
-		let mut all_orders = alloc::vec::Vec::new();
 
-		// Collect from free entries (1 read + 1 write via take())
-		let free_entries = v1::FreeEntries::<T>::take().unwrap_or_default();
-		weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
-		for order in free_entries.into_iter() {
-			all_orders.push(order);
-		}
 
-		// Collect from all affinity entries using drain for efficiency (reads + removes in one
-		// op)
-		let mut affinity_count = 0u64;
-		for (_core_idx, affinity_heap) in v1::AffinityEntries::<T>::drain() {
-			affinity_count += 1;
-			for order in affinity_heap.into_iter() {
-				all_orders.push(order);
-			}
-		}
-		// drain() performs reads + writes in one operation
-		weight.saturating_accrue(T::DbWeight::get().reads_writes(affinity_count, affinity_count));
 
-		// Sort by QueueIndex to preserve order (ascending)
-		all_orders.sort_by_key(|o| o.idx);
 
-		// Drop ParaIdAffinity storage
-		let affinity_count = v1::ParaIdAffinity::<T>::iter().count();
-		let _ = v1::ParaIdAffinity::<T>::clear(u32::MAX, None);
-		weight.saturating_accrue(
-			T::DbWeight::get().reads_writes(affinity_count as u64, affinity_count as u64),
-		);
 
-		// Build new OrderStatus
-		super::pallet::OrderStatus::<T>::mutate(|order_status| {
-			// Preserve the traffic value
-			order_status.traffic = old_queue_status.traffic;
 
-			// Add all orders to the new queue
-			for old_order in all_orders.iter() {
-				if let Err(para_id) = order_status.queue.try_push(now, old_order.para_id) {
-					log::warn!(
-						target: LOG_TARGET,
-						"Failed to migrate order for para_id {:?} - queue full, stopping migration of remaining orders",
-						para_id
-					);
-					// Queue is full, no point trying to add more orders
-					break;
-				}
-			}
-		});
-		weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-		log::info!(
-			target: LOG_TARGET,
-			"Migrated on demand assigner storage to v2: {} orders migrated, {} affinity entries removed",
-			all_orders.len(),
-			affinity_count
-		);
 
-		weight
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> {
-		Self::pre_upgrade()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		Self::post_upgrade(state)
-	}
+	fn pre_upgrade() -> Result<alloc::vec::Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(state: alloc::vec::Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
 }
 
 /// Migrate `V1` to `V2` of the storage format.

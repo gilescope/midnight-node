@@ -41,25 +41,25 @@ impl NlSocketHandle {
     }
 
     /// Join multicast groups for a socket.
-    pub fn add_mcast_membership(&self, groups: Groups) -> Result<(), SocketError> {
-        self.socket
-            .add_mcast_membership(groups)
-            .map_err(SocketError::from)
-    }
+    pub fn add_mcast_membership(&self, groups: Groups) -> Result<(), SocketError> { unreachable!() 
+
+
+
+}
 
     /// Leave multicast groups for a socket.
-    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), SocketError> {
-        self.socket
-            .drop_mcast_membership(groups)
-            .map_err(SocketError::from)
-    }
+    pub fn drop_mcast_membership(&self, groups: Groups) -> Result<(), SocketError> { unreachable!() 
+
+
+
+}
 
     /// List joined groups for a socket.
-    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, SocketError> {
-        self.socket
-            .list_mcast_membership()
-            .map_err(SocketError::from)
-    }
+    pub fn list_mcast_membership(&self) -> Result<NetlinkBitArray, SocketError> { unreachable!() 
+
+
+
+}
 
     /// Get the PID for the current socket.
     pub fn pid(&self) -> u32 {
@@ -116,20 +116,20 @@ impl NlSocketHandle {
     where
         T: NlType + Debug,
         P: Size + FromBytesWithInput<Input = usize> + Debug,
-    {
-        let mut buffer = self.pool.acquire();
-        let (mem_read, groups) = self.socket.recv(&mut buffer, Msg::empty())?;
-        if mem_read == 0 {
-            return Ok((NlBuffer::new(), Groups::empty()));
-        }
-        buffer.reduce_size(mem_read);
+    { unreachable!() 
 
-        let vec = NlBuffer::from_bytes_with_input(&mut Cursor::new(buffer), mem_read)?;
 
-        trace!("Messages received: {vec:?}");
 
-        Ok((vec, groups))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Set the size of the receive buffer for the socket.
     ///
@@ -144,43 +144,43 @@ impl NlSocketHandle {
     /// The default value is `/proc/sys/net/core/rmem_default`
     ///
     /// See `socket(7)` documentation for `SO_RCVBUF` for more information.
-    pub fn set_recv_buffer_size(&self, size: usize) -> Result<(), SocketError> {
-        self.socket
-            .set_recv_buffer_size(size)
-            .map_err(SocketError::from)
-    }
+    pub fn set_recv_buffer_size(&self, size: usize) -> Result<(), SocketError> { unreachable!() 
+
+
+
+}
 
     /// If [`true`] is passed in, enable extended ACKs for this socket. If [`false`]
     /// is passed in, disable extended ACKs for this socket.
-    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), SocketError> {
-        self.socket
-            .enable_ext_ack(enable)
-            .map_err(SocketError::from)
-    }
+    pub fn enable_ext_ack(&self, enable: bool) -> Result<(), SocketError> { unreachable!() 
+
+
+
+}
 
     /// Return [`true`] if an extended ACK is enabled for this socket.
-    pub fn get_ext_ack_enabled(&self) -> Result<bool, SocketError> {
-        self.socket.get_ext_ack_enabled().map_err(SocketError::from)
-    }
+    pub fn get_ext_ack_enabled(&self) -> Result<bool, SocketError> { unreachable!() 
+
+}
 
     /// If [`true`] is passed in, enable strict checking for this socket. If [`false`]
     /// is passed in, disable strict checking for for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), SocketError> {
-        self.socket
-            .enable_strict_checking(enable)
-            .map_err(SocketError::from)
-    }
+    pub fn enable_strict_checking(&self, enable: bool) -> Result<(), SocketError> { unreachable!() 
+
+
+
+}
 
     /// Return [`true`] if strict checking is enabled for this socket.
     /// Only supported by `NlFamily::Route` sockets.
     /// Requires Linux >= 4.20.
-    pub fn get_strict_checking_enabled(&self) -> Result<bool, SocketError> {
-        self.socket
-            .get_strict_checking_enabled()
-            .map_err(SocketError::from)
-    }
+    pub fn get_strict_checking_enabled(&self) -> Result<bool, SocketError> { unreachable!() 
+
+
+
+}
 
     pub(in super::super) fn set_nonblock(&self) -> Result<(), SocketError> {
         self.socket.nonblock().map_err(SocketError::from)
@@ -194,7 +194,7 @@ impl AsRawFd for NlSocketHandle {
 }
 
 impl IntoRawFd for NlSocketHandle {
-    fn into_raw_fd(self) -> RawFd {
-        self.socket.into_raw_fd()
-    }
+    fn into_raw_fd(self) -> RawFd { unreachable!() 
+
+}
 }

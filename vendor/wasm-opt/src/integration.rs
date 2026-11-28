@@ -55,18 +55,18 @@ pub use crate::fake_command::Command;
 /// - Returns [`Error::Unsupported`] if any argument is not understood.
 /// - Returns [`Error::OutputFileRequired`] if the `-o` argument and subsequent path
 ///   are not provided.
-pub fn run_from_command_args(command: Command) -> Result<(), Error> {
-    let parsed = parse_command_args(command)?;
+pub fn run_from_command_args(command: Command) -> Result<(), Error> { unreachable!() 
 
-    parsed.opts.run_with_sourcemaps(
-        parsed.input_file,
-        parsed.input_sourcemap,
-        parsed.output_file,
-        parsed.output_sourcemap,
-        parsed.sourcemap_url,
-    )?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
 }
 
 /// An error resulting from [`run_from_command_args`].
@@ -329,56 +329,56 @@ fn parse_command_args(command: Command) -> Result<ParsedCliArgs, Error> {
     })
 }
 
-fn is_pass_argument(arg: &str, pass: &Pass) -> bool {
-    let pass_name = pass.name();
-    arg.starts_with("--") && arg.contains(pass_name) && arg.len() == 2 + pass_name.len()
+fn is_pass_argument(arg: &str, pass: &Pass) -> bool { unreachable!() 
+
+
 }
 
 fn parse_infile_path(
     arg: &OsStr,
     maybe_input_file: &mut Option<PathBuf>,
     unsupported: &mut Vec<OsString>,
-) {
-    parse_path_into(&mut Some(arg).into_iter(), maybe_input_file, unsupported).expect("impossible")
+) { unreachable!() 
+
 }
 
 fn parse_path_into<'item>(
     args: &mut impl Iterator<Item = &'item OsStr>,
     maybe_path: &mut Option<PathBuf>,
     unsupported: &mut Vec<OsString>,
-) -> Result<(), Error> {
-    if let Some(arg) = args.next() {
-        if maybe_path.is_none() {
-            *maybe_path = Some(PathBuf::from(arg));
-        } else {
-            unsupported.push(OsString::from(arg));
-        }
+) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    } else {
-        Err(Error::UnexpectedEndOfArgs)
-    }
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_unicode<'item>(args: &mut impl Iterator<Item = &'item OsStr>) -> Result<String, Error> {
-    if let Some(arg) = args.next() {
-        if let Some(arg) = arg.to_str() {
-            Ok(arg.to_owned())
-        } else {
-            Err(Error::NeedUnicode {
-                arg: arg.to_owned(),
-            })
-        }
-    } else {
-        Err(Error::UnexpectedEndOfArgs)
-    }
+fn parse_unicode<'item>(args: &mut impl Iterator<Item = &'item OsStr>) -> Result<String, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn parse_u32<'item>(args: &mut impl Iterator<Item = &'item OsStr>) -> Result<u32, Error> {
-    let arg = parse_unicode(args)?;
-    let number: u32 = arg.parse().map_err(|e| Error::NeedNumber {
-        arg: OsString::from(arg),
-        source: e,
-    })?;
-    Ok(number)
+fn parse_u32<'item>(args: &mut impl Iterator<Item = &'item OsStr>) -> Result<u32, Error> { unreachable!() 
+
+
+
+
+
+
 }

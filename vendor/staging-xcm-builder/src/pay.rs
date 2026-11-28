@@ -95,33 +95,33 @@ where
 		who: &Self::Beneficiary,
 		asset_kind: Self::AssetKind,
 		amount: Self::Balance,
-	) -> Result<Self::Id, Self::Error> {
-		TransferOverXcmHelper::send_remote_transfer_xcm(
-			Interior::get().into(),
-			who,
-			asset_kind,
-			amount,
-			None,
-		)
-	}
+	) -> Result<Self::Id, Self::Error> { unreachable!() 
 
-	fn check_payment(id: Self::Id) -> PaymentStatus {
-		TransferOverXcmHelper::check_transfer(id)
-	}
+
+
+
+
+
+
+}
+
+	fn check_payment(id: Self::Id) -> PaymentStatus { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
 	fn ensure_successful(
 		beneficiary: &Self::Beneficiary,
 		asset_kind: Self::AssetKind,
 		balance: Self::Balance,
-	) {
-		TransferOverXcmHelper::ensure_successful(beneficiary, asset_kind, balance);
-	}
+	) { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_concluded(id: Self::Id) {
-		TransferOverXcmHelper::ensure_concluded(id);
-	}
+	fn ensure_concluded(id: Self::Id) { unreachable!() 
+
+}
 }
 
 /// Specialization of the [`PayOverXcm`] trait to allow `[u8; 32]`-based `AccountId` values to be
@@ -172,7 +172,7 @@ pub struct FixedLocation<FixedLocationValue>(core::marker::PhantomData<FixedLoca
 impl<FixedLocationValue: Get<Location>, AssetKind: Into<AssetId>>
 	TryConvert<AssetKind, LocatableAssetId> for FixedLocation<FixedLocationValue>
 {
-	fn try_convert(value: AssetKind) -> Result<LocatableAssetId, AssetKind> {
-		Ok(LocatableAssetId { asset_id: value.into(), location: FixedLocationValue::get() })
-	}
+	fn try_convert(value: AssetKind) -> Result<LocatableAssetId, AssetKind> { unreachable!() 
+
+}
 }

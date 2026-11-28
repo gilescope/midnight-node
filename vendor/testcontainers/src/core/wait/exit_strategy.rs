@@ -11,24 +11,24 @@ pub struct ExitWaitStrategy {
 
 impl ExitWaitStrategy {
     /// Create a new `ExitWaitStrategy` with default settings.
-    pub fn new() -> Self {
-        Self {
-            expected_code: None,
-            poll_interval: Duration::from_millis(100),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set the poll interval for checking the container's status.
-    pub fn with_poll_interval(mut self, poll_interval: Duration) -> Self {
-        self.poll_interval = poll_interval;
-        self
-    }
+    pub fn with_poll_interval(mut self, poll_interval: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Set the expected exit code of the container.
-    pub fn with_exit_code(mut self, expected_code: i64) -> Self {
-        self.expected_code = Some(expected_code);
-        self
-    }
+    pub fn with_exit_code(mut self, expected_code: i64) -> Self { unreachable!() 
+
+
+}
 }
 
 impl WaitStrategy for ExitWaitStrategy {
@@ -68,7 +68,7 @@ impl WaitStrategy for ExitWaitStrategy {
 }
 
 impl Default for ExitWaitStrategy {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

@@ -24,15 +24,15 @@ impl<R> ::std::fmt::Debug for BufReader<R>
 where
     R: ::std::fmt::Debug,
 {
-    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> Result<(), ::std::fmt::Error> {
-        fmt.debug_struct("BufReader")
-            .field("reader", &self.inner)
-            .field(
-                "buffer",
-                &format_args!("{}/{}", self.cap - self.pos, self.buf.len()),
-            )
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut ::std::fmt::Formatter) -> Result<(), ::std::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<R: Read> BufReader<R> {
@@ -51,23 +51,23 @@ impl<R: Read> BufReader<R> {
 }
 
 impl<R> BufReader<R> {
-    pub fn get_ref(&self) -> &R {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
 
-    pub fn get_mut(&mut self) -> &mut R {
-        &mut self.inner
-    }
+}
 
-    pub fn into_inner(self) -> R {
-        self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
 
-    pub fn reset(&mut self, inner: R) -> R {
-        self.pos = 0;
-        self.cap = 0;
-        mem::replace(&mut self.inner, inner)
-    }
+}
+
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
+
+    pub fn reset(&mut self, inner: R) -> R { unreachable!() 
+
+
+
+}
 }
 
 impl<R: Read> Read for BufReader<R> {

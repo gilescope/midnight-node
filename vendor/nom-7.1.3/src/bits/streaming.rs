@@ -97,9 +97,9 @@ where
 pub fn bool<I, E: ParseError<(I, usize)>>(input: (I, usize)) -> IResult<(I, usize), bool, E>
 where
   I: Slice<RangeFrom<usize>> + InputIter<Item = u8> + InputLength,
-{
-  let (res, bit): (_, u32) = take(1usize)(input)?;
-  Ok((res, bit != 0))
+{ unreachable!() 
+
+
 }
 
 #[cfg(test)]

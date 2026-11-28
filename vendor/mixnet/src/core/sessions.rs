@@ -64,24 +64,24 @@ impl RelSessionIndex {
 	pub fn from_session_index(
 		session_index: SessionIndex,
 		current_session_index: SessionIndex,
-	) -> Option<Self> {
-		match current_session_index.checked_sub(session_index) {
-			Some(0) => Some(Self::Current),
-			Some(1) => Some(Self::Prev),
-			_ => None,
-		}
-	}
+	) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Add<SessionIndex> for RelSessionIndex {
 	type Output = SessionIndex;
 
-	fn add(self, other: SessionIndex) -> Self::Output {
-		match self {
-			Self::Current => other,
-			Self::Prev => other.checked_sub(1).expect("Session index underflow"),
-		}
-	}
+	fn add(self, other: SessionIndex) -> Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 pub enum SessionSlot<X> {
@@ -93,23 +93,23 @@ pub enum SessionSlot<X> {
 }
 
 impl<X> SessionSlot<X> {
-	pub fn is_empty(&self) -> bool {
-		matches!(self, Self::Empty)
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
 
-	pub fn as_option(&self) -> Option<&Session<X>> {
-		match self {
-			Self::Full(session) => Some(session),
-			_ => None,
-		}
-	}
+}
 
-	pub fn as_mut_option(&mut self) -> Option<&mut Session<X>> {
-		match self {
-			Self::Full(session) => Some(session),
-			_ => None,
-		}
-	}
+	pub fn as_option(&self) -> Option<&Session<X>> { unreachable!() 
+
+
+
+
+}
+
+	pub fn as_mut_option(&mut self) -> Option<&mut Session<X>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct Sessions<X> {
@@ -118,9 +118,9 @@ pub struct Sessions<X> {
 }
 
 impl<X> Sessions<X> {
-	pub fn is_empty(&self) -> bool {
-		self.current.is_empty() && self.prev.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	pub fn iter(&self) -> impl Iterator<Item = &Session<X>> {
 		[&self.current, &self.prev]
@@ -139,21 +139,21 @@ impl<X> Sessions<X> {
 impl<X> Index<RelSessionIndex> for Sessions<X> {
 	type Output = SessionSlot<X>;
 
-	fn index(&self, index: RelSessionIndex) -> &Self::Output {
-		match index {
-			RelSessionIndex::Current => &self.current,
-			RelSessionIndex::Prev => &self.prev,
-		}
-	}
+	fn index(&self, index: RelSessionIndex) -> &Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 impl<X> IndexMut<RelSessionIndex> for Sessions<X> {
-	fn index_mut(&mut self, index: RelSessionIndex) -> &mut Self::Output {
-		match index {
-			RelSessionIndex::Current => &mut self.current,
-			RelSessionIndex::Prev => &mut self.prev,
-		}
-	}
+	fn index_mut(&mut self, index: RelSessionIndex) -> &mut Self::Output { unreachable!() 
+
+
+
+
+}
 }
 
 /// Each session should progress through these phases in order.
@@ -174,38 +174,38 @@ pub enum SessionPhase {
 
 impl SessionPhase {
 	/// Is the previous session still needed?
-	pub fn need_prev(self) -> bool {
-		self < Self::DisconnectFromPrev
-	}
+	pub fn need_prev(self) -> bool { unreachable!() 
+
+}
 
 	/// Should we allow pushing to and popping from the authored packet queue for the specified
 	/// session?
-	pub fn allow_requests_and_replies(self, rel_session_index: RelSessionIndex) -> bool {
-		match rel_session_index {
-			RelSessionIndex::Prev => self < Self::CoverToPrev,
-			RelSessionIndex::Current => self >= Self::RequestsToCurrent,
-		}
-	}
+	pub fn allow_requests_and_replies(self, rel_session_index: RelSessionIndex) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Which session should requests be built for by default?
-	pub fn default_request_session(self) -> RelSessionIndex {
-		if self >= Self::RequestsToCurrent {
-			RelSessionIndex::Current
-		} else {
-			RelSessionIndex::Prev
-		}
-	}
+	pub fn default_request_session(self) -> RelSessionIndex { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for SessionPhase {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			Self::CoverToCurrent => write!(fmt, "Generating cover traffic to current mixnode set"),
-			Self::RequestsToCurrent => write!(fmt, "Building requests using current mixnode set"),
-			Self::CoverToPrev => write!(fmt, "Only sending cover traffic to previous mixnode set"),
-			Self::DisconnectFromPrev => write!(fmt, "Only using current mixnode set"),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The index and phase of the current session.
@@ -218,7 +218,7 @@ pub struct SessionStatus {
 }
 
 impl fmt::Display for SessionStatus {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		write!(fmt, "Current index {}, phase: {}", self.current_index, self.phase)
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

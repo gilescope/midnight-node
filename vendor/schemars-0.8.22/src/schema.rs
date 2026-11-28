@@ -39,12 +39,12 @@ impl Schema {
     ///
     /// If `self` is a [`SchemaObject`] with `Some` [`reference`](struct.SchemaObject.html#structfield.reference) set, this returns `true`.
     /// Otherwise, returns `false`.
-    pub fn is_ref(&self) -> bool {
-        match self {
-            Schema::Object(o) => o.is_ref(),
-            _ => false,
-        }
-    }
+    pub fn is_ref(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Converts the given schema (if it is a boolean schema) into an equivalent schema object.
     ///
@@ -172,21 +172,21 @@ pub struct SchemaObject {
 fn allow_null<'de, D>(de: D) -> Result<Option<Value>, D::Error>
 where
     D: serde::Deserializer<'de>,
-{
-    Value::deserialize(de).map(Option::Some)
+{ unreachable!() 
+
 }
 
 fn skip_if_default<'de, D, T>(deserializer: D) -> Result<Option<Box<T>>, D::Error>
 where
     D: serde::Deserializer<'de>,
     T: Deserialize<'de> + Default + PartialEq,
-{
-    let value = T::deserialize(deserializer)?;
-    if value == T::default() {
-        Ok(None)
-    } else {
-        Ok(Some(Box::new(value)))
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 macro_rules! get_or_insert_default_fn {
@@ -227,9 +227,9 @@ impl SchemaObject {
     ///
     /// If `self` has `Some` [`reference`](struct.SchemaObject.html#structfield.reference) set, this returns `true`.
     /// Otherwise, returns `false`.
-    pub fn is_ref(&self) -> bool {
-        self.reference.is_some()
-    }
+    pub fn is_ref(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if `self` accepts values of the given type, according to the [`instance_type`](struct.SchemaObject.html#structfield.instance_type) field.
     ///
@@ -251,9 +251,9 @@ impl SchemaObject {
 }
 
 impl From<Schema> for SchemaObject {
-    fn from(schema: Schema) -> Self {
-        schema.into_object()
-    }
+    fn from(schema: Schema) -> Self { unreachable!() 
+
+}
 }
 
 /// Properties which annotate a [`SchemaObject`] which typically have no effect when an object is being validated against the schema.

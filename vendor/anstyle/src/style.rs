@@ -128,23 +128,23 @@ impl Style {
     /// Write the ANSI code
     #[inline]
     #[cfg(feature = "std")]
-    pub fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        self.effects.write_to(write)?;
+    pub fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
 
-        if let Some(fg) = self.fg {
-            fg.write_fg_to(write)?;
-        }
 
-        if let Some(bg) = self.bg {
-            bg.write_bg_to(write)?;
-        }
 
-        if let Some(underline) = self.underline {
-            underline.write_underline_to(write)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Renders the relevant [`Reset`][crate::Reset] code
     ///
@@ -163,13 +163,13 @@ impl Style {
     /// Unlike [`Reset::render`][crate::Reset::render], this will elide the code if there is nothing to reset.
     #[inline]
     #[cfg(feature = "std")]
-    pub fn write_reset_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        if self != Self::new() {
-            write.write_all(RESET.as_bytes())
-        } else {
-            Ok(())
-        }
-    }
+    pub fn write_reset_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// # Convenience
@@ -359,9 +359,9 @@ impl core::ops::BitOr<crate::Effects> for Style {
 /// ```
 impl core::ops::BitOrAssign<crate::Effects> for Style {
     #[inline]
-    fn bitor_assign(&mut self, other: crate::Effects) {
-        self.effects |= other;
-    }
+    fn bitor_assign(&mut self, other: crate::Effects) { unreachable!() 
+
+}
 }
 
 /// # Examples
@@ -373,10 +373,10 @@ impl core::ops::Sub<crate::Effects> for Style {
     type Output = Self;
 
     #[inline]
-    fn sub(mut self, other: crate::Effects) -> Self {
-        self.effects -= other;
-        self
-    }
+    fn sub(mut self, other: crate::Effects) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Examples
@@ -387,9 +387,9 @@ impl core::ops::Sub<crate::Effects> for Style {
 /// ```
 impl core::ops::SubAssign<crate::Effects> for Style {
     #[inline]
-    fn sub_assign(&mut self, other: crate::Effects) {
-        self.effects -= other;
-    }
+    fn sub_assign(&mut self, other: crate::Effects) { unreachable!() 
+
+}
 }
 
 /// # Examples
@@ -402,10 +402,10 @@ impl core::ops::SubAssign<crate::Effects> for Style {
 /// ```
 impl PartialEq<crate::Effects> for Style {
     #[inline]
-    fn eq(&self, other: &crate::Effects) -> bool {
-        let other = Self::from(*other);
-        *self == other
-    }
+    fn eq(&self, other: &crate::Effects) -> bool { unreachable!() 
+
+
+}
 }
 
 impl core::fmt::Display for Style {

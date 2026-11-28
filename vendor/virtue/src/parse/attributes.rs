@@ -124,16 +124,16 @@ pub trait AttributeAccess {
 }
 
 impl AttributeAccess for Vec<Attribute> {
-    fn has_attribute<T: FromAttribute + PartialEq<T>>(&self, attrib: T) -> Result<bool> {
-        for attribute in self.iter() {
-            if let Some(attribute) = T::parse(&attribute.tokens)? {
-                if attribute == attrib {
-                    return Ok(true);
-                }
-            }
-        }
-        Ok(false)
-    }
+    fn has_attribute<T: FromAttribute + PartialEq<T>>(&self, attrib: T) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn get_attribute<T: FromAttribute>(&self) -> Result<Option<T>> {
         for attribute in self.iter() {

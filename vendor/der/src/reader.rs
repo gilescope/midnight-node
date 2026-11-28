@@ -63,100 +63,100 @@ pub trait Reader<'r>: Clone {
     ) -> Result<Option<T>, T::Error>
     where
         T: DecodeValue<'r> + FixedTag + 'r,
-    {
-        Ok(match tag_mode {
-            TagMode::Explicit => ContextSpecific::<T>::decode_explicit(self, tag_number)?,
-            TagMode::Implicit => ContextSpecific::<T>::decode_implicit(self, tag_number)?,
-        }
-        .map(|field| field.value))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Decode a value which impls the [`Decode`] trait.
     ///
     /// # Errors
     /// Returns `T::Error` if a decoding error occurred.
-    fn decode<T: Decode<'r>>(&mut self) -> Result<T, T::Error> {
-        T::decode(self)
-    }
+    fn decode<T: Decode<'r>>(&mut self) -> Result<T, T::Error> { unreachable!() 
+
+}
 
     /// Drain the given amount of data from the reader, discarding it.
     ///
     /// # Errors
     /// If an error occurred reading the given `amount` of data.
-    fn drain(&mut self, mut amount: Length) -> Result<(), Error> {
-        const BUFFER_SIZE: usize = 16;
-        let mut buffer = [0u8; BUFFER_SIZE];
+    fn drain(&mut self, mut amount: Length) -> Result<(), Error> { unreachable!() 
 
-        while amount > Length::ZERO {
-            let amount_usize = usize::try_from(amount)?;
 
-            let nbytes_drained = if amount_usize >= BUFFER_SIZE {
-                self.read_into(&mut buffer)?;
-                Length::try_from(BUFFER_SIZE)?
-            } else {
-                self.read_into(&mut buffer[..amount_usize])?;
-                amount
-            };
 
-            amount = (amount - nbytes_drained)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return an error with the given [`ErrorKind`], annotating it with
     /// context about where the error occurred.
-    fn error(&mut self, kind: ErrorKind) -> Error {
-        kind.at(self.position())
-    }
+    fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+}
 
     /// Finish decoding, returning `Ok(())` if there is no
     /// remaining data, or an error otherwise.
     ///
     /// # Errors
     /// If there is trailing data remaining in the reader.
-    fn finish(self) -> Result<(), Error> {
-        if !self.is_finished() {
-            Err(ErrorKind::TrailingData {
-                decoded: self.position(),
-                remaining: self.remaining_len(),
-            }
-            .at(self.position()))
-        } else {
-            Ok(())
-        }
-    }
+    fn finish(self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Have we read all input data?
-    fn is_finished(&self) -> bool {
-        self.remaining_len().is_zero()
-    }
+    fn is_finished(&self) -> bool { unreachable!() 
+
+}
 
     /// Offset within the original input stream.
     ///
     /// This is used for error reporting, and doesn't need to be overridden
     /// by any reader implementations (except for the built-in `NestedReader`,
     /// which consumes nested input messages)
-    fn offset(&self) -> Length {
-        self.position()
-    }
+    fn offset(&self) -> Length { unreachable!() 
+
+}
 
     /// Peek at the next byte of input without modifying the cursor.
-    fn peek_byte(&self) -> Option<u8> {
-        let mut byte = [0];
-        self.peek_into(&mut byte).ok().map(|_| byte[0])
-    }
+    fn peek_byte(&self) -> Option<u8> { unreachable!() 
+
+
+}
 
     /// Peek at the decoded data without updating the internal state, writing into the provided
     /// output buffer. Attempts to fill the entire buffer.
     ///
     /// # Errors
     /// If there is not enough data.
-    fn peek_into(&self, buf: &mut [u8]) -> Result<(), Error> {
-        let mut reader = self.clone();
-        reader.read_into(buf)?;
-        Ok(())
-    }
+    fn peek_into(&self, buf: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// Peek forward in the input data, attempting to decode a [`Header`] from
     /// the data at the current position in the decoder.
@@ -166,56 +166,56 @@ pub trait Reader<'r>: Clone {
     /// # Errors
     /// If [`Header::peek`] returns an error.
     #[deprecated(since = "0.8.0", note = "use `Header::peek` instead")]
-    fn peek_header(&self) -> Result<Header, Error> {
-        Header::peek(self)
-    }
+    fn peek_header(&self) -> Result<Header, Error> { unreachable!() 
+
+}
 
     /// Peek at the next tag in the reader.
     ///
     /// # Errors
     /// If [`Tag::peek`] returns an error.
     #[deprecated(since = "0.8.0", note = "use `Tag::peek` instead")]
-    fn peek_tag(&self) -> Result<Tag, Error> {
-        Tag::peek(self)
-    }
+    fn peek_tag(&self) -> Result<Tag, Error> { unreachable!() 
+
+}
 
     /// Read a single byte.
     ///
     /// # Errors
     /// If the byte could not be read.
-    fn read_byte(&mut self) -> Result<u8, Error> {
-        let mut buf = [0];
-        self.read_into(&mut buf)?;
-        Ok(buf[0])
-    }
+    fn read_byte(&mut self) -> Result<u8, Error> { unreachable!() 
+
+
+
+}
 
     /// Attempt to read input data, writing it into the provided buffer, and
     /// returning a slice on success.
     ///
     /// # Errors
     /// - `ErrorKind::Incomplete` if there is not enough data
-    fn read_into<'o>(&mut self, buf: &'o mut [u8]) -> Result<&'o [u8], Error> {
-        let input = self.read_slice(buf.len().try_into()?)?;
-        buf.copy_from_slice(input);
-        Ok(buf)
-    }
+    fn read_into<'o>(&mut self, buf: &'o mut [u8]) -> Result<&'o [u8], Error> { unreachable!() 
+
+
+
+}
 
     /// Read a byte vector of the given length.
     ///
     /// # Errors
     /// If a read error occurred.
     #[cfg(feature = "alloc")]
-    fn read_vec(&mut self, len: Length) -> Result<Vec<u8>, Error> {
-        let mut bytes = vec![0u8; usize::try_from(len)?];
-        self.read_into(&mut bytes)?;
-        Ok(bytes)
-    }
+    fn read_vec(&mut self, len: Length) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Get the number of bytes still remaining in the buffer.
-    fn remaining_len(&self) -> Length {
-        debug_assert!(self.position() <= self.input_len());
-        self.input_len().saturating_sub(self.position())
-    }
+    fn remaining_len(&self) -> Length { unreachable!() 
+
+
+}
 
     /// Read an ASN.1 `SEQUENCE`, creating a nested [`Reader`] for the body and
     /// calling the provided closure with it.
@@ -226,21 +226,21 @@ pub trait Reader<'r>: Clone {
     where
         F: FnOnce(&mut Self) -> Result<T, E>,
         E: From<Error>,
-    {
-        let header = Header::decode(self)?;
-        header.tag().assert_eq(Tag::Sequence)?;
-        read_value(self, header, |r, _| f(r))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Obtain a slice of bytes containing a complete TLV production suitable for parsing later.
     ///
     /// # Errors
     /// If a decoding error occurred, or a length calculation overflowed.
-    fn tlv_bytes(&mut self) -> Result<&'r [u8], Error> {
-        let header = Header::peek(self)?;
-        let header_len = header.encoded_len()?;
-        self.read_slice((header_len + header.length())?)
-    }
+    fn tlv_bytes(&mut self) -> Result<&'r [u8], Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Read a value (i.e. the "V" part of a "TLV" field) using the provided header.
@@ -252,17 +252,17 @@ where
     R: Reader<'r>,
     E: From<Error>,
     F: FnOnce(&mut R, Header) -> Result<T, E>,
-{
-    #[cfg(feature = "ber")]
-    let header = header.with_length(header.length().sans_eoc());
+{ unreachable!() 
 
-    let ret = reader.read_nested(header.length(), |r| f(r, header))?;
 
-    // Consume EOC marker if the length is indefinite.
-    #[cfg(feature = "ber")]
-    if header.length().is_indefinite() {
-        read_eoc(reader)?;
-    }
 
-    Ok(ret)
+
+
+
+
+
+
+
+
+
 }

@@ -20,9 +20,9 @@ impl<T, U> Chain<T, U> {
     where
         T: Stream,
         U: Stream,
-    {
-        Chain { a: Fuse::new(a), b }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U> Stream for Chain<T, U>
@@ -32,19 +32,19 @@ where
 {
     type Item = T::Item;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T::Item>> {
-        use Poll::Ready;
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T::Item>> { unreachable!() 
 
-        let me = self.project();
 
-        if let Some(v) = ready!(me.a.poll_next(cx)) {
-            return Ready(Some(v));
-        }
 
-        me.b.poll_next(cx)
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        super::merge_size_hints(self.a.size_hint(), self.b.size_hint())
-    }
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

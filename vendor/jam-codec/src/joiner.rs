@@ -29,8 +29,8 @@ impl<T> Joiner for T
 where
 	T: for<'a> Extend<&'a u8>,
 {
-	fn and<V: Codec + Sized>(mut self, value: &V) -> Self {
-		value.using_encoded(|s| self.extend(s));
-		self
-	}
+	fn and<V: Codec + Sized>(mut self, value: &V) -> Self { unreachable!() 
+
+
+}
 }

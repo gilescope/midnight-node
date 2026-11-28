@@ -85,9 +85,9 @@ impl<K: Eq + Hash + Clone, V> Cache<K, V> {
     }
 
     /// Gets object with `key`, moving it to the front of the cache.
-    pub(crate) fn _get(&mut self, key: &K) -> Option<&V> {
-        self.cache.get(key)
-    }
+    pub(crate) fn _get(&mut self, key: &K) -> Option<&V> { unreachable!() 
+
+}
 
     /// Like `get`, but doesn't update the cache's LRU ordering.
     pub(crate) fn peek(&self, key: &K) -> Option<&V> {
@@ -115,9 +115,9 @@ impl<K: Eq + Hash + Clone, V> Cache<K, V> {
     }
 
     /// Returns the least-recently used key-value pair, if any.
-    pub(crate) fn pop_lru(&mut self) -> Option<(K, V)> {
-        self.cache.pop_lru()
-    }
+    pub(crate) fn pop_lru(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

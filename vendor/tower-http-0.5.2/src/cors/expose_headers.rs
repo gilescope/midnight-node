@@ -35,11 +35,11 @@ impl ExposeHeaders {
     pub fn list<I>(headers: I) -> Self
     where
         I: IntoIterator<Item = HeaderName>,
-    {
-        Self(ExposeHeadersInner::Const(separated_by_commas(
-            headers.into_iter().map(Into::into),
-        )))
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {
@@ -56,11 +56,11 @@ impl ExposeHeaders {
 }
 
 impl fmt::Debug for ExposeHeaders {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            ExposeHeadersInner::Const(inner) => f.debug_tuple("Const").field(inner).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl From<Any> for ExposeHeaders {
@@ -70,16 +70,16 @@ impl From<Any> for ExposeHeaders {
 }
 
 impl<const N: usize> From<[HeaderName; N]> for ExposeHeaders {
-    fn from(arr: [HeaderName; N]) -> Self {
-        #[allow(deprecated)] // Can be changed when MSRV >= 1.53
-        Self::list(array::IntoIter::new(arr))
-    }
+    fn from(arr: [HeaderName; N]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Vec<HeaderName>> for ExposeHeaders {
-    fn from(vec: Vec<HeaderName>) -> Self {
-        Self::list(vec)
-    }
+    fn from(vec: Vec<HeaderName>) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

@@ -38,13 +38,13 @@ impl Error {
     }
 
     /// A tag error.
-    pub fn tag_mismatch(tg: Tag) -> Self {
-        Error {
-            err: ErrorImpl::TagMismatch(tg),
-            pos: None,
-            msg: Default::default()
-        }
-    }
+    pub fn tag_mismatch(tg: Tag) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct an error with a generic message.
     ///
@@ -52,13 +52,13 @@ impl Error {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(not(feature = "alloc"))]
-    pub fn message(msg: &'static str) -> Self {
-        Error {
-            err: ErrorImpl::Message,
-            pos: None,
-            msg
-        }
-    }
+    pub fn message(msg: &'static str) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct an error with a generic message.
     ///
@@ -78,13 +78,13 @@ impl Error {
     ///
     /// *Requires feature* `"alloc"`.
     #[cfg(feature = "alloc")]
-    pub fn custom<T: core::error::Error + Send + Sync + 'static>(err: T) -> Self {
-        Error {
-            err: ErrorImpl::Custom(Box::new(err)),
-            pos: None,
-            msg: Default::default()
-        }
-    }
+    pub fn custom<T: core::error::Error + Send + Sync + 'static>(err: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// An unknown enum variant (denoted by the given index) was encountered.
     #[doc(hidden)]
@@ -106,13 +106,13 @@ impl Error {
         }
     }
 
-    pub(crate) fn invalid_char(item: u32) -> Self {
-        Error {
-            err: ErrorImpl::InvalidChar(item),
-            pos: None,
-            msg: Default::default()
-        }
-    }
+    pub(crate) fn invalid_char(item: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn utf8(err: str::Utf8Error) -> Self {
         Error {
@@ -142,10 +142,10 @@ impl Error {
     /// formatted strings. Otherwise only a `&'static str` can be used as a
     /// message.
     #[cfg(not(feature = "alloc"))]
-    pub fn with_message(mut self, msg: &'static str) -> Self {
-        self.msg = msg;
-        self
-    }
+    pub fn with_message(mut self, msg: &'static str) -> Self { unreachable!() 
+
+
+}
 
     /// Add a message to this error value.
     ///
@@ -158,31 +158,31 @@ impl Error {
         self
     }
 
-    pub fn is_end_of_input(&self) -> bool {
-        matches!(self.err, ErrorImpl::EndOfInput)
-    }
+    pub fn is_end_of_input(&self) -> bool { unreachable!() 
 
-    pub fn is_type_mismatch(&self) -> bool {
-        matches!(self.err, ErrorImpl::TypeMismatch(_))
-    }
+}
 
-    pub fn is_tag_mismatch(&self) -> bool {
-        matches!(self.err, ErrorImpl::TagMismatch(_))
-    }
+    pub fn is_type_mismatch(&self) -> bool { unreachable!() 
 
-    pub fn is_message(&self) -> bool {
-        matches!(self.err, ErrorImpl::Message)
-    }
+}
+
+    pub fn is_tag_mismatch(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_message(&self) -> bool { unreachable!() 
+
+}
 
     /// Byte index of the input at which the error occurred.
-    pub fn position(&self) -> Option<usize> {
-        self.pos
-    }
+    pub fn position(&self) -> Option<usize> { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub fn is_custom(&self) -> bool {
-        matches!(self.err, ErrorImpl::Custom(_))
-    }
+    pub fn is_custom(&self) -> bool { unreachable!() 
+
+}
 
     #[doc(hidden)]
     pub fn is_unknown_variant(&self) -> bool {
@@ -190,9 +190,9 @@ impl Error {
     }
 
     #[doc(hidden)]
-    pub fn is_missing_value(&self) -> bool {
-        matches!(self.err, ErrorImpl::MissingValue(_))
-    }
+    pub fn is_missing_value(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Internal error representation.

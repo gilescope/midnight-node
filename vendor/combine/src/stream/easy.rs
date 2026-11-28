@@ -106,44 +106,44 @@ impl<T, R, F> From<PrimitiveInfo<T, R, F>> for Info<T, R>
 where
     F: fmt::Display,
 {
-    fn from(info: PrimitiveInfo<T, R, F>) -> Self {
-        match info {
-            PrimitiveInfo::Token(b) => Info::Token(b),
-            PrimitiveInfo::Range(b) => Info::Range(b),
-            PrimitiveInfo::Static(b) => Info::Static(b),
-            PrimitiveInfo::Format(b) => Info::Owned(b.to_string()),
-        }
-    }
+    fn from(info: PrimitiveInfo<T, R, F>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, R> Info<T, R> {
     pub fn map_token<F, U>(self, f: F) -> Info<U, R>
     where
         F: FnOnce(T) -> U,
-    {
-        use self::Info::*;
+    { unreachable!() 
 
-        match self {
-            Token(t) => Token(f(t)),
-            Range(r) => Range(r),
-            Owned(s) => Owned(s),
-            Static(x) => Static(x),
-        }
-    }
+
+
+
+
+
+
+
+}
 
     pub fn map_range<F, S>(self, f: F) -> Info<T, S>
     where
         F: FnOnce(R) -> S,
-    {
-        use self::Info::*;
+    { unreachable!() 
 
-        match self {
-            Token(t) => Token(t),
-            Range(r) => Range(f(r)),
-            Owned(s) => Owned(s),
-            Static(x) => Static(x),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T: PartialEq, R: PartialEq> PartialEq for Info<T, R> {
@@ -171,14 +171,14 @@ impl<T: fmt::Display, R: fmt::Display> fmt::Display for Info<T, R> {
 }
 
 impl<R> From<char> for Info<char, R> {
-    fn from(s: char) -> Info<char, R> {
-        Info::Token(s)
-    }
+    fn from(s: char) -> Info<char, R> { unreachable!() 
+
+}
 }
 impl<T, R> From<String> for Info<T, R> {
-    fn from(s: String) -> Info<T, R> {
-        Info::Owned(s)
-    }
+    fn from(s: String) -> Info<T, R> { unreachable!() 
+
+}
 }
 
 impl<T, R> From<&'static str> for Info<T, R> {
@@ -188,9 +188,9 @@ impl<T, R> From<&'static str> for Info<T, R> {
 }
 
 impl<R> From<u8> for Info<u8, R> {
-    fn from(s: u8) -> Info<u8, R> {
-        Info::Token(s)
-    }
+    fn from(s: u8) -> Info<u8, R> { unreachable!() 
+
+}
 }
 
 /// Enum used to store information about an error that has occurred during parsing.
@@ -255,21 +255,21 @@ where
     fn message_format<T>(msg: T) -> Self
     where
         T: fmt::Display,
-    {
-        Error::Message(Info::Owned(msg.to_string()))
-    }
+    { unreachable!() 
+
+}
     #[inline]
     fn message_static_message(msg: &'static str) -> Self {
         Error::Message(Info::Static(msg))
     }
     #[inline]
-    fn message_token(token: Item) -> Self {
-        Error::Message(Info::Token(token))
-    }
+    fn message_token(token: Item) -> Self { unreachable!() 
+
+}
     #[inline]
-    fn message_range(token: Range) -> Self {
-        Error::Message(Info::Range(token))
-    }
+    fn message_range(token: Range) -> Self { unreachable!() 
+
+}
 
     fn is_unexpected_end_of_input(&self) -> bool {
         *self == Self::end_of_input()
@@ -279,37 +279,37 @@ where
     fn other<E>(err: E) -> Self
     where
         E: StdError + Send + Sync + 'static,
-    {
-        err.into()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn into_other<T>(self) -> T
     where
         T: StreamError<Item, Range>,
-    {
-        match self {
-            Error::Unexpected(info) => match info {
-                Info::Token(x) => T::unexpected_token(x),
-                Info::Range(x) => T::unexpected_range(x),
-                Info::Static(x) => T::unexpected_static_message(x),
-                Info::Owned(x) => T::unexpected_format(x),
-            },
-            Error::Expected(info) => match info {
-                Info::Token(x) => T::expected_token(x),
-                Info::Range(x) => T::expected_range(x),
-                Info::Static(x) => T::expected_static_message(x),
-                Info::Owned(x) => T::expected_format(x),
-            },
-            Error::Message(info) => match info {
-                Info::Token(x) => T::expected_token(x),
-                Info::Range(x) => T::expected_range(x),
-                Info::Static(x) => T::expected_static_message(x),
-                Info::Owned(x) => T::expected_format(x),
-            },
-            Error::Other(err) => T::message_format(err),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Item, Range, Position> crate::error::ParseError<Item, Range, Position> for Error<Item, Range>
@@ -320,47 +320,47 @@ where
 {
     type StreamError = Self;
     #[inline]
-    fn empty(_: Position) -> Self {
-        Self::message_static_message("")
-    }
+    fn empty(_: Position) -> Self { unreachable!() 
+
+}
     #[inline]
-    fn from_error(_: Position, err: Self::StreamError) -> Self {
-        err
-    }
+    fn from_error(_: Position, err: Self::StreamError) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn position(&self) -> Position {
-        Position::default()
-    }
+    fn position(&self) -> Position { unreachable!() 
+
+}
 
     #[inline]
     fn set_position(&mut self, _position: Position) {}
 
     #[inline]
-    fn add(&mut self, err: Self::StreamError) {
-        *self = err;
-    }
+    fn add(&mut self, err: Self::StreamError) { unreachable!() 
+
+}
 
     #[inline]
     fn set_expected<F>(self_: &mut Tracked<Self>, info: Self::StreamError, f: F)
     where
         F: FnOnce(&mut Tracked<Self>),
-    {
-        f(self_);
-        self_.error = info;
-    }
+    { unreachable!() 
 
-    fn is_unexpected_end_of_input(&self) -> bool {
-        *self == Self::end_of_input()
-    }
+
+}
+
+    fn is_unexpected_end_of_input(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn into_other<T>(self) -> T
     where
         T: crate::error::ParseError<Item, Range, Position>,
-    {
-        T::from_error(Position::default(), StreamError::into_other(self))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<Item, Range, Position> crate::error::ParseErrorInto<Item, Range, Position>
@@ -372,13 +372,13 @@ impl<Item, Range, Position> crate::error::ParseErrorInto<Item, Range, Position>
         Item2: From<Item>,
         Range2: From<Range>,
         Position2: From<Position>,
-    {
-        let mut error = T::empty(self.position.into());
-        for err in self.errors {
-            error.add(crate::error::StreamErrorInto::<Item, Range>::into_other_error(err));
-        }
-        error
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Item, Range> crate::error::StreamErrorInto<Item, Range> for Error<Item, Range> {
@@ -387,29 +387,29 @@ impl<Item, Range> crate::error::StreamErrorInto<Item, Range> for Error<Item, Ran
         T: crate::error::StreamError<Item2, Range2>,
         Item2: From<Item>,
         Range2: From<Range>,
-    {
-        match self {
-            Error::Unexpected(info) => match info {
-                Info::Token(x) => T::unexpected_token(x.into()),
-                Info::Range(x) => T::unexpected_range(x.into()),
-                Info::Static(x) => T::unexpected_static_message(x),
-                Info::Owned(x) => T::unexpected_format(x),
-            },
-            Error::Expected(info) => match info {
-                Info::Token(x) => T::expected_token(x.into()),
-                Info::Range(x) => T::expected_range(x.into()),
-                Info::Static(x) => T::expected_static_message(x),
-                Info::Owned(x) => T::expected_format(x),
-            },
-            Error::Message(info) => match info {
-                Info::Token(x) => T::expected_token(x.into()),
-                Info::Range(x) => T::expected_range(x.into()),
-                Info::Static(x) => T::expected_static_message(x),
-                Info::Owned(x) => T::expected_format(x),
-            },
-            Error::Other(err) => T::message_format(err),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Item, Range, Position> crate::error::ParseError<Item, Range, Position>
@@ -430,14 +430,14 @@ where
     }
 
     #[inline]
-    fn position(&self) -> Position {
-        self.position.clone()
-    }
+    fn position(&self) -> Position { unreachable!() 
+
+}
 
     #[inline]
-    fn set_position(&mut self, position: Position) {
-        self.position = position;
-    }
+    fn set_position(&mut self, position: Position) { unreachable!() 
+
+}
 
     #[inline]
     fn merge(self, other: Self) -> Self {
@@ -453,79 +453,79 @@ where
     fn set_expected<F>(self_: &mut Tracked<Self>, info: Self::StreamError, f: F)
     where
         F: FnOnce(&mut Tracked<Self>),
-    {
-        let start = self_.error.errors.len();
-        f(self_);
-        // Replace all expected errors that were added from the previous add_error
-        // with this expected error
-        let mut i = 0;
-        self_.error.errors.retain(|e| {
-            if i < start {
-                i += 1;
-                true
-            } else {
-                match *e {
-                    Error::Expected(_) => false,
-                    _ => true,
-                }
-            }
-        });
-        self_.error.add(info);
-    }
+    { unreachable!() 
 
-    fn clear_expected(&mut self) {
-        self.errors.retain(|e| match *e {
-            Error::Expected(_) => false,
-            _ => true,
-        })
-    }
 
-    fn is_unexpected_end_of_input(&self) -> bool {
-        self.errors
-            .iter()
-            .any(StreamError::is_unexpected_end_of_input)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn clear_expected(&mut self) { unreachable!() 
+
+
+
+
+}
+
+    fn is_unexpected_end_of_input(&self) -> bool { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn into_other<T>(mut self) -> T
     where
         T: crate::error::ParseError<Item, Range, Position>,
-    {
-        match self.errors.pop() {
-            Some(err) => T::from_error(self.position, StreamError::into_other(err)),
-            None => T::empty(self.position),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, R> Error<T, R> {
     pub fn map_token<F, U>(self, f: F) -> Error<U, R>
     where
         F: FnOnce(T) -> U,
-    {
-        use self::Error::*;
+    { unreachable!() 
 
-        match self {
-            Unexpected(x) => Unexpected(x.map_token(f)),
-            Expected(x) => Expected(x.map_token(f)),
-            Message(x) => Message(x.map_token(f)),
-            Other(x) => Other(x),
-        }
-    }
+
+
+
+
+
+
+
+}
 
     pub fn map_range<F, S>(self, f: F) -> Error<T, S>
     where
         F: FnOnce(R) -> S,
-    {
-        use self::Error::*;
+    { unreachable!() 
 
-        match self {
-            Unexpected(x) => Unexpected(x.map_range(f)),
-            Expected(x) => Expected(x.map_range(f)),
-            Message(x) => Message(x.map_range(f)),
-            Other(x) => Other(x),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T: PartialEq, R: PartialEq> PartialEq for Error<T, R> {
@@ -666,9 +666,9 @@ impl<T, R, P> Errors<T, R, P> {
     /// Constructs an end of input error. Should be returned by parsers which encounter end of
     /// input unexpectedly.
     #[inline]
-    pub fn end_of_input(position: P) -> Errors<T, R, P> {
-        Self::new(position, Error::end_of_input())
-    }
+    pub fn end_of_input(position: P) -> Errors<T, R, P> { unreachable!() 
+
+}
 
     /// Adds an error if `error` does not exist in this `ParseError` already (as determined byte
     /// `PartialEq`).
@@ -684,14 +684,14 @@ impl<T, R, P> Errors<T, R, P> {
     }
 
     /// Removes all `Expected` errors in `self` and adds `info` instead.
-    pub fn set_expected(&mut self, info: Info<T, R>) {
-        // Remove all other expected messages
-        self.errors.retain(|e| match *e {
-            Error::Expected(_) => false,
-            _ => true,
-        });
-        self.errors.push(Error::Expected(info));
-    }
+    pub fn set_expected(&mut self, info: Info<T, R>) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Merges two `ParseError`s. If they exist at the same position the errors of `other` are
     /// added to `self` (using `add_error` to skip duplicates). If they are not at the same
@@ -721,23 +721,23 @@ impl<T, R, P> Errors<T, R, P> {
     pub fn map_position<F, Q>(self, f: F) -> Errors<T, R, Q>
     where
         F: FnOnce(P) -> Q,
-    {
-        Errors::from_errors(f(self.position), self.errors)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps all token variants to a new value
     pub fn map_token<F, U>(self, mut f: F) -> Errors<U, R, P>
     where
         F: FnMut(T) -> U,
-    {
-        Errors::from_errors(
-            self.position,
-            self.errors
-                .into_iter()
-                .map(|error| error.map_token(&mut f))
-                .collect(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Maps all range variants to a new value.
     ///
@@ -755,15 +755,15 @@ impl<T, R, P> Errors<T, R, P> {
     pub fn map_range<F, S>(self, mut f: F) -> Errors<T, S, P>
     where
         F: FnMut(R) -> S,
-    {
-        Errors::from_errors(
-            self.position,
-            self.errors
-                .into_iter()
-                .map(|error| error.map_range(&mut f))
-                .collect(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, R, P> StdError for Errors<T, R, P>
@@ -772,9 +772,9 @@ where
     T: fmt::Display + fmt::Debug,
     R: fmt::Display + fmt::Debug,
 {
-    fn description(&self) -> &str {
-        "parse error"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T, R, P> fmt::Display for Errors<T, R, P>
@@ -804,9 +804,9 @@ impl<T: fmt::Display, R: fmt::Display> fmt::Display for Error<T, R> {
 pub struct Stream<S>(pub S);
 
 impl<S> From<S> for Stream<S> {
-    fn from(stream: S) -> Self {
-        Stream(stream)
-    }
+    fn from(stream: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> ResetStream for Stream<S>
@@ -817,14 +817,14 @@ where
 {
     type Checkpoint = S::Checkpoint;
 
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.0.checkpoint()
-    }
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        self.0
-            .reset(checkpoint)
-            .map_err(crate::error::ParseError::into_other)
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<S> StreamOnce for Stream<S>
@@ -839,13 +839,13 @@ where
     type Error = ParseError<S>;
 
     #[inline]
-    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> {
-        self.0.uncons().map_err(StreamError::into_other)
-    }
+    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        self.0.is_partial()
-    }
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S> RangeStreamOnce for Stream<S>
@@ -855,34 +855,34 @@ where
     S::Range: PartialEq,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.0.uncons_range(size).map_err(StreamError::into_other)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while(f).map_err(StreamError::into_other)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while1(f).map_err(StreamError::into_other)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.0.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self.0.range()
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<S> Positioned for Stream<S>
@@ -891,7 +891,7 @@ where
     S::Token: PartialEq,
     S::Range: PartialEq,
 {
-    fn position(&self) -> S::Position {
-        self.0.position()
-    }
+    fn position(&self) -> S::Position { unreachable!() 
+
+}
 }

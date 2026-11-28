@@ -39,9 +39,9 @@ impl<T> UnsafeWeakPointer<T> {
 /// When you want to drop the Weak pointer, ensure that you drop it only once for the
 /// same `raw_ptr` across clones.
 impl<T> Clone for UnsafeWeakPointer<T> {
-    fn clone(&self) -> Self {
-        Self {
-            raw_ptr: self.raw_ptr,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }

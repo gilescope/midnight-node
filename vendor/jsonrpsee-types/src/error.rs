@@ -87,21 +87,21 @@ impl<'a> ErrorObject<'a> {
 	}
 
 	/// Borrow the current [`ErrorObject`].
-	pub fn borrow(&'a self) -> ErrorObject<'a> {
-		ErrorObject {
-			code: self.code,
-			message: StdCow::Borrowed(self.message.borrow()),
-			data: self.data.as_ref().map(|d| StdCow::Borrowed(d.borrow())),
-		}
-	}
+	pub fn borrow(&'a self) -> ErrorObject<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> PartialEq for ErrorObject<'a> {
-	fn eq(&self, other: &Self) -> bool {
-		let this_raw = self.data.as_ref().map(|r| r.get());
-		let other_raw = other.data.as_ref().map(|r| r.get());
-		self.code == other.code && self.message == other.message && this_raw == other_raw
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> From<ErrorCode> for ErrorObject<'a> {
@@ -221,9 +221,9 @@ impl ErrorCode {
 }
 
 impl fmt::Display for ErrorCode {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "{}: {}", self.code(), self.message())
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<i32> for ErrorCode {

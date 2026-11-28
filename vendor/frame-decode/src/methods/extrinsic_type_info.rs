@@ -487,45 +487,45 @@ impl ExtrinsicTypeInfo for frame_metadata::v14::RuntimeMetadataV14 {
         &self,
         pallet_index: u8,
         call_index: u8,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_index_body_for_v14_to_v16!(self, pallet_index, call_index)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_call_info_by_name(
         &self,
         pallet_name: &str,
         call_name: &str,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_name_body_for_v14_to_v16!(self, pallet_name, call_name)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_signature_info(
         &self,
-    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> {
-        let extrinsic_parts = get_v14_extrinsic_parts(self)?;
+    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
 
-        Ok(ExtrinsicSignatureInfo {
-            address_id: extrinsic_parts.address,
-            signature_id: extrinsic_parts.signature,
-        })
-    }
+
+
+
+
+
+}
     fn extrinsic_extension_info(
         &self,
         extension_version: Option<u8>,
-    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        err_if_bad_extension_version(extension_version)?;
+    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
 
-        let extension_ids = self
-            .extrinsic
-            .signed_extensions
-            .iter()
-            .map(|e| ExtrinsicExtensionInfoArg {
-                id: e.ty.id,
-                implicit_id: e.additional_signed.id,
-                name: Cow::Borrowed(&e.identifier),
-            })
-            .collect();
 
-        Ok(ExtrinsicExtensionInfo { extension_ids })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn extrinsic_extension_version_info(
         &self,
     ) -> Result<impl Iterator<Item = u8>, ExtrinsicInfoError<'_>> {
@@ -539,43 +539,43 @@ impl ExtrinsicTypeInfo for frame_metadata::v15::RuntimeMetadataV15 {
         &self,
         pallet_index: u8,
         call_index: u8,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_index_body_for_v14_to_v16!(self, pallet_index, call_index)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_call_info_by_name(
         &self,
         pallet_name: &str,
         call_name: &str,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_name_body_for_v14_to_v16!(self, pallet_name, call_name)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_signature_info(
         &self,
-    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> {
-        Ok(ExtrinsicSignatureInfo {
-            address_id: self.extrinsic.address_ty.id,
-            signature_id: self.extrinsic.signature_ty.id,
-        })
-    }
+    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+
+
+
+}
     fn extrinsic_extension_info(
         &self,
         extension_version: Option<u8>,
-    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        err_if_bad_extension_version(extension_version)?;
+    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
 
-        let extension_ids = self
-            .extrinsic
-            .signed_extensions
-            .iter()
-            .map(|e| ExtrinsicExtensionInfoArg {
-                id: e.ty.id,
-                implicit_id: e.additional_signed.id,
-                name: Cow::Borrowed(&e.identifier),
-            })
-            .collect();
 
-        Ok(ExtrinsicExtensionInfo { extension_ids })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn extrinsic_extension_version_info(
         &self,
     ) -> Result<impl Iterator<Item = u8>, ExtrinsicInfoError<'_>> {
@@ -589,61 +589,61 @@ impl ExtrinsicTypeInfo for frame_metadata::v16::RuntimeMetadataV16 {
         &self,
         pallet_index: u8,
         call_index: u8,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_index_body_for_v14_to_v16!(self, pallet_index, call_index)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_call_info_by_name(
         &self,
         pallet_name: &str,
         call_name: &str,
-    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        impl_call_info_by_name_body_for_v14_to_v16!(self, pallet_name, call_name)
-    }
+    ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
     fn extrinsic_signature_info(
         &self,
-    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> {
-        Ok(ExtrinsicSignatureInfo {
-            address_id: self.extrinsic.address_ty.id,
-            signature_id: self.extrinsic.signature_ty.id,
-        })
-    }
+    ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+
+
+
+}
     fn extrinsic_extension_info(
         &self,
         extension_version: Option<u8>,
-    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-        // If no extension version is provided (ie we are decoding a v4 transaction),
-        // we always use version 0 of the transaction extensions. Else, we try to find
-        // the version of transaction extensions that the transaction declared it's
-        // using.
-        let extension_version = extension_version.unwrap_or(0);
+    ) -> Result<ExtrinsicExtensionInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
 
-        let extension_indexes = self
-            .extrinsic
-            .transaction_extensions_by_version
-            .get(&extension_version)
-            .ok_or(ExtrinsicInfoError::ExtrinsicExtensionVersionNotSupported {
-                extension_version,
-            })?;
 
-        let extension_ids = extension_indexes
-            .iter()
-            .map(|idx| {
-                let ext = self
-                    .extrinsic
-                    .transaction_extensions
-                    .get(idx.0 as usize)
-                    .expect("Index in transaction_extensions_by_version should exist in transaction_extensions");
 
-                ExtrinsicExtensionInfoArg {
-                    id: ext.ty.id,
-                    implicit_id: ext.implicit.id,
-                    name: Cow::Borrowed(&ext.identifier),
-                }
-            })
-            .collect();
 
-        Ok(ExtrinsicExtensionInfo { extension_ids })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn extrinsic_extension_version_info(
         &self,
     ) -> Result<impl Iterator<Item = u8>, ExtrinsicInfoError<'_>> {
@@ -657,44 +657,44 @@ impl ExtrinsicTypeInfo for frame_metadata::v16::RuntimeMetadataV16 {
 
 fn get_v14_extrinsic_parts(
     metadata: &frame_metadata::v14::RuntimeMetadataV14,
-) -> Result<ExtrinsicParts, ExtrinsicInfoError<'_>> {
-    const ADDRESS: &str = "Address";
-    const SIGNATURE: &str = "Signature";
+) -> Result<ExtrinsicParts, ExtrinsicInfoError<'_>> { unreachable!() 
 
-    let extrinsic_id = metadata.extrinsic.ty.id;
-    let extrinsic_ty = metadata
-        .types
-        .resolve(extrinsic_id)
-        .ok_or(ExtrinsicInfoError::ExtrinsicTypeNotFound { id: extrinsic_id })?;
 
-    let address_ty = extrinsic_ty
-        .type_params
-        .iter()
-        .find_map(|param| {
-            if param.name == ADDRESS {
-                param.ty
-            } else {
-                None
-            }
-        })
-        .ok_or(ExtrinsicInfoError::ExtrinsicAddressTypeNotFound)?;
 
-    let signature_ty = extrinsic_ty
-        .type_params
-        .iter()
-        .find_map(|param| {
-            if param.name == SIGNATURE {
-                param.ty
-            } else {
-                None
-            }
-        })
-        .ok_or(ExtrinsicInfoError::ExtrinsicSignatureTypeNotFound)?;
 
-    Ok(ExtrinsicParts {
-        address: address_ty.id,
-        signature: signature_ty.id,
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct ExtrinsicParts {
@@ -927,16 +927,16 @@ const _: () = {
             &self,
             pallet_index: u8,
             call_index: u8,
-        ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-            impl_extrinsic_info_by_index_body_for_v8_to_v11!(self, pallet_index, call_index)
-        }
+        ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
         fn extrinsic_call_info_by_name(
             &self,
             pallet_name: &str,
             call_name: &str,
-        ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> {
-            impl_extrinsic_info_by_name_body_for_v8_to_v11!(self, pallet_name, call_name)
-        }
+        ) -> Result<ExtrinsicCallInfo<'_, Self::TypeId>, ExtrinsicInfoError<'_>> { unreachable!() 
+
+}
         fn extrinsic_signature_info(
             &self,
         ) -> Result<ExtrinsicSignatureInfo<Self::TypeId>, ExtrinsicInfoError<'_>> {

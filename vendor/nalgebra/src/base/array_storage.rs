@@ -47,17 +47,17 @@ pub struct ArrayStorage<T, const R: usize, const C: usize>(pub [[T; R]; C]);
 impl<T, const R: usize, const C: usize> ArrayStorage<T, R, C> {
     /// Converts this array storage to a slice.
     #[inline]
-    pub fn as_slice(&self) -> &[T] {
-        // SAFETY: this is OK because ArrayStorage is contiguous.
-        unsafe { self.as_slice_unchecked() }
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+
+}
 
     /// Converts this array storage to a mutable slice.
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        // SAFETY: this is OK because ArrayStorage is contiguous.
-        unsafe { self.as_mut_slice_unchecked() }
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+
+}
 }
 
 // TODO: remove this once the stdlib implements Default for arrays.
@@ -66,16 +66,16 @@ where
     [[T; R]; C]: Default,
 {
     #[inline]
-    fn default() -> Self {
-        Self(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Debug, const R: usize, const C: usize> Debug for ArrayStorage<T, R, C> {
     #[inline]
-    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result {
-        self.0.fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 unsafe impl<T, const R: usize, const C: usize> RawStorage<T, Const<R>, Const<C>>
@@ -100,9 +100,9 @@ unsafe impl<T, const R: usize, const C: usize> RawStorage<T, Const<R>, Const<C>>
     }
 
     #[inline]
-    fn is_contiguous(&self) -> bool {
-        true
-    }
+    fn is_contiguous(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     unsafe fn as_slice_unchecked(&self) -> &[T] {
@@ -132,10 +132,10 @@ where
     }
 
     #[inline]
-    fn forget_elements(self) {
-        // No additional cleanup required.
-        std::mem::forget(self);
-    }
+    fn forget_elements(self) { unreachable!() 
+
+
+}
 }
 
 unsafe impl<T, const R: usize, const C: usize> RawStorageMut<T, Const<R>, Const<C>>
@@ -173,13 +173,13 @@ where
 {
     type Output = ArrayStorage<T, R2, C2>;
 
-    fn reshape_generic(self, _: Const<R2>, _: Const<C2>) -> Self::Output {
-        unsafe {
-            let data: [[T; R2]; C2] = mem::transmute_copy(&self.0);
-            mem::forget(self.0);
-            ArrayStorage(data)
-        }
-    }
+    fn reshape_generic(self, _: Const<R2>, _: Const<C2>) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 /*
@@ -196,15 +196,15 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut serializer = serializer.serialize_tuple(R * C)?;
+    { unreachable!() 
 
-        for e in self.as_slice().iter() {
-            serializer.serialize_element(e)?;
-        }
 
-        serializer.end()
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -215,9 +215,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        deserializer.deserialize_tuple(R * C, ArrayStorageVisitor::new())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -232,11 +232,11 @@ where
     T: Scalar,
 {
     /// Construct a new sequence visitor.
-    pub fn new() -> Self {
-        ArrayStorageVisitor {
-            marker: PhantomData,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -246,40 +246,40 @@ where
 {
     type Value = ArrayStorage<T, R, C>;
 
-    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a matrix array")
-    }
+    fn expecting(&self, formatter: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<V>(self, mut visitor: V) -> Result<ArrayStorage<T, R, C>, V::Error>
     where
         V: SeqAccess<'a>,
-    {
-        let mut out: ArrayStorage<core::mem::MaybeUninit<T>, R, C> =
-            <DefaultAllocator as Allocator<_, _>>::allocate_uninit(Const::<R>, Const::<C>);
-        let mut curr = 0;
+    { unreachable!() 
 
-        while let Some(value) = visitor.next_element()? {
-            *out.as_mut_slice()
-                .get_mut(curr)
-                .ok_or_else(|| V::Error::invalid_length(curr, &self))? =
-                core::mem::MaybeUninit::new(value);
-            curr += 1;
-        }
 
-        if curr == R * C {
-            // Safety: all the elements have been initialized.
-            unsafe { Ok(<DefaultAllocator as Allocator<Const<R>, Const<C>>>::assume_init(out)) }
-        } else {
-            for i in 0..curr {
-                // Safety:
-                // - We couldn’t initialize the whole storage. Drop the ones we initialized.
-                unsafe { std::ptr::drop_in_place(out.as_mut_slice()[i].as_mut_ptr()) };
-            }
 
-            Err(V::Error::invalid_length(curr, &self))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "bytemuck")]

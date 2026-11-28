@@ -195,13 +195,13 @@ impl Quirk {
 }
 
 impl From<Attribute> for crate::Style {
-    fn from(attr: Attribute) -> Self {
-        attr.style()
-    }
+    fn from(attr: Attribute) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Quirk> for crate::Style {
-    fn from(quirk: Quirk) -> Self {
-        quirk.style()
-    }
+    fn from(quirk: Quirk) -> Self { unreachable!() 
+
+}
 }

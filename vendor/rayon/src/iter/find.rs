@@ -6,10 +6,10 @@ pub(super) fn find<I, P>(pi: I, find_op: P) -> Option<I::Item>
 where
     I: ParallelIterator,
     P: Fn(&I::Item) -> bool + Sync,
-{
-    let found = AtomicBool::new(false);
-    let consumer = FindConsumer::new(&find_op, &found);
-    pi.drive_unindexed(consumer)
+{ unreachable!() 
+
+
+
 }
 
 struct FindConsumer<'p, P> {
@@ -18,9 +18,9 @@ struct FindConsumer<'p, P> {
 }
 
 impl<'p, P> FindConsumer<'p, P> {
-    fn new(find_op: &'p P, found: &'p AtomicBool) -> Self {
-        FindConsumer { find_op, found }
-    }
+    fn new(find_op: &'p P, found: &'p AtomicBool) -> Self { unreachable!() 
+
+}
 }
 
 impl<'p, T, P: 'p> Consumer<T> for FindConsumer<'p, P>
@@ -32,21 +32,21 @@ where
     type Reducer = FindReducer;
     type Result = Option<T>;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) {
-        (self.split_off_left(), self, FindReducer)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FindFolder {
-            find_op: self.find_op,
-            found: self.found,
-            item: None,
-        }
-    }
+}
 
-    fn full(&self) -> bool {
-        self.found.load(Ordering::Relaxed)
-    }
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'p, T, P: 'p> UnindexedConsumer<T> for FindConsumer<'p, P>
@@ -54,13 +54,13 @@ where
     T: Send,
     P: Fn(&T) -> bool + Sync,
 {
-    fn split_off_left(&self) -> Self {
-        FindConsumer::new(self.find_op, self.found)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        FindReducer
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FindFolder<'p, T, P> {
@@ -75,46 +75,46 @@ where
 {
     type Result = Option<T>;
 
-    fn consume(mut self, item: T) -> Self {
-        if (self.find_op)(&item) {
-            self.found.store(true, Ordering::Relaxed);
-            self.item = Some(item);
-        }
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        fn not_full<T>(found: &AtomicBool) -> impl Fn(&T) -> bool + '_ {
-            move |_| !found.load(Ordering::Relaxed)
-        }
+    { unreachable!() 
 
-        self.item = iter
-            .into_iter()
-            // stop iterating if another thread has found something
-            .take_while(not_full(self.found))
-            .find(self.find_op);
-        if self.item.is_some() {
-            self.found.store(true, Ordering::Relaxed)
-        }
-        self
-    }
 
-    fn complete(self) -> Self::Result {
-        self.item
-    }
 
-    fn full(&self) -> bool {
-        self.found.load(Ordering::Relaxed)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 struct FindReducer;
 
 impl<T> Reducer<Option<T>> for FindReducer {
-    fn reduce(self, left: Option<T>, right: Option<T>) -> Option<T> {
-        left.or(right)
-    }
+    fn reduce(self, left: Option<T>, right: Option<T>) -> Option<T> { unreachable!() 
+
+}
 }

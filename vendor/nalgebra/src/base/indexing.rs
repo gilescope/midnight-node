@@ -491,9 +491,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         S: RawStorageMut<T, R, C>,
         I: MatrixIndexMut<'a, T, R, C, S>,
-    {
-        index.get_mut(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Produces a view of the data at the given index, or
     /// panics if the index is out of bounds.
@@ -502,9 +502,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn index<'a, I>(&'a self, index: I) -> I::Output
     where
         I: MatrixIndex<'a, T, R, C, S>,
-    {
-        index.index(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Produces a mutable view of the data at the given index, or
     /// panics if the index is out of bounds.
@@ -513,9 +513,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         S: RawStorageMut<T, R, C>,
         I: MatrixIndexMut<'a, T, R, C, S>,
-    {
-        index.index_mut(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Produces a view of the data at the given index, without doing
     /// any bounds checking.

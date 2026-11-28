@@ -39,14 +39,14 @@ impl BitOr for Customization {
 
 impl BitOr<Customization> for Custom {
     type Output = Custom;
-    fn bitor(mut self, rhs: Customization) -> Self::Output {
-        assert!(
-            !self.0.contains(&rhs),
-            "duplicate custom operation: {rhs:?}"
-        );
-        self.0.push(rhs);
-        self
-    }
+    fn bitor(mut self, rhs: Customization) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(PartialEq, Default)]

@@ -790,9 +790,9 @@ impl<N> BackoffAuthoringBlocksStrategy<N> for () {
 		_finalized_number: N,
 		_slot_now: Slot,
 		_logging_target: &str,
-	) -> bool {
-		false
-	}
+	) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

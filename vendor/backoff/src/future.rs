@@ -233,7 +233,7 @@ struct AsyncStdSleeper;
 #[cfg_attr(docsrs, doc(cfg(feature = "async-std")))]
 impl Sleeper for AsyncStdSleeper {
     type Sleep = Pin<Box<dyn Future<Output = ()> + Send + 'static>>;
-    fn sleep(&self, dur: Duration) -> Self::Sleep {
-        Box::pin(::async_std_1::task::sleep(dur))
-    }
+    fn sleep(&self, dur: Duration) -> Self::Sleep { unreachable!() 
+
+}
 }

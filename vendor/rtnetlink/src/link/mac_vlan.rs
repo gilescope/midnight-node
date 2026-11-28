@@ -39,31 +39,31 @@ impl LinkMacVlan {
         name: &str,
         base_iface_index: u32,
         mode: MacVlanMode,
-    ) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkMacVlan>::new(name)
-            .link(base_iface_index)
-            .mode(mode)
-    }
+    ) -> LinkMessageBuilder<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl LinkMessageBuilder<LinkMacVlan> {
     /// Create [LinkMessageBuilder] for MAC VLAN
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkMacVlan>::new_with_info_kind(InfoKind::MacVlan)
-            .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
 
-    pub fn append_info_data(mut self, info: InfoMacVlan) -> Self {
-        if let InfoData::MacVlan(infos) = self
-            .info_data
-            .get_or_insert_with(|| InfoData::MacVlan(Vec::new()))
-        {
-            infos.push(info);
-        }
-        self
-    }
 
-    pub fn mode(self, mode: MacVlanMode) -> Self {
-        self.append_info_data(InfoMacVlan::Mode(mode))
-    }
+}
+
+    pub fn append_info_data(mut self, info: InfoMacVlan) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn mode(self, mode: MacVlanMode) -> Self { unreachable!() 
+
+}
 }

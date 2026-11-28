@@ -110,9 +110,9 @@ where
         self.ecc_chip.add(layouter, &p1, &p2)
     }
 
-    fn ecc_chip(&self) -> &E {
-        &self.ecc_chip
-    }
+    fn ecc_chip(&self) -> &E { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

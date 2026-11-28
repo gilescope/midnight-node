@@ -51,11 +51,11 @@ pub enum BroadcastStreamRecvError {
 }
 
 impl fmt::Display for BroadcastStreamRecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            BroadcastStreamRecvError::Lagged(amt) => write!(f, "channel lagged by {amt}"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl std::error::Error for BroadcastStreamRecvError {}
@@ -90,13 +90,13 @@ impl<T: 'static + Clone + Send> Stream for BroadcastStream<T> {
 }
 
 impl<T> fmt::Debug for BroadcastStream<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BroadcastStream").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: 'static + Clone + Send> From<Receiver<T>> for BroadcastStream<T> {
-    fn from(recv: Receiver<T>) -> Self {
-        Self::new(recv)
-    }
+    fn from(recv: Receiver<T>) -> Self { unreachable!() 
+
+}
 }

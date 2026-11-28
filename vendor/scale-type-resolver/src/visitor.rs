@@ -674,9 +674,9 @@ where
     type TypeId = TypeId;
     type Value = Output;
 
-    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value {
-        (self.visit_unhandled)(self.context, kind)
-    }
+    fn visit_unhandled(self, kind: UnhandledKind) -> Self::Value { unreachable!() 
+
+}
 
     fn visit_not_found(self) -> Self::Value {
         (self.visit_not_found)(self.context)

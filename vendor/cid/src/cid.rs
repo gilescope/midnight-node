@@ -30,21 +30,21 @@ pub(crate) use unsigned_varint::io::read_u64 as varint_read_u64;
 /// Adapted from unsigned-varint's generated read_u64 function at
 /// https://github.com/paritytech/unsigned-varint/blob/master/src/io.rs
 #[cfg(not(feature = "std"))]
-pub(crate) fn varint_read_u64<R: io::Read>(mut r: R) -> Result<u64> {
-    use unsigned_varint::decode;
-    let mut b = varint_encode::u64_buffer();
-    for i in 0..b.len() {
-        let n = r.read(&mut (b[i..i + 1]))?;
-        if n == 0 {
-            return Err(Error::VarIntDecodeError);
-        } else if decode::is_last(b[i]) {
-            match decode::u64(&b[..=i]) {
-                Ok((value, _)) => return Ok(value),
-                Err(_) => return Err(Error::VarIntDecodeError),
-            }
-        }
-    }
-    Err(Error::VarIntDecodeError)
+pub(crate) fn varint_read_u64<R: io::Read>(mut r: R) -> Result<u64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -112,17 +112,17 @@ impl<const S: usize> Cid<S> {
     }
 
     /// Convert a CIDv0 to a CIDv1. Returns unchanged if already a CIDv1.
-    pub fn into_v1(self) -> Result<Self> {
-        match self.version {
-            Version::V0 => {
-                if self.codec != DAG_PB {
-                    return Err(Error::InvalidCidV0Codec);
-                }
-                Ok(Self::new_v1(self.codec, self.hash))
-            }
-            Version::V1 => Ok(self),
-        }
-    }
+    pub fn into_v1(self) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the cid version.
     pub const fn version(&self) -> Version {
@@ -162,67 +162,67 @@ impl<const S: usize> Cid<S> {
         }
     }
 
-    fn write_bytes_v1<W: io::Write>(&self, mut w: W) -> Result<usize> {
-        let mut version_buf = varint_encode::u64_buffer();
-        let version = varint_encode::u64(self.version.into(), &mut version_buf);
+    fn write_bytes_v1<W: io::Write>(&self, mut w: W) -> Result<usize> { unreachable!() 
 
-        let mut codec_buf = varint_encode::u64_buffer();
-        let codec = varint_encode::u64(self.codec, &mut codec_buf);
 
-        let mut written = version.len() + codec.len();
 
-        w.write_all(version)?;
-        w.write_all(codec)?;
-        written += self.hash.write(&mut w)?;
 
-        Ok(written)
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes the bytes to a byte stream, returns the number of bytes written.
-    pub fn write_bytes<W: io::Write>(&self, w: W) -> Result<usize> {
-        let written = match self.version {
-            Version::V0 => self.hash.write(w)?,
-            Version::V1 => self.write_bytes_v1(w)?,
-        };
-        Ok(written)
-    }
+    pub fn write_bytes<W: io::Write>(&self, w: W) -> Result<usize> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the length in bytes needed to encode this cid into bytes.
-    pub fn encoded_len(&self) -> usize {
-        match self.version {
-            Version::V0 => self.hash.encoded_len(),
-            Version::V1 => {
-                let mut version_buf = varint_encode::u64_buffer();
-                let version = varint_encode::u64(self.version.into(), &mut version_buf);
+    pub fn encoded_len(&self) -> usize { unreachable!() 
 
-                let mut codec_buf = varint_encode::u64_buffer();
-                let codec = varint_encode::u64(self.codec, &mut codec_buf);
 
-                version.len() + codec.len() + self.hash.encoded_len()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the encoded bytes of the `Cid`.
     #[cfg(feature = "alloc")]
-    pub fn to_bytes(&self) -> Vec<u8> {
-        let mut bytes = Vec::new();
-        let written = self.write_bytes(&mut bytes).unwrap();
-        debug_assert_eq!(written, bytes.len());
-        bytes
-    }
+    pub fn to_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     #[allow(clippy::wrong_self_convention)]
-    fn to_string_v0(&self) -> String {
-        Base::Base58Btc.encode(self.hash.to_bytes())
-    }
+    fn to_string_v0(&self) -> String { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
     #[allow(clippy::wrong_self_convention)]
-    fn to_string_v1(&self) -> String {
-        multibase::encode(Base::Base32Lower, self.to_bytes().as_slice())
-    }
+    fn to_string_v1(&self) -> String { unreachable!() 
+
+}
 
     /// Convert CID into a multibase encoded string
     ///
@@ -240,78 +240,78 @@ impl<const S: usize> Cid<S> {
     /// assert_eq!(encoded, "mAVUSICwmtGto/8aP+ZtFPB0wQTQTQi1wZIO/oPmKXohiZueu");
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn to_string_of_base(&self, base: Base) -> Result<String> {
-        match self.version {
-            Version::V0 => {
-                if base == Base::Base58Btc {
-                    Ok(self.to_string_v0())
-                } else {
-                    Err(Error::InvalidCidV0Base)
-                }
-            }
-            Version::V1 => Ok(base_encode(base, self.to_bytes())),
-        }
-    }
+    pub fn to_string_of_base(&self, base: Base) -> Result<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const S: usize> Default for Cid<S> {
-    fn default() -> Self {
-        Self {
-            version: Version::V1,
-            codec: 0,
-            hash: Multihash::<S>::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 // TODO: remove the dependency on alloc by fixing
 // https://github.com/multiformats/rust-multibase/issues/33
 #[cfg(feature = "alloc")]
 impl<const S: usize> core::fmt::Display for Cid<S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let output = match self.version {
-            Version::V0 => self.to_string_v0(),
-            Version::V1 => self.to_string_v1(),
-        };
-        write!(f, "{}", output)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> core::fmt::Debug for Cid<S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        if f.alternate() {
-            f.debug_struct("Cid")
-                .field("version", &self.version())
-                .field("codec", &self.codec())
-                .field("hash", self.hash())
-                .finish()
-        } else {
-            let output = match self.version {
-                Version::V0 => self.to_string_v0(),
-                Version::V1 => self.to_string_v1(),
-            };
-            write!(f, "Cid({})", output)
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> core::str::FromStr for Cid<S> {
     type Err = Error;
 
-    fn from_str(cid_str: &str) -> Result<Self> {
-        Self::try_from(cid_str)
-    }
+    fn from_str(cid_str: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> TryFrom<String> for Cid<S> {
     type Error = Error;
 
-    fn try_from(cid_str: String) -> Result<Self> {
-        Self::try_from(cid_str.as_str())
-    }
+    fn try_from(cid_str: String) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -359,37 +359,37 @@ impl<const S: usize> TryFrom<&[u8]> for Cid<S> {
 }
 
 impl<const S: usize> From<&Cid<S>> for Cid<S> {
-    fn from(cid: &Cid<S>) -> Self {
-        *cid
-    }
+    fn from(cid: &Cid<S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> From<Cid<S>> for Vec<u8> {
-    fn from(cid: Cid<S>) -> Self {
-        cid.to_bytes()
-    }
+    fn from(cid: Cid<S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> From<Cid<S>> for String {
-    fn from(cid: Cid<S>) -> Self {
-        cid.to_string()
-    }
+    fn from(cid: Cid<S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, const S: usize> From<Cid<S>> for borrow::Cow<'a, Cid<S>> {
-    fn from(from: Cid<S>) -> Self {
-        borrow::Cow::Owned(from)
-    }
+    fn from(from: Cid<S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, const S: usize> From<&'a Cid<S>> for borrow::Cow<'a, Cid<S>> {
-    fn from(from: &'a Cid<S>) -> Self {
-        borrow::Cow::Borrowed(from)
-    }
+    fn from(from: &'a Cid<S>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -17,12 +17,12 @@ impl<S, F> fmt::Debug for MapErr<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapErr")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A [`Layer`] that produces [`MapErr`] services.
@@ -42,18 +42,18 @@ opaque_future! {
 
 impl<S, F> MapErr<S, F> {
     /// Creates a new [`MapErr`] service.
-    pub fn new(inner: S, f: F) -> Self {
-        MapErr { f, inner }
-    }
+    pub fn new(inner: S, f: F) -> Self { unreachable!() 
+
+}
 
     /// Returns a new [`Layer`] that produces [`MapErr`] services.
     ///
     /// This is a convenience function that simply calls [`MapErrLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapErrLayer<F> {
-        MapErrLayer { f }
-    }
+    pub fn layer(f: F) -> MapErrLayer<F> { unreachable!() 
+
+}
 }
 
 impl<S, F, Request, Error> Service<Request> for MapErr<S, F>
@@ -66,21 +66,21 @@ where
     type Future = MapErrFuture<S::Future, F>;
 
     #[inline]
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx).map_err(self.f.clone())
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     #[inline]
-    fn call(&mut self, request: Request) -> Self::Future {
-        MapErrFuture::new(self.inner.call(request).map_err(self.f.clone()))
-    }
+    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<F> MapErrLayer<F> {
     /// Creates a new [`MapErrLayer`].
-    pub fn new(f: F) -> Self {
-        MapErrLayer { f }
-    }
+    pub fn new(f: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, F> Layer<S> for MapErrLayer<F>
@@ -89,10 +89,10 @@ where
 {
     type Service = MapErr<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        MapErr {
-            f: self.f.clone(),
-            inner,
-        }
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+
+
+
+}
 }

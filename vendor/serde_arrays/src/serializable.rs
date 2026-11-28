@@ -31,16 +31,16 @@ impl<T: Serialize, const N: usize, const M: usize> Serializable<T, N> for [[T; N
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        // Fixed-length structures, including arrays, are supported in Serde as tuples
-        // See: https://serde.rs/impl-serialize.html#serializing-a-tuple
-        let mut s = ser.serialize_tuple(N)?;
-        for item in self {
-            let wrapped = ArrayWrap::new(item);
-            s.serialize_element(&wrapped)?;
-        }
-        s.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -48,24 +48,24 @@ impl<T: Serialize, const N: usize> Serializable<T, N> for Vec<[T; N]> {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        use serde::ser::SerializeSeq;
-        let mut s = ser.serialize_seq(Some(self.len()))?;
-        for item in self {
-            let wrapped = ArrayWrap::new(item);
-            s.serialize_element(&wrapped)?;
-        }
-        s.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Serialize, const N: usize> Serializable<T, N> for [T; N] {
     fn serialize<S>(&self, ser: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serialize_as_tuple(self, ser)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Serialize an array
@@ -75,11 +75,11 @@ fn serialize_as_tuple<S, T, const N: usize>(data: &[T; N], ser: S) -> Result<S::
 where
     S: Serializer,
     T: Serialize,
-{
-    // See: https://serde.rs/impl-serialize.html#serializing-a-tuple
-    let mut s = ser.serialize_tuple(N)?;
-    for item in data {
-        s.serialize_element(item)?;
-    }
-    s.end()
+{ unreachable!() 
+
+
+
+
+
+
 }

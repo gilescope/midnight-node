@@ -190,22 +190,22 @@ pub struct ElectionScore {
 #[cfg(feature = "std")]
 impl ElectionScore {
 	/// format the election score in a pretty way with the given `token` symbol and `decimals`.
-	pub fn pretty(&self, token: &str, decimals: u32) -> String {
-		format!(
-			"ElectionScore (minimal_stake: {}, sum_stake: {}, sum_stake_squared: {})",
-			pretty_balance(self.minimal_stake, token, decimals),
-			pretty_balance(self.sum_stake, token, decimals),
-			pretty_balance(self.sum_stake_squared, token, decimals),
-		)
-	}
+	pub fn pretty(&self, token: &str, decimals: u32) -> String { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Format a single [`ExtendedBalance`] into a pretty string with the given `token` symbol and
 /// `decimals`.
 #[cfg(feature = "std")]
-pub fn pretty_balance<B: Into<u128>>(b: B, token: &str, decimals: u32) -> String {
-	let b: u128 = b.into();
-	format!("{} {}", b / 10u128.pow(decimals), token)
+pub fn pretty_balance<B: Into<u128>>(b: B, token: &str, decimals: u32) -> String { unreachable!() 
+
+
 }
 
 impl ElectionScore {
@@ -219,56 +219,56 @@ impl ElectionScore {
 	/// better than `other` relative to the given `threshold`.
 	///
 	/// Evaluation is done based on the order of significance of the fields of [`ElectionScore`].
-	pub fn strict_threshold_better(self, other: Self, threshold: impl PerThing) -> bool {
-		match self
-			.iter_by_significance()
-			.zip(other.iter_by_significance())
-			.map(|(this, that)| (this.ge(&that), this.tcmp(&that, threshold.mul_ceil(that))))
-			.collect::<Vec<(bool, Ordering)>>()
-			.as_slice()
-		{
-			// threshold better in the `score.minimal_stake`, accept.
-			[(x, Ordering::Greater), _, _] => {
-				debug_assert!(x);
-				true
-			},
+	pub fn strict_threshold_better(self, other: Self, threshold: impl PerThing) -> bool { unreachable!() 
 
-			// less than threshold better in `score.minimal_stake`, but more than threshold better
-			// in `score.sum_stake`.
-			[(true, Ordering::Equal), (_, Ordering::Greater), _] => true,
 
-			// less than threshold better in `score.minimal_stake` and `score.sum_stake`, but more
-			// than threshold better in `score.sum_stake_squared`.
-			[(true, Ordering::Equal), (true, Ordering::Equal), (_, Ordering::Less)] => true,
 
-			// anything else is not a good score.
-			_ => false,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Compares two sets of election scores based on desirability, returning true if `self` is
 	/// strictly better than `other`.
-	pub fn strict_better(self, other: Self) -> bool {
-		self.strict_threshold_better(other, sp_runtime::Perbill::zero())
-	}
+	pub fn strict_better(self, other: Self) -> bool { unreachable!() 
+
+}
 }
 
 impl core::cmp::Ord for ElectionScore {
-	fn cmp(&self, other: &Self) -> Ordering {
-		// we delegate this to the lexicographic cmp of slices`, and to incorporate that we want the
-		// third element to be minimized, we swap them.
-		[self.minimal_stake, self.sum_stake, other.sum_stake_squared].cmp(&[
-			other.minimal_stake,
-			other.sum_stake,
-			self.sum_stake_squared,
-		])
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl core::cmp::PartialOrd for ElectionScore {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 /// Utility struct to group parameters for the balancing algorithm.
@@ -302,9 +302,9 @@ pub struct Candidate<AccountId> {
 }
 
 impl<AccountId> Candidate<AccountId> {
-	pub fn to_ptr(self) -> CandidatePtr<AccountId> {
-		Rc::new(RefCell::new(self))
-	}
+	pub fn to_ptr(self) -> CandidatePtr<AccountId> { unreachable!() 
+
+}
 }
 
 /// A vote being casted by a [`Voter`] to a [`Candidate`] is an `Edge`.
@@ -334,9 +334,9 @@ impl<AccountId: Clone> Edge<AccountId> {
 
 #[cfg(feature = "std")]
 impl<A: IdentifierT> core::fmt::Debug for Edge<A> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "Edge({:?}, weight = {:?})", self.who, self.weight)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// A voter entity.
@@ -354,57 +354,57 @@ pub struct Voter<AccountId> {
 
 #[cfg(feature = "std")]
 impl<A: IdentifierT> std::fmt::Debug for Voter<A> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		write!(f, "Voter({:?}, budget = {}, edges = {:?})", self.who, self.budget, self.edges)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<AccountId: IdentifierT> Voter<AccountId> {
 	/// Create a new `Voter`.
-	pub fn new(who: AccountId) -> Self {
-		Self {
-			who,
-			edges: Default::default(),
-			budget: Default::default(),
-			load: Default::default(),
-		}
-	}
+	pub fn new(who: AccountId) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Returns `true` if `self` votes for `target`.
 	///
 	/// Note that this does not take into account if `target` is elected (i.e. is *active*) or not.
-	pub fn votes_for(&self, target: &AccountId) -> bool {
-		self.edges.iter().any(|e| &e.who == target)
-	}
+	pub fn votes_for(&self, target: &AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Returns none if this voter does not have any non-zero distributions.
 	///
 	/// Note that this might create _un-normalized_ assignments, due to accuracy loss of `P`. Call
 	/// site might compensate by calling `normalize()` on the returned `Assignment` as a
 	/// post-processing.
-	pub fn into_assignment<P: PerThing>(self) -> Option<Assignment<AccountId, P>> {
-		let who = self.who;
-		let budget = self.budget;
-		let distribution = self
-			.edges
-			.into_iter()
-			.filter_map(|e| {
-				let per_thing = P::from_rational(e.weight, budget);
-				// trim zero edges.
-				if per_thing.is_zero() {
-					None
-				} else {
-					Some((e.who, per_thing))
-				}
-			})
-			.collect::<Vec<_>>();
+	pub fn into_assignment<P: PerThing>(self) -> Option<Assignment<AccountId, P>> { unreachable!() 
 
-		if distribution.len() > 0 {
-			Some(Assignment { who, distribution })
-		} else {
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Try and normalize the votes of self.
 	///
@@ -417,52 +417,52 @@ impl<AccountId: IdentifierT> Voter<AccountId> {
 	///
 	/// This will return only if the internal `normalize` fails. This can happen if the sum of the
 	/// weights exceeds `ExtendedBalance::max_value()`.
-	pub fn try_normalize(&mut self) -> Result<(), &'static str> {
-		let edge_weights = self.edges.iter().map(|e| e.weight).collect::<Vec<_>>();
-		edge_weights.normalize(self.budget).map(|normalized| {
-			// here we count on the fact that normalize does not change the order.
-			for (edge, corrected) in self.edges.iter_mut().zip(normalized.into_iter()) {
-				let mut candidate = edge.candidate.borrow_mut();
-				// first, subtract the incorrect weight
-				candidate.backed_stake = candidate.backed_stake.saturating_sub(edge.weight);
-				edge.weight = corrected;
-				// Then add the correct one again.
-				candidate.backed_stake = candidate.backed_stake.saturating_add(edge.weight);
-			}
-		})
-	}
+	pub fn try_normalize(&mut self) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Same as [`Self::try_normalize`] but the normalization is only limited between elected edges.
-	pub fn try_normalize_elected(&mut self) -> Result<(), &'static str> {
-		let elected_edge_weights = self
-			.edges
-			.iter()
-			.filter_map(|e| if e.candidate.borrow().elected { Some(e.weight) } else { None })
-			.collect::<Vec<_>>();
-		elected_edge_weights.normalize(self.budget).map(|normalized| {
-			// here we count on the fact that normalize does not change the order, and that vector
-			// iteration is deterministic.
-			for (edge, corrected) in self
-				.edges
-				.iter_mut()
-				.filter(|e| e.candidate.borrow().elected)
-				.zip(normalized.into_iter())
-			{
-				let mut candidate = edge.candidate.borrow_mut();
-				// first, subtract the incorrect weight
-				candidate.backed_stake = candidate.backed_stake.saturating_sub(edge.weight);
-				edge.weight = corrected;
-				// Then add the correct one again.
-				candidate.backed_stake = candidate.backed_stake.saturating_add(edge.weight);
-			}
-		})
-	}
+	pub fn try_normalize_elected(&mut self) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// This voter's budget.
 	#[inline]
-	pub fn budget(&self) -> ExtendedBalance {
-		self.budget
-	}
+	pub fn budget(&self) -> ExtendedBalance { unreachable!() 
+
+}
 }
 
 /// Final result of the election.
@@ -493,15 +493,15 @@ pub struct Support<AccountId> {
 }
 
 impl<AccountId> Default for Support<AccountId> {
-	fn default() -> Self {
-		Self { total: Default::default(), voters: vec![] }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<AccountId> Backings for &Support<AccountId> {
-	fn total(&self) -> ExtendedBalance {
-		self.total
-	}
+	fn total(&self) -> ExtendedBalance { unreachable!() 
+
+}
 }
 
 /// A target-major representation of the the election outcome.
@@ -519,26 +519,26 @@ pub type SupportMap<A> = BTreeMap<A, Support<A>>;
 /// Build the support map from the assignments.
 pub fn to_support_map<AccountId: IdentifierT>(
 	assignments: &[StakedAssignment<AccountId>],
-) -> SupportMap<AccountId> {
-	let mut supports = <BTreeMap<AccountId, Support<AccountId>>>::new();
+) -> SupportMap<AccountId> { unreachable!() 
 
-	// build support struct.
-	for StakedAssignment { who, distribution } in assignments.iter() {
-		for (c, weight_extended) in distribution.iter() {
-			let support = supports.entry(c.clone()).or_default();
-			support.total = support.total.saturating_add(*weight_extended);
-			support.voters.push((who.clone(), *weight_extended));
-		}
-	}
 
-	supports
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Same as [`to_support_map`] except it returns a flat vector.
 pub fn to_supports<AccountId: IdentifierT>(
 	assignments: &[StakedAssignment<AccountId>],
-) -> Supports<AccountId> {
-	to_support_map(assignments).into_iter().collect()
+) -> Supports<AccountId> { unreachable!() 
+
 }
 
 /// Extension trait for evaluating a support map or vector.
@@ -552,9 +552,9 @@ pub trait EvaluateSupport {
 }
 
 impl<AccountId: IdentifierT> EvaluateSupport for Supports<AccountId> {
-	fn evaluate(&self) -> ElectionScore {
-		evaluate_support(self.iter().map(|(_, s)| s))
-	}
+	fn evaluate(&self) -> ElectionScore { unreachable!() 
+
+}
 }
 
 /// Generic representation of a support.
@@ -564,23 +564,23 @@ pub trait Backings {
 }
 
 /// General evaluation of a list of backings that returns an election score.
-pub fn evaluate_support(backings: impl Iterator<Item = impl Backings>) -> ElectionScore {
-	let mut minimal_stake = ExtendedBalance::max_value();
-	let mut sum_stake: ExtendedBalance = Zero::zero();
-	// NOTE: The third element might saturate but fine for now since this will run on-chain and
-	// need to be fast.
-	let mut sum_stake_squared: ExtendedBalance = Zero::zero();
+pub fn evaluate_support(backings: impl Iterator<Item = impl Backings>) -> ElectionScore { unreachable!() 
 
-	for support in backings {
-		sum_stake = sum_stake.saturating_add(support.total());
-		let squared = support.total().saturating_mul(support.total());
-		sum_stake_squared = sum_stake_squared.saturating_add(squared);
-		if support.total() < minimal_stake {
-			minimal_stake = support.total();
-		}
-	}
 
-	ElectionScore { minimal_stake, sum_stake, sum_stake_squared }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Converts raw inputs to types used in this crate.
@@ -591,56 +591,56 @@ pub fn evaluate_support(backings: impl Iterator<Item = impl Backings>) -> Electi
 pub fn setup_inputs<AccountId: IdentifierT>(
 	initial_candidates: Vec<AccountId>,
 	initial_voters: Vec<(AccountId, VoteWeight, impl IntoIterator<Item = AccountId>)>,
-) -> (Vec<CandidatePtr<AccountId>>, Vec<Voter<AccountId>>) {
-	// used to cache and access candidates index.
-	let mut c_idx_cache = BTreeMap::<AccountId, usize>::new();
+) -> (Vec<CandidatePtr<AccountId>>, Vec<Voter<AccountId>>) { unreachable!() 
 
-	let candidates = initial_candidates
-		.into_iter()
-		.enumerate()
-		.map(|(idx, who)| {
-			c_idx_cache.insert(who.clone(), idx);
-			Candidate {
-				who,
-				score: Default::default(),
-				approval_stake: Default::default(),
-				backed_stake: Default::default(),
-				elected: Default::default(),
-				round: Default::default(),
-			}
-			.to_ptr()
-		})
-		.collect::<Vec<CandidatePtr<AccountId>>>();
 
-	let voters = initial_voters
-		.into_iter()
-		.filter_map(|(who, voter_stake, votes)| {
-			let mut edges: Vec<Edge<AccountId>> = Vec::new();
-			for v in votes {
-				if edges.iter().any(|e| e.who == v) {
-					// duplicate edge.
-					continue;
-				}
-				if let Some(idx) = c_idx_cache.get(&v) {
-					// This candidate is valid + already cached.
-					let mut candidate = candidates[*idx].borrow_mut();
-					candidate.approval_stake =
-						candidate.approval_stake.saturating_add(voter_stake.into());
-					edges.push(Edge {
-						who: v.clone(),
-						candidate: Rc::clone(&candidates[*idx]),
-						load: Default::default(),
-						weight: Default::default(),
-					});
-				} // else {} would be wrong votes. We don't really care about it.
-			}
-			if edges.is_empty() {
-				None
-			} else {
-				Some(Voter { who, edges, budget: voter_stake.into(), load: Rational128::zero() })
-			}
-		})
-		.collect::<Vec<_>>();
 
-	(candidates, voters)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

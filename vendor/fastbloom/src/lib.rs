@@ -394,8 +394,8 @@ impl_bloom!(
 /// This implementation is a more performant alternative to `hash % num_bits`:
 /// <https://lemire.me/blog/2016/06/27/a-fast-alternative-to-the-modulo-reduction/>
 #[inline]
-pub(crate) fn index(num_bits: usize, hash: u64) -> usize {
-    ((hash as u128 * num_bits as u128) >> 64) as usize
+pub(crate) fn index(num_bits: usize, hash: u64) -> usize { unreachable!() 
+
 }
 
 macro_rules! impl_tests {

@@ -45,22 +45,22 @@ impl From<char> for ProcessStatus {
 }
 
 impl fmt::Display for ProcessStatus {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(match *self {
-            ProcessStatus::Idle => "Idle",
-            ProcessStatus::Run => "Runnable",
-            ProcessStatus::Sleep => "Sleeping",
-            ProcessStatus::Stop => "Stopped",
-            ProcessStatus::Zombie => "Zombie",
-            ProcessStatus::Tracing => "Tracing",
-            ProcessStatus::Dead => "Dead",
-            ProcessStatus::Wakekill => "Wakekill",
-            ProcessStatus::Waking => "Waking",
-            ProcessStatus::Parked => "Parked",
-            ProcessStatus::UninterruptibleDiskSleep => "UninterruptibleDiskSleep",
-            _ => "Unknown",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(dead_code)]
@@ -171,127 +171,127 @@ impl ProcessInner {
         }
     }
 
-    pub(crate) fn kill_with(&self, signal: Signal) -> Option<bool> {
-        let c_signal = crate::sys::system::convert_signal(signal)?;
-        unsafe { Some(libc::kill(self.pid.0, c_signal) == 0) }
-    }
+    pub(crate) fn kill_with(&self, signal: Signal) -> Option<bool> { unreachable!() 
 
-    pub(crate) fn name(&self) -> &OsStr {
-        &self.name
-    }
 
-    pub(crate) fn cmd(&self) -> &[OsString] {
-        &self.cmd
-    }
+}
 
-    pub(crate) fn exe(&self) -> Option<&Path> {
-        self.exe.as_deref()
-    }
+    pub(crate) fn name(&self) -> &OsStr { unreachable!() 
+
+}
+
+    pub(crate) fn cmd(&self) -> &[OsString] { unreachable!() 
+
+}
+
+    pub(crate) fn exe(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     pub(crate) fn pid(&self) -> Pid {
         self.pid
     }
 
-    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> {
-        crate::sys::cgroup::limits_for_process(&self.proc_path)
-    }
+    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> { unreachable!() 
 
-    pub(crate) fn environ(&self) -> &[OsString] {
-        &self.environ
-    }
+}
 
-    pub(crate) fn cwd(&self) -> Option<&Path> {
-        self.cwd.as_deref()
-    }
+    pub(crate) fn environ(&self) -> &[OsString] { unreachable!() 
 
-    pub(crate) fn root(&self) -> Option<&Path> {
-        self.root.as_deref()
-    }
+}
 
-    pub(crate) fn memory(&self) -> u64 {
-        self.memory
-    }
+    pub(crate) fn cwd(&self) -> Option<&Path> { unreachable!() 
 
-    pub(crate) fn virtual_memory(&self) -> u64 {
-        self.virtual_memory
-    }
+}
 
-    pub(crate) fn parent(&self) -> Option<Pid> {
-        self.parent
-    }
+    pub(crate) fn root(&self) -> Option<&Path> { unreachable!() 
 
-    pub(crate) fn status(&self) -> ProcessStatus {
-        self.status
-    }
+}
 
-    pub(crate) fn start_time(&self) -> u64 {
-        self.start_time
-    }
+    pub(crate) fn memory(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn run_time(&self) -> u64 {
-        self.run_time
-    }
+}
 
-    pub(crate) fn cpu_usage(&self) -> f32 {
-        self.cpu_usage
-    }
+    pub(crate) fn virtual_memory(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn accumulated_cpu_time(&self) -> u64 {
-        self.accumulated_cpu_time
-    }
+}
 
-    pub(crate) fn disk_usage(&self) -> DiskUsage {
-        DiskUsage {
-            written_bytes: self.written_bytes.saturating_sub(self.old_written_bytes),
-            total_written_bytes: self.written_bytes,
-            read_bytes: self.read_bytes.saturating_sub(self.old_read_bytes),
-            total_read_bytes: self.read_bytes,
-        }
-    }
+    pub(crate) fn parent(&self) -> Option<Pid> { unreachable!() 
 
-    pub(crate) fn user_id(&self) -> Option<&Uid> {
-        self.user_id.as_ref()
-    }
+}
 
-    pub(crate) fn effective_user_id(&self) -> Option<&Uid> {
-        self.effective_user_id.as_ref()
-    }
+    pub(crate) fn status(&self) -> ProcessStatus { unreachable!() 
 
-    pub(crate) fn group_id(&self) -> Option<Gid> {
-        self.group_id
-    }
+}
 
-    pub(crate) fn effective_group_id(&self) -> Option<Gid> {
-        self.effective_group_id
-    }
+    pub(crate) fn start_time(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn wait(&self) -> Option<ExitStatus> {
-        // If anything fails when trying to retrieve the start time, better to return `None`.
-        let (data, _) = _get_stat_data_and_file(&self.proc_path).ok()?;
-        let parts = parse_stat_file(&data)?;
+}
 
-        if start_time_raw(&parts) != self.start_time_raw {
-            sysinfo_debug!("Seems to not be the same process anymore");
-            return None;
-        }
+    pub(crate) fn run_time(&self) -> u64 { unreachable!() 
 
-        crate::unix::utils::wait_process(self.pid)
-    }
+}
 
-    pub(crate) fn session_id(&self) -> Option<Pid> {
-        unsafe {
-            let session_id = libc::getsid(self.pid.0);
-            if session_id < 0 {
-                None
-            } else {
-                Some(Pid(session_id))
-            }
-        }
-    }
+    pub(crate) fn cpu_usage(&self) -> f32 { unreachable!() 
 
-    pub(crate) fn thread_kind(&self) -> Option<ThreadKind> {
-        self.thread_kind
-    }
+}
+
+    pub(crate) fn accumulated_cpu_time(&self) -> u64 { unreachable!() 
+
+}
+
+    pub(crate) fn disk_usage(&self) -> DiskUsage { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub(crate) fn user_id(&self) -> Option<&Uid> { unreachable!() 
+
+}
+
+    pub(crate) fn effective_user_id(&self) -> Option<&Uid> { unreachable!() 
+
+}
+
+    pub(crate) fn group_id(&self) -> Option<Gid> { unreachable!() 
+
+}
+
+    pub(crate) fn effective_group_id(&self) -> Option<Gid> { unreachable!() 
+
+}
+
+    pub(crate) fn wait(&self) -> Option<ExitStatus> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn session_id(&self) -> Option<Pid> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn thread_kind(&self) -> Option<ThreadKind> { unreachable!() 
+
+}
 
     pub(crate) fn switch_updated(&mut self) -> bool {
         std::mem::replace(&mut self.updated, false)
@@ -301,46 +301,46 @@ impl ProcessInner {
         self.exists = false;
     }
 
-    pub(crate) fn exists(&self) -> bool {
-        self.exists
-    }
+    pub(crate) fn exists(&self) -> bool { unreachable!() 
 
-    pub(crate) fn open_files(&self) -> Option<usize> {
-        let open_files_dir = self.proc_path.as_path().join("fd");
-        match fs::read_dir(&open_files_dir) {
-            Ok(entries) => Some(entries.count() as _),
-            Err(_error) => {
-                sysinfo_debug!(
-                    "Failed to get open files in `{}`: {_error:?}",
-                    open_files_dir.display(),
-                );
-                None
-            }
-        }
-    }
+}
 
-    pub(crate) fn open_files_limit(&self) -> Option<usize> {
-        let limits_files = self.proc_path.as_path().join("limits");
-        match fs::read_to_string(&limits_files) {
-            Ok(content) => {
-                for line in content.lines() {
-                    if let Some(line) = line.strip_prefix("Max open files ")
-                        && let Some(nb) = line.split_whitespace().find(|p| !p.is_empty())
-                    {
-                        return usize::from_str(nb).ok();
-                    }
-                }
-                None
-            }
-            Err(_error) => {
-                sysinfo_debug!(
-                    "Failed to get limits in `{}`: {_error:?}",
-                    limits_files.display()
-                );
-                None
-            }
-        }
-    }
+    pub(crate) fn open_files(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn open_files_limit(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) fn compute_cpu_usage(p: &mut ProcessInner, total_time: f32, max_value: f32) {
@@ -824,8 +824,8 @@ struct ProcAndTasks {
 pub(crate) fn iter<T>(val: T) -> rayon::iter::IterBridge<T>
 where
     T: rayon::iter::ParallelBridge,
-{
-    val.par_bridge()
+{ unreachable!() 
+
 }
 
 #[cfg(not(feature = "multithread"))]
@@ -1128,9 +1128,9 @@ impl FileCounter {
 impl std::ops::Deref for FileCounter {
     type Target = File;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl std::ops::DerefMut for FileCounter {

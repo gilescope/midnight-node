@@ -154,9 +154,9 @@ where
     type Error = Error;
 
     #[inline]
-    fn next(&mut self) -> Result<Option<Frame<'ctx, R>>, Error> {
-        self.next()
-    }
+    fn next(&mut self) -> Result<Option<Frame<'ctx, R>>, Error> { unreachable!() 
+
+}
 }
 
 /// A function name.
@@ -174,31 +174,31 @@ impl<R: gimli::Reader> FunctionName<R> {
     }
 
     /// The name of this function after demangling (if applicable).
-    pub fn demangle(&self) -> Result<Cow<'_, str>, Error> {
-        self.raw_name().map(|x| demangle_auto(x, self.language))
-    }
+    pub fn demangle(&self) -> Result<Cow<'_, str>, Error> { unreachable!() 
+
+}
 }
 
 /// Demangle a symbol name using the demangling scheme for the given language.
 ///
 /// Returns `None` if demangling failed or is not required.
 #[allow(unused_variables)]
-pub fn demangle(name: &str, language: gimli::DwLang) -> Option<String> {
-    match language {
-        #[cfg(feature = "rustc-demangle")]
-        gimli::DW_LANG_Rust => rustc_demangle::try_demangle(name)
-            .ok()
-            .as_ref()
-            .map(|x| format!("{:#}", x)),
-        #[cfg(feature = "cpp_demangle")]
-        gimli::DW_LANG_C_plus_plus
-        | gimli::DW_LANG_C_plus_plus_03
-        | gimli::DW_LANG_C_plus_plus_11
-        | gimli::DW_LANG_C_plus_plus_14 => cpp_demangle::Symbol::new(name)
-            .ok()
-            .and_then(|x| x.demangle(&Default::default()).ok()),
-        _ => None,
-    }
+pub fn demangle(name: &str, language: gimli::DwLang) -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Apply 'best effort' demangling of a symbol name.
@@ -210,12 +210,12 @@ pub fn demangle(name: &str, language: gimli::DwLang) -> Option<String> {
 /// demangle the name. Currently, these heuristics are very basic.
 ///
 /// If demangling fails or is not required, then `name` is returned unchanged.
-pub fn demangle_auto(name: Cow<'_, str>, language: Option<gimli::DwLang>) -> Cow<'_, str> {
-    match language {
-        Some(language) => demangle(name.as_ref(), language),
-        None => demangle(name.as_ref(), gimli::DW_LANG_Rust)
-            .or_else(|| demangle(name.as_ref(), gimli::DW_LANG_C_plus_plus)),
-    }
-    .map(Cow::from)
-    .unwrap_or(name)
+pub fn demangle_auto(name: Cow<'_, str>, language: Option<gimli::DwLang>) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+
+
+
 }

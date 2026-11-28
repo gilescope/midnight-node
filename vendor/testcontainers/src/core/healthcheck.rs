@@ -39,30 +39,30 @@ impl Healthcheck {
     /// Creates a new `Healthcheck` that disables the health check for the container.
     ///
     /// This is equivalent to `HEALTHCHECK NONE` in a Dockerfile.
-    pub fn none() -> Self {
-        Self {
-            test: vec!["NONE".to_string()],
-            interval: None,
-            timeout: None,
-            retries: None,
-            start_period: None,
-            start_interval: None,
-        }
-    }
+    pub fn none() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Healthcheck` with the specified shell command.
     ///
     /// This is equivalent to `HEALTHCHECK CMD-SHELL <command>` in the Docker API.
-    pub fn cmd_shell(command: impl Into<String>) -> Self {
-        Self {
-            test: vec!["CMD-SHELL".to_string(), command.into()],
-            interval: None,
-            timeout: None,
-            retries: None,
-            start_period: None,
-            start_interval: None,
-        }
-    }
+    pub fn cmd_shell(command: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `Healthcheck` with the specified command and arguments.
     ///
@@ -72,104 +72,104 @@ impl Healthcheck {
     where
         I: IntoIterator<Item = S>,
         S: AsRef<str>,
-    {
-        let mut test = vec!["CMD".to_string()];
-        test.extend(command.into_iter().map(|s| s.as_ref().to_owned()));
-        Self {
-            test,
-            interval: None,
-            timeout: None,
-            retries: None,
-            start_period: None,
-            start_interval: None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an empty healthcheck configuration to customize an image's existing healthcheck.
     ///
     /// This keeps the original healthcheck command from the image, but allows overriding
     /// other parameters like `interval` or `retries`. In the Docker API, this is achieved
     /// by sending an empty `test` field along with the other desired values.
-    pub fn empty() -> Self {
-        Self {
-            test: vec![],
-            interval: None,
-            timeout: None,
-            retries: None,
-            start_period: None,
-            start_interval: None,
-        }
-    }
+    pub fn empty() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Sets the interval between health checks.
     ///
     /// Passing `None` will clear the value and use the Docker default.
-    pub fn with_interval(mut self, interval: impl Into<Option<Duration>>) -> Self {
-        self.interval = interval.into();
-        self
-    }
+    pub fn with_interval(mut self, interval: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the timeout for each health check.
     ///
     /// Passing `None` will clear the value and use the Docker default.
-    pub fn with_timeout(mut self, timeout: impl Into<Option<Duration>>) -> Self {
-        self.timeout = timeout.into();
-        self
-    }
+    pub fn with_timeout(mut self, timeout: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the number of consecutive failures needed to consider the container unhealthy.
     ///
     /// Passing `None` will clear the value and use the Docker default.
-    pub fn with_retries(mut self, retries: impl Into<Option<u32>>) -> Self {
-        self.retries = retries.into();
-        self
-    }
+    pub fn with_retries(mut self, retries: impl Into<Option<u32>>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the start period for the container to initialize before starting health checks.
     ///
     /// Passing `None` will clear the value and use the Docker default.
-    pub fn with_start_period(mut self, start_period: impl Into<Option<Duration>>) -> Self {
-        self.start_period = start_period.into();
-        self
-    }
+    pub fn with_start_period(mut self, start_period: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the interval between health checks during the start period.
     ///
     /// Passing `None` will clear the value and use the Docker default.
-    pub fn with_start_interval(mut self, interval: impl Into<Option<Duration>>) -> Self {
-        self.start_interval = interval.into();
-        self
-    }
+    pub fn with_start_interval(mut self, interval: impl Into<Option<Duration>>) -> Self { unreachable!() 
+
+
+}
 
     /// Returns the test command as a vector of strings.
-    pub fn test(&self) -> &[String] {
-        &self.test
-    }
+    pub fn test(&self) -> &[String] { unreachable!() 
+
+}
 
     /// Returns the interval between health checks.
-    pub fn interval(&self) -> Option<Duration> {
-        self.interval
-    }
+    pub fn interval(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Returns the timeout for each health check.
-    pub fn timeout(&self) -> Option<Duration> {
-        self.timeout
-    }
+    pub fn timeout(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Returns the number of retries before considering the container unhealthy.
-    pub fn retries(&self) -> Option<u32> {
-        self.retries
-    }
+    pub fn retries(&self) -> Option<u32> { unreachable!() 
+
+}
 
     /// Returns the start period before health checks begin.
-    pub fn start_period(&self) -> Option<Duration> {
-        self.start_period
-    }
+    pub fn start_period(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Returns the interval between health checks during the start period.
-    pub fn start_interval(&self) -> Option<Duration> {
-        self.start_interval
-    }
+    pub fn start_interval(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Converts this `Healthcheck` into a bollard `HealthConfig` for use with Docker API.
     pub(crate) fn into_health_config(self) -> HealthConfig {

@@ -99,67 +99,67 @@ pub trait Encode {
 }
 
 impl<T: Encode + ?Sized> Encode for &'_ T {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        T::encode(self, sink)
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl<T: Encode> Encode for [T] {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.len().encode(sink);
-        for item in self {
-            item.encode(sink);
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Encode for [u8] {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.len().encode(sink);
-        sink.extend(self);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for str {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.len().encode(sink);
-        sink.extend_from_slice(self.as_bytes());
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for usize {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        assert!(*self <= u32::max_value() as usize);
-        (*self as u32).encode(sink)
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for u32 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let (value, pos) = leb128fmt::encode_u32(*self).unwrap();
-        sink.extend_from_slice(&value[..pos]);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for i32 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let (value, pos) = leb128fmt::encode_s32(*self).unwrap();
-        sink.extend_from_slice(&value[..pos]);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for u64 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let (value, pos) = leb128fmt::encode_u64(*self).unwrap();
-        sink.extend_from_slice(&value[..pos]);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 impl Encode for i64 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let (value, pos) = leb128fmt::encode_s64(*self).unwrap();
-        sink.extend_from_slice(&value[..pos]);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 fn encode_vec<T, V>(elements: V, sink: &mut Vec<u8>)
@@ -167,38 +167,38 @@ where
     T: Encode,
     V: IntoIterator<Item = T>,
     V::IntoIter: ExactSizeIterator,
-{
-    let elements = elements.into_iter();
-    u32::try_from(elements.len()).unwrap().encode(sink);
-    for x in elements {
-        x.encode(sink);
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<T> Encode for Option<T>
 where
     T: Encode,
 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Some(v) => {
-                sink.push(0x01);
-                v.encode(sink);
-            }
-            None => sink.push(0x00),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
-fn encoding_size(n: u32) -> usize {
-    let (_value, pos) = leb128fmt::encode_u32(n).unwrap();
-    pos
+fn encoding_size(n: u32) -> usize { unreachable!() 
+
+
 }
 
-fn encode_section(sink: &mut Vec<u8>, count: u32, bytes: &[u8]) {
-    (encoding_size(count) + bytes.len()).encode(sink);
-    count.encode(sink);
-    sink.extend(bytes);
+fn encode_section(sink: &mut Vec<u8>, count: u32, bytes: &[u8]) { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

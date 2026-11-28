@@ -253,21 +253,21 @@ impl<T: ?Sized, R> Mutex<T, R> {
 }
 
 impl<T: ?Sized + fmt::Debug, R> fmt::Debug for Mutex<T, R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&self.inner, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Default, R> Default for Mutex<T, R> {
-    fn default() -> Self {
-        Self::new(Default::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, R> From<T> for Mutex<T, R> {
-    fn from(data: T) -> Self {
-        Self::new(data)
-    }
+    fn from(data: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> MutexGuard<'a, T> {
@@ -290,28 +290,28 @@ impl<'a, T: ?Sized> MutexGuard<'a, T> {
 }
 
 impl<'a, T: ?Sized + fmt::Debug> fmt::Debug for MutexGuard<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized + fmt::Display> fmt::Display for MutexGuard<'a, T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> Deref for MutexGuard<'a, T> {
     type Target = T;
-    fn deref(&self) -> &T {
-        &*self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> DerefMut for MutexGuard<'a, T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut *self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "lock_api")]
@@ -320,21 +320,21 @@ unsafe impl<R: RelaxStrategy> lock_api_crate::RawMutex for Mutex<(), R> {
 
     const INIT: Self = Self::new(());
 
-    fn lock(&self) {
-        // Prevent guard destructor running
-        core::mem::forget(Self::lock(self));
-    }
+    fn lock(&self) { unreachable!() 
 
-    fn try_lock(&self) -> bool {
-        // Prevent guard destructor running
-        Self::try_lock(self).map(core::mem::forget).is_some()
-    }
 
-    unsafe fn unlock(&self) {
-        self.force_unlock();
-    }
+}
 
-    fn is_locked(&self) -> bool {
-        self.inner.is_locked()
-    }
+    fn try_lock(&self) -> bool { unreachable!() 
+
+
+}
+
+    unsafe fn unlock(&self) { unreachable!() 
+
+}
+
+    fn is_locked(&self) -> bool { unreachable!() 
+
+}
 }

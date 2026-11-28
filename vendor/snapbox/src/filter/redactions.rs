@@ -89,23 +89,23 @@ impl Redactions {
     pub fn extend(
         &mut self,
         vars: impl IntoIterator<Item = (&'static str, impl Into<RedactedValue>)>,
-    ) -> crate::assert::Result<()> {
-        for (placeholder, value) in vars {
-            self.insert(placeholder, value)?;
-        }
-        Ok(())
-    }
+    ) -> crate::assert::Result<()> { unreachable!() 
 
-    pub fn remove(&mut self, placeholder: &'static str) -> crate::assert::Result<()> {
-        let placeholder = validate_placeholder(placeholder)?;
-        self.vars
-            .get_or_insert(std::collections::BTreeMap::new())
-            .retain(|_value, placeholders| {
-                placeholders.retain(|p| *p != placeholder);
-                !placeholders.is_empty()
-            });
-        Ok(())
-    }
+
+
+
+}
+
+    pub fn remove(&mut self, placeholder: &'static str) -> crate::assert::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Apply redaction only, no pattern-dependent globs
     ///
@@ -224,36 +224,36 @@ impl From<&'static str> for RedactedValue {
 }
 
 impl From<String> for RedactedValue {
-    fn from(inner: String) -> Self {
-        if inner.is_empty() {
-            Self { inner: None }
-        } else {
-            Self {
-                inner: Some(RedactedValueInner::String(inner)),
-            }
-        }
-    }
+    fn from(inner: String) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<&'_ String> for RedactedValue {
-    fn from(inner: &'_ String) -> Self {
-        inner.clone().into()
-    }
+    fn from(inner: &'_ String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Cow<'static, str>> for RedactedValue {
-    fn from(inner: Cow<'static, str>) -> Self {
-        match inner {
-            Cow::Borrowed(s) => s.into(),
-            Cow::Owned(s) => s.into(),
-        }
-    }
+    fn from(inner: Cow<'static, str>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&'static Path> for RedactedValue {
-    fn from(inner: &'static Path) -> Self {
-        inner.to_owned().into()
-    }
+    fn from(inner: &'static Path) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PathBuf> for RedactedValue {
@@ -274,31 +274,31 @@ impl From<PathBuf> for RedactedValue {
 }
 
 impl From<&'_ PathBuf> for RedactedValue {
-    fn from(inner: &'_ PathBuf) -> Self {
-        inner.clone().into()
-    }
+    fn from(inner: &'_ PathBuf) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "regex")]
 impl From<regex::Regex> for RedactedValue {
-    fn from(inner: regex::Regex) -> Self {
-        Self {
-            inner: Some(RedactedValueInner::Regex(inner)),
-        }
-    }
+    fn from(inner: regex::Regex) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "regex")]
 impl From<&'_ regex::Regex> for RedactedValue {
-    fn from(inner: &'_ regex::Regex) -> Self {
-        inner.clone().into()
-    }
+    fn from(inner: &'_ regex::Regex) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialOrd for RedactedValueInner {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for RedactedValueInner {
@@ -308,9 +308,9 @@ impl Ord for RedactedValueInner {
 }
 
 impl PartialEq for RedactedValueInner {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_cmp().eq(&other.as_cmp())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for RedactedValueInner {}

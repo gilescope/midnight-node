@@ -132,9 +132,9 @@ where
     fn serialize_as<S>(source: &&'a T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, U>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, T, U> SerializeAs<&'a mut T> for &'a mut U
@@ -146,9 +146,9 @@ where
     fn serialize_as<S>(source: &&'a mut T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, U>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 pinned_wrapper!(Ref 'a);
@@ -162,9 +162,9 @@ where
     fn serialize_as<S>(source: &Box<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, U>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -177,12 +177,12 @@ where
     fn serialize_as<S>(source: &Option<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match *source {
-            Some(ref value) => serializer.serialize_some(&SerializeAsWrap::<T, U>::new(value)),
-            None => serializer.serialize_none(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, U> SerializeAs<Bound<T>> for Bound<U>
@@ -193,14 +193,14 @@ where
     fn serialize_as<S>(source: &Bound<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match source {
-            Bound::Unbounded => Bound::Unbounded,
-            Bound::Included(v) => Bound::Included(SerializeAsWrap::<T, U>::new(v)),
-            Bound::Excluded(v) => Bound::Excluded(SerializeAsWrap::<T, U>::new(v)),
-        }
-        .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -211,9 +211,9 @@ where
     fn serialize_as<S>(source: &Rc<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, U>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -227,10 +227,10 @@ where
     fn serialize_as<S>(source: &RcWeak<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<Option<Rc<T>>, Option<Rc<U>>>::new(&source.upgrade())
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", target_has_atomic = "ptr"))]
@@ -271,9 +271,9 @@ where
     fn serialize_as<S>(source: &Cell<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, U>::new(&source.get()).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U> SerializeAs<RefCell<T>> for RefCell<U>
@@ -283,12 +283,12 @@ where
     fn serialize_as<S>(source: &RefCell<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match source.try_borrow() {
-            Ok(source) => SerializeAsWrap::<T, U>::new(&*source).serialize(serializer),
-            Err(_) => Err(S::Error::custom("already mutably borrowed")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -299,12 +299,12 @@ where
     fn serialize_as<S>(source: &Mutex<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match source.lock() {
-            Ok(source) => SerializeAsWrap::<T, U>::new(&*source).serialize(serializer),
-            Err(_) => Err(S::Error::custom("lock poison error while serializing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -315,12 +315,12 @@ where
     fn serialize_as<S>(source: &RwLock<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match source.read() {
-            Ok(source) => SerializeAsWrap::<T, U>::new(&*source).serialize(serializer),
-            Err(_) => Err(S::Error::custom("lock poison error while serializing")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, TAs, E, EAs> SerializeAs<Result<T, E>> for Result<TAs, EAs>
@@ -331,13 +331,13 @@ where
     fn serialize_as<S>(source: &Result<T, E>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source
-            .as_ref()
-            .map(SerializeAsWrap::<T, TAs>::new)
-            .map_err(SerializeAsWrap::<E, EAs>::new)
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, As, const N: usize> SerializeAs<[T; N]> for [As; N]
@@ -347,13 +347,13 @@ where
     fn serialize_as<S>(array: &[T; N], serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        let mut arr = serializer.serialize_tuple(N)?;
-        for elem in array {
-            arr.serialize_element(&SerializeAsWrap::<T, As>::new(elem))?;
-        }
-        arr.end()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 // endregion
@@ -367,13 +367,13 @@ where
     fn serialize_as<S>(value: &Range<Idx>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        Range {
-            start: SerializeAsWrap::<Idx, IdxAs>::new(&value.start),
-            end: SerializeAsWrap::<Idx, IdxAs>::new(&value.end),
-        }
-        .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Idx, IdxAs> SerializeAs<RangeFrom<Idx>> for RangeFrom<IdxAs>
@@ -383,12 +383,12 @@ where
     fn serialize_as<S>(value: &RangeFrom<Idx>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        RangeFrom {
-            start: SerializeAsWrap::<Idx, IdxAs>::new(&value.start),
-        }
-        .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Idx, IdxAs> SerializeAs<RangeInclusive<Idx>> for RangeInclusive<IdxAs>
@@ -398,13 +398,13 @@ where
     fn serialize_as<S>(value: &RangeInclusive<Idx>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        RangeInclusive::new(
-            SerializeAsWrap::<Idx, IdxAs>::new(value.start()),
-            SerializeAsWrap::<Idx, IdxAs>::new(value.end()),
-        )
-        .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Idx, IdxAs> SerializeAs<RangeTo<Idx>> for RangeTo<IdxAs>
@@ -414,12 +414,12 @@ where
     fn serialize_as<S>(value: &RangeTo<Idx>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        RangeTo {
-            end: SerializeAsWrap::<Idx, IdxAs>::new(&value.end),
-        }
-        .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 // endregion
@@ -456,9 +456,9 @@ where
     fn serialize_as<S>(source: &SmallVec<A>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_seq(source.iter().map(SerializeAsWrap::<A::Item, B::Item>::new))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -625,9 +625,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> SerializeAs<T> for DisplayFromStr
@@ -637,9 +637,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_str(source)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, H, F> SerializeAs<T> for IfIsHumanReadable<H, F>
@@ -651,13 +651,13 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if serializer.is_human_readable() {
-            H::serialize_as(source, serializer)
-        } else {
-            F::serialize_as(source, serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> SerializeAs<Option<T>> for NoneAsEmptyString
@@ -667,13 +667,13 @@ where
     fn serialize_as<S>(source: &Option<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        if let Some(value) = source {
-            serializer.collect_str(value)
-        } else {
-            serializer.serialize_str("")
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! none_as_zero_serialize {
@@ -718,9 +718,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        TAs::serialize_as(source, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -728,9 +728,9 @@ impl SerializeAs<Vec<u8>> for BytesOrString {
     fn serialize_as<S>(source: &Vec<u8>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<SEPARATOR, I, T> SerializeAs<I> for StringWithSeparator<SEPARATOR, T>
@@ -747,38 +747,38 @@ where
     fn serialize_as<S>(source: &I, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        pub(crate) struct DisplayWithSeparator<'a, I, SEPARATOR>(&'a I, PhantomData<SEPARATOR>);
+    { unreachable!() 
 
-        impl<'a, I, SEPARATOR> DisplayWithSeparator<'a, I, SEPARATOR> {
-            pub(crate) fn new(iter: &'a I) -> Self {
-                Self(iter, PhantomData)
-            }
-        }
 
-        impl<'a, I, SEPARATOR> Display for DisplayWithSeparator<'a, I, SEPARATOR>
-        where
-            SEPARATOR: formats::Separator,
-            &'a I: IntoIterator,
-            <&'a I as IntoIterator>::Item: Display,
-        {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                let mut iter = self.0.into_iter();
 
-                if let Some(first) = iter.next() {
-                    first.fmt(f)?;
-                }
-                for elem in iter {
-                    f.write_str(SEPARATOR::separator())?;
-                    elem.fmt(f)?;
-                }
 
-                Ok(())
-            }
-        }
 
-        serializer.collect_str(&DisplayWithSeparator::<I, SEPARATOR>::new(source))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! use_signed_duration {
@@ -893,18 +893,18 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_some(&SerializeAsWrap::<T, U>::new(source))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl SerializeAs<&[u8]> for Bytes {
     fn serialize_as<S>(bytes: &&[u8], serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -912,9 +912,9 @@ impl SerializeAs<Vec<u8>> for Bytes {
     fn serialize_as<S>(bytes: &Vec<u8>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -922,9 +922,9 @@ impl SerializeAs<Box<[u8]>> for Bytes {
     fn serialize_as<S>(bytes: &Box<[u8]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -932,27 +932,27 @@ impl<'a> SerializeAs<Cow<'a, [u8]>> for Bytes {
     fn serialize_as<S>(bytes: &Cow<'a, [u8]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<const N: usize> SerializeAs<[u8; N]> for Bytes {
     fn serialize_as<S>(bytes: &[u8; N], serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<const N: usize> SerializeAs<&[u8; N]> for Bytes {
     fn serialize_as<S>(bytes: &&[u8; N], serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(*bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -960,9 +960,9 @@ impl<const N: usize> SerializeAs<Box<[u8; N]>> for Bytes {
     fn serialize_as<S>(bytes: &Box<[u8; N]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&**bytes)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -970,9 +970,9 @@ impl<'a, const N: usize> SerializeAs<Cow<'a, [u8; N]>> for Bytes {
     fn serialize_as<S>(bytes: &Cow<'a, [u8; N]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(bytes.as_ref())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1023,13 +1023,13 @@ where
     fn serialize_as<S>(source: &SmallVec<A>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        match source.len() {
-            1 => SerializeAsWrap::<T, TAs>::new(source.iter().next().expect("Cannot be empty"))
-                .serialize(serializer),
-            _ => SerializeAsWrap::<&[T], &[TAs]>::new(&source.as_slice()).serialize(serializer),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "smallvec_1"))]
@@ -1041,9 +1041,9 @@ where
     fn serialize_as<S>(source: &SmallVec<A>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<&[T], &[TAs]>::new(&source.as_slice()).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1054,9 +1054,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, TAs1>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1067,9 +1067,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, TAs1>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1080,9 +1080,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, TAs1>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1093,9 +1093,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        SerializeAsWrap::<T, TAs1>::new(source).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U> SerializeAs<T> for FromInto<U>
@@ -1106,9 +1106,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source.clone().into().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U> SerializeAs<T> for TryFromInto<U>
@@ -1120,13 +1120,13 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source
-            .clone()
-            .try_into()
-            .map_err(S::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, U> SerializeAs<T> for FromIntoRef<U>
@@ -1137,9 +1137,9 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source.into().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U> SerializeAs<T> for TryFromIntoRef<U>
@@ -1151,12 +1151,12 @@ where
     fn serialize_as<S>(source: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source
-            .try_into()
-            .map_err(S::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1164,9 +1164,9 @@ impl<'a> SerializeAs<Cow<'a, str>> for BorrowCow {
     fn serialize_as<S>(source: &Cow<'a, str>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(source)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1174,9 +1174,9 @@ impl<'a> SerializeAs<Cow<'a, [u8]>> for BorrowCow {
     fn serialize_as<S>(value: &Cow<'a, [u8]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_seq(value.iter())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1184,18 +1184,18 @@ impl<'a, const N: usize> SerializeAs<Cow<'a, [u8; N]>> for BorrowCow {
     fn serialize_as<S>(value: &Cow<'a, [u8; N]>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.collect_seq(value.iter())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<STRICTNESS: Strictness> SerializeAs<bool> for BoolFromInt<STRICTNESS> {
     fn serialize_as<S>(source: &bool, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_u8(u8::from(*source))
-    }
+    { unreachable!() 
+
+}
 }
 
 // endregion

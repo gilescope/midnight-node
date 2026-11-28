@@ -156,9 +156,9 @@ impl<T: AsRef<[u8]>> ErrorBuffer<T> {
     }
 
     /// Consume the packet, returning the underlying buffer.
-    pub fn into_inner(self) -> T {
-        self.buffer
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     pub fn new_checked(buffer: T) -> Result<Self, DecodeError> {
         let packet = Self::new(buffer);
@@ -291,9 +291,9 @@ impl fmt::Display for ErrorMessage {
 }
 
 impl From<ErrorMessage> for io::Error {
-    fn from(e: ErrorMessage) -> io::Error {
-        e.to_io()
-    }
+    fn from(e: ErrorMessage) -> io::Error { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

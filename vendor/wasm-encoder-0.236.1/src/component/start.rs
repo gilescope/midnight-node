@@ -34,20 +34,20 @@ impl<A> Encode for ComponentStartSection<A>
 where
     A: AsRef<[u32]>,
 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let mut bytes = Vec::new();
-        self.function_index.encode(&mut bytes);
-        self.args.as_ref().encode(&mut bytes);
-        self.results.encode(&mut bytes);
-        bytes.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A> ComponentSection for ComponentStartSection<A>
 where
     A: AsRef<[u32]>,
 {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Start.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

@@ -62,9 +62,9 @@ impl FromMeta for DefaultExpression {
         syn::Path::from_expr(expr).map(DefaultExpression::Explicit)
     }
 
-    fn from_value(value: &syn::Lit) -> Result<Self> {
-        syn::Path::from_value(value).map(DefaultExpression::Explicit)
-    }
+    fn from_value(value: &syn::Lit) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// Middleware for extracting attribute values. Implementers are expected to override
@@ -148,9 +148,9 @@ pub trait ParseData: Sized {
 
     /// Apply the next found struct field to the object, returning an error
     /// if parsing goes wrong.
-    fn parse_field(&mut self, field: &syn::Field) -> Result<()> {
-        Err(Error::unsupported_format("struct field").with_span(field))
-    }
+    fn parse_field(&mut self, field: &syn::Field) -> Result<()> { unreachable!() 
+
+}
 
     /// Perform validation checks that require data from more than one field or variant.
     /// The default implementation does no validations.

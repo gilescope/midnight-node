@@ -72,11 +72,11 @@ where
 {
     /// A shortcut for [`Self::encode_variant_as_type_to()`] which internally
     /// allocates a [`Vec`] and returns it.
-    pub fn encode_variant_as_type(&self, type_id: R::TypeId, types: &R) -> Result<Vec<u8>, Error> {
-        let mut out = Vec::new();
-        self.encode_variant_as_type_to(type_id, types, &mut out)?;
-        Ok(out)
-    }
+    pub fn encode_variant_as_type(&self, type_id: R::TypeId, types: &R) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Encode the variant as the provided type to the output bytes.
     pub fn encode_variant_as_type_to(

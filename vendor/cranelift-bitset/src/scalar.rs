@@ -345,9 +345,9 @@ where
     /// assert!(bitset.is_empty());
     /// ```
     #[inline]
-    pub fn clear(&mut self) {
-        self.0 = T::from(0);
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Remove and return the smallest value in the bitset.
     ///
@@ -397,11 +397,11 @@ where
     /// assert_eq!(bitset.pop_max(), None);
     /// ```
     #[inline]
-    pub fn pop_max(&mut self) -> Option<u8> {
-        let max = self.max()?;
-        self.remove(max);
-        Some(max)
-    }
+    pub fn pop_max(&mut self) -> Option<u8> { unreachable!() 
+
+
+
+}
 
     /// Return the smallest number contained in this bitset or `None` if this
     /// bitset is empty.
@@ -512,15 +512,15 @@ where
     type IntoIter = Iter<T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T: ScalarBitSetStorage> From<T> for ScalarBitSet<T> {
-    fn from(bits: T) -> Self {
-        Self(bits)
-    }
+    fn from(bits: T) -> Self { unreachable!() 
+
+}
 }
 
 /// A trait implemented by all integers that can be used as the backing storage
@@ -602,9 +602,9 @@ where
     T: ScalarBitSetStorage,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.bitset.pop_max()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> ExactSizeIterator for Iter<T>
@@ -612,9 +612,9 @@ where
     T: ScalarBitSetStorage,
 {
     #[inline]
-    fn len(&self) -> usize {
-        usize::from(self.bitset.len())
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -622,7 +622,7 @@ impl<'a, T> arbitrary::Arbitrary<'a> for ScalarBitSet<T>
 where
     T: ScalarBitSetStorage + arbitrary::Arbitrary<'a>,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        T::arbitrary(u).map(Self)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
+
+}
 }

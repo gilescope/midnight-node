@@ -37,11 +37,11 @@ where
     type Error = C::Error;
     type Future = C::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Service::poll_ready(self, cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn make_connection(&mut self, target: Target) -> Self::Future {
-        Service::call(self, target)
-    }
+}
+
+    fn make_connection(&mut self, target: Target) -> Self::Future { unreachable!() 
+
+}
 }

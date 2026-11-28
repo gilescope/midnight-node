@@ -37,9 +37,9 @@ pub struct __GetImpls_IWRHQLPNNIEU8C6W<T: ?Sized>(pub PhantomData<fn(T) -> T>);
 impl<T> __GetImplsHelper for __GetImpls_IWRHQLPNNIEU8C6W<T> {
     type T = T;
 
-    fn __impls_drop_iwrhqlpnnieu8c6w(&self) -> __DoesNotImplDrop<Self::T> {
-        __DoesNotImplDrop(PhantomData)
-    }
+    fn __impls_drop_iwrhqlpnnieu8c6w(&self) -> __DoesNotImplDrop<Self::T> { unreachable!() 
+
+}
 }
 
 #[expect(drop_bounds)]
@@ -49,9 +49,9 @@ where
     // because it's to destructure a struct into its fields
     T: Drop,
 {
-    pub fn __impls_drop_iwrhqlpnnieu8c6w(self) -> __ImplsDrop<T> {
-        __ImplsDrop(PhantomData)
-    }
+    pub fn __impls_drop_iwrhqlpnnieu8c6w(self) -> __ImplsDrop<T> { unreachable!() 
+
+}
 }
 
 //////

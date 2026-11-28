@@ -34,18 +34,18 @@ impl TryParseIp for String {
 
 impl TryParseIp for Name {
     /// Always returns none for Name, it assumes something that is already a name, wants to be a name
-    fn try_parse_ip(&self) -> Option<RData> {
-        None
-    }
+    fn try_parse_ip(&self) -> Option<RData> { unreachable!() 
+
+}
 }
 
 impl<T> TryParseIp for &T
 where
     T: TryParseIp + ?Sized,
 {
-    fn try_parse_ip(&self) -> Option<RData> {
-        TryParseIp::try_parse_ip(*self)
-    }
+    fn try_parse_ip(&self) -> Option<RData> { unreachable!() 
+
+}
 }
 
 #[test]

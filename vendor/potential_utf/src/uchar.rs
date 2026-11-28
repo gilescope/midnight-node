@@ -73,9 +73,9 @@ impl PotentialCodePoint {
     /// assert!(b.try_to_char().is_err());
     /// ```
     #[inline]
-    pub fn try_to_char(self) -> Result<char, core::char::CharTryFromError> {
-        char::try_from(u32::from(self))
-    }
+    pub fn try_to_char(self) -> Result<char, core::char::CharTryFromError> { unreachable!() 
+
+}
 
     /// Convert a [`PotentialCodePoint`] to a [`char`], returning [`char::REPLACEMENT_CHARACTER`]
     /// if the `PotentialCodePoint` does not represent a valid Unicode scalar value.
@@ -90,9 +90,9 @@ impl PotentialCodePoint {
     /// assert_eq!(a.to_char_lossy(), char::REPLACEMENT_CHARACTER);
     /// ```
     #[inline]
-    pub fn to_char_lossy(self) -> char {
-        self.try_to_char().unwrap_or(char::REPLACEMENT_CHARACTER)
-    }
+    pub fn to_char_lossy(self) -> char { unreachable!() 
+
+}
 
     /// Convert a [`PotentialCodePoint`] to a `char` without checking that it is
     /// a valid Unicode scalar value.
@@ -110,9 +110,9 @@ impl PotentialCodePoint {
     /// assert_eq!(unsafe { a.to_char_unchecked() }, 'a');
     /// ```
     #[inline]
-    pub unsafe fn to_char_unchecked(self) -> char {
-        char::from_u32_unchecked(u32::from(self))
-    }
+    pub unsafe fn to_char_unchecked(self) -> char { unreachable!() 
+
+}
 
     /// For converting to the ULE type in a const context
     ///
@@ -130,14 +130,14 @@ impl zerovec::ule::AsULE for PotentialCodePoint {
     type ULE = zerovec::ule::RawBytesULE<3>;
 
     #[inline]
-    fn to_unaligned(self) -> Self::ULE {
-        zerovec::ule::RawBytesULE(self.0)
-    }
+    fn to_unaligned(self) -> Self::ULE { unreachable!() 
+
+}
 
     #[inline]
-    fn from_unaligned(unaligned: Self::ULE) -> Self {
-        Self(unaligned.0)
-    }
+    fn from_unaligned(unaligned: Self::ULE) -> Self { unreachable!() 
+
+}
 }
 
 // Safety: PotentialCodePoint is always the little-endian representation of a char,
@@ -147,86 +147,86 @@ impl zerovec::ule::AsULE for PotentialCodePoint {
 unsafe impl zerovec::ule::EqULE for PotentialCodePoint {}
 
 impl fmt::Debug for PotentialCodePoint {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Debug as a char if possible
-        match self.try_to_char() {
-            Ok(c) => fmt::Debug::fmt(&c, f),
-            Err(_) => fmt::Debug::fmt(&self.0, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialOrd for PotentialCodePoint {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<char> for PotentialCodePoint {
-    fn eq(&self, other: &char) -> bool {
-        self.eq(&Self::from_char(*other))
-    }
+    fn eq(&self, other: &char) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<char> for PotentialCodePoint {
-    fn partial_cmp(&self, other: &char) -> Option<Ordering> {
-        self.partial_cmp(&Self::from_char(*other))
-    }
+    fn partial_cmp(&self, other: &char) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<PotentialCodePoint> for char {
-    fn eq(&self, other: &PotentialCodePoint) -> bool {
-        PotentialCodePoint::from_char(*self).eq(other)
-    }
+    fn eq(&self, other: &PotentialCodePoint) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<PotentialCodePoint> for char {
-    fn partial_cmp(&self, other: &PotentialCodePoint) -> Option<Ordering> {
-        PotentialCodePoint::from_char(*self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &PotentialCodePoint) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for PotentialCodePoint {
     // custom implementation, as derived Ord would compare lexicographically
-    fn cmp(&self, other: &Self) -> Ordering {
-        let a = u32::from(*self);
-        let b = u32::from(*other);
-        a.cmp(&b)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+}
 }
 
 impl From<PotentialCodePoint> for u32 {
-    fn from(x: PotentialCodePoint) -> Self {
-        let [a0, a1, a2] = x.0;
-        u32::from_le_bytes([a0, a1, a2, 0])
-    }
+    fn from(x: PotentialCodePoint) -> Self { unreachable!() 
+
+
+}
 }
 
 impl TryFrom<u32> for PotentialCodePoint {
     type Error = ();
-    fn try_from(x: u32) -> Result<Self, ()> {
-        let [u0, u1, u2, u3] = x.to_le_bytes();
-        if u3 != 0 {
-            return Err(());
-        }
-        Ok(Self([u0, u1, u2]))
-    }
+    fn try_from(x: u32) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<char> for PotentialCodePoint {
     #[inline]
-    fn from(value: char) -> Self {
-        Self::from_char(value)
-    }
+    fn from(value: char) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<PotentialCodePoint> for char {
     type Error = core::char::CharTryFromError;
 
     #[inline]
-    fn try_from(value: PotentialCodePoint) -> Result<char, Self::Error> {
-        value.try_to_char()
-    }
+    fn try_from(value: PotentialCodePoint) -> Result<char, Self::Error> { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `serde` Cargo feature
@@ -235,17 +235,17 @@ impl serde_core::Serialize for PotentialCodePoint {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::Serializer,
-    {
-        use serde_core::ser::Error;
-        let c = self
-            .try_to_char()
-            .map_err(|_| S::Error::custom("invalid Unicode scalar value in PotentialCodePoint"))?;
-        if serializer.is_human_readable() {
-            serializer.serialize_char(c)
-        } else {
-            self.0.serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This impl requires enabling the optional `serde` Cargo feature
@@ -254,38 +254,38 @@ impl<'de> serde_core::Deserialize<'de> for PotentialCodePoint {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            let c = <char>::deserialize(deserializer)?;
-            Ok(PotentialCodePoint::from_char(c))
-        } else {
-            let bytes = <[u8; 3]>::deserialize(deserializer)?;
-            Ok(PotentialCodePoint(bytes))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// This impl requires enabling the optional `databake` Cargo feature
 #[cfg(feature = "databake")]
 impl databake::Bake for PotentialCodePoint {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        match self.try_to_char() {
-            Ok(ch) => {
-                env.insert("potential_utf");
-                let ch = ch.bake(env);
-                databake::quote! {
-                    potential_utf::PotentialCodePoint::from_char(#ch)
-                }
-            }
-            Err(_) => {
-                env.insert("potential_utf");
-                let u24 = u32::from_le_bytes([self.0[0], self.0[1], self.0[2], 0]);
-                databake::quote! {
-                    potential_utf::PotentialCodePoint::from_u24(#u24)
-                }
-            }
-        }
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

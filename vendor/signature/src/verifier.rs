@@ -78,9 +78,9 @@ impl<S, T> AsyncVerifier<S> for T
 where
     T: Verifier<S>,
 {
-    async fn verify_async(&self, msg: &[u8], signature: &S) -> Result<(), Error> {
-        self.verify(msg, signature)
-    }
+    async fn verify_async(&self, msg: &[u8], signature: &S) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// Asynchronous equivalent of [`MultipartVerifier`] where the message is
@@ -97,9 +97,9 @@ impl<S, T> AsyncMultipartVerifier<S> for T
 where
     T: MultipartVerifier<S>,
 {
-    async fn multipart_verify_async(&self, msg: &[&[u8]], signature: &S) -> Result<(), Error> {
-        self.multipart_verify(msg, signature)
-    }
+    async fn multipart_verify_async(&self, msg: &[&[u8]], signature: &S) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// Asynchronously verify the provided signature for the given prehashed

@@ -433,9 +433,9 @@ impl Module {
 
     /// Test whether the given table index is for an imported table.
     #[inline]
-    pub fn is_imported_table(&self, index: TableIndex) -> bool {
-        index.index() < self.num_imported_tables
-    }
+    pub fn is_imported_table(&self, index: TableIndex) -> bool { unreachable!() 
+
+}
 
     /// Convert a `DefinedMemoryIndex` into a `MemoryIndex`.
     #[inline]
@@ -480,9 +480,9 @@ impl Module {
 
     /// Test whether the given memory index is for an imported memory.
     #[inline]
-    pub fn is_imported_memory(&self, index: MemoryIndex) -> bool {
-        index.index() < self.num_imported_memories
-    }
+    pub fn is_imported_memory(&self, index: MemoryIndex) -> bool { unreachable!() 
+
+}
 
     /// Convert a `DefinedGlobalIndex` into a `GlobalIndex`.
     #[inline]
@@ -505,15 +505,15 @@ impl Module {
 
     /// Test whether the given global index is for an imported global.
     #[inline]
-    pub fn is_imported_global(&self, index: GlobalIndex) -> bool {
-        index.index() < self.num_imported_globals
-    }
+    pub fn is_imported_global(&self, index: GlobalIndex) -> bool { unreachable!() 
+
+}
 
     /// Test whether the given tag index is for an imported tag.
     #[inline]
-    pub fn is_imported_tag(&self, index: TagIndex) -> bool {
-        index.index() < self.num_imported_tags
-    }
+    pub fn is_imported_tag(&self, index: TagIndex) -> bool { unreachable!() 
+
+}
 
     /// Convert a `DefinedTagIndex` into a `TagIndex`.
     #[inline]
@@ -543,11 +543,11 @@ impl Module {
     }
 
     /// Get this module's `i`th import.
-    pub fn import(&self, i: usize) -> Option<(&str, &str, EntityType)> {
-        match self.initializers.get(i)? {
-            Initializer::Import { name, field, index } => Some((name, field, self.type_of(*index))),
-        }
-    }
+    pub fn import(&self, i: usize) -> Option<(&str, &str, EntityType)> { unreachable!() 
+
+
+
+}
 
     /// Returns the type of an item based on its index
     pub fn type_of(&self, index: EntityIndex) -> EntityType {
@@ -612,52 +612,52 @@ impl TypeTrace for Module {
     fn trace<F, E>(&self, func: &mut F) -> Result<(), E>
     where
         F: FnMut(EngineOrModuleTypeIndex) -> Result<(), E>,
-    {
-        // NB: Do not `..` elide unmodified fields so that we get compile errors
-        // when adding new fields that might need re-canonicalization.
-        let Self {
-            name: _,
-            initializers: _,
-            exports: _,
-            start_func: _,
-            table_initialization: _,
-            memory_initialization: _,
-            passive_elements: _,
-            passive_elements_map: _,
-            passive_data_map: _,
-            types,
-            num_imported_funcs: _,
-            num_imported_tables: _,
-            num_imported_memories: _,
-            num_imported_globals: _,
-            num_imported_tags: _,
-            num_escaped_funcs: _,
-            needs_gc_heap: _,
-            functions,
-            tables,
-            memories: _,
-            globals,
-            global_initializers: _,
-            tags,
-        } = self;
+    { unreachable!() 
 
-        for t in types.values().copied() {
-            func(t)?;
-        }
-        for f in functions.values() {
-            f.trace(func)?;
-        }
-        for t in tables.values() {
-            t.trace(func)?;
-        }
-        for g in globals.values() {
-            g.trace(func)?;
-        }
-        for t in tags.values() {
-            t.trace(func)?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn trace_mut<F, E>(&mut self, func: &mut F) -> Result<(), E>
     where
@@ -725,9 +725,9 @@ impl TypeTrace for FunctionType {
     fn trace<F, E>(&self, func: &mut F) -> Result<(), E>
     where
         F: FnMut(EngineOrModuleTypeIndex) -> Result<(), E>,
-    {
-        func(self.signature)
-    }
+    { unreachable!() 
+
+}
 
     fn trace_mut<F, E>(&mut self, func: &mut F) -> Result<(), E>
     where

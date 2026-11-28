@@ -15,185 +15,185 @@ pub trait FromStrRegex: core::str::FromStr {
 }
 
 impl FromStrRegex for char {
-    fn from_str_regex() -> String {
-        r"(?s:.)".into()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
-fn regex_any() -> String {
-    ANY_REGEX.into()
+fn regex_any() -> String { unreachable!() 
+
 }
 
 impl FromStrRegex for String {
-    fn from_str_regex() -> String {
-        regex_any()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for OsString {
-    fn from_str_regex() -> String {
-        regex_any()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for PathBuf {
-    fn from_str_regex() -> String {
-        regex_any()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for bool {
-    fn from_str_regex() -> String {
-        r"true|false".into()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
-fn regex_uint() -> String {
-    r"[0-9]+".into()
+fn regex_uint() -> String { unreachable!() 
+
 }
 impl FromStrRegex for u8 {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<u8> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for u16 {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<u16> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for u32 {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<u32> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for u64 {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<u64> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for u128 {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<u128> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for usize {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<usize> {
-    fn from_str_regex() -> String {
-        regex_uint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
-fn regex_sint() -> String {
-    r"-?[0-9]+".into()
+fn regex_sint() -> String { unreachable!() 
+
 }
 
 impl FromStrRegex for i8 {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<i8> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for i16 {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<i16> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for i32 {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<i32> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for i64 {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<i64> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for i128 {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<i128> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
 impl FromStrRegex for isize {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for NonZero<isize> {
-    fn from_str_regex() -> String {
-        regex_sint()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 
-fn regex_f() -> String {
-    r"(?i:[+-]?([0-9]+\.?|[0-9]*\.[0-9]+)(e[+-]?[0-9]+)?|[+-]?inf|nan)".into()
+fn regex_f() -> String { unreachable!() 
+
 }
 impl FromStrRegex for f32 {
-    fn from_str_regex() -> String {
-        regex_f()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }
 impl FromStrRegex for f64 {
-    fn from_str_regex() -> String {
-        regex_f()
-    }
+    fn from_str_regex() -> String { unreachable!() 
+
+}
 }

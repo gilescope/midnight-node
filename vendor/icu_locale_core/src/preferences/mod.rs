@@ -401,19 +401,19 @@ pub trait PreferenceKey: Sized {
     fn try_from_key_value(
         _key: &crate::extensions::unicode::Key,
         _value: &crate::extensions::unicode::Value,
-    ) -> Result<Option<Self>, extensions::unicode::errors::PreferencesParseError> {
-        Ok(None)
-    }
+    ) -> Result<Option<Self>, extensions::unicode::errors::PreferencesParseError> { unreachable!() 
+
+}
 
     /// Retrieve unicode extension key corresponding to a given preference.
-    fn unicode_extension_key() -> Option<crate::extensions::unicode::Key> {
-        None
-    }
+    fn unicode_extension_key() -> Option<crate::extensions::unicode::Key> { unreachable!() 
+
+}
 
     /// Retrieve unicode extension value corresponding to the given instance of the preference.
-    fn unicode_extension_value(&self) -> Option<crate::extensions::unicode::Value> {
-        None
-    }
+    fn unicode_extension_value(&self) -> Option<crate::extensions::unicode::Value> { unreachable!() 
+
+}
 }
 
 /// A macro to facilitate generation of preferences struct.

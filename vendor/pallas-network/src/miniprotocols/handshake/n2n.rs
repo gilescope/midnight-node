@@ -17,149 +17,149 @@ const PEER_SHARING_DISABLED: u8 = 0;
 
 impl VersionTable {
     #[deprecated(note = "no longer supported by spec")]
-    pub fn v4_and_above(network_magic: u64) -> VersionTable {
-        // Older versions are not supported anymore (removed from network-spec.pdf).
-        // Try not to break compatibility with older pallas users.
-        Self::v7_and_above(network_magic)
-    }
+    pub fn v4_and_above(network_magic: u64) -> VersionTable { unreachable!() 
+
+
+
+}
 
     #[deprecated(note = "no longer supported by spec")]
-    pub fn v6_and_above(network_magic: u64) -> VersionTable {
-        // Older versions are not supported anymore (removed from network-spec.pdf).
-        // Try not to break compatibility with older pallas users.
-        Self::v7_and_above(network_magic)
-    }
+    pub fn v6_and_above(network_magic: u64) -> VersionTable { unreachable!() 
 
-    pub fn v7_to_v10(network_magic: u64) -> VersionTable {
-        let values = vec![
-            (
-                PROTOCOL_V7,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V8,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V9,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V10,
-                VersionData::new(network_magic, true, None, None),
-            ),
-        ]
-        .into_iter()
-        .collect::<HashMap<u64, VersionData>>();
 
-        VersionTable { values }
-    }
 
-    pub fn v7_and_above(network_magic: u64) -> VersionTable {
-        let values = vec![
-            (
-                PROTOCOL_V7,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V8,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V9,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V10,
-                VersionData::new(network_magic, true, None, None),
-            ),
-            (
-                PROTOCOL_V11,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V12,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V13,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V14,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-        ]
-        .into_iter()
-        .collect::<HashMap<u64, VersionData>>();
+}
 
-        VersionTable { values }
-    }
+    pub fn v7_to_v10(network_magic: u64) -> VersionTable { unreachable!() 
 
-    pub fn v11_and_above(network_magic: u64) -> VersionTable {
-        let values = vec![
-            (
-                PROTOCOL_V11,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V12,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V13,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-            (
-                PROTOCOL_V14,
-                VersionData::new(
-                    network_magic,
-                    true,
-                    Some(PEER_SHARING_DISABLED),
-                    Some(false),
-                ),
-            ),
-        ]
-        .into_iter()
-        .collect::<HashMap<u64, VersionData>>();
 
-        VersionTable { values }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn v7_and_above(network_magic: u64) -> VersionTable { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn v11_and_above(network_magic: u64) -> VersionTable { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -176,14 +176,14 @@ impl VersionData {
         initiator_only_diffusion_mode: bool,
         peer_sharing: Option<u8>,
         query: Option<bool>,
-    ) -> Self {
-        VersionData {
-            network_magic,
-            initiator_only_diffusion_mode,
-            peer_sharing,
-            query,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Encode<()> for VersionData {
@@ -191,45 +191,45 @@ impl Encode<()> for VersionData {
         &self,
         e: &mut Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), encode::Error<W::Error>> {
-        match (self.peer_sharing, self.query) {
-            (Some(peer_sharing), Some(query)) => {
-                e.array(4)?
-                    .u64(self.network_magic)?
-                    .bool(self.initiator_only_diffusion_mode)?
-                    .u8(peer_sharing)?
-                    .bool(query)?;
-            }
-            _ => {
-                e.array(2)?
-                    .u64(self.network_magic)?
-                    .bool(self.initiator_only_diffusion_mode)?;
-            }
-        };
+    ) -> Result<(), encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b> Decode<'b, ()> for VersionData {
-    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> {
-        let len = d.array()?;
-        let network_magic = d.u64()?;
-        let initiator_only_diffusion_mode = d.bool()?;
-        let peer_sharing = match len {
-            Some(4) => Some(d.u8()?),
-            _ => None,
-        };
-        let query = match len {
-            Some(4) => Some(d.bool()?),
-            _ => None,
-        };
+    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> { unreachable!() 
 
-        Ok(Self {
-            network_magic,
-            initiator_only_diffusion_mode,
-            peer_sharing,
-            query,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

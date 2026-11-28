@@ -16,94 +16,94 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Error::Unexpected => write!(f, "unexpected parse"),
-            Error::EndOfInput => write!(f, "unexpected end of input"),
-            Error::Io(err) => write!(f, "{}", err),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PartialEq for Error {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Error::Unexpected, Error::Unexpected) => true,
-            (Error::EndOfInput, Error::EndOfInput) => true,
-            _ => false,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Item, Range> StreamError<Item, Range> for Error {
     #[inline]
-    fn unexpected_token(_: Item) -> Self {
-        Error::Unexpected
-    }
+    fn unexpected_token(_: Item) -> Self { unreachable!() 
+
+}
     #[inline]
-    fn unexpected_range(_: Range) -> Self {
-        Error::Unexpected
-    }
+    fn unexpected_range(_: Range) -> Self { unreachable!() 
+
+}
     #[inline]
     fn unexpected_format<T>(_: T) -> Self
     where
         T: fmt::Display,
-    {
-        Error::Unexpected
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn expected_token(_: Item) -> Self {
-        Error::Unexpected
-    }
+    fn expected_token(_: Item) -> Self { unreachable!() 
+
+}
     #[inline]
-    fn expected_range(_: Range) -> Self {
-        Error::Unexpected
-    }
+    fn expected_range(_: Range) -> Self { unreachable!() 
+
+}
     #[inline]
     fn expected_format<T>(_: T) -> Self
     where
         T: fmt::Display,
-    {
-        Error::Unexpected
-    }
+    { unreachable!() 
+
+}
     #[inline]
     fn message_format<T>(_: T) -> Self
     where
         T: fmt::Display,
-    {
-        Error::Unexpected
-    }
+    { unreachable!() 
+
+}
     #[inline]
-    fn message_token(_: Item) -> Self {
-        Error::Unexpected
-    }
+    fn message_token(_: Item) -> Self { unreachable!() 
+
+}
     #[inline]
-    fn message_range(_: Range) -> Self {
-        Error::Unexpected
-    }
+    fn message_range(_: Range) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn end_of_input() -> Self {
-        Error::EndOfInput
-    }
+    fn end_of_input() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_unexpected_end_of_input(&self) -> bool {
-        *self == Error::EndOfInput
-    }
+    fn is_unexpected_end_of_input(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn into_other<T>(self) -> T
     where
         T: StreamError<Item, Range>,
-    {
-        match self {
-            Error::Unexpected => T::unexpected_static_message("parse"),
-            Error::EndOfInput => T::end_of_input(),
-            Error::Io(err) => T::other(err),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Item, Range, Position> ParseError<Item, Range, Position> for Error
@@ -112,46 +112,46 @@ where
 {
     type StreamError = Self;
     #[inline]
-    fn empty(_position: Position) -> Self {
-        Error::Unexpected
-    }
+    fn empty(_position: Position) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn from_error(_: Position, err: Self::StreamError) -> Self {
-        err
-    }
+    fn from_error(_: Position, err: Self::StreamError) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn set_position(&mut self, _position: Position) {}
 
     #[inline]
-    fn add(&mut self, err: Self::StreamError) {
-        *self = match (&*self, err) {
-            (Error::EndOfInput, _) => Error::EndOfInput,
-            (_, err) => err,
-        };
-    }
+    fn add(&mut self, err: Self::StreamError) { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn set_expected<F>(self_: &mut Tracked<Self>, info: Self::StreamError, f: F)
     where
         F: FnOnce(&mut Tracked<Self>),
-    {
-        f(self_);
-        self_.error = info;
-    }
+    { unreachable!() 
 
-    fn is_unexpected_end_of_input(&self) -> bool {
-        *self == Error::EndOfInput
-    }
+
+}
+
+    fn is_unexpected_end_of_input(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn into_other<T>(self) -> T
     where
         T: ParseError<Item, Range, Position>,
-    {
-        T::from_error(Position::default(), StreamError::into_other(self))
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct Stream<R> {
@@ -165,13 +165,13 @@ impl<R: Read> StreamOnce for Stream<R> {
     type Error = Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<u8, StreamErrorFor<Self>> {
-        match self.bytes.next() {
-            Some(Ok(b)) => Ok(b),
-            Some(Err(err)) => Err(Error::Io(err)),
-            None => Err(Error::EndOfInput),
-        }
-    }
+    fn uncons(&mut self) -> Result<u8, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<R> Stream<R>
@@ -202,9 +202,9 @@ where
     /// assert_eq!(result, Ok((vec![b'1', b'2', b'3'], b',')));
     /// # }
     /// ```
-    pub fn new(read: R) -> Stream<R> {
-        Stream {
-            bytes: read.bytes(),
-        }
-    }
+    pub fn new(read: R) -> Stream<R> { unreachable!() 
+
+
+
+}
 }

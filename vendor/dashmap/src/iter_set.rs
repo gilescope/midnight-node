@@ -7,17 +7,17 @@ pub struct OwningIter<K, S> {
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> OwningIter<K, S> {
-    pub(crate) fn new(inner: crate::iter::OwningIter<K, (), S>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: crate::iter::OwningIter<K, (), S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> Iterator for OwningIter<K, S> {
     type Item = K;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(|(k, _)| k)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 unsafe impl<K, S> Send for OwningIter<K, S>
@@ -55,9 +55,9 @@ where
 }
 
 impl<'a, K: Eq + Hash, S: 'a + BuildHasher + Clone, M: Map<'a, K, (), S>> Iter<'a, K, S, M> {
-    pub(crate) fn new(inner: crate::iter::Iter<'a, K, (), S, M>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: crate::iter::Iter<'a, K, (), S, M>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, K: Eq + Hash, S: 'a + BuildHasher + Clone, M: Map<'a, K, (), S>> Iterator
@@ -65,7 +65,7 @@ impl<'a, K: Eq + Hash, S: 'a + BuildHasher + Clone, M: Map<'a, K, (), S>> Iterat
 {
     type Item = RefMulti<'a, K, S>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.inner.next().map(RefMulti::new)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }

@@ -122,9 +122,9 @@ impl fmt::Display for OpCode {
 pub struct UnknownOpCode(());
 
 impl fmt::Display for UnknownOpCode {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.write_str("unknown opcode")
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for UnknownOpCode {}
@@ -339,14 +339,14 @@ impl Codec {
 	///
 	/// The codec will support decoding payload lengths up to 256 MiB
 	/// (use `set_max_data_size` to change this value).
-	pub fn new() -> Self {
-		Codec::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Get the configured maximum payload length.
-	pub fn max_data_size(&self) -> usize {
-		self.max_data_size
-	}
+	pub fn max_data_size(&self) -> usize { unreachable!() 
+
+}
 
 	/// Limit the maximum size of payload data to `size` bytes.
 	pub fn set_max_data_size(&mut self, size: usize) -> &mut Self {
@@ -355,10 +355,10 @@ impl Codec {
 	}
 
 	/// The reserved bits currently configured.
-	pub fn reserved_bits(&self) -> (bool, bool, bool) {
-		let r = self.reserved_bits;
-		(r & 4 == 4, r & 2 == 2, r & 1 == 1)
-	}
+	pub fn reserved_bits(&self) -> (bool, bool, bool) { unreachable!() 
+
+
+}
 
 	/// Add to the reserved bits in use.
 	pub fn add_reserved_bits(&mut self, bits: (bool, bool, bool)) -> &mut Self {
@@ -368,9 +368,9 @@ impl Codec {
 	}
 
 	/// Reset the reserved bits.
-	pub fn clear_reserved_bits(&mut self) {
-		self.reserved_bits = 0
-	}
+	pub fn clear_reserved_bits(&mut self) { unreachable!() 
+
+}
 
 	/// Decode a websocket frame header.
 	pub fn decode_header(&self, bytes: &[u8]) -> Result<Parsing<Header, usize>, Error> {
@@ -580,9 +580,9 @@ impl std::error::Error for Error {
 }
 
 impl From<io::Error> for Error {
-	fn from(e: io::Error) -> Self {
-		Error::Io(e)
-	}
+	fn from(e: io::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UnknownOpCode> for Error {

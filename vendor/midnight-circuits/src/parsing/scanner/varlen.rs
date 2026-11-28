@@ -62,30 +62,30 @@ pub struct ScannerVec<F: CircuitField, const M: usize, const A: usize> {
 
 impl<F: CircuitField, const M: usize, const A: usize> ScannerVec<F, M, A> {
     /// Returns the (start, end) positions of the payload in the buffer.
-    pub fn get_limits(&self) -> &(AssignedNative<F>, AssignedNative<F>) {
-        &self.limits
-    }
+    pub fn get_limits(&self) -> &(AssignedNative<F>, AssignedNative<F>) { unreachable!() 
+
+}
 
     /// Returns the per-element padding flags (1 = filler, 0 = payload).
-    pub fn padding_flags(&self) -> &[AssignedBit<F>; M] {
-        &self.padding_flags
-    }
+    pub fn padding_flags(&self) -> &[AssignedBit<F>; M] { unreachable!() 
+
+}
 
     /// Returns the effective length of the payload.
-    pub fn len(&self) -> &AssignedNative<F> {
-        &self.length
-    }
+    pub fn len(&self) -> &AssignedNative<F> { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField, const M: usize, const A: usize> From<ScannerVec<F, M, A>>
     for AssignedVector<F, AssignedNative<F>, M, A>
 {
-    fn from(value: ScannerVec<F, M, A>) -> Self {
-        AssignedVector {
-            buffer: value.buffer,
-            len: value.length,
-        }
-    }
+    fn from(value: ScannerVec<F, M, A>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> ScannerChip<F>
@@ -106,23 +106,23 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         sv: &ScannerVec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedByte<F>, M, A>, Error> {
-        let zero = self.native_gadget.assign_fixed(layouter, F::ZERO)?;
+    ) -> Result<AssignedVector<F, AssignedByte<F>, M, A>, Error> { unreachable!() 
 
-        // Replace fillers (256) with 0, keep payload bytes unchanged.
-        let byte_buffer: Vec<AssignedByte<F>> = (sv.buffer.iter().zip(sv.padding_flags.iter()))
-            .map(|(elem, flag)| {
-                // flag=1 (filler) -> zero; flag=0 (payload) -> elem.
-                let zeroed = self.native_gadget.select(layouter, flag, &zero, elem)?;
-                self.native_gadget.convert_unsafe(layouter, &zeroed)
-            })
-            .collect::<Result<Vec<_>, Error>>()?;
 
-        Ok(AssignedVector {
-            buffer: Box::new(byte_buffer.try_into().unwrap()),
-            len: sv.length.clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Assigns a variable-length byte vector as a `ScannerVec`.
     ///
@@ -133,11 +133,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<Vec<u8>>,
-    ) -> Result<ScannerVec<F, M, A>, Error> {
-        let byte_vec: AssignedVector<F, AssignedByte<F>, M, A> =
-            self.vector_gadget.assign_with_filler(layouter, value, None)?;
-        self.scanner_vec_from_byte_vec(layouter, byte_vec)
-    }
+    ) -> Result<ScannerVec<F, M, A>, Error> { unreachable!() 
+
+
+
+}
 
     /// Converts an existing [`AssignedVector`] of [`AssignedByte`]s into a
     /// `ScannerVec`, constraining filler positions to `ALPHABET_MAX_SIZE`
@@ -150,29 +150,29 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         vec: AssignedVector<F, AssignedByte<F>, M, A>,
-    ) -> Result<ScannerVec<F, M, A>, Error> {
-        // Compute padding flags and limits in one call.
-        let (padding_flags, limits) = self.vector_gadget.padding_flag(layouter, &vec)?;
+    ) -> Result<ScannerVec<F, M, A>, Error> { unreachable!() 
 
-        // Constrain filler positions to ALPHABET_MAX_SIZE.
-        let filler =
-            self.native_gadget.assign_fixed(layouter, F::from(ALPHABET_MAX_SIZE as u64))?;
-        let buffer: Box<[AssignedNative<F>; M]> = Box::new(
-            (vec.buffer.iter().zip(padding_flags.iter()))
-                .map(|(elem, is_padding)| {
-                    let native_elem = AssignedNative::from(elem);
-                    self.native_gadget.select(layouter, is_padding, &filler, &native_elem)
-                })
-                .collect::<Result<Vec<_>, Error>>()?
-                .try_into()
-                .expect("Length mismatch in ScannerVec buffer"),
-        );
 
-        Ok(ScannerVec {
-            length: vec.len,
-            buffer,
-            limits,
-            padding_flags,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

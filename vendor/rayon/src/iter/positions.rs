@@ -17,18 +17,18 @@ pub struct Positions<I, P> {
 }
 
 impl<I: Debug, P> Debug for Positions<I, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Positions")
-            .field("base", &self.base)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<I, P> Positions<I, P> {
     /// Create a new `Positions` iterator.
-    pub(super) fn new(base: I, predicate: P) -> Self {
-        Positions { base, predicate }
-    }
+    pub(super) fn new(base: I, predicate: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, P> ParallelIterator for Positions<I, P>
@@ -41,10 +41,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer1 = PositionsConsumer::new(consumer, &self.predicate, 0);
-        self.base.drive(consumer1)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -57,13 +57,13 @@ struct PositionsConsumer<'p, C, P> {
 }
 
 impl<'p, C, P> PositionsConsumer<'p, C, P> {
-    fn new(base: C, predicate: &'p P, offset: usize) -> Self {
-        PositionsConsumer {
-            base,
-            predicate,
-            offset,
-        }
-    }
+    fn new(base: C, predicate: &'p P, offset: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'p, T, C, P> Consumer<T> for PositionsConsumer<'p, C, P>
@@ -75,26 +75,26 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            PositionsConsumer::new(left, self.predicate, self.offset),
-            PositionsConsumer::new(right, self.predicate, self.offset + index),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        PositionsFolder {
-            base: self.base.into_folder(),
-            predicate: self.predicate,
-            offset: self.offset,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 struct PositionsFolder<'p, F, P> {
@@ -110,24 +110,24 @@ where
 {
     type Result = F::Result;
 
-    fn consume(mut self, item: T) -> Self {
-        let index = self.offset;
-        self.offset += 1;
-        if (self.predicate)(item) {
-            self.base = self.base.consume(index);
-        }
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     // This cannot easily specialize `consume_iter` to be better than
     // the default, because that requires checking `self.base.full()`
     // during a call to `self.base.consume_iter()`. (#632)
 
-    fn complete(self) -> Self::Result {
-        self.base.complete()
-    }
+    fn complete(self) -> Self::Result { unreachable!() 
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

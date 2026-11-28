@@ -50,9 +50,9 @@ impl From<u8> for Imm8 {
 
 impl TryFrom<i32> for Imm8 {
     type Error = std::num::TryFromIntError;
-    fn try_from(simm32: i32) -> Result<Self, Self::Error> {
-        Ok(Self(u8::try_from(simm32)?))
-    }
+    fn try_from(simm32: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Imm8 {
@@ -101,9 +101,9 @@ impl From<i8> for Simm8 {
 
 impl TryFrom<i32> for Simm8 {
     type Error = std::num::TryFromIntError;
-    fn try_from(simm32: i32) -> Result<Self, Self::Error> {
-        Ok(Self(i8::try_from(simm32)?))
-    }
+    fn try_from(simm32: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A 16-bit immediate operand.
@@ -118,9 +118,9 @@ impl Imm16 {
     }
 
     #[must_use]
-    pub fn value(&self) -> u16 {
-        self.0
-    }
+    pub fn value(&self) -> u16 { unreachable!() 
+
+}
 
     pub fn encode(&self, sink: &mut impl CodeSink) {
         sink.put2(self.0);
@@ -135,9 +135,9 @@ impl From<u16> for Imm16 {
 
 impl TryFrom<i32> for Imm16 {
     type Error = std::num::TryFromIntError;
-    fn try_from(simm32: i32) -> Result<Self, Self::Error> {
-        Ok(Self(u16::try_from(simm32)?))
-    }
+    fn try_from(simm32: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Imm16 {
@@ -153,42 +153,42 @@ pub struct Simm16(i16);
 
 impl Simm16 {
     #[must_use]
-    pub fn new(value: i16) -> Self {
-        Self(value)
-    }
+    pub fn new(value: i16) -> Self { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn value(&self) -> i16 {
-        self.0
-    }
+    pub fn value(&self) -> i16 { unreachable!() 
 
-    pub fn encode(&self, sink: &mut impl CodeSink) {
-        sink.put2(self.0 as u16);
-    }
+}
+
+    pub fn encode(&self, sink: &mut impl CodeSink) { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn to_string(&self, extend: Extension) -> String {
-        use Extension::{None, SignExtendLong, SignExtendQuad, SignExtendWord};
-        match extend {
-            None => hexify!(self.0),
-            SignExtendWord => unreachable!("the 16-bit value is already 16 bits"),
-            SignExtendLong => hexify_sign_extend!(self.0, i16 => i32),
-            SignExtendQuad => hexify_sign_extend!(self.0, i16 => i64),
-        }
-    }
+    pub fn to_string(&self, extend: Extension) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<i16> for Simm16 {
-    fn from(simm16: i16) -> Self {
-        Self(simm16)
-    }
+    fn from(simm16: i16) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<i32> for Simm16 {
     type Error = std::num::TryFromIntError;
-    fn try_from(simm32: i32) -> Result<Self, Self::Error> {
-        Ok(Self(i16::try_from(simm32)?))
-    }
+    fn try_from(simm32: i32) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A 32-bit immediate operand.
@@ -207,9 +207,9 @@ impl Imm32 {
     }
 
     #[must_use]
-    pub fn value(&self) -> u32 {
-        self.0
-    }
+    pub fn value(&self) -> u32 { unreachable!() 
+
+}
 
     pub fn encode(&self, sink: &mut impl CodeSink) {
         sink.put4(self.0);
@@ -223,10 +223,10 @@ impl From<u32> for Imm32 {
 }
 
 impl From<i32> for Imm32 {
-    fn from(simm32: i32) -> Self {
-        // TODO: should this be a `TryFrom`?
-        Self(simm32 as u32)
-    }
+    fn from(simm32: i32) -> Self { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for Imm32 {
@@ -291,9 +291,9 @@ impl Imm64 {
     }
 
     #[must_use]
-    pub fn value(&self) -> u64 {
-        self.0
-    }
+    pub fn value(&self) -> u64 { unreachable!() 
+
+}
 
     pub fn encode(&self, sink: &mut impl CodeSink) {
         sink.put8(self.0);

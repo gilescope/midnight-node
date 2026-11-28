@@ -31,10 +31,10 @@ pub trait Signer<S> {
 /// Equivalent of [`Signer`] but the message is provided in non-contiguous byte slices.
 pub trait MultipartSigner<S> {
     /// Equivalent of [`Signer::sign()`] but the message is provided in non-contiguous byte slices.
-    fn multipart_sign(&self, msg: &[&[u8]]) -> S {
-        self.try_multipart_sign(msg)
-            .expect("signature operation failed")
-    }
+    fn multipart_sign(&self, msg: &[&[u8]]) -> S { unreachable!() 
+
+
+}
 
     /// Equivalent of [`Signer::try_sign()`] but the message is provided in non-contiguous byte
     /// slices.
@@ -52,9 +52,9 @@ pub trait SignerMut<S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    fn sign(&mut self, msg: &[u8]) -> S {
-        self.try_sign(msg).expect("signature operation failed")
-    }
+    fn sign(&mut self, msg: &[u8]) -> S { unreachable!() 
+
+}
 
     /// Attempt to sign the given message, updating the state, and returning a digital signature on
     /// success, or an error if something went wrong.
@@ -90,13 +90,13 @@ pub trait DigestSigner<D: Update, S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    fn sign_digest<F: Fn(&mut D)>(&self, f: F) -> S {
-        self.try_sign_digest(|digest| {
-            f(digest);
-            Ok(())
-        })
-        .expect("signature operation failed")
-    }
+    fn sign_digest<F: Fn(&mut D)>(&self, f: F) -> S { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to sign a message by updating the received `Digest` with it, returning a digital
     /// signature on success, or an error if something went wrong.
@@ -140,10 +140,10 @@ pub trait RandomizedSigner<S> {
 pub trait RandomizedMultipartSigner<S> {
     /// Equivalent of [`RandomizedSigner::sign_with_rng()`] but the message is provided in
     /// non-contiguous byte slices.
-    fn multipart_sign_with_rng<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[&[u8]]) -> S {
-        self.try_multipart_sign_with_rng(rng, msg)
-            .expect("signature operation failed")
-    }
+    fn multipart_sign_with_rng<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[&[u8]]) -> S { unreachable!() 
+
+
+}
 
     /// Equivalent of [`RandomizedSigner::try_sign_with_rng()`] but the message is provided in
     /// non-contiguous byte slices.
@@ -169,13 +169,13 @@ pub trait RandomizedDigestSigner<D: Update, S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    fn sign_digest_with_rng<R: CryptoRng + ?Sized, F: Fn(&mut D)>(&self, rng: &mut R, f: F) -> S {
-        self.try_sign_digest_with_rng(rng, |digest| {
-            f(digest);
-            Ok(())
-        })
-        .expect("signature operation failed")
-    }
+    fn sign_digest_with_rng<R: CryptoRng + ?Sized, F: Fn(&mut D)>(&self, rng: &mut R, f: F) -> S { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to sign a message by updating the received `Digest` with it, returning a digital
     /// signature on success, or an error if something went wrong.
@@ -202,10 +202,10 @@ pub trait RandomizedSignerMut<S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    fn sign_with_rng<R: CryptoRng + ?Sized>(&mut self, rng: &mut R, msg: &[u8]) -> S {
-        self.try_sign_with_rng(rng, msg)
-            .expect("signature operation failed")
-    }
+    fn sign_with_rng<R: CryptoRng + ?Sized>(&mut self, rng: &mut R, msg: &[u8]) -> S { unreachable!() 
+
+
+}
 
     /// Attempt to sign the given message, updating the state, and returning a digital signature on
     /// success, or an error if something went wrong.
@@ -228,10 +228,10 @@ pub trait RandomizedMultipartSignerMut<S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    fn multipart_sign_with_rng<R: CryptoRng + ?Sized>(&mut self, rng: &mut R, msg: &[&[u8]]) -> S {
-        self.try_multipart_sign_with_rng(rng, msg)
-            .expect("signature operation failed")
-    }
+    fn multipart_sign_with_rng<R: CryptoRng + ?Sized>(&mut self, rng: &mut R, msg: &[&[u8]]) -> S { unreachable!() 
+
+
+}
 
     /// Equivalent of [`RandomizedSignerMut::try_sign_with_rng()`] but the message is provided in
     /// non-contiguous byte slices.
@@ -253,9 +253,9 @@ impl<S, T: RandomizedSigner<S>> RandomizedSignerMut<S> for T {
         &mut self,
         rng: &mut R,
         msg: &[u8],
-    ) -> Result<S, Error> {
-        T::try_sign_with_rng(self, rng, msg)
-    }
+    ) -> Result<S, Error> { unreachable!() 
+
+}
 }
 
 /// Asynchronously sign the provided message bytestring using `Self` (e.g. client for a Cloud KMS or
@@ -279,9 +279,9 @@ impl<S, T> AsyncSigner<S> for T
 where
     T: Signer<S>,
 {
-    async fn sign_async(&self, msg: &[u8]) -> Result<S, Error> {
-        self.try_sign(msg)
-    }
+    async fn sign_async(&self, msg: &[u8]) -> Result<S, Error> { unreachable!() 
+
+}
 }
 
 /// Asynchronously sign the given prehashed message `Digest` using `Self`.
@@ -314,11 +314,11 @@ pub trait AsyncRandomizedSigner<S> {
     ///
     /// # Panics
     /// In the event of a signing error.
-    async fn sign_with_rng_async<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[u8]) -> S {
-        self.try_sign_with_rng_async(rng, msg)
-            .await
-            .expect("signature operation failed")
-    }
+    async fn sign_with_rng_async<R: CryptoRng + ?Sized>(&self, rng: &mut R, msg: &[u8]) -> S { unreachable!() 
+
+
+
+}
 
     /// Attempt to sign the given message, returning a digital signature on success, or an error if
     /// something went wrong.
@@ -345,7 +345,7 @@ where
         &self,
         rng: &mut R,
         msg: &[u8],
-    ) -> Result<S, Error> {
-        self.try_sign_with_rng(rng, msg)
-    }
+    ) -> Result<S, Error> { unreachable!() 
+
+}
 }

@@ -77,9 +77,9 @@ pub enum Name {
 }
 
 impl Default for Name {
-    fn default() -> Self {
-        Name::Plain
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A random name generator which combines an adjective, a noun, and an
@@ -135,9 +135,9 @@ impl<'a> Generator<'a> {
 }
 
 impl<'a> Default for Generator<'a> {
-    fn default() -> Self {
-        Generator::new(ADJECTIVES, NOUNS, Name::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> Iterator for Generator<'a> {

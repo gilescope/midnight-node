@@ -24,15 +24,15 @@ impl<T, U> Fuse<T, U> {
 impl<T, U> Deref for Fuse<T, U> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.t
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, U> DerefMut for Fuse<T, U> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.t
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T: AsyncRead + Unpin, U> AsyncRead for Fuse<T, U> {

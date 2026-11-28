@@ -161,10 +161,10 @@ impl<S: Connect> TcpStream<S> {
         bind_addr: Option<SocketAddr>,
         timeout: Duration,
         outbound_messages: StreamReceiver,
-    ) -> Result<Self, io::Error> {
-        let tcp = S::connect_with_bind(name_server, bind_addr);
-        Self::connect_with_future(tcp, name_server, timeout, outbound_messages).await
-    }
+    ) -> Result<Self, io::Error> { unreachable!() 
+
+
+}
 }
 
 impl<S: DnsTcpStream> TcpStream<S> {
@@ -197,29 +197,29 @@ impl<S: DnsTcpStream> TcpStream<S> {
     ///
     /// * `stream` - the established IO stream for communication
     /// * `peer_addr` - sources address of the stream
-    pub fn from_stream(stream: S, peer_addr: SocketAddr) -> (Self, BufDnsStreamHandle) {
-        let (message_sender, outbound_messages) = BufDnsStreamHandle::new(peer_addr);
-        let stream = Self::from_stream_with_receiver(stream, peer_addr, outbound_messages);
-        (stream, message_sender)
-    }
+    pub fn from_stream(stream: S, peer_addr: SocketAddr) -> (Self, BufDnsStreamHandle) { unreachable!() 
+
+
+
+}
 
     /// Wraps a stream where a sender and receiver have already been established
     pub fn from_stream_with_receiver(
         socket: S,
         peer_addr: SocketAddr,
         outbound_messages: StreamReceiver,
-    ) -> Self {
-        Self {
-            socket,
-            outbound_messages,
-            send_state: None,
-            read_state: ReadTcpState::LenBytes {
-                pos: 0,
-                bytes: [0u8; 2],
-            },
-            peer_addr,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new future of the eventually establish a IO stream connection or fail trying
     ///

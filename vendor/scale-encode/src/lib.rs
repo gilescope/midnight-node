@@ -181,11 +181,11 @@ pub trait EncodeAsType {
         &self,
         type_id: R::TypeId,
         types: &R,
-    ) -> Result<Vec<u8>, Error> {
-        let mut out = Vec::new();
-        self.encode_as_type_to(type_id, types, &mut out)?;
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// This is similar to [`EncodeAsType`], except that it can be implemented on types that can be encoded
@@ -206,11 +206,11 @@ pub trait EncodeAsFields {
         &self,
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
-    ) -> Result<Vec<u8>, Error> {
-        let mut out = Vec::new();
-        self.encode_as_fields_to(fields, types, &mut out)?;
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 }
 
 /// The `EncodeAsType` derive macro can be used to implement `EncodeAsType`

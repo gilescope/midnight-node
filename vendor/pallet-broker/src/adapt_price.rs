@@ -62,15 +62,15 @@ pub struct AdaptedPrices<Balance> {
 
 impl<Balance: Copy> SalePerformance<Balance> {
 	/// Construct performance via data from a `SaleInfoRecord`.
-	pub fn from_sale<BlockNumber>(record: &SaleInfoRecord<Balance, BlockNumber>) -> Self {
-		Self {
-			sellout_price: record.sellout_price,
-			end_price: record.end_price,
-			ideal_cores_sold: record.ideal_cores_sold,
-			cores_offered: record.cores_offered,
-			cores_sold: record.cores_sold,
-		}
-	}
+	pub fn from_sale<BlockNumber>(record: &SaleInfoRecord<Balance, BlockNumber>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	fn new(sellout_price: Option<Balance>, end_price: Balance) -> Self {
@@ -92,13 +92,13 @@ pub trait AdaptPrice<Balance> {
 }
 
 impl<Balance: Copy> AdaptPrice<Balance> for () {
-	fn leadin_factor_at(_: FixedU64) -> FixedU64 {
-		FixedU64::one()
-	}
-	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> {
-		let price = performance.sellout_price.unwrap_or(performance.end_price);
-		AdaptedPrices { end_price: price, target_price: price }
-	}
+	fn leadin_factor_at(_: FixedU64) -> FixedU64 { unreachable!() 
+
+}
+	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> { unreachable!() 
+
+
+}
 }
 
 /// Simple implementation of `AdaptPrice` with two linear phases.
@@ -108,32 +108,32 @@ impl<Balance: Copy> AdaptPrice<Balance> for () {
 pub struct CenterTargetPrice<Balance>(core::marker::PhantomData<Balance>);
 
 impl<Balance: FixedPointOperand> AdaptPrice<Balance> for CenterTargetPrice<Balance> {
-	fn leadin_factor_at(when: FixedU64) -> FixedU64 {
-		if when <= FixedU64::from_rational(1, 2) {
-			FixedU64::from(100).saturating_sub(when.saturating_mul(180.into()))
-		} else {
-			FixedU64::from(19).saturating_sub(when.saturating_mul(18.into()))
-		}
-	}
+	fn leadin_factor_at(when: FixedU64) -> FixedU64 { unreachable!() 
 
-	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> {
-		let Some(sellout_price) = performance.sellout_price else {
-			return AdaptedPrices {
-				end_price: performance.end_price,
-				target_price: FixedU64::from(10).saturating_mul_int(performance.end_price),
-			};
-		};
 
-		let price = FixedU64::from_rational(1, 10).saturating_mul_int(sellout_price);
-		let price = if price == Balance::zero() {
-			// We could not recover from a price equal 0 ever.
-			sellout_price
-		} else {
-			price
-		};
 
-		AdaptedPrices { end_price: price, target_price: sellout_price }
-	}
+
+
+}
+
+	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `AdaptPrice` like `CenterTargetPrice`, but with a minimum price.
@@ -147,22 +147,22 @@ pub struct MinimumPrice<Balance, MinPrice>(core::marker::PhantomData<(Balance, M
 impl<Balance: FixedPointOperand, MinPrice: Get<Balance>> AdaptPrice<Balance>
 	for MinimumPrice<Balance, MinPrice>
 {
-	fn leadin_factor_at(when: FixedU64) -> FixedU64 {
-		CenterTargetPrice::<Balance>::leadin_factor_at(when)
-	}
+	fn leadin_factor_at(when: FixedU64) -> FixedU64 { unreachable!() 
 
-	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> {
-		let mut proposal = CenterTargetPrice::<Balance>::adapt_price(performance);
-		let min_price = MinPrice::get();
-		if proposal.end_price < min_price {
-			proposal.end_price = min_price;
-		}
-		// Fix target price if necessary:
-		if proposal.target_price < proposal.end_price {
-			proposal.target_price = proposal.end_price;
-		}
-		proposal
-	}
+}
+
+	fn adapt_price(performance: SalePerformance<Balance>) -> AdaptedPrices<Balance> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

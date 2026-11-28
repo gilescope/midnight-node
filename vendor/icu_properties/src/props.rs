@@ -467,9 +467,9 @@ impl TryFrom<u8> for GeneralCategory {
     type Error = GeneralCategoryOutOfBoundsError;
     /// Construct this [`GeneralCategory`] from an integer, returning
     /// an error if it is out of bounds
-    fn try_from(val: u8) -> Result<Self, GeneralCategoryOutOfBoundsError> {
-        GeneralCategory::new_from_u8(val).ok_or(GeneralCategoryOutOfBoundsError)
-    }
+    fn try_from(val: u8) -> Result<Self, GeneralCategoryOutOfBoundsError> { unreachable!() 
+
+}
 }
 
 make_enumerated_property! {
@@ -763,21 +763,21 @@ impl GeneralCategoryGroup {
 }
 
 impl From<GeneralCategory> for GeneralCategoryGroup {
-    fn from(subcategory: GeneralCategory) -> Self {
-        GeneralCategoryGroup(1 << (subcategory as u32))
-    }
+    fn from(subcategory: GeneralCategory) -> Self { unreachable!() 
+
+}
 }
 impl From<u32> for GeneralCategoryGroup {
-    fn from(mask: u32) -> Self {
-        // Mask off things not in Self::ALL to guarantee the mask
-        // values stay in-range
-        GeneralCategoryGroup(mask & Self::ALL)
-    }
+    fn from(mask: u32) -> Self { unreachable!() 
+
+
+
+}
 }
 impl From<GeneralCategoryGroup> for u32 {
-    fn from(group: GeneralCategoryGroup) -> Self {
-        group.0
-    }
+    fn from(group: GeneralCategoryGroup) -> Self { unreachable!() 
+
+}
 }
 
 /// Enumerated property Script.
@@ -1016,21 +1016,21 @@ impl Script {
 /// ✨ *Enabled with the `compiled_data` Cargo feature.*
 #[cfg(feature = "compiled_data")]
 impl From<Script> for icu_locale_core::subtags::Script {
-    fn from(value: Script) -> Self {
-        crate::PropertyNamesShort::new()
-            .get_locale_script(value)
-            .unwrap_or(icu_locale_core::subtags::script!("Zzzz"))
-    }
+    fn from(value: Script) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `compiled_data` Cargo feature.*
 #[cfg(feature = "compiled_data")]
 impl From<icu_locale_core::subtags::Script> for Script {
-    fn from(value: icu_locale_core::subtags::Script) -> Self {
-        crate::PropertyParser::new()
-            .get_strict(value.as_str())
-            .unwrap_or(Self::Unknown)
-    }
+    fn from(value: icu_locale_core::subtags::Script) -> Self { unreachable!() 
+
+
+
+}
 }
 
 make_enumerated_property! {

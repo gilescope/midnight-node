@@ -18,19 +18,19 @@ pub trait GenericParamExt {
     type ConstParam;
 
     /// If this GenericParam is a type param, get the underlying value.
-    fn as_type_param(&self) -> Option<&Self::TypeParam> {
-        None
-    }
+    fn as_type_param(&self) -> Option<&Self::TypeParam> { unreachable!() 
+
+}
 
     /// If this GenericParam is a lifetime, get the underlying value.
-    fn as_lifetime_param(&self) -> Option<&Self::LifetimeParam> {
-        None
-    }
+    fn as_lifetime_param(&self) -> Option<&Self::LifetimeParam> { unreachable!() 
+
+}
 
     /// If this GenericParam is a const param, get the underlying value.
-    fn as_const_param(&self) -> Option<&Self::ConstParam> {
-        None
-    }
+    fn as_const_param(&self) -> Option<&Self::ConstParam> { unreachable!() 
+
+}
 }
 
 impl GenericParamExt for syn::GenericParam {
@@ -38,29 +38,29 @@ impl GenericParamExt for syn::GenericParam {
     type LifetimeParam = syn::LifetimeParam;
     type ConstParam = syn::ConstParam;
 
-    fn as_type_param(&self) -> Option<&Self::TypeParam> {
-        if let syn::GenericParam::Type(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
+    fn as_type_param(&self) -> Option<&Self::TypeParam> { unreachable!() 
 
-    fn as_lifetime_param(&self) -> Option<&Self::LifetimeParam> {
-        if let syn::GenericParam::Lifetime(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
 
-    fn as_const_param(&self) -> Option<&Self::ConstParam> {
-        if let syn::GenericParam::Const(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    fn as_lifetime_param(&self) -> Option<&Self::LifetimeParam> { unreachable!() 
+
+
+
+
+
+}
+
+    fn as_const_param(&self) -> Option<&Self::ConstParam> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl GenericParamExt for syn::TypeParam {
@@ -68,9 +68,9 @@ impl GenericParamExt for syn::TypeParam {
     type LifetimeParam = ();
     type ConstParam = ();
 
-    fn as_type_param(&self) -> Option<&Self::TypeParam> {
-        Some(self)
-    }
+    fn as_type_param(&self) -> Option<&Self::TypeParam> { unreachable!() 
+
+}
 }
 
 /// A mirror of `syn::GenericParam` which is generic over all its contents.
@@ -82,23 +82,23 @@ pub enum GenericParam<T = syn::TypeParam, L = syn::LifetimeParam, C = syn::Const
 }
 
 impl<T: FromTypeParam> FromTypeParam for GenericParam<T> {
-    fn from_type_param(type_param: &syn::TypeParam) -> Result<Self> {
-        Ok(GenericParam::Type(FromTypeParam::from_type_param(
-            type_param,
-        )?))
-    }
+    fn from_type_param(type_param: &syn::TypeParam) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: FromTypeParam> FromGenericParam for GenericParam<T> {
-    fn from_generic_param(param: &syn::GenericParam) -> Result<Self> {
-        Ok(match *param {
-            syn::GenericParam::Type(ref ty) => {
-                GenericParam::Type(FromTypeParam::from_type_param(ty)?)
-            }
-            syn::GenericParam::Lifetime(ref val) => GenericParam::Lifetime(val.clone()),
-            syn::GenericParam::Const(ref val) => GenericParam::Const(val.clone()),
-        })
-    }
+    fn from_generic_param(param: &syn::GenericParam) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T, L, C> GenericParamExt for GenericParam<T, L, C> {
@@ -106,29 +106,29 @@ impl<T, L, C> GenericParamExt for GenericParam<T, L, C> {
     type LifetimeParam = L;
     type ConstParam = C;
 
-    fn as_type_param(&self) -> Option<&T> {
-        if let GenericParam::Type(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
+    fn as_type_param(&self) -> Option<&T> { unreachable!() 
 
-    fn as_lifetime_param(&self) -> Option<&L> {
-        if let GenericParam::Lifetime(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
 
-    fn as_const_param(&self) -> Option<&C> {
-        if let GenericParam::Const(ref val) = *self {
-            Some(val)
-        } else {
-            None
-        }
-    }
+
+
+
+}
+
+    fn as_lifetime_param(&self) -> Option<&L> { unreachable!() 
+
+
+
+
+
+}
+
+    fn as_const_param(&self) -> Option<&C> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A mirror of the `syn::Generics` type which can contain arbitrary representations
@@ -140,22 +140,22 @@ pub struct Generics<P, W = syn::WhereClause> {
 }
 
 impl<P, W> Generics<P, W> {
-    pub fn type_params(&self) -> TypeParams<'_, P> {
-        TypeParams(self.params.iter())
-    }
+    pub fn type_params(&self) -> TypeParams<'_, P> { unreachable!() 
+
+}
 }
 
 impl<P: FromGenericParam> FromGenerics for Generics<P> {
-    fn from_generics(generics: &syn::Generics) -> Result<Self> {
-        Ok(Generics {
-            params: generics
-                .params
-                .iter()
-                .map(FromGenericParam::from_generic_param)
-                .collect::<Result<Vec<P>>>()?,
-            where_clause: generics.where_clause.clone(),
-        })
-    }
+    fn from_generics(generics: &syn::Generics) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct TypeParams<'a, P>(Iter<'a, P>);
@@ -163,16 +163,16 @@ pub struct TypeParams<'a, P>(Iter<'a, P>);
 impl<'a, P: GenericParamExt> Iterator for TypeParams<'a, P> {
     type Item = &'a <P as GenericParamExt>::TypeParam;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let next = self.0.next();
-        match next {
-            None => None,
-            Some(v) => match v.as_type_param() {
-                Some(val) => Some(val),
-                None => self.next(),
-            },
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -12,26 +12,26 @@ pub enum LionessError {
 }
 
 impl fmt::Display for LionessError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use self::LionessError::*;
-        match *self {
-            BlockSizeError => write!(f, "Lioness block size must exceed 32 bytes."),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 
 impl Error for LionessError {
-    fn description(&self) -> &str {
-        "I'm a Lioness error."
-    }
+    fn description(&self) -> &str { unreachable!() 
 
-    fn cause(&self) -> Option<&Error> {
-        use self::LionessError::*;
-        match *self {
-            BlockSizeError => None,
-        }
-    }
+}
+
+    fn cause(&self) -> Option<&Error> { unreachable!() 
+
+
+
+
+}
 }
 
 

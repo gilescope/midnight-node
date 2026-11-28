@@ -158,15 +158,15 @@ pub struct RelativePathBuf {
 }
 
 impl PartialEq for RelativePathBuf {
-    fn eq(&self, other: &Self) -> bool {
-        self.relative() == other.relative()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<P: AsRef<Path>> From<P> for RelativePathBuf {
-    fn from(path: P) -> RelativePathBuf {
-        Self { metadata_path: None, path: path.as_ref().into() }
-    }
+    fn from(path: P) -> RelativePathBuf { unreachable!() 
+
+}
 }
 
 impl Magic for RelativePathBuf {
@@ -233,9 +233,9 @@ impl RelativePathBuf {
     ///     Ok(())
     /// });
     /// ```
-    pub fn original(&self) -> &Path {
-        &self.path
-    }
+    pub fn original(&self) -> &Path { unreachable!() 
+
+}
 
     /// Returns this path resolved relative to the file it was declared in, if any.
     ///
@@ -293,19 +293,19 @@ impl RelativePathBuf {
     ///     Ok(())
     /// });
     /// ```
-    pub fn relative(&self) -> PathBuf {
-        if self.original().has_root() {
-            return self.original().into();
-        }
+    pub fn relative(&self) -> PathBuf { unreachable!() 
 
-        self.metadata_path()
-            .and_then(|root| match root.is_dir() {
-                true => Some(root),
-                false => root.parent(),
-            })
-            .map(|root| root.join(self.original()))
-            .unwrap_or_else(|| self.original().into())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the path to the file this path was declared in, if any.
     ///
@@ -334,9 +334,9 @@ impl RelativePathBuf {
     ///     Ok(())
     /// });
     /// ```
-    pub fn metadata_path(&self) -> Option<&Path> {
-        self.metadata_path.as_ref().map(|p| p.as_ref())
-    }
+    pub fn metadata_path(&self) -> Option<&Path> { unreachable!() 
+
+}
 
     /// Serialize `self` as the [`original`](Self::original()) path.
     ///
@@ -357,9 +357,9 @@ impl RelativePathBuf {
     /// ```
     pub fn serialize_original<S>(&self, ser: S) -> Result<S::Ok, S::Error>
         where S: serde::Serializer
-    {
-        self.original().serialize(ser)
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize `self` as the [`relative`](Self::relative()) path.
     ///
@@ -381,9 +381,9 @@ impl RelativePathBuf {
     // FIXME: Make this the default? We need a breaking change for this.
     pub fn serialize_relative<S>(&self, ser: S) -> Result<S::Ok, S::Error>
         where S: serde::Serializer
-    {
-        self.relative().serialize(ser)
-    }
+    { unreachable!() 
+
+}
 }
 
 // /// MAGIC
@@ -493,37 +493,37 @@ impl<'de: 'b, 'b, A, B> Deserialize<'de> for Either<A, B>
 {
     fn deserialize<D>(de: D) -> Result<Self, D::Error>
         where D: de::Deserializer<'de>
-    {
-        use crate::value::ValueVisitor;
+    { unreachable!() 
 
-        // FIXME: propogate the error properly
-        let value = de.deserialize_struct(A::NAME, A::FIELDS, ValueVisitor)?;
-        match A::deserialize(&value) {
-            Ok(value) => Ok(Either::Left(value)),
-            Err(a_err) => {
-                let value = value.as_dict()
-                    .and_then(|d| d.get(A::FIELDS[A::FIELDS.len() - 1]))
-                    .unwrap_or(&value);
 
-                match B::deserialize(value) {
-                    Ok(value) => Ok(Either::Right(value)),
-                    Err(b_err) => Err(de::Error::custom(format!("{}; {}", a_err, b_err)))
-                }
-            }
-        }
 
-        // use crate::error::Kind::*;
-        // result.map_err(|e| match e.kind {
-        //     InvalidType(Actual, String) => de::Error::invalid_type()
-        //     InvalidValue(Actual, String),
-        //     UnknownField(String, &'static [&'static str]),
-        //     MissingField(Cow<'static, str>),
-        //     DuplicateField(&'static str),
-        //     InvalidLength(usize, String),
-        //     UnknownVariant(String, &'static [&'static str]),
-        //     kind => de::Error::custom(kind.to_string()),
-        // })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A wrapper around any value of type `T` and its [`Tag`].
@@ -562,9 +562,9 @@ pub struct Tagged<T> {
 }
 
 impl<T: PartialEq> PartialEq for Tagged<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.value == other.value
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: for<'de> Deserialize<'de>> Magic for Tagged<T> {
@@ -615,9 +615,9 @@ impl<T> Tagged<T> {
     /// assert!(!tagged.tag().is_default());
     /// assert_eq!(tagged.tag().profile(), Some(Profile::Global));
     /// ```
-    pub fn tag(&self) -> Tag {
-        self.tag
-    }
+    pub fn tag(&self) -> Tag { unreachable!() 
+
+}
 
     /// Consumes `self` and returns the inner value.
     ///
@@ -633,23 +633,23 @@ impl<T> Tagged<T> {
     /// let value = tagged.into_inner();
     /// assert_eq!(value, "value");
     /// ```
-    pub fn into_inner(self) -> T {
-        self.value
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> Deref for Tagged<T> {
     type Target = T;
 
-    fn deref(&self) -> &Self::Target {
-        &self.value
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for Tagged<T> {
-    fn from(value: T) -> Self {
-        Tagged { tag: Tag::Default, value, }
-    }
+    fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 /// These were generated by serde's derive. We don't want to depend on the
@@ -671,36 +671,36 @@ mod _serde {
         pub fn missing_field<'de, V, E>(field: &'static str) -> Result<V, E>
             where V: serde::de::Deserialize<'de>,
                   E: serde::de::Error,
-        {
-            struct MissingFieldDeserializer<E>(&'static str, PhantomData<E>);
+        { unreachable!() 
 
-            impl<'de, E> serde::de::Deserializer<'de> for MissingFieldDeserializer<E>
-                where E: serde::de::Error
-            {
-                    type Error = E;
 
-                    fn deserialize_any<V>(self, _visitor: V) -> Result<V::Value, E>
-                        where V: serde::de::Visitor<'de>,
-                    {
-                        Err(serde::de::Error::missing_field(self.0))
-                    }
 
-                    fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, E>
-                        where V: serde::de::Visitor<'de>,
-                    {
-                        visitor.visit_none()
-                    }
 
-                    serde::forward_to_deserialize_any! {
-                        bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str
-                        string bytes byte_buf unit unit_struct newtype_struct seq tuple
-                        tuple_struct map struct enum identifier ignored_any
-                    }
-                }
 
-            let deserializer = MissingFieldDeserializer(field, PhantomData);
-            serde::de::Deserialize::deserialize(deserializer)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[doc(hidden)]
@@ -714,261 +714,261 @@ mod _serde {
             fn deserialize<__D>(__deserializer: __D) -> export::Result<Self, __D::Error>
             where
                 __D: _serde::Deserializer<'de>,
-            {
-                #[allow(non_camel_case_types)]
-                enum __Field {
-                    __field0,
-                    __field1,
-                    __ignore,
-                }
-                struct __FieldVisitor;
-                impl<'de> _serde::de::Visitor<'de> for __FieldVisitor {
-                    type Value = __Field;
-                    fn expecting(
-                        &self,
-                        __formatter: &mut export::Formatter,
-                    ) -> export::fmt::Result {
-                        export::Formatter::write_str(__formatter, "field identifier")
-                    }
-                    fn visit_u64<__E>(
-                        self,
-                        __value: u64,
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            0u64 => export::Ok(__Field::__field0),
-                            1u64 => export::Ok(__Field::__field1),
-                            _ => export::Err(_serde::de::Error::invalid_value(
-                                _serde::de::Unexpected::Unsigned(__value),
-                                &"field index 0 <= i < 2",
-                            )),
-                        }
-                    }
-                    fn visit_str<__E>(
-                        self,
-                        __value: &str,
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            "___figment_relative_metadata_path" => {
-                                export::Ok(__Field::__field0)
-                            }
-                            "___figment_relative_path" => export::Ok(__Field::__field1),
-                            _ => export::Ok(__Field::__ignore),
-                        }
-                    }
-                    fn visit_bytes<__E>(
-                        self,
-                        __value: &[u8],
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            b"___figment_relative_metadata_path" => {
-                                export::Ok(__Field::__field0)
-                            }
-                            b"___figment_relative_path" => {
-                                export::Ok(__Field::__field1)
-                            }
-                            _ => export::Ok(__Field::__ignore),
-                        }
-                    }
-                }
-                impl<'de> _serde::Deserialize<'de> for __Field {
-                    #[inline]
-                    fn deserialize<__D>(
-                        __deserializer: __D,
-                    ) -> export::Result<Self, __D::Error>
-                    where
-                        __D: _serde::Deserializer<'de>,
-                    {
-                        _serde::Deserializer::deserialize_identifier(
-                            __deserializer,
-                            __FieldVisitor,
-                        )
-                    }
-                }
-                struct __Visitor<'de> {
-                    marker: export::PhantomData<RelativePathBuf>,
-                    lifetime: export::PhantomData<&'de ()>,
-                }
-                impl<'de> _serde::de::Visitor<'de> for __Visitor<'de> {
-                    type Value = RelativePathBuf;
-                    fn expecting(
-                        &self,
-                        __formatter: &mut export::Formatter,
-                    ) -> export::fmt::Result {
-                        export::Formatter::write_str(
-                            __formatter,
-                            "struct RelativePathBuf",
-                        )
-                    }
-                    #[inline]
-                    fn visit_seq<__A>(
-                        self,
-                        mut __seq: __A,
-                    ) -> export::Result<Self::Value, __A::Error>
-                    where
-                        __A: _serde::de::SeqAccess<'de>,
-                    {
-                        let __field0 = match match _serde::de::SeqAccess::next_element::<
-                            Option<PathBuf>,
-                        >(&mut __seq)
-                        {
-                            export::Ok(__val) => __val,
-                            export::Err(__err) => {
-                                return export::Err(__err);
-                            }
-                        } {
-                            export::Some(__value) => __value,
-                            export::None => {
-                                return export::Err(_serde::de::Error::invalid_length(
-                                    0usize,
-                                    &"struct RelativePathBuf with 2 elements",
-                                ));
-                            }
-                        };
-                        let __field1 = match match _serde::de::SeqAccess::next_element::<PathBuf>(
-                            &mut __seq,
-                        ) {
-                            export::Ok(__val) => __val,
-                            export::Err(__err) => {
-                                return export::Err(__err);
-                            }
-                        } {
-                            export::Some(__value) => __value,
-                            export::None => {
-                                return export::Err(_serde::de::Error::invalid_length(
-                                    1usize,
-                                    &"struct RelativePathBuf with 2 elements",
-                                ));
-                            }
-                        };
-                        export::Ok(RelativePathBuf {
-                            metadata_path: __field0,
-                            path: __field1,
-                        })
-                    }
-                    #[inline]
-                    fn visit_map<__A>(
-                        self,
-                        mut __map: __A,
-                    ) -> export::Result<Self::Value, __A::Error>
-                    where
-                        __A: _serde::de::MapAccess<'de>,
-                    {
-                        let mut __field0: export::Option<Option<PathBuf>> =
-                            export::None;
-                        let mut __field1: export::Option<PathBuf> =
-                            export::None;
-                        while let export::Some(__key) =
-                            match _serde::de::MapAccess::next_key::<__Field>(&mut __map) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            }
-                        {
-                            match __key {
-                                __Field::__field0 => {
-                                    if export::Option::is_some(&__field0) {
-                                        return export::Err(
-                                            <__A::Error as _serde::de::Error>::duplicate_field(
-                                                "___figment_relative_metadata_path",
-                                            ),
-                                        );
-                                    }
-                                    __field0 = export::Some(
-                                        match _serde::de::MapAccess::next_value::<Option<PathBuf>>(
-                                            &mut __map,
-                                        ) {
-                                            export::Ok(__val) => __val,
-                                            export::Err(__err) => {
-                                                return export::Err(__err);
-                                            }
-                                        },
-                                    );
-                                }
-                                __Field::__field1 => {
-                                    if export::Option::is_some(&__field1) {
-                                        return export::Err(
-                                            <__A::Error as _serde::de::Error>::duplicate_field(
-                                                "___figment_relative_path",
-                                            ),
-                                        );
-                                    }
-                                    __field1 = export::Some(
-                                        match _serde::de::MapAccess::next_value::<PathBuf>(
-                                            &mut __map,
-                                        ) {
-                                            export::Ok(__val) => __val,
-                                            export::Err(__err) => {
-                                                return export::Err(__err);
-                                            }
-                                        },
-                                    );
-                                }
-                                _ => {
-                                    let _ = match _serde::de::MapAccess::next_value::<
-                                        _serde::de::IgnoredAny,
-                                    >(
-                                        &mut __map
-                                    ) {
-                                        export::Ok(__val) => __val,
-                                        export::Err(__err) => {
-                                            return export::Err(__err);
-                                        }
-                                    };
-                                }
-                            }
-                        }
-                        let __field0 = match __field0 {
-                            export::Some(__field0) => __field0,
-                            export::None => match export::missing_field(
-                                "___figment_relative_metadata_path",
-                            ) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            },
-                        };
-                        let __field1 = match __field1 {
-                            export::Some(__field1) => __field1,
-                            export::None => match export::missing_field(
-                                "___figment_relative_path",
-                            ) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            },
-                        };
-                        export::Ok(RelativePathBuf {
-                            metadata_path: __field0,
-                            path: __field1,
-                        })
-                    }
-                }
-                const FIELDS: &[&str] = &[
-                    "___figment_relative_metadata_path",
-                    "___figment_relative_path",
-                ];
-                _serde::Deserializer::deserialize_struct(
-                    __deserializer,
-                    "___figment_relative_path_buf",
-                    FIELDS,
-                    __Visitor {
-                        marker: export::PhantomData::<RelativePathBuf>,
-                        lifetime: export::PhantomData,
-                    },
-                )
-            }
+            { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
     };
 
@@ -985,39 +985,39 @@ mod _serde {
             ) -> export::Result<__S::Ok, __S::Error>
             where
                 __S: _serde::Serializer,
-            {
-                let mut __serde_state = match _serde::Serializer::serialize_struct(
-                    __serializer,
-                    "___figment_relative_path_buf",
-                    false as usize + 1 + 1,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                match _serde::ser::SerializeStruct::serialize_field(
-                    &mut __serde_state,
-                    "___figment_relative_metadata_path",
-                    &self.metadata_path,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                match _serde::ser::SerializeStruct::serialize_field(
-                    &mut __serde_state,
-                    "___figment_relative_path",
-                    &self.path,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                _serde::ser::SerializeStruct::end(__serde_state)
-            }
+            { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
     };
 
@@ -1038,16 +1038,16 @@ mod _serde {
             ) -> export::Result<__S::Ok, __S::Error>
             where
                 __S: _serde::Serializer,
-            {
-                match *self {
-                    Either::Left(ref __field0) => {
-                        _serde::Serialize::serialize(__field0, __serializer)
-                    }
-                    Either::Right(ref __field0) => {
-                        _serde::Serialize::serialize(__field0, __serializer)
-                    }
-                }
-            }
+            { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
     };
 
@@ -1064,253 +1064,253 @@ mod _serde {
             fn deserialize<__D>(__deserializer: __D) -> export::Result<Self, __D::Error>
             where
                 __D: _serde::Deserializer<'de>,
-            {
-                #[allow(non_camel_case_types)]
-                enum __Field {
-                    __field0,
-                    __field1,
-                    __ignore,
-                }
-                struct __FieldVisitor;
-                impl<'de> _serde::de::Visitor<'de> for __FieldVisitor {
-                    type Value = __Field;
-                    fn expecting(
-                        &self,
-                        __formatter: &mut export::Formatter,
-                    ) -> export::fmt::Result {
-                        export::Formatter::write_str(__formatter, "field identifier")
-                    }
-                    fn visit_u64<__E>(
-                        self,
-                        __value: u64,
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            0u64 => export::Ok(__Field::__field0),
-                            1u64 => export::Ok(__Field::__field1),
-                            _ => export::Err(_serde::de::Error::invalid_value(
-                                _serde::de::Unexpected::Unsigned(__value),
-                                &"field index 0 <= i < 2",
-                            )),
-                        }
-                    }
-                    fn visit_str<__E>(
-                        self,
-                        __value: &str,
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            "___figment_tagged_tag" => export::Ok(__Field::__field0),
-                            "___figment_tagged_value" => export::Ok(__Field::__field1),
-                            _ => export::Ok(__Field::__ignore),
-                        }
-                    }
-                    fn visit_bytes<__E>(
-                        self,
-                        __value: &[u8],
-                    ) -> export::Result<Self::Value, __E>
-                    where
-                        __E: _serde::de::Error,
-                    {
-                        match __value {
-                            b"___figment_tagged_tag" => export::Ok(__Field::__field0),
-                            b"___figment_tagged_value" => export::Ok(__Field::__field1),
-                            _ => export::Ok(__Field::__ignore),
-                        }
-                    }
-                }
-                impl<'de> _serde::Deserialize<'de> for __Field {
-                    #[inline]
-                    fn deserialize<__D>(
-                        __deserializer: __D,
-                    ) -> export::Result<Self, __D::Error>
-                    where
-                        __D: _serde::Deserializer<'de>,
-                    {
-                        _serde::Deserializer::deserialize_identifier(
-                            __deserializer,
-                            __FieldVisitor,
-                        )
-                    }
-                }
-                struct __Visitor<'de, T>
-                where
-                    T: _serde::Deserialize<'de>,
-                {
-                    marker: export::PhantomData<Tagged<T>>,
-                    lifetime: export::PhantomData<&'de ()>,
-                }
-                impl<'de, T> _serde::de::Visitor<'de> for __Visitor<'de, T>
-                where
-                    T: _serde::Deserialize<'de>,
-                {
-                    type Value = Tagged<T>;
-                    fn expecting(
-                        &self,
-                        __formatter: &mut export::Formatter,
-                    ) -> export::fmt::Result {
-                        export::Formatter::write_str(__formatter, "struct Tagged")
-                    }
-                    #[inline]
-                    fn visit_seq<__A>(
-                        self,
-                        mut __seq: __A,
-                    ) -> export::Result<Self::Value, __A::Error>
-                    where
-                        __A: _serde::de::SeqAccess<'de>,
-                    {
-                        let __field0 = match match _serde::de::SeqAccess::next_element::<Tag>(
-                            &mut __seq,
-                        ) {
-                            export::Ok(__val) => __val,
-                            export::Err(__err) => {
-                                return export::Err(__err);
-                            }
-                        } {
-                            export::Some(__value) => __value,
-                            export::None => {
-                                return export::Err(_serde::de::Error::invalid_length(
-                                    0usize,
-                                    &"struct Tagged with 2 elements",
-                                ));
-                            }
-                        };
-                        let __field1 =
-                            match match _serde::de::SeqAccess::next_element::<T>(&mut __seq) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            } {
-                                export::Some(__value) => __value,
-                                export::None => {
-                                    return export::Err(
-                                        _serde::de::Error::invalid_length(
-                                            1usize,
-                                            &"struct Tagged with 2 elements",
-                                        ),
-                                    );
-                                }
-                            };
-                        export::Ok(Tagged {
-                            tag: __field0,
-                            value: __field1,
-                        })
-                    }
-                    #[inline]
-                    fn visit_map<__A>(
-                        self,
-                        mut __map: __A,
-                    ) -> export::Result<Self::Value, __A::Error>
-                    where
-                        __A: _serde::de::MapAccess<'de>,
-                    {
-                        let mut __field0: export::Option<Tag> = export::None;
-                        let mut __field1: export::Option<T> = export::None;
-                        while let export::Some(__key) =
-                            match _serde::de::MapAccess::next_key::<__Field>(&mut __map) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            }
-                        {
-                            match __key {
-                                __Field::__field0 => {
-                                    if export::Option::is_some(&__field0) {
-                                        return export::Err(
-                                            <__A::Error as _serde::de::Error>::duplicate_field(
-                                                "___figment_tagged_tag",
-                                            ),
-                                        );
-                                    }
-                                    __field0 = export::Some(
-                                        match _serde::de::MapAccess::next_value::<Tag>(
-                                            &mut __map,
-                                        ) {
-                                            export::Ok(__val) => __val,
-                                            export::Err(__err) => {
-                                                return export::Err(__err);
-                                            }
-                                        },
-                                    );
-                                }
-                                __Field::__field1 => {
-                                    if export::Option::is_some(&__field1) {
-                                        return export::Err(
-                                            <__A::Error as _serde::de::Error>::duplicate_field(
-                                                "___figment_tagged_value",
-                                            ),
-                                        );
-                                    }
-                                    __field1 = export::Some(
-                                        match _serde::de::MapAccess::next_value::<T>(&mut __map)
-                                        {
-                                            export::Ok(__val) => __val,
-                                            export::Err(__err) => {
-                                                return export::Err(__err);
-                                            }
-                                        },
-                                    );
-                                }
-                                _ => {
-                                    let _ = match _serde::de::MapAccess::next_value::<
-                                        _serde::de::IgnoredAny,
-                                    >(
-                                        &mut __map
-                                    ) {
-                                        export::Ok(__val) => __val,
-                                        export::Err(__err) => {
-                                            return export::Err(__err);
-                                        }
-                                    };
-                                }
-                            }
-                        }
-                        let __field0 = match __field0 {
-                            export::Some(__field0) => __field0,
-                            export::None => match export::missing_field(
-                                "___figment_tagged_tag",
-                            ) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            },
-                        };
-                        let __field1 = match __field1 {
-                            export::Some(__field1) => __field1,
-                            export::None => match export::missing_field(
-                                "___figment_tagged_value",
-                            ) {
-                                export::Ok(__val) => __val,
-                                export::Err(__err) => {
-                                    return export::Err(__err);
-                                }
-                            },
-                        };
-                        export::Ok(Tagged {
-                            tag: __field0,
-                            value: __field1,
-                        })
-                    }
-                }
-                const FIELDS: &[&str] =
-                    &["___figment_tagged_tag", "___figment_tagged_value"];
-                _serde::Deserializer::deserialize_struct(
-                    __deserializer,
-                    "___figment_tagged_item",
-                    FIELDS,
-                    __Visitor {
-                        marker: export::PhantomData::<Tagged<T>>,
-                        lifetime: export::PhantomData,
-                    },
-                )
-            }
+            { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
     };
 
@@ -1330,39 +1330,39 @@ mod _serde {
             ) -> export::Result<__S::Ok, __S::Error>
             where
                 __S: _serde::Serializer,
-            {
-                let mut __serde_state = match _serde::Serializer::serialize_struct(
-                    __serializer,
-                    "___figment_tagged_item",
-                    false as usize + 1 + 1,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                match _serde::ser::SerializeStruct::serialize_field(
-                    &mut __serde_state,
-                    "___figment_tagged_tag",
-                    &self.tag,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                match _serde::ser::SerializeStruct::serialize_field(
-                    &mut __serde_state,
-                    "___figment_tagged_value",
-                    &self.value,
-                ) {
-                    export::Ok(__val) => __val,
-                    export::Err(__err) => {
-                        return export::Err(__err);
-                    }
-                };
-                _serde::ser::SerializeStruct::end(__serde_state)
-            }
+            { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
     };
 }

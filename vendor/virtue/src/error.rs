@@ -56,12 +56,12 @@ impl From<PushParseError> for Error {
 
 impl Error {
     /// Throw a custom error
-    pub fn custom(s: impl Into<String>) -> Self {
-        Self::Custom {
-            error: s.into(),
-            span: None,
-        }
-    }
+    pub fn custom(s: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Throw a custom error at a given location
     pub fn custom_at(s: impl Into<String>, span: Span) -> Self {
@@ -72,12 +72,12 @@ impl Error {
     }
 
     /// Throw a custom error at a given token
-    pub fn custom_at_token(s: impl Into<String>, token: TokenTree) -> Self {
-        Self::Custom {
-            error: s.into(),
-            span: Some(token.span()),
-        }
-    }
+    pub fn custom_at_token(s: impl Into<String>, token: TokenTree) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Throw a custom error at a given `Option<TokenTree>`
     pub fn custom_at_opt_token(s: impl Into<String>, token: Option<TokenTree>) -> Self {

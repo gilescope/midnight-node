@@ -22,38 +22,38 @@ pub trait PrintObject<'a> {
 }
 
 impl<'a, 'b: 'a, T: StringRepr + ?Sized + 'a> PrintObject<'a> for (&'b T,) {
-    fn print_object(self, mode: PrintMode) -> Option<Cow<'a, str>> {
-        match mode {
-            PrintMode::Default => Some(Cow::Borrowed(self.0.as_ref())),
-            PrintMode::Expanded => None,
-        }
-    }
+    fn print_object(self, mode: PrintMode) -> Option<Cow<'a, str>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, 'b: 'a, T: Debug + 'a> PrintObject<'a> for &'b (T,) {
-    fn print_object(self, mode: PrintMode) -> Option<Cow<'a, str>> {
-        Some(
-            match mode {
-                PrintMode::Default => format!("{:?}", self.0),
-                PrintMode::Expanded => format!("{:#?}", self.0),
-            }
-            .into(),
-        )
-    }
+    fn print_object(self, mode: PrintMode) -> Option<Cow<'a, str>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, 'b: 'a, T: 'a> PrintObject<'a> for &'b mut (T,) {
-    fn print_object(self, _mode: PrintMode) -> Option<Cow<'a, str>> {
-        fn type_name_of_val<T>(_: T) -> &'static str {
-            std::any::type_name::<T>()
-        }
-        let s = type_name_of_val(&self.0).trim_start_matches('&');
-        if s.is_empty() {
-            None
-        } else {
-            Some(Cow::Borrowed(s))
-        }
-    }
+    fn print_object(self, _mode: PrintMode) -> Option<Cow<'a, str>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

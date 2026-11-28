@@ -103,11 +103,11 @@ impl<'q, DB: Database> Query<'q, DB, <DB as Database>::Arguments<'q>> {
     pub fn try_bind<T: 'q + Encode<'q, DB> + Type<DB>>(
         &mut self,
         value: T,
-    ) -> Result<(), BoxDynError> {
-        let arguments = self.get_arguments()?;
+    ) -> Result<(), BoxDynError> { unreachable!() 
 
-        arguments.add(value)
-    }
+
+
+}
 
     fn get_arguments(&mut self) -> Result<&mut DB::Arguments<'q>, BoxDynError> {
         let Some(Ok(arguments)) = self.arguments.as_mut().map(Result::as_mut) else {
@@ -134,10 +134,10 @@ where
     /// If `false`, the prepared statement will be closed after execution.
     ///
     /// Default: `true`.
-    pub fn persistent(mut self, value: bool) -> Self {
-        self.persistent = value;
-        self
-    }
+    pub fn persistent(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'q, DB, A: Send> Query<'q, DB, A>
@@ -201,9 +201,9 @@ where
         'q: 'e,
         A: 'e,
         E: Executor<'c, Database = DB>,
-    {
-        executor.execute_many(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the query and return the generated results as a stream.
     #[inline]
@@ -212,9 +212,9 @@ where
         'q: 'e,
         A: 'e,
         E: Executor<'c, Database = DB>,
-    {
-        executor.fetch(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute multiple queries and return the generated results as a stream.
     ///
@@ -231,9 +231,9 @@ where
         'q: 'e,
         A: 'e,
         E: Executor<'c, Database = DB>,
-    {
-        executor.fetch_many(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the query and return all the resulting rows collected into a [`Vec`].
     ///
@@ -270,9 +270,9 @@ where
         'q: 'e,
         A: 'e,
         E: Executor<'c, Database = DB>,
-    {
-        executor.fetch_one(self).await
-    }
+    { unreachable!() 
+
+}
 
     /// Execute the query, returning the first row or `None` otherwise.
     ///
@@ -303,24 +303,24 @@ where
     A: IntoArguments<'q, DB>,
 {
     #[inline]
-    fn sql(&self) -> &'q str {
-        self.inner.sql()
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
+
+}
 
     #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> {
-        self.inner.statement()
-    }
+    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
+
+}
 
     #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        self.inner.take_arguments()
-    }
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
 
     #[inline]
-    fn persistent(&self) -> bool {
-        self.inner.arguments.is_some()
-    }
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'q, DB, F, O, A> Map<'q, DB, F, A>
@@ -457,14 +457,14 @@ where
         DB: 'e,
         F: 'e,
         O: 'e,
-    {
-        self.fetch_optional(executor)
-            .and_then(|row| match row {
-                Some(row) => future::ok(row),
-                None => future::err(Error::RowNotFound),
-            })
-            .await
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Execute the query, returning the first row or `None` otherwise.
     ///
@@ -502,13 +502,13 @@ pub fn query_statement<'q, DB>(
 ) -> Query<'q, DB, <DB as Database>::Arguments<'_>>
 where
     DB: Database,
-{
-    Query {
-        database: PhantomData,
-        arguments: Some(Ok(Default::default())),
-        statement: Either::Right(statement),
-        persistent: true,
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Execute a single SQL query as a prepared statement (explicitly created), with the given arguments.
@@ -519,13 +519,13 @@ pub fn query_statement_with<'q, DB, A>(
 where
     DB: Database,
     A: IntoArguments<'q, DB>,
-{
-    Query {
-        database: PhantomData,
-        arguments: Some(Ok(arguments)),
-        statement: Either::Right(statement),
-        persistent: true,
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Execute a single SQL query as a prepared statement (transparently cached).
@@ -671,8 +671,8 @@ pub fn query_with<'q, DB, A>(sql: &'q str, arguments: A) -> Query<'q, DB, A>
 where
     DB: Database,
     A: IntoArguments<'q, DB>,
-{
-    query_with_result(sql, Ok(arguments))
+{ unreachable!() 
+
 }
 
 /// Same as [`query_with`] but is initialized with a Result of arguments instead

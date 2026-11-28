@@ -127,9 +127,9 @@ impl Runner {
 }
 
 impl Default for Runner {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]

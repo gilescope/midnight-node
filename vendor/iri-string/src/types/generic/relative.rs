@@ -138,9 +138,9 @@ impl<S: Spec> RiRelativeStr<S> {
     ///
     /// [RFC 3986 section 5.4]: https://www.rfc-editor.org/rfc/rfc3986.html#section-5.4
     /// [RFC 3986 section 5.4.2]: https://www.rfc-editor.org/rfc/rfc3986.html#section-5.4.2
-    pub fn resolve_against<'a>(&'a self, base: &'a RiAbsoluteStr<S>) -> Normalized<'a, RiStr<S>> {
-        FixedBaseResolver::new(base).resolve(self.as_ref())
-    }
+    pub fn resolve_against<'a>(&'a self, base: &'a RiAbsoluteStr<S>) -> Normalized<'a, RiStr<S>> { unreachable!() 
+
+}
 
     /// Returns the proxy to the IRI with password masking feature.
     ///
@@ -165,9 +165,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn mask_password(&self) -> PasswordMasked<'_, Self> {
-        PasswordMasked::new(self)
-    }
+    pub fn mask_password(&self) -> PasswordMasked<'_, Self> { unreachable!() 
+
+}
 }
 
 /// Components getters.
@@ -197,9 +197,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn authority_str(&self) -> Option<&str> {
-        trusted_parser::extract_authority_relative(self.as_str())
-    }
+    pub fn authority_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the path.
     ///
@@ -224,9 +224,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn path_str(&self) -> &str {
-        trusted_parser::extract_path_relative(self.as_str())
-    }
+    pub fn path_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the query.
     ///
@@ -255,19 +255,19 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn query(&self) -> Option<&RiQueryStr<S>> {
-        trusted_parser::extract_query(self.as_str()).map(|query| {
-            // SAFETY: `extract_query` returns the query part of an IRI, and the
-            // returned string should have only valid characters since is the
-            // substring of the source IRI.
-            unsafe {
-                RiQueryStr::new_unchecked_justified(
-                    query,
-                    "query in a valid relative IRI reference must also be valid",
-                )
-            }
-        })
-    }
+    pub fn query(&self) -> Option<&RiQueryStr<S>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the query in a raw string slice.
     ///
@@ -294,9 +294,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn query_str(&self) -> Option<&str> {
-        trusted_parser::extract_query(self.as_str())
-    }
+    pub fn query_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the fragment part if exists.
     ///
@@ -341,19 +341,19 @@ impl<S: Spec> RiRelativeStr<S> {
     /// # Ok::<_, Error>(())
     /// ```
     #[must_use]
-    pub fn fragment(&self) -> Option<&RiFragmentStr<S>> {
-        trusted_parser::extract_fragment(self.as_str()).map(|fragment| {
-            // SAFETY: `extract_fragment` returns the fragment part of an IRI,
-            // and the returned string should have only valid characters since
-            // is the substring of the source IRI.
-            unsafe {
-                RiFragmentStr::new_unchecked_justified(
-                    fragment,
-                    "fragment in a valid relative IRI reference must also be valid",
-                )
-            }
-        })
-    }
+    pub fn fragment(&self) -> Option<&RiFragmentStr<S>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the fragment part as a raw string slice if exists.
     ///
@@ -395,9 +395,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// # Ok::<_, Error>(())
     /// ```
     #[must_use]
-    pub fn fragment_str(&self) -> Option<&str> {
-        trusted_parser::extract_fragment(self.as_str())
-    }
+    pub fn fragment_str(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns the authority components.
     ///
@@ -426,9 +426,9 @@ impl<S: Spec> RiRelativeStr<S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn authority_components(&self) -> Option<AuthorityComponents<'_>> {
-        AuthorityComponents::from_iri(self.as_ref())
-    }
+    pub fn authority_components(&self) -> Option<AuthorityComponents<'_>> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -474,10 +474,10 @@ impl<S: Spec> RiRelativeString<S> {
     /// # }
     /// # Ok::<_, Error>(())
     /// ```
-    pub fn set_fragment(&mut self, fragment: Option<&RiFragmentStr<S>>) {
-        raw::set_fragment(&mut self.inner, fragment.map(AsRef::as_ref));
-        debug_assert_eq!(Self::validate(&self.inner), Ok(()));
-    }
+    pub fn set_fragment(&mut self, fragment: Option<&RiFragmentStr<S>>) { unreachable!() 
+
+
+}
 
     /// Removes the password completely (including separator colon) from `self` even if it is empty.
     ///
@@ -508,24 +508,24 @@ impl<S: Spec> RiRelativeString<S> {
     /// # }
     /// # Ok::<_, Error>(())
     /// ```
-    pub fn remove_password_inline(&mut self) {
-        let pw_range = match password_range_to_hide(self.as_slice().as_ref()) {
-            Some(v) => v,
-            None => return,
-        };
-        let separator_colon = pw_range.start - 1;
-        // SAFETY: removing password component and the leading colon preserves
-        // the IRI still syntactically valid.
-        unsafe {
-            let buf = self.as_inner_mut();
-            buf.drain(separator_colon..pw_range.end);
-            debug_assert_eq!(
-                Self::validate(buf),
-                Ok(()),
-                "the IRI must be valid after the password component is removed"
-            );
-        }
-    }
+    pub fn remove_password_inline(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Replaces the non-empty password in `self` to the empty password.
     ///
@@ -558,29 +558,29 @@ impl<S: Spec> RiRelativeString<S> {
     /// # }
     /// # Ok::<_, Error>(())
     /// ```
-    pub fn remove_nonempty_password_inline(&mut self) {
-        let pw_range = match password_range_to_hide(self.as_slice().as_ref()) {
-            Some(v) if !v.is_empty() => v,
-            _ => return,
-        };
-        debug_assert_eq!(
-            self.as_str().as_bytes().get(pw_range.start - 1).copied(),
-            Some(b':'),
-            "the password component must be prefixed with a separator colon"
-        );
-        // SAFETY: the IRI must be valid after the password component is
-        // replaced with the empty password.
-        unsafe {
-            let buf = self.as_inner_mut();
-            buf.drain(pw_range);
-            debug_assert_eq!(
-                Self::validate(buf),
-                Ok(()),
-                "the IRI must be valid after the password component \
-                 is replaced with the empty password"
-            );
-        }
-    }
+    pub fn remove_nonempty_password_inline(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Replaces the host in-place and returns the new host, if authority is not empty.
     ///
@@ -593,23 +593,23 @@ impl<S: Spec> RiRelativeString<S> {
         &mut self,
         new_host: &'_ str,
         replace_only_reg_name: bool,
-    ) -> Result<Option<&str>, TryReserveError> {
-        use crate::types::generic::replace_domain_impl;
+    ) -> Result<Option<&str>, TryReserveError> { unreachable!() 
 
-        let result: Result<Option<core::ops::Range<usize>>, TryReserveError>;
-        {
-            // SAFETY: Replacing the (already existing) host part with another
-            // valid host does not change the class of an IRI.
-            let strbuf = unsafe { self.as_inner_mut() };
-            result = replace_domain_impl::<S>(strbuf, new_host, replace_only_reg_name);
-            debug_assert_eq!(
-                RiRelativeStr::<S>::validate(strbuf),
-                Ok(()),
-                "replacing a host with another valid host must keep an IRI valid: raw={strbuf:?}",
-            );
-        }
-        result.map(|opt| opt.map(|range| &self.as_str()[range]))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Replaces the host in-place and returns the new host, if authority is not empty.
     ///
@@ -635,19 +635,19 @@ impl<S: Spec> RiRelativeString<S> {
     /// assert_eq!(iri.authority_components().unwrap().host(), "www.example.com");
     /// assert_eq!(iri, "//user:pass@www.example.com:443/");
     /// ```
-    pub fn replace_host(&mut self, new_host: &'_ str) -> Option<&str> {
-        self.try_replace_host(new_host)
-            .expect("failed to allocate memory when replacing the host part of an IRI")
-    }
+    pub fn replace_host(&mut self, new_host: &'_ str) -> Option<&str> { unreachable!() 
+
+
+}
 
     /// Replaces the host in-place and returns the new host, if authority is not empty.
     ///
     /// This returns `TryReserveError` on memory allocation failure, instead of
     /// panicking. Otherwise, this method behaves same as
     /// [`replace_host`][`Self::replace_host`] method.
-    pub fn try_replace_host(&mut self, new_host: &'_ str) -> Result<Option<&str>, TryReserveError> {
-        self.try_replace_host_impl(new_host, false)
-    }
+    pub fn try_replace_host(&mut self, new_host: &'_ str) -> Result<Option<&str>, TryReserveError> { unreachable!() 
+
+}
 
     /// Replaces the domain name (`reg-name`) in-place and returns the new host,
     /// if authority is not empty.
@@ -718,10 +718,10 @@ impl<S: Spec> RiRelativeString<S> {
     /// assert_eq!(iri.authority_components().unwrap().host(), "xn--mxa.example.com");
     /// assert_eq!(iri, "//xn--mxa.example.com/");
     /// ```
-    pub fn replace_host_reg_name(&mut self, new_host: &'_ str) -> Option<&str> {
-        self.try_replace_host_reg_name(new_host)
-            .expect("failed to allocate memory when replacing the host part of an IRI")
-    }
+    pub fn replace_host_reg_name(&mut self, new_host: &'_ str) -> Option<&str> { unreachable!() 
+
+
+}
 
     /// Replaces the domain name (`reg-name`) in-place and returns the new host,
     /// if authority is not empty.
@@ -732,9 +732,9 @@ impl<S: Spec> RiRelativeString<S> {
     pub fn try_replace_host_reg_name(
         &mut self,
         new_host: &'_ str,
-    ) -> Result<Option<&str>, TryReserveError> {
-        self.try_replace_host_impl(new_host, true)
-    }
+    ) -> Result<Option<&str>, TryReserveError> { unreachable!() 
+
+}
 }
 
 impl_trivial_conv_between_iri! {

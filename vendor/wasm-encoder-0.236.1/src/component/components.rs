@@ -18,13 +18,13 @@ use alloc::vec::Vec;
 pub struct NestedComponentSection<'a>(pub &'a Component);
 
 impl Encode for NestedComponentSection<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.0.bytes.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for NestedComponentSection<'_> {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Component.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

@@ -45,16 +45,16 @@ option! {
 
 impl allocatedp {
     /// Reads value using string API.
-    pub fn read() -> Result<ThreadLocal<u64>> {
-        unsafe { read(Self::name().as_bytes()).map(ThreadLocal) }
-    }
+    pub fn read() -> Result<ThreadLocal<u64>> { unreachable!() 
+
+}
 }
 
 impl allocatedp_mib {
     /// Reads value using MIB API.
-    pub fn read(&self) -> Result<ThreadLocal<u64>> {
-        unsafe { read_mib(self.0.as_ref()).map(ThreadLocal) }
-    }
+    pub fn read(&self) -> Result<ThreadLocal<u64>> { unreachable!() 
+
+}
 }
 
 option! {
@@ -95,16 +95,16 @@ option! {
 
 impl deallocatedp {
     /// Reads value using string API.
-    pub fn read() -> Result<ThreadLocal<u64>> {
-        unsafe { read(Self::name().as_bytes()).map(ThreadLocal) }
-    }
+    pub fn read() -> Result<ThreadLocal<u64>> { unreachable!() 
+
+}
 }
 
 impl deallocatedp_mib {
     /// Reads value using MIB API.
-    pub fn read(&self) -> Result<ThreadLocal<u64>> {
-        unsafe { read_mib(self.0.as_ref()).map(ThreadLocal) }
-    }
+    pub fn read(&self) -> Result<ThreadLocal<u64>> { unreachable!() 
+
+}
 }
 
 /// A thread-local pointer.
@@ -121,7 +121,7 @@ where
 {
     /// Returns the current value at the pointer.
     #[inline]
-    pub fn get(self) -> T {
-        unsafe { *self.0 }
-    }
+    pub fn get(self) -> T { unreachable!() 
+
+}
 }

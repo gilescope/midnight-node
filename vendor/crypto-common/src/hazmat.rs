@@ -18,9 +18,9 @@ pub type SubSerializedStateSize<T, S> = Diff<T, <S as SerializableState>::Serial
 pub struct DeserializeStateError;
 
 impl fmt::Display for DeserializeStateError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Deserialization error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for DeserializeStateError {}

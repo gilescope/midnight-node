@@ -33,9 +33,9 @@ impl<W: Writer, C: Config> EncoderImpl<W, C> {
 
     /// Return the underlying writer
     #[inline]
-    pub fn into_writer(self) -> W {
-        self.writer
-    }
+    pub fn into_writer(self) -> W { unreachable!() 
+
+}
 }
 
 impl<W: Writer, C: Config> Encoder for EncoderImpl<W, C> {
@@ -44,14 +44,14 @@ impl<W: Writer, C: Config> Encoder for EncoderImpl<W, C> {
     type C = C;
 
     #[inline]
-    fn writer(&mut self) -> &mut Self::W {
-        &mut self.writer
-    }
+    fn writer(&mut self) -> &mut Self::W { unreachable!() 
+
+}
 
     #[inline]
-    fn config(&self) -> &Self::C {
-        &self.config
-    }
+    fn config(&self) -> &Self::C { unreachable!() 
+
+}
 }
 
 impl<W: Writer, C: Config> Sealed for EncoderImpl<W, C> {}

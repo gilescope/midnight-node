@@ -42,15 +42,15 @@ use crate::select::{Operation, SelectHandle, Token};
 /// // Print the result of the computation.
 /// println!("{}", r.recv().unwrap());
 /// ```
-pub fn unbounded<T>() -> (Sender<T>, Receiver<T>) {
-    let (s, r) = counter::new(flavors::list::Channel::new());
-    let s = Sender {
-        flavor: SenderFlavor::List(s),
-    };
-    let r = Receiver {
-        flavor: ReceiverFlavor::List(r),
-    };
-    (s, r)
+pub fn unbounded<T>() -> (Sender<T>, Receiver<T>) { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Creates a channel of bounded capacity.
@@ -170,13 +170,13 @@ pub fn bounded<T>(cap: usize) -> (Sender<T>, Receiver<T>) {
 /// assert!(eq(r.recv().unwrap(), start + ms(100)));
 /// assert!(eq(Instant::now(), start + ms(500)));
 /// ```
-pub fn after(duration: Duration) -> Receiver<Instant> {
-    match Instant::now().checked_add(duration) {
-        Some(deadline) => Receiver {
-            flavor: ReceiverFlavor::At(Arc::new(flavors::at::Channel::new_deadline(deadline))),
-        },
-        None => never(),
-    }
+pub fn after(duration: Duration) -> Receiver<Instant> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Creates a receiver that delivers a message at a certain instant in time.
@@ -221,10 +221,10 @@ pub fn after(duration: Duration) -> Receiver<Instant> {
 /// assert_eq!(r.recv().unwrap(), end);
 /// assert!(Instant::now() > start + ms(100));
 /// ```
-pub fn at(when: Instant) -> Receiver<Instant> {
-    Receiver {
-        flavor: ReceiverFlavor::At(Arc::new(flavors::at::Channel::new_deadline(when))),
-    }
+pub fn at(when: Instant) -> Receiver<Instant> { unreachable!() 
+
+
+
 }
 
 /// Creates a receiver that never delivers messages.
@@ -262,10 +262,10 @@ pub fn at(when: Instant) -> Receiver<Instant> {
 ///     recv(timeout) -> _ => println!("timed out"),
 /// }
 /// ```
-pub fn never<T>() -> Receiver<T> {
-    Receiver {
-        flavor: ReceiverFlavor::Never(flavors::never::Channel::new()),
-    }
+pub fn never<T>() -> Receiver<T> { unreachable!() 
+
+
+
 }
 
 /// Creates a receiver that delivers messages periodically.
@@ -321,16 +321,16 @@ pub fn never<T>() -> Receiver<T> {
 /// assert!(eq(r.recv().unwrap(), start + ms(700)));
 /// assert!(eq(Instant::now(), start + ms(700)));
 /// ```
-pub fn tick(duration: Duration) -> Receiver<Instant> {
-    match Instant::now().checked_add(duration) {
-        Some(delivery_time) => Receiver {
-            flavor: ReceiverFlavor::Tick(Arc::new(flavors::tick::Channel::new(
-                delivery_time,
-                duration,
-            ))),
-        },
-        None => never(),
-    }
+pub fn tick(duration: Duration) -> Receiver<Instant> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// The sending side of a channel.
@@ -432,17 +432,17 @@ impl<T> Sender<T> {
     /// assert_eq!(s.send(2), Ok(()));
     /// assert_eq!(s.send(3), Err(SendError(3)));
     /// ```
-    pub fn send(&self, msg: T) -> Result<(), SendError<T>> {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.send(msg, None),
-            SenderFlavor::List(chan) => chan.send(msg, None),
-            SenderFlavor::Zero(chan) => chan.send(msg, None),
-        }
-        .map_err(|err| match err {
-            SendTimeoutError::Disconnected(msg) => SendError(msg),
-            SendTimeoutError::Timeout(_) => unreachable!(),
-        })
-    }
+    pub fn send(&self, msg: T) -> Result<(), SendError<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Waits for a message to be sent into the channel, but only for a limited time.
     ///
@@ -481,12 +481,12 @@ impl<T> Sender<T> {
     ///     Err(SendTimeoutError::Disconnected(3)),
     /// );
     /// ```
-    pub fn send_timeout(&self, msg: T, timeout: Duration) -> Result<(), SendTimeoutError<T>> {
-        match Instant::now().checked_add(timeout) {
-            Some(deadline) => self.send_deadline(msg, deadline),
-            None => self.send(msg).map_err(SendTimeoutError::from),
-        }
-    }
+    pub fn send_timeout(&self, msg: T, timeout: Duration) -> Result<(), SendTimeoutError<T>> { unreachable!() 
+
+
+
+
+}
 
     /// Waits for a message to be sent into the channel, but only until a given deadline.
     ///
@@ -527,13 +527,13 @@ impl<T> Sender<T> {
     ///     Err(SendTimeoutError::Disconnected(3)),
     /// );
     /// ```
-    pub fn send_deadline(&self, msg: T, deadline: Instant) -> Result<(), SendTimeoutError<T>> {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.send(msg, Some(deadline)),
-            SenderFlavor::List(chan) => chan.send(msg, Some(deadline)),
-            SenderFlavor::Zero(chan) => chan.send(msg, Some(deadline)),
-        }
-    }
+    pub fn send_deadline(&self, msg: T, deadline: Instant) -> Result<(), SendTimeoutError<T>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -550,13 +550,13 @@ impl<T> Sender<T> {
     /// s.send(0).unwrap();
     /// assert!(!s.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.is_empty(),
-            SenderFlavor::List(chan) => chan.is_empty(),
-            SenderFlavor::Zero(chan) => chan.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -573,13 +573,13 @@ impl<T> Sender<T> {
     /// s.send(0).unwrap();
     /// assert!(s.is_full());
     /// ```
-    pub fn is_full(&self) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.is_full(),
-            SenderFlavor::List(chan) => chan.is_full(),
-            SenderFlavor::Zero(chan) => chan.is_full(),
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -619,13 +619,13 @@ impl<T> Sender<T> {
     /// let (s, _) = bounded::<i32>(0);
     /// assert_eq!(s.capacity(), Some(0));
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.capacity(),
-            SenderFlavor::List(chan) => chan.capacity(),
-            SenderFlavor::Zero(chan) => chan.capacity(),
-        }
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if senders belong to the same channel.
     ///
@@ -642,14 +642,14 @@ impl<T> Sender<T> {
     /// let (s3, _) = unbounded();
     /// assert!(!s.same_channel(&s3));
     /// ```
-    pub fn same_channel(&self, other: &Sender<T>) -> bool {
-        match (&self.flavor, &other.flavor) {
-            (SenderFlavor::Array(ref a), SenderFlavor::Array(ref b)) => a == b,
-            (SenderFlavor::List(ref a), SenderFlavor::List(ref b)) => a == b,
-            (SenderFlavor::Zero(ref a), SenderFlavor::Zero(ref b)) => a == b,
-            _ => false,
-        }
-    }
+    pub fn same_channel(&self, other: &Sender<T>) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Sender<T> {
@@ -665,21 +665,21 @@ impl<T> Drop for Sender<T> {
 }
 
 impl<T> Clone for Sender<T> {
-    fn clone(&self) -> Self {
-        let flavor = match &self.flavor {
-            SenderFlavor::Array(chan) => SenderFlavor::Array(chan.acquire()),
-            SenderFlavor::List(chan) => SenderFlavor::List(chan.acquire()),
-            SenderFlavor::Zero(chan) => SenderFlavor::Zero(chan.acquire()),
-        };
+    fn clone(&self) -> Self { unreachable!() 
 
-        Sender { flavor }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Sender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Sender { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The receiving side of a channel.
@@ -809,33 +809,33 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.recv(), Ok(5));
     /// assert_eq!(r.recv(), Err(RecvError));
     /// ```
-    pub fn recv(&self) -> Result<T, RecvError> {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.recv(None),
-            ReceiverFlavor::List(chan) => chan.recv(None),
-            ReceiverFlavor::Zero(chan) => chan.recv(None),
-            ReceiverFlavor::At(chan) => {
-                let msg = chan.recv(None);
-                unsafe {
-                    mem::transmute_copy::<
-                        Result<Instant, RecvTimeoutError>,
-                        Result<T, RecvTimeoutError>,
-                    >(&msg)
-                }
-            }
-            ReceiverFlavor::Tick(chan) => {
-                let msg = chan.recv(None);
-                unsafe {
-                    mem::transmute_copy::<
-                        Result<Instant, RecvTimeoutError>,
-                        Result<T, RecvTimeoutError>,
-                    >(&msg)
-                }
-            }
-            ReceiverFlavor::Never(chan) => chan.recv(None),
-        }
-        .map_err(|_| RecvError)
-    }
+    pub fn recv(&self) -> Result<T, RecvError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Waits for a message to be received from the channel, but only for a limited time.
     ///
@@ -874,12 +874,12 @@ impl<T> Receiver<T> {
     ///     Err(RecvTimeoutError::Disconnected),
     /// );
     /// ```
-    pub fn recv_timeout(&self, timeout: Duration) -> Result<T, RecvTimeoutError> {
-        match Instant::now().checked_add(timeout) {
-            Some(deadline) => self.recv_deadline(deadline),
-            None => self.recv().map_err(RecvTimeoutError::from),
-        }
-    }
+    pub fn recv_timeout(&self, timeout: Duration) -> Result<T, RecvTimeoutError> { unreachable!() 
+
+
+
+
+}
 
     /// Waits for a message to be received from the channel, but only before a given deadline.
     ///
@@ -920,32 +920,32 @@ impl<T> Receiver<T> {
     ///     Err(RecvTimeoutError::Disconnected),
     /// );
     /// ```
-    pub fn recv_deadline(&self, deadline: Instant) -> Result<T, RecvTimeoutError> {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.recv(Some(deadline)),
-            ReceiverFlavor::List(chan) => chan.recv(Some(deadline)),
-            ReceiverFlavor::Zero(chan) => chan.recv(Some(deadline)),
-            ReceiverFlavor::At(chan) => {
-                let msg = chan.recv(Some(deadline));
-                unsafe {
-                    mem::transmute_copy::<
-                        Result<Instant, RecvTimeoutError>,
-                        Result<T, RecvTimeoutError>,
-                    >(&msg)
-                }
-            }
-            ReceiverFlavor::Tick(chan) => {
-                let msg = chan.recv(Some(deadline));
-                unsafe {
-                    mem::transmute_copy::<
-                        Result<Instant, RecvTimeoutError>,
-                        Result<T, RecvTimeoutError>,
-                    >(&msg)
-                }
-            }
-            ReceiverFlavor::Never(chan) => chan.recv(Some(deadline)),
-        }
-    }
+    pub fn recv_deadline(&self, deadline: Instant) -> Result<T, RecvTimeoutError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -962,16 +962,16 @@ impl<T> Receiver<T> {
     /// s.send(0).unwrap();
     /// assert!(!r.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.is_empty(),
-            ReceiverFlavor::List(chan) => chan.is_empty(),
-            ReceiverFlavor::Zero(chan) => chan.is_empty(),
-            ReceiverFlavor::At(chan) => chan.is_empty(),
-            ReceiverFlavor::Tick(chan) => chan.is_empty(),
-            ReceiverFlavor::Never(chan) => chan.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -988,16 +988,16 @@ impl<T> Receiver<T> {
     /// s.send(0).unwrap();
     /// assert!(r.is_full());
     /// ```
-    pub fn is_full(&self) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.is_full(),
-            ReceiverFlavor::List(chan) => chan.is_full(),
-            ReceiverFlavor::Zero(chan) => chan.is_full(),
-            ReceiverFlavor::At(chan) => chan.is_full(),
-            ReceiverFlavor::Tick(chan) => chan.is_full(),
-            ReceiverFlavor::Never(chan) => chan.is_full(),
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -1040,16 +1040,16 @@ impl<T> Receiver<T> {
     /// let (_, r) = bounded::<i32>(0);
     /// assert_eq!(r.capacity(), Some(0));
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.capacity(),
-            ReceiverFlavor::List(chan) => chan.capacity(),
-            ReceiverFlavor::Zero(chan) => chan.capacity(),
-            ReceiverFlavor::At(chan) => chan.capacity(),
-            ReceiverFlavor::Tick(chan) => chan.capacity(),
-            ReceiverFlavor::Never(chan) => chan.capacity(),
-        }
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// A blocking iterator over messages in the channel.
     ///
@@ -1079,9 +1079,9 @@ impl<T> Receiver<T> {
     ///
     /// assert_eq!(v, [1, 2, 3]);
     /// ```
-    pub fn iter(&self) -> Iter<'_, T> {
-        Iter { receiver: self }
-    }
+    pub fn iter(&self) -> Iter<'_, T> { unreachable!() 
+
+}
 
     /// A non-blocking iterator over messages in the channel.
     ///
@@ -1115,9 +1115,9 @@ impl<T> Receiver<T> {
     ///
     /// assert_eq!(v, [1, 2]);
     /// ```
-    pub fn try_iter(&self) -> TryIter<'_, T> {
-        TryIter { receiver: self }
-    }
+    pub fn try_iter(&self) -> TryIter<'_, T> { unreachable!() 
+
+}
 
     /// Returns `true` if receivers belong to the same channel.
     ///
@@ -1134,17 +1134,17 @@ impl<T> Receiver<T> {
     /// let (_, r3) = unbounded();
     /// assert!(!r.same_channel(&r3));
     /// ```
-    pub fn same_channel(&self, other: &Receiver<T>) -> bool {
-        match (&self.flavor, &other.flavor) {
-            (ReceiverFlavor::Array(a), ReceiverFlavor::Array(b)) => a == b,
-            (ReceiverFlavor::List(a), ReceiverFlavor::List(b)) => a == b,
-            (ReceiverFlavor::Zero(a), ReceiverFlavor::Zero(b)) => a == b,
-            (ReceiverFlavor::At(a), ReceiverFlavor::At(b)) => Arc::ptr_eq(a, b),
-            (ReceiverFlavor::Tick(a), ReceiverFlavor::Tick(b)) => Arc::ptr_eq(a, b),
-            (ReceiverFlavor::Never(_), ReceiverFlavor::Never(_)) => true,
-            _ => false,
-        }
-    }
+    pub fn same_channel(&self, other: &Receiver<T>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Receiver<T> {
@@ -1163,42 +1163,42 @@ impl<T> Drop for Receiver<T> {
 }
 
 impl<T> Clone for Receiver<T> {
-    fn clone(&self) -> Self {
-        let flavor = match &self.flavor {
-            ReceiverFlavor::Array(chan) => ReceiverFlavor::Array(chan.acquire()),
-            ReceiverFlavor::List(chan) => ReceiverFlavor::List(chan.acquire()),
-            ReceiverFlavor::Zero(chan) => ReceiverFlavor::Zero(chan.acquire()),
-            ReceiverFlavor::At(chan) => ReceiverFlavor::At(chan.clone()),
-            ReceiverFlavor::Tick(chan) => ReceiverFlavor::Tick(chan.clone()),
-            ReceiverFlavor::Never(_) => ReceiverFlavor::Never(flavors::never::Channel::new()),
-        };
+    fn clone(&self) -> Self { unreachable!() 
 
-        Receiver { flavor }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for Receiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Receiver { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T> IntoIterator for &'a Receiver<T> {
     type Item = T;
     type IntoIter = Iter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for Receiver<T> {
     type Item = T;
     type IntoIter = IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter { receiver: self }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// A blocking iterator over messages in a channel.
@@ -1238,15 +1238,15 @@ impl<T> FusedIterator for Iter<'_, T> {}
 impl<T> Iterator for Iter<'_, T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.receiver.recv().ok()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for Iter<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Iter { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A non-blocking iterator over messages in a channel.
@@ -1288,15 +1288,15 @@ pub struct TryIter<'a, T> {
 impl<T> Iterator for TryIter<'_, T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.receiver.try_recv().ok()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for TryIter<'_, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("TryIter { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A blocking iterator over messages in a channel.
@@ -1336,190 +1336,190 @@ impl<T> FusedIterator for IntoIter<T> {}
 impl<T> Iterator for IntoIter<T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.receiver.recv().ok()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for IntoIter<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("IntoIter { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> SelectHandle for Sender<T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().try_select(token),
-            SenderFlavor::List(chan) => chan.sender().try_select(token),
-            SenderFlavor::Zero(chan) => chan.sender().try_select(token),
-        }
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        None
-    }
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().register(oper, cx),
-            SenderFlavor::List(chan) => chan.sender().register(oper, cx),
-            SenderFlavor::Zero(chan) => chan.sender().register(oper, cx),
-        }
-    }
 
-    fn unregister(&self, oper: Operation) {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().unregister(oper),
-            SenderFlavor::List(chan) => chan.sender().unregister(oper),
-            SenderFlavor::Zero(chan) => chan.sender().unregister(oper),
-        }
-    }
 
-    fn accept(&self, token: &mut Token, cx: &Context) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().accept(token, cx),
-            SenderFlavor::List(chan) => chan.sender().accept(token, cx),
-            SenderFlavor::Zero(chan) => chan.sender().accept(token, cx),
-        }
-    }
 
-    fn is_ready(&self) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().is_ready(),
-            SenderFlavor::List(chan) => chan.sender().is_ready(),
-            SenderFlavor::Zero(chan) => chan.sender().is_ready(),
-        }
-    }
+}
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().watch(oper, cx),
-            SenderFlavor::List(chan) => chan.sender().watch(oper, cx),
-            SenderFlavor::Zero(chan) => chan.sender().watch(oper, cx),
-        }
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
 
-    fn unwatch(&self, oper: Operation) {
-        match &self.flavor {
-            SenderFlavor::Array(chan) => chan.sender().unwatch(oper),
-            SenderFlavor::List(chan) => chan.sender().unwatch(oper),
-            SenderFlavor::Zero(chan) => chan.sender().unwatch(oper),
-        }
-    }
+}
+
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn unregister(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+}
+
+    fn accept(&self, token: &mut Token, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> SelectHandle for Receiver<T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().try_select(token),
-            ReceiverFlavor::List(chan) => chan.receiver().try_select(token),
-            ReceiverFlavor::Zero(chan) => chan.receiver().try_select(token),
-            ReceiverFlavor::At(chan) => chan.try_select(token),
-            ReceiverFlavor::Tick(chan) => chan.try_select(token),
-            ReceiverFlavor::Never(chan) => chan.try_select(token),
-        }
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        match &self.flavor {
-            ReceiverFlavor::Array(_) => None,
-            ReceiverFlavor::List(_) => None,
-            ReceiverFlavor::Zero(_) => None,
-            ReceiverFlavor::At(chan) => chan.deadline(),
-            ReceiverFlavor::Tick(chan) => chan.deadline(),
-            ReceiverFlavor::Never(chan) => chan.deadline(),
-        }
-    }
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().register(oper, cx),
-            ReceiverFlavor::List(chan) => chan.receiver().register(oper, cx),
-            ReceiverFlavor::Zero(chan) => chan.receiver().register(oper, cx),
-            ReceiverFlavor::At(chan) => chan.register(oper, cx),
-            ReceiverFlavor::Tick(chan) => chan.register(oper, cx),
-            ReceiverFlavor::Never(chan) => chan.register(oper, cx),
-        }
-    }
 
-    fn unregister(&self, oper: Operation) {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().unregister(oper),
-            ReceiverFlavor::List(chan) => chan.receiver().unregister(oper),
-            ReceiverFlavor::Zero(chan) => chan.receiver().unregister(oper),
-            ReceiverFlavor::At(chan) => chan.unregister(oper),
-            ReceiverFlavor::Tick(chan) => chan.unregister(oper),
-            ReceiverFlavor::Never(chan) => chan.unregister(oper),
-        }
-    }
 
-    fn accept(&self, token: &mut Token, cx: &Context) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().accept(token, cx),
-            ReceiverFlavor::List(chan) => chan.receiver().accept(token, cx),
-            ReceiverFlavor::Zero(chan) => chan.receiver().accept(token, cx),
-            ReceiverFlavor::At(chan) => chan.accept(token, cx),
-            ReceiverFlavor::Tick(chan) => chan.accept(token, cx),
-            ReceiverFlavor::Never(chan) => chan.accept(token, cx),
-        }
-    }
 
-    fn is_ready(&self) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().is_ready(),
-            ReceiverFlavor::List(chan) => chan.receiver().is_ready(),
-            ReceiverFlavor::Zero(chan) => chan.receiver().is_ready(),
-            ReceiverFlavor::At(chan) => chan.is_ready(),
-            ReceiverFlavor::Tick(chan) => chan.is_ready(),
-            ReceiverFlavor::Never(chan) => chan.is_ready(),
-        }
-    }
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().watch(oper, cx),
-            ReceiverFlavor::List(chan) => chan.receiver().watch(oper, cx),
-            ReceiverFlavor::Zero(chan) => chan.receiver().watch(oper, cx),
-            ReceiverFlavor::At(chan) => chan.watch(oper, cx),
-            ReceiverFlavor::Tick(chan) => chan.watch(oper, cx),
-            ReceiverFlavor::Never(chan) => chan.watch(oper, cx),
-        }
-    }
 
-    fn unwatch(&self, oper: Operation) {
-        match &self.flavor {
-            ReceiverFlavor::Array(chan) => chan.receiver().unwatch(oper),
-            ReceiverFlavor::List(chan) => chan.receiver().unwatch(oper),
-            ReceiverFlavor::Zero(chan) => chan.receiver().unwatch(oper),
-            ReceiverFlavor::At(chan) => chan.unwatch(oper),
-            ReceiverFlavor::Tick(chan) => chan.unwatch(oper),
-            ReceiverFlavor::Never(chan) => chan.unwatch(oper),
-        }
-    }
+
+}
+
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn unregister(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn accept(&self, token: &mut Token, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Writes a message into the channel.
-pub(crate) unsafe fn write<T>(s: &Sender<T>, token: &mut Token, msg: T) -> Result<(), T> {
-    match &s.flavor {
-        SenderFlavor::Array(chan) => chan.write(token, msg),
-        SenderFlavor::List(chan) => chan.write(token, msg),
-        SenderFlavor::Zero(chan) => chan.write(token, msg),
-    }
+pub(crate) unsafe fn write<T>(s: &Sender<T>, token: &mut Token, msg: T) -> Result<(), T> { unreachable!() 
+
+
+
+
+
 }
 
 /// Reads a message from the channel.
-pub(crate) unsafe fn read<T>(r: &Receiver<T>, token: &mut Token) -> Result<T, ()> {
-    match &r.flavor {
-        ReceiverFlavor::Array(chan) => chan.read(token),
-        ReceiverFlavor::List(chan) => chan.read(token),
-        ReceiverFlavor::Zero(chan) => chan.read(token),
-        ReceiverFlavor::At(chan) => {
-            mem::transmute_copy::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
-        }
-        ReceiverFlavor::Tick(chan) => {
-            mem::transmute_copy::<Result<Instant, ()>, Result<T, ()>>(&chan.read(token))
-        }
-        ReceiverFlavor::Never(chan) => chan.read(token),
-    }
+pub(crate) unsafe fn read<T>(r: &Receiver<T>, token: &mut Token) -> Result<T, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }

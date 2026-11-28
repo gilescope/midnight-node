@@ -94,7 +94,7 @@ impl DirRoot {
 }
 
 impl Default for DirRoot {
-    fn default() -> Self {
-        Self::none()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

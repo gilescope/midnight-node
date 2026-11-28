@@ -23,9 +23,9 @@ pub struct PathList(Vec<Path>);
 
 impl PathList {
     /// Create a new list.
-    pub fn new<T: Into<Path>>(vals: Vec<T>) -> Self {
-        PathList(vals.into_iter().map(T::into).collect())
-    }
+    pub fn new<T: Into<Path>>(vals: Vec<T>) -> Self { unreachable!() 
+
+}
 
     /// Create a new `Vec` containing the string representation of each path.
     pub fn to_strings(&self) -> Vec<String> {
@@ -42,9 +42,9 @@ impl Deref for PathList {
 }
 
 impl From<Vec<Path>> for PathList {
-    fn from(v: Vec<Path>) -> Self {
-        PathList(v)
-    }
+    fn from(v: Vec<Path>) -> Self { unreachable!() 
+
+}
 }
 
 impl FromMeta for PathList {

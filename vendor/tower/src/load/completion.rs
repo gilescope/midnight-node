@@ -74,12 +74,12 @@ where
 {
     type Output = Result<C::Output, E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        let rsp = ready!(this.future.poll(cx))?;
-        let h = this.handle.take().expect("handle");
-        Poll::Ready(Ok(this.completion.track_completion(h, rsp)))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== CompleteOnResponse =====
@@ -87,8 +87,8 @@ where
 impl<H, V> TrackCompletion<H, V> for CompleteOnResponse {
     type Output = V;
 
-    fn track_completion(&self, handle: H, value: V) -> V {
-        drop(handle);
-        value
-    }
+    fn track_completion(&self, handle: H, value: V) -> V { unreachable!() 
+
+
+}
 }

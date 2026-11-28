@@ -26,10 +26,10 @@ impl Buffer {
     /// for efficiency.
     #[inline]
     #[cfg_attr(feature = "no-panic", no_panic)]
-    pub fn new() -> Self {
-        let bytes = [MaybeUninit::<u8>::uninit(); 24];
-        Buffer { bytes }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+}
 
     /// Print a floating point number into this buffer and return a reference to
     /// its string representation within the buffer.
@@ -44,13 +44,13 @@ impl Buffer {
     /// checks for special cases.
     #[cfg_attr(feature = "no-panic", inline)]
     #[cfg_attr(feature = "no-panic", no_panic)]
-    pub fn format<F: Float>(&mut self, f: F) -> &str {
-        if f.is_nonfinite() {
-            f.format_nonfinite()
-        } else {
-            self.format_finite(f)
-        }
-    }
+    pub fn format<F: Float>(&mut self, f: F) -> &str { unreachable!() 
+
+
+
+
+
+}
 
     /// Print a floating point number into this buffer and return a reference to
     /// its string representation within the buffer.
@@ -69,14 +69,14 @@ impl Buffer {
     /// [`is_infinite`]: f64::is_infinite
     #[inline]
     #[cfg_attr(feature = "no-panic", no_panic)]
-    pub fn format_finite<F: Float>(&mut self, f: F) -> &str {
-        unsafe {
-            let n = f.write_to_ryu_buffer(self.bytes.as_mut_ptr().cast::<u8>());
-            debug_assert!(n <= self.bytes.len());
-            let slice = slice::from_raw_parts(self.bytes.as_ptr().cast::<u8>(), n);
-            str::from_utf8_unchecked(slice)
-        }
-    }
+    pub fn format_finite<F: Float>(&mut self, f: F) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Copy for Buffer {}
@@ -84,17 +84,17 @@ impl Copy for Buffer {}
 #[allow(clippy::non_canonical_clone_impl)]
 impl Clone for Buffer {
     #[inline]
-    fn clone(&self) -> Self {
-        Buffer::new()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for Buffer {
     #[inline]
     #[cfg_attr(feature = "no-panic", no_panic)]
-    fn default() -> Self {
-        Buffer::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A floating point number, f32 or f64, that can be written into a
@@ -114,58 +114,58 @@ pub trait Sealed: Copy {
 
 impl Sealed for f32 {
     #[inline]
-    fn is_nonfinite(self) -> bool {
-        const EXP_MASK: u32 = 0x7f800000;
-        let bits = self.to_bits();
-        bits & EXP_MASK == EXP_MASK
-    }
+    fn is_nonfinite(self) -> bool { unreachable!() 
+
+
+
+}
 
     #[cold]
     #[cfg_attr(feature = "no-panic", inline)]
-    fn format_nonfinite(self) -> &'static str {
-        const MANTISSA_MASK: u32 = 0x007fffff;
-        const SIGN_MASK: u32 = 0x80000000;
-        let bits = self.to_bits();
-        if bits & MANTISSA_MASK != 0 {
-            NAN
-        } else if bits & SIGN_MASK != 0 {
-            NEG_INFINITY
-        } else {
-            INFINITY
-        }
-    }
+    fn format_nonfinite(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn write_to_ryu_buffer(self, result: *mut u8) -> usize {
-        raw::format32(self, result)
-    }
+    unsafe fn write_to_ryu_buffer(self, result: *mut u8) -> usize { unreachable!() 
+
+}
 }
 
 impl Sealed for f64 {
     #[inline]
-    fn is_nonfinite(self) -> bool {
-        const EXP_MASK: u64 = 0x7ff0000000000000;
-        let bits = self.to_bits();
-        bits & EXP_MASK == EXP_MASK
-    }
+    fn is_nonfinite(self) -> bool { unreachable!() 
+
+
+
+}
 
     #[cold]
     #[cfg_attr(feature = "no-panic", inline)]
-    fn format_nonfinite(self) -> &'static str {
-        const MANTISSA_MASK: u64 = 0x000fffffffffffff;
-        const SIGN_MASK: u64 = 0x8000000000000000;
-        let bits = self.to_bits();
-        if bits & MANTISSA_MASK != 0 {
-            NAN
-        } else if bits & SIGN_MASK != 0 {
-            NEG_INFINITY
-        } else {
-            INFINITY
-        }
-    }
+    fn format_nonfinite(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn write_to_ryu_buffer(self, result: *mut u8) -> usize {
-        raw::format64(self, result)
-    }
+    unsafe fn write_to_ryu_buffer(self, result: *mut u8) -> usize { unreachable!() 
+
+}
 }

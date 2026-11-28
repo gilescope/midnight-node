@@ -37,31 +37,31 @@ impl<
 		L: TryInto<Location> + TryFrom<Location> + Clone,
 	> MaybeEquivalence<L, AssetId> for AsPrefixedGeneralIndex<Prefix, AssetId, ConvertAssetId, L>
 {
-	fn convert(id: &L) -> Option<AssetId> {
-		let prefix = Prefix::get();
-		let latest_prefix: Location = prefix.try_into().ok()?;
-		let latest_id: Location = (*id).clone().try_into().ok()?;
-		if latest_prefix.parent_count() != latest_id.parent_count() ||
-			latest_prefix
-				.interior()
-				.iter()
-				.enumerate()
-				.any(|(index, junction)| latest_id.interior().at(index) != Some(junction))
-		{
-			return None;
-		}
-		match latest_id.interior().at(latest_prefix.interior().len()) {
-			Some(Junction::GeneralIndex(id)) => ConvertAssetId::convert(&id),
-			_ => None,
-		}
-	}
-	fn convert_back(what: &AssetId) -> Option<L> {
-		let location = Prefix::get();
-		let mut latest_location: Location = location.try_into().ok()?;
-		let id = ConvertAssetId::convert_back(what)?;
-		latest_location.push_interior(Junction::GeneralIndex(id)).ok()?;
-		latest_location.try_into().ok()
-	}
+	fn convert(id: &L) -> Option<AssetId> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+	fn convert_back(what: &AssetId) -> Option<L> { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub struct ConvertedConcreteId<AssetId, Balance, ConvertAssetId, ConvertOther>(
@@ -75,16 +75,16 @@ impl<
 	> MatchesFungibles<AssetId, Balance>
 	for ConvertedConcreteId<AssetId, Balance, ConvertAssetId, ConvertBalance>
 {
-	fn matches_fungibles(a: &Asset) -> result::Result<(AssetId, Balance), MatchError> {
-		let (amount, id) = match (&a.fun, &a.id) {
-			(Fungible(ref amount), AssetId(ref id)) => (amount, id),
-			_ => return Err(MatchError::AssetNotHandled),
-		};
-		let what = ConvertAssetId::convert(id).ok_or(MatchError::AssetIdConversionFailed)?;
-		let amount =
-			ConvertBalance::convert(amount).ok_or(MatchError::AmountToBalanceConversionFailed)?;
-		Ok((what, amount))
-	}
+	fn matches_fungibles(a: &Asset) -> result::Result<(AssetId, Balance), MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 impl<
 		ClassId: Clone,
@@ -94,16 +94,16 @@ impl<
 	> MatchesNonFungibles<ClassId, InstanceId>
 	for ConvertedConcreteId<ClassId, InstanceId, ConvertClassId, ConvertInstanceId>
 {
-	fn matches_nonfungibles(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> {
-		let (instance, class) = match (&a.fun, &a.id) {
-			(NonFungible(ref instance), AssetId(ref class)) => (instance, class),
-			_ => return Err(MatchError::AssetNotHandled),
-		};
-		let what = ConvertClassId::convert(class).ok_or(MatchError::AssetIdConversionFailed)?;
-		let instance =
-			ConvertInstanceId::convert(instance).ok_or(MatchError::InstanceConversionFailed)?;
-		Ok((what, instance))
-	}
+	fn matches_nonfungibles(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct MatchedConvertedConcreteId<AssetId, Balance, MatchAssetId, ConvertAssetId, ConvertOther>(
@@ -118,16 +118,16 @@ impl<
 	> MatchesFungibles<AssetId, Balance>
 	for MatchedConvertedConcreteId<AssetId, Balance, MatchAssetId, ConvertAssetId, ConvertBalance>
 {
-	fn matches_fungibles(a: &Asset) -> result::Result<(AssetId, Balance), MatchError> {
-		let (amount, id) = match (&a.fun, &a.id) {
-			(Fungible(ref amount), AssetId(ref id)) if MatchAssetId::contains(id) => (amount, id),
-			_ => return Err(MatchError::AssetNotHandled),
-		};
-		let what = ConvertAssetId::convert(id).ok_or(MatchError::AssetIdConversionFailed)?;
-		let amount =
-			ConvertBalance::convert(amount).ok_or(MatchError::AmountToBalanceConversionFailed)?;
-		Ok((what, amount))
-	}
+	fn matches_fungibles(a: &Asset) -> result::Result<(AssetId, Balance), MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 impl<
 		ClassId: Clone,
@@ -144,18 +144,18 @@ impl<
 		ConvertInstanceId,
 	>
 {
-	fn matches_nonfungibles(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> {
-		let (instance, class) = match (&a.fun, &a.id) {
-			(NonFungible(ref instance), AssetId(ref class)) if MatchClassId::contains(class) => {
-				(instance, class)
-			},
-			_ => return Err(MatchError::AssetNotHandled),
-		};
-		let what = ConvertClassId::convert(class).ok_or(MatchError::AssetIdConversionFailed)?;
-		let instance =
-			ConvertInstanceId::convert(instance).ok_or(MatchError::InstanceConversionFailed)?;
-		Ok((what, instance))
-	}
+	fn matches_nonfungibles(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An adapter that implements the unified unique instances matcher [`MatchesInstance`] trait
@@ -171,9 +171,9 @@ pub struct MatchInClassInstances<Matcher>(PhantomData<Matcher>);
 impl<ClassId, InstanceId, Matcher: MatchesNonFungibles<ClassId, InstanceId>>
 	MatchesInstance<(ClassId, InstanceId)> for MatchInClassInstances<Matcher>
 {
-	fn matches_instance(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> {
-		Matcher::matches_nonfungibles(a)
-	}
+	fn matches_instance(a: &Asset) -> result::Result<(ClassId, InstanceId), MatchError> { unreachable!() 
+
+}
 }
 
 /// An adapter that implements the unified unique instances matcher [`MatchesInstance`] trait
@@ -188,9 +188,9 @@ pub struct MatchClasslessInstances<Matcher>(PhantomData<Matcher>);
 impl<InstanceId, Matcher: MatchesNonFungible<InstanceId>> MatchesInstance<InstanceId>
 	for MatchClasslessInstances<Matcher>
 {
-	fn matches_instance(a: &Asset) -> result::Result<InstanceId, MatchError> {
-		Matcher::matches_nonfungible(a).ok_or(MatchError::AssetNotHandled)
-	}
+	fn matches_instance(a: &Asset) -> result::Result<InstanceId, MatchError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

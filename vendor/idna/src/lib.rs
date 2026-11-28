@@ -66,9 +66,9 @@ pub use crate::deprecated::{Config, Idna};
 pub struct Errors {}
 
 impl From<Errors> for Result<(), Errors> {
-    fn from(e: Errors) -> Self {
-        Err(e)
-    }
+    fn from(e: Errors) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -78,9 +78,9 @@ impl std::error::Error for Errors {}
 impl core::error::Error for Errors {}
 
 impl core::fmt::Display for Errors {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// The [domain to ASCII](https://url.spec.whatwg.org/#concept-domain-to-ascii) algorithm;
@@ -105,13 +105,13 @@ impl core::fmt::Display for Errors {
 pub fn domain_to_ascii_cow(
     domain: &[u8],
     ascii_deny_list: AsciiDenyList,
-) -> Result<Cow<'_, str>, Errors> {
-    Uts46::new().to_ascii(
-        domain,
-        ascii_deny_list,
-        uts46::Hyphens::Allow,
-        uts46::DnsLength::Ignore,
-    )
+) -> Result<Cow<'_, str>, Errors> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// The [domain to ASCII](https://url.spec.whatwg.org/#concept-domain-to-ascii) algorithm;
@@ -152,8 +152,8 @@ pub fn domain_to_ascii_from_cow(
 /// and using Punycode as necessary.
 ///
 /// This process may fail.
-pub fn domain_to_ascii(domain: &str) -> Result<String, Errors> {
-    domain_to_ascii_cow(domain.as_bytes(), AsciiDenyList::EMPTY).map(|cow| cow.into_owned())
+pub fn domain_to_ascii(domain: &str) -> Result<String, Errors> { unreachable!() 
+
 }
 
 /// The [domain to ASCII](https://url.spec.whatwg.org/#concept-domain-to-ascii) algorithm,
@@ -163,15 +163,15 @@ pub fn domain_to_ascii(domain: &str) -> Result<String, Errors> {
 /// * YouTube CDN nodes
 /// * Some GitHub user pages
 /// * Pseudo-hosts used by various TXT record-based protocols.
-pub fn domain_to_ascii_strict(domain: &str) -> Result<String, Errors> {
-    Uts46::new()
-        .to_ascii(
-            domain.as_bytes(),
-            uts46::AsciiDenyList::STD3,
-            uts46::Hyphens::Check,
-            uts46::DnsLength::Verify,
-        )
-        .map(|cow| cow.into_owned())
+pub fn domain_to_ascii_strict(domain: &str) -> Result<String, Errors> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// The [domain to Unicode](https://url.spec.whatwg.org/#concept-domain-to-unicode) algorithm;
@@ -188,11 +188,11 @@ pub fn domain_to_ascii_strict(domain: &str) -> Result<String, Errors> {
 /// denotes errors using the REPLACEMENT CHARACTERs in order to be able to illustrate
 /// errors to the user. When the second item of the return tuple signals an error,
 /// the first item of the tuple must not be used in a network protocol.
-pub fn domain_to_unicode(domain: &str) -> (String, Result<(), Errors>) {
-    let (cow, result) = Uts46::new().to_unicode(
-        domain.as_bytes(),
-        uts46::AsciiDenyList::EMPTY,
-        uts46::Hyphens::Allow,
-    );
-    (cow.into_owned(), result)
+pub fn domain_to_unicode(domain: &str) -> (String, Result<(), Errors>) { unreachable!() 
+
+
+
+
+
+
 }

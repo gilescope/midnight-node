@@ -112,9 +112,9 @@ pub trait Flavor<'de>: 'de {
     /// because otherwise it would be a violation of the trait’s protocol.
     ///
     /// The default implementation returns `None` which is correct for any flavor.
-    fn size_hint(&self) -> Option<usize> {
-        None
-    }
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Attempt to take the next `ct` bytes from the serialized message.
     ///
@@ -210,11 +210,11 @@ impl<'de> Flavor<'de> for Slice<'de> {
     }
 
     /// Return the remaining (unused) bytes in the Deserializer
-    fn finalize(self) -> Result<&'de [u8]> {
-        let remain = (self.end as usize) - (self.cursor as usize);
-        // SAFETY: `self.cursor` is valid for `remain` elements
-        unsafe { Ok(core::slice::from_raw_parts(self.cursor, remain)) }
-    }
+    fn finalize(self) -> Result<&'de [u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Support for [`std::io`] or `embedded-io` traits
@@ -234,53 +234,53 @@ pub mod io {
     }
 
     impl<'de> SlidingBuffer<'de> {
-        pub fn new(sli: &'de mut [u8]) -> Self {
-            let range = sli.as_mut_ptr_range();
-            Self {
-                cursor: range.start,
-                end: range.end,
-                _pl: PhantomData,
-            }
-        }
+        pub fn new(sli: &'de mut [u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
         #[inline]
-        fn take_n(&mut self, ct: usize) -> Result<&'de mut [u8]> {
-            let remain = (self.end as usize) - (self.cursor as usize);
-            let buff = if remain < ct {
-                return Err(Error::DeserializeUnexpectedEnd);
-            } else {
-                // SAFETY: `self.cursor` is valid for `ct` elements and won't be incremented
-                // past `self.end` as we have checked above.
-                unsafe {
-                    let sli = core::slice::from_raw_parts_mut(self.cursor, ct);
-                    self.cursor = self.cursor.add(ct);
-                    sli
-                }
-            };
+        fn take_n(&mut self, ct: usize) -> Result<&'de mut [u8]> { unreachable!() 
 
-            Ok(buff)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         #[inline]
-        fn take_n_temp(&mut self, ct: usize) -> Result<&mut [u8]> {
-            let remain = (self.end as usize) - (self.cursor as usize);
-            let buff = if remain < ct {
-                return Err(Error::DeserializeUnexpectedEnd);
-            } else {
-                unsafe {
-                    let sli = core::slice::from_raw_parts_mut(self.cursor, ct);
-                    sli
-                }
-            };
+        fn take_n_temp(&mut self, ct: usize) -> Result<&mut [u8]> { unreachable!() 
 
-            Ok(buff)
-        }
 
-        fn complete(self) -> Result<&'de mut [u8]> {
-            let remain = (self.end as usize) - (self.cursor as usize);
-            // SAFETY: `self.cursor` is valid for `remain` elements
-            unsafe { Ok(core::slice::from_raw_parts_mut(self.cursor, remain)) }
-        }
+
+
+
+
+
+
+
+
+
+}
+
+        fn complete(self) -> Result<&'de mut [u8]> { unreachable!() 
+
+
+
+}
     }
 
     /// Support for [`embedded_io`](crate::eio::embedded_io) traits
@@ -306,12 +306,12 @@ pub mod io {
             /// Create a new [`EIOReader`] from a reader and a buffer.
             ///
             /// `buff` must have enough space to hold all data read during the deserialisation.
-            pub fn new(reader: T, buff: &'de mut [u8]) -> Self {
-                Self {
-                    reader,
-                    buff: SlidingBuffer::new(buff),
-                }
-            }
+            pub fn new(reader: T, buff: &'de mut [u8]) -> Self { unreachable!() 
+
+
+
+
+}
         }
 
         impl<'de, T> Flavor<'de> for EIOReader<'de, T>
@@ -322,45 +322,45 @@ pub mod io {
             type Source = &'de [u8];
 
             #[inline]
-            fn pop(&mut self) -> Result<u8> {
-                let mut val = [0; 1];
-                self.reader
-                    .read_exact(&mut val)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(val[0])
-            }
+            fn pop(&mut self) -> Result<u8> { unreachable!() 
+
+
+
+
+
+}
 
             #[inline]
-            fn size_hint(&self) -> Option<usize> {
-                None
-            }
+            fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 
             #[inline]
-            fn try_take_n(&mut self, ct: usize) -> Result<&'de [u8]> {
-                let buff = self.buff.take_n(ct)?;
-                self.reader
-                    .read_exact(buff)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(buff)
-            }
+            fn try_take_n(&mut self, ct: usize) -> Result<&'de [u8]> { unreachable!() 
+
+
+
+
+
+}
 
             #[inline]
             fn try_take_n_temp<'a>(&'a mut self, ct: usize) -> Result<&'a [u8]>
             where
                 'de: 'a,
-            {
-                let buff = self.buff.take_n_temp(ct)?;
-                self.reader
-                    .read_exact(buff)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(buff)
-            }
+            { unreachable!() 
+
+
+
+
+
+}
 
             /// Return the remaining (unused) bytes in the Deserializer
-            fn finalize(self) -> Result<(T, &'de mut [u8])> {
-                let buf = self.buff.complete()?;
-                Ok((self.reader, buf))
-            }
+            fn finalize(self) -> Result<(T, &'de mut [u8])> { unreachable!() 
+
+
+}
         }
 
         #[cfg(test)]
@@ -413,12 +413,12 @@ pub mod io {
             /// Create a new [`IOReader`] from a reader and a buffer.
             ///
             /// `buff` must have enough space to hold all data read during the deserialisation.
-            pub fn new(reader: T, buff: &'de mut [u8]) -> Self {
-                Self {
-                    reader,
-                    buff: SlidingBuffer::new(buff),
-                }
-            }
+            pub fn new(reader: T, buff: &'de mut [u8]) -> Self { unreachable!() 
+
+
+
+
+}
         }
 
         impl<'de, T> Flavor<'de> for IOReader<'de, T>
@@ -429,45 +429,45 @@ pub mod io {
             type Source = &'de [u8];
 
             #[inline]
-            fn pop(&mut self) -> Result<u8> {
-                let mut val = [0; 1];
-                self.reader
-                    .read_exact(&mut val)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(val[0])
-            }
+            fn pop(&mut self) -> Result<u8> { unreachable!() 
+
+
+
+
+
+}
 
             #[inline]
-            fn size_hint(&self) -> Option<usize> {
-                None
-            }
+            fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 
             #[inline]
-            fn try_take_n(&mut self, ct: usize) -> Result<&'de [u8]> {
-                let buff = self.buff.take_n(ct)?;
-                self.reader
-                    .read_exact(buff)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(buff)
-            }
+            fn try_take_n(&mut self, ct: usize) -> Result<&'de [u8]> { unreachable!() 
+
+
+
+
+
+}
 
             #[inline]
             fn try_take_n_temp<'a>(&'a mut self, ct: usize) -> Result<&'a [u8]>
             where
                 'de: 'a,
-            {
-                let buff = self.buff.take_n_temp(ct)?;
-                self.reader
-                    .read_exact(buff)
-                    .map_err(|_| Error::DeserializeUnexpectedEnd)?;
-                Ok(buff)
-            }
+            { unreachable!() 
+
+
+
+
+
+}
 
             /// Return the remaining (unused) bytes in the Deserializer
-            fn finalize(self) -> Result<(T, &'de mut [u8])> {
-                let buf = self.buff.complete()?;
-                Ok((self.reader, buf))
-            }
+            fn finalize(self) -> Result<(T, &'de mut [u8])> { unreachable!() 
+
+
+}
         }
 
         #[cfg(test)]
@@ -541,9 +541,9 @@ pub mod crc {
         W: Width,
     {
         /// Create a new Crc modifier Flavor.
-        pub fn new(bee: B, digest: Digest<'de, W>) -> Self {
-            Self { flav: bee, digest }
-        }
+        pub fn new(bee: B, digest: Digest<'de, W>) -> Self { unreachable!() 
+
+}
     }
 
     macro_rules! impl_flavor {

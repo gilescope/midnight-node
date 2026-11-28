@@ -124,10 +124,10 @@ impl<S: Spec> RiQueryStr<S> {
     /// // Hash sign `#` cannot appear in an IRI query.
     /// assert!(IriQueryStr::from_prefixed("?#hash").is_err());
     /// ```
-    pub fn from_prefixed(s: &str) -> Result<&Self, Error> {
-        if !s.starts_with('?') {
-            return Err(Error::with_kind(ErrorKind::InvalidQuery));
-        }
-        TryFrom::try_from(&s[1..])
-    }
+    pub fn from_prefixed(s: &str) -> Result<&Self, Error> { unreachable!() 
+
+
+
+
+}
 }

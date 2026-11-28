@@ -12,13 +12,13 @@ pub enum DerivationType {
 pub type DerivationIndex = u32;
 
 impl DerivationType {
-    pub fn from_index(index: DerivationIndex) -> Self {
-        if index >= 0x80000000 {
-            DerivationType::Hard(index)
-        } else {
-            DerivationType::Soft(index)
-        }
-    }
+    pub fn from_index(index: DerivationIndex) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Ed25519-bip32 Scheme Derivation version
@@ -32,7 +32,7 @@ pub enum DerivationScheme {
 }
 
 impl Default for DerivationScheme {
-    fn default() -> Self {
-        DerivationScheme::V2
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

@@ -97,15 +97,15 @@ pub struct JunctionsIterator {
 
 impl Iterator for JunctionsIterator {
 	type Item = Junction;
-	fn next(&mut self) -> Option<Junction> {
-		self.junctions.at(self.range.next()?).cloned()
-	}
+	fn next(&mut self) -> Option<Junction> { unreachable!() 
+
+}
 }
 
 impl DoubleEndedIterator for JunctionsIterator {
-	fn next_back(&mut self) -> Option<Junction> {
-		self.junctions.at(self.range.next_back()?).cloned()
-	}
+	fn next_back(&mut self) -> Option<Junction> { unreachable!() 
+
+}
 }
 
 pub struct JunctionsRefIterator<'a> {
@@ -115,30 +115,30 @@ pub struct JunctionsRefIterator<'a> {
 
 impl<'a> Iterator for JunctionsRefIterator<'a> {
 	type Item = &'a Junction;
-	fn next(&mut self) -> Option<&'a Junction> {
-		self.junctions.at(self.range.next()?)
-	}
+	fn next(&mut self) -> Option<&'a Junction> { unreachable!() 
+
+}
 }
 
 impl<'a> DoubleEndedIterator for JunctionsRefIterator<'a> {
-	fn next_back(&mut self) -> Option<&'a Junction> {
-		self.junctions.at(self.range.next_back()?)
-	}
+	fn next_back(&mut self) -> Option<&'a Junction> { unreachable!() 
+
+}
 }
 impl<'a> IntoIterator for &'a Junctions {
 	type Item = &'a Junction;
 	type IntoIter = JunctionsRefIterator<'a>;
-	fn into_iter(self) -> Self::IntoIter {
-		JunctionsRefIterator { junctions: self, range: 0..self.len() }
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl IntoIterator for Junctions {
 	type Item = Junction;
 	type IntoIter = JunctionsIterator;
-	fn into_iter(self) -> Self::IntoIter {
-		JunctionsIterator { range: 0..self.len(), junctions: self }
-	}
+	fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl Junctions {
@@ -158,339 +158,339 @@ impl Junctions {
 	}
 
 	/// Casts `self` into a slice containing `Junction`s.
-	pub fn as_slice(&self) -> &[Junction] {
-		match self {
-			Junctions::Here => &[],
-			Junctions::X1(ref a) => &a[..],
-			Junctions::X2(ref a) => &a[..],
-			Junctions::X3(ref a) => &a[..],
-			Junctions::X4(ref a) => &a[..],
-			Junctions::X5(ref a) => &a[..],
-			Junctions::X6(ref a) => &a[..],
-			Junctions::X7(ref a) => &a[..],
-			Junctions::X8(ref a) => &a[..],
-		}
-	}
+	pub fn as_slice(&self) -> &[Junction] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Casts `self` into a mutable slice containing `Junction`s.
-	pub fn as_slice_mut(&mut self) -> &mut [Junction] {
-		match self {
-			Junctions::Here => &mut [],
-			Junctions::X1(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X2(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X3(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X4(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X5(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X6(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X7(ref mut a) => &mut Arc::make_mut(a)[..],
-			Junctions::X8(ref mut a) => &mut Arc::make_mut(a)[..],
-		}
-	}
+	pub fn as_slice_mut(&mut self) -> &mut [Junction] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove the `NetworkId` value in any `Junction`s.
-	pub fn remove_network_id(&mut self) {
-		self.for_each_mut(Junction::remove_network_id);
-	}
+	pub fn remove_network_id(&mut self) { unreachable!() 
+
+}
 
 	/// Treating `self` as the universal context, return the location of the local consensus system
 	/// from the point of view of the given `target`.
-	pub fn invert_target(&self, target: &Location) -> Result<Location, ()> {
-		let mut itself = self.clone();
-		let mut junctions = Self::Here;
-		for _ in 0..target.parent_count() {
-			junctions = junctions
-				.pushed_front_with(itself.take_last().unwrap_or(Junction::OnlyChild))
-				.map_err(|_| ())?;
-		}
-		let parents = target.interior().len() as u8;
-		Ok(Location::new(parents, junctions))
-	}
+	pub fn invert_target(&self, target: &Location) -> Result<Location, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Execute a function `f` on every junction. We use this since we cannot implement a mutable
 	/// `Iterator` without unsafe code.
-	pub fn for_each_mut(&mut self, x: impl FnMut(&mut Junction)) {
-		self.as_slice_mut().iter_mut().for_each(x)
-	}
+	pub fn for_each_mut(&mut self, x: impl FnMut(&mut Junction)) { unreachable!() 
+
+}
 
 	/// Extract the network ID treating this value as a universal location.
 	///
 	/// This will return an `Err` if the first item is not a `GlobalConsensus`, which would indicate
 	/// that this value is not a universal location.
-	pub fn global_consensus(&self) -> Result<NetworkId, ()> {
-		if let Some(Junction::GlobalConsensus(network)) = self.first() {
-			Ok(*network)
-		} else {
-			Err(())
-		}
-	}
+	pub fn global_consensus(&self) -> Result<NetworkId, ()> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Extract the network ID and the interior consensus location, treating this value as a
 	/// universal location.
 	///
 	/// This will return an `Err` if the first item is not a `GlobalConsensus`, which would indicate
 	/// that this value is not a universal location.
-	pub fn split_global(self) -> Result<(NetworkId, Junctions), ()> {
-		match self.split_first() {
-			(location, Some(Junction::GlobalConsensus(network))) => Ok((network, location)),
-			_ => return Err(()),
-		}
-	}
+	pub fn split_global(self) -> Result<(NetworkId, Junctions), ()> { unreachable!() 
+
+
+
+
+}
 
 	/// Treat `self` as a universal location and the context of `relative`, returning the universal
 	/// location of relative.
 	///
 	/// This will return an error if `relative` has as many (or more) parents than there are
 	/// junctions in `self`, implying that relative refers into a different global consensus.
-	pub fn within_global(mut self, relative: Location) -> Result<Self, ()> {
-		if self.len() <= relative.parent_count() as usize {
-			return Err(());
-		}
-		for _ in 0..relative.parent_count() {
-			self.take_last();
-		}
-		for j in relative.interior() {
-			self.push(*j).map_err(|_| ())?;
-		}
-		Ok(self)
-	}
+	pub fn within_global(mut self, relative: Location) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes `self` and returns how `viewer` would address it locally.
-	pub fn relative_to(mut self, viewer: &Junctions) -> Location {
-		let mut i = 0;
-		while match (self.first(), viewer.at(i)) {
-			(Some(x), Some(y)) => x == y,
-			_ => false,
-		} {
-			self = self.split_first().0;
-			// NOTE: Cannot overflow as loop can only iterate at most `MAX_JUNCTIONS` times.
-			i += 1;
-		}
-		// AUDIT NOTES:
-		// - above loop ensures that `i <= viewer.len()`.
-		// - `viewer.len()` is at most `MAX_JUNCTIONS`, so won't overflow a `u8`.
-		Location::new((viewer.len() - i) as u8, self)
-	}
+	pub fn relative_to(mut self, viewer: &Junctions) -> Location { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns first junction, or `None` if the location is empty.
-	pub fn first(&self) -> Option<&Junction> {
-		self.as_slice().first()
-	}
+	pub fn first(&self) -> Option<&Junction> { unreachable!() 
+
+}
 
 	/// Returns last junction, or `None` if the location is empty.
-	pub fn last(&self) -> Option<&Junction> {
-		self.as_slice().last()
-	}
+	pub fn last(&self) -> Option<&Junction> { unreachable!() 
+
+}
 
 	/// Splits off the first junction, returning the remaining suffix (first item in tuple) and the
 	/// first element (second item in tuple) or `None` if it was empty.
-	pub fn split_first(self) -> (Junctions, Option<Junction>) {
-		match self {
-			Junctions::Here => (Junctions::Here, None),
-			Junctions::X1(xs) => {
-				let [a] = *xs;
-				(Junctions::Here, Some(a))
-			},
-			Junctions::X2(xs) => {
-				let [a, b] = *xs;
-				([b].into(), Some(a))
-			},
-			Junctions::X3(xs) => {
-				let [a, b, c] = *xs;
-				([b, c].into(), Some(a))
-			},
-			Junctions::X4(xs) => {
-				let [a, b, c, d] = *xs;
-				([b, c, d].into(), Some(a))
-			},
-			Junctions::X5(xs) => {
-				let [a, b, c, d, e] = *xs;
-				([b, c, d, e].into(), Some(a))
-			},
-			Junctions::X6(xs) => {
-				let [a, b, c, d, e, f] = *xs;
-				([b, c, d, e, f].into(), Some(a))
-			},
-			Junctions::X7(xs) => {
-				let [a, b, c, d, e, f, g] = *xs;
-				([b, c, d, e, f, g].into(), Some(a))
-			},
-			Junctions::X8(xs) => {
-				let [a, b, c, d, e, f, g, h] = *xs;
-				([b, c, d, e, f, g, h].into(), Some(a))
-			},
-		}
-	}
+	pub fn split_first(self) -> (Junctions, Option<Junction>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Splits off the last junction, returning the remaining prefix (first item in tuple) and the
 	/// last element (second item in tuple) or `None` if it was empty.
-	pub fn split_last(self) -> (Junctions, Option<Junction>) {
-		match self {
-			Junctions::Here => (Junctions::Here, None),
-			Junctions::X1(xs) => {
-				let [a] = *xs;
-				(Junctions::Here, Some(a))
-			},
-			Junctions::X2(xs) => {
-				let [a, b] = *xs;
-				([a].into(), Some(b))
-			},
-			Junctions::X3(xs) => {
-				let [a, b, c] = *xs;
-				([a, b].into(), Some(c))
-			},
-			Junctions::X4(xs) => {
-				let [a, b, c, d] = *xs;
-				([a, b, c].into(), Some(d))
-			},
-			Junctions::X5(xs) => {
-				let [a, b, c, d, e] = *xs;
-				([a, b, c, d].into(), Some(e))
-			},
-			Junctions::X6(xs) => {
-				let [a, b, c, d, e, f] = *xs;
-				([a, b, c, d, e].into(), Some(f))
-			},
-			Junctions::X7(xs) => {
-				let [a, b, c, d, e, f, g] = *xs;
-				([a, b, c, d, e, f].into(), Some(g))
-			},
-			Junctions::X8(xs) => {
-				let [a, b, c, d, e, f, g, h] = *xs;
-				([a, b, c, d, e, f, g].into(), Some(h))
-			},
-		}
-	}
+	pub fn split_last(self) -> (Junctions, Option<Junction>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Removes the first element from `self`, returning it (or `None` if it was empty).
-	pub fn take_first(&mut self) -> Option<Junction> {
-		let mut d = Junctions::Here;
-		mem::swap(&mut *self, &mut d);
-		let (tail, head) = d.split_first();
-		*self = tail;
-		head
-	}
+	pub fn take_first(&mut self) -> Option<Junction> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Removes the last element from `self`, returning it (or `None` if it was empty).
-	pub fn take_last(&mut self) -> Option<Junction> {
-		let mut d = Junctions::Here;
-		mem::swap(&mut *self, &mut d);
-		let (head, tail) = d.split_last();
-		*self = head;
-		tail
-	}
+	pub fn take_last(&mut self) -> Option<Junction> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Mutates `self` to be appended with `new` or returns an `Err` with `new` if would overflow.
-	pub fn push(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> {
-		let new = new.into();
-		let mut dummy = Junctions::Here;
-		mem::swap(self, &mut dummy);
-		match dummy.pushed_with(new) {
-			Ok(s) => {
-				*self = s;
-				Ok(())
-			},
-			Err((s, j)) => {
-				*self = s;
-				Err(j)
-			},
-		}
-	}
+	pub fn push(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mutates `self` to be prepended with `new` or returns an `Err` with `new` if would overflow.
-	pub fn push_front(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> {
-		let new = new.into();
-		let mut dummy = Junctions::Here;
-		mem::swap(self, &mut dummy);
-		match dummy.pushed_front_with(new) {
-			Ok(s) => {
-				*self = s;
-				Ok(())
-			},
-			Err((s, j)) => {
-				*self = s;
-				Err(j)
-			},
-		}
-	}
+	pub fn push_front(&mut self, new: impl Into<Junction>) -> result::Result<(), Junction> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes `self` and returns a `Junctions` suffixed with `new`, or an `Err` with the
 	/// original value of `self` and `new` in case of overflow.
-	pub fn pushed_with(self, new: impl Into<Junction>) -> result::Result<Self, (Self, Junction)> {
-		let new = new.into();
-		Ok(match self {
-			Junctions::Here => [new].into(),
-			Junctions::X1(xs) => {
-				let [a] = *xs;
-				[a, new].into()
-			},
-			Junctions::X2(xs) => {
-				let [a, b] = *xs;
-				[a, b, new].into()
-			},
-			Junctions::X3(xs) => {
-				let [a, b, c] = *xs;
-				[a, b, c, new].into()
-			},
-			Junctions::X4(xs) => {
-				let [a, b, c, d] = *xs;
-				[a, b, c, d, new].into()
-			},
-			Junctions::X5(xs) => {
-				let [a, b, c, d, e] = *xs;
-				[a, b, c, d, e, new].into()
-			},
-			Junctions::X6(xs) => {
-				let [a, b, c, d, e, f] = *xs;
-				[a, b, c, d, e, f, new].into()
-			},
-			Junctions::X7(xs) => {
-				let [a, b, c, d, e, f, g] = *xs;
-				[a, b, c, d, e, f, g, new].into()
-			},
-			s => Err((s, new))?,
-		})
-	}
+	pub fn pushed_with(self, new: impl Into<Junction>) -> result::Result<Self, (Self, Junction)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Consumes `self` and returns a `Junctions` prefixed with `new`, or an `Err` with the
 	/// original value of `self` and `new` in case of overflow.
 	pub fn pushed_front_with(
 		self,
 		new: impl Into<Junction>,
-	) -> result::Result<Self, (Self, Junction)> {
-		let new = new.into();
-		Ok(match self {
-			Junctions::Here => [new].into(),
-			Junctions::X1(xs) => {
-				let [a] = *xs;
-				[new, a].into()
-			},
-			Junctions::X2(xs) => {
-				let [a, b] = *xs;
-				[new, a, b].into()
-			},
-			Junctions::X3(xs) => {
-				let [a, b, c] = *xs;
-				[new, a, b, c].into()
-			},
-			Junctions::X4(xs) => {
-				let [a, b, c, d] = *xs;
-				[new, a, b, c, d].into()
-			},
-			Junctions::X5(xs) => {
-				let [a, b, c, d, e] = *xs;
-				[new, a, b, c, d, e].into()
-			},
-			Junctions::X6(xs) => {
-				let [a, b, c, d, e, f] = *xs;
-				[new, a, b, c, d, e, f].into()
-			},
-			Junctions::X7(xs) => {
-				let [a, b, c, d, e, f, g] = *xs;
-				[new, a, b, c, d, e, f, g].into()
-			},
-			s => Err((s, new))?,
-		})
-	}
+	) -> result::Result<Self, (Self, Junction)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mutate `self` so that it is suffixed with `suffix`.
 	///
@@ -505,38 +505,38 @@ impl Junctions {
 	/// assert_eq!(m, [Parachain(21), PalletInstance(3)]);
 	/// # }
 	/// ```
-	pub fn append_with(&mut self, suffix: impl Into<Junctions>) -> Result<(), Junctions> {
-		let suffix = suffix.into();
-		if self.len().saturating_add(suffix.len()) > MAX_JUNCTIONS {
-			return Err(suffix);
-		}
-		for j in suffix.into_iter() {
-			self.push(j).expect("Already checked the sum of the len()s; qed")
-		}
-		Ok(())
-	}
+	pub fn append_with(&mut self, suffix: impl Into<Junctions>) -> Result<(), Junctions> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the number of junctions in `self`.
-	pub fn len(&self) -> usize {
-		self.as_slice().len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the junction at index `i`, or `None` if the location doesn't contain that many
 	/// elements.
-	pub fn at(&self, i: usize) -> Option<&Junction> {
-		self.as_slice().get(i)
-	}
+	pub fn at(&self, i: usize) -> Option<&Junction> { unreachable!() 
+
+}
 
 	/// Returns a mutable reference to the junction at index `i`, or `None` if the location doesn't
 	/// contain that many elements.
-	pub fn at_mut(&mut self, i: usize) -> Option<&mut Junction> {
-		self.as_slice_mut().get_mut(i)
-	}
+	pub fn at_mut(&mut self, i: usize) -> Option<&mut Junction> { unreachable!() 
+
+}
 
 	/// Returns a reference iterator over the junctions.
-	pub fn iter(&self) -> JunctionsRefIterator<'_> {
-		JunctionsRefIterator { junctions: self, range: 0..self.len() }
-	}
+	pub fn iter(&self) -> JunctionsRefIterator<'_> { unreachable!() 
+
+}
 
 	/// Ensures that self begins with `prefix` and that it has a single `Junction` item following.
 	/// If so, returns a reference to this `Junction` item.
@@ -550,50 +550,50 @@ impl Junctions {
 	/// assert_eq!(m.match_and_split(&[Parachain(2)].into()), None);
 	/// # }
 	/// ```
-	pub fn match_and_split(&self, prefix: &Junctions) -> Option<&Junction> {
-		if prefix.len() + 1 != self.len() {
-			return None;
-		}
-		for i in 0..prefix.len() {
-			if prefix.at(i) != self.at(i) {
-				return None;
-			}
-		}
-		return self.at(prefix.len());
-	}
+	pub fn match_and_split(&self, prefix: &Junctions) -> Option<&Junction> { unreachable!() 
 
-	pub fn starts_with(&self, prefix: &Junctions) -> bool {
-		prefix.len() <= self.len() && prefix.iter().zip(self.iter()).all(|(x, y)| x == y)
-	}
+
+
+
+
+
+
+
+
+}
+
+	pub fn starts_with(&self, prefix: &Junctions) -> bool { unreachable!() 
+
+}
 }
 
 impl TryFrom<Location> for Junctions {
 	type Error = Location;
-	fn try_from(x: Location) -> result::Result<Self, Location> {
-		if x.parent_count() > 0 {
-			Err(x)
-		} else {
-			Ok(x.interior().clone())
-		}
-	}
+	fn try_from(x: Location) -> result::Result<Self, Location> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Into<Junction>> From<T> for Junctions {
-	fn from(x: T) -> Self {
-		[x.into()].into()
-	}
+	fn from(x: T) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[Junction; 0]> for Junctions {
-	fn from(_: [Junction; 0]) -> Self {
-		Self::Here
-	}
+	fn from(_: [Junction; 0]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<()> for Junctions {
-	fn from(_: ()) -> Self {
-		Self::Here
-	}
+	fn from(_: ()) -> Self { unreachable!() 
+
+}
 }
 
 xcm_procedural::impl_conversion_functions_for_junctions_v5!();

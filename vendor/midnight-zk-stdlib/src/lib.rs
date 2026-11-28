@@ -209,24 +209,24 @@ pub struct ZkStdLibArch {
 }
 
 impl Default for ZkStdLibArch {
-    fn default() -> Self {
-        ZkStdLibArch {
-            jubjub: false,
-            poseidon: false,
-            sha2_256: false,
-            sha2_512: false,
-            sha3_256: false,
-            keccak_256: false,
-            blake2b: false,
-            secp256k1: false,
-            p256: false,
-            bls12_381: false,
-            curve25519: false,
-            base64: false,
-            automaton: false,
-            nr_pow2range_cols: 1,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Serialized layout of [`ZkStdLibArch`] as it existed in
@@ -271,12 +271,12 @@ impl From<ZkStdLibArchV1> for ZkStdLibArch {
 
 impl ZkStdLibArch {
     /// Writes the ZKStd architecture to a buffer.
-    pub fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> {
-        writer.write_all(&ZKSTD_VERSION.to_le_bytes())?;
-        bincode::encode_into_std_write(self, writer, standard())
-            .map(|_| ())
-            .map_err(io::Error::other)
-    }
+    pub fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Reads the ZkStd architecture from a buffer.
     pub fn read<R: io::Read>(reader: &mut R) -> io::Result<Self> {
@@ -299,11 +299,11 @@ impl ZkStdLibArch {
     /// Reads the ZkStdArchitecture from a buffer where a MidnightVK was
     /// serialized. This enables the reader to know the architecture without
     /// the need of deserializing the full verifying key.
-    pub fn read_from_serialized_vk<R: io::Read>(reader: &mut R) -> io::Result<Self> {
-        // The current serialization of the verifying key places the architecture at
-        // the beginning.
-        Self::read(reader)
-    }
+    pub fn read_from_serialized_vk<R: io::Read>(reader: &mut R) -> io::Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -759,11 +759,11 @@ impl ZkStdLib {
     }
 
     /// Gadget for performing map and non-map checks
-    pub fn map_gadget(&self) -> &MapGadget<F, NG, PoseidonChip<F>> {
-        self.map_gadget
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable poseidon"))
-    }
+    pub fn map_gadget(&self) -> &MapGadget<F, NG, PoseidonChip<F>> { unreachable!() 
+
+
+
+}
 
     /// Chip for performing in-circuit operations over the Secp256k1 curve, its
     /// scalar field or its base field.
@@ -785,12 +785,12 @@ impl ZkStdLib {
 
     /// Chip for performing in-circuit operations over the BLS12-381 curve, its
     /// scalar field or its base field.
-    pub fn bls12_381(&self) -> &Bls12381Chip {
-        *self.used_bls12_381.borrow_mut() = true;
-        self.bls12_381_chip
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable bls12_381"))
-    }
+    pub fn bls12_381(&self) -> &Bls12381Chip { unreachable!() 
+
+
+
+
+}
 
     /// Chip for performing in-circuit operations over Curve25519.
     pub fn curve25519(&self) -> &Curve25519Chip {
@@ -801,18 +801,18 @@ impl ZkStdLib {
     }
 
     /// Chip for performing in-circuit base64 decoding.
-    pub fn base64(&self) -> &Base64Chip<F> {
-        *self.used_base64.borrow_mut() = true;
-        self.base64_chip
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable base64"))
-    }
+    pub fn base64(&self) -> &Base64Chip<F> { unreachable!() 
+
+
+
+
+}
 
     /// Gadget for column-free parsing helpers (fetch_bytes, date_to_int, etc.).
     /// Always available (no arch flag needed).
-    pub fn parser(&self) -> &ParserGadget<F, NG> {
-        &self.parser_gadget
-    }
+    pub fn parser(&self) -> &ParserGadget<F, NG> { unreachable!() 
+
+}
 
     /// Chip for various scanning functions based on lookups. This includes
     /// automaton-based parsing ([`ScannerChip::parse`]) and substring checks
@@ -821,19 +821,19 @@ impl ZkStdLib {
     /// Returns the scanner chip for automaton-based parsing and substring
     /// checks. The static automaton table is loaded automatically when
     /// `parse` is called with a `Static(..)` variant.
-    pub fn scanner(&self) -> &ScannerChip<F> {
-        *self.used_scanner.borrow_mut() = true;
-        (self.scanner_chip.as_ref()).unwrap_or_else(|| panic!("ZkStdLibArch must enable automaton"))
-    }
+    pub fn scanner(&self) -> &ScannerChip<F> { unreachable!() 
+
+
+}
 
     /// Chip for performing in-circuit verification of proofs
     /// (generated with Poseidon as the Fiat-Shamir transcript hash).
-    pub fn verifier(&self) -> &VerifierGadget<BlstrsEmulation> {
-        *self.used_bls12_381.borrow_mut() = true;
-        self.verifier_gadget
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable bls12_381 & poseidon"))
-    }
+    pub fn verifier(&self) -> &VerifierGadget<BlstrsEmulation> { unreachable!() 
+
+
+
+
+}
 
     /// Assert that a given assigned bit is true.
     ///
@@ -847,18 +847,18 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal_to_fixed(layouter, input, true)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Assert that a given assigned bit is false
     pub fn assert_false(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedBit<F>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal_to_fixed(layouter, input, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Returns `1` iff `x < y`.
     ///
@@ -933,16 +933,16 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, AssignedNative<F>, M, RATE>,
-    ) -> Result<AssignedNative<F>, Error> {
-        assert!(
-            M.is_multiple_of(RATE),
-            "poseidon_varlen only supports assigned vector whose maxlen M is a multiple of {RATE} (here M = {M})"
-        );
-        self.varlen_poseidon_gadget
-            .as_ref()
-            .unwrap_or_else(|| panic!("ZkStdLibArch must enable poseidon"))
-            .poseidon_varlen(layouter, input)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Hashes a slice of assigned values into `(x, y)` coordinates which are
     /// guaranteed to be in the curve `C`. For usage, see [HashToCurveGadget].
@@ -1000,17 +1000,17 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, AssignedByte<F>, M, 64>,
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        *self.used_sha2_256.borrow_mut() = true;
-        assert!(
-            M.is_multiple_of(64),
-            "sha2_256_varlen only supports assigned vector whose maxlen M is a multiple of 64 (here M = {M})"
-        );
-        self.varlen_sha2_256_gadget
-            .as_ref()
-            .expect("ZkStdLibArch must enable sha256")
-            .varhash(layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// SHA2-512 hash.
     pub fn sha2_512(
@@ -1030,14 +1030,14 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<Fq>; 32], Error> {
-        *self.used_keccak_or_sha3.borrow_mut() = true;
-        let chip = self
-            .keccak_sha3_chip
-            .as_ref()
-            .expect("ZkStdLibArch must enable sha3 (or keccak)");
-        chip.sha3_256_digest(layouter, input)
-    }
+    ) -> Result<[AssignedByte<Fq>; 32], Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Keccak-256 hash (third-party implementation).
     pub fn keccak_256(
@@ -1059,11 +1059,11 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        *self.used_blake2b.borrow_mut() = true;
-        let chip = self.blake2b_chip.as_ref().expect("ZkStdLibArch must enable blake2b");
-        chip.blake2b_256_digest(layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+
+
+}
 
     /// Blake2b hash with a 512-bit output, unkeyed (third-party
     /// implementation).
@@ -1071,11 +1071,11 @@ impl ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 64], Error> {
-        *self.used_blake2b.borrow_mut() = true;
-        let chip = self.blake2b_chip.as_ref().expect("ZkStdLibArch must enable blake2b");
-        chip.blake2b_512_digest(layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 64], Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> AssignmentInstructions<F, T> for ZkStdLib
@@ -1142,9 +1142,9 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         assigned: &T,
-    ) -> Result<(), Error> {
-        self.native_gadget.constrain_as_committed_public_input(layouter, assigned)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T> AssertionInstructions<F, T> for ZkStdLib
@@ -1156,9 +1156,9 @@ where
         self.native_gadget.assert_equal(layouter, x, y)
     }
 
-    fn assert_not_equal(&self, layouter: &mut impl Layouter<F>, x: &T, y: &T) -> Result<(), Error> {
-        self.native_gadget.assert_not_equal(layouter, x, y)
-    }
+    fn assert_not_equal(&self, layouter: &mut impl Layouter<F>, x: &T, y: &T) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn assert_equal_to_fixed(
         &self,
@@ -1198,9 +1198,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &T,
         y: &T,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.is_not_equal(layouter, x, y)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn is_equal_to_fixed(
         &self,
@@ -1216,9 +1216,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &T,
         constant: T::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.is_not_equal_to_fixed(layouter, x, constant)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 impl<T1, T2> ConversionInstructions<F, T1, T2> for ZkStdLib
@@ -1227,9 +1227,9 @@ where
     T2: InnerValue,
     NG: ConversionInstructions<F, T1, T2>,
 {
-    fn convert_value(&self, x: &T1::Element) -> Option<T2::Element> {
-        ConversionInstructions::<_, T1, T2>::convert_value(&self.native_gadget, x)
-    }
+    fn convert_value(&self, x: &T1::Element) -> Option<T2::Element> { unreachable!() 
+
+}
 
     fn convert(&self, layouter: &mut impl Layouter<F>, x: &T1) -> Result<T2, Error> {
         self.native_gadget.convert(layouter, x)
@@ -1242,18 +1242,18 @@ impl CanonicityInstructions<F, AssignedNative<F>> for ZkStdLib {
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.le_bits_lower_than(layouter, bits, bound)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     fn le_bits_geq_than(
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
         bound: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.native_gadget.le_bits_geq_than(layouter, bits, bound)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 }
 
 impl DecompositionInstructions<F, AssignedNative<F>> for ZkStdLib {
@@ -1282,10 +1282,10 @@ impl DecompositionInstructions<F, AssignedNative<F>> for ZkStdLib {
         x: &AssignedNative<F>,
         nb_bits_per_chunk: usize,
         nb_chunks: Option<usize>,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        self.native_gadget
-            .assigned_to_le_chunks(layouter, x, nb_bits_per_chunk, nb_chunks)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+}
 
     fn sgn0(
         &self,
@@ -1321,9 +1321,9 @@ impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
         y: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.div(layouter, x, y)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn inv(
         &self,
@@ -1337,9 +1337,9 @@ impl ArithInstructions<F, AssignedNative<F>> for ZkStdLib {
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.inv0(layouter, x)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 }
 
 impl ZeroInstructions<F, AssignedNative<F>> for ZkStdLib {}
@@ -1365,15 +1365,15 @@ where
         cond: &AssignedBit<F>,
         x: &Assigned,
         y: &Assigned,
-    ) -> Result<(Assigned, Assigned), Error> {
-        self.native_gadget.cond_swap(layouter, cond, x, y)
-    }
+    ) -> Result<(Assigned, Assigned), Error> { unreachable!() 
+
+}
 }
 
 impl FieldInstructions<F, AssignedNative<F>> for ZkStdLib {
-    fn order(&self) -> BigUint {
-        self.native_gadget.order()
-    }
+    fn order(&self) -> BigUint { unreachable!() 
+
+}
 }
 
 impl RangeCheckInstructions<F, AssignedNative<F>> for ZkStdLib {
@@ -1382,9 +1382,9 @@ impl RangeCheckInstructions<F, AssignedNative<F>> for ZkStdLib {
         layouter: &mut impl Layouter<F>,
         value: Value<F>,
         bound: &BigUint,
-    ) -> Result<AssignedNative<F>, Error> {
-        self.native_gadget.assign_lower_than_fixed(layouter, value, bound)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+}
 
     fn assert_lower_than_fixed(
         &self,
@@ -1445,42 +1445,42 @@ where
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
         n_elems: usize,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        self.vector_gadget.trim_beginning(layouter, input, n_elems)
-    }
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
+
+}
 
     fn padding_flag(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
-    ) -> Result<(Box<[AssignedBit<F>; M]>, VectorBounds<F>), Error> {
-        self.vector_gadget.padding_flag(layouter, input)
-    }
+    ) -> Result<(Box<[AssignedBit<F>; M]>, VectorBounds<F>), Error> { unreachable!() 
+
+}
 
     fn get_limits(
         &self,
         layouter: &mut impl Layouter<F>,
         input: &AssignedVector<F, T, M, A>,
-    ) -> Result<VectorBounds<F>, Error> {
-        self.vector_gadget.get_limits(layouter, input)
-    }
+    ) -> Result<VectorBounds<F>, Error> { unreachable!() 
+
+}
 
     fn resize<const L: usize>(
         &self,
         layouter: &mut impl Layouter<F>,
         input: AssignedVector<F, T, M, A>,
-    ) -> Result<AssignedVector<F, T, L, A>, Error> {
-        self.vector_gadget.resize(layouter, input)
-    }
+    ) -> Result<AssignedVector<F, T, L, A>, Error> { unreachable!() 
+
+}
 
     fn assign_with_filler(
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<Vec<<T>::Element>>,
         filler: Option<<T>::Element>,
-    ) -> Result<AssignedVector<F, T, M, A>, Error> {
-        self.vector_gadget.assign_with_filler(layouter, value, filler)
-    }
+    ) -> Result<AssignedVector<F, T, M, A>, Error> { unreachable!() 
+
+}
 }
 
 /// Circuit structure which is used to create any circuit that can be compiled
@@ -1524,9 +1524,9 @@ impl<'a, R: Relation> MidnightCircuit<'a, R> {
     }
 
     /// Returns the log2 of the circuit size.
-    pub fn k(&self) -> u32 {
-        self.k
-    }
+    pub fn k(&self) -> u32 { unreachable!() 
+
+}
 
     /// Takes the circuit error stashed during synthesis, if any.
     pub fn take_error(&self) -> Option<R::Error> {
@@ -1552,15 +1552,15 @@ impl MidnightVK {
     ///
     /// Using `RawBytesUnchecked` will have the same effect as `RawBytes`,
     /// but it is not recommended.
-    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> {
-        self.architecture.write(writer)?;
+    pub fn write<W: io::Write>(&self, writer: &mut W, format: SerdeFormat) -> io::Result<()> { unreachable!() 
 
-        writer.write_all(&[self.k])?;
 
-        writer.write_all(&(self.nb_public_inputs as u32).to_le_bytes())?;
 
-        self.vk.write(writer, format)
-    }
+
+
+
+
+}
 
     /// Reads a verification key from a buffer.
     ///
@@ -1602,9 +1602,9 @@ impl MidnightVK {
     /// The underlying midnight-proofs verifying key.
     pub fn vk(
         &self,
-    ) -> &VerifyingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> {
-        &self.vk
-    }
+    ) -> &VerifyingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> { unreachable!() 
+
+}
 }
 
 /// A proving key of a Midnight circuit.
@@ -1671,9 +1671,9 @@ impl<Rel: Relation> MidnightPK<Rel> {
     /// The underlying midnight-proofs proving key.
     pub fn pk(
         &self,
-    ) -> &ProvingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> {
-        &self.pk
-    }
+    ) -> &ProvingKey<midnight_curves::Fq, KZGCommitmentScheme<midnight_curves::Bls12>> { unreachable!() 
+
+}
 }
 
 /// Helper trait, used to abstract the circuit developer from Halo2's
@@ -1819,9 +1819,9 @@ pub trait Relation: Clone {
     /// with other circuits).
     ///
     /// The blanket implementation enables none of them.
-    fn used_chips(&self) -> ZkStdLibArch {
-        ZkStdLibArch::default()
-    }
+    fn used_chips(&self) -> ZkStdLibArch { unreachable!() 
+
+}
 
     /// Writes a relation to a buffer.
     fn write_relation<W: io::Write>(&self, writer: &mut W) -> io::Result<()>;
@@ -1838,9 +1838,9 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
 
     type Params = (ZkStdLibArch, u8);
 
-    fn without_witnesses(&self) -> Self {
-        unreachable!()
-    }
+    fn without_witnesses(&self) -> Self { unreachable!() 
+
+}
 
     fn params(&self) -> Self::Params {
         (self.relation.used_chips(), (self.k - 1) as u8)
@@ -1853,9 +1853,9 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
         ZkStdLib::configure(meta, params)
     }
 
-    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config {
-        ZkStdLib::configure(meta, (ZkStdLibArch::default(), 8))
-    }
+    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config { unreachable!() 
+
+}
 
     fn synthesize(
         &self,
@@ -1938,37 +1938,37 @@ impl<R: Relation> Circuit<F> for MidnightCircuit<'_, R> {
 pub fn setup_vk<R: Relation>(
     params: &ParamsKZG<midnight_curves::Bls12>,
     relation: &R,
-) -> MidnightVK {
-    let k = params.max_k();
-    let circuit = MidnightCircuit::from_relation(relation, Some(k));
-    let vk = keygen_vk_with_k(params, &circuit, k).expect("keygen_vk should not fail");
+) -> MidnightVK { unreachable!() 
 
-    // During the call to [setup_vk] the circuit RefCell on public inputs has been
-    // mutated with the correct value. The following [unwrap] is safe here.
-    let nb_public_inputs = circuit.nb_public_inputs.clone().borrow().unwrap();
 
-    MidnightVK {
-        architecture: relation.used_chips(),
-        k: circuit.k as u8,
-        nb_public_inputs,
-        vk,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generates a proving key for a `MidnightCircuit<R>` circuit.
-pub fn setup_pk<R: Relation>(relation: &R, vk: &MidnightVK) -> MidnightPK<R> {
-    let circuit = MidnightCircuit::new(
-        relation,
-        Value::unknown(),
-        Value::unknown(),
-        Some(vk.k() as u32),
-    );
-    let pk = BlstPLONK::<MidnightCircuit<R>>::setup_pk(&circuit, &vk.vk);
-    MidnightPK {
-        k: vk.k(),
-        relation: relation.clone(),
-        pk,
-    }
+pub fn setup_pk<R: Relation>(relation: &R, vk: &MidnightVK) -> MidnightPK<R> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Produces a proof of relation `R` for the given instance (using the given
@@ -2047,65 +2047,65 @@ pub fn batch_verify<H: TranscriptHash + Send + Sync>(
 where
     G1Projective: Hashable<H>,
     F: Hashable<H> + Sampleable<H>,
-{
-    use rayon::prelude::*;
+{ unreachable!() 
 
-    // TODO: For the moment, committed instances are not supported.
-    let n = vks.len();
-    if pis.len() != n || proofs.len() != n {
-        // TODO: have richer types in halo2
-        return Err(Error::InvalidInstances);
-    }
 
-    let prepared: Vec<(_, F)> = vks
-        .par_iter()
-        .zip(pis.par_iter())
-        .zip(proofs.par_iter())
-        .map(|((vk, pi), proof)| {
-            if pi.len() != vk.nb_public_inputs {
-                return Err(Error::InvalidInstances);
-            }
 
-            let mut transcript = CircuitTranscript::init_from_bytes(proof);
-            let dual_msm = prepare::<
-                midnight_curves::Fq,
-                KZGCommitmentScheme<midnight_curves::Bls12>,
-                CircuitTranscript<H>,
-            >(
-                &vk.vk,
-                &[&[midnight_curves::G1Projective::identity()]],
-                // TODO: We could batch here proofs with the same vk.
-                &[&[pi]],
-                &mut transcript,
-            )?;
-            let summary: F = transcript.squeeze_challenge();
-            transcript.assert_empty().map_err(|_| Error::Opening)?;
-            Ok((dual_msm, summary))
-        })
-        .collect::<Result<Vec<_>, Error>>()?;
 
-    let mut r_transcript = CircuitTranscript::init();
-    let mut guards = Vec::with_capacity(n);
-    for (guard, summary) in prepared {
-        r_transcript.common(&summary)?;
-        guards.push(guard);
-    }
-    let r: F = r_transcript.squeeze_challenge();
 
-    let n_guards = guards.len();
-    let powers: Vec<F> =
-        std::iter::successors(Some(F::ONE), |p| Some(*p * r)).take(n_guards).collect();
-    guards.par_iter_mut().enumerate().for_each(|(i, guard)| guard.scale(powers[i]));
 
-    // Phase 4: add scaled guards sequentially.
-    let Some(mut acc_guard) = guards.pop() else {
-        return Ok(());
-    };
-    for guard in guards {
-        acc_guard.add_msm(guard);
-    }
-    // TODO: Have richer error types
-    acc_guard.verify(params_verifier).map_err(|_| Error::Opening)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Cost model of the given relation for the given `k`.

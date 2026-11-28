@@ -68,16 +68,16 @@ impl<T: Scalar> Index<usize> for Quaternion<T> {
     type Output = T;
 
     #[inline]
-    fn index(&self, i: usize) -> &Self::Output {
-        &self.coords[i]
-    }
+    fn index(&self, i: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: Scalar> IndexMut<usize> for Quaternion<T> {
     #[inline]
-    fn index_mut(&mut self, i: usize) -> &mut T {
-        &mut self.coords[i]
-    }
+    fn index_mut(&mut self, i: usize) -> &mut T { unreachable!() 
+
+}
 }
 
 macro_rules! quaternion_op_impl(
@@ -544,9 +544,9 @@ where
     type Output = Quaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self::Output::from(-self.coords)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, T: SimdRealField> Neg for &'a Quaternion<T>
@@ -556,9 +556,9 @@ where
     type Output = Quaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self::Output::from(-&self.coords)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! quaternion_op_impl(

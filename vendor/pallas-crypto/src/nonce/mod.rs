@@ -2,19 +2,19 @@ use crate::hash::{Hash, Hasher};
 
 /// A nonce generator function that calculates an epoch nonce from the eta_v value (nc) of the block right before
 /// the stability window and the block hash of the first block from the previous epoch (nh).
-pub fn generate_epoch_nonce(nc: Hash<32>, nh: Hash<32>, extra_entropy: Option<&[u8]>) -> Hash<32> {
-    let mut hasher = Hasher::<256>::new();
-    hasher.input(nc.as_ref());
-    hasher.input(nh.as_ref());
-    let epoch_nonce = hasher.finalize();
-    if let Some(extra_entropy) = extra_entropy {
-        let mut hasher = Hasher::<256>::new();
-        hasher.input(epoch_nonce.as_ref());
-        hasher.input(extra_entropy);
-        hasher.finalize()
-    } else {
-        epoch_nonce
-    }
+pub fn generate_epoch_nonce(nc: Hash<32>, nh: Hash<32>, extra_entropy: Option<&[u8]>) -> Hash<32> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A nonce generator function that calculates a rolling nonce (eta_v) by applying each cardano block in
@@ -26,16 +26,16 @@ pub fn generate_epoch_nonce(nc: Hash<32>, nh: Hash<32>, extra_entropy: Option<&[
 /// This function may panic if the `block_eta_vrf_0` argument is not a slice of
 /// either 32 bytes or 64 bytes.
 ///
-pub fn generate_rolling_nonce(previous_block_eta_v: Hash<32>, block_eta_vrf_0: &[u8]) -> Hash<32> {
-    assert!(
-        block_eta_vrf_0.len() == 32 || block_eta_vrf_0.len() == 64,
-        "Invalid block_eta_vrf_0 length: {}, expected 32 or 64",
-        block_eta_vrf_0.len()
-    );
-    let mut hasher = Hasher::<256>::new();
-    hasher.input(previous_block_eta_v.as_ref());
-    hasher.input(Hasher::<256>::hash(block_eta_vrf_0).as_ref());
-    hasher.finalize()
+pub fn generate_rolling_nonce(previous_block_eta_v: Hash<32>, block_eta_vrf_0: &[u8]) -> Hash<32> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

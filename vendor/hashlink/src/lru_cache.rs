@@ -30,19 +30,19 @@ impl<K: Eq + Hash, V> LruCache<K, V> {
     ///
     /// A simple convenience method that is equivalent to `LruCache::new(usize::MAX)`
     #[inline]
-    pub fn new_unbounded() -> Self {
-        LruCache::new(usize::MAX)
-    }
+    pub fn new_unbounded() -> Self { unreachable!() 
+
+}
 }
 
 impl<K, V, S> LruCache<K, V, S> {
     #[inline]
-    pub fn with_hasher(capacity: usize, hash_builder: S) -> Self {
-        LruCache {
-            map: LinkedHashMap::with_hasher(hash_builder),
-            max_size: capacity,
-        }
-    }
+    pub fn with_hasher(capacity: usize, hash_builder: S) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn capacity(&self) -> usize {
@@ -55,29 +55,29 @@ impl<K, V, S> LruCache<K, V, S> {
     }
 
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn iter(&self) -> Iter<K, V> {
-        self.map.iter()
-    }
+    pub fn iter(&self) -> Iter<K, V> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<K, V> {
-        self.map.iter_mut()
-    }
+    pub fn iter_mut(&mut self) -> IterMut<K, V> { unreachable!() 
+
+}
 
     #[inline]
-    pub fn drain(&mut self) -> Drain<K, V> {
-        self.map.drain()
-    }
+    pub fn drain(&mut self) -> Drain<K, V> { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, V, S> LruCache<K, V, S>
@@ -112,9 +112,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.map.get(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Get the value for the given key mutably, *without* marking the value as recently used and
     /// moving it to the back of the LRU list.
@@ -123,9 +123,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.map.get_mut(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Retrieve the given key, marking it as recently used and moving it to the back of the LRU
     /// list.
@@ -134,9 +134,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.get_mut(k).map(|v| &*v)
-    }
+    { unreachable!() 
+
+}
 
     /// Retrieve the given key, marking it as recently used and moving it to the back of the LRU
     /// list.
@@ -162,20 +162,20 @@ where
     /// `Entry::to_back` / `Entry::to_front` you can manually control the position of this entry in
     /// the LRU list.
     #[inline]
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> {
-        if self.len() > self.capacity() {
-            self.remove_lru();
-        }
-        self.map.entry(key)
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> { unreachable!() 
+
+
+
+
+}
 
     /// The constructed raw entry is never automatically moved to the back of the LRU list.  By
     /// calling `Entry::to_back` / `Entry::to_front` you can manually control the position of this
     /// entry in the LRU list.
     #[inline]
-    pub fn raw_entry(&self) -> RawEntryBuilder<'_, K, V, S> {
-        self.map.raw_entry()
-    }
+    pub fn raw_entry(&self) -> RawEntryBuilder<'_, K, V, S> { unreachable!() 
+
+}
 
     /// If the constructed raw entry is vacant, it will always have room to insert a single value.
     /// By using the raw entry API, you can exceed the configured capacity by 1.
@@ -184,12 +184,12 @@ where
     /// calling `Entry::to_back` / `Entry::to_front` you can manually control the position of this
     /// entry in the LRU list.
     #[inline]
-    pub fn raw_entry_mut(&mut self) -> RawEntryBuilderMut<'_, K, V, S> {
-        if self.len() > self.capacity() {
-            self.remove_lru();
-        }
-        self.map.raw_entry_mut()
-    }
+    pub fn raw_entry_mut(&mut self) -> RawEntryBuilderMut<'_, K, V, S> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     pub fn remove<Q>(&mut self, k: &Q) -> Option<V>
@@ -205,21 +205,21 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.map.remove_entry(k)
-    }
+    { unreachable!() 
+
+}
 
     /// Set the new cache capacity for the `LruCache`.
     ///
     /// If there are more entries in the `LruCache` than the new capacity will allow, they are
     /// removed.
     #[inline]
-    pub fn set_capacity(&mut self, capacity: usize) {
-        for _ in capacity..self.len() {
-            self.remove_lru();
-        }
-        self.max_size = capacity;
-    }
+    pub fn set_capacity(&mut self, capacity: usize) { unreachable!() 
+
+
+
+
+}
 
     /// Remove the least recently used entry and return it.
     ///
@@ -232,21 +232,21 @@ where
 
 impl<K: Hash + Eq + Clone, V: Clone, S: BuildHasher + Clone> Clone for LruCache<K, V, S> {
     #[inline]
-    fn clone(&self) -> Self {
-        LruCache {
-            map: self.map.clone(),
-            max_size: self.max_size,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher> Extend<(K, V)> for LruCache<K, V, S> {
     #[inline]
-    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) {
-        for (k, v) in iter {
-            self.insert(k, v);
-        }
-    }
+    fn extend<I: IntoIterator<Item = (K, V)>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S> IntoIterator for LruCache<K, V, S> {
@@ -254,9 +254,9 @@ impl<K, V, S> IntoIterator for LruCache<K, V, S> {
     type IntoIter = IntoIter<K, V>;
 
     #[inline]
-    fn into_iter(self) -> IntoIter<K, V> {
-        self.map.into_iter()
-    }
+    fn into_iter(self) -> IntoIter<K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a LruCache<K, V, S> {
@@ -264,9 +264,9 @@ impl<'a, K, V, S> IntoIterator for &'a LruCache<K, V, S> {
     type IntoIter = Iter<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> Iter<'a, K, V> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a mut LruCache<K, V, S> {
@@ -274,9 +274,9 @@ impl<'a, K, V, S> IntoIterator for &'a mut LruCache<K, V, S> {
     type IntoIter = IterMut<'a, K, V>;
 
     #[inline]
-    fn into_iter(self) -> IterMut<'a, K, V> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> IterMut<'a, K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> fmt::Debug for LruCache<K, V, S>
@@ -284,7 +284,7 @@ where
     K: fmt::Debug,
     V: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_map().entries(self.iter().rev()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

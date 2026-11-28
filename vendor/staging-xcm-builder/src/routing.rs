@@ -42,38 +42,38 @@ impl<Inner: SendXcm> SendXcm for WithUniqueTopic<Inner> {
 	fn validate(
 		destination: &mut Option<Location>,
 		message: &mut Option<Xcm<()>>,
-	) -> SendResult<Self::Ticket> {
-		let mut message = message.take().ok_or(SendError::MissingArgument)?;
-		let unique_id = if let Some(SetTopic(id)) = message.last() {
-			*id
-		} else {
-			let unique_id = unique(&message);
-			message.0.push(SetTopic(unique_id));
-			unique_id
-		};
-		let (ticket, assets) = Inner::validate(destination, &mut Some(message))?;
-		Ok(((ticket, unique_id), assets))
-	}
+	) -> SendResult<Self::Ticket> { unreachable!() 
 
-	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> {
-		let (ticket, unique_id) = ticket;
-		Inner::deliver(ticket)?;
-		Ok(unique_id)
-	}
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful_delivery(location: Option<Location>) {
-		Inner::ensure_successful_delivery(location);
-	}
+	fn ensure_successful_delivery(location: Option<Location>) { unreachable!() 
+
+}
 }
 impl<Inner: InspectMessageQueues> InspectMessageQueues for WithUniqueTopic<Inner> {
-	fn clear_messages() {
-		Inner::clear_messages()
-	}
+	fn clear_messages() { unreachable!() 
 
-	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> {
-		Inner::get_messages()
-	}
+}
+
+	fn get_messages() -> Vec<(VersionedLocation, Vec<VersionedXcm<()>>)> { unreachable!() 
+
+}
 }
 
 pub trait SourceTopic {
@@ -81,9 +81,9 @@ pub trait SourceTopic {
 }
 
 impl SourceTopic for () {
-	fn source_topic(_: impl Encode) -> XcmHash {
-		[0u8; 32]
-	}
+	fn source_topic(_: impl Encode) -> XcmHash { unreachable!() 
+
+}
 }
 
 /// Wrapper router which, if the message does not already end with a `SetTopic` instruction,
@@ -100,32 +100,32 @@ impl<Inner: SendXcm, TopicSource: SourceTopic> SendXcm for WithTopicSource<Inner
 	fn validate(
 		destination: &mut Option<Location>,
 		message: &mut Option<Xcm<()>>,
-	) -> SendResult<Self::Ticket> {
-		let mut message = message.take().ok_or(SendError::MissingArgument)?;
-		let unique_id = if let Some(SetTopic(id)) = message.last() {
-			*id
-		} else {
-			let unique_id = TopicSource::source_topic(&message);
-			message.0.push(SetTopic(unique_id));
-			unique_id
-		};
-		let (ticket, assets) = Inner::validate(destination, &mut Some(message.clone())).map_err(|e| {
-			tracing::debug!(target: "xcm::validate::WithTopicSource", ?destination, ?message, error = ?e, "Failed to validate");
-			SendError::NotApplicable
-		})?;
-		Ok(((ticket, unique_id), assets))
-	}
+	) -> SendResult<Self::Ticket> { unreachable!() 
 
-	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> {
-		let (ticket, unique_id) = ticket;
-		Inner::deliver(ticket)?;
-		Ok(unique_id)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful_delivery(location: Option<Location>) {
-		Inner::ensure_successful_delivery(location);
-	}
+	fn ensure_successful_delivery(location: Option<Location>) { unreachable!() 
+
+}
 }
 
 /// Trait for a type which ensures all requirements for successful delivery with XCM transport
@@ -206,28 +206,28 @@ impl<Inner: SendXcm> SendXcm for EnsureDecodableXcm<Inner> {
 	fn validate(
 		destination: &mut Option<Location>,
 		message: &mut Option<Xcm<()>>,
-	) -> SendResult<Self::Ticket> {
-		if let Some(msg) = message {
-			let versioned_xcm = VersionedXcm::<()>::from(msg.clone());
-			if versioned_xcm.check_is_decodable().is_err() {
-				tracing::debug!(
-					target: "xcm::validate_xcm_nesting",
-					?versioned_xcm,
-					?msg,
-					"EnsureDecodableXcm `validate_xcm_nesting` failed"
-				);
-				return Err(SendError::Transport("EnsureDecodableXcm validate_xcm_nesting error"));
-			}
-		}
-		Inner::validate(destination, message)
-	}
+	) -> SendResult<Self::Ticket> { unreachable!() 
 
-	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> {
-		Inner::deliver(ticket)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn deliver(ticket: Self::Ticket) -> Result<XcmHash, SendError> { unreachable!() 
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn ensure_successful_delivery(location: Option<Location>) {
-		Inner::ensure_successful_delivery(location);
-	}
+	fn ensure_successful_delivery(location: Option<Location>) { unreachable!() 
+
+}
 }

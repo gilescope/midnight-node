@@ -12,10 +12,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn set_total_collateral(&mut self, collateral: &str) -> &mut Self {
-        self.tx_builder_body.total_collateral = Some(collateral.to_string());
-        self
-    }
+    pub fn set_total_collateral(&mut self, collateral: &str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -28,8 +28,8 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn set_collateral_return_address(&mut self, address: &str) -> &mut Self {
-        self.tx_builder_body.collateral_return_address = Some(address.to_string());
-        self
-    }
+    pub fn set_collateral_return_address(&mut self, address: &str) -> &mut Self { unreachable!() 
+
+
+}
 }

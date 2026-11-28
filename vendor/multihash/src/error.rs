@@ -63,10 +63,10 @@ pub(crate) fn unsigned_varint_to_multihash_error(err: unsigned_varint::io::ReadE
 #[cfg(not(feature = "std"))]
 pub(crate) fn unsigned_varint_decode_to_multihash_error(
     err: unsigned_varint::decode::Error,
-) -> Error {
-    Error {
-        kind: Kind::Varint(err),
-    }
+) -> Error { unreachable!() 
+
+
+
 }
 
 pub(crate) fn io_to_multihash_error(err: io::Error) -> Error {

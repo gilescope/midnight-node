@@ -20,29 +20,29 @@ where
 {
     type Item = R::Out;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(|i| self.f.call(i))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<Acc, Fold>(self, init: Acc, mut fold_f: Fold) -> Acc
     where
         Fold: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let mut f = self.f;
-        self.iter.fold(init, move |acc, v| fold_f(acc, f.call(v)))
-    }
+    { unreachable!() 
+
+
+}
 
     fn collect<C>(self) -> C
     where
         C: FromIterator<Self::Item>,
-    {
-        let mut f = self.f;
-        self.iter.map(move |v| f.call(v)).collect()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<I, R> DoubleEndedIterator for MapSpecialCase<I, R>
@@ -50,9 +50,9 @@ where
     I: DoubleEndedIterator,
     R: MapSpecialCaseFn<I::Item>,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.iter.next_back().map(|i| self.f.call(i))
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<I, R> ExactSizeIterator for MapSpecialCase<I, R>
@@ -72,9 +72,9 @@ where
     F: FnMut(T) -> U,
 {
     type Out = Result<U, E>;
-    fn call(&mut self, t: Result<T, E>) -> Self::Out {
-        t.map(|v| self.0(v))
-    }
+    fn call(&mut self, t: Result<T, E>) -> Self::Out { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]
@@ -89,11 +89,11 @@ pub fn map_ok<I, F, T, U, E>(iter: I, f: F) -> MapOk<I, F>
 where
     I: Iterator<Item = Result<T, E>>,
     F: FnMut(T) -> U,
-{
-    MapSpecialCase {
-        iter,
-        f: MapSpecialCaseFnOk(f),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 /// An iterator adapter to apply `Into` conversion to each element.
@@ -103,9 +103,9 @@ pub type MapInto<I, R> = MapSpecialCase<I, MapSpecialCaseFnInto<R>>;
 
 impl<T: Into<U>, U> MapSpecialCaseFn<T> for MapSpecialCaseFnInto<U> {
     type Out = U;
-    fn call(&mut self, t: T) -> Self::Out {
-        t.into()
-    }
+    fn call(&mut self, t: T) -> Self::Out { unreachable!() 
+
+}
 }
 
 pub struct MapSpecialCaseFnInto<U>(PhantomData<U>);
@@ -116,15 +116,15 @@ impl<U> std::fmt::Debug for MapSpecialCaseFnInto<U> {
 
 impl<U> Clone for MapSpecialCaseFnInto<U> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self(PhantomData)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 /// Create a new [`MapInto`] iterator.
-pub fn map_into<I, R>(iter: I) -> MapInto<I, R> {
-    MapSpecialCase {
-        iter,
-        f: MapSpecialCaseFnInto(PhantomData),
-    }
+pub fn map_into<I, R>(iter: I) -> MapInto<I, R> { unreachable!() 
+
+
+
+
 }

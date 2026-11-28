@@ -30,10 +30,10 @@ impl Error {
     pub fn new<E>(error: E) -> Self
     where
         E: StdError + Send + Sync + 'static,
-    {
-        let backtrace = backtrace_if_absent!(&error);
-        Error::construct_from_std(error, backtrace)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Create a new error object from a printable error message.
     ///
@@ -137,10 +137,10 @@ impl Error {
     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
     #[cold]
     #[must_use]
-    pub fn from_boxed(boxed_error: Box<dyn StdError + Send + Sync + 'static>) -> Self {
-        let backtrace = backtrace_if_absent!(&*boxed_error);
-        Error::construct_from_boxed(boxed_error, backtrace)
-    }
+    pub fn from_boxed(boxed_error: Box<dyn StdError + Send + Sync + 'static>) -> Self { unreachable!() 
+
+
+}
 
     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
     #[cold]
@@ -248,26 +248,26 @@ impl Error {
     pub(crate) fn construct_from_boxed(
         error: Box<dyn StdError + Send + Sync>,
         backtrace: Option<Backtrace>,
-    ) -> Self {
-        use crate::wrapper::BoxedError;
-        let error = BoxedError(error);
-        let vtable = &ErrorVTable {
-            object_drop: object_drop::<BoxedError>,
-            object_ref: object_ref::<BoxedError>,
-            #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
-            object_boxed: object_boxed::<BoxedError>,
-            #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
-            object_reallocate_boxed: object_reallocate_boxed::<BoxedError>,
-            object_downcast: object_downcast::<Box<dyn StdError + Send + Sync>>,
-            object_drop_rest: object_drop_front::<Box<dyn StdError + Send + Sync>>,
-            #[cfg(all(not(error_generic_member_access), feature = "std"))]
-            object_backtrace: no_backtrace,
-        };
+    ) -> Self { unreachable!() 
 
-        // Safety: BoxedError is repr(transparent) so it is okay for the vtable
-        // to allow casting to Box<dyn StdError + Send + Sync>.
-        unsafe { Error::construct(error, vtable, backtrace) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Takes backtrace as argument rather than capturing it here so that the
     // user sees one fewer layer of wrapping noise in the backtrace.
@@ -411,9 +411,9 @@ impl Error {
     /// anyhow = { version = "1.0", features = ["backtrace"] }
     /// ```
     #[cfg(feature = "std")]
-    pub fn backtrace(&self) -> &Backtrace {
-        unsafe { ErrorImpl::backtrace(self.inner.by_ref()) }
-    }
+    pub fn backtrace(&self) -> &Backtrace { unreachable!() 
+
+}
 
     /// An iterator of the chain of source errors contained by this Error.
     ///
@@ -550,16 +550,16 @@ impl Error {
     pub fn downcast_mut<E>(&mut self) -> Option<&mut E>
     where
         E: Display + Debug + Send + Sync + 'static,
-    {
-        let target = TypeId::of::<E>();
-        unsafe {
-            // Use vtable to find NonNull<()> which points to a value of type E
-            // somewhere inside the data structure.
-            let addr =
-                (vtable(self.inner.ptr).object_downcast)(self.inner.by_ref(), target)?.by_mut();
-            Some(addr.cast::<E>().deref_mut())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Convert to a standard library error trait object.
     ///
@@ -644,19 +644,19 @@ impl Error {
     #[must_use]
     pub fn reallocate_into_boxed_dyn_error_without_backtrace(
         self,
-    ) -> Box<dyn StdError + Send + Sync + 'static> {
-        let outer = ManuallyDrop::new(self);
-        unsafe {
-            // Use vtable to attach E's native StdError vtable for the right
-            // original type E.
-            (vtable(outer.inner.ptr).object_reallocate_boxed)(outer.inner)
-        }
-    }
+    ) -> Box<dyn StdError + Send + Sync + 'static> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(error_generic_member_access)]
-    pub(crate) fn provide<'a>(&'a self, request: &mut Request<'a>) {
-        unsafe { ErrorImpl::provide(self.inner.by_ref(), request) }
-    }
+    pub(crate) fn provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 
     // Called by thiserror when you have `#[source] anyhow::Error`. This provide
     // implementation includes the anyhow::Error's Backtrace if any, unlike
@@ -665,9 +665,9 @@ impl Error {
     // anyhow::Error.
     #[cfg(error_generic_member_access)]
     #[doc(hidden)]
-    pub fn thiserror_provide<'a>(&'a self, request: &mut Request<'a>) {
-        Self::provide(self, request);
-    }
+    pub fn thiserror_provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
@@ -686,16 +686,16 @@ where
 impl Deref for Error {
     type Target = dyn StdError + Send + Sync + 'static;
 
-    fn deref(&self) -> &Self::Target {
-        unsafe { ErrorImpl::error(self.inner.by_ref()) }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl DerefMut for Error {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        unsafe { ErrorImpl::error_mut(self.inner.by_mut()) }
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl Display for Error {
@@ -945,15 +945,15 @@ impl ErrorImpl {
     }
 
     #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
-    pub(crate) unsafe fn error_mut(this: Mut<Self>) -> &mut (dyn StdError + Send + Sync + 'static) {
-        // Use vtable to attach E's native StdError vtable for the right
-        // original type E.
-        unsafe {
-            (vtable(this.ptr).object_ref)(this.by_ref())
-                .by_mut()
-                .deref_mut()
-        }
-    }
+    pub(crate) unsafe fn error_mut(this: Mut<Self>) -> &mut (dyn StdError + Send + Sync + 'static) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "std")]
     pub(crate) unsafe fn backtrace(this: Ref<Self>) -> &Backtrace {
@@ -973,12 +973,12 @@ impl ErrorImpl {
     }
 
     #[cfg(error_generic_member_access)]
-    unsafe fn provide<'a>(this: Ref<'a, Self>, request: &mut Request<'a>) {
-        if let Some(backtrace) = unsafe { &this.deref().backtrace } {
-            nightly::provide_ref_backtrace(request, backtrace);
-        }
-        nightly::provide(unsafe { Self::error(this) }, request);
-    }
+    unsafe fn provide<'a>(this: Ref<'a, Self>, request: &mut Request<'a>) { unreachable!() 
+
+
+
+
+}
 
     #[cold]
     pub(crate) unsafe fn chain(this: Ref<Self>) -> Chain {
@@ -995,9 +995,9 @@ where
     }
 
     #[cfg(error_generic_member_access)]
-    fn provide<'a>(&'a self, request: &mut Request<'a>) {
-        unsafe { ErrorImpl::provide(self.erase(), request) }
-    }
+    fn provide<'a>(&'a self, request: &mut Request<'a>) { unreachable!() 
+
+}
 }
 
 impl<E> Debug for ErrorImpl<E>
@@ -1029,31 +1029,31 @@ impl From<Error> for Box<dyn StdError + Send + Sync + 'static> {
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl From<Error> for Box<dyn StdError + Send + 'static> {
     #[cold]
-    fn from(error: Error) -> Self {
-        error.into_boxed_dyn_error()
-    }
+    fn from(error: Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl From<Error> for Box<dyn StdError + 'static> {
     #[cold]
-    fn from(error: Error) -> Self {
-        error.into_boxed_dyn_error()
-    }
+    fn from(error: Error) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl AsRef<dyn StdError + Send + Sync> for Error {
-    fn as_ref(&self) -> &(dyn StdError + Send + Sync + 'static) {
-        &**self
-    }
+    fn as_ref(&self) -> &(dyn StdError + Send + Sync + 'static) { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl AsRef<dyn StdError> for Error {
-    fn as_ref(&self) -> &(dyn StdError + 'static) {
-        &**self
-    }
+    fn as_ref(&self) -> &(dyn StdError + 'static) { unreachable!() 
+
+}
 }
 
 impl UnwindSafe for Error {}

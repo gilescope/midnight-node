@@ -342,27 +342,27 @@ impl Prefix {
     /// assert_eq!("GIGA", Prefix::Giga.upper());
     /// assert_eq!("GIBI", Prefix::Gibi.upper());
     /// ```
-    pub fn upper(self) -> &'static str {
-        use self::Prefix::*;
-        match self {
-            Kilo => "KILO",
-            Mega => "MEGA",
-            Giga => "GIGA",
-            Tera => "TERA",
-            Peta => "PETA",
-            Exa => "EXA",
-            Zetta => "ZETTA",
-            Yotta => "YOTTA",
-            Kibi => "KIBI",
-            Mebi => "MEBI",
-            Gibi => "GIBI",
-            Tebi => "TEBI",
-            Pebi => "PEBI",
-            Exbi => "EXBI",
-            Zebi => "ZEBI",
-            Yobi => "YOBI",
-        }
-    }
+    pub fn upper(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the name with the first letter capitalised, such as “Mega”.
     ///
@@ -374,27 +374,27 @@ impl Prefix {
     /// assert_eq!("Giga", Prefix::Giga.caps());
     /// assert_eq!("Gibi", Prefix::Gibi.caps());
     /// ```
-    pub fn caps(self) -> &'static str {
-        use self::Prefix::*;
-        match self {
-            Kilo => "Kilo",
-            Mega => "Mega",
-            Giga => "Giga",
-            Tera => "Tera",
-            Peta => "Peta",
-            Exa => "Exa",
-            Zetta => "Zetta",
-            Yotta => "Yotta",
-            Kibi => "Kibi",
-            Mebi => "Mebi",
-            Gibi => "Gibi",
-            Tebi => "Tebi",
-            Pebi => "Pebi",
-            Exbi => "Exbi",
-            Zebi => "Zebi",
-            Yobi => "Yobi",
-        }
-    }
+    pub fn caps(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the name in lowercase, such as “giga”.
     ///
@@ -406,27 +406,27 @@ impl Prefix {
     /// assert_eq!("giga", Prefix::Giga.lower());
     /// assert_eq!("gibi", Prefix::Gibi.lower());
     /// ```
-    pub fn lower(self) -> &'static str {
-        use self::Prefix::*;
-        match self {
-            Kilo => "kilo",
-            Mega => "mega",
-            Giga => "giga",
-            Tera => "tera",
-            Peta => "peta",
-            Exa => "exa",
-            Zetta => "zetta",
-            Yotta => "yotta",
-            Kibi => "kibi",
-            Mebi => "mebi",
-            Gibi => "gibi",
-            Tebi => "tebi",
-            Pebi => "pebi",
-            Exbi => "exbi",
-            Zebi => "zebi",
-            Yobi => "yobi",
-        }
-    }
+    pub fn lower(self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the short-hand symbol, such as “T” (for “tera”).
     ///
@@ -480,9 +480,9 @@ impl Amounts for f32 {
     const NUM_1000: Self = 1000_f32;
     const NUM_1024: Self = 1024_f32;
 
-    fn is_negative(self) -> bool {
-        self.is_sign_negative()
-    }
+    fn is_negative(self) -> bool { unreachable!() 
+
+}
 }
 
 impl Amounts for f64 {

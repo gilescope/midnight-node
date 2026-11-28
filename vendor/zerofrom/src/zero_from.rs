@@ -67,38 +67,38 @@ pub trait ZeroFrom<'zf, C: ?Sized>: 'zf {
 #[cfg(feature = "alloc")]
 impl<'zf> ZeroFrom<'zf, str> for Cow<'zf, str> {
     #[inline]
-    fn zero_from(other: &'zf str) -> Self {
-        Cow::Borrowed(other)
-    }
+    fn zero_from(other: &'zf str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'zf> ZeroFrom<'zf, String> for Cow<'zf, str> {
     #[inline]
-    fn zero_from(other: &'zf String) -> Self {
-        Cow::Borrowed(other)
-    }
+    fn zero_from(other: &'zf String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'zf> ZeroFrom<'zf, str> for &'zf str {
     #[inline]
-    fn zero_from(other: &'zf str) -> Self {
-        other
-    }
+    fn zero_from(other: &'zf str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'zf> ZeroFrom<'zf, String> for &'zf str {
     #[inline]
-    fn zero_from(other: &'zf String) -> Self {
-        other
-    }
+    fn zero_from(other: &'zf String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'zf, C, T: ZeroFrom<'zf, C>> ZeroFrom<'zf, Option<C>> for Option<T> {
-    fn zero_from(other: &'zf Option<C>) -> Self {
-        other.as_ref().map(|c| <T as ZeroFrom<C>>::zero_from(c))
-    }
+    fn zero_from(other: &'zf Option<C>) -> Self { unreachable!() 
+
+}
 }
 
 // These duplicate the functionality from above and aren't quite necessary due
@@ -110,27 +110,27 @@ impl<'zf, C, T: ZeroFrom<'zf, C>> ZeroFrom<'zf, Option<C>> for Option<T> {
 #[cfg(feature = "alloc")]
 impl<'zf, B: ToOwned + ?Sized> ZeroFrom<'zf, Cow<'_, B>> for Cow<'zf, B> {
     #[inline]
-    fn zero_from(other: &'zf Cow<'_, B>) -> Self {
-        Cow::Borrowed(other)
-    }
+    fn zero_from(other: &'zf Cow<'_, B>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'zf, T: ?Sized> ZeroFrom<'zf, &'_ T> for &'zf T {
     #[inline]
-    fn zero_from(other: &'zf &'_ T) -> &'zf T {
-        other
-    }
+    fn zero_from(other: &'zf &'_ T) -> &'zf T { unreachable!() 
+
+}
 }
 
 impl<'zf, T> ZeroFrom<'zf, [T]> for &'zf [T] {
     #[inline]
-    fn zero_from(other: &'zf [T]) -> &'zf [T] {
-        other
-    }
+    fn zero_from(other: &'zf [T]) -> &'zf [T] { unreachable!() 
+
+}
 }
 
 impl<'zf, T: ?Sized + 'zf> ZeroFrom<'zf, PhantomData<T>> for PhantomData<T> {
-    fn zero_from(other: &'zf PhantomData<T>) -> Self {
-        *other
-    }
+    fn zero_from(other: &'zf PhantomData<T>) -> Self { unreachable!() 
+
+}
 }

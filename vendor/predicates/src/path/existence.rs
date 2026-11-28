@@ -22,36 +22,36 @@ pub struct ExistencePredicate {
 }
 
 impl Predicate<path::Path> for ExistencePredicate {
-    fn eval(&self, path: &path::Path) -> bool {
-        path.exists() == self.exists
-    }
+    fn eval(&self, path: &path::Path) -> bool { unreachable!() 
+
+}
 
     fn find_case<'a>(
         &'a self,
         expected: bool,
         variable: &path::Path,
-    ) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable).map(|case| {
-            case.add_product(reflection::Product::new(
-                "var",
-                variable.display().to_string(),
-            ))
-        })
-    }
+    ) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl reflection::PredicateReflection for ExistencePredicate {}
 
 impl fmt::Display for ExistencePredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(
-            f,
-            "{}({})",
-            palette.description(if self.exists { "exists" } else { "missing" }),
-            palette.var("var")
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Creates a new `Predicate` that ensures the path exists.
@@ -65,8 +65,8 @@ impl fmt::Display for ExistencePredicate {
 /// let predicate_fn = predicate::path::exists();
 /// assert_eq!(true, predicate_fn.eval(Path::new("Cargo.toml")));
 /// ```
-pub fn exists() -> ExistencePredicate {
-    ExistencePredicate { exists: true }
+pub fn exists() -> ExistencePredicate { unreachable!() 
+
 }
 
 /// Creates a new `Predicate` that ensures the path doesn't exist.
@@ -80,6 +80,6 @@ pub fn exists() -> ExistencePredicate {
 /// let predicate_fn = predicate::path::missing();
 /// assert_eq!(true, predicate_fn.eval(Path::new("non-existent-file.foo")));
 /// ```
-pub fn missing() -> ExistencePredicate {
-    ExistencePredicate { exists: false }
+pub fn missing() -> ExistencePredicate { unreachable!() 
+
 }

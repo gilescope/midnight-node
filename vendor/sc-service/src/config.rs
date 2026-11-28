@@ -158,12 +158,12 @@ pub enum KeystoreConfig {
 
 impl KeystoreConfig {
 	/// Returns the path for the keystore.
-	pub fn path(&self) -> Option<&Path> {
-		match self {
-			Self::Path { path, .. } => Some(path),
-			Self::InMemory => None,
-		}
-	}
+	pub fn path(&self) -> Option<&Path> { unreachable!() 
+
+
+
+
+}
 }
 /// Configuration of the database of the client.
 #[derive(Debug, Clone, Default)]
@@ -361,12 +361,12 @@ pub struct ExecutorConfiguration {
 }
 
 impl Default for ExecutorConfiguration {
-	fn default() -> Self {
-		Self {
-			wasm_method: WasmExecutionMethod::default(),
-			max_runtime_instances: 8,
-			default_heap_pages: None,
-			runtime_cache_size: 2,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

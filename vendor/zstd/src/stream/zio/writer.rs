@@ -189,32 +189,32 @@ where
     }
 
     /// Gives a reference to the inner writer.
-    pub fn writer(&self) -> &W {
-        &self.writer
-    }
+    pub fn writer(&self) -> &W { unreachable!() 
+
+}
 
     /// Gives a mutable reference to the inner writer.
-    pub fn writer_mut(&mut self) -> &mut W {
-        &mut self.writer
-    }
+    pub fn writer_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Gives a reference to the inner operation.
-    pub fn operation(&self) -> &D {
-        &self.operation
-    }
+    pub fn operation(&self) -> &D { unreachable!() 
+
+}
 
     /// Gives a mutable reference to the inner operation.
-    pub fn operation_mut(&mut self) -> &mut D {
-        &mut self.operation
-    }
+    pub fn operation_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 
     /// Returns `true` if the last call into the wrapped writer panicked.
     ///
     /// Calling the writer again would likely panic again, which aborts the
     /// process if it happens during unwinding.
-    pub(crate) fn panicked(&self) -> bool {
-        self.panicked
-    }
+    pub(crate) fn panicked(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the offset in the current buffer. Only useful for debugging.
     #[cfg(test)]
@@ -283,29 +283,29 @@ where
         }
     }
 
-    fn flush(&mut self) -> io::Result<()> {
-        let mut finished = self.finished;
-        loop {
-            // If the output is blocked or has an error, return now.
-            self.write_from_offset()?;
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
 
-            if finished {
-                break;
-            }
 
-            let hint = self.with_buffer(|dst, op| op.flush(dst));
 
-            self.offset = 0;
-            let hint = hint?;
 
-            finished = hint == 0;
-        }
 
-        self.panicked = true;
-        let result = self.writer.flush();
-        self.panicked = false;
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

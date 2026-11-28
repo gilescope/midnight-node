@@ -91,12 +91,12 @@ where
 {
     /// Construct a new `CacheBuilder` that will be used to build a `Cache` or
     /// `SegmentedCache` holding up to `max_capacity` entries.
-    pub fn new(max_capacity: u64) -> Self {
-        Self {
-            max_capacity: Some(max_capacity),
-            ..Default::default()
-        }
-    }
+    pub fn new(max_capacity: u64) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the number of segments of the cache.
     ///
@@ -106,23 +106,23 @@ where
     pub fn segments(
         self,
         num_segments: usize,
-    ) -> CacheBuilder<K, V, SegmentedCache<K, V, RandomState>> {
-        assert!(num_segments != 0);
+    ) -> CacheBuilder<K, V, SegmentedCache<K, V, RandomState>> { unreachable!() 
 
-        CacheBuilder {
-            name: self.name,
-            max_capacity: self.max_capacity,
-            initial_capacity: self.initial_capacity,
-            num_segments: Some(num_segments),
-            weigher: self.weigher,
-            eviction_listener: self.eviction_listener,
-            eviction_listener_conf: self.eviction_listener_conf,
-            expiration_policy: self.expiration_policy,
-            invalidator_enabled: self.invalidator_enabled,
-            thread_pool_enabled: self.thread_pool_enabled,
-            cache_type: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds a `Cache<K, V>`.
     ///
@@ -223,22 +223,22 @@ where
     pub fn build_with_hasher<S>(self, hasher: S) -> Cache<K, V, S>
     where
         S: BuildHasher + Clone + Send + Sync + 'static,
-    {
-        let exp = &self.expiration_policy;
-        builder_utils::ensure_expirations_or_panic(exp.time_to_live(), exp.time_to_idle());
-        Cache::with_everything(
-            self.name,
-            self.max_capacity,
-            self.initial_capacity,
-            hasher,
-            self.weigher,
-            self.eviction_listener,
-            self.eviction_listener_conf,
-            self.expiration_policy,
-            self.invalidator_enabled,
-            builder_utils::housekeeper_conf(self.thread_pool_enabled),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> CacheBuilder<K, V, SegmentedCache<K, V, RandomState>>
@@ -256,24 +256,24 @@ where
     /// Panics if configured with either `time_to_live` or `time_to_idle` higher than
     /// 1000 years. This is done to protect against overflow when computing key
     /// expiration.
-    pub fn build(self) -> SegmentedCache<K, V, RandomState> {
-        let build_hasher = RandomState::default();
-        let exp = &self.expiration_policy;
-        builder_utils::ensure_expirations_or_panic(exp.time_to_live(), exp.time_to_idle());
-        SegmentedCache::with_everything(
-            self.name,
-            self.max_capacity,
-            self.initial_capacity,
-            self.num_segments.unwrap(),
-            build_hasher,
-            self.weigher,
-            self.eviction_listener,
-            self.eviction_listener_conf,
-            self.expiration_policy,
-            self.invalidator_enabled,
-            builder_utils::housekeeper_conf(self.thread_pool_enabled),
-        )
-    }
+    pub fn build(self) -> SegmentedCache<K, V, RandomState> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds a `SegmentedCache<K, V, S>` with the given `hasher`.
     ///
@@ -347,34 +347,34 @@ where
     pub fn build_with_hasher<S>(self, hasher: S) -> SegmentedCache<K, V, S>
     where
         S: BuildHasher + Clone + Send + Sync + 'static,
-    {
-        let exp = &self.expiration_policy;
-        builder_utils::ensure_expirations_or_panic(exp.time_to_live(), exp.time_to_idle());
-        SegmentedCache::with_everything(
-            self.name,
-            self.max_capacity,
-            self.initial_capacity,
-            self.num_segments.unwrap(),
-            hasher,
-            self.weigher,
-            self.eviction_listener,
-            self.eviction_listener_conf,
-            self.expiration_policy,
-            self.invalidator_enabled,
-            builder_utils::housekeeper_conf(true),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, C> CacheBuilder<K, V, C> {
     /// Sets the name of the cache. Currently the name is used for identification
     /// only in logging messages.
-    pub fn name(self, name: &str) -> Self {
-        Self {
-            name: Some(name.to_string()),
-            ..self
-        }
-    }
+    pub fn name(self, name: &str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the max capacity of the cache.
     pub fn max_capacity(self, max_capacity: u64) -> Self {
@@ -385,23 +385,23 @@ impl<K, V, C> CacheBuilder<K, V, C> {
     }
 
     /// Sets the initial capacity (number of entries) of the cache.
-    pub fn initial_capacity(self, number_of_entries: usize) -> Self {
-        Self {
-            initial_capacity: Some(number_of_entries),
-            ..self
-        }
-    }
+    pub fn initial_capacity(self, number_of_entries: usize) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the weigher closure to the cache.
     ///
     /// The closure should take `&K` and `&V` as the arguments and returns a `u32`
     /// representing the relative size of the entry.
-    pub fn weigher(self, weigher: impl Fn(&K, &V) -> u32 + Send + Sync + 'static) -> Self {
-        Self {
-            weigher: Some(Arc::new(weigher)),
-            ..self
-        }
-    }
+    pub fn weigher(self, weigher: impl Fn(&K, &V) -> u32 + Send + Sync + 'static) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the eviction listener closure to the cache.
     ///
@@ -421,13 +421,13 @@ impl<K, V, C> CacheBuilder<K, V, C> {
     pub fn eviction_listener(
         self,
         listener: impl Fn(Arc<K>, V, RemovalCause) + Send + Sync + 'static,
-    ) -> Self {
-        Self {
-            eviction_listener: Some(Arc::new(listener)),
-            eviction_listener_conf: Some(Default::default()),
-            ..self
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the eviction listener closure to the cache with a custom
     /// [`Configuration`][conf]. Use this method if you want to change the delivery
@@ -449,13 +449,13 @@ impl<K, V, C> CacheBuilder<K, V, C> {
         self,
         listener: impl Fn(Arc<K>, V, RemovalCause) + Send + Sync + 'static,
         conf: notification::Configuration,
-    ) -> Self {
-        Self {
-            eviction_listener: Some(Arc::new(listener)),
-            eviction_listener_conf: Some(conf),
-            ..self
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the time to live of the cache.
     ///
@@ -496,11 +496,11 @@ impl<K, V, C> CacheBuilder<K, V, C> {
     ///
     /// [per-entry-expiration-example]:
     ///     ./struct.Cache.html#per-entry-expiration-policy
-    pub fn expire_after(self, expiry: impl Expiry<K, V> + Send + Sync + 'static) -> Self {
-        let mut builder = self;
-        builder.expiration_policy.set_expiry(Arc::new(expiry));
-        builder
-    }
+    pub fn expire_after(self, expiry: impl Expiry<K, V> + Send + Sync + 'static) -> Self { unreachable!() 
+
+
+
+}
 
     /// Enables support for [Cache::invalidate_entries_if][cache-invalidate-if]
     /// method.
@@ -509,12 +509,12 @@ impl<K, V, C> CacheBuilder<K, V, C> {
     /// `invalidate_entries_if` method.
     ///
     /// [cache-invalidate-if]: ./struct.Cache.html#method.invalidate_entries_if
-    pub fn support_invalidation_closures(self) -> Self {
-        Self {
-            invalidator_enabled: true,
-            ..self
-        }
-    }
+    pub fn support_invalidation_closures(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Specify whether or not to enable the thread pool for housekeeping tasks.
     /// These tasks include removing expired entries and updating the LRU queue and
@@ -525,12 +525,12 @@ impl<K, V, C> CacheBuilder<K, V, C> {
     ///
     /// NOTE: The default value will be changed to `false` in a future release
     /// (v0.12.0 or v0.13.0).
-    pub fn thread_pool_enabled(self, v: bool) -> Self {
-        Self {
-            thread_pool_enabled: v,
-            ..self
-        }
-    }
+    pub fn thread_pool_enabled(self, v: bool) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

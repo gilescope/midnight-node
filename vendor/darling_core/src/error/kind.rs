@@ -168,49 +168,49 @@ impl ErrorUnknownValue {
     where
         T: AsRef<str> + 'a,
         I: IntoIterator<Item = &'a T>,
-    {
-        let alts = alternates.into_iter().collect::<Vec<_>>();
-        self.alts
-            .extend(alts.iter().map(|s| s.as_ref().to_string()));
-        if let Some(bna) = did_you_mean(&self.value, alts) {
-            if let Some(current) = &self.did_you_mean {
-                if bna.0 > current.0 {
-                    self.did_you_mean = Some(bna);
-                }
-            } else {
-                self.did_you_mean = Some(bna);
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "diagnostics")]
-    pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic {
-        let mut diag = span
-            .unwrap_or_else(::proc_macro2::Span::call_site)
-            .unwrap()
-            .error(self.top_line());
+    pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic { unreachable!() 
 
-        if let Some((_, alt_name)) = self.did_you_mean {
-            diag = diag.help(format!("did you mean `{}`?", alt_name));
-        }
 
-        if !self.alts.is_empty() {
-            let mut alts = String::new();
 
-            // Per documentation, formatting is infallible unless underlying stream closes
-            // https://doc.rust-lang.org/std/fmt/struct.Error.html
-            write_delimited(&mut alts, self.alts.iter().map(Quoted::backticks), ", ")
-                .expect("writing to a string never fails");
-            diag = diag.help(format!("available values: {}", alts));
-        }
 
-        diag
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "diagnostics")]
-    fn top_line(&self) -> String {
-        format!("Unknown {}: `{}`", self.noun, self.value)
-    }
+    fn top_line(&self) -> String { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ErrorUnknownValue {
@@ -250,8 +250,8 @@ fn did_you_mean<'a, T, I>(_field: &str, _alternates: I) -> Option<(f64, String)>
 where
     T: AsRef<str> + 'a,
     I: IntoIterator<Item = &'a T>,
-{
-    None
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

@@ -102,15 +102,15 @@ pub trait IntoPoolError: std::error::Error + Send + Sized + Sync {
 	/// This implementation is optional and used only to
 	/// provide more descriptive error messages for end users
 	/// of RPC API.
-	fn into_pool_error(self) -> std::result::Result<Error, Self> {
-		Err(self)
-	}
+	fn into_pool_error(self) -> std::result::Result<Error, Self> { unreachable!() 
+
+}
 }
 
 impl IntoPoolError for Error {
-	fn into_pool_error(self) -> std::result::Result<Error, Self> {
-		Ok(self)
-	}
+	fn into_pool_error(self) -> std::result::Result<Error, Self> { unreachable!() 
+
+}
 }
 
 /// Provide a representation of the underlying instance as a prometheus metric label.
@@ -124,7 +124,7 @@ pub trait IntoMetricsLabel {
 }
 
 impl IntoMetricsLabel for Error {
-	fn label(&self) -> String {
-		self.as_ref().to_string()
-	}
+	fn label(&self) -> String { unreachable!() 
+
+}
 }

@@ -63,12 +63,12 @@ where
     Resolver: TypeResolver<TypeId = Info::TypeId>,
     V: scale_decode::Visitor<TypeResolver = Resolver>,
     V::Error: core::fmt::Debug,
-{
-    let view_function_info = info
-        .view_function_info(pallet_name, function_name)
-        .map_err(|e| ViewFunctionDecodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    decode_view_function_response_with_info(cursor, &view_function_info, type_resolver, visitor)
+
+
+
+
 }
 
 /// Decode a View Function response.
@@ -88,13 +88,13 @@ pub fn decode_view_function_response_with_info<'scale, 'resolver, V>(
 where
     V: scale_decode::Visitor,
     V::Error: core::fmt::Debug,
-{
-    let response_id = view_function_info.output_id.clone();
+{ unreachable!() 
 
-    decode_with_error_tracing(cursor, response_id.clone(), type_resolver, visitor).map_err(|e| {
-        ViewFunctionDecodeError::CannotDecodeValue {
-            ty: response_id,
-            reason: e,
-        }
-    })
+
+
+
+
+
+
+
 }

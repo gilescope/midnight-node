@@ -130,13 +130,13 @@ pub trait RetryableError {
 }
 
 impl RetryableError for ProtoError {
-    fn should_retry(&self) -> bool {
-        true
-    }
+    fn should_retry(&self) -> bool { unreachable!() 
 
-    fn attempted(&self) -> bool {
-        !matches!(self.kind(), ProtoErrorKind::Busy)
-    }
+}
+
+    fn attempted(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

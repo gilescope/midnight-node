@@ -38,13 +38,13 @@ impl RunnerSpec {
         self.include = include;
     }
 
-    pub(crate) fn default_bin(&mut self, bin: Option<crate::schema::Bin>) {
-        self.default_bin = bin;
-    }
+    pub(crate) fn default_bin(&mut self, bin: Option<crate::schema::Bin>) { unreachable!() 
 
-    pub(crate) fn timeout(&mut self, time: Option<std::time::Duration>) {
-        self.timeout = time;
-    }
+}
+
+    pub(crate) fn timeout(&mut self, time: Option<std::time::Duration>) { unreachable!() 
+
+}
 
     pub(crate) fn env(&mut self, key: impl Into<String>, value: impl Into<String>) {
         self.env.add.insert(key.into(), value.into());

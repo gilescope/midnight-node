@@ -10,14 +10,14 @@ impl Maestro {
         dex: impl Display,
         pair: impl Display,
         parameters: Option<DexPairOHLCParameters>,
-    ) -> Result<Vec<DexPairOHLC>, Box<dyn Error>> {
-        let ps = parameters
-            .and_then(|p| serde_qs::to_string(&p).ok())
-            .map(|x| format!("?{x}"))
-            .unwrap_or_default();
-        let url = format!("/markets/dexs/ohlc/{dex}/{pair}{ps}");
-        let resp = self.get(&url).await?;
+    ) -> Result<Vec<DexPairOHLC>, Box<dyn Error>> { unreachable!() 
 
-        serde_json::from_str(&resp).map_err(|e| Box::new(e) as Box<dyn Error>)
-    }
+
+
+
+
+
+
+
+}
 }

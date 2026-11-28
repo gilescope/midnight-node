@@ -11,24 +11,24 @@ impl Seed {
     pub const SIZE: usize = 64;
 
     /// Create a new seed from the given bytes.
-    pub fn new(bytes: [u8; Seed::SIZE]) -> Self {
-        Seed(bytes)
-    }
+    pub fn new(bytes: [u8; Seed::SIZE]) -> Self { unreachable!() 
+
+}
 
     /// Get the inner secret byte slice
-    pub fn as_bytes(&self) -> &[u8; Seed::SIZE] {
-        &self.0
-    }
+    pub fn as_bytes(&self) -> &[u8; Seed::SIZE] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Seed {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Drop for Seed {
-    fn drop(&mut self) {
-        self.0.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }

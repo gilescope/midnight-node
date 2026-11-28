@@ -51,11 +51,11 @@ impl UriTemplateString {
     /// function itself may result in undefined behavior.
     #[inline]
     #[must_use]
-    pub unsafe fn new_unchecked(s: alloc::string::String) -> Self {
-        // SAFETY: `new_unchecked` requires the same precondition
-        // as `new_always_unchecked`.
-        unsafe { Self::new_always_unchecked(s) }
-    }
+    pub unsafe fn new_unchecked(s: alloc::string::String) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new string without any validation.
     ///
@@ -70,182 +70,182 @@ impl UriTemplateString {
     /// function itself may result in undefined behavior.
     #[inline]
     #[must_use]
-    pub(super) unsafe fn new_always_unchecked(s: alloc::string::String) -> Self {
-        // The construction itself can be written in safe Rust, but
-        // every other place including unsafe functions expects
-        // `self.inner` to be syntactically valid as `Self`. In order to
-        // make them safe, the construction should validate the value
-        // or at least should require users to validate the value by
-        // making the function `unsafe`.
-        Self { inner: s }
-    }
+    pub(super) unsafe fn new_always_unchecked(s: alloc::string::String) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Checks if the given string content is valid as `Self`.
-    pub(super) fn validate(s: &str) -> Result<(), Error> {
-        validate_template_str(s)
-    }
+    pub(super) fn validate(s: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Shrinks the capacity of the inner buffer to match its length.
     #[inline]
-    pub fn shrink_to_fit(&mut self) {
-        self.inner.shrink_to_fit()
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+}
 
     /// Returns the internal buffer capacity in bytes.
     #[inline]
     #[must_use]
-    pub fn capacity(&self) -> usize {
-        self.inner.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the borrowed IRI string slice.
     ///
     /// This is equivalent to `&*self`.
     #[inline]
     #[must_use]
-    pub fn as_slice(&self) -> &UriTemplateStr {
-        self.as_ref()
-    }
+    pub fn as_slice(&self) -> &UriTemplateStr { unreachable!() 
+
+}
 
     /// Appends the template string.
     #[inline]
-    pub fn append(&mut self, other: &UriTemplateStr) {
-        self.inner.push_str(other.as_str());
-        debug_assert_eq!(Self::validate(self.as_str()), Ok(()));
-    }
+    pub fn append(&mut self, other: &UriTemplateStr) { unreachable!() 
+
+
+}
 }
 
 impl AsRef<str> for UriTemplateString {
     #[inline]
-    fn as_ref(&self) -> &str {
-        &self.inner
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<UriTemplateStr> for UriTemplateString {
     #[inline]
-    fn as_ref(&self) -> &UriTemplateStr {
-        // SAFETY: `UriTemplateString and `UriTemplateStr` requires same validation,
-        // so the content of `self: &UriTemplateString` must be valid as `UriTemplateStr`.
-        unsafe { UriTemplateStr::new_always_unchecked(AsRef::<str>::as_ref(self)) }
-    }
+    fn as_ref(&self) -> &UriTemplateStr { unreachable!() 
+
+
+
+}
 }
 
 impl core::borrow::Borrow<str> for UriTemplateString {
     #[inline]
-    fn borrow(&self) -> &str {
-        self.as_ref()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl core::borrow::Borrow<UriTemplateStr> for UriTemplateString {
     #[inline]
-    fn borrow(&self) -> &UriTemplateStr {
-        self.as_ref()
-    }
+    fn borrow(&self) -> &UriTemplateStr { unreachable!() 
+
+}
 }
 
 impl ToOwned for UriTemplateStr {
     type Owned = UriTemplateString;
 
     #[inline]
-    fn to_owned(&self) -> Self::Owned {
-        self.into()
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 impl From<&'_ UriTemplateStr> for UriTemplateString {
     #[inline]
-    fn from(s: &UriTemplateStr) -> Self {
-        // This is safe because `s` must be valid.
-        Self {
-            inner: alloc::string::String::from(s.as_str()),
-        }
-    }
+    fn from(s: &UriTemplateStr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<UriTemplateString> for alloc::string::String {
     #[inline]
-    fn from(s: UriTemplateString) -> Self {
-        s.inner
-    }
+    fn from(s: UriTemplateString) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<UriTemplateString> for Cow<'a, UriTemplateStr> {
     #[inline]
-    fn from(s: UriTemplateString) -> Cow<'a, UriTemplateStr> {
-        Cow::Owned(s)
-    }
+    fn from(s: UriTemplateString) -> Cow<'a, UriTemplateStr> { unreachable!() 
+
+}
 }
 
 impl From<UriTemplateString> for Box<UriTemplateStr> {
     #[inline]
-    fn from(s: UriTemplateString) -> Box<UriTemplateStr> {
-        let inner: String = s.into();
-        let buf = Box::<str>::from(inner);
-        // SAFETY: `UriTemplateStr` has `repr(transparent)` attribute, so
-        // the memory layouts of `Box<str>` and `Box<UriTemplateStr>` are
-        // compatible. Additionally, `UriTemplateString` and `UriTemplateStr`
-        // require the same syntax.
-        unsafe {
-            let raw: *mut str = Box::into_raw(buf);
-            Box::<UriTemplateStr>::from_raw(raw as *mut UriTemplateStr)
-        }
-    }
+    fn from(s: UriTemplateString) -> Box<UriTemplateStr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<&'_ str> for UriTemplateString {
     type Error = Error;
 
     #[inline]
-    fn try_from(s: &str) -> Result<Self, Self::Error> {
-        <&UriTemplateStr>::try_from(s).map(Into::into)
-    }
+    fn try_from(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&'_ [u8]> for UriTemplateString {
     type Error = Error;
 
     #[inline]
-    fn try_from(bytes: &[u8]) -> Result<Self, Self::Error> {
-        let s = core::str::from_utf8(bytes)
-            .map_err(|e| Error::new(ErrorKind::InvalidUtf8, e.valid_up_to()))?;
-        <&UriTemplateStr>::try_from(s).map(Into::into)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl core::convert::TryFrom<alloc::string::String> for UriTemplateString {
     type Error = CreationError<String>;
 
     #[inline]
-    fn try_from(s: alloc::string::String) -> Result<Self, Self::Error> {
-        match <&UriTemplateStr>::try_from(s.as_str()) {
-            Ok(_) => {
-                // This is safe because `<&UriTemplateStr>::try_from(s)?` ensures
-                // that the string `s` is valid.
-                Ok(Self { inner: s })
-            }
-            Err(e) => Err(CreationError::new(e, s)),
-        }
-    }
+    fn try_from(s: alloc::string::String) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl alloc::str::FromStr for UriTemplateString {
     type Err = Error;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        TryFrom::try_from(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl core::ops::Deref for UriTemplateString {
     type Target = UriTemplateStr;
 
     #[inline]
-    fn deref(&self) -> &UriTemplateStr {
-        self.as_ref()
-    }
+    fn deref(&self) -> &UriTemplateStr { unreachable!() 
+
+}
 }
 
 impl_cmp!(str, UriTemplateStr, Cow<'_, str>);
@@ -258,9 +258,9 @@ impl_cmp!(str, String, UriTemplateString);
 
 impl fmt::Display for UriTemplateString {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Serde deserializer implementation.
@@ -286,26 +286,26 @@ mod __serde_owned {
         type Value = UriTemplateString;
 
         #[inline]
-        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.write_str("URI template string")
-        }
+        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         #[inline]
         fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            <UriTemplateString as TryFrom<&str>>::try_from(v).map_err(E::custom)
-        }
+        { unreachable!() 
+
+}
 
         #[cfg(feature = "serde")]
         #[inline]
         fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            <UriTemplateString as TryFrom<String>>::try_from(v).map_err(E::custom)
-        }
+        { unreachable!() 
+
+}
     }
 
     impl<'de> Deserialize<'de> for UriTemplateString {
@@ -313,8 +313,8 @@ mod __serde_owned {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_str(CustomStringVisitor)
-        }
+        { unreachable!() 
+
+}
     }
 }

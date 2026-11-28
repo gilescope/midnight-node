@@ -18,43 +18,43 @@ impl TxBuilder {
     pub async fn complete(
         &mut self,
         customized_tx: Option<TxBuilderBody>,
-    ) -> Result<&mut Self, WError> {
-        self.complete_sync(customized_tx)?;
-        match &self.evaluator {
-            Some(evaluator) => {
-                let network = match &self.tx_builder_body.network {
-                    Some(builder_network) => builder_network,
-                    None => &Network::Mainnet,
-                };
-                let inputs_for_evaluation: Vec<_> =
-                    self.inputs_for_evaluation.values().cloned().collect();
-                let tx_evaluation_result = evaluator
-                    .evaluate_tx(
-                        &self.serializer.tx_hex,
-                        &inputs_for_evaluation,
-                        &self.chained_txs.clone(),
-                        network,
-                        &SlotConfig::default(), // TODO: accept slot config as argument for evaluator
-                    )
-                    .await;
-                match tx_evaluation_result {
-                    Ok(actions) => self.update_redeemer(actions),
-                    Err(err) => {
-                        return Err(WError::new(
-                            "TxBuilder - complete",
-                            &format!(
-                        "Error evaluating transaction - tx_hex: [ {} ] , Error message: [ {:?} ]",
-                        self.tx_hex(),
-                        err
-                    ),
-                        ))
-                    }
-                }
-            }
-            None => self,
-        };
-        self.complete_sync(None)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///

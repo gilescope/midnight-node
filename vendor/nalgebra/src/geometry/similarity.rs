@@ -59,10 +59,10 @@ impl<T: Scalar + hash::Hash, R: hash::Hash, const D: usize> hash::Hash for Simil
 where
     Owned<T, Const<D>>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.isometry.hash(state);
-        self.scaling.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -86,37 +86,37 @@ where
 {
     /// Creates a new similarity from its rotational and translational parts.
     #[inline]
-    pub fn from_parts(translation: Translation<T, D>, rotation: R, scaling: T) -> Self {
-        Self::from_isometry(Isometry::from_parts(translation, rotation), scaling)
-    }
+    pub fn from_parts(translation: Translation<T, D>, rotation: R, scaling: T) -> Self { unreachable!() 
+
+}
 
     /// Creates a new similarity from its rotational and translational parts.
     #[inline]
-    pub fn from_isometry(isometry: Isometry<T, R, D>, scaling: T) -> Self {
-        assert!(!scaling.is_zero(), "The scaling factor must not be zero.");
+    pub fn from_isometry(isometry: Isometry<T, R, D>, scaling: T) -> Self { unreachable!() 
 
-        Self { isometry, scaling }
-    }
+
+
+}
 
     /// The scaling factor of this similarity transformation.
     #[inline]
-    pub fn set_scaling(&mut self, scaling: T) {
-        assert!(
-            !scaling.is_zero(),
-            "The similarity scaling factor must not be zero."
-        );
+    pub fn set_scaling(&mut self, scaling: T) { unreachable!() 
 
-        self.scaling = scaling;
-    }
+
+
+
+
+
+}
 }
 
 impl<T: Scalar, R, const D: usize> Similarity<T, R, D> {
     /// The scaling factor of this similarity transformation.
     #[inline]
     #[must_use]
-    pub fn scaling(&self) -> T {
-        self.scaling.clone()
-    }
+    pub fn scaling(&self) -> T { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> Similarity<T, R, D>
@@ -126,103 +126,103 @@ where
 {
     /// Creates a new similarity that applies only a scaling factor.
     #[inline]
-    pub fn from_scaling(scaling: T) -> Self {
-        Self::from_isometry(Isometry::identity(), scaling)
-    }
+    pub fn from_scaling(scaling: T) -> Self { unreachable!() 
+
+}
 
     /// Inverts `self`.
     #[inline]
     #[must_use = "Did you mean to use inverse_mut()?"]
-    pub fn inverse(&self) -> Self {
-        let mut res = self.clone();
-        res.inverse_mut();
-        res
-    }
+    pub fn inverse(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Inverts `self` in-place.
     #[inline]
-    pub fn inverse_mut(&mut self) {
-        self.scaling = T::one() / self.scaling.clone();
-        self.isometry.inverse_mut();
-        self.isometry.translation.vector *= self.scaling.clone();
-    }
+    pub fn inverse_mut(&mut self) { unreachable!() 
+
+
+
+}
 
     /// The similarity transformation that applies a scaling factor `scaling` before `self`.
     #[inline]
     #[must_use = "Did you mean to use prepend_scaling_mut()?"]
-    pub fn prepend_scaling(&self, scaling: T) -> Self {
-        assert!(
-            !scaling.is_zero(),
-            "The similarity scaling factor must not be zero."
-        );
+    pub fn prepend_scaling(&self, scaling: T) -> Self { unreachable!() 
 
-        Self::from_isometry(self.isometry.clone(), self.scaling.clone() * scaling)
-    }
+
+
+
+
+
+}
 
     /// The similarity transformation that applies a scaling factor `scaling` after `self`.
     #[inline]
     #[must_use = "Did you mean to use append_scaling_mut()?"]
-    pub fn append_scaling(&self, scaling: T) -> Self {
-        assert!(
-            !scaling.is_zero(),
-            "The similarity scaling factor must not be zero."
-        );
+    pub fn append_scaling(&self, scaling: T) -> Self { unreachable!() 
 
-        Self::from_parts(
-            Translation::from(&self.isometry.translation.vector * scaling.clone()),
-            self.isometry.rotation.clone(),
-            self.scaling.clone() * scaling,
-        )
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets `self` to the similarity transformation that applies a scaling factor `scaling` before `self`.
     #[inline]
-    pub fn prepend_scaling_mut(&mut self, scaling: T) {
-        assert!(
-            !scaling.is_zero(),
-            "The similarity scaling factor must not be zero."
-        );
+    pub fn prepend_scaling_mut(&mut self, scaling: T) { unreachable!() 
 
-        self.scaling *= scaling
-    }
+
+
+
+
+
+}
 
     /// Sets `self` to the similarity transformation that applies a scaling factor `scaling` after `self`.
     #[inline]
-    pub fn append_scaling_mut(&mut self, scaling: T) {
-        assert!(
-            !scaling.is_zero(),
-            "The similarity scaling factor must not be zero."
-        );
+    pub fn append_scaling_mut(&mut self, scaling: T) { unreachable!() 
 
-        self.isometry.translation.vector *= scaling.clone();
-        self.scaling *= scaling;
-    }
+
+
+
+
+
+
+}
 
     /// Appends to `self` the given translation in-place.
     #[inline]
-    pub fn append_translation_mut(&mut self, t: &Translation<T, D>) {
-        self.isometry.append_translation_mut(t)
-    }
+    pub fn append_translation_mut(&mut self, t: &Translation<T, D>) { unreachable!() 
+
+}
 
     /// Appends to `self` the given rotation in-place.
     #[inline]
-    pub fn append_rotation_mut(&mut self, r: &R) {
-        self.isometry.append_rotation_mut(r)
-    }
+    pub fn append_rotation_mut(&mut self, r: &R) { unreachable!() 
+
+}
 
     /// Appends in-place to `self` a rotation centered at the point `p`, i.e., the rotation that
     /// lets `p` invariant.
     #[inline]
-    pub fn append_rotation_wrt_point_mut(&mut self, r: &R, p: &Point<T, D>) {
-        self.isometry.append_rotation_wrt_point_mut(r, p)
-    }
+    pub fn append_rotation_wrt_point_mut(&mut self, r: &R, p: &Point<T, D>) { unreachable!() 
+
+}
 
     /// Appends in-place to `self` a rotation centered at the point with coordinates
     /// `self.translation`.
     #[inline]
-    pub fn append_rotation_wrt_center_mut(&mut self, r: &R) {
-        self.isometry.append_rotation_wrt_center_mut(r)
-    }
+    pub fn append_rotation_wrt_center_mut(&mut self, r: &R) { unreachable!() 
+
+}
 
     /// Transform the given point by this similarity.
     ///
@@ -241,9 +241,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Transform the given vector by this similarity, ignoring the translational
     /// component.
@@ -263,9 +263,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     /// Transform the given point by the inverse of this similarity. This may
     /// be cheaper than inverting the similarity and then transforming the
@@ -284,9 +284,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self.isometry.inverse_transform_point(pt) / self.scaling()
-    }
+    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Transform the given vector by the inverse of this similarity,
     /// ignoring the translational component. This may be cheaper than
@@ -305,9 +305,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self.isometry.inverse_transform_vector(v) / self.scaling()
-    }
+    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 }
 
 // NOTE: we don't require `R: Rotation<...>` here because this is not useful for the implementation
@@ -323,15 +323,15 @@ impl<T: SimdRealField, R, const D: usize> Similarity<T, R, D> {
         Const<D>: DimNameAdd<U1>,
         R: SubsetOf<OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    {
-        let mut res = self.isometry.to_homogeneous();
+    { unreachable!() 
 
-        for e in res.fixed_view_mut::<D, D>(0, 0).iter_mut() {
-            *e *= self.scaling.clone()
-        }
 
-        res
-    }
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> Eq for Similarity<T, R, D> where
@@ -344,9 +344,9 @@ where
     R: AbstractRotation<T, D> + PartialEq,
 {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.isometry == right.isometry && self.scaling == right.scaling
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField, R, const D: usize> AbsDiffEq for Similarity<T, R, D>
@@ -357,15 +357,15 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.isometry.abs_diff_eq(&other.isometry, epsilon.clone())
-            && self.scaling.abs_diff_eq(&other.scaling, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: RealField, R, const D: usize> RelativeEq for Similarity<T, R, D>
@@ -374,9 +374,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -384,13 +384,13 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.isometry
-            .relative_eq(&other.isometry, epsilon.clone(), max_relative.clone())
-            && self
-                .scaling
-                .relative_eq(&other.scaling, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: RealField, R, const D: usize> UlpsEq for Similarity<T, R, D>
@@ -399,16 +399,16 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.isometry
-            .ulps_eq(&other.isometry, epsilon.clone(), max_ulps)
-            && self.scaling.ulps_eq(&other.scaling, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /*
@@ -421,12 +421,12 @@ where
     T: RealField + fmt::Display,
     R: AbstractRotation<T, D> + fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let precision = f.precision().unwrap_or(3);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        writeln!(f, "Similarity {{")?;
-        write!(f, "{:.*}", precision, self.isometry)?;
-        write!(f, "Scaling: {:.*}", precision, self.scaling)?;
-        writeln!(f, "}}")
-    }
+
+
+
+
+
+}
 }

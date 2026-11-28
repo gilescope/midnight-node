@@ -60,14 +60,14 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         byte: &AssignedByte<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        // Digits in ascii are represented by the values in [48, 57].
-        // So substracting 48 gives the represented value.
-        let val = self.native_gadget.add_constant(layouter, &byte.into(), -F::from(48u64))?;
-        self.native_gadget
-            .assert_lower_than_fixed(layouter, &val, &BigUint::from(10u64))?;
-        Ok(val)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Given a string of ASCII digits as assigned bytes, returns the
     /// represented integer as an assigned native.
@@ -86,27 +86,27 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<AssignedNative<F>, Error> {
-        let native = &self.native_gadget;
-        let digit_capacity = (F::CAPACITY as f64 / 10f64.log2()) as usize;
-        let n = input.len();
-        assert!(
-            n < digit_capacity,
-            "Cannot parse intgers with more than {digit_capacity} digits"
-        );
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let mut terms = Vec::with_capacity(n);
-        let mut base = F::ONE;
-        for byte in input.iter().rev() {
-            let val = self.ascii_to_digit(layouter, byte)?;
-            terms.push((base, val));
-            base *= F::from(10u64);
-        }
 
-        let res = native.linear_combination(layouter, terms.as_slice(), F::ZERO)?;
 
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given an ASCII string of assigned bytes, representing a date in the
     /// specified format, returns `DD + 100 * MM + 10_000 * YYYY` as an
@@ -127,60 +127,60 @@ where
         input: &[AssignedByte<F>],
         format: (DateFormat, Separator),
         century_base: Option<&AssignedNative<F>>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let native = &self.native_gadget;
-        let n = input.len();
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        match format {
-            (DateFormat::YYMMDD, Separator::NoSep) => {
-                assert_eq!(n, 6, "Date format must be 6 characters long: YYMMDD");
-                let century_base =
-                    century_base.expect("YYMMDD format requires a century_base parameter");
-                self.date_to_int_short_year(layouter, input, century_base)
-            }
-            (DateFormat::YYMMDD, Separator::Sep(_)) => {
-                panic!("YYMMDD with separator is not supported")
-            }
-            _ => {
-                assert!(
-                    century_base.is_none(),
-                    "century_base is only used with YYMMDD format"
-                );
-                // Indices for day, month, year bytes in the input.
-                let indices: (_, _, _) = match format {
-                    (DateFormat::DDMMYYYY, Separator::NoSep) => {
-                        assert_eq!(n, 8, "Date format must be 8 characters long: DDMMYYYY");
-                        ((0..2), (2..4), (4..8))
-                    }
-                    (DateFormat::DDMMYYYY, Separator::Sep(sep)) => {
-                        assert_eq!(
-                            n, 10,
-                            "Date format must be 10 characters long: DD{sep}MM{sep}YYYY"
-                        );
-                        native.assert_equal_to_fixed(layouter, &input[2], sep as u8)?;
-                        native.assert_equal_to_fixed(layouter, &input[5], sep as u8)?;
-                        ((0..2), (3..5), (6..10))
-                    }
-                    (DateFormat::YYYYMMDD, Separator::NoSep) => {
-                        assert_eq!(n, 8, "Date format must be 8 characters long: YYYYMMDD");
-                        ((6..8), (4..6), (0..4))
-                    }
-                    (DateFormat::YYYYMMDD, Separator::Sep(sep)) => {
-                        assert_eq!(
-                            n, 10,
-                            "Date format must be 10 characters long: YYYY{sep}MM{sep}DD"
-                        );
-                        native.assert_equal_to_fixed(layouter, &input[4], sep as u8)?;
-                        native.assert_equal_to_fixed(layouter, &input[7], sep as u8)?;
-                        ((8..10), (5..7), (0..4))
-                    }
-                    (DateFormat::YYMMDD, _) => unreachable!(),
-                };
-                let bytes = [&input[indices.2], &input[indices.1], &input[indices.0]].concat();
-                self.ascii_to_int(layouter, &bytes)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resolves a 6-byte YYMMDD date into a YYYYMMDD integer using the
     /// century base N. The year is `1900 + YY + (if YY < N { 100 } else { 0
@@ -190,49 +190,49 @@ where
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
         century_base: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let native = &self.native_gadget;
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let yy = self.ascii_to_int(layouter, &input[0..2])?;
-        let mmdd = self.ascii_to_int(layouter, &input[2..6])?;
 
-        // Off-circuit: compute is_20xx = (YY < N).
-        let yy_val = input[0]
-            .value()
-            .zip(input[1].value())
-            .map(|(d0, d1)| (d0 - 48) as u64 * 10 + (d1 - 48) as u64);
-        let n_val =
-            InnerValue::value(century_base).map(|be| u64::try_from(be.to_biguint()).unwrap());
-        let is_20xx_val = yy_val.zip(n_val).map(|(yy, n)| yy < n);
 
-        // Assign is_20xx as a bit (constrains it to {0, 1}).
-        let is_20xx: AssignedBit<F> = native.assign(layouter, is_20xx_val)?;
-        let is_20xx_native: AssignedNative<F> = is_20xx.into();
 
-        // Constrain: yy - century_base + is_20xx * 100 ∈ [0, 128).
-        // This enforces the correct relationship between is_20xx, yy, and N.
-        let check = native.linear_combination(
-            layouter,
-            &[
-                (F::ONE, yy.clone()),
-                (-F::ONE, century_base.clone()),
-                (F::from(100u64), is_20xx_native.clone()),
-            ],
-            F::ZERO,
-        )?;
-        native.assert_lower_than_fixed(layouter, &check, &BigUint::from(128u64))?;
 
-        // Result: (1900 + YY + is_20xx * 100) * 10_000 + MMDD
-        native.linear_combination(
-            layouter,
-            &[
-                (F::from(10_000u64), yy),
-                (F::from(1_000_000u64), is_20xx_native),
-                (F::ONE, mmdd),
-            ],
-            F::from(19_000_000u64),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A calendar date with a full 4-digit year.
@@ -248,15 +248,15 @@ pub struct Date {
 
 impl Date {
     /// Encodes as YYYYMMDD integer: `year * 10_000 + month * 100 + day`.
-    pub fn as_yyyymmdd(&self) -> u64 {
-        self.year as u64 * 10_000 + self.month as u64 * 100 + self.day as u64
-    }
+    pub fn as_yyyymmdd(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<Date> for BigUint {
-    fn from(value: Date) -> Self {
-        value.as_yyyymmdd().into()
-    }
+    fn from(value: Date) -> Self { unreachable!() 
+
+}
 }
 
 impl<F, N> ParserGadget<F, N>
@@ -273,10 +273,10 @@ where
         date_bytes: &[AssignedByte<F>],
         format: (DateFormat, Separator),
         limit_date: Date,
-    ) -> Result<(), Error> {
-        let date = self.date_to_int(layouter, date_bytes, format, None)?;
-        self.native_gadget.assert_lower_than_fixed(layouter, &date, &limit_date.into())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

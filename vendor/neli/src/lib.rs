@@ -232,11 +232,11 @@ pub trait FromBytesWithInput: Sized + Debug {
     ) -> Result<Self, DeError>;
 
     /// Strip padding from a netlink message.
-    fn strip(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<(), DeError> {
-        let num_strip_bytes = alignto(buffer.position() as usize) - buffer.position() as usize;
-        buffer.read_exact(&mut [0; libc::NLA_ALIGNTO as usize][..num_strip_bytes])?;
-        Ok(())
-    }
+    fn strip(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<(), DeError> { unreachable!() 
+
+
+
+}
 }
 
 /// Takes an arbitrary input which serves as additional information
@@ -258,11 +258,11 @@ pub trait FromBytesWithInputBorrowed<'a>: Sized + Debug {
     ) -> Result<Self, DeError>;
 
     /// Strip padding from a netlink message.
-    fn strip(buffer: &mut Cursor<&'a [u8]>) -> Result<(), DeError> {
-        let num_strip_bytes = alignto(buffer.position() as usize) - buffer.position() as usize;
-        buffer.read_exact(&mut [0; libc::NLA_ALIGNTO as usize][..num_strip_bytes])?;
-        Ok(())
-    }
+    fn strip(buffer: &mut Cursor<&'a [u8]>) -> Result<(), DeError> { unreachable!() 
+
+
+
+}
 }
 
 /// Defined for data structures that contain a header.
@@ -357,72 +357,72 @@ impl FromBytesWithInput for () {
     fn from_bytes_with_input(
         _: &mut Cursor<impl AsRef<[u8]>>,
         input: usize,
-    ) -> Result<Self, DeError> {
-        assert_eq!(input, 0);
-        Ok(())
-    }
+    ) -> Result<Self, DeError> { unreachable!() 
+
+
+}
 }
 
 impl<T> Size for PhantomData<T> {
-    fn unpadded_size(&self) -> usize {
-        0
-    }
+    fn unpadded_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> TypeSize for PhantomData<T> {
-    fn type_size() -> usize {
-        0
-    }
+    fn type_size() -> usize { unreachable!() 
+
+}
 }
 
 impl<T> ToBytes for PhantomData<T> {
-    fn to_bytes(&self, _: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        Ok(())
-    }
+    fn to_bytes(&self, _: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+}
 }
 
 impl<T> FromBytes for PhantomData<T> {
-    fn from_bytes(_: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> {
-        Ok(PhantomData)
-    }
+    fn from_bytes(_: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> { unreachable!() 
+
+}
 }
 
 impl Size for &'_ str {
-    fn unpadded_size(&self) -> usize {
-        self.len() + 1
-    }
+    fn unpadded_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl ToBytes for &'_ str {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        buffer.write_all(self.as_bytes())?;
-        buffer.write_all(&[0])?;
-        Ok(())
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> FromBytesWithInputBorrowed<'a> for &'a str {
     type Input = usize;
 
-    fn from_bytes_with_input(buffer: &mut Cursor<&'a [u8]>, input: usize) -> Result<Self, DeError> {
-        let position = buffer.position() as usize;
-        Ok(str::from_utf8(
-            &buffer.get_ref()[position..position + input],
-        )?)
-    }
+    fn from_bytes_with_input(buffer: &mut Cursor<&'a [u8]>, input: usize) -> Result<Self, DeError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Size for String {
-    fn unpadded_size(&self) -> usize {
-        self.as_str().unpadded_size()
-    }
+    fn unpadded_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl ToBytes for String {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        self.as_str().to_bytes(buffer)?;
-        Ok(())
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+
+}
 }
 
 impl FromBytesWithInput for String {
@@ -431,58 +431,58 @@ impl FromBytesWithInput for String {
     fn from_bytes_with_input(
         buffer: &mut Cursor<impl AsRef<[u8]>>,
         input: usize,
-    ) -> Result<Self, DeError> {
-        let s = String::from_utf8(
-            buffer.get_ref().as_ref()
-                [buffer.position() as usize..buffer.position() as usize + input - 1]
-                .to_vec(),
-        )?;
-        buffer.set_position(buffer.position() + input as u64);
-        Ok(s)
-    }
+    ) -> Result<Self, DeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<const N: usize> FromBytes for [u8; N] {
-    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> {
-        let mut arr = [0u8; N];
-        buffer.read_exact(&mut arr)?;
-        Ok(arr)
-    }
+    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> { unreachable!() 
+
+
+
+}
 }
 
 impl Size for &'_ [u8] {
-    fn unpadded_size(&self) -> usize {
-        self.len()
-    }
+    fn unpadded_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Size for [u8; N] {
-    fn unpadded_size(&self) -> usize {
-        N
-    }
+    fn unpadded_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl ToBytes for &'_ [u8] {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        buffer.write_all(self)?;
-        Ok(())
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+
+}
 }
 
 impl<const N: usize> ToBytes for [u8; N] {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        buffer.write_all(self)?;
-        Ok(())
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+
+}
 }
 
 impl<'a> FromBytesWithInputBorrowed<'a> for &'a [u8] {
     type Input = usize;
 
-    fn from_bytes_with_input(buffer: &mut Cursor<&'a [u8]>, input: usize) -> Result<Self, DeError> {
-        let position = buffer.position() as usize;
-        Ok(&buffer.get_ref()[position..position + input])
-    }
+    fn from_bytes_with_input(buffer: &mut Cursor<&'a [u8]>, input: usize) -> Result<Self, DeError> { unreachable!() 
+
+
+}
 }
 
 impl<T> Size for Vec<T>
@@ -550,27 +550,27 @@ pub struct BeU64(u64);
 
 impl BeU64 {
     /// Create a big endian `u64` type from a native endian `u64`
-    pub fn new(v: u64) -> Self {
-        BeU64(v)
-    }
+    pub fn new(v: u64) -> Self { unreachable!() 
+
+}
 
     /// As native endian `u64`
-    pub fn as_ne_u64(self) -> u64 {
-        self.0
-    }
+    pub fn as_ne_u64(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl ToBytes for BeU64 {
-    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> {
-        buffer.write_all(&self.0.to_be_bytes() as &[u8])?;
-        Ok(())
-    }
+    fn to_bytes(&self, buffer: &mut Cursor<Vec<u8>>) -> Result<(), SerError> { unreachable!() 
+
+
+}
 }
 
 impl FromBytes for BeU64 {
-    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> {
-        Ok(BeU64(buffer.read_u64::<BigEndian>()?))
-    }
+    fn from_bytes(buffer: &mut Cursor<impl AsRef<[u8]>>) -> Result<Self, DeError> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

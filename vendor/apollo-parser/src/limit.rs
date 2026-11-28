@@ -76,7 +76,7 @@ impl LimitTracker {
 }
 
 impl fmt::Debug for LimitTracker {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "recursion limit: {}, high: {}", self.limit, self.high)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

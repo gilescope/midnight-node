@@ -19,9 +19,9 @@ impl DebugReportHandler {
 }
 
 impl Default for DebugReportHandler {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl DebugReportHandler {
@@ -32,40 +32,40 @@ impl DebugReportHandler {
         &self,
         f: &mut fmt::Formatter<'_>,
         diagnostic: &(dyn Diagnostic),
-    ) -> fmt::Result {
-        let mut diag = f.debug_struct("Diagnostic");
-        diag.field("message", &format!("{}", diagnostic));
-        if let Some(code) = diagnostic.code() {
-            diag.field("code", &code.to_string());
-        }
-        if let Some(severity) = diagnostic.severity() {
-            diag.field("severity", &format!("{:?}", severity));
-        }
-        if let Some(url) = diagnostic.url() {
-            diag.field("url", &url.to_string());
-        }
-        if let Some(help) = diagnostic.help() {
-            diag.field("help", &help.to_string());
-        }
-        if let Some(labels) = diagnostic.labels() {
-            let labels: Vec<_> = labels.collect();
-            diag.field("labels", &format!("{:?}", labels));
-        }
-        if let Some(cause) = diagnostic.diagnostic_source() {
-            diag.field("caused by", &format!("{:?}", cause));
-        }
-        diag.finish()?;
-        writeln!(f)?;
-        writeln!(f, "NOTE: If you're looking for the fancy error reports, install miette with the `fancy` feature, or write your own and hook it up with miette::set_hook().")
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ReportHandler for DebugReportHandler {
-    fn debug(&self, diagnostic: &(dyn Diagnostic), f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if f.alternate() {
-            return fmt::Debug::fmt(diagnostic, f);
-        }
+    fn debug(&self, diagnostic: &(dyn Diagnostic), f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        self.render_report(f, diagnostic)
-    }
+
+
+
+
+}
 }

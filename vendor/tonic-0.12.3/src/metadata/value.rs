@@ -68,12 +68,12 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert_eq!(val, "Hello!!");
     /// ```
     #[inline]
-    pub fn from_static(src: &'static str) -> Self {
-        MetadataValue {
-            inner: VE::from_static(src),
-            phantom: PhantomData,
-        }
-    }
+    pub fn from_static(src: &'static str) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert a `Bytes` directly into a `MetadataValue` without validating.
     /// For `MetadataValue<Binary>` the provided parameter must be base64
@@ -84,12 +84,12 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// This function does NOT validate that illegal bytes are not contained
     /// within the buffer.
     #[inline]
-    pub unsafe fn from_shared_unchecked(src: Bytes) -> Self {
-        MetadataValue {
-            inner: HeaderValue::from_maybe_shared_unchecked(src),
-            phantom: PhantomData,
-        }
-    }
+    pub unsafe fn from_shared_unchecked(src: Bytes) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if the `MetadataValue` has a length of zero bytes.
     ///
@@ -104,9 +104,9 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert!(!val.is_empty());
     /// ```
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        VE::is_empty(self.inner.as_bytes())
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Converts a `MetadataValue` to a Bytes buffer. This method cannot
     /// fail for Ascii values. For Ascii values, `as_bytes` is more convenient
@@ -126,9 +126,9 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert_eq!(val.to_bytes().unwrap().as_ref(), b"hello");
     /// ```
     #[inline]
-    pub fn to_bytes(&self) -> Result<Bytes, InvalidMetadataValueBytes> {
-        VE::decode(self.inner.as_bytes())
-    }
+    pub fn to_bytes(&self) -> Result<Bytes, InvalidMetadataValueBytes> { unreachable!() 
+
+}
 
     /// Mark that the metadata value represents sensitive information.
     ///
@@ -145,9 +145,9 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert!(!val.is_sensitive());
     /// ```
     #[inline]
-    pub fn set_sensitive(&mut self, val: bool) {
-        self.inner.set_sensitive(val);
-    }
+    pub fn set_sensitive(&mut self, val: bool) { unreachable!() 
+
+}
 
     /// Returns `true` if the value represents sensitive data.
     ///
@@ -171,9 +171,9 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert!(!val.is_sensitive());
     /// ```
     #[inline]
-    pub fn is_sensitive(&self) -> bool {
-        self.inner.is_sensitive()
-    }
+    pub fn is_sensitive(&self) -> bool { unreachable!() 
+
+}
 
     /// Converts a `MetadataValue` to a byte slice. For Binary values, the
     /// return value is base64 encoded.
@@ -192,36 +192,36 @@ impl<VE: ValueEncoding> MetadataValue<VE> {
     /// assert_eq!(val.as_encoded_bytes(), b"SGVsbG8h");
     /// ```
     #[inline]
-    pub fn as_encoded_bytes(&self) -> &[u8] {
-        self.inner.as_bytes()
-    }
+    pub fn as_encoded_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Converts a HeaderValue to a MetadataValue. This method assumes that the
     /// caller has made sure that the value is of the correct Ascii or Binary
     /// value encoding.
     #[inline]
-    pub(crate) fn unchecked_from_header_value(value: HeaderValue) -> Self {
-        MetadataValue {
-            inner: value,
-            phantom: PhantomData,
-        }
-    }
+    pub(crate) fn unchecked_from_header_value(value: HeaderValue) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Converts a HeaderValue reference to a MetadataValue. This method assumes
     /// that the caller has made sure that the value is of the correct Ascii or
     /// Binary value encoding.
     #[inline]
-    pub(crate) fn unchecked_from_header_value_ref(header_value: &HeaderValue) -> &Self {
-        unsafe { &*(header_value as *const HeaderValue as *const Self) }
-    }
+    pub(crate) fn unchecked_from_header_value_ref(header_value: &HeaderValue) -> &Self { unreachable!() 
+
+}
 
     /// Converts a HeaderValue reference to a MetadataValue. This method assumes
     /// that the caller has made sure that the value is of the correct Ascii or
     /// Binary value encoding.
     #[inline]
-    pub(crate) fn unchecked_from_mut_header_value_ref(header_value: &mut HeaderValue) -> &mut Self {
-        unsafe { &mut *(header_value as *mut HeaderValue as *mut Self) }
-    }
+    pub(crate) fn unchecked_from_mut_header_value_ref(header_value: &mut HeaderValue) -> &mut Self { unreachable!() 
+
+}
 }
 
 /// Attempt to convert a byte slice to a `MetadataValue`.
@@ -252,12 +252,12 @@ impl<'a, VE: ValueEncoding> TryFrom<&'a [u8]> for MetadataValue<VE> {
     type Error = InvalidMetadataValueBytes;
 
     #[inline]
-    fn try_from(src: &[u8]) -> Result<Self, Self::Error> {
-        VE::from_bytes(src).map(|value| MetadataValue {
-            inner: value,
-            phantom: PhantomData,
-        })
-    }
+    fn try_from(src: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Attempt to convert a byte slice to a `MetadataValue`.
@@ -288,9 +288,9 @@ impl<'a, VE: ValueEncoding, const N: usize> TryFrom<&'a [u8; N]> for MetadataVal
     type Error = InvalidMetadataValueBytes;
 
     #[inline]
-    fn try_from(src: &[u8; N]) -> Result<Self, Self::Error> {
-        Self::try_from(src.as_ref())
-    }
+    fn try_from(src: &[u8; N]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Attempt to convert a `Bytes` buffer to a `MetadataValue`.
@@ -307,12 +307,12 @@ impl<VE: ValueEncoding> TryFrom<Bytes> for MetadataValue<VE> {
     type Error = InvalidMetadataValueBytes;
 
     #[inline]
-    fn try_from(src: Bytes) -> Result<Self, Self::Error> {
-        VE::from_shared(src).map(|value| MetadataValue {
-            inner: value,
-            phantom: PhantomData,
-        })
-    }
+    fn try_from(src: Bytes) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Attempt to convert a Vec of bytes to a `MetadataValue`.
@@ -329,9 +329,9 @@ impl<VE: ValueEncoding> TryFrom<Vec<u8>> for MetadataValue<VE> {
     type Error = InvalidMetadataValueBytes;
 
     #[inline]
-    fn try_from(src: Vec<u8>) -> Result<Self, Self::Error> {
-        Self::try_from(src.as_slice())
-    }
+    fn try_from(src: Vec<u8>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Attempt to convert a string to a `MetadataValue<Ascii>`.
@@ -344,9 +344,9 @@ impl<'a> TryFrom<&'a str> for MetadataValue<Ascii> {
     type Error = InvalidMetadataValue;
 
     #[inline]
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        s.parse()
-    }
+    fn try_from(s: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Attempt to convert a string to a `MetadataValue<Ascii>`.
@@ -359,9 +359,9 @@ impl<'a> TryFrom<&'a String> for MetadataValue<Ascii> {
     type Error = InvalidMetadataValue;
 
     #[inline]
-    fn try_from(s: &'a String) -> Result<Self, Self::Error> {
-        s.parse()
-    }
+    fn try_from(s: &'a String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Attempt to convert a string to a `MetadataValue<Ascii>`.
@@ -374,9 +374,9 @@ impl TryFrom<String> for MetadataValue<Ascii> {
     type Error = InvalidMetadataValue;
 
     #[inline]
-    fn try_from(s: String) -> Result<Self, Self::Error> {
-        s.parse()
-    }
+    fn try_from(s: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl MetadataValue<Ascii> {
@@ -393,9 +393,9 @@ impl MetadataValue<Ascii> {
     /// assert_eq!(val, AsciiMetadataValue::try_from(b"accept").unwrap());
     /// ```
     #[inline]
-    pub fn from_key<KeyVE: ValueEncoding>(key: MetadataKey<KeyVE>) -> Self {
-        key.into()
-    }
+    pub fn from_key<KeyVE: ValueEncoding>(key: MetadataKey<KeyVE>) -> Self { unreachable!() 
+
+}
 
     /// Returns the length of `self`, in bytes.
     ///
@@ -412,9 +412,9 @@ impl MetadataValue<Ascii> {
     /// assert_eq!(val.len(), 5);
     /// ```
     #[inline]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Yields a `&str` slice if the `MetadataValue` only contains visible ASCII
     /// chars.
@@ -429,9 +429,9 @@ impl MetadataValue<Ascii> {
     /// let val = AsciiMetadataValue::from_static("hello");
     /// assert_eq!(val.to_str().unwrap(), "hello");
     /// ```
-    pub fn to_str(&self) -> Result<&str, ToStrError> {
-        self.inner.to_str().map_err(|_| ToStrError::new())
-    }
+    pub fn to_str(&self) -> Result<&str, ToStrError> { unreachable!() 
+
+}
 
     /// Converts a `MetadataValue` to a byte slice. For Binary values, use
     /// `to_bytes`.
@@ -444,9 +444,9 @@ impl MetadataValue<Ascii> {
     /// assert_eq!(val.as_bytes(), b"hello");
     /// ```
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.inner.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl MetadataValue<Binary> {
@@ -460,33 +460,33 @@ impl MetadataValue<Binary> {
     /// assert_eq!(val, &b"hello\xfa"[..]);
     /// ```
     #[inline]
-    pub fn from_bytes(src: &[u8]) -> Self {
-        // Only the Ascii version of try_from can fail.
-        Self::try_from(src).unwrap()
-    }
+    pub fn from_bytes(src: &[u8]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<VE: ValueEncoding> AsRef<[u8]> for MetadataValue<VE> {
     #[inline]
-    fn as_ref(&self) -> &[u8] {
-        self.inner.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> fmt::Debug for MetadataValue<VE> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        VE::fmt(&self.inner, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<KeyVE: ValueEncoding> From<MetadataKey<KeyVE>> for MetadataValue<Ascii> {
     #[inline]
-    fn from(h: MetadataKey<KeyVE>) -> MetadataValue<Ascii> {
-        MetadataValue {
-            inner: h.inner.into(),
-            phantom: PhantomData,
-        }
-    }
+    fn from(h: MetadataKey<KeyVE>) -> MetadataValue<Ascii> { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! from_integers {
@@ -569,186 +569,186 @@ impl FromStr for MetadataValue<Ascii> {
     type Err = InvalidMetadataValue;
 
     #[inline]
-    fn from_str(s: &str) -> Result<MetadataValue<Ascii>, Self::Err> {
-        HeaderValue::from_str(s)
-            .map(|value| MetadataValue {
-                inner: value,
-                phantom: PhantomData,
-            })
-            .map_err(|_| InvalidMetadataValue::new())
-    }
+    fn from_str(s: &str) -> Result<MetadataValue<Ascii>, Self::Err> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<VE: ValueEncoding> From<MetadataValue<VE>> for Bytes {
     #[inline]
-    fn from(value: MetadataValue<VE>) -> Bytes {
-        Bytes::copy_from_slice(value.inner.as_bytes())
-    }
+    fn from(value: MetadataValue<VE>) -> Bytes { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> From<&'a MetadataValue<VE>> for MetadataValue<VE> {
     #[inline]
-    fn from(t: &'a MetadataValue<VE>) -> Self {
-        t.clone()
-    }
+    fn from(t: &'a MetadataValue<VE>) -> Self { unreachable!() 
+
+}
 }
 
 // ===== ToStrError =====
 
 impl ToStrError {
-    pub(crate) fn new() -> Self {
-        ToStrError { _priv: () }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ToStrError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("failed to convert metadata to a str")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for ToStrError {}
 
 impl Hash for MetadataValue<Ascii> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.inner.hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Hash for MetadataValue<Binary> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        match self.to_bytes() {
-            Ok(b) => b.hash(state),
-            Err(e) => e.hash(state),
-        }
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 // ===== PartialEq / PartialOrd =====
 
 impl<VE: ValueEncoding> PartialEq for MetadataValue<VE> {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        // Note: Different binary strings that after base64 decoding
-        // will count as the same value for Binary values. Also,
-        // different invalid base64 values count as equal for Binary
-        // values.
-        VE::values_equal(&self.inner, &other.inner)
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<VE: ValueEncoding> Eq for MetadataValue<VE> {}
 
 impl<VE: ValueEncoding> PartialOrd for MetadataValue<VE> {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> Ord for MetadataValue<VE> {
     #[inline]
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.inner.cmp(&other.inner)
-    }
+    fn cmp(&self, other: &Self) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<str> for MetadataValue<VE> {
     #[inline]
-    fn eq(&self, other: &str) -> bool {
-        VE::equals(&self.inner, other.as_bytes())
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<[u8]> for MetadataValue<VE> {
     #[inline]
-    fn eq(&self, other: &[u8]) -> bool {
-        VE::equals(&self.inner, other)
-    }
+    fn eq(&self, other: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<str> for MetadataValue<VE> {
     #[inline]
-    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> {
-        self.inner.partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &str) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<[u8]> for MetadataValue<VE> {
     #[inline]
-    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> {
-        self.inner.partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &[u8]) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataValue<VE>> for str {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataValue<VE>> for [u8] {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<MetadataValue<VE>> for str {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.inner.as_bytes())
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<MetadataValue<VE>> for [u8] {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        self.partial_cmp(other.inner.as_bytes())
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<String> for MetadataValue<VE> {
     #[inline]
-    fn eq(&self, other: &String) -> bool {
-        *self == other[..]
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<String> for MetadataValue<VE> {
     #[inline]
-    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> {
-        self.inner.partial_cmp(other.as_bytes())
-    }
+    fn partial_cmp(&self, other: &String) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataValue<VE>> for String {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialOrd<MetadataValue<VE>> for String {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.inner.as_bytes())
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialEq<MetadataValue<VE>> for &'a MetadataValue<VE> {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        **self == *other
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialOrd<MetadataValue<VE>> for &'a MetadataValue<VE> {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        (**self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding, T: ?Sized> PartialEq<&'a T> for MetadataValue<VE>
@@ -756,9 +756,9 @@ where
     MetadataValue<VE>: PartialEq<T>,
 {
     #[inline]
-    fn eq(&self, other: &&'a T) -> bool {
-        *self == **other
-    }
+    fn eq(&self, other: &&'a T) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding, T: ?Sized> PartialOrd<&'a T> for MetadataValue<VE>
@@ -766,23 +766,23 @@ where
     MetadataValue<VE>: PartialOrd<T>,
 {
     #[inline]
-    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> {
-        self.partial_cmp(*other)
-    }
+    fn partial_cmp(&self, other: &&'a T) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialEq<MetadataValue<VE>> for &'a str {
     #[inline]
-    fn eq(&self, other: &MetadataValue<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataValue<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialOrd<MetadataValue<VE>> for &'a str {
     #[inline]
-    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> {
-        self.as_bytes().partial_cmp(other.inner.as_bytes())
-    }
+    fn partial_cmp(&self, other: &MetadataValue<VE>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 }
 
 #[test]

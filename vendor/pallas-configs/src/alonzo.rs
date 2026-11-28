@@ -9,12 +9,12 @@ pub struct ExecutionPrices {
 }
 
 impl From<ExecutionPrices> for pallas_primitives::alonzo::ExUnitPrices {
-    fn from(value: ExecutionPrices) -> Self {
-        Self {
-            mem_price: value.pr_mem.into(),
-            step_price: value.pr_steps.into(),
-        }
-    }
+    fn from(value: ExecutionPrices) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Deserialize, Clone)]
@@ -25,12 +25,12 @@ pub struct ExUnits {
 }
 
 impl From<ExUnits> for pallas_primitives::alonzo::ExUnits {
-    fn from(value: ExUnits) -> Self {
-        Self {
-            mem: value.ex_units_mem,
-            steps: value.ex_units_steps,
-        }
-    }
+    fn from(value: ExUnits) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Deserialize, Clone)]
@@ -40,12 +40,12 @@ pub struct Fraction {
 }
 
 impl From<Fraction> for pallas_primitives::alonzo::RationalNumber {
-    fn from(value: Fraction) -> Self {
-        Self {
-            numerator: value.numerator,
-            denominator: value.denominator,
-        }
-    }
+    fn from(value: Fraction) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Deserialize, PartialEq, Eq, Hash, Clone)]
@@ -54,35 +54,35 @@ pub enum Language {
 }
 
 impl From<Language> for pallas_primitives::alonzo::Language {
-    fn from(value: Language) -> Self {
-        match value {
-            Language::PlutusV1 => Self::PlutusV1,
-        }
-    }
+    fn from(value: Language) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Deserialize, Clone)]
 pub struct CostModel(HashMap<String, i64>);
 
 impl From<CostModel> for pallas_primitives::alonzo::CostModel {
-    fn from(value: CostModel) -> Self {
-        value.0.into_values().collect()
-    }
+    fn from(value: CostModel) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Deserialize, Clone)]
 pub struct CostModelPerLanguage(HashMap<Language, CostModel>);
 
 impl From<CostModelPerLanguage> for pallas_primitives::alonzo::CostModels {
-    fn from(value: CostModelPerLanguage) -> Self {
-        let inner = value
-            .0
-            .into_iter()
-            .map(|(k, v)| (k.into(), v.into()))
-            .collect();
+    fn from(value: CostModelPerLanguage) -> Self { unreachable!() 
 
-        Self::Def(inner)
-    }
+
+
+
+
+
+
+}
 }
 
 #[derive(Deserialize, Clone)]
@@ -99,12 +99,12 @@ pub struct GenesisFile {
     pub cost_models: CostModelPerLanguage,
 }
 
-pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> {
-    let file = std::fs::File::open(path)?;
-    let reader = std::io::BufReader::new(file);
-    let parsed: GenesisFile = serde_json::from_reader(reader)?;
+pub fn from_file(path: &std::path::Path) -> Result<GenesisFile, std::io::Error> { unreachable!() 
 
-    Ok(parsed)
+
+
+
+
 }
 
 #[cfg(test)]

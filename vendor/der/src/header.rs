@@ -43,45 +43,45 @@ pub struct Header {
 impl Header {
     /// Create a new [`Header`] from a [`Tag`] and a [`Length`].
     #[must_use]
-    pub fn new(tag: Tag, length: Length) -> Self {
-        #[cfg(feature = "ber")]
-        let constructed = tag.is_constructed() || length.is_indefinite();
-        #[cfg(not(feature = "ber"))]
-        let constructed = tag.is_constructed();
-        Self {
-            tag,
-            length,
-            constructed,
-        }
-    }
+    pub fn new(tag: Tag, length: Length) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// [`Tag`] of this header.
     #[must_use]
-    pub fn tag(&self) -> Tag {
-        self.tag
-    }
+    pub fn tag(&self) -> Tag { unreachable!() 
+
+}
 
     /// [`Length`] of this header.
     #[must_use]
-    pub fn length(&self) -> Length {
-        self.length
-    }
+    pub fn length(&self) -> Length { unreachable!() 
+
+}
 
     /// True if the [`Tag`] of this header has its constructed bit set.
     #[must_use]
-    pub fn is_constructed(&self) -> bool {
-        self.constructed
-    }
+    pub fn is_constructed(&self) -> bool { unreachable!() 
+
+}
 
     /// Copy of header with adjusted length.
     #[must_use]
-    pub fn with_length(&self, length: Length) -> Self {
-        Self {
-            tag: self.tag,
-            length,
-            constructed: self.constructed,
-        }
-    }
+    pub fn with_length(&self, length: Length) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Peek forward in the reader, attempting to decode a [`Header`] at the current position.
     ///
@@ -89,60 +89,60 @@ impl Header {
     ///
     /// # Errors
     /// Returns [`Error`] in the event a header decoding error occurred.
-    pub fn peek<'a>(reader: &impl Reader<'a>) -> Result<Self> {
-        Header::decode(&mut reader.clone())
-    }
+    pub fn peek<'a>(reader: &impl Reader<'a>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> Decode<'a> for Header {
     type Error = Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Header> {
-        let (tag, is_constructed) = Tag::decode_with_constructed_bit(reader)?;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Header> { unreachable!() 
 
-        let length = Length::decode(reader).map_err(|e| {
-            if e.kind() == ErrorKind::Overlength {
-                reader.error(tag.length_error())
-            } else {
-                e
-            }
-        })?;
 
-        #[cfg(feature = "ber")]
-        if length.is_indefinite() && !is_constructed {
-            debug_assert_eq!(reader.encoding_rules(), EncodingRules::Ber);
-            return Err(reader.error(ErrorKind::IndefiniteLength));
-        }
 
-        #[cfg(not(feature = "ber"))]
-        debug_assert_eq!(is_constructed, tag.is_constructed());
 
-        Ok(Self {
-            tag,
-            length,
-            constructed: is_constructed,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Header {
-    fn encoded_len(&self) -> Result<Length> {
-        self.tag.encoded_len()? + self.length.encoded_len()?
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        self.tag.encode(writer)?;
-        self.length.encode(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 impl DerOrd for Header {
-    fn der_cmp(&self, other: &Self) -> Result<Ordering> {
-        match self.tag.der_cmp(&other.tag)? {
-            Ordering::Equal => self.length.der_cmp(&other.length),
-            ordering => Ok(ordering),
-        }
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

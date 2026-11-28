@@ -58,32 +58,32 @@ use std::ops::{
 
 impl<T: SimdRealField> AsRef<[T; 8]> for DualQuaternion<T> {
     #[inline]
-    fn as_ref(&self) -> &[T; 8] {
-        unsafe { &*(self as *const Self as *const [T; 8]) }
-    }
+    fn as_ref(&self) -> &[T; 8] { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> AsMut<[T; 8]> for DualQuaternion<T> {
     #[inline]
-    fn as_mut(&mut self) -> &mut [T; 8] {
-        unsafe { &mut *(self as *mut Self as *mut [T; 8]) }
-    }
+    fn as_mut(&mut self) -> &mut [T; 8] { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Index<usize> for DualQuaternion<T> {
     type Output = T;
 
     #[inline]
-    fn index(&self, i: usize) -> &Self::Output {
-        &self.as_ref()[i]
-    }
+    fn index(&self, i: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> IndexMut<usize> for DualQuaternion<T> {
     #[inline]
-    fn index_mut(&mut self, i: usize) -> &mut T {
-        &mut self.as_mut()[i]
-    }
+    fn index_mut(&mut self, i: usize) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Neg for DualQuaternion<T>
@@ -93,9 +93,9 @@ where
     type Output = DualQuaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        DualQuaternion::from_real_and_dual(-self.real, -self.dual)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, T: SimdRealField> Neg for &'a DualQuaternion<T>
@@ -105,9 +105,9 @@ where
     type Output = DualQuaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        DualQuaternion::from_real_and_dual(-&self.real, -&self.dual)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Neg for UnitDualQuaternion<T>
@@ -117,9 +117,9 @@ where
     type Output = UnitDualQuaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        UnitDualQuaternion::new_unchecked(-self.into_inner())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, T: SimdRealField> Neg for &'a UnitDualQuaternion<T>
@@ -129,9 +129,9 @@ where
     type Output = UnitDualQuaternion<T>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        UnitDualQuaternion::new_unchecked(-self.as_ref())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 macro_rules! dual_quaternion_op_impl(

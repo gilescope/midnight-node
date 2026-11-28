@@ -113,18 +113,18 @@ impl<T, U> AsArrayRef<T> for Array<T, U>
 where
     U: ArraySize,
 {
-    fn as_array_ref(&self) -> &Self {
-        self
-    }
+    fn as_array_ref(&self) -> &Self { unreachable!() 
+
+}
 }
 
 impl<T, U> AsArrayMut<T> for Array<T, U>
 where
     U: ArraySize,
 {
-    fn as_array_mut(&mut self) -> &mut Self {
-        self
-    }
+    fn as_array_mut(&mut self) -> &mut Self { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> AsArrayRef<T> for [T; N]
@@ -132,9 +132,9 @@ where
     Self: AssocArraySize<Size = U>,
     U: ArraySize<ArrayType<T> = Self>,
 {
-    fn as_array_ref(&self) -> &Array<T, U> {
-        self.into()
-    }
+    fn as_array_ref(&self) -> &Array<T, U> { unreachable!() 
+
+}
 }
 
 impl<T, U, const N: usize> AsArrayMut<T> for [T; N]
@@ -142,9 +142,9 @@ where
     Self: AssocArraySize<Size = U>,
     U: ArraySize<ArrayType<T> = Self>,
 {
-    fn as_array_mut(&mut self) -> &mut Array<T, U> {
-        self.into()
-    }
+    fn as_array_mut(&mut self) -> &mut Array<T, U> { unreachable!() 
+
+}
 }
 
 /// Extension trait for `[T]` providing methods for working with [`Array`].
@@ -176,21 +176,21 @@ pub trait SliceExt<T>: sealed::Sealed {
 }
 
 impl<T> SliceExt<T> for [T] {
-    fn as_hybrid_array<U: ArraySize>(&self) -> Option<&Array<T, U>> {
-        Array::slice_as_array(self)
-    }
+    fn as_hybrid_array<U: ArraySize>(&self) -> Option<&Array<T, U>> { unreachable!() 
 
-    fn as_mut_hybrid_array<U: ArraySize>(&mut self) -> Option<&mut Array<T, U>> {
-        Array::slice_as_mut_array(self)
-    }
+}
 
-    fn as_hybrid_chunks<U: ArraySize>(&self) -> (&[Array<T, U>], &[T]) {
-        Array::slice_as_chunks(self)
-    }
+    fn as_mut_hybrid_array<U: ArraySize>(&mut self) -> Option<&mut Array<T, U>> { unreachable!() 
 
-    fn as_hybrid_chunks_mut<U: ArraySize>(&mut self) -> (&mut [Array<T, U>], &mut [T]) {
-        Array::slice_as_chunks_mut(self)
-    }
+}
+
+    fn as_hybrid_chunks<U: ArraySize>(&self) -> (&[Array<T, U>], &[T]) { unreachable!() 
+
+}
+
+    fn as_hybrid_chunks_mut<U: ArraySize>(&mut self) -> (&mut [Array<T, U>], &mut [T]) { unreachable!() 
+
+}
 }
 
 impl<T> sealed::Sealed for [T] {}

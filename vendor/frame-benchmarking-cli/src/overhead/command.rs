@@ -206,68 +206,68 @@ fn create_inherent_data<Client: UsageProvider<Block> + HeaderBackend<Block>, Blo
 	client: &Arc<Client>,
 	chain_type: &ChainType,
 	relay_parent_offset: u32,
-) -> InherentData {
-	let genesis = client.usage_info().chain.best_hash;
-	let header = client.header(genesis).unwrap().unwrap();
+) -> InherentData { unreachable!() 
 
-	let mut inherent_data = InherentData::new();
 
-	// Para inherent can only makes sense when we are handling a parachain.
-	if let Parachain(para_id) = chain_type {
-		let parachain_validation_data_provider = MockValidationDataInherentDataProvider::<()> {
-			para_id: ParaId::from(*para_id),
-			current_para_block_head: Some(header.encode().into()),
-			relay_offset: 0,
-			relay_parent_offset,
-			..Default::default()
-		};
-		let _ = futures::executor::block_on(
-			parachain_validation_data_provider.provide_inherent_data(&mut inherent_data),
-		);
-	}
 
-	// Parachain inherent that is used on relay chains to perform parachain validation.
-	let para_inherent = polkadot_primitives::InherentData {
-		bitfields: Vec::new(),
-		backed_candidates: Vec::new(),
-		disputes: Vec::new(),
-		parent_header: header,
-	};
 
-	// Timestamp inherent that is very common in substrate chains.
-	let timestamp = sp_timestamp::InherentDataProvider::new(std::time::Duration::default().into());
 
-	let _ = futures::executor::block_on(timestamp.provide_inherent_data(&mut inherent_data));
-	let _ =
-		inherent_data.put_data(polkadot_primitives::PARACHAINS_INHERENT_IDENTIFIER, &para_inherent);
 
-	inherent_data
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Identifies what kind of chain we are dealing with.
 ///
 /// Chains containing the `ParachainSystem` and `ParachainInfo` pallet are considered parachains.
 /// Chains containing the `ParaInherent` pallet are considered relay chains.
-fn identify_chain(metadata: &Metadata, para_id: Option<u32>) -> ChainType {
-	let parachain_info_exists = metadata.pallet_by_name("ParachainInfo").is_some();
-	let parachain_system_exists = metadata.pallet_by_name("ParachainSystem").is_some();
-	let para_inherent_exists = metadata.pallet_by_name("ParaInherent").is_some();
+fn identify_chain(metadata: &Metadata, para_id: Option<u32>) -> ChainType { unreachable!() 
 
-	log::debug!("{} ParachainSystem", if parachain_system_exists { "✅" } else { "❌" });
-	log::debug!("{} ParachainInfo", if parachain_info_exists { "✅" } else { "❌" });
-	log::debug!("{} ParaInherent", if para_inherent_exists { "✅" } else { "❌" });
 
-	let chain_type = if parachain_system_exists && parachain_info_exists {
-		Parachain(para_id.unwrap_or(DEFAULT_PARA_ID))
-	} else if para_inherent_exists {
-		Relaychain
-	} else {
-		Unknown
-	};
 
-	log::info!(target: LOG_TARGET, "Identified Chain type from metadata: {}", chain_type);
 
-	chain_type
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Deserialize, Serialize, Clone, ChainSpecExtension)]
@@ -280,88 +280,88 @@ impl OverheadCmd {
 	fn state_handler_from_cli<HF: HostFunctions>(
 		&self,
 		chain_spec_from_api: Option<Box<dyn ChainSpec>>,
-	) -> Result<(GenesisStateHandler, Option<u32>)> {
-		let genesis_builder_to_source = || match self.params.genesis_builder {
-			Some(GenesisBuilderPolicy::Runtime) | Some(GenesisBuilderPolicy::SpecRuntime) => {
-				SpecGenesisSource::Runtime(self.params.genesis_builder_preset.clone())
-			},
-			Some(GenesisBuilderPolicy::SpecGenesis) | None => {
-				log::warn!(target: LOG_TARGET, "{WARN_SPEC_GENESIS_CTOR}");
-				SpecGenesisSource::SpecJson
-			},
-		};
+	) -> Result<(GenesisStateHandler, Option<u32>)> { unreachable!() 
 
-		// First handle chain-spec passed in via API parameter.
-		if let Some(chain_spec) = chain_spec_from_api {
-			log::debug!(target: LOG_TARGET, "Initializing state handler with chain-spec from API: {:?}", chain_spec);
 
-			let source = genesis_builder_to_source();
-			return Ok((GenesisStateHandler::ChainSpec(chain_spec, source), self.params.para_id));
-		};
 
-		// Handle chain-spec passed in via CLI.
-		if let Some(chain_spec_path) = &self.shared_params.chain {
-			log::debug!(target: LOG_TARGET,
-				"Initializing state handler with chain-spec from path: {:?}",
-				chain_spec_path
-			);
-			let (chain_spec, para_id_from_chain_spec) =
-				genesis_state::chain_spec_from_path::<HF>(chain_spec_path.to_string().into())?;
 
-			let source = genesis_builder_to_source();
 
-			return Ok((
-				GenesisStateHandler::ChainSpec(chain_spec, source),
-				self.params.para_id.or(para_id_from_chain_spec),
-			));
-		};
 
-		// Check for runtimes. In general, we make sure that `--runtime` and `--chain` are
-		// incompatible on the CLI level.
-		if let Some(runtime_path) = &self.params.runtime {
-			log::debug!(target: LOG_TARGET, "Initializing state handler with runtime from path: {:?}", runtime_path);
 
-			let runtime_blob = fs::read(runtime_path)?;
-			return Ok((
-				GenesisStateHandler::Runtime(
-					runtime_blob,
-					Some(self.params.genesis_builder_preset.clone()),
-				),
-				self.params.para_id,
-			));
-		};
 
-		Err("Neither a runtime nor a chain-spec were specified".to_string().into())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn check_args(
 		&self,
 		chain_spec: &Option<Box<dyn ChainSpec>>,
-	) -> std::result::Result<(), (ErrorKind, String)> {
-		if chain_spec.is_none() &&
-			self.params.runtime.is_none() &&
-			self.shared_params.chain.is_none()
-		{
-			return Err((
-				ErrorKind::MissingRequiredArgument,
-				"Provide either a runtime via `--runtime` or a chain spec via `--chain`"
-					.to_string(),
-			));
-		}
+	) -> std::result::Result<(), (ErrorKind, String)> { unreachable!() 
 
-		match self.params.genesis_builder {
-			Some(GenesisBuilderPolicy::SpecGenesis | GenesisBuilderPolicy::SpecRuntime) => {
-				if chain_spec.is_none() && self.shared_params.chain.is_none() {
-					return Err((
-						ErrorKind::MissingRequiredArgument,
-						"Provide a chain spec via `--chain`.".to_string(),
-					));
-				}
-			},
-			_ => {},
-		};
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Run the overhead benchmark with the default extrinsic builder.
 	///
@@ -374,14 +374,14 @@ impl OverheadCmd {
 	where
 		Block: BlockT<Extrinsic = OpaqueExtrinsic, Hash = H256>,
 		ExtraHF: HostFunctions,
-	{
-		self.run_with_extrinsic_builder_and_spec::<Block, ExtraHF>(
-			Box::new(|metadata, hash, version| {
-				Box::new(SubstrateRemarkBuilder::new(metadata, hash, version)) as Box<_>
-			}),
-			chain_spec,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Run the benchmark overhead command.
 	///
@@ -398,104 +398,104 @@ impl OverheadCmd {
 	where
 		Block: BlockT<Extrinsic = OpaqueExtrinsic>,
 		ExtraHF: HostFunctions,
-	{
-		if let Err((error_kind, msg)) = self.check_args(&chain_spec) {
-			let mut cmd = OverheadCmd::command();
-			cmd.error(error_kind, msg).exit();
-		};
+	{ unreachable!() 
 
-		let (state_handler, para_id) =
-			self.state_handler_from_cli::<(ParachainHostFunctions, ExtraHF)>(chain_spec)?;
 
-		let user_genesis_patcher = if let Some(ref patch_path) = self.params.genesis_patch {
-			let patch_content = fs::read_to_string(patch_path)
-				.map_err(|e| format!("Failed to read genesis patch file: {}", e))?;
 
-			let patch_value: serde_json::Value = serde_json::from_str(&patch_content)
-				.map_err(|e| format!("Failed to parse genesis patch JSON: {}", e))?;
 
-			Some(patch_value)
-		} else {
-			None
-		};
 
-		let executor = WasmExecutor::<(ParachainHostFunctions, ExtraHF)>::builder()
-			.with_allow_missing_host_functions(true)
-			.build();
 
-		let opaque_metadata =
-			fetch_latest_metadata_from_code_blob(&executor, state_handler.get_code_bytes()?)
-				.map_err(|_| {
-					<&str as Into<sc_cli::Error>>::into("Unable to fetch latest stable metadata")
-				})?;
-		let metadata = subxt::Metadata::decode(&mut (*opaque_metadata).as_slice())?;
 
-		// At this point we know what kind of chain we are dealing with.
-		let chain_type = identify_chain(&metadata, para_id);
 
-		// If we are dealing  with a parachain, make sure that the para id in genesis will
-		// match what we expect.
-		let genesis_patcher = match chain_type {
-			Parachain(para_id) => Some(Box::new(move |value| {
-				let mut patched_value = patch_genesis(value, Some(para_id));
 
-				if let Some(user_patch) = &user_genesis_patcher {
-					sc_chain_spec::json_patch::merge(&mut patched_value, user_patch.clone());
-				}
 
-				patched_value
-			}) as Box<_>),
-			_ => user_genesis_patcher.map(|user_patch| {
-				Box::new(move |value| {
-					let mut patched_value = value;
-					sc_chain_spec::json_patch::merge(&mut patched_value, user_patch);
 
-					patched_value
-				}) as Box<_>
-			}),
-		};
 
-		let client = self.build_client_components::<Block, (ParachainHostFunctions, ExtraHF)>(
-			state_handler.build_storage::<(ParachainHostFunctions, ExtraHF)>(genesis_patcher)?,
-			executor,
-			&chain_type,
-		)?;
 
-		// Fetch the relay parent offset from the runtime.
-		let relay_parent_offset = {
-			let genesis = client.usage_info().chain.best_hash;
-			client.runtime_api().relay_parent_offset(genesis).unwrap_or_else(|_| {
-				log::debug!(
-					target: LOG_TARGET,
-					"Runtime does not implement RelayParentOffsetApi, using default offset of 0"
-				);
-				0
-			})
-		};
 
-		let inherent_data = create_inherent_data(&client, &chain_type, relay_parent_offset);
 
-		let (ext_builder, runtime_name) = {
-			let genesis = client.usage_info().chain.best_hash;
-			let version = client.runtime_api().version(genesis).unwrap();
-			let runtime_name = version.spec_name;
-			let runtime_version = RuntimeVersion {
-				spec_version: version.spec_version,
-				transaction_version: version.transaction_version,
-			};
 
-			(ext_builder_provider(metadata, genesis, runtime_version), runtime_name)
-		};
 
-		self.run(
-			runtime_name.to_string(),
-			client,
-			inherent_data,
-			Default::default(),
-			&*ext_builder,
-			chain_type.requires_proof_recording(),
-		)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Run the benchmark overhead command.
 	pub fn run_with_extrinsic_builder<Block, ExtraHF>(
@@ -507,9 +507,9 @@ impl OverheadCmd {
 	where
 		Block: BlockT<Extrinsic = OpaqueExtrinsic>,
 		ExtraHF: HostFunctions,
-	{
-		self.run_with_extrinsic_builder_and_spec::<Block, ExtraHF>(ext_builder_provider, None)
-	}
+	{ unreachable!() 
+
+}
 
 	fn build_client_components<Block, HF>(
 		&self,
@@ -520,62 +520,62 @@ impl OverheadCmd {
 	where
 		Block: BlockT,
 		HF: HostFunctions,
-	{
-		let extensions = ExecutionExtensions::new(None, Arc::new(executor.clone()));
+	{ unreachable!() 
 
-		let base_path = match &self.shared_params.base_path {
-			None => BasePath::new_temp_dir()?,
-			Some(path) => BasePath::from(path.clone()),
-		};
 
-		let database_source = self.database_config(
-			&base_path.path().to_path_buf(),
-			self.database_cache_size()?.unwrap_or(1024),
-			self.database()?.unwrap_or(Database::Auto),
-		)?;
 
-		let backend = new_db_backend(DatabaseSettings {
-			trie_cache_maximum_size: self.trie_cache_maximum_size()?,
-			state_pruning: None,
-			blocks_pruning: BlocksPruning::KeepAll,
-			pruning_filters: Default::default(),
-			source: database_source,
-			metrics_registry: None,
-		})?;
 
-		let genesis_block_builder = GenesisBlockBuilder::new_with_storage(
-			genesis_storage,
-			true,
-			backend.clone(),
-			executor.clone(),
-		)?;
 
-		let tokio_runtime = sc_cli::build_runtime()?;
-		let task_manager = TaskManager::new(tokio_runtime.handle().clone(), None)
-			.map_err(|_| "Unable to build task manager")?;
 
-		let client: Arc<OverheadClient<Block, HF>> = Arc::new(new_client(
-			backend.clone(),
-			executor,
-			genesis_block_builder,
-			Default::default(),
-			Default::default(),
-			extensions,
-			Box::new(task_manager.spawn_handle()),
-			None,
-			None,
-			ClientConfig {
-				offchain_worker_enabled: false,
-				offchain_indexing_api: false,
-				wasm_runtime_overrides: None,
-				no_genesis: false,
-				wasm_runtime_substitutes: Default::default(),
-				enable_import_proof_recording: chain_type.requires_proof_recording(),
-			},
-		)?);
 
-		Ok(client)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Measure the per-block and per-extrinsic execution overhead.
 	///
@@ -667,44 +667,44 @@ enum ChainType {
 }
 
 impl Display for ChainType {
-	fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-		match self {
-			ChainType::Parachain(id) => write!(f, "Parachain(paraid = {})", id),
-			ChainType::Relaychain => write!(f, "Relaychain"),
-			ChainType::Unknown => write!(f, "Unknown"),
-		}
-	}
+	fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ChainType {
-	fn requires_proof_recording(&self) -> bool {
-		match self {
-			Parachain(_) => true,
-			Relaychain => false,
-			Unknown => false,
-		}
-	}
+	fn requires_proof_recording(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Patch the parachain id into the genesis config. This is necessary since the inherents
 /// also contain a parachain id and they need to match.
-fn patch_genesis(mut input_value: Value, para_id: Option<u32>) -> Value {
-	// If we identified a parachain we should patch a parachain id into the genesis config.
-	// This ensures compatibility with the inherents that we provide to successfully build a
-	// block.
-	if let Some(para_id) = para_id {
-		sc_chain_spec::json_patch::merge(
-			&mut input_value,
-			json!({
-				"parachainInfo": {
-					"parachainId": para_id,
-				}
-			}),
-		);
-		log::debug!(target: LOG_TARGET, "Genesis Config Json");
-		log::debug!(target: LOG_TARGET, "{}", input_value);
-	}
-	input_value
+fn patch_genesis(mut input_value: Value, para_id: Option<u32>) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Boilerplate

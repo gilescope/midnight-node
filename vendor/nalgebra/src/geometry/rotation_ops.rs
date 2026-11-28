@@ -36,9 +36,9 @@ impl<T: Scalar, const D: usize> Index<(usize, usize)> for Rotation<T, D> {
     type Output = T;
 
     #[inline]
-    fn index(&self, row_col: (usize, usize)) -> &T {
-        self.matrix().index(row_col)
-    }
+    fn index(&self, row_col: (usize, usize)) -> &T { unreachable!() 
+
+}
 }
 
 // Rotation × Rotation

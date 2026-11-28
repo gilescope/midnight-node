@@ -60,19 +60,19 @@ pub struct LibraryInfo {
 }
 
 impl Serialize for LibraryInfo {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let breakpad_id = self.debug_id.breakpad().to_string();
-        let code_id = self.code_id.as_ref().map(|cid| cid.to_string());
-        let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("name", &self.name)?;
-        map.serialize_entry("path", &self.path)?;
-        map.serialize_entry("debugName", &self.debug_name)?;
-        map.serialize_entry("debugPath", &self.debug_path)?;
-        map.serialize_entry("breakpadId", &breakpad_id)?;
-        map.serialize_entry("codeId", &code_id)?;
-        map.serialize_entry("arch", &self.arch)?;
-        map.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A symbol table which contains a list of [`Symbol`]s, used in [`LibraryInfo`].
@@ -83,29 +83,29 @@ pub struct SymbolTable {
 
 impl SymbolTable {
     /// Create a [`SymbolTable`] from a list of [`Symbol`]s.
-    pub fn new(mut symbols: Vec<Symbol>) -> Self {
-        symbols.sort();
-        symbols.dedup_by_key(|symbol| symbol.address);
-        Self { symbols }
-    }
+    pub fn new(mut symbols: Vec<Symbol>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Look up the symbol for an address. This address is relative to the library's base address.
-    pub fn lookup(&self, address: u32) -> Option<&Symbol> {
-        let index = match self
-            .symbols
-            .binary_search_by_key(&address, |symbol| symbol.address)
-        {
-            Ok(i) => i,
-            Err(0) => return None,
-            Err(next_i) => next_i - 1,
-        };
-        let symbol = &self.symbols[index];
-        match symbol.size {
-            Some(size) if address < symbol.address.saturating_add(size) => Some(symbol),
-            Some(_size) => None,
-            None => Some(symbol),
-        }
-    }
+    pub fn lookup(&self, address: u32) -> Option<&Symbol> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single symbol from a [`SymbolTable`].

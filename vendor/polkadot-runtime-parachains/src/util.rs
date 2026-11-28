@@ -31,15 +31,15 @@ pub fn make_persisted_validation_data<T: paras::Config + hrmp::Config>(
 	para_id: ParaId,
 	relay_parent_number: BlockNumberFor<T>,
 	relay_parent_storage_root: T::Hash,
-) -> Option<PersistedValidationData<T::Hash, BlockNumberFor<T>>> {
-	let config = configuration::ActiveConfig::<T>::get();
+) -> Option<PersistedValidationData<T::Hash, BlockNumberFor<T>>> { unreachable!() 
 
-	Some(PersistedValidationData {
-		parent_head: paras::Heads::<T>::get(&para_id)?,
-		relay_parent_number,
-		relay_parent_storage_root,
-		max_pov_size: config.max_pov_size,
-	})
+
+
+
+
+
+
+
 }
 
 /// Make the persisted validation data for a particular parachain, a specified relay-parent, its
@@ -48,15 +48,15 @@ pub fn make_persisted_validation_data_with_parent<T: configuration::Config>(
 	relay_parent_number: BlockNumberFor<T>,
 	relay_parent_storage_root: T::Hash,
 	parent_head: HeadData,
-) -> PersistedValidationData<T::Hash, BlockNumberFor<T>> {
-	let config = configuration::ActiveConfig::<T>::get();
+) -> PersistedValidationData<T::Hash, BlockNumberFor<T>> { unreachable!() 
 
-	PersistedValidationData {
-		parent_head,
-		relay_parent_number,
-		relay_parent_storage_root,
-		max_pov_size: config.max_pov_size,
-	}
+
+
+
+
+
+
+
 }
 
 /// Take an active subset of a set containing all validators.
@@ -67,27 +67,27 @@ pub fn make_persisted_validation_data_with_parent<T: configuration::Config>(
 /// ```ignore
 /// 		split_active_subset(active, all).0 == take_active_subset(active, all)
 /// ```
-pub fn split_active_subset<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> (Vec<T>, Vec<T>) {
-	let active_set: BTreeSet<_> = active.iter().cloned().collect();
-	// active result has ordering of active set.
-	let active_result = take_active_subset(active, all);
-	// inactive result preserves original ordering of `all`.
-	let inactive_result = all
-		.iter()
-		.enumerate()
-		.filter(|(i, _)| !active_set.contains(&ValidatorIndex(*i as _)))
-		.map(|(_, v)| v)
-		.cloned()
-		.collect();
+pub fn split_active_subset<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> (Vec<T>, Vec<T>) { unreachable!() 
 
-	if active_result.len() != active.len() {
-		log::warn!(
-			target: "runtime::parachains",
-			"Took active validators from set with wrong size.",
-		);
-	}
 
-	(active_result, inactive_result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Uses `split_active_subset` and concatenates the inactive to the active vec.
@@ -95,24 +95,24 @@ pub fn split_active_subset<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> (V
 /// ```ignore
 /// 		split_active_subset(active, all)[0..active.len()]) == take_active_subset(active, all)
 /// ```
-pub fn take_active_subset_and_inactive<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> Vec<T> {
-	let (mut a, mut i) = split_active_subset(active, all);
-	a.append(&mut i);
-	a
+pub fn take_active_subset_and_inactive<T: Clone>(active: &[ValidatorIndex], all: &[T]) -> Vec<T> { unreachable!() 
+
+
+
 }
 
 /// Take the active subset of a set containing all validators.
-pub fn take_active_subset<T: Clone>(active: &[ValidatorIndex], set: &[T]) -> Vec<T> {
-	let subset: Vec<_> = active.iter().filter_map(|i| set.get(i.0 as usize)).cloned().collect();
+pub fn take_active_subset<T: Clone>(active: &[ValidatorIndex], set: &[T]) -> Vec<T> { unreachable!() 
 
-	if subset.len() != active.len() {
-		log::warn!(
-			target: "runtime::parachains",
-			"Took active validators from set with wrong size",
-		);
-	}
 
-	subset
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

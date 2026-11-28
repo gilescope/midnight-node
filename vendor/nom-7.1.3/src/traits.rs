@@ -23,9 +23,9 @@ pub trait InputLength {
 
 impl<'a, T> InputLength for &'a [T] {
   #[inline]
-  fn input_len(&self) -> usize {
-    self.len()
-  }
+  fn input_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> InputLength for &'a str {
@@ -37,11 +37,11 @@ impl<'a> InputLength for &'a str {
 
 impl<'a> InputLength for (&'a [u8], usize) {
   #[inline]
-  fn input_len(&self) -> usize {
-    //println!("bit input length for ({:?}, {}):", self.0, self.1);
-    //println!("-> {}", self.0.len() * 8 - self.1);
-    self.0.len() * 8 - self.1
-  }
+  fn input_len(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 /// Useful functions to calculate the offset between slices and show a hexdump of a slice
@@ -51,30 +51,30 @@ pub trait Offset {
 }
 
 impl Offset for [u8] {
-  fn offset(&self, second: &Self) -> usize {
-    let fst = self.as_ptr();
-    let snd = second.as_ptr();
+  fn offset(&self, second: &Self) -> usize { unreachable!() 
 
-    snd as usize - fst as usize
-  }
+
+
+
+}
 }
 
 impl<'a> Offset for &'a [u8] {
-  fn offset(&self, second: &Self) -> usize {
-    let fst = self.as_ptr();
-    let snd = second.as_ptr();
+  fn offset(&self, second: &Self) -> usize { unreachable!() 
 
-    snd as usize - fst as usize
-  }
+
+
+
+}
 }
 
 impl Offset for str {
-  fn offset(&self, second: &Self) -> usize {
-    let fst = self.as_ptr();
-    let snd = second.as_ptr();
+  fn offset(&self, second: &Self) -> usize { unreachable!() 
 
-    snd as usize - fst as usize
-  }
+
+
+
+}
 }
 
 impl<'a> Offset for &'a str {
@@ -173,67 +173,67 @@ pub trait AsChar {
 
 impl AsChar for u8 {
   #[inline]
-  fn as_char(self) -> char {
-    self as char
-  }
+  fn as_char(self) -> char { unreachable!() 
+
+}
   #[inline]
-  fn is_alpha(self) -> bool {
-    (self >= 0x41 && self <= 0x5A) || (self >= 0x61 && self <= 0x7A)
-  }
+  fn is_alpha(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_alphanum(self) -> bool {
-    self.is_alpha() || self.is_dec_digit()
-  }
+  fn is_alphanum(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_dec_digit(self) -> bool {
-    self >= 0x30 && self <= 0x39
-  }
+  fn is_dec_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_hex_digit(self) -> bool {
-    (self >= 0x30 && self <= 0x39)
-      || (self >= 0x41 && self <= 0x46)
-      || (self >= 0x61 && self <= 0x66)
-  }
+  fn is_hex_digit(self) -> bool { unreachable!() 
+
+
+
+}
   #[inline]
-  fn is_oct_digit(self) -> bool {
-    self >= 0x30 && self <= 0x37
-  }
+  fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn len(self) -> usize {
-    1
-  }
+  fn len(self) -> usize { unreachable!() 
+
+}
 }
 impl<'a> AsChar for &'a u8 {
   #[inline]
-  fn as_char(self) -> char {
-    *self as char
-  }
+  fn as_char(self) -> char { unreachable!() 
+
+}
   #[inline]
-  fn is_alpha(self) -> bool {
-    (*self >= 0x41 && *self <= 0x5A) || (*self >= 0x61 && *self <= 0x7A)
-  }
+  fn is_alpha(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_alphanum(self) -> bool {
-    self.is_alpha() || self.is_dec_digit()
-  }
+  fn is_alphanum(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_dec_digit(self) -> bool {
-    *self >= 0x30 && *self <= 0x39
-  }
+  fn is_dec_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_hex_digit(self) -> bool {
-    (*self >= 0x30 && *self <= 0x39)
-      || (*self >= 0x41 && *self <= 0x46)
-      || (*self >= 0x61 && *self <= 0x66)
-  }
+  fn is_hex_digit(self) -> bool { unreachable!() 
+
+
+
+}
   #[inline]
-  fn is_oct_digit(self) -> bool {
-    *self >= 0x30 && *self <= 0x37
-  }
+  fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn len(self) -> usize {
-    1
-  }
+  fn len(self) -> usize { unreachable!() 
+
+}
 }
 
 impl AsChar for char {
@@ -242,29 +242,29 @@ impl AsChar for char {
     self
   }
   #[inline]
-  fn is_alpha(self) -> bool {
-    self.is_ascii_alphabetic()
-  }
+  fn is_alpha(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_alphanum(self) -> bool {
-    self.is_alpha() || self.is_dec_digit()
-  }
+  fn is_alphanum(self) -> bool { unreachable!() 
+
+}
   #[inline]
   fn is_dec_digit(self) -> bool {
     self.is_ascii_digit()
   }
   #[inline]
-  fn is_hex_digit(self) -> bool {
-    self.is_ascii_hexdigit()
-  }
+  fn is_hex_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_oct_digit(self) -> bool {
-    self.is_digit(8)
-  }
+  fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn len(self) -> usize {
-    self.len_utf8()
-  }
+  fn len(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> AsChar for &'a char {
@@ -273,25 +273,25 @@ impl<'a> AsChar for &'a char {
     *self
   }
   #[inline]
-  fn is_alpha(self) -> bool {
-    self.is_ascii_alphabetic()
-  }
+  fn is_alpha(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_alphanum(self) -> bool {
-    self.is_alpha() || self.is_dec_digit()
-  }
+  fn is_alphanum(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_dec_digit(self) -> bool {
-    self.is_ascii_digit()
-  }
+  fn is_dec_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_hex_digit(self) -> bool {
-    self.is_ascii_hexdigit()
-  }
+  fn is_hex_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
-  fn is_oct_digit(self) -> bool {
-    self.is_digit(8)
-  }
+  fn is_oct_digit(self) -> bool { unreachable!() 
+
+}
   #[inline]
   fn len(self) -> usize {
     self.len_utf8()
@@ -338,40 +338,40 @@ impl<'a> InputIter for &'a [u8] {
   type IterElem = Copied<Iter<'a, u8>>;
 
   #[inline]
-  fn iter_indices(&self) -> Self::Iter {
-    self.iter_elements().enumerate()
-  }
+  fn iter_indices(&self) -> Self::Iter { unreachable!() 
+
+}
   #[inline]
-  fn iter_elements(&self) -> Self::IterElem {
-    self.iter().copied()
-  }
+  fn iter_elements(&self) -> Self::IterElem { unreachable!() 
+
+}
   #[inline]
   fn position<P>(&self, predicate: P) -> Option<usize>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    self.iter().position(|b| predicate(*b))
-  }
+  { unreachable!() 
+
+}
   #[inline]
-  fn slice_index(&self, count: usize) -> Result<usize, Needed> {
-    if self.len() >= count {
-      Ok(count)
-    } else {
-      Err(Needed::new(count - self.len()))
-    }
-  }
+  fn slice_index(&self, count: usize) -> Result<usize, Needed> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> InputTake for &'a [u8] {
   #[inline]
-  fn take(&self, count: usize) -> Self {
-    &self[0..count]
-  }
+  fn take(&self, count: usize) -> Self { unreachable!() 
+
+}
   #[inline]
-  fn take_split(&self, count: usize) -> (Self, Self) {
-    let (prefix, suffix) = self.split_at(count);
-    (suffix, prefix)
-  }
+  fn take_split(&self, count: usize) -> (Self, Self) { unreachable!() 
+
+
+}
 }
 
 impl<'a> InputIter for &'a str {
@@ -379,9 +379,9 @@ impl<'a> InputIter for &'a str {
   type Iter = CharIndices<'a>;
   type IterElem = Chars<'a>;
   #[inline]
-  fn iter_indices(&self) -> Self::Iter {
-    self.char_indices()
-  }
+  fn iter_indices(&self) -> Self::Iter { unreachable!() 
+
+}
   #[inline]
   fn iter_elements(&self) -> Self::IterElem {
     self.chars()
@@ -389,35 +389,35 @@ impl<'a> InputIter for &'a str {
   fn position<P>(&self, predicate: P) -> Option<usize>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    for (o, c) in self.char_indices() {
-      if predicate(c) {
-        return Some(o);
-      }
-    }
-    None
-  }
+  { unreachable!() 
+
+
+
+
+
+
+}
   #[inline]
-  fn slice_index(&self, count: usize) -> Result<usize, Needed> {
-    let mut cnt = 0;
-    for (index, _) in self.char_indices() {
-      if cnt == count {
-        return Ok(index);
-      }
-      cnt += 1;
-    }
-    if cnt == count {
-      return Ok(self.len());
-    }
-    Err(Needed::Unknown)
-  }
+  fn slice_index(&self, count: usize) -> Result<usize, Needed> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> InputTake for &'a str {
   #[inline]
-  fn take(&self, count: usize) -> Self {
-    &self[..count]
-  }
+  fn take(&self, count: usize) -> Self { unreachable!() 
+
+}
 
   // return byte index
   #[inline]
@@ -503,12 +503,12 @@ impl<T: InputLength + InputIter + InputTake + Clone + UnspecializedInput> InputT
   fn split_at_position<P, E: ParseError<Self>>(&self, predicate: P) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.position(predicate) {
-      Some(n) => Ok(self.take_split(n)),
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+}
 
   fn split_at_position1<P, E: ParseError<Self>>(
     &self,
@@ -517,13 +517,13 @@ impl<T: InputLength + InputIter + InputTake + Clone + UnspecializedInput> InputT
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.position(predicate) {
-      Some(0) => Err(Err::Error(E::from_error_kind(self.clone(), e))),
-      Some(n) => Ok(self.take_split(n)),
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   fn split_at_position_complete<P, E: ParseError<Self>>(
     &self,
@@ -531,12 +531,12 @@ impl<T: InputLength + InputIter + InputTake + Clone + UnspecializedInput> InputT
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.split_at_position(predicate) {
-      Err(Err::Incomplete(_)) => Ok(self.take_split(self.input_len())),
-      res => res,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+}
 
   fn split_at_position1_complete<P, E: ParseError<Self>>(
     &self,
@@ -545,18 +545,18 @@ impl<T: InputLength + InputIter + InputTake + Clone + UnspecializedInput> InputT
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.split_at_position1(predicate, e) {
-      Err(Err::Incomplete(_)) => {
-        if self.input_len() == 0 {
-          Err(Err::Error(E::from_error_kind(self.clone(), e)))
-        } else {
-          Ok(self.take_split(self.input_len()))
-        }
-      }
-      res => res,
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> InputTakeAtPosition for &'a [u8] {
@@ -565,12 +565,12 @@ impl<'a> InputTakeAtPosition for &'a [u8] {
   fn split_at_position<P, E: ParseError<Self>>(&self, predicate: P) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.iter().position(|c| predicate(*c)) {
-      Some(i) => Ok(self.take_split(i)),
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+}
 
   fn split_at_position1<P, E: ParseError<Self>>(
     &self,
@@ -579,13 +579,13 @@ impl<'a> InputTakeAtPosition for &'a [u8] {
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.iter().position(|c| predicate(*c)) {
-      Some(0) => Err(Err::Error(E::from_error_kind(self, e))),
-      Some(i) => Ok(self.take_split(i)),
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   fn split_at_position_complete<P, E: ParseError<Self>>(
     &self,
@@ -593,12 +593,12 @@ impl<'a> InputTakeAtPosition for &'a [u8] {
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.iter().position(|c| predicate(*c)) {
-      Some(i) => Ok(self.take_split(i)),
-      None => Ok(self.take_split(self.input_len())),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+}
 
   fn split_at_position1_complete<P, E: ParseError<Self>>(
     &self,
@@ -607,19 +607,19 @@ impl<'a> InputTakeAtPosition for &'a [u8] {
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.iter().position(|c| predicate(*c)) {
-      Some(0) => Err(Err::Error(E::from_error_kind(self, e))),
-      Some(i) => Ok(self.take_split(i)),
-      None => {
-        if self.is_empty() {
-          Err(Err::Error(E::from_error_kind(self, e)))
-        } else {
-          Ok(self.take_split(self.input_len()))
-        }
-      }
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> InputTakeAtPosition for &'a str {
@@ -628,13 +628,13 @@ impl<'a> InputTakeAtPosition for &'a str {
   fn split_at_position<P, E: ParseError<Self>>(&self, predicate: P) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.find(predicate) {
-      // find() returns a byte index that is already in the slice at a char boundary
-      Some(i) => unsafe { Ok((self.get_unchecked(i..), self.get_unchecked(..i))) },
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+}
 
   fn split_at_position1<P, E: ParseError<Self>>(
     &self,
@@ -643,14 +643,14 @@ impl<'a> InputTakeAtPosition for &'a str {
   ) -> IResult<Self, Self, E>
   where
     P: Fn(Self::Item) -> bool,
-  {
-    match self.find(predicate) {
-      Some(0) => Err(Err::Error(E::from_error_kind(self, e))),
-      // find() returns a byte index that is already in the slice at a char boundary
-      Some(i) => unsafe { Ok((self.get_unchecked(i..), self.get_unchecked(..i))) },
-      None => Err(Err::Incomplete(Needed::new(1))),
-    }
-  }
+  { unreachable!() 
+
+
+
+
+
+
+}
 
   fn split_at_position_complete<P, E: ParseError<Self>>(
     &self,
@@ -727,11 +727,11 @@ pub trait Compare<T> {
   fn compare_no_case(&self, t: T) -> CompareResult;
 }
 
-fn lowercase_byte(c: u8) -> u8 {
-  match c {
-    b'A'..=b'Z' => c - b'A' + b'a',
-    _ => c,
-  }
+fn lowercase_byte(c: u8) -> u8 { unreachable!() 
+
+
+
+
 }
 
 impl<'a, 'b> Compare<&'b [u8]> for &'a [u8] {
@@ -879,33 +879,33 @@ pub trait FindToken<T> {
 }
 
 impl<'a> FindToken<u8> for &'a [u8] {
-  fn find_token(&self, token: u8) -> bool {
-    memchr::memchr(token, self).is_some()
-  }
+  fn find_token(&self, token: u8) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> FindToken<u8> for &'a str {
-  fn find_token(&self, token: u8) -> bool {
-    self.as_bytes().find_token(token)
-  }
+  fn find_token(&self, token: u8) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> FindToken<&'a u8> for &'b [u8] {
-  fn find_token(&self, token: &u8) -> bool {
-    self.find_token(*token)
-  }
+  fn find_token(&self, token: &u8) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> FindToken<&'a u8> for &'b str {
-  fn find_token(&self, token: &u8) -> bool {
-    self.as_bytes().find_token(token)
-  }
+  fn find_token(&self, token: &u8) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> FindToken<char> for &'a [u8] {
-  fn find_token(&self, token: char) -> bool {
-    self.iter().any(|i| *i == token as u8)
-  }
+  fn find_token(&self, token: char) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> FindToken<char> for &'a str {
@@ -915,15 +915,15 @@ impl<'a> FindToken<char> for &'a str {
 }
 
 impl<'a> FindToken<char> for &'a [char] {
-  fn find_token(&self, token: char) -> bool {
-    self.iter().any(|i| *i == token)
-  }
+  fn find_token(&self, token: char) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> FindToken<&'a char> for &'b [char] {
-  fn find_token(&self, token: &char) -> bool {
-    self.find_token(*token)
-  }
+  fn find_token(&self, token: &char) -> bool { unreachable!() 
+
+}
 }
 
 /// Look for a substring in self
@@ -933,50 +933,50 @@ pub trait FindSubstring<T> {
 }
 
 impl<'a, 'b> FindSubstring<&'b [u8]> for &'a [u8] {
-  fn find_substring(&self, substr: &'b [u8]) -> Option<usize> {
-    if substr.len() > self.len() {
-      return None;
-    }
+  fn find_substring(&self, substr: &'b [u8]) -> Option<usize> { unreachable!() 
 
-    let (&substr_first, substr_rest) = match substr.split_first() {
-      Some(split) => split,
-      // an empty substring is found at position 0
-      // This matches the behavior of str.find("").
-      None => return Some(0),
-    };
 
-    if substr_rest.is_empty() {
-      return memchr::memchr(substr_first, self);
-    }
 
-    let mut offset = 0;
-    let haystack = &self[..self.len() - substr_rest.len()];
 
-    while let Some(position) = memchr::memchr(substr_first, &haystack[offset..]) {
-      offset += position;
-      let next_offset = offset + 1;
-      if &self[next_offset..][..substr_rest.len()] == substr_rest {
-        return Some(offset);
-      }
 
-      offset = next_offset;
-    }
 
-    None
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, 'b> FindSubstring<&'b str> for &'a [u8] {
-  fn find_substring(&self, substr: &'b str) -> Option<usize> {
-    self.find_substring(AsBytes::as_bytes(substr))
-  }
+  fn find_substring(&self, substr: &'b str) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b> FindSubstring<&'b str> for &'a str {
   //returns byte index
-  fn find_substring(&self, substr: &'b str) -> Option<usize> {
-    self.find(substr)
-  }
+  fn find_substring(&self, substr: &'b str) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Used to integrate `str`'s `parse()` method
@@ -987,15 +987,15 @@ pub trait ParseTo<R> {
 }
 
 impl<'a, R: FromStr> ParseTo<R> for &'a [u8] {
-  fn parse_to(&self) -> Option<R> {
-    from_utf8(self).ok().and_then(|s| s.parse().ok())
-  }
+  fn parse_to(&self) -> Option<R> { unreachable!() 
+
+}
 }
 
 impl<'a, R: FromStr> ParseTo<R> for &'a str {
-  fn parse_to(&self) -> Option<R> {
-    self.parse().ok()
-  }
+  fn parse_to(&self) -> Option<R> { unreachable!() 
+
+}
 }
 
 /// Slicing operations using ranges.
@@ -1156,13 +1156,13 @@ impl ExtendInto for [u8] {
   type Extender = Vec<u8>;
 
   #[inline]
-  fn new_builder(&self) -> Vec<u8> {
-    Vec::new()
-  }
+  fn new_builder(&self) -> Vec<u8> { unreachable!() 
+
+}
   #[inline]
-  fn extend_into(&self, acc: &mut Vec<u8>) {
-    acc.extend(self.iter().cloned());
-  }
+  fn extend_into(&self, acc: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1171,13 +1171,13 @@ impl ExtendInto for &[u8] {
   type Extender = Vec<u8>;
 
   #[inline]
-  fn new_builder(&self) -> Vec<u8> {
-    Vec::new()
-  }
+  fn new_builder(&self) -> Vec<u8> { unreachable!() 
+
+}
   #[inline]
-  fn extend_into(&self, acc: &mut Vec<u8>) {
-    acc.extend_from_slice(self);
-  }
+  fn extend_into(&self, acc: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1186,13 +1186,13 @@ impl ExtendInto for str {
   type Extender = String;
 
   #[inline]
-  fn new_builder(&self) -> String {
-    String::new()
-  }
+  fn new_builder(&self) -> String { unreachable!() 
+
+}
   #[inline]
-  fn extend_into(&self, acc: &mut String) {
-    acc.push_str(self);
-  }
+  fn extend_into(&self, acc: &mut String) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1201,13 +1201,13 @@ impl ExtendInto for &str {
   type Extender = String;
 
   #[inline]
-  fn new_builder(&self) -> String {
-    String::new()
-  }
+  fn new_builder(&self) -> String { unreachable!() 
+
+}
   #[inline]
-  fn extend_into(&self, acc: &mut String) {
-    acc.push_str(self);
-  }
+  fn extend_into(&self, acc: &mut String) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1216,13 +1216,13 @@ impl ExtendInto for char {
   type Extender = String;
 
   #[inline]
-  fn new_builder(&self) -> String {
-    String::new()
-  }
+  fn new_builder(&self) -> String { unreachable!() 
+
+}
   #[inline]
-  fn extend_into(&self, acc: &mut String) {
-    acc.push(*self);
-  }
+  fn extend_into(&self, acc: &mut String) { unreachable!() 
+
+}
 }
 
 /// Helper trait to convert numbers to usize.
@@ -1238,23 +1238,23 @@ pub trait ToUsize {
 
 impl ToUsize for u8 {
   #[inline]
-  fn to_usize(&self) -> usize {
-    *self as usize
-  }
+  fn to_usize(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl ToUsize for u16 {
   #[inline]
-  fn to_usize(&self) -> usize {
-    *self as usize
-  }
+  fn to_usize(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl ToUsize for usize {
   #[inline]
-  fn to_usize(&self) -> usize {
-    *self
-  }
+  fn to_usize(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(any(target_pointer_width = "32", target_pointer_width = "64"))]
@@ -1280,54 +1280,54 @@ pub trait ErrorConvert<E> {
 }
 
 impl<I> ErrorConvert<(I, ErrorKind)> for ((I, usize), ErrorKind) {
-  fn convert(self) -> (I, ErrorKind) {
-    ((self.0).0, self.1)
-  }
+  fn convert(self) -> (I, ErrorKind) { unreachable!() 
+
+}
 }
 
 impl<I> ErrorConvert<((I, usize), ErrorKind)> for (I, ErrorKind) {
-  fn convert(self) -> ((I, usize), ErrorKind) {
-    ((self.0, 0), self.1)
-  }
+  fn convert(self) -> ((I, usize), ErrorKind) { unreachable!() 
+
+}
 }
 
 use crate::error;
 impl<I> ErrorConvert<error::Error<I>> for error::Error<(I, usize)> {
-  fn convert(self) -> error::Error<I> {
-    error::Error {
-      input: self.input.0,
-      code: self.code,
-    }
-  }
+  fn convert(self) -> error::Error<I> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I> ErrorConvert<error::Error<(I, usize)>> for error::Error<I> {
-  fn convert(self) -> error::Error<(I, usize)> {
-    error::Error {
-      input: (self.input, 0),
-      code: self.code,
-    }
-  }
+  fn convert(self) -> error::Error<(I, usize)> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
 impl<I> ErrorConvert<error::VerboseError<I>> for error::VerboseError<(I, usize)> {
-  fn convert(self) -> error::VerboseError<I> {
-    error::VerboseError {
-      errors: self.errors.into_iter().map(|(i, e)| (i.0, e)).collect(),
-    }
-  }
+  fn convert(self) -> error::VerboseError<I> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[cfg_attr(feature = "docsrs", doc(cfg(feature = "alloc")))]
 impl<I> ErrorConvert<error::VerboseError<(I, usize)>> for error::VerboseError<I> {
-  fn convert(self) -> error::VerboseError<(I, usize)> {
-    error::VerboseError {
-      errors: self.errors.into_iter().map(|(i, e)| ((i, 0), e)).collect(),
-    }
-  }
+  fn convert(self) -> error::VerboseError<(I, usize)> { unreachable!() 
+
+
+
+}
 }
 
 impl ErrorConvert<()> for () {
@@ -1353,62 +1353,62 @@ static CHARS: &[u8] = b"0123456789abcdef";
 #[cfg(feature = "std")]
 impl HexDisplay for [u8] {
   #[allow(unused_variables)]
-  fn to_hex(&self, chunk_size: usize) -> String {
-    self.to_hex_from(chunk_size, 0)
-  }
+  fn to_hex(&self, chunk_size: usize) -> String { unreachable!() 
+
+}
 
   #[allow(unused_variables)]
-  fn to_hex_from(&self, chunk_size: usize, from: usize) -> String {
-    let mut v = Vec::with_capacity(self.len() * 3);
-    let mut i = from;
-    for chunk in self.chunks(chunk_size) {
-      let s = format!("{:08x}", i);
-      for &ch in s.as_bytes().iter() {
-        v.push(ch);
-      }
-      v.push(b'\t');
+  fn to_hex_from(&self, chunk_size: usize, from: usize) -> String { unreachable!() 
 
-      i += chunk_size;
 
-      for &byte in chunk {
-        v.push(CHARS[(byte >> 4) as usize]);
-        v.push(CHARS[(byte & 0xf) as usize]);
-        v.push(b' ');
-      }
-      if chunk_size > chunk.len() {
-        for j in 0..(chunk_size - chunk.len()) {
-          v.push(b' ');
-          v.push(b' ');
-          v.push(b' ');
-        }
-      }
-      v.push(b'\t');
 
-      for &byte in chunk {
-        if (byte >= 32 && byte <= 126) || byte >= 128 {
-          v.push(byte);
-        } else {
-          v.push(b'.');
-        }
-      }
-      v.push(b'\n');
-    }
 
-    String::from_utf8_lossy(&v[..]).into_owned()
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl HexDisplay for str {
   #[allow(unused_variables)]
-  fn to_hex(&self, chunk_size: usize) -> String {
-    self.to_hex_from(chunk_size, 0)
-  }
+  fn to_hex(&self, chunk_size: usize) -> String { unreachable!() 
+
+}
 
   #[allow(unused_variables)]
-  fn to_hex_from(&self, chunk_size: usize, from: usize) -> String {
-    self.as_bytes().to_hex_from(chunk_size, from)
-  }
+  fn to_hex_from(&self, chunk_size: usize, from: usize) -> String { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

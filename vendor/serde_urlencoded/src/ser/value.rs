@@ -41,9 +41,9 @@ where
         self.serialize_str(value)
     }
 
-    fn serialize_string(self, value: String) -> Result<(), Error> {
-        self.serialize_str(&value)
-    }
+    fn serialize_string(self, value: String) -> Result<(), Error> { unreachable!() 
+
+}
 
     fn serialize_none(self) -> Result<Self::Ok, Error> {
         Ok(())
@@ -56,7 +56,7 @@ where
         value.serialize(PartSerializer::new(self))
     }
 
-    fn unsupported(self) -> Error {
-        Error::Custom("unsupported value".into())
-    }
+    fn unsupported(self) -> Error { unreachable!() 
+
+}
 }

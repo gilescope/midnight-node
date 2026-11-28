@@ -31,11 +31,11 @@ pub(crate) const SERDE_CONFIG: EncodedConfig =
 pub fn serialize<S>(datetime: &OffsetDateTime, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
-{
-    datetime
-        .format(&Iso8601::<SERDE_CONFIG>)
-        .map_err(S::Error::custom)?
-        .serialize(serializer)
+{ unreachable!() 
+
+
+
+
 }
 
 /// Deserialize an [`OffsetDateTime`] from its ISO 8601 representation.
@@ -68,13 +68,13 @@ pub mod option {
     pub fn serialize<S>(option: &Option<OffsetDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        option
-            .map(|odt| odt.format(&Iso8601::<SERDE_CONFIG>))
-            .transpose()
-            .map_err(S::Error::custom)?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Deserialize an [`Option<OffsetDateTime>`] from its ISO 8601 representation.
     #[cfg(feature = "parsing")]
@@ -82,7 +82,7 @@ pub mod option {
     pub fn deserialize<'a, D>(deserializer: D) -> Result<Option<OffsetDateTime>, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        deserializer.deserialize_option(Visitor::<Option<Iso8601<SERDE_CONFIG>>>(PhantomData))
-    }
+    { unreachable!() 
+
+}
 }

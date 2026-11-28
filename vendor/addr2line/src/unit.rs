@@ -159,12 +159,12 @@ impl<R: gimli::Reader> ResUnit<R> {
         probe_low: u64,
         probe_high: u64,
         sections: &gimli::Dwarf<R>,
-    ) -> Result<Option<LineLocationRangeIter<'_>>, Error> {
-        let Some(lines) = self.parse_lines(sections)? else {
-            return Ok(None);
-        };
-        lines.find_location_range(probe_low, probe_high).map(Some)
-    }
+    ) -> Result<Option<LineLocationRangeIter<'_>>, Error> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn find_function_or_location<'unit, 'ctx: 'unit>(
         &'unit self,
@@ -459,16 +459,16 @@ impl<R: gimli::Reader> ResUnits<R> {
         probe_low: u64,
         probe_high: u64,
         sections: &'a gimli::Dwarf<R>,
-    ) -> Result<LocationRangeIter<'a, R>, Error> {
-        let unit_iter = Box::new(self.find_range(probe_low, probe_high));
-        Ok(LocationRangeIter {
-            unit_iter,
-            iter: None,
-            probe_low,
-            probe_high,
-            sections,
-        })
-    }
+    ) -> Result<LocationRangeIter<'a, R>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A DWO unit has its own DWARF sections.
@@ -546,29 +546,29 @@ pub struct LocationRangeIter<'ctx, R: gimli::Reader> {
 }
 
 impl<'ctx, R: gimli::Reader> LocationRangeIter<'ctx, R> {
-    fn next_loc(&mut self) -> Result<Option<(u64, u64, Location<'ctx>)>, Error> {
-        loop {
-            let iter = self.iter.take();
-            match iter {
-                None => match self.unit_iter.next() {
-                    Some((unit, range)) => {
-                        self.iter = unit.find_location_range(
-                            cmp::max(self.probe_low, range.begin),
-                            cmp::min(self.probe_high, range.end),
-                            self.sections,
-                        )?;
-                    }
-                    None => return Ok(None),
-                },
-                Some(mut iter) => {
-                    if let item @ Some(_) = iter.next() {
-                        self.iter = Some(iter);
-                        return Ok(item);
-                    }
-                }
-            }
-        }
-    }
+    fn next_loc(&mut self) -> Result<Option<(u64, u64, Location<'ctx>)>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'ctx, R> Iterator for LocationRangeIter<'ctx, R>
@@ -578,9 +578,9 @@ where
     type Item = (u64, u64, Location<'ctx>);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.next_loc().unwrap_or_default()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "fallible-iterator")]
@@ -592,7 +592,7 @@ where
     type Error = Error;
 
     #[inline]
-    fn next(&mut self) -> Result<Option<Self::Item>, Self::Error> {
-        self.next_loc()
-    }
+    fn next(&mut self) -> Result<Option<Self::Item>, Self::Error> { unreachable!() 
+
+}
 }

@@ -174,11 +174,11 @@ impl From<BoolSettingIndex> for PredicateNode {
 }
 
 impl<'a> From<(BoolSettingIndex, &'a SettingGroup)> for PredicateNode {
-    fn from(val: (BoolSettingIndex, &'a SettingGroup)) -> Self {
-        let (index, group) = (val.0, val.1);
-        let setting = &group.settings[index.0];
-        PredicateNode::SharedBool(group.name, setting.name)
-    }
+    fn from(val: (BoolSettingIndex, &'a SettingGroup)) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl PredicateNode {

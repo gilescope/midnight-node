@@ -34,34 +34,34 @@ pub(crate) struct PrependBytesInput<'a, I> {
 }
 
 impl<'a, I: codec::Input> codec::Input for PrependBytesInput<'a, I> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> {
-		let remaining_compact = self.prepend.len().saturating_sub(self.read);
-		Ok(self.inner.remaining_len()?.map(|len| len.saturating_add(remaining_compact)))
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> {
-		if into.is_empty() {
-			return Ok(());
-		}
 
-		let remaining_compact = self.prepend.len().saturating_sub(self.read);
-		if remaining_compact > 0 {
-			let to_read = into.len().min(remaining_compact);
-			into[..to_read].copy_from_slice(&self.prepend[self.read..][..to_read]);
-			self.read += to_read;
+}
 
-			if to_read < into.len() {
-				// Buffer not full, keep reading the inner.
-				self.inner.read(&mut into[to_read..])
-			} else {
-				// Buffer was filled by the bytes.
-				Ok(())
-			}
-		} else {
-			// Prepended bytes has been read, just read from inner.
-			self.inner.read(into)
-		}
-	}
+	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The parachain block that is created by a collator.
@@ -87,58 +87,58 @@ pub enum ParachainBlockData<Block> {
 }
 
 impl<Block: Encode> Encode for ParachainBlockData<Block> {
-	fn encode(&self) -> Vec<u8> {
-		match self {
-			Self::V0 { block, proof } => (&block[0], &proof).encode(),
-			Self::V1 { blocks, proof } => {
-				let mut res = VERSIONED_PARACHAIN_BLOCK_DATA_PREFIX.to_vec();
-				1u8.encode_to(&mut res);
-				blocks.encode_to(&mut res);
-				proof.encode_to(&mut res);
-				res
-			},
-			Self::V2 { blocks, proof, scheduling_proof } => {
-				let mut res = VERSIONED_PARACHAIN_BLOCK_DATA_PREFIX.to_vec();
-				2u8.encode_to(&mut res);
-				blocks.encode_to(&mut res);
-				proof.encode_to(&mut res);
-				scheduling_proof.encode_to(&mut res);
-				res
-			},
-		}
-	}
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Block: Decode> Decode for ParachainBlockData<Block> {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let mut prefix = [0u8; VERSIONED_PARACHAIN_BLOCK_DATA_PREFIX.len()];
-		input.read(&mut prefix)?;
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-		if prefix == VERSIONED_PARACHAIN_BLOCK_DATA_PREFIX {
-			match input.read_byte()? {
-				1 => {
-					let blocks = Vec::<Block>::decode(input)?;
-					let proof = CompactProof::decode(input)?;
 
-					Ok(Self::V1 { blocks, proof })
-				},
-				2 => {
-					let blocks = Vec::<Block>::decode(input)?;
-					let proof = CompactProof::decode(input)?;
-					let scheduling_proof = crate::SchedulingProof::decode(input)?;
 
-					Ok(Self::V2 { blocks, proof, scheduling_proof })
-				},
-				_ => Err("Unknown `ParachainBlockData` version".into()),
-			}
-		} else {
-			let mut input = PrependBytesInput { prepend: &prefix, read: 0, inner: input };
-			let block = Block::decode(&mut input)?;
-			let proof = CompactProof::decode(&mut input)?;
 
-			Ok(Self::V0 { block: [block], proof })
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Block> ParachainBlockData<Block> {
@@ -147,105 +147,105 @@ impl<Block> ParachainBlockData<Block> {
 		blocks: Vec<Block>,
 		proof: CompactProof,
 		scheduling_proof: Option<SchedulingProof>,
-	) -> Self {
-		match scheduling_proof {
-			Some(sp) => Self::V2 { blocks, proof, scheduling_proof: sp },
-			None => Self::V1 { blocks, proof },
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Returns references to the stored blocks.
-	pub fn blocks(&self) -> &[Block] {
-		match self {
-			Self::V0 { block, .. } => &block[..],
-			Self::V1 { blocks, .. } => &blocks,
-			Self::V2 { blocks, .. } => &blocks,
-		}
-	}
+	pub fn blocks(&self) -> &[Block] { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns mutable references to the stored blocks.
-	pub fn blocks_mut(&mut self) -> &mut [Block] {
-		match self {
-			Self::V0 { ref mut block, .. } => block,
-			Self::V1 { ref mut blocks, .. } => blocks,
-			Self::V2 { ref mut blocks, .. } => blocks,
-		}
-	}
+	pub fn blocks_mut(&mut self) -> &mut [Block] { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the stored blocks.
-	pub fn into_blocks(self) -> Vec<Block> {
-		match self {
-			Self::V0 { block, .. } => block.into_iter().collect(),
-			Self::V1 { blocks, .. } => blocks,
-			Self::V2 { blocks, .. } => blocks,
-		}
-	}
+	pub fn into_blocks(self) -> Vec<Block> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns a reference to the stored proof.
-	pub fn proof(&self) -> &CompactProof {
-		match self {
-			Self::V0 { proof, .. } => &proof,
-			Self::V1 { proof, .. } => proof,
-			Self::V2 { proof, .. } => proof,
-		}
-	}
+	pub fn proof(&self) -> &CompactProof { unreachable!() 
+
+
+
+
+
+}
 
 	/// Deconstruct into the inner parts.
-	pub fn into_inner(self) -> (Vec<Block>, CompactProof) {
-		match self {
-			Self::V0 { block, proof } => (block.into_iter().collect(), proof),
-			Self::V1 { blocks, proof } => (blocks, proof),
-			Self::V2 { blocks, proof, .. } => (blocks, proof),
-		}
-	}
+	pub fn into_inner(self) -> (Vec<Block>, CompactProof) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the scheduling proof if this is a V2 POV.
-	pub fn scheduling_proof(&self) -> Option<&crate::SchedulingProof> {
-		match self {
-			Self::V2 { scheduling_proof, .. } => Some(scheduling_proof),
-			_ => None,
-		}
-	}
+	pub fn scheduling_proof(&self) -> Option<&crate::SchedulingProof> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Block: BlockT> ParachainBlockData<Block> {
 	/// Log the size of the individual components (header, extrinsics, storage proof) as info.
-	pub fn log_size_info(&self) {
-		tracing::info!(
-			target: "cumulus",
-			header_kb = %self.blocks().iter().map(|b| b.header().encoded_size()).sum::<usize>() as f64 / 1024f64,
-			extrinsics_kb = %self.blocks().iter().map(|b| b.extrinsics().encoded_size()).sum::<usize>() as f64 / 1024f64,
-			storage_proof_kb = %self.proof().encoded_size() as f64 / 1024f64,
-			"PoV size",
-		);
-	}
+	pub fn log_size_info(&self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Converts into [`ParachainBlockData::V0`].
 	///
 	/// Returns `None` if there is not exactly one block.
-	pub fn as_v0(&self) -> Option<Self> {
-		match self {
-			Self::V0 { .. } => Some(self.clone()),
-			Self::V1 { blocks, proof } => {
-				if blocks.len() != 1 {
-					return None;
-				}
+	pub fn as_v0(&self) -> Option<Self> { unreachable!() 
 
-				blocks
-					.first()
-					.map(|block| Self::V0 { block: [block.clone()], proof: proof.clone() })
-			},
-			Self::V2 { blocks, proof, .. } => {
-				if blocks.len() != 1 {
-					return None;
-				}
 
-				blocks
-					.first()
-					.map(|block| Self::V0 { block: [block.clone()], proof: proof.clone() })
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

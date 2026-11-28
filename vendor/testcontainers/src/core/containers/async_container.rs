@@ -127,60 +127,60 @@ where
     }
 
     /// Starts the container.
-    pub async fn start(&self) -> Result<()> {
-        self.raw.start().await?;
-        let state = ContainerState::from_container(self).await?;
-        for cmd in self.image.exec_after_start(state)? {
-            self.raw.exec(cmd).await?;
-        }
-        Ok(())
-    }
+    pub async fn start(&self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Stops the container with timeout before issuing SIGKILL (not the same with `pause`).
     ///
     /// Set Some(-1) to wait indefinitely, None to use system configured default and Some(0)
     /// to forcibly stop the container immediately - otherwise the runtime will issue SIGINT
     /// and then wait timeout_seconds seconds for the process to stop before issuing SIGKILL.
-    pub async fn stop_with_timeout(&self, timeout_seconds: Option<i32>) -> Result<()> {
-        log::debug!(
-            "Stopping docker container {} with {} second timeout",
-            self.id(),
-            timeout_seconds
-                .map(|t| t.to_string())
-                .unwrap_or("'system default'".into())
-        );
+    pub async fn stop_with_timeout(&self, timeout_seconds: Option<i32>) -> Result<()> { unreachable!() 
 
-        self.docker_client()
-            .stop(self.id(), timeout_seconds)
-            .await?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Pause the container.
     /// [Docker Engine API](https://docs.docker.com/reference/api/engine/version/v1.48/#tag/Container/operation/ContainerPause)
-    pub async fn pause(&self) -> Result<()> {
-        self.docker_client().pause(self.id()).await?;
-        Ok(())
-    }
+    pub async fn pause(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Resume/Unpause the container.
     /// [Docker Engine API](https://docs.docker.com/reference/api/engine/version/v1.48/#tag/Container/operation/ContainerUnpause)
-    pub async fn unpause(&self) -> Result<()> {
-        self.docker_client().unpause(self.id()).await?;
-        Ok(())
-    }
+    pub async fn unpause(&self) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Returns whether the container is still running.
-    pub async fn is_running(&self) -> Result<bool> {
-        let status = self.docker_client().container_is_running(self.id()).await?;
-        Ok(status)
-    }
+    pub async fn is_running(&self) -> Result<bool> { unreachable!() 
+
+
+}
 
     /// Returns `Some(exit_code)` when the container is finished and `None` when the container is still running.
-    pub async fn exit_code(&self) -> Result<Option<i64>> {
-        let exit_code = self.docker_client().container_exit_code(self.id()).await?;
-        Ok(exit_code)
-    }
+    pub async fn exit_code(&self) -> Result<Option<i64>> { unreachable!() 
+
+
+}
 
     /// Copies a single file from the container into an arbitrary target implementing [`CopyFileFromContainer`].
     ///
@@ -196,49 +196,49 @@ where
     ) -> Result<T::Output>
     where
         T: CopyFileFromContainer,
-    {
-        let container_path = container_path.into();
-        self.raw.copy_file_from(container_path, target).await
-    }
+    { unreachable!() 
+
+
+}
 
     /// Removes the container.
-    pub async fn rm(mut self) -> Result<()> {
-        log::debug!("Deleting docker container {}", self.id());
+    pub async fn rm(mut self) -> Result<()> { unreachable!() 
 
-        self.raw.docker_client().rm(self.id()).await?;
 
-        #[cfg(feature = "watchdog")]
-        crate::watchdog::unregister(self.id());
 
-        self.dropped = true;
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 impl<I> fmt::Debug for ContainerAsync<I>
 where
     I: fmt::Debug + Image,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut repr = f.debug_struct("ContainerAsync");
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        repr.field("id", &self.id())
-            .field("image", &self.image)
-            .field("command", &self.docker_client().config.command())
-            .field("network", &self.network)
-            .field("dropped", &self.dropped);
 
-        #[cfg(feature = "host-port-exposure")]
-        repr.field(
-            "host_port_exposure",
-            &self.host_port_exposure.as_ref().map(|_| true),
-        );
 
-        #[cfg(feature = "reusable-containers")]
-        repr.field("reuse", &self.reuse);
 
-        repr.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> Drop for ContainerAsync<I>

@@ -54,19 +54,19 @@ impl<P, S> Retry<P, S> {
     }
 
     /// Get a reference to the inner service
-    pub fn get_ref(&self) -> &S {
-        &self.service
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner service
-    pub fn get_mut(&mut self) -> &mut S {
-        &mut self.service
-    }
+    pub fn get_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
     /// Consume `self`, returning the inner service
-    pub fn into_inner(self) -> S {
-        self.service
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 
 impl<P, S, Request> Service<Request> for Retry<P, S>

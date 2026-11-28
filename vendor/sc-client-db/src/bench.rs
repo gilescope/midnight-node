@@ -110,19 +110,19 @@ impl<Hasher: Hash> StorageIterator<Hasher> for RawIter<Hasher> {
 	fn next_pair(
 		&mut self,
 		backend: &Self::Backend,
-	) -> Option<Result<(StorageKey, StorageValue), Self::Error>> {
-		match self.inner.next_pair(backend.state.borrow().as_ref()?) {
-			Some(Ok((key, value))) => {
-				self.key_tracker.lock().add_read_key(self.child_trie.as_deref(), &key);
-				Some(Ok((key, value)))
-			},
-			result => result,
-		}
-	}
+	) -> Option<Result<(StorageKey, StorageValue), Self::Error>> { unreachable!() 
 
-	fn was_complete(&self) -> bool {
-		self.inner.was_complete()
-	}
+
+
+
+
+
+
+}
+
+	fn was_complete(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Hasher: Hash> BenchmarkingState<Hasher> {
@@ -394,23 +394,23 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 	fn closest_merkle_value(
 		&self,
 		key: &[u8],
-	) -> Result<Option<MerkleValue<Hasher::Output>>, Self::Error> {
-		self.add_read_key(None, key);
-		self.state.borrow().as_ref().ok_or_else(state_err)?.closest_merkle_value(key)
-	}
+	) -> Result<Option<MerkleValue<Hasher::Output>>, Self::Error> { unreachable!() 
+
+
+}
 
 	fn child_closest_merkle_value(
 		&self,
 		child_info: &ChildInfo,
 		key: &[u8],
-	) -> Result<Option<MerkleValue<Hasher::Output>>, Self::Error> {
-		self.add_read_key(Some(child_info.storage_key()), key);
-		self.state
-			.borrow()
-			.as_ref()
-			.ok_or_else(state_err)?
-			.child_closest_merkle_value(child_info, key)
-	}
+	) -> Result<Option<MerkleValue<Hasher::Output>>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn exists_storage(&self, key: &[u8]) -> Result<bool, Self::Error> {
 		self.add_read_key(None, key);
@@ -624,12 +624,12 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 		self.state.borrow().as_ref().map(|s| s.register_overlay_stats(stats));
 	}
 
-	fn usage_info(&self) -> sp_state_machine::UsageInfo {
-		self.state
-			.borrow()
-			.as_ref()
-			.map_or(sp_state_machine::UsageInfo::empty(), |s| s.usage_info())
-	}
+	fn usage_info(&self) -> sp_state_machine::UsageInfo { unreachable!() 
+
+
+
+
+}
 
 	fn proof_size(&self) -> Option<u32> {
 		self.proof_recorder.as_ref().map(|recorder| {
@@ -663,9 +663,9 @@ impl<Hasher: Hash> StateBackend<Hasher> for BenchmarkingState<Hasher> {
 }
 
 impl<Hasher: Hash> std::fmt::Debug for BenchmarkingState<Hasher> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		write!(f, "Bench DB")
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -114,18 +114,18 @@ pub struct Windows {
 
 impl Windows {
     /// Create a new Windows BaseStrategy
-    pub fn new() -> Result<Self, HomeDirError> {
-        Ok(Self {
-            home_dir: crate::home_dir()?,
-        })
-    }
+    pub fn new() -> Result<Self, HomeDirError> { unreachable!() 
 
-    fn dir_inner(env: &'static str) -> Option<PathBuf> {
-        std::env::var_os(env)
-            .filter(|s| !s.is_empty())
-            .map(PathBuf::from)
-            .or_else(|| Self::dir_crt(env))
-    }
+
+
+}
+
+    fn dir_inner(env: &'static str) -> Option<PathBuf> { unreachable!() 
+
+
+
+
+}
 
     // Ref: https://github.com/rust-lang/cargo/blob/home-0.5.11/crates/home/src/windows.rs
     // We should keep this code in sync with the above.
@@ -183,28 +183,28 @@ impl Windows {
 }
 
 impl super::BaseStrategy for Windows {
-    fn home_dir(&self) -> &Path {
-        &self.home_dir
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        self.data_dir()
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        Self::dir_inner("APPDATA").unwrap_or_else(|| self.home_dir.join("AppData").join("Roaming"))
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        Self::dir_inner("LOCALAPPDATA")
-            .unwrap_or_else(|| self.home_dir.join("AppData").join("Local"))
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        None
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
 
-    fn runtime_dir(&self) -> Option<PathBuf> {
-        None
-    }
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
+
+    fn runtime_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 }

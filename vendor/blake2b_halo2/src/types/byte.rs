@@ -12,26 +12,26 @@ pub struct Byte(pub u8);
 impl Byte {
     /// Creates a new [Byte] element. When the byte is created, it is constrained to be in the
     /// range [0, 255].
-    pub(crate) fn new_from_field<F: PrimeField>(field: F) -> Self {
-        let bi_v = get_word_biguint_from_le_field(field);
-        #[cfg(not(test))]
-        assert!(bi_v <= BigUint::from(255u8)); //[zhiyong]: no need to check in CPU, since it will be constrained in the circuit anyway
-        Byte(bi_v.to_bytes_le().first().copied().unwrap())
-    }
+    pub(crate) fn new_from_field<F: PrimeField>(field: F) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl BitXor for Byte {
     type Output = Self;
-    fn bitxor(self, rhs: Self) -> Self::Output {
-        Self(self.0 ^ rhs.0)
-    }
+    fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Allows us to call the .assign_advice() method of the region with a Byte as its value
 impl<F: PrimeField> From<&Byte> for Rational<F> {
-    fn from(value: &Byte) -> Self {
-        Self::Trivial(F::from(value.0 as u64))
-    }
+    fn from(value: &Byte) -> Self { unreachable!() 
+
+}
 }
 
 /// This wrapper type on `AssignedCell<Byte, F>` is designed to enforce type safety
@@ -53,17 +53,17 @@ impl<F: PrimeField> AssignedByte<F> {
         column: Column<Advice>,
         offset: usize,
         cell_to_copy: AssignedNative<F>,
-    ) -> Result<Self, Error> {
-        // Check value is in range
-        let byte_value = cell_to_copy.value().map(|v| Byte::new_from_field(*v));
-        // Create AssignedCell with the same value but different type
-        let assigned_byte =
-            Self(region.assign_advice(|| annotation, column, offset, || byte_value)?);
-        // Constrain cells have equal values
-        region.constrain_equal(cell_to_copy.cell(), assigned_byte.cell())?;
+    ) -> Result<Self, Error> { unreachable!() 
 
-        Ok(assigned_byte)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// This method takes an [AssignedByte], and copies it to another cell in the circuit.
     /// The range-check is not needed here, since we're copying a cell that should already have
@@ -74,17 +74,17 @@ impl<F: PrimeField> AssignedByte<F> {
         column: Column<Advice>,
         offset: usize,
         cell_to_copy: AssignedByte<F>,
-    ) -> Result<Self, Error> {
-        // Check value is in range
-        let byte_value = cell_to_copy.0.value().map(|v| Byte(v.0));
-        // Create AssignedCell with the same value but different type
-        let assigned_byte =
-            Self(region.assign_advice(|| annotation, column, offset, || byte_value)?);
-        // Constrain cells have equal values
-        region.constrain_equal(cell_to_copy.cell(), assigned_byte.cell())?;
+    ) -> Result<Self, Error> { unreachable!() 
 
-        Ok(assigned_byte)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Given a Byte value, it creates an [AssignedBlake2bWord] with its value.
     /// WARNING: this method is only available to the base operations because they should make sure
@@ -95,23 +95,23 @@ impl<F: PrimeField> AssignedByte<F> {
         column: Column<Advice>,
         offset: usize,
         byte_value: Value<Byte>,
-    ) -> Result<AssignedByte<F>, Error> {
-        Ok(Self(region.assign_advice(|| annotation, column, offset, || byte_value)?))
-    }
+    ) -> Result<AssignedByte<F>, Error> { unreachable!() 
+
+}
 
     /// Gets the inner cell of an assigned byte.
-    pub fn cell(&self) -> Cell {
-        self.0.cell()
-    }
+    pub fn cell(&self) -> Cell { unreachable!() 
+
+}
 
     /// Gets the inner value of an assigned byte.
-    pub fn value(&self) -> Value<Byte> {
-        self.0.value().cloned()
-    }
+    pub fn value(&self) -> Value<Byte> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<AssignedByte<F>> for AssignedCell<Byte, F> {
-    fn from(value: AssignedByte<F>) -> Self {
-        value.0
-    }
+    fn from(value: AssignedByte<F>) -> Self { unreachable!() 
+
+}
 }

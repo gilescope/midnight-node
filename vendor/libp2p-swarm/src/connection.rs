@@ -167,11 +167,11 @@ where
     THandler: ConnectionHandler + fmt::Debug,
     THandler::OutboundOpenInfo: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Connection")
-            .field("handler", &self.handler)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<THandler> Unpin for Connection<THandler> where THandler: ConnectionHandler {}

@@ -40,10 +40,10 @@ use std::sync::Arc;
 ///     "name=Alice&age=24&occupation=Student");
 /// # }
 /// ```
-pub fn to_string<T: ser::Serialize>(input: &T) -> Result<String> {
-    let mut buffer = Vec::new();
-    input.serialize(&mut Serializer::new(&mut buffer))?;
-    String::from_utf8(buffer).map_err(Error::from)
+pub fn to_string<T: ser::Serialize>(input: &T) -> Result<String> { unreachable!() 
+
+
+
 }
 
 /// Serializes a value into a generic writer object.
@@ -73,8 +73,8 @@ pub fn to_string<T: ser::Serialize>(input: &T) -> Result<String> {
 ///     "name=Alice&age=24&occupation=Student");
 /// # }
 /// ```
-pub fn to_writer<T: ser::Serialize, W: Write>(input: &T, writer: &mut W) -> Result<()> {
-    input.serialize(&mut Serializer::new(writer))
+pub fn to_writer<T: ser::Serialize, W: Write>(input: &T, writer: &mut W) -> Result<()> { unreachable!() 
+
 }
 
 pub struct Serializer<W: Write> {
@@ -82,17 +82,17 @@ pub struct Serializer<W: Write> {
 }
 
 impl<W: Write> Serializer<W> {
-    pub fn new(writer: W) -> Self {
-        Self { writer }
-    }
+    pub fn new(writer: W) -> Self { unreachable!() 
 
-    fn as_qs_serializer(&mut self) -> QsSerializer<W> {
-        QsSerializer {
-            writer: &mut self.writer,
-            first: Arc::new(AtomicBool::new(true)),
-            key: None,
-        }
-    }
+}
+
+    fn as_qs_serializer(&mut self) -> QsSerializer<W> { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! serialize_as_string {
@@ -148,36 +148,36 @@ impl<'a, W: Write> ser::Serializer for &'a mut Serializer<W> {
         &str => serialize_str,
     }
 
-    fn serialize_bytes(self, value: &[u8]) -> Result<Self::Ok> {
-        self.as_qs_serializer().serialize_bytes(value)
-    }
+    fn serialize_bytes(self, value: &[u8]) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok> {
-        self.as_qs_serializer().serialize_unit()
-    }
+}
 
-    fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok> {
-        self.as_qs_serializer().serialize_unit_struct(name)
-    }
+    fn serialize_unit(self) -> Result<Self::Ok> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         name: &'static str,
         variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok> {
-        self.as_qs_serializer()
-            .serialize_unit_variant(name, variant_index, variant)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+
+}
 
     fn serialize_newtype_struct<T: ?Sized + ser::Serialize>(
         self,
         name: &'static str,
         value: &T,
-    ) -> Result<Self::Ok> {
-        self.as_qs_serializer()
-            .serialize_newtype_struct(name, value)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+
+}
 
     fn serialize_newtype_variant<T: ?Sized + ser::Serialize>(
         self,
@@ -185,34 +185,34 @@ impl<'a, W: Write> ser::Serializer for &'a mut Serializer<W> {
         variant_index: u32,
         variant: &'static str,
         value: &T,
-    ) -> Result<Self::Ok> {
-        self.as_qs_serializer()
-            .serialize_newtype_variant(name, variant_index, variant, value)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok> {
-        self.as_qs_serializer().serialize_none()
-    }
 
-    fn serialize_some<T: ?Sized + ser::Serialize>(self, value: &T) -> Result<Self::Ok> {
-        self.as_qs_serializer().serialize_some(value)
-    }
+}
 
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq> {
-        self.as_qs_serializer().serialize_seq(len)
-    }
+    fn serialize_none(self) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> {
-        self.as_qs_serializer().serialize_tuple(len)
-    }
+}
+
+    fn serialize_some<T: ?Sized + ser::Serialize>(self, value: &T) -> Result<Self::Ok> { unreachable!() 
+
+}
+
+    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        self.as_qs_serializer().serialize_tuple_struct(name, len)
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -220,18 +220,18 @@ impl<'a, W: Write> ser::Serializer for &'a mut Serializer<W> {
         variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        self.as_qs_serializer()
-            .serialize_tuple_variant(name, variant_index, variant, len)
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
 
-    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> {
-        self.as_qs_serializer().serialize_map(len)
-    }
 
-    fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct> {
-        self.as_qs_serializer().serialize_struct(name, len)
-    }
+}
+
+    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
+
+    fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -239,10 +239,10 @@ impl<'a, W: Write> ser::Serializer for &'a mut Serializer<W> {
         variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        self.as_qs_serializer()
-            .serialize_struct_variant(name, variant_index, variant, len)
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+
+}
 }
 
 /// A serializer for the querystring format.
@@ -261,68 +261,68 @@ pub struct QsSerializer<'a, W: 'a + Write> {
 }
 
 impl<'a, W: 'a + Write> QsSerializer<'a, W> {
-    fn extend_key(&mut self, newkey: &str) {
-        let newkey = percent_encode(newkey.as_bytes(), QS_ENCODE_SET)
-            .map(replace_space)
-            .collect::<String>();
-        let key = if let Some(ref key) = self.key {
-            format!("{}[{}]", key, newkey)
-        } else {
-            newkey
-        };
-        self.key = Some(Cow::Owned(key))
-    }
+    fn extend_key(&mut self, newkey: &str) { unreachable!() 
 
-    fn write_value(&mut self, value: &[u8]) -> Result<()> {
-        if let Some(ref key) = self.key {
-            let amp = !self.first.swap(false, Ordering::Relaxed);
-            write!(
-                self.writer,
-                "{}{}={}",
-                amp.then_some("&").unwrap_or_default(),
-                key,
-                percent_encode(value, QS_ENCODE_SET)
-                    .map(replace_space)
-                    .collect::<String>()
-            )
-            .map_err(Error::from)
-        } else {
-            Err(Error::no_key())
-        }
-    }
 
-    fn write_unit(&mut self) -> Result<()> {
-        let amp = !self.first.swap(false, Ordering::Relaxed);
-        if let Some(ref key) = self.key {
-            write!(
-                self.writer,
-                "{}{}=",
-                amp.then_some("&").unwrap_or_default(),
-                key,
-            )
-            .map_err(Error::from)
-        } else {
-            // For top level unit types
-            write!(self.writer, "{}", amp.then_some("&").unwrap_or_default(),).map_err(Error::from)
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn write_value(&mut self, value: &[u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn write_unit(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `QsSerializer` with a distinct key, but `writer` and
     ///`first` referring to the original data.
-    fn new_from_ref<'b: 'a>(other: &'a mut QsSerializer<'b, W>) -> QsSerializer<'a, W> {
-        Self {
-            key: other.key.clone(),
-            writer: other.writer,
-            first: other.first.clone(),
-        }
-    }
+    fn new_from_ref<'b: 'a>(other: &'a mut QsSerializer<'b, W>) -> QsSerializer<'a, W> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Error {
-    fn no_key() -> Self {
-        let msg = "tried to serialize a value before serializing key";
-        Error::Custom(msg.into())
-    }
+    fn no_key() -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, W: Write> ser::Serializer for QsSerializer<'a, W> {
@@ -353,34 +353,34 @@ impl<'a, W: Write> ser::Serializer for QsSerializer<'a, W> {
         &str => serialize_str,
     }
 
-    fn serialize_bytes(mut self, value: &[u8]) -> Result<Self::Ok> {
-        self.write_value(value)
-    }
+    fn serialize_bytes(mut self, value: &[u8]) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_unit(mut self) -> Result<Self::Ok> {
-        self.write_unit()
-    }
+}
 
-    fn serialize_unit_struct(mut self, _: &'static str) -> Result<Self::Ok> {
-        self.write_unit()
-    }
+    fn serialize_unit(mut self) -> Result<Self::Ok> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(mut self, _: &'static str) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         mut self,
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok> {
-        self.write_value(variant.as_bytes())
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T: ?Sized + ser::Serialize>(
         self,
         _name: &'static str,
         value: &T,
-    ) -> Result<Self::Ok> {
-        value.serialize(self)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T: ?Sized + ser::Serialize>(
         mut self,
@@ -388,34 +388,34 @@ impl<'a, W: Write> ser::Serializer for QsSerializer<'a, W> {
         _variant_index: u32,
         variant: &'static str,
         value: &T,
-    ) -> Result<Self::Ok> {
-        self.extend_key(variant);
-        value.serialize(self)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok> {
-        Ok(())
-    }
 
-    fn serialize_some<T: ?Sized + ser::Serialize>(self, value: &T) -> Result<Self::Ok> {
-        value.serialize(self)
-    }
+}
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> {
-        Ok(QsSeq(self, 0))
-    }
+    fn serialize_none(self) -> Result<Self::Ok> { unreachable!() 
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> {
-        Ok(QsSeq(self, 0))
-    }
+}
+
+    fn serialize_some<T: ?Sized + ser::Serialize>(self, value: &T) -> Result<Self::Ok> { unreachable!() 
+
+}
+
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Ok(QsSeq(self, 0))
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         mut self,
@@ -423,18 +423,18 @@ impl<'a, W: Write> ser::Serializer for QsSerializer<'a, W> {
         _variant_index: u32,
         variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        self.extend_key(variant);
-        Ok(QsSeq(self, 0))
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
-        Ok(QsMap(self, None))
-    }
 
-    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> {
-        Ok(self)
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
+
+    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         mut self,
@@ -442,19 +442,19 @@ impl<'a, W: Write> ser::Serializer for QsSerializer<'a, W> {
         _variant_index: u32,
         variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        self.extend_key(variant);
-        Ok(self)
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+
+}
 }
 
 impl ser::Error for Error {
     fn custom<T>(msg: T) -> Self
     where
         T: Display,
-    {
-        Error::Custom(msg.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -469,17 +469,17 @@ impl<'a, W: Write> ser::SerializeTuple for QsSeq<'a, W> {
     fn serialize_element<T: ?Sized>(&mut self, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let key = self.1.to_string();
-        self.1 += 1;
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&key);
-        value.serialize(serializer)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeSeq for QsSeq<'a, W> {
@@ -488,15 +488,15 @@ impl<'a, W: Write> ser::SerializeSeq for QsSeq<'a, W> {
     fn serialize_element<T: ?Sized>(&mut self, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&self.1.to_string());
-        self.1 += 1;
-        value.serialize(serializer)
-    }
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+}
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeStruct for QsSerializer<'a, W> {
@@ -505,14 +505,14 @@ impl<'a, W: Write> ser::SerializeStruct for QsSerializer<'a, W> {
     fn serialize_field<T: ?Sized>(&mut self, key: &'static str, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(self);
-        serializer.extend_key(key);
-        value.serialize(serializer)
-    }
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeStructVariant for QsSerializer<'a, W> {
@@ -522,15 +522,15 @@ impl<'a, W: Write> ser::SerializeStructVariant for QsSerializer<'a, W> {
     fn serialize_field<T: ?Sized>(&mut self, key: &'static str, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(self);
-        serializer.extend_key(key);
-        value.serialize(serializer)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+
+
+}
+
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeTupleVariant for QsSeq<'a, W> {
@@ -540,16 +540,16 @@ impl<'a, W: Write> ser::SerializeTupleVariant for QsSeq<'a, W> {
     fn serialize_field<T: ?Sized>(&mut self, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&self.1.to_string());
-        self.1 += 1;
-        value.serialize(serializer)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeTupleStruct for QsSeq<'a, W> {
@@ -559,16 +559,16 @@ impl<'a, W: Write> ser::SerializeTupleStruct for QsSeq<'a, W> {
     fn serialize_field<T: ?Sized>(&mut self, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&self.1.to_string());
-        self.1 += 1;
-        value.serialize(serializer)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 }
 
 impl<'a, W: Write> ser::SerializeMap for QsMap<'a, W> {
@@ -578,38 +578,38 @@ impl<'a, W: Write> ser::SerializeMap for QsMap<'a, W> {
     fn serialize_key<T: ?Sized>(&mut self, key: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        self.1 = Some(Cow::from(key.serialize(StringSerializer)?));
-        Ok(())
-    }
+    { unreachable!() 
+
+
+}
 
     fn serialize_value<T: ?Sized>(&mut self, value: &T) -> Result<()>
     where
         T: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        if let Some(ref key) = self.1 {
-            serializer.extend_key(key);
-        } else {
-            return Err(Error::no_key());
-        }
-        self.1 = None;
-        value.serialize(serializer)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok> {
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_entry<K: ?Sized, V: ?Sized>(&mut self, key: &K, value: &V) -> Result<()>
     where
         K: ser::Serialize,
         V: ser::Serialize,
-    {
-        let mut serializer = QsSerializer::new_from_ref(&mut self.0);
-        serializer.extend_key(&key.serialize(StringSerializer)?);
-        value.serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 struct StringSerializer;
@@ -641,37 +641,37 @@ impl ser::Serializer for StringSerializer {
         &str => serialize_str,
     }
 
-    fn serialize_bytes(self, value: &[u8]) -> Result<Self::Ok> {
-        Ok(String::from_utf8_lossy(value).to_string())
-    }
+    fn serialize_bytes(self, value: &[u8]) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_unit(self) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_unit(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok> {
-        Ok(variant.to_string())
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_newtype_struct<T: ?Sized + ser::Serialize>(
         self,
         _name: &'static str,
         _value: &T,
-    ) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_newtype_variant<T: ?Sized + ser::Serialize>(
@@ -680,37 +680,37 @@ impl ser::Serializer for StringSerializer {
         _variant_index: u32,
         _variant: &'static str,
         _value: &T,
-    ) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    ) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_none(self) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_none(self) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_some<T: ?Sized + ser::Serialize>(self, _value: &T) -> Result<Self::Ok> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_some<T: ?Sized + ser::Serialize>(self, _value: &T) -> Result<Self::Ok> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq> { unreachable!() 
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> {
-        Err(Error::Unsupported)
-    }
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        Err(Error::Unsupported)
-    }
+    ) -> Result<Self::SerializeTupleStruct> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -718,17 +718,17 @@ impl ser::Serializer for StringSerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        Err(Error::Unsupported)
-    }
+    ) -> Result<Self::SerializeTupleVariant> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> {
-        Err(Error::Unsupported)
-    }
+}
 
-    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> {
-        Err(Error::Unsupported)
-    }
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap> { unreachable!() 
+
+}
+
+    fn serialize_struct(self, _name: &'static str, _len: usize) -> Result<Self::SerializeStruct> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -736,7 +736,7 @@ impl ser::Serializer for StringSerializer {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        Err(Error::Unsupported)
-    }
+    ) -> Result<Self::SerializeStructVariant> { unreachable!() 
+
+}
 }

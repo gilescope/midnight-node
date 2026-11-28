@@ -8,12 +8,12 @@ pub(super) fn product<PI, P>(pi: PI) -> P
 where
     PI: ParallelIterator,
     P: Send + Product<PI::Item> + Product,
-{
-    pi.drive_unindexed(ProductConsumer::new())
+{ unreachable!() 
+
 }
 
-fn mul<T: Product>(left: T, right: T) -> T {
-    [left, right].into_iter().product()
+fn mul<T: Product>(left: T, right: T) -> T { unreachable!() 
+
 }
 
 struct ProductConsumer<P: Send> {
@@ -23,11 +23,11 @@ struct ProductConsumer<P: Send> {
 unsafe impl<P: Send> Send for ProductConsumer<P> {}
 
 impl<P: Send> ProductConsumer<P> {
-    fn new() -> ProductConsumer<P> {
-        ProductConsumer {
-            _marker: PhantomData,
-        }
-    }
+    fn new() -> ProductConsumer<P> { unreachable!() 
+
+
+
+}
 }
 
 impl<P, T> Consumer<T> for ProductConsumer<P>
@@ -38,45 +38,45 @@ where
     type Reducer = Self;
     type Result = P;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self) {
-        (
-            ProductConsumer::new(),
-            ProductConsumer::new(),
-            ProductConsumer::new(),
-        )
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        ProductFolder {
-            product: iter::empty::<T>().product(),
-        }
-    }
 
-    fn full(&self) -> bool {
-        false
-    }
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<P, T> UnindexedConsumer<T> for ProductConsumer<P>
 where
     P: Send + Product<T> + Product,
 {
-    fn split_off_left(&self) -> Self {
-        ProductConsumer::new()
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        ProductConsumer::new()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl<P> Reducer<P> for ProductConsumer<P>
 where
     P: Send + Product,
 {
-    fn reduce(self, left: P, right: P) -> P {
-        mul(left, right)
-    }
+    fn reduce(self, left: P, right: P) -> P { unreachable!() 
+
+}
 }
 
 struct ProductFolder<P> {
@@ -89,26 +89,26 @@ where
 {
     type Result = P;
 
-    fn consume(self, item: T) -> Self {
-        ProductFolder {
-            product: mul(self.product, iter::once(item).product()),
-        }
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        ProductFolder {
-            product: mul(self.product, iter.into_iter().product()),
-        }
-    }
+    { unreachable!() 
 
-    fn complete(self) -> P {
-        self.product
-    }
 
-    fn full(&self) -> bool {
-        false
-    }
+
+}
+
+    fn complete(self) -> P { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

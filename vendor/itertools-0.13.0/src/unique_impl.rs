@@ -32,12 +32,12 @@ where
     V: Eq + Hash,
     F: FnMut(&I::Item) -> V,
     I: Iterator,
-{
-    UniqueBy {
-        iter,
-        used: HashMap::new(),
-        f,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 // count the number of new unique keys in iterable (`used` is the set already seen)
@@ -45,11 +45,11 @@ fn count_new_keys<I, K>(mut used: HashMap<K, ()>, iterable: I) -> usize
 where
     I: IntoIterator<Item = K>,
     K: Hash + Eq,
-{
-    let iter = iterable.into_iter();
-    let current_used = used.len();
-    used.extend(iter.map(|key| (key, ())));
-    used.len() - current_used
+{ unreachable!() 
+
+
+
+
 }
 
 impl<I, V, F> Iterator for UniqueBy<I, V, F>
@@ -60,21 +60,21 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let Self { iter, used, f } = self;
-        iter.find(|v| used.insert(f(v), ()).is_none())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (low, hi) = self.iter.size_hint();
-        ((low > 0 && self.used.is_empty()) as usize, hi)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn count(self) -> usize {
-        let mut key_f = self.f;
-        count_new_keys(self.used, self.iter.map(move |elt| key_f(&elt)))
-    }
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl<I, V, F> DoubleEndedIterator for UniqueBy<I, V, F>
@@ -83,10 +83,10 @@ where
     V: Eq + Hash,
     F: FnMut(&I::Item) -> V,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let Self { iter, used, f } = self;
-        iter.rfind(|v| used.insert(f(v), ()).is_none())
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 }
 
 impl<I, V, F> FusedIterator for UniqueBy<I, V, F>
@@ -104,27 +104,27 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let UniqueBy { iter, used, .. } = &mut self.iter;
-        iter.find_map(|v| {
-            if let Entry::Vacant(entry) = used.entry(v) {
-                let elt = entry.key().clone();
-                entry.insert(());
-                return Some(elt);
-            }
-            None
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (low, hi) = self.iter.iter.size_hint();
-        ((low > 0 && self.iter.used.is_empty()) as usize, hi)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-    fn count(self) -> usize {
-        count_new_keys(self.iter.used, self.iter.iter)
-    }
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<I> DoubleEndedIterator for Unique<I>
@@ -132,17 +132,17 @@ where
     I: DoubleEndedIterator,
     I::Item: Eq + Hash + Clone,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        let UniqueBy { iter, used, .. } = &mut self.iter;
-        iter.rev().find_map(|v| {
-            if let Entry::Vacant(entry) = used.entry(v) {
-                let elt = entry.key().clone();
-                entry.insert(());
-                return Some(elt);
-            }
-            None
-        })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> FusedIterator for Unique<I>
@@ -177,12 +177,12 @@ pub fn unique<I>(iter: I) -> Unique<I>
 where
     I: Iterator,
     I::Item: Eq + Hash + Clone,
-{
-    Unique {
-        iter: UniqueBy {
-            iter,
-            used: HashMap::new(),
-            f: (),
-        },
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }

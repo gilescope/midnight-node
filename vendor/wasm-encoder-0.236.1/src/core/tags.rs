@@ -27,38 +27,38 @@ pub struct TagSection {
 
 impl TagSection {
     /// Create a new tag section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of tags in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a tag.
-    pub fn tag(&mut self, tag_type: TagType) -> &mut Self {
-        tag_type.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn tag(&mut self, tag_type: TagType) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for TagSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for TagSection {
-    fn id(&self) -> u8 {
-        SectionId::Tag.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Represents a tag kind.
@@ -79,8 +79,8 @@ pub struct TagType {
 }
 
 impl Encode for TagType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(self.kind as u8);
-        self.func_type_idx.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }

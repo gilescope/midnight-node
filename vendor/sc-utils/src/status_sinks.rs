@@ -49,74 +49,74 @@ struct YieldAfter<T> {
 }
 
 impl<T> Default for StatusSinks<T> {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> StatusSinks<T> {
 	/// Builds a new empty collection.
-	pub fn new() -> StatusSinks<T> {
-		let (entries_tx, entries_rx) = tracing_unbounded("status-sinks-entries", 100_000);
+	pub fn new() -> StatusSinks<T> { unreachable!() 
 
-		StatusSinks {
-			inner: Mutex::new(Inner { entries: stream::FuturesUnordered::new(), entries_rx }),
-			entries_tx,
-		}
-	}
+
+
+
+
+
+}
 
 	/// Adds a sender to the collection.
 	///
 	/// The `interval` is the time period between two pushes on the sender.
-	pub fn push(&self, interval: Duration, sender: TracingUnboundedSender<T>) {
-		let _ = self.entries_tx.unbounded_send(YieldAfter {
-			delay: Delay::new(interval),
-			interval,
-			sender: Some(sender),
-		});
-	}
+	pub fn push(&self, interval: Duration, sender: TracingUnboundedSender<T>) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Waits until one of the sinks is ready, then returns an object that can be used to send
 	/// an element on said sink.
 	///
 	/// If the object isn't used to send an element, the slot is skipped.
-	pub async fn next(&self) -> ReadySinkEvent<'_, T> {
-		// This is only ever locked by `next`, which means that one `next` at a time can run.
-		let mut inner = self.inner.lock().await;
-		let inner = &mut *inner;
+	pub async fn next(&self) -> ReadySinkEvent<'_, T> { unreachable!() 
 
-		loop {
-			// Future that produces the next ready entry in `entries`, or doesn't produce anything
-			// if the list is empty.
-			let next_ready_entry = {
-				let entries = &mut inner.entries;
-				async move {
-					if let Some(v) = entries.next().await {
-						v
-					} else {
-						loop {
-							futures::pending!()
-						}
-					}
-				}
-			};
 
-			futures::select! {
-				new_entry = inner.entries_rx.next() => {
-					if let Some(new_entry) = new_entry {
-						inner.entries.push(new_entry);
-					}
-				},
-				(sender, interval) = next_ready_entry.fuse() => {
-					return ReadySinkEvent {
-						sinks: self,
-						sender: Some(sender),
-						interval,
-					}
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// One of the sinks is ready.
@@ -129,56 +129,56 @@ pub struct ReadySinkEvent<'a, T> {
 
 impl<'a, T> ReadySinkEvent<'a, T> {
 	/// Sends an element on the sender.
-	pub fn send(mut self, element: T) {
-		if let Some(sender) = self.sender.take() {
-			if sender.unbounded_send(element).is_ok() {
-				let _ = self.sinks.entries_tx.unbounded_send(YieldAfter {
-					// Note that since there's a small delay between the moment a task is
-					// woken up and the moment it is polled, the period is actually not
-					// `interval` but `interval + <delay>`. We ignore this problem in
-					// practice.
-					delay: Delay::new(self.interval),
-					interval: self.interval,
-					sender: Some(sender),
-				});
-			}
-		}
-	}
+	pub fn send(mut self, element: T) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> Drop for ReadySinkEvent<'a, T> {
-	fn drop(&mut self) {
-		if let Some(sender) = self.sender.take() {
-			if sender.is_closed() {
-				return;
-			}
+	fn drop(&mut self) { unreachable!() 
 
-			let _ = self.sinks.entries_tx.unbounded_send(YieldAfter {
-				delay: Delay::new(self.interval),
-				interval: self.interval,
-				sender: Some(sender),
-			});
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> futures::Future for YieldAfter<T> {
 	type Output = (TracingUnboundedSender<T>, Duration);
 
-	fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
-		let this = Pin::into_inner(self);
+	fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> { unreachable!() 
 
-		match Pin::new(&mut this.delay).poll(cx) {
-			Poll::Pending => Poll::Pending,
-			Poll::Ready(()) => {
-				let sender = this
-					.sender
-					.take()
-					.expect("sender is always Some unless the future is finished; qed");
-				Poll::Ready((sender, this.interval))
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

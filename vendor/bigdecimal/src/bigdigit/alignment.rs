@@ -42,55 +42,55 @@ pub(crate) enum AddAssignSliceAlignment {
 impl AddAssignSliceAlignment {
     /// Determine relative alignment of digit-arrays of given length
     /// and scale (exponent of the least significant digit)
-    pub fn from_lengths_and_scales(lhs: WithScale<usize>, rhs: WithScale<usize>) -> Self {
-        use cmp::Ordering::*;
+    pub fn from_lengths_and_scales(lhs: WithScale<usize>, rhs: WithScale<usize>) -> Self { unreachable!() 
 
-        match diff_usize(rhs.scale, lhs.scale) {
-            (Equal, _) => {
-                Self::RightOverlap {
-                    count: 0,
-                }
-            }
-            (Less, count) => {
-                if count < lhs.value {
-                    Self::RightOverlap {
-                        count,
-                    }
-                } else {
-                    Self::RightDisjoint {
-                        count,
-                    }
-                }
-            }
-            (Greater, count) => {
-                if count < rhs.value {
-                    Self::LeftOverlap {
-                        count,
-                    }
-                } else {
-                    Self::LeftDisjoint {
-                        count,
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determine relative alignment of digit-arrays of given length
     /// and number of integer bigdigits
-    pub fn from_lengths_and_icount(lhs: WithIntCount<usize>, rhs: WithIntCount<usize>) -> Self {
-        // position of least-significant digits
-        Self::from_lengths_and_scales(
-            WithScale {
-                scale: lhs.value as i64 - lhs.count as i64,
-                value: lhs.value,
-            },
-            WithScale {
-                scale: rhs.value as i64 - rhs.count as i64,
-                value: rhs.value,
-            },
-        )
-    }
+    pub fn from_lengths_and_icount(lhs: WithIntCount<usize>, rhs: WithIntCount<usize>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -109,67 +109,67 @@ where
     I: Iterator<Item = R::Base>,
 {
     /// Wrap iterator with on shifting
-    pub fn new(iter: I) -> Self {
-        Self::from_shifter_and_iter(ShiftState::Zero, iter)
-    }
+    pub fn new(iter: I) -> Self { unreachable!() 
+
+}
 
     /// Wrap iterator, shifting by shift-state
-    pub fn from_shifter_and_iter(shifter: ShiftState<R>, iter: I) -> Self {
-        Self {
-            shift: shifter,
-            digits: iter,
-        }
-    }
+    pub fn from_shifter_and_iter(shifter: ShiftState<R>, iter: I) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Return the internal 'mask' value
-    pub fn mask(&self) -> R::Base {
-        match self.shift {
-            ShiftState::Zero => Zero::zero(),
-            ShiftState::Shifted {
-                mask:
-                    BigDigitSplitter {
-                        mask,
-                        ..
-                    },
-                ..
-            } => mask,
-        }
-    }
+    pub fn mask(&self) -> R::Base { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the value of the 'shift' with one subtracted
     ///
     /// Useful for adding nines to first result of `from_slice_starting_bottom`
     ///
-    pub fn shift_minus_one(&self) -> R::Base {
-        match self {
-            BigDigitSplitterIter {
-                shift: ShiftState::Zero,
-                ..
-            } => R::max(),
-            BigDigitSplitterIter {
-                shift:
-                    ShiftState::Shifted {
-                        mask,
-                        ..
-                    },
-                ..
-            } => mask.shift - One::one(),
-        }
-    }
+    pub fn shift_minus_one(&self) -> R::Base { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Copy all remaining digits into destination vector
-    pub fn extend_vector(self, dest: &mut BigDigitVec<R>) {
-        if let Self {
-            shift: ShiftState::Zero,
-            digits,
-            ..
-        } = self
-        {
-            dest.digits.extend(digits);
-        } else {
-            dest.digits.extend(self);
-        }
-    }
+    pub fn extend_vector(self, dest: &mut BigDigitVec<R>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Copy all remaining digits into destination vector, adding carry
     ///
@@ -179,18 +179,18 @@ where
         mut self,
         mut carry: R::Base,
         dest: &mut BigDigitVec<R>,
-    ) {
-        while !carry.is_zero() {
-            if let Some(mut next_digit) = self.next() {
-                R::addassign_carry(&mut next_digit, &mut carry);
-                dest.push_significant_digit(next_digit);
-            } else {
-                dest.push_significant_digit(carry);
-                return;
-            }
-        }
-        self.extend_vector(dest)
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Extend vector with digits in self, adding carry and subtracting borrow
     pub(crate) fn extend_vector_with_carry_borrow(
@@ -198,80 +198,80 @@ where
         carry: &mut R::Base,
         borrow: &mut R::Base,
         dest: &mut BigDigitVec<R>,
-    ) {
-        use num_traits::WrappingSub;
+    ) { unreachable!() 
 
-        if borrow.is_zero() && carry.is_zero() {
-            return self.extend_vector(dest);
-        }
 
-        // the two cancel
-        if carry == borrow {
-            *borrow = Zero::zero();
-            *carry = Zero::zero();
-            return self.extend_vector(dest);
-        }
 
-        match self.next() {
-            Some(digit) => {
-                let d = R::sub_with_carry_borrow(digit, R::Base::zero(), carry, borrow);
-                dest.push_significant_digit(d);
-                // TODO: is there a cost to recursion?
-                self.extend_vector_with_carry_borrow(borrow, carry, dest);
-            }
-            None if carry == borrow => {}
-            None if carry > borrow => {
-                dest.push_significant_digit(carry.wrapping_sub(borrow));
-                *carry = Zero::zero();
-                *borrow = Zero::zero();
-            }
-            None => {
-                unreachable!("borrow underflow");
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// skip n digits
-    pub fn advance_by_n(&mut self, n: usize) {
-        // naive loop implementation
-        for _ in 0..n {
-            if self.next().is_none() {
-                break;
-            }
-        }
-    }
+    pub fn advance_by_n(&mut self, n: usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// called when there's further digits to iterate
-    fn on_next_digit(&mut self, digit: R::Base) -> R::Base {
-        if let ShiftState::Shifted {
-            ref mut prev,
-            ref mask,
-        } = self.shift
-        {
-            let (hi, mut lo) = mask.split_and_shift(digit);
-            lo += *prev;
-            *prev = hi;
-            lo
-        } else {
-            digit
-        }
-    }
+    fn on_next_digit(&mut self, digit: R::Base) -> R::Base { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// called when internal iterator is exhausted, returning final
     /// shifted digits
-    fn on_last_digit(&mut self) -> Option<R::Base> {
-        match self.shift {
-            ShiftState::Shifted {
-                ref mut prev,
-                ..
-            } if !prev.is_zero() => {
-                let result = *prev;
-                *prev = Zero::zero();
-                Some(result)
-            }
-            _ => None,
-        }
-    }
+    fn on_last_digit(&mut self) -> Option<R::Base> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R, I> Iterator for BigDigitSplitterIter<R, I>
@@ -281,12 +281,12 @@ where
 {
     type Item = R::Base;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.digits
-            .next()
-            .map(|digit| self.on_next_digit(digit))
-            .or_else(|| self.on_last_digit())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 type CopiedDigitSlice<'a, R> =
@@ -295,22 +295,22 @@ pub(crate) type BigDigitSliceSplitterIter<'a, R> = BigDigitSplitterIter<R, Copie
 
 impl<'a, R: RadixPowerOfTen> BigDigitSliceSplitterIter<'a, R> {
     /// Return the complimentary size to 'n'
-    fn comp_n(n: usize) -> usize {
-        debug_assert!(n < R::DIGITS);
-        if n == 0 {
-            0
-        } else {
-            R::DIGITS - n
-        }
-    }
+    fn comp_n(n: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Build without shifting digits
-    pub fn from_slice(slice: &'a [R::Base]) -> Self {
-        Self {
-            shift: ShiftState::Zero,
-            digits: slice.iter().copied(),
-        }
-    }
+    pub fn from_slice(slice: &'a [R::Base]) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Stream will behave as if adding n zeros to beginning of digits
     ///
@@ -318,9 +318,9 @@ impl<'a, R: RadixPowerOfTen> BigDigitSliceSplitterIter<'a, R> {
     /// [987654321, ...] : n=3 => [654321000, xxxxxx987, ...]
     /// ```
     ///
-    pub(crate) fn from_slice_shifting_left(slice: &'a [R::Base], n: usize) -> Self {
-        Self::from_slice_starting_bottom(slice, Self::comp_n(n))
-    }
+    pub(crate) fn from_slice_shifting_left(slice: &'a [R::Base], n: usize) -> Self { unreachable!() 
+
+}
 
     /// Stream will behave as if removing first n-digits from the slice
     ///
@@ -330,9 +330,9 @@ impl<'a, R: RadixPowerOfTen> BigDigitSliceSplitterIter<'a, R> {
     ///
     /// This is the second digit of `from_slice_starting_bottom`
     ///
-    pub(crate) fn from_slice_shifting_right(slice: &'a [R::Base], n: usize) -> Self {
-        Self::from_slice_starting_top(slice, Self::comp_n(n))
-    }
+    pub(crate) fn from_slice_shifting_right(slice: &'a [R::Base], n: usize) -> Self { unreachable!() 
+
+}
 
     /// First digit will be the bottom n digits shifted to top
     ///
@@ -340,9 +340,9 @@ impl<'a, R: RadixPowerOfTen> BigDigitSliceSplitterIter<'a, R> {
     /// [987654321, ...] : n=3 => [321000000, xxx987654, ...]
     /// ```
     ///
-    pub(crate) fn from_slice_starting_bottom(slice: &'a [R::Base], n: usize) -> Self {
-        Self::from_shifter_and_iter(ShiftState::starting_with_bottom(n), slice.iter().copied())
-    }
+    pub(crate) fn from_slice_starting_bottom(slice: &'a [R::Base], n: usize) -> Self { unreachable!() 
+
+}
 
     /// First digit will be the highest n-digits shifted to bottom
     ///
@@ -353,24 +353,24 @@ impl<'a, R: RadixPowerOfTen> BigDigitSliceSplitterIter<'a, R> {
     /// This is the second digit of `from_slice_shifting_left`
     /// The bottom digits will be lost.
     ///
-    pub(crate) fn from_slice_starting_top(slice: &'a [R::Base], n: usize) -> Self {
-        let mut digits = slice.iter().copied();
-        let shifter = ShiftState::starting_with_top(n, &mut digits);
-        Self::from_shifter_and_iter(shifter, digits)
-    }
+    pub(crate) fn from_slice_starting_top(slice: &'a [R::Base], n: usize) -> Self { unreachable!() 
+
+
+
+}
 
     /// True if iterator has no more values
-    pub fn is_exhausted(&self) -> bool {
-        match self.shift {
-            ShiftState::Zero => self.digits.len() == 0,
-            _ => self.peek_next().is_none(),
-        }
-    }
+    pub fn is_exhausted(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Return the next bigdigit (if available) without advancing the internal value
-    pub fn peek_next(&self) -> Option<R::Base> {
-        self.clone().next()
-    }
+    pub fn peek_next(&self) -> Option<R::Base> { unreachable!() 
+
+}
 }
 
 /// Wrap shift-and-mask type with special-case for zero shift
@@ -392,16 +392,16 @@ impl<R: RadixPowerOfTen> ShiftState<R> {
     /// ```
     /// 987654321, 3 =>
     ///
-    fn starting_with_bottom(n: usize) -> Self {
-        if n == 0 {
-            Self::Zero
-        } else {
-            Self::Shifted {
-                mask: BigDigitSplitter::mask_low(n as u8),
-                prev: R::Base::zero(),
-            }
-        }
-    }
+    fn starting_with_bottom(n: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Start with high n digits of the first bigdigit
     ///
@@ -409,18 +409,18 @@ impl<R: RadixPowerOfTen> ShiftState<R> {
     /// Self::starting_with_top([987654321, ...], 3) => [xxxxxx987, ...]
     /// ```
     ///
-    fn starting_with_top<I: Iterator<Item = R::Base>>(n: usize, digits: &mut I) -> Self {
-        if n == 0 {
-            Self::Zero
-        } else {
-            let mask = BigDigitSplitter::mask_high(n);
-            let first_digit = digits.next().map(|d| d / mask.mask).unwrap_or(Zero::zero());
-            Self::Shifted {
-                mask: mask,
-                prev: first_digit,
-            }
-        }
-    }
+    fn starting_with_top<I: Iterator<Item = R::Base>>(n: usize, digits: &mut I) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Splits a bigdigit into pieces, used when aligning
@@ -434,32 +434,32 @@ pub(crate) struct BigDigitSplitter<R: RadixPowerOfTen> {
 
 impl<R: RadixPowerOfTen> BigDigitSplitter<R> {
     /// Build such that (X % mask) 'keeps' n digits of X
-    pub fn mask_low(n: u8) -> Self {
-        use crate::arithmetic::ten_to_the_t;
+    pub fn mask_low(n: u8) -> Self { unreachable!() 
 
-        debug_assert!((n as usize) < R::DIGITS);
-        let mask = ten_to_the_t(n);
-        let shift = ten_to_the_t(R::DIGITS as u8 - n);
-        Self {
-            shift,
-            mask,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Build such that (X / mask) 'keeps' n digits of X
-    pub fn mask_high(n: usize) -> Self {
-        Self::mask_low((R::DIGITS - n) as u8)
-    }
+    pub fn mask_high(n: usize) -> Self { unreachable!() 
+
+}
 
     /// Split bigdigit into high and low digits
     ///
     /// BigDigitSplitter::mask_high(3).split(987654321) => (987000000, 000654321)
     /// BigDigitSplitter::mask_low(3).split(987654321)  => (987654000, 000000321)
     ///
-    pub fn split(&self, n: R::Base) -> (R::Base, R::Base) {
-        let lo = n % self.mask;
-        (n - lo, lo)
-    }
+    pub fn split(&self, n: R::Base) -> (R::Base, R::Base) { unreachable!() 
+
+
+}
 
     /// Split and shift such that the n "high" bits are on low
     /// side of digit and low bits are at the high end
@@ -467,18 +467,18 @@ impl<R: RadixPowerOfTen> BigDigitSplitter<R> {
     /// BigDigitSplitter::mask_high(3).split_and_shift(987654321) => (000000987, 654321000)
     /// BigDigitSplitter::mask_low(3).split_and_shift(987654321)  => (000987654, 321000000)
     ///
-    pub fn split_and_shift(&self, n: R::Base) -> (R::Base, R::Base) {
-        let (hi, lo) = self.div_rem(n);
-        (hi, lo * self.shift)
-    }
+    pub fn split_and_shift(&self, n: R::Base) -> (R::Base, R::Base) { unreachable!() 
 
-    pub fn div_rem(&self, n: R::Base) -> (R::Base, R::Base) {
-        n.div_rem(&self.mask)
-    }
 
-    pub fn div(&self, n: R::Base) -> R::Base {
-        n / self.mask
-    }
+}
+
+    pub fn div_rem(&self, n: R::Base) -> (R::Base, R::Base) { unreachable!() 
+
+}
+
+    pub fn div(&self, n: R::Base) -> R::Base { unreachable!() 
+
+}
 }
 
 /// Wrap a container of bigidigts with a count of how

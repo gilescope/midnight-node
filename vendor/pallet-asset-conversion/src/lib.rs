@@ -670,58 +670,58 @@ pub mod pallet {
 			lp_provider: &T::AccountId,
 			amount1: T::Balance,
 			amount2: T::Balance,
-		) -> Result<T::Balance, DispatchError> {
-			ensure!(asset1 != asset2, Error::<T>::InvalidAssetPair);
+		) -> Result<T::Balance, DispatchError> { unreachable!() 
 
-			let pool_id = T::PoolLocator::pool_id(asset1, asset2)
-				.map_err(|_| Error::<T>::InvalidAssetPair)?;
-			ensure!(!Pools::<T>::contains_key(&pool_id), Error::<T>::PoolExists);
 
-			let pool_account =
-				T::PoolLocator::address(&pool_id).map_err(|_| Error::<T>::InvalidAssetPair)?;
 
-			// Allocate LP token ID.
-			let lp_token = NextPoolAssetId::<T>::get()
-				.or(T::PoolAssetId::initial_value())
-				.ok_or(Error::<T>::IncorrectPoolAssetId)?;
-			let next_lp_token_id = lp_token.increment().ok_or(Error::<T>::IncorrectPoolAssetId)?;
-			NextPoolAssetId::<T>::set(Some(next_lp_token_id));
 
-			// Create LP token asset.
-			T::PoolAssets::create(lp_token.clone(), pool_account.clone(), false, 1u32.into())?;
 
-			// Touch asset accounts for the pool account.
-			if T::Assets::should_touch(asset1.clone(), &pool_account) {
-				T::Assets::touch(asset1.clone(), &pool_account, lp_provider)?;
-			}
-			if T::Assets::should_touch(asset2.clone(), &pool_account) {
-				T::Assets::touch(asset2.clone(), &pool_account, lp_provider)?;
-			}
-			if T::PoolAssets::should_touch(lp_token.clone(), &pool_account) {
-				T::PoolAssets::touch(lp_token.clone(), &pool_account, lp_provider)?;
-			}
 
-			// Register pool.
-			Pools::<T>::insert(pool_id, PoolInfo { lp_token: lp_token.clone() });
 
-			// Add initial liquidity if amounts are non-zero.
-			if !amount1.is_zero() && !amount2.is_zero() {
-				T::Assets::transfer(asset1.clone(), lp_provider, &pool_account, amount1, Preserve)?;
-				T::Assets::transfer(asset2.clone(), lp_provider, &pool_account, amount2, Preserve)?;
 
-				let lp_token_amount = Self::calc_lp_amount_for_zero_supply(&amount1, &amount2)?;
-				T::PoolAssets::mint_into(
-					lp_token.clone(),
-					&pool_account,
-					T::MintMinLiquidity::get(),
-				)?;
-				T::PoolAssets::mint_into(lp_token, lp_provider, lp_token_amount)?;
 
-				Ok(lp_token_amount)
-			} else {
-				Ok(Zero::zero())
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Create a new liquidity pool.
 		///
@@ -731,61 +731,61 @@ pub mod pallet {
 			asset1: T::AssetKind,
 			asset2: T::AssetKind,
 			initial_fee: Option<Permill>,
-		) -> Result<T::PoolId, DispatchError> {
-			ensure!(asset1 != asset2, Error::<T>::InvalidAssetPair);
-			if let Some(fee) = initial_fee {
-				ensure!(fee <= T::MaxSwapFee::get(), Error::<T>::FeeTooHigh);
-			}
+		) -> Result<T::PoolId, DispatchError> { unreachable!() 
 
-			// prepare pool_id
-			let pool_id = T::PoolLocator::pool_id(&asset1, &asset2)
-				.map_err(|_| Error::<T>::InvalidAssetPair)?;
-			ensure!(!Pools::<T>::contains_key(&pool_id), Error::<T>::PoolExists);
 
-			let pool_account =
-				T::PoolLocator::address(&pool_id).map_err(|_| Error::<T>::InvalidAssetPair)?;
 
-			// pay the setup fee
-			let fee =
-				Self::withdraw(T::PoolSetupFeeAsset::get(), creator, T::PoolSetupFee::get(), true)?;
-			T::PoolSetupFeeTarget::on_unbalanced(fee);
 
-			if T::Assets::should_touch(asset1.clone(), &pool_account) {
-				T::Assets::touch(asset1.clone(), &pool_account, creator)?
-			};
 
-			if T::Assets::should_touch(asset2.clone(), &pool_account) {
-				T::Assets::touch(asset2.clone(), &pool_account, creator)?
-			};
 
-			let lp_token = NextPoolAssetId::<T>::get()
-				.or(T::PoolAssetId::initial_value())
-				.ok_or(Error::<T>::IncorrectPoolAssetId)?;
-			let next_lp_token_id = lp_token.increment().ok_or(Error::<T>::IncorrectPoolAssetId)?;
-			NextPoolAssetId::<T>::set(Some(next_lp_token_id));
 
-			T::PoolAssets::create(lp_token.clone(), pool_account.clone(), false, 1u32.into())?;
-			if T::PoolAssets::should_touch(lp_token.clone(), &pool_account) {
-				T::PoolAssets::touch(lp_token.clone(), &pool_account, creator)?
-			};
 
-			let pool_info = PoolInfo { lp_token: lp_token.clone() };
-			Pools::<T>::insert(pool_id.clone(), pool_info);
 
-			Self::deposit_event(Event::PoolCreated {
-				creator: creator.clone(),
-				pool_id: pool_id.clone(),
-				pool_account,
-				lp_token,
-			});
 
-			if let Some(fee) = initial_fee {
-				PoolFees::<T>::insert(&pool_id, fee);
-				Self::deposit_event(Event::PoolFeeSet { pool_id: pool_id.clone(), fee });
-			}
 
-			Ok(pool_id)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Add liquidity to a pool.
 		pub(crate) fn do_add_liquidity(
@@ -797,99 +797,99 @@ pub mod pallet {
 			amount1_min: T::Balance,
 			amount2_min: T::Balance,
 			mint_to: &T::AccountId,
-		) -> Result<T::Balance, DispatchError> {
-			let pool_id = T::PoolLocator::pool_id(&asset1, &asset2)
-				.map_err(|_| Error::<T>::InvalidAssetPair)?;
+		) -> Result<T::Balance, DispatchError> { unreachable!() 
 
-			ensure!(
-				amount1_desired > Zero::zero() && amount2_desired > Zero::zero(),
-				Error::<T>::WrongDesiredAmount
-			);
 
-			let pool = Pools::<T>::get(&pool_id).ok_or(Error::<T>::PoolNotFound)?;
-			let pool_account =
-				T::PoolLocator::address(&pool_id).map_err(|_| Error::<T>::InvalidAssetPair)?;
 
-			let reserve1 = Self::get_balance(&pool_account, asset1.clone());
-			let reserve2 = Self::get_balance(&pool_account, asset2.clone());
 
-			let amount1: T::Balance;
-			let amount2: T::Balance;
-			if reserve1.is_zero() || reserve2.is_zero() {
-				amount1 = amount1_desired;
-				amount2 = amount2_desired;
-			} else {
-				let amount2_optimal = Self::quote(&amount1_desired, &reserve1, &reserve2)?;
 
-				if amount2_optimal <= amount2_desired {
-					ensure!(
-						amount2_optimal >= amount2_min,
-						Error::<T>::AssetTwoDepositDidNotMeetMinimum
-					);
-					amount1 = amount1_desired;
-					amount2 = amount2_optimal;
-				} else {
-					let amount1_optimal = Self::quote(&amount2_desired, &reserve2, &reserve1)?;
-					ensure!(
-						amount1_optimal <= amount1_desired,
-						Error::<T>::OptimalAmountLessThanDesired
-					);
-					ensure!(
-						amount1_optimal >= amount1_min,
-						Error::<T>::AssetOneDepositDidNotMeetMinimum
-					);
-					amount1 = amount1_optimal;
-					amount2 = amount2_desired;
-				}
-			}
 
-			ensure!(
-				amount1.saturating_add(reserve1) >= T::Assets::minimum_balance(asset1.clone()),
-				Error::<T>::AmountOneLessThanMinimal
-			);
-			ensure!(
-				amount2.saturating_add(reserve2) >= T::Assets::minimum_balance(asset2.clone()),
-				Error::<T>::AmountTwoLessThanMinimal
-			);
 
-			T::Assets::transfer(asset1, who, &pool_account, amount1, Preserve)?;
-			T::Assets::transfer(asset2, who, &pool_account, amount2, Preserve)?;
 
-			let total_supply = T::PoolAssets::total_issuance(pool.lp_token.clone());
 
-			let lp_token_amount: T::Balance;
-			if total_supply.is_zero() {
-				lp_token_amount = Self::calc_lp_amount_for_zero_supply(&amount1, &amount2)?;
-				T::PoolAssets::mint_into(
-					pool.lp_token.clone(),
-					&pool_account,
-					T::MintMinLiquidity::get(),
-				)?;
-			} else {
-				let side1 = Self::mul_div(&amount1, &total_supply, &reserve1)?;
-				let side2 = Self::mul_div(&amount2, &total_supply, &reserve2)?;
-				lp_token_amount = side1.min(side2);
-			}
 
-			ensure!(
-				lp_token_amount > T::MintMinLiquidity::get(),
-				Error::<T>::InsufficientLiquidityMinted
-			);
 
-			T::PoolAssets::mint_into(pool.lp_token.clone(), mint_to, lp_token_amount)?;
 
-			Self::deposit_event(Event::LiquidityAdded {
-				who: who.clone(),
-				mint_to: mint_to.clone(),
-				pool_id,
-				amount1_provided: amount1,
-				amount2_provided: amount2,
-				lp_token: pool.lp_token,
-				lp_token_minted: lp_token_amount,
-			});
 
-			Ok(lp_token_amount)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Remove liquidity from a pool.
 		pub(crate) fn do_remove_liquidity(
@@ -900,70 +900,70 @@ pub mod pallet {
 			amount1_min_receive: T::Balance,
 			amount2_min_receive: T::Balance,
 			withdraw_to: &T::AccountId,
-		) -> Result<(T::Balance, T::Balance), DispatchError> {
-			let pool_id = T::PoolLocator::pool_id(&asset1, &asset2)
-				.map_err(|_| Error::<T>::InvalidAssetPair)?;
+		) -> Result<(T::Balance, T::Balance), DispatchError> { unreachable!() 
 
-			ensure!(lp_token_burn > Zero::zero(), Error::<T>::ZeroLiquidity);
 
-			let pool = Pools::<T>::get(&pool_id).ok_or(Error::<T>::PoolNotFound)?;
 
-			let pool_account =
-				T::PoolLocator::address(&pool_id).map_err(|_| Error::<T>::InvalidAssetPair)?;
-			let (reserve1, reserve2) = Self::get_reserves(asset1.clone(), asset2.clone())?;
 
-			let total_supply = T::PoolAssets::total_issuance(pool.lp_token.clone());
-			let withdrawal_fee_amount = T::LiquidityWithdrawalFee::get() * lp_token_burn;
-			let lp_redeem_amount = lp_token_burn.saturating_sub(withdrawal_fee_amount);
 
-			let amount1 = Self::mul_div(&lp_redeem_amount, &reserve1, &total_supply)?;
-			let amount2 = Self::mul_div(&lp_redeem_amount, &reserve2, &total_supply)?;
 
-			ensure!(
-				!amount1.is_zero() && amount1 >= amount1_min_receive,
-				Error::<T>::AssetOneWithdrawalDidNotMeetMinimum
-			);
-			ensure!(
-				!amount2.is_zero() && amount2 >= amount2_min_receive,
-				Error::<T>::AssetTwoWithdrawalDidNotMeetMinimum
-			);
-			let reserve1_left = reserve1.saturating_sub(amount1);
-			let reserve2_left = reserve2.saturating_sub(amount2);
-			ensure!(
-				reserve1_left >= T::Assets::minimum_balance(asset1.clone()),
-				Error::<T>::ReserveLeftLessThanMinimal
-			);
-			ensure!(
-				reserve2_left >= T::Assets::minimum_balance(asset2.clone()),
-				Error::<T>::ReserveLeftLessThanMinimal
-			);
 
-			// burn the provided lp token amount that includes the fee
-			T::PoolAssets::burn_from(
-				pool.lp_token.clone(),
-				who,
-				lp_token_burn,
-				Expendable,
-				Exact,
-				Polite,
-			)?;
 
-			T::Assets::transfer(asset1, &pool_account, withdraw_to, amount1, Expendable)?;
-			T::Assets::transfer(asset2, &pool_account, withdraw_to, amount2, Expendable)?;
 
-			Self::deposit_event(Event::LiquidityRemoved {
-				who: who.clone(),
-				withdraw_to: withdraw_to.clone(),
-				pool_id,
-				amount1,
-				amount2,
-				lp_token: pool.lp_token,
-				lp_token_burned: lp_token_burn,
-				withdrawal_fee: T::LiquidityWithdrawalFee::get(),
-			});
 
-			Ok((amount1, amount2))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Swap exactly `amount_in` of asset `path[0]` for asset `path[1]`.
 		/// If an `amount_out_min` is specified, it will return an error if it is unable to acquire
@@ -984,34 +984,34 @@ pub mod pallet {
 			amount_out_min: Option<T::Balance>,
 			send_to: T::AccountId,
 			keep_alive: bool,
-		) -> Result<T::Balance, DispatchError> {
-			ensure!(amount_in > Zero::zero(), Error::<T>::ZeroAmount);
-			if let Some(amount_out_min) = amount_out_min {
-				ensure!(amount_out_min > Zero::zero(), Error::<T>::ZeroAmount);
-			}
+		) -> Result<T::Balance, DispatchError> { unreachable!() 
 
-			Self::validate_swap_path(&path)?;
-			let path = Self::balance_path_from_amount_in(amount_in, path)?;
 
-			let amount_out = path.last().map(|(_, a)| *a).ok_or(Error::<T>::InvalidPath)?;
-			if let Some(amount_out_min) = amount_out_min {
-				ensure!(
-					amount_out >= amount_out_min,
-					Error::<T>::ProvidedMinimumNotSufficientForSwap
-				);
-			}
 
-			Self::swap(&sender, &path, &send_to, keep_alive)?;
 
-			Self::deposit_event(Event::SwapExecuted {
-				who: sender,
-				send_to,
-				amount_in,
-				amount_out,
-				path,
-			});
-			Ok(amount_out)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Take the `path[0]` asset and swap some amount for `amount_out` of the `path[1]`. If an
 		/// `amount_in_max` is specified, it will return an error if acquiring `amount_out` would be
@@ -1032,35 +1032,35 @@ pub mod pallet {
 			amount_in_max: Option<T::Balance>,
 			send_to: T::AccountId,
 			keep_alive: bool,
-		) -> Result<T::Balance, DispatchError> {
-			ensure!(amount_out > Zero::zero(), Error::<T>::ZeroAmount);
-			if let Some(amount_in_max) = amount_in_max {
-				ensure!(amount_in_max > Zero::zero(), Error::<T>::ZeroAmount);
-			}
+		) -> Result<T::Balance, DispatchError> { unreachable!() 
 
-			Self::validate_swap_path(&path)?;
-			let path = Self::balance_path_from_amount_out(amount_out, path)?;
 
-			let amount_in = path.first().map(|(_, a)| *a).ok_or(Error::<T>::InvalidPath)?;
-			if let Some(amount_in_max) = amount_in_max {
-				ensure!(
-					amount_in <= amount_in_max,
-					Error::<T>::ProvidedMaximumNotSufficientForSwap
-				);
-			}
 
-			Self::swap(&sender, &path, &send_to, keep_alive)?;
 
-			Self::deposit_event(Event::SwapExecuted {
-				who: sender,
-				send_to,
-				amount_in,
-				amount_out,
-				path,
-			});
 
-			Ok(amount_in)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Swap exactly `credit_in` of asset `path[0]` for asset `path[last]`.  If `amount_out_min`
 		/// is provided and the swap can't achieve at least this amount, an error is returned.
@@ -1076,37 +1076,37 @@ pub mod pallet {
 			path: Vec<T::AssetKind>,
 			credit_in: CreditOf<T>,
 			amount_out_min: Option<T::Balance>,
-		) -> Result<CreditOf<T>, (CreditOf<T>, DispatchError)> {
-			let amount_in = credit_in.peek();
-			let inspect_path = |credit_asset| {
-				ensure!(
-					path.first().map_or(false, |a| *a == credit_asset),
-					Error::<T>::InvalidPath
-				);
-				ensure!(!amount_in.is_zero(), Error::<T>::ZeroAmount);
-				ensure!(amount_out_min.map_or(true, |a| !a.is_zero()), Error::<T>::ZeroAmount);
+		) -> Result<CreditOf<T>, (CreditOf<T>, DispatchError)> { unreachable!() 
 
-				Self::validate_swap_path(&path)?;
-				let path = Self::balance_path_from_amount_in(amount_in, path)?;
 
-				let amount_out = path.last().map(|(_, a)| *a).ok_or(Error::<T>::InvalidPath)?;
-				ensure!(
-					amount_out_min.map_or(true, |a| amount_out >= a),
-					Error::<T>::ProvidedMinimumNotSufficientForSwap
-				);
-				Ok((path, amount_out))
-			};
-			let (path, amount_out) = match inspect_path(credit_in.asset()) {
-				Ok((p, a)) => (p, a),
-				Err(e) => return Err((credit_in, e)),
-			};
 
-			let credit_out = Self::credit_swap(credit_in, &path)?;
 
-			Self::deposit_event(Event::SwapCreditExecuted { amount_in, amount_out, path });
 
-			Ok(credit_out)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Swaps a portion of `credit_in` of `path[0]` asset to obtain the desired `amount_out` of
 		/// the `path[last]` asset. The provided `credit_in` must be adequate to achieve the target
@@ -1124,39 +1124,39 @@ pub mod pallet {
 			path: Vec<T::AssetKind>,
 			credit_in: CreditOf<T>,
 			amount_out: T::Balance,
-		) -> Result<(CreditOf<T>, CreditOf<T>), (CreditOf<T>, DispatchError)> {
-			let amount_in_max = credit_in.peek();
-			let inspect_path = |credit_asset| {
-				ensure!(
-					path.first().map_or(false, |a| a == &credit_asset),
-					Error::<T>::InvalidPath
-				);
-				ensure!(amount_in_max > Zero::zero(), Error::<T>::ZeroAmount);
-				ensure!(amount_out > Zero::zero(), Error::<T>::ZeroAmount);
+		) -> Result<(CreditOf<T>, CreditOf<T>), (CreditOf<T>, DispatchError)> { unreachable!() 
 
-				Self::validate_swap_path(&path)?;
-				let path = Self::balance_path_from_amount_out(amount_out, path)?;
 
-				let amount_in = path.first().map(|(_, a)| *a).ok_or(Error::<T>::InvalidPath)?;
-				ensure!(
-					amount_in <= amount_in_max,
-					Error::<T>::ProvidedMaximumNotSufficientForSwap
-				);
 
-				Ok((path, amount_in))
-			};
-			let (path, amount_in) = match inspect_path(credit_in.asset()) {
-				Ok((p, a)) => (p, a),
-				Err(e) => return Err((credit_in, e)),
-			};
 
-			let (credit_in, credit_change) = credit_in.split(amount_in);
-			let credit_out = Self::credit_swap(credit_in, &path)?;
 
-			Self::deposit_event(Event::SwapCreditExecuted { amount_in, amount_out, path });
 
-			Ok((credit_out, credit_change))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Swap assets along the `path`, withdrawing from `sender` and depositing in `send_to`.
 		///
@@ -1170,15 +1170,15 @@ pub mod pallet {
 			path: &BalancePath<T>,
 			send_to: &T::AccountId,
 			keep_alive: bool,
-		) -> Result<(), DispatchError> {
-			let (asset_in, amount_in) = path.first().ok_or(Error::<T>::InvalidPath)?;
-			let credit_in = Self::withdraw(asset_in.clone(), sender, *amount_in, keep_alive)?;
+		) -> Result<(), DispatchError> { unreachable!() 
 
-			let credit_out = Self::credit_swap(credit_in, path).map_err(|(_, e)| e)?;
-			T::Assets::resolve(send_to, credit_out).map_err(|_| Error::<T>::BelowMinimum)?;
 
-			Ok(())
-		}
+
+
+
+
+
+}
 
 		/// Swap assets along the specified `path`, consuming `credit_in` and producing
 		/// `credit_out`.
@@ -1194,53 +1194,53 @@ pub mod pallet {
 		fn credit_swap(
 			credit_in: CreditOf<T>,
 			path: &BalancePath<T>,
-		) -> Result<CreditOf<T>, (CreditOf<T>, DispatchError)> {
-			let resolve_path = || -> Result<CreditOf<T>, DispatchError> {
-				for pos in 0..=path.len() {
-					if let Some([(asset1, _), (asset2, amount_out)]) = path.get(pos..=pos + 1) {
-						let pool_from = T::PoolLocator::pool_address(asset1, asset2)
-							.map_err(|_| Error::<T>::InvalidAssetPair)?;
+		) -> Result<CreditOf<T>, (CreditOf<T>, DispatchError)> { unreachable!() 
 
-						if let Some((asset3, _)) = path.get(pos + 2) {
-							let pool_to = T::PoolLocator::pool_address(asset2, asset3)
-								.map_err(|_| Error::<T>::InvalidAssetPair)?;
 
-							T::Assets::transfer(
-								asset2.clone(),
-								&pool_from,
-								&pool_to,
-								*amount_out,
-								Preserve,
-							)?;
-						} else {
-							let credit_out =
-								Self::withdraw(asset2.clone(), &pool_from, *amount_out, true)?;
-							return Ok(credit_out);
-						}
-					}
-				}
-				Err(Error::<T>::InvalidPath.into())
-			};
 
-			let credit_out = match resolve_path() {
-				Ok(c) => c,
-				Err(e) => return Err((credit_in, e)),
-			};
 
-			let pool_to = if let Some([(asset1, _), (asset2, _)]) = path.get(0..2) {
-				match T::PoolLocator::pool_address(asset1, asset2) {
-					Ok(address) => address,
-					Err(_) => return Err((credit_in, Error::<T>::InvalidAssetPair.into())),
-				}
-			} else {
-				return Err((credit_in, Error::<T>::InvalidPath.into()));
-			};
 
-			T::Assets::resolve(&pool_to, credit_in)
-				.map_err(|c| (c, Error::<T>::BelowMinimum.into()))?;
 
-			Ok(credit_out)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Removes `value` balance of `asset` from `who` account if possible.
 		fn withdraw(
@@ -1248,33 +1248,33 @@ pub mod pallet {
 			who: &T::AccountId,
 			value: T::Balance,
 			keep_alive: bool,
-		) -> Result<CreditOf<T>, DispatchError> {
-			let preservation = match keep_alive {
-				true => Preserve,
-				false => Expendable,
-			};
-			if preservation == Preserve {
-				// TODO drop the ensure! when this issue addressed
-				// https://github.com/paritytech/polkadot-sdk/issues/1698
-				let free = T::Assets::reducible_balance(asset.clone(), who, preservation, Polite);
-				ensure!(free >= value, TokenError::NotExpendable);
-			}
-			T::Assets::withdraw(asset, who, value, Exact, preservation, Polite)
-		}
+		) -> Result<CreditOf<T>, DispatchError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Get the `owner`'s balance of `asset`, which could be the chain's native asset or another
 		/// fungible. Returns a value in the form of an `Balance`.
-		pub(crate) fn get_balance(owner: &T::AccountId, asset: T::AssetKind) -> T::Balance {
-			T::Assets::balance(asset, owner)
-		}
+		pub(crate) fn get_balance(owner: &T::AccountId, asset: T::AssetKind) -> T::Balance { unreachable!() 
+
+}
 
 		/// Resolve the effective swap fee for `pool_id`.
 		///
 		/// Returns the per-pool override from [`PoolFees`] if one is set, otherwise falls back to
 		/// the global [`Config::LPFee`].
-		pub fn pool_fee(pool_id: &T::PoolId) -> Permill {
-			PoolFees::<T>::get(pool_id).unwrap_or_else(T::LPFee::get)
-		}
+		pub fn pool_fee(pool_id: &T::PoolId) -> Permill { unreachable!() 
+
+}
 
 		/// Resolve the effective swap fee for the pool of the `asset1`/`asset2` pair.
 		///
@@ -1282,104 +1282,104 @@ pub mod pallet {
 		pub(crate) fn pool_fee_for(
 			asset1: &T::AssetKind,
 			asset2: &T::AssetKind,
-		) -> Result<Permill, DispatchError> {
-			let pool_id = T::PoolLocator::pool_id(asset1, asset2)
-				.map_err(|_| Error::<T>::InvalidAssetPair)?;
-			Ok(Self::pool_fee(&pool_id))
-		}
+		) -> Result<Permill, DispatchError> { unreachable!() 
+
+
+
+}
 
 		/// Leading to an amount at the end of a `path`, get the required amounts in.
 		pub(crate) fn balance_path_from_amount_out(
 			amount_out: T::Balance,
 			path: Vec<T::AssetKind>,
-		) -> Result<BalancePath<T>, DispatchError> {
-			let mut balance_path: BalancePath<T> = Vec::with_capacity(path.len());
-			let mut amount_in: T::Balance = amount_out;
+		) -> Result<BalancePath<T>, DispatchError> { unreachable!() 
 
-			let mut iter = path.into_iter().rev().peekable();
-			while let Some(asset2) = iter.next() {
-				let asset1 = match iter.peek() {
-					Some(a) => a,
-					None => {
-						balance_path.push((asset2, amount_in));
-						break;
-					},
-				};
-				let fee = Self::pool_fee_for(asset1, &asset2)?;
-				let (reserve_in, reserve_out) = Self::get_reserves(asset1.clone(), asset2.clone())?;
-				balance_path.push((asset2, amount_in));
-				amount_in = Self::get_amount_in(fee, &amount_in, &reserve_in, &reserve_out)?;
-			}
-			balance_path.reverse();
 
-			Ok(balance_path)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Following an amount into a `path`, get the corresponding amounts out.
 		pub(crate) fn balance_path_from_amount_in(
 			amount_in: T::Balance,
 			path: Vec<T::AssetKind>,
-		) -> Result<BalancePath<T>, DispatchError> {
-			let mut balance_path: BalancePath<T> = Vec::with_capacity(path.len());
-			let mut amount_out: T::Balance = amount_in;
+		) -> Result<BalancePath<T>, DispatchError> { unreachable!() 
 
-			let mut iter = path.into_iter().peekable();
-			while let Some(asset1) = iter.next() {
-				let asset2 = match iter.peek() {
-					Some(a) => a,
-					None => {
-						balance_path.push((asset1, amount_out));
-						break;
-					},
-				};
-				let fee = Self::pool_fee_for(&asset1, asset2)?;
-				let (reserve_in, reserve_out) = Self::get_reserves(asset1.clone(), asset2.clone())?;
-				balance_path.push((asset1, amount_out));
-				amount_out = Self::get_amount_out(fee, &amount_out, &reserve_in, &reserve_out)?;
-			}
-			Ok(balance_path)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Calculates the optimal amount from the reserves.
 		pub fn quote(
 			amount: &T::Balance,
 			reserve1: &T::Balance,
 			reserve2: &T::Balance,
-		) -> Result<T::Balance, Error<T>> {
-			// (amount * reserve2) / reserve1
-			Self::mul_div(amount, reserve2, reserve1)
-		}
+		) -> Result<T::Balance, Error<T>> { unreachable!() 
+
+
+}
 
 		pub(super) fn calc_lp_amount_for_zero_supply(
 			amount1: &T::Balance,
 			amount2: &T::Balance,
-		) -> Result<T::Balance, Error<T>> {
-			let amount1 = T::HigherPrecisionBalance::from(*amount1);
-			let amount2 = T::HigherPrecisionBalance::from(*amount2);
+		) -> Result<T::Balance, Error<T>> { unreachable!() 
 
-			let result = amount1
-				.checked_mul(&amount2)
-				.ok_or(Error::<T>::Overflow)?
-				.integer_sqrt()
-				.checked_sub(&T::MintMinLiquidity::get().into())
-				.ok_or(Error::<T>::InsufficientLiquidityMinted)?;
 
-			result.try_into().map_err(|_| Error::<T>::Overflow)
-		}
 
-		fn mul_div(a: &T::Balance, b: &T::Balance, c: &T::Balance) -> Result<T::Balance, Error<T>> {
-			let a = T::HigherPrecisionBalance::from(*a);
-			let b = T::HigherPrecisionBalance::from(*b);
-			let c = T::HigherPrecisionBalance::from(*c);
 
-			let result = a
-				.checked_mul(&b)
-				.ok_or(Error::<T>::Overflow)?
-				.checked_div(&c)
-				.ok_or(Error::<T>::Overflow)?;
 
-			result.try_into().map_err(|_| Error::<T>::Overflow)
-		}
+
+
+
+
+
+
+}
+
+		fn mul_div(a: &T::Balance, b: &T::Balance, c: &T::Balance) -> Result<T::Balance, Error<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Calculates amount out for a given swap `fee`.
 		///
@@ -1390,33 +1390,33 @@ pub mod pallet {
 			amount_in: &T::Balance,
 			reserve_in: &T::Balance,
 			reserve_out: &T::Balance,
-		) -> Result<T::Balance, Error<T>> {
-			let amount_in = T::HigherPrecisionBalance::from(*amount_in);
-			let reserve_in = T::HigherPrecisionBalance::from(*reserve_in);
-			let reserve_out = T::HigherPrecisionBalance::from(*reserve_out);
+		) -> Result<T::Balance, Error<T>> { unreachable!() 
 
-			if reserve_in.is_zero() || reserve_out.is_zero() {
-				return Err(Error::<T>::ZeroLiquidity);
-			}
 
-			let fee_complement = fee.left_from_one().deconstruct();
-			let amount_in_with_fee = amount_in
-				.checked_mul(&T::HigherPrecisionBalance::from(fee_complement))
-				.ok_or(Error::<T>::Overflow)?;
 
-			let numerator =
-				amount_in_with_fee.checked_mul(&reserve_out).ok_or(Error::<T>::Overflow)?;
 
-			let denominator = reserve_in
-				.checked_mul(&T::HigherPrecisionBalance::from(Permill::ACCURACY))
-				.ok_or(Error::<T>::Overflow)?
-				.checked_add(&amount_in_with_fee)
-				.ok_or(Error::<T>::Overflow)?;
 
-			let result = numerator.checked_div(&denominator).ok_or(Error::<T>::Overflow)?;
 
-			result.try_into().map_err(|_| Error::<T>::Overflow)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Calculates amount in for a given swap `fee`.
 		///
@@ -1427,61 +1427,61 @@ pub mod pallet {
 			amount_out: &T::Balance,
 			reserve_in: &T::Balance,
 			reserve_out: &T::Balance,
-		) -> Result<T::Balance, Error<T>> {
-			let amount_out = T::HigherPrecisionBalance::from(*amount_out);
-			let reserve_in = T::HigherPrecisionBalance::from(*reserve_in);
-			let reserve_out = T::HigherPrecisionBalance::from(*reserve_out);
+		) -> Result<T::Balance, Error<T>> { unreachable!() 
 
-			if reserve_in.is_zero() || reserve_out.is_zero() {
-				Err(Error::<T>::ZeroLiquidity)?
-			}
 
-			if amount_out >= reserve_out {
-				Err(Error::<T>::AmountOutTooHigh)?
-			}
 
-			let fee_complement = fee.left_from_one().deconstruct();
-			let numerator = reserve_in
-				.checked_mul(&amount_out)
-				.ok_or(Error::<T>::Overflow)?
-				.checked_mul(&T::HigherPrecisionBalance::from(Permill::ACCURACY))
-				.ok_or(Error::<T>::Overflow)?;
 
-			let denominator = reserve_out
-				.checked_sub(&amount_out)
-				.ok_or(Error::<T>::Overflow)?
-				.checked_mul(&T::HigherPrecisionBalance::from(fee_complement))
-				.ok_or(Error::<T>::Overflow)?;
 
-			let result = numerator
-				.checked_div(&denominator)
-				.ok_or(Error::<T>::Overflow)?
-				.checked_add(&One::one())
-				.ok_or(Error::<T>::Overflow)?;
 
-			result.try_into().map_err(|_| Error::<T>::Overflow)
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Ensure that a path is valid.
-		fn validate_swap_path(path: &Vec<T::AssetKind>) -> Result<(), DispatchError> {
-			ensure!(path.len() >= 2, Error::<T>::InvalidPath);
-			ensure!(path.len() as u32 <= T::MaxSwapPathLength::get(), Error::<T>::InvalidPath);
+		fn validate_swap_path(path: &Vec<T::AssetKind>) -> Result<(), DispatchError> { unreachable!() 
 
-			// validate all the pools in the path are unique
-			let mut pools = BTreeSet::<T::PoolId>::new();
-			for assets_pair in path.windows(2) {
-				if let [asset1, asset2] = assets_pair {
-					let pool_id = T::PoolLocator::pool_id(asset1, asset2)
-						.map_err(|_| Error::<T>::InvalidAssetPair)?;
 
-					let new_element = pools.insert(pool_id);
-					if !new_element {
-						return Err(Error::<T>::NonUniquePath.into());
-					}
-				}
-			}
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		/// Returns the next pool asset id for benchmark purposes only.
 		#[cfg(any(test, feature = "runtime-benchmarks"))]

@@ -46,7 +46,7 @@ impl<const SIZE: usize> Buffer<SIZE> {
 }
 
 impl<const SIZE: usize> AsRef<[u8]> for Buffer<SIZE> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }

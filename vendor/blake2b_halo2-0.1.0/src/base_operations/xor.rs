@@ -86,23 +86,23 @@ impl XorConfig {
         offset: &mut usize,
         lhs: &AssignedBlake2bWord<F>,
         rhs: &AssignedBlake2bWord<F>,
-    ) -> Result<AssignedRow<F>, Error> {
-        self.q_xor.enable(region, *offset)?;
+    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-        // We only enable decomposition because the range-checks are performed by the lookups of the gate
-        self.q_decompose.enable(region, *offset)?;
-        let first_operand_row =
-            generate_row_from_cell(region, rhs, *offset, self.full_number_u64, self.limbs)?;
-        *offset += 1;
 
-        // We only enable decomposition because the range-checks are performed by the lookups of the gate
-        self.q_decompose.enable(region, *offset)?;
-        let second_operand_row =
-            generate_row_from_cell(region, lhs, *offset, self.full_number_u64, self.limbs)?;
-        *offset += 1;
 
-        self.generate_xor_result_row(region, offset, &first_operand_row, &second_operand_row)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to generate_xor_rows_from_cells but it reuses the first operand of the
     /// operation Note that this method will work only if first_operand_row is the immediate
@@ -113,23 +113,23 @@ impl XorConfig {
         offset: &mut usize,
         first_operand_row: &AssignedRow<F>,
         second_operand: &AssignedBlake2bWord<F>,
-    ) -> Result<AssignedRow<F>, Error> {
-        // Since the first row is being reused, the selector must be enabled for offset - 1
-        self.q_xor.enable(region, *offset - 1)?;
+    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-        // We only enable decomposition because the range-checks are performed by the lookups of the gate
-        self.q_decompose.enable(region, *offset)?;
-        let second_operand_row = generate_row_from_cell(
-            region,
-            second_operand,
-            *offset,
-            self.full_number_u64,
-            self.limbs,
-        )?;
-        *offset += 1;
 
-        self.generate_xor_result_row(region, offset, first_operand_row, &second_operand_row)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This method uses [create_row_with_word_and_limbs] which is a method that doesn't range
     /// check the limbs. This is on purpose, because those limbs will be range-checked by this
@@ -140,33 +140,33 @@ impl XorConfig {
         offset: &mut usize,
         first_operand_row: &AssignedRow<F>,
         second_operand_row: &AssignedRow<F>,
-    ) -> Result<AssignedRow<F>, Error> {
-        let mut result_limb_values: Vec<Value<Byte>> = Vec::with_capacity(8);
-        for i in 0..8 {
-            let left = first_operand_row.limbs[i].clone();
-            let right = second_operand_row.limbs[i].clone();
-            let result_value = left.value().zip(right.value()).map(|(v0, v1)| v0 ^ v1);
-            result_limb_values.push(result_value)
-        }
-        let result_value = first_operand_row
-            .full_number
-            .value()
-            .zip(second_operand_row.full_number.value())
-            .map(|(v0, v1)| v0 ^ v1);
+    ) -> Result<AssignedRow<F>, Error> { unreachable!() 
 
-        // We only enable decomposition because the range-checks are performed by the lookups of the gate
-        self.q_decompose.enable(region, *offset)?;
-        let result_row = create_row_with_word_and_limbs(
-            region,
-            result_value,
-            result_limb_values.try_into().unwrap(),
-            *offset,
-            self.full_number_u64,
-            self.limbs,
-        )?;
-        *offset += 1;
-        Ok(result_row)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn configure<F: PrimeField>(
         meta: &mut ConstraintSystem<F>,

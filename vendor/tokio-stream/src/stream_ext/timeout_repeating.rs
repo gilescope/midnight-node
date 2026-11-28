@@ -19,38 +19,38 @@ pin_project! {
 }
 
 impl<S: Stream> TimeoutRepeating<S> {
-    pub(super) fn new(stream: S, interval: Interval) -> Self {
-        TimeoutRepeating {
-            stream: Fuse::new(stream),
-            interval,
-        }
-    }
+    pub(super) fn new(stream: S, interval: Interval) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: Stream> Stream for TimeoutRepeating<S> {
     type Item = Result<S::Item, Elapsed>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let mut me = self.project();
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        match me.stream.poll_next(cx) {
-            Poll::Ready(v) => {
-                if v.is_some() {
-                    me.interval.reset();
-                }
-                return Poll::Ready(v.map(Ok));
-            }
-            Poll::Pending => {}
-        };
 
-        ready!(me.interval.poll_tick(cx));
-        Poll::Ready(Some(Err(Elapsed::new())))
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lower, _) = self.stream.size_hint();
 
-        // The timeout stream may insert an error an infinite number of times.
-        (lower, None)
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }

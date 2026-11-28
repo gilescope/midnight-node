@@ -39,9 +39,9 @@ impl SerialMessage {
     }
 
     /// Build a `SerialMessage` from some bytes and an address
-    pub fn from_parts(message: Vec<u8>, addr: SocketAddr) -> Self {
-        (message, addr).into()
-    }
+    pub fn from_parts(message: Vec<u8>, addr: SocketAddr) -> Self { unreachable!() 
+
+}
 
     /// Deserializes the inner data into a Message
     pub fn to_message(&self) -> ProtoResult<Message> {
@@ -50,9 +50,9 @@ impl SerialMessage {
 }
 
 impl From<(Vec<u8>, SocketAddr)> for SerialMessage {
-    fn from((message, addr): (Vec<u8>, SocketAddr)) -> Self {
-        Self { message, addr }
-    }
+    fn from((message, addr): (Vec<u8>, SocketAddr)) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SerialMessage> for (Vec<u8>, SocketAddr) {

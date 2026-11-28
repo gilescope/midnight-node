@@ -107,27 +107,27 @@ impl<T: Provider> Provider for &T {
 
     fn data(&self) -> Result<Map<Profile, Dict>, Error> { T::data(self) }
 
-    fn profile(&self) -> Option<Profile> {
-        T::profile(self)
-    }
+    fn profile(&self) -> Option<Profile> { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    fn __metadata_map(&self) -> Option<Map<Tag, Metadata>> {
-        T::__metadata_map(self)
-    }
+    fn __metadata_map(&self) -> Option<Map<Tag, Metadata>> { unreachable!() 
+
+}
 }
 
 /// This is exactly equivalent to [`Serialized::global(K, V)`].
 ///
 /// [`Serialized::global(K, V)`]: crate::providers::Serialized::global()
 impl<K: AsRef<str>, V: serde::Serialize> Provider for (K, V) {
-    fn metadata(&self) -> Metadata {
-        use std::any::type_name;
-        Metadata::named(format!("({}, {})", type_name::<K>(), type_name::<V>()))
-    }
+    fn metadata(&self) -> Metadata { unreachable!() 
 
-    fn data(&self) -> Result<Map<Profile, Dict>, Error> {
-        use crate::providers::Serialized;
-        Serialized::global(self.0.as_ref(), &self.1).data()
-    }
+
+}
+
+    fn data(&self) -> Result<Map<Profile, Dict>, Error> { unreachable!() 
+
+
+}
 }

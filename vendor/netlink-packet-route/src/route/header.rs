@@ -210,33 +210,33 @@ impl From<u8> for RouteProtocol {
 }
 
 impl std::fmt::Display for RouteProtocol {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Unspec => write!(f, "unspec"),
-            Self::IcmpRedirect => write!(f, "icmp_redirect"),
-            Self::Kernel => write!(f, "kernel"),
-            Self::Boot => write!(f, "boot"),
-            Self::Static => write!(f, "static"),
-            Self::Gated => write!(f, "gated"),
-            Self::Ra => write!(f, "ra"),
-            Self::Mrt => write!(f, "merit_mrt"),
-            Self::Zebra => write!(f, "zebra"),
-            Self::Bird => write!(f, "bird"),
-            Self::DnRouted => write!(f, "decnet_routing_daemon"),
-            Self::Xorp => write!(f, "xorp"),
-            Self::Ntk => write!(f, "netsukuku"),
-            Self::Dhcp => write!(f, "Dhcp"),
-            Self::Mrouted => write!(f, "multicast_daemon"),
-            Self::KeepAlived => write!(f, "keepalived_daemon"),
-            Self::Babel => write!(f, "babel"),
-            Self::Bgp => write!(f, "bgp"),
-            Self::Isis => write!(f, "isis"),
-            Self::Ospf => write!(f, "ospf"),
-            Self::Rip => write!(f, "rip"),
-            Self::Eigrp => write!(f, "eigrp"),
-            Self::Other(v) => write!(f, "other({v})"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Parseable<[u8]> for RouteProtocol {
@@ -307,16 +307,16 @@ impl From<u8> for RouteScope {
 }
 
 impl std::fmt::Display for RouteScope {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Universe => write!(f, "universe"),
-            Self::Site => write!(f, "site"),
-            Self::Link => write!(f, "link"),
-            Self::Host => write!(f, "host"),
-            Self::NoWhere => write!(f, "no_where"),
-            Self::Other(s) => write!(f, "other({s})"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]

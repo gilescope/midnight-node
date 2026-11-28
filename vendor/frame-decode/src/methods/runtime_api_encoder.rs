@@ -37,8 +37,8 @@ pub enum RuntimeApiInputsEncodeError {
 }
 
 /// Encode the name/ID of a Runtime API used in RPC methods given the trait name and method name.
-pub fn encode_runtime_api_name(trait_name: &str, method_name: &str) -> String {
-    format!("{trait_name}_{method_name}")
+pub fn encode_runtime_api_name(trait_name: &str, method_name: &str) -> String { unreachable!() 
+
 }
 
 /// Encode the inputs to a Runtime API.

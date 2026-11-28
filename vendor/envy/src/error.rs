@@ -16,22 +16,22 @@ impl fmt::Display for Error {
     fn fmt(
         &self,
         fmt: &mut fmt::Formatter,
-    ) -> fmt::Result {
-        match *self {
-            Error::MissingValue(field) => write!(fmt, "missing value for field {}", field),
-            Error::Custom(ref msg) => write!(fmt, "{}", msg),
-        }
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl SerdeError for Error {
-    fn custom<T: fmt::Display>(msg: T) -> Self {
-        Error::Custom(format!("{}", msg))
-    }
+    fn custom<T: fmt::Display>(msg: T) -> Self { unreachable!() 
 
-    fn missing_field(field: &'static str) -> Error {
-        Error::MissingValue(field)
-    }
+}
+
+    fn missing_field(field: &'static str) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

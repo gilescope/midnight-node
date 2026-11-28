@@ -7,30 +7,30 @@ use thiserror::Error;
 #[error("query minify error: {}", _0)]
 pub struct MinifyError(String);
 
-pub fn minify_query(source: String) -> Result<String, MinifyError> {
-    let mut bits: Vec<&str> = Vec::new();
-    let mut stream = TokenStream::new(source.as_str());
-    let mut prev_was_punctuator = false;
+pub fn minify_query(source: String) -> Result<String, MinifyError> { unreachable!() 
 
-    loop {
-        match stream.uncons() {
-            Ok(x) => {
-                let token: Token = x;
-                let is_non_punctuator = token.kind != Kind::Punctuator;
 
-                if prev_was_punctuator && is_non_punctuator {
-                    bits.push(" ");
-                }
 
-                bits.push(token.value);
-                prev_was_punctuator = is_non_punctuator;
-            }
-            Err(ref e) if e == &combine::easy::Error::end_of_input() => break,
-            Err(e) => return Err(MinifyError(e.to_string())),
-        }
-    }
 
-    Ok(bits.join(""))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

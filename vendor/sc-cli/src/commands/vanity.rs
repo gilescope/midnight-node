@@ -50,26 +50,26 @@ pub struct VanityCmd {
 
 impl VanityCmd {
 	/// Run the command
-	pub fn run(&self) -> error::Result<()> {
-		let formatted_seed = with_crypto_scheme!(
-			self.crypto_scheme.scheme,
-			generate_key(
-				&self.pattern,
-				unwrap_or_default_ss58_version(self.network_scheme.network)
-			),
-		)?;
+	pub fn run(&self) -> error::Result<()> { unreachable!() 
 
-		with_crypto_scheme!(
-			self.crypto_scheme.scheme,
-			print_from_uri(
-				&formatted_seed,
-				None,
-				self.network_scheme.network,
-				self.output_scheme.output_type,
-			),
-		);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// genertae a key based on given pattern
@@ -81,82 +81,82 @@ where
 	Pair: sp_core::Pair,
 	Pair::Public: IdentifyAccount,
 	<Pair::Public as IdentifyAccount>::AccountId: Ss58Codec,
-{
-	println!("Generating key containing pattern '{}'", desired);
+{ unreachable!() 
 
-	let top = 45 + (desired.len() * 48);
-	let mut best = 0;
-	let mut seed = Pair::Seed::default();
-	let mut done = 0;
 
-	loop {
-		if done % 100000 == 0 {
-			OsRng.fill_bytes(seed.as_mut());
-		} else {
-			next_seed(seed.as_mut());
-		}
 
-		let p = Pair::from_seed(&seed);
-		let ss58 = p.public().into_account().to_ss58check_with_version(network_override);
-		let score = calculate_score(desired, &ss58);
-		if score > best || desired.len() < 2 {
-			best = score;
-			if best >= top {
-				println!("best: {} == top: {}", best, top);
-				return Ok(utils::format_seed::<Pair>(seed.clone()));
-			}
-		}
-		done += 1;
 
-		if done % good_waypoint(done) == 0 {
-			println!("{} keys searched; best is {}/{} complete", done, best, top);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn good_waypoint(done: u64) -> u64 {
-	match done {
-		0..=1_000_000 => 100_000,
-		1_000_001..=10_000_000 => 1_000_000,
-		10_000_001..=100_000_000 => 10_000_000,
-		100_000_001.. => 100_000_000,
-	}
+fn good_waypoint(done: u64) -> u64 { unreachable!() 
+
+
+
+
+
+
 }
 
-fn next_seed(seed: &mut [u8]) {
-	for s in seed {
-		match s {
-			255 => {
-				*s = 0;
-			},
-			_ => {
-				*s += 1;
-				break;
-			},
-		}
-	}
+fn next_seed(seed: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculate the score of a key based on the desired
 /// input.
-fn calculate_score(_desired: &str, key: &str) -> usize {
-	for truncate in 0.._desired.len() {
-		let snip_size = _desired.len() - truncate;
-		let truncated = &_desired[0..snip_size];
-		if let Some(pos) = key.find(truncated) {
-			return (47 - pos) + (snip_size * 48);
-		}
-	}
-	0
+fn calculate_score(_desired: &str, key: &str) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// checks that `pattern` is non-empty
-fn assert_non_empty_string(pattern: &str) -> Result<String, &'static str> {
-	if pattern.is_empty() {
-		Err("Pattern must not be empty")
-	} else {
-		Ok(pattern.to_string())
-	}
+fn assert_non_empty_string(pattern: &str) -> Result<String, &'static str> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

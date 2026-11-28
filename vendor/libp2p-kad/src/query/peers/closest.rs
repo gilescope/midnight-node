@@ -87,13 +87,13 @@ impl ClosestPeersIter {
     pub fn new<I>(target: KeyBytes, known_closest_peers: I) -> Self
     where
         I: IntoIterator<Item = Key<PeerId>>,
-    {
-        Self::with_config(
-            ClosestPeersIterConfig::default(),
-            target,
-            known_closest_peers,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates a new iterator with the given configuration.
     pub fn with_config<I, T>(
@@ -285,14 +285,14 @@ impl ClosestPeersIter {
 
     /// Returns the number of peers for which the iterator is currently
     /// waiting for results.
-    pub fn num_waiting(&self) -> usize {
-        self.num_waiting
-    }
+    pub fn num_waiting(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the iterator is waiting for a response from the given peer.
-    pub fn is_waiting(&self, peer: &PeerId) -> bool {
-        self.waiting().any(|p| peer == p)
-    }
+    pub fn is_waiting(&self, peer: &PeerId) -> bool { unreachable!() 
+
+}
 
     /// Advances the state of the iterator, potentially getting a new peer to contact.
     pub fn next(&mut self, now: Instant) -> PeersIterState<'_> {

@@ -88,13 +88,13 @@ where
     type Error = Infallible;
     type Future = SharedFuture<S>;
 
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, _target: T) -> Self::Future {
-        SharedFuture::new(std::future::ready(Ok(self.service.clone())))
-    }
+}
+
+    fn call(&mut self, _target: T) -> Self::Future { unreachable!() 
+
+}
 }
 
 opaque_future! {

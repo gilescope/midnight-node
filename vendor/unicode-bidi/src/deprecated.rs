@@ -25,65 +25,65 @@ use super::*;
     since = "0.3.0",
     note = "please use `BidiInfo::visual_runs()` instead."
 )]
-pub fn visual_runs(line: Range<usize>, levels: &[Level]) -> Vec<LevelRun> {
-    assert!(line.start <= levels.len());
-    assert!(line.end <= levels.len());
+pub fn visual_runs(line: Range<usize>, levels: &[Level]) -> Vec<LevelRun> { unreachable!() 
 
-    let mut runs = Vec::new();
 
-    // Find consecutive level runs.
-    let mut start = line.start;
-    let mut run_level = levels[start];
-    let mut min_level = run_level;
-    let mut max_level = run_level;
 
-    for (i, &new_level) in levels.iter().enumerate().take(line.end).skip(start + 1) {
-        if new_level != run_level {
-            // End of the previous run, start of a new one.
-            runs.push(start..i);
-            start = i;
-            run_level = new_level;
 
-            min_level = cmp::min(run_level, min_level);
-            max_level = cmp::max(run_level, max_level);
-        }
-    }
-    runs.push(start..line.end);
 
-    let run_count = runs.len();
 
-    // Re-order the odd runs.
-    // <http://www.unicode.org/reports/tr9/#L2>
 
-    // Stop at the lowest *odd* level.
-    min_level = min_level.new_lowest_ge_rtl().expect("Level error");
 
-    while max_level >= min_level {
-        // Look for the start of a sequence of consecutive runs of max_level or higher.
-        let mut seq_start = 0;
-        while seq_start < run_count {
-            if levels[runs[seq_start].start] < max_level {
-                seq_start += 1;
-                continue;
-            }
 
-            // Found the start of a sequence. Now find the end.
-            let mut seq_end = seq_start + 1;
 
-            while seq_end < run_count && levels[runs[seq_end].start] >= max_level {
-                seq_end += 1;
-            }
 
-            // Reverse the runs within this sequence.
-            runs[seq_start..seq_end].reverse();
 
-            seq_start = seq_end;
-        }
 
-        max_level
-            .lower(1)
-            .expect("Lowering embedding level below zero");
-    }
 
-    runs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

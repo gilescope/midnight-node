@@ -536,17 +536,17 @@ impl Relation for IrSource {
         }
     }
 
-    fn write_relation<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
-        // Serialize without the version field to match the old zkir_old::IrSource
-        // format that is embedded in existing prover keys.
-        use super::ir::OldIrSource;
-        let old = OldIrSource {
-            num_inputs: self.num_inputs,
-            do_communications_commitment: self.do_communications_commitment,
-            instructions: self.instructions.clone(),
-        };
-        serialize::Serializable::serialize(&old, writer)
-    }
+    fn write_relation<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn read_relation<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
         use super::ir::OldIrSource;

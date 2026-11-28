@@ -11,15 +11,15 @@ where
 {
     type Output = Self;
 
-    fn add(self, other: O) -> Self::Output {
-        let other: GenericDecimal<T, P> = other.into();
+    fn add(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Add::add(sf, of), cmp::max(sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> Add for &'a GenericDecimal<T, P>
@@ -30,13 +30,13 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn add(self, other: Self) -> Self::Output {
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Add::add(sf, of), cmp::max(*sp, *op)),
-            },
-        }
-    }
+    fn add(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, O, T, P> Add<O> for &'a GenericDecimal<T, P>
@@ -48,15 +48,15 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn add(self, other: O) -> Self::Output {
-        let other: GenericDecimal<T, P> = other.into();
+    fn add(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Add::add(sf, of), cmp::max(*sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

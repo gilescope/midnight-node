@@ -31,9 +31,9 @@ impl Exit {
     }
 
     /// Block the current thread until complete.
-    pub fn wait(self) {
-        block_on(self)
-    }
+    pub fn wait(self) { unreachable!() 
+
+}
 }
 
 /// Exit signal that fires either manually or on drop.
@@ -41,9 +41,9 @@ pub struct Signal(oneshot::Sender<()>);
 
 impl Signal {
     /// Fire the signal manually.
-    pub fn fire(self) -> Result<(), ()> {
-        self.0.send(())
-    }
+    pub fn fire(self) -> Result<(), ()> { unreachable!() 
+
+}
 }
 
 /// Create a signal and exit pair. `Exit` is a future that resolves when the `Signal` object is

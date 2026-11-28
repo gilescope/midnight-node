@@ -9,9 +9,9 @@ impl PartialEq<str> for Value {
     /// # use serde_yaml::Value;
     /// assert!(Value::String("lorem".into()) == *"lorem");
     /// ```
-    fn eq(&self, other: &str) -> bool {
-        self.as_str().map_or(false, |s| s == other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> PartialEq<&'a str> for Value {
@@ -23,9 +23,9 @@ impl<'a> PartialEq<&'a str> for Value {
     /// # use serde_yaml::Value;
     /// assert!(Value::String("lorem".into()) == "lorem");
     /// ```
-    fn eq(&self, other: &&str) -> bool {
-        self.as_str().map_or(false, |s| s == *other)
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Value {
@@ -37,9 +37,9 @@ impl PartialEq<String> for Value {
     /// # use serde_yaml::Value;
     /// assert!(Value::String("lorem".into()) == "lorem".to_string());
     /// ```
-    fn eq(&self, other: &String) -> bool {
-        self.as_str().map_or(false, |s| s == other)
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<bool> for Value {
@@ -51,9 +51,9 @@ impl PartialEq<bool> for Value {
     /// # use serde_yaml::Value;
     /// assert!(Value::Bool(true) == true);
     /// ```
-    fn eq(&self, other: &bool) -> bool {
-        self.as_bool().map_or(false, |b| b == *other)
-    }
+    fn eq(&self, other: &bool) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! partialeq_numeric {

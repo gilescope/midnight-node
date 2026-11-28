@@ -404,9 +404,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         OP: Fn(&mut T, Self::Item) + Sync + Send,
         T: Send + Clone,
-    {
-        self.map_with(init, op).collect()
-    }
+    { unreachable!() 
+
+}
 
     /// Executes `OP` on a value returned by `init` with each item produced by
     /// the iterator, in parallel.
@@ -438,9 +438,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         OP: Fn(&mut T, Self::Item) + Sync + Send,
         INIT: Fn() -> T + Sync + Send,
-    {
-        self.map_init(init, op).collect()
-    }
+    { unreachable!() 
+
+}
 
     /// Executes a fallible `OP` on each item produced by the iterator, in parallel.
     ///
@@ -466,13 +466,13 @@ pub trait ParallelIterator: Sized + Send {
     where
         OP: Fn(Self::Item) -> R + Sync + Send,
         R: Try<Output = ()> + Send,
-    {
-        fn ok<R: Try<Output = ()>>(_: (), _: ()) -> R {
-            R::from_output(())
-        }
+    { unreachable!() 
 
-        self.map(op).try_reduce(<()>::default, ok)
-    }
+
+
+
+
+}
 
     /// Executes a fallible `OP` on the given `init` value with each item
     /// produced by the iterator, in parallel.
@@ -506,13 +506,13 @@ pub trait ParallelIterator: Sized + Send {
         OP: Fn(&mut T, Self::Item) -> R + Sync + Send,
         T: Send + Clone,
         R: Try<Output = ()> + Send,
-    {
-        fn ok<R: Try<Output = ()>>(_: (), _: ()) -> R {
-            R::from_output(())
-        }
+    { unreachable!() 
 
-        self.map_with(init, op).try_reduce(<()>::default, ok)
-    }
+
+
+
+
+}
 
     /// Executes a fallible `OP` on a value returned by `init` with each item
     /// produced by the iterator, in parallel.
@@ -548,13 +548,13 @@ pub trait ParallelIterator: Sized + Send {
         OP: Fn(&mut T, Self::Item) -> R + Sync + Send,
         INIT: Fn() -> T + Sync + Send,
         R: Try<Output = ()> + Send,
-    {
-        fn ok<R: Try<Output = ()>>(_: (), _: ()) -> R {
-            R::from_output(())
-        }
+    { unreachable!() 
 
-        self.map_init(init, op).try_reduce(<()>::default, ok)
-    }
+
+
+
+
+}
 
     /// Counts the number of items in this parallel iterator.
     ///
@@ -567,13 +567,13 @@ pub trait ParallelIterator: Sized + Send {
     ///
     /// assert_eq!(count, 100);
     /// ```
-    fn count(self) -> usize {
-        fn one<T>(_: T) -> usize {
-            1
-        }
+    fn count(self) -> usize { unreachable!() 
 
-        self.map(one).sum()
-    }
+
+
+
+
+}
 
     /// Applies `map_op` to each item of this iterator, producing a new
     /// iterator with the results.
@@ -631,9 +631,9 @@ pub trait ParallelIterator: Sized + Send {
         F: Fn(&mut T, Self::Item) -> R + Sync + Send,
         T: Send + Clone,
         R: Send,
-    {
-        MapWith::new(self, init, map_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `map_op` to a value returned by `init` with each item of this
     /// iterator, producing a new iterator with the results.
@@ -668,9 +668,9 @@ pub trait ParallelIterator: Sized + Send {
         F: Fn(&mut T, Self::Item) -> R + Sync + Send,
         INIT: Fn() -> T + Sync + Send,
         R: Send,
-    {
-        MapInit::new(self, init, map_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator which clones all of its elements.  This may be
     /// useful when you have an iterator over `&T`, but you need `T`, and
@@ -697,9 +697,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         T: 'a + Clone + Send,
         Self: ParallelIterator<Item = &'a T>,
-    {
-        Cloned::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator which copies all of its elements.  This may be
     /// useful when you have an iterator over `&T`, but you need `T`, and
@@ -726,9 +726,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         T: 'a + Copy + Send,
         Self: ParallelIterator<Item = &'a T>,
-    {
-        Copied::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `inspect_op` to a reference to each item of this iterator,
     /// producing a new iterator passing through the original items.  This is
@@ -762,9 +762,9 @@ pub trait ParallelIterator: Sized + Send {
     fn inspect<OP>(self, inspect_op: OP) -> Inspect<Self, OP>
     where
         OP: Fn(&Self::Item) + Sync + Send,
-    {
-        Inspect::new(self, inspect_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Mutates each item of this iterator before yielding it.
     ///
@@ -782,9 +782,9 @@ pub trait ParallelIterator: Sized + Send {
     fn update<F>(self, update_op: F) -> Update<Self, F>
     where
         F: Fn(&mut Self::Item) + Sync + Send,
-    {
-        Update::new(self, update_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `filter_op` to each item of this iterator, producing a new
     /// iterator with only the items that gave `true` results.
@@ -829,9 +829,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         P: Fn(Self::Item) -> Option<R> + Sync + Send,
         R: Send,
-    {
-        FilterMap::new(self, filter_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `map_op` to each item of this iterator to get nested parallel iterators,
     /// producing a new parallel iterator that flattens these back into one.
@@ -901,9 +901,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         F: Fn(Self::Item) -> SI + Sync + Send,
         SI: IntoIterator<Item: Send>,
-    {
-        FlatMapIter::new(self, map_op)
-    }
+    { unreachable!() 
+
+}
 
     /// An adaptor that flattens parallel-iterable `Item`s into one large iterator.
     ///
@@ -922,9 +922,9 @@ pub trait ParallelIterator: Sized + Send {
     fn flatten(self) -> Flatten<Self>
     where
         Self::Item: IntoParallelIterator,
-    {
-        Flatten::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// An adaptor that flattens serial-iterable `Item`s into one large iterator.
     ///
@@ -945,9 +945,9 @@ pub trait ParallelIterator: Sized + Send {
     fn flatten_iter(self) -> FlattenIter<Self>
     where
         Self::Item: IntoIterator<Item: Send>,
-    {
-        FlattenIter::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Reduces the items in the iterator into one item using `op`.
     /// The argument `identity` should be a closure that can produce
@@ -983,9 +983,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         OP: Fn(Self::Item, Self::Item) -> Self::Item + Sync + Send,
         ID: Fn() -> Self::Item + Sync + Send,
-    {
-        reduce::reduce(self, identity, op)
-    }
+    { unreachable!() 
+
+}
 
     /// Reduces the items in the iterator into one item using `op`.
     /// If the iterator is empty, `None` is returned; otherwise,
@@ -1016,25 +1016,25 @@ pub trait ParallelIterator: Sized + Send {
     fn reduce_with<OP>(self, op: OP) -> Option<Self::Item>
     where
         OP: Fn(Self::Item, Self::Item) -> Self::Item + Sync + Send,
-    {
-        fn opt_fold<T>(op: impl Fn(T, T) -> T) -> impl Fn(Option<T>, T) -> Option<T> {
-            move |opt_a, b| match opt_a {
-                Some(a) => Some(op(a, b)),
-                None => Some(b),
-            }
-        }
+    { unreachable!() 
 
-        fn opt_reduce<T>(op: impl Fn(T, T) -> T) -> impl Fn(Option<T>, Option<T>) -> Option<T> {
-            move |opt_a, opt_b| match (opt_a, opt_b) {
-                (Some(a), Some(b)) => Some(op(a, b)),
-                (Some(v), None) | (None, Some(v)) => Some(v),
-                (None, None) => None,
-            }
-        }
 
-        self.fold(<_>::default, opt_fold(&op))
-            .reduce(<_>::default, opt_reduce(&op))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reduces the items in the iterator into one item using a fallible `op`.
     /// The `identity` argument is used the same way as in [`reduce()`].
@@ -1072,9 +1072,9 @@ pub trait ParallelIterator: Sized + Send {
         OP: Fn(T, T) -> Self::Item + Sync + Send,
         ID: Fn() -> T + Sync + Send,
         Self::Item: Try<Output = T>,
-    {
-        try_reduce::try_reduce(self, identity, op)
-    }
+    { unreachable!() 
+
+}
 
     /// Reduces the items in the iterator into one item using a fallible `op`.
     ///
@@ -1115,9 +1115,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         OP: Fn(T, T) -> Self::Item + Sync + Send,
         Self::Item: Try<Output = T>,
-    {
-        try_reduce_with::try_reduce_with(self, op)
-    }
+    { unreachable!() 
+
+}
 
     /// Parallel fold is similar to sequential fold except that the
     /// sequence of items may be subdivided before it is
@@ -1257,9 +1257,9 @@ pub trait ParallelIterator: Sized + Send {
         F: Fn(T, Self::Item) -> T + Sync + Send,
         ID: Fn() -> T + Sync + Send,
         T: Send,
-    {
-        Fold::new(self, identity, fold_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies `fold_op` to the given `init` value with each item of this
     /// iterator, finally producing the value for further use.
@@ -1284,9 +1284,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         F: Fn(T, Self::Item) -> T + Sync + Send,
         T: Send + Clone,
-    {
-        FoldWith::new(self, init, fold_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Performs a fallible parallel fold.
     ///
@@ -1318,9 +1318,9 @@ pub trait ParallelIterator: Sized + Send {
         F: Fn(T, Self::Item) -> R + Sync + Send,
         ID: Fn() -> T + Sync + Send,
         R: Try<Output = T> + Send,
-    {
-        TryFold::new(self, identity, fold_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Performs a fallible parallel fold with a cloneable `init` value.
     ///
@@ -1345,9 +1345,9 @@ pub trait ParallelIterator: Sized + Send {
         F: Fn(T, Self::Item) -> R + Sync + Send,
         R: Try<Output = T> + Send,
         T: Clone + Send,
-    {
-        TryFoldWith::new(self, init, fold_op)
-    }
+    { unreachable!() 
+
+}
 
     /// Sums up the items in the iterator.
     ///
@@ -1376,9 +1376,9 @@ pub trait ParallelIterator: Sized + Send {
     fn sum<S>(self) -> S
     where
         S: Send + Sum<Self::Item> + Sum<S>,
-    {
-        sum::sum(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Multiplies all the items in the iterator.
     ///
@@ -1409,9 +1409,9 @@ pub trait ParallelIterator: Sized + Send {
     fn product<P>(self) -> P
     where
         P: Send + Product<Self::Item> + Product<P>,
-    {
-        product::product(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the minimum of all the items in the iterator. If the
     /// iterator is empty, `None` is returned; otherwise, `Some(min)`
@@ -1439,9 +1439,9 @@ pub trait ParallelIterator: Sized + Send {
     fn min(self) -> Option<Self::Item>
     where
         Self::Item: Ord,
-    {
-        self.reduce_with(Ord::min)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the minimum of all the items in the iterator with respect to
     /// the given comparison function. If the iterator is empty, `None` is
@@ -1463,16 +1463,16 @@ pub trait ParallelIterator: Sized + Send {
     fn min_by<F>(self, f: F) -> Option<Self::Item>
     where
         F: Sync + Send + Fn(&Self::Item, &Self::Item) -> Ordering,
-    {
-        fn min<T>(f: impl Fn(&T, &T) -> Ordering) -> impl Fn(T, T) -> T {
-            move |a, b| match f(&a, &b) {
-                Ordering::Greater => b,
-                _ => a,
-            }
-        }
+    { unreachable!() 
 
-        self.reduce_with(min(f))
-    }
+
+
+
+
+
+
+
+}
 
     /// Computes the item that yields the minimum value for the given
     /// function. If the iterator is empty, `None` is returned;
@@ -1495,21 +1495,21 @@ pub trait ParallelIterator: Sized + Send {
     where
         K: Ord + Send,
         F: Sync + Send + Fn(&Self::Item) -> K,
-    {
-        fn key<T, K>(f: impl Fn(&T) -> K) -> impl Fn(T) -> (K, T) {
-            move |x| (f(&x), x)
-        }
+    { unreachable!() 
 
-        fn min_key<T, K: Ord>(a: (K, T), b: (K, T)) -> (K, T) {
-            match (a.0).cmp(&b.0) {
-                Ordering::Greater => b,
-                _ => a,
-            }
-        }
 
-        let (_, x) = self.map(key(f)).reduce_with(min_key)?;
-        Some(x)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the maximum of all the items in the iterator. If the
     /// iterator is empty, `None` is returned; otherwise, `Some(max)`
@@ -1537,9 +1537,9 @@ pub trait ParallelIterator: Sized + Send {
     fn max(self) -> Option<Self::Item>
     where
         Self::Item: Ord,
-    {
-        self.reduce_with(Ord::max)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the maximum of all the items in the iterator with respect to
     /// the given comparison function. If the iterator is empty, `None` is
@@ -1561,16 +1561,16 @@ pub trait ParallelIterator: Sized + Send {
     fn max_by<F>(self, f: F) -> Option<Self::Item>
     where
         F: Sync + Send + Fn(&Self::Item, &Self::Item) -> Ordering,
-    {
-        fn max<T>(f: impl Fn(&T, &T) -> Ordering) -> impl Fn(T, T) -> T {
-            move |a, b| match f(&a, &b) {
-                Ordering::Greater => a,
-                _ => b,
-            }
-        }
+    { unreachable!() 
 
-        self.reduce_with(max(f))
-    }
+
+
+
+
+
+
+
+}
 
     /// Computes the item that yields the maximum value for the given
     /// function. If the iterator is empty, `None` is returned;
@@ -1593,21 +1593,21 @@ pub trait ParallelIterator: Sized + Send {
     where
         K: Ord + Send,
         F: Sync + Send + Fn(&Self::Item) -> K,
-    {
-        fn key<T, K>(f: impl Fn(&T) -> K) -> impl Fn(T) -> (K, T) {
-            move |x| (f(&x), x)
-        }
+    { unreachable!() 
 
-        fn max_key<T, K: Ord>(a: (K, T), b: (K, T)) -> (K, T) {
-            match (a.0).cmp(&b.0) {
-                Ordering::Greater => a,
-                _ => b,
-            }
-        }
 
-        let (_, x) = self.map(key(f)).reduce_with(max_key)?;
-        Some(x)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Takes two iterators and creates a new iterator over both.
     ///
@@ -1628,9 +1628,9 @@ pub trait ParallelIterator: Sized + Send {
     fn chain<C>(self, chain: C) -> Chain<Self, C::Iter>
     where
         C: IntoParallelIterator<Item = Self::Item>,
-    {
-        Chain::new(self, chain.into_par_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Searches for **some** item in the parallel iterator that
     /// matches the given predicate and returns it. This operation
@@ -1658,9 +1658,9 @@ pub trait ParallelIterator: Sized + Send {
     fn find_any<P>(self, predicate: P) -> Option<Self::Item>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        find::find(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Searches for the sequentially **first** item in the parallel iterator
     /// that matches the given predicate and returns it.
@@ -1691,9 +1691,9 @@ pub trait ParallelIterator: Sized + Send {
     fn find_first<P>(self, predicate: P) -> Option<Self::Item>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        find_first_last::find_first(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Searches for the sequentially **last** item in the parallel iterator
     /// that matches the given predicate and returns it.
@@ -1720,9 +1720,9 @@ pub trait ParallelIterator: Sized + Send {
     fn find_last<P>(self, predicate: P) -> Option<Self::Item>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        find_first_last::find_last(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies the given predicate to the items in the parallel iterator
     /// and returns **any** non-None result of the map operation.
@@ -1751,12 +1751,12 @@ pub trait ParallelIterator: Sized + Send {
     where
         P: Fn(Self::Item) -> Option<R> + Sync + Send,
         R: Send,
-    {
-        fn yes<T>(_: &T) -> bool {
-            true
-        }
-        self.filter_map(predicate).find_any(yes)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Applies the given predicate to the items in the parallel iterator and
     /// returns the sequentially **first** non-None result of the map operation.
@@ -1785,12 +1785,12 @@ pub trait ParallelIterator: Sized + Send {
     where
         P: Fn(Self::Item) -> Option<R> + Sync + Send,
         R: Send,
-    {
-        fn yes<T>(_: &T) -> bool {
-            true
-        }
-        self.filter_map(predicate).find_first(yes)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Applies the given predicate to the items in the parallel iterator and
     /// returns the sequentially **last** non-None result of the map operation.
@@ -1819,12 +1819,12 @@ pub trait ParallelIterator: Sized + Send {
     where
         P: Fn(Self::Item) -> Option<R> + Sync + Send,
         R: Send,
-    {
-        fn yes<T>(_: &T) -> bool {
-            true
-        }
-        self.filter_map(predicate).find_last(yes)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[doc(hidden)]
     #[deprecated(note = "parallel `find` does not search in order -- use `find_any`, \\
@@ -1832,9 +1832,9 @@ pub trait ParallelIterator: Sized + Send {
     fn find<P>(self, predicate: P) -> Option<Self::Item>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        self.find_any(predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Searches for **some** item in the parallel iterator that
     /// matches the given predicate, and if so returns true.  Once
@@ -1856,9 +1856,9 @@ pub trait ParallelIterator: Sized + Send {
     fn any<P>(self, predicate: P) -> bool
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        self.map(predicate).find_any(bool::clone).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Tests that every item in the parallel iterator matches the given
     /// predicate, and if so returns true.  If a counter-example is found,
@@ -1878,14 +1878,14 @@ pub trait ParallelIterator: Sized + Send {
     fn all<P>(self, predicate: P) -> bool
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        #[inline]
-        fn is_false(x: &bool) -> bool {
-            !x
-        }
+    { unreachable!() 
 
-        self.map(predicate).find_any(is_false).is_none()
-    }
+
+
+
+
+
+}
 
     /// Creates an iterator over the `Some` items of this iterator, halting
     /// as soon as any `None` is found.
@@ -1913,9 +1913,9 @@ pub trait ParallelIterator: Sized + Send {
     where
         Self: ParallelIterator<Item = Option<T>>,
         T: Send,
-    {
-        WhileSome::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps an iterator with a fuse in case of panics, to halt all threads
     /// as soon as possible.
@@ -1947,9 +1947,9 @@ pub trait ParallelIterator: Sized + Send {
     ///         assert!(i > 0); // oops!
     ///     });
     /// ```
-    fn panic_fuse(self) -> PanicFuse<Self> {
-        PanicFuse::new(self)
-    }
+    fn panic_fuse(self) -> PanicFuse<Self> { unreachable!() 
+
+}
 
     /// Creates a fresh collection containing all the elements produced
     /// by this parallel iterator.
@@ -2126,9 +2126,9 @@ pub trait ParallelIterator: Sized + Send {
         A: Default + Send + ParallelExtend<Self::Item>,
         B: Default + Send + ParallelExtend<Self::Item>,
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        unzip::partition(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Partitions and maps the items of a parallel iterator into a pair of
     /// arbitrary `ParallelExtend` containers.  `Either::Left` items go into
@@ -2180,9 +2180,9 @@ pub trait ParallelIterator: Sized + Send {
         P: Fn(Self::Item) -> Either<L, R> + Sync + Send,
         L: Send,
         R: Send,
-    {
-        unzip::partition_map(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Intersperses clones of an element between items of this iterator.
     ///
@@ -2199,9 +2199,9 @@ pub trait ParallelIterator: Sized + Send {
     fn intersperse(self, element: Self::Item) -> Intersperse<Self>
     where
         Self::Item: Clone,
-    {
-        Intersperse::new(self, element)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator that yields `n` elements from *anywhere* in the original iterator.
     ///
@@ -2224,9 +2224,9 @@ pub trait ParallelIterator: Sized + Send {
     /// assert_eq!(result.len(), 5);
     /// assert!(result.windows(2).all(|w| w[0] < w[1]));
     /// ```
-    fn take_any(self, n: usize) -> TakeAny<Self> {
-        TakeAny::new(self, n)
-    }
+    fn take_any(self, n: usize) -> TakeAny<Self> { unreachable!() 
+
+}
 
     /// Creates an iterator that skips `n` elements from *anywhere* in the original iterator.
     ///
@@ -2249,9 +2249,9 @@ pub trait ParallelIterator: Sized + Send {
     /// assert_eq!(result.len(), 45);
     /// assert!(result.windows(2).all(|w| w[0] < w[1]));
     /// ```
-    fn skip_any(self, n: usize) -> SkipAny<Self> {
-        SkipAny::new(self, n)
-    }
+    fn skip_any(self, n: usize) -> SkipAny<Self> { unreachable!() 
+
+}
 
     /// Creates an iterator that takes elements from *anywhere* in the original iterator
     /// until the given `predicate` returns `false`.
@@ -2302,9 +2302,9 @@ pub trait ParallelIterator: Sized + Send {
     fn take_any_while<P>(self, predicate: P) -> TakeAnyWhile<Self, P>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        TakeAnyWhile::new(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator that skips elements from *anywhere* in the original iterator
     /// until the given `predicate` returns `false`.
@@ -2336,9 +2336,9 @@ pub trait ParallelIterator: Sized + Send {
     fn skip_any_while<P>(self, predicate: P) -> SkipAnyWhile<Self, P>
     where
         P: Fn(&Self::Item) -> bool + Sync + Send,
-    {
-        SkipAnyWhile::new(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Collects this iterator into a linked list of vectors.
     ///
@@ -2372,18 +2372,18 @@ pub trait ParallelIterator: Sized + Send {
     /// let total_len = result.into_iter().flatten().count();
     /// assert_eq!(total_len, 2550);
     /// ```
-    fn collect_vec_list(self) -> LinkedList<Vec<Self::Item>> {
-        match extend::fast_collect(self) {
-            Either::Left(vec) => {
-                let mut list = LinkedList::new();
-                if !vec.is_empty() {
-                    list.push_back(vec);
-                }
-                list
-            }
-            Either::Right(list) => list,
-        }
-    }
+    fn collect_vec_list(self) -> LinkedList<Vec<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Internal method used to define the behavior of this parallel
     /// iterator. You should not need to call this directly.
@@ -2470,9 +2470,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     /// Each subrange is treated in parallel, while all subranges are treated sequentially.
     /// We therefore ensure a logarithmic number of blocks (and overhead) while guaranteeing
     /// we stop at the first block containing the searched data.
-    fn by_exponential_blocks(self) -> ExponentialBlocks<Self> {
-        ExponentialBlocks::new(self)
-    }
+    fn by_exponential_blocks(self) -> ExponentialBlocks<Self> { unreachable!() 
+
+}
 
     /// Divides an iterator into sequential blocks of the given size.
     ///
@@ -2496,10 +2496,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
     /// assert_eq!(v, (0u32..10_000_000).collect::<Vec<u32>>());
     /// ```
     #[track_caller]
-    fn by_uniform_blocks(self, block_size: usize) -> UniformBlocks<Self> {
-        assert!(block_size != 0, "block_size must not be zero");
-        UniformBlocks::new(self, block_size)
-    }
+    fn by_uniform_blocks(self, block_size: usize) -> UniformBlocks<Self> { unreachable!() 
+
+
+}
 
     /// Collects the results of the iterator into the specified
     /// vector. The vector is always cleared before execution
@@ -2519,9 +2519,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert_eq!(vec, [0, 1, 2, 3, 4]);
     /// ```
-    fn collect_into_vec(self, target: &mut Vec<Self::Item>) {
-        collect::collect_into_vec(self, target);
-    }
+    fn collect_into_vec(self, target: &mut Vec<Self::Item>) { unreachable!() 
+
+}
 
     /// Unzips the results of the iterator into the specified
     /// vectors. The vectors are always cleared before execution
@@ -2549,9 +2549,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
         Self: IndexedParallelIterator<Item = (A, B)>,
         A: Send,
         B: Send,
-    {
-        collect::unzip_into_vecs(self, left, right);
-    }
+    { unreachable!() 
+
+}
 
     /// Iterates over tuples `(A, B)`, where the items `A` are from
     /// this iterator and `B` are from the iterator given as argument.
@@ -2601,15 +2601,15 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn zip_eq<Z>(self, zip_op: Z) -> ZipEq<Self, Z::Iter>
     where
         Z: IntoParallelIterator<Iter: IndexedParallelIterator>,
-    {
-        let zip_op_iter = zip_op.into_par_iter();
-        assert_eq!(
-            self.len(),
-            zip_op_iter.len(),
-            "iterators must have the same length"
-        );
-        ZipEq::new(self, zip_op_iter)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Interleaves elements of this iterator and the other given
     /// iterator. Alternately yields elements from this iterator and
@@ -2628,9 +2628,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn interleave<I>(self, other: I) -> Interleave<Self, I::Iter>
     where
         I: IntoParallelIterator<Item = Self::Item, Iter: IndexedParallelIterator>,
-    {
-        Interleave::new(self, other.into_par_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Interleaves elements of this iterator and the other given
     /// iterator, until one is exhausted.
@@ -2646,9 +2646,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn interleave_shortest<I>(self, other: I) -> InterleaveShortest<Self, I::Iter>
     where
         I: IntoParallelIterator<Item = Self::Item, Iter: IndexedParallelIterator>,
-    {
-        InterleaveShortest::new(self, other.into_par_iter())
-    }
+    { unreachable!() 
+
+}
 
     /// Splits an iterator up into fixed-size chunks.
     ///
@@ -2673,10 +2673,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
     /// assert_eq!(r, vec![vec![1,2,3], vec![4,5,6], vec![7,8,9], vec![10]]);
     /// ```
     #[track_caller]
-    fn chunks(self, chunk_size: usize) -> Chunks<Self> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        Chunks::new(self, chunk_size)
-    }
+    fn chunks(self, chunk_size: usize) -> Chunks<Self> { unreachable!() 
+
+
+}
 
     /// Splits an iterator into fixed-size chunks, performing a sequential [`fold()`] on
     /// each chunk.
@@ -2719,10 +2719,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
         ID: Fn() -> T + Send + Sync,
         F: Fn(T, Self::Item) -> T + Send + Sync,
         T: Send,
-    {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        FoldChunks::new(self, chunk_size, identity, fold_op)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Splits an iterator into fixed-size chunks, performing a sequential [`fold()`] on
     /// each chunk.
@@ -2756,10 +2756,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         T: Send + Clone,
         F: Fn(T, Self::Item) -> T + Send + Sync,
-    {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        FoldChunksWith::new(self, chunk_size, init, fold_op)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Lexicographically compares the elements of this `ParallelIterator` with those of
     /// another.
@@ -2779,24 +2779,24 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Item = Self::Item, Iter: IndexedParallelIterator>,
         Self::Item: Ord,
-    {
-        #[inline]
-        fn ordering<T: Ord>((x, y): (T, T)) -> Ordering {
-            Ord::cmp(&x, &y)
-        }
+    { unreachable!() 
 
-        #[inline]
-        fn inequal(&ord: &Ordering) -> bool {
-            ord != Ordering::Equal
-        }
 
-        let other = other.into_par_iter();
-        let ord_len = self.len().cmp(&other.len());
-        self.zip(other)
-            .map(ordering)
-            .find_first(inequal)
-            .unwrap_or(ord_len)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Lexicographically compares the elements of this `ParallelIterator` with those of
     /// another.
@@ -2817,24 +2817,24 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialOrd<I::Item>,
-    {
-        #[inline]
-        fn ordering<T: PartialOrd<U>, U>((x, y): (T, U)) -> Option<Ordering> {
-            PartialOrd::partial_cmp(&x, &y)
-        }
+    { unreachable!() 
 
-        #[inline]
-        fn inequal(&ord: &Option<Ordering>) -> bool {
-            ord != Some(Ordering::Equal)
-        }
 
-        let other = other.into_par_iter();
-        let ord_len = self.len().cmp(&other.len());
-        self.zip(other)
-            .map(ordering)
-            .find_first(inequal)
-            .unwrap_or(Some(ord_len))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are equal to those of another
@@ -2842,15 +2842,15 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialEq<I::Item>,
-    {
-        #[inline]
-        fn eq<T: PartialEq<U>, U>((x, y): (T, U)) -> bool {
-            PartialEq::eq(&x, &y)
-        }
+    { unreachable!() 
 
-        let other = other.into_par_iter();
-        self.len() == other.len() && self.zip(other).all(eq)
-    }
+
+
+
+
+
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are unequal to those of another
@@ -2858,9 +2858,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialEq<I::Item>,
-    {
-        !self.eq(other)
-    }
+    { unreachable!() 
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are lexicographically less than those of another.
@@ -2868,9 +2868,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialOrd<I::Item>,
-    {
-        self.partial_cmp(other) == Some(Ordering::Less)
-    }
+    { unreachable!() 
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are less than or equal to those of another.
@@ -2878,10 +2878,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialOrd<I::Item>,
-    {
-        let ord = self.partial_cmp(other);
-        ord == Some(Ordering::Equal) || ord == Some(Ordering::Less)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are lexicographically greater than those of another.
@@ -2889,9 +2889,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialOrd<I::Item>,
-    {
-        self.partial_cmp(other) == Some(Ordering::Greater)
-    }
+    { unreachable!() 
+
+}
 
     /// Determines if the elements of this `ParallelIterator`
     /// are greater than or equal to those of another.
@@ -2899,10 +2899,10 @@ pub trait IndexedParallelIterator: ParallelIterator {
     where
         I: IntoParallelIterator<Iter: IndexedParallelIterator>,
         Self::Item: PartialOrd<I::Item>,
-    {
-        let ord = self.partial_cmp(other);
-        ord == Some(Ordering::Equal) || ord == Some(Ordering::Greater)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Yields an index along with each item.
     ///
@@ -2938,9 +2938,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert_eq!(result, [3, 6, 9])
     /// ```
-    fn step_by(self, step: usize) -> StepBy<Self> {
-        StepBy::new(self, step)
-    }
+    fn step_by(self, step: usize) -> StepBy<Self> { unreachable!() 
+
+}
 
     /// Creates an iterator that skips the first `n` elements.
     ///
@@ -2956,9 +2956,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert_eq!(result, [95, 96, 97, 98, 99]);
     /// ```
-    fn skip(self, n: usize) -> Skip<Self> {
-        Skip::new(self, n)
-    }
+    fn skip(self, n: usize) -> Skip<Self> { unreachable!() 
+
+}
 
     /// Creates an iterator that yields the first `n` elements.
     ///
@@ -2974,9 +2974,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert_eq!(result, [0, 1, 2, 3, 4]);
     /// ```
-    fn take(self, n: usize) -> Take<Self> {
-        Take::new(self, n)
-    }
+    fn take(self, n: usize) -> Take<Self> { unreachable!() 
+
+}
 
     /// Searches for **some** item in the parallel iterator that
     /// matches the given predicate, and returns its index.  Like
@@ -2999,15 +2999,15 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn position_any<P>(self, predicate: P) -> Option<usize>
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        #[inline]
-        fn check(&(_, p): &(usize, bool)) -> bool {
-            p
-        }
+    { unreachable!() 
 
-        let (i, _) = self.map(predicate).enumerate().find_any(check)?;
-        Some(i)
-    }
+
+
+
+
+
+
+}
 
     /// Searches for the sequentially **first** item in the parallel iterator
     /// that matches the given predicate, and returns its index.
@@ -3036,15 +3036,15 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn position_first<P>(self, predicate: P) -> Option<usize>
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        #[inline]
-        fn check(&(_, p): &(usize, bool)) -> bool {
-            p
-        }
+    { unreachable!() 
 
-        let (i, _) = self.map(predicate).enumerate().find_first(check)?;
-        Some(i)
-    }
+
+
+
+
+
+
+}
 
     /// Searches for the sequentially **last** item in the parallel iterator
     /// that matches the given predicate, and returns its index.
@@ -3073,15 +3073,15 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn position_last<P>(self, predicate: P) -> Option<usize>
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        #[inline]
-        fn check(&(_, p): &(usize, bool)) -> bool {
-            p
-        }
+    { unreachable!() 
 
-        let (i, _) = self.map(predicate).enumerate().find_last(check)?;
-        Some(i)
-    }
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     #[deprecated(
@@ -3091,9 +3091,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn position<P>(self, predicate: P) -> Option<usize>
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        self.position_any(predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Searches for items in the parallel iterator that match the given
     /// predicate, and returns their indices.
@@ -3116,9 +3116,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     fn positions<P>(self, predicate: P) -> Positions<Self, P>
     where
         P: Fn(Self::Item) -> bool + Sync + Send,
-    {
-        Positions::new(self, predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Produces a new iterator with the elements of this iterator in
     /// reverse order.
@@ -3161,9 +3161,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert!(min >= 1234);
     /// ```
-    fn with_min_len(self, min: usize) -> MinLen<Self> {
-        MinLen::new(self, min)
-    }
+    fn with_min_len(self, min: usize) -> MinLen<Self> { unreachable!() 
+
+}
 
     /// Sets the maximum length of iterators desired to process in each
     /// rayon job.  Rayon will try to split at least below this length,
@@ -3189,9 +3189,9 @@ pub trait IndexedParallelIterator: ParallelIterator {
     ///
     /// assert!(max <= 1234);
     /// ```
-    fn with_max_len(self, max: usize) -> MaxLen<Self> {
-        MaxLen::new(self, max)
-    }
+    fn with_max_len(self, max: usize) -> MaxLen<Self> { unreachable!() 
+
+}
 
     /// Produces an exact count of how many items this iterator will
     /// produce, presuming no panic occurs.
@@ -3495,24 +3495,24 @@ mod private {
         type Output = C;
         type Residual = ControlFlow<B, Infallible>;
 
-        fn from_output(output: Self::Output) -> Self {
-            Continue(output)
-        }
+        fn from_output(output: Self::Output) -> Self { unreachable!() 
 
-        fn from_residual(residual: Self::Residual) -> Self {
-            match residual {
-                Break(b) => Break(b),
-                #[allow(unreachable_patterns)]
-                Continue(_) => unreachable!(),
-            }
-        }
+}
 
-        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
-            match self {
-                Continue(c) => Continue(c),
-                Break(b) => Break(Break(b)),
-            }
-        }
+        fn from_residual(residual: Self::Residual) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T> Try for Option<T> {
@@ -3521,24 +3521,24 @@ mod private {
         type Output = T;
         type Residual = Option<Infallible>;
 
-        fn from_output(output: Self::Output) -> Self {
-            Some(output)
-        }
+        fn from_output(output: Self::Output) -> Self { unreachable!() 
 
-        fn from_residual(residual: Self::Residual) -> Self {
-            match residual {
-                None => None,
-                #[allow(unreachable_patterns)]
-                Some(_) => unreachable!(),
-            }
-        }
+}
 
-        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
-            match self {
-                Some(c) => Continue(c),
-                None => Break(None),
-            }
-        }
+        fn from_residual(residual: Self::Residual) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T, E> Try for Result<T, E> {
@@ -3547,24 +3547,24 @@ mod private {
         type Output = T;
         type Residual = Result<Infallible, E>;
 
-        fn from_output(output: Self::Output) -> Self {
-            Ok(output)
-        }
+        fn from_output(output: Self::Output) -> Self { unreachable!() 
 
-        fn from_residual(residual: Self::Residual) -> Self {
-            match residual {
-                Err(e) => Err(e),
-                #[allow(unreachable_patterns)]
-                Ok(_) => unreachable!(),
-            }
-        }
+}
 
-        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
-            match self {
-                Ok(c) => Continue(c),
-                Err(e) => Break(Err(e)),
-            }
-        }
+        fn from_residual(residual: Self::Residual) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<T, E> Try for Poll<Result<T, E>> {
@@ -3573,25 +3573,25 @@ mod private {
         type Output = Poll<T>;
         type Residual = Result<Infallible, E>;
 
-        fn from_output(output: Self::Output) -> Self {
-            output.map(Ok)
-        }
+        fn from_output(output: Self::Output) -> Self { unreachable!() 
 
-        fn from_residual(residual: Self::Residual) -> Self {
-            match residual {
-                Err(e) => Poll::Ready(Err(e)),
-                #[allow(unreachable_patterns)]
-                Ok(_) => unreachable!(),
-            }
-        }
+}
 
-        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
-            match self {
-                Poll::Pending => Continue(Poll::Pending),
-                Poll::Ready(Ok(c)) => Continue(Poll::Ready(c)),
-                Poll::Ready(Err(e)) => Break(Err(e)),
-            }
-        }
+        fn from_residual(residual: Self::Residual) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<T, E> Try for Poll<Option<Result<T, E>>> {
@@ -3600,28 +3600,28 @@ mod private {
         type Output = Poll<Option<T>>;
         type Residual = Result<Infallible, E>;
 
-        fn from_output(output: Self::Output) -> Self {
-            match output {
-                Poll::Ready(o) => Poll::Ready(o.map(Ok)),
-                Poll::Pending => Poll::Pending,
-            }
-        }
+        fn from_output(output: Self::Output) -> Self { unreachable!() 
 
-        fn from_residual(residual: Self::Residual) -> Self {
-            match residual {
-                Err(e) => Poll::Ready(Some(Err(e))),
-                #[allow(unreachable_patterns)]
-                Ok(_) => unreachable!(),
-            }
-        }
 
-        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
-            match self {
-                Poll::Pending => Continue(Poll::Pending),
-                Poll::Ready(None) => Continue(Poll::Ready(None)),
-                Poll::Ready(Some(Ok(c))) => Continue(Poll::Ready(Some(c))),
-                Poll::Ready(Some(Err(e))) => Break(Err(e)),
-            }
-        }
+
+
+}
+
+        fn from_residual(residual: Self::Residual) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+        fn branch(self) -> ControlFlow<Self::Residual, Self::Output> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }

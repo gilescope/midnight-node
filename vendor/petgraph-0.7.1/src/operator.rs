@@ -69,15 +69,15 @@ pub fn complement<N, E, Ty, Ix>(
     Ix: IndexType,
     E: Clone,
     N: Clone,
-{
-    for (_node, weight) in input.node_references() {
-        output.add_node(weight.clone());
-    }
-    for x in input.node_indices() {
-        for y in input.node_indices() {
-            if x != y && !input.contains_edge(x, y) {
-                output.add_edge(x, y, weight.clone());
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }

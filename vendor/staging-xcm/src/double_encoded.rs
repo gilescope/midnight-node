@@ -30,12 +30,12 @@ fn descend_ref_and_check_depth(
 	depth: &mut u32,
 	depth_limit: u32,
 	err_msg: &'static str,
-) -> Result<(), codec::Error> {
-	depth.saturating_inc();
-	if *depth > depth_limit {
-		return Err(err_msg.into());
-	}
-	Ok(())
+) -> Result<(), codec::Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// `Input` implementation used for recursively decoding nested `DoubleEncoded` structures.
@@ -66,29 +66,29 @@ struct NestedInput<'a> {
 }
 
 impl<'a> codec::Input for NestedInput<'a> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> {
-		self.encoded.remaining_len()
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, codec::Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> {
-		self.encoded.read(into)
-	}
+}
 
-	fn read_byte(&mut self) -> Result<u8, codec::Error> {
-		self.encoded.read_byte()
-	}
+	fn read(&mut self, into: &mut [u8]) -> Result<(), codec::Error> { unreachable!() 
 
-	fn descend_ref(&mut self) -> Result<(), codec::Error> {
-		descend_ref_and_check_depth(&mut self.depth, MAX_XCM_DECODE_DEPTH, DECODE_MAX_DEPTH_MSG)
-	}
+}
 
-	fn ascend_ref(&mut self) {
-		self.depth.saturating_dec();
-	}
+	fn read_byte(&mut self) -> Result<u8, codec::Error> { unreachable!() 
 
-	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), codec::Error> {
-		self.downstream_input.on_before_alloc_mem(size)
-	}
+}
+
+	fn descend_ref(&mut self) -> Result<(), codec::Error> { unreachable!() 
+
+}
+
+	fn ascend_ref(&mut self) { unreachable!() 
+
+}
+
+	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), codec::Error> { unreachable!() 
+
+}
 }
 
 /// Wrapper around the encoded and decoded versions of a value.
@@ -109,105 +109,105 @@ impl<T> Decode for DoubleEncoded<T>
 where
 	T: Decode,
 {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let mut obj = Self { encoded: Vec::<u8>::decode(input)?, decoded: None };
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
 
-		// If it's a local call, we also decode the inner double encoded object,
-		// in order to make sure that its heap memory is accounted for.
-		nesting_count::using_once(&mut 0, || {
-			nesting_count::with(|count| {
-				descend_ref_and_check_depth(
-					count,
-					RECURSION_LIMIT as u32,
-					DECODE_RECURSION_LIMIT_MSG,
-				)
-			})
-			.unwrap_or(Err("Could not access nesting_count env variable".into()))?;
 
-			let mut nested_input =
-				NestedInput { downstream_input: input, encoded: &obj.encoded[..], depth: 0 };
-			let decoded = T::decode(&mut nested_input)?;
-			// If we didn't manage to consume any byte, this is a remote call, and it can't
-			// be decoded locally.
-			if nested_input.encoded.len() == obj.encoded.len() {
-				let _ = nesting_count::with(|count| {
-					count.saturating_dec();
-				});
 
-				return Ok(obj);
-			}
-			obj.decoded = Some(decoded);
 
-			// We need to also make sure that we consumed all the input data, but we can't use
-			// `decode_all()`, because it only accepts a byte slice as input.
-			if !nested_input.encoded.is_empty() {
-				return Err(DECODE_ALL_ERR_MSG.into());
-			}
 
-			let _ = nesting_count::with(|count| {
-				count.saturating_dec();
-			});
 
-			Ok(obj)
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for DoubleEncoded<T> {
-	fn clone(&self) -> Self {
-		Self { encoded: self.encoded.clone(), decoded: None }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq for DoubleEncoded<T> {
-	fn eq(&self, other: &Self) -> bool {
-		self.encoded.eq(&other.encoded)
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<T> Eq for DoubleEncoded<T> {}
 
 impl<T> core::fmt::Debug for DoubleEncoded<T> {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		array_bytes::bytes2hex("0x", &self.encoded).fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> From<Vec<u8>> for DoubleEncoded<T> {
-	fn from(encoded: Vec<u8>) -> Self {
-		Self { encoded, decoded: None }
-	}
+	fn from(encoded: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> DoubleEncoded<T> {
-	pub fn encoded(&self) -> &[u8] {
-		&self.encoded
-	}
+	pub fn encoded(&self) -> &[u8] { unreachable!() 
+
+}
 
 	/// Converts a `DoubleEncoded<T>` into a `DoubleEncoded<S>`, dropping the decoded value.
-	pub fn transmute_encoded<S>(self) -> DoubleEncoded<S> {
-		DoubleEncoded { encoded: self.encoded, decoded: None }
-	}
+	pub fn transmute_encoded<S>(self) -> DoubleEncoded<S> { unreachable!() 
+
+}
 }
 
 impl<T: Decode> DoubleEncoded<T> {
 	/// Decode the inner encoded value and store it.
 	/// Returns a reference to the value in case of success and `Err(())` in case the decoding
 	/// fails.
-	pub fn ensure_decoded(&mut self) -> Result<&T, ()> {
-		if self.decoded.is_none() {
-			self.decoded =
-				T::decode_all_with_depth_limit(MAX_XCM_DECODE_DEPTH, &mut &self.encoded[..]).ok();
-		}
-		self.decoded.as_ref().ok_or(())
-	}
+	pub fn ensure_decoded(&mut self) -> Result<&T, ()> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Provides an API similar to `TryInto` that allows fallible conversion to the inner value
 	/// type. `TryInto` implementation would collide with std blanket implementation based on
 	/// `TryFrom`.
-	pub fn try_into(mut self) -> Result<T, ()> {
-		self.ensure_decoded()?;
-		self.decoded.ok_or(())
-	}
+	pub fn try_into(mut self) -> Result<T, ()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

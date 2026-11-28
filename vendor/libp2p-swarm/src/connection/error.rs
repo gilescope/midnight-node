@@ -35,23 +35,23 @@ pub enum ConnectionError {
 }
 
 impl fmt::Display for ConnectionError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            ConnectionError::IO(err) => write!(f, "Connection error: I/O error: {err}"),
-            ConnectionError::KeepAliveTimeout => {
-                write!(f, "Connection closed due to expired keep-alive timeout.")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for ConnectionError {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            ConnectionError::IO(err) => Some(err),
-            ConnectionError::KeepAliveTimeout => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<io::Error> for ConnectionError {
@@ -110,38 +110,38 @@ impl<TTransErr> fmt::Display for PendingConnectionError<TTransErr>
 where
     TTransErr: fmt::Display + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PendingConnectionError::Aborted => write!(f, "Pending connection: Aborted."),
-            PendingConnectionError::Transport(err) => {
-                write!(
-                    f,
-                    "Pending connection: Transport error on connection: {err}"
-                )
-            }
-            PendingConnectionError::WrongPeerId { obtained, endpoint } => {
-                write!(
-                    f,
-                    "Pending connection: Unexpected peer ID {obtained} at {endpoint:?}."
-                )
-            }
-            PendingConnectionError::LocalPeerId { endpoint } => {
-                write!(f, "Pending connection: Local peer ID at {endpoint:?}.")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<TTransErr> std::error::Error for PendingConnectionError<TTransErr>
 where
     TTransErr: std::error::Error + 'static,
 {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match self {
-            PendingConnectionError::Transport(_) => None,
-            PendingConnectionError::WrongPeerId { .. } => None,
-            PendingConnectionError::LocalPeerId { .. } => None,
-            PendingConnectionError::Aborted => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+}
 }

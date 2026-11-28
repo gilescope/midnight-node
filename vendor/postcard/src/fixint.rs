@@ -40,18 +40,18 @@ pub mod le {
         S: Serializer,
         T: Copy,
         LE<T>: Serialize,
-    {
-        LE(*val).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize the integer value from a little-endian fixed-size array.
     pub fn deserialize<'de, D, T>(deserializer: D) -> Result<T, D::Error>
     where
         D: Deserializer<'de>,
         LE<T>: Deserialize<'de>,
-    {
-        LE::<T>::deserialize(deserializer).map(|x| x.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Disables varint serialization/deserialization for the specified integer field.
@@ -79,18 +79,18 @@ pub mod be {
         S: Serializer,
         T: Copy,
         BE<T>: Serialize,
-    {
-        BE(*val).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 
     /// Deserialize the integer value from a big-endian fixed-size array.
     pub fn deserialize<'de, D, T>(deserializer: D) -> Result<T, D::Error>
     where
         D: Deserializer<'de>,
         BE<T>: Deserialize<'de>,
-    {
-        BE::<T>::deserialize(deserializer).map(|x| x.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]

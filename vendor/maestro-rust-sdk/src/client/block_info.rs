@@ -47,14 +47,14 @@ pub struct BlockInfo {
 }
 
 impl Maestro {
-    pub async fn block_info(&self, block_height: i64) -> Result<BlockInfo, Box<dyn Error>> {
-        let url = format!("/blocks/{}", block_height);
+    pub async fn block_info(&self, block_height: i64) -> Result<BlockInfo, Box<dyn Error>> { unreachable!() 
 
-        let response = self.get(&url).await?;
 
-        let block_info =
-            serde_json::from_str(&response).map_err(|e| Box::new(e) as Box<dyn Error>)?;
 
-        Ok(block_info)
-    }
+
+
+
+
+
+}
 }

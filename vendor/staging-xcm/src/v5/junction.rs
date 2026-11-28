@@ -163,144 +163,144 @@ pub enum NetworkId {
 }
 
 impl From<OldNetworkId> for Option<NetworkId> {
-	fn from(old: OldNetworkId) -> Self {
-		Some(NetworkId::from(old))
-	}
+	fn from(old: OldNetworkId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<OldNetworkId> for NetworkId {
-	fn from(old: OldNetworkId) -> Self {
-		use OldNetworkId::*;
-		match old {
-			ByGenesis(hash) => Self::ByGenesis(hash),
-			ByFork { block_number, block_hash } => Self::ByFork { block_number, block_hash },
-			Polkadot => Self::Polkadot,
-			Kusama => Self::Kusama,
-			Westend => Self::ByGenesis(WESTEND_GENESIS_HASH),
-			Rococo => Self::ByGenesis(ROCOCO_GENESIS_HASH),
-			Wococo => Self::ByGenesis(DUMMY_GENESIS_HASH),
-			Ethereum { chain_id } => Self::Ethereum { chain_id },
-			BitcoinCore => Self::BitcoinCore,
-			BitcoinCash => Self::BitcoinCash,
-			PolkadotBulletin => Self::PolkadotBulletin,
-		}
-	}
+	fn from(old: OldNetworkId) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<NetworkId> for Junction {
-	fn from(n: NetworkId) -> Self {
-		Self::GlobalConsensus(n)
-	}
+	fn from(n: NetworkId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for Junction {
-	fn from(id: [u8; 32]) -> Self {
-		Self::AccountId32 { network: None, id }
-	}
+	fn from(id: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<BoundedVec<u8, ConstU32<32>>> for Junction {
-	fn from(key: BoundedVec<u8, ConstU32<32>>) -> Self {
-		key.as_bounded_slice().into()
-	}
+	fn from(key: BoundedVec<u8, ConstU32<32>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<BoundedSlice<'a, u8, ConstU32<32>>> for Junction {
-	fn from(key: BoundedSlice<'a, u8, ConstU32<32>>) -> Self {
-		let mut data = [0u8; 32];
-		data[..key.len()].copy_from_slice(&key[..]);
-		Self::GeneralKey { length: key.len() as u8, data }
-	}
+	fn from(key: BoundedSlice<'a, u8, ConstU32<32>>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a Junction> for BoundedSlice<'a, u8, ConstU32<32>> {
 	type Error = ();
-	fn try_from(key: &'a Junction) -> Result<Self, ()> {
-		match key {
-			Junction::GeneralKey { length, data } => {
-				BoundedSlice::try_from(&data[..data.len().min(*length as usize)]).map_err(|_| ())
-			},
-			_ => Err(()),
-		}
-	}
+	fn try_from(key: &'a Junction) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<[u8; 20]> for Junction {
-	fn from(key: [u8; 20]) -> Self {
-		Self::AccountKey20 { network: None, key }
-	}
+	fn from(key: [u8; 20]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Junction {
-	fn from(index: u64) -> Self {
-		Self::AccountIndex64 { network: None, index }
-	}
+	fn from(index: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for Junction {
-	fn from(id: u128) -> Self {
-		Self::GeneralIndex(id)
-	}
+	fn from(id: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<OldJunction> for Junction {
 	type Error = ();
-	fn try_from(value: OldJunction) -> Result<Self, ()> {
-		use OldJunction::*;
-		Ok(match value {
-			Parachain(id) => Self::Parachain(id),
-			AccountId32 { network: maybe_network, id } => {
-				Self::AccountId32 { network: maybe_network.map(|network| network.into()), id }
-			},
-			AccountIndex64 { network: maybe_network, index } => {
-				Self::AccountIndex64 { network: maybe_network.map(|network| network.into()), index }
-			},
-			AccountKey20 { network: maybe_network, key } => {
-				Self::AccountKey20 { network: maybe_network.map(|network| network.into()), key }
-			},
-			PalletInstance(index) => Self::PalletInstance(index),
-			GeneralIndex(id) => Self::GeneralIndex(id),
-			GeneralKey { length, data } => Self::GeneralKey { length, data },
-			OnlyChild => Self::OnlyChild,
-			Plurality { id, part } => Self::Plurality { id, part },
-			GlobalConsensus(network) => Self::GlobalConsensus(network.into()),
-		})
-	}
+	fn try_from(value: OldJunction) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Junction {
 	/// Convert `self` into a `Location` containing 0 parents.
 	///
 	/// Similar to `Into::into`, except that this method can be used in a const evaluation context.
-	pub fn into_location(self) -> Location {
-		Location::new(0, [self])
-	}
+	pub fn into_location(self) -> Location { unreachable!() 
+
+}
 
 	/// Convert `self` into a `Location` containing `n` parents.
 	///
 	/// Similar to `Self::into_location`, with the added ability to specify the number of parent
 	/// junctions.
-	pub fn into_exterior(self, n: u8) -> Location {
-		Location::new(n, [self])
-	}
+	pub fn into_exterior(self, n: u8) -> Location { unreachable!() 
+
+}
 
 	/// Convert `self` into a `VersionedLocation` containing 0 parents.
 	///
 	/// Similar to `Into::into`, except that this method can be used in a const evaluation context.
-	pub fn into_versioned(self) -> VersionedLocation {
-		self.into_location().into_versioned()
-	}
+	pub fn into_versioned(self) -> VersionedLocation { unreachable!() 
+
+}
 
 	/// Remove the `NetworkId` value.
-	pub fn remove_network_id(&mut self) {
-		use Junction::*;
-		match self {
-			AccountId32 { ref mut network, .. } |
-			AccountIndex64 { ref mut network, .. } |
-			AccountKey20 { ref mut network, .. } => *network = None,
-			_ => {},
-		}
-	}
+	pub fn remove_network_id(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

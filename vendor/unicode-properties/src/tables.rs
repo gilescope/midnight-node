@@ -21,20 +21,20 @@ pub const UNICODE_VERSION: (u64, u64, u64) = (17, 0, 0);
 pub mod util {
     use core::result::Result::{Ok, Err};
 
-    pub fn bsearch_range_value_table<T: Copy>(c: char, r: &'static [(char, char, T)]) -> Option<T> {
-        use core::cmp::Ordering::{Equal, Less, Greater};
-        match r.binary_search_by(|&(lo, hi, _)| {
-            if lo <= c && c <= hi { Equal }
-            else if hi < c { Less }
-            else { Greater }
-        }) {
-            Ok(idx) => {
-                let (_, _, cat) = r[idx];
-                Some(cat)
-            }
-            Err(_) => None
-        }
-    }
+    pub fn bsearch_range_value_table<T: Copy>(c: char, r: &'static [(char, char, T)]) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 }
 
@@ -126,50 +126,50 @@ pub mod general_category {
     }
 
     #[inline]
-    pub(crate) fn general_category_of_char(c: char) -> GeneralCategory {
-        super::util::bsearch_range_value_table(c, GENERAL_CATEGORY).unwrap_or(GeneralCategory::Unassigned)
-    }
+    pub(crate) fn general_category_of_char(c: char) -> GeneralCategory { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn general_category_is_letter_cased(gc: GeneralCategory) -> bool {
-        matches!(gc, GeneralCategory::UppercaseLetter | GeneralCategory::LowercaseLetter | GeneralCategory::TitlecaseLetter)
-    }
+    pub(crate) fn general_category_is_letter_cased(gc: GeneralCategory) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    pub(crate) fn general_category_group(gc: GeneralCategory) -> GeneralCategoryGroup {
-        match gc {
-            GeneralCategory::UppercaseLetter |
-            GeneralCategory::LowercaseLetter |
-            GeneralCategory::TitlecaseLetter |
-            GeneralCategory::ModifierLetter |
-            GeneralCategory::OtherLetter => GeneralCategoryGroup::Letter,
-            GeneralCategory::NonspacingMark |
-            GeneralCategory::SpacingMark |
-            GeneralCategory::EnclosingMark => GeneralCategoryGroup::Mark,
-            GeneralCategory::DecimalNumber |
-            GeneralCategory::LetterNumber |
-            GeneralCategory::OtherNumber => GeneralCategoryGroup::Number,
-            GeneralCategory::ConnectorPunctuation |
-            GeneralCategory::DashPunctuation |
-            GeneralCategory::OpenPunctuation |
-            GeneralCategory::ClosePunctuation |
-            GeneralCategory::InitialPunctuation |
-            GeneralCategory::FinalPunctuation |
-            GeneralCategory::OtherPunctuation => GeneralCategoryGroup::Punctuation,
-            GeneralCategory::MathSymbol |
-            GeneralCategory::CurrencySymbol |
-            GeneralCategory::ModifierSymbol |
-            GeneralCategory::OtherSymbol => GeneralCategoryGroup::Symbol,
-            GeneralCategory::SpaceSeparator |
-            GeneralCategory::LineSeparator |
-            GeneralCategory::ParagraphSeparator => GeneralCategoryGroup::Separator,
-            GeneralCategory::Control |
-            GeneralCategory::Format |
-            GeneralCategory::Surrogate |
-            GeneralCategory::PrivateUse |
-            GeneralCategory::Unassigned => GeneralCategoryGroup::Other,
-        }
-    }
+    pub(crate) fn general_category_group(gc: GeneralCategory) -> GeneralCategoryGroup { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     // General category table:
     const GENERAL_CATEGORY: &[(char, char, GeneralCategory)] = &[
         ('\u{0}', '\u{1f}', GeneralCategory::Control), ('\u{20}', '\u{20}',
@@ -2817,24 +2817,24 @@ pub mod emoji {
         EmojiOtherAndEmojiComponent,
     }
     #[inline]
-    pub(crate) fn emoji_status(c: char) -> EmojiStatus {
-        // FIXME: do we want to special case ASCII here?
-        super::util::bsearch_range_value_table(c, EMOJI_STATUS).unwrap()
-    }
+    pub(crate) fn emoji_status(c: char) -> EmojiStatus { unreachable!() 
+
+
+}
     #[inline]
-    pub(crate) fn is_emoji_status_for_emoji_char_or_emoji_component(s: EmojiStatus) -> bool {
-        !matches!(s, EmojiStatus::NonEmoji)
-    }
+    pub(crate) fn is_emoji_status_for_emoji_char_or_emoji_component(s: EmojiStatus) -> bool { unreachable!() 
+
+}
     #[inline]
-    pub(crate) fn is_emoji_status_for_emoji_char(s: EmojiStatus) -> bool {
-        !matches!(s, EmojiStatus::NonEmoji | EmojiStatus::NonEmojiButEmojiComponent)
-    }
+    pub(crate) fn is_emoji_status_for_emoji_char(s: EmojiStatus) -> bool { unreachable!() 
+
+}
     #[inline]
-    pub(crate) fn is_emoji_status_for_emoji_component(s: EmojiStatus) -> bool {
-        matches!(s, EmojiStatus::EmojiPresentationAndEmojiComponent |
-            EmojiStatus::EmojiPresentationAndModifierAndEmojiComponent |
-            EmojiStatus::EmojiOtherAndEmojiComponent)
-    }
+    pub(crate) fn is_emoji_status_for_emoji_component(s: EmojiStatus) -> bool { unreachable!() 
+
+
+
+}
     // Emoji status table:
     const EMOJI_STATUS: &[(char, char, EmojiStatus)] = &[
         ('\u{0}', '\u{22}', EmojiStatus::NonEmoji), ('\u{23}', '\u{23}',

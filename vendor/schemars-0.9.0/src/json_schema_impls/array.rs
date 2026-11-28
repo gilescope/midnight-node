@@ -7,20 +7,20 @@ use alloc::borrow::Cow;
 impl<T> JsonSchema for [T; 0] {
     inline_schema!();
 
-    fn schema_name() -> Cow<'static, str> {
-        "EmptyArray".into()
-    }
+    fn schema_name() -> Cow<'static, str> { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        "[]".into()
-    }
+}
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        json_schema!({
-            "type": "array",
-            "maxItems": 0,
-        })
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! array_impls {

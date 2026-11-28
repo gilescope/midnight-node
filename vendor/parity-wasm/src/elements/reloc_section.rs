@@ -33,58 +33,58 @@ pub struct RelocSection {
 
 impl RelocSection {
 	/// Name of this section.
-	pub fn name(&self) -> &str {
-		&self.name
-	}
+	pub fn name(&self) -> &str { unreachable!() 
+
+}
 
 	/// Name of this section (mutable).
-	pub fn name_mut(&mut self) -> &mut String {
-		&mut self.name
-	}
+	pub fn name_mut(&mut self) -> &mut String { unreachable!() 
+
+}
 
 	/// ID of the section containing the relocations described in this section.
-	pub fn section_id(&self) -> u32 {
-		self.section_id
-	}
+	pub fn section_id(&self) -> u32 { unreachable!() 
+
+}
 
 	/// ID of the section containing the relocations described in this section (mutable).
-	pub fn section_id_mut(&mut self) -> &mut u32 {
-		&mut self.section_id
-	}
+	pub fn section_id_mut(&mut self) -> &mut u32 { unreachable!() 
+
+}
 
 	/// Name of the section containing the relocations described in this section.
-	pub fn relocation_section_name(&self) -> Option<&str> {
-		self.relocation_section_name.as_deref()
-	}
+	pub fn relocation_section_name(&self) -> Option<&str> { unreachable!() 
+
+}
 
 	/// Name of the section containing the relocations described in this section (mutable).
-	pub fn relocation_section_name_mut(&mut self) -> &mut Option<String> {
-		&mut self.relocation_section_name
-	}
+	pub fn relocation_section_name_mut(&mut self) -> &mut Option<String> { unreachable!() 
+
+}
 
 	/// List of relocation entries.
-	pub fn entries(&self) -> &[RelocationEntry] {
-		&self.entries
-	}
+	pub fn entries(&self) -> &[RelocationEntry] { unreachable!() 
+
+}
 
 	/// List of relocation entries (mutable).
-	pub fn entries_mut(&mut self) -> &mut Vec<RelocationEntry> {
-		&mut self.entries
-	}
+	pub fn entries_mut(&mut self) -> &mut Vec<RelocationEntry> { unreachable!() 
+
+}
 }
 
 impl RelocSection {
 	/// Deserialize a reloc section.
-	pub fn deserialize<R: io::Read>(name: String, rdr: &mut R) -> Result<Self, Error> {
-		let section_id = VarUint32::deserialize(rdr)?.into();
+	pub fn deserialize<R: io::Read>(name: String, rdr: &mut R) -> Result<Self, Error> { unreachable!() 
 
-		let relocation_section_name =
-			if section_id == 0 { Some(String::deserialize(rdr)?) } else { None };
 
-		let entries = CountedList::deserialize(rdr)?.into_inner();
 
-		Ok(RelocSection { name, section_id, relocation_section_name, entries })
-	}
+
+
+
+
+
+}
 }
 
 impl Serialize for RelocSection {
@@ -198,54 +198,54 @@ pub enum RelocationEntry {
 impl Deserialize for RelocationEntry {
 	type Error = Error;
 
-	fn deserialize<R: io::Read>(rdr: &mut R) -> Result<Self, Self::Error> {
-		match VarUint7::deserialize(rdr)?.into() {
-			FUNCTION_INDEX_LEB => Ok(RelocationEntry::FunctionIndexLeb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-			}),
+	fn deserialize<R: io::Read>(rdr: &mut R) -> Result<Self, Self::Error> { unreachable!() 
 
-			TABLE_INDEX_SLEB => Ok(RelocationEntry::TableIndexSleb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-			}),
 
-			TABLE_INDEX_I32 => Ok(RelocationEntry::TableIndexI32 {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-			}),
 
-			MEMORY_ADDR_LEB => Ok(RelocationEntry::MemoryAddressLeb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-				addend: VarInt32::deserialize(rdr)?.into(),
-			}),
 
-			MEMORY_ADDR_SLEB => Ok(RelocationEntry::MemoryAddressSleb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-				addend: VarInt32::deserialize(rdr)?.into(),
-			}),
 
-			MEMORY_ADDR_I32 => Ok(RelocationEntry::MemoryAddressI32 {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-				addend: VarInt32::deserialize(rdr)?.into(),
-			}),
 
-			TYPE_INDEX_LEB => Ok(RelocationEntry::TypeIndexLeb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-			}),
 
-			GLOBAL_INDEX_LEB => Ok(RelocationEntry::GlobalIndexLeb {
-				offset: VarUint32::deserialize(rdr)?.into(),
-				index: VarUint32::deserialize(rdr)?.into(),
-			}),
 
-			entry_type => Err(Error::UnknownValueType(entry_type as i8)),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for RelocationEntry {

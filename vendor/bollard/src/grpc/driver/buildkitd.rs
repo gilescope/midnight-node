@@ -29,9 +29,9 @@ pub struct BuildkitDaemon {
 
 impl BuildkitDaemon {
     /// Create a [`BuildkitDaemon`] driver instance.
-    pub fn new(uri: Endpoint) -> Self {
-        Self { uri }
-    }
+    pub fn new(uri: Endpoint) -> Self { unreachable!() 
+
+}
 }
 
 impl Driver for BuildkitDaemon {
@@ -39,24 +39,24 @@ impl Driver for BuildkitDaemon {
         self,
         session_id: &str,
         services: Vec<super::GrpcServer>,
-    ) -> Result<ControlClient<InterceptedService<Channel, DriverInterceptor>>, GrpcError> {
-        let channel = self.uri.connect().await?;
-        let channel = BuildkitChannel::new(channel);
+    ) -> Result<ControlClient<InterceptedService<Channel, DriverInterceptor>>, GrpcError> { unreachable!() 
 
-        channel.grpc_handle(session_id, services).await
-    }
 
-    fn get_tear_down_handler(&self) -> Box<dyn DriverTearDownHandler> {
-        Box::new(BuildkitDaemonTearDownHandler {})
-    }
+
+
+}
+
+    fn get_tear_down_handler(&self) -> Box<dyn DriverTearDownHandler> { unreachable!() 
+
+}
 }
 
 struct BuildkitDaemonTearDownHandler {}
 
 impl DriverTearDownHandler for BuildkitDaemonTearDownHandler {
-    fn tear_down(&self) -> Pin<Box<dyn futures_core::Future<Output = Result<(), GrpcError>>>> {
-        Box::pin(futures_util::future::ok(()))
-    }
+    fn tear_down(&self) -> Pin<Box<dyn futures_core::Future<Output = Result<(), GrpcError>>>> { unreachable!() 
+
+}
 }
 
 impl super::Build for BuildkitDaemon {
@@ -67,22 +67,22 @@ impl super::Build for BuildkitDaemon {
         load_input: ImageBuildLoadInput,
         credentials: Option<HashMap<&str, DockerCredentials>>,
         build_ref: Option<BuildRef>,
-    ) -> Result<(), GrpcError> {
-        let mut exporter_attrs = HashMap::new();
-        exporter_attrs.insert(String::from("type"), String::from("docker"));
-        exporter_attrs.insert(String::from("name"), String::from(name));
-        super::solve(
-            self,
-            "moby",
-            exporter_attrs,
-            None,
-            frontend_opts,
-            load_input,
-            credentials,
-            build_ref,
-        )
-        .await
-    }
+    ) -> Result<(), GrpcError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl super::Export for BuildkitDaemon {
@@ -93,25 +93,25 @@ impl super::Export for BuildkitDaemon {
         load_input: ImageBuildLoadInput,
         credentials: Option<HashMap<&str, DockerCredentials>>,
         build_ref: Option<BuildRef>,
-    ) -> Result<(), GrpcError> {
-        let (exporter, exporter_attrs, path) = match exporter_request {
-            ImageExporterEnum::OCI(request) => ("oci", request.output.into_map(), request.path),
-            ImageExporterEnum::Docker(request) => {
-                ("docker", request.output.into_map(), request.path)
-            }
-        };
-        super::solve(
-            self,
-            exporter,
-            exporter_attrs,
-            Some(path),
-            frontend_opts,
-            load_input,
-            credentials,
-            build_ref,
-        )
-        .await
-    }
+    ) -> Result<(), GrpcError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl super::Image for BuildkitDaemon {
@@ -122,19 +122,19 @@ impl super::Image for BuildkitDaemon {
         load_input: ImageBuildLoadInput,
         credentials: Option<HashMap<&str, DockerCredentials>>,
         build_ref: Option<BuildRef>,
-    ) -> Result<(), GrpcError> {
-        let exporter = "image";
-        let exporter_attrs = output.into_map();
-        super::solve(
-            self,
-            exporter,
-            exporter_attrs,
-            None,
-            frontend_opts,
-            load_input,
-            credentials,
-            build_ref,
-        )
-        .await
-    }
+    ) -> Result<(), GrpcError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

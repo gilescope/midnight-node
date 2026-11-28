@@ -87,20 +87,20 @@ pub unsafe fn read_mib<T: Copy>(mib: &[usize]) -> Result<T> {
 /// invalid `T`, for example, by passing `T=bool` for a key returning `u8`. The
 /// sizes of `bool` and `u8` match, but `bool` cannot represent all values that
 /// `u8` can.
-pub unsafe fn read<T: Copy>(name: &[u8]) -> Result<T> {
-    validate_name(name);
+pub unsafe fn read<T: Copy>(name: &[u8]) -> Result<T> { unreachable!() 
 
-    let mut value = MaybeUninit { init: () };
-    let mut len = mem::size_of::<T>();
-    cvt(tikv_jemalloc_sys::mallctl(
-        name as *const _ as *const c_char,
-        &mut value.init as *mut _ as *mut _,
-        &mut len,
-        ptr::null_mut(),
-        0,
-    ))?;
-    assert_eq!(len, mem::size_of::<T>());
-    Ok(value.maybe_uninit)
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Uses the MIB `mib` as key to the _MALLCTL NAMESPACE_ and writes its `value`.
@@ -114,15 +114,15 @@ pub unsafe fn read<T: Copy>(name: &[u8]) -> Result<T> {
 /// invalid `T`, for example, by passing `T=u8` for a key expecting `bool`. The
 /// sizes of `bool` and `u8` match, but `bool` cannot represent all values that
 /// `u8` can.
-pub unsafe fn write_mib<T>(mib: &[usize], mut value: T) -> Result<()> {
-    cvt(tikv_jemalloc_sys::mallctlbymib(
-        mib.as_ptr(),
-        mib.len(),
-        ptr::null_mut(),
-        ptr::null_mut(),
-        &mut value as *mut _ as *mut _,
-        mem::size_of::<T>(),
-    ))
+pub unsafe fn write_mib<T>(mib: &[usize], mut value: T) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Uses the null-terminated string `name` as the key to the _MALLCTL NAMESPACE_
@@ -134,16 +134,16 @@ pub unsafe fn write_mib<T>(mib: &[usize], mut value: T) -> Result<()> {
 /// invalid `T`, for example, by passing `T=u8` for a key expecting `bool`. The
 /// sizes of `bool` and `u8` match, but `bool` cannot represent all values that
 /// `u8` can.
-pub unsafe fn write<T>(name: &[u8], mut value: T) -> Result<()> {
-    validate_name(name);
+pub unsafe fn write<T>(name: &[u8], mut value: T) -> Result<()> { unreachable!() 
 
-    cvt(tikv_jemalloc_sys::mallctl(
-        name as *const _ as *const c_char,
-        ptr::null_mut(),
-        ptr::null_mut(),
-        &mut value as *mut _ as *mut _,
-        mem::size_of::<T>(),
-    ))
+
+
+
+
+
+
+
+
 }
 
 /// Uses the MIB `mib` as key to the _MALLCTL NAMESPACE_ and writes its `value`
@@ -181,19 +181,19 @@ pub unsafe fn update_mib<T>(mib: &[usize], mut value: T) -> Result<T> {
 /// invalid `T`, for example, by passing `T=u8` for a key expecting `bool`. The
 /// sizes of `bool` and `u8` match, but `bool` cannot represent all values that
 /// `u8` can.
-pub unsafe fn update<T>(name: &[u8], mut value: T) -> Result<T> {
-    validate_name(name);
+pub unsafe fn update<T>(name: &[u8], mut value: T) -> Result<T> { unreachable!() 
 
-    let mut len = mem::size_of::<T>();
-    cvt(tikv_jemalloc_sys::mallctl(
-        name as *const _ as *const c_char,
-        &mut value as *mut _ as *mut _,
-        &mut len,
-        &mut value as *mut _ as *mut _,
-        len,
-    ))?;
-    assert_eq!(len, mem::size_of::<T>());
-    Ok(value)
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Uses the MIB `mib` as key to the _MALLCTL NAMESPACE_ and reads its value.
@@ -221,9 +221,9 @@ pub unsafe fn update<T>(name: &[u8], mut value: T) -> Result<T> {
 /// If the pointer is valid but it does not point to a null-terminated string,
 /// looking for `\0` will read garbage and might end up reading out-of-bounds,
 /// which is undefined behavior.
-pub unsafe fn read_str_mib(mib: &[usize]) -> Result<&'static [u8]> {
-    let ptr: *const c_char = read_mib(mib)?;
-    Ok(ptr2str(ptr))
+pub unsafe fn read_str_mib(mib: &[usize]) -> Result<&'static [u8]> { unreachable!() 
+
+
 }
 
 /// Uses the MIB `mib` as key to the _MALLCTL NAMESPACE_ and writes its `value`.
@@ -234,13 +234,13 @@ pub unsafe fn read_str_mib(mib: &[usize]) -> Result<&'static [u8]> {
 /// # Panics
 ///
 /// If `value` is not a non-empty null-terminated string.
-pub fn write_str_mib(mib: &[usize], value: &'static [u8]) -> Result<()> {
-    assert!(!value.is_empty(), "value cannot be empty");
-    assert_eq!(*value.last().unwrap(), b'\0');
-    // This is safe because `value` will always point to a null-terminated
-    // string, which makes it safe for all key value types: pointers to
-    // null-terminated strings, pointers, pointer-sized integers, etc.
-    unsafe { write_mib(mib, value.as_ptr() as *const c_char) }
+pub fn write_str_mib(mib: &[usize], value: &'static [u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Uses the MIB `mib` as key to the _MALLCTL NAMESPACE_ and writes its `value`
@@ -272,9 +272,9 @@ pub fn write_str_mib(mib: &[usize], value: &'static [u8]) -> Result<()> {
 pub unsafe fn update_str_mib(
     mib: &[usize],
     value: &'static [u8],
-) -> Result<&'static [u8]> {
-    let ptr: *const c_char = update_mib(mib, value.as_ptr() as *const c_char)?;
-    Ok(ptr2str(ptr))
+) -> Result<&'static [u8]> { unreachable!() 
+
+
 }
 
 /// Uses the null-terminated string `name` as key to the _MALLCTL NAMESPACE_ and
@@ -300,20 +300,20 @@ pub unsafe fn update_str_mib(
 /// If the pointer is valid but it does not point to a null-terminated string,
 /// looking for `\0` will read garbage and might end up reading out-of-bounds,
 /// which is undefined behavior.
-pub unsafe fn read_str(name: &[u8]) -> Result<&'static [u8]> {
-    let ptr: *const c_char = read(name)?;
-    Ok(ptr2str(ptr))
+pub unsafe fn read_str(name: &[u8]) -> Result<&'static [u8]> { unreachable!() 
+
+
 }
 
 /// Uses the null-terminated string `name` as key to the _MALLCTL NAMESPACE_ and
 /// writes its `value`.
-pub fn write_str(name: &[u8], value: &'static [u8]) -> Result<()> {
-    assert!(!value.is_empty(), "value cannot be empty");
-    assert_eq!(*value.last().unwrap(), b'\0');
-    // This is safe because `value` will always point to a null-terminated
-    // string, which makes it safe for all key value types: pointers to
-    // null-terminated strings, pointers, pointer-sized integers, etc.
-    unsafe { write(name, value.as_ptr() as *const c_char) }
+pub fn write_str(name: &[u8], value: &'static [u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Uses the null-terminated string `name` as key to the _MALLCTL NAMESPACE_ and
@@ -342,9 +342,9 @@ pub fn write_str(name: &[u8], value: &'static [u8]) -> Result<()> {
 pub unsafe fn update_str(
     name: &[u8],
     value: &'static [u8],
-) -> Result<&'static [u8]> {
-    let ptr: *const c_char = update(name, value.as_ptr() as *const c_char)?;
-    Ok(ptr2str(ptr))
+) -> Result<&'static [u8]> { unreachable!() 
+
+
 }
 
 /// Converts a non-empty null-terminated character string at `ptr` into a valid
@@ -358,13 +358,13 @@ pub unsafe fn update_str(
 ///
 /// If `ptr` does not point to a null-terminated character string the behavior
 /// is undefined.
-unsafe fn ptr2str(ptr: *const c_char) -> &'static [u8] {
-    assert!(
-        !ptr.is_null(),
-        "attempt to convert a null-ptr to a UTF-8 string"
-    );
-    let len = libc::strlen(ptr);
-    slice::from_raw_parts(ptr as *const u8, len + 1)
+unsafe fn ptr2str(ptr: *const c_char) -> &'static [u8] { unreachable!() 
+
+
+
+
+
+
 }
 
 fn validate_name(name: &[u8]) {

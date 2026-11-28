@@ -51,13 +51,13 @@ use crate::{Error, Result};
 /// * Allows for fallible parsing; will populate the target field with the result of the
 ///   parse attempt.
 pub trait FromMeta: Sized {
-    fn from_nested_meta(item: &NestedMeta) -> Result<Self> {
-        (match *item {
-            NestedMeta::Lit(ref lit) => Self::from_value(lit),
-            NestedMeta::Meta(ref mi) => Self::from_meta(mi),
-        })
-        .map_err(|e| e.with_span(item))
-    }
+    fn from_nested_meta(item: &NestedMeta) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Create an instance from a `syn::Meta` by dispatching to the format-appropriate
     /// trait function. This generally should not be overridden by implementers.
@@ -88,9 +88,9 @@ pub trait FromMeta: Sized {
     ///
     /// The primary use-case for this is `Option<T>` fields gracefully handling absence without
     /// needing `#[darling(default)]`.
-    fn from_none() -> Option<Self> {
-        None
-    }
+    fn from_none() -> Option<Self> { unreachable!() 
+
+}
 
     /// Create an instance from the presence of the word in the attribute with no
     /// additional options specified.
@@ -205,30 +205,30 @@ impl FromMeta for bool {
 }
 
 impl FromMeta for AtomicBool {
-    fn from_meta(mi: &Meta) -> Result<Self> {
-        FromMeta::from_meta(mi)
-            .map(AtomicBool::new)
-            .map_err(|e| e.with_span(mi))
-    }
+    fn from_meta(mi: &Meta) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl FromMeta for char {
     #[allow(clippy::wrong_self_convention)] // false positive
-    fn from_char(value: char) -> Result<Self> {
-        Ok(value)
-    }
+    fn from_char(value: char) -> Result<Self> { unreachable!() 
 
-    fn from_string(s: &str) -> Result<Self> {
-        let mut chars = s.chars();
-        let char1 = chars.next();
-        let char2 = chars.next();
+}
 
-        if let (Some(char), None) = (char1, char2) {
-            Ok(char)
-        } else {
-            Err(Error::unexpected_type("string"))
-        }
-    }
+    fn from_string(s: &str) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromMeta for String {
@@ -238,9 +238,9 @@ impl FromMeta for String {
 }
 
 impl FromMeta for std::path::PathBuf {
-    fn from_string(s: &str) -> Result<Self> {
-        Ok(s.into())
-    }
+    fn from_string(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// Generate an impl of `FromMeta` that will accept strings which parse to numbers or
@@ -317,15 +317,15 @@ from_meta_float!(f64);
 /// when available, but also supports parsing strings with the call site as the
 /// emitted span.
 impl<T: syn::parse::Parse, P: syn::parse::Parse> FromMeta for syn::punctuated::Punctuated<T, P> {
-    fn from_value(value: &Lit) -> Result<Self> {
-        if let Lit::Str(ref ident) = *value {
-            ident
-                .parse_with(syn::punctuated::Punctuated::parse_terminated)
-                .map_err(|_| Error::unknown_lit_str_value(ident))
-        } else {
-            Err(Error::unexpected_lit_type(value))
-        }
-    }
+    fn from_value(value: &Lit) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Support for arbitrary expressions as values in a meta item.
@@ -337,36 +337,36 @@ impl<T: syn::parse::Parse, P: syn::parse::Parse> FromMeta for syn::punctuated::P
 /// See [`util::parse_expr`](crate::util::parse_expr) for functions to provide
 /// alternate parsing modes for this type.
 impl FromMeta for syn::Expr {
-    fn from_expr(expr: &Expr) -> Result<Self> {
-        match expr {
-            Expr::Lit(syn::ExprLit {
-                lit: lit @ syn::Lit::Str(_),
-                ..
-            }) => Self::from_value(lit),
-            Expr::Group(group) => Self::from_expr(&group.expr), // see FromMeta::from_expr
-            _ => Ok(expr.clone()),
-        }
-    }
+    fn from_expr(expr: &Expr) -> Result<Self> { unreachable!() 
 
-    fn from_string(value: &str) -> Result<Self> {
-        syn::parse_str(value).map_err(|_| Error::unknown_value(value))
-    }
 
-    fn from_value(value: &::syn::Lit) -> Result<Self> {
-        if let ::syn::Lit::Str(ref v) = *value {
-            v.parse::<syn::Expr>()
-                .map_err(|_| Error::unknown_lit_str_value(v))
-        } else {
-            Err(Error::unexpected_lit_type(value))
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
+
+}
+
+    fn from_value(value: &::syn::Lit) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Parser for paths that supports both quote-wrapped and bare values.
 impl FromMeta for syn::Path {
-    fn from_string(value: &str) -> Result<Self> {
-        syn::parse_str(value).map_err(|_| Error::unknown_value(value))
-    }
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
+
+}
 
     fn from_value(value: &::syn::Lit) -> Result<Self> {
         if let ::syn::Lit::Str(ref v) = *value {
@@ -387,32 +387,32 @@ impl FromMeta for syn::Path {
 }
 
 impl FromMeta for syn::Ident {
-    fn from_string(value: &str) -> Result<Self> {
-        syn::parse_str(value).map_err(|_| Error::unknown_value(value))
-    }
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
 
-    fn from_value(value: &syn::Lit) -> Result<Self> {
-        if let syn::Lit::Str(ref v) = *value {
-            v.parse().map_err(|_| Error::unknown_lit_str_value(v))
-        } else {
-            Err(Error::unexpected_lit_type(value))
-        }
-    }
+}
 
-    fn from_expr(expr: &Expr) -> Result<Self> {
-        match expr {
-            Expr::Lit(lit) => Self::from_value(&lit.lit),
-            // All idents are paths, but not all paths are idents -
-            // the get_ident() method does additional validation to
-            // make sure the path is actually an ident.
-            Expr::Path(path) => match path.path.get_ident() {
-                Some(ident) => Ok(ident.clone()),
-                None => Err(Error::unexpected_expr_type(expr)),
-            },
-            Expr::Group(group) => Self::from_expr(&group.expr), // see FromMeta::from_expr
-            _ => Err(Error::unexpected_expr_type(expr)),
-        }
-    }
+    fn from_value(value: &syn::Lit) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
+
+    fn from_expr(expr: &Expr) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Adapter for various expression types.
@@ -497,35 +497,35 @@ from_syn_parse!(syn::WhereClause);
 
 impl FromMeta for syn::TypePath {
     /// Supports both quote-wrapped and bare values.
-    fn from_expr(expr: &Expr) -> Result<Self> {
-        match expr {
-            Expr::Path(body) => {
-                if body.attrs.is_empty() {
-                    Ok(syn::TypePath {
-                        qself: body.qself.clone(),
-                        path: body.path.clone(),
-                    })
-                } else {
-                    Err(Error::custom("attributes are not allowed").with_span(body))
-                }
-            }
-            Expr::Lit(expr_lit) => Self::from_value(&expr_lit.lit),
-            Expr::Group(group) => Self::from_expr(&group.expr),
-            _ => Err(Error::unexpected_expr_type(expr)),
-        }
-    }
+    fn from_expr(expr: &Expr) -> Result<Self> { unreachable!() 
 
-    fn from_string(value: &str) -> Result<Self> {
-        syn::parse_str(value).map_err(|_| Error::unknown_value(value))
-    }
 
-    fn from_value(value: &Lit) -> Result<Self> {
-        if let Lit::Str(ref v) = *value {
-            v.parse().map_err(|_| Error::unknown_lit_str_value(v))
-        } else {
-            Err(Error::unexpected_lit_type(value))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
+
+}
+
+    fn from_value(value: &Lit) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! from_numeric_array {
@@ -572,9 +572,9 @@ from_numeric_array!(u64);
 from_numeric_array!(usize);
 
 impl FromMeta for syn::Lit {
-    fn from_value(value: &Lit) -> Result<Self> {
-        Ok(value.clone())
-    }
+    fn from_value(value: &Lit) -> Result<Self> { unreachable!() 
+
+}
 }
 
 macro_rules! from_meta_lit {
@@ -628,16 +628,16 @@ from_meta_lit!(syn::LitBool, Lit::Bool);
 from_meta_lit!(proc_macro2::Literal, Lit::Verbatim);
 
 impl FromMeta for syn::Meta {
-    fn from_meta(value: &syn::Meta) -> Result<Self> {
-        Ok(value.clone())
-    }
+    fn from_meta(value: &syn::Meta) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromMeta for Vec<syn::WherePredicate> {
-    fn from_string(value: &str) -> Result<Self> {
-        syn::WhereClause::from_string(&format!("where {}", value))
-            .map(|c| c.predicates.into_iter().collect())
-    }
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
+
+
+}
 
     fn from_value(value: &Lit) -> Result<Self> {
         if let syn::Lit::Str(s) = value {
@@ -669,20 +669,20 @@ impl<T: FromMeta> FromMeta for Option<T> {
 }
 
 impl<T: FromMeta> FromMeta for Result<T> {
-    fn from_none() -> Option<Self> {
-        T::from_none().map(Ok)
-    }
+    fn from_none() -> Option<Self> { unreachable!() 
+
+}
 
     // `#[darling(flatten)]` forwards directly to this method, so it's
     // necessary to declare it to avoid getting an unsupported format
     // error if it's invoked directly.
-    fn from_list(items: &[NestedMeta]) -> Result<Self> {
-        Ok(FromMeta::from_list(items))
-    }
+    fn from_list(items: &[NestedMeta]) -> Result<Self> { unreachable!() 
 
-    fn from_meta(item: &Meta) -> Result<Self> {
-        Ok(FromMeta::from_meta(item))
-    }
+}
+
+    fn from_meta(item: &Meta) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// Create an impl that forwards to an inner type `T` for parsing.
@@ -715,11 +715,11 @@ smart_pointer_t!(RefCell<T>, RefCell::new);
 /// Parses the meta-item, and in case of error preserves a copy of the input for
 /// later analysis.
 impl<T: FromMeta> FromMeta for ::std::result::Result<T, Meta> {
-    fn from_meta(item: &Meta) -> Result<Self> {
-        T::from_meta(item)
-            .map(Ok)
-            .or_else(|_| Ok(Err(item.clone())))
-    }
+    fn from_meta(item: &Meta) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait to convert from a path into an owned key for a map.
@@ -729,40 +729,40 @@ trait KeyFromPath: Sized {
 }
 
 impl KeyFromPath for String {
-    fn from_path(path: &syn::Path) -> Result<Self> {
-        Ok(path_to_string(path))
-    }
+    fn from_path(path: &syn::Path) -> Result<Self> { unreachable!() 
 
-    fn to_display(&self) -> Cow<'_, str> {
-        Cow::Borrowed(self)
-    }
+}
+
+    fn to_display(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 }
 
 impl KeyFromPath for syn::Path {
-    fn from_path(path: &syn::Path) -> Result<Self> {
-        Ok(path.clone())
-    }
+    fn from_path(path: &syn::Path) -> Result<Self> { unreachable!() 
 
-    fn to_display(&self) -> Cow<'_, str> {
-        Cow::Owned(path_to_string(self))
-    }
+}
+
+    fn to_display(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 }
 
 impl KeyFromPath for syn::Ident {
-    fn from_path(path: &syn::Path) -> Result<Self> {
-        if path.segments.len() == 1
-            && path.leading_colon.is_none()
-            && path.segments[0].arguments.is_empty()
-        {
-            Ok(path.segments[0].ident.clone())
-        } else {
-            Err(Error::custom("Key must be an identifier").with_span(path))
-        }
-    }
+    fn from_path(path: &syn::Path) -> Result<Self> { unreachable!() 
 
-    fn to_display(&self) -> Cow<'_, str> {
-        Cow::Owned(self.to_string())
-    }
+
+
+
+
+
+
+
+}
+
+    fn to_display(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 }
 
 macro_rules! map {

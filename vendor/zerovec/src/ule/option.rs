@@ -33,31 +33,31 @@ pub struct OptionULE<U>(bool, MaybeUninit<U>);
 
 impl<U: Copy> OptionULE<U> {
     /// Obtain this as an `Option<T>`
-    pub fn get(self) -> Option<U> {
-        if self.0 {
-            unsafe {
-                // safety: self.0 is true so the MaybeUninit is valid
-                Some(self.1.assume_init())
-            }
-        } else {
-            None
-        }
-    }
+    pub fn get(self) -> Option<U> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Construct an `OptionULE<U>` from an equivalent `Option<T>`
-    pub fn new(opt: Option<U>) -> Self {
-        if let Some(inner) = opt {
-            Self(true, MaybeUninit::new(inner))
-        } else {
-            Self(false, MaybeUninit::zeroed())
-        }
-    }
+    pub fn new(opt: Option<U>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<U: Copy + fmt::Debug> fmt::Debug for OptionULE<U> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.get().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Safety (based on the safety checklist on the ULE trait):
@@ -73,52 +73,52 @@ impl<U: Copy + fmt::Debug> fmt::Debug for OptionULE<U> {
 //  6. OptionULE byte equality is semantic equality by relying on the ULE equality
 //     invariant on the subfields
 unsafe impl<U: ULE> ULE for OptionULE<U> {
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        let size = size_of::<Self>();
-        if bytes.len() % size != 0 {
-            return Err(UleError::length::<Self>(bytes.len()));
-        }
-        for chunk in bytes.chunks(size) {
-            #[expect(clippy::indexing_slicing)] // `chunk` will have enough bytes to fit Self
-            match chunk[0] {
-                // https://doc.rust-lang.org/reference/types/boolean.html
-                // Rust booleans are always size 1, align 1 values with valid bit patterns 0x0 or 0x1
-                0 => {
-                    if !chunk[1..].iter().all(|x| *x == 0) {
-                        return Err(UleError::parse::<Self>());
-                    }
-                }
-                1 => U::validate_bytes(&chunk[1..])?,
-                _ => return Err(UleError::parse::<Self>()),
-            }
-        }
-        Ok(())
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: AsULE> AsULE for Option<T> {
     type ULE = OptionULE<T::ULE>;
-    fn to_unaligned(self) -> OptionULE<T::ULE> {
-        OptionULE::new(self.map(T::to_unaligned))
-    }
+    fn to_unaligned(self) -> OptionULE<T::ULE> { unreachable!() 
 
-    fn from_unaligned(other: OptionULE<T::ULE>) -> Self {
-        other.get().map(T::from_unaligned)
-    }
+}
+
+    fn from_unaligned(other: OptionULE<T::ULE>) -> Self { unreachable!() 
+
+}
 }
 
 impl<U: Copy> Copy for OptionULE<U> {}
 
 impl<U: Copy> Clone for OptionULE<U> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<U: Copy + PartialEq> PartialEq for OptionULE<U> {
-    fn eq(&self, other: &Self) -> bool {
-        self.get().eq(&other.get())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<U: Copy + Eq> Eq for OptionULE<U> {}
@@ -146,22 +146,22 @@ pub struct OptionVarULE<U: VarULE + ?Sized>(PhantomData<U>, bool, [u8]);
 
 impl<U: VarULE + ?Sized> OptionVarULE<U> {
     /// Obtain this as an `Option<&U>`
-    pub fn as_ref(&self) -> Option<&U> {
-        if self.1 {
-            unsafe {
-                // Safety: byte field is a valid T if boolean field is true
-                Some(U::from_bytes_unchecked(&self.2))
-            }
-        } else {
-            None
-        }
-    }
+    pub fn as_ref(&self) -> Option<&U> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<U: VarULE + ?Sized + fmt::Debug> fmt::Debug for OptionVarULE<U> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.as_ref().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Safety (based on the safety checklist on the VarULE trait):
@@ -175,32 +175,32 @@ impl<U: VarULE + ?Sized + fmt::Debug> fmt::Debug for OptionVarULE<U> {
 //  7. OptionVarULE<T> byte equality is semantic equality (achieved by being an aggregate)
 unsafe impl<U: VarULE + ?Sized> VarULE for OptionVarULE<U> {
     #[inline]
-    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> {
-        if slice.is_empty() {
-            return Err(UleError::length::<Self>(slice.len()));
-        }
-        #[expect(clippy::indexing_slicing)] // slice already verified to be nonempty
-        match slice[0] {
-            // https://doc.rust-lang.org/reference/types/boolean.html
-            // Rust booleans are always size 1, align 1 values with valid bit patterns 0x0 or 0x1
-            0 => {
-                if slice.len() != 1 {
-                    Err(UleError::length::<Self>(slice.len()))
-                } else {
-                    Ok(())
-                }
-            }
-            1 => U::validate_bytes(&slice[1..]),
-            _ => Err(UleError::parse::<Self>()),
-        }
-    }
+    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        let entire_struct_as_slice: *const [u8] =
-            ::core::ptr::slice_from_raw_parts(bytes.as_ptr(), bytes.len() - 1);
-        &*(entire_struct_as_slice as *const Self)
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+
+}
 }
 
 unsafe impl<T, U> EncodeAsVarULE<OptionVarULE<U>> for Option<T>
@@ -208,57 +208,57 @@ where
     T: EncodeAsVarULE<U>,
     U: VarULE + ?Sized,
 {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        if let Some(ref inner) = *self {
-            // slice + boolean
-            1 + inner.encode_var_ule_len()
-        } else {
-            // boolean + empty slice
-            1
-        }
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[expect(clippy::indexing_slicing)] // This method is allowed to panic when lengths are invalid
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        if let Some(ref inner) = *self {
-            debug_assert!(
-                !dst.is_empty(),
-                "OptionVarULE must have at least one byte when Some"
-            );
-            dst[0] = 1;
-            inner.encode_var_ule_write(&mut dst[1..]);
-        } else {
-            debug_assert!(
-                dst.len() == 1,
-                "OptionVarULE must have exactly one byte when None"
-            );
-            dst[0] = 0;
-        }
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<U: VarULE + ?Sized + PartialEq> PartialEq for OptionVarULE<U> {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_ref().eq(&other.as_ref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<U: VarULE + ?Sized + Eq> Eq for OptionVarULE<U> {}
 
 impl<U: VarULE + ?Sized + PartialOrd> PartialOrd for OptionVarULE<U> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.as_ref().partial_cmp(&other.as_ref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<U: VarULE + ?Sized + Ord> Ord for OptionVarULE<U> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_ref().cmp(&other.as_ref())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }

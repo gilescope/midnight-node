@@ -19,39 +19,39 @@ use crate::split_producer::*;
 /// Test if a byte is the start of a UTF-8 character.
 /// (extracted from `str::is_char_boundary`)
 #[inline]
-fn is_char_boundary(b: u8) -> bool {
-    // This is bit magic equivalent to: b < 128 || b >= 192
-    (b as i8) >= -0x40
+fn is_char_boundary(b: u8) -> bool { unreachable!() 
+
+
 }
 
 /// Find the index of a character boundary near the midpoint.
 #[inline]
-fn find_char_midpoint(chars: &str) -> usize {
-    let mid = chars.len() / 2;
+fn find_char_midpoint(chars: &str) -> usize { unreachable!() 
 
-    // We want to split near the midpoint, but we need to find an actual
-    // character boundary.  So we look at the raw bytes, first scanning
-    // forward from the midpoint for a boundary, then trying backward.
-    let (left, right) = chars.as_bytes().split_at(mid);
-    match right.iter().copied().position(is_char_boundary) {
-        Some(i) => mid + i,
-        None => left
-            .iter()
-            .copied()
-            .rposition(is_char_boundary)
-            .unwrap_or(0),
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Try to split a string near the midpoint.
 #[inline]
-fn split(chars: &str) -> Option<(&str, &str)> {
-    let index = find_char_midpoint(chars);
-    if index > 0 {
-        Some(chars.split_at(index))
-    } else {
-        None
-    }
+fn split(chars: &str) -> Option<(&str, &str)> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Parallel extensions for strings.
@@ -69,11 +69,11 @@ pub trait ParallelString {
     /// let max = "hello".par_chars().max_by_key(|c| *c as i32);
     /// assert_eq!(Some('o'), max);
     /// ```
-    fn par_chars(&self) -> Chars<'_> {
-        Chars {
-            chars: self.as_parallel_string(),
-        }
-    }
+    fn par_chars(&self) -> Chars<'_> { unreachable!() 
+
+
+
+}
 
     /// Returns a parallel iterator over the characters of a string, with their positions.
     ///
@@ -84,11 +84,11 @@ pub trait ParallelString {
     /// let min = "hello".par_char_indices().min_by_key(|&(_i, c)| c as i32);
     /// assert_eq!(Some((1, 'e')), min);
     /// ```
-    fn par_char_indices(&self) -> CharIndices<'_> {
-        CharIndices {
-            chars: self.as_parallel_string(),
-        }
-    }
+    fn par_char_indices(&self) -> CharIndices<'_> { unreachable!() 
+
+
+
+}
 
     /// Returns a parallel iterator over the bytes of a string.
     ///
@@ -104,11 +104,11 @@ pub trait ParallelString {
     /// let max = "hello".par_bytes().max();
     /// assert_eq!(Some(b'o'), max);
     /// ```
-    fn par_bytes(&self) -> Bytes<'_> {
-        Bytes {
-            chars: self.as_parallel_string(),
-        }
-    }
+    fn par_bytes(&self) -> Bytes<'_> { unreachable!() 
+
+
+
+}
 
     /// Returns a parallel iterator over a string encoded as UTF-16.
     ///
@@ -128,11 +128,11 @@ pub trait ParallelString {
     /// let utf16_len = text.par_encode_utf16().count();
     /// assert!(utf16_len <= utf8_len);
     /// ```
-    fn par_encode_utf16(&self) -> EncodeUtf16<'_> {
-        EncodeUtf16 {
-            chars: self.as_parallel_string(),
-        }
-    }
+    fn par_encode_utf16(&self) -> EncodeUtf16<'_> { unreachable!() 
+
+
+
+}
 
     /// Returns a parallel iterator over substrings separated by a
     /// given character or predicate, similar to `str::split`.
@@ -151,9 +151,9 @@ pub trait ParallelString {
     ///    .sum();
     /// assert_eq!(10, total);
     /// ```
-    fn par_split<P: Pattern>(&self, separator: P) -> Split<'_, P> {
-        Split::new(self.as_parallel_string(), separator)
-    }
+    fn par_split<P: Pattern>(&self, separator: P) -> Split<'_, P> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over substrings separated by a
     /// given character or predicate, keeping the matched part as a terminator
@@ -172,9 +172,9 @@ pub trait ParallelString {
     ///    .collect();
     /// assert_eq!(lines, ["Mary had a little lamb\n", "little lamb\n", "little lamb."]);
     /// ```
-    fn par_split_inclusive<P: Pattern>(&self, separator: P) -> SplitInclusive<'_, P> {
-        SplitInclusive::new(self.as_parallel_string(), separator)
-    }
+    fn par_split_inclusive<P: Pattern>(&self, separator: P) -> SplitInclusive<'_, P> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over substrings terminated by a
     /// given character or predicate, similar to `str::split_terminator`.
@@ -194,9 +194,9 @@ pub trait ParallelString {
     ///     .collect();
     /// assert_eq!(vec!["", "", "1 + 3", " * 2"], parts);
     /// ```
-    fn par_split_terminator<P: Pattern>(&self, terminator: P) -> SplitTerminator<'_, P> {
-        SplitTerminator::new(self.as_parallel_string(), terminator)
-    }
+    fn par_split_terminator<P: Pattern>(&self, terminator: P) -> SplitTerminator<'_, P> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over the lines of a string, ending with an
     /// optional carriage return and with a newline (`\r\n` or just `\n`).
@@ -213,9 +213,9 @@ pub trait ParallelString {
     ///     .collect();
     /// assert_eq!(vec![11, 7], lengths);
     /// ```
-    fn par_lines(&self) -> Lines<'_> {
-        Lines(self.as_parallel_string())
-    }
+    fn par_lines(&self) -> Lines<'_> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over the sub-slices of a string that are
     /// separated by any amount of whitespace.
@@ -252,9 +252,9 @@ pub trait ParallelString {
     /// assert_eq!("".par_split_whitespace().count(), 0);
     /// assert_eq!("   ".par_split_whitespace().count(), 0);
     /// ```
-    fn par_split_whitespace(&self) -> SplitWhitespace<'_> {
-        SplitWhitespace(self.as_parallel_string())
-    }
+    fn par_split_whitespace(&self) -> SplitWhitespace<'_> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over the sub-slices of a string that are
     /// separated by any amount of ASCII whitespace.
@@ -289,9 +289,9 @@ pub trait ParallelString {
     /// assert_eq!("".par_split_whitespace().count(), 0);
     /// assert_eq!("   ".par_split_whitespace().count(), 0);
     /// ```
-    fn par_split_ascii_whitespace(&self) -> SplitAsciiWhitespace<'_> {
-        SplitAsciiWhitespace(self.as_parallel_string())
-    }
+    fn par_split_ascii_whitespace(&self) -> SplitAsciiWhitespace<'_> { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over substrings that match a
     /// given character or predicate, similar to `str::matches`.
@@ -310,12 +310,12 @@ pub trait ParallelString {
     ///    .sum();
     /// assert_eq!(10, total);
     /// ```
-    fn par_matches<P: Pattern>(&self, pattern: P) -> Matches<'_, P> {
-        Matches {
-            chars: self.as_parallel_string(),
-            pattern,
-        }
-    }
+    fn par_matches<P: Pattern>(&self, pattern: P) -> Matches<'_, P> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over substrings that match a given character
     /// or predicate, with their positions, similar to `str::match_indices`.
@@ -333,19 +333,19 @@ pub trait ParallelString {
     ///    .collect();
     /// assert_eq!(digits, vec![(0, "1"), (3, "2"), (14, "3"), (17, "4")]);
     /// ```
-    fn par_match_indices<P: Pattern>(&self, pattern: P) -> MatchIndices<'_, P> {
-        MatchIndices {
-            chars: self.as_parallel_string(),
-            pattern,
-        }
-    }
+    fn par_match_indices<P: Pattern>(&self, pattern: P) -> MatchIndices<'_, P> { unreachable!() 
+
+
+
+
+}
 }
 
 impl ParallelString for str {
     #[inline]
-    fn as_parallel_string(&self) -> &str {
-        self
-    }
+    fn as_parallel_string(&self) -> &str { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -478,30 +478,30 @@ impl<'ch> ParallelIterator for Chars<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge_unindexed(CharsProducer { chars: self.chars }, consumer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'ch> UnindexedProducer for CharsProducer<'ch> {
     type Item = char;
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                CharsProducer { chars: left },
-                Some(CharsProducer { chars: right }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        folder.consume_iter(self.chars.chars())
-    }
+    { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -523,41 +523,41 @@ impl<'ch> ParallelIterator for CharIndices<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = CharIndicesProducer {
-            index: 0,
-            chars: self.chars,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'ch> UnindexedProducer for CharIndicesProducer<'ch> {
     type Item = (usize, char);
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                CharIndicesProducer {
-                    chars: left,
-                    ..self
-                },
-                Some(CharIndicesProducer {
-                    chars: right,
-                    index: self.index + left.len(),
-                }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        let base = self.index;
-        folder.consume_iter(self.chars.char_indices().map(offset(base)))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -578,30 +578,30 @@ impl<'ch> ParallelIterator for Bytes<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge_unindexed(BytesProducer { chars: self.chars }, consumer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'ch> UnindexedProducer for BytesProducer<'ch> {
     type Item = u8;
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                BytesProducer { chars: left },
-                Some(BytesProducer { chars: right }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        folder.consume_iter(self.chars.bytes())
-    }
+    { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -622,30 +622,30 @@ impl<'ch> ParallelIterator for EncodeUtf16<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge_unindexed(EncodeUtf16Producer { chars: self.chars }, consumer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'ch> UnindexedProducer for EncodeUtf16Producer<'ch> {
     type Item = u16;
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                EncodeUtf16Producer { chars: left },
-                Some(EncodeUtf16Producer { chars: right }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        folder.consume_iter(self.chars.encode_utf16())
-    }
+    { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -658,9 +658,9 @@ pub struct Split<'ch, P: Pattern> {
 }
 
 impl<'ch, P: Pattern> Split<'ch, P> {
-    fn new(chars: &'ch str, separator: P) -> Self {
-        Split { chars, separator }
-    }
+    fn new(chars: &'ch str, separator: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<'ch, P: Pattern> ParallelIterator for Split<'ch, P> {
@@ -669,55 +669,55 @@ impl<'ch, P: Pattern> ParallelIterator for Split<'ch, P> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitProducer::new(self.chars, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Implement support for `SplitProducer`.
 impl<P: Pattern> Fissile<P> for &str {
-    fn length(&self) -> usize {
-        self.len()
-    }
+    fn length(&self) -> usize { unreachable!() 
 
-    fn midpoint(&self, end: usize) -> usize {
-        // First find a suitable UTF-8 boundary.
-        find_char_midpoint(&self[..end])
-    }
+}
 
-    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> {
-        separator.find_in(&self[start..end])
-    }
+    fn midpoint(&self, end: usize) -> usize { unreachable!() 
 
-    fn rfind(&self, separator: &P, end: usize) -> Option<usize> {
-        separator.rfind_in(&self[..end])
-    }
 
-    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) {
-        if INCL {
-            // include the separator in the left side
-            let separator = self[index..].chars().next().unwrap();
-            self.split_at(index + separator.len_utf8())
-        } else {
-            let (left, right) = self.split_at(index);
-            let mut right_iter = right.chars();
-            right_iter.next(); // skip the separator
-            (left, right_iter.as_str())
-        }
-    }
+}
+
+    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn rfind(&self, separator: &P, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_splits<F, const INCL: bool>(self, separator: &P, folder: F, skip_last: bool) -> F
     where
         F: Folder<Self>,
-    {
-        if INCL {
-            debug_assert!(!skip_last);
-            separator.fold_inclusive_splits(self, folder)
-        } else {
-            separator.fold_splits(self, folder, skip_last)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -730,9 +730,9 @@ pub struct SplitInclusive<'ch, P: Pattern> {
 }
 
 impl<'ch, P: Pattern> SplitInclusive<'ch, P> {
-    fn new(chars: &'ch str, separator: P) -> Self {
-        SplitInclusive { chars, separator }
-    }
+    fn new(chars: &'ch str, separator: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<'ch, P: Pattern> ParallelIterator for SplitInclusive<'ch, P> {
@@ -741,10 +741,10 @@ impl<'ch, P: Pattern> ParallelIterator for SplitInclusive<'ch, P> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitInclusiveProducer::new_incl(self.chars, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -762,18 +762,18 @@ struct SplitTerminatorProducer<'ch, 'sep, P: Pattern> {
 }
 
 impl<'ch, P: Pattern> SplitTerminator<'ch, P> {
-    fn new(chars: &'ch str, terminator: P) -> Self {
-        SplitTerminator { chars, terminator }
-    }
+    fn new(chars: &'ch str, terminator: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<'ch, 'sep, P: Pattern + 'sep> SplitTerminatorProducer<'ch, 'sep, P> {
-    fn new(chars: &'ch str, terminator: &'sep P) -> Self {
-        SplitTerminatorProducer {
-            splitter: SplitProducer::new(chars, terminator),
-            skip_last: chars.is_empty() || terminator.is_suffix_of(chars),
-        }
-    }
+    fn new(chars: &'ch str, terminator: &'sep P) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'ch, P: Pattern> ParallelIterator for SplitTerminator<'ch, P> {
@@ -782,35 +782,35 @@ impl<'ch, P: Pattern> ParallelIterator for SplitTerminator<'ch, P> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitTerminatorProducer::new(self.chars, &self.terminator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<'ch, 'sep, P: Pattern + 'sep> UnindexedProducer for SplitTerminatorProducer<'ch, 'sep, P> {
     type Item = &'ch str;
 
-    fn split(mut self) -> (Self, Option<Self>) {
-        let (left, right) = self.splitter.split();
-        self.splitter = left;
-        let right = right.map(|right| {
-            let skip_last = self.skip_last;
-            self.skip_last = false;
-            SplitTerminatorProducer {
-                splitter: right,
-                skip_last,
-            }
-        });
-        (self, right)
-    }
+    fn split(mut self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        self.splitter.fold_with(folder, self.skip_last)
-    }
+    { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -820,8 +820,8 @@ impl<'ch, 'sep, P: Pattern + 'sep> UnindexedProducer for SplitTerminatorProducer
 pub struct Lines<'ch>(&'ch str);
 
 #[inline]
-fn no_carriage_return(line: &str) -> &str {
-    line.strip_suffix('\r').unwrap_or(line)
+fn no_carriage_return(line: &str) -> &str { unreachable!() 
+
 }
 
 impl<'ch> ParallelIterator for Lines<'ch> {
@@ -830,12 +830,12 @@ impl<'ch> ParallelIterator for Lines<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.0
-            .par_split_terminator('\n')
-            .map(no_carriage_return)
-            .drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -845,8 +845,8 @@ impl<'ch> ParallelIterator for Lines<'ch> {
 pub struct SplitWhitespace<'ch>(&'ch str);
 
 #[inline]
-fn not_empty(s: &&str) -> bool {
-    !s.is_empty()
+fn not_empty(s: &&str) -> bool { unreachable!() 
+
 }
 
 impl<'ch> ParallelIterator for SplitWhitespace<'ch> {
@@ -855,12 +855,12 @@ impl<'ch> ParallelIterator for SplitWhitespace<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.0
-            .par_split(char::is_whitespace)
-            .filter(not_empty)
-            .drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -870,8 +870,8 @@ impl<'ch> ParallelIterator for SplitWhitespace<'ch> {
 pub struct SplitAsciiWhitespace<'ch>(&'ch str);
 
 #[inline]
-fn is_ascii_whitespace(c: char) -> bool {
-    c.is_ascii_whitespace()
+fn is_ascii_whitespace(c: char) -> bool { unreachable!() 
+
 }
 
 impl<'ch> ParallelIterator for SplitAsciiWhitespace<'ch> {
@@ -880,12 +880,12 @@ impl<'ch> ParallelIterator for SplitAsciiWhitespace<'ch> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.0
-            .par_split(is_ascii_whitespace)
-            .filter(not_empty)
-            .drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -908,40 +908,40 @@ impl<'ch, P: Pattern> ParallelIterator for Matches<'ch, P> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = MatchesProducer {
-            chars: self.chars,
-            pattern: &self.pattern,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'ch, 'pat, P: Pattern> UnindexedProducer for MatchesProducer<'ch, 'pat, P> {
     type Item = &'ch str;
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                MatchesProducer {
-                    chars: left,
-                    ..self
-                },
-                Some(MatchesProducer {
-                    chars: right,
-                    ..self
-                }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        self.pattern.fold_matches(self.chars, folder)
-    }
+    { unreachable!() 
+
+}
 }
 
 // /////////////////////////////////////////////////////////////////////////
@@ -965,41 +965,41 @@ impl<'ch, P: Pattern> ParallelIterator for MatchIndices<'ch, P> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = MatchIndicesProducer {
-            index: 0,
-            chars: self.chars,
-            pattern: &self.pattern,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'ch, 'pat, P: Pattern> UnindexedProducer for MatchIndicesProducer<'ch, 'pat, P> {
     type Item = (usize, &'ch str);
 
-    fn split(self) -> (Self, Option<Self>) {
-        match split(self.chars) {
-            Some((left, right)) => (
-                MatchIndicesProducer {
-                    chars: left,
-                    ..self
-                },
-                Some(MatchIndicesProducer {
-                    chars: right,
-                    index: self.index + left.len(),
-                    ..self
-                }),
-            ),
-            None => (self, None),
-        }
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        self.pattern
-            .fold_match_indices(self.chars, folder, self.index)
-    }
+    { unreachable!() 
+
+
+}
 }

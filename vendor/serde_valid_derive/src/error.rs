@@ -159,9 +159,9 @@ impl Error {
     }
 
     #[allow(dead_code)]
-    pub fn macro_debug<Message: Into<String>>(span: proc_macro2::Span, message: Message) -> Self {
-        Error::new(span, message)
-    }
+    pub fn macro_debug<Message: Into<String>>(span: proc_macro2::Span, message: Message) -> Self { unreachable!() 
+
+}
 
     pub fn unit_struct_not_supported(input: &syn::DeriveInput) -> Self {
         Self::new(
@@ -188,12 +188,12 @@ impl Error {
     pub fn meta_path_custom_message_need_value(
         path: &syn::Path,
         custom_message_type: &str,
-    ) -> Self {
-        Self::new(
-            path.span(),
-            format!("#[validate(..., {custom_message_type}(???))] needs custom message path."),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub fn meta_list_validation_need_value(path: &syn::Path, validation_type: &str) -> Self {
         Self::new(
@@ -205,12 +205,12 @@ impl Error {
     pub fn meta_list_custom_message_need_value(
         path: &syn::Path,
         custom_message_type: &str,
-    ) -> Self {
-        Self::new(
-            path.span(),
-            format!("#[validate(..., {custom_message_type}(???, ...))] needs custom message list."),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub fn meta_name_value_validation_need_value(path: &syn::Path, validation_type: &str) -> Self {
         Self::new(
@@ -354,81 +354,81 @@ impl Error {
     }
 
     #[cfg(feature = "fluent")]
-    pub fn fluent_need_item(message_type: &MetaListCustomMessage, path: &syn::Path) -> Self {
-        Self::new(
-            path.span(),
-            format!("`{}` needs items.", message_type.name()),
-        )
-    }
+    pub fn fluent_need_item(message_type: &MetaListCustomMessage, path: &syn::Path) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
     pub fn fluent_allow_key(
         message_type: &MetaListCustomMessage,
         nested_meta: &crate::types::NestedMeta,
-    ) -> Self {
-        Self::new(
-            nested_meta.span(),
-            format!(
-                "#[validate(..., {}(???, ...))] allows only fluent key str",
-                message_type.name()
-            ),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
     pub fn fluent_allow_args(
         message_type: &MetaListCustomMessage,
         nested_meta: &crate::types::NestedMeta,
-    ) -> Self {
-        Self::new(
-            nested_meta.span(),
-            format!(
-                "#[validate(..., {}(..., ???))] allows only fluent args key value.",
-                message_type.name()
-            ),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
-    pub fn l10n_need_fn_call(expr: &syn::Expr) -> Self {
-        Self::new(
-            expr.span(),
-            "#[validate(..., message_l10n = ???)] needs fn calling.".to_string(),
-        )
-    }
+    pub fn l10n_need_fn_call(expr: &syn::Expr) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
-    pub fn l10n_fn_name_not_allow(fn_name: &syn::Expr) -> Self {
-        Self::new(
-            fn_name.span(),
-            "#[validate(..., message_l10n = ???(...))] allows only \"fluent\".".to_string(),
-        )
-    }
+    pub fn l10n_fn_name_not_allow(fn_name: &syn::Expr) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
-    pub fn fluent_id_must_be_str_lit(expr: &syn::Expr) -> Self {
-        Self::new(
-            expr.span(),
-            "#[validate(..., message_l10n = fluent(???, ...))] allow only string literal of the fluent id.",
-        )
-    }
+    pub fn fluent_id_must_be_str_lit(expr: &syn::Expr) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
-    pub fn fluent_id_not_found(paren: &syn::token::Paren) -> Self {
-        Self::new(
-            paren.span.span(),
-            "#[validate(..., message_l10n = fluent(???))] need the fluent id.",
-        )
-    }
+    pub fn fluent_id_not_found(paren: &syn::token::Paren) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "fluent")]
-    pub fn fluent_allow_arg(expr: &syn::Expr) -> Self {
-        Self::new(
-            expr.span(),
-            "#[validate(..., message_l10n = fluent(..., ???))] allows only \"key=value\" of the fluent arg."
-                .to_string(),
-        )
-    }
+    pub fn fluent_allow_arg(expr: &syn::Expr) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     pub fn literal_only(span: impl Spanned) -> Self {
         Self::new(span.span(), "Allow literal only.")

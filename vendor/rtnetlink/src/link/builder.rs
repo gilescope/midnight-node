@@ -40,14 +40,14 @@ pub struct LinkUnspec;
 
 impl LinkUnspec {
     /// Equal to `LinkMessageBuilder::<LinkUnspec>::default().index()`
-    pub fn new_with_index(index: u32) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkUnspec>::default().index(index)
-    }
+    pub fn new_with_index(index: u32) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 
     /// Equal to `LinkMessageBuilder::<LinkUnspec>::default().name()`
-    pub fn new_with_name(name: &str) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkUnspec>::default().name(name.to_string())
-    }
+    pub fn new_with_name(name: &str) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -65,199 +65,199 @@ pub struct LinkMessageBuilder<T> {
 }
 
 impl<T> Default for LinkMessageBuilder<T> {
-    fn default() -> Self {
-        Self {
-            header: Default::default(),
-            info_kind: None,
-            info_data: Default::default(),
-            extra_attriutes: Default::default(),
-            port_kind: None,
-            port_data: None,
-            _phantom: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> LinkMessageBuilder<T> {
-    pub fn new_with_info_kind(info_kind: InfoKind) -> Self {
-        Self {
-            info_kind: Some(info_kind),
-            ..Default::default()
-        }
-    }
+    pub fn new_with_info_kind(info_kind: InfoKind) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set arbitrary [LinkHeader]
-    pub fn set_header(self, header: LinkHeader) -> Self {
-        let mut ret = self;
-        ret.header = header;
-        ret
-    }
+    pub fn set_header(self, header: LinkHeader) -> Self { unreachable!() 
+
+
+
+}
 
     /// Append arbitrary [LinkAttribute]
-    pub fn append_extra_attribute(self, link_attr: LinkAttribute) -> Self {
-        let mut ret = self;
-        ret.extra_attriutes.push(link_attr);
-        ret
-    }
+    pub fn append_extra_attribute(self, link_attr: LinkAttribute) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set arbitrary [InfoData]
-    pub fn set_info_data(self, info_data: InfoData) -> Self {
-        let mut ret = self;
-        ret.info_data = Some(info_data);
-        ret
-    }
+    pub fn set_info_data(self, info_data: InfoData) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set the link up (equivalent to `ip link set dev DEV up`)
-    pub fn up(self) -> Self {
-        let mut ret = self;
-        ret.header.flags |= LinkFlags::Up;
-        ret.header.change_mask |= LinkFlags::Up;
-        ret
-    }
+    pub fn up(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Set the link down (equivalent to `ip link set dev DEV down`)
-    pub fn down(self) -> Self {
-        let mut ret = self;
-        ret.header.flags.remove(LinkFlags::Up);
-        ret.header.change_mask |= LinkFlags::Up;
-        ret
-    }
+    pub fn down(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Enable or disable promiscious mode of the link with the given index
     /// (equivalent to `ip link set dev DEV promisc on/off`)
-    pub fn promiscuous(self, enable: bool) -> Self {
-        let mut ret = self;
-        if enable {
-            ret.header.flags |= LinkFlags::Promisc;
-        } else {
-            ret.header.flags.remove(LinkFlags::Promisc);
-        }
-        ret.header.change_mask |= LinkFlags::Promisc;
-        ret
-    }
+    pub fn promiscuous(self, enable: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Enable or disable the ARP protocol of the link with the given index
     /// (equivalent to `ip link set dev DEV arp on/off`)
-    pub fn arp(self, enable: bool) -> Self {
-        let mut ret = self;
-        if enable {
-            ret.header.flags.remove(LinkFlags::Noarp);
-        } else {
-            ret.header.flags |= LinkFlags::Noarp;
-        }
-        ret.header.change_mask |= LinkFlags::Noarp;
-        ret
-    }
+    pub fn arp(self, enable: bool) -> Self { unreachable!() 
 
-    pub fn name(self, name: String) -> Self {
-        self.append_extra_attribute(LinkAttribute::IfName(name))
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn name(self, name: String) -> Self { unreachable!() 
+
+}
 
     /// Set the mtu of the link with the given index (equivalent to
     /// `ip link set DEV mtu MTU`)
-    pub fn mtu(self, mtu: u32) -> Self {
-        self.append_extra_attribute(LinkAttribute::Mtu(mtu))
-    }
+    pub fn mtu(self, mtu: u32) -> Self { unreachable!() 
+
+}
 
     /// Kernel index number of interface, used for querying, modifying or
     /// deleting existing interface.
-    pub fn index(self, index: u32) -> Self {
-        let mut ret = self;
-        ret.header.index = index;
-        ret
-    }
+    pub fn index(self, index: u32) -> Self { unreachable!() 
 
-    pub fn interface_family(self, family: AddressFamily) -> Self {
-        let mut ret = self;
-        ret.header.interface_family = family;
-        ret
-    }
+
+
+}
+
+    pub fn interface_family(self, family: AddressFamily) -> Self { unreachable!() 
+
+
+
+}
 
     /// Define the hardware address of the link when creating it (equivalent to
     /// `ip link add NAME address ADDRESS`)
-    pub fn address(self, address: Vec<u8>) -> Self {
-        self.append_extra_attribute(LinkAttribute::Address(address))
-    }
+    pub fn address(self, address: Vec<u8>) -> Self { unreachable!() 
+
+}
 
     /// Move this network device into the network namespace of the process with
     /// the given `pid`.
-    pub fn setns_by_pid(self, pid: u32) -> Self {
-        self.append_extra_attribute(LinkAttribute::NetNsPid(pid))
-    }
+    pub fn setns_by_pid(self, pid: u32) -> Self { unreachable!() 
+
+}
 
     /// Move this network device into the network namespace corresponding to the
     /// given file descriptor.
-    pub fn setns_by_fd(self, fd: RawFd) -> Self {
-        self.append_extra_attribute(LinkAttribute::NetNsFd(fd))
-    }
+    pub fn setns_by_fd(self, fd: RawFd) -> Self { unreachable!() 
+
+}
 
     /// The physical device to act operate on. (e.g. the parent interface of
     /// VLAN/VxLAN)
-    pub fn link(self, index: u32) -> Self {
-        self.append_extra_attribute(LinkAttribute::Link(index))
-    }
+    pub fn link(self, index: u32) -> Self { unreachable!() 
+
+}
 
     /// Define controller interface index (similar to
     /// ip link set NAME master CONTROLLER_NAME)
-    pub fn controller(self, ctrl_index: u32) -> Self {
-        self.append_extra_attribute(LinkAttribute::Controller(ctrl_index))
-    }
+    pub fn controller(self, ctrl_index: u32) -> Self { unreachable!() 
+
+}
 
     /// Detach the link from its _controller_. This is equivalent to `ip link
     /// set LINK nomaster`. To succeed, the link that is being detached must be
     /// UP.
-    pub fn nocontroller(self) -> Self {
-        self.append_extra_attribute(LinkAttribute::Controller(0))
-    }
+    pub fn nocontroller(self) -> Self { unreachable!() 
 
-    pub fn set_port_kind(self, port_kind: InfoPortKind) -> Self {
-        let mut ret = self;
-        ret.port_kind = Some(port_kind);
-        ret
-    }
+}
+
+    pub fn set_port_kind(self, port_kind: InfoPortKind) -> Self { unreachable!() 
+
+
+
+}
 
     /// Include port settings.
     /// The [LinkBondPort] and [LinkBridgePort] are the helper
-    pub fn set_port_data(self, port_data: InfoPortData) -> Self {
-        let mut ret = self;
-        ret.port_data = Some(port_data);
-        ret
-    }
+    pub fn set_port_data(self, port_data: InfoPortData) -> Self { unreachable!() 
 
-    pub fn build(self) -> LinkMessage {
-        let mut message = LinkMessage::default();
-        message.header = self.header;
 
-        if !self.extra_attriutes.is_empty() {
-            message.attributes = self.extra_attriutes;
-        }
 
-        let mut link_infos: Vec<LinkInfo> = Vec::new();
-        if let Some(info_kind) = self.info_kind {
-            link_infos.push(LinkInfo::Kind(info_kind));
-        }
-        if let Some(info_data) = self.info_data {
-            link_infos.push(LinkInfo::Data(info_data));
-        }
+}
 
-        if let Some(port_kind) = self.port_kind {
-            link_infos.push(LinkInfo::PortKind(port_kind));
-        }
+    pub fn build(self) -> LinkMessage { unreachable!() 
 
-        if let Some(port_data) = self.port_data {
-            link_infos.push(LinkInfo::PortData(port_data));
-        }
 
-        if !link_infos.is_empty() {
-            message.attributes.push(LinkAttribute::LinkInfo(link_infos));
-        }
 
-        message
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl LinkMessageBuilder<LinkUnspec> {
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }

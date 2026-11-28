@@ -46,30 +46,30 @@ impl Hash for PrimitiveDateTime {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.as_i128().hash(state);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl PartialEq for PrimitiveDateTime {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.as_i128().eq(&other.as_i128())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for PrimitiveDateTime {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for PrimitiveDateTime {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_i128().cmp(&other.as_i128())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl PrimitiveDateTime {
@@ -1047,9 +1047,9 @@ impl PrimitiveDateTime {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `PrimitiveDateTime` using the provided [format
     /// description](crate::format_description).
@@ -1065,9 +1065,9 @@ impl PrimitiveDateTime {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -1089,45 +1089,45 @@ impl PrimitiveDateTime {
     pub fn parse(
         input: &str,
         description: &(impl Parsable + ?Sized),
-    ) -> Result<Self, error::Parse> {
-        description.parse_primitive_date_time(input.as_bytes())
-    }
+    ) -> Result<Self, error::Parse> { unreachable!() 
+
+}
 }
 
 impl SmartDisplay for PrimitiveDateTime {
     type Metadata = ();
 
     #[inline]
-    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> {
-        let width = smart_display::padded_width_of!(self.date, " ", self.time);
-        Metadata::new(width, self, ())
-    }
+    fn metadata(&self, _: FormatterOptions) -> Metadata<'_, Self> { unreachable!() 
+
+
+}
 
     #[inline]
     fn fmt_with_metadata(
         &self,
         f: &mut fmt::Formatter<'_>,
         metadata: Metadata<Self>,
-    ) -> fmt::Result {
-        f.pad_with_width(
-            metadata.unpadded_width(),
-            format_args!("{} {}", self.date, self.time),
-        )
-    }
+    ) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for PrimitiveDateTime {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        SmartDisplay::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for PrimitiveDateTime {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for PrimitiveDateTime {
@@ -1138,10 +1138,10 @@ impl Add<Duration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: Duration) -> Self::Output {
-        self.checked_add(duration)
-            .expect("resulting value is out of range")
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Add<StdDuration> for PrimitiveDateTime {
@@ -1152,20 +1152,20 @@ impl Add<StdDuration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        let (is_next_day, time) = self.time.adjusting_add_std(duration);
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
 
-        Self {
-            date: if is_next_day {
-                (self.date + duration)
-                    .next_day()
-                    .expect("resulting value is out of range")
-            } else {
-                self.date + duration
-            },
-            time,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AddAssign<Duration> for PrimitiveDateTime {
@@ -1174,9 +1174,9 @@ impl AddAssign<Duration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, duration: Duration) {
-        *self = *self + duration;
-    }
+    fn add_assign(&mut self, duration: Duration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for PrimitiveDateTime {
@@ -1185,9 +1185,9 @@ impl AddAssign<StdDuration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, duration: StdDuration) {
-        *self = *self + duration;
-    }
+    fn add_assign(&mut self, duration: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for PrimitiveDateTime {
@@ -1198,10 +1198,10 @@ impl Sub<Duration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: Duration) -> Self::Output {
-        self.checked_sub(duration)
-            .expect("resulting value is out of range")
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<StdDuration> for PrimitiveDateTime {
@@ -1212,20 +1212,20 @@ impl Sub<StdDuration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        let (is_previous_day, time) = self.time.adjusting_sub_std(duration);
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
 
-        Self {
-            date: if is_previous_day {
-                (self.date - duration)
-                    .previous_day()
-                    .expect("resulting value is out of range")
-            } else {
-                self.date - duration
-            },
-            time,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SubAssign<Duration> for PrimitiveDateTime {
@@ -1234,9 +1234,9 @@ impl SubAssign<Duration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, duration: Duration) {
-        *self = *self - duration;
-    }
+    fn sub_assign(&mut self, duration: Duration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for PrimitiveDateTime {
@@ -1245,9 +1245,9 @@ impl SubAssign<StdDuration> for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, duration: StdDuration) {
-        *self = *self - duration;
-    }
+    fn sub_assign(&mut self, duration: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub for PrimitiveDateTime {
@@ -1258,7 +1258,7 @@ impl Sub for PrimitiveDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Self) -> Self::Output {
-        (self.date - rhs.date) + (self.time - rhs.time)
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }

@@ -153,258 +153,258 @@ mod markdown {
     }
 
     impl MarkdownWriter {
-        fn newline(&mut self) {
-            self.reset();
-            self.output.push('\n');
-            self.dirty_line = false;
-        }
-        fn endline(&mut self) {
-            if self.dirty_line {
-                self.newline();
-            }
-        }
-        fn new_paragraph(&mut self) {
-            self.endline();
-            self.hanging_paragraph = true;
-        }
+        fn newline(&mut self) { unreachable!() 
 
-        fn write_fmt(&mut self, arguments: fmt::Arguments<'_>) {
-            if self.hanging_paragraph {
-                self.hanging_paragraph = false;
-                self.newline();
-            }
-            if !self.dirty_line {
-                self.output.push_str(&self.prefix);
-                self.apply_styles();
-                self.dirty_line = true;
-            }
-            self.output.write_fmt(arguments).unwrap();
-        }
 
-        fn start_link(&mut self, dest_url: pulldown_cmark::CowStr<'_>) {
-            write!(self, "\x1B]8;;{dest_url}\x1B\\");
-        }
-        fn end_link(&mut self) {
-            write!(self, "\x1B]8;;\x1B\\");
-        }
 
-        fn start_style(&mut self, style: Style) {
-            self.styles.push(style);
-            write!(self, "{style}");
-        }
-        fn end_style(&mut self, style: Style) {
-            let last_style = self.styles.pop();
-            debug_assert_eq!(last_style.unwrap(), style);
+}
+        fn endline(&mut self) { unreachable!() 
 
-            write!(self, "{Reset}");
-            self.apply_styles();
-        }
 
-        fn reset(&mut self) {
-            write!(self, "{Reset}");
-        }
 
-        fn apply_styles(&mut self) {
-            // Reapplying all, because anstyle doesn't support merging styles
-            // (probably because the ambiguity around colors)
-            // TODO If we decide not to support any colors, we can replace this with
-            // anstyle::Effects and remove the need for applying them all individually.
-            for style in &self.styles {
-                write!(self.output, "{style}").unwrap();
-            }
-        }
+}
+        fn new_paragraph(&mut self) { unreachable!() 
 
-        fn remove_prefix(&mut self, quote_prefix: &str) {
-            debug_assert!(self.prefix.ends_with(quote_prefix));
-            let new_len = self.prefix.len() - quote_prefix.len();
-            self.prefix.truncate(new_len);
-        }
 
-        fn add_prefix(&mut self, quote_prefix: &str) {
-            if self.hanging_paragraph {
-                self.hanging_paragraph = false;
-                self.newline();
-            }
-            self.prefix += quote_prefix;
-        }
+}
+
+        fn write_fmt(&mut self, arguments: fmt::Arguments<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+        fn start_link(&mut self, dest_url: pulldown_cmark::CowStr<'_>) { unreachable!() 
+
+}
+        fn end_link(&mut self) { unreachable!() 
+
+}
+
+        fn start_style(&mut self, style: Style) { unreachable!() 
+
+
+}
+        fn end_style(&mut self, style: Style) { unreachable!() 
+
+
+
+
+
+}
+
+        fn reset(&mut self) { unreachable!() 
+
+}
+
+        fn apply_styles(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
+
+        fn remove_prefix(&mut self, quote_prefix: &str) { unreachable!() 
+
+
+
+}
+
+        fn add_prefix(&mut self, quote_prefix: &str) { unreachable!() 
+
+
+
+
+
+}
     }
 
-    pub(super) fn parse_markdown(input: &[String]) -> (String, Option<String>) {
-        // Markdown Configuration
-        let parsing_options = Options::ENABLE_STRIKETHROUGH;
-        // Minimal Styling for now, because we cannot configure it
-        let style_heading = Style::new().bold().underline();
-        let style_emphasis = Style::new().italic();
-        let style_strong = Style::new().bold();
-        let style_strike_through = Style::new().strikethrough();
-        let style_link = Style::new().underline();
-        let style_code = Style::new().bold();
-        let list_symbol = '-';
-        let quote_prefix = "| ";
-        let indentation = "  ";
+    pub(super) fn parse_markdown(input: &[String]) -> (String, Option<String>) { unreachable!() 
 
-        let input = input.join("\n");
-        let input = Parser::new_ext(&input, parsing_options);
 
-        let mut short = None;
-        let mut has_details = false;
 
-        let mut writer = MarkdownWriter::default();
 
-        let mut list_indices = Vec::new();
 
-        for event in input {
-            if short.is_some() {
-                has_details = true;
-            }
-            match event {
-                Event::Start(Tag::Paragraph) => { /* nothing to do */ }
-                Event::End(TagEnd::Paragraph) => {
-                    if short.is_none() {
-                        short = Some(writer.output.trim().to_owned());
-                    }
-                    writer.new_paragraph();
-                }
 
-                Event::Start(Tag::Heading { .. }) => writer.start_style(style_heading),
-                Event::End(TagEnd::Heading(..)) => {
-                    writer.end_style(style_heading);
-                    writer.new_paragraph();
-                }
 
-                Event::Start(Tag::Image { .. } | Tag::HtmlBlock) => { /* IGNORED */ }
-                Event::End(TagEnd::Image) => { /* IGNORED */ }
-                Event::End(TagEnd::HtmlBlock) => writer.new_paragraph(),
 
-                Event::Start(Tag::BlockQuote(_)) => writer.add_prefix(quote_prefix),
-                Event::End(TagEnd::BlockQuote(_)) => {
-                    writer.remove_prefix(quote_prefix);
-                    writer.new_paragraph();
-                }
 
-                Event::Start(Tag::CodeBlock(_)) => {
-                    writer.add_prefix(indentation);
-                    writer.start_style(style_code);
-                }
-                Event::End(TagEnd::CodeBlock) => {
-                    writer.remove_prefix(indentation);
-                    writer.end_style(style_code);
-                    writer.dirty_line = false;
-                    writer.hanging_paragraph = true;
-                }
 
-                Event::Start(Tag::List(list_start)) => {
-                    list_indices.push(list_start);
-                    writer.endline();
-                }
-                Event::End(TagEnd::List(_)) => {
-                    let list = list_indices.pop();
-                    debug_assert!(list.is_some());
-                    if list_indices.is_empty() {
-                        writer.new_paragraph();
-                    }
-                }
-                Event::Start(Tag::Item) => {
-                    if let Some(Some(index)) = list_indices.last_mut() {
-                        write!(writer, "{index}. ");
-                        index.add_assign(1);
-                    } else {
-                        write!(writer, "{list_symbol} ");
-                    }
-                    writer.add_prefix(indentation);
-                }
-                Event::End(TagEnd::Item) => {
-                    writer.remove_prefix(indentation);
-                    writer.endline();
-                }
 
-                Event::Start(Tag::Emphasis) => writer.start_style(style_emphasis),
-                Event::End(TagEnd::Emphasis) => writer.end_style(style_emphasis),
-                Event::Start(Tag::Strong) => writer.start_style(style_strong),
-                Event::End(TagEnd::Strong) => writer.end_style(style_strong),
-                Event::Start(Tag::Strikethrough) => writer.start_style(style_strike_through),
-                Event::End(TagEnd::Strikethrough) => writer.end_style(style_strike_through),
 
-                Event::Start(Tag::Link { dest_url, .. }) => {
-                    writer.start_link(dest_url);
-                    writer.start_style(style_link);
-                }
-                Event::End(TagEnd::Link) => {
-                    writer.end_link();
-                    writer.end_style(style_link);
-                }
 
-                Event::Text(segment) => {
-                    // split into lines to support code blocks
-                    let mut lines = segment.lines();
-                    // `.lines()`  always returns at least one
-                    write!(writer, "{}", lines.next().unwrap());
-                    for line in lines {
-                        writer.endline();
-                        write!(writer, "{line}");
-                    }
-                    if segment.ends_with('\n') {
-                        writer.endline();
-                    }
-                }
 
-                Event::Code(code) => {
-                    writer.start_style(style_code);
-                    write!(writer, "{code}");
-                    writer.end_style(style_code);
-                }
 
-                // There is not really anything useful to do with block level html.
-                Event::Html(html) => write!(writer, "{html}"),
-                // At some point we could support custom tags like `<red>`
-                Event::InlineHtml(html) => write!(writer, "{html}"),
-                Event::SoftBreak => write!(writer, " "),
-                Event::HardBreak => writer.endline(),
 
-                Event::Rule => {
-                    writer.new_paragraph();
-                    write!(writer, "---");
-                    writer.new_paragraph();
-                }
 
-                // Markdown features currently not supported
-                Event::Start(
-                    Tag::FootnoteDefinition(_)
-                    | Tag::DefinitionList
-                    | Tag::DefinitionListTitle
-                    | Tag::DefinitionListDefinition
-                    | Tag::Table(_)
-                    | Tag::TableHead
-                    | Tag::TableRow
-                    | Tag::TableCell
-                    | Tag::MetadataBlock(_)
-                    | Tag::Superscript
-                    | Tag::Subscript,
-                )
-                | Event::End(
-                    TagEnd::FootnoteDefinition
-                    | TagEnd::DefinitionList
-                    | TagEnd::DefinitionListTitle
-                    | TagEnd::DefinitionListDefinition
-                    | TagEnd::Table
-                    | TagEnd::TableHead
-                    | TagEnd::TableRow
-                    | TagEnd::TableCell
-                    | TagEnd::MetadataBlock(_)
-                    | TagEnd::Superscript
-                    | TagEnd::Subscript,
-                )
-                | Event::InlineMath(_)
-                | Event::DisplayMath(_)
-                | Event::FootnoteReference(_)
-                | Event::TaskListMarker(_) => {
-                    unimplemented!("feature not enabled {event:?}")
-                }
-            }
-        }
-        let short = short.unwrap_or_else(|| writer.output.trim_end().to_owned());
-        let long = writer.output.trim_end();
-        let long = has_details.then(|| long.to_owned());
-        (short, long)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

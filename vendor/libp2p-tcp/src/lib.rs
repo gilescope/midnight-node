@@ -148,10 +148,10 @@ impl Config {
     }
 
     /// Configures the `IP_TTL` option for new sockets.
-    pub fn ttl(mut self, value: u32) -> Self {
-        self.ttl = Some(value);
-        self
-    }
+    pub fn ttl(mut self, value: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Configures the `TCP_NODELAY` option for new sockets.
     pub fn nodelay(mut self, value: bool) -> Self {
@@ -160,10 +160,10 @@ impl Config {
     }
 
     /// Configures the listen backlog for new listen sockets.
-    pub fn listen_backlog(mut self, backlog: u32) -> Self {
-        self.backlog = backlog;
-        self
-    }
+    pub fn listen_backlog(mut self, backlog: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Configures port reuse for local sockets, which implies
     /// reuse of listening ports for outgoing connections to
@@ -186,9 +186,9 @@ impl Config {
         since = "0.42.0",
         note = "This option does nothing now, since the port reuse policy is now decided on a per-connection basis by the behaviour. The function will be removed in a future release."
     )]
-    pub fn port_reuse(self, _port_reuse: bool) -> Self {
-        self
-    }
+    pub fn port_reuse(self, _port_reuse: bool) -> Self { unreachable!() 
+
+}
 
     fn create_socket(&self, socket_addr: SocketAddr, port_use: PortUse) -> io::Result<Socket> {
         let socket = Socket::new(

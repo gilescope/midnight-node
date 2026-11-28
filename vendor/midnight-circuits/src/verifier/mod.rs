@@ -73,46 +73,46 @@ pub struct AssignedVk<S: SelfEmulation> {
 impl<S: SelfEmulation> InnerValue for AssignedVk<S> {
     type Element = VerifyingKey<S>;
 
-    fn value(&self) -> Value<VerifyingKey<S>> {
-        unimplemented!(
-            "It is not possible to get a full verifying key out of an
-             AssignedVk, as the latter does not include fixed commitments."
-        )
-    }
+    fn value(&self) -> Value<VerifyingKey<S>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> Instantiable<S::F> for AssignedVk<S> {
-    fn as_public_input(vk: &VerifyingKey<S>) -> Vec<S::F> {
-        AssignedNative::<S::F>::as_public_input(&vk.transcript_repr())
-    }
+    fn as_public_input(vk: &VerifyingKey<S>) -> Vec<S::F> { unreachable!() 
+
+}
 
     /// Always returns `None`: [Self::as_public_input] encodes the verifying key
     /// as its `transcript_repr()`, which is not invertible.
-    fn from_public_input(_fields: &[S::F]) -> Option<VerifyingKey<S>> {
-        None
-    }
+    fn from_public_input(_fields: &[S::F]) -> Option<VerifyingKey<S>> { unreachable!() 
+
+}
 }
 
 /// Canonical name for the i-th verifying-key fixed commitment.
-pub fn fixed_commitment_name(prefix: &str, i: usize) -> String {
-    format!("{prefix}_fixed_com_{i}")
+pub fn fixed_commitment_name(prefix: &str, i: usize) -> String { unreachable!() 
+
 }
 
 /// Canonical name for the i-th verifying-key permutation commitment.
-pub fn perm_commitment_name(prefix: &str, i: usize) -> String {
-    format!("{prefix}_perm_com_{i}")
+pub fn perm_commitment_name(prefix: &str, i: usize) -> String { unreachable!() 
+
 }
 
 impl<S: SelfEmulation> AssignedVk<S> {
     /// Canonical name for the i-th fixed commitment of this AssignedVk.
-    fn fixed_commitment_name(&self, i: usize) -> String {
-        fixed_commitment_name(&self.vk_name, i)
-    }
+    fn fixed_commitment_name(&self, i: usize) -> String { unreachable!() 
+
+}
 
     /// Canonical name for the i-th perm commitment of this AssignedVk.
-    fn perm_commitment_name(&self, i: usize) -> String {
-        perm_commitment_name(&self.vk_name, i)
-    }
+    fn perm_commitment_name(&self, i: usize) -> String { unreachable!() 
+
+}
 }
 
 /// Extracts the fixed bases from the verifying key, indexed by their
@@ -120,23 +120,23 @@ impl<S: SelfEmulation> AssignedVk<S> {
 pub fn fixed_bases<S: SelfEmulation>(
     vk_name: &str,
     vk: &VerifyingKey<S>,
-) -> BTreeMap<String, S::C> {
-    let mut fixed_bases = BTreeMap::new();
+) -> BTreeMap<String, S::C> { unreachable!() 
 
-    fixed_bases.insert(String::from("-G"), -S::C::generator());
 
-    let fixed_commitments = vk.fixed_commitments();
-    let perm_commitments = vk.permutation().commitments();
 
-    for (i, com) in fixed_commitments.iter().enumerate() {
-        fixed_bases.insert(fixed_commitment_name(vk_name, i), *com);
-    }
 
-    for (i, com) in perm_commitments.iter().enumerate() {
-        fixed_bases.insert(perm_commitment_name(vk_name, i), *com);
-    }
 
-    fixed_bases
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The names of the fixed bases of a verifying key. This function is designed
@@ -146,22 +146,22 @@ pub fn fixed_base_names<S: SelfEmulation>(
     vk_name: &str,
     nb_fixed_commitments: usize,
     nb_perm_commitments: usize,
-) -> Vec<String> {
-    let mut names = Vec::with_capacity(nb_fixed_commitments + nb_perm_commitments + 1);
+) -> Vec<String> { unreachable!() 
 
-    // This term will be introduced by the KZG multiopen argument as a fixed base.
-    // It corresponds to the negated designated generator. It is not proper of the
-    // verifying key, but there is no harm in having it here (it needs to be
-    // introduced at some point anyway and this is a good place).
-    names.push("-G".into());
 
-    for i in 0..nb_fixed_commitments {
-        names.push(fixed_commitment_name(vk_name, i));
-    }
 
-    for i in 0..nb_perm_commitments {
-        names.push(perm_commitment_name(vk_name, i));
-    }
 
-    names
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

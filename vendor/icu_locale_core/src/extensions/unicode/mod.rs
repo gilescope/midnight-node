@@ -119,24 +119,24 @@ impl Unicode {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut iter = SubtagIterator::new(code_units);
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
 
-        let ext = iter.next().ok_or(ParseError::InvalidExtension)?;
-        if let ExtensionType::Unicode = ExtensionType::try_from_byte_slice(ext)? {
-            return Self::try_from_iter(&mut iter);
-        }
 
-        Err(ParseError::InvalidExtension)
-    }
+
+
+
+
+
+
+}
 
     /// Returns [`true`] if there list of keywords and attributes is empty.
     ///
@@ -149,9 +149,9 @@ impl Unicode {
     ///
     /// assert!(!loc.extensions.unicode.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.keywords.is_empty() && self.attributes.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears all Unicode extension keywords and attributes, effectively removing
     /// the Unicode extension.
@@ -166,14 +166,14 @@ impl Unicode {
     /// loc.extensions.unicode.clear();
     /// assert_eq!(loc, "und-t-mul".parse().unwrap());
     /// ```
-    pub fn clear(&mut self) {
-        self.keywords.clear();
-        self.attributes.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
 
-    pub(crate) fn as_tuple(&self) -> (&Attributes, &Keywords) {
-        (&self.attributes, &self.keywords)
-    }
+
+}
+
+    pub(crate) fn as_tuple(&self) -> (&Attributes, &Keywords) { unreachable!() 
+
+}
 
     /// Returns an ordering suitable for use in [`BTreeSet`].
     ///
@@ -181,39 +181,39 @@ impl Unicode {
     /// may or may not be stable across ICU4X releases.
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> {
-        let attributes = Attributes::from_iter(iter);
-        let keywords = Keywords::try_from_iter(iter)?;
+    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> { unreachable!() 
 
-        // Ensure we've defined at least one attribute or keyword
-        if attributes.is_empty() && keywords.is_empty() {
-            return Err(ParseError::InvalidExtension);
-        }
 
-        Ok(Self {
-            keywords,
-            attributes,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F, with_ext: bool) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        if !self.is_empty() {
-            if with_ext {
-                f(UNICODE_EXT_STR)?;
-            }
-            self.attributes.for_each_subtag_str(f)?;
-            self.keywords.for_each_subtag_str(f)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Extends the `Unicode` with values from  another `Unicode`.
     ///
@@ -230,10 +230,10 @@ impl Unicode {
     /// assert_eq!(ue, "u-foobar-ca-gregory-hc-h12".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn extend(&mut self, other: Unicode) {
-        self.keywords.extend_from_keywords(other.keywords);
-        self.attributes.extend_from_attributes(other.attributes);
-    }
+    pub fn extend(&mut self, other: Unicode) { unreachable!() 
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -242,41 +242,41 @@ impl FromStr for Unicode {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 writeable::impl_display_with_writeable!(Unicode, #[cfg(feature = "alloc")]);
 
 impl writeable::Writeable for Unicode {
-    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result {
-        sink.write_char(UNICODE_EXT_CHAR)?;
+    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result { unreachable!() 
 
-        if !self.attributes.is_empty() {
-            sink.write_char('-')?;
-            writeable::Writeable::write_to(&self.attributes, sink)?;
-        }
-        if !self.keywords.is_empty() {
-            sink.write_char('-')?;
-            writeable::Writeable::write_to(&self.keywords, sink)?;
-        }
-        Ok(())
-    }
 
-    fn writeable_length_hint(&self) -> writeable::LengthHint {
-        if self.is_empty() {
-            return writeable::LengthHint::exact(0);
-        }
-        let mut result = writeable::LengthHint::exact(1);
-        if !self.attributes.is_empty() {
-            result += writeable::Writeable::writeable_length_hint(&self.attributes) + 1;
-        }
-        if !self.keywords.is_empty() {
-            result += writeable::Writeable::writeable_length_hint(&self.keywords) + 1;
-        }
-        result
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn writeable_length_hint(&self) -> writeable::LengthHint { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

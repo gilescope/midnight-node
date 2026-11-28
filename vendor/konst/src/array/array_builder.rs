@@ -476,46 +476,46 @@ impl<T, const N: usize, D: DropFlavor> ArrayBuilder<T, N, D> {
 }
 
 impl<T, const N: usize> Default for ArrayBuilder<T, N, MayDrop> {
-    fn default() -> Self {
-        Self::of_drop()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Copy, const N: usize> Default for ArrayBuilder<T, N, NonDrop> {
-    fn default() -> Self {
-        Self::of_copy()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Debug, const N: usize, D: DropFlavor> Debug for ArrayBuilder<T, N, D> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let this = as_inner::<D, _>(&self.inner);
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        fmt.debug_struct("ArrayBuilder")
-            .field("array", &self.as_slice())
-            .field("uninit_len", &(N - this.inited))
-            .finish()
-    }
+
+
+
+
+
+}
 }
 
 impl<T: Clone, const N: usize, D: DropFlavor> Clone for ArrayBuilder<T, N, D> {
-    fn clone(&self) -> Self {
-        let mut this = Self::of_any();
-        for elem in self.as_slice() {
-            this.push(elem.clone());
-        }
-        this
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> Drop for ArrayBuilderInner<T, N> {
-    fn drop(&mut self) {
-        unsafe {
-            let inited = self.inited;
+    fn drop(&mut self) { unreachable!() 
 
-            let ptr = self.array.as_mut_ptr().cast::<T>();
 
-            core::ptr::slice_from_raw_parts_mut(ptr, inited).drop_in_place();
-        }
-    }
+
+
+
+
+
+}
 }

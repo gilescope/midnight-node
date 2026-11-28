@@ -61,11 +61,11 @@ pub fn fe_to_u64<F: PrimeField>(fe: F) -> u64 {
 }
 
 /// Panics if the conversion is not possible.
-pub fn fe_to_u128<F: PrimeField>(fe: F) -> u128 {
-    let u64_digits = fe_to_big(fe).to_u64_digits();
-    assert!(u64_digits.len() <= 2);
-    ((u64_digits.get(1).cloned().unwrap_or(0) as u128) << 64)
-        | (u64_digits.first().cloned().unwrap_or(0) as u128)
+pub fn fe_to_u128<F: PrimeField>(fe: F) -> u128 { unreachable!() 
+
+
+
+
 }
 
 pub fn u32_to_fe<F: PrimeField>(x: u32) -> F {
@@ -136,22 +136,22 @@ pub fn fe_to_le_bits<F: PrimeField>(value: &F, nb_bits: Option<usize>) -> Vec<bo
 /// # Panics
 ///
 /// If `|bits| > F::NUM_BITS`.
-pub fn le_bits_to_field_elem<F: PrimeField>(bits: &[bool]) -> F {
-    assert!(bits.len() as u32 <= F::NUM_BITS);
+pub fn le_bits_to_field_elem<F: PrimeField>(bits: &[bool]) -> F { unreachable!() 
 
-    let mut repr = F::from(0).to_repr();
-    let view = repr.as_mut();
 
-    let bytes = bits.chunks(8).map(|bits| {
-        bits.iter()
-            .enumerate()
-            .fold(0u8, |acc, (i, b)| acc + if *b { 1 << i } else { 0 })
-    });
-    for (byte, repr) in bytes.zip(view.iter_mut()) {
-        *repr = byte
-    }
 
-    F::from_repr(repr).unwrap()
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Off-circuit GLV scalar decomposition.
@@ -161,85 +161,85 @@ pub fn le_bits_to_field_elem<F: PrimeField>(bits: &[bool]) -> F {
 ///
 /// The resulting `x1` and `x2` are half-size, i.e. they can be expressed
 /// with at most `ceil(F::NUM_BITS / 2)` bits.
-pub fn glv_scalar_decomposition<F: PrimeField>(x: &F, zeta: &F) -> ((bool, F), (bool, F)) {
-    // We follow Algorithm 3.74 from "Guide to Elliptic Curve Cryptography",
-    // Hankerson, Menezes, Vanstone, 2004.
+pub fn glv_scalar_decomposition<F: PrimeField>(x: &F, zeta: &F) -> ((bool, F), (bool, F)) { unreachable!() 
 
-    let n: BI = modulus::<F>().into();
-    let lambda = fe_to_bigint(zeta);
-    let k = fe_to_bigint(x);
 
-    // xgcd:
-    //  Input: Positive integers a, b with a >= b.
-    // Output: Three sequences r, s, t such that for every i,
-    //         si * a + ti * b = ri
-    //         and (r0, s0, t0) = (a, 1, 0)
-    //         and (r1, s1, t1) = (b, 0, 1)
-    let xgcd = |a: &BI, b: &BI| -> (Vec<BI>, Vec<BI>, Vec<BI>) {
-        let mut rs = vec![a.clone(), b.clone()];
-        let mut ss = vec![BI::one(), BI::zero()];
-        let mut ts = vec![BI::zero(), BI::one()];
 
-        loop {
-            if rs[rs.len() - 1].is_zero() {
-                break;
-            }
 
-            let q = rs[rs.len() - 2].clone() / rs[rs.len() - 1].clone();
-            let r = rs[rs.len() - 2].clone() % rs[rs.len() - 1].clone();
-            let s = ss[rs.len() - 2].clone() - q.clone() * ss[rs.len() - 1].clone();
-            let t = ts[rs.len() - 2].clone() - q.clone() * ts[rs.len() - 1].clone();
 
-            rs.push(r);
-            ss.push(s);
-            ts.push(t);
-        }
 
-        (rs, ss, ts)
-    };
 
-    let (rs, _ss, ts) = xgcd(&n, &lambda);
 
-    // Let l be the greatest index such that rs[l] >= sqrt(n).
-    let l = rs.iter().position(|r: &BI| r.pow(2) < n).unwrap() - 1;
 
-    let cond = rs[l].pow(2) + ts[l].pow(2) <= rs[l + 2].pow(2) + ts[l + 2].pow(2);
-    let ll = if cond { l } else { l + 2 };
 
-    let a1 = rs[l + 1].clone();
-    let b1 = -ts[l + 1].clone();
-    let a2 = rs[ll].clone();
-    let b2 = -ts[ll].clone();
 
-    let div_with_rounding = |a: &BI, b: &BI| -> BI {
-        let (q, r) = a.div_rem(b);
-        q + BI::from(if r.clone() + r > b.clone() { 1 } else { 0 })
-    };
 
-    let c1 = div_with_rounding(&(b2.clone() * k.clone()), &n);
-    let c2 = div_with_rounding(&(-b1.clone() * k.clone()), &n);
 
-    let k1 = k - c1.clone() * a1 - c2.clone() * a2;
-    let k2 = -c1 * b1 - c2 * b2;
 
-    let s1 = k1.is_positive();
-    let s2 = k2.is_positive();
-    let x1 = if s1 { k1 } else { -k1 };
-    let x2 = if s2 { k2 } else { -k2 };
 
-    // Throw an error if the x1 or x2 do not fit in the desired number of bits.
-    // This should never happen. Anyway, if this could happen, that would be a
-    // completeness issue (not soundness).
-    let max_length = F::NUM_BITS.div_ceil(2) as u64;
-    if x1.bits() > max_length || x2.bits() > max_length {
-        panic!(
-            "Oops, an error occurred in GLV decomposition. \
-             Please, open an issue to report this problem: \
-             https://github.com/midnightntwrk/midnight-circuits/issues"
-        )
-    };
 
-    ((s1, bigint_to_fe(&x1)), (s2, bigint_to_fe(&x2)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A trait for configuring and instantiating chips in a simple way, without

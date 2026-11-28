@@ -236,21 +236,21 @@ base_storable!(SizeAnn);
 base_storable!([u8; SMALL_OBJECT_LIMIT]); // used in tests, cannot be cfg'd out due to examples
 
 impl<D: DB> Storable<D> for [u32; SMALL_OBJECT_LIMIT / 4] {
-    fn children(&self) -> std::vec::Vec<ArenaKey<<D as DB>::Hasher>> {
-        vec![]
-    }
+    fn children(&self) -> std::vec::Vec<ArenaKey<<D as DB>::Hasher>> { unreachable!() 
+
+}
     fn to_binary_repr<W: std::io::Write>(&self, writer: &mut W) -> Result<(), std::io::Error>
     where
         Self: Sized,
-    {
-        let bytes: &[u8; SMALL_OBJECT_LIMIT] = unsafe {
-            std::slice::from_raw_parts(self.as_ptr() as *const u8, 256 * std::mem::size_of::<u32>())
-                .try_into()
-                .unwrap()
-        };
+    { unreachable!() 
 
-        Storable::<D>::to_binary_repr(bytes, writer)
-    }
+
+
+
+
+
+
+}
     fn from_binary_repr<R: std::io::Read>(
         reader: &mut R,
         child_hashes: &mut impl Iterator<Item = ArenaKey<<D as DB>::Hasher>>,
@@ -258,16 +258,16 @@ impl<D: DB> Storable<D> for [u32; SMALL_OBJECT_LIMIT / 4] {
     ) -> Result<Self, std::io::Error>
     where
         Self: Sized,
-    {
-        let val: [u8; SMALL_OBJECT_LIMIT] =
-            Storable::<D>::from_binary_repr(reader, child_hashes, loader)?;
-        let data: &[u32; SMALL_OBJECT_LIMIT / 4] = unsafe {
-            std::slice::from_raw_parts(val.as_ptr() as *const u32, 256)
-                .try_into()
-                .unwrap()
-        };
-        Ok(*data)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Send + Sync + 'static, D: DB> Storable<D> for PhantomData<T> {
@@ -328,32 +328,32 @@ impl<T: Storable<D>, D: DB> Storable<D> for std::vec::Vec<Sp<T, D>> {
 }
 
 impl<D: DB> Storable<D> for Option<Sp<dyn Any + Send + Sync, D>> {
-    fn children(&self) -> std::vec::Vec<ArenaKey<D::Hasher>> {
-        self.clone().map_or(vec![], |sp| vec![sp.as_child()])
-    }
+    fn children(&self) -> std::vec::Vec<ArenaKey<D::Hasher>> { unreachable!() 
+
+}
 
     /// Serializes self, omitting any children
-    fn to_binary_repr<W: std::io::Write>(&self, writer: &mut W) -> Result<(), std::io::Error> {
-        match self {
-            Some(_) => <u8 as Serializable>::serialize(&0, writer),
-            None => <u8 as Serializable>::serialize(&1, writer),
-        }
-    }
+    fn to_binary_repr<W: std::io::Write>(&self, writer: &mut W) -> Result<(), std::io::Error> { unreachable!() 
+
+
+
+
+}
 
     fn from_binary_repr<R: std::io::Read>(
         reader: &mut R,
         child_hashes: &mut impl Iterator<Item = ArenaKey<D::Hasher>>,
         loader: &impl Loader<D>,
-    ) -> Result<Self, std::io::Error> {
-        let dis = <u8 as Deserializable>::deserialize(reader, 0)?;
-        match dis {
-            0 => Ok(Some(
-                Sp::new(Opaque::from_binary_repr(reader, child_hashes, loader)?).upcast(),
-            )),
-            1 => Ok(None),
-            _ => bad_discriminant_error(),
-        }
-    }
+    ) -> Result<Self, std::io::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Storable<D>, D: DB> Storable<D> for Arc<T> {
@@ -366,9 +366,9 @@ impl<T: Storable<D>, D: DB> Storable<D> for Arc<T> {
     {
         T::to_binary_repr(self, writer)
     }
-    fn check_invariant(&self) -> Result<(), std::io::Error> {
-        T::check_invariant(self)
-    }
+    fn check_invariant(&self) -> Result<(), std::io::Error> { unreachable!() 
+
+}
     fn from_binary_repr<R: std::io::Read>(
         reader: &mut R,
         child_hashes: &mut impl Iterator<Item = ArenaKey<<D as DB>::Hasher>>,

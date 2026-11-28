@@ -71,10 +71,10 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// This is safe because the mutable reference guarantees no other
     /// threads are concurrently accessing the atomic pointer.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut TagPtr<T, N> {
-        // SAFETY: the mutable self reference ensures the dereferencing is sound
-        unsafe { &mut *(self.inner.get_mut() as *mut usize as *mut _) }
-    }
+    pub fn get_mut(&mut self) -> &mut TagPtr<T, N> { unreachable!() 
+
+
+}
 
     /// Loads the value of the atomic marked pointer.
     ///
@@ -93,9 +93,9 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// [acq_rel]: Ordering::AcqRel
     /// [seq_cst]: Ordering::SeqCst
     #[inline]
-    pub fn load(&self, order: Ordering) -> TagPtr<T, N> {
-        TagPtr::from_usize(self.inner.load(order))
-    }
+    pub fn load(&self, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+}
 
     /// Stores a value into the atomic marked pointer.
     ///
@@ -114,9 +114,9 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// [acq_rel]: Ordering::AcqRel
     /// [seq_cst]: Ordering::SeqCst
     #[inline]
-    pub fn store(&self, ptr: TagPtr<T, N>, order: Ordering) {
-        self.inner.store(ptr.into_usize(), order)
-    }
+    pub fn store(&self, ptr: TagPtr<T, N>, order: Ordering) { unreachable!() 
+
+}
 
     /// Stores a value into the atomic marked pointer and returns the previous
     /// value.
@@ -145,9 +145,9 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     ///
     /// assert!(prev.is_null());
     /// ```
-    pub fn swap(&self, ptr: TagPtr<T, N>, order: Ordering) -> TagPtr<T, N> {
-        TagPtr::from_usize(self.inner.swap(ptr.into_usize(), order))
-    }
+    pub fn swap(&self, ptr: TagPtr<T, N>, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+}
 
     /// Stores a value into the pointer if the current value is the same as
     /// `current`.
@@ -178,12 +178,12 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
         current: TagPtr<T, N>,
         new: TagPtr<T, N>,
         (success, failure): (Ordering, Ordering),
-    ) -> Result<TagPtr<T, N>, TagPtr<T, N>> {
-        self.inner
-            .compare_exchange(current.into_usize(), new.into_usize(), success, failure)
-            .map(|_| current)
-            .map_err(TagPtr::from_usize)
-    }
+    ) -> Result<TagPtr<T, N>, TagPtr<T, N>> { unreachable!() 
+
+
+
+
+}
 
     /// Stores a value into the pointer if the current value is the same as
     /// `current`.
@@ -220,12 +220,12 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
         current: TagPtr<T, N>,
         new: TagPtr<T, N>,
         (success, failure): (Ordering, Ordering),
-    ) -> Result<TagPtr<T, N>, TagPtr<T, N>> {
-        self.inner
-            .compare_exchange_weak(current.into_usize(), new.into_usize(), success, failure)
-            .map(|_| current)
-            .map_err(TagPtr::from_usize)
-    }
+    ) -> Result<TagPtr<T, N>, TagPtr<T, N>> { unreachable!() 
+
+
+
+
+}
 
     /// Adds `value` to the current tag value, returning the previous marked
     /// pointer.
@@ -268,10 +268,10 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// );
     /// ```
     #[inline]
-    pub fn fetch_add(&self, value: usize, order: Ordering) -> TagPtr<T, N> {
-        debug_assert!(value < Self::TAG_MASK, "`value` exceeds tag bits (would overflow)");
-        TagPtr::from_usize(self.inner.fetch_add(value, order))
-    }
+    pub fn fetch_add(&self, value: usize, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+
+}
 
     /// Subtracts `value` from the current tag value, returning the previous
     /// marked pointer.
@@ -314,10 +314,10 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// );
     /// ```
     #[inline]
-    pub fn fetch_sub(&self, value: usize, order: Ordering) -> TagPtr<T, N> {
-        debug_assert!(value < Self::TAG_MASK, "`value` exceeds tag bits (would underflow)");
-        TagPtr::from_usize(self.inner.fetch_sub(value, order))
-    }
+    pub fn fetch_sub(&self, value: usize, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+
+}
 
     /// Performs a bitwise "or" of `value` with the current tag value, returning
     /// the previous marked pointer.
@@ -360,10 +360,10 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// );
     /// ```
     #[inline]
-    pub fn fetch_or(&self, value: usize, order: Ordering) -> TagPtr<T, N> {
-        debug_assert!(value <= Self::TAG_MASK, "`value` exceeds tag bits (would corrupt pointer)");
-        TagPtr::from_usize(self.inner.fetch_or(Self::TAG_MASK & value, order))
-    }
+    pub fn fetch_or(&self, value: usize, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+
+}
 
     /// Performs a bitwise "and" of `value` with the current tag value,
     /// returning the previous marked pointer.
@@ -407,20 +407,20 @@ impl<T, const N: usize> AtomicTagPtr<T, N> {
     /// );
     /// ```
     #[inline]
-    pub fn fetch_and(&self, value: usize, order: Ordering) -> TagPtr<T, N> {
-        debug_assert!(value <= Self::TAG_MASK, "`value` exceeds tag bits (would corrupt pointer)");
-        TagPtr::from_usize(self.inner.fetch_and(Self::POINTER_MASK | value, order))
-    }
+    pub fn fetch_and(&self, value: usize, order: Ordering) -> TagPtr<T, N> { unreachable!() 
+
+
+}
 }
 
 /********** impl Debug ****************************************************************************/
 
 impl<T, const N: usize> fmt::Debug for AtomicTagPtr<T, N> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let (ptr, tag) = self.load(Ordering::SeqCst).decompose();
-        f.debug_struct("AtomicTagPtr").field("ptr", &ptr).field("tag", &tag).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /********** impl Default **************************************************************************/
@@ -433,25 +433,25 @@ impl<T, const N: usize> Default for AtomicTagPtr<T, N> {
 
 impl<T, const N: usize> From<*mut T> for AtomicTagPtr<T, N> {
     #[inline]
-    fn from(ptr: *mut T) -> Self {
-        Self::new(ptr.into())
-    }
+    fn from(ptr: *mut T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (TagPtr<T, N>) ***********************************************************/
 
 impl<T, const N: usize> From<TagPtr<T, N>> for AtomicTagPtr<T, N> {
     #[inline]
-    fn from(ptr: TagPtr<T, N>) -> Self {
-        Self::new(ptr)
-    }
+    fn from(ptr: TagPtr<T, N>) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl Pointer **************************************************************************/
 
 impl<T, const N: usize> fmt::Pointer for AtomicTagPtr<T, N> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Pointer::fmt(&self.load(Ordering::SeqCst), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

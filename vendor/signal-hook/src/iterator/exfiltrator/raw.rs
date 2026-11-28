@@ -21,12 +21,12 @@ use crate::low_level::channel::Channel;
 pub struct Slot(AtomicPtr<Channel<siginfo_t>>);
 
 impl Drop for Slot {
-    fn drop(&mut self) {
-        let ptr = self.0.load(Ordering::Acquire);
-        if !ptr.is_null() {
-            drop(unsafe { Box::from_raw(ptr) });
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// The [`Exfiltrator`][crate::iterator::exfiltrator::Exfiltrator] that produces the raw
@@ -64,32 +64,32 @@ unsafe impl Exfiltrator for WithRawSiginfo {
     type Storage = Slot;
     type Output = siginfo_t;
 
-    fn supports_signal(&self, _: c_int) -> bool {
-        true
-    }
+    fn supports_signal(&self, _: c_int) -> bool { unreachable!() 
 
-    fn store(&self, slot: &Slot, _: c_int, info: &siginfo_t) {
-        let info = *info;
-        // Condition just not to crash if someone forgot to call init.
-        //
-        // Lifetime is from init to our own drop, and drop needs &mut self.
-        if let Some(slot) = unsafe { slot.0.load(Ordering::Acquire).as_ref() } {
-            slot.send(info);
-        }
-    }
+}
 
-    fn load(&self, slot: &Slot, _: libc::c_int) -> Option<siginfo_t> {
-        let slot = unsafe { slot.0.load(Ordering::Acquire).as_ref() };
-        // Condition just not to crash if someone forgot to call init.
-        slot.and_then(|s| s.recv())
-    }
+    fn store(&self, slot: &Slot, _: c_int, info: &siginfo_t) { unreachable!() 
 
-    fn init(&self, slot: &Self::Storage, _: c_int) {
-        let new = Box::default();
-        let old = slot.0.swap(Box::into_raw(new), Ordering::Release);
-        // We leak the pointer on purpose here. This is invalid state anyway and must not happen,
-        // but if it still does, we can't drop that while some other thread might still be having
-        // the raw pointer.
-        assert!(old.is_null(), "Init called multiple times");
-    }
+
+
+
+
+
+
+}
+
+    fn load(&self, slot: &Slot, _: libc::c_int) -> Option<siginfo_t> { unreachable!() 
+
+
+
+}
+
+    fn init(&self, slot: &Self::Storage, _: c_int) { unreachable!() 
+
+
+
+
+
+
+}
 }

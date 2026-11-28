@@ -250,28 +250,28 @@ mod legacy {
             &self,
             trait_name: &str,
             method_name: &str,
-        ) -> Result<RuntimeApiInfo<'_, Self::TypeId>, RuntimeApiInfoError<'_>> {
-            let api = self.runtime_api(trait_name, method_name).ok_or_else(|| {
-                RuntimeApiInfoError::MethodNotFound {
-                    trait_name: Cow::Owned(trait_name.to_owned()),
-                    method_name: method_name.to_owned(),
-                }
-            })?;
+        ) -> Result<RuntimeApiInfo<'_, Self::TypeId>, RuntimeApiInfoError<'_>> { unreachable!() 
 
-            let inputs = api
-                .inputs
-                .iter()
-                .map(|input| RuntimeApiInput {
-                    name: Cow::Borrowed(&*input.name),
-                    id: input.id.clone(),
-                })
-                .collect();
 
-            Ok(RuntimeApiInfo {
-                inputs,
-                output_id: api.output.clone(),
-            })
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
     impl RuntimeApiEntryInfo for TypeRegistry {
         fn runtime_api_entries(&self) -> impl Iterator<Item = RuntimeApiEntry<'_>> {

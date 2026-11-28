@@ -46,53 +46,53 @@ pub enum PrivateKey {
 
 impl PrivateKey {
     #[allow(clippy::len_without_is_empty)]
-    pub fn len(&self) -> usize {
-        match self {
-            Self::Normal(_) => SecretKey::SIZE,
-            Self::Extended(_) => SecretKeyExtended::SIZE,
-        }
-    }
+    pub fn len(&self) -> usize { unreachable!() 
 
-    pub fn public_key(&self) -> PublicKey {
-        match self {
-            Self::Normal(x) => x.public_key(),
-            Self::Extended(x) => x.public_key(),
-        }
-    }
+
+
+
+}
+
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
+
+
+
+
+}
 
     pub fn sign<T>(&self, msg: T) -> Signature
     where
         T: AsRef<[u8]>,
-    {
-        match self {
-            Self::Normal(x) => x.sign(msg),
-            Self::Extended(x) => x.sign(msg),
-        }
-    }
+    { unreachable!() 
 
-    pub(crate) fn as_bytes(&self) -> Vec<u8> {
-        match self {
-            Self::Normal(x) => {
-                let bytes: [u8; SecretKey::SIZE] = unsafe { SecretKey::leak_into_bytes(x.clone()) };
-                bytes.to_vec()
-            }
-            Self::Extended(x) => {
-                let bytes: [u8; SecretKeyExtended::SIZE] =
-                    unsafe { SecretKeyExtended::leak_into_bytes(x.clone()) };
-                bytes.to_vec()
-            }
-        }
-    }
+
+
+
+}
+
+    pub(crate) fn as_bytes(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<SecretKey> for PrivateKey {
-    fn from(key: SecretKey) -> Self {
-        PrivateKey::Normal(key)
-    }
+    fn from(key: SecretKey) -> Self { unreachable!() 
+
+}
 }
 
 impl From<SecretKeyExtended> for PrivateKey {
-    fn from(key: SecretKeyExtended) -> Self {
-        PrivateKey::Extended(key)
-    }
+    fn from(key: SecretKeyExtended) -> Self { unreachable!() 
+
+}
 }

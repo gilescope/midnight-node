@@ -59,9 +59,9 @@ impl ModuleIR {
     }
 
     /// Returns the module ident.
-    pub fn ident(&self) -> &Ident {
-        &self.name
-    }
+    pub fn ident(&self) -> &Ident { unreachable!() 
+
+}
 
     /// Returns this `Module`s child `mod`s.
     pub fn children(&self) -> impl Iterator<Item = (&Ident, &ModuleIR)> {
@@ -74,9 +74,9 @@ impl ModuleIR {
     }
 
     /// Returns the root `mod` used for resolving type paths.
-    pub fn root_mod(&self) -> &Ident {
-        &self.root_mod
-    }
+    pub fn root_mod(&self) -> &Ident { unreachable!() 
+
+}
 
     /// Recursively creates submodules for the given namespace and returns a mutable reference to the innermost module created this way.
     /// Returns itself, if the namespace is empty.

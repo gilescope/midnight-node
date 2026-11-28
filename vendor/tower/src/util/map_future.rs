@@ -26,24 +26,24 @@ impl<S, F> MapFuture<S, F> {
     /// This is a convenience function that simply calls [`MapFutureLayer::new`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer(f: F) -> MapFutureLayer<F> {
-        MapFutureLayer::new(f)
-    }
+    pub fn layer(f: F) -> MapFutureLayer<F> { unreachable!() 
+
+}
 
     /// Get a reference to the inner service
-    pub fn get_ref(&self) -> &S {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &S { unreachable!() 
+
+}
 
     /// Get a mutable reference to the inner service
-    pub fn get_mut(&mut self) -> &mut S {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 
     /// Consume `self`, returning the inner service
-    pub fn into_inner(self) -> S {
-        self.inner
-    }
+    pub fn into_inner(self) -> S { unreachable!() 
+
+}
 }
 
 impl<R, S, F, T, E, Fut> Service<R> for MapFuture<S, F>
@@ -70,12 +70,12 @@ impl<S, F> fmt::Debug for MapFuture<S, F>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapFuture")
-            .field("inner", &self.inner)
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A [`Layer`] that produces a [`MapFuture`] service.
@@ -99,15 +99,15 @@ where
 {
     type Service = MapFuture<S, F>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        MapFuture::new(inner, self.f.clone())
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Debug for MapFutureLayer<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("MapFutureLayer")
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }

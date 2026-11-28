@@ -109,9 +109,9 @@ struct DbOperation {
 }
 
 impl From<(u8, Vec<u8>, Option<Vec<u8>>)> for DbOperation {
-	fn from((column, key, value): (u8, Vec<u8>, Option<Vec<u8>>)) -> Self {
-		Self { column, key, value }
-	}
+	fn from((column, key, value): (u8, Vec<u8>, Option<Vec<u8>>)) -> Self { unreachable!() 
+
+}
 }
 
 struct MigrationBatch<'a> {
@@ -121,48 +121,48 @@ struct MigrationBatch<'a> {
 }
 
 impl<'a> MigrationBatch<'a> {
-	fn new(db: &'a parity_db::Db) -> Self {
-		Self { db, operations: Vec::new(), committed: 0 }
-	}
+	fn new(db: &'a parity_db::Db) -> Self { unreachable!() 
 
-	fn push(&mut self, operation: DbOperation) -> Result<()> {
-		self.operations.push(operation);
-		self.flush_if_full()
-	}
+}
 
-	fn extend(&mut self, operations: impl IntoIterator<Item = DbOperation>) -> Result<()> {
-		self.operations.extend(operations);
-		self.flush_if_full()
-	}
+	fn push(&mut self, operation: DbOperation) -> Result<()> { unreachable!() 
 
-	fn flush_if_full(&mut self) -> Result<()> {
-		if self.operations.len() >= MIGRATION_COMMIT_CHUNK {
-			self.flush()?;
-		}
-		Ok(())
-	}
 
-	fn flush(&mut self) -> Result<()> {
-		if self.operations.is_empty() {
-			return Ok(());
-		}
-		let operations = std::mem::take(&mut self.operations);
-		let count = operations.len();
-		self.db
-			.commit(
-				operations
-					.into_iter()
-					.map(|operation| (operation.column, operation.key, operation.value)),
-			)
-			.map_err(|error| Error::Db(error.to_string()))?;
-		self.committed += count;
-		Ok(())
-	}
+}
 
-	fn finish(mut self) -> Result<usize> {
-		self.flush()?;
-		Ok(self.committed)
-	}
+	fn extend(&mut self, operations: impl IntoIterator<Item = DbOperation>) -> Result<()> { unreachable!() 
+
+
+}
+
+	fn flush_if_full(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+}
+
+	fn flush(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn finish(mut self) -> Result<usize> { unreachable!() 
+
+
+}
 }
 
 const LOG_TARGET: &str = "statement-store";
@@ -246,102 +246,102 @@ const INDEX_EMPTY_VALUE: &[u8] = &[];
 const DEC_KEY_TAG_NONE: u8 = 0;
 const DEC_KEY_TAG_SOME: u8 = 1;
 
-fn topic_index_key(topic: &Topic, hash: &Hash) -> Vec<u8> {
-	let mut key = Vec::with_capacity(topic.len() + hash.len());
-	key.extend_from_slice(&topic[..]);
-	key.extend_from_slice(&hash[..]);
-	key
+fn topic_index_key(topic: &Topic, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
+
 }
 
-fn dec_key_index_prefix(dec_key: &Option<DecryptionKey>) -> Vec<u8> {
-	match dec_key {
-		None => vec![DEC_KEY_TAG_NONE],
-		Some(dec_key) => {
-			let mut prefix = Vec::with_capacity(1 + dec_key.len());
-			prefix.push(DEC_KEY_TAG_SOME);
-			prefix.extend_from_slice(&dec_key[..]);
-			prefix
-		},
-	}
+fn dec_key_index_prefix(dec_key: &Option<DecryptionKey>) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn dec_key_index_key(dec_key: &Option<DecryptionKey>, hash: &Hash) -> Vec<u8> {
-	let mut key = dec_key_index_prefix(dec_key);
-	key.extend_from_slice(&hash[..]);
-	key
+fn dec_key_index_key(dec_key: &Option<DecryptionKey>, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
 }
 
 /// Reverses [`dec_key_index_prefix`]; `None` if `prefix` does not have that layout.
-fn parse_dec_key_index_prefix(prefix: &[u8]) -> Option<Option<DecryptionKey>> {
-	match prefix.split_first() {
-		Some((&DEC_KEY_TAG_NONE, [])) => Some(None),
-		Some((&DEC_KEY_TAG_SOME, dec_key)) if dec_key.len() == size_of::<DecryptionKey>() => {
-			dec_key.try_into().ok().map(Some)
-		},
-		_ => {
-			log::error!(
-				target: LOG_TARGET,
-				"Corrupt decryption-key index prefix: {:?}",
-				HexDisplay::from(&prefix)
-			);
-			None
-		},
-	}
+fn parse_dec_key_index_prefix(prefix: &[u8]) -> Option<Option<DecryptionKey>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn evicted_index_key(purge_at: u64, hash: &Hash) -> Vec<u8> {
-	let mut key = Vec::with_capacity(8 + hash.len());
-	key.extend_from_slice(&purge_at.to_be_bytes());
-	key.extend_from_slice(&hash[..]);
-	key
+fn evicted_index_key(purge_at: u64, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
+
 }
 
 /// Key of a statement's row in [`col::INDEX_BY_ACCOUNT`]
-fn account_index_key(account: &AccountId, expiry: Expiry, hash: &Hash) -> Vec<u8> {
-	let mut key = Vec::with_capacity(account.len() + size_of::<u64>() + hash.len());
-	key.extend_from_slice(&account[..]);
-	key.extend_from_slice(&expiry.0.to_be_bytes());
-	key.extend_from_slice(&hash[..]);
-	key
+fn account_index_key(account: &AccountId, expiry: Expiry, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
+
+
 }
 
 /// Reverses [`account_index_key`]; `None` if `key` does not have that layout.
-fn parse_account_index_key(key: &[u8]) -> Option<(AccountId, Expiry, Hash)> {
-	if key.len() != size_of::<AccountId>() + size_of::<u64>() + size_of::<Hash>() {
-		log::error!(
-			target: LOG_TARGET,
-			"Corrupt account index key: {:?}",
-			HexDisplay::from(&key)
-		);
-		return None;
-	}
-	let (account, rest) = key.split_at(size_of::<AccountId>());
-	let (expiry, hash) = rest.split_at(size_of::<u64>());
-	Some((
-		account.try_into().ok()?,
-		Expiry(u64::from_be_bytes(expiry.try_into().ok()?)),
-		hash.try_into().ok()?,
-	))
+fn parse_account_index_key(key: &[u8]) -> Option<(AccountId, Expiry, Hash)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Key of a statement's row in [`col::INDEX_BY_EXPIRY`]: the whole column iterates in expiry
 /// order, so the statements due for expiry form a prefix of it.
-fn expiry_index_key(expiry: Expiry, hash: &Hash) -> Vec<u8> {
-	let mut key = Vec::with_capacity(size_of::<u64>() + hash.len());
-	key.extend_from_slice(&expiry.0.to_be_bytes());
-	key.extend_from_slice(&hash[..]);
-	key
+fn expiry_index_key(expiry: Expiry, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
+
 }
 
 /// Reverses the shared `u64_be ‖ hash` layout of [`expiry_index_key`] and [`evicted_index_key`];
 /// `None` if `key` does not have that layout.
-fn parse_time_index_key(key: &[u8]) -> Option<(u64, Hash)> {
-	if key.len() != size_of::<u64>() + size_of::<Hash>() {
-		log::error!(target: LOG_TARGET, "Corrupt time index key: {:?}", HexDisplay::from(&key));
-		return None;
-	}
-	let (time, hash) = key.split_at(size_of::<u64>());
-	Some((u64::from_be_bytes(time.try_into().ok()?), hash.try_into().ok()?))
+fn parse_time_index_key(key: &[u8]) -> Option<(u64, Hash)> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Per-statement details tracked inside a per-account record; also the (SCALE-encoded) value of
@@ -354,24 +354,24 @@ struct EntryDetails {
 }
 
 impl Encode for EntryDetails {
-	fn size_hint(&self) -> usize {
-		self.channel.size_hint() +
-			(self.data_len as u32).size_hint() +
-			self.admission_seq.size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) {
-		self.channel.encode_to(dest);
-		(self.data_len as u32).encode_to(dest);
-		self.admission_seq.encode_to(dest);
-	}
+
+
+}
+
+	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) { unreachable!() 
+
+
+
+}
 }
 
 impl Decode for EntryDetails {
-	fn decode<I: codec::Input>(input: &mut I) -> std::result::Result<Self, codec::Error> {
-		let (channel, data_len, admission_seq) = <(Option<Channel>, u32, u64)>::decode(input)?;
-		Ok(EntryDetails { channel, data_len: data_len as usize, admission_seq })
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> std::result::Result<Self, codec::Error> { unreachable!() 
+
+
+}
 }
 
 /// The two rows tying a statement into the per-account and expiry indexes; written on insert
@@ -381,53 +381,53 @@ fn account_index_ops(
 	expiry: Expiry,
 	hash: &Hash,
 	details: Option<&EntryDetails>,
-) -> [(u8, Vec<u8>, Option<Vec<u8>>); 2] {
-	[
-		(
-			col::INDEX_BY_ACCOUNT,
-			account_index_key(account, expiry, hash),
-			details.map(EntryDetails::encode),
-		),
-		(
-			col::INDEX_BY_EXPIRY,
-			expiry_index_key(expiry, hash),
-			details.map(|_| INDEX_EMPTY_VALUE.to_vec()),
-		),
-	]
+) -> [(u8, Vec<u8>, Option<Vec<u8>>); 2] { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The account id immediately after `account` in the index ordering, or `None` when `account`
 /// is the maximum id.
-fn next_account_id(mut account: AccountId) -> Option<AccountId> {
-	for byte in account.iter_mut().rev() {
-		match byte.checked_add(1) {
-			Some(incremented) => {
-				*byte = incremented;
-				return Some(account);
-			},
-			None => *byte = 0,
-		}
-	}
-	None
+fn next_account_id(mut account: AccountId) -> Option<AccountId> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Extracts the trailing hash from a composite index key, if it is long enough.
-fn hash_from_index_key(key: &[u8]) -> Option<Hash> {
-	let Some(prefix_len) = key.len().checked_sub(size_of::<Hash>()) else {
-		log::error!(target: LOG_TARGET, "Corrupt index key: {:?}", HexDisplay::from(&key));
-		return None;
-	};
-	key[prefix_len..].try_into().ok()
+fn hash_from_index_key(key: &[u8]) -> Option<Hash> { unreachable!() 
+
+
+
+
+
 }
 
 /// The prefix of a composite index key — everything before the trailing hash — if it is long
 /// enough.
-fn prefix_from_index_key(key: &[u8]) -> Option<&[u8]> {
-	let Some(prefix_len) = key.len().checked_sub(size_of::<Hash>()) else {
-		log::error!(target: LOG_TARGET, "Corrupt index key: {:?}", HexDisplay::from(&key));
-		return None;
-	};
-	Some(&key[..prefix_len])
+fn prefix_from_index_key(key: &[u8]) -> Option<&[u8]> { unreachable!() 
+
+
+
+
+
 }
 
 /// Builds the index-column operations for a statement's topic and decryption-key entries. With
@@ -437,17 +437,17 @@ fn statement_index_ops(
 	hash: &Hash,
 	statement: &Statement,
 	insert: bool,
-) -> Vec<(u8, Vec<u8>, Option<Vec<u8>>)> {
-	let value = insert.then(|| INDEX_EMPTY_VALUE.to_vec());
-	let mut ops = Vec::new();
-	let mut nt = 0;
-	while let Some(topic) = statement.topic(nt) {
-		ops.push((col::INDEX_BY_TOPIC, topic_index_key(&topic, hash), value.clone()));
-		nt += 1;
-	}
-	let dec_key = statement.decryption_key();
-	ops.push((col::INDEX_BY_DEC_KEY, dec_key_index_key(&dec_key, hash), value));
-	ops
+) -> Vec<(u8, Vec<u8>, Option<Vec<u8>>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Eq, PartialEq, Debug, Ord, PartialOrd, Clone, Copy)]
@@ -455,9 +455,9 @@ struct Expiry(u64);
 
 impl Expiry {
 	/// Returns the expiration timestamp in seconds
-	fn get_expiration_timestamp_secs(self) -> u64 {
-		self.0 >> 32
-	}
+	fn get_expiration_timestamp_secs(self) -> u64 { unreachable!() 
+
+}
 }
 
 #[derive(PartialEq, Eq, Clone, Copy)]
@@ -467,15 +467,15 @@ struct PriorityKey {
 }
 
 impl PartialOrd for PriorityKey {
-	fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for PriorityKey {
-	fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-		self.expiry.cmp(&other.expiry).then_with(|| self.hash.cmp(&other.hash))
-	}
+	fn cmp(&self, other: &Self) -> std::cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[derive(PartialEq, Eq)]
@@ -495,22 +495,22 @@ struct StatementsForAccount {
 }
 
 impl StatementsForAccount {
-	fn insert_entry(&mut self, hash: Hash, expiry: Expiry, details: EntryDetails) {
-		self.data_size += details.data_len;
-		if let Some(channel) = details.channel {
-			self.channels.insert(channel, ChannelEntry { hash, expiry });
-		}
-		self.by_priority.insert(PriorityKey { hash, expiry }, details);
-	}
+	fn insert_entry(&mut self, hash: Hash, expiry: Expiry, details: EntryDetails) { unreachable!() 
 
-	fn remove_entry(&mut self, key: &PriorityKey) -> Option<EntryDetails> {
-		let details = self.by_priority.remove(key)?;
-		self.data_size -= details.data_len;
-		if let Some(channel) = details.channel {
-			self.channels.remove(&channel);
-		}
-		Some(details)
-	}
+
+
+
+
+}
+
+	fn remove_entry(&mut self, key: &PriorityKey) -> Option<EntryDetails> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Default number of concurrent workers for statement validation.
@@ -538,32 +538,32 @@ pub struct Config {
 
 impl Config {
 	/// Validate the configuration, returning an error if any values are invalid.
-	pub fn validate(&self) -> Result<()> {
-		if self.max_total_statements == 0 {
-			return Err(Error::InvalidConfig(
-				"max_total_statements must be greater than zero".into(),
-			));
-		}
-		if self.max_total_size == 0 {
-			return Err(Error::InvalidConfig("max_total_size must be greater than zero".into()));
-		}
-		if self.network_workers == 0 {
-			return Err(Error::InvalidConfig("network_workers must be greater than zero".into()));
-		}
-		Ok(())
-	}
+	pub fn validate(&self) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Config {
-	fn default() -> Self {
-		Config {
-			max_total_statements: DEFAULT_MAX_TOTAL_STATEMENTS,
-			max_total_size: DEFAULT_MAX_TOTAL_SIZE,
-			purge_after_sec: DEFAULT_PURGE_AFTER_SEC,
-			network_workers: DEFAULT_NETWORK_WORKERS,
-			rate_limit: DEFAULT_RATE_LIMIT,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// In-memory part of the read index.
@@ -575,53 +575,53 @@ struct QueryIndex {
 }
 
 impl QueryIndex {
-	fn new() -> Self {
-		QueryIndex {
-			topic_counts: HashMap::new(),
-			dec_key_counts: HashMap::new(),
-			recent: HashMap::new(),
-		}
-	}
+	fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Records a newly inserted statement: bumps cardinalities and marks the hash as recent
 	/// under its admission sequence number.
-	fn note_insert(&mut self, hash: Hash, statement: &Statement, seq: u64) {
-		let mut nt = 0;
-		while let Some(topic) = statement.topic(nt) {
-			*self.topic_counts.entry(topic).or_insert(0) += 1;
-			nt += 1;
-		}
-		let dec_key = statement.decryption_key();
-		*self.dec_key_counts.entry(dec_key).or_insert(0) += 1;
-		self.recent.insert(hash, seq);
-	}
+	fn note_insert(&mut self, hash: Hash, statement: &Statement, seq: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Records a removed statement: decrements cardinalities and drops the hash from `recent`.
-	fn note_remove(&mut self, hash: &Hash, statement: &Statement) {
-		let mut nt = 0;
-		while let Some(topic) = statement.topic(nt) {
-			if let Some(count) = self.topic_counts.get_mut(&topic) {
-				*count = count.saturating_sub(1);
-				if *count == 0 {
-					self.topic_counts.remove(&topic);
-				}
-			}
-			nt += 1;
-		}
-		let dec_key = statement.decryption_key();
-		if let Some(count) = self.dec_key_counts.get_mut(&dec_key) {
-			*count = count.saturating_sub(1);
-			if *count == 0 {
-				self.dec_key_counts.remove(&dec_key);
-			}
-		}
-		self.recent.remove(hash);
-	}
+	fn note_remove(&mut self, hash: &Hash, statement: &Statement) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Takes and clears the set of recently added hashes with their admission sequence numbers.
-	fn take_recent(&mut self) -> HashMap<Hash, u64> {
-		std::mem::take(&mut self.recent)
-	}
+	fn take_recent(&mut self) -> HashMap<Hash, u64> { unreachable!() 
+
+}
 }
 
 /// Statement count and total data size of one account.
@@ -684,24 +684,24 @@ where
 		&self,
 		account_id: &AccountId,
 		allowance_block: AllowanceBlock,
-	) -> Result<Option<StatementAllowance>> {
-		use sp_statement_store::{statement_allowance_key, StatementAllowance};
+	) -> Result<Option<StatementAllowance>> { unreachable!() 
 
-		let block_hash = match allowance_block {
-			AllowanceBlock::Best => self.client.info().best_hash,
-			AllowanceBlock::Finalized => self.client.info().finalized_hash,
-		};
-		let key = statement_allowance_key(account_id);
-		let storage_key = StorageKey(key);
-		self.client
-			.storage(block_hash, &storage_key)
-			.map_err(|e| Error::Storage(format!("Failed to read allowance: {:?}", e)))?
-			.map(|value| {
-				StatementAllowance::decode(&mut &value.0[..])
-					.map_err(|e| Error::Decode(format!("Failed to decode allowance: {:?}", e)))
-			})
-			.transpose()
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Statement store.
@@ -722,24 +722,24 @@ pub struct Store {
 }
 
 impl ReplaySnapshotProvider for Weak<Store> {
-	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> {
-		let Some(store) = self.upgrade() else {
-			return Err(Error::InvalidConfig("statement store is closed".into()));
-		};
-		store.register_replay(enqueue)
-	}
+	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> { unreachable!() 
+
+
+
+
+}
 
 	fn replay_batch(
 		&self,
 		filter: &OptimizedTopicFilter,
 		cursor: u64,
 		watermark: u64,
-	) -> Result<ReplayBatch> {
-		let Some(store) = self.upgrade() else {
-			return Err(Error::InvalidConfig("statement store is closed".into()));
-		};
-		store.replay_batch(filter, cursor, watermark)
-	}
+	) -> Result<ReplayBatch> { unreachable!() 
+
+
+
+
+}
 }
 
 /// What admitting a new statement will claim and evict, as decided by
@@ -764,59 +764,59 @@ enum IndexSet {
 }
 
 impl IndexSet {
-	fn column(&self) -> u8 {
-		match self {
-			IndexSet::Topic(_) => col::INDEX_BY_TOPIC,
-			IndexSet::DecKey(_) => col::INDEX_BY_DEC_KEY,
-		}
-	}
+	fn column(&self) -> u8 { unreachable!() 
+
+
+
+
+}
 
 	/// Prefix selecting every entry of this set within its column.
-	fn prefix(&self) -> Vec<u8> {
-		match self {
-			IndexSet::Topic(t) => t[..].to_vec(),
-			IndexSet::DecKey(k) => dec_key_index_prefix(k),
-		}
-	}
+	fn prefix(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
 	/// Full key of `hash` within this set's column, for point membership lookups.
-	fn member_key(&self, hash: &Hash) -> Vec<u8> {
-		match self {
-			IndexSet::Topic(t) => topic_index_key(t, hash),
-			IndexSet::DecKey(k) => dec_key_index_key(k, hash),
-		}
-	}
+	fn member_key(&self, hash: &Hash) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
 	/// Cardinality of this set, read from the in-memory cardinality counters.
-	fn len(&self, read_index: &QueryIndex) -> usize {
-		match self {
-			IndexSet::Topic(t) => read_index.topic_counts.get(t).copied().unwrap_or(0),
-			IndexSet::DecKey(k) => read_index.dec_key_counts.get(k).copied().unwrap_or(0),
-		}
-	}
+	fn len(&self, read_index: &QueryIndex) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl SubmitIndex {
-	fn new(config: Config) -> SubmitIndex {
-		SubmitIndex {
-			// The real bound is [`Self::cached_statement_count`], enforced by
-			// [`Self::cache_record`]; this length limiter must never trigger on its own, and
-			// cannot: every record costs at least one unit, so the cost trimming keeps the
-			// length at or below the budget.
-			account_statements: LruMap::new(ByLength::new(u32::MAX)),
-			summaries: LruMap::new(ByLength::new(SUMMARY_CACHE_ACCOUNTS)),
-			config,
-			statement_count: 0,
-			total_size: 0,
-			next_seq: 0,
-			cached_statement_count: 0,
-			allowance_cursor: None,
-			allowance_cycle_seen: 0,
-			evicted_count: 0,
-			recent_seqs: HashMap::new(),
-			active_scan_floors: BTreeMap::new(),
-		}
-	}
+	fn new(config: Config) -> SubmitIndex { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The [`KEY_COUNTERS`] row reflecting the given post-commit totals. Folded into every
 	/// mutating commit.
@@ -824,90 +824,90 @@ impl SubmitIndex {
 		statement_count: usize,
 		total_size: usize,
 		next_seq: u64,
-	) -> (u8, Vec<u8>, Option<Vec<u8>>) {
-		(
-			col::META,
-			KEY_COUNTERS.to_vec(),
-			Some((statement_count as u64, total_size as u64, next_seq).encode()),
-		)
-	}
+	) -> (u8, Vec<u8>, Option<Vec<u8>>) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Removes the account's record from the details cache, keeping the cost accounting exact.
-	fn uncache_record(&mut self, account: &AccountId) -> Option<StatementsForAccount> {
-		let record = self.account_statements.remove(account)?;
-		self.cached_statement_count -= record.by_priority.len();
-		Some(record)
-	}
+	fn uncache_record(&mut self, account: &AccountId) -> Option<StatementsForAccount> { unreachable!() 
+
+
+
+}
 
 	/// Puts a record (back) into the details cache, then evicts the least-recently-used records
 	/// while the total number of cached statements exceeds the budget. A single record larger
 	/// than the whole budget is kept: the cache never trims below one entry.
-	fn cache_record(&mut self, account: AccountId, record: StatementsForAccount) {
-		if record.by_priority.is_empty() {
-			return;
-		}
-		self.cached_statement_count += record.by_priority.len();
-		self.account_statements.insert(account, record);
-		while self.cached_statement_count > DETAILS_CACHE_BUDGET &&
-			self.account_statements.len() > 1
-		{
-			match self.account_statements.pop_oldest() {
-				Some((_, evicted)) => self.cached_statement_count -= evicted.by_priority.len(),
-				None => break,
-			}
-		}
-	}
+	fn cache_record(&mut self, account: AccountId, record: StatementsForAccount) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Puts a record into the details cache together with the summary derived from it. An
 	/// account with no statements is represented in both caches by absence, so an empty record
 	/// refreshes neither.
-	fn cache_record_with_summary(&mut self, account: AccountId, record: StatementsForAccount) {
-		if !record.by_priority.is_empty() {
-			self.summaries.insert(
-				account,
-				AccountSummary { count: record.by_priority.len(), data_size: record.data_size },
-			);
-		}
-		self.cache_record(account, record);
-	}
+	fn cache_record_with_summary(&mut self, account: AccountId, record: StatementsForAccount) { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Records a sequence number in the snapshot window, once its statement and admission entries
 	/// have committed atomically. The number itself is claimed earlier, by [`Self::insert`].
-	fn note_seq(&mut self, hash: Hash, seq: u64) {
-		if !self.active_scan_floors.is_empty() {
-			self.recent_seqs.insert(hash, seq);
-		}
-	}
+	fn note_seq(&mut self, hash: Hash, seq: u64) { unreachable!() 
+
+
+
+}
 
 	/// Registers a subscription snapshot scan and returns its watermark.
-	fn begin_scan(&mut self) -> u64 {
-		let watermark = self.next_seq;
-		*self.active_scan_floors.entry(watermark).or_insert(0) += 1;
-		watermark
-	}
+	fn begin_scan(&mut self) -> u64 { unreachable!() 
+
+
+
+}
 
 	/// Deregisters a snapshot scan previously registered with [`Self::begin_scan`] and prunes
 	/// `recent_seqs` down to the smallest still-active watermark.
-	fn end_scan(&mut self, watermark: u64) {
-		if let Some(count) = self.active_scan_floors.get_mut(&watermark) {
-			*count -= 1;
-			if *count == 0 {
-				self.active_scan_floors.remove(&watermark);
-			}
-		}
-		match self.active_scan_floors.keys().next() {
-			Some(&floor) => self.recent_seqs.retain(|_, seq| *seq >= floor),
-			None => self.recent_seqs.clear(),
-		}
-	}
+	fn end_scan(&mut self, watermark: u64) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Whether the statement `hash` belongs in the snapshot of a scan with the given `watermark`.
-	fn seq_covered_by_snapshot(&self, hash: &Hash, watermark: u64) -> bool {
-		match self.recent_seqs.get(hash) {
-			Some(&seq) => seq < watermark,
-			None => true,
-		}
-	}
+	fn seq_covered_by_snapshot(&self, hash: &Hash, watermark: u64) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Pure constraint check for admitting `statement`: decides, without mutating anything, which
 	/// of the account's own statements must be evicted to make room, or why the statement cannot
@@ -922,134 +922,134 @@ impl SubmitIndex {
 		account: &AccountId,
 		validation: &StatementAllowance,
 		current_time: u64,
-	) -> std::result::Result<InsertPlan, RejectionReason> {
-		let statement_len = statement.data_len();
-		if statement_len > validation.max_size as usize {
-			log::debug!(
-				target: LOG_TARGET,
-				"Ignored oversize message from account {}: {:?} ({} bytes)",
-				HexDisplay::from(account),
-				HexDisplay::from(&hash),
-				statement_len,
-			);
-			return Err(RejectionReason::DataTooLarge {
-				submitted_size: statement_len,
-				available_size: validation.max_size as usize,
-			});
-		}
+	) -> std::result::Result<InsertPlan, RejectionReason> { unreachable!() 
 
-		let mut evicted: Vec<(PriorityKey, EntryDetails)> = Vec::new();
-		let mut evicted_hashes = HashSet::new();
-		let mut would_free_size = 0;
-		let expiry = Expiry(statement.expiry());
-		let (max_size, max_count) = (validation.max_size as usize, validation.max_count as usize);
-		// It may happen that we can't delete enough lower priority messages
-		// to satisfy size constraints. We check for that before deleting anything,
-		// taking into account channel message replacement.
-		if let Some(channel) = statement.channel() {
-			if let Some(channel_record) = record.channels.get(&channel) {
-				if expiry <= channel_record.expiry {
-					// Trying to replace channel message with lower expiry.
-					log::debug!(
-						target: LOG_TARGET,
-						"Ignored lower priority channel message from account {}: {:?} {:?} <= {:?}",
-						HexDisplay::from(account),
-						HexDisplay::from(&hash),
-						expiry,
-						channel_record.expiry,
-					);
-					return Err(RejectionReason::ChannelPriorityTooLow {
-						submitted_expiry: expiry.0,
-						min_expiry: channel_record.expiry.0,
-					});
-				} else {
-					// Would replace channel message. Still need to check for size constraints
-					// below.
-					log::debug!(
-						target: LOG_TARGET,
-						"Replacing higher priority channel message from account {}: {:?} ({:?}) > {:?} ({:?})",
-						HexDisplay::from(account),
-						HexDisplay::from(&hash),
-						expiry,
-						HexDisplay::from(&channel_record.hash),
-						channel_record.expiry,
-					);
-					let key =
-						PriorityKey { hash: channel_record.hash, expiry: channel_record.expiry };
-					if let Some(details) = record.by_priority.get(&key) {
-						would_free_size += details.data_len;
-						evicted_hashes.insert(key.hash);
-						evicted.push((key, *details));
-					}
-				}
-			}
-		}
-		// Check if we can evict enough lower priority statements to satisfy constraints
-		for (entry, details) in record.by_priority.iter() {
-			if (record.data_size - would_free_size + statement_len <= max_size) &&
-				record.by_priority.len() + 1 - evicted_hashes.len() <= max_count
-			{
-				// Satisfied
-				break;
-			}
-			if evicted_hashes.contains(&entry.hash) {
-				// Already accounted for above
-				continue;
-			}
-			if entry.expiry >= expiry {
-				log::debug!(
-					target: LOG_TARGET,
-					"Ignored message from account {} due to constraints {:?} {:?} < {:?}",
-					HexDisplay::from(account),
-					HexDisplay::from(&hash),
-					expiry,
-					entry.expiry,
-				);
-				let retained_size = record.data_size - would_free_size;
-				if retained_size + statement_len > max_size {
-					return Err(RejectionReason::DataTooLarge {
-						submitted_size: statement_len,
-						available_size: max_size.saturating_sub(retained_size),
-					});
-				}
-				return Err(RejectionReason::AccountFull {
-					submitted_expiry: expiry.0,
-					min_expiry: entry.expiry.0,
-				});
-			}
-			evicted_hashes.insert(entry.hash);
-			would_free_size += details.data_len;
-			evicted.push((*entry, *details));
-		}
-		// Now check global constraints as well.
-		if !((self.total_size - would_free_size + statement_len <= self.config.max_total_size) &&
-			self.statement_count + 1 - evicted.len() <= self.config.max_total_statements)
-		{
-			log::debug!(
-				target: LOG_TARGET,
-				"Ignored statement {} from account {} because the store is full (size={}, count={})",
-				HexDisplay::from(&hash),
-				HexDisplay::from(account),
-				self.total_size,
-				self.statement_count,
-			);
-			return Err(RejectionReason::StoreFull);
-		}
 
-		let banned = evicted
-			.iter()
-			.filter_map(|(key, _)| {
-				let expiry_ts = key.expiry.get_expiration_timestamp_secs();
-				(current_time < expiry_ts).then(|| {
-					(
-						key.hash,
-						expiry_ts.min(current_time.saturating_add(self.config.purge_after_sec)),
-					)
-				})
-			})
-			.collect();
-		Ok(InsertPlan { seq: self.next_seq, evicted, banned })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Applies a committed insertion to the caches and counters. `loaded_record` carries the
 	/// account's record when planning had to load it from disk; with `None` the cached copy (if
@@ -1062,40 +1062,40 @@ impl SubmitIndex {
 		hash: Hash,
 		statement: &Statement,
 		plan: &InsertPlan,
-	) {
-		let statement_len = statement.data_len();
-		let freed: usize = plan.evicted.iter().map(|(_, details)| details.data_len).sum();
-		self.statement_count = self.statement_count + 1 - plan.evicted.len();
-		self.total_size = self.total_size + statement_len - freed;
-		self.evicted_count += plan.banned.len();
-		self.next_seq = plan.seq.saturating_add(1);
-		self.note_seq(hash, plan.seq);
-		for (key, _) in &plan.evicted {
-			log::trace!(target: LOG_TARGET, "Expired statement {:?}", HexDisplay::from(&key.hash));
-		}
-		let details = EntryDetails {
-			channel: statement.channel(),
-			data_len: statement_len,
-			admission_seq: plan.seq,
-		};
-		match loaded_record.or_else(|| self.uncache_record(account)) {
-			Some(mut record) => {
-				for (key, _) in &plan.evicted {
-					record.remove_entry(key);
-				}
-				record.insert_entry(hash, Expiry(statement.expiry()), details);
-				self.cache_record_with_summary(*account, record);
-			},
-			None => {
-				// Summary fast path: no record was materialised, only the summary is maintained.
-				assert!(plan.evicted.is_empty());
-				if let Some(summary) = self.summaries.get(account) {
-					summary.count += 1;
-					summary.data_size += statement_len;
-				}
-			},
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Applies the committed removal of one statement to the caches and counters.
 	fn apply_removal(
@@ -1104,28 +1104,28 @@ impl SubmitIndex {
 		key: &PriorityKey,
 		data_len: usize,
 		banned: bool,
-	) {
-		self.statement_count = self.statement_count.saturating_sub(1);
-		self.total_size = self.total_size.saturating_sub(data_len);
-		if banned {
-			self.evicted_count += 1;
-		}
-		if let Some(record) = self.account_statements.peek_mut(account) {
-			if record.remove_entry(key).is_some() {
-				self.cached_statement_count -= 1;
-			}
-			if record.by_priority.is_empty() {
-				self.account_statements.remove(account);
-			}
-		}
-		if let Some(summary) = self.summaries.peek_mut(account) {
-			summary.count = summary.count.saturating_sub(1);
-			summary.data_size = summary.data_size.saturating_sub(data_len);
-			if summary.count == 0 {
-				self.summaries.remove(account);
-			}
-		}
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Applies the committed removal of an account's every statement to the caches and counters.
 	fn apply_account_removal(
@@ -1134,15 +1134,15 @@ impl SubmitIndex {
 		removed_count: usize,
 		freed_size: usize,
 		banned_count: usize,
-	) {
-		self.statement_count = self.statement_count.saturating_sub(removed_count);
-		self.total_size = self.total_size.saturating_sub(freed_size);
-		self.evicted_count += banned_count;
-		if let Some(record) = self.account_statements.remove(account) {
-			self.cached_statement_count -= record.by_priority.len();
-		}
-		self.summaries.remove(account);
-	}
+	) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Store {
@@ -1161,29 +1161,29 @@ impl Store {
 		Block::Hash: From<BlockHash>,
 		BE: Backend<Block> + 'static,
 		Client: HeaderBackend<Block> + StorageProvider<Block, BE> + Send + Sync + 'static,
-	{
-		let store =
-			Arc::new(Self::new(path, config, client, keystore, prometheus, task_spawner.clone())?);
+	{ unreachable!() 
 
-		// Perform periodic statement store maintenance
-		let worker_store = store.clone();
-		task_spawner.spawn(
-			"statement-store-maintenance",
-			Some("statement-store"),
-			Box::pin(async move {
-				let mut maintenance_interval = tokio::time::interval(MAINTENANCE_PERIOD);
-				let mut enforce_limits_interval = tokio::time::interval(ENFORCE_LIMITS_PERIOD);
-				loop {
-					futures::select! {
-						_ = maintenance_interval.tick().fuse() => {worker_store.maintain();}
-						_ = enforce_limits_interval.tick().fuse() => {worker_store.enforce_limits();}
-					}
-				}
-			}),
-		);
 
-		Ok(store)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create a new instance.
 	/// `path` will be used to open a statement database or create a new one if it does not exist.
@@ -1201,108 +1201,108 @@ impl Store {
 		Block::Hash: From<BlockHash>,
 		BE: Backend<Block> + 'static,
 		Client: HeaderBackend<Block> + StorageProvider<Block, BE> + Send + Sync + 'static,
-	{
-		config.validate()?;
+	{ unreachable!() 
 
-		let mut path: std::path::PathBuf = path.into();
-		path.push("statements");
 
-		Self::migrate_columns(&path)?;
-		let db = Self::open_db(&path)?;
-		let needs_index_migration = Self::check_db_version(&db)?;
 
-		let storage_reader =
-			ClientWrapper { client, _block: Default::default(), _backend: Default::default() };
-		let read_allowance_fn =
-			Box::new(move |account_id: &AccountId, allowance_block: AllowanceBlock| {
-				storage_reader.read_allowance(account_id, allowance_block)
-			});
 
-		let store = Store {
-			db,
-			submit_index: RwLock::new(SubmitIndex::new(config)),
-			query_index: RwLock::new(QueryIndex::new()),
-			read_allowance_fn,
-			keystore,
-			known_accounts_count: AtomicUsize::new(0),
-			time_override: None,
-			metrics: PrometheusMetrics::new(prometheus),
-			subscription_manager: SubscriptionsHandle::new(
-				task_spawner.clone(),
-				NUM_FILTER_WORKERS,
-			),
-		};
-		store.populate(needs_index_migration)?;
-		Ok(store)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Migrate the column layout of an existing database to the current schema.
-	fn migrate_columns(path: &std::path::Path) -> Result<()> {
-		let Some(metadata) =
-			parity_db::Options::load_metadata(path).map_err(|e| Error::Db(e.to_string()))?
-		else {
-			return Ok(());
-		};
-		if metadata.columns.len() >= col::COUNT as usize {
-			return Ok(());
-		}
-		let mut migrate_config = parity_db::Options::with_columns(path, 0);
-		migrate_config.columns = metadata.columns;
-		while migrate_config.columns.len() < col::COUNT as usize {
-			// `add_column` takes the options by value, so build a fresh one each iteration.
-			let mut new_column_options = parity_db::ColumnOptions::default();
-			let column = migrate_config.columns.len() as u8;
-			new_column_options.btree_index = BTREE_COLUMNS.contains(&column);
-			parity_db::Db::add_column(&mut migrate_config, new_column_options)
-				.map_err(|e| Error::Db(e.to_string()))?;
-		}
-		Ok(())
-	}
+	fn migrate_columns(path: &std::path::Path) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Open (or create) the statement database with the column options expected by the current
 	/// schema.
-	fn open_db(path: &std::path::Path) -> Result<parity_db::Db> {
-		let mut db_config = parity_db::Options::with_columns(path, col::COUNT);
-		let statement_col = &mut db_config.columns[col::STATEMENTS as usize];
-		statement_col.ref_counted = false;
-		statement_col.preimage = true;
-		statement_col.uniform = true;
-		for c in BTREE_COLUMNS {
-			db_config.columns[c as usize].btree_index = true;
-		}
-		parity_db::Db::open_or_create(&db_config).map_err(|e| Error::Db(e.to_string()))
-	}
+	fn open_db(path: &std::path::Path) -> Result<parity_db::Db> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Read the on-disk database version and reconcile it with [`CURRENT_VERSION`].
 	///
 	/// A brand new database has its version initialised and needs no migration. An existing
 	/// database from a newer version is rejected. Returns `true` if the on-disk indexes predate
 	/// the current version and therefore need to be rebuilt.
-	fn check_db_version(db: &parity_db::Db) -> Result<bool> {
-		match db.get(col::META, &KEY_VERSION).map_err(|e| Error::Db(e.to_string()))? {
-			Some(version) => {
-				let version = u32::from_le_bytes(
-					version
-						.try_into()
-						.map_err(|_| Error::Db("Error reading database version".into()))?,
-				);
-				if version > CURRENT_VERSION {
-					return Err(Error::Db(format!("Unsupported database version: {version}")));
-				}
-				Ok(version < CURRENT_VERSION)
-			},
-			None => {
-				// Brand new database: the index columns start empty, nothing to migrate.
-				db.commit([(
-					col::META,
-					KEY_VERSION.to_vec(),
-					Some(CURRENT_VERSION.to_le_bytes().to_vec()),
-				)])
-				.map_err(|e| Error::Db(e.to_string()))?;
-				Ok(false)
-			},
-		}
-	}
+	fn check_db_version(db: &parity_db::Db) -> Result<bool> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Restore the in-memory state from the database at startup. Statement bodies are never
 	/// decoded here, so startup cost does not depend on the size of the stored statements.
@@ -1310,342 +1310,342 @@ impl Store {
 	/// A database written by an older version is first migrated with [`Self::migrate_database`].
 	// This function should only be used on startup. There should be no other DB operations when
 	// iterating the index.
-	fn populate(&self, migrate_index: bool) -> Result<()> {
-		if migrate_index {
-			self.migrate_database()?;
-		}
+	fn populate(&self, migrate_index: bool) -> Result<()> { unreachable!() 
 
-		{
-			let mut submit_index = self.submit_index.write();
-			let mut query_index = self.query_index.write();
 
-			if let Some(counters) =
-				self.db.get(col::META, KEY_COUNTERS).map_err(|e| Error::Db(e.to_string()))?
-			{
-				let (statement_count, total_size, next_seq) =
-					<(u64, u64, u64)>::decode(&mut counters.as_slice())
-						.map_err(|_| Error::Db("Error reading the store counters".into()))?;
-				submit_index.statement_count = statement_count as usize;
-				submit_index.total_size = total_size as usize;
-				submit_index.next_seq = next_seq;
-			}
-			// While `next_seq` already holds the correct admission sequence number, it costs close
-			// to nothing to check if the `next_seq` is consistent on the startup, and it can
-			// catch a bug which could otherwise escape silently.
-			let mut iter =
-				self.db.iter(col::ADMISSION_SEQ).map_err(|e| Error::Db(e.to_string()))?;
-			iter.seek_to_last().map_err(|e| Error::Db(e.to_string()))?;
-			if let Some((key, _)) = iter.prev().map_err(|e| Error::Db(e.to_string()))? {
-				let seq = u64::from_be_bytes(
-					key.try_into()
-						.map_err(|_| Error::Db("Invalid admission sequence key".into()))?,
-				);
-				if submit_index.next_seq <= seq {
-					log::error!(
-						target: LOG_TARGET,
-						"The store counters lag the admission journal (next_seq {} <= last \
-						 admission {}); recovering. This must be a bug, please report.",
-						submit_index.next_seq,
-						seq,
-					);
-					submit_index.next_seq = seq.saturating_add(1);
-				}
-			}
 
-			let mut evicted_count = 0usize;
-			self.db
-				.iter_column_while(col::EXPIRED, |_| {
-					evicted_count += 1;
-					true
-				})
-				.map_err(|e| Error::Db(e.to_string()))?;
-			submit_index.evicted_count = evicted_count;
 
-			// Read-side cardinality counters, rebuilt from the index keys alone.
-			for (prefix, count) in self.count_index_prefixes(col::INDEX_BY_TOPIC)? {
-				let Ok(topic) = <[u8; 32]>::try_from(prefix.as_slice()).map(Topic::from) else {
-					log::error!(
-						target: LOG_TARGET,
-						"Corrupt topic index prefix: {:?}",
-						HexDisplay::from(&prefix)
-					);
-					continue;
-				};
-				query_index.topic_counts.insert(topic, count);
-			}
-			for (prefix, count) in self.count_index_prefixes(col::INDEX_BY_DEC_KEY)? {
-				let Some(dec_key) = parse_dec_key_index_prefix(&prefix) else { continue };
-				query_index.dec_key_counts.insert(dec_key, count);
-			}
-		}
 
-		self.known_accounts_count.store(self.count_accounts()?, AtomicOrdering::Relaxed);
-		self.maintain();
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Rebuilds every derived column from the authoritative
 	/// `STATEMENTS` and `EXPIRED` columns. Existing rows are rewritten in place, so the migration
 	/// is idempotent and safe to re-run after an interruption; the version is bumped only after
 	/// everything else has been committed.
-	fn migrate_database(&self) -> Result<()> {
-		let purge_after_sec = self.submit_index.read().config.purge_after_sec;
-		// Admission entries persisted by an earlier version keep their sequence numbers;
-		// statements lacking one (all of them, on a migration from version 1) get fresh numbers.
-		let mut admission_seqs = HashMap::new();
-		let mut next_seq = 0u64;
-		{
-			let mut iter =
-				self.db.iter(col::ADMISSION_SEQ).map_err(|e| Error::Db(e.to_string()))?;
-			iter.seek_to_first().map_err(|e| Error::Db(e.to_string()))?;
-			while let Some((key, value)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-				let seq = u64::from_be_bytes(
-					key.try_into()
-						.map_err(|_| Error::Db("Invalid admission sequence key".into()))?,
-				);
-				let hash: Hash = value
-					.as_slice()
-					.try_into()
-					.map_err(|_| Error::Db("Invalid admission sequence hash".into()))?;
-				admission_seqs.insert(hash, seq);
-				next_seq = next_seq.max(seq.saturating_add(1));
-			}
-		}
+	fn migrate_database(&self) -> Result<()> { unreachable!() 
 
-		let mut migration = MigrationBatch::new(&self.db);
-		let mut migration_error = None;
-		let mut statement_count = 0usize;
-		let mut total_size = 0usize;
-		self.db
-			.iter_column_while(col::STATEMENTS, |item| {
-				let Ok(statement) = Statement::decode(&mut item.value.as_slice()) else {
-					log::error!(
-						target: LOG_TARGET,
-						"Corrupt statement {:?}",
-						HexDisplay::from(&sp_statement_store::hash_encoded(&item.value))
-					);
-					return true;
-				};
-				let hash = statement.hash();
-				let Some(account) = statement.account_id() else {
-					log::error!(
-						target: LOG_TARGET,
-						"Statement without an account id loaded from the DB: {:?}",
-						HexDisplay::from(&hash)
-					);
-					return true;
-				};
-				log::trace!(target: LOG_TARGET, "Statement loaded {:?}", HexDisplay::from(&hash));
-				let persisted_seq = admission_seqs.remove(&hash);
-				let seq = persisted_seq.unwrap_or_else(|| {
-					let seq = next_seq;
-					next_seq = seq.saturating_add(1);
-					seq
-				});
-				statement_count += 1;
-				total_size += statement.data_len();
-				let details = EntryDetails {
-					channel: statement.channel(),
-					data_len: statement.data_len(),
-					admission_seq: seq,
-				};
-				let admission_op = persisted_seq.is_none().then(|| DbOperation {
-					column: col::ADMISSION_SEQ,
-					key: seq.to_be_bytes().to_vec(),
-					value: Some(hash.to_vec()),
-				});
-				let operations = statement_index_ops(&hash, &statement, true)
-					.into_iter()
-					.chain(account_index_ops(
-						&account,
-						Expiry(statement.expiry()),
-						&hash,
-						Some(&details),
-					))
-					.map(DbOperation::from)
-					.chain(admission_op);
-				if let Err(error) = migration.extend(operations) {
-					migration_error = Some(error);
-					return false;
-				}
-				true
-			})
-			.map_err(|e| Error::Db(e.to_string()))?;
-		if let Some(error) = migration_error.take() {
-			return Err(error);
-		}
 
-		self.db
-			.iter_column_while(col::EXPIRED, |item| {
-				if let Ok((hash, timestamp)) = <(Hash, u64)>::decode(&mut item.value.as_slice()) {
-					log::trace!(
-						target: LOG_TARGET,
-						"Statement loaded (expired): {:?}",
-						HexDisplay::from(&hash)
-					);
-					let purge_at = timestamp.saturating_add(purge_after_sec);
-					let operation = DbOperation {
-						column: col::INDEX_EVICTED,
-						key: evicted_index_key(purge_at, &hash),
-						value: Some(INDEX_EMPTY_VALUE.to_vec()),
-					};
-					if let Err(error) = migration.push(operation) {
-						migration_error = Some(error);
-						return false;
-					}
-				}
-				true
-			})
-			.map_err(|e| Error::Db(e.to_string()))?;
-		if let Some(error) = migration_error {
-			return Err(error);
-		}
 
-		migration.push(SubmitIndex::counters_op(statement_count, total_size, next_seq).into())?;
-		let migrated_entries = migration.finish()?;
-		self.db
-			.commit([(
-				col::META,
-				KEY_VERSION.to_vec(),
-				Some(CURRENT_VERSION.to_le_bytes().to_vec()),
-			)])
-			.map_err(|e| Error::Db(e.to_string()))?;
-		log::info!(
-			target: LOG_TARGET,
-			"Migrated the statement store index to the on-disk format ({} rows)",
-			migrated_entries
-		);
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Counts, for every distinct prefix (the key minus its trailing 32-byte hash), the number of
 	/// entries in a btree index column. The keys iterate in order, so each prefix's entries form
 	/// one contiguous run.
-	fn count_index_prefixes(&self, column: u8) -> Result<Vec<(Vec<u8>, usize)>> {
-		let mut counts: Vec<(Vec<u8>, usize)> = Vec::new();
-		let mut iter = self.db.iter(column).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek_to_first().map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			let Some(prefix) = prefix_from_index_key(&key) else { continue };
-			match counts.last_mut() {
-				Some((last, count)) if last.as_slice() == prefix => *count += 1,
-				_ => counts.push((prefix.to_vec(), 1)),
-			}
-		}
-		Ok(counts)
-	}
+	fn count_index_prefixes(&self, column: u8) -> Result<Vec<(Vec<u8>, usize)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// First account at or after `from` in the on-disk per-account index. Corrupt keys are skipped
 	/// rather than treated as the end of the index: they must not disable allowance enforcement
 	/// for the accounts sorted after them.
-	fn next_account_from(&self, from: &AccountId) -> Result<Option<AccountId>> {
-		let mut iter = self.db.iter(col::INDEX_BY_ACCOUNT).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek(&from[..]).map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			if let Some((account, _, _)) = parse_account_index_key(&key) {
-				return Ok(Some(account));
-			}
-		}
-		Ok(None)
-	}
+	fn next_account_from(&self, from: &AccountId) -> Result<Option<AccountId>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Number of accounts with at least one stored statement, counted by hopping over the
 	/// distinct account prefixes of the on-disk per-account index.
-	fn count_accounts(&self) -> Result<usize> {
-		let mut count = 0usize;
-		let mut cursor = [0u8; 32];
-		while let Some(account) = self.next_account_from(&cursor)? {
-			count += 1;
-			match next_account_id(account) {
-				Some(next) => cursor = next,
-				None => break,
-			}
-		}
-		Ok(count)
-	}
+	fn count_accounts(&self) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reads every per-account index row of `account`, in priority order.
 	fn load_account_entries(
 		&self,
 		account: &AccountId,
-	) -> Result<Vec<(PriorityKey, EntryDetails)>> {
-		let mut entries = Vec::new();
-		let mut iter = self.db.iter(col::INDEX_BY_ACCOUNT).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek(&account[..]).map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((key, value)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			if !key.starts_with(&account[..]) {
-				break;
-			}
-			let Some((_, expiry, hash)) = parse_account_index_key(&key) else { continue };
-			let Ok(details) = EntryDetails::decode(&mut value.as_slice()) else {
-				log::error!(
-					target: LOG_TARGET,
-					"Corrupt account index row for statement {:?}",
-					HexDisplay::from(&hash)
-				);
-				continue;
-			};
-			entries.push((PriorityKey { hash, expiry }, details));
-		}
-		Ok(entries)
-	}
+	) -> Result<Vec<(PriorityKey, EntryDetails)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Assembles an account's in-memory record from its on-disk index rows.
-	fn load_account_record(&self, account: &AccountId) -> Result<StatementsForAccount> {
-		let mut record = StatementsForAccount::default();
-		for (key, details) in self.load_account_entries(account)? {
-			record.insert_entry(key.hash, key.expiry, details);
-		}
-		Ok(record)
-	}
+	fn load_account_record(&self, account: &AccountId) -> Result<StatementsForAccount> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Scans an on-disk btree index column for every hash whose key starts with `prefix`.
-	fn scan_index_prefix(&self, column: u8, prefix: &[u8]) -> Result<HashSet<Hash>> {
-		let mut set = HashSet::new();
-		let mut iter = self.db.iter(column).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek(prefix).map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			if !key.starts_with(prefix) {
-				break;
-			}
-			if let Some(hash) = hash_from_index_key(&key) {
-				set.insert(hash);
-			}
-		}
-		Ok(set)
-	}
+	fn scan_index_prefix(&self, column: u8, prefix: &[u8]) -> Result<HashSet<Hash>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enumerates the hashes of all active statements. Each statement has exactly one entry in
 	/// [`col::INDEX_BY_DEC_KEY`], so scanning that column's keys yields every hash exactly once,
 	/// without decoding any bodies.
-	fn enumerate_hashes(&self) -> Result<Vec<Hash>> {
-		let mut hashes = Vec::new();
-		let mut iter = self.db.iter(col::INDEX_BY_DEC_KEY).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek_to_first().map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			if let Some(hash) = hash_from_index_key(&key) {
-				hashes.push(hash);
-			}
-		}
-		Ok(hashes)
-	}
+	fn enumerate_hashes(&self) -> Result<Vec<Hash>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Tests, against the on-disk column, whether `hash` belongs to an index set.
-	fn index_set_contains(&self, set: &IndexSet, hash: &Hash) -> Result<bool> {
-		Ok(self
-			.db
-			.get_size(set.column(), &set.member_key(hash))
-			.map_err(|e| Error::Db(e.to_string()))?
-			.is_some())
-	}
+	fn index_set_contains(&self, set: &IndexSet, hash: &Hash) -> Result<bool> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Whether `hash` is present in every one of `sets`, tested against the on-disk index. Used to
 	/// intersect a materialised candidate set with the remaining topic / decryption-key sets.
-	fn hash_in_all_sets(&self, hash: &Hash, sets: &[IndexSet]) -> Result<bool> {
-		sets.iter().try_fold(true, |acc, set| {
-			Ok::<bool, Error>(acc && self.index_set_contains(set, hash)?)
-		})
-	}
+	fn hash_in_all_sets(&self, hash: &Hash, sets: &[IndexSet]) -> Result<bool> { unreachable!() 
+
+
+
+}
 
 	/// Enumerates matching hashes for `key` / `topic`, reading candidates directly from the on-disk
 	/// index for every filter kind. Used both for ad-hoc reads and for subscription snapshots.
@@ -1654,33 +1654,33 @@ impl Store {
 		key: Option<DecryptionKey>,
 		topic_filter: &OptimizedTopicFilter,
 		f: impl FnMut(&Hash) -> Result<()>,
-	) -> Result<()> {
-		match topic_filter {
-			OptimizedTopicFilter::Any => self.iterate_with_any(key, f),
-			OptimizedTopicFilter::MatchAll(topics) => self.iterate_with_match_all(key, topics, f),
-			OptimizedTopicFilter::MatchAny(topics) => self.iterate_with_match_any(key, topics, f),
-		}
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Streams every hash for a decryption key directly from disk.
 	fn iterate_with_any(
 		&self,
 		key: Option<DecryptionKey>,
 		mut f: impl FnMut(&Hash) -> Result<()>,
-	) -> Result<()> {
-		let prefix = IndexSet::DecKey(key).prefix();
-		let mut iter = self.db.iter(col::INDEX_BY_DEC_KEY).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek(&prefix).map_err(|e| Error::Db(e.to_string()))?;
-		while let Some((k, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			if !k.starts_with(&prefix) {
-				break;
-			}
-			if let Some(hash) = hash_from_index_key(&k) {
-				f(&hash)?;
-			}
-		}
-		Ok(())
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// For each requested topic, streams its hashes from disk and yields those that also belong to
 	/// the decryption-key set. A hash carrying several requested topics is yielded once per topic,
@@ -1690,26 +1690,26 @@ impl Store {
 		key: Option<DecryptionKey>,
 		topics: &HashSet<Topic>,
 		mut f: impl FnMut(&Hash) -> Result<()>,
-	) -> Result<()> {
-		let key_set = IndexSet::DecKey(key);
-		for topic in topics {
-			let prefix = topic[..].to_vec();
-			let mut iter =
-				self.db.iter(col::INDEX_BY_TOPIC).map_err(|e| Error::Db(e.to_string()))?;
-			iter.seek(&prefix).map_err(|e| Error::Db(e.to_string()))?;
-			while let Some((k, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-				if !k.starts_with(&prefix) {
-					break;
-				}
-				if let Some(hash) = hash_from_index_key(&k) {
-					if self.index_set_contains(&key_set, &hash)? {
-						f(&hash)?;
-					}
-				}
-			}
-		}
-		Ok(())
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Intersects the decryption-key set with all requested topic sets, reading candidates directly
 	/// from the on-disk index. The lock is taken only briefly to order the sets by cardinality so
@@ -1721,60 +1721,60 @@ impl Store {
 		key: Option<DecryptionKey>,
 		topics: &HashSet<Topic>,
 		mut f: impl FnMut(&Hash) -> Result<()>,
-	) -> Result<()> {
-		if topics.len() > MAX_TOPICS {
-			return Ok(());
-		}
-		let mut sets = Vec::with_capacity(topics.len() + 1);
-		sets.push(IndexSet::DecKey(key));
-		for topic in topics {
-			sets.push(IndexSet::Topic(*topic));
-		}
-		{
-			// Ordering only (best-effort): stale counters can misorder but never drop a statement.
-			let query_index = self.query_index.read();
-			sets.sort_by_key(|s| s.len(&query_index));
-		}
-		let smallest = self.scan_index_prefix(sets[0].column(), &sets[0].prefix())?;
-		let others = &sets[1..];
-		for hash in &smallest {
-			if self.hash_in_all_sets(hash, others)? {
-				log::trace!(
-					target: LOG_TARGET,
-					"Iterating by topic/key: statement {:?}",
-					HexDisplay::from(hash)
-				);
-				f(hash)?;
-			}
-		}
-		Ok(())
-	}
+	) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reads the raw SCALE-encoded body of `hash` from `col::STATEMENTS`, or `None` if it is absent
 	/// (a benign DB race: the statement was removed concurrently). The stored value is exactly
 	/// `statement.encode()`, so it can be forwarded verbatim.
-	fn read_statement_encoded(&self, hash: &Hash) -> Result<Option<Vec<u8>>> {
-		match self.db.get(col::STATEMENTS, hash).map_err(|e| Error::Db(e.to_string()))? {
-			Some(entry) => Ok(Some(entry)),
-			None => {
-				log::debug!(target: LOG_TARGET, "Missing statement {:?}", HexDisplay::from(hash));
-				Ok(None)
-			},
-		}
-	}
+	fn read_statement_encoded(&self, hash: &Hash) -> Result<Option<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Reads and decodes the statement `hash`, returning `None` if it is absent or its stored body
 	/// fails to decode (a corrupt DB row, which is logged and skipped).
-	fn read_statement(&self, hash: &Hash) -> Result<Option<Statement>> {
-		let Some(entry) = self.read_statement_encoded(hash)? else { return Ok(None) };
-		match Statement::decode(&mut entry.as_slice()) {
-			Ok(statement) => Ok(Some(statement)),
-			Err(_) => {
-				log::error!(target: LOG_TARGET, "Corrupt statement {:?}", HexDisplay::from(hash));
-				Ok(None)
-			},
-		}
-	}
+	fn read_statement(&self, hash: &Hash) -> Result<Option<Statement>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Collects statements matching `key` / `topic_filter`. Reads never hold the query-index lock
 	/// across disk I/O: `Any` / `MatchAny` touch only the (thread-safe) database, and `MatchAll`
@@ -1784,18 +1784,18 @@ impl Store {
 		key: Option<DecryptionKey>,
 		topic_filter: &OptimizedTopicFilter,
 		mut f: impl FnMut(Statement) -> Option<R>,
-	) -> Result<Vec<R>> {
-		let mut result = Vec::new();
-		self.iterate_with(key, topic_filter, |hash| {
-			if let Some(statement) = self.read_statement(hash)? {
-				if let Some(data) = f(statement) {
-					result.push(data);
-				}
-			}
-			Ok(())
-		})?;
-		Ok(result)
-	}
+	) -> Result<Vec<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Evicts the lowest-priority statements of `account` while it exceeds its on-chain
 	/// allowance, spending at most `budget` evictions. Statements already past their expiry are
@@ -1805,90 +1805,90 @@ impl Store {
 		account: &AccountId,
 		current_time: u64,
 		budget: &mut usize,
-	) {
-		let allowance = match (self.read_allowance_fn)(account, AllowanceBlock::Finalized) {
-			Ok(Some(allowance)) => allowance,
-			Ok(None) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"No allowance found for account {:?}, treating as zero allowance",
-					HexDisplay::from(account)
-				);
-				StatementAllowance { max_count: 0, max_size: 0 }
-			},
-			Err(e) => {
-				log::error!(target: LOG_TARGET, "Error reading allowance: {:?}", e);
-				// Skip allowance enforcement for this account on error
-				return;
-			},
-		};
-		let (max_count, max_size) = (allowance.max_count as usize, allowance.max_size as usize);
+	) { unreachable!() 
 
-		// A cached summary proving the account within its allowance saves the disk scan. The
-		// summary also counts expired-but-unswept statements, so it can only overestimate usage,
-		// which is fine for a within-limit conclusion; the over-limit path recounts from disk.
-		if let Some(summary) = self.submit_index.read().summaries.peek(account) {
-			if summary.count <= max_count && summary.data_size <= max_size {
-				return;
-			}
-		}
 
-		let entries = match self.load_account_entries(account) {
-			Ok(entries) => entries,
-			Err(e) => {
-				log::warn!(target: LOG_TARGET, "Error reading the account index: {:?}", e);
-				return;
-			},
-		};
-		let expiry_bound = Expiry(current_time << 32);
-		let mut remaining_count = 0usize;
-		let mut remaining_size = 0usize;
-		for (key, details) in &entries {
-			if key.expiry >= expiry_bound {
-				remaining_count += 1;
-				remaining_size += details.data_len;
-			}
-		}
-		if remaining_count <= max_count && remaining_size <= max_size {
-			return;
-		}
-		log::debug!(
-			target: LOG_TARGET,
-			"Account {:?} exceeds allowance: count={}/{}, size={}/{}",
-			HexDisplay::from(account),
-			remaining_count,
-			allowance.max_count,
-			remaining_size,
-			allowance.max_size
-		);
 
-		// Evict lowest priority statements that exceed allowance
-		for (key, details) in &entries {
-			if (remaining_count <= max_count && remaining_size <= max_size) || *budget == 0 {
-				break;
-			}
-			if key.expiry < expiry_bound {
-				continue;
-			}
-			log::debug!(
-				target: LOG_TARGET,
-				"Evicting statement {:?} due to allowance enforcement",
-				HexDisplay::from(&key.hash)
-			);
-			if let Err(e) = self.remove(&key.hash) {
-				log::debug!(
-					target: LOG_TARGET,
-					"Error evicting statement {:?}: {:?}",
-					HexDisplay::from(&key.hash),
-					e
-				);
-			} else {
-				*budget -= 1;
-				remaining_count -= 1;
-				remaining_size -= details.data_len;
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Reaps expired statements and enforces per-account allowances against the on-disk index.
 	//
@@ -1910,13 +1910,13 @@ impl Store {
 	/// Reap expired statements and enforce per-account allowances (one bounded pass); runs
 	/// periodically from the background task. Hidden: exposed only for the benchmarks.
 	#[doc(hidden)]
-	pub fn enforce_limits(&self) {
-		self.enforce_limits_bounded(
-			MAX_EXPIRY_STATEMENTS_PER_ITERATION,
-			MAX_EXPIRY_ACCOUNTS_PER_ITERATION,
-			MAX_EXPIRY_TIME_PER_ITERATION,
-		)
-	}
+	pub fn enforce_limits(&self) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Body of [`Self::enforce_limits`] with the per-call bounds as parameters, letting the
 	/// tests drive the incremental sweep with budgets small enough to need several calls.
@@ -1926,145 +1926,145 @@ impl Store {
 		statement_budget: usize,
 		account_budget: usize,
 		time_budget: Duration,
-	) {
-		let _start_check_expiration_timer = self.metrics.start_check_expiration_timer();
-		let current_time = self.timestamp();
-		let start = Instant::now();
-		let mut expired = 0u64;
+	) { unreachable!() 
 
-		// Phase 1: reap statements past their expiry, straight off the expiry index.
-		let mut due = Vec::new();
-		let scan = (|| -> Result<()> {
-			let mut iter =
-				self.db.iter(col::INDEX_BY_EXPIRY).map_err(|e| Error::Db(e.to_string()))?;
-			iter.seek_to_first().map_err(|e| Error::Db(e.to_string()))?;
-			while let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-				let Some((expiry, hash)) = parse_time_index_key(&key) else { continue };
-				if expiry >= (current_time << 32) {
-					// Entries are ordered by expiry, so nothing further is due.
-					break;
-				}
-				due.push((expiry, hash));
-				if due.len() >= statement_budget || start.elapsed() >= time_budget {
-					break;
-				}
-			}
-			Ok(())
-		})();
-		if let Err(e) = scan {
-			log::warn!(target: LOG_TARGET, "Error scanning the expiry index: {:?}", e);
-		}
-		for (expiry, hash) in due {
-			match self.remove_statement(&hash) {
-				Ok(true) => {
-					expired += 1;
-					log::trace!(
-						target: LOG_TARGET,
-						"Marked statement {:?} as expired",
-						HexDisplay::from(&hash)
-					);
-				},
-				// The row survived its statement: either a concurrent removal won the race (and
-				// deleted the row along with the body), or the store is inconsistent.
-				Ok(false) => self.report_orphan_expiry_row(expiry, &hash),
-				Err(e) => {
-					log::debug!(
-						target: LOG_TARGET,
-						"Error marking statement {:?} as expired: {:?}",
-						HexDisplay::from(&hash),
-						e
-					);
-				},
-			}
-		}
 
-		// Phase 2: enforce allowances account by account, resuming from the cursor. The phase
-		// runs on its own statement and time budgets: with shared ones, a sustained expiry
-		// backlog exhausting phase 1's budget on every pass would starve allowance enforcement
-		// indefinitely.
-		let allowance_start = Instant::now();
-		let mut allowance_budget = statement_budget;
-		let mut cursor = self.submit_index.read().allowance_cursor;
-		let mut checked = 0usize;
-		let mut wrapped = false;
-		while checked < account_budget &&
-			allowance_budget > 0 &&
-			allowance_start.elapsed() < time_budget
-		{
-			let from = cursor.unwrap_or([0u8; 32]);
-			let account = match self.next_account_from(&from) {
-				Ok(Some(account)) => account,
-				Ok(None) => {
-					wrapped = true;
-					break;
-				},
-				Err(e) => {
-					log::warn!(target: LOG_TARGET, "Error reading the account index: {:?}", e);
-					break;
-				},
-			};
-			checked += 1;
-			let budget_before = allowance_budget;
-			self.enforce_account_allowance(&account, current_time, &mut allowance_budget);
-			expired += (budget_before - allowance_budget) as u64;
-			cursor = match next_account_id(account) {
-				next @ Some(_) => next,
-				None => {
-					wrapped = true;
-					break;
-				},
-			};
-		}
-		{
-			let mut submit_index = self.submit_index.write();
-			submit_index.allowance_cycle_seen += checked;
-			if wrapped {
-				// A full pass over the account index just completed; it is the only place where
-				// the total number of accounts is (re)counted.
-				self.known_accounts_count
-					.store(submit_index.allowance_cycle_seen, AtomicOrdering::Relaxed);
-				submit_index.allowance_cycle_seen = 0;
-				submit_index.allowance_cursor = None;
-			} else {
-				submit_index.allowance_cursor = cursor;
-			}
-		}
 
-		drop(_start_check_expiration_timer);
 
-		self.metrics.report(|metrics| {
-			metrics.statements_expired_total.inc_by(expired);
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Drains the on-disk evicted journal of entries whose purge deadline has passed. Returns how
 	/// many entries were drained.
-	fn drain_due_evicted(&self, current_time: u64) -> Result<usize> {
-		let mut commit: Vec<(u8, Vec<u8>, Option<Vec<u8>>)> = Vec::new();
-		let mut drained = 0usize;
-		{
-			let mut iter =
-				self.db.iter(col::INDEX_EVICTED).map_err(|e| Error::Db(e.to_string()))?;
-			iter.seek_to_first().map_err(|e| Error::Db(e.to_string()))?;
-			loop {
-				let Some((key, _)) = iter.next().map_err(|e| Error::Db(e.to_string()))? else {
-					break;
-				};
-				let Some((purge_at, hash)) = parse_time_index_key(&key) else { continue };
-				if purge_at > current_time {
-					// Entries are ordered by purge time, so nothing further is due.
-					break;
-				}
-				commit.push((col::EXPIRED, hash.to_vec(), None));
-				commit.push((col::INDEX_EVICTED, key, None));
-				drained += 1;
-			}
-		}
-		if !commit.is_empty() {
-			self.db.commit(commit).map_err(|e| Error::Db(e.to_string()))?;
-		}
-		Ok(drained)
-	}
+	fn drain_due_evicted(&self, current_time: u64) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Perform periodic store maintenance: permanently delete statements whose purge period has
 	/// elapsed and refresh store metrics.
@@ -2078,61 +2078,61 @@ impl Store {
 	/// per-account and global limits — expiring over-quota statements — is handled separately by
 	/// `enforce_limits` on its own interval (`ENFORCE_LIMITS_PERIOD`, 31s), kept distinct to avoid
 	/// holding the index lock for too long during maintenance.
-	pub fn maintain(&self) {
-		log::trace!(target: LOG_TARGET, "Started store maintenance");
-		let current_time = self.timestamp();
-		let deleted_count = match self.drain_due_evicted(current_time) {
-			Ok(count) => count as u64,
-			Err(e) => {
-				log::warn!(target: LOG_TARGET, "Error writing to the statement database: {:?}", e);
-				0
-			},
-		};
+	pub fn maintain(&self) { unreachable!() 
 
-		let (active_count, expired_count, total_size, capacity_statements, capacity_bytes) = {
-			let mut submit_index = self.submit_index.write();
-			submit_index.evicted_count =
-				submit_index.evicted_count.saturating_sub(deleted_count as usize);
-			(
-				submit_index.statement_count,
-				submit_index.evicted_count,
-				submit_index.total_size,
-				submit_index.config.max_total_statements,
-				submit_index.config.max_total_size,
-			)
-		};
-		let accounts_count = self.known_accounts_count.load(AtomicOrdering::Relaxed);
 
-		if deleted_count > 0 {
-			self.metrics.report(|metrics| metrics.statements_pruned.inc_by(deleted_count));
-		}
 
-		self.metrics.report(|metrics| {
-			metrics.statements_total.set(active_count as u64);
-			metrics.bytes_total.set(total_size as u64);
-			metrics.accounts_total.set(accounts_count as u64);
-			metrics.expired_total.set(expired_count as u64);
-			metrics.capacity_statements.set(capacity_statements as u64);
-			metrics.capacity_bytes.set(capacity_bytes as u64);
-		});
 
-		log::trace!(
-			target: LOG_TARGET,
-			"Completed store maintenance. Purged: {}, Active: {}, Expired: {}",
-			deleted_count,
-			active_count,
-			expired_count
-		);
-	}
 
-	fn timestamp(&self) -> u64 {
-		self.time_override.unwrap_or_else(|| {
-			std::time::SystemTime::now()
-				.duration_since(std::time::UNIX_EPOCH)
-				.unwrap_or_default()
-				.as_secs()
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn timestamp(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	fn set_time(&mut self, time: u64) {
@@ -2140,9 +2140,9 @@ impl Store {
 	}
 
 	/// Returns `self` as [`StatementStoreExt`].
-	pub fn as_statement_store_ext(self: Arc<Self>) -> StatementStoreExt {
-		StatementStoreExt::new(self)
-	}
+	pub fn as_statement_store_ext(self: Arc<Self>) -> StatementStoreExt { unreachable!() 
+
+}
 
 	/// Return information of all known statements whose decryption key is identified as
 	/// `dest`. The key must be available to the client.
@@ -2152,51 +2152,51 @@ impl Store {
 		dest: [u8; 32],
 		// Map the statement and the decrypted data to the desired result.
 		mut map_f: impl FnMut(Statement, Vec<u8>) -> R,
-	) -> Result<Vec<R>> {
-		self.collect_statements(
-			Some(dest),
-			&OptimizedTopicFilter::MatchAll(match_all_topics.iter().cloned().collect()),
-			|statement| {
-				if let (Some(key), Some(_)) = (statement.decryption_key(), statement.data()) {
-					let public: sp_core::ed25519::Public = UncheckedFrom::unchecked_from(key);
-					let public: sp_statement_store::ed25519::Public = public.into();
-					match self.keystore.key_pair::<sp_statement_store::ed25519::Pair>(&public) {
-						Err(e) => {
-							log::debug!(
-								target: LOG_TARGET,
-								"Keystore error: {:?}, for statement {:?}",
-								e,
-								HexDisplay::from(&statement.hash())
-							);
-							None
-						},
-						Ok(None) => {
-							log::debug!(
-								target: LOG_TARGET,
-								"Keystore is missing key for statement {:?}",
-								HexDisplay::from(&statement.hash())
-							);
-							None
-						},
-						Ok(Some(pair)) => match statement.decrypt_private(&pair.into_inner()) {
-							Ok(r) => r.map(|data| map_f(statement, data)),
-							Err(e) => {
-								log::debug!(
-									target: LOG_TARGET,
-									"Decryption error: {:?}, for statement {:?}",
-									e,
-									HexDisplay::from(&statement.hash())
-								);
-								None
-							},
-						},
-					}
-				} else {
-					None
-				}
-			},
-		)
-	}
+	) -> Result<Vec<R>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl StatementStore for Store {
@@ -2205,55 +2205,55 @@ impl StatementStore for Store {
 	/// Takes a read lock on the query index, iterates all indexed hashes, reads and SCALE-decodes
 	/// each statement from the `STATEMENTS` database column, and skips any entry that fails to
 	/// decode.
-	fn statements(&self) -> Result<Vec<(Hash, Statement)>> {
-		let hashes = self.enumerate_hashes()?;
-		let mut result = Vec::with_capacity(hashes.len());
-		for hash in hashes {
-			let Some(encoded) =
-				self.db.get(col::STATEMENTS, &hash).map_err(|e| Error::Db(e.to_string()))?
-			else {
-				continue;
-			};
-			match Statement::decode(&mut encoded.as_slice()) {
-				Ok(statement) => result.push((hash, statement)),
-				Err(_) => log::error!(
-					target: LOG_TARGET,
-					"Corrupt statement {:?}",
-					HexDisplay::from(&hash)
-				),
-			}
-		}
-		Ok(result)
-	}
+	fn statements(&self) -> Result<Vec<(Hash, Statement)>> { unreachable!() 
 
-	fn take_recent_statements(&self) -> Result<Vec<(u64, Hash, Statement)>> {
-		let recent = self.query_index.write().take_recent();
-		let mut result = Vec::with_capacity(recent.len());
-		for (hash, seq) in recent {
-			let Some(encoded) =
-				self.db.get(col::STATEMENTS, &hash).map_err(|e| Error::Db(e.to_string()))?
-			else {
-				continue;
-			};
-			match Statement::decode(&mut encoded.as_slice()) {
-				Ok(statement) => result.push((seq, hash, statement)),
-				Err(_) => log::error!(
-					target: LOG_TARGET,
-					"Corrupt statement {:?}",
-					HexDisplay::from(&hash)
-				),
-			}
-		}
-		result.sort_unstable_by_key(|(seq, ..)| *seq);
-		Ok(result)
-	}
 
-	fn admission_watermark(&self) -> Result<u64> {
-		// Every admission commits its journal row under the submit-index write lock before
-		// releasing it, so a lock holder observes every sequence number below `next_seq`
-		// already persisted.
-		Ok(self.submit_index.read().next_seq)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn take_recent_statements(&self) -> Result<Vec<(u64, Hash, Statement)>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn admission_watermark(&self) -> Result<u64> { unreachable!() 
+
+
+
+
+}
 
 	fn admitted_statements(
 		&self,
@@ -2261,174 +2261,174 @@ impl StatementStore for Store {
 		watermark: u64,
 		scan_limit: usize,
 		filter: &mut dyn FnMut(&Hash, &[u8], &Statement) -> FilterDecision,
-	) -> Result<AdmittedBatch> {
-		// A cursor past the watermark would snap back to it below, moving the caller's
-		// position backwards.
-		debug_assert!(
-			cursor <= watermark,
-			"admission cursor {cursor} must not exceed the watermark {watermark}"
-		);
-		debug_assert!(scan_limit > 0, "a zero scan limit cannot advance the cursor");
-		let mut statements = Vec::new();
-		let mut aborted = false;
-		let mut scanned = 0usize;
-		let mut iter = self.db.iter(col::ADMISSION_SEQ).map_err(|e| Error::Db(e.to_string()))?;
-		iter.seek(&cursor.to_be_bytes()).map_err(|e| Error::Db(e.to_string()))?;
+	) -> Result<AdmittedBatch> { unreachable!() 
 
-		while let Some((key, value)) = iter.next().map_err(|e| Error::Db(e.to_string()))? {
-			let seq = u64::from_be_bytes(
-				key.try_into().map_err(|_| Error::Db("Invalid admission sequence key".into()))?,
-			);
-			if seq >= watermark {
-				cursor = watermark;
-				break;
-			}
-			if scanned == scan_limit {
-				aborted = true;
-				break;
-			}
-			scanned += 1;
-			let hash: Hash = value
-				.as_slice()
-				.try_into()
-				.map_err(|_| Error::Db("Invalid admission sequence hash".into()))?;
-			let next_cursor = seq.saturating_add(1);
-			let Some(encoded) =
-				self.db.get(col::STATEMENTS, &hash).map_err(|e| Error::Db(e.to_string()))?
-			else {
-				cursor = next_cursor;
-				continue;
-			};
-			// The admission row is deleted atomically with the statement it admits, so re-reading
-			// it after the body confirms that this sequence number is still the statement's
-			// current admission (and not a stale row of an evicted-and-readmitted statement).
-			let is_current = self
-				.db
-				.get(col::ADMISSION_SEQ, &seq.to_be_bytes())
-				.map_err(|e| Error::Db(e.to_string()))?
-				.is_some_and(|current| current.as_slice() == hash.as_slice());
-			if !is_current {
-				cursor = next_cursor;
-				continue;
-			}
-			let statement = match Statement::decode(&mut encoded.as_slice()) {
-				Ok(statement) => statement,
-				Err(e) => {
-					log::error!(
-						target: LOG_TARGET,
-						"Could not decode statement {:?} while walking the admission journal: {:?}",
-						HexDisplay::from(&hash),
-						e
-					);
-					cursor = next_cursor;
-					continue;
-				},
-			};
-			match filter(&hash, &encoded, &statement) {
-				FilterDecision::Skip => cursor = next_cursor,
-				FilterDecision::Take => {
-					statements.push((hash, statement));
-					cursor = next_cursor;
-				},
-				FilterDecision::Abort => {
-					aborted = true;
-					break;
-				},
-			}
-		}
 
-		// The journal can end below the watermark when the newest admissions were removed;
-		// nothing is left to visit there, so the walk is complete.
-		if !aborted && cursor < watermark {
-			cursor = watermark;
-		}
-		Ok(AdmittedBatch { statements, cursor, done: cursor >= watermark })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Read a single statement directly from the `STATEMENTS` database column by hash and decode
 	/// it. Returns `Ok(None)` if no statement with that hash is stored.
-	fn statement(&self, hash: &Hash) -> Result<Option<Statement>> {
-		Ok(
-			match self
-				.db
-				.get(col::STATEMENTS, hash.as_slice())
-				.map_err(|e| Error::Db(e.to_string()))?
-			{
-				Some(entry) => {
-					log::trace!(
-						target: LOG_TARGET,
-						"Queried statement {:?}",
-						HexDisplay::from(hash)
-					);
-					Some(Statement::decode(&mut entry.as_slice()).map_err(|e| {
-						log::error!(
-							target: LOG_TARGET,
-							"Corrupt statement {:?}",
-							HexDisplay::from(hash)
-						);
-						Error::Decode(e.to_string())
-					})?)
-				},
-				None => {
-					log::trace!(
-						target: LOG_TARGET,
-						"Queried missing statement {:?}",
-						HexDisplay::from(hash)
-					);
-					None
-				},
-			},
-		)
-	}
+	fn statement(&self, hash: &Hash) -> Result<Option<Statement>> { unreachable!() 
 
-	fn has_statement(&self, hash: &Hash) -> bool {
-		match self.db.get_size(col::STATEMENTS, hash.as_slice()) {
-			Ok(size) => size.is_some(),
-			Err(e) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Error checking statement presence {:?}: {:?}",
-					HexDisplay::from(hash),
-					e
-				);
-				false
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn has_statement(&self, hash: &Hash) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn statements_by_hashes(
 		&self,
 		hashes: &[Hash],
 		filter: &mut dyn FnMut(&Hash, &[u8], &Statement) -> FilterDecision,
-	) -> Result<(Vec<(Hash, Statement)>, usize)> {
-		let mut result = Vec::new();
-		let mut processed = 0;
-		for hash in hashes {
-			processed += 1;
-			let Some(encoded) =
-				self.db.get(col::STATEMENTS, hash).map_err(|e| Error::Db(e.to_string()))?
-			else {
-				continue;
-			};
-			let Ok(statement) = Statement::decode(&mut encoded.as_slice()) else {
-				log::error!(target: LOG_TARGET, "Corrupt statement {:?}", HexDisplay::from(hash));
-				continue;
-			};
-			match filter(hash, &encoded, &statement) {
-				FilterDecision::Skip => {},
-				FilterDecision::Take => {
-					result.push((*hash, statement));
-				},
-				FilterDecision::Abort => {
-					// We did not process it :)
-					processed -= 1;
-					break;
-				},
-			}
-		}
+	) -> Result<(Vec<(Hash, Statement)>, usize)> { unreachable!() 
 
-		Ok((result, processed))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return the `data` of all statements matching all of `match_all_topics` that have no
 	/// decryption key (i.e. public broadcasts).
@@ -2436,34 +2436,34 @@ impl StatementStore for Store {
 	/// Filters the query index by topic (intersection; an empty list matches every broadcast),
 	/// reads and decodes each match from the `STATEMENTS` column, and returns the plaintext data,
 	/// skipping any inconsistent entries.
-	fn broadcasts(&self, match_all_topics: &[Topic]) -> Result<Vec<Vec<u8>>> {
-		self.collect_statements(
-			None,
-			&OptimizedTopicFilter::MatchAll(match_all_topics.iter().cloned().collect()),
-			|statement| statement.into_data(),
-		)
-	}
+	fn broadcasts(&self, match_all_topics: &[Topic]) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return the (encrypted) `data` of all statements matching all of `match_all_topics` whose
 	/// decryption key equals `dest`.
 	///
 	/// Same filtering and DB read as [`broadcasts`](Self::broadcasts), but keyed on `dest` rather
 	/// than the absence of a decryption key.
-	fn posted(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> {
-		self.collect_statements(
-			Some(dest),
-			&OptimizedTopicFilter::MatchAll(match_all_topics.iter().cloned().collect()),
-			|statement| statement.into_data(),
-		)
-	}
+	fn posted(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Like [`posted`](Self::posted) but returns the decrypted data.
 	///
 	/// For each match, looks up the ed25519 key identified by `dest` in the keystore and decrypts
 	/// the statement data; statements are skipped when the key is unavailable or decryption fails.
-	fn posted_clear(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> {
-		self.posted_clear_inner(match_all_topics, dest, |_statement, data| data)
-	}
+	fn posted_clear(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+}
 
 	/// Return the full SCALE-encoded statements matching all of `match_all_topics` that have no
 	/// decryption key (i.e. public broadcasts).
@@ -2473,13 +2473,13 @@ impl StatementStore for Store {
 	/// decodes and re-encodes each match from the `STATEMENTS` column, skipping inconsistent
 	/// entries. Unlike [`broadcasts`](Self::broadcasts), which returns only the data, this returns
 	/// the whole statement.
-	fn broadcasts_stmt(&self, match_all_topics: &[Topic]) -> Result<Vec<Vec<u8>>> {
-		self.collect_statements(
-			None,
-			&OptimizedTopicFilter::MatchAll(match_all_topics.iter().cloned().collect()),
-			|statement| Some(statement.encode()),
-		)
-	}
+	fn broadcasts_stmt(&self, match_all_topics: &[Topic]) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return the full SCALE-encoded statements matching all of `match_all_topics` whose decryption
 	/// key equals `dest`.
@@ -2489,13 +2489,13 @@ impl StatementStore for Store {
 	/// reads, decodes and re-encodes each match from the `STATEMENTS` column, skipping inconsistent
 	/// entries. Unlike [`posted`](Self::posted), which returns only the (still-encrypted) data,
 	/// this returns the whole statement.
-	fn posted_stmt(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> {
-		self.collect_statements(
-			Some(dest),
-			&OptimizedTopicFilter::MatchAll(match_all_topics.iter().cloned().collect()),
-			|statement| Some(statement.encode()),
-		)
-	}
+	fn posted_stmt(&self, match_all_topics: &[Topic], dest: [u8; 32]) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Return, for each statement matching all of `match_all_topics` whose decryption key equals
 	/// `dest`, the SCALE-encoded statement concatenated with its decrypted data.
@@ -2508,14 +2508,14 @@ impl StatementStore for Store {
 		&self,
 		match_all_topics: &[Topic],
 		dest: [u8; 32],
-	) -> Result<Vec<Vec<u8>>> {
-		self.posted_clear_inner(match_all_topics, dest, |statement, data| {
-			let mut res = Vec::with_capacity(statement.size_hint() + data.len());
-			statement.encode_to(&mut res);
-			res.extend_from_slice(&data);
-			res
-		})
-	}
+	) -> Result<Vec<Vec<u8>>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Submit a statement to the store, validating it and enforcing constraints.
 	///
@@ -2544,426 +2544,426 @@ impl StatementStore for Store {
 	///    counters atomically, then update the caches and the in-memory query index.
 	///
 	/// Returns `SubmitResult::New` on success.
-	fn submit(&self, statement: Statement, source: StatementSource) -> SubmitResult {
-		let _histogram_submit_start_timer = self.metrics.start_submit_timer();
-		let hash = statement.hash();
-		// Get unix timestamp
-		if statement.is_expired(self.timestamp()) {
-			log::debug!(
-				target: LOG_TARGET,
-				"Statement is already expired: {:?}",
-				HexDisplay::from(&hash),
-			);
-			let reason = InvalidReason::AlreadyExpired;
-			self.metrics.report(|metrics| {
-				metrics.validations_invalid.with_label_values(&[reason.label()]).inc();
-			});
-			return SubmitResult::Invalid(reason);
-		}
-		let encoded_size = statement.encoded_size();
-		if encoded_size > MAX_STATEMENT_SIZE {
-			log::debug!(
-				target: LOG_TARGET,
-				"Statement is too big for propogation: {:?} ({}/{} bytes)",
-				HexDisplay::from(&hash),
-				statement.encoded_size(),
-				MAX_STATEMENT_SIZE
-			);
-			let reason = InvalidReason::EncodingTooLarge {
-				submitted_size: encoded_size,
-				max_size: MAX_STATEMENT_SIZE,
-			};
-			self.metrics.report(|metrics| {
-				metrics.validations_invalid.with_label_values(&[reason.label()]).inc();
-			});
-			return SubmitResult::Invalid(reason);
-		}
+	fn submit(&self, statement: Statement, source: StatementSource) -> SubmitResult { unreachable!() 
 
-		// Deduplicate against statements we already store (in-memory submit index) or have recently
-		// evicted (on-disk evicted journal). Both checks are lock-free; a duplicate slipping
-		// past this early check is caught again under the write lock below.
-		if self.db.get_size(col::STATEMENTS, hash.as_slice()).ok().flatten().is_some() {
-			if !source.can_be_resubmitted() {
-				self.metrics.report(|metrics| {
-					metrics.known_statements.with_label_values(&["known"]).inc();
-				});
-				return SubmitResult::Known;
-			}
-		} else if self.db.get_size(col::EXPIRED, hash.as_slice()).ok().flatten().is_some() {
-			if !source.can_be_resubmitted() {
-				self.metrics.report(|metrics| {
-					metrics.known_statements.with_label_values(&["known_expired"]).inc();
-				});
-				return SubmitResult::KnownExpired;
-			}
-		}
 
-		let Some(account_id) = statement.account_id() else {
-			log::debug!(
-				target: LOG_TARGET,
-				"Statement validation failed: Missing proof ({:?})",
-				HexDisplay::from(&hash),
-			);
-			let reason = InvalidReason::NoProof;
-			self.metrics.report(|metrics| {
-				metrics.validations_invalid.with_label_values(&[reason.label()]).inc();
-			});
-			return SubmitResult::Invalid(reason);
-		};
 
-		match statement.verify_signature() {
-			SignatureVerificationResult::Valid(_) => {},
-			SignatureVerificationResult::Invalid => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Statement validation failed: BadProof, {:?}",
-					HexDisplay::from(&hash),
-				);
-				let reason = InvalidReason::BadProof;
-				self.metrics.report(|metrics| {
-					metrics.validations_invalid.with_label_values(&[reason.label()]).inc();
-				});
-				return SubmitResult::Invalid(reason);
-			},
-			SignatureVerificationResult::NoSignature => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Statement validation failed: NoProof, {:?}",
-					HexDisplay::from(&hash),
-				);
-				let reason = InvalidReason::NoProof;
-				self.metrics.report(|metrics| {
-					metrics.validations_invalid.with_label_values(&[reason.label()]).inc();
-				});
-				return SubmitResult::Invalid(reason);
-			},
-		};
 
-		// Check statement allowance for the account and evict statements if necessary to make room
-		// for the new statement. We use the best block for allowance checks to allow for more
-		// up-to-date allowances. This means that in some cases, a statement may be accepted but
-		// then later evicted when we enforce limits based on the finalized block, if the best_hash
-		// does not make it into the finalized chain, but this is an acceptable tradeoff for
-		// better responsiveness to allowance changes.
-		let validation = match (self.read_allowance_fn)(&account_id, AllowanceBlock::Best) {
-			Ok(Some(allowance)) if !allowance.is_depleted() => allowance,
-			Ok(Some(_)) | Ok(None) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Account {} has no usable statement allowance",
-					HexDisplay::from(&account_id),
-				);
-				let reason = RejectionReason::NoAllowance;
-				self.metrics.report(|metrics| {
-					metrics.rejections.with_label_values(&[reason.label()]).inc();
-				});
-				return SubmitResult::Rejected(reason);
-			},
-			Err(e) => {
-				log::debug!(
-					target: LOG_TARGET,
-					"Reading statement allowance for account {} failed",
-					HexDisplay::from(&account_id),
-				);
-				self.metrics.report(|metrics| {
-					metrics.internal_errors.with_label_values(&["read_allowance"]).inc();
-				});
-				return SubmitResult::InternalError(e);
-			},
-		};
 
-		let current_time = self.timestamp();
-		let seq = {
-			let mut submit_index = self.submit_index.write();
 
-			// Re-check for a duplicate under the write lock. Without
-			// it, a double insertion would double-count the statement in the global counters and
-			// in the account's quota.
-			match self.db.get_size(col::STATEMENTS, hash.as_slice()) {
-				Ok(Some(_)) => {
-					self.metrics.report(|metrics| {
-						metrics.known_statements.with_label_values(&["known"]).inc();
-					});
-					return SubmitResult::Known;
-				},
-				Ok(None) => {},
-				Err(e) => {
-					self.metrics.report(|metrics| {
-						metrics.internal_errors.with_label_values(&["db_read"]).inc();
-					});
-					return SubmitResult::InternalError(Error::Db(e.to_string()));
-				},
-			}
 
-			let statement_len = statement.data_len();
-			// The account record is materialised only when the constraint check actually needs
-			// it: a channel-less statement from an account whose cached summary shows headroom
-			// is admitted without touching the account's on-disk index at all, and an oversize
-			// statement is rejected by `plan_insert` before it ever looks at the record.
-			let oversize = statement_len > validation.max_size as usize;
-			let cached = submit_index.account_statements.peek(&account_id).is_some();
-			let summary_admits = !cached &&
-				statement.channel().is_none() &&
-				submit_index.summaries.peek(&account_id).is_some_and(|summary| {
-					summary.count < validation.max_count as usize &&
-						summary.data_size + statement_len <= validation.max_size as usize
-				}) && submit_index.statement_count <
-				submit_index.config.max_total_statements &&
-				submit_index.total_size + statement_len <= submit_index.config.max_total_size;
-			let loaded_record = if cached || summary_admits || oversize {
-				None
-			} else {
-				match self.load_account_record(&account_id) {
-					Ok(record) => Some(record),
-					Err(e) => {
-						self.metrics.report(|metrics| {
-							metrics.internal_errors.with_label_values(&["db_read"]).inc();
-						});
-						return SubmitResult::InternalError(e);
-					},
-				}
-			};
 
-			let empty_record = StatementsForAccount::default();
-			let record = loaded_record
-				.as_ref()
-				.or_else(|| submit_index.account_statements.peek(&account_id))
-				.unwrap_or(&empty_record);
-			let plan = match submit_index.plan_insert(
-				record,
-				hash,
-				&statement,
-				&account_id,
-				&validation,
-				current_time,
-			) {
-				Ok(plan) => plan,
-				Err(reason) => {
-					self.metrics.report(|metrics| {
-						metrics.rejections.with_label_values(&[reason.label()]).inc();
-					});
-					// The rejection left the store untouched, so a record loaded for planning
-					// still mirrors the disk. Cache it: rejections cost the sender nothing, and
-					// dropping the record here would let rejected submissions against a large
-					// account rescan its whole on-disk index, under the write lock, on every
-					// attempt.
-					if let Some(record) = loaded_record {
-						submit_index.cache_record_with_summary(account_id, record);
-					}
-					return SubmitResult::Rejected(reason);
-				},
-			};
 
-			// Build the whole admission as one atomic commit
-			let mut commit = Vec::new();
-			commit.push((col::STATEMENTS, hash.to_vec(), Some(statement.encode())));
-			commit.push((col::ADMISSION_SEQ, plan.seq.to_be_bytes().to_vec(), Some(hash.to_vec())));
-			commit.extend(statement_index_ops(&hash, &statement, true));
-			let details = EntryDetails {
-				channel: statement.channel(),
-				data_len: statement_len,
-				admission_seq: plan.seq,
-			};
-			commit.extend(account_index_ops(
-				&account_id,
-				Expiry(statement.expiry()),
-				&hash,
-				Some(&details),
-			));
 
-			let mut evicted_statements = Vec::new();
-			for (key, evicted_details) in &plan.evicted {
-				commit.push((col::STATEMENTS, key.hash.to_vec(), None));
-				commit.push((
-					col::ADMISSION_SEQ,
-					evicted_details.admission_seq.to_be_bytes().to_vec(),
-					None,
-				));
-				commit.extend(account_index_ops(&account_id, key.expiry, &key.hash, None));
-				match self.db.get(col::STATEMENTS, &key.hash) {
-					Ok(Some(encoded)) => match Statement::decode(&mut encoded.as_slice()) {
-						Ok(evicted_statement) => {
-							commit.extend(statement_index_ops(
-								&key.hash,
-								&evicted_statement,
-								false,
-							));
-							evicted_statements.push(evicted_statement);
-						},
-						Err(_) => log::error!(
-							target: LOG_TARGET,
-							"Corrupt statement {:?}",
-							HexDisplay::from(&key.hash)
-						),
-					},
-					Ok(None) => log::error!(
-						target: LOG_TARGET,
-						"Missing body of the indexed statement {:?}",
-						HexDisplay::from(&key.hash)
-					),
-					Err(e) => log::warn!(
-						target: LOG_TARGET,
-						"Could not read evicted statement {:?} to clear its index: {:?}",
-						HexDisplay::from(&key.hash),
-						e
-					),
-				}
-			}
-			for (h, purge_at) in &plan.banned {
-				commit.push((col::EXPIRED, h.to_vec(), Some((h, current_time).encode())));
-				commit.push((
-					col::INDEX_EVICTED,
-					evicted_index_key(*purge_at, h),
-					Some(INDEX_EMPTY_VALUE.to_vec()),
-				));
-			}
-			let freed: usize = plan.evicted.iter().map(|(_, details)| details.data_len).sum();
-			commit.push(SubmitIndex::counters_op(
-				submit_index.statement_count + 1 - plan.evicted.len(),
-				submit_index.total_size + statement_len - freed,
-				plan.seq.saturating_add(1),
-			));
 
-			if let Err(e) = self.db.commit(commit) {
-				log::debug!(
-					target: LOG_TARGET,
-					"Statement validation failed: database error {}, {:?}",
-					e,
-					statement
-				);
-				self.metrics.report(|metrics| {
-					metrics.internal_errors.with_label_values(&["db_commit"]).inc();
-				});
-				return SubmitResult::InternalError(Error::Db(e.to_string()));
-			}
-			let seq = plan.seq;
-			submit_index.apply_insert(&account_id, loaded_record, hash, &statement, &plan);
-			// The query-index bookkeeping is applied under the same lock that ordered the
-			// commit: a concurrent removal racing a resubmission of the same statement can then
-			// never apply its stale update on top of this newer one (#12624). The notification
-			// stays outside — its ordering is protected by the sequence watermark, not the lock.
-			{
-				let mut query_index = self.query_index.write();
-				for evicted_statement in &evicted_statements {
-					query_index.note_remove(&evicted_statement.hash(), evicted_statement);
-				}
-				query_index.note_insert(hash, &statement, plan.seq);
-			}
-			seq
-		}; // Release submit index lock
-		self.subscription_manager.notify(seq, statement);
-		self.metrics.report(|metrics| metrics.submitted_statements.inc());
-		log::trace!(target: LOG_TARGET, "Statement submitted: {:?}", HexDisplay::from(&hash));
-		SubmitResult::New
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Soft-delete a statement by hash: drop it and its index rows from the database, and record
 	/// it in the `EXPIRED` column so it cannot be re-accepted until its purge period elapses (see
 	/// [`maintain`](Self::maintain)). No-op if the statement is unknown.
-	fn remove(&self, hash: &Hash) -> Result<()> {
-		self.remove_statement(hash).map(|_| ())
-	}
+	fn remove(&self, hash: &Hash) -> Result<()> { unreachable!() 
+
+}
 
 	/// Remove every statement authored by `who`, applying the same soft-delete as
 	/// [`remove`](Self::remove) to each, in a single atomic commit.
-	fn remove_by(&self, who: [u8; 32]) -> Result<()> {
-		let current_time = self.timestamp();
-		{
-			let mut submit_index = self.submit_index.write();
-			// The account's statements, from the cached record when there is one, else from the
-			// on-disk index.
-			let entries: Vec<(PriorityKey, EntryDetails)> =
-				match submit_index.account_statements.peek(&who) {
-					Some(record) => {
-						record.by_priority.iter().map(|(key, details)| (*key, *details)).collect()
-					},
-					None => self.load_account_entries(&who)?,
-				};
-			if entries.is_empty() {
-				return Ok(());
-			}
+	fn remove_by(&self, who: [u8; 32]) -> Result<()> { unreachable!() 
 
-			let mut commit = Vec::new();
-			let mut removed_statements = Vec::new();
-			let mut banned_count = 0usize;
-			let mut freed_size = 0usize;
-			for (key, details) in &entries {
-				commit.push((col::STATEMENTS, key.hash.to_vec(), None));
-				commit.push((
-					col::ADMISSION_SEQ,
-					details.admission_seq.to_be_bytes().to_vec(),
-					None,
-				));
-				commit.extend(account_index_ops(&who, key.expiry, &key.hash, None));
-				if current_time < key.expiry.get_expiration_timestamp_secs() {
-					let purge_at = key
-						.expiry
-						.get_expiration_timestamp_secs()
-						.min(current_time.saturating_add(submit_index.config.purge_after_sec));
-					commit.push((
-						col::EXPIRED,
-						key.hash.to_vec(),
-						Some((key.hash, current_time).encode()),
-					));
-					commit.push((
-						col::INDEX_EVICTED,
-						evicted_index_key(purge_at, &key.hash),
-						Some(INDEX_EMPTY_VALUE.to_vec()),
-					));
-					banned_count += 1;
-				}
-				freed_size += details.data_len;
-				match self.db.get(col::STATEMENTS, &key.hash) {
-					Ok(Some(encoded)) => match Statement::decode(&mut encoded.as_slice()) {
-						Ok(statement) => {
-							commit.extend(statement_index_ops(&key.hash, &statement, false));
-							removed_statements.push((key.hash, statement));
-						},
-						Err(_) => log::error!(
-							target: LOG_TARGET,
-							"Corrupt statement {:?}",
-							HexDisplay::from(&key.hash)
-						),
-					},
-					Ok(None) => log::error!(
-						target: LOG_TARGET,
-						"Missing body of the indexed statement {:?}",
-						HexDisplay::from(&key.hash)
-					),
-					Err(e) => {
-						log::warn!(
-							target: LOG_TARGET,
-							"Could not read statement {:?} to clear its index: {:?}",
-							HexDisplay::from(&key.hash),
-							e
-						);
-					},
-				}
-			}
-			commit.push(SubmitIndex::counters_op(
-				submit_index.statement_count.saturating_sub(entries.len()),
-				submit_index.total_size.saturating_sub(freed_size),
-				submit_index.next_seq,
-			));
-			self.db.commit(commit).map_err(|e| {
-				log::debug!(
-					target: LOG_TARGET,
-					"Error removing statement: database error {}, remove by {:?}",
-					e,
-					HexDisplay::from(&who),
-				);
 
-				Error::Db(e.to_string())
-			})?;
-			submit_index.apply_account_removal(&who, entries.len(), freed_size, banned_count);
-			// Applied under the same lock that ordered the commit (#12624).
-			let mut query_index = self.query_index.write();
-			for (hash, statement) in &removed_statements {
-				query_index.note_remove(hash, statement);
-			}
-		}
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// RAII guard that deregisters a subscription snapshot scan (see [`SubmitIndex::begin_scan`] /
@@ -2975,9 +2975,9 @@ struct ScanGuard<'a> {
 }
 
 impl Drop for ScanGuard<'_> {
-	fn drop(&mut self) {
-		self.store.submit_index.write().end_scan(self.watermark);
-	}
+	fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl StatementStoreSubscriptionApi for Store {
@@ -2985,51 +2985,51 @@ impl StatementStoreSubscriptionApi for Store {
 		&self,
 		topic_filter: OptimizedTopicFilter,
 	) -> Result<(Vec<Vec<u8>>, async_channel::Sender<StatementEvent>, SubscriptionStatementsStream)>
-	{
-		// Avoid overlap between the subscribe-time snapshot and live delivery using a
-		// sequence-number watermark. Under the submit-index write lock, atomically with respect
-		// to sequence assignment, capture the current boundary `W` and enqueue the subscription
-		// registration tagged with `W`.
-		let (subscription_sender, subscription_stream, watermark) = {
-			let mut submit_index = self.submit_index.write();
-			let watermark = submit_index.begin_scan();
-			let (sender, stream) =
-				self.subscription_manager.subscribe(topic_filter.clone(), watermark);
-			(sender, stream, watermark)
-		};
-		let _scan_guard = ScanGuard { store: self, watermark };
+	{ unreachable!() 
 
-		let mut hashes = HashSet::new();
-		self.iterate_with(None, &topic_filter, |hash| {
-			hashes.insert(*hash);
-			Ok(())
-		})?;
 
-		let hashes: Vec<Hash> = {
-			let submit_index = self.submit_index.read();
-			hashes
-				.into_iter()
-				.filter(|hash| submit_index.seq_covered_by_snapshot(hash, watermark))
-				.collect()
-		};
 
-		let mut existing_statements = Vec::with_capacity(hashes.len());
-		for hash in hashes {
-			if let Some(entry) = self.read_statement_encoded(&hash)? {
-				existing_statements.push(entry);
-			}
-		}
 
-		if existing_statements.is_empty() {
-			subscription_sender
-				.send_blocking(StatementEvent::NewStatements {
-					statements: vec![],
-					remaining: Some(0),
-				})
-				.ok();
-		}
-		Ok((existing_statements, subscription_sender, subscription_stream))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Store {
@@ -3038,170 +3038,170 @@ impl Store {
 	/// `Ok(false)` means no (decodable) statement is stored under `hash` — it was already gone,
 	/// or its body is corrupt. A corrupt body cannot be tied back to its index rows, so nothing
 	/// is removed at all.
-	fn remove_statement(&self, hash: &Hash) -> Result<bool> {
-		let current_time = self.timestamp();
-		{
-			let mut submit_index = self.submit_index.write();
-			// The body is read under the submit-index lock, so it cannot change under our feet
-			let Some(encoded) =
-				self.db.get(col::STATEMENTS, hash).map_err(|e| Error::Db(e.to_string()))?
-			else {
-				return Ok(false);
-			};
-			let Some((statement, account)) = Statement::decode(&mut encoded.as_slice())
-				.ok()
-				.and_then(|statement| statement.account_id().map(|account| (statement, account)))
-			else {
-				// A corrupt body cannot be tied back to its index rows
-				log::error!(target: LOG_TARGET, "Corrupt statement {:?}", HexDisplay::from(hash));
-				return Ok(false);
-			};
-			let expiry = Expiry(statement.expiry());
-			let account_key = account_index_key(&account, expiry, hash);
-			let details = self
-				.db
-				.get(col::INDEX_BY_ACCOUNT, &account_key)
-				.map_err(|e| Error::Db(e.to_string()))?
-				.as_deref()
-				.and_then(|mut value| EntryDetails::decode(&mut value).ok());
+	fn remove_statement(&self, hash: &Hash) -> Result<bool> { unreachable!() 
 
-			let mut commit = vec![(col::STATEMENTS, hash.to_vec(), None)];
-			commit.extend(statement_index_ops(hash, &statement, false));
-			commit.extend(account_index_ops(&account, expiry, hash, None));
-			match &details {
-				Some(details) => commit.push((
-					col::ADMISSION_SEQ,
-					details.admission_seq.to_be_bytes().to_vec(),
-					None,
-				)),
-				// Nothing points at the admission entry any more; replay skips it once the body
-				// is gone.
-				None => log::error!(
-					target: LOG_TARGET,
-					"Missing or corrupt account index entry for statement {:?}",
-					HexDisplay::from(hash)
-				),
-			}
-			let banned = current_time < expiry.get_expiration_timestamp_secs();
-			if banned {
-				let purge_at = expiry
-					.get_expiration_timestamp_secs()
-					.min(current_time.saturating_add(submit_index.config.purge_after_sec));
-				commit.push((col::EXPIRED, hash.to_vec(), Some((hash, current_time).encode())));
-				commit.push((
-					col::INDEX_EVICTED,
-					evicted_index_key(purge_at, hash),
-					Some(INDEX_EMPTY_VALUE.to_vec()),
-				));
-			}
-			let data_len = details
-				.as_ref()
-				.map_or_else(|| statement.data_len(), |details| details.data_len);
-			commit.push(SubmitIndex::counters_op(
-				submit_index.statement_count.saturating_sub(1),
-				submit_index.total_size.saturating_sub(data_len),
-				submit_index.next_seq,
-			));
-			if let Err(e) = self.db.commit(commit) {
-				log::debug!(
-					target: LOG_TARGET,
-					"Error removing statement: database error {}, {:?}",
-					e,
-					HexDisplay::from(hash),
-				);
-				return Err(Error::Db(e.to_string()));
-			}
-			submit_index.apply_removal(
-				&account,
-				&PriorityKey { hash: *hash, expiry },
-				data_len,
-				banned,
-			);
-			self.query_index.write().note_remove(hash, &statement);
-			log::trace!(target: LOG_TARGET, "Expired statement {:?}", HexDisplay::from(hash));
-		}
-		Ok(true)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Reports an [`col::INDEX_BY_EXPIRY`] row that survived its statement,
 	/// re-checking under the submit lock — every commit happens under it — that the row is indeed
 	/// orphaned: a concurrent removal deletes the row along with its statement, and a concurrent
 	/// re-admission of the same statement recreates the same content-derived key together with a
 	/// body.
-	fn report_orphan_expiry_row(&self, expiry: u64, hash: &Hash) {
-		let _submit_index = self.submit_index.write();
-		let body = self.db.get_size(col::STATEMENTS, hash.as_slice());
-		let row = self.db.get(col::INDEX_BY_EXPIRY, &expiry_index_key(Expiry(expiry), hash));
-		match (body, row) {
-			(Ok(None), Ok(Some(_))) => log::error!(
-				target: LOG_TARGET,
-				"Orphan expiry index row for statement {:?}",
-				HexDisplay::from(hash)
-			),
-			(Err(e), _) | (_, Err(e)) => {
-				log::debug!(target: LOG_TARGET, "Error checking statement presence: {:?}", e)
-			},
-			_ => {},
-		}
-	}
+	fn report_orphan_expiry_row(&self, expiry: u64, hash: &Hash) { unreachable!() 
 
-	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> {
-		let registered = {
-			let submit_index = self.submit_index.write();
-			let watermark = submit_index.next_seq;
-			enqueue(watermark).then_some(watermark)
-		}; // Release submit index lock
-		Ok(registered)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn register_replay(&self, enqueue: &mut dyn FnMut(u64) -> bool) -> Result<Option<u64>> { unreachable!() 
+
+
+
+
+
+
+}
 
 	fn replay_batch(
 		&self,
 		filter: &OptimizedTopicFilter,
 		cursor: u64,
 		watermark: u64,
-	) -> Result<ReplayBatch> {
-		let mut statements = Vec::new();
-		let mut chunk_bytes = 0usize;
-		// Replay batches are pulled by a local subscription task, not a remote peer, so the
-		// walk is not budgeted.
-		let batch = StatementStore::admitted_statements(
-			self,
-			cursor,
-			watermark,
-			usize::MAX,
-			&mut |_, encoded, statement| {
-				if !filter.matches(statement) {
-					return FilterDecision::Skip;
-				}
-				if !statements.is_empty() && chunk_bytes + encoded.len() > REPLAY_CHUNK_RAW_BYTES {
-					return FilterDecision::Abort;
-				}
-				chunk_bytes += encoded.len();
-				statements.push(encoded.to_vec());
-				// The encoded bytes are already captured above, so the statement is reported
-				// as skipped to keep the walk from cloning it into the returned batch too.
-				FilterDecision::Skip
-			},
-		)?;
-		Ok(ReplayBatch { statements, cursor: batch.cursor, done: batch.done })
-	}
+	) -> Result<ReplayBatch> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl MultiFilterSubscriptionApi for Arc<Store> {
-	fn create_subscription(&self) -> (SubscriptionHandle, MultiFilterEventStream) {
-		let inner =
-			Arc::new(parking_lot::Mutex::new(crate::subscription::SubscriptionHandleInner::new()));
-		let snapshot_provider: Arc<dyn ReplaySnapshotProvider> = Arc::new(Arc::downgrade(self));
-		let (sub_id, stream) = self.subscription_manager.subscribe_empty(snapshot_provider.clone());
+	fn create_subscription(&self) -> (SubscriptionHandle, MultiFilterEventStream) { unreachable!() 
 
-		let handle = SubscriptionHandle {
-			sub_id,
-			inner,
-			matchers: self.subscription_manager.matchers(),
-			snapshot_provider,
-		};
-		(handle, stream)
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

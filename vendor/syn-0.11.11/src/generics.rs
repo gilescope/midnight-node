@@ -53,9 +53,9 @@ impl Generics {
 #[cfg(feature = "printing")]
 impl<'a> TyGenerics<'a> {
     /// Turn a type's generics like `<X, Y>` into a turbofish like `::<X, Y>`.
-    pub fn as_turbofish(&self) -> Turbofish {
-        Turbofish(self.0)
-    }
+    pub fn as_turbofish(&self) -> Turbofish { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash, Ord, PartialOrd)]
@@ -64,15 +64,15 @@ pub struct Lifetime {
 }
 
 impl Lifetime {
-    pub fn new<T: Into<Ident>>(t: T) -> Self {
-        let id = Ident::new(t);
-        if !id.as_ref().starts_with('\'') {
-            panic!("lifetime name must start with apostrophe as in \"'a\", \
-                   got {:?}",
-                   id.as_ref());
-        }
-        Lifetime { ident: id }
-    }
+    pub fn new<T: Into<Ident>>(t: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A lifetime definition, e.g. `'a: 'b+'c+'d`
@@ -84,13 +84,13 @@ pub struct LifetimeDef {
 }
 
 impl LifetimeDef {
-    pub fn new<T: Into<Ident>>(t: T) -> Self {
-        LifetimeDef {
-            attrs: Vec::new(),
-            lifetime: Lifetime::new(t),
-            bounds: Vec::new(),
-        }
-    }
+    pub fn new<T: Into<Ident>>(t: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A generic type parameter, e.g. `T: Into<String>`.
@@ -103,14 +103,14 @@ pub struct TyParam {
 }
 
 impl From<Ident> for TyParam {
-    fn from(ident: Ident) -> Self {
-        TyParam {
-            attrs: vec![],
-            ident: ident,
-            bounds: vec![],
-            default: None,
-        }
-    }
+    fn from(ident: Ident) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// The AST represents all type param bounds as types.
@@ -138,9 +138,9 @@ pub struct WhereClause {
 }
 
 impl WhereClause {
-    pub fn none() -> Self {
-        WhereClause { predicates: Vec::new() }
-    }
+    pub fn none() -> Self { unreachable!() 
+
+}
 }
 
 /// A single predicate in a `where` clause
@@ -326,19 +326,19 @@ mod printing {
     use quote::{Tokens, ToTokens};
 
     impl ToTokens for Generics {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            let has_lifetimes = !self.lifetimes.is_empty();
-            let has_ty_params = !self.ty_params.is_empty();
-            if has_lifetimes || has_ty_params {
-                tokens.append("<");
-                tokens.append_separated(&self.lifetimes, ",");
-                if has_lifetimes && has_ty_params {
-                    tokens.append(",");
-                }
-                tokens.append_separated(&self.ty_params, ",");
-                tokens.append(">");
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<'a> ToTokens for ImplGenerics<'a> {
@@ -395,14 +395,14 @@ mod printing {
     }
 
     impl<'a> ToTokens for Turbofish<'a> {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            let has_lifetimes = !self.0.lifetimes.is_empty();
-            let has_ty_params = !self.0.ty_params.is_empty();
-            if has_lifetimes || has_ty_params {
-                tokens.append("::");
-                TyGenerics(self.0).to_tokens(tokens);
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for Lifetime {
@@ -423,18 +423,18 @@ mod printing {
     }
 
     impl ToTokens for TyParam {
-        fn to_tokens(&self, tokens: &mut Tokens) {
-            tokens.append_all(self.attrs.outer());
-            self.ident.to_tokens(tokens);
-            if !self.bounds.is_empty() {
-                tokens.append(":");
-                tokens.append_separated(&self.bounds, "+");
-            }
-            if let Some(ref default) = self.default {
-                tokens.append("=");
-                default.to_tokens(tokens);
-            }
-        }
+        fn to_tokens(&self, tokens: &mut Tokens) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl ToTokens for TyParamBound {

@@ -28,15 +28,15 @@ impl Decode<'_> for Vec<u8> {
 }
 
 impl Decode<'_> for u8 {
-    fn decode(d: &mut Decoder) -> Result<Self, Error> {
-        d.u8()
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl Decode<'_> for isize {
-    fn decode(d: &mut Decoder) -> Result<Self, Error> {
-        d.integer()
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "num-bigint")]
@@ -53,9 +53,9 @@ impl Decode<'_> for usize {
 }
 
 impl Decode<'_> for char {
-    fn decode(d: &mut Decoder) -> Result<Self, Error> {
-        d.char()
-    }
+    fn decode(d: &mut Decoder) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl Decode<'_> for String {

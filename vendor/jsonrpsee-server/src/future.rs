@@ -90,9 +90,9 @@ impl ServerHandle {
 	}
 
 	/// Check if the server has been stopped.
-	pub fn is_stopped(&self) -> bool {
-		self.0.is_closed()
-	}
+	pub fn is_stopped(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Limits the number of connections.

@@ -21,13 +21,13 @@ impl LoadShedLayer {
 impl<S> Layer<S> for LoadShedLayer {
     type Service = LoadShed<S>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        LoadShed::new(service)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for LoadShedLayer {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("LoadShedLayer").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

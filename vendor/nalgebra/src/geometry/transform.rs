@@ -23,9 +23,9 @@ pub trait TCategory: Any + Debug + Copy + PartialEq + Send {
     /// Indicates whether a `Transform` with the category `Self` has a bottom-row different from
     /// `0 0 .. 1`.
     #[inline]
-    fn has_normalizer() -> bool {
-        true
-    }
+    fn has_normalizer() -> bool { unreachable!() 
+
+}
 
     /// Checks that the given matrix is a valid homogeneous representation of an element of the
     /// category `Self`.
@@ -76,9 +76,9 @@ impl TCategory for TGeneral {
     where
         T::Epsilon: Clone,
         DefaultAllocator: Allocator<D, D>,
-    {
-        true
-    }
+    { unreachable!() 
+
+}
 }
 
 impl TCategory for TProjective {
@@ -87,28 +87,28 @@ impl TCategory for TProjective {
     where
         T::Epsilon: Clone,
         DefaultAllocator: Allocator<D, D>,
-    {
-        mat.is_invertible()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl TCategory for TAffine {
     #[inline]
-    fn has_normalizer() -> bool {
-        false
-    }
+    fn has_normalizer() -> bool { unreachable!() 
+
+}
 
     #[inline]
     fn check_homogeneous_invariants<T: RealField, D: DimName>(mat: &OMatrix<T, D, D>) -> bool
     where
         T::Epsilon: Clone,
         DefaultAllocator: Allocator<D, D>,
-    {
-        let last = D::dim() - 1;
-        mat.is_invertible()
-            && mat[(last, last)] == T::one()
-            && (0..last).all(|i| mat[(last, i)].is_zero())
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! category_mul_impl(
@@ -171,9 +171,9 @@ where
     Const<D>: DimNameAdd<U1>,
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.matrix.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: RealField + hash::Hash, C: TCategory, const D: usize> hash::Hash for Transform<T, C, D>
@@ -182,9 +182,9 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
     Owned<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.matrix.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: RealField + Copy, C: TCategory, const D: usize> Copy for Transform<T, C, D>
@@ -201,9 +201,9 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn clone(&self) -> Self {
-        Transform::from_matrix_unchecked(self.matrix.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -237,9 +237,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.matrix.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -252,13 +252,13 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let matrix = OMatrix::<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>::deserialize(
-            deserializer,
-        )?;
+    { unreachable!() 
 
-        Ok(Transform::from_matrix_unchecked(matrix))
-    }
+
+
+
+
+}
 }
 
 impl<T: RealField + Eq, C: TCategory, const D: usize> Eq for Transform<T, C, D>
@@ -274,9 +274,9 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.matrix == right.matrix
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> Transform<T, C, D>
@@ -289,12 +289,12 @@ where
     #[inline]
     pub fn from_matrix_unchecked(
         matrix: OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    ) -> Self {
-        Transform {
-            matrix,
-            _phantom: PhantomData,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the underlying matrix.
     ///
@@ -309,17 +309,17 @@ where
     /// assert_eq!(t.into_inner(), m);
     /// ```
     #[inline]
-    pub fn into_inner(self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        self.matrix
-    }
+    pub fn into_inner(self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     /// Retrieves the underlying matrix.
     /// Deprecated: Use [`Transform::into_inner`] instead.
     #[deprecated(note = "use `.into_inner()` instead")]
     #[inline]
-    pub fn unwrap(self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        self.matrix
-    }
+    pub fn unwrap(self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     /// A reference to the underlying matrix.
     ///
@@ -335,9 +335,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn matrix(&self) -> &OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        &self.matrix
-    }
+    pub fn matrix(&self) -> &OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     /// A mutable reference to the underlying matrix.
     ///
@@ -364,9 +364,9 @@ where
     #[inline]
     pub fn matrix_mut_unchecked(
         &mut self,
-    ) -> &mut OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        &mut self.matrix
-    }
+    ) -> &mut OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     /// Sets the category of this transform.
     ///
@@ -375,18 +375,18 @@ where
     /// `TAffine` because not all projective transformations are affine (the other way-round is
     /// valid though).
     #[inline]
-    pub fn set_category<CNew: SuperTCategoryOf<C>>(self) -> Transform<T, CNew, D> {
-        Transform::from_matrix_unchecked(self.matrix)
-    }
+    pub fn set_category<CNew: SuperTCategoryOf<C>>(self) -> Transform<T, CNew, D> { unreachable!() 
+
+}
 
     /// Clones this transform into one that owns its data.
     #[inline]
     #[deprecated(
         note = "This method is redundant with automatic `Copy` and the `.clone()` method and will be removed in a future release."
     )]
-    pub fn clone_owned(&self) -> Transform<T, C, D> {
-        Transform::from_matrix_unchecked(self.matrix.clone_owned())
-    }
+    pub fn clone_owned(&self) -> Transform<T, C, D> { unreachable!() 
+
+}
 
     /// Converts this transform into its equivalent homogeneous transformation matrix.
     ///
@@ -402,9 +402,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(&self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        self.matrix().clone_owned()
-    }
+    pub fn to_homogeneous(&self) -> OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 
     /// Attempts to invert this transformation. You may use `.inverse` instead of this
     /// transformation has a subcategory of `TProjective` (i.e. if it is a `Projective{2,3}` or `Affine{2,3}`).
@@ -431,11 +431,11 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use try_inverse_mut()?"]
-    pub fn try_inverse(self) -> Option<Transform<T, C, D>> {
-        self.matrix
-            .try_inverse()
-            .map(Transform::from_matrix_unchecked)
-    }
+    pub fn try_inverse(self) -> Option<Transform<T, C, D>> { unreachable!() 
+
+
+
+}
 
     /// Inverts this transformation. Use `.try_inverse` if this transform has the `TGeneral`
     /// category (i.e., a `Transform{2,3}` may not be invertible).
@@ -458,10 +458,10 @@ where
     pub fn inverse(self) -> Transform<T, C, D>
     where
         C: SubTCategoryOf<TProjective>,
-    {
-        // TODO: specialize for TAffine?
-        Transform::from_matrix_unchecked(self.matrix.try_inverse().unwrap())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Attempts to invert this transformation in-place. You may use `.inverse_mut` instead of this
     /// transformation has a subcategory of `TProjective`.
@@ -488,9 +488,9 @@ where
     /// assert!(!t.try_inverse_mut());
     /// ```
     #[inline]
-    pub fn try_inverse_mut(&mut self) -> bool {
-        self.matrix.try_inverse_mut()
-    }
+    pub fn try_inverse_mut(&mut self) -> bool { unreachable!() 
+
+}
 
     /// Inverts this transformation in-place. Use `.try_inverse_mut` if this transform has the
     /// `TGeneral` category (it may not be invertible).
@@ -513,9 +513,9 @@ where
     pub fn inverse_mut(&mut self)
     where
         C: SubTCategoryOf<TProjective>,
-    {
-        let _ = self.matrix.try_inverse_mut();
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, C, const D: usize> Transform<T, C, D>
@@ -532,9 +532,9 @@ where
     /// This is the same as the multiplication `self * pt`.
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Transform the given vector by this transformation, ignoring the
     /// translational component of the transformation.
@@ -542,9 +542,9 @@ where
     /// This is the same as the multiplication `self * v`.
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> Transform<T, C, D>
@@ -560,18 +560,18 @@ where
     /// the point.
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self.clone().inverse() * pt
-    }
+    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Transform the given vector by the inverse of this transformation.
     /// This may be cheaper than inverting the transformation and transforming
     /// the vector.
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self.clone().inverse() * v
-    }
+    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: RealField, const D: usize> Transform<T, TGeneral, D>
@@ -584,9 +584,9 @@ where
     #[inline]
     pub fn matrix_mut(
         &mut self,
-    ) -> &mut OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> {
-        self.matrix_mut_unchecked()
-    }
+    ) -> &mut OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>> { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> AbsDiffEq for Transform<T, C, D>
@@ -598,14 +598,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.matrix.abs_diff_eq(&other.matrix, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> RelativeEq for Transform<T, C, D>
@@ -615,9 +615,9 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -625,10 +625,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.matrix
-            .relative_eq(&other.matrix, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> UlpsEq for Transform<T, C, D>
@@ -638,14 +638,14 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.matrix.ulps_eq(&other.matrix, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -91,8 +91,8 @@ pub fn deunicode(s: &str) -> String {
 #[inline]
 #[cfg(feature = "alloc")]
 #[must_use]
-pub fn deunicode_with_tofu(s: &str, custom_placeholder: &str) -> String {
-    deunicode_with_tofu_cow(s, custom_placeholder).into_owned()
+pub fn deunicode_with_tofu(s: &str, custom_placeholder: &str) -> String { unreachable!() 
+
 }
 
 /// Same as [`deunicode_with_tofu()`], but avoids allocating a new `String` if not necessary.
@@ -103,36 +103,36 @@ pub fn deunicode_with_tofu(s: &str, custom_placeholder: &str) -> String {
 /// looks like a block of tofu.
 #[cfg(feature = "alloc")]
 #[must_use]
-pub fn deunicode_with_tofu_cow<'input>(s: &'input str, custom_placeholder: &str) -> Cow<'input, str> {
-    // Fast path to skip over ASCII chars at the beginning of the string
-    let ascii_len = s.as_bytes().iter().take_while(|&&c| c < 0x7F).count();
-    if ascii_len >= s.len() { // >= elides bounds check in split_at
-        return Cow::Borrowed(s);
-    }
+pub fn deunicode_with_tofu_cow<'input>(s: &'input str, custom_placeholder: &str) -> Cow<'input, str> { unreachable!() 
 
-    let (ascii, rest) = s.as_bytes().split_at(ascii_len);
-    // safe, because it's been checked to be ASCII only
-    debug_assert!(core::str::from_utf8(ascii).is_ok());
-    let ascii = unsafe { core::str::from_utf8_unchecked(ascii) };
 
-    // reserve a bit more space to avoid reallocations on longer transliterations
-    // but instead of `+ 16` uses `| 15` to stay in the smallest allocation bucket for short strings
-    let mut out = String::new();
-    // this generates less code than with_capacity()
-    out.try_reserve_exact(s.len() | 15).unwrap_or_else(|_| panic!());
 
-    // this if optimizes out unused realloc code from push_str
-    let needs_to_grow = ascii.as_bytes().len() > out.capacity().wrapping_sub(out.len());
-    if !needs_to_grow {
-        out.push_str(ascii);
-    }
 
-    // safe, because UTF-8 codepoint can't start with < 7F byte
-    debug_assert!(core::str::from_utf8(rest).is_ok());
-    let s = unsafe { core::str::from_utf8_unchecked(rest) };
 
-    out.extend(s.ascii_chars().map(move |ch| ch.unwrap_or(custom_placeholder)));
-    Cow::Owned(out)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This function takes a single Unicode character and returns an ASCII
@@ -149,24 +149,24 @@ pub fn deunicode_with_tofu_cow<'input>(s: &'input str, custom_placeholder: &str)
 /// ```
 #[inline]
 #[must_use]
-pub fn deunicode_char(ch: char) -> Option<&'static str> {
-    if let Some(p) = POINTERS.get(ch as usize) {
-        // if length is 1 or 2, then the "pointer" data is used to store the char
-        if p.len <= 2 {
-            let chars = p.chr.get(..p.len as usize)?;
-            // safe, because we're returning only ASCII
-            debug_assert!(core::str::from_utf8(chars).is_ok());
-            unsafe {
-                Some(core::str::from_utf8_unchecked(chars))
-            }
-        } else {
-            let map_pos = (u16::from(p.chr[0]) | u16::from(p.chr[1]) << 8) as usize;
-            // unknown characters are intentionally mapped to out of range length
-            MAPPING.get(map_pos..map_pos + p.len as usize)
-        }
-    } else {
-        None
-    }
+pub fn deunicode_char(ch: char) -> Option<&'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convenience functions for deunicode. `use deunicode::AsciiChars`
@@ -236,13 +236,13 @@ pub struct AsciiCharsIter<'a> {
 /// Use `.map(|ch| ch.unwrap_or("?"))` to replace invalid characters.
 impl<'a> AsciiCharsIter<'a> {
     #[inline]
-    pub fn new(unicode_string: &'a str) -> Self {
-        let mut chars = unicode_string.chars();
-        Self {
-            next_char: chars.next().map(deunicode_char),
-            chars,
-        }
-    }
+    pub fn new(unicode_string: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> FusedIterator for AsciiCharsIter<'a> {}
@@ -251,34 +251,34 @@ impl<'a> Iterator for AsciiCharsIter<'a> {
     type Item = Option<&'static str>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let dch = self.next_char?;
-        self.next_char = self.chars.next().map(deunicode_char);
-        let dch = match dch {
-            None => return Some(None),
-            Some(dch) => dch,
-        };
-        // ends with space
-        let trim_last_char = dch.as_bytes().len() > 1 && dch.as_bytes().last().copied() == Some(b' ') &&
-            self.next_char.map_or(true, |ch| { // true if end
-            ch.map_or(false, |ch| ch.as_bytes().first().copied() == Some(b' ')) // space next (assume placeholder is not space)
-        });
-        Some(if !trim_last_char {
-            Some(dch)
-        } else {
-            dch.get(..dch.len()-1)
-        })
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.chars.count() + if self.next_char.is_some() {1} else {0}
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.chars.size_hint().0 + if self.next_char.is_some() {1} else {0}, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Format without a temporary string
@@ -289,9 +289,9 @@ impl<'a> Iterator for AsciiCharsIter<'a> {
 /// format!("what's up {}", "🐶".ascii_chars());
 #[doc = "```"]
 impl core::fmt::Display for AsciiCharsIter<'_> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.clone().try_for_each(|ch| f.write_str(ch.unwrap_or("\u{FFFD}")))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]

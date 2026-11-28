@@ -39,39 +39,39 @@ impl TryFrom<TryFromParsed> for error::ComponentRange {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: TryFromParsed) -> Result<Self, Self::Error> {
-        match err {
-            TryFromParsed::ComponentRange(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: TryFromParsed) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::error::Error for TryFromParsed {
     #[inline]
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            Self::InsufficientInformation => None,
-            Self::ComponentRange(err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<TryFromParsed> for crate::Error {
     #[inline]
-    fn from(original: TryFromParsed) -> Self {
-        Self::TryFromParsed(original)
-    }
+    fn from(original: TryFromParsed) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<crate::Error> for TryFromParsed {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::TryFromParsed(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }

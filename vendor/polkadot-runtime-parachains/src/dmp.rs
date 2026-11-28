@@ -87,13 +87,13 @@ pub enum QueueDownwardMessageError {
 }
 
 impl From<QueueDownwardMessageError> for SendError {
-	fn from(err: QueueDownwardMessageError) -> Self {
-		match err {
-			QueueDownwardMessageError::ExceedsMaxMessageSize |
-			QueueDownwardMessageError::ExceedsMaxQueueSize => SendError::ExceedsMaxMessageSize,
-			QueueDownwardMessageError::Unroutable => SendError::Unroutable,
-		}
-	}
+	fn from(err: QueueDownwardMessageError) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An error returned by [`Pallet::check_processed_downward_messages`] that indicates an acceptance
@@ -106,19 +106,19 @@ pub(crate) enum ProcessedDownwardMessagesAcceptanceErr {
 }
 
 impl fmt::Debug for ProcessedDownwardMessagesAcceptanceErr {
-	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-		use ProcessedDownwardMessagesAcceptanceErr::*;
-		match *self {
-			AdvancementRule => {
-				write!(fmt, "DMQ is not empty, but processed_downward_messages is 0",)
-			},
-			Underflow { processed_downward_messages, dmq_length } => write!(
-				fmt,
-				"processed_downward_messages = {}, but dmq_length is only {}",
-				processed_downward_messages, dmq_length,
-			),
-		}
-	}
+	fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[frame_support::pallet]
@@ -234,9 +234,9 @@ pub mod pallet {
 /// Routines and getters related to downward message passing.
 impl<T: Config> Pallet<T> {
 	/// Block initialization logic, called by initializer.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Block finalization logic, called by initializer.
 	pub(crate) fn initializer_finalize() {}
@@ -245,23 +245,23 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn initializer_on_new_session(
 		_notification: &initializer::SessionChangeNotification<BlockNumberFor<T>>,
 		outgoing_paras: &[ParaId],
-	) {
-		Self::perform_outgoing_para_cleanup(outgoing_paras);
-	}
+	) { unreachable!() 
+
+}
 
 	/// Iterate over all paras that were noted for offboarding and remove all the data
 	/// associated with them.
-	fn perform_outgoing_para_cleanup(outgoing: &[ParaId]) {
-		for outgoing_para in outgoing {
-			Self::clean_dmp_after_outgoing(outgoing_para);
-		}
-	}
+	fn perform_outgoing_para_cleanup(outgoing: &[ParaId]) { unreachable!() 
+
+
+
+}
 
 	/// Remove all relevant storage items for an outgoing parachain.
-	fn clean_dmp_after_outgoing(outgoing_para: &ParaId) {
-		InboundDownwardQueue::<T>::delete_all(*outgoing_para);
-		DownwardMessageQueueHeads::<T>::remove(outgoing_para);
-	}
+	fn clean_dmp_after_outgoing(outgoing_para: &ParaId) { unreachable!() 
+
+
+}
 
 	/// Determine whether enqueuing a downward message to a specific recipient para would result
 	/// in an error. If this returns `Ok(())` the caller can be certain that a call to
@@ -270,24 +270,24 @@ impl<T: Config> Pallet<T> {
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		para: &ParaId,
 		msg: &DownwardMessage,
-	) -> Result<(), QueueDownwardMessageError> {
-		let serialized_len = msg.len() as u32;
-		if serialized_len > config.max_downward_message_size {
-			return Err(QueueDownwardMessageError::ExceedsMaxMessageSize);
-		}
+	) -> Result<(), QueueDownwardMessageError> { unreachable!() 
 
-		// Hard limit on Queue size
-		if Self::dmq_length(*para) > Self::dmq_max_length(config.max_downward_message_size) {
-			return Err(QueueDownwardMessageError::ExceedsMaxMessageSize);
-		}
 
-		// If the head exists, we assume the parachain is legit and exists.
-		if !paras::Heads::<T>::contains_key(para) {
-			return Err(QueueDownwardMessageError::Unroutable);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Enqueue a downward message to a specific recipient para.
 	///
@@ -301,76 +301,76 @@ impl<T: Config> Pallet<T> {
 		config: &HostConfiguration<BlockNumberFor<T>>,
 		para: ParaId,
 		msg: DownwardMessage,
-	) -> Result<(), QueueDownwardMessageError> {
-		let serialized_len = msg.len();
-		Self::can_queue_downward_message(config, &para, &msg)?;
+	) -> Result<(), QueueDownwardMessageError> { unreachable!() 
 
-		let inbound = InboundDownwardQueue::<T>::push_back(para, msg)
-			.map_err(|_| QueueDownwardMessageError::ExceedsMaxQueueSize)?;
-		let q_len = InboundDownwardQueue::<T>::len(para).unwrap_or(0);
 
-		// obtain the new link in the MQC and update the head.
-		DownwardMessageQueueHeads::<T>::mutate(para, |head| {
-			let new_head =
-				BlakeTwo256::hash_of(&(*head, inbound.sent_at, T::Hashing::hash_of(&inbound.msg)));
-			*head = new_head;
-		});
 
-		let threshold =
-			Self::dmq_max_length(config.max_downward_message_size).saturating_div(THRESHOLD_FACTOR);
-		if q_len > threshold as u64 {
-			Self::increase_fee_factor(para, serialized_len as u128);
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Checks if the number of processed downward messages is valid.
 	pub(crate) fn check_processed_downward_messages(
 		para: ParaId,
 		relay_parent_number: BlockNumberFor<T>,
 		processed_downward_messages: u32,
-	) -> Result<(), ProcessedDownwardMessagesAcceptanceErr> {
-		let dmq_length = Self::dmq_length(para);
+	) -> Result<(), ProcessedDownwardMessagesAcceptanceErr> { unreachable!() 
 
-		if dmq_length > 0 && processed_downward_messages == 0 {
-			// The advancement rule is for at least one downwards message to be processed
-			// if the queue is non-empty at the relay-parent. Downwards messages are annotated
-			// with the block number, so we compare the earliest (first) against the relay parent.
-			let first = InboundDownwardQueue::<T>::peek_front(para);
 
-			// sanity: if dmq_length is >0 this should always be 'Some'.
-			if first.map_or(false, |msg| msg.sent_at <= relay_parent_number) {
-				return Err(ProcessedDownwardMessagesAcceptanceErr::AdvancementRule);
-			}
-		}
 
-		// Note that we might be allowing a parachain to signal that it's processed
-		// messages that hadn't been placed in the queue at the relay_parent.
-		// only 'stupid' parachains would do it and we don't (and can't) force anyone
-		// to act on messages, so the lenient approach is fine here.
-		if dmq_length < processed_downward_messages {
-			return Err(ProcessedDownwardMessagesAcceptanceErr::Underflow {
-				processed_downward_messages,
-				dmq_length,
-			});
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Prunes the specified number of messages from the downward message queue of the given para.
-	pub(crate) fn prune_dmq(para: ParaId, processed_downward_messages: u32) {
-		InboundDownwardQueue::<T>::drop_front_n(para, processed_downward_messages as u64);
-		let q_len = InboundDownwardQueue::<T>::len(para).unwrap_or(0);
+	pub(crate) fn prune_dmq(para: ParaId, processed_downward_messages: u32) { unreachable!() 
 
-		let config = configuration::ActiveConfig::<T>::get();
-		let threshold =
-			Self::dmq_max_length(config.max_downward_message_size).saturating_div(THRESHOLD_FACTOR);
-		if q_len <= threshold as u64 {
-			Self::decrease_fee_factor(para);
-		}
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the Head of Message Queue Chain for the given para or `None` if there is none
 	/// associated with it.
@@ -382,51 +382,51 @@ impl<T: Config> Pallet<T> {
 	/// Returns the number of pending downward messages addressed to the given para.
 	///
 	/// Returns 0 if the para doesn't have an associated downward message queue.
-	pub(crate) fn dmq_length(para: ParaId) -> u32 {
-		InboundDownwardQueue::<T>::len(para)
-			.unwrap_or(0)
-			.try_into()
-			.defensive_unwrap_or(u32::MAX)
-	}
+	pub(crate) fn dmq_length(para: ParaId) -> u32 { unreachable!() 
 
-	fn dmq_max_length(max_downward_message_size: u32) -> u32 {
-		MAX_POSSIBLE_ALLOCATION.checked_div(max_downward_message_size).unwrap_or(0)
-	}
+
+
+
+}
+
+	fn dmq_max_length(max_downward_message_size: u32) -> u32 { unreachable!() 
+
+}
 
 	/// DO NOT CALL IN CONSENSUS. Returns the downward message queue contents for the given para.
 	///
 	/// The most recent messages are the latest in the vector.
 	pub fn dmq_contents_do_not_call_in_consensus(
 		recipient: ParaId,
-	) -> Vec<InboundDownwardMessage<BlockNumberFor<T>>> {
-		InboundDownwardQueue::<T>::peek_all_do_not_call_in_consensus(recipient)
-	}
+	) -> Vec<InboundDownwardMessage<BlockNumberFor<T>>> { unreachable!() 
+
+}
 
 	/// Make the parachain reachable for downward messages.
 	///
 	/// Only useable in benchmarks or tests.
 	#[cfg(any(feature = "runtime-benchmarks", feature = "std"))]
-	pub fn make_parachain_reachable(para: impl Into<ParaId>) {
-		let para = para.into();
-		crate::paras::Heads::<T>::insert(para, para.encode());
-	}
+	pub fn make_parachain_reachable(para: impl Into<ParaId>) { unreachable!() 
+
+
+}
 }
 
 impl<T: Config> FeeTracker for Pallet<T> {
 	type Id = ParaId;
 
-	fn get_fee_factor(id: Self::Id) -> FixedU128 {
-		DeliveryFeeFactor::<T>::get(id)
-	}
+	fn get_fee_factor(id: Self::Id) -> FixedU128 { unreachable!() 
 
-	fn set_fee_factor(id: Self::Id, val: FixedU128) {
-		<DeliveryFeeFactor<T>>::set(id, val);
-	}
+}
+
+	fn set_fee_factor(id: Self::Id, val: FixedU128) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "runtime-benchmarks")]
 impl<T: Config> crate::EnsureForParachain for Pallet<T> {
-	fn ensure(para: ParaId) {
-		Self::make_parachain_reachable(para);
-	}
+	fn ensure(para: ParaId) { unreachable!() 
+
+}
 }

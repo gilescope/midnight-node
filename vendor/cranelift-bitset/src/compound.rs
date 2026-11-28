@@ -70,9 +70,9 @@ impl CompoundBitSet {
     /// assert!(bitset.is_empty());
     /// ```
     #[inline]
-    pub fn new() -> Self {
-        CompoundBitSet::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
@@ -145,9 +145,9 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// // perhaps more.
     /// assert!(bitset.capacity() >= 999);
     ///```
-    pub fn capacity(&self) -> usize {
-        self.elems.len() * Self::BITS_PER_SCALAR
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Is this bitset empty?
     ///
@@ -409,11 +409,11 @@ impl<T: ScalarBitSetStorage> CompoundBitSet<T> {
     /// assert_eq!(bitset.pop(), None);
     /// ```
     #[inline]
-    pub fn pop(&mut self) -> Option<usize> {
-        let max = self.max()?;
-        self.remove(max);
-        Some(max)
-    }
+    pub fn pop(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+}
 
     /// Remove all elements from this bitset.
     ///
@@ -528,9 +528,9 @@ impl<'a, T: ScalarBitSetStorage> IntoIterator for &'a CompoundBitSet<T> {
     type IntoIter = Iter<'a, T>;
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// An iterator over the elements in a [`CompoundBitSet`].

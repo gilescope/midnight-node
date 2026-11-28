@@ -234,48 +234,48 @@ impl TypeCoordinate {
     ///
     /// For object types and interfaces, the resulting coordinate points to a field. For enums, the
     /// resulting coordinate points to a value.
-    pub fn with_attribute(&self, attribute: Name) -> TypeAttributeCoordinate {
-        TypeAttributeCoordinate {
-            ty: self.ty.clone(),
-            attribute,
-        }
-    }
+    pub fn with_attribute(&self, attribute: Name) -> TypeAttributeCoordinate { unreachable!() 
+
+
+
+
+}
 
     fn lookup_ref<'coord, 'schema>(
         ty: &'coord NamedType,
         schema: &'schema Schema,
-    ) -> Result<&'schema ExtendedType, SchemaLookupError<'coord, 'schema>> {
-        schema
-            .types
-            .get(ty)
-            .ok_or(SchemaLookupError::MissingType(ty))
-    }
+    ) -> Result<&'schema ExtendedType, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+}
 
     /// Look up this type coordinate in a schema.
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema ExtendedType, SchemaLookupError<'coord, 'schema>> {
-        Self::lookup_ref(&self.ty, schema)
-    }
+    ) -> Result<&'schema ExtendedType, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+}
 }
 
 impl FromStr for TypeCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        Ok(Self {
-            ty: NamedType::try_from(input)?,
-        })
-    }
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl TypeAttributeCoordinate {
     /// Create a schema coordinate that points to the type this attribute is part of.
-    pub fn type_coordinate(&self) -> TypeCoordinate {
-        TypeCoordinate {
-            ty: self.ty.clone(),
-        }
-    }
+    pub fn type_coordinate(&self) -> TypeCoordinate { unreachable!() 
+
+
+
+}
 
     /// Assume this attribute is a field, and create a schema coordinate that points to an argument on this field.
     pub fn with_argument(&self, argument: Name) -> FieldArgumentCoordinate {
@@ -290,303 +290,303 @@ impl TypeAttributeCoordinate {
         ty: &'coord NamedType,
         attribute: &'coord Name,
         schema: &'schema Schema,
-    ) -> Result<TypeAttributeLookup<'schema>, SchemaLookupError<'coord, 'schema>> {
-        let ty = TypeCoordinate::lookup_ref(ty, schema)?;
-        match ty {
-            ExtendedType::Enum(enum_) => enum_
-                .values
-                .get(attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(attribute))
-                .map(TypeAttributeLookup::EnumValue),
-            ExtendedType::InputObject(input_object) => input_object
-                .fields
-                .get(attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(attribute))
-                .map(TypeAttributeLookup::InputField),
-            ExtendedType::Object(object) => object
-                .fields
-                .get(attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(attribute))
-                .map(TypeAttributeLookup::Field),
-            ExtendedType::Interface(interface) => interface
-                .fields
-                .get(attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(attribute))
-                .map(TypeAttributeLookup::Field),
-            ExtendedType::Union(_) | ExtendedType::Scalar(_) => {
-                Err(SchemaLookupError::InvalidType(ty))
-            }
-        }
-    }
+    ) -> Result<TypeAttributeLookup<'schema>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Look up this type attribute in a schema.
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<TypeAttributeLookup<'schema>, SchemaLookupError<'coord, 'schema>> {
-        Self::lookup_ref(&self.ty, &self.attribute, schema)
-    }
+    ) -> Result<TypeAttributeLookup<'schema>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+}
 
     /// Look up this field definition in a schema. If the attribute does not refer to an object or
     /// interface field, returns `SchemaLookupError::InvalidType`.
     pub fn lookup_field<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Component<FieldDefinition>, SchemaLookupError<'coord, 'schema>> {
-        let ty = TypeCoordinate::lookup_ref(&self.ty, schema)?;
-        match ty {
-            ExtendedType::Object(object) => object
-                .fields
-                .get(&self.attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(&self.attribute)),
-            ExtendedType::Interface(interface) => interface
-                .fields
-                .get(&self.attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(&self.attribute)),
-            _ => Err(SchemaLookupError::InvalidType(ty)),
-        }
-    }
+    ) -> Result<&'schema Component<FieldDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Look up this input field definition in a schema. If the attribute does not refer to an
     /// input field, returns `SchemaLookupError::InvalidType`.
     pub fn lookup_input_field<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Component<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        let ty = TypeCoordinate::lookup_ref(&self.ty, schema)?;
-        match ty {
-            ExtendedType::InputObject(object) => object
-                .fields
-                .get(&self.attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(&self.attribute)),
-            _ => Err(SchemaLookupError::InvalidType(ty)),
-        }
-    }
+    ) -> Result<&'schema Component<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Look up this enum value definition in a schema. If the attribute does not refer to an
     /// enum, returns `SchemaLookupError::InvalidType`.
     pub fn lookup_enum_value<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Component<EnumValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        let ty = TypeCoordinate::lookup_ref(&self.ty, schema)?;
-        match ty {
-            ExtendedType::Enum(enum_) => enum_
-                .values
-                .get(&self.attribute)
-                .ok_or(SchemaLookupError::MissingAttribute(&self.attribute)),
-            _ => Err(SchemaLookupError::InvalidType(ty)),
-        }
-    }
+    ) -> Result<&'schema Component<EnumValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for TypeAttributeCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        let Some((type_name, field)) = input.split_once('.') else {
-            return Err(SchemaCoordinateParseError::InvalidFormat);
-        };
-        Ok(Self {
-            ty: NamedType::try_from(type_name)?,
-            attribute: Name::try_from(field)?,
-        })
-    }
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FieldArgumentCoordinate {
     /// Create a schema coordinate that points to the type this argument is defined in.
-    pub fn type_coordinate(&self) -> TypeCoordinate {
-        TypeCoordinate {
-            ty: self.ty.clone(),
-        }
-    }
+    pub fn type_coordinate(&self) -> TypeCoordinate { unreachable!() 
+
+
+
+}
 
     /// Create a schema coordinate that points to the field this argument is defined in.
-    pub fn field_coordinate(&self) -> TypeAttributeCoordinate {
-        TypeAttributeCoordinate {
-            ty: self.ty.clone(),
-            attribute: self.field.clone(),
-        }
-    }
+    pub fn field_coordinate(&self) -> TypeAttributeCoordinate { unreachable!() 
+
+
+
+
+}
 
     fn lookup_ref<'coord, 'schema>(
         ty: &'coord NamedType,
         field: &'coord Name,
         argument: &'coord Name,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        match TypeAttributeCoordinate::lookup_ref(ty, field, schema)? {
-            TypeAttributeLookup::Field(field) => field
-                .argument_by_name(argument)
-                .ok_or(SchemaLookupError::MissingArgument(argument)),
-            _ => Err(SchemaLookupError::InvalidArgumentAttribute(field)),
-        }
-    }
+    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Look up this argument definition in a schema.
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        Self::lookup_ref(&self.ty, &self.field, &self.argument, schema)
-    }
+    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+}
 }
 
 impl FromStr for FieldArgumentCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        let Some((field, rest)) = input.split_once('(') else {
-            return Err(SchemaCoordinateParseError::InvalidFormat);
-        };
-        let field = TypeAttributeCoordinate::from_str(field)?;
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let Some((argument, ")")) = rest.split_once(':') else {
-            return Err(SchemaCoordinateParseError::InvalidFormat);
-        };
-        Ok(Self {
-            ty: field.ty,
-            field: field.attribute,
-            argument: Name::try_from(argument)?,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DirectiveCoordinate {
     /// Create a schema coordinate that points to an argument of this directive.
-    pub fn with_argument(&self, argument: Name) -> DirectiveArgumentCoordinate {
-        DirectiveArgumentCoordinate {
-            directive: self.directive.clone(),
-            argument,
-        }
-    }
+    pub fn with_argument(&self, argument: Name) -> DirectiveArgumentCoordinate { unreachable!() 
+
+
+
+
+}
 
     fn lookup_ref<'coord, 'schema>(
         directive: &'coord Name,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<DirectiveDefinition>, SchemaLookupError<'coord, 'schema>> {
-        schema
-            .directive_definitions
-            .get(directive)
-            .ok_or(SchemaLookupError::MissingType(directive))
-    }
+    ) -> Result<&'schema Node<DirectiveDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+}
 
     /// Look up this directive in a schema.
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<DirectiveDefinition>, SchemaLookupError<'coord, 'schema>> {
-        Self::lookup_ref(&self.directive, schema)
-    }
+    ) -> Result<&'schema Node<DirectiveDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+}
 }
 
 impl From<Name> for DirectiveCoordinate {
-    fn from(directive: Name) -> Self {
-        Self { directive }
-    }
+    fn from(directive: Name) -> Self { unreachable!() 
+
+}
 }
 
 impl FromStr for DirectiveCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        if let Some(directive) = input.strip_prefix('@') {
-            Ok(Self {
-                directive: Name::try_from(directive)?,
-            })
-        } else {
-            Err(SchemaCoordinateParseError::InvalidFormat)
-        }
-    }
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl DirectiveArgumentCoordinate {
     /// Create a schema coordinate that points to the directive this argument is defined in.
-    pub fn directive_coordinate(&self) -> DirectiveCoordinate {
-        DirectiveCoordinate {
-            directive: self.directive.clone(),
-        }
-    }
+    pub fn directive_coordinate(&self) -> DirectiveCoordinate { unreachable!() 
+
+
+
+}
 
     fn lookup_ref<'coord, 'schema>(
         directive: &'coord Name,
         argument: &'coord Name,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        DirectiveCoordinate::lookup_ref(directive, schema)?
-            .argument_by_name(argument)
-            .ok_or(SchemaLookupError::MissingArgument(argument))
-    }
+    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+}
 
     /// Look up this directive argument in a schema.
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> {
-        Self::lookup_ref(&self.directive, &self.argument, schema)
-    }
+    ) -> Result<&'schema Node<InputValueDefinition>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+}
 }
 
 impl FromStr for DirectiveArgumentCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        let Some((directive, rest)) = input.split_once('(') else {
-            return Err(SchemaCoordinateParseError::InvalidFormat);
-        };
-        let directive = DirectiveCoordinate::from_str(directive)?;
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        let Some((argument, ")")) = rest.split_once(':') else {
-            return Err(SchemaCoordinateParseError::InvalidFormat);
-        };
-        Ok(Self {
-            directive: directive.directive,
-            argument: Name::try_from(argument)?,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'schema> From<&'schema ExtendedType> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema ExtendedType) -> Self {
-        Self::Type(inner)
-    }
+    fn from(inner: &'schema ExtendedType) -> Self { unreachable!() 
+
+}
 }
 
 impl<'schema> From<&'schema Node<DirectiveDefinition>> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema Node<DirectiveDefinition>) -> Self {
-        Self::Directive(inner)
-    }
+    fn from(inner: &'schema Node<DirectiveDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'schema> From<&'schema Component<FieldDefinition>> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema Component<FieldDefinition>) -> Self {
-        Self::Field(inner)
-    }
+    fn from(inner: &'schema Component<FieldDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'schema> From<&'schema Component<InputValueDefinition>> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema Component<InputValueDefinition>) -> Self {
-        Self::InputField(inner)
-    }
+    fn from(inner: &'schema Component<InputValueDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'schema> From<&'schema Component<EnumValueDefinition>> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema Component<EnumValueDefinition>) -> Self {
-        Self::EnumValue(inner)
-    }
+    fn from(inner: &'schema Component<EnumValueDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'schema> From<TypeAttributeLookup<'schema>> for SchemaCoordinateLookup<'schema> {
-    fn from(attr: TypeAttributeLookup<'schema>) -> Self {
-        match attr {
-            TypeAttributeLookup::Field(field) => SchemaCoordinateLookup::Field(field),
-            TypeAttributeLookup::InputField(field) => SchemaCoordinateLookup::InputField(field),
-            TypeAttributeLookup::EnumValue(field) => SchemaCoordinateLookup::EnumValue(field),
-        }
-    }
+    fn from(attr: TypeAttributeLookup<'schema>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'schema> From<&'schema Node<InputValueDefinition>> for SchemaCoordinateLookup<'schema> {
-    fn from(inner: &'schema Node<InputValueDefinition>) -> Self {
-        Self::Argument(inner)
-    }
+    fn from(inner: &'schema Node<InputValueDefinition>) -> Self { unreachable!() 
+
+}
 }
 
 impl SchemaCoordinate {
@@ -594,43 +594,43 @@ impl SchemaCoordinate {
     pub fn lookup<'coord, 'schema>(
         &'coord self,
         schema: &'schema Schema,
-    ) -> Result<SchemaCoordinateLookup<'schema>, SchemaLookupError<'coord, 'schema>> {
-        match self {
-            SchemaCoordinate::Type(coordinate) => coordinate.lookup(schema).map(Into::into),
-            SchemaCoordinate::TypeAttribute(coordinate) => {
-                coordinate.lookup(schema).map(Into::into)
-            }
-            SchemaCoordinate::FieldArgument(coordinate) => {
-                coordinate.lookup(schema).map(Into::into)
-            }
-            SchemaCoordinate::Directive(coordinate) => coordinate.lookup(schema).map(Into::into),
-            SchemaCoordinate::DirectiveArgument(coordinate) => {
-                coordinate.lookup(schema).map(Into::into)
-            }
-        }
-    }
+    ) -> Result<SchemaCoordinateLookup<'schema>, SchemaLookupError<'coord, 'schema>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for SchemaCoordinate {
     type Err = SchemaCoordinateParseError;
-    fn from_str(input: &str) -> Result<Self, Self::Err> {
-        if input.starts_with('@') {
-            DirectiveArgumentCoordinate::from_str(input)
-                .map(Self::DirectiveArgument)
-                .or_else(|_| DirectiveCoordinate::from_str(input).map(Self::Directive))
-        } else {
-            FieldArgumentCoordinate::from_str(input)
-                .map(Self::FieldArgument)
-                .or_else(|_| TypeAttributeCoordinate::from_str(input).map(Self::TypeAttribute))
-                .or_else(|_| TypeCoordinate::from_str(input).map(Self::Type))
-        }
-    }
+    fn from_str(input: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<TypeCoordinate> for SchemaCoordinate {
-    fn from(inner: TypeCoordinate) -> Self {
-        Self::Type(inner)
-    }
+    fn from(inner: TypeCoordinate) -> Self { unreachable!() 
+
+}
 }
 
 impl From<TypeAttributeCoordinate> for SchemaCoordinate {

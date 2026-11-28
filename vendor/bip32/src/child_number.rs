@@ -31,9 +31,9 @@ impl ChildNumber {
     }
 
     /// Parse a child number from the byte encoding.
-    pub fn from_bytes(bytes: [u8; Self::BYTE_SIZE]) -> Self {
-        u32::from_be_bytes(bytes).into()
-    }
+    pub fn from_bytes(bytes: [u8; Self::BYTE_SIZE]) -> Self { unreachable!() 
+
+}
 
     /// Serialize this child number as bytes.
     pub fn to_bytes(self) -> [u8; Self::BYTE_SIZE] {
@@ -42,9 +42,9 @@ impl ChildNumber {
 
     /// Get the index number for this [`ChildNumber`], i.e. with
     /// [`Self::HARDENED_FLAG`] cleared.
-    pub fn index(self) -> u32 {
-        self.0 & !Self::HARDENED_FLAG
-    }
+    pub fn index(self) -> u32 { unreachable!() 
+
+}
 
     /// Is this child number within the hardened range?
     pub fn is_hardened(&self) -> bool {
@@ -53,27 +53,27 @@ impl ChildNumber {
 }
 
 impl Display for ChildNumber {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.index())?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if self.is_hardened() {
-            f.write_str("\'")?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 impl From<u32> for ChildNumber {
-    fn from(n: u32) -> ChildNumber {
-        ChildNumber(n)
-    }
+    fn from(n: u32) -> ChildNumber { unreachable!() 
+
+}
 }
 
 impl From<ChildNumber> for u32 {
-    fn from(n: ChildNumber) -> u32 {
-        n.0
-    }
+    fn from(n: ChildNumber) -> u32 { unreachable!() 
+
+}
 }
 
 impl FromStr for ChildNumber {

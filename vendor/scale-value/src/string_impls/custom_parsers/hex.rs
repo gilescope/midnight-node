@@ -27,69 +27,69 @@ use crate::{
 /// - Returns `None` if no `0x` is seen first.
 /// - Returns `Some(value)` if parsing was successful. In this case, the string
 ///   reference given is wound forwards to consume what was parsed.
-pub fn parse_hex(s: &mut &str) -> Option<Result<Value<()>, ParseError>> {
-    if !s.starts_with("0x") {
-        return None;
-    }
+pub fn parse_hex(s: &mut &str) -> Option<Result<Value<()>, ParseError>> { unreachable!() 
 
-    let bytes = s.as_bytes();
-    let mut composite_values = vec![];
 
-    // find all valid hex chars after 0x:
-    let mut idx = 2;
-    let mut last_nibble = None;
-    loop {
-        // Break if we hit end of string.
-        let Some(b) = bytes.get(idx) else {
-            break;
-        };
 
-        // Break as soon as we hit some non-alphanumeric char.
-        if !b.is_ascii_alphanumeric() {
-            break;
-        }
 
-        // Turn 4-bit hex char into nibble:
-        let hex_nibble = match *b {
-            b'A'..=b'F' => b - b'A' + 10,
-            b'a'..=b'f' => b - b'a' + 10,
-            b'0'..=b'9' => b - b'0',
-            b => {
-                return Some(Err(
-                    ParseErrorKind::custom(ParseHexError::InvalidChar(b as char)).at(idx)
-                ))
-            }
-        };
 
-        match last_nibble {
-            None => {
-                // The first of 2 chars that make a single byte; keep hold of:
-                last_nibble = Some(hex_nibble)
-            }
-            Some(n) => {
-                // The second; combine and push byte to output:
-                let byte = n * 16 + hex_nibble;
-                composite_values.push(Value::u128(byte as u128));
-                last_nibble = None;
-            }
-        }
 
-        idx += 1;
-    }
 
-    // We have leftovers; wrong length!
-    if last_nibble.is_some() {
-        return Some(Err(ParseErrorKind::custom(ParseHexError::WrongLength).between(0, idx)));
-    }
 
-    // Consume the "used" up bytes and return our Value.
-    //
-    // # Safety
-    //
-    // We have consumed only ASCII chars to get this far, so
-    // we know the bytes following them make up a valid str.
-    *s = unsafe { core::str::from_utf8_unchecked(&bytes[idx..]) };
-    Some(Ok(Value::unnamed_composite(composite_values)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, PartialEq, Clone, thiserror::Error)]

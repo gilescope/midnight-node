@@ -285,11 +285,11 @@ where
 pub fn consume_definition<'a, S>(s: &'a str) -> Result<(Definition<'a, S>, &'a str), ParseError>
 where
     S: Text<'a>,
-{
-    let tokens = TokenStream::new(s);
-    let (doc, tokens) = parser(definition).parse(tokens)?;
+{ unreachable!() 
 
-    Ok((doc, &s[tokens.offset()..]))
+
+
+
 }
 
 #[cfg(test)]

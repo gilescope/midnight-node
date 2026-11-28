@@ -45,21 +45,21 @@ impl MessageParams {
 	where
 		R: BufRead,
 		F: FnOnce() -> R,
-	{
-		let raw = match &self.message {
-			Some(raw) => raw.as_bytes().to_vec(),
-			None => {
-				let mut raw = vec![];
-				create_reader().read_to_end(&mut raw)?;
-				raw
-			},
-		};
-		if self.hex {
-			hex2bytes(hex_bytes2hex_str(&raw)?).map_err(Into::into)
-		} else {
-			Ok(raw)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

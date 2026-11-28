@@ -61,40 +61,40 @@ fn split_fragment(
 	&[u8; FRAGMENT_DATA_SIZE_SIZE],
 	&[u8; FRAGMENT_NUM_SURBS_SIZE],
 	&FragmentPayload,
-) {
-	array_refs![
-		fragment,
-		MESSAGE_ID_SIZE,
-		FRAGMENT_INDEX_SIZE,
-		FRAGMENT_INDEX_SIZE,
-		FRAGMENT_DATA_SIZE_SIZE,
-		FRAGMENT_NUM_SURBS_SIZE,
-		FRAGMENT_PAYLOAD_SIZE
-	]
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn message_id(fragment: &Fragment) -> &MessageId {
-	split_fragment(fragment).0
+fn message_id(fragment: &Fragment) -> &MessageId { unreachable!() 
+
 }
 
-fn num_fragments(fragment: &Fragment) -> usize {
-	(FragmentIndex::from_le_bytes(*split_fragment(fragment).1) as usize) + 1
+fn num_fragments(fragment: &Fragment) -> usize { unreachable!() 
+
 }
 
-fn fragment_index(fragment: &Fragment) -> usize {
-	FragmentIndex::from_le_bytes(*split_fragment(fragment).2) as usize
+fn fragment_index(fragment: &Fragment) -> usize { unreachable!() 
+
 }
 
-fn fragment_data_size(fragment: &Fragment) -> usize {
-	FragmentDataSize::from_le_bytes(*split_fragment(fragment).3) as usize
+fn fragment_data_size(fragment: &Fragment) -> usize { unreachable!() 
+
 }
 
-fn fragment_num_surbs(fragment: &Fragment) -> usize {
-	FragmentNumSurbs::from_le_bytes(*split_fragment(fragment).4) as usize
+fn fragment_num_surbs(fragment: &Fragment) -> usize { unreachable!() 
+
 }
 
-fn fragment_payload(fragment: &Fragment) -> &FragmentPayload {
-	split_fragment(fragment).5
+fn fragment_payload(fragment: &Fragment) -> &FragmentPayload { unreachable!() 
+
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -105,22 +105,22 @@ enum CheckFragmentErr {
 	PayloadSize { size: usize, max: usize },
 }
 
-fn check_fragment(fragment: &Fragment) -> Result<(), CheckFragmentErr> {
-	if fragment_index(fragment) >= num_fragments(fragment) {
-		return Err(CheckFragmentErr::Index {
-			index: fragment_index(fragment),
-			max: num_fragments(fragment) - 1,
-		})
-	}
+fn check_fragment(fragment: &Fragment) -> Result<(), CheckFragmentErr> { unreachable!() 
 
-	let data_size = fragment_data_size(fragment);
-	let num_surbs = fragment_num_surbs(fragment);
-	let payload_size = data_size + (num_surbs * SURB_SIZE);
-	if payload_size > FRAGMENT_PAYLOAD_SIZE {
-		return Err(CheckFragmentErr::PayloadSize { size: payload_size, max: FRAGMENT_PAYLOAD_SIZE })
-	}
 
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -133,29 +133,29 @@ pub struct GenericMessage {
 impl GenericMessage {
 	/// Construct a message from a list of fragments. The fragments must all be valid (checked by
 	/// [`check_fragment`]) and in the correct order.
-	fn from_fragments<'a>(fragments: impl Iterator<Item = &'a Fragment> + Clone) -> Self {
-		let id = *message_id(fragments.clone().next().expect("At least one fragment"));
+	fn from_fragments<'a>(fragments: impl Iterator<Item = &'a Fragment> + Clone) -> Self { unreachable!() 
 
-		let mut data = Vec::with_capacity(fragments.clone().map(fragment_data_size).sum());
-		let mut surbs = Vec::with_capacity(fragments.clone().map(fragment_num_surbs).sum());
-		for fragment in fragments {
-			debug_assert!(check_fragment(fragment).is_ok());
-			let payload = fragment_payload(fragment);
-			data.extend_from_slice(&payload[..fragment_data_size(fragment)]);
-			surbs.extend(
-				payload
-					// TODO Use array_rchunks if/when this is stabilised
-					.rchunks_exact(SURB_SIZE)
-					.map(|surb| {
-						TryInto::<&Surb>::try_into(surb)
-							.expect("All slices returned by rchunks_exact have length SURB_SIZE")
-					})
-					.take(fragment_num_surbs(fragment)),
-			);
-		}
 
-		Self { id, data, surbs }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -173,33 +173,33 @@ struct IncompleteMessage {
 }
 
 impl IncompleteMessage {
-	fn new(num_fragments: usize) -> Self {
-		Self { fragments: vec![None; num_fragments], num_received_fragments: 0 }
-	}
+	fn new(num_fragments: usize) -> Self { unreachable!() 
+
+}
 
 	/// Attempt to insert `fragment`, which must be a valid fragment (checked by
 	/// [`check_fragment`]). Success implies
 	/// [`num_received_fragments`](Self::num_received_fragments) was incremented.
-	fn insert(&mut self, fragment: &Fragment) -> Result<(), IncompleteMessageInsertErr> {
-		debug_assert!(check_fragment(fragment).is_ok());
+	fn insert(&mut self, fragment: &Fragment) -> Result<(), IncompleteMessageInsertErr> { unreachable!() 
 
-		if num_fragments(fragment) != self.fragments.len() {
-			return Err(IncompleteMessageInsertErr::InconsistentNumFragments(
-				num_fragments(fragment),
-				self.fragments.len(),
-			))
-		}
 
-		let slot = &mut self.fragments[fragment_index(fragment)];
-		if slot.is_some() {
-			return Err(IncompleteMessageInsertErr::AlreadyHave)
-		}
 
-		*slot = Some((*fragment).into());
-		self.num_received_fragments += 1;
-		debug_assert!(self.num_received_fragments <= self.fragments.len());
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns [`None`] if we don't have all the fragments yet. Otherwise, returns an iterator
 	/// over the completed list of fragments.
@@ -233,92 +233,92 @@ impl FragmentAssembler {
 		max_incomplete_messages: usize,
 		max_incomplete_fragments: usize,
 		max_fragments_per_message: usize,
-	) -> Self {
-		Self {
-			incomplete_messages: LinkedHashMap::with_capacity(
-				// Plus one because we only evict _after_ going over the limit
-				max_incomplete_messages.saturating_add(1),
-			),
-			num_incomplete_fragments: 0,
-			max_incomplete_messages,
-			max_incomplete_fragments,
-			max_fragments_per_message,
-		}
-	}
+	) -> Self { unreachable!() 
 
-	fn need_eviction(&self) -> bool {
-		(self.incomplete_messages.len() > self.max_incomplete_messages) ||
-			(self.num_incomplete_fragments > self.max_incomplete_fragments)
-	}
+
+
+
+
+
+
+
+
+
+}
+
+	fn need_eviction(&self) -> bool { unreachable!() 
+
+
+}
 
 	/// Evict a message if we're over the messages or fragments limit. This should be called after
 	/// each fragment insertion.
-	fn maybe_evict(&mut self, log_target: &str) {
-		if self.need_eviction() {
-			debug!(target: log_target, "Too many incomplete messages; evicting LRU");
-			let incomplete_message = self
-				.incomplete_messages
-				.pop_front()
-				.expect("Over messages or fragments limit, there must be at least one message")
-				.1;
-			debug_assert!(
-				self.num_incomplete_fragments >= incomplete_message.num_received_fragments
-			);
-			self.num_incomplete_fragments -= incomplete_message.num_received_fragments;
-			// Called after each fragment insertion, so could only have been one message or
-			// fragment over the limit. Each message has at least one received fragment, so having
-			// popped a message we should now be within both limits.
-			debug_assert!(!self.need_eviction());
-		}
-	}
+	fn maybe_evict(&mut self, log_target: &str) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Attempt to insert `fragment`. If this completes a message, the completed message is
 	/// returned.
-	pub fn insert(&mut self, fragment: &Fragment, log_target: &str) -> Option<GenericMessage> {
-		if let Err(err) = check_fragment(fragment) {
-			debug!(target: log_target, "Received bad fragment: {err}");
-			return None
-		}
-		let num_fragments = num_fragments(fragment);
-		if num_fragments > self.max_fragments_per_message {
-			return None
-		}
-		if num_fragments == 1 {
-			return Some(GenericMessage::from_fragments(std::iter::once(fragment)))
-		}
-		match self.incomplete_messages.entry(*message_id(fragment)) {
-			Entry::Occupied(mut entry) => {
-				let incomplete_message = entry.get_mut();
-				if let Err(err) = incomplete_message.insert(fragment) {
-					let level = match err {
-						IncompleteMessageInsertErr::AlreadyHave => Level::Trace,
-						_ => Level::Debug,
-					};
-					log!(target: log_target, level, "Fragment insert failed: {err}");
-					return None
-				}
-				self.num_incomplete_fragments += 1;
-				let message =
-					incomplete_message.complete_fragments().map(GenericMessage::from_fragments);
-				if message.is_some() {
-					self.num_incomplete_fragments -= entry.remove().num_received_fragments;
-				} else {
-					entry.to_back();
-					self.maybe_evict(log_target);
-				}
-				message
-			},
-			Entry::Vacant(entry) => {
-				let mut incomplete_message = IncompleteMessage::new(num_fragments);
-				// Insert of first fragment cannot fail
-				assert!(incomplete_message.insert(fragment).is_ok());
-				entry.insert(incomplete_message);
-				self.num_incomplete_fragments += 1;
-				self.maybe_evict(log_target);
-				None
-			},
-		}
-	}
+	pub fn insert(&mut self, fragment: &Fragment, log_target: &str) -> Option<GenericMessage> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct FragmentBlueprint<'a> {
@@ -330,27 +330,27 @@ pub struct FragmentBlueprint<'a> {
 }
 
 impl<'a> FragmentBlueprint<'a> {
-	pub fn write_except_surbs(&self, fragment: &mut Fragment) {
-		let (message_id, last_index, index, data_size, num_surbs, payload) = mut_array_refs![
-			fragment,
-			MESSAGE_ID_SIZE,
-			FRAGMENT_INDEX_SIZE,
-			FRAGMENT_INDEX_SIZE,
-			FRAGMENT_DATA_SIZE_SIZE,
-			FRAGMENT_NUM_SURBS_SIZE,
-			FRAGMENT_PAYLOAD_SIZE
-		];
+	pub fn write_except_surbs(&self, fragment: &mut Fragment) { unreachable!() 
 
-		// Write header
-		*message_id = self.message_id;
-		*last_index = self.last_index.to_le_bytes();
-		*index = self.index.to_le_bytes();
-		*data_size = (self.data.len() as FragmentDataSize).to_le_bytes();
-		*num_surbs = self.num_surbs.to_le_bytes();
 
-		// Write payload
-		self.data.copy_to_slice(&mut payload[..self.data.len()]);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn surbs<'fragment>(
 		&self,
@@ -368,12 +368,12 @@ impl<'a> FragmentBlueprint<'a> {
 }
 
 // TODO Use usize::div_ceil when this is stabilised
-fn div_ceil(x: usize, y: usize) -> usize {
-	if x == 0 {
-		0
-	} else {
-		((x - 1) / y) + 1
-	}
+fn div_ceil(x: usize, y: usize) -> usize { unreachable!() 
+
+
+
+
+
 }
 
 /// Generate fragment blueprints containing the provided message ID and data and the specified

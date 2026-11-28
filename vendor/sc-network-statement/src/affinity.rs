@@ -51,17 +51,17 @@ const MAX_NUM_HASHES: u32 = 64;
 struct PortableBuildHasher(BloomDefaultHasher);
 
 impl PortableBuildHasher {
-	fn seeded(seed: u128) -> Self {
-		Self(BloomDefaultHasher::seeded(&seed.to_le_bytes()))
-	}
+	fn seeded(seed: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl BuildHasher for PortableBuildHasher {
 	type Hasher = PortableHasher;
 
-	fn build_hasher(&self) -> Self::Hasher {
-		PortableHasher(self.0.build_hasher())
-	}
+	fn build_hasher(&self) -> Self::Hasher { unreachable!() 
+
+}
 }
 
 /// Hasher state returned by [`PortableBuildHasher`].  Delegates everything to
@@ -73,28 +73,28 @@ struct PortableHasher(<BloomDefaultHasher as BuildHasher>::Hasher);
 
 impl Hasher for PortableHasher {
 	#[inline]
-	fn finish(&self) -> u64 {
-		self.0.finish()
-	}
+	fn finish(&self) -> u64 { unreachable!() 
+
+}
 
 	#[inline]
-	fn write(&mut self, bytes: &[u8]) {
-		self.0.write(bytes);
-	}
+	fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
 
 	#[inline]
-	fn write_usize(&mut self, i: usize) {
-		// Always write as 8-byte little-endian so that `wasm32` (4-byte
-		// usize) and 64-bit targets produce the same hash.
-		self.0.write(&(i as u64).to_le_bytes());
-	}
+	fn write_usize(&mut self, i: usize) { unreachable!() 
+
+
+
+}
 
 	#[inline]
-	fn write_isize(&mut self, i: isize) {
-		// Always write as 8-byte little-endian for the same reason as
-		// `write_usize`.
-		self.0.write(&(i as i64).to_le_bytes());
-	}
+	fn write_isize(&mut self, i: isize) { unreachable!() 
+
+
+
+}
 }
 
 /// Wire representation of a bloom filter.
@@ -114,21 +114,21 @@ struct EncodedBloomFilter {
 impl TryFrom<EncodedBloomFilter> for AffinityFilter {
 	type Error = &'static str;
 
-	fn try_from(encoded: EncodedBloomFilter) -> Result<Self, Self::Error> {
-		if encoded.bits.is_empty() {
-			return Err("bloom filter bits must not be empty");
-		}
-		if encoded.bits.len() * u64::BITS as usize > MAX_BLOOM_BITS {
-			return Err("bloom filter bits exceed maximum allowed size");
-		}
-		if encoded.num_hashes == 0 || encoded.num_hashes > MAX_NUM_HASHES {
-			return Err("num_hashes out of allowed range");
-		}
-		let bloom = BloomFilter::from_vec(encoded.bits)
-			.hasher(PortableBuildHasher::seeded(encoded.seed))
-			.hashes(encoded.num_hashes);
-		Ok(AffinityFilter { bloom, seed: encoded.seed })
-	}
+	fn try_from(encoded: EncodedBloomFilter) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -155,39 +155,39 @@ impl AffinityFilter {
 	}
 
 	/// Check if a topic is likely present in the bloom filter.
-	pub(crate) fn contains(&self, topic: &[u8; 32]) -> bool {
-		self.bloom.contains(topic)
-	}
+	pub(crate) fn contains(&self, topic: &[u8; 32]) -> bool { unreachable!() 
+
+}
 
 	/// Check if a statement matches this affinity filter.
 	///
 	/// A statement matches if any of its topics is present in the bloom filter.
 	/// Statements with no topics always match (they are broadcast statements).
-	pub(crate) fn matches_statement(&self, statement: &Statement) -> bool {
-		let topics = statement.topics();
-		if topics.is_empty() {
-			return true;
-		}
-		topics.iter().any(|topic| self.contains(topic))
-	}
+	pub(crate) fn matches_statement(&self, statement: &Statement) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for AffinityFilter {
-	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) {
-		let encoded = EncodedBloomFilter {
-			seed: self.seed,
-			num_hashes: self.bloom.num_hashes(),
-			bits: self.bloom.as_slice().to_vec(),
-		};
-		encoded.encode_to(dest);
-	}
+	fn encode_to<T: codec::Output + ?Sized>(&self, dest: &mut T) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Decode for AffinityFilter {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let encoded = EncodedBloomFilter::decode(input)?;
-		AffinityFilter::try_from(encoded).map_err(|e| codec::Error::from(e))
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -219,11 +219,11 @@ impl PendingConnection {
 }
 
 impl<THandler: ConnectionHandler> fmt::Debug for Pool<THandler> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.debug_struct("Pool")
-            .field("counters", &self.counters)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+}
 }
 
 /// Event that can happen on the `Pool`.
@@ -875,9 +875,9 @@ impl ConnectionCounters {
     }
 
     /// The total number of connections, both pending and established.
-    pub fn num_connections(&self) -> u32 {
-        self.num_pending() + self.num_established()
-    }
+    pub fn num_connections(&self) -> u32 { unreachable!() 
+
+}
 
     /// The total number of pending connections, both incoming and outgoing.
     pub fn num_pending(&self) -> u32 {
@@ -885,29 +885,29 @@ impl ConnectionCounters {
     }
 
     /// The number of incoming connections being established.
-    pub fn num_pending_incoming(&self) -> u32 {
-        self.pending_incoming
-    }
+    pub fn num_pending_incoming(&self) -> u32 { unreachable!() 
+
+}
 
     /// The number of outgoing connections being established.
-    pub fn num_pending_outgoing(&self) -> u32 {
-        self.pending_outgoing
-    }
+    pub fn num_pending_outgoing(&self) -> u32 { unreachable!() 
+
+}
 
     /// The number of established incoming connections.
-    pub fn num_established_incoming(&self) -> u32 {
-        self.established_incoming
-    }
+    pub fn num_established_incoming(&self) -> u32 { unreachable!() 
+
+}
 
     /// The number of established outgoing connections.
-    pub fn num_established_outgoing(&self) -> u32 {
-        self.established_outgoing
-    }
+    pub fn num_established_outgoing(&self) -> u32 { unreachable!() 
+
+}
 
     /// The total number of established connections.
-    pub fn num_established(&self) -> u32 {
-        self.established_outgoing + self.established_incoming
-    }
+    pub fn num_established(&self) -> u32 { unreachable!() 
+
+}
 
     fn inc_pending(&mut self, endpoint: &PendingPoint) {
         match endpoint {
@@ -1020,10 +1020,10 @@ impl PoolConfig {
     }
 
     /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub(crate) fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self {
-        self.dial_concurrency_factor = factor;
-        self
-    }
+    pub(crate) fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
+
+
+}
 
     /// Configures an override for the substream upgrade protocol to use.
     pub(crate) fn with_substream_upgrade_protocol_override(

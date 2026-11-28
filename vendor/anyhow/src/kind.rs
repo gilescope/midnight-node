@@ -79,9 +79,9 @@ pub struct Trait;
 #[doc(hidden)]
 pub trait TraitKind: Sized {
     #[inline]
-    fn anyhow_kind(&self) -> Trait {
-        Trait
-    }
+    fn anyhow_kind(&self) -> Trait { unreachable!() 
+
+}
 }
 
 impl<E> TraitKind for E where E: Into<Error> {}
@@ -91,9 +91,9 @@ impl Trait {
     pub fn new<E>(self, error: E) -> Error
     where
         E: Into<Error>,
-    {
-        error.into()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
@@ -103,9 +103,9 @@ pub struct Boxed;
 #[doc(hidden)]
 pub trait BoxedKind: Sized {
     #[inline]
-    fn anyhow_kind(&self) -> Boxed {
-        Boxed
-    }
+    fn anyhow_kind(&self) -> Boxed { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
@@ -114,8 +114,8 @@ impl BoxedKind for Box<dyn StdError + Send + Sync> {}
 #[cfg(any(feature = "std", not(anyhow_no_core_error)))]
 impl Boxed {
     #[cold]
-    pub fn new(self, error: Box<dyn StdError + Send + Sync>) -> Error {
-        let backtrace = backtrace_if_absent!(&*error);
-        Error::construct_from_boxed(error, backtrace)
-    }
+    pub fn new(self, error: Box<dyn StdError + Send + Sync>) -> Error { unreachable!() 
+
+
+}
 }

@@ -93,12 +93,12 @@ pub mod pallet {
 	}
 
 	impl<T> From<assigner_coretime::Error> for Error<T> {
-		fn from(e: assigner_coretime::Error) -> Self {
-			match e {
-				assigner_coretime::Error::AssignmentsEmpty => Error::AssignmentsEmpty,
-				assigner_coretime::Error::DisallowedInsert => Error::DisallowedInsert,
-			}
-		}
+		fn from(e: assigner_coretime::Error) -> Self { unreachable!() 
+
+
+
+
+}
 	}
 
 	/// All the validator groups. One for each core. Indices are into `ActiveValidators` - not the
@@ -165,24 +165,24 @@ pub mod pallet {
 
 impl<T: Config> AssignCoretime for Pallet<T> {
 	// Only for testing purposes.
-	fn assign_coretime(id: ParaId) -> DispatchResult {
-		let current_block = frame_system::Pallet::<T>::block_number();
+	fn assign_coretime(id: ParaId) -> DispatchResult { unreachable!() 
 
-		// Add a new core and assign the para to it.
-		let mut config = configuration::ActiveConfig::<T>::get();
-		let core = config.scheduler_params.num_cores;
-		config.scheduler_params.num_cores.saturating_inc();
 
-		// `assign_coretime` is only called at genesis or by root, so setting the active
-		// config here is fine.
-		configuration::Pallet::<T>::force_set_active_config(config);
 
-		let begin = current_block + One::one();
-		let assignment = vec![(pallet_broker::CoreAssignment::Task(id.into()), PartsOf57600::FULL)];
-		assigner_coretime::assign_core::<T>(CoreIndex(core), begin, assignment, None)
-			.map_err(Error::<T>::from)?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> Pallet<T> {
@@ -192,11 +192,11 @@ impl<T: Config> Pallet<T> {
 		begin: BlockNumberFor<T>,
 		assignment: Vec<(CoreAssignment, PartsOf57600)>,
 		end_hint: Option<BlockNumberFor<T>>,
-	) -> DispatchResult {
-		assigner_coretime::assign_core::<T>(core, begin, assignment, end_hint)
-			.map_err(Error::<T>::from)?;
-		Ok(())
-	}
+	) -> DispatchResult { unreachable!() 
+
+
+
+}
 
 	/// Advance claim queue.
 	///
@@ -207,37 +207,37 @@ impl<T: Config> Pallet<T> {
 	/// Returns: The `ParaId`s that had been scheduled next, blocked ones are filtered out.
 	pub(crate) fn advance_claim_queue<F: Fn(CoreIndex) -> bool>(
 		is_blocked: F,
-	) -> BTreeMap<CoreIndex, ParaId> {
-		let mut assignments = assigner_coretime::advance_assignments::<T, F>(is_blocked);
-		assignments.split_off(&CoreIndex(Self::num_availability_cores() as _));
-		assignments
-	}
+	) -> BTreeMap<CoreIndex, ParaId> { unreachable!() 
+
+
+
+}
 
 	/// Retrieve upcoming claims for each core.
 	///
 	/// To be called from runtime APIs.
-	pub(crate) fn claim_queue() -> BTreeMap<CoreIndex, VecDeque<ParaId>> {
-		// Since this is being called from a runtime API, we need to workaround for #64.
-		if Self::on_chain_storage_version() == StorageVersion::new(3) {
-			return migration::v3::ClaimQueue::<T>::get()
-				.into_iter()
-				.map(|(core_index, paras)| {
-					(core_index, paras.into_iter().map(|e| e.para_id()).collect())
-				})
-				.collect();
-		}
+	pub(crate) fn claim_queue() -> BTreeMap<CoreIndex, VecDeque<ParaId>> { unreachable!() 
 
-		let config = configuration::ActiveConfig::<T>::get();
-		let lookahead = config.scheduler_params.lookahead;
-		let mut queue = assigner_coretime::peek_next_block::<T>(lookahead);
-		queue.split_off(&CoreIndex(Self::num_availability_cores() as _));
-		queue
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Called by the initializer to initialize the scheduler pallet.
-	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight {
-		Weight::zero()
-	}
+	pub(crate) fn initializer_initialize(_now: BlockNumberFor<T>) -> Weight { unreachable!() 
+
+}
 
 	/// Called by the initializer to finalize the scheduler pallet.
 	pub(crate) fn initializer_finalize() {}
@@ -245,73 +245,73 @@ impl<T: Config> Pallet<T> {
 	/// Called by the initializer to note that a new session has started.
 	pub(crate) fn initializer_on_new_session(
 		notification: &SessionChangeNotification<BlockNumberFor<T>>,
-	) {
-		let SessionChangeNotification { validators, new_config, .. } = notification;
-		let config = new_config;
-		let assigner_cores = config.scheduler_params.num_cores;
+	) { unreachable!() 
 
-		let n_cores = core::cmp::max(
-			assigner_cores,
-			match config.scheduler_params.max_validators_per_core {
-				Some(x) if x != 0 => validators.len() as u32 / x,
-				_ => 0,
-			},
-		);
 
-		// shuffle validators into groups.
-		if n_cores == 0 || validators.is_empty() {
-			ValidatorGroups::<T>::set(Vec::new());
-		} else {
-			let group_base_size = validators
-				.len()
-				.checked_div(n_cores as usize)
-				.defensive_proof("n_cores should not be 0")
-				.unwrap_or(0);
-			let n_larger_groups = validators
-				.len()
-				.checked_rem(n_cores as usize)
-				.defensive_proof("n_cores should not be 0")
-				.unwrap_or(0);
 
-			// Groups contain indices into the validators from the session change notification,
-			// which are already shuffled.
 
-			let mut groups: Vec<Vec<ValidatorIndex>> = Vec::new();
-			for i in 0..n_larger_groups {
-				let offset = (group_base_size + 1) * i;
-				groups.push(
-					(0..group_base_size + 1)
-						.map(|j| offset + j)
-						.map(|j| ValidatorIndex(j as _))
-						.collect(),
-				);
-			}
 
-			for i in 0..(n_cores as usize - n_larger_groups) {
-				let offset = (n_larger_groups * (group_base_size + 1)) + (i * group_base_size);
-				groups.push(
-					(0..group_base_size)
-						.map(|j| offset + j)
-						.map(|j| ValidatorIndex(j as _))
-						.collect(),
-				);
-			}
 
-			ValidatorGroups::<T>::set(groups);
-		}
-		let now = frame_system::Pallet::<T>::block_number() + One::one();
-		SessionStartBlock::<T>::set(now);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get the validators in the given group, if the group index is valid for this session.
-	pub(crate) fn group_validators(group_index: GroupIndex) -> Option<Vec<ValidatorIndex>> {
-		ValidatorGroups::<T>::get().get(group_index.0 as usize).map(|g| g.clone())
-	}
+	pub(crate) fn group_validators(group_index: GroupIndex) -> Option<Vec<ValidatorIndex>> { unreachable!() 
+
+}
 
 	/// Get the number of cores.
-	pub(crate) fn num_availability_cores() -> usize {
-		ValidatorGroups::<T>::decode_len().unwrap_or(0)
-	}
+	pub(crate) fn num_availability_cores() -> usize { unreachable!() 
+
+}
 
 	/// Get the group assigned to a specific core by index at the current block number. Result
 	/// undefined if the core index is unknown or the block number is less than the session start
@@ -319,33 +319,33 @@ impl<T: Config> Pallet<T> {
 	pub(crate) fn group_assigned_to_core(
 		core: CoreIndex,
 		at: BlockNumberFor<T>,
-	) -> Option<GroupIndex> {
-		let config = configuration::ActiveConfig::<T>::get();
-		let session_start_block = SessionStartBlock::<T>::get();
+	) -> Option<GroupIndex> { unreachable!() 
 
-		if at < session_start_block {
-			return None;
-		}
 
-		let validator_groups = ValidatorGroups::<T>::get();
 
-		if core.0 as usize >= validator_groups.len() {
-			return None;
-		}
 
-		let rotations_since_session_start: BlockNumberFor<T> =
-			(at - session_start_block) / config.scheduler_params.group_rotation_frequency;
 
-		let rotations_since_session_start =
-			<BlockNumberFor<T> as TryInto<u32>>::try_into(rotations_since_session_start)
-				.unwrap_or(0);
-		// Error case can only happen if rotations occur only once every u32::max(),
-		// so functionally no difference in behavior.
 
-		let group_idx =
-			(core.0 as usize + rotations_since_session_start as usize) % validator_groups.len();
-		Some(GroupIndex(group_idx as u32))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns a predicate that should be used for timing out occupied cores.
 	///
@@ -379,27 +379,27 @@ impl<T: Config> Pallet<T> {
 	///
 	/// This can be used to avoid calling `availability_timeout_predicate` for each core in case
 	/// this function returns false.
-	pub(crate) fn availability_timeout_check_required() -> bool {
-		let config = configuration::ActiveConfig::<T>::get();
-		let now = frame_system::Pallet::<T>::block_number() + One::one();
-		let rotation_info = Self::group_rotation_info(now);
+	pub(crate) fn availability_timeout_check_required() -> bool { unreachable!() 
 
-		let current_window =
-			rotation_info.last_rotation_at() + config.scheduler_params.paras_availability_period;
-		now < current_window
-	}
+
+
+
+
+
+
+}
 
 	/// Returns a helper for determining group rotation.
 	pub(crate) fn group_rotation_info(
 		now: BlockNumberFor<T>,
-	) -> GroupRotationInfo<BlockNumberFor<T>> {
-		let session_start_block = SessionStartBlock::<T>::get();
-		let group_rotation_frequency = configuration::ActiveConfig::<T>::get()
-			.scheduler_params
-			.group_rotation_frequency;
+	) -> GroupRotationInfo<BlockNumberFor<T>> { unreachable!() 
 
-		GroupRotationInfo { session_start_block, now, group_rotation_frequency }
-	}
+
+
+
+
+
+}
 
 	#[cfg(test)]
 	fn claim_queue_len() -> usize {

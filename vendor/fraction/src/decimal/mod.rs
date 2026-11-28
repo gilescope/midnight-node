@@ -80,9 +80,9 @@ where
     T: Clone + Integer,
     P: Copy + Integer + Into<usize>,
 {
-    fn default() -> Self {
-        Self(GenericFraction::default(), P::zero())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, P> fmt::Display for GenericDecimal<T, P>
@@ -90,16 +90,16 @@ where
     T: Clone + GenericInteger,
     P: Copy + Integer + Into<usize>,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            GenericDecimal(ref fraction, precision) => {
-                let format = display::Format::new(formatter).set_precision(Some(
-                    formatter.precision().unwrap_or_else(|| precision.into()),
-                ));
-                display::format_fraction(fraction, formatter, &format)
-            }
-        }
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> fmt::Debug for GenericDecimal<T, P>
@@ -276,9 +276,9 @@ where
     T: Clone + GenericInteger,
     P: Copy + GenericInteger + Into<usize> + From<u8>,
 {
-    fn from(value: &'a str) -> Self {
-        GenericDecimal::from_str(value).unwrap_or_else(|_| GenericDecimal::nan())
-    }
+    fn from(value: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "with-bigint")]
@@ -298,24 +298,24 @@ where
     T: Clone + GenericInteger + PartialEq,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(GenericDecimal::<T, P>::zero(), Add::add)
-    }
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 impl<'a, T, P> Sum<&'a GenericDecimal<T, P>> for GenericDecimal<T, P>
 where
     T: Clone + GenericInteger + PartialEq,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        let mut sum = Self::zero();
+    fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
 
-        for x in iter {
-            sum += x;
-        }
 
-        sum
-    }
+
+
+
+
+
+}
 }
 
 impl<T, P> Product for GenericDecimal<T, P>
@@ -323,24 +323,24 @@ where
     T: Clone + GenericInteger + PartialEq,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn product<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(GenericDecimal::<T, P>::one(), Mul::mul)
-    }
+    fn product<I: Iterator<Item = Self>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 impl<'a, T, P> Product<&'a GenericDecimal<T, P>> for GenericDecimal<T, P>
 where
     T: Clone + GenericInteger + PartialEq,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
-        let mut sum = Self::one();
+    fn product<I: Iterator<Item = &'a Self>>(iter: I) -> Self { unreachable!() 
 
-        for x in iter {
-            sum *= x;
-        }
 
-        sum
-    }
+
+
+
+
+
+}
 }
 
 dec_impl!(impl_trait_cmp; Ord; cmp; Ordering);
@@ -350,9 +350,9 @@ where
     T: Clone + GenericInteger + PartialOrd,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T, P> PartialEq for GenericDecimal<T, P>
@@ -540,74 +540,74 @@ where
     T: Clone + GenericInteger + PartialEq,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        match self {
-            GenericDecimal(fraction, precision) => match fraction {
-                GenericFraction::NaN => state.write_u8(0u8),
-                GenericFraction::Infinity(sign) => {
-                    if let Sign::Plus = sign {
-                        state.write_u8(1u8)
-                    } else {
-                        state.write_u8(2u8)
-                    }
-                }
-                GenericFraction::Rational(sign, ratio) => {
-                    if let Sign::Plus = sign {
-                        state.write_u8(3u8)
-                    } else {
-                        state.write_u8(4u8)
-                    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-                    let num = ratio.numer();
-                    let den = ratio.denom();
 
-                    let div_state =
-                        division::divide_integral(num.clone(), den.clone(), |digit: u8| {
-                            state.write_u8(digit);
-                            Ok(true)
-                        })
-                        .ok();
 
-                    if !precision.is_zero() {
-                        let mut dot = false;
-                        let mut trailing_zeroes: usize = 0;
 
-                        if let Some(div_state) = div_state {
-                            if !div_state.remainder.is_zero() {
-                                let mut precision = *precision;
-                                division::divide_rem(
-                                    div_state.remainder,
-                                    div_state.divisor,
-                                    |s, digit: u8| {
-                                        precision -= P::one();
 
-                                        if digit == 0 {
-                                            trailing_zeroes += 1;
-                                        } else {
-                                            if !dot {
-                                                dot = true;
-                                                state.write_u8(10u8);
-                                            }
 
-                                            if trailing_zeroes > 0 {
-                                                trailing_zeroes = 0;
-                                                state.write_usize(trailing_zeroes);
-                                            }
 
-                                            state.write_u8(digit);
-                                        }
 
-                                        Ok(if precision.is_zero() { Err(s) } else { Ok(s) })
-                                    },
-                                )
-                                .ok();
-                            }
-                        }
-                    }
-                }
-            },
-        };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Eq for GenericDecimal<T, P>
@@ -622,13 +622,13 @@ where
     T: Clone + GenericInteger + Bounded,
     P: Copy + GenericInteger + Into<usize> + Bounded,
 {
-    fn min_value() -> Self {
-        GenericDecimal(GenericFraction::min_value(), P::max_value())
-    }
+    fn min_value() -> Self { unreachable!() 
 
-    fn max_value() -> Self {
-        GenericDecimal(GenericFraction::max_value(), P::max_value())
-    }
+}
+
+    fn max_value() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, P> Zero for GenericDecimal<T, P>
@@ -636,15 +636,15 @@ where
     T: Clone + GenericInteger,
     P: Copy + GenericInteger + Into<usize> + Zero,
 {
-    fn zero() -> Self {
-        GenericDecimal(GenericFraction::zero(), P::zero())
-    }
+    fn zero() -> Self { unreachable!() 
 
-    fn is_zero(&self) -> bool {
-        match self {
-            GenericDecimal(fra, _) => fra.is_zero(),
-        }
-    }
+}
+
+    fn is_zero(&self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T, P> One for GenericDecimal<T, P>
@@ -652,9 +652,9 @@ where
     T: Clone + GenericInteger,
     P: Copy + GenericInteger + Into<usize>,
 {
-    fn one() -> Self {
-        GenericDecimal(GenericFraction::one(), P::zero())
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, P> Num for GenericDecimal<T, P>
@@ -681,37 +681,37 @@ where
     T: Clone + GenericInteger + Neg,
     P: Copy + GenericInteger + Into<usize> + From<u8>,
 {
-    fn abs(&self) -> Self {
-        match self {
-            GenericDecimal(fra, pres) => GenericDecimal(fra.abs(), *pres),
-        }
-    }
+    fn abs(&self) -> Self { unreachable!() 
 
-    fn abs_sub(&self, other: &Self) -> Self {
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(sf.abs_sub(of), cmp::max(*sp, *op)),
-            },
-        }
-    }
 
-    fn signum(&self) -> Self {
-        match self {
-            GenericDecimal(fra, pres) => GenericDecimal(fra.signum(), *pres),
-        }
-    }
 
-    fn is_positive(&self) -> bool {
-        match self {
-            GenericDecimal(f, _) => f.is_positive(),
-        }
-    }
+}
 
-    fn is_negative(&self) -> bool {
-        match self {
-            GenericDecimal(f, _) => f.is_negative(),
-        }
-    }
+    fn abs_sub(&self, other: &Self) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+    fn signum(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    fn is_positive(&self) -> bool { unreachable!() 
+
+
+
+}
+
+    fn is_negative(&self) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T, P> GenericDecimal<T, P>
@@ -858,17 +858,17 @@ where
     }
 
     #[inline]
-    pub fn neg_zero() -> Self {
-        GenericDecimal(GenericFraction::neg_zero(), P::zero())
-    }
+    pub fn neg_zero() -> Self { unreachable!() 
+
+}
 
     pub fn min_positive_value() -> Self
     where
         T: Bounded,
         P: Bounded,
-    {
-        GenericDecimal(GenericFraction::min_positive_value(), P::max_value())
-    }
+    { unreachable!() 
+
+}
 
     pub const fn is_nan(&self) -> bool {
         self.0.is_nan()
@@ -882,49 +882,49 @@ where
         self.0.is_finite()
     }
 
-    pub fn is_normal(&self) -> bool {
-        self.0.is_normal()
-    }
+    pub fn is_normal(&self) -> bool { unreachable!() 
 
-    pub fn classify(&self) -> FpCategory {
-        self.0.classify()
-    }
+}
 
-    pub fn floor(&self) -> Self {
-        match self {
-            GenericDecimal(f, _) => GenericDecimal(f.floor(), P::zero()),
-        }
-    }
+    pub fn classify(&self) -> FpCategory { unreachable!() 
 
-    pub fn ceil(&self) -> Self {
-        match self {
-            GenericDecimal(f, _) => GenericDecimal(f.ceil(), P::zero()),
-        }
-    }
+}
 
-    pub fn round(&self) -> Self {
-        match self {
-            GenericDecimal(f, _) => GenericDecimal(f.round(), P::zero()),
-        }
-    }
+    pub fn floor(&self) -> Self { unreachable!() 
 
-    pub fn trunc(&self) -> Self {
-        match self {
-            GenericDecimal(f, _) => GenericDecimal(f.trunc(), P::zero()),
-        }
-    }
 
-    pub fn fract(&self) -> Self {
-        self.map_ref(|f| f.fract())
-    }
 
-    pub fn abs(&self) -> Self {
-        self.map_ref(|f| f.abs())
-    }
+}
 
-    pub fn signum(&self) -> Self {
-        self.map_ref(|f| f.signum())
-    }
+    pub fn ceil(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn round(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn trunc(&self) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn fract(&self) -> Self { unreachable!() 
+
+}
+
+    pub fn abs(&self) -> Self { unreachable!() 
+
+}
+
+    pub fn signum(&self) -> Self { unreachable!() 
+
+}
 
     pub const fn is_sign_positive(&self) -> bool {
         self.0.is_sign_positive()
@@ -934,38 +934,38 @@ where
         self.0.is_sign_negative()
     }
 
-    pub fn mul_add(&self, a: Self, b: Self) -> Self {
-        self.clone() * a + b
-    }
+    pub fn mul_add(&self, a: Self, b: Self) -> Self { unreachable!() 
 
-    pub fn recip(&self) -> Self {
-        self.map_ref(|f| f.recip())
-    }
+}
 
-    pub fn map(self, fun: impl FnOnce(GenericFraction<T>) -> GenericFraction<T>) -> Self {
-        match self {
-            GenericDecimal(fra, pres) => GenericDecimal(fun(fra), pres),
-        }
-    }
+    pub fn recip(&self) -> Self { unreachable!() 
 
-    pub fn map_mut(&mut self, fun: impl FnOnce(&mut GenericFraction<T>)) {
-        match self {
-            GenericDecimal(fra, _) => fun(fra),
-        }
-    }
+}
 
-    pub fn map_ref(&self, fun: impl FnOnce(&GenericFraction<T>) -> GenericFraction<T>) -> Self {
-        match self {
-            GenericDecimal(fra, pres) => GenericDecimal(fun(fra), *pres),
-        }
-    }
+    pub fn map(self, fun: impl FnOnce(GenericFraction<T>) -> GenericFraction<T>) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn map_mut(&mut self, fun: impl FnOnce(&mut GenericFraction<T>)) { unreachable!() 
+
+
+
+}
+
+    pub fn map_ref(&self, fun: impl FnOnce(&GenericFraction<T>) -> GenericFraction<T>) -> Self { unreachable!() 
+
+
+
+}
 
     #[deprecated(note = "Use `match decimal {GenericDecimal(fraction, precision) => ... }`")]
-    pub fn apply_ref<R>(&self, fun: impl FnOnce(&GenericFraction<T>, P) -> R) -> R {
-        match self {
-            GenericDecimal(fra, pres) => fun(fra, *pres),
-        }
-    }
+    pub fn apply_ref<R>(&self, fun: impl FnOnce(&GenericFraction<T>, P) -> R) -> R { unreachable!() 
+
+
+
+}
 
     /// Convert from a GenericFraction
     ///
@@ -1008,14 +1008,14 @@ where
     P2: Copy + Integer + Into<usize> + TryToConvertFrom<P1>,
     P1: Copy + Integer + Into<usize>,
 {
-    fn try_to_convert_from(src: GenericDecimal<F, P1>) -> Option<Self> {
-        Some(match src {
-            GenericDecimal(fraction, precision) => GenericDecimal(
-                GenericFraction::try_to_convert_from(fraction)?,
-                P2::try_to_convert_from(precision)?,
-            ),
-        })
-    }
+    fn try_to_convert_from(src: GenericDecimal<F, P1>) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

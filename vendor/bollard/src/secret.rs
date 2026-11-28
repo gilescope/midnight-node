@@ -45,18 +45,18 @@ impl Docker {
     pub async fn list_secrets(
         &self,
         options: Option<crate::query_parameters::ListSecretsOptions>,
-    ) -> Result<Vec<Secret>, Error> {
-        let url = "/secrets";
+    ) -> Result<Vec<Secret>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -91,18 +91,18 @@ impl Docker {
     ///
     /// docker.create_secret(secret_spec);
     /// ```
-    pub async fn create_secret(&self, secret_spec: SecretSpec) -> Result<IdResponse, Error> {
-        let url = "/secrets/create";
+    pub async fn create_secret(&self, secret_spec: SecretSpec) -> Result<IdResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(secret_spec)),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -127,18 +127,18 @@ impl Docker {
     /// docker.inspect_secret("secret-id");
     /// docker.inspect_secret("secret-name");
     /// ```
-    pub async fn inspect_secret(&self, secret_id: &str) -> Result<Secret, Error> {
-        let url = format!("/secrets/{secret_id}");
+    pub async fn inspect_secret(&self, secret_id: &str) -> Result<Secret, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -163,18 +163,18 @@ impl Docker {
     /// docker.delete_secret("secret-id");
     /// docker.delete_secret("secret-name");
     /// ```
-    pub async fn delete_secret(&self, secret_id: &str) -> Result<(), Error> {
-        let url = format!("/secrets/{secret_id}");
+    pub async fn delete_secret(&self, secret_id: &str) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -222,16 +222,16 @@ impl Docker {
         secret_id: &str,
         secret_spec: SecretSpec,
         options: crate::query_parameters::UpdateSecretOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/secrets/{secret_id}/update");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Docker::serialize_payload(Some(secret_spec)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

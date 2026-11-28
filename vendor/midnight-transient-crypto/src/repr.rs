@@ -50,9 +50,9 @@ impl BinaryHashRepr for Fr {
     fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
         writer.write(&self.as_le_bytes())
     }
-    fn binary_len(&self) -> usize {
-        FR_BYTES
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 macro_rules! tuple_repr {
@@ -181,9 +181,9 @@ impl FieldRepr for [u8] {
             }
         }
     }
-    fn field_size(&self) -> usize {
-        self.len().div_ceil(FR_BYTES_STORED)
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> FieldRepr for [u8; N] {
@@ -213,12 +213,12 @@ impl<T: FieldRepr> FieldRepr for Vec<T> {
 
 // An odd one out, the assumption is this is a dynamically-sized string.
 impl FieldRepr for str {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        writer.write(&[hash_to_field(self.as_bytes())]);
-    }
-    fn field_size(&self) -> usize {
-        1
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
+
+}
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 macro_rules! via_from_field {
@@ -280,18 +280,18 @@ impl FieldRepr for [Fr] {
     fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
         writer.write(self);
     }
-    fn field_size(&self) -> usize {
-        self.len()
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> FieldRepr for [Fr; N] {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        writer.write(self)
-    }
-    fn field_size(&self) -> usize {
-        N
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
+
+}
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

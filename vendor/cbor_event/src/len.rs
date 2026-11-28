@@ -5,20 +5,20 @@ pub enum Len {
     Len(u64),
 }
 impl Len {
-    pub fn is_null(&self) -> bool {
-        matches!(self, Self::Len(0))
-    }
-    pub fn non_null(self) -> Option<Self> {
-        if self.is_null() {
-            None
-        } else {
-            Some(self)
-        }
-    }
+    pub fn is_null(&self) -> bool { unreachable!() 
 
-    pub fn indefinite(&self) -> bool {
-        self == &Len::Indefinite
-    }
+}
+    pub fn non_null(self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn indefinite(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// How many bytes are used in CBOR encoding for a major type/length

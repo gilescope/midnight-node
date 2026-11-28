@@ -46,35 +46,35 @@ pub struct CodeSection {
 
 impl CodeSection {
     /// Create a new code section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of functions in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// The number of bytes already added to this section.
     ///
     /// This number doesn't include the vector length that precedes the
     /// code entries, since it has a variable size that isn't known until all
     /// functions are added.
-    pub fn byte_len(&self) -> usize {
-        self.bytes.len()
-    }
+    pub fn byte_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Write a function body into this code section.
-    pub fn function(&mut self, func: &Function) -> &mut Self {
-        func.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn function(&mut self, func: &Function) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Add a raw byte slice into this code section as a function body.
     ///
@@ -102,23 +102,23 @@ impl CodeSection {
     /// let mut encoder = wasm_encoder::CodeSection::new();
     /// encoder.raw(&code_section[body_range.start..body_range.end]);
     /// ```
-    pub fn raw(&mut self, data: &[u8]) -> &mut Self {
-        data.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn raw(&mut self, data: &[u8]) -> &mut Self { unreachable!() 
+
+
+
+}
 }
 
 impl Encode for CodeSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for CodeSection {
-    fn id(&self) -> u8 {
-        SectionId::Code.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// An encoder for a function body within the code section.
@@ -170,16 +170,16 @@ impl Function {
     where
         L: IntoIterator<Item = (u32, ValType)>,
         L::IntoIter: ExactSizeIterator,
-    {
-        let locals = locals.into_iter();
-        let mut bytes = vec![];
-        locals.len().encode(&mut bytes);
-        for (count, ty) in locals {
-            count.encode(&mut bytes);
-            ty.encode(&mut bytes);
-        }
-        Function { bytes }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a function from a list of locals' types.
     ///
@@ -200,53 +200,53 @@ impl Function {
     pub fn new_with_locals_types<L>(locals: L) -> Self
     where
         L: IntoIterator<Item = ValType>,
-    {
-        let locals = locals.into_iter();
+    { unreachable!() 
 
-        let mut locals_collected: Vec<(u32, ValType)> = vec![];
-        for l in locals {
-            if let Some((last_count, last_type)) = locals_collected.last_mut() {
-                if l == *last_type {
-                    // Increment the count of consecutive locals of this type
-                    *last_count += 1;
-                    continue;
-                }
-            }
-            // If we didn't increment, a new type of local appeared
-            locals_collected.push((1, l));
-        }
 
-        Function::new(locals_collected)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get an instruction encoder for this function body.
-    pub fn instructions(&mut self) -> InstructionSink<'_> {
-        InstructionSink::new(&mut self.bytes)
-    }
+    pub fn instructions(&mut self) -> InstructionSink<'_> { unreachable!() 
+
+}
 
     /// Write an instruction into this function body.
-    pub fn instruction(&mut self, instruction: &Instruction) -> &mut Self {
-        instruction.encode(&mut self.bytes);
-        self
-    }
+    pub fn instruction(&mut self, instruction: &Instruction) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Add raw bytes to this function's body.
     pub fn raw<B>(&mut self, bytes: B) -> &mut Self
     where
         B: IntoIterator<Item = u8>,
-    {
-        self.bytes.extend(bytes);
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// The number of bytes already added to this function.
     ///
     /// This number doesn't include the variable-width size field that `encode`
     /// will write before the added bytes, since the size of that field isn't
     /// known until all the instructions are added to this function.
-    pub fn byte_len(&self) -> usize {
-        self.bytes.len()
-    }
+    pub fn byte_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Unwraps and returns the raw byte encoding of this function.
     ///
@@ -283,15 +283,15 @@ impl Function {
     /// assert_eq!(2, bytes.len());  // Locals count, then `end`
     /// assert_eq!(3, code.byte_len()); // Function length byte, function body
     /// ```
-    pub fn into_raw_body(self) -> Vec<u8> {
-        self.bytes
-    }
+    pub fn into_raw_body(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl Encode for Function {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.bytes.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 /// An IEEE binary32 immediate floating point value, represented as a u32
@@ -303,33 +303,33 @@ pub struct Ieee32(pub(crate) u32);
 
 impl Ieee32 {
     /// Creates a new Ieee32
-    pub fn new(bits: u32) -> Self {
-        Ieee32(bits)
-    }
+    pub fn new(bits: u32) -> Self { unreachable!() 
+
+}
 
     /// Gets the underlying bits of the 32-bit float.
-    pub fn bits(self) -> u32 {
-        self.0
-    }
+    pub fn bits(self) -> u32 { unreachable!() 
+
+}
 }
 
 impl From<f32> for Ieee32 {
-    fn from(value: f32) -> Self {
-        Ieee32(u32::from_le_bytes(value.to_le_bytes()))
-    }
+    fn from(value: f32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ieee32> for f32 {
-    fn from(bits: Ieee32) -> f32 {
-        f32::from_bits(bits.bits())
-    }
+    fn from(bits: Ieee32) -> f32 { unreachable!() 
+
+}
 }
 
 impl Encode for Ieee32 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let bits = self.bits();
-        sink.extend(bits.to_le_bytes())
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 /// An IEEE binary64 immediate floating point value, represented as a u64
@@ -341,33 +341,33 @@ pub struct Ieee64(pub(crate) u64);
 
 impl Ieee64 {
     /// Creates a new Ieee64
-    pub fn new(bits: u64) -> Self {
-        Ieee64(bits)
-    }
+    pub fn new(bits: u64) -> Self { unreachable!() 
+
+}
 
     /// Gets the underlying bits of the 64-bit float.
-    pub fn bits(self) -> u64 {
-        self.0
-    }
+    pub fn bits(self) -> u64 { unreachable!() 
+
+}
 }
 
 impl From<f64> for Ieee64 {
-    fn from(value: f64) -> Self {
-        Ieee64(u64::from_le_bytes(value.to_le_bytes()))
-    }
+    fn from(value: f64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ieee64> for f64 {
-    fn from(bits: Ieee64) -> f64 {
-        f64::from_bits(bits.bits())
-    }
+    fn from(bits: Ieee64) -> f64 { unreachable!() 
+
+}
 }
 
 impl Encode for Ieee64 {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let bits = self.bits();
-        sink.extend(bits.to_le_bytes())
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 /// The immediate for a memory instruction.
@@ -389,16 +389,16 @@ pub struct MemArg {
 }
 
 impl Encode for MemArg {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        if self.memory_index == 0 {
-            self.align.encode(sink);
-            self.offset.encode(sink);
-        } else {
-            (self.align | (1 << 6)).encode(sink);
-            self.memory_index.encode(sink);
-            self.offset.encode(sink);
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The memory ordering for atomic instructions.
@@ -420,13 +420,13 @@ pub enum Ordering {
 }
 
 impl Encode for Ordering {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let flag: u8 = match self {
-            Ordering::SeqCst => 0,
-            Ordering::AcqRel => 1,
-        };
-        sink.push(flag);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Describe an unchecked SIMD lane index.
@@ -444,13 +444,13 @@ pub enum BlockType {
 }
 
 impl Encode for BlockType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match *self {
-            Self::Empty => sink.push(0x40),
-            Self::Result(ty) => ty.encode(sink),
-            Self::FunctionType(f) => (f as i64).encode(sink),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// WebAssembly instructions.
@@ -1319,833 +1319,833 @@ pub enum Instruction<'a> {
 }
 
 impl Encode for Instruction<'_> {
-    fn encode(&self, bytes: &mut Vec<u8>) {
-        let mut sink = InstructionSink::new(bytes);
-        match *self {
-            // Control instructions.
-            Instruction::Unreachable => sink.unreachable(),
-            Instruction::Nop => sink.nop(),
-            Instruction::Block(bt) => sink.block(bt),
-            Instruction::Loop(bt) => sink.loop_(bt),
-            Instruction::If(bt) => sink.if_(bt),
-            Instruction::Else => sink.else_(),
-            Instruction::Try(bt) => sink.try_(bt),
-            Instruction::Catch(t) => sink.catch(t),
-            Instruction::Throw(t) => sink.throw(t),
-            Instruction::Rethrow(l) => sink.rethrow(l),
-            Instruction::ThrowRef => sink.throw_ref(),
-            Instruction::End => sink.end(),
-            Instruction::Br(l) => sink.br(l),
-            Instruction::BrIf(l) => sink.br_if(l),
-            Instruction::BrTable(ref ls, l) => sink.br_table(ls.iter().copied(), l),
-            Instruction::BrOnNull(l) => sink.br_on_null(l),
-            Instruction::BrOnNonNull(l) => sink.br_on_non_null(l),
-            Instruction::Return => sink.return_(),
-            Instruction::Call(f) => sink.call(f),
-            Instruction::CallRef(ty) => sink.call_ref(ty),
-            Instruction::CallIndirect {
-                type_index,
-                table_index,
-            } => sink.call_indirect(table_index, type_index),
-            Instruction::ReturnCallRef(ty) => sink.return_call_ref(ty),
+    fn encode(&self, bytes: &mut Vec<u8>) { unreachable!() 
 
-            Instruction::ReturnCall(f) => sink.return_call(f),
-            Instruction::ReturnCallIndirect {
-                type_index,
-                table_index,
-            } => sink.return_call_indirect(table_index, type_index),
-            Instruction::Delegate(l) => sink.delegate(l),
-            Instruction::CatchAll => sink.catch_all(),
 
-            // Parametric instructions.
-            Instruction::Drop => sink.drop(),
-            Instruction::Select => sink.select(),
-            Instruction::TypedSelect(ty) => sink.typed_select(ty),
-            Instruction::TypedSelectMulti(ref tys) => sink.typed_select_multi(tys.as_ref()),
 
-            Instruction::TryTable(ty, ref catches) => sink.try_table(ty, catches.iter().cloned()),
 
-            // Variable instructions.
-            Instruction::LocalGet(l) => sink.local_get(l),
-            Instruction::LocalSet(l) => sink.local_set(l),
-            Instruction::LocalTee(l) => sink.local_tee(l),
-            Instruction::GlobalGet(g) => sink.global_get(g),
-            Instruction::GlobalSet(g) => sink.global_set(g),
-            Instruction::TableGet(table) => sink.table_get(table),
-            Instruction::TableSet(table) => sink.table_set(table),
 
-            // Memory instructions.
-            Instruction::I32Load(m) => sink.i32_load(m),
-            Instruction::I64Load(m) => sink.i64_load(m),
-            Instruction::F32Load(m) => sink.f32_load(m),
-            Instruction::F64Load(m) => sink.f64_load(m),
-            Instruction::I32Load8S(m) => sink.i32_load8_s(m),
-            Instruction::I32Load8U(m) => sink.i32_load8_u(m),
-            Instruction::I32Load16S(m) => sink.i32_load16_s(m),
-            Instruction::I32Load16U(m) => sink.i32_load16_u(m),
-            Instruction::I64Load8S(m) => sink.i64_load8_s(m),
-            Instruction::I64Load8U(m) => sink.i64_load8_u(m),
-            Instruction::I64Load16S(m) => sink.i64_load16_s(m),
-            Instruction::I64Load16U(m) => sink.i64_load16_u(m),
-            Instruction::I64Load32S(m) => sink.i64_load32_s(m),
-            Instruction::I64Load32U(m) => sink.i64_load32_u(m),
-            Instruction::I32Store(m) => sink.i32_store(m),
-            Instruction::I64Store(m) => sink.i64_store(m),
-            Instruction::F32Store(m) => sink.f32_store(m),
-            Instruction::F64Store(m) => sink.f64_store(m),
-            Instruction::I32Store8(m) => sink.i32_store8(m),
-            Instruction::I32Store16(m) => sink.i32_store16(m),
-            Instruction::I64Store8(m) => sink.i64_store8(m),
-            Instruction::I64Store16(m) => sink.i64_store16(m),
-            Instruction::I64Store32(m) => sink.i64_store32(m),
-            Instruction::MemorySize(i) => sink.memory_size(i),
-            Instruction::MemoryGrow(i) => sink.memory_grow(i),
-            Instruction::MemoryInit { mem, data_index } => sink.memory_init(mem, data_index),
-            Instruction::DataDrop(data) => sink.data_drop(data),
-            Instruction::MemoryCopy { src_mem, dst_mem } => sink.memory_copy(dst_mem, src_mem),
-            Instruction::MemoryFill(mem) => sink.memory_fill(mem),
-            Instruction::MemoryDiscard(mem) => sink.memory_discard(mem),
 
-            // Numeric instructions.
-            Instruction::I32Const(x) => sink.i32_const(x),
-            Instruction::I64Const(x) => sink.i64_const(x),
-            Instruction::F32Const(x) => sink.f32_const(x),
-            Instruction::F64Const(x) => sink.f64_const(x),
-            Instruction::I32Eqz => sink.i32_eqz(),
-            Instruction::I32Eq => sink.i32_eq(),
-            Instruction::I32Ne => sink.i32_ne(),
-            Instruction::I32LtS => sink.i32_lt_s(),
-            Instruction::I32LtU => sink.i32_lt_u(),
-            Instruction::I32GtS => sink.i32_gt_s(),
-            Instruction::I32GtU => sink.i32_gt_u(),
-            Instruction::I32LeS => sink.i32_le_s(),
-            Instruction::I32LeU => sink.i32_le_u(),
-            Instruction::I32GeS => sink.i32_ge_s(),
-            Instruction::I32GeU => sink.i32_ge_u(),
-            Instruction::I64Eqz => sink.i64_eqz(),
-            Instruction::I64Eq => sink.i64_eq(),
-            Instruction::I64Ne => sink.i64_ne(),
-            Instruction::I64LtS => sink.i64_lt_s(),
-            Instruction::I64LtU => sink.i64_lt_u(),
-            Instruction::I64GtS => sink.i64_gt_s(),
-            Instruction::I64GtU => sink.i64_gt_u(),
-            Instruction::I64LeS => sink.i64_le_s(),
-            Instruction::I64LeU => sink.i64_le_u(),
-            Instruction::I64GeS => sink.i64_ge_s(),
-            Instruction::I64GeU => sink.i64_ge_u(),
-            Instruction::F32Eq => sink.f32_eq(),
-            Instruction::F32Ne => sink.f32_ne(),
-            Instruction::F32Lt => sink.f32_lt(),
-            Instruction::F32Gt => sink.f32_gt(),
-            Instruction::F32Le => sink.f32_le(),
-            Instruction::F32Ge => sink.f32_ge(),
-            Instruction::F64Eq => sink.f64_eq(),
-            Instruction::F64Ne => sink.f64_ne(),
-            Instruction::F64Lt => sink.f64_lt(),
-            Instruction::F64Gt => sink.f64_gt(),
-            Instruction::F64Le => sink.f64_le(),
-            Instruction::F64Ge => sink.f64_ge(),
-            Instruction::I32Clz => sink.i32_clz(),
-            Instruction::I32Ctz => sink.i32_ctz(),
-            Instruction::I32Popcnt => sink.i32_popcnt(),
-            Instruction::I32Add => sink.i32_add(),
-            Instruction::I32Sub => sink.i32_sub(),
-            Instruction::I32Mul => sink.i32_mul(),
-            Instruction::I32DivS => sink.i32_div_s(),
-            Instruction::I32DivU => sink.i32_div_u(),
-            Instruction::I32RemS => sink.i32_rem_s(),
-            Instruction::I32RemU => sink.i32_rem_u(),
-            Instruction::I32And => sink.i32_and(),
-            Instruction::I32Or => sink.i32_or(),
-            Instruction::I32Xor => sink.i32_xor(),
-            Instruction::I32Shl => sink.i32_shl(),
-            Instruction::I32ShrS => sink.i32_shr_s(),
-            Instruction::I32ShrU => sink.i32_shr_u(),
-            Instruction::I32Rotl => sink.i32_rotl(),
-            Instruction::I32Rotr => sink.i32_rotr(),
-            Instruction::I64Clz => sink.i64_clz(),
-            Instruction::I64Ctz => sink.i64_ctz(),
-            Instruction::I64Popcnt => sink.i64_popcnt(),
-            Instruction::I64Add => sink.i64_add(),
-            Instruction::I64Sub => sink.i64_sub(),
-            Instruction::I64Mul => sink.i64_mul(),
-            Instruction::I64DivS => sink.i64_div_s(),
-            Instruction::I64DivU => sink.i64_div_u(),
-            Instruction::I64RemS => sink.i64_rem_s(),
-            Instruction::I64RemU => sink.i64_rem_u(),
-            Instruction::I64And => sink.i64_and(),
-            Instruction::I64Or => sink.i64_or(),
-            Instruction::I64Xor => sink.i64_xor(),
-            Instruction::I64Shl => sink.i64_shl(),
-            Instruction::I64ShrS => sink.i64_shr_s(),
-            Instruction::I64ShrU => sink.i64_shr_u(),
-            Instruction::I64Rotl => sink.i64_rotl(),
-            Instruction::I64Rotr => sink.i64_rotr(),
-            Instruction::F32Abs => sink.f32_abs(),
-            Instruction::F32Neg => sink.f32_neg(),
-            Instruction::F32Ceil => sink.f32_ceil(),
-            Instruction::F32Floor => sink.f32_floor(),
-            Instruction::F32Trunc => sink.f32_trunc(),
-            Instruction::F32Nearest => sink.f32_nearest(),
-            Instruction::F32Sqrt => sink.f32_sqrt(),
-            Instruction::F32Add => sink.f32_add(),
-            Instruction::F32Sub => sink.f32_sub(),
-            Instruction::F32Mul => sink.f32_mul(),
-            Instruction::F32Div => sink.f32_div(),
-            Instruction::F32Min => sink.f32_min(),
-            Instruction::F32Max => sink.f32_max(),
-            Instruction::F32Copysign => sink.f32_copysign(),
-            Instruction::F64Abs => sink.f64_abs(),
-            Instruction::F64Neg => sink.f64_neg(),
-            Instruction::F64Ceil => sink.f64_ceil(),
-            Instruction::F64Floor => sink.f64_floor(),
-            Instruction::F64Trunc => sink.f64_trunc(),
-            Instruction::F64Nearest => sink.f64_nearest(),
-            Instruction::F64Sqrt => sink.f64_sqrt(),
-            Instruction::F64Add => sink.f64_add(),
-            Instruction::F64Sub => sink.f64_sub(),
-            Instruction::F64Mul => sink.f64_mul(),
-            Instruction::F64Div => sink.f64_div(),
-            Instruction::F64Min => sink.f64_min(),
-            Instruction::F64Max => sink.f64_max(),
-            Instruction::F64Copysign => sink.f64_copysign(),
-            Instruction::I32WrapI64 => sink.i32_wrap_i64(),
-            Instruction::I32TruncF32S => sink.i32_trunc_f32_s(),
-            Instruction::I32TruncF32U => sink.i32_trunc_f32_u(),
-            Instruction::I32TruncF64S => sink.i32_trunc_f64_s(),
-            Instruction::I32TruncF64U => sink.i32_trunc_f64_u(),
-            Instruction::I64ExtendI32S => sink.i64_extend_i32_s(),
-            Instruction::I64ExtendI32U => sink.i64_extend_i32_u(),
-            Instruction::I64TruncF32S => sink.i64_trunc_f32_s(),
-            Instruction::I64TruncF32U => sink.i64_trunc_f32_u(),
-            Instruction::I64TruncF64S => sink.i64_trunc_f64_s(),
-            Instruction::I64TruncF64U => sink.i64_trunc_f64_u(),
-            Instruction::F32ConvertI32S => sink.f32_convert_i32_s(),
-            Instruction::F32ConvertI32U => sink.f32_convert_i32_u(),
-            Instruction::F32ConvertI64S => sink.f32_convert_i64_s(),
-            Instruction::F32ConvertI64U => sink.f32_convert_i64_u(),
-            Instruction::F32DemoteF64 => sink.f32_demote_f64(),
-            Instruction::F64ConvertI32S => sink.f64_convert_i32_s(),
-            Instruction::F64ConvertI32U => sink.f64_convert_i32_u(),
-            Instruction::F64ConvertI64S => sink.f64_convert_i64_s(),
-            Instruction::F64ConvertI64U => sink.f64_convert_i64_u(),
-            Instruction::F64PromoteF32 => sink.f64_promote_f32(),
-            Instruction::I32ReinterpretF32 => sink.i32_reinterpret_f32(),
-            Instruction::I64ReinterpretF64 => sink.i64_reinterpret_f64(),
-            Instruction::F32ReinterpretI32 => sink.f32_reinterpret_i32(),
-            Instruction::F64ReinterpretI64 => sink.f64_reinterpret_i64(),
-            Instruction::I32Extend8S => sink.i32_extend8_s(),
-            Instruction::I32Extend16S => sink.i32_extend16_s(),
-            Instruction::I64Extend8S => sink.i64_extend8_s(),
-            Instruction::I64Extend16S => sink.i64_extend16_s(),
-            Instruction::I64Extend32S => sink.i64_extend32_s(),
 
-            Instruction::I32TruncSatF32S => sink.i32_trunc_sat_f32_s(),
-            Instruction::I32TruncSatF32U => sink.i32_trunc_sat_f32_u(),
-            Instruction::I32TruncSatF64S => sink.i32_trunc_sat_f64_s(),
-            Instruction::I32TruncSatF64U => sink.i32_trunc_sat_f64_u(),
-            Instruction::I64TruncSatF32S => sink.i64_trunc_sat_f32_s(),
-            Instruction::I64TruncSatF32U => sink.i64_trunc_sat_f32_u(),
-            Instruction::I64TruncSatF64S => sink.i64_trunc_sat_f64_s(),
-            Instruction::I64TruncSatF64U => sink.i64_trunc_sat_f64_u(),
 
-            // Reference types instructions.
-            Instruction::RefNull(ty) => sink.ref_null(ty),
-            Instruction::RefIsNull => sink.ref_is_null(),
-            Instruction::RefFunc(f) => sink.ref_func(f),
-            Instruction::RefEq => sink.ref_eq(),
-            Instruction::RefAsNonNull => sink.ref_as_non_null(),
 
-            // GC instructions.
-            Instruction::StructNew(type_index) => sink.struct_new(type_index),
-            Instruction::StructNewDefault(type_index) => sink.struct_new_default(type_index),
-            Instruction::StructGet {
-                struct_type_index,
-                field_index,
-            } => sink.struct_get(struct_type_index, field_index),
-            Instruction::StructGetS {
-                struct_type_index,
-                field_index,
-            } => sink.struct_get_s(struct_type_index, field_index),
-            Instruction::StructGetU {
-                struct_type_index,
-                field_index,
-            } => sink.struct_get_u(struct_type_index, field_index),
-            Instruction::StructSet {
-                struct_type_index,
-                field_index,
-            } => sink.struct_set(struct_type_index, field_index),
-            Instruction::ArrayNew(type_index) => sink.array_new(type_index),
-            Instruction::ArrayNewDefault(type_index) => sink.array_new_default(type_index),
-            Instruction::ArrayNewFixed {
-                array_type_index,
-                array_size,
-            } => sink.array_new_fixed(array_type_index, array_size),
-            Instruction::ArrayNewData {
-                array_type_index,
-                array_data_index,
-            } => sink.array_new_data(array_type_index, array_data_index),
-            Instruction::ArrayNewElem {
-                array_type_index,
-                array_elem_index,
-            } => sink.array_new_elem(array_type_index, array_elem_index),
-            Instruction::ArrayGet(type_index) => sink.array_get(type_index),
-            Instruction::ArrayGetS(type_index) => sink.array_get_s(type_index),
-            Instruction::ArrayGetU(type_index) => sink.array_get_u(type_index),
-            Instruction::ArraySet(type_index) => sink.array_set(type_index),
-            Instruction::ArrayLen => sink.array_len(),
-            Instruction::ArrayFill(type_index) => sink.array_fill(type_index),
-            Instruction::ArrayCopy {
-                array_type_index_dst,
-                array_type_index_src,
-            } => sink.array_copy(array_type_index_dst, array_type_index_src),
-            Instruction::ArrayInitData {
-                array_type_index,
-                array_data_index,
-            } => sink.array_init_data(array_type_index, array_data_index),
-            Instruction::ArrayInitElem {
-                array_type_index,
-                array_elem_index,
-            } => sink.array_init_elem(array_type_index, array_elem_index),
-            Instruction::RefTestNonNull(heap_type) => sink.ref_test_non_null(heap_type),
-            Instruction::RefTestNullable(heap_type) => sink.ref_test_nullable(heap_type),
-            Instruction::RefCastNonNull(heap_type) => sink.ref_cast_non_null(heap_type),
-            Instruction::RefCastNullable(heap_type) => sink.ref_cast_nullable(heap_type),
-            Instruction::BrOnCast {
-                relative_depth,
-                from_ref_type,
-                to_ref_type,
-            } => sink.br_on_cast(relative_depth, from_ref_type, to_ref_type),
-            Instruction::BrOnCastFail {
-                relative_depth,
-                from_ref_type,
-                to_ref_type,
-            } => sink.br_on_cast_fail(relative_depth, from_ref_type, to_ref_type),
-            Instruction::AnyConvertExtern => sink.any_convert_extern(),
-            Instruction::ExternConvertAny => sink.extern_convert_any(),
-            Instruction::RefI31 => sink.ref_i31(),
-            Instruction::I31GetS => sink.i31_get_s(),
-            Instruction::I31GetU => sink.i31_get_u(),
 
-            // Bulk memory instructions.
-            Instruction::TableInit { elem_index, table } => sink.table_init(table, elem_index),
-            Instruction::ElemDrop(segment) => sink.elem_drop(segment),
-            Instruction::TableCopy {
-                src_table,
-                dst_table,
-            } => sink.table_copy(dst_table, src_table),
-            Instruction::TableGrow(table) => sink.table_grow(table),
-            Instruction::TableSize(table) => sink.table_size(table),
-            Instruction::TableFill(table) => sink.table_fill(table),
 
-            // SIMD instructions.
-            Instruction::V128Load(memarg) => sink.v128_load(memarg),
-            Instruction::V128Load8x8S(memarg) => sink.v128_load8x8_s(memarg),
-            Instruction::V128Load8x8U(memarg) => sink.v128_load8x8_u(memarg),
-            Instruction::V128Load16x4S(memarg) => sink.v128_load16x4_s(memarg),
-            Instruction::V128Load16x4U(memarg) => sink.v128_load16x4_u(memarg),
-            Instruction::V128Load32x2S(memarg) => sink.v128_load32x2_s(memarg),
-            Instruction::V128Load32x2U(memarg) => sink.v128_load32x2_u(memarg),
-            Instruction::V128Load8Splat(memarg) => sink.v128_load8_splat(memarg),
-            Instruction::V128Load16Splat(memarg) => sink.v128_load16_splat(memarg),
-            Instruction::V128Load32Splat(memarg) => sink.v128_load32_splat(memarg),
-            Instruction::V128Load64Splat(memarg) => sink.v128_load64_splat(memarg),
-            Instruction::V128Store(memarg) => sink.v128_store(memarg),
-            Instruction::V128Const(x) => sink.v128_const(x),
-            Instruction::I8x16Shuffle(lanes) => sink.i8x16_shuffle(lanes),
-            Instruction::I8x16Swizzle => sink.i8x16_swizzle(),
-            Instruction::I8x16Splat => sink.i8x16_splat(),
-            Instruction::I16x8Splat => sink.i16x8_splat(),
-            Instruction::I32x4Splat => sink.i32x4_splat(),
-            Instruction::I64x2Splat => sink.i64x2_splat(),
-            Instruction::F32x4Splat => sink.f32x4_splat(),
-            Instruction::F64x2Splat => sink.f64x2_splat(),
-            Instruction::I8x16ExtractLaneS(lane) => sink.i8x16_extract_lane_s(lane),
-            Instruction::I8x16ExtractLaneU(lane) => sink.i8x16_extract_lane_u(lane),
-            Instruction::I8x16ReplaceLane(lane) => sink.i8x16_replace_lane(lane),
-            Instruction::I16x8ExtractLaneS(lane) => sink.i16x8_extract_lane_s(lane),
-            Instruction::I16x8ExtractLaneU(lane) => sink.i16x8_extract_lane_u(lane),
-            Instruction::I16x8ReplaceLane(lane) => sink.i16x8_replace_lane(lane),
-            Instruction::I32x4ExtractLane(lane) => sink.i32x4_extract_lane(lane),
-            Instruction::I32x4ReplaceLane(lane) => sink.i32x4_replace_lane(lane),
-            Instruction::I64x2ExtractLane(lane) => sink.i64x2_extract_lane(lane),
-            Instruction::I64x2ReplaceLane(lane) => sink.i64x2_replace_lane(lane),
-            Instruction::F32x4ExtractLane(lane) => sink.f32x4_extract_lane(lane),
-            Instruction::F32x4ReplaceLane(lane) => sink.f32x4_replace_lane(lane),
-            Instruction::F64x2ExtractLane(lane) => sink.f64x2_extract_lane(lane),
-            Instruction::F64x2ReplaceLane(lane) => sink.f64x2_replace_lane(lane),
 
-            Instruction::I8x16Eq => sink.i8x16_eq(),
-            Instruction::I8x16Ne => sink.i8x16_ne(),
-            Instruction::I8x16LtS => sink.i8x16_lt_s(),
-            Instruction::I8x16LtU => sink.i8x16_lt_u(),
-            Instruction::I8x16GtS => sink.i8x16_gt_s(),
-            Instruction::I8x16GtU => sink.i8x16_gt_u(),
-            Instruction::I8x16LeS => sink.i8x16_le_s(),
-            Instruction::I8x16LeU => sink.i8x16_le_u(),
-            Instruction::I8x16GeS => sink.i8x16_ge_s(),
-            Instruction::I8x16GeU => sink.i8x16_ge_u(),
-            Instruction::I16x8Eq => sink.i16x8_eq(),
-            Instruction::I16x8Ne => sink.i16x8_ne(),
-            Instruction::I16x8LtS => sink.i16x8_lt_s(),
-            Instruction::I16x8LtU => sink.i16x8_lt_u(),
-            Instruction::I16x8GtS => sink.i16x8_gt_s(),
-            Instruction::I16x8GtU => sink.i16x8_gt_u(),
-            Instruction::I16x8LeS => sink.i16x8_le_s(),
-            Instruction::I16x8LeU => sink.i16x8_le_u(),
-            Instruction::I16x8GeS => sink.i16x8_ge_s(),
-            Instruction::I16x8GeU => sink.i16x8_ge_u(),
-            Instruction::I32x4Eq => sink.i32x4_eq(),
-            Instruction::I32x4Ne => sink.i32x4_ne(),
-            Instruction::I32x4LtS => sink.i32x4_lt_s(),
-            Instruction::I32x4LtU => sink.i32x4_lt_u(),
-            Instruction::I32x4GtS => sink.i32x4_gt_s(),
-            Instruction::I32x4GtU => sink.i32x4_gt_u(),
-            Instruction::I32x4LeS => sink.i32x4_le_s(),
-            Instruction::I32x4LeU => sink.i32x4_le_u(),
-            Instruction::I32x4GeS => sink.i32x4_ge_s(),
-            Instruction::I32x4GeU => sink.i32x4_ge_u(),
-            Instruction::F32x4Eq => sink.f32x4_eq(),
-            Instruction::F32x4Ne => sink.f32x4_ne(),
-            Instruction::F32x4Lt => sink.f32x4_lt(),
-            Instruction::F32x4Gt => sink.f32x4_gt(),
-            Instruction::F32x4Le => sink.f32x4_le(),
-            Instruction::F32x4Ge => sink.f32x4_ge(),
-            Instruction::F64x2Eq => sink.f64x2_eq(),
-            Instruction::F64x2Ne => sink.f64x2_ne(),
-            Instruction::F64x2Lt => sink.f64x2_lt(),
-            Instruction::F64x2Gt => sink.f64x2_gt(),
-            Instruction::F64x2Le => sink.f64x2_le(),
-            Instruction::F64x2Ge => sink.f64x2_ge(),
-            Instruction::V128Not => sink.v128_not(),
-            Instruction::V128And => sink.v128_and(),
-            Instruction::V128AndNot => sink.v128_andnot(),
-            Instruction::V128Or => sink.v128_or(),
-            Instruction::V128Xor => sink.v128_xor(),
-            Instruction::V128Bitselect => sink.v128_bitselect(),
-            Instruction::V128AnyTrue => sink.v128_any_true(),
-            Instruction::I8x16Abs => sink.i8x16_abs(),
-            Instruction::I8x16Neg => sink.i8x16_neg(),
-            Instruction::I8x16Popcnt => sink.i8x16_popcnt(),
-            Instruction::I8x16AllTrue => sink.i8x16_all_true(),
-            Instruction::I8x16Bitmask => sink.i8x16_bitmask(),
-            Instruction::I8x16NarrowI16x8S => sink.i8x16_narrow_i16x8_s(),
-            Instruction::I8x16NarrowI16x8U => sink.i8x16_narrow_i16x8_u(),
-            Instruction::I8x16Shl => sink.i8x16_shl(),
-            Instruction::I8x16ShrS => sink.i8x16_shr_s(),
-            Instruction::I8x16ShrU => sink.i8x16_shr_u(),
-            Instruction::I8x16Add => sink.i8x16_add(),
-            Instruction::I8x16AddSatS => sink.i8x16_add_sat_s(),
-            Instruction::I8x16AddSatU => sink.i8x16_add_sat_u(),
-            Instruction::I8x16Sub => sink.i8x16_sub(),
-            Instruction::I8x16SubSatS => sink.i8x16_sub_sat_s(),
-            Instruction::I8x16SubSatU => sink.i8x16_sub_sat_u(),
-            Instruction::I8x16MinS => sink.i8x16_min_s(),
-            Instruction::I8x16MinU => sink.i8x16_min_u(),
-            Instruction::I8x16MaxS => sink.i8x16_max_s(),
-            Instruction::I8x16MaxU => sink.i8x16_max_u(),
-            Instruction::I8x16AvgrU => sink.i8x16_avgr_u(),
-            Instruction::I16x8ExtAddPairwiseI8x16S => sink.i16x8_extadd_pairwise_i8x16_s(),
-            Instruction::I16x8ExtAddPairwiseI8x16U => sink.i16x8_extadd_pairwise_i8x16_u(),
-            Instruction::I32x4ExtAddPairwiseI16x8S => sink.i32x4_extadd_pairwise_i16x8_s(),
-            Instruction::I32x4ExtAddPairwiseI16x8U => sink.i32x4_extadd_pairwise_i16x8_u(),
-            Instruction::I16x8Abs => sink.i16x8_abs(),
-            Instruction::I16x8Neg => sink.i16x8_neg(),
-            Instruction::I16x8Q15MulrSatS => sink.i16x8_q15mulr_sat_s(),
-            Instruction::I16x8AllTrue => sink.i16x8_all_true(),
-            Instruction::I16x8Bitmask => sink.i16x8_bitmask(),
-            Instruction::I16x8NarrowI32x4S => sink.i16x8_narrow_i32x4_s(),
-            Instruction::I16x8NarrowI32x4U => sink.i16x8_narrow_i32x4_u(),
-            Instruction::I16x8ExtendLowI8x16S => sink.i16x8_extend_low_i8x16_s(),
-            Instruction::I16x8ExtendHighI8x16S => sink.i16x8_extend_high_i8x16_s(),
-            Instruction::I16x8ExtendLowI8x16U => sink.i16x8_extend_low_i8x16_u(),
-            Instruction::I16x8ExtendHighI8x16U => sink.i16x8_extend_high_i8x16_u(),
-            Instruction::I16x8Shl => sink.i16x8_shl(),
-            Instruction::I16x8ShrS => sink.i16x8_shr_s(),
-            Instruction::I16x8ShrU => sink.i16x8_shr_u(),
-            Instruction::I16x8Add => sink.i16x8_add(),
-            Instruction::I16x8AddSatS => sink.i16x8_add_sat_s(),
-            Instruction::I16x8AddSatU => sink.i16x8_add_sat_u(),
-            Instruction::I16x8Sub => sink.i16x8_sub(),
-            Instruction::I16x8SubSatS => sink.i16x8_sub_sat_s(),
-            Instruction::I16x8SubSatU => sink.i16x8_sub_sat_u(),
-            Instruction::I16x8Mul => sink.i16x8_mul(),
-            Instruction::I16x8MinS => sink.i16x8_min_s(),
-            Instruction::I16x8MinU => sink.i16x8_min_u(),
-            Instruction::I16x8MaxS => sink.i16x8_max_s(),
-            Instruction::I16x8MaxU => sink.i16x8_max_u(),
-            Instruction::I16x8AvgrU => sink.i16x8_avgr_u(),
-            Instruction::I16x8ExtMulLowI8x16S => sink.i16x8_extmul_low_i8x16_s(),
-            Instruction::I16x8ExtMulHighI8x16S => sink.i16x8_extmul_high_i8x16_s(),
-            Instruction::I16x8ExtMulLowI8x16U => sink.i16x8_extmul_low_i8x16_u(),
-            Instruction::I16x8ExtMulHighI8x16U => sink.i16x8_extmul_high_i8x16_u(),
-            Instruction::I32x4Abs => sink.i32x4_abs(),
-            Instruction::I32x4Neg => sink.i32x4_neg(),
-            Instruction::I32x4AllTrue => sink.i32x4_all_true(),
-            Instruction::I32x4Bitmask => sink.i32x4_bitmask(),
-            Instruction::I32x4ExtendLowI16x8S => sink.i32x4_extend_low_i16x8_s(),
-            Instruction::I32x4ExtendHighI16x8S => sink.i32x4_extend_high_i16x8_s(),
-            Instruction::I32x4ExtendLowI16x8U => sink.i32x4_extend_low_i16x8_u(),
-            Instruction::I32x4ExtendHighI16x8U => sink.i32x4_extend_high_i16x8_u(),
-            Instruction::I32x4Shl => sink.i32x4_shl(),
-            Instruction::I32x4ShrS => sink.i32x4_shr_s(),
-            Instruction::I32x4ShrU => sink.i32x4_shr_u(),
-            Instruction::I32x4Add => sink.i32x4_add(),
-            Instruction::I32x4Sub => sink.i32x4_sub(),
-            Instruction::I32x4Mul => sink.i32x4_mul(),
-            Instruction::I32x4MinS => sink.i32x4_min_s(),
-            Instruction::I32x4MinU => sink.i32x4_min_u(),
-            Instruction::I32x4MaxS => sink.i32x4_max_s(),
-            Instruction::I32x4MaxU => sink.i32x4_max_u(),
-            Instruction::I32x4DotI16x8S => sink.i32x4_dot_i16x8_s(),
-            Instruction::I32x4ExtMulLowI16x8S => sink.i32x4_extmul_low_i16x8_s(),
-            Instruction::I32x4ExtMulHighI16x8S => sink.i32x4_extmul_high_i16x8_s(),
-            Instruction::I32x4ExtMulLowI16x8U => sink.i32x4_extmul_low_i16x8_u(),
-            Instruction::I32x4ExtMulHighI16x8U => sink.i32x4_extmul_high_i16x8_u(),
-            Instruction::I64x2Abs => sink.i64x2_abs(),
-            Instruction::I64x2Neg => sink.i64x2_neg(),
-            Instruction::I64x2AllTrue => sink.i64x2_all_true(),
-            Instruction::I64x2Bitmask => sink.i64x2_bitmask(),
-            Instruction::I64x2ExtendLowI32x4S => sink.i64x2_extend_low_i32x4_s(),
-            Instruction::I64x2ExtendHighI32x4S => sink.i64x2_extend_high_i32x4_s(),
-            Instruction::I64x2ExtendLowI32x4U => sink.i64x2_extend_low_i32x4_u(),
-            Instruction::I64x2ExtendHighI32x4U => sink.i64x2_extend_high_i32x4_u(),
-            Instruction::I64x2Shl => sink.i64x2_shl(),
-            Instruction::I64x2ShrS => sink.i64x2_shr_s(),
-            Instruction::I64x2ShrU => sink.i64x2_shr_u(),
-            Instruction::I64x2Add => sink.i64x2_add(),
-            Instruction::I64x2Sub => sink.i64x2_sub(),
-            Instruction::I64x2Mul => sink.i64x2_mul(),
-            Instruction::I64x2ExtMulLowI32x4S => sink.i64x2_extmul_low_i32x4_s(),
-            Instruction::I64x2ExtMulHighI32x4S => sink.i64x2_extmul_high_i32x4_s(),
-            Instruction::I64x2ExtMulLowI32x4U => sink.i64x2_extmul_low_i32x4_u(),
-            Instruction::I64x2ExtMulHighI32x4U => sink.i64x2_extmul_high_i32x4_u(),
-            Instruction::F32x4Ceil => sink.f32x4_ceil(),
-            Instruction::F32x4Floor => sink.f32x4_floor(),
-            Instruction::F32x4Trunc => sink.f32x4_trunc(),
-            Instruction::F32x4Nearest => sink.f32x4_nearest(),
-            Instruction::F32x4Abs => sink.f32x4_abs(),
-            Instruction::F32x4Neg => sink.f32x4_neg(),
-            Instruction::F32x4Sqrt => sink.f32x4_sqrt(),
-            Instruction::F32x4Add => sink.f32x4_add(),
-            Instruction::F32x4Sub => sink.f32x4_sub(),
-            Instruction::F32x4Mul => sink.f32x4_mul(),
-            Instruction::F32x4Div => sink.f32x4_div(),
-            Instruction::F32x4Min => sink.f32x4_min(),
-            Instruction::F32x4Max => sink.f32x4_max(),
-            Instruction::F32x4PMin => sink.f32x4_pmin(),
-            Instruction::F32x4PMax => sink.f32x4_pmax(),
-            Instruction::F64x2Ceil => sink.f64x2_ceil(),
-            Instruction::F64x2Floor => sink.f64x2_floor(),
-            Instruction::F64x2Trunc => sink.f64x2_trunc(),
-            Instruction::F64x2Nearest => sink.f64x2_nearest(),
-            Instruction::F64x2Abs => sink.f64x2_abs(),
-            Instruction::F64x2Neg => sink.f64x2_neg(),
-            Instruction::F64x2Sqrt => sink.f64x2_sqrt(),
-            Instruction::F64x2Add => sink.f64x2_add(),
-            Instruction::F64x2Sub => sink.f64x2_sub(),
-            Instruction::F64x2Mul => sink.f64x2_mul(),
-            Instruction::F64x2Div => sink.f64x2_div(),
-            Instruction::F64x2Min => sink.f64x2_min(),
-            Instruction::F64x2Max => sink.f64x2_max(),
-            Instruction::F64x2PMin => sink.f64x2_pmin(),
-            Instruction::F64x2PMax => sink.f64x2_pmax(),
-            Instruction::I32x4TruncSatF32x4S => sink.i32x4_trunc_sat_f32x4_s(),
-            Instruction::I32x4TruncSatF32x4U => sink.i32x4_trunc_sat_f32x4_u(),
-            Instruction::F32x4ConvertI32x4S => sink.f32x4_convert_i32x4_s(),
-            Instruction::F32x4ConvertI32x4U => sink.f32x4_convert_i32x4_u(),
-            Instruction::I32x4TruncSatF64x2SZero => sink.i32x4_trunc_sat_f64x2_s_zero(),
-            Instruction::I32x4TruncSatF64x2UZero => sink.i32x4_trunc_sat_f64x2_u_zero(),
-            Instruction::F64x2ConvertLowI32x4S => sink.f64x2_convert_low_i32x4_s(),
-            Instruction::F64x2ConvertLowI32x4U => sink.f64x2_convert_low_i32x4_u(),
-            Instruction::F32x4DemoteF64x2Zero => sink.f32x4_demote_f64x2_zero(),
-            Instruction::F64x2PromoteLowF32x4 => sink.f64x2_promote_low_f32x4(),
-            Instruction::V128Load32Zero(memarg) => sink.v128_load32_zero(memarg),
-            Instruction::V128Load64Zero(memarg) => sink.v128_load64_zero(memarg),
-            Instruction::V128Load8Lane { memarg, lane } => sink.v128_load8_lane(memarg, lane),
-            Instruction::V128Load16Lane { memarg, lane } => sink.v128_load16_lane(memarg, lane),
-            Instruction::V128Load32Lane { memarg, lane } => sink.v128_load32_lane(memarg, lane),
-            Instruction::V128Load64Lane { memarg, lane } => sink.v128_load64_lane(memarg, lane),
-            Instruction::V128Store8Lane { memarg, lane } => sink.v128_store8_lane(memarg, lane),
-            Instruction::V128Store16Lane { memarg, lane } => sink.v128_store16_lane(memarg, lane),
-            Instruction::V128Store32Lane { memarg, lane } => sink.v128_store32_lane(memarg, lane),
-            Instruction::V128Store64Lane { memarg, lane } => sink.v128_store64_lane(memarg, lane),
-            Instruction::I64x2Eq => sink.i64x2_eq(),
-            Instruction::I64x2Ne => sink.i64x2_ne(),
-            Instruction::I64x2LtS => sink.i64x2_lt_s(),
-            Instruction::I64x2GtS => sink.i64x2_gt_s(),
-            Instruction::I64x2LeS => sink.i64x2_le_s(),
-            Instruction::I64x2GeS => sink.i64x2_ge_s(),
-            Instruction::I8x16RelaxedSwizzle => sink.i8x16_relaxed_swizzle(),
-            Instruction::I32x4RelaxedTruncF32x4S => sink.i32x4_relaxed_trunc_f32x4_s(),
-            Instruction::I32x4RelaxedTruncF32x4U => sink.i32x4_relaxed_trunc_f32x4_u(),
-            Instruction::I32x4RelaxedTruncF64x2SZero => sink.i32x4_relaxed_trunc_f64x2_s_zero(),
-            Instruction::I32x4RelaxedTruncF64x2UZero => sink.i32x4_relaxed_trunc_f64x2_u_zero(),
-            Instruction::F32x4RelaxedMadd => sink.f32x4_relaxed_madd(),
-            Instruction::F32x4RelaxedNmadd => sink.f32x4_relaxed_nmadd(),
-            Instruction::F64x2RelaxedMadd => sink.f64x2_relaxed_madd(),
-            Instruction::F64x2RelaxedNmadd => sink.f64x2_relaxed_nmadd(),
-            Instruction::I8x16RelaxedLaneselect => sink.i8x16_relaxed_laneselect(),
-            Instruction::I16x8RelaxedLaneselect => sink.i16x8_relaxed_laneselect(),
-            Instruction::I32x4RelaxedLaneselect => sink.i32x4_relaxed_laneselect(),
-            Instruction::I64x2RelaxedLaneselect => sink.i64x2_relaxed_laneselect(),
-            Instruction::F32x4RelaxedMin => sink.f32x4_relaxed_min(),
-            Instruction::F32x4RelaxedMax => sink.f32x4_relaxed_max(),
-            Instruction::F64x2RelaxedMin => sink.f64x2_relaxed_min(),
-            Instruction::F64x2RelaxedMax => sink.f64x2_relaxed_max(),
-            Instruction::I16x8RelaxedQ15mulrS => sink.i16x8_relaxed_q15mulr_s(),
-            Instruction::I16x8RelaxedDotI8x16I7x16S => sink.i16x8_relaxed_dot_i8x16_i7x16_s(),
-            Instruction::I32x4RelaxedDotI8x16I7x16AddS => {
-                sink.i32x4_relaxed_dot_i8x16_i7x16_add_s()
-            }
 
-            // Atomic instructions from the thread proposal
-            Instruction::MemoryAtomicNotify(memarg) => sink.memory_atomic_notify(memarg),
-            Instruction::MemoryAtomicWait32(memarg) => sink.memory_atomic_wait32(memarg),
-            Instruction::MemoryAtomicWait64(memarg) => sink.memory_atomic_wait64(memarg),
-            Instruction::AtomicFence => sink.atomic_fence(),
-            Instruction::I32AtomicLoad(memarg) => sink.i32_atomic_load(memarg),
-            Instruction::I64AtomicLoad(memarg) => sink.i64_atomic_load(memarg),
-            Instruction::I32AtomicLoad8U(memarg) => sink.i32_atomic_load8_u(memarg),
-            Instruction::I32AtomicLoad16U(memarg) => sink.i32_atomic_load16_u(memarg),
-            Instruction::I64AtomicLoad8U(memarg) => sink.i64_atomic_load8_u(memarg),
-            Instruction::I64AtomicLoad16U(memarg) => sink.i64_atomic_load16_u(memarg),
-            Instruction::I64AtomicLoad32U(memarg) => sink.i64_atomic_load32_u(memarg),
-            Instruction::I32AtomicStore(memarg) => sink.i32_atomic_store(memarg),
-            Instruction::I64AtomicStore(memarg) => sink.i64_atomic_store(memarg),
-            Instruction::I32AtomicStore8(memarg) => sink.i32_atomic_store8(memarg),
-            Instruction::I32AtomicStore16(memarg) => sink.i32_atomic_store16(memarg),
-            Instruction::I64AtomicStore8(memarg) => sink.i64_atomic_store8(memarg),
-            Instruction::I64AtomicStore16(memarg) => sink.i64_atomic_store16(memarg),
-            Instruction::I64AtomicStore32(memarg) => sink.i64_atomic_store32(memarg),
-            Instruction::I32AtomicRmwAdd(memarg) => sink.i32_atomic_rmw_add(memarg),
-            Instruction::I64AtomicRmwAdd(memarg) => sink.i64_atomic_rmw_add(memarg),
-            Instruction::I32AtomicRmw8AddU(memarg) => sink.i32_atomic_rmw8_add_u(memarg),
-            Instruction::I32AtomicRmw16AddU(memarg) => sink.i32_atomic_rmw16_add_u(memarg),
-            Instruction::I64AtomicRmw8AddU(memarg) => sink.i64_atomic_rmw8_add_u(memarg),
-            Instruction::I64AtomicRmw16AddU(memarg) => sink.i64_atomic_rmw16_add_u(memarg),
-            Instruction::I64AtomicRmw32AddU(memarg) => sink.i64_atomic_rmw32_add_u(memarg),
-            Instruction::I32AtomicRmwSub(memarg) => sink.i32_atomic_rmw_sub(memarg),
-            Instruction::I64AtomicRmwSub(memarg) => sink.i64_atomic_rmw_sub(memarg),
-            Instruction::I32AtomicRmw8SubU(memarg) => sink.i32_atomic_rmw8_sub_u(memarg),
-            Instruction::I32AtomicRmw16SubU(memarg) => sink.i32_atomic_rmw16_sub_u(memarg),
-            Instruction::I64AtomicRmw8SubU(memarg) => sink.i64_atomic_rmw8_sub_u(memarg),
-            Instruction::I64AtomicRmw16SubU(memarg) => sink.i64_atomic_rmw16_sub_u(memarg),
-            Instruction::I64AtomicRmw32SubU(memarg) => sink.i64_atomic_rmw32_sub_u(memarg),
-            Instruction::I32AtomicRmwAnd(memarg) => sink.i32_atomic_rmw_and(memarg),
-            Instruction::I64AtomicRmwAnd(memarg) => sink.i64_atomic_rmw_and(memarg),
-            Instruction::I32AtomicRmw8AndU(memarg) => sink.i32_atomic_rmw8_and_u(memarg),
-            Instruction::I32AtomicRmw16AndU(memarg) => sink.i32_atomic_rmw16_and_u(memarg),
-            Instruction::I64AtomicRmw8AndU(memarg) => sink.i64_atomic_rmw8_and_u(memarg),
-            Instruction::I64AtomicRmw16AndU(memarg) => sink.i64_atomic_rmw16_and_u(memarg),
-            Instruction::I64AtomicRmw32AndU(memarg) => sink.i64_atomic_rmw32_and_u(memarg),
-            Instruction::I32AtomicRmwOr(memarg) => sink.i32_atomic_rmw_or(memarg),
-            Instruction::I64AtomicRmwOr(memarg) => sink.i64_atomic_rmw_or(memarg),
-            Instruction::I32AtomicRmw8OrU(memarg) => sink.i32_atomic_rmw8_or_u(memarg),
-            Instruction::I32AtomicRmw16OrU(memarg) => sink.i32_atomic_rmw16_or_u(memarg),
-            Instruction::I64AtomicRmw8OrU(memarg) => sink.i64_atomic_rmw8_or_u(memarg),
-            Instruction::I64AtomicRmw16OrU(memarg) => sink.i64_atomic_rmw16_or_u(memarg),
-            Instruction::I64AtomicRmw32OrU(memarg) => sink.i64_atomic_rmw32_or_u(memarg),
-            Instruction::I32AtomicRmwXor(memarg) => sink.i32_atomic_rmw_xor(memarg),
-            Instruction::I64AtomicRmwXor(memarg) => sink.i64_atomic_rmw_xor(memarg),
-            Instruction::I32AtomicRmw8XorU(memarg) => sink.i32_atomic_rmw8_xor_u(memarg),
-            Instruction::I32AtomicRmw16XorU(memarg) => sink.i32_atomic_rmw16_xor_u(memarg),
-            Instruction::I64AtomicRmw8XorU(memarg) => sink.i64_atomic_rmw8_xor_u(memarg),
-            Instruction::I64AtomicRmw16XorU(memarg) => sink.i64_atomic_rmw16_xor_u(memarg),
-            Instruction::I64AtomicRmw32XorU(memarg) => sink.i64_atomic_rmw32_xor_u(memarg),
-            Instruction::I32AtomicRmwXchg(memarg) => sink.i32_atomic_rmw_xchg(memarg),
-            Instruction::I64AtomicRmwXchg(memarg) => sink.i64_atomic_rmw_xchg(memarg),
-            Instruction::I32AtomicRmw8XchgU(memarg) => sink.i32_atomic_rmw8_xchg_u(memarg),
-            Instruction::I32AtomicRmw16XchgU(memarg) => sink.i32_atomic_rmw16_xchg_u(memarg),
-            Instruction::I64AtomicRmw8XchgU(memarg) => sink.i64_atomic_rmw8_xchg_u(memarg),
-            Instruction::I64AtomicRmw16XchgU(memarg) => sink.i64_atomic_rmw16_xchg_u(memarg),
-            Instruction::I64AtomicRmw32XchgU(memarg) => sink.i64_atomic_rmw32_xchg_u(memarg),
-            Instruction::I32AtomicRmwCmpxchg(memarg) => sink.i32_atomic_rmw_cmpxchg(memarg),
-            Instruction::I64AtomicRmwCmpxchg(memarg) => sink.i64_atomic_rmw_cmpxchg(memarg),
-            Instruction::I32AtomicRmw8CmpxchgU(memarg) => sink.i32_atomic_rmw8_cmpxchg_u(memarg),
-            Instruction::I32AtomicRmw16CmpxchgU(memarg) => sink.i32_atomic_rmw16_cmpxchg_u(memarg),
-            Instruction::I64AtomicRmw8CmpxchgU(memarg) => sink.i64_atomic_rmw8_cmpxchg_u(memarg),
-            Instruction::I64AtomicRmw16CmpxchgU(memarg) => sink.i64_atomic_rmw16_cmpxchg_u(memarg),
-            Instruction::I64AtomicRmw32CmpxchgU(memarg) => sink.i64_atomic_rmw32_cmpxchg_u(memarg),
 
-            // Atomic instructions from the shared-everything-threads proposal
-            Instruction::GlobalAtomicGet {
-                ordering,
-                global_index,
-            } => sink.global_atomic_get(ordering, global_index),
-            Instruction::GlobalAtomicSet {
-                ordering,
-                global_index,
-            } => sink.global_atomic_set(ordering, global_index),
-            Instruction::GlobalAtomicRmwAdd {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_add(ordering, global_index),
-            Instruction::GlobalAtomicRmwSub {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_sub(ordering, global_index),
-            Instruction::GlobalAtomicRmwAnd {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_and(ordering, global_index),
-            Instruction::GlobalAtomicRmwOr {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_or(ordering, global_index),
-            Instruction::GlobalAtomicRmwXor {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_xor(ordering, global_index),
-            Instruction::GlobalAtomicRmwXchg {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_xchg(ordering, global_index),
-            Instruction::GlobalAtomicRmwCmpxchg {
-                ordering,
-                global_index,
-            } => sink.global_atomic_rmw_cmpxchg(ordering, global_index),
-            Instruction::TableAtomicGet {
-                ordering,
-                table_index,
-            } => sink.table_atomic_get(ordering, table_index),
-            Instruction::TableAtomicSet {
-                ordering,
-                table_index,
-            } => sink.table_atomic_set(ordering, table_index),
-            Instruction::TableAtomicRmwXchg {
-                ordering,
-                table_index,
-            } => sink.table_atomic_rmw_xchg(ordering, table_index),
-            Instruction::TableAtomicRmwCmpxchg {
-                ordering,
-                table_index,
-            } => sink.table_atomic_rmw_cmpxchg(ordering, table_index),
-            Instruction::StructAtomicGet {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_get(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicGetS {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_get_s(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicGetU {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_get_u(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicSet {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_set(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwAdd {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_add(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwSub {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_sub(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwAnd {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_and(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwOr {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_or(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwXor {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_xor(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwXchg {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_xchg(ordering, struct_type_index, field_index),
-            Instruction::StructAtomicRmwCmpxchg {
-                ordering,
-                struct_type_index,
-                field_index,
-            } => sink.struct_atomic_rmw_cmpxchg(ordering, struct_type_index, field_index),
-            Instruction::ArrayAtomicGet {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_get(ordering, array_type_index),
-            Instruction::ArrayAtomicGetS {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_get_s(ordering, array_type_index),
-            Instruction::ArrayAtomicGetU {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_get_u(ordering, array_type_index),
-            Instruction::ArrayAtomicSet {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_set(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwAdd {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_add(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwSub {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_sub(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwAnd {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_and(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwOr {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_or(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwXor {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_xor(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwXchg {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_xchg(ordering, array_type_index),
-            Instruction::ArrayAtomicRmwCmpxchg {
-                ordering,
-                array_type_index,
-            } => sink.array_atomic_rmw_cmpxchg(ordering, array_type_index),
-            Instruction::RefI31Shared => sink.ref_i31_shared(),
-            Instruction::ContNew(type_index) => sink.cont_new(type_index),
-            Instruction::ContBind {
-                argument_index,
-                result_index,
-            } => sink.cont_bind(argument_index, result_index),
-            Instruction::Suspend(tag_index) => sink.suspend(tag_index),
-            Instruction::Resume {
-                cont_type_index,
-                ref resume_table,
-            } => sink.resume(cont_type_index, resume_table.iter().cloned()),
-            Instruction::ResumeThrow {
-                cont_type_index,
-                tag_index,
-                ref resume_table,
-            } => sink.resume_throw(cont_type_index, tag_index, resume_table.iter().cloned()),
-            Instruction::Switch {
-                cont_type_index,
-                tag_index,
-            } => sink.switch(cont_type_index, tag_index),
-            Instruction::I64Add128 => sink.i64_add128(),
-            Instruction::I64Sub128 => sink.i64_sub128(),
-            Instruction::I64MulWideS => sink.i64_mul_wide_s(),
-            Instruction::I64MulWideU => sink.i64_mul_wide_u(),
-        };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -2158,28 +2158,28 @@ pub enum Catch {
 }
 
 impl Encode for Catch {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Catch::One { tag, label } => {
-                sink.push(0x00);
-                tag.encode(sink);
-                label.encode(sink);
-            }
-            Catch::OneRef { tag, label } => {
-                sink.push(0x01);
-                tag.encode(sink);
-                label.encode(sink);
-            }
-            Catch::All { label } => {
-                sink.push(0x02);
-                label.encode(sink);
-            }
-            Catch::AllRef { label } => {
-                sink.push(0x03);
-                label.encode(sink);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -2190,19 +2190,19 @@ pub enum Handle {
 }
 
 impl Encode for Handle {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Handle::OnLabel { tag, label } => {
-                sink.push(0x00);
-                tag.encode(sink);
-                label.encode(sink);
-            }
-            Handle::OnSwitch { tag } => {
-                sink.push(0x01);
-                tag.encode(sink);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A constant expression.
@@ -2215,170 +2215,170 @@ pub struct ConstExpr {
 
 impl ConstExpr {
     /// Create a new empty constant expression builder.
-    pub fn empty() -> Self {
-        Self { bytes: Vec::new() }
-    }
+    pub fn empty() -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression with the specified raw encoding of instructions.
-    pub fn raw(bytes: impl IntoIterator<Item = u8>) -> Self {
-        Self {
-            bytes: bytes.into_iter().collect(),
-        }
-    }
+    pub fn raw(bytes: impl IntoIterator<Item = u8>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a constant expression with the sequence of instructions
-    pub fn extended<'a>(insns: impl IntoIterator<Item = Instruction<'a>>) -> Self {
-        let mut bytes = vec![];
-        for insn in insns {
-            insn.encode(&mut bytes);
-        }
-        Self { bytes }
-    }
+    pub fn extended<'a>(insns: impl IntoIterator<Item = Instruction<'a>>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn new<F>(f: F) -> Self
     where
         for<'a, 'b> F: FnOnce(&'a mut InstructionSink<'b>) -> &'a mut InstructionSink<'b>,
-    {
-        let mut bytes = vec![];
-        f(&mut InstructionSink::new(&mut bytes));
-        Self { bytes }
-    }
+    { unreachable!() 
+
+
+
+}
 
     fn with<F>(mut self, f: F) -> Self
     where
         for<'a, 'b> F: FnOnce(&'a mut InstructionSink<'b>) -> &'a mut InstructionSink<'b>,
-    {
-        f(&mut InstructionSink::new(&mut self.bytes));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Create a constant expression containing a single `global.get` instruction.
-    pub fn global_get(index: u32) -> Self {
-        Self::new(|insn| insn.global_get(index))
-    }
+    pub fn global_get(index: u32) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `ref.null` instruction.
-    pub fn ref_null(ty: HeapType) -> Self {
-        Self::new(|insn| insn.ref_null(ty))
-    }
+    pub fn ref_null(ty: HeapType) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `ref.func` instruction.
-    pub fn ref_func(func: u32) -> Self {
-        Self::new(|insn| insn.ref_func(func))
-    }
+    pub fn ref_func(func: u32) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `i32.const` instruction.
-    pub fn i32_const(value: i32) -> Self {
-        Self::new(|insn| insn.i32_const(value))
-    }
+    pub fn i32_const(value: i32) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `i64.const` instruction.
-    pub fn i64_const(value: i64) -> Self {
-        Self::new(|insn| insn.i64_const(value))
-    }
+    pub fn i64_const(value: i64) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `f32.const` instruction.
-    pub fn f32_const(value: Ieee32) -> Self {
-        Self::new(|insn| insn.f32_const(value))
-    }
+    pub fn f32_const(value: Ieee32) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `f64.const` instruction.
-    pub fn f64_const(value: Ieee64) -> Self {
-        Self::new(|insn| insn.f64_const(value))
-    }
+    pub fn f64_const(value: Ieee64) -> Self { unreachable!() 
+
+}
 
     /// Create a constant expression containing a single `v128.const` instruction.
-    pub fn v128_const(value: i128) -> Self {
-        Self::new(|insn| insn.v128_const(value))
-    }
+    pub fn v128_const(value: i128) -> Self { unreachable!() 
+
+}
 
     /// Add a `global.get` instruction to this constant expression.
-    pub fn with_global_get(self, index: u32) -> Self {
-        self.with(|insn| insn.global_get(index))
-    }
+    pub fn with_global_get(self, index: u32) -> Self { unreachable!() 
+
+}
 
     /// Add a `ref.null` instruction to this constant expression.
-    pub fn with_ref_null(self, ty: HeapType) -> Self {
-        self.with(|insn| insn.ref_null(ty))
-    }
+    pub fn with_ref_null(self, ty: HeapType) -> Self { unreachable!() 
+
+}
 
     /// Add a `ref.func` instruction to this constant expression.
-    pub fn with_ref_func(self, func: u32) -> Self {
-        self.with(|insn| insn.ref_func(func))
-    }
+    pub fn with_ref_func(self, func: u32) -> Self { unreachable!() 
+
+}
 
     /// Add an `i32.const` instruction to this constant expression.
-    pub fn with_i32_const(self, value: i32) -> Self {
-        self.with(|insn| insn.i32_const(value))
-    }
+    pub fn with_i32_const(self, value: i32) -> Self { unreachable!() 
+
+}
 
     /// Add an `i64.const` instruction to this constant expression.
-    pub fn with_i64_const(self, value: i64) -> Self {
-        self.with(|insn| insn.i64_const(value))
-    }
+    pub fn with_i64_const(self, value: i64) -> Self { unreachable!() 
+
+}
 
     /// Add a `f32.const` instruction to this constant expression.
-    pub fn with_f32_const(self, value: Ieee32) -> Self {
-        self.with(|insn| insn.f32_const(value))
-    }
+    pub fn with_f32_const(self, value: Ieee32) -> Self { unreachable!() 
+
+}
 
     /// Add a `f64.const` instruction to this constant expression.
-    pub fn with_f64_const(self, value: Ieee64) -> Self {
-        self.with(|insn| insn.f64_const(value))
-    }
+    pub fn with_f64_const(self, value: Ieee64) -> Self { unreachable!() 
+
+}
 
     /// Add a `v128.const` instruction to this constant expression.
-    pub fn with_v128_const(self, value: i128) -> Self {
-        self.with(|insn| insn.v128_const(value))
-    }
+    pub fn with_v128_const(self, value: i128) -> Self { unreachable!() 
+
+}
 
     /// Add an `i32.add` instruction to this constant expression.
-    pub fn with_i32_add(self) -> Self {
-        self.with(|insn| insn.i32_add())
-    }
+    pub fn with_i32_add(self) -> Self { unreachable!() 
+
+}
 
     /// Add an `i32.sub` instruction to this constant expression.
-    pub fn with_i32_sub(self) -> Self {
-        self.with(|insn| insn.i32_sub())
-    }
+    pub fn with_i32_sub(self) -> Self { unreachable!() 
+
+}
 
     /// Add an `i32.mul` instruction to this constant expression.
-    pub fn with_i32_mul(self) -> Self {
-        self.with(|insn| insn.i32_mul())
-    }
+    pub fn with_i32_mul(self) -> Self { unreachable!() 
+
+}
 
     /// Add an `i64.add` instruction to this constant expression.
-    pub fn with_i64_add(self) -> Self {
-        self.with(|insn| insn.i64_add())
-    }
+    pub fn with_i64_add(self) -> Self { unreachable!() 
+
+}
 
     /// Add an `i64.sub` instruction to this constant expression.
-    pub fn with_i64_sub(self) -> Self {
-        self.with(|insn| insn.i64_sub())
-    }
+    pub fn with_i64_sub(self) -> Self { unreachable!() 
+
+}
 
     /// Add an `i64.mul` instruction to this constant expression.
-    pub fn with_i64_mul(self) -> Self {
-        self.with(|insn| insn.i64_mul())
-    }
+    pub fn with_i64_mul(self) -> Self { unreachable!() 
+
+}
 
     /// Returns the function, if any, referenced by this global.
-    pub fn get_ref_func(&self) -> Option<u32> {
-        let prefix = *self.bytes.get(0)?;
-        // 0xd2 == `ref.func` opcode, and if that's found then load the leb
-        // corresponding to the function index.
-        if prefix != 0xd2 {
-            return None;
-        }
-        leb128fmt::decode_uint_slice::<u32, 32>(&self.bytes[1..], &mut 0).ok()
-    }
+    pub fn get_ref_func(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for ConstExpr {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.extend(&self.bytes);
-        InstructionSink::new(sink).end();
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

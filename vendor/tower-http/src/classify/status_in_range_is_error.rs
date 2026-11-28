@@ -49,33 +49,33 @@ impl StatusInRangeAsFailures {
     /// [`StatusCode::from_u16`].
     ///
     /// [`StatusCode::from_u16`]: https://docs.rs/http/latest/http/status/struct.StatusCode.html#method.from_u16
-    pub fn new(range: RangeInclusive<u16>) -> Self {
-        assert!(
-            StatusCode::from_u16(*range.start()).is_ok(),
-            "range start isn't a valid status code"
-        );
-        assert!(
-            StatusCode::from_u16(*range.end()).is_ok(),
-            "range end isn't a valid status code"
-        );
+    pub fn new(range: RangeInclusive<u16>) -> Self { unreachable!() 
 
-        Self { range }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new `StatusInRangeAsFailures` that classifies client and server responses as
     /// failures.
     ///
     /// This is a convenience for `StatusInRangeAsFailures::new(400..=599)`.
-    pub fn new_for_client_and_server_errors() -> Self {
-        Self::new(400..=599)
-    }
+    pub fn new_for_client_and_server_errors() -> Self { unreachable!() 
+
+}
 
     /// Convert this `StatusInRangeAsFailures` into a [`MakeClassifier`].
     ///
     /// [`MakeClassifier`]: super::MakeClassifier
-    pub fn into_make_classifier(self) -> SharedClassifier<Self> {
-        SharedClassifier::new(self)
-    }
+    pub fn into_make_classifier(self) -> SharedClassifier<Self> { unreachable!() 
+
+}
 }
 
 impl ClassifyResponse for StatusInRangeAsFailures {
@@ -85,21 +85,21 @@ impl ClassifyResponse for StatusInRangeAsFailures {
     fn classify_response<B>(
         self,
         res: &http::Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> {
-        if self.range.contains(&res.status().as_u16()) {
-            let class = StatusInRangeFailureClass::StatusCode(res.status());
-            ClassifiedResponse::Ready(Err(class))
-        } else {
-            ClassifiedResponse::Ready(Ok(()))
-        }
-    }
+    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: std::fmt::Display + 'static,
-    {
-        StatusInRangeFailureClass::Error(error.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The failure class for [`StatusInRangeAsFailures`].
@@ -112,12 +112,12 @@ pub enum StatusInRangeFailureClass {
 }
 
 impl fmt::Display for StatusInRangeFailureClass {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::StatusCode(code) => write!(f, "Status code: {}", code),
-            Self::Error(error) => write!(f, "Error: {}", error),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

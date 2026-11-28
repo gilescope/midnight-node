@@ -41,17 +41,17 @@ where
     T: Stream,
     U: FromStream<T::Item>,
 {
-    pub(super) fn new(stream: T) -> Collect<T, U, U::InternalCollection> {
-        let (lower, upper) = stream.size_hint();
-        let collection = U::initialize(sealed::Internal, lower, upper);
+    pub(super) fn new(stream: T) -> Collect<T, U, U::InternalCollection> { unreachable!() 
 
-        Collect {
-            stream,
-            collection,
-            _output: PhantomData,
-            _pin: PhantomPinned,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, U> Future for Collect<T, U, U::InternalCollection>
@@ -61,24 +61,24 @@ where
 {
     type Output = U;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<U> {
-        use Poll::Ready;
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<U> { unreachable!() 
 
-        loop {
-            let me = self.as_mut().project();
 
-            let item = match ready!(me.stream.poll_next(cx)) {
-                Some(item) => item,
-                None => {
-                    return Ready(U::finalize(sealed::Internal, me.collection));
-                }
-            };
 
-            if !U::extend(sealed::Internal, me.collection, item) {
-                return Ready(U::finalize(sealed::Internal, me.collection));
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== FromStream implementations
@@ -90,9 +90,9 @@ impl sealed::FromStreamPriv<()> for () {
 
     fn initialize(_: sealed::Internal, _lower: usize, _upper: Option<usize>) {}
 
-    fn extend(_: sealed::Internal, _collection: &mut (), _item: ()) -> bool {
-        true
-    }
+    fn extend(_: sealed::Internal, _collection: &mut (), _item: ()) -> bool { unreachable!() 
+
+}
 
     fn finalize(_: sealed::Internal, _collection: &mut ()) {}
 }
@@ -102,18 +102,18 @@ impl<T: AsRef<str>> FromStream<T> for String {}
 impl<T: AsRef<str>> sealed::FromStreamPriv<T> for String {
     type InternalCollection = String;
 
-    fn initialize(_: sealed::Internal, _lower: usize, _upper: Option<usize>) -> String {
-        String::new()
-    }
+    fn initialize(_: sealed::Internal, _lower: usize, _upper: Option<usize>) -> String { unreachable!() 
 
-    fn extend(_: sealed::Internal, collection: &mut String, item: T) -> bool {
-        collection.push_str(item.as_ref());
-        true
-    }
+}
 
-    fn finalize(_: sealed::Internal, collection: &mut String) -> String {
-        mem::take(collection)
-    }
+    fn extend(_: sealed::Internal, collection: &mut String, item: T) -> bool { unreachable!() 
+
+
+}
+
+    fn finalize(_: sealed::Internal, collection: &mut String) -> String { unreachable!() 
+
+}
 }
 
 impl<T> FromStream<T> for Vec<T> {}
@@ -121,18 +121,18 @@ impl<T> FromStream<T> for Vec<T> {}
 impl<T> sealed::FromStreamPriv<T> for Vec<T> {
     type InternalCollection = Vec<T>;
 
-    fn initialize(_: sealed::Internal, lower: usize, _upper: Option<usize>) -> Vec<T> {
-        Vec::with_capacity(lower)
-    }
+    fn initialize(_: sealed::Internal, lower: usize, _upper: Option<usize>) -> Vec<T> { unreachable!() 
 
-    fn extend(_: sealed::Internal, collection: &mut Vec<T>, item: T) -> bool {
-        collection.push(item);
-        true
-    }
+}
 
-    fn finalize(_: sealed::Internal, collection: &mut Vec<T>) -> Vec<T> {
-        mem::take(collection)
-    }
+    fn extend(_: sealed::Internal, collection: &mut Vec<T>, item: T) -> bool { unreachable!() 
+
+
+}
+
+    fn finalize(_: sealed::Internal, collection: &mut Vec<T>) -> Vec<T> { unreachable!() 
+
+}
 }
 
 impl<T> FromStream<T> for Box<[T]> {}
@@ -140,18 +140,18 @@ impl<T> FromStream<T> for Box<[T]> {}
 impl<T> sealed::FromStreamPriv<T> for Box<[T]> {
     type InternalCollection = Vec<T>;
 
-    fn initialize(_: sealed::Internal, lower: usize, upper: Option<usize>) -> Vec<T> {
-        <Vec<T> as sealed::FromStreamPriv<T>>::initialize(sealed::Internal, lower, upper)
-    }
+    fn initialize(_: sealed::Internal, lower: usize, upper: Option<usize>) -> Vec<T> { unreachable!() 
 
-    fn extend(_: sealed::Internal, collection: &mut Vec<T>, item: T) -> bool {
-        <Vec<T> as sealed::FromStreamPriv<T>>::extend(sealed::Internal, collection, item)
-    }
+}
 
-    fn finalize(_: sealed::Internal, collection: &mut Vec<T>) -> Box<[T]> {
-        <Vec<T> as sealed::FromStreamPriv<T>>::finalize(sealed::Internal, collection)
-            .into_boxed_slice()
-    }
+    fn extend(_: sealed::Internal, collection: &mut Vec<T>, item: T) -> bool { unreachable!() 
+
+}
+
+    fn finalize(_: sealed::Internal, collection: &mut Vec<T>) -> Box<[T]> { unreachable!() 
+
+
+}
 }
 
 impl<T, U, E> FromStream<Result<T, E>> for Result<U, E> where U: FromStream<T> {}
@@ -166,37 +166,37 @@ where
         _: sealed::Internal,
         lower: usize,
         upper: Option<usize>,
-    ) -> Result<U::InternalCollection, E> {
-        Ok(U::initialize(sealed::Internal, lower, upper))
-    }
+    ) -> Result<U::InternalCollection, E> { unreachable!() 
+
+}
 
     fn extend(
         _: sealed::Internal,
         collection: &mut Self::InternalCollection,
         item: Result<T, E>,
-    ) -> bool {
-        assert!(collection.is_ok());
-        match item {
-            Ok(item) => {
-                let collection = collection.as_mut().ok().expect("invalid state");
-                U::extend(sealed::Internal, collection, item)
-            }
-            Err(err) => {
-                *collection = Err(err);
-                false
-            }
-        }
-    }
+    ) -> bool { unreachable!() 
 
-    fn finalize(_: sealed::Internal, collection: &mut Self::InternalCollection) -> Result<U, E> {
-        if let Ok(collection) = collection.as_mut() {
-            Ok(U::finalize(sealed::Internal, collection))
-        } else {
-            let res = mem::replace(collection, Ok(U::initialize(sealed::Internal, 0, Some(0))));
 
-            Err(res.map(drop).unwrap_err())
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn finalize(_: sealed::Internal, collection: &mut Self::InternalCollection) -> Result<U, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) mod sealed {

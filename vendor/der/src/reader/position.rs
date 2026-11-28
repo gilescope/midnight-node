@@ -18,82 +18,82 @@ pub(super) struct Position {
 
 impl Position {
     /// Create a new position tracker with the given overall length.
-    pub(super) fn new(input_len: Length) -> Self {
-        Self {
-            input_len,
-            position: Length::ZERO,
-            depth: 0,
-        }
-    }
+    pub(super) fn new(input_len: Length) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Advance the current position by the given amount.
     ///
     /// Returns the new current position.
-    pub(super) fn advance(&mut self, amount: Length) -> Result<Length> {
-        let new_position = (self.position + amount)?;
+    pub(super) fn advance(&mut self, amount: Length) -> Result<Length> { unreachable!() 
 
-        if new_position > self.input_len {
-            return Err(ErrorKind::Incomplete {
-                expected_len: new_position,
-                actual_len: self.input_len,
-            }
-            .at(self.position));
-        }
 
-        self.position = new_position;
-        Ok(new_position)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the current position.
-    pub(super) fn current(&self) -> Length {
-        self.position
-    }
+    pub(super) fn current(&self) -> Length { unreachable!() 
+
+}
 
     /// Create new [`Error`] from the given [`ErrorKind`] which includes the current position.
-    pub(super) fn error(&mut self, kind: ErrorKind) -> Error {
-        kind.at(self.position)
-    }
+    pub(super) fn error(&mut self, kind: ErrorKind) -> Error { unreachable!() 
+
+}
 
     /// Get the input length.
-    pub(super) fn input_len(&self) -> Length {
-        self.input_len
-    }
+    pub(super) fn input_len(&self) -> Length { unreachable!() 
+
+}
 
     /// Get the remaining length.
-    pub(super) fn remaining_len(&self) -> Length {
-        debug_assert!(self.position <= self.input_len());
-        self.input_len.saturating_sub(self.position)
-    }
+    pub(super) fn remaining_len(&self) -> Length { unreachable!() 
+
+
+}
 
     /// Split a nested position tracker of the given size.
     ///
     /// # Returns
     ///
     /// A [`Resumption`] value which can be used to continue parsing the outer message.
-    pub(super) fn split_nested(&mut self, len: Length) -> Result<Resumption> {
-        match self.depth.checked_add(1) {
-            Some(depth) if depth <= MAX_NESTING_DEPTH => self.depth = depth,
-            _ => return Err(self.error(ErrorKind::NestingDepth)),
-        }
+    pub(super) fn split_nested(&mut self, len: Length) -> Result<Resumption> { unreachable!() 
 
-        let nested_input_len = (self.position + len)?;
 
-        if nested_input_len > self.input_len {
-            return Err(Error::incomplete(self.input_len));
-        }
 
-        let resumption = Resumption {
-            input_len: self.input_len,
-        };
-        self.input_len = nested_input_len;
-        Ok(resumption)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resume processing the rest of a message after processing a nested inner portion.
-    pub(super) fn resume_nested(&mut self, resumption: Resumption) {
-        self.input_len = resumption.input_len;
-        self.depth = self.depth.saturating_sub(1);
-    }
+    pub(super) fn resume_nested(&mut self, resumption: Resumption) { unreachable!() 
+
+
+}
 }
 
 /// Resumption state needed to continue processing a message after handling a nested inner portion.

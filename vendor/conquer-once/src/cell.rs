@@ -104,22 +104,22 @@ impl<T, B> OnceCell<T, B> {
     /// assert_eq!(once.into_inner(), Some("initialized"));
     /// ```
     #[inline]
-    pub fn into_inner(mut self) -> Option<T> {
-        // SAFETY: `take_inner` can not be called again after this, since we
-        // forget `self` right after calling it
-        let res = unsafe { self.take_inner(false) };
-        mem::forget(self);
-        res
-    }
+    pub fn into_inner(mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if the [`OnceCell`] has been successfully initialized.
     ///
     /// This method will never panic or block.
     #[inline]
-    pub fn is_initialized(&self) -> bool {
-        // (cell:1) this acquire load syncs-with the acq-rel swap (guard:2)
-        self.state.load(Ordering::Acquire) == Ok(OnceState::Ready)
-    }
+    pub fn is_initialized(&self) -> bool { unreachable!() 
+
+
+}
 
     /// Returns true if the [`OnceCell`] has been poisoned during
     /// initialization.
@@ -131,9 +131,9 @@ impl<T, B> OnceCell<T, B> {
     /// [`is_initialized`][OnceCell::is_initialized] or
     /// [`is_poisoned`][OnceCell::is_poisoned] will panic.
     #[inline]
-    pub fn is_poisoned(&self) -> bool {
-        self.state.load(Ordering::Relaxed).is_err()
-    }
+    pub fn is_poisoned(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a reference to the [`OnceCell`]'s initialized inner state or
     /// an [`Err`].
@@ -217,20 +217,20 @@ impl<T, B> OnceCell<T, B> {
     /// [`OnceCell`] has been poisoned, otherwise it will simply return
     /// [`None`].
     #[inline]
-    unsafe fn take_inner(&mut self, ignore_poisoning: bool) -> Option<T> {
-        #[allow(clippy::match_wild_err_arm)]
-        match self.state.load(Ordering::Relaxed) {
-            Err(_) if !ignore_poisoning => panic!("{}", POISON_PANIC_MSG),
-            // SAFETY: the mutable reference guarantees there can be no aliased
-            // reference and since the state is `Ready`
-            Ok(OnceState::Ready) =>
-            {
-                #[allow(unused_unsafe)]
-                Some(unsafe { ptr::read(self.get_unchecked()) })
-            }
-            _ => None,
-        }
-    }
+    unsafe fn take_inner(&mut self, ignore_poisoning: bool) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, B: Unblock> OnceCell<T, B> {
@@ -287,18 +287,18 @@ impl<T, B: Unblock> OnceCell<T, B> {
     /// # assert_eq!(cell.get().copied(), Some(1));
     /// ```
     #[inline]
-    pub fn try_init_once(&self, func: impl FnOnce() -> T) -> Result<(), TryInitError> {
-        // (cell:3) this acq load syncs-with the acq-rel swap (guard:2)
-        match self.state.load(Ordering::Acquire).expect(POISON_PANIC_MSG) {
-            OnceState::Ready => Err(TryInitError::AlreadyInit),
-            OnceState::WouldBlock(_) => Err(TryInitError::WouldBlock),
-            OnceState::Uninit => {
-                let mut func = Some(func);
-                self.try_init_inner(&mut || func.take().unwrap()())?;
-                Ok(())
-            }
-        }
-    }
+    pub fn try_init_once(&self, func: impl FnOnce() -> T) -> Result<(), TryInitError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This method is annotated with `#[cold]` in order to keep it out of the
     /// fast path.
@@ -391,19 +391,19 @@ impl<T, B: Block> OnceCell<T, B> {
     /// assert_eq!(cell.get(), Some(&1));
     /// ```
     #[inline]
-    pub fn get(&self) -> Option<&T> {
-        match self.try_get() {
-            Ok(res) => Some(res),
-            Err(TryGetError::WouldBlock) => {
-                B::block(&self.state);
-                // SAFETY: `block` only returns when the state is set to
-                // `INITIALIZED` and acts as an acquire barrier (initialization
-                // happens-before block returns)
-                Some(unsafe { self.get_unchecked() })
-            }
-            Err(TryGetError::Uninit) => None,
-        }
-    }
+    pub fn get(&self) -> Option<&T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to initialize the [`OnceCell`] with `func` if it is
     /// uninitialized.
@@ -450,13 +450,13 @@ impl<T, B: Block> OnceCell<T, B> {
     /// # assert_eq!(cell.get().copied(), Some(exp));
     /// ```
     #[inline]
-    pub fn init_once(&self, func: impl FnOnce() -> T) {
-        if let Err(TryInitError::WouldBlock) = self.try_init_once(func) {
-            // block the current thread if the cell is currently being
-            // initialized
-            B::block(&self.state);
-        }
-    }
+    pub fn init_once(&self, func: impl FnOnce() -> T) { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a reference to the [`OnceCell`]'s initialized inner state or
     /// otherwise attempts to initialize it with `func` and return the result.
@@ -493,18 +493,18 @@ impl<T, B: Block> OnceCell<T, B> {
 
 impl<T: fmt::Debug, B> fmt::Debug for OnceCell<T, B> {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("OnceCell").field("inner", &self.try_get().ok()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, B> Drop for OnceCell<T, B> {
     #[inline]
-    fn drop(&mut self) {
-        // drop must never panic, so poisoning is ignored
-        // SAFETY: take_inner cannot be called again after drop has been called
-        mem::drop(unsafe { self.take_inner(true) })
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+}
 }
 
 const UNINIT_MSG: &str = "the `OnceCell` is uninitialized";
@@ -524,22 +524,22 @@ pub enum TryInitError {
 
 impl fmt::Display for TryInitError {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            TryInitError::AlreadyInit => write!(f, "{}", ALREADY_INIT_MSG),
-            TryInitError::WouldBlock => write!(f, "{}", WOULD_BLOCK_MSG),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<TryBlockError> for TryInitError {
     #[inline]
-    fn from(err: TryBlockError) -> Self {
-        match err {
-            TryBlockError::AlreadyInit => TryInitError::AlreadyInit,
-            TryBlockError::WouldBlock(_) => TryInitError::WouldBlock,
-        }
-    }
+    fn from(err: TryBlockError) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -557,12 +557,12 @@ pub enum TryGetError {
 
 impl fmt::Display for TryGetError {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            TryGetError::Uninit => write!(f, "{}", UNINIT_MSG),
-            TryGetError::WouldBlock => write!(f, "{}", WOULD_BLOCK_MSG),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -574,9 +574,9 @@ pub struct WouldBlockError(());
 
 impl fmt::Display for WouldBlockError {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", WOULD_BLOCK_MSG)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<TryBlockError> for WouldBlockError {

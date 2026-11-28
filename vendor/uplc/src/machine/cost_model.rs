@@ -30,12 +30,12 @@ impl ExBudget {
         self.cpu *= n;
     }
 
-    pub fn max() -> Self {
-        ExBudget {
-            mem: 14000000000000,
-            cpu: 10000000000000,
-        }
-    }
+    pub fn max() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for ExBudget {
@@ -65,26 +65,26 @@ pub struct CostModel {
 }
 
 impl CostModel {
-    pub fn v1() -> Self {
-        Self {
-            machine_costs: MachineCosts::v1(),
-            builtin_costs: BuiltinCosts::v1(),
-        }
-    }
+    pub fn v1() -> Self { unreachable!() 
 
-    pub fn v2() -> Self {
-        Self {
-            machine_costs: MachineCosts::v2(),
-            builtin_costs: BuiltinCosts::v2(),
-        }
-    }
 
-    pub fn v3() -> Self {
-        Self {
-            machine_costs: MachineCosts::v3(),
-            builtin_costs: BuiltinCosts::v3(),
-        }
-    }
+
+
+}
+
+    pub fn v2() -> Self { unreachable!() 
+
+
+
+
+}
+
+    pub fn v3() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// There's no entry for Error since we'll be exiting anyway; also, what would
@@ -121,91 +121,91 @@ impl MachineCosts {
         }
     }
 
-    pub fn v1() -> Self {
-        Self {
-            startup: ExBudget { mem: 100, cpu: 100 },
-            var: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            constant: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            lambda: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            delay: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            force: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            apply: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            builtin: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            // Placeholder values
-            constr: ExBudget {
-                mem: 30000000000,
-                cpu: 30000000000,
-            },
-            case: ExBudget {
-                mem: 30000000000,
-                cpu: 30000000000,
-            },
-        }
-    }
+    pub fn v1() -> Self { unreachable!() 
 
-    pub fn v2() -> Self {
-        Self {
-            startup: ExBudget { mem: 100, cpu: 100 },
-            var: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            constant: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            lambda: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            delay: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            force: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            apply: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            builtin: ExBudget {
-                mem: 100,
-                cpu: 16000,
-            },
-            // Placeholder values
-            constr: ExBudget {
-                mem: 30000000000,
-                cpu: 30000000000,
-            },
-            case: ExBudget {
-                mem: 30000000000,
-                cpu: 30000000000,
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn v2() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn v3() -> Self {
         Self {
@@ -361,1001 +361,1001 @@ pub struct BuiltinCosts {
 }
 
 impl BuiltinCosts {
-    pub fn v1() -> Self {
-        Self {
-            add_integer: CostingFun {
-                mem: TwoArguments::MaxSize(MaxSize {
-                    intercept: 1,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MaxSize(MaxSize {
-                    intercept: 100788,
-                    slope: 420,
-                }),
-            },
-            subtract_integer: CostingFun {
-                mem: TwoArguments::MaxSize(MaxSize {
-                    intercept: 1,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MaxSize(MaxSize {
-                    intercept: 100788,
-                    slope: 420,
-                }),
-            },
-            multiply_integer: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MultipliedSizes(MultipliedSizes {
-                    intercept: 90434,
-                    slope: 519,
-                }),
-            },
-            divide_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            quotient_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            remainder_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            mod_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            equals_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 51775,
-                    slope: 558,
-                }),
-            },
-            less_than_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 44749,
-                    slope: 541,
-                }),
-            },
-            less_than_equals_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 43285,
-                    slope: 552,
-                }),
-            },
-            append_byte_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 1000,
-                    slope: 173,
-                }),
-            },
-            cons_byte_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::LinearInY(LinearSize {
-                    intercept: 72010,
-                    slope: 178,
-                }),
-            },
-            slice_byte_string: CostingFun {
-                mem: ThreeArguments::LinearInZ(LinearSize {
-                    intercept: 4,
-                    slope: 0,
-                }),
-                cpu: ThreeArguments::LinearInZ(LinearSize {
-                    intercept: 20467,
-                    slope: 1,
-                }),
-            },
-            length_of_byte_string: CostingFun {
-                mem: OneArgument::ConstantCost(10),
-                cpu: OneArgument::ConstantCost(22100),
-            },
-            index_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(4),
-                cpu: TwoArguments::ConstantCost(13169),
-            },
-            equals_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::LinearOnDiagonal(ConstantOrLinear {
-                    constant: 24548,
-                    intercept: 29498,
-                    slope: 38,
-                }),
-            },
-            less_than_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 28999,
-                    slope: 74,
-                }),
-            },
-            less_than_equals_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 28999,
-                    slope: 74,
-                }),
-            },
-            sha2_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 270652,
-                    slope: 22588,
-                }),
-            },
-            sha3_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 1457325,
-                    slope: 64566,
-                }),
-            },
-            blake2b_224: CostingFun {
-                mem: OneArgument::ConstantCost(30000000000),
-                cpu: OneArgument::ConstantCost(30000000000),
-            },
-            blake2b_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 201305,
-                    slope: 8356,
-                }),
-            },
-            keccak_256: CostingFun {
-                mem: OneArgument::ConstantCost(30000000000),
-                cpu: OneArgument::ConstantCost(30000000000),
-            },
-            verify_ed25519_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(10),
-                cpu: ThreeArguments::LinearInY(LinearSize {
-                    intercept: 53384111,
-                    slope: 14333,
-                }),
-            },
-            verify_ecdsa_secp256k1_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(30000000000),
-                cpu: ThreeArguments::ConstantCost(30000000000),
-            },
-            verify_schnorr_secp256k1_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(30000000000),
-                cpu: ThreeArguments::LinearInY(LinearSize {
-                    intercept: 30000000000,
-                    slope: 30000000000,
-                }),
-            },
-            append_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 4,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 1000,
-                    slope: 59957,
-                }),
-            },
-            equals_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::LinearOnDiagonal(ConstantOrLinear {
-                    constant: 39184,
-                    intercept: 1000,
-                    slope: 60594,
-                }),
-            },
-            encode_utf8: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 4,
-                    slope: 2,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 1000,
-                    slope: 42921,
-                }),
-            },
-            decode_utf8: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 4,
-                    slope: 2,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 91189,
-                    slope: 769,
-                }),
-            },
-            if_then_else: CostingFun {
-                mem: ThreeArguments::ConstantCost(1),
-                cpu: ThreeArguments::ConstantCost(76049),
-            },
-            choose_unit: CostingFun {
-                mem: TwoArguments::ConstantCost(4),
-                cpu: TwoArguments::ConstantCost(61462),
-            },
-            trace: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(59498),
-            },
-            fst_pair: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(141895),
-            },
-            snd_pair: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(141992),
-            },
-            choose_list: CostingFun {
-                mem: ThreeArguments::ConstantCost(32),
-                cpu: ThreeArguments::ConstantCost(132994),
-            },
-            mk_cons: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(72362),
-            },
-            head_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(83150),
-            },
-            tail_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(81663),
-            },
-            null_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(74433),
-            },
-            choose_data: CostingFun {
-                mem: SixArguments::ConstantCost(32),
-                cpu: SixArguments::ConstantCost(94375),
-            },
-            constr_data: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(22151),
-            },
-            map_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(68246),
-            },
-            list_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(33852),
-            },
-            i_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(15299),
-            },
-            b_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(11183),
-            },
-            un_constr_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(24588),
-            },
-            un_map_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(24623),
-            },
-            un_list_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(25933),
-            },
-            un_i_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(20744),
-            },
-            un_b_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(20142),
-            },
-            equals_data: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 898148,
-                    slope: 27279,
-                }),
-            },
-            mk_pair_data: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(11546),
-            },
-            mk_nil_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(7243),
-            },
-            mk_nil_pair_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(7391),
-            },
-            serialise_data: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 30000000000,
-                    slope: 30000000000,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 30000000000,
-                    slope: 30000000000,
-                }),
-            },
-            bls12_381_g1_add: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_neg: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_scalar_mul: CostingFun {
-                mem: TwoArguments::ConstantCost(30000000000),
-                cpu: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_equal: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_compress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_uncompress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_hash_to_group: CostingFun {
-                mem: TwoArguments::ConstantCost(30000000000),
-                cpu: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_add: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_neg: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_scalar_mul: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_equal: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_compress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_uncompress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_hash_to_group: CostingFun {
-                mem: TwoArguments::ConstantCost(30000000000),
-                cpu: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_miller_loop: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_mul_ml_result: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_final_verify: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            integer_to_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            byte_string_to_integer: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            and_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            or_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            xor_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            complement_byte_string: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            read_bit: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            write_bits: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            replicate_byte: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            shift_byte_string: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            rotate_byte_string: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            count_set_bits: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            find_first_set_bit: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            ripemd_160: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            exp_mod_int: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-        }
-    }
+    pub fn v1() -> Self { unreachable!() 
 
-    pub fn v2() -> Self {
-        Self {
-            add_integer: CostingFun {
-                mem: TwoArguments::MaxSize(MaxSize {
-                    intercept: 1,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MaxSize(MaxSize {
-                    intercept: 100788,
-                    slope: 420,
-                }),
-            },
-            subtract_integer: CostingFun {
-                mem: TwoArguments::MaxSize(MaxSize {
-                    intercept: 1,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MaxSize(MaxSize {
-                    intercept: 100788,
-                    slope: 420,
-                }),
-            },
-            multiply_integer: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::MultipliedSizes(MultipliedSizes {
-                    intercept: 90434,
-                    slope: 519,
-                }),
-            },
-            divide_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            quotient_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            remainder_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            mod_integer: CostingFun {
-                mem: TwoArguments::SubtractedSizes(SubtractedSizes {
-                    intercept: 0,
-                    slope: 1,
-                    minimum: 1,
-                }),
-                cpu: TwoArguments::ConstAboveDiagonal(ConstantOrTwoArguments {
-                    constant: 85848,
-                    model: Box::new(TwoArguments::MultipliedSizes(MultipliedSizes {
-                        intercept: 228465,
-                        slope: 122,
-                    })),
-                }),
-            },
-            equals_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 51775,
-                    slope: 558,
-                }),
-            },
-            less_than_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 44749,
-                    slope: 541,
-                }),
-            },
-            less_than_equals_integer: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 43285,
-                    slope: 552,
-                }),
-            },
-            append_byte_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 1000,
-                    slope: 173,
-                }),
-            },
-            cons_byte_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 0,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::LinearInY(LinearSize {
-                    intercept: 72010,
-                    slope: 178,
-                }),
-            },
-            slice_byte_string: CostingFun {
-                mem: ThreeArguments::LinearInZ(LinearSize {
-                    intercept: 4,
-                    slope: 0,
-                }),
-                cpu: ThreeArguments::LinearInZ(LinearSize {
-                    intercept: 20467,
-                    slope: 1,
-                }),
-            },
-            length_of_byte_string: CostingFun {
-                mem: OneArgument::ConstantCost(10),
-                cpu: OneArgument::ConstantCost(22100),
-            },
-            index_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(4),
-                cpu: TwoArguments::ConstantCost(13169),
-            },
-            equals_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::LinearOnDiagonal(ConstantOrLinear {
-                    constant: 24548,
-                    intercept: 29498,
-                    slope: 38,
-                }),
-            },
-            less_than_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 28999,
-                    slope: 74,
-                }),
-            },
-            less_than_equals_byte_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 28999,
-                    slope: 74,
-                }),
-            },
-            sha2_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 270652,
-                    slope: 22588,
-                }),
-            },
-            sha3_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 1457325,
-                    slope: 64566,
-                }),
-            },
-            blake2b_256: CostingFun {
-                mem: OneArgument::ConstantCost(4),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 201305,
-                    slope: 8356,
-                }),
-            },
-            verify_ed25519_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(10),
-                cpu: ThreeArguments::LinearInY(LinearSize {
-                    intercept: 53384111,
-                    slope: 14333,
-                }),
-            },
-            verify_ecdsa_secp256k1_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(10),
-                cpu: ThreeArguments::ConstantCost(43053543),
-            },
-            verify_schnorr_secp256k1_signature: CostingFun {
-                mem: ThreeArguments::ConstantCost(10),
-                cpu: ThreeArguments::LinearInY(LinearSize {
-                    intercept: 43574283,
-                    slope: 26308,
-                }),
-            },
-            append_string: CostingFun {
-                mem: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 4,
-                    slope: 1,
-                }),
-                cpu: TwoArguments::AddedSizes(AddedSizes {
-                    intercept: 1000,
-                    slope: 59957,
-                }),
-            },
-            equals_string: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::LinearOnDiagonal(ConstantOrLinear {
-                    constant: 39184,
-                    intercept: 1000,
-                    slope: 60594,
-                }),
-            },
-            encode_utf8: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 4,
-                    slope: 2,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 1000,
-                    slope: 42921,
-                }),
-            },
-            decode_utf8: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 4,
-                    slope: 2,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 91189,
-                    slope: 769,
-                }),
-            },
-            if_then_else: CostingFun {
-                mem: ThreeArguments::ConstantCost(1),
-                cpu: ThreeArguments::ConstantCost(76049),
-            },
-            choose_unit: CostingFun {
-                mem: TwoArguments::ConstantCost(4),
-                cpu: TwoArguments::ConstantCost(61462),
-            },
-            trace: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(59498),
-            },
-            fst_pair: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(141895),
-            },
-            snd_pair: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(141992),
-            },
-            choose_list: CostingFun {
-                mem: ThreeArguments::ConstantCost(32),
-                cpu: ThreeArguments::ConstantCost(132994),
-            },
-            mk_cons: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(72362),
-            },
-            head_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(83150),
-            },
-            tail_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(81663),
-            },
-            null_list: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(74433),
-            },
-            choose_data: CostingFun {
-                mem: SixArguments::ConstantCost(32),
-                cpu: SixArguments::ConstantCost(94375),
-            },
-            constr_data: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(22151),
-            },
-            map_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(68246),
-            },
-            list_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(33852),
-            },
-            i_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(15299),
-            },
-            b_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(11183),
-            },
-            un_constr_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(24588),
-            },
-            un_map_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(24623),
-            },
-            un_list_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(25933),
-            },
-            un_i_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(20744),
-            },
-            un_b_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(20142),
-            },
-            equals_data: CostingFun {
-                mem: TwoArguments::ConstantCost(1),
-                cpu: TwoArguments::MinSize(MinSize {
-                    intercept: 898148,
-                    slope: 27279,
-                }),
-            },
-            mk_pair_data: CostingFun {
-                mem: TwoArguments::ConstantCost(32),
-                cpu: TwoArguments::ConstantCost(11546),
-            },
-            mk_nil_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(7243),
-            },
-            mk_nil_pair_data: CostingFun {
-                mem: OneArgument::ConstantCost(32),
-                cpu: OneArgument::ConstantCost(7391),
-            },
-            serialise_data: CostingFun {
-                mem: OneArgument::LinearCost(LinearSize {
-                    intercept: 0,
-                    slope: 2,
-                }),
-                cpu: OneArgument::LinearCost(LinearSize {
-                    intercept: 955506,
-                    slope: 213312,
-                }),
-            },
-            blake2b_224: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            keccak_256: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_add: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_neg: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_scalar_mul: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_equal: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g1_compress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_uncompress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g1_hash_to_group: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_add: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_neg: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_scalar_mul: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_equal: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_g2_compress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_uncompress: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            bls12_381_g2_hash_to_group: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_miller_loop: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_mul_ml_result: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            bls12_381_final_verify: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            integer_to_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            byte_string_to_integer: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            and_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            or_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            xor_byte_string: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            complement_byte_string: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            read_bit: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            write_bits: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-            replicate_byte: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            shift_byte_string: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            rotate_byte_string: CostingFun {
-                cpu: TwoArguments::ConstantCost(30000000000),
-                mem: TwoArguments::ConstantCost(30000000000),
-            },
-            count_set_bits: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            find_first_set_bit: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            ripemd_160: CostingFun {
-                cpu: OneArgument::ConstantCost(30000000000),
-                mem: OneArgument::ConstantCost(30000000000),
-            },
-            exp_mod_int: CostingFun {
-                cpu: ThreeArguments::ConstantCost(30000000000),
-                mem: ThreeArguments::ConstantCost(30000000000),
-            },
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn v2() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn v3() -> Self {
         Self {

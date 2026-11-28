@@ -21,10 +21,10 @@ use std::marker::PhantomData;
 ///
 /// assert_eq!(pi.count(), 10_000);
 /// ```
-pub fn empty<T: Send>() -> Empty<T> {
-    Empty {
-        marker: PhantomData,
-    }
+pub fn empty<T: Send>() -> Empty<T> { unreachable!() 
+
+
+
 }
 
 /// Iterator adaptor for [the `empty()` function].
@@ -35,17 +35,17 @@ pub struct Empty<T> {
 }
 
 impl<T> Clone for Empty<T> {
-    fn clone(&self) -> Self {
-        Empty {
-            marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Send> fmt::Debug for Empty<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Empty")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Send> ParallelIterator for Empty<T> {
@@ -54,33 +54,33 @@ impl<T: Send> ParallelIterator for Empty<T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.drive(consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(0)
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for Empty<T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        consumer.into_folder().complete()
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        0
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(EmptyProducer(PhantomData))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Private empty producer
@@ -90,19 +90,19 @@ impl<T: Send> Producer for EmptyProducer<T> {
     type Item = T;
     type IntoIter = std::iter::Empty<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        std::iter::empty()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        debug_assert_eq!(index, 0);
-        (self, EmptyProducer(PhantomData))
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<Self::Item>,
-    {
-        folder
-    }
+    { unreachable!() 
+
+}
 }

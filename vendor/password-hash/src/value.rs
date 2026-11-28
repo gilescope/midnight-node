@@ -49,15 +49,15 @@ impl<'a> Value<'a> {
 
     /// Parse a [`Value`] from the provided `str`, validating it according to
     /// the PHC string format's rules.
-    pub fn new(input: &'a str) -> Result<Self> {
-        if input.as_bytes().len() > Self::MAX_LENGTH {
-            return Err(Error::ParamValueInvalid(InvalidValue::TooLong));
-        }
+    pub fn new(input: &'a str) -> Result<Self> { unreachable!() 
 
-        // Check that the characters are permitted in a PHC parameter value.
-        assert_valid_value(input)?;
-        Ok(Self(input))
-    }
+
+
+
+
+
+
+}
 
     /// Attempt to decode a B64-encoded [`Value`], writing the decoded
     /// result into the provided buffer, and returning a slice of the buffer
@@ -68,29 +68,29 @@ impl<'a> Value<'a> {
     /// PHC string format specification.
     ///
     /// [1]: https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md#argon2-encoding
-    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> {
-        Ok(Encoding::B64.decode(self.as_str(), buf)?)
-    }
+    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
+
+}
 
     /// Borrow this value as a `str`.
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 
     /// Borrow this value as bytes.
-    pub fn as_bytes(&self) -> &'a [u8] {
-        self.as_str().as_bytes()
-    }
+    pub fn as_bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Get the length of this value in ASCII characters.
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Is this value empty?
-    pub fn is_empty(&self) -> bool {
-        self.as_str().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Attempt to parse this [`Value`] as a PHC-encoded decimal (i.e. integer).
     ///
@@ -120,90 +120,90 @@ impl<'a> Value<'a> {
     /// `value.as_str().parse::<i32>()`
     ///
     /// [1]: https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md#decimal-encoding
-    pub fn decimal(&self) -> Result<Decimal> {
-        let value = self.as_str();
+    pub fn decimal(&self) -> Result<Decimal> { unreachable!() 
 
-        // Empty strings aren't decimals
-        if value.is_empty() {
-            return Err(Error::ParamValueInvalid(InvalidValue::Malformed));
-        }
 
-        // Ensure all characters are digits
-        for c in value.chars() {
-            if !c.is_ascii_digit() {
-                return Err(Error::ParamValueInvalid(InvalidValue::InvalidChar(c)));
-            }
-        }
 
-        // Disallow leading zeroes
-        if value.starts_with('0') && value.len() > 1 {
-            return Err(Error::ParamValueInvalid(InvalidValue::InvalidFormat));
-        }
 
-        value.parse().map_err(|_| {
-            // In theory a value overflow should be the only potential error here.
-            // When `ParseIntError::kind` is stable it might be good to double check:
-            // <https://github.com/rust-lang/rust/issues/22639>
-            Error::ParamValueInvalid(InvalidValue::InvalidFormat)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Does this value parse successfully as a decimal?
-    pub fn is_decimal(&self) -> bool {
-        self.decimal().is_ok()
-    }
+    pub fn is_decimal(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> AsRef<str> for Value<'a> {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Value<'a> {
     type Error = Error;
 
-    fn try_from(input: &'a str) -> Result<Self> {
-        Self::new(input)
-    }
+    fn try_from(input: &'a str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<Value<'a>> for Decimal {
     type Error = Error;
 
-    fn try_from(value: Value<'a>) -> Result<Decimal> {
-        Decimal::try_from(&value)
-    }
+    fn try_from(value: Value<'a>) -> Result<Decimal> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&Value<'a>> for Decimal {
     type Error = Error;
 
-    fn try_from(value: &Value<'a>) -> Result<Decimal> {
-        value.decimal()
-    }
+    fn try_from(value: &Value<'a>) -> Result<Decimal> { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Display for Value<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Are all of the given bytes allowed in a [`Value`]?
-fn assert_valid_value(input: &str) -> Result<()> {
-    for c in input.chars() {
-        if !is_char_valid(c) {
-            return Err(Error::ParamValueInvalid(InvalidValue::InvalidChar(c)));
-        }
-    }
+fn assert_valid_value(input: &str) -> Result<()> { unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
 }
 
 /// Ensure the given ASCII character (i.e. byte) is allowed in a [`Value`].
-fn is_char_valid(c: char) -> bool {
-    matches!(c, 'A' ..= 'Z' | 'a'..='z' | '0'..='9' | '/' | '+' | '.' | '-')
+fn is_char_valid(c: char) -> bool { unreachable!() 
+
 }
 
 #[cfg(test)]

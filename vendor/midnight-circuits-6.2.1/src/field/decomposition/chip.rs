@@ -56,31 +56,31 @@ impl P2RDecompositionConfig {
     /// # Panics
     ///
     /// If the above condition does not hold.
-    pub fn new(native_config: &NativeConfig, pow2range_config: &Pow2RangeConfig) -> Self {
-        #[cfg(not(test))]
-        assert!(
-            native_config.value_cols[1..]
-                .iter()
-                .zip(pow2range_config.val_cols.iter())
-                .all(|(n_col, p2r_col)| n_col == p2r_col),
-            "DecompositionChip: Native and Pow2Range configs do not agree on the first {} columns",
-            pow2range_config.val_cols.len()
-        );
-        Self {
-            native_config: native_config.clone(),
-            pow2range_config: pow2range_config.clone(),
-        }
-    }
+    pub fn new(native_config: &NativeConfig, pow2range_config: &Pow2RangeConfig) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the native config used for the decomposition config
-    pub fn native_config(&self) -> &NativeConfig {
-        &self.native_config
-    }
+    pub fn native_config(&self) -> &NativeConfig { unreachable!() 
+
+}
 
     /// Returns the pow2range config used for the decomposition config
-    pub fn pow2range_config(&self) -> &Pow2RangeConfig {
-        &self.pow2range_config
-    }
+    pub fn pow2range_config(&self) -> &Pow2RangeConfig { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -103,13 +103,13 @@ impl<F: PrimeField> Chip<F> for P2RDecompositionChip<F> {
     type Config = P2RDecompositionConfig;
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+}
+
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> ComposableChip<F> for P2RDecompositionChip<F> {
@@ -432,41 +432,41 @@ impl<F: PrimeField> CoreDecompositionInstructions<F> for P2RDecompositionChip<F>
         layouter: &mut impl Layouter<F>,
         values: &[Value<F>],
         bit_length: usize,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        assert!(8 < F::NUM_BITS);
-        assert!(
-            bit_length <= 8,
-            "assign_many_small expects a bit_length <= 8"
-        );
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let mut assigned_values = Vec::with_capacity(values.len());
-        for chunk in values.chunks(self.pow2range_chip.config().val_cols.len()) {
-            let assigned_chunk: Vec<_> = layouter.assign_region(
-                || "assign_many_small",
-                |mut region| {
-                    let mut padded_chunk = chunk.to_vec();
-                    padded_chunk.resize(
-                        self.pow2range_chip.config().val_cols.len(),
-                        Value::known(F::ZERO),
-                    );
 
-                    self.pow2range_chip().assert_row_lower_than_2_pow_n(
-                        &mut region,
-                        bit_length,
-                        0,
-                    )?;
 
-                    padded_chunk
-                        .iter()
-                        .zip(self.config.pow2range_config.val_cols.iter())
-                        .map(|(value, col)| {
-                            region.assign_advice(|| "assign small", *col, 0, || *value)
-                        })
-                        .collect()
-                },
-            )?;
-            assigned_values.extend_from_slice(&assigned_chunk[..chunk.len()]);
-        }
-        Ok(assigned_values)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

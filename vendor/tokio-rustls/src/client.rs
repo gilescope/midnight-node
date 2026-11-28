@@ -31,10 +31,10 @@ impl TlsConnector {
     /// If you want to use 0-RTT,
     /// You must also set `ClientConfig.enable_early_data` to `true`.
     #[cfg(feature = "early-data")]
-    pub fn early_data(mut self, flag: bool) -> Self {
-        self.early_data = flag;
-        self
-    }
+    pub fn early_data(mut self, flag: bool) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn connect<IO>(&self, domain: ServerName<'static>, stream: IO) -> Connect<IO>
@@ -49,9 +49,9 @@ impl TlsConnector {
     where
         IO: AsyncRead + AsyncWrite + Unpin,
         F: FnOnce(&mut ClientConnection),
-    {
-        self.connect_impl(domain, stream, None, f)
-    }
+    { unreachable!() 
+
+}
 
     fn connect_impl<IO, F>(
         &self,
@@ -100,17 +100,17 @@ impl TlsConnector {
         }))
     }
 
-    pub fn with_alpn(&self, alpn_protocols: Vec<Vec<u8>>) -> TlsConnectorWithAlpn<'_> {
-        TlsConnectorWithAlpn {
-            inner: self,
-            alpn_protocols,
-        }
-    }
+    pub fn with_alpn(&self, alpn_protocols: Vec<Vec<u8>>) -> TlsConnectorWithAlpn<'_> { unreachable!() 
+
+
+
+
+}
 
     /// Get a read-only reference to underlying config
-    pub fn config(&self) -> &Arc<ClientConfig> {
-        &self.inner
-    }
+    pub fn config(&self) -> &Arc<ClientConfig> { unreachable!() 
+
+}
 }
 
 impl From<Arc<ClientConfig>> for TlsConnector {
@@ -133,20 +133,20 @@ impl TlsConnectorWithAlpn<'_> {
     pub fn connect<IO>(self, domain: ServerName<'static>, stream: IO) -> Connect<IO>
     where
         IO: AsyncRead + AsyncWrite + Unpin,
-    {
-        self.inner
-            .connect_impl(domain, stream, Some(self.alpn_protocols), |_| ())
-    }
+    { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn connect_with<IO, F>(self, domain: ServerName<'static>, stream: IO, f: F) -> Connect<IO>
     where
         IO: AsyncRead + AsyncWrite + Unpin,
         F: FnOnce(&mut ClientConnection),
-    {
-        self.inner
-            .connect_impl(domain, stream, Some(self.alpn_protocols), f)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Future returned from `TlsConnector::connect` which will resolve
@@ -155,27 +155,27 @@ pub struct Connect<IO>(MidHandshake<TlsStream<IO>>);
 
 impl<IO> Connect<IO> {
     #[inline]
-    pub fn into_fallible(self) -> FallibleConnect<IO> {
-        FallibleConnect(self.0)
-    }
+    pub fn into_fallible(self) -> FallibleConnect<IO> { unreachable!() 
 
-    pub fn get_ref(&self) -> Option<&IO> {
-        match &self.0 {
-            MidHandshake::Handshaking(sess) => Some(sess.get_ref().0),
-            MidHandshake::SendAlert { io, .. } => Some(io),
-            MidHandshake::Error { io, .. } => Some(io),
-            MidHandshake::End => None,
-        }
-    }
+}
 
-    pub fn get_mut(&mut self) -> Option<&mut IO> {
-        match &mut self.0 {
-            MidHandshake::Handshaking(sess) => Some(sess.get_mut().0),
-            MidHandshake::SendAlert { io, .. } => Some(io),
-            MidHandshake::Error { io, .. } => Some(io),
-            MidHandshake::End => None,
-        }
-    }
+    pub fn get_ref(&self) -> Option<&IO> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn get_mut(&mut self) -> Option<&mut IO> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin> Future for Connect<IO> {
@@ -191,9 +191,9 @@ impl<IO: AsyncRead + AsyncWrite + Unpin> Future for FallibleConnect<IO> {
     type Output = Result<TlsStream<IO>, (io::Error, IO)>;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Like [Connect], but returns `IO` on failure.
@@ -219,14 +219,14 @@ impl<IO> TlsStream<IO> {
     }
 
     #[inline]
-    pub fn get_mut(&mut self) -> (&mut IO, &mut ClientConnection) {
-        (&mut self.io, &mut self.session)
-    }
+    pub fn get_mut(&mut self) -> (&mut IO, &mut ClientConnection) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn into_inner(self) -> (IO, ClientConnection) {
-        (self.io, self.session)
-    }
+    pub fn into_inner(self) -> (IO, ClientConnection) { unreachable!() 
+
+}
 }
 
 #[cfg(unix)]
@@ -279,22 +279,22 @@ impl<IO> TlsStream<IO>
 where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
-    fn poll_early_data(&mut self, cx: &mut Context<'_>) {
-        // In the EarlyData state, we have not really established a Tls connection.
-        // Before writing data through `AsyncWrite` and completing the tls handshake,
-        // we ignore read readiness and return to pending.
-        //
-        // In order to avoid event loss,
-        // we need to register a waker and wake it up after tls is connected.
-        if self
-            .early_waker
-            .as_ref()
-            .filter(|waker| cx.waker().will_wake(waker))
-            .is_none()
-        {
-            self.early_waker = Some(cx.waker().clone());
-        }
-    }
+    fn poll_early_data(&mut self, cx: &mut Context<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<IO> AsyncRead for TlsStream<IO>
@@ -487,58 +487,58 @@ fn poll_handle_early_data<IO>(
 ) -> Poll<io::Result<usize>>
 where
     IO: AsyncRead + AsyncWrite + Unpin,
-{
-    if let TlsState::EarlyData(pos, data) = state {
-        use std::io::Write;
+{ unreachable!() 
 
-        // write early data
-        if let Some(mut early_data) = stream.session.early_data() {
-            let mut written = 0;
 
-            for buf in bufs {
-                if buf.is_empty() {
-                    continue;
-                }
 
-                let len = match early_data.write(buf) {
-                    Ok(0) => break,
-                    Ok(n) => n,
-                    Err(err) => return Poll::Ready(Err(err)),
-                };
 
-                written += len;
-                data.extend_from_slice(&buf[..len]);
 
-                if len < buf.len() {
-                    break;
-                }
-            }
 
-            if written != 0 {
-                return Poll::Ready(Ok(written));
-            }
-        }
 
-        // complete handshake
-        while stream.session.is_handshaking() {
-            ready!(stream.handshake(cx))?;
-        }
 
-        // write early data (fallback)
-        if !stream.session.is_early_data_accepted() {
-            while *pos < data.len() {
-                let len = ready!(stream.as_mut_pin().poll_write(cx, &data[*pos..]))?;
-                *pos += len;
-            }
-        }
 
-        // end
-        *state = TlsState::Stream;
 
-        if let Some(waker) = early_waker.take() {
-            waker.wake();
-        }
-    }
 
-    Poll::Ready(Ok(0))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -33,12 +33,12 @@ impl<'a, S: 'a + ToOwned + ?Sized> Clone for AnsiGenericString<'a, S>
 where
     <S as ToOwned>::Owned: fmt::Debug,
 {
-    fn clone(&self) -> AnsiGenericString<'a, S> {
-        AnsiGenericString {
-            style: self.style,
-            string: self.string.clone(),
-        }
-    }
+    fn clone(&self) -> AnsiGenericString<'a, S> { unreachable!() 
+
+
+
+
+}
 }
 
 // You might think that the hand-written Clone impl above is the same as the
@@ -94,12 +94,12 @@ where
     I: Into<Cow<'a, S>>,
     <S as ToOwned>::Owned: fmt::Debug,
 {
-    fn from(input: I) -> AnsiGenericString<'a, S> {
-        AnsiGenericString {
-            string: input.into(),
-            style: Style::default(),
-        }
-    }
+    fn from(input: I) -> AnsiGenericString<'a, S> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, S: 'a + ToOwned + ?Sized> AnsiGenericString<'a, S>
@@ -107,9 +107,9 @@ where
     <S as ToOwned>::Owned: fmt::Debug,
 {
     /// Directly access the style
-    pub fn style_ref(&self) -> &Style {
-        &self.style
-    }
+    pub fn style_ref(&self) -> &Style { unreachable!() 
+
+}
 
     /// Directly access the style mutably
     pub fn style_ref_mut(&mut self) -> &mut Style {
@@ -131,8 +131,8 @@ pub type AnsiStrings<'a> = AnsiGenericStrings<'a, str>;
 
 /// A function to construct an `AnsiStrings` instance.
 #[allow(non_snake_case)]
-pub fn AnsiStrings<'a>(arg: &'a [AnsiString<'a>]) -> AnsiStrings<'a> {
-    AnsiGenericStrings(arg)
+pub fn AnsiStrings<'a>(arg: &'a [AnsiString<'a>]) -> AnsiStrings<'a> { unreachable!() 
+
 }
 
 /// A set of `AnsiByteString`s collected together, in order to be
@@ -141,8 +141,8 @@ pub type AnsiByteStrings<'a> = AnsiGenericStrings<'a, [u8]>;
 
 /// A function to construct an `AnsiByteStrings` instance.
 #[allow(non_snake_case)]
-pub fn AnsiByteStrings<'a>(arg: &'a [AnsiByteString<'a>]) -> AnsiByteStrings<'a> {
-    AnsiGenericStrings(arg)
+pub fn AnsiByteStrings<'a>(arg: &'a [AnsiByteString<'a>]) -> AnsiByteStrings<'a> { unreachable!() 
+
 }
 
 // ---- paint functions ----
@@ -196,10 +196,10 @@ impl<'a> fmt::Display for AnsiString<'a> {
 impl<'a> AnsiByteString<'a> {
     /// Write an `AnsiByteString` to an `io::Write`.  This writes the escape
     /// sequences for the associated `Style` around the bytes.
-    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> {
-        let w: &mut dyn io::Write = w;
-        self.write_to_any(w)
-    }
+    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 impl<'a, S: 'a + ToOwned + ?Sized> AnsiGenericString<'a, S>
@@ -217,20 +217,20 @@ where
 // ---- writers for combined ANSI strings ----
 
 impl<'a> fmt::Display for AnsiStrings<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let f: &mut dyn fmt::Write = f;
-        self.write_to_any(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<'a> AnsiByteStrings<'a> {
     /// Write `AnsiByteStrings` to an `io::Write`.  This writes the minimal
     /// escape sequences for the associated `Style`s around each set of
     /// bytes.
-    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> {
-        let w: &mut dyn io::Write = w;
-        self.write_to_any(w)
-    }
+    pub fn write_to<W: io::Write>(&self, w: &mut W) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 impl<'a, S: 'a + ToOwned + ?Sized + PartialEq> AnsiGenericStrings<'a, S>
@@ -238,38 +238,38 @@ where
     <S as ToOwned>::Owned: fmt::Debug,
     &'a S: AsRef<[u8]>,
 {
-    fn write_to_any<W: AnyWrite<Wstr = S> + ?Sized>(&self, w: &mut W) -> Result<(), W::Error> {
-        use self::Difference::*;
+    fn write_to_any<W: AnyWrite<Wstr = S> + ?Sized>(&self, w: &mut W) -> Result<(), W::Error> { unreachable!() 
 
-        let first = match self.0.first() {
-            None => return Ok(()),
-            Some(f) => f,
-        };
 
-        write!(w, "{}", first.style.prefix())?;
-        w.write_str(first.string.as_ref())?;
 
-        for window in self.0.windows(2) {
-            match Difference::between(&window[0].style, &window[1].style) {
-                ExtraStyles(style) => write!(w, "{}", style.prefix())?,
-                Reset => write!(w, "{}{}", RESET, window[1].style.prefix())?,
-                Empty => { /* Do nothing! */ }
-            }
 
-            w.write_str(&window[1].string)?;
-        }
 
-        // Write the final reset string after all of the AnsiStrings have been
-        // written, *except* if the last one has no styles, because it would
-        // have already been written by this point.
-        if let Some(last) = self.0.last() {
-            if !last.style.is_plain() {
-                write!(w, "{}", RESET)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ---- tests ----

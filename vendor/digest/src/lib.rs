@@ -86,10 +86,10 @@ pub trait Update {
     fn chain(mut self, data: impl AsRef<[u8]>) -> Self
     where
         Self: Sized,
-    {
-        self.update(data.as_ref());
-        self
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Trait for hash functions with fixed-size output.
@@ -113,11 +113,11 @@ pub trait FixedOutputReset: FixedOutput + Reset {
 
     /// Retrieve result and reset the hasher state.
     #[inline]
-    fn finalize_fixed_reset(&mut self) -> Output<Self> {
-        let mut out = Default::default();
-        self.finalize_into_reset(&mut out);
-        out
-    }
+    fn finalize_fixed_reset(&mut self) -> Output<Self> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for reader types which are used to extract extendable output
@@ -133,11 +133,11 @@ pub trait XofReader {
     /// `Box<[u8]>` is used instead of `Vec<u8>` to save stack space, since
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
-    fn read_boxed(&mut self, n: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; n].into_boxed_slice();
-        self.read(&mut buf);
-        buf
-    }
+    fn read_boxed(&mut self, n: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with extendable-output (XOF).
@@ -149,19 +149,19 @@ pub trait ExtendableOutput: Sized + Update {
     fn finalize_xof(self) -> Self::Reader;
 
     /// Finalize XOF and write result into `out`.
-    fn finalize_xof_into(self, out: &mut [u8]) {
-        self.finalize_xof().read(out);
-    }
+    fn finalize_xof_into(self, out: &mut [u8]) { unreachable!() 
+
+}
 
     /// Compute hash of `data` and write it into `output`.
     fn digest_xof(input: impl AsRef<[u8]>, output: &mut [u8])
     where
         Self: Default,
-    {
-        let mut hasher = Self::default();
-        hasher.update(input.as_ref());
-        hasher.finalize_xof().read(output);
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Retrieve result into a boxed slice of the specified size and consume
     /// the hasher.
@@ -169,11 +169,11 @@ pub trait ExtendableOutput: Sized + Update {
     /// `Box<[u8]>` is used instead of `Vec<u8>` to save stack space, since
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
-    fn finalize_boxed(self, output_size: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; output_size].into_boxed_slice();
-        self.finalize_xof().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed(self, output_size: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with extendable-output (XOF) able to reset themselves.
@@ -182,9 +182,9 @@ pub trait ExtendableOutputReset: ExtendableOutput + Reset {
     fn finalize_xof_reset(&mut self) -> Self::Reader;
 
     /// Finalize XOF, write result into `out`, and reset the hasher state.
-    fn finalize_xof_reset_into(&mut self, out: &mut [u8]) {
-        self.finalize_xof_reset().read(out);
-    }
+    fn finalize_xof_reset_into(&mut self, out: &mut [u8]) { unreachable!() 
+
+}
 
     /// Retrieve result into a boxed slice of the specified size and reset
     /// the hasher state.
@@ -192,11 +192,11 @@ pub trait ExtendableOutputReset: ExtendableOutput + Reset {
     /// `Box<[u8]>` is used instead of `Vec<u8>` to save stack space, since
     /// they have size of 2 and 3 words respectively.
     #[cfg(feature = "alloc")]
-    fn finalize_boxed_reset(&mut self, output_size: usize) -> Box<[u8]> {
-        let mut buf = vec![0u8; output_size].into_boxed_slice();
-        self.finalize_xof_reset().read(&mut buf);
-        buf
-    }
+    fn finalize_boxed_reset(&mut self, output_size: usize) -> Box<[u8]> { unreachable!() 
+
+
+
+}
 }
 
 /// Trait for hash functions with customization string for domain separation.
@@ -221,9 +221,9 @@ pub trait TryCustomizedInit: Sized {
 impl<T: CustomizedInit> TryCustomizedInit for T {
     type Error = core::convert::Infallible;
 
-    fn try_new_customized(customization: &[u8]) -> Result<Self, Self::Error> {
-        Ok(Self::new_customized(customization))
-    }
+    fn try_new_customized(customization: &[u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Types with a certain collision resistance.
@@ -241,9 +241,9 @@ pub trait CollisionResistance {
 pub struct InvalidOutputSize;
 
 impl fmt::Display for InvalidOutputSize {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("invalid output size")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidOutputSize {}
@@ -253,9 +253,9 @@ impl core::error::Error for InvalidOutputSize {}
 pub struct InvalidBufferSize;
 
 impl fmt::Display for InvalidBufferSize {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("invalid buffer length")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidBufferSize {}

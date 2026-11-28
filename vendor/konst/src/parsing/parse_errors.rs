@@ -111,14 +111,14 @@ impl<'a> ParseError<'a> {
 }
 
 impl<'a> Display for ParseError<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.error_for_direction())?;
-        Display::fmt(&self.offset(), f)?;
-        f.write_str(" byte offset")?;
-        f.write_str(self.error_suffix())?;
-        f.write_str(self.extra_message())?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 const _: () = {
@@ -176,15 +176,15 @@ const _: () = {
     }
 
     impl fmt::Debug for ParseError<'_> {
-        fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-            fmt.debug_struct("ParseError")
-                .field("start_offset", &self.start_offset)
-                .field("end_offset", &self.end_offset)
-                .field("direction", &self.direction)
-                .field("kind", &self.kind)
-                .field("extra_message", &self.extra_message)
-                .finish()
-        }
+        fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     ////////

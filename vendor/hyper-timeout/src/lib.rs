@@ -39,15 +39,15 @@ where
     T::Error: Into<BoxError>,
 {
     /// Construct a new TimeoutConnector with a given connector implementing the `Connect` trait
-    pub fn new(connector: T) -> Self {
-        TimeoutConnector {
-            connector,
-            connect_timeout: None,
-            read_timeout: None,
-            write_timeout: None,
-            reset_reader_on_write: false,
-        }
-    }
+    pub fn new(connector: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Service<Uri> for TimeoutConnector<T>
@@ -62,40 +62,40 @@ where
     #[allow(clippy::type_complexity)]
     type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.connector.poll_ready(cx).map_err(Into::into)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, dst: Uri) -> Self::Future {
-        let connect_timeout = self.connect_timeout;
-        let read_timeout = self.read_timeout;
-        let write_timeout = self.write_timeout;
-        let reset_reader_on_write = self.reset_reader_on_write;
-        let connecting = self.connector.call(dst);
+}
 
-        let fut = async move {
-            let mut stream = match connect_timeout {
-                None => {
-                    let io = connecting.await.map_err(Into::into)?;
-                    TimeoutStream::new(io)
-                }
-                Some(connect_timeout) => {
-                    let timeout = timeout(connect_timeout, connecting);
-                    let connecting = timeout
-                        .await
-                        .map_err(|e| io::Error::new(io::ErrorKind::TimedOut, e))?;
-                    let io = connecting.map_err(Into::into)?;
-                    TimeoutStream::new(io)
-                }
-            };
-            stream.set_read_timeout(read_timeout);
-            stream.set_write_timeout(write_timeout);
-            stream.set_reset_reader_on_write(reset_reader_on_write);
-            Ok(Box::pin(stream))
-        };
+    fn call(&mut self, dst: Uri) -> Self::Future { unreachable!() 
 
-        Box::pin(fut)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> TimeoutConnector<T> {
@@ -103,34 +103,34 @@ impl<T> TimeoutConnector<T> {
     ///
     /// Default is no timeout.
     #[inline]
-    pub fn set_connect_timeout(&mut self, val: Option<Duration>) {
-        self.connect_timeout = val;
-    }
+    pub fn set_connect_timeout(&mut self, val: Option<Duration>) { unreachable!() 
+
+}
 
     /// Set the timeout for the response.
     ///
     /// Default is no timeout.
     #[inline]
-    pub fn set_read_timeout(&mut self, val: Option<Duration>) {
-        self.read_timeout = val;
-    }
+    pub fn set_read_timeout(&mut self, val: Option<Duration>) { unreachable!() 
+
+}
 
     /// Set the timeout for the request.
     ///
     /// Default is no timeout.
     #[inline]
-    pub fn set_write_timeout(&mut self, val: Option<Duration>) {
-        self.write_timeout = val;
-    }
+    pub fn set_write_timeout(&mut self, val: Option<Duration>) { unreachable!() 
+
+}
 
     /// Reset on the reader timeout on write
     ///
     /// This will reset the reader timeout when a write is done through the
     /// the TimeoutReader. This is useful when you don't want to trigger
     /// a reader timeout while writes are still be accepted.
-    pub fn set_reset_reader_on_write(&mut self, reset: bool) {
-        self.reset_reader_on_write = reset;
-    }
+    pub fn set_reset_reader_on_write(&mut self, reset: bool) { unreachable!() 
+
+}
 }
 
 impl<T> Connection for TimeoutConnector<T>
@@ -140,9 +140,9 @@ where
     T::Future: Send + 'static,
     T::Error: Into<BoxError>,
 {
-    fn connected(&self) -> Connected {
-        self.connector.connected()
-    }
+    fn connected(&self) -> Connected { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

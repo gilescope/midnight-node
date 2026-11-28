@@ -254,18 +254,18 @@ impl<T> Slab<T> {
 
     /// Construct a new, empty slab.
     #[inline]
-    pub fn new() -> Self {
-        Slab::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Construct a new, empty slab, pre-reserving space for at least `capacity`
     /// elements.
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        let mut slab = Self::new();
-        slab.reserve(capacity);
-        slab
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+}
 
     /// Ensure that there is space for at least `additional` elements in this
     /// slab.
@@ -365,10 +365,10 @@ impl<T> Slab<T> {
 
     /// Get the `Id` that will be returned for the next allocation in this slab.
     #[inline]
-    pub fn next_id(&self) -> Id {
-        let index = self.free.unwrap_or_else(|| EntryIndex::new(self.len()));
-        Id(index)
-    }
+    pub fn next_id(&self) -> Id { unreachable!() 
+
+
+}
 
     #[inline(never)]
     #[cold]

@@ -41,9 +41,9 @@ impl Symbol {
     }
 
     #[cfg_attr(proc_macro, expect(dead_code))]
-    pub(crate) fn contains(&self, ch: char) -> bool {
-        self.0.contains(ch)
-    }
+    pub(crate) fn contains(&self, ch: char) -> bool { unreachable!() 
+
+}
 }
 
 pub(crate) trait Segment {
@@ -83,10 +83,10 @@ impl Segment for Namespace {
 }
 
 impl Segment for Pair {
-    fn write(&self, symbol: &mut Symbol) {
-        self.namespace.write(symbol);
-        self.cxx.write(symbol);
-    }
+    fn write(&self, symbol: &mut Symbol) { unreachable!() 
+
+
+}
 }
 
 impl Segment for ForeignName {

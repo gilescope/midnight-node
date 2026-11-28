@@ -137,9 +137,9 @@ pub struct ImportedState<B: BlockT> {
 }
 
 impl<B: BlockT> std::fmt::Debug for ImportedState<B> {
-	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
-		fmt.debug_struct("ImportedState").field("block", &self.block).finish()
-	}
+	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Defines how a new state is computed for a given imported block.
@@ -155,14 +155,14 @@ pub enum StateAction<Block: BlockT> {
 }
 
 impl<Block: BlockT> std::fmt::Debug for StateAction<Block> {
-	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
-		match self {
-			Self::ApplyChanges(_) => fmt.write_str("ApplyChanges(..)"),
-			Self::Execute => fmt.write_str("Execute"),
-			Self::ExecuteIfPossible => fmt.write_str("ExecuteIfPossible"),
-			Self::Skip => fmt.write_str("Skip"),
-		}
-	}
+	fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Block: BlockT> StateAction<Block> {
@@ -179,26 +179,26 @@ impl<Block: BlockT> StateAction<Block> {
 	/// Returns as storage changes.
 	pub fn as_storage_changes(
 		&self,
-	) -> Option<&sp_state_machine::StorageChanges<HashingFor<Block>>> {
-		match self {
-			StateAction::ApplyChanges(StorageChanges::Changes(changes)) => Some(&changes),
-			_ => None,
-		}
-	}
+	) -> Option<&sp_state_machine::StorageChanges<HashingFor<Block>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Block: BlockT> From<StorageChanges<Block>> for StateAction<Block> {
-	fn from(value: StorageChanges<Block>) -> Self {
-		Self::ApplyChanges(value)
-	}
+	fn from(value: StorageChanges<Block>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> From<sp_state_machine::StorageChanges<HashingFor<Block>>>
 	for StateAction<Block>
 {
-	fn from(value: sp_state_machine::StorageChanges<HashingFor<Block>>) -> Self {
-		Self::ApplyChanges(StorageChanges::Changes(value))
-	}
+	fn from(value: sp_state_machine::StorageChanges<HashingFor<Block>>) -> Self { unreachable!() 
+
+}
 }
 
 /// Data required to import a Block.
@@ -331,22 +331,22 @@ impl<Block: BlockT> BlockImportParams<Block> {
 	}
 
 	/// Get a reference to a given intermediate.
-	pub fn get_intermediate<T: 'static>(&self, key: &[u8]) -> Result<&T, Error> {
-		self.intermediates
-			.get(key)
-			.ok_or(Error::NoIntermediate)?
-			.downcast_ref::<T>()
-			.ok_or(Error::InvalidIntermediate)
-	}
+	pub fn get_intermediate<T: 'static>(&self, key: &[u8]) -> Result<&T, Error> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get a mutable reference to a given intermediate.
-	pub fn get_intermediate_mut<T: 'static>(&mut self, key: &[u8]) -> Result<&mut T, Error> {
-		self.intermediates
-			.get_mut(key)
-			.ok_or(Error::NoIntermediate)?
-			.downcast_mut::<T>()
-			.ok_or(Error::InvalidIntermediate)
-	}
+	pub fn get_intermediate_mut<T: 'static>(&mut self, key: &[u8]) -> Result<&mut T, Error> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Check if this block contains state import action
 	pub fn with_state(&self) -> bool {

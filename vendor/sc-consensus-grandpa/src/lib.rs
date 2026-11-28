@@ -161,9 +161,9 @@ use std::marker::PhantomData;
 pub struct GrandpaPruningFilter;
 
 impl sc_client_db::PruningFilter for GrandpaPruningFilter {
-	fn should_retain(&self, justifications: &sp_runtime::Justifications) -> bool {
-		justifications.get(GRANDPA_ENGINE_ID).is_some()
-	}
+	fn should_retain(&self, justifications: &sp_runtime::Justifications) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -434,20 +434,20 @@ impl<H, N> From<finality_grandpa::Error> for CommandOrError<H, N> {
 }
 
 impl<H, N> From<VoterCommand<H, N>> for CommandOrError<H, N> {
-	fn from(e: VoterCommand<H, N>) -> Self {
-		CommandOrError::VoterCommand(e)
-	}
+	fn from(e: VoterCommand<H, N>) -> Self { unreachable!() 
+
+}
 }
 
 impl<H: fmt::Debug, N: fmt::Debug> ::std::error::Error for CommandOrError<H, N> {}
 
 impl<H, N> fmt::Display for CommandOrError<H, N> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match *self {
-			CommandOrError::Error(ref e) => write!(f, "{}", e),
-			CommandOrError::VoterCommand(ref cmd) => write!(f, "{}", cmd),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Link between the block importer and the background voter.

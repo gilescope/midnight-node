@@ -114,21 +114,21 @@ impl Length {
     ///
     /// # Errors
     /// Returns an error if an overflow occurred computing the length.
-    pub fn for_tlv(self, tag: Tag) -> Result<Self> {
-        tag.encoded_len()? + self.encoded_len()? + self
-    }
+    pub fn for_tlv(self, tag: Tag) -> Result<Self> { unreachable!() 
+
+}
 
     /// Perform saturating addition of two lengths.
     #[must_use]
-    pub fn saturating_add(self, rhs: Self) -> Self {
-        Self::new(self.inner.saturating_add(rhs.inner))
-    }
+    pub fn saturating_add(self, rhs: Self) -> Self { unreachable!() 
+
+}
 
     /// Perform saturating subtraction of two lengths.
     #[must_use]
-    pub fn saturating_sub(self, rhs: Self) -> Self {
-        Self::new(self.inner.saturating_sub(rhs.inner))
-    }
+    pub fn saturating_sub(self, rhs: Self) -> Self { unreachable!() 
+
+}
 
     /// If the length is indefinite, compute a length with the EOC marker removed
     /// (i.e. the final two bytes `00 00`).
@@ -137,20 +137,20 @@ impl Length {
     ///
     /// This method notably preserves the `indefinite` flag when performing arithmetic.
     #[cfg(feature = "ber")]
-    pub(crate) fn sans_eoc(self) -> Self {
-        if self.indefinite {
-            // We expect EOC to be present when this is called.
-            debug_assert!(self >= Self::EOC_LEN);
+    pub(crate) fn sans_eoc(self) -> Self { unreachable!() 
 
-            Self {
-                inner: self.saturating_sub(Self::EOC_LEN).inner,
-                indefinite: true,
-            }
-        } else {
-            // Return DER length
-            self
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get initial octet of the encoded length (if one is required).
     ///
@@ -164,211 +164,211 @@ impl Length {
     /// >    length octets, as an unsigned binary integer with bit 7 as the
     /// >    most significant bit;
     /// > c) the value 11111111₂ shall not be used.
-    fn initial_octet(self) -> Option<u8> {
-        match self.inner {
-            0x80..=0xFF => Some(0x81),
-            0x100..=0xFFFF => Some(0x82),
-            0x10000..=0xFFFFFF => Some(0x83),
-            0x1000000..=0xFFFFFFFF => Some(0x84),
-            _ => None,
-        }
-    }
+    fn initial_octet(self) -> Option<u8> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Add for Length {
     type Output = Result<Self>;
 
-    fn add(self, other: Self) -> Result<Self> {
-        self.inner
-            .checked_add(other.inner)
-            .ok_or_else(|| ErrorKind::Overflow.into())
-            .map(Self::new)
-    }
+    fn add(self, other: Self) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Add<u8> for Length {
     type Output = Result<Self>;
 
-    fn add(self, other: u8) -> Result<Self> {
-        self + Length::from(other)
-    }
+    fn add(self, other: u8) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Add<u16> for Length {
     type Output = Result<Self>;
 
-    fn add(self, other: u16) -> Result<Self> {
-        self + Length::from(other)
-    }
+    fn add(self, other: u16) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Add<u32> for Length {
     type Output = Result<Self>;
 
-    fn add(self, other: u32) -> Result<Self> {
-        self + Length::from(other)
-    }
+    fn add(self, other: u32) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Add<usize> for Length {
     type Output = Result<Self>;
 
-    fn add(self, other: usize) -> Result<Self> {
-        self + Length::try_from(other)?
-    }
+    fn add(self, other: usize) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Add<Length> for Result<Length> {
     type Output = Self;
 
-    fn add(self, other: Length) -> Self {
-        self? + other
-    }
+    fn add(self, other: Length) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub for Length {
     type Output = Result<Self>;
 
-    fn sub(self, other: Length) -> Result<Self> {
-        self.inner
-            .checked_sub(other.inner)
-            .ok_or_else(|| ErrorKind::Overflow.into())
-            .map(Self::new)
-    }
+    fn sub(self, other: Length) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Sub<Length> for Result<Length> {
     type Output = Self;
 
-    fn sub(self, other: Length) -> Self {
-        self? - other
-    }
+    fn sub(self, other: Length) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u8> for Length {
-    fn from(len: u8) -> Length {
-        Length::new(len.into())
-    }
+    fn from(len: u8) -> Length { unreachable!() 
+
+}
 }
 
 impl From<u16> for Length {
-    fn from(len: u16) -> Length {
-        Length::new(len.into())
-    }
+    fn from(len: u16) -> Length { unreachable!() 
+
+}
 }
 
 impl From<u32> for Length {
-    fn from(len: u32) -> Length {
-        Length::new(len)
-    }
+    fn from(len: u32) -> Length { unreachable!() 
+
+}
 }
 
 impl From<Length> for u32 {
-    fn from(length: Length) -> u32 {
-        length.inner
-    }
+    fn from(length: Length) -> u32 { unreachable!() 
+
+}
 }
 
 impl TryFrom<usize> for Length {
     type Error = Error;
 
-    fn try_from(len: usize) -> Result<Length> {
-        Length::new_usize(len)
-    }
+    fn try_from(len: usize) -> Result<Length> { unreachable!() 
+
+}
 }
 
 impl TryFrom<Length> for usize {
     type Error = Error;
 
-    fn try_from(len: Length) -> Result<usize> {
-        len.inner.try_into().map_err(|_| ErrorKind::Overflow.into())
-    }
+    fn try_from(len: Length) -> Result<usize> { unreachable!() 
+
+}
 }
 
 impl<'a> Decode<'a> for Length {
     type Error = Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Length> {
-        match reader.read_byte()? {
-            len if len < INDEFINITE_LENGTH_OCTET => Ok(len.into()),
-            // Note: per X.690 Section 8.1.3.6.1 the byte 0x80 encodes indefinite lengths
-            INDEFINITE_LENGTH_OCTET => match reader.encoding_rules() {
-                // Indefinite lengths are allowed when decoding BER
-                #[cfg(feature = "ber")]
-                EncodingRules::Ber => indefinite::decode_indefinite_length(&mut reader.clone()),
-                // Indefinite lengths are disallowed when decoding DER
-                EncodingRules::Der => Err(reader.error(ErrorKind::IndefiniteLength)),
-            },
-            // 1-4 byte variable-sized length prefix
-            tag @ 0x81..=0x84 => {
-                let nbytes = tag
-                    .checked_sub(0x80)
-                    .ok_or_else(|| reader.error(ErrorKind::Overlength))?
-                    as usize;
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Length> { unreachable!() 
 
-                debug_assert!(nbytes <= 4);
 
-                let mut decoded_len = 0u32;
-                for _ in 0..nbytes {
-                    decoded_len = decoded_len
-                        .checked_shl(8)
-                        .ok_or_else(|| reader.error(ErrorKind::Overflow))?
-                        | u32::from(reader.read_byte()?);
-                }
 
-                let length = Length::from(decoded_len);
 
-                // X.690 Section 10.1: DER lengths must be encoded with a minimum
-                // number of octets
-                if length.initial_octet() == Some(tag) {
-                    Ok(length)
-                } else {
-                    Err(reader.error(ErrorKind::Overlength))
-                }
-            }
-            _ => {
-                // We specialize to a maximum 4-byte length (including initial octet)
-                Err(reader.error(ErrorKind::Overlength))
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Length {
-    fn encoded_len(&self) -> Result<Length> {
-        match self.inner {
-            0..=0x7F => Ok(Length::new(1)),
-            0x80..=0xFF => Ok(Length::new(2)),
-            0x100..=0xFFFF => Ok(Length::new(3)),
-            0x10000..=0xFFFFFF => Ok(Length::new(4)),
-            0x1000000..=0xFFFFFFFF => Ok(Length::new(5)),
-        }
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        match self.initial_octet() {
-            Some(tag_byte) => {
-                writer.write_byte(tag_byte)?;
 
-                // Strip leading zeroes
-                match self.inner.to_be_bytes() {
-                    [0, 0, 0, byte] => writer.write_byte(byte),
-                    [0, 0, bytes @ ..] => writer.write(&bytes),
-                    [0, bytes @ ..] => writer.write(&bytes),
-                    bytes => writer.write(&bytes),
-                }
-            }
-            #[allow(clippy::cast_possible_truncation)]
-            None => writer.write_byte(self.inner as u8),
-        }
-    }
+
+
+
+
+
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DerOrd for Length {
-    fn der_cmp(&self, other: &Self) -> Result<Ordering> {
-        // The DER encoding has the same ordering as the integer value
-        Ok(self.inner.cmp(&other.inner))
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Debug for Length {
@@ -383,22 +383,22 @@ impl fmt::Debug for Length {
 }
 
 impl fmt::Display for Length {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.inner.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
 // Generate a u32 with a valid range.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for Length {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Ok(Self::new(u.arbitrary()?))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        u32::size_hint(depth)
-    }
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

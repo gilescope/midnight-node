@@ -20,9 +20,9 @@ pub fn broadcast<OP, R>(op: OP) -> Vec<R>
 where
     OP: Fn(BroadcastContext<'_>) -> R + Sync,
     R: Send,
-{
-    // We assert that current registry has not terminated.
-    unsafe { broadcast_in(op, &Registry::current()) }
+{ unreachable!() 
+
+
 }
 
 /// Spawns an asynchronous task on every thread in this thread pool. This task
@@ -36,9 +36,9 @@ where
 pub fn spawn_broadcast<OP>(op: OP)
 where
     OP: Fn(BroadcastContext<'_>) + Send + Sync + 'static,
-{
-    // We assert that current registry has not terminated.
-    unsafe { spawn_broadcast_in(op, &Registry::current()) }
+{ unreachable!() 
+
+
 }
 
 /// Provides context to a closure called by `broadcast`.
@@ -50,20 +50,20 @@ pub struct BroadcastContext<'a> {
 }
 
 impl<'a> BroadcastContext<'a> {
-    pub(super) fn with<R>(f: impl FnOnce(BroadcastContext<'_>) -> R) -> R {
-        let worker_thread = WorkerThread::current();
-        assert!(!worker_thread.is_null());
-        f(BroadcastContext {
-            worker: unsafe { &*worker_thread },
-            _marker: PhantomData,
-        })
-    }
+    pub(super) fn with<R>(f: impl FnOnce(BroadcastContext<'_>) -> R) -> R { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Our index amongst the broadcast threads (ranges from `0..self.num_threads()`).
     #[inline]
-    pub fn index(&self) -> usize {
-        self.worker.index()
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// The number of threads receiving the broadcast in the thread pool.
     ///
@@ -73,19 +73,19 @@ impl<'a> BroadcastContext<'a> {
     /// this method will always return the number of threads which are actually
     /// receiving your particular `broadcast` call.
     #[inline]
-    pub fn num_threads(&self) -> usize {
-        self.worker.registry().num_threads()
-    }
+    pub fn num_threads(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for BroadcastContext<'a> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("BroadcastContext")
-            .field("index", &self.index())
-            .field("num_threads", &self.num_threads())
-            .field("pool_id", &self.worker.registry().id())
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Execute `op` on every thread in the pool. It will be executed on each
@@ -98,25 +98,25 @@ pub(super) unsafe fn broadcast_in<OP, R>(op: OP, registry: &Arc<Registry>) -> Ve
 where
     OP: Fn(BroadcastContext<'_>) -> R + Sync,
     R: Send,
-{
-    let f = move |injected: bool| {
-        debug_assert!(injected);
-        BroadcastContext::with(&op)
-    };
+{ unreachable!() 
 
-    let n_threads = registry.num_threads();
-    let current_thread = WorkerThread::current().as_ref();
-    let latch = CountLatch::with_count(n_threads, current_thread);
-    let jobs: Vec<_> = (0..n_threads)
-        .map(|_| StackJob::new(&f, LatchRef::new(&latch)))
-        .collect();
-    let job_refs = jobs.iter().map(|job| job.as_job_ref());
 
-    registry.inject_broadcast(job_refs);
 
-    // Wait for all jobs to complete, then collect the results, maybe propagating a panic.
-    latch.wait(current_thread);
-    jobs.into_iter().map(|job| job.into_result()).collect()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Execute `op` on every thread in the pool. It will be executed on each
@@ -128,23 +128,23 @@ where
 pub(super) unsafe fn spawn_broadcast_in<OP>(op: OP, registry: &Arc<Registry>)
 where
     OP: Fn(BroadcastContext<'_>) + Send + Sync + 'static,
-{
-    let job = ArcJob::new({
-        let registry = Arc::clone(registry);
-        move || {
-            registry.catch_unwind(|| BroadcastContext::with(&op));
-            registry.terminate(); // (*) permit registry to terminate now
-        }
-    });
+{ unreachable!() 
 
-    let n_threads = registry.num_threads();
-    let job_refs = (0..n_threads).map(|_| {
-        // Ensure that registry cannot terminate until this job has executed
-        // on each thread. This ref is decremented at the (*) above.
-        registry.increment_terminate_count();
 
-        ArcJob::as_static_job_ref(&job)
-    });
 
-    registry.inject_broadcast(job_refs);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

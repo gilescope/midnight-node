@@ -209,9 +209,9 @@ impl<'a> Cert<'a> {
     ///
     /// If the caller were to add an `INTEGER` tag and suitable length, this
     /// would become a valid DER encoding.
-    pub fn serial(&self) -> &[u8] {
-        self.serial.as_slice_less_safe()
-    }
+    pub fn serial(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Raw DER-encoded certificate issuer.
     ///
@@ -223,9 +223,9 @@ impl<'a> Cert<'a> {
     /// Raw DER encoded certificate subject.
     ///
     /// This does not include the outer `SEQUENCE` tag or length.
-    pub fn subject(&self) -> &[u8] {
-        self.subject.as_slice_less_safe()
-    }
+    pub fn subject(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the RFC 5280-compliant [`SubjectPublicKeyInfoDer`] (SPKI) of this [`Cert`].
     ///
@@ -248,9 +248,9 @@ impl<'a> Cert<'a> {
     }
 
     /// Raw DER-encoded representation of the certificate.
-    pub fn der(&self) -> CertificateDer<'a> {
-        self.der.clone() // This is cheap, just cloning a reference.
-    }
+    pub fn der(&self) -> CertificateDer<'a> { unreachable!() 
+
+}
 }
 
 // mozilla::pkix supports v1, v2, v3, and v4, including both the implicit

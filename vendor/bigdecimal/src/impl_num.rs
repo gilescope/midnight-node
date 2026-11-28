@@ -19,13 +19,13 @@ use crate::ParseBigDecimalError;
 
 #[cfg(not(feature = "std"))]
 // f64::powi is only available in std, no_std must use libm
-fn powi(x: f64, n: i32) -> f64 {
-    libm::pow(x, n as f64)
+fn powi(x: f64, n: i32) -> f64 { unreachable!() 
+
 }
 
 #[cfg(feature = "std")]
-fn powi(x: f64, n: i32) -> f64 {
-    x.powi(n)
+fn powi(x: f64, n: i32) -> f64 { unreachable!() 
+
 }
 
 impl Num for BigDecimal {
@@ -109,56 +109,56 @@ impl Num for BigDecimal {
 
 
 impl ToPrimitive for BigDecimal {
-    fn to_i64(&self) -> Option<i64> {
-        self.to_ref().to_i64()
-    }
-    fn to_i128(&self) -> Option<i128> {
-        self.to_ref().to_i128()
-    }
+    fn to_i64(&self) -> Option<i64> { unreachable!() 
+
+}
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+}
     fn to_u64(&self) -> Option<u64> {
         self.to_ref().to_u64()
     }
-    fn to_u128(&self) -> Option<u128> {
-        self.to_ref().to_u128()
-    }
-    fn to_f64(&self) -> Option<f64> {
-        self.to_ref().to_f64()
-    }
+    fn to_u128(&self) -> Option<u128> { unreachable!() 
+
+}
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
+
+}
 }
 
 impl ToPrimitive for BigDecimalRef<'_> {
-    fn to_i64(&self) -> Option<i64> {
-        match self.sign() {
-            Sign::Plus if self.scale == 0 => self.digits.to_i64(),
-            Sign::Minus if self.scale == 0 => {
-                self.digits.to_u64().and_then(
-                    |d| match d.cmp(&(i64::MAX as u64 + 1)) {
-                        Ordering::Less => Some((d as i64).neg()),
-                        Ordering::Equal => Some(i64::MIN),
-                        Ordering::Greater => None,
-                    }
-                )
-            }
-            Sign::Plus | Sign::Minus => self.to_owned_with_scale(0).int_val.to_i64(),
-            Sign::NoSign => Some(0),
-        }
-    }
-    fn to_i128(&self) -> Option<i128> {
-        match self.sign() {
-            Sign::Plus if self.scale == 0 => self.digits.to_i128(),
-            Sign::Minus if self.scale == 0 => {
-                self.digits.to_u128().and_then(
-                    |d| match d.cmp(&(i128::MAX as u128 + 1)) {
-                        Ordering::Less => Some((d as i128).neg()),
-                        Ordering::Equal => Some(i128::MIN),
-                        Ordering::Greater => None,
-                    }
-                )
-            }
-            Sign::Plus | Sign::Minus => self.to_owned_with_scale(0).int_val.to_i128(),
-            Sign::NoSign => Some(0),
-        }
-    }
+    fn to_i64(&self) -> Option<i64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn to_i128(&self) -> Option<i128> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn to_u64(&self) -> Option<u64> {
         match self.sign() {
             Sign::Plus if self.scale == 0 => self.digits.to_u64(),
@@ -167,123 +167,123 @@ impl ToPrimitive for BigDecimalRef<'_> {
             Sign::Minus => None,
         }
     }
-    fn to_u128(&self) -> Option<u128> {
-        match self.sign() {
-            Sign::Plus if self.scale == 0 => self.digits.to_u128(),
-            Sign::Plus => self.to_owned_with_scale(0).int_val.to_u128(),
-            Sign::NoSign => Some(0),
-            Sign::Minus => None,
-        }
-    }
+    fn to_u128(&self) -> Option<u128> { unreachable!() 
 
-    fn to_f64(&self) -> Option<f64> {
-        let copy_sign_to_float = |f: f64| if self.sign == Sign::Minus { f.neg() } else { f };
 
-        if self.digits.is_zero() {
-            return Some(0.0);
-        }
-        if self.scale == 0 {
-            return self.digits.to_f64().map(copy_sign_to_float);
-        }
 
-        // borrow bugint value
-        let (mut int_cow, mut scale) = self.to_cow_biguint_and_scale();
 
-        // approximate number of base-10 digits
-        let digit_count = ((int_cow.bits() + 1) as f64 * stdlib::f64::consts::LOG10_2).floor() as u64;
 
-        // trim trailing digits, 19 at a time, leaving about 25
-        // which should be more than accurate enough for direct
-        // conversion to f64
-        const N: u64 = 25;
-        let digits_to_remove = digit_count.saturating_sub(N);
-        let ten_to_19 = 10u64.pow(19);
-        let iter_count = digits_to_remove / 19;
-        for _ in 0..iter_count {
-            *int_cow.to_mut() /= ten_to_19;
-            scale -= 19;
-        }
 
-        match scale.to_i32().and_then(|x| x.checked_neg()) {
-            Some(pow) if 0 <= pow => {
-                // 'simple' integer case
-                let f = int_cow.to_f64().map(copy_sign_to_float)?;
-                (f * powi(10.0, pow)).into()
-            }
-            Some(exp) => {
-                // format decimal as floating point and let the default parser generate the f64
-                #[cfg(not(feature = "std"))]
-                {
-                    let s = format!("{}e{}", int_cow, exp);
-                    s.parse().map(copy_sign_to_float).ok()
-                }
+}
 
-                #[cfg(feature = "std")]
-                {
-                    use std::io::Write;
+    fn to_f64(&self) -> Option<f64> { unreachable!() 
 
-                    // save allocation of a String by using local buffer of bytes
-                    // since we know the size will be small
-                    //
-                    //   ~ 1 '-' + (N+19) digits + 1 'e' + 11 i32 digits = 32 + N
-                    // (plus a little extra for safety)
-                    let mut buf = [0u8; 50 + N as usize];
-                    write!(&mut buf[..], "{}e{}", int_cow, exp).ok()?;
-                    let i = buf.iter().position(|&c| c == 0)?;
-                    let s = stdlib::str::from_utf8(&buf[..i]).ok()?;
-                    s.parse().map(copy_sign_to_float).ok()
-                }
-            }
-            None => {
-                // exponenent too big for i32: return appropriate infinity
-                let result = if self.sign != Sign::Minus {
-                    f64::INFINITY
-                } else {
-                    f64::NEG_INFINITY
-                };
-                result.into()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 
 impl FromPrimitive for BigDecimal {
     #[inline]
-    fn from_i64(n: i64) -> Option<Self> {
-        Some(BigDecimal::from(n))
-    }
+    fn from_i64(n: i64) -> Option<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u64(n: u64) -> Option<Self> {
-        Some(BigDecimal::from(n))
-    }
+    fn from_u64(n: u64) -> Option<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_i128(n: i128) -> Option<Self> {
-        Some(BigDecimal::from(n))
-    }
+    fn from_i128(n: i128) -> Option<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_u128(n: u128) -> Option<Self> {
-        Some(BigDecimal::from(n))
-    }
+    fn from_u128(n: u128) -> Option<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_f32(n: f32) -> Option<Self> {
-        BigDecimal::try_from(n).ok()
-    }
+    fn from_f32(n: f32) -> Option<Self> { unreachable!() 
+
+}
 
     #[inline]
-    fn from_f64(n: f64) -> Option<Self> {
-        BigDecimal::try_from(n).ok()
-    }
+    fn from_f64(n: f64) -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl ToBigInt for BigDecimal {
-    fn to_bigint(&self) -> Option<BigInt> {
-        Some(self.with_scale(0).int_val)
-    }
+    fn to_bigint(&self) -> Option<BigInt> { unreachable!() 
+
+}
 }
 
 

@@ -42,14 +42,14 @@ pub enum Code {
 
 impl Code {
 	/// Calculate digest using this [`Code`]'s hashing algorithm.
-	pub fn digest(&self, input: &[u8]) -> Multihash {
-		match self {
-			Code::Identity => LiteP2pMultihash::<64>::wrap(MULTIHASH_IDENTITY_CODE, input)
-				.expect("identity digest fits in Multihash<64>; qed")
-				.into(),
-			Code::Sha2_256 => LiteP2pCode::Sha2_256.digest(input).into(),
-		}
-	}
+	pub fn digest(&self, input: &[u8]) -> Multihash { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Error generated when converting to [`Code`].
@@ -90,12 +90,12 @@ impl TryFrom<u64> for Code {
 }
 
 impl From<Code> for u64 {
-	fn from(code: Code) -> Self {
-		match code {
-			Code::Identity => MULTIHASH_IDENTITY_CODE,
-			Code::Sha2_256 => u64::from(LiteP2pCode::Sha2_256),
-		}
-	}
+	fn from(code: Code) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Copy, Hash, PartialEq, Eq, Ord, PartialOrd)]
@@ -136,9 +136,9 @@ impl Multihash {
 
 /// Remove extra layer of nestedness by deferring to the wrapped value's [`Debug`].
 impl Debug for Multihash {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		Debug::fmt(&self.multihash, f)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<LiteP2pMultihash<64>> for Multihash {

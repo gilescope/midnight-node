@@ -22,12 +22,12 @@ impl<T: Scalar + Zero, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn upper_triangle(&self) -> OMatrix<T, R, C>
     where
         DefaultAllocator: Allocator<R, C>,
-    {
-        let mut res = self.clone_owned();
-        res.fill_lower_triangle(T::zero(), 1);
+    { unreachable!() 
 
-        res
-    }
+
+
+
+}
 
     /// Extracts the lower triangular part of this matrix (including the diagonal).
     #[inline]
@@ -35,12 +35,12 @@ impl<T: Scalar + Zero, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn lower_triangle(&self) -> OMatrix<T, R, C>
     where
         DefaultAllocator: Allocator<R, C>,
-    {
-        let mut res = self.clone_owned();
-        res.fill_upper_triangle(T::zero(), 1);
+    { unreachable!() 
 
-        res
-    }
+
+
+
+}
 }
 
 /// # Rows and columns extraction
@@ -53,34 +53,34 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         I: IntoIterator<Item = &'a usize>,
         I::IntoIter: ExactSizeIterator + Clone,
         DefaultAllocator: Allocator<Dyn, C>,
-    {
-        let irows = irows.into_iter();
-        let ncols = self.shape_generic().1;
-        let mut res = Matrix::uninit(Dyn(irows.len()), ncols);
+    { unreachable!() 
 
-        // First, check that all the indices from irows are valid.
-        // This will allow us to use unchecked access in the inner loop.
-        for i in irows.clone() {
-            assert!(*i < self.nrows(), "Row index out of bounds.")
-        }
 
-        for j in 0..ncols.value() {
-            // TODO: use unchecked column indexing
-            let mut res = res.column_mut(j);
-            let src = self.column(j);
 
-            for (destination, source) in irows.clone().enumerate() {
-                // Safety: all indices are in range.
-                unsafe {
-                    *res.vget_unchecked_mut(destination) =
-                        MaybeUninit::new(src.vget_unchecked(*source).clone());
-                }
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new matrix by extracting the given set of columns from `self`.
     #[cfg(any(feature = "std", feature = "alloc"))]
@@ -90,20 +90,20 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         I: IntoIterator<Item = &'a usize>,
         I::IntoIter: ExactSizeIterator,
         DefaultAllocator: Allocator<R, Dyn>,
-    {
-        let icols = icols.into_iter();
-        let nrows = self.shape_generic().0;
-        let mut res = Matrix::uninit(nrows, Dyn(icols.len()));
+    { unreachable!() 
 
-        for (destination, source) in icols.enumerate() {
-            // NOTE: this is basically a copy_frow but wrapping the values insnide of MaybeUninit.
-            res.column_mut(destination)
-                .zip_apply(&self.column(*source), |out, e| *out = MaybeUninit::new(e));
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Set rows, columns, and diagonal
@@ -115,15 +115,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
         R: DimMin<C>,
         S2: RawStorage<T, R2>,
         ShapeConstraint: DimEq<DimMinimum<R, C>, R2>,
-    {
-        let (nrows, ncols) = self.shape();
-        let min_nrows_ncols = cmp::min(nrows, ncols);
-        assert_eq!(diag.len(), min_nrows_ncols, "Mismatched dimensions.");
+    { unreachable!() 
 
-        for i in 0..min_nrows_ncols {
-            unsafe { *self.get_unchecked_mut((i, i)) = diag.vget_unchecked(i).clone() }
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Fills the diagonal of this matrix with the content of the given iterator.
     ///
@@ -146,9 +146,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     where
         S2: RawStorage<T, U1, C2>,
         ShapeConstraint: SameNumberOfColumns<C, C2>,
-    {
-        self.row_mut(i).copy_from(row);
-    }
+    { unreachable!() 
+
+}
 
     /// Fills the selected column of this matrix with the content of the given vector.
     #[inline]
@@ -156,79 +156,79 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     where
         S2: RawStorage<T, R2, U1>,
         ShapeConstraint: SameNumberOfRows<R, R2>,
-    {
-        self.column_mut(i).copy_from(column);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// # In-place filling
 impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     /// Sets all the elements of this matrix to the value returned by the closure.
     #[inline]
-    pub fn fill_with(&mut self, val: impl Fn() -> T) {
-        for e in self.iter_mut() {
-            *e = val()
-        }
-    }
+    pub fn fill_with(&mut self, val: impl Fn() -> T) { unreachable!() 
+
+
+
+}
 
     /// Sets all the elements of this matrix to `val`.
     #[inline]
     pub fn fill(&mut self, val: T)
     where
         T: Scalar,
-    {
-        for e in self.iter_mut() {
-            *e = val.clone()
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Fills `self` with the identity matrix.
     #[inline]
     pub fn fill_with_identity(&mut self)
     where
         T: Scalar + Zero + One,
-    {
-        self.fill(T::zero());
-        self.fill_diagonal(T::one());
-    }
+    { unreachable!() 
+
+
+}
 
     /// Sets all the diagonal elements of this matrix to `val`.
     #[inline]
     pub fn fill_diagonal(&mut self, val: T)
     where
         T: Scalar,
-    {
-        let (nrows, ncols) = self.shape();
-        let n = cmp::min(nrows, ncols);
+    { unreachable!() 
 
-        for i in 0..n {
-            unsafe { *self.get_unchecked_mut((i, i)) = val.clone() }
-        }
-    }
+
+
+
+
+
+}
 
     /// Sets all the elements of the selected row to `val`.
     #[inline]
     pub fn fill_row(&mut self, i: usize, val: T)
     where
         T: Scalar,
-    {
-        assert!(i < self.nrows(), "Row index out of bounds.");
-        for j in 0..self.ncols() {
-            unsafe { *self.get_unchecked_mut((i, j)) = val.clone() }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Sets all the elements of the selected column to `val`.
     #[inline]
     pub fn fill_column(&mut self, j: usize, val: T)
     where
         T: Scalar,
-    {
-        assert!(j < self.ncols(), "Row index out of bounds.");
-        for i in 0..self.nrows() {
-            unsafe { *self.get_unchecked_mut((i, j)) = val.clone() }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Sets all the elements of the lower-triangular part of this matrix to `val`.
     ///
@@ -260,48 +260,48 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     pub fn fill_upper_triangle(&mut self, val: T, shift: usize)
     where
         T: Scalar,
-    {
-        for j in shift..self.ncols() {
-            // TODO: is there a more efficient way to avoid the min ?
-            // (necessary for rectangular matrices)
-            for i in 0..cmp::min(j + 1 - shift, self.nrows()) {
-                unsafe { *self.get_unchecked_mut((i, j)) = val.clone() }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar, D: Dim, S: RawStorageMut<T, D, D>> Matrix<T, D, D, S> {
     /// Copies the upper-triangle of this matrix to its lower-triangular part.
     ///
     /// This makes the matrix symmetric. Panics if the matrix is not square.
-    pub fn fill_lower_triangle_with_upper_triangle(&mut self) {
-        assert!(self.is_square(), "The input matrix should be square.");
+    pub fn fill_lower_triangle_with_upper_triangle(&mut self) { unreachable!() 
 
-        let dim = self.nrows();
-        for j in 0..dim {
-            for i in j + 1..dim {
-                unsafe {
-                    *self.get_unchecked_mut((i, j)) = self.get_unchecked((j, i)).clone();
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Copies the upper-triangle of this matrix to its upper-triangular part.
     ///
     /// This makes the matrix symmetric. Panics if the matrix is not square.
-    pub fn fill_upper_triangle_with_lower_triangle(&mut self) {
-        assert!(self.is_square(), "The input matrix should be square.");
+    pub fn fill_upper_triangle_with_lower_triangle(&mut self) { unreachable!() 
 
-        for j in 1..self.ncols() {
-            for i in 0..j {
-                unsafe {
-                    *self.get_unchecked_mut((i, j)) = self.get_unchecked((j, i)).clone();
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// # In-place swapping
@@ -353,9 +353,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimSub<U1>,
         DefaultAllocator: Reallocator<T, R, C, R, DimDiff<C, U1>>,
-    {
-        self.remove_fixed_columns::<1>(i)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes all columns in `indices`   
     #[cfg(any(feature = "std", feature = "alloc"))]
@@ -363,50 +363,50 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimSub<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, R, Dyn>,
-    {
-        let mut m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        let mut offset: usize = 0;
-        let mut target: usize = 0;
-        while offset + target < ncols.value() {
-            if indices.contains(&(target + offset)) {
-                // Safety: the resulting pointer is within range.
-                let col_ptr = unsafe { m.data.ptr_mut().add((target + offset) * nrows.value()) };
-                // Drop every element in the column we are about to overwrite.
-                // We use the a similar technique as in `Vec::truncate`.
-                let s = ptr::slice_from_raw_parts_mut(col_ptr, nrows.value());
-                // Safety: we drop the column in-place, which is OK because we will overwrite these
-                //         entries later in the loop, or discard them with the `reallocate_copy`
-                //         afterwards.
-                unsafe { ptr::drop_in_place(s) };
+    { unreachable!() 
 
-                offset += 1;
-            } else {
-                unsafe {
-                    let ptr_source = m.data.ptr().add((target + offset) * nrows.value());
-                    let ptr_target = m.data.ptr_mut().add(target * nrows.value());
 
-                    // Copy the data, overwriting what we dropped.
-                    ptr::copy(ptr_source, ptr_target, nrows.value());
-                    target += 1;
-                }
-            }
-        }
 
-        // Safety: The new size is smaller than the old size, so
-        //         DefaultAllocator::reallocate_copy will initialize
-        //         every element of the new matrix which can then
-        //         be assumed to be initialized.
-        unsafe {
-            let new_data = DefaultAllocator::reallocate_copy(
-                nrows,
-                ncols.sub(Dyn::from_usize(offset)),
-                m.data,
-            );
 
-            Matrix::from_data(new_data).assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes all rows in `indices`   
     #[cfg(any(feature = "std", feature = "alloc"))]
@@ -414,48 +414,48 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimSub<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, Dyn, C>,
-    {
-        let mut m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        let mut offset: usize = 0;
-        let mut target: usize = 0;
-        while offset + target < nrows.value() * ncols.value() {
-            if indices.contains(&((target + offset) % nrows.value())) {
-                // Safety: the resulting pointer is within range.
-                unsafe {
-                    let elt_ptr = m.data.ptr_mut().add(target + offset);
-                    // Safety: we drop the component in-place, which is OK because we will overwrite these
-                    //         entries later in the loop, or discard them with the `reallocate_copy`
-                    //         afterwards.
-                    ptr::drop_in_place(elt_ptr)
-                };
-                offset += 1;
-            } else {
-                unsafe {
-                    let ptr_source = m.data.ptr().add(target + offset);
-                    let ptr_target = m.data.ptr_mut().add(target);
+    { unreachable!() 
 
-                    // Copy the data, overwriting what we dropped in the previous iterations.
-                    ptr::copy(ptr_source, ptr_target, 1);
-                    target += 1;
-                }
-            }
-        }
 
-        // Safety: The new size is smaller than the old size, so
-        //         DefaultAllocator::reallocate_copy will initialize
-        //         every element of the new matrix which can then
-        //         be assumed to be initialized.
-        unsafe {
-            let new_data = DefaultAllocator::reallocate_copy(
-                nrows.sub(Dyn::from_usize(offset / ncols.value())),
-                ncols,
-                m.data,
-            );
 
-            Matrix::from_data(new_data).assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes `D::dim()` consecutive columns from this matrix, starting with the `i`-th
     /// (included).
@@ -467,9 +467,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimSub<Const<D>>,
         DefaultAllocator: Reallocator<T, R, C, R, DimDiff<C, Const<D>>>,
-    {
-        self.remove_columns_generic(i, Const::<D>)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes `n` consecutive columns from this matrix, starting with the `i`-th (included).
     #[inline]
@@ -478,9 +478,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimSub<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, R, Dyn>,
-    {
-        self.remove_columns_generic(i, Dyn(n))
-    }
+    { unreachable!() 
+
+}
 
     /// Removes `nremove.value()` columns from this matrix, starting with the `i`-th (included).
     ///
@@ -492,54 +492,54 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         D: Dim,
         C: DimSub<D>,
         DefaultAllocator: Reallocator<T, R, C, R, DimDiff<C, D>>,
-    {
-        let mut m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        assert!(
-            i + nremove.value() <= ncols.value(),
-            "Column index out of range."
-        );
+    { unreachable!() 
 
-        let need_column_shifts = nremove.value() != 0 && i + nremove.value() < ncols.value();
-        if need_column_shifts {
-            // The first `deleted_i * nrows` are left untouched.
-            let copied_value_start = i + nremove.value();
 
-            unsafe {
-                let ptr_in = m.data.ptr().add(copied_value_start * nrows.value());
-                let ptr_out = m.data.ptr_mut().add(i * nrows.value());
 
-                // Drop all the elements of the columns we are about to overwrite.
-                // We use the a similar technique as in `Vec::truncate`.
-                let s = ptr::slice_from_raw_parts_mut(ptr_out, nremove.value() * nrows.value());
-                // Safety: we drop the column in-place, which is OK because we will overwrite these
-                //         entries with `ptr::copy` afterward.
-                ptr::drop_in_place(s);
 
-                ptr::copy(
-                    ptr_in,
-                    ptr_out,
-                    (ncols.value() - copied_value_start) * nrows.value(),
-                );
-            }
-        } else {
-            // All the columns to remove are at the end of the buffer. Drop them.
-            unsafe {
-                let ptr = m.data.ptr_mut().add(i * nrows.value());
-                let s = ptr::slice_from_raw_parts_mut(ptr, nremove.value() * nrows.value());
-                ptr::drop_in_place(s)
-            };
-        }
 
-        // Safety: The new size is smaller than the old size, so
-        //         DefaultAllocator::reallocate_copy will initialize
-        //         every element of the new matrix which can then
-        //         be assumed to be initialized.
-        unsafe {
-            let new_data = DefaultAllocator::reallocate_copy(nrows, ncols.sub(nremove), m.data);
-            Matrix::from_data(new_data).assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /*
      *
@@ -552,9 +552,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimSub<U1>,
         DefaultAllocator: Reallocator<T, R, C, DimDiff<R, U1>, C>,
-    {
-        self.remove_fixed_rows::<1>(i)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes `D::dim()` consecutive rows from this matrix, starting with the `i`-th (included).
     #[inline]
@@ -562,9 +562,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimSub<Const<D>>,
         DefaultAllocator: Reallocator<T, R, C, DimDiff<R, Const<D>>, C>,
-    {
-        self.remove_rows_generic(i, Const::<D>)
-    }
+    { unreachable!() 
+
+}
 
     /// Removes `n` consecutive rows from this matrix, starting with the `i`-th (included).
     #[inline]
@@ -573,9 +573,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimSub<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, Dyn, C>,
-    {
-        self.remove_rows_generic(i, Dyn(n))
-    }
+    { unreachable!() 
+
+}
 
     /// Removes `nremove.value()` rows from this matrix, starting with the `i`-th (included).
     ///
@@ -587,35 +587,35 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         D: Dim,
         R: DimSub<D>,
         DefaultAllocator: Reallocator<T, R, C, DimDiff<R, D>, C>,
-    {
-        let mut m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        assert!(
-            i + nremove.value() <= nrows.value(),
-            "Row index out of range."
-        );
+    { unreachable!() 
 
-        if nremove.value() != 0 {
-            unsafe {
-                compress_rows(
-                    m.as_mut_slice(),
-                    nrows.value(),
-                    ncols.value(),
-                    i,
-                    nremove.value(),
-                );
-            }
-        }
 
-        // Safety: The new size is smaller than the old size, so
-        //         DefaultAllocator::reallocate_copy will initialize
-        //         every element of the new matrix which can then
-        //         be assumed to be initialized.
-        unsafe {
-            let new_data = DefaultAllocator::reallocate_copy(nrows.sub(nremove), ncols, m.data);
-            Matrix::from_data(new_data).assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Rows and columns insertion
@@ -631,9 +631,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimAdd<U1>,
         DefaultAllocator: Reallocator<T, R, C, R, DimSum<C, U1>>,
-    {
-        self.insert_fixed_columns::<1>(i, val)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts `D` columns filled with `val` starting at the `i-th` position.
     #[inline]
@@ -645,16 +645,16 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimAdd<Const<D>>,
         DefaultAllocator: Reallocator<T, R, C, R, DimSum<C, Const<D>>>,
-    {
-        let mut res = unsafe { self.insert_columns_generic_uninitialized(i, Const::<D>) };
-        res.fixed_columns_mut::<D>(i)
-            .fill_with(|| MaybeUninit::new(val.clone()));
+    { unreachable!() 
 
-        // Safety: the result is now fully initialized. The added columns have
-        //         been initialized by the `fill_with` above, and the rest have
-        //         been initialized by `insert_columns_generic_uninitialized`.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+}
 
     /// Inserts `n` columns filled with `val` starting at the `i-th` position.
     #[inline]
@@ -663,16 +663,16 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         C: DimAdd<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, R, Dyn>,
-    {
-        let mut res = unsafe { self.insert_columns_generic_uninitialized(i, Dyn(n)) };
-        res.columns_mut(i, n)
-            .fill_with(|| MaybeUninit::new(val.clone()));
+    { unreachable!() 
 
-        // Safety: the result is now fully initialized. The added columns have
-        //         been initialized by the `fill_with` above, and the rest have
-        //         been initialized by `insert_columns_generic_uninitialized`.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+}
 
     /// Inserts `ninsert.value()` columns starting at the `i-th` place of this matrix.
     ///
@@ -689,29 +689,29 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         D: Dim,
         C: DimAdd<D>,
         DefaultAllocator: Reallocator<T, R, C, R, DimSum<C, D>>,
-    {
-        let m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        let mut res = Matrix::from_data(DefaultAllocator::reallocate_copy(
-            nrows,
-            ncols.add(ninsert),
-            m.data,
-        ));
+    { unreachable!() 
 
-        assert!(i <= ncols.value(), "Column insertion index out of range.");
 
-        if ninsert.value() != 0 && i != ncols.value() {
-            let ptr_in = res.data.ptr().add(i * nrows.value());
-            let ptr_out = res
-                .data
-                .ptr_mut()
-                .add((i + ninsert.value()) * nrows.value());
 
-            ptr::copy(ptr_in, ptr_out, (ncols.value() - i) * nrows.value())
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /*
      *
@@ -724,9 +724,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimAdd<U1>,
         DefaultAllocator: Reallocator<T, R, C, DimSum<R, U1>, C>,
-    {
-        self.insert_fixed_rows::<1>(i, val)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts `D::dim()` rows filled with `val` starting at the `i-th` position.
     #[inline]
@@ -738,16 +738,16 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimAdd<Const<D>>,
         DefaultAllocator: Reallocator<T, R, C, DimSum<R, Const<D>>, C>,
-    {
-        let mut res = unsafe { self.insert_rows_generic_uninitialized(i, Const::<D>) };
-        res.fixed_rows_mut::<D>(i)
-            .fill_with(|| MaybeUninit::new(val.clone()));
+    { unreachable!() 
 
-        // Safety: the result is now fully initialized. The added rows have
-        //         been initialized by the `fill_with` above, and the rest have
-        //         been initialized by `insert_rows_generic_uninitialized`.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+}
 
     /// Inserts `n` rows filled with `val` starting at the `i-th` position.
     #[inline]
@@ -756,16 +756,16 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimAdd<Dyn, Output = Dyn>,
         DefaultAllocator: Reallocator<T, R, C, Dyn, C>,
-    {
-        let mut res = unsafe { self.insert_rows_generic_uninitialized(i, Dyn(n)) };
-        res.rows_mut(i, n)
-            .fill_with(|| MaybeUninit::new(val.clone()));
+    { unreachable!() 
 
-        // Safety: the result is now fully initialized. The added rows have
-        //         been initialized by the `fill_with` above, and the rest have
-        //         been initialized by `insert_rows_generic_uninitialized`.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+}
 
     /// Inserts `ninsert.value()` rows at the `i-th` place of this matrix.
     ///
@@ -783,29 +783,29 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         D: Dim,
         R: DimAdd<D>,
         DefaultAllocator: Reallocator<T, R, C, DimSum<R, D>, C>,
-    {
-        let m = self.into_owned();
-        let (nrows, ncols) = m.shape_generic();
-        let mut res = Matrix::from_data(DefaultAllocator::reallocate_copy(
-            nrows.add(ninsert),
-            ncols,
-            m.data,
-        ));
+    { unreachable!() 
 
-        assert!(i <= nrows.value(), "Row insertion index out of range.");
 
-        if ninsert.value() != 0 {
-            extend_rows(
-                res.as_mut_slice(),
-                nrows.value(),
-                ncols.value(),
-                i,
-                ninsert.value(),
-            );
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Resizing and reshaping
@@ -818,9 +818,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn resize(self, new_nrows: usize, new_ncols: usize, val: T) -> OMatrix<T, Dyn, Dyn>
     where
         DefaultAllocator: Reallocator<T, R, C, Dyn, Dyn>,
-    {
-        self.resize_generic(Dyn(new_nrows), Dyn(new_ncols), val)
-    }
+    { unreachable!() 
+
+}
 
     /// Resizes this matrix vertically, i.e., so that it contains `new_nrows` rows while keeping the same number of columns.
     ///
@@ -830,10 +830,10 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn resize_vertically(self, new_nrows: usize, val: T) -> OMatrix<T, Dyn, C>
     where
         DefaultAllocator: Reallocator<T, R, C, Dyn, C>,
-    {
-        let ncols = self.shape_generic().1;
-        self.resize_generic(Dyn(new_nrows), ncols, val)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Resizes this matrix horizontally, i.e., so that it contains `new_ncolumns` columns while keeping the same number of columns.
     ///
@@ -843,10 +843,10 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn resize_horizontally(self, new_ncols: usize, val: T) -> OMatrix<T, R, Dyn>
     where
         DefaultAllocator: Reallocator<T, R, C, R, Dyn>,
-    {
-        let nrows = self.shape_generic().0;
-        self.resize_generic(nrows, Dyn(new_ncols), val)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Resizes this matrix so that it contains `R2::value()` rows and `C2::value()` columns.
     ///
@@ -858,9 +858,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     ) -> OMatrix<T, Const<R2>, Const<C2>>
     where
         DefaultAllocator: Reallocator<T, R, C, Const<R2>, Const<C2>>,
-    {
-        self.resize_generic(Const::<R2>, Const::<C2>, val)
-    }
+    { unreachable!() 
+
+}
 
     /// Resizes `self` such that it has dimensions `new_nrows × new_ncols`.
     ///
@@ -875,78 +875,78 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     ) -> OMatrix<T, R2, C2>
     where
         DefaultAllocator: Reallocator<T, R, C, R2, C2>,
-    {
-        let (nrows, ncols) = self.shape();
-        let mut data = self.into_owned();
+    { unreachable!() 
 
-        if new_nrows.value() == nrows {
-            if new_ncols.value() < ncols {
-                unsafe {
-                    let num_cols_to_delete = ncols - new_ncols.value();
-                    let col_ptr = data.data.ptr_mut().add(new_ncols.value() * nrows);
-                    let s = ptr::slice_from_raw_parts_mut(col_ptr, num_cols_to_delete * nrows);
-                    // Safety: drop the elements of the deleted columns.
-                    //         these are the elements that will be truncated
-                    //         by the `reallocate_copy` afterward.
-                    ptr::drop_in_place(s)
-                };
-            }
 
-            let res = unsafe { DefaultAllocator::reallocate_copy(new_nrows, new_ncols, data.data) };
-            let mut res = Matrix::from_data(res);
 
-            if new_ncols.value() > ncols {
-                res.columns_range_mut(ncols..)
-                    .fill_with(|| MaybeUninit::new(val.clone()));
-            }
 
-            // Safety: the result is now fully initialized by `reallocate_copy` and
-            //         `fill_with` (if the output has more columns than the input).
-            unsafe { res.assume_init() }
-        } else {
-            let mut res;
 
-            unsafe {
-                if new_nrows.value() < nrows {
-                    compress_rows(
-                        data.as_mut_slice(),
-                        nrows,
-                        ncols,
-                        new_nrows.value(),
-                        nrows - new_nrows.value(),
-                    );
-                    res = Matrix::from_data(DefaultAllocator::reallocate_copy(
-                        new_nrows, new_ncols, data.data,
-                    ));
-                } else {
-                    res = Matrix::from_data(DefaultAllocator::reallocate_copy(
-                        new_nrows, new_ncols, data.data,
-                    ));
-                    extend_rows(
-                        res.as_mut_slice(),
-                        nrows,
-                        new_ncols.value(),
-                        nrows,
-                        new_nrows.value() - nrows,
-                    );
-                }
-            }
 
-            if new_ncols.value() > ncols {
-                res.columns_range_mut(ncols..)
-                    .fill_with(|| MaybeUninit::new(val.clone()));
-            }
 
-            if new_nrows.value() > nrows {
-                res.view_range_mut(nrows.., ..cmp::min(ncols, new_ncols.value()))
-                    .fill_with(|| MaybeUninit::new(val.clone()));
-            }
 
-            // Safety: the result is now fully initialized by `reallocate_copy` and
-            //         `fill_with` (whenever applicable).
-            unsafe { res.assume_init() }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reshapes `self` such that it has dimensions `new_nrows × new_ncols`.
     ///
@@ -1010,10 +1010,10 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         R2: Dim,
         C2: Dim,
         S: ReshapableStorage<T, R, C, R2, C2>,
-    {
-        let data = self.data.reshape_generic(new_nrows, new_ncols);
-        Matrix::from_data(data)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// # In-place resizing
@@ -1028,10 +1028,10 @@ impl<T: Scalar> OMatrix<T, Dyn, Dyn> {
     pub fn resize_mut(&mut self, new_nrows: usize, new_ncols: usize, val: T)
     where
         DefaultAllocator: Reallocator<T, Dyn, Dyn, Dyn, Dyn>,
-    {
-        // TODO: avoid the clone.
-        *self = self.clone().resize(new_nrows, new_ncols, val);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -1049,10 +1049,10 @@ where
     pub fn resize_vertically_mut(&mut self, new_nrows: usize, val: T)
     where
         DefaultAllocator: Reallocator<T, Dyn, C, Dyn, C>,
-    {
-        // TODO: avoid the clone.
-        *self = self.clone().resize_vertically(new_nrows, val);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -1070,10 +1070,10 @@ where
     pub fn resize_horizontally_mut(&mut self, new_ncols: usize, val: T)
     where
         DefaultAllocator: Reallocator<T, R, Dyn, R, Dyn>,
-    {
-        // TODO: avoid the clone.
-        *self = self.clone().resize_horizontally(new_ncols, val);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // Move the elements of `data` in such a way that the matrix with
@@ -1086,82 +1086,82 @@ unsafe fn compress_rows<T: Scalar>(
     ncols: usize,
     i: usize,
     nremove: usize,
-) {
-    let new_nrows = nrows - nremove;
+) { unreachable!() 
 
-    if nremove == 0 {
-        return; // Nothing to remove or drop.
-    }
 
-    if new_nrows == 0 || ncols == 0 {
-        // The output matrix is empty, drop everything.
-        ptr::drop_in_place(data);
-        return;
-    }
 
-    // Safety: because `nremove != 0`, the pointers given to `ptr::copy`
-    //         won’t alias.
-    let ptr_in = data.as_ptr();
-    let ptr_out = data.as_mut_ptr();
 
-    let mut curr_i = i;
 
-    for k in 0..ncols - 1 {
-        // Safety: we drop the row elements in-place because we will overwrite these
-        //         entries later with the `ptr::copy`.
-        let s = ptr::slice_from_raw_parts_mut(ptr_out.add(curr_i), nremove);
-        ptr::drop_in_place(s);
-        ptr::copy(
-            ptr_in.add(curr_i + (k + 1) * nremove),
-            ptr_out.add(curr_i),
-            new_nrows,
-        );
 
-        curr_i += new_nrows;
-    }
 
-    /*
-     * Deal with the last column from which less values have to be copied.
-     */
-    // Safety: we drop the row elements in-place because we will overwrite these
-    //         entries later with the `ptr::copy`.
-    let s = ptr::slice_from_raw_parts_mut(ptr_out.add(curr_i), nremove);
-    ptr::drop_in_place(s);
-    let remaining_len = nrows - i - nremove;
-    ptr::copy(
-        ptr_in.add(nrows * ncols - remaining_len),
-        ptr_out.add(curr_i),
-        remaining_len,
-    );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Moves entries of a matrix buffer to make place for `ninsert` empty rows starting at the `i-th` row index.
 // The `data` buffer is assumed to contained at least `(nrows + ninsert) * ncols` elements.
-unsafe fn extend_rows<T>(data: &mut [T], nrows: usize, ncols: usize, i: usize, ninsert: usize) {
-    let new_nrows = nrows + ninsert;
+unsafe fn extend_rows<T>(data: &mut [T], nrows: usize, ncols: usize, i: usize, ninsert: usize) { unreachable!() 
 
-    if new_nrows == 0 || ncols == 0 {
-        return; // Nothing to do as the output matrix is empty.
-    }
 
-    let ptr_in = data.as_ptr();
-    let ptr_out = data.as_mut_ptr();
 
-    let remaining_len = nrows - i;
-    let mut curr_i = new_nrows * ncols - remaining_len;
 
-    // Deal with the last column from which less values have to be copied.
-    ptr::copy(
-        ptr_in.add(nrows * ncols - remaining_len),
-        ptr_out.add(curr_i),
-        remaining_len,
-    );
 
-    for k in (0..ncols - 1).rev() {
-        curr_i -= new_nrows;
 
-        ptr::copy(ptr_in.add(k * nrows + i), ptr_out.add(curr_i), nrows);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Extend the number of columns of the `Matrix` with elements from
@@ -1207,9 +1207,9 @@ where
     /// // The following panics because the vec length is not a multiple of 3.
     /// matrix.extend(vec![6, 7, 8, 9]);
     /// ```
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        self.data.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 /// Extend the number of rows of the `Vector` with elements from
@@ -1230,9 +1230,9 @@ where
     /// vector.extend(vec![3, 4, 5]);
     /// assert!(vector.eq(&DVector::from_vec(vec![0, 1, 2, 3, 4, 5])));
     /// ```
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        self.data.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -1294,7 +1294,7 @@ where
     /// matrix.extend(
     ///   vec![Vector4::new(6, 7, 8, 9)]); // too few dimensions!
     /// ```
-    fn extend<I: IntoIterator<Item = Vector<T, RV, SV>>>(&mut self, iter: I) {
-        self.data.extend(iter);
-    }
+    fn extend<I: IntoIterator<Item = Vector<T, RV, SV>>>(&mut self, iter: I) { unreachable!() 
+
+}
 }

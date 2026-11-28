@@ -148,9 +148,9 @@ impl fmt::Display for Flags {
 }
 
 impl Default for Header {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Header {
@@ -193,24 +193,24 @@ impl Header {
     ///    dangerous, given the existing implementation.  Meanings for these
     ///    bits may only be assigned by a Standards Action.
     /// ```
-    pub fn response_from_request(header: &Self) -> Self {
-        Self {
-            id: header.id,
-            message_type: MessageType::Response,
-            op_code: header.op_code,
-            authoritative: false,
-            truncation: false,
-            recursion_desired: header.recursion_desired,
-            recursion_available: false,
-            authentic_data: false,
-            checking_disabled: header.checking_disabled,
-            response_code: ResponseCode::default(),
-            query_count: 0,
-            answer_count: 0,
-            name_server_count: 0,
-            additional_count: 0,
-        }
-    }
+    pub fn response_from_request(header: &Self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Length of the header, always 12 bytes
     #[inline(always)]
@@ -237,10 +237,10 @@ impl Header {
     }
 
     /// From the server is specifies that it is an authoritative response.
-    pub fn set_authoritative(&mut self, authoritative: bool) -> &mut Self {
-        self.authoritative = authoritative;
-        self
-    }
+    pub fn set_authoritative(&mut self, authoritative: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specifies that the records were too large for the payload.
     ///
@@ -257,22 +257,22 @@ impl Header {
     }
 
     /// Specifies that recursion is available from this or the remote resolver
-    pub fn set_recursion_available(&mut self, recursion_available: bool) -> &mut Self {
-        self.recursion_available = recursion_available;
-        self
-    }
+    pub fn set_recursion_available(&mut self, recursion_available: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Specifies that the data is authentic, i.e. the resolver believes all data to be valid through DNSSEC
-    pub fn set_authentic_data(&mut self, authentic_data: bool) -> &mut Self {
-        self.authentic_data = authentic_data;
-        self
-    }
+    pub fn set_authentic_data(&mut self, authentic_data: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Used during recursive resolution to specified if a resolver should or should not validate DNSSEC signatures
-    pub fn set_checking_disabled(&mut self, checking_disabled: bool) -> &mut Self {
-        self.checking_disabled = checking_disabled;
-        self
-    }
+    pub fn set_checking_disabled(&mut self, checking_disabled: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// A method to get all header flags (useful for Display purposes)
     pub fn flags(&self) -> Flags {
@@ -287,10 +287,10 @@ impl Header {
     }
 
     /// The low response code (original response codes before EDNS extensions)
-    pub fn set_response_code(&mut self, response_code: ResponseCode) -> &mut Self {
-        self.response_code = response_code;
-        self
-    }
+    pub fn set_response_code(&mut self, response_code: ResponseCode) -> &mut Self { unreachable!() 
+
+
+}
 
     /// This combines the high and low response code values to form the complete ResponseCode from the EDNS record.
     ///   The existing high order bits will be overwritten (if set), and `high_response_code` will be merge with
@@ -363,9 +363,9 @@ impl Header {
     ///                 corresponds to the name which matches the query name, or
     ///                 the first owner name in the answer section.
     /// ```
-    pub fn authoritative(&self) -> bool {
-        self.authoritative
-    }
+    pub fn authoritative(&self) -> bool { unreachable!() 
+
+}
 
     /// ```text
     /// TC              TrunCation - specifies that this message was truncated
@@ -382,18 +382,18 @@ impl Header {
     ///                 the name server to pursue the query recursively.
     ///                 Recursive query support is optional.
     /// ```
-    pub fn recursion_desired(&self) -> bool {
-        self.recursion_desired
-    }
+    pub fn recursion_desired(&self) -> bool { unreachable!() 
+
+}
 
     /// ```text
     /// RA              Recursion Available - this be is set or cleared in a
     ///                 response, and denotes whether recursive query support is
     ///                 available in the name server.
     /// ```
-    pub fn recursion_available(&self) -> bool {
-        self.recursion_available
-    }
+    pub fn recursion_available(&self) -> bool { unreachable!() 
+
+}
 
     /// [RFC 4035, DNSSEC Resource Records, March 2005](https://tools.ietf.org/html/rfc4035#section-3.1.6)
     ///
@@ -425,14 +425,14 @@ impl Header {
     ///   rules for the CD and AD bits given in Section 3.2 when generating a
     ///   response that involves data obtained via recursion.
     /// ```
-    pub fn authentic_data(&self) -> bool {
-        self.authentic_data
-    }
+    pub fn authentic_data(&self) -> bool { unreachable!() 
+
+}
 
     /// see `is_authentic_data()`
-    pub fn checking_disabled(&self) -> bool {
-        self.checking_disabled
-    }
+    pub fn checking_disabled(&self) -> bool { unreachable!() 
+
+}
 
     /// ```text
     /// RCODE           Response code - this 4 bit field is set as part of

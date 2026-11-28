@@ -14,9 +14,9 @@ pub enum UStr {
 }
 
 impl UStr {
-    pub fn new(s: &str) -> Self {
-        UStr::Shared(Arc::from(s.to_owned()))
-    }
+    pub fn new(s: &str) -> Self { unreachable!() 
+
+}
 
     /// Apply [str::strip_prefix], without copying if possible.
     pub fn strip_prefix(this: &Self, prefix: &str) -> Option<Self> {

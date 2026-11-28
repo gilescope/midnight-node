@@ -46,12 +46,12 @@ where
     D::Key: Hash + fmt::Debug,
     D::Service: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Balance")
-            .field("discover", &self.discover)
-            .field("services", &self.services)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<D, Req> Balance<D, Req>
@@ -62,32 +62,32 @@ where
     <D::Service as Service<Req>>::Error: Into<crate::BoxError>,
 {
     /// Constructs a load balancer that uses operating system entropy.
-    pub fn new(discover: D) -> Self {
-        Self::from_rng(discover, HasherRng::default())
-    }
+    pub fn new(discover: D) -> Self { unreachable!() 
+
+}
 
     /// Constructs a load balancer seeded with the provided random number generator.
-    pub fn from_rng<R: Rng + Send + Sync + 'static>(discover: D, rng: R) -> Self {
-        let rng = Box::new(rng);
-        Self {
-            rng,
-            discover,
-            services: ReadyCache::default(),
-            ready_index: None,
+    pub fn from_rng<R: Rng + Send + Sync + 'static>(discover: D, rng: R) -> Self { unreachable!() 
 
-            _req: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns the number of endpoints currently tracked by the balancer.
-    pub fn len(&self) -> usize {
-        self.services.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether or not the balancer is empty.
-    pub fn is_empty(&self) -> bool {
-        self.services.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<D, Req> Balance<D, Req>
@@ -105,88 +105,88 @@ where
     fn update_pending_from_discover(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<Result<(), error::Discover>>> {
-        debug!("updating from discover");
-        loop {
-            match ready!(Pin::new(&mut self.discover).poll_discover(cx))
-                .transpose()
-                .map_err(|e| error::Discover(e.into()))?
-            {
-                None => return Poll::Ready(None),
-                Some(Change::Remove(key)) => {
-                    trace!("remove");
-                    self.services.evict(&key);
-                }
-                Some(Change::Insert(key, svc)) => {
-                    trace!("insert");
-                    // If this service already existed in the set, it will be
-                    // replaced as the new one becomes ready.
-                    self.services.push(key, svc);
-                }
-            }
-        }
-    }
+    ) -> Poll<Option<Result<(), error::Discover>>> { unreachable!() 
 
-    fn promote_pending_to_ready(&mut self, cx: &mut Context<'_>) {
-        loop {
-            match self.services.poll_pending(cx) {
-                Poll::Ready(Ok(())) => {
-                    // There are no remaining pending services.
-                    debug_assert_eq!(self.services.pending_len(), 0);
-                    break;
-                }
-                Poll::Pending => {
-                    // None of the pending services are ready.
-                    debug_assert!(self.services.pending_len() > 0);
-                    break;
-                }
-                Poll::Ready(Err(error)) => {
-                    // An individual service was lost; continue processing
-                    // pending services.
-                    debug!(%error, "dropping failed endpoint");
-                }
-            }
-        }
-        trace!(
-            ready = %self.services.ready_len(),
-            pending = %self.services.pending_len(),
-            "poll_unready"
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn promote_pending_to_ready(&mut self, cx: &mut Context<'_>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Performs P2C on inner services to find a suitable endpoint.
-    fn p2c_ready_index(&mut self) -> Option<usize> {
-        match self.services.ready_len() {
-            0 => None,
-            1 => Some(0),
-            len => {
-                // Get two distinct random indexes (in a random order) and
-                // compare the loads of the service at each index.
-                let [aidx, bidx] = sample_floyd2(&mut self.rng, len as u64);
-                debug_assert_ne!(aidx, bidx, "random indices must be distinct");
+    fn p2c_ready_index(&mut self) -> Option<usize> { unreachable!() 
 
-                let aload = self.ready_index_load(aidx as usize);
-                let bload = self.ready_index_load(bidx as usize);
-                let chosen = if aload <= bload { aidx } else { bidx };
 
-                trace!(
-                    a.index = aidx,
-                    a.load = ?aload,
-                    b.index = bidx,
-                    b.load = ?bload,
-                    chosen = if chosen == aidx { "a" } else { "b" },
-                    "p2c",
-                );
-                Some(chosen as usize)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Accesses a ready endpoint by index and returns its current load.
-    fn ready_index_load(&self, index: usize) -> <D::Service as Load>::Metric {
-        let (_, svc) = self.services.get_ready_index(index).expect("invalid index");
-        svc.load()
-    }
+    fn ready_index_load(&self, index: usize) -> <D::Service as Load>::Metric { unreachable!() 
+
+
+}
 }
 
 impl<D, Req> Service<Req> for Balance<D, Req>
@@ -205,54 +205,54 @@ where
         fn(<D::Service as Service<Req>>::Error) -> crate::BoxError,
     >;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        // `ready_index` may have already been set by a prior invocation. These
-        // updates cannot disturb the order of existing ready services.
-        let _ = self.update_pending_from_discover(cx)?;
-        self.promote_pending_to_ready(cx);
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        loop {
-            // If a service has already been selected, ensure that it is ready.
-            // This ensures that the underlying service is ready immediately
-            // before a request is dispatched to it (i.e. in the same task
-            // invocation). If, e.g., a failure detector has changed the state
-            // of the service, it may be evicted from the ready set so that
-            // another service can be selected.
-            if let Some(index) = self.ready_index.take() {
-                match self.services.check_ready_index(cx, index) {
-                    Ok(true) => {
-                        // The service remains ready.
-                        self.ready_index = Some(index);
-                        return Poll::Ready(Ok(()));
-                    }
-                    Ok(false) => {
-                        // The service is no longer ready. Try to find a new one.
-                        trace!("ready service became unavailable");
-                    }
-                    Err(Failed(_, error)) => {
-                        // The ready endpoint failed, so log the error and try
-                        // to find a new one.
-                        debug!(%error, "endpoint failed");
-                    }
-                }
-            }
 
-            // Select a new service by comparing two at random and using the
-            // lesser-loaded service.
-            self.ready_index = self.p2c_ready_index();
-            if self.ready_index.is_none() {
-                debug_assert_eq!(self.services.ready_len(), 0);
-                // We have previously registered interest in updates from
-                // discover and pending services.
-                return Poll::Pending;
-            }
-        }
-    }
 
-    fn call(&mut self, request: Req) -> Self::Future {
-        let index = self.ready_index.take().expect("called before ready");
-        self.services
-            .call_ready_index(index, request)
-            .map_err(Into::into)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn call(&mut self, request: Req) -> Self::Future { unreachable!() 
+
+
+
+
+}
 }

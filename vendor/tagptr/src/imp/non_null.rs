@@ -98,9 +98,9 @@ impl<T, const N: usize> TagNonNull<T, N> {
     /// Fails if `marked_ptr` is `null`, in which case a [`Null`] instance is
     /// returned containing argument pointer's tag value.
     #[inline]
-    pub fn new(marked_ptr: TagPtr<T, N>) -> Result<Self, Null> {
-        Self::try_from(marked_ptr)
-    }
+    pub fn new(marked_ptr: TagPtr<T, N>) -> Result<Self, Null> { unreachable!() 
+
+}
 
     /// Creates a new pointer that is dangling but well aligned.
     #[inline]
@@ -147,9 +147,9 @@ impl<T, const N: usize> TagNonNull<T, N> {
     /// The caller has to ensure that `ptr` is non-null even after considering
     /// its `N` lower bits as tag bits.
     #[inline]
-    pub unsafe fn compose_unchecked(ptr: NonNull<T>, tag: usize) -> Self {
-        Self::new_unchecked(TagPtr::compose(ptr.as_ptr(), tag))
-    }
+    pub unsafe fn compose_unchecked(ptr: NonNull<T>, tag: usize) -> Self { unreachable!() 
+
+}
 
     doc_comment! {
         doc_clear_tag!(),
@@ -268,10 +268,10 @@ impl<T, const N: usize> TagNonNull<T, N> {
     ///
     /// The same safety caveats as with [`as_ref`][TagNonNull::as_ref] apply.
     #[inline]
-    pub unsafe fn decompose_ref(&self) -> (&T, usize) {
-        let (ptr, tag) = self.decompose();
-        (&*ptr.as_ptr(), tag)
-    }
+    pub unsafe fn decompose_ref(&self) -> (&T, usize) { unreachable!() 
+
+
+}
 
     /// Decomposes the marked pointer, returning a *mutable* reference and the
     /// separated tag.
@@ -280,10 +280,10 @@ impl<T, const N: usize> TagNonNull<T, N> {
     ///
     /// The same safety caveats as with [`as_mut`][TagNonNull::as_mut] apply.
     #[inline]
-    pub unsafe fn decompose_mut(&mut self) -> (&mut T, usize) {
-        let (ptr, tag) = self.decompose();
-        (&mut *ptr.as_ptr(), tag)
-    }
+    pub unsafe fn decompose_mut(&mut self) -> (&mut T, usize) { unreachable!() 
+
+
+}
 
     #[inline]
     fn try_compose_inner(ptr: *mut T, tag: usize) -> Result<Self, Null> {
@@ -311,18 +311,18 @@ impl<T, const N: usize> fmt::Pointer for TagNonNull<T, N> {
 
 impl<T, const N: usize> From<&T> for TagNonNull<T, N> {
     #[inline]
-    fn from(reference: &T) -> Self {
-        Self { inner: NonNull::from(reference), _marker: PhantomData }
-    }
+    fn from(reference: &T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (&mut T) ********************************************************************/
 
 impl<T, const N: usize> From<&mut T> for TagNonNull<T, N> {
     #[inline]
-    fn from(reference: &mut T) -> Self {
-        Self { inner: NonNull::from(reference), _marker: PhantomData }
-    }
+    fn from(reference: &mut T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl PartialEq ************************************************************************/
@@ -359,9 +359,9 @@ impl<T, const N: usize> TryFrom<*mut T> for TagNonNull<T, N> {
     type Error = Null;
 
     #[inline]
-    fn try_from(ptr: *mut T) -> Result<Self, Self::Error> {
-        Self::try_compose_inner(ptr, 0)
-    }
+    fn try_from(ptr: *mut T) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /********** impl TryFrom (*const T) ***************************************************************/
@@ -370,9 +370,9 @@ impl<T, const N: usize> TryFrom<*const T> for TagNonNull<T, N> {
     type Error = Null;
 
     #[inline]
-    fn try_from(ptr: *const T) -> Result<Self, Self::Error> {
-        Self::try_from(ptr as *mut _)
-    }
+    fn try_from(ptr: *const T) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /********** impl TryFrom (TagPtr) **************************************************************/
@@ -381,9 +381,9 @@ impl<T, const N: usize> TryFrom<TagPtr<T, N>> for TagNonNull<T, N> {
     type Error = Null;
 
     #[inline]
-    fn try_from(ptr: TagPtr<T, N>) -> Result<Self, Self::Error> {
-        Self::try_from(ptr.into_raw())
-    }
+    fn try_from(ptr: TagPtr<T, N>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /********** impl TryFrom (NonNull) ****************************************************************/
@@ -392,9 +392,9 @@ impl<T, const N: usize> TryFrom<NonNull<T>> for TagNonNull<T, N> {
     type Error = Null;
 
     #[inline]
-    fn try_from(ptr: NonNull<T>) -> Result<Self, Self::Error> {
-        Self::try_from(ptr.as_ptr())
-    }
+    fn try_from(ptr: NonNull<T>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

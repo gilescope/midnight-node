@@ -43,51 +43,51 @@ use std::io;
 pub struct Errno(pub i32);
 
 impl fmt::Debug for Errno {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        sys::with_description(*self, |desc| {
-            fmt.debug_struct("Errno")
-                .field("code", &self.0)
-                .field("description", &desc.ok())
-                .finish()
-        })
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Errno {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        sys::with_description(*self, |desc| match desc {
-            Ok(desc) => fmt.write_str(desc),
-            Err(fm_err) => write!(
-                fmt,
-                "OS error {} ({} returned error {})",
-                self.0,
-                sys::STRERROR_NAME,
-                fm_err.0
-            ),
-        })
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Errno> for i32 {
-    fn from(e: Errno) -> Self {
-        e.0
-    }
+    fn from(e: Errno) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl Error for Errno {
     // TODO: Remove when MSRV >= 1.27
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        "system error"
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Errno> for io::Error {
-    fn from(errno: Errno) -> Self {
-        io::Error::from_raw_os_error(errno.0)
-    }
+    fn from(errno: Errno) -> Self { unreachable!() 
+
+}
 }
 
 /// Returns the platform-specific value of `errno`.

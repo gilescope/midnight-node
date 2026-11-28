@@ -313,18 +313,18 @@ pub mod __private {
     pub struct UnsafeDropInPlaceGuard<T: ?Sized>(*mut T);
     impl<T: ?Sized> UnsafeDropInPlaceGuard<T> {
         #[doc(hidden)]
-        pub unsafe fn new(ptr: *mut T) -> Self {
-            Self(ptr)
-        }
+        pub unsafe fn new(ptr: *mut T) -> Self { unreachable!() 
+
+}
     }
     impl<T: ?Sized> Drop for UnsafeDropInPlaceGuard<T> {
-        fn drop(&mut self) {
-            // SAFETY: the caller of `UnsafeDropInPlaceGuard::new` must guarantee
-            // that `ptr` is valid for drop when this guard is destructed.
-            unsafe {
-                ptr::drop_in_place(self.0);
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
     }
 
     // This is an internal helper used to ensure a value is overwritten without
@@ -336,17 +336,17 @@ pub mod __private {
     }
     impl<T> UnsafeOverwriteGuard<T> {
         #[doc(hidden)]
-        pub unsafe fn new(target: *mut T, value: T) -> Self {
-            Self { target, value: ManuallyDrop::new(value) }
-        }
+        pub unsafe fn new(target: *mut T, value: T) -> Self { unreachable!() 
+
+}
     }
     impl<T> Drop for UnsafeOverwriteGuard<T> {
-        fn drop(&mut self) {
-            // SAFETY: the caller of `UnsafeOverwriteGuard::new` must guarantee
-            // that `target` is valid for writes when this guard is destructed.
-            unsafe {
-                ptr::write(self.target, ptr::read(&*self.value));
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
     }
 }

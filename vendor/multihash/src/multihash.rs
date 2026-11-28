@@ -45,13 +45,13 @@ pub struct Multihash<const S: usize> {
 }
 
 impl<const S: usize> Default for Multihash<S> {
-    fn default() -> Self {
-        Self {
-            code: 0,
-            size: 0,
-            digest: [0; S],
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const S: usize> Multihash<S> {
@@ -123,15 +123,15 @@ impl<const S: usize> Multihash<S> {
     }
 
     /// Returns the length in bytes needed to encode this multihash into bytes.
-    pub fn encoded_len(&self) -> usize {
-        let mut code_buf = varint_encode::u64_buffer();
-        let code = varint_encode::u64(self.code, &mut code_buf);
+    pub fn encoded_len(&self) -> usize { unreachable!() 
 
-        let mut size_buf = varint_encode::u8_buffer();
-        let size = varint_encode::u8(self.size, &mut size_buf);
 
-        code.len() + size.len() + usize::from(self.size)
-    }
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
     /// Returns the bytes of a multihash.
@@ -148,36 +148,36 @@ impl<const S: usize> Multihash<S> {
     /// is secure (cryptographically) to use.
     ///
     /// If the new size is larger than the current size, this method does nothing.
-    pub fn truncate(&self, size: u8) -> Self {
-        let mut mh = *self;
-        mh.size = mh.size.min(size);
-        mh
-    }
+    pub fn truncate(&self, size: u8) -> Self { unreachable!() 
+
+
+
+}
 
     /// Resizes the backing multihash buffer.
     ///
     /// This function fails if the hash digest is larger than the target size.
-    pub fn resize<const R: usize>(&self) -> Result<Multihash<R>, Error> {
-        let size = self.size as usize;
-        if size > R {
-            return Err(Error::invalid_size(self.size as u64));
-        }
-        let mut mh = Multihash {
-            code: self.code,
-            size: self.size,
-            digest: [0; R],
-        };
-        mh.digest[..size].copy_from_slice(&self.digest[..size]);
-        Ok(mh)
-    }
+    pub fn resize<const R: usize>(&self) -> Result<Multihash<R>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Decomposes struct, useful when needing a `Sized` array or moving all the data into another type
     ///
     /// It is recommended to use `digest()` `code()` and `size()` for most cases.
-    pub fn into_inner(self) -> (u64, [u8; S], u8) {
-        let Self { code, digest, size } = self;
-        (code, digest, size)
-    }
+    pub fn into_inner(self) -> (u64, [u8; S], u8) { unreachable!() 
+
+
+}
 }
 
 // Don't hash the whole allocated space, but just the actual digest
@@ -191,9 +191,9 @@ impl<const S: usize> core::hash::Hash for Multihash<S> {
 
 #[cfg(feature = "alloc")]
 impl<const S: usize> From<Multihash<S>> for Vec<u8> {
-    fn from(multihash: Multihash<S>) -> Self {
-        multihash.to_bytes()
-    }
+    fn from(multihash: Multihash<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<const A: usize, const B: usize> PartialEq<Multihash<B>> for Multihash<A> {
@@ -205,16 +205,16 @@ impl<const A: usize, const B: usize> PartialEq<Multihash<B>> for Multihash<A> {
 
 #[cfg(feature = "scale-codec")]
 impl<const S: usize> parity_scale_codec::Encode for Multihash<S> {
-    fn encode_to<EncOut: parity_scale_codec::Output + ?Sized>(&self, dest: &mut EncOut) {
-        self.code.encode_to(dest);
-        self.size.encode_to(dest);
-        // **NOTE** We write the digest directly to dest, since we have known the size of digest.
-        //
-        // We do not choose to encode &[u8] directly, because it will add extra bytes (the compact length of digest).
-        // For a valid multihash, the length of digest must equal to `size`.
-        // Therefore, we can only read raw bytes whose length is equal to `size` when decoding.
-        dest.write(self.digest());
-    }
+    fn encode_to<EncOut: parity_scale_codec::Output + ?Sized>(&self, dest: &mut EncOut) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "scale-codec")]
@@ -224,19 +224,19 @@ impl<const S: usize> parity_scale_codec::EncodeLike for Multihash<S> {}
 impl<const S: usize> parity_scale_codec::Decode for Multihash<S> {
     fn decode<DecIn: parity_scale_codec::Input>(
         input: &mut DecIn,
-    ) -> Result<Self, parity_scale_codec::Error> {
-        let mut mh = Multihash {
-            code: parity_scale_codec::Decode::decode(input)?,
-            size: parity_scale_codec::Decode::decode(input)?,
-            digest: [0; S],
-        };
-        if mh.size as usize > S {
-            return Err(parity_scale_codec::Error::from("invalid size"));
-        }
-        // For a valid multihash, the length of digest must equal to the size.
-        input.read(&mut mh.digest[..mh.size as usize])?;
-        Ok(mh)
-    }
+    ) -> Result<Self, parity_scale_codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Writes the multihash to a byte stream.
@@ -294,22 +294,22 @@ pub(crate) fn read_u64<R: io::Read>(r: R) -> Result<u64, Error> {
 /// Adapted from unsigned-varint's generated read_u64 function at
 /// https://github.com/paritytech/unsigned-varint/blob/master/src/io.rs
 #[cfg(not(feature = "std"))]
-pub(crate) fn read_u64<R: io::Read>(mut r: R) -> Result<u64, Error> {
-    use unsigned_varint::decode;
-    let mut b = varint_encode::u64_buffer();
-    for i in 0..b.len() {
-        let n = r
-            .read(&mut (b[i..i + 1]))
-            .map_err(crate::error::io_to_multihash_error)?;
-        if n == 0 {
-            return Err(Error::insufficient_varint_bytes());
-        } else if decode::is_last(b[i]) {
-            return decode::u64(&b[..=i])
-                .map(|decoded| decoded.0)
-                .map_err(crate::error::unsigned_varint_decode_to_multihash_error);
-        }
-    }
-    Err(Error::varint_overflow())
+pub(crate) fn read_u64<R: io::Read>(mut r: R) -> Result<u64, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -100,18 +100,18 @@ impl Keywords {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut iter = SubtagIterator::new(code_units);
-        Self::try_from_iter(&mut iter)
-    }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+
+}
 
     /// Returns `true` if there are no keywords.
     ///
@@ -127,9 +127,9 @@ impl Keywords {
     /// assert!(loc1.extensions.unicode.keywords.is_empty());
     /// assert!(!loc2.extensions.unicode.keywords.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the list contains a [`Value`] for the specified [`Key`].
     ///
@@ -149,9 +149,9 @@ impl Keywords {
     where
         Key: Borrow<Q>,
         Q: Ord,
-    {
-        self.0.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the [`Value`] corresponding to the [`Key`].
     ///
@@ -171,9 +171,9 @@ impl Keywords {
     where
         Key: Borrow<Q>,
         Q: Ord,
-    {
-        self.0.get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the [`Value`] corresponding to the [`Key`].
     ///
@@ -200,9 +200,9 @@ impl Keywords {
     where
         Key: Borrow<Q>,
         Q: Ord,
-    {
-        self.0.get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the specified keyword, returning the old value if it already existed.
     ///
@@ -227,9 +227,9 @@ impl Keywords {
     /// assert_eq!(loc, "und-u-hello-ca-japanese-hc-h12".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn set(&mut self, key: Key, value: Value) -> Option<Value> {
-        self.0.insert(key, value)
-    }
+    pub fn set(&mut self, key: Key, value: Value) -> Option<Value> { unreachable!() 
+
+}
 
     /// Removes the specified keyword, returning the old value if it existed.
     ///
@@ -248,9 +248,9 @@ impl Keywords {
     /// assert_eq!(loc, "und-u-hello-hc-h12".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn remove<Q: Borrow<Key>>(&mut self, key: Q) -> Option<Value> {
-        self.0.remove(key.borrow())
-    }
+    pub fn remove<Q: Borrow<Key>>(&mut self, key: Q) -> Option<Value> { unreachable!() 
+
+}
 
     /// Clears all Unicode extension keywords, leaving Unicode attributes.
     ///
@@ -265,9 +265,9 @@ impl Keywords {
     /// loc.extensions.unicode.keywords.clear();
     /// assert_eq!(loc, "und-u-hello".parse().unwrap());
     /// ```
-    pub fn clear(&mut self) -> Self {
-        core::mem::take(self)
-    }
+    pub fn clear(&mut self) -> Self { unreachable!() 
+
+}
 
     /// Retains a subset of keywords as specified by the predicate function.
     ///
@@ -297,9 +297,9 @@ impl Keywords {
     pub fn retain_by_key<F>(&mut self, mut predicate: F)
     where
         F: FnMut(&Key) -> bool,
-    {
-        self.0.retain(|k, _| predicate(k))
-    }
+    { unreachable!() 
+
+}
 
     /// Compare this [`Keywords`] with BCP-47 bytes.
     ///
@@ -332,43 +332,43 @@ impl Keywords {
     ///     assert!(a_kwds.strict_cmp(b.as_bytes()) == Ordering::Less);
     /// }
     /// ```
-    pub fn strict_cmp(&self, other: &[u8]) -> Ordering {
-        writeable::cmp_utf8(self, other)
-    }
+    pub fn strict_cmp(&self, other: &[u8]) -> Ordering { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> {
-        let mut keywords = LiteMap::new();
+    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> { unreachable!() 
 
-        let mut current_keyword = None;
-        let mut current_value = ShortBoxSlice::new();
 
-        while let Some(subtag) = iter.peek() {
-            let slen = subtag.len();
-            if slen == 2 {
-                if let Some(kw) = current_keyword.take() {
-                    keywords.try_insert(kw, Value::from_short_slice_unchecked(current_value));
-                    current_value = ShortBoxSlice::new();
-                }
-                current_keyword = Some(Key::try_from_utf8(subtag)?);
-            } else if current_keyword.is_some() {
-                match Value::parse_subtag_from_utf8(subtag) {
-                    Ok(Some(t)) => current_value.push(t),
-                    Ok(None) => {}
-                    Err(_) => break,
-                }
-            } else {
-                break;
-            }
-            iter.next();
-        }
 
-        if let Some(kw) = current_keyword.take() {
-            keywords.try_insert(kw, Value::from_short_slice_unchecked(current_value));
-        }
 
-        Ok(keywords.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce an ordered iterator over key-value pairs
     pub fn iter(&self) -> impl Iterator<Item = (&Key, &Value)> {
@@ -378,13 +378,13 @@ impl Keywords {
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        for (k, v) in self.0.iter() {
-            f(k.as_str())?;
-            v.for_each_subtag_str(f)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Extends the `Keywords` with values from  another `Keywords`.
     ///
@@ -401,11 +401,11 @@ impl Keywords {
     /// assert_eq!(kw, "ab-cd-ca-gregory-hc-h12".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn extend_from_keywords(&mut self, other: Keywords) {
-        for (key, value) in other.0 {
-            self.0.insert(key, value);
-        }
-    }
+    pub fn extend_from_keywords(&mut self, other: Keywords) { unreachable!() 
+
+
+
+}
 
     /// This needs to be its own method to help with type inference in helpers.rs
     #[cfg(test)]
@@ -415,17 +415,17 @@ impl Keywords {
 }
 
 impl From<LiteMap<Key, Value, ShortBoxSlice<(Key, Value)>>> for Keywords {
-    fn from(map: LiteMap<Key, Value, ShortBoxSlice<(Key, Value)>>) -> Self {
-        Self(map)
-    }
+    fn from(map: LiteMap<Key, Value, ShortBoxSlice<(Key, Value)>>) -> Self { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
 #[cfg(feature = "alloc")]
 impl FromIterator<(Key, Value)> for Keywords {
-    fn from_iter<I: IntoIterator<Item = (Key, Value)>>(iter: I) -> Self {
-        LiteMap::from_iter(iter).into()
-    }
+    fn from_iter<I: IntoIterator<Item = (Key, Value)>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -434,9 +434,9 @@ impl FromStr for Keywords {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl_writeable_for_key_value!(Keywords, "ca", "islamic-civil", "mm", "mm");

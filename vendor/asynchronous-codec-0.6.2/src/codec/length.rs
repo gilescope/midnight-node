@@ -50,35 +50,35 @@ impl Encoder for LengthCodec {
     type Item = Bytes;
     type Error = Error;
 
-    fn encode(&mut self, src: Self::Item, dst: &mut BytesMut) -> Result<(), Self::Error> {
-        dst.reserve(U64_LENGTH + src.len());
-        dst.put_u64(src.len() as u64);
-        dst.extend_from_slice(&src);
-        Ok(())
-    }
+    fn encode(&mut self, src: Self::Item, dst: &mut BytesMut) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Decoder for LengthCodec {
     type Item = Bytes;
     type Error = Error;
 
-    fn decode(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
-        if src.len() < U64_LENGTH {
-            return Ok(None);
-        }
+    fn decode(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> { unreachable!() 
 
-        let mut len_bytes = [0u8; U64_LENGTH];
-        len_bytes.copy_from_slice(&src[..U64_LENGTH]);
-        let len = u64::from_be_bytes(len_bytes) as usize;
 
-        if src.len() - U64_LENGTH >= len {
-            // Skip the length header we already read.
-            src.advance(U64_LENGTH);
-            Ok(Some(src.split_to(len).freeze()))
-        } else {
-            Ok(None)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

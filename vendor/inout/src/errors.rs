@@ -5,9 +5,9 @@ use core::fmt;
 pub struct IntoArrayError;
 
 impl fmt::Display for IntoArrayError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Failed to convert into array.")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -20,9 +20,9 @@ impl std::error::Error for IntoArrayError {}
 pub struct NotEqualError;
 
 impl fmt::Display for NotEqualError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Length of input slices is not equal to each other")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -37,9 +37,9 @@ pub struct PadError;
 
 #[cfg(feature = "block-padding")]
 impl fmt::Display for PadError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Padding error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "block-padding")]
@@ -52,9 +52,9 @@ impl std::error::Error for PadError {}
 pub struct OutIsTooSmallError;
 
 impl fmt::Display for OutIsTooSmallError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Output buffer is smaller than input")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

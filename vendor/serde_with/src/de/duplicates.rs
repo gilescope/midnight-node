@@ -28,25 +28,25 @@ where
 {
     type Value = SET;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a sequence")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut access: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let mut values = Self::Value::new(access.size_hint());
+    { unreachable!() 
 
-        while let Some(value) = access.next_element::<DeserializeAsWrap<T, TAs>>()? {
-            if !values.insert(value.into_inner()) {
-                return Err(DeError::custom("invalid entry: found duplicate value"));
-            };
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+
+
+}
 }
 
 struct SetLastValueWinsVisitor<SET, T, TAs>(PhantomData<(SET, T, TAs)>);
@@ -58,23 +58,23 @@ where
 {
     type Value = SET;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a sequence")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<A>(self, mut access: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        let mut values = Self::Value::new(access.size_hint());
+    { unreachable!() 
 
-        while let Some(value) = access.next_element::<DeserializeAsWrap<T, TAs>>()? {
-            values.replace(value.into_inner());
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -128,27 +128,27 @@ where
 {
     type Value = MAP;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a map")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_map<A>(self, mut access: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        let mut values = Self::Value::new(access.size_hint());
+    { unreachable!() 
 
-        while let Some((key, value)) =
-            access.next_entry::<DeserializeAsWrap<K, KAs>, DeserializeAsWrap<V, VAs>>()?
-        {
-            if !values.insert(key.into_inner(), value.into_inner()) {
-                return Err(DeError::custom("invalid entry: found duplicate key"));
-            };
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct MapFirstKeyWinsVisitor<MAP, K, KAs, V, VAs>(PhantomData<(MAP, K, KAs, V, VAs)>);
@@ -161,25 +161,25 @@ where
 {
     type Value = MAP;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a map")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_map<A>(self, mut access: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        let mut values = Self::Value::new(access.size_hint());
+    { unreachable!() 
 
-        while let Some((key, value)) =
-            access.next_entry::<DeserializeAsWrap<K, KAs>, DeserializeAsWrap<V, VAs>>()?
-        {
-            values.insert(key.into_inner(), value.into_inner());
-        }
 
-        Ok(values)
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

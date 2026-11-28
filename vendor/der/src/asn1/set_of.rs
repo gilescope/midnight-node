@@ -64,20 +64,20 @@ where
 {
     /// Create a new [`SetOf`].
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            inner: heapless::Vec::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Insert an item into this [`SetOf`].
     ///
     /// # Errors
     /// If there's a sorting error.
-    pub fn insert(&mut self, item: T) -> Result<(), Error> {
-        self.try_push(item)?;
-        der_sort(self.inner.as_mut())
-    }
+    pub fn insert(&mut self, item: T) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOf`].
     ///
@@ -85,55 +85,55 @@ where
     ///
     /// # Errors
     /// If items are added out-of-order or there isn't sufficient space.
-    pub fn insert_ordered(&mut self, item: T) -> Result<(), Error> {
-        // Ensure set elements are lexicographically ordered
-        if let Some(last) = self.inner.last() {
-            check_der_ordering(last, &item)?;
-        }
+    pub fn insert_ordered(&mut self, item: T) -> Result<(), Error> { unreachable!() 
 
-        self.try_push(item)
-    }
+
+
+
+
+
+}
 
     /// Borrow the elements of this [`SetOf`] as a slice.
-    pub fn as_slice(&self) -> &[T] {
-        self.inner.as_slice()
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Get the nth element from this [`SetOf`].
-    pub fn get(&self, index: usize) -> Option<&T> {
-        self.inner.get(index)
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Extract the inner `heapless::Vec`.
-    pub fn into_inner(self) -> heapless::Vec<T, N> {
-        self.inner
-    }
+    pub fn into_inner(self) -> heapless::Vec<T, N> { unreachable!() 
+
+}
 
     /// Iterate over the elements of this [`SetOf`].
-    pub fn iter(&self) -> SetOfIter<'_, T> {
-        SetOfIter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> SetOfIter<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Is this [`SetOf`] empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of elements in this [`SetOf`].
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Attempt to push an element onto the [`SetOf`].
     ///
     /// Does not perform ordering or uniqueness checks.
-    fn try_push(&mut self, item: T) -> Result<(), Error> {
-        self.inner
-            .push(item)
-            .map_err(|_| ErrorKind::Overlength.into())
-    }
+    fn try_push(&mut self, item: T) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -141,9 +141,9 @@ impl<T, const N: usize> AsRef<[T]> for SetOf<T, N>
 where
     T: DerOrd,
 {
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 impl<'a, T> SetOfRef<'a, T>
@@ -153,31 +153,31 @@ where
 {
     /// Creates a [`SetOfRef`] by parsing the *contents* of a DER-encoded `SET OF` —
     /// that is, the raw bytes after the tag and length bytes have been stripped.
-    fn from_bytes(v: &'a [u8]) -> Result<Self, T::Error> {
-        // Cache len for .iter() calls
-        let mut iter_len = 0;
+    fn from_bytes(v: &'a [u8]) -> Result<Self, T::Error> { unreachable!() 
 
-        // Make sure we can decode valid objects from the bytes
-        let mut reader = SliceReader::new(v)?;
 
-        // Remember last item to check ordering
-        let mut last_item: Option<T> = None;
 
-        while !reader.is_finished() {
-            let item = T::decode(&mut reader)?;
 
-            if let Some(last_item) = last_item {
-                check_der_ordering(&last_item, &item)?;
-            }
-            last_item = Some(item);
-            iter_len += 1;
-        }
 
-        // Generate the set as a byte reference
-        Ok(Self {
-            inner: InnerRef::BytesRef(v, iter_len),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the nth element from this [`SetOfRef`].
     #[must_use]
@@ -185,9 +185,9 @@ where
     where
         T: Decode<'a> + 'a,
         T: Clone,
-    {
-        self.iter().nth(index)
-    }
+    { unreachable!() 
+
+}
 
     /// Iterate over the elements of this [`SetOfRef`].
     ///
@@ -199,29 +199,29 @@ where
     pub fn iter(&self) -> SetOfRefIter<'a, T>
     where
         T: Decode<'a> + 'a,
-    {
-        match self.inner {
-            InnerRef::BytesRef(inner, length) => SetOfRefIter {
-                inner: InnerIterRef::<'a, T>::BytesRef(
-                    SliceReader::new(inner).expect("Invalid data"),
-                ),
-                length,
-            },
-            InnerRef::ObjectsRef(inner) => SetOfRefIter {
-                inner: InnerIterRef::<'a, T>::ObjectsRef(inner),
-                length: inner.len(),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Is this [`SetOfRef`] empty?
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        match self.inner {
-            InnerRef::BytesRef(inner, _) => inner.is_empty(),
-            InnerRef::ObjectsRef(inner) => inner.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Number of elements in this [`SetOfRef`].
     #[must_use]
@@ -229,9 +229,9 @@ where
     where
         T: Decode<'a> + 'a,
         T: Clone,
-    {
-        self.iter().len()
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -239,9 +239,9 @@ impl<T, const N: usize> Default for SetOf<T, N>
 where
     T: DerOrd,
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -251,20 +251,20 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> {
-        let mut result = Self::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> { unreachable!() 
 
-        while !reader.is_finished() {
-            result.try_push(T::decode(reader)?)?;
-        }
 
-        if reader.encoding_rules().is_der() {
-            // Ensure elements of the `SetOf` are sorted and will serialize as valid DER
-            der_sort(result.inner.as_mut())?;
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> DecodeValue<'a> for SetOfRef<'a, T>
@@ -274,10 +274,10 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> {
-        let inner_slice: &'a [u8] = reader.read_slice(header.length())?;
-        SetOfRef::<'a, T>::from_bytes(inner_slice)
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -285,18 +285,18 @@ impl<T, const N: usize> EncodeValue for SetOf<T, N>
 where
     T: Encode + DerOrd,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, T> EncodeValue for SetOfRef<'a, T>
@@ -304,18 +304,18 @@ where
     T: Decode<'a> + Encode + DerOrd,
     T: Clone,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -340,17 +340,17 @@ where
 {
     type Error = Error;
 
-    fn try_from(mut arr: [T; N]) -> Result<SetOf<T, N>, Error> {
-        der_sort(&mut arr)?;
+    fn try_from(mut arr: [T; N]) -> Result<SetOf<T, N>, Error> { unreachable!() 
 
-        let mut result = SetOf::new();
 
-        for elem in arr {
-            result.insert_ordered(elem)?;
-        }
 
-        Ok(result)
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> TryFrom<&'a [T]> for SetOfRef<'a, T>
@@ -359,23 +359,23 @@ where
 {
     type Error = Error;
 
-    fn try_from(arr: &'a [T]) -> Result<SetOfRef<'a, T>, Error> {
-        arr.iter()
-            .is_sorted_by(|&a, &b| check_der_ordering(a, b).is_ok())
-            .then_some(SetOfRef {
-                inner: InnerRef::ObjectsRef(arr),
-            })
-            .ok_or_else(|| Error::from_kind(ErrorKind::SetOrdering))
-    }
+    fn try_from(arr: &'a [T]) -> Result<SetOfRef<'a, T>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, T> From<&SetOfRef<'a, T>> for SetOfRef<'a, T>
 where
     T: Clone + DerOrd,
 {
-    fn from(value: &SetOfRef<'a, T>) -> SetOfRef<'a, T> {
-        value.clone()
-    }
+    fn from(value: &SetOfRef<'a, T>) -> SetOfRef<'a, T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -383,9 +383,9 @@ impl<T, const N: usize> ValueOrd for SetOf<T, N>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 impl<'a, T> ValueOrd for SetOfRef<'a, T>
@@ -393,9 +393,9 @@ where
     T: Decode<'a> + DerOrd + 'a,
     T: Clone,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp_owned(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 /// Iterator over the elements of an [`SetOf`].
@@ -408,13 +408,13 @@ pub struct SetOfIter<'a, T> {
 impl<'a, T: 'a> Iterator for SetOfIter<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T: 'a> ExactSizeIterator for SetOfIter<'a, T> {}
@@ -447,30 +447,30 @@ where
 {
     type Item = T;
 
-    fn next(&mut self) -> Option<T> {
-        match &mut self.inner {
-            InnerIterRef::BytesRef(inner_reader) => {
-                if inner_reader.is_finished() {
-                    return None;
-                }
+    fn next(&mut self) -> Option<T> { unreachable!() 
 
-                let next_val = T::decode(inner_reader).ok()?;
-                self.length -= 1;
-                Some(next_val)
-            }
-            InnerIterRef::ObjectsRef(inner_slice) => {
-                let next_val = inner_slice.first()?;
-                self.inner = InnerIterRef::ObjectsRef(&inner_slice[1..]);
-                self.length -= 1;
 
-                Some(next_val.clone())
-            }
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.length, Some(self.length))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T> ExactSizeIterator for SetOfRefIter<'a, T>
@@ -495,11 +495,11 @@ where
 
 #[cfg(feature = "alloc")]
 impl<T: DerOrd> Default for SetOfVec<T> {
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -509,11 +509,11 @@ where
 {
     /// Create a new [`SetOfVec`].
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            inner: Vec::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new [`SetOfVec`] from the given iterator.
     ///
@@ -526,9 +526,9 @@ where
     pub fn from_iter<I>(iter: I) -> Result<Self, Error>
     where
         I: IntoIterator<Item = T>,
-    {
-        Vec::from_iter(iter).try_into()
-    }
+    { unreachable!() 
+
+}
 
     /// Extend a [`SetOfVec`] using an iterator.
     ///
@@ -540,19 +540,19 @@ where
     pub fn extend<I>(&mut self, iter: I) -> Result<(), Error>
     where
         I: IntoIterator<Item = T>,
-    {
-        self.inner.extend(iter);
-        der_sort(&mut self.inner)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOfVec`]. Must be unique.
     ///
     /// # Errors
     /// If a sorting error occurred.
-    pub fn insert(&mut self, item: T) -> Result<(), Error> {
-        self.inner.push(item);
-        der_sort(&mut self.inner)
-    }
+    pub fn insert(&mut self, item: T) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     /// Insert an item into this [`SetOfVec`]. Must be unique.
     ///
@@ -560,53 +560,53 @@ where
     ///
     /// # Errors
     /// If a sorting error occurred.
-    pub fn insert_ordered(&mut self, item: T) -> Result<(), Error> {
-        // Ensure set elements are lexicographically ordered
-        if let Some(last) = self.inner.last() {
-            check_der_ordering(last, &item)?;
-        }
+    pub fn insert_ordered(&mut self, item: T) -> Result<(), Error> { unreachable!() 
 
-        self.inner.push(item);
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     /// Borrow the elements of this [`SetOfVec`] as a slice.
     #[must_use]
-    pub fn as_slice(&self) -> &[T] {
-        self.inner.as_slice()
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Get the nth element from this [`SetOfVec`].
     #[must_use]
-    pub fn get(&self, index: usize) -> Option<&T> {
-        self.inner.get(index)
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Convert this [`SetOfVec`] into the inner [`Vec`].
     #[must_use]
-    pub fn into_vec(self) -> Vec<T> {
-        self.inner
-    }
+    pub fn into_vec(self) -> Vec<T> { unreachable!() 
+
+}
 
     /// Iterate over the elements of this [`SetOfVec`].
     #[must_use]
-    pub fn iter(&self) -> SetOfIter<'_, T> {
-        SetOfIter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> SetOfIter<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Is this [`SetOfVec`] empty?
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of elements in this [`SetOfVec`].
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -614,9 +614,9 @@ impl<T> AsRef<[T]> for SetOfVec<T>
 where
     T: DerOrd,
 {
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -626,19 +626,19 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> {
-        let mut inner = Vec::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> { unreachable!() 
 
-        while !reader.is_finished() {
-            inner.push(T::decode(reader)?);
-        }
 
-        if reader.encoding_rules().is_der() {
-            der_sort(inner.as_mut())?;
-        }
 
-        Ok(Self { inner })
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -646,18 +646,18 @@ impl<T> EncodeValue for SetOfVec<T>
 where
     T: Encode + DerOrd,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -673,9 +673,9 @@ impl<T> From<SetOfVec<T>> for Vec<T>
 where
     T: DerOrd,
 {
-    fn from(set: SetOfVec<T>) -> Vec<T> {
-        set.into_vec()
-    }
+    fn from(set: SetOfVec<T>) -> Vec<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -685,11 +685,11 @@ where
 {
     type Error = Error;
 
-    fn try_from(mut vec: Vec<T>) -> Result<SetOfVec<T>, Error> {
-        // TODO(tarcieri): use `[T]::sort_by` here?
-        der_sort(vec.as_mut_slice())?;
-        Ok(SetOfVec { inner: vec })
-    }
+    fn try_from(mut vec: Vec<T>) -> Result<SetOfVec<T>, Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -699,9 +699,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(arr: [T; N]) -> Result<SetOfVec<T>, Error> {
-        Vec::from(arr).try_into()
-    }
+    fn try_from(arr: [T; N]) -> Result<SetOfVec<T>, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -709,9 +709,9 @@ impl<T> ValueOrd for SetOfVec<T>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 // Implement by hand because custom derive would create invalid values.
@@ -721,23 +721,23 @@ impl<'a, T> arbitrary::Arbitrary<'a> for SetOfVec<T>
 where
     T: DerOrd + arbitrary::Arbitrary<'a>,
 {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Self::try_from(u.arbitrary_iter()?.collect::<Result<Vec<_>, _>>()?)
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(_depth: usize) -> (usize, Option<usize>) {
-        (0, None)
-    }
+
+}
+
+    fn size_hint(_depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Ensure set elements are lexicographically ordered using [`DerOrd`].
-fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<(), Error> {
-    if a.der_cmp(b)? == Ordering::Greater {
-        return Err(ErrorKind::SetOrdering.into());
-    }
+fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<(), Error> { unreachable!() 
 
-    Ok(())
+
+
+
+
 }
 
 /// Sort a mut slice according to its [`DerOrd`], returning any errors which
@@ -759,17 +759,17 @@ fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<(), Error> {
 /// return [`Ordering`] rather than a `Result`, the first comparison error is
 /// captured and returned after the sort completes; on error the slice is left
 /// in an unspecified (but valid) order.
-fn der_sort<T: DerOrd>(slice: &mut [T]) -> Result<(), Error> {
-    let mut first_err: Option<Error> = None;
+fn der_sort<T: DerOrd>(slice: &mut [T]) -> Result<(), Error> { unreachable!() 
 
-    slice.sort_unstable_by(|a, b| {
-        a.der_cmp(b).unwrap_or_else(|err| {
-            first_err.get_or_insert(err);
-            Ordering::Equal
-        })
-    });
 
-    first_err.map_or(Ok(()), Err)
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "alloc")]
@@ -784,9 +784,9 @@ mod allocating {
         T: Clone,
     {
         type Owned = SetOfVec<T>;
-        fn ref_to_owned(&self) -> Self::Owned {
-            SetOfVec::from_iter(self.iter()).expect("SetOfVec: Could not sort inner slice")
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
     }
 
     impl<T> OwnedToRef for SetOfVec<T>
@@ -799,9 +799,9 @@ mod allocating {
         where
             T: 'a;
 
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            SetOfRef::<T>::try_from(self.inner.as_slice()).expect("Unsorted slice")
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+}
     }
 }
 

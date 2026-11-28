@@ -34,9 +34,9 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub fn identity() -> Scale<T, D>
     where
         T: One,
-    {
-        Scale::from(SVector::from_element(T::one()))
-    }
+    { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -50,16 +50,16 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub fn cast<To: Scalar>(self) -> Scale<To, D>
     where
         Scale<To, D>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + One + ClosedMulAssign, const D: usize> One for Scale<T, D> {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -69,9 +69,9 @@ where
 {
     /// Generate an arbitrary random variate for testing purposes.
     #[inline]
-    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Scale<T, D> {
-        Scale::from(rng.gen::<SVector<T, D>>())
-    }
+    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Scale<T, D> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -80,10 +80,10 @@ where
     Owned<T, crate::Const<D>>: Send,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        let v: SVector<T, D> = Arbitrary::arbitrary(rng);
-        Self::from(v)
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
+
+
+}
 }
 
 /*

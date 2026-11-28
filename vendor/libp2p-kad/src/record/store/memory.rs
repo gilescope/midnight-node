@@ -70,9 +70,9 @@ impl Default for MemoryStoreConfig {
 
 impl MemoryStore {
     /// Creates a new `MemoryRecordStore` with a default configuration.
-    pub fn new(local_id: PeerId) -> Self {
-        Self::with_config(local_id, Default::default())
-    }
+    pub fn new(local_id: PeerId) -> Self { unreachable!() 
+
+}
 
     /// Creates a new `MemoryRecordStore` with the given configuration.
     pub fn with_config(local_id: PeerId, config: MemoryStoreConfig) -> Self {
@@ -89,9 +89,9 @@ impl MemoryStore {
     pub fn retain<F>(&mut self, f: F)
     where
         F: FnMut(&Key, &mut Record) -> bool,
-    {
-        self.records.retain(f);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl RecordStore for MemoryStore {

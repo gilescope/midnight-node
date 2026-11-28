@@ -105,12 +105,12 @@ pub trait Parser<Input: Stream> {
     fn parse(
         &mut self,
         mut input: Input,
-    ) -> Result<(Self::Output, Input), <Input as StreamOnce>::Error> {
-        match self.parse_stream(&mut input).into() {
-            Ok((v, _)) => Ok((v, input)),
-            Err(error) => Err(error.into_inner().error),
-        }
-    }
+    ) -> Result<(Self::Output, Input), <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Entry point of the parser when using partial parsing.
     /// Takes some input and tries to parse it.
@@ -121,12 +121,12 @@ pub trait Parser<Input: Stream> {
         &mut self,
         input: &mut Input,
         state: &mut Self::PartialState,
-    ) -> Result<Self::Output, <Input as StreamOnce>::Error> {
-        match self.parse_stream_partial(input, state).into() {
-            Ok((v, _)) => Ok(v),
-            Err(error) => Err(error.into_inner().error),
-        }
-    }
+    ) -> Result<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+
+}
 
     /// Parses using the stream `input` by calling [`Stream::uncons`] one or more times.
     ///
@@ -211,21 +211,21 @@ pub trait Parser<Input: Stream> {
         &mut self,
         input: &mut Input,
         state: &mut Self::PartialState,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        let before = input.checkpoint();
-        let mut result = self.parse_partial(input, state);
-        if let ParseResult::PeekErr(ref mut error) = result {
-            ctry!(input.reset(before.clone()).committed());
-            if let Ok(t) = input.uncons() {
-                ctry!(input.reset(before).committed());
-                error.error.add_unexpected(Token(t));
-            } else {
-                error.error.add(StreamErrorFor::<Input>::end_of_input());
-            }
-            self.add_error(error);
-        }
-        result
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses using the stream `input` and allows itself to be resumed at a later point using
     /// `parse_partial` by storing the necessary intermediate state in `state`.
@@ -309,13 +309,13 @@ pub trait Parser<Input: Stream> {
     where
         M: ParseMode,
         Self: Sized,
-    {
-        if mode.is_first() {
-            FirstMode.parse_committed(self, input, state)
-        } else {
-            PartialMode::default().parse_committed(self, input, state)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns how many parsers this parser contains
     ///
@@ -357,9 +357,9 @@ pub trait Parser<Input: Stream> {
     fn by_ref(&mut self) -> &mut Self
     where
         Self: Sized,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     /// Discards the value of the `self` parser and returns the value of `p`.
     /// Fails if any of the parsers fails.
@@ -502,9 +502,9 @@ pub trait Parser<Input: Stream> {
         Self: Sized,
         F: FnMut(Self::Output) -> N,
         N: Parser<Input>,
-    {
-        then(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Variant of [`then`](Parser::then) which parses using `self` and then passes the value to `f` as a `&mut` reference.
     ///
@@ -541,9 +541,9 @@ pub trait Parser<Input: Stream> {
         Self: Sized,
         F: FnMut(&mut Self::Output) -> N,
         N: Parser<Input>,
-    {
-        then_partial(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses using `self` and then passes a reference to the value to `f` which returns a parser
     /// used to parse the rest of the input. The value is then combined with the output of `f`.
@@ -577,9 +577,9 @@ pub trait Parser<Input: Stream> {
         Self: Sized,
         F: FnMut(&Self::Output) -> N,
         N: Parser<Input>,
-    {
-        then_ref(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Uses `f` to map over the parsed value.
     ///
@@ -607,9 +607,9 @@ pub trait Parser<Input: Stream> {
     where
         Self: Sized,
         F: FnMut(Self::Output, &mut Input) -> B,
-    {
-        map_input(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Uses `f` to map over the output of `self`. If `f` returns an error the parser fails.
     ///
@@ -659,9 +659,9 @@ pub trait Parser<Input: Stream> {
     where
         Self: Sized,
         S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-    {
-        message(self, msg)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses with `self` and if it fails without consuming any input any expected errors are
     /// replaced by `msg`. `msg` is then used in error messages as "Expected `msg`".
@@ -701,9 +701,9 @@ pub trait Parser<Input: Stream> {
     where
         Self: Sized,
         S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-    {
-        expected(self, msg)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses with `self`, if it fails without consuming any input any expected errors that would
     /// otherwise be emitted by `self` are suppressed.
@@ -730,9 +730,9 @@ pub trait Parser<Input: Stream> {
     fn silent(self) -> Silent<Self>
     where
         Self: Sized,
-    {
-        silent(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Parses with `self` and applies `f` on the result if `self` parses successfully.
     /// `f` may optionally fail with an error which is automatically converted to a `ParseError`.
@@ -790,9 +790,9 @@ pub trait Parser<Input: Stream> {
     fn iter(self, input: &mut Input) -> Iter<'_, Input, Self, Self::PartialState, FirstMode>
     where
         Self: Parser<Input> + Sized,
-    {
-        Iter::new(self, FirstMode, input, Default::default())
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator from a parser and a state. Can be used as an alternative to [`many`]
     /// when collecting directly into a `Extend` type is not desirable.
@@ -856,9 +856,9 @@ pub trait Parser<Input: Stream> {
     ) -> Box<dyn Parser<Input, Output = Self::Output, PartialState = Self::PartialState> + 'a>
     where
         Self: Sized + 'a,
-    {
-        Box::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps the parser into the [`Either`](combinator::Either) enum which allows combinators such as [`then`](Parser::then) to return
     /// multiple different parser types (merging them to one)
@@ -890,9 +890,9 @@ pub trait Parser<Input: Stream> {
     where
         Self: Sized,
         R: Parser<Input, Output = Self::Output>,
-    {
-        Either::Left(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Wraps the parser into the [`Either`](combinator::Either) enum which allows combinators such as [`then`](Parser::then) to return
     /// multiple different parser types (merging them to one)
@@ -924,9 +924,9 @@ pub trait Parser<Input: Stream> {
     where
         Self: Sized,
         L: Parser<Input, Output = Self::Output>,
-    {
-        Either::Right(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Marks errors produced inside the `self` parser with the span from the start of the parse to
     /// the end of it.
@@ -950,9 +950,9 @@ pub trait Parser<Input: Stream> {
     fn spanned(self) -> Spanned<Self>
     where
         Self: Sized,
-    {
-        spanned(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Provides the `easy_parse` method which provides good error messages by default
@@ -1022,10 +1022,10 @@ where
         >,
         Input::Position: Default,
         Self: Sized + Parser<crate::easy::Stream<Input>>,
-    {
-        let input = crate::easy::Stream(input);
-        self.parse(input).map(|(v, input)| (v, input.0))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1128,21 +1128,21 @@ pub trait ParseMode: Copy {
     where
         P: Parser<Input>,
         Input: Stream,
-    {
-        let before = input.checkpoint();
-        let mut result = parser.parse_mode_impl(self, input, state);
-        if let ParseResult::PeekErr(ref mut error) = result {
-            ctry!(input.reset(before.clone()).committed());
-            if let Ok(t) = input.uncons() {
-                ctry!(input.reset(before).committed());
-                error.error.add_unexpected(Token(t));
-            } else {
-                error.error.add(StreamErrorFor::<Input>::end_of_input());
-            }
-            parser.add_error(error);
-        }
-        result
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Internal API. May break without a semver bump

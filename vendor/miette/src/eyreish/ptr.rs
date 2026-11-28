@@ -18,30 +18,30 @@ impl<T> Clone for Own<T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Own<T>
 where
     T: ?Sized,
 {
-    pub(crate) fn new(ptr: Box<T>) -> Self {
-        Own {
-            ptr: unsafe { NonNull::new_unchecked(Box::into_raw(ptr)) },
-        }
-    }
+    pub(crate) fn new(ptr: Box<T>) -> Self { unreachable!() 
 
-    pub(crate) fn cast<U: CastTo>(self) -> Own<U::Target> {
-        Own {
-            ptr: self.ptr.cast(),
-        }
-    }
 
-    pub(crate) unsafe fn boxed(self) -> Box<T> {
-        Box::from_raw(self.ptr.as_ptr())
-    }
+
+}
+
+    pub(crate) fn cast<U: CastTo>(self) -> Own<U::Target> { unreachable!() 
+
+
+
+}
+
+    pub(crate) unsafe fn boxed(self) -> Box<T> { unreachable!() 
+
+}
 
     pub(crate) const fn by_ref<'a>(&self) -> Ref<'a, T> {
         Ref {
@@ -50,12 +50,12 @@ where
         }
     }
 
-    pub(crate) fn by_mut<'a>(self) -> Mut<'a, T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn by_mut<'a>(self) -> Mut<'a, T> { unreachable!() 
+
+
+
+
+}
 }
 
 #[allow(explicit_outlives_requirements)]
@@ -75,21 +75,21 @@ impl<'a, T> Clone for Ref<'a, T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Ref<'a, T>
 where
     T: ?Sized,
 {
-    pub(crate) fn new(ptr: &'a T) -> Self {
-        Ref {
-            ptr: NonNull::from(ptr),
-            lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn new(ptr: &'a T) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub(crate) const fn from_raw(ptr: NonNull<T>) -> Self {
         Ref {
@@ -98,27 +98,27 @@ where
         }
     }
 
-    pub(crate) fn cast<U: CastTo>(self) -> Ref<'a, U::Target> {
-        Ref {
-            ptr: self.ptr.cast(),
-            lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn cast<U: CastTo>(self) -> Ref<'a, U::Target> { unreachable!() 
 
-    pub(crate) fn by_mut(self) -> Mut<'a, T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+
+
+
+}
+
+    pub(crate) fn by_mut(self) -> Mut<'a, T> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) const fn as_ptr(self) -> *const T {
         self.ptr.as_ptr() as *const T
     }
 
-    pub(crate) unsafe fn deref(self) -> &'a T {
-        &*self.ptr.as_ptr()
-    }
+    pub(crate) unsafe fn deref(self) -> &'a T { unreachable!() 
+
+}
 }
 
 #[allow(explicit_outlives_requirements)]
@@ -138,21 +138,21 @@ impl<'a, T> Clone for Mut<'a, T>
 where
     T: ?Sized,
 {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> Mut<'a, T>
 where
     T: ?Sized,
 {
-    pub(crate) fn cast<U: CastTo>(self) -> Mut<'a, U::Target> {
-        Mut {
-            ptr: self.ptr.cast(),
-            lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn cast<U: CastTo>(self) -> Mut<'a, U::Target> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) const fn by_ref(self) -> Ref<'a, T> {
         Ref {
@@ -161,22 +161,22 @@ where
         }
     }
 
-    pub(crate) fn extend<'b>(self) -> Mut<'b, T> {
-        Mut {
-            ptr: self.ptr,
-            lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn extend<'b>(self) -> Mut<'b, T> { unreachable!() 
 
-    pub(crate) unsafe fn deref_mut(self) -> &'a mut T {
-        &mut *self.ptr.as_ptr()
-    }
+
+
+
+}
+
+    pub(crate) unsafe fn deref_mut(self) -> &'a mut T { unreachable!() 
+
+}
 }
 
 impl<'a, T> Mut<'a, T> {
-    pub(crate) unsafe fn read(self) -> T {
-        self.ptr.as_ptr().read()
-    }
+    pub(crate) unsafe fn read(self) -> T { unreachable!() 
+
+}
 }
 
 pub(crate) trait CastTo {

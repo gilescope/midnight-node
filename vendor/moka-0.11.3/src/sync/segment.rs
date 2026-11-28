@@ -54,11 +54,11 @@ impl<K, V, S> Clone for SegmentedCache<K, V, S> {
     ///
     /// This operation is cheap as it only creates thread-safe reference counted
     /// pointers to the shared internal data structures.
-    fn clone(&self) -> Self {
-        Self {
-            inner: Arc::clone(&self.inner),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K, V, S> fmt::Debug for SegmentedCache<K, V, S>
@@ -68,15 +68,15 @@ where
     // TODO: Remove these bounds from S.
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut d_map = f.debug_map();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for (k, v) in self.iter() {
-            d_map.entry(&k, &v);
-        }
 
-        d_map.finish()
-    }
+
+
+
+
+
+}
 }
 
 impl<K, V> SegmentedCache<K, V, RandomState>
@@ -95,48 +95,48 @@ where
     /// # Panics
     ///
     /// Panics if `num_segments` is 0.
-    pub fn new(max_capacity: u64, num_segments: usize) -> Self {
-        let build_hasher = RandomState::default();
-        Self::with_everything(
-            None,
-            Some(max_capacity),
-            None,
-            num_segments,
-            build_hasher,
-            None,
-            None,
-            None,
-            Default::default(),
-            false,
-            housekeeper::Configuration::new_thread_pool(true),
-        )
-    }
+    pub fn new(max_capacity: u64, num_segments: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a [`CacheBuilder`][builder-struct], which can builds a
     /// `SegmentedCache` with various configuration knobs.
     ///
     /// [builder-struct]: ./struct.CacheBuilder.html
-    pub fn builder(num_segments: usize) -> CacheBuilder<K, V, SegmentedCache<K, V, RandomState>> {
-        CacheBuilder::default().segments(num_segments)
-    }
+    pub fn builder(num_segments: usize) -> CacheBuilder<K, V, SegmentedCache<K, V, RandomState>> { unreachable!() 
+
+}
 }
 
 impl<K, V, S> SegmentedCache<K, V, S> {
     /// Returns cache’s name.
-    pub fn name(&self) -> Option<&str> {
-        self.inner.segments[0].name()
-    }
+    pub fn name(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns a read-only cache policy of this cache.
     ///
     /// At this time, cache policy cannot be modified after cache creation.
     /// A future version may support to modify it.
-    pub fn policy(&self) -> Policy {
-        let mut policy = self.inner.segments[0].policy();
-        policy.set_max_capacity(self.inner.desired_capacity);
-        policy.set_num_segments(self.inner.segments.len());
-        policy
-    }
+    pub fn policy(&self) -> Policy { unreachable!() 
+
+
+
+
+}
 
     /// Returns an approximate number of entries in this cache.
     ///
@@ -173,13 +173,13 @@ impl<K, V, S> SegmentedCache<K, V, S> {
     /// println!("{}", cache.weighted_size()); // -> 3
     /// ```
     ///
-    pub fn entry_count(&self) -> u64 {
-        self.inner
-            .segments
-            .iter()
-            .map(|seg| seg.entry_count())
-            .sum()
-    }
+    pub fn entry_count(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns an approximate total weighted size of entries in this cache.
     ///
@@ -187,13 +187,13 @@ impl<K, V, S> SegmentedCache<K, V, S> {
     /// concurrent insertions or removals, or if some entries are pending removal due
     /// to expiration. This inaccuracy can be mitigated by performing a `sync()`
     /// first. See [`entry_count`](#method.entry_count) for a sample code.
-    pub fn weighted_size(&self) -> u64 {
-        self.inner
-            .segments
-            .iter()
-            .map(|seg| seg.weighted_size())
-            .sum()
-    }
+    pub fn weighted_size(&self) -> u64 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V, S> SegmentedCache<K, V, S>
@@ -218,23 +218,23 @@ where
         expiration_policy: ExpirationPolicy<K, V>,
         invalidator_enabled: bool,
         housekeeper_conf: housekeeper::Configuration,
-    ) -> Self {
-        Self {
-            inner: Arc::new(Inner::new(
-                name,
-                max_capacity,
-                initial_capacity,
-                num_segments,
-                build_hasher,
-                weigher,
-                eviction_listener,
-                eviction_listener_conf,
-                expiration_policy,
-                invalidator_enabled,
-                housekeeper_conf,
-            )),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the cache contains a value for the key.
     ///
@@ -248,10 +248,10 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner.select(hash).contains_key_with_hash(key, hash)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key.
     ///
@@ -267,38 +267,38 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner
-            .select(hash)
-            .get_with_hash(key, hash, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     pub fn entry(&self, key: K) -> OwnedKeyEntrySelector<'_, K, V, S>
     where
         K: Hash + Eq,
-    {
-        let hash = self.inner.hash(&key);
-        let cache = self.inner.select(hash);
-        OwnedKeyEntrySelector::new(key, hash, cache)
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn entry_by_ref<'a, Q>(&'a self, key: &'a Q) -> RefKeyEntrySelector<'a, K, Q, V, S>
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        let cache = self.inner.select(hash);
-        RefKeyEntrySelector::new(key, hash, cache)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Deprecated, replaced with [`get_with`](#method.get_with)
     #[deprecated(since = "0.8.0", note = "Replaced with `get_with`")]
-    pub fn get_or_insert_with(&self, key: K, init: impl FnOnce() -> V) -> V {
-        self.get_with(key, init)
-    }
+    pub fn get_or_insert_with(&self, key: K, init: impl FnOnce() -> V) -> V { unreachable!() 
+
+}
 
     /// Deprecated, replaced with [`try_get_with`](#method.try_get_with)
     #[deprecated(since = "0.8.0", note = "Replaced with `try_get_with`")]
@@ -306,9 +306,9 @@ where
     where
         F: FnOnce() -> Result<V, E>,
         E: Send + Sync + 'static,
-    {
-        self.try_get_with(key, init)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure and inserts the output.
@@ -321,15 +321,15 @@ where
     /// [`Cache::get_with`][get-with-method] for more details.
     ///
     /// [get-with-method]: ./struct.Cache.html#method.get_with
-    pub fn get_with(&self, key: K, init: impl FnOnce() -> V) -> V {
-        let hash = self.inner.hash(&key);
-        let key = Arc::new(key);
-        let replace_if = None as Option<fn(&V) -> bool>;
-        self.inner
-            .select(hash)
-            .get_or_insert_with_hash_and_fun(key, hash, init, replace_if, false)
-            .into_value()
-    }
+    pub fn get_with(&self, key: K, init: impl FnOnce() -> V) -> V { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Similar to [`get_with`](#method.get_with), but instead of passing an owned
     /// key, you can pass a reference to the key. If the key does not exist in the
@@ -338,14 +338,14 @@ where
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        let replace_if = None as Option<fn(&V) -> bool>;
-        self.inner
-            .select(hash)
-            .get_or_insert_with_hash_by_ref_and_fun(key, hash, init, replace_if, false)
-            .into_value()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Works like [`get_with`](#method.get_with), but takes an additional
     /// `replace_if` closure.
@@ -360,14 +360,14 @@ where
         key: K,
         init: impl FnOnce() -> V,
         replace_if: impl FnMut(&V) -> bool,
-    ) -> V {
-        let hash = self.inner.hash(&key);
-        let key = Arc::new(key);
-        self.inner
-            .select(hash)
-            .get_or_insert_with_hash_and_fun(key, hash, init, Some(replace_if), false)
-            .into_value()
-    }
+    ) -> V { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure, and inserts the value if
@@ -385,14 +385,14 @@ where
     pub fn optionally_get_with<F>(&self, key: K, init: F) -> Option<V>
     where
         F: FnOnce() -> Option<V>,
-    {
-        let hash = self.inner.hash(&key);
-        let key = Arc::new(key);
-        self.inner
-            .select(hash)
-            .get_or_optionally_insert_with_hash_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Similar to [`optionally_get_with`](#method.optionally_get_with), but instead
     /// of passing an owned key, you can pass a reference to the key. If the key does
@@ -403,13 +403,13 @@ where
         F: FnOnce() -> Option<V>,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner
-            .select(hash)
-            .get_or_optionally_insert_with_hash_by_ref_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure, and inserts the value if `Ok(value)`
@@ -431,14 +431,14 @@ where
     where
         F: FnOnce() -> Result<V, E>,
         E: Send + Sync + 'static,
-    {
-        let hash = self.inner.hash(&key);
-        let key = Arc::new(key);
-        self.inner
-            .select(hash)
-            .get_or_try_insert_with_hash_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Similar to [`try_get_with`](#method.try_get_with), but instead of passing an
     /// owned key, you can pass a reference to the key. If the key does not exist in
@@ -449,22 +449,22 @@ where
         E: Send + Sync + 'static,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner
-            .select(hash)
-            .get_or_try_insert_with_hash_by_ref_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the cache.
     ///
     /// If the cache has this key present, the value is updated.
-    pub fn insert(&self, key: K, value: V) {
-        let hash = self.inner.hash(&key);
-        let key = Arc::new(key);
-        self.inner.select(hash).insert_with_hash(key, hash, value);
-    }
+    pub fn insert(&self, key: K, value: V) { unreachable!() 
+
+
+
+}
 
     /// Discards any cached value for the key.
     ///
@@ -477,12 +477,12 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner
-            .select(hash)
-            .invalidate_with_hash(key, hash, false);
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Discards any cached value for the key and returns a clone of the value.
     ///
@@ -495,12 +495,12 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.inner.hash(key);
-        self.inner
-            .select(hash)
-            .invalidate_with_hash(key, hash, true)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Discards all cached values.
     ///
@@ -512,11 +512,11 @@ where
     /// Like the `invalidate` method, this method does not clear the historic
     /// popularity estimator of keys so that it retains the client activities of
     /// trying to retrieve an item.
-    pub fn invalidate_all(&self) {
-        for segment in self.inner.segments.iter() {
-            segment.invalidate_all();
-        }
-    }
+    pub fn invalidate_all(&self) { unreachable!() 
+
+
+
+}
 
     /// Discards cached values that satisfy a predicate.
     ///
@@ -546,13 +546,13 @@ where
     pub fn invalidate_entries_if<F>(&self, predicate: F) -> Result<(), PredicateError>
     where
         F: Fn(&K, &V) -> bool + Send + Sync + 'static,
-    {
-        let pred = Arc::new(predicate);
-        for segment in self.inner.segments.iter() {
-            segment.invalidate_entries_with_arc_fun(Arc::clone(&pred))?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates an iterator visiting all key-value pairs in arbitrary order. The
     /// iterator element type is `(Arc<K>, V)`, where `V` is a clone of a stored
@@ -601,17 +601,17 @@ where
     /// assert!(iter.next().is_none());
     /// ```
     ///
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        let num_cht_segments = self.inner.segments[0].num_cht_segments();
-        let segments = self
-            .inner
-            .segments
-            .iter()
-            .map(|c| c as &dyn ScanningGet<_, _>)
-            .collect::<Vec<_>>()
-            .into_boxed_slice();
-        Iter::with_multiple_cache_segments(segments, num_cht_segments)
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     // /// This is used by unit tests to get consistent result.
     // #[cfg(test)]
@@ -633,9 +633,9 @@ where
 
     type IntoIter = Iter<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V, S> ConcurrentCacheExt<K, V> for SegmentedCache<K, V, S>
@@ -644,11 +644,11 @@ where
     V: Clone + Send + Sync + 'static,
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn sync(&self) {
-        for segment in self.inner.segments.iter() {
-            segment.sync();
-        }
-    }
+    fn sync(&self) { unreachable!() 
+
+
+
+}
 }
 
 // For unit tests.
@@ -741,67 +741,67 @@ where
         expiration_policy: ExpirationPolicy<K, V>,
         invalidator_enabled: bool,
         housekeeper_conf: housekeeper::Configuration,
-    ) -> Self {
-        assert!(num_segments > 0);
+    ) -> Self { unreachable!() 
 
-        let actual_num_segments = num_segments.next_power_of_two();
-        let segment_shift = 64 - actual_num_segments.trailing_zeros();
-        let seg_max_capacity =
-            max_capacity.map(|n| (n as f64 / actual_num_segments as f64).ceil() as u64);
-        let seg_init_capacity =
-            initial_capacity.map(|cap| (cap as f64 / actual_num_segments as f64).ceil() as usize);
-        // NOTE: We cannot initialize the segments as `vec![cache; actual_num_segments]`
-        // because Cache::clone() does not clone its inner but shares the same inner.
-        let segments = (0..actual_num_segments)
-            .map(|_| {
-                Cache::with_everything(
-                    name.clone(),
-                    seg_max_capacity,
-                    seg_init_capacity,
-                    build_hasher.clone(),
-                    weigher.as_ref().map(Arc::clone),
-                    eviction_listener.as_ref().map(Arc::clone),
-                    eviction_listener_conf.clone(),
-                    expiration_policy.clone(),
-                    invalidator_enabled,
-                    housekeeper_conf.clone(),
-                )
-            })
-            .collect::<Vec<_>>();
 
-        Self {
-            desired_capacity: max_capacity,
-            segments: segments.into_boxed_slice(),
-            build_hasher,
-            segment_shift,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn hash<Q>(&self, key: &Q) -> u64
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let mut hasher = self.build_hasher.build_hasher();
-        key.hash(&mut hasher);
-        hasher.finish()
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn select(&self, hash: u64) -> &Cache<K, V, S> {
-        let index = self.segment_index_from_hash(hash);
-        &self.segments[index]
-    }
+    fn select(&self, hash: u64) -> &Cache<K, V, S> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn segment_index_from_hash(&self, hash: u64) -> usize {
-        if self.segment_shift == 64 {
-            0
-        } else {
-            (hash >> self.segment_shift) as usize
-        }
-    }
+    fn segment_index_from_hash(&self, hash: u64) -> usize { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

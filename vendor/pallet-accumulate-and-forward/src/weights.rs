@@ -34,7 +34,7 @@ pub trait WeightInfo {
 
 /// Default weights (not benchmarked).
 impl WeightInfo for () {
-	fn send_native() -> Weight {
-		Weight::zero()
-	}
+	fn send_native() -> Weight { unreachable!() 
+
+}
 }

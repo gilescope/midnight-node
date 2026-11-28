@@ -16,9 +16,9 @@ use crate::base::{SVector, Scalar};
 use crate::geometry::Translation;
 
 impl<T: Scalar + Zero, const D: usize> Default for Translation<T, D> {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> Translation<T, D> {
@@ -40,9 +40,9 @@ impl<T: Scalar, const D: usize> Translation<T, D> {
     pub fn identity() -> Translation<T, D>
     where
         T: Zero,
-    {
-        Self::from(SVector::<T, D>::from_element(T::zero()))
-    }
+    { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -56,16 +56,16 @@ impl<T: Scalar, const D: usize> Translation<T, D> {
     pub fn cast<To: Scalar>(self) -> Translation<To, D>
     where
         Translation<To, D>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Zero + ClosedAddAssign, const D: usize> One for Translation<T, D> {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -75,9 +75,9 @@ where
 {
     /// Generate an arbitrary random variate for testing purposes.
     #[inline]
-    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Translation<T, D> {
-        Translation::from(rng.gen::<SVector<T, D>>())
-    }
+    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Translation<T, D> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -86,10 +86,10 @@ where
     Owned<T, crate::Const<D>>: Send,
 {
     #[inline]
-    fn arbitrary(rng: &mut Gen) -> Self {
-        let v: SVector<T, D> = Arbitrary::arbitrary(rng);
-        Self::from(v)
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
+
+
+}
 }
 
 /*

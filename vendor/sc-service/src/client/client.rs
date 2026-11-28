@@ -202,23 +202,23 @@ where
 	>,
 	Block: BlockT,
 	B: backend::LocalBackend<Block> + 'static,
-{
-	let extensions = ExecutionExtensions::new(None, Arc::new(executor.clone()));
+{ unreachable!() 
 
-	let call_executor =
-		LocalCallExecutor::new(backend.clone(), executor, config.clone(), extensions)?;
 
-	Client::new(
-		backend,
-		call_executor,
-		spawn_handle,
-		genesis_block_builder,
-		Default::default(),
-		Default::default(),
-		prometheus_registry,
-		telemetry,
-		config,
-	)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<B, E, Block, RA> BlockOf for Client<B, E, Block, RA>
@@ -429,15 +429,15 @@ where
 
 	/// returns a reference to the block import notification sinks
 	/// useful for test environments.
-	pub fn import_notification_sinks(&self) -> &NotificationSinks<BlockImportNotification<Block>> {
-		&self.import_notification_sinks
-	}
+	pub fn import_notification_sinks(&self) -> &NotificationSinks<BlockImportNotification<Block>> { unreachable!() 
+
+}
 
 	/// returns a reference to the finality notification sinks
 	/// useful for test environments.
-	pub fn finality_notification_sinks(&self) -> &NotificationSinks<FinalityNotification<Block>> {
-		&self.finality_notification_sinks
-	}
+	pub fn finality_notification_sinks(&self) -> &NotificationSinks<FinalityNotification<Block>> { unreachable!() 
+
+}
 
 	/// Get a reference to the state at a given block.
 	pub fn state_at(&self, hash: Block::Hash) -> sp_blockchain::Result<B::State> {
@@ -447,18 +447,18 @@ where
 	/// Get the code at a given block.
 	///
 	/// This takes any potential substitutes into account, but ignores overrides.
-	pub fn code_at(&self, hash: Block::Hash) -> sp_blockchain::Result<Vec<u8>> {
-		self.code_provider.code_at_ignoring_overrides(hash)
-	}
+	pub fn code_at(&self, hash: Block::Hash) -> sp_blockchain::Result<Vec<u8>> { unreachable!() 
+
+}
 
 	/// Get the RuntimeVersion at a given block.
 	pub fn runtime_version_at(
 		&self,
 		hash: Block::Hash,
 		call_context: CallContext,
-	) -> sp_blockchain::Result<RuntimeVersion> {
-		CallExecutor::runtime_version(&self.executor, hash, call_context)
-	}
+	) -> sp_blockchain::Result<RuntimeVersion> { unreachable!() 
+
+}
 
 	/// Apply a checked and validated block to an operation.
 	fn apply_block(
@@ -1083,10 +1083,10 @@ where
 	/// Attempts to revert the chain by `n` blocks guaranteeing that no block is
 	/// reverted past the last finalized block. Returns the number of blocks
 	/// that were successfully reverted.
-	pub fn revert(&self, n: NumberFor<Block>) -> sp_blockchain::Result<NumberFor<Block>> {
-		let (number, _) = self.backend.revert(n, false)?;
-		Ok(number)
-	}
+	pub fn revert(&self, n: NumberFor<Block>) -> sp_blockchain::Result<NumberFor<Block>> { unreachable!() 
+
+
+}
 
 	/// Attempts to revert the chain by `n` blocks disregarding finality. This method will revert
 	/// any finalized blocks as requested and can potentially leave the node in an inconsistent
@@ -1101,15 +1101,15 @@ where
 		&mut self,
 		n: NumberFor<Block>,
 		blacklist: bool,
-	) -> sp_blockchain::Result<NumberFor<Block>> {
-		let (number, reverted) = self.backend.revert(n, true)?;
-		if blacklist {
-			for b in reverted {
-				self.block_rules.mark_bad(b);
-			}
-		}
-		Ok(number)
-	}
+	) -> sp_blockchain::Result<NumberFor<Block>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Get blockchain info.
 	pub fn chain_info(&self) -> BlockchainInfo<Block> {
@@ -1162,43 +1162,43 @@ where
 		&self,
 		target_hash: Block::Hash,
 		max_generation: NumberFor<Block>,
-	) -> sp_blockchain::Result<Vec<Block::Hash>> {
-		let load_header = |hash: Block::Hash| -> sp_blockchain::Result<Block::Header> {
-			self.backend
-				.blockchain()
-				.header(hash)?
-				.ok_or_else(|| Error::UnknownBlock(format!("{:?}", hash)))
-		};
+	) -> sp_blockchain::Result<Vec<Block::Hash>> { unreachable!() 
 
-		let genesis_hash = self.backend.blockchain().info().genesis_hash;
-		if genesis_hash == target_hash {
-			return Ok(Vec::new());
-		}
 
-		let mut current_hash = target_hash;
-		let mut current = load_header(current_hash)?;
-		let mut ancestor_hash = *current.parent_hash();
-		let mut ancestor = load_header(ancestor_hash)?;
-		let mut uncles = Vec::new();
 
-		let mut generation: NumberFor<Block> = Zero::zero();
-		while generation < max_generation {
-			let children = self.backend.blockchain().children(ancestor_hash)?;
-			uncles.extend(children.into_iter().filter(|h| h != &current_hash));
-			current_hash = ancestor_hash;
 
-			if genesis_hash == current_hash {
-				break;
-			}
 
-			current = ancestor;
-			ancestor_hash = *current.parent_hash();
-			ancestor = load_header(ancestor_hash)?;
-			generation += One::one();
-		}
-		trace!("Collected {} uncles", uncles.len());
-		Ok(uncles)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<B, E, Block, RA> UsageProvider<Block> for Client<B, E, Block, RA>
@@ -1547,9 +1547,9 @@ where
 		self.backend.blockchain().insert_header_metadata(hash, metadata)
 	}
 
-	fn remove_header_metadata(&self, hash: Block::Hash) {
-		self.backend.blockchain().remove_header_metadata(hash)
-	}
+	fn remove_header_metadata(&self, hash: Block::Hash) { unreachable!() 
+
+}
 }
 
 impl<B, E, Block, RA> ProvideUncles<Block> for Client<B, E, Block, RA>
@@ -1562,12 +1562,12 @@ where
 		&self,
 		target_hash: Block::Hash,
 		max_generation: NumberFor<Block>,
-	) -> sp_blockchain::Result<Vec<Block::Header>> {
-		Ok(Client::uncles(self, target_hash, max_generation)?
-			.into_iter()
-			.filter_map(|hash| Client::header(self, hash).unwrap_or(None))
-			.collect())
-	}
+	) -> sp_blockchain::Result<Vec<Block::Header>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B, E, Block, RA> ChainHeaderBackend<Block> for Client<B, E, Block, RA>
@@ -1610,9 +1610,9 @@ where
 {
 	type Error = Error;
 
-	fn to_hash(&self, block_id: &BlockId<Block>) -> sp_blockchain::Result<Option<Block::Hash>> {
-		self.block_hash_from_id(block_id)
-	}
+	fn to_hash(&self, block_id: &BlockId<Block>) -> sp_blockchain::Result<Option<Block::Hash>> { unreachable!() 
+
+}
 
 	fn to_number(
 		&self,
@@ -1629,28 +1629,28 @@ where
 	Block: BlockT,
 	RA: Send + Sync,
 {
-	fn header(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Block::Header>> {
-		self.backend.blockchain().header(hash)
-	}
+	fn header(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Block::Header>> { unreachable!() 
 
-	fn info(&self) -> blockchain::Info<Block> {
-		self.backend.blockchain().info()
-	}
+}
 
-	fn status(&self, hash: Block::Hash) -> sp_blockchain::Result<blockchain::BlockStatus> {
-		(**self).status(hash)
-	}
+	fn info(&self) -> blockchain::Info<Block> { unreachable!() 
+
+}
+
+	fn status(&self, hash: Block::Hash) -> sp_blockchain::Result<blockchain::BlockStatus> { unreachable!() 
+
+}
 
 	fn number(
 		&self,
 		hash: Block::Hash,
-	) -> sp_blockchain::Result<Option<<<Block as BlockT>::Header as HeaderT>::Number>> {
-		(**self).number(hash)
-	}
+	) -> sp_blockchain::Result<Option<<<Block as BlockT>::Header as HeaderT>::Number>> { unreachable!() 
 
-	fn hash(&self, number: NumberFor<Block>) -> sp_blockchain::Result<Option<Block::Hash>> {
-		(**self).hash(number)
-	}
+}
+
+	fn hash(&self, number: NumberFor<Block>) -> sp_blockchain::Result<Option<Block::Hash>> { unreachable!() 
+
+}
 }
 
 impl<B, E, Block, RA> ProvideRuntimeApi<Block> for Client<B, E, Block, RA>
@@ -1878,11 +1878,11 @@ where
 		hash: Block::Hash,
 		justification: Option<Justification>,
 		notify: bool,
-	) -> sp_blockchain::Result<()> {
-		self.lock_import_and_run(|operation| {
-			self.apply_finality(operation, hash, justification, notify)
-		})
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<B, E, Block, RA> Finalizer<Block, B> for &Client<B, E, Block, RA>
@@ -1897,27 +1897,27 @@ where
 		hash: Block::Hash,
 		justification: Option<Justification>,
 		notify: bool,
-	) -> sp_blockchain::Result<()> {
-		(**self).apply_finality(operation, hash, justification, notify)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	fn finalize_block(
 		&self,
 		hash: Block::Hash,
 		justification: Option<Justification>,
 		notify: bool,
-	) -> sp_blockchain::Result<()> {
-		(**self).finalize_block(hash, justification, notify)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 }
 
 impl<B, E, Block, RA> PreCommitActions<Block> for Client<B, E, Block, RA>
 where
 	Block: BlockT,
 {
-	fn register_import_action(&self, action: OnImportAction<Block>) {
-		self.import_actions.lock().push(action);
-	}
+	fn register_import_action(&self, action: OnImportAction<Block>) { unreachable!() 
+
+}
 
 	fn register_finality_action(&self, action: OnFinalityAction<Block>) {
 		self.finality_actions.lock().push(action);
@@ -1936,11 +1936,11 @@ where
 		stream
 	}
 
-	fn every_import_notification_stream(&self) -> ImportNotifications<Block> {
-		let (sink, stream) = tracing_unbounded("mpsc_every_import_notification_stream", 100_000);
-		self.every_import_notification_sinks.lock().push(sink);
-		stream
-	}
+	fn every_import_notification_stream(&self) -> ImportNotifications<Block> { unreachable!() 
+
+
+
+}
 
 	fn finality_notification_stream(&self) -> FinalityNotifications<Block> {
 		let (sink, stream) = tracing_unbounded("mpsc_finality_notification_stream", 100_000);
@@ -1996,13 +1996,13 @@ where
 		self.backend.blockchain().indexed_transaction(hash)
 	}
 
-	fn has_indexed_transaction(&self, hash: H256) -> sp_blockchain::Result<bool> {
-		self.backend.blockchain().has_indexed_transaction(hash)
-	}
+	fn has_indexed_transaction(&self, hash: H256) -> sp_blockchain::Result<bool> { unreachable!() 
 
-	fn block_indexed_hashes(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Vec<H256>>> {
-		self.backend.blockchain().block_indexed_hashes(hash)
-	}
+}
+
+	fn block_indexed_hashes(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Vec<H256>>> { unreachable!() 
+
+}
 
 	fn block_indexed_body(&self, hash: Block::Hash) -> sp_blockchain::Result<Option<Vec<Vec<u8>>>> {
 		self.backend.blockchain().block_indexed_body(hash)
@@ -2063,13 +2063,13 @@ where
 		&self,
 		insert: I,
 		delete: D,
-	) -> sp_blockchain::Result<()> {
-		(**self).insert_aux(insert, delete)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
 
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		(**self).get_aux(key)
-	}
+}
+
+	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
 }
 
 impl<BE, E, B, RA> sp_consensus::block_validation::Chain<B> for Client<BE, E, B, RA>
@@ -2081,9 +2081,9 @@ where
 	fn block_status(
 		&self,
 		hash: B::Hash,
-	) -> Result<BlockStatus, Box<dyn std::error::Error + Send>> {
-		Client::block_status(self, hash).map_err(|e| Box::new(e) as Box<_>)
-	}
+	) -> Result<BlockStatus, Box<dyn std::error::Error + Send>> { unreachable!() 
+
+}
 }
 
 impl<BE, E, B, RA> sp_transaction_storage_proof::IndexedBody<B> for Client<BE, E, B, RA>
@@ -2095,30 +2095,30 @@ where
 	fn block_indexed_body(
 		&self,
 		number: NumberFor<B>,
-	) -> Result<Option<Vec<Vec<u8>>>, sp_transaction_storage_proof::Error> {
-		let hash = match self
-			.backend
-			.blockchain()
-			.block_hash_from_id(&BlockId::Number(number))
-			.map_err(|e| sp_transaction_storage_proof::Error::Application(Box::new(e)))?
-		{
-			Some(hash) => hash,
-			None => return Ok(None),
-		};
+	) -> Result<Option<Vec<Vec<u8>>>, sp_transaction_storage_proof::Error> { unreachable!() 
 
-		self.backend
-			.blockchain()
-			.block_indexed_body(hash)
-			.map_err(|e| sp_transaction_storage_proof::Error::Application(Box::new(e)))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn number(
 		&self,
 		hash: B::Hash,
-	) -> Result<Option<NumberFor<B>>, sp_transaction_storage_proof::Error> {
-		self.backend
-			.blockchain()
-			.number(hash)
-			.map_err(|e| sp_transaction_storage_proof::Error::Application(Box::new(e)))
-	}
+	) -> Result<Option<NumberFor<B>>, sp_transaction_storage_proof::Error> { unreachable!() 
+
+
+
+
+}
 }

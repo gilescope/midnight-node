@@ -8,7 +8,7 @@ pub enum ColorChoice {
 }
 
 impl Default for ColorChoice {
-    fn default() -> Self {
-        Self::Auto
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

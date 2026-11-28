@@ -110,66 +110,66 @@ impl<T> Request<T> {
     ///    name: "Bob".into(),
     /// });
     /// ```
-    pub fn new(message: T) -> Self {
-        Request {
-            metadata: MetadataMap::new(),
-            message,
-            extensions: Extensions::new(),
-        }
-    }
+    pub fn new(message: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Get a reference to the message
-    pub fn get_ref(&self) -> &T {
-        &self.message
-    }
+    pub fn get_ref(&self) -> &T { unreachable!() 
+
+}
 
     /// Get a mutable reference to the message
-    pub fn get_mut(&mut self) -> &mut T {
-        &mut self.message
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get a reference to the custom request metadata.
-    pub fn metadata(&self) -> &MetadataMap {
-        &self.metadata
-    }
+    pub fn metadata(&self) -> &MetadataMap { unreachable!() 
+
+}
 
     /// Get a mutable reference to the request metadata.
-    pub fn metadata_mut(&mut self) -> &mut MetadataMap {
-        &mut self.metadata
-    }
+    pub fn metadata_mut(&mut self) -> &mut MetadataMap { unreachable!() 
+
+}
 
     /// Consumes `self`, returning the message
-    pub fn into_inner(self) -> T {
-        self.message
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Consumes `self` returning the parts of the request.
-    pub fn into_parts(self) -> (MetadataMap, Extensions, T) {
-        (self.metadata, self.extensions, self.message)
-    }
+    pub fn into_parts(self) -> (MetadataMap, Extensions, T) { unreachable!() 
+
+}
 
     /// Create a new gRPC request from metadata, extensions and message.
-    pub fn from_parts(metadata: MetadataMap, extensions: Extensions, message: T) -> Self {
-        Self {
-            metadata,
-            extensions,
-            message,
-        }
-    }
+    pub fn from_parts(metadata: MetadataMap, extensions: Extensions, message: T) -> Self { unreachable!() 
 
-    pub(crate) fn from_http_parts(parts: http::request::Parts, message: T) -> Self {
-        Request {
-            metadata: MetadataMap::from_headers(parts.headers),
-            message,
-            extensions: parts.extensions,
-        }
-    }
+
+
+
+
+}
+
+    pub(crate) fn from_http_parts(parts: http::request::Parts, message: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert an HTTP request to a gRPC request
-    pub fn from_http(http: http::Request<T>) -> Self {
-        let (parts, message) = http.into_parts();
-        Request::from_http_parts(parts, message)
-    }
+    pub fn from_http(http: http::Request<T>) -> Self { unreachable!() 
+
+
+}
 
     pub(crate) fn into_http(
         self,
@@ -177,34 +177,34 @@ impl<T> Request<T> {
         method: http::Method,
         version: http::Version,
         sanitize_headers: SanitizeHeaders,
-    ) -> http::Request<T> {
-        let mut request = http::Request::new(self.message);
+    ) -> http::Request<T> { unreachable!() 
 
-        *request.version_mut() = version;
-        *request.method_mut() = method;
-        *request.uri_mut() = uri;
-        *request.headers_mut() = match sanitize_headers {
-            SanitizeHeaders::Yes => self.metadata.into_sanitized_headers(),
-            SanitizeHeaders::No => self.metadata.into_headers(),
-        };
-        *request.extensions_mut() = self.extensions;
 
-        request
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     pub fn map<F, U>(self, f: F) -> Request<U>
     where
         F: FnOnce(T) -> U,
-    {
-        let message = f(self.message);
+    { unreachable!() 
 
-        Request {
-            metadata: self.metadata,
-            message,
-            extensions: self.extensions,
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Get the local address of this connection.
     ///
@@ -212,21 +212,21 @@ impl<T> Request<T> {
     /// does not implement `Connected` or when using a unix domain socket.
     /// This currently only works on the server side.
     #[cfg(feature = "server")]
-    pub fn local_addr(&self) -> Option<SocketAddr> {
-        let addr = self
-            .extensions()
-            .get::<TcpConnectInfo>()
-            .and_then(|i| i.local_addr());
+    pub fn local_addr(&self) -> Option<SocketAddr> { unreachable!() 
 
-        #[cfg(feature = "_tls-any")]
-        let addr = addr.or_else(|| {
-            self.extensions()
-                .get::<TlsConnectInfo<TcpConnectInfo>>()
-                .and_then(|i| i.get_ref().local_addr())
-        });
 
-        addr
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the remote address of this connection.
     ///
@@ -234,21 +234,21 @@ impl<T> Request<T> {
     /// does not implement `Connected` or when using a unix domain socket.
     /// This currently only works on the server side.
     #[cfg(feature = "server")]
-    pub fn remote_addr(&self) -> Option<SocketAddr> {
-        let addr = self
-            .extensions()
-            .get::<TcpConnectInfo>()
-            .and_then(|i| i.remote_addr());
+    pub fn remote_addr(&self) -> Option<SocketAddr> { unreachable!() 
 
-        #[cfg(feature = "_tls-any")]
-        let addr = addr.or_else(|| {
-            self.extensions()
-                .get::<TlsConnectInfo<TcpConnectInfo>>()
-                .and_then(|i| i.get_ref().remote_addr())
-        });
 
-        addr
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get the peer certificates of the connected client.
     ///
@@ -257,11 +257,11 @@ impl<T> Request<T> {
     /// `Some` on the server side of the `transport` server with
     /// TLS enabled connections.
     #[cfg(all(feature = "server", feature = "_tls-any"))]
-    pub fn peer_certs(&self) -> Option<Arc<Vec<CertificateDer<'static>>>> {
-        self.extensions()
-            .get::<TlsConnectInfo<TcpConnectInfo>>()
-            .and_then(|i| i.peer_certs())
-    }
+    pub fn peer_certs(&self) -> Option<Arc<Vec<CertificateDer<'static>>>> { unreachable!() 
+
+
+
+}
 
     /// Set the max duration the request is allowed to take.
     ///
@@ -290,16 +290,16 @@ impl<T> Request<T> {
     /// ```
     ///
     /// [the spec]: https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
-    pub fn set_timeout(&mut self, deadline: Duration) {
-        let value: MetadataValue<_> = duration_to_grpc_timeout(deadline).parse().unwrap();
-        self.metadata_mut()
-            .insert(crate::metadata::GRPC_TIMEOUT_HEADER, value);
-    }
+    pub fn set_timeout(&mut self, deadline: Duration) { unreachable!() 
+
+
+
+}
 
     /// Returns a reference to the associated extensions.
-    pub fn extensions(&self) -> &Extensions {
-        &self.extensions
-    }
+    pub fn extensions(&self) -> &Extensions { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the associated extensions.
     ///
@@ -347,21 +347,21 @@ impl<T> Request<T> {
     ///     }
     /// }
     /// ```
-    pub fn extensions_mut(&mut self) -> &mut Extensions {
-        &mut self.extensions
-    }
+    pub fn extensions_mut(&mut self) -> &mut Extensions { unreachable!() 
+
+}
 }
 
 impl<T> IntoRequest<T> for T {
-    fn into_request(self) -> Request<Self> {
-        Request::new(self)
-    }
+    fn into_request(self) -> Request<Self> { unreachable!() 
+
+}
 }
 
 impl<T> IntoRequest<T> for Request<T> {
-    fn into_request(self) -> Request<T> {
-        self
-    }
+    fn into_request(self) -> Request<T> { unreachable!() 
+
+}
 }
 
 impl<T> IntoStreamingRequest for T
@@ -371,9 +371,9 @@ where
     type Stream = T;
     type Message = T::Item;
 
-    fn into_streaming_request(self) -> Request<Self> {
-        Request::new(self)
-    }
+    fn into_streaming_request(self) -> Request<Self> { unreachable!() 
+
+}
 }
 
 impl<T> IntoStreamingRequest for Request<T>
@@ -383,9 +383,9 @@ where
     type Stream = T;
     type Message = T::Item;
 
-    fn into_streaming_request(self) -> Self {
-        self
-    }
+    fn into_streaming_request(self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> sealed::Sealed for T {}
@@ -394,38 +394,38 @@ mod sealed {
     pub trait Sealed {}
 }
 
-fn duration_to_grpc_timeout(duration: Duration) -> String {
-    fn try_format<T: Into<u128>>(
-        duration: Duration,
-        unit: char,
-        convert: impl FnOnce(Duration) -> T,
-    ) -> Option<String> {
-        // The gRPC spec specifies that the timeout most be at most 8 digits. So this is the largest a
-        // value can be before we need to use a bigger unit.
-        let max_size: u128 = 99_999_999; // exactly 8 digits
+fn duration_to_grpc_timeout(duration: Duration) -> String { unreachable!() 
 
-        let value = convert(duration).into();
-        if value > max_size {
-            None
-        } else {
-            Some(format!("{value}{unit}"))
-        }
-    }
 
-    // pick the most precise unit that is less than or equal to 8 digits as per the gRPC spec
-    try_format(duration, 'n', |d| d.as_nanos())
-        .or_else(|| try_format(duration, 'u', |d| d.as_micros()))
-        .or_else(|| try_format(duration, 'm', |d| d.as_millis()))
-        .or_else(|| try_format(duration, 'S', |d| d.as_secs()))
-        .or_else(|| try_format(duration, 'M', |d| d.as_secs() / 60))
-        .or_else(|| {
-            try_format(duration, 'H', |d| {
-                let minutes = d.as_secs() / 60;
-                minutes / 60
-            })
-        })
-        // duration has to be more than 11_415 years for this to happen
-        .expect("duration is unrealistically large")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// When converting a `tonic::Request` into a `http::Request` should reserved

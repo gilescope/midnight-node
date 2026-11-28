@@ -19,24 +19,24 @@ impl Error {
     pub fn new<E>(kind: ErrorKind, error: E) -> Error
     where
         E: Into<Box<dyn std::error::Error + Send + Sync + 'static>>,
-    {
-        Self { kind, error: Some(error.into()) }
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new I/O error.
     #[cfg(all(feature = "alloc", not(feature = "std")))]
-    pub fn new<E: sealed::IntoBoxDynDebug>(kind: ErrorKind, error: E) -> Error {
-        Self { kind, error: Some(error.into()) }
-    }
+    pub fn new<E: sealed::IntoBoxDynDebug>(kind: ErrorKind, error: E) -> Error { unreachable!() 
+
+}
 
     /// Returns the error kind for this error.
     pub fn kind(&self) -> ErrorKind { self.kind }
 
     /// Returns a reference to this error.
     #[cfg(feature = "std")]
-    pub fn get_ref(&self) -> Option<&(dyn std::error::Error + Send + Sync + 'static)> {
-        self.error.as_deref()
-    }
+    pub fn get_ref(&self) -> Option<&(dyn std::error::Error + Send + Sync + 'static)> { unreachable!() 
+
+}
 
     /// Returns a reference to this error.
     #[cfg(all(feature = "alloc", not(feature = "std")))]
@@ -44,62 +44,62 @@ impl Error {
 }
 
 impl From<ErrorKind> for Error {
-    fn from(kind: ErrorKind) -> Error {
-        Self {
-            kind,
-            #[cfg(any(feature = "std", feature = "alloc"))]
-            error: None,
-        }
-    }
+    fn from(kind: ErrorKind) -> Error { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Display for Error {
-    fn fmt(&self, fmt: &mut Formatter) -> core::result::Result<(), core::fmt::Error> {
-        fmt.write_fmt(format_args!("I/O Error: {}", self.kind.description()))?;
-        #[cfg(any(feature = "alloc", feature = "std"))]
-        if let Some(e) = &self.error {
-            fmt.write_fmt(format_args!(". {:?}", e))?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, fmt: &mut Formatter) -> core::result::Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        self.error.as_ref().and_then(|e| e.as_ref().source())
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        match self.error.as_ref() {
-            Some(e) => e.description(),
-            None => self.kind.description(),
-        }
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+
+
+
+}
 
     #[allow(deprecated)]
-    fn cause(&self) -> Option<&dyn std::error::Error> {
-        self.error.as_ref().and_then(|e| e.as_ref().cause())
-    }
+    fn cause(&self) -> Option<&dyn std::error::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::io::Error> for Error {
-    fn from(o: std::io::Error) -> Error {
-        Self { kind: ErrorKind::from_std(o.kind()), error: o.into_inner() }
-    }
+    fn from(o: std::io::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Error> for std::io::Error {
-    fn from(o: Error) -> std::io::Error {
-        if let Some(err) = o.error {
-            std::io::Error::new(o.kind.to_std(), err)
-        } else {
-            o.kind.to_std().into()
-        }
-    }
+    fn from(o: Error) -> std::io::Error { unreachable!() 
+
+
+
+
+
+}
 }
 
 macro_rules! define_errorkind {

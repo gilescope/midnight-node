@@ -27,9 +27,9 @@ where
     G: IntoNeighborsDirected,
 {
     type Neighbors = G::NeighborsDirected;
-    fn neighbors(self, n: G::NodeId) -> G::NeighborsDirected {
-        self.0.neighbors_directed(n, Incoming)
-    }
+    fn neighbors(self, n: G::NodeId) -> G::NeighborsDirected { unreachable!() 
+
+}
 }
 
 impl<G> IntoNeighborsDirected for Reversed<G>
@@ -37,9 +37,9 @@ where
     G: IntoNeighborsDirected,
 {
     type NeighborsDirected = G::NeighborsDirected;
-    fn neighbors_directed(self, n: G::NodeId, d: Direction) -> G::NeighborsDirected {
-        self.0.neighbors_directed(n, d.opposite())
-    }
+    fn neighbors_directed(self, n: G::NodeId, d: Direction) -> G::NeighborsDirected { unreachable!() 
+
+}
 }
 
 impl<G> IntoEdges for Reversed<G>
@@ -47,11 +47,11 @@ where
     G: IntoEdgesDirected,
 {
     type Edges = ReversedEdges<G::EdgesDirected>;
-    fn edges(self, a: Self::NodeId) -> Self::Edges {
-        ReversedEdges {
-            iter: self.0.edges_directed(a, Incoming),
-        }
-    }
+    fn edges(self, a: Self::NodeId) -> Self::Edges { unreachable!() 
+
+
+
+}
 }
 
 impl<G> IntoEdgesDirected for Reversed<G>
@@ -59,21 +59,21 @@ where
     G: IntoEdgesDirected,
 {
     type EdgesDirected = ReversedEdges<G::EdgesDirected>;
-    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::Edges {
-        ReversedEdges {
-            iter: self.0.edges_directed(a, dir.opposite()),
-        }
-    }
+    fn edges_directed(self, a: Self::NodeId, dir: Direction) -> Self::Edges { unreachable!() 
+
+
+
+}
 }
 
 impl<G: Visitable> Visitable for Reversed<G> {
     type Map = G::Map;
-    fn visit_map(&self) -> G::Map {
-        self.0.visit_map()
-    }
-    fn reset_map(&self, map: &mut Self::Map) {
-        self.0.reset_map(map);
-    }
+    fn visit_map(&self) -> G::Map { unreachable!() 
+
+}
+    fn reset_map(&self, map: &mut Self::Map) { unreachable!() 
+
+}
 }
 
 /// A reversed edges iterator.
@@ -88,12 +88,12 @@ where
     I::Item: EdgeRef,
 {
     type Item = ReversedEdgeReference<I::Item>;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(ReversedEdgeReference)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// A reversed edge reference
@@ -102,14 +102,14 @@ pub struct ReversedEdgeReference<R>(R);
 
 impl<R> ReversedEdgeReference<R> {
     /// Return the original, unreversed edge reference.
-    pub fn as_unreversed(&self) -> &R {
-        &self.0
-    }
+    pub fn as_unreversed(&self) -> &R { unreachable!() 
+
+}
 
     /// Consume `self` and return the original, unreversed edge reference.
-    pub fn into_unreversed(self) -> R {
-        self.0
-    }
+    pub fn into_unreversed(self) -> R { unreachable!() 
+
+}
 }
 
 /// An edge reference
@@ -120,18 +120,18 @@ where
     type NodeId = R::NodeId;
     type EdgeId = R::EdgeId;
     type Weight = R::Weight;
-    fn source(&self) -> Self::NodeId {
-        self.0.target()
-    }
-    fn target(&self) -> Self::NodeId {
-        self.0.source()
-    }
-    fn weight(&self) -> &Self::Weight {
-        self.0.weight()
-    }
-    fn id(&self) -> Self::EdgeId {
-        self.0.id()
-    }
+    fn source(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn target(&self) -> Self::NodeId { unreachable!() 
+
+}
+    fn weight(&self) -> &Self::Weight { unreachable!() 
+
+}
+    fn id(&self) -> Self::EdgeId { unreachable!() 
+
+}
 }
 
 impl<G> IntoEdgeReferences for Reversed<G>
@@ -140,11 +140,11 @@ where
 {
     type EdgeRef = ReversedEdgeReference<G::EdgeRef>;
     type EdgeReferences = ReversedEdgeReferences<G::EdgeReferences>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        ReversedEdgeReferences {
-            iter: self.0.edge_references(),
-        }
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+
+
+}
 }
 
 /// A reversed edge references iterator.
@@ -159,12 +159,12 @@ where
     I::Item: EdgeRef,
 {
     type Item = ReversedEdgeReference<I::Item>;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.next().map(ReversedEdgeReference)
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 macro_rules! access0 {

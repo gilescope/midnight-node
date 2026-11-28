@@ -40,18 +40,18 @@ pub struct Scale<T, const D: usize> {
 }
 
 impl<T: fmt::Debug, const D: usize> fmt::Debug for Scale<T, D> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.vector.as_slice().fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + hash::Hash, const D: usize> hash::Hash for Scale<T, D>
 where
     Owned<T, Const<D>>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.vector.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -78,9 +78,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.vector.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -91,11 +91,11 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let matrix = SVector::<T, D>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(Scale::from(matrix))
-    }
+
+
+}
 }
 
 impl<T: Scalar, const D: usize> Scale<T, D> {
@@ -122,14 +122,14 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub fn try_inverse(&self) -> Option<Scale<T, D>>
     where
         T: ClosedDivAssign + One + Zero,
-    {
-        for i in 0..D {
-            if self.vector[i] == T::zero() {
-                return None;
-            }
-        }
-        Some(self.vector.map(|e| T::one() / e).into())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Inverts `self`.
     ///
@@ -157,9 +157,9 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub unsafe fn inverse_unchecked(&self) -> Scale<T, D>
     where
         T: ClosedDivAssign + One,
-    {
-        self.vector.map(|e| T::one() / e).into()
-    }
+    { unreachable!() 
+
+}
 
     /// Inverts `self`.
     ///
@@ -185,17 +185,17 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub fn pseudo_inverse(&self) -> Scale<T, D>
     where
         T: ClosedDivAssign + One + Zero,
-    {
-        self.vector
-            .map(|e| {
-                if e != T::zero() {
-                    T::one() / e
-                } else {
-                    T::zero()
-                }
-            })
-            .into()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts this Scale into its equivalent homogeneous transformation matrix.
     ///
@@ -223,17 +223,17 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
         Const<D>: DimNameAdd<U1>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>
             + Allocator<DimNameSum<Const<D>, U1>, U1>,
-    {
-        // TODO: use self.vector.push() instead. We can’t right now because
-        //       that would require the DimAdd bound (but here we use DimNameAdd).
-        //       This should be fixable once Rust gets a more complete support of
-        //       const-generics.
-        let mut v = OVector::from_element(T::one());
-        for i in 0..D {
-            v[i] = self.vector[i].clone();
-        }
-        OMatrix::from_diagonal(&v)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Inverts `self` in-place.
     ///
@@ -261,14 +261,14 @@ impl<T: Scalar, const D: usize> Scale<T, D> {
     pub fn try_inverse_mut(&mut self) -> bool
     where
         T: ClosedDivAssign + One + Zero,
-    {
-        if let Some(v) = self.try_inverse() {
-            self.vector = v.vector;
-            true
-        } else {
-            false
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + ClosedMulAssign, const D: usize> Scale<T, D> {
@@ -285,9 +285,9 @@ impl<T: Scalar + ClosedMulAssign, const D: usize> Scale<T, D> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + ClosedDivAssign + ClosedMulAssign + One + Zero, const D: usize> Scale<T, D> {
@@ -307,18 +307,18 @@ impl<T: Scalar + ClosedDivAssign + ClosedMulAssign + One + Zero, const D: usize>
     /// ```
     #[inline]
     #[must_use]
-    pub fn try_inverse_transform_point(&self, pt: &Point<T, D>) -> Option<Point<T, D>> {
-        self.try_inverse().map(|s| s * pt)
-    }
+    pub fn try_inverse_transform_point(&self, pt: &Point<T, D>) -> Option<Point<T, D>> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Eq, const D: usize> Eq for Scale<T, D> {}
 
 impl<T: Scalar + PartialEq, const D: usize> PartialEq for Scale<T, D> {
     #[inline]
-    fn eq(&self, right: &Scale<T, D>) -> bool {
-        self.vector == right.vector
-    }
+    fn eq(&self, right: &Scale<T, D>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + AbsDiffEq, const D: usize> AbsDiffEq for Scale<T, D>
@@ -328,14 +328,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.vector.abs_diff_eq(&other.vector, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + RelativeEq, const D: usize> RelativeEq for Scale<T, D>
@@ -343,9 +343,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -353,10 +353,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.vector
-            .relative_eq(&other.vector, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: Scalar + UlpsEq, const D: usize> UlpsEq for Scale<T, D>
@@ -364,14 +364,14 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.vector.ulps_eq(&other.vector, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 /*
@@ -380,11 +380,11 @@ where
  *
  */
 impl<T: Scalar + fmt::Display, const D: usize> fmt::Display for Scale<T, D> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let precision = f.precision().unwrap_or(3);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        writeln!(f, "Scale {{")?;
-        write!(f, "{:.*}", precision, self.vector)?;
-        writeln!(f, "}}")
-    }
+
+
+
+
+}
 }

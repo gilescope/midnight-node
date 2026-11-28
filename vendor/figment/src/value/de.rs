@@ -13,9 +13,9 @@ use crate::error::{Error, Kind, Result};
 use crate::value::{Value, Num, Empty, Dict, Tag};
 
 pub trait Interpreter {
-    fn interpret_as_bool(v: &Value) -> Cow<'_, Value> {
-        Cow::Borrowed(v)
-    }
+    fn interpret_as_bool(v: &Value) -> Cow<'_, Value> { unreachable!() 
+
+}
 
     fn interpret_as_num(v: &Value) -> Cow<'_, Value> {
         Cow::Borrowed(v)
@@ -27,17 +27,17 @@ impl Interpreter for DefaultInterpreter { }
 
 pub struct LossyInterpreter;
 impl Interpreter for LossyInterpreter {
-    fn interpret_as_bool(v: &Value) -> Cow<'_, Value> {
-        v.to_bool_lossy()
-            .map(|b| Cow::Owned(Value::Bool(v.tag(), b)))
-            .unwrap_or(Cow::Borrowed(v))
-    }
+    fn interpret_as_bool(v: &Value) -> Cow<'_, Value> { unreachable!() 
 
-    fn interpret_as_num(v: &Value) -> Cow<'_, Value> {
-        v.to_num_lossy()
-            .map(|n| Cow::Owned(Value::Num(v.tag(), n)))
-            .unwrap_or(Cow::Borrowed(v))
-    }
+
+
+}
+
+    fn interpret_as_num(v: &Value) -> Cow<'_, Value> { unreachable!() 
+
+
+
+}
 }
 
 pub struct ConfiguredValueDe<'c, I = DefaultInterpreter> {
@@ -92,15 +92,15 @@ impl<'de: 'c, 'c, I: Interpreter> Deserializer<'de> for ConfiguredValueDe<'c, I>
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
         where V: Visitor<'de>
-    {
-        let (config, tag) = (self.config, self.value.tag());
-        let result = match self.value {
-            Value::Empty(_, val) => val.deserialize_any(visitor),
-            _ => visitor.visit_some(self)
-        };
+    { unreachable!() 
 
-        result.map_err(|e| e.retagged(tag).resolved(&config))
-    }
+
+
+
+
+
+
+}
 
     fn deserialize_struct<V: Visitor<'de>>(
         self,
@@ -127,26 +127,26 @@ impl<'de: 'c, 'c, I: Interpreter> Deserializer<'de> for ConfiguredValueDe<'c, I>
         _: &'static str,
         _: &'static [&'static str],
         v: V,
-    ) -> Result<V::Value> {
-        use serde::de::value::MapAccessDeserializer;
+    ) -> Result<V::Value> { unreachable!() 
 
-        let (config, tag) = (self.config, self.value.tag());
-        let result = match self.value {
-            Value::String(_, s) => v.visit_enum((&**s).into_deserializer()),
-            Value::Dict(_, ref map) => {
-                let maker = |v| Self::from(self.config, v);
-                let map_access = MapDe::new(map, maker);
-                v.visit_enum(MapAccessDeserializer::new(map_access))
-            }
-            Value::Num(_, n) if n.to_u32().is_some() => {
-                let tag = n.to_u32().unwrap();
-                v.visit_enum(tag.into_deserializer())
-            }
-            _ => self.deserialize_any(v)
-        };
 
-        result.map_err(|e| e.retagged(tag).resolved(&config))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V: Visitor<'de>>(
         self,
@@ -156,11 +156,11 @@ impl<'de: 'c, 'c, I: Interpreter> Deserializer<'de> for ConfiguredValueDe<'c, I>
         visitor.visit_newtype_struct(self)
     }
 
-    fn is_human_readable(&self) -> bool {
-        let val = self.readable.get();
-        self.readable.set(!val);
-        val
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+
+
+}
 
     apply_then_forward_to_deserialize_any! {
         deserialize_bool =>
@@ -255,9 +255,9 @@ impl<'v, 'de, D, F> de::SeqAccess<'de> for SeqDe<'v, D, F>
         }
     }
 
-    fn size_hint(&self) -> Option<usize> {
-        Some(self.len)
-    }
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserializer<'de> for &Value {
@@ -282,45 +282,45 @@ impl<'de> Deserializer<'de> for &Value {
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
         where V: Visitor<'de>
-    {
-        if let Value::Empty(t, val) = self {
-            return val.deserialize_any(visitor).map_err(|e: Error| e.retagged(*t));
-        }
+    { unreachable!() 
 
-        visitor.visit_some(self)
-    }
+
+
+
+
+}
 
     fn deserialize_enum<V: Visitor<'de>>(
         self,
         _: &'static str,
         _: &'static [&'static str],
         v: V,
-    ) -> Result<V::Value> {
-        use serde::de::value::MapAccessDeserializer;
+    ) -> Result<V::Value> { unreachable!() 
 
-        let result = match self {
-            Value::String(_, s) => v.visit_enum((&**s).into_deserializer()),
-            Value::Dict(_, ref map) => {
-                let map_access = MapDe::new(map, |v| v);
-                v.visit_enum(MapAccessDeserializer::new(map_access))
-            }
-            Value::Num(_, n) if n.to_u32().is_some() => {
-                let tag = n.to_u32().unwrap();
-                v.visit_enum(tag.into_deserializer())
-            }
-            _ => self.deserialize_any(v)
-        };
 
-        result.map_err(|e: Error| e.retagged(self.tag()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V: Visitor<'de>>(
         self,
         _name: &'static str,
         visitor: V,
-    ) -> Result<V::Value> {
-        visitor.visit_newtype_struct(self)
-    }
+    ) -> Result<V::Value> { unreachable!() 
+
+}
 
     serde::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str
@@ -422,22 +422,22 @@ impl Value {
 struct RawValue(Value);
 
 impl<'de> Deserialize<'de> for RawValue {
-    fn deserialize<D: Deserializer<'de>>(de: D) -> result::Result<Self, D::Error> {
-        de.deserialize_any(ValueVisitor).map(RawValue)
-    }
+    fn deserialize<D: Deserializer<'de>>(de: D) -> result::Result<Self, D::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Value {
-    fn deserialize<D: Deserializer<'de>>(de: D) -> result::Result<Value, D::Error> {
-        // Total hack to "fingerprint" our deserializer by checking if
-        // human_readable changes, which does for ours but shouldn't for others.
-        let (a, b) = (de.is_human_readable(), de.is_human_readable());
-        if a != b {
-            de.deserialize_struct(Value::NAME, Value::FIELDS, ValueVisitor)
-        } else {
-            de.deserialize_any(ValueVisitor)
-        }
-    }
+    fn deserialize<D: Deserializer<'de>>(de: D) -> result::Result<Value, D::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ValueVisitor;
@@ -454,9 +454,9 @@ macro_rules! visit_fn {
 impl<'de> Visitor<'de> for ValueVisitor {
     type Value = Value;
 
-    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("any valid figment value")
-    }
+    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     visit_fn!(visit_bool: bool => Value::Bool);
     visit_fn!(visit_char: char => Value::Char);
@@ -480,58 +480,58 @@ impl<'de> Visitor<'de> for ValueVisitor {
 
     fn visit_seq<A>(self, mut seq: A) -> result::Result<Self::Value, A::Error>
         where A: SeqAccess<'de>
-    {
-        let mut array: Vec<Value> = Vec::with_capacity(seq.size_hint().unwrap_or(0));
-        while let Some(elem) = seq.next_element()? {
-            array.push(elem);
-        }
+    { unreachable!() 
 
-        Ok(array.into())
-    }
+
+
+
+
+
+}
 
     fn visit_map<A>(self, mut map: A) -> result::Result<Self::Value, A::Error>
         where A: MapAccess<'de>
-    {
-        let mut dict = Dict::new();
-        let mut id: Option<Tag> = None;
-        let mut raw_val: Option<RawValue> = None;
-        while let Some(key) = map.next_key()? {
-            if key == Value::FIELDS[0] {
-                id = Some(map.next_value()?);
-            } else if key == Value::FIELDS[1] {
-                raw_val = Some(map.next_value()?);
-            }  else {
-                dict.insert(key, map.next_value()?);
-            }
-        }
+    { unreachable!() 
 
-        if let Some(mut value) = raw_val {
-            if let Some(id) = id {
-                value.0.map_tag(|t| *t = id);
-            }
 
-            return Ok(value.0);
-        }
 
-        Ok(dict.into())
-    }
 
-    fn visit_enum<A: de::EnumAccess<'de>>(self, data: A) -> result::Result<Self::Value, A::Error> {
-        let (tag, variant) = data.variant::<String>()?;
-        Ok(crate::util::nest(&tag, variant.newtype_variant()?))
-    }
 
-    fn visit_none<E: de::Error>(self) -> result::Result<Self::Value, E> {
-        Ok(Empty::None.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn visit_enum<A: de::EnumAccess<'de>>(self, data: A) -> result::Result<Self::Value, A::Error> { unreachable!() 
+
+
+}
+
+    fn visit_none<E: de::Error>(self) -> result::Result<Self::Value, E> { unreachable!() 
+
+}
 
     fn visit_some<D>(self, deserializer: D) -> result::Result<Self::Value, D::Error>
         where D: Deserializer<'de>,
-    {
-        deserializer.deserialize_any(self)
-    }
+    { unreachable!() 
 
-    fn visit_unit<E: de::Error>(self) -> result::Result<Self::Value, E> {
-        Ok(Empty::Unit.into())
-    }
+}
+
+    fn visit_unit<E: de::Error>(self) -> result::Result<Self::Value, E> { unreachable!() 
+
+}
 }

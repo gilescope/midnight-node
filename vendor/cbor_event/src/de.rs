@@ -13,14 +13,14 @@ pub trait Deserialize: Sized {
 }
 
 impl Deserialize for u8 {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        let n = raw.unsigned_integer()?;
-        if n > std::u8::MAX as u64 {
-            Err(Error::ExpectedU8)
-        } else {
-            Ok(n as Self)
-        }
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Deserialize for u16 {
@@ -46,69 +46,69 @@ impl Deserialize for u32 {
 }
 
 impl Deserialize for u64 {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        raw.unsigned_integer()
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Deserialize for bool {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        raw.bool()
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Deserialize for f32 {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        raw.float().map(|f| f as f32)
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Deserialize for f64 {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        raw.float()
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl Deserialize for String {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        raw.text()
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<T: Deserialize> Deserialize for Vec<T> {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        let mut vec = Vec::new();
-        raw.array_with(|raw| {
-            vec.push(Deserialize::deserialize(raw)?);
-            Ok(())
-        })?;
-        Ok(vec)
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 impl<K: Deserialize + Ord, V: Deserialize> Deserialize for BTreeMap<K, V> {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        let mut vec = BTreeMap::new();
-        raw.map_with(|raw| {
-            let k = Deserialize::deserialize(raw)?;
-            let v = Deserialize::deserialize(raw)?;
-            vec.insert(k, v);
-            Ok(())
-        })?;
-        Ok(vec)
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Deserialize> Deserialize for Option<T> {
-    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> {
-        match raw.array()? {
-            Len::Len(0) => Ok(None),
-            Len::Len(1) => Ok(Some(raw.deserialize()?)),
-            len => Err(Error::CustomError(format!(
-                "Invalid Option<T>: received array of {:?} elements",
-                len
-            ))),
-        }
-    }
+    fn deserialize<R: BufRead>(raw: &mut Deserializer<R>) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// [`Deserialize`]: ./trait.Deserialize.html
@@ -178,18 +178,18 @@ impl<R> From<R> for Deserializer<R> {
 }
 
 impl<R> AsRef<R> for Deserializer<R> {
-    fn as_ref(&self) -> &R {
-        &self.0
-    }
+    fn as_ref(&self) -> &R { unreachable!() 
+
+}
 }
 
 impl<R> Deserializer<R> {
     pub fn as_mut_ref(&mut self) -> &mut R {
         &mut self.0
     }
-    pub fn inner(self) -> R {
-        self.0
-    }
+    pub fn inner(self) -> R { unreachable!() 
+
+}
 }
 impl<R: BufRead> Deserializer<R> {
     #[inline]
@@ -407,34 +407,34 @@ impl<R: BufRead> Deserializer<R> {
     ///
     /// assert_eq!(integer, -42);
     /// ```
-    pub fn negative_integer(&mut self) -> Result<i64> {
-        self.cbor_expect_type(Type::NegativeInteger)?;
-        let (len, len_sz) = self.cbor_len()?;
-        match len {
-            Len::Indefinite => Err(Error::IndefiniteLenNotSupported(Type::NegativeInteger)),
-            Len::Len(v) => {
-                self.advance(1 + len_sz)?;
-                Ok(-(v as i64) - 1)
-            }
-        }
-    }
+    pub fn negative_integer(&mut self) -> Result<i64> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a `NegativeInteger` from the `Deserializer` with encoding information
     ///
     /// Same as `negative_integer` but returns the `Sz` (bytes used)
     /// in the encoding as well as using a `i128` return type as `i64`
     /// does not cover the entire CBOR `nint` range.
-    pub fn negative_integer_sz(&mut self) -> Result<(i128, Sz)> {
-        self.cbor_expect_type(Type::NegativeInteger)?;
-        let len_sz = self.cbor_len_sz()?;
-        match len_sz {
-            LenSz::Indefinite => Err(Error::IndefiniteLenNotSupported(Type::NegativeInteger)),
-            LenSz::Len(v, sz) => {
-                self.advance(1 + sz.bytes_following())?;
-                Ok((-(v as i128) - 1, sz))
-            }
-        }
-    }
+    pub fn negative_integer_sz(&mut self) -> Result<(i128, Sz)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Read a Bytes from the Deserializer
     ///
@@ -556,21 +556,21 @@ impl<R: BufRead> Deserializer<R> {
     fn internal_items_with<F>(&mut self, len: Len, mut f: F) -> Result<()>
     where
         F: FnMut(&mut Self) -> Result<()>,
-    {
-        match len {
-            Len::Indefinite => {
-                while !self.special_break()? {
-                    f(self)?;
-                }
-            }
-            Len::Len(len) => {
-                for _ in 0..len {
-                    f(self)?;
-                }
-            }
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// cbor array of cbor objects
     ///
@@ -601,12 +601,12 @@ impl<R: BufRead> Deserializer<R> {
     ///
     /// Same as `array` but returns the `LenSz` instead which contains
     /// additional information about the encoding used for the length
-    pub fn array_sz(&mut self) -> Result<LenSz> {
-        self.cbor_expect_type(Type::Array)?;
-        let len_sz = self.cbor_len_sz()?;
-        self.advance(1 + len_sz.bytes_following())?;
-        Ok(len_sz)
-    }
+    pub fn array_sz(&mut self) -> Result<LenSz> { unreachable!() 
+
+
+
+
+}
 
     /// Helper to decode a cbor array using a specified function.
     ///
@@ -616,10 +616,10 @@ impl<R: BufRead> Deserializer<R> {
     pub fn array_with<F>(&mut self, f: F) -> Result<()>
     where
         F: FnMut(&mut Self) -> Result<()>,
-    {
-        let len = self.array()?;
-        self.internal_items_with(len, f)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Expect an array of a specified length. Must be a definite-length array.
     pub fn tuple(&mut self, expected_len: u64, error_location: &'static str) -> Result<()> {
@@ -659,12 +659,12 @@ impl<R: BufRead> Deserializer<R> {
     ///
     /// Same as `map` but returns the `LenSz` instead which contains
     /// additional information about the encoding used for the length
-    pub fn map_sz(&mut self) -> Result<LenSz> {
-        self.cbor_expect_type(Type::Map)?;
-        let len_sz = self.cbor_len_sz()?;
-        self.advance(1 + len_sz.bytes_following())?;
-        Ok(len_sz)
-    }
+    pub fn map_sz(&mut self) -> Result<LenSz> { unreachable!() 
+
+
+
+
+}
 
     /// Helper to decode a cbor map using a specified function
     ///
@@ -674,10 +674,10 @@ impl<R: BufRead> Deserializer<R> {
     pub fn map_with<F>(&mut self, f: F) -> Result<()>
     where
         F: FnMut(&mut Self) -> Result<()>,
-    {
-        let len = self.map()?;
-        self.internal_items_with(len, f)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Cbor Tag
     ///
@@ -716,13 +716,13 @@ impl<R: BufRead> Deserializer<R> {
         }
     }
 
-    pub fn set_tag(&mut self) -> Result<()> {
-        let tag = self.tag()?;
-        if tag != 258 {
-            return Err(Error::ExpectedSetTag);
-        }
-        Ok(())
-    }
+    pub fn set_tag(&mut self) -> Result<()> { unreachable!() 
+
+
+
+
+
+}
 
     /// If the next byte is a `Special::Break`, advance past it and return `true`; otherwise,
     /// return `false` without advancing.
@@ -796,13 +796,13 @@ impl<R: BufRead> Deserializer<R> {
         }
     }
 
-    pub fn bool(&mut self) -> Result<bool> {
-        self.special()?.unwrap_bool()
-    }
+    pub fn bool(&mut self) -> Result<bool> { unreachable!() 
 
-    pub fn float(&mut self) -> Result<f64> {
-        self.special()?.unwrap_float()
-    }
+}
+
+    pub fn float(&mut self) -> Result<f64> { unreachable!() 
+
+}
 
     pub fn deserialize<T>(&mut self) -> Result<T>
     where
@@ -816,14 +816,14 @@ impl<R: BufRead> Deserializer<R> {
     pub fn deserialize_complete<T>(&mut self) -> Result<T>
     where
         T: Deserialize,
-    {
-        let v = self.deserialize()?;
-        if !self.0.fill_buf()?.is_empty() {
-            Err(Error::TrailingData)
-        } else {
-            Ok(v)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // deserialisation macro

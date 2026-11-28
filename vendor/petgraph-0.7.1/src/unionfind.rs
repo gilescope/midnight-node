@@ -27,15 +27,15 @@ pub struct UnionFind<K> {
 }
 
 #[inline]
-unsafe fn get_unchecked<K>(xs: &[K], index: usize) -> &K {
-    debug_assert!(index < xs.len());
-    xs.get_unchecked(index)
+unsafe fn get_unchecked<K>(xs: &[K], index: usize) -> &K { unreachable!() 
+
+
 }
 
 #[inline]
-unsafe fn get_unchecked_mut<K>(xs: &mut [K], index: usize) -> &mut K {
-    debug_assert!(index < xs.len());
-    xs.get_unchecked_mut(index)
+unsafe fn get_unchecked_mut<K>(xs: &mut [K], index: usize) -> &mut K { unreachable!() 
+
+
 }
 
 impl<K> UnionFind<K>
@@ -43,31 +43,31 @@ where
     K: IndexType,
 {
     /// Create a new `UnionFind` of `n` disjoint sets.
-    pub fn new(n: usize) -> Self {
-        let rank = vec![0; n];
-        let parent = (0..n).map(K::new).collect::<Vec<K>>();
+    pub fn new(n: usize) -> Self { unreachable!() 
 
-        UnionFind { parent, rank }
-    }
+
+
+
+}
 
     /// Return the representative for `x`.
     ///
     /// **Panics** if `x` is out of bounds.
-    pub fn find(&self, x: K) -> K {
-        assert!(x.index() < self.parent.len());
-        unsafe {
-            let mut x = x;
-            loop {
-                // Use unchecked indexing because we can trust the internal set ids.
-                let xparent = *get_unchecked(&self.parent, x.index());
-                if xparent == x {
-                    break;
-                }
-                x = xparent;
-            }
-            x
-        }
-    }
+    pub fn find(&self, x: K) -> K { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the representative for `x`.
     ///
@@ -75,72 +75,72 @@ where
     /// datastructure in the process and quicken future lookups.
     ///
     /// **Panics** if `x` is out of bounds.
-    pub fn find_mut(&mut self, x: K) -> K {
-        assert!(x.index() < self.parent.len());
-        unsafe { self.find_mut_recursive(x) }
-    }
+    pub fn find_mut(&mut self, x: K) -> K { unreachable!() 
 
-    unsafe fn find_mut_recursive(&mut self, mut x: K) -> K {
-        let mut parent = *get_unchecked(&self.parent, x.index());
-        while parent != x {
-            let grandparent = *get_unchecked(&self.parent, parent.index());
-            *get_unchecked_mut(&mut self.parent, x.index()) = grandparent;
-            x = parent;
-            parent = grandparent;
-        }
-        x
-    }
+
+}
+
+    unsafe fn find_mut_recursive(&mut self, mut x: K) -> K { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the given elements belong to the same set, and returns
     /// `false` otherwise.
-    pub fn equiv(&self, x: K, y: K) -> bool {
-        self.find(x) == self.find(y)
-    }
+    pub fn equiv(&self, x: K, y: K) -> bool { unreachable!() 
+
+}
 
     /// Unify the two sets containing `x` and `y`.
     ///
     /// Return `false` if the sets were already the same, `true` if they were unified.
     ///
     /// **Panics** if `x` or `y` is out of bounds.
-    pub fn union(&mut self, x: K, y: K) -> bool {
-        if x == y {
-            return false;
-        }
-        let xrep = self.find_mut(x);
-        let yrep = self.find_mut(y);
+    pub fn union(&mut self, x: K, y: K) -> bool { unreachable!() 
 
-        if xrep == yrep {
-            return false;
-        }
 
-        let xrepu = xrep.index();
-        let yrepu = yrep.index();
-        let xrank = self.rank[xrepu];
-        let yrank = self.rank[yrepu];
 
-        // The rank corresponds roughly to the depth of the treeset, so put the
-        // smaller set below the larger
-        match xrank.cmp(&yrank) {
-            Ordering::Less => self.parent[xrepu] = yrep,
-            Ordering::Greater => self.parent[yrepu] = xrep,
-            Ordering::Equal => {
-                self.parent[yrepu] = xrep;
-                self.rank[xrepu] += 1;
-            }
-        }
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a vector mapping each element to its representative.
-    pub fn into_labeling(mut self) -> Vec<K> {
-        // write in the labeling of each element
-        unsafe {
-            for ix in 0..self.parent.len() {
-                let k = *get_unchecked(&self.parent, ix);
-                let xrep = self.find_mut_recursive(k);
-                *self.parent.get_unchecked_mut(ix) = xrep;
-            }
-        }
-        self.parent
-    }
+    pub fn into_labeling(mut self) -> Vec<K> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

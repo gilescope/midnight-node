@@ -20,9 +20,9 @@ where
     fn serialize_as<S>(source: &Vec<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        Vec::<U>::serialize_as(source, serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! map_skip_error_handling {

@@ -356,101 +356,101 @@ where
 
     /// Compresses a node.  This makes the shallowest tree that is well-formed, i.e. branches with
     /// a single entry become a leaf with it.
-    fn compress(&mut self) {
-        let new_node = match self {
-            Node::Branch(subtrees) => {
-                match subtrees.size() {
-                    1 => {
-                        let compress: bool = {
-                            let subtree = subtrees.first().unwrap();
+    fn compress(&mut self) { unreachable!() 
 
-                            // Keep collision at the bottom of the tree.
-                            matches!(subtree.borrow(), Node::Leaf(Bucket::Single(_)))
-                        };
 
-                        match compress {
-                            true => subtrees.pop(),
-                            false => None,
-                        }
-                    }
-                    _ => None,
-                }
-            }
-            Node::Leaf(_) => None,
-        };
 
-        if let Some(node) = new_node {
-            crate::utils::replace(self, node);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the key was present.
     fn remove<Q: ?Sized>(&mut self, key: &Q, key_hash: HashValue, depth: usize, degree: u8) -> bool
     where
         K: Borrow<Q>,
         Q: Hash + Eq,
-    {
-        match self {
-            Node::Branch(subtrees) => {
-                let index: usize = node_utils::index_from_hash(key_hash, depth, degree)
-                    .expect("hash cannot be exhausted if we are on a branch");
+    { unreachable!() 
 
-                match subtrees.get_mut(index) {
-                    Some(subtree) => {
-                        let subtree = SharedPointer::make_mut(subtree);
-                        let removed = subtree.remove(key, key_hash, depth + 1, degree);
 
-                        match (subtree.is_empty(), removed) {
-                            (_, false) => (),
-                            (false, true) => {
-                                // Note that we still must call compress because it is possible that
-                                // we had a node with just one entry, which was not compressed
-                                // because it had a collision.  Maybe now we do not have a collision
-                                // and we can compress it.
-                                self.compress();
-                            }
-                            (true, true) => {
-                                subtrees.remove(index);
 
-                                self.compress();
-                            }
-                        }
 
-                        removed
-                    }
 
-                    None => false,
-                }
-            }
 
-            Node::Leaf(bucket) => {
-                let mut bucket_ref = Some(bucket);
-                let removed = Bucket::remove(&mut bucket_ref, key, key_hash);
 
-                if bucket_ref.is_none() {
-                    // TODO Most of these empty branches will be dropped very soon.  We might
-                    //      gain some speed if we avoid this.  (However, currently no heap
-                    //      allocation happens anyway.)
-                    //      We can do something similar to Bucket::remove() where we receive
-                    //      a `&mut Option<&mut Bucket<_, _>>`.
-                    *self = Node::new_empty_branch();
-                }
 
-                removed
-            }
-        }
-    }
 
-    fn is_empty(&self) -> bool {
-        match self {
-            Node::Branch(subtrees) => subtrees.size() == 0,
-            Node::Leaf(Bucket::Single(_)) => false,
-            Node::Leaf(Bucket::Collision(entries)) => {
-                debug_assert!(entries.len() >= 2, "collisions must have at least two entries");
-                false
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, P> Clone for Node<K, V, P>
@@ -598,46 +598,46 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq,
-    {
-        match bucket.take() {
-            Some(b) => {
-                match b {
-                    Bucket::Single(existing_entry) if existing_entry.matches(key, key_hash) => {
-                        // bucket is already `None`.
-                        true
-                    }
-                    Bucket::Single(_) => {
-                        // Nothing to change.
-                        *bucket = Some(b);
-                        false
-                    }
+    { unreachable!() 
 
-                    Bucket::Collision(entries) => {
-                        let removed =
-                            bucket_utils::list_remove_first(entries, |e| e.matches(key, key_hash))
-                                .is_some();
 
-                        match entries.len() {
-                            0 => unreachable!(
-                                "impossible to have collision with a single or no entry"
-                            ),
-                            1 => {
-                                let entry = entries.first().unwrap().clone();
 
-                                *b = Bucket::Single(entry);
-                            }
-                            _ => (),
-                        }
 
-                        *bucket = Some(b);
 
-                        removed
-                    }
-                }
-            }
-            None => false,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, P> Clone for Bucket<K, V, P>
@@ -723,14 +723,14 @@ where
     K: Eq + Hash,
 {
     #[must_use]
-    pub fn new_sync() -> HashTrieMapSync<K, V> {
-        HashTrieMap::new_sync_with_degree(DEFAULT_DEGREE)
-    }
+    pub fn new_sync() -> HashTrieMapSync<K, V> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn new_sync_with_degree(degree: u8) -> HashTrieMapSync<K, V> {
-        HashTrieMap::new_with_hasher_and_degree_and_ptr_kind(DefaultBuildHasher::default(), degree)
-    }
+    pub fn new_sync_with_degree(degree: u8) -> HashTrieMapSync<K, V> { unreachable!() 
+
+}
 }
 
 impl<K, V, P, H: BuildHasher> HashTrieMap<K, V, P, H>
@@ -740,9 +740,9 @@ where
     P: SharedPointerKind,
 {
     #[must_use]
-    pub fn new_with_hasher_and_ptr_kind(hasher_builder: H) -> HashTrieMap<K, V, P, H> {
-        HashTrieMap::new_with_hasher_and_degree_and_ptr_kind(hasher_builder, DEFAULT_DEGREE)
-    }
+    pub fn new_with_hasher_and_ptr_kind(hasher_builder: H) -> HashTrieMap<K, V, P, H> { unreachable!() 
+
+}
 
     #[must_use]
     pub fn new_with_hasher_and_degree_and_ptr_kind(
@@ -776,11 +776,11 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq,
-    {
-        let key_hash = node_utils::hash(key, &self.hasher_builder);
+    { unreachable!() 
 
-        self.root.get(key, key_hash, 0, self.degree).map(|e| (e.key(), e.value()))
-    }
+
+
+}
 
     #[must_use]
     pub fn insert(&self, key: K, value: V) -> HashTrieMap<K, V, P, H> {
@@ -805,34 +805,34 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq,
-    {
-        let mut new_map = self.clone();
+    { unreachable!() 
 
-        if new_map.remove_mut(key) {
-            new_map
-        } else {
-            // We want to keep maximum sharing so in case of no change we just `clone()` ourselves.
-            self.clone()
-        }
-    }
+
+
+
+
+
+
+
+}
 
     pub fn remove_mut<Q: ?Sized>(&mut self, key: &Q) -> bool
     where
         K: Borrow<Q>,
         Q: Hash + Eq,
-    {
-        let key_hash = node_utils::hash(key, &self.hasher_builder);
-        let removed = SharedPointer::make_mut(&mut self.root).remove(key, key_hash, 0, self.degree);
+    { unreachable!() 
 
-        // Note that unfortunately, even if nothing was removed, we still might have cloned some
-        // part of the tree unnecessarily.
 
-        if removed {
-            self.size -= 1;
-        }
 
-        removed
-    }
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
     pub fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
@@ -850,44 +850,44 @@ where
     pub fn ptr_eq<PO: SharedPointerKind, HO: BuildHasher>(
         &self,
         other: &HashTrieMap<K, V, PO, HO>,
-    ) -> bool {
-        let a = SharedPointer::as_ptr(&self.root);
-        // Note how we're casting the raw pointer changing from P to PO
-        // We cannot perform the equality in a type safe way because the root type depends
-        // on P/PO, and we can't pass different types to SharedPtr::same_ptr or std::ptr::eq.
-        let b = SharedPointer::as_ptr(&other.root).cast::<Node<K, V, P>>();
-        core::ptr::eq(a, b)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     #[must_use]
     #[inline]
-    pub fn size(&self) -> usize {
-        self.size
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
 
     #[must_use]
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.size() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     #[allow(clippy::iter_without_into_iter)]
-    pub fn iter(&self) -> Iter<'_, K, V, P> {
-        self.iter_ptr().map(|e| (&e.key, &e.value))
-    }
+    pub fn iter(&self) -> Iter<'_, K, V, P> { unreachable!() 
+
+}
 
     #[must_use]
-    fn iter_ptr(&self) -> IterPtr<'_, K, V, P> {
-        IterPtr::new(self)
-    }
+    fn iter_ptr(&self) -> IterPtr<'_, K, V, P> { unreachable!() 
 
-    pub fn keys(&self) -> IterKeys<'_, K, V, P> {
-        self.iter().map(|(k, _)| k)
-    }
+}
 
-    pub fn values(&self) -> IterValues<'_, K, V, P> {
-        self.iter().map(|(_, v)| v)
-    }
+    pub fn keys(&self) -> IterKeys<'_, K, V, P> { unreachable!() 
+
+}
+
+    pub fn values(&self) -> IterValues<'_, K, V, P> { unreachable!() 
+
+}
 }
 
 impl<K, V, P, H: BuildHasher> HashTrieMap<K, V, P, H>
@@ -920,9 +920,9 @@ where
 {
     type Output = V;
 
-    fn index(&self, key: &Q) -> &V {
-        self.get(key).expect("no entry found for key")
-    }
+    fn index(&self, key: &Q) -> &V { unreachable!() 
+
+}
 }
 
 impl<K, V, P, H: BuildHasher> Clone for HashTrieMap<K, V, P, H>
@@ -947,9 +947,9 @@ where
     H: Default + Clone,
     P: SharedPointerKind,
 {
-    fn default() -> HashTrieMap<K, V, P, H> {
-        HashTrieMap::new_with_hasher_and_ptr_kind(H::default())
-    }
+    fn default() -> HashTrieMap<K, V, P, H> { unreachable!() 
+
+}
 }
 
 impl<K: Eq, V: PartialEq, P, PO, H: BuildHasher> PartialEq<HashTrieMap<K, V, PO, H>>
@@ -960,13 +960,13 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &HashTrieMap<K, V, PO, H>) -> bool {
-        if self.ptr_eq(other) {
-            return true;
-        }
-        self.size() == other.size()
-            && self.iter().all(|(key, value)| other.get(key).is_some_and(|v| *value == *v))
-    }
+    fn eq(&self, other: &HashTrieMap<K, V, PO, H>) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K: Eq, V: Eq, P, H: BuildHasher> Eq for HashTrieMap<K, V, P, H>
@@ -984,23 +984,23 @@ where
     H: Clone,
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("{")?;
 
-        for (k, v) in self.iter() {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            k.fmt(fmt)?;
-            fmt.write_str(": ")?;
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str("}")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, P, H: BuildHasher> IntoIterator for &'a HashTrieMap<K, V, P, H>
@@ -1012,9 +1012,9 @@ where
     type Item = (&'a K, &'a V);
     type IntoIter = Iter<'a, K, V, P>;
 
-    fn into_iter(self) -> Iter<'a, K, V, P> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, K, V, P> { unreachable!() 
+
+}
 }
 
 impl<K, V, P, H> FromIterator<(K, V)> for HashTrieMap<K, V, P, H>
@@ -1023,15 +1023,15 @@ where
     H: BuildHasher + Clone + Default,
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(into_iter: I) -> HashTrieMap<K, V, P, H> {
-        let mut map = HashTrieMap::new_with_hasher_and_ptr_kind(Default::default());
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(into_iter: I) -> HashTrieMap<K, V, P, H> { unreachable!() 
 
-        for (k, v) in into_iter {
-            map.insert_mut(k, v);
-        }
 
-        map
-    }
+
+
+
+
+
+}
 }
 
 const ITER_STACK_N_INLINE: usize = 4;
@@ -1063,33 +1063,33 @@ where
     P: SharedPointerKind,
 {
     #[inline]
-    fn new(node: &Node<K, V, P>) -> IterStackElement<'_, K, V, P> {
-        match node {
-            Node::Branch(children) => IterStackElement::Branch(children.iter()),
-            Node::Leaf(Bucket::Collision(entries)) => {
-                IterStackElement::LeafCollision(entries.iter_ptr())
-            }
-            Node::Leaf(Bucket::Single(entry)) => {
-                IterStackElement::LeafSingle(iter::once(&entry.entry))
-            }
-        }
-    }
+    fn new(node: &Node<K, V, P>) -> IterStackElement<'_, K, V, P> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the next `Entry` _or_ the next `IterStackElement` to be pushed into the stack.
     /// If the result is None the `IterStackElement` should be popped from the stack.
     #[inline]
-    fn next(&mut self) -> Option<Result<&'a SharedPointer<Entry<K, V>, P>, Self>> {
-        match self {
-            IterStackElement::Branch(i) => i.next().map(|node| match &**node {
-                Node::Branch(_) | Node::Leaf(Bucket::Collision(_)) => {
-                    Err(IterStackElement::new(node))
-                }
-                Node::Leaf(Bucket::Single(e)) => Ok(&e.entry),
-            }),
-            IterStackElement::LeafCollision(i) => i.next().map(|i| Ok(&i.entry)),
-            IterStackElement::LeafSingle(i) => i.next().map(Ok),
-        }
-    }
+    fn next(&mut self) -> Option<Result<&'a SharedPointer<Entry<K, V>, P>, Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, P> IterPtr<'_, K, V, P>
@@ -1097,15 +1097,15 @@ where
     K: Eq + Hash,
     P: SharedPointerKind,
 {
-    fn new<H: BuildHasher + Clone>(map: &HashTrieMap<K, V, P, H>) -> IterPtr<'_, K, V, P> {
-        let mut stack = IterPtrStack::new();
+    fn new<H: BuildHasher + Clone>(map: &HashTrieMap<K, V, P, H>) -> IterPtr<'_, K, V, P> { unreachable!() 
 
-        if map.size() > 0 {
-            stack.push(IterStackElement::new(map.root.borrow()));
-        }
 
-        IterPtr { stack, size: map.size() }
-    }
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, P> Iterator for IterPtr<'a, K, V, P>
@@ -1115,28 +1115,28 @@ where
 {
     type Item = &'a SharedPointer<Entry<K, V>, P>;
 
-    fn next(&mut self) -> Option<&'a SharedPointer<Entry<K, V>, P>> {
-        while let Some(stack_element) = self.stack.last_mut() {
-            match stack_element.next() {
-                Some(Ok(elem)) => {
-                    self.size -= 1;
-                    return Some(elem);
-                }
-                Some(Err(stack_elem)) => {
-                    self.stack.push(stack_elem);
-                }
-                None => {
-                    self.stack.pop();
-                }
-            }
-        }
-        None
-    }
+    fn next(&mut self) -> Option<&'a SharedPointer<Entry<K, V>, P>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.size, Some(self.size))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, V, P> ExactSizeIterator for IterPtr<'_, K, V, P> where P: SharedPointerKind {}
@@ -1156,9 +1156,9 @@ pub mod serde {
         H: BuildHasher + Clone + Default,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            serializer.collect_map(self)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, K, V, P, H> Deserialize<'de> for HashTrieMap<K, V, P, H>
@@ -1170,13 +1170,13 @@ pub mod serde {
     {
         fn deserialize<D: Deserializer<'de>>(
             deserializer: D,
-        ) -> Result<HashTrieMap<K, V, P, H>, D::Error> {
-            deserializer.deserialize_map(HashTrieMapVisitor {
-                _phantom_entry: PhantomData,
-                _phantom_h: PhantomData,
-                _phantom_p: PhantomData,
-            })
-        }
+        ) -> Result<HashTrieMap<K, V, P, H>, D::Error> { unreachable!() 
+
+
+
+
+
+}
     }
 
     struct HashTrieMapVisitor<K, V, P, H>
@@ -1197,22 +1197,22 @@ pub mod serde {
     {
         type Value = HashTrieMap<K, V, P, H>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a map")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_map<A>(self, mut map: A) -> Result<HashTrieMap<K, V, P, H>, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            let mut hash_trie_map = HashTrieMap::new_with_hasher_and_ptr_kind(Default::default());
+        { unreachable!() 
 
-            while let Some((k, v)) = map.next_entry()? {
-                hash_trie_map.insert_mut(k, v);
-            }
 
-            Ok(hash_trie_map)
-        }
+
+
+
+
+
+}
     }
 }
 

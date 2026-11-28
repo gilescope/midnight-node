@@ -9,21 +9,21 @@ pub struct Timestamp {
 }
 
 impl Timestamp {
-    pub fn from_nanos_since_reference(nanos: u64) -> Self {
-        Self { nanos }
-    }
+    pub fn from_nanos_since_reference(nanos: u64) -> Self { unreachable!() 
 
-    pub fn from_millis_since_reference(millis: f64) -> Self {
-        Self {
-            nanos: (millis * 1_000_000.0) as u64,
-        }
-    }
+}
+
+    pub fn from_millis_since_reference(millis: f64) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Serialize for Timestamp {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        // In the profile JSON, timestamps are currently expressed as float milliseconds
-        // since profile.meta.startTime.
-        serializer.serialize_f64((self.nanos as f64) / 1_000_000.0)
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+}
 }

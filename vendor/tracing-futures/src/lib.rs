@@ -213,12 +213,12 @@ pub trait WithSubscriber: Sized {
     fn with_subscriber<S>(self, subscriber: S) -> WithDispatch<Self>
     where
         S: Into<Dispatch>,
-    {
-        WithDispatch {
-            inner: self,
-            dispatch: subscriber.into(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Attaches the current [default] [`Subscriber`] to this type, returning a
     /// `WithDispatch` wrapper.
@@ -234,12 +234,12 @@ pub trait WithSubscriber: Sized {
     /// [`Subscriber`]: https://docs.rs/tracing/latest/tracing/subscriber/trait.Subscriber.html
     /// [default]: https://docs.rs/tracing/latest/tracing/dispatcher/index.html#setting-the-default-subscriber
     #[inline]
-    fn with_current_subscriber(self) -> WithDispatch<Self> {
-        WithDispatch {
-            inner: self,
-            dispatch: dispatcher::get_default(|default| default.clone()),
-        }
-    }
+    fn with_current_subscriber(self) -> WithDispatch<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// A future, stream, sink, or executor that has been instrumented with a `tracing` span.
@@ -290,10 +290,10 @@ impl<T: futures_01::Future> futures_01::Future for Instrumented<T> {
     type Item = T::Item;
     type Error = T::Error;
 
-    fn poll(&mut self) -> futures_01::Poll<Self::Item, Self::Error> {
-        let _enter = self.span.enter();
-        self.inner.poll()
-    }
+    fn poll(&mut self) -> futures_01::Poll<Self::Item, Self::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "futures-01")]
@@ -302,10 +302,10 @@ impl<T: futures_01::Stream> futures_01::Stream for Instrumented<T> {
     type Item = T::Item;
     type Error = T::Error;
 
-    fn poll(&mut self) -> futures_01::Poll<Option<Self::Item>, Self::Error> {
-        let _enter = self.span.enter();
-        self.inner.poll()
-    }
+    fn poll(&mut self) -> futures_01::Poll<Option<Self::Item>, Self::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "futures-01")]
@@ -317,15 +317,15 @@ impl<T: futures_01::Sink> futures_01::Sink for Instrumented<T> {
     fn start_send(
         &mut self,
         item: Self::SinkItem,
-    ) -> futures_01::StartSend<Self::SinkItem, Self::SinkError> {
-        let _enter = self.span.enter();
-        self.inner.start_send(item)
-    }
+    ) -> futures_01::StartSend<Self::SinkItem, Self::SinkError> { unreachable!() 
 
-    fn poll_complete(&mut self) -> futures_01::Poll<(), Self::SinkError> {
-        let _enter = self.span.enter();
-        self.inner.poll_complete()
-    }
+
+}
+
+    fn poll_complete(&mut self) -> futures_01::Poll<(), Self::SinkError> { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "futures-03", feature = "std-future"))]
@@ -336,11 +336,11 @@ impl<T: futures::Stream> futures::Stream for Instrumented<T> {
     fn poll_next(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> futures::task::Poll<Option<Self::Item>> {
-        let this = self.project();
-        let _enter = this.span.enter();
-        T::poll_next(this.inner, cx)
-    }
+    ) -> futures::task::Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(all(feature = "futures-03", feature = "std-future"))]
@@ -354,78 +354,78 @@ where
     fn poll_ready(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> futures::task::Poll<Result<(), Self::Error>> {
-        let this = self.project();
-        let _enter = this.span.enter();
-        T::poll_ready(this.inner, cx)
-    }
+    ) -> futures::task::Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> {
-        let this = self.project();
-        let _enter = this.span.enter();
-        T::start_send(this.inner, item)
-    }
+
+
+}
+
+    fn start_send(self: Pin<&mut Self>, item: I) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+}
 
     fn poll_flush(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> futures::task::Poll<Result<(), Self::Error>> {
-        let this = self.project();
-        let _enter = this.span.enter();
-        T::poll_flush(this.inner, cx)
-    }
+    ) -> futures::task::Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
 
     fn poll_close(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> futures::task::Poll<Result<(), Self::Error>> {
-        let this = self.project();
-        let _enter = this.span.enter();
-        T::poll_close(this.inner, cx)
-    }
+    ) -> futures::task::Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Instrumented<T> {
     /// Borrows the `Span` that this type is instrumented by.
-    pub fn span(&self) -> &Span {
-        &self.span
-    }
+    pub fn span(&self) -> &Span { unreachable!() 
+
+}
 
     /// Mutably borrows the `Span` that this type is instrumented by.
-    pub fn span_mut(&mut self) -> &mut Span {
-        &mut self.span
-    }
+    pub fn span_mut(&mut self) -> &mut Span { unreachable!() 
+
+}
 
     /// Borrows the wrapped type.
-    pub fn inner(&self) -> &T {
-        &self.inner
-    }
+    pub fn inner(&self) -> &T { unreachable!() 
+
+}
 
     /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Get a pinned reference to the wrapped type.
     #[cfg(feature = "std-future")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std-future")))]
-    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> {
-        self.project_ref().inner
-    }
+    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the wrapped type.
     #[cfg(feature = "std-future")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std-future")))]
-    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().inner
-    }
+    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Consumes the `Instrumented`, returning the wrapped type.
     ///
     /// Note that this drops the span.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -437,10 +437,10 @@ impl<T: futures_01::Future> futures_01::Future for WithDispatch<T> {
     type Item = T::Item;
     type Error = T::Error;
 
-    fn poll(&mut self) -> futures_01::Poll<Self::Item, Self::Error> {
-        let inner = &mut self.inner;
-        dispatcher::with_default(&self.dispatch, || inner.poll())
-    }
+    fn poll(&mut self) -> futures_01::Poll<Self::Item, Self::Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(all(feature = "std-future", feature = "std"))]
@@ -448,57 +448,57 @@ impl<T: futures_01::Future> futures_01::Future for WithDispatch<T> {
 impl<T: crate::stdlib::future::Future> crate::stdlib::future::Future for WithDispatch<T> {
     type Output = T::Output;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> crate::stdlib::task::Poll<Self::Output> {
-        let this = self.project();
-        let dispatch = this.dispatch;
-        let future = this.inner;
-        dispatcher::with_default(dispatch, || future.poll(cx))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> crate::stdlib::task::Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<T> WithDispatch<T> {
     /// Wrap a future, stream, sink or executor with the same subscriber as this WithDispatch.
-    pub fn with_dispatch<U>(&self, inner: U) -> WithDispatch<U> {
-        WithDispatch {
-            dispatch: self.dispatch.clone(),
-            inner,
-        }
-    }
+    pub fn with_dispatch<U>(&self, inner: U) -> WithDispatch<U> { unreachable!() 
+
+
+
+
+}
 
     /// Borrows the `Dispatch` that this type is instrumented by.
-    pub fn dispatch(&self) -> &Dispatch {
-        &self.dispatch
-    }
+    pub fn dispatch(&self) -> &Dispatch { unreachable!() 
+
+}
 
     /// Get a pinned reference to the wrapped type.
     #[cfg(feature = "std-future")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std-future")))]
-    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> {
-        self.project_ref().inner
-    }
+    pub fn inner_pin_ref(self: Pin<&Self>) -> Pin<&T> { unreachable!() 
+
+}
 
     /// Get a pinned mutable reference to the wrapped type.
     #[cfg(feature = "std-future")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std-future")))]
-    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> {
-        self.project().inner
-    }
+    pub fn inner_pin_mut(self: Pin<&mut Self>) -> Pin<&mut T> { unreachable!() 
+
+}
 
     /// Borrows the wrapped type.
-    pub fn inner(&self) -> &T {
-        &self.inner
-    }
+    pub fn inner(&self) -> &T { unreachable!() 
+
+}
 
     /// Mutably borrows the wrapped type.
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consumes the `WithDispatch`, returning the wrapped type.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

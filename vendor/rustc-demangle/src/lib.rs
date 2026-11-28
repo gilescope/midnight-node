@@ -150,42 +150,42 @@ fn demangle_line(
     line: &str,
     output: &mut impl std::io::Write,
     include_hash: bool,
-) -> std::io::Result<()> {
-    let mut head = 0;
-    while head < line.len() {
-        // Move to the next potential match
-        let next_head = match (line[head..].find("_ZN"), line[head..].find("_R")) {
-            (Some(idx), None) | (None, Some(idx)) => head + idx,
-            (Some(idx1), Some(idx2)) => head + idx1.min(idx2),
-            (None, None) => {
-                // No more matches...
-                line.len()
-            }
-        };
-        output.write_all(line[head..next_head].as_bytes())?;
-        head = next_head;
-        // Find the non-matching character.
-        //
-        // If we do not find a character, then until the end of the line is the
-        // thing to demangle.
-        let match_end = line[head..]
-            .find(|ch: char| !(ch == '$' || ch == '.' || ch == '_' || ch.is_ascii_alphanumeric()))
-            .map(|idx| head + idx)
-            .unwrap_or(line.len());
+) -> std::io::Result<()> { unreachable!() 
 
-        let mangled = &line[head..match_end];
-        head = head + mangled.len();
-        if let Ok(demangled) = try_demangle(mangled) {
-            if include_hash {
-                write!(output, "{}", demangled)?;
-            } else {
-                write!(output, "{:#}", demangled)?;
-            }
-        } else {
-            output.write_all(mangled.as_bytes())?;
-        }
-    }
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Process a stream of data from `input` into the provided `output`, demangling any symbols found
@@ -200,18 +200,18 @@ pub fn demangle_stream<R: std::io::BufRead, W: std::io::Write>(
     input: &mut R,
     output: &mut W,
     include_hash: bool,
-) -> std::io::Result<()> {
-    let mut buf = std::string::String::new();
-    // We read in lines to reduce the memory usage at any time.
-    //
-    // demangle_line is also more efficient with relatively small buffers as it will copy around
-    // trailing data during demangling. In the future we might directly stream to the output but at
-    // least right now that seems to be less efficient.
-    while input.read_line(&mut buf)? > 0 {
-        demangle_line(&buf, output, include_hash)?;
-        buf.clear();
-    }
-    Ok(())
+) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Error returned from the `try_demangle` function below when demangling fails.
@@ -245,9 +245,9 @@ pub fn try_demangle(s: &str) -> Result<Demangle, TryDemangleError> {
 
 impl<'a> Demangle<'a> {
     /// Returns the underlying string that's being demangled.
-    pub fn as_str(&self) -> &'a str {
-        self.original
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 fn is_symbol_like(s: &str) -> bool {
@@ -346,9 +346,9 @@ impl<'a> fmt::Display for Demangle<'a> {
 }
 
 impl<'a> fmt::Debug for Demangle<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

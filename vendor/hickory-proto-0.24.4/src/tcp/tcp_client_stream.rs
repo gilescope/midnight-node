@@ -46,9 +46,9 @@ impl<S: Connect> TcpClientStream<S> {
     ///
     /// * `name_server` - the IP and Port of the DNS server to connect to
     #[allow(clippy::new_ret_no_self)]
-    pub fn new(name_server: SocketAddr) -> (TcpClientConnect<S>, BufDnsStreamHandle) {
-        Self::with_timeout(name_server, Duration::from_secs(5))
-    }
+    pub fn new(name_server: SocketAddr) -> (TcpClientConnect<S>, BufDnsStreamHandle) { unreachable!() 
+
+}
 
     /// Constructs a new TcpStream for a client to the specified SocketAddr.
     ///
@@ -59,9 +59,9 @@ impl<S: Connect> TcpClientStream<S> {
     pub fn with_timeout(
         name_server: SocketAddr,
         timeout: Duration,
-    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) {
-        Self::with_bind_addr_and_timeout(name_server, None, timeout)
-    }
+    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) { unreachable!() 
+
+}
 
     /// Constructs a new TcpStream for a client to the specified SocketAddr.
     ///
@@ -75,25 +75,25 @@ impl<S: Connect> TcpClientStream<S> {
         name_server: SocketAddr,
         bind_addr: Option<SocketAddr>,
         timeout: Duration,
-    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) {
-        let (stream_future, sender) =
-            TcpStream::<S>::with_bind_addr_and_timeout(name_server, bind_addr, timeout);
+    ) -> (TcpClientConnect<S>, BufDnsStreamHandle) { unreachable!() 
 
-        let new_future = Box::pin(
-            stream_future
-                .map_ok(move |tcp_stream| Self { tcp_stream })
-                .map_err(ProtoError::from),
-        );
 
-        (TcpClientConnect(new_future), sender)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: DnsTcpStream> TcpClientStream<S> {
     /// Wraps the TcpStream in TcpClientStream
-    pub fn from_stream(tcp_stream: TcpStream<S>) -> Self {
-        Self { tcp_stream }
-    }
+    pub fn from_stream(tcp_stream: TcpStream<S>) -> Self { unreachable!() 
+
+}
 
     /// Constructs a new TcpStream for a client to the specified SocketAddr.
     ///

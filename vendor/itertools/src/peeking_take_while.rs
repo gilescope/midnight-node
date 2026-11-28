@@ -29,9 +29,9 @@ where
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        (*self).peeking_next(accept)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<I> PeekingNext for Peekable<I>
@@ -41,14 +41,14 @@ where
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        if let Some(r) = self.peek() {
-            if !accept(r) {
-                return None;
-            }
-        }
-        self.next()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<I> PeekingNext for PutBack<I>
@@ -58,17 +58,17 @@ where
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        if let Some(r) = self.next() {
-            if !accept(&r) {
-                self.put_back(r);
-                return None;
-            }
-            Some(r)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "use_alloc")]
@@ -79,30 +79,30 @@ where
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        if let Some(r) = self.next() {
-            if !accept(&r) {
-                self.put_back(r);
-                return None;
-            }
-            Some(r)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone> PeekingNext for RepeatN<T> {
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        let r = self.elt.as_ref()?;
-        if !accept(r) {
-            return None;
-        }
-        self.next()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An iterator adaptor that takes items while a closure returns `true`.
@@ -129,8 +129,8 @@ where
 pub fn peeking_take_while<I, F>(iter: &mut I, f: F) -> PeekingTakeWhile<I, F>
 where
     I: Iterator,
-{
-    PeekingTakeWhile { iter, f }
+{ unreachable!() 
+
 }
 
 impl<I, F> Iterator for PeekingTakeWhile<'_, I, F>
@@ -139,13 +139,13 @@ where
     F: FnMut(&I::Item) -> bool,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.iter.peeking_next(&mut self.f)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (0, self.iter.size_hint().1)
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<I, F> PeekingNext for PeekingTakeWhile<'_, I, F>
@@ -156,10 +156,10 @@ where
     fn peeking_next<G>(&mut self, g: G) -> Option<Self::Item>
     where
         G: FnOnce(&Self::Item) -> bool,
-    {
-        let f = &mut self.f;
-        self.iter.peeking_next(|r| f(r) && g(r))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // Some iterators are so lightweight we can simply clone them to save their

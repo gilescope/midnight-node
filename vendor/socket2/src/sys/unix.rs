@@ -653,23 +653,23 @@ unsafe impl<'a> Send for MaybeUninitSlice<'a> {}
 unsafe impl<'a> Sync for MaybeUninitSlice<'a> {}
 
 impl<'a> MaybeUninitSlice<'a> {
-    pub(crate) fn new(buf: &'a mut [MaybeUninit<u8>]) -> MaybeUninitSlice<'a> {
-        MaybeUninitSlice {
-            vec: libc::iovec {
-                iov_base: buf.as_mut_ptr().cast(),
-                iov_len: buf.len(),
-            },
-            _lifetime: PhantomData,
-        }
-    }
+    pub(crate) fn new(buf: &'a mut [MaybeUninit<u8>]) -> MaybeUninitSlice<'a> { unreachable!() 
 
-    pub(crate) fn as_slice(&self) -> &[MaybeUninit<u8>] {
-        unsafe { slice::from_raw_parts(self.vec.iov_base.cast(), self.vec.iov_len) }
-    }
 
-    pub(crate) fn as_mut_slice(&mut self) -> &mut [MaybeUninit<u8>] {
-        unsafe { slice::from_raw_parts_mut(self.vec.iov_base.cast(), self.vec.iov_len) }
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn as_slice(&self) -> &[MaybeUninit<u8>] { unreachable!() 
+
+}
+
+    pub(crate) fn as_mut_slice(&mut self) -> &mut [MaybeUninit<u8>] { unreachable!() 
+
+}
 }
 
 /// Returns the offset of the `sun_path` member of the passed unix socket address.
@@ -931,67 +931,67 @@ pub(crate) fn connect(fd: RawSocket, addr: &SockAddr) -> io::Result<()> {
     syscall!(connect(fd, addr.as_ptr().cast::<sockaddr>(), addr.len())).map(|_| ())
 }
 
-pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> {
-    let start = Instant::now();
+pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> { unreachable!() 
 
-    let mut pollfd = libc::pollfd {
-        fd: socket.as_raw(),
-        events: libc::POLLIN | libc::POLLOUT,
-        revents: 0,
-    };
 
-    loop {
-        let elapsed = start.elapsed();
-        if elapsed >= timeout {
-            return Err(io::ErrorKind::TimedOut.into());
-        }
 
-        let timeout = (timeout - elapsed).as_millis();
-        let timeout = timeout.clamp(1, c_int::MAX as u128) as c_int;
 
-        match syscall!(poll(&mut pollfd, 1, timeout)) {
-            Ok(0) => return Err(io::ErrorKind::TimedOut.into()),
-            Ok(_) => {
-                // Error or hang up indicates an error (or failure to connect).
-                if (pollfd.revents & libc::POLLHUP) != 0 || (pollfd.revents & libc::POLLERR) != 0 {
-                    match socket.take_error() {
-                        Ok(Some(err)) | Err(err) => return Err(err),
-                        Ok(None) => {
-                            return Err(io::Error::new(
-                                io::ErrorKind::Other,
-                                "no error set after POLLHUP",
-                            ))
-                        }
-                    }
-                }
-                return Ok(());
-            }
-            // Got interrupted, try again.
-            Err(ref err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            Err(err) => return Err(err),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn listen(fd: RawSocket, backlog: c_int) -> io::Result<()> {
-    syscall!(listen(fd, backlog)).map(|_| ())
+pub(crate) fn listen(fd: RawSocket, backlog: c_int) -> io::Result<()> { unreachable!() 
+
 }
 
-pub(crate) fn accept(fd: RawSocket) -> io::Result<(RawSocket, SockAddr)> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(accept(fd, storage.cast(), len))) }
+pub(crate) fn accept(fd: RawSocket) -> io::Result<(RawSocket, SockAddr)> { unreachable!() 
+
+
 }
 
-pub(crate) fn getsockname(fd: RawSocket) -> io::Result<SockAddr> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(getsockname(fd, storage.cast(), len))) }
-        .map(|(_, addr)| addr)
+pub(crate) fn getsockname(fd: RawSocket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
 }
 
-pub(crate) fn getpeername(fd: RawSocket) -> io::Result<SockAddr> {
-    // Safety: `accept` initialises the `SockAddr` for us.
-    unsafe { SockAddr::try_init(|storage, len| syscall!(getpeername(fd, storage.cast(), len))) }
-        .map(|(_, addr)| addr)
+pub(crate) fn getpeername(fd: RawSocket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
 }
 
 #[cfg(not(target_os = "wasi"))]
@@ -1037,53 +1037,53 @@ pub(crate) fn set_nonblocking(fd: RawSocket, nonblocking: bool) -> io::Result<()
     }
 }
 
-pub(crate) fn shutdown(fd: RawSocket, how: Shutdown) -> io::Result<()> {
-    let how = match how {
-        Shutdown::Write => libc::SHUT_WR,
-        Shutdown::Read => libc::SHUT_RD,
-        Shutdown::Both => libc::SHUT_RDWR,
-    };
-    syscall!(shutdown(fd, how)).map(|_| ())
+pub(crate) fn shutdown(fd: RawSocket, how: Shutdown) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
-pub(crate) fn recv(fd: RawSocket, buf: &mut [MaybeUninit<u8>], flags: c_int) -> io::Result<usize> {
-    syscall!(recv(
-        fd,
-        buf.as_mut_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-    ))
-    .map(|n| n as usize)
+pub(crate) fn recv(fd: RawSocket, buf: &mut [MaybeUninit<u8>], flags: c_int) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub(crate) fn recv_from(
     fd: RawSocket,
     buf: &mut [MaybeUninit<u8>],
     flags: c_int,
-) -> io::Result<(usize, SockAddr)> {
-    // Safety: `recvfrom` initialises the `SockAddr` for us.
-    unsafe {
-        SockAddr::try_init(|addr, addrlen| {
-            syscall!(recvfrom(
-                fd,
-                buf.as_mut_ptr().cast(),
-                min(buf.len(), MAX_BUF_LEN),
-                flags,
-                addr.cast(),
-                addrlen
-            ))
-            .map(|n| n as usize)
-        })
-    }
+) -> io::Result<(usize, SockAddr)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-pub(crate) fn peek_sender(fd: RawSocket) -> io::Result<SockAddr> {
-    // Unix-like platforms simply truncate the returned data, so this implementation is trivial.
-    // However, for Windows this requires suppressing the `WSAEMSGSIZE` error,
-    // so that requires a different approach.
-    // NOTE: macOS does not populate `sockaddr` if you pass a zero-sized buffer.
-    let (_, sender) = recv_from(fd, &mut [MaybeUninit::uninit(); 8], MSG_PEEK)?;
-    Ok(sender)
+pub(crate) fn peek_sender(fd: RawSocket) -> io::Result<SockAddr> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -1128,14 +1128,14 @@ pub(crate) fn recvmsg(
     syscall!(recvmsg(fd, &mut msg.inner, flags)).map(|n| n as usize)
 }
 
-pub(crate) fn send(fd: RawSocket, buf: &[u8], flags: c_int) -> io::Result<usize> {
-    syscall!(send(
-        fd,
-        buf.as_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-    ))
-    .map(|n| n as usize)
+pub(crate) fn send(fd: RawSocket, buf: &[u8], flags: c_int) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -1153,16 +1153,16 @@ pub(crate) fn send_to(
     buf: &[u8],
     addr: &SockAddr,
     flags: c_int,
-) -> io::Result<usize> {
-    syscall!(sendto(
-        fd,
-        buf.as_ptr().cast(),
-        min(buf.len(), MAX_BUF_LEN),
-        flags,
-        addr.as_ptr().cast::<sockaddr>(),
-        addr.len(),
-    ))
-    .map(|n| n as usize)
+) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(any(target_os = "redox", target_os = "wasi")))]
@@ -1182,8 +1182,8 @@ pub(crate) fn sendmsg(fd: RawSocket, msg: &MsgHdr<'_, '_, '_>, flags: c_int) -> 
 }
 
 /// Wrapper around `getsockopt` to deal with platform specific timeouts.
-pub(crate) fn timeout_opt(fd: RawSocket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> {
-    unsafe { getsockopt(fd, opt, val).map(from_timeval) }
+pub(crate) fn timeout_opt(fd: RawSocket, opt: c_int, val: c_int) -> io::Result<Option<Duration>> { unreachable!() 
+
 }
 
 const fn from_timeval(duration: libc::timeval) -> Option<Duration> {
@@ -1202,24 +1202,24 @@ pub(crate) fn set_timeout_opt(
     opt: c_int,
     val: c_int,
     duration: Option<Duration>,
-) -> io::Result<()> {
-    let duration = into_timeval(duration);
-    unsafe { setsockopt(fd, opt, val, duration) }
+) -> io::Result<()> { unreachable!() 
+
+
 }
 
-fn into_timeval(duration: Option<Duration>) -> libc::timeval {
-    match duration {
-        // https://github.com/rust-lang/libc/issues/1848
-        #[cfg_attr(target_env = "musl", allow(deprecated))]
-        Some(duration) => libc::timeval {
-            tv_sec: min(duration.as_secs(), libc::time_t::MAX as u64) as libc::time_t,
-            tv_usec: duration.subsec_micros() as libc::suseconds_t,
-        },
-        None => libc::timeval {
-            tv_sec: 0,
-            tv_usec: 0,
-        },
-    }
+fn into_timeval(duration: Option<Duration>) -> libc::timeval { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(all(
@@ -1327,21 +1327,21 @@ fn fcntl_remove(fd: RawSocket, get_cmd: c_int, set_cmd: c_int, flag: c_int) -> i
 }
 
 /// Caller must ensure `T` is the correct type for `opt` and `val`.
-pub(crate) unsafe fn getsockopt<T>(fd: RawSocket, opt: c_int, val: c_int) -> io::Result<T> {
-    let mut payload: MaybeUninit<T> = MaybeUninit::uninit();
-    let mut len = size_of::<T>() as libc::socklen_t;
-    syscall!(getsockopt(
-        fd,
-        opt,
-        val,
-        payload.as_mut_ptr().cast(),
-        &mut len,
-    ))
-    .map(|_| {
-        debug_assert_eq!(len as usize, size_of::<T>());
-        // Safety: `getsockopt` initialised `payload` for us.
-        payload.assume_init()
-    })
+pub(crate) unsafe fn getsockopt<T>(fd: RawSocket, opt: c_int, val: c_int) -> io::Result<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Caller must ensure `T` is the correct type for `opt` and `val`.
@@ -1371,8 +1371,8 @@ pub(crate) const fn to_in_addr(addr: &Ipv4Addr) -> in_addr {
     }
 }
 
-pub(crate) fn from_in_addr(in_addr: in_addr) -> Ipv4Addr {
-    Ipv4Addr::from(in_addr.s_addr.to_ne_bytes())
+pub(crate) fn from_in_addr(in_addr: in_addr) -> Ipv4Addr { unreachable!() 
+
 }
 
 pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
@@ -1381,8 +1381,8 @@ pub(crate) const fn to_in6_addr(addr: &Ipv6Addr) -> in6_addr {
     }
 }
 
-pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr {
-    Ipv6Addr::from(addr.s6_addr)
+pub(crate) fn from_in6_addr(addr: in6_addr) -> Ipv6Addr { unreachable!() 
+
 }
 
 #[cfg(not(any(
@@ -2975,23 +2975,23 @@ impl<const N: usize> std::ops::Deref for CcidEndpoints<N> {
 }
 
 impl AsFd for crate::Socket {
-    fn as_fd(&self) -> BorrowedFd<'_> {
-        // SAFETY: lifetime is bound by self.
-        unsafe { BorrowedFd::borrow_raw(self.as_raw()) }
-    }
+    fn as_fd(&self) -> BorrowedFd<'_> { unreachable!() 
+
+
+}
 }
 
 impl AsRawFd for crate::Socket {
-    fn as_raw_fd(&self) -> RawFd {
-        self.as_raw()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 impl From<crate::Socket> for OwnedFd {
-    fn from(sock: crate::Socket) -> OwnedFd {
-        // SAFETY: sock.into_raw() always returns a valid fd.
-        unsafe { OwnedFd::from_raw_fd(sock.into_raw()) }
-    }
+    fn from(sock: crate::Socket) -> OwnedFd { unreachable!() 
+
+
+}
 }
 
 impl IntoRawFd for crate::Socket {
@@ -3001,10 +3001,10 @@ impl IntoRawFd for crate::Socket {
 }
 
 impl From<OwnedFd> for crate::Socket {
-    fn from(fd: OwnedFd) -> crate::Socket {
-        // SAFETY: `OwnedFd` ensures the fd is valid.
-        unsafe { crate::Socket::from_raw_fd(fd.into_raw_fd()) }
-    }
+    fn from(fd: OwnedFd) -> crate::Socket { unreachable!() 
+
+
+}
 }
 
 impl FromRawFd for crate::Socket {

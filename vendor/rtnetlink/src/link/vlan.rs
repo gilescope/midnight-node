@@ -16,9 +16,9 @@ pub struct QosMapping {
 }
 
 impl From<QosMapping> for VlanQosMapping {
-    fn from(QosMapping { from, to }: QosMapping) -> Self {
-        Self::Mapping(from, to)
-    }
+    fn from(QosMapping { from, to }: QosMapping) -> Self { unreachable!() 
+
+}
 }
 
 /// Represent VLAN interface.
@@ -53,64 +53,64 @@ impl LinkVlan {
         name: &str,
         base_iface_index: u32,
         vlan_id: u16,
-    ) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkVlan>::new(name)
-            .id(vlan_id)
-            .link(base_iface_index)
-    }
+    ) -> LinkMessageBuilder<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl LinkMessageBuilder<LinkVlan> {
     /// Create [LinkMessageBuilder] for VLAN
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkVlan>::new_with_info_kind(InfoKind::Vlan)
-            .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
 
-    pub fn append_info_data(mut self, info: InfoVlan) -> Self {
-        if let InfoData::Vlan(infos) = self
-            .info_data
-            .get_or_insert_with(|| InfoData::Vlan(Vec::new()))
-        {
-            infos.push(info);
-        }
-        self
-    }
+
+}
+
+    pub fn append_info_data(mut self, info: InfoVlan) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// VLAN ID
-    pub fn id(self, vlan_id: u16) -> Self {
-        self.append_info_data(InfoVlan::Id(vlan_id))
-    }
+    pub fn id(self, vlan_id: u16) -> Self { unreachable!() 
+
+}
 
     /// VLAN protocol
-    pub fn protocol(self, protocol: VlanProtocol) -> Self {
-        self.append_info_data(InfoVlan::Protocol(protocol))
-    }
+    pub fn protocol(self, protocol: VlanProtocol) -> Self { unreachable!() 
+
+}
 
     /// VLAN flags
-    pub fn flags(self, flags: VlanFlags, mask: VlanFlags) -> Self {
-        self.append_info_data(InfoVlan::Flags((flags, mask)))
-    }
+    pub fn flags(self, flags: VlanFlags, mask: VlanFlags) -> Self { unreachable!() 
+
+}
 
     /// ingress QoS and egress QoS
     pub fn qos<I, E>(self, ingress_qos: I, egress_qos: E) -> Self
     where
         I: IntoIterator<Item = QosMapping>,
         E: IntoIterator<Item = QosMapping>,
-    {
-        let mut ret = self;
-        let ingress: Vec<_> =
-            ingress_qos.into_iter().map(VlanQosMapping::from).collect();
-        if !ingress.is_empty() {
-            ret = ret.append_info_data(InfoVlan::IngressQos(ingress));
-        }
+    { unreachable!() 
 
-        let egress: Vec<_> =
-            egress_qos.into_iter().map(VlanQosMapping::from).collect();
 
-        if !egress.is_empty() {
-            ret = ret.append_info_data(InfoVlan::EgressQos(egress));
-        }
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

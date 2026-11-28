@@ -16,13 +16,13 @@ pub struct Display {
 }
 
 impl ToTokens for Display {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let fmt = &self.fmt;
-        let args = &self.args;
-        tokens.extend(quote! {
-            write!(__formatter, #fmt #args)
-        });
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Display {

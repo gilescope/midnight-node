@@ -77,9 +77,9 @@ impl Edns {
     }
 
     /// Returns the Option associated with the code
-    pub fn option(&self, code: EdnsCode) -> Option<&EdnsOption> {
-        self.options.get(code)
-    }
+    pub fn option(&self, code: EdnsCode) -> Option<&EdnsOption> { unreachable!() 
+
+}
 
     /// Returns the options portion of EDNS
     pub fn options(&self) -> &OPT {
@@ -87,9 +87,9 @@ impl Edns {
     }
 
     /// Returns a mutable options portion of EDNS
-    pub fn options_mut(&mut self) -> &mut OPT {
-        &mut self.options
-    }
+    pub fn options_mut(&mut self) -> &mut OPT { unreachable!() 
+
+}
 
     /// Set the high order bits for the result code.
     pub fn set_rcode_high(&mut self, rcode_high: u8) -> &mut Self {
@@ -104,10 +104,10 @@ impl Edns {
     }
 
     /// Set to true if DNSSEC is supported
-    pub fn set_dnssec_ok(&mut self, dnssec_ok: bool) -> &mut Self {
-        self.dnssec_ok = dnssec_ok;
-        self
-    }
+    pub fn set_dnssec_ok(&mut self, dnssec_ok: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the maximum payload which can be supported
     /// From RFC 6891: `Values lower than 512 MUST be treated as equal to 512`
@@ -118,9 +118,9 @@ impl Edns {
 
     /// Set the specified EDNS option
     #[deprecated(note = "Please use options_mut().insert() to modify")]
-    pub fn set_option(&mut self, option: EdnsOption) {
-        self.options.insert(option);
-    }
+    pub fn set_option(&mut self, option: EdnsOption) { unreachable!() 
+
+}
 }
 
 // FIXME: this should be a TryFrom
@@ -187,30 +187,30 @@ impl<'a> From<&'a Edns> for Record {
 }
 
 impl BinEncodable for Edns {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        encoder.emit(0)?; // Name::root
-        RecordType::OPT.emit(encoder)?; //self.rr_type.emit(encoder)?;
-        DNSClass::for_opt(self.max_payload()).emit(encoder)?; // self.dns_class.emit(encoder)?;
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
 
-        // rebuild the TTL field
-        let mut ttl: u32 = u32::from(self.rcode_high()) << 24;
-        ttl |= u32::from(self.version()) << 16;
 
-        if self.dnssec_ok() {
-            ttl |= 0x0000_8000;
-        }
 
-        encoder.emit_u32(ttl)?;
 
-        // write the opts as rdata...
-        let place = encoder.place::<u16>()?;
-        self.options.emit(encoder)?;
-        let len = encoder.len_since_place(&place);
-        assert!(len <= u16::MAX as usize);
 
-        place.replace(encoder, len as u16)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Edns {

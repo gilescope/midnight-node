@@ -65,23 +65,23 @@ where
 {
     type Output = Result<Negotiated<TInner>, NegotiationError>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let mut io = self
-            .inner
-            .take()
-            .expect("NegotiatedFuture called after completion.");
-        match Negotiated::poll(Pin::new(&mut io), cx) {
-            Poll::Pending => {
-                self.inner = Some(io);
-                Poll::Pending
-            }
-            Poll::Ready(Ok(())) => Poll::Ready(Ok(io)),
-            Poll::Ready(Err(err)) => {
-                self.inner = Some(io);
-                Poll::Ready(Err(err))
-            }
-        }
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<TInner> Negotiated<TInner> {
@@ -189,9 +189,9 @@ impl<TInner> Negotiated<TInner> {
 
     /// Returns a [`NegotiatedComplete`] future that waits for protocol
     /// negotiation to complete.
-    pub fn complete(self) -> NegotiatedComplete<TInner> {
-        NegotiatedComplete { inner: Some(self) }
-    }
+    pub fn complete(self) -> NegotiatedComplete<TInner> { unreachable!() 
+
+}
 }
 
 /// The states of a `Negotiated` I/O stream.
@@ -262,22 +262,22 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &mut [IoSliceMut<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        loop {
-            if let StateProj::Completed { io } = self.as_mut().project().state.project() {
-                // If protocol negotiation is complete, commence with reading.
-                return io.poll_read_vectored(cx, bufs);
-            }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-            // Poll the `Negotiated`, driving protocol negotiation to completion,
-            // including flushing of any remaining data.
-            match self.as_mut().poll(cx) {
-                Poll::Ready(Ok(())) => {}
-                Poll::Pending => return Poll::Pending,
-                Poll::Ready(Err(err)) => return Poll::Ready(Err(From::from(err))),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<TInner> AsyncWrite for Negotiated<TInner>
@@ -329,13 +329,13 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        match self.project().state.project() {
-            StateProj::Completed { io } => io.poll_write_vectored(cx, bufs),
-            StateProj::Expecting { io, .. } => io.poll_write_vectored(cx, bufs),
-            StateProj::Invalid => panic!("Negotiated: Invalid state"),
-        }
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Error that can happen when negotiating a protocol with the remote.

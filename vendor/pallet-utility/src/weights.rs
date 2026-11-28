@@ -89,84 +89,84 @@ impl<T: frame_system::Config> WeightInfo for SubstrateWeight<T> {
 	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
 	/// The range of component `c` is `[0, 1000]`.
-	fn batch(c: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 3_972_000 picoseconds.
-		Weight::from_parts(4_034_000, 3997)
-			// Standard Error: 2_323
-			.saturating_add(Weight::from_parts(4_914_560, 0).saturating_mul(c.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
+	fn batch(c: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
 	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
 	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
-	fn as_derivative() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 5_866_000 picoseconds.
-		Weight::from_parts(6_097_000, 3997)
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
-	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
-	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
-	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
-	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
-	/// The range of component `c` is `[0, 1000]`.
-	fn batch_all(c: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 3_983_000 picoseconds.
-		Weight::from_parts(4_075_000, 3997)
-			// Standard Error: 2_176
-			.saturating_add(Weight::from_parts(5_127_263, 0).saturating_mul(c.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
-	fn dispatch_as() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 5_530_000 picoseconds.
-		Weight::from_parts(5_720_000, 0)
-	}
+	fn as_derivative() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
 	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
 	/// The range of component `c` is `[0, 1000]`.
-	fn force_batch(c: u32, ) -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `3997`
-		// Minimum execution time: 3_880_000 picoseconds.
-		Weight::from_parts(4_035_000, 3997)
-			// Standard Error: 1_682
-			.saturating_add(Weight::from_parts(4_902_729, 0).saturating_mul(c.into()))
-			.saturating_add(T::DbWeight::get().reads(2_u64))
-	}
-	fn dispatch_as_fallible() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `0`
-		// Minimum execution time: 5_417_000 picoseconds.
-		Weight::from_parts(5_705_000, 0)
-	}
+	fn batch_all(c: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
+	fn dispatch_as() -> Weight { unreachable!() 
+
+
+
+
+
+}
+	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
+	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
+	/// Storage: `TxPause::PausedCalls` (r:1 w:0)
+	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
+	/// The range of component `c` is `[0, 1000]`.
+	fn force_batch(c: u32, ) -> Weight { unreachable!() 
+
+
+
+
+
+
+
+
+}
+	fn dispatch_as_fallible() -> Weight { unreachable!() 
+
+
+
+
+
+}
 	/// Storage: `SafeMode::EnteredUntil` (r:1 w:0)
 	/// Proof: `SafeMode::EnteredUntil` (`max_values`: Some(1), `max_size`: Some(4), added: 499, mode: `MaxEncodedLen`)
 	/// Storage: `TxPause::PausedCalls` (r:2 w:0)
 	/// Proof: `TxPause::PausedCalls` (`max_values`: None, `max_size`: Some(532), added: 3007, mode: `MaxEncodedLen`)
-	fn if_else() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `0`
-		//  Estimated: `7004`
-		// Minimum execution time: 11_273_000 picoseconds.
-		Weight::from_parts(11_571_000, 7004)
-			.saturating_add(T::DbWeight::get().reads(3_u64))
-	}
+	fn if_else() -> Weight { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // For backwards compatibility and tests.

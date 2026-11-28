@@ -52,8 +52,8 @@ pub fn encode_engine_slice<E: Engine, T: AsRef<[u8]>>(
     input: T,
     output_buf: &mut [u8],
     engine: &E,
-) -> Result<usize, EncodeSliceError> {
-    engine.encode_slice(input, output_buf)
+) -> Result<usize, EncodeSliceError> { unreachable!() 
+
 }
 
 /// B64-encode and pad (if configured).
@@ -71,22 +71,22 @@ pub(crate) fn encode_with_padding<E: Engine + ?Sized>(
     output: &mut [u8],
     engine: &E,
     expected_encoded_size: usize,
-) {
-    debug_assert_eq!(expected_encoded_size, output.len());
+) { unreachable!() 
 
-    let b64_bytes_written = engine.internal_encode(input, output);
 
-    let padding_bytes = if engine.config().encode_padding() {
-        add_padding(b64_bytes_written, &mut output[b64_bytes_written..])
-    } else {
-        0
-    };
 
-    let encoded_bytes = b64_bytes_written
-        .checked_add(padding_bytes)
-        .expect("usize overflow when calculating b64 length");
 
-    debug_assert_eq!(expected_encoded_size, encoded_bytes);
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Calculate the base64 encoded length for a given input length, optionally including any
@@ -129,16 +129,16 @@ pub const fn encoded_len(bytes_len: usize, padding: bool) -> Option<usize> {
 /// `output` is the slice where padding should be written, of length at least 2.
 ///
 /// Returns the number of padding bytes written.
-pub(crate) fn add_padding(unpadded_output_len: usize, output: &mut [u8]) -> usize {
-    let pad_bytes = (4 - (unpadded_output_len % 4)) % 4;
-    // for just a couple bytes, this has better performance than using
-    // .fill(), or iterating over mutable refs, which call memset()
-    #[allow(clippy::needless_range_loop)]
-    for i in 0..pad_bytes {
-        output[i] = PAD_BYTE;
-    }
+pub(crate) fn add_padding(unpadded_output_len: usize, output: &mut [u8]) -> usize { unreachable!() 
 
-    pad_bytes
+
+
+
+
+
+
+
+
 }
 
 /// Errors that can occur while encoding into a slice.
@@ -149,11 +149,11 @@ pub enum EncodeSliceError {
 }
 
 impl fmt::Display for EncodeSliceError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::OutputSliceTooSmall => write!(f, "Output slice too small"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(any(feature = "std", test))]

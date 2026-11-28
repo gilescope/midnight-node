@@ -31,10 +31,10 @@ use crate::{
 };
 
 impl<F: CircuitField> HashCPU<u8, [u8; 20]> for RipeMD160Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 20] {
-        let output = ripemd::Ripemd160::digest(inputs);
-        output.into_iter().collect::<Vec<_>>().try_into().unwrap()
-    }
+    fn hash(inputs: &[u8]) -> [u8; 20] { unreachable!() 
+
+
+}
 }
 
 impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 20]>
@@ -44,17 +44,17 @@ impl<F: CircuitField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 20]
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 20], Error> {
-        let mut output_bytes = Vec::with_capacity(20);
+    ) -> Result<[AssignedByte<F>; 20], Error> { unreachable!() 
 
-        // We convert each `AssignedWord` returned by `self.ripemd160` into 4 bytes.
-        for word in self.ripemd160(layouter, inputs)? {
-            let bytes = self.native_gadget.assigned_to_le_bytes(layouter, &word.0, Some(4))?;
-            output_bytes.extend(bytes)
-        }
 
-        Ok(output_bytes.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

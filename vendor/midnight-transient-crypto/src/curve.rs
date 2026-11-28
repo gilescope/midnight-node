@@ -170,16 +170,16 @@ impl Tagged for Fr {
     fn tag() -> std::borrow::Cow<'static, str> {
         std::borrow::Cow::Borrowed("fr-bls")
     }
-    fn tag_unique_factor() -> String {
-        "fr-bls".into()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Fr);
 
 impl std::hash::Hash for Fr {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        state.write(&self.0.to_bytes_le()[..]);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl Distribution<Fr> for Standard {
@@ -196,9 +196,9 @@ pub const FR_BYTES: usize = FR_BITS.div_ceil(8);
 pub const FR_BYTES_STORED: usize = FR_BYTES - 1;
 
 impl Dummy<Faker> for Fr {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self {
-        rng.r#gen()
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 /// An element of our embedded prime field.
@@ -217,9 +217,9 @@ impl Tagged for EmbeddedFr {
     fn tag() -> std::borrow::Cow<'static, str> {
         std::borrow::Cow::Borrowed("embedded-fr[v1]")
     }
-    fn tag_unique_factor() -> String {
-        "embedded-fr[v1]".into()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(EmbeddedFr);
 
@@ -232,9 +232,9 @@ impl Distribution<EmbeddedFr> for Standard {
 }
 
 impl Dummy<Faker> for EmbeddedFr {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self {
-        rng.r#gen()
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(_: &Faker, rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! derive_via {
@@ -295,9 +295,9 @@ impl Aligned for Fr {
 }
 
 impl Aligned for EmbeddedFr {
-    fn alignment() -> Alignment {
-        Alignment::singleton(AlignmentAtom::Field)
-    }
+    fn alignment() -> Alignment { unreachable!() 
+
+}
 }
 
 impl Aligned for EmbeddedGroupAffine {
@@ -310,9 +310,9 @@ impl Aligned for EmbeddedGroupAffine {
 }
 
 impl From<bool> for EmbeddedFr {
-    fn from(val: bool) -> EmbeddedFr {
-        EmbeddedFr(embedded::Scalar::from(u64::from(val)))
-    }
+    fn from(val: bool) -> EmbeddedFr { unreachable!() 
+
+}
 }
 
 impl From<u64> for EmbeddedFr {
@@ -388,14 +388,14 @@ impl EmbeddedFr {
     /// reducing modulo the embedded scalar field order via wide reduction.
     ///
     /// Returns `None` if `bytes.len() > FR_BYTES`.
-    pub fn from_le_bytes_wide(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() > FR_BYTES {
-            return None;
-        }
-        let mut wide = [0u8; 64];
-        wide[..bytes.len()].copy_from_slice(bytes);
-        Some(EmbeddedFr(embedded::Scalar::from_bytes_wide(&wide)))
-    }
+    pub fn from_le_bytes_wide(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Output an [`EmbeddedFr`] as a little-endian bytes-string
     pub fn as_le_bytes(&self) -> Vec<u8> {
@@ -416,9 +416,9 @@ randomised_serialization_test!(EmbeddedGroupAffine);
 simple_arbitrary!(EmbeddedGroupAffine);
 
 impl Distribution<EmbeddedGroupAffine> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> EmbeddedGroupAffine {
-        EmbeddedGroupAffine(embedded::Affine::random(rng))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> EmbeddedGroupAffine { unreachable!() 
+
+}
 }
 
 impl Mul<Fr> for EmbeddedGroupAffine {
@@ -437,24 +437,24 @@ impl Mul<Fr> for EmbeddedGroupAffine {
 }
 
 impl From<embedded::Affine> for EmbeddedGroupAffine {
-    fn from(g: embedded::Affine) -> Self {
-        Self(g)
-    }
+    fn from(g: embedded::Affine) -> Self { unreachable!() 
+
+}
 }
 
 impl Dummy<Faker> for EmbeddedGroupAffine {
-    fn dummy_with_rng<R: Rng + ?Sized>(f: &Faker, rng: &mut R) -> Self {
-        EmbeddedGroupAffine::generator() * EmbeddedFr::dummy_with_rng(f, rng)
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(f: &Faker, rng: &mut R) -> Self { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for EmbeddedGroupAffine {
-    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
-        let mut vec = Vec::new();
-        <EmbeddedGroupAffine as Serializable>::serialize(self, &mut vec)
-            .map_err(<S::Error as serde::ser::Error>::custom)?;
-        ser.serialize_bytes(&vec)
-    }
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Serializable for EmbeddedGroupAffine {
@@ -483,12 +483,12 @@ impl Deserializable for EmbeddedGroupAffine {
 }
 
 impl Tagged for EmbeddedGroupAffine {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("embedded-group-affine[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "embedded-group-affine[v1]".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(EmbeddedGroupAffine);
 
@@ -540,16 +540,16 @@ impl EmbeddedGroupAffine {
 }
 
 impl PartialOrd for EmbeddedGroupAffine {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl std::hash::Hash for EmbeddedGroupAffine {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.x().hash(state);
-        self.y().hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 impl PartialEq for EmbeddedGroupAffine {
@@ -571,21 +571,21 @@ impl Ord for EmbeddedGroupAffine {
 }
 
 impl AsRef<outer::Scalar> for Fr {
-    fn as_ref(&self) -> &outer::Scalar {
-        &self.0
-    }
+    fn as_ref(&self) -> &outer::Scalar { unreachable!() 
+
+}
 }
 
 impl AsRef<embedded::Scalar> for EmbeddedFr {
-    fn as_ref(&self) -> &embedded::Scalar {
-        &self.0
-    }
+    fn as_ref(&self) -> &embedded::Scalar { unreachable!() 
+
+}
 }
 
 impl AsRef<embedded::Affine> for EmbeddedGroupAffine {
-    fn as_ref(&self) -> &embedded::Affine {
-        &self.0
-    }
+    fn as_ref(&self) -> &embedded::Affine { unreachable!() 
+
+}
 }
 
 macro_rules! impl_smaller_ints {
@@ -620,34 +620,34 @@ impl_smaller_ints!(u8, u16, u32, u64 => u128);
 
 impl TryFrom<Fr> for i128 {
     type Error = ();
-    fn try_from(f: Fr) -> Result<i128, ()> {
-        let positive_attempt = u128::try_from(f)
-            .ok()
-            .and_then(|uint| i128::try_from(uint).ok());
-        if let Some(pos) = positive_attempt {
-            return Ok(pos);
-        }
-        let negative_attempt = u128::try_from(-f)
-            .ok()
-            .and_then(|uint| i128::checked_sub_unsigned(0i128, uint));
-        if let Some(neg) = negative_attempt {
-            return Ok(neg);
-        }
-        Err(())
-    }
+    fn try_from(f: Fr) -> Result<i128, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_smaller_ints!(i8, i16, i32, i64 => i128);
 
 impl TryFrom<Fr> for bool {
     type Error = ();
-    fn try_from(f: Fr) -> Result<bool, ()> {
-        match u64::try_from(f)? {
-            0 => Ok(false),
-            1 => Ok(true),
-            _ => Err(()),
-        }
-    }
+    fn try_from(f: Fr) -> Result<bool, ()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

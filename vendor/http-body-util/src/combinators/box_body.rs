@@ -32,9 +32,9 @@ impl<D, E> BoxBody<D, E> {
 }
 
 impl<D, E> fmt::Debug for BoxBody<D, E> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("BoxBody").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<D, E> Body for BoxBody<D, E>
@@ -64,9 +64,9 @@ impl<D, E> Default for BoxBody<D, E>
 where
     D: Buf + 'static,
 {
-    fn default() -> Self {
-        BoxBody::new(crate::Empty::new().map_err(|err| match err {}))
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 // === UnsyncBoxBody ===

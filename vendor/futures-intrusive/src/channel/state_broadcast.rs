@@ -23,9 +23,9 @@ pub struct StateId(u64);
 impl StateId {
     /// Returns the initial StateId, which is guaranteed to return the
     /// oldest buffered value available.
-    pub fn new() -> Self {
-        StateId(0)
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 /// Tracks how the future had interacted with the channel
@@ -51,13 +51,13 @@ pub struct RecvWaitQueueEntry {
 
 impl RecvWaitQueueEntry {
     /// Creates a new RecvWaitQueueEntry
-    pub fn new(state_id: StateId) -> RecvWaitQueueEntry {
-        RecvWaitQueueEntry {
-            task: None,
-            state_id,
-            state: RecvPollState::Unregistered,
-        }
-    }
+    pub fn new(state_id: StateId) -> RecvWaitQueueEntry { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Adapter trait that allows Futures to generically interact with Channel
@@ -110,9 +110,9 @@ unsafe impl<'a, MutexType: Sync, T: Clone + Send> Send
 impl<'a, MutexType, T: Clone> core::fmt::Debug
     for StateReceiveFuture<'a, MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("StateReceiveFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T: Clone> Future for StateReceiveFuture<'a, MutexType, T> {
@@ -121,62 +121,62 @@ impl<'a, MutexType, T: Clone> Future for StateReceiveFuture<'a, MutexType, T> {
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<(StateId, T)>> {
-        // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-        // However this didn't seem to work for some borrow checker reasons
+    ) -> Poll<Option<(StateId, T)>> { unreachable!() 
 
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside StateReceiveFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut StateReceiveFuture<MutexType, T> =
-            unsafe { Pin::get_unchecked_mut(self) };
 
-        let channel = mut_self
-            .channel
-            .expect("polled StateReceiveFuture after completion");
 
-        let poll_res =
-            unsafe { channel.receive_or_register(&mut mut_self.wait_node, cx) };
 
-        if poll_res.is_ready() {
-            // A value was available
-            mut_self.channel = None;
-        }
 
-        poll_res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType, T: Clone> FusedFuture
     for StateReceiveFuture<'a, MutexType, T>
 {
-    fn is_terminated(&self) -> bool {
-        self.channel.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T: Clone> Drop for StateReceiveFuture<'a, MutexType, T> {
-    fn drop(&mut self) {
-        // If this StateReceiveFuture has been polled and it was added to the
-        // wait queue at the channel, it must be removed before dropping.
-        // Otherwise the channel would access invalid memory.
-        if let Some(channel) = self.channel {
-            channel.remove_receive_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) {
-    // Remove all waiters from the waiting list in reverse order and wake them.
-    // We reverse the waiter list, so that the oldest waker (which is
-    // at the end of the list), gets woken first and has the best
-    // chance to grab the channel value.
-    waiters.reverse_drain(|waiter| {
-        if let Some(handle) = waiter.task.take() {
-            handle.wake();
-        }
-        waiter.state = RecvPollState::Unregistered;
-    });
+fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Internal state of the state broadcast channel
@@ -195,51 +195,51 @@ impl<T> ChannelState<T>
 where
     T: Clone,
 {
-    fn new() -> ChannelState<T> {
-        ChannelState::<T> {
-            is_closed: false,
-            state_id: StateId(0),
-            value: None,
-            waiters: LinkedList::new(),
-        }
-    }
+    fn new() -> ChannelState<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Writes a single value to the channel.
     /// If the maximum amount of values had been written, the new value will be rejected.
-    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> {
-        if self.is_closed || self.state_id.0 == core::u64::MAX {
-            return Err(ChannelSendError(value));
-        }
+    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
 
-        self.value = Some(value);
-        self.state_id.0 += 1;
 
-        // Wakeup all waiters
-        wake_waiters(&mut self.waiters);
 
-        Ok(())
-    }
 
-    fn close(&mut self) -> CloseStatus {
-        if self.is_closed {
-            return CloseStatus::AlreadyClosed;
-        }
-        self.is_closed = true;
 
-        // Wakeup all waiters
-        wake_waiters(&mut self.waiters);
 
-        CloseStatus::NewlyClosed
-    }
 
-    fn try_receive(&mut self, state_id: StateId) -> Option<(StateId, T)> {
-        let val = self.value.as_ref()?;
-        if state_id < self.state_id {
-            Some((self.state_id, val.clone()))
-        } else {
-            None
-        }
-    }
+
+
+
+
+}
+
+    fn close(&mut self) -> CloseStatus { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn try_receive(&mut self, state_id: StateId) -> Option<(StateId, T)> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Tries to read the value from the channel.
     /// If the value isn't available yet, the StateReceiveFuture gets added to the
@@ -250,64 +250,64 @@ where
         &mut self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<(StateId, T)>> {
-        match wait_node.state {
-            RecvPollState::Unregistered => {
-                // The caller must wait for a value if either there is no value
-                // available yet, or if the value isn't newer than what the
-                // caller requested.
-                let val_to_deliver = match &self.value {
-                    Some(ref v) if wait_node.state_id < self.state_id => {
-                        Some(v.clone())
-                    }
-                    Some(_) | None => None,
-                };
+    ) -> Poll<Option<(StateId, T)>> { unreachable!() 
 
-                match val_to_deliver {
-                    Some(v) => {
-                        // A value that satisfies the caller is available.
-                        Poll::Ready(Some((self.state_id, v)))
-                    }
-                    None => {
-                        // Check if something was written into the channel before
-                        // or the channel was closed.
-                        if self.is_closed {
-                            Poll::Ready(None)
-                        } else {
-                            // Added the task to the wait queue
-                            wait_node.task = Some(cx.waker().clone());
-                            wait_node.state = RecvPollState::Registered;
-                            self.waiters.add_front(wait_node);
-                            Poll::Pending
-                        }
-                    }
-                }
-            }
-            RecvPollState::Registered => {
-                // Since the channel wakes up all waiters and moves their states
-                // to unregistered there can't be any value in the channel in this state.
-                // However the caller might have passed a different `Waker`.
-                // In this case we need to update it.
-                update_waker_ref(&mut wait_node.task, cx);
-                Poll::Pending
-            }
-        }
-    }
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) {
-        // StateReceiveFuture only needs to get removed if it had been added to
-        // the wait queue of the channel. This has happened in the RecvPollState::Waiting case.
-        if let RecvPollState::Registered = wait_node.state {
-            // Safety: Due to the state, we know that the node must be part
-            // of the waiter list
-            if !unsafe { self.waiters.remove(wait_node) } {
-                // Panic if the address isn't found. This can only happen if the contract was
-                // violated, e.g. the RecvWaitQueueEntry got moved after the initial poll.
-                panic!("Future could not be removed from wait queue");
-            }
-            wait_node.state = RecvPollState::Unregistered;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A channel which can be used to synchronize the state between a sender an
@@ -336,9 +336,9 @@ unsafe impl<MutexType: RawMutex + Sync, T: Send> Sync
 impl<MutexType: RawMutex, T> core::fmt::Debug
     for GenericStateBroadcastChannel<MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericStateBroadcastChannel").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex, T> GenericStateBroadcastChannel<MutexType, T>
@@ -349,11 +349,11 @@ where
     pub fn new() -> GenericStateBroadcastChannel<MutexType, T>
     where
         T: Clone,
-    {
-        GenericStateBroadcastChannel {
-            inner: Mutex::new(ChannelState::new()),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Writes a single value to the channel.
     ///
@@ -361,9 +361,9 @@ where
     /// If the maximum amount of values had been written to the channel,
     /// or if the channel is closed, the new value will be rejected and
     /// returned inside the error variant.
-    pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> {
-        self.inner.lock().send(value)
-    }
+    pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
+
+}
 
     /// Closes the channel.
     ///
@@ -371,9 +371,9 @@ where
     /// with `None`.
     /// `send(value)` attempts which follow this call will fail with a
     /// [`ChannelSendError`].
-    pub fn close(&self) -> CloseStatus {
-        self.inner.lock().close()
-    }
+    pub fn close(&self) -> CloseStatus { unreachable!() 
+
+}
 
     /// Returns a future that gets fulfilled when a value is written to the channel
     /// or the channel is closed.
@@ -386,21 +386,21 @@ where
     pub fn receive(
         &self,
         state_id: StateId,
-    ) -> StateReceiveFuture<MutexType, T> {
-        StateReceiveFuture {
-            channel: Some(self),
-            wait_node: ListNode::new(RecvWaitQueueEntry::new(state_id)),
-            _phantom: PhantomData,
-        }
-    }
+    ) -> StateReceiveFuture<MutexType, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to retrieve a value whose `StateId` is greater than the one provided.
     ///
     /// Returns `None` if no value is found in the channel, or if the current `StateId`
     /// of the value is less or equal to the one provided.
-    pub fn try_receive(&self, state_id: StateId) -> Option<(StateId, T)> {
-        self.inner.lock().try_receive(state_id)
-    }
+    pub fn try_receive(&self, state_id: StateId) -> Option<(StateId, T)> { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex, T: Clone> ChannelReceiveAccess<T>
@@ -410,16 +410,16 @@ impl<MutexType: RawMutex, T: Clone> ChannelReceiveAccess<T>
         &self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<(StateId, T)>> {
-        self.inner.lock().receive_or_register(wait_node, cx)
-    }
+    ) -> Poll<Option<(StateId, T)>> { unreachable!() 
+
+}
 
     fn remove_receive_waiter(
         &self,
         wait_node: &mut ListNode<RecvWaitQueueEntry>,
-    ) {
-        self.inner.lock().remove_waiter(wait_node)
-    }
+    ) { unreachable!() 
+
+}
 }
 
 // Export a non thread-safe version using NoopLock
@@ -475,16 +475,16 @@ mod if_alloc {
                 &self,
                 wait_node: &mut ListNode<RecvWaitQueueEntry>,
                 cx: &mut Context<'_>,
-            ) -> Poll<Option<(StateId, T)>> {
-                self.channel.receive_or_register(wait_node, cx)
-            }
+            ) -> Poll<Option<(StateId, T)>> { unreachable!() 
+
+}
 
             fn remove_receive_waiter(
                 &self,
                 wait_node: &mut ListNode<RecvWaitQueueEntry>,
-            ) {
-                self.channel.remove_receive_waiter(wait_node)
-            }
+            ) { unreachable!() 
+
+}
         }
 
         /// A Future that is returned by the `receive` function on a state broadcast channel.
@@ -517,9 +517,9 @@ mod if_alloc {
         }
 
         impl<MutexType, T> core::fmt::Debug for StateReceiveFuture<MutexType, T> {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("StateReceiveFuture").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Future for StateReceiveFuture<MutexType, T> {
@@ -528,51 +528,51 @@ mod if_alloc {
             fn poll(
                 self: Pin<&mut Self>,
                 cx: &mut Context<'_>,
-            ) -> Poll<Option<(StateId, T)>> {
-                // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-                // However this didn't seem to work for some borrow checker reasons
+            ) -> Poll<Option<(StateId, T)>> { unreachable!() 
 
-                // Safety: The next operations are safe, because Pin promises us that
-                // the address of the wait queue entry inside StateReceiveFuture is stable,
-                // and we don't move any fields inside the future until it gets dropped.
-                let mut_self: &mut StateReceiveFuture<MutexType, T> =
-                    unsafe { Pin::get_unchecked_mut(self) };
 
-                let channel = mut_self
-                    .channel
-                    .take()
-                    .expect("polled StateReceiveFuture after completion");
 
-                let poll_res = unsafe {
-                    channel.receive_or_register(&mut mut_self.wait_node, cx)
-                };
 
-                if poll_res.is_ready() {
-                    // A value was available
-                    mut_self.channel = None;
-                } else {
-                    mut_self.channel = Some(channel)
-                }
 
-                poll_res
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> FusedFuture for StateReceiveFuture<MutexType, T> {
-            fn is_terminated(&self) -> bool {
-                self.channel.is_none()
-            }
+            fn is_terminated(&self) -> bool { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Drop for StateReceiveFuture<MutexType, T> {
-            fn drop(&mut self) {
-                // If this StateReceiveFuture has been polled and it was added to the
-                // wait queue at the channel, it must be removed before dropping.
-                // Otherwise the channel would access invalid memory.
-                if let Some(channel) = &self.channel {
-                    channel.remove_receive_waiter(&mut self.wait_node);
-                }
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
         }
 
         /// The sending side of a channel which can be used to exchange values
@@ -609,9 +609,9 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("StateSender").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> core::fmt::Debug for GenericStateReceiver<MutexType, T>
@@ -619,9 +619,9 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("StateReceiver").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Clone for GenericStateSender<MutexType, T>
@@ -629,16 +629,16 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn clone(&self) -> Self {
-                let old_size =
-                    self.inner.senders.fetch_add(1, Ordering::Relaxed);
-                if old_size > (core::isize::MAX) as usize {
-                    panic!("Reached maximum refcount");
-                }
-                GenericStateSender {
-                    inner: self.inner.clone(),
-                }
-            }
+            fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> Drop for GenericStateSender<MutexType, T>
@@ -646,15 +646,15 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn drop(&mut self) {
-                if self.inner.senders.fetch_sub(1, Ordering::Release) != 1 {
-                    return;
-                }
-                core::sync::atomic::fence(Ordering::Acquire);
-                // Close the channel, before last sender gets destroyed
-                // TODO: We could potentially avoid this, if no receiver is left
-                self.inner.channel.close();
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> Clone for GenericStateReceiver<MutexType, T>
@@ -662,16 +662,16 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn clone(&self) -> Self {
-                let old_size =
-                    self.inner.receivers.fetch_add(1, Ordering::Relaxed);
-                if old_size > (core::isize::MAX) as usize {
-                    panic!("Reached maximum refcount");
-                }
-                GenericStateReceiver {
-                    inner: self.inner.clone(),
-                }
-            }
+            fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> Drop for GenericStateReceiver<MutexType, T>
@@ -679,15 +679,15 @@ mod if_alloc {
             MutexType: RawMutex,
             T: Clone,
         {
-            fn drop(&mut self) {
-                if self.inner.receivers.fetch_sub(1, Ordering::Release) != 1 {
-                    return;
-                }
-                core::sync::atomic::fence(Ordering::Acquire);
-                // Close the channel, before last receiver gets destroyed
-                // TODO: We could potentially avoid this, if no sender is left
-                self.inner.channel.close();
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
         }
 
         /// Creates a new state broadcast channel which can be used to exchange values
@@ -704,22 +704,22 @@ mod if_alloc {
         where
             MutexType: RawMutex,
             T: Clone + Send,
-        {
-            let inner = alloc::sync::Arc::new(
-                GenericStateBroadcastChannelSharedState {
-                    channel: GenericStateBroadcastChannel::new(),
-                    senders: AtomicUsize::new(1),
-                    receivers: AtomicUsize::new(1),
-                },
-            );
+        { unreachable!() 
 
-            let sender = GenericStateSender {
-                inner: inner.clone(),
-            };
-            let receiver = GenericStateReceiver { inner };
 
-            (sender, receiver)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
         impl<MutexType, T> GenericStateSender<MutexType, T>
         where
@@ -732,9 +732,9 @@ mod if_alloc {
             /// If a value had been written to the channel before, or if the
             /// channel is closed, the new value will be rejected and
             /// returned inside the error variant.
-            pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> {
-                self.inner.channel.send(value)
-            }
+            pub fn send(&self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> GenericStateReceiver<MutexType, T>
@@ -753,13 +753,13 @@ mod if_alloc {
             pub fn receive(
                 &self,
                 state_id: StateId,
-            ) -> StateReceiveFuture<MutexType, T> {
-                StateReceiveFuture {
-                    channel: Some(self.inner.clone()),
-                    wait_node: ListNode::new(RecvWaitQueueEntry::new(state_id)),
-                    _phantom: PhantomData,
-                }
-            }
+            ) -> StateReceiveFuture<MutexType, T> { unreachable!() 
+
+
+
+
+
+}
 
             /// Attempt to retrieve a value whose `StateId` is greater than the one provided.
             ///
@@ -768,9 +768,9 @@ mod if_alloc {
             pub fn try_receive(
                 &self,
                 state_id: StateId,
-            ) -> Option<(StateId, T)> {
-                self.inner.channel.try_receive(state_id)
-            }
+            ) -> Option<(StateId, T)> { unreachable!() 
+
+}
         }
 
         // Export parking_lot based shared channels in std mode
@@ -799,9 +799,9 @@ mod if_alloc {
             ) -> (StateSender<T>, StateReceiver<T>)
             where
                 T: Clone + Send,
-            {
-                generic_state_broadcast_channel::<parking_lot::RawMutex, T>()
-            }
+            { unreachable!() 
+
+}
         }
 
         #[cfg(feature = "std")]

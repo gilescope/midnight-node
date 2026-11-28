@@ -57,9 +57,9 @@ where
 
     /// Attempt to construct a `&ZeroSlice<T>` from a byte slice, returning an error
     /// if it's not a valid byte sequence
-    pub fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> {
-        T::ULE::parse_bytes_to_slice(bytes).map(Self::from_ule_slice)
-    }
+    pub fn parse_bytes(bytes: &[u8]) -> Result<&Self, UleError> { unreachable!() 
+
+}
 
     /// Uses a `&[u8]` buffer as a `ZeroVec<T>` without any verification.
     ///
@@ -92,11 +92,11 @@ where
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn from_boxed_slice(slice: Box<[T::ULE]>) -> Box<Self> {
-        // This is safe because ZeroSlice is transparent over [T::ULE]
-        // so Box<ZeroSlice<T>> can be safely cast from Box<[T::ULE]>
-        unsafe { Box::from_raw(Box::into_raw(slice) as *mut Self) }
-    }
+    pub fn from_boxed_slice(slice: Box<[T::ULE]>) -> Box<Self> { unreachable!() 
+
+
+
+}
 
     /// Returns this slice as its underlying `&[u8]` byte buffer representation.
     ///
@@ -116,9 +116,9 @@ where
     /// assert_eq!(bytes, zerovec.as_bytes());
     /// ```
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        T::ULE::slice_as_bytes(self.as_ule_slice())
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Dereferences this slice as `&[T::ULE]`.
     #[inline]
@@ -212,10 +212,10 @@ where
     ///
     /// assert_eq!(array[2], 421);
     /// ```
-    pub fn get_as_array<const N: usize>(&self) -> Option<[T; N]> {
-        let ule_array = <&[T::ULE; N]>::try_from(self.as_ule_slice()).ok()?;
-        Some(ule_array.map(|u| T::from_unaligned(u)))
-    }
+    pub fn get_as_array<const N: usize>(&self) -> Option<[T; N]> { unreachable!() 
+
+
+}
 
     /// Gets a subslice of elements within a certain range. Returns `None` if the range
     /// is out of bounds of this [`ZeroSlice`].
@@ -244,9 +244,9 @@ where
     ///
     /// Prefer [`Self::get()`] over this method where possible since working
     /// directly with `ULE` types is less ergonomic
-    pub fn get_ule_ref(&self, index: usize) -> Option<&T::ULE> {
-        self.as_ule_slice().get(index)
-    }
+    pub fn get_ule_ref(&self, index: usize) -> Option<&T::ULE> { unreachable!() 
+
+}
 
     /// Casts a `ZeroSlice<T>` to a compatible `ZeroSlice<P>`.
     ///
@@ -307,10 +307,10 @@ where
     /// assert_eq!(zs_u8_4.get(0), Some([0x7F, 0xF3, 0x01, 0x00]));
     /// ```
     #[inline]
-    pub fn try_as_converted<P: AsULE>(&self) -> Result<&ZeroSlice<P>, UleError> {
-        let new_slice = P::ULE::parse_bytes_to_slice(self.as_bytes())?;
-        Ok(ZeroSlice::from_ule_slice(new_slice))
-    }
+    pub fn try_as_converted<P: AsULE>(&self) -> Result<&ZeroSlice<P>, UleError> { unreachable!() 
+
+
+}
 
     /// Gets the first element. Returns `None` if empty.
     ///
@@ -344,9 +344,9 @@ where
     /// assert_eq!(zerovec.last(), Some(32973));
     /// ```
     #[inline]
-    pub fn last(&self) -> Option<T> {
-        self.as_ule_slice().last().copied().map(T::from_unaligned)
-    }
+    pub fn last(&self) -> Option<T> { unreachable!() 
+
+}
 
     /// Gets an iterator over the elements.
     ///
@@ -421,15 +421,15 @@ impl<'a, T: AsULE> Iterator for ZeroSliceIter<'a, T> {
 }
 
 impl<'a, T: AsULE> ExactSizeIterator for ZeroSliceIter<'a, T> {
-    fn len(&self) -> usize {
-        self.0.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: AsULE> DoubleEndedIterator for ZeroSliceIter<'a, T> {
-    fn next_back(&mut self) -> Option<T> {
-        self.0.next_back().copied().map(T::from_unaligned)
-    }
+    fn next_back(&mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T> ZeroSlice<T>
@@ -454,10 +454,10 @@ where
     ///
     /// [`binary_search`]: https://doc.rust-lang.org/std/primitive.slice.html#method.binary_search
     #[inline]
-    pub fn binary_search(&self, x: &T) -> Result<usize, usize> {
-        self.as_ule_slice()
-            .binary_search_by(|probe| T::from_unaligned(*probe).cmp(x))
-    }
+    pub fn binary_search(&self, x: &T) -> Result<usize, usize> { unreachable!() 
+
+
+}
 }
 
 impl<T> ZeroSlice<T>
@@ -485,10 +485,10 @@ where
     pub fn binary_search_by(
         &self,
         mut predicate: impl FnMut(T) -> Ordering,
-    ) -> Result<usize, usize> {
-        self.as_ule_slice()
-            .binary_search_by(|probe| predicate(T::from_unaligned(*probe)))
-    }
+    ) -> Result<usize, usize> { unreachable!() 
+
+
+}
 }
 
 // Safety (based on the safety checklist on the VarULE trait):
@@ -502,14 +502,14 @@ where
 //  7. `[T::ULE]` byte equality is semantic equality (relying on the guideline of the underlying `ULE` type)
 unsafe impl<T: AsULE + 'static> VarULE for ZeroSlice<T> {
     #[inline]
-    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> {
-        T::ULE::validate_bytes(bytes)
-    }
+    fn validate_bytes(bytes: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        Self::from_ule_slice(T::ULE::slice_from_bytes_unchecked(bytes))
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+}
 }
 
 impl<T> Eq for ZeroSlice<T> where T: AsULE + Eq {}
@@ -519,9 +519,9 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &ZeroSlice<T>) -> bool {
-        self.as_zerovec().eq(&other.as_zerovec())
-    }
+    fn eq(&self, other: &ZeroSlice<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> PartialEq<[T]> for ZeroSlice<T>
@@ -529,9 +529,9 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &[T]) -> bool {
-        self.iter().eq(other.iter().copied())
-    }
+    fn eq(&self, other: &[T]) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T> PartialEq<ZeroVec<'a, T>> for ZeroSlice<T>
@@ -539,9 +539,9 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &ZeroVec<'a, T>) -> bool {
-        self.as_zerovec().eq(other)
-    }
+    fn eq(&self, other: &ZeroVec<'a, T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T> PartialEq<ZeroSlice<T>> for ZeroVec<'a, T>
@@ -549,52 +549,52 @@ where
     T: AsULE + PartialEq,
 {
     #[inline]
-    fn eq(&self, other: &ZeroSlice<T>) -> bool {
-        self.eq(&other.as_zerovec())
-    }
+    fn eq(&self, other: &ZeroSlice<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for ZeroSlice<T>
 where
     T: AsULE + fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.as_zerovec().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: AsULE + PartialOrd> PartialOrd for ZeroSlice<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: AsULE + Ord> Ord for ZeroSlice<T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<T: AsULE> AsRef<ZeroSlice<T>> for Vec<T::ULE> {
-    fn as_ref(&self) -> &ZeroSlice<T> {
-        ZeroSlice::<T>::from_ule_slice(self)
-    }
+    fn as_ref(&self) -> &ZeroSlice<T> { unreachable!() 
+
+}
 }
 
 impl<T: AsULE> AsRef<ZeroSlice<T>> for &[T::ULE] {
-    fn as_ref(&self) -> &ZeroSlice<T> {
-        ZeroSlice::<T>::from_ule_slice(self)
-    }
+    fn as_ref(&self) -> &ZeroSlice<T> { unreachable!() 
+
+}
 }
 
 impl<T> Default for &ZeroSlice<T>
 where
     T: AsULE,
 {
-    fn default() -> Self {
-        ZeroSlice::from_ule_slice(&[])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

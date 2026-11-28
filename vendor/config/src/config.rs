@@ -54,12 +54,12 @@ impl Config {
     where
         T: 'static,
         T: Source + Send + Sync,
-    {
-        self.sources.push(Box::new(source));
+    { unreachable!() 
 
-        #[allow(deprecated)]
-        self.refresh()
-    }
+
+
+
+}
 
     /// Merge in a configuration property source.
     #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
@@ -67,13 +67,13 @@ impl Config {
     where
         T: 'static,
         T: Source + Send + Sync,
-    {
-        self.sources.push(Box::new(source));
+    { unreachable!() 
 
-        #[allow(deprecated)]
-        self.refresh()?;
-        Ok(self)
-    }
+
+
+
+
+}
 
     /// Refresh the configuration cache with fresh
     /// data from added sources.
@@ -81,41 +81,41 @@ impl Config {
     /// Configuration is automatically refreshed after a mutation
     /// operation (`set`, `merge`, `set_default`, etc.).
     #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn refresh(&mut self) -> Result<&mut Self> {
-        self.cache = {
-            let mut cache: Value = Map::<String, Value>::new().into();
+    pub fn refresh(&mut self) -> Result<&mut Self> { unreachable!() 
 
-            // Add defaults
-            for (key, val) in &self.defaults {
-                key.set(&mut cache, val.clone());
-            }
 
-            // Add sources
-            self.sources.collect_to(&mut cache)?;
 
-            // Add overrides
-            for (key, val) in &self.overrides {
-                key.set(&mut cache, val.clone());
-            }
 
-            cache
-        };
 
-        Ok(self)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set a default `value` at `key`
     #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
     pub fn set_default<T>(&mut self, key: &str, value: T) -> Result<&mut Self>
     where
         T: Into<Value>,
-    {
-        self.defaults
-            .insert(key.to_lowercase().as_str().parse()?, value.into());
+    { unreachable!() 
 
-        #[allow(deprecated)]
-        self.refresh()
-    }
+
+
+
+
+}
 
     /// Set an overwrite
     ///
@@ -129,26 +129,26 @@ impl Config {
     pub fn set<T>(&mut self, key: &str, value: T) -> Result<&mut Self>
     where
         T: Into<Value>,
-    {
-        self.overrides
-            .insert(key.to_lowercase().as_str().parse()?, value.into());
+    { unreachable!() 
 
-        #[allow(deprecated)]
-        self.refresh()
-    }
+
+
+
+
+}
 
     #[deprecated(since = "0.12.0", note = "please use 'ConfigBuilder' instead")]
-    pub fn set_once(&mut self, key: &str, value: Value) -> Result<()> {
-        let expr: path::Expression = key.to_lowercase().as_str().parse()?;
+    pub fn set_once(&mut self, key: &str, value: Value) -> Result<()> { unreachable!() 
 
-        // Traverse the cache using the path to (possibly) retrieve a value
-        if let Some(ref mut val) = expr.get_mut(&mut self.cache) {
-            **val = value;
-        } else {
-            expr.set(&mut self.cache, value);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+}
 
     fn get_value(&self, key: &str) -> Result<Value> {
         let k = key.to_lowercase();
@@ -174,30 +174,30 @@ impl Config {
             .and_then(|value| value.into_string().map_err(|e| e.extend_with_key(key)))
     }
 
-    pub fn get_int(&self, key: &str) -> Result<i64> {
-        self.get_value(key)
-            .and_then(|value| value.into_int().map_err(|e| e.extend_with_key(key)))
-    }
+    pub fn get_int(&self, key: &str) -> Result<i64> { unreachable!() 
 
-    pub fn get_float(&self, key: &str) -> Result<f64> {
-        self.get_value(key)
-            .and_then(|value| value.into_float().map_err(|e| e.extend_with_key(key)))
-    }
 
-    pub fn get_bool(&self, key: &str) -> Result<bool> {
-        self.get_value(key)
-            .and_then(|value| value.into_bool().map_err(|e| e.extend_with_key(key)))
-    }
+}
 
-    pub fn get_table(&self, key: &str) -> Result<Map<String, Value>> {
-        self.get_value(key)
-            .and_then(|value| value.into_table().map_err(|e| e.extend_with_key(key)))
-    }
+    pub fn get_float(&self, key: &str) -> Result<f64> { unreachable!() 
 
-    pub fn get_array(&self, key: &str) -> Result<Vec<Value>> {
-        self.get_value(key)
-            .and_then(|value| value.into_array().map_err(|e| e.extend_with_key(key)))
-    }
+
+}
+
+    pub fn get_bool(&self, key: &str) -> Result<bool> { unreachable!() 
+
+
+}
+
+    pub fn get_table(&self, key: &str) -> Result<Map<String, Value>> { unreachable!() 
+
+
+}
+
+    pub fn get_array(&self, key: &str) -> Result<Vec<Value>> { unreachable!() 
+
+
+}
 
     /// Attempt to deserialize the entire configuration into the requested type.
     pub fn try_deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> {
@@ -205,16 +205,16 @@ impl Config {
     }
 
     /// Attempt to serialize the entire configuration from the given type.
-    pub fn try_from<T: Serialize>(from: &T) -> Result<Self> {
-        let mut serializer = ConfigSerializer::default();
-        from.serialize(&mut serializer)?;
-        Ok(serializer.output)
-    }
+    pub fn try_from<T: Serialize>(from: &T) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     #[deprecated(since = "0.7.0", note = "please use 'try_deserialize' instead")]
-    pub fn deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> {
-        self.try_deserialize()
-    }
+    pub fn deserialize<'de, T: Deserialize<'de>>(self) -> Result<T> { unreachable!() 
+
+}
 }
 
 impl Source for Config {

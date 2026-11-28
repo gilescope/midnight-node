@@ -99,12 +99,12 @@ impl<Y: for<'a> Yokeable<'a>, C: core::fmt::Debug> core::fmt::Debug for Yoke<Y, 
 where
     for<'a> <Y as Yokeable<'a>>::Output: core::fmt::Debug,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("Yoke")
-            .field("yokeable", self.get())
-            .field("cart", self.backing_cart())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Y, C> core::fmt::Display for Yoke<Y, C>
@@ -112,9 +112,9 @@ where
     Y: for<'a> Yokeable<'a>,
     for<'a> <Y as Yokeable<'a>>::Output: core::fmt::Display,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self.get(), f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<Y, C> PartialEq for Yoke<Y, C>
@@ -122,9 +122,9 @@ where
     Y: for<'a> Yokeable<'a>,
     for<'a> <Y as Yokeable<'a>>::Output: PartialEq,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.get() == other.get()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Y, C> Eq for Yoke<Y, C>
@@ -139,9 +139,9 @@ where
     Y: for<'a> Yokeable<'a>,
     for<'a> <Y as Yokeable<'a>>::Output: PartialOrd,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        self.get().partial_cmp(other.get())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<Y, C> Ord for Yoke<Y, C>
@@ -149,9 +149,9 @@ where
     Y: for<'a> Yokeable<'a>,
     for<'a> <Y as Yokeable<'a>>::Output: Ord,
 {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.get().cmp(other.get())
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 #[test]
@@ -294,18 +294,18 @@ where
         // See safety docs at the bottom of this file for more information
         F: for<'de> FnOnce(&'de <C as Deref>::Target) -> <Y as Yokeable<'de>>::Output,
         <C as Deref>::Target: 'static,
-    {
-        let deserialized = f(cart.deref());
-        Self {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs at the bottom of this file
-                // for the justification of why yokeable could only borrow from the Cart.
-                unsafe { Y::make(deserialized) },
-            ),
-            cart,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct a [`Yoke`] by yokeing an object to a cart. If an error occurs in the
     /// deserializer function, the error is passed up to the caller.
@@ -316,18 +316,18 @@ where
     where
         F: for<'de> FnOnce(&'de <C as Deref>::Target) -> Result<<Y as Yokeable<'de>>::Output, E>,
         <C as Deref>::Target: 'static,
-    {
-        let deserialized = f(cart.deref())?;
-        Ok(Self {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs at the bottom of this file
-                // for the justification of why yokeable could only borrow from the Cart.
-                unsafe { Y::make(deserialized) },
-            ),
-            cart,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Use [`Yoke::attach_to_cart()`].
     ///
@@ -336,9 +336,9 @@ where
     pub fn attach_to_cart_badly(
         cart: C,
         f: for<'de> fn(&'de <C as Deref>::Target) -> <Y as Yokeable<'de>>::Output,
-    ) -> Self {
-        Self::attach_to_cart(cart, f)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Use [`Yoke::try_attach_to_cart()`].
     ///
@@ -347,9 +347,9 @@ where
     pub fn try_attach_to_cart_badly<E>(
         cart: C,
         f: for<'de> fn(&'de <C as Deref>::Target) -> Result<<Y as Yokeable<'de>>::Output, E>,
-    ) -> Result<Self, E> {
-        Self::try_attach_to_cart(cart, f)
-    }
+    ) -> Result<Self, E> { unreachable!() 
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
@@ -383,17 +383,17 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     /// assert_eq!(yoke.get(), "hello");
     /// ```
     #[inline]
-    pub fn get<'a>(&'a self) -> &'a <Y as Yokeable<'a>>::Output {
-        self.yokeable.transform()
-    }
+    pub fn get<'a>(&'a self) -> &'a <Y as Yokeable<'a>>::Output { unreachable!() 
+
+}
 
     /// Get a reference to the backing cart.
     ///
     /// This can be useful when building caches, etc. However, if you plan to store the cart
     /// separately from the yoke, read the note of caution below in [`Yoke::into_backing_cart`].
-    pub fn backing_cart(&self) -> &C {
-        &self.cart
-    }
+    pub fn backing_cart(&self) -> &C { unreachable!() 
+
+}
 
     /// Get the backing cart by value, dropping the yokeable object.
     ///
@@ -444,9 +444,9 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     /// let cart = yoke.into_backing_cart();
     /// assert_eq!(&*cart, "foo"); // WHOOPS!
     /// ```
-    pub fn into_backing_cart(self) -> C {
-        self.cart
-    }
+    pub fn into_backing_cart(self) -> C { unreachable!() 
+
+}
 
     /// Unsafe function for replacing the cart with another
     ///
@@ -475,20 +475,20 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     /// information about the cart, as long as the backing data will still be destroyed at the
     /// same time.
     #[inline]
-    pub unsafe fn replace_cart<C2>(self, f: impl FnOnce(C) -> C2) -> Yoke<Y, C2> {
-        let yokeable = ManuallyDrop::new(self.yokeable);
-        let cart = f(self.cart);
-        Yoke {
-            // Safety note: the safety invariant of this function guarantees that
-            // the data that the yokeable references has its ownership (if any)
-            // transferred to the new cart before self.cart is dropped, unless
-            // `f` panics, in which case the above `ManuallyDrop` ensures that
-            // the yokeable is leaked (preventing any UB from dropping the
-            // yokeable after its cart).
-            yokeable: ManuallyDrop::into_inner(yokeable),
-            cart,
-        }
-    }
+    pub unsafe fn replace_cart<C2>(self, f: impl FnOnce(C) -> C2) -> Yoke<Y, C2> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Mutate the stored [`Yokeable`] data.
     ///
@@ -555,9 +555,9 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     pub fn with_mut<'a, F>(&'a mut self, f: F)
     where
         F: 'static + for<'b> FnOnce(&'b mut <Y as Yokeable<'a>>::Output),
-    {
-        self.yokeable.transform_mut(f);
-    }
+    { unreachable!() 
+
+}
 
     /// Mutate the stored [`Yokeable`] data, and return `'static` data (possibly just `()`).
     ///
@@ -572,17 +572,17 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     where
         F: 'static + for<'b> FnOnce(&'b mut <Y as Yokeable<'a>>::Output) -> R,
         R: 'static,
-    {
-        utils::transform_mut_yokeable(&mut *self.yokeable, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Helper function allowing one to wrap the cart type `C` in an `Option<T>`.
     #[inline]
-    pub fn wrap_cart_in_option(self) -> Yoke<Y, Option<C>> {
-        // Safety: the cart is preserved (since it is just wrapped into a Some),
-        // so any data it owns is too.
-        unsafe { self.replace_cart(Some) }
-    }
+    pub fn wrap_cart_in_option(self) -> Yoke<Y, Option<C>> { unreachable!() 
+
+
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>> Yoke<Y, ()> {
@@ -607,25 +607,25 @@ impl<Y: for<'a> Yokeable<'a>> Yoke<Y, ()> {
     ///
     /// assert_eq!(yoke.get(), "hello");
     /// ```
-    pub fn new_always_owned(yokeable: Y) -> Self {
-        Self {
-            // Safety note: this `yokeable` certainly does not reference data owned by (), so we do
-            // not have to worry about when the `yokeable` is dropped.
-            yokeable: KindaSortaDangling::new(yokeable),
-            cart: (),
-        }
-    }
+    pub fn new_always_owned(yokeable: Y) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Obtain the yokeable out of a `Yoke<Y, ()>`
     ///
     /// For most `Yoke` types this would be unsafe but it's
     /// fine for `Yoke<Y, ()>` since there are no actual internal
     /// references
-    pub fn into_yokeable(self) -> Y {
-        // Safety note: since `yokeable` cannot reference data owned by `()`, this is certainly
-        // safe.
-        self.yokeable.into_inner()
-    }
+    pub fn into_yokeable(self) -> Y { unreachable!() 
+
+
+
+}
 }
 
 // C does not need to be StableDeref here, if the yoke was constructed it's valid,
@@ -667,14 +667,14 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, Option<C>> {
     ///
     /// If the cart is `None`, this returns `Ok`, but if the cart is `Some`,
     /// this returns `self` as an error.
-    pub fn try_into_yokeable(self) -> Result<Y, Self> {
-        // Safety: if the cart is None there is no way for the yokeable to
-        // have references into it because of the cart invariant.
-        match self.cart {
-            Some(_) => Err(self),
-            None => Ok(self.yokeable.into_inner()),
-        }
-    }
+    pub fn try_into_yokeable(self) -> Result<Y, Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>, C: CartablePointerLike> Yoke<Y, Option<C>> {
@@ -725,21 +725,21 @@ impl<Y: for<'a> Yokeable<'a>, C: CartablePointerLike> Yoke<Y, Option<C>> {
     /// assert_eq!(W * 7, size_of::<StaticOrYoke2>());
     /// ```
     #[inline]
-    pub fn convert_cart_into_option_pointer(self) -> Yoke<Y, CartableOptionPointer<C>> {
-        match self.cart {
-            Some(cart) => Yoke {
-                // Safety note: CartableOptionPointer::from_cartable only wraps the `cart`,
-                // so the data referenced by the yokeable is still live.
-                yokeable: self.yokeable,
-                cart: CartableOptionPointer::from_cartable(cart),
-            },
-            None => Yoke {
-                // Safety note: this Yokeable cannot refer to any data since self.cart is None.
-                yokeable: self.yokeable,
-                cart: CartableOptionPointer::none(),
-            },
-        }
-    }
+    pub fn convert_cart_into_option_pointer(self) -> Yoke<Y, CartableOptionPointer<C>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>, C: CartablePointerLike> Yoke<Y, CartableOptionPointer<C>> {
@@ -748,13 +748,13 @@ impl<Y: for<'a> Yokeable<'a>, C: CartablePointerLike> Yoke<Y, CartableOptionPoin
     /// If the cart is `None`, this returns `Ok`, but if the cart is `Some`,
     /// this returns `self` as an error.
     #[inline]
-    pub fn try_into_yokeable(self) -> Result<Y, Self> {
-        if self.cart.is_none() {
-            Ok(self.yokeable.into_inner())
-        } else {
-            Err(self)
-        }
-    }
+    pub fn try_into_yokeable(self) -> Result<Y, Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// This trait marks cart types that do not change source on cloning
@@ -801,18 +801,18 @@ impl<Y: for<'a> Yokeable<'a>, C: CloneableCart> Clone for Yoke<Y, C>
 where
     for<'a> <Y as Yokeable<'a>>::Output: Clone,
 {
-    fn clone(&self) -> Self {
-        // We have an &T not a T, and we can clone T
-        let this = self.get().clone();
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: C being a CloneableCart guarantees that the data referenced by the
-                // `yokeable` is kept alive by the clone of the cart.
-                unsafe { Y::make(this) },
-            ),
-            cart: self.cart.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]
@@ -922,18 +922,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
             <Y as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> <P as Yokeable<'a>>::Output,
-    {
-        let p = f(self.yokeable.into_inner().transform_owned(), PhantomData);
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::map_project`], however it does not move
     /// [`Self`] and instead clones the cart (only if the cart is a [`CloneableCart`])
@@ -948,18 +948,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
             &'this <Y as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> <P as Yokeable<'a>>::Output,
-    {
-        let p = f(self.get(), PhantomData);
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::map_project`], however it can also bubble up an error
     /// from the callback.
@@ -1027,18 +1027,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
             <Y as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> Result<<P as Yokeable<'a>>::Output, E>,
-    {
-        let p = f(self.yokeable.into_inner().transform_owned(), PhantomData)?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::try_map_project`], however it does not move
     /// [`Self`] and instead clones the cart (only if the cart is a [`CloneableCart`])
@@ -1053,18 +1053,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
             &'this <Y as Yokeable<'a>>::Output,
             PhantomData<&'a ()>,
         ) -> Result<<P as Yokeable<'a>>::Output, E>,
-    {
-        let p = f(self.get(), PhantomData)?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
     /// This is similar to [`Yoke::map_project`], but it works around older versions
     /// of Rust not being able to use `FnOnce` by using an explicit capture input.
     /// See [#1061](https://github.com/unicode-org/icu4x/issues/1061).
@@ -1081,22 +1081,22 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     ) -> Yoke<P, C>
     where
         P: for<'a> Yokeable<'a>,
-    {
-        let p = f(
-            self.yokeable.into_inner().transform_owned(),
-            capture,
-            PhantomData,
-        );
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::map_project_cloned`], but it works around older versions
     /// of Rust not being able to use `FnOnce` by using an explicit capture input.
@@ -1115,18 +1115,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     where
         P: for<'a> Yokeable<'a>,
         C: CloneableCart,
-    {
-        let p = f(self.get(), capture, PhantomData);
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::try_map_project`], but it works around older versions
     /// of Rust not being able to use `FnOnce` by using an explicit capture input.
@@ -1145,22 +1145,22 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     ) -> Result<Yoke<P, C>, E>
     where
         P: for<'a> Yokeable<'a>,
-    {
-        let p = f(
-            self.yokeable.into_inner().transform_owned(),
-            capture,
-            PhantomData,
-        )?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::try_map_project_cloned`], but it works around older versions
     /// of Rust not being able to use `FnOnce` by using an explicit capture input.
@@ -1180,18 +1180,18 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     where
         P: for<'a> Yokeable<'a>,
         C: CloneableCart,
-    {
-        let p = f(self.get(), capture, PhantomData)?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>, C: StableDeref> Yoke<Y, C>
@@ -1302,21 +1302,21 @@ where
             &'a <C as Deref>::Target,
         ) -> <P as Yokeable<'a>>::Output,
         <C as Deref>::Target: 'static,
-    {
-        let p = f(
-            self.yokeable.into_inner().transform_owned(),
-            self.cart.deref(),
-        );
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::map_with_cart`], but it does not move [`Self`] and instead
     /// clones the cart (only if the cart is a [`CloneableCart`]).
@@ -1336,18 +1336,18 @@ where
         ) -> <P as Yokeable<'a>>::Output,
         C: CloneableCart,
         <C as Deref>::Target: 'static,
-    {
-        let p = f(self.get(), self.cart.deref());
-        Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::map_with_cart`], but it can also bubble up an error
     /// from the callback.
@@ -1380,21 +1380,21 @@ where
             &'a <C as Deref>::Target,
         ) -> Result<<P as Yokeable<'a>>::Output, E>,
         <C as Deref>::Target: 'static,
-    {
-        let p = f(
-            self.yokeable.into_inner().transform_owned(),
-            self.cart.deref(),
-        )?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This is similar to [`Yoke::try_map_with_cart`], but it does not move [`Self`] and instead
     /// clones the cart (only if the cart is a [`CloneableCart`]).
@@ -1414,18 +1414,18 @@ where
             &'a <C as Deref>::Target,
         ) -> Result<<P as Yokeable<'a>>::Output, E>,
         <C as Deref>::Target: 'static,
-    {
-        let p = f(self.get(), self.cart.deref())?;
-        Ok(Yoke {
-            yokeable: KindaSortaDangling::new(
-                // Safety: the resulting `yokeable` is dropped before the `cart` because
-                // of the Yoke invariant. See the safety docs below for the justification of why
-                // yokeable could only borrow from the Cart.
-                unsafe { P::make(p) },
-            ),
-            cart: self.cart.clone(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1465,10 +1465,10 @@ impl<Y: for<'a> Yokeable<'a>, C: 'static + Sized> Yoke<Y, Rc<C>> {
     ///
     /// // Now erased1 and erased2 have the same type!
     /// ```
-    pub fn erase_rc_cart(self) -> Yoke<Y, ErasedRcCart> {
-        // Safety: safe because the cart is preserved, as it is just type-erased
-        unsafe { self.replace_cart(|c| c as ErasedRcCart) }
-    }
+    pub fn erase_rc_cart(self) -> Yoke<Y, ErasedRcCart> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1508,10 +1508,10 @@ impl<Y: for<'a> Yokeable<'a>, C: 'static + Sized + Send + Sync> Yoke<Y, Arc<C>> 
     ///
     /// // Now erased1 and erased2 have the same type!
     /// ```
-    pub fn erase_arc_cart(self) -> Yoke<Y, ErasedArcCart> {
-        // Safety: safe because the cart is preserved, as it is just type-erased
-        unsafe { self.replace_cart(|c| c as ErasedArcCart) }
-    }
+    pub fn erase_arc_cart(self) -> Yoke<Y, ErasedArcCart> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1551,10 +1551,10 @@ impl<Y: for<'a> Yokeable<'a>, C: 'static + Sized> Yoke<Y, Box<C>> {
     ///
     /// // Now erased1 and erased2 have the same type!
     /// ```
-    pub fn erase_box_cart(self) -> Yoke<Y, ErasedBoxCart> {
-        // Safety: safe because the cart is preserved, as it is just type-erased
-        unsafe { self.replace_cart(|c| c as ErasedBoxCart) }
-    }
+    pub fn erase_box_cart(self) -> Yoke<Y, ErasedBoxCart> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -1564,33 +1564,33 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
-    pub fn wrap_cart_in_box(self) -> Yoke<Y, Box<C>> {
-        // Safety: safe because the cart is preserved, as it is just wrapped.
-        // `replace_cart()` explicitly allows panics.
-        unsafe { self.replace_cart(Box::new) }
-    }
+    pub fn wrap_cart_in_box(self) -> Yoke<Y, Box<C>> { unreachable!() 
+
+
+
+}
     /// Helper function allowing one to wrap the cart type `C` in an `Rc<T>`.
     /// Can be paired with [`Yoke::erase_rc_cart()`], or generally used
     /// to make the [`Yoke`] cloneable.
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
-    pub fn wrap_cart_in_rc(self) -> Yoke<Y, Rc<C>> {
-        // Safety: safe because the cart is preserved, as it is just wrapped.
-        // `replace_cart()` explicitly allows panics.
-        unsafe { self.replace_cart(Rc::new) }
-    }
+    pub fn wrap_cart_in_rc(self) -> Yoke<Y, Rc<C>> { unreachable!() 
+
+
+
+}
     /// Helper function allowing one to wrap the cart type `C` in an `Arc<T>`.
     /// Can be paired with [`Yoke::erase_arc_cart()`], or generally used
     /// to make the [`Yoke`] cloneable.
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
-    pub fn wrap_cart_in_arc(self) -> Yoke<Y, Arc<C>> {
-        // Safety: safe because the cart is preserved, as it is just wrapped.
-        // `replace_cart()` explicitly allows panics.
-        unsafe { self.replace_cart(Arc::new) }
-    }
+    pub fn wrap_cart_in_arc(self) -> Yoke<Y, Arc<C>> { unreachable!() 
+
+
+
+}
 }
 
 impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
@@ -1601,10 +1601,10 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     ///
     /// For an example, see [`EitherCart`].
     #[inline]
-    pub fn wrap_cart_in_either_a<B>(self) -> Yoke<Y, EitherCart<C, B>> {
-        // Safety: safe because the cart is preserved, as it is just wrapped.
-        unsafe { self.replace_cart(EitherCart::A) }
-    }
+    pub fn wrap_cart_in_either_a<B>(self) -> Yoke<Y, EitherCart<C, B>> { unreachable!() 
+
+
+}
     /// Helper function allowing one to wrap the cart type `C` in an [`EitherCart`].
     ///
     /// This function wraps the cart into the `B` variant. To wrap it into the
@@ -1612,10 +1612,10 @@ impl<Y: for<'a> Yokeable<'a>, C> Yoke<Y, C> {
     ///
     /// For an example, see [`EitherCart`].
     #[inline]
-    pub fn wrap_cart_in_either_b<A>(self) -> Yoke<Y, EitherCart<A, C>> {
-        // Safety: safe because the cart is preserved, as it is just wrapped.
-        unsafe { self.replace_cart(EitherCart::B) }
-    }
+    pub fn wrap_cart_in_either_b<A>(self) -> Yoke<Y, EitherCart<A, C>> { unreachable!() 
+
+
+}
 }
 
 /// # Safety docs for `*map_project*()`

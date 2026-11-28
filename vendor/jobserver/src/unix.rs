@@ -45,47 +45,47 @@ pub struct Acquired {
 }
 
 impl Client {
-    pub fn new(mut limit: usize) -> io::Result<Client> {
-        let client = unsafe { Client::mk()? };
+    pub fn new(mut limit: usize) -> io::Result<Client> { unreachable!() 
 
-        // I don't think the character written here matters, but I could be
-        // wrong!
-        const BUFFER: [u8; 128] = [b'|'; 128];
 
-        let mut write = &client.write;
 
-        set_nonblocking(write.as_raw_fd(), true)?;
 
-        while limit > 0 {
-            let n = limit.min(BUFFER.len());
 
-            write.write_all(&BUFFER[..n])?;
-            limit -= n;
-        }
 
-        set_nonblocking(write.as_raw_fd(), false)?;
 
-        Ok(client)
-    }
 
-    unsafe fn mk() -> io::Result<Client> {
-        let mut pipes = [0; 2];
 
-        // Atomically-create-with-cloexec on Linux.
-        #[cfg(target_os = "linux")]
-        if libc::pipe2(pipes.as_mut_ptr(), libc::O_CLOEXEC) == -1 {
-            return Err(io::Error::last_os_error());
-        }
 
-        #[cfg(not(target_os = "linux"))]
-        {
-            cvt(libc::pipe(pipes.as_mut_ptr()))?;
-            drop(set_cloexec(pipes[0], true));
-            drop(set_cloexec(pipes[1], true));
-        }
 
-        Ok(Client::from_fds(pipes[0], pipes[1]))
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    unsafe fn mk() -> io::Result<Client> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) unsafe fn open(s: &str, check_pipe: bool) -> Result<Client, FromEnvErrorInner> {
         if let Some(client) = Self::from_fifo(s)? {
@@ -206,23 +206,23 @@ impl Client {
         }))
     }
 
-    unsafe fn from_fds(read: c_int, write: c_int) -> Client {
-        Client {
-            read: File::from_raw_fd(read),
-            write: File::from_raw_fd(write),
-            creation_arg: ClientCreationArg::Fds { read, write },
-            is_non_blocking: None,
-        }
-    }
+    unsafe fn from_fds(read: c_int, write: c_int) -> Client { unreachable!() 
 
-    pub fn acquire(&self) -> io::Result<Acquired> {
-        // Ignore interrupts and keep trying if that happens
-        loop {
-            if let Some(token) = self.acquire_allow_interrupts()? {
-                return Ok(token);
-            }
-        }
-    }
+
+
+
+
+
+}
+
+    pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Block waiting for a token, returning `None` if we're interrupted with
     /// EINTR.
@@ -339,11 +339,11 @@ impl Client {
         }
     }
 
-    pub fn available(&self) -> io::Result<usize> {
-        let mut len = MaybeUninit::<c_int>::uninit();
-        cvt(unsafe { libc::ioctl(self.read.as_raw_fd(), libc::FIONREAD, len.as_mut_ptr()) })?;
-        Ok(unsafe { len.assume_init() } as usize)
-    }
+    pub fn available(&self) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     pub fn configure(&self, cmd: &mut Command) {
         if matches!(self.creation_arg, ClientCreationArg::Fifo { .. }) {

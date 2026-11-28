@@ -298,11 +298,11 @@ impl CodegenBuilder {
 
 /// The default [`scale_typegen::TypeGeneratorSettings`], subxt is using for generating code.
 /// Useful for emulating subxt's code generation settings from e.g. subxt-explorer.
-pub fn default_subxt_type_gen_settings() -> TypeGeneratorSettings {
-    let crate_path: syn::Path = parse_quote!(::subxt);
-    let derives = default_derives(&crate_path);
-    let substitutes = default_substitutes(&crate_path);
-    subxt_type_gen_settings(derives, substitutes, &crate_path, true)
+pub fn default_subxt_type_gen_settings() -> TypeGeneratorSettings { unreachable!() 
+
+
+
+
 }
 
 fn subxt_type_gen_settings(

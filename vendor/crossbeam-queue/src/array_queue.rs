@@ -233,33 +233,33 @@ impl<T> ArrayQueue<T> {
     /// assert_eq!(q.force_push(30), Some(10));
     /// assert_eq!(q.pop(), Some(20));
     /// ```
-    pub fn force_push(&self, value: T) -> Option<T> {
-        self.push_or_else(value, |v, tail, new_tail, slot| {
-            let head = tail.wrapping_sub(self.one_lap);
-            let new_head = new_tail.wrapping_sub(self.one_lap);
+    pub fn force_push(&self, value: T) -> Option<T> { unreachable!() 
 
-            // Try moving the head.
-            if self
-                .head
-                .compare_exchange_weak(head, new_head, Ordering::SeqCst, Ordering::Relaxed)
-                .is_ok()
-            {
-                // Move the tail.
-                self.tail.store(new_tail, Ordering::SeqCst);
 
-                // Swap the previous value.
-                let old = unsafe { slot.value.get().replace(MaybeUninit::new(v)).assume_init() };
 
-                // Update the stamp.
-                slot.stamp.store(tail + 1, Ordering::Release);
 
-                Err(old)
-            } else {
-                Ok(v)
-            }
-        })
-        .err()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to pop an element from the queue.
     ///
@@ -351,9 +351,9 @@ impl<T> ArrayQueue<T> {
     ///
     /// assert_eq!(q.capacity(), 100);
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.cap
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the queue is empty.
     ///
@@ -368,17 +368,17 @@ impl<T> ArrayQueue<T> {
     /// q.push(1).unwrap();
     /// assert!(!q.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        let head = self.head.load(Ordering::SeqCst);
-        let tail = self.tail.load(Ordering::SeqCst);
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-        // Is the tail lagging one lap behind head?
-        // Is the tail equal to the head?
-        //
-        // Note: If the head changes just before we load the tail, that means there was a moment
-        // when the channel was not empty, so it is safe to just return `false`.
-        tail == head
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the queue is full.
     ///
@@ -393,16 +393,16 @@ impl<T> ArrayQueue<T> {
     /// q.push(1).unwrap();
     /// assert!(q.is_full());
     /// ```
-    pub fn is_full(&self) -> bool {
-        let tail = self.tail.load(Ordering::SeqCst);
-        let head = self.head.load(Ordering::SeqCst);
+    pub fn is_full(&self) -> bool { unreachable!() 
 
-        // Is the head lagging one lap behind tail?
-        //
-        // Note: If the tail changes just before we load the head, that means there was a moment
-        // when the queue was not full, so it is safe to just return `false`.
-        head.wrapping_add(self.one_lap) == tail
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns the number of elements in the queue.
     ///
@@ -420,29 +420,29 @@ impl<T> ArrayQueue<T> {
     /// q.push(20).unwrap();
     /// assert_eq!(q.len(), 2);
     /// ```
-    pub fn len(&self) -> usize {
-        loop {
-            // Load the tail, then load the head.
-            let tail = self.tail.load(Ordering::SeqCst);
-            let head = self.head.load(Ordering::SeqCst);
+    pub fn len(&self) -> usize { unreachable!() 
 
-            // If the tail didn't change, we've got consistent values to work with.
-            if self.tail.load(Ordering::SeqCst) == tail {
-                let hix = head & (self.one_lap - 1);
-                let tix = tail & (self.one_lap - 1);
 
-                return if hix < tix {
-                    tix - hix
-                } else if hix > tix {
-                    self.cap - hix + tix
-                } else if tail == head {
-                    0
-                } else {
-                    self.cap
-                };
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Drop for ArrayQueue<T> {
@@ -485,9 +485,9 @@ impl<T> Drop for ArrayQueue<T> {
 }
 
 impl<T> fmt::Debug for ArrayQueue<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("ArrayQueue { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> IntoIterator for ArrayQueue<T> {
@@ -495,9 +495,9 @@ impl<T> IntoIterator for ArrayQueue<T> {
 
     type IntoIter = IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        IntoIter { value: self }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]
@@ -508,34 +508,34 @@ pub struct IntoIter<T> {
 impl<T> Iterator for IntoIter<T> {
     type Item = T;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let value = &mut self.value;
-        let head = *value.head.get_mut();
-        if value.head.get_mut() != value.tail.get_mut() {
-            let index = head & (value.one_lap - 1);
-            let lap = head & !(value.one_lap - 1);
-            // SAFETY: We have mutable access to this, so we can read without
-            // worrying about concurrency. Furthermore, we know this is
-            // initialized because it is the value pointed at by `value.head`
-            // and this is a non-empty queue.
-            let val = unsafe {
-                debug_assert!(index < value.buffer.len());
-                let slot = value.buffer.get_unchecked_mut(index);
-                slot.value.get().read().assume_init()
-            };
-            let new = if index + 1 < value.cap {
-                // Same lap, incremented index.
-                // Set to `{ lap: lap, index: index + 1 }`.
-                head + 1
-            } else {
-                // One lap forward, index wraps around to zero.
-                // Set to `{ lap: lap.wrapping_add(1), index: 0 }`.
-                lap.wrapping_add(value.one_lap)
-            };
-            *value.head.get_mut() = new;
-            Option::Some(val)
-        } else {
-            Option::None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -121,40 +121,40 @@ impl Error {
 pub(crate) trait TokenTreeExt: Sized {
     fn into_token_tree(self) -> TokenTree;
 
-    fn set_span_recursive(self, span: Span) -> TokenTree {
-        let mut tt = self.into_token_tree();
+    fn set_span_recursive(self, span: Span) -> TokenTree { unreachable!() 
 
-        tt.set_span(span);
-        if let TokenTree::Group(group) = tt {
-            let delim = group.delimiter();
-            let stream = group.stream().set_span_recursive(span);
-            tt = TokenTree::Group(Group::new(delim, stream));
-        }
-        tt.set_span(span);
-        tt
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TokenTreeExt for TokenTree {
-    fn into_token_tree(self) -> TokenTree {
-        self
-    }
+    fn into_token_tree(self) -> TokenTree { unreachable!() 
+
+}
 }
 
 #[allow(dead_code)]
 pub trait TokenStreamExt: Sized {
     fn into_token_stream(self) -> TokenStream;
 
-    fn set_span_recursive(self, span: Span) -> TokenStream {
-        self.into_token_stream()
-            .into_iter()
-            .map(|tt| tt.set_span_recursive(span))
-            .collect()
-    }
+    fn set_span_recursive(self, span: Span) -> TokenStream { unreachable!() 
+
+
+
+
+}
 }
 
 impl TokenStreamExt for TokenStream {
-    fn into_token_stream(self) -> TokenStream {
-        self
-    }
+    fn into_token_stream(self) -> TokenStream { unreachable!() 
+
+}
 }

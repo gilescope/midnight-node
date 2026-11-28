@@ -120,19 +120,19 @@ impl Label {
     }
 
     /// Returns true if this label is the wildcard, '*', label
-    pub fn is_wildcard(&self) -> bool {
-        self.as_bytes() == WILDCARD
-    }
+    pub fn is_wildcard(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the lenght in bytes of this label
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// True if the label contains no characters
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the raw bytes of the label, this is good for writing to the wire.
     ///
@@ -142,9 +142,9 @@ impl Label {
     }
 
     /// Performs the equivalence operation disregarding case
-    pub fn eq_ignore_ascii_case(&self, other: &Self) -> bool {
-        self.0.eq_ignore_ascii_case(&other.0)
-    }
+    pub fn eq_ignore_ascii_case(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// compares with the other label, ignoring case
     pub fn cmp_with_f<F: LabelCmp>(&self, other: &Self) -> Ordering {
@@ -162,20 +162,20 @@ impl Label {
     }
 
     /// Performs the conversion to utf8 from IDNA as necessary, see `fmt` for more details
-    pub fn to_utf8(&self) -> String {
-        format!("{self}")
-    }
+    pub fn to_utf8(&self) -> String { unreachable!() 
+
+}
 
     /// Converts this label to safe ascii, escaping characters as necessary
     ///
     /// If this is an IDNA, punycode, label, then the xn-- prefix will be maintained as ascii
-    pub fn to_ascii(&self) -> String {
-        let mut ascii = String::with_capacity(self.as_bytes().len());
+    pub fn to_ascii(&self) -> String { unreachable!() 
 
-        self.write_ascii(&mut ascii)
-            .expect("should never fail to write a new string");
-        ascii
-    }
+
+
+
+
+}
 
     /// Writes this label to safe ascii, escaping characters as necessary
     pub fn write_ascii<W: Write>(&self, f: &mut W) -> Result<(), fmt::Error> {
@@ -213,9 +213,9 @@ impl Label {
 }
 
 impl AsRef<[u8]> for Label {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl Borrow<[u8]> for Label {
@@ -271,21 +271,21 @@ impl Debug for Label {
 }
 
 impl PartialEq<Self> for Label {
-    fn eq(&self, other: &Self) -> bool {
-        self.eq_ignore_ascii_case(other)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Self> for Label {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Label {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.cmp_with_f::<CaseInsensitive>(other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Hash for Label {
@@ -309,9 +309,9 @@ pub trait LabelCmp {
 pub(super) struct CaseSensitive;
 
 impl LabelCmp for CaseSensitive {
-    fn cmp_u8(l: u8, r: u8) -> Ordering {
-        l.cmp(&r)
-    }
+    fn cmp_u8(l: u8, r: u8) -> Ordering { unreachable!() 
+
+}
 }
 
 /// For case insensitive comparisons
@@ -330,9 +330,9 @@ pub trait IntoLabel: Sized {
 }
 
 impl IntoLabel for &Label {
-    fn into_label(self) -> ProtoResult<Label> {
-        Ok(self.clone())
-    }
+    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
+
+}
 }
 
 impl IntoLabel for Label {
@@ -342,15 +342,15 @@ impl IntoLabel for Label {
 }
 
 impl IntoLabel for &str {
-    fn into_label(self) -> ProtoResult<Label> {
-        Label::from_utf8(self)
-    }
+    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
+
+}
 }
 
 impl IntoLabel for String {
-    fn into_label(self) -> ProtoResult<Label> {
-        Label::from_utf8(&self)
-    }
+    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
+
+}
 }
 
 impl IntoLabel for &[u8] {
@@ -360,9 +360,9 @@ impl IntoLabel for &[u8] {
 }
 
 impl IntoLabel for Vec<u8> {
-    fn into_label(self) -> ProtoResult<Label> {
-        Label::from_raw_bytes(&self)
-    }
+    fn into_label(self) -> ProtoResult<Label> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

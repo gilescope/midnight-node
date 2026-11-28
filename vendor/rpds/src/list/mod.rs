@@ -136,16 +136,16 @@ pub type ListSync<T> = List<T, ArcTK>;
 
 impl<T> ListSync<T> {
     #[must_use]
-    pub fn new_sync() -> ListSync<T> {
-        List::new_with_ptr_kind()
-    }
+    pub fn new_sync() -> ListSync<T> { unreachable!() 
+
+}
 }
 
 impl<T> List<T> {
     #[must_use]
-    pub fn new() -> List<T> {
-        List::new_with_ptr_kind()
-    }
+    pub fn new() -> List<T> { unreachable!() 
+
+}
 }
 
 impl<T, P> List<T, P>
@@ -163,16 +163,16 @@ where
     }
 
     #[must_use]
-    pub fn last(&self) -> Option<&T> {
-        self.last.as_ref().map(Borrow::borrow)
-    }
+    pub fn last(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn drop_first(&self) -> Option<List<T, P>> {
-        let mut new_list = self.clone();
+    pub fn drop_first(&self) -> Option<List<T, P>> { unreachable!() 
 
-        if new_list.drop_first_mut() { Some(new_list) } else { None }
-    }
+
+
+}
 
     pub fn drop_first_mut(&mut self) -> bool {
         self.head.take().is_some_and(|h| {
@@ -199,51 +199,51 @@ where
     }
 
     #[must_use]
-    pub fn push_front(&self, v: T) -> List<T, P> {
-        let mut new_list = self.clone();
+    pub fn push_front(&self, v: T) -> List<T, P> { unreachable!() 
 
-        new_list.push_front_mut(v);
 
-        new_list
-    }
+
+
+
+}
 
     pub fn push_front_mut(&mut self, v: T) {
         self.push_front_ptr_mut(SharedPointer::new(v));
     }
 
     #[must_use]
-    pub fn reverse(&self) -> List<T, P> {
-        let mut new_list = List::new_with_ptr_kind();
+    pub fn reverse(&self) -> List<T, P> { unreachable!() 
 
-        // It is significantly faster to re-implement this here than to clone and call
-        // `reverse_mut()`.  The reason is that since this is a linear data structure all nodes will
-        // need to be cloned given that the ref count would be greater than one.
 
-        for v in self.iter_ptr() {
-            new_list.push_front_ptr_mut(SharedPointer::clone(v));
-        }
 
-        new_list
-    }
 
-    pub fn reverse_mut(&mut self) {
-        self.last = self.head.as_ref().map(|next| SharedPointer::clone(&next.value));
 
-        let mut prev: Option<SharedPointer<Node<T, P>, P>> = None;
-        let mut current: Option<SharedPointer<Node<T, P>, P>> = self.head.take();
 
-        while let Some(mut curr_ptr) = current {
-            let curr = SharedPointer::make_mut(&mut curr_ptr);
-            let curr_next = curr.next.take();
 
-            curr.next = prev.take();
 
-            current = curr_next;
-            prev = Some(curr_ptr);
-        }
 
-        self.head = prev;
-    }
+
+
+}
+
+    pub fn reverse_mut(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
     #[inline]
@@ -284,9 +284,9 @@ impl<T, P> Default for List<T, P>
 where
     P: SharedPointerKind,
 {
-    fn default() -> List<T, P> {
-        List::new_with_ptr_kind()
-    }
+    fn default() -> List<T, P> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq, P, PO> PartialEq<List<T, PO>> for List<T, P>
@@ -294,9 +294,9 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &List<T, PO>) -> bool {
-        self.length == other.length && self.iter().eq(other.iter())
-    }
+    fn eq(&self, other: &List<T, PO>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq, P> Eq for List<T, P> where P: SharedPointerKind {}
@@ -306,33 +306,33 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn partial_cmp(&self, other: &List<T, PO>) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &List<T, PO>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, P> Ord for List<T, P>
 where
     P: SharedPointerKind,
 {
-    fn cmp(&self, other: &List<T, P>) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &List<T, P>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Hash, P> Hash for List<T, P>
 where
     P: SharedPointerKind,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        // Add the hash of length so that if two collections are added one after the other it doesn't
-        // hash to the same thing as a single collection with the same elements in the same order.
-        self.len().hash(state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        for e in self {
-            e.hash(state);
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Clone for List<T, P>
@@ -348,21 +348,21 @@ impl<T: Display, P> Display for List<T, P>
 where
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("[")?;
 
-        for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str("]")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> IntoIterator for &'a List<T, P>
@@ -372,32 +372,32 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T, P>;
 
-    fn into_iter(self) -> Iter<'a, T, P> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P> FromIterator<T> for List<T, P>
 where
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> List<T, P> {
-        let iter = into_iter.into_iter();
-        let (min_size, max_size_hint) = iter.size_hint();
-        let mut vec: Vec<T> = Vec::with_capacity(max_size_hint.unwrap_or(min_size));
+    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> List<T, P> { unreachable!() 
 
-        for e in iter {
-            vec.push(e);
-        }
 
-        let mut list: List<T, P> = List::new_with_ptr_kind();
 
-        for e in vec.into_iter().rev() {
-            list.push_front_mut(e);
-        }
 
-        list
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Drop the list iteratively to prevent stack overflow.
@@ -455,9 +455,9 @@ where
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.length, Some(self.length))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T, P> ExactSizeIterator for IterPtr<'_, T, P> where P: SharedPointerKind {}
@@ -475,9 +475,9 @@ pub mod serde {
         T: Serialize,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            serializer.collect_seq(self)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P> Deserialize<'de> for List<T, P>
@@ -485,10 +485,10 @@ pub mod serde {
         T: Deserialize<'de>,
         P: SharedPointerKind,
     {
-        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<List<T, P>, D::Error> {
-            deserializer
-                .deserialize_seq(ListVisitor { _phantom_t: PhantomData, _phantom_p: PhantomData })
-        }
+        fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<List<T, P>, D::Error> { unreachable!() 
+
+
+}
     }
 
     struct ListVisitor<T, P> {
@@ -503,32 +503,32 @@ pub mod serde {
     {
         type Value = List<T, P>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a sequence")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<List<T, P>, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let mut vec: Vec<T> = if let Some(capacity) = seq.size_hint() {
-                Vec::with_capacity(capacity)
-            } else {
-                Vec::new()
-            };
+        { unreachable!() 
 
-            while let Some(value) = seq.next_element()? {
-                vec.push(value);
-            }
 
-            let mut list: List<T, P> = List::new_with_ptr_kind();
 
-            for value in vec.into_iter().rev() {
-                list.push_front_mut(value);
-            }
 
-            Ok(list)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 

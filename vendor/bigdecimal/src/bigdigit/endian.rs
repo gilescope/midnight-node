@@ -45,14 +45,14 @@ pub(crate) trait Endianness: Copy + Clone + Default + fmt::Debug {
         digits: &mut [R::Base],
         carry: &mut R::Base,
         idx: usize,
-    ) {
-        for dest in Self::iter_slice_mut(digits).skip(idx) {
-            R::addassign_carry(dest, carry);
-            if carry.is_zero() {
-                return;
-            }
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
     fn addassign_carry_into_slice_at<R: RadixType>(
@@ -85,9 +85,9 @@ pub(crate) trait Endianness: Copy + Clone + Default + fmt::Debug {
     fn strip_significant_zeros<D: Copy + Zero>(digits: &mut Vec<D>);
 
     /// return number of consecutive zeros starting at significant
-    fn count_significant_zeros<D: Zero>(digits: &[D]) -> usize {
-        Self::iter_slice(digits).rev().position(|d| !d.is_zero()).unwrap_or(digits.len())
-    }
+    fn count_significant_zeros<D: Zero>(digits: &[D]) -> usize { unreachable!() 
+
+}
 
     /// Remove 'n' insignificant digits from the vector, and MAY remove leading significant zeros
     fn remove_insignificant_digits<D: Zero + Copy>(digits: &mut Vec<D>, n: usize);
@@ -148,113 +148,113 @@ impl Endianness for BigEndian {
     }
 
     #[cfg(not(rustc_1_75))]
-    fn into_iter<'a, D: 'a>(digits: Vec<D>) -> LittleEndianBigDigitIter<'a, D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.into_iter().rev()),
-        }
-    }
+    fn into_iter<'a, D: 'a>(digits: Vec<D>) -> LittleEndianBigDigitIter<'a, D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
-    fn iter_slice<D>(digits: &[D]) -> LittleEndianBigDigitIter<'_, &D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.iter().rev()),
-        }
-    }
+    fn iter_slice<D>(digits: &[D]) -> LittleEndianBigDigitIter<'_, &D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
-    fn iter_slice_mut<D>(digits: &mut [D]) -> LittleEndianBigDigitIter<'_, &mut D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.iter_mut().rev()),
-        }
-    }
+    fn iter_slice_mut<D>(digits: &mut [D]) -> LittleEndianBigDigitIter<'_, &mut D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
     fn addassign_carry_into_slice_at<R: RadixType>(
         digits: &mut [R::Base],
         carry: &mut R::Base,
         idx: usize,
-    ) {
-        for dest in digits.iter_mut().rev().skip(idx) {
-            R::addassign_carry(dest, carry);
-            if carry.is_zero() {
-                return;
-            }
-        }
-    }
+    ) { unreachable!() 
 
-    fn push_significant_digit<D>(digits: &mut Vec<D>, d: D) {
-        digits.insert(0, d);
-    }
 
-    fn split_least_significant<D>(digits: &[D], count: usize) -> (&[D], &[D]) {
-        let (hi, lo) = digits.split_at(digits.len() - count);
-        (lo, hi)
-    }
 
-    fn split_least_significant_mut<D>(digits: &mut [D], count: usize) -> (&mut [D], &mut [D]) {
-        let (hi, lo) = digits.split_at_mut(digits.len() - count);
-        (lo, hi)
-    }
 
-    fn split_most_significant_digit<D: Copy + Zero>(digits: &[D]) -> (D, &[D]) {
-        digits.split_first().map(|(&d, r)| (d, r)).unwrap_or((Zero::zero(), &[]))
-    }
 
-    fn strip_significant_zeros<D: Copy + Zero>(digits: &mut Vec<D>) {
-        if let Some(idx) = digits.iter().position(|d| !d.is_zero()) {
-            digits.copy_within(idx.., 0);
-            digits.truncate(digits.len() - idx);
-        } else {
-            digits.clear();
-        }
-    }
 
-    fn split_significant_zeros<D: Zero>(digits: &[D]) -> (&[D], &[D]) {
-        if let Some(idx) = digits.iter().position(|d| !d.is_zero()) {
-            let (sig_zeros, digits) = digits.split_at(idx);
-            (digits, sig_zeros)
-        } else {
-            (&[], digits)
-        }
-    }
+}
 
-    fn remove_insignificant_digits<D: Zero + Copy>(digits: &mut Vec<D>, n: usize) {
-        // TODO: Does truncate need - 1?
-        digits.truncate(digits.len() - n);
-    }
+    fn push_significant_digit<D>(digits: &mut Vec<D>, d: D) { unreachable!() 
 
-    fn reorder_le_digits<D: Copy>(digits: &mut [D]) {
-        digits.reverse()
-    }
+}
 
-    fn reorder_be_vec<D: Zero + Copy>(digits: &mut Vec<D>) {
-        match digits.iter().position(|&d| !d.is_zero()) {
-            Some(0) => {}
-            Some(idx) => {
-                digits.copy_within(idx.., 0);
-                digits.truncate(digits.len() - idx);
-            }
-            None => digits.clear(),
-        }
-    }
+    fn split_least_significant<D>(digits: &[D], count: usize) -> (&[D], &[D]) { unreachable!() 
 
-    fn rotate_trailing_le_digits_at<D: Copy>(digits: &mut [D], idx: usize) {
-        Self::reorder_le_digits(&mut digits[idx..]);
-        digits.rotate_left(idx);
-    }
 
-    fn bigint_to_digits(n: &num_bigint::BigUint) -> Vec<u8> {
-        n.to_radix_be(10)
-    }
+}
 
-    fn biguint_from_digits(n: &[u8]) -> Option<num_bigint::BigUint> {
-        num_bigint::BigUint::from_radix_be(n, 10)
-    }
+    fn split_least_significant_mut<D>(digits: &mut [D], count: usize) -> (&mut [D], &mut [D]) { unreachable!() 
 
-    fn fill_vec_with_u128<R: RadixType>(vec: &mut Vec<R::Base>, n: u128) {
-        LittleEndian::fill_vec_with_u128::<R>(vec, n);
-        vec.reverse();
-    }
+
+}
+
+    fn split_most_significant_digit<D: Copy + Zero>(digits: &[D]) -> (D, &[D]) { unreachable!() 
+
+}
+
+    fn strip_significant_zeros<D: Copy + Zero>(digits: &mut Vec<D>) { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn split_significant_zeros<D: Zero>(digits: &[D]) -> (&[D], &[D]) { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn remove_insignificant_digits<D: Zero + Copy>(digits: &mut Vec<D>, n: usize) { unreachable!() 
+
+
+}
+
+    fn reorder_le_digits<D: Copy>(digits: &mut [D]) { unreachable!() 
+
+}
+
+    fn reorder_be_vec<D: Zero + Copy>(digits: &mut Vec<D>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
+
+    fn rotate_trailing_le_digits_at<D: Copy>(digits: &mut [D], idx: usize) { unreachable!() 
+
+
+}
+
+    fn bigint_to_digits(n: &num_bigint::BigUint) -> Vec<u8> { unreachable!() 
+
+}
+
+    fn biguint_from_digits(n: &[u8]) -> Option<num_bigint::BigUint> { unreachable!() 
+
+}
+
+    fn fill_vec_with_u128<R: RadixType>(vec: &mut Vec<R::Base>, n: u128) { unreachable!() 
+
+
+}
 }
 
 
@@ -277,127 +277,127 @@ impl Endianness for LittleEndian {
     }
 
     #[cfg(not(rustc_1_75))]
-    fn into_iter<'a, D: 'a>(digits: Vec<D>) -> LittleEndianBigDigitIter<'a, D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.into_iter()),
-        }
-    }
+    fn into_iter<'a, D: 'a>(digits: Vec<D>) -> LittleEndianBigDigitIter<'a, D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
-    fn iter_slice<D>(digits: &[D]) -> LittleEndianBigDigitIter<'_, &D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.iter()),
-        }
-    }
+    fn iter_slice<D>(digits: &[D]) -> LittleEndianBigDigitIter<'_, &D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
-    fn iter_slice_mut<D>(digits: &mut [D]) -> LittleEndianBigDigitIter<'_, &mut D> {
-        LittleEndianBigDigitIter {
-            digits: Box::new(digits.into_iter()),
-        }
-    }
+    fn iter_slice_mut<D>(digits: &mut [D]) -> LittleEndianBigDigitIter<'_, &mut D> { unreachable!() 
+
+
+
+}
 
     #[cfg(not(rustc_1_75))]
     fn addassign_carry_into_slice_at<R: RadixType>(
         digits: &mut [R::Base],
         carry: &mut R::Base,
         idx: usize,
-    ) {
-        for dest in digits.iter_mut().skip(idx) {
-            R::addassign_carry(dest, carry);
-            if carry.is_zero() {
-                return;
-            }
-        }
-    }
+    ) { unreachable!() 
 
-    fn push_significant_digit<D>(digits: &mut Vec<D>, d: D) {
-        digits.push(d);
-    }
 
-    fn split_least_significant<D>(digits: &[D], count: usize) -> (&[D], &[D]) {
-        digits.split_at(count)
-    }
 
-    fn split_least_significant_mut<D>(digits: &mut [D], count: usize) -> (&mut [D], &mut [D]) {
-        digits.split_at_mut(count)
-    }
 
-    fn split_most_significant_digit<D: Copy + Zero>(digits: &[D]) -> (D, &[D]) {
-        digits.split_last().map(|(&d, r)| (d, r)).unwrap_or((Zero::zero(), &[]))
-    }
 
-    fn strip_significant_zeros<D: Zero>(digits: &mut Vec<D>) {
-        if let Some(idx) = digits.iter().rposition(|d| !d.is_zero()) {
-            digits.truncate(idx + 1);
-        } else {
-            digits.clear();
-        }
-    }
 
-    fn split_significant_zeros<D: Zero>(digits: &[D]) -> (&[D], &[D]) {
-        if let Some(idx) = digits.iter().rposition(|d| !d.is_zero()) {
-            let (digits, sig_zeros) = digits.split_at(idx);
-            (digits, sig_zeros)
-        } else {
-            (&[], digits)
-        }
-    }
+}
 
-    fn remove_insignificant_digits<D: Zero + Copy>(digits: &mut Vec<D>, n: usize) {
-        let last_nonzero_idx = digits.iter().rposition(|&d| !d.is_zero());
+    fn push_significant_digit<D>(digits: &mut Vec<D>, d: D) { unreachable!() 
 
-        match (last_nonzero_idx, n > digits.len()) {
-            (Some(idx), false) => {
-                digits.copy_within(n..=idx, 0);
-                digits.truncate(idx - n + 1);
-            }
-            _ => {
-                digits.clear();
-            }
-        }
-    }
+}
 
-    fn reorder_be_vec<D: Zero + Copy>(digits: &mut Vec<D>) {
-        match digits.iter().position(|&d| !d.is_zero()) {
-            None => digits.clear(),
-            Some(idx) => {
-                digits.copy_within(idx.., 0);
-                digits.truncate(digits.len() - idx);
-                digits.reverse();
-            }
-        }
-    }
+    fn split_least_significant<D>(digits: &[D], count: usize) -> (&[D], &[D]) { unreachable!() 
 
-    #[allow(unused_variables)]
-    fn reorder_le_digits<D: Copy>(digits: &mut [D]) {
-        //no-op
-    }
+}
+
+    fn split_least_significant_mut<D>(digits: &mut [D], count: usize) -> (&mut [D], &mut [D]) { unreachable!() 
+
+}
+
+    fn split_most_significant_digit<D: Copy + Zero>(digits: &[D]) -> (D, &[D]) { unreachable!() 
+
+}
+
+    fn strip_significant_zeros<D: Zero>(digits: &mut Vec<D>) { unreachable!() 
+
+
+
+
+
+}
+
+    fn split_significant_zeros<D: Zero>(digits: &[D]) -> (&[D], &[D]) { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn remove_insignificant_digits<D: Zero + Copy>(digits: &mut Vec<D>, n: usize) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn reorder_be_vec<D: Zero + Copy>(digits: &mut Vec<D>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[allow(unused_variables)]
-    fn rotate_trailing_le_digits_at<D: Copy>(digits: &mut [D], idx: usize) {
-        //no-op
-    }
+    fn reorder_le_digits<D: Copy>(digits: &mut [D]) { unreachable!() 
 
-    fn bigint_to_digits(n: &num_bigint::BigUint) -> Vec<u8> {
-        n.to_radix_le(10)
-    }
+}
 
-    fn biguint_from_digits(n: &[u8]) -> Option<num_bigint::BigUint> {
-        num_bigint::BigUint::from_radix_le(n, 10)
-    }
+    #[allow(unused_variables)]
+    fn rotate_trailing_le_digits_at<D: Copy>(digits: &mut [D], idx: usize) { unreachable!() 
 
-    fn fill_vec_with_u128<R: RadixType>(vec: &mut Vec<R::Base>, mut n: u128) {
-        let base = R::RADIX.to_u128().unwrap();
-        vec.clear();
+}
 
-        while !n.is_zero() {
-            let (hi, lo) = num_integer::div_rem(n, base);
-            let lo = R::Base::from_u128(lo).unwrap();
-            vec.push(lo);
-            n = hi;
-        }
-    }
+    fn bigint_to_digits(n: &num_bigint::BigUint) -> Vec<u8> { unreachable!() 
+
+}
+
+    fn biguint_from_digits(n: &[u8]) -> Option<num_bigint::BigUint> { unreachable!() 
+
+}
+
+    fn fill_vec_with_u128<R: RadixType>(vec: &mut Vec<R::Base>, mut n: u128) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Abstraction over fixed-size little-endian bigdigit iterators
@@ -425,27 +425,27 @@ pub(crate) struct LittleEndianBigDigitIter<'a, D> {
 impl<D> Iterator for LittleEndianBigDigitIter<'_, D> {
     type Item = D;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.digits.next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.digits.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(not(rustc_1_75))]
 impl<D> DoubleEndedIterator for LittleEndianBigDigitIter<'_, D> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.digits.next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 #[cfg(not(rustc_1_75))]
 impl<D> ExactSizeIterator for LittleEndianBigDigitIter<'_, D> {
-    fn len(&self) -> usize {
-        self.digits.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 

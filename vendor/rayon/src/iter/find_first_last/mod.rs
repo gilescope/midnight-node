@@ -31,31 +31,31 @@ enum MatchPosition {
 
 /// Returns true if pos1 is a better match than pos2 according to MatchPosition
 #[inline]
-fn better_position(pos1: usize, pos2: usize, mp: MatchPosition) -> bool {
-    match mp {
-        MatchPosition::Leftmost => pos1 < pos2,
-        MatchPosition::Rightmost => pos1 > pos2,
-    }
+fn better_position(pos1: usize, pos2: usize, mp: MatchPosition) -> bool { unreachable!() 
+
+
+
+
 }
 
 pub(super) fn find_first<I, P>(pi: I, find_op: P) -> Option<I::Item>
 where
     I: ParallelIterator,
     P: Fn(&I::Item) -> bool + Sync,
-{
-    let best_found = AtomicUsize::new(usize::MAX);
-    let consumer = FindConsumer::new(&find_op, MatchPosition::Leftmost, &best_found);
-    pi.drive_unindexed(consumer)
+{ unreachable!() 
+
+
+
 }
 
 pub(super) fn find_last<I, P>(pi: I, find_op: P) -> Option<I::Item>
 where
     I: ParallelIterator,
     P: Fn(&I::Item) -> bool + Sync,
-{
-    let best_found = AtomicUsize::new(0);
-    let consumer = FindConsumer::new(&find_op, MatchPosition::Rightmost, &best_found);
-    pi.drive_unindexed(consumer)
+{ unreachable!() 
+
+
+
 }
 
 struct FindConsumer<'p, P> {
@@ -67,22 +67,22 @@ struct FindConsumer<'p, P> {
 }
 
 impl<'p, P> FindConsumer<'p, P> {
-    fn new(find_op: &'p P, match_position: MatchPosition, best_found: &'p AtomicUsize) -> Self {
-        FindConsumer {
-            find_op,
-            lower_bound: Cell::new(0),
-            upper_bound: usize::MAX,
-            match_position,
-            best_found,
-        }
-    }
+    fn new(find_op: &'p P, match_position: MatchPosition, best_found: &'p AtomicUsize) -> Self { unreachable!() 
 
-    fn current_index(&self) -> usize {
-        match self.match_position {
-            MatchPosition::Leftmost => self.lower_bound.get(),
-            MatchPosition::Rightmost => self.upper_bound,
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn current_index(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'p, T, P> Consumer<T> for FindConsumer<'p, P>
@@ -94,36 +94,36 @@ where
     type Reducer = FindReducer;
     type Result = Option<T>;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) {
-        let dir = self.match_position;
-        (
-            self.split_off_left(),
-            self,
-            FindReducer {
-                match_position: dir,
-            },
-        )
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FindFolder {
-            find_op: self.find_op,
-            boundary: self.current_index(),
-            match_position: self.match_position,
-            best_found: self.best_found,
-            item: None,
-        }
-    }
 
-    fn full(&self) -> bool {
-        // can stop consuming if the best found index so far is *strictly*
-        // better than anything this consumer will find
-        better_position(
-            self.best_found.load(Ordering::Relaxed),
-            self.current_index(),
-            self.match_position,
-        )
-    }
+
+
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'p, T, P> UnindexedConsumer<T> for FindConsumer<'p, P>
@@ -131,36 +131,36 @@ where
     T: Send,
     P: Fn(&T) -> bool + Sync,
 {
-    fn split_off_left(&self) -> Self {
-        // Upper bound for one consumer will be lower bound for the other. This
-        // overlap is okay, because only one of the bounds will be used for
-        // comparing against best_found; the other is kept only to be able to
-        // divide the range in half.
-        //
-        // When the resolution of usize has been exhausted (i.e. when
-        // upper_bound = lower_bound), both results of this split will have the
-        // same range. When that happens, we lose the ability to tell one
-        // consumer to stop working when the other finds a better match, but the
-        // reducer ensures that the best answer is still returned (see the test
-        // above).
-        let old_lower_bound = self.lower_bound.get();
-        let median = old_lower_bound + ((self.upper_bound - old_lower_bound) / 2);
-        self.lower_bound.set(median);
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-        FindConsumer {
-            find_op: self.find_op,
-            lower_bound: Cell::new(old_lower_bound),
-            upper_bound: median,
-            match_position: self.match_position,
-            best_found: self.best_found,
-        }
-    }
 
-    fn to_reducer(&self) -> Self::Reducer {
-        FindReducer {
-            match_position: self.match_position,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+
+
+}
 }
 
 struct FindFolder<'p, T, P> {
@@ -174,46 +174,46 @@ struct FindFolder<'p, T, P> {
 impl<'p, P: 'p + Fn(&T) -> bool, T> Folder<T> for FindFolder<'p, T, P> {
     type Result = Option<T>;
 
-    fn consume(mut self, item: T) -> Self {
-        let found_best_in_range = match self.match_position {
-            MatchPosition::Leftmost => self.item.is_some(),
-            MatchPosition::Rightmost => false,
-        };
+    fn consume(mut self, item: T) -> Self { unreachable!() 
 
-        if !found_best_in_range && (self.find_op)(&item) {
-            // Update the best found index if ours is better.
-            let update =
-                self.best_found
-                    .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
-                        better_position(self.boundary, current, self.match_position)
-                            .then_some(self.boundary)
-                    });
 
-            // Save this item if our index was better or equal.
-            if update.is_ok() || update == Err(self.boundary) {
-                self.item = Some(item);
-            }
-        }
-        self
-    }
 
-    fn complete(self) -> Self::Result {
-        self.item
-    }
 
-    fn full(&self) -> bool {
-        let found_best_in_range = match self.match_position {
-            MatchPosition::Leftmost => self.item.is_some(),
-            MatchPosition::Rightmost => false,
-        };
 
-        found_best_in_range
-            || better_position(
-                self.best_found.load(Ordering::Relaxed),
-                self.boundary,
-                self.match_position,
-            )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct FindReducer {
@@ -221,10 +221,10 @@ struct FindReducer {
 }
 
 impl<T> Reducer<Option<T>> for FindReducer {
-    fn reduce(self, left: Option<T>, right: Option<T>) -> Option<T> {
-        match self.match_position {
-            MatchPosition::Leftmost => left.or(right),
-            MatchPosition::Rightmost => right.or(left),
-        }
-    }
+    fn reduce(self, left: Option<T>, right: Option<T>) -> Option<T> { unreachable!() 
+
+
+
+
+}
 }

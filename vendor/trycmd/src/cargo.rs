@@ -27,8 +27,8 @@ pub use snapbox::cmd::cargo_bins;
 pub fn compile_example<'a>(
     target_name: &str,
     args: impl IntoIterator<Item = &'a str>,
-) -> crate::schema::Bin {
-    snapbox::cmd::compile_example(target_name, args).into()
+) -> crate::schema::Bin { unreachable!() 
+
 }
 
 /// Prepare all examples for testing

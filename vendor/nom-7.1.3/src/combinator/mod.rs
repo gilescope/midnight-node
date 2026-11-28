@@ -32,8 +32,8 @@ pub fn rest<T, E: ParseError<T>>(input: T) -> IResult<T, T, E>
 where
   T: Slice<RangeFrom<usize>>,
   T: InputLength,
-{
-  Ok((input.slice(input.input_len()..), input))
+{ unreachable!() 
+
 }
 
 /// Return the length of the remaining input.
@@ -48,9 +48,9 @@ where
 pub fn rest_len<T, E: ParseError<T>>(input: T) -> IResult<T, usize, E>
 where
   T: InputLength,
-{
-  let len = input.input_len();
-  Ok((input, len))
+{ unreachable!() 
+
+
 }
 
 /// Maps a function on the result of a parser.
@@ -330,13 +330,13 @@ where
 /// assert_eq!(parser(""), Ok(("", "")));
 /// # }
 /// ```
-pub fn eof<I: InputLength + Clone, E: ParseError<I>>(input: I) -> IResult<I, I, E> {
-  if input.input_len() == 0 {
-    let clone = input.clone();
-    Ok((input, clone))
-  } else {
-    Err(Err::Error(E::from_error_kind(input, ErrorKind::Eof)))
-  }
+pub fn eof<I: InputLength + Clone, E: ParseError<I>>(input: I) -> IResult<I, I, E> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Transforms Incomplete into `Error`.
@@ -701,12 +701,12 @@ pub fn iterator<Input, Output, Error, F>(input: Input, f: F) -> ParserIterator<I
 where
   F: Parser<Input, Output, Error>,
   Error: ParseError<Input>,
-{
-  ParserIterator {
-    iterator: f,
-    input,
-    state: Some(State::Running),
-  }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Main structure associated to the [iterator] function.
@@ -718,13 +718,13 @@ pub struct ParserIterator<I, E, F> {
 
 impl<I: Clone, E, F> ParserIterator<I, E, F> {
   /// Returns the remaining input if parsing was successful, or the error if we encountered an error.
-  pub fn finish(mut self) -> IResult<I, (), E> {
-    match self.state.take().unwrap() {
-      State::Running | State::Done => Ok((self.input, ())),
-      State::Failure(e) => Err(Err::Failure(e)),
-      State::Incomplete(i) => Err(Err::Incomplete(i)),
-    }
-  }
+  pub fn finish(mut self) -> IResult<I, (), E> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, Input, Output, Error, F> core::iter::Iterator for &'a mut ParserIterator<Input, Error, F>
@@ -734,33 +734,33 @@ where
 {
   type Item = Output;
 
-  fn next(&mut self) -> Option<Self::Item> {
-    if let State::Running = self.state.take().unwrap() {
-      let input = self.input.clone();
+  fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-      match (self.iterator)(input) {
-        Ok((i, o)) => {
-          self.input = i;
-          self.state = Some(State::Running);
-          Some(o)
-        }
-        Err(Err::Error(_)) => {
-          self.state = Some(State::Done);
-          None
-        }
-        Err(Err::Failure(e)) => {
-          self.state = Some(State::Failure(e));
-          None
-        }
-        Err(Err::Incomplete(i)) => {
-          self.state = Some(State::Incomplete(i));
-          None
-        }
-      }
-    } else {
-      None
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 enum State<E> {
@@ -804,6 +804,6 @@ pub fn success<I, O: Clone, E: ParseError<I>>(val: O) -> impl Fn(I) -> IResult<I
 /// let s = "string";
 /// assert_eq!(fail::<_, &str, _>(s), Err(Err::Error((s, ErrorKind::Fail))));
 /// ```
-pub fn fail<I, O, E: ParseError<I>>(i: I) -> IResult<I, O, E> {
-  Err(Err::Error(E::from_error_kind(i, ErrorKind::Fail)))
+pub fn fail<I, O, E: ParseError<I>>(i: I) -> IResult<I, O, E> { unreachable!() 
+
 }

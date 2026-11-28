@@ -91,11 +91,11 @@ where
     pub fn from_row_iterator_generic<I>(nrows: R, ncols: C, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        Self::from_data(DefaultAllocator::allocate_from_row_iterator(
-            nrows, ncols, iter,
-        ))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a matrix with its elements filled with the components provided by a slice in
     /// row-major order.
@@ -137,20 +137,20 @@ where
     pub fn from_fn_generic<F>(nrows: R, ncols: C, mut f: F) -> Self
     where
         F: FnMut(usize, usize) -> T,
-    {
-        let mut res = Matrix::uninit(nrows, ncols);
+    { unreachable!() 
 
-        unsafe {
-            for j in 0..ncols.value() {
-                for i in 0..nrows.value() {
-                    *res.get_unchecked_mut((i, j)) = MaybeUninit::new(f(i, j));
-                }
-            }
 
-            // SAFETY: the result has been fully initialized above.
-            res.assume_init()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new identity matrix.
     ///
@@ -190,19 +190,19 @@ where
     pub fn from_partial_diagonal_generic(nrows: R, ncols: C, elts: &[T]) -> Self
     where
         T: Zero,
-    {
-        let mut res = Self::zeros_generic(nrows, ncols);
-        assert!(
-            elts.len() <= crate::min(nrows.value(), ncols.value()),
-            "Too many diagonal elements provided."
-        );
+    { unreachable!() 
 
-        for (i, elt) in elts.iter().enumerate() {
-            unsafe { *res.get_unchecked_mut((i, i)) = elt.clone() }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds a new matrix from its rows.
     ///
@@ -224,27 +224,27 @@ where
     pub fn from_rows<SB>(rows: &[Matrix<T, Const<1>, C, SB>]) -> Self
     where
         SB: RawStorage<T, Const<1>, C>,
-    {
-        assert!(!rows.is_empty(), "At least one row must be given.");
-        let nrows = R::try_to_usize().unwrap_or(rows.len());
-        let ncols = rows[0].len();
-        assert!(
-            rows.len() == nrows,
-            "Invalid number of rows provided to build this matrix."
-        );
+    { unreachable!() 
 
-        if C::try_to_usize().is_none() {
-            assert!(
-                rows.iter().all(|r| r.len() == ncols),
-                "The provided rows must all have the same dimension."
-            );
-        }
 
-        // TODO: optimize that.
-        Self::from_fn_generic(R::from_usize(nrows), C::from_usize(ncols), |i, j| {
-            rows[i][(0, j)].clone()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds a new matrix from its columns.
     ///
@@ -266,27 +266,27 @@ where
     pub fn from_columns<SB>(columns: &[Vector<T, R, SB>]) -> Self
     where
         SB: RawStorage<T, R>,
-    {
-        assert!(!columns.is_empty(), "At least one column must be given.");
-        let ncols = C::try_to_usize().unwrap_or(columns.len());
-        let nrows = columns[0].len();
-        assert!(
-            columns.len() == ncols,
-            "Invalid number of columns provided to build this matrix."
-        );
+    { unreachable!() 
 
-        if R::try_to_usize().is_none() {
-            assert!(
-                columns.iter().all(|r| r.len() == nrows),
-                "The columns provided must all have the same dimension."
-            );
-        }
 
-        // TODO: optimize that.
-        Self::from_fn_generic(R::from_usize(nrows), C::from_usize(ncols), |i, j| {
-            columns[j][i].clone()
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a matrix filled with random values.
     #[inline]
@@ -294,10 +294,10 @@ where
     pub fn new_random_generic(nrows: R, ncols: C) -> Self
     where
         Standard: Distribution<T>,
-    {
-        let mut rng = rand::thread_rng();
-        Self::from_fn_generic(nrows, ncols, |_, _| rng.gen())
-    }
+    { unreachable!() 
+
+
+}
 
     /// Creates a matrix filled with random values from the given distribution.
     #[inline]
@@ -307,9 +307,9 @@ where
         ncols: C,
         distribution: &Distr,
         rng: &mut G,
-    ) -> Self {
-        Self::from_fn_generic(nrows, ncols, |_, _| distribution.sample(rng))
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Creates a matrix backed by a given `Vec`.
     ///
@@ -818,14 +818,14 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn zero() -> Self {
-        Self::from_element(T::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_zero(&self) -> bool {
-        self.iter().all(|e| e.is_zero())
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, D: DimName> One for OMatrix<T, D, D>
@@ -834,9 +834,9 @@ where
     DefaultAllocator: Allocator<D, D>,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T, R: DimName, C: DimName> Bounded for OMatrix<T, R, C>
@@ -845,14 +845,14 @@ where
     DefaultAllocator: Allocator<R, C>,
 {
     #[inline]
-    fn max_value() -> Self {
-        Self::from_element(T::max_value())
-    }
+    fn max_value() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn min_value() -> Self {
-        Self::from_element(T::min_value())
-    }
+    fn min_value() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -862,12 +862,12 @@ where
     Standard: Distribution<T>,
 {
     #[inline]
-    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> OMatrix<T, R, C> {
-        let nrows = R::try_to_usize().unwrap_or_else(|| rng.gen_range(0..10));
-        let ncols = C::try_to_usize().unwrap_or_else(|| rng.gen_range(0..10));
+    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> OMatrix<T, R, C> { unreachable!() 
 
-        OMatrix::from_fn_generic(R::from_usize(nrows), C::from_usize(ncols), |_, _| rng.gen())
-    }
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -880,14 +880,14 @@ where
     Owned<T, R, C>: Clone + Send,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        let nrows = R::try_to_usize().unwrap_or(usize::arbitrary(g) % 10);
-        let ncols = C::try_to_usize().unwrap_or(usize::arbitrary(g) % 10);
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-        Self::from_fn_generic(R::from_usize(nrows), C::from_usize(ncols), |_, _| {
-            T::arbitrary(g)
-        })
-    }
+
+
+
+
+
+}
 }
 
 // TODO(specialization): faster impls possible for D≤4 (see rand_distr::{UnitCircle, UnitSphere})
@@ -899,14 +899,14 @@ where
 {
     /// Generate a uniformly distributed random unit vector.
     #[inline]
-    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Unit<OVector<T, D>> {
-        Unit::new_normalize(OVector::from_distribution_generic(
-            D::name(),
-            Const::<1>,
-            &rand_distr::StandardNormal,
-            rng,
-        ))
-    }
+    fn sample<G: Rng + ?Sized>(&self, rng: &mut G) -> Unit<OVector<T, D>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /*
@@ -1117,153 +1117,153 @@ where
 {
     /// The column vector with `val` as its i-th component.
     #[inline]
-    pub fn ith(i: usize, val: T) -> Self {
-        let mut res = Self::zeros();
-        res[i] = val;
-        res
-    }
+    pub fn ith(i: usize, val: T) -> Self { unreachable!() 
+
+
+
+}
 
     /// The column unit vector with `T::one()` as its i-th component.
     #[inline]
-    pub fn ith_axis(i: usize) -> Unit<Self> {
-        Unit::new_unchecked(Self::ith(i, T::one()))
-    }
+    pub fn ith_axis(i: usize) -> Unit<Self> { unreachable!() 
+
+}
 
     /// The column vector with a 1 as its first component, and zero elsewhere.
     #[inline]
     pub fn x() -> Self
     where
         R::Typenum: Cmp<typenum::U0, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(0) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The column vector with a 1 as its second component, and zero elsewhere.
     #[inline]
     pub fn y() -> Self
     where
         R::Typenum: Cmp<typenum::U1, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(1) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The column vector with a 1 as its third component, and zero elsewhere.
     #[inline]
     pub fn z() -> Self
     where
         R::Typenum: Cmp<typenum::U2, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(2) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The column vector with a 1 as its fourth component, and zero elsewhere.
     #[inline]
     pub fn w() -> Self
     where
         R::Typenum: Cmp<typenum::U3, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(3) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The column vector with a 1 as its fifth component, and zero elsewhere.
     #[inline]
     pub fn a() -> Self
     where
         R::Typenum: Cmp<typenum::U4, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(4) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The column vector with a 1 as its sixth component, and zero elsewhere.
     #[inline]
     pub fn b() -> Self
     where
         R::Typenum: Cmp<typenum::U5, Output = Greater>,
-    {
-        let mut res = Self::zeros();
-        unsafe {
-            *res.vget_unchecked_mut(5) = T::one();
-        }
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+}
 
     /// The unit column vector with a 1 as its first component, and zero elsewhere.
     #[inline]
     pub fn x_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U0, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::x())
-    }
+    { unreachable!() 
+
+}
 
     /// The unit column vector with a 1 as its second component, and zero elsewhere.
     #[inline]
     pub fn y_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U1, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::y())
-    }
+    { unreachable!() 
+
+}
 
     /// The unit column vector with a 1 as its third component, and zero elsewhere.
     #[inline]
     pub fn z_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U2, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::z())
-    }
+    { unreachable!() 
+
+}
 
     /// The unit column vector with a 1 as its fourth component, and zero elsewhere.
     #[inline]
     pub fn w_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U3, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::w())
-    }
+    { unreachable!() 
+
+}
 
     /// The unit column vector with a 1 as its fifth component, and zero elsewhere.
     #[inline]
     pub fn a_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U4, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::a())
-    }
+    { unreachable!() 
+
+}
 
     /// The unit column vector with a 1 as its sixth component, and zero elsewhere.
     #[inline]
     pub fn b_axis() -> Unit<Self>
     where
         R::Typenum: Cmp<typenum::U5, Output = Greater>,
-    {
-        Unit::new_unchecked(Self::b())
-    }
+    { unreachable!() 
+
+}
 }

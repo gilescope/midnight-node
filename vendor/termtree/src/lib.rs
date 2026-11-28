@@ -20,147 +20,147 @@ pub struct Tree<D: Display> {
 }
 
 impl<D: Display> Tree<D> {
-    pub fn new(root: D) -> Self {
-        Tree {
-            root,
-            leaves: Vec::new(),
-            multiline: false,
-            glyphs: None,
-        }
-    }
+    pub fn new(root: D) -> Self { unreachable!() 
 
-    pub fn with_leaves(mut self, leaves: impl IntoIterator<Item = impl Into<Tree<D>>>) -> Self {
-        self.leaves = leaves.into_iter().map(Into::into).collect();
-        self
-    }
+
+
+
+
+
+}
+
+    pub fn with_leaves(mut self, leaves: impl IntoIterator<Item = impl Into<Tree<D>>>) -> Self { unreachable!() 
+
+
+}
 
     /// Ensure all lines for `root` are indented
-    pub fn with_multiline(mut self, yes: bool) -> Self {
-        self.multiline = yes;
-        self
-    }
+    pub fn with_multiline(mut self, yes: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Customize the rendering of this node
-    pub fn with_glyphs(mut self, glyphs: GlyphPalette) -> Self {
-        self.glyphs = Some(glyphs);
-        self
-    }
+    pub fn with_glyphs(mut self, glyphs: GlyphPalette) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<D: Display> Tree<D> {
     /// Ensure all lines for `root` are indented
-    pub fn set_multiline(&mut self, yes: bool) -> &mut Self {
-        self.multiline = yes;
-        self
-    }
+    pub fn set_multiline(&mut self, yes: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Customize the rendering of this node
-    pub fn set_glyphs(&mut self, glyphs: GlyphPalette) -> &mut Self {
-        self.glyphs = Some(glyphs);
-        self
-    }
+    pub fn set_glyphs(&mut self, glyphs: GlyphPalette) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl<D: Display> Tree<D> {
-    pub fn push(&mut self, leaf: impl Into<Tree<D>>) -> &mut Self {
-        self.leaves.push(leaf.into());
-        self
-    }
+    pub fn push(&mut self, leaf: impl Into<Tree<D>>) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 impl<D: Display> From<D> for Tree<D> {
-    fn from(inner: D) -> Self {
-        Self::new(inner)
-    }
+    fn from(inner: D) -> Self { unreachable!() 
+
+}
 }
 
 impl<D: Display> Extend<D> for Tree<D> {
-    fn extend<T: IntoIterator<Item = D>>(&mut self, iter: T) {
-        self.leaves.extend(iter.into_iter().map(Into::into));
-    }
+    fn extend<T: IntoIterator<Item = D>>(&mut self, iter: T) { unreachable!() 
+
+}
 }
 
 impl<D: Display> Extend<Tree<D>> for Tree<D> {
-    fn extend<T: IntoIterator<Item = Tree<D>>>(&mut self, iter: T) {
-        self.leaves.extend(iter);
-    }
+    fn extend<T: IntoIterator<Item = Tree<D>>>(&mut self, iter: T) { unreachable!() 
+
+}
 }
 
 impl<D: Display> Display for Tree<D> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.root.fmt(f)?; // Pass along `f.alternate()`
-        writeln!(f)?;
-        let mut queue = DisplauQueue::new();
-        let no_space = Rc::new(Vec::new());
-        let default_glyphs = GlyphPalette::new();
-        let glyphs = self.glyphs.as_ref().unwrap_or(&default_glyphs);
-        enqueue_leaves(&mut queue, self, glyphs, no_space);
-        while let Some((last, leaf, glyphs, spaces)) = queue.pop_front() {
-            let mut prefix = (
-                if last {
-                    glyphs.last_item
-                } else {
-                    glyphs.middle_item
-                },
-                glyphs.item_indent,
-            );
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-            if leaf.multiline {
-                let rest_prefix = (
-                    if last {
-                        glyphs.last_skip
-                    } else {
-                        glyphs.middle_skip
-                    },
-                    glyphs.skip_indent,
-                );
-                debug_assert_eq!(prefix.0.chars().count(), rest_prefix.0.chars().count());
-                debug_assert_eq!(prefix.1.chars().count(), rest_prefix.1.chars().count());
 
-                let root = if f.alternate() {
-                    format!("{:#}", leaf.root)
-                } else {
-                    format!("{:}", leaf.root)
-                };
-                for line in root.lines() {
-                    // print single line
-                    for s in spaces.as_slice() {
-                        s.skip.fmt(f)?;
-                        s.indent.fmt(f)?;
-                    }
-                    prefix.0.fmt(f)?;
-                    prefix.1.fmt(f)?;
-                    line.fmt(f)?;
-                    writeln!(f)?;
-                    prefix = rest_prefix;
-                }
-            } else {
-                // print single line
-                for s in spaces.as_slice() {
-                    s.skip.fmt(f)?;
-                    s.indent.fmt(f)?;
-                }
-                prefix.0.fmt(f)?;
-                prefix.1.fmt(f)?;
-                leaf.root.fmt(f)?; // Pass along `f.alternate()`
-                writeln!(f)?;
-            }
 
-            // recurse
-            if !leaf.leaves.is_empty() {
-                let s: &Vec<SpacePalette> = &spaces;
-                let mut child_spaces = s.clone();
-                child_spaces.push(if last {
-                    glyphs.last_space()
-                } else {
-                    glyphs.middle_space()
-                });
-                let child_spaces = Rc::new(child_spaces);
-                enqueue_leaves(&mut queue, leaf, glyphs, child_spaces);
-            }
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 type DisplauQueue<'t, D> = VecDeque<(bool, &'t Tree<D>, &'t GlyphPalette, Rc<Vec<SpacePalette>>)>;
@@ -170,12 +170,12 @@ fn enqueue_leaves<'t, D: Display>(
     parent: &'t Tree<D>,
     parent_glyphs: &'t GlyphPalette,
     spaces: Rc<Vec<SpacePalette>>,
-) {
-    for (i, leaf) in parent.leaves.iter().rev().enumerate() {
-        let last = i == 0;
-        let glyphs = leaf.glyphs.as_ref().unwrap_or(parent_glyphs);
-        queue.push_front((last, leaf, glyphs, spaces.clone()));
-    }
+) { unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -208,23 +208,23 @@ impl GlyphPalette {
         }
     }
 
-    fn middle_space(&self) -> SpacePalette {
-        SpacePalette {
-            skip: self.middle_skip,
-            indent: self.skip_indent,
-        }
-    }
+    fn middle_space(&self) -> SpacePalette { unreachable!() 
 
-    fn last_space(&self) -> SpacePalette {
-        SpacePalette {
-            skip: self.last_skip,
-            indent: self.skip_indent,
-        }
-    }
+
+
+
+}
+
+    fn last_space(&self) -> SpacePalette { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for GlyphPalette {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

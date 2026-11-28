@@ -24,15 +24,15 @@ pub struct FileSourceResult {
 }
 
 impl FileSourceResult {
-    pub fn uri(&self) -> &Option<String> {
-        &self.uri
-    }
+    pub fn uri(&self) -> &Option<String> { unreachable!() 
 
-    pub fn content(&self) -> &str {
-        self.content.as_str()
-    }
+}
 
-    pub fn format(&self) -> &dyn Format {
-        self.format.as_ref()
-    }
+    pub fn content(&self) -> &str { unreachable!() 
+
+}
+
+    pub fn format(&self) -> &dyn Format { unreachable!() 
+
+}
 }

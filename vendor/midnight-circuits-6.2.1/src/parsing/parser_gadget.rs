@@ -67,23 +67,23 @@ where
         sequence: &[AssignedNative<F>],
         idx: &AssignedNative<F>,
         len: usize,
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let native = &self.native_gadget;
-        let n = sequence.len();
-        native.assert_lower_than_fixed(layouter, idx, &BigUint::from(n - len + 1))?;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        let default = self.native_gadget.assign_fixed(layouter, F::default())?;
-        let mut output = vec![default; len];
 
-        for i in 0..=(n - len) {
-            let b = native.is_equal_to_fixed(layouter, idx, F::from(i as u64))?;
-            for j in 0..len {
-                output[j] = native.select(layouter, &b, &sequence[i + j], &output[j])?;
-            }
-        }
 
-        Ok(output)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a `sequence` of assigned bytes, an index `idx` (represented with
     /// an assigned native value) and a length `len`, returns a vector of
@@ -102,77 +102,77 @@ where
         sequence: &[AssignedByte<F>],
         idx: &AssignedNative<F>,
         len: usize,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let native = &self.native_gadget;
-        let n = sequence.len();
-        native.assert_lower_than_fixed(layouter, idx, &BigUint::from(n - len + 1))?;
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        // We will aggregate the bytes while they fit in a single native value.
-        // We then call [get_subsequence] on the aggregated values to get closer
-        // to the region of interest.
-        // Once there, we can expand to bytes again and perform a finer search
-        // over the bytes.
 
-        let nb_bytes_per_chunk = F::CAPACITY as usize / 8;
-        let nb_chunks = n.div_ceil(nb_bytes_per_chunk);
 
-        let mut chunks = Vec::with_capacity(nb_chunks + 1); // A dummy chunk will be added.
-        for chunk_bytes in sequence.chunks(nb_bytes_per_chunk) {
-            let chunk = native.assigned_from_le_bytes(layouter, chunk_bytes)?;
-            chunks.push(chunk);
-        }
 
-        // The idx will be split into chunk_idx and fine_search_idx, where:
-        //   * chunk_idx       := idx / nb_bytes_per_chunk
-        //   * fine_search_idx := idx % nb_bytes_per_chunk
-        //
-        let (chunk_idx, fine_search_idx) = native.div_rem(
-            layouter,
-            idx,
-            nb_bytes_per_chunk.into(),
-            Some((1u64 << 18).into()),
-        )?;
 
-        // Add 1 because the index of interest could be between 2 chunks, even if
-        // the length we are looking for fits in 1 chunk.
-        let len_for_chunks = min(nb_chunks, 1 + len.div_ceil(nb_bytes_per_chunk));
 
-        // Add a dummy chunk before the chunk search, to account for the +1 added to
-        // len_for_chunks. This dummy value will never be read, but it is necessary
-        // for the call to [get_subsequence] to work properly.
-        let dummy = native.assign_fixed(layouter, F::default())?;
-        chunks.push(dummy);
 
-        // The following is implicitly range-checking chunk_idx to be in the range
-        // [0, |chunks| - len_for_chunks]. Note that:
-        //   * |chunks|       := n.div_ceil(nb_bytes_per_chunk)
-        //   * len_for_chunks := min(|chunks|, 1 + len.div_ceil(nb_bytes_per_chunk))
-        //
-        // Thus the above range is equal to [0, 0] or
-        // [0, n.div_ceil(nb_bytes_per_chunk) - len.div_ceil(nb_bytes_per_chunk) - 1],
-        // which is equal or contained in the desired range:
-        // [0, (n - len) / nb_bytes_per_chunk].
-        let selected_chunks =
-            self.get_subsequence(layouter, &chunks, &chunk_idx, len_for_chunks)?;
 
-        // We now convert the selected chunks back to bytes in order to perform the
-        // finer search.
 
-        let mut selected_bytes = Vec::with_capacity(len_for_chunks * 8);
-        for chunk in selected_chunks.iter() {
-            let bytes = native.assigned_to_le_bytes(layouter, chunk, Some(nb_bytes_per_chunk))?;
-            selected_bytes.extend(bytes);
-        }
 
-        let bytes_as_native: Vec<AssignedNative<F>> =
-            selected_bytes.into_iter().map(|byte| byte.into()).collect();
-        let output = self.get_subsequence(layouter, &bytes_as_native, &fine_search_idx, len)?;
 
-        output
-            .iter()
-            .map(|x| native.convert_unsafe(layouter, x))
-            .collect::<Result<Vec<_>, Error>>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

@@ -116,30 +116,30 @@ impl<T> Spanned<T> {
 }
 
 impl<T: core::fmt::Display> core::fmt::Display for Spanned<T> {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.get_ref().fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 #[allow(unused_qualifications)]
 impl core::borrow::Borrow<str> for Spanned<alloc::string::String> {
-    fn borrow(&self) -> &str {
-        self.get_ref()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl core::borrow::Borrow<str> for Spanned<alloc::borrow::Cow<'_, str>> {
-    fn borrow(&self) -> &str {
-        self.get_ref()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T> AsRef<T> for Spanned<T> {
-    fn as_ref(&self) -> &T {
-        self.get_ref()
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> AsMut<T> for Spanned<T> {
@@ -149,23 +149,23 @@ impl<T> AsMut<T> for Spanned<T> {
 }
 
 impl<T: PartialEq> PartialEq for Spanned<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.value.eq(&other.value)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq> Eq for Spanned<T> {}
 
 impl<T: Hash> Hash for Spanned<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.value.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: PartialOrd> PartialOrd for Spanned<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.value.partial_cmp(&other.value)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord> Ord for Spanned<T> {
@@ -182,72 +182,72 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::de::Deserializer<'de>,
-    {
-        struct SpannedVisitor<T>(::core::marker::PhantomData<T>);
+    { unreachable!() 
 
-        impl<'de, T> serde_core::de::Visitor<'de> for SpannedVisitor<T>
-        where
-            T: serde_core::de::Deserialize<'de>,
-        {
-            type Value = Spanned<T>;
 
-            fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-                formatter.write_str("a spanned value")
-            }
 
-            fn visit_map<V>(self, mut visitor: V) -> Result<Spanned<T>, V::Error>
-            where
-                V: serde_core::de::MapAccess<'de>,
-            {
-                let mut start: Option<usize> = None;
-                let mut end: Option<usize> = None;
-                let mut value: Option<T> = None;
-                while let Some(key) = visitor.next_key()? {
-                    match key {
-                        START_FIELD => {
-                            if start.is_some() {
-                                return Err(serde_core::de::Error::duplicate_field(START_FIELD));
-                            }
-                            start = Some(visitor.next_value()?);
-                        }
-                        END_FIELD => {
-                            if end.is_some() {
-                                return Err(serde_core::de::Error::duplicate_field(END_FIELD));
-                            }
-                            end = Some(visitor.next_value()?);
-                        }
-                        VALUE_FIELD => {
-                            if value.is_some() {
-                                return Err(serde_core::de::Error::duplicate_field(VALUE_FIELD));
-                            }
-                            value = Some(visitor.next_value()?);
-                        }
-                        field => {
-                            return Err(serde_core::de::Error::unknown_field(
-                                field,
-                                &[START_FIELD, END_FIELD, VALUE_FIELD],
-                            ));
-                        }
-                    }
-                }
-                match (start, end, value) {
-                    (Some(start), Some(end), Some(value)) => Ok(Spanned {
-                        span: start..end,
-                        value,
-                    }),
-                    (None, _, _) => Err(serde_core::de::Error::missing_field(START_FIELD)),
-                    (_, None, _) => Err(serde_core::de::Error::missing_field(END_FIELD)),
-                    (_, _, None) => Err(serde_core::de::Error::missing_field(VALUE_FIELD)),
-                }
-            }
-        }
 
-        static FIELDS: [&str; 3] = [START_FIELD, END_FIELD, VALUE_FIELD];
 
-        let visitor = SpannedVisitor(::core::marker::PhantomData);
 
-        deserializer.deserialize_struct(NAME, &FIELDS, visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -255,7 +255,7 @@ impl<T: serde_core::ser::Serialize> serde_core::ser::Serialize for Spanned<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::ser::Serializer,
-    {
-        self.value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }

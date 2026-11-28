@@ -63,29 +63,29 @@ where
     #[cfg(not(feature = "preserve_order"))]
     /// Makes a new empty Map with the given initial capacity.
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        // does not support with_capacity
-        let _ = capacity;
-        Self::new()
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+}
 
     #[cfg(feature = "preserve_order")]
     /// Makes a new empty Map with the given initial capacity.
     #[inline]
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self {
-            map: IndexMap::with_capacity_and_hasher(capacity, RandomState::default()),
-            dotted: false,
-            implicit: false,
-            inline: false,
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Clears the map, removing all values.
     #[inline]
-    pub fn clear(&mut self) {
-        self.map.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     ///
@@ -109,9 +109,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    {
-        self.map.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the value corresponding to the key.
     ///
@@ -122,9 +122,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    {
-        self.map.get_mut(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the key-value pair matching the given key.
     ///
@@ -135,9 +135,9 @@ where
     where
         K: Borrow<Q>,
         Q: ?Sized + Ord + Eq + Hash,
-    {
-        self.map.get_key_value(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the map.
     ///
@@ -161,16 +161,16 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + Eq + Hash + ?Sized,
-    {
-        #[cfg(not(feature = "preserve_order"))]
-        {
-            self.map.remove(key)
-        }
-        #[cfg(feature = "preserve_order")]
-        {
-            self.map.shift_remove(key)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Removes a key from the map, returning the stored key and value if the key was previously in the map.
     #[inline]
@@ -200,9 +200,9 @@ where
     where
         K: AsRef<str>,
         F: FnMut(&str, &mut V) -> bool,
-    {
-        self.map.retain(|key, value| keep(key.as_ref(), value));
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the given key's corresponding entry in the map for in-place
     /// manipulation.
@@ -223,31 +223,31 @@ where
 
     /// Returns the number of elements in the map.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the map contains no elements.
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets an iterator over the entries of the map.
     #[inline]
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Gets a mutable iterator over the entries of the map.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Gets an iterator over the keys of the map.
     #[inline]
@@ -259,11 +259,11 @@ where
 
     /// Gets an iterator over the values of the map.
     #[inline]
-    pub fn values(&self) -> Values<'_, K, V> {
-        Values {
-            iter: self.map.values(),
-        }
-    }
+    pub fn values(&self) -> Values<'_, K, V> { unreachable!() 
+
+
+
+}
 
     /// Scan through each key-value pair in the map and keep those where the
     /// closure `keep` returns `true`.
@@ -276,25 +276,25 @@ where
     pub(crate) fn mut_entries<F>(&mut self, mut op: F)
     where
         F: FnMut(&mut K, &mut V),
-    {
-        #[cfg(feature = "preserve_order")]
-        {
-            use indexmap::map::MutableKeys as _;
-            for (key, value) in self.map.iter_mut2() {
-                op(key, value);
-            }
-        }
-        #[cfg(not(feature = "preserve_order"))]
-        {
-            self.map = core::mem::take(&mut self.map)
-                .into_iter()
-                .map(move |(mut k, mut v)| {
-                    op(&mut k, &mut v);
-                    (k, v)
-                })
-                .collect();
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Map<K, V>
@@ -338,21 +338,21 @@ where
 
 impl<K: Clone, V: Clone> Clone for Map<K, V> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self {
-            map: self.map.clone(),
-            dotted: self.dotted,
-            implicit: self.implicit,
-            inline: self.inline,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K: Eq + Hash, V: PartialEq> PartialEq for Map<K, V> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.map.eq(&other.map)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// Access an element of this map. Panics if the given key is not present in the
@@ -364,9 +364,9 @@ where
 {
     type Output = V;
 
-    fn index(&self, index: &Q) -> &V {
-        self.map.index(index)
-    }
+    fn index(&self, index: &Q) -> &V { unreachable!() 
+
+}
 }
 
 /// Mutably access an element of this map. Panics if the given key is not
@@ -376,39 +376,39 @@ where
     K: Borrow<Q> + Ord,
     Q: Ord + Eq + Hash + ?Sized,
 {
-    fn index_mut(&mut self, index: &Q) -> &mut V {
-        self.map.get_mut(index).expect("no entry found for key")
-    }
+    fn index_mut(&mut self, index: &Q) -> &mut V { unreachable!() 
+
+}
 }
 
 impl<K: Debug, V: Debug> Debug for Map<K, V> {
     #[inline]
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.map.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<K: Ord + Hash, V> FromIterator<(K, V)> for Map<K, V> {
     fn from_iter<T>(iter: T) -> Self
     where
         T: IntoIterator<Item = (K, V)>,
-    {
-        Self {
-            map: FromIterator::from_iter(iter),
-            dotted: false,
-            implicit: false,
-            inline: false,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K: Ord + Hash, V> Extend<(K, V)> for Map<K, V> {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (K, V)>,
-    {
-        self.map.extend(iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! delegate_iterator {
@@ -481,21 +481,21 @@ type OccupiedEntryImpl<'a, K, V> = indexmap::map::OccupiedEntry<'a, K, V>;
 
 impl<'a, K: Ord, V> Entry<'a, K, V> {
     /// Returns a reference to this entry's key.
-    pub fn key(&self) -> &K {
-        match *self {
-            Entry::Vacant(ref e) => e.key(),
-            Entry::Occupied(ref e) => e.key(),
-        }
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default if empty, and
     /// returns a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: V) -> &'a mut V {
-        match self {
-            Entry::Vacant(entry) => entry.insert(default),
-            Entry::Occupied(entry) => entry.into_mut(),
-        }
-    }
+    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default
     /// function if empty, and returns a mutable reference to the value in the
@@ -515,9 +515,9 @@ impl<'a, K: Ord, V> VacantEntry<'a, K, V> {
     /// Gets a reference to the key that would be used when inserting a value
     /// through the `VacantEntry`.
     #[inline]
-    pub fn key(&self) -> &K {
-        self.vacant.key()
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `VacantEntry`'s key, and returns a
     /// mutable reference to it.
@@ -536,15 +536,15 @@ impl<'a, K: Ord, V> OccupiedEntry<'a, K, V> {
 
     /// Gets a reference to the value in the entry.
     #[inline]
-    pub fn get(&self) -> &V {
-        self.occupied.get()
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the value in the entry.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut V {
-        self.occupied.get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+}
 
     /// Converts the entry into a mutable reference to its value.
     #[inline]
@@ -555,22 +555,22 @@ impl<'a, K: Ord, V> OccupiedEntry<'a, K, V> {
     /// Sets the value of the entry with the `OccupiedEntry`'s key, and returns
     /// the entry's old value.
     #[inline]
-    pub fn insert(&mut self, value: V) -> V {
-        self.occupied.insert(value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+}
 
     /// Takes the value of the entry out of the map, and returns it.
     #[inline]
-    pub fn remove(self) -> V {
-        #[cfg(not(feature = "preserve_order"))]
-        {
-            self.occupied.remove()
-        }
-        #[cfg(feature = "preserve_order")]
-        {
-            self.occupied.shift_remove()
-        }
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -579,11 +579,11 @@ impl<'a, K, V> IntoIterator for &'a Map<K, V> {
     type Item = (&'a K, &'a V);
     type IntoIter = Iter<'a, K, V>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        Iter {
-            iter: self.map.iter(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// An iterator over a `toml::Map`'s entries.
@@ -604,11 +604,11 @@ impl<'a, K, V> IntoIterator for &'a mut Map<K, V> {
     type Item = (&'a K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        IterMut {
-            iter: self.map.iter_mut(),
-        }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+
+
+}
 }
 
 /// A mutable iterator over a `toml::Map`'s entries.

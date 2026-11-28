@@ -174,7 +174,7 @@ impl TryFrom<u8> for RootArcs {
 }
 
 impl From<RootArcs> for u8 {
-    fn from(root_arcs: RootArcs) -> u8 {
-        root_arcs.0
-    }
+    fn from(root_arcs: RootArcs) -> u8 { unreachable!() 
+
+}
 }

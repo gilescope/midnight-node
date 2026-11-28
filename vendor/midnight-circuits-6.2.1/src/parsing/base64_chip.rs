@@ -91,45 +91,45 @@ impl<F: PrimeField> Base64Instructions<F> for Base64Chip<F> {
         layouter: &mut impl Layouter<F>,
         b64url_input: &[AssignedByte<F>],
         padded: bool,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let standard_b64 = self.url_to_standard(layouter, b64url_input)?;
-        self.decode_base64(layouter, &standard_b64, padded)
-    }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
+
+
+}
 
     fn decode_base64(
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &[AssignedByte<F>],
         padded: bool,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        debug_assert!(
-            b64_input.len() % 4 == 0 || !padded,
-            "If pad is selected, the Base64 encoded input length must be a multiple of 4."
-        );
-        let mut last_chunk: B64Chunk<F>;
-        let mut result = Vec::with_capacity(b64_input.len().div_ceil(4) * 3);
-        let mut chunk_iter = b64_input.chunks(4).peekable();
-        while let Some(b64_chunk) = chunk_iter.next() {
-            let chunk_array: &B64Chunk<F> = if chunk_iter.peek().is_none() {
-                last_chunk = if padded {
-                    self.process_padded_chunk(
-                        layouter,
-                        b64_chunk.try_into().expect("Chunk of length 4."),
-                    )?
-                } else {
-                    self.pad(layouter, b64_chunk)?
-                };
-                &last_chunk
-            } else {
-                b64_chunk.try_into().expect("Chunk of length 4")
-            };
-            let values = self.base64_to_val_chunk(layouter, chunk_array)?;
-            let ascii_result = self.val_to_ascii_chunk(layouter, &values)?;
-            result.append(&mut ascii_result.to_vec())
-        }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        Ok(result)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField, const M: usize, const A: usize> Base64VarInstructions<F, M, A>
@@ -139,107 +139,107 @@ impl<F: PrimeField, const M: usize, const A: usize> Base64VarInstructions<F, M, 
         &self,
         layouter: &mut impl Layouter<F>,
         value: Value<Vec<u8>>,
-    ) -> Result<Base64Vec<F, M, A>, Error> {
-        let ng = &self.native_gadget;
+    ) -> Result<Base64Vec<F, M, A>, Error> { unreachable!() 
 
-        let vec =
-            self.vector_gadget
-                .assign_with_filler(layouter, value.clone(), Some(ALT_PAD as u8))?;
 
-        //  A base64 string length must be multiple of 4.
-        let q = {
-            let q = value.map(|v| {
-                assert_eq!(v.len() % 4, 0);
-                F::from(v.len() as u64 / 4)
-            });
-            ng.assign_lower_than_fixed(layouter, q, &((M / 4 + 1) as u128).into())?
-        };
 
-        let check = ng.linear_combination(
-            layouter,
-            &[(F::from(4u64), q), (-F::ONE, vec.len.clone())],
-            F::ZERO,
-        )?;
-        ng.assert_zero(layouter, &check)?;
 
-        Ok(Base64Vec(vec))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn base64_from_vec(
         &self,
         layouter: &mut impl Layouter<F>,
         vec: &AssignedVector<F, AssignedByte<F>, M, A>,
-    ) -> Result<Base64Vec<F, M, A>, Error> {
-        let ng = &self.native_gadget;
-        let vg = &self.vector_gadget;
-        let filler = ng.assign_fixed(layouter, ALT_PAD as u8)?;
-        let flags = vg.padding_flag(layouter, vec)?;
-        let result = vec
-            .buffer
-            .iter()
-            .zip(flags.iter())
-            .map(|(elem, is_padding)| ng.select(layouter, is_padding, &filler, elem))
-            .collect::<Result<Vec<_>, Error>>()?
-            .try_into()
-            .unwrap();
-        Ok(Base64Vec(AssignedVector {
-            buffer: result,
-            len: vec.len.clone(),
-        }))
-    }
+    ) -> Result<Base64Vec<F, M, A>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn var_decode_base64url<const M_OUT: usize, const A_OUT: usize>(
         &self,
         layouter: &mut impl Layouter<F>,
         b64url_input: &Base64Vec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedByte<F>, M_OUT, A_OUT>, Error> {
-        let vec = self.url_to_standard(layouter, &b64url_input.0.buffer)?;
+    ) -> Result<AssignedVector<F, AssignedByte<F>, M_OUT, A_OUT>, Error> { unreachable!() 
 
-        let b64_input = Base64Vec::<F, M, A>(AssignedVector {
-            buffer: vec.try_into().unwrap(),
-            len: b64url_input.0.len.clone(),
-        });
 
-        self.var_decode_base64(layouter, &b64_input)
-    }
+
+
+
+
+
+
+}
 
     fn var_decode_base64<const M_OUT: usize, const A_OUT: usize>(
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &Base64Vec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedByte<F>, M_OUT, A_OUT>, Error> {
-        // Assert correct capacity.
-        // This is critical! We are decoding the whole buffer, so we must
-        // be certain that the actual data is correctly aligned.
-        assert_eq!(A % 4, 0);
-        assert_eq!(M * 3, M_OUT * 4);
-        assert_eq!(A * 3, A_OUT * 4);
+    ) -> Result<AssignedVector<F, AssignedByte<F>, M_OUT, A_OUT>, Error> { unreachable!() 
 
-        // Compute and constrain new length.
-        let three = F::from(3u64);
-        let four = F::from(4u64);
-        let len = &b64_input.0.len;
 
-        let new_len: AssignedNative<F> = {
-            let len_value = len.value().map(|&l| l * four.invert().unwrap() * three);
-            self.native_gadget.assign(layouter, len_value)?
-        };
 
-        let check = self.native_gadget.linear_combination(
-            layouter,
-            &[(four, new_len.clone()), (-three, len.clone())],
-            F::ZERO,
-        )?;
-        self.native_gadget.assert_zero(layouter, &check)?;
 
-        // Compute decoded buffer.
-        let out_buffer = self.decode_base64(layouter, &b64_input.0.buffer, true)?;
 
-        Ok(AssignedVector::<_, _, M_OUT, A_OUT> {
-            buffer: out_buffer.try_into().unwrap(),
-            len: new_len,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Base64Chip<F> {
@@ -250,23 +250,23 @@ impl<F: PrimeField> Base64Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         b64url_input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let ng = &self.native_gadget;
-        let plus: AssignedByte<F> = ng.assign_fixed(layouter, b'+')?;
-        let slash = ng.assign_fixed(layouter, b'/')?;
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
 
-        b64url_input
-            .iter()
-            .map(|char| {
-                let is_hyphen = ng.is_equal_to_fixed(layouter, char, b'-')?;
-                let char = self.native_gadget.select(layouter, &is_hyphen, &plus, char)?;
 
-                let is_underscore = ng.is_equal_to_fixed(layouter, &char, b'_')?;
 
-                self.native_gadget.select(layouter, &is_underscore, &slash, &char)
-            })
-            .collect::<Result<Vec<_>, _>>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Process the last chunk, which may have 0, 1 or 2 characters of padding.
     /// The padding characters, if present, are removed and substituted by
@@ -276,24 +276,24 @@ impl<F: PrimeField> Base64Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &B64Chunk<F>,
-    ) -> Result<B64Chunk<F>, Error> {
-        let ng = &self.native_gadget;
+    ) -> Result<B64Chunk<F>, Error> { unreachable!() 
 
-        let pad = ng.assign_fixed(layouter, ALT_PAD as u8)?;
-        let pad_in_3rd = ng.is_equal_to_fixed(layouter, &b64_input[2], B64_PAD as u8)?;
-        let pad_in_4th = ng.is_equal_to_fixed(layouter, &b64_input[3], B64_PAD as u8)?;
 
-        // When the first character of padding is detected, the next must be padding as
-        // well. This disallows padddings such as '=A' or '=?'.
-        ng.cond_assert_equal(layouter, &pad_in_3rd, &pad_in_3rd, &pad_in_4th)?;
 
-        Ok([
-            b64_input[0].clone(),
-            b64_input[1].clone(),
-            ng.select(layouter, &pad_in_3rd, &pad, &b64_input[2])?,
-            ng.select(layouter, &pad_in_4th, &pad, &b64_input[3])?,
-        ])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Receives an incomplete chunk and returns it filled with circuit padding
     /// until it reaches full chunk length: 4.
@@ -301,13 +301,13 @@ impl<F: PrimeField> Base64Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &[AssignedByte<F>],
-    ) -> Result<B64Chunk<F>, Error> {
-        let ng = &self.native_gadget;
-        let pad: AssignedByte<F> = ng.assign_fixed(layouter, ALT_PAD as u8)?;
-        let mut res = b64_input.to_vec();
-        res.resize(4, pad);
-        Ok(res.try_into().unwrap())
-    }
+    ) -> Result<B64Chunk<F>, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Receives 2 12-bit values, where each value represents a pair base64
     /// characters. Returns a vector of 3 [AssignedByte] with each symbol
@@ -316,18 +316,18 @@ impl<F: PrimeField> Base64Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &[AssignedNative<F>; 2],
-    ) -> Result<AsciiChunk<F>, Error> {
-        // Sum ( b64_input[i] * 6^i ) = Sum ( byte[i] * 8^i)
-        let terms = vec![
-            (F::from(1u64 << 12), b64_input[0].clone()),
-            (F::ONE, b64_input[1].clone()),
-        ];
-        let total = self.native_gadget.linear_combination(layouter, terms.as_slice(), F::ZERO)?;
+    ) -> Result<AsciiChunk<F>, Error> { unreachable!() 
 
-        let bytes = self.native_gadget.assigned_to_be_bytes(layouter, &total, Some(3))?;
 
-        Ok(bytes.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Receives 4 ascii characters as [AssignedByte] representing a base64
     /// string. Returns a 2 [AssignedNative] with the value of each pair.
@@ -336,60 +336,60 @@ impl<F: PrimeField> Base64Chip<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         b64_input: &B64Chunk<F>,
-    ) -> Result<[AssignedNative<F>; 2], Error> {
-        let advice_cols = self.config.advice_cols;
-        // |-----|-----|--------|
-        // | A   | B   | 0x0001 |
-        // |-----|-----|--------|
-        // | C   | D   | 0x0203 |
-        // |-----|-----|--------|
-        let decoded = layouter.assign_region(
-            || "Base64 chunk",
-            |mut region| {
-                let decoded_outs: Vec<Value<F>> = b64_input
-                    .chunks_exact(2)
-                    .map(|vs| {
-                        vs[0].value().zip(vs[1].value()).map(|(c0, c1)| {
-                            let v0 = super::table::decode_char(c0 as char) as u64;
-                            let v1 = super::table::decode_char(c1 as char) as u64;
-                            F::from(v0 * (1 << 6) + v1)
-                        })
-                    })
-                    .collect();
+    ) -> Result<[AssignedNative<F>; 2], Error> { unreachable!() 
 
-                // Enable lookup selector in both rows.
-                self.config.lookup_sel.enable(&mut region, 0)?;
-                self.config.lookup_sel.enable(&mut region, 1)?;
 
-                // Positions of the inputs as: (column, row)
-                let positions = [
-                    [(0, 0), (1, 0)], //
-                    [(0, 1), (1, 1)],
-                ];
-                for (input, pos) in b64_input.iter().zip(positions.as_flattened()) {
-                    let input: AssignedNative<F> = input.clone().into();
-                    input.copy_advice(|| "Base64 char", &mut region, advice_cols[pos.0], pos.1)?;
-                }
 
-                let result: Result<Vec<_>, _> = decoded_outs
-                    .into_iter()
-                    .zip(positions)
-                    .map(|(output, pos)| {
-                        region.assign_advice(
-                            || "Base64 decoded values",
-                            advice_cols[pos[0].0 + 2], /* same position as inputs, just 2
-                                                        * columns right */
-                            pos[0].1,
-                            || output,
-                        )
-                    })
-                    .collect();
-                result
-            },
-        )?;
 
-        Ok(decoded.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Chip<F> for Base64Chip<F> {
@@ -397,13 +397,13 @@ impl<F: PrimeField> Chip<F> for Base64Chip<F> {
 
     type Loaded = ();
 
-    fn config(&self) -> &Self::Config {
-        &self.config
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+}
+
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> ComposableChip<F> for Base64Chip<F> {

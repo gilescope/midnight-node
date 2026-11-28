@@ -69,72 +69,72 @@ pub trait NumericalStdDuration: sealed::Sealed {
 
 impl NumericalStdDuration for u64 {
     #[inline]
-    fn std_nanoseconds(self) -> StdDuration {
-        StdDuration::from_nanos(self)
-    }
+    fn std_nanoseconds(self) -> StdDuration { unreachable!() 
+
+}
 
     #[inline]
-    fn std_microseconds(self) -> StdDuration {
-        StdDuration::from_micros(self)
-    }
+    fn std_microseconds(self) -> StdDuration { unreachable!() 
+
+}
 
     #[inline]
-    fn std_milliseconds(self) -> StdDuration {
-        StdDuration::from_millis(self)
-    }
+    fn std_milliseconds(self) -> StdDuration { unreachable!() 
+
+}
 
     #[inline]
-    fn std_seconds(self) -> StdDuration {
-        StdDuration::from_secs(self)
-    }
+    fn std_seconds(self) -> StdDuration { unreachable!() 
 
-    /// # Panics
-    ///
-    /// This may panic if an overflow occurs.
-    #[inline]
-    #[track_caller]
-    fn std_minutes(self) -> StdDuration {
-        StdDuration::from_secs(
-            self.checked_mul(Second::per_t(Minute))
-                .expect("overflow constructing `time::Duration`"),
-        )
-    }
+}
 
     /// # Panics
     ///
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn std_hours(self) -> StdDuration {
-        StdDuration::from_secs(
-            self.checked_mul(Second::per_t(Hour))
-                .expect("overflow constructing `time::Duration`"),
-        )
-    }
+    fn std_minutes(self) -> StdDuration { unreachable!() 
+
+
+
+
+}
 
     /// # Panics
     ///
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn std_days(self) -> StdDuration {
-        StdDuration::from_secs(
-            self.checked_mul(Second::per_t(Day))
-                .expect("overflow constructing `time::Duration`"),
-        )
-    }
+    fn std_hours(self) -> StdDuration { unreachable!() 
+
+
+
+
+}
 
     /// # Panics
     ///
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn std_weeks(self) -> StdDuration {
-        StdDuration::from_secs(
-            self.checked_mul(Second::per_t(Week))
-                .expect("overflow constructing `time::Duration`"),
-        )
-    }
+    fn std_days(self) -> StdDuration { unreachable!() 
+
+
+
+
+}
+
+    /// # Panics
+    ///
+    /// This may panic if an overflow occurs.
+    #[inline]
+    #[track_caller]
+    fn std_weeks(self) -> StdDuration { unreachable!() 
+
+
+
+
+}
 }
 
 impl NumericalStdDuration for f64 {
@@ -143,78 +143,78 @@ impl NumericalStdDuration for f64 {
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_nanoseconds(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos(self as u64)
-    }
+    fn std_nanoseconds(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_microseconds(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Microsecond)) as u64)
-    }
+    fn std_microseconds(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_milliseconds(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Millisecond)) as u64)
-    }
+    fn std_milliseconds(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_seconds(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Second)) as u64)
-    }
+    fn std_seconds(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_minutes(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Minute)) as u64)
-    }
+    fn std_minutes(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_hours(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Hour)) as u64)
-    }
+    fn std_hours(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_days(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Day)) as u64)
-    }
+    fn std_days(self) -> StdDuration { unreachable!() 
+
+
+}
 
     /// # Panics
     ///
     /// This will panic if self is negative.
     #[inline]
     #[track_caller]
-    fn std_weeks(self) -> StdDuration {
-        assert!(self >= 0.);
-        StdDuration::from_nanos((self * Nanosecond::per_t::<Self>(Week)) as u64)
-    }
+    fn std_weeks(self) -> StdDuration { unreachable!() 
+
+
+}
 }

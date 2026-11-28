@@ -66,16 +66,16 @@ pub unsafe trait RawMutex {
 
     /// Checks whether the mutex is currently locked.
     #[inline]
-    fn is_locked(&self) -> bool {
-        let acquired_lock = self.try_lock();
-        if acquired_lock {
-            // Safety: The lock has been successfully acquired above.
-            unsafe {
-                self.unlock();
-            }
-        }
-        !acquired_lock
-    }
+    fn is_locked(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Additional methods for mutexes which support fair unlocking.
@@ -103,10 +103,10 @@ pub unsafe trait RawMutexFair: RawMutex {
     ///
     /// This method may only be called if the mutex is held in the current context, see
     /// the documentation of [`unlock`](RawMutex::unlock).
-    unsafe fn bump(&self) {
-        self.unlock_fair();
-        self.lock();
-    }
+    unsafe fn bump(&self) { unreachable!() 
+
+
+}
 }
 
 /// Additional methods for mutexes which support locking with timeouts.
@@ -245,9 +245,9 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     /// Checks whether the mutex is currently locked.
     #[inline]
     #[track_caller]
-    pub fn is_locked(&self) -> bool {
-        self.raw.is_locked()
-    }
+    pub fn is_locked(&self) -> bool { unreachable!() 
+
+}
 
     /// Forcibly unlocks the mutex.
     ///
@@ -262,9 +262,9 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     /// Behavior is undefined if a mutex is unlocked when not locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock(&self) {
-        self.raw.unlock();
-    }
+    pub unsafe fn force_unlock(&self) { unreachable!() 
+
+}
 
     /// Returns the underlying raw mutex object.
     ///
@@ -292,9 +292,9 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     /// returned pointer, for example if the current thread logically owns
     /// a `MutexGuard` but that guard has been discarded using `mem::forget`.
     #[inline]
-    pub fn data_ptr(&self) -> *mut T {
-        self.data.get()
-    }
+    pub fn data_ptr(&self) -> *mut T { unreachable!() 
+
+}
 
     /// Creates a new `ArcMutexGuard` without checking if the mutex is locked.
     ///
@@ -306,12 +306,12 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     /// the guard was forgotten with `mem::forget`.
     #[cfg(feature = "arc_lock")]
     #[inline]
-    unsafe fn make_arc_guard_unchecked(self: &Arc<Self>) -> ArcMutexGuard<R, T> {
-        ArcMutexGuard {
-            mutex: self.clone(),
-            marker: PhantomData,
-        }
-    }
+    unsafe fn make_arc_guard_unchecked(self: &Arc<Self>) -> ArcMutexGuard<R, T> { unreachable!() 
+
+
+
+
+}
 
     /// Acquires a lock through an `Arc`.
     ///
@@ -320,11 +320,11 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn lock_arc(self: &Arc<Self>) -> ArcMutexGuard<R, T> {
-        self.raw.lock();
-        // SAFETY: the locking guarantee is upheld
-        unsafe { self.make_arc_guard_unchecked() }
-    }
+    pub fn lock_arc(self: &Arc<Self>) -> ArcMutexGuard<R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to acquire a lock through an `Arc`.
     ///
@@ -333,14 +333,14 @@ impl<R: RawMutex, T: ?Sized> Mutex<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_lock_arc(self: &Arc<Self>) -> Option<ArcMutexGuard<R, T>> {
-        if self.raw.try_lock() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_arc(self: &Arc<Self>) -> Option<ArcMutexGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawMutexFair, T: ?Sized> Mutex<R, T> {
@@ -357,9 +357,9 @@ impl<R: RawMutexFair, T: ?Sized> Mutex<R, T> {
     /// Behavior is undefined if a mutex is unlocked when not locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_fair(&self) {
-        self.raw.unlock_fair();
-    }
+    pub unsafe fn force_unlock_fair(&self) { unreachable!() 
+
+}
 }
 
 impl<R: RawMutexTimed, T: ?Sized> Mutex<R, T> {
@@ -386,14 +386,14 @@ impl<R: RawMutexTimed, T: ?Sized> Mutex<R, T> {
     /// be unlocked when the guard is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_lock_until(&self, timeout: R::Instant) -> Option<MutexGuard<'_, R, T>> {
-        if self.raw.try_lock_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_until(&self, timeout: R::Instant) -> Option<MutexGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this lock through an `Arc` until a timeout is reached.
     ///
@@ -402,14 +402,14 @@ impl<R: RawMutexTimed, T: ?Sized> Mutex<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_lock_arc_for(self: &Arc<Self>, timeout: R::Duration) -> Option<ArcMutexGuard<R, T>> {
-        if self.raw.try_lock_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_lock_arc_for(self: &Arc<Self>, timeout: R::Duration) -> Option<ArcMutexGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this lock through an `Arc` until a timeout is reached.
     ///
@@ -421,14 +421,14 @@ impl<R: RawMutexTimed, T: ?Sized> Mutex<R, T> {
     pub fn try_lock_arc_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcMutexGuard<R, T>> {
-        if self.raw.try_lock_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcMutexGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawMutex, T: ?Sized + Default> Default for Mutex<R, T> {
@@ -475,9 +475,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.lock().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -489,9 +489,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(Mutex::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// An RAII implementation of a "scoped lock" of a mutex. When this structure is
@@ -550,19 +550,19 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedMutexGuard<'a, R, U>, Self>
     where
         F: FnOnce(&mut T) -> Option<&mut U>,
-    {
-        let raw = &s.mutex.raw;
-        let data = match f(unsafe { &mut *s.mutex.data.get() }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make a new `MappedMutexGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -581,19 +581,19 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     ) -> Result<MappedMutexGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&mut T) -> Result<&mut U, E>,
-    {
-        let raw = &s.mutex.raw;
-        let data = match f(unsafe { &mut *s.mutex.data.get() }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -604,25 +604,25 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.unlock();
-        }
-        defer!(s.mutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Leaks the mutex guard and returns a mutable reference to the data
     /// protected by the mutex.
     ///
     /// This will leave the `Mutex` in a locked state.
     #[inline]
-    pub fn leak(s: Self) -> &'a mut T {
-        let r = unsafe { &mut *s.mutex.data.get() };
-        mem::forget(s);
-        r
-    }
+    pub fn leak(s: Self) -> &'a mut T { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
@@ -640,13 +640,13 @@ impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     /// using this method instead of dropping the `MutexGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.unlock_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -659,14 +659,14 @@ impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.unlock_fair();
-        }
-        defer!(s.mutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the mutex to a waiting thread if there is one.
     ///
@@ -675,12 +675,12 @@ impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MutexGuard<'a, R, T> {
     /// are no waiting threads.
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.bump();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> Deref for MutexGuard<'a, R, T> {
@@ -709,9 +709,9 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> Drop for MutexGuard<'a, R, T> {
 }
 
 impl<'a, R: RawMutex + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug for MutexGuard<'a, R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display for MutexGuard<'a, R, T> {
@@ -750,21 +750,21 @@ unsafe impl<R: RawMutex + Sync, T: Sync + ?Sized> Sync for ArcMutexGuard<R, T> w
 impl<R: RawMutex, T: ?Sized> ArcMutexGuard<R, T> {
     /// Returns a reference to the `Mutex` this is guarding, contained in its `Arc`.
     #[inline]
-    pub fn mutex(s: &Self) -> &Arc<Mutex<R, T>> {
-        &s.mutex
-    }
+    pub fn mutex(s: &Self) -> &Arc<Mutex<R, T>> { unreachable!() 
+
+}
 
     /// Unlocks the mutex and returns the `Arc` that was held by the [`ArcMutexGuard`].
     #[inline]
     #[track_caller]
-    pub fn into_arc(s: Self) -> Arc<Mutex<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the mutex.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.mutex.raw.unlock();
-            ptr::read(&s.mutex)
-        }
-    }
+    pub fn into_arc(s: Self) -> Arc<Mutex<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -775,14 +775,14 @@ impl<R: RawMutex, T: ?Sized> ArcMutexGuard<R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.unlock();
-        }
-        defer!(s.mutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -792,20 +792,20 @@ impl<R: RawMutexFair, T: ?Sized> ArcMutexGuard<R, T> {
     /// This is functionally identical to the `unlock_fair` method on [`MutexGuard`].
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        drop(Self::into_arc_fair(s));
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+}
 
     /// Unlocks the mutex using a fair unlock protocol and returns the `Arc` that was held by the [`ArcMutexGuard`].
     #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<Mutex<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the mutex.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.mutex.raw.unlock_fair();
-            ptr::read(&s.mutex)
-        }
-    }
+    pub fn into_arc_fair(s: Self) -> Arc<Mutex<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the mutex to execute the given function.
     ///
@@ -815,54 +815,54 @@ impl<R: RawMutexFair, T: ?Sized> ArcMutexGuard<R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.unlock_fair();
-        }
-        defer!(s.mutex.raw.lock());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the mutex to a waiting thread if there is one.
     ///
     /// This is functionally identical to the `bump` method on [`MutexGuard`].
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.mutex.raw.bump();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, T: ?Sized> Deref for ArcMutexGuard<R, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.mutex.data.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, T: ?Sized> DerefMut for ArcMutexGuard<R, T> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.mutex.data.get() }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawMutex, T: ?Sized> Drop for ArcMutexGuard<R, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            self.mutex.raw.unlock();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// An RAII mutex guard returned by `MutexGuard::map`, which can point to a
@@ -902,16 +902,16 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MappedMutexGuard<'a, R, T> {
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedMutexGuard<'a, R, U>
     where
         F: FnOnce(&mut T) -> &mut U,
-    {
-        let raw = s.raw;
-        let data = f(unsafe { &mut *s.data });
-        mem::forget(s);
-        MappedMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make a new `MappedMutexGuard` for a component of the
     /// locked data. The original guard is returned if the closure returns `None`.
@@ -926,19 +926,19 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MappedMutexGuard<'a, R, T> {
     pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedMutexGuard<'a, R, U>, Self>
     where
         F: FnOnce(&mut T) -> Option<&mut U>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &mut *s.data }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make a new `MappedMutexGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -957,19 +957,19 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> MappedMutexGuard<'a, R, T> {
     ) -> Result<MappedMutexGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&mut T) -> Result<&mut U, E>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &mut *s.data }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedMutexGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MappedMutexGuard<'a, R, T> {
@@ -987,13 +987,13 @@ impl<'a, R: RawMutexFair + 'a, T: ?Sized + 'a> MappedMutexGuard<'a, R, T> {
     /// using this method instead of dropping the `MutexGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A MutexGuard always holds the lock.
-        unsafe {
-            s.raw.unlock_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> Deref for MappedMutexGuard<'a, R, T> {
@@ -1022,17 +1022,17 @@ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> Drop for MappedMutexGuard<'a, R, T> {
 }
 
 impl<'a, R: RawMutex + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug for MappedMutexGuard<'a, R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawMutex + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for MappedMutexGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]

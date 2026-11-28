@@ -162,9 +162,9 @@ pub const DISPUTE_WINDOW: SessionWindowSize = new_session_window_size!(6);
 
 impl SessionWindowSize {
 	/// Get the value as `SessionIndex` for doing comparisons with those.
-	pub fn get(self) -> SessionIndex {
-		self.0
-	}
+	pub fn get(self) -> SessionIndex { unreachable!() 
+
+}
 
 	/// Helper function for `new_session_window_size`.
 	///
@@ -196,12 +196,12 @@ pub enum Statement {
 }
 
 impl std::fmt::Debug for Statement {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			Statement::Seconded(seconded) => write!(f, "Seconded: {:?}", seconded.descriptor),
-			Statement::Valid(hash) => write!(f, "Valid: {:?}", hash),
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl Statement {
@@ -209,41 +209,41 @@ impl Statement {
 	///
 	/// If this is a `Statement::Seconded`, this does hash the candidate receipt, which may be
 	/// expensive for large candidates.
-	pub fn candidate_hash(&self) -> CandidateHash {
-		match *self {
-			Statement::Valid(ref h) => *h,
-			Statement::Seconded(ref c) => c.hash(),
-		}
-	}
+	pub fn candidate_hash(&self) -> CandidateHash { unreachable!() 
+
+
+
+
+}
 
 	/// Transform this statement into its compact version, which references only the hash
 	/// of the candidate.
-	pub fn to_compact(&self) -> CompactStatement {
-		match *self {
-			Statement::Seconded(ref c) => CompactStatement::Seconded(c.hash()),
-			Statement::Valid(hash) => CompactStatement::Valid(hash),
-		}
-	}
+	pub fn to_compact(&self) -> CompactStatement { unreachable!() 
+
+
+
+
+}
 
 	/// Add the [`PersistedValidationData`] to the statement, if seconded.
-	pub fn supply_pvd(self, pvd: PersistedValidationData) -> StatementWithPVD {
-		match self {
-			Statement::Seconded(c) => StatementWithPVD::Seconded(c, pvd),
-			Statement::Valid(hash) => StatementWithPVD::Valid(hash),
-		}
-	}
+	pub fn supply_pvd(self, pvd: PersistedValidationData) -> StatementWithPVD { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&'_ Statement> for CompactStatement {
-	fn from(stmt: &Statement) -> Self {
-		stmt.to_compact()
-	}
+	fn from(stmt: &Statement) -> Self { unreachable!() 
+
+}
 }
 
 impl EncodeAs<CompactStatement> for Statement {
-	fn encode_as(&self) -> Vec<u8> {
-		self.to_compact().encode()
-	}
+	fn encode_as(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// A statement, exactly the same as [`Statement`] but where seconded messages carry
@@ -257,14 +257,14 @@ pub enum StatementWithPVD {
 }
 
 impl std::fmt::Debug for StatementWithPVD {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		match self {
-			StatementWithPVD::Seconded(seconded, _) => {
-				write!(f, "Seconded: {:?}", seconded.descriptor)
-			},
-			StatementWithPVD::Valid(hash) => write!(f, "Valid: {:?}", hash),
-		}
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl StatementWithPVD {
@@ -272,57 +272,57 @@ impl StatementWithPVD {
 	///
 	/// If this is a `Statement::Seconded`, this does hash the candidate receipt, which may be
 	/// expensive for large candidates.
-	pub fn candidate_hash(&self) -> CandidateHash {
-		match *self {
-			StatementWithPVD::Valid(ref h) => *h,
-			StatementWithPVD::Seconded(ref c, _) => c.hash(),
-		}
-	}
+	pub fn candidate_hash(&self) -> CandidateHash { unreachable!() 
+
+
+
+
+}
 
 	/// Transform this statement into its compact version, which references only the hash
 	/// of the candidate.
-	pub fn to_compact(&self) -> CompactStatement {
-		match *self {
-			StatementWithPVD::Seconded(ref c, _) => CompactStatement::Seconded(c.hash()),
-			StatementWithPVD::Valid(hash) => CompactStatement::Valid(hash),
-		}
-	}
+	pub fn to_compact(&self) -> CompactStatement { unreachable!() 
+
+
+
+
+}
 
 	/// Drop the [`PersistedValidationData`] from the statement.
-	pub fn drop_pvd(self) -> Statement {
-		match self {
-			StatementWithPVD::Seconded(c, _) => Statement::Seconded(c),
-			StatementWithPVD::Valid(c_h) => Statement::Valid(c_h),
-		}
-	}
+	pub fn drop_pvd(self) -> Statement { unreachable!() 
+
+
+
+
+}
 
 	/// Drop the [`PersistedValidationData`] from the statement in a signed
 	/// variant.
-	pub fn drop_pvd_from_signed(signed: SignedFullStatementWithPVD) -> SignedFullStatement {
-		signed
-			.convert_to_superpayload_with(|s| s.drop_pvd())
-			.expect("persisted_validation_data doesn't affect encode_as; qed")
-	}
+	pub fn drop_pvd_from_signed(signed: SignedFullStatementWithPVD) -> SignedFullStatement { unreachable!() 
+
+
+
+}
 
 	/// Converts the statement to a compact signed statement by dropping the
 	/// [`CommittedCandidateReceipt`] and the [`PersistedValidationData`].
-	pub fn signed_to_compact(signed: SignedFullStatementWithPVD) -> Signed<CompactStatement> {
-		signed
-			.convert_to_superpayload_with(|s| s.to_compact())
-			.expect("doesn't affect encode_as; qed")
-	}
+	pub fn signed_to_compact(signed: SignedFullStatementWithPVD) -> Signed<CompactStatement> { unreachable!() 
+
+
+
+}
 }
 
 impl From<&'_ StatementWithPVD> for CompactStatement {
-	fn from(stmt: &StatementWithPVD) -> Self {
-		stmt.to_compact()
-	}
+	fn from(stmt: &StatementWithPVD) -> Self { unreachable!() 
+
+}
 }
 
 impl EncodeAs<CompactStatement> for StatementWithPVD {
-	fn encode_as(&self) -> Vec<u8> {
-		self.to_compact().encode()
-	}
+	fn encode_as(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// A statement, the corresponding signature, and the index of the sender.
@@ -399,9 +399,9 @@ pub struct PoV {
 
 impl PoV {
 	/// Get the blake2-256 hash of the PoV.
-	pub fn hash(&self) -> Hash {
-		BlakeTwo256::hash_of(self)
-	}
+	pub fn hash(&self) -> Hash { unreachable!() 
+
+}
 }
 
 /// A type that represents a maybe compressed [`PoV`].
@@ -569,9 +569,9 @@ impl Proof {
 	/// Construct an invalid dummy proof
 	///
 	/// Useful for testing, should absolutely not be used in production.
-	pub fn dummy_proof() -> Proof {
-		Proof(BoundedVec::from_vec(vec![BoundedVec::from_vec(vec![0]).unwrap()]).unwrap())
-	}
+	pub fn dummy_proof() -> Proof { unreachable!() 
+
+}
 }
 
 /// Possible errors when converting from `Vec<Vec<u8>>` into [`Proof`].
@@ -589,67 +589,67 @@ pub enum MerkleProofError {
 impl TryFrom<Vec<Vec<u8>>> for Proof {
 	type Error = MerkleProofError;
 
-	fn try_from(input: Vec<Vec<u8>>) -> Result<Self, Self::Error> {
-		if input.len() > MERKLE_PROOF_MAX_DEPTH {
-			return Err(Self::Error::MerkleProofDepthExceeded(input.len()));
-		}
-		let mut out = Vec::new();
-		for element in input.into_iter() {
-			let length = element.len();
-			let data: BoundedVec<u8, 1, MERKLE_NODE_MAX_SIZE> = BoundedVec::from_vec(element)
-				.map_err(|_| Self::Error::MerkleProofNodeSizeExceeded(length))?;
-			out.push(data);
-		}
-		Ok(Proof(BoundedVec::from_vec(out).expect("Buffer size is deterined above. qed")))
-	}
+	fn try_from(input: Vec<Vec<u8>>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Decode for Proof {
-	fn decode<I: Input>(value: &mut I) -> Result<Self, CodecError> {
-		let temp: Vec<Vec<u8>> = Decode::decode(value)?;
-		let mut out = Vec::new();
-		for element in temp.into_iter() {
-			let bounded_temp: Result<BoundedVec<u8, 1, MERKLE_NODE_MAX_SIZE>, CodecError> =
-				BoundedVec::from_vec(element)
-					.map_err(|_| "Inner node exceeds maximum node size.".into());
-			out.push(bounded_temp?);
-		}
-		BoundedVec::from_vec(out)
-			.map(Self)
-			.map_err(|_| "Merkle proof depth exceeds maximum trie depth".into())
-	}
+	fn decode<I: Input>(value: &mut I) -> Result<Self, CodecError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for Proof {
-	fn size_hint(&self) -> usize {
-		MERKLE_NODE_MAX_SIZE * MERKLE_PROOF_MAX_DEPTH
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		let temp = self.0.iter().map(|v| v.as_vec()).collect::<Vec<_>>();
-		temp.using_encoded(f)
-	}
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+}
 }
 
 impl Serialize for Proof {
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer,
-	{
-		serializer.serialize_bytes(&self.encode())
-	}
+	{ unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for Proof {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		// Deserialize the string and get individual components
-		let s = Vec::<u8>::deserialize(deserializer)?;
-		let mut slice = s.as_slice();
-		Decode::decode(&mut slice).map_err(de::Error::custom)
-	}
+	{ unreachable!() 
+
+
+
+
+}
 }
 
 /// A chunk of erasure-encoded block data.
@@ -665,9 +665,9 @@ pub struct ErasureChunk {
 
 impl ErasureChunk {
 	/// Convert bounded Vec Proof to regular `Vec<Vec<u8>>`
-	pub fn proof(&self) -> &Proof {
-		&self.proof
-	}
+	pub fn proof(&self) -> &Proof { unreachable!() 
+
+}
 }
 
 /// Compress a PoV, unless it exceeds the [`POV_BOMB_LIMIT`].

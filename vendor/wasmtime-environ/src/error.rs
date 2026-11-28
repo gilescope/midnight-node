@@ -57,12 +57,12 @@ impl From<wasmparser::BinaryReaderError> for WasmError {
 
 impl From<TryFromIntError> for WasmError {
     /// Convert from a `TryFromIntError` to a `WasmError`.
-    fn from(e: TryFromIntError) -> Self {
-        Self::InvalidWebAssembly {
-            message: e.to_string(),
-            offset: 0,
-        }
-    }
+    fn from(e: TryFromIntError) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A convenient alias for a `Result` that uses `WasmError` as the error type.

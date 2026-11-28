@@ -7,36 +7,36 @@ pub mod str {
     }
 
     impl Default for StringWriter {
-        fn default() -> Self {
-            Self::new()
-        }
+        fn default() -> Self { unreachable!() 
+
+}
     }
 
     impl StringWriter {
-        pub fn new() -> StringWriter {
-            StringWriter {
-                buf: Vec::with_capacity(8 * 1024),
-            }
-        }
+        pub fn new() -> StringWriter { unreachable!() 
 
-        pub fn into_string(self) -> String {
-            if let Ok(s) = String::from_utf8(self.buf) {
-                s
-            } else {
-                String::new()
-            }
-        }
+
+
+}
+
+        pub fn into_string(self) -> String { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl Write for StringWriter {
-        fn write(&mut self, buf: &[u8]) -> Result<usize> {
-            self.buf.extend_from_slice(buf);
-            Ok(buf.len())
-        }
+        fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
 
-        fn flush(&mut self) -> Result<()> {
-            Ok(())
-        }
+
+}
+
+        fn flush(&mut self) -> Result<()> { unreachable!() 
+
+}
     }
 
     /// See https://github.com/handlebars-lang/handlebars.js/blob/37411901da42200ced8e1a7fc2f67bf83526b497/lib/handlebars/utils.js#L1

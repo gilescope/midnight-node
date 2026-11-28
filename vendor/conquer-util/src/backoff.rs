@@ -34,9 +34,9 @@ pub struct BackOff {
 
 impl Default for BackOff {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /********** impl inherent *************************************************************************/
@@ -137,15 +137,15 @@ impl BackOff {
 impl BackOff {
     /// Creates a new [`BackOff`] instance with a randomized exponential
     /// back-off strategy.
-    pub fn random() -> Self {
-        Self { strategy: RefCell::new(Strategy::random()) }
-    }
+    pub fn random() -> Self { unreachable!() 
+
+}
 
     /// Creates a new [`BackOff`] instance with a randomized exponential
     /// back-off strategy using the given `seed` value.
-    pub fn random_with_seed(seed: u64) -> Self {
-        Self { strategy: RefCell::new(Strategy::random_with_seed(seed)) }
-    }
+    pub fn random_with_seed(seed: u64) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -154,41 +154,41 @@ impl BackOff {
     ///
     /// If a very short duration is specified, this function may spin for a
     /// longer, platform-specific minimum time.
-    pub fn spin_for(dur: Duration) {
-        let now = Instant::now();
-        let end = now + dur;
+    pub fn spin_for(dur: Duration) { unreachable!() 
 
-        while Instant::now() < end {
-            Self::spin_once();
-        }
-    }
+
+
+
+
+
+}
 
     /// Cooperatively yields the current thread.
     ///
     /// This is a convenience wrapper for
     /// [`thread::yield_now`][std::thread::yield_now]
     #[inline]
-    pub fn yield_now() {
-        std::thread::yield_now();
-    }
+    pub fn yield_now() { unreachable!() 
+
+}
 }
 
 /********** impl Debug ****************************************************************************/
 
 impl fmt::Debug for BackOff {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("BackOff").field("advise_yield", &self.advise_yield()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /********** impl Display **************************************************************************/
 
 impl fmt::Display for BackOff {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "advise yield: {}", self.advise_yield())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -270,23 +270,23 @@ impl Strategy {
 #[cfg(feature = "random")]
 impl Strategy {
     #[inline]
-    fn random() -> Self {
-        #[cfg(target_pointer_width = "32")]
-        const INIT_SEED: usize = 0x608c_dbfc;
-        #[cfg(target_pointer_width = "64")]
-        const INIT_SEED: usize = 0xd1dc_dceb_2fb4_70f3;
-        const SEED_INCREMENT: usize = 51;
+    fn random() -> Self { unreachable!() 
 
-        static GLOBAL_SEED: AtomicUsize = AtomicUsize::new(INIT_SEED);
-        let seed = GLOBAL_SEED.fetch_add(SEED_INCREMENT, Ordering::Relaxed) as u64;
 
-        Strategy::Random { pow: Self::INIT_POW, rng: SmallRng::seed_from_u64(seed) }
-    }
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn random_with_seed(seed: u64) -> Self {
-        Strategy::Random { pow: Self::INIT_POW, rng: SmallRng::seed_from_u64(seed) }
-    }
+    fn random_with_seed(seed: u64) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

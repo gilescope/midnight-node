@@ -220,18 +220,18 @@ impl Docker {
         &self,
         network_name: &str,
         config: NetworkConnectRequest,
-    ) -> Result<(), Error> {
-        let url = format!("/networks/{network_name}/connect");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -264,18 +264,18 @@ impl Docker {
         &self,
         network_name: &str,
         config: NetworkDisconnectRequest,
-    ) -> Result<(), Error> {
-        let url = format!("/networks/{network_name}/disconnect");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -312,16 +312,16 @@ impl Docker {
     pub async fn prune_networks(
         &self,
         options: Option<crate::query_parameters::PruneNetworksOptions>,
-    ) -> Result<NetworkPruneResponse, Error> {
-        let url = "/networks/prune";
+    ) -> Result<NetworkPruneResponse, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

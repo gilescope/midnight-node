@@ -40,61 +40,61 @@ use sp_runtime::{
 const SEED: u32 = 0;
 const MAX_CORE_COUNT: u16 = 1_000;
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_last_event(generic_event.into());
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
-fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_has_event(generic_event.into());
+fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
-fn new_config_record<T: Config>() -> ConfigRecordOf<T> {
-	ConfigRecord {
-		advance_notice: 2u32.into(),
-		interlude_length: 1u32.into(),
-		leadin_length: 1u32.into(),
-		ideal_bulk_proportion: Default::default(),
-		limit_cores_offered: None,
-		region_length: 3,
-		renewal_bump: Perbill::from_percent(10),
-		contribution_timeout: 5,
-	}
+fn new_config_record<T: Config>() -> ConfigRecordOf<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
-fn new_schedule() -> Schedule {
-	// Max items for worst case
-	let mut items = Vec::new();
-	for i in 0..CORE_MASK_BITS {
-		items.push(ScheduleItem {
-			assignment: Task(i.try_into().unwrap()),
-			mask: CoreMask::complete(),
-		});
-	}
-	Schedule::truncate_from(items)
+fn new_schedule() -> Schedule { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn setup_reservations<T: Config>(n: u32) {
-	let schedule = new_schedule();
+fn setup_reservations<T: Config>(n: u32) { unreachable!() 
 
-	Reservations::<T>::put(BoundedVec::try_from(vec![schedule.clone(); n as usize]).unwrap());
+
+
 }
 
-fn setup_leases<T: Config>(n: u32, task: u32, until: u32) {
-	Leases::<T>::put(
-		BoundedVec::try_from(vec![LeaseRecordItem { task, until: until.into() }; n as usize])
-			.unwrap(),
-	);
+fn setup_leases<T: Config>(n: u32, task: u32, until: u32) { unreachable!() 
+
+
+
+
 }
 
-fn advance_to<T: Config>(b: u32) {
-	while System::<T>::block_number() < b.into() {
-		System::<T>::set_block_number(System::<T>::block_number().saturating_add(1u32.into()));
+fn advance_to<T: Config>(b: u32) { unreachable!() 
 
-		let block_number: u32 = System::<T>::block_number().try_into().ok().unwrap();
 
-		RCBlockNumberProviderOf::<T::Coretime>::set_block_number(block_number.into());
-		Broker::<T>::on_initialize(System::<T>::block_number());
-	}
+
+
+
+
+
+
 }
 
 struct StartedSale<Balance> {
@@ -103,44 +103,44 @@ struct StartedSale<Balance> {
 	first_core: CoreIndex,
 }
 
-fn setup_and_start_sale<T: Config>() -> Result<StartedSale<BalanceOf<T>>, BenchmarkError> {
-	Configuration::<T>::put(new_config_record::<T>());
+fn setup_and_start_sale<T: Config>() -> Result<StartedSale<BalanceOf<T>>, BenchmarkError> { unreachable!() 
 
-	// Assume Reservations to be filled for worst case
-	setup_reservations::<T>(T::MaxReservedCores::get());
 
-	// Assume Leases to be filled for worst case
-	setup_leases::<T>(T::MaxLeasedCores::get(), 1, 10);
 
-	let initial_price = 10_000_000u32.into();
-	let (start_price, end_price) = get_start_end_price::<T>(initial_price);
-	Broker::<T>::do_start_sales(initial_price, MAX_CORE_COUNT.into())
-		.map_err(|_| BenchmarkError::Weightless)?;
 
-	let sale_data = StartedSale {
-		start_price,
-		end_price,
-		first_core: T::MaxReservedCores::get()
-			.saturating_add(T::MaxLeasedCores::get())
-			.try_into()
-			.unwrap(),
-	};
 
-	Ok(sale_data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn get_start_end_price<T: Config>(initial_price: BalanceOf<T>) -> (BalanceOf<T>, BalanceOf<T>) {
-	let end_price = <T as Config>::PriceAdapter::adapt_price(SalePerformance {
-		sellout_price: None,
-		end_price: initial_price,
-		ideal_cores_sold: 0,
-		cores_offered: 0,
-		cores_sold: 0,
-	})
-	.end_price;
-	let start_price = <T as Config>::PriceAdapter::leadin_factor_at(FixedU64::from(0))
-		.saturating_mul_int(end_price);
-	(start_price, end_price)
+fn get_start_end_price<T: Config>(initial_price: BalanceOf<T>) -> (BalanceOf<T>, BalanceOf<T>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[benchmarks]

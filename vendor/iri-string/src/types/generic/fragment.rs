@@ -97,10 +97,10 @@ impl<S: Spec> RiFragmentStr<S> {
     /// // Hash sign `#` cannot appear in an IRI fragment.
     /// assert!(IriFragmentStr::from_prefixed("##hash").is_err());
     /// ```
-    pub fn from_prefixed(s: &str) -> Result<&Self, Error> {
-        if !s.starts_with('#') {
-            return Err(Error::with_kind(ErrorKind::InvalidFragment));
-        }
-        TryFrom::try_from(&s[1..])
-    }
+    pub fn from_prefixed(s: &str) -> Result<&Self, Error> { unreachable!() 
+
+
+
+
+}
 }

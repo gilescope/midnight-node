@@ -23,12 +23,12 @@ where
     type Output = T;
     type PartialState = ();
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, <Input as StreamOnce>::Error> {
-        PeekErr(<Input as StreamOnce>::Error::empty(input.position()).into())
-    }
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        errors.error.add(StreamError::unexpected(&self.0));
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<T, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 /// Always fails with `message` as an unexpected error.
 /// Never consumes any input.
@@ -56,8 +56,8 @@ pub fn unexpected<Input, S>(message: S) -> Unexpected<Input, (), S>
 where
     Input: Stream,
     S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-{
-    unexpected_any(message)
+{ unreachable!() 
+
 }
 
 /// Always fails with `message` as an unexpected error.
@@ -88,8 +88,8 @@ pub fn unexpected_any<Input, S, T>(message: S) -> Unexpected<Input, T, S>
 where
     Input: Stream,
     S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-{
-    Unexpected(message, PhantomData)
+{ unreachable!() 
+
 }
 
 #[derive(Clone)]
@@ -113,26 +113,26 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        match self.0.parse_mode(mode, input, state) {
-            CommitOk(x) => CommitOk(x),
-            PeekOk(x) => PeekOk(x),
+    { unreachable!() 
 
-            // The message should always be added even if some input was committed before failing
-            CommitErr(mut err) => {
-                err.add_message(&self.1);
-                CommitErr(err)
-            }
 
-            // The message will be added in `add_error`
-            PeekErr(err) => PeekErr(err),
-        }
-    }
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors);
-        errors.error.add_message(&self.1);
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+}
 
     forward_parser!(Input, parser_count add_committed_expected_error, 0);
 }
@@ -145,8 +145,8 @@ where
     P: Parser<Input>,
     Input: Stream,
     S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-{
-    Message(p, msg)
+{ unreachable!() 
+
 }
 
 #[derive(Clone)]
@@ -170,15 +170,15 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        self.0.parse_mode(mode, input, state)
-    }
+    { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        ParseError::set_expected(errors, StreamError::expected(&self.1), |errors| {
-            self.0.add_error(errors);
-        })
-    }
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+}
 
     forward_parser!(Input, parser_count add_committed_expected_error, 0);
 }
@@ -191,8 +191,8 @@ where
     P: Parser<Input>,
     Input: Stream,
     S: for<'s> ErrorInfo<'s, Input::Token, Input::Range>,
-{
-    Expected(p, info)
+{ unreachable!() 
+
 }
 
 #[derive(Clone)]
@@ -215,12 +215,12 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        self.0.parse_mode(mode, input, state).map_err(|mut err| {
-            err.clear_expected();
-            err
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn add_error(&mut self, _errors: &mut Tracked<<Input as StreamOnce>::Error>) {}
 
@@ -240,6 +240,6 @@ pub fn silent<Input, P>(p: P) -> Silent<P>
 where
     P: Parser<Input>,
     Input: Stream,
-{
-    Silent(p)
+{ unreachable!() 
+
 }

@@ -46,27 +46,27 @@ pub trait Message: Send + Sync {
     fn encode(&self, buf: &mut impl BufMut) -> Result<(), EncodeError>
     where
         Self: Sized,
-    {
-        let required = self.encoded_len();
-        let remaining = buf.remaining_mut();
-        if required > remaining {
-            return Err(EncodeError::new(required, remaining));
-        }
+    { unreachable!() 
 
-        self.encode_raw(buf);
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Encodes the message to a newly allocated buffer.
     fn encode_to_vec(&self) -> Vec<u8>
     where
         Self: Sized,
-    {
-        let mut buf = Vec::with_capacity(self.encoded_len());
+    { unreachable!() 
 
-        self.encode_raw(&mut buf);
-        buf
-    }
+
+
+
+}
 
     /// Encodes the message with a length-delimiter to a buffer.
     ///
@@ -74,30 +74,30 @@ pub trait Message: Send + Sync {
     fn encode_length_delimited(&self, buf: &mut impl BufMut) -> Result<(), EncodeError>
     where
         Self: Sized,
-    {
-        let len = self.encoded_len();
-        let required = len + encoded_len_varint(len as u64);
-        let remaining = buf.remaining_mut();
-        if required > remaining {
-            return Err(EncodeError::new(required, remaining));
-        }
-        encode_varint(len as u64, buf);
-        self.encode_raw(buf);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Encodes the message with a length-delimiter to a newly allocated buffer.
     fn encode_length_delimited_to_vec(&self) -> Vec<u8>
     where
         Self: Sized,
-    {
-        let len = self.encoded_len();
-        let mut buf = Vec::with_capacity(len + encoded_len_varint(len as u64));
+    { unreachable!() 
 
-        encode_varint(len as u64, &mut buf);
-        self.encode_raw(&mut buf);
-        buf
-    }
+
+
+
+
+
+}
 
     /// Decodes an instance of the message from a buffer.
     ///
@@ -105,20 +105,20 @@ pub trait Message: Send + Sync {
     fn decode(mut buf: impl Buf) -> Result<Self, DecodeError>
     where
         Self: Default,
-    {
-        let mut message = Self::default();
-        Self::merge(&mut message, &mut buf).map(|_| message)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Decodes a length-delimited instance of the message from the buffer.
     fn decode_length_delimited(buf: impl Buf) -> Result<Self, DecodeError>
     where
         Self: Default,
-    {
-        let mut message = Self::default();
-        message.merge_length_delimited(buf)?;
-        Ok(message)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Decodes an instance of the message from a buffer, and merges it into `self`.
     ///
@@ -126,28 +126,28 @@ pub trait Message: Send + Sync {
     fn merge(&mut self, mut buf: impl Buf) -> Result<(), DecodeError>
     where
         Self: Sized,
-    {
-        let ctx = DecodeContext::default();
-        while buf.has_remaining() {
-            let (tag, wire_type) = decode_key(&mut buf)?;
-            self.merge_field(tag, wire_type, &mut buf, ctx.clone())?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Decodes a length-delimited instance of the message from buffer, and
     /// merges it into `self`.
     fn merge_length_delimited(&mut self, mut buf: impl Buf) -> Result<(), DecodeError>
     where
         Self: Sized,
-    {
-        message::merge(
-            WireType::LengthDelimited,
-            self,
-            &mut buf,
-            DecodeContext::default(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Clears the message, resetting all fields to their default.
     fn clear(&mut self);
@@ -157,24 +157,24 @@ impl<M> Message for Box<M>
 where
     M: Message,
 {
-    fn encode_raw(&self, buf: &mut impl BufMut) {
-        (**self).encode_raw(buf)
-    }
+    fn encode_raw(&self, buf: &mut impl BufMut) { unreachable!() 
+
+}
     fn merge_field(
         &mut self,
         tag: u32,
         wire_type: WireType,
         buf: &mut impl Buf,
         ctx: DecodeContext,
-    ) -> Result<(), DecodeError> {
-        (**self).merge_field(tag, wire_type, buf, ctx)
-    }
-    fn encoded_len(&self) -> usize {
-        (**self).encoded_len()
-    }
-    fn clear(&mut self) {
-        (**self).clear()
-    }
+    ) -> Result<(), DecodeError> { unreachable!() 
+
+}
+    fn encoded_len(&self) -> usize { unreachable!() 
+
+}
+    fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

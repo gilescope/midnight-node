@@ -13,9 +13,9 @@ where
     Const<D>: DimNameAdd<U1>,
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> Transform<T, C, D>
@@ -52,13 +52,13 @@ where
     /// assert_eq!(aff * pt, pt);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::from_matrix_unchecked(OMatrix::<
-            _,
-            DimNameSum<Const<D>, U1>,
-            DimNameSum<Const<D>, U1>,
-        >::identity())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: RealField, C: TCategory, const D: usize> One for Transform<T, C, D>
@@ -68,7 +68,7 @@ where
 {
     /// Creates a new identity transform.
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }

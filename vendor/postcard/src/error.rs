@@ -79,9 +79,9 @@ impl serde::ser::Error for Error {
     fn custom<T>(_msg: T) -> Self
     where
         T: Display,
-    {
-        Error::SerdeSerCustom
-    }
+    { unreachable!() 
+
+}
 }
 
 impl serde::de::Error for Error {

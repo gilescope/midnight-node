@@ -185,30 +185,30 @@ pub(crate) struct Channel<T> {
 
 impl<T> Channel<T> {
     /// Creates a new unbounded channel.
-    pub(crate) fn new() -> Self {
-        Channel {
-            head: CachePadded::new(Position {
-                block: AtomicPtr::new(ptr::null_mut()),
-                index: AtomicUsize::new(0),
-            }),
-            tail: CachePadded::new(Position {
-                block: AtomicPtr::new(ptr::null_mut()),
-                index: AtomicUsize::new(0),
-            }),
-            receivers: SyncWaker::new(),
-            _marker: PhantomData,
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a receiver handle to the channel.
-    pub(crate) fn receiver(&self) -> Receiver<'_, T> {
-        Receiver(self)
-    }
+    pub(crate) fn receiver(&self) -> Receiver<'_, T> { unreachable!() 
+
+}
 
     /// Returns a sender handle to the channel.
-    pub(crate) fn sender(&self) -> Sender<'_, T> {
-        Sender(self)
-    }
+    pub(crate) fn sender(&self) -> Sender<'_, T> { unreachable!() 
+
+}
 
     /// Attempts to reserve a slot for sending a message.
     fn start_send(&self, token: &mut Token) -> bool {
@@ -456,56 +456,56 @@ impl<T> Channel<T> {
     }
 
     /// Receives a message from the channel.
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<T, RecvTimeoutError> {
-        let token = &mut Token::default();
-        loop {
-            // Try receiving a message several times.
-            let backoff = Backoff::new();
-            loop {
-                if self.start_recv(token) {
-                    unsafe {
-                        return self.read(token).map_err(|_| RecvTimeoutError::Disconnected);
-                    }
-                }
+    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<T, RecvTimeoutError> { unreachable!() 
 
-                if backoff.is_completed() {
-                    break;
-                } else {
-                    backoff.snooze();
-                }
-            }
 
-            if let Some(d) = deadline {
-                if Instant::now() >= d {
-                    return Err(RecvTimeoutError::Timeout);
-                }
-            }
 
-            // Prepare for blocking until a sender wakes us up.
-            Context::with(|cx| {
-                let oper = Operation::hook(token);
-                self.receivers.register(oper, cx);
 
-                // Has the channel become ready just now?
-                if !self.is_empty() || self.is_disconnected() {
-                    let _ = cx.try_select(Selected::Aborted);
-                }
 
-                // Block the current thread.
-                let sel = cx.wait_until(deadline);
 
-                match sel {
-                    Selected::Waiting => unreachable!(),
-                    Selected::Aborted | Selected::Disconnected => {
-                        self.receivers.unregister(oper).unwrap();
-                        // If the channel was disconnected, we still have to check for remaining
-                        // messages.
-                    }
-                    Selected::Operation(_) => {}
-                }
-            });
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the current number of messages inside the channel.
     pub(crate) fn len(&self) -> usize {
@@ -544,9 +544,9 @@ impl<T> Channel<T> {
     }
 
     /// Returns the capacity of the channel.
-    pub(crate) fn capacity(&self) -> Option<usize> {
-        None
-    }
+    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Disconnects senders and wakes up all blocked receivers.
     ///
@@ -646,21 +646,21 @@ impl<T> Channel<T> {
     }
 
     /// Returns `true` if the channel is disconnected.
-    pub(crate) fn is_disconnected(&self) -> bool {
-        self.tail.index.load(Ordering::SeqCst) & MARK_BIT != 0
-    }
+    pub(crate) fn is_disconnected(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
-    pub(crate) fn is_empty(&self) -> bool {
-        let head = self.head.index.load(Ordering::SeqCst);
-        let tail = self.tail.index.load(Ordering::SeqCst);
-        head >> SHIFT == tail >> SHIFT
-    }
+    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Returns `true` if the channel is full.
-    pub(crate) fn is_full(&self) -> bool {
-        false
-    }
+    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Channel<T> {
@@ -707,67 +707,67 @@ pub(crate) struct Receiver<'a, T>(&'a Channel<T>);
 pub(crate) struct Sender<'a, T>(&'a Channel<T>);
 
 impl<T> SelectHandle for Receiver<'_, T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        self.0.start_recv(token)
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        None
-    }
+}
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        self.0.receivers.register(oper, cx);
-        self.is_ready()
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
 
-    fn unregister(&self, oper: Operation) {
-        self.0.receivers.unregister(oper);
-    }
+}
 
-    fn accept(&self, token: &mut Token, _cx: &Context) -> bool {
-        self.try_select(token)
-    }
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
 
-    fn is_ready(&self) -> bool {
-        !self.0.is_empty() || self.0.is_disconnected()
-    }
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        self.0.receivers.watch(oper, cx);
-        self.is_ready()
-    }
+}
 
-    fn unwatch(&self, oper: Operation) {
-        self.0.receivers.unwatch(oper);
-    }
+    fn unregister(&self, oper: Operation) { unreachable!() 
+
+}
+
+    fn accept(&self, token: &mut Token, _cx: &Context) -> bool { unreachable!() 
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+}
 }
 
 impl<T> SelectHandle for Sender<'_, T> {
-    fn try_select(&self, token: &mut Token) -> bool {
-        self.0.start_send(token)
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        None
-    }
+}
 
-    fn register(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
+
+}
+
+    fn register(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     fn unregister(&self, _oper: Operation) {}
 
-    fn accept(&self, token: &mut Token, _cx: &Context) -> bool {
-        self.try_select(token)
-    }
+    fn accept(&self, token: &mut Token, _cx: &Context) -> bool { unreachable!() 
 
-    fn is_ready(&self) -> bool {
-        true
-    }
+}
 
-    fn watch(&self, _oper: Operation, _cx: &Context) -> bool {
-        self.is_ready()
-    }
+    fn is_ready(&self) -> bool { unreachable!() 
+
+}
+
+    fn watch(&self, _oper: Operation, _cx: &Context) -> bool { unreachable!() 
+
+}
 
     fn unwatch(&self, _oper: Operation) {}
 }

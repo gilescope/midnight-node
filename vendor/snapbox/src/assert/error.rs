@@ -19,9 +19,9 @@ impl Error {
     }
 
     #[track_caller]
-    pub(crate) fn panic(self) -> ! {
-        panic!("{self}")
-    }
+    pub(crate) fn panic(self) -> ! { unreachable!() 
+
+}
 }
 
 impl PartialEq for Error {
@@ -53,9 +53,9 @@ impl<'s> From<&'s str> for Error {
 }
 
 impl<'s> From<&'s String> for Error {
-    fn from(other: &'s String) -> Self {
-        Self::with_string(other.clone())
-    }
+    fn from(other: &'s String) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Error {
@@ -70,17 +70,17 @@ struct Backtrace(backtrace::Backtrace);
 
 #[cfg(feature = "debug")]
 impl Backtrace {
-    fn new() -> Option<Self> {
-        Some(Self(backtrace::Backtrace::new()))
-    }
+    fn new() -> Option<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "debug")]
 impl std::fmt::Display for Backtrace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // `backtrace::Backtrace` uses `Debug` instead of `Display`
-        write!(f, "{:?}", self.0)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+}
 }
 
 #[cfg(not(feature = "debug"))]

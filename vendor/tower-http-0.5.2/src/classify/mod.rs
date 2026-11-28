@@ -107,9 +107,9 @@ impl<C> SharedClassifier<C> {
     pub fn new(classifier: C) -> Self
     where
         C: ClassifyResponse + Clone,
-    {
-        Self { classifier }
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<C> MakeClassifier for SharedClassifier<C>
@@ -120,9 +120,9 @@ where
     type ClassifyEos = C::ClassifyEos;
     type Classifier = C;
 
-    fn make_classifier<B>(&self, _req: &Request<B>) -> Self::Classifier {
-        self.classifier.clone()
-    }
+    fn make_classifier<B>(&self, _req: &Request<B>) -> Self::Classifier { unreachable!() 
+
+}
 }
 
 /// Trait for classifying responses as either success or failure. Designed to support both unary
@@ -232,9 +232,9 @@ pub trait ClassifyResponse {
     where
         Self: Sized,
         F: FnOnce(Self::FailureClass) -> NewClass,
-    {
-        MapFailureClass::new(self, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Trait for classifying end of streams (EOS) as either success or failure.
@@ -260,9 +260,9 @@ pub trait ClassifyEos {
     where
         Self: Sized,
         F: FnOnce(Self::FailureClass) -> NewClass,
-    {
-        MapFailureClass::new(self, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Result of doing a classification.
@@ -286,24 +286,24 @@ pub struct NeverClassifyEos<T> {
 impl<T> ClassifyEos for NeverClassifyEos<T> {
     type FailureClass = T;
 
-    fn classify_eos(self, _trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> {
-        // `NeverClassifyEos` contains an `Infallible` so it can never be constructed
-        unreachable!()
-    }
+    fn classify_eos(self, _trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> { unreachable!() 
+
+
+}
 
     fn classify_error<E>(self, _error: &E) -> Self::FailureClass
     where
         E: fmt::Display + 'static,
-    {
-        // `NeverClassifyEos` contains an `Infallible` so it can never be constructed
-        unreachable!()
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T> fmt::Debug for NeverClassifyEos<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("NeverClassifyEos").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The default classifier used for normal HTTP responses.
@@ -317,16 +317,16 @@ pub struct ServerErrorsAsFailures {
 
 impl ServerErrorsAsFailures {
     /// Create a new [`ServerErrorsAsFailures`].
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Returns a [`MakeClassifier`] that produces `ServerErrorsAsFailures`.
     ///
     /// This is a convenience function that simply calls `SharedClassifier::new`.
-    pub fn make_classifier() -> SharedClassifier<Self> {
-        SharedClassifier::new(Self::new())
-    }
+    pub fn make_classifier() -> SharedClassifier<Self> { unreachable!() 
+
+}
 }
 
 impl ClassifyResponse for ServerErrorsAsFailures {
@@ -336,20 +336,20 @@ impl ClassifyResponse for ServerErrorsAsFailures {
     fn classify_response<B>(
         self,
         res: &Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> {
-        if res.status().is_server_error() {
-            ClassifiedResponse::Ready(Err(ServerErrorsFailureClass::StatusCode(res.status())))
-        } else {
-            ClassifiedResponse::Ready(Ok(()))
-        }
-    }
+    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
+
+
+
+
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: fmt::Display + 'static,
-    {
-        ServerErrorsFailureClass::Error(error.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The failure class for [`ServerErrorsAsFailures`].
@@ -362,12 +362,12 @@ pub enum ServerErrorsFailureClass {
 }
 
 impl fmt::Display for ServerErrorsFailureClass {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Self::StatusCode(code) => write!(f, "Status code: {}", code),
-            Self::Error(error) => write!(f, "Error: {}", error),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // Just verify that we can actually use this response classifier to determine retries as well

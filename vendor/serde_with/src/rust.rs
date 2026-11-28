@@ -65,22 +65,22 @@ pub mod double_option {
     where
         T: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(Some)
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize optional value
     pub fn serialize<S, T>(values: &Option<Option<T>>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
         T: Serialize,
-    {
-        match values {
-            None => serializer.serialize_unit(),
-            Some(None) => serializer.serialize_none(),
-            Some(Some(v)) => serializer.serialize_some(&v),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Serialize inner value if [`Some`]`(T)`. If [`None`], serialize the unit struct `()`.
@@ -148,22 +148,22 @@ pub mod unwrap_or_skip {
     where
         D: Deserializer<'de>,
         T: Deserialize<'de>,
-    {
-        T::deserialize(deserializer).map(Some)
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize value if Some(T), unit struct if None
     pub fn serialize<T, S>(option: &Option<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         T: Serialize,
         S: Serializer,
-    {
-        if let Some(value) = option {
-            value.serialize(serializer)
-        } else {
-            ().serialize(serializer)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Ensure no duplicate values exist in a set.
@@ -231,55 +231,55 @@ pub mod sets_duplicate_value_is_error {
         T: PreventDuplicateInsertsSet<V>,
         V: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        struct SeqVisitor<T, V> {
-            marker: PhantomData<T>,
-            set_item_type: PhantomData<V>,
-        }
+    { unreachable!() 
 
-        impl<'de, T, V> Visitor<'de> for SeqVisitor<T, V>
-        where
-            T: PreventDuplicateInsertsSet<V>,
-            V: Deserialize<'de>,
-        {
-            type Value = T;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a sequence")
-            }
 
-            #[inline]
-            fn visit_seq<A>(self, mut access: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                let mut values = Self::Value::new(access.size_hint());
 
-                while let Some(value) = access.next_element()? {
-                    if !values.insert(value) {
-                        return Err(DeError::custom("invalid entry: found duplicate value"));
-                    };
-                }
 
-                Ok(values)
-            }
-        }
 
-        let visitor = SeqVisitor {
-            marker: PhantomData,
-            set_item_type: PhantomData,
-        };
-        deserializer.deserialize_seq(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the set with the default serializer
     pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Ensure no duplicate keys exist in a map.
@@ -351,58 +351,58 @@ pub mod maps_duplicate_key_is_error {
         K: Deserialize<'de>,
         V: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        struct MapVisitor<T, K, V> {
-            marker: PhantomData<T>,
-            map_key_type: PhantomData<K>,
-            map_value_type: PhantomData<V>,
-        }
+    { unreachable!() 
 
-        impl<'de, T, K, V> Visitor<'de> for MapVisitor<T, K, V>
-        where
-            T: PreventDuplicateInsertsMap<K, V>,
-            K: Deserialize<'de>,
-            V: Deserialize<'de>,
-        {
-            type Value = T;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a map")
-            }
 
-            #[inline]
-            fn visit_map<A>(self, mut access: A) -> Result<Self::Value, A::Error>
-            where
-                A: MapAccess<'de>,
-            {
-                let mut values = Self::Value::new(access.size_hint());
 
-                while let Some((key, value)) = access.next_entry()? {
-                    if !values.insert(key, value) {
-                        return Err(DeError::custom("invalid entry: found duplicate key"));
-                    };
-                }
 
-                Ok(values)
-            }
-        }
 
-        let visitor = MapVisitor {
-            marker: PhantomData,
-            map_key_type: PhantomData,
-            map_value_type: PhantomData,
-        };
-        deserializer.deserialize_map(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the map with the default serializer
     pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Ensure that the last value is taken, if duplicate values exist
@@ -441,53 +441,53 @@ pub mod sets_last_value_wins {
         T: DuplicateInsertsLastWinsSet<V>,
         V: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        struct SeqVisitor<T, V> {
-            marker: PhantomData<T>,
-            set_item_type: PhantomData<V>,
-        }
+    { unreachable!() 
 
-        impl<'de, T, V> Visitor<'de> for SeqVisitor<T, V>
-        where
-            T: DuplicateInsertsLastWinsSet<V>,
-            V: Deserialize<'de>,
-        {
-            type Value = T;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a sequence")
-            }
 
-            #[inline]
-            fn visit_seq<A>(self, mut access: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                let mut values = Self::Value::new(access.size_hint());
 
-                while let Some(value) = access.next_element()? {
-                    values.replace(value);
-                }
 
-                Ok(values)
-            }
-        }
 
-        let visitor = SeqVisitor {
-            marker: PhantomData,
-            set_item_type: PhantomData,
-        };
-        deserializer.deserialize_seq(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the set with the default serializer
     pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Ensure that the first key is taken, if duplicate keys exist
@@ -560,56 +560,56 @@ pub mod maps_first_key_wins {
         K: Deserialize<'de>,
         V: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        struct MapVisitor<T, K, V> {
-            marker: PhantomData<T>,
-            map_key_type: PhantomData<K>,
-            map_value_type: PhantomData<V>,
-        }
+    { unreachable!() 
 
-        impl<'de, T, K, V> Visitor<'de> for MapVisitor<T, K, V>
-        where
-            T: DuplicateInsertsFirstWinsMap<K, V>,
-            K: Deserialize<'de>,
-            V: Deserialize<'de>,
-        {
-            type Value = T;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a map")
-            }
 
-            #[inline]
-            fn visit_map<A>(self, mut access: A) -> Result<Self::Value, A::Error>
-            where
-                A: MapAccess<'de>,
-            {
-                let mut values = Self::Value::new(access.size_hint());
 
-                while let Some((key, value)) = access.next_entry()? {
-                    values.insert(key, value);
-                }
 
-                Ok(values)
-            }
-        }
 
-        let visitor = MapVisitor {
-            marker: PhantomData,
-            map_key_type: PhantomData,
-            map_value_type: PhantomData,
-        };
-        deserializer.deserialize_map(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Serialize the map with the default serializer
     pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Deserialize any value, ignore it, and return the default value for the type being deserialized.
@@ -722,6 +722,6 @@ pub mod maps_first_key_wins {
 /// [`untagged`]: https://serde.rs/enum-representations.html#untagged
 pub fn deserialize_ignore_any<'de, D: Deserializer<'de>, T: Default>(
     deserializer: D,
-) -> Result<T, D::Error> {
-    IgnoredAny::deserialize(deserializer).map(|_| T::default())
+) -> Result<T, D::Error> { unreachable!() 
+
 }

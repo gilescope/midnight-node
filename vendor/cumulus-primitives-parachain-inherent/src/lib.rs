@@ -118,30 +118,30 @@ pub struct ParachainInherentData {
 
 // Upgrades the ParachainInherentData v0 to the newest format.
 impl Into<ParachainInherentData> for v0::ParachainInherentData {
-	fn into(self) -> ParachainInherentData {
-		ParachainInherentData {
-			validation_data: self.validation_data,
-			relay_chain_state: self.relay_chain_state,
-			downward_messages: self.downward_messages,
-			horizontal_messages: self.horizontal_messages,
-			relay_parent_descendants: Vec::new(),
-			collator_peer_id: None,
-		}
-	}
+	fn into(self) -> ParachainInherentData { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl ParachainInherentData {
 	/// Transforms [`ParachainInherentData`] into [`v0::ParachainInherentData`]. Can be used
 	/// to create inherent data compatible with old runtimes.
-	fn as_v0(&self) -> v0::ParachainInherentData {
-		v0::ParachainInherentData {
-			validation_data: self.validation_data.clone(),
-			relay_chain_state: self.relay_chain_state.clone(),
-			downward_messages: self.downward_messages.clone(),
-			horizontal_messages: self.horizontal_messages.clone(),
-		}
-	}
+	fn as_v0(&self) -> v0::ParachainInherentData { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -174,15 +174,15 @@ pub struct HashedMessage {
 }
 
 impl From<&InboundDownwardMessage<RelayChainBlockNumber>> for HashedMessage {
-	fn from(msg: &InboundDownwardMessage<RelayChainBlockNumber>) -> Self {
-		Self { sent_at: msg.sent_at, msg_hash: MessageQueueChain::hash_msg_data(&msg.msg) }
-	}
+	fn from(msg: &InboundDownwardMessage<RelayChainBlockNumber>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&InboundHrmpMessage> for HashedMessage {
-	fn from(msg: &InboundHrmpMessage) -> Self {
-		Self { sent_at: msg.sent_at, msg_hash: MessageQueueChain::hash_msg_data(&msg.data) }
-	}
+	fn from(msg: &InboundHrmpMessage) -> Self { unreachable!() 
+
+}
 }
 
 /// This struct provides ability to extend a message queue chain (MQC) and compute a new head.
@@ -202,37 +202,37 @@ pub struct MessageQueueChain(RelayHash);
 
 impl MessageQueueChain {
 	/// Create a new instance initialized to `hash`.
-	pub fn new(hash: RelayHash) -> Self {
-		Self(hash)
-	}
+	pub fn new(hash: RelayHash) -> Self { unreachable!() 
+
+}
 
 	/// Hash the provided message data.
-	fn hash_msg_data(msg: &Vec<u8>) -> sp_core::H256 {
-		BlakeTwo256::hash_of(msg)
-	}
+	fn hash_msg_data(msg: &Vec<u8>) -> sp_core::H256 { unreachable!() 
+
+}
 
 	/// Extend the hash chain with a `HashedMessage`.
-	pub fn extend_with_hashed_msg(&mut self, hashed_msg: &HashedMessage) -> &mut Self {
-		let prev_head = self.0;
-		self.0 = BlakeTwo256::hash_of(&(prev_head, hashed_msg.sent_at, &hashed_msg.msg_hash));
-		self
-	}
+	pub fn extend_with_hashed_msg(&mut self, hashed_msg: &HashedMessage) -> &mut Self { unreachable!() 
+
+
+
+}
 
 	/// Extend the hash chain with an HRMP message. This method should be used only when
 	/// this chain is tracking HRMP.
-	pub fn extend_hrmp(&mut self, horizontal_message: &InboundHrmpMessage) -> &mut Self {
-		self.extend_with_hashed_msg(&horizontal_message.into())
-	}
+	pub fn extend_hrmp(&mut self, horizontal_message: &InboundHrmpMessage) -> &mut Self { unreachable!() 
+
+}
 
 	/// Extend the hash chain with a downward message. This method should be used only when
 	/// this chain is tracking DMP.
-	pub fn extend_downward(&mut self, downward_message: &InboundDownwardMessage) -> &mut Self {
-		self.extend_with_hashed_msg(&downward_message.into())
-	}
+	pub fn extend_downward(&mut self, downward_message: &InboundDownwardMessage) -> &mut Self { unreachable!() 
+
+}
 
 	/// Return the current head of the message queue chain.
 	/// This is agreed to be the zero hash for an empty chain.
-	pub fn head(&self) -> RelayHash {
-		self.0
-	}
+	pub fn head(&self) -> RelayHash { unreachable!() 
+
+}
 }

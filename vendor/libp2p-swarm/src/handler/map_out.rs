@@ -34,9 +34,9 @@ pub struct MapOutEvent<TConnectionHandler, TMap> {
 
 impl<TConnectionHandler, TMap> MapOutEvent<TConnectionHandler, TMap> {
     /// Creates a `MapOutEvent`.
-    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self {
-        MapOutEvent { inner, map }
-    }
+    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self { unreachable!() 
+
+}
 }
 
 impl<TConnectionHandler, TMap, TNewOut> ConnectionHandler for MapOutEvent<TConnectionHandler, TMap>
@@ -53,44 +53,44 @@ where
     type InboundOpenInfo = TConnectionHandler::InboundOpenInfo;
     type OutboundOpenInfo = TConnectionHandler::OutboundOpenInfo;
 
-    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> {
-        self.inner.listen_protocol()
-    }
+    fn listen_protocol(&self) -> SubstreamProtocol<Self::InboundProtocol, Self::InboundOpenInfo> { unreachable!() 
 
-    fn on_behaviour_event(&mut self, event: Self::FromBehaviour) {
-        self.inner.on_behaviour_event(event)
-    }
+}
 
-    fn connection_keep_alive(&self) -> bool {
-        self.inner.connection_keep_alive()
-    }
+    fn on_behaviour_event(&mut self, event: Self::FromBehaviour) { unreachable!() 
+
+}
+
+    fn connection_keep_alive(&self) -> bool { unreachable!() 
+
+}
 
     fn poll(
         &mut self,
         cx: &mut Context<'_>,
     ) -> Poll<
         ConnectionHandlerEvent<Self::OutboundProtocol, Self::OutboundOpenInfo, Self::ToBehaviour>,
-    > {
-        self.inner.poll(cx).map(|ev| match ev {
-            ConnectionHandlerEvent::NotifyBehaviour(ev) => {
-                ConnectionHandlerEvent::NotifyBehaviour((self.map)(ev))
-            }
-            ConnectionHandlerEvent::OutboundSubstreamRequest { protocol } => {
-                ConnectionHandlerEvent::OutboundSubstreamRequest { protocol }
-            }
-            ConnectionHandlerEvent::ReportRemoteProtocols(support) => {
-                ConnectionHandlerEvent::ReportRemoteProtocols(support)
-            }
-        })
-    }
+    > { unreachable!() 
 
-    fn poll_close(&mut self, cx: &mut Context<'_>) -> Poll<Option<Self::ToBehaviour>> {
-        let Some(e) = ready!(self.inner.poll_close(cx)) else {
-            return Poll::Ready(None);
-        };
 
-        Poll::Ready(Some((self.map)(e)))
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn poll_close(&mut self, cx: &mut Context<'_>) -> Poll<Option<Self::ToBehaviour>> { unreachable!() 
+
+
+
+
+
+}
 
     fn on_connection_event(
         &mut self,
@@ -100,7 +100,7 @@ where
             Self::InboundOpenInfo,
             Self::OutboundOpenInfo,
         >,
-    ) {
-        self.inner.on_connection_event(event);
-    }
+    ) { unreachable!() 
+
+}
 }

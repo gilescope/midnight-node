@@ -127,9 +127,9 @@ impl<T> TracingUnboundedSender<T> {
 	}
 
 	/// The number of elements in the channel (proxy function to [`async_channel::Sender`]).
-	pub fn len(&self) -> usize {
-		self.inner.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<T> TracingUnboundedReceiver<T> {
@@ -140,19 +140,19 @@ impl<T> TracingUnboundedReceiver<T> {
 
 	/// Proxy function to [`async_channel::Receiver`]
 	/// that discounts the messages taken out.
-	pub fn try_recv(&mut self) -> Result<T, TryRecvError> {
-		self.inner.try_recv().inspect(|_| {
-			UNBOUNDED_CHANNELS_COUNTER.with_label_values(&[self.name, RECEIVED_LABEL]).inc();
-			UNBOUNDED_CHANNELS_SIZE
-				.with_label_values(&[self.name])
-				.set(self.inner.len().saturated_into());
-		})
-	}
+	pub fn try_recv(&mut self) -> Result<T, TryRecvError> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// The number of elements in the channel (proxy function to [`async_channel::Receiver`]).
-	pub fn len(&self) -> usize {
-		self.inner.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// The name of this receiver
 	pub fn name(&self) -> &'static str {

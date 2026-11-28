@@ -41,9 +41,9 @@ impl From<OwnedCertRevocationList> for CertRevocationList<'_> {
 }
 
 impl<'a> From<BorrowedCertRevocationList<'a>> for CertRevocationList<'a> {
-    fn from(crl: BorrowedCertRevocationList<'a>) -> Self {
-        Self::Borrowed(crl)
-    }
+    fn from(crl: BorrowedCertRevocationList<'a>) -> Self { unreachable!() 
+
+}
 }
 
 impl CertRevocationList<'_> {

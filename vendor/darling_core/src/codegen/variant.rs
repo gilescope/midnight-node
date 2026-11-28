@@ -48,9 +48,9 @@ impl UsesTypeParams for Variant<'_> {
         &self,
         options: &usage::Options,
         type_set: &'b IdentSet,
-    ) -> IdentRefSet<'b> {
-        self.data.uses_type_params(options, type_set)
-    }
+    ) -> IdentRefSet<'b> { unreachable!() 
+
+}
 }
 
 /// Code generator for an enum variant in a unit match position.

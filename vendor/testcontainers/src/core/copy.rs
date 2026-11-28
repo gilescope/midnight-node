@@ -147,28 +147,28 @@ pub enum CopyToContainerError {
 }
 
 impl CopyToContainerCollection {
-    pub fn new(collection: Vec<CopyToContainer>) -> Self {
-        Self(collection)
-    }
+    pub fn new(collection: Vec<CopyToContainer>) -> Self { unreachable!() 
 
-    pub fn add(&mut self, entry: CopyToContainer) {
-        self.0.push(entry);
-    }
+}
 
-    pub(crate) async fn tar(&self) -> Result<bytes::Bytes, CopyToContainerError> {
-        let mut ar = tokio_tar::Builder::new(Vec::new());
+    pub fn add(&mut self, entry: CopyToContainer) { unreachable!() 
 
-        for copy_to_container in &self.0 {
-            copy_to_container.append_tar(&mut ar).await?
-        }
+}
 
-        let bytes = ar
-            .into_inner()
-            .await
-            .map_err(CopyToContainerError::IoError)?;
+    pub(crate) async fn tar(&self) -> Result<bytes::Bytes, CopyToContainerError> { unreachable!() 
 
-        Ok(bytes::Bytes::copy_from_slice(bytes.as_slice()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl CopyToContainer {
@@ -208,10 +208,10 @@ impl CopyTargetOptions {
         }
     }
 
-    pub fn with_mode(mut self, mode: u32) -> Self {
-        self.mode = Some(mode);
-        self
-    }
+    pub fn with_mode(mut self, mode: u32) -> Self { unreachable!() 
+
+
+}
 
     pub fn target(&self) -> &str {
         &self.target
@@ -232,15 +232,15 @@ where
 }
 
 impl From<&Path> for CopyDataSource {
-    fn from(value: &Path) -> Self {
-        CopyDataSource::File(value.to_path_buf())
-    }
+    fn from(value: &Path) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PathBuf> for CopyDataSource {
-    fn from(value: PathBuf) -> Self {
-        CopyDataSource::File(value)
-    }
+    fn from(value: PathBuf) -> Self { unreachable!() 
+
+}
 }
 impl From<Vec<u8>> for CopyDataSource {
     fn from(value: Vec<u8>) -> Self {

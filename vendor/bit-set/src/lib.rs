@@ -69,20 +69,20 @@ use core::iter::{self, Chain, Enumerate, FromIterator, Repeat, Skip, Take};
 type MatchWords<'a, B> = Chain<Enumerate<Blocks<'a, B>>, Skip<Take<Enumerate<Repeat<B>>>>>;
 
 /// Computes how many blocks are needed to store that many bits
-fn blocks_for_bits<B: BitBlock>(bits: usize) -> usize {
-    // If we want 17 bits, dividing by 32 will produce 0. So we add 1 to make sure we
-    // reserve enough. But if we want exactly a multiple of 32, this will actually allocate
-    // one too many. So we need to check if that's the case. We can do that by computing if
-    // bitwise AND by `32 - 1` is 0. But LLVM should be able to optimize the semantically
-    // superior modulo operator on a power of two to this.
-    //
-    // Note that we can technically avoid this branch with the expression
-    // `(nbits + BITS - 1) / 32::BITS`, but if nbits is almost usize::MAX this will overflow.
-    if bits % B::bits() == 0 {
-        bits / B::bits()
-    } else {
-        bits / B::bits() + 1
-    }
+fn blocks_for_bits<B: BitBlock>(bits: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::iter_skip_zero)]
@@ -91,30 +91,30 @@ fn blocks_for_bits<B: BitBlock>(bits: usize) -> usize {
 fn match_words<'a, 'b, B: BitBlock>(
     a: &'a BitVec<B>,
     b: &'b BitVec<B>,
-) -> (MatchWords<'a, B>, MatchWords<'b, B>) {
-    let a_len = a.storage().len();
-    let b_len = b.storage().len();
+) -> (MatchWords<'a, B>, MatchWords<'b, B>) { unreachable!() 
 
-    // have to uselessly pretend to pad the longer one for type matching
-    if a_len < b_len {
-        (
-            a.blocks()
-                .enumerate()
-                .chain(iter::repeat(B::zero()).enumerate().take(b_len).skip(a_len)),
-            b.blocks()
-                .enumerate()
-                .chain(iter::repeat(B::zero()).enumerate().take(0).skip(0)),
-        )
-    } else {
-        (
-            a.blocks()
-                .enumerate()
-                .chain(iter::repeat(B::zero()).enumerate().take(0).skip(0)),
-            b.blocks()
-                .enumerate()
-                .chain(iter::repeat(B::zero()).enumerate().take(a_len).skip(b_len)),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
@@ -123,62 +123,62 @@ pub struct BitSet<B = u32> {
 }
 
 impl<B: BitBlock> Clone for BitSet<B> {
-    fn clone(&self) -> Self {
-        BitSet {
-            bit_vec: self.bit_vec.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
 
-    fn clone_from(&mut self, other: &Self) {
-        self.bit_vec.clone_from(&other.bit_vec);
-    }
+
+
+}
+
+    fn clone_from(&mut self, other: &Self) { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> Default for BitSet<B> {
     #[inline]
-    fn default() -> Self {
-        BitSet {
-            bit_vec: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<B: BitBlock> FromIterator<usize> for BitSet<B> {
-    fn from_iter<I: IntoIterator<Item = usize>>(iter: I) -> Self {
-        let mut ret = Self::default();
-        ret.extend(iter);
-        ret
-    }
+    fn from_iter<I: IntoIterator<Item = usize>>(iter: I) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<B: BitBlock> Extend<usize> for BitSet<B> {
     #[inline]
-    fn extend<I: IntoIterator<Item = usize>>(&mut self, iter: I) {
-        for i in iter {
-            self.insert(i);
-        }
-    }
+    fn extend<I: IntoIterator<Item = usize>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<B: BitBlock> PartialOrd for BitSet<B> {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> Ord for BitSet<B> {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> PartialEq for BitSet<B> {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.iter().eq(other)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> Eq for BitSet<B> {}
@@ -194,9 +194,9 @@ impl BitSet<u32> {
     /// let mut s = BitSet::new();
     /// ```
     #[inline]
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Creates a new `BitSet` with initially no contents, able to
     /// hold `nbits` elements without resizing.
@@ -210,10 +210,10 @@ impl BitSet<u32> {
     /// assert!(s.capacity() >= 100);
     /// ```
     #[inline]
-    pub fn with_capacity(nbits: usize) -> Self {
-        let bit_vec = BitVec::from_elem(nbits, false);
-        Self::from_bit_vec(bit_vec)
-    }
+    pub fn with_capacity(nbits: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Creates a new `BitSet` from the given bit vector.
     ///
@@ -237,15 +237,15 @@ impl BitSet<u32> {
     /// }
     /// ```
     #[inline]
-    pub fn from_bit_vec(bit_vec: BitVec) -> Self {
-        BitSet { bit_vec }
-    }
+    pub fn from_bit_vec(bit_vec: BitVec) -> Self { unreachable!() 
 
-    pub fn from_bytes(bytes: &[u8]) -> Self {
-        BitSet {
-            bit_vec: BitVec::from_bytes(bytes),
-        }
-    }
+}
+
+    pub fn from_bytes(bytes: &[u8]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<B: BitBlock> BitSet<B> {
@@ -261,9 +261,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert!(s.capacity() >= 100);
     /// ```
     #[inline]
-    pub fn capacity(&self) -> usize {
-        self.bit_vec.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Reserves capacity for the given `BitSet` to contain `len` distinct elements. In the case
     /// of `BitSet` this means reallocations will not occur as long as all inserted elements
@@ -281,12 +281,12 @@ impl<B: BitBlock> BitSet<B> {
     /// s.reserve_len(10);
     /// assert!(s.capacity() >= 10);
     /// ```
-    pub fn reserve_len(&mut self, len: usize) {
-        let cur_len = self.bit_vec.len();
-        if len >= cur_len {
-            self.bit_vec.reserve(len - cur_len);
-        }
-    }
+    pub fn reserve_len(&mut self, len: usize) { unreachable!() 
+
+
+
+
+}
 
     /// Reserves the minimum capacity for the given `BitSet` to contain `len` distinct elements.
     /// In the case of `BitSet` this means reallocations will not occur as long as all inserted
@@ -306,12 +306,12 @@ impl<B: BitBlock> BitSet<B> {
     /// s.reserve_len_exact(10);
     /// assert!(s.capacity() >= 10);
     /// ```
-    pub fn reserve_len_exact(&mut self, len: usize) {
-        let cur_len = self.bit_vec.len();
-        if len >= cur_len {
-            self.bit_vec.reserve_exact(len - cur_len);
-        }
-    }
+    pub fn reserve_len_exact(&mut self, len: usize) { unreachable!() 
+
+
+
+
+}
 
     /// Consumes this set to return the underlying bit vector.
     ///
@@ -329,9 +329,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert!(bv[3]);
     /// ```
     #[inline]
-    pub fn into_bit_vec(self) -> BitVec<B> {
-        self.bit_vec
-    }
+    pub fn into_bit_vec(self) -> BitVec<B> { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying bit vector.
     ///
@@ -347,9 +347,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert_eq!(bv[0], true);
     /// ```
     #[inline]
-    pub fn get_ref(&self) -> &BitVec<B> {
-        &self.bit_vec
-    }
+    pub fn get_ref(&self) -> &BitVec<B> { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying bit vector.
     ///
@@ -372,42 +372,42 @@ impl<B: BitBlock> BitSet<B> {
     /// assert!(set.contains(3));
     /// ```
     #[inline]
-    pub fn get_mut(&mut self) -> &mut BitVec<B> {
-        &mut self.bit_vec
-    }
+    pub fn get_mut(&mut self) -> &mut BitVec<B> { unreachable!() 
+
+}
 
     #[inline]
     fn other_op<F>(&mut self, other: &Self, mut f: F)
     where
         F: FnMut(B, B) -> B,
-    {
-        // Unwrap BitVecs
-        let self_bit_vec = &mut self.bit_vec;
-        let other_bit_vec = &other.bit_vec;
+    { unreachable!() 
 
-        let self_len = self_bit_vec.len();
-        let other_len = other_bit_vec.len();
 
-        // Expand the vector if necessary
-        if self_len < other_len {
-            self_bit_vec.grow(other_len - self_len, false);
-        }
 
-        // virtually pad other with 0's for equal lengths
-        let other_words = {
-            let (_, result) = match_words(self_bit_vec, other_bit_vec);
-            result
-        };
 
-        // Apply values found in other
-        for (i, w) in other_words {
-            let old = self_bit_vec.storage()[i];
-            let new = f(old, w);
-            unsafe {
-                self_bit_vec.storage_mut()[i] = new;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Truncates the underlying vector to the least length required.
     ///
@@ -429,25 +429,25 @@ impl<B: BitBlock> BitSet<B> {
     /// println!("new capacity: {}", s.capacity());
     /// ```
     #[inline]
-    pub fn shrink_to_fit(&mut self) {
-        let bit_vec = &mut self.bit_vec;
-        // Obtain original length
-        let old_len = bit_vec.storage().len();
-        // Obtain coarse trailing zero length
-        let n = bit_vec
-            .storage()
-            .iter()
-            .rev()
-            .take_while(|&&n| n == B::zero())
-            .count();
-        // Truncate away all empty trailing blocks, then shrink_to_fit
-        let trunc_len = old_len - n;
-        unsafe {
-            bit_vec.storage_mut().truncate(trunc_len);
-            bit_vec.set_len(trunc_len * B::bits());
-        }
-        bit_vec.shrink_to_fit();
-    }
+    pub fn shrink_to_fit(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterator over each usize stored in the `BitSet`.
     ///
@@ -464,9 +464,9 @@ impl<B: BitBlock> BitSet<B> {
     /// }
     /// ```
     #[inline]
-    pub fn iter(&self) -> Iter<B> {
-        Iter(BlockIter::from_blocks(self.bit_vec.blocks()))
-    }
+    pub fn iter(&self) -> Iter<B> { unreachable!() 
+
+}
 
     /// Iterator over each usize stored in `self` union `other`.
     /// See [`union_with`] for an efficient in-place version.
@@ -487,17 +487,17 @@ impl<B: BitBlock> BitSet<B> {
     ///
     /// [`union_with`]: Self::union_with
     #[inline]
-    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, B> {
-        fn or<B: BitBlock>(w1: B, w2: B) -> B {
-            w1 | w2
-        }
+    pub fn union<'a>(&'a self, other: &'a Self) -> Union<'a, B> { unreachable!() 
 
-        Union(BlockIter::from_blocks(TwoBitPositions {
-            set: self.bit_vec.blocks(),
-            other: other.bit_vec.blocks(),
-            merge: or,
-        }))
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Iterator over each usize stored in `self` intersect `other`.
     /// See [`intersect_with`] for an efficient in-place version.
@@ -518,21 +518,21 @@ impl<B: BitBlock> BitSet<B> {
     ///
     /// [`intersect_with`]: Self::intersect_with
     #[inline]
-    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, B> {
-        fn bitand<B: BitBlock>(w1: B, w2: B) -> B {
-            w1 & w2
-        }
-        let min = cmp::min(self.bit_vec.len(), other.bit_vec.len());
+    pub fn intersection<'a>(&'a self, other: &'a Self) -> Intersection<'a, B> { unreachable!() 
 
-        Intersection {
-            iter: BlockIter::from_blocks(TwoBitPositions {
-                set: self.bit_vec.blocks(),
-                other: other.bit_vec.blocks(),
-                merge: bitand,
-            }),
-            n: min,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterator over each usize stored in the `self` setminus `other`.
     /// See [`difference_with`] for an efficient in-place version.
@@ -560,17 +560,17 @@ impl<B: BitBlock> BitSet<B> {
     ///
     /// [`difference_with`]: Self::difference_with
     #[inline]
-    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, B> {
-        fn diff<B: BitBlock>(w1: B, w2: B) -> B {
-            w1 & !w2
-        }
+    pub fn difference<'a>(&'a self, other: &'a Self) -> Difference<'a, B> { unreachable!() 
 
-        Difference(BlockIter::from_blocks(TwoBitPositions {
-            set: self.bit_vec.blocks(),
-            other: other.bit_vec.blocks(),
-            merge: diff,
-        }))
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Iterator over each usize stored in the symmetric difference of `self` and `other`.
     /// See [`symmetric_difference_with`] for an efficient in-place version.
@@ -591,17 +591,17 @@ impl<B: BitBlock> BitSet<B> {
     ///
     /// [`symmetric_difference_with`]: Self::symmetric_difference_with
     #[inline]
-    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, B> {
-        fn bitxor<B: BitBlock>(w1: B, w2: B) -> B {
-            w1 ^ w2
-        }
+    pub fn symmetric_difference<'a>(&'a self, other: &'a Self) -> SymmetricDifference<'a, B> { unreachable!() 
 
-        SymmetricDifference(BlockIter::from_blocks(TwoBitPositions {
-            set: self.bit_vec.blocks(),
-            other: other.bit_vec.blocks(),
-            merge: bitxor,
-        }))
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Unions in-place with the specified other bit vector.
     ///
@@ -622,9 +622,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert_eq!(a, res);
     /// ```
     #[inline]
-    pub fn union_with(&mut self, other: &Self) {
-        self.other_op(other, |w1, w2| w1 | w2);
-    }
+    pub fn union_with(&mut self, other: &Self) { unreachable!() 
+
+}
 
     /// Intersects in-place with the specified other bit vector.
     ///
@@ -645,9 +645,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert_eq!(a, res);
     /// ```
     #[inline]
-    pub fn intersect_with(&mut self, other: &Self) {
-        self.other_op(other, |w1, w2| w1 & w2);
-    }
+    pub fn intersect_with(&mut self, other: &Self) { unreachable!() 
+
+}
 
     /// Makes this bit vector the difference with the specified other bit vector
     /// in-place.
@@ -677,9 +677,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert_eq!(bvb, bvb_a);
     /// ```
     #[inline]
-    pub fn difference_with(&mut self, other: &Self) {
-        self.other_op(other, |w1, w2| w1 & !w2);
-    }
+    pub fn difference_with(&mut self, other: &Self) { unreachable!() 
+
+}
 
     /// Makes this bit vector the symmetric difference with the specified other
     /// bit vector in-place.
@@ -701,9 +701,9 @@ impl<B: BitBlock> BitSet<B> {
     /// assert_eq!(a, res);
     /// ```
     #[inline]
-    pub fn symmetric_difference_with(&mut self, other: &Self) {
-        self.other_op(other, |w1, w2| w1 ^ w2);
-    }
+    pub fn symmetric_difference_with(&mut self, other: &Self) { unreachable!() 
+
+}
 
     /*
         /// Moves all elements from `other` into `Self`, leaving `other` empty.
@@ -787,102 +787,102 @@ impl<B: BitBlock> BitSet<B> {
 
     /// Returns the number of set bits in this set.
     #[inline]
-    pub fn len(&self) -> usize {
-        self.bit_vec.blocks().fold(0, |acc, n| acc + n.count_ones())
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether there are no bits set in this set
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.bit_vec.none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Clears all bits in this set
     #[inline]
-    pub fn clear(&mut self) {
-        self.bit_vec.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Returns `true` if this set contains the specified integer.
     #[inline]
-    pub fn contains(&self, value: usize) -> bool {
-        let bit_vec = &self.bit_vec;
-        value < bit_vec.len() && bit_vec[value]
-    }
+    pub fn contains(&self, value: usize) -> bool { unreachable!() 
+
+
+}
 
     /// Returns `true` if the set has no elements in common with `other`.
     /// This is equivalent to checking for an empty intersection.
     #[inline]
-    pub fn is_disjoint(&self, other: &Self) -> bool {
-        self.intersection(other).next().is_none()
-    }
+    pub fn is_disjoint(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the set is a subset of another.
     #[inline]
-    pub fn is_subset(&self, other: &Self) -> bool {
-        let self_bit_vec = &self.bit_vec;
-        let other_bit_vec = &other.bit_vec;
-        let other_blocks = blocks_for_bits::<B>(other_bit_vec.len());
+    pub fn is_subset(&self, other: &Self) -> bool { unreachable!() 
 
-        // Check that `self` intersect `other` is self
-        self_bit_vec.blocks().zip(other_bit_vec.blocks()).all(|(w1, w2)| w1 & w2 == w1) &&
-        // Make sure if `self` has any more blocks than `other`, they're all 0
-        self_bit_vec.blocks().skip(other_blocks).all(|w| w == B::zero())
-    }
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the set is a superset of another.
     #[inline]
-    pub fn is_superset(&self, other: &Self) -> bool {
-        other.is_subset(self)
-    }
+    pub fn is_superset(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Adds a value to the set. Returns `true` if the value was not already
     /// present in the set.
-    pub fn insert(&mut self, value: usize) -> bool {
-        if self.contains(value) {
-            return false;
-        }
+    pub fn insert(&mut self, value: usize) -> bool { unreachable!() 
 
-        // Ensure we have enough space to hold the new element
-        let len = self.bit_vec.len();
-        if value >= len {
-            self.bit_vec.grow(value - len + 1, false);
-        }
 
-        self.bit_vec.set(value, true);
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Removes a value from the set. Returns `true` if the value was
     /// present in the set.
-    pub fn remove(&mut self, value: usize) -> bool {
-        if !self.contains(value) {
-            return false;
-        }
+    pub fn remove(&mut self, value: usize) -> bool { unreachable!() 
 
-        self.bit_vec.set(value, false);
 
-        true
-    }
+
+
+
+
+
+}
 
     /// Excludes `element` and all greater elements from the `BitSet`.
-    pub fn truncate(&mut self, element: usize) {
-        self.bit_vec.truncate(element);
-    }
+    pub fn truncate(&mut self, element: usize) { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> fmt::Debug for BitSet<B> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_set().entries(self).finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<B: BitBlock> hash::Hash for BitSet<B> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        for pos in self {
-            pos.hash(state);
-        }
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone)]
@@ -896,14 +896,14 @@ impl<T, B: BitBlock> BlockIter<T, B>
 where
     T: Iterator<Item = B>,
 {
-    fn from_blocks(mut blocks: T) -> BlockIter<T, B> {
-        let h = blocks.next().unwrap_or_else(B::zero);
-        BlockIter {
-            tail: blocks,
-            head: h,
-            head_offset: 0,
-        }
-    }
+    fn from_blocks(mut blocks: T) -> BlockIter<T, B> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator combining two `BitSet` iterators.
@@ -939,167 +939,167 @@ where
 {
     type Item = usize;
 
-    fn next(&mut self) -> Option<usize> {
-        while self.head == B::zero() {
-            match self.tail.next() {
-                Some(w) => self.head = w,
-                None => return None,
-            }
-            self.head_offset += B::bits();
-        }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
 
-        // from the current block, isolate the
-        // LSB and subtract 1, producing k:
-        // a block with a number of set bits
-        // equal to the index of the LSB
-        let k = (self.head & (!self.head + B::one())) - B::one();
-        // update block, removing the LSB
-        self.head = self.head & (self.head - B::one());
-        // return offset + (index of LSB)
-        Some(self.head_offset + (B::count_ones(k)))
-    }
 
-    fn count(self) -> usize {
-        self.head.count_ones() + self.tail.map(|block| block.count_ones()).sum::<usize>()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        match self.tail.size_hint() {
-            (_, Some(h)) => (0, Some((1 + h) * B::bits())),
-            _ => (0, None),
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for TwoBitPositions<'a, B> {
     type Item = B;
 
-    fn next(&mut self) -> Option<B> {
-        match (self.set.next(), self.other.next()) {
-            (Some(a), Some(b)) => Some((self.merge)(a, b)),
-            (Some(a), None) => Some((self.merge)(a, B::zero())),
-            (None, Some(b)) => Some((self.merge)(B::zero(), b)),
-            _ => None,
-        }
-    }
+    fn next(&mut self) -> Option<B> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (a, au) = self.set.size_hint();
-        let (b, bu) = self.other.size_hint();
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        let upper = match (au, bu) {
-            (Some(au), Some(bu)) => Some(cmp::max(au, bu)),
-            _ => None,
-        };
 
-        (cmp::max(a, b), upper)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for Iter<'a, B> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for Union<'a, B> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for Intersection<'a, B> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        if self.n != 0 {
-            self.n -= 1;
-            self.iter.next()
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // We could invoke self.iter.size_hint() and incorporate that into the hint.
-        // In practice, that does not seem worthwhile because the lower bound will
-        // always be zero and the upper bound could only possibly less then n in a
-        // partially iterated iterator. However, it makes little sense ask for size_hint
-        // in a partially iterated iterator, so it did not seem worthwhile.
-        (0, Some(self.n))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn count(self) -> usize {
-        self.iter.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for Difference<'a, B> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, B: BitBlock> Iterator for SymmetricDifference<'a, B> {
     type Item = usize;
 
     #[inline]
-    fn next(&mut self) -> Option<usize> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<usize> { unreachable!() 
+
+}
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     #[inline]
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, B: BitBlock> IntoIterator for &'a BitSet<B> {
     type Item = usize;
     type IntoIter = Iter<'a, B>;
 
-    fn into_iter(self) -> Iter<'a, B> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, B> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

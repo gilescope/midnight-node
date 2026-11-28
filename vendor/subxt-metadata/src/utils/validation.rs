@@ -506,26 +506,26 @@ impl<'a> MetadataHasher<'a> {
     }
 
     /// Only hash the provided pallets instead of hashing every pallet.
-    pub fn only_these_pallets<S: AsRef<str>>(&mut self, specific_pallets: &'a [S]) -> &mut Self {
-        self.specific_pallets = Some(specific_pallets.iter().map(|n| n.as_ref()).collect());
-        self
-    }
+    pub fn only_these_pallets<S: AsRef<str>>(&mut self, specific_pallets: &'a [S]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Only hash the provided runtime APIs instead of hashing every runtime API
     pub fn only_these_runtime_apis<S: AsRef<str>>(
         &mut self,
         specific_runtime_apis: &'a [S],
-    ) -> &mut Self {
-        self.specific_runtime_apis =
-            Some(specific_runtime_apis.iter().map(|n| n.as_ref()).collect());
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Do not hash the custom values
-    pub fn ignore_custom_values(&mut self) -> &mut Self {
-        self.include_custom_values = false;
-        self
-    }
+    pub fn ignore_custom_values(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Hash the given metadata.
     pub fn hash(&self) -> Hash {

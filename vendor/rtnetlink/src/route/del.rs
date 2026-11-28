@@ -15,30 +15,30 @@ pub struct RouteDelRequest {
 }
 
 impl RouteDelRequest {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self {
-        RouteDelRequest { handle, message }
-    }
+    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let RouteDelRequest {
-            mut handle,
-            message,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::DelRoute(message));
-        req.header.flags = NLM_F_REQUEST | NLM_F_ACK;
-        let mut response = handle.request(req)?;
-        while let Some(msg) = response.next().await {
-            if let NetlinkPayload::Error(e) = msg.payload {
-                return Err(Error::NetlinkError(e));
-            }
-        }
-        Ok(())
-    }
 
-    pub fn message_mut(&mut self) -> &mut RouteMessage {
-        &mut self.message
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn message_mut(&mut self) -> &mut RouteMessage { unreachable!() 
+
+}
 }

@@ -96,28 +96,28 @@ pub struct WorkerConfig {
 }
 
 impl Default for WorkerConfig {
-	fn default() -> Self {
-		Self {
-			// Kademlia's default time-to-live for Dht records is 36h, republishing records every
-			// 24h through libp2p-kad. Given that a node could restart at any point in time, one can
-			// not depend on the republishing process, thus publishing own external addresses should
-			// happen on an interval < 36h.
-			max_publish_interval: Duration::from_secs(1 * 60 * 60),
-			keystore_refresh_interval: Duration::from_secs(60),
-			// External addresses of remote authorities can change at any given point in time. The
-			// interval on which to trigger new queries for the current and next authorities is a
-			// trade off between efficiency and performance.
-			//
-			// Querying 700 [`AuthorityId`]s takes ~8m on the Kusama DHT (16th Nov 2020) when
-			// comparing `authority_discovery_authority_addresses_requested_total` and
-			// `authority_discovery_dht_event_received`.
-			max_query_interval: Duration::from_secs(10 * 60),
-			publish_non_global_ips: true,
-			public_addresses: Vec::new(),
-			strict_record_validation: false,
-			persisted_cache_directory: None,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a new authority discovery [`Worker`] and [`Service`].
@@ -135,16 +135,16 @@ where
 	Block: BlockT + Unpin + 'static,
 	Client: AuthorityDiscovery<Block> + Send + Sync + 'static + HeaderBackend<Block>,
 	DhtEventStream: Stream<Item = DhtEvent> + Unpin,
-{
-	new_worker_and_service_with_config(
-		Default::default(),
-		client,
-		network,
-		dht_event_rx,
-		role,
-		prometheus_registry,
-		spawner,
-	)
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Same as [`new_worker_and_service`] but with support for providing the `config`.
@@ -163,22 +163,22 @@ where
 	Block: BlockT + Unpin + 'static,
 	Client: AuthorityDiscovery<Block> + 'static,
 	DhtEventStream: Stream<Item = DhtEvent> + Unpin,
-{
-	let (to_worker, from_service) = mpsc::channel(0);
+{ unreachable!() 
 
-	let worker = Worker::new(
-		from_service,
-		client,
-		network,
-		dht_event_rx,
-		role,
-		prometheus_registry,
-		config,
-		spawner,
-	);
-	let service = Service::new(to_worker);
 
-	(worker, service)
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Message send from the [`Service`] to the [`Worker`].

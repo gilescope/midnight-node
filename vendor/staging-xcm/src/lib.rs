@@ -77,9 +77,9 @@ pub type Version = u32;
 pub enum Unsupported {}
 impl Encode for Unsupported {}
 impl Decode for Unsupported {
-	fn decode<I: Input>(_: &mut I) -> Result<Self, CodecError> {
-		Err("Not decodable".into())
-	}
+	fn decode<I: Input>(_: &mut I) -> Result<Self, CodecError> { unreachable!() 
+
+}
 }
 
 /// Attempt to convert `self` into a particular version of itself.
@@ -88,9 +88,9 @@ pub trait IntoVersion: Sized {
 	fn into_version(self, version: Version) -> Result<Self, ()>;
 
 	/// Consume `self` and return same value expressed the latest version of XCM.
-	fn into_latest(self) -> Result<Self, ()> {
-		self.into_version(latest::VERSION)
-	}
+	fn into_latest(self) -> Result<Self, ()> { unreachable!() 
+
+}
 }
 
 pub trait TryAs<T> {
@@ -331,18 +331,18 @@ versioned_type! {
 
 impl VersionedAssets {
 	/// The number of assets in the collection, regardless of XCM version.
-	pub fn len(&self) -> usize {
-		match self {
-			Self::V3(assets) => assets.len(),
-			Self::V4(assets) => assets.len(),
-			Self::V5(assets) => assets.len(),
-		}
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+
+}
 
 	/// Whether the collection contains no assets.
-	pub fn is_empty(&self) -> bool {
-		self.len() == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A single XCM message, together with its version code.
@@ -363,24 +363,24 @@ pub enum VersionedXcm<RuntimeCall> {
 }
 
 impl<C: Decode + GetDispatchInfo> IntoVersion for VersionedXcm<C> {
-	fn into_version(self, n: Version) -> Result<Self, ()> {
-		Ok(match n {
-			3 => Self::V3(self.try_into()?),
-			4 => Self::V4(self.try_into()?),
-			5 => Self::V5(self.try_into()?),
-			_ => return Err(()),
-		})
-	}
+	fn into_version(self, n: Version) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<C> IdentifyVersion for VersionedXcm<C> {
-	fn identify_version(&self) -> Version {
-		match self {
-			Self::V3(_) => v3::VERSION,
-			Self::V4(_) => v4::VERSION,
-			Self::V5(_) => v5::VERSION,
-		}
-	}
+	fn identify_version(&self) -> Version { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C: Decode> VersionedXcm<C> {
@@ -391,20 +391,20 @@ impl<C: Decode> VersionedXcm<C> {
 	/// [`MAX_INSTRUCTIONS_TO_DECODE`]) are also checked.
 	pub fn decode_all_with_mem_and_depth_limit(
 		input: &mut &[u8],
-	) -> Result<VersionedXcm<C>, CodecError> {
-		// Adds 1 byte to the `MAX_XCM_SIZE` as the decoding fails exactly at the given value and
-		// the maximum should be allowed to fit in.
-		let mut mem_tracking_input = MemTrackingInput::new(input, MAX_XCM_SIZE.saturating_add(1));
-		let xcm =
-			VersionedXcm::decode_with_depth_limit(MAX_XCM_DECODE_DEPTH, &mut mem_tracking_input)?;
-		// We need to also make sure that we consumed all the input data, but we can't use
-		// `decode_all()`, because it only accepts a byte slice as input.
-		if !input.is_empty() {
-			return Err(DECODE_ALL_ERR_MSG.into());
-		}
+	) -> Result<VersionedXcm<C>, CodecError> { unreachable!() 
 
-		Ok(xcm)
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Checks if the XCM is decodable. Consequently, it checks all decoding constraints,
 	/// such as [`MAX_XCM_DECODE_DEPTH`], [`MAX_XCM_SIZE`], `MAX_ITEMS_IN_ASSETS` or
@@ -415,75 +415,75 @@ impl<C: Decode> VersionedXcm<C> {
 	/// - if the XCM contains double encoded calls to be executed on the remote chain, they won't be
 	///   decoded here. So the `RECURSION_LIMIT` will not be checked for them, and also their
 	///   decoded heap memory will not be included when checking the `MAX_XCM_SIZE`.
-	pub fn check_is_decodable(&self) -> Result<(), ()> {
-		self.using_encoded(|mut enc| {
-			Self::decode_all_with_mem_and_depth_limit(&mut enc).map(|_| ())
-		})
-		.map_err(|e| {
-			tracing::error!(target: "xcm::check_is_decodable", error=?e, xcm=?self, "Decode error!");
-			()
-		})
-	}
+	pub fn check_is_decodable(&self) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<RuntimeCall> From<v3::Xcm<RuntimeCall>> for VersionedXcm<RuntimeCall> {
-	fn from(x: v3::Xcm<RuntimeCall>) -> Self {
-		VersionedXcm::V3(x)
-	}
+	fn from(x: v3::Xcm<RuntimeCall>) -> Self { unreachable!() 
+
+}
 }
 
 impl<RuntimeCall> From<v4::Xcm<RuntimeCall>> for VersionedXcm<RuntimeCall> {
-	fn from(x: v4::Xcm<RuntimeCall>) -> Self {
-		VersionedXcm::V4(x)
-	}
+	fn from(x: v4::Xcm<RuntimeCall>) -> Self { unreachable!() 
+
+}
 }
 
 impl<RuntimeCall> From<v5::Xcm<RuntimeCall>> for VersionedXcm<RuntimeCall> {
-	fn from(x: v5::Xcm<RuntimeCall>) -> Self {
-		VersionedXcm::V5(x)
-	}
+	fn from(x: v5::Xcm<RuntimeCall>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Call: Decode + GetDispatchInfo> TryFrom<VersionedXcm<Call>> for v3::Xcm<Call> {
 	type Error = ();
-	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> {
-		use VersionedXcm::*;
-		match x {
-			V3(x) => Ok(x),
-			V4(x) => x.try_into(),
-			V5(x) => {
-				let v4: v4::Xcm<Call> = x.try_into()?;
-				v4.try_into()
-			},
-		}
-	}
+	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Call: Decode + GetDispatchInfo> TryFrom<VersionedXcm<Call>> for v4::Xcm<Call> {
 	type Error = ();
-	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> {
-		use VersionedXcm::*;
-		match x {
-			V3(x) => x.try_into(),
-			V4(x) => Ok(x),
-			V5(x) => x.try_into(),
-		}
-	}
+	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<Call: Decode + GetDispatchInfo> TryFrom<VersionedXcm<Call>> for v5::Xcm<Call> {
 	type Error = ();
-	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> {
-		use VersionedXcm::*;
-		match x {
-			V3(x) => {
-				let v4: v4::Xcm<Call> = x.try_into()?;
-				v4.try_into()
-			},
-			V4(x) => x.try_into(),
-			V5(x) => Ok(x),
-		}
-	}
+	fn try_from(x: VersionedXcm<Call>) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Convert an `Xcm` datum into a `VersionedXcm`, based on a destination `Location` which will
@@ -513,9 +513,9 @@ impl WrapVersion for () {
 	fn wrap_version<RuntimeCall>(
 		_: &latest::Location,
 		xcm: impl Into<VersionedXcm<RuntimeCall>>,
-	) -> Result<VersionedXcm<RuntimeCall>, ()> {
-		Ok(xcm.into())
-	}
+	) -> Result<VersionedXcm<RuntimeCall>, ()> { unreachable!() 
+
+}
 }
 
 /// `WrapVersion` implementation which attempts to always convert the XCM to version 3 before
@@ -525,14 +525,14 @@ impl WrapVersion for AlwaysV3 {
 	fn wrap_version<Call: Decode + GetDispatchInfo>(
 		_: &latest::Location,
 		xcm: impl Into<VersionedXcm<Call>>,
-	) -> Result<VersionedXcm<Call>, ()> {
-		Ok(VersionedXcm::<Call>::V3(xcm.into().try_into()?))
-	}
+	) -> Result<VersionedXcm<Call>, ()> { unreachable!() 
+
+}
 }
 impl GetVersion for AlwaysV3 {
-	fn get_version_for(_dest: &latest::Location) -> Option<Version> {
-		Some(v3::VERSION)
-	}
+	fn get_version_for(_dest: &latest::Location) -> Option<Version> { unreachable!() 
+
+}
 }
 
 /// `WrapVersion` implementation which attempts to always convert the XCM to version 4 before
@@ -542,14 +542,14 @@ impl WrapVersion for AlwaysV4 {
 	fn wrap_version<Call: Decode + GetDispatchInfo>(
 		_: &latest::Location,
 		xcm: impl Into<VersionedXcm<Call>>,
-	) -> Result<VersionedXcm<Call>, ()> {
-		Ok(VersionedXcm::<Call>::V4(xcm.into().try_into()?))
-	}
+	) -> Result<VersionedXcm<Call>, ()> { unreachable!() 
+
+}
 }
 impl GetVersion for AlwaysV4 {
-	fn get_version_for(_dest: &latest::Location) -> Option<Version> {
-		Some(v4::VERSION)
-	}
+	fn get_version_for(_dest: &latest::Location) -> Option<Version> { unreachable!() 
+
+}
 }
 
 /// `WrapVersion` implementation which attempts to always convert the XCM to version 5 before
@@ -559,14 +559,14 @@ impl WrapVersion for AlwaysV5 {
 	fn wrap_version<Call: Decode + GetDispatchInfo>(
 		_: &latest::Location,
 		xcm: impl Into<VersionedXcm<Call>>,
-	) -> Result<VersionedXcm<Call>, ()> {
-		Ok(VersionedXcm::<Call>::V5(xcm.into().try_into()?))
-	}
+	) -> Result<VersionedXcm<Call>, ()> { unreachable!() 
+
+}
 }
 impl GetVersion for AlwaysV5 {
-	fn get_version_for(_dest: &latest::Location) -> Option<Version> {
-		Some(v5::VERSION)
-	}
+	fn get_version_for(_dest: &latest::Location) -> Option<Version> { unreachable!() 
+
+}
 }
 
 /// `WrapVersion` implementation which attempts to always convert the XCM to the latest version

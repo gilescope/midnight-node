@@ -35,12 +35,12 @@ where
     St: TryStream<Error = std::io::Error>,
     St::Ok: AsRef<[u8]>,
 {
-    pub(crate) fn new(stream: St) -> Self {
-        Self {
-            stream,
-            state: ReadState::PendingChunk,
-        }
-    }
+    pub(crate) fn new(stream: St) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St> AsyncRead for IntoAsyncRead<St>
@@ -52,49 +52,49 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut tokio::io::ReadBuf<'_>,
-    ) -> Poll<std::io::Result<()>> {
-        let mut this = self.project();
+    ) -> Poll<std::io::Result<()>> { unreachable!() 
 
-        loop {
-            match this.state {
-                ReadState::Ready { chunk, chunk_start } => {
-                    let chunk = chunk.as_ref();
-                    let len = cmp::min(buf.remaining(), chunk.len() - *chunk_start);
 
-                    buf.put_slice(&chunk[*chunk_start..*chunk_start + len]);
 
-                    *chunk_start += len;
 
-                    if chunk.len() == *chunk_start {
-                        *this.state = ReadState::PendingChunk;
-                    }
 
-                    return Poll::Ready(Ok(()));
-                }
-                ReadState::PendingChunk => {
-                    match futures_core::ready!(this.stream.as_mut().try_poll_next(cx)) {
-                        Some(Ok(chunk)) => {
-                            if !chunk.as_ref().is_empty() {
-                                *this.state = ReadState::Ready {
-                                    chunk,
-                                    chunk_start: 0,
-                                };
-                            }
-                        }
-                        Some(Err(err)) => {
-                            *this.state = ReadState::Eof;
-                            return Poll::Ready(Err(err));
-                        }
-                        None => {
-                            *this.state = ReadState::Eof;
-                            return Poll::Ready(Ok(()));
-                        }
-                    }
-                }
-                ReadState::Eof => {
-                    return Poll::Ready(Ok(()));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

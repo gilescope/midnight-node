@@ -27,9 +27,9 @@ impl Timeout {
 }
 
 impl fmt::Display for Timeout {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "future failed to complete within {:?}", self.limit)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Error of a future pushing

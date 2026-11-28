@@ -21,9 +21,9 @@ pub struct TlsAcceptor {
 }
 
 impl From<Arc<ServerConfig>> for TlsAcceptor {
-    fn from(inner: Arc<ServerConfig>) -> Self {
-        Self { inner }
-    }
+    fn from(inner: Arc<ServerConfig>) -> Self { unreachable!() 
+
+}
 }
 
 impl TlsAcceptor {
@@ -31,40 +31,40 @@ impl TlsAcceptor {
     pub fn accept<IO>(&self, stream: IO) -> Accept<IO>
     where
         IO: AsyncRead + AsyncWrite + Unpin,
-    {
-        self.accept_with(stream, |_| ())
-    }
+    { unreachable!() 
+
+}
 
     pub fn accept_with<IO, F>(&self, stream: IO, f: F) -> Accept<IO>
     where
         IO: AsyncRead + AsyncWrite + Unpin,
         F: FnOnce(&mut ServerConnection),
-    {
-        let mut session = match ServerConnection::new(self.inner.clone()) {
-            Ok(session) => session,
-            Err(error) => {
-                return Accept(MidHandshake::Error {
-                    io: stream,
-                    // TODO(eliza): should this really return an `io::Error`?
-                    // Probably not...
-                    error: io::Error::new(io::ErrorKind::Other, error),
-                });
-            }
-        };
-        f(&mut session);
+    { unreachable!() 
 
-        Accept(MidHandshake::Handshaking(TlsStream {
-            session,
-            io: stream,
-            state: TlsState::Stream,
-            need_flush: false,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Get a read-only reference to underlying config
-    pub fn config(&self) -> &Arc<ServerConfig> {
-        &self.inner
-    }
+    pub fn config(&self) -> &Arc<ServerConfig> { unreachable!() 
+
+}
 }
 
 pub struct LazyConfigAcceptor<IO> {
@@ -78,13 +78,13 @@ where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
     #[inline]
-    pub fn new(acceptor: rustls::server::Acceptor, io: IO) -> Self {
-        Self {
-            acceptor,
-            io: Some(io),
-            alert: None,
-        }
-    }
+    pub fn new(acceptor: rustls::server::Acceptor, io: IO) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Takes back the client connection. Will return `None` if called more than once or if the
     /// connection has been accepted.
@@ -127,9 +127,9 @@ where
     /// }
     /// # }
     /// ```
-    pub fn take_io(&mut self) -> Option<IO> {
-        self.io.take()
-    }
+    pub fn take_io(&mut self) -> Option<IO> { unreachable!() 
+
+}
 }
 
 impl<IO> Future for LazyConfigAcceptor<IO>
@@ -138,55 +138,55 @@ where
 {
     type Output = Result<StartHandshake<IO>, io::Error>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.get_mut();
-        loop {
-            let io = match this.io.as_mut() {
-                Some(io) => io,
-                None => {
-                    return Poll::Ready(Err(io::Error::new(
-                        io::ErrorKind::Other,
-                        "acceptor cannot be polled after acceptance",
-                    )))
-                }
-            };
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            if let Some((err, mut alert)) = this.alert.take() {
-                match alert.write(&mut SyncWriteAdapter { io, cx }) {
-                    Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
-                        this.alert = Some((err, alert));
-                        return Poll::Pending;
-                    }
-                    Ok(0) | Err(_) => {
-                        return Poll::Ready(Err(io::Error::new(io::ErrorKind::InvalidData, err)))
-                    }
-                    Ok(_) => {
-                        this.alert = Some((err, alert));
-                        continue;
-                    }
-                };
-            }
 
-            let mut reader = SyncReadAdapter { io, cx };
-            match this.acceptor.read_tls(&mut reader) {
-                Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()).into(),
-                Ok(_) => {}
-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => return Poll::Pending,
-                Err(e) => return Err(e).into(),
-            }
 
-            match this.acceptor.accept() {
-                Ok(Some(accepted)) => {
-                    let io = this.io.take().unwrap();
-                    return Poll::Ready(Ok(StartHandshake { accepted, io }));
-                }
-                Ok(None) => {}
-                Err((err, alert)) => {
-                    this.alert = Some((err, alert));
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An incoming connection received through [`LazyConfigAcceptor`].
@@ -207,46 +207,46 @@ where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
     /// Create a new object from an `IO` transport and prior TLS metadata.
-    pub fn from_parts(accepted: rustls::server::Accepted, transport: IO) -> Self {
-        Self {
-            accepted,
-            io: transport,
-        }
-    }
+    pub fn from_parts(accepted: rustls::server::Accepted, transport: IO) -> Self { unreachable!() 
 
-    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> {
-        self.accepted.client_hello()
-    }
 
-    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> {
-        self.into_stream_with(config, |_| ())
-    }
+
+
+}
+
+    pub fn client_hello(&self) -> rustls::server::ClientHello<'_> { unreachable!() 
+
+}
+
+    pub fn into_stream(self, config: Arc<ServerConfig>) -> Accept<IO> { unreachable!() 
+
+}
 
     pub fn into_stream_with<F>(self, config: Arc<ServerConfig>, f: F) -> Accept<IO>
     where
         F: FnOnce(&mut ServerConnection),
-    {
-        let mut conn = match self.accepted.into_connection(config) {
-            Ok(conn) => conn,
-            Err((error, alert)) => {
-                return Accept(MidHandshake::SendAlert {
-                    io: self.io,
-                    alert,
-                    // TODO(eliza): should this really return an `io::Error`?
-                    // Probably not...
-                    error: io::Error::new(io::ErrorKind::InvalidData, error),
-                });
-            }
-        };
-        f(&mut conn);
+    { unreachable!() 
 
-        Accept(MidHandshake::Handshaking(TlsStream {
-            session: conn,
-            io: self.io,
-            state: TlsState::Stream,
-            need_flush: false,
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Future returned from `TlsAcceptor::accept` which will resolve
@@ -255,36 +255,36 @@ pub struct Accept<IO>(MidHandshake<TlsStream<IO>>);
 
 impl<IO> Accept<IO> {
     #[inline]
-    pub fn into_fallible(self) -> FallibleAccept<IO> {
-        FallibleAccept(self.0)
-    }
+    pub fn into_fallible(self) -> FallibleAccept<IO> { unreachable!() 
 
-    pub fn get_ref(&self) -> Option<&IO> {
-        match &self.0 {
-            MidHandshake::Handshaking(sess) => Some(sess.get_ref().0),
-            MidHandshake::SendAlert { io, .. } => Some(io),
-            MidHandshake::Error { io, .. } => Some(io),
-            MidHandshake::End => None,
-        }
-    }
+}
 
-    pub fn get_mut(&mut self) -> Option<&mut IO> {
-        match &mut self.0 {
-            MidHandshake::Handshaking(sess) => Some(sess.get_mut().0),
-            MidHandshake::SendAlert { io, .. } => Some(io),
-            MidHandshake::Error { io, .. } => Some(io),
-            MidHandshake::End => None,
-        }
-    }
+    pub fn get_ref(&self) -> Option<&IO> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn get_mut(&mut self) -> Option<&mut IO> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<IO: AsyncRead + AsyncWrite + Unpin> Future for Accept<IO> {
     type Output = io::Result<TlsStream<IO>>;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx).map_err(|(err, _)| err)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Like [Accept], but returns `IO` on failure.
@@ -294,9 +294,9 @@ impl<IO: AsyncRead + AsyncWrite + Unpin> Future for FallibleAccept<IO> {
     type Output = Result<TlsStream<IO>, (io::Error, IO)>;
 
     #[inline]
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 /// A wrapper around an underlying raw stream which implements the TLS or SSL
@@ -311,19 +311,19 @@ pub struct TlsStream<IO> {
 
 impl<IO> TlsStream<IO> {
     #[inline]
-    pub fn get_ref(&self) -> (&IO, &ServerConnection) {
-        (&self.io, &self.session)
-    }
+    pub fn get_ref(&self) -> (&IO, &ServerConnection) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn get_mut(&mut self) -> (&mut IO, &mut ServerConnection) {
-        (&mut self.io, &mut self.session)
-    }
+    pub fn get_mut(&mut self) -> (&mut IO, &mut ServerConnection) { unreachable!() 
+
+}
 
     #[inline]
-    pub fn into_inner(self) -> (IO, ServerConnection) {
-        (self.io, self.session)
-    }
+    pub fn into_inner(self) -> (IO, ServerConnection) { unreachable!() 
+
+}
 }
 
 impl<IO> IoSession for TlsStream<IO> {
@@ -331,24 +331,24 @@ impl<IO> IoSession for TlsStream<IO> {
     type Session = ServerConnection;
 
     #[inline]
-    fn skip_handshake(&self) -> bool {
-        false
-    }
+    fn skip_handshake(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn get_mut(&mut self) -> (&mut TlsState, &mut Self::Io, &mut Self::Session, &mut bool) {
-        (
-            &mut self.state,
-            &mut self.io,
-            &mut self.session,
-            &mut self.need_flush,
-        )
-    }
+    fn get_mut(&mut self) -> (&mut TlsState, &mut Self::Io, &mut Self::Session, &mut bool) { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn into_io(self) -> Self::Io {
-        self.io
-    }
+    fn into_io(self) -> Self::Io { unreachable!() 
+
+}
 }
 
 impl<IO> AsyncRead for TlsStream<IO>
@@ -359,50 +359,50 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        let data = ready!(self.as_mut().poll_fill_buf(cx))?;
-        let len = data.len().min(buf.remaining());
-        buf.put_slice(&data[..len]);
-        self.consume(len);
-        Poll::Ready(Ok(()))
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<IO> AsyncBufRead for TlsStream<IO>
 where
     IO: AsyncRead + AsyncWrite + Unpin,
 {
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        match self.state {
-            TlsState::Stream | TlsState::WriteShutdown => {
-                let this = self.get_mut();
-                let stream =
-                    Stream::new(&mut this.io, &mut this.session).set_eof(!this.state.readable());
+    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
 
-                match stream.poll_fill_buf(cx) {
-                    Poll::Ready(Ok(buf)) => {
-                        if buf.is_empty() {
-                            this.state.shutdown_read();
-                        }
 
-                        Poll::Ready(Ok(buf))
-                    }
-                    Poll::Ready(Err(err)) if err.kind() == io::ErrorKind::ConnectionAborted => {
-                        this.state.shutdown_read();
-                        Poll::Ready(Err(err))
-                    }
-                    output => output,
-                }
-            }
-            TlsState::ReadShutdown | TlsState::FullyShutdown => Poll::Ready(Ok(&[])),
-            #[cfg(feature = "early-data")]
-            ref s => unreachable!("server TLS can not hit this state: {:?}", s),
-        }
-    }
 
-    fn consume(mut self: Pin<&mut Self>, amt: usize) {
-        self.session.reader().consume(amt);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn consume(mut self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+}
 }
 
 impl<IO> AsyncWrite for TlsStream<IO>
@@ -415,12 +415,12 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        let this = self.get_mut();
-        let mut stream =
-            Stream::new(&mut this.io, &mut this.session).set_eof(!this.state.readable());
-        stream.as_mut_pin().poll_write(cx, buf)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 
     /// Note: that it does not guarantee the final data to be sent.
     /// To be cautious, you must manually call `flush`.
@@ -428,36 +428,36 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        let this = self.get_mut();
-        let mut stream =
-            Stream::new(&mut this.io, &mut this.session).set_eof(!this.state.readable());
-        stream.as_mut_pin().poll_write_vectored(cx, bufs)
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn is_write_vectored(&self) -> bool {
-        true
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
 
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        let this = self.get_mut();
-        let mut stream =
-            Stream::new(&mut this.io, &mut this.session).set_eof(!this.state.readable());
-        stream.as_mut_pin().poll_flush(cx)
-    }
+}
 
-    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        if self.state.writeable() {
-            self.session.send_close_notify();
-            self.state.shutdown_write();
-        }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
 
-        let this = self.get_mut();
-        let mut stream =
-            Stream::new(&mut this.io, &mut this.session).set_eof(!this.state.readable());
-        stream.as_mut_pin().poll_shutdown(cx)
-    }
+
+
+
+}
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(unix)]

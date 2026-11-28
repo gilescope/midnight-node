@@ -13,12 +13,12 @@ pub trait UsesTypeParams {
     fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a>;
 
     /// Find all type params using `uses_type_params`, then clone the found values and return the set.
-    fn uses_type_params_cloned(&self, options: &Options, type_set: &IdentSet) -> IdentSet {
-        self.uses_type_params(options, type_set)
-            .into_iter()
-            .cloned()
-            .collect()
-    }
+    fn uses_type_params_cloned(&self, options: &Options, type_set: &IdentSet) -> IdentSet { unreachable!() 
+
+
+
+
+}
 }
 
 /// Searcher for finding type params in an iterator.
@@ -61,9 +61,9 @@ fn union_in_place<'a>(mut left: IdentRefSet<'a>, right: IdentRefSet<'a>) -> Iden
 }
 
 impl UsesTypeParams for () {
-    fn uses_type_params<'a>(&self, _options: &Options, _type_set: &'a IdentSet) -> IdentRefSet<'a> {
-        Default::default()
-    }
+    fn uses_type_params<'a>(&self, _options: &Options, _type_set: &'a IdentSet) -> IdentRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl<T: UsesTypeParams> UsesTypeParams for Option<T> {
@@ -75,9 +75,9 @@ impl<T: UsesTypeParams> UsesTypeParams for Option<T> {
 }
 
 impl<T: UsesTypeParams> UsesTypeParams for Vec<T> {
-    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> {
-        self.collect_type_params(options, type_set)
-    }
+    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl<T: UsesTypeParams, U> UsesTypeParams for Punctuated<T, U> {
@@ -112,19 +112,19 @@ uses_type_params!(syn::TypeTraitObject, bounds);
 uses_type_params!(syn::Variant, fields);
 
 impl UsesTypeParams for syn::Data {
-    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> {
-        match *self {
-            syn::Data::Struct(ref v) => v.uses_type_params(options, type_set),
-            syn::Data::Enum(ref v) => v.uses_type_params(options, type_set),
-            syn::Data::Union(ref v) => v.uses_type_params(options, type_set),
-        }
-    }
+    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl UsesTypeParams for syn::Fields {
-    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> {
-        self.collect_type_params(options, type_set)
-    }
+    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> { unreachable!() 
+
+}
 }
 
 /// Check if an Ident exactly matches one of the sought-after type parameters.
@@ -212,15 +212,15 @@ impl UsesTypeParams for syn::PathArguments {
 }
 
 impl UsesTypeParams for syn::WherePredicate {
-    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> {
-        match *self {
-            syn::WherePredicate::Lifetime(_) => Default::default(),
-            syn::WherePredicate::Type(ref v) => v.uses_type_params(options, type_set),
-            // non-exhaustive enum
-            // TODO: replace panic with failible function
-            _ => panic!("Unknown syn::WherePredicate: {:?}", self),
-        }
-    }
+    fn uses_type_params<'a>(&self, options: &Options, type_set: &'a IdentSet) -> IdentRefSet<'a> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl UsesTypeParams for syn::GenericArgument {

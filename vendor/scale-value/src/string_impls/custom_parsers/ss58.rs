@@ -22,80 +22,80 @@ use crate::{stringify::ParseError, Value};
 /// - Returns `None` if we can't parse the address.
 /// - Returns `Some(value)` if parsing was successful. In this case, the string
 ///   reference given is wound forwards to consume what was parsed.
-pub fn parse_ss58(s: &mut &str) -> Option<Result<Value<()>, ParseError>> {
-    let bytes = parse_ss58_bytes(s)?;
-    Some(Ok(Value::from_bytes(bytes)))
+pub fn parse_ss58(s: &mut &str) -> Option<Result<Value<()>, ParseError>> { unreachable!() 
+
+
 }
 
-fn parse_ss58_bytes(s: &mut &str) -> Option<Vec<u8>> {
-    const CHECKSUM_LEN: usize = 2;
+fn parse_ss58_bytes(s: &mut &str) -> Option<Vec<u8>> { unreachable!() 
 
-    // ss58 addresses are base58 encoded. Base58 is all alphanumeric chars
-    // minus a few that look potentially similar. So, gather alphanumeric chars
-    // first.
-    let end_idx = s.find(|c: char| !c.is_ascii_alphanumeric()).unwrap_or(s.len());
-    let maybe_ss58 = &s[0..end_idx];
-    let rest = &s[end_idx..];
 
-    if maybe_ss58.is_empty() {
-        return None;
-    }
 
-    // Break early on obvious non-addresses that we want to parse elsewise, ie true, false or numbers.
-    // This is mostly an optimisation but also eliminates some potential weird edge cases.
-    if maybe_ss58 == "true"
-        || maybe_ss58 == "false"
-        || maybe_ss58.chars().all(|c: char| c.is_ascii_digit())
-    {
-        return None;
-    }
 
-    // If what we are parsing is a variant ident, a `{` or `(` will follow
-    // (eg `Foo { hi: 1 }` or `Foo (1)`). In this case, don't try to parse
-    // as an ss58 address, since it would definitely be wrong to do so.
-    if rest.trim_start().starts_with(['(', '{']) {
-        return None;
-    }
 
-    // Attempt to base58-decode these chars.
-    use base58::FromBase58;
-    let Ok(bytes) = maybe_ss58.from_base58() else { return None };
 
-    // decode length of address prefix.
-    let prefix_len = match bytes.first() {
-        Some(0..=63) => 1,
-        Some(64..=127) => 2,
-        _ => return None,
-    };
 
-    if bytes.len() < prefix_len + CHECKSUM_LEN {
-        return None;
-    }
 
-    // The checksum is the last 2 bytes:
-    let checksum_start_idx = bytes.len() - CHECKSUM_LEN;
 
-    // Check that the checksum lines up with the rest of the address; if not,
-    // this isn't a valid address.
-    let hash = ss58hash(&bytes[0..checksum_start_idx]);
-    let checksum = &hash[0..CHECKSUM_LEN];
-    if &bytes[checksum_start_idx..] != checksum {
-        return None;
-    }
 
-    // Everything checks out; wind the string cursor forwards and
-    // return the bytes representing the address provided.
-    *s = rest;
-    Some(bytes[prefix_len..checksum_start_idx].to_vec())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn ss58hash(data: &[u8]) -> Vec<u8> {
-    use blake2::{Blake2b512, Digest};
-    const PREFIX: &[u8] = b"SS58PRE";
-    let mut ctx = Blake2b512::new();
-    ctx.update(PREFIX);
-    ctx.update(data);
-    ctx.finalize().to_vec()
+fn ss58hash(data: &[u8]) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
 }
 
 #[cfg(test)]

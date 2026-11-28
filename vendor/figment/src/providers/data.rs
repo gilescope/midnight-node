@@ -69,9 +69,9 @@ pub struct Data<F: Format> {
 }
 
 impl<F: Format> Data<F> {
-    fn new(source: Source, profile: Option<Profile>) -> Self {
-        Data { source, profile, _format: PhantomData }
-    }
+    fn new(source: Source, profile: Option<Profile>) -> Self { unreachable!() 
+
+}
 
     /// Returns a `Data` provider that sources its values by parsing the file at
     /// `path` as format `F`. If `path` is relative, the file is searched for in
@@ -109,29 +109,29 @@ impl<F: Format> Data<F> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn file<P: AsRef<Path>>(path: P) -> Self {
-        fn find(path: &Path) -> Option<PathBuf> {
-            if path.is_absolute() {
-                match path.is_file() {
-                    true => return Some(path.to_path_buf()),
-                    false => return None
-                }
-            }
+    pub fn file<P: AsRef<Path>>(path: P) -> Self { unreachable!() 
 
-            let cwd = std::env::current_dir().ok()?;
-            let mut cwd = cwd.as_path();
-            loop {
-                let file_path = cwd.join(path);
-                if file_path.is_file() {
-                    return Some(file_path);
-                }
 
-                cwd = cwd.parent()?;
-            }
-        }
 
-        Data::new(Source::File(find(path.as_ref())), Some(Profile::Default))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a `Data` provider that sources its values by parsing the file at
     /// `path` as format `F`. If `path` is relative, it is located relative to
@@ -166,9 +166,9 @@ impl<F: Format> Data<F> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn file_exact<P: AsRef<Path>>(path: P) -> Self {
-        Data::new(Source::File(Some(path.as_ref().to_owned())), Some(Profile::Default))
-    }
+    pub fn file_exact<P: AsRef<Path>>(path: P) -> Self { unreachable!() 
+
+}
 
     /// Returns a `Data` provider that sources its values by parsing the string
     /// `string` as format `F`. Nesting is not enabled by default; use
@@ -199,9 +199,9 @@ impl<F: Format> Data<F> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn string(string: &str) -> Self {
-        Data::new(Source::String(string.into()), Some(Profile::Default))
-    }
+    pub fn string(string: &str) -> Self { unreachable!() 
+
+}
 
     /// Enables nesting on `self`, which results in top-level keys of the
     /// sourced data being treated as profiles.
@@ -248,10 +248,10 @@ impl<F: Format> Data<F> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn nested(mut self) -> Self {
-        self.profile = None;
-        self
-    }
+    pub fn nested(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set the profile to emit data to when nesting is disabled.
     ///
@@ -270,34 +270,34 @@ impl<F: Format> Data<F> {
     ///     Ok(())
     /// });
     /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self {
-        self.profile = Some(profile.into());
-        self
-    }
+    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<F: Format> Provider for Data<F> {
-    fn metadata(&self) -> Metadata {
-        use Source::*;
-        match &self.source {
-            String(_) => Metadata::named(format!("{} source string", F::NAME)),
-            File(None) => Metadata::named(format!("{} file", F::NAME)),
-            File(Some(p)) => Metadata::from(format!("{} file", F::NAME), &**p)
-        }
-    }
+    fn metadata(&self) -> Metadata { unreachable!() 
 
-    fn data(&self) -> Result<Map<Profile, Dict>, Error> {
-        use Source::*;
-        let map: Result<Map<Profile, Dict>, _> = match (&self.source, &self.profile) {
-            (File(None), _) => return Ok(Map::new()),
-            (File(Some(path)), None) => F::from_path(&path),
-            (String(s), None) => F::from_str(&s),
-            (File(Some(path)), Some(prof)) => F::from_path(&path).map(|v| prof.collect(v)),
-            (String(s), Some(prof)) => F::from_str(&s).map(|v| prof.collect(v)),
-        };
 
-        Ok(map.map_err(|e| e.to_string())?)
-    }
+
+
+
+
+}
+
+    fn data(&self) -> Result<Map<Profile, Dict>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Trait implementable by text-based [`Data`] format providers.
@@ -355,23 +355,23 @@ pub trait Format: Sized {
     /// Returns a `Data` provider that sources its values by parsing the file at
     /// `path` as format `Self`. See [`Data::file()`] for more details. The
     /// default implementation calls `Data::file(path)`.
-    fn file<P: AsRef<Path>>(path: P) -> Data<Self> {
-        Data::file(path)
-    }
+    fn file<P: AsRef<Path>>(path: P) -> Data<Self> { unreachable!() 
+
+}
 
     /// Returns a `Data` provider that sources its values by parsing the file at
     /// `path` as format `Self`. See [`Data::file_exact()`] for more details. The
     /// default implementation calls `Data::file_exact(path)`.
-    fn file_exact<P: AsRef<Path>>(path: P) -> Data<Self> {
-        Data::file_exact(path)
-    }
+    fn file_exact<P: AsRef<Path>>(path: P) -> Data<Self> { unreachable!() 
+
+}
 
     /// Returns a `Data` provider that sources its values by parsing `string` as
     /// format `Self`. See [`Data::string()`] for more details. The default
     /// implementation calls `Data::string(string)`.
-    fn string(string: &str) -> Data<Self> {
-        Data::string(string)
-    }
+    fn string(string: &str) -> Data<Self> { unreachable!() 
+
+}
 
     /// Parses `string` as the data format `Self` as a `T` or returns an error
     /// if the `string` is an invalid `T`. **_Note:_** This method is _not_
@@ -386,10 +386,10 @@ pub trait Format: Sized {
     /// This method is _not_ intended to be called directly. Instead, it is
     /// intended to be _implemented on special occasions_ and then used
     /// indirectly via the [`Data::file()`] or [`Data::string()`] methods.
-    fn from_path<T: DeserializeOwned>(path: &Path) -> Result<T, Self::Error> {
-        let source = std::fs::read_to_string(path).map_err(de::Error::custom)?;
-        Self::from_str(&source)
-    }
+    fn from_path<T: DeserializeOwned>(path: &Path) -> Result<T, Self::Error> { unreachable!() 
+
+
+}
 }
 
 #[allow(unused_macros)]
@@ -511,11 +511,11 @@ impl YamlExtended {
     ///     Ok(())
     /// });
     /// ```
-    pub fn from_str<'de, T: DeserializeOwned>(s: &'de str) -> serde_yaml::Result<T> {
-        let mut value: serde_yaml::Value = serde_yaml::from_str(s)?;
-        value.apply_merge()?;
-        T::deserialize(value)
-    }
+    pub fn from_str<'de, T: DeserializeOwned>(s: &'de str) -> serde_yaml::Result<T> { unreachable!() 
+
+
+
+}
 }
 
 impl_format!(Toml "TOML"/"toml": toml::from_str, toml::de::Error);

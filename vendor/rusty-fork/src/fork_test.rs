@@ -127,14 +127,14 @@ macro_rules! rusty_fork_test_name {
 
 #[allow(missing_docs)]
 #[doc(hidden)]
-pub fn supervise_child(child: &mut ChildWrapper, timeout_ms: u64) {
-    if timeout_ms > 0 {
-        wait_timeout(child, timeout_ms)
-    } else {
-        let status = child.wait().expect("failed to wait for child");
-        assert!(status.success(),
-                "child exited unsuccessfully with {}", status);
-    }
+pub fn supervise_child(child: &mut ChildWrapper, timeout_ms: u64) { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[allow(missing_docs)]
@@ -149,23 +149,23 @@ pub fn fix_module_path(path: &str) -> &str {
 }
 
 #[cfg(feature = "timeout")]
-fn wait_timeout(child: &mut ChildWrapper, timeout_ms: u64) {
-    use std::time::Duration;
+fn wait_timeout(child: &mut ChildWrapper, timeout_ms: u64) { unreachable!() 
 
-    let timeout = Duration::from_millis(timeout_ms);
-    let status = child.wait_timeout(timeout).expect("failed to wait for child");
-    if let Some(status) = status {
-        assert!(status.success(),
-                "child exited unsuccessfully with {}", status);
-    } else {
-        panic!("child process exceeded {} ms timeout", timeout_ms);
-    }
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "timeout"))]
-fn wait_timeout(_: &mut ChildWrapper, _: u64) {
-    panic!("Using the timeout feature of rusty_fork_test! requires \
-            enabling the `timeout` feature on the rusty-fork crate.");
+fn wait_timeout(_: &mut ChildWrapper, _: u64) { unreachable!() 
+
+
 }
 
 #[cfg(test)]

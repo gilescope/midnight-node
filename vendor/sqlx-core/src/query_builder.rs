@@ -31,13 +31,13 @@ where
 }
 
 impl<'args, DB: Database> Default for QueryBuilder<'args, DB> {
-    fn default() -> Self {
-        QueryBuilder {
-            init_len: 0,
-            query: String::default(),
-            arguments: Some(Default::default()),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'args, DB: Database> QueryBuilder<'args, DB>
@@ -68,15 +68,15 @@ where
     where
         DB: Database,
         A: IntoArguments<'args, DB>,
-    {
-        let init = init.into();
+    { unreachable!() 
 
-        QueryBuilder {
-            init_len: init.len(),
-            query: init,
-            arguments: Some(arguments.into_arguments()),
-        }
-    }
+
+
+
+
+
+
+}
 
     #[inline]
     fn sanity_check(&self) {
@@ -307,29 +307,29 @@ where
     where
         I: IntoIterator,
         F: FnMut(Separated<'_, 'args, DB, &'static str>, I::Item),
-    {
-        self.sanity_check();
+    { unreachable!() 
 
-        self.push("VALUES ");
 
-        let mut separated = self.separated(", ");
 
-        for tuple in tuples {
-            separated.push("(");
 
-            // use a `Separated` with a separate (hah) internal state
-            push_tuple(separated.query_builder.separated(", "), tuple);
 
-            separated.push_unseparated(")");
-        }
 
-        debug_assert!(
-            separated.push_separator,
-            "No value being pushed. QueryBuilder may not build correct sql query!"
-        );
 
-        separated.query_builder
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates `((a, b), (..)` statements, from `tuples`.
     ///
@@ -419,24 +419,24 @@ where
     where
         I: IntoIterator,
         F: FnMut(Separated<'_, 'args, DB, &'static str>, I::Item),
-    {
-        self.sanity_check();
+    { unreachable!() 
 
-        self.push(" (");
 
-        let mut separated = self.separated(", ");
 
-        for tuple in tuples {
-            separated.push("(");
 
-            push_tuple(separated.query_builder.separated(", "), tuple);
 
-            separated.push_unseparated(")");
-        }
-        separated.push_unseparated(") ");
 
-        separated.query_builder
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce an executable query from this builder.
     ///
@@ -510,12 +510,12 @@ where
     ///
     /// The query is truncated to the initial fragment provided to [`new()`][Self::new] and
     /// the bind arguments are reset.
-    pub fn reset(&mut self) -> &mut Self {
-        self.query.truncate(self.init_len);
-        self.arguments = Some(Default::default());
+    pub fn reset(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+
+}
 
     /// Get the current build SQL; **note**: may not be syntactically correct.
     pub fn sql(&self) -> &str {
@@ -523,9 +523,9 @@ where
     }
 
     /// Deconstruct this `QueryBuilder`, returning the built SQL. May not be syntactically correct.
-    pub fn into_sql(self) -> String {
-        self.query
-    }
+    pub fn into_sql(self) -> String { unreachable!() 
+
+}
 }
 
 /// A wrapper around `QueryBuilder` for creating comma(or other token)-separated lists.
@@ -575,16 +575,16 @@ where
     pub fn push_bind<T>(&mut self, value: T) -> &mut Self
     where
         T: 'args + Encode<'args, DB> + Type<DB>,
-    {
-        if self.push_separator {
-            self.query_builder.push(&self.separator);
-        }
+    { unreachable!() 
 
-        self.query_builder.push_bind(value);
-        self.push_separator = true;
 
-        self
-    }
+
+
+
+
+
+
+}
 
     /// Push a bind argument placeholder (`?` or `$N` for Postgres) and bind a value to it
     /// without a separator.

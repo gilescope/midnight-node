@@ -142,13 +142,13 @@ impl CircuitCurve for Secp256k1 {
 
     const NUM_BITS_SUBGROUP: u32 = 256;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        Some((self.to_affine().x, self.to_affine().y))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        <Secp256k1Affine as CurveAffine>::from_xy(x, y).into_option().map(|p| p.into())
-    }
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+}
 
     fn into_subgroup(self) -> Self::CryptographicGroup {
         self
@@ -173,13 +173,13 @@ impl CircuitCurve for G1Projective {
 
     const NUM_BITS_SUBGROUP: u32 = 255;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        Some((self.to_affine().x(), self.to_affine().y()))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        <G1Affine as CurveAffine>::from_xy(x, y).into_option().map(|p| p.into())
-    }
+}
+
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+}
 
     fn into_subgroup(self) -> Self::CryptographicGroup {
         self
@@ -202,17 +202,17 @@ impl CircuitCurve for bn256::G1 {
 
     const NUM_BITS_SUBGROUP: u32 = 254;
 
-    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> {
-        Some((self.to_affine().x, self.to_affine().y))
-    }
+    fn coordinates(&self) -> Option<(Self::Base, Self::Base)> { unreachable!() 
 
-    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> {
-        <bn256::G1Affine as CurveAffine>::from_xy(x, y).into_option().map(|p| p.into())
-    }
+}
 
-    fn into_subgroup(self) -> Self::CryptographicGroup {
-        self
-    }
+    fn from_xy(x: Self::Base, y: Self::Base) -> Option<Self> { unreachable!() 
+
+}
+
+    fn into_subgroup(self) -> Self::CryptographicGroup { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "dev-curves")]

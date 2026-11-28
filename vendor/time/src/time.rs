@@ -83,30 +83,30 @@ impl Hash for Time {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        self.as_u64().hash(state)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl PartialEq for Time {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.as_u64().eq(&other.as_u64())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Time {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Time {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_u64().cmp(&other.as_u64())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl Time {
@@ -896,9 +896,9 @@ impl Time {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `Time` using the provided [format description](crate::format_description).
     ///
@@ -910,9 +910,9 @@ impl Time {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -931,9 +931,9 @@ impl Time {
     pub fn parse(
         input: &str,
         description: &(impl Parsable + ?Sized),
-    ) -> Result<Self, error::Parse> {
-        description.parse_time(input.as_bytes())
-    }
+    ) -> Result<Self, error::Parse> { unreachable!() 
+
+}
 }
 
 mod private {
@@ -1014,9 +1014,9 @@ impl fmt::Display for Time {
 
 impl fmt::Debug for Time {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Add<Duration> for Time {
@@ -1031,16 +1031,16 @@ impl Add<Duration> for Time {
     /// assert_eq!(time!(0:00:01) + (-2).seconds(), time!(23:59:59));
     /// ```
     #[inline]
-    fn add(self, duration: Duration) -> Self::Output {
-        self.adjusting_add(duration).1
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign<Duration> for Time {
     #[inline]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl Add<StdDuration> for Time {
@@ -1055,16 +1055,16 @@ impl Add<StdDuration> for Time {
     /// assert_eq!(time!(23:59:59) + 2.std_seconds(), time!(0:00:01));
     /// ```
     #[inline]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        self.adjusting_add_std(duration).1
-    }
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for Time {
     #[inline]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for Time {
@@ -1079,16 +1079,16 @@ impl Sub<Duration> for Time {
     /// assert_eq!(time!(23:59:59) - (-2).seconds(), time!(0:00:01));
     /// ```
     #[inline]
-    fn sub(self, duration: Duration) -> Self::Output {
-        self.adjusting_sub(duration).1
-    }
+    fn sub(self, duration: Duration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl SubAssign<Duration> for Time {
     #[inline]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl Sub<StdDuration> for Time {
@@ -1103,16 +1103,16 @@ impl Sub<StdDuration> for Time {
     /// assert_eq!(time!(0:00:01) - 2.std_seconds(), time!(23:59:59));
     /// ```
     #[inline]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        self.adjusting_sub_std(duration).1
-    }
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for Time {
     #[inline]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub for Time {
@@ -1130,32 +1130,32 @@ impl Sub for Time {
     /// assert_eq!(time!(0:00) - time!(23:00), (-23).hours());
     /// ```
     #[inline]
-    fn sub(self, rhs: Self) -> Self::Output {
-        let hour_diff = self.hour.get().cast_signed() - rhs.hour.get().cast_signed();
-        let minute_diff = self.minute.get().cast_signed() - rhs.minute.get().cast_signed();
-        let second_diff = self.second.get().cast_signed() - rhs.second.get().cast_signed();
-        let nanosecond_diff =
-            self.nanosecond.get().cast_signed() - rhs.nanosecond.get().cast_signed();
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
 
-        let seconds = hour_diff.extend::<i32>() * Second::per_t::<i32>(Hour)
-            + minute_diff.extend::<i32>() * Second::per_t::<i32>(Minute)
-            + second_diff.extend::<i32>();
 
-        let (seconds, nanoseconds) = if seconds > 0 && nanosecond_diff < 0 {
-            (
-                seconds - 1,
-                nanosecond_diff + Nanosecond::per_t::<i32>(Second),
-            )
-        } else if seconds < 0 && nanosecond_diff > 0 {
-            (
-                seconds + 1,
-                nanosecond_diff - Nanosecond::per_t::<i32>(Second),
-            )
-        } else {
-            (seconds, nanosecond_diff)
-        };
 
-        // Safety: `nanoseconds` is in range due to the overflow handling.
-        unsafe { Duration::new_unchecked(seconds.extend(), nanoseconds) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

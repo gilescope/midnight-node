@@ -221,33 +221,33 @@ impl frame_decode::storage::StorageTypeInfo for Metadata {
         &self,
         pallet_name: &str,
         storage_entry: &str,
-    ) -> Result<StorageInfo<'_, Self::TypeId>, StorageInfoError<'_>> {
-        let pallet =
-            self.pallet_by_name(pallet_name)
-                .ok_or_else(|| StorageInfoError::PalletNotFound {
-                    pallet_name: pallet_name.to_string(),
-                })?;
-        let entry = pallet
-            .storage()
-            .and_then(|storage| storage.entry_by_name(storage_entry))
-            .ok_or_else(|| StorageInfoError::StorageNotFound {
-                name: storage_entry.to_string(),
-                pallet_name: Cow::Borrowed(pallet.name()),
-            })?;
+    ) -> Result<StorageInfo<'_, Self::TypeId>, StorageInfoError<'_>> { unreachable!() 
 
-        let info = StorageInfo {
-            keys: Cow::Borrowed(&*entry.info.keys),
-            value_id: entry.info.value_id,
-            default_value: entry
-                .info
-                .default_value
-                .as_ref()
-                .map(|def| Cow::Borrowed(&**def)),
-            use_old_v9_storage_hashers: false,
-        };
 
-        Ok(info)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl frame_decode::storage::StorageEntryInfo for Metadata {
     fn storage_entries(&self) -> impl Iterator<Item = StorageEntry<'_>> {
@@ -314,27 +314,27 @@ impl frame_decode::view_functions::ViewFunctionTypeInfo for Metadata {
         &self,
         pallet_name: &str,
         function_name: &str,
-    ) -> Result<ViewFunctionInfo<'_, Self::TypeId>, ViewFunctionInfoError<'_>> {
-        let pallet = self.pallet_by_name(pallet_name).ok_or_else(|| {
-            ViewFunctionInfoError::PalletNotFound {
-                pallet_name: pallet_name.to_string(),
-            }
-        })?;
-        let function = pallet.view_function_by_name(function_name).ok_or_else(|| {
-            ViewFunctionInfoError::FunctionNotFound {
-                pallet_name: Cow::Borrowed(pallet.name()),
-                function_name: function_name.to_string(),
-            }
-        })?;
+    ) -> Result<ViewFunctionInfo<'_, Self::TypeId>, ViewFunctionInfoError<'_>> { unreachable!() 
 
-        let info = ViewFunctionInfo {
-            inputs: Cow::Borrowed(&function.inner.info.inputs),
-            output_id: function.inner.info.output_id,
-            query_id: *function.query_id(),
-        };
 
-        Ok(info)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl frame_decode::view_functions::ViewFunctionEntryInfo for Metadata {
     fn view_function_entries(&self) -> impl Iterator<Item = ViewFunctionEntry<'_>> {
@@ -356,26 +356,26 @@ impl frame_decode::constants::ConstantTypeInfo for Metadata {
         &self,
         pallet_name: &str,
         constant_name: &str,
-    ) -> Result<ConstantInfo<'_, Self::TypeId>, ConstantInfoError<'_>> {
-        let pallet =
-            self.pallet_by_name(pallet_name)
-                .ok_or_else(|| ConstantInfoError::PalletNotFound {
-                    pallet_name: pallet_name.to_string(),
-                })?;
-        let constant = pallet.constant_by_name(constant_name).ok_or_else(|| {
-            ConstantInfoError::ConstantNotFound {
-                pallet_name: Cow::Borrowed(pallet.name()),
-                constant_name: constant_name.to_string(),
-            }
-        })?;
+    ) -> Result<ConstantInfo<'_, Self::TypeId>, ConstantInfoError<'_>> { unreachable!() 
 
-        let info = ConstantInfo {
-            bytes: &constant.value,
-            type_id: constant.ty,
-        };
 
-        Ok(info)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl frame_decode::constants::ConstantEntryInfo for Metadata {
     fn constant_entries(&self) -> impl Iterator<Item = ConstantEntry<'_>> {
@@ -396,21 +396,21 @@ impl frame_decode::custom_values::CustomValueTypeInfo for Metadata {
     fn custom_value_info(
         &self,
         name: &str,
-    ) -> Result<CustomValueInfo<'_, Self::TypeId>, CustomValueInfoError> {
-        let custom_value = self
-            .custom()
-            .get(name)
-            .ok_or_else(|| CustomValueInfoError {
-                not_found: name.to_string(),
-            })?;
+    ) -> Result<CustomValueInfo<'_, Self::TypeId>, CustomValueInfoError> { unreachable!() 
 
-        let info = CustomValueInfo {
-            bytes: custom_value.data,
-            type_id: custom_value.type_id,
-        };
 
-        Ok(info)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl frame_decode::custom_values::CustomValueEntryInfo for Metadata {
     fn custom_values(&self) -> impl Iterator<Item = CustomValue<'_>> {
@@ -423,9 +423,9 @@ impl frame_decode::custom_values::CustomValueEntryInfo for Metadata {
 impl Metadata {
     /// Metadata tends to be passed around wrapped in an [`Arc`] so that it can be
     /// cheaply cloned. This is a shorthand to return that.
-    pub fn arc(self) -> ArcMetadata {
-        Arc::new(self)
-    }
+    pub fn arc(self) -> ArcMetadata { unreachable!() 
+
+}
 
     /// This is similar to`<Metadata as codec::Decode>::decode(&mut bytes)`, except it
     /// is able to attempt to decode from several types.
@@ -434,10 +434,10 @@ impl Metadata {
     ///   expected format that metadata is encoded into, and what the [`codec::Decode`] impl tries.
     /// - if this fails, we also try to decode as [`frame_metadata::RuntimeMetadata`].
     /// - If this all fails, we finally will try to decode as [`frame_metadata::OpaqueMetadata`].
-    pub fn decode_from(bytes: &[u8]) -> Result<Self, codec::Error> {
-        let metadata = decode_runtime_metadata(bytes)?;
-        from_runtime_metadata(metadata)
-    }
+    pub fn decode_from(bytes: &[u8]) -> Result<Self, codec::Error> { unreachable!() 
+
+
+}
 
     /// Convert V16 metadata into [`Metadata`].
     pub fn from_v16(
@@ -627,10 +627,10 @@ impl Metadata {
     }
 
     /// Get type hash for a type in the registry
-    pub fn type_hash(&self, id: u32) -> Option<[u8; HASH_LEN]> {
-        self.types.resolve(id)?;
-        Some(crate::utils::validation::get_type_hash(&self.types, id))
-    }
+    pub fn type_hash(&self, id: u32) -> Option<[u8; HASH_LEN]> { unreachable!() 
+
+
+}
 }
 
 /// Metadata for a specific pallet.
@@ -652,19 +652,19 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// The index to use for events in this pallet.
-    pub fn event_index(&self) -> u8 {
-        self.inner.event_index
-    }
+    pub fn event_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The index to use for errors in this pallet.
-    pub fn error_index(&self) -> u8 {
-        self.inner.error_index
-    }
+    pub fn error_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The pallet docs.
-    pub fn docs(&self) -> &'a [String] {
-        &self.inner.docs
-    }
+    pub fn docs(&self) -> &'a [String] { unreachable!() 
+
+}
 
     /// Type ID for the pallet's Call type, if it exists.
     pub fn call_ty_id(&self) -> Option<u32> {
@@ -687,9 +687,9 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// Return all of the event variants, if an event type exists.
-    pub fn event_variants(&self) -> Option<&'a [Variant<PortableForm>]> {
-        VariantIndex::get(self.inner.event_ty, self.types)
-    }
+    pub fn event_variants(&self) -> Option<&'a [Variant<PortableForm>]> { unreachable!() 
+
+}
 
     /// Return an event variant given it's encoded variant index.
     pub fn event_variant_by_index(&self, variant_index: u8) -> Option<&'a Variant<PortableForm>> {
@@ -720,15 +720,15 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// Return the view function with a given name, if any
-    pub fn view_function_by_name(&self, name: &str) -> Option<ViewFunctionMetadata<'a>> {
-        self.inner
-            .view_functions
-            .get_by_key(name)
-            .map(|vf: &'a _| ViewFunctionMetadata {
-                inner: vf,
-                types: self.types,
-            })
-    }
+    pub fn view_function_by_name(&self, name: &str) -> Option<ViewFunctionMetadata<'a>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Iterate (in no particular order) over the associated type names and type IDs for this pallet.
     pub fn associated_types(&self) -> impl ExactSizeIterator<Item = (&'a str, u32)> + use<'a> {
@@ -744,9 +744,9 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// Return all of the call variants, if a call type exists.
-    pub fn call_variants(&self) -> Option<&'a [Variant<PortableForm>]> {
-        VariantIndex::get(self.inner.call_ty, self.types)
-    }
+    pub fn call_variants(&self) -> Option<&'a [Variant<PortableForm>]> { unreachable!() 
+
+}
 
     /// Return a call variant given it's encoded variant index.
     pub fn call_variant_by_index(&self, variant_index: u8) -> Option<&'a Variant<PortableForm>> {
@@ -763,9 +763,9 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// Return all of the error variants, if an error type exists.
-    pub fn error_variants(&self) -> Option<&'a [Variant<PortableForm>]> {
-        VariantIndex::get(self.inner.error_ty, self.types)
-    }
+    pub fn error_variants(&self) -> Option<&'a [Variant<PortableForm>]> { unreachable!() 
+
+}
 
     /// Return an error variant given it's encoded variant index.
     pub fn error_variant_by_index(&self, variant_index: u8) -> Option<&'a Variant<PortableForm>> {
@@ -802,9 +802,9 @@ impl<'a> PalletMetadata<'a> {
     }
 
     /// Return a hash for the entire pallet.
-    pub fn hash(&self) -> [u8; HASH_LEN] {
-        crate::utils::validation::get_pallet_hash(*self)
-    }
+    pub fn hash(&self) -> [u8; HASH_LEN] { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -899,9 +899,9 @@ impl StorageEntryMetadata {
         self.info.value_id
     }
     /// The default value, if one exists, for this entry.
-    pub fn default_value(&self) -> Option<&[u8]> {
-        self.info.default_value.as_deref()
-    }
+    pub fn default_value(&self) -> Option<&[u8]> { unreachable!() 
+
+}
     /// Storage entry documentation.
     pub fn docs(&self) -> &[String] {
         &self.docs
@@ -931,9 +931,9 @@ impl ConstantMetadata {
         self.ty
     }
     /// Value stored in the constant (SCALE encoded).
-    pub fn value(&self) -> &[u8] {
-        &self.value
-    }
+    pub fn value(&self) -> &[u8] { unreachable!() 
+
+}
     /// Constant documentation.
     pub fn docs(&self) -> &[String] {
         &self.docs
@@ -1117,9 +1117,9 @@ impl<'a> RuntimeApiMetadata<'a> {
             })
     }
     /// Return a hash for the runtime API trait.
-    pub fn hash(&self) -> [u8; HASH_LEN] {
-        crate::utils::validation::get_runtime_apis_hash(*self)
-    }
+    pub fn hash(&self) -> [u8; HASH_LEN] { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -1245,17 +1245,17 @@ pub struct CustomMetadata<'a> {
 
 impl<'a> CustomMetadata<'a> {
     /// Get a certain [CustomValueMetadata] by its name.
-    pub fn get(&self, name: &str) -> Option<CustomValueMetadata<'a>> {
-        self.inner
-            .map
-            .get_key_value(name)
-            .map(|(name, e)| CustomValueMetadata {
-                types: self.types,
-                type_id: e.ty.id,
-                data: &e.value,
-                name,
-            })
-    }
+    pub fn get(&self, name: &str) -> Option<CustomValueMetadata<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterates over names (keys) and associated custom values
     pub fn iter(&self) -> impl Iterator<Item = CustomValueMetadata<'a>> + use<'a> {
@@ -1268,9 +1268,9 @@ impl<'a> CustomMetadata<'a> {
     }
 
     /// Access the underlying type registry.
-    pub fn types(&self) -> &PortableRegistry {
-        self.types
-    }
+    pub fn types(&self) -> &PortableRegistry { unreachable!() 
+
+}
 }
 
 /// Basically the same as `frame_metadata::v15::CustomValueMetadata<PortableForm>>`, but borrowed.
@@ -1288,9 +1288,9 @@ impl<'a> CustomValueMetadata<'a> {
     }
 
     /// The scale encoded value
-    pub fn bytes(&self) -> &'a [u8] {
-        self.data
-    }
+    pub fn bytes(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// The type id in the TypeRegistry
     pub fn type_id(&self) -> u32 {
@@ -1325,28 +1325,28 @@ impl codec::Decode for Metadata {
 /// - If this all fails, we also try to decode as [`frame_metadata::OpaqueMetadata`].
 pub fn decode_runtime_metadata(
     input: &[u8],
-) -> Result<frame_metadata::RuntimeMetadata, codec::Error> {
-    use codec::Decode;
+) -> Result<frame_metadata::RuntimeMetadata, codec::Error> { unreachable!() 
 
-    let err = match frame_metadata::RuntimeMetadataPrefixed::decode(&mut &*input) {
-        Ok(md) => return Ok(md.1),
-        Err(e) => e,
-    };
 
-    if let Ok(md) = frame_metadata::RuntimeMetadata::decode(&mut &*input) {
-        return Ok(md);
-    }
 
-    // frame_metadata::OpaqueMetadata is a vec of bytes. If we can decode the length, AND
-    // the length definitely corresponds to the number of remaining bytes, then we try to
-    // decode the inner bytes.
-    if let Ok(len) = codec::Compact::<u64>::decode(&mut &*input) {
-        if input.len() == len.0 as usize {
-            return decode_runtime_metadata(input);
-        }
-    }
 
-    Err(err)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Convert RuntimeMetadata into Metadata if possible.

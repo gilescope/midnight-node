@@ -27,19 +27,19 @@ pub(crate) fn get_wrapped_inner(s: &str, open: u8, close: u8) -> Option<&str> {
 #[cfg(not(feature = "memchr"))]
 #[inline]
 #[must_use]
-pub(crate) fn prior_byte2(haystack: &[u8], needle1: u8, needle2: u8) -> Option<u8> {
-    haystack
-        .iter()
-        .copied()
-        .find(|&b| b == needle1 || b == needle2)
+pub(crate) fn prior_byte2(haystack: &[u8], needle1: u8, needle2: u8) -> Option<u8> { unreachable!() 
+
+
+
+
 }
 
 /// Returns the byte that appears first.
 #[cfg(feature = "memchr")]
 #[inline]
 #[must_use]
-pub(crate) fn prior_byte2(haystack: &[u8], needle1: u8, needle2: u8) -> Option<u8> {
-    memchr::memchr2(needle1, needle2, haystack).map(|pos| haystack[pos])
+pub(crate) fn prior_byte2(haystack: &[u8], needle1: u8, needle2: u8) -> Option<u8> { unreachable!() 
+
 }
 
 /// (Possibly) faster version of `haystack.rfind(needle)` when `needle` is an ASCII character.
@@ -54,8 +54,8 @@ pub(crate) fn rfind(haystack: &[u8], needle: u8) -> Option<usize> {
 #[cfg(feature = "memchr")]
 #[inline]
 #[must_use]
-pub(crate) fn rfind(haystack: &[u8], needle: u8) -> Option<usize> {
-    memchr::memrchr(needle, haystack)
+pub(crate) fn rfind(haystack: &[u8], needle: u8) -> Option<usize> { unreachable!() 
+
 }
 
 /// Finds the first needle, and returns the string before it and the rest.
@@ -75,8 +75,8 @@ pub(crate) fn find_split(haystack: &str, needle: u8) -> Option<(&str, &str)> {
 /// If `needle` is not found, returns `None`.
 #[cfg(feature = "memchr")]
 #[must_use]
-pub(crate) fn find_split(haystack: &str, needle: u8) -> Option<(&str, &str)> {
-    memchr::memchr(needle, haystack.as_bytes()).map(|pos| haystack.split_at(pos))
+pub(crate) fn find_split(haystack: &str, needle: u8) -> Option<(&str, &str)> { unreachable!() 
+
 }
 
 /// Finds the last needle, and returns the string before it and the rest.
@@ -84,11 +84,11 @@ pub(crate) fn find_split(haystack: &str, needle: u8) -> Option<(&str, &str)> {
 /// If no needles are found, returns `None`.
 #[cfg(not(feature = "memchr"))]
 #[must_use]
-pub(crate) fn rfind_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> {
-    haystack
-        .bytes()
-        .rposition(|b| b == needle1 || b == needle2)
-        .map(|pos| haystack.split_at(pos))
+pub(crate) fn rfind_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> { unreachable!() 
+
+
+
+
 }
 
 /// Finds the last needle, and returns the string before it and the rest.
@@ -96,8 +96,8 @@ pub(crate) fn rfind_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(
 /// If no needles are found, returns `None`.
 #[cfg(feature = "memchr")]
 #[must_use]
-pub(crate) fn rfind_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> {
-    memchr::memrchr2(needle1, needle2, haystack.as_bytes()).map(|pos| haystack.split_at(pos))
+pub(crate) fn rfind_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> { unreachable!() 
+
 }
 
 /// Finds the first needle, and returns the string before it and the rest.
@@ -117,8 +117,8 @@ pub(crate) fn find_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&
 /// If no needles are found, returns `None`.
 #[cfg(feature = "memchr")]
 #[must_use]
-pub(crate) fn find_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> {
-    memchr::memchr2(needle1, needle2, haystack.as_bytes()).map(|pos| haystack.split_at(pos))
+pub(crate) fn find_split2(haystack: &str, needle1: u8, needle2: u8) -> Option<(&str, &str)> { unreachable!() 
+
 }
 
 /// Finds the first needle, and returns the string before it and the rest.
@@ -148,9 +148,9 @@ pub(crate) fn find_split3(
     needle1: u8,
     needle2: u8,
     needle3: u8,
-) -> Option<(&str, &str)> {
-    memchr::memchr3(needle1, needle2, needle3, haystack.as_bytes())
-        .map(|pos| haystack.split_at(pos))
+) -> Option<(&str, &str)> { unreachable!() 
+
+
 }
 
 /// Finds the first needle, and returns the string before it and after it.
@@ -183,8 +183,8 @@ where
         + AsRef<[u8]>
         + ops::Index<RangeFrom<usize>, Output = T>
         + ops::Index<RangeTo<usize>, Output = T>,
-{
-    memchr::memchr(needle, haystack.as_ref()).map(|pos| (&haystack[..pos], &haystack[(pos + 1)..]))
+{ unreachable!() 
+
 }
 
 /// Finds the first needle, and returns the string before it, the needle, and the string after it.
@@ -218,14 +218,14 @@ pub(crate) fn find_split2_hole(
     haystack: &str,
     needle1: u8,
     needle2: u8,
-) -> Option<(&str, u8, &str)> {
-    memchr::memchr2(needle1, needle2, haystack.as_bytes()).map(|pos| {
-        (
-            &haystack[..pos],
-            haystack.as_bytes()[pos],
-            &haystack[(pos + 1)..],
-        )
-    })
+) -> Option<(&str, u8, &str)> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Finds the first needle, and returns the string before it, the needle, and the string after it.
@@ -263,19 +263,19 @@ pub(crate) fn find_split4_hole(
     needle2: u8,
     needle3: u8,
     needle4: u8,
-) -> Option<(&str, u8, &str)> {
-    let bytes = haystack.as_bytes();
-    let pos = match memchr::memchr3(needle1, needle2, needle3, bytes) {
-        Some(prefix_len) => memchr::memchr(needle4, &bytes[..prefix_len]).or(Some(prefix_len)),
-        None => memchr::memchr(needle4, bytes),
-    };
-    pos.map(|pos| {
-        (
-            &haystack[..pos],
-            haystack.as_bytes()[pos],
-            &haystack[(pos + 1)..],
-        )
-    })
+) -> Option<(&str, u8, &str)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Finds the last needle, and returns the string before it and after it.
@@ -295,9 +295,9 @@ pub(crate) fn rfind_split_hole(haystack: &str, needle: u8) -> Option<(&str, &str
 /// If `needle` is not found, returns `None`.
 #[cfg(feature = "memchr")]
 #[must_use]
-pub(crate) fn rfind_split_hole(haystack: &str, needle: u8) -> Option<(&str, &str)> {
-    memchr::memrchr(needle, haystack.as_bytes())
-        .map(|pos| (&haystack[..pos], &haystack[(pos + 1)..]))
+pub(crate) fn rfind_split_hole(haystack: &str, needle: u8) -> Option<(&str, &str)> { unreachable!() 
+
+
 }
 
 /// Returns `true` if the string only contains the allowed characters and percent-encoded char.
@@ -336,11 +336,11 @@ where
 
 /// Returns `true` if the given string starts with two hexadecimal digits.
 #[must_use]
-pub(crate) fn starts_with_double_hexdigits(s: &[u8]) -> bool {
-    match s {
-        [x, y] | [x, y, ..] => x.is_ascii_hexdigit() && y.is_ascii_hexdigit(),
-        _ => false,
-    }
+pub(crate) fn starts_with_double_hexdigits(s: &[u8]) -> bool { unreachable!() 
+
+
+
+
 }
 
 /// Decodes the starting two hexdigits if available, and returns the byte and the rest.
@@ -348,13 +348,13 @@ pub(crate) fn starts_with_double_hexdigits(s: &[u8]) -> bool {
 pub(crate) fn strip_decode_xdigits2<T>(s: &T) -> (Option<u8>, &T)
 where
     T: ?Sized + AsRef<[u8]> + ops::Index<RangeFrom<usize>, Output = T>,
-{
-    if starts_with_double_hexdigits(s.as_ref()) {
-        let (decoded, rest) = trusted_parser::take_xdigits2(s);
-        (Some(decoded), rest)
-    } else {
-        (None, s)
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Strips the first character if it is the given ASCII character, and returns the rest.

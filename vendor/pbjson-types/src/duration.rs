@@ -5,55 +5,55 @@ use serde::Serialize;
 impl TryFrom<Duration> for std::time::Duration {
     type Error = std::num::TryFromIntError;
 
-    fn try_from(value: Duration) -> Result<Self, Self::Error> {
-        Ok(Self::new(
-            value.seconds.try_into()?,
-            value.nanos.try_into()?,
-        ))
-    }
+    fn try_from(value: Duration) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<std::time::Duration> for Duration {
-    fn from(value: std::time::Duration) -> Self {
-        Self {
-            seconds: value.as_secs() as _,
-            nanos: value.subsec_nanos() as _,
-        }
-    }
+    fn from(value: std::time::Duration) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Serialize for Duration {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        if self.seconds != 0 && self.nanos != 0 && (self.nanos < 0) != (self.seconds < 0) {
-            return Err(serde::ser::Error::custom("Duration has inconsistent signs"));
-        }
+    { unreachable!() 
 
-        let mut s = if self.seconds == 0 {
-            if self.nanos < 0 {
-                "-0".to_string()
-            } else {
-                "0".to_string()
-            }
-        } else {
-            self.seconds.to_string()
-        };
 
-        if self.nanos != 0 {
-            s.push('.');
-            let f = match split_nanos(self.nanos.unsigned_abs()) {
-                (millis, 0, 0) => format!("{:03}", millis),
-                (millis, micros, 0) => format!("{:03}{:03}", millis, micros),
-                (millis, micros, nanos) => format!("{:03}{:03}{:03}", millis, micros, nanos),
-            };
-            s.push_str(&f);
-        }
 
-        s.push('s');
-        serializer.serialize_str(&s)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct DurationVisitor;
@@ -61,70 +61,70 @@ struct DurationVisitor;
 impl<'de> Visitor<'de> for DurationVisitor {
     type Value = Duration;
 
-    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("a duration string")
-    }
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
     fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        let s = s
-            .strip_suffix('s')
-            .ok_or_else(|| serde::de::Error::custom("missing 's' suffix"))?;
+    { unreachable!() 
 
-        let (negative, s) = match s.strip_prefix('-') {
-            Some(s) => (true, s),
-            None => (false, s),
-        };
 
-        let duration = match s.split_once('.') {
-            Some((seconds_str, decimal_str)) => {
-                let exp = 9_u32
-                    .checked_sub(decimal_str.len() as u32)
-                    .ok_or_else(|| serde::de::Error::custom("too many decimal places"))?;
 
-                let pow = 10_u32.pow(exp);
-                let seconds = seconds_str.parse().map_err(serde::de::Error::custom)?;
-                let decimal: u32 = decimal_str.parse().map_err(serde::de::Error::custom)?;
 
-                Duration {
-                    seconds,
-                    nanos: (decimal * pow) as i32,
-                }
-            }
-            None => Duration {
-                seconds: s.parse().map_err(serde::de::Error::custom)?,
-                nanos: 0,
-            },
-        };
 
-        Ok(match negative {
-            true => Duration {
-                seconds: -duration.seconds,
-                nanos: -duration.nanos,
-            },
-            false => duration,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for Duration {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        deserializer.deserialize_str(DurationVisitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Splits nanoseconds into whole milliseconds, microseconds, and nanoseconds
-fn split_nanos(mut nanos: u32) -> (u32, u32, u32) {
-    let millis = nanos / 1_000_000;
-    nanos -= millis * 1_000_000;
-    let micros = nanos / 1_000;
-    nanos -= micros * 1_000;
-    (millis, micros, nanos)
+fn split_nanos(mut nanos: u32) -> (u32, u32, u32) { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(test)]

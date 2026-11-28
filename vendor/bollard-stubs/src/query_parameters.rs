@@ -52,12 +52,12 @@ impl Serialize for ImageBuildOutput
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        match self {
-            ImageBuildOutput::Tar(_) => serializer.serialize_str(r#"[{"type": "tar"}]"#),
-            ImageBuildOutput::Local(_) => serializer.serialize_str(r#"[{"type": "local"}]"#),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder Version to use
@@ -93,9 +93,9 @@ pub struct ListConfigsOptionsBuilder {
 
 impl ListConfigsOptionsBuilder {
     /// Construct a builder of query parameters for ListConfigsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the configs list.
@@ -106,26 +106,26 @@ impl ListConfigsOptionsBuilder {
     /// - `label=<key> or label=<key>=value`
     /// - `name=<config name>`
     /// - `names=<config name>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListConfigsOptions` as parameter to the
     /// `ConfigList` API
-    pub fn build(self) -> ListConfigsOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListConfigsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ConfigList` API
@@ -141,11 +141,11 @@ pub struct ListConfigsOptions
 
 impl Default for ListConfigsOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ConfigUpdate` API query parameter.
@@ -168,22 +168,22 @@ pub struct UpdateConfigOptionsBuilder {
 
 impl UpdateConfigOptionsBuilder {
     /// Construct a builder of query parameters for UpdateConfigOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The version number of the config object being updated. This is
     /// required to avoid conflicting writes.
-    pub fn version(mut self, version: i64) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpdateConfigOptions` as parameter to the
     /// `ConfigUpdate` API
-    pub fn build(self) -> UpdateConfigOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpdateConfigOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ConfigUpdate` API
@@ -197,11 +197,11 @@ pub struct UpdateConfigOptions
 
 impl Default for UpdateConfigOptions
 {
-    fn default() -> Self {
-        Self {
-            version: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 
@@ -227,21 +227,21 @@ pub struct DownloadFromContainerOptionsBuilder {
 
 impl DownloadFromContainerOptionsBuilder {
     /// Construct a builder of query parameters for DownloadFromContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Resource in the container’s filesystem to archive.
-    pub fn path(mut self, path: &str) -> Self {
-        self.inner.path = path.into();
-        self
-    }
+    pub fn path(mut self, path: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `DownloadFromContainerOptions` as parameter to the
     /// `ContainerArchive` API
-    pub fn build(self) -> DownloadFromContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> DownloadFromContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerArchive` API
@@ -255,11 +255,11 @@ pub struct DownloadFromContainerOptions
 
 impl Default for DownloadFromContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            path: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerArchiveInfo` API query parameter.
@@ -282,21 +282,21 @@ pub struct ContainerArchiveInfoOptionsBuilder {
 
 impl ContainerArchiveInfoOptionsBuilder {
     /// Construct a builder of query parameters for ContainerArchiveInfoOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Resource in the container’s filesystem to archive.
-    pub fn path(mut self, path: &str) -> Self {
-        self.inner.path = path.into();
-        self
-    }
+    pub fn path(mut self, path: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ContainerArchiveInfoOptions` as parameter to the
     /// `ContainerArchiveInfo` API
-    pub fn build(self) -> ContainerArchiveInfoOptions {
-        self.inner
-    }
+    pub fn build(self) -> ContainerArchiveInfoOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerArchiveInfo` API
@@ -310,11 +310,11 @@ pub struct ContainerArchiveInfoOptions
 
 impl Default for ContainerArchiveInfoOptions
 {
-    fn default() -> Self {
-        Self {
-            path: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerAttach` API query parameter.
@@ -342,17 +342,17 @@ pub struct AttachContainerOptionsBuilder {
 
 impl AttachContainerOptionsBuilder {
     /// Construct a builder of query parameters for AttachContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Override the key sequence for detaching a container.Format is a single
     /// character `[a-Z]` or `ctrl-<value>` where `<value>` is one of: `a-z`,
     /// `@`, `^`, `[`, `,` or `_`.
-    pub fn detach_keys(mut self, detach_keys: &str) -> Self {
-        self.inner.detach_keys = Some(detach_keys.into());
-        self
-    }
+    pub fn detach_keys(mut self, detach_keys: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Replay previous logs from the container.
     /// 
@@ -362,40 +362,40 @@ impl AttachContainerOptionsBuilder {
     /// If `stream` is also enabled, once all the previous output has been
     /// returned, it will seamlessly transition into streaming current
     /// output.
-    pub fn logs(mut self, logs: bool) -> Self {
-        self.inner.logs = logs;
-        self
-    }
+    pub fn logs(mut self, logs: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Stream attached streams from the time the request was made onwards.
-    pub fn stream(mut self, stream: bool) -> Self {
-        self.inner.stream = stream;
-        self
-    }
+    pub fn stream(mut self, stream: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stdin`
-    pub fn stdin(mut self, stdin: bool) -> Self {
-        self.inner.stdin = stdin;
-        self
-    }
+    pub fn stdin(mut self, stdin: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stdout`
-    pub fn stdout(mut self, stdout: bool) -> Self {
-        self.inner.stdout = stdout;
-        self
-    }
+    pub fn stdout(mut self, stdout: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stderr`
-    pub fn stderr(mut self, stderr: bool) -> Self {
-        self.inner.stderr = stderr;
-        self
-    }
+    pub fn stderr(mut self, stderr: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `AttachContainerOptions` as parameter to the
     /// `ContainerAttach` API
-    pub fn build(self) -> AttachContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> AttachContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerAttach` API
@@ -416,16 +416,16 @@ pub struct AttachContainerOptions
 
 impl Default for AttachContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            detach_keys: None,
-            logs: false,
-            stream: false,
-            stdin: false,
-            stdout: false,
-            stderr: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerAttachWebsocket` API query parameter.
@@ -453,53 +453,53 @@ pub struct AttachContainerWebsocketOptionsBuilder {
 
 impl AttachContainerWebsocketOptionsBuilder {
     /// Construct a builder of query parameters for AttachContainerWebsocketOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Override the key sequence for detaching a container.Format is a single
     /// character `[a-Z]` or `ctrl-<value>` where `<value>` is one of: `a-z`,
     /// `@`, `^`, `[`, `,`, or `_`.
-    pub fn detach_keys(mut self, detach_keys: &str) -> Self {
-        self.inner.detach_keys = Some(detach_keys.into());
-        self
-    }
+    pub fn detach_keys(mut self, detach_keys: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Return logs
-    pub fn logs(mut self, logs: bool) -> Self {
-        self.inner.logs = logs;
-        self
-    }
+    pub fn logs(mut self, logs: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return stream
-    pub fn stream(mut self, stream: bool) -> Self {
-        self.inner.stream = stream;
-        self
-    }
+    pub fn stream(mut self, stream: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stdin`
-    pub fn stdin(mut self, stdin: bool) -> Self {
-        self.inner.stdin = stdin;
-        self
-    }
+    pub fn stdin(mut self, stdin: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stdout`
-    pub fn stdout(mut self, stdout: bool) -> Self {
-        self.inner.stdout = stdout;
-        self
-    }
+    pub fn stdout(mut self, stdout: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Attach to `stderr`
-    pub fn stderr(mut self, stderr: bool) -> Self {
-        self.inner.stderr = stderr;
-        self
-    }
+    pub fn stderr(mut self, stderr: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `AttachContainerWebsocketOptions` as parameter to the
     /// `ContainerAttachWebsocket` API
-    pub fn build(self) -> AttachContainerWebsocketOptions {
-        self.inner
-    }
+    pub fn build(self) -> AttachContainerWebsocketOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerAttachWebsocket` API
@@ -520,16 +520,16 @@ pub struct AttachContainerWebsocketOptions
 
 impl Default for AttachContainerWebsocketOptions
 {
-    fn default() -> Self {
-        Self {
-            detach_keys: None,
-            logs: false,
-            stream: false,
-            stdin: false,
-            stdout: false,
-            stderr: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerCreate` API query parameter.
@@ -654,10 +654,10 @@ impl RemoveContainerOptionsBuilder {
     }
 
     /// Remove the specified link associated with the container.
-    pub fn link(mut self, link: bool) -> Self {
-        self.inner.link = link;
-        self
-    }
+    pub fn link(mut self, link: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `RemoveContainerOptions` as parameter to the
     /// `ContainerDelete` API
@@ -708,21 +708,21 @@ pub struct InspectContainerOptionsBuilder {
 
 impl InspectContainerOptionsBuilder {
     /// Construct a builder of query parameters for InspectContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Return the size of container as fields `SizeRw` and `SizeRootFs`
-    pub fn size(mut self, size: bool) -> Self {
-        self.inner.size = size;
-        self
-    }
+    pub fn size(mut self, size: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `InspectContainerOptions` as parameter to the
     /// `ContainerInspect` API
-    pub fn build(self) -> InspectContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> InspectContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerInspect` API
@@ -736,11 +736,11 @@ pub struct InspectContainerOptions
 
 impl Default for InspectContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            size: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerKill` API query parameter.
@@ -763,21 +763,21 @@ pub struct KillContainerOptionsBuilder {
 
 impl KillContainerOptionsBuilder {
     /// Construct a builder of query parameters for KillContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Signal to send to the container as an integer or string (e.g. `SIGINT`).
-    pub fn signal(mut self, signal: &str) -> Self {
-        self.inner.signal = signal.into();
-        self
-    }
+    pub fn signal(mut self, signal: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `KillContainerOptions` as parameter to the
     /// `ContainerKill` API
-    pub fn build(self) -> KillContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> KillContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerKill` API
@@ -791,11 +791,11 @@ pub struct KillContainerOptions
 
 impl Default for KillContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            signal: String::from("SIGKILL"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerList` API query parameter.
@@ -821,28 +821,28 @@ pub struct ListContainersOptionsBuilder {
 
 impl ListContainersOptionsBuilder {
     /// Construct a builder of query parameters for ListContainersOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Return all containers. By default, only running containers are shown.
-    pub fn all(mut self, all: bool) -> Self {
-        self.inner.all = all;
-        self
-    }
+    pub fn all(mut self, all: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return this number of most recently created containers, including
     /// non-running ones.
-    pub fn limit(mut self, limit: i32) -> Self {
-        self.inner.limit = Some(limit);
-        self
-    }
+    pub fn limit(mut self, limit: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Return the size of container as fields `SizeRw` and `SizeRootFs`.
-    pub fn size(mut self, size: bool) -> Self {
-        self.inner.size = size;
-        self
-    }
+    pub fn size(mut self, size: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Filters to process on the container list, encoded as JSON (a
     /// `map[string][]string`). For example, `{"status": ["paused"]}` will
@@ -865,26 +865,26 @@ impl ListContainersOptionsBuilder {
     /// - `since`=(`<container id>` or `<container name>`)
     /// - `status=`(`created`|`restarting`|`running`|`removing`|`paused`|`exited`|`dead`)
     /// - `volume`=(`<volume name>` or `<mount point destination>`)
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListContainersOptions` as parameter to the
     /// `ContainerList` API
-    pub fn build(self) -> ListContainersOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListContainersOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerList` API
@@ -904,14 +904,14 @@ pub struct ListContainersOptions
 
 impl Default for ListContainersOptions
 {
-    fn default() -> Self {
-        Self {
-            all: false,
-            limit: None,
-            size: false,
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerLogs` API query parameter.
@@ -963,22 +963,22 @@ impl LogsOptionsBuilder {
     }
 
     /// Only return logs since this time, as a UNIX timestamp
-    pub fn since(mut self, since: i32) -> Self {
-        self.inner.since = since;
-        self
-    }
+    pub fn since(mut self, since: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Only return logs before this time, as a UNIX timestamp
-    pub fn until(mut self, until: i32) -> Self {
-        self.inner.until = until;
-        self
-    }
+    pub fn until(mut self, until: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Add timestamps to every log line
-    pub fn timestamps(mut self, timestamps: bool) -> Self {
-        self.inner.timestamps = timestamps;
-        self
-    }
+    pub fn timestamps(mut self, timestamps: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only return this number of log lines from the end of the logs.
     /// Specify as an integer or `all` to output all log lines.
@@ -1044,35 +1044,35 @@ pub struct PruneContainersOptionsBuilder {
 
 impl PruneContainersOptionsBuilder {
     /// Construct a builder of query parameters for PruneContainersOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
     /// 
     /// Available filters:
     /// - `until=<timestamp>` Prune containers created before this timestamp. The `<timestamp>` can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. `10m`, `1h30m`) computed relative to the daemon machine’s time.
     /// - `label` (`label=<key>`, `label=<key>=<value>`, `label!=<key>`, or `label!=<key>=<value>`) Prune containers with (or without, in case `label!=...` is used) the specified labels.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `PruneContainersOptions` as parameter to the
     /// `ContainerPrune` API
-    pub fn build(self) -> PruneContainersOptions {
-        self.inner
-    }
+    pub fn build(self) -> PruneContainersOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerPrune` API
@@ -1088,11 +1088,11 @@ pub struct PruneContainersOptions
 
 impl Default for PruneContainersOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerRename` API query parameter.
@@ -1115,21 +1115,21 @@ pub struct RenameContainerOptionsBuilder {
 
 impl RenameContainerOptionsBuilder {
     /// Construct a builder of query parameters for RenameContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// New name for the container
-    pub fn name(mut self, name: &str) -> Self {
-        self.inner.name = name.into();
-        self
-    }
+    pub fn name(mut self, name: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `RenameContainerOptions` as parameter to the
     /// `ContainerRename` API
-    pub fn build(self) -> RenameContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> RenameContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerRename` API
@@ -1143,11 +1143,11 @@ pub struct RenameContainerOptions
 
 impl Default for RenameContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            name: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerResize` API query parameter.
@@ -1171,27 +1171,27 @@ pub struct ResizeContainerTTYOptionsBuilder {
 
 impl ResizeContainerTTYOptionsBuilder {
     /// Construct a builder of query parameters for ResizeContainerTTYOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Height of the TTY session in characters
-    pub fn h(mut self, h: i32) -> Self {
-        self.inner.h = h;
-        self
-    }
+    pub fn h(mut self, h: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Width of the TTY session in characters
-    pub fn w(mut self, w: i32) -> Self {
-        self.inner.w = w;
-        self
-    }
+    pub fn w(mut self, w: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ResizeContainerTTYOptions` as parameter to the
     /// `ContainerResize` API
-    pub fn build(self) -> ResizeContainerTTYOptions {
-        self.inner
-    }
+    pub fn build(self) -> ResizeContainerTTYOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerResize` API
@@ -1206,12 +1206,12 @@ pub struct ResizeContainerTTYOptions
 
 impl Default for ResizeContainerTTYOptions
 {
-    fn default() -> Self {
-        Self {
-            h: Default::default(),
-            w: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerRestart` API query parameter.
@@ -1235,27 +1235,27 @@ pub struct RestartContainerOptionsBuilder {
 
 impl RestartContainerOptionsBuilder {
     /// Construct a builder of query parameters for RestartContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Signal to send to the container as an integer or string (e.g. `SIGINT`).
-    pub fn signal(mut self, signal: &str) -> Self {
-        self.inner.signal = Some(signal.into());
-        self
-    }
+    pub fn signal(mut self, signal: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Number of seconds to wait before killing the container
-    pub fn t(mut self, t: i32) -> Self {
-        self.inner.t = Some(t);
-        self
-    }
+    pub fn t(mut self, t: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `RestartContainerOptions` as parameter to the
     /// `ContainerRestart` API
-    pub fn build(self) -> RestartContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> RestartContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerRestart` API
@@ -1272,12 +1272,12 @@ pub struct RestartContainerOptions
 
 impl Default for RestartContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            signal: None,
-            t: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerStart` API query parameter.
@@ -1300,23 +1300,23 @@ pub struct StartContainerOptionsBuilder {
 
 impl StartContainerOptionsBuilder {
     /// Construct a builder of query parameters for StartContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Override the key sequence for detaching a container. Format is a
     /// single character `[a-Z]` or `ctrl-<value>` where `<value>` is one
     /// of: `a-z`, `@`, `^`, `[`, `,` or `_`.
-    pub fn detach_keys(mut self, detach_keys: &str) -> Self {
-        self.inner.detach_keys = Some(detach_keys.into());
-        self
-    }
+    pub fn detach_keys(mut self, detach_keys: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `StartContainerOptions` as parameter to the
     /// `ContainerStart` API
-    pub fn build(self) -> StartContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> StartContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerStart` API
@@ -1332,11 +1332,11 @@ pub struct StartContainerOptions
 
 impl Default for StartContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            detach_keys: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerStats` API query parameter.
@@ -1360,29 +1360,29 @@ pub struct StatsOptionsBuilder {
 
 impl StatsOptionsBuilder {
     /// Construct a builder of query parameters for StatsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Stream the output. If false, the stats will be output once and then
     /// it will disconnect.
-    pub fn stream(mut self, stream: bool) -> Self {
-        self.inner.stream = stream;
-        self
-    }
+    pub fn stream(mut self, stream: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only get a single stat instead of waiting for 2 cycles. Must be used
     /// with `stream=false`.
-    pub fn one_shot(mut self, one_shot: bool) -> Self {
-        self.inner.one_shot = one_shot;
-        self
-    }
+    pub fn one_shot(mut self, one_shot: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `StatsOptions` as parameter to the
     /// `ContainerStats` API
-    pub fn build(self) -> StatsOptions {
-        self.inner
-    }
+    pub fn build(self) -> StatsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerStats` API
@@ -1398,12 +1398,12 @@ pub struct StatsOptions
 
 impl Default for StatsOptions
 {
-    fn default() -> Self {
-        Self {
-            stream: true,
-            one_shot: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ContainerStop` API query parameter.
@@ -1432,10 +1432,10 @@ impl StopContainerOptionsBuilder {
     }
 
     /// Signal to send to the container as an integer or string (e.g. `SIGINT`).
-    pub fn signal(mut self, signal: &str) -> Self {
-        self.inner.signal = Some(signal.into());
-        self
-    }
+    pub fn signal(mut self, signal: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Number of seconds to wait before killing the container
     pub fn t(mut self, t: i32) -> Self {
@@ -1492,21 +1492,21 @@ pub struct TopOptionsBuilder {
 
 impl TopOptionsBuilder {
     /// Construct a builder of query parameters for TopOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The arguments to pass to `ps`. For example, `aux`
-    pub fn ps_args(mut self, ps_args: &str) -> Self {
-        self.inner.ps_args = ps_args.into();
-        self
-    }
+    pub fn ps_args(mut self, ps_args: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `TopOptions` as parameter to the
     /// `ContainerTop` API
-    pub fn build(self) -> TopOptions {
-        self.inner
-    }
+    pub fn build(self) -> TopOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerTop` API
@@ -1520,11 +1520,11 @@ pub struct TopOptions
 
 impl Default for TopOptions
 {
-    fn default() -> Self {
-        Self {
-            ps_args: String::from("-ef"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ContainerWait` API query parameter.
@@ -1547,23 +1547,23 @@ pub struct WaitContainerOptionsBuilder {
 
 impl WaitContainerOptionsBuilder {
     /// Construct a builder of query parameters for WaitContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Wait until a container state reaches the given condition.
     /// 
     /// Defaults to `not-running` if omitted or empty.
-    pub fn condition(mut self, condition: &str) -> Self {
-        self.inner.condition = condition.into();
-        self
-    }
+    pub fn condition(mut self, condition: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `WaitContainerOptions` as parameter to the
     /// `ContainerWait` API
-    pub fn build(self) -> WaitContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> WaitContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ContainerWait` API
@@ -1577,11 +1577,11 @@ pub struct WaitContainerOptions
 
 impl Default for WaitContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            condition: String::from("not-running"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PutContainerArchive` API query parameter.
@@ -1626,10 +1626,10 @@ impl UploadToContainerOptionsBuilder {
 
     /// If `1`, `true`, then it will copy UID/GID maps to the dest file or
     /// dir
-    pub fn copy_uidgid(mut self, copy_uidgid: &str) -> Self {
-        self.inner.copy_uidgid = Some(copy_uidgid.into());
-        self
-    }
+    pub fn copy_uidgid(mut self, copy_uidgid: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UploadToContainerOptions` as parameter to the
     /// `PutContainerArchive` API
@@ -1691,27 +1691,27 @@ pub struct ResizeExecOptionsBuilder {
 
 impl ResizeExecOptionsBuilder {
     /// Construct a builder of query parameters for ResizeExecOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Height of the TTY session in characters
-    pub fn h(mut self, h: i32) -> Self {
-        self.inner.h = h;
-        self
-    }
+    pub fn h(mut self, h: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Width of the TTY session in characters
-    pub fn w(mut self, w: i32) -> Self {
-        self.inner.w = w;
-        self
-    }
+    pub fn w(mut self, w: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ResizeExecOptions` as parameter to the
     /// `ExecResize` API
-    pub fn build(self) -> ResizeExecOptions {
-        self.inner
-    }
+    pub fn build(self) -> ResizeExecOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ExecResize` API
@@ -1726,12 +1726,12 @@ pub struct ResizeExecOptions
 
 impl Default for ResizeExecOptions
 {
-    fn default() -> Self {
-        Self {
-            h: Default::default(),
-            w: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 
@@ -1761,33 +1761,33 @@ pub struct PruneBuildOptionsBuilder {
 
 impl PruneBuildOptionsBuilder {
     /// Construct a builder of query parameters for PruneBuildOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Amount of disk space in bytes to keep for cache
-    pub fn reserved_space(mut self, reserved_space: i64) -> Self {
-        self.inner.reserved_space = Some(reserved_space);
-        self
-    }
+    pub fn reserved_space(mut self, reserved_space: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Maximum amount of disk space allowed to keep for cache
-    pub fn max_used_space(mut self, max_used_space: i64) -> Self {
-        self.inner.max_used_space = Some(max_used_space);
-        self
-    }
+    pub fn max_used_space(mut self, max_used_space: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Target amount of free disk space after pruning
-    pub fn min_free_space(mut self, min_free_space: i64) -> Self {
-        self.inner.min_free_space = Some(min_free_space);
-        self
-    }
+    pub fn min_free_space(mut self, min_free_space: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Remove all types of build cache
-    pub fn all(mut self, all: bool) -> Self {
-        self.inner.all = Some(all);
-        self
-    }
+    pub fn all(mut self, all: bool) -> Self { unreachable!() 
+
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the list of build cache objects.
@@ -1802,26 +1802,26 @@ impl PruneBuildOptionsBuilder {
     /// - `inuse`
     /// - `shared`
     /// - `private`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `PruneBuildOptions` as parameter to the
     /// `BuildPrune` API
-    pub fn build(self) -> PruneBuildOptions {
-        self.inner
-    }
+    pub fn build(self) -> PruneBuildOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `BuildPrune` API
@@ -1848,15 +1848,15 @@ pub struct PruneBuildOptions
 
 impl Default for PruneBuildOptions
 {
-    fn default() -> Self {
-        Self {
-            reserved_space: None,
-            max_used_space: None,
-            min_free_space: None,
-            all: None,
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageBuild` API query parameter.
@@ -1904,171 +1904,171 @@ pub struct BuildImageOptionsBuilder {
 
 impl BuildImageOptionsBuilder {
     /// Construct a builder of query parameters for BuildImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Path within the build context to the `Dockerfile`. This is ignored if `remote` is specified and points to an external `Dockerfile`.
-    pub fn dockerfile(mut self, dockerfile: &str) -> Self {
-        self.inner.dockerfile = dockerfile.into();
-        self
-    }
+    pub fn dockerfile(mut self, dockerfile: &str) -> Self { unreachable!() 
+
+
+}
 
     /// A name and optional tag to apply to the image in the `name:tag` format. If you omit the tag the default `latest` value is assumed. You can provide several `t` parameters.
-    pub fn t(mut self, t: &str) -> Self {
-        self.inner.t = Some(t.into());
-        self
-    }
+    pub fn t(mut self, t: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Extra hosts to add to /etc/hosts
-    pub fn extrahosts(mut self, extrahosts: &str) -> Self {
-        self.inner.extrahosts = Some(extrahosts.into());
-        self
-    }
+    pub fn extrahosts(mut self, extrahosts: &str) -> Self { unreachable!() 
+
+
+}
 
     /// A Git repository URI or HTTP/HTTPS context URI. If the URI points to a single text file, the file’s contents are placed into a file called `Dockerfile` and the image is built from that file. If the URI points to a tarball, the file is downloaded by the daemon and the contents therein used as the context for the build. If the URI points to a tarball and the `dockerfile` parameter is also specified, there must be a file with the corresponding path inside the tarball.
-    pub fn remote(mut self, remote: &str) -> Self {
-        self.inner.remote = Some(remote.into());
-        self
-    }
+    pub fn remote(mut self, remote: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Suppress verbose build output.
-    pub fn q(mut self, q: bool) -> Self {
-        self.inner.q = q;
-        self
-    }
+    pub fn q(mut self, q: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Do not use the cache when building the image.
-    pub fn nocache(mut self, nocache: bool) -> Self {
-        self.inner.nocache = nocache;
-        self
-    }
+    pub fn nocache(mut self, nocache: bool) -> Self { unreachable!() 
+
+
+}
 
     /// JSON array of images used for build cache resolution.
-    pub fn cachefrom(mut self, cachefrom: &Vec<impl Into<String> + Clone>) -> Self {
-        self.inner.cachefrom = Some(cachefrom
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn cachefrom(mut self, cachefrom: &Vec<impl Into<String> + Clone>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Attempt to pull the image even if an older image exists locally.
-    pub fn pull(mut self, pull: &str) -> Self {
-        self.inner.pull = Some(pull.into());
-        self
-    }
+    pub fn pull(mut self, pull: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Remove intermediate containers after a successful build.
-    pub fn rm(mut self, rm: bool) -> Self {
-        self.inner.rm = rm;
-        self
-    }
+    pub fn rm(mut self, rm: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Always remove intermediate containers, even upon failure.
-    pub fn forcerm(mut self, forcerm: bool) -> Self {
-        self.inner.forcerm = forcerm;
-        self
-    }
+    pub fn forcerm(mut self, forcerm: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Set memory limit for build.
-    pub fn memory(mut self, memory: i32) -> Self {
-        self.inner.memory = Some(memory);
-        self
-    }
+    pub fn memory(mut self, memory: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Total memory (memory + swap). Set as `-1` to disable swap.
-    pub fn memswap(mut self, memswap: i32) -> Self {
-        self.inner.memswap = Some(memswap);
-        self
-    }
+    pub fn memswap(mut self, memswap: i32) -> Self { unreachable!() 
+
+
+}
 
     /// CPU shares (relative weight).
-    pub fn cpushares(mut self, cpushares: i32) -> Self {
-        self.inner.cpushares = Some(cpushares);
-        self
-    }
+    pub fn cpushares(mut self, cpushares: i32) -> Self { unreachable!() 
+
+
+}
 
     /// CPUs in which to allow execution (e.g., `0-3`, `0,1`).
-    pub fn cpusetcpus(mut self, cpusetcpus: &str) -> Self {
-        self.inner.cpusetcpus = Some(cpusetcpus.into());
-        self
-    }
+    pub fn cpusetcpus(mut self, cpusetcpus: &str) -> Self { unreachable!() 
+
+
+}
 
     /// The length of a CPU period in microseconds.
-    pub fn cpuperiod(mut self, cpuperiod: i32) -> Self {
-        self.inner.cpuperiod = Some(cpuperiod);
-        self
-    }
+    pub fn cpuperiod(mut self, cpuperiod: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Microseconds of CPU time that the container can get in a CPU period.
-    pub fn cpuquota(mut self, cpuquota: i32) -> Self {
-        self.inner.cpuquota = Some(cpuquota);
-        self
-    }
+    pub fn cpuquota(mut self, cpuquota: i32) -> Self { unreachable!() 
+
+
+}
 
     /// JSON map of string pairs for build-time variables. Users pass these values at build-time. Docker uses the buildargs as the environment context for commands run via the `Dockerfile` RUN instruction, or for variable expansion in other `Dockerfile` instructions. This is not meant for passing secret values.
     /// 
     /// For example, the build arg `FOO=bar` would become `{"FOO":"bar"}` in JSON. This would result in the query parameter `buildargs={"FOO":"bar"}`. Note that `{"FOO":"bar"}` should be URI component encoded.
     /// 
     /// [Read more about the buildargs instruction.](https://docs.docker.com/engine/reference/builder/#arg)
-    pub fn buildargs(mut self, buildargs: &HashMap<impl Into<String> + Clone, impl Into<String> + Clone>) -> Self {
-        let mut inner_buildargs = HashMap::new();
-        for (key, value) in buildargs {
-            inner_buildargs.insert(
-                Into::<String>::into(key.clone()),
-                Into::<String>::into(value.clone()),
-            );
-        }
-        self.inner.buildargs = Some(inner_buildargs);
-        self
-    }
+    pub fn buildargs(mut self, buildargs: &HashMap<impl Into<String> + Clone, impl Into<String> + Clone>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Size of `/dev/shm` in bytes. The size must be greater than 0. If omitted the system uses 64MB.
-    pub fn shmsize(mut self, shmsize: i32) -> Self {
-        self.inner.shmsize = Some(shmsize);
-        self
-    }
+    pub fn shmsize(mut self, shmsize: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Squash the resulting images layers into a single layer. *(Experimental release only.)*
-    pub fn squash(mut self, squash: bool) -> Self {
-        self.inner.squash = Some(squash);
-        self
-    }
+    pub fn squash(mut self, squash: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Arbitrary key/value labels to set on the image, as a JSON map of string pairs.
-    pub fn labels(mut self, labels: &HashMap<impl Into<String> + Clone, impl Into<String> + Clone>) -> Self {
-        let mut inner_labels = HashMap::new();
-        for (key, value) in labels {
-            inner_labels.insert(
-                Into::<String>::into(key.clone()),
-                Into::<String>::into(value.clone()),
-            );
-        }
-        self.inner.labels = Some(inner_labels);
-        self
-    }
+    pub fn labels(mut self, labels: &HashMap<impl Into<String> + Clone, impl Into<String> + Clone>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the networking mode for the run commands during build. Supported
     /// standard values are: `bridge`, `host`, `none`, and `container:<name|id>`.
     /// Any other value is taken as a custom network's name or ID to which this
     /// container should connect to.
-    pub fn networkmode(mut self, networkmode: &str) -> Self {
-        self.inner.networkmode = Some(networkmode.into());
-        self
-    }
+    pub fn networkmode(mut self, networkmode: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Platform in the format os[/arch[/variant]]
-    pub fn platform(mut self, platform: &str) -> Self {
-        self.inner.platform = platform.into();
-        self
-    }
+    pub fn platform(mut self, platform: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Target build stage
-    pub fn target(mut self, target: &str) -> Self {
-        self.inner.target = target.into();
-        self
-    }
+    pub fn target(mut self, target: &str) -> Self { unreachable!() 
+
+
+}
 
     /// BuildKit output configuration in the format of a stringified JSON array of objects.
     /// Each object must have two top-level properties: `Type` and `Attrs`.
@@ -2082,32 +2082,32 @@ impl BuildImageOptionsBuilder {
     /// [{"Type":"moby","Attrs":{"type":"image","force-compression":"true","compression":"zstd"}}]
     /// ```
     #[cfg(feature = "buildkit")]
-    pub fn outputs(mut self, outputs: ImageBuildOutput) -> Self {
-        self.inner.outputs = Some(outputs);
-        self
-    }
+    pub fn outputs(mut self, outputs: ImageBuildOutput) -> Self { unreachable!() 
+
+
+}
 
     /// Version of the builder backend to use.
     /// 
     /// - `1` is the first generation classic (deprecated) builder in the Docker daemon (default)
     /// - `2` is [BuildKit](https://github.com/moby/buildkit)
-    pub fn version(mut self, version: BuilderVersion) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: BuilderVersion) -> Self { unreachable!() 
+
+
+}
 
     /// Session ID used to communicate with Docker's internal buildkit engine
     #[cfg(feature = "buildkit")]
-    pub fn session(mut self, session: &str) -> Self {
-        self.inner.session = Some(session.into());
-        self
-    }
+    pub fn session(mut self, session: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `BuildImageOptions` as parameter to the
     /// `ImageBuild` API
-    pub fn build(self) -> BuildImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> BuildImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageBuild` API
@@ -2169,38 +2169,38 @@ pub struct BuildImageOptions
 
 impl Default for BuildImageOptions
 {
-    fn default() -> Self {
-        Self {
-            dockerfile: String::from("Dockerfile"),
-            t: None,
-            extrahosts: None,
-            remote: None,
-            q: false,
-            nocache: false,
-            cachefrom: None,
-            pull: None,
-            rm: true,
-            forcerm: false,
-            memory: None,
-            memswap: None,
-            cpushares: None,
-            cpusetcpus: None,
-            cpuperiod: None,
-            cpuquota: None,
-            buildargs: None,
-            shmsize: None,
-            squash: None,
-            labels: None,
-            networkmode: None,
-            platform: String::from(""),
-            target: String::from(""),
-            #[cfg(feature = "buildkit")]
-            outputs: None,
-            version: Default::default(),
-            #[cfg(feature = "buildkit")]
-            session: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageCommit` API query parameter.
@@ -2229,57 +2229,57 @@ pub struct CommitContainerOptionsBuilder {
 
 impl CommitContainerOptionsBuilder {
     /// Construct a builder of query parameters for CommitContainerOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The ID or name of the container to commit
-    pub fn container(mut self, container: &str) -> Self {
-        self.inner.container = Some(container.into());
-        self
-    }
+    pub fn container(mut self, container: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Repository name for the created image
-    pub fn repo(mut self, repo: &str) -> Self {
-        self.inner.repo = Some(repo.into());
-        self
-    }
+    pub fn repo(mut self, repo: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Tag name for the create image
-    pub fn tag(mut self, tag: &str) -> Self {
-        self.inner.tag = Some(tag.into());
-        self
-    }
+    pub fn tag(mut self, tag: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Commit message
-    pub fn comment(mut self, comment: &str) -> Self {
-        self.inner.comment = Some(comment.into());
-        self
-    }
+    pub fn comment(mut self, comment: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Author of the image (e.g., `John Hannibal Smith <hannibal@a-team.com>`)
-    pub fn author(mut self, author: &str) -> Self {
-        self.inner.author = Some(author.into());
-        self
-    }
+    pub fn author(mut self, author: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Whether to pause the container before committing
-    pub fn pause(mut self, pause: bool) -> Self {
-        self.inner.pause = pause;
-        self
-    }
+    pub fn pause(mut self, pause: bool) -> Self { unreachable!() 
+
+
+}
 
     /// `Dockerfile` instructions to apply while committing
-    pub fn changes(mut self, changes: &str) -> Self {
-        self.inner.changes = Some(changes.into());
-        self
-    }
+    pub fn changes(mut self, changes: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `CommitContainerOptions` as parameter to the
     /// `ImageCommit` API
-    pub fn build(self) -> CommitContainerOptions {
-        self.inner
-    }
+    pub fn build(self) -> CommitContainerOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageCommit` API
@@ -2305,17 +2305,17 @@ pub struct CommitContainerOptions
 
 impl Default for CommitContainerOptions
 {
-    fn default() -> Self {
-        Self {
-            container: None,
-            repo: None,
-            tag: None,
-            comment: None,
-            author: None,
-            pause: true,
-            changes: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageCreate` API query parameter.
@@ -2360,28 +2360,28 @@ impl CreateImageOptionsBuilder {
     }
 
     /// Source to import. The value may be a URL from which the image can be retrieved or `-` to read the image from the request body. This parameter may only be used when importing an image.
-    pub fn from_src(mut self, from_src: &str) -> Self {
-        self.inner.from_src = Some(from_src.into());
-        self
-    }
+    pub fn from_src(mut self, from_src: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Repository name given to an image when it is imported. The repo may include a tag. This parameter may only be used when importing an image.
-    pub fn repo(mut self, repo: &str) -> Self {
-        self.inner.repo = Some(repo.into());
-        self
-    }
+    pub fn repo(mut self, repo: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Tag or digest. If empty when pulling an image, this causes all tags for the given image to be pulled.
-    pub fn tag(mut self, tag: &str) -> Self {
-        self.inner.tag = Some(tag.into());
-        self
-    }
+    pub fn tag(mut self, tag: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Set commit message for imported image.
-    pub fn message(mut self, message: &str) -> Self {
-        self.inner.message = Some(message.into());
-        self
-    }
+    pub fn message(mut self, message: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Apply `Dockerfile` instructions to the image that is created,
     /// for example: `changes=ENV DEBUG=true`.
@@ -2389,13 +2389,13 @@ impl CreateImageOptionsBuilder {
     /// 
     /// Supported `Dockerfile` instructions:
     /// `CMD`|`ENTRYPOINT`|`ENV`|`EXPOSE`|`ONBUILD`|`USER`|`VOLUME`|`WORKDIR`
-    pub fn changes(mut self, changes: Vec<String>) -> Self {
-        self.inner.changes = changes
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect();
-        self
-    }
+    pub fn changes(mut self, changes: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Platform in the format os[/arch[/variant]].
     /// 
@@ -2484,38 +2484,38 @@ pub struct RemoveImageOptionsBuilder {
 
 impl RemoveImageOptionsBuilder {
     /// Construct a builder of query parameters for RemoveImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Remove the image even if it is being used by stopped containers or has other tags
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = force;
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Do not delete untagged parent images
-    pub fn noprune(mut self, noprune: bool) -> Self {
-        self.inner.noprune = noprune;
-        self
-    }
+    pub fn noprune(mut self, noprune: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Select platform-specific content to delete.
     /// Multiple values are accepted.
     /// Each platform is a OCI platform encoded as a JSON string.
-    pub fn platforms(mut self, platforms: Vec<String>) -> Self {
-        self.inner.platforms = Some(platforms
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn platforms(mut self, platforms: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Consume this builder and use the `RemoveImageOptions` as parameter to the
     /// `ImageDelete` API
-    pub fn build(self) -> RemoveImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> RemoveImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageDelete` API
@@ -2532,13 +2532,13 @@ pub struct RemoveImageOptions
 
 impl Default for RemoveImageOptions
 {
-    fn default() -> Self {
-        Self {
-            force: false,
-            noprune: false,
-            platforms: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageGet` API query parameter.
@@ -2561,9 +2561,9 @@ pub struct ExportImageOptionsBuilder {
 
 impl ExportImageOptionsBuilder {
     /// Construct a builder of query parameters for ExportImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// JSON encoded OCI platform describing a platform which will be used
     /// to select a platform-specific image to be saved if the image is
@@ -2571,19 +2571,19 @@ impl ExportImageOptionsBuilder {
     /// If not provided, the full multi-platform image will be saved.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: Vec<String>) -> Self {
-        self.inner.platform = Some(platform
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn platform(mut self, platform: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ExportImageOptions` as parameter to the
     /// `ImageGet` API
-    pub fn build(self) -> ExportImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> ExportImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageGet` API
@@ -2598,11 +2598,11 @@ pub struct ExportImageOptions
 
 impl Default for ExportImageOptions
 {
-    fn default() -> Self {
-        Self {
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ImageGetAll` API query parameter.
@@ -2626,18 +2626,18 @@ pub struct ExportImagesOptionsBuilder {
 
 impl ExportImagesOptionsBuilder {
     /// Construct a builder of query parameters for ExportImagesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Image names to filter by
-    pub fn names(mut self, names: Vec<String>) -> Self {
-        self.inner.names = Some(names
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn names(mut self, names: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// JSON encoded OCI platform(s) which will be used to select the
     /// platform-specific image(s) to be saved if the image is
@@ -2645,19 +2645,19 @@ impl ExportImagesOptionsBuilder {
     /// will be saved.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: Vec<String>) -> Self {
-        self.inner.platform = Some(platform
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn platform(mut self, platform: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ExportImagesOptions` as parameter to the
     /// `ImageGetAll` API
-    pub fn build(self) -> ExportImagesOptions {
-        self.inner
-    }
+    pub fn build(self) -> ExportImagesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageGetAll` API
@@ -2674,12 +2674,12 @@ pub struct ExportImagesOptions
 
 impl Default for ExportImagesOptions
 {
-    fn default() -> Self {
-        Self {
-            names: None,
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ImageHistory` API query parameter.
@@ -2702,9 +2702,9 @@ pub struct ImageHistoryOptionsBuilder {
 
 impl ImageHistoryOptionsBuilder {
     /// Construct a builder of query parameters for ImageHistoryOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// JSON-encoded OCI platform to select the platform-variant.
     /// If omitted, it defaults to any locally available platform,
@@ -2716,16 +2716,16 @@ impl ImageHistoryOptionsBuilder {
     /// provide a variant matching the given platform, an error is returned.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: &str) -> Self {
-        self.inner.platform = Some(platform.into());
-        self
-    }
+    pub fn platform(mut self, platform: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ImageHistoryOptions` as parameter to the
     /// `ImageHistory` API
-    pub fn build(self) -> ImageHistoryOptions {
-        self.inner
-    }
+    pub fn build(self) -> ImageHistoryOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageHistory` API
@@ -2740,11 +2740,11 @@ pub struct ImageHistoryOptions
 
 impl Default for ImageHistoryOptions
 {
-    fn default() -> Self {
-        Self {
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ImageInspect` API query parameter.
@@ -2768,18 +2768,18 @@ pub struct InspectImageOptionsBuilder {
 
 impl InspectImageOptionsBuilder {
     /// Construct a builder of query parameters for InspectImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Include Manifests in the image summary.
     /// 
     /// The `manifests` and `platform` options are mutually exclusive, and
     /// an error is produced if both are set.
-    pub fn manifests(mut self, manifests: bool) -> Self {
-        self.inner.manifests = manifests;
-        self
-    }
+    pub fn manifests(mut self, manifests: bool) -> Self { unreachable!() 
+
+
+}
 
     /// JSON-encoded OCI platform to select the platform-variant.
     /// If omitted, it defaults to any locally available platform,
@@ -2794,16 +2794,16 @@ impl InspectImageOptionsBuilder {
     /// an error is produced if both are set.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: &str) -> Self {
-        self.inner.platform = Some(platform.into());
-        self
-    }
+    pub fn platform(mut self, platform: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `InspectImageOptions` as parameter to the
     /// `ImageInspect` API
-    pub fn build(self) -> InspectImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> InspectImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageInspect` API
@@ -2819,12 +2819,12 @@ pub struct InspectImageOptions
 
 impl Default for InspectImageOptions
 {
-    fn default() -> Self {
-        Self {
-            manifests: false,
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ImageList` API query parameter.
@@ -2851,15 +2851,15 @@ pub struct ListImagesOptionsBuilder {
 
 impl ListImagesOptionsBuilder {
     /// Construct a builder of query parameters for ListImagesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Show all images. Only images from a final layer (no children) are shown by default.
-    pub fn all(mut self, all: bool) -> Self {
-        self.inner.all = all;
-        self
-    }
+    pub fn all(mut self, all: bool) -> Self { unreachable!() 
+
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the images list.
@@ -2872,44 +2872,44 @@ impl ListImagesOptionsBuilder {
     /// - `reference`=(`<image-name>[:<tag>]`)
     /// - `since`=(`<image-name>[:<tag>]`,  `<image id>` or `<image@digest>`)
     /// - `until=<timestamp>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Compute and show shared size as a `SharedSize` field on each image.
-    pub fn shared_size(mut self, shared_size: bool) -> Self {
-        self.inner.shared_size = shared_size;
-        self
-    }
+    pub fn shared_size(mut self, shared_size: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Show digest information as a `RepoDigests` field on each image.
-    pub fn digests(mut self, digests: bool) -> Self {
-        self.inner.digests = digests;
-        self
-    }
+    pub fn digests(mut self, digests: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Include `Manifests` in the image summary.
-    pub fn manifests(mut self, manifests: bool) -> Self {
-        self.inner.manifests = manifests;
-        self
-    }
+    pub fn manifests(mut self, manifests: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ListImagesOptions` as parameter to the
     /// `ImageList` API
-    pub fn build(self) -> ListImagesOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListImagesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageList` API
@@ -2930,15 +2930,15 @@ pub struct ListImagesOptions
 
 impl Default for ListImagesOptions
 {
-    fn default() -> Self {
-        Self {
-            all: false,
-            filters: None,
-            shared_size: false,
-            digests: false,
-            manifests: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageLoad` API query parameter.
@@ -2962,15 +2962,15 @@ pub struct ImportImageOptionsBuilder {
 
 impl ImportImageOptionsBuilder {
     /// Construct a builder of query parameters for ImportImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Suppress progress details during load.
-    pub fn quiet(mut self, quiet: bool) -> Self {
-        self.inner.quiet = quiet;
-        self
-    }
+    pub fn quiet(mut self, quiet: bool) -> Self { unreachable!() 
+
+
+}
 
     /// JSON encoded OCI platform(s) which will be used to select the
     /// platform-specific image(s) to load if the image is
@@ -2978,19 +2978,19 @@ impl ImportImageOptionsBuilder {
     /// will be loaded.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: Vec<String>) -> Self {
-        self.inner.platform = Some(platform
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn platform(mut self, platform: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ImportImageOptions` as parameter to the
     /// `ImageLoad` API
-    pub fn build(self) -> ImportImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> ImportImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageLoad` API
@@ -3006,12 +3006,12 @@ pub struct ImportImageOptions
 
 impl Default for ImportImageOptions
 {
-    fn default() -> Self {
-        Self {
-            quiet: false,
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ImagePrune` API query parameter.
@@ -3034,9 +3034,9 @@ pub struct PruneImagesOptionsBuilder {
 
 impl PruneImagesOptionsBuilder {
     /// Construct a builder of query parameters for PruneImagesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Filters to process on the prune list, encoded as JSON (a `map[string][]string`). Available filters:
     /// 
@@ -3045,26 +3045,26 @@ impl PruneImagesOptionsBuilder {
     ///    (or `0`), all unused images are pruned.
     /// - `until=<string>` Prune images created before this timestamp. The `<timestamp>` can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. `10m`, `1h30m`) computed relative to the daemon machine’s time.
     /// - `label` (`label=<key>`, `label=<key>=<value>`, `label!=<key>`, or `label!=<key>=<value>`) Prune images with (or without, in case `label!=...` is used) the specified labels.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `PruneImagesOptions` as parameter to the
     /// `ImagePrune` API
-    pub fn build(self) -> PruneImagesOptions {
-        self.inner
-    }
+    pub fn build(self) -> PruneImagesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImagePrune` API
@@ -3080,11 +3080,11 @@ pub struct PruneImagesOptions
 
 impl Default for PruneImagesOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ImagePush` API query parameter.
@@ -3108,17 +3108,17 @@ pub struct PushImageOptionsBuilder {
 
 impl PushImageOptionsBuilder {
     /// Construct a builder of query parameters for PushImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Tag of the image to push. For example, `latest`. If no tag is provided,
     /// all tags of the given image that are present in the local image store
     /// are pushed.
-    pub fn tag(mut self, tag: &str) -> Self {
-        self.inner.tag = Some(tag.into());
-        self
-    }
+    pub fn tag(mut self, tag: &str) -> Self { unreachable!() 
+
+
+}
 
     /// JSON-encoded OCI platform to select the platform-variant to push.
     /// If not provided, all available variants will attempt to be pushed.
@@ -3129,16 +3129,16 @@ impl PushImageOptionsBuilder {
     /// provide a variant matching the given platform, an error is returned.
     /// 
     /// Example: `{"os": "linux", "architecture": "arm", "variant": "v5"}`
-    pub fn platform(mut self, platform: &str) -> Self {
-        self.inner.platform = Some(platform.into());
-        self
-    }
+    pub fn platform(mut self, platform: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `PushImageOptions` as parameter to the
     /// `ImagePush` API
-    pub fn build(self) -> PushImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> PushImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImagePush` API
@@ -3155,12 +3155,12 @@ pub struct PushImageOptions
 
 impl Default for PushImageOptions
 {
-    fn default() -> Self {
-        Self {
-            tag: None,
-            platform: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ImageSearch` API query parameter.
@@ -3185,46 +3185,46 @@ pub struct SearchImagesOptionsBuilder {
 
 impl SearchImagesOptionsBuilder {
     /// Construct a builder of query parameters for SearchImagesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Term to search
-    pub fn term(mut self, term: &str) -> Self {
-        self.inner.term = term.into();
-        self
-    }
+    pub fn term(mut self, term: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Maximum number of results to return
-    pub fn limit(mut self, limit: i32) -> Self {
-        self.inner.limit = Some(limit);
-        self
-    }
+    pub fn limit(mut self, limit: i32) -> Self { unreachable!() 
+
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to process on the images list. Available filters:
     /// 
     /// - `is-official=(true|false)`
     /// - `stars=<number>` Matches images that has at least 'number' stars.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `SearchImagesOptions` as parameter to the
     /// `ImageSearch` API
-    pub fn build(self) -> SearchImagesOptions {
-        self.inner
-    }
+    pub fn build(self) -> SearchImagesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageSearch` API
@@ -3243,13 +3243,13 @@ pub struct SearchImagesOptions
 
 impl Default for SearchImagesOptions
 {
-    fn default() -> Self {
-        Self {
-            term: Default::default(),
-            limit: None,
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Builder for the `ImageTag` API query parameter.
@@ -3273,27 +3273,27 @@ pub struct TagImageOptionsBuilder {
 
 impl TagImageOptionsBuilder {
     /// Construct a builder of query parameters for TagImageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The repository to tag in. For example, `someuser/someimage`.
-    pub fn repo(mut self, repo: &str) -> Self {
-        self.inner.repo = Some(repo.into());
-        self
-    }
+    pub fn repo(mut self, repo: &str) -> Self { unreachable!() 
+
+
+}
 
     /// The name of the new tag.
-    pub fn tag(mut self, tag: &str) -> Self {
-        self.inner.tag = Some(tag.into());
-        self
-    }
+    pub fn tag(mut self, tag: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `TagImageOptions` as parameter to the
     /// `ImageTag` API
-    pub fn build(self) -> TagImageOptions {
-        self.inner
-    }
+    pub fn build(self) -> TagImageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ImageTag` API
@@ -3310,12 +3310,12 @@ pub struct TagImageOptions
 
 impl Default for TagImageOptions
 {
-    fn default() -> Self {
-        Self {
-            repo: None,
-            tag: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 
@@ -3342,27 +3342,27 @@ pub struct InspectNetworkOptionsBuilder {
 
 impl InspectNetworkOptionsBuilder {
     /// Construct a builder of query parameters for InspectNetworkOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Detailed inspect output for troubleshooting
-    pub fn verbose(mut self, verbose: bool) -> Self {
-        self.inner.verbose = verbose;
-        self
-    }
+    pub fn verbose(mut self, verbose: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Filter the network by scope (swarm, global, or local)
-    pub fn scope(mut self, scope: &str) -> Self {
-        self.inner.scope = Some(scope.into());
-        self
-    }
+    pub fn scope(mut self, scope: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `InspectNetworkOptions` as parameter to the
     /// `NetworkInspect` API
-    pub fn build(self) -> InspectNetworkOptions {
-        self.inner
-    }
+    pub fn build(self) -> InspectNetworkOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NetworkInspect` API
@@ -3378,12 +3378,12 @@ pub struct InspectNetworkOptions
 
 impl Default for InspectNetworkOptions
 {
-    fn default() -> Self {
-        Self {
-            verbose: false,
-            scope: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `NetworkList` API query parameter.
@@ -3406,9 +3406,9 @@ pub struct ListNetworksOptionsBuilder {
 
 impl ListNetworksOptionsBuilder {
     /// Construct a builder of query parameters for ListNetworksOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// JSON encoded value of the filters (a `map[string][]string`) to process
     /// on the networks list.
@@ -3425,26 +3425,26 @@ impl ListNetworksOptionsBuilder {
     /// - `name=<network-name>` Matches all or part of a network name.
     /// - `scope=["swarm"|"global"|"local"]` Filters networks by scope (`swarm`, `global`, or `local`).
     /// - `type=["custom"|"builtin"]` Filters networks by type. The `custom` keyword returns all user-defined networks.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListNetworksOptions` as parameter to the
     /// `NetworkList` API
-    pub fn build(self) -> ListNetworksOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListNetworksOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NetworkList` API
@@ -3460,11 +3460,11 @@ pub struct ListNetworksOptions
 
 impl Default for ListNetworksOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `NetworkPrune` API query parameter.
@@ -3487,35 +3487,35 @@ pub struct PruneNetworksOptionsBuilder {
 
 impl PruneNetworksOptionsBuilder {
     /// Construct a builder of query parameters for PruneNetworksOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
     /// 
     /// Available filters:
     /// - `until=<timestamp>` Prune networks created before this timestamp. The `<timestamp>` can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. `10m`, `1h30m`) computed relative to the daemon machine’s time.
     /// - `label` (`label=<key>`, `label=<key>=<value>`, `label!=<key>`, or `label!=<key>=<value>`) Prune networks with (or without, in case `label!=...` is used) the specified labels.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `PruneNetworksOptions` as parameter to the
     /// `NetworkPrune` API
-    pub fn build(self) -> PruneNetworksOptions {
-        self.inner
-    }
+    pub fn build(self) -> PruneNetworksOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NetworkPrune` API
@@ -3531,11 +3531,11 @@ pub struct PruneNetworksOptions
 
 impl Default for PruneNetworksOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 
@@ -3561,21 +3561,21 @@ pub struct DeleteNodeOptionsBuilder {
 
 impl DeleteNodeOptionsBuilder {
     /// Construct a builder of query parameters for DeleteNodeOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Force remove a node from the swarm
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = force;
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `DeleteNodeOptions` as parameter to the
     /// `NodeDelete` API
-    pub fn build(self) -> DeleteNodeOptions {
-        self.inner
-    }
+    pub fn build(self) -> DeleteNodeOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NodeDelete` API
@@ -3589,11 +3589,11 @@ pub struct DeleteNodeOptions
 
 impl Default for DeleteNodeOptions
 {
-    fn default() -> Self {
-        Self {
-            force: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `NodeList` API query parameter.
@@ -3616,9 +3616,9 @@ pub struct ListNodesOptionsBuilder {
 
 impl ListNodesOptionsBuilder {
     /// Construct a builder of query parameters for ListNodesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Filters to process on the nodes list, encoded as JSON (a `map[string][]string`).
     /// 
@@ -3629,26 +3629,26 @@ impl ListNodesOptionsBuilder {
     /// - `name=<node name>`
     /// - `node.label=<node label>`
     /// - `role=`(`manager`|`worker`)`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListNodesOptions` as parameter to the
     /// `NodeList` API
-    pub fn build(self) -> ListNodesOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListNodesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NodeList` API
@@ -3664,11 +3664,11 @@ pub struct ListNodesOptions
 
 impl Default for ListNodesOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `NodeUpdate` API query parameter.
@@ -3691,22 +3691,22 @@ pub struct UpdateNodeOptionsBuilder {
 
 impl UpdateNodeOptionsBuilder {
     /// Construct a builder of query parameters for UpdateNodeOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The version number of the node object being updated. This is required
     /// to avoid conflicting writes.
-    pub fn version(mut self, version: i64) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpdateNodeOptions` as parameter to the
     /// `NodeUpdate` API
-    pub fn build(self) -> UpdateNodeOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpdateNodeOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `NodeUpdate` API
@@ -3720,11 +3720,11 @@ pub struct UpdateNodeOptions
 
 impl Default for UpdateNodeOptions
 {
-    fn default() -> Self {
-        Self {
-            version: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 
@@ -3750,22 +3750,22 @@ pub struct GetPluginPrivilegesOptionsBuilder {
 
 impl GetPluginPrivilegesOptionsBuilder {
     /// Construct a builder of query parameters for GetPluginPrivilegesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The name of the plugin. The `:latest` tag is optional, and is the
     /// default if omitted.
-    pub fn remote(mut self, remote: &str) -> Self {
-        self.inner.remote = remote.into();
-        self
-    }
+    pub fn remote(mut self, remote: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `GetPluginPrivilegesOptions` as parameter to the
     /// `GetPluginPrivileges` API
-    pub fn build(self) -> GetPluginPrivilegesOptions {
-        self.inner
-    }
+    pub fn build(self) -> GetPluginPrivilegesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `GetPluginPrivileges` API
@@ -3779,11 +3779,11 @@ pub struct GetPluginPrivilegesOptions
 
 impl Default for GetPluginPrivilegesOptions
 {
-    fn default() -> Self {
-        Self {
-            remote: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginCreate` API query parameter.
@@ -3806,22 +3806,22 @@ pub struct CreatePluginOptionsBuilder {
 
 impl CreatePluginOptionsBuilder {
     /// Construct a builder of query parameters for CreatePluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The name of the plugin. The `:latest` tag is optional, and is the
     /// default if omitted.
-    pub fn name(mut self, name: &str) -> Self {
-        self.inner.name = name.into();
-        self
-    }
+    pub fn name(mut self, name: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `CreatePluginOptions` as parameter to the
     /// `PluginCreate` API
-    pub fn build(self) -> CreatePluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> CreatePluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginCreate` API
@@ -3835,11 +3835,11 @@ pub struct CreatePluginOptions
 
 impl Default for CreatePluginOptions
 {
-    fn default() -> Self {
-        Self {
-            name: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginDelete` API query parameter.
@@ -3862,22 +3862,22 @@ pub struct RemovePluginOptionsBuilder {
 
 impl RemovePluginOptionsBuilder {
     /// Construct a builder of query parameters for RemovePluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Disable the plugin before removing. This may result in issues if the
     /// plugin is in use by a container.
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = force;
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `RemovePluginOptions` as parameter to the
     /// `PluginDelete` API
-    pub fn build(self) -> RemovePluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> RemovePluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginDelete` API
@@ -3891,11 +3891,11 @@ pub struct RemovePluginOptions
 
 impl Default for RemovePluginOptions
 {
-    fn default() -> Self {
-        Self {
-            force: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginDisable` API query parameter.
@@ -3918,21 +3918,21 @@ pub struct DisablePluginOptionsBuilder {
 
 impl DisablePluginOptionsBuilder {
     /// Construct a builder of query parameters for DisablePluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Force disable a plugin even if still in use.
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = Some(force);
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `DisablePluginOptions` as parameter to the
     /// `PluginDisable` API
-    pub fn build(self) -> DisablePluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> DisablePluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginDisable` API
@@ -3947,11 +3947,11 @@ pub struct DisablePluginOptions
 
 impl Default for DisablePluginOptions
 {
-    fn default() -> Self {
-        Self {
-            force: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginEnable` API query parameter.
@@ -3974,21 +3974,21 @@ pub struct EnablePluginOptionsBuilder {
 
 impl EnablePluginOptionsBuilder {
     /// Construct a builder of query parameters for EnablePluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Set the HTTP client timeout (in seconds)
-    pub fn timeout(mut self, timeout: i32) -> Self {
-        self.inner.timeout = timeout;
-        self
-    }
+    pub fn timeout(mut self, timeout: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `EnablePluginOptions` as parameter to the
     /// `PluginEnable` API
-    pub fn build(self) -> EnablePluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> EnablePluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginEnable` API
@@ -4002,11 +4002,11 @@ pub struct EnablePluginOptions
 
 impl Default for EnablePluginOptions
 {
-    fn default() -> Self {
-        Self {
-            timeout: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginList` API query parameter.
@@ -4029,9 +4029,9 @@ pub struct ListPluginsOptionsBuilder {
 
 impl ListPluginsOptionsBuilder {
     /// Construct a builder of query parameters for ListPluginsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the plugin list.
@@ -4040,26 +4040,26 @@ impl ListPluginsOptionsBuilder {
     /// 
     /// - `capability=<capability name>`
     /// - `enable=<true>|<false>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListPluginsOptions` as parameter to the
     /// `PluginList` API
-    pub fn build(self) -> ListPluginsOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListPluginsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginList` API
@@ -4075,11 +4075,11 @@ pub struct ListPluginsOptions
 
 impl Default for ListPluginsOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `PluginPull` API query parameter.
@@ -4103,31 +4103,31 @@ pub struct InstallPluginOptionsBuilder {
 
 impl InstallPluginOptionsBuilder {
     /// Construct a builder of query parameters for InstallPluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Remote reference for plugin to install.
     /// 
     /// The `:latest` tag is optional, and is used as the default if omitted.
-    pub fn remote(mut self, remote: &str) -> Self {
-        self.inner.remote = remote.into();
-        self
-    }
+    pub fn remote(mut self, remote: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Local name for the pulled plugin.
     /// 
     /// The `:latest` tag is optional, and is used as the default if omitted.
-    pub fn name(mut self, name: &str) -> Self {
-        self.inner.name = Some(name.into());
-        self
-    }
+    pub fn name(mut self, name: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `InstallPluginOptions` as parameter to the
     /// `PluginPull` API
-    pub fn build(self) -> InstallPluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> InstallPluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginPull` API
@@ -4143,12 +4143,12 @@ pub struct InstallPluginOptions
 
 impl Default for InstallPluginOptions
 {
-    fn default() -> Self {
-        Self {
-            remote: Default::default(),
-            name: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `PluginUpgrade` API query parameter.
@@ -4171,23 +4171,23 @@ pub struct UpgradePluginOptionsBuilder {
 
 impl UpgradePluginOptionsBuilder {
     /// Construct a builder of query parameters for UpgradePluginOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Remote reference to upgrade to.
     /// 
     /// The `:latest` tag is optional, and is used as the default if omitted.
-    pub fn remote(mut self, remote: &str) -> Self {
-        self.inner.remote = remote.into();
-        self
-    }
+    pub fn remote(mut self, remote: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpgradePluginOptions` as parameter to the
     /// `PluginUpgrade` API
-    pub fn build(self) -> UpgradePluginOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpgradePluginOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `PluginUpgrade` API
@@ -4201,11 +4201,11 @@ pub struct UpgradePluginOptions
 
 impl Default for UpgradePluginOptions
 {
-    fn default() -> Self {
-        Self {
-            remote: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 
@@ -4231,9 +4231,9 @@ pub struct ListSecretsOptionsBuilder {
 
 impl ListSecretsOptionsBuilder {
     /// Construct a builder of query parameters for ListSecretsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the secrets list.
@@ -4244,26 +4244,26 @@ impl ListSecretsOptionsBuilder {
     /// - `label=<key> or label=<key>=value`
     /// - `name=<secret name>`
     /// - `names=<secret name>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListSecretsOptions` as parameter to the
     /// `SecretList` API
-    pub fn build(self) -> ListSecretsOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListSecretsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SecretList` API
@@ -4279,11 +4279,11 @@ pub struct ListSecretsOptions
 
 impl Default for ListSecretsOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `SecretUpdate` API query parameter.
@@ -4306,22 +4306,22 @@ pub struct UpdateSecretOptionsBuilder {
 
 impl UpdateSecretOptionsBuilder {
     /// Construct a builder of query parameters for UpdateSecretOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The version number of the secret object being updated. This is
     /// required to avoid conflicting writes.
-    pub fn version(mut self, version: i64) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpdateSecretOptions` as parameter to the
     /// `SecretUpdate` API
-    pub fn build(self) -> UpdateSecretOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpdateSecretOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SecretUpdate` API
@@ -4335,11 +4335,11 @@ pub struct UpdateSecretOptions
 
 impl Default for UpdateSecretOptions
 {
-    fn default() -> Self {
-        Self {
-            version: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 
@@ -4365,21 +4365,21 @@ pub struct InspectServiceOptionsBuilder {
 
 impl InspectServiceOptionsBuilder {
     /// Construct a builder of query parameters for InspectServiceOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Fill empty fields with default values.
-    pub fn insert_defaults(mut self, insert_defaults: bool) -> Self {
-        self.inner.insert_defaults = insert_defaults;
-        self
-    }
+    pub fn insert_defaults(mut self, insert_defaults: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `InspectServiceOptions` as parameter to the
     /// `ServiceInspect` API
-    pub fn build(self) -> InspectServiceOptions {
-        self.inner
-    }
+    pub fn build(self) -> InspectServiceOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ServiceInspect` API
@@ -4394,11 +4394,11 @@ pub struct InspectServiceOptions
 
 impl Default for InspectServiceOptions
 {
-    fn default() -> Self {
-        Self {
-            insert_defaults: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `ServiceList` API query parameter.
@@ -4422,9 +4422,9 @@ pub struct ListServicesOptionsBuilder {
 
 impl ListServicesOptionsBuilder {
     /// Construct a builder of query parameters for ListServicesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the services list.
@@ -4435,32 +4435,32 @@ impl ListServicesOptionsBuilder {
     /// - `label=<service label>`
     /// - `mode=["replicated"|"global"]`
     /// - `name=<service name>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Include service status, with count of running and desired tasks.
-    pub fn status(mut self, status: bool) -> Self {
-        self.inner.status = Some(status);
-        self
-    }
+    pub fn status(mut self, status: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ListServicesOptions` as parameter to the
     /// `ServiceList` API
-    pub fn build(self) -> ListServicesOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListServicesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ServiceList` API
@@ -4478,12 +4478,12 @@ pub struct ListServicesOptions
 
 impl Default for ListServicesOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-            status: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `ServiceLogs` API query parameter.
@@ -4512,58 +4512,58 @@ pub struct ServiceLogsOptionsBuilder {
 
 impl ServiceLogsOptionsBuilder {
     /// Construct a builder of query parameters for ServiceLogsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Show service context and extra details provided to logs.
-    pub fn details(mut self, details: bool) -> Self {
-        self.inner.details = details;
-        self
-    }
+    pub fn details(mut self, details: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Keep connection after returning logs.
-    pub fn follow(mut self, follow: bool) -> Self {
-        self.inner.follow = follow;
-        self
-    }
+    pub fn follow(mut self, follow: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return logs from `stdout`
-    pub fn stdout(mut self, stdout: bool) -> Self {
-        self.inner.stdout = stdout;
-        self
-    }
+    pub fn stdout(mut self, stdout: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return logs from `stderr`
-    pub fn stderr(mut self, stderr: bool) -> Self {
-        self.inner.stderr = stderr;
-        self
-    }
+    pub fn stderr(mut self, stderr: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only return logs since this time, as a UNIX timestamp
-    pub fn since(mut self, since: i32) -> Self {
-        self.inner.since = since;
-        self
-    }
+    pub fn since(mut self, since: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Add timestamps to every log line
-    pub fn timestamps(mut self, timestamps: bool) -> Self {
-        self.inner.timestamps = timestamps;
-        self
-    }
+    pub fn timestamps(mut self, timestamps: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only return this number of log lines from the end of the logs.
     /// Specify as an integer or `all` to output all log lines.
-    pub fn tail(mut self, tail: &str) -> Self {
-        self.inner.tail = tail.into();
-        self
-    }
+    pub fn tail(mut self, tail: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `ServiceLogsOptions` as parameter to the
     /// `ServiceLogs` API
-    pub fn build(self) -> ServiceLogsOptions {
-        self.inner
-    }
+    pub fn build(self) -> ServiceLogsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ServiceLogs` API
@@ -4583,17 +4583,17 @@ pub struct ServiceLogsOptions
 
 impl Default for ServiceLogsOptions
 {
-    fn default() -> Self {
-        Self {
-            details: false,
-            follow: false,
-            stdout: false,
-            stderr: false,
-            since: 0,
-            timestamps: false,
-            tail: String::from("all"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Builder for the `ServiceUpdate` API query parameter.
@@ -4618,40 +4618,40 @@ pub struct UpdateServiceOptionsBuilder {
 
 impl UpdateServiceOptionsBuilder {
     /// Construct a builder of query parameters for UpdateServiceOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The version number of the service object being updated. This is
     /// required to avoid conflicting writes.
     /// This version number should be the value as currently set on the
     /// service *before* the update. You can find the current version by
     /// calling `GET /services/{id}`
-    pub fn version(mut self, version: i32) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: i32) -> Self { unreachable!() 
+
+
+}
 
     /// If the `X-Registry-Auth` header is not specified, this parameter
     /// indicates where to find registry authorization credentials.
-    pub fn registry_auth_from(mut self, registry_auth_from: &str) -> Self {
-        self.inner.registry_auth_from = registry_auth_from.into();
-        self
-    }
+    pub fn registry_auth_from(mut self, registry_auth_from: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Set to this parameter to `previous` to cause a server-side rollback
     /// to the previous service spec. The supplied spec will be ignored in
     /// this case.
-    pub fn rollback(mut self, rollback: &str) -> Self {
-        self.inner.rollback = Some(rollback.into());
-        self
-    }
+    pub fn rollback(mut self, rollback: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpdateServiceOptions` as parameter to the
     /// `ServiceUpdate` API
-    pub fn build(self) -> UpdateServiceOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpdateServiceOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `ServiceUpdate` API
@@ -4669,13 +4669,13 @@ pub struct UpdateServiceOptions
 
 impl Default for UpdateServiceOptions
 {
-    fn default() -> Self {
-        Self {
-            version: Default::default(),
-            registry_auth_from: String::from("spec"),
-            rollback: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 
@@ -4704,22 +4704,22 @@ pub struct LeaveSwarmOptionsBuilder {
 
 impl LeaveSwarmOptionsBuilder {
     /// Construct a builder of query parameters for LeaveSwarmOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Force leave swarm, even if this is the last manager or that it will
     /// break the cluster.
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = force;
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `LeaveSwarmOptions` as parameter to the
     /// `SwarmLeave` API
-    pub fn build(self) -> LeaveSwarmOptions {
-        self.inner
-    }
+    pub fn build(self) -> LeaveSwarmOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SwarmLeave` API
@@ -4733,11 +4733,11 @@ pub struct LeaveSwarmOptions
 
 impl Default for LeaveSwarmOptions
 {
-    fn default() -> Self {
-        Self {
-            force: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `SwarmUpdate` API query parameter.
@@ -4763,40 +4763,40 @@ pub struct UpdateSwarmOptionsBuilder {
 
 impl UpdateSwarmOptionsBuilder {
     /// Construct a builder of query parameters for UpdateSwarmOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The version number of the swarm object being updated. This is
     /// required to avoid conflicting writes.
-    pub fn version(mut self, version: i64) -> Self {
-        self.inner.version = version;
-        self
-    }
+    pub fn version(mut self, version: i64) -> Self { unreachable!() 
+
+
+}
 
     /// Rotate the worker join token.
-    pub fn rotate_worker_token(mut self, rotate_worker_token: bool) -> Self {
-        self.inner.rotate_worker_token = rotate_worker_token;
-        self
-    }
+    pub fn rotate_worker_token(mut self, rotate_worker_token: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Rotate the manager join token.
-    pub fn rotate_manager_token(mut self, rotate_manager_token: bool) -> Self {
-        self.inner.rotate_manager_token = rotate_manager_token;
-        self
-    }
+    pub fn rotate_manager_token(mut self, rotate_manager_token: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Rotate the manager unlock key.
-    pub fn rotate_manager_unlock_key(mut self, rotate_manager_unlock_key: bool) -> Self {
-        self.inner.rotate_manager_unlock_key = rotate_manager_unlock_key;
-        self
-    }
+    pub fn rotate_manager_unlock_key(mut self, rotate_manager_unlock_key: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `UpdateSwarmOptions` as parameter to the
     /// `SwarmUpdate` API
-    pub fn build(self) -> UpdateSwarmOptions {
-        self.inner
-    }
+    pub fn build(self) -> UpdateSwarmOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SwarmUpdate` API
@@ -4816,14 +4816,14 @@ pub struct UpdateSwarmOptions
 
 impl Default for UpdateSwarmOptions
 {
-    fn default() -> Self {
-        Self {
-            version: Default::default(),
-            rotate_worker_token: false,
-            rotate_manager_token: false,
-            rotate_manager_unlock_key: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 
@@ -4850,30 +4850,30 @@ pub struct DataUsageOptionsBuilder {
 
 impl DataUsageOptionsBuilder {
     /// Construct a builder of query parameters for DataUsageOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Object types, for which to compute and return data.
-    pub fn _type(mut self, _type: Vec<String>) -> Self {
-        self.inner._type = Some(_type
-            .into_iter()
-            .map(|v| Into::<String>::into(v.clone()))
-            .collect());
-        self
-    }
+    pub fn _type(mut self, _type: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Show detailed information on space usage.
-    pub fn verbose(mut self, verbose: bool) -> Self {
-        self.inner.verbose = verbose;
-        self
-    }
+    pub fn verbose(mut self, verbose: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `DataUsageOptions` as parameter to the
     /// `SystemDataUsage` API
-    pub fn build(self) -> DataUsageOptions {
-        self.inner
-    }
+    pub fn build(self) -> DataUsageOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SystemDataUsage` API
@@ -4890,12 +4890,12 @@ pub struct DataUsageOptions
 
 impl Default for DataUsageOptions
 {
-    fn default() -> Self {
-        Self {
-            _type: None,
-            verbose: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Builder for the `SystemEvents` API query parameter.
@@ -4920,21 +4920,21 @@ pub struct EventsOptionsBuilder {
 
 impl EventsOptionsBuilder {
     /// Construct a builder of query parameters for EventsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Show events created since this timestamp then stream new events.
-    pub fn since(mut self, since: &str) -> Self {
-        self.inner.since = Some(since.into());
-        self
-    }
+    pub fn since(mut self, since: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Show events created until this timestamp then stop streaming.
-    pub fn until(mut self, until: &str) -> Self {
-        self.inner.until = Some(until.into());
-        self
-    }
+    pub fn until(mut self, until: &str) -> Self { unreachable!() 
+
+
+}
 
     /// A JSON encoded value of filters (a `map[string][]string`) to process on the event list. Available filters:
     /// 
@@ -4952,26 +4952,26 @@ impl EventsOptionsBuilder {
     /// - `service=<string>` service name or ID
     /// - `type=<string>` object to filter by, one of `container`, `image`, `volume`, `network`, `daemon`, `plugin`, `node`, `service`, `secret` or `config`
     /// - `volume=<string>` volume name
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `EventsOptions` as parameter to the
     /// `SystemEvents` API
-    pub fn build(self) -> EventsOptions {
-        self.inner
-    }
+    pub fn build(self) -> EventsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `SystemEvents` API
@@ -4991,13 +4991,13 @@ pub struct EventsOptions
 
 impl Default for EventsOptions
 {
-    fn default() -> Self {
-        Self {
-            since: None,
-            until: None,
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 
@@ -5023,9 +5023,9 @@ pub struct ListTasksOptionsBuilder {
 
 impl ListTasksOptionsBuilder {
     /// Construct a builder of query parameters for ListTasksOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// A JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the tasks list.
@@ -5038,26 +5038,26 @@ impl ListTasksOptionsBuilder {
     /// - `name=<task name>`
     /// - `node=<node id or name>`
     /// - `service=<service name>`
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListTasksOptions` as parameter to the
     /// `TaskList` API
-    pub fn build(self) -> ListTasksOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListTasksOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `TaskList` API
@@ -5073,11 +5073,11 @@ pub struct ListTasksOptions
 
 impl Default for ListTasksOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `TaskLogs` API query parameter.
@@ -5106,58 +5106,58 @@ pub struct TaskLogsOptionsBuilder {
 
 impl TaskLogsOptionsBuilder {
     /// Construct a builder of query parameters for TaskLogsOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Show task context and extra details provided to logs.
-    pub fn details(mut self, details: bool) -> Self {
-        self.inner.details = details;
-        self
-    }
+    pub fn details(mut self, details: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Keep connection after returning logs.
-    pub fn follow(mut self, follow: bool) -> Self {
-        self.inner.follow = follow;
-        self
-    }
+    pub fn follow(mut self, follow: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return logs from `stdout`
-    pub fn stdout(mut self, stdout: bool) -> Self {
-        self.inner.stdout = stdout;
-        self
-    }
+    pub fn stdout(mut self, stdout: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Return logs from `stderr`
-    pub fn stderr(mut self, stderr: bool) -> Self {
-        self.inner.stderr = stderr;
-        self
-    }
+    pub fn stderr(mut self, stderr: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only return logs since this time, as a UNIX timestamp
-    pub fn since(mut self, since: i32) -> Self {
-        self.inner.since = since;
-        self
-    }
+    pub fn since(mut self, since: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Add timestamps to every log line
-    pub fn timestamps(mut self, timestamps: bool) -> Self {
-        self.inner.timestamps = timestamps;
-        self
-    }
+    pub fn timestamps(mut self, timestamps: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Only return this number of log lines from the end of the logs.
     /// Specify as an integer or `all` to output all log lines.
-    pub fn tail(mut self, tail: &str) -> Self {
-        self.inner.tail = tail.into();
-        self
-    }
+    pub fn tail(mut self, tail: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `TaskLogsOptions` as parameter to the
     /// `TaskLogs` API
-    pub fn build(self) -> TaskLogsOptions {
-        self.inner
-    }
+    pub fn build(self) -> TaskLogsOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `TaskLogs` API
@@ -5177,17 +5177,17 @@ pub struct TaskLogsOptions
 
 impl Default for TaskLogsOptions
 {
-    fn default() -> Self {
-        Self {
-            details: false,
-            follow: false,
-            stdout: false,
-            stderr: false,
-            since: 0,
-            timestamps: false,
-            tail: String::from("all"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 
@@ -5213,21 +5213,21 @@ pub struct RemoveVolumeOptionsBuilder {
 
 impl RemoveVolumeOptionsBuilder {
     /// Construct a builder of query parameters for RemoveVolumeOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Force the removal of the volume
-    pub fn force(mut self, force: bool) -> Self {
-        self.inner.force = force;
-        self
-    }
+    pub fn force(mut self, force: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Consume this builder and use the `RemoveVolumeOptions` as parameter to the
     /// `VolumeDelete` API
-    pub fn build(self) -> RemoveVolumeOptions {
-        self.inner
-    }
+    pub fn build(self) -> RemoveVolumeOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `VolumeDelete` API
@@ -5241,11 +5241,11 @@ pub struct RemoveVolumeOptions
 
 impl Default for RemoveVolumeOptions
 {
-    fn default() -> Self {
-        Self {
-            force: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `VolumeList` API query parameter.
@@ -5268,9 +5268,9 @@ pub struct ListVolumesOptionsBuilder {
 
 impl ListVolumesOptionsBuilder {
     /// Construct a builder of query parameters for ListVolumesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// JSON encoded value of the filters (a `map[string][]string`) to
     /// process on the volumes list. Available filters:
@@ -5283,26 +5283,26 @@ impl ListVolumesOptionsBuilder {
     /// - `label=<key>` or `label=<key>:<value>` Matches volumes based on
     ///    the presence of a `label` alone or a `label` and a value.
     /// - `name=<volume-name>` Matches all or part of a volume name.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `ListVolumesOptions` as parameter to the
     /// `VolumeList` API
-    pub fn build(self) -> ListVolumesOptions {
-        self.inner
-    }
+    pub fn build(self) -> ListVolumesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `VolumeList` API
@@ -5318,11 +5318,11 @@ pub struct ListVolumesOptions
 
 impl Default for ListVolumesOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Builder for the `VolumePrune` API query parameter.
@@ -5345,35 +5345,35 @@ pub struct PruneVolumesOptionsBuilder {
 
 impl PruneVolumesOptionsBuilder {
     /// Construct a builder of query parameters for PruneVolumesOptions using defaults.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
     /// 
     /// Available filters:
     /// - `label` (`label=<key>`, `label=<key>=<value>`, `label!=<key>`, or `label!=<key>=<value>`) Prune volumes with (or without, in case `label!=...` is used) the specified labels.
     /// - `all` (`all=true`) - Consider all (local) volumes for pruning and not just anonymous volumes.
-    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self {
-        let mut inner_filters = HashMap::new();
-        for (key, value) in filters {
-            inner_filters.insert(
-                Into::<String>::into(key.clone()),
-                value
-                    .into_iter()
-                    .map(|v| Into::<String>::into(v.clone()))
-                    .collect(),
-            );
-        }
-        self.inner.filters = Some(inner_filters);
-        self
-    }
+    pub fn filters(mut self, filters: &HashMap<impl Into<String> + Clone, Vec<impl Into<String> + Clone>>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Consume this builder and use the `PruneVolumesOptions` as parameter to the
     /// `VolumePrune` API
-    pub fn build(self) -> PruneVolumesOptions {
-        self.inner
-    }
+    pub fn build(self) -> PruneVolumesOptions { unreachable!() 
+
+}
 }
 
 /// Internal struct used in the `VolumePrune` API
@@ -5389,11 +5389,11 @@ pub struct PruneVolumesOptions
 
 impl Default for PruneVolumesOptions
 {
-    fn default() -> Self {
-        Self {
-            filters: None,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 

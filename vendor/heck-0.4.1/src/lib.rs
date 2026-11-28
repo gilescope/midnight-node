@@ -66,9 +66,9 @@ pub use upper_camel::{
 use std::fmt;
 
 #[cfg(feature = "unicode")]
-fn get_iterator(s: &str) -> unicode_segmentation::UnicodeWords {
-    use unicode_segmentation::UnicodeSegmentation;
-    s.unicode_words()
+fn get_iterator(s: &str) -> unicode_segmentation::UnicodeWords { unreachable!() 
+
+
 }
 #[cfg(not(feature = "unicode"))]
 fn get_iterator(s: &str) -> impl Iterator<Item = &str> {

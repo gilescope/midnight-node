@@ -184,9 +184,9 @@ pub struct Nlmsgerr<M> {
 }
 
 impl<M> Display for Nlmsgerr<M> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", io::Error::from_raw_os_error(-self.error))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<M> Error for Nlmsgerr<M> where M: Debug {}
@@ -296,69 +296,69 @@ impl From<NlmsghdrErrBuilderError> for BuilderError {
 }
 
 impl From<GenlmsghdrBuilderError> for BuilderError {
-    fn from(e: GenlmsghdrBuilderError) -> Self {
-        BuilderError::Genlmsghdr(e)
-    }
+    fn from(e: GenlmsghdrBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NlattrBuilderError> for BuilderError {
-    fn from(e: NlattrBuilderError) -> Self {
-        BuilderError::Nlattr(e)
-    }
+    fn from(e: NlattrBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<AttrTypeBuilderError> for BuilderError {
-    fn from(e: AttrTypeBuilderError) -> Self {
-        BuilderError::AttrType(e)
-    }
+    fn from(e: AttrTypeBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<IfinfomsgBuilderError> for BuilderError {
-    fn from(e: IfinfomsgBuilderError) -> Self {
-        BuilderError::Ifinfomsg(e)
-    }
+    fn from(e: IfinfomsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<IfaddrmsgBuilderError> for BuilderError {
-    fn from(e: IfaddrmsgBuilderError) -> Self {
-        BuilderError::Ifaddrmsg(e)
-    }
+    fn from(e: IfaddrmsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RtgenmsgBuilderError> for BuilderError {
-    fn from(e: RtgenmsgBuilderError) -> Self {
-        BuilderError::Rtgenmsg(e)
-    }
+    fn from(e: RtgenmsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RtmsgBuilderError> for BuilderError {
-    fn from(e: RtmsgBuilderError) -> Self {
-        BuilderError::Rtmsg(e)
-    }
+    fn from(e: RtmsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NdmsgBuilderError> for BuilderError {
-    fn from(e: NdmsgBuilderError) -> Self {
-        BuilderError::Ndmsg(e)
-    }
+    fn from(e: NdmsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NdaCacheinfoBuilderError> for BuilderError {
-    fn from(e: NdaCacheinfoBuilderError) -> Self {
-        BuilderError::NdaCacheinfo(e)
-    }
+    fn from(e: NdaCacheinfoBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<TcmsgBuilderError> for BuilderError {
-    fn from(e: TcmsgBuilderError) -> Self {
-        BuilderError::Tcmsg(e)
-    }
+    fn from(e: TcmsgBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RtattrBuilderError> for BuilderError {
-    fn from(e: RtattrBuilderError) -> Self {
-        BuilderError::Rtattr(e)
-    }
+    fn from(e: RtattrBuilderError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NlmsghdrAckBuilderError> for BuilderError {
@@ -474,9 +474,9 @@ impl<T, P> From<SocketError> for RouterError<T, P> {
 }
 
 impl<T, P> From<MsgError> for RouterError<T, P> {
-    fn from(e: MsgError) -> Self {
-        RouterError::Msg(e)
-    }
+    fn from(e: MsgError) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, P> Error for RouterError<T, P>
@@ -521,15 +521,15 @@ impl<E> From<E> for SocketError
 where
     BuilderError: From<E>,
 {
-    fn from(err: E) -> Self {
-        SocketError::new(BuilderError::from(err).to_string())
-    }
+    fn from(err: E) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MsgError> for SocketError {
-    fn from(e: MsgError) -> Self {
-        SocketError::Msg(e)
-    }
+    fn from(e: MsgError) -> Self { unreachable!() 
+
+}
 }
 
 impl SocketError {
@@ -538,9 +538,9 @@ impl SocketError {
     pub fn new<D>(s: D) -> Self
     where
         D: Display,
-    {
-        SocketError::Msg(MsgError::new(s))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Display for SocketError {
@@ -596,9 +596,9 @@ impl SerError {
     pub fn new<D>(msg: D) -> Self
     where
         D: Display,
-    {
-        SerError::Msg(MsgError::new(msg))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Display for SerError {
@@ -620,21 +620,21 @@ impl From<io::Error> for SerError {
 }
 
 impl From<Utf8Error> for SerError {
-    fn from(err: Utf8Error) -> Self {
-        SerError::Utf8(Utf8::Str(err))
-    }
+    fn from(err: Utf8Error) -> Self { unreachable!() 
+
+}
 }
 
 impl From<FromUtf8Error> for SerError {
-    fn from(err: FromUtf8Error) -> Self {
-        SerError::Utf8(Utf8::String(err))
-    }
+    fn from(err: FromUtf8Error) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MsgError> for SerError {
-    fn from(e: MsgError) -> Self {
-        SerError::Msg(e)
-    }
+    fn from(e: MsgError) -> Self { unreachable!() 
+
+}
 }
 
 /// Deserialization error
@@ -681,15 +681,15 @@ impl From<io::Error> for DeError {
 }
 
 impl From<Utf8Error> for DeError {
-    fn from(err: Utf8Error) -> Self {
-        DeError::Utf8(Utf8::Str(err))
-    }
+    fn from(err: Utf8Error) -> Self { unreachable!() 
+
+}
 }
 
 impl From<FromUtf8Error> for DeError {
-    fn from(err: FromUtf8Error) -> Self {
-        DeError::Utf8(Utf8::String(err))
-    }
+    fn from(err: FromUtf8Error) -> Self { unreachable!() 
+
+}
 }
 
 impl<E> From<E> for DeError
@@ -702,9 +702,9 @@ where
 }
 
 impl From<MsgError> for DeError {
-    fn from(e: MsgError) -> Self {
-        DeError::Msg(e)
-    }
+    fn from(e: MsgError) -> Self { unreachable!() 
+
+}
 }
 
 /// Arbitrary error message.

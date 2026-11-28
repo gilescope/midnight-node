@@ -201,11 +201,11 @@ where
     B: ?Sized,
 {
     #[inline]
-    fn default() -> AbsDiff<A, B> {
-        AbsDiff {
-            epsilon: A::default_epsilon(),
-        }
-    }
+    fn default() -> AbsDiff<A, B> { unreachable!() 
+
+
+
+}
 }
 
 impl<A, B> AbsDiff<A, B>
@@ -215,23 +215,23 @@ where
 {
     /// Replace the epsilon value with the one specified.
     #[inline]
-    pub fn epsilon(self, epsilon: A::Epsilon) -> AbsDiff<A, B> {
-        AbsDiff { epsilon }
-    }
+    pub fn epsilon(self, epsilon: A::Epsilon) -> AbsDiff<A, B> { unreachable!() 
+
+}
 
     /// Peform the equality comparison
     #[inline]
     #[must_use]
-    pub fn eq(self, lhs: &A, rhs: &B) -> bool {
-        A::abs_diff_eq(lhs, rhs, self.epsilon)
-    }
+    pub fn eq(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 
     /// Peform the inequality comparison
     #[inline]
     #[must_use]
-    pub fn ne(self, lhs: &A, rhs: &B) -> bool {
-        A::abs_diff_ne(lhs, rhs, self.epsilon)
-    }
+    pub fn ne(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// The requisite parameters for testing for approximate equality using a
@@ -269,12 +269,12 @@ where
     B: ?Sized,
 {
     #[inline]
-    fn default() -> Relative<A, B> {
-        Relative {
-            epsilon: A::default_epsilon(),
-            max_relative: A::default_max_relative(),
-        }
-    }
+    fn default() -> Relative<A, B> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B> Relative<A, B>
@@ -284,32 +284,32 @@ where
 {
     /// Replace the epsilon value with the one specified.
     #[inline]
-    pub fn epsilon(self, epsilon: A::Epsilon) -> Relative<A, B> {
-        Relative { epsilon, ..self }
-    }
+    pub fn epsilon(self, epsilon: A::Epsilon) -> Relative<A, B> { unreachable!() 
+
+}
 
     /// Replace the maximum relative value with the one specified.
     #[inline]
-    pub fn max_relative(self, max_relative: A::Epsilon) -> Relative<A, B> {
-        Relative {
-            max_relative,
-            ..self
-        }
-    }
+    pub fn max_relative(self, max_relative: A::Epsilon) -> Relative<A, B> { unreachable!() 
+
+
+
+
+}
 
     /// Peform the equality comparison
     #[inline]
     #[must_use]
-    pub fn eq(self, lhs: &A, rhs: &B) -> bool {
-        A::relative_eq(lhs, rhs, self.epsilon, self.max_relative)
-    }
+    pub fn eq(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 
     /// Peform the inequality comparison
     #[inline]
     #[must_use]
-    pub fn ne(self, lhs: &A, rhs: &B) -> bool {
-        A::relative_ne(lhs, rhs, self.epsilon, self.max_relative)
-    }
+    pub fn ne(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 }
 
 /// The requisite parameters for testing for approximate equality using an ULPs
@@ -347,12 +347,12 @@ where
     B: ?Sized,
 {
     #[inline]
-    fn default() -> Ulps<A, B> {
-        Ulps {
-            epsilon: A::default_epsilon(),
-            max_ulps: A::default_max_ulps(),
-        }
-    }
+    fn default() -> Ulps<A, B> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<A, B> Ulps<A, B>
@@ -362,27 +362,27 @@ where
 {
     /// Replace the epsilon value with the one specified.
     #[inline]
-    pub fn epsilon(self, epsilon: A::Epsilon) -> Ulps<A, B> {
-        Ulps { epsilon, ..self }
-    }
+    pub fn epsilon(self, epsilon: A::Epsilon) -> Ulps<A, B> { unreachable!() 
+
+}
 
     /// Replace the max ulps value with the one specified.
     #[inline]
-    pub fn max_ulps(self, max_ulps: u32) -> Ulps<A, B> {
-        Ulps { max_ulps, ..self }
-    }
+    pub fn max_ulps(self, max_ulps: u32) -> Ulps<A, B> { unreachable!() 
+
+}
 
     /// Peform the equality comparison
     #[inline]
     #[must_use]
-    pub fn eq(self, lhs: &A, rhs: &B) -> bool {
-        A::ulps_eq(lhs, rhs, self.epsilon, self.max_ulps)
-    }
+    pub fn eq(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 
     /// Peform the inequality comparison
     #[inline]
     #[must_use]
-    pub fn ne(self, lhs: &A, rhs: &B) -> bool {
-        A::ulps_ne(lhs, rhs, self.epsilon, self.max_ulps)
-    }
+    pub fn ne(self, lhs: &A, rhs: &B) -> bool { unreachable!() 
+
+}
 }

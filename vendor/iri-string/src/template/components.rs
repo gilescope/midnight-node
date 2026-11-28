@@ -20,14 +20,14 @@ impl<'a> ExprBody<'a> {
     /// The given string should be a valid expression body.
     #[inline]
     #[must_use]
-    pub(super) fn new(s: &'a str) -> Self {
-        debug_assert!(
-            !s.is_empty(),
-            "[precondition] valid expression body is not empty"
-        );
+    pub(super) fn new(s: &'a str) -> Self { unreachable!() 
 
-        Self(s)
-    }
+
+
+
+
+
+}
 
     /// Decomposes the expression into an `operator` and `variable-list`.
     ///
@@ -35,32 +35,32 @@ impl<'a> ExprBody<'a> {
     ///
     /// May panic if the input is invalid.
     #[must_use]
-    pub(super) fn decompose(&self) -> (Operator, VarListStr<'a>) {
-        debug_assert!(
-            !self.0.is_empty(),
-            "[precondition] valid expression body is not empty"
-        );
-        let first = self.0.as_bytes()[0];
-        if first.is_ascii_alphanumeric() || (first == b'_') || (first == b'%') {
-            // The first byte is a part of the variable list.
-            (Operator::String, VarListStr::new(self.0))
-        } else {
-            let op = Operator::from_byte(first).unwrap_or_else(|| {
-                unreachable!(
-                    "[precondition] valid expression has (optional) \
-                     valid operator, but got a byte {first:#02x?}"
-                )
-            });
-            (op, VarListStr::new(&self.0[1..]))
-        }
-    }
+    pub(super) fn decompose(&self) -> (Operator, VarListStr<'a>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the raw expression in a string slice.
     #[inline]
     #[must_use]
-    pub(super) fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub(super) fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 /// Variable name.
@@ -76,9 +76,9 @@ impl<'a> VarName<'a> {
     /// The given string should be a valid variable name.
     #[inline]
     #[must_use]
-    pub(super) fn from_trusted(s: &'a str) -> Self {
-        Self(s)
-    }
+    pub(super) fn from_trusted(s: &'a str) -> Self { unreachable!() 
+
+}
 
     /// Creates a `VarName` from the string.
     ///
@@ -96,19 +96,19 @@ impl<'a> VarName<'a> {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn new(s: &'a str) -> Result<Self, Error> {
-        match validate_parser::validate_varname(s, 0) {
-            Ok(_) => Ok(Self::from_trusted(s)),
-            Err(e) => Err(e),
-        }
-    }
+    pub fn new(s: &'a str) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the varibale name.
     #[inline]
     #[must_use]
-    pub fn as_str(&self) -> &'a str {
-        self.0
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 /// Variable specifier.
@@ -124,16 +124,16 @@ impl<'a> VarSpec<'a> {
     /// Returns the varibale name.
     #[inline]
     #[must_use]
-    pub(super) fn name(&self) -> VarName<'a> {
-        self.name
-    }
+    pub(super) fn name(&self) -> VarName<'a> { unreachable!() 
+
+}
 
     /// Returns the modifier.
     #[inline]
     #[must_use]
-    pub(super) fn modifier(&self) -> Modifier {
-        self.modifier
-    }
+    pub(super) fn modifier(&self) -> Modifier { unreachable!() 
+
+}
 
     /// Parses the trusted varspec string.
     ///
@@ -141,31 +141,31 @@ impl<'a> VarSpec<'a> {
     ///
     /// May panic if the input is invalid.
     #[must_use]
-    pub(super) fn parse_trusted(s: &'a str) -> Self {
-        if let Some(varname) = s.strip_suffix('*') {
-            // `varname "*"`.
-            return Self {
-                name: VarName::from_trusted(varname),
-                modifier: Modifier::Explode,
-            };
-        }
-        // `varname ":" max-length` or `varname`.
-        match find_split_hole(s, b':') {
-            Some((varname, max_len)) => {
-                let max_len: u16 = max_len
-                    .parse()
-                    .expect("[precondition] the input should be valid `varspec`");
-                Self {
-                    name: VarName::from_trusted(varname),
-                    modifier: Modifier::MaxLen(max_len),
-                }
-            }
-            None => Self {
-                name: VarName(s),
-                modifier: Modifier::None,
-            },
-        }
-    }
+    pub(super) fn parse_trusted(s: &'a str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Variable list.
@@ -180,9 +180,9 @@ impl<'a> VarListStr<'a> {
     /// The given string should be a valid variable list.
     #[inline]
     #[must_use]
-    pub(super) fn new(s: &'a str) -> Self {
-        Self(s)
-    }
+    pub(super) fn new(s: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for VarListStr<'a> {
@@ -190,9 +190,9 @@ impl<'a> IntoIterator for VarListStr<'a> {
     type Item = (usize, VarSpec<'a>);
 
     #[inline]
-    fn into_iter(self) -> Self::IntoIter {
-        VarListIter { rest: self.0 }
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 /// Iterator of variable specs.
@@ -206,24 +206,24 @@ impl<'a> Iterator for VarListIter<'a> {
     /// A pair of the length of the varspec and the varspec itself.
     type Item = (usize, VarSpec<'a>);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match find_split_hole(self.rest, b',') {
-            Some((prefix, new_rest)) => {
-                self.rest = new_rest;
-                Some((prefix.len(), VarSpec::parse_trusted(prefix)))
-            }
-            None => {
-                if self.rest.is_empty() {
-                    None
-                } else {
-                    Some((
-                        self.rest.len(),
-                        VarSpec::parse_trusted(mem::take(&mut self.rest)),
-                    ))
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Variable modifier.
@@ -248,23 +248,23 @@ pub(super) enum MaybeOperator {
 
 impl MaybeOperator {
     /// Returns the operator for the given character.
-    pub(super) fn from_byte(b: u8) -> Option<Self> {
-        match b {
-            b'+' => Some(Self::Operator(Operator::Reserved)),
-            b'#' => Some(Self::Operator(Operator::Fragment)),
-            b'.' => Some(Self::Operator(Operator::Label)),
-            b'/' => Some(Self::Operator(Operator::PathSegments)),
-            b';' => Some(Self::Operator(Operator::PathParams)),
-            b'?' => Some(Self::Operator(Operator::FormQuery)),
-            b'&' => Some(Self::Operator(Operator::FormQueryCont)),
-            b'=' => Some(Self::Reserved(OperatorReservedForFuture::Equals)),
-            b',' => Some(Self::Reserved(OperatorReservedForFuture::Comma)),
-            b'!' => Some(Self::Reserved(OperatorReservedForFuture::Exclamation)),
-            b'@' => Some(Self::Reserved(OperatorReservedForFuture::AtSign)),
-            b'|' => Some(Self::Reserved(OperatorReservedForFuture::Pipe)),
-            _ => None,
-        }
-    }
+    pub(super) fn from_byte(b: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Working operator.
@@ -291,18 +291,18 @@ pub(super) enum Operator {
 impl Operator {
     /// Returns the operator for the given character.
     #[must_use]
-    pub(super) fn from_byte(b: u8) -> Option<Self> {
-        match b {
-            b'+' => Some(Self::Reserved),
-            b'#' => Some(Self::Fragment),
-            b'.' => Some(Self::Label),
-            b'/' => Some(Self::PathSegments),
-            b';' => Some(Self::PathParams),
-            b'?' => Some(Self::FormQuery),
-            b'&' => Some(Self::FormQueryCont),
-            _ => None,
-        }
-    }
+    pub(super) fn from_byte(b: u8) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the string length of the operator.
     #[inline]

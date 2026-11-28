@@ -10,51 +10,51 @@ use crate::{ANY_REGEX, DisplayFormat, FromStrFormat, FromStrRegex};
 pub use regex;
 
 #[track_caller]
-pub fn to_regex<T, E>(format: &dyn FromStrFormat<T, Err = E>) -> Option<String> {
-    let s = format.regex_pattern();
-    if s == ANY_REGEX { None } else { Some(s) }
+pub fn to_regex<T, E>(format: &dyn FromStrFormat<T, Err = E>) -> Option<String> { unreachable!() 
+
+
 }
 
 #[track_caller]
-pub fn to_ast<T, E>(format: &dyn FromStrFormat<T, Err = E>) -> Option<(String, Ast)> {
-    let s = format.regex_pattern();
-    if s == ANY_REGEX {
-        None
-    } else {
-        let ast = ast_from_str(&s);
-        Some((s, ast))
-    }
+pub fn to_ast<T, E>(format: &dyn FromStrFormat<T, Err = E>) -> Option<(String, Ast)> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[track_caller]
-fn ast_from_str(s: &str) -> Ast {
-    let Ok(mut ast) = regex_syntax::ast::parse::Parser::new().parse(s) else {
-        panic!("invalid regex: {s}")
-    };
-    let e = replace_ast(&mut ast, &mut |ast| {
-        if let Ast::Group(g) = ast {
-            match &g.kind {
-                GroupKind::CaptureIndex(_) => {
-                    g.kind = GroupKind::NonCapturing(Flags {
-                        span: g.span,
-                        items: vec![],
-                    });
-                }
-                GroupKind::CaptureName { name, .. } => {
-                    return Err(format!(
-                        "named capture group is not supported: `{}`",
-                        name.name
-                    ));
-                }
-                GroupKind::NonCapturing(_) => {}
-            }
-        }
-        Ok(true)
-    });
-    if let Err(e) = e {
-        panic!("{e}");
-    }
-    ast
+fn ast_from_str(s: &str) -> Ast { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub struct Parser {
@@ -107,32 +107,32 @@ impl Parser {
 }
 
 #[track_caller]
-pub fn build_regex(s: &str, with: &[(&str, Option<Ast>)]) -> Regex {
-    let with: HashMap<&str, &Ast> = with
-        .iter()
-        .filter_map(|(name, ast)| Some((*name, ast.as_ref()?)))
-        .collect();
-    let re = if with.is_empty() {
-        Cow::Borrowed(s)
-    } else {
-        let mut ast = regex_syntax::ast::parse::Parser::new().parse(s).unwrap();
-        let e = replace_ast(&mut ast, &mut |ast| {
-            if let Ast::Group(g) = ast {
-                if let GroupKind::CaptureName { name, .. } = &g.kind {
-                    if let Some(ast) = with.get(name.name.as_str()) {
-                        *g.ast = (*ast).clone();
-                        return Ok(false);
-                    }
-                }
-            }
-            Ok(true)
-        });
-        if let Err(e) = e {
-            panic!("{e}");
-        }
-        Cow::Owned(ast.to_string())
-    };
-    Regex::new(&re).unwrap()
+pub fn build_regex(s: &str, with: &[(&str, Option<Ast>)]) -> Regex { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn replace_asts(
@@ -172,16 +172,16 @@ type ReplaceAstResult<T = ()> = Result<T, String>;
 
 pub struct RegexInfer;
 impl<T: fmt::Display> DisplayFormat<T> for RegexInfer {
-    fn write(&self, f: &mut fmt::Formatter, value: &T) -> fmt::Result {
-        T::fmt(value, f)
-    }
+    fn write(&self, f: &mut fmt::Formatter, value: &T) -> fmt::Result { unreachable!() 
+
+}
 }
 impl<T: FromStrRegex> FromStrFormat<T> for RegexInfer {
     type Err = T::Err;
-    fn parse(&self, s: &str) -> core::result::Result<T, Self::Err> {
-        s.parse()
-    }
-    fn regex(&self) -> Option<String> {
-        Some(T::from_str_regex())
-    }
+    fn parse(&self, s: &str) -> core::result::Result<T, Self::Err> { unreachable!() 
+
+}
+    fn regex(&self) -> Option<String> { unreachable!() 
+
+}
 }

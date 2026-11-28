@@ -25,40 +25,40 @@ pub enum Incoming<'a> {
 
 impl Incoming<'_> {
 	/// Is this text or binary data?
-	pub fn is_data(&self) -> bool {
-		if let Incoming::Data(_) = self {
-			true
-		} else {
-			false
-		}
-	}
+	pub fn is_data(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Is this a PONG?
-	pub fn is_pong(&self) -> bool {
-		if let Incoming::Pong(_) = self {
-			true
-		} else {
-			false
-		}
-	}
+	pub fn is_pong(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Is this text data?
-	pub fn is_text(&self) -> bool {
-		if let Incoming::Data(d) = self {
-			d.is_text()
-		} else {
-			false
-		}
-	}
+	pub fn is_text(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Is this binary data?
-	pub fn is_binary(&self) -> bool {
-		if let Incoming::Data(d) = self {
-			d.is_binary()
-		} else {
-			false
-		}
-	}
+	pub fn is_binary(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -71,30 +71,30 @@ pub enum Data {
 
 impl Data {
 	/// Is this text data?
-	pub fn is_text(&self) -> bool {
-		if let Data::Text(_) = self {
-			true
-		} else {
-			false
-		}
-	}
+	pub fn is_text(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Is this binary data?
-	pub fn is_binary(&self) -> bool {
-		if let Data::Binary(_) = self {
-			true
-		} else {
-			false
-		}
-	}
+	pub fn is_binary(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// The length of data (number of bytes).
-	pub fn len(&self) -> usize {
-		match self {
-			Data::Text(n) => *n,
-			Data::Binary(n) => *n,
-		}
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 /// Wrapper type which restricts the length of its byte slice to 125 bytes.
@@ -106,9 +106,9 @@ pub struct ByteSlice125<'a>(&'a [u8]);
 pub struct SliceTooLarge(());
 
 impl fmt::Display for SliceTooLarge {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.write_str("Slice larger than 125 bytes")
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for SliceTooLarge {}

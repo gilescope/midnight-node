@@ -31,19 +31,19 @@ impl<T> Fragile<T> {
     /// will be anchored to the thread that created the object.  If the
     /// fragile wrapper type ends up being send from thread to thread
     /// only the original thread can interact with the value.
-    pub fn new(value: T) -> Self {
-        Fragile {
-            value: ManuallyDrop::new(value),
-            thread_id: thread::current().id(),
-        }
-    }
+    pub fn new(value: T) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the access is valid.
     ///
     /// This will be `false` if the value was sent to another thread.
-    pub fn is_valid(&self) -> bool {
-        thread::current().id() == self.thread_id
-    }
+    pub fn is_valid(&self) -> bool { unreachable!() 
+
+}
 
     #[inline(always)]
     #[track_caller]
@@ -60,28 +60,28 @@ impl<T> Fragile<T> {
     /// Panics if called from a different thread than the one where the
     /// original value was created.
     #[track_caller]
-    pub fn into_inner(self) -> T {
-        self.assert_thread();
+    pub fn into_inner(self) -> T { unreachable!() 
 
-        let mut this = ManuallyDrop::new(self);
 
-        // SAFETY: `this` is not accessed beyond this point, and because it's in a ManuallyDrop its
-        // destructor is not run.
-        unsafe { ManuallyDrop::take(&mut this.value) }
-    }
+
+
+
+
+
+}
 
     /// Consumes the `Fragile`, returning the wrapped value if successful.
     ///
     /// The wrapped value is returned if this is called from the same thread
     /// as the one where the original value was created, otherwise the
     /// [`Fragile`] is returned as `Err(self)`.
-    pub fn try_into_inner(self) -> Result<T, Self> {
-        if self.is_valid() {
-            Ok(self.into_inner())
-        } else {
-            Err(self)
-        }
-    }
+    pub fn try_into_inner(self) -> Result<T, Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Immutably borrows the wrapped value.
     ///
@@ -90,10 +90,10 @@ impl<T> Fragile<T> {
     /// Panics if the calling thread is not the one that wrapped the value.
     /// For a non-panicking variant, use [`try_get`](Self::try_get).
     #[track_caller]
-    pub fn get(&self) -> &T {
-        self.assert_thread();
-        &self.value
-    }
+    pub fn get(&self) -> &T { unreachable!() 
+
+
+}
 
     /// Mutably borrows the wrapped value.
     ///
@@ -102,76 +102,76 @@ impl<T> Fragile<T> {
     /// Panics if the calling thread is not the one that wrapped the value.
     /// For a non-panicking variant, use [`try_get_mut`](Self::try_get_mut).
     #[track_caller]
-    pub fn get_mut(&mut self) -> &mut T {
-        self.assert_thread();
-        &mut self.value
-    }
+    pub fn get_mut(&mut self) -> &mut T { unreachable!() 
+
+
+}
 
     /// Tries to immutably borrow the wrapped value.
     ///
     /// Returns `None` if the calling thread is not the one that wrapped the value.
-    pub fn try_get(&self) -> Result<&T, InvalidThreadAccess> {
-        if self.is_valid() {
-            Ok(&*self.value)
-        } else {
-            Err(InvalidThreadAccess)
-        }
-    }
+    pub fn try_get(&self) -> Result<&T, InvalidThreadAccess> { unreachable!() 
+
+
+
+
+
+}
 
     /// Tries to mutably borrow the wrapped value.
     ///
     /// Returns `None` if the calling thread is not the one that wrapped the value.
-    pub fn try_get_mut(&mut self) -> Result<&mut T, InvalidThreadAccess> {
-        if self.is_valid() {
-            Ok(&mut *self.value)
-        } else {
-            Err(InvalidThreadAccess)
-        }
-    }
+    pub fn try_get_mut(&mut self) -> Result<&mut T, InvalidThreadAccess> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> Drop for Fragile<T> {
     #[track_caller]
-    fn drop(&mut self) {
-        if mem::needs_drop::<T>() {
-            if self.is_valid() {
-                // SAFETY: `ManuallyDrop::drop` cannot be called after this point.
-                unsafe { ManuallyDrop::drop(&mut self.value) };
-            } else {
-                panic!("destructor of fragile object ran on wrong thread");
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<T> for Fragile<T> {
     #[inline]
-    fn from(t: T) -> Fragile<T> {
-        Fragile::new(t)
-    }
+    fn from(t: T) -> Fragile<T> { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Clone for Fragile<T> {
     #[inline]
     #[track_caller]
-    fn clone(&self) -> Fragile<T> {
-        Fragile::new(self.get().clone())
-    }
+    fn clone(&self) -> Fragile<T> { unreachable!() 
+
+}
 }
 
 impl<T: Default> Default for Fragile<T> {
     #[inline]
-    fn default() -> Fragile<T> {
-        Fragile::new(T::default())
-    }
+    fn default() -> Fragile<T> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq for Fragile<T> {
     #[inline]
     #[track_caller]
-    fn eq(&self, other: &Fragile<T>) -> bool {
-        *self.get() == *other.get()
-    }
+    fn eq(&self, other: &Fragile<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq> Eq for Fragile<T> {}
@@ -179,68 +179,68 @@ impl<T: Eq> Eq for Fragile<T> {}
 impl<T: PartialOrd> PartialOrd for Fragile<T> {
     #[inline]
     #[track_caller]
-    fn partial_cmp(&self, other: &Fragile<T>) -> Option<cmp::Ordering> {
-        self.get().partial_cmp(other.get())
-    }
+    fn partial_cmp(&self, other: &Fragile<T>) -> Option<cmp::Ordering> { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn lt(&self, other: &Fragile<T>) -> bool {
-        *self.get() < *other.get()
-    }
+    fn lt(&self, other: &Fragile<T>) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn le(&self, other: &Fragile<T>) -> bool {
-        *self.get() <= *other.get()
-    }
+    fn le(&self, other: &Fragile<T>) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn gt(&self, other: &Fragile<T>) -> bool {
-        *self.get() > *other.get()
-    }
+    fn gt(&self, other: &Fragile<T>) -> bool { unreachable!() 
+
+}
 
     #[inline]
     #[track_caller]
-    fn ge(&self, other: &Fragile<T>) -> bool {
-        *self.get() >= *other.get()
-    }
+    fn ge(&self, other: &Fragile<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Ord> Ord for Fragile<T> {
     #[inline]
     #[track_caller]
-    fn cmp(&self, other: &Fragile<T>) -> cmp::Ordering {
-        self.get().cmp(other.get())
-    }
+    fn cmp(&self, other: &Fragile<T>) -> cmp::Ordering { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Display> fmt::Display for Fragile<T> {
     #[track_caller]
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        fmt::Display::fmt(self.get(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for Fragile<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        match self.try_get() {
-            Ok(value) => f.debug_struct("Fragile").field("value", value).finish(),
-            Err(..) => {
-                struct InvalidPlaceholder;
-                impl fmt::Debug for InvalidPlaceholder {
-                    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                        f.write_str("<invalid thread>")
-                    }
-                }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
 
-                f.debug_struct("Fragile")
-                    .field("value", &InvalidPlaceholder)
-                    .finish()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // this type is sync because access can only ever happy from the same thread

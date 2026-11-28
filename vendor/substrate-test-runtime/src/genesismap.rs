@@ -160,23 +160,23 @@ impl GenesisStorageBuilder {
 	}
 }
 
-pub fn insert_genesis_block(storage: &mut Storage) -> sp_core::hash::H256 {
-	let child_roots = storage.children_default.iter().map(|(sk, child_content)| {
-		let state_root =
-			<<<crate::Block as BlockT>::Header as HeaderT>::Hashing as HashT>::trie_root(
-				child_content.data.clone().into_iter().collect(),
-				sp_runtime::StateVersion::V1,
-			);
-		(sk.clone(), state_root.encode())
-	});
-	// add child roots to storage
-	storage.top.extend(child_roots);
-	let state_root = <<<crate::Block as BlockT>::Header as HeaderT>::Hashing as HashT>::trie_root(
-		storage.top.clone().into_iter().collect(),
-		sp_runtime::StateVersion::V1,
-	);
-	let block: crate::Block = construct_genesis_block(state_root, StateVersion::V1);
-	let genesis_hash = block.header.hash();
+pub fn insert_genesis_block(storage: &mut Storage) -> sp_core::hash::H256 { unreachable!() 
 
-	genesis_hash
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

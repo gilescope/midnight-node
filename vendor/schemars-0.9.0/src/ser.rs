@@ -78,75 +78,75 @@ impl<'a> serde::Serializer for Serializer<'a> {
     fn collect_str<T>(self, _value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: Display + ?Sized,
-    {
-        Ok(self.generator.subschema_for::<&str>())
-    }
+    { unreachable!() 
+
+}
 
     fn collect_map<K, V, I>(self, iter: I) -> Result<Self::Ok, Self::Error>
     where
         K: serde::Serialize,
         V: serde::Serialize,
         I: IntoIterator<Item = (K, V)>,
-    {
-        let value_schema = iter
-            .into_iter()
-            .try_fold(None, |acc, (_, v)| {
-                if acc == Some(true.into()) {
-                    return Ok(acc);
-                }
+    { unreachable!() 
 
-                let schema = v.serialize(Serializer {
-                    generator: self.generator,
-                    include_title: false,
-                })?;
-                Ok(match &acc {
-                    None => Some(schema),
-                    Some(items) if items != &schema => Some(true.into()),
-                    _ => acc,
-                })
-            })?
-            .unwrap_or(true.into());
 
-        Ok(json_schema!({
-            "type": "object",
-            "additionalProperties": value_schema,
-        }))
-    }
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Ok(self.generator.subschema_for::<Value>())
-    }
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        self.serialize_none()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let mut schema = value.serialize(Serializer {
-            generator: self.generator,
-            include_title: false,
-        })?;
+    { unreachable!() 
 
-        allow_null(self.generator, &mut schema);
 
-        Ok(schema)
-    }
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Ok(self.generator.subschema_for::<()>())
-    }
+
+
+
+
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Ok(true.into())
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -155,16 +155,16 @@ impl<'a> serde::Serializer for Serializer<'a> {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let include_title = self.include_title;
-        let mut schema = value.serialize(self)?;
+    { unreachable!() 
 
-        if include_title && !name.is_empty() {
-            schema.ensure_object().insert("title".into(), name.into());
-        }
 
-        Ok(schema)
-    }
+
+
+
+
+
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -175,37 +175,37 @@ impl<'a> serde::Serializer for Serializer<'a> {
     ) -> Result<Self::Ok, Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        Ok(true.into())
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Ok(SerializeSeq {
-            generator: self.generator,
-            items: None,
-        })
-    }
+}
 
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Ok(SerializeTuple {
-            generator: self.generator,
-            items: Vec::with_capacity(len),
-            title: "",
-        })
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+
+
+
+}
+
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 
     fn serialize_tuple_struct(
         self,
         name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        let title = if self.include_title { name } else { "" };
-        Ok(SerializeTuple {
-            generator: self.generator,
-            items: Vec::with_capacity(len),
-            title,
-        })
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -213,32 +213,32 @@ impl<'a> serde::Serializer for Serializer<'a> {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Ok(self)
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Ok(SerializeMap {
-            generator: self.generator,
-            properties: Map::new(),
-            current_key: None,
-            title: "",
-        })
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_struct(
         self,
         name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        let title = if self.include_title { name } else { "" };
-        Ok(SerializeMap {
-            generator: self.generator,
-            properties: Map::new(),
-            current_key: None,
-            title,
-        })
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -246,9 +246,9 @@ impl<'a> serde::Serializer for Serializer<'a> {
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Ok(self)
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeTupleVariant for Serializer<'_> {
@@ -258,13 +258,13 @@ impl serde::ser::SerializeTupleVariant for Serializer<'_> {
     fn serialize_field<T>(&mut self, _value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        Ok(true.into())
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeStructVariant for Serializer<'_> {
@@ -274,13 +274,13 @@ impl serde::ser::SerializeStructVariant for Serializer<'_> {
     fn serialize_field<T>(&mut self, _key: &'static str, _value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        Ok(true.into())
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeSeq for SerializeSeq<'_> {
@@ -290,33 +290,33 @@ impl serde::ser::SerializeSeq for SerializeSeq<'_> {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        if self.items != Some(true.into()) {
-            let schema = value.serialize(Serializer {
-                generator: self.generator,
-                include_title: false,
-            })?;
-            match &self.items {
-                None => self.items = Some(schema),
-                Some(items) => {
-                    if items != &schema {
-                        self.items = Some(true.into());
-                    }
-                }
-            }
-        }
+    { unreachable!() 
 
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        let items = self.items.unwrap_or(true.into());
 
-        Ok(json_schema!({
-            "type": "array",
-            "items": items
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl serde::ser::SerializeTuple for SerializeTuple<'_> {
@@ -326,32 +326,32 @@ impl serde::ser::SerializeTuple for SerializeTuple<'_> {
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let schema = value.serialize(Serializer {
-            generator: self.generator,
-            include_title: false,
-        })?;
-        self.items.push(schema);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        let len = self.items.len();
-        let mut schema = json_schema!({
-            "type": "array",
-            "prefixItems": self.items,
-            "maxItems": len,
-            "minItems": len,
-        });
 
-        if !self.title.is_empty() {
-            schema
-                .ensure_object()
-                .insert("title".into(), self.title.into());
-        }
 
-        Ok(schema)
-    }
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl serde::ser::SerializeTupleStruct for SerializeTuple<'_> {
@@ -361,13 +361,13 @@ impl serde::ser::SerializeTupleStruct for SerializeTuple<'_> {
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        serde::ser::SerializeTuple::serialize_element(self, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        serde::ser::SerializeTuple::end(self)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl serde::ser::SerializeMap for SerializeMap<'_> {
@@ -377,47 +377,47 @@ impl serde::ser::SerializeMap for SerializeMap<'_> {
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        // FIXME this is too lenient - we should return an error if serde_json
-        // doesn't allow T to be a key of a map.
-        let json = serde_json::to_string(key)?;
-        self.current_key = Some(
-            json.trim_start_matches('"')
-                .trim_end_matches('"')
-                .to_string(),
-        );
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let key = self.current_key.take().unwrap_or_default();
-        let schema = value.serialize(Serializer {
-            generator: self.generator,
-            include_title: false,
-        })?;
-        self.properties.insert(key, schema.into());
+    { unreachable!() 
 
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        let mut schema = json_schema!({
-            "type": "object",
-            "properties": self.properties,
-        });
 
-        if !self.title.is_empty() {
-            schema
-                .ensure_object()
-                .insert("title".into(), self.title.into());
-        }
 
-        Ok(schema)
-    }
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl serde::ser::SerializeStruct for SerializeMap<'_> {
@@ -427,17 +427,17 @@ impl serde::ser::SerializeStruct for SerializeMap<'_> {
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: serde::Serialize + ?Sized,
-    {
-        let prop_schema = value.serialize(Serializer {
-            generator: self.generator,
-            include_title: false,
-        })?;
-        self.properties.insert(key.to_string(), prop_schema.into());
+    { unreachable!() 
 
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        serde::ser::SerializeMap::end(self)
-    }
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }

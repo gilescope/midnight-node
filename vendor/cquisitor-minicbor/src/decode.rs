@@ -44,22 +44,22 @@ pub trait Decode<'b, C>: Sized {
     /// NB: A type implementing `Decode` with an overriden `Decode::nil`
     /// method should also override `Encode::is_nil` if it implements `Encode`
     /// at all.
-    fn nil() -> Option<Self> {
-        None
-    }
+    fn nil() -> Option<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for alloc::boxed::Box<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        T::decode(d, ctx).map(alloc::boxed::Box::new)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'a, 'b: 'a, C> Decode<'b, C> for &'a str {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        d.str()
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -68,37 +68,37 @@ where
     T: alloc::borrow::ToOwned + ?Sized,
     T::Owned: Decode<'b, C>
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(alloc::borrow::Cow::Owned)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'b, C> Decode<'b, C> for alloc::string::String {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        d.str().map(alloc::string::String::from)
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'b, C> Decode<'b, C> for alloc::boxed::Box<str> {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        d.str().map(Into::into)
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for Option<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        if crate::data::Type::Null == d.datatype()? {
-            d.skip()?;
-            return Ok(None)
-        }
-        T::decode(d, ctx).map(Some)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
 
-    fn nil() -> Option<Self> {
-        Some(None)
-    }
+
+
+
+
+}
+
+    fn nil() -> Option<Self> { unreachable!() 
+
+}
 }
 
 impl<'b, C, T, E> Decode<'b, C> for Result<T, E>
@@ -106,18 +106,18 @@ where
     T: Decode<'b, C>,
     E: Decode<'b, C>
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(2) != d.array()? {
-            return Err(Error::message("expected enum (2-element array)").at(p))
-        }
-        let p = d.position();
-        match d.u32()? {
-            0 => T::decode(d, ctx).map(Ok),
-            1 => E::decode(d, ctx).map(Err),
-            n => Err(Error::unknown_variant(n).at(p))
-        }
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -125,14 +125,14 @@ impl<'b, C, T> Decode<'b, C> for alloc::collections::BinaryHeap<T>
 where
     T: Decode<'b, C> + Ord
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let iter: ArrayIterWithCtx<C, T> = d.array_iter_with(ctx)?;
-        let mut v = alloc::collections::BinaryHeap::new();
-        for x in iter {
-            v.push(x?)
-        }
-        Ok(v)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -141,14 +141,14 @@ where
     T: Decode<'b, C> + Eq + std::hash::Hash,
     S: std::hash::BuildHasher + std::default::Default
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let iter: ArrayIterWithCtx<C, T> = d.array_iter_with(ctx)?;
-        let mut v = std::collections::HashSet::default();
-        for x in iter {
-            v.insert(x?);
-        }
-        Ok(v)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -156,14 +156,14 @@ impl<'b, C, T> Decode<'b, C> for alloc::collections::BTreeSet<T>
 where
     T: Decode<'b, C> + Ord
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let iter: ArrayIterWithCtx<C, T> = d.array_iter_with(ctx)?;
-        let mut v = alloc::collections::BTreeSet::new();
-        for x in iter {
-            v.insert(x?);
-        }
-        Ok(v)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -173,15 +173,15 @@ where
     V: Decode<'b, C>,
     S: std::hash::BuildHasher + std::default::Default
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let mut m = std::collections::HashMap::default();
-        let iter: MapIterWithCtx<C, K, V> = d.map_iter_with(ctx)?;
-        for x in iter {
-            let (k, v) = x?;
-            m.insert(k, v);
-        }
-        Ok(m)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -190,41 +190,41 @@ where
     K: Decode<'b, C> + Eq + Ord,
     V: Decode<'b, C>
 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let mut m = alloc::collections::BTreeMap::new();
-        let iter: MapIterWithCtx<C, K, V> = d.map_iter_with(ctx)?;
-        for x in iter {
-            let (k, v) = x?;
-            m.insert(k, v);
-        }
-        Ok(m)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'b, C, T> Decode<'b, C> for core::marker::PhantomData<T> {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(0) != d.array()? {
-            return Err(Error::message("expected phantom data, i.e. an empty array").at(p))
-        }
-        Ok(core::marker::PhantomData)
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C> Decode<'b, C> for () {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(0) != d.array()? {
-            return Err(Error::message("expected unit, i.e. an empty array").at(p))
-        }
-        Ok(())
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::num::Wrapping<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(core::num::Wrapping)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(target_pointer_width = "32")]
@@ -256,9 +256,9 @@ impl<'b, C> Decode<'b, C> for isize {
 }
 
 impl<'b, C> Decode<'b, C> for crate::data::Int {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        d.int()
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 macro_rules! decode_basic {
@@ -466,187 +466,187 @@ macro_rules! decode_fields {
 }
 
 impl<'b, C> Decode<'b, C> for core::time::Duration {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 secs  => u64 ; "Duration::secs"
-            1 nanos => u32 ; "Duration::nanos"
-        }
-        Ok(core::time::Duration::new(secs, nanos))
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::time::SystemTime {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        std::time::UNIX_EPOCH
-            .checked_add(d.decode_with(ctx)?)
-            .ok_or_else(|| Error::message("duration value can not represent system time").at(p))
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::cell::Cell<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(core::cell::Cell::new)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::cell::RefCell<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(core::cell::RefCell::new)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a, 'b: 'a, C> Decode<'b, C> for &'a std::path::Path {
-    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> {
-        d.str().map(std::path::Path::new)
-    }
+    fn decode(d: &mut Decoder<'b>, _: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for Box<std::path::Path> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(std::path::PathBuf::into_boxed_path)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::path::PathBuf {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        d.decode_with(ctx).map(std::path::Path::to_path_buf)
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::IpAddr {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(2) != d.array()? {
-            return Err(Error::message("expected enum (2-element array)").at(p))
-        }
-        let p = d.position();
-        match d.u32()? {
-            0 => Ok(std::net::Ipv4Addr::decode(d, ctx)?.into()),
-            1 => Ok(std::net::Ipv6Addr::decode(d, ctx)?.into()),
-            n => Err(Error::unknown_variant(n).at(p))
-        }
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::Ipv4Addr {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let octets: crate::bytes::ByteArray<4> = Decode::decode(d, ctx)?;
-        Ok(<[u8; 4]>::from(octets).into())
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::Ipv6Addr {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let octets: crate::bytes::ByteArray<16> = Decode::decode(d, ctx)?;
-        Ok(<[u8; 16]>::from(octets).into())
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::SocketAddr {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(2) != d.array()? {
-            return Err(Error::message("expected enum (2-element array)").at(p))
-        }
-        let p = d.position();
-        match d.u32()? {
-            0 => Ok(std::net::SocketAddrV4::decode(d, ctx)?.into()),
-            1 => Ok(std::net::SocketAddrV6::decode(d, ctx)?.into()),
-            n => Err(Error::unknown_variant(n).at(p))
-        }
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::SocketAddrV4 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 ip   => std::net::Ipv4Addr ; "SocketAddrV4::ip"
-            1 port => u16                ; "SocketAddrV4::port"
-        }
-        Ok(std::net::SocketAddrV4::new(ip, port))
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'b, C> Decode<'b, C> for std::net::SocketAddrV6 {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 ip   => std::net::Ipv6Addr ; "SocketAddrV6::ip"
-            1 port => u16                ; "SocketAddrV6::port"
-        }
-        Ok(std::net::SocketAddrV6::new(ip, port, 0, 0))
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b,C > for core::ops::Range<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 start => T ; "Range::start"
-            1 end   => T ; "Range::end"
-        }
-        Ok(core::ops::Range { start, end })
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::ops::RangeFrom<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 start => T ; "RangeFrom::start"
-        }
-        Ok(core::ops::RangeFrom { start })
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::ops::RangeTo<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 end => T ; "RangeTo::end"
-        }
-        Ok(core::ops::RangeTo { end })
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::ops::RangeToInclusive<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 end => T ; "RangeToInclusive::end"
-        }
-        Ok(core::ops::RangeToInclusive { end })
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::ops::RangeInclusive<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        decode_fields! { d ctx |
-            0 start => T ; "RangeInclusive::start"
-            1 end   => T ; "RangeInclusive::end"
-        }
-        Ok(core::ops::RangeInclusive::new(start, end))
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T: Decode<'b, C>> Decode<'b, C> for core::ops::Bound<T> {
-    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> {
-        let p = d.position();
-        if Some(2) != d.array()? {
-            return Err(Error::message("expected enum (2-element array)").at(p))
-        }
-        let p = d.position();
-        match d.u32()? {
-            0 => d.decode_with(ctx).map(core::ops::Bound::Included),
-            1 => d.decode_with(ctx).map(core::ops::Bound::Excluded),
-            2 => d.skip().map(|_| core::ops::Bound::Unbounded),
-            n => Err(Error::unknown_variant(n).at(p))
-        }
-    }
+    fn decode(d: &mut Decoder<'b>, ctx: &mut C) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -33,9 +33,9 @@ mod private {
         }
 
         /// Sets the maximum size to enforce
-        pub(super) fn set_max_size(&mut self, max: u16) {
-            self.max_size = max as usize;
-        }
+        pub(super) fn set_max_size(&mut self, max: u16) { unreachable!() 
+
+}
 
         pub(super) fn write(&mut self, offset: usize, data: &[u8]) -> ProtoResult<()> {
             debug_assert!(offset <= self.buffer.len());
@@ -83,9 +83,9 @@ mod private {
         }
 
         /// Returns a reference to the internal buffer
-        pub(super) fn into_bytes(self) -> &'a Vec<u8> {
-            self.buffer
-        }
+        pub(super) fn into_bytes(self) -> &'a Vec<u8> { unreachable!() 
+
+}
     }
 }
 
@@ -110,9 +110,9 @@ impl<'a> BinEncoder<'a> {
     /// # Arguments
     ///
     /// * `mode` - In Signing mode, canonical forms of all data are encoded, otherwise format matches the source form
-    pub fn with_mode(buf: &'a mut Vec<u8>, mode: EncodeMode) -> Self {
-        Self::with_offset(buf, 0, mode)
-    }
+    pub fn with_mode(buf: &'a mut Vec<u8>, mode: EncodeMode) -> Self { unreachable!() 
+
+}
 
     /// Begins the encoder at the given offset
     ///
@@ -145,14 +145,14 @@ impl<'a> BinEncoder<'a> {
     /// DNS message lens must be smaller than u16::max_value due to hard limits in the protocol
     ///
     /// *this method will move to the constructor in a future release*
-    pub fn set_max_size(&mut self, max: u16) {
-        self.buffer.set_max_size(max);
-    }
+    pub fn set_max_size(&mut self, max: u16) { unreachable!() 
+
+}
 
     /// Returns a reference to the internal buffer
-    pub fn into_bytes(self) -> &'a Vec<u8> {
-        self.buffer.into_bytes()
-    }
+    pub fn into_bytes(self) -> &'a Vec<u8> { unreachable!() 
+
+}
 
     /// Returns the length of the buffer
     pub fn len(&self) -> usize {
@@ -160,9 +160,9 @@ impl<'a> BinEncoder<'a> {
     }
 
     /// Returns `true` if the buffer is empty
-    pub fn is_empty(&self) -> bool {
-        self.buffer.buffer().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the current offset into the buffer
     pub fn offset(&self) -> usize {
@@ -352,10 +352,10 @@ impl<'a> BinEncoder<'a> {
         'e: 'r,
         I: Iterator<Item = &'r &'e E>,
         E: 'r + 'e + BinEncodable,
-    {
-        let mut iter = iter.cloned();
-        self.emit_iter(&mut iter)
-    }
+    { unreachable!() 
+
+
+}
 
     /// emits all items in the iterator, return the number emitted
     #[allow(clippy::needless_return)]

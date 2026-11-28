@@ -9,17 +9,17 @@ pub struct CloneBuildHasher<H: Hasher + Clone> {
 
 impl<H: Hasher + Clone> CloneBuildHasher<H> {
     #[allow(dead_code)]
-    fn new(hasher: H) -> Self {
-        Self { hasher }
-    }
+    fn new(hasher: H) -> Self { unreachable!() 
+
+}
 }
 
 impl<H: Hasher + Clone> BuildHasher for CloneBuildHasher<H> {
     type Hasher = H;
     #[inline]
-    fn build_hasher(&self) -> Self::Hasher {
-        self.hasher.clone()
-    }
+    fn build_hasher(&self) -> Self::Hasher { unreachable!() 
+
+}
 }
 
 /// The default hasher for `BloomFilter`.
@@ -29,11 +29,11 @@ impl<H: Hasher + Clone> BuildHasher for CloneBuildHasher<H> {
 pub type DefaultHasher = CloneBuildHasher<RandomDefaultHasher>;
 
 impl DefaultHasher {
-    pub fn seeded(seed: &[u8; 16]) -> Self {
-        Self {
-            hasher: RandomDefaultHasher::seeded(seed),
-        }
-    }
+    pub fn seeded(seed: &[u8; 16]) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -42,95 +42,95 @@ pub struct RandomDefaultHasher(SipHasher13);
 
 impl RandomDefaultHasher {
     #[inline]
-    pub fn seeded(seed: &[u8; 16]) -> Self {
-        Self(SipHasher13::new_with_key(seed))
-    }
+    pub fn seeded(seed: &[u8; 16]) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for RandomDefaultHasher {
     #[inline]
-    fn default() -> Self {
-        #[cfg(not(feature = "rand"))]
-        {
-            use foldhash::fast::RandomState;
+    fn default() -> Self { unreachable!() 
 
-            // create two random states
-            let state_a = RandomState::default();
-            let state_b = RandomState::default();
 
-            // combine the two random states into a single 128-bit seed
-            let low = state_a.build_hasher().finish() as u128;
-            let high = state_b.build_hasher().finish() as u128;
 
-            Self::seeded(&((high << 64) | low).to_ne_bytes())
-        }
-        #[cfg(feature = "rand")]
-        {
-            let mut seed = [0u8; 16];
-            use rand::RngCore;
-            rand::rng().fill_bytes(&mut seed);
-            Self::seeded(&seed)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Hasher for RandomDefaultHasher {
     #[inline]
-    fn finish(&self) -> u64 {
-        self.0.finish()
-    }
+    fn finish(&self) -> u64 { unreachable!() 
+
+}
     #[inline]
-    fn write(&mut self, bytes: &[u8]) {
-        self.0.write(bytes)
-    }
+    fn write(&mut self, bytes: &[u8]) { unreachable!() 
+
+}
     #[inline]
-    fn write_u8(&mut self, i: u8) {
-        self.0.write_u8(i)
-    }
+    fn write_u8(&mut self, i: u8) { unreachable!() 
+
+}
     #[inline]
-    fn write_u16(&mut self, i: u16) {
-        self.0.write_u16(i)
-    }
+    fn write_u16(&mut self, i: u16) { unreachable!() 
+
+}
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.0.write_u32(i)
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
     #[inline]
-    fn write_u64(&mut self, i: u64) {
-        self.0.write_u64(i)
-    }
+    fn write_u64(&mut self, i: u64) { unreachable!() 
+
+}
     #[inline]
-    fn write_u128(&mut self, i: u128) {
-        self.0.write_u128(i)
-    }
+    fn write_u128(&mut self, i: u128) { unreachable!() 
+
+}
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.0.write_usize(i)
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
     #[inline]
-    fn write_i8(&mut self, i: i8) {
-        self.0.write_i8(i)
-    }
+    fn write_i8(&mut self, i: i8) { unreachable!() 
+
+}
     #[inline]
-    fn write_i16(&mut self, i: i16) {
-        self.0.write_i16(i)
-    }
+    fn write_i16(&mut self, i: i16) { unreachable!() 
+
+}
     #[inline]
-    fn write_i32(&mut self, i: i32) {
-        self.0.write_i32(i)
-    }
+    fn write_i32(&mut self, i: i32) { unreachable!() 
+
+}
     #[inline]
-    fn write_i64(&mut self, i: i64) {
-        self.0.write_i64(i)
-    }
+    fn write_i64(&mut self, i: i64) { unreachable!() 
+
+}
     #[inline]
-    fn write_i128(&mut self, i: i128) {
-        self.0.write_i128(i)
-    }
+    fn write_i128(&mut self, i: i128) { unreachable!() 
+
+}
     #[inline]
-    fn write_isize(&mut self, i: isize) {
-        self.0.write_isize(i)
-    }
+    fn write_isize(&mut self, i: isize) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -195,18 +195,18 @@ impl DoubleHasher {
     ///
     /// This strategy is a modified version of <https://www.eecs.harvard.edu/~michaelm/postscripts/rsa2008.pdf>.
     #[inline]
-    pub(crate) fn new(h1: u64) -> Self {
-        // 0xffff_ffff_ffff_ffff / 0x517c_c1b7_2722_0a95 = π
-        let h2 = h1.wrapping_mul(0x51_7c_c1_b7_27_22_0a_95);
-        Self { h1, h2 }
-    }
+    pub(crate) fn new(h1: u64) -> Self { unreachable!() 
+
+
+
+}
 
     /// "Double hashing" produces a new hash efficiently from two orignal hashes.
     ///
     /// Modified from <https://www.eecs.harvard.edu/~michaelm/postscripts/rsa2008.pdf>.
     #[inline]
-    pub(crate) fn next(&mut self) -> u64 {
-        self.h1 = self.h1.rotate_left(5).wrapping_add(self.h2);
-        self.h1
-    }
+    pub(crate) fn next(&mut self) -> u64 { unreachable!() 
+
+
+}
 }

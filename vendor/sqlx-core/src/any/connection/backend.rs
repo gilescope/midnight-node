@@ -47,9 +47,9 @@ pub trait AnyConnectionBackend: std::any::Any + Debug + Send + 'static {
     /// - Level 0: No active transaction.
     /// - Level 1: A transaction is active.
     /// - Level 2 or higher: A transaction is active and one or more SAVEPOINTs have been created within it.
-    fn get_transaction_depth(&self) -> usize {
-        unimplemented!("get_transaction_depth() is not implemented for this backend. This is a provided method to avoid a breaking change, but it will become a required method in version 0.9 and later.");
-    }
+    fn get_transaction_depth(&self) -> usize { unreachable!() 
+
+}
 
     /// Checks if the connection is currently in a transaction.
     ///
@@ -57,20 +57,20 @@ pub trait AnyConnectionBackend: std::any::Any + Debug + Send + 'static {
     /// indicating that a transaction is active. It returns `false` if the transaction depth is 0,
     /// meaning no transaction is active.
     #[inline]
-    fn is_in_transaction(&self) -> bool {
-        self.get_transaction_depth() != 0
-    }
+    fn is_in_transaction(&self) -> bool { unreachable!() 
+
+}
 
     /// The number of statements currently cached in the connection.
-    fn cached_statements_size(&self) -> usize {
-        0
-    }
+    fn cached_statements_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Removes all statements from the cache, closing them on the server if
     /// needed.
-    fn clear_cached_statements(&mut self) -> BoxFuture<'_, crate::Result<()>> {
-        Box::pin(async move { Ok(()) })
-    }
+    fn clear_cached_statements(&mut self) -> BoxFuture<'_, crate::Result<()>> { unreachable!() 
+
+}
 
     /// Forward to [`Connection::shrink_buffers()`].
     ///
@@ -84,15 +84,15 @@ pub trait AnyConnectionBackend: std::any::Any + Debug + Send + 'static {
     fn should_flush(&self) -> bool;
 
     #[cfg(feature = "migrate")]
-    fn as_migrate(&mut self) -> crate::Result<&mut (dyn crate::migrate::Migrate + Send + 'static)> {
-        Err(crate::Error::Configuration(
-            format!(
-                "{} driver does not support migrations or `migrate` feature was not enabled",
-                self.name()
-            )
-            .into(),
-        ))
-    }
+    fn as_migrate(&mut self) -> crate::Result<&mut (dyn crate::migrate::Migrate + Send + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fetch_many<'q>(
         &'q mut self,

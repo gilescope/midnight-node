@@ -55,15 +55,15 @@ static IN_A_CONTAINER: OnceCell<bool> = OnceCell::const_new();
 type BuildLockMap = Mutex<HashMap<String, Arc<Mutex<()>>>>;
 static BUILD_LOCKS: OnceCell<BuildLockMap> = OnceCell::const_new();
 
-async fn get_build_lock(descriptor: &str) -> Arc<Mutex<()>> {
-    let locks = BUILD_LOCKS
-        .get_or_init(|| async { Mutex::new(HashMap::new()) })
-        .await;
+async fn get_build_lock(descriptor: &str) -> Arc<Mutex<()>> { unreachable!() 
 
-    let mut map = locks.lock().await;
-    map.entry(descriptor.to_string())
-        .or_insert_with(|| Arc::new(Mutex::new(())))
-        .clone()
+
+
+
+
+
+
+
 }
 
 // See https://github.com/docker/docker/blob/a9fa38b1edf30b23cae3eade0be48b3d4b1de14b/daemon/initlayer/setup_unix.go#L25
@@ -206,22 +206,22 @@ impl Client {
         &self,
         label_key: &str,
         label_value: &str,
-    ) -> Result<Vec<bollard::models::ContainerSummary>, ClientError> {
-        let filters = HashMap::from([(
-            "label".to_string(),
-            vec![format!("{}={}", label_key, label_value)],
-        )]);
+    ) -> Result<Vec<bollard::models::ContainerSummary>, ClientError> { unreachable!() 
 
-        let options = ListContainersOptionsBuilder::new()
-            .all(true)
-            .filters(&filters)
-            .build();
 
-        self.bollard
-            .list_containers(Some(options))
-            .await
-            .map_err(ClientError::ListContainers)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) async fn rm(&self, id: &str) -> Result<(), ClientError> {
         self.bollard
@@ -252,26 +252,26 @@ impl Client {
             .map_err(ClientError::StopContainer)
     }
 
-    pub(crate) async fn start(&self, id: &str) -> Result<(), ClientError> {
-        self.bollard
-            .start_container(id, None::<StartContainerOptions>)
-            .await
-            .map_err(ClientError::Init)
-    }
+    pub(crate) async fn start(&self, id: &str) -> Result<(), ClientError> { unreachable!() 
 
-    pub(crate) async fn pause(&self, id: &str) -> Result<(), ClientError> {
-        self.bollard
-            .pause_container(id)
-            .await
-            .map_err(ClientError::PauseContainer)
-    }
 
-    pub(crate) async fn unpause(&self, id: &str) -> Result<(), ClientError> {
-        self.bollard
-            .unpause_container(id)
-            .await
-            .map_err(ClientError::UnpauseContainer)
-    }
+
+
+}
+
+    pub(crate) async fn pause(&self, id: &str) -> Result<(), ClientError> { unreachable!() 
+
+
+
+
+}
+
+    pub(crate) async fn unpause(&self, id: &str) -> Result<(), ClientError> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) async fn exec(
         &self,
@@ -382,12 +382,12 @@ impl Client {
     }
 
     /// Inspects a network
-    pub(crate) async fn inspect_network(&self, name: &str) -> Result<NetworkInspect, ClientError> {
-        self.bollard
-            .inspect_network(name, Some(InspectNetworkOptionsBuilder::new().build()))
-            .await
-            .map_err(ClientError::InspectNetwork)
-    }
+    pub(crate) async fn inspect_network(&self, name: &str) -> Result<NetworkInspect, ClientError> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) async fn create_container(
         &self,
@@ -439,21 +439,21 @@ impl Client {
     ) -> Result<T::Output, ClientError>
     where
         T: CopyFileFromContainer,
-    {
-        let container_id = container_id.as_ref();
-        let options = DownloadFromContainerOptionsBuilder::new()
-            .path(container_path.as_ref())
-            .build();
+    { unreachable!() 
 
-        let stream = self
-            .bollard
-            .download_from_container(container_id, Some(options))
-            .map_err(io::Error::other);
-        let reader = StreamReader::new(stream);
-        Self::extract_file_entry(reader, target)
-            .await
-            .map_err(ClientError::CopyFromContainerError)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn extract_file_entry<R, T>(
         reader: R,
@@ -462,161 +462,161 @@ impl Client {
     where
         R: AsyncRead + Unpin,
         T: CopyFileFromContainer,
-    {
-        let mut archive = AsyncTarArchive::new(reader);
-        let entries = archive.entries().map_err(CopyFromContainerError::Io)?;
+    { unreachable!() 
 
-        pin_mut!(entries);
 
-        while let Some(entry) = entries
-            .try_next()
-            .await
-            .map_err(CopyFromContainerError::Io)?
-        {
-            match entry.header().entry_type() {
-                EntryType::GNULongName
-                | EntryType::GNULongLink
-                | EntryType::XGlobalHeader
-                | EntryType::XHeader
-                | EntryType::GNUSparse => continue, // skip metadata entries
-                EntryType::Directory => return Err(CopyFromContainerError::IsDirectory),
-                EntryType::Regular | EntryType::Continuous => {
-                    return target.copy_from_reader(entry).await
-                }
-                et => return Err(CopyFromContainerError::UnsupportedEntry(et)),
-            }
-        }
 
-        Err(CopyFromContainerError::EmptyArchive)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) async fn container_is_running(
         &self,
         container_id: &str,
-    ) -> Result<bool, ClientError> {
-        let options = InspectContainerOptionsBuilder::new().size(false).build();
-        let container_info = self
-            .bollard
-            .inspect_container(container_id, Some(options))
-            .await
-            .map_err(ClientError::InspectContainer)?;
+    ) -> Result<bool, ClientError> { unreachable!() 
 
-        if let Some(state) = container_info.state {
-            Ok(state.running.unwrap_or_default())
-        } else {
-            Ok(false)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) async fn container_exit_code(
         &self,
         container_id: &str,
-    ) -> Result<Option<i64>, ClientError> {
-        let options = InspectContainerOptionsBuilder::new().size(false).build();
-        let container_info = self
-            .bollard
-            .inspect_container(container_id, Some(options))
-            .await
-            .map_err(ClientError::InspectContainer)?;
+    ) -> Result<Option<i64>, ClientError> { unreachable!() 
 
-        let Some(state) = container_info.state else {
-            return Ok(None);
-        };
-        if state.running == Some(true) {
-            return Ok(None);
-        }
-        Ok(state.exit_code)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) async fn build_image(
         &self,
         descriptor: &str,
         build_context: &CopyToContainerCollection,
         options: crate::core::build::build_options::BuildImageOptions,
-    ) -> Result<(), ClientError> {
-        if options.skip_if_exists {
-            let lock = get_build_lock(descriptor).await;
-            let _guard = lock.lock().await;
+    ) -> Result<(), ClientError> { unreachable!() 
 
-            match self.bollard.inspect_image(descriptor).await {
-                Ok(_) => {
-                    log::info!("Image '{}' already exists, skipping build", descriptor);
-                    return Ok(());
-                }
-                Err(BollardError::DockerResponseServerError {
-                    status_code: 404, ..
-                }) => {
-                    log::info!("Image '{}' not found, proceeding with build", descriptor);
-                }
-                Err(err) => {
-                    log::warn!(
-                        "Failed to inspect image '{}': {:?}, proceeding with build",
-                        descriptor,
-                        err
-                    );
-                }
-            }
 
-            self.build_image_impl(descriptor, build_context, options)
-                .await
-        } else {
-            self.build_image_impl(descriptor, build_context, options)
-                .await
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn build_image_impl(
         &self,
         descriptor: &str,
         build_context: &CopyToContainerCollection,
         options: crate::core::build::build_options::BuildImageOptions,
-    ) -> Result<(), ClientError> {
-        let tar = build_context
-            .tar()
-            .await
-            .map_err(ClientError::CopyToContainerError)?;
+    ) -> Result<(), ClientError> { unreachable!() 
 
-        let session = ULID::now().encode();
 
-        let mut builder = BuildImageOptionsBuilder::new()
-            .dockerfile("Dockerfile")
-            .t(descriptor)
-            .rm(true)
-            .nocache(options.no_cache)
-            .version(BuilderVersion::BuilderBuildKit)
-            .session(session.as_str());
 
-        if !options.build_args.is_empty() {
-            builder = builder.buildargs(&options.build_args);
-        }
 
-        let build_options = builder.build();
 
-        let credentials = None;
 
-        let mut building =
-            self.bollard
-                .build_image(build_options, credentials, Some(body_full(tar)));
 
-        while let Some(result) = building.next().await {
-            match result {
-                Ok(r) => {
-                    if let Some(s) = r.stream {
-                        log::info!("{}", s);
-                    }
-                }
-                Err(err) => {
-                    log::error!("{:?}", err);
-                    return Err(ClientError::BuildImage {
-                        descriptor: descriptor.into(),
-                        err,
-                    });
-                }
-            };
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) async fn pull_image(
         &self,
@@ -779,56 +779,56 @@ impl Client {
         name: Option<&str>,
         network: Option<&str>,
         labels: &HashMap<String, String>,
-    ) -> Result<Option<ContainerInfo>, ClientError> {
-        use bollard::models::ContainerSummaryStateEnum;
-        let filters = [
-            name.map(|value| ("name".to_string(), vec![value.to_string()])),
-            network.map(|value| ("network".to_string(), vec![value.to_string()])),
-            Some((
-                "label".to_string(),
-                labels
-                    .iter()
-                    .map(|(key, value)| format!("{key}={value}"))
-                    .collect(),
-            )),
-        ]
-        .into_iter()
-        .flatten()
-        .collect::<HashMap<_, _>>();
+    ) -> Result<Option<ContainerInfo>, ClientError> { unreachable!() 
 
-        let options = ListContainersOptionsBuilder::new()
-            .all(true)
-            .size(false)
-            .filters(&filters)
-            .build();
 
-        let containers = self
-            .bollard
-            .list_containers(Some(options))
-            .await
-            .map_err(ClientError::ListContainers)?;
 
-        if containers.len() > 1 {
-            log::warn!(
-                "Found {} containers matching filters: {:?}",
-                containers.len(),
-                filters
-            );
-        }
 
-        Ok(containers
-            .into_iter()
-            // Use `max_by_key()` instead of `next()` to ensure we're
-            // returning the id of most recently created container.
-            .max_by_key(|container| container.created.unwrap_or(i64::MIN))
-            .and_then(|container| {
-                container.id.map(|id| {
-                    let is_running =
-                        matches!(container.state, Some(ContainerSummaryStateEnum::RUNNING));
-                    ContainerInfo { id, is_running }
-                })
-            }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<BS> From<BS> for LogStream

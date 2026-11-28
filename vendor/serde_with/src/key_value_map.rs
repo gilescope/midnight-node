@@ -163,9 +163,9 @@ where
     fn serialize_as<S>(source: &Vec<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        <Vec<TAs>>::serialize_as(source, SeqAsMapSerializer(serializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T, TAs> DeserializeAs<'de, Vec<T>> for KeyValueMap<TAs>
@@ -175,36 +175,36 @@ where
     fn deserialize_as<D>(deserializer: D) -> Result<Vec<T>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct KeyValueMapVisitor<T, TAs> {
-            is_human_readable: bool,
-            phantom: PhantomData<(T, TAs)>,
-        }
+    { unreachable!() 
 
-        impl<'de, T, TAs> Visitor<'de> for KeyValueMapVisitor<T, TAs>
-        where
-            TAs: DeserializeAs<'de, T>,
-        {
-            type Value = Vec<T>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a map")
-            }
 
-            fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
-                <Vec<TAs>>::deserialize_as(SeqDeserializer {
-                    delegate: map,
-                    is_human_readable: self.is_human_readable,
-                })
-            }
-        }
 
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_map(KeyValueMapVisitor::<T, TAs> {
-            is_human_readable,
-            phantom: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // TODO Replace this with a const generic string once adt_const_params is stable.
@@ -235,101 +235,101 @@ where
     type SerializeStruct = Impossible<S::Ok, S::Error>;
     type SerializeStructVariant = Impossible<S::Ok, S::Error>;
 
-    fn is_human_readable(&self) -> bool {
-        self.0.is_human_readable()
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
+
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -338,9 +338,9 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -351,31 +351,31 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        let is_human_readable = self.0.is_human_readable();
-        self.0
-            .serialize_map(len)
-            .map(|delegate| SerializeSeqElement {
-                delegate,
-                is_human_readable,
-            })
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -383,21 +383,21 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -405,9 +405,9 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Serialize a single element but turn the sequence into a map logic.
@@ -430,17 +430,17 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        value.serialize(ElementAsKeyValueSerializer {
-            delegate: &mut self.delegate,
-            is_human_readable: self.is_human_readable,
-        })?;
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.end()
-    }
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 struct ElementAsKeyValueSerializer<'a, M> {
@@ -463,101 +463,101 @@ where
     type SerializeStruct = KeyValueStructSerializer<'a, M>;
     type SerializeStructVariant = Impossible<Self::Ok, Self::Error>;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
+
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+}
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -566,9 +566,9 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -579,41 +579,41 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Ok(KeyValueSeqSerializer {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            content: utils::vec_with_capacity_cautious(Some(len.unwrap_or(17).saturating_sub(1))),
-            key: None,
-        })
-    }
+}
 
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Ok(KeyValueTupleSerializer {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            content: utils::vec_with_capacity_cautious(Some(len.saturating_sub(1))),
-            key: None,
-        })
-    }
+    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
+
+    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     fn serialize_tuple_struct(
         self,
         name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Ok(KeyValueTupleStructSerializer {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            name,
-            content: utils::vec_with_capacity_cautious(Some(len.saturating_sub(1))),
-            key: None,
-        })
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -621,34 +621,34 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Ok(KeyValueMapSerializer {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            content: utils::vec_with_capacity_cautious(Some(len.unwrap_or(17).saturating_sub(1))),
-            next_is_magic_key: false,
-            key: None,
-            tmp: None,
-        })
-    }
+}
+
+    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn serialize_struct(
         self,
         name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        Ok(KeyValueStructSerializer {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            name,
-            content: utils::vec_with_capacity_cautious(Some(len.saturating_sub(1))),
-            key: None,
-        })
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -656,9 +656,9 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Err(SerError::custom("wrong type for KeyValueMap"))
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Serialize a sequence to a key and value pair of a map.
@@ -681,25 +681,25 @@ where
     fn serialize_element<T>(&mut self, element: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        let element: SerContent =
-            element.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if self.key.is_none() {
-            self.key = Some(element);
-            return Ok(());
-        }
-        self.content.push(element);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        if let Some(key) = self.key {
-            self.delegate
-                .serialize_entry(&key, &SerContent::Seq(self.content))
-        } else {
-            Err(SerError::custom("missing value for `$key$` field"))
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize a tuple to a key and value pair of a map.
@@ -722,25 +722,25 @@ where
     fn serialize_element<T>(&mut self, element: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        let element: SerContent =
-            element.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if self.key.is_none() {
-            self.key = Some(element);
-            return Ok(());
-        }
-        self.content.push(element);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        if let Some(key) = self.key {
-            self.delegate
-                .serialize_entry(&key, &SerContent::Tuple(self.content))
-        } else {
-            Err(SerError::custom("missing value for `$key$` field"))
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize a tuple struct to a key and value pair of a map.
@@ -764,24 +764,24 @@ where
     fn serialize_field<T>(&mut self, field: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        let field: SerContent = field.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if self.key.is_none() {
-            self.key = Some(field);
-            return Ok(());
-        }
-        self.content.push(field);
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        if let Some(key) = self.key {
-            self.delegate
-                .serialize_entry(&key, &SerContent::TupleStruct(self.name, self.content))
-        } else {
-            Err(SerError::custom("missing value for `$key$` field"))
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize a map to a key and value pair of a map.
@@ -806,44 +806,44 @@ where
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        let key: SerContent = key.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if key.as_str() == Some(MAP_KEY_IDENTIFIER) {
-            self.next_is_magic_key = true;
-            return Ok(());
-        }
-        self.tmp = Some(key);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        let value: SerContent = value.serialize(ContentSerializer::new(self.is_human_readable))?;
+    { unreachable!() 
 
-        if self.next_is_magic_key {
-            self.next_is_magic_key = false;
-            self.key = Some(value);
-            return Ok(());
-        }
-        self.content.push((
-            self.tmp
-                .take()
-                .expect("serialize_value called before serialize_key"),
-            value,
-        ));
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        if let Some(key) = self.key {
-            self.delegate
-                .serialize_entry(&key, &SerContent::Map(self.content))
-        } else {
-            Err(SerError::custom("missing value for `$key$` field"))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize a struct to a key and value pair of a map.
@@ -867,26 +867,26 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        // Serialize to a Content type first
-        let value: SerContent = value.serialize(ContentSerializer::new(self.is_human_readable))?;
+    { unreachable!() 
 
-        if key == MAP_KEY_IDENTIFIER {
-            self.key = Some(value);
-            return Ok(());
-        }
-        self.content.push((key, value));
-        Ok(())
-    }
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        if let Some(key) = self.key {
-            self.delegate
-                .serialize_entry(&key, &SerContent::Struct(self.name, self.content))
-        } else {
-            Err(SerError::custom("missing value for `$key$` field"))
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Below is deserialization code
@@ -905,23 +905,23 @@ where
 {
     type Error = M::Error;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_seq(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -939,23 +939,23 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        let key_value: Option<DeContent<'de>> = self.delegate.next_key()?;
-        if let Some(key_value) = key_value {
-            seed.deserialize(MapKeyDeserializer {
-                delegate: &mut self.delegate,
-                is_human_readable: self.is_human_readable,
-                key_value,
-            })
-            .map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        self.delegate.size_hint()
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 struct MapKeyDeserializer<'de, M> {
@@ -970,37 +970,37 @@ where
 {
     type Error = M::Error;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.next_value_seed(KeyValueSeqDeserialize {
-            delegate: visitor,
-            first: Some(self.key_value),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_tuple<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.next_value_seed(KeyValueTupleDeserialize {
-            delegate: visitor,
-            len,
-            first: Some(self.key_value),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_tuple_struct<V>(
         mut self,
@@ -1010,25 +1010,25 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate
-            .next_value_seed(KeyValueTupleStructDeserialize {
-                delegate: visitor,
-                name,
-                len,
-                first: Some(self.key_value),
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_map<V>(mut self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.next_value_seed(KeyValueMapDeserialize {
-            delegate: visitor,
-            first: Some(self.key_value),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         mut self,
@@ -1038,14 +1038,14 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.next_value_seed(KeyValueStructDeserialize {
-            delegate: visitor,
-            name,
-            fields,
-            first: Some(self.key_value),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -1068,14 +1068,14 @@ where
     fn deserialize<D>(mut self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_seq(VisitorWrapper {
-            delegate: self.delegate,
-            is_human_readable,
-            first: self.first.take(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct KeyValueTupleDeserialize<'de, V> {
@@ -1093,17 +1093,17 @@ where
     fn deserialize<D>(mut self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_tuple(
-            self.len,
-            VisitorWrapper {
-                delegate: self.delegate,
-                is_human_readable,
-                first: self.first.take(),
-            },
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct KeyValueTupleStructDeserialize<'de, V> {
@@ -1122,18 +1122,18 @@ where
     fn deserialize<D>(mut self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_tuple_struct(
-            self.name,
-            self.len,
-            VisitorWrapper {
-                delegate: self.delegate,
-                is_human_readable,
-                first: self.first.take(),
-            },
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct KeyValueMapDeserialize<'de, V> {
@@ -1150,14 +1150,14 @@ where
     fn deserialize<D>(mut self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_map(VisitorWrapper {
-            delegate: self.delegate,
-            is_human_readable,
-            first: self.first.take(),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 struct KeyValueStructDeserialize<'de, V> {
@@ -1176,18 +1176,18 @@ where
     fn deserialize<D>(mut self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_struct(
-            self.name,
-            self.fields,
-            VisitorWrapper {
-                delegate: self.delegate,
-                is_human_readable,
-                first: self.first.take(),
-            },
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct VisitorWrapper<'de, V> {
@@ -1202,31 +1202,31 @@ where
 {
     type Value = V::Value;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.delegate.expecting(formatter)
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        self.delegate.visit_map(MapAccessWrapper {
-            delegate: map,
-            is_human_readable: self.is_human_readable,
-            first: self.first,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn visit_seq<A>(self, seq: A) -> Result<Self::Value, A::Error>
     where
         A: SeqAccess<'de>,
-    {
-        self.delegate.visit_seq(SeqAccessWrapper {
-            delegate: seq,
-            is_human_readable: self.is_human_readable,
-            first: self.first,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct MapAccessWrapper<'de, M> {
@@ -1244,27 +1244,27 @@ where
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        if self.first.is_some() {
-            seed.deserialize(serde_core::de::value::StringDeserializer::new(
-                MAP_KEY_IDENTIFIER.to_string(),
-            ))
-            .map(Some)
-        } else {
-            self.delegate.next_key_seed(seed)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Self::Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        if let Some(first) = self.first.take() {
-            seed.deserialize(ContentDeserializer::new(first, self.is_human_readable))
-        } else {
-            self.delegate.next_value_seed(seed)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct SeqAccessWrapper<'de, M> {
@@ -1282,12 +1282,12 @@ where
     fn next_element_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        if let Some(first) = self.first.take() {
-            seed.deserialize(ContentDeserializer::new(first, self.is_human_readable))
-                .map(Some)
-        } else {
-            self.delegate.next_element_seed(seed)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

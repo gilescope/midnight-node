@@ -60,21 +60,21 @@ impl<C> minicbor::encode::Encode<C> for Value {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        // TODO: check how to deal with uint variants (u32 vs u64)
-        match self {
-            Value::Coin(coin) => {
-                e.encode_with(coin, ctx)?;
-            }
-            Value::Multiasset(coin, other) => {
-                e.array(2)?;
-                e.encode_with(coin, ctx)?;
-                e.encode_with(other, ctx)?;
-            }
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub use crate::alonzo::TransactionOutput as LegacyTransactionOutput;
@@ -242,137 +242,137 @@ impl<C> minicbor::encode::Encode<C> for Certificate {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Certificate::StakeRegistration(a) => {
-                e.array(2)?;
-                e.u16(0)?;
-                e.encode_with(a, ctx)?;
-            }
-            Certificate::StakeDeregistration(a) => {
-                e.array(2)?;
-                e.u16(1)?;
-                e.encode_with(a, ctx)?;
-            }
-            Certificate::StakeDelegation(a, b) => {
-                e.array(3)?;
-                e.u16(2)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::PoolRegistration {
-                operator,
-                vrf_keyhash,
-                pledge,
-                cost,
-                margin,
-                reward_account,
-                pool_owners,
-                relays,
-                pool_metadata,
-            } => {
-                e.array(10)?;
-                e.u16(3)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                e.encode_with(operator, ctx)?;
-                e.encode_with(vrf_keyhash, ctx)?;
-                e.encode_with(pledge, ctx)?;
-                e.encode_with(cost, ctx)?;
-                e.encode_with(margin, ctx)?;
-                e.encode_with(reward_account, ctx)?;
-                e.encode_with(pool_owners, ctx)?;
-                e.encode_with(relays, ctx)?;
-                e.encode_with(pool_metadata, ctx)?;
-            }
-            Certificate::PoolRetirement(a, b) => {
-                e.array(3)?;
-                e.u16(4)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            // 5 and 6 removed in conway
-            Certificate::Reg(a, b) => {
-                e.array(3)?;
-                e.u16(7)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::UnReg(a, b) => {
-                e.array(3)?;
-                e.u16(8)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::VoteDeleg(a, b) => {
-                e.array(3)?;
-                e.u16(9)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::StakeVoteDeleg(a, b, c) => {
-                e.array(4)?;
-                e.u16(10)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-            }
-            Certificate::StakeRegDeleg(a, b, c) => {
-                e.array(4)?;
-                e.u16(11)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-            }
-            Certificate::VoteRegDeleg(a, b, c) => {
-                e.array(4)?;
-                e.u16(12)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-            }
-            Certificate::StakeVoteRegDeleg(a, b, c, d) => {
-                e.array(5)?;
-                e.u16(13)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-                e.encode_with(d, ctx)?;
-            }
-            Certificate::AuthCommitteeHot(a, b) => {
-                e.array(3)?;
-                e.u16(14)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::ResignCommitteeCold(a, b) => {
-                e.array(3)?;
-                e.u16(15)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::RegDRepCert(a, b, c) => {
-                e.array(4)?;
-                e.u16(16)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-            }
-            Certificate::UnRegDRepCert(a, b) => {
-                e.array(3)?;
-                e.u16(17)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            Certificate::UpdateDRepCert(a, b) => {
-                e.array(3)?;
-                e.u16(18)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, PartialOrd, Eq, Ord, Clone)]
@@ -405,36 +405,36 @@ impl<C> minicbor::encode::Encode<C> for DRep {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            DRep::Key(h) => {
-                e.array(2)?;
-                e.encode_with(0, ctx)?;
-                e.encode_with(h, ctx)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-                Ok(())
-            }
-            DRep::Script(h) => {
-                e.array(2)?;
-                e.encode_with(1, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-            DRep::Abstain => {
-                e.array(1)?;
-                e.encode_with(2, ctx)?;
 
-                Ok(())
-            }
-            DRep::NoConfidence => {
-                e.array(1)?;
-                e.encode_with(3, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type DRepCredential = StakeCredential;
@@ -576,17 +576,17 @@ impl<C> minicbor::Encode<C> for PoolVotingThresholds {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(5)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(&self.motion_no_confidence, ctx)?;
-        e.encode_with(&self.committee_normal, ctx)?;
-        e.encode_with(&self.committee_no_confidence, ctx)?;
-        e.encode_with(&self.hard_fork_initiation, ctx)?;
-        e.encode_with(&self.security_voting_threshold, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -627,22 +627,22 @@ impl<C> minicbor::Encode<C> for DRepVotingThresholds {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(10)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(&self.motion_no_confidence, ctx)?;
-        e.encode_with(&self.committee_normal, ctx)?;
-        e.encode_with(&self.committee_no_confidence, ctx)?;
-        e.encode_with(&self.update_constitution, ctx)?;
-        e.encode_with(&self.hard_fork_initiation, ctx)?;
-        e.encode_with(&self.pp_network_group, ctx)?;
-        e.encode_with(&self.pp_economic_group, ctx)?;
-        e.encode_with(&self.pp_technical_group, ctx)?;
-        e.encode_with(&self.pp_governance_group, ctx)?;
-        e.encode_with(&self.treasury_withdrawal, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Encode, Decode, Debug, PartialEq, Clone)]
@@ -715,30 +715,30 @@ pub type TransactionBody = PseudoTransactionBody<TransactionOutput>;
 pub type MintedTransactionBody<'a> = PseudoTransactionBody<MintedTransactionOutput<'a>>;
 
 impl<'a> From<MintedTransactionBody<'a>> for TransactionBody {
-    fn from(value: MintedTransactionBody<'a>) -> Self {
-        Self {
-            inputs: value.inputs,
-            outputs: value.outputs.into_iter().map(|x| x.into()).collect(),
-            fee: value.fee,
-            ttl: value.ttl,
-            certificates: value.certificates,
-            withdrawals: value.withdrawals,
-            auxiliary_data_hash: value.auxiliary_data_hash,
-            validity_interval_start: value.validity_interval_start,
-            mint: value.mint,
-            script_data_hash: value.script_data_hash,
-            collateral: value.collateral,
-            required_signers: value.required_signers,
-            network_id: value.network_id,
-            collateral_return: value.collateral_return.map(|x| x.into()),
-            total_collateral: value.total_collateral,
-            reference_inputs: value.reference_inputs,
-            voting_procedures: value.voting_procedures,
-            proposal_procedures: value.proposal_procedures,
-            treasury_value: value.treasury_value,
-            donation: value.donation,
-        }
-    }
+    fn from(value: MintedTransactionBody<'a>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -769,15 +769,15 @@ impl<C> minicbor::Encode<C> for Vote {
         &self,
         e: &mut minicbor::Encoder<W>,
         _ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match &self {
-            Self::No => e.u8(0)?,
-            Self::Yes => e.u8(1)?,
-            Self::Abstain => e.u8(2)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 pub type VotingProcedures =
@@ -805,14 +805,14 @@ impl<C> minicbor::Encode<C> for VotingProcedure {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(&self.vote, ctx)?;
-        e.encode_with(&self.anchor, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -841,16 +841,16 @@ impl<C> minicbor::Encode<C> for ProposalProcedure {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(4)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(self.deposit, ctx)?;
-        e.encode_with(&self.reward_account, ctx)?;
-        e.encode_with(&self.gov_action, ctx)?;
-        e.encode_with(&self.anchor, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -924,55 +924,55 @@ impl<C> minicbor::encode::Encode<C> for GovAction {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            GovAction::ParameterChange(a, b, c) => {
-                e.array(4)?;
-                e.u16(0)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-            }
-            GovAction::HardForkInitiation(a, b) => {
-                e.array(3)?;
-                e.u16(1)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            GovAction::TreasuryWithdrawals(a, b) => {
-                e.array(3)?;
-                e.u16(2)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            GovAction::NoConfidence(a) => {
-                e.array(2)?;
-                e.u16(3)?;
-                e.encode_with(a, ctx)?;
-            }
-            GovAction::UpdateCommittee(a, b, c, d) => {
-                e.array(5)?;
-                e.u16(4)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-                e.encode_with(c, ctx)?;
-                e.encode_with(d, ctx)?;
-            }
-            GovAction::NewConstitution(a, b) => {
-                e.array(3)?;
-                e.u16(5)?;
-                e.encode_with(a, ctx)?;
-                e.encode_with(b, ctx)?;
-            }
-            // TODO: CDDL says just "6", not group/array "(6)"?
-            GovAction::Information => {
-                e.array(1)?;
-                e.u16(6)?;
-            }
-        }
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -997,14 +997,14 @@ impl<C> minicbor::Encode<C> for Constitution {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(&self.anchor, ctx)?;
-        e.encode_with(&self.guardrail_script, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, PartialOrd, Eq, Ord, Clone)]
@@ -1039,42 +1039,42 @@ impl<C> minicbor::encode::Encode<C> for Voter {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        match self {
-            Voter::ConstitutionalCommitteeKey(h) => {
-                e.encode_with(0, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-            Voter::ConstitutionalCommitteeScript(h) => {
-                e.encode_with(1, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-            Voter::DRepKey(h) => {
-                e.encode_with(2, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-            Voter::DRepScript(h) => {
-                e.encode_with(3, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-            Voter::StakePoolKey(h) => {
-                e.encode_with(4, ctx)?;
-                e.encode_with(h, ctx)?;
 
-                Ok(())
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, PartialOrd, Eq, Ord, Clone)]
@@ -1099,14 +1099,14 @@ impl<C> minicbor::Encode<C> for Anchor {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(&self.url, ctx)?;
-        e.encode_with(self.content_hash, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq, Clone)]
@@ -1131,14 +1131,14 @@ impl<C> minicbor::Encode<C> for GovActionId {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        e.array(2)?;
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        e.encode_with(self.transaction_id, ctx)?;
-        e.encode_with(self.action_index, ctx)?;
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -1174,12 +1174,12 @@ where
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            PseudoTransactionOutput::Legacy(x) => x.encode(e, ctx),
-            PseudoTransactionOutput::PostAlonzo(x) => x.encode(e, ctx),
-        }
-    }
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub type PostAlonzoTransactionOutput =
@@ -1286,9 +1286,9 @@ pub enum Redeemers {
 }
 
 impl From<NonEmptyKeyValuePairs<RedeemersKey, RedeemersValue>> for Redeemers {
-    fn from(value: NonEmptyKeyValuePairs<RedeemersKey, RedeemersValue>) -> Self {
-        Redeemers::Map(value)
-    }
+    fn from(value: NonEmptyKeyValuePairs<RedeemersKey, RedeemersValue>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'b, C> minicbor::Decode<'b, C> for Redeemers {
@@ -1312,14 +1312,14 @@ impl<C> minicbor::Encode<C> for Redeemers {
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Self::List(x) => e.encode_with(x, ctx)?,
-            Self::Map(x) => e.encode_with(x, ctx)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 pub use crate::alonzo::BootstrapWitness;
@@ -1381,18 +1381,18 @@ pub struct MintedWitnessSet<'b> {
 }
 
 impl<'b> From<MintedWitnessSet<'b>> for WitnessSet {
-    fn from(x: MintedWitnessSet<'b>) -> Self {
-        WitnessSet {
-            vkeywitness: x.vkeywitness,
-            native_script: x.native_script.map(Into::into),
-            bootstrap_witness: x.bootstrap_witness,
-            plutus_v1_script: x.plutus_v1_script,
-            plutus_data: x.plutus_data.map(Into::into),
-            redeemer: x.redeemer.map(|x| x.unwrap()),
-            plutus_v2_script: x.plutus_v2_script,
-            plutus_v3_script: x.plutus_v3_script,
-        }
-    }
+    fn from(x: MintedWitnessSet<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Clone)]
@@ -1458,13 +1458,13 @@ impl<'b> From<MintedScriptRef<'b>> for ScriptRef {
 
 // TODO: Remove in favour of multierascriptref
 impl<'b> From<babbage::MintedScriptRef<'b>> for MintedScriptRef<'b> {
-    fn from(value: babbage::MintedScriptRef<'b>) -> Self {
-        match value {
-            babbage::MintedScriptRef::NativeScript(x) => Self::NativeScript(x),
-            babbage::MintedScriptRef::PlutusV1Script(x) => Self::PlutusV1Script(x),
-            babbage::MintedScriptRef::PlutusV2Script(x) => Self::PlutusV2Script(x),
-        }
-    }
+    fn from(value: babbage::MintedScriptRef<'b>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T> minicbor::Decode<'b, C> for PseudoScript<T>
@@ -1498,16 +1498,16 @@ where
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Self::NativeScript(x) => e.encode_with((0, x), ctx)?,
-            Self::PlutusV1Script(x) => e.encode_with((1, x), ctx)?,
-            Self::PlutusV2Script(x) => e.encode_with((2, x), ctx)?,
-            Self::PlutusV3Script(x) => e.encode_with((3, x), ctx)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 pub use crate::alonzo::AuxiliaryData;
@@ -1550,35 +1550,35 @@ pub type MintedBlock<'b> = PseudoBlock<
 >;
 
 impl<'b> From<MintedBlock<'b>> for Block {
-    fn from(x: MintedBlock<'b>) -> Self {
-        Block {
-            header: x.header.unwrap().into(),
-            transaction_bodies: MaybeIndefArray::Def(
-                x.transaction_bodies
-                    .iter()
-                    .cloned()
-                    .map(|x| x.unwrap())
-                    .map(TransactionBody::from)
-                    .collect(),
-            ),
-            transaction_witness_sets: MaybeIndefArray::Def(
-                x.transaction_witness_sets
-                    .iter()
-                    .cloned()
-                    .map(|x| x.unwrap())
-                    .map(WitnessSet::from)
-                    .collect(),
-            ),
-            auxiliary_data_set: x
-                .auxiliary_data_set
-                .to_vec()
-                .into_iter()
-                .map(|(k, v)| (k, v.unwrap()))
-                .collect::<Vec<_>>()
-                .into(),
-            invalid_transactions: x.invalid_transactions,
-        }
-    }
+    fn from(x: MintedBlock<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Serialize, Deserialize, Encode, Decode, Debug)]
@@ -1610,14 +1610,14 @@ pub type MintedTx<'b> = PseudoTx<
 >;
 
 impl<'b> From<MintedTx<'b>> for Tx {
-    fn from(x: MintedTx<'b>) -> Self {
-        Tx {
-            transaction_body: x.transaction_body.unwrap().into(),
-            transaction_witness_set: x.transaction_witness_set.unwrap().into(),
-            success: x.success,
-            auxiliary_data: x.auxiliary_data.map(|x| x.unwrap()),
-        }
-    }
+    fn from(x: MintedTx<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

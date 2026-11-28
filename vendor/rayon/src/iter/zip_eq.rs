@@ -16,11 +16,11 @@ pub struct ZipEq<A, B> {
 
 impl<A, B> ZipEq<A, B> {
     /// Creates a new `ZipEq` iterator.
-    pub(super) fn new(a: A, b: B) -> Self {
-        ZipEq {
-            zip: super::Zip::new(a, b),
-        }
-    }
+    pub(super) fn new(a: A, b: B) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<A, B> ParallelIterator for ZipEq<A, B>
@@ -33,13 +33,13 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self.zip, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.zip.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<A, B> IndexedParallelIterator for ZipEq<A, B>
@@ -50,18 +50,18 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self.zip, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.zip.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        self.zip.with_producer(callback)
-    }
+    { unreachable!() 
+
+}
 }

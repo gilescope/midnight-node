@@ -5,15 +5,15 @@ use std::fmt::{Display, Formatter};
 pub(crate) struct DisplayErrorStack<'a>(pub(crate) &'a (dyn Error + 'static));
 
 impl<'a> Display for DisplayErrorStack<'a> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0)?;
-        let mut next = self.0.source();
-        while let Some(err) = next {
-            write!(f, ": {err}")?;
-            next = err.source();
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

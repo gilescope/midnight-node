@@ -94,9 +94,9 @@ where
 
     #[doc(hidden)]
     // For debugging.
-    pub fn internal_tri(&self) -> &OMatrix<T, D, D> {
-        &self.tri
-    }
+    pub fn internal_tri(&self) -> &OMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// Retrieve the orthogonal transformation, diagonal, and off diagonal elements of this
     /// decomposition.
@@ -143,9 +143,9 @@ where
     pub fn off_diagonal(&self) -> OVector<T::RealField, DimDiff<D, U1>>
     where
         DefaultAllocator: Allocator<DimDiff<D, U1>>,
-    {
-        self.off_diagonal.map(T::modulus)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the orthogonal matrix `Q` of this decomposition.
     #[must_use]
@@ -154,17 +154,17 @@ where
     }
 
     /// Recomputes the original symmetric matrix.
-    pub fn recompose(mut self) -> OMatrix<T, D, D> {
-        let q = self.q();
-        self.tri.fill_lower_triangle(T::zero(), 2);
-        self.tri.fill_upper_triangle(T::zero(), 2);
+    pub fn recompose(mut self) -> OMatrix<T, D, D> { unreachable!() 
 
-        for i in 0..self.off_diagonal.len() {
-            let val = T::from_real(self.off_diagonal[i].clone().modulus());
-            self.tri[(i + 1, i)] = val.clone();
-            self.tri[(i, i + 1)] = val;
-        }
 
-        &q * self.tri * q.adjoint()
-    }
+
+
+
+
+
+
+
+
+
+}
 }

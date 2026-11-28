@@ -74,16 +74,16 @@ pub struct Count<T: 'static> {
 
 impl<T: 'static> Default for Count<T> {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: 'static> Clone for Count<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Self::new()
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: 'static> Count<T> {
@@ -110,34 +110,34 @@ impl<T: 'static> Drop for Count<T> {
 /// Otherwise counting is disabled by default.
 ///
 /// If neither `enable` nor `print_at_exit` features are enabled, then this function is noop.
-pub fn enable(_yes: bool) {
-    #[cfg(feature = "enable")]
-    imp::enable(_yes);
+pub fn enable(_yes: bool) { unreachable!() 
+
+
 }
 
 /// Returns the counts for the `T` type.
 #[inline]
-pub fn get<T: 'static>() -> Counts {
-    #[cfg(feature = "enable")]
-    {
-        return imp::get::<T>();
-    }
-    #[cfg(not(feature = "enable"))]
-    {
-        return Counts::default();
-    }
+pub fn get<T: 'static>() -> Counts { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Returns a collection of counts for all types.
-pub fn get_all() -> AllCounts {
-    #[cfg(feature = "enable")]
-    {
-        return imp::get_all();
-    }
-    #[cfg(not(feature = "enable"))]
-    {
-        return AllCounts::default();
-    }
+pub fn get_all() -> AllCounts { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// A collection of counts for all types.
@@ -147,47 +147,47 @@ pub struct AllCounts {
 }
 
 impl fmt::Display for AllCounts {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fn sep(mut n: usize) -> String {
-            let mut groups = Vec::new();
-            while n >= 1000 {
-                groups.push(format!("{:03}", n % 1000));
-                n /= 1000;
-            }
-            groups.push(n.to_string());
-            groups.reverse();
-            groups.join("_")
-        }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        if self.entries.is_empty() {
-            return if cfg!(feature = "enable") {
-                writeln!(f, "all counts are zero")
-            } else {
-                writeln!(f, "counts are disabled")
-            };
-        }
-        let max_width =
-            self.entries.iter().map(|(name, _count)| name.chars().count()).max().unwrap_or(0);
-        for (name, counts) in &self.entries {
-            writeln!(
-                f,
-                "{:<max_width$}  {:>12} {:>12} {:>12}",
-                name,
-                sep(counts.total),
-                sep(counts.max_live),
-                sep(counts.live),
-                max_width = max_width
-            )?;
-        }
-        writeln!(
-            f,
-            "{:<max_width$}  {:>12} {:>12} {:>12}",
-            "",
-            "total",
-            "max_live",
-            "live",
-            max_width = max_width
-        )?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

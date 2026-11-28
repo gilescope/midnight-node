@@ -905,9 +905,9 @@ impl ParseError {
     }
 }
 impl Default for ParseError {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Display for ParseError {
@@ -916,9 +916,9 @@ impl Display for ParseError {
     }
 }
 impl core::error::Error for ParseError {
-    fn description(&self) -> &str {
-        self.0
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// Trait implemented by the return value of the expression specified in [`#[from_str(new = ...)]`](macro@Display#from_strnew--).
@@ -929,23 +929,23 @@ pub trait IntoResult<T> {
 
 impl<T> IntoResult<T> for T {
     type Err = Infallible;
-    fn into_result(self) -> core::result::Result<T, Self::Err> {
-        Ok(self)
-    }
+    fn into_result(self) -> core::result::Result<T, Self::Err> { unreachable!() 
+
+}
 }
 
 impl<T> IntoResult<T> for Option<T> {
     type Err = ParseError;
-    fn into_result(self) -> core::result::Result<T, Self::Err> {
-        self.ok_or_else(ParseError::new)
-    }
+    fn into_result(self) -> core::result::Result<T, Self::Err> { unreachable!() 
+
+}
 }
 
 impl<T, E> IntoResult<T> for core::result::Result<T, E> {
     type Err = E;
-    fn into_result(self) -> core::result::Result<T, E> {
-        self
-    }
+    fn into_result(self) -> core::result::Result<T, E> { unreachable!() 
+
+}
 }
 
 /// Formatting method used in [`#[display(with = ...)]`](macro@Display#displaywith---from_strwith--).
@@ -1023,14 +1023,14 @@ pub trait FromStrFormat<T> {
     /// ```
     #[cfg(feature = "std")]
     #[allow(deprecated)]
-    fn regex_pattern(&self) -> String {
-        self.regex().unwrap_or(ANY_REGEX.into())
-    }
+    fn regex_pattern(&self) -> String { unreachable!() 
+
+}
 
     #[cfg(feature = "std")]
     #[deprecated(note = r"use `regex_pattern` instead. 
 In `regex_pattern`, use `ANY_REGEX` instead of `None` for patterns that matches any string.")]
-    fn regex(&self) -> Option<String> {
-        None
-    }
+    fn regex(&self) -> Option<String> { unreachable!() 
+
+}
 }

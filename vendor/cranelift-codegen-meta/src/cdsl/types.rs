@@ -220,17 +220,17 @@ impl fmt::Display for LaneType {
 }
 
 impl fmt::Debug for LaneType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let inner_msg = format!("bits={}", self.lane_bits());
-        write!(
-            f,
-            "{}",
-            match *self {
-                LaneType::Float(_) => format!("FloatType({inner_msg})"),
-                LaneType::Int(_) => format!("IntType({inner_msg})"),
-            }
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Create a LaneType from a given float variant.
@@ -335,14 +335,14 @@ impl fmt::Display for VectorType {
 }
 
 impl fmt::Debug for VectorType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "VectorType(base={}, lanes={})",
-            self.base,
-            self.lane_count()
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A concrete dynamic SIMD vector type.
@@ -408,12 +408,12 @@ impl fmt::Display for DynamicVectorType {
 }
 
 impl fmt::Debug for DynamicVectorType {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "DynamicVectorType(base={}, lanes={})",
-            self.base,
-            self.minimum_lane_count(),
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }

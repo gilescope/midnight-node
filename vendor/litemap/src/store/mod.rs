@@ -49,22 +49,22 @@ pub trait Store<K: ?Sized, V: ?Sized>: Sized {
     fn lm_len(&self) -> usize;
 
     /// Returns whether the store is empty (contains 0 elements).
-    fn lm_is_empty(&self) -> bool {
-        self.lm_len() == 0
-    }
+    fn lm_is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Gets a key/value pair at the specified index.
     fn lm_get(&self, index: usize) -> Option<(&K, &V)>;
 
     /// Gets the last element in the store, or `None` if the store is empty.
-    fn lm_last(&self) -> Option<(&K, &V)> {
-        let len = self.lm_len();
-        if len == 0 {
-            None
-        } else {
-            self.lm_get(len - 1)
-        }
-    }
+    fn lm_last(&self) -> Option<(&K, &V)> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Searches the store for a particular element with a comparator function.
     ///
@@ -157,21 +157,21 @@ pub trait StoreIntoIterator<K, V>: StoreMut<K, V> {
     fn lm_extend_end(&mut self, other: Self)
     where
         Self: Sized,
-    {
-        for item in other.lm_into_iter() {
-            self.lm_push(item.0, item.1);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Adds items from another store to the beginning of this store.
     fn lm_extend_start(&mut self, other: Self)
     where
         Self: Sized,
-    {
-        for (i, item) in other.lm_into_iter().enumerate() {
-            self.lm_insert(i, item.0, item.1);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// A store that can be built from a tuple iterator.

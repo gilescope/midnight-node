@@ -21,7 +21,7 @@ impl rowan::Language for GraphQLLanguage {
         assert!(raw.0 <= (SyntaxKind::__LAST as u16));
         unsafe { std::mem::transmute::<u16, SyntaxKind>(raw.0) }
     }
-    fn kind_to_raw(kind: Self::Kind) -> rowan::SyntaxKind {
-        rowan::SyntaxKind(kind.into())
-    }
+    fn kind_to_raw(kind: Self::Kind) -> rowan::SyntaxKind { unreachable!() 
+
+}
 }

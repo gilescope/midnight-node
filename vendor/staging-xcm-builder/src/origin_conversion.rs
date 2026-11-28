@@ -37,20 +37,20 @@ where
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"SovereignSignedViaLocation",
-		);
-		if let OriginKind::SovereignAccount = kind {
-			let location = LocationConverter::convert_location(&origin).ok_or(origin)?;
-			Ok(RuntimeOrigin::signed(location).into())
-		} else {
-			Err(origin)
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ParentAsSuperuser<RuntimeOrigin>(PhantomData<RuntimeOrigin>);
@@ -58,15 +58,15 @@ impl<RuntimeOrigin: OriginTrait> ConvertOrigin<RuntimeOrigin> for ParentAsSuperu
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(target: "xcm::origin_conversion", ?origin, ?kind, "ParentAsSuperuser",);
-		if kind == OriginKind::Superuser && origin.contains_parents_only(1) {
-			Ok(RuntimeOrigin::root())
-		} else {
-			Err(origin)
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct ChildSystemParachainAsSuperuser<ParaId, RuntimeOrigin>(
@@ -78,18 +78,18 @@ impl<ParaId: IsSystem + From<u32>, RuntimeOrigin: OriginTrait> ConvertOrigin<Run
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(target: "xcm::origin_conversion", ?origin, ?kind, "ChildSystemParachainAsSuperuser",);
-		match (kind, origin.unpack()) {
-			(OriginKind::Superuser, (0, [Junction::Parachain(id)]))
-				if ParaId::from(*id).is_system() =>
-			{
-				Ok(RuntimeOrigin::root())
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct SiblingSystemParachainAsSuperuser<ParaId, RuntimeOrigin>(
@@ -101,22 +101,22 @@ impl<ParaId: IsSystem + From<u32>, RuntimeOrigin: OriginTrait> ConvertOrigin<Run
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"SiblingSystemParachainAsSuperuser",
-		);
-		match (kind, origin.unpack()) {
-			(OriginKind::Superuser, (1, [Junction::Parachain(id)]))
-				if ParaId::from(*id).is_system() =>
-			{
-				Ok(RuntimeOrigin::root())
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct ChildParachainAsNative<ParachainOrigin, RuntimeOrigin>(
@@ -128,16 +128,16 @@ impl<ParachainOrigin: From<u32>, RuntimeOrigin: From<ParachainOrigin>> ConvertOr
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(target: "xcm::origin_conversion", ?origin, ?kind, "ChildParachainAsNative");
-		match (kind, origin.unpack()) {
-			(OriginKind::Native, (0, [Junction::Parachain(id)])) => {
-				Ok(RuntimeOrigin::from(ParachainOrigin::from(*id)))
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct SiblingParachainAsNative<ParachainOrigin, RuntimeOrigin>(
@@ -149,20 +149,20 @@ impl<ParachainOrigin: From<u32>, RuntimeOrigin: From<ParachainOrigin>> ConvertOr
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"SiblingParachainAsNative",
-		);
-		match (kind, origin.unpack()) {
-			(OriginKind::Native, (1, [Junction::Parachain(id)])) => {
-				Ok(RuntimeOrigin::from(ParachainOrigin::from(*id)))
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Our Relay-chain has a native origin given by the `Get`ter.
@@ -175,15 +175,15 @@ impl<RelayOrigin: Get<RuntimeOrigin>, RuntimeOrigin> ConvertOrigin<RuntimeOrigin
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(target: "xcm::origin_conversion", ?origin, ?kind, "RelayChainAsNative");
-		if kind == OriginKind::Native && origin.contains_parents_only(1) {
-			Ok(RelayOrigin::get())
-		} else {
-			Err(origin)
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct SignedAccountId32AsNative<Network, RuntimeOrigin>(PhantomData<(Network, RuntimeOrigin)>);
@@ -195,22 +195,22 @@ where
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"SignedAccountId32AsNative",
-		);
-		match (kind, origin.unpack()) {
-			(OriginKind::Native, (0, [Junction::AccountId32 { id, network }]))
-				if matches!(network, None) || *network == Network::get() =>
-			{
-				Ok(RuntimeOrigin::signed((*id).into()))
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub struct SignedAccountKey20AsNative<Network, RuntimeOrigin>(
@@ -224,22 +224,22 @@ where
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"SignedAccountKey20AsNative",
-		);
-		match (kind, origin.unpack()) {
-			(OriginKind::Native, (0, [Junction::AccountKey20 { key, network }]))
-				if (matches!(network, None) || *network == Network::get()) =>
-			{
-				Ok(RuntimeOrigin::signed((*key).into()))
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `EnsureOrigin` barrier to convert from dispatch origin to XCM origin, if one exists.
@@ -250,24 +250,24 @@ where
 	RuntimeOrigin::PalletsOrigin: PartialEq,
 {
 	type Success = Location;
-	fn try_origin(o: RuntimeOrigin) -> Result<Self::Success, RuntimeOrigin> {
-		let o = match Conversion::try_convert(o) {
-			Ok(location) => return Ok(location),
-			Err(o) => o,
-		};
-		// We institute a root fallback so root can always represent the context. This
-		// guarantees that `successful_origin` will work.
-		if o.caller() == RuntimeOrigin::root().caller() {
-			Ok(Here.into())
-		} else {
-			Err(o)
-		}
-	}
+	fn try_origin(o: RuntimeOrigin) -> Result<Self::Success, RuntimeOrigin> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "runtime-benchmarks")]
-	fn try_successful_origin() -> Result<RuntimeOrigin, ()> {
-		Ok(RuntimeOrigin::root())
-	}
+	fn try_successful_origin() -> Result<RuntimeOrigin, ()> { unreachable!() 
+
+}
 }
 
 /// `Convert` implementation to convert from some a `Signed` (system) `Origin` into an
@@ -287,15 +287,15 @@ where
 	RuntimeOrigin::PalletsOrigin: From<SystemRawOrigin<AccountId>>
 		+ TryInto<SystemRawOrigin<AccountId>, Error = RuntimeOrigin::PalletsOrigin>,
 {
-	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> {
-		o.try_with_caller(|caller| match caller.try_into() {
-			Ok(SystemRawOrigin::Signed(who)) => {
-				Ok(Junction::AccountId32 { network: Network::get(), id: who.into() }.into())
-			},
-			Ok(other) => Err(other.into()),
-			Err(other) => Err(other),
-		})
-	}
+	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// `Convert` implementation to convert from some an origin which implements `Backing` into a
@@ -312,19 +312,19 @@ where
 	RuntimeOrigin::PalletsOrigin:
 		From<COrigin> + TryInto<COrigin, Error = RuntimeOrigin::PalletsOrigin>,
 {
-	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> {
-		o.try_with_caller(|caller| match caller.try_into() {
-			Ok(co) => match co.get_backing() {
-				Some(backing) => Ok(Junction::Plurality {
-					id: Body::get(),
-					part: BodyPart::Fraction { nom: backing.approvals, denom: backing.eligible },
-				}
-				.into()),
-				None => Err(co.into()),
-			},
-			Err(other) => Err(other),
-		})
-	}
+	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `Convert` implementation to convert from an origin which passes the check of an `EnsureOrigin`
@@ -336,12 +336,12 @@ impl<RuntimeOrigin: Clone, EnsureBodyOrigin: EnsureOrigin<RuntimeOrigin>, Body: 
 	TryConvert<RuntimeOrigin, Location>
 	for OriginToPluralityVoice<RuntimeOrigin, EnsureBodyOrigin, Body>
 {
-	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> {
-		match EnsureBodyOrigin::try_origin(o) {
-			Ok(_) => Ok(Junction::Plurality { id: Body::get(), part: BodyPart::Voice }.into()),
-			Err(o) => Err(o),
-		}
-	}
+	fn try_convert(o: RuntimeOrigin) -> Result<Location, RuntimeOrigin> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Converter that allows specific `Location`s to act as a superuser (`RuntimeOrigin::root()`)
@@ -356,20 +356,20 @@ impl<WhitelistedSuperuserLocations: Contains<Location>, RuntimeOrigin: OriginTra
 	fn convert_origin(
 		origin: impl Into<Location>,
 		kind: OriginKind,
-	) -> Result<RuntimeOrigin, Location> {
-		let origin = origin.into();
-		tracing::trace!(
-			target: "xcm::origin_conversion",
-			?origin, ?kind,
-			"LocationAsSuperuser",
-		);
-		match (kind, &origin) {
-			(OriginKind::Superuser, loc) if WhitelistedSuperuserLocations::contains(loc) => {
-				Ok(RuntimeOrigin::root())
-			},
-			_ => Err(origin),
-		}
-	}
+	) -> Result<RuntimeOrigin, Location> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

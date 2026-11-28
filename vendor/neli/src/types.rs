@@ -67,15 +67,15 @@ impl AsRef<[u8]> for Buffer {
 }
 
 impl AsMut<[u8]> for Buffer {
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.0.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for Buffer {
-    fn from(slice: &'a [u8]) -> Self {
-        Buffer(Vec::from(slice))
-    }
+    fn from(slice: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Buffer {
@@ -85,37 +85,37 @@ impl From<Vec<u8>> for Buffer {
 }
 
 impl From<Buffer> for Vec<u8> {
-    fn from(buf: Buffer) -> Self {
-        buf.0
-    }
+    fn from(buf: Buffer) -> Self { unreachable!() 
+
+}
 }
 
 impl Buffer {
     /// Create a new general purpose byte buffer.
-    pub fn new() -> Self {
-        Buffer(Vec::new())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Extend the given buffer with the contents of another slice.
-    pub fn extend_from_slice(&mut self, slice: &[u8]) {
-        self.0.extend_from_slice(slice)
-    }
+    pub fn extend_from_slice(&mut self, slice: &[u8]) { unreachable!() 
+
+}
 
     /// Get the current length of the buffer.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Check whether the buffer is empty.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl Default for Buffer {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A buffer of netlink messages.
@@ -128,69 +128,69 @@ impl<T, P> FromIterator<Nlmsghdr<T, P>> for NlBuffer<T, P> {
     fn from_iter<I>(i: I) -> Self
     where
         I: IntoIterator<Item = Nlmsghdr<T, P>>,
-    {
-        NlBuffer(Vec::from_iter(i))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, P> AsRef<[Nlmsghdr<T, P>]> for NlBuffer<T, P> {
-    fn as_ref(&self) -> &[Nlmsghdr<T, P>] {
-        self.0.as_slice()
-    }
+    fn as_ref(&self) -> &[Nlmsghdr<T, P>] { unreachable!() 
+
+}
 }
 
 impl<T, P> NlBuffer<T, P> {
     /// Create a new buffer of netlink messages.
-    pub fn new() -> Self {
-        NlBuffer(Vec::new())
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Add a new netlink message to the end of the buffer.
-    pub fn push(&mut self, msg: Nlmsghdr<T, P>) {
-        self.0.push(msg);
-    }
+    pub fn push(&mut self, msg: Nlmsghdr<T, P>) { unreachable!() 
+
+}
 
     /// Get a netlink message from the end of the buffer.
-    pub fn pop(&mut self) -> Option<Nlmsghdr<T, P>> {
-        self.0.pop()
-    }
+    pub fn pop(&mut self) -> Option<Nlmsghdr<T, P>> { unreachable!() 
+
+}
 
     /// Return an iterator over immutable references to the elements
     /// in the buffer.
-    pub fn iter(&self) -> Iter<'_, Nlmsghdr<T, P>> {
-        self.0.iter()
-    }
+    pub fn iter(&self) -> Iter<'_, Nlmsghdr<T, P>> { unreachable!() 
+
+}
 
     /// Return an iterator over mutable references to the elements
     /// in the buffer.
-    pub fn iter_mut(&mut self) -> IterMut<'_, Nlmsghdr<T, P>> {
-        self.0.iter_mut()
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, Nlmsghdr<T, P>> { unreachable!() 
+
+}
 
     /// Returns the number of elements in the buffer.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the number of elements in the buffer is 0.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, P> IntoIterator for NlBuffer<T, P> {
     type Item = Nlmsghdr<T, P>;
     type IntoIter = <Vec<Nlmsghdr<T, P>> as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for NlBuffer<T, P> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A buffer of generic netlink attributes.
@@ -213,9 +213,9 @@ where
 impl<T> GenlBuffer<T, Buffer> {
     /// Get a data structure with an immutable reference to the
     /// underlying [`Nlattr`]s.
-    pub fn get_attr_handle(&self) -> AttrHandle<'_, Self, Nlattr<T, Buffer>> {
-        AttrHandle::new_borrowed(self.0.as_ref())
-    }
+    pub fn get_attr_handle(&self) -> AttrHandle<'_, Self, Nlattr<T, Buffer>> { unreachable!() 
+
+}
 }
 
 impl GenlBuffer<u16, Buffer> {
@@ -224,56 +224,56 @@ impl GenlBuffer<u16, Buffer> {
     pub fn get_typed_attr_handle<T>(&self) -> Result<GenlAttrHandle<'_, T>, DeError>
     where
         T: NlAttrType,
-    {
-        Ok(AttrHandle::new({
-            let mut attrs = GenlBuffer::new();
-            for attr in self.0.iter() {
-                attrs.push(
-                    NlattrBuilder::default()
-                        .nla_type(
-                            AttrTypeBuilder::default()
-                                .nla_type(T::from(*attr.nla_type().nla_type()))
-                                .nla_nested(*attr.nla_type().nla_nested())
-                                .nla_network_order(*attr.nla_type().nla_network_order())
-                                .build()?,
-                        )
-                        .nla_payload(attr.nla_payload().clone())
-                        .build()?,
-                );
-            }
-            attrs
-        }))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> AsRef<[Nlattr<T, P>]> for GenlBuffer<T, P> {
-    fn as_ref(&self) -> &[Nlattr<T, P>] {
-        self.0.as_slice()
-    }
+    fn as_ref(&self) -> &[Nlattr<T, P>] { unreachable!() 
+
+}
 }
 
 impl<T, P> AsMut<[Nlattr<T, P>]> for GenlBuffer<T, P> {
-    fn as_mut(&mut self) -> &mut [Nlattr<T, P>] {
-        self.0.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [Nlattr<T, P>] { unreachable!() 
+
+}
 }
 
 impl<T, P> FromIterator<Nlattr<T, P>> for GenlBuffer<T, P> {
     fn from_iter<I>(i: I) -> Self
     where
         I: IntoIterator<Item = Nlattr<T, P>>,
-    {
-        GenlBuffer(Vec::from_iter(i))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, P> IntoIterator for GenlBuffer<T, P> {
     type Item = Nlattr<T, P>;
     type IntoIter = <Vec<Nlattr<T, P>> as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, P> GenlBuffer<T, P> {
@@ -283,42 +283,42 @@ impl<T, P> GenlBuffer<T, P> {
     }
 
     /// Add a new generic netlink attribute to the end of the buffer.
-    pub fn push(&mut self, attr: Nlattr<T, P>) {
-        self.0.push(attr)
-    }
+    pub fn push(&mut self, attr: Nlattr<T, P>) { unreachable!() 
+
+}
 
     /// Get a generic netlink attribute from the end of the buffer.
-    pub fn pop(&mut self) -> Option<Nlattr<T, P>> {
-        self.0.pop()
-    }
+    pub fn pop(&mut self) -> Option<Nlattr<T, P>> { unreachable!() 
+
+}
 
     /// Return an iterator over immutable references to the elements
     /// in the buffer.
-    pub fn iter(&self) -> Iter<'_, Nlattr<T, P>> {
-        self.0.iter()
-    }
+    pub fn iter(&self) -> Iter<'_, Nlattr<T, P>> { unreachable!() 
+
+}
 
     /// Return an iterator over mutable references to the elements
     /// in the buffer.
-    pub fn iter_mut(&mut self) -> IterMut<'_, Nlattr<T, P>> {
-        self.0.iter_mut()
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, Nlattr<T, P>> { unreachable!() 
+
+}
 
     /// Returns the number of elements in the buffer.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the number of elements in the buffer is 0.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for GenlBuffer<T, P> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A buffer of rtnetlink attributes.
@@ -340,39 +340,39 @@ where
 impl<T> RtBuffer<T, Buffer> {
     /// Get a data structure with an immutable reference to the
     /// underlying [`Rtattr`]s.
-    pub fn get_attr_handle(&self) -> RtAttrHandle<'_, T> {
-        AttrHandle::new_borrowed(self.0.as_ref())
-    }
+    pub fn get_attr_handle(&self) -> RtAttrHandle<'_, T> { unreachable!() 
+
+}
 }
 
 impl<T, P> FromIterator<Rtattr<T, P>> for RtBuffer<T, P> {
     fn from_iter<I>(i: I) -> Self
     where
         I: IntoIterator<Item = Rtattr<T, P>>,
-    {
-        RtBuffer(Vec::from_iter(i))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, P> IntoIterator for RtBuffer<T, P> {
     type Item = Rtattr<T, P>;
     type IntoIter = <Vec<Rtattr<T, P>> as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T, P> AsRef<[Rtattr<T, P>]> for RtBuffer<T, P> {
-    fn as_ref(&self) -> &[Rtattr<T, P>] {
-        self.0.as_slice()
-    }
+    fn as_ref(&self) -> &[Rtattr<T, P>] { unreachable!() 
+
+}
 }
 
 impl<T, P> AsMut<[Rtattr<T, P>]> for RtBuffer<T, P> {
-    fn as_mut(&mut self) -> &mut [Rtattr<T, P>] {
-        self.0.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [Rtattr<T, P>] { unreachable!() 
+
+}
 }
 
 impl<T, P> RtBuffer<T, P> {
@@ -387,9 +387,9 @@ impl<T, P> RtBuffer<T, P> {
     }
 
     /// Get a routing netlink attribute from the end of the buffer.
-    pub fn pop(&mut self) -> Option<Rtattr<T, P>> {
-        self.0.pop()
-    }
+    pub fn pop(&mut self) -> Option<Rtattr<T, P>> { unreachable!() 
+
+}
 
     /// Return an iterator over immutable references to the elements
     /// in the buffer.
@@ -399,25 +399,25 @@ impl<T, P> RtBuffer<T, P> {
 
     /// Return an iterator over mutable references to the elements
     /// in the buffer.
-    pub fn iter_mut(&mut self) -> IterMut<'_, Rtattr<T, P>> {
-        self.0.iter_mut()
-    }
+    pub fn iter_mut(&mut self) -> IterMut<'_, Rtattr<T, P>> { unreachable!() 
+
+}
 
     /// Returns the number of elements in the buffer.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the number of elements in the buffer is 0.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for RtBuffer<T, P> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

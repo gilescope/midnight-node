@@ -10,9 +10,9 @@ const INVALID_LENGTH_MSG: &str = "invalid Base64 length";
 pub struct InvalidLengthError;
 
 impl fmt::Display for InvalidLengthError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str(INVALID_LENGTH_MSG)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidLengthError {}
@@ -22,9 +22,9 @@ impl core::error::Error for InvalidLengthError {}
 pub struct InvalidEncodingError;
 
 impl fmt::Display for InvalidEncodingError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str(INVALID_ENCODING_MSG)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl core::error::Error for InvalidEncodingError {}
@@ -40,42 +40,42 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        let s = match self {
-            Self::InvalidEncoding => INVALID_ENCODING_MSG,
-            Self::InvalidLength => INVALID_LENGTH_MSG,
-        };
-        f.write_str(s)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<InvalidEncodingError> for Error {
     #[inline]
-    fn from(_: InvalidEncodingError) -> Error {
-        Error::InvalidEncoding
-    }
+    fn from(_: InvalidEncodingError) -> Error { unreachable!() 
+
+}
 }
 
 impl From<InvalidLengthError> for Error {
     #[inline]
-    fn from(_: InvalidLengthError) -> Error {
-        Error::InvalidLength
-    }
+    fn from(_: InvalidLengthError) -> Error { unreachable!() 
+
+}
 }
 
 impl From<core::str::Utf8Error> for Error {
     #[inline]
-    fn from(_: core::str::Utf8Error) -> Error {
-        Error::InvalidEncoding
-    }
+    fn from(_: core::str::Utf8Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<Error> for std::io::Error {
-    fn from(err: Error) -> std::io::Error {
-        // TODO(tarcieri): better customize `ErrorKind`?
-        std::io::Error::new(std::io::ErrorKind::InvalidData, err)
-    }
+    fn from(err: Error) -> std::io::Error { unreachable!() 
+
+
+}
 }
 
 impl core::error::Error for Error {}

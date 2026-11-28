@@ -62,9 +62,9 @@ pub trait Connection: Send {
     ) -> BoxFuture<'_, Result<Transaction<'_, Self::Database>, Error>>
     where
         Self: Sized,
-    {
-        Transaction::begin(self, Some(statement.into()))
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if the connection is currently in a transaction.
     ///
@@ -73,9 +73,9 @@ pub trait Connection: Send {
     /// can cause automatic rollbacks of a transaction
     /// which may not be indicated in the return value of this method.
     #[inline]
-    fn is_in_transaction(&self) -> bool {
-        <Self::Database as Database>::TransactionManager::get_transaction_depth(self) != 0
-    }
+    fn is_in_transaction(&self) -> bool { unreachable!() 
+
+}
 
     /// Execute the function inside a transaction.
     ///
@@ -103,42 +103,42 @@ pub trait Connection: Send {
         Self: Sized,
         R: Send,
         E: From<Error> + Send,
-    {
-        Box::pin(async move {
-            let mut transaction = self.begin().await?;
-            let ret = callback(&mut transaction).await;
+    { unreachable!() 
 
-            match ret {
-                Ok(ret) => {
-                    transaction.commit().await?;
 
-                    Ok(ret)
-                }
-                Err(err) => {
-                    transaction.rollback().await?;
 
-                    Err(err)
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The number of statements currently cached in the connection.
     fn cached_statements_size(&self) -> usize
     where
         Self::Database: HasStatementCache,
-    {
-        0
-    }
+    { unreachable!() 
+
+}
 
     /// Removes all statements from the cache, closing them on the server if
     /// needed.
     fn clear_cached_statements(&mut self) -> BoxFuture<'_, Result<(), Error>>
     where
         Self::Database: HasStatementCache,
-    {
-        Box::pin(async move { Ok(()) })
-    }
+    { unreachable!() 
+
+}
 
     /// Restore any buffers in the connection to their default capacity, if possible.
     ///
@@ -202,13 +202,13 @@ impl Default for LogSettings {
 }
 
 impl LogSettings {
-    pub fn log_statements(&mut self, level: LevelFilter) {
-        self.statements_level = level;
-    }
-    pub fn log_slow_statements(&mut self, level: LevelFilter, duration: Duration) {
-        self.slow_statements_level = level;
-        self.slow_statements_duration = duration;
-    }
+    pub fn log_statements(&mut self, level: LevelFilter) { unreachable!() 
+
+}
+    pub fn log_slow_statements(&mut self, level: LevelFilter, duration: Duration) { unreachable!() 
+
+
+}
 }
 
 pub trait ConnectOptions: 'static + Send + Sync + FromStr<Err = Error> + Debug + Clone {
@@ -242,9 +242,9 @@ pub trait ConnectOptions: 'static + Send + Sync + FromStr<Err = Error> + Debug +
     /// This defaults to `unimplemented!()`.
     ///
     /// Individual drivers should override this to implement the intended behavior.
-    fn to_url_lossy(&self) -> Url {
-        unimplemented!()
-    }
+    fn to_url_lossy(&self) -> Url { unreachable!() 
+
+}
 
     /// Establish a new database connection with the options specified by `self`.
     fn connect(&self) -> BoxFuture<'_, Result<Self::Connection, Error>>
@@ -259,8 +259,8 @@ pub trait ConnectOptions: 'static + Send + Sync + FromStr<Err = Error> + Debug +
     fn log_slow_statements(self, level: LevelFilter, duration: Duration) -> Self;
 
     /// Entirely disables statement logging (both slow and regular).
-    fn disable_statement_logging(self) -> Self {
-        self.log_statements(LevelFilter::Off)
-            .log_slow_statements(LevelFilter::Off, Duration::default())
-    }
+    fn disable_statement_logging(self) -> Self { unreachable!() 
+
+
+}
 }

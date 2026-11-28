@@ -158,18 +158,18 @@ impl From<LookupName> for RuntimeApiInput {
 }
 impl TryFrom<&str> for RuntimeApiInput {
     type Error = lookup_name::ParseError;
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        let id = LookupName::parse(value)?;
-        Ok(id.into())
-    }
+    fn try_from(value: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+
+}
 }
 impl<S: Into<String>, L: TryInto<LookupName>> TryFrom<(S, L)> for RuntimeApiInput {
     type Error = L::Error;
-    fn try_from((name, id): (S, L)) -> Result<Self, Self::Error> {
-        let id = id.try_into()?;
-        let name = name.into();
-        Ok(RuntimeApiInput { id, name })
-    }
+    fn try_from((name, id): (S, L)) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl TypeRegistry {
@@ -355,16 +355,16 @@ impl TypeRegistry {
         &mut self,
         name: &str,
         shape: TypeShape,
-    ) -> Result<(), insert_name::ParseError> {
-        let name = InsertName::parse(name)?;
-        let generic_params =
-            name.params.len().try_into().expect("Expecting between 0 and 255 generic params");
-        self.types.insert(
-            TypeKey { pallet: name.pallet, name: name.name, generic_params },
-            TypeInfo { desc: shape, params: name.params },
-        );
-        Ok(())
-    }
+    ) -> Result<(), insert_name::ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Resolve some type information by providing a [`LookupName`], which is the
     /// concrete name of a type we want to know how to decode values for, and a
@@ -394,24 +394,24 @@ impl TypeRegistry {
         &'this self,
         type_id: LookupName,
         visitor: V,
-    ) -> Result<V::Value, TypeRegistryResolveError> {
-        match self.resolve_type_with_parent(self, type_id, visitor) {
-            Err(TypeRegistryResolveWithParentError::Other(e)) => Err(e),
-            Err(TypeRegistryResolveWithParentError::TypeNotFound { visitor, mut type_name }) => {
-                if type_name.pallet().is_some() {
-                    // if the lookup was pallet scoped, try again without any pallet scope
-                    // to see if we do any better that way!
-                    type_name.take_pallet();
-                    self.resolve_type(type_name, visitor)
-                } else {
-                    // else, follow our rules and call the `visit_not_found` function because
-                    // we couldn't find any matches.
-                    Ok(visitor.visit_not_found())
-                }
-            }
-            Ok(val) => Ok(val),
-        }
-    }
+    ) -> Result<V::Value, TypeRegistryResolveError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Resolve some type information by providing the string name of the type,
     /// and a `visitor` which will be called in order to describe how to decode it.
@@ -440,12 +440,12 @@ impl TypeRegistry {
         &'this self,
         type_name_str: &str,
         visitor: V,
-    ) -> Result<V::Value, TypeRegistryResolveError> {
-        let type_id = LookupName::parse(type_name_str).map_err(|e| {
-            TypeRegistryResolveError::LookupNameInvalid(type_name_str.to_owned(), e)
-        })?;
-        self.resolve_type(type_id, visitor)
-    }
+    ) -> Result<V::Value, TypeRegistryResolveError> { unreachable!() 
+
+
+
+
+}
 
     /// Insert a new Runtime API definition into the registry. We use [`LookupName`]
     /// rather than [`InsertName`] here because we are not defining any new types,
@@ -513,12 +513,12 @@ impl TypeRegistry {
     where
         I: TryInto<RuntimeApiInput, Error = O::Error>,
         O: TryInto<LookupName>,
-    {
-        let inputs = inputs.into_iter().map(TryInto::try_into).collect::<Result<Vec<_>, _>>()?;
-        let output = output.try_into()?;
-        self.insert_runtime_api(trait_name, method_name, inputs, output);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// This is like [`Self::try_insert_runtime_api`], but is a shorthand for inserting
     /// APIs which do not have any input arguments. This exists because type inference can
@@ -544,11 +544,11 @@ impl TypeRegistry {
     ) -> Result<(), O::Error>
     where
         O: TryInto<LookupName>,
-    {
-        let output = output.try_into()?;
-        self.insert_runtime_api(trait_name, method_name, vec![], output);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Return a matching runtime API definition if one exists.
     pub fn runtime_api(&self, trait_name: &str, method_name: &str) -> Option<&RuntimeApi> {
@@ -578,15 +578,15 @@ impl TypeRegistry {
 
     /// Extend this type registry with the one provided. In case of any matches, the provided types
     /// and runtime API methods will overwrite the existing ones.
-    pub fn extend(&mut self, other: TypeRegistry) {
-        self.types.extend(other.types);
+    pub fn extend(&mut self, other: TypeRegistry) { unreachable!() 
 
-        // Merge at the trait level, but overwrite at the method level in case of duplicates:
-        for (trait_name, methods) in other.runtime_apis {
-            let current_methods = self.runtime_apis.entry(trait_name).or_default();
-            current_methods.extend(methods);
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Like [`TypeRegistry::resolve_type()`], but:
     ///
@@ -753,9 +753,9 @@ impl TypeResolver for TypeRegistry {
         &'this self,
         type_id: Self::TypeId,
         visitor: V,
-    ) -> Result<V::Value, Self::Error> {
-        self.resolve_type(type_id, visitor)
-    }
+    ) -> Result<V::Value, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> From<TypeRegistry> for alloc::borrow::Cow<'a, TypeRegistry> {
@@ -894,12 +894,12 @@ impl<Item, A: Iterator<Item = Item>, B: Iterator<Item = Item>> Iterator for Eith
 impl<Item, A: ExactSizeIterator<Item = Item>, B: ExactSizeIterator<Item = Item>> ExactSizeIterator
     for Either<A, B>
 {
-    fn len(&self) -> usize {
-        match self {
-            Either::A(a) => a.len(),
-            Either::B(b) => b.len(),
-        }
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

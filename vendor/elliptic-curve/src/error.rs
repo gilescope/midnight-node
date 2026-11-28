@@ -16,15 +16,15 @@ pub struct Error;
 impl core::error::Error for Error {}
 
 impl Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("crypto error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<base16ct::Error> for Error {
-    fn from(_: base16ct::Error) -> Error {
-        Error
-    }
+    fn from(_: base16ct::Error) -> Error { unreachable!() 
+
+}
 }
 
 impl From<core::array::TryFromSliceError> for Error {
@@ -35,16 +35,16 @@ impl From<core::array::TryFromSliceError> for Error {
 
 #[cfg(feature = "pkcs8")]
 impl From<pkcs8::Error> for Error {
-    fn from(_: pkcs8::Error) -> Error {
-        Error
-    }
+    fn from(_: pkcs8::Error) -> Error { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sec1")]
 impl From<sec1::Error> for Error {
-    fn from(_: sec1::Error) -> Error {
-        Error
-    }
+    fn from(_: sec1::Error) -> Error { unreachable!() 
+
+}
 }
 
 /// Decoding errors for elliptic curve keys.
@@ -90,26 +90,26 @@ impl From<::sec1::Error> for DecodeError {
 
 #[cfg(feature = "sec1")]
 impl Display for DecodeError {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            #[cfg(feature = "pem")]
-            Self::Pem(error) => write!(fmt, "couldn't parse PEM: {error}"),
-            #[cfg(feature = "pkcs8")]
-            Self::Pkcs8(error) => write!(fmt, "couldn't parse PKCS#8 key: {error}"),
-            Self::Sec1(error) => write!(fmt, "couldn't parse SEC1 key: {error}"),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "sec1")]
 impl core::error::Error for DecodeError {
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            #[cfg(feature = "pem")]
-            Self::Pem(error) => Some(error),
-            #[cfg(feature = "pkcs8")]
-            Self::Pkcs8(error) => Some(error),
-            Self::Sec1(error) => Some(error),
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

@@ -78,31 +78,31 @@ impl Hash for UtcOffset {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        state.write_u32(self.as_u32_for_equality());
-    }
+    { unreachable!() 
+
+}
 }
 
 impl PartialEq for UtcOffset {
     #[inline]
-    fn eq(&self, other: &Self) -> bool {
-        self.as_u32_for_equality().eq(&other.as_u32_for_equality())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd for UtcOffset {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for UtcOffset {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_i32_for_comparison()
-            .cmp(&other.as_i32_for_comparison())
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 impl UtcOffset {
@@ -440,9 +440,9 @@ impl UtcOffset {
     /// ```
     #[cfg(feature = "local-offset")]
     #[inline]
-    pub fn local_offset_at(datetime: OffsetDateTime) -> Result<Self, error::IndeterminateOffset> {
-        local_offset_at(datetime).ok_or(error::IndeterminateOffset)
-    }
+    pub fn local_offset_at(datetime: OffsetDateTime) -> Result<Self, error::IndeterminateOffset> { unreachable!() 
+
+}
 
     /// Attempt to obtain the system's current UTC offset. If the offset cannot be determined, an
     /// error is returned.
@@ -456,10 +456,10 @@ impl UtcOffset {
     /// ```
     #[cfg(feature = "local-offset")]
     #[inline]
-    pub fn current_local_offset() -> Result<Self, error::IndeterminateOffset> {
-        let now = OffsetDateTime::now_utc();
-        local_offset_at(now).ok_or(error::IndeterminateOffset)
-    }
+    pub fn current_local_offset() -> Result<Self, error::IndeterminateOffset> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "formatting")]
@@ -470,9 +470,9 @@ impl UtcOffset {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `UtcOffset` using the provided [format description](crate::format_description).
     ///
@@ -484,9 +484,9 @@ impl UtcOffset {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -505,9 +505,9 @@ impl UtcOffset {
     pub fn parse(
         input: &str,
         description: &(impl Parsable + ?Sized),
-    ) -> Result<Self, error::Parse> {
-        description.parse_offset(input.as_bytes())
-    }
+    ) -> Result<Self, error::Parse> { unreachable!() 
+
+}
 }
 
 mod private {
@@ -563,16 +563,16 @@ impl fmt::Display for UtcOffset {
 
 impl fmt::Debug for UtcOffset {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Neg for UtcOffset {
     type Output = Self;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Self::from_hms_ranged(self.hours.neg(), self.minutes.neg(), self.seconds.neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }

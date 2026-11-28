@@ -124,9 +124,9 @@ pub struct DeserializeAsWrap<T, U> {
 
 impl<T, U> DeserializeAsWrap<T, U> {
     /// Return the inner value of type `T`.
-    pub fn into_inner(self) -> T {
-        self.value
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<'de, T, U> Deserialize<'de> for DeserializeAsWrap<T, U>
@@ -136,12 +136,12 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        U::deserialize_as(deserializer).map(|value| Self {
-            value,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: ?Sized> As<T> {
@@ -154,7 +154,7 @@ impl<T: ?Sized> As<T> {
     where
         T: DeserializeAs<'de, I>,
         D: Deserializer<'de>,
-    {
-        T::deserialize_as(deserializer)
-    }
+    { unreachable!() 
+
+}
 }

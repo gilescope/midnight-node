@@ -28,23 +28,23 @@ pub struct AliasForeignAccountId32<Prefix>(PhantomData<Prefix>);
 impl<Prefix: Contains<Location>> ContainsPair<Location, Location>
 	for AliasForeignAccountId32<Prefix>
 {
-	fn contains(origin: &Location, target: &Location) -> bool {
-		if let (prefix, Some(account_id @ AccountId32 { .. })) =
-			origin.clone().split_last_interior()
-		{
-			return Prefix::contains(&prefix) &&
-				*target == Location { parents: 0, interior: [account_id].into() };
-		}
-		false
-	}
+	fn contains(origin: &Location, target: &Location) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Alias a descendant location of the original origin.
 pub struct AliasChildLocation;
 impl ContainsPair<Location, Location> for AliasChildLocation {
-	fn contains(origin: &Location, target: &Location) -> bool {
-		return target.starts_with(origin);
-	}
+	fn contains(origin: &Location, target: &Location) -> bool { unreachable!() 
+
+}
 }
 
 /// Alias a location if it passes `Filter` and the original origin is root of `Origin`.
@@ -57,15 +57,15 @@ where
 	Origin: Get<Location>,
 	Filter: Contains<Location>,
 {
-	fn contains(origin: &Location, target: &Location) -> bool {
-		// check that `origin` is a root location
-		match origin.unpack() {
-			(1, [Parachain(_)]) |
-			(2, [GlobalConsensus(_)]) |
-			(2, [GlobalConsensus(_), Parachain(_)]) => (),
-			_ => return false,
-		};
-		// check that `origin` matches `Origin` and `target` matches `Filter`
-		return Origin::get().eq(origin) && Filter::contains(target);
-	}
+	fn contains(origin: &Location, target: &Location) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

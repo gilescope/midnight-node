@@ -303,30 +303,30 @@ pub trait SeedableRng: Sized {
     /// this function, but the default implementation should be good enough for
     /// all purposes. *Changing* the implementation of this function should be
     /// considered a value-breaking change.
-    fn seed_from_u64(mut state: u64) -> Self {
-        // We use PCG32 to generate a u32 sequence, and copy to the seed
-        const MUL: u64 = 6364136223846793005;
-        const INC: u64 = 11634580027462260723;
+    fn seed_from_u64(mut state: u64) -> Self { unreachable!() 
 
-        let mut seed = Self::Seed::default();
-        for chunk in seed.as_mut().chunks_mut(4) {
-            // We advance the state first (to get away from the input value,
-            // in case it has low Hamming Weight).
-            state = state.wrapping_mul(MUL).wrapping_add(INC);
 
-            // Use PCG output function with to_le to generate x:
-            let xorshifted = (((state >> 18) ^ state) >> 27) as u32;
-            let rot = (state >> 59) as u32;
-            let x = xorshifted.rotate_right(rot).to_le();
 
-            unsafe {
-                let p = &x as *const u32 as *const u8;
-                copy_nonoverlapping(p, chunk.as_mut_ptr(), chunk.len());
-            }
-        }
 
-        Self::from_seed(seed)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new PRNG seeded from another `Rng`.
     ///
@@ -360,11 +360,11 @@ pub trait SeedableRng: Sized {
     ///
     /// [`rand`]: https://docs.rs/rand
     /// [`rand_os`]: https://docs.rs/rand_os
-    fn from_rng<R: RngCore>(mut rng: R) -> Result<Self, Error> {
-        let mut seed = Self::Seed::default();
-        rng.try_fill_bytes(seed.as_mut())?;
-        Ok(Self::from_seed(seed))
-    }
+    fn from_rng<R: RngCore>(mut rng: R) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 }
 
 // Implement `RngCore` for references to an `RngCore`.
@@ -420,10 +420,10 @@ impl<R: RngCore + ?Sized> RngCore for Box<R> {
 
 #[cfg(feature="std")]
 impl std::io::Read for RngCore {
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize, std::io::Error> {
-        self.try_fill_bytes(buf)?;
-        Ok(buf.len())
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize, std::io::Error> { unreachable!() 
+
+
+}
 }
 
 // Implement `CryptoRng` for references to an `CryptoRng`.

@@ -379,14 +379,14 @@ mod type_eq_ {
         where
             L: Sized + Any,
             R: Sized + Any,
-        {
-            if TypeId::of::<L>() == TypeId::of::<R>() {
-                // SAFETY: the two TypeIds compare equal, so L == R
-                unsafe { Some(TypeEq::new_unchecked()) }
-            } else {
-                None
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+}
 
         /// Constructs a `TypeEq<L, R>`.
         ///
@@ -433,9 +433,9 @@ pub use type_eq_::TypeEq;
 impl<L: ?Sized, R: ?Sized> Copy for TypeEq<L, R> {}
 
 impl<L: ?Sized, R: ?Sized> Clone for TypeEq<L, R> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> TypeEq<L, R> {
@@ -1192,33 +1192,33 @@ enum Amb {
 
 
 impl<T: ?Sized> Default for TypeEq<T, T> {
-    fn default() -> Self {
-        Self::NEW
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Debug for TypeEq<L, R> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("TypeEq")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialEq for TypeEq<L, R> {
-    fn eq(&self, _: &Self) -> bool {
-        true
-    }
+    fn eq(&self, _: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> PartialOrd for TypeEq<L, R> {
-    fn partial_cmp(&self, _: &Self) -> Option<Ordering> {
-        Some(Ordering::Equal)
-    }
+    fn partial_cmp(&self, _: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Ord for TypeEq<L, R> {
-    fn cmp(&self, _: &Self) -> Ordering {
-        Ordering::Equal
-    }
+    fn cmp(&self, _: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized> Eq for TypeEq<L, R> {}

@@ -45,25 +45,25 @@ where
 		session_index: SessionIndex,
 		indices: impl IntoIterator<Item = ValidatorIndex>,
 		points: u32,
-	) {
-		let validators = session_info::AccountKeys::<C>::get(&session_index);
-		let validators = match validators
-			.defensive_proof("account_keys are present for dispute_period sessions")
-		{
-			Some(validators) => validators,
-			None => return,
-		};
-		// limit rewards to the active validator set
-		let active_set: BTreeSet<_> = C::ValidatorSet::validators().into_iter().collect();
+	) { unreachable!() 
 
-		let rewards = indices
-			.into_iter()
-			.filter_map(|i| validators.get(i.0 as usize).cloned())
-			.filter(|v| active_set.contains(v))
-			.map(|v| (v, points));
 
-		R::reward_by_ids(rewards);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C, R> crate::inclusion::RewardValidators for RewardValidatorsWithEraPoints<C, R>
@@ -72,10 +72,10 @@ where
 	C::ValidatorSet: ValidatorSet<C::AccountId, ValidatorId = C::AccountId>,
 	R: RewardsReporter<C::AccountId>,
 {
-	fn reward_backing(indices: impl IntoIterator<Item = ValidatorIndex>) {
-		let session_index = shared::CurrentSessionIndex::<C>::get();
-		Self::reward_only_active(session_index, indices, BACKING_POINTS);
-	}
+	fn reward_backing(indices: impl IntoIterator<Item = ValidatorIndex>) { unreachable!() 
+
+
+}
 
 	fn reward_bitfields(_validators: impl IntoIterator<Item = ValidatorIndex>) {}
 }
@@ -89,7 +89,7 @@ where
 	fn reward_dispute_statement(
 		session: SessionIndex,
 		validators: impl IntoIterator<Item = ValidatorIndex>,
-	) {
-		Self::reward_only_active(session, validators, DISPUTE_STATEMENT_POINTS);
-	}
+	) { unreachable!() 
+
+}
 }

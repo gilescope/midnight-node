@@ -9,25 +9,25 @@ pub trait FromVariant: Sized {
 }
 
 impl FromVariant for () {
-    fn from_variant(_: &Variant) -> Result<Self> {
-        Ok(())
-    }
+    fn from_variant(_: &Variant) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromVariant for Variant {
-    fn from_variant(variant: &Variant) -> Result<Self> {
-        Ok(variant.clone())
-    }
+    fn from_variant(variant: &Variant) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromVariant for syn::Ident {
-    fn from_variant(variant: &Variant) -> Result<Self> {
-        Ok(variant.ident.clone())
-    }
+    fn from_variant(variant: &Variant) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromVariant for Vec<syn::Attribute> {
-    fn from_variant(variant: &Variant) -> Result<Self> {
-        Ok(variant.attrs.clone())
-    }
+    fn from_variant(variant: &Variant) -> Result<Self> { unreachable!() 
+
+}
 }

@@ -370,9 +370,9 @@ impl<K, V> StreamMap<K, V> {
     /// let map: StreamMap<i32, Pending<()>> = StreamMap::with_capacity(100);
     /// assert!(map.capacity() >= 100);
     /// ```
-    pub fn capacity(&self) -> usize {
-        self.entries.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of streams in the map.
     ///
@@ -419,9 +419,9 @@ impl<K, V> StreamMap<K, V> {
     /// a.clear();
     /// assert!(a.is_empty());
     /// ```
-    pub fn clear(&mut self) {
-        self.entries.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Insert a key-stream pair into the map.
     ///
@@ -501,15 +501,15 @@ impl<K, V> StreamMap<K, V> {
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        for i in 0..self.entries.len() {
-            if self.entries[i].0.borrow() == k {
-                return true;
-            }
-        }
+    { unreachable!() 
 
-        false
-    }
+
+
+
+
+
+
+}
 }
 
 impl<K, V> StreamMap<K, V>
@@ -582,9 +582,9 @@ where
     /// [`tokio::select!`](tokio::select) statement and some other branch
     /// completes first, it is guaranteed that no items were received on any of
     /// the underlying streams.
-    pub async fn next_many(&mut self, buffer: &mut Vec<(K, V::Item)>, limit: usize) -> usize {
-        poll_fn(|cx| self.poll_next_many(cx, buffer, limit)).await
-    }
+    pub async fn next_many(&mut self, buffer: &mut Vec<(K, V::Item)>, limit: usize) -> usize { unreachable!() 
+
+}
 
     /// Polls to receive multiple items on this `StreamMap`, extending the provided `buffer`.
     ///
@@ -603,67 +603,67 @@ where
         cx: &mut Context<'_>,
         buffer: &mut Vec<(K, V::Item)>,
         limit: usize,
-    ) -> Poll<usize> {
-        if limit == 0 || self.entries.is_empty() {
-            return Poll::Ready(0);
-        }
+    ) -> Poll<usize> { unreachable!() 
 
-        let mut added = 0;
 
-        let start = self::rand::thread_rng_n(self.entries.len() as u32) as usize;
-        let mut idx = start;
 
-        while added < limit {
-            // Indicates whether at least one stream returned a value when polled or not
-            let mut should_loop = false;
 
-            for _ in 0..self.entries.len() {
-                let (_, stream) = &mut self.entries[idx];
 
-                match Pin::new(stream).poll_next(cx) {
-                    Poll::Ready(Some(val)) => {
-                        added += 1;
 
-                        let key = self.entries[idx].0.clone();
-                        buffer.push((key, val));
 
-                        should_loop = true;
 
-                        idx = idx.wrapping_add(1) % self.entries.len();
-                    }
-                    Poll::Ready(None) => {
-                        // Remove the entry
-                        self.entries.swap_remove(idx);
 
-                        // Check if this was the last entry, if so the cursor needs
-                        // to wrap
-                        if idx == self.entries.len() {
-                            idx = 0;
-                        } else if idx < start && start <= self.entries.len() {
-                            // The stream being swapped into the current index has
-                            // already been polled, so skip it.
-                            idx = idx.wrapping_add(1) % self.entries.len();
-                        }
-                    }
-                    Poll::Pending => {
-                        idx = idx.wrapping_add(1) % self.entries.len();
-                    }
-                }
-            }
 
-            if !should_loop {
-                break;
-            }
-        }
 
-        if added > 0 {
-            Poll::Ready(added)
-        } else if self.entries.is_empty() {
-            Poll::Ready(0)
-        } else {
-            Poll::Pending
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Stream for StreamMap<K, V>
@@ -682,23 +682,23 @@ where
         }
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let mut ret = (0, Some(0));
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        for (_, stream) in &self.entries {
-            let hint = stream.size_hint();
 
-            ret.0 += hint.0;
 
-            match (ret.1, hint.1) {
-                (Some(a), Some(b)) => ret.1 = Some(a + b),
-                (Some(_), None) => ret.1 = None,
-                _ => {}
-            }
-        }
 
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> FromIterator<(K, V)> for StreamMap<K, V>
@@ -722,9 +722,9 @@ impl<K, V> Extend<(K, V)> for StreamMap<K, V> {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = (K, V)>,
-    {
-        self.entries.extend(iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 mod rand {
@@ -748,9 +748,9 @@ mod rand {
 
         #[cfg(loom)]
         pub(crate) mod rand {
-            pub(crate) fn seed() -> u64 {
-                1
-            }
+            pub(crate) fn seed() -> u64 { unreachable!() 
+
+}
         }
     }
 

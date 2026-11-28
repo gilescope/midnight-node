@@ -48,15 +48,15 @@ impl Builder {
     }
 
     /// Initializes the filter builder from an environment.
-    pub fn from_env(env: &str) -> Builder {
-        let mut builder = Builder::new();
+    pub fn from_env(env: &str) -> Builder { unreachable!() 
 
-        if let Ok(s) = env::var(env) {
-            builder.parse(&s);
-        }
 
-        builder
-    }
+
+
+
+
+
+}
 
     /// Insert the directive replacing any directive with the same name.
     fn insert_directive(&mut self, mut directive: Directive) {
@@ -72,52 +72,52 @@ impl Builder {
     }
 
     /// Adds a directive to the filter for a specific module.
-    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self {
-        self.filter(Some(module), level)
-    }
+    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self { unreachable!() 
+
+}
 
     /// Adds a directive to the filter for all modules.
-    pub fn filter_level(&mut self, level: LevelFilter) -> &mut Self {
-        self.filter(None, level)
-    }
+    pub fn filter_level(&mut self, level: LevelFilter) -> &mut Self { unreachable!() 
+
+}
 
     /// Adds a directive to the filter.
     ///
     /// The given module (if any) will log at most the specified level provided.
     /// If no module is provided then the filter will apply to all log messages.
-    pub fn filter(&mut self, module: Option<&str>, level: LevelFilter) -> &mut Self {
-        self.insert_directive(Directive {
-            name: module.map(|s| s.to_owned()),
-            level,
-        });
-        self
-    }
+    pub fn filter(&mut self, module: Option<&str>, level: LevelFilter) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Parses the directives string.
     ///
     /// See the [Enabling Logging] section for more details.
     ///
     /// [Enabling Logging]: ../index.html#enabling-logging
-    pub fn parse(&mut self, filters: &str) -> &mut Self {
-        #![allow(clippy::print_stderr)] // compatibility
+    pub fn parse(&mut self, filters: &str) -> &mut Self { unreachable!() 
 
-        let ParseResult {
-            directives,
-            filter,
-            errors,
-        } = parse_spec(filters);
 
-        for error in errors {
-            eprintln!("warning: {error}, ignoring it");
-        }
 
-        self.filter = filter;
 
-        for directive in directives {
-            self.insert_directive(directive);
-        }
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses the directive string, returning an error if the given directive string is invalid.
     ///
@@ -167,22 +167,22 @@ impl Builder {
 }
 
 impl Default for Builder {
-    fn default() -> Self {
-        Builder::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Builder {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.built {
-            f.debug_struct("Filter").field("built", &true).finish()
-        } else {
-            f.debug_struct("Filter")
-                .field("filter", &self.filter)
-                .field("directives", &self.directives)
-                .finish()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A log filter.
@@ -224,19 +224,19 @@ impl Filter {
     }
 
     /// Checks if this record matches the configured filter.
-    pub fn matches(&self, record: &Record<'_>) -> bool {
-        if !self.enabled(record.metadata()) {
-            return false;
-        }
+    pub fn matches(&self, record: &Record<'_>) -> bool { unreachable!() 
 
-        if let Some(filter) = self.filter.as_ref() {
-            if !filter.is_match(&record.args().to_string()) {
-                return false;
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Determines if a log message with the specified metadata would be logged.
     pub fn enabled(&self, metadata: &Metadata<'_>) -> bool {

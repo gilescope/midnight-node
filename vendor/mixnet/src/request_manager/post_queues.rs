@@ -32,13 +32,13 @@ pub struct PostQueues<T> {
 }
 
 impl<T> PostQueues<T> {
-	pub fn new(capacity: usize) -> Self {
-		Self {
-			current: VecDeque::with_capacity(capacity),
-			prev: VecDeque::with_capacity(capacity),
-			default: VecDeque::with_capacity(capacity),
-		}
-	}
+	pub fn new(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	pub fn iter(&self) -> impl Iterator<Item = &VecDeque<T>> {
 		[&self.current, &self.prev, &self.default].into_iter()
@@ -52,21 +52,21 @@ impl<T> PostQueues<T> {
 impl<T> std::ops::Index<Option<RelSessionIndex>> for PostQueues<T> {
 	type Output = VecDeque<T>;
 
-	fn index(&self, index: Option<RelSessionIndex>) -> &Self::Output {
-		match index {
-			Some(RelSessionIndex::Current) => &self.current,
-			Some(RelSessionIndex::Prev) => &self.prev,
-			None => &self.default,
-		}
-	}
+	fn index(&self, index: Option<RelSessionIndex>) -> &Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T> std::ops::IndexMut<Option<RelSessionIndex>> for PostQueues<T> {
-	fn index_mut(&mut self, index: Option<RelSessionIndex>) -> &mut Self::Output {
-		match index {
-			Some(RelSessionIndex::Current) => &mut self.current,
-			Some(RelSessionIndex::Prev) => &mut self.prev,
-			None => &mut self.default,
-		}
-	}
+	fn index_mut(&mut self, index: Option<RelSessionIndex>) -> &mut Self::Output { unreachable!() 
+
+
+
+
+
+}
 }

@@ -44,36 +44,36 @@ mod v1 {
 	pub struct MigrateToV1Impl<T>(PhantomData<T>);
 
 	impl<T: Config> UncheckedOnRuntimeUpgrade for MigrateToV1Impl<T> {
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			let mut count: u64 = 0;
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
 
-			<Regions<T>>::translate::<RegionRecordV0<T::AccountId, BalanceOf<T>>, _>(|_, v0| {
-				count.saturating_inc();
-				Some(RegionRecord { end: v0.end, owner: Some(v0.owner), paid: v0.paid })
-			});
 
-			log::info!(
-				target: LOG_TARGET,
-				"Storage migration v1 for pallet-broker finished.",
-			);
 
-			// calculate and return migration weights
-			T::DbWeight::get().reads_writes(count as u64 + 1, count as u64 + 1)
-		}
 
-		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			Ok((Regions::<T>::iter_keys().count() as u32).encode())
-		}
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			let old_count = u32::decode(&mut &state[..]).expect("Known good");
-			let new_count = Regions::<T>::iter_values().count() as u32;
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-			ensure!(old_count == new_count, "Regions count should not change");
-			Ok(())
-		}
+}
+
+		#[cfg(feature = "try-runtime")]
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -96,35 +96,35 @@ mod v2 {
 	pub struct MigrateToV2Impl<T>(PhantomData<T>);
 
 	impl<T: Config> UncheckedOnRuntimeUpgrade for MigrateToV2Impl<T> {
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			let mut count = 0;
-			for (renewal_id, renewal) in AllowedRenewals::<T>::drain() {
-				PotentialRenewals::<T>::insert(renewal_id, renewal);
-				count += 1;
-			}
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
 
-			log::info!(
-				target: LOG_TARGET,
-				"Storage migration v2 for pallet-broker finished.",
-			);
 
-			// calculate and return migration weights
-			T::DbWeight::get().reads_writes(count as u64 + 1, count as u64 + 1)
-		}
 
-		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			Ok((AllowedRenewals::<T>::iter_keys().count() as u32).encode())
-		}
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			let old_count = u32::decode(&mut &state[..]).expect("Known good");
-			let new_count = PotentialRenewals::<T>::iter_values().count() as u32;
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-			ensure!(old_count == new_count, "Renewal count should not change");
-			Ok(())
-		}
+}
+
+		#[cfg(feature = "try-runtime")]
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -141,26 +141,26 @@ mod v3 {
 	pub struct MigrateToV3Impl<T>(PhantomData<T>);
 
 	impl<T: Config> UncheckedOnRuntimeUpgrade for MigrateToV3Impl<T> {
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			let acc = Pallet::<T>::account_id();
-			System::<T>::inc_providers(&acc);
-			// calculate and return migration weights
-			T::DbWeight::get().writes(1)
-		}
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			Ok(System::<T>::providers(&Pallet::<T>::account_id()).encode())
-		}
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			let old_providers = u32::decode(&mut &state[..]).expect("Known good");
-			let new_providers = System::<T>::providers(&Pallet::<T>::account_id()) as u32;
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-			ensure!(new_providers == old_providers + 1, "Providers count should increase by one");
-			Ok(())
-		}
+
+
+
+
+}
 	}
 
 	#[storage_alias]
@@ -249,138 +249,138 @@ pub mod v4 {
 		for MigrateToV4Impl<T, BlockConversion>
 	{
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			let (interlude_length, configuration_leadin_length) =
-				if let Some(config_record) = v3::Configuration::<T>::get() {
-					(config_record.interlude_length, config_record.leadin_length)
-				} else {
-					((0 as u32).into(), (0 as u32).into())
-				};
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-			let updated_interlude_length: RelayBlockNumberOf<T> =
-				BlockConversion::convert_block_length_to_relay_length(interlude_length);
-			let updated_leadin_length: RelayBlockNumberOf<T> =
-				BlockConversion::convert_block_length_to_relay_length(configuration_leadin_length);
-			log::info!(target: LOG_TARGET, "Configuration Pre-Migration: Interlude Length {:?}->{:?} Leadin Length {:?}->{:?}", interlude_length, updated_interlude_length, configuration_leadin_length, updated_leadin_length);
 
-			let (sale_start, sale_info_leadin_length) =
-				if let Some(sale_info_record) = v3::SaleInfo::<T>::get() {
-					(sale_info_record.sale_start, sale_info_record.leadin_length)
-				} else {
-					((0 as u32).into(), (0 as u32).into())
-				};
 
-			let updated_sale_start: RelayBlockNumberOf<T> =
-				BlockConversion::convert_block_number_to_relay_height(sale_start);
-			let updated_sale_info_leadin_length: RelayBlockNumberOf<T> =
-				BlockConversion::convert_block_length_to_relay_length(sale_info_leadin_length);
-			log::info!(target: LOG_TARGET, "SaleInfo Pre-Migration: Sale Start {:?}->{:?} Interlude Length {:?}->{:?}", sale_start, updated_sale_start, sale_info_leadin_length, updated_sale_info_leadin_length);
 
-			Ok((interlude_length, configuration_leadin_length, sale_start, sale_info_leadin_length)
-				.encode())
-		}
 
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			let mut weight = T::DbWeight::get().reads(1);
 
-			if let Some(config_record) = v3::Configuration::<T>::take() {
-				log::info!(target: LOG_TARGET, "migrating Configuration record");
 
-				let updated_interlude_length: RelayBlockNumberOf<T> =
-					BlockConversion::convert_block_length_to_relay_length(
-						config_record.interlude_length,
-					);
-				let updated_leadin_length: RelayBlockNumberOf<T> =
-					BlockConversion::convert_block_length_to_relay_length(
-						config_record.leadin_length,
-					);
 
-				let updated_config_record = ConfigRecord {
-					interlude_length: updated_interlude_length,
-					leadin_length: updated_leadin_length,
-					advance_notice: config_record.advance_notice,
-					region_length: config_record.region_length,
-					ideal_bulk_proportion: config_record.ideal_bulk_proportion,
-					limit_cores_offered: config_record.limit_cores_offered,
-					renewal_bump: config_record.renewal_bump,
-					contribution_timeout: config_record.contribution_timeout,
-				};
-				Configuration::<T>::put(updated_config_record);
-			}
-			weight.saturating_accrue(T::DbWeight::get().reads_writes(1, 1));
 
-			if let Some(sale_info) = v3::SaleInfo::<T>::take() {
-				log::info!(target: LOG_TARGET, "migrating SaleInfo record");
 
-				let updated_sale_start: RelayBlockNumberOf<T> =
-					BlockConversion::convert_block_number_to_relay_height(sale_info.sale_start);
-				let updated_leadin_length: RelayBlockNumberOf<T> =
-					BlockConversion::convert_block_length_to_relay_length(sale_info.leadin_length);
 
-				let updated_sale_info = SaleInfoRecord {
-					sale_start: updated_sale_start,
-					leadin_length: updated_leadin_length,
-					end_price: sale_info.price,
-					region_begin: sale_info.region_begin,
-					region_end: sale_info.region_end,
-					ideal_cores_sold: sale_info.ideal_cores_sold,
-					cores_offered: sale_info.cores_offered,
-					first_core: sale_info.first_core,
-					sellout_price: sale_info.sellout_price,
-					cores_sold: sale_info.cores_sold,
-					sale_index: 0,
-				};
-				SaleInfo::<T>::put(updated_sale_info);
-			}
 
-			weight.saturating_add(T::DbWeight::get().reads_writes(1, 2))
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			let (
-				old_interlude_length,
-				old_configuration_leadin_length,
-				old_sale_start,
-				old_sale_info_leadin_length,
-			): (BlockNumberFor<T>, BlockNumberFor<T>, BlockNumberFor<T>, BlockNumberFor<T>) =
-				Decode::decode(&mut &state[..]).expect("pre_upgrade provides a valid state; qed");
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-			if let Some(config_record) = Configuration::<T>::get() {
-				ensure!(
-					Self::verify_updated_block_length(
-						old_configuration_leadin_length,
-						config_record.leadin_length
-					),
-					"must migrate configuration leadin_length"
-				);
 
-				ensure!(
-					Self::verify_updated_block_length(
-						old_interlude_length,
-						config_record.interlude_length
-					),
-					"must migrate configuration interlude_length"
-				);
-			}
 
-			if let Some(sale_info) = SaleInfo::<T>::get() {
-				ensure!(
-					Self::verify_updated_block_time(old_sale_start, sale_info.sale_start),
-					"must migrate sale info sale_start"
-				);
 
-				ensure!(
-					Self::verify_updated_block_length(
-						old_sale_info_leadin_length,
-						sale_info.leadin_length
-					),
-					"must migrate sale info leadin_length"
-				);
-			}
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 
 	#[cfg(feature = "try-runtime")]
@@ -390,16 +390,16 @@ pub mod v4 {
 		fn verify_updated_block_time(
 			old_value: BlockNumberFor<T>,
 			new_value: RelayBlockNumberOf<T>,
-		) -> bool {
-			BlockConversion::convert_block_number_to_relay_height(old_value) == new_value
-		}
+		) -> bool { unreachable!() 
+
+}
 
 		fn verify_updated_block_length(
 			old_value: BlockNumberFor<T>,
 			new_value: RelayBlockNumberOf<T>,
-		) -> bool {
-			BlockConversion::convert_block_length_to_relay_length(old_value) == new_value
-		}
+		) -> bool { unreachable!() 
+
+}
 	}
 }
 
@@ -447,110 +447,110 @@ pub mod v5 {
 
 	impl<T: Config, F: FirstSaleRegion> UncheckedOnRuntimeUpgrade for MigrateToV5Impl<T, F> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			let sale_info_state = old::SaleInfo::<T>::get()
-				.map(|sale| (sale.sale_start, sale.region_begin, sale.region_end));
-			Ok(sale_info_state.encode())
-		}
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-		fn on_runtime_upgrade() -> frame_support::weights::Weight {
-			let mut weight = T::DbWeight::get().reads(1);
 
-			if let Some(old_sale) = old::SaleInfo::<T>::get() {
-				let first_region_begin = F::region_begin();
 
-				// `region_length` from Configuration; defaults to 0 (sale_index 1) if absent, so
-				// the record is rewritten rather than the migration panicking.
-				let region_length = if let Some(config) = Configuration::<T>::get() {
-					config.region_length
-				} else {
-					log::error!(
-						target: LOG_TARGET,
-						"Migrating SaleInfo: Configuration missing while SaleInfo exists; \
-						defaulting region_length to 0 and sale_index to 1",
-					);
-					0
-				};
-				weight.saturating_accrue(T::DbWeight::get().reads(1));
+}
 
-				// `region_begin` advances by `region_length` timeslices each sale with no gaps, so
-				// completed sales = `(region_begin - first_region_begin) / region_length` and the
-				// current index is that plus one. The bootstrap sale in `do_start_sales` is index
-				// 0, so the first stored sale is index 1. Counted in timeslices, which are
-				// exact.
-				let completed_regions = if region_length > 0 {
-					old_sale.region_begin.saturating_sub(first_region_begin) / region_length
-				} else {
-					0
-				};
-				let sale_index: SaleIndex = completed_regions.saturating_add(1);
+		fn on_runtime_upgrade() -> frame_support::weights::Weight { unreachable!() 
 
-				log::info!(
-					target: LOG_TARGET,
-					"Migrating SaleInfo: first_region_begin={:?}, current_region_begin={:?}, \
-					region_length={:?}, sale_index={}",
-					first_region_begin,
-					old_sale.region_begin,
-					region_length,
-					sale_index,
-				);
 
-				let updated_sale = SaleInfoRecord {
-					sale_start: old_sale.sale_start,
-					leadin_length: old_sale.leadin_length,
-					end_price: old_sale.end_price,
-					region_begin: old_sale.region_begin,
-					region_end: old_sale.region_end,
-					ideal_cores_sold: old_sale.ideal_cores_sold,
-					cores_offered: old_sale.cores_offered,
-					first_core: old_sale.first_core,
-					sellout_price: old_sale.sellout_price,
-					cores_sold: old_sale.cores_sold,
-					sale_index,
-				};
-				SaleInfo::<T>::put(updated_sale);
-				weight.saturating_accrue(T::DbWeight::get().writes(1));
 
-				log::info!(
-					target: LOG_TARGET,
-					"Storage migration v5 for pallet-broker completed: added sale_index = {}",
-					sale_index,
-				);
-			} else {
-				log::info!(
-					target: LOG_TARGET,
-					"No SaleInfo found, skipping v5 migration",
-				);
-			}
 
-			weight
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			let old_state: Option<(RelayBlockNumberOf<T>, Timeslice, Timeslice)> =
-				Decode::decode(&mut &state[..])
-					.map_err(|_| "Failed to decode pre_upgrade state")?;
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-			// on_runtime_upgrade skips a missing SaleInfo, so only check when one existed.
-			if let Some((old_sale_start, old_region_begin, old_region_end)) = old_state {
-				let new_sale =
-					SaleInfo::<T>::get().ok_or("SaleInfo should still exist after migration")?;
 
-				ensure!(
-					old_sale_start == new_sale.sale_start &&
-						old_region_begin == new_sale.region_begin &&
-						old_region_end == new_sale.region_end,
-					"Core SaleInfo fields should not have changed during migration"
-				);
-				ensure!(
-					new_sale.sale_index >= 1,
-					"An existing sale must have a sale_index of at least 1"
-				);
-			}
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 

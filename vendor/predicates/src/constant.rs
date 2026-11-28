@@ -23,27 +23,27 @@ pub struct BooleanPredicate {
 }
 
 impl<Item: ?Sized> Predicate<Item> for BooleanPredicate {
-    fn eval(&self, _variable: &Item) -> bool {
-        self.retval
-    }
+    fn eval(&self, _variable: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        utils::default_find_case(self, expected, variable)
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+}
 }
 
 impl reflection::PredicateReflection for BooleanPredicate {
-    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> {
-        let params = vec![reflection::Parameter::new("value", &self.retval)];
-        Box::new(params.into_iter())
-    }
+    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Parameter<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for BooleanPredicate {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(f, "{}", palette.expected(self.retval))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// Creates a new `Predicate` that always returns `true`.
@@ -60,8 +60,8 @@ impl fmt::Display for BooleanPredicate {
 /// // Won't work - Predicates can only operate on a single type
 /// // assert_eq!(true, predicate_fn.eval("hello"))
 /// ```
-pub fn always() -> BooleanPredicate {
-    BooleanPredicate { retval: true }
+pub fn always() -> BooleanPredicate { unreachable!() 
+
 }
 
 /// Creates a new `Predicate` that always returns `false`.
@@ -78,6 +78,6 @@ pub fn always() -> BooleanPredicate {
 /// // Won't work - Predicates can only operate on a single type
 /// // assert_eq!(false, predicate_fn.eval("hello"))
 /// ```
-pub fn never() -> BooleanPredicate {
-    BooleanPredicate { retval: false }
+pub fn never() -> BooleanPredicate { unreachable!() 
+
 }

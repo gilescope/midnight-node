@@ -18,41 +18,41 @@ pub enum CmdWaitFor {
 
 impl CmdWaitFor {
     /// Wait for a message on the stdout stream of the command's output.
-    pub fn message_on_stdout(message: impl AsRef<[u8]>) -> Self {
-        Self::StdOutMessage {
-            message: Bytes::from(message.as_ref().to_vec()),
-        }
-    }
+    pub fn message_on_stdout(message: impl AsRef<[u8]>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Wait for a message on the stderr stream of the command's output.
-    pub fn message_on_stderr(message: impl AsRef<[u8]>) -> Self {
-        Self::StdErrMessage {
-            message: Bytes::from(message.as_ref().to_vec()),
-        }
-    }
+    pub fn message_on_stderr(message: impl AsRef<[u8]>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Wait for the command to exit (regardless of the exit code).
-    pub fn exit() -> Self {
-        Self::Exit { code: None }
-    }
+    pub fn exit() -> Self { unreachable!() 
+
+}
 
     /// Wait for the command's exit code to be equal to the provided one.
-    pub fn exit_code(code: i64) -> Self {
-        Self::Exit { code: Some(code) }
-    }
+    pub fn exit_code(code: i64) -> Self { unreachable!() 
+
+}
 
     /// Wait for a certain amount of time.
-    pub fn duration(duration: Duration) -> Self {
-        Self::Duration { length: duration }
-    }
+    pub fn duration(duration: Duration) -> Self { unreachable!() 
+
+}
 
     /// Wait for a certain amount of time (in seconds).
-    pub fn seconds(secs: u64) -> Self {
-        Self::duration(Duration::from_secs(secs))
-    }
+    pub fn seconds(secs: u64) -> Self { unreachable!() 
+
+}
 
     /// Wait for a certain amount of time (in millis)
-    pub fn millis(millis: u64) -> Self {
-        Self::duration(Duration::from_millis(millis))
-    }
+    pub fn millis(millis: u64) -> Self { unreachable!() 
+
+}
 }

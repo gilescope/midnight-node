@@ -213,15 +213,15 @@ pub trait UnicodeWidthChar: private::Sealed {
 
 impl UnicodeWidthChar for char {
     #[inline]
-    fn width(self) -> Option<usize> {
-        tables::single_char_width(self)
-    }
+    fn width(self) -> Option<usize> { unreachable!() 
+
+}
 
     #[cfg(feature = "cjk")]
     #[inline]
-    fn width_cjk(self) -> Option<usize> {
-        tables::single_char_width_cjk(self)
-    }
+    fn width_cjk(self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Methods for determining displayed width of Unicode strings.
@@ -246,13 +246,13 @@ pub trait UnicodeWidthStr: private::Sealed {
 
 impl UnicodeWidthStr for str {
     #[inline]
-    fn width(&self) -> usize {
-        tables::str_width(self)
-    }
+    fn width(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "cjk")]
     #[inline]
-    fn width_cjk(&self) -> usize {
-        tables::str_width_cjk(self)
-    }
+    fn width_cjk(&self) -> usize { unreachable!() 
+
+}
 }

@@ -14,9 +14,9 @@ pub struct Name {
     pub(crate) syntax: SyntaxNode,
 }
 impl Name {
-    pub fn ident_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![ident])
-    }
+    pub fn ident_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Document {
@@ -53,9 +53,9 @@ pub struct FragmentDefinition {
     pub(crate) syntax: SyntaxNode,
 }
 impl FragmentDefinition {
-    pub fn fragment_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![fragment])
-    }
+    pub fn fragment_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn fragment_name(&self) -> Option<FragmentName> {
         support::child(&self.syntax)
     }
@@ -77,12 +77,12 @@ impl DirectiveDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn directive_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![directive])
-    }
-    pub fn at_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![@])
-    }
+    pub fn directive_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn at_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -92,9 +92,9 @@ impl DirectiveDefinition {
     pub fn repeatable_token(&self) -> Option<SyntaxToken> {
         support::token(&self.syntax, S![repeatable])
     }
-    pub fn on_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![on])
-    }
+    pub fn on_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn directive_locations(&self) -> Option<DirectiveLocations> {
         support::child(&self.syntax)
     }
@@ -107,21 +107,21 @@ impl SchemaDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn schema_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![schema])
-    }
+    pub fn schema_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn directives(&self) -> Option<Directives> {
         support::child(&self.syntax)
     }
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn root_operation_type_definitions(&self) -> CstChildren<RootOperationTypeDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ScalarTypeDefinition {
@@ -131,9 +131,9 @@ impl ScalarTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn scalar_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![scalar])
-    }
+    pub fn scalar_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -149,9 +149,9 @@ impl ObjectTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn type_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![type])
-    }
+    pub fn type_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -173,9 +173,9 @@ impl InterfaceTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn interface_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![interface])
-    }
+    pub fn interface_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -197,9 +197,9 @@ impl UnionTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn union_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![union])
-    }
+    pub fn union_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -218,9 +218,9 @@ impl EnumTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn enum_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![enum])
-    }
+    pub fn enum_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -239,9 +239,9 @@ impl InputObjectTypeDefinition {
     pub fn description(&self) -> Option<Description> {
         support::child(&self.syntax)
     }
-    pub fn input_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![input])
-    }
+    pub fn input_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -257,36 +257,36 @@ pub struct SchemaExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl SchemaExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn schema_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![schema])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn schema_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn directives(&self) -> Option<Directives> {
         support::child(&self.syntax)
     }
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn root_operation_type_definitions(&self) -> CstChildren<RootOperationTypeDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ScalarTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl ScalarTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn scalar_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![scalar])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn scalar_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -299,12 +299,12 @@ pub struct ObjectTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl ObjectTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn type_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![type])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn type_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -323,12 +323,12 @@ pub struct InterfaceTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl InterfaceTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn interface_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![interface])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn interface_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -347,12 +347,12 @@ pub struct UnionTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl UnionTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn union_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![union])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn union_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -368,12 +368,12 @@ pub struct EnumTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl EnumTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn enum_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![enum])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn enum_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -389,12 +389,12 @@ pub struct InputObjectTypeExtension {
     pub(crate) syntax: SyntaxNode,
 }
 impl InputObjectTypeExtension {
-    pub fn extend_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![extend])
-    }
-    pub fn input_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![input])
-    }
+    pub fn extend_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn input_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -410,30 +410,30 @@ pub struct OperationType {
     pub(crate) syntax: SyntaxNode,
 }
 impl OperationType {
-    pub fn query_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![query])
-    }
-    pub fn mutation_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![mutation])
-    }
-    pub fn subscription_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![subscription])
-    }
+    pub fn query_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn mutation_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn subscription_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VariableDefinitions {
     pub(crate) syntax: SyntaxNode,
 }
 impl VariableDefinitions {
-    pub fn l_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['('])
-    }
+    pub fn l_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn variable_definitions(&self) -> CstChildren<VariableDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![')'])
-    }
+    pub fn r_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Directives {
@@ -449,15 +449,15 @@ pub struct SelectionSet {
     pub(crate) syntax: SyntaxNode,
 }
 impl SelectionSet {
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn selections(&self) -> CstChildren<Selection> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Field {
@@ -485,9 +485,9 @@ pub struct FragmentSpread {
     pub(crate) syntax: SyntaxNode,
 }
 impl FragmentSpread {
-    pub fn dotdotdot_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![...])
-    }
+    pub fn dotdotdot_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn fragment_name(&self) -> Option<FragmentName> {
         support::child(&self.syntax)
     }
@@ -500,9 +500,9 @@ pub struct InlineFragment {
     pub(crate) syntax: SyntaxNode,
 }
 impl InlineFragment {
-    pub fn dotdotdot_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![...])
-    }
+    pub fn dotdotdot_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn type_condition(&self) -> Option<TypeCondition> {
         support::child(&self.syntax)
     }
@@ -521,24 +521,24 @@ impl Alias {
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Arguments {
     pub(crate) syntax: SyntaxNode,
 }
 impl Arguments {
-    pub fn l_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['('])
-    }
+    pub fn l_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn arguments(&self) -> CstChildren<Argument> {
         support::children(&self.syntax)
     }
-    pub fn r_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![')'])
-    }
+    pub fn r_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Argument {
@@ -548,9 +548,9 @@ impl Argument {
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn value(&self) -> Option<Value> {
         support::child(&self.syntax)
     }
@@ -569,9 +569,9 @@ pub struct TypeCondition {
     pub(crate) syntax: SyntaxNode,
 }
 impl TypeCondition {
-    pub fn on_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![on])
-    }
+    pub fn on_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn named_type(&self) -> Option<NamedType> {
         support::child(&self.syntax)
     }
@@ -590,9 +590,9 @@ pub struct Variable {
     pub(crate) syntax: SyntaxNode,
 }
 impl Variable {
-    pub fn dollar_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![$])
-    }
+    pub fn dollar_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -607,39 +607,39 @@ pub struct FloatValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl FloatValue {
-    pub fn float_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![float])
-    }
+    pub fn float_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct IntValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl IntValue {
-    pub fn int_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![int])
-    }
+    pub fn int_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BooleanValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl BooleanValue {
-    pub fn true_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![true])
-    }
-    pub fn false_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![false])
-    }
+    pub fn true_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn false_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NullValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl NullValue {
-    pub fn null_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![null])
-    }
+    pub fn null_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EnumValue {
@@ -655,12 +655,12 @@ pub struct ListValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl ListValue {
-    pub fn l_brack_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['['])
-    }
-    pub fn r_brack_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![']'])
-    }
+    pub fn l_brack_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn r_brack_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn values(&self) -> CstChildren<Value> {
         support::children(&self.syntax)
     }
@@ -670,12 +670,12 @@ pub struct ObjectValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl ObjectValue {
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn object_fields(&self) -> CstChildren<ObjectField> {
         support::children(&self.syntax)
     }
@@ -688,9 +688,9 @@ impl ObjectField {
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn value(&self) -> Option<Value> {
         support::child(&self.syntax)
     }
@@ -703,9 +703,9 @@ impl VariableDefinition {
     pub fn variable(&self) -> Option<Variable> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn ty(&self) -> Option<Type> {
         support::child(&self.syntax)
     }
@@ -721,9 +721,9 @@ pub struct DefaultValue {
     pub(crate) syntax: SyntaxNode,
 }
 impl DefaultValue {
-    pub fn eq_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![=])
-    }
+    pub fn eq_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn value(&self) -> Option<Value> {
         support::child(&self.syntax)
     }
@@ -733,15 +733,15 @@ pub struct ListType {
     pub(crate) syntax: SyntaxNode,
 }
 impl ListType {
-    pub fn l_brack_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['['])
-    }
+    pub fn l_brack_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn ty(&self) -> Option<Type> {
         support::child(&self.syntax)
     }
-    pub fn r_brack_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![']'])
-    }
+    pub fn r_brack_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NonNullType {
@@ -751,9 +751,9 @@ impl NonNullType {
     pub fn named_type(&self) -> Option<NamedType> {
         support::child(&self.syntax)
     }
-    pub fn excl_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![!])
-    }
+    pub fn excl_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn list_type(&self) -> Option<ListType> {
         support::child(&self.syntax)
     }
@@ -763,9 +763,9 @@ pub struct Directive {
     pub(crate) syntax: SyntaxNode,
 }
 impl Directive {
-    pub fn at_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![@])
-    }
+    pub fn at_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
@@ -790,9 +790,9 @@ impl RootOperationTypeDefinition {
     pub fn operation_type(&self) -> Option<OperationType> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn named_type(&self) -> Option<NamedType> {
         support::child(&self.syntax)
     }
@@ -802,12 +802,12 @@ pub struct ImplementsInterfaces {
     pub(crate) syntax: SyntaxNode,
 }
 impl ImplementsInterfaces {
-    pub fn implements_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![implements])
-    }
-    pub fn amp_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![&])
-    }
+    pub fn implements_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn amp_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn named_types(&self) -> CstChildren<NamedType> {
         support::children(&self.syntax)
     }
@@ -817,15 +817,15 @@ pub struct FieldsDefinition {
     pub(crate) syntax: SyntaxNode,
 }
 impl FieldsDefinition {
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn field_definitions(&self) -> CstChildren<FieldDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FieldDefinition {
@@ -841,9 +841,9 @@ impl FieldDefinition {
     pub fn arguments_definition(&self) -> Option<ArgumentsDefinition> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn ty(&self) -> Option<Type> {
         support::child(&self.syntax)
     }
@@ -856,15 +856,15 @@ pub struct ArgumentsDefinition {
     pub(crate) syntax: SyntaxNode,
 }
 impl ArgumentsDefinition {
-    pub fn l_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['('])
-    }
+    pub fn l_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn input_value_definitions(&self) -> CstChildren<InputValueDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_paren_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![')'])
-    }
+    pub fn r_paren_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InputValueDefinition {
@@ -877,9 +877,9 @@ impl InputValueDefinition {
     pub fn name(&self) -> Option<Name> {
         support::child(&self.syntax)
     }
-    pub fn colon_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![:])
-    }
+    pub fn colon_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn ty(&self) -> Option<Type> {
         support::child(&self.syntax)
     }
@@ -895,12 +895,12 @@ pub struct UnionMemberTypes {
     pub(crate) syntax: SyntaxNode,
 }
 impl UnionMemberTypes {
-    pub fn eq_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![=])
-    }
-    pub fn pipe_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![|])
-    }
+    pub fn eq_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn pipe_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn named_types(&self) -> CstChildren<NamedType> {
         support::children(&self.syntax)
     }
@@ -910,15 +910,15 @@ pub struct EnumValuesDefinition {
     pub(crate) syntax: SyntaxNode,
 }
 impl EnumValuesDefinition {
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn enum_value_definitions(&self) -> CstChildren<EnumValueDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EnumValueDefinition {
@@ -940,15 +940,15 @@ pub struct InputFieldsDefinition {
     pub(crate) syntax: SyntaxNode,
 }
 impl InputFieldsDefinition {
-    pub fn l_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['{'])
-    }
+    pub fn l_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
     pub fn input_value_definitions(&self) -> CstChildren<InputValueDefinition> {
         support::children(&self.syntax)
     }
-    pub fn r_curly_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S!['}'])
-    }
+    pub fn r_curly_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DirectiveLocations {
@@ -964,63 +964,63 @@ pub struct DirectiveLocation {
     pub(crate) syntax: SyntaxNode,
 }
 impl DirectiveLocation {
-    pub fn query_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![QUERY])
-    }
-    pub fn mutation_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![MUTATION])
-    }
-    pub fn subscription_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![SUBSCRIPTION])
-    }
-    pub fn field_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![FIELD])
-    }
-    pub fn fragment_definition_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![FRAGMENT_DEFINITION])
-    }
-    pub fn fragment_spread_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![FRAGMENT_SPREAD])
-    }
-    pub fn inline_fragment_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![INLINE_FRAGMENT])
-    }
-    pub fn variable_definition_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![VARIABLE_DEFINITION])
-    }
-    pub fn schema_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![SCHEMA])
-    }
-    pub fn scalar_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![SCALAR])
-    }
-    pub fn object_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![OBJECT])
-    }
-    pub fn field_definition_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![FIELD_DEFINITION])
-    }
-    pub fn argument_definition_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![ARGUMENT_DEFINITION])
-    }
-    pub fn interface_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![INTERFACE])
-    }
-    pub fn union_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![UNION])
-    }
-    pub fn enum_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![ENUM])
-    }
-    pub fn enum_value_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![ENUM_VALUE])
-    }
-    pub fn input_object_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![INPUT_OBJECT])
-    }
-    pub fn input_field_definition_token(&self) -> Option<SyntaxToken> {
-        support::token(&self.syntax, S![INPUT_FIELD_DEFINITION])
-    }
+    pub fn query_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn mutation_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn subscription_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn field_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn fragment_definition_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn fragment_spread_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn inline_fragment_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn variable_definition_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn schema_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn scalar_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn object_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn field_definition_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn argument_definition_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn interface_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn union_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn enum_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn enum_value_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn input_object_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
+    pub fn input_field_definition_token(&self) -> Option<SyntaxToken> { unreachable!() 
+
+}
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Definition {
@@ -1082,271 +1082,271 @@ impl CstNode for Name {
     }
 }
 impl CstNode for Document {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == DOCUMENT
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for OperationDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == OPERATION_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for FragmentDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == FRAGMENT_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for DirectiveDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == DIRECTIVE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for SchemaDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == SCHEMA_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for ScalarTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == SCALAR_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for ObjectTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == OBJECT_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for InterfaceTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INTERFACE_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for UnionTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == UNION_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for EnumTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == ENUM_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for InputObjectTypeDefinition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INPUT_OBJECT_TYPE_DEFINITION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for SchemaExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == SCHEMA_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for ScalarTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == SCALAR_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for ObjectTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == OBJECT_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for InterfaceTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INTERFACE_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for UnionTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == UNION_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for EnumTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == ENUM_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for InputObjectTypeExtension {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INPUT_OBJECT_TYPE_EXTENSION
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
@@ -1377,9 +1377,9 @@ impl CstNode for VariableDefinitions {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for Directives {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1392,9 +1392,9 @@ impl CstNode for Directives {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for SelectionSet {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1407,51 +1407,51 @@ impl CstNode for SelectionSet {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for Field {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == FIELD
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for FragmentSpread {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == FRAGMENT_SPREAD
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for InlineFragment {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INLINE_FRAGMENT
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
@@ -1467,9 +1467,9 @@ impl CstNode for Alias {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for Arguments {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1482,9 +1482,9 @@ impl CstNode for Arguments {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for Argument {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1512,9 +1512,9 @@ impl CstNode for FragmentName {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for TypeCondition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1527,9 +1527,9 @@ impl CstNode for TypeCondition {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for NamedType {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1577,61 +1577,61 @@ impl CstNode for StringValue {
     }
 }
 impl CstNode for FloatValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == FLOAT_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for IntValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == INT_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for BooleanValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == BOOLEAN_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for NullValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == NULL_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
@@ -1652,31 +1652,31 @@ impl CstNode for EnumValue {
     }
 }
 impl CstNode for ListValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == LIST_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
 }
 impl CstNode for ObjectValue {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == OBJECT_VALUE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
@@ -1692,9 +1692,9 @@ impl CstNode for ObjectField {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for VariableDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1722,9 +1722,9 @@ impl CstNode for DefaultValue {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for ListType {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1742,16 +1742,16 @@ impl CstNode for ListType {
     }
 }
 impl CstNode for NonNullType {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        kind == NON_NULL_TYPE
-    }
-    fn cast(syntax: SyntaxNode) -> Option<Self> {
-        if Self::can_cast(syntax.kind()) {
-            Some(Self { syntax })
-        } else {
-            None
-        }
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
+    fn cast(syntax: SyntaxNode) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
     fn syntax(&self) -> &SyntaxNode {
         &self.syntax
     }
@@ -1812,9 +1812,9 @@ impl CstNode for ImplementsInterfaces {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for FieldsDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1827,9 +1827,9 @@ impl CstNode for FieldsDefinition {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for FieldDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1857,9 +1857,9 @@ impl CstNode for ArgumentsDefinition {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for InputValueDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1887,9 +1887,9 @@ impl CstNode for UnionMemberTypes {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for EnumValuesDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1902,9 +1902,9 @@ impl CstNode for EnumValuesDefinition {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for EnumValueDefinition {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1932,9 +1932,9 @@ impl CstNode for InputFieldsDefinition {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for DirectiveLocations {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1947,9 +1947,9 @@ impl CstNode for DirectiveLocations {
             None
         }
     }
-    fn syntax(&self) -> &SyntaxNode {
-        &self.syntax
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+}
 }
 impl CstNode for DirectiveLocation {
     fn can_cast(kind: SyntaxKind) -> bool {
@@ -1967,113 +1967,113 @@ impl CstNode for DirectiveLocation {
     }
 }
 impl From<OperationDefinition> for Definition {
-    fn from(node: OperationDefinition) -> Definition {
-        Definition::OperationDefinition(node)
-    }
+    fn from(node: OperationDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<FragmentDefinition> for Definition {
-    fn from(node: FragmentDefinition) -> Definition {
-        Definition::FragmentDefinition(node)
-    }
+    fn from(node: FragmentDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<DirectiveDefinition> for Definition {
-    fn from(node: DirectiveDefinition) -> Definition {
-        Definition::DirectiveDefinition(node)
-    }
+    fn from(node: DirectiveDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<SchemaDefinition> for Definition {
-    fn from(node: SchemaDefinition) -> Definition {
-        Definition::SchemaDefinition(node)
-    }
+    fn from(node: SchemaDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<ScalarTypeDefinition> for Definition {
-    fn from(node: ScalarTypeDefinition) -> Definition {
-        Definition::ScalarTypeDefinition(node)
-    }
+    fn from(node: ScalarTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<ObjectTypeDefinition> for Definition {
-    fn from(node: ObjectTypeDefinition) -> Definition {
-        Definition::ObjectTypeDefinition(node)
-    }
+    fn from(node: ObjectTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<InterfaceTypeDefinition> for Definition {
-    fn from(node: InterfaceTypeDefinition) -> Definition {
-        Definition::InterfaceTypeDefinition(node)
-    }
+    fn from(node: InterfaceTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<UnionTypeDefinition> for Definition {
-    fn from(node: UnionTypeDefinition) -> Definition {
-        Definition::UnionTypeDefinition(node)
-    }
+    fn from(node: UnionTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<EnumTypeDefinition> for Definition {
-    fn from(node: EnumTypeDefinition) -> Definition {
-        Definition::EnumTypeDefinition(node)
-    }
+    fn from(node: EnumTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<InputObjectTypeDefinition> for Definition {
-    fn from(node: InputObjectTypeDefinition) -> Definition {
-        Definition::InputObjectTypeDefinition(node)
-    }
+    fn from(node: InputObjectTypeDefinition) -> Definition { unreachable!() 
+
+}
 }
 impl From<SchemaExtension> for Definition {
-    fn from(node: SchemaExtension) -> Definition {
-        Definition::SchemaExtension(node)
-    }
+    fn from(node: SchemaExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<ScalarTypeExtension> for Definition {
-    fn from(node: ScalarTypeExtension) -> Definition {
-        Definition::ScalarTypeExtension(node)
-    }
+    fn from(node: ScalarTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<ObjectTypeExtension> for Definition {
-    fn from(node: ObjectTypeExtension) -> Definition {
-        Definition::ObjectTypeExtension(node)
-    }
+    fn from(node: ObjectTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<InterfaceTypeExtension> for Definition {
-    fn from(node: InterfaceTypeExtension) -> Definition {
-        Definition::InterfaceTypeExtension(node)
-    }
+    fn from(node: InterfaceTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<UnionTypeExtension> for Definition {
-    fn from(node: UnionTypeExtension) -> Definition {
-        Definition::UnionTypeExtension(node)
-    }
+    fn from(node: UnionTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<EnumTypeExtension> for Definition {
-    fn from(node: EnumTypeExtension) -> Definition {
-        Definition::EnumTypeExtension(node)
-    }
+    fn from(node: EnumTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl From<InputObjectTypeExtension> for Definition {
-    fn from(node: InputObjectTypeExtension) -> Definition {
-        Definition::InputObjectTypeExtension(node)
-    }
+    fn from(node: InputObjectTypeExtension) -> Definition { unreachable!() 
+
+}
 }
 impl CstNode for Definition {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        matches!(
-            kind,
-            OPERATION_DEFINITION
-                | FRAGMENT_DEFINITION
-                | DIRECTIVE_DEFINITION
-                | SCHEMA_DEFINITION
-                | SCALAR_TYPE_DEFINITION
-                | OBJECT_TYPE_DEFINITION
-                | INTERFACE_TYPE_DEFINITION
-                | UNION_TYPE_DEFINITION
-                | ENUM_TYPE_DEFINITION
-                | INPUT_OBJECT_TYPE_DEFINITION
-                | SCHEMA_EXTENSION
-                | SCALAR_TYPE_EXTENSION
-                | OBJECT_TYPE_EXTENSION
-                | INTERFACE_TYPE_EXTENSION
-                | UNION_TYPE_EXTENSION
-                | ENUM_TYPE_EXTENSION
-                | INPUT_OBJECT_TYPE_EXTENSION
-        )
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn cast(syntax: SyntaxNode) -> Option<Self> {
         let res = match syntax.kind() {
             OPERATION_DEFINITION => Definition::OperationDefinition(OperationDefinition { syntax }),
@@ -2115,47 +2115,47 @@ impl CstNode for Definition {
         };
         Some(res)
     }
-    fn syntax(&self) -> &SyntaxNode {
-        match self {
-            Definition::OperationDefinition(it) => it.syntax(),
-            Definition::FragmentDefinition(it) => it.syntax(),
-            Definition::DirectiveDefinition(it) => it.syntax(),
-            Definition::SchemaDefinition(it) => it.syntax(),
-            Definition::ScalarTypeDefinition(it) => it.syntax(),
-            Definition::ObjectTypeDefinition(it) => it.syntax(),
-            Definition::InterfaceTypeDefinition(it) => it.syntax(),
-            Definition::UnionTypeDefinition(it) => it.syntax(),
-            Definition::EnumTypeDefinition(it) => it.syntax(),
-            Definition::InputObjectTypeDefinition(it) => it.syntax(),
-            Definition::SchemaExtension(it) => it.syntax(),
-            Definition::ScalarTypeExtension(it) => it.syntax(),
-            Definition::ObjectTypeExtension(it) => it.syntax(),
-            Definition::InterfaceTypeExtension(it) => it.syntax(),
-            Definition::UnionTypeExtension(it) => it.syntax(),
-            Definition::EnumTypeExtension(it) => it.syntax(),
-            Definition::InputObjectTypeExtension(it) => it.syntax(),
-        }
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 impl From<Field> for Selection {
-    fn from(node: Field) -> Selection {
-        Selection::Field(node)
-    }
+    fn from(node: Field) -> Selection { unreachable!() 
+
+}
 }
 impl From<FragmentSpread> for Selection {
-    fn from(node: FragmentSpread) -> Selection {
-        Selection::FragmentSpread(node)
-    }
+    fn from(node: FragmentSpread) -> Selection { unreachable!() 
+
+}
 }
 impl From<InlineFragment> for Selection {
-    fn from(node: InlineFragment) -> Selection {
-        Selection::InlineFragment(node)
-    }
+    fn from(node: InlineFragment) -> Selection { unreachable!() 
+
+}
 }
 impl CstNode for Selection {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        matches!(kind, FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT)
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
     fn cast(syntax: SyntaxNode) -> Option<Self> {
         let res = match syntax.kind() {
             FIELD => Selection::Field(Field { syntax }),
@@ -2165,74 +2165,74 @@ impl CstNode for Selection {
         };
         Some(res)
     }
-    fn syntax(&self) -> &SyntaxNode {
-        match self {
-            Selection::Field(it) => it.syntax(),
-            Selection::FragmentSpread(it) => it.syntax(),
-            Selection::InlineFragment(it) => it.syntax(),
-        }
-    }
+    fn syntax(&self) -> &SyntaxNode { unreachable!() 
+
+
+
+
+
+}
 }
 impl From<Variable> for Value {
-    fn from(node: Variable) -> Value {
-        Value::Variable(node)
-    }
+    fn from(node: Variable) -> Value { unreachable!() 
+
+}
 }
 impl From<StringValue> for Value {
-    fn from(node: StringValue) -> Value {
-        Value::StringValue(node)
-    }
+    fn from(node: StringValue) -> Value { unreachable!() 
+
+}
 }
 impl From<FloatValue> for Value {
-    fn from(node: FloatValue) -> Value {
-        Value::FloatValue(node)
-    }
+    fn from(node: FloatValue) -> Value { unreachable!() 
+
+}
 }
 impl From<IntValue> for Value {
-    fn from(node: IntValue) -> Value {
-        Value::IntValue(node)
-    }
+    fn from(node: IntValue) -> Value { unreachable!() 
+
+}
 }
 impl From<BooleanValue> for Value {
-    fn from(node: BooleanValue) -> Value {
-        Value::BooleanValue(node)
-    }
+    fn from(node: BooleanValue) -> Value { unreachable!() 
+
+}
 }
 impl From<NullValue> for Value {
-    fn from(node: NullValue) -> Value {
-        Value::NullValue(node)
-    }
+    fn from(node: NullValue) -> Value { unreachable!() 
+
+}
 }
 impl From<EnumValue> for Value {
-    fn from(node: EnumValue) -> Value {
-        Value::EnumValue(node)
-    }
+    fn from(node: EnumValue) -> Value { unreachable!() 
+
+}
 }
 impl From<ListValue> for Value {
-    fn from(node: ListValue) -> Value {
-        Value::ListValue(node)
-    }
+    fn from(node: ListValue) -> Value { unreachable!() 
+
+}
 }
 impl From<ObjectValue> for Value {
-    fn from(node: ObjectValue) -> Value {
-        Value::ObjectValue(node)
-    }
+    fn from(node: ObjectValue) -> Value { unreachable!() 
+
+}
 }
 impl CstNode for Value {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        matches!(
-            kind,
-            VARIABLE
-                | STRING_VALUE
-                | FLOAT_VALUE
-                | INT_VALUE
-                | BOOLEAN_VALUE
-                | NULL_VALUE
-                | ENUM_VALUE
-                | LIST_VALUE
-                | OBJECT_VALUE
-        )
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     fn cast(syntax: SyntaxNode) -> Option<Self> {
         let res = match syntax.kind() {
             VARIABLE => Value::Variable(Variable { syntax }),
@@ -2263,24 +2263,24 @@ impl CstNode for Value {
     }
 }
 impl From<NamedType> for Type {
-    fn from(node: NamedType) -> Type {
-        Type::NamedType(node)
-    }
+    fn from(node: NamedType) -> Type { unreachable!() 
+
+}
 }
 impl From<ListType> for Type {
-    fn from(node: ListType) -> Type {
-        Type::ListType(node)
-    }
+    fn from(node: ListType) -> Type { unreachable!() 
+
+}
 }
 impl From<NonNullType> for Type {
-    fn from(node: NonNullType) -> Type {
-        Type::NonNullType(node)
-    }
+    fn from(node: NonNullType) -> Type { unreachable!() 
+
+}
 }
 impl CstNode for Type {
-    fn can_cast(kind: SyntaxKind) -> bool {
-        matches!(kind, NAMED_TYPE | LIST_TYPE | NON_NULL_TYPE)
-    }
+    fn can_cast(kind: SyntaxKind) -> bool { unreachable!() 
+
+}
     fn cast(syntax: SyntaxNode) -> Option<Self> {
         let res = match syntax.kind() {
             NAMED_TYPE => Type::NamedType(NamedType { syntax }),

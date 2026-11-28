@@ -62,13 +62,13 @@ mockall::mock! {
 }
 
 impl<B: BlockT> sc_consensus::JustificationSyncLink<B> for MockChainSyncInterface<B> {
-	fn request_justification(&self, hash: &B::Hash, number: NumberFor<B>) {
-		self.justification_sync_link_request_justification(hash, number);
-	}
+	fn request_justification(&self, hash: &B::Hash, number: NumberFor<B>) { unreachable!() 
 
-	fn clear_justification_requests(&self) {
-		self.justification_sync_link_clear_justification_requests();
-	}
+}
+
+	fn clear_justification_requests(&self) { unreachable!() 
+
+}
 }
 
 mockall::mock! {

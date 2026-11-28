@@ -114,13 +114,13 @@ pub enum KemChoice {
 impl FromStr for KemChoice {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        use self::KemChoice::*;
-        match s {
-            "Kyber1024" => Ok(Kyber1024),
-            _ => Err(PatternProblem::UnsupportedKemType.into()),
-        }
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The set of choices (as specified in the Noise spec) that constitute a full protocol definition.
@@ -173,9 +173,9 @@ impl NoiseParams {
         kem: Option<KemChoice>,
         cipher: CipherChoice,
         hash: HashChoice,
-    ) -> Self {
-        NoiseParams { name, base, handshake, dh, kem, cipher, hash }
-    }
+    ) -> Self { unreachable!() 
+
+}
 }
 
 impl FromStr for NoiseParams {
@@ -199,39 +199,39 @@ impl FromStr for NoiseParams {
     }
 
     #[cfg(feature = "hfs")]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut split = s.split('_').peekable();
-        let p = NoiseParams::new(
-            s.to_owned(),
-            split.next().ok_or(PatternProblem::TooFewParameters)?.parse()?,
-            split.next().ok_or(PatternProblem::TooFewParameters)?.parse()?,
-            split
-                .peek()
-                .ok_or(PatternProblem::TooFewParameters)?
-                .splitn(2, '+')
-                .nth(0)
-                .ok_or(PatternProblem::TooFewParameters)?
-                .parse()?,
-            split
-                .next()
-                .ok_or(PatternProblem::TooFewParameters)?
-                .splitn(2, '+')
-                .nth(1)
-                .map(|s| s.parse())
-                .transpose()?,
-            split.next().ok_or(PatternProblem::TooFewParameters)?.parse()?,
-            split.next().ok_or(PatternProblem::TooFewParameters)?.parse()?,
-        );
-        if split.next().is_some() {
-            return Err(PatternProblem::UnsupportedModifier.into());
-        }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        // Validate that a KEM is specified iff the hfs modifier is present
-        if p.handshake.is_hfs() != p.kem.is_some() {
-            return Err(PatternProblem::TooFewParameters.into());
-        }
-        Ok(p)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

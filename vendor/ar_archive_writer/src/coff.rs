@@ -16,9 +16,9 @@ pub enum MachineTypes {
 }
 
 impl From<MachineTypes> for u16 {
-    fn from(val: MachineTypes) -> Self {
-        val as u16
-    }
+    fn from(val: MachineTypes) -> Self { unreachable!() 
+
+}
 }
 
 impl TryInto<MachineTypes> for u16 {
@@ -45,8 +45,8 @@ pub fn is_any_arm64(machine: MachineTypes) -> bool {
     machine == MachineTypes::ARM64 || is_arm64ec(machine)
 }
 
-pub fn is_64_bit(machine: MachineTypes) -> bool {
-    machine == MachineTypes::AMD64 || is_any_arm64(machine)
+pub fn is_64_bit(machine: MachineTypes) -> bool { unreachable!() 
+
 }
 
 #[derive(PartialEq, Eq, Copy, Clone)]
@@ -88,7 +88,7 @@ pub enum ImportNameType {
 }
 
 impl From<ImportNameType> for u16 {
-    fn from(val: ImportNameType) -> Self {
-        val as u16
-    }
+    fn from(val: ImportNameType) -> Self { unreachable!() 
+
+}
 }

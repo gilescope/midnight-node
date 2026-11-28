@@ -22,44 +22,44 @@ pub struct LinkAddRequest {
 }
 
 impl LinkAddRequest {
-    pub(crate) fn new(handle: Handle, message: LinkMessage) -> Self {
-        LinkAddRequest {
-            handle,
-            message,
-            flags: NLM_F_REQUEST | NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL,
-        }
-    }
+    pub(crate) fn new(handle: Handle, message: LinkMessage) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Replace existing matching link.
-    pub fn replace(self) -> Self {
-        let mut ret = self;
-        ret.flags -= NLM_F_EXCL;
-        ret.flags |= NLM_F_REPLACE;
-        ret
-    }
+    pub fn replace(self) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Setting arbitrary [NetlinkHeader] flags
-    pub fn set_flags(self, flags: u16) -> Self {
-        let mut ret = self;
-        ret.flags = flags;
-        ret
-    }
+    pub fn set_flags(self, flags: u16) -> Self { unreachable!() 
+
+
+
+}
 
     /// Execute the request.
-    pub async fn execute(self) -> Result<(), Error> {
-        let LinkAddRequest {
-            mut handle,
-            message,
-            flags,
-        } = self;
-        let mut req =
-            NetlinkMessage::from(RouteNetlinkMessage::NewLink(message));
-        req.header.flags = flags;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut response = handle.request(req)?;
-        while let Some(message) = response.next().await {
-            try_nl!(message);
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

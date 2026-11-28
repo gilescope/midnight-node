@@ -48,48 +48,48 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 		topology: &'topology Topology<X>,
 		ns: &dyn NetworkStatus,
 		destination_index: Option<MixnodeIndex>,
-	) -> Result<Self, TopologyErr> {
-		let route_generator = RouteGenerator::new(topology, ns);
-		let destination_index = match destination_index {
-			Some(index) => index,
-			None => route_generator.choose_destination_index(rng)?,
-		};
-		Ok(Self { route_generator, destination_index })
-	}
+	) -> Result<Self, TopologyErr> { unreachable!() 
 
-	pub fn destination_index(&self) -> MixnodeIndex {
-		self.destination_index
-	}
+
+
+
+
+
+}
+
+	pub fn destination_index(&self) -> MixnodeIndex { unreachable!() 
+
+}
 
 	pub fn build_packet<R: Rng + CryptoRng>(
 		&self,
 		rng: &mut R,
 		write_payload_data: impl FnOnce(&mut PayloadData, &mut R) -> Result<(), TopologyErr>,
 		num_hops: usize,
-	) -> Result<(AddressedPacket, RouteMetrics), TopologyErr> {
-		// Generate route
-		let mut targets = ArrayVec::new();
-		let mut their_kx_publics = ArrayVec::new();
-		let first_mixnode_index = self.route_generator.gen_route(
-			&mut targets,
-			&mut their_kx_publics,
-			rng,
-			RouteKind::ToMixnode(self.destination_index),
-			num_hops,
-		)?;
-		let peer_id =
-			self.route_generator.topology().mixnode_index_to_peer_id(first_mixnode_index)?;
+	) -> Result<(AddressedPacket, RouteMetrics), TopologyErr> { unreachable!() 
 
-		// Build packet
-		let mut packet = default_boxed_array();
-		write_payload_data(mut_payload_data(&mut packet), rng)?;
-		let forwarding_delay =
-			complete_request_packet(&mut packet, rng, &targets, &their_kx_publics);
 
-		let packet = AddressedPacket { peer_id, packet };
-		let metrics = RouteMetrics { num_hops: their_kx_publics.len(), forwarding_delay };
-		Ok((packet, metrics))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn build_surb(
 		&self,
@@ -98,29 +98,29 @@ impl<'topology, X> RequestBuilder<'topology, X> {
 		rng: &mut (impl Rng + CryptoRng),
 		id: &SurbId,
 		num_hops: usize,
-	) -> Result<RouteMetrics, TopologyErr> {
-		// Generate route
-		let mut targets = ArrayVec::new();
-		let mut their_kx_publics = ArrayVec::new();
-		let first_mixnode_index = self.route_generator.gen_route(
-			&mut targets,
-			&mut their_kx_publics,
-			rng,
-			RouteKind::FromMixnode(self.destination_index),
-			num_hops,
-		)?;
+	) -> Result<RouteMetrics, TopologyErr> { unreachable!() 
 
-		// Build SURB
-		let forwarding_delay = build_surb(
-			surb,
-			payload_encryption_keys,
-			rng,
-			first_mixnode_index,
-			&targets,
-			&their_kx_publics,
-			id,
-		);
 
-		Ok(RouteMetrics { num_hops: their_kx_publics.len(), forwarding_delay })
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

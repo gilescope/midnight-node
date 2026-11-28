@@ -63,21 +63,21 @@ impl<'schema, 'errors> ExecutableDocumentBuilder<'schema, 'errors> {
         mut self,
         source_text: impl Into<String>,
         path: impl AsRef<std::path::Path>,
-    ) -> Self {
-        Parser::new().parse_into_executable_builder(source_text, path, &mut self);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Adds an AST document to the executable document being built.
     pub fn add_ast_document(
         &mut self,
         document: &ast::Document,
         type_system_definitions_are_errors: bool,
-    ) {
-        Arc::make_mut(&mut self.errors.sources)
-            .extend(document.sources.iter().map(|(k, v)| (*k, v.clone())));
-        self.add_ast_document_not_adding_sources(document, type_system_definitions_are_errors);
-    }
+    ) { unreachable!() 
+
+
+
+}
 
     pub(crate) fn add_ast_document_not_adding_sources(
         &mut self,
@@ -206,9 +206,9 @@ impl<'schema, 'errors> ExecutableDocumentBuilder<'schema, 'errors> {
     }
 
     /// Returns the executable document built from all added AST documents.
-    pub fn build(self) -> ExecutableDocument {
-        self.build_inner()
-    }
+    pub fn build(self) -> ExecutableDocument { unreachable!() 
+
+}
 
     pub(crate) fn build_inner(mut self) -> ExecutableDocument {
         self.document.sources = self.errors.sources.clone();

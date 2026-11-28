@@ -59,22 +59,22 @@ impl TryFrom<Bits> for Vec<bool> {
     ///
     /// Returns [`Error::InvalidInstances`] if the inner slice's length is not
     /// equal to the bound.
-    fn try_from(value: Bits) -> Result<Self, Self::Error> {
-        if value.inner.len() != value.upper_bound {
-            return Err(Error::InvalidInstances);
-        }
-        Ok(value.inner)
-    }
+    fn try_from(value: Bits) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&[bool]> for Bits {
-    fn from(value: &[bool]) -> Self {
-        let upper_bound = value.len();
-        Bits {
-            inner: value.to_owned(),
-            upper_bound,
-        }
-    }
+    fn from(value: &[bool]) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Bits {
@@ -132,16 +132,16 @@ impl Bits {
 pub struct DenseBits(Bits);
 
 impl From<u8> for DenseBits {
-    fn from(byte: u8) -> DenseBits {
-        let bits = Bits::try_from_u64(byte as u64, 8).unwrap();
-        DenseBits(bits)
-    }
+    fn from(byte: u8) -> DenseBits { unreachable!() 
+
+
+}
 }
 
 impl From<&Bits> for DenseBits {
-    fn from(bits: &Bits) -> DenseBits {
-        DenseBits(bits.to_owned())
-    }
+    fn from(bits: &Bits) -> DenseBits { unreachable!() 
+
+}
 }
 
 impl From<Bits> for DenseBits {
@@ -152,10 +152,10 @@ impl From<Bits> for DenseBits {
 
 impl DenseBits {
     /// creates the zero [`DenseBits`] representation
-    fn zero() -> Self {
-        let bits = Bits::try_from_u64(0, 64).unwrap();
-        DenseBits::from(bits)
-    }
+    fn zero() -> Self { unreachable!() 
+
+
+}
 
     /// creates [`DenseBits`] from a u64 v in [0, 2^bound)
     pub(super) fn try_from_u64(value: u64, upper_bound: usize) -> Result<Self, Error> {
@@ -183,10 +183,10 @@ impl DenseBits {
     }
 
     /// converts dense bits to a u64 representing a lane
-    pub fn to_lane(&self) -> u64 {
-        let bits: Vec<bool> = self.0.clone().try_into().unwrap();
-        bits.iter().fold(0u64, |acc, &b| if b { 2 * acc + 1 } else { 2 * acc })
-    }
+    pub fn to_lane(&self) -> u64 { unreachable!() 
+
+
+}
 }
 
 /// Wrapper type representing spread bits (base 2)
@@ -194,15 +194,15 @@ impl DenseBits {
 pub struct SpreadBits(Bits);
 
 impl From<&Bits> for SpreadBits {
-    fn from(bits: &Bits) -> SpreadBits {
-        SpreadBits(bits.to_owned())
-    }
+    fn from(bits: &Bits) -> SpreadBits { unreachable!() 
+
+}
 }
 
 impl From<Bits> for SpreadBits {
-    fn from(bits: Bits) -> SpreadBits {
-        SpreadBits(bits)
-    }
+    fn from(bits: Bits) -> SpreadBits { unreachable!() 
+
+}
 }
 
 impl SpreadBits {
@@ -212,51 +212,51 @@ impl SpreadBits {
     }
 
     /// creates the zero [`SpreadBits`] representation
-    pub(super) fn zero() -> Self {
-        DenseBits::zero().spread()
-    }
+    pub(super) fn zero() -> Self { unreachable!() 
+
+}
 
     /// creates the zero [`SpreadBits`] representation
-    pub(super) fn rotate_right(&self, rot: usize) -> Self {
-        let mut inner = self.0.inner.clone();
-        inner.rotate_right(SPREAD_BASE_BITS * rot);
-        SpreadBits(Bits {
-            inner: inner.clone(),
-            upper_bound: inner.len(),
-        })
-    }
+    pub(super) fn rotate_right(&self, rot: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Convertes a spread word (with no errors) to little endian bytes.
     /// The bytes are represented as u64 values
-    pub(super) fn try_to_le_bytes(&self) -> Result<[u64; 8], Error> {
-        let lane = self.try_to_lane()?;
-        Ok(lane.to_le_bytes().map(|v| v as u64))
-    }
+    pub(super) fn try_to_le_bytes(&self) -> Result<[u64; 8], Error> { unreachable!() 
+
+
+}
 
     /// Given the spread form that is possibly "noisy", it creates a vector
     /// of [`DenseBits`] where the i-th element contains the
     /// bits in positions i + k * SPREAD_BASE_BITS
-    fn dense_parts(&self) -> Vec<DenseBits> {
-        // sanity check
-        debug_assert_eq!(self.0.upper_bound % SPREAD_BASE_BITS, 0);
+    fn dense_parts(&self) -> Vec<DenseBits> { unreachable!() 
 
-        // the bound for the resulting dense words
-        let upper_bound = self.0.upper_bound / SPREAD_BASE_BITS;
-        let mut parts = Vec::with_capacity(SPREAD_BASE_BITS);
 
-        for i in 0..SPREAD_BASE_BITS {
-            let inner = self
-                .0
-                .inner
-                .iter()
-                .skip(i)
-                .step_by(SPREAD_BASE_BITS)
-                .copied()
-                .collect::<Vec<_>>();
-            parts.push(Bits { inner, upper_bound });
-        }
-        parts.into_iter().map(DenseBits).collect()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given the spread form that is possibly "noisy", it creates a vector
     /// of [`SpreadBits`] where the i-th element contains the
@@ -264,9 +264,9 @@ impl SpreadBits {
     ///
     /// This is the spread representation of the output of
     /// [`SpreadBits::dense_parts`].
-    pub(super) fn spread_parts(&self) -> Vec<SpreadBits> {
-        self.dense_parts().iter().map(|v| v.spread()).collect()
-    }
+    pub(super) fn spread_parts(&self) -> Vec<SpreadBits> { unreachable!() 
+
+}
 
     /// coverts a number represented in bits to a field element
     pub(super) fn to_field<F: PrimeField>(&self) -> F {
@@ -279,15 +279,15 @@ impl SpreadBits {
     ///
     /// Returns [`Error::InvalidInstances`] if the spread bits have error, i.e.
     /// if any bit group apart from the rightmost are non-zero.
-    pub(super) fn try_to_lane(&self) -> Result<u64, Error> {
-        let parts = self.dense_parts();
-        for part in parts.iter().take(SPREAD_BASE_BITS - 1) {
-            if part.to_lane() != 0 {
-                return Err(Error::InvalidInstances);
-            }
-        }
-        Ok(parts[SPREAD_BASE_BITS - 1].to_lane())
-    }
+    pub(super) fn try_to_lane(&self) -> Result<u64, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Bitwise add two [`SpreadBits`].
     ///
@@ -301,31 +301,31 @@ impl SpreadBits {
     /// The accumulated error *is not checked*. The caller should be cautious to
     /// only call when the operation can be done without introducing too much
     /// error that will lose information.
-    pub(super) fn try_add(&self, other: &SpreadBits) -> Result<SpreadBits, Error> {
-        let a_bits: Vec<bool> = self.0.clone().try_into()?;
-        let b_bits: Vec<bool> = other.0.clone().try_into()?;
+    pub(super) fn try_add(&self, other: &SpreadBits) -> Result<SpreadBits, Error> { unreachable!() 
 
-        // sanity check. Only same length values should be added
-        if a_bits.len() != b_bits.len() {
-            return Err(Error::InvalidInstances);
-        }
 
-        let mut result = Vec::with_capacity(a_bits.len());
-        let mut carry = 0u8;
 
-        for i in (0..a_bits.len()).rev() {
-            let sum = a_bits[i] as u8 + b_bits[i] as u8 + carry;
-            result.push(sum % 2 == 1);
-            carry = if sum > 1 { 1 } else { 0 };
-        }
-        result.reverse();
-        let bits = Bits {
-            inner: result,
-            upper_bound: a_bits.len(),
-        };
 
-        Ok(SpreadBits::from(bits))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiply by two [`SpreadBits`]. This shifts the bits.
     ///
@@ -334,10 +334,10 @@ impl SpreadBits {
     /// The accumulated error *is not checked*. The caller should be cautious to
     /// only call when the operation can be done without introducing too much
     /// error that will lose information.
-    pub(super) fn mul2(&self) -> Result<SpreadBits, Error> {
-        let other = self.clone();
-        self.try_add(&other)
-    }
+    pub(super) fn mul2(&self) -> Result<SpreadBits, Error> { unreachable!() 
+
+
+}
 
     /// Negate [`SpreadBits`]. The lsbs of the input are inverted.
     ///
@@ -346,25 +346,25 @@ impl SpreadBits {
     /// The accumulated error *is not checked*. The caller should be cautious to
     /// only call when the operation can be done without introducing too much
     /// error that will lose information.
-    pub(super) fn negate(&self) -> Result<SpreadBits, Error> {
-        let bits: Vec<bool> = self.clone().0.try_into()?;
-        let result = bits
-            .iter()
-            .enumerate()
-            .map(|(i, x)| {
-                if i % SPREAD_BASE_BITS == SPREAD_BASE_BITS - 1 {
-                    !x
-                } else {
-                    *x
-                }
-            })
-            .collect::<Vec<_>>();
-        let bits = Bits {
-            inner: result,
-            upper_bound: bits.len(),
-        };
-        Ok(SpreadBits::from(bits))
-    }
+    pub(super) fn negate(&self) -> Result<SpreadBits, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Type alias for the assigned version of [`SpreadBits`]
@@ -375,27 +375,27 @@ pub(super) type AssignedDenseBits<F> = AssignedCell<DenseBits, F>;
 pub(super) type AssignedSpreadBits<F> = AssignedCell<SpreadBits, F>;
 
 impl<F: PrimeField> From<&DenseBits> for Rational<F> {
-    fn from(bits: &DenseBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: &DenseBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<DenseBits> for Rational<F> {
-    fn from(bits: DenseBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: DenseBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<&SpreadBits> for Rational<F> {
-    fn from(bits: &SpreadBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: &SpreadBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<SpreadBits> for Rational<F> {
-    fn from(bits: SpreadBits) -> Rational<F> {
-        bits.0.to_field::<F>().into()
-    }
+    fn from(bits: SpreadBits) -> Rational<F> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

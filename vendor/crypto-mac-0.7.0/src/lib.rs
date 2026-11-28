@@ -32,13 +32,13 @@ pub trait Mac: Clone {
     ///
     /// Default implementation will accept only keys with length equal to
     /// `KeySize`, but some MACs can accept range of key lengths.
-    fn new_varkey(key: &[u8]) -> Result<Self, InvalidKeyLength> {
-        if key.len() != Self::KeySize::to_usize() {
-            Err(InvalidKeyLength)
-        } else {
-            Ok(Self::new(GenericArray::from_slice(key)))
-        }
-    }
+    fn new_varkey(key: &[u8]) -> Result<Self, InvalidKeyLength> { unreachable!() 
+
+
+
+
+
+}
 
     /// Process input data.
     fn input(&mut self, data: &[u8]);
@@ -52,21 +52,21 @@ pub trait Mac: Clone {
 
     /// Obtain the result of a `Mac` computation as a `MacResult` and reset
     /// `Mac` instance.
-    fn result_reset(&mut self) -> MacResult<Self::OutputSize> {
-        let res = self.clone().result();
-        self.reset();
-        res
-    }
+    fn result_reset(&mut self) -> MacResult<Self::OutputSize> { unreachable!() 
+
+
+
+}
 
     /// Check if code is correct for the processed input.
-    fn verify(self, code: &[u8]) -> Result<(), MacError> {
-        let choice = self.result().code.ct_eq(code);
-        if choice.unwrap_u8() == 1 {
-            Ok(())
-        } else {
-            Err(MacError)
-        }
-    }
+    fn verify(self, code: &[u8]) -> Result<(), MacError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// `MacResult` is a thin wrapper around bytes array which provides a safe `Eq`
@@ -78,30 +78,30 @@ pub struct MacResult<N: ArrayLength<u8>> {
 
 impl<N> MacResult<N> where N: ArrayLength<u8> {
     /// Create a new MacResult.
-    pub fn new(code: GenericArray<u8, N>) -> MacResult<N> {
-        MacResult { code }
-    }
+    pub fn new(code: GenericArray<u8, N>) -> MacResult<N> { unreachable!() 
+
+}
 
     /// Get the code value as a bytes array.
     ///
     /// Be very careful using this method, since incorrect use of the code value
     /// may permit timing attacks which defeat the security provided by the
     /// `Mac` trait.
-    pub fn code(self) -> GenericArray<u8, N> {
-        self.code
-    }
+    pub fn code(self) -> GenericArray<u8, N> { unreachable!() 
+
+}
 }
 
 impl<N> ConstantTimeEq for MacResult<N> where N: ArrayLength<u8> {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.code.ct_eq(&other.code)
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<N> PartialEq for MacResult<N> where N: ArrayLength<u8> {
-    fn eq(&self, x: &MacResult<N>) -> bool {
-        self.ct_eq(x).unwrap_u8() == 1
-    }
+    fn eq(&self, x: &MacResult<N>) -> bool { unreachable!() 
+
+}
 }
 
 impl<N> Eq for MacResult<N> where N: ArrayLength<u8> { }

@@ -114,37 +114,37 @@ impl<'info, TypeId: Clone> ViewFunctionInfo<'info, TypeId> {
     pub fn map_ids<NewTypeId: Clone, E, F: FnMut(TypeId) -> Result<NewTypeId, E>>(
         self,
         mut f: F,
-    ) -> Result<ViewFunctionInfo<'static, NewTypeId>, E> {
-        let new_output_id = f(self.output_id)?;
-        let mut new_inputs = Vec::with_capacity(self.inputs.len());
+    ) -> Result<ViewFunctionInfo<'static, NewTypeId>, E> { unreachable!() 
 
-        match self.inputs {
-            Cow::Borrowed(inputs) => {
-                for input in inputs {
-                    new_inputs.push(ViewFunctionInput {
-                        // We always have to allocate if inputs is borrowed:
-                        name: Cow::Owned(input.name.to_string()),
-                        id: f(input.id.clone())?,
-                    });
-                }
-            }
-            Cow::Owned(inputs) => {
-                for input in inputs {
-                    new_inputs.push(ViewFunctionInput {
-                        // If inputs is owned, we only allocate if name is borrowed:
-                        name: Cow::Owned(input.name.into_owned()),
-                        id: f(input.id.clone())?,
-                    });
-                }
-            }
-        }
 
-        Ok(ViewFunctionInfo {
-            query_id: self.query_id,
-            inputs: Cow::Owned(new_inputs),
-            output_id: new_output_id,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Information about a specific input value to a View Function.

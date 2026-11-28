@@ -222,45 +222,45 @@ impl fmt::Display for Error {
 
 #[cfg(feature = "std")]
 impl ::std::error::Error for Error {
-	fn description(&self) -> &str {
-		match *self {
-			Error::UnexpectedEof => "Unexpected end of input",
-			Error::InvalidMagic => "Invalid magic number at start of file",
-			Error::UnsupportedVersion(_) => "Unsupported wasm version",
-			Error::InconsistentLength { .. } => "Inconsistent length",
-			Error::Other(msg) => msg,
-			Error::HeapOther(ref msg) => &msg[..],
-			Error::UnknownValueType(_) => "Invalid or unknown value type",
-			Error::UnknownBlockType(_) => "Invalid or unknown block type",
-			Error::UnknownTableElementType(_) => "Unknown table element type",
-			Error::NonUtf8String => "Non-UTF-8 string",
-			Error::UnknownExternalKind(_) => "Unknown external kind",
-			Error::UnknownInternalKind(_) => "Unknown internal kind",
-			Error::UnknownOpcode(_) => "Unknown opcode",
-			#[cfg(feature = "simd")]
-			Error::UnknownSimdOpcode(_) => "Unknown SIMD opcode",
-			Error::InvalidVarUint1(_) => "Not an unsigned 1-bit integer",
-			Error::InvalidVarInt32 => "Not a signed 32-bit integer",
-			Error::InvalidVarInt7(_) => "Not a signed 7-bit integer",
-			Error::InvalidVarUint32 => "Not an unsigned 32-bit integer",
-			Error::InvalidVarInt64 => "Not a signed 64-bit integer",
-			Error::InvalidVarUint64 => "Not an unsigned 64-bit integer",
-			Error::InconsistentMetadata => "Inconsistent metadata",
-			Error::InvalidSectionId(_) => "Invalid section id",
-			Error::SectionsOutOfOrder => "Sections out of order",
-			Error::DuplicatedSections(_) => "Duplicated section",
-			Error::InvalidMemoryReference(_) => "Invalid memory reference",
-			Error::InvalidTableReference(_) => "Invalid table reference",
-			Error::InvalidLimitsFlags(_) => "Invalid limits flags",
-			Error::UnknownFunctionForm(_) => "Unknown function form",
-			Error::InconsistentCode =>
-				"Number of function body entries and signatures does not match",
-			Error::InvalidSegmentFlags(_) => "Invalid segment flags",
-			Error::TooManyLocals => "Too many locals",
-			Error::DuplicatedNameSubsections(_) => "Duplicated name subsections",
-			Error::UnknownNameSubsectionType(_) => "Unknown name subsections type",
-		}
-	}
+	fn description(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<io::Error> for Error {
@@ -271,13 +271,13 @@ impl From<io::Error> for Error {
 
 // These are emitted by section parsers, such as `parse_names` and `parse_reloc`.
 impl From<(Vec<(usize, Error)>, Module)> for Error {
-	fn from(err: (Vec<(usize, Error)>, Module)) -> Self {
-		let ret = err.0.iter().fold(String::new(), |mut acc, item| {
-			acc.push_str(&format!("In section {}: {}\n", item.0, item.1));
-			acc
-		});
-		Error::HeapOther(ret)
-	}
+	fn from(err: (Vec<(usize, Error)>, Module)) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Unparsed part of the module/section.
@@ -286,18 +286,18 @@ pub struct Unparsed(pub Vec<u8>);
 impl Deserialize for Unparsed {
 	type Error = Error;
 
-	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> {
-		let len = VarUint32::deserialize(reader)?.into();
-		let mut vec = vec![0u8; len];
-		reader.read(&mut vec[..])?;
-		Ok(Unparsed(vec))
-	}
+	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Unparsed> for Vec<u8> {
-	fn from(u: Unparsed) -> Vec<u8> {
-		u.0
-	}
+	fn from(u: Unparsed) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 /// Deserialize deserializable type from buffer.
@@ -321,19 +321,19 @@ pub fn serialize<T: Serialize>(val: T) -> Result<Vec<u8>, T::Error> {
 
 /// Deserialize module from the file.
 #[cfg(feature = "std")]
-pub fn deserialize_file<P: AsRef<::std::path::Path>>(p: P) -> Result<Module, Error> {
-	let mut f = ::std::fs::File::open(p)
-		.map_err(|e| Error::HeapOther(format!("Can't read from the file: {:?}", e)))?;
+pub fn deserialize_file<P: AsRef<::std::path::Path>>(p: P) -> Result<Module, Error> { unreachable!() 
 
-	Module::deserialize(&mut f)
+
+
+
 }
 
 /// Serialize module to the file
 #[cfg(feature = "std")]
-pub fn serialize_to_file<P: AsRef<::std::path::Path>>(p: P, module: Module) -> Result<(), Error> {
-	let mut io = ::std::fs::File::create(p)
-		.map_err(|e| Error::HeapOther(format!("Can't create the file: {:?}", e)))?;
+pub fn serialize_to_file<P: AsRef<::std::path::Path>>(p: P, module: Module) -> Result<(), Error> { unreachable!() 
 
-	module.serialize(&mut io)?;
-	Ok(())
+
+
+
+
 }

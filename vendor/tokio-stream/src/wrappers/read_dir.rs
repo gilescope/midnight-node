@@ -34,32 +34,32 @@ pub struct ReadDirStream {
 
 impl ReadDirStream {
     /// Create a new `ReadDirStream`.
-    pub fn new(read_dir: ReadDir) -> Self {
-        Self { inner: read_dir }
-    }
+    pub fn new(read_dir: ReadDir) -> Self { unreachable!() 
+
+}
 
     /// Get back the inner `ReadDir`.
-    pub fn into_inner(self) -> ReadDir {
-        self.inner
-    }
+    pub fn into_inner(self) -> ReadDir { unreachable!() 
+
+}
 }
 
 impl Stream for ReadDirStream {
     type Item = io::Result<DirEntry>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.inner.poll_next_entry(cx).map(Result::transpose)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl AsRef<ReadDir> for ReadDirStream {
-    fn as_ref(&self) -> &ReadDir {
-        &self.inner
-    }
+    fn as_ref(&self) -> &ReadDir { unreachable!() 
+
+}
 }
 
 impl AsMut<ReadDir> for ReadDirStream {
-    fn as_mut(&mut self) -> &mut ReadDir {
-        &mut self.inner
-    }
+    fn as_mut(&mut self) -> &mut ReadDir { unreachable!() 
+
+}
 }

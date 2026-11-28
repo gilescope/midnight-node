@@ -39,26 +39,26 @@ where
 {
     type Output = Result<T, T::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        ready!(self
-            .inner
-            .as_mut()
-            .expect("poll after Poll::Ready")
-            .poll_ready(cx))?;
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        Poll::Ready(Ok(self.inner.take().expect("poll after Poll::Ready")))
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T, Request> fmt::Debug for ReadyOneshot<T, Request>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("ReadyOneshot")
-            .field("inner", &self.inner)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A future that yields a mutable reference to the service when it is ready to accept a request.
@@ -76,9 +76,9 @@ where
     T: Service<Request>,
 {
     #[allow(missing_docs)]
-    pub fn new(service: &'a mut T) -> Self {
-        Self(ReadyOneshot::new(service))
-    }
+    pub fn new(service: &'a mut T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, Request> Future for Ready<'a, T, Request>
@@ -87,16 +87,16 @@ where
 {
     type Output = Result<&'a mut T, T::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.0).poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T, Request> fmt::Debug for Ready<'_, T, Request>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_tuple("Ready").field(&self.0).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

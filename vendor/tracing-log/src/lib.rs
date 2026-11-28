@@ -155,9 +155,9 @@ mod interest_cache;
 pub use crate::interest_cache::InterestCacheConfig;
 
 /// Format a log record as a trace event in the current span.
-pub fn format_trace(record: &log::Record<'_>) -> io::Result<()> {
-    dispatch_record(record);
-    Ok(())
+pub fn format_trace(record: &log::Record<'_>) -> io::Result<()> { unreachable!() 
+
+
 }
 
 // XXX(eliza): this is factored out so that we don't have to deal with the pub
@@ -215,12 +215,12 @@ impl<'a> crate::sealed::Sealed for Metadata<'a> {}
 
 impl<'a> AsLog for Metadata<'a> {
     type Log = log::Metadata<'a>;
-    fn as_log(&self) -> Self::Log {
-        log::Metadata::builder()
-            .level(self.level().as_log())
-            .target(self.target())
-            .build()
-    }
+    fn as_log(&self) -> Self::Log { unreachable!() 
+
+
+
+
+}
 }
 impl<'a> crate::sealed::Sealed for log::Metadata<'a> {}
 
@@ -375,15 +375,15 @@ impl crate::sealed::Sealed for tracing_core::Level {}
 
 impl AsLog for tracing_core::Level {
     type Log = log::Level;
-    fn as_log(&self) -> log::Level {
-        match *self {
-            tracing_core::Level::ERROR => log::Level::Error,
-            tracing_core::Level::WARN => log::Level::Warn,
-            tracing_core::Level::INFO => log::Level::Info,
-            tracing_core::Level::DEBUG => log::Level::Debug,
-            tracing_core::Level::TRACE => log::Level::Trace,
-        }
-    }
+    fn as_log(&self) -> log::Level { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl crate::sealed::Sealed for log::Level {}
@@ -407,16 +407,16 @@ impl crate::sealed::Sealed for log::LevelFilter {}
 impl AsTrace for log::LevelFilter {
     type Trace = tracing_core::LevelFilter;
     #[inline]
-    fn as_trace(&self) -> tracing_core::LevelFilter {
-        match self {
-            log::LevelFilter::Off => tracing_core::LevelFilter::OFF,
-            log::LevelFilter::Error => tracing_core::LevelFilter::ERROR,
-            log::LevelFilter::Warn => tracing_core::LevelFilter::WARN,
-            log::LevelFilter::Info => tracing_core::LevelFilter::INFO,
-            log::LevelFilter::Debug => tracing_core::LevelFilter::DEBUG,
-            log::LevelFilter::Trace => tracing_core::LevelFilter::TRACE,
-        }
-    }
+    fn as_trace(&self) -> tracing_core::LevelFilter { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl crate::sealed::Sealed for tracing_core::LevelFilter {}

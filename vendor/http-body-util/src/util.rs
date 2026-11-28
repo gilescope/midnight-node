@@ -16,9 +16,9 @@ impl<T: Buf> BufList<T> {
     }
 
     #[inline]
-    pub(crate) fn pop(&mut self) -> Option<T> {
-        self.bufs.pop_front()
-    }
+    pub(crate) fn pop(&mut self) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: Buf> Buf for BufList<T> {
@@ -56,19 +56,19 @@ impl<T: Buf> Buf for BufList<T> {
     }
 
     #[inline]
-    fn chunks_vectored<'t>(&'t self, dst: &mut [IoSlice<'t>]) -> usize {
-        if dst.is_empty() {
-            return 0;
-        }
-        let mut vecs = 0;
-        for buf in &self.bufs {
-            vecs += buf.chunks_vectored(&mut dst[vecs..]);
-            if vecs == dst.len() {
-                break;
-            }
-        }
-        vecs
-    }
+    fn chunks_vectored<'t>(&'t self, dst: &mut [IoSlice<'t>]) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn copy_to_bytes(&mut self, len: usize) -> Bytes {

@@ -35,48 +35,48 @@ impl EvalResult {
         self.traces.clone()
     }
 
-    pub fn logs(&self) -> Vec<String> {
-        self.traces
-            .iter()
-            .cloned()
-            .filter_map(Trace::unwrap_log)
-            .collect()
-    }
+    pub fn logs(&self) -> Vec<String> { unreachable!() 
 
-    pub fn labels(&self) -> Vec<String> {
-        self.traces
-            .iter()
-            .cloned()
-            .filter_map(Trace::unwrap_label)
-            .collect()
-    }
 
-    pub fn failed(&self, can_error: bool) -> bool {
-        if can_error {
-            self.result.is_ok()
-                && !matches!(self.result, Ok(Term::Constant(ref con)) if matches!(con.as_ref(), Constant::Bool(false)))
-        } else {
-            self.result.is_err()
-                || matches!(self.result, Ok(Term::Error))
-                || !matches!(
-                  self.result,
-                  Ok(Term::Constant(ref con))
-                  if matches!(con.as_ref(), Constant::Bool(true)) || matches!(con.as_ref(), Constant::Unit)
-                )
-        }
-    }
 
-    pub fn debug_cost(&self) -> Option<Vec<i64>> {
-        self.debug_cost.clone()
-    }
+
+
+}
+
+    pub fn labels(&self) -> Vec<String> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn failed(&self, can_error: bool) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn debug_cost(&self) -> Option<Vec<i64>> { unreachable!() 
+
+}
 
     #[allow(clippy::result_unit_err)]
-    pub fn unwrap_constant(self) -> Result<Constant, ()> {
-        match self.result {
-            Ok(Term::Constant(cst)) => Ok(cst.as_ref().to_owned()),
-            _ => Err(()),
-        }
-    }
+    pub fn unwrap_constant(self) -> Result<Constant, ()> { unreachable!() 
+
+
+
+
+}
 
     pub fn result(&self) -> Result<Term<NamedDeBruijn>, Error> {
         self.result.clone()

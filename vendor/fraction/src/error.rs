@@ -56,24 +56,24 @@ unsafe impl Sync for DivisionError {}
 unsafe impl Send for DivisionError {}
 
 impl fmt::Display for DivisionError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            DivisionError::DivisionByZero => write!(f, "Division by zero"),
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-            DivisionError::FmtError(e) => write!(f, "Fmt error: {}", e),
-            DivisionError::IoError(e) => write!(f, "IO error: {}", e),
 
-            DivisionError::ExternalError(e) => write!(f, "External error: {}", e),
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl Error for DivisionError {}
 
 impl From<io::Error> for DivisionError {
-    fn from(error: io::Error) -> DivisionError {
-        DivisionError::IoError(error)
-    }
+    fn from(error: io::Error) -> DivisionError { unreachable!() 
+
+}
 }
 
 impl From<fmt::Error> for DivisionError {

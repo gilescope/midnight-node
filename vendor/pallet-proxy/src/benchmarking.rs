@@ -28,60 +28,60 @@ use frame::benchmarking::prelude::{
 
 const SEED: u32 = 0;
 
-fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_last_event(generic_event.into());
+fn assert_last_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
-fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) {
-	frame_system::Pallet::<T>::assert_has_event(generic_event.into());
+fn assert_has_event<T: Config>(generic_event: <T as Config>::RuntimeEvent) { unreachable!() 
+
 }
 
-fn add_proxies<T: Config>(n: u32, maybe_who: Option<T::AccountId>) -> Result<(), &'static str> {
-	let caller = maybe_who.unwrap_or_else(whitelisted_caller);
-	T::Currency::make_free_balance_be(&caller, BalanceOf::<T>::max_value() / 2u32.into());
-	for i in 0..n {
-		let real = T::Lookup::unlookup(account("target", i, SEED));
+fn add_proxies<T: Config>(n: u32, maybe_who: Option<T::AccountId>) -> Result<(), &'static str> { unreachable!() 
 
-		Proxy::<T>::add_proxy(
-			RawOrigin::Signed(caller.clone()).into(),
-			real,
-			T::ProxyType::default(),
-			BlockNumberFor::<T>::zero(),
-		)?;
-	}
-	Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn add_announcements<T: Config>(
 	n: u32,
 	maybe_who: Option<T::AccountId>,
 	maybe_real: Option<T::AccountId>,
-) -> Result<(), &'static str> {
-	let caller = maybe_who.unwrap_or_else(|| account("caller", 0, SEED));
-	let caller_lookup = T::Lookup::unlookup(caller.clone());
-	T::Currency::make_free_balance_be(&caller, BalanceOf::<T>::max_value() / 2u32.into());
-	let real = if let Some(real) = maybe_real {
-		real
-	} else {
-		let real = account("real", 0, SEED);
-		T::Currency::make_free_balance_be(&real, BalanceOf::<T>::max_value() / 2u32.into());
-		Proxy::<T>::add_proxy(
-			RawOrigin::Signed(real.clone()).into(),
-			caller_lookup,
-			T::ProxyType::default(),
-			BlockNumberFor::<T>::zero(),
-		)?;
-		real
-	};
-	let real_lookup = T::Lookup::unlookup(real);
-	for _ in 0..n {
-		Proxy::<T>::announce(
-			RawOrigin::Signed(caller.clone()).into(),
-			real_lookup.clone(),
-			T::CallHasher::hash_of(&("add_announcement", n)),
-		)?;
-	}
-	Ok(())
+) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[benchmarks]

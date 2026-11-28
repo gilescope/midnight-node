@@ -77,9 +77,9 @@ pub const fn days_in_year_month(year: i32, month: Month) -> u8 {
 /// at a minimum, calling this method when the process is single-threaded will remain sound.
 #[cfg(feature = "local-offset")]
 #[inline]
-pub unsafe fn refresh_tz_unchecked() {
-    // Safety: The caller must uphold the safety requirements.
-    unsafe { crate::sys::refresh_tz_unchecked() };
+pub unsafe fn refresh_tz_unchecked() { unreachable!() 
+
+
 }
 
 /// Attempt to update time zone information from the system.
@@ -87,8 +87,8 @@ pub unsafe fn refresh_tz_unchecked() {
 /// Returns `None` if the call is not known to be sound.
 #[cfg(feature = "local-offset")]
 #[inline]
-pub fn refresh_tz() -> Option<()> {
-    crate::sys::refresh_tz()
+pub fn refresh_tz() -> Option<()> { unreachable!() 
+
 }
 
 #[doc(hidden)]
@@ -109,7 +109,7 @@ pub mod local_offset {
     pub unsafe fn set_soundness(_: Soundness) {}
 
     #[inline]
-    pub fn get_soundness() -> Soundness {
-        Soundness::Sound
-    }
+    pub fn get_soundness() -> Soundness { unreachable!() 
+
+}
 }

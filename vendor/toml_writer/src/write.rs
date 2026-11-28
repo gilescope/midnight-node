@@ -38,9 +38,9 @@ pub trait TomlWrite: core::fmt::Write {
     /// Write an encoded TOML key
     ///
     /// To customize the encoding, see [`TomlStringBuilder`][crate::TomlStringBuilder].
-    fn key(&mut self, value: impl crate::WriteTomlKey) -> core::fmt::Result {
-        value.write_toml_key(self)
-    }
+    fn key(&mut self, value: impl crate::WriteTomlKey) -> core::fmt::Result { unreachable!() 
+
+}
 
     /// Write an encoded TOML scalar value
     ///
@@ -64,21 +64,21 @@ pub trait TomlWrite: core::fmt::Write {
     /// ```
     ///
     /// </div>
-    fn value(&mut self, value: impl crate::WriteTomlValue) -> core::fmt::Result {
-        value.write_toml_value(self)
-    }
+    fn value(&mut self, value: impl crate::WriteTomlValue) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn val_sep(&mut self) -> core::fmt::Result {
         write!(self, ",")
     }
 
-    fn space(&mut self) -> core::fmt::Result {
-        write!(self, " ")
-    }
+    fn space(&mut self) -> core::fmt::Result { unreachable!() 
 
-    fn open_comment(&mut self) -> core::fmt::Result {
-        write!(self, "#")
-    }
+}
+
+    fn open_comment(&mut self) -> core::fmt::Result { unreachable!() 
+
+}
 
     fn newline(&mut self) -> core::fmt::Result {
         writeln!(self)

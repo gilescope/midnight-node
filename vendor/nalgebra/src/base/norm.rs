@@ -56,9 +56,9 @@ impl<T: SimdComplexField> Norm<T> for EuclideanNorm {
         R: Dim,
         C: Dim,
         S: Storage<T, R, C>,
-    {
-        m.norm_squared().simd_sqrt()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn metric_distance<R1, C1, S1, R2, C2, S2>(
@@ -74,13 +74,13 @@ impl<T: SimdComplexField> Norm<T> for EuclideanNorm {
         C2: Dim,
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R1, R2> + SameNumberOfColumns<C1, C2>,
-    {
-        m1.zip_fold(m2, T::SimdRealField::zero(), |acc, a, b| {
-            let diff = a - b;
-            acc + diff.simd_modulus_squared()
-        })
-        .simd_sqrt()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField> Norm<T> for LpNorm {
@@ -90,12 +90,12 @@ impl<T: SimdComplexField> Norm<T> for LpNorm {
         R: Dim,
         C: Dim,
         S: Storage<T, R, C>,
-    {
-        m.fold(T::SimdRealField::zero(), |a, b| {
-            a + b.simd_modulus().simd_powi(self.0)
-        })
-        .simd_powf(crate::convert(1.0 / (self.0 as f64)))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn metric_distance<R1, C1, S1, R2, C2, S2>(
@@ -111,13 +111,13 @@ impl<T: SimdComplexField> Norm<T> for LpNorm {
         C2: Dim,
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R1, R2> + SameNumberOfColumns<C1, C2>,
-    {
-        m1.zip_fold(m2, T::SimdRealField::zero(), |acc, a, b| {
-            let diff = a - b;
-            acc + diff.simd_modulus().simd_powi(self.0)
-        })
-        .simd_powf(crate::convert(1.0 / (self.0 as f64)))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField> Norm<T> for UniformNorm {
@@ -127,13 +127,13 @@ impl<T: SimdComplexField> Norm<T> for UniformNorm {
         R: Dim,
         C: Dim,
         S: Storage<T, R, C>,
-    {
-        // NOTE: we don't use `m.amax()` here because for the complex
-        // numbers this will return the max norm1 instead of the modulus.
-        m.fold(T::SimdRealField::zero(), |acc, a| {
-            acc.simd_max(a.simd_modulus())
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     fn metric_distance<R1, C1, S1, R2, C2, S2>(
@@ -149,12 +149,12 @@ impl<T: SimdComplexField> Norm<T> for UniformNorm {
         C2: Dim,
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R1, R2> + SameNumberOfColumns<C1, C2>,
-    {
-        m1.zip_fold(m2, T::SimdRealField::zero(), |acc, a, b| {
-            let val = (a - b).simd_modulus();
-            acc.simd_max(val)
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Magnitude and norms
@@ -200,9 +200,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        self.apply_metric_distance(rhs, &EuclideanNorm)
-    }
+    { unreachable!() 
+
+}
 
     /// Uses the given `norm` to compute the norm of `self`.
     ///
@@ -221,9 +221,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn apply_norm(&self, norm: &impl Norm<T>) -> T::SimdRealField
     where
         T: SimdComplexField,
-    {
-        norm.norm(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Uses the metric induced by the given `norm` to compute the metric distance between `self` and `rhs`.
     ///
@@ -252,9 +252,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        norm.metric_distance(self, rhs)
-    }
+    { unreachable!() 
+
+}
 
     /// A synonym for the norm of this matrix.
     ///
@@ -266,9 +266,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn magnitude(&self) -> T::SimdRealField
     where
         T: SimdComplexField,
-    {
-        self.norm()
-    }
+    { unreachable!() 
+
+}
 
     /// A synonym for the squared norm of this matrix.
     ///
@@ -280,9 +280,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn magnitude_squared(&self) -> T::SimdRealField
     where
         T: SimdComplexField,
-    {
-        self.norm_squared()
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the magnitude of this vector.
     #[inline]
@@ -290,10 +290,10 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: SimdComplexField,
         S: StorageMut<T, R, C>,
-    {
-        let n = self.norm();
-        self.scale_mut(magnitude / n)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a normalized version of this matrix.
     #[inline]
@@ -302,9 +302,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: SimdComplexField,
         DefaultAllocator: Allocator<R, C>,
-    {
-        self.unscale(self.norm())
-    }
+    { unreachable!() 
+
+}
 
     /// The Lp norm of this matrix.
     #[inline]
@@ -312,9 +312,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     pub fn lp_norm(&self, p: i32) -> T::SimdRealField
     where
         T: SimdComplexField,
-    {
-        self.apply_norm(&LpNorm(p))
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to normalize `self`.
     ///
@@ -326,12 +326,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         T: SimdComplexField,
         T::Element: Scalar,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let n = self.norm();
-        let le = n.clone().simd_le(min_norm);
-        let val = self.unscale(n);
-        SimdOption::new(val, le)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Sets the magnitude of this vector unless it is smaller than `min_magnitude`.
     ///
@@ -342,13 +342,13 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ComplexField,
         S: StorageMut<T, R, C>,
-    {
-        let n = self.norm();
+    { unreachable!() 
 
-        if n > min_magnitude {
-            self.scale_mut(magnitude / n)
-        }
-    }
+
+
+
+
+}
 
     /// Returns a new vector with the same magnitude as `self` clamped between `0.0` and `max`.
     #[inline]
@@ -357,15 +357,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ComplexField,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let n = self.norm();
+    { unreachable!() 
 
-        if n > max {
-            self.scale(max / n)
-        } else {
-            self.clone_owned()
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Returns a new vector with the same magnitude as `self` clamped between `0.0` and `max`.
     #[inline]
@@ -375,12 +375,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
         T: SimdComplexField,
         T::Element: Scalar,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let n = self.norm();
-        let scaled = self.scale(max.clone() / n.clone());
-        let use_scaled = n.simd_gt(max);
-        scaled.select(use_scaled, self.clone_owned())
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a normalized version of this matrix unless its norm as smaller or equal to `eps`.
     ///
@@ -391,15 +391,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ComplexField,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let n = self.norm();
+    { unreachable!() 
 
-        if n <= min_norm {
-            None
-        } else {
-            Some(self.unscale(n))
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 /// # In-place normalization
@@ -431,12 +431,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: StorageMut<T, R, C>> Matrix<T, R, C, S> {
         T: SimdComplexField,
         T::Element: Scalar,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let n = self.norm();
-        let le = n.clone().simd_le(min_norm);
-        self.apply(|e| *e = e.clone().simd_unscale(n.clone()).select(le, e.clone()));
-        SimdOption::new(n, le)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Normalizes this matrix in-place or does nothing if its norm is smaller or equal to `eps`.
     ///
@@ -445,16 +445,16 @@ impl<T: Scalar, R: Dim, C: Dim, S: StorageMut<T, R, C>> Matrix<T, R, C, S> {
     pub fn try_normalize_mut(&mut self, min_norm: T::RealField) -> Option<T::RealField>
     where
         T: ComplexField,
-    {
-        let n = self.norm();
+    { unreachable!() 
 
-        if n <= min_norm {
-            None
-        } else {
-            self.unscale_mut(n.clone());
-            Some(n)
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField, R: Dim, C: Dim> Normed for OMatrix<T, R, C>
@@ -464,24 +464,24 @@ where
     type Norm = T::SimdRealField;
 
     #[inline]
-    fn norm(&self) -> T::SimdRealField {
-        self.norm()
-    }
+    fn norm(&self) -> T::SimdRealField { unreachable!() 
+
+}
 
     #[inline]
-    fn norm_squared(&self) -> T::SimdRealField {
-        self.norm_squared()
-    }
+    fn norm_squared(&self) -> T::SimdRealField { unreachable!() 
+
+}
 
     #[inline]
-    fn scale_mut(&mut self, n: Self::Norm) {
-        self.scale_mut(n)
-    }
+    fn scale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+}
 
     #[inline]
-    fn unscale_mut(&mut self, n: Self::Norm) {
-        self.unscale_mut(n)
-    }
+    fn unscale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + ClosedNeg, R: Dim, C: Dim> Neg for Unit<OMatrix<T, R, C>>
@@ -491,9 +491,9 @@ where
     type Output = Unit<OMatrix<T, R, C>>;
 
     #[inline]
-    fn neg(self) -> Self::Output {
-        Unit::new_unchecked(-self.value)
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 // TODO: specialization will greatly simplify this implementation in the future.
@@ -507,43 +507,43 @@ where
 {
     /// The i-the canonical basis element.
     #[inline]
-    fn canonical_basis_element(i: usize) -> Self {
-        let mut res = Self::zero();
-        res[i] = T::one();
-        res
-    }
+    fn canonical_basis_element(i: usize) -> Self { unreachable!() 
+
+
+
+}
 
     /// Orthonormalizes the given family of vectors. The largest free family of vectors is moved at
     /// the beginning of the array and its size is returned. Vectors at an indices larger or equal to
     /// this length can be modified to an arbitrary value.
     #[inline]
-    pub fn orthonormalize(vs: &mut [Self]) -> usize {
-        let mut nbasis_elements = 0;
+    pub fn orthonormalize(vs: &mut [Self]) -> usize { unreachable!() 
 
-        for i in 0..vs.len() {
-            {
-                let (elt, basis) = vs[..i + 1].split_last_mut().unwrap();
 
-                for basis_element in &basis[..nbasis_elements] {
-                    *elt -= basis_element * elt.dot(basis_element)
-                }
-            }
 
-            if vs[i].try_normalize_mut(T::RealField::zero()).is_some() {
-                // TODO: this will be efficient on dynamically-allocated vectors but for
-                // statically-allocated ones, `.clone_from` would be better.
-                vs.swap(nbasis_elements, i);
-                nbasis_elements += 1;
 
-                // All the other vectors will be dependent.
-                if nbasis_elements == D::dim() {
-                    break;
-                }
-            }
-        }
 
-        nbasis_elements
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies the given closure to each element of the orthonormal basis of the subspace
     /// orthogonal to free family of vectors `vs`. If `vs` is not a free family, the result is
@@ -553,88 +553,88 @@ where
     pub fn orthonormal_subspace_basis<F>(vs: &[Self], mut f: F)
     where
         F: FnMut(&Self) -> bool,
-    {
-        // TODO: is this necessary?
-        assert!(
-            vs.len() <= D::dim(),
-            "The given set of vectors has no chance of being a free family."
-        );
+    { unreachable!() 
 
-        match D::dim() {
-            1 => {
-                if vs.is_empty() {
-                    let _ = f(&Self::canonical_basis_element(0));
-                }
-            }
-            2 => {
-                if vs.is_empty() {
-                    let _ = f(&Self::canonical_basis_element(0))
-                        && f(&Self::canonical_basis_element(1));
-                } else if vs.len() == 1 {
-                    let v = &vs[0];
-                    let res = Self::from_column_slice(&[-v[1].clone(), v[0].clone()]);
 
-                    let _ = f(&res.normalize());
-                }
 
-                // Otherwise, nothing.
-            }
-            3 => {
-                if vs.is_empty() {
-                    let _ = f(&Self::canonical_basis_element(0))
-                        && f(&Self::canonical_basis_element(1))
-                        && f(&Self::canonical_basis_element(2));
-                } else if vs.len() == 1 {
-                    let v = &vs[0];
-                    let mut a;
 
-                    if v[0].clone().norm1() > v[1].clone().norm1() {
-                        a = Self::from_column_slice(&[v[2].clone(), T::zero(), -v[0].clone()]);
-                    } else {
-                        a = Self::from_column_slice(&[T::zero(), -v[2].clone(), v[1].clone()]);
-                    };
 
-                    let _ = a.normalize_mut();
 
-                    if f(&a.cross(v)) {
-                        let _ = f(&a);
-                    }
-                } else if vs.len() == 2 {
-                    let _ = f(&vs[0].cross(&vs[1]).normalize());
-                }
-            }
-            _ => {
-                #[cfg(any(feature = "std", feature = "alloc"))]
-                {
-                    // XXX: use a GenericArray instead.
-                    let mut known_basis = Vec::new();
 
-                    for v in vs.iter() {
-                        known_basis.push(v.normalize())
-                    }
 
-                    for i in 0..D::dim() - vs.len() {
-                        let mut elt = Self::canonical_basis_element(i);
 
-                        for v in &known_basis {
-                            elt -= v * elt.dot(v)
-                        }
 
-                        if let Some(subsp_elt) = elt.try_normalize(T::RealField::zero()) {
-                            if !f(&subsp_elt) {
-                                return;
-                            };
 
-                            known_basis.push(subsp_elt);
-                        }
-                    }
-                }
-                #[cfg(all(not(feature = "std"), not(feature = "alloc")))]
-                {
-                    panic!("Cannot compute the orthogonal subspace basis of a vector with a dimension greater than 3 \
-                            if #![no_std] is enabled and the 'alloc' feature is not enabled.")
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

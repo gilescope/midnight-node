@@ -37,81 +37,81 @@ const ISO3166: &[&str] = &[
 const VOWELS: &[char; 5] = &['A', 'E', 'I', 'O', 'U'];
 
 impl<L: Data> Dummy<Bic<L>> for String {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Bic<L>, rng: &mut R) -> Self {
-        let prob: i8 = (0..100).fake_with_rng(rng);
-        let suffix = if prob < 50 {
-            return format!(
-                "{}{}{}{}{}{}1",
-                *ALPHABET.choose(rng).unwrap(),
-                *ALPHABET.choose(rng).unwrap(),
-                *ALPHABET.choose(rng).unwrap(),
-                *VOWELS.choose(rng).unwrap(),
-                *ISO3166.choose(rng).unwrap(),
-                *ALPHABET.choose(rng).unwrap(),
-            );
-        } else if prob < 90 {
-            (
-                rng.gen_range('0'..='9'),
-                rng.gen_range('0'..='9'),
-                rng.gen_range('0'..='9'),
-            )
-        } else {
-            (
-                *ALPHABET.choose(rng).unwrap(),
-                *VOWELS.choose(rng).unwrap(),
-                *ALPHABET.choose(rng).unwrap(),
-            )
-        };
-        format!(
-            "{}{}{}{}{}{}1{}{}{}",
-            *ALPHABET.choose(rng).unwrap(),
-            *ALPHABET.choose(rng).unwrap(),
-            *ALPHABET.choose(rng).unwrap(),
-            *VOWELS.choose(rng).unwrap(),
-            *ISO3166.choose(rng).unwrap(),
-            *ALPHABET.choose(rng).unwrap(),
-            suffix.0,
-            suffix.1,
-            suffix.2,
-        )
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(_: &Bic<L>, rng: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn split_number_to_digits(x: u32) -> Vec<u32> {
-    x.to_string()
-        .chars()
-        .map(|x| x.to_digit(10).unwrap())
-        .collect::<Vec<u32>>()
+fn split_number_to_digits(x: u32) -> Vec<u32> { unreachable!() 
+
+
+
+
 }
 
 impl<L: Data> Dummy<Isin<L>> for String {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &Isin<L>, rng: &mut R) -> Self {
-        let country_code = *ISO3166.choose(rng).unwrap();
-        let nsin = (1..10)
-            .map(|_x| *ALPHANUMERIC.choose(rng).unwrap())
-            .collect::<String>();
-        // Checksum calculation according to Luhn algorithm
-        let char_to_num: Vec<u32> = country_code
-            .chars()
-            .chain(nsin.chars())
-            .map(|x| {
-                if x.is_ascii_digit() {
-                    x.to_digit(10).unwrap()
-                } else {
-                    10 + ((x as u32) - ('A' as u32))
-                }
-            })
-            .flat_map(split_number_to_digits)
-            .collect();
-        let checksum_even = char_to_num.iter().rev().skip(1).step_by(2).sum::<u32>();
-        let checksum_odd = char_to_num
-            .iter()
-            .rev()
-            .step_by(2)
-            .map(|&x| x * 2)
-            .flat_map(split_number_to_digits)
-            .sum::<u32>();
-        let checksum_digit = (10 - ((checksum_even + checksum_odd) % 10)) % 10;
-        format!("{}{}{}", country_code, nsin, checksum_digit)
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(_: &Isin<L>, rng: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

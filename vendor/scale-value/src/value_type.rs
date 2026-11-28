@@ -52,18 +52,18 @@ impl Value<()> {
         Value { value: ValueDef::Composite(Composite::unnamed(vals)), context: () }
     }
     /// Create a new variant value without additional context.
-    pub fn variant<S: Into<String>>(name: S, values: Composite<()>) -> Value<()> {
-        Value { value: ValueDef::Variant(Variant { name: name.into(), values }), context: () }
-    }
+    pub fn variant<S: Into<String>>(name: S, values: Composite<()>) -> Value<()> { unreachable!() 
+
+}
     /// Create a new variant value with named fields and without additional context.
     pub fn named_variant<S, F, Vals>(name: S, fields: Vals) -> Value<()>
     where
         S: Into<String>,
         F: Into<String>,
         Vals: IntoIterator<Item = (F, Value<()>)>,
-    {
-        Value { value: ValueDef::Variant(Variant::named_fields(name, fields)), context: () }
-    }
+    { unreachable!() 
+
+}
     /// Create a new variant value with tuple-like fields and without additional context.
     pub fn unnamed_variant<S, Vals>(name: S, fields: Vals) -> Value<()>
     where
@@ -73,13 +73,13 @@ impl Value<()> {
         Value { value: ValueDef::Variant(Variant::unnamed_fields(name, fields)), context: () }
     }
     /// Create a new bit sequence value without additional context.
-    pub fn bit_sequence(bits: BitSequence) -> Value<()> {
-        Value { value: ValueDef::BitSequence(bits), context: () }
-    }
+    pub fn bit_sequence(bits: BitSequence) -> Value<()> { unreachable!() 
+
+}
     /// Create a new primitive value without additional context.
-    pub fn primitive(primitive: Primitive) -> Value<()> {
-        Value { value: ValueDef::Primitive(primitive), context: () }
-    }
+    pub fn primitive(primitive: Primitive) -> Value<()> { unreachable!() 
+
+}
     /// Create a new string value without additional context.
     pub fn string<S: Into<String>>(val: S) -> Value<()> {
         Value { value: ValueDef::Primitive(Primitive::String(val.into())), context: () }
@@ -109,16 +109,16 @@ impl Value<()> {
 
 impl Value<()> {
     /// Create a new value with no associated context.
-    pub fn without_context(value: ValueDef<()>) -> Value<()> {
-        Value { value, context: () }
-    }
+    pub fn without_context(value: ValueDef<()>) -> Value<()> { unreachable!() 
+
+}
 }
 
 impl<T> Value<T> {
     /// Create a new value with some associated context.
-    pub fn with_context(value: ValueDef<T>, context: T) -> Value<T> {
-        Value { value, context }
-    }
+    pub fn with_context(value: ValueDef<T>, context: T) -> Value<T> { unreachable!() 
+
+}
     /// Remove the context.
     pub fn remove_context(self) -> Value<()> {
         self.map_context(|_| ())
@@ -138,12 +138,12 @@ impl<T> Value<T> {
         }
     }
     /// If the value is a char, return it.
-    pub fn as_char(&self) -> Option<char> {
-        match &self.value {
-            ValueDef::Primitive(p) => p.as_char(),
-            _ => None,
-        }
-    }
+    pub fn as_char(&self) -> Option<char> { unreachable!() 
+
+
+
+
+}
     /// If the value is a u128, return it.
     pub fn as_u128(&self) -> Option<u128> {
         match &self.value {
@@ -159,12 +159,12 @@ impl<T> Value<T> {
         }
     }
     /// If the value is a string, return it.
-    pub fn as_str(&self) -> Option<&str> {
-        match &self.value {
-            ValueDef::Primitive(p) => p.as_str(),
-            _ => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 /// The underlying shape of a given value.
@@ -196,15 +196,15 @@ impl<T> ValueDef<T> {
 }
 
 impl<T> From<BitSequence> for ValueDef<T> {
-    fn from(val: BitSequence) -> Self {
-        ValueDef::BitSequence(val)
-    }
+    fn from(val: BitSequence) -> Self { unreachable!() 
+
+}
 }
 
 impl From<BitSequence> for Value<()> {
-    fn from(val: BitSequence) -> Self {
-        Value::without_context(val.into())
-    }
+    fn from(val: BitSequence) -> Self { unreachable!() 
+
+}
 }
 
 /// A named or unnamed struct-like, array-like or tuple-like set of values.
@@ -238,12 +238,12 @@ impl<T> Composite<T> {
     }
 
     /// Is the composite type empty?
-    pub fn is_empty(&self) -> bool {
-        match self {
-            Composite::Named(values) => values.is_empty(),
-            Composite::Unnamed(values) => values.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Iterate over the values stored in this composite type.
     pub fn values(&self) -> impl ExactSizeIterator<Item = &Value<T>> {
@@ -285,53 +285,53 @@ impl<T> Composite<T> {
 }
 
 impl<V: Into<Value<()>>> From<Vec<V>> for Composite<()> {
-    fn from(vals: Vec<V>) -> Self {
-        let vals = vals.into_iter().map(|v| v.into()).collect();
-        Composite::Unnamed(vals)
-    }
+    fn from(vals: Vec<V>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<V: Into<Value<()>>> From<Vec<V>> for ValueDef<()> {
-    fn from(vals: Vec<V>) -> Self {
-        ValueDef::Composite(vals.into())
-    }
+    fn from(vals: Vec<V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<V: Into<Value<()>>> From<Vec<V>> for Value<()> {
-    fn from(vals: Vec<V>) -> Self {
-        Value::without_context(vals.into())
-    }
+    fn from(vals: Vec<V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Into<String>, V: Into<Value<()>>> From<Vec<(K, V)>> for Composite<()> {
-    fn from(vals: Vec<(K, V)>) -> Self {
-        let vals = vals.into_iter().map(|(k, v)| (k.into(), v.into())).collect();
-        Composite::Named(vals)
-    }
+    fn from(vals: Vec<(K, V)>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<K: Into<String>, V: Into<Value<()>>> From<Vec<(K, V)>> for ValueDef<()> {
-    fn from(vals: Vec<(K, V)>) -> Self {
-        ValueDef::Composite(vals.into())
-    }
+    fn from(vals: Vec<(K, V)>) -> Self { unreachable!() 
+
+}
 }
 
 impl<K: Into<String>, V: Into<Value<()>>> From<Vec<(K, V)>> for Value<()> {
-    fn from(vals: Vec<(K, V)>) -> Self {
-        Value::without_context(vals.into())
-    }
+    fn from(vals: Vec<(K, V)>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Composite<T>> for ValueDef<T> {
-    fn from(val: Composite<T>) -> Self {
-        ValueDef::Composite(val)
-    }
+    fn from(val: Composite<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Composite<()>> for Value<()> {
-    fn from(val: Composite<()>) -> Self {
-        Value::without_context(ValueDef::Composite(val))
-    }
+    fn from(val: Composite<()>) -> Self { unreachable!() 
+
+}
 }
 
 /// This represents the value of a specific variant from an enum, and contains
@@ -351,9 +351,9 @@ impl<T> Variant<T> {
         S: Into<String>,
         K: Into<String>,
         Vals: IntoIterator<Item = (K, Value<T>)>,
-    {
-        Variant { name: name.into(), values: Composite::named(fields) }
-    }
+    { unreachable!() 
+
+}
     /// Construct a variant with tuple-like fields.
     pub fn unnamed_fields<S, Vals>(name: S, fields: Vals) -> Variant<T>
     where
@@ -372,15 +372,15 @@ impl<T> Variant<T> {
 }
 
 impl<T> From<Variant<T>> for ValueDef<T> {
-    fn from(val: Variant<T>) -> Self {
-        ValueDef::Variant(val)
-    }
+    fn from(val: Variant<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Variant<()>> for Value<()> {
-    fn from(val: Variant<()>) -> Self {
-        Value::without_context(ValueDef::Variant(val))
-    }
+    fn from(val: Variant<()>) -> Self { unreachable!() 
+
+}
 }
 
 /// A "primitive" value (this includes strings).
@@ -419,12 +419,12 @@ impl Primitive {
         }
     }
     /// If the primitive type is a char, return it.
-    pub fn as_char(&self) -> Option<char> {
-        match self {
-            Primitive::Char(c) => Some(*c),
-            _ => None,
-        }
-    }
+    pub fn as_char(&self) -> Option<char> { unreachable!() 
+
+
+
+
+}
     /// If the primitive type is a u128, return it.
     pub fn as_u128(&self) -> Option<u128> {
         match self {
@@ -440,18 +440,18 @@ impl Primitive {
         }
     }
     /// If the primitive type is a string, return it.
-    pub fn as_str(&self) -> Option<&str> {
-        match self {
-            Primitive::String(s) => Some(&**s),
-            _ => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<Primitive> for ValueDef<T> {
-    fn from(val: Primitive) -> Self {
-        ValueDef::Primitive(val)
-    }
+    fn from(val: Primitive) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! impl_primitive_type {
@@ -498,19 +498,19 @@ impl_primitive_type!(
 // a nicer generic `impl<K: Into<String>> From<K>` or `impl<K: AsRef<str>> From<K>` verson is not possible because it conflicts with the From<Bits> implementation above.
 
 impl From<&str> for Primitive {
-    fn from(val: &str) -> Self {
-        Primitive::String(val.to_string())
-    }
+    fn from(val: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<&str> for ValueDef<T> {
-    fn from(val: &str) -> Self {
-        ValueDef::Primitive(val.into())
-    }
+    fn from(val: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&str> for Value<()> {
-    fn from(val: &str) -> Self {
-        Value::without_context(val.into())
-    }
+    fn from(val: &str) -> Self { unreachable!() 
+
+}
 }

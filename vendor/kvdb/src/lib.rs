@@ -42,22 +42,22 @@ pub enum DBOp {
 
 impl DBOp {
 	/// Returns the key associated with this operation.
-	pub fn key(&self) -> &[u8] {
-		match *self {
-			DBOp::Insert { ref key, .. } => key,
-			DBOp::Delete { ref key, .. } => key,
-			DBOp::DeletePrefix { ref prefix, .. } => prefix,
-		}
-	}
+	pub fn key(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns the column associated with this operation.
-	pub fn col(&self) -> u32 {
-		match *self {
-			DBOp::Insert { col, .. } => col,
-			DBOp::Delete { col, .. } => col,
-			DBOp::DeletePrefix { col, .. } => col,
-		}
-	}
+	pub fn col(&self) -> u32 { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl DBTransaction {
@@ -90,9 +90,9 @@ impl DBTransaction {
 	/// Delete all values with the given key prefix.
 	/// Using an empty prefix here will remove all keys
 	/// (all keys start with the empty prefix).
-	pub fn delete_prefix(&mut self, col: u32, prefix: &[u8]) {
-		self.ops.push(DBOp::DeletePrefix { col, prefix: DBKey::from_slice(prefix) });
-	}
+	pub fn delete_prefix(&mut self, col: u32, prefix: &[u8]) { unreachable!() 
+
+}
 }
 
 /// Generic key-value database.

@@ -11,15 +11,15 @@ where
 {
     type Output = Self;
 
-    fn div(self, other: O) -> Self::Output {
-        let other: Self = other.into();
+    fn div(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Div::div(sf, of), cmp::max(sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> Div for &'a GenericDecimal<T, P>
@@ -30,13 +30,13 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn div(self, other: Self) -> Self::Output {
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Div::div(sf, of), cmp::max(*sp, *op)),
-            },
-        }
-    }
+    fn div(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, O, T, P> Div<O> for &'a GenericDecimal<T, P>
@@ -48,15 +48,15 @@ where
 {
     type Output = GenericDecimal<T, P>;
 
-    fn div(self, other: O) -> Self::Output {
-        let other: GenericDecimal<T, P> = other.into();
+    fn div(self, other: O) -> Self::Output { unreachable!() 
 
-        match self {
-            GenericDecimal(sf, sp) => match other {
-                GenericDecimal(of, op) => GenericDecimal(Div::div(sf, of), cmp::max(*sp, op)),
-            },
-        }
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

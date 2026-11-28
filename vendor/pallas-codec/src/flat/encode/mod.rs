@@ -14,98 +14,98 @@ pub trait Encode {
 }
 
 impl Encode for bool {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.bool(*self);
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for u8 {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.u8(*self)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 #[cfg(feature = "num-bigint")]
 impl Encode for BigInt {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.big_integer(self.clone());
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for isize {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.integer(*self);
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for usize {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.word(*self);
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for char {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.char(*self);
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for &str {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.utf8(self)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for String {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.utf8(self)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for Vec<u8> {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.bytes(self)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for &[u8] {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.bytes(self)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl<T: Encode> Encode for Box<T> {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        self.as_ref().encode(e)?;
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }
 
 impl Encode for Filler {
-    fn encode(&self, e: &mut Encoder) -> Result<(), Error> {
-        e.filler();
+    fn encode(&self, e: &mut Encoder) -> Result<(), Error> { unreachable!() 
 
-        Ok(())
-    }
+
+
+}
 }

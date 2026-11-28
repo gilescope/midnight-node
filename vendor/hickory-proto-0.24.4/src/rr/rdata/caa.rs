@@ -149,15 +149,15 @@ impl CAA {
         tag: Property,
         name: Option<Name>,
         options: Vec<KeyValue>,
-    ) -> Self {
-        assert!(tag.is_issue() || tag.is_issuewild());
+    ) -> Self { unreachable!() 
 
-        Self {
-            issuer_critical,
-            tag,
-            value: Value::Issuer(name, options),
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Creates a new CAA issue record data, the tag is `issue`
     ///
@@ -166,9 +166,9 @@ impl CAA {
     /// * `issuer_critical` - indicates that the corresponding property tag MUST be understood if the semantics of the CAA record are to be correctly interpreted by an issuer
     /// * `name` - authorized to issue certificates for the associated record label
     /// * `options` - additional options for the issuer, e.g. 'account', etc.
-    pub fn new_issue(issuer_critical: bool, name: Option<Name>, options: Vec<KeyValue>) -> Self {
-        Self::issue(issuer_critical, Property::Issue, name, options)
-    }
+    pub fn new_issue(issuer_critical: bool, name: Option<Name>, options: Vec<KeyValue>) -> Self { unreachable!() 
+
+}
 
     /// Creates a new CAA issue record data, the tag is `issuewild`
     ///
@@ -181,9 +181,9 @@ impl CAA {
         issuer_critical: bool,
         name: Option<Name>,
         options: Vec<KeyValue>,
-    ) -> Self {
-        Self::issue(issuer_critical, Property::IssueWild, name, options)
-    }
+    ) -> Self { unreachable!() 
+
+}
 
     /// Creates a new CAA issue record data, the tag is `iodef`
     ///
@@ -195,28 +195,28 @@ impl CAA {
     /// # Panics
     ///
     /// If `value` is not `Value::Issuer`
-    pub fn new_iodef(issuer_critical: bool, url: Url) -> Self {
-        Self {
-            issuer_critical,
-            tag: Property::Iodef,
-            value: Value::Url(url),
-        }
-    }
+    pub fn new_iodef(issuer_critical: bool, url: Url) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Indicates that the corresponding property tag MUST be understood if the semantics of the CAA record are to be correctly interpreted by an issuer
-    pub fn issuer_critical(&self) -> bool {
-        self.issuer_critical
-    }
+    pub fn issuer_critical(&self) -> bool { unreachable!() 
+
+}
 
     /// The property tag, see struct documentation
-    pub fn tag(&self) -> &Property {
-        &self.tag
-    }
+    pub fn tag(&self) -> &Property { unreachable!() 
+
+}
 
     /// a potentially associated value with the property tag, see struct documentation
-    pub fn value(&self) -> &Value {
-        &self.value
-    }
+    pub fn value(&self) -> &Value { unreachable!() 
+
+}
 }
 
 /// Specifies in what contexts this key may be trusted for use
@@ -258,24 +258,24 @@ impl Property {
     }
 
     /// true if the property is `issue`
-    pub fn is_issue(&self) -> bool {
-        matches!(*self, Self::Issue)
-    }
+    pub fn is_issue(&self) -> bool { unreachable!() 
+
+}
 
     /// true if the property is `issueworld`
-    pub fn is_issuewild(&self) -> bool {
-        matches!(*self, Self::IssueWild)
-    }
+    pub fn is_issuewild(&self) -> bool { unreachable!() 
+
+}
 
     /// true if the property is `iodef`
-    pub fn is_iodef(&self) -> bool {
-        matches!(*self, Self::Iodef)
-    }
+    pub fn is_iodef(&self) -> bool { unreachable!() 
+
+}
 
     /// true if the property is not known to Hickory DNS
-    pub fn is_unknown(&self) -> bool {
-        matches!(*self, Self::Unknown(_))
-    }
+    pub fn is_unknown(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl From<String> for Property {
@@ -314,19 +314,19 @@ pub enum Value {
 
 impl Value {
     /// true if this is an `Issuer`
-    pub fn is_issuer(&self) -> bool {
-        matches!(*self, Value::Issuer(..))
-    }
+    pub fn is_issuer(&self) -> bool { unreachable!() 
+
+}
 
     /// true if this is a `Url`
-    pub fn is_url(&self) -> bool {
-        matches!(*self, Value::Url(..))
-    }
+    pub fn is_url(&self) -> bool { unreachable!() 
+
+}
 
     /// true if this is an `Unknown`
-    pub fn is_unknown(&self) -> bool {
-        matches!(*self, Value::Unknown(..))
-    }
+    pub fn is_unknown(&self) -> bool { unreachable!() 
+
+}
 }
 
 fn read_value(
@@ -639,22 +639,22 @@ pub struct KeyValue {
 
 impl KeyValue {
     /// Construct a new KeyValue pair
-    pub fn new<K: Into<String>, V: Into<String>>(key: K, value: V) -> Self {
-        Self {
-            key: key.into(),
-            value: value.into(),
-        }
-    }
+    pub fn new<K: Into<String>, V: Into<String>>(key: K, value: V) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Gets a reference to the key of the pair.
-    pub fn key(&self) -> &str {
-        &self.key
-    }
+    pub fn key(&self) -> &str { unreachable!() 
+
+}
 
     /// Gets a reference to the value of the pair.
-    pub fn value(&self) -> &str {
-        &self.value
-    }
+    pub fn value(&self) -> &str { unreachable!() 
+
+}
 }
 
 // TODO: change this to return &str
@@ -828,27 +828,27 @@ impl<'r> RecordDataDecodable<'r> for CAA {
 }
 
 impl RecordData for CAA {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::CAA(csync) => Ok(csync),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::CAA(csync) => Some(csync),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::CAA
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::CAA(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Property {

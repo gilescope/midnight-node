@@ -21,9 +21,9 @@ impl<D: Digest + BlockSizeUser> KeySizeUser for SimpleHmac<D> {
 impl<D: Digest + BlockSizeUser> MacMarker for SimpleHmac<D> {}
 
 impl<D: Digest + BlockSizeUser> KeyInit for SimpleHmac<D> {
-    fn new(key: &Key<Self>) -> Self {
-        Self::new_from_slice(key.as_slice()).expect("HMAC accepts keys of any length")
-    }
+    fn new(key: &Key<Self>) -> Self { unreachable!() 
+
+}
 
     #[inline]
     fn new_from_slice(key: &[u8]) -> Result<Self, InvalidLength> {
@@ -63,7 +63,7 @@ impl<D: Digest + BlockSizeUser> FixedOutput for SimpleHmac<D> {
 }
 
 impl<D: Digest + BlockSizeUser + fmt::Debug> fmt::Debug for SimpleHmac<D> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("SimpleHmac { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

@@ -116,15 +116,15 @@ pub struct TryReadyError;
 pub struct ReadyTimeoutError;
 
 impl<T> fmt::Debug for SendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "SendError(..)".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for SendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "sending on a disconnected channel".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Send> error::Error for SendError<T> {}
@@ -144,9 +144,9 @@ impl<T> SendError<T> {
     ///     assert_eq!(err.into_inner(), "foo");
     /// }
     /// ```
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for TrySendError<T> {
@@ -159,22 +159,22 @@ impl<T> fmt::Debug for TrySendError<T> {
 }
 
 impl<T> fmt::Display for TrySendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TrySendError::Full(..) => "sending on a full channel".fmt(f),
-            TrySendError::Disconnected(..) => "sending on a disconnected channel".fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Send> error::Error for TrySendError<T> {}
 
 impl<T> From<SendError<T>> for TrySendError<T> {
-    fn from(err: SendError<T>) -> TrySendError<T> {
-        match err {
-            SendError(t) => TrySendError::Disconnected(t),
-        }
-    }
+    fn from(err: SendError<T>) -> TrySendError<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> TrySendError<T> {
@@ -191,53 +191,53 @@ impl<T> TrySendError<T> {
     ///     assert_eq!(err.into_inner(), "foo");
     /// }
     /// ```
-    pub fn into_inner(self) -> T {
-        match self {
-            TrySendError::Full(v) => v,
-            TrySendError::Disconnected(v) => v,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the send operation failed because the channel is full.
-    pub fn is_full(&self) -> bool {
-        match self {
-            TrySendError::Full(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the send operation failed because the channel is disconnected.
-    pub fn is_disconnected(&self) -> bool {
-        match self {
-            TrySendError::Disconnected(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_disconnected(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Debug for SendTimeoutError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "SendTimeoutError(..)".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for SendTimeoutError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            SendTimeoutError::Timeout(..) => "timed out waiting on send operation".fmt(f),
-            SendTimeoutError::Disconnected(..) => "sending on a disconnected channel".fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Send> error::Error for SendTimeoutError<T> {}
 
 impl<T> From<SendError<T>> for SendTimeoutError<T> {
-    fn from(err: SendError<T>) -> SendTimeoutError<T> {
-        match err {
-            SendError(e) => SendTimeoutError::Disconnected(e),
-        }
-    }
+    fn from(err: SendError<T>) -> SendTimeoutError<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> SendTimeoutError<T> {
@@ -255,124 +255,124 @@ impl<T> SendTimeoutError<T> {
     ///     assert_eq!(err.into_inner(), "foo");
     /// }
     /// ```
-    pub fn into_inner(self) -> T {
-        match self {
-            SendTimeoutError::Timeout(v) => v,
-            SendTimeoutError::Disconnected(v) => v,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the send operation timed out.
-    pub fn is_timeout(&self) -> bool {
-        match self {
-            SendTimeoutError::Timeout(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_timeout(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the send operation failed because the channel is disconnected.
-    pub fn is_disconnected(&self) -> bool {
-        match self {
-            SendTimeoutError::Disconnected(_) => true,
-            _ => false,
-        }
-    }
+    pub fn is_disconnected(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for RecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "receiving on an empty and disconnected channel".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for RecvError {}
 
 impl fmt::Display for TryRecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TryRecvError::Empty => "receiving on an empty channel".fmt(f),
-            TryRecvError::Disconnected => "receiving on an empty and disconnected channel".fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for TryRecvError {}
 
 impl From<RecvError> for TryRecvError {
-    fn from(err: RecvError) -> TryRecvError {
-        match err {
-            RecvError => TryRecvError::Disconnected,
-        }
-    }
+    fn from(err: RecvError) -> TryRecvError { unreachable!() 
+
+
+
+}
 }
 
 impl TryRecvError {
     /// Returns `true` if the receive operation failed because the channel is empty.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            TryRecvError::Empty => true,
-            _ => false,
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the receive operation failed because the channel is disconnected.
-    pub fn is_disconnected(&self) -> bool {
-        match self {
-            TryRecvError::Disconnected => true,
-            _ => false,
-        }
-    }
+    pub fn is_disconnected(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for RecvTimeoutError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            RecvTimeoutError::Timeout => "timed out waiting on receive operation".fmt(f),
-            RecvTimeoutError::Disconnected => "channel is empty and disconnected".fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for RecvTimeoutError {}
 
 impl From<RecvError> for RecvTimeoutError {
-    fn from(err: RecvError) -> RecvTimeoutError {
-        match err {
-            RecvError => RecvTimeoutError::Disconnected,
-        }
-    }
+    fn from(err: RecvError) -> RecvTimeoutError { unreachable!() 
+
+
+
+}
 }
 
 impl RecvTimeoutError {
     /// Returns `true` if the receive operation timed out.
-    pub fn is_timeout(&self) -> bool {
-        match self {
-            RecvTimeoutError::Timeout => true,
-            _ => false,
-        }
-    }
+    pub fn is_timeout(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the receive operation failed because the channel is disconnected.
-    pub fn is_disconnected(&self) -> bool {
-        match self {
-            RecvTimeoutError::Disconnected => true,
-            _ => false,
-        }
-    }
+    pub fn is_disconnected(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for TrySelectError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "all operations in select would block".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for TrySelectError {}
 
 impl fmt::Display for SelectTimeoutError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        "timed out waiting on select".fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for SelectTimeoutError {}

@@ -12,25 +12,25 @@ use crate::{EncodeValue, Result, encode::encode_value_to_slice};
 
 /// Is the highest bit of the first byte in the slice set to `1`? (if present)
 #[inline]
-fn is_highest_bit_set(bytes: &[u8]) -> bool {
-    bytes.first().is_some_and(|byte| byte & 0b10000000 != 0)
+fn is_highest_bit_set(bytes: &[u8]) -> bool { unreachable!() 
+
 }
 
 /// Compare two integer values
 fn value_cmp<T>(a: T, b: T) -> Result<Ordering>
 where
     T: Copy + EncodeValue + Sized,
-{
-    const MAX_INT_SIZE: usize = 16;
-    debug_assert!(size_of::<T>() <= MAX_INT_SIZE);
+{ unreachable!() 
 
-    let mut buf1 = [0u8; MAX_INT_SIZE];
-    let mut buf2 = [0u8; MAX_INT_SIZE];
 
-    let buf1 = encode_value_to_slice(&mut buf1, &a)?;
-    let buf2 = encode_value_to_slice(&mut buf2, &b)?;
 
-    Ok(buf1.cmp(buf2))
+
+
+
+
+
+
+
 }
 
 /// Borrow the owned or ref `INTEGER` as [`IntRef`]

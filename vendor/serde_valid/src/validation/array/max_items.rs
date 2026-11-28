@@ -45,23 +45,23 @@ pub trait ValidateMaxItems {
 }
 
 impl<T> ValidateMaxItems for Vec<T> {
-    fn validate_max_items(&self, max_items: usize) -> Result<(), crate::MaxItemsError> {
-        if max_items >= self.len() {
-            Ok(())
-        } else {
-            Err(crate::MaxItemsError::new(max_items))
-        }
-    }
+    fn validate_max_items(&self, max_items: usize) -> Result<(), crate::MaxItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> ValidateMaxItems for [T; N] {
-    fn validate_max_items(&self, max_items: usize) -> Result<(), crate::MaxItemsError> {
-        if max_items >= self.len() {
-            Ok(())
-        } else {
-            Err(crate::MaxItemsError::new(max_items))
-        }
-    }
+    fn validate_max_items(&self, max_items: usize) -> Result<(), crate::MaxItemsError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -26,10 +26,10 @@ pub fn coerce_variable_values(
     schema: &Valid<Schema>,
     operation: &Operation,
     values: &JsonMap,
-) -> Result<Valid<JsonMap>, RequestError> {
-    Ok(crate::resolvers::input_coercion::coerce_variable_values(
-        schema, operation, values,
-    )?)
+) -> Result<Valid<JsonMap>, RequestError> { unreachable!() 
+
+
+
 }
 
 /// A [request error](https://spec.graphql.org/draft/#sec-Errors.Request-Errors) is an error
@@ -52,23 +52,23 @@ pub struct RequestError {
 }
 
 impl From<InputCoercionError> for RequestError {
-    fn from(error: InputCoercionError) -> Self {
-        match error {
-            InputCoercionError::SuspectedValidationBug(SuspectedValidationBug {
-                message,
-                location,
-            }) => Self {
-                message,
-                location,
-                is_suspected_validation_bug: true,
-            },
-            InputCoercionError::ValueError { message, location } => Self {
-                message,
-                location,
-                is_suspected_validation_bug: false,
-            },
-        }
-    }
+    fn from(error: InputCoercionError) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl RequestError {
@@ -76,17 +76,17 @@ impl RequestError {
         &self.message
     }
 
-    pub fn location(&self) -> Option<SourceSpan> {
-        self.location
-    }
+    pub fn location(&self) -> Option<SourceSpan> { unreachable!() 
 
-    pub fn to_graphql_error(&self, sources: &SourceMap) -> GraphQLError {
-        let mut error = GraphQLError::new(&self.message, self.location, sources);
-        if self.is_suspected_validation_bug {
-            error
-                .extensions
-                .insert("APOLLO_SUSPECTED_VALIDATION_BUG", true.into());
-        }
-        error
-    }
+}
+
+    pub fn to_graphql_error(&self, sources: &SourceMap) -> GraphQLError { unreachable!() 
+
+
+
+
+
+
+
+}
 }

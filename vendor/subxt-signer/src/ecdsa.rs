@@ -24,9 +24,9 @@ pub type SecretKeyBytes = [u8; SECRET_KEY_LENGTH];
 pub struct Signature(pub [u8; 65]);
 
 impl AsRef<[u8]> for Signature {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// The (compressed) public key for an [`Keypair`] key pair.
@@ -34,9 +34,9 @@ impl AsRef<[u8]> for Signature {
 pub struct PublicKey(pub [u8; 33]);
 
 impl AsRef<[u8]> for PublicKey {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// An ecdsa keypair implementation.
@@ -57,28 +57,28 @@ impl Keypair {
     ///
     /// keypair.sign(b"Hello world!");
     /// ```
-    pub fn from_uri(uri: &SecretUri) -> Result<Self, Error> {
-        let SecretUri {
-            junctions,
-            phrase,
-            password,
-        } = uri;
+    pub fn from_uri(uri: &SecretUri) -> Result<Self, Error> { unreachable!() 
 
-        // If the phrase is hex, convert bytes directly into a seed, ignoring password.
-        // Else, parse the phrase string taking the password into account. This is
-        // the same approach taken in sp_core::crypto::Pair::from_string_with_seed.
-        let key = if let Some(hex_str) = phrase.expose_secret().strip_prefix("0x") {
-            let seed = SecretKeyBytes::from_hex(hex_str)?;
-            Self::from_secret_key(seed)?
-        } else {
-            let phrase = bip39::Mnemonic::from_str(phrase.expose_secret())?;
-            let pass_str = password.as_ref().map(|p| p.expose_secret());
-            Self::from_phrase(&phrase, pass_str)?
-        };
 
-        // Now, use any "junctions" to derive a new key from this root key.
-        key.derive(junctions.iter().copied())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create an ecdsa keypair from a BIP-39 mnemonic phrase and optional password.
     ///
@@ -93,30 +93,30 @@ impl Keypair {
     ///
     /// keypair.sign(b"Hello world!");
     /// ```
-    pub fn from_phrase(mnemonic: &bip39::Mnemonic, password: Option<&str>) -> Result<Self, Error> {
-        let (arr, len) = mnemonic.to_entropy_array();
-        let big_seed =
-            seed_from_entropy(&arr[0..len], password.unwrap_or("")).ok_or(Error::InvalidSeed)?;
+    pub fn from_phrase(mnemonic: &bip39::Mnemonic, password: Option<&str>) -> Result<Self, Error> { unreachable!() 
 
-        let secret_key_bytes: SecretKeyBytes = big_seed[..SECRET_KEY_LENGTH]
-            .try_into()
-            .expect("should be valid Seed");
 
-        Self::from_secret_key(secret_key_bytes)
-    }
+
+
+
+
+
+
+
+}
 
     /// Turn a 32 byte seed into a keypair.
     ///
     /// # Warning
     ///
     /// This will only be secure if the seed is secure!
-    pub fn from_secret_key(secret_key: SecretKeyBytes) -> Result<Self, Error> {
-        let secret = SecretKey::from_slice(&secret_key).map_err(|_| Error::InvalidSeed)?;
-        Ok(Self(secp256k1::Keypair::from_secret_key(
-            &Secp256k1::signing_only(),
-            &secret,
-        )))
-    }
+    pub fn from_secret_key(secret_key: SecretKeyBytes) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Derive a child key from this one given a series of junctions.
     ///
@@ -138,42 +138,42 @@ impl Keypair {
     pub fn derive<Js: IntoIterator<Item = DeriveJunction>>(
         &self,
         junctions: Js,
-    ) -> Result<Self, Error> {
-        let mut acc = self.0.secret_key().clone().secret_bytes();
-        for junction in junctions {
-            match junction {
-                DeriveJunction::Soft(_) => return Err(Error::SoftJunction),
-                DeriveJunction::Hard(junction_bytes) => {
-                    acc = ("Secp256k1HDKD", acc, junction_bytes)
-                        .using_encoded(sp_crypto_hashing::blake2_256)
-                }
-            }
-        }
-        Self::from_secret_key(acc)
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Obtain the [`PublicKey`] part of this key pair, which can be used in calls to [`verify()`].
     /// or otherwise converted into an address. In case of ECDSA, the public key bytes are not
     /// equivalent to a Substrate `AccountId32`. They have to be hashed to obtain `AccountId32`.
-    pub fn public_key(&self) -> PublicKey {
-        PublicKey(self.0.public_key().serialize())
-    }
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
+
+}
 
     /// Obtain the [`SecretKey`] part of this key pair. This should be kept secret.
-    pub fn secret_key(&self) -> SecretKeyBytes {
-        *self.0.secret_key().as_ref()
-    }
+    pub fn secret_key(&self) -> SecretKeyBytes { unreachable!() 
+
+}
 
     /// Sign some message. These bytes can be used directly in a Substrate `MultiSignature::Ecdsa(..)`.
-    pub fn sign(&self, message: &[u8]) -> Signature {
-        self.sign_prehashed(&sp_crypto_hashing::blake2_256(message))
-    }
+    pub fn sign(&self, message: &[u8]) -> Signature { unreachable!() 
+
+}
 
     /// Signs a pre-hashed message.
-    pub fn sign_prehashed(&self, message_hash: &[u8; 32]) -> Signature {
-        let wrapped = Message::from_digest_slice(message_hash).expect("Message is 32 bytes; qed");
-        Signature(internal::sign(&self.0.secret_key(), &wrapped))
-    }
+    pub fn sign_prehashed(&self, message_hash: &[u8; 32]) -> Signature { unreachable!() 
+
+
+}
 }
 
 /// Verify that some signature for a message was created by the owner of the [`PublicKey`].
@@ -188,38 +188,38 @@ impl Keypair {
 /// let public_key = keypair.public_key();
 /// assert!(ecdsa::verify(&signature, message, &public_key));
 /// ```
-pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool {
-    let message_hash = sp_crypto_hashing::blake2_256(message.as_ref());
-    let wrapped = Message::from_digest_slice(&message_hash).expect("Message is 32 bytes; qed");
+pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool { unreachable!() 
 
-    internal::verify(&sig.0, &wrapped, pubkey)
+
+
+
 }
 
 pub(crate) mod internal {
     use super::*;
 
-    pub fn sign(secret_key: &secp256k1::SecretKey, message: &Message) -> [u8; 65] {
-        let recsig: RecoverableSignature =
-            Secp256k1::signing_only().sign_ecdsa_recoverable(message, secret_key);
-        let (recid, sig): (_, [u8; 64]) = recsig.serialize_compact();
-        let mut signature_bytes: [u8; 65] = [0; 65];
-        signature_bytes[..64].copy_from_slice(&sig);
-        signature_bytes[64] = (i32::from(recid) & 0xFF) as u8;
-        signature_bytes
-    }
+    pub fn sign(secret_key: &secp256k1::SecretKey, message: &Message) -> [u8; 65] { unreachable!() 
 
-    pub fn verify(sig: &[u8; 65], message: &Message, pubkey: &PublicKey) -> bool {
-        let Ok(signature) = secp256k1::ecdsa::Signature::from_compact(&sig[..64]) else {
-            return false;
-        };
-        let Ok(public) = secp256k1::PublicKey::from_slice(&pubkey.0) else {
-            return false;
-        };
 
-        Secp256k1::verification_only()
-            .verify_ecdsa(message, &signature, &public)
-            .is_ok()
-    }
+
+
+
+
+
+}
+
+    pub fn verify(sig: &[u8; 65], message: &Message, pubkey: &PublicKey) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error handed back if creating a keypair fails.
@@ -240,15 +240,15 @@ pub enum Error {
 }
 
 impl From<hex::FromHexError> for Error {
-    fn from(err: hex::FromHexError) -> Self {
-        Error::Hex(err)
-    }
+    fn from(err: hex::FromHexError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bip39::Error> for Error {
-    fn from(err: bip39::Error) -> Self {
-        Error::Phrase(err)
-    }
+    fn from(err: bip39::Error) -> Self { unreachable!() 
+
+}
 }
 
 /// Dev accounts, helpful for testing but not to be used in production,
@@ -302,36 +302,36 @@ mod subxt_compat {
     use subxt::utils::{AccountId32, MultiAddress, MultiSignature};
 
     impl From<Signature> for MultiSignature {
-        fn from(value: Signature) -> Self {
-            MultiSignature::Ecdsa(value.0)
-        }
+        fn from(value: Signature) -> Self { unreachable!() 
+
+}
     }
 
     impl From<PublicKey> for AccountId32 {
-        fn from(value: PublicKey) -> Self {
-            value.to_account_id()
-        }
+        fn from(value: PublicKey) -> Self { unreachable!() 
+
+}
     }
 
     impl<T> From<PublicKey> for MultiAddress<AccountId32, T> {
-        fn from(value: PublicKey) -> Self {
-            value.to_address()
-        }
+        fn from(value: PublicKey) -> Self { unreachable!() 
+
+}
     }
 
     impl PublicKey {
         /// A shortcut to obtain an [`AccountId32`] from a [`PublicKey`].
         /// We often want this type, and using this method avoids any
         /// ambiguous type resolution issues.
-        pub fn to_account_id(self) -> AccountId32 {
-            AccountId32(sp_crypto_hashing::blake2_256(&self.0))
-        }
+        pub fn to_account_id(self) -> AccountId32 { unreachable!() 
+
+}
         /// A shortcut to obtain a [`MultiAddress`] from a [`PublicKey`].
         /// We often want this type, and using this method avoids any
         /// ambiguous type resolution issues.
-        pub fn to_address<T>(self) -> MultiAddress<AccountId32, T> {
-            MultiAddress::Id(self.to_account_id())
-        }
+        pub fn to_address<T>(self) -> MultiAddress<AccountId32, T> { unreachable!() 
+
+}
     }
 
     impl<T: Config> SignerT<T> for Keypair
@@ -340,13 +340,13 @@ mod subxt_compat {
         T::Address: From<PublicKey>,
         T::Signature: From<Signature>,
     {
-        fn account_id(&self) -> T::AccountId {
-            self.public_key().into()
-        }
+        fn account_id(&self) -> T::AccountId { unreachable!() 
 
-        fn sign(&self, signer_payload: &[u8]) -> T::Signature {
-            self.sign(signer_payload).into()
-        }
+}
+
+        fn sign(&self, signer_payload: &[u8]) -> T::Signature { unreachable!() 
+
+}
     }
 }
 

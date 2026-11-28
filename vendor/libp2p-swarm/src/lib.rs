@@ -310,12 +310,12 @@ pub enum SwarmEvent<TBehaviourOutEvent> {
 impl<TBehaviourOutEvent> SwarmEvent<TBehaviourOutEvent> {
     /// Extract the `TBehaviourOutEvent` from this [`SwarmEvent`] in case it is the `Behaviour` variant, otherwise fail.
     #[allow(clippy::result_large_err)]
-    pub fn try_into_behaviour_event(self) -> Result<TBehaviourOutEvent, Self> {
-        match self {
-            SwarmEvent::Behaviour(inner) => Ok(inner),
-            other => Err(other),
-        }
-    }
+    pub fn try_into_behaviour_event(self) -> Result<TBehaviourOutEvent, Self> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Contains the state of the network, plus the way it should behave.
@@ -631,13 +631,13 @@ where
     /// Add a new external address of a remote peer.
     ///
     /// The address is broadcast to all [`NetworkBehaviour`]s via [`FromSwarm::NewExternalAddrOfPeer`].
-    pub fn add_peer_address(&mut self, peer_id: PeerId, addr: Multiaddr) {
-        self.behaviour
-            .on_swarm_event(FromSwarm::NewExternalAddrOfPeer(NewExternalAddrOfPeer {
-                peer_id,
-                addr: &addr,
-            }))
-    }
+    pub fn add_peer_address(&mut self, peer_id: PeerId, addr: Multiaddr) { unreachable!() 
+
+
+
+
+
+}
 
     /// Disconnects a peer by its peer ID, closing all connections to said peer.
     ///
@@ -646,16 +646,16 @@ where
     /// Closing a connection via [`Swarm::disconnect_peer_id`] will poll [`ConnectionHandler::poll_close`] to completion.
     /// Use this function if you want to close a connection _despite_ it still being in use by one or more handlers.
     #[allow(clippy::result_unit_err)]
-    pub fn disconnect_peer_id(&mut self, peer_id: PeerId) -> Result<(), ()> {
-        let was_connected = self.pool.is_connected(peer_id);
-        self.pool.disconnect(peer_id);
+    pub fn disconnect_peer_id(&mut self, peer_id: PeerId) -> Result<(), ()> { unreachable!() 
 
-        if was_connected {
-            Ok(())
-        } else {
-            Err(())
-        }
-    }
+
+
+
+
+
+
+
+}
 
     /// Attempt to gracefully close a connection.
     ///
@@ -666,19 +666,19 @@ where
     ///
     /// - `true` if the connection was established and is now being closed.
     /// - `false` if the connection was not found or is no longer established.
-    pub fn close_connection(&mut self, connection_id: ConnectionId) -> bool {
-        if let Some(established) = self.pool.get_established(connection_id) {
-            established.start_close();
-            return true;
-        }
+    pub fn close_connection(&mut self, connection_id: ConnectionId) -> bool { unreachable!() 
 
-        false
-    }
+
+
+
+
+
+}
 
     /// Checks whether there is an established connection to a peer.
-    pub fn is_connected(&self, peer_id: &PeerId) -> bool {
-        self.pool.is_connected(*peer_id)
-    }
+    pub fn is_connected(&self, peer_id: &PeerId) -> bool { unreachable!() 
+
+}
 
     /// Returns the currently connected peers.
     pub fn connected_peers(&self) -> impl Iterator<Item = &PeerId> {
@@ -1396,11 +1396,11 @@ impl Config {
 
     #[doc(hidden)]
     /// Used on connection benchmarks.
-    pub fn without_executor() -> Self {
-        Self {
-            pool_config: PoolConfig::new(None),
-        }
-    }
+    pub fn without_executor() -> Self { unreachable!() 
+
+
+
+}
 
     /// Sets executor to the `wasm` executor.
     /// Background tasks will be executed by the browser on the next micro-tick.
@@ -1412,9 +1412,9 @@ impl Config {
     /// }
     /// ```
     #[cfg(feature = "wasm-bindgen")]
-    pub fn with_wasm_executor() -> Self {
-        Self::with_executor(crate::executor::WasmBindgenExecutor)
-    }
+    pub fn with_wasm_executor() -> Self { unreachable!() 
+
+}
 
     /// Builds a new [`Config`] from the given `tokio` executor.
     #[cfg(all(
@@ -1465,10 +1465,10 @@ impl Config {
     }
 
     /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self {
-        self.pool_config = self.pool_config.with_dial_concurrency_factor(factor);
-        self
-    }
+    pub fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
+
+
+}
 
     /// Configures an override for the substream upgrade protocol to use.
     ///
@@ -1599,17 +1599,17 @@ fn print_error_chain(f: &mut fmt::Formatter<'_>, e: &dyn error::Error) -> fmt::R
 }
 
 impl error::Error for DialError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            DialError::LocalPeerId { .. } => None,
-            DialError::NoAddresses => None,
-            DialError::DialPeerConditionFalse(_) => None,
-            DialError::Aborted => None,
-            DialError::WrongPeerId { .. } => None,
-            DialError::Transport(_) => None,
-            DialError::Denied { cause } => Some(cause),
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Possible errors when upgrading an inbound connection.
@@ -1673,15 +1673,15 @@ impl fmt::Display for ListenError {
 }
 
 impl error::Error for ListenError {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            ListenError::WrongPeerId { .. } => None,
-            ListenError::Transport(err) => Some(err),
-            ListenError::Aborted => None,
-            ListenError::Denied { cause } => Some(cause),
-            ListenError::LocalPeerId { .. } => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A connection was denied.
@@ -1716,9 +1716,9 @@ impl ConnectionDenied {
     pub fn downcast_ref<E>(&self) -> Option<&E>
     where
         E: error::Error + Send + Sync + 'static,
-    {
-        self.inner.downcast_ref::<E>()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl fmt::Display for ConnectionDenied {
@@ -1728,9 +1728,9 @@ impl fmt::Display for ConnectionDenied {
 }
 
 impl error::Error for ConnectionDenied {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        Some(self.inner.as_ref())
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 /// Information about the connections obtained by [`Swarm::network_info()`].
@@ -1745,9 +1745,9 @@ pub struct NetworkInfo {
 impl NetworkInfo {
     /// The number of connected peers, i.e. peers with whom at least
     /// one established connection exists.
-    pub fn num_peers(&self) -> usize {
-        self.num_peers
-    }
+    pub fn num_peers(&self) -> usize { unreachable!() 
+
+}
 
     /// Gets counters for ongoing network connections.
     pub fn connection_counters(&self) -> &ConnectionCounters {

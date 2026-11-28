@@ -18,27 +18,27 @@ impl StringHandle {
     /// assert_eq!(a, b);
     /// ```
     #[must_use]
-    pub fn new(name: &str) -> Self {
-        #[cfg(unix)]
-        let create_fn = access_sys_fn!(__itt_string_handle_create_ptr__3_0);
-        #[cfg(windows)]
-        let create_fn = access_sys_fn!(__itt_string_handle_createA_ptr__3_0);
-        let c_string =
-            CString::new(name).expect("unable to create a CString; does it contain a 0 byte?");
-        let handle = unsafe { create_fn(c_string.as_ptr()) };
-        Self(handle)
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Use the `__itt_string_handle` pointer internally.
-    pub(crate) fn as_ptr(&self) -> *mut ittapi_sys::__itt_string_handle {
-        self.0
-    }
+    pub(crate) fn as_ptr(&self) -> *mut ittapi_sys::__itt_string_handle { unreachable!() 
+
+}
 }
 
 impl From<&str> for StringHandle {
-    fn from(name: &str) -> Self {
-        Self::new(name)
-    }
+    fn from(name: &str) -> Self { unreachable!() 
+
+}
 }
 
 mod tests {

@@ -119,9 +119,9 @@ impl Hasher for FxHasher {
     }
 
     #[inline]
-    fn write_u32(&mut self, i: u32) {
-        self.add_to_hash(i as usize);
-    }
+    fn write_u32(&mut self, i: u32) { unreachable!() 
+
+}
 
     #[cfg(target_pointer_width = "32")]
     #[inline]
@@ -137,9 +137,9 @@ impl Hasher for FxHasher {
     }
 
     #[inline]
-    fn write_usize(&mut self, i: usize) {
-        self.add_to_hash(i);
-    }
+    fn write_usize(&mut self, i: usize) { unreachable!() 
+
+}
 
     #[inline]
     fn finish(&self) -> u64 {

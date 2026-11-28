@@ -91,9 +91,9 @@ pub struct ResponseFuture<F> {
 }
 
 impl<F> std::fmt::Debug for ResponseFuture<F> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		f.write_str("ResponseFuture")
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<F: Future<Output = MethodResponse>> Future for ResponseFuture<F> {

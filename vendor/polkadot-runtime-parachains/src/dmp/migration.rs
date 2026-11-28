@@ -72,98 +72,98 @@ impl<T: Config> SteppedMigration for MigrateV0ToV1<T> {
 	type Cursor = MigrationCursor;
 	type Identifier = MigrationId<21>;
 
-	fn id() -> Self::Identifier {
-		MigrationId { pallet_id: *PALLET_MIGRATIONS_ID, version_from: 0, version_to: 1 }
-	}
+	fn id() -> Self::Identifier { unreachable!() 
+
+}
 
 	fn step(
 		mut cursor: Option<Self::Cursor>,
 		meter: &mut WeightMeter,
-	) -> Result<Option<Self::Cursor>, SteppedMigrationError> {
-		if Pallet::<T>::on_chain_storage_version() != Self::id().version_from as u16 {
-			return Ok(None);
-		}
-		let base = <T as Config>::WeightInfo::migrate_v0_to_v1_step_base();
-		let per_iter = <T as Config>::WeightInfo::migrate_v0_to_v1_step_iter();
-		let per_msg = <T as Config>::WeightInfo::migrate_v0_to_v1_step_msg();
+	) -> Result<Option<Self::Cursor>, SteppedMigrationError> { unreachable!() 
 
-		// Headroom for at least one full iteration; otherwise this call makes no progress.
-		let minimum = base.saturating_add(per_iter).saturating_add(per_msg);
-		if meter.remaining().any_lt(minimum) {
-			return Err(SteppedMigrationError::InsufficientWeight { required: minimum });
-		}
-		meter.consume(base);
 
-		loop {
-			if meter.try_consume(per_iter).is_err() {
-				break;
-			}
 
-			let para = match cursor.take() {
-				Some(MigrationCursor::InProgress { para }) => para,
-				Some(MigrationCursor::Iterate) | None => {
-					let Some(p) = v0::DownwardMessageQueues::<T>::iter_keys().next() else {
-						cursor = None;
-						break;
-					};
-					p
-				},
-			};
 
-			let msgs = v0::DownwardMessageQueues::<T>::take(para);
-			if msgs.is_empty() {
-				cursor = Some(MigrationCursor::Iterate);
-				continue;
-			}
 
-			let total = msgs.len();
-			let mut migrated = 0usize;
 
-			for msg in &msgs {
-				if migrated > 0 && meter.try_consume(per_msg).is_err() {
-					break;
-				}
-				if InboundDownwardQueue::<T>::push_back_inbound_v1(para, msg).is_err() {
-					v0::DownwardMessageQueues::<T>::insert(para, msgs[migrated..].to_vec());
-					cursor = Some(MigrationCursor::InProgress { para });
-					return Ok(cursor);
-				}
-				migrated = migrated.saturating_add(1);
-			}
 
-			if migrated < total {
-				v0::DownwardMessageQueues::<T>::insert(para, msgs[migrated..].to_vec());
-				cursor = Some(MigrationCursor::InProgress { para });
-				break;
-			}
 
-			super::Pallet::<T>::deposit_event(Event::DmpQueueV0Cleaned { para });
-			cursor = Some(MigrationCursor::Iterate);
-		}
 
-		if cursor.is_none() {
-			StorageVersion::new(Self::id().version_to as u16).put::<Pallet<T>>();
-		}
-		Ok(cursor)
-	}
 
-	#[cfg(feature = "try-runtime")]
-	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-		// Idempotent: snapshot whatever v0 holds now.
-		let snapshot: BTreeMap<ParaId, Vec<InboundDownwardMessage<BlockNumberFor<T>>>> =
-			v0::DownwardMessageQueues::<T>::iter().collect();
 
-		Ok(snapshot.encode())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[cfg(feature = "try-runtime")]
-	fn post_upgrade(_prev: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-		assert_eq!(
-			v0::DownwardMessageQueues::<T>::iter().count(),
-			0,
-			"v0::DownwardMessageQueues still has entries after MigrateV0ToV1",
-		);
+	fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+}
+
+	#[cfg(feature = "try-runtime")]
+	fn post_upgrade(_prev: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

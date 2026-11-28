@@ -40,12 +40,12 @@ impl DecodeError {
     )]
     #[cold]
     #[doc(hidden)]
-    pub fn new(description: impl Into<Cow<'static, str>>) -> DecodeError {
-        DecodeErrorKind::Other {
-            description: description.into(),
-        }
-        .into()
-    }
+    pub fn new(description: impl Into<Cow<'static, str>>) -> DecodeError { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new `DecodeError` with a DecodeErrorKind::UnexpectedTypeUrl.
     ///
@@ -55,51 +55,51 @@ impl DecodeError {
     pub fn new_unexpected_type_url(
         actual: impl Into<String>,
         expected: impl Into<String>,
-    ) -> DecodeError {
-        DecodeErrorKind::UnexpectedTypeUrl {
-            actual: actual.into(),
-            expected: expected.into(),
-        }
-        .into()
-    }
+    ) -> DecodeError { unreachable!() 
+
+
+
+
+
+}
 
     /// Pushes a (message, field) name location pair on to the location stack.
     ///
     /// Meant to be used only by `Message` implementations.
     #[doc(hidden)]
-    pub fn push(&mut self, message: &'static str, field: &'static str) {
-        self.inner.stack.push((message, field));
-    }
+    pub fn push(&mut self, message: &'static str, field: &'static str) { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for DecodeError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("DecodeError")
-            .field("description", &self.inner.description)
-            .field("stack", &self.inner.stack)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Display for DecodeError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("failed to decode Protobuf message: ")?;
-        for &(message, field) in &self.inner.stack {
-            write!(f, "{message}.{field}: ")?;
-        }
-        write!(f, "{}", self.inner.description)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<DecodeErrorKind> for DecodeError {
-    fn from(description: DecodeErrorKind) -> Self {
-        DecodeError {
-            inner: Box::new(Inner {
-                description,
-                stack: Vec::new(),
-            }),
-        }
-    }
+    fn from(description: DecodeErrorKind) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -137,43 +137,43 @@ pub(crate) enum DecodeErrorKind {
 }
 
 impl fmt::Display for DecodeErrorKind {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::LengthDelimiterTooLarge => {
-                write!(f, "length delimiter exceeds maximum usize value")
-            }
-            Self::InvalidVarint => write!(f, "invalid varint"),
-            #[cfg(not(feature = "no-recursion-limit"))]
-            Self::RecursionLimitReached => write!(f, "recursion limit reached"),
-            Self::InvalidWireType { value } => write!(f, "invalid wire type value: {value}"),
-            Self::InvalidKey { key } => write!(f, "invalid key value: {key}"),
-            Self::InvalidTag => write!(f, "invalid tag value: 0"),
-            Self::UnexpectedWireType { actual, expected } => {
-                write!(f, "invalid wire type: {actual:?} (expected {expected:?})")
-            }
-            Self::BufferUnderflow => write!(f, "buffer underflow"),
-            Self::DelimitedLengthExceeded => write!(f, "delimited length exceeded"),
-            Self::UnexpectedEndGroupTag => write!(f, "unexpected end group tag"),
-            Self::InvalidString => {
-                write!(f, "invalid string value: data is not UTF-8 encoded")
-            }
-            Self::UnexpectedTypeUrl { actual, expected } => {
-                write!(f, "unexpected type URL.type_url: expected type URL: \"{expected}\" (got: \"{actual}\")")
-            }
-            Self::Other { description } => {
-                write!(f, "{description}")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for DecodeError {}
 
 #[cfg(feature = "std")]
 impl From<DecodeError> for std::io::Error {
-    fn from(error: DecodeError) -> std::io::Error {
-        std::io::Error::new(std::io::ErrorKind::InvalidData, error)
-    }
+    fn from(error: DecodeError) -> std::io::Error { unreachable!() 
+
+}
 }
 
 /// A Protobuf message encoding error.
@@ -189,41 +189,41 @@ pub struct EncodeError {
 
 impl EncodeError {
     /// Creates a new `EncodeError`.
-    pub(crate) fn new(required: usize, remaining: usize) -> EncodeError {
-        EncodeError {
-            required,
-            remaining,
-        }
-    }
+    pub(crate) fn new(required: usize, remaining: usize) -> EncodeError { unreachable!() 
+
+
+
+
+}
 
     /// Returns the required buffer capacity to encode the message.
-    pub fn required_capacity(&self) -> usize {
-        self.required
-    }
+    pub fn required_capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the remaining length in the provided buffer at the time of encoding.
-    pub fn remaining(&self) -> usize {
-        self.remaining
-    }
+    pub fn remaining(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EncodeError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "failed to encode Protobuf message; insufficient buffer capacity (required: {}, remaining: {})",
-            self.required, self.remaining
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl core::error::Error for EncodeError {}
 
 #[cfg(feature = "std")]
 impl From<EncodeError> for std::io::Error {
-    fn from(error: EncodeError) -> std::io::Error {
-        std::io::Error::new(std::io::ErrorKind::InvalidInput, error)
-    }
+    fn from(error: EncodeError) -> std::io::Error { unreachable!() 
+
+}
 }
 
 /// An error indicating that an unknown enumeration value was encountered.
@@ -235,9 +235,9 @@ impl From<EncodeError> for std::io::Error {
 pub struct UnknownEnumValue(pub i32);
 
 impl fmt::Display for UnknownEnumValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "unknown enumeration value {}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::error::Error for UnknownEnumValue {}

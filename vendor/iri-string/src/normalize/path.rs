@@ -438,56 +438,56 @@ impl PathToNormalize<'_> {
     /// Checks if the path is normalizable by RFC 3986 algorithm when the authority is absent.
     ///
     /// Returns `Ok(())` when normalizable, returns `Err(_)` if not.
-    pub(crate) fn ensure_rfc3986_normalizable_with_authority_absent(&self) -> Result<(), Error> {
-        /// A sink to get the prefix of the input.
-        #[derive(Default)]
-        struct PrefixRetriever {
-            /// The buffer to remember the prefix of the input.
-            buf: [u8; 3],
-            /// The next write position in the buffer.
-            cursor: usize,
-        }
-        impl PrefixRetriever {
-            /// Returns the read prefix data.
-            #[inline]
-            #[must_use]
-            fn as_bytes(&self) -> &[u8] {
-                &self.buf[..self.cursor]
-            }
-        }
-        impl fmt::Write for PrefixRetriever {
-            fn write_str(&mut self, s: &str) -> fmt::Result {
-                if !s.is_empty() && (self.cursor >= self.buf.len()) {
-                    // Enough bytes are read.
-                    return Err(fmt::Error);
-                }
-                self.buf[self.cursor..]
-                    .iter_mut()
-                    .zip(s.bytes())
-                    .for_each(|(dest, src)| *dest = src);
-                self.cursor = self.cursor.saturating_add(s.len()).min(self.buf.len());
-                Ok(())
-            }
-        }
+    pub(crate) fn ensure_rfc3986_normalizable_with_authority_absent(&self) -> Result<(), Error> { unreachable!() 
 
-        let mut prefix = PrefixRetriever::default();
-        // The failure of this write indicates more than 3 characters are read.
-        // This is safe to ignore since the check needs only 3 characters.
-        let _ = self.fmt_write_normalize::<UriSpec, _>(
-            &mut prefix,
-            NormalizationOp {
-                mode: NormalizationMode::None,
-            },
-            // Assume the authority is absent.
-            false,
-        );
 
-        if prefix.as_bytes() == b"/./" {
-            Err(Error::new())
-        } else {
-            Ok(())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Characteristic of a path.
@@ -507,88 +507,88 @@ impl PathCharacteristic {
     /// Returns true if the path is absolute.
     #[inline]
     #[must_use]
-    pub(crate) fn is_absolute(self) -> bool {
-        matches!(self, Self::CommonAbsolute | Self::StartsWithDoubleSlash)
-    }
+    pub(crate) fn is_absolute(self) -> bool { unreachable!() 
+
+}
 
     /// Returns the characteristic of the path.
     pub(crate) fn from_path_to_display<S: Spec>(
         path: &PathToNormalize<'_>,
         op: NormalizationOp,
         authority_is_present: bool,
-    ) -> Self {
-        /// Dummy writer to get necessary values.
-        #[derive(Default, Clone, Copy)]
-        struct Writer {
-            /// Result.
-            result: Option<PathCharacteristic>,
-            /// Whether the normalized path is absolute.
-            is_absolute: Option<bool>,
-        }
-        impl fmt::Write for Writer {
-            fn write_str(&mut self, mut s: &str) -> fmt::Result {
-                if self.result.is_some() {
-                    // Nothing more to do.
-                    return Err(fmt::Error);
-                }
-                while !s.is_empty() {
-                    if self.is_absolute.is_none() {
-                        // The first input.
-                        match s.strip_prefix('/') {
-                            Some(rest) => {
-                                self.is_absolute = Some(true);
-                                s = rest;
-                            }
-                            None => {
-                                self.is_absolute = Some(false);
-                            }
-                        }
-                        continue;
-                    }
-                    if self.is_absolute == Some(true) {
-                        let result = if s.starts_with('/') {
-                            PathCharacteristic::StartsWithDoubleSlash
-                        } else {
-                            PathCharacteristic::CommonAbsolute
-                        };
-                        self.result = Some(result);
-                        return Err(fmt::Error);
-                    }
-                    // Processing the first segment of the relative path.
-                    match find_split_hole(s, b'/') {
-                        Some((first_seg, _rest)) => {
-                            let result = if first_seg.contains(':') {
-                                PathCharacteristic::RelativeFirstSegmentHasColon
-                            } else {
-                                PathCharacteristic::CommonRelative
-                            };
-                            self.result = Some(result);
-                            return Err(fmt::Error);
-                        }
-                        None => {
-                            // `s` might not be the complete first segment.
-                            if s.contains(':') {
-                                self.result =
-                                    Some(PathCharacteristic::RelativeFirstSegmentHasColon);
-                                return Err(fmt::Error);
-                            }
-                            break;
-                        }
-                    }
-                }
-                Ok(())
-            }
-        }
+    ) -> Self { unreachable!() 
 
-        let mut writer = Writer::default();
-        match path.fmt_write_normalize::<S, _>(&mut writer, op, authority_is_present) {
-            // Empty path.
-            Ok(_) => PathCharacteristic::CommonRelative,
-            Err(_) => writer
-                .result
-                .expect("the formatting quits early by `Err` when the check is done"),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Path segment kind.

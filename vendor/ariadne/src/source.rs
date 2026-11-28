@@ -68,9 +68,9 @@ impl Line {
     }
 
     /// Returns `true` if this line contains no characters.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the offset span of this line in the original [`Source`].
     pub fn span(&self) -> Range<usize> {
@@ -98,9 +98,9 @@ pub struct Source<I: AsRef<str> = String> {
 
 impl<I: AsRef<str>> Source<I> {
     /// Get the full text of this source file.
-    pub fn text(&self) -> &str {
-        self.text.as_ref()
-    }
+    pub fn text(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<I: AsRef<str>> From<I> for Source<I> {
@@ -170,10 +170,10 @@ impl<I: AsRef<str>> From<I> for Source<I> {
 
 impl<I: AsRef<str>> Source<I> {
     /// Add an offset to the printed line numbers
-    pub fn with_display_line_offset(mut self, offset: usize) -> Self {
-        self.display_line_offset = offset;
-        self
-    }
+    pub fn with_display_line_offset(mut self, offset: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Get the offset added to printed line numbers
     pub fn display_line_offset(&self) -> usize {
@@ -181,14 +181,14 @@ impl<I: AsRef<str>> Source<I> {
     }
 
     /// Get the length of the total number of characters in the source.
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if this source contains no characters.
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Return an iterator over the characters in the source.
     pub fn chars(&self) -> impl Iterator<Item = char> + '_ {
@@ -355,24 +355,24 @@ where
     I: AsRef<str>,
 {
     /// Create a new [`FnCache`] with the given fetch function.
-    pub fn new(get: F) -> Self {
-        Self {
-            sources: HashMap::default(),
-            get,
-        }
-    }
+    pub fn new(get: F) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Pre-insert a selection of [`Source`]s into this cache.
     pub fn with_sources(mut self, sources: HashMap<Id, Source<I>>) -> Self
     where
         Id: Eq + Hash,
-    {
-        self.sources.reserve(sources.len());
-        for (id, src) in sources {
-            self.sources.insert(id, src);
-        }
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Id: fmt::Display + Hash + PartialEq + Eq + Clone, F, I, E> Cache<Id> for FnCache<Id, F, I>

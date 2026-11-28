@@ -27,9 +27,9 @@ pub struct LowerName(Name);
 
 impl LowerName {
     /// Create a new domain::LowerName, i.e. label
-    pub fn new(name: &Name) -> Self {
-        Self(name.to_lowercase())
-    }
+    pub fn new(name: &Name) -> Self { unreachable!() 
+
+}
 
     /// Returns true if there are no labels, i.e. it's empty.
     ///
@@ -43,9 +43,9 @@ impl LowerName {
     /// let root = LowerName::from(Name::root());
     /// assert_eq!(&root.to_string(), ".");
     /// ```
-    pub fn is_root(&self) -> bool {
-        self.0.is_root()
-    }
+    pub fn is_root(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if the name is a fully qualified domain name.
     ///
@@ -69,9 +69,9 @@ impl LowerName {
     /// let name = LowerName::from(Name::from_str("www.example.com.").unwrap());
     /// assert!(name.is_fqdn());
     /// ```
-    pub fn is_fqdn(&self) -> bool {
-        self.0.is_fqdn()
-    }
+    pub fn is_fqdn(&self) -> bool { unreachable!() 
+
+}
 
     /// Trims off the first part of the name, to help with searching for the domain piece
     ///
@@ -86,9 +86,9 @@ impl LowerName {
     /// assert_eq!(LowerName::from(Name::from_str("com.").unwrap().base_name()), LowerName::from(Name::root()));
     /// assert_eq!(LowerName::from(Name::root().base_name()), LowerName::from(Name::root()));
     /// ```
-    pub fn base_name(&self) -> Self {
-        Self(self.0.base_name())
-    }
+    pub fn base_name(&self) -> Self { unreachable!() 
+
+}
 
     /// returns true if the name components of self are all present at the end of name
     ///
@@ -104,9 +104,9 @@ impl LowerName {
     /// assert!(zone.zone_of(&name));
     /// assert!(!another.zone_of(&name));
     /// ```
-    pub fn zone_of(&self, name: &Self) -> bool {
-        self.0.zone_of_case(&name.0)
-    }
+    pub fn zone_of(&self, name: &Self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of labels in the name, discounting `*`.
     ///
@@ -125,22 +125,22 @@ impl LowerName {
     /// let star_example_com = LowerName::from(Name::from_str("*.example.com").unwrap());
     /// assert_eq!(star_example_com.num_labels(), 2);
     /// ```
-    pub fn num_labels(&self) -> u8 {
-        self.0.num_labels()
-    }
+    pub fn num_labels(&self) -> u8 { unreachable!() 
+
+}
 
     /// returns the length in bytes of the labels. '.' counts as 1
     ///
     /// This can be used as an estimate, when serializing labels, they will often be compressed
     /// and/or escaped causing the exact length to be different.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the name is empty
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Emits the canonical version of the name to the encoder.
     ///
@@ -149,56 +149,56 @@ impl LowerName {
         &self,
         encoder: &mut BinEncoder<'_>,
         canonical: bool,
-    ) -> ProtoResult<()> {
-        self.0.emit_as_canonical(encoder, canonical)
-    }
+    ) -> ProtoResult<()> { unreachable!() 
+
+}
 
     /// Pass through for Name::is_wildcard
-    pub fn is_wildcard(&self) -> bool {
-        self.0.is_wildcard()
-    }
+    pub fn is_wildcard(&self) -> bool { unreachable!() 
+
+}
 
     /// Replaces the first label with the wildcard character, "*"
-    pub fn into_wildcard(self) -> Self {
-        let name = self.0.into_wildcard();
-        Self(name)
-    }
+    pub fn into_wildcard(self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl Hash for LowerName {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        for label in &self.0 {
-            state.write(label);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl PartialEq<Self> for LowerName {
-    fn eq(&self, other: &Self) -> bool {
-        self.0.eq_case(&other.0)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl BinEncodable for LowerName {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        let is_canonical_names = encoder.is_canonical_names();
-        self.emit_as_canonical(encoder, is_canonical_names)
-    }
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
+
+
+}
 }
 
 impl fmt::Display for LowerName {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PartialOrd<Self> for LowerName {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for LowerName {
@@ -237,39 +237,39 @@ impl Ord for LowerName {
     ///            *.z.example
     ///            \200.z.example
     /// ```
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.0.cmp_case(&other.0)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl From<Name> for LowerName {
-    fn from(name: Name) -> Self {
-        Self::new(&name)
-    }
+    fn from(name: Name) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Name> for LowerName {
-    fn from(name: &'a Name) -> Self {
-        Self::new(name)
-    }
+    fn from(name: &'a Name) -> Self { unreachable!() 
+
+}
 }
 
 impl From<LowerName> for Name {
-    fn from(name: LowerName) -> Self {
-        name.0
-    }
+    fn from(name: LowerName) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a LowerName> for Name {
-    fn from(name: &'a LowerName) -> Self {
-        name.0.clone()
-    }
+    fn from(name: &'a LowerName) -> Self { unreachable!() 
+
+}
 }
 
 impl Borrow<Name> for LowerName {
-    fn borrow(&self) -> &Name {
-        &self.0
-    }
+    fn borrow(&self) -> &Name { unreachable!() 
+
+}
 }
 
 impl<'r> BinDecodable<'r> for LowerName {
@@ -277,18 +277,18 @@ impl<'r> BinDecodable<'r> for LowerName {
     ///  this has a max of 255 octets, with each label being less than 63.
     ///  all names will be stored lowercase internally.
     /// This will consume the portions of the Vec which it is reading...
-    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> {
-        let name = Name::read(decoder)?;
-        Ok(Self(name.to_lowercase()))
-    }
+    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> { unreachable!() 
+
+
+}
 }
 
 impl FromStr for LowerName {
     type Err = ProtoError;
 
-    fn from_str(name: &str) -> Result<Self, Self::Err> {
-        Name::from_str(name).map(Self::from)
-    }
+    fn from_str(name: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-config")]
@@ -296,9 +296,9 @@ impl Serialize for LowerName {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(&self.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-config")]
@@ -306,8 +306,8 @@ impl<'de> Deserialize<'de> for LowerName {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let s = String::deserialize(deserializer)?;
-        FromStr::from_str(&s).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+}
 }

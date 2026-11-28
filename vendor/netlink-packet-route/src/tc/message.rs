@@ -14,24 +14,24 @@ pub struct TcMessage {
 }
 
 impl TcMessage {
-    pub fn into_parts(self) -> (TcHeader, Vec<TcAttribute>) {
-        (self.header, self.attributes)
-    }
+    pub fn into_parts(self) -> (TcHeader, Vec<TcAttribute>) { unreachable!() 
 
-    pub fn from_parts(header: TcHeader, attributes: Vec<TcAttribute>) -> Self {
-        TcMessage { header, attributes }
-    }
+}
+
+    pub fn from_parts(header: TcHeader, attributes: Vec<TcAttribute>) -> Self { unreachable!() 
+
+}
 
     /// Create a new `TcMessage` with the given index
-    pub fn with_index(index: i32) -> Self {
-        Self {
-            header: TcHeader {
-                index,
-                ..Default::default()
-            },
-            attributes: Vec::new(),
-        }
-    }
+    pub fn with_index(index: i32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: AsRef<[u8]> + 'a> Parseable<TcMessageBuffer<&'a T>> for TcMessage {

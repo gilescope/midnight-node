@@ -25,53 +25,53 @@ impl<F: PrimeField> Circuit<F> for Blake2bCircuit<F> {
     type Params = ();
     type FloorPlanner = SimpleFloorPlanner;
 
-    fn without_witnesses(&self) -> Self {
-        let input_size = self.input_size;
-        let key_size = self.key_size;
-        let output_size = self.output_size;
-        Self {
-            input: vec![Value::unknown(); input_size],
-            input_size,
-            key: vec![Value::unknown(); key_size],
-            key_size,
-            output_size,
-        }
-    }
+    fn without_witnesses(&self) -> Self { unreachable!() 
 
-    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config {
-        let full_number_u64 = meta.advice_column();
-        let limbs: [Column<Advice>; 8] = array::from_fn(|_| meta.advice_column());
-        let constant_col = meta.fixed_column();
-        let expected_final_state = meta.instance_column();
-        meta.enable_equality(expected_final_state);
-        (Blake2bChip::configure(meta, constant_col, full_number_u64, limbs), expected_final_state)
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn configure(meta: &mut ConstraintSystem<F>) -> Self::Config { unreachable!() 
+
+
+
+
+
+
+}
 
     fn synthesize(
         &self,
         config: Self::Config,
         mut layouter: impl Layouter<F>,
-    ) -> Result<(), Error> {
-        // The input bytes are assigned in the circuit before calling the hash function.
-        // They're not constrained to be in the range [0,255] here, but they are when used inside
-        // the blake2b chip. This means that the chip does not expect the inputs to be bytes, but
-        // the execution will fail if they're not.
-        let assigned_input =
-            Self::assign_inputs_to_the_trace(config.0.clone(), &mut layouter, &self.input)?;
-        let assigned_key =
-            Self::assign_inputs_to_the_trace(config.0.clone(), &mut layouter, &self.key)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Initialising the chip and calling the hash.
-        let chip = Blake2bChip::new(&config.0);
-        chip.load(&mut layouter)?;
-        let result = chip.hash(&mut layouter, &assigned_input, &assigned_key, self.output_size)?;
 
-        // Assert results
-        for (i, global_state_byte_cell) in result.iter().enumerate().take(self.output_size) {
-            layouter.constrain_instance(global_state_byte_cell.cell(), config.1, i)?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F: PrimeField> Blake2bCircuit<F> {
@@ -82,15 +82,15 @@ impl<F: PrimeField> Blake2bCircuit<F> {
         key: Vec<Value<F>>,
         key_size: usize,
         output_size: usize,
-    ) -> Self {
-        Self {
-            input,
-            input_size,
-            key,
-            key_size,
-            output_size,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Here the inputs are stored in the trace. It doesn't really matter how they're stored, this
     /// specific circuit uses the limb columns to do it but that's arbitrary.
@@ -98,29 +98,29 @@ impl<F: PrimeField> Blake2bCircuit<F> {
         config: Blake2bConfig,
         layouter: &mut impl Layouter<F>,
         input: &[Value<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let result = layouter.assign_region(
-            || "Inputs",
-            |mut region| {
-                let inner_result = input
-                    .iter()
-                    .enumerate()
-                    .map(|(index, input_byte)| {
-                        let row = index / 8;
-                        let column = index % 8;
-                        region
-                            .assign_advice(
-                                || format!("Input column: {row}, row: {column}"),
-                                config.limbs[column],
-                                row,
-                                || *input_byte,
-                            )
-                            .unwrap()
-                    })
-                    .collect::<Vec<_>>();
-                Ok(inner_result)
-            },
-        )?;
-        Ok(result)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

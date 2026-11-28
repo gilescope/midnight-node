@@ -97,9 +97,9 @@ pub struct TypedArenaKey<T: ?Sized, H: WellBehavedHasher> {
 
 impl<T, H: WellBehavedHasher> TypedArenaKey<T, H> {
     /// Returns the referenced children that are *not* directly embedded in this node.
-    pub fn refs(&self) -> Vec<&ArenaHash<H>> {
-        self.key.refs()
-    }
+    pub fn refs(&self) -> Vec<&ArenaHash<H>> { unreachable!() 
+
+}
 }
 
 impl<T, H: WellBehavedHasher> From<TypedArenaKey<T, H>> for ArenaKey<H> {
@@ -121,9 +121,9 @@ impl<T: Tagged, H: WellBehavedHasher> Tagged for TypedArenaKey<T, H> {
     fn tag() -> std::borrow::Cow<'static, str> {
         std::borrow::Cow::Owned(format!("storage-key({})", T::tag()))
     }
-    fn tag_unique_factor() -> String {
-        "storage-key".into()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 // newtype is a hack to get the allow lint to work.
@@ -136,26 +136,26 @@ type HashArray<H> = GenericArray<u8, <H as OutputSizeUser>::OutputSize>;
 pub struct ArenaHash<H: Digest = DefaultHasher>(pub HashArray<H>);
 
 impl<H: Digest> Tagged for ArenaHash<H> {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        "storage-hash".into()
-    }
-    fn tag_unique_factor() -> String {
-        "storage-hash".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 impl<D: DB> Storable<D> for ArenaHash<D::Hasher> {
-    fn children(&self) -> std::vec::Vec<ArenaKey<<D as DB>::Hasher>> {
-        std::vec::Vec::new()
-    }
+    fn children(&self) -> std::vec::Vec<ArenaKey<<D as DB>::Hasher>> { unreachable!() 
+
+}
 
     fn to_binary_repr<W: std::io::Write>(&self, writer: &mut W) -> Result<(), std::io::Error>
     where
         Self: Sized,
-    {
-        writer.write_all(&self.0)?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+}
 
     fn from_binary_repr<R: std::io::Read>(
         reader: &mut R,
@@ -164,12 +164,12 @@ impl<D: DB> Storable<D> for ArenaHash<D::Hasher> {
     ) -> Result<Self, std::io::Error>
     where
         Self: Sized,
-    {
-        #[allow(deprecated)]
-        let mut array = GenericArray::<u8, <D::Hasher as OutputSizeUser>::OutputSize>::default();
-        reader.read_exact(&mut array)?;
-        Ok(Self(array))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 // impl<H: Digest + 'static> WellBehaved for ArenaHash<H> {}
@@ -188,16 +188,16 @@ impl<D: Digest> Hash for ArenaHash<D> {
     fn hash_slice<H: std::hash::Hasher>(data: &[Self], state: &mut H)
     where
         Self: Sized,
-    {
-        #[allow(deprecated)]
-        GenericArray::<u8, <D as OutputSizeUser>::OutputSize>::hash_slice(
-            data.iter()
-                .map(|k| k.0.clone())
-                .collect::<std::vec::Vec<GenericArray<u8, <D as OutputSizeUser>::OutputSize>>>()
-                .as_slice(),
-            state,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Possible optimization: the key length is always equal to
@@ -240,50 +240,50 @@ impl<H: Digest> Deserializable for ArenaHash<H> {
 }
 
 impl<H: Digest> Distribution<ArenaHash<H>> for Standard {
-    fn sample<R: rand::prelude::Rng + ?Sized>(&self, rng: &mut R) -> ArenaHash<H> {
-        #[allow(deprecated)]
-        let mut bytes = GenericArray::default();
-        rng.fill_bytes(&mut bytes);
-        ArenaHash(bytes)
-    }
+    fn sample<R: rand::prelude::Rng + ?Sized>(&self, rng: &mut R) -> ArenaHash<H> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<H: Digest> serde::Serialize for ArenaHash<H> {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_bytes(&self.0[..])
-    }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de, H: Digest> serde::Deserialize<'de> for ArenaHash<H> {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        struct ArenaHashVisitor<H: Digest>(std::marker::PhantomData<H>);
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
 
-        impl<'de, H: Digest> serde::de::Visitor<'de> for ArenaHashVisitor<H> {
-            type Value = ArenaHash<H>;
 
-            fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
-                write!(
-                    formatter,
-                    "a byte array of length {}",
-                    <H as Digest>::output_size()
-                )
-            }
 
-            fn visit_bytes<E: serde::de::Error>(self, v: &[u8]) -> Result<Self::Value, E> {
-                if v.len() != <H as Digest>::output_size() {
-                    return Err(E::invalid_length(v.len(), &self));
-                }
-                #[allow(deprecated)]
-                Ok(ArenaHash(GenericArray::clone_from_slice(v)))
-            }
 
-            fn visit_byte_buf<E: serde::de::Error>(self, v: Vec<u8>) -> Result<Self::Value, E> {
-                self.visit_bytes(&v)
-            }
-        }
 
-        deserializer.deserialize_bytes(ArenaHashVisitor(std::marker::PhantomData))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: Digest> ArenaHash<H> {
@@ -293,14 +293,14 @@ impl<H: Digest> ArenaHash<H> {
     ///
     /// The bytes don't need to be as long as the key's internal byte array; the
     /// unspecified values will be filled in with zeros.
-    pub(crate) fn _from_bytes(bs: &[u8]) -> Self {
-        #[allow(deprecated)]
-        let mut bytes = GenericArray::default();
-        for (i, b) in bs.iter().enumerate() {
-            bytes[i] = *b;
-        }
-        ArenaHash(bytes)
-    }
+    pub(crate) fn _from_bytes(bs: &[u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Storable, Serializable)]
@@ -317,15 +317,15 @@ pub enum ArenaKey<H: WellBehavedHasher = DefaultHasher> {
 }
 
 impl<H: WellBehavedHasher> From<ArenaHash<H>> for ArenaKey<H> {
-    fn from(value: ArenaHash<H>) -> Self {
-        ArenaKey::Ref(value)
-    }
+    fn from(value: ArenaHash<H>) -> Self { unreachable!() 
+
+}
 }
 
 impl<H: WellBehavedHasher> Distribution<ArenaKey<H>> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ArenaKey<H> {
-        ArenaKey::Ref(rng.r#gen())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> ArenaKey<H> { unreachable!() 
+
+}
 }
 
 impl<H: WellBehavedHasher> ArenaKey<H> {
@@ -405,12 +405,12 @@ impl<H: WellBehavedHasher> Serializable for DirectChildNode<H> {
 }
 
 impl<H: WellBehavedHasher> Tagged for DirectChildNode<H> {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("storage-direct-child-node[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "(vec(u8),vec(storage-key[v2]))".to_owned()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 impl<H: WellBehavedHasher> Deserializable for DirectChildNode<H> {
@@ -481,9 +481,9 @@ pub struct Arena<D: DB = DefaultDB> {
 }
 
 impl<D: DB> Default for Arena<D> {
-    fn default() -> Self {
-        Self::new_from_backend(StorageBackend::<D>::new(DEFAULT_CACHE_SIZE, D::default()))
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// The `metadata` is purely concerned with hash related metadata, so unlike for
@@ -678,9 +678,9 @@ impl<D: DB> Arena<D> {
     }
 
     /// Returns the number of unique elements stored in the Arena
-    pub fn size(&self) -> usize {
-        self.lock_metadata().borrow().len()
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
 
     /// Try to build an eager Sp from the Sp cache, returning `None` if the
     /// needed object is not available.
@@ -736,17 +736,17 @@ impl<D: DB> Arena<D> {
     pub fn get<T: Storable<D>>(
         &self,
         key: &TypedArenaKey<T, D::Hasher>,
-    ) -> Result<Sp<T, D>, std::io::Error> {
-        self.get_unversioned(&key.key)
-    }
+    ) -> Result<Sp<T, D>, std::io::Error> { unreachable!() 
+
+}
 
     pub(crate) fn get_unversioned<T: Storable<D>>(
         &self,
         key: &ArenaKey<D::Hasher>,
-    ) -> Result<Sp<T, D>, std::io::Error> {
-        let max_depth = None;
-        Sp::<T, D>::from_arena(self, key, max_depth)
-    }
+    ) -> Result<Sp<T, D>, std::io::Error> { unreachable!() 
+
+
+}
 
     /// Retrieves the child keys of a given key.
     pub fn children(
@@ -991,13 +991,13 @@ pub struct BackendLoader<'a, D: DB> {
 
 impl<'a, D: DB> BackendLoader<'a, D> {
     /// Construct a new `BackendLoader`
-    pub fn new(arena: &'a Arena<D>, max_depth: Option<usize>) -> Self {
-        BackendLoader {
-            arena,
-            max_depth,
-            recursion_depth: 0,
-        }
-    }
+    pub fn new(arena: &'a Arena<D>, max_depth: Option<usize>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "test-utilities")]
@@ -1405,12 +1405,12 @@ pub struct Sp<T: ?Sized + 'static, D: DB = DefaultDB> {
 }
 
 impl<T: Display, D: DB> Display for Sp<T, D> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self.data.get() {
-            Some(arc) => arc.fmt(f),
-            None => write!(f, "<Lazy Sp>"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Debug, D: DB> Debug for Sp<T, D> {
@@ -1426,15 +1426,15 @@ impl<T: Tagged, D: DB> Tagged for Sp<T, D> {
     fn tag() -> std::borrow::Cow<'static, str> {
         T::tag()
     }
-    fn tag_unique_factor() -> String {
-        T::tag_unique_factor()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 impl<T, D: DB> Hash for Sp<T, D> {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.root.hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: Storable<D>, D: DB> Sp<T, D> {
@@ -1579,24 +1579,24 @@ impl<T: ?Sized, D: DB> Clone for Sp<T, D> {
 
 impl<D: DB> Sp<dyn Any + Send + Sync, D> {
     /// Downcasts this dynamically typed pointer to a concrete type, if possible.
-    pub fn downcast<T: Any + Send + Sync>(&self) -> Option<Sp<T, D>> {
-        if let ArenaKey::Ref(_) = self.child_repr {
-            self.arena.increment_ref(&self.root);
-        }
-        let data: OnceLock<Arc<T>> = match self.data.get() {
-            Some(arc) => {
-                let concrete_arc: Arc<T> = arc.clone().downcast().ok()?;
-                concrete_arc.into()
-            }
-            None => OnceLock::new(),
-        };
-        Some(Sp {
-            root: self.root.clone(),
-            child_repr: self.child_repr.clone(),
-            arena: self.arena.clone(),
-            data,
-        })
-    }
+    pub fn downcast<T: Any + Send + Sync>(&self) -> Option<Sp<T, D>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Downcasts this dynamically typed pointer to a concrete type, but pushes through the cast
     /// regardless of the underlying type.
@@ -2106,16 +2106,16 @@ impl<D: DB, T: Storable<D>> Storable<D> for Sp<T, D> {
         self.deref().to_binary_repr(writer)
     }
 
-    fn check_invariant(&self) -> Result<(), std::io::Error> {
-        T::check_invariant(self)
-    }
+    fn check_invariant(&self) -> Result<(), std::io::Error> { unreachable!() 
+
+}
 
     fn check_invariant_memoized(
         &self,
         memos: &mut InvariantMemos<D>,
-    ) -> Result<(), std::io::Error> {
-        T::check_invariant_memoized(self, memos)
-    }
+    ) -> Result<(), std::io::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Storable<D>, D: DB> Serializable for Sp<T, D> {
@@ -2245,9 +2245,9 @@ pub mod test_helpers {
     use super::*;
 
     /// Get the root count of key.
-    pub fn get_root_count<D: DB>(arena: &Arena<D>, key: &ArenaHash<D::Hasher>) -> u32 {
-        arena.lock_backend().borrow().get_root_count(key)
-    }
+    pub fn get_root_count<D: DB>(arena: &Arena<D>, key: &ArenaHash<D::Hasher>) -> u32 { unreachable!() 
+
+}
 
     /// Read the `sp_cache`.
     ///
@@ -2261,9 +2261,9 @@ pub mod test_helpers {
     pub fn read_sp_cache<D: DB, T: Storable<D>>(
         arena: &Arena<D>,
         key: &ArenaHash<D::Hasher>,
-    ) -> Option<Arc<T>> {
-        arena.read_sp_cache_locked::<T>(&arena.lock_sp_cache(), key)
-    }
+    ) -> Option<Arc<T>> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -8,31 +8,31 @@ pub trait FromField: Sized {
 }
 
 impl FromField for () {
-    fn from_field(_: &Field) -> Result<Self> {
-        Ok(())
-    }
+    fn from_field(_: &Field) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromField for Field {
-    fn from_field(field: &Field) -> Result<Self> {
-        Ok(field.clone())
-    }
+    fn from_field(field: &Field) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromField for syn::Type {
-    fn from_field(field: &Field) -> Result<Self> {
-        Ok(field.ty.clone())
-    }
+    fn from_field(field: &Field) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromField for syn::Visibility {
-    fn from_field(field: &Field) -> Result<Self> {
-        Ok(field.vis.clone())
-    }
+    fn from_field(field: &Field) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromField for Vec<syn::Attribute> {
-    fn from_field(field: &Field) -> Result<Self> {
-        Ok(field.attrs.clone())
-    }
+    fn from_field(field: &Field) -> Result<Self> { unreachable!() 
+
+}
 }

@@ -82,19 +82,19 @@ pub type Header = PseudoHeader<HeaderBody>;
 pub type MintedHeader<'a> = KeepRaw<'a, PseudoHeader<MintedHeaderBody<'a>>>;
 
 impl<'a> From<MintedHeader<'a>> for Header {
-    fn from(x: MintedHeader<'a>) -> Self {
-        let x = x.unwrap();
-        Self {
-            header_body: x.header_body.into(),
-            body_signature: x.body_signature,
-        }
-    }
+    fn from(x: MintedHeader<'a>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> From<MintedHeaderBody<'a>> for HeaderBody {
-    fn from(x: MintedHeaderBody<'a>) -> Self {
-        x.unwrap()
-    }
+    fn from(x: MintedHeaderBody<'a>) -> Self { unreachable!() 
+
+}
 }
 
 pub use crate::alonzo::Multiasset;
@@ -265,27 +265,27 @@ pub type TransactionBody = PseudoTransactionBody<TransactionOutput>;
 pub type MintedTransactionBody<'a> = PseudoTransactionBody<MintedTransactionOutput<'a>>;
 
 impl<'a> From<MintedTransactionBody<'a>> for TransactionBody {
-    fn from(value: MintedTransactionBody<'a>) -> Self {
-        Self {
-            inputs: value.inputs,
-            outputs: value.outputs.into_iter().map(|x| x.into()).collect(),
-            fee: value.fee,
-            ttl: value.ttl,
-            certificates: value.certificates,
-            withdrawals: value.withdrawals,
-            update: value.update,
-            auxiliary_data_hash: value.auxiliary_data_hash,
-            validity_interval_start: value.validity_interval_start,
-            mint: value.mint,
-            script_data_hash: value.script_data_hash,
-            collateral: value.collateral,
-            required_signers: value.required_signers,
-            network_id: value.network_id,
-            collateral_return: value.collateral_return.map(|x| x.into()),
-            total_collateral: value.total_collateral,
-            reference_inputs: value.reference_inputs,
-        }
-    }
+    fn from(value: MintedTransactionBody<'a>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub enum VrfDerivation {
@@ -296,24 +296,24 @@ pub enum VrfDerivation {
 pub fn derive_tagged_vrf_output(
     block_vrf_output_bytes: &[u8],
     derivation: VrfDerivation,
-) -> Vec<u8> {
-    let mut tagged_vrf: Vec<u8> = match derivation {
-        VrfDerivation::Leader => vec![0x4C_u8], /* "L" */
-        VrfDerivation::Nonce => vec![0x4E_u8],  /* "N" */
-    };
+) -> Vec<u8> { unreachable!() 
 
-    tagged_vrf.extend(block_vrf_output_bytes);
-    Hasher::<256>::hash(&tagged_vrf).to_vec()
+
+
+
+
+
+
 }
 
 impl HeaderBody {
-    pub fn leader_vrf_output(&self) -> Vec<u8> {
-        derive_tagged_vrf_output(&self.vrf_result.0, VrfDerivation::Leader)
-    }
+    pub fn leader_vrf_output(&self) -> Vec<u8> { unreachable!() 
 
-    pub fn nonce_vrf_output(&self) -> Vec<u8> {
-        derive_tagged_vrf_output(&self.vrf_result.0, VrfDerivation::Nonce)
-    }
+}
+
+    pub fn nonce_vrf_output(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -349,12 +349,12 @@ where
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            PseudoTransactionOutput::Legacy(x) => x.encode(e, ctx),
-            PseudoTransactionOutput::PostAlonzo(x) => x.encode(e, ctx),
-        }
-    }
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 pub type TransactionOutput = PseudoTransactionOutput<PostAlonzoTransactionOutput>;
@@ -363,12 +363,12 @@ pub type MintedTransactionOutput<'b> =
     PseudoTransactionOutput<MintedPostAlonzoTransactionOutput<'b>>;
 
 impl<'b> From<MintedTransactionOutput<'b>> for TransactionOutput {
-    fn from(value: MintedTransactionOutput<'b>) -> Self {
-        match value {
-            PseudoTransactionOutput::Legacy(x) => Self::Legacy(x),
-            PseudoTransactionOutput::PostAlonzo(x) => Self::PostAlonzo(x.into()),
-        }
-    }
+    fn from(value: MintedTransactionOutput<'b>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Encode, Decode, Debug, PartialEq, Eq, Clone)]
@@ -394,14 +394,14 @@ pub type MintedPostAlonzoTransactionOutput<'b> =
     PseudoPostAlonzoTransactionOutput<Value, MintedDatumOption<'b>, MintedScriptRef<'b>>;
 
 impl<'b> From<MintedPostAlonzoTransactionOutput<'b>> for PostAlonzoTransactionOutput {
-    fn from(value: MintedPostAlonzoTransactionOutput<'b>) -> Self {
-        Self {
-            address: value.address,
-            value: value.value,
-            datum_option: value.datum_option.map(|x| x.into()),
-            script_ref: value.script_ref.map(|x| CborWrap(x.unwrap().into())),
-        }
-    }
+    fn from(value: MintedPostAlonzoTransactionOutput<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 pub use crate::alonzo::VKeyWitness;
@@ -465,21 +465,21 @@ pub struct MintedWitnessSet<'b> {
 }
 
 impl<'b> From<MintedWitnessSet<'b>> for WitnessSet {
-    fn from(x: MintedWitnessSet<'b>) -> Self {
-        WitnessSet {
-            vkeywitness: x.vkeywitness,
-            native_script: x
-                .native_script
-                .map(|x| x.into_iter().map(|x| x.unwrap()).collect()),
-            bootstrap_witness: x.bootstrap_witness,
-            plutus_v1_script: x.plutus_v1_script,
-            plutus_data: x
-                .plutus_data
-                .map(|x| x.into_iter().map(|x| x.unwrap()).collect()),
-            redeemer: x.redeemer,
-            plutus_v2_script: x.plutus_v2_script,
-        }
-    }
+    fn from(x: MintedWitnessSet<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize, Encode, Decode, Debug, PartialEq, Clone)]
@@ -530,14 +530,14 @@ where
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Self::Hash(x) => e.encode_with((0, x), ctx)?,
-            Self::Data(x) => e.encode_with((1, x), ctx)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 pub type DatumOption = PseudoDatumOption<PlutusData>;
@@ -573,13 +573,13 @@ pub type ScriptRef = PseudoScript<NativeScript>;
 pub type MintedScriptRef<'b> = PseudoScript<KeepRaw<'b, NativeScript>>;
 
 impl<'b> From<MintedScriptRef<'b>> for ScriptRef {
-    fn from(value: MintedScriptRef<'b>) -> Self {
-        match value {
-            PseudoScript::NativeScript(x) => Self::NativeScript(x.unwrap()),
-            PseudoScript::PlutusV1Script(x) => Self::PlutusV1Script(x),
-            PseudoScript::PlutusV2Script(x) => Self::PlutusV2Script(x),
-        }
-    }
+    fn from(value: MintedScriptRef<'b>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b, C, T> minicbor::Decode<'b, C> for PseudoScript<T>
@@ -611,15 +611,15 @@ where
         &self,
         e: &mut minicbor::Encoder<W>,
         ctx: &mut C,
-    ) -> Result<(), minicbor::encode::Error<W::Error>> {
-        match self {
-            Self::NativeScript(x) => e.encode_with((0, x), ctx)?,
-            Self::PlutusV1Script(x) => e.encode_with((1, x), ctx)?,
-            Self::PlutusV2Script(x) => e.encode_with((2, x), ctx)?,
-        };
+    ) -> Result<(), minicbor::encode::Error<W::Error>> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+
+
+}
 }
 
 pub use crate::alonzo::AuxiliaryData;
@@ -660,35 +660,35 @@ pub type MintedBlock<'b> = PseudoBlock<
 >;
 
 impl<'b> From<MintedBlock<'b>> for Block {
-    fn from(x: MintedBlock<'b>) -> Self {
-        Block {
-            header: x.header.unwrap().into(),
-            transaction_bodies: MaybeIndefArray::Def(
-                x.transaction_bodies
-                    .iter()
-                    .cloned()
-                    .map(|x| x.unwrap())
-                    .map(TransactionBody::from)
-                    .collect(),
-            ),
-            transaction_witness_sets: MaybeIndefArray::Def(
-                x.transaction_witness_sets
-                    .iter()
-                    .cloned()
-                    .map(|x| x.unwrap())
-                    .map(WitnessSet::from)
-                    .collect(),
-            ),
-            auxiliary_data_set: x
-                .auxiliary_data_set
-                .to_vec()
-                .into_iter()
-                .map(|(k, v)| (k, v.unwrap()))
-                .collect::<Vec<_>>()
-                .into(),
-            invalid_transactions: x.invalid_transactions,
-        }
-    }
+    fn from(x: MintedBlock<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Serialize, Deserialize, Encode, Decode, Debug)]
@@ -720,14 +720,14 @@ pub type MintedTx<'b> = PseudoTx<
 >;
 
 impl<'b> From<MintedTx<'b>> for Tx {
-    fn from(x: MintedTx<'b>) -> Self {
-        Tx {
-            transaction_body: x.transaction_body.unwrap().into(),
-            transaction_witness_set: x.transaction_witness_set.unwrap().into(),
-            success: x.success,
-            auxiliary_data: x.auxiliary_data.map(|x| x.unwrap()),
-        }
-    }
+    fn from(x: MintedTx<'b>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -48,10 +48,10 @@ where
     DefaultAllocator: Allocator<D, D> + Allocator<D> + Allocator<DimDiff<D, U1>>,
 {
     /// Computes the Hessenberg decomposition using householder reflections.
-    pub fn new(hess: OMatrix<T, D, D>) -> Self {
-        let mut work = Matrix::zeros_generic(hess.shape_generic().0, Const::<1>);
-        Self::new_with_workspace(hess, &mut work)
-    }
+    pub fn new(hess: OMatrix<T, D, D>) -> Self { unreachable!() 
+
+
+}
 
     /// Computes the Hessenberg decomposition using householder reflections.
     ///
@@ -128,18 +128,18 @@ where
     /// This is less efficient than `.unpack_h()` as it allocates a new matrix.
     #[inline]
     #[must_use]
-    pub fn h(&self) -> OMatrix<T, D, D> {
-        let dim = self.hess.nrows();
-        let mut res = self.hess.clone();
-        res.fill_lower_triangle(T::zero(), 2);
-        res.view_mut((1, 0), (dim - 1, dim - 1))
-            .set_partial_diagonal(
-                self.subdiag
-                    .iter()
-                    .map(|e| T::from_real(e.clone().modulus())),
-            );
-        res
-    }
+    pub fn h(&self) -> OMatrix<T, D, D> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the orthogonal matrix `Q` of this decomposition.
     #[must_use]
@@ -148,7 +148,7 @@ where
     }
 
     #[doc(hidden)]
-    pub fn hess_internal(&self) -> &OMatrix<T, D, D> {
-        &self.hess
-    }
+    pub fn hess_internal(&self) -> &OMatrix<T, D, D> { unreachable!() 
+
+}
 }

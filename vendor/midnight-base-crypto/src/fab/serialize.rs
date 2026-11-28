@@ -157,14 +157,14 @@ impl Deserializable for Value {
 }
 
 /// Returns integer's size.
-pub fn int_size(int: usize) -> usize {
-    match int {
-        0x00..=0xff => 1,
-        0x100..=0xffff => 2,
-        0x10000..=0xffffff => 3,
-        0x1000000..=0xffffffff => 4,
-        _ => unreachable!("invalid fab length"),
-    }
+pub fn int_size(int: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl Serializable for Alignment {
@@ -364,10 +364,10 @@ impl Serializable for AlignmentAtom {
 randomised_serialization_test!(AlignmentAtom);
 
 impl Deserializable for AlignmentAtom {
-    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> Result<Self, std::io::Error> {
-        let (x, y, int) = read_flagged_int(reader)?;
-        AlignmentAtom::deserialize_with_flagged_int(x, y, int, reader)
-    }
+    fn deserialize(reader: &mut impl Read, _recursion_depth: u32) -> Result<Self, std::io::Error> { unreachable!() 
+
+
+}
 }
 
 impl Alignment {

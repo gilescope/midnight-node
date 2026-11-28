@@ -90,9 +90,9 @@ where
     type Output = T;
 
     #[inline]
-    fn index(&self, ij: (usize, usize)) -> &T {
-        self.matrix().index(ij)
-    }
+    fn index(&self, ij: (usize, usize)) -> &T { unreachable!() 
+
+}
 }
 
 // Only general transformations are mutably indexable.
@@ -102,9 +102,9 @@ where
     DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
 {
     #[inline]
-    fn index_mut(&mut self, ij: (usize, usize)) -> &mut T {
-        self.matrix_mut().index_mut(ij)
-    }
+    fn index_mut(&mut self, ij: (usize, usize)) -> &mut T { unreachable!() 
+
+}
 }
 
 // Transform × Vector

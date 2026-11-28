@@ -14,32 +14,32 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        OVector::splat(val.vector).into()
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        self.vector.extract(i).into()
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        self.vector.extract_unchecked(i).into()
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.vector.replace(i, val.vector)
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.vector.replace_unchecked(i, val.vector)
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        self.vector.select(cond, other.vector).into()
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }

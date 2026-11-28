@@ -22,43 +22,43 @@ use crate::Errors;
 /// lets the input pass through as-is (for call site convenience).
 ///
 /// The output of this function is to be passed to [`Uts46::process`].
-fn map_transitional(domain: &str, transitional: bool) -> Cow<'_, str> {
-    if !transitional {
-        return Cow::Borrowed(domain);
-    }
-    let mut chars = domain.chars();
-    loop {
-        let prev = chars.clone();
-        if let Some(c) = chars.next() {
-            match c {
-                'ß' | 'ẞ' | 'ς' | '\u{200C}' | '\u{200D}' => {
-                    let mut s = String::with_capacity(domain.len());
-                    let tail = prev.as_str();
-                    let head = &domain[..domain.len() - tail.len()];
-                    s.push_str(head);
-                    for c in tail.chars() {
-                        match c {
-                            'ß' | 'ẞ' => {
-                                s.push_str("ss");
-                            }
-                            'ς' => {
-                                s.push('σ');
-                            }
-                            '\u{200C}' | '\u{200D}' => {}
-                            _ => {
-                                s.push(c);
-                            }
-                        }
-                    }
-                    return Cow::Owned(s);
-                }
-                _ => {}
-            }
-        } else {
-            break;
-        }
-    }
-    Cow::Borrowed(domain)
+fn map_transitional(domain: &str, transitional: bool) -> Cow<'_, str> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Deprecated. Use the crate-top-level functions or [`Uts46`].
@@ -69,63 +69,63 @@ pub struct Idna {
 }
 
 impl Idna {
-    pub fn new(config: Config) -> Self {
-        Self { config }
-    }
+    pub fn new(config: Config) -> Self { unreachable!() 
+
+}
 
     /// [UTS 46 ToASCII](http://www.unicode.org/reports/tr46/#ToASCII)
     #[allow(clippy::wrong_self_convention)] // Retain old weirdness in deprecated API
-    pub fn to_ascii(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> {
-        let mapped = map_transitional(domain, self.config.transitional_processing);
-        match Uts46::new().process(
-            mapped.as_bytes(),
-            self.config.deny_list(),
-            self.config.hyphens(),
-            ErrorPolicy::FailFast, // Old code did not appear to expect the output to be useful in the error case.
-            |_, _, _| false,
-            out,
-            None,
-        ) {
-            Ok(ProcessingSuccess::Passthrough) => {
-                if self.config.verify_dns_length && !verify_dns_length(&mapped, true) {
-                    return Err(crate::Errors::default());
-                }
-                out.push_str(&mapped);
-                Ok(())
-            }
-            Ok(ProcessingSuccess::WroteToSink) => {
-                if self.config.verify_dns_length && !verify_dns_length(out, true) {
-                    return Err(crate::Errors::default());
-                }
-                Ok(())
-            }
-            Err(ProcessingError::ValidityError) => Err(crate::Errors::default()),
-            Err(ProcessingError::SinkError) => unreachable!(),
-        }
-    }
+    pub fn to_ascii(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// [UTS 46 ToUnicode](http://www.unicode.org/reports/tr46/#ToUnicode)
     #[allow(clippy::wrong_self_convention)] // Retain old weirdness in deprecated API
-    pub fn to_unicode(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> {
-        let mapped = map_transitional(domain, self.config.transitional_processing);
-        match Uts46::new().process(
-            mapped.as_bytes(),
-            self.config.deny_list(),
-            self.config.hyphens(),
-            ErrorPolicy::MarkErrors,
-            |_, _, _| true,
-            out,
-            None,
-        ) {
-            Ok(ProcessingSuccess::Passthrough) => {
-                out.push_str(&mapped);
-                Ok(())
-            }
-            Ok(ProcessingSuccess::WroteToSink) => Ok(()),
-            Err(ProcessingError::ValidityError) => Err(crate::Errors::default()),
-            Err(ProcessingError::SinkError) => unreachable!(),
-        }
-    }
+    pub fn to_unicode(&mut self, domain: &str, out: &mut String) -> Result<(), Errors> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Deprecated configuration API.
@@ -141,15 +141,15 @@ pub struct Config {
 
 /// The defaults are that of _beStrict=false_ in the [WHATWG URL Standard](https://url.spec.whatwg.org/#idna)
 impl Default for Config {
-    fn default() -> Self {
-        Self {
-            use_std3_ascii_rules: false,
-            transitional_processing: false,
-            check_hyphens: false,
-            // Only use for to_ascii, not to_unicode
-            verify_dns_length: false,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Config {
@@ -159,20 +159,20 @@ impl Config {
     ///
     /// Note that `true` rejects pseudo-hosts used by various TXT record-based protocols.
     #[inline]
-    pub fn use_std3_ascii_rules(mut self, value: bool) -> Self {
-        self.use_std3_ascii_rules = value;
-        self
-    }
+    pub fn use_std3_ascii_rules(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Whether to enable (deprecated) transitional processing.
     ///
     /// Note that Firefox, Safari, and Chrome do not use transitional
     /// processing.
     #[inline]
-    pub fn transitional_processing(mut self, value: bool) -> Self {
-        self.transitional_processing = value;
-        self
-    }
+    pub fn transitional_processing(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Whether the _VerifyDNSLength_ operation should be performed
     /// by `to_ascii`.
@@ -180,10 +180,10 @@ impl Config {
     /// For compatibility with previous behavior, even when set to `true`,
     /// the trailing root label dot is allowed contrary to the spec.
     #[inline]
-    pub fn verify_dns_length(mut self, value: bool) -> Self {
-        self.verify_dns_length = value;
-        self
-    }
+    pub fn verify_dns_length(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Whether to enforce STD3 rules for hyphen placement.
     ///
@@ -196,10 +196,10 @@ impl Config {
     ///
     /// Note that `true` rejects real-world names, including some GitHub user pages.
     #[inline]
-    pub fn check_hyphens(mut self, value: bool) -> Self {
-        self.check_hyphens = value;
-        self
-    }
+    pub fn check_hyphens(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Obsolete method retained to ease migration. The argument must be `false`.
     ///
@@ -208,41 +208,41 @@ impl Config {
     /// If the argument is `true`.
     #[inline]
     #[allow(unused_mut)]
-    pub fn use_idna_2008_rules(mut self, value: bool) -> Self {
-        assert!(!value, "IDNA 2008 rules are no longer supported");
-        self
-    }
+    pub fn use_idna_2008_rules(mut self, value: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Compute the deny list
-    fn deny_list(&self) -> AsciiDenyList {
-        if self.use_std3_ascii_rules {
-            AsciiDenyList::STD3
-        } else {
-            AsciiDenyList::EMPTY
-        }
-    }
+    fn deny_list(&self) -> AsciiDenyList { unreachable!() 
+
+
+
+
+
+}
 
     /// Compute the hyphen mode
-    fn hyphens(&self) -> Hyphens {
-        if self.check_hyphens {
-            Hyphens::CheckFirstLast
-        } else {
-            Hyphens::Allow
-        }
-    }
+    fn hyphens(&self) -> Hyphens { unreachable!() 
+
+
+
+
+
+}
 
     /// [UTS 46 ToASCII](http://www.unicode.org/reports/tr46/#ToASCII)
-    pub fn to_ascii(self, domain: &str) -> Result<String, Errors> {
-        let mut result = String::with_capacity(domain.len());
-        let mut codec = Idna::new(self);
-        codec.to_ascii(domain, &mut result).map(|()| result)
-    }
+    pub fn to_ascii(self, domain: &str) -> Result<String, Errors> { unreachable!() 
+
+
+
+}
 
     /// [UTS 46 ToUnicode](http://www.unicode.org/reports/tr46/#ToUnicode)
-    pub fn to_unicode(self, domain: &str) -> (String, Result<(), Errors>) {
-        let mut codec = Idna::new(self);
-        let mut out = String::with_capacity(domain.len());
-        let result = codec.to_unicode(domain, &mut out);
-        (out, result)
-    }
+    pub fn to_unicode(self, domain: &str) -> (String, Result<(), Errors>) { unreachable!() 
+
+
+
+
+}
 }

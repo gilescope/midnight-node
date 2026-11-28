@@ -69,10 +69,10 @@ pub struct CaptureConnection {
 /// client.request(request).await.expect("request failed");
 /// # }
 /// ```
-pub fn capture_connection<B>(request: &mut Request<B>) -> CaptureConnection {
-    let (tx, rx) = CaptureConnection::new();
-    request.extensions_mut().insert(tx);
-    rx
+pub fn capture_connection<B>(request: &mut Request<B>) -> CaptureConnection { unreachable!() 
+
+
+
 }
 
 /// TxSide for [`CaptureConnection`]
@@ -91,13 +91,13 @@ impl CaptureConnectionExtension {
 
 impl CaptureConnection {
     /// Internal API to create the tx and rx half of [`CaptureConnection`]
-    pub(crate) fn new() -> (CaptureConnectionExtension, Self) {
-        let (tx, rx) = watch::channel(None);
-        (
-            CaptureConnectionExtension { tx: Arc::new(tx) },
-            CaptureConnection { rx },
-        )
-    }
+    pub(crate) fn new() -> (CaptureConnectionExtension, Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Retrieve the connection metadata, if available
     pub fn connection_metadata(&self) -> impl Deref<Target = Option<Connected>> + '_ {

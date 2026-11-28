@@ -95,10 +95,10 @@ impl<T: Scalar + hash::Hash, R: hash::Hash, const D: usize> hash::Hash for Isome
 where
     Owned<T, Const<D>>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.translation.hash(state);
-        self.rotation.hash(state);
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -135,12 +135,12 @@ impl<T: Scalar, R: AbstractRotation<T, D>, const D: usize> Isometry<T, R, D> {
     /// assert_relative_eq!(iso * Point3::new(1.0, 2.0, 3.0), Point3::new(-1.0, 2.0, 0.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn from_parts(translation: Translation<T, D>, rotation: R) -> Self {
-        Self {
-            rotation,
-            translation,
-        }
-    }
+    pub fn from_parts(translation: Translation<T, D>, rotation: R) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Inversion and in-place composition
@@ -163,11 +163,11 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use inverse_mut()?"]
-    pub fn inverse(&self) -> Self {
-        let mut res = self.clone();
-        res.inverse_mut();
-        res
-    }
+    pub fn inverse(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Inverts `self` in-place.
     ///
@@ -184,11 +184,11 @@ where
     /// assert_eq!(iso * transformed_pt, pt);
     /// ```
     #[inline]
-    pub fn inverse_mut(&mut self) {
-        self.rotation.inverse_mut();
-        self.translation.inverse_mut();
-        self.translation.vector = self.rotation.transform_vector(&self.translation.vector);
-    }
+    pub fn inverse_mut(&mut self) { unreachable!() 
+
+
+
+}
 
     /// Computes `self.inverse() * rhs` in a more efficient way.
     ///
@@ -204,14 +204,14 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inv_mul(&self, rhs: &Isometry<T, R, D>) -> Self {
-        let inv_rot1 = self.rotation.inverse();
-        let tr_12 = &rhs.translation.vector - &self.translation.vector;
-        Isometry::from_parts(
-            inv_rot1.transform_vector(&tr_12).into(),
-            inv_rot1 * rhs.rotation.clone(),
-        )
-    }
+    pub fn inv_mul(&self, rhs: &Isometry<T, R, D>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Appends to `self` the given translation in-place.
     ///
@@ -228,9 +228,9 @@ where
     /// assert_eq!(iso.translation, Translation2::new(4.0, 6.0));
     /// ```
     #[inline]
-    pub fn append_translation_mut(&mut self, t: &Translation<T, D>) {
-        self.translation.vector += &t.vector
-    }
+    pub fn append_translation_mut(&mut self, t: &Translation<T, D>) { unreachable!() 
+
+}
 
     /// Appends to `self` the given rotation in-place.
     ///
@@ -248,10 +248,10 @@ where
     /// assert_relative_eq!(iso, Isometry2::new(Vector2::new(-2.0, 1.0), f32::consts::PI * 2.0 / 3.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn append_rotation_mut(&mut self, r: &R) {
-        self.rotation = r.clone() * self.rotation.clone();
-        self.translation.vector = r.transform_vector(&self.translation.vector);
-    }
+    pub fn append_rotation_mut(&mut self, r: &R) { unreachable!() 
+
+
+}
 
     /// Appends in-place to `self` a rotation centered at the point `p`, i.e., the rotation that
     /// lets `p` invariant.
@@ -270,11 +270,11 @@ where
     /// assert_relative_eq!(iso * pt, Point2::new(-2.0, 0.0), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn append_rotation_wrt_point_mut(&mut self, r: &R, p: &Point<T, D>) {
-        self.translation.vector -= &p.coords;
-        self.append_rotation_mut(r);
-        self.translation.vector += &p.coords;
-    }
+    pub fn append_rotation_wrt_point_mut(&mut self, r: &R, p: &Point<T, D>) { unreachable!() 
+
+
+
+}
 
     /// Appends in-place to `self` a rotation centered at the point with coordinates
     /// `self.translation`.
@@ -293,9 +293,9 @@ where
     /// assert_eq!(iso.rotation, UnitComplex::new(f32::consts::PI));
     /// ```
     #[inline]
-    pub fn append_rotation_wrt_center_mut(&mut self, r: &R) {
-        self.rotation = r.clone() * self.rotation.clone();
-    }
+    pub fn append_rotation_wrt_center_mut(&mut self, r: &R) { unreachable!() 
+
+}
 }
 
 /// # Transformation of a vector or a point
@@ -322,9 +322,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Transform the given vector by this isometry, ignoring the translation
     /// component of the isometry.
@@ -346,9 +346,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     /// Transform the given point by the inverse of this isometry. This may be
     /// less expensive than computing the entire isometry inverse and then
@@ -369,10 +369,10 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self.rotation
-            .inverse_transform_point(&(pt - &self.translation.vector))
-    }
+    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+
+}
 
     /// Transform the given vector by the inverse of this isometry, ignoring the
     /// translation component of the isometry. This may be
@@ -394,9 +394,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self.rotation.inverse_transform_vector(v)
-    }
+    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     /// Transform the given unit vector by the inverse of this isometry, ignoring the
     /// translation component of the isometry. This may be
@@ -418,9 +418,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> {
-        self.rotation.inverse_transform_unit_vector(v)
-    }
+    pub fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> { unreachable!() 
+
+}
 }
 
 // NOTE: we don't require `R: Rotation<...>` here because this is not useful for the implementation
@@ -453,13 +453,13 @@ impl<T: SimdRealField, R, const D: usize> Isometry<T, R, D> {
         Const<D>: DimNameAdd<U1>,
         R: SubsetOf<OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    {
-        let mut res: OMatrix<T, _, _> = crate::convert_ref(&self.rotation);
-        res.fixed_view_mut::<D, 1>(0, D)
-            .copy_from(&self.translation.vector);
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+}
 
     /// Converts this isometry into its equivalent homogeneous transformation matrix.
     ///
@@ -485,9 +485,9 @@ impl<T: SimdRealField, R, const D: usize> Isometry<T, R, D> {
         Const<D>: DimNameAdd<U1>,
         R: SubsetOf<OMatrix<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    {
-        self.to_homogeneous()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField, R, const D: usize> Eq for Isometry<T, R, D> where
@@ -500,9 +500,9 @@ where
     R: AbstractRotation<T, D> + PartialEq,
 {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.translation == right.translation && self.rotation == right.rotation
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField, R, const D: usize> AbsDiffEq for Isometry<T, R, D>
@@ -513,16 +513,16 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.translation
-            .abs_diff_eq(&other.translation, epsilon.clone())
-            && self.rotation.abs_diff_eq(&other.rotation, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T: RealField, R, const D: usize> RelativeEq for Isometry<T, R, D>
@@ -531,9 +531,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -541,13 +541,13 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.translation
-            .relative_eq(&other.translation, epsilon.clone(), max_relative.clone())
-            && self
-                .rotation
-                .relative_eq(&other.rotation, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: RealField, R, const D: usize> UlpsEq for Isometry<T, R, D>
@@ -556,16 +556,16 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.translation
-            .ulps_eq(&other.translation, epsilon.clone(), max_ulps)
-            && self.rotation.ulps_eq(&other.rotation, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /*
@@ -577,12 +577,12 @@ impl<T: RealField + fmt::Display, R, const D: usize> fmt::Display for Isometry<T
 where
     R: fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let precision = f.precision().unwrap_or(3);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        writeln!(f, "Isometry {{")?;
-        write!(f, "{:.*}", precision, self.translation)?;
-        write!(f, "{:.*}", precision, self.rotation)?;
-        writeln!(f, "}}")
-    }
+
+
+
+
+
+}
 }

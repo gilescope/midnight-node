@@ -80,171 +80,171 @@ pub enum AssetInstance {
 
 impl TryFrom<NewAssetInstance> for AssetInstance {
 	type Error = ();
-	fn try_from(value: NewAssetInstance) -> Result<Self, Self::Error> {
-		use NewAssetInstance::*;
-		Ok(match value {
-			Undefined => Self::Undefined,
-			Index(n) => Self::Index(n),
-			Array4(n) => Self::Array4(n),
-			Array8(n) => Self::Array8(n),
-			Array16(n) => Self::Array16(n),
-			Array32(n) => Self::Array32(n),
-		})
-	}
+	fn try_from(value: NewAssetInstance) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<()> for AssetInstance {
-	fn from(_: ()) -> Self {
-		Self::Undefined
-	}
+	fn from(_: ()) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 4]> for AssetInstance {
-	fn from(x: [u8; 4]) -> Self {
-		Self::Array4(x)
-	}
+	fn from(x: [u8; 4]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 8]> for AssetInstance {
-	fn from(x: [u8; 8]) -> Self {
-		Self::Array8(x)
-	}
+	fn from(x: [u8; 8]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 16]> for AssetInstance {
-	fn from(x: [u8; 16]) -> Self {
-		Self::Array16(x)
-	}
+	fn from(x: [u8; 16]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for AssetInstance {
-	fn from(x: [u8; 32]) -> Self {
-		Self::Array32(x)
-	}
+	fn from(x: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u8> for AssetInstance {
-	fn from(x: u8) -> Self {
-		Self::Index(x as u128)
-	}
+	fn from(x: u8) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u16> for AssetInstance {
-	fn from(x: u16) -> Self {
-		Self::Index(x as u128)
-	}
+	fn from(x: u16) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u32> for AssetInstance {
-	fn from(x: u32) -> Self {
-		Self::Index(x as u128)
-	}
+	fn from(x: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for AssetInstance {
-	fn from(x: u64) -> Self {
-		Self::Index(x as u128)
-	}
+	fn from(x: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<AssetInstance> for () {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Undefined => Ok(()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for [u8; 4] {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Array4(x) => Ok(x),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for [u8; 8] {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Array8(x) => Ok(x),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for [u8; 16] {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Array16(x) => Ok(x),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for [u8; 32] {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Array32(x) => Ok(x),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for u8 {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Index(x) => x.try_into().map_err(|_| ()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for u16 {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Index(x) => x.try_into().map_err(|_| ()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for u32 {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Index(x) => x.try_into().map_err(|_| ()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for u64 {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Index(x) => x.try_into().map_err(|_| ()),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<AssetInstance> for u128 {
 	type Error = ();
-	fn try_from(x: AssetInstance) -> Result<Self, ()> {
-		match x {
-			AssetInstance::Index(x) => Ok(x),
-			_ => Err(()),
-		}
-	}
+	fn try_from(x: AssetInstance) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Classification of whether an asset is fungible or not, along with a mandatory amount or
@@ -280,54 +280,54 @@ enum UncheckedFungibility {
 }
 
 impl Decode for Fungibility {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		match UncheckedFungibility::decode(input)? {
-			UncheckedFungibility::Fungible(a) if a != 0 => Ok(Self::Fungible(a)),
-			UncheckedFungibility::NonFungible(i) => Ok(Self::NonFungible(i)),
-			UncheckedFungibility::Fungible(_) => {
-				Err("Fungible asset of zero amount is not allowed".into())
-			},
-		}
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Fungibility {
-	pub fn is_kind(&self, w: WildFungibility) -> bool {
-		use Fungibility::*;
-		use WildFungibility::{Fungible as WildFungible, NonFungible as WildNonFungible};
-		matches!((self, w), (Fungible(_), WildFungible) | (NonFungible(_), WildNonFungible))
-	}
+	pub fn is_kind(&self, w: WildFungibility) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl From<i32> for Fungibility {
-	fn from(amount: i32) -> Fungibility {
-		debug_assert_ne!(amount, 0);
-		Fungibility::Fungible(amount as u128)
-	}
+	fn from(amount: i32) -> Fungibility { unreachable!() 
+
+
+}
 }
 
 impl From<u128> for Fungibility {
-	fn from(amount: u128) -> Fungibility {
-		debug_assert_ne!(amount, 0);
-		Fungibility::Fungible(amount)
-	}
+	fn from(amount: u128) -> Fungibility { unreachable!() 
+
+
+}
 }
 
 impl<T: Into<AssetInstance>> From<T> for Fungibility {
-	fn from(instance: T) -> Fungibility {
-		Fungibility::NonFungible(instance.into())
-	}
+	fn from(instance: T) -> Fungibility { unreachable!() 
+
+}
 }
 
 impl TryFrom<NewFungibility> for Fungibility {
 	type Error = ();
-	fn try_from(value: NewFungibility) -> Result<Self, Self::Error> {
-		use NewFungibility::*;
-		Ok(match value {
-			Fungible(n) => Self::Fungible(n),
-			NonFungible(i) => Self::NonFungible(i.try_into()?),
-		})
-	}
+	fn try_from(value: NewFungibility) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Classification of whether an asset is fungible or not.
@@ -358,13 +358,13 @@ pub enum WildFungibility {
 
 impl TryFrom<NewWildFungibility> for WildFungibility {
 	type Error = ();
-	fn try_from(value: NewWildFungibility) -> Result<Self, Self::Error> {
-		use NewWildFungibility::*;
-		Ok(match value {
-			Fungible => Self::Fungible,
-			NonFungible => Self::NonFungible,
-		})
-	}
+	fn try_from(value: NewWildFungibility) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Classification of an asset being concrete or abstract.
@@ -395,32 +395,32 @@ pub enum AssetId {
 }
 
 impl<T: Into<MultiLocation>> From<T> for AssetId {
-	fn from(x: T) -> Self {
-		Self::Concrete(x.into())
-	}
+	fn from(x: T) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for AssetId {
-	fn from(x: [u8; 32]) -> Self {
-		Self::Abstract(x)
-	}
+	fn from(x: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<NewAssetId> for AssetId {
 	type Error = ();
-	fn try_from(new: NewAssetId) -> Result<Self, Self::Error> {
-		Ok(Self::Concrete(new.0.try_into()?))
-	}
+	fn try_from(new: NewAssetId) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl AssetId {
 	/// Prepend a `MultiLocation` to a concrete asset, giving it a new root location.
-	pub fn prepend_with(&mut self, prepend: &MultiLocation) -> Result<(), ()> {
-		if let AssetId::Concrete(ref mut l) = self {
-			l.prepend_with(*prepend).map_err(|_| ())?;
-		}
-		Ok(())
-	}
+	pub fn prepend_with(&mut self, prepend: &MultiLocation) -> Result<(), ()> { unreachable!() 
+
+
+
+
+}
 
 	/// Mutate the asset to represent the same value from the perspective of a new `target`
 	/// location. The local chain's location is provided in `context`.
@@ -428,24 +428,24 @@ impl AssetId {
 		&mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<(), ()> {
-		if let AssetId::Concrete(ref mut l) = self {
-			l.reanchor(target, context)?;
-		}
-		Ok(())
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+}
 
 	/// Use the value of `self` along with a `fun` fungibility specifier to create the corresponding
 	/// `MultiAsset` value.
-	pub fn into_multiasset(self, fun: Fungibility) -> MultiAsset {
-		MultiAsset { fun, id: self }
-	}
+	pub fn into_multiasset(self, fun: Fungibility) -> MultiAsset { unreachable!() 
+
+}
 
 	/// Use the value of `self` along with a `fun` fungibility specifier to create the corresponding
 	/// `WildMultiAsset` wildcard (`AllOf`) value.
-	pub fn into_wild(self, fun: WildFungibility) -> WildMultiAsset {
-		WildMultiAsset::AllOf { fun, id: self }
-	}
+	pub fn into_wild(self, fun: WildFungibility) -> WildMultiAsset { unreachable!() 
+
+}
 }
 
 /// Either an amount of a single fungible asset, or a single well-identified non-fungible asset.
@@ -473,42 +473,42 @@ pub struct MultiAsset {
 }
 
 impl PartialOrd for MultiAsset {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for MultiAsset {
-	fn cmp(&self, other: &Self) -> Ordering {
-		match (&self.fun, &other.fun) {
-			(Fungibility::Fungible(..), Fungibility::NonFungible(..)) => Ordering::Less,
-			(Fungibility::NonFungible(..), Fungibility::Fungible(..)) => Ordering::Greater,
-			_ => (&self.id, &self.fun).cmp(&(&other.id, &other.fun)),
-		}
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Into<AssetId>, B: Into<Fungibility>> From<(A, B)> for MultiAsset {
-	fn from((id, fun): (A, B)) -> MultiAsset {
-		MultiAsset { fun: fun.into(), id: id.into() }
-	}
+	fn from((id, fun): (A, B)) -> MultiAsset { unreachable!() 
+
+}
 }
 
 impl MultiAsset {
-	pub fn is_fungible(&self, maybe_id: Option<AssetId>) -> bool {
-		use Fungibility::*;
-		matches!(self.fun, Fungible(..)) && maybe_id.map_or(true, |i| i == self.id)
-	}
+	pub fn is_fungible(&self, maybe_id: Option<AssetId>) -> bool { unreachable!() 
 
-	pub fn is_non_fungible(&self, maybe_id: Option<AssetId>) -> bool {
-		use Fungibility::*;
-		matches!(self.fun, NonFungible(..)) && maybe_id.map_or(true, |i| i == self.id)
-	}
+
+}
+
+	pub fn is_non_fungible(&self, maybe_id: Option<AssetId>) -> bool { unreachable!() 
+
+
+}
 
 	/// Prepend a `MultiLocation` to a concrete asset, giving it a new root location.
-	pub fn prepend_with(&mut self, prepend: &MultiLocation) -> Result<(), ()> {
-		self.id.prepend_with(prepend)
-	}
+	pub fn prepend_with(&mut self, prepend: &MultiLocation) -> Result<(), ()> { unreachable!() 
+
+}
 
 	/// Mutate the location of the asset identifier if concrete, giving it the same location
 	/// relative to a `target` context. The local context is provided as `context`.
@@ -516,9 +516,9 @@ impl MultiAsset {
 		&mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<(), ()> {
-		self.id.reanchor(target, context)
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+}
 
 	/// Mutate the location of the asset identifier if concrete, giving it the same location
 	/// relative to a `target` context. The local context is provided as `context`.
@@ -526,30 +526,30 @@ impl MultiAsset {
 		mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<Self, ()> {
-		self.id.reanchor(target, context)?;
-		Ok(self)
-	}
+	) -> Result<Self, ()> { unreachable!() 
+
+
+}
 
 	/// Returns true if `self` is a super-set of the given `inner` asset.
-	pub fn contains(&self, inner: &MultiAsset) -> bool {
-		use Fungibility::*;
-		if self.id == inner.id {
-			match (&self.fun, &inner.fun) {
-				(Fungible(a), Fungible(i)) if a >= i => return true,
-				(NonFungible(a), NonFungible(i)) if a == i => return true,
-				_ => (),
-			}
-		}
-		false
-	}
+	pub fn contains(&self, inner: &MultiAsset) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<NewMultiAsset> for MultiAsset {
 	type Error = ();
-	fn try_from(new: NewMultiAsset) -> Result<Self, Self::Error> {
-		Ok(Self { id: new.id.try_into()?, fun: new.fun.try_into()? })
-	}
+	fn try_from(new: NewMultiAsset) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// A `Vec` of `MultiAsset`s.
@@ -581,78 +581,78 @@ pub struct MultiAssets(Vec<MultiAsset>);
 pub const MAX_ITEMS_IN_MULTIASSETS: usize = 20;
 
 impl MaxEncodedLen for MultiAssets {
-	fn max_encoded_len() -> usize {
-		MultiAsset::max_encoded_len() * MAX_ITEMS_IN_MULTIASSETS
-	}
+	fn max_encoded_len() -> usize { unreachable!() 
+
+}
 }
 
 impl Decode for MultiAssets {
-	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> {
-		let bounded_instructions =
-			BoundedVec::<MultiAsset, ConstU32<{ MAX_ITEMS_IN_MULTIASSETS as u32 }>>::decode(input)?;
-		Self::from_sorted_and_deduplicated(bounded_instructions.into_inner())
-			.map_err(|()| "Out of order".into())
-	}
+	fn decode<I: codec::Input>(input: &mut I) -> Result<Self, codec::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<NewMultiAssets> for MultiAssets {
 	type Error = ();
-	fn try_from(new: NewMultiAssets) -> Result<Self, Self::Error> {
-		let v = new
-			.into_inner()
-			.into_iter()
-			.map(MultiAsset::try_from)
-			.collect::<Result<Vec<_>, ()>>()?;
-		Ok(MultiAssets(v))
-	}
+	fn try_from(new: NewMultiAssets) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<Vec<MultiAsset>> for MultiAssets {
-	fn from(mut assets: Vec<MultiAsset>) -> Self {
-		let mut res = Vec::with_capacity(assets.len());
-		if !assets.is_empty() {
-			assets.sort();
-			let mut iter = assets.into_iter();
-			if let Some(first) = iter.next() {
-				let last = iter.fold(first, |a, b| -> MultiAsset {
-					match (a, b) {
-						(
-							MultiAsset { fun: Fungibility::Fungible(a_amount), id: a_id },
-							MultiAsset { fun: Fungibility::Fungible(b_amount), id: b_id },
-						) if a_id == b_id => MultiAsset {
-							id: a_id,
-							fun: Fungibility::Fungible(a_amount.saturating_add(b_amount)),
-						},
-						(
-							MultiAsset { fun: Fungibility::NonFungible(a_instance), id: a_id },
-							MultiAsset { fun: Fungibility::NonFungible(b_instance), id: b_id },
-						) if a_id == b_id && a_instance == b_instance => {
-							MultiAsset { fun: Fungibility::NonFungible(a_instance), id: a_id }
-						},
-						(to_push, to_remember) => {
-							res.push(to_push);
-							to_remember
-						},
-					}
-				});
-				res.push(last);
-			}
-		}
-		Self(res)
-	}
+	fn from(mut assets: Vec<MultiAsset>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Into<MultiAsset>> From<T> for MultiAssets {
-	fn from(x: T) -> Self {
-		Self(vec![x.into()])
-	}
+	fn from(x: T) -> Self { unreachable!() 
+
+}
 }
 
 impl MultiAssets {
 	/// A new (empty) value.
-	pub fn new() -> Self {
-		Self(Vec::new())
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Create a new instance of `MultiAssets` from a `Vec<MultiAsset>` whose contents are sorted
 	/// and which contain no duplicates.
@@ -660,19 +660,19 @@ impl MultiAssets {
 	/// Returns `Ok` if the operation succeeds and `Err` if `r` is out of order or had duplicates.
 	/// If you can't guarantee that `r` is sorted and deduplicated, then use
 	/// `From::<Vec<MultiAsset>>::from` which is infallible.
-	pub fn from_sorted_and_deduplicated(r: Vec<MultiAsset>) -> Result<Self, ()> {
-		if r.is_empty() {
-			return Ok(Self(Vec::new()));
-		}
-		r.iter().skip(1).try_fold(&r[0], |a, b| -> Result<&MultiAsset, ()> {
-			if a.id < b.id || a < b && (a.is_non_fungible(None) || b.is_non_fungible(None)) {
-				Ok(b)
-			} else {
-				Err(())
-			}
-		})?;
-		Ok(Self(r))
-	}
+	pub fn from_sorted_and_deduplicated(r: Vec<MultiAsset>) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Create a new instance of `MultiAssets` from a `Vec<MultiAsset>` whose contents are sorted
 	/// and which contain no duplicates.
@@ -699,62 +699,62 @@ impl MultiAssets {
 
 	/// Add some asset onto the list, saturating. This is quite a laborious operation since it
 	/// maintains the ordering.
-	pub fn push(&mut self, a: MultiAsset) {
-		for asset in self.0.iter_mut().filter(|x| x.id == a.id) {
-			match (&a.fun, &mut asset.fun) {
-				(Fungibility::Fungible(amount), Fungibility::Fungible(balance)) => {
-					*balance = balance.saturating_add(*amount);
-					return;
-				},
-				(Fungibility::NonFungible(inst1), Fungibility::NonFungible(inst2))
-					if inst1 == inst2 =>
-				{
-					return
-				},
-				_ => (),
-			}
-		}
-		self.0.push(a);
-		self.0.sort();
-	}
+	pub fn push(&mut self, a: MultiAsset) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if this definitely represents no asset.
-	pub fn is_none(&self) -> bool {
-		self.0.is_empty()
-	}
+	pub fn is_none(&self) -> bool { unreachable!() 
+
+}
 
 	/// Returns true if `self` is a super-set of the given `inner` asset.
-	pub fn contains(&self, inner: &MultiAsset) -> bool {
-		self.0.iter().any(|i| i.contains(inner))
-	}
+	pub fn contains(&self, inner: &MultiAsset) -> bool { unreachable!() 
+
+}
 
 	/// Consume `self` and return the inner vec.
 	#[deprecated = "Use `into_inner()` instead"]
-	pub fn drain(self) -> Vec<MultiAsset> {
-		self.0
-	}
+	pub fn drain(self) -> Vec<MultiAsset> { unreachable!() 
+
+}
 
 	/// Consume `self` and return the inner vec.
-	pub fn into_inner(self) -> Vec<MultiAsset> {
-		self.0
-	}
+	pub fn into_inner(self) -> Vec<MultiAsset> { unreachable!() 
+
+}
 
 	/// Return a reference to the inner vec.
-	pub fn inner(&self) -> &Vec<MultiAsset> {
-		&self.0
-	}
+	pub fn inner(&self) -> &Vec<MultiAsset> { unreachable!() 
+
+}
 
 	/// Return the number of distinct asset instances contained.
-	pub fn len(&self) -> usize {
-		self.0.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Prepend a `MultiLocation` to any concrete asset items, giving it a new root location.
-	pub fn prepend_with(&mut self, prefix: &MultiLocation) -> Result<(), ()> {
-		self.0.iter_mut().try_for_each(|i| i.prepend_with(prefix))?;
-		self.0.sort();
-		Ok(())
-	}
+	pub fn prepend_with(&mut self, prefix: &MultiLocation) -> Result<(), ()> { unreachable!() 
+
+
+
+}
 
 	/// Mutate the location of the asset identifier if concrete, giving it the same location
 	/// relative to a `target` context. The local context is provided as `context`.
@@ -764,16 +764,16 @@ impl MultiAssets {
 		&mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<(), ()> {
-		self.0.iter_mut().try_for_each(|i| i.reanchor(target, context))?;
-		self.0.sort();
-		Ok(())
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+}
 
 	/// Return a reference to an item at a specific index or `None` if it doesn't exist.
-	pub fn get(&self, index: usize) -> Option<&MultiAsset> {
-		self.0.get(index)
-	}
+	pub fn get(&self, index: usize) -> Option<&MultiAsset> { unreachable!() 
+
+}
 }
 
 /// A wildcard representing a set of assets.
@@ -814,40 +814,40 @@ pub enum WildMultiAsset {
 
 impl TryFrom<NewWildMultiAsset> for WildMultiAsset {
 	type Error = ();
-	fn try_from(new: NewWildMultiAsset) -> Result<Self, ()> {
-		use NewWildMultiAsset::*;
-		Ok(match new {
-			AllOf { id, fun } => Self::AllOf { id: id.try_into()?, fun: fun.try_into()? },
-			AllOfCounted { id, fun, count } => {
-				Self::AllOfCounted { id: id.try_into()?, fun: fun.try_into()?, count }
-			},
-			All => Self::All,
-			AllCounted(count) => Self::AllCounted(count),
-		})
-	}
+	fn try_from(new: NewWildMultiAsset) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl WildMultiAsset {
 	/// Returns true if `self` is a super-set of the given `inner` asset.
-	pub fn contains(&self, inner: &MultiAsset) -> bool {
-		use WildMultiAsset::*;
-		match self {
-			AllOfCounted { count: 0, .. } | AllCounted(0) => false,
-			AllOf { fun, id } | AllOfCounted { id, fun, .. } => {
-				inner.fun.is_kind(*fun) && &inner.id == id
-			},
-			All | AllCounted(_) => true,
-		}
-	}
+	pub fn contains(&self, inner: &MultiAsset) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns true if the wild element of `self` matches `inner`.
 	///
 	/// Note that for `Counted` variants of wildcards, then it will disregard the count except for
 	/// always returning `false` when equal to 0.
 	#[deprecated = "Use `contains` instead"]
-	pub fn matches(&self, inner: &MultiAsset) -> bool {
-		self.contains(inner)
-	}
+	pub fn matches(&self, inner: &MultiAsset) -> bool { unreachable!() 
+
+}
 
 	/// Mutate the asset to represent the same value from the perspective of a new `target`
 	/// location. The local chain's location is provided in `context`.
@@ -855,45 +855,45 @@ impl WildMultiAsset {
 		&mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<(), ()> {
-		use WildMultiAsset::*;
-		match self {
-			AllOf { ref mut id, .. } | AllOfCounted { ref mut id, .. } => {
-				id.reanchor(target, context)
-			},
-			All | AllCounted(_) => Ok(()),
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
 	/// Maximum count of assets allowed to match, if any.
-	pub fn count(&self) -> Option<u32> {
-		use WildMultiAsset::*;
-		match self {
-			AllOfCounted { count, .. } | AllCounted(count) => Some(*count),
-			All | AllOf { .. } => None,
-		}
-	}
+	pub fn count(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Explicit limit on number of assets allowed to match, if any.
-	pub fn limit(&self) -> Option<u32> {
-		self.count()
-	}
+	pub fn limit(&self) -> Option<u32> { unreachable!() 
+
+}
 
 	/// Consume self and return the equivalent version but counted and with the `count` set to the
 	/// given parameter.
-	pub fn counted(self, count: u32) -> Self {
-		use WildMultiAsset::*;
-		match self {
-			AllOfCounted { fun, id, .. } | AllOf { fun, id } => AllOfCounted { fun, id, count },
-			All | AllCounted(_) => AllCounted(count),
-		}
-	}
+	pub fn counted(self, count: u32) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Into<AssetId>, B: Into<WildFungibility>> From<(A, B)> for WildMultiAsset {
-	fn from((id, fun): (A, B)) -> WildMultiAsset {
-		WildMultiAsset::AllOf { fun: fun.into(), id: id.into() }
-	}
+	fn from((id, fun): (A, B)) -> WildMultiAsset { unreachable!() 
+
+}
 }
 
 /// `MultiAsset` collection, defined either by a number of `MultiAssets` or a single wildcard.
@@ -922,27 +922,27 @@ pub enum MultiAssetFilter {
 }
 
 impl<T: Into<WildMultiAsset>> From<T> for MultiAssetFilter {
-	fn from(x: T) -> Self {
-		Self::Wild(x.into())
-	}
+	fn from(x: T) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MultiAsset> for MultiAssetFilter {
-	fn from(x: MultiAsset) -> Self {
-		Self::Definite(vec![x].into())
-	}
+	fn from(x: MultiAsset) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<MultiAsset>> for MultiAssetFilter {
-	fn from(x: Vec<MultiAsset>) -> Self {
-		Self::Definite(x.into())
-	}
+	fn from(x: Vec<MultiAsset>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MultiAssets> for MultiAssetFilter {
-	fn from(x: MultiAssets) -> Self {
-		Self::Definite(x)
-	}
+	fn from(x: MultiAssets) -> Self { unreachable!() 
+
+}
 }
 
 impl MultiAssetFilter {
@@ -950,12 +950,12 @@ impl MultiAssetFilter {
 	///
 	/// Note that for `Counted` variants of wildcards, then it will disregard the count except for
 	/// always returning `false` when equal to 0.
-	pub fn matches(&self, inner: &MultiAsset) -> bool {
-		match self {
-			MultiAssetFilter::Definite(ref assets) => assets.contains(inner),
-			MultiAssetFilter::Wild(ref wild) => wild.contains(inner),
-		}
-	}
+	pub fn matches(&self, inner: &MultiAsset) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Mutate the location of the asset identifier if concrete, giving it the same location
 	/// relative to a `target` context. The local context is provided as `context`.
@@ -963,41 +963,41 @@ impl MultiAssetFilter {
 		&mut self,
 		target: &MultiLocation,
 		context: InteriorMultiLocation,
-	) -> Result<(), ()> {
-		match self {
-			MultiAssetFilter::Definite(ref mut assets) => assets.reanchor(target, context),
-			MultiAssetFilter::Wild(ref mut wild) => wild.reanchor(target, context),
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+}
 
 	/// Maximum count of assets it is possible to match, if known.
-	pub fn count(&self) -> Option<u32> {
-		use MultiAssetFilter::*;
-		match self {
-			Definite(x) => Some(x.len() as u32),
-			Wild(x) => x.count(),
-		}
-	}
+	pub fn count(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Explicit limit placed on the number of items, if any.
-	pub fn limit(&self) -> Option<u32> {
-		use MultiAssetFilter::*;
-		match self {
-			Definite(_) => None,
-			Wild(x) => x.limit(),
-		}
-	}
+	pub fn limit(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TryFrom<NewMultiAssetFilter> for MultiAssetFilter {
 	type Error = ();
-	fn try_from(new: NewMultiAssetFilter) -> Result<MultiAssetFilter, Self::Error> {
-		use NewMultiAssetFilter::*;
-		Ok(match new {
-			Definite(x) => Self::Definite(x.try_into()?),
-			Wild(x) => Self::Wild(x.try_into()?),
-		})
-	}
+	fn try_from(new: NewMultiAssetFilter) -> Result<MultiAssetFilter, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

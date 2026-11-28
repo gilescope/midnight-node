@@ -189,9 +189,9 @@ impl<'a, T, A> Default for Doc<'a, T, A>
 where
     T: DocPtr<'a, A>,
 {
-    fn default() -> Self {
-        Self::Nil
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 pub type SmallText = arrayvec::ArrayString<[u8; 22]>;
@@ -201,16 +201,16 @@ fn append_docs<'a, 'd, T, A>(
     consumer: &mut impl FnMut(&'d Doc<'a, T, A>),
 ) where
     T: DocPtr<'a, A>,
-{
-    loop {
-        match doc {
-            Doc::Append(l, r) => {
-                append_docs(l, consumer);
-                doc = r;
-            }
-            _ => break consumer(doc),
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, T, A> fmt::Debug for Doc<'a, T, A>
@@ -218,55 +218,55 @@ where
     T: DocPtr<'a, A> + fmt::Debug,
     A: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let is_line = |doc: &Doc<'a, T, A>| match doc {
-            Doc::FlatAlt(x, y) => {
-                matches!((&**x, &**y), (Doc::Hardline, Doc::BorrowedText(" ")))
-            }
-            _ => false,
-        };
-        let is_line_ = |doc: &Doc<'a, T, A>| match doc {
-            Doc::FlatAlt(x, y) => {
-                matches!((&**x, &**y), (Doc::Hardline, Doc::Nil))
-            }
-            _ => false,
-        };
-        match self {
-            Doc::Nil => f.debug_tuple("Nil").finish(),
-            Doc::Append(..) => {
-                let mut f = f.debug_list();
-                append_docs(self, &mut |doc| {
-                    f.entry(doc);
-                });
-                f.finish()
-            }
-            _ if is_line(self) => f.debug_tuple("Line").finish(),
-            _ if is_line_(self) => f.debug_tuple("Line_").finish(),
-            Doc::FlatAlt(ref x, ref y) => f.debug_tuple("FlatAlt").field(x).field(y).finish(),
-            Doc::Group(ref doc) => {
-                if is_line(self) {
-                    return f.debug_tuple("SoftLine").finish();
-                }
-                if is_line_(self) {
-                    return f.debug_tuple("SoftLine_").finish();
-                }
-                f.debug_tuple("Group").field(doc).finish()
-            }
-            Doc::Nest(off, ref doc) => f.debug_tuple("Nest").field(&off).field(doc).finish(),
-            Doc::Hardline => f.debug_tuple("Hardline").finish(),
-            Doc::RenderLen(_, d) => d.fmt(f),
-            Doc::OwnedText(ref s) => s.fmt(f),
-            Doc::BorrowedText(ref s) => s.fmt(f),
-            Doc::SmallText(ref s) => s.fmt(f),
-            Doc::Annotated(ref ann, ref doc) => {
-                f.debug_tuple("Annotated").field(ann).field(doc).finish()
-            }
-            Doc::Union(ref l, ref r) => f.debug_tuple("Union").field(l).field(r).finish(),
-            Doc::Column(_) => f.debug_tuple("Column(..)").finish(),
-            Doc::Nesting(_) => f.debug_tuple("Nesting(..)").finish(),
-            Doc::Fail => f.debug_tuple("Fail").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_doc {
@@ -544,22 +544,22 @@ where
     ///
     /// The given text must not contain line breaks.
     #[inline]
-    pub fn as_string<U: fmt::Display>(data: U) -> Self {
-        T::ALLOCATOR.as_string(data).1
-    }
+    pub fn as_string<U: fmt::Display>(data: U) -> Self { unreachable!() 
+
+}
 
     /// The given text, which must not contain line breaks.
     #[inline]
-    pub fn text<U: Into<Cow<'a, str>>>(data: U) -> Self {
-        T::ALLOCATOR.text(data).1
-    }
+    pub fn text<U: Into<Cow<'a, str>>>(data: U) -> Self { unreachable!() 
+
+}
 
     fn flat_alt<D>(self, doc: D) -> Self
     where
         D: Pretty<'a, T::Allocator, A>,
-    {
-        DocBuilder(T::ALLOCATOR, self).flat_alt(doc).1
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> Doc<'a, T, A>
@@ -570,24 +570,24 @@ where
     ///
     /// The given text must not contain line breaks.
     #[inline]
-    pub fn as_string<U: fmt::Display>(data: U) -> Self {
-        T::ALLOCATOR.as_string(data).into_plain_doc()
-    }
+    pub fn as_string<U: fmt::Display>(data: U) -> Self { unreachable!() 
+
+}
 
     /// The given text, which must not contain line breaks.
     #[inline]
-    pub fn text<U: Into<Cow<'a, str>>>(data: U) -> Self {
-        T::ALLOCATOR.text(data).into_plain_doc()
-    }
+    pub fn text<U: Into<Cow<'a, str>>>(data: U) -> Self { unreachable!() 
+
+}
 
     fn flat_alt<D>(self, doc: D) -> Self
     where
         D: Pretty<'a, T::Allocator, A>,
-    {
-        DocBuilder(T::ALLOCATOR, self.into())
-            .flat_alt(doc)
-            .into_plain_doc()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 pub trait StaticDoc<'a, A>: DocPtr<'a, A>
@@ -603,9 +603,9 @@ where
     T: StaticDoc<'a, A>,
     S: Into<Cow<'a, str>>,
 {
-    fn from(s: S) -> Doc<'a, T, A> {
-        Doc::text(s)
-    }
+    fn from(s: S) -> Doc<'a, T, A> { unreachable!() 
+
+}
 }
 
 pub struct PrettyFmt<'a, 'd, T, A>
@@ -621,9 +621,9 @@ impl<'a, T, A> fmt::Display for PrettyFmt<'a, '_, T, A>
 where
     T: DocPtr<'a, A>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.doc.render_fmt(self.width, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> Doc<'a, T, A>
@@ -644,9 +644,9 @@ where
     pub fn render_fmt<W>(&self, width: usize, out: &mut W) -> fmt::Result
     where
         W: ?Sized + fmt::Write,
-    {
-        self.render_raw(width, &mut FmtWrite::new(out))
-    }
+    { unreachable!() 
+
+}
 
     /// Writes a rendered document to a `RenderAnnotated<A>` object.
     #[inline]
@@ -668,9 +668,9 @@ where
     /// assert_eq!(format!("{}", doc.pretty(80)), "hello world");
     /// ```
     #[inline]
-    pub fn pretty<'d>(&'d self, width: usize) -> PrettyFmt<'a, 'd, T, A> {
-        PrettyFmt { doc: self, width }
-    }
+    pub fn pretty<'d>(&'d self, width: usize) -> PrettyFmt<'a, 'd, T, A> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "termcolor")]
@@ -682,9 +682,9 @@ where
     pub fn render_colored<W>(&self, width: usize, out: W) -> io::Result<()>
     where
         W: WriteColor,
-    {
-        render::best(self, width, &mut TermColored::new(out))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The `DocBuilder` type allows for convenient appending of documents even for arena allocated
@@ -699,9 +699,9 @@ where
     P: Pretty<'a, D, A>,
 {
     type Output = DocBuilder<'a, D, A>;
-    fn add(self, other: P) -> Self::Output {
-        self.append(other)
-    }
+    fn add(self, other: P) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, D, A, P> AddAssign<P> for DocBuilder<'a, D, A>
@@ -709,9 +709,9 @@ where
     D: ?Sized + DocAllocator<'a, A>,
     P: Pretty<'a, D, A>,
 {
-    fn add_assign(&mut self, other: P) {
-        *self = DocBuilder(self.0, std::mem::take(&mut self.1)).append(other)
-    }
+    fn add_assign(&mut self, other: P) { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Deref for DocBuilder<'a, D, A>
@@ -733,9 +733,9 @@ where
     D::Doc: fmt::Debug,
     A: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.1.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, A, D> Clone for DocBuilder<'a, D, A>
@@ -744,9 +744,9 @@ where
     D: DocAllocator<'a, A> + 'a,
     D::Doc: Clone,
 {
-    fn clone(&self) -> Self {
-        DocBuilder(self.0, self.1.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Into<BuildDoc<'a, D::Doc, A>> for DocBuilder<'a, D, A>
@@ -785,9 +785,9 @@ impl<'a, A> Pretty<'a, BoxAllocator, A> for BoxDoc<'a, A>
 where
     A: 'a,
 {
-    fn pretty(self, allocator: &'a BoxAllocator) -> DocBuilder<'a, BoxAllocator, A> {
-        DocBuilder(allocator, self.into())
-    }
+    fn pretty(self, allocator: &'a BoxAllocator) -> DocBuilder<'a, BoxAllocator, A> { unreachable!() 
+
+}
 }
 
 impl<'a, A> Pretty<'a, RcAllocator, A> for RcDoc<'a, A>
@@ -803,9 +803,9 @@ impl<'a, A> Pretty<'a, Arena<'a, A>, A> for RefDoc<'a, A>
 where
     A: 'a,
 {
-    fn pretty(self, allocator: &'a Arena<'a, A>) -> DocBuilder<'a, Arena<'a, A>, A> {
-        DocBuilder(allocator, self.into())
-    }
+    fn pretty(self, allocator: &'a Arena<'a, A>) -> DocBuilder<'a, Arena<'a, A>, A> { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Pretty<'a, D, A> for BuildDoc<'a, D::Doc, A>
@@ -813,9 +813,9 @@ where
     A: 'a,
     D: ?Sized + DocAllocator<'a, A>,
 {
-    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> {
-        DocBuilder(allocator, self)
-    }
+    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Pretty<'a, D, A> for Doc<'a, D::Doc, A>
@@ -823,9 +823,9 @@ where
     A: 'a,
     D: ?Sized + DocAllocator<'a, A>,
 {
-    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> {
-        DocBuilder(allocator, self.into())
-    }
+    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Pretty<'a, D, A> for DocBuilder<'a, D, A>
@@ -833,9 +833,9 @@ where
     A: 'a,
     D: ?Sized + DocAllocator<'a, A>,
 {
-    fn pretty(self, _: &'a D) -> DocBuilder<'a, D, A> {
-        self
-    }
+    fn pretty(self, _: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 }
 
 impl<'a, D, A, T> Pretty<'a, D, A> for Option<T>
@@ -844,12 +844,12 @@ where
     D: ?Sized + DocAllocator<'a, A>,
     T: Pretty<'a, D, A>,
 {
-    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> {
-        match self {
-            Some(x) => x.pretty(allocator),
-            None => allocator.nil(),
-        }
-    }
+    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, D, A> Pretty<'a, D, A> for &'a str
@@ -867,9 +867,9 @@ where
     A: 'a,
     D: ?Sized + DocAllocator<'a, A>,
 {
-    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> {
-        self[..].pretty(allocator)
-    }
+    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Pretty<'a, D, A> for String
@@ -877,9 +877,9 @@ where
     A: 'a,
     D: ?Sized + DocAllocator<'a, A>,
 {
-    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> {
-        allocator.text(self)
-    }
+    fn pretty(self, allocator: &'a D) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 }
 
 /// The `DocAllocator` trait abstracts over a type which can allocate (pointers to) `Doc`.
@@ -918,26 +918,26 @@ where
     ///
     /// Primarily used to abort rendering inside the left side of `Union`
     #[inline]
-    fn fail(&'a self) -> DocBuilder<'a, Self, A> {
-        DocBuilder(self, Doc::Fail.into())
-    }
+    fn fail(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// Allocate a single hardline.
     #[inline]
-    fn hardline(&'a self) -> DocBuilder<'a, Self, A> {
-        DocBuilder(self, Doc::Hardline.into())
-    }
+    fn hardline(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     #[inline]
-    fn space(&'a self) -> DocBuilder<'a, Self, A> {
-        self.text(" ")
-    }
+    fn space(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// A line acts like a `\n` but behaves like `space` if it is grouped on a single line.
     #[inline]
-    fn line(&'a self) -> DocBuilder<'a, Self, A> {
-        self.hardline().flat_alt(self.space())
-    }
+    fn line(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// Acts like `line` but behaves like `nil` if grouped on a single line
     ///
@@ -960,21 +960,21 @@ where
     /// assert_eq!(doc.pretty(100).to_string(), "(test test)");
     /// ```
     #[inline]
-    fn line_(&'a self) -> DocBuilder<'a, Self, A> {
-        self.hardline().flat_alt(self.nil())
-    }
+    fn line_(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// A `softline` acts like `space` if the document fits the page, otherwise like `line`
     #[inline]
-    fn softline(&'a self) -> DocBuilder<'a, Self, A> {
-        self.line().group()
-    }
+    fn softline(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// A `softline_` acts like `nil` if the document fits the page, otherwise like `line_`
     #[inline]
-    fn softline_(&'a self) -> DocBuilder<'a, Self, A> {
-        self.line_().group()
-    }
+    fn softline_(&'a self) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// Allocate a document containing the text `t.to_string()`.
     ///
@@ -1014,9 +1014,9 @@ where
     where
         I: IntoIterator,
         I::Item: Pretty<'a, Self, A>,
-    {
-        docs.into_iter().fold(self.nil(), |a, b| a.append(b))
-    }
+    { unreachable!() 
+
+}
 
     /// Allocate a document that intersperses the given separator `S` between the given documents
     /// `[A, B, C, ..., Z]`, yielding `[A, S, B, S, C, S, ..., S, Z]`.
@@ -1060,9 +1060,9 @@ where
     /// assert_eq!(doc.1.pretty(80).to_string(), "prefix | <- column 7");
     /// ```
     #[inline]
-    fn column(&'a self, f: impl Fn(usize) -> Self::Doc + 'a) -> DocBuilder<'a, Self, A> {
-        DocBuilder(self, Doc::Column(self.alloc_column_fn(f)).into())
-    }
+    fn column(&'a self, f: impl Fn(usize) -> Self::Doc + 'a) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// Allocate a document that acts differently based on the current nesting level
     ///
@@ -1077,9 +1077,9 @@ where
     /// assert_eq!(doc.1.pretty(80).to_string(), "prefix [Nested: 4]");
     /// ```
     #[inline]
-    fn nesting(&'a self, f: impl Fn(usize) -> Self::Doc + 'a) -> DocBuilder<'a, Self, A> {
-        DocBuilder(self, Doc::Nesting(self.alloc_column_fn(f)).into())
-    }
+    fn nesting(&'a self, f: impl Fn(usize) -> Self::Doc + 'a) -> DocBuilder<'a, Self, A> { unreachable!() 
+
+}
 
     /// Reflows `text` inserting `softline` in place of any whitespace
     #[inline]
@@ -1088,9 +1088,9 @@ where
         Self: Sized,
         Self::Doc: Clone,
         A: Clone,
-    {
-        self.intersperse(text.split(char::is_whitespace), self.softline())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Either a `Doc` or a pointer to a `Doc` (`D`)
@@ -1107,9 +1107,9 @@ impl<'a, D, A> Default for BuildDoc<'a, D, A>
 where
     D: DocPtr<'a, A>,
 {
-    fn default() -> Self {
-        Self::Doc(Doc::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> fmt::Debug for BuildDoc<'a, D, A>
@@ -1117,9 +1117,9 @@ where
     D: DocPtr<'a, A> + fmt::Debug,
     A: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, D, A> Deref for BuildDoc<'a, D, A>
@@ -1136,15 +1136,15 @@ where
 }
 
 impl<'a, A> From<RefDoc<'a, A>> for BuildDoc<'a, RefDoc<'a, A>, A> {
-    fn from(s: RefDoc<'a, A>) -> Self {
-        BuildDoc::DocPtr(s)
-    }
+    fn from(s: RefDoc<'a, A>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, A> From<BoxDoc<'a, A>> for BuildDoc<'a, BoxDoc<'a, A>, A> {
-    fn from(s: BoxDoc<'a, A>) -> Self {
-        BuildDoc::DocPtr(s)
-    }
+    fn from(s: BoxDoc<'a, A>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, A> From<RcDoc<'a, A>> for BuildDoc<'a, RcDoc<'a, A>, A> {
@@ -1166,27 +1166,27 @@ impl<'a, T, A> From<String> for BuildDoc<'a, T, A>
 where
     T: StaticDoc<'a, A>,
 {
-    fn from(s: String) -> Self {
-        BuildDoc::Doc(Doc::text(s))
-    }
+    fn from(s: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> From<&'a str> for BuildDoc<'a, T, A>
 where
     T: StaticDoc<'a, A>,
 {
-    fn from(s: &'a str) -> Self {
-        BuildDoc::Doc(Doc::text(s))
-    }
+    fn from(s: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, A> From<&'a String> for BuildDoc<'a, T, A>
 where
     T: StaticDoc<'a, A>,
 {
-    fn from(s: &'a String) -> Self {
-        BuildDoc::Doc(Doc::text(s))
-    }
+    fn from(s: &'a String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T, A, S> From<Option<S>> for BuildDoc<'a, T, A>
@@ -1194,12 +1194,12 @@ where
     T: DocPtr<'a, A>,
     S: Into<BuildDoc<'a, T, A>>,
 {
-    fn from(s: Option<S>) -> Self {
-        match s {
-            Some(s) => s.into(),
-            None => BuildDoc::Doc(Doc::Nil),
-        }
-    }
+    fn from(s: Option<S>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Concatenates a number of documents (or values that can be converted into a document via the
@@ -1358,24 +1358,24 @@ where
     }
 
     #[inline]
-    pub fn annotate(self, ann: A) -> DocBuilder<'a, D, A> {
-        let DocBuilder(allocator, this) = self;
-        DocBuilder(
-            allocator,
-            Doc::Annotated(ann, allocator.alloc_cow(this)).into(),
-        )
-    }
+    pub fn annotate(self, ann: A) -> DocBuilder<'a, D, A> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn union<E>(self, other: E) -> DocBuilder<'a, D, A>
     where
         E: Into<BuildDoc<'a, D::Doc, A>>,
-    {
-        let DocBuilder(allocator, this) = self;
-        let other = other.into();
-        let doc = Doc::Union(allocator.alloc_cow(this), allocator.alloc_cow(other));
-        DocBuilder(allocator, doc.into())
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Lays out `self` so with the nesting level set to the current column
     ///
@@ -1394,15 +1394,15 @@ where
     pub fn align(self) -> DocBuilder<'a, D, A>
     where
         DocBuilder<'a, D, A>: Clone,
-    {
-        let allocator = self.0;
-        allocator.column(move |col| {
-            let self_ = self.clone();
-            allocator
-                .nesting(move |nest| self_.clone().nest(col as isize - nest as isize).into_doc())
-                .into_doc()
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Lays out `self` with a nesting level set to the current level plus `adjust`.
     ///
@@ -1424,9 +1424,9 @@ where
     pub fn hang(self, adjust: isize) -> DocBuilder<'a, D, A>
     where
         DocBuilder<'a, D, A>: Clone,
-    {
-        self.nest(adjust).align()
-    }
+    { unreachable!() 
+
+}
 
     /// Indents `self` by `adjust` spaces from the current cursor position
     ///
@@ -1452,21 +1452,21 @@ where
     pub fn indent(self, adjust: usize) -> DocBuilder<'a, D, A>
     where
         DocBuilder<'a, D, A>: Clone,
-    {
-        let spaces = {
-            use crate::render::SPACES;
-            let DocBuilder(allocator, _) = self;
-            let mut doc = allocator.nil();
-            let mut remaining = adjust;
-            while remaining != 0 {
-                let i = SPACES.len().min(remaining);
-                remaining -= i;
-                doc = doc.append(allocator.text(&SPACES[..i]))
-            }
-            doc
-        };
-        spaces.append(self).hang(adjust.try_into().unwrap())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Lays out `self` and provides the column width of it available to `f`
     ///
@@ -1487,17 +1487,17 @@ where
     pub fn width(self, f: impl Fn(isize) -> D::Doc + 'a) -> DocBuilder<'a, D, A>
     where
         BuildDoc<'a, D::Doc, A>: Clone,
-    {
-        let DocBuilder(allocator, this) = self;
-        let f = allocator.alloc_width_fn(f);
-        allocator.column(move |start| {
-            let f = f.clone();
+    { unreachable!() 
 
-            DocBuilder(allocator, this.clone())
-                .append(allocator.column(move |end| f(end as isize - start as isize)))
-                .into_doc()
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Puts `self` between `before` and `after`
     #[inline]
@@ -1505,34 +1505,34 @@ where
     where
         E: Pretty<'a, D, A>,
         F: Pretty<'a, D, A>,
-    {
-        let DocBuilder(allocator, _) = self;
-        DocBuilder(allocator, before.pretty(allocator).1)
-            .append(self)
-            .append(after)
-    }
+    { unreachable!() 
 
-    pub fn single_quotes(self) -> DocBuilder<'a, D, A> {
-        self.enclose("'", "'")
-    }
 
-    pub fn double_quotes(self) -> DocBuilder<'a, D, A> {
-        self.enclose("\"", "\"")
-    }
-    pub fn parens(self) -> DocBuilder<'a, D, A> {
-        self.enclose("(", ")")
-    }
 
-    pub fn angles(self) -> DocBuilder<'a, D, A> {
-        self.enclose("<", ">")
-    }
-    pub fn braces(self) -> DocBuilder<'a, D, A> {
-        self.enclose("{", "}")
-    }
 
-    pub fn brackets(self) -> DocBuilder<'a, D, A> {
-        self.enclose("[", "]")
-    }
+}
+
+    pub fn single_quotes(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
+
+    pub fn double_quotes(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
+    pub fn parens(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
+
+    pub fn angles(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
+    pub fn braces(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
+
+    pub fn brackets(self) -> DocBuilder<'a, D, A> { unreachable!() 
+
+}
 
     pub fn into_doc(self) -> D::Doc {
         match self.1 {
@@ -1541,12 +1541,12 @@ where
         }
     }
 
-    fn into_plain_doc(self) -> Doc<'a, D::Doc, A> {
-        match self.1 {
-            BuildDoc::DocPtr(_) => unreachable!(),
-            BuildDoc::Doc(d) => d,
-        }
-    }
+    fn into_plain_doc(self) -> Doc<'a, D::Doc, A> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Newtype wrapper for `&Doc`
@@ -1554,26 +1554,26 @@ pub struct RefDoc<'a, A = ()>(pub &'a Doc<'a, RefDoc<'a, A>, A>);
 
 impl<A> Copy for RefDoc<'_, A> {}
 impl<A> Clone for RefDoc<'_, A> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, A> fmt::Debug for RefDoc<'a, A>
 where
     A: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, A> Deref for RefDoc<'a, A> {
     type Target = Doc<'a, RefDoc<'a, A>, A>;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 trait DropT {}
@@ -1586,39 +1586,39 @@ pub struct Arena<'a, A = ()> {
 }
 
 impl<A> Default for Arena<'_, A> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, A> Arena<'a, A> {
-    pub fn new() -> Self {
-        Arena {
-            docs: typed_arena::Arena::new(),
-            column_fns: Default::default(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     fn alloc_any<T>(&'a self, f: T) -> &'a T
     where
         T: 'a,
-    {
-        let f = Box::new(f);
-        let f_ptr = &*f as *const T;
-        // Until #[may_dangle] https://github.com/rust-lang/rust/issues/34761 is stabilized (or
-        // equivalent) we need to use unsafe to cast away the lifetime of the function as we do not
-        // have any other way of asserting that the `typed_arena::Arena` destructor does not touch
-        // `'a`
-        //
-        // Since `'a` is used elsewhere in our `Arena` type we still have all the other lifetime
-        // checks in place (the other arena stores no `Drop` value which touches `'a` which lets it
-        // compile)
-        unsafe {
-            self.column_fns
-                .alloc(std::mem::transmute::<Box<dyn DropT>, Box<dyn DropT>>(f));
-            &*f_ptr
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, D, A> DocAllocator<'a, A> for &'a D
@@ -1629,75 +1629,75 @@ where
     type Doc = D::Doc;
 
     #[inline]
-    fn alloc(&'a self, doc: Doc<'a, Self::Doc, A>) -> Self::Doc {
-        (**self).alloc(doc)
-    }
+    fn alloc(&'a self, doc: Doc<'a, Self::Doc, A>) -> Self::Doc { unreachable!() 
+
+}
 
     fn alloc_column_fn(
         &'a self,
         f: impl Fn(usize) -> Self::Doc + 'a,
-    ) -> <Self::Doc as DocPtr<'a, A>>::ColumnFn {
-        (**self).alloc_column_fn(f)
-    }
+    ) -> <Self::Doc as DocPtr<'a, A>>::ColumnFn { unreachable!() 
+
+}
 
     fn alloc_width_fn(
         &'a self,
         f: impl Fn(isize) -> Self::Doc + 'a,
-    ) -> <Self::Doc as DocPtr<'a, A>>::WidthFn {
-        (**self).alloc_width_fn(f)
-    }
+    ) -> <Self::Doc as DocPtr<'a, A>>::WidthFn { unreachable!() 
+
+}
 }
 
 impl<'a, A> DocAllocator<'a, A> for Arena<'a, A> {
     type Doc = RefDoc<'a, A>;
 
     #[inline]
-    fn alloc(&'a self, doc: Doc<'a, Self::Doc, A>) -> Self::Doc {
-        RefDoc(match doc {
-            // Return 'static references for common variants to avoid some allocations
-            Doc::Nil => &Doc::Nil,
-            Doc::Hardline => &Doc::Hardline,
-            Doc::Fail => &Doc::Fail,
-            // line()
-            Doc::FlatAlt(RefDoc(Doc::Hardline), RefDoc(Doc::BorrowedText(" "))) => {
-                &Doc::FlatAlt(RefDoc(&Doc::Hardline), RefDoc(&Doc::BorrowedText(" ")))
-            }
-            // line_()
-            Doc::FlatAlt(RefDoc(Doc::Hardline), RefDoc(Doc::Nil)) => {
-                &Doc::FlatAlt(RefDoc(&Doc::Hardline), RefDoc(&Doc::Nil))
-            }
-            // softline()
-            Doc::Group(RefDoc(Doc::FlatAlt(
-                RefDoc(Doc::Hardline),
-                RefDoc(Doc::BorrowedText(" ")),
-            ))) => &Doc::Group(RefDoc(&Doc::FlatAlt(
-                RefDoc(&Doc::Hardline),
-                RefDoc(&Doc::BorrowedText(" ")),
-            ))),
-            // softline_()
-            Doc::Group(RefDoc(Doc::FlatAlt(RefDoc(Doc::Hardline), RefDoc(Doc::Nil)))) => {
-                &Doc::Group(RefDoc(&Doc::FlatAlt(
-                    RefDoc(&Doc::Hardline),
-                    RefDoc(&Doc::Nil),
-                )))
-            }
-            _ => self.docs.alloc(doc),
-        })
-    }
+    fn alloc(&'a self, doc: Doc<'a, Self::Doc, A>) -> Self::Doc { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn alloc_column_fn(
         &'a self,
         f: impl Fn(usize) -> Self::Doc + 'a,
-    ) -> <Self::Doc as DocPtr<'a, A>>::ColumnFn {
-        self.alloc_any(f)
-    }
+    ) -> <Self::Doc as DocPtr<'a, A>>::ColumnFn { unreachable!() 
+
+}
 
     fn alloc_width_fn(
         &'a self,
         f: impl Fn(isize) -> Self::Doc + 'a,
-    ) -> <Self::Doc as DocPtr<'a, A>>::WidthFn {
-        self.alloc_any(f)
-    }
+    ) -> <Self::Doc as DocPtr<'a, A>>::WidthFn { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

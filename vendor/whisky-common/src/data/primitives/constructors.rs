@@ -15,66 +15,66 @@ impl<T> Constr<T>
 where
     T: Clone + PlutusDataJson,
 {
-    pub fn new(tag: u64, fields: T) -> Self {
-        Constr { tag, fields }
-    }
+    pub fn new(tag: u64, fields: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> PlutusDataJson for Constr<T>
 where
     T: Clone + PlutusDataJson,
 {
-    fn to_json(&self) -> Value {
-        let fields_json = self.fields.to_constr_field();
-        constr(self.tag, fields_json)
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+
+}
 }
 
 impl PlutusDataJson for () {
-    fn to_json(&self) -> Value {
-        json!([])
-    }
-    fn to_constr_field(&self) -> Vec<serde_json::Value> {
-        vec![]
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+}
+    fn to_constr_field(&self) -> Vec<serde_json::Value> { unreachable!() 
+
+}
 }
 
 // value constructor
 
-pub fn constr<N: Into<Value>, T: Into<Value>>(constructor: N, fields: T) -> Value {
-    json!({ "constructor": constructor.into(), "fields": fields.into() })
+pub fn constr<N: Into<Value>, T: Into<Value>>(constructor: N, fields: T) -> Value { unreachable!() 
+
 }
 
-pub fn constr0<T: Into<Value>>(fields: T) -> Value {
-    constr(0, fields)
+pub fn constr0<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
-pub fn constr1<T: Into<Value>>(fields: T) -> Value {
-    constr(1, fields)
+pub fn constr1<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
-pub fn constr2<T: Into<Value>>(fields: T) -> Value {
-    constr(2, fields)
+pub fn constr2<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
 /// Deprecated: Use `constr` instead.
-pub fn con_str<N: Into<Value>, T: Into<Value>>(constructor: N, fields: T) -> Value {
-    json!({ "constructor": constructor.into(), "fields": fields.into() })
+pub fn con_str<N: Into<Value>, T: Into<Value>>(constructor: N, fields: T) -> Value { unreachable!() 
+
 }
 
 /// Deprecated: Use `constr0` instead.
-pub fn con_str0<T: Into<Value>>(fields: T) -> Value {
-    con_str(0, fields)
+pub fn con_str0<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
 /// Deprecated: Use `constr1` instead.
-pub fn con_str1<T: Into<Value>>(fields: T) -> Value {
-    con_str(1, fields)
+pub fn con_str1<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
 /// Deprecated: Use `constr2` instead.
-pub fn con_str2<T: Into<Value>>(fields: T) -> Value {
-    con_str(2, fields)
+pub fn con_str2<T: Into<Value>>(fields: T) -> Value { unreachable!() 
+
 }
 
 /// Wrapper for tuples that provides Debug implementation for tuples larger than 12 elements
@@ -84,9 +84,9 @@ pub fn con_str2<T: Into<Value>>(fields: T) -> Value {
 pub struct ConstrFields<T>(pub T);
 
 impl<T: Clone> Clone for ConstrFields<T> {
-    fn clone(&self) -> Self {
-        ConstrFields(self.0.clone())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 #[macro_export]

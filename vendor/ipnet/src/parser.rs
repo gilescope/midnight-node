@@ -310,22 +310,22 @@ impl FromStr for IpNet {
 
 impl FromStr for Ipv4Net {
     type Err = AddrParseError;
-    fn from_str(s: &str) -> Result<Ipv4Net, AddrParseError> {
-        match Parser::new(s).read_till_eof(|p| p.read_ipv4_net()) {
-            Some(s) => Ok(s),
-            None => Err(AddrParseError(()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Ipv4Net, AddrParseError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for Ipv6Net {
     type Err = AddrParseError;
-    fn from_str(s: &str) -> Result<Ipv6Net, AddrParseError> {
-        match Parser::new(s).read_till_eof(|p| p.read_ipv6_net()) {
-            Some(s) => Ok(s),
-            None => Err(AddrParseError(()))
-        }
-    }
+    fn from_str(s: &str) -> Result<Ipv6Net, AddrParseError> { unreachable!() 
+
+
+
+
+}
 }
 
 /* Additions for IpNet above. */
@@ -343,9 +343,9 @@ impl FromStr for Ipv6Net {
 pub struct AddrParseError(());
 
 impl fmt::Display for AddrParseError {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.write_str("invalid IP address syntax")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for AddrParseError {}

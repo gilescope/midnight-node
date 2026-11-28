@@ -294,9 +294,9 @@ impl GlobError {
     }
 
     /// The error in question.
-    pub fn error(&self) -> &io::Error {
-        &self.error
-    }
+    pub fn error(&self) -> &io::Error { unreachable!() 
+
+}
 
     /// Consumes self, returning the _raw_ underlying `io::Error`
     pub fn into_error(self) -> io::Error {
@@ -306,25 +306,25 @@ impl GlobError {
 
 impl Error for GlobError {
     #[allow(deprecated)]
-    fn description(&self) -> &str {
-        self.error.description()
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 
     #[allow(unknown_lints, bare_trait_objects)]
-    fn cause(&self) -> Option<&Error> {
-        Some(&self.error)
-    }
+    fn cause(&self) -> Option<&Error> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for GlobError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "attempting to read `{}` resulted in an error: {}",
-            self.path.display(),
-            self.error
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -504,9 +504,9 @@ pub struct PatternError {
 }
 
 impl Error for PatternError {
-    fn description(&self) -> &str {
-        self.msg
-    }
+    fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl fmt::Display for PatternError {
@@ -560,17 +560,17 @@ pub struct Pattern {
 
 /// Show the original glob pattern.
 impl fmt::Display for Pattern {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        self.original.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl FromStr for Pattern {
     type Err = PatternError;
 
-    fn from_str(s: &str) -> Result<Self, PatternError> {
-        Self::new(s)
-    }
+    fn from_str(s: &str) -> Result<Self, PatternError> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -732,24 +732,24 @@ impl Pattern {
     /// Escape metacharacters within the given string by surrounding them in
     /// brackets. The resulting string will, when compiled into a `Pattern`,
     /// match the input string and nothing else.
-    pub fn escape(s: &str) -> String {
-        let mut escaped = String::new();
-        for c in s.chars() {
-            match c {
-                // note that ! does not need escaping because it is only special
-                // inside brackets
-                '?' | '*' | '[' | ']' => {
-                    escaped.push('[');
-                    escaped.push(c);
-                    escaped.push(']');
-                }
-                c => {
-                    escaped.push(c);
-                }
-            }
-        }
-        escaped
-    }
+    pub fn escape(s: &str) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return if the given `str` matches this `Pattern` using the default
     /// match options (i.e. `MatchOptions::new()`).
@@ -763,16 +763,16 @@ impl Pattern {
     /// assert!(Pattern::new("k[!e]tteh").unwrap().matches("kitteh"));
     /// assert!(Pattern::new("d*g").unwrap().matches("doog"));
     /// ```
-    pub fn matches(&self, str: &str) -> bool {
-        self.matches_with(str, MatchOptions::new())
-    }
+    pub fn matches(&self, str: &str) -> bool { unreachable!() 
+
+}
 
     /// Return if the given `Path`, when converted to a `str`, matches this
     /// `Pattern` using the default match options (i.e. `MatchOptions::new()`).
-    pub fn matches_path(&self, path: &Path) -> bool {
-        // FIXME (#9639): This needs to handle non-utf8 paths
-        path.to_str().map_or(false, |s| self.matches(s))
-    }
+    pub fn matches_path(&self, path: &Path) -> bool { unreachable!() 
+
+
+}
 
     /// Return if the given `str` matches this `Pattern` using the specified
     /// match options.
@@ -782,11 +782,11 @@ impl Pattern {
 
     /// Return if the given `Path`, when converted to a `str`, matches this
     /// `Pattern` using the specified match options.
-    pub fn matches_path_with(&self, path: &Path, options: MatchOptions) -> bool {
-        // FIXME (#9639): This needs to handle non-utf8 paths
-        path.to_str()
-            .map_or(false, |s| self.matches_with(s, options))
-    }
+    pub fn matches_path_with(&self, path: &Path, options: MatchOptions) -> bool { unreachable!() 
+
+
+
+}
 
     /// Access the original glob pattern.
     pub fn as_str(&self) -> &str {

@@ -109,9 +109,9 @@ impl<R: AsReg> AsMut<R> for NonRspGpr<R> {
 }
 
 impl<R: AsReg> From<R> for NonRspGpr<R> {
-    fn from(reg: R) -> NonRspGpr<R> {
-        NonRspGpr(reg)
-    }
+    fn from(reg: R) -> NonRspGpr<R> { unreachable!() 
+
+}
 }
 
 /// Encode x64 registers.

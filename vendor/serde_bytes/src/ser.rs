@@ -46,9 +46,9 @@ impl Serialize for Bytes {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Serialize for [u8; N] {
@@ -64,9 +64,9 @@ impl<const N: usize> Serialize for ByteArray<N> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(&**self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -74,9 +74,9 @@ impl Serialize for ByteBuf {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -84,9 +84,9 @@ impl<'a> Serialize for Cow<'a, [u8]> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -94,9 +94,9 @@ impl<'a> Serialize for Cow<'a, Bytes> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_bytes(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for &T
@@ -106,9 +106,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        (**self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -119,9 +119,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        (**self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for Option<T>
@@ -131,24 +131,24 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        struct AsBytes<T>(T);
+    { unreachable!() 
 
-        impl<T> serde::Serialize for AsBytes<T>
-        where
-            T: Serialize,
-        {
-            fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-            where
-                S: Serializer,
-            {
-                self.0.serialize(serializer)
-            }
-        }
 
-        match self {
-            Some(b) => serializer.serialize_some(&AsBytes(b)),
-            None => serializer.serialize_none(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

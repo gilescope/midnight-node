@@ -161,16 +161,16 @@ use alloc::vec::Vec;
 pub fn decode<'b, T>(b: &'b [u8]) -> Result<T, decode::Error>
 where
     T: Decode<'b, ()>
-{
-    Decoder::new(b).decode()
+{ unreachable!() 
+
 }
 
 /// Decode a type implementing [`Decode`] from the given byte slice.
 pub fn decode_with<'b, C, T>(b: &'b [u8], ctx: &mut C) -> Result<T, decode::Error>
 where
     T: Decode<'b, C>
-{
-    Decoder::new(b).decode_with(ctx)
+{ unreachable!() 
+
 }
 
 /// Encode a type implementing [`Encode`] to the given [`encode::Write`] impl.
@@ -178,8 +178,8 @@ pub fn encode<T, W>(x: T, w: W) -> Result<(), encode::Error<W::Error>>
 where
     T: Encode<()>,
     W: encode::Write
-{
-    Encoder::new(w).encode(x)?.ok()
+{ unreachable!() 
+
 }
 
 /// Encode a type implementing [`Encode`] to the given [`encode::Write`] impl.
@@ -187,8 +187,8 @@ pub fn encode_with<C, T, W>(x: T, w: W, ctx: &mut C) -> Result<(), encode::Error
 where
     T: Encode<C>,
     W: encode::Write
-{
-    Encoder::new(w).encode_with(x, ctx)?.ok()
+{ unreachable!() 
+
 }
 
 /// Encode a type implementing [`Encode`] and return the encoded byte vector.
@@ -198,10 +198,10 @@ where
 pub fn to_vec<T>(x: T) -> Result<Vec<u8>, encode::Error<Infallible>>
 where
     T: Encode<()>
-{
-    let mut e = Encoder::new(Vec::new());
-    x.encode(&mut e, &mut ())?;
-    Ok(e.into_writer())
+{ unreachable!() 
+
+
+
 }
 
 /// Encode a type implementing [`Encode`] and return the encoded byte vector.
@@ -211,10 +211,10 @@ where
 pub fn to_vec_with<C, T>(x: T, ctx: &mut C) -> Result<Vec<u8>, encode::Error<Infallible>>
 where
     T: Encode<C>
-{
-    let mut e = Encoder::new(Vec::new());
-    x.encode(&mut e, ctx)?;
-    Ok(e.into_writer())
+{ unreachable!() 
+
+
+
 }
 
 /// Display the given CBOR bytes in [diagnostic notation][1].
@@ -255,16 +255,16 @@ pub fn display<'b>(cbor: &'b [u8]) -> impl core::fmt::Display + 'b {
 pub fn len<T>(x: T) -> usize
 where
     T: CborLen<()>
-{
-    x.cbor_len(&mut ())
+{ unreachable!() 
+
 }
 
 /// Calculate the length in bytes of the given value's CBOR representation.
 pub fn len_with<C, T>(x: T, ctx: &mut C) -> usize
 where
     T: CborLen<C>
-{
-    x.cbor_len(ctx)
+{ unreachable!() 
+
 }
 
 // Ensure we can safely cast a `usize` to a `u64`.

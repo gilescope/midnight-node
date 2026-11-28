@@ -51,35 +51,35 @@ impl GeneralizedTime {
     ///
     /// # Errors
     /// Returns [`Error`] with a value error kind in the event `unix_duration` could not be parsed.
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> {
-        DateTime::from_unix_duration(unix_duration)
-            .map(Into::into)
-            .map_err(|_| Self::TAG.value_error().into())
-    }
+    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Get the duration of this timestamp since `UNIX_EPOCH`.
     #[must_use]
-    pub fn to_unix_duration(&self) -> Duration {
-        self.0.unix_duration()
-    }
+    pub fn to_unix_duration(&self) -> Duration { unreachable!() 
+
+}
 
     /// Instantiate from [`SystemTime`].
     ///
     /// # Errors
     /// If the time conversion failed.
     #[cfg(feature = "std")]
-    pub fn from_system_time(time: SystemTime) -> Result<Self> {
-        DateTime::try_from(time)
-            .map(Into::into)
-            .map_err(|_| Self::TAG.value_error().into())
-    }
+    pub fn from_system_time(time: SystemTime) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Convert to [`SystemTime`].
     #[cfg(feature = "std")]
     #[must_use]
-    pub fn to_system_time(&self) -> SystemTime {
-        self.0.to_system_time()
-    }
+    pub fn to_system_time(&self) -> SystemTime { unreachable!() 
+
+}
 }
 
 impl_any_conversions!(GeneralizedTime);
@@ -93,94 +93,94 @@ fn decode_from_values(
     hour: (u8, u8),
     min: (u8, u8),
     sec: (u8, u8),
-) -> Result<GeneralizedTime> {
-    let year = u16::from(datetime::decode_decimal(
-        GeneralizedTime::TAG,
-        year.0,
-        year.1,
-    )?)
-    .checked_mul(100)
-    .and_then(|y| {
-        y.checked_add(
-            datetime::decode_decimal(GeneralizedTime::TAG, year.2, year.3)
-                .ok()?
-                .into(),
-        )
-    })
-    .ok_or(ErrorKind::DateTime)?;
-    let month = datetime::decode_decimal(GeneralizedTime::TAG, month.0, month.1)?;
-    let day = datetime::decode_decimal(GeneralizedTime::TAG, day.0, day.1)?;
-    let hour = datetime::decode_decimal(GeneralizedTime::TAG, hour.0, hour.1)?;
-    let minute = datetime::decode_decimal(GeneralizedTime::TAG, min.0, min.1)?;
-    let second = datetime::decode_decimal(GeneralizedTime::TAG, sec.0, sec.1)?;
+) -> Result<GeneralizedTime> { unreachable!() 
 
-    let dt = DateTime::new(year, month, day, hour, minute, second)
-        .map_err(|_| GeneralizedTime::TAG.value_error())?;
 
-    GeneralizedTime::from_unix_duration(dt.unix_duration())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a> DecodeValue<'a> for GeneralizedTime {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        if Self::LENGTH != usize::try_from(header.length())? {
-            return Err(reader.error(Self::TAG.value_error()));
-        }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        let mut bytes = [0u8; Self::LENGTH];
-        reader.read_into(&mut bytes)?;
 
-        match bytes {
-            // RFC 5280 requires mandatory seconds and Z-normalized time zone
-            [
-                y1,
-                y2,
-                y3,
-                y4,
-                mon1,
-                mon2,
-                day1,
-                day2,
-                hour1,
-                hour2,
-                min1,
-                min2,
-                sec1,
-                sec2,
-                b'Z',
-            ] => decode_from_values(
-                (y1, y2, y3, y4),
-                (mon1, mon2),
-                (day1, day2),
-                (hour1, hour2),
-                (min1, min2),
-                (sec1, sec2),
-            )
-            .map_err(|err| reader.error(err.kind())),
-            _ => Err(reader.error(Self::TAG.value_error())),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeValue for GeneralizedTime {
-    fn value_len(&self) -> Result<Length> {
-        Self::LENGTH.try_into()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        let year_hi = u8::try_from(self.0.year() / 100)?;
-        let year_lo = u8::try_from(self.0.year() % 100)?;
+}
 
-        datetime::encode_decimal(writer, Self::TAG, year_hi)?;
-        datetime::encode_decimal(writer, Self::TAG, year_lo)?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.month())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.day())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.hour())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.minutes())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.seconds())?;
-        writer.write_byte(b'Z')
-    }
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FixedTag for GeneralizedTime {
@@ -190,51 +190,51 @@ impl FixedTag for GeneralizedTime {
 impl OrdIsValueOrd for GeneralizedTime {}
 
 impl From<&GeneralizedTime> for GeneralizedTime {
-    fn from(value: &GeneralizedTime) -> GeneralizedTime {
-        *value
-    }
+    fn from(value: &GeneralizedTime) -> GeneralizedTime { unreachable!() 
+
+}
 }
 
 impl From<GeneralizedTime> for DateTime {
-    fn from(utc_time: GeneralizedTime) -> DateTime {
-        utc_time.0
-    }
+    fn from(utc_time: GeneralizedTime) -> DateTime { unreachable!() 
+
+}
 }
 
 impl From<&GeneralizedTime> for DateTime {
-    fn from(utc_time: &GeneralizedTime) -> DateTime {
-        utc_time.0
-    }
+    fn from(utc_time: &GeneralizedTime) -> DateTime { unreachable!() 
+
+}
 }
 
 impl From<DateTime> for GeneralizedTime {
-    fn from(datetime: DateTime) -> Self {
-        Self::from_date_time(datetime)
-    }
+    fn from(datetime: DateTime) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&DateTime> for GeneralizedTime {
-    fn from(datetime: &DateTime) -> Self {
-        Self::from_date_time(*datetime)
-    }
+    fn from(datetime: &DateTime) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> DecodeValue<'a> for DateTime {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Ok(GeneralizedTime::decode_value(reader, header)?.into())
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for DateTime {
-    fn value_len(&self) -> Result<Length> {
-        GeneralizedTime::from(self).value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        GeneralizedTime::from(self).encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for DateTime {
@@ -247,61 +247,61 @@ impl OrdIsValueOrd for DateTime {}
 impl<'a> DecodeValue<'a> for SystemTime {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Ok(GeneralizedTime::decode_value(reader, header)?.into())
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl EncodeValue for SystemTime {
-    fn value_len(&self) -> Result<Length> {
-        GeneralizedTime::try_from(self)?.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        GeneralizedTime::try_from(self)?.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<GeneralizedTime> for SystemTime {
-    fn from(time: GeneralizedTime) -> SystemTime {
-        time.to_system_time()
-    }
+    fn from(time: GeneralizedTime) -> SystemTime { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<&GeneralizedTime> for SystemTime {
-    fn from(time: &GeneralizedTime) -> SystemTime {
-        time.to_system_time()
-    }
+    fn from(time: &GeneralizedTime) -> SystemTime { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<SystemTime> for GeneralizedTime {
     type Error = Error;
 
-    fn try_from(time: SystemTime) -> Result<GeneralizedTime> {
-        GeneralizedTime::from_system_time(time)
-    }
+    fn try_from(time: SystemTime) -> Result<GeneralizedTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl TryFrom<&SystemTime> for GeneralizedTime {
     type Error = Error;
 
-    fn try_from(time: &SystemTime) -> Result<GeneralizedTime> {
-        GeneralizedTime::from_system_time(*time)
-    }
+    fn try_from(time: &SystemTime) -> Result<GeneralizedTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<'a> TryFrom<AnyRef<'a>> for SystemTime {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'a>) -> Result<SystemTime> {
-        GeneralizedTime::try_from(any).map(|s| s.to_system_time())
-    }
+    fn try_from(any: AnyRef<'a>) -> Result<SystemTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -316,20 +316,20 @@ impl OrdIsValueOrd for SystemTime {}
 impl<'a> DecodeValue<'a> for PrimitiveDateTime {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        GeneralizedTime::decode_value(reader, header)?.try_into()
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl EncodeValue for PrimitiveDateTime {
-    fn value_len(&self) -> Result<Length> {
-        GeneralizedTime::try_from(self)?.value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        GeneralizedTime::try_from(self)?.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
@@ -344,27 +344,27 @@ impl OrdIsValueOrd for PrimitiveDateTime {}
 impl TryFrom<PrimitiveDateTime> for GeneralizedTime {
     type Error = Error;
 
-    fn try_from(time: PrimitiveDateTime) -> Result<GeneralizedTime> {
-        Ok(GeneralizedTime::from_date_time(DateTime::try_from(time)?))
-    }
+    fn try_from(time: PrimitiveDateTime) -> Result<GeneralizedTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl TryFrom<&PrimitiveDateTime> for GeneralizedTime {
     type Error = Error;
 
-    fn try_from(time: &PrimitiveDateTime) -> Result<GeneralizedTime> {
-        Self::try_from(*time)
-    }
+    fn try_from(time: &PrimitiveDateTime) -> Result<GeneralizedTime> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "time")]
 impl TryFrom<GeneralizedTime> for PrimitiveDateTime {
     type Error = Error;
 
-    fn try_from(time: GeneralizedTime) -> Result<PrimitiveDateTime> {
-        time.to_date_time().try_into()
-    }
+    fn try_from(time: GeneralizedTime) -> Result<PrimitiveDateTime> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

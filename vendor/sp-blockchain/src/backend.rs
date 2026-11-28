@@ -103,24 +103,24 @@ pub trait ForkBackend<Block: BlockT>:
 	fn expand_forks(
 		&self,
 		fork_heads: &[Block::Hash],
-	) -> std::result::Result<BTreeSet<Block::Hash>, Error> {
-		let mut expanded_forks = BTreeSet::new();
-		for fork_head in fork_heads {
-			match tree_route(self, *fork_head, self.info().finalized_hash) {
-				Ok(tree_route) => {
-					for block in tree_route.retracted() {
-						expanded_forks.insert(block.hash);
-					}
-					continue;
-				},
-				Err(_) => {
-					// There are cases when blocks are missing (e.g. warp-sync).
-				},
-			}
-		}
+	) -> std::result::Result<BTreeSet<Block::Hash>, Error> { unreachable!() 
 
-		Ok(expanded_forks)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Block, T> ForkBackend<Block> for T
@@ -140,9 +140,9 @@ impl<Block> Clone for MinimalBlockMetadata<Block>
 where
 	Block: BlockT,
 {
-	fn clone(&self) -> Self {
-		Self { number: self.number, hash: self.hash, parent: self.parent }
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<Block> Copy for MinimalBlockMetadata<Block> where Block: BlockT {}
@@ -244,9 +244,9 @@ pub trait Backend<Block: BlockT>:
 	fn indexed_transaction(&self, hash: H256) -> Result<Option<Vec<u8>>>;
 
 	/// Check if indexed transaction exists given its BLAKE2b-256 hash.
-	fn has_indexed_transaction(&self, hash: H256) -> Result<bool> {
-		Ok(self.indexed_transaction(hash)?.is_some())
-	}
+	fn has_indexed_transaction(&self, hash: H256) -> Result<bool> { unreachable!() 
+
+}
 
 	/// Get the BLAKE2b-256 hashes of all indexed transactions in a block, including renewed
 	/// transactions.

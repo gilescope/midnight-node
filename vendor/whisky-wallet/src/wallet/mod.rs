@@ -65,30 +65,30 @@ impl Account {
     /// # Returns
     ///
     /// A Result containing either the signed transaction in hexadecimal format or an error
-    pub fn sign_transaction(&self, tx_hex: &str) -> Result<String, WError> {
-        let mut tx = FixedTransaction::from_hex(tx_hex)
-            .map_err(WError::from_err("Account - failed to deserialize tx hex"))?;
-        tx.sign_and_add_vkey_signature(&self.private_key)
-            .map_err(WError::from_err("Account - failed to sign transaction"))?;
-        Ok(tx.to_hex())
-    }
+    pub fn sign_transaction(&self, tx_hex: &str) -> Result<String, WError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Wallet {
     // Private helper method for basic wallet initialization
-    fn empty() -> Self {
-        Self {
-            wallet_type: WalletType::Cli("".to_string()),
-            network_id: NetworkId::Preprod,
-            addresses: Addresses {
-                base_address: None,
-                enterprise_address: None,
-            },
-            fetcher: None,
-            submitter: None,
-            account: None,
-        }
-    }
+    fn empty() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new wallet with the specified wallet type.
     ///
@@ -101,16 +101,16 @@ impl Wallet {
     /// # Returns
     ///
     /// A new `Wallet` instance with initialized addresses
-    pub fn new(wallet_type: WalletType) -> Result<Self, WError> {
-        let mut wallet = Self::default();
-        wallet.wallet_type = wallet_type;
-        wallet.account = Some(
-            Self::get_account(&wallet.wallet_type)
-                .map_err(WError::from_err("Wallet - new - failed to get account"))?,
-        );
-        wallet.init_addresses();
-        Ok(wallet)
-    }
+    pub fn new(wallet_type: WalletType) -> Result<Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new CLI-based wallet using the provided signing key.
     ///
@@ -121,16 +121,16 @@ impl Wallet {
     /// # Returns
     ///
     /// A new `Wallet` instance
-    pub fn new_cli(cli_skey: &str) -> Result<Self, WError> {
-        let mut wallet = Self::default();
-        wallet.wallet_type = WalletType::Cli(cli_skey.to_string());
-        wallet.account = Some(
-            Self::get_account(&wallet.wallet_type)
-                .map_err(WError::from_err("Wallet - new_cli - failed to get account"))?,
-        );
-        wallet.init_addresses();
-        Ok(wallet)
-    }
+    pub fn new_cli(cli_skey: &str) -> Result<Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new mnemonic-based wallet using the provided mnemonic phrase.
     ///
@@ -141,20 +141,20 @@ impl Wallet {
     /// # Returns
     ///
     /// A new `Wallet` instance with initialized addresses
-    pub fn new_mnemonic(mnemonic_phrase: &str) -> Result<Self, WError> {
-        let wallet_type = WalletType::MnemonicWallet(MnemonicWallet {
-            mnemonic_phrase: mnemonic_phrase.to_string(),
-            derivation_indices: DerivationIndices::default(),
-        });
-        let mut wallet = Self::empty();
-        wallet.wallet_type = wallet_type;
-        wallet.account = Some(
-            Self::get_account(&wallet.wallet_type)
-                .map_err(WError::from_err("Wallet - new_mnemonic"))?,
-        );
-        wallet.init_addresses();
-        Ok(wallet)
-    }
+    pub fn new_mnemonic(mnemonic_phrase: &str) -> Result<Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates a new root key-based wallet using the provided root key.
     ///
@@ -165,21 +165,21 @@ impl Wallet {
     /// # Returns
     ///
     /// A new `Wallet` instance with initialized addresses
-    pub fn new_root_key(root_key: &str) -> Result<Self, WError> {
-        let mut wallet = Self::default();
-        let wallet_type = WalletType::RootKeyWallet(RootKeyWallet {
-            root_key: root_key.to_string(),
-            derivation_indices: DerivationIndices::default(),
-        });
-        wallet.wallet_type = wallet_type;
-        wallet.account = Some(
-            Self::get_account(&wallet.wallet_type).map_err(WError::from_err(
-                "Wallet - new_root_key - failed to get account",
-            ))?,
-        );
-        wallet.init_addresses();
-        Ok(wallet)
-    }
+    pub fn new_root_key(root_key: &str) -> Result<Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the network ID for the wallet and reinitializes addresses.
     ///
@@ -190,11 +190,11 @@ impl Wallet {
     /// # Returns
     ///
     /// The updated wallet with reinitialized addresses
-    pub fn with_network_id(mut self, network_id: NetworkId) -> Self {
-        self.network_id = network_id;
-        self.init_addresses();
-        self
-    }
+    pub fn with_network_id(mut self, network_id: NetworkId) -> Self { unreachable!() 
+
+
+
+}
 
     /// Attaches a fetcher implementation to the wallet.
     ///
@@ -207,10 +207,10 @@ impl Wallet {
     /// # Returns
     ///
     /// The updated wallet with fetcher capability
-    pub fn with_fetcher<F: Fetcher + 'static>(mut self, fetcher: F) -> Self {
-        self.fetcher = Some(Box::new(fetcher));
-        self
-    }
+    pub fn with_fetcher<F: Fetcher + 'static>(mut self, fetcher: F) -> Self { unreachable!() 
+
+
+}
 
     /// Attaches a submitter implementation to the wallet.
     ///
@@ -223,10 +223,10 @@ impl Wallet {
     /// # Returns
     ///
     /// The updated wallet with submitter capability
-    pub fn with_submitter<S: Submitter + 'static>(mut self, submitter: S) -> Self {
-        self.submitter = Some(Box::new(submitter));
-        self
-    }
+    pub fn with_submitter<S: Submitter + 'static>(mut self, submitter: S) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the payment account indices for the wallet.
     ///
@@ -244,24 +244,24 @@ impl Wallet {
         &mut self,
         account_index: u32,
         key_index: u32,
-    ) -> Result<&mut Self, WError> {
-        match &mut self.wallet_type {
-            WalletType::MnemonicWallet(mnemonic_wallet) => {
-                mnemonic_wallet.payment_account(account_index, key_index);
-            }
-            WalletType::RootKeyWallet(root_key_wallet) => {
-                root_key_wallet.payment_account(account_index, key_index);
-            }
-            _ => {}
-        }
-        self.account = Some(
-            Self::get_account(&self.wallet_type).map_err(WError::from_err(
-                "Wallet - payment_account - failed to get account",
-            ))?,
-        );
-        self.init_addresses();
-        Ok(self)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the stake account indices for the wallet.
     ///
@@ -279,24 +279,24 @@ impl Wallet {
         &mut self,
         account_index: u32,
         key_index: u32,
-    ) -> Result<&mut Self, WError> {
-        match &mut self.wallet_type {
-            WalletType::MnemonicWallet(mnemonic_wallet) => {
-                mnemonic_wallet.stake_account(account_index, key_index);
-            }
-            WalletType::RootKeyWallet(root_key_wallet) => {
-                root_key_wallet.stake_account(account_index, key_index);
-            }
-            _ => {}
-        }
-        self.account = Some(
-            Self::get_account(&self.wallet_type).map_err(WError::from_err(
-                "Wallet - stake_account - failed to get account",
-            ))?,
-        );
-        self.init_addresses();
-        Ok(self)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the delegation representative (DRep) account indices for the wallet.
     ///
@@ -314,24 +314,24 @@ impl Wallet {
         &mut self,
         account_index: u32,
         key_index: u32,
-    ) -> Result<&mut Self, WError> {
-        match &mut self.wallet_type {
-            WalletType::MnemonicWallet(mnemonic_wallet) => {
-                mnemonic_wallet.drep_account(account_index, key_index);
-            }
-            WalletType::RootKeyWallet(root_key_wallet) => {
-                root_key_wallet.drep_account(account_index, key_index);
-            }
-            _ => {}
-        }
-        self.account = Some(
-            Self::get_account(&self.wallet_type).map_err(WError::from_err(
-                "Wallet - drep_account - failed to get account",
-            ))?,
-        );
-        self.init_addresses();
-        Ok(self)
-    }
+    ) -> Result<&mut Self, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Initializes or re-initializes wallet addresses based on the wallet type and current network ID.
     ///
@@ -347,68 +347,68 @@ impl Wallet {
     ///
     /// May panic if there are issues creating a mnemonic or decoding a root key.
     /// Consider using a version that returns Result instead if you need to handle these errors.
-    pub fn init_addresses(&mut self) -> &mut Self {
-        self.addresses = match &self.wallet_type {
-            WalletType::MnemonicWallet(mnemonic_wallet) => {
-                let mnemonic =
-                    Mnemonic::from_phrase(&mnemonic_wallet.mnemonic_phrase, Language::English)
-                        .map_err(WError::from_err(
-                            "Wallet - init_addresses - failed to create mnemonic",
-                        ))
-                        .unwrap();
-                let entropy = mnemonic.entropy();
-                let mut root_key = Bip32PrivateKey::from_bip39_entropy(entropy, &[]);
-                for index in mnemonic_wallet.derivation_indices.0.iter().take(3) {
-                    root_key = root_key.derive(index.clone());
-                }
+    pub fn init_addresses(&mut self) -> &mut Self { unreachable!() 
 
-                let payment_credential = Credential::from_keyhash(
-                    &root_key
-                        .derive(mnemonic_wallet.derivation_indices.0[3].clone())
-                        .derive(mnemonic_wallet.derivation_indices.0[4].clone())
-                        .to_public()
-                        .to_raw_key()
-                        .hash(),
-                );
 
-                let stake_credential = Credential::from_keyhash(
-                    &root_key.derive(2).derive(0).to_public().to_raw_key().hash(),
-                );
 
-                self.create_addresses(payment_credential, stake_credential)
-            }
-            WalletType::RootKeyWallet(root_key_wallet) => {
-                let mut root_key = Bip32PrivateKey::from_bech32(&root_key_wallet.root_key)
-                    .map_err(WError::from_err(
-                        "Wallet - init_addresses - invalid root key hex",
-                    ))
-                    .unwrap();
-                for index in root_key_wallet.derivation_indices.0.iter().take(3) {
-                    root_key = root_key.derive(index.clone());
-                }
 
-                let payment_credential = Credential::from_keyhash(
-                    &root_key
-                        .derive(root_key_wallet.derivation_indices.0[3].clone())
-                        .derive(root_key_wallet.derivation_indices.0[4].clone())
-                        .to_public()
-                        .to_raw_key()
-                        .hash(),
-                );
 
-                let stake_credential = Credential::from_keyhash(
-                    &root_key.derive(2).derive(0).to_public().to_raw_key().hash(),
-                );
 
-                self.create_addresses(payment_credential, stake_credential)
-            }
-            WalletType::Cli(_private_key) => Addresses {
-                base_address: None,
-                enterprise_address: None,
-            },
-        };
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Helper method to create addresses from payment and stake credentials.
     /// This reduces code duplication between wallet types.
@@ -416,75 +416,75 @@ impl Wallet {
         &self,
         payment_credential: Credential,
         stake_credential: Credential,
-    ) -> Addresses {
-        Addresses {
-            base_address: Some(BaseAddress::new(
-                self.network_id as u8,
-                &payment_credential,
-                &stake_credential,
-            )),
-            enterprise_address: Some(EnterpriseAddress::new(
-                self.network_id as u8,
-                &payment_credential,
-            )),
-        }
-    }
+    ) -> Addresses { unreachable!() 
 
-    pub fn sign_tx(&self, tx_hex: &str) -> Result<String, WError> {
-        match &self.wallet_type {
-            WalletType::Cli(cli_skey) => {
-                let signed_tx = sign_transaction(tx_hex, &[cli_skey])
-                    .map_err(WError::from_err("Wallet - sign_tx"))?;
-                Ok(signed_tx)
-            }
-            _ => {
-                let account = self.account.as_ref().ok_or_else(WError::from_opt(
-                    "Wallet - sign_tx",
-                    "get account from wallet",
-                ))?;
-                let signed_tx = account
-                    .sign_transaction(tx_hex)
-                    .map_err(WError::from_err("Wallet - sign_tx"))?;
-                Ok(signed_tx.to_string())
-            }
-        }
-    }
 
-    pub fn get_account(wallet_type: &WalletType) -> Result<Account, WError> {
-        let private_key: PrivateKey = match wallet_type {
-            WalletType::MnemonicWallet(mnemonic_wallet) => {
-                let mnemonic =
-                    Mnemonic::from_phrase(&mnemonic_wallet.mnemonic_phrase, Language::English)
-                        .map_err(WError::from_err(
-                            "Wallet - get_account - failed to create mnemonic",
-                        ))?;
-                let entropy = mnemonic.entropy();
-                let mut root_key = Bip32PrivateKey::from_bip39_entropy(entropy, &[]);
-                for index in &mnemonic_wallet.derivation_indices.0 {
-                    root_key = root_key.derive(index.clone());
-                }
-                root_key.to_raw_key()
-            }
-            WalletType::RootKeyWallet(root_key_wallet) => {
-                let mut root_key = Bip32PrivateKey::from_bech32(&root_key_wallet.root_key)
-                    .map_err(WError::from_err(
-                        "Wallet - get_account - invalid root key hex",
-                    ))?;
-                for index in &root_key_wallet.derivation_indices.0 {
-                    root_key = root_key.derive(index.clone());
-                }
-                root_key.to_raw_key()
-            }
-            WalletType::Cli(private_key) => PrivateKey::from_hex(&private_key).map_err(
-                WError::from_err("Wallet - get_account - invalid private key hex"),
-            )?,
-        };
-        let public_key = private_key.to_public();
-        Ok(Account {
-            private_key,
-            public_key,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn sign_tx(&self, tx_hex: &str) -> Result<String, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn get_account(wallet_type: &WalletType) -> Result<Account, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Gets a wallet address based on the specified address type.
     ///
@@ -495,34 +495,34 @@ impl Wallet {
     /// # Returns
     ///
     /// A Result containing either the bech32-encoded address or an error
-    pub fn get_change_address(&self, address_type: AddressType) -> Result<String, WError> {
-        match address_type {
-            AddressType::Payment => {
-                if let Some(base_address) = &self.addresses.base_address {
-                    let address = base_address.to_address();
-                    address.to_bech32(None).map_err(WError::from_err(
-                        "Failed to convert payment address to bech32",
-                    ))
-                } else {
-                    Err(WError::from_err(
-                        "Base address not available for this wallet type",
-                    )("Base address not initialized"))
-                }
-            }
-            AddressType::Enterprise => {
-                if let Some(enterprise_address) = &self.addresses.enterprise_address {
-                    let address = enterprise_address.to_address();
-                    address.to_bech32(None).map_err(WError::from_err(
-                        "Failed to convert enterprise address to bech32",
-                    ))
-                } else {
-                    Err(WError::from_err(
-                        "Enterprise address not available for this wallet type",
-                    )("Enterprise address not initialized"))
-                }
-            }
-        }
-    }
+    pub fn get_change_address(&self, address_type: AddressType) -> Result<String, WError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fetches unspent transaction outputs (UTxOs) for a wallet address.
     ///
@@ -542,21 +542,21 @@ impl Wallet {
         &self,
         address_type: Option<AddressType>,
         asset: Option<&str>,
-    ) -> Result<Vec<UTxO>, WError> {
-        let fetcher = self.fetcher.as_ref().ok_or_else(|| {
-            WError::from_err("Fetcher is required to fetch UTxOs. Please provide a fetcher.")(
-                "No fetcher provided",
-            )
-        })?;
+    ) -> Result<Vec<UTxO>, WError> { unreachable!() 
 
-        let address_type = address_type.unwrap_or(AddressType::Payment);
-        let address = self.get_change_address(address_type)?;
 
-        fetcher
-            .fetch_address_utxos(&address, asset)
-            .await
-            .map_err(WError::from_err("Failed to fetch UTxOs"))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fetches suitable collateral UTXOs from the wallet.
     ///
@@ -577,31 +577,31 @@ impl Wallet {
     pub async fn get_collateral(
         &self,
         address_type: Option<AddressType>,
-    ) -> Result<Vec<UTxO>, WError> {
-        let address_type = address_type.unwrap_or(AddressType::Payment);
-        let utxos = self.get_utxos(Some(address_type), None).await?;
+    ) -> Result<Vec<UTxO>, WError> { unreachable!() 
 
-        let mut collateral_candidates: Vec<UTxO> = utxos
-            .into_iter()
-            .filter(|utxo| {
-                utxo.output.amount.len() == 1
-                    && utxo.output.amount[0].unit() == "lovelace"
-                    && utxo.output.amount[0].quantity_i128() >= 5_000_000
-            })
-            .collect();
 
-        collateral_candidates.sort_by(|a, b| {
-            let a_quantity = a.output.amount[0].quantity_i128();
-            let b_quantity = b.output.amount[0].quantity_i128();
-            a_quantity.cmp(&b_quantity)
-        });
 
-        if let Some(smallest_utxo) = collateral_candidates.first() {
-            Ok(vec![smallest_utxo.clone()])
-        } else {
-            Ok(vec![])
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Submits a transaction to the Cardano blockchain.
     ///
@@ -623,19 +623,19 @@ impl Wallet {
     /// - The submitter encounters an issue while submitting the transaction
     /// - The transaction format is invalid
     ///
-    pub async fn submit_tx(&self, tx_hex: &str) -> Result<String, WError> {
-        let submitter = self.submitter.as_ref().ok_or_else(|| {
-            WError::from_err(
-                "Submitter is required to submit transactions. Please provide a submitter.",
-            )("No submitter provided")
-        })?;
+    pub async fn submit_tx(&self, tx_hex: &str) -> Result<String, WError> { unreachable!() 
 
-        submitter.submit_tx(tx_hex).await
-    }
+
+
+
+
+
+
+}
 }
 
 impl Default for Wallet {
-    fn default() -> Self {
-        Self::empty()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

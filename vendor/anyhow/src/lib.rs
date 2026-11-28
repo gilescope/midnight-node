@@ -277,9 +277,9 @@ use core::error::Error as StdError;
 
 #[cfg(all(not(feature = "std"), anyhow_no_core_error))]
 trait StdError: Debug + Display {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        None
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 #[doc(no_inline)]
@@ -647,8 +647,8 @@ pub trait Context<T, E>: context::private::Sealed {
 /// ```
 #[allow(non_snake_case)]
 #[inline]
-pub fn Ok<T>(value: T) -> Result<T> {
-    Result::Ok(value)
+pub fn Ok<T>(value: T) -> Result<T> { unreachable!() 
+
 }
 
 // Not public API. Referenced by macro-generated code.
@@ -720,9 +720,9 @@ pub mod __private {
 
         impl Bool for &bool {
             #[inline]
-            fn not(self) -> bool {
-                !*self
-            }
+            fn not(self) -> bool { unreachable!() 
+
+}
         }
     }
 }

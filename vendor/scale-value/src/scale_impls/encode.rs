@@ -46,12 +46,12 @@ impl<T> EncodeAsFields for Value<T> {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        match &self.value {
-            ValueDef::Composite(composite) => composite.encode_as_fields_to(fields, types, out),
-            _ => Err(Error::custom_str("Cannot encode non-composite Value shape into fields")),
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> EncodeAsFields for Composite<T> {
@@ -60,19 +60,19 @@ impl<T> EncodeAsFields for Composite<T> {
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
         out: &mut Vec<u8>,
-    ) -> Result<(), Error> {
-        match self {
-            Composite::Named(vals) => {
-                let keyvals =
-                    vals.iter().map(|(key, val)| (Some(&**key), CompositeField::new(val)));
-                EncodeComposite::new(keyvals).encode_composite_fields_to(fields, types, out)
-            }
-            Composite::Unnamed(vals) => {
-                let vals = vals.iter().map(|val| (None, CompositeField::new(val)));
-                EncodeComposite::new(vals).encode_composite_fields_to(fields, types, out)
-            }
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // A scale-value composite type can represent sequences, arrays, composites and tuples. `scale_encode`'s Composite helper

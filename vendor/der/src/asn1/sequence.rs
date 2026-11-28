@@ -40,52 +40,52 @@ impl SequenceRef {
     ///
     /// # Errors
     /// Returns [`Error`] in the event `slice` is too long.
-    pub fn new(slice: &[u8]) -> Result<&Self> {
-        BytesRef::new(slice)
-            .map(Self::from_bytes_ref)
-            .map_err(|_| ErrorKind::Length { tag: Tag::Sequence }.into())
-    }
+    pub fn new(slice: &[u8]) -> Result<&Self> { unreachable!() 
+
+
+
+}
 
     /// Create a [`SequenceRef`] from a [`BytesRef`].
     ///
     /// Implemented as an inherent method to keep [`BytesRef`] out of the public API.
-    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self {
-        // SAFETY: `Self` is a `repr(transparent)` newtype for `BytesRef`
-        #[allow(unsafe_code)]
-        unsafe {
-            &*(bytes_ref.as_ptr() as *const Self)
-        }
-    }
+    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Borrow the inner byte slice.
     #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        self.body.as_slice()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for SequenceRef {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<'a> DecodeValue<'a> for &'a SequenceRef {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        <&'a BytesRef>::decode_value(reader, header).map(SequenceRef::from_bytes_ref)
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl EncodeValue for SequenceRef {
-    fn value_len(&self) -> Result<Length> {
-        Ok(self.body.len())
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        self.body.encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> Sequence<'a> for &'a SequenceRef {}

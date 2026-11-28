@@ -26,14 +26,14 @@ pub struct FilterId(u64);
 
 impl FilterId {
 	/// Creates a filter id from its numeric representation
-	pub fn new(id: u64) -> Self {
-		FilterId(id)
-	}
+	pub fn new(id: u64) -> Self { unreachable!() 
+
+}
 
 	/// Returns the numeric representation of this filter id
-	pub fn as_u64(&self) -> u64 {
-		self.0
-	}
+	pub fn as_u64(&self) -> u64 { unreachable!() 
+
+}
 }
 
 /// Live statement event emitted by a multi-filter subscription
@@ -95,40 +95,40 @@ pub enum OptimizedTopicFilter {
 
 impl OptimizedTopicFilter {
 	/// Check if the statement matches the filter.
-	pub fn matches(&self, statement: &Statement) -> bool {
-		match self {
-			OptimizedTopicFilter::Any => true,
-			OptimizedTopicFilter::MatchAll(topics) => {
-				topics.iter().all(|topic| statement.topics().contains(topic))
-			},
-			OptimizedTopicFilter::MatchAny(topics) => {
-				statement.topics().iter().any(|topic| topics.contains(topic))
-			},
-		}
-	}
+	pub fn matches(&self, statement: &Statement) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Convert TopicFilter to CheckedTopicFilter.
 impl From<TopicFilter> for OptimizedTopicFilter {
-	fn from(filter: TopicFilter) -> Self {
-		match filter {
-			TopicFilter::Any => OptimizedTopicFilter::Any,
-			TopicFilter::MatchAll(topics) => {
-				let mut parsed_topics = HashSet::with_capacity(topics.len());
-				for topic in topics {
-					parsed_topics.insert(topic);
-				}
-				OptimizedTopicFilter::MatchAll(parsed_topics)
-			},
-			TopicFilter::MatchAny(topics) => {
-				let mut parsed_topics = HashSet::with_capacity(topics.len());
-				for topic in topics {
-					parsed_topics.insert(topic);
-				}
-				OptimizedTopicFilter::MatchAny(parsed_topics)
-			},
-		}
-	}
+	fn from(filter: TopicFilter) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Reason why a statement was rejected from the store.
@@ -165,15 +165,15 @@ pub enum RejectionReason {
 
 impl RejectionReason {
 	/// Returns a short string label suitable for use in metrics.
-	pub fn label(&self) -> &'static str {
-		match self {
-			RejectionReason::DataTooLarge { .. } => "data_too_large",
-			RejectionReason::ChannelPriorityTooLow { .. } => "channel_priority_too_low",
-			RejectionReason::AccountFull { .. } => "account_full",
-			RejectionReason::StoreFull => "store_full",
-			RejectionReason::NoAllowance => "no_allowance",
-		}
-	}
+	pub fn label(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Reason why a statement failed validation.
@@ -198,14 +198,14 @@ pub enum InvalidReason {
 
 impl InvalidReason {
 	/// Returns a short string label suitable for use in metrics.
-	pub fn label(&self) -> &'static str {
-		match self {
-			InvalidReason::NoProof => "no_proof",
-			InvalidReason::BadProof => "bad_proof",
-			InvalidReason::EncodingTooLarge { .. } => "encoding_too_large",
-			InvalidReason::AlreadyExpired => "already_expired",
-		}
-	}
+	pub fn label(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Statement submission outcome
@@ -263,21 +263,21 @@ pub enum SubmitRejectionReason {
 }
 
 impl From<RejectionReason> for SubmitRejectionReason {
-	fn from(reason: RejectionReason) -> Self {
-		match reason {
-			RejectionReason::DataTooLarge { submitted_size, available_size } => {
-				SubmitRejectionReason::DataTooLarge { submitted_size, available_size }
-			},
-			RejectionReason::ChannelPriorityTooLow { submitted_expiry, min_expiry } => {
-				SubmitRejectionReason::ChannelPriorityTooLow { submitted_expiry, min_expiry }
-			},
-			RejectionReason::AccountFull { submitted_expiry, min_expiry } => {
-				SubmitRejectionReason::AccountFull { submitted_expiry, min_expiry }
-			},
-			RejectionReason::StoreFull => SubmitRejectionReason::StoreFull,
-			RejectionReason::NoAllowance => SubmitRejectionReason::NoAllowance,
-		}
-	}
+	fn from(reason: RejectionReason) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Invalid reason as exposed by the spec-v2 `statement_unstable_submit` RPC.
@@ -304,16 +304,16 @@ pub enum SubmitInvalidReason {
 }
 
 impl From<InvalidReason> for SubmitInvalidReason {
-	fn from(reason: InvalidReason) -> Self {
-		match reason {
-			InvalidReason::NoProof => SubmitInvalidReason::NoProof,
-			InvalidReason::BadProof => SubmitInvalidReason::BadProof,
-			InvalidReason::EncodingTooLarge { submitted_size, max_size } => {
-				SubmitInvalidReason::EncodingTooLarge { submitted_size, max_size }
-			},
-			InvalidReason::AlreadyExpired => SubmitInvalidReason::AlreadyExpired,
-		}
-	}
+	fn from(reason: InvalidReason) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Statement submission outcome exposed by the spec-v2 `statement_unstable_submit` RPC.
@@ -333,19 +333,19 @@ pub enum SubmitOutcome {
 
 impl SubmitOutcome {
 	/// Converts a store submission result into the RPC-visible outcome
-	pub fn from_submit_result(result: SubmitResult) -> std::result::Result<Self, Error> {
-		match result {
-			SubmitResult::New => Ok(SubmitOutcome::New),
-			SubmitResult::Known => Ok(SubmitOutcome::Known),
-			// The store only returns `KnownExpired` for `Network` sources; the RPC path is `Local`.
-			SubmitResult::KnownExpired => {
-				Err(Error::Storage("unexpected KnownExpired on local submission".into()))
-			},
-			SubmitResult::Rejected(reason) => Ok(SubmitOutcome::Rejected(reason.into())),
-			SubmitResult::Invalid(reason) => Ok(SubmitOutcome::Invalid(reason.into())),
-			SubmitResult::InternalError(error) => Err(error),
-		}
-	}
+	pub fn from_submit_result(result: SubmitResult) -> std::result::Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An item returned by the statement subscription stream.

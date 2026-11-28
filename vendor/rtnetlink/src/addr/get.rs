@@ -30,9 +30,9 @@ impl AddressGetRequest {
         }
     }
 
-    pub fn message_mut(&mut self) -> &mut AddressMessage {
-        &mut self.message
-    }
+    pub fn message_mut(&mut self) -> &mut AddressMessage { unreachable!() 
+
+}
 
     pub fn execute(self) -> impl Stream<Item = Result<AddressMessage, Error>> {
         let AddressGetRequest {
@@ -61,22 +61,22 @@ impl AddressGetRequest {
     }
 
     /// Return only the addresses of the given interface.
-    pub fn set_link_index_filter(mut self, index: u32) -> Self {
-        self.filter_builder.index = Some(index);
-        self
-    }
+    pub fn set_link_index_filter(mut self, index: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Return only the addresses of the given prefix length.
-    pub fn set_prefix_length_filter(mut self, prefix: u8) -> Self {
-        self.filter_builder.prefix_len = Some(prefix);
-        self
-    }
+    pub fn set_prefix_length_filter(mut self, prefix: u8) -> Self { unreachable!() 
+
+
+}
 
     /// Return only AddressMessages filtered by the given address.
-    pub fn set_address_filter(mut self, address: IpAddr) -> Self {
-        self.filter_builder.address = Some(address);
-        self
-    }
+    pub fn set_address_filter(mut self, address: IpAddr) -> Self { unreachable!() 
+
+
+}
 }
 
 // The reason for having filters, is that we cannot retrieve addresses

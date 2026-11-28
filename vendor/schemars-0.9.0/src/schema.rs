@@ -69,56 +69,56 @@ impl<'de> Deserialize<'de> for Schema {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        let value = Value::deserialize(deserializer)?;
-        Schema::validate(&value)?;
-        Ok(Schema(value))
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl Serialize for Schema {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        ser::OrderedKeywordWrapper(&self.0).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl PartialEq<bool> for Schema {
-    fn eq(&self, other: &bool) -> bool {
-        self.as_bool() == Some(*other)
-    }
+    fn eq(&self, other: &bool) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Map<String, Value>> for Schema {
-    fn eq(&self, other: &Map<String, Value>) -> bool {
-        self.as_object() == Some(other)
-    }
+    fn eq(&self, other: &Map<String, Value>) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Value> for Schema {
-    fn eq(&self, other: &Value) -> bool {
-        self.as_value() == other
-    }
+    fn eq(&self, other: &Value) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Schema> for bool {
-    fn eq(&self, other: &Schema) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Schema) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Schema> for Map<String, Value> {
-    fn eq(&self, other: &Schema) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Schema) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Schema> for Value {
-    fn eq(&self, other: &Schema) -> bool {
-        other == self
-    }
+    fn eq(&self, other: &Schema) -> bool { unreachable!() 
+
+}
 }
 
 impl Schema {
@@ -126,54 +126,54 @@ impl Schema {
     ///
     /// The given reference string should be a URI reference. This will usually be a JSON Pointer
     /// in [URI Fragment representation](https://tools.ietf.org/html/rfc6901#section-6).
-    pub fn new_ref(reference: String) -> Self {
-        let mut map = Map::new();
-        map.insert("$ref".to_owned(), Value::String(reference));
-        Self(Value::Object(map))
-    }
+    pub fn new_ref(reference: String) -> Self { unreachable!() 
+
+
+
+}
 
     /// Borrows the `Schema`'s underlying JSON value.
-    pub fn as_value(&self) -> &Value {
-        &self.0
-    }
+    pub fn as_value(&self) -> &Value { unreachable!() 
+
+}
 
     /// If the `Schema`'s underlying JSON value is a bool, returns the bool value.
-    pub fn as_bool(&self) -> Option<bool> {
-        self.0.as_bool()
-    }
+    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
+
+}
 
     /// If the `Schema`'s underlying JSON value is an object, borrows the object as a `Map` of
     /// properties.
-    pub fn as_object(&self) -> Option<&Map<String, Value>> {
-        self.0.as_object()
-    }
+    pub fn as_object(&self) -> Option<&Map<String, Value>> { unreachable!() 
+
+}
 
     /// If the `Schema`'s underlying JSON value is an object, mutably borrows the object as a `Map`
     /// of properties.
-    pub fn as_object_mut(&mut self) -> Option<&mut Map<String, Value>> {
-        self.0.as_object_mut()
-    }
+    pub fn as_object_mut(&mut self) -> Option<&mut Map<String, Value>> { unreachable!() 
 
-    pub(crate) fn try_to_object(self) -> Result<Map<String, Value>, bool> {
-        match self.0 {
-            Value::Object(m) => Ok(m),
-            Value::Bool(b) => Err(b),
-            _ => unreachable!(),
-        }
-    }
+}
 
-    pub(crate) fn try_as_object_mut(&mut self) -> Result<&mut Map<String, Value>, bool> {
-        match &mut self.0 {
-            Value::Object(m) => Ok(m),
-            Value::Bool(b) => Err(*b),
-            _ => unreachable!(),
-        }
-    }
+    pub(crate) fn try_to_object(self) -> Result<Map<String, Value>, bool> { unreachable!() 
+
+
+
+
+
+}
+
+    pub(crate) fn try_as_object_mut(&mut self) -> Result<&mut Map<String, Value>, bool> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the `Schema`'s underlying JSON value.
-    pub fn to_value(self) -> Value {
-        self.0
-    }
+    pub fn to_value(self) -> Value { unreachable!() 
+
+}
 
     /// Converts the `Schema` (if it wraps a bool value) into an equivalent object schema. Then
     /// mutably borrows the object as a `Map` of properties.
@@ -182,19 +182,19 @@ impl Schema {
     /// possible values. `false` is transformed into the schema `{"not": {}}`, which does not
     /// successfully validate against any value.
     #[allow(clippy::missing_panics_doc)]
-    pub fn ensure_object(&mut self) -> &mut Map<String, Value> {
-        if let Some(b) = self.as_bool() {
-            let mut map = Map::new();
-            if !b {
-                map.insert("not".into(), Value::Object(Map::new()));
-            }
-            self.0 = Value::Object(map);
-        }
+    pub fn ensure_object(&mut self) -> &mut Map<String, Value> { unreachable!() 
 
-        self.0
-            .as_object_mut()
-            .expect("Schema value should be of type Object.")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a property into the schema, replacing any previous value.
     ///
@@ -217,9 +217,9 @@ impl Schema {
     ///
     /// assert_eq!(schema, json_schema!({"type": "object"}));
     /// ```
-    pub fn insert(&mut self, k: String, v: Value) -> Option<Value> {
-        self.ensure_object().insert(k, v)
-    }
+    pub fn insert(&mut self, k: String, v: Value) -> Option<Value> { unreachable!() 
+
+}
 
     /// If the `Schema`'s underlying JSON value is an object, gets a reference to that object's
     /// value for the given key if it exists.
@@ -242,9 +242,9 @@ impl Schema {
     where
         String: core::borrow::Borrow<Q>,
         Q: ?Sized + Ord + Eq + core::hash::Hash,
-    {
-        self.0.as_object().and_then(|o| o.get(key))
-    }
+    { unreachable!() 
+
+}
 
     /// If the `Schema`'s underlying JSON value is an object, removes and returns its value for the
     /// given key.
@@ -264,40 +264,40 @@ impl Schema {
     where
         String: core::borrow::Borrow<Q>,
         Q: ?Sized + Ord + Eq + core::hash::Hash,
-    {
-        self.0.as_object_mut().and_then(|o| o.remove(key))
-    }
+    { unreachable!() 
 
-    pub(crate) fn has_type(&self, ty: &str) -> bool {
-        match self.0.get("type") {
-            Some(Value::Array(values)) => values.iter().any(|v| v.as_str() == Some(ty)),
-            Some(Value::String(s)) => s == ty,
-            _ => false,
-        }
-    }
+}
 
-    fn validate<E: serde::de::Error>(value: &Value) -> Result<(), E> {
-        use serde::de::Unexpected;
-        let unexpected = match value {
-            Value::Bool(_) | Value::Object(_) => return Ok(()),
-            Value::Null => Unexpected::Unit,
-            Value::Number(n) => {
-                if let Some(u) = n.as_u64() {
-                    Unexpected::Unsigned(u)
-                } else if let Some(i) = n.as_i64() {
-                    Unexpected::Signed(i)
-                } else if let Some(f) = n.as_f64() {
-                    Unexpected::Float(f)
-                } else {
-                    unreachable!()
-                }
-            }
-            Value::String(s) => Unexpected::Str(s),
-            Value::Array(_) => Unexpected::Seq,
-        };
+    pub(crate) fn has_type(&self, ty: &str) -> bool { unreachable!() 
 
-        Err(E::invalid_type(unexpected, &"object or boolean"))
-    }
+
+
+
+
+}
+
+    fn validate<E: serde::de::Error>(value: &Value) -> Result<(), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(unsafe_code)]
     #[ref_cast_custom]
@@ -309,70 +309,70 @@ impl Schema {
 }
 
 impl From<Schema> for Value {
-    fn from(v: Schema) -> Value {
-        v.0
-    }
+    fn from(v: Schema) -> Value { unreachable!() 
+
+}
 }
 
 impl core::convert::TryFrom<Value> for Schema {
     type Error = serde_json::Error;
 
-    fn try_from(value: Value) -> serde_json::Result<Schema> {
-        Schema::validate(&value)?;
-        Ok(Schema(value))
-    }
+    fn try_from(value: Value) -> serde_json::Result<Schema> { unreachable!() 
+
+
+}
 }
 
 impl<'a> core::convert::TryFrom<&'a Value> for &'a Schema {
     type Error = serde_json::Error;
 
-    fn try_from(value: &Value) -> serde_json::Result<&Schema> {
-        Schema::validate(value)?;
-        Ok(Schema::ref_cast(value))
-    }
+    fn try_from(value: &Value) -> serde_json::Result<&Schema> { unreachable!() 
+
+
+}
 }
 
 impl<'a> core::convert::TryFrom<&'a mut Value> for &'a mut Schema {
     type Error = serde_json::Error;
 
-    fn try_from(value: &mut Value) -> serde_json::Result<&mut Schema> {
-        Schema::validate(value)?;
-        Ok(Schema::ref_cast_mut(value))
-    }
+    fn try_from(value: &mut Value) -> serde_json::Result<&mut Schema> { unreachable!() 
+
+
+}
 }
 
 impl Default for Schema {
-    fn default() -> Self {
-        Self(Value::Object(Map::new()))
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl From<Map<String, Value>> for Schema {
-    fn from(o: Map<String, Value>) -> Self {
-        Schema(Value::Object(o))
-    }
+    fn from(o: Map<String, Value>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<bool> for Schema {
-    fn from(b: bool) -> Self {
-        Schema(Value::Bool(b))
-    }
+    fn from(b: bool) -> Self { unreachable!() 
+
+}
 }
 
 impl crate::JsonSchema for Schema {
-    fn schema_name() -> alloc::borrow::Cow<'static, str> {
-        "Schema".into()
-    }
+    fn schema_name() -> alloc::borrow::Cow<'static, str> { unreachable!() 
 
-    fn schema_id() -> alloc::borrow::Cow<'static, str> {
-        "schemars::Schema".into()
-    }
+}
 
-    fn json_schema(_: &mut crate::SchemaGenerator) -> Schema {
-        crate::json_schema!({
-            "type": ["object", "boolean"]
-        })
-    }
+    fn schema_id() -> alloc::borrow::Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut crate::SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+}
 }
 
 mod ser {
@@ -399,42 +399,42 @@ mod ser {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: serde::Serializer,
-        {
-            match self.0 {
-                Value::Array(array) => {
-                    let mut seq = serializer.serialize_seq(Some(array.len()))?;
-                    for value in array {
-                        seq.serialize_element(&OrderedKeywordWrapper(value))?;
-                    }
-                    seq.end()
-                }
-                Value::Object(object) => {
-                    let mut map = serializer.serialize_map(Some(object.len()))?;
+        { unreachable!() 
 
-                    for key in ORDERED_KEYWORDS_START {
-                        if let Some(value) = object.get(key) {
-                            map.serialize_entry(key, &OrderedKeywordWrapper(value))?;
-                        }
-                    }
 
-                    for (key, value) in object {
-                        if !ORDERED_KEYWORDS_START.contains(&key.as_str())
-                            && !ORDERED_KEYWORDS_END.contains(&key.as_str())
-                        {
-                            map.serialize_entry(key, &OrderedKeywordWrapper(value))?;
-                        }
-                    }
 
-                    for key in ORDERED_KEYWORDS_END {
-                        if let Some(value) = object.get(key) {
-                            map.serialize_entry(key, &OrderedKeywordWrapper(value))?;
-                        }
-                    }
 
-                    map.end()
-                }
-                _ => self.0.serialize(serializer),
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }

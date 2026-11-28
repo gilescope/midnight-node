@@ -27,8 +27,8 @@ pub struct Repeat<T> {
 /// let x: Vec<(i32, i32)> = repeat(22).zip(0..3).collect();
 /// assert_eq!(x, vec![(22, 0), (22, 1), (22, 2)]);
 /// ```
-pub fn repeat<T: Clone + Send>(element: T) -> Repeat<T> {
-    Repeat { element }
+pub fn repeat<T: Clone + Send>(element: T) -> Repeat<T> { unreachable!() 
+
 }
 
 impl<T> Repeat<T>
@@ -42,9 +42,9 @@ where
     /// more functionality than `Repeat` alone.
     ///
     /// [`take()`]: IndexedParallelIterator::take()
-    pub fn take(self, n: usize) -> RepeatN<T> {
-        repeat_n(self.element, n)
-    }
+    pub fn take(self, n: usize) -> RepeatN<T> { unreachable!() 
+
+}
 
     /// Iterates tuples, repeating the element with items from another
     /// iterator, similar to the general [`zip()`].
@@ -53,11 +53,11 @@ where
     pub fn zip<Z>(self, zip_op: Z) -> Zip<RepeatN<T>, Z::Iter>
     where
         Z: IntoParallelIterator<Iter: IndexedParallelIterator>,
-    {
-        let z = zip_op.into_par_iter();
-        let n = z.len();
-        self.take(n).zip(z)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> ParallelIterator for Repeat<T>
@@ -69,12 +69,12 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = RepeatProducer {
-            element: self.element,
-        };
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Unindexed producer for `Repeat`.
@@ -85,23 +85,23 @@ struct RepeatProducer<T: Clone + Send> {
 impl<T: Clone + Send> UnindexedProducer for RepeatProducer<T> {
     type Item = T;
 
-    fn split(self) -> (Self, Option<Self>) {
-        (
-            RepeatProducer {
-                element: self.element.clone(),
-            },
-            Some(RepeatProducer {
-                element: self.element,
-            }),
-        )
-    }
+    fn split(self) -> (Self, Option<Self>) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<F>(self, folder: F) -> F
     where
         F: Folder<T>,
-    {
-        folder.consume_iter(iter::repeat(self.element))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Iterator adaptor for [the `repeat_n()` function].
@@ -123,12 +123,12 @@ pub struct RepeatN<T> {
 /// let x: Vec<(i32, i32)> = repeat_n(22, 3).zip(0..3).collect();
 /// assert_eq!(x, vec![(22, 0), (22, 1), (22, 2)]);
 /// ```
-pub fn repeat_n<T: Clone + Send>(element: T, n: usize) -> RepeatN<T> {
-    let inner = match NonZeroUsize::new(n) {
-        Some(count) => RepeatNProducer::Repeats(element, count),
-        None => RepeatNProducer::Empty,
-    };
-    RepeatN { inner }
+pub fn repeat_n<T: Clone + Send>(element: T, n: usize) -> RepeatN<T> { unreachable!() 
+
+
+
+
+
 }
 
 /// Creates a parallel iterator that produces `n` repeats of `element`
@@ -136,21 +136,21 @@ pub fn repeat_n<T: Clone + Send>(element: T, n: usize) -> RepeatN<T> {
 ///
 /// Deprecated in favor of [`repeat_n`] for consistency with the standard library.
 #[deprecated(note = "use `repeat_n`")]
-pub fn repeatn<T: Clone + Send>(element: T, n: usize) -> RepeatN<T> {
-    repeat_n(element, n)
+pub fn repeatn<T: Clone + Send>(element: T, n: usize) -> RepeatN<T> { unreachable!() 
+
 }
 
 impl<T: fmt::Debug> fmt::Debug for RepeatN<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut dbg = f.debug_struct("RepeatN");
-        if let RepeatNProducer::Repeats(element, count) = &self.inner {
-            dbg.field("count", &count.get())
-                .field("element", element)
-                .finish()
-        } else {
-            dbg.field("count", &0usize).finish_non_exhaustive()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> ParallelIterator for RepeatN<T>
@@ -162,13 +162,13 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.inner.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T> IndexedParallelIterator for RepeatN<T>
@@ -178,20 +178,20 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(self.inner)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.inner.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Producer for `RepeatN`.
@@ -205,91 +205,91 @@ impl<T: Clone + Send> Producer for RepeatNProducer<T> {
     type Item = T;
     type IntoIter = Self;
 
-    fn into_iter(self) -> Self::IntoIter {
-        // We could potentially use `std::iter::RepeatN` with MSRV 1.82, but we have no way to
-        // create an empty instance without a value in hand, like `repeat_n(value, 0)`.
-        self
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        if let Self::Repeats(element, count) = self {
-            assert!(index <= count.get());
-            match (
-                NonZeroUsize::new(index),
-                NonZeroUsize::new(count.get() - index),
-            ) {
-                (Some(left), Some(right)) => (
-                    Self::Repeats(element.clone(), left),
-                    Self::Repeats(element, right),
-                ),
-                (Some(left), None) => (Self::Repeats(element, left), Self::Empty),
-                (None, Some(right)) => (Self::Empty, Self::Repeats(element, right)),
-                (None, None) => unreachable!(),
-            }
-        } else {
-            assert!(index == 0);
-            (Self::Empty, Self::Empty)
-        }
-    }
+
+
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone> Iterator for RepeatNProducer<T> {
     type Item = T;
 
     #[inline]
-    fn next(&mut self) -> Option<T> {
-        if let Self::Repeats(element, count) = self {
-            if let Some(rem) = NonZeroUsize::new(count.get() - 1) {
-                *count = rem;
-                Some(element.clone())
-            } else {
-                match mem::replace(self, Self::Empty) {
-                    Self::Repeats(element, _) => Some(element),
-                    Self::Empty => unreachable!(),
-                }
-            }
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn nth(&mut self, n: usize) -> Option<T> {
-        if let Self::Repeats(_, count) = self {
-            if let Some(rem) = NonZeroUsize::new(count.get().saturating_sub(n)) {
-                *count = rem;
-                return self.next();
-            }
-            *self = Self::Empty;
-        }
-        None
-    }
+    fn nth(&mut self, n: usize) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.len();
-        (len, Some(len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<T: Clone> DoubleEndedIterator for RepeatNProducer<T> {
     #[inline]
-    fn next_back(&mut self) -> Option<T> {
-        self.next()
-    }
+    fn next_back(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     #[inline]
-    fn nth_back(&mut self, n: usize) -> Option<T> {
-        self.nth(n)
-    }
+    fn nth_back(&mut self, n: usize) -> Option<T> { unreachable!() 
+
+}
 }
 
 impl<T: Clone> ExactSizeIterator for RepeatNProducer<T> {
     #[inline]
-    fn len(&self) -> usize {
-        match self {
-            Self::Repeats(_, count) => count.get(),
-            Self::Empty => 0,
-        }
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }

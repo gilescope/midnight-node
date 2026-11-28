@@ -148,17 +148,17 @@ impl Locale {
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        parse_locale(code_units)
-    }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// Normalize the locale (operating on UTF-8 formatted byte slices)
     ///
@@ -177,10 +177,10 @@ impl Locale {
     /// );
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn normalize_utf8(input: &[u8]) -> Result<Cow<'_, str>, ParseError> {
-        let locale = Self::try_from_utf8(input)?;
-        Ok(writeable::to_string_or_borrow(&locale, input))
-    }
+    pub fn normalize_utf8(input: &[u8]) -> Result<Cow<'_, str>, ParseError> { unreachable!() 
+
+
+}
 
     /// Normalize the locale (operating on strings)
     ///
@@ -199,9 +199,9 @@ impl Locale {
     /// );
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn normalize(input: &str) -> Result<Cow<'_, str>, ParseError> {
-        Self::normalize_utf8(input.as_bytes())
-    }
+    pub fn normalize(input: &str) -> Result<Cow<'_, str>, ParseError> { unreachable!() 
+
+}
 
     /// Compare this [`Locale`] with BCP-47 bytes.
     ///
@@ -257,9 +257,9 @@ impl Locale {
     ///
     /// assert_eq!(expected_ordering, strict_cmp_strings);
     /// ```
-    pub fn strict_cmp(&self, other: &[u8]) -> Ordering {
-        writeable::cmp_utf8(self, other)
-    }
+    pub fn strict_cmp(&self, other: &[u8]) -> Ordering { unreachable!() 
+
+}
 
     #[expect(clippy::type_complexity)]
     pub(crate) fn as_tuple(
@@ -288,9 +288,9 @@ impl Locale {
             &extensions::private::Private,
             &[extensions::other::Other],
         ),
-    ) {
-        (self.id.as_tuple(), self.extensions.as_tuple())
-    }
+    ) { unreachable!() 
+
+}
 
     /// Returns an ordering suitable for use in [`BTreeSet`].
     ///
@@ -367,9 +367,9 @@ impl Locale {
     /// ```
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     /// Compare this `Locale` with a potentially unnormalized BCP-47 string.
     ///
@@ -397,49 +397,49 @@ impl Locale {
     /// }
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn normalizing_eq(&self, other: &str) -> bool {
-        macro_rules! subtag_matches {
-            ($T:ty, $iter:ident, $expected:expr) => {
-                $iter
-                    .next()
-                    .map(|b| <$T>::try_from_utf8(b) == Ok($expected))
-                    .unwrap_or(false)
-            };
-        }
+    pub fn normalizing_eq(&self, other: &str) -> bool { unreachable!() 
 
-        let mut iter = SubtagIterator::new(other.as_bytes());
-        if !subtag_matches!(subtags::Language, iter, self.id.language) {
-            return false;
-        }
-        if let Some(ref script) = self.id.script {
-            if !subtag_matches!(subtags::Script, iter, *script) {
-                return false;
-            }
-        }
-        if let Some(ref region) = self.id.region {
-            if !subtag_matches!(subtags::Region, iter, *region) {
-                return false;
-            }
-        }
-        for variant in self.id.variants.iter() {
-            if !subtag_matches!(subtags::Variant, iter, *variant) {
-                return false;
-            }
-        }
-        if !self.extensions.is_empty() {
-            match extensions::Extensions::try_from_iter(&mut iter) {
-                Ok(exts) => {
-                    if self.extensions != exts {
-                        return false;
-                    }
-                }
-                Err(_) => {
-                    return false;
-                }
-            }
-        }
-        iter.next().is_none()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)] // macro use
     #[expect(clippy::type_complexity)]
@@ -464,11 +464,11 @@ impl Locale {
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        self.id.for_each_subtag_str(f)?;
-        self.extensions.for_each_subtag_str(f)?;
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -477,30 +477,30 @@ impl FromStr for Locale {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl From<LanguageIdentifier> for Locale {
-    fn from(id: LanguageIdentifier) -> Self {
-        Self {
-            id,
-            extensions: extensions::Extensions::default(),
-        }
-    }
+    fn from(id: LanguageIdentifier) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Locale> for LanguageIdentifier {
-    fn from(loc: Locale) -> Self {
-        loc.id
-    }
+    fn from(loc: Locale) -> Self { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for Locale {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        writeable::Writeable::write_to(self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl_writeable_for_each_subtag_str_no_test!(Locale, selff, selff.extensions.is_empty() => selff.id.writeable_borrow());
@@ -544,12 +544,12 @@ fn test_writeable() {
 /// assert_eq!(Locale::from(language!("en")), locale!("en"));
 /// ```
 impl From<subtags::Language> for Locale {
-    fn from(language: subtags::Language) -> Self {
-        Self {
-            id: language.into(),
-            extensions: extensions::Extensions::new(),
-        }
-    }
+    fn from(language: subtags::Language) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Examples
@@ -561,12 +561,12 @@ impl From<subtags::Language> for Locale {
 /// assert_eq!(Locale::from(Some(script!("latn"))), locale!("und-Latn"));
 /// ```
 impl From<Option<subtags::Script>> for Locale {
-    fn from(script: Option<subtags::Script>) -> Self {
-        Self {
-            id: script.into(),
-            extensions: extensions::Extensions::new(),
-        }
-    }
+    fn from(script: Option<subtags::Script>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Examples
@@ -578,12 +578,12 @@ impl From<Option<subtags::Script>> for Locale {
 /// assert_eq!(Locale::from(Some(region!("US"))), locale!("und-US"));
 /// ```
 impl From<Option<subtags::Region>> for Locale {
-    fn from(region: Option<subtags::Region>) -> Self {
-        Self {
-            id: region.into(),
-            extensions: extensions::Extensions::new(),
-        }
-    }
+    fn from(region: Option<subtags::Region>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Examples
@@ -617,10 +617,10 @@ impl
             Option<subtags::Script>,
             Option<subtags::Region>,
         ),
-    ) -> Self {
-        Self {
-            id: lsr.into(),
-            extensions: extensions::Extensions::new(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 }

@@ -14,18 +14,18 @@ use crate::{Direction, EdgeType};
 
 impl<'a, G> Frozen<'a, G> {
     /// Create a new `Frozen` from a mutable reference to a graph.
-    pub fn new(gr: &'a mut G) -> Self {
-        Frozen(gr)
-    }
+    pub fn new(gr: &'a mut G) -> Self { unreachable!() 
+
+}
 }
 
 /// Deref allows transparent access to all shared reference (read-only)
 /// functionality in the underlying graph.
 impl<G> Deref for Frozen<'_, G> {
     type Target = G;
-    fn deref(&self) -> &G {
-        self.0
-    }
+    fn deref(&self) -> &G { unreachable!() 
+
+}
 }
 
 impl<G, I> Index<I> for Frozen<'_, G>
@@ -33,18 +33,18 @@ where
     G: Index<I>,
 {
     type Output = G::Output;
-    fn index(&self, i: I) -> &G::Output {
-        self.0.index(i)
-    }
+    fn index(&self, i: I) -> &G::Output { unreachable!() 
+
+}
 }
 
 impl<G, I> IndexMut<I> for Frozen<'_, G>
 where
     G: IndexMut<I>,
 {
-    fn index_mut(&mut self, i: I) -> &mut G::Output {
-        self.0.index_mut(i)
-    }
+    fn index_mut(&mut self, i: I) -> &mut G::Output { unreachable!() 
+
+}
 }
 
 impl<N, E, Ty, Ix> Frozen<'_, Graph<N, E, Ty, Ix>>
@@ -69,9 +69,9 @@ where
         Graph<N, E, Ty, Ix>: IndexMut<T> + IndexMut<U>,
         T: GraphIndex,
         U: GraphIndex,
-    {
-        self.0.index_twice_mut(i, j)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! access0 {

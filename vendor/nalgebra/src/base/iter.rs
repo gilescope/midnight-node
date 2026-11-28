@@ -250,24 +250,24 @@ impl<'a, T, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
     MatrixIter<'a, T, R, C, ViewStorage<'a, T, R, C, RStride, CStride>>
 {
     /// Creates a new iterator for the given matrix storage view.
-    pub fn new_owned(storage: ViewStorage<'a, T, R, C, RStride, CStride>) -> Self {
-        Self {
-            inner: RawIter::<*const T, T, R, C, RStride, CStride>::new(&storage),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new_owned(storage: ViewStorage<'a, T, R, C, RStride, CStride>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, RStride: Dim, CStride: Dim>
     MatrixIterMut<'a, T, R, C, ViewStorageMut<'a, T, R, C, RStride, CStride>>
 {
     /// Creates a new iterator for the given matrix storage view.
-    pub fn new_owned_mut(mut storage: ViewStorageMut<'a, T, R, C, RStride, CStride>) -> Self {
-        Self {
-            inner: RawIter::<*mut T, T, R, C, RStride, CStride>::new(&mut storage),
-            _marker: PhantomData,
-        }
-    }
+    pub fn new_owned_mut(mut storage: ViewStorageMut<'a, T, R, C, RStride, CStride>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /*
@@ -311,18 +311,18 @@ impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> Iterator for RowIter<'a
     }
 
     #[inline]
-    fn count(self) -> usize {
-        self.mat.nrows() - self.curr
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> ExactSizeIterator
     for RowIter<'a, T, R, C, S>
 {
     #[inline]
-    fn len(&self) -> usize {
-        self.mat.nrows() - self.curr
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator through the mutable rows of a matrix.
@@ -334,17 +334,17 @@ pub struct RowIterMut<'a, T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> {
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> RowIterMut<'a, T, R, C, S> {
-    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self {
-        RowIterMut {
-            mat,
-            curr: 0,
-            phantom: PhantomData,
-        }
-    }
+    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
 
-    fn nrows(&self) -> usize {
-        unsafe { (*self.mat).nrows() }
-    }
+
+
+
+
+}
+
+    fn nrows(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator
@@ -353,34 +353,34 @@ impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator
     type Item = MatrixViewMut<'a, T, U1, C, S::RStride, S::CStride>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.curr < self.nrows() {
-            let res = unsafe { (*self.mat).row_mut(self.curr) };
-            self.curr += 1;
-            Some(res)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.nrows() - self.curr, Some(self.nrows() - self.curr))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.nrows() - self.curr
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> ExactSizeIterator
     for RowIterMut<'a, T, R, C, S>
 {
     #[inline]
-    fn len(&self) -> usize {
-        self.nrows() - self.curr
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /*
@@ -396,82 +396,82 @@ pub struct ColumnIter<'a, T, R: Dim, C: Dim, S: RawStorage<T, R, C>> {
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> ColumnIter<'a, T, R, C, S> {
     /// a new column iterator covering all columns of the matrix
-    pub(crate) fn new(mat: &'a Matrix<T, R, C, S>) -> Self {
-        ColumnIter {
-            mat,
-            range: 0..mat.ncols(),
-        }
-    }
+    pub(crate) fn new(mat: &'a Matrix<T, R, C, S>) -> Self { unreachable!() 
+
+
+
+
+}
 
     #[cfg(feature = "rayon")]
-    pub(crate) fn split_at(self, index: usize) -> (Self, Self) {
-        // SAFETY: this makes sure the generated ranges are valid.
-        let split_pos = (self.range.start + index).min(self.range.end);
+    pub(crate) fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
 
-        let left_iter = ColumnIter {
-            mat: self.mat,
-            range: self.range.start..split_pos,
-        };
 
-        let right_iter = ColumnIter {
-            mat: self.mat,
-            range: split_pos..self.range.end,
-        };
 
-        (left_iter, right_iter)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> Iterator for ColumnIter<'a, T, R, C, S> {
     type Item = MatrixView<'a, T, R, U1, S::RStride, S::CStride>;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        debug_assert!(self.range.start <= self.range.end);
-        if self.range.start < self.range.end {
-            let res = self.mat.column(self.range.start);
-            self.range.start += 1;
-            Some(res)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let hint = self.range.len();
-        (hint, Some(hint))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.range.len()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> DoubleEndedIterator
     for ColumnIter<'a, T, R, C, S>
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        debug_assert!(self.range.start <= self.range.end);
-        if !self.range.is_empty() {
-            self.range.end -= 1;
-            debug_assert!(self.range.end < self.mat.ncols());
-            debug_assert!(self.range.end >= self.range.start);
-            Some(self.mat.column(self.range.end))
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> ExactSizeIterator
     for ColumnIter<'a, T, R, C, S>
 {
     #[inline]
-    fn len(&self) -> usize {
-        self.range.end - self.range.start
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator through the mutable columns of a matrix.
@@ -483,38 +483,38 @@ pub struct ColumnIterMut<'a, T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> {
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> ColumnIterMut<'a, T, R, C, S> {
-    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self {
-        let range = 0..mat.ncols();
-        ColumnIterMut {
-            mat,
-            range,
-            phantom: Default::default(),
-        }
-    }
+    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     #[cfg(feature = "rayon")]
-    pub(crate) fn split_at(self, index: usize) -> (Self, Self) {
-        // SAFETY: this makes sure the generated ranges are valid.
-        let split_pos = (self.range.start + index).min(self.range.end);
+    pub(crate) fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
 
-        let left_iter = ColumnIterMut {
-            mat: self.mat,
-            range: self.range.start..split_pos,
-            phantom: Default::default(),
-        };
 
-        let right_iter = ColumnIterMut {
-            mat: self.mat,
-            range: split_pos..self.range.end,
-            phantom: Default::default(),
-        };
 
-        (left_iter, right_iter)
-    }
 
-    fn ncols(&self) -> usize {
-        unsafe { (*self.mat).ncols() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn ncols(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator
@@ -523,50 +523,50 @@ impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator
     type Item = MatrixViewMut<'a, T, R, U1, S::RStride, S::CStride>;
 
     #[inline]
-    fn next(&'_ mut self) -> Option<Self::Item> {
-        debug_assert!(self.range.start <= self.range.end);
-        if self.range.start < self.range.end {
-            let res = unsafe { (*self.mat).column_mut(self.range.start) };
-            self.range.start += 1;
-            Some(res)
-        } else {
-            None
-        }
-    }
+    fn next(&'_ mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let hint = self.range.len();
-        (hint, Some(hint))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.range.len()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> ExactSizeIterator
     for ColumnIterMut<'a, T, R, C, S>
 {
     #[inline]
-    fn len(&self) -> usize {
-        self.range.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T: Scalar, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> DoubleEndedIterator
     for ColumnIterMut<'a, T, R, C, S>
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        debug_assert!(self.range.start <= self.range.end);
-        if !self.range.is_empty() {
-            self.range.end -= 1;
-            debug_assert!(self.range.end < self.ncols());
-            debug_assert!(self.range.end >= self.range.start);
-            Some(unsafe { (*self.mat).column_mut(self.range.end) })
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }

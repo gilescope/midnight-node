@@ -338,9 +338,9 @@ impl<F: PrimeField> Chip<F> for PackedChip<F> {
     fn config(&self) -> &Self::Config {
         &self.config
     }
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> PackedChip<F> {
@@ -356,19 +356,19 @@ impl<F: PrimeField> PackedChip<F> {
     }
 
     /// Configures [`PackedConfig`] using fresh columns
-    pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig {
-        let constant_column = meta.fixed_column();
-        // simpy create the needed columns and call configure
-        let advice_columns =
-            (0..PACKED_ADVICE_COLS).map(|_| meta.advice_column()).collect::<Vec<_>>();
-        let fixed_columns = (0..PACKED_FIXED_COLS).map(|_| meta.fixed_column()).collect::<Vec<_>>();
-        PackedChip::configure(
-            meta,
-            constant_column,
-            advice_columns.try_into().unwrap(),
-            fixed_columns.try_into().unwrap(),
-        )
-    }
+    pub fn from_scratch(meta: &mut ConstraintSystem<F>) -> PackedConfig { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(clippy::too_many_arguments)]
     /// Given the needed columns creates the [`PackedConfig`]
@@ -644,26 +644,26 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
 
     type AssignedByte = AssignedDenseBits<F>;
 
-    fn min_k(len: usize) -> u32 {
-        let num_absorbed_blocks = len / KECCAK_ABSORB_BYTES + 1;
+    fn min_k(len: usize) -> u32 { unreachable!() 
 
-        // the number of rows is
-        // - 4 rows per absorbed lane to absorb the input lanes
-        //   (4*17*num_absorbed_blocks)
-        // - KECCAK_ROWS_PER_PERMUTATION for each permutation
-        //   (KECCAK_ROWS_PER_PERMUTATION * num_absorbed_blocks)
-        // - 4 rows per squeezed lane (16)
-        let nr_rows_log_f = num_absorbed_blocks
-            * (KECCAK_ROWS_PER_PERMUTATION + 4 * KECCAK_ABSORB_LANES)
-            + KECCAK_SQUEEZE_BYTES / 4;
 
-        // the number of rows needed for the lookup table
-        let nr_rows_log_table = (1 << (MAX_BIT_LENGTH + 1)) as u32;
-        let nr_rows = nr_rows_log_table.max(nr_rows_log_f as u32);
 
-        // we remove some rows (more than enough) for zero knowledge
-        32 - (nr_rows - 10).leading_zeros()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assign_message_block(
         &self,
@@ -737,11 +737,11 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
         })
     }
 
-    fn initialize(&self, _layouter: &mut impl Layouter<F>) -> Result<Self::State, Error> {
-        // We do not implement it since this introduces unneeded overhead. One should
-        // always use `initialize_and_absorb`
-        unimplemented!()
-    }
+    fn initialize(&self, _layouter: &mut impl Layouter<F>) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+}
 
     fn initialize_and_absorb(
         &self,
@@ -767,11 +767,11 @@ impl<F: PrimeField> Keccackf1600Instructions<F> for PackedChip<F> {
         _layouter: &mut impl Layouter<F>,
         _state: &Self::State,
         _ms: &Self::AbsorbedBlock,
-    ) -> Result<Self::State, Error> {
-        // we always perform the absorbing together with the permutation or during
-        // initialization for efficiency reasons
-        unimplemented!()
-    }
+    ) -> Result<Self::State, Error> { unreachable!() 
+
+
+
+}
 
     fn keccakf(
         &self,

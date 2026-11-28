@@ -24,44 +24,44 @@ impl Serialize for Bits {
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer,
-	{
-		let mut seq = serializer.serialize_seq(Some(self.len()))?;
-		for b in self.iter() {
-			seq.serialize_element(&b)?;
-		}
-		seq.end()
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> Deserialize<'de> for Bits {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: Deserializer<'de>,
-	{
-		struct BitsVisitor;
+	{ unreachable!() 
 
-		impl<'de> Visitor<'de> for BitsVisitor {
-			type Value = Bits;
 
-			fn expecting(&self, formatter: &mut core::fmt::Formatter) -> core::fmt::Result {
-				formatter.write_str("a sequence of booleans")
-			}
 
-			fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
-			where
-				A: de::SeqAccess<'de>,
-			{
-				let prealloc_len = seq.size_hint().unwrap_or(0);
-				let mut bits = Bits::with_capacity(prealloc_len);
-				while let Some(b) = seq.next_element()? {
-					bits.push(b);
-				}
-				Ok(bits)
-			}
-		}
 
-		deserializer.deserialize_seq(BitsVisitor)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

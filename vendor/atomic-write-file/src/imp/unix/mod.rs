@@ -80,9 +80,9 @@ impl OpenOptions {
 }
 
 impl Default for OpenOptions {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[repr(transparent)]
@@ -111,9 +111,9 @@ impl AsFd for Dir {
 
 impl AsRawFd for Dir {
     #[inline]
-    fn as_raw_fd(&self) -> RawFd {
-        self.fd.as_raw_fd()
-    }
+    fn as_raw_fd(&self) -> RawFd { unreachable!() 
+
+}
 }
 
 struct RandomName {

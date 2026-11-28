@@ -55,7 +55,7 @@ impl Display for ForeignName {
 }
 
 impl PartialEq<str> for ForeignName {
-    fn eq(&self, rhs: &str) -> bool {
-        self.text == rhs
-    }
+    fn eq(&self, rhs: &str) -> bool { unreachable!() 
+
+}
 }

@@ -51,11 +51,11 @@ impl<Block: BlockT, T: ExtensionsFactory<Block>> ExtensionsFactory<Block> for Ve
 		&self,
 		block_hash: Block::Hash,
 		block_number: NumberFor<Block>,
-	) -> Extensions {
-		let mut exts = Extensions::new();
-		exts.extend(self.iter().map(|e| e.extensions_for(block_hash, block_number)));
-		exts
-	}
+	) -> Extensions { unreachable!() 
+
+
+
+}
 }
 
 /// An [`ExtensionsFactory`] that registers an [`Extension`] before a certain block.
@@ -68,23 +68,23 @@ impl<Block: BlockT, Ext> ExtensionBeforeBlock<Block, Ext> {
 	/// Create the extension factory.
 	///
 	/// - `before`: The block number until the extension should be registered.
-	pub fn new(before: NumberFor<Block>) -> Self {
-		Self { before, _marker: PhantomData }
-	}
+	pub fn new(before: NumberFor<Block>) -> Self { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT, Ext: Default + Extension> ExtensionsFactory<Block>
 	for ExtensionBeforeBlock<Block, Ext>
 {
-	fn extensions_for(&self, _: Block::Hash, block_number: NumberFor<Block>) -> Extensions {
-		let mut exts = Extensions::new();
+	fn extensions_for(&self, _: Block::Hash, block_number: NumberFor<Block>) -> Extensions { unreachable!() 
 
-		if block_number < self.before {
-			exts.register(Ext::default());
-		}
 
-		exts
-	}
+
+
+
+
+
+}
 }
 
 /// A producer of execution extensions for offchain calls.

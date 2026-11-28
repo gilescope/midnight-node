@@ -41,11 +41,11 @@ pub trait DecodePublicKey: Sized {
     /// # Errors
     /// Returns decoding errors specific to the concrete type which impls this trait.
     #[cfg(feature = "pem")]
-    fn from_public_key_pem(s: &str) -> Result<Self> {
-        let (label, doc) = Document::from_pem(s)?;
-        SubjectPublicKeyInfoRef::validate_pem_label(label)?;
-        Self::from_public_key_der(doc.as_bytes())
-    }
+    fn from_public_key_pem(s: &str) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Load public key object from an ASN.1 DER-encoded file on the local
     /// filesystem (binary format).
@@ -53,30 +53,30 @@ pub trait DecodePublicKey: Sized {
     /// # Errors
     /// Returns decoding errors specific to the concrete type which impls this trait.
     #[cfg(feature = "std")]
-    fn read_public_key_der_file(path: impl AsRef<Path>) -> Result<Self> {
-        let doc = Document::read_der_file(path)?;
-        Self::from_public_key_der(doc.as_bytes())
-    }
+    fn read_public_key_der_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+
+}
 
     /// Load public key object from a PEM-encoded file on the local filesystem.
     ///
     /// # Errors
     /// Returns decoding errors specific to the concrete type which impls this trait.
     #[cfg(all(feature = "pem", feature = "std"))]
-    fn read_public_key_pem_file(path: impl AsRef<Path>) -> Result<Self> {
-        let (label, doc) = Document::read_pem_file(path)?;
-        SubjectPublicKeyInfoRef::validate_pem_label(&label)?;
-        Self::from_public_key_der(doc.as_bytes())
-    }
+    fn read_public_key_pem_file(path: impl AsRef<Path>) -> Result<Self> { unreachable!() 
+
+
+
+}
 }
 
 impl<T> DecodePublicKey for T
 where
     T: for<'a> TryFrom<SubjectPublicKeyInfoRef<'a>, Error = Error>,
 {
-    fn from_public_key_der(bytes: &[u8]) -> Result<Self> {
-        Self::try_from(SubjectPublicKeyInfoRef::try_from(bytes)?)
-    }
+    fn from_public_key_der(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 /// Serialize a public key object to a SPKI-encoded document.
@@ -93,19 +93,19 @@ pub trait EncodePublicKey {
     /// # Errors
     /// Returns encoding errors specific to the concrete type which impls this trait.
     #[cfg(feature = "pem")]
-    fn to_public_key_pem(&self, line_ending: LineEnding) -> Result<String> {
-        let doc = self.to_public_key_der()?;
-        Ok(doc.to_pem(SubjectPublicKeyInfoRef::PEM_LABEL, line_ending)?)
-    }
+    fn to_public_key_pem(&self, line_ending: LineEnding) -> Result<String> { unreachable!() 
+
+
+}
 
     /// Write ASN.1 DER-encoded public key to the given path.
     ///
     /// # Errors
     /// Returns encoding errors specific to the concrete type which impls this trait.
     #[cfg(feature = "std")]
-    fn write_public_key_der_file(&self, path: impl AsRef<Path>) -> Result<()> {
-        Ok(self.to_public_key_der()?.write_der_file(path)?)
-    }
+    fn write_public_key_der_file(&self, path: impl AsRef<Path>) -> Result<()> { unreachable!() 
+
+}
 
     /// Write ASN.1 PEM-encoded public key to the given path.
     ///
@@ -116,10 +116,10 @@ pub trait EncodePublicKey {
         &self,
         path: impl AsRef<Path>,
         line_ending: LineEnding,
-    ) -> Result<()> {
-        let doc = self.to_public_key_der()?;
-        Ok(doc.write_pem_file(path, SubjectPublicKeyInfoRef::PEM_LABEL, line_ending)?)
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 /// Returns `AlgorithmIdentifier` associated with the structure.
@@ -150,16 +150,16 @@ impl<T> DynAssociatedAlgorithmIdentifier for T
 where
     T: AssociatedAlgorithmIdentifier,
 {
-    fn algorithm_identifier(&self) -> Result<AlgorithmIdentifierOwned> {
-        Ok(AlgorithmIdentifierOwned {
-            oid: T::ALGORITHM_IDENTIFIER.oid,
-            parameters: T::ALGORITHM_IDENTIFIER
-                .parameters
-                .as_ref()
-                .map(Any::encode_from)
-                .transpose()?,
-        })
-    }
+    fn algorithm_identifier(&self) -> Result<AlgorithmIdentifierOwned> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returns [`AlgorithmIdentifier`] associated with the signature system.
@@ -192,16 +192,16 @@ impl<T> DynSignatureAlgorithmIdentifier for T
 where
     T: SignatureAlgorithmIdentifier,
 {
-    fn signature_algorithm_identifier(&self) -> Result<AlgorithmIdentifierOwned> {
-        Ok(AlgorithmIdentifierOwned {
-            oid: T::SIGNATURE_ALGORITHM_IDENTIFIER.oid,
-            parameters: T::SIGNATURE_ALGORITHM_IDENTIFIER
-                .parameters
-                .as_ref()
-                .map(Any::encode_from)
-                .transpose()?,
-        })
-    }
+    fn signature_algorithm_identifier(&self) -> Result<AlgorithmIdentifierOwned> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Returns the [`BitString`] encoding of the signature.

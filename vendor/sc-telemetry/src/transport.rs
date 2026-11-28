@@ -80,70 +80,70 @@ pub(crate) type WsTrans = libp2p::core::transport::Boxed<
 pub(crate) struct StreamSink<T>(#[pin] T, Option<Vec<u8>>);
 
 impl<T> From<T> for StreamSink<T> {
-	fn from(inner: T) -> StreamSink<T> {
-		StreamSink(inner, None)
-	}
+	fn from(inner: T) -> StreamSink<T> { unreachable!() 
+
+}
 }
 
 impl<T: AsyncRead> Stream for StreamSink<T> {
 	type Item = Result<Vec<u8>, io::Error>;
 
-	fn poll_next(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> {
-		let this = self.project();
-		let mut buf = vec![0; 128];
-		match ready!(AsyncRead::poll_read(this.0, cx, &mut buf)) {
-			Ok(0) => Poll::Ready(None),
-			Ok(n) => {
-				buf.truncate(n);
-				Poll::Ready(Some(Ok(buf)))
-			},
-			Err(err) => Poll::Ready(Some(Err(err))),
-		}
-	}
+	fn poll_next(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: AsyncWrite> StreamSink<T> {
-	fn poll_flush_buffer(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> {
-		let this = self.project();
+	fn poll_flush_buffer(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
 
-		if let Some(buffer) = this.1 {
-			if ready!(this.0.poll_write(cx, &buffer[..]))? != buffer.len() {
-				log::error!(target: "telemetry",
-					"Detected some internal buffering happening in the telemetry");
-				let err = io::Error::new(io::ErrorKind::Other, "Internal buffering detected");
-				return Poll::Ready(Err(err));
-			}
-		}
 
-		*this.1 = None;
-		Poll::Ready(Ok(()))
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: AsyncWrite> Sink<Vec<u8>> for StreamSink<T> {
 	type Error = io::Error;
 
-	fn poll_ready(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-		ready!(StreamSink::poll_flush_buffer(self, cx))?;
-		Poll::Ready(Ok(()))
-	}
+	fn poll_ready(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-	fn start_send(self: Pin<&mut Self>, item: Vec<u8>) -> Result<(), Self::Error> {
-		let this = self.project();
-		debug_assert!(this.1.is_none());
-		*this.1 = Some(item);
-		Ok(())
-	}
 
-	fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-		ready!(self.as_mut().poll_flush_buffer(cx))?;
-		let this = self.project();
-		AsyncWrite::poll_flush(this.0, cx)
-	}
+}
 
-	fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-		ready!(self.as_mut().poll_flush_buffer(cx))?;
-		let this = self.project();
-		AsyncWrite::poll_close(this.0, cx)
-	}
+	fn start_send(self: Pin<&mut Self>, item: Vec<u8>) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+
+}
+
+	fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
+
+	fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+
+
+}
 }

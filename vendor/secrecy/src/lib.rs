@@ -90,11 +90,11 @@ impl<S: Zeroize + ?Sized> SecretBox<S> {
 
 impl<S: Zeroize + Default> SecretBox<S> {
     /// Create a secret value using a function that can initialize the value in-place.
-    pub fn init_with_mut(ctr: impl FnOnce(&mut S)) -> Self {
-        let mut secret = Self::default();
-        ctr(secret.expose_secret_mut());
-        secret
-    }
+    pub fn init_with_mut(ctr: impl FnOnce(&mut S)) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Zeroize + Clone> SecretBox<S> {
@@ -106,53 +106,53 @@ impl<S: Zeroize + Clone> SecretBox<S> {
     ///
     /// **Note:** using [`Self::new`] or [`Self::init_with_mut`] is preferable when possible,
     /// since this method's safety relies on empiric evidence and may be violated on some targets.
-    pub fn init_with(ctr: impl FnOnce() -> S) -> Self {
-        let mut data = ctr();
-        let secret = Self {
-            inner_secret: Box::new(data.clone()),
-        };
-        data.zeroize();
-        secret
-    }
+    pub fn init_with(ctr: impl FnOnce() -> S) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Same as [`Self::init_with`], but the constructor can be fallible.
     ///
     ///
     /// **Note:** using [`Self::new`] or [`Self::init_with_mut`] is preferable when possible,
     /// since this method's safety relies on empyric evidence and may be violated on some targets.
-    pub fn try_init_with<E>(ctr: impl FnOnce() -> Result<S, E>) -> Result<Self, E> {
-        let mut data = ctr()?;
-        let secret = Self {
-            inner_secret: Box::new(data.clone()),
-        };
-        data.zeroize();
-        Ok(secret)
-    }
+    pub fn try_init_with<E>(ctr: impl FnOnce() -> Result<S, E>) -> Result<Self, E> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<S: Zeroize + Default> Default for SecretBox<S> {
-    fn default() -> Self {
-        Self {
-            inner_secret: Box::<S>::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Zeroize + ?Sized> Debug for SecretBox<S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "SecretBox<{}>([REDACTED])", any::type_name::<S>())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<S> Clone for SecretBox<S>
 where
     S: CloneableSecret,
 {
-    fn clone(&self) -> Self {
-        SecretBox {
-            inner_secret: self.inner_secret.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S: Zeroize + ?Sized> ExposeSecret<S> for SecretBox<S> {
@@ -162,9 +162,9 @@ impl<S: Zeroize + ?Sized> ExposeSecret<S> for SecretBox<S> {
 }
 
 impl<S: Zeroize + ?Sized> ExposeSecretMut<S> for SecretBox<S> {
-    fn expose_secret_mut(&mut self) -> &mut S {
-        self.inner_secret.as_mut()
-    }
+    fn expose_secret_mut(&mut self) -> &mut S { unreachable!() 
+
+}
 }
 
 /// Secret slice type.
@@ -179,9 +179,9 @@ where
     S: Zeroize,
     [S]: Zeroize,
 {
-    fn from(vec: Vec<S>) -> Self {
-        Self::from(vec.into_boxed_slice())
-    }
+    fn from(vec: Vec<S>) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Clone for SecretSlice<S>
@@ -189,11 +189,11 @@ where
     S: CloneableSecret + Zeroize,
     [S]: Zeroize,
 {
-    fn clone(&self) -> Self {
-        SecretBox {
-            inner_secret: Vec::from(&*self.inner_secret).into_boxed_slice(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<S> Default for SecretSlice<S>
@@ -201,9 +201,9 @@ where
     S: Zeroize,
     [S]: Zeroize,
 {
-    fn default() -> Self {
-        Vec::new().into()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Secret string type.
@@ -220,23 +220,23 @@ impl From<String> for SecretString {
 }
 
 impl From<&str> for SecretString {
-    fn from(s: &str) -> Self {
-        Self::from(String::from(s))
-    }
+    fn from(s: &str) -> Self { unreachable!() 
+
+}
 }
 
 impl Clone for SecretString {
-    fn clone(&self) -> Self {
-        SecretBox {
-            inner_secret: self.inner_secret.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Default for SecretString {
-    fn default() -> Self {
-        String::default().into()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Marker trait for secrets which are allowed to be cloned
@@ -296,9 +296,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        Self::try_init_with(|| T::deserialize(deserializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -306,9 +306,9 @@ impl<'de> Deserialize<'de> for SecretString {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        String::deserialize(deserializer).map(Into::into)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -319,7 +319,7 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.expose_secret().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }

@@ -21,9 +21,9 @@ impl<T> MaybeUninit<T> {
     }
 
     /// Create a new MaybeUninit from the value `v`.
-    pub fn from(v: T) -> Self {
-        MaybeUninit { inner: StdMaybeUninit::new(v) }
-    }
+    pub fn from(v: T) -> Self { unreachable!() 
+
+}
 
     // Raw pointer casts written so that we don't reference or access the
     // uninitialized interior value

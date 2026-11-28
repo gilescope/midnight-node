@@ -72,26 +72,26 @@ pub(crate) struct DriverInterceptor {
 }
 
 impl Interceptor for DriverInterceptor {
-    fn call(&mut self, mut req: tonic::Request<()>) -> Result<tonic::Request<()>, tonic::Status> {
-        let metadata = req.metadata_mut();
+    fn call(&mut self, mut req: tonic::Request<()>) -> Result<tonic::Request<()>, tonic::Status> { unreachable!() 
 
-        metadata.insert(
-            "x-docker-expose-session-uuid",
-            self.session_id
-                .parse()
-                .map_err(|_| tonic::Status::invalid_argument("invalid 'session_id' argument"))?,
-        );
 
-        debug!("grpc-method: {:?}", self.metadata_grpc_method.join(","));
-        for metadata_grpc_method_value in &self.metadata_grpc_method {
-            let metadata_value = metadata_grpc_method_value
-                .parse::<MetadataValue<tonic::metadata::Ascii>>()
-                .map_err(|_| tonic::Status::invalid_argument("invalid grpc method name"))?;
-            metadata.append("x-docker-expose-session-grpc-method", metadata_value);
-        }
 
-        Ok(req)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parameterises the [`docker_container::DockerContainer`] or [`moby::Moby`] driver with an exporter configuration. See
@@ -156,107 +156,107 @@ pub(crate) async fn solve(
     load_input: ImageBuildLoadInput,
     credentials: Option<HashMap<&str, DockerCredentials>>,
     build_ref: Option<super::BuildRef>,
-) -> Result<(), GrpcError> {
-    let session_id = crate::grpc::new_id();
+) -> Result<(), GrpcError> { unreachable!() 
 
-    let ImageBuildLoadInput::Upload(payload) = load_input;
 
-    let mut upload_provider = super::UploadProvider::new();
-    let context = upload_provider.add(payload.to_vec());
 
-    let ImageBuildFrontendOptionsIngest {
-        cache_to,
-        cache_from,
-        mut frontend_attrs,
-        secret_sources,
-        ssh,
-    } = frontend_opts.consume();
 
-    frontend_attrs.insert(String::from("context"), context);
 
-    let mut auth_provider = super::AuthProvider::new();
-    if let Some(creds) = credentials {
-        for (host, docker_credentials) in creds {
-            auth_provider.set_docker_credentials(host, docker_credentials);
-        }
-    }
 
-    let secret_provider = super::SecretProvider::new(secret_sources);
 
-    let auth = AuthServer::new(auth_provider);
-    let upload = UploadServer::new(upload_provider)
-        .max_decoding_message_size(DEFAULT_MAX_RECV_MSG_SIZE)
-        .max_encoding_message_size(DEFAULT_MAX_SEND_MSG_SIZE);
 
-    let secret = SecretsServer::new(secret_provider)
-        .max_decoding_message_size(DEFAULT_MAX_RECV_MSG_SIZE)
-        .max_encoding_message_size(DEFAULT_MAX_SEND_MSG_SIZE);
 
-    let mut services: Vec<GrpcServer> = vec![
-        GrpcServer::Auth(auth),
-        GrpcServer::Upload(upload),
-        GrpcServer::Secrets(secret),
-    ];
 
-    if ssh {
-        let ssh_provider = super::SshProvider::new();
-        let ssh = SshServer::new(ssh_provider)
-            .max_decoding_message_size(DEFAULT_MAX_RECV_MSG_SIZE)
-            .max_encoding_message_size(DEFAULT_MAX_SEND_MSG_SIZE);
 
-        services.push(GrpcServer::Ssh(ssh));
-    }
 
-    if let Some(path) = path {
-        let filesend = FileSendServer::new(super::FileSendImpl::new(path.as_path()))
-            .max_decoding_message_size(DEFAULT_MAX_RECV_MSG_SIZE)
-            .max_encoding_message_size(DEFAULT_MAX_SEND_MSG_SIZE);
 
-        services.push(GrpcServer::FileSend(filesend));
-    }
 
-    let tear_down_handler = driver.get_tear_down_handler();
-    let mut control_client = driver
-        .grpc_handle(&session_id, services)
-        .await?
-        .max_decoding_message_size(DEFAULT_MAX_RECV_MSG_SIZE)
-        .max_encoding_message_size(DEFAULT_MAX_SEND_MSG_SIZE);
 
-    let id = build_ref.unwrap_or_default();
 
-    let solve_request = SolveRequest {
-        r#ref: id.into(),
-        cache: Some(CacheOptions {
-            export_ref_deprecated: String::new(),
-            import_refs_deprecated: Vec::new(),
-            export_attrs_deprecated: HashMap::new(),
-            exports: cache_to,
-            imports: cache_from,
-        }),
-        definition: None,
-        entitlements: vec![],
-        exporter_deprecated: String::from(exporter),
-        exporter_attrs_deprecated: exporter_attrs,
-        frontend: String::from("dockerfile.v0"),
-        frontend_attrs,
-        frontend_inputs: HashMap::new(),
-        session: session_id,
-        exporters: vec![],
-        internal: false,
-        source_policy: None,
-        enable_session_exporter: false,
-        source_policy_session: String::new(),
-    };
 
-    debug!("sending solve request: {:#?}", solve_request);
-    let res = control_client.solve(solve_request).await;
-    debug!("solve res: {:#?}", res);
 
-    // clean up
 
-    tear_down_handler.tear_down().await?;
-    // tear_down?;
-    res?;
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

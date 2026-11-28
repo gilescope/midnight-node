@@ -27,21 +27,21 @@ pub struct Hash28(pub [u8; 28]);
 pub struct Bytes(pub Vec<u8>);
 
 impl From<Bytes> for pallas_codec::utils::Bytes {
-    fn from(value: Bytes) -> Self {
-        value.0.into()
-    }
+    fn from(value: Bytes) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Bytes {
-    fn from(value: Vec<u8>) -> Self {
-        Bytes(value)
-    }
+    fn from(value: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Bytes {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 pub type TxHash = Bytes32;

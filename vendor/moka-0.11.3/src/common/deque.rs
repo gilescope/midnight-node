@@ -59,9 +59,9 @@ impl<T> DeqNode<T> {
 
 #[cfg(feature = "unstable-debug-counters")]
 impl<T> Drop for DeqNode<T> {
-    fn drop(&mut self) {
-        debug_counters::InternalGlobalDebugCounters::deq_node_dropped();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Cursor is used to remember the current iterating position.

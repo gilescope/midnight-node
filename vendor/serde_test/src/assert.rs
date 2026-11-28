@@ -33,9 +33,9 @@ use std::fmt::Debug;
 pub fn assert_tokens<'de, T>(value: &T, tokens: &'de [Token])
 where
     T: Serialize + Deserialize<'de> + PartialEq + Debug,
-{
-    assert_ser_tokens(value, tokens);
-    assert_de_tokens(value, tokens);
+{ unreachable!() 
+
+
 }
 
 /// Asserts that `value` serializes to the given `tokens`.
@@ -125,16 +125,16 @@ where
 pub fn assert_ser_tokens_error<T>(value: &T, tokens: &[Token], error: &str)
 where
     T: ?Sized + Serialize,
-{
-    let mut ser = Serializer::new(tokens);
-    match value.serialize(&mut ser) {
-        Ok(()) => panic!("value serialized successfully"),
-        Err(e) => assert_eq!(e, *error),
-    }
+{ unreachable!() 
 
-    if ser.remaining() > 0 {
-        panic!("{} remaining tokens", ser.remaining());
-    }
+
+
+
+
+
+
+
+
 }
 
 /// Asserts that the given `tokens` deserialize into `value`.
@@ -219,17 +219,17 @@ where
 pub fn assert_de_tokens_error<'de, T>(tokens: &'de [Token], error: &str)
 where
     T: Deserialize<'de>,
-{
-    let mut de = Deserializer::new(tokens);
-    match T::deserialize(&mut de) {
-        Ok(_) => panic!("tokens deserialized successfully"),
-        Err(e) => assert_eq!(e, *error),
-    }
+{ unreachable!() 
 
-    // There may be one token left if a peek caused the error
-    de.next_token_opt();
 
-    if de.remaining() > 0 {
-        panic!("{} remaining tokens", de.remaining());
-    }
+
+
+
+
+
+
+
+
+
+
 }

@@ -155,9 +155,9 @@ pub mod iocompat {
         fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
             Pin::new(&mut self.0).poll_flush(cx)
         }
-        fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-            Pin::new(&mut self.0).poll_shutdown(cx)
-        }
+        fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+}
     }
 
     /// Conversion from `std::io::{AsyncRead, AsyncWrite}` to `tokio::io::{AsyncRead, AsyncWrite}`
@@ -169,11 +169,11 @@ pub mod iocompat {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             buf: &mut ReadBuf<'_>,
-        ) -> Poll<io::Result<()>> {
-            Pin::new(&mut self.get_mut().0)
-                .poll_read(cx, buf.initialized_mut())
-                .map_ok(|len| buf.advance(len))
-        }
+        ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+}
     }
 
     impl<W: AsyncRead + AsyncWrite + Unpin> TokioAsyncWrite for AsyncIoStdAsTokio<W> {
@@ -181,20 +181,20 @@ pub mod iocompat {
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
             buf: &[u8],
-        ) -> Poll<Result<usize, io::Error>> {
-            Pin::new(&mut self.get_mut().0).poll_write(cx, buf)
-        }
+        ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-            Pin::new(&mut self.get_mut().0).poll_flush(cx)
-        }
+}
+
+        fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
 
         fn poll_shutdown(
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Result<(), io::Error>> {
-            Pin::new(&mut self.get_mut().0).poll_close(cx)
-        }
+        ) -> Poll<Result<(), io::Error>> { unreachable!() 
+
+}
     }
 }
 
@@ -213,13 +213,13 @@ pub trait Executor {
 #[cfg(feature = "tokio-runtime")]
 #[cfg_attr(docsrs, doc(cfg(feature = "tokio-runtime")))]
 impl Executor for Runtime {
-    fn new() -> Self {
-        Self::new().expect("failed to create tokio runtime")
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn block_on<F: Future>(&mut self, future: F) -> F::Output {
-        Self::block_on(self, future)
-    }
+}
+
+    fn block_on<F: Future>(&mut self, future: F) -> F::Output { unreachable!() 
+
+}
 }
 
 /// Generic Time for Delay and Timeout.

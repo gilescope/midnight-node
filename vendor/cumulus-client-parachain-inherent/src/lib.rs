@@ -45,101 +45,101 @@ async fn get_static_relay_storage_keys(
 	relay_parent: PHash,
 	include_authorities: bool,
 	include_next_authorities: bool,
-) -> Option<HashSet<Vec<u8>>> {
-	use relay_chain::well_known_keys as relay_well_known_keys;
+) -> Option<HashSet<Vec<u8>>> { unreachable!() 
 
-	let ingress_channels = relay_chain_interface
-		.get_storage_by_key(
-			relay_parent,
-			&relay_well_known_keys::hrmp_ingress_channel_index(para_id),
-		)
-		.await
-		.map_err(|e| {
-			tracing::error!(
-				target: LOG_TARGET,
-				relay_parent = ?relay_parent,
-				error = ?e,
-				"Cannot obtain the hrmp ingress channel."
-			)
-		})
-		.ok()?;
 
-	let ingress_channels = ingress_channels
-		.map(|raw| <Vec<ParaId>>::decode(&mut &raw[..]))
-		.transpose()
-		.map_err(|e| {
-			tracing::error!(
-				target: LOG_TARGET,
-				error = ?e,
-				"Cannot decode the hrmp ingress channel index.",
-			)
-		})
-		.ok()?
-		.unwrap_or_default();
 
-	let egress_channels = relay_chain_interface
-		.get_storage_by_key(
-			relay_parent,
-			&relay_well_known_keys::hrmp_egress_channel_index(para_id),
-		)
-		.await
-		.map_err(|e| {
-			tracing::error!(
-				target: LOG_TARGET,
-				error = ?e,
-				"Cannot obtain the hrmp egress channel.",
-			)
-		})
-		.ok()?;
 
-	let egress_channels = egress_channels
-		.map(|raw| <Vec<ParaId>>::decode(&mut &raw[..]))
-		.transpose()
-		.map_err(|e| {
-			tracing::error!(
-				target: LOG_TARGET,
-				error = ?e,
-				"Cannot decode the hrmp egress channel index.",
-			)
-		})
-		.ok()?
-		.unwrap_or_default();
 
-	let mut relevant_keys: HashSet<Vec<u8>> = HashSet::from([
-		relay_well_known_keys::CURRENT_BLOCK_RANDOMNESS.to_vec(),
-		relay_well_known_keys::ONE_EPOCH_AGO_RANDOMNESS.to_vec(),
-		relay_well_known_keys::TWO_EPOCHS_AGO_RANDOMNESS.to_vec(),
-		relay_well_known_keys::CURRENT_SLOT.to_vec(),
-		relay_well_known_keys::ACTIVE_CONFIG.to_vec(),
-		relay_well_known_keys::dmq_mqc_head(para_id),
-		// TODO paritytech/polkadot#6283: Remove all usages of `relay_dispatch_queue_size`
-		// We need to keep this here until all parachains have migrated to
-		// `relay_dispatch_queue_remaining_capacity`.
-		#[allow(deprecated)]
-		relay_well_known_keys::relay_dispatch_queue_size(para_id),
-		relay_well_known_keys::relay_dispatch_queue_remaining_capacity(para_id).key,
-		relay_well_known_keys::hrmp_ingress_channel_index(para_id),
-		relay_well_known_keys::hrmp_egress_channel_index(para_id),
-		relay_well_known_keys::upgrade_go_ahead_signal(para_id),
-		relay_well_known_keys::upgrade_restriction_signal(para_id),
-		relay_well_known_keys::para_head(para_id),
-	]);
-	relevant_keys.extend(ingress_channels.into_iter().map(|sender| {
-		relay_well_known_keys::hrmp_channels(HrmpChannelId { sender, recipient: para_id })
-	}));
-	relevant_keys.extend(egress_channels.into_iter().map(|recipient| {
-		relay_well_known_keys::hrmp_channels(HrmpChannelId { sender: para_id, recipient })
-	}));
 
-	if include_authorities {
-		relevant_keys.insert(relay_well_known_keys::AUTHORITIES.to_vec());
-	}
 
-	if include_next_authorities {
-		relevant_keys.insert(relay_well_known_keys::NEXT_AUTHORITIES.to_vec());
-	}
 
-	Some(relevant_keys)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Collect the relevant relay chain state in form of a proof for putting it into the validation
@@ -151,77 +151,77 @@ async fn collect_relay_storage_proof(
 	include_authorities: bool,
 	include_next_authorities: bool,
 	relay_proof_request: RelayProofRequest,
-) -> Option<StorageProof> {
-	// Get static keys that are always needed.
-	let mut all_top_keys = get_static_relay_storage_keys(
-		relay_chain_interface,
-		para_id,
-		relay_parent,
-		include_authorities,
-		include_next_authorities,
-	)
-	.await?;
+) -> Option<StorageProof> { unreachable!() 
 
-	// Group requested keys by storage type.
-	let RelayProofRequest { keys } = relay_proof_request;
-	let mut child_keys: HashMap<Vec<u8>, HashSet<Vec<u8>>> = HashMap::new();
 
-	for key in keys {
-		match key {
-			RelayStorageKey::Top(k) => {
-				all_top_keys.insert(k);
-			},
-			RelayStorageKey::Child { storage_key, key } => {
-				child_keys.entry(storage_key).or_default().insert(key);
-			},
-		}
-	}
 
-	// Collect all storage proofs.
-	let mut all_proofs = Vec::new();
 
-	// Collect top-level storage proof.
-	let top_keys_vec: Vec<Vec<u8>> = all_top_keys.into_iter().collect();
-	match relay_chain_interface.prove_read(relay_parent, &top_keys_vec).await {
-		Ok(top_proof) => {
-			all_proofs.push(top_proof);
-		},
-		Err(e) => {
-			tracing::error!(
-				target: LOG_TARGET,
-				relay_parent = ?relay_parent,
-				error = ?e,
-				"Cannot obtain relay chain storage proof.",
-			);
-			return None;
-		},
-	}
 
-	// Collect child trie proofs.
-	for (storage_key, data_keys) in child_keys {
-		let child_info = ChildInfo::new_default(&storage_key);
-		let data_keys_vec: Vec<Vec<u8>> = data_keys.into_iter().collect();
-		match relay_chain_interface
-			.prove_child_read(relay_parent, &child_info, &data_keys_vec)
-			.await
-		{
-			Ok(child_proof) => {
-				all_proofs.push(child_proof);
-			},
-			Err(e) => {
-				tracing::error!(
-					target: LOG_TARGET,
-					relay_parent = ?relay_parent,
-					child_trie_id = ?child_info.storage_key(),
-					error = ?e,
-					"Cannot obtain child trie proof from relay chain.",
-				);
-			},
-		}
-	}
 
-	// Merge all proofs.
-	Some(StorageProof::merge(all_proofs))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 pub struct ParachainInherentDataProvider;
@@ -238,65 +238,65 @@ impl ParachainInherentDataProvider {
 		relay_parent_descendants: Vec<RelayHeader>,
 		relay_proof_request: RelayProofRequest,
 		collator_peer_id: PeerId,
-	) -> Option<ParachainInherentData> {
-		let collator_peer_id = ApprovedPeerId::try_from(collator_peer_id.to_bytes())
-			.inspect_err(|_e| {
-				tracing::warn!(
-					target: LOG_TARGET,
-					"Could not convert collator_peer_id into ApprovedPeerId. The collator_peer_id \
-					should contain a sequence of at most 64 bytes",
-				);
-			})
-			.ok();
+	) -> Option<ParachainInherentData> { unreachable!() 
 
-		// Only include next epoch authorities when the descendants include an epoch digest.
-		// Skip the first entry because this is the relay parent itself.
-		let include_next_authorities = relay_parent_descendants
-			.iter()
-			.skip(1)
-			.any(sc_consensus_babe::contains_epoch_change::<RelayBlock>);
-		let relay_chain_state = collect_relay_storage_proof(
-			relay_chain_interface,
-			para_id,
-			relay_parent,
-			!relay_parent_descendants.is_empty(),
-			include_next_authorities,
-			relay_proof_request,
-		)
-		.await?;
 
-		let downward_messages = relay_chain_interface
-			.retrieve_dmq_contents(para_id, relay_parent)
-			.await
-			.map_err(|e| {
-				tracing::error!(
-					target: LOG_TARGET,
-					relay_parent = ?relay_parent,
-					error = ?e,
-					"An error occurred during requesting the downward messages.",
-				);
-			})
-			.ok()?;
-		let horizontal_messages = relay_chain_interface
-			.retrieve_all_inbound_hrmp_channel_contents(para_id, relay_parent)
-			.await
-			.map_err(|e| {
-				tracing::error!(
-					target: LOG_TARGET,
-					relay_parent = ?relay_parent,
-					error = ?e,
-					"An error occurred during requesting the inbound HRMP messages.",
-				);
-			})
-			.ok()?;
 
-		Some(ParachainInherentData {
-			downward_messages,
-			horizontal_messages,
-			validation_data: validation_data.clone(),
-			relay_chain_state,
-			relay_parent_descendants,
-			collator_peer_id,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -42,37 +42,37 @@ pub(crate) fn trash_expressions<S: SelfEmulation>(
     fixed_evals: &[AssignedNative<S::F>],
     instance_evals: &[AssignedNative<S::F>],
     trash_challenge: &AssignedNative<S::F>,
-) -> Result<Vec<AssignedNative<S::F>>, Error> {
-    let id = {
-        let compressed = compress_expressions::<S>(
-            layouter,
-            scalar_chip,
-            advice_evals,
-            fixed_evals,
-            instance_evals,
-            trash_challenge,
-            constraint_expressions,
-        )?;
+) -> Result<Vec<AssignedNative<S::F>>, Error> { unreachable!() 
 
-        let q = eval_expression::<S>(
-            layouter,
-            scalar_chip,
-            advice_evals,
-            fixed_evals,
-            instance_evals,
-            selector,
-        )?;
 
-        // `compressed - (1 - q) * trash`, computed as `compressed - trash + q * trash`
-        scalar_chip.add_and_mul(
-            layouter,
-            (S::F::ZERO, &q),
-            (-S::F::ONE, &trash_evaluated.trash_eval),
-            (S::F::ONE, &compressed),
-            S::F::ZERO,
-            S::F::ONE,
-        )?
-    };
 
-    Ok(vec![id])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

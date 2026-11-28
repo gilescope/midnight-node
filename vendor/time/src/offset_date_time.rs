@@ -47,17 +47,17 @@ impl PartialEq for OffsetDateTime {
 
 impl PartialOrd for OffsetDateTime {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for OffsetDateTime {
     #[inline]
-    fn cmp(&self, other: &Self) -> Ordering {
-        raw_to_bits((self.year(), self.ordinal(), self.time()))
-            .cmp(&raw_to_bits(other.to_offset_raw(self.offset())))
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 impl Hash for OffsetDateTime {
@@ -65,9 +65,9 @@ impl Hash for OffsetDateTime {
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        raw_to_bits(self.to_utc_raw()).hash(state);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// **Note**: This value is explicitly signed, so do not cast this to or treat this as an
@@ -99,23 +99,23 @@ impl OffsetDateTime {
     /// ```
     #[cfg(feature = "std")]
     #[inline]
-    pub fn now_utc() -> Self {
-        #[cfg(all(
-            target_family = "wasm",
-            not(any(target_os = "emscripten", target_os = "wasi")),
-            feature = "wasm-bindgen"
-        ))]
-        {
-            js_sys::Date::new_0().into()
-        }
+    pub fn now_utc() -> Self { unreachable!() 
 
-        #[cfg(not(all(
-            target_family = "wasm",
-            not(any(target_os = "emscripten", target_os = "wasi")),
-            feature = "wasm-bindgen"
-        )))]
-        std::time::SystemTime::now().into()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempt to create a new `OffsetDateTime` with the current date and time in the local offset.
     /// If the offset cannot be determined, an error is returned.
@@ -128,10 +128,10 @@ impl OffsetDateTime {
     /// ```
     #[cfg(feature = "local-offset")]
     #[inline]
-    pub fn now_local() -> Result<Self, error::IndeterminateOffset> {
-        let t = Self::now_utc();
-        Ok(t.to_offset(UtcOffset::local_offset_at(t)?))
-    }
+    pub fn now_local() -> Result<Self, error::IndeterminateOffset> { unreachable!() 
+
+
+}
 
     /// Create a new `OffsetDateTime` with the given [`Date`], [`Time`], and [`UtcOffset`].
     ///
@@ -1492,9 +1492,9 @@ impl OffsetDateTime {
         self,
         output: &mut (impl io::Write + ?Sized),
         format: &(impl Formattable + ?Sized),
-    ) -> Result<usize, error::Format> {
-        format.format_into(output, &self, &mut Default::default())
-    }
+    ) -> Result<usize, error::Format> { unreachable!() 
+
+}
 
     /// Format the `OffsetDateTime` using the provided [format
     /// description](crate::format_description).
@@ -1513,9 +1513,9 @@ impl OffsetDateTime {
     /// # Ok::<_, time::Error>(())
     /// ```
     #[inline]
-    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> {
-        format.format(&self, &mut Default::default())
-    }
+    pub fn format(self, format: &(impl Formattable + ?Sized)) -> Result<String, error::Format> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "parsing")]
@@ -1613,10 +1613,10 @@ impl Add<Duration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: Duration) -> Self::Output {
-        self.checked_add(duration)
-            .expect("resulting value is out of range")
-    }
+    fn add(self, duration: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Add<StdDuration> for OffsetDateTime {
@@ -1627,21 +1627,21 @@ impl Add<StdDuration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add(self, duration: StdDuration) -> Self::Output {
-        let (is_next_day, time) = self.time().adjusting_add_std(duration);
+    fn add(self, duration: StdDuration) -> Self::Output { unreachable!() 
 
-        Self::new_in_offset(
-            if is_next_day {
-                (self.date() + duration)
-                    .next_day()
-                    .expect("resulting value is out of range")
-            } else {
-                self.date() + duration
-            },
-            time,
-            self.offset,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AddAssign<Duration> for OffsetDateTime {
@@ -1650,9 +1650,9 @@ impl AddAssign<Duration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: Duration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl AddAssign<StdDuration> for OffsetDateTime {
@@ -1661,9 +1661,9 @@ impl AddAssign<StdDuration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn add_assign(&mut self, rhs: StdDuration) {
-        *self = *self + rhs;
-    }
+    fn add_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub<Duration> for OffsetDateTime {
@@ -1674,10 +1674,10 @@ impl Sub<Duration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Duration) -> Self::Output {
-        self.checked_sub(rhs)
-            .expect("resulting value is out of range")
-    }
+    fn sub(self, rhs: Duration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Sub<StdDuration> for OffsetDateTime {
@@ -1688,21 +1688,21 @@ impl Sub<StdDuration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, duration: StdDuration) -> Self::Output {
-        let (is_previous_day, time) = self.time().adjusting_sub_std(duration);
+    fn sub(self, duration: StdDuration) -> Self::Output { unreachable!() 
 
-        Self::new_in_offset(
-            if is_previous_day {
-                (self.date() - duration)
-                    .previous_day()
-                    .expect("resulting value is out of range")
-            } else {
-                self.date() - duration
-            },
-            time,
-            self.offset,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl SubAssign<Duration> for OffsetDateTime {
@@ -1711,9 +1711,9 @@ impl SubAssign<Duration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: Duration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: Duration) { unreachable!() 
+
+}
 }
 
 impl SubAssign<StdDuration> for OffsetDateTime {
@@ -1722,9 +1722,9 @@ impl SubAssign<StdDuration> for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub_assign(&mut self, rhs: StdDuration) {
-        *self = *self - rhs;
-    }
+    fn sub_assign(&mut self, rhs: StdDuration) { unreachable!() 
+
+}
 }
 
 impl Sub for OffsetDateTime {
@@ -1735,11 +1735,11 @@ impl Sub for OffsetDateTime {
     /// This may panic if an overflow occurs.
     #[inline]
     #[track_caller]
-    fn sub(self, rhs: Self) -> Self::Output {
-        let base = self.date_time() - rhs.date_time();
-        let adjustment = Duration::seconds(
-            (self.offset.whole_seconds() - rhs.offset.whole_seconds()).extend::<i64>(),
-        );
-        base - adjustment
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }

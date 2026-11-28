@@ -14,15 +14,15 @@ pub struct RepeatN<A> {
 pub fn repeat_n<A>(element: A, n: usize) -> RepeatN<A>
 where
     A: Clone,
-{
-    if n == 0 {
-        RepeatN { elt: None, n }
-    } else {
-        RepeatN {
-            elt: Some(element),
-            n,
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 impl<A> Iterator for RepeatN<A>
@@ -31,33 +31,33 @@ where
 {
     type Item = A;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.n > 1 {
-            self.n -= 1;
-            self.elt.as_ref().cloned()
-        } else {
-            self.n = 0;
-            self.elt.take()
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.n, Some(self.n))
-    }
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        match self {
-            Self { elt: Some(elt), n } => {
-                debug_assert!(n > 0);
-                init = (1..n).map(|_| elt.clone()).fold(init, &mut f);
-                f(init, elt)
-            }
-            _ => init,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A> DoubleEndedIterator for RepeatN<A>
@@ -65,17 +65,17 @@ where
     A: Clone,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.next()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
     fn rfold<B, F>(self, init: B, f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        self.fold(init, f)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<A> ExactSizeIterator for RepeatN<A> where A: Clone {}

@@ -23,9 +23,9 @@ impl<T: AsRef<[u8]>> DoneBuffer<T> {
     }
 
     /// Consume the packet, returning the underlying buffer.
-    pub fn into_inner(self) -> T {
-        self.buffer
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     pub fn new_checked(buffer: T) -> Result<Self, DecodeError> {
         let packet = Self::new(buffer);

@@ -41,14 +41,14 @@ pub enum Class {
 }
 
 impl fmt::Display for Class {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Class::Universal => "UNIVERSAL",
-            Class::Application => "APPLICATION",
-            Class::ContextSpecific => "CONTEXT-SPECIFIC",
-            Class::Private => "PRIVATE",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Class {
@@ -71,7 +71,7 @@ impl Class {
     }
 }
 impl From<u8> for Class {
-    fn from(value: u8) -> Self {
-        Class::from_bits(value)
-    }
+    fn from(value: u8) -> Self { unreachable!() 
+
+}
 }

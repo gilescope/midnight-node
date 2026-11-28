@@ -40,8 +40,8 @@ static TESTCONTAINERS_SESSION_ID: std::sync::LazyLock<ferroid::id::ULID> =
 /// like [`Client::get_container`](Client::get_container),
 /// as the container name, labels, and network would all still match.
 #[cfg(feature = "reusable-containers")]
-pub(crate) fn session_id() -> &'static ferroid::id::ULID {
-    &TESTCONTAINERS_SESSION_ID
+pub(crate) fn session_id() -> &'static ferroid::id::ULID { unreachable!() 
+
 }
 
 #[async_trait]

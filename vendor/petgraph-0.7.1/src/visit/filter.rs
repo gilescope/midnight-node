@@ -22,9 +22,9 @@ impl<F, N> FilterNode<N> for F
 where
     F: Fn(N) -> bool,
 {
-    fn include_node(&self, n: N) -> bool {
-        (*self)(n)
-    }
+    fn include_node(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 /// This filter includes the nodes that are contained in the set.
@@ -32,9 +32,9 @@ impl<N> FilterNode<N> for FixedBitSet
 where
     FixedBitSet: VisitMap<N>,
 {
-    fn include_node(&self, n: N) -> bool {
-        self.is_visited(&n)
-    }
+    fn include_node(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 /// This filter includes the nodes that are contained in the set.
@@ -42,9 +42,9 @@ impl<N, S> FilterNode<N> for HashSet<N, S>
 where
     HashSet<N, S>: VisitMap<N>,
 {
-    fn include_node(&self, n: N) -> bool {
-        self.is_visited(&n)
-    }
+    fn include_node(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 // Can't express these as a generic impl over all references since that would conflict with the
@@ -53,18 +53,18 @@ impl<N> FilterNode<N> for &FixedBitSet
 where
     FixedBitSet: VisitMap<N>,
 {
-    fn include_node(&self, n: N) -> bool {
-        self.is_visited(&n)
-    }
+    fn include_node(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 impl<N, S> FilterNode<N> for &HashSet<N, S>
 where
     HashSet<N, S>: VisitMap<N>,
 {
-    fn include_node(&self, n: N) -> bool {
-        self.is_visited(&n)
-    }
+    fn include_node(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 /// A node-filtering graph adaptor.
@@ -77,9 +77,9 @@ where
     F: Fn(G::NodeId) -> bool,
 {
     /// Create an `NodeFiltered` adaptor from the closure `filter`.
-    pub fn from_fn(graph: G, filter: F) -> Self {
-        NodeFiltered(graph, filter)
-    }
+    pub fn from_fn(graph: G, filter: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<G, F> GraphBase for NodeFiltered<G, F>
@@ -96,13 +96,13 @@ where
     F: FilterNode<G::NodeId>,
 {
     type Neighbors = NodeFilteredNeighbors<'a, G::Neighbors, F>;
-    fn neighbors(self, n: G::NodeId) -> Self::Neighbors {
-        NodeFilteredNeighbors {
-            include_source: self.1.include_node(n),
-            iter: self.0.neighbors(n),
-            f: &self.1,
-        }
-    }
+    fn neighbors(self, n: G::NodeId) -> Self::Neighbors { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A filtered neighbors iterator.
@@ -120,18 +120,18 @@ where
     F: FilterNode<I::Item>,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        if !self.include_source {
-            None
-        } else {
-            self.iter.find(move |&target| f.include_node(target))
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, G, F> IntoNeighborsDirected for &'a NodeFiltered<G, F>
@@ -140,13 +140,13 @@ where
     F: FilterNode<G::NodeId>,
 {
     type NeighborsDirected = NodeFilteredNeighbors<'a, G::NeighborsDirected, F>;
-    fn neighbors_directed(self, n: G::NodeId, dir: Direction) -> Self::NeighborsDirected {
-        NodeFilteredNeighbors {
-            include_source: self.1.include_node(n),
-            iter: self.0.neighbors_directed(n, dir),
-            f: &self.1,
-        }
-    }
+    fn neighbors_directed(self, n: G::NodeId, dir: Direction) -> Self::NeighborsDirected { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoNodeIdentifiers for &'a NodeFiltered<G, F>
@@ -155,13 +155,13 @@ where
     F: FilterNode<G::NodeId>,
 {
     type NodeIdentifiers = NodeFilteredNeighbors<'a, G::NodeIdentifiers, F>;
-    fn node_identifiers(self) -> Self::NodeIdentifiers {
-        NodeFilteredNeighbors {
-            include_source: true,
-            iter: self.0.node_identifiers(),
-            f: &self.1,
-        }
-    }
+    fn node_identifiers(self) -> Self::NodeIdentifiers { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoNodeReferences for &'a NodeFiltered<G, F>
@@ -171,13 +171,13 @@ where
 {
     type NodeRef = G::NodeRef;
     type NodeReferences = NodeFilteredNodes<'a, G::NodeReferences, F>;
-    fn node_references(self) -> Self::NodeReferences {
-        NodeFilteredNodes {
-            include_source: true,
-            iter: self.0.node_references(),
-            f: &self.1,
-        }
-    }
+    fn node_references(self) -> Self::NodeReferences { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A filtered node references iterator.
@@ -195,18 +195,18 @@ where
     F: FilterNode<<I::Item as NodeRef>::NodeId>,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        if !self.include_source {
-            None
-        } else {
-            self.iter.find(move |&target| f.include_node(target.id()))
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, G, F> IntoEdgeReferences for &'a NodeFiltered<G, F>
@@ -216,13 +216,13 @@ where
 {
     type EdgeRef = G::EdgeRef;
     type EdgeReferences = NodeFilteredEdgeReferences<'a, G, G::EdgeReferences, F>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        NodeFilteredEdgeReferences {
-            graph: PhantomData,
-            iter: self.0.edge_references(),
-            f: &self.1,
-        }
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A filtered edges iterator.
@@ -240,15 +240,15 @@ where
     I: Iterator<Item = G::EdgeRef>,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        self.iter
-            .find(move |&edge| f.include_node(edge.source()) && f.include_node(edge.target()))
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, G, F> IntoEdges for &'a NodeFiltered<G, F>
@@ -257,15 +257,15 @@ where
     F: FilterNode<G::NodeId>,
 {
     type Edges = NodeFilteredEdges<'a, G, G::Edges, F>;
-    fn edges(self, a: G::NodeId) -> Self::Edges {
-        NodeFilteredEdges {
-            graph: PhantomData,
-            include_source: self.1.include_node(a),
-            iter: self.0.edges(a),
-            f: &self.1,
-            dir: Direction::Outgoing,
-        }
-    }
+    fn edges(self, a: G::NodeId) -> Self::Edges { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoEdgesDirected for &'a NodeFiltered<G, F>
@@ -274,15 +274,15 @@ where
     F: FilterNode<G::NodeId>,
 {
     type EdgesDirected = NodeFilteredEdges<'a, G, G::EdgesDirected, F>;
-    fn edges_directed(self, a: G::NodeId, dir: Direction) -> Self::EdgesDirected {
-        NodeFilteredEdges {
-            graph: PhantomData,
-            include_source: self.1.include_node(a),
-            iter: self.0.edges_directed(a, dir),
-            f: &self.1,
-            dir,
-        }
-    }
+    fn edges_directed(self, a: G::NodeId, dir: Direction) -> Self::EdgesDirected { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A filtered edges iterator.
@@ -302,24 +302,24 @@ where
     I: Iterator<Item = G::EdgeRef>,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        if !self.include_source {
-            None
-        } else {
-            let dir = self.dir;
-            let f = self.f;
-            self.iter.find(move |&edge| {
-                f.include_node(match dir {
-                    Direction::Outgoing => edge.target(),
-                    Direction::Incoming => edge.source(),
-                })
-            })
-        }
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<G, F> DataMap for NodeFiltered<G, F>
@@ -327,17 +327,17 @@ where
     G: DataMap,
     F: FilterNode<G::NodeId>,
 {
-    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> {
-        if self.1.include_node(id) {
-            self.0.node_weight(id)
-        } else {
-            None
-        }
-    }
+    fn node_weight(&self, id: Self::NodeId) -> Option<&Self::NodeWeight> { unreachable!() 
 
-    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> {
-        self.0.edge_weight(id)
-    }
+
+
+
+
+}
+
+    fn edge_weight(&self, id: Self::EdgeId) -> Option<&Self::EdgeWeight> { unreachable!() 
+
+}
 }
 
 macro_rules! access0 {
@@ -362,9 +362,9 @@ impl<F, N> FilterEdge<N> for F
 where
     F: Fn(N) -> bool,
 {
-    fn include_edge(&self, n: N) -> bool {
-        (*self)(n)
-    }
+    fn include_edge(&self, n: N) -> bool { unreachable!() 
+
+}
 }
 
 /// An edge-filtering graph adaptor.
@@ -384,9 +384,9 @@ where
     F: Fn(G::EdgeRef) -> bool,
 {
     /// Create an `EdgeFiltered` adaptor from the closure `filter`.
-    pub fn from_fn(graph: G, filter: F) -> Self {
-        EdgeFiltered(graph, filter)
-    }
+    pub fn from_fn(graph: G, filter: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<G, F> GraphBase for EdgeFiltered<G, F>
@@ -403,12 +403,12 @@ where
     F: FilterEdge<G::EdgeRef>,
 {
     type Neighbors = EdgeFilteredNeighbors<'a, G, F>;
-    fn neighbors(self, n: G::NodeId) -> Self::Neighbors {
-        EdgeFilteredNeighbors {
-            iter: self.0.edges(n),
-            f: &self.1,
-        }
-    }
+    fn neighbors(self, n: G::NodeId) -> Self::Neighbors { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoNeighborsDirected for &'a EdgeFiltered<G, F>
@@ -417,13 +417,13 @@ where
     F: FilterEdge<G::EdgeRef>,
 {
     type NeighborsDirected = EdgeFilteredNeighborsDirected<'a, G, F>;
-    fn neighbors_directed(self, n: G::NodeId, dir: Direction) -> Self::NeighborsDirected {
-        EdgeFilteredNeighborsDirected {
-            iter: self.0.edges_directed(n, dir),
-            f: &self.1,
-            from: n,
-        }
-    }
+    fn neighbors_directed(self, n: G::NodeId, dir: Direction) -> Self::NeighborsDirected { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A filtered neighbors iterator.
@@ -442,22 +442,22 @@ where
     G: IntoEdges,
 {
     type Item = G::NodeId;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        (&mut self.iter)
-            .filter_map(move |edge| {
-                if f.include_edge(edge) {
-                    Some(edge.target())
-                } else {
-                    None
-                }
-            })
-            .next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl<'a, G, F> IntoEdgeReferences for &'a EdgeFiltered<G, F>
@@ -467,13 +467,13 @@ where
 {
     type EdgeRef = G::EdgeRef;
     type EdgeReferences = EdgeFilteredEdges<'a, G, G::EdgeReferences, F>;
-    fn edge_references(self) -> Self::EdgeReferences {
-        EdgeFilteredEdges {
-            graph: PhantomData,
-            iter: self.0.edge_references(),
-            f: &self.1,
-        }
-    }
+    fn edge_references(self) -> Self::EdgeReferences { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoEdges for &'a EdgeFiltered<G, F>
@@ -482,13 +482,13 @@ where
     F: FilterEdge<G::EdgeRef>,
 {
     type Edges = EdgeFilteredEdges<'a, G, G::Edges, F>;
-    fn edges(self, n: G::NodeId) -> Self::Edges {
-        EdgeFilteredEdges {
-            graph: PhantomData,
-            iter: self.0.edges(n),
-            f: &self.1,
-        }
-    }
+    fn edges(self, n: G::NodeId) -> Self::Edges { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, G, F> IntoEdgesDirected for &'a EdgeFiltered<G, F>
@@ -498,13 +498,13 @@ where
 {
     type EdgesDirected = EdgeFilteredEdges<'a, G, G::EdgesDirected, F>;
 
-    fn edges_directed(self, n: G::NodeId, dir: Direction) -> Self::EdgesDirected {
-        EdgeFilteredEdges {
-            graph: PhantomData,
-            iter: self.0.edges_directed(n, dir),
-            f: &self.1,
-        }
-    }
+    fn edges_directed(self, n: G::NodeId, dir: Direction) -> Self::EdgesDirected { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A filtered edges iterator.
@@ -522,14 +522,14 @@ where
     I: Iterator<Item = G::EdgeRef>,
 {
     type Item = I::Item;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        self.iter.find(move |&edge| f.include_edge(edge))
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 /// A filtered neighbors-directed iterator.
@@ -549,27 +549,27 @@ where
     G: IntoEdgesDirected,
 {
     type Item = G::NodeId;
-    fn next(&mut self) -> Option<Self::Item> {
-        let f = self.f;
-        let from = self.from;
-        (&mut self.iter)
-            .filter_map(move |edge| {
-                if f.include_edge(edge) {
-                    if edge.source() != from {
-                        Some(edge.source())
-                    } else {
-                        Some(edge.target()) // includes case where from == source == target
-                    }
-                } else {
-                    None
-                }
-            })
-            .next()
-    }
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (_, upper) = self.iter.size_hint();
-        (0, upper)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 Data! {delegate_impl [[G, F], G, EdgeFiltered<G, F>, access0]}

@@ -60,26 +60,26 @@ impl<'a, P: Parent> ImplFor<'a, P> {
     /// Calling this method in any other context has no effect.
     ///
     /// [`impl_for_with_lifetimes`]: struct.Generator.html#method.impl_for_with_lifetimes
-    pub fn new_lifetimes_depend_on_existing(mut self) -> Self {
-        if let Some(new_lt) = &self.lifetimes {
-            if let Some(generics) = self.generator.generics() {
-                let constraints = self.custom_generic_constraints.get_or_insert_with(|| {
-                    self.generator
-                        .generic_constraints()
-                        .cloned()
-                        .unwrap_or_default()
-                });
-                for old_lt in generics.iter_lifetimes() {
-                    for new_lt in new_lt {
-                        constraints
-                            .push_parsed_constraint(format!("'{}: '{}", new_lt, old_lt.ident))
-                            .expect("Could not ensure new lifetimes depend on existing lifetimes");
-                    }
-                }
-            }
-        }
-        self
-    }
+    pub fn new_lifetimes_depend_on_existing(mut self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add generic parameters to the trait implementation.
     ///```
@@ -130,29 +130,29 @@ impl<'a, P: Parent> ImplFor<'a, P> {
     }
 
     /// Add a outer attribute to the trait implementation
-    pub fn impl_outer_attr(&mut self, attr: impl AsRef<str>) -> Result {
-        let mut builder = StreamBuilder::new();
-        builder.punct('#').group(Delimiter::Bracket, |builder| {
-            builder.push_parsed(attr)?;
-            Ok(())
-        })?;
-        self.outer_attr.push(builder);
-        Ok(())
-    }
+    pub fn impl_outer_attr(&mut self, attr: impl AsRef<str>) -> Result { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Add a inner attribute to the trait implementation
-    pub fn impl_inner_attr(&mut self, attr: impl AsRef<str>) -> Result {
-        let mut builder = StreamBuilder::new();
-        builder
-            .punct('#')
-            .punct('!')
-            .group(Delimiter::Brace, |builder| {
-                builder.push_parsed(attr)?;
-                Ok(())
-            })?;
-        self.inner_attr.push(builder);
-        Ok(())
-    }
+    pub fn impl_inner_attr(&mut self, attr: impl AsRef<str>) -> Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Add a const to the trait implementation
     /// ```
@@ -173,9 +173,9 @@ impl<'a, P: Parent> ImplFor<'a, P> {
     /// impl Foo for <struct or enum> {
     ///     const BAR: u8 = 5;
     /// }
-    pub fn generate_const(&mut self, name: impl Into<String>, ty: impl Into<String>) -> GenConst {
-        GenConst::new(&mut self.consts, name, ty)
-    }
+    pub fn generate_const(&mut self, name: impl Into<String>, ty: impl Into<String>) -> GenConst { unreachable!() 
+
+}
 
     /// Add a function to the trait implementation.
     ///
@@ -201,17 +201,17 @@ impl<'a, P: Parent> ImplFor<'a, P> {
     ///     type Bar = u8;
     /// }
     /// ```
-    pub fn impl_type(&mut self, name: impl AsRef<str>, value: impl AsRef<str>) -> Result {
-        let mut builder = StreamBuilder::new();
-        builder
-            .ident_str("type")
-            .push_parsed(name)?
-            .punct('=')
-            .push_parsed(value)?
-            .punct(';');
-        self.impl_types.push(builder);
-        Ok(())
-    }
+    pub fn impl_type(&mut self, name: impl AsRef<str>, value: impl AsRef<str>) -> Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     ///
     /// Modify the generic constraints of a type.

@@ -11,9 +11,9 @@ pub struct AnyTypeInfo {
 }
 
 impl AnyTypeInfo {
-    pub fn kind(&self) -> AnyTypeInfoKind {
-        self.kind
-    }
+    pub fn kind(&self) -> AnyTypeInfoKind { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -30,35 +30,35 @@ pub enum AnyTypeInfoKind {
 }
 
 impl TypeInfo for AnyTypeInfo {
-    fn is_null(&self) -> bool {
-        self.kind == Null
-    }
+    fn is_null(&self) -> bool { unreachable!() 
 
-    fn name(&self) -> &str {
-        use AnyTypeInfoKind::*;
+}
 
-        match self.kind {
-            Bool => "BOOLEAN",
-            SmallInt => "SMALLINT",
-            Integer => "INTEGER",
-            BigInt => "BIGINT",
-            Real => "REAL",
-            Double => "DOUBLE",
-            Text => "TEXT",
-            Blob => "BLOB",
-            Null => "NULL",
-        }
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for AnyTypeInfo {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.write_str(self.name())
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AnyTypeInfoKind {
-    pub fn is_integer(&self) -> bool {
-        matches!(self, SmallInt | Integer | BigInt)
-    }
+    pub fn is_integer(&self) -> bool { unreachable!() 
+
+}
 }

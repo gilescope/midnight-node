@@ -31,9 +31,9 @@ use crate::{
 pub struct NoUserHeader;
 
 impl TypeSize for NoUserHeader {
-    fn type_size() -> usize {
-        0
-    }
+    fn type_size() -> usize { unreachable!() 
+
+}
 }
 
 /// Struct representing generic netlink header and payload
@@ -70,50 +70,50 @@ pub struct Genlmsghdr<C, T, H = NoUserHeader> {
 
 impl<C, T> GenlmsghdrBuilder<C, T, NoUserHeader> {
     /// Build a [`Genlmsghdr`].
-    pub fn build(self) -> Result<Genlmsghdr<C, T>, GenlmsghdrBuilderError> {
-        let cmd = self
-            .cmd
-            .ok_or_else(|| GenlmsghdrBuilderError::from(UninitializedFieldError::new("cmd")))?;
-        let version = self
-            .version
-            .ok_or_else(|| GenlmsghdrBuilderError::from(UninitializedFieldError::new("version")))?;
-        let reserved = 0;
-        let header = self.header.unwrap_or(NoUserHeader);
-        let attrs = self.attrs.unwrap_or_default();
+    pub fn build(self) -> Result<Genlmsghdr<C, T>, GenlmsghdrBuilderError> { unreachable!() 
 
-        Ok(Genlmsghdr {
-            cmd,
-            version,
-            reserved,
-            header,
-            attrs,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<C, T, H> GenlmsghdrBuilder<C, T, H> {
     /// Build a [`Genlmsghdr`] with a required user header type.
-    pub fn build_with_header(self) -> Result<Genlmsghdr<C, T, H>, GenlmsghdrBuilderError> {
-        let cmd = self
-            .cmd
-            .ok_or_else(|| GenlmsghdrBuilderError::from(UninitializedFieldError::new("cmd")))?;
-        let version = self
-            .version
-            .ok_or_else(|| GenlmsghdrBuilderError::from(UninitializedFieldError::new("version")))?;
-        let reserved = 0;
-        let header = self
-            .header
-            .ok_or_else(|| GenlmsghdrBuilderError::from(UninitializedFieldError::new("header")))?;
-        let attrs = self.attrs.unwrap_or_default();
+    pub fn build_with_header(self) -> Result<Genlmsghdr<C, T, H>, GenlmsghdrBuilderError> { unreachable!() 
 
-        Ok(Genlmsghdr {
-            cmd,
-            version,
-            reserved,
-            header,
-            attrs,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The infomation packed into `nla_type` field of `nlattr`
@@ -176,12 +176,12 @@ impl<T> From<AttrType<T>> for u16
 where
     T: NlAttrType,
 {
-    fn from(v: AttrType<T>) -> Self {
-        let mut int: u16 = v.nla_type.into();
-        int |= u16::from(v.nla_nested) << 15;
-        int |= u16::from(v.nla_network_order) << 14;
-        int
-    }
+    fn from(v: AttrType<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T> From<&'a AttrType<T>> for u16
@@ -240,27 +240,27 @@ where
     P: Size + ToBytes,
 {
     /// Build [`Nlattr`].
-    pub fn build(self) -> Result<Nlattr<T, Buffer>, NlattrBuilderError> {
-        let nla_type = self
-            .nla_type
-            .ok_or_else(|| NlattrBuilderError::from(UninitializedFieldError::new("nla_type")))?;
-        let nla_payload = self
-            .nla_payload
-            .ok_or_else(|| NlattrBuilderError::from(UninitializedFieldError::new("nla_payload")))?;
-        let mut buffer = Cursor::new(vec![0; nla_payload.unpadded_size()]);
-        nla_payload.to_bytes(&mut buffer).map_err(|_| {
-            NlattrBuilderError::ValidationError(
-                "Could not convert payload to binary representation".to_string(),
-            )
-        })?;
-        let mut nlattr = Nlattr {
-            nla_len: 0,
-            nla_type,
-            nla_payload: Buffer::from(buffer.into_inner()),
-        };
-        nlattr.nla_len = nlattr.unpadded_size() as u16;
-        Ok(nlattr)
-    }
+    pub fn build(self) -> Result<Nlattr<T, Buffer>, NlattrBuilderError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Nlattr<T, Buffer>
@@ -275,61 +275,61 @@ where
     where
         TT: NlAttrType,
         P: ToBytes,
-    {
-        self.add_nested_attribute(attr)?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Add a nested attribute to the end of the payload.
     fn add_nested_attribute<TT, P>(&mut self, attr: &Nlattr<TT, P>) -> Result<(), SerError>
     where
         TT: NlAttrType,
         P: ToBytes,
-    {
-        let mut buffer = Cursor::new(Vec::new());
-        self.nla_type.nla_nested = true;
-        attr.to_bytes(&mut buffer)?;
+    { unreachable!() 
 
-        self.nla_payload.extend_from_slice(buffer.get_ref());
-        self.nla_len += buffer.get_ref().len() as u16;
-        Ok(())
-    }
+
+
+
+
+
+
+}
 
     /// Return an `AttrHandle` for attributes nested in the given attribute payload
     pub fn get_attr_handle<R>(&self) -> Result<GenlAttrHandle<'_, R>, DeError>
     where
         R: NlAttrType,
-    {
-        Ok(AttrHandle::new(GenlBuffer::from_bytes_with_input(
-            &mut Cursor::new(self.nla_payload.as_ref()),
-            self.nla_payload.unpadded_size(),
-        )?))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Attribute<T> for Nlattr<T, Buffer>
 where
     T: NlAttrType,
 {
-    fn payload(&self) -> &Buffer {
-        &self.nla_payload
-    }
+    fn payload(&self) -> &Buffer { unreachable!() 
+
+}
 
     fn set_payload<P>(&mut self, payload: &P) -> Result<(), SerError>
     where
         P: Size + ToBytes,
-    {
-        let mut buffer = Cursor::new(Vec::new());
-        payload.to_bytes(&mut buffer)?;
+    { unreachable!() 
 
-        // Update Nlattr with new length
-        self.nla_len -= self.nla_payload.unpadded_size() as u16;
-        self.nla_len += buffer.get_ref().len() as u16;
 
-        self.nla_payload = Buffer::from(buffer.into_inner());
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Type representing a generic netlink attribute handle.
@@ -344,55 +344,55 @@ where
     pub fn get_nested_attributes<S>(&self, subattr: T) -> Result<GenlAttrHandle<'_, S>, DeError>
     where
         S: NlAttrType,
-    {
-        let attr = self
-            .get_attribute(subattr)
-            .ok_or_else(|| DeError::new("Couldn't find specified attribute"))?;
-        Ok(AttrHandle::new(GenlBuffer::from_bytes_with_input(
-            &mut Cursor::new(attr.nla_payload.as_ref()),
-            attr.nla_payload.unpadded_size(),
-        )?))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Get nested attributes from a parsed handle
-    pub fn get_attribute(&self, t: T) -> Option<&Nlattr<T, Buffer>> {
-        self.get_attrs()
-            .iter()
-            .find(|item| item.nla_type.nla_type == t)
-    }
+    pub fn get_attribute(&self, t: T) -> Option<&Nlattr<T, Buffer>> { unreachable!() 
+
+
+
+}
 
     /// Parse binary payload as a type that implements [`FromBytes`].
     pub fn get_attr_payload_as<R>(&self, attr: T) -> Result<R, DeError>
     where
         R: FromBytes,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Parse binary payload as a type that implements
     /// [`FromBytesWithInput`]
     pub fn get_attr_payload_as_with_len<R>(&self, attr: T) -> Result<R, DeError>
     where
         R: FromBytesWithInput<Input = usize>,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as_with_len::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Parse binary payload as a type that implements
     /// [`FromBytesWithInputBorrowed`]
     pub fn get_attr_payload_as_with_len_borrowed<R>(&'a self, attr: T) -> Result<R, DeError>
     where
         R: FromBytesWithInputBorrowed<'a, Input = usize>,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as_with_len_borrowed::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

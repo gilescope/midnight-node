@@ -12,11 +12,11 @@ pub struct Error {
 
 impl Error {
     /// Create a new error object with the given message.
-    pub fn with_msg<S: Into<String>>(msg: S) -> Error {
-        Error {
-            inner: Box::new(ErrorInner::Msg(msg.into())),
-        }
-    }
+    pub fn with_msg<S: Into<String>>(msg: S) -> Error { unreachable!() 
+
+
+
+}
 }
 
 impl std::error::Error for Error {}

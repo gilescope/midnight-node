@@ -40,11 +40,11 @@ pub struct DeflateEncoder<R> {
 impl<R: Read> DeflateEncoder<R> {
     /// Creates a new encoder which will read uncompressed data from the given
     /// stream and emit the compressed stream.
-    pub fn new(r: R, level: crate::Compression) -> DeflateEncoder<R> {
-        DeflateEncoder {
-            inner: bufread::DeflateEncoder::new(BufReader::new(r), level),
-        }
-    }
+    pub fn new(r: R, level: crate::Compression) -> DeflateEncoder<R> { unreachable!() 
+
+
+
+}
 }
 
 impl<R> DeflateEncoder<R> {
@@ -58,64 +58,64 @@ impl<R> DeflateEncoder<R> {
     ///
     /// Note that there may be currently buffered data when this function is
     /// called, and in that case the buffered data is discarded.
-    pub fn reset(&mut self, r: R) -> R {
-        super::bufread::reset_encoder_data(&mut self.inner);
-        self.inner.get_mut().reset(r)
-    }
+    pub fn reset(&mut self, r: R) -> R { unreachable!() 
+
+
+}
 
     /// Acquires a reference to the underlying reader
-    pub fn get_ref(&self) -> &R {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying stream
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this encoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Consumes this encoder, returning the underlying reader.
     ///
     /// Note that there may be buffered bytes which are not re-acquired as part
     /// of this transition. It's recommended to only call this function after
     /// EOF has been reached.
-    pub fn into_inner(self) -> R {
-        self.inner.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
     /// Returns the number of bytes that have been read into this compressor.
     ///
     /// Note that not all bytes read from the underlying object may be accounted
     /// for, there may still be some active buffering.
-    pub fn total_in(&self) -> u64 {
-        self.inner.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the number of bytes that the compressor has produced.
     ///
     /// Note that not all bytes may have been read yet, some may still be
     /// buffered.
-    pub fn total_out(&self) -> u64 {
-        self.inner.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for DeflateEncoder<R> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        self.inner.read(buf)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<W: Read + Write> Write for DeflateEncoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.get_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.get_mut().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// A DEFLATE decoder, or decompressor.
@@ -163,19 +163,19 @@ pub struct DeflateDecoder<R> {
 impl<R: Read> DeflateDecoder<R> {
     /// Creates a new decoder which will decompress data read from the given
     /// stream.
-    pub fn new(r: R) -> DeflateDecoder<R> {
-        DeflateDecoder::new_with_buf(r, vec![0; 32 * 1024])
-    }
+    pub fn new(r: R) -> DeflateDecoder<R> { unreachable!() 
+
+}
 
     /// Same as `new`, but the intermediate buffer for data is specified.
     ///
     /// Note that the capacity of the intermediate buffer is never increased,
     /// and it is recommended for it to be large.
-    pub fn new_with_buf(r: R, buf: Vec<u8>) -> DeflateDecoder<R> {
-        DeflateDecoder {
-            inner: bufread::DeflateDecoder::new(BufReader::with_buf(buf, r)),
-        }
-    }
+    pub fn new_with_buf(r: R, buf: Vec<u8>) -> DeflateDecoder<R> { unreachable!() 
+
+
+
+}
 }
 
 impl<R> DeflateDecoder<R> {
@@ -189,59 +189,59 @@ impl<R> DeflateDecoder<R> {
     ///
     /// Note that there may be currently buffered data when this function is
     /// called, and in that case the buffered data is discarded.
-    pub fn reset(&mut self, r: R) -> R {
-        super::bufread::reset_decoder_data(&mut self.inner);
-        self.inner.get_mut().reset(r)
-    }
+    pub fn reset(&mut self, r: R) -> R { unreachable!() 
+
+
+}
 
     /// Acquires a reference to the underlying stream
-    pub fn get_ref(&self) -> &R {
-        self.inner.get_ref().get_ref()
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Acquires a mutable reference to the underlying stream
     ///
     /// Note that mutation of the stream may result in surprising results if
     /// this decoder is continued to be used.
-    pub fn get_mut(&mut self) -> &mut R {
-        self.inner.get_mut().get_mut()
-    }
+    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Consumes this decoder, returning the underlying reader.
     ///
     /// Note that there may be buffered bytes which are not re-acquired as part
     /// of this transition. It's recommended to only call this function after
     /// EOF has been reached.
-    pub fn into_inner(self) -> R {
-        self.inner.into_inner().into_inner()
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
     /// Returns the number of bytes that the decompressor has consumed.
     ///
     /// Note that this will likely be smaller than what the decompressor
     /// actually read from the underlying stream due to buffering.
-    pub fn total_in(&self) -> u64 {
-        self.inner.total_in()
-    }
+    pub fn total_in(&self) -> u64 { unreachable!() 
+
+}
 
     /// Returns the number of bytes that the decompressor has produced.
-    pub fn total_out(&self) -> u64 {
-        self.inner.total_out()
-    }
+    pub fn total_out(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<R: Read> Read for DeflateDecoder<R> {
-    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> {
-        self.inner.read(into)
-    }
+    fn read(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+
+}
 }
 
 impl<W: Read + Write> Write for DeflateDecoder<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.get_mut().write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.get_mut().flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }

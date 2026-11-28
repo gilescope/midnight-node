@@ -70,61 +70,61 @@ where
         &mut self,
         layouter: &mut impl Layouter<F>,
         map: Value<MapMt<F, H>>,
-    ) -> Result<(), Error> {
-        let mut init_map = MapMt::new(&F::ZERO);
-        let succinct_repr_value = map.map(|v| {
-            let repr = v.succinct_repr();
-            init_map = v;
-            repr
-        });
+    ) -> Result<(), Error> { unreachable!() 
 
-        self.state = Some(State {
-            succinct_repr: self.native_gadget.assign(layouter, succinct_repr_value)?,
-            map: Box::new(init_map),
-        });
 
-        Ok(())
-    }
 
-    fn succinct_repr(&self) -> AssignedNative<F> {
-        self.state().succinct_repr.clone()
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn succinct_repr(&self) -> AssignedNative<F> { unreachable!() 
+
+}
 
     fn insert(
         &mut self,
         layouter: &mut impl Layouter<F>,
         key: &AssignedNative<F>,
         value: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        // First we get the path for the current value of `key`, and prove its
-        // correctness.
-        let current_value = key.value().map(|key| self.state().map.get(key));
-        let assigned_current_value = self.native_gadget.assign(layouter, current_value)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        let path = self.get_path(layouter, key)?;
-        self.verify_path(layouter, key, &assigned_current_value, &path)?;
 
-        // Next, we update the state (succinct_repr and map), and verify that the same
-        // path is valid with the inserted value.
-        self.update_state(layouter, key, value)?;
-        self.verify_path(layouter, key, value, &path)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn get(
         &self,
         layouter: &mut impl Layouter<F>,
         key: &AssignedNative<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        let value = key.value().map(|key| self.state().map.get(key));
-        let assigned_value = self.native_gadget.assign(layouter, value)?;
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let path = self.get_path(layouter, key)?;
-        self.verify_path(layouter, key, &assigned_value, &path)?;
 
-        Ok(assigned_value)
-    }
+
+
+
+
+
+}
 }
 
 impl<F, N, H> MapGadget<F, N, H>
@@ -147,9 +147,9 @@ where
     /// # Panics
     ///
     /// If the [MapGadget] has not been initialised.
-    fn state(&self) -> &State<F, H> {
-        self.state.as_ref().expect("Map gadget must be initialised before usage.")
-    }
+    fn state(&self) -> &State<F, H> { unreachable!() 
+
+}
 
     /// Update the state by inserting a new value `(value, key)` pair into the
     /// map and update the assigned succinct_repr accordingly.
@@ -162,21 +162,21 @@ where
         layouter: &mut impl Layouter<F>,
         key: &AssignedNative<F>,
         value: &AssignedNative<F>,
-    ) -> Result<(), Error> {
-        let state = self.state.as_mut().expect("Map gadget must be initialised before usage.");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let new_root = key.value().zip(value.value()).map(|(key, value)| {
-            state.map.insert(key, value);
-            state.map.succinct_repr()
-        });
 
-        let assigned_new_root: AssignedNative<F> = self.native_gadget.assign(layouter, new_root)?;
-        state.succinct_repr = assigned_new_root.clone();
 
-        self.state = Some(state.clone());
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the assigned path for the given `key` pair.
     ///
@@ -187,11 +187,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         key: &AssignedNative<F>,
-    ) -> Result<[AssignedNative<F>; TREE_HEIGHT as usize], Error> {
-        // First we assign the MT path.
-        let path = key.value().map(|key| self.state().map.get_path(key)).transpose_array();
-        Ok(self.native_gadget.assign_many(layouter, &path)?.try_into().unwrap())
-    }
+    ) -> Result<[AssignedNative<F>; TREE_HEIGHT as usize], Error> { unreachable!() 
+
+
+
+}
 
     /// Verify a `proof` is correct w.r.t. the `(key, value)` pair.
     fn verify_path(
@@ -200,24 +200,24 @@ where
         key: &AssignedNative<F>,
         value: &AssignedNative<F>,
         proof: &[AssignedNative<F>; TREE_HEIGHT as usize],
-    ) -> Result<(), Error> {
-        let zero = self.native_gadget.assign_fixed(layouter, F::ZERO)?;
-        let path = self.hash_chip.hash(layouter, &[key.clone(), zero])?;
-        let path_as_bits = self.native_gadget.assigned_to_le_bits(layouter, &path, None, true)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        let mut node: AssignedNative<F> = value.clone();
 
-        for (is_right, sibling) in path_as_bits[..TREE_HEIGHT as usize].iter().zip(proof.iter()) {
-            let (left_sibling, right_sibling) =
-                self.native_gadget.cond_swap(layouter, is_right, &node, sibling)?;
 
-            node = self.hash_chip.hash(layouter, &[left_sibling, right_sibling])?;
-        }
 
-        self.native_gadget.assert_equal(layouter, &node, &self.state().succinct_repr)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]

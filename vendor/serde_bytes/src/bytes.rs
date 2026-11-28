@@ -56,112 +56,112 @@ impl Bytes {
 }
 
 impl Debug for Bytes {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Debug::fmt(&self.bytes, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Bytes {
-    fn as_ref(&self) -> &[u8] {
-        &self.bytes
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsMut<[u8]> for Bytes {
-    fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.bytes
-    }
+    fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+}
 }
 
 impl Deref for Bytes {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        &self.bytes
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl DerefMut for Bytes {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.bytes
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a [u8]> for &'a Bytes {
-    fn from(bytes: &'a [u8]) -> Self {
-        Bytes::new(bytes)
-    }
+    fn from(bytes: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl ToOwned for Bytes {
     type Owned = ByteBuf;
 
-    fn to_owned(&self) -> Self::Owned {
-        ByteBuf::from(&self.bytes)
-    }
+    fn to_owned(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl From<Box<[u8]>> for Box<Bytes> {
-    fn from(bytes: Box<[u8]>) -> Self {
-        unsafe { Box::from_raw(Box::into_raw(bytes) as *mut Bytes) }
-    }
+    fn from(bytes: Box<[u8]>) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for &Bytes {
-    fn default() -> Self {
-        Bytes::new(&[])
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
 impl Default for Box<Bytes> {
-    fn default() -> Self {
-        ByteBuf::new().into_boxed_bytes()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Rhs> PartialEq<Rhs> for Bytes
 where
     Rhs: ?Sized + AsRef<[u8]>,
 {
-    fn eq(&self, other: &Rhs) -> bool {
-        self.as_ref().eq(other.as_ref())
-    }
+    fn eq(&self, other: &Rhs) -> bool { unreachable!() 
+
+}
 }
 
 impl<Rhs> PartialOrd<Rhs> for Bytes
 where
     Rhs: ?Sized + AsRef<[u8]>,
 {
-    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> {
-        self.as_ref().partial_cmp(other.as_ref())
-    }
+    fn partial_cmp(&self, other: &Rhs) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Hash for Bytes {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.bytes.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a Bytes {
     type Item = &'a u8;
     type IntoIter = <&'a [u8] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a mut Bytes {
     type Item = &'a mut u8;
     type IntoIter = <&'a mut [u8] as IntoIterator>::IntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.bytes.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl Serialize for Bytes {
@@ -177,8 +177,8 @@ impl<'a, 'de: 'a> Deserialize<'de> for &'a Bytes {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        // serde::Deserialize for &[u8] is already optimized, so simply forward to that.
-        Deserialize::deserialize(deserializer).map(Bytes::new)
-    }
+    { unreachable!() 
+
+
+}
 }

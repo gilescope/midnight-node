@@ -39,11 +39,11 @@ use tokio_stream::Stream;
 /// This can be used to spawn a [`Future`] or a [`Stream`].
 ///
 /// For more information, check the module docs.
-pub fn spawn<T>(task: T) -> Spawn<T> {
-    Spawn {
-        task: MockTask::new(),
-        future: Box::pin(task),
-    }
+pub fn spawn<T>(task: T) -> Spawn<T> { unreachable!() 
+
+
+
+
 }
 
 /// Future spawned on a mock task that can be used to poll the future or stream
@@ -75,92 +75,92 @@ impl<T> Spawn<T> {
     pub fn into_inner(self) -> T
     where
         T: Unpin,
-    {
-        *Pin::into_inner(self.future)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns `true` if the inner future has received a wake notification
     /// since the last call to `enter`.
-    pub fn is_woken(&self) -> bool {
-        self.task.is_woken()
-    }
+    pub fn is_woken(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of references to the task waker
     ///
     /// The task itself holds a reference. The return value will never be zero.
-    pub fn waker_ref_count(&self) -> usize {
-        self.task.waker_ref_count()
-    }
+    pub fn waker_ref_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Enter the task context
     pub fn enter<F, R>(&mut self, f: F) -> R
     where
         F: FnOnce(&mut Context<'_>, Pin<&mut T>) -> R,
-    {
-        let fut = self.future.as_mut();
-        self.task.enter(|cx| f(cx, fut))
-    }
+    { unreachable!() 
+
+
+}
 }
 
 impl<T: Unpin> ops::Deref for Spawn<T> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.future
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Unpin> ops::DerefMut for Spawn<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.future
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<T: Future> Spawn<T> {
     /// If `T` is a [`Future`] then poll it. This will handle pinning and the context
     /// type for the future.
-    pub fn poll(&mut self) -> Poll<T::Output> {
-        let fut = self.future.as_mut();
-        self.task.enter(|cx| fut.poll(cx))
-    }
+    pub fn poll(&mut self) -> Poll<T::Output> { unreachable!() 
+
+
+}
 }
 
 impl<T: Stream> Spawn<T> {
     /// If `T` is a [`Stream`] then `poll_next` it. This will handle pinning and the context
     /// type for the stream.
-    pub fn poll_next(&mut self) -> Poll<Option<T::Item>> {
-        let stream = self.future.as_mut();
-        self.task.enter(|cx| stream.poll_next(cx))
-    }
+    pub fn poll_next(&mut self) -> Poll<Option<T::Item>> { unreachable!() 
+
+
+}
 }
 
 impl<T: Future> Future for Spawn<T> {
     type Output = T::Output;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.future.as_mut().poll(cx)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 
 impl<T: Stream> Stream for Spawn<T> {
     type Item = T::Item;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.future.as_mut().poll_next(cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.future.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl MockTask {
     /// Creates new mock task
-    fn new() -> Self {
-        MockTask {
-            waker: Arc::new(ThreadWaker::new()),
-        }
-    }
+    fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Runs a closure from the context of the task.
     ///
@@ -169,117 +169,117 @@ impl MockTask {
     fn enter<F, R>(&mut self, f: F) -> R
     where
         F: FnOnce(&mut Context<'_>) -> R,
-    {
-        self.waker.clear();
-        let waker = self.waker();
-        let mut cx = Context::from_waker(&waker);
+    { unreachable!() 
 
-        f(&mut cx)
-    }
+
+
+
+
+}
 
     /// Returns `true` if the inner future has received a wake notification
     /// since the last call to `enter`.
-    fn is_woken(&self) -> bool {
-        self.waker.is_woken()
-    }
+    fn is_woken(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of references to the task waker
     ///
     /// The task itself holds a reference. The return value will never be zero.
-    fn waker_ref_count(&self) -> usize {
-        Arc::strong_count(&self.waker)
-    }
+    fn waker_ref_count(&self) -> usize { unreachable!() 
 
-    fn waker(&self) -> Waker {
-        unsafe {
-            let raw = to_raw(self.waker.clone());
-            Waker::from_raw(raw)
-        }
-    }
+}
+
+    fn waker(&self) -> Waker { unreachable!() 
+
+
+
+
+}
 }
 
 impl Default for MockTask {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl ThreadWaker {
-    fn new() -> Self {
-        ThreadWaker {
-            state: Mutex::new(IDLE),
-            condvar: Condvar::new(),
-        }
-    }
+    fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Clears any previously received wakes, avoiding potential spurious
     /// wake notifications. This should only be called immediately before running the
     /// task.
-    fn clear(&self) {
-        *self.state.lock().unwrap() = IDLE;
-    }
+    fn clear(&self) { unreachable!() 
 
-    fn is_woken(&self) -> bool {
-        match *self.state.lock().unwrap() {
-            IDLE => false,
-            WAKE => true,
-            _ => unreachable!(),
-        }
-    }
+}
 
-    fn wake(&self) {
-        // First, try transitioning from IDLE -> NOTIFY, this does not require a lock.
-        let mut state = self.state.lock().unwrap();
-        let prev = *state;
+    fn is_woken(&self) -> bool { unreachable!() 
 
-        if prev == WAKE {
-            return;
-        }
 
-        *state = WAKE;
 
-        if prev == IDLE {
-            return;
-        }
 
-        // The other half is sleeping, so we wake it up.
-        assert_eq!(prev, SLEEP);
-        self.condvar.notify_one();
-    }
+
+}
+
+    fn wake(&self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop_waker);
 
-unsafe fn to_raw(waker: Arc<ThreadWaker>) -> RawWaker {
-    RawWaker::new(Arc::into_raw(waker) as *const (), &VTABLE)
+unsafe fn to_raw(waker: Arc<ThreadWaker>) -> RawWaker { unreachable!() 
+
 }
 
-unsafe fn from_raw(raw: *const ()) -> Arc<ThreadWaker> {
-    Arc::from_raw(raw as *const ThreadWaker)
+unsafe fn from_raw(raw: *const ()) -> Arc<ThreadWaker> { unreachable!() 
+
 }
 
-unsafe fn clone(raw: *const ()) -> RawWaker {
-    let waker = from_raw(raw);
+unsafe fn clone(raw: *const ()) -> RawWaker { unreachable!() 
 
-    // Increment the ref count
-    mem::forget(waker.clone());
 
-    to_raw(waker)
+
+
+
+
 }
 
-unsafe fn wake(raw: *const ()) {
-    let waker = from_raw(raw);
-    waker.wake();
+unsafe fn wake(raw: *const ()) { unreachable!() 
+
+
 }
 
-unsafe fn wake_by_ref(raw: *const ()) {
-    let waker = from_raw(raw);
-    waker.wake();
+unsafe fn wake_by_ref(raw: *const ()) { unreachable!() 
 
-    // We don't actually own a reference to the unparker
-    mem::forget(waker);
+
+
+
+
 }
 
-unsafe fn drop_waker(raw: *const ()) {
-    let _ = from_raw(raw);
+unsafe fn drop_waker(raw: *const ()) { unreachable!() 
+
 }

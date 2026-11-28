@@ -324,27 +324,27 @@ fn pad_line(line: &str, info: &ColumnDisplayInfo) -> String {
 }
 
 #[cfg(feature = "tty")]
-fn style_line(line: String, cell: &Cell) -> String {
-    // Just return the line, if there's no need to style.
-    if cell.fg.is_none() && cell.bg.is_none() && cell.attributes.is_empty() {
-        return line;
-    }
+fn style_line(line: String, cell: &Cell) -> String { unreachable!() 
 
-    let mut content = style(line);
 
-    // Apply text color
-    if let Some(color) = cell.fg {
-        content = content.with(map_color(color));
-    }
 
-    // Apply background color
-    if let Some(color) = cell.bg {
-        content = content.on(map_color(color));
-    }
 
-    for attribute in cell.attributes.iter() {
-        content = content.attribute(map_attribute(*attribute));
-    }
 
-    content.to_string()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

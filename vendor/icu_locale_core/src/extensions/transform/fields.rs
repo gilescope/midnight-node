@@ -67,9 +67,9 @@ impl Fields {
     /// assert!(!loc1.extensions.transform.fields.is_empty());
     /// assert!(loc2.extensions.transform.fields.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Empties the [`Fields`] list.
     ///
@@ -89,9 +89,9 @@ impl Fields {
     ///
     /// assert_eq!(fields, Fields::new());
     /// ```
-    pub fn clear(&mut self) -> Self {
-        core::mem::take(self)
-    }
+    pub fn clear(&mut self) -> Self { unreachable!() 
+
+}
 
     /// Returns `true` if the list contains a [`Value`] for the specified [`Key`].
     ///
@@ -112,9 +112,9 @@ impl Fields {
     where
         Key: Borrow<Q>,
         Q: Ord,
-    {
-        self.0.contains_key(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a reference to the [`Value`] corresponding to the [`Key`].
     ///
@@ -135,9 +135,9 @@ impl Fields {
     where
         Key: Borrow<Q>,
         Q: Ord,
-    {
-        self.0.get(key)
-    }
+    { unreachable!() 
+
+}
 
     /// Sets the specified keyword, returning the old value if it already existed.
     ///
@@ -161,9 +161,9 @@ impl Fields {
     /// assert_eq!(loc, "en-t-hi-d0-lower".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn set(&mut self, key: Key, value: Value) -> Option<Value> {
-        self.0.insert(key, value)
-    }
+    pub fn set(&mut self, key: Key, value: Value) -> Option<Value> { unreachable!() 
+
+}
 
     /// Retains a subset of fields as specified by the predicate function.
     ///
@@ -193,20 +193,20 @@ impl Fields {
     pub fn retain_by_key<F>(&mut self, mut predicate: F)
     where
         F: FnMut(&Key) -> bool,
-    {
-        self.0.retain(|k, _| predicate(k))
-    }
+    { unreachable!() 
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        for (k, v) in self.0.iter() {
-            f(k.as_str())?;
-            v.for_each_subtag_str(f)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// This needs to be its own method to help with type inference in helpers.rs
     #[cfg(test)]
@@ -218,17 +218,17 @@ impl Fields {
 /// ✨ *Enabled with the `alloc` Cargo feature.*
 #[cfg(feature = "alloc")]
 impl From<LiteMap<Key, Value>> for Fields {
-    fn from(map: LiteMap<Key, Value>) -> Self {
-        Self(map)
-    }
+    fn from(map: LiteMap<Key, Value>) -> Self { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
 #[cfg(feature = "alloc")]
 impl FromIterator<(Key, Value)> for Fields {
-    fn from_iter<I: IntoIterator<Item = (Key, Value)>>(iter: I) -> Self {
-        LiteMap::from_iter(iter).into()
-    }
+    fn from_iter<I: IntoIterator<Item = (Key, Value)>>(iter: I) -> Self { unreachable!() 
+
+}
 }
 
 impl_writeable_for_key_value!(Fields, "h0", "hybrid", "m0", "m0-true");

@@ -18,9 +18,9 @@ impl MaxAge {
     /// Set a static max-age value
     ///
     /// See [`CorsLayer::max_age`][super::CorsLayer::max_age] for more details.
-    pub fn exact(max_age: Duration) -> Self {
-        Self(MaxAgeInner::Exact(Some(max_age.as_secs().into())))
-    }
+    pub fn exact(max_age: Duration) -> Self { unreachable!() 
+
+}
 
     /// Set the max-age based on the preflight request parts
     ///
@@ -28,9 +28,9 @@ impl MaxAge {
     pub fn dynamic<F>(f: F) -> Self
     where
         F: Fn(&HeaderValue, &RequestParts) -> Duration + Send + Sync + 'static,
-    {
-        Self(MaxAgeInner::Fn(Arc::new(f)))
-    }
+    { unreachable!() 
+
+}
 
     pub(super) fn to_header(
         &self,
@@ -47,18 +47,18 @@ impl MaxAge {
 }
 
 impl fmt::Debug for MaxAge {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            MaxAgeInner::Exact(inner) => f.debug_tuple("Exact").field(inner).finish(),
-            MaxAgeInner::Fn(_) => f.debug_tuple("Fn").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Duration> for MaxAge {
-    fn from(max_age: Duration) -> Self {
-        Self::exact(max_age)
-    }
+    fn from(max_age: Duration) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

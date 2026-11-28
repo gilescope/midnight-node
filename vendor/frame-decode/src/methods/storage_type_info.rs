@@ -153,12 +153,12 @@ pub struct StorageInfo<'info, TypeId: Clone> {
 
 impl<'info, TypeId: Clone + 'static> StorageInfo<'info, TypeId> {
     /// For older V9 metadatas, this needs toggling. See the docs on [`StorageInfo::use_old_v9_storage_hashers`].
-    pub fn use_use_old_v9_storage_hashers(self, b: bool) -> Self {
-        StorageInfo {
-            use_old_v9_storage_hashers: b,
-            ..self
-        }
-    }
+    pub fn use_use_old_v9_storage_hashers(self, b: bool) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Take ownership of this [`StorageInfo`], turning any lifetimes to `'static`.
     pub fn into_owned(self) -> StorageInfo<'static, TypeId> {
@@ -231,25 +231,25 @@ impl StorageHasher {
     ///    [`StorageHasher::Twox64Concat`], [`StorageHasher::Blake2_128Concat`] or [`StorageHasher::Identity`]).
     ///
     /// This function returns the number of bytes used to represent the first of these.
-    pub fn len_excluding_key(&self) -> usize {
-        match self {
-            StorageHasher::Blake2_128Concat => 16,
-            StorageHasher::Twox64Concat => 8,
-            StorageHasher::Blake2_128 => 16,
-            StorageHasher::Blake2_256 => 32,
-            StorageHasher::Twox128 => 16,
-            StorageHasher::Twox256 => 32,
-            StorageHasher::Identity => 0,
-        }
-    }
+    pub fn len_excluding_key(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns true if the key used to produce the hash is appended to the hash itself.
-    pub fn ends_with_key(&self) -> bool {
-        matches!(
-            self,
-            StorageHasher::Blake2_128Concat | StorageHasher::Twox64Concat | StorageHasher::Identity
-        )
-    }
+    pub fn ends_with_key(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! impl_storage_type_info_for_v14_to_v16 {

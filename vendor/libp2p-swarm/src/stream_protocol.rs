@@ -63,15 +63,15 @@ impl fmt::Display for StreamProtocol {
 }
 
 impl PartialEq<&str> for StreamProtocol {
-    fn eq(&self, other: &&str) -> bool {
-        self.as_ref() == *other
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<StreamProtocol> for &str {
-    fn eq(&self, other: &StreamProtocol) -> bool {
-        *self == other.as_ref()
-    }
+    fn eq(&self, other: &StreamProtocol) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq for StreamProtocol {

@@ -51,8 +51,8 @@ pub fn terminal_size_of<Fd: AsFd>(fd: Fd) -> Option<(Width, Height)> {
 /// `fd` must be a valid open file descriptor.
 #[deprecated(note = "Use `terminal_size_of` instead.
      Use `BorrowedFd::borrow_raw` to convert a raw fd into a `BorrowedFd` if needed.")]
-pub unsafe fn terminal_size_using_fd(fd: RawFd) -> Option<(Width, Height)> {
-    terminal_size_of(BorrowedFd::borrow_raw(fd))
+pub unsafe fn terminal_size_using_fd(fd: RawFd) -> Option<(Width, Height)> { unreachable!() 
+
 }
 
 #[test]

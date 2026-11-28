@@ -127,9 +127,9 @@ impl Buffer {
         Ok(buf.len())
     }
 
-    pub(crate) fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    pub(crate) fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     pub(crate) fn as_bytes(&self) -> &[u8] {
         &self.0
@@ -137,9 +137,9 @@ impl Buffer {
 }
 
 impl std::fmt::Debug for Buffer {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        String::from_utf8_lossy(self.as_bytes()).fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Log target, either `stdout`, `stderr` or a custom pipe.
@@ -159,17 +159,17 @@ pub(crate) enum WritableTarget {
 }
 
 impl std::fmt::Debug for WritableTarget {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}",
-            match self {
-                Self::WriteStdout => "stdout",
-                Self::PrintStdout => "stdout",
-                Self::WriteStderr => "stderr",
-                Self::PrintStderr => "stderr",
-                Self::Pipe(_) => "pipe",
-            }
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

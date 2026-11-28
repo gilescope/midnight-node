@@ -29,9 +29,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<R>
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimDiff<DimMinimum<R, C>, U1>>,
-    {
-        Bidiagonal::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the LU decomposition with full pivoting of `matrix`.
     ///
@@ -40,18 +40,18 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
     where
         R: DimMin<C>,
         DefaultAllocator: Allocator<R, C> + Allocator<DimMinimum<R, C>>,
-    {
-        FullPivLU::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the LU decomposition with partial (row) pivoting of `matrix`.
     pub fn lu(self) -> LU<T, R, C>
     where
         R: DimMin<C>,
         DefaultAllocator: Allocator<R, C> + Allocator<DimMinimum<R, C>>,
-    {
-        LU::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the QR decomposition of this matrix.
     pub fn qr(self) -> QR<T, R, C>
@@ -70,9 +70,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<R>
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>,
-    {
-        ColPivQR::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the Singular Value Decomposition using implicit shift.
     /// The singular values are guaranteed to be sorted in descending order.
@@ -88,9 +88,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<DimMinimum<R, C>, C>
             + Allocator<R, DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>,
-    {
-        SVD::new(self.into_owned(), compute_u, compute_v)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the Singular Value Decomposition using implicit shift.
     /// The singular values are not guaranteed to be sorted in any particular order.
@@ -106,9 +106,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<DimMinimum<R, C>, C>
             + Allocator<R, DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>,
-    {
-        SVD::new_unordered(self.into_owned(), compute_u, compute_v)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to compute the Singular Value Decomposition of `matrix` using implicit shift.
     /// The singular values are guaranteed to be sorted in descending order.
@@ -174,9 +174,9 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimDiff<DimMinimum<R, C>, U1>>,
-    {
-        SVD::try_new_unordered(self.into_owned(), compute_u, compute_v, eps, max_niter)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the Polar Decomposition of  a `matrix` (indirectly uses SVD).
     pub fn polar(self) -> (OMatrix<T, R, R>, OMatrix<T, R, C>)
@@ -196,11 +196,11 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimDiff<DimMinimum<R, C>, U1>>,
-    {
-        SVD::new_unordered(self.into_owned(), true, true)
-            .to_polar()
-            .unwrap()
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Attempts to compute the Polar Decomposition of  a `matrix` (indirectly uses SVD).
     ///
@@ -229,10 +229,10 @@ impl<T: ComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimMinimum<R, C>>
             + Allocator<DimDiff<DimMinimum<R, C>, U1>>,
-    {
-        SVD::try_new_unordered(self.into_owned(), true, true, eps, max_niter)
-            .and_then(|svd| svd.to_polar())
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// # Square matrix decomposition
@@ -256,9 +256,9 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
     pub fn cholesky(self) -> Option<Cholesky<T, D>>
     where
         DefaultAllocator: Allocator<D, D>,
-    {
-        Cholesky::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to compute the UDU decomposition of this matrix.
     ///
@@ -268,18 +268,18 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
     where
         T: RealField,
         DefaultAllocator: Allocator<D> + Allocator<D, D>,
-    {
-        UDU::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the Hessenberg decomposition of this matrix using householder reflections.
     pub fn hessenberg(self) -> Hessenberg<T, D>
     where
         D: DimSub<U1>,
         DefaultAllocator: Allocator<D, D> + Allocator<D> + Allocator<DimDiff<D, U1>>,
-    {
-        Hessenberg::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the Schur decomposition of a square matrix.
     pub fn schur(self) -> Schur<T, D>
@@ -289,9 +289,9 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
             + Allocator<DimDiff<D, U1>>
             + Allocator<D, D>
             + Allocator<D>,
-    {
-        Schur::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to compute the Schur decomposition of a square matrix.
     ///
@@ -311,9 +311,9 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
             + Allocator<DimDiff<D, U1>>
             + Allocator<D, D>
             + Allocator<D>,
-    {
-        Schur::try_new(self.into_owned(), eps, max_niter)
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the eigendecomposition of this symmetric matrix.
     ///
@@ -323,9 +323,9 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
         D: DimSub<U1>,
         DefaultAllocator:
             Allocator<D, D> + Allocator<DimDiff<D, U1>> + Allocator<D> + Allocator<DimDiff<D, U1>>,
-    {
-        SymmetricEigen::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 
     /// Computes the eigendecomposition of the given symmetric matrix with user-specified
     /// convergence parameters.
@@ -358,7 +358,7 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> Matrix<T, D, D, S> {
     where
         D: DimSub<U1>,
         DefaultAllocator: Allocator<D, D> + Allocator<DimDiff<D, U1>>,
-    {
-        SymmetricTridiagonal::new(self.into_owned())
-    }
+    { unreachable!() 
+
+}
 }

@@ -36,14 +36,14 @@ enum Repr {
 
 impl Diagnostic {
     /// Generate a `Diagnostic` from an informational message with no Span
-    pub fn error<T: Into<String>>(text: T) -> Diagnostic {
-        Diagnostic {
-            inner: Repr::Single {
-                text: text.into(),
-                span: None,
-            },
-        }
-    }
+    pub fn error<T: Into<String>>(text: T) -> Diagnostic { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Generate a `Diagnostic` from a Span and an informational message
     pub fn span_error<T: Into<String>>(span: Span, text: T) -> Diagnostic {
@@ -79,13 +79,13 @@ impl Diagnostic {
 
     /// Immediately trigger a panic from this `Diagnostic`
     #[allow(unconditional_recursion)]
-    pub fn panic(&self) -> ! {
-        match &self.inner {
-            Repr::Single { text, .. } => panic!("{}", text),
-            Repr::SynError(error) => panic!("{}", error),
-            Repr::Multi { diagnostics } => diagnostics[0].panic(),
-        }
-    }
+    pub fn panic(&self) -> ! { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Error> for Diagnostic {

@@ -119,12 +119,12 @@ where
         &self,
         state: &AssignedNative<F>,
         letter: &AssignedNative<F>,
-    ) -> Result<(Value<F>, Value<F>), Error> {
-        let target_opt = state.value().zip(letter.value()).map(|(s, l)| self.get_transition(s, l));
-        target_opt.error_if_known_and(|o| o.is_none())?;
-        let target = target_opt.map(|o| o.unwrap());
-        Ok((target.map(|t| t.0), target.map(|t| t.1)))
-    }
+    ) -> Result<(Value<F>, Value<F>), Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> ScannerChip<F>
@@ -148,56 +148,56 @@ where
         layouter: &mut impl Layouter<F>,
         automaton: &NativeAutomaton<F>,
         input: &[AssignedNative<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let init_state: AssignedNative<F> =
-            self.native_gadget.assign_fixed(layouter, automaton.initial_state)?;
-        let invalid_letter: AssignedNative<F> =
-            self.native_gadget.assign_fixed(layouter, F::from(ALPHABET_MAX_SIZE as u64))?;
-        let zero: AssignedNative<F> = self.native_gadget.assign_fixed(layouter, F::ZERO)?;
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
 
-        layouter.assign_region(
-            || "parsing layout",
-            |mut region| {
-                let mut offset = 0;
-                let mut outputs = Vec::with_capacity(input.len());
 
-                // Assign initial state.
-                let mut state = init_state.copy_advice(
-                    || "initial state",
-                    &mut region,
-                    self.config.advice_cols[0],
-                    offset,
-                )?;
 
-                // Process AUTOMATON_PARALLELISM bytes per row.
-                for chunk in input.chunks(AUTOMATON_PARALLELISM) {
-                    for (batch, letter) in chunk.iter().enumerate() {
-                        self.apply_one_transition(
-                            &mut region,
-                            automaton,
-                            &mut state,
-                            letter,
-                            batch,
-                            &mut outputs,
-                            &mut offset,
-                        )?;
-                    }
-                }
 
-                // Final-state check + padding on the last row.
-                #[allow(clippy::modulo_one)]
-                self.assert_final_state(
-                    &mut region,
-                    &invalid_letter,
-                    &zero,
-                    input.len() % AUTOMATON_PARALLELISM,
-                    &mut offset,
-                )?;
 
-                Ok(outputs)
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[allow(clippy::too_many_arguments)]
     /// Applies one automaton transition at position `batch` within the current
@@ -217,42 +217,42 @@ where
         batch: usize,
         outputs: &mut Vec<AssignedNative<F>>,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_automaton.enable(region, *offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        let base = NB_AUTOMATON_COLS * batch;
-        letter.copy_advice(
-            || format!("letter batch {batch}"),
-            region,
-            self.config.advice_cols[base + 1],
-            *offset,
-        )?;
 
-        let (next_state_val, output_val) = automaton.next_transition(state, letter)?;
 
-        let output = region.assign_advice(
-            || format!("output batch {batch}"),
-            self.config.advice_cols[base + 2],
-            *offset,
-            || output_val,
-        )?;
-        outputs.push(output);
 
-        let target_col = if batch == AUTOMATON_PARALLELISM - 1 {
-            *offset += 1;
-            0
-        } else {
-            base + NB_AUTOMATON_COLS
-        };
-        *state = region.assign_advice(
-            || format!("next state batch {batch}"),
-            self.config.advice_cols[target_col],
-            *offset,
-            || next_state_val,
-        )?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Checks that the current state is a final state, by looking up the dummy
     /// transition `(state, 256, 0, 0)`. Fills remaining groups with zeros
@@ -265,38 +265,38 @@ where
         zero: &AssignedNative<F>,
         batch: usize,
         offset: &mut usize,
-    ) -> Result<(), Error> {
-        self.config.q_automaton.enable(region, *offset)?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Final-state check (letter=256; output=0 and target=0 will be assigned as part
-        // of the trailing zeroes).
-        let base = NB_AUTOMATON_COLS * batch;
-        invalid_letter.copy_advice(
-            || format!("final check letter ({ALPHABET_MAX_SIZE})"),
-            region,
-            self.config.advice_cols[base + 1],
-            *offset,
-        )?;
 
-        // Zero-fill remaining columns on the current row + terminal 0.
-        for col in (base + 2)..(NB_AUTOMATON_COLS * AUTOMATON_PARALLELISM) {
-            zero.copy_advice(
-                || "parsing trailing 0",
-                region,
-                self.config.advice_cols[col],
-                *offset,
-            )?;
-        }
-        *offset += 1;
-        zero.copy_advice(
-            || "parsing trailing 0",
-            region,
-            self.config.advice_cols[0],
-            *offset,
-        )?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> ScannerChip<F>
@@ -391,26 +391,26 @@ where
     /// result. On first use the raw automaton (from the static library or from
     /// a regex) is offset so that its states don't collide with any previously
     /// resolved automaton.
-    fn resolve_automaton(&self, parser: &AutomatonParser) -> NativeAutomaton<F> {
-        if let Some(aut) = self.automaton_cache.borrow().get(parser) {
-            return aut.clone();
-        }
+    fn resolve_automaton(&self, parser: &AutomatonParser) -> NativeAutomaton<F> { unreachable!() 
 
-        let raw_automaton = match parser {
-            AutomatonParser::Static(spec) => self.config.static_library[spec].clone().1,
-            AutomatonParser::Dynamic(regex) => regex.to_automaton(),
-        };
 
-        let offset = {
-            let mut ms = self.max_state.borrow_mut();
-            let o = *ms;
-            *ms += raw_automaton.nb_states;
-            o
-        };
-        let native: NativeAutomaton<F> = raw_automaton.offset_states(offset).into();
-        self.automaton_cache.borrow_mut().insert(parser.clone(), native.clone());
-        native
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses `input` in-circuit w.r.t. a regular expression / transducer and
     /// outputs the sequence of integers it produces. The parser may either be
@@ -422,11 +422,11 @@ where
         layouter: &mut impl Layouter<F>,
         parser: AutomatonParser,
         input: &[AssignedByte<F>],
-    ) -> Result<Vec<AssignedNative<F>>, Error> {
-        let automaton = self.resolve_automaton(&parser);
-        let native_input: Vec<AssignedNative<F>> = input.iter().map(AssignedNative::from).collect();
-        self.parse_automaton(layouter, &automaton, &native_input)
-    }
+    ) -> Result<Vec<AssignedNative<F>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Parses the variable-length `input` in-circuit w.r.t. a regular
     /// expression / transducer and returns the sequence of markers it produces.
@@ -442,18 +442,18 @@ where
         layouter: &mut impl Layouter<F>,
         parser: AutomatonParser,
         input: &ScannerVec<F, M, A>,
-    ) -> Result<AssignedVector<F, AssignedNative<F>, M, A>, Error> {
-        let automaton = self.resolve_automaton(&parser);
+    ) -> Result<AssignedVector<F, AssignedNative<F>, M, A>, Error> { unreachable!() 
 
-        // Parse the buffer directly. Filler positions read `ALPHABET_MAX_SIZE`
-        // and hit the self-loop transitions (added during NativeAutomaton
-        // construction), outputting marker 0.
-        let buffer = self.parse_automaton(layouter, &automaton, &*input.buffer)?;
-        Ok(AssignedVector {
-            buffer: Box::new(buffer.try_into().unwrap()),
-            len: input.len().clone(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

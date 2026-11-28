@@ -32,9 +32,9 @@ pub struct PendingUpgrade<P> {
 }
 
 impl<P> PendingUpgrade<P> {
-    pub fn new(protocol_name: P) -> Self {
-        Self { protocol_name }
-    }
+    pub fn new(protocol_name: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<P> UpgradeInfo for PendingUpgrade<P>
@@ -44,9 +44,9 @@ where
     type Info = P;
     type InfoIter = iter::Once<P>;
 
-    fn protocol_info(&self) -> Self::InfoIter {
-        iter::once(self.protocol_name.clone())
-    }
+    fn protocol_info(&self) -> Self::InfoIter { unreachable!() 
+
+}
 }
 
 impl<C, P> InboundUpgrade<C> for PendingUpgrade<P>
@@ -57,9 +57,9 @@ where
     type Error = Void;
     type Future = future::Pending<Result<Self::Output, Self::Error>>;
 
-    fn upgrade_inbound(self, _: C, _: Self::Info) -> Self::Future {
-        future::pending()
-    }
+    fn upgrade_inbound(self, _: C, _: Self::Info) -> Self::Future { unreachable!() 
+
+}
 }
 
 impl<C, P> OutboundUpgrade<C> for PendingUpgrade<P>
@@ -70,7 +70,7 @@ where
     type Error = Void;
     type Future = future::Pending<Result<Self::Output, Self::Error>>;
 
-    fn upgrade_outbound(self, _: C, _: Self::Info) -> Self::Future {
-        future::pending()
-    }
+    fn upgrade_outbound(self, _: C, _: Self::Info) -> Self::Future { unreachable!() 
+
+}
 }

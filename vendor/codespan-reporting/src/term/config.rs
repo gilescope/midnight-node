@@ -164,24 +164,24 @@ pub mod styles {
         }
 
         #[must_use]
-        pub fn header_message(&self) -> &ColorSpec {
-            &self.header_message
-        }
+        pub fn header_message(&self) -> &ColorSpec { unreachable!() 
+
+}
 
         #[must_use]
-        pub fn line_number(&self) -> &ColorSpec {
-            &self.line_number
-        }
+        pub fn line_number(&self) -> &ColorSpec { unreachable!() 
+
+}
 
         #[must_use]
-        pub fn note_bullet(&self) -> &ColorSpec {
-            &self.note_bullet
-        }
+        pub fn note_bullet(&self) -> &ColorSpec { unreachable!() 
+
+}
 
         #[must_use]
-        pub fn source_border(&self) -> &ColorSpec {
-            &self.source_border
-        }
+        pub fn source_border(&self) -> &ColorSpec { unreachable!() 
+
+}
 
         /// The style used to mark a primary or secondary label at a given severity.
         #[must_use]
@@ -199,27 +199,27 @@ pub mod styles {
 
     impl Styles {
         #[must_use]
-        pub fn no_color() -> Styles {
-            Styles {
-                header_bug: ColorSpec::new(),
-                header_error: ColorSpec::new(),
-                header_warning: ColorSpec::new(),
-                header_note: ColorSpec::new(),
-                header_help: ColorSpec::new(),
-                header_message: ColorSpec::new(),
+        pub fn no_color() -> Styles { unreachable!() 
 
-                primary_label_bug: ColorSpec::new(),
-                primary_label_error: ColorSpec::new(),
-                primary_label_warning: ColorSpec::new(),
-                primary_label_note: ColorSpec::new(),
-                primary_label_help: ColorSpec::new(),
-                secondary_label: ColorSpec::new(),
 
-                line_number: ColorSpec::new(),
-                source_border: ColorSpec::new(),
-                note_bullet: ColorSpec::new(),
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl Default for Styles {
@@ -260,55 +260,55 @@ pub mod styles {
 
     impl<'a, W> StylesWriter<'a, W> {
         /// Creates a new `StylesWriter` with the given writer and styles.
-        pub fn new(writer: W, style: &'a Styles) -> Self {
-            Self { writer, style }
-        }
+        pub fn new(writer: W, style: &'a Styles) -> Self { unreachable!() 
+
+}
     }
 
     // Always true here #[cfg(feature = "std")]
     impl<'a, W: WriteColor> std::io::Write for StylesWriter<'a, W> {
-        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
-            self.writer.write(buf)
-        }
+        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> { unreachable!() 
 
-        fn flush(&mut self) -> std::io::Result<()> {
-            self.writer.flush()
-        }
+}
+
+        fn flush(&mut self) -> std::io::Result<()> { unreachable!() 
+
+}
     }
 
     impl<W: WriteColor> WriteStyle for StylesWriter<'_, W> {
-        fn set_header(&mut self, severity: Severity) -> renderer::GeneralWriteResult {
-            self.writer.set_color(self.style.header(severity))
-        }
+        fn set_header(&mut self, severity: Severity) -> renderer::GeneralWriteResult { unreachable!() 
 
-        fn set_header_message(&mut self) -> renderer::GeneralWriteResult {
-            self.writer.set_color(&self.style.header_message)
-        }
+}
 
-        fn set_line_number(&mut self) -> renderer::GeneralWriteResult {
-            self.writer.set_color(&self.style.line_number)
-        }
+        fn set_header_message(&mut self) -> renderer::GeneralWriteResult { unreachable!() 
 
-        fn set_note_bullet(&mut self) -> renderer::GeneralWriteResult {
-            self.writer.set_color(&self.style.note_bullet)
-        }
+}
 
-        fn set_source_border(&mut self) -> renderer::GeneralWriteResult {
-            self.writer.set_color(&self.style.source_border)
-        }
+        fn set_line_number(&mut self) -> renderer::GeneralWriteResult { unreachable!() 
+
+}
+
+        fn set_note_bullet(&mut self) -> renderer::GeneralWriteResult { unreachable!() 
+
+}
+
+        fn set_source_border(&mut self) -> renderer::GeneralWriteResult { unreachable!() 
+
+}
 
         fn set_label(
             &mut self,
             severity: Severity,
             label_style: LabelStyle,
-        ) -> renderer::GeneralWriteResult {
-            let spec = self.style.label(severity, label_style);
-            self.writer.set_color(spec)
-        }
+        ) -> renderer::GeneralWriteResult { unreachable!() 
 
-        fn reset(&mut self) -> renderer::GeneralWriteResult {
-            self.writer.reset()
-        }
+
+}
+
+        fn reset(&mut self) -> renderer::GeneralWriteResult { unreachable!() 
+
+}
     }
 }
 
@@ -455,28 +455,28 @@ impl Chars {
     /// characters well and results in output that looks similar to rustc's
     /// diagnostic output.
     #[must_use]
-    pub fn ascii() -> Chars {
-        Chars {
-            snippet_start: "-->".into(),
-            source_border_left: '|',
-            source_border_left_break: '.',
+    pub fn ascii() -> Chars { unreachable!() 
 
-            note_bullet: '=',
 
-            single_primary_caret: '^',
-            single_secondary_caret: '-',
 
-            multi_primary_caret_start: '^',
-            multi_primary_caret_end: '^',
-            multi_secondary_caret_start: '\'',
-            multi_secondary_caret_end: '\'',
-            multi_top_left: '/',
-            multi_top: '-',
-            multi_bottom_left: '\\',
-            multi_bottom: '-',
-            multi_left: '|',
 
-            pointer_left: '|',
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

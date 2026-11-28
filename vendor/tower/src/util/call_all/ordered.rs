@@ -106,11 +106,11 @@ where
     /// yielded in the same order by the implementation of [`Stream`] for [`CallAll`].
     ///
     /// [`Stream`]: https://docs.rs/futures/latest/futures/stream/trait.Stream.html
-    pub fn new(service: Svc, stream: S) -> CallAll<Svc, S> {
-        CallAll {
-            inner: common::CallAll::new(service, stream, FuturesOrdered::new()),
-        }
-    }
+    pub fn new(service: Svc, stream: S) -> CallAll<Svc, S> { unreachable!() 
+
+
+
+}
 
     /// Extract the wrapped [`Service`].
     ///
@@ -119,9 +119,9 @@ where
     /// Panics if [`take_service`] was already called.
     ///
     /// [`take_service`]: crate::util::CallAll::take_service
-    pub fn into_inner(self) -> Svc {
-        self.inner.into_inner()
-    }
+    pub fn into_inner(self) -> Svc { unreachable!() 
+
+}
 
     /// Extract the wrapped [`Service`].
     ///
@@ -132,9 +132,9 @@ where
     /// Panics if [`take_service`] was already called.
     ///
     /// [`take_service`]: crate::util::CallAll::take_service
-    pub fn take_service(self: Pin<&mut Self>) -> Svc {
-        self.project().inner.take_service()
-    }
+    pub fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
+
+}
 
     /// Return responses as they are ready, regardless of the initial order.
     ///
@@ -145,9 +145,9 @@ where
     /// Panics if [`poll`] was called.
     ///
     /// [`poll`]: std::future::Future::poll
-    pub fn unordered(self) -> super::CallAllUnordered<Svc, S> {
-        self.inner.unordered()
-    }
+    pub fn unordered(self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
+
+}
 }
 
 impl<Svc, S> Stream for CallAll<Svc, S>
@@ -157,21 +157,21 @@ where
 {
     type Item = Result<Svc::Response, Svc::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<F: Future> common::Drive<F> for FuturesOrdered<F> {
-    fn is_empty(&self) -> bool {
-        FuturesOrdered::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
 
-    fn push(&mut self, future: F) {
-        FuturesOrdered::push_back(self, future)
-    }
+}
 
-    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Option<F::Output>> {
-        Stream::poll_next(Pin::new(self), cx)
-    }
+    fn push(&mut self, future: F) { unreachable!() 
+
+}
+
+    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Option<F::Output>> { unreachable!() 
+
+}
 }

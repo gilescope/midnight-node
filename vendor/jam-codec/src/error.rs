@@ -35,83 +35,83 @@ impl Error {
 	///
 	/// When compiled with `chain-error` feature, the description is chained, otherwise the
 	/// description is ditched.
-	pub fn chain(self, desc: impl Into<Cow<'static, str>>) -> Self {
-		#[cfg(feature = "chain-error")]
-		{
-			Self { desc: desc.into(), cause: Some(Box::new(self)) }
-		}
+	pub fn chain(self, desc: impl Into<Cow<'static, str>>) -> Self { unreachable!() 
 
-		#[cfg(not(feature = "chain-error"))]
-		{
-			let _ = desc;
-			self
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Display error with indentation.
 	#[cfg(feature = "chain-error")]
-	fn display_with_indent(&self, indent: u32, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		for _ in 0..indent {
-			f.write_str("\t")?;
-		}
-		f.write_str(&self.desc)?;
-		if let Some(cause) = &self.cause {
-			f.write_str(":")?;
-			f.write_str("\n")?;
-			cause.display_with_indent(indent + 1, f)
-		} else {
-			// Only return to new line if the error has been displayed with some indent,
-			// i.e. if the error has some causes.
-			if indent != 0 {
-				f.write_str("\n")?;
-			}
-			Ok(())
-		}
-	}
+	fn display_with_indent(&self, indent: u32, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Display for Error {
-	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-		#[cfg(feature = "chain-error")]
-		{
-			self.display_with_indent(0, f)
-		}
+	fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
 
-		#[cfg(not(feature = "chain-error"))]
-		{
-			f.write_str("Codec error")
-		}
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<&'static str> for Error {
-	fn from(desc: &'static str) -> Error {
-		#[cfg(feature = "chain-error")]
-		{
-			Error { desc: desc.into(), cause: None }
-		}
+	fn from(desc: &'static str) -> Error { unreachable!() 
 
-		#[cfg(not(feature = "chain-error"))]
-		{
-			let _ = desc;
-			Error {}
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for Error {
-	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-		#[cfg(feature = "chain-error")]
-		{
-			self.cause.as_ref().map(|e| e as &(dyn std::error::Error + 'static))
-		}
+	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
 
-		#[cfg(not(feature = "chain-error"))]
-		{
-			None
-		}
-	}
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

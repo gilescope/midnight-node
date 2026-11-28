@@ -132,9 +132,9 @@ impl Style {
     /// let style = Style::new().whenever(Condition::NEVER);
     /// assert!(!style.enabled());
     /// ```
-    pub fn enabled(&self) -> bool {
-        self.condition.map_or(true, |c| c())
-    }
+    pub fn enabled(&self) -> bool { unreachable!() 
+
+}
 
     /// Writes the ANSI code prefix for the currently set styles.
     ///
@@ -209,11 +209,11 @@ impl Style {
     /// [`fmt_prefix()`](Self::fmt_prefix()). See that method for details.
     #[cfg(feature = "alloc")]
     #[cfg_attr(feature = "_nightly", doc(cfg(feature = "alloc")))]
-    pub fn prefix(&self) -> Cow<'static, str> {
-        let mut prefix = String::new();
-        let _ = self.fmt_prefix(&mut prefix);
-        prefix.into()
-    }
+    pub fn prefix(&self) -> Cow<'static, str> { unreachable!() 
+
+
+
+}
 
     /// Writes the ANSI code sequence suffix for the style.
     ///
@@ -265,15 +265,15 @@ impl Style {
     /// [`fmt_suffix()`](Self::fmt_suffix()). See that method for details.
     #[cfg(feature = "alloc")]
     #[cfg_attr(feature = "_nightly", doc(cfg(feature = "alloc")))]
-    pub fn suffix(&self) -> Cow<'static, str> {
-        if !self.quirks.contains(Quirk::Resetting) && !self.quirks.contains(Quirk::Clear) {
-            if self.quirks.contains(Quirk::Linger) || self == &Style::DEFAULT {
-                return Cow::from("");
-            }
-        }
+    pub fn suffix(&self) -> Cow<'static, str> { unreachable!() 
 
-        Cow::from("\x1B[0m")
-    }
+
+
+
+
+
+
+}
 
     properties!([pub const] constructor(Self) -> Self);
 }
@@ -317,74 +317,74 @@ impl PartialEq for Style {
 impl Eq for Style { }
 
 impl core::hash::Hash for Style {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        let Style { foreground, background, attributes, quirks: _, condition: _, } = self;
-        foreground.hash(state);
-        background.hash(state);
-        attributes.hash(state);
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd for Style {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        let Style {
-            foreground: fg_a,
-            background: bg_a,
-            attributes: attrs_a,
-            quirks: _,
-            condition: _,
-        } = self;
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
 
-        let Style {
-            foreground: fg_b,
-            background: bg_b,
-            attributes: attrs_b,
-            quirks: _,
-            condition: _,
-        } = other;
 
-        match fg_a.partial_cmp(&fg_b) {
-            Some(core::cmp::Ordering::Equal) => {}
-            ord => return ord,
-        }
 
-        match bg_a.partial_cmp(&bg_b) {
-            Some(core::cmp::Ordering::Equal) => {}
-            ord => return ord,
-        }
 
-        attrs_a.partial_cmp(&attrs_b)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Ord for Style {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        let Style {
-            foreground: fg_a,
-            background: bg_a,
-            attributes: attrs_a,
-            quirks: _,
-            condition: _,
-        } = self;
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
 
-        let Style {
-            foreground: fg_b,
-            background: bg_b,
-            attributes: attrs_b,
-            quirks: _,
-            condition: _,
-        } = other;
 
-        match fg_a.cmp(&fg_b) {
-            core::cmp::Ordering::Equal => {}
-            ord => return ord,
-        }
 
-        match bg_a.cmp(&bg_b) {
-            core::cmp::Ordering::Equal => {}
-            ord => return ord,
-        }
 
-        attrs_a.cmp(&attrs_b)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

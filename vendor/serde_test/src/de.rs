@@ -221,19 +221,19 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::Unit | Token::None => {
-                self.next_token()?;
-                visitor.visit_none()
-            }
-            Token::Some => {
-                self.next_token()?;
-                visitor.visit_some(self)
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -243,37 +243,37 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::Enum { name: n } if name == n => {
-                self.next_token()?;
+    { unreachable!() 
 
-                visitor.visit_enum(DeserializerEnumVisitor { de: self })
-            }
-            Token::UnitVariant { name: n, .. }
-            | Token::NewtypeVariant { name: n, .. }
-            | Token::TupleVariant { name: n, .. }
-            | Token::StructVariant { name: n, .. }
-                if name == n =>
-            {
-                visitor.visit_enum(DeserializerEnumVisitor { de: self })
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_unit_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::UnitStruct { .. } => {
-                assert_next_token(self, Token::UnitStruct { name })?;
-                visitor.visit_unit()
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -282,40 +282,40 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::NewtypeStruct { .. } => {
-                assert_next_token(self, Token::NewtypeStruct { name })?;
-                visitor.visit_newtype_struct(self)
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::Unit | Token::UnitStruct { .. } => {
-                self.next_token()?;
-                visitor.visit_unit()
-            }
-            Token::Seq { .. } => {
-                self.next_token()?;
-                self.visit_seq(Some(len), Token::SeqEnd, visitor)
-            }
-            Token::Tuple { .. } => {
-                self.next_token()?;
-                self.visit_seq(Some(len), Token::TupleEnd, visitor)
-            }
-            Token::TupleStruct { .. } => {
-                self.next_token()?;
-                self.visit_seq(Some(len), Token::TupleStructEnd, visitor)
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_tuple_struct<V>(
         self,
@@ -325,31 +325,31 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::Unit => {
-                self.next_token()?;
-                visitor.visit_unit()
-            }
-            Token::UnitStruct { .. } => {
-                assert_next_token(self, Token::UnitStruct { name })?;
-                visitor.visit_unit()
-            }
-            Token::Seq { .. } => {
-                self.next_token()?;
-                self.visit_seq(Some(len), Token::SeqEnd, visitor)
-            }
-            Token::Tuple { .. } => {
-                self.next_token()?;
-                self.visit_seq(Some(len), Token::TupleEnd, visitor)
-            }
-            Token::TupleStruct { len: n, .. } => {
-                assert_next_token(self, Token::TupleStruct { name, len: n })?;
-                self.visit_seq(Some(len), Token::TupleStructEnd, visitor)
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -359,26 +359,26 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.peek_token()? {
-            Token::Struct { len: n, .. } => {
-                assert_next_token(self, Token::Struct { name, len: n })?;
-                self.visit_map(Some(fields.len()), Token::StructEnd, visitor)
-            }
-            Token::Map { .. } => {
-                self.next_token()?;
-                self.visit_map(Some(fields.len()), Token::MapEnd, visitor)
-            }
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
 
-    fn is_human_readable(&self) -> bool {
-        panic!(
-            "Types which have different human-readable and compact representations \
-             must explicitly mark their test cases with `serde_test::Configure`"
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -395,17 +395,17 @@ impl<'de, 'a> SeqAccess<'de> for DeserializerSeqVisitor<'a, 'de> {
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        if self.de.peek_token_opt() == Some(self.end) {
-            return Ok(None);
-        }
-        self.len = self.len.map(|len| len.saturating_sub(1));
-        seed.deserialize(&mut *self.de).map(Some)
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        self.len
-    }
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -422,24 +422,24 @@ impl<'de, 'a> MapAccess<'de> for DeserializerMapVisitor<'a, 'de> {
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        if self.de.peek_token_opt() == Some(self.end) {
-            return Ok(None);
-        }
-        self.len = self.len.map(|len| len.saturating_sub(1));
-        seed.deserialize(&mut *self.de).map(Some)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        seed.deserialize(&mut *self.de)
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        self.len
-    }
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -455,79 +455,79 @@ impl<'de, 'a> EnumAccess<'de> for DeserializerEnumVisitor<'a, 'de> {
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self), Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        match self.de.peek_token()? {
-            Token::UnitVariant { variant: v, .. }
-            | Token::NewtypeVariant { variant: v, .. }
-            | Token::TupleVariant { variant: v, .. }
-            | Token::StructVariant { variant: v, .. } => {
-                let de = v.into_deserializer();
-                let value = seed.deserialize(de)?;
-                Ok((value, self))
-            }
-            _ => {
-                let value = seed.deserialize(&mut *self.de)?;
-                Ok((value, self))
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, 'a> VariantAccess<'de> for DeserializerEnumVisitor<'a, 'de> {
     type Error = Error;
 
-    fn unit_variant(self) -> Result<(), Error> {
-        match self.de.peek_token()? {
-            Token::UnitVariant { .. } => {
-                self.de.next_token()?;
-                Ok(())
-            }
-            _ => Deserialize::deserialize(self.de),
-        }
-    }
+    fn unit_variant(self) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.de.peek_token()? {
-            Token::NewtypeVariant { .. } => {
-                self.de.next_token()?;
-                seed.deserialize(self.de)
-            }
-            _ => seed.deserialize(self.de),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn tuple_variant<V>(self, len: usize, visitor: V) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.de.peek_token()? {
-            Token::TupleVariant { len: enum_len, .. } => {
-                let token = self.de.next_token()?;
+    { unreachable!() 
 
-                if len == enum_len {
-                    self.de
-                        .visit_seq(Some(len), Token::TupleVariantEnd, visitor)
-                } else {
-                    Err(unexpected(token))
-                }
-            }
-            Token::Seq {
-                len: Some(enum_len),
-            } => {
-                let token = self.de.next_token()?;
 
-                if len == enum_len {
-                    self.de.visit_seq(Some(len), Token::SeqEnd, visitor)
-                } else {
-                    Err(unexpected(token))
-                }
-            }
-            _ => de::Deserializer::deserialize_any(self.de, visitor),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn struct_variant<V>(
         self,
@@ -536,33 +536,33 @@ impl<'de, 'a> VariantAccess<'de> for DeserializerEnumVisitor<'a, 'de> {
     ) -> Result<V::Value, Error>
     where
         V: Visitor<'de>,
-    {
-        match self.de.peek_token()? {
-            Token::StructVariant { len: enum_len, .. } => {
-                let token = self.de.next_token()?;
+    { unreachable!() 
 
-                if fields.len() == enum_len {
-                    self.de
-                        .visit_map(Some(fields.len()), Token::StructVariantEnd, visitor)
-                } else {
-                    Err(unexpected(token))
-                }
-            }
-            Token::Map {
-                len: Some(enum_len),
-            } => {
-                let token = self.de.next_token()?;
 
-                if fields.len() == enum_len {
-                    self.de
-                        .visit_map(Some(fields.len()), Token::MapEnd, visitor)
-                } else {
-                    Err(unexpected(token))
-                }
-            }
-            _ => de::Deserializer::deserialize_any(self.de, visitor),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -595,50 +595,50 @@ impl<'de, 'a> MapAccess<'de> for EnumMapVisitor<'a, 'de> {
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        match self.variant.take() {
-            Some(Token::Str(variant)) => seed.deserialize(variant.into_deserializer()).map(Some),
-            Some(Token::Bytes(variant)) => seed
-                .deserialize(BytesDeserializer { value: variant })
-                .map(Some),
-            Some(Token::U32(variant)) => seed.deserialize(variant.into_deserializer()).map(Some),
-            Some(other) => Err(unexpected(other)),
-            None => Ok(None),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        match self.format {
-            EnumFormat::Seq => {
-                let value = {
-                    let visitor = DeserializerSeqVisitor {
-                        de: self.de,
-                        len: None,
-                        end: Token::TupleVariantEnd,
-                    };
-                    seed.deserialize(SeqAccessDeserializer::new(visitor))?
-                };
-                assert_next_token(self.de, Token::TupleVariantEnd)?;
-                Ok(value)
-            }
-            EnumFormat::Map => {
-                let value = {
-                    let visitor = DeserializerMapVisitor {
-                        de: self.de,
-                        len: None,
-                        end: Token::StructVariantEnd,
-                    };
-                    seed.deserialize(MapAccessDeserializer::new(visitor))?
-                };
-                assert_next_token(self.de, Token::StructVariantEnd)?;
-                Ok(value)
-            }
-            EnumFormat::Any => seed.deserialize(&mut *self.de),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct BytesDeserializer {
@@ -651,9 +651,9 @@ impl<'de> de::Deserializer<'de> for BytesDeserializer {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_bytes(self.value)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string

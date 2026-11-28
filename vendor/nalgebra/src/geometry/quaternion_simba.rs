@@ -13,34 +13,34 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        Vector4::splat(val.coords).into()
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        self.coords.extract(i).into()
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        self.coords.extract_unchecked(i).into()
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.coords.replace(i, val.coords)
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.coords.replace_unchecked(i, val.coords)
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        self.coords.select(cond, other.coords).into()
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + SimdValue> SimdValue for UnitQuaternion<T>
@@ -52,33 +52,33 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        UnitQuaternion::new_unchecked(Quaternion::splat(val.into_inner()))
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        UnitQuaternion::new_unchecked(self.as_ref().extract(i))
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        UnitQuaternion::new_unchecked(self.as_ref().extract_unchecked(i))
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.as_mut_unchecked().replace(i, val.into_inner())
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.as_mut_unchecked()
-            .replace_unchecked(i, val.into_inner())
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        UnitQuaternion::new_unchecked(self.into_inner().select(cond, other.into_inner()))
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }

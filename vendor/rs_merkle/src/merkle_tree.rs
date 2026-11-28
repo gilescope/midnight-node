@@ -18,9 +18,9 @@ pub struct MerkleTree<T: Hasher> {
 }
 
 impl<T: Hasher> Default for MerkleTree<T> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Hasher> MerkleTree<T> {
@@ -122,24 +122,24 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn root_hex(&self) -> Option<String> {
-        let root = self.root()?;
-        Some(utils::collections::to_hex_string(&root))
-    }
+    pub fn root_hex(&self) -> Option<String> { unreachable!() 
+
+
+}
 
     /// Returns helper nodes required to build a partial tree for the given indices
     /// to be able to extract a root from it. Useful in constructing Merkle proofs
-    fn helper_nodes(&self, leaf_indices: &[usize]) -> Vec<T::Hash> {
-        let mut helper_nodes = Vec::<T::Hash>::new();
+    fn helper_nodes(&self, leaf_indices: &[usize]) -> Vec<T::Hash> { unreachable!() 
 
-        for layer in self.helper_node_tuples(leaf_indices) {
-            for (_index, hash) in layer {
-                helper_nodes.push(hash)
-            }
-        }
 
-        helper_nodes
-    }
+
+
+
+
+
+
+
+}
 
     /// Gets all helper nodes required to build a partial merkle tree for the given indices,
     /// cloning all required hashes into the resulting vector.
@@ -259,9 +259,9 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn proof(&self, leaf_indices: &[usize]) -> MerkleProof<T> {
-        MerkleProof::<T>::new(self.helper_nodes(leaf_indices))
-    }
+    pub fn proof(&self, leaf_indices: &[usize]) -> MerkleProof<T> { unreachable!() 
+
+}
 
     /// Inserts a new leaf. Please note it won't modify the root just yet; For the changes
     /// to be applied to the root, [`MerkleTree::commit`] method should be called first. To get the
@@ -308,10 +308,10 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn insert(&mut self, leaf: T::Hash) -> &mut Self {
-        self.uncommitted_leaves.push(leaf);
-        self
-    }
+    pub fn insert(&mut self, leaf: T::Hash) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Appends leaves to the tree. Behaves similarly to [`MerkleTree::insert`], but for a list of
     /// items. Takes ownership of the elements of the [`std::vec::Vec<T>`],
@@ -413,27 +413,27 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn rollback(&mut self) {
-        // Remove the most recent commit
-        self.history.pop();
-        // Clear working tree
-        self.current_working_tree.clear();
-        // Applying all the commits up to the removed one. This is not an
-        // efficient way of doing things, but the diff subtraction is not implemented yet on
-        // PartialMerkleTree
-        for commit in &self.history {
-            self.current_working_tree.merge_unverified(commit.clone());
-        }
-    }
+    pub fn rollback(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Calculates the root of the uncommitted changes as if they were committed.
     /// Will return the same hash as [`MerkleTree::root`] after [`MerkleTree::commit`]
     ///
     /// For examples, please check [`MerkleTree::uncommitted_root_hex`]
-    pub fn uncommitted_root(&self) -> Option<T::Hash> {
-        let shadow_tree = self.uncommitted_diff()?;
-        shadow_tree.root().cloned()
-    }
+    pub fn uncommitted_root(&self) -> Option<T::Hash> { unreachable!() 
+
+
+}
 
     /// Calculates the root of the uncommitted changes as if they were committed. Serializes
     /// the result as a hex string.
@@ -468,10 +468,10 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn uncommitted_root_hex(&self) -> Option<String> {
-        let root = self.uncommitted_root()?;
-        Some(utils::collections::to_hex_string(&root))
-    }
+    pub fn uncommitted_root_hex(&self) -> Option<String> { unreachable!() 
+
+
+}
 
     /// Clears all uncommitted changes made by [`MerkleTree::insert`] and [`MerkleTree::append`]
     /// operations without applying them to the tree.
@@ -503,9 +503,9 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn abort_uncommitted(&mut self) {
-        self.uncommitted_leaves.clear()
-    }
+    pub fn abort_uncommitted(&mut self) { unreachable!() 
+
+}
 
     /// Returns the tree depth. A tree depth is how many layers there is between the
     /// leaves and the root
@@ -527,9 +527,9 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn depth(&self) -> usize {
-        self.layer_tuples().len() - 1
-    }
+    pub fn depth(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns a copy of the tree leaves - the base level of the tree.
     ///
@@ -550,9 +550,9 @@ impl<T: Hasher> MerkleTree<T> {
     /// # Ok(())
     /// # }
     /// ```
-    pub fn leaves(&self) -> Option<Vec<T::Hash>> {
-        Some(self.layers().first()?.to_vec())
-    }
+    pub fn leaves(&self) -> Option<Vec<T::Hash>> { unreachable!() 
+
+}
 
     /// Returns the number of leaves in the tree.
     ///
@@ -587,9 +587,9 @@ impl<T: Hasher> MerkleTree<T> {
 
     /// Returns the whole tree, where the first layer is leaves and
     /// consequent layers are nodes.
-    fn layers(&self) -> Vec<Vec<T::Hash>> {
-        self.current_working_tree.layer_nodes()
-    }
+    fn layers(&self) -> Vec<Vec<T::Hash>> { unreachable!() 
+
+}
 
     fn layer_tuples(&self) -> &[Vec<(usize, T::Hash)>] {
         self.current_working_tree.layers()

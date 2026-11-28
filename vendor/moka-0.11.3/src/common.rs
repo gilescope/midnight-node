@@ -36,9 +36,9 @@ impl From<usize> for CacheRegion {
 }
 
 impl PartialEq<Self> for CacheRegion {
-    fn eq(&self, other: &Self) -> bool {
-        core::mem::discriminant(self) == core::mem::discriminant(other)
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<usize> for CacheRegion {

@@ -53,42 +53,42 @@ pub enum FileFormat {
     Json5,
 }
 
-pub(crate) fn all_extensions() -> &'static HashMap<FileFormat, Vec<&'static str>> {
-    #![allow(unused_mut)] // If no features are used, there is an "unused mut" warning in `all_extensions`
+pub(crate) fn all_extensions() -> &'static HashMap<FileFormat, Vec<&'static str>> { unreachable!() 
 
-    static ALL_EXTENSIONS: OnceLock<HashMap<FileFormat, Vec<&'static str>>> = OnceLock::new();
-    ALL_EXTENSIONS.get_or_init(|| {
-        let mut formats: HashMap<FileFormat, Vec<_>> = HashMap::new();
 
-        #[cfg(feature = "toml")]
-        formats.insert(FileFormat::Toml, vec!["toml"]);
 
-        #[cfg(feature = "json")]
-        formats.insert(FileFormat::Json, vec!["json"]);
 
-        #[cfg(feature = "yaml")]
-        formats.insert(FileFormat::Yaml, vec!["yaml", "yml"]);
 
-        #[cfg(feature = "ini")]
-        formats.insert(FileFormat::Ini, vec!["ini"]);
 
-        #[cfg(feature = "ron")]
-        formats.insert(FileFormat::Ron, vec!["ron"]);
 
-        #[cfg(feature = "json5")]
-        formats.insert(FileFormat::Json5, vec!["json5"]);
 
-        formats
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FileFormat {
-    pub(crate) fn extensions(&self) -> &'static [&'static str] {
-        // It should not be possible for this to fail
-        // A FileFormat would need to be declared without being added to the
-        // all_extensions map.
-        all_extensions().get(self).unwrap()
-    }
+    pub(crate) fn extensions(&self) -> &'static [&'static str] { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn parse(
         &self,
@@ -138,7 +138,7 @@ impl Format for FileFormat {
 }
 
 impl FileStoredFormat for FileFormat {
-    fn file_extensions(&self) -> &'static [&'static str] {
-        self.extensions()
-    }
+    fn file_extensions(&self) -> &'static [&'static str] { unreachable!() 
+
+}
 }

@@ -31,9 +31,9 @@ pub type ConsTuples<I> = MapSpecialCase<I, ConsTuplesFn>;
 pub fn cons_tuples<I>(iterable: I) -> ConsTuples<I::IntoIter>
 where
     I: IntoIterator,
-{
-    ConsTuples {
-        iter: iterable.into_iter(),
-        f: ConsTuplesFn,
-    }
+{ unreachable!() 
+
+
+
+
 }

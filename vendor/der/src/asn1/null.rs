@@ -14,23 +14,23 @@ impl_any_conversions!(Null);
 impl<'a> DecodeValue<'a> for Null {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        if header.length().is_zero() {
-            Ok(Null)
-        } else {
-            Err(reader.error(ErrorKind::Length { tag: Self::TAG }))
-        }
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl EncodeValue for Null {
-    fn value_len(&self) -> Result<Length> {
-        Ok(Length::ZERO)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, _writer: &mut impl Writer) -> Result<()> {
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, _writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for Null {
@@ -40,42 +40,42 @@ impl FixedTag for Null {
 impl OrdIsValueOrd for Null {}
 
 impl<'a> From<Null> for AnyRef<'a> {
-    fn from(_: Null) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::Null, BytesRef::EMPTY)
-    }
+    fn from(_: Null) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 impl TryFrom<AnyRef<'_>> for () {
     type Error = Error;
 
-    fn try_from(any: AnyRef<'_>) -> Result<()> {
-        Null::try_from(any).map(|_| ())
-    }
+    fn try_from(any: AnyRef<'_>) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a> From<()> for AnyRef<'a> {
-    fn from(_: ()) -> AnyRef<'a> {
-        Null.into()
-    }
+    fn from(_: ()) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> DecodeValue<'a> for () {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        Null::decode_value(reader, header)?;
-        Ok(())
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
+
+
+}
 }
 
 impl EncodeValue for () {
-    fn value_len(&self) -> Result<Length> {
-        Ok(Length::ZERO)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, _writer: &mut impl Writer) -> Result<()> {
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, _writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 impl FixedTag for () {

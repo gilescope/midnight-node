@@ -45,9 +45,9 @@ pub trait CryptoResolver {
 
     /// Provide an implementation of the Kem trait for the given KemChoice or None if unavailable
     #[cfg(feature = "hfs")]
-    fn resolve_kem(&self, _choice: &KemChoice) -> Option<Box<dyn Kem>> {
-        None
-    }
+    fn resolve_kem(&self, _choice: &KemChoice) -> Option<Box<dyn Kem>> { unreachable!() 
+
+}
 }
 
 /// A helper resolver that can opportunistically use one resolver, but
@@ -60,30 +60,30 @@ pub struct FallbackResolver {
 
 impl FallbackResolver {
     /// Create a new `FallbackResolver` that holds the primary and secondary resolver.
-    pub fn new(preferred: BoxedCryptoResolver, fallback: BoxedCryptoResolver) -> Self {
-        Self { preferred, fallback }
-    }
+    pub fn new(preferred: BoxedCryptoResolver, fallback: BoxedCryptoResolver) -> Self { unreachable!() 
+
+}
 }
 
 impl CryptoResolver for FallbackResolver {
-    fn resolve_rng(&self) -> Option<Box<dyn Random>> {
-        self.preferred.resolve_rng().or_else(|| self.fallback.resolve_rng())
-    }
+    fn resolve_rng(&self) -> Option<Box<dyn Random>> { unreachable!() 
 
-    fn resolve_dh(&self, choice: &DHChoice) -> Option<Box<dyn Dh>> {
-        self.preferred.resolve_dh(choice).or_else(|| self.fallback.resolve_dh(choice))
-    }
+}
 
-    fn resolve_hash(&self, choice: &HashChoice) -> Option<Box<dyn Hash>> {
-        self.preferred.resolve_hash(choice).or_else(|| self.fallback.resolve_hash(choice))
-    }
+    fn resolve_dh(&self, choice: &DHChoice) -> Option<Box<dyn Dh>> { unreachable!() 
 
-    fn resolve_cipher(&self, choice: &CipherChoice) -> Option<Box<dyn Cipher>> {
-        self.preferred.resolve_cipher(choice).or_else(|| self.fallback.resolve_cipher(choice))
-    }
+}
+
+    fn resolve_hash(&self, choice: &HashChoice) -> Option<Box<dyn Hash>> { unreachable!() 
+
+}
+
+    fn resolve_cipher(&self, choice: &CipherChoice) -> Option<Box<dyn Cipher>> { unreachable!() 
+
+}
 
     #[cfg(feature = "hfs")]
-    fn resolve_kem(&self, choice: &KemChoice) -> Option<Box<dyn Kem>> {
-        self.preferred.resolve_kem(choice).or_else(|| self.fallback.resolve_kem(choice))
-    }
+    fn resolve_kem(&self, choice: &KemChoice) -> Option<Box<dyn Kem>> { unreachable!() 
+
+}
 }

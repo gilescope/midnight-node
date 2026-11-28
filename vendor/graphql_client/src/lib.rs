@@ -118,12 +118,12 @@ pub enum PathFragment {
 }
 
 impl Display for PathFragment {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            PathFragment::Key(ref key) => write!(f, "{}", key),
-            PathFragment::Index(ref idx) => write!(f, "{}", idx),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// An element in the top-level `errors` array of a response body.
@@ -206,33 +206,33 @@ pub struct Error {
 }
 
 impl Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Use `/` as a separator like JSON Pointer.
-        let path = self
-            .path
-            .as_ref()
-            .map(|fragments| {
-                fragments
-                    .iter()
-                    .fold(String::new(), |mut acc, item| {
-                        let _ = write!(acc, "{}/", item);
-                        acc
-                    })
-                    .trim_end_matches('/')
-                    .to_string()
-            })
-            .unwrap_or_else(|| "<query>".to_string());
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        // Get the location of the error. We'll use just the first location for this.
-        let loc = self
-            .locations
-            .as_ref()
-            .and_then(|locations| locations.iter().next())
-            .cloned()
-            .unwrap_or_default();
 
-        write!(f, "{}:{}:{}: {}", path, loc.line, loc.column, self.message)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The generic shape taken by the responses of GraphQL APIs.

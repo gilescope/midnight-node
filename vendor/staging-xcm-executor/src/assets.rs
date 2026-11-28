@@ -51,39 +51,39 @@ pub struct BackupAssetsInHolding {
 impl BackupAssetsInHolding {
 	/// Clones `other` and keeps it in this safe wrapper that will safely drop duplicated
 	/// imbalances.
-	pub fn safe_backup(other: &AssetsInHolding) -> Self {
-		Self {
-			inner: AssetsInHolding {
-				fungible: other
-					.fungible
-					.iter()
-					.map(|(id, accounting)| (id.clone(), accounting.unsafe_clone()))
-					.collect(),
-				non_fungible: other.non_fungible.clone(),
-			},
-		}
-	}
+	pub fn safe_backup(other: &AssetsInHolding) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Replace `target` with the backup held within `self`. It is basically a mem swap so that the
 	/// original holdings of `target` will be dropped without resolving inner imbalances.
-	pub fn restore_into(&mut self, target: &mut AssetsInHolding) {
-		core::mem::swap(target, &mut self.inner);
-	}
+	pub fn restore_into(&mut self, target: &mut AssetsInHolding) { unreachable!() 
+
+}
 
 	/// This object holds an unsafe clone of `inner` and needs to drop it without resolving its held
 	/// imbalances.
-	pub fn safe_drop(&mut self) {
-		// set amount to 0 so that no accounting is done on imbalance Drop
-		self.inner.fungible.iter_mut().for_each(|(_, accounting)| {
-			accounting.forget_imbalance();
-		});
-	}
+	pub fn safe_drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl Drop for BackupAssetsInHolding {
-	fn drop(&mut self) {
-		self.safe_drop();
-	}
+	fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /// Map of non-wildcard fungible and non-fungible assets held in the holding register.
@@ -97,68 +97,68 @@ pub struct AssetsInHolding {
 }
 
 impl PartialEq for AssetsInHolding {
-	fn eq(&self, other: &Self) -> bool {
-		if self.non_fungible != other.non_fungible {
-			return false;
-		}
-		if self.fungible.len() != other.fungible.len() {
-			return false;
-		}
-		if !self
-			.fungible
-			.iter()
-			.zip(other.fungible.iter())
-			.all(|(left, right)| left.0 == right.0 && left.1.amount() == right.1.amount())
-		{
-			return false;
-		}
-		true
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for AssetsInHolding {
-	fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-		let fungibles: BTreeMap<&AssetId, u128> =
-			self.fungible.iter().map(|(id, accounting)| (id, accounting.amount())).collect();
-		f.debug_struct("AssetsInHolding")
-			.field("fungible", &fungibles)
-			.field("non_fungible", &self.non_fungible)
-			.finish()
-	}
+	fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl AssetsInHolding {
 	/// New value, containing no assets.
-	pub fn new() -> Self {
-		AssetsInHolding { fungible: BTreeMap::new(), non_fungible: BTreeSet::new() }
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// New holding containing a single fungible imbalance.
 	pub fn new_from_fungible_credit(
 		asset: AssetId,
 		credit: Box<dyn ImbalanceAccounting<u128>>,
-	) -> Self {
-		let mut new = AssetsInHolding { fungible: BTreeMap::new(), non_fungible: BTreeSet::new() };
-		new.fungible.insert(asset, credit);
-		new
-	}
+	) -> Self { unreachable!() 
+
+
+
+}
 
 	/// New holding containing a single non fungible.
-	pub fn new_from_non_fungible(class: AssetId, instance: AssetInstance) -> Self {
-		let mut new = AssetsInHolding { fungible: BTreeMap::new(), non_fungible: BTreeSet::new() };
-		new.non_fungible.insert((class, instance));
-		new
-	}
+	pub fn new_from_non_fungible(class: AssetId, instance: AssetInstance) -> Self { unreachable!() 
+
+
+
+}
 
 	/// Total number of distinct assets.
-	pub fn len(&self) -> usize {
-		self.fungible.len() + self.non_fungible.len()
-	}
+	pub fn len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns `true` if `self` contains no assets.
-	pub fn is_empty(&self) -> bool {
-		self.fungible.is_empty() && self.non_fungible.is_empty()
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// A borrowing iterator over the fungible assets.
 	pub fn fungible_assets_iter(&self) -> impl Iterator<Item = Asset> + '_ {
@@ -212,31 +212,31 @@ impl AssetsInHolding {
 	/// Mutate `self` to contain all given `assets`, saturating if necessary.
 	///
 	/// NOTE: [`AssetsInHolding`] are always sorted
-	pub fn subsume_assets(&mut self, assets: AssetsInHolding) {
-		// for fungibles, find matching fungibles and sum their amounts so we end-up having just
-		// single such fungible but with increased amount inside
-		for (asset_id, accounting) in assets.fungible.into_iter() {
-			match self.fungible.entry(asset_id) {
-				btree_map::Entry::Occupied(mut e) => {
-					e.get_mut().saturating_subsume(accounting);
-				},
-				btree_map::Entry::Vacant(e) => {
-					e.insert(accounting);
-				},
-			}
-		}
-		// for non-fungibles, every entry is unique so there is no notion of amount to sum-up
-		// together if there is the same non-fungible in both holdings (same instance_id) these
-		// will be collapsed into just single one
-		let mut non_fungible = assets.non_fungible;
-		self.non_fungible.append(&mut non_fungible);
-	}
+	pub fn subsume_assets(&mut self, assets: AssetsInHolding) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Swaps two mutable AssetsInHolding, without deinitializing either one.
-	pub fn swapped(&mut self, mut with: AssetsInHolding) -> Self {
-		mem::swap(&mut *self, &mut with);
-		with
-	}
+	pub fn swapped(&mut self, mut with: AssetsInHolding) -> Self { unreachable!() 
+
+
+}
 
 	/// Consume `self` and return `Assets` as assets interpreted from the perspective of a `target`
 	/// chain. The local chain's `context` is provided.
@@ -251,30 +251,30 @@ impl AssetsInHolding {
 		target: &Location,
 		context: &InteriorLocation,
 		failed_bin: &mut Self,
-	) -> Assets {
-		let mut assets: Vec<Asset> = self
-			.fungible
-			.into_iter()
-			.filter_map(|(mut id, accounting)| match id.reanchor(target, context) {
-				Ok(()) => Some(Asset::from((id, Fungible(accounting.amount())))),
-				Err(()) => {
-					failed_bin.fungible.insert(id, accounting);
-					None
-				},
-			})
-			.chain(self.non_fungible.into_iter().filter_map(|(mut class, inst)| {
-				match class.reanchor(target, context) {
-					Ok(()) => Some(Asset::from((class, inst))),
-					Err(()) => {
-						failed_bin.non_fungible.insert((class, inst));
-						None
-					},
-				}
-			}))
-			.collect();
-		assets.sort();
-		assets.into()
-	}
+	) -> Assets { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Return all inner assets, but interpreted from the perspective of a `target` chain. The local
 	/// chain's `context` is provided.
@@ -283,61 +283,61 @@ impl AssetsInHolding {
 	/// The returned `Assets` is suitable for cross-chain messaging but does not preserve the
 	/// imbalance accounting semantics of the original `AssetsInHolding`. Do not use the returned
 	/// value for local balance operations that require imbalance tracking.
-	pub fn reanchored_assets(&self, target: &Location, context: &InteriorLocation) -> Assets {
-		let mut assets: Vec<Asset> = self
-			.fungible
-			.iter()
-			.filter_map(|(id, accounting)| match id.clone().reanchored(target, context) {
-				Ok(new_id) => Some(Asset::from((new_id, Fungible(accounting.amount())))),
-				Err(()) => None,
-			})
-			.chain(self.non_fungible.iter().filter_map(|(class, inst)| {
-				match class.clone().reanchored(target, context) {
-					Ok(new_class) => Some(Asset::from((new_class, *inst))),
-					Err(()) => None,
-				}
-			}))
-			.collect();
-		assets.sort();
-		assets.into()
-	}
+	pub fn reanchored_assets(&self, target: &Location, context: &InteriorLocation) -> Assets { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if `asset` is contained within `self`.
-	pub fn contains_asset(&self, asset: &Asset) -> bool {
-		match asset {
-			Asset { fun: Fungible(amount), id } => {
-				self.fungible.get(id).map_or(false, |a| a.amount() >= *amount)
-			},
-			Asset { fun: NonFungible(instance), id } => {
-				self.non_fungible.contains(&(id.clone(), *instance))
-			},
-		}
-	}
+	pub fn contains_asset(&self, asset: &Asset) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Returns `true` if all `assets` are contained within `self`.
-	pub fn contains_assets(&self, assets: &Assets) -> bool {
-		assets.inner().iter().all(|a| self.contains_asset(a))
-	}
+	pub fn contains_assets(&self, assets: &Assets) -> bool { unreachable!() 
+
+}
 
 	/// Returns an error unless all `assets` are contained in `self`.
-	pub fn ensure_contains(&self, assets: &Assets) -> Result<(), TakeError> {
-		for asset in assets.inner().iter() {
-			match asset {
-				Asset { fun: Fungible(amount), id } => {
-					if self.fungible.get(id).map_or(true, |a| a.amount() < *amount) {
-						return Err(TakeError::AssetUnderflow((id.clone(), *amount).into()));
-					}
-				},
-				Asset { fun: NonFungible(instance), id } => {
-					let id_instance = (id.clone(), *instance);
-					if !self.non_fungible.contains(&id_instance) {
-						return Err(TakeError::AssetUnderflow(id_instance.into()));
-					}
-				},
-			}
-		}
-		return Ok(());
-	}
+	pub fn ensure_contains(&self, assets: &Assets) -> Result<(), TakeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mutates `self` to its original value less `mask` and returns assets that were removed.
 	///
@@ -356,109 +356,109 @@ impl AssetsInHolding {
 		&mut self,
 		mask: AssetFilter,
 		saturate: bool,
-	) -> Result<AssetsInHolding, TakeError> {
-		let mut taken = AssetsInHolding::new();
-		let maybe_limit = mask.limit().map(|x| x as usize);
-		match mask {
-			AssetFilter::Wild(All) | AssetFilter::Wild(AllCounted(_)) => match maybe_limit {
-				None => return Ok(self.swapped(AssetsInHolding::new())),
-				Some(limit) if self.len() <= limit => {
-					return Ok(self.swapped(AssetsInHolding::new()))
-				},
-				Some(0) => return Ok(AssetsInHolding::new()),
-				Some(limit) => {
-					let fungible = mem::replace(&mut self.fungible, Default::default());
-					fungible.into_iter().for_each(|(c, amount)| {
-						if taken.len() < limit {
-							taken.fungible.insert(c, amount);
-						} else {
-							self.fungible.insert(c, amount);
-						}
-					});
-					let non_fungible = mem::replace(&mut self.non_fungible, Default::default());
-					non_fungible.into_iter().for_each(|(c, instance)| {
-						if taken.len() < limit {
-							taken.non_fungible.insert((c, instance));
-						} else {
-							self.non_fungible.insert((c, instance));
-						}
-					});
-				},
-			},
-			AssetFilter::Wild(AllOfCounted { fun: WildFungible, id, .. }) |
-			AssetFilter::Wild(AllOf { fun: WildFungible, id }) => {
-				if maybe_limit.map_or(true, |l| l >= 1) {
-					if let Some((id, amount)) = self.fungible.remove_entry(&id) {
-						taken.fungible.insert(id, amount);
-					}
-				}
-			},
-			AssetFilter::Wild(AllOfCounted { fun: WildNonFungible, id, .. }) |
-			AssetFilter::Wild(AllOf { fun: WildNonFungible, id }) => {
-				let non_fungible = mem::replace(&mut self.non_fungible, Default::default());
-				non_fungible.into_iter().for_each(|(c, instance)| {
-					if c == id && maybe_limit.map_or(true, |l| taken.len() < l) {
-						taken.non_fungible.insert((c, instance));
-					} else {
-						self.non_fungible.insert((c, instance));
-					}
-				});
-			},
-			AssetFilter::Definite(assets) => {
-				if !saturate {
-					self.ensure_contains(&assets)?;
-				}
-				for asset in assets.into_inner().into_iter() {
-					match asset {
-						Asset { fun: Fungible(amount), id } => {
-							let (remove, balance) = match self.fungible.get_mut(&id) {
-								Some(self_amount) => {
-									// Ok to use `saturating_take()` because we checked with
-									// `self.ensure_contains()` above against `saturate` flag
-									let balance = self_amount.saturating_take(amount);
-									(self_amount.amount() == 0, Some(balance))
-								},
-								None => (false, None),
-							};
-							if remove {
-								self.fungible.remove(&id);
-							}
-							if let Some(balance) = balance {
-								let other = Self::new_from_fungible_credit(id, balance);
-								taken.subsume_assets(other);
-							}
-						},
-						Asset { fun: NonFungible(instance), id } => {
-							let id_instance = (id, instance);
-							if self.non_fungible.remove(&id_instance) {
-								taken.non_fungible.insert((id_instance.0, id_instance.1));
-							}
-						},
-					}
-				}
-			},
-		}
-		Ok(taken)
-	}
+	) -> Result<AssetsInHolding, TakeError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Mutates `self` to its original value less `mask` and returns `true` iff it contains at least
 	/// `mask`.
 	///
 	/// Returns `Ok` with the non-wildcard equivalence of `mask` taken and mutates `self` to its
 	/// value minus `mask` if `self` contains `asset`, and return `Err` otherwise.
-	pub fn saturating_take(&mut self, asset: AssetFilter) -> Self {
-		self.general_take(asset, true)
-			.expect("general_take never results in error when saturating")
-	}
+	pub fn saturating_take(&mut self, asset: AssetFilter) -> Self { unreachable!() 
+
+
+}
 
 	/// Mutates `self` to its original value less `mask` and returns `true` iff it contains at least
 	/// `mask`.
 	///
 	/// Returns `Ok` with the non-wildcard equivalence of `asset` taken and mutates `self` to its
 	/// value minus `asset` if `self` contains `asset`, and return `Err` otherwise.
-	pub fn try_take(&mut self, mask: AssetFilter) -> Result<Self, TakeError> {
-		self.general_take(mask, false)
-	}
+	pub fn try_take(&mut self, mask: AssetFilter) -> Result<Self, TakeError> { unreachable!() 
+
+}
 
 	/// Return the assets in `self`, but (asset-wise) of no greater value than `mask`.
 	///
@@ -481,85 +481,85 @@ impl AssetsInHolding {
 	/// // 	(Here, 100).into(), (Junctions::from([GeneralIndex(0)]), 50).into(),
 	/// // ]);
 	/// ```
-	pub fn min(&self, mask: &AssetFilter) -> Assets {
-		let mut masked = Assets::new();
-		let maybe_limit = mask.limit().map(|x| x as usize);
-		if maybe_limit.map_or(false, |l| l == 0) {
-			return masked;
-		}
-		match mask {
-			AssetFilter::Wild(All) | AssetFilter::Wild(AllCounted(_)) => {
-				if maybe_limit.map_or(true, |l| self.len() <= l) {
-					return self.assets_iter().collect::<Vec<Asset>>().into();
-				} else {
-					for (c, accounting) in self.fungible.iter() {
-						masked.push((c.clone(), accounting.amount()).into());
-						if maybe_limit.map_or(false, |l| masked.len() >= l) {
-							return masked;
-						}
-					}
-					for (c, instance) in self.non_fungible.iter() {
-						masked.push((c.clone(), *instance).into());
-						if maybe_limit.map_or(false, |l| masked.len() >= l) {
-							return masked;
-						}
-					}
-				}
-			},
-			AssetFilter::Wild(AllOfCounted { fun: WildFungible, id, .. }) |
-			AssetFilter::Wild(AllOf { fun: WildFungible, id }) => {
-				if let Some(accounting) = self.fungible.get(&id) {
-					masked.push((id.clone(), accounting.amount()).into());
-				}
-			},
-			AssetFilter::Wild(AllOfCounted { fun: WildNonFungible, id, .. }) |
-			AssetFilter::Wild(AllOf { fun: WildNonFungible, id }) => {
-				for (c, instance) in self.non_fungible.iter() {
-					if c == id {
-						masked.push((c.clone(), *instance).into());
-						if maybe_limit.map_or(false, |l| masked.len() >= l) {
-							return masked;
-						}
-					}
-				}
-			},
-			AssetFilter::Definite(assets) => {
-				for asset in assets.inner().iter() {
-					match asset {
-						Asset { fun: Fungible(amount), id } => {
-							if let Some(m) = self.fungible.get(id) {
-								masked
-									.push((id.clone(), Fungible(*amount.min(&m.amount()))).into());
-							}
-						},
-						Asset { fun: NonFungible(instance), id } => {
-							let id_instance = (id.clone(), *instance);
-							if self.non_fungible.contains(&id_instance) {
-								masked.push(id_instance.into());
-							}
-						},
-					}
-				}
-			},
-		}
-		masked
-	}
+	pub fn min(&self, mask: &AssetFilter) -> Assets { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Clone this holding for testing purposes only.
 	///
 	/// This uses `unsafe_clone()` on the imbalance accounting trait objects,
 	/// which may not maintain proper accounting invariants. Only use in tests.
 	#[cfg(feature = "std")]
-	pub fn unsafe_clone_for_tests(&self) -> Self {
-		Self {
-			fungible: self
-				.fungible
-				.iter()
-				.map(|(id, accounting)| (id.clone(), accounting.unsafe_clone()))
-				.collect(),
-			non_fungible: self.non_fungible.clone(),
-		}
-	}
+	pub fn unsafe_clone_for_tests(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

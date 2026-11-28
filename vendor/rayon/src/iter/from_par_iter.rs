@@ -42,9 +42,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Vec::from_par_iter(par_iter).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects items from a parallel iterator into a reference-counted slice.
@@ -55,9 +55,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Vec::from_par_iter(par_iter).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects items from a parallel iterator into an atomically-reference-counted slice.
@@ -68,9 +68,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Vec::from_par_iter(par_iter).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects items from a parallel iterator into a vecdeque.
@@ -81,9 +81,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Vec::from_par_iter(par_iter).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects items from a parallel iterator into a binaryheap.
@@ -95,9 +95,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Vec::from_par_iter(par_iter).into()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects items from a parallel iterator into a freshly allocated
@@ -109,9 +109,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects (key, value) pairs from a parallel iterator into a
@@ -127,9 +127,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = (K, V)>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects (key, value) pairs from a parallel iterator into a
@@ -144,9 +144,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = (K, V)>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects values from a parallel iterator into a hashset.
@@ -158,9 +158,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = V>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects values from a parallel iterator into a btreeset.
@@ -171,9 +171,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = V>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! collect_string {
@@ -212,9 +212,9 @@ impl<'a> FromParallelIterator<&'a OsStr> for OsString {
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = &'a OsStr>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects OS-strings from a parallel iterator into one large OS-string.
@@ -222,9 +222,9 @@ impl FromParallelIterator<OsString> for OsString {
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = OsString>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects OS-string slices from a parallel iterator into an OS-string.
@@ -232,9 +232,9 @@ impl<'a> FromParallelIterator<Cow<'a, OsStr>> for OsString {
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = Cow<'a, OsStr>>,
-    {
-        collect_extended(par_iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collects an arbitrary `Cow` collection.
@@ -250,9 +250,9 @@ where
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        Cow::Owned(C::Owned::from_par_iter(par_iter))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collapses all unit items from a parallel iterator into one.
@@ -274,7 +274,7 @@ impl FromParallelIterator<()> for () {
     fn from_par_iter<I>(par_iter: I) -> Self
     where
         I: IntoParallelIterator<Item = ()>,
-    {
-        par_iter.into_par_iter().drive_unindexed(NoopConsumer)
-    }
+    { unreachable!() 
+
+}
 }

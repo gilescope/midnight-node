@@ -51,9 +51,9 @@ impl ExtensionId {
         *self.arc
     }
 
-    pub fn same_location<T>(&self, node: T) -> Node<T> {
-        Node::new_opt_location(node, self.location())
-    }
+    pub fn same_location<T>(&self, node: T) -> Node<T> { unreachable!() 
+
+}
 }
 
 impl PartialEq for ExtensionId {
@@ -88,9 +88,9 @@ impl<T> Component<T> {
 }
 
 impl<T: ?Sized + hash::Hash> hash::Hash for Component<T> {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.node.hash(state); // ignore `origin`
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Eq> Eq for Component<T> {}
@@ -110,30 +110,30 @@ impl<T: ?Sized> Deref for Component<T> {
 }
 
 impl<T: ?Sized> DerefMut for Component<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.node
-    }
+    fn deref_mut(&mut self) -> &mut Self::Target { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> AsRef<T> for Component<T> {
-    fn as_ref(&self) -> &T {
-        &self.node
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for Component<T> {
-    fn from(node: T) -> Self {
-        Component::new(node)
-    }
+    fn from(node: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Node<T>> for Component<T> {
-    fn from(node: Node<T>) -> Self {
-        Self {
-            origin: ComponentOrigin::Definition,
-            node,
-        }
-    }
+    fn from(node: Node<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// A GraphQL [_Name_](https://spec.graphql.org/draft/#Name)
@@ -152,9 +152,9 @@ pub struct ComponentName {
 }
 
 impl From<&Name> for ComponentName {
-    fn from(value: &Name) -> Self {
-        value.to_component(ComponentOrigin::Definition)
-    }
+    fn from(value: &Name) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Name> for ComponentName {
@@ -216,7 +216,7 @@ impl AsRef<str> for ComponentName {
 }
 
 impl fmt::Display for ComponentName {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.name.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

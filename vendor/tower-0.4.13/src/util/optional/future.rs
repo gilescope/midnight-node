@@ -19,9 +19,9 @@ pin_project! {
 }
 
 impl<T> ResponseFuture<T> {
-    pub(crate) fn new(inner: Option<T>) -> ResponseFuture<T> {
-        ResponseFuture { inner }
-    }
+    pub(crate) fn new(inner: Option<T>) -> ResponseFuture<T> { unreachable!() 
+
+}
 }
 
 impl<F, T, E> Future for ResponseFuture<F>
@@ -31,10 +31,10 @@ where
 {
     type Output = Result<T, crate::BoxError>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match self.project().inner.as_pin_mut() {
-            Some(inner) => Poll::Ready(Ok(ready!(inner.poll(cx)).map_err(Into::into)?)),
-            None => Poll::Ready(Err(error::None::new().into())),
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }

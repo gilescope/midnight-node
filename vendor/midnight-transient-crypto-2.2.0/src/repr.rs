@@ -50,9 +50,9 @@ impl BinaryHashRepr for Fr {
     fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
         writer.write(&self.as_le_bytes())
     }
-    fn binary_len(&self) -> usize {
-        FR_BYTES
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 macro_rules! tuple_repr {
@@ -130,36 +130,36 @@ impl FromFieldRepr for [u8; 32] {
 
 /// Converts a sequence of field elements into a corresponding byte vector.
 /// Guarantees that the results [`FieldRepr`] matches the input.
-pub fn bytes_from_field_repr(repr: &mut &[Fr], n: usize) -> Option<Vec<u8>> {
-    let stray = n % FR_BYTES_STORED;
-    let chunks = n / FR_BYTES_STORED;
-    let expected_size = chunks + (stray != 0) as usize;
-    if repr.len() < expected_size {
-        return None;
-    }
-    let mut res = vec![0u8; n];
-    let bytes_from = |slice: &mut [u8], k, f: Fr| {
-        let repr = f.as_le_bytes();
-        if repr[k..].iter().any(|b| *b != 0) {
-            None
-        } else {
-            slice.copy_from_slice(&repr[..k]);
-            Some(())
-        }
-    };
-    if stray > 0 {
-        bytes_from(&mut res[n - stray..], stray, repr[0])?;
-        *repr = &repr[1..];
-    }
-    for i in 0..chunks {
-        bytes_from(
-            &mut res[i * FR_BYTES_STORED..(i + 1) * FR_BYTES_STORED],
-            FR_BYTES_STORED,
-            repr[chunks - 1 - i],
-        )?;
-    }
-    *repr = &repr[chunks..];
-    Some(res)
+pub fn bytes_from_field_repr(repr: &mut &[Fr], n: usize) -> Option<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl FieldRepr for [u8] {
@@ -181,9 +181,9 @@ impl FieldRepr for [u8] {
             }
         }
     }
-    fn field_size(&self) -> usize {
-        self.len().div_ceil(FR_BYTES_STORED)
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> FieldRepr for [u8; N] {
@@ -213,12 +213,12 @@ impl<T: FieldRepr> FieldRepr for Vec<T> {
 
 // An odd one out, the assumption is this is a dynamically-sized string.
 impl FieldRepr for str {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        writer.write(&[hash_to_field(self.as_bytes())]);
-    }
-    fn field_size(&self) -> usize {
-        1
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
+
+}
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 macro_rules! via_from_field {
@@ -280,18 +280,18 @@ impl FieldRepr for [Fr] {
     fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
         writer.write(self);
     }
-    fn field_size(&self) -> usize {
-        self.len()
-    }
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<const N: usize> FieldRepr for [Fr; N] {
-    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) {
-        writer.write(self)
-    }
-    fn field_size(&self) -> usize {
-        N
-    }
+    fn field_repr<W: MemWrite<Fr>>(&self, writer: &mut W) { unreachable!() 
+
+}
+    fn field_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

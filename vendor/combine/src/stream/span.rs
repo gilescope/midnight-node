@@ -17,30 +17,30 @@ where
     P: Clone,
 {
     #[inline]
-    fn from(p: P) -> Self {
-        Self {
-            start: p.clone(),
-            end: p,
-        }
-    }
+    fn from(p: P) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<P> Span<P> {
-    pub fn map<Q>(self, mut f: impl FnMut(P) -> Q) -> Span<Q> {
-        Span {
-            start: f(self.start),
-            end: f(self.end),
-        }
-    }
+    pub fn map<Q>(self, mut f: impl FnMut(P) -> Q) -> Span<Q> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(PartialEq, Eq, Copy, Clone, Debug)]
 pub struct Stream<S, E>(pub S, PhantomData<fn(E) -> E>);
 
 impl<S, E> From<S> for Stream<S, E> {
-    fn from(stream: S) -> Self {
-        Stream(stream, PhantomData)
-    }
+    fn from(stream: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, E> ResetStream for Stream<S, E>
@@ -56,16 +56,16 @@ where
     type Checkpoint = S::Checkpoint;
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.0.checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        self.0
-            .reset(checkpoint)
-            .map_err(ParseErrorInto::into_other_error)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<S, E> StreamOnce for Stream<S, E>
@@ -84,14 +84,14 @@ where
     type Error = E;
 
     #[inline]
-    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> {
-        self.0.uncons().map_err(StreamErrorInto::into_other_error)
-    }
+    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
-    fn is_partial(&self) -> bool {
-        self.0.is_partial()
-    }
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S, E> RangeStreamOnce for Stream<S, E>
@@ -105,40 +105,40 @@ where
         StreamErrorInto<S::Token, S::Range>,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.0
-            .uncons_range(size)
-            .map_err(StreamErrorInto::into_other_error)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0
-            .uncons_while(f)
-            .map_err(StreamErrorInto::into_other_error)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0
-            .uncons_while1(f)
-            .map_err(StreamErrorInto::into_other_error)
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.0.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self.0.range()
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<S, E> Positioned for Stream<S, E>
@@ -151,7 +151,7 @@ where
     <S::Error as crate::error::ParseError<S::Token, S::Range, S::Position>>::StreamError:
         StreamErrorInto<S::Token, S::Range>,
 {
-    fn position(&self) -> Span<S::Position> {
-        Span::from(self.0.position())
-    }
+    fn position(&self) -> Span<S::Position> { unreachable!() 
+
+}
 }

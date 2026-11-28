@@ -211,9 +211,9 @@ pub struct Adapter {
 
 #[cfg(feature = "compiled_data")]
 impl Default for Adapter {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Adapter {

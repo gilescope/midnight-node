@@ -7,15 +7,15 @@ use std::{error, fmt};
 pub struct None(());
 
 impl None {
-    pub(crate) fn new() -> None {
-        None(())
-    }
+    pub(crate) fn new() -> None { unreachable!() 
+
+}
 }
 
 impl fmt::Display for None {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "None")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl error::Error for None {}

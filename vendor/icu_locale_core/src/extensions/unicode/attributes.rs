@@ -61,18 +61,18 @@ impl Attributes {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let mut iter = SubtagIterator::new(code_units);
-        Ok(Self::from_iter(&mut iter))
-    }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+
+}
 
     /// A constructor which takes a pre-sorted list of [`Attribute`] elements.
     ///
@@ -96,9 +96,9 @@ impl Attributes {
     /// for the caller to use [`binary_search`](slice::binary_search) instead of [`sort`](slice::sort)
     /// and [`dedup`](Vec::dedup()).
     #[cfg(feature = "alloc")]
-    pub fn from_vec_unchecked(input: Vec<Attribute>) -> Self {
-        Self(input.into())
-    }
+    pub fn from_vec_unchecked(input: Vec<Attribute>) -> Self { unreachable!() 
+
+}
 
     /// Empties the [`Attributes`] list.
     ///
@@ -121,33 +121,33 @@ impl Attributes {
     ///
     /// assert_writeable_eq!(attributes, "");
     /// ```
-    pub fn clear(&mut self) -> Self {
-        core::mem::take(self)
-    }
+    pub fn clear(&mut self) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn from_iter(iter: &mut SubtagIterator) -> Self {
-        let mut attributes = ShortBoxSlice::new();
+    pub(crate) fn from_iter(iter: &mut SubtagIterator) -> Self { unreachable!() 
 
-        while let Some(subtag) = iter.peek() {
-            if let Ok(attr) = Attribute::try_from_utf8(subtag) {
-                if let Err(idx) = attributes.binary_search(&attr) {
-                    attributes.insert(idx, attr);
-                }
-            } else {
-                break;
-            }
-            iter.next();
-        }
-        Self(attributes)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        self.deref().iter().map(|t| t.as_str()).try_for_each(f)
-    }
+    { unreachable!() 
+
+}
 
     /// Extends the `Attributes` with values from another `Attributes`.
     ///
@@ -164,13 +164,13 @@ impl Attributes {
     /// assert_eq!(attrs, "foobar-foobaz-fooqux".parse().unwrap());
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn extend_from_attributes(&mut self, other: Attributes) {
-        for attr in other.0 {
-            if let Err(idx) = self.binary_search(&attr) {
-                self.0.insert(idx, attr);
-            }
-        }
-    }
+    pub fn extend_from_attributes(&mut self, other: Attributes) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -179,9 +179,9 @@ impl FromStr for Attributes {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl_writeable_for_subtag_list!(Attributes, "foobar", "testing");
@@ -189,9 +189,9 @@ impl_writeable_for_subtag_list!(Attributes, "foobar", "testing");
 impl Deref for Attributes {
     type Target = [Attribute];
 
-    fn deref(&self) -> &[Attribute] {
-        self.0.deref()
-    }
+    fn deref(&self) -> &[Attribute] { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -21,19 +21,19 @@ where
     J: IndexedParallelIterator<Item = I::Item>,
 {
     /// Creates a new `InterleaveShortest` iterator
-    pub(super) fn new(i: I, j: J) -> Self {
-        InterleaveShortest {
-            interleave: if i.len() <= j.len() {
-                // take equal lengths from both iterators
-                let n = i.len();
-                i.take(n).interleave(j.take(n))
-            } else {
-                // take one extra item from the first iterator
-                let n = j.len();
-                i.take(n + 1).interleave(j.take(n))
-            },
-        }
-    }
+    pub(super) fn new(i: I, j: J) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, J> ParallelIterator for InterleaveShortest<I, J>
@@ -46,13 +46,13 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<I::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<I, J> IndexedParallelIterator for InterleaveShortest<I, J>
@@ -63,18 +63,18 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.interleave.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        self.interleave.with_producer(callback)
-    }
+    { unreachable!() 
+
+}
 }

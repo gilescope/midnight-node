@@ -40,124 +40,124 @@ pub(super) enum Item<'a> {
 
 impl Item<'_> {
     /// Parse an AST item into a format item.
-    pub(super) fn from_ast(ast_item: ast::Item<'_>) -> Result<Item<'_>, Error> {
-        Ok(match ast_item {
-            ast::Item::Component {
-                _opening_bracket: _,
-                _leading_whitespace: _,
-                name,
-                modifiers,
-                _trailing_whitespace: _,
-                _closing_bracket: _,
-            } => Item::Component(component_from_ast(&name, &modifiers)?),
-            ast::Item::Literal(Spanned { value, span: _ }) => Item::Literal(value),
-            ast::Item::EscapedBracket {
-                _first: _,
-                _second: _,
-            } => Item::Literal(b"["),
-            ast::Item::Optional {
-                opening_bracket,
-                _leading_whitespace: _,
-                _optional_kw: _,
-                _whitespace: _,
-                nested_format_description,
-                closing_bracket,
-            } => {
-                let items = nested_format_description
-                    .items
-                    .into_vec()
-                    .into_iter()
-                    .map(Item::from_ast)
-                    .collect::<Result<_, _>>()?;
-                Item::Optional {
-                    value: items,
-                    span: opening_bracket.to(closing_bracket),
-                }
-            }
-            ast::Item::First {
-                opening_bracket,
-                _leading_whitespace: _,
-                _first_kw: _,
-                _whitespace: _,
-                nested_format_descriptions,
-                closing_bracket,
-            } => {
-                let items = nested_format_descriptions
-                    .into_vec()
-                    .into_iter()
-                    .map(|nested_format_description| {
-                        nested_format_description
-                            .items
-                            .into_vec()
-                            .into_iter()
-                            .map(Item::from_ast)
-                            .collect()
-                    })
-                    .collect::<Result<_, _>>()?;
-                Item::First {
-                    value: items,
-                    span: opening_bracket.to(closing_bracket),
-                }
-            }
-        })
-    }
+    pub(super) fn from_ast(ast_item: ast::Item<'_>) -> Result<Item<'_>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> TryFrom<Item<'a>> for crate::format_description::BorrowedFormatItem<'a> {
     type Error = Error;
 
     #[inline]
-    fn try_from(item: Item<'a>) -> Result<Self, Self::Error> {
-        match item {
-            Item::Literal(literal) => Ok(Self::Literal(literal)),
-            Item::Component(component) => Ok(Self::Component(component.into())),
-            Item::Optional { value: _, span } => Err(Error {
-                _inner: unused(span.error(
-                    "optional items are not supported in runtime-parsed format descriptions",
-                )),
-                public: crate::error::InvalidFormatDescription::NotSupported {
-                    what: "optional item",
-                    context: "runtime-parsed format descriptions",
-                    index: span.start.byte as usize,
-                },
-            }),
-            Item::First { value: _, span } => Err(Error {
-                _inner: unused(span.error(
-                    "'first' items are not supported in runtime-parsed format descriptions",
-                )),
-                public: crate::error::InvalidFormatDescription::NotSupported {
-                    what: "'first' item",
-                    context: "runtime-parsed format descriptions",
-                    index: span.start.byte as usize,
-                },
-            }),
-        }
-    }
+    fn try_from(item: Item<'a>) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Item<'_>> for crate::format_description::OwnedFormatItem {
     #[inline]
-    fn from(item: Item<'_>) -> Self {
-        match item {
-            Item::Literal(literal) => Self::Literal(literal.to_vec().into_boxed_slice()),
-            Item::Component(component) => Self::Component(component.into()),
-            Item::Optional { value, span: _ } => Self::Optional(Box::new(value.into())),
-            Item::First { value, span: _ } => {
-                Self::First(value.into_vec().into_iter().map(Into::into).collect())
-            }
-        }
-    }
+    fn from(item: Item<'_>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<Box<[Item<'a>]>> for crate::format_description::OwnedFormatItem {
     #[inline]
-    fn from(items: Box<[Item<'a>]>) -> Self {
-        let items = items.into_vec();
-        match <[_; 1]>::try_from(items) {
-            Ok([item]) => item.into(),
-            Err(vec) => Self::Compound(vec.into_iter().map(Into::into).collect()),
-        }
-    }
+    fn from(items: Box<[Item<'a>]>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Declare the `Component` struct.
@@ -555,16 +555,16 @@ modifier! {
 fn parse_from_modifier_value<T>(value: &Spanned<&[u8]>) -> Result<Option<T>, Error>
 where
     T: FromStr,
-{
-    str::from_utf8(value)
-        .ok()
-        .and_then(|val| val.parse::<T>().ok())
-        .map(|val| Some(val))
-        .ok_or_else(|| Error {
-            _inner: unused(value.span.error("invalid modifier value")),
-            public: crate::error::InvalidFormatDescription::InvalidModifier {
-                value: String::from_utf8_lossy(value).into_owned(),
-                index: value.span.start.byte as usize,
-            },
-        })
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }

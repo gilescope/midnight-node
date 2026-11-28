@@ -700,36 +700,36 @@ where
     Exts: TransactionExtensions<Resolver>,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
     Info::TypeId: Clone,
-{
-    let extension_versions = info
-        .extrinsic_extension_version_info()
-        .map_err(|i| i.into_owned())
-        .map_err(ExtrinsicEncodeError::CannotGetInfo)?;
+{ unreachable!() 
 
-    for ext_version in extension_versions {
-        // get extension info for each version.
-        let ext_info = info
-            .extrinsic_extension_info(Some(ext_version))
-            .map_err(|i| i.into_owned())
-            .map_err(ExtrinsicEncodeError::CannotGetInfo)?;
 
-        // Do we have all of the extension data for this version?
-        let have_data = ext_info.extension_ids.iter().all(|e| {
-            let is_value_empty = is_type_empty(e.id.clone(), type_resolver);
-            let is_value_option = is_type_option(e.id.clone(), type_resolver);
-            let is_implicit_empty = is_type_empty(e.implicit_id.clone(), type_resolver);
-            ((is_value_empty || is_value_option) && is_implicit_empty)
-                || transaction_extensions.contains_extension(&e.name)
-        });
 
-        // If we have all of the data we need, encode the extrinsic,
-        // else loop and try the next extension version.
-        if have_data {
-            return Ok(ext_version);
-        }
-    }
 
-    Err(ExtrinsicEncodeError::CannotFindGoodExtensionVersion)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Encode a V5 general extrinsic, ready to submit.
@@ -1109,10 +1109,10 @@ pub fn encode_call_data_with_info<CallData, Info, Resolver>(
 where
     Resolver: TypeResolver,
     CallData: EncodeAsFields,
-{
-    let mut out = Vec::new();
-    encode_call_data_with_info_to(call_data, call_info, type_resolver, &mut out)?;
-    Ok(out)
+{ unreachable!() 
+
+
+
 }
 
 /// Encode the call data for an extrinsic, given some already-computed [`ExtrinsicCallInfo`],

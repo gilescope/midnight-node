@@ -20,15 +20,15 @@ pub fn parse_mac(payload: &[u8]) -> Result<[u8; 6], DecodeError> {
     Ok(address)
 }
 
-pub fn parse_ipv6(payload: &[u8]) -> Result<[u8; 16], DecodeError> {
-    if payload.len() != 16 {
-        return Err(DecodeError::invalid_ip_address(payload.len()));
-    }
-    let mut address: [u8; 16] = [0; 16];
-    for (i, byte) in payload.iter().enumerate() {
-        address[i] = *byte;
-    }
-    Ok(address)
+pub fn parse_ipv6(payload: &[u8]) -> Result<[u8; 16], DecodeError> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 pub fn parse_ip(payload: &[u8]) -> Result<IpAddr, DecodeError> {
@@ -81,11 +81,11 @@ pub fn parse_u8(payload: &[u8]) -> Result<u8, DecodeError> {
     Ok(payload[0])
 }
 
-pub fn parse_i8(payload: &[u8]) -> Result<i8, DecodeError> {
-    if payload.len() != 1 {
-        return Err(DecodeError::invalid_number(1, payload.len()));
-    }
-    Ok(payload[0] as i8)
+pub fn parse_i8(payload: &[u8]) -> Result<i8, DecodeError> { unreachable!() 
+
+
+
+
 }
 
 macro_rules! gen_int_parser {

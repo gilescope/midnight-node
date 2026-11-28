@@ -147,12 +147,12 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.delegate.serialize(WithPrefix {
-            delegate: serializer,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, S> Serializer for WithPrefix<'a, S>
@@ -169,93 +169,93 @@ where
     type SerializeStruct = WithPrefix<'a, S::SerializeMap>;
     type SerializeStructVariant = Impossible<Self::Ok, Self::Error>;
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> {
-        self.delegate
-            .collect_str(&format_args!("{}{}", self.prefix, v))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.serialize_none()
-    }
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        self.delegate.serialize_some(&WithPrefix {
-            delegate: value,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+
+
+}
+
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        self.serialize_str(variant)
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -264,9 +264,9 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -277,25 +277,25 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -303,24 +303,24 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Ok(WithPrefix {
-            delegate: self.delegate.serialize_map(len)?,
-            prefix: self.prefix,
-        })
-    }
+}
+
+    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+
+
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        self.serialize_map(Some(len))
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -328,9 +328,9 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Err(SerError::custom("wrong type for with_prefix"))
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<S> SerializeMap for WithPrefix<'_, S>
@@ -343,37 +343,37 @@ where
     fn serialize_key<T>(&mut self, key: &T) -> Result<(), Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        self.delegate.serialize_key(&WithPrefix {
-            delegate: key,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        self.delegate.serialize_value(value)
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_entry<K, V>(&mut self, key: &K, value: &V) -> Result<(), Self::Error>
     where
         K: ?Sized + Serialize,
         V: ?Sized + Serialize,
-    {
-        self.delegate.serialize_entry(
-            &WithPrefix {
-                delegate: key,
-                prefix: self.prefix,
-            },
-            value,
-        )
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.end()
-    }
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<S> SerializeStruct for WithPrefix<'_, S>
@@ -386,16 +386,16 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: ?Sized + Serialize,
-    {
-        let mut prefixed_key = String::with_capacity(self.prefix.len() + key.len());
-        prefixed_key.push_str(self.prefix);
-        prefixed_key.push_str(key);
-        self.delegate.serialize_entry(&prefixed_key, value)
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.end()
-    }
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'de, T> DeserializeSeed<'de> for WithPrefix<'_, T>
@@ -407,12 +407,12 @@ where
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        self.delegate.deserialize(WithPrefix {
-            delegate: deserializer,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de, D> Deserializer<'de> for WithPrefix<'_, D>
@@ -424,33 +424,33 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.deserialize_map(WithPrefix {
-            delegate: visitor,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.deserialize_any(WithPrefixOption {
-            first_key: None,
-            delegate: visitor,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.deserialize_identifier(WithPrefix {
-            delegate: visitor,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -465,19 +465,19 @@ where
 {
     type Value = V::Value;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.delegate.expecting(formatter)
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        self.delegate.visit_map(WithPrefix {
-            delegate: map,
-            prefix: self.prefix,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'de, A> MapAccess<'de> for WithPrefix<'_, A>
@@ -489,24 +489,24 @@ where
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        while let Some(s) = self.delegate.next_key::<String>()? {
-            if let Some(without_prefix) = s.strip_prefix(self.prefix) {
-                return seed
-                    .deserialize(without_prefix.into_deserializer())
-                    .map(Some);
-            }
-            self.delegate.next_value::<IgnoredAny>()?;
-        }
-        Ok(None)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Self::Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        self.delegate.next_value_seed(seed)
-    }
+    { unreachable!() 
+
+}
 }
 
 pub struct WithPrefixOption<'a, T> {
@@ -521,33 +521,33 @@ where
 {
     type Value = V::Value;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.delegate.expecting(formatter)
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     fn visit_unit<E>(self) -> Result<Self::Value, E>
     where
         E: DeError,
-    {
-        self.delegate.visit_none()
-    }
+    { unreachable!() 
+
+}
 
     fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        while let Some(s) = map.next_key::<String>()? {
-            if s.starts_with(self.prefix) {
-                return self.delegate.visit_some(WithPrefixOption {
-                    first_key: Some(s),
-                    delegate: map,
-                    prefix: self.prefix,
-                });
-            }
-            map.next_value::<IgnoredAny>()?;
-        }
-        self.delegate.visit_none()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, A> Deserializer<'de> for WithPrefixOption<'_, A>
@@ -559,9 +559,9 @@ where
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_map(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -579,26 +579,26 @@ where
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
     where
         K: DeserializeSeed<'de>,
-    {
-        if let Some(s) = self.first_key.take() {
-            let without_prefix = s[self.prefix.len()..].into_deserializer();
-            return seed.deserialize(without_prefix).map(Some);
-        }
-        while let Some(s) = self.delegate.next_key::<String>()? {
-            if let Some(without_prefix) = s.strip_prefix(self.prefix) {
-                return seed
-                    .deserialize(without_prefix.into_deserializer())
-                    .map(Some);
-            }
-            self.delegate.next_value::<IgnoredAny>()?;
-        }
-        Ok(None)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Self::Error>
     where
         V: DeserializeSeed<'de>,
-    {
-        self.delegate.next_value_seed(seed)
-    }
+    { unreachable!() 
+
+}
 }

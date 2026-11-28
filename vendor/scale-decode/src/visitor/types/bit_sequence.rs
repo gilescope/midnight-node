@@ -34,9 +34,9 @@ impl<'scale> BitSequence<'scale> {
     }
 
     /// The bytes left in the input, starting from this bit sequence.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
 
     /// The bytes after this bit sequence. Note that at present, this needs to
     /// decode the bit sequence fully, so if you intend to do that anyway, call

@@ -161,9 +161,9 @@ where
     fn serialize_as<S>(source: &Vec<T>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        source.serialize(SeqAsMapSerializer(serializer))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, T> DeserializeAs<'de, Vec<T>> for EnumMap
@@ -173,36 +173,36 @@ where
     fn deserialize_as<D>(deserializer: D) -> Result<Vec<T>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct EnumMapVisitor<T> {
-            is_human_readable: bool,
-            phantom: PhantomData<T>,
-        }
+    { unreachable!() 
 
-        impl<'de, T> Visitor<'de> for EnumMapVisitor<T>
-        where
-            T: Deserialize<'de>,
-        {
-            type Value = Vec<T>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a map of enum values")
-            }
 
-            fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
-                Vec::deserialize(SeqDeserializer {
-                    delegate: map,
-                    is_human_readable: self.is_human_readable,
-                })
-            }
-        }
 
-        let is_human_readable = deserializer.is_human_readable();
-        deserializer.deserialize_map(EnumMapVisitor {
-            is_human_readable,
-            phantom: PhantomData,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 static END_OF_MAP_IDENTIFIER: &str = "__PRIVATE_END_OF_MAP_MARKER__";
@@ -230,101 +230,101 @@ where
     type SerializeStruct = Impossible<S::Ok, S::Error>;
     type SerializeStructVariant = Impossible<S::Ok, S::Error>;
 
-    fn is_human_readable(&self) -> bool {
-        self.0.is_human_readable()
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
+
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -333,9 +333,9 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -346,31 +346,31 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        let is_human_readable = self.0.is_human_readable();
-        self.0
-            .serialize_map(len)
-            .map(|delegate| SerializeSeqElement {
-                delegate,
-                is_human_readable,
-            })
-    }
+}
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -378,21 +378,21 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -400,9 +400,9 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Serialize a single element but turn the sequence into a map logic.
@@ -425,17 +425,17 @@ where
     fn serialize_element<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        value.serialize(EnumAsMapElementSerializer {
-            delegate: &mut self.delegate,
-            is_human_readable: self.is_human_readable,
-        })?;
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.end()
-    }
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 struct EnumAsMapElementSerializer<'a, M> {
@@ -458,102 +458,102 @@ where
     type SerializeStruct = Impossible<Self::Ok, Self::Error>;
     type SerializeStructVariant = SerializeVariant<'a, M>;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
 
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_i128(self, _v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-    fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
+
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_u128(self, _v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_str(self, _v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_bytes(self, _v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_some<T>(self, _value: &T) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    { unreachable!() 
 
-    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
 
-    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_unit_struct(self, _name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_unit_variant(
         self,
         _name: &'static str,
         _variant_index: u32,
         variant: &'static str,
-    ) -> Result<Self::Ok, Self::Error> {
-        self.delegate.serialize_entry(variant, &())?;
-        Ok(())
-    }
+    ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
 
     fn serialize_newtype_struct<T>(
         self,
@@ -562,9 +562,9 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    { unreachable!() 
+
+}
 
     fn serialize_newtype_variant<T>(
         self,
@@ -575,26 +575,26 @@ where
     ) -> Result<Self::Ok, Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        self.delegate.serialize_entry(variant, value)?;
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
 
-    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+}
+
+    fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+}
+
+    fn serialize_tuple(self, _len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_tuple_variant(
         self,
@@ -602,26 +602,26 @@ where
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-        Ok(SerializeVariant {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            variant,
-            content: Content::TupleStruct(name, utils::vec_with_capacity_cautious(Some(len))),
-        })
-    }
+    ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+
+
+
+
+
+}
+
+    fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStruct, Self::Error> {
-        Err(SerError::custom("wrong type for EnumMap"))
-    }
+    ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
     fn serialize_struct_variant(
         self,
@@ -629,14 +629,14 @@ where
         _variant_index: u32,
         variant: &'static str,
         len: usize,
-    ) -> Result<Self::SerializeStructVariant, Self::Error> {
-        Ok(SerializeVariant {
-            delegate: self.delegate,
-            is_human_readable: self.is_human_readable,
-            variant,
-            content: Content::Struct(name, utils::vec_with_capacity_cautious(Some(len))),
-        })
-    }
+    ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Serialize a struct or tuple variant enum as a map element
@@ -660,18 +660,18 @@ where
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        // Serialize to a Content type first
-        let value: Content = value.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if let Content::Struct(_name, fields) = &mut self.content {
-            fields.push((key, value));
-        }
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.serialize_entry(&self.variant, &self.content)
-    }
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<M> SerializeTupleVariant for SerializeVariant<'_, M>
@@ -685,18 +685,18 @@ where
     fn serialize_field<T>(&mut self, value: &T) -> Result<(), Self::Error>
     where
         T: Serialize + ?Sized,
-    {
-        // Serialize to a Content type first
-        let value: Content = value.serialize(ContentSerializer::new(self.is_human_readable))?;
-        if let Content::TupleStruct(_name, fields) = &mut self.content {
-            fields.push(value);
-        }
-        Ok(())
-    }
+    { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Self::Error> {
-        self.delegate.serialize_entry(&self.variant, &self.content)
-    }
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 }
 
 // Below is deserialization code
@@ -715,23 +715,23 @@ where
 {
     type Error = M::Error;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_seq(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_seq(visitor)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -749,31 +749,31 @@ where
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        // We need to check if the map is done, or if there are still remaining elements.
-        // But we cannot ask the MapAccess directly.
-        // The only way is trying to deserialize, but we don't know the type yet.
-        // So we assume there is a value and try to deserialize it.
-        // If we later on find out that there is no value, we return a special error value, which we turn into `None`.
-        match seed.deserialize(EnumDeserializer {
-            delegate: &mut self.delegate,
-            is_human_readable: self.is_human_readable,
-        }) {
-            Ok(value) => Ok(Some(value)),
-            Err(err) => {
-                // Unfortunately we loose the optional aspect of MapAccess, so we need to special case an error value to mark the end of the map.
-                if err.to_string().contains(END_OF_MAP_IDENTIFIER) {
-                    Ok(None)
-                } else {
-                    Err(err)
-                }
-            }
-        }
-    }
+    { unreachable!() 
 
-    fn size_hint(&self) -> Option<usize> {
-        self.delegate.size_hint()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Deserialize an enum from a map element
@@ -792,16 +792,16 @@ where
 {
     type Error = M::Error;
 
-    fn is_human_readable(&self) -> bool {
-        self.is_human_readable
-    }
+    fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.deserialize_enum("", &[], visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -811,9 +811,9 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
@@ -832,14 +832,14 @@ where
     fn variant_seed<T>(mut self, seed: T) -> Result<(T::Value, Self::Variant), Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        match self.delegate.next_key_seed(seed)? {
-            Some(key) => Ok((key, self)),
+    { unreachable!() 
 
-            // Unfortunately we loose the optional aspect of MapAccess, so we need to special case an error value to mark the end of the map.
-            None => Err(DeError::custom(END_OF_MAP_IDENTIFIER)),
-        }
-    }
+
+
+
+
+
+}
 }
 
 impl<'de, M> VariantAccess<'de> for EnumDeserializer<M>
@@ -848,24 +848,24 @@ where
 {
     type Error = M::Error;
 
-    fn unit_variant(mut self) -> Result<(), Self::Error> {
-        self.delegate.next_value()
-    }
+    fn unit_variant(mut self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Self::Error>
     where
         T: DeserializeSeed<'de>,
-    {
-        self.delegate.next_value_seed(seed)
-    }
+    { unreachable!() 
+
+}
 
     fn tuple_variant<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate
-            .next_value_seed(SeedTupleVariant { len, visitor })
-    }
+    { unreachable!() 
+
+
+}
 
     fn struct_variant<V>(
         mut self,
@@ -874,9 +874,9 @@ where
     ) -> Result<V::Value, Self::Error>
     where
         V: Visitor<'de>,
-    {
-        self.delegate.next_value_seed(SeedStructVariant { visitor })
-    }
+    { unreachable!() 
+
+}
 }
 
 struct SeedTupleVariant<V> {
@@ -893,9 +893,9 @@ where
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_tuple(self.len, self.visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct SeedStructVariant<V> {
@@ -911,7 +911,7 @@ where
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_map(self.visitor)
-    }
+    { unreachable!() 
+
+}
 }

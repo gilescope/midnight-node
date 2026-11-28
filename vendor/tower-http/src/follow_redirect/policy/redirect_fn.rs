@@ -10,20 +10,20 @@ pub struct RedirectFn<F> {
 }
 
 impl<F> fmt::Debug for RedirectFn<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("RedirectFn")
-            .field("f", &std::any::type_name::<F>())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<B, E, F> Policy<B, E> for RedirectFn<F>
 where
     F: FnMut(&Attempt<'_>) -> Result<Action, E>,
 {
-    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> {
-        (self.f)(attempt)
-    }
+    fn redirect(&mut self, attempt: &Attempt<'_>) -> Result<Action, E> { unreachable!() 
+
+}
 }
 
 /// Create a new redirection [`Policy`] from a closure
@@ -34,6 +34,6 @@ where
 pub fn redirect_fn<F, E>(f: F) -> RedirectFn<F>
 where
     F: FnMut(&Attempt<'_>) -> Result<Action, E>,
-{
-    RedirectFn { f }
+{ unreachable!() 
+
 }

@@ -149,17 +149,17 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn change_output_datum(&mut self, data: WData) -> &mut Self {
-        match data.to_cbor() {
-            Ok(raw_data) => {
-                self.tx_builder_body.change_datum = Some(Datum::Inline(raw_data));
-            }
-            Err(_) => {
-                panic!("Error converting datum to CBOR");
-            }
-        }
-        self
-    }
+    pub fn change_output_datum(&mut self, data: WData) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -172,10 +172,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn invalid_before(&mut self, slot: u64) -> &mut Self {
-        self.tx_builder_body.validity_range.invalid_before = Some(slot);
-        self
-    }
+    pub fn invalid_before(&mut self, slot: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -188,10 +188,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn invalid_hereafter(&mut self, slot: u64) -> &mut Self {
-        self.tx_builder_body.validity_range.invalid_hereafter = Some(slot);
-        self
-    }
+    pub fn invalid_hereafter(&mut self, slot: u64) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -205,13 +205,13 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn metadata_value(&mut self, tag: &str, metadata: &str) -> &mut Self {
-        self.tx_builder_body.metadata.push(Metadata {
-            tag: tag.to_string(),
-            metadata: metadata.to_string(),
-        });
-        self
-    }
+    pub fn metadata_value(&mut self, tag: &str, metadata: &str) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -240,10 +240,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn chain_tx(&mut self, tx_hex: &str) -> &mut Self {
-        self.chained_txs.push(tx_hex.to_string());
-        self
-    }
+    pub fn chain_tx(&mut self, tx_hex: &str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -320,11 +320,11 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn select_utxos_from(&mut self, extra_inputs: &[UTxO], threshold: u64) -> &mut Self {
-        self.selection_threshold = threshold;
-        self.extra_inputs.extend(extra_inputs.to_vec());
-        self
-    }
+    pub fn select_utxos_from(&mut self, extra_inputs: &[UTxO], threshold: u64) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -337,10 +337,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn set_fee(&mut self, fee: &str) -> &mut Self {
-        self.tx_builder_body.fee = Some(fee.to_string());
-        self
-    }
+    pub fn set_fee(&mut self, fee: &str) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -579,7 +579,7 @@ impl TxBuilder {
 }
 
 impl Default for TxBuilder {
-    fn default() -> Self {
-        Self::new_core()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

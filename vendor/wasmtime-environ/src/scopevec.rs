@@ -18,45 +18,45 @@ pub struct ScopeVec<T> {
 
 impl<T> ScopeVec<T> {
     /// Creates a new blank scope.
-    pub fn new() -> ScopeVec<T> {
-        ScopeVec {
-            data: Default::default(),
-        }
-    }
+    pub fn new() -> ScopeVec<T> { unreachable!() 
+
+
+
+}
 
     /// Transfers ownership of `data` into this scope and then yields the slice
     /// back to the caller.
     ///
     /// The original data will be deallocated when `self` is dropped.
-    pub fn push(&self, data: Vec<T>) -> &mut [T] {
-        let data: Box<[T]> = data.into();
-        let len = data.len();
+    pub fn push(&self, data: Vec<T>) -> &mut [T] { unreachable!() 
 
-        let mut storage = self.data.borrow_mut();
-        storage.push(data);
-        let ptr = storage.last_mut().unwrap().as_mut_ptr();
 
-        // This should be safe for a few reasons:
-        //
-        // * The returned pointer on the heap that `data` owns. Despite moving
-        //   `data` around it doesn't actually move the slice itself around, so
-        //   the pointer returned should be valid (and length).
-        //
-        // * The lifetime of the returned pointer is connected to the lifetime
-        //   of `self`. This reflects how when `self` is destroyed the `data` is
-        //   destroyed as well, or otherwise the returned slice will be valid
-        //   for as long as `self` is valid since `self` owns the original data
-        //   at that point.
-        //
-        // * This function was given ownership of `data` so it should be safe to
-        //   hand back a mutable reference. Once placed within a `ScopeVec` the
-        //   data is never mutated so the caller will enjoy exclusive access to
-        //   the slice of the original vec.
-        //
-        // This all means that it should be safe to return a mutable slice of
-        // all of `data` after the data has been pushed onto our internal list.
-        unsafe { core::slice::from_raw_parts_mut(ptr, len) }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over items in this `ScopeVec`, consuming ownership.
     pub fn into_iter(self) -> impl ExactSizeIterator<Item = Box<[T]>> {

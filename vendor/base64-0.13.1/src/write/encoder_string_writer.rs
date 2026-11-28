@@ -55,11 +55,11 @@ pub struct EncoderStringWriter<S: StrConsumer> {
 
 impl<S: StrConsumer> EncoderStringWriter<S> {
     /// Create a EncoderStringWriter that will append to the provided `StrConsumer`.
-    pub fn from(str_consumer: S, config: Config) -> Self {
-        EncoderStringWriter {
-            encoder: EncoderWriter::new(Utf8SingleCodeUnitWriter { str_consumer }, config),
-        }
-    }
+    pub fn from(str_consumer: S, config: Config) -> Self { unreachable!() 
+
+
+
+}
 
     /// Encode all remaining buffered data, including any trailing incomplete input triples and
     /// associated padding.
@@ -67,29 +67,29 @@ impl<S: StrConsumer> EncoderStringWriter<S> {
     /// Once this succeeds, no further writes or calls to this method are allowed.
     ///
     /// Returns the base64-encoded form of the accumulated written data.
-    pub fn into_inner(mut self) -> S {
-        self.encoder
-            .finish()
-            .expect("Writing to a Vec<u8> should never fail")
-            .str_consumer
-    }
+    pub fn into_inner(mut self) -> S { unreachable!() 
+
+
+
+
+}
 }
 
 impl EncoderStringWriter<String> {
     /// Create a EncoderStringWriter that will encode into a new String with the provided config.
-    pub fn new(config: Config) -> Self {
-        EncoderStringWriter::from(String::new(), config)
-    }
+    pub fn new(config: Config) -> Self { unreachable!() 
+
+}
 }
 
 impl<S: StrConsumer> Write for EncoderStringWriter<S> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        self.encoder.write(buf)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.encoder.flush()
-    }
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 /// An abstraction around consuming `str`s produced by base64 encoding.
@@ -100,16 +100,16 @@ pub trait StrConsumer {
 
 /// As for io::Write, `StrConsumer` is implemented automatically for `&mut S`.
 impl<S: StrConsumer + ?Sized> StrConsumer for &mut S {
-    fn consume(&mut self, buf: &str) {
-        (**self).consume(buf)
-    }
+    fn consume(&mut self, buf: &str) { unreachable!() 
+
+}
 }
 
 /// Pushes the str onto the end of the String
 impl StrConsumer for String {
-    fn consume(&mut self, buf: &str) {
-        self.push_str(buf)
-    }
+    fn consume(&mut self, buf: &str) { unreachable!() 
+
+}
 }
 
 /// A `Write` that only can handle bytes that are valid single-byte UTF-8 code units.
@@ -120,20 +120,20 @@ struct Utf8SingleCodeUnitWriter<S: StrConsumer> {
 }
 
 impl<S: StrConsumer> io::Write for Utf8SingleCodeUnitWriter<S> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        // Because we expect all input to be valid utf-8 individual bytes, we can encode any buffer
-        // length
-        let s = std::str::from_utf8(buf).expect("Input must be valid UTF-8");
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-        self.str_consumer.consume(s);
 
-        Ok(buf.len())
-    }
 
-    fn flush(&mut self) -> io::Result<()> {
-        // no op
-        Ok(())
-    }
+
+
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

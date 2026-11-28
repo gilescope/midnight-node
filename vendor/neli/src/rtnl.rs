@@ -58,19 +58,19 @@ pub struct Ifinfomsg {
 impl IfinfomsgBuilder {
     /// Set the link with the given index up (equivalent to
     /// `ip link set dev DEV up`)
-    pub fn up(mut self) -> Self {
-        self.ifi_flags = Some(self.ifi_flags.unwrap_or_else(Iff::empty) | Iff::UP);
-        self.ifi_change = Some(self.ifi_change.unwrap_or_else(Iff::empty) | Iff::UP);
-        self
-    }
+    pub fn up(mut self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set the link with the given index down (equivalent to
     /// `ip link set dev DEV down`)
-    pub fn down(mut self) -> Self {
-        self.ifi_flags = Some(self.ifi_flags.unwrap_or_else(Iff::empty) & !Iff::UP);
-        self.ifi_change = Some(self.ifi_change.unwrap_or_else(Iff::empty) | Iff::UP);
-        self
-    }
+    pub fn down(mut self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// Struct representing interface address messages
@@ -326,36 +326,36 @@ where
     where
         TT: RtaType,
         P: ToBytes,
-    {
-        self.add_nested_attribute(attr)?;
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Add a nested attribute to the end of the payload.
     fn add_nested_attribute<TT, P>(&mut self, attr: &Rtattr<TT, P>) -> Result<(), SerError>
     where
         TT: RtaType,
         P: ToBytes,
-    {
-        let mut buffer = Cursor::new(Vec::new());
-        attr.to_bytes(&mut buffer)?;
+    { unreachable!() 
 
-        self.rta_payload.extend_from_slice(buffer.get_ref());
-        self.rta_len += buffer.get_ref().len() as u16;
-        Ok(())
-    }
+
+
+
+
+
+}
 
     /// Return an [`AttrHandle`] for
     /// attributes nested in the given attribute payload.
     pub fn get_attr_handle<R>(&self) -> Result<RtAttrHandle<'_, R>, DeError>
     where
         R: RtaType,
-    {
-        Ok(AttrHandle::new(RtBuffer::from_bytes_with_input(
-            &mut Cursor::new(self.rta_payload.as_ref()),
-            self.rta_payload.len(),
-        )?))
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Attribute<T> for Rtattr<T, Buffer>
@@ -369,18 +369,18 @@ where
     fn set_payload<P>(&mut self, payload: &P) -> Result<(), SerError>
     where
         P: Size + ToBytes,
-    {
-        let mut buffer = Cursor::new(Vec::new());
-        payload.to_bytes(&mut buffer)?;
+    { unreachable!() 
 
-        // Update `Nlattr` with new length
-        self.rta_len -= self.rta_payload.unpadded_size() as u16;
-        self.rta_len += buffer.get_ref().len() as u16;
 
-        self.rta_payload = Buffer::from(buffer.into_inner());
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a routing netlink attribute handle.
@@ -395,55 +395,55 @@ where
     pub fn get_nested_attributes<S>(&self, subattr: T) -> Result<RtAttrHandle<'_, S>, DeError>
     where
         S: RtaType,
-    {
-        let payload = self
-            .get_attribute(subattr)
-            .ok_or_else(|| DeError::new("Couldn't find specified attribute"))?
-            .rta_payload
-            .as_ref();
-        Ok(AttrHandle::new(RtBuffer::from_bytes_with_input(
-            &mut Cursor::new(payload),
-            payload.len(),
-        )?))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Get nested attributes from a parsed handle.
-    pub fn get_attribute(&self, t: T) -> Option<&Rtattr<T, Buffer>> {
-        self.get_attrs().iter().find(|item| item.rta_type == t)
-    }
+    pub fn get_attribute(&self, t: T) -> Option<&Rtattr<T, Buffer>> { unreachable!() 
+
+}
 
     /// Parse binary payload as a type that implements [`FromBytes`].
     pub fn get_attr_payload_as<R>(&self, attr: T) -> Result<R, DeError>
     where
         R: FromBytes,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Parse binary payload as a type that implements [`FromBytesWithInput`].
     pub fn get_attr_payload_as_with_len<R>(&self, attr: T) -> Result<R, DeError>
     where
         R: FromBytesWithInput<Input = usize>,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as_with_len::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Parse binary payload as a type that implements [`FromBytesWithInput`].
     pub fn get_attr_payload_as_with_len_borrowed<R>(&'a self, attr: T) -> Result<R, DeError>
     where
         R: FromBytesWithInputBorrowed<'a, Input = usize>,
-    {
-        match self.get_attribute(attr) {
-            Some(a) => a.get_payload_as_with_len_borrowed::<R>(),
-            _ => Err(DeError::new("Failed to find specified attribute")),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

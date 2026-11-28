@@ -74,10 +74,10 @@ where
     ///
     /// [RFC7469 § 2.1.1]: https://datatracker.ietf.org/doc/html/rfc7469#section-2.1.1
     #[cfg(all(feature = "fingerprint", feature = "alloc", feature = "base64"))]
-    pub fn fingerprint_base64(&self) -> Result<alloc::string::String> {
-        use base64ct::{Base64, Encoding};
-        Ok(Base64::encode_string(&self.fingerprint_bytes()?))
-    }
+    pub fn fingerprint_base64(&self) -> Result<alloc::string::String> { unreachable!() 
+
+
+}
 
     /// Calculate the SHA-256 fingerprint of this [`SubjectPublicKeyInfo`] as
     /// a raw byte array.
@@ -89,11 +89,11 @@ where
     ///
     /// [RFC7469 § 2.1.1]: https://datatracker.ietf.org/doc/html/rfc7469#section-2.1.1
     #[cfg(feature = "fingerprint")]
-    pub fn fingerprint_bytes(&self) -> Result<FingerprintBytes> {
-        let mut hash = Sha256::new();
-        self.encode(&mut DigestWriter(&mut hash))?;
-        Ok(hash.finalize().into())
-    }
+    pub fn fingerprint_bytes(&self) -> Result<FingerprintBytes> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, Params, Key> DecodeValue<'a> for SubjectPublicKeyInfo<Params, Key>
@@ -103,12 +103,12 @@ where
 {
     type Error = der::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> {
-        Ok(Self {
-            algorithm: reader.decode()?,
-            subject_public_key: Key::decode(reader)?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, Params, Key> EncodeValue for SubjectPublicKeyInfo<Params, Key>
@@ -116,15 +116,15 @@ where
     Params: Choice<'a, Error = der::Error> + Encode,
     Key: Encode,
 {
-    fn value_len(&self) -> der::Result<Length> {
-        self.algorithm.encoded_len()? + self.subject_public_key.encoded_len()?
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> {
-        self.algorithm.encode(writer)?;
-        self.subject_public_key.encode(writer)?;
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, Params, Key> Sequence<'a> for SubjectPublicKeyInfo<Params, Key>
@@ -141,9 +141,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<Self> {
-        Ok(Self::from_der(bytes)?)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a, Params, Key> ValueOrd for SubjectPublicKeyInfo<Params, Key>
@@ -151,12 +151,12 @@ where
     Params: Choice<'a, Error = der::Error> + DerOrd + Encode,
     Key: ValueOrd,
 {
-    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> {
-        match self.algorithm.der_cmp(&other.algorithm)? {
-            Ordering::Equal => self.subject_public_key.value_cmp(&other.subject_public_key),
-            other => Ok(other),
-        }
-    }
+    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -168,9 +168,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(spki: SubjectPublicKeyInfo<Params, Key>) -> Result<Document> {
-        Self::try_from(&spki)
-    }
+    fn try_from(spki: SubjectPublicKeyInfo<Params, Key>) -> Result<Document> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -182,9 +182,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(spki: &SubjectPublicKeyInfo<Params, Key>) -> Result<Document> {
-        Ok(Self::encode_msg(spki)?)
-    }
+    fn try_from(spki: &SubjectPublicKeyInfo<Params, Key>) -> Result<Document> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -200,22 +200,22 @@ mod allocating {
 
     impl<'a> RefToOwned<'a> for SubjectPublicKeyInfoRef<'a> {
         type Owned = SubjectPublicKeyInfoOwned;
-        fn ref_to_owned(&self) -> Self::Owned {
-            SubjectPublicKeyInfo {
-                algorithm: self.algorithm.ref_to_owned(),
-                subject_public_key: self.subject_public_key.ref_to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+
+}
     }
 
     impl OwnedToRef for SubjectPublicKeyInfoOwned {
         type Borrowed<'a> = SubjectPublicKeyInfoRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            SubjectPublicKeyInfo {
-                algorithm: self.algorithm.owned_to_ref(),
-                subject_public_key: self.subject_public_key.owned_to_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+
+}
     }
 
     impl SubjectPublicKeyInfoOwned {
@@ -224,8 +224,8 @@ mod allocating {
         ///
         /// # Errors
         /// Propagates encoding and decoding errors.
-        pub fn from_key<T: EncodePublicKey>(source: &T) -> Result<Self> {
-            Ok(source.to_public_key_der()?.decode_msg::<Self>()?)
-        }
+        pub fn from_key<T: EncodePublicKey>(source: &T) -> Result<Self> { unreachable!() 
+
+}
     }
 }

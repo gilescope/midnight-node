@@ -147,19 +147,19 @@ impl Error {
     }
 
     /// Creates a new error for a struct or variant that does not adhere to the supported shape.
-    pub fn unsupported_shape(shape: &str) -> Self {
-        Error::new(ErrorKind::UnsupportedShape {
-            observed: shape.into(),
-            expected: None,
-        })
-    }
+    pub fn unsupported_shape(shape: &str) -> Self { unreachable!() 
 
-    pub fn unsupported_shape_with_expected<T: fmt::Display>(shape: &str, expected: &T) -> Self {
-        Error::new(ErrorKind::UnsupportedShape {
-            observed: shape.into(),
-            expected: Some(expected.to_string()),
-        })
-    }
+
+
+
+}
+
+    pub fn unsupported_shape_with_expected<T: fmt::Display>(shape: &str, expected: &T) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub fn unsupported_format(format: &str) -> Self {
         Error::new(ErrorKind::UnexpectedFormat(format.into()))
@@ -271,22 +271,22 @@ impl Error {
     where
         T: AsRef<str> + 'a,
         I: IntoIterator<Item = &'a T>,
-    {
-        Error::new(
-            ErrorUnknownValue::with_alts(UnknownValuePosition::Value, value, alternates).into(),
-        )
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a new error for a list which did not get enough items to proceed.
-    pub fn too_few_items(min: usize) -> Self {
-        Error::new(ErrorKind::TooFewItems(min))
-    }
+    pub fn too_few_items(min: usize) -> Self { unreachable!() 
+
+}
 
     /// Creates a new error when a list got more items than it supports. The `max` argument
     /// is the largest number of items the receiver could accept.
-    pub fn too_many_items(max: usize) -> Self {
-        Error::new(ErrorKind::TooManyItems(max))
-    }
+    pub fn too_many_items(max: usize) -> Self { unreachable!() 
+
+}
 
     /// Bundle a set of multiple errors into a single `Error` instance.
     ///
@@ -408,9 +408,9 @@ impl Error {
     /// Adds a location to the error, such as a field or variant.
     /// Locations must be added in reverse order of specificity. This is a helper function to avoid
     /// repeating path to string logic.
-    pub fn at_path(self, path: &Path) -> Self {
-        self.at(path_to_string(path))
-    }
+    pub fn at_path(self, path: &Path) -> Self { unreachable!() 
+
+}
 
     /// Gets the number of individual errors in this error.
     ///
@@ -435,59 +435,59 @@ impl Error {
     where
         T: AsRef<str> + 'a,
         I: IntoIterator<Item = &'a T>,
-    {
-        // The error may have bubbled up before this method was called,
-        // and in those cases adding alternates would be incorrect.
-        if !self.locations.is_empty() {
-            return self;
-        }
+    { unreachable!() 
 
-        // This is a callback because we don't want to use the iterator
-        // if we don't need to.
-        let collect_alts = || {
-            alternates
-                .into_iter()
-                .map(|s| s.as_ref())
-                .collect::<Vec<_>>()
-        };
 
-        if let ErrorKind::UnknownField(unknown_field) = &mut self.kind {
-            unknown_field.add_alts(&collect_alts());
-        } else if let ErrorKind::Multiple(errors) = self.kind {
-            // Gather up the alternates to avoid unnecessary allocations
-            // on a per-contained-error basis.
-            let alts = collect_alts();
-            self.kind = ErrorKind::Multiple(
-                errors
-                    .into_iter()
-                    .map(|err| err.add_sibling_alts_for_unknown_field_internal(&alts))
-                    .collect(),
-            )
-        }
 
-        self
-    }
 
-    fn add_sibling_alts_for_unknown_field_internal(mut self, alternates: &[&str]) -> Self {
-        // The error may have bubbled up before this method was called,
-        // and in those cases adding alternates would be incorrect.
-        if !self.locations.is_empty() {
-            return self;
-        }
 
-        if let ErrorKind::UnknownField(unknown_field) = &mut self.kind {
-            unknown_field.add_alts(alternates);
-        } else if let ErrorKind::Multiple(errors) = self.kind {
-            self.kind = ErrorKind::Multiple(
-                errors
-                    .into_iter()
-                    .map(|err| err.add_sibling_alts_for_unknown_field_internal(alternates))
-                    .collect(),
-            )
-        }
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn add_sibling_alts_for_unknown_field_internal(mut self, alternates: &[&str]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds a location chain to the head of the error's existing locations.
     fn prepend_at(mut self, mut locations: Vec<String>) -> Self {
@@ -538,26 +538,26 @@ impl Error {
     }
 
     #[cfg(feature = "diagnostics")]
-    fn single_to_diagnostic(self) -> ::proc_macro::Diagnostic {
-        use proc_macro::{Diagnostic, Level};
+    fn single_to_diagnostic(self) -> ::proc_macro::Diagnostic { unreachable!() 
 
-        // Delegate to dedicated error formatters when applicable.
-        //
-        // If span information is available, don't include the error property path
-        // since it's redundant and not consistent with native compiler diagnostics.
-        let diagnostic = match self.kind {
-            ErrorKind::UnknownField(euf) => euf.into_diagnostic(self.span),
-            ErrorKind::UnknownValue(euv) => euv.into_diagnostic(self.span),
-            _ => match self.span {
-                Some(span) => span.unwrap().error(self.kind.to_string()),
-                None => Diagnostic::new(Level::Error, self.to_string()),
-            },
-        };
 
-        self.children
-            .into_iter()
-            .fold(diagnostic, |out, child| child.append_to(out))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Transform this error and its children into a list of compiler diagnostics
     /// and emit them. If the `Error` has associated span information, the diagnostics
@@ -567,11 +567,11 @@ impl Error {
     /// This is only available on `nightly` until the compiler `proc_macro_diagnostic`
     /// feature stabilizes. Until then, it may break at any time.
     #[cfg(feature = "diagnostics")]
-    pub fn emit(self) {
-        for error in self.flatten() {
-            error.single_to_diagnostic().emit()
-        }
-    }
+    pub fn emit(self) { unreachable!() 
+
+
+
+}
 
     /// Transform the error into a compiler diagnostic and - if the diagnostic points to
     /// a specific code location - add a spanned help child diagnostic that points to the
@@ -580,22 +580,22 @@ impl Error {
     /// This is experimental and therefore not exposed outside the crate.
     #[cfg(feature = "diagnostics")]
     #[allow(dead_code)]
-    fn emit_with_macro_help_span(self) {
-        use proc_macro::Diagnostic;
+    fn emit_with_macro_help_span(self) { unreachable!() 
 
-        for error in self.flatten() {
-            let needs_help = error.has_span();
-            let diagnostic = error.single_to_diagnostic();
-            Diagnostic::emit(if needs_help {
-                diagnostic.span_help(
-                    Span::call_site().unwrap(),
-                    "Encountered as part of this derive-mode-macro",
-                )
-            } else {
-                diagnostic
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "diagnostics")]
@@ -669,9 +669,9 @@ impl Error {
 }
 
 impl StdError for Error {
-    fn cause(&self) -> Option<&dyn StdError> {
-        None
-    }
+    fn cause(&self) -> Option<&dyn StdError> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Error {
@@ -822,9 +822,9 @@ impl Accumulator {
     /// Runs a closure, returning the successful value as `Some`, or collecting the error
     ///
     /// The closure's return type is `darling::Result`, so inside it one can use `?`.
-    pub fn handle_in<T, F: FnOnce() -> Result<T>>(&mut self, f: F) -> Option<T> {
-        self.handle(f())
-    }
+    pub fn handle_in<T, F: FnOnce() -> Result<T>>(&mut self, f: F) -> Option<T> { unreachable!() 
+
+}
 
     /// Handles a possible error.
     ///
@@ -921,13 +921,13 @@ impl Accumulator {
     /// }
     /// # validate(&[], &[]).unwrap();
     /// ```
-    pub fn checkpoint(self) -> Result<Accumulator> {
-        // The doc comment says on success we "return the Accumulator for future use".
-        // Actually, we have consumed it by feeding it to finish so we make a fresh one.
-        // This is OK since by definition of the success path, it was empty on entry.
-        self.finish()?;
-        Ok(Self::default())
-    }
+    pub fn checkpoint(self) -> Result<Accumulator> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Default for Accumulator {
@@ -940,9 +940,9 @@ impl Extend<Error> for Accumulator {
     fn extend<I>(&mut self, iter: I)
     where
         I: IntoIterator<Item = Error>,
-    {
-        self.errors().extend(iter)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl Drop for Accumulator {

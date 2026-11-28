@@ -18,44 +18,44 @@ impl Policy {
         num_segments: usize,
         time_to_live: Option<Duration>,
         time_to_idle: Option<Duration>,
-    ) -> Self {
-        Self {
-            max_capacity,
-            num_segments,
-            time_to_live,
-            time_to_idle,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns the `max_capacity` of the cache.
-    pub fn max_capacity(&self) -> Option<u64> {
-        self.max_capacity
-    }
+    pub fn max_capacity(&self) -> Option<u64> { unreachable!() 
+
+}
 
     #[cfg(feature = "sync")]
-    pub(crate) fn set_max_capacity(&mut self, capacity: Option<u64>) {
-        self.max_capacity = capacity;
-    }
+    pub(crate) fn set_max_capacity(&mut self, capacity: Option<u64>) { unreachable!() 
+
+}
 
     /// Returns the number of internal segments of the cache.
-    pub fn num_segments(&self) -> usize {
-        self.num_segments
-    }
+    pub fn num_segments(&self) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "sync")]
-    pub(crate) fn set_num_segments(&mut self, num: usize) {
-        self.num_segments = num;
-    }
+    pub(crate) fn set_num_segments(&mut self, num: usize) { unreachable!() 
+
+}
 
     /// Returns the `time_to_live` of the cache.
-    pub fn time_to_live(&self) -> Option<Duration> {
-        self.time_to_live
-    }
+    pub fn time_to_live(&self) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Returns the `time_to_idle` of the cache.
-    pub fn time_to_idle(&self) -> Option<Duration> {
-        self.time_to_idle
-    }
+    pub fn time_to_idle(&self) -> Option<Duration> { unreachable!() 
+
+}
 }
 
 /// Calculates when cache entries expire. A single expiration time is retained on
@@ -99,9 +99,9 @@ pub trait Expiry<K, V> {
     /// policies, the entry will be evicted after the earliest of the expiration time
     /// returned by this expiry, the `time_to_live` and `time_to_idle` policies.
     #[allow(unused_variables)]
-    fn expire_after_create(&self, key: &K, value: &V, current_time: Instant) -> Option<Duration> {
-        None
-    }
+    fn expire_after_create(&self, key: &K, value: &V, current_time: Instant) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Specifies that the entry should be automatically removed from the cache once
     /// the duration has elapsed after its last read. This method is called for cache
@@ -141,9 +141,9 @@ pub trait Expiry<K, V> {
         current_time: Instant,
         current_duration: Option<Duration>,
         last_modified_at: Instant,
-    ) -> Option<Duration> {
-        current_duration
-    }
+    ) -> Option<Duration> { unreachable!() 
+
+}
 
     /// Specifies that the entry should be automatically removed from the cache once
     /// the duration has elapsed after the replacement of its value. This method is
@@ -180,9 +180,9 @@ pub trait Expiry<K, V> {
         value: &V,
         current_time: Instant,
         current_duration: Option<Duration>,
-    ) -> Option<Duration> {
-        current_duration
-    }
+    ) -> Option<Duration> { unreachable!() 
+
+}
 }
 
 pub(crate) struct ExpirationPolicy<K, V> {
@@ -202,13 +202,13 @@ impl<K, V> Default for ExpirationPolicy<K, V> {
 }
 
 impl<K, V> Clone for ExpirationPolicy<K, V> {
-    fn clone(&self) -> Self {
-        Self {
-            time_to_live: self.time_to_live,
-            time_to_idle: self.time_to_idle,
-            expiry: self.expiry.as_ref().map(Arc::clone),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V> ExpirationPolicy<K, V> {
@@ -247,9 +247,9 @@ impl<K, V> ExpirationPolicy<K, V> {
         self.expiry.as_ref().map(Arc::clone)
     }
 
-    pub(crate) fn set_expiry(&mut self, expiry: Arc<dyn Expiry<K, V> + Send + Sync + 'static>) {
-        self.expiry = Some(expiry);
-    }
+    pub(crate) fn set_expiry(&mut self, expiry: Arc<dyn Expiry<K, V> + Send + Sync + 'static>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

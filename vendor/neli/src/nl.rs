@@ -263,11 +263,11 @@ where
     P: Size,
 {
     /// Set the payload for [`Nlmsghdr`] and handle the change in length internally.
-    pub fn set_payload(&mut self, p: NlPayload<T, P>) {
-        self.nl_len -= self.nl_payload.padded_size() as u32;
-        self.nl_len += p.padded_size() as u32;
-        self.nl_payload = p;
-    }
+    pub fn set_payload(&mut self, p: NlPayload<T, P>) { unreachable!() 
+
+
+
+}
 }
 
 impl Nlmsghdr<u16, Buffer> {

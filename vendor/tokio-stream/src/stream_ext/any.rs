@@ -20,13 +20,13 @@ pin_project! {
 }
 
 impl<'a, St: ?Sized, F> AnyFuture<'a, St, F> {
-    pub(super) fn new(stream: &'a mut St, f: F) -> Self {
-        Self {
-            stream,
-            f,
-            _pin: PhantomPinned,
-        }
-    }
+    pub(super) fn new(stream: &'a mut St, f: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<St, F> Future for AnyFuture<'_, St, F>
@@ -36,23 +36,23 @@ where
 {
     type Output = bool;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let me = self.project();
-        let mut stream = Pin::new(me.stream);
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        // Take a maximum of 32 items from the stream before yielding.
-        for _ in 0..32 {
-            match ready!(stream.as_mut().poll_next(cx)) {
-                Some(v) => {
-                    if (me.f)(v) {
-                        return Poll::Ready(true);
-                    }
-                }
-                None => return Poll::Ready(false),
-            }
-        }
 
-        cx.waker().wake_by_ref();
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

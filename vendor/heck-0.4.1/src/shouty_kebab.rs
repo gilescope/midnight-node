@@ -21,9 +21,9 @@ pub trait ToShoutyKebabCase: ToOwned {
 }
 
 impl ToShoutyKebabCase for str {
-    fn to_shouty_kebab_case(&self) -> Self::Owned {
-        AsShoutyKebabCase(self).to_string()
-    }
+    fn to_shouty_kebab_case(&self) -> Self::Owned { unreachable!() 
+
+}
 }
 
 /// This wrapper performs a kebab case conversion in [`fmt::Display`].
@@ -39,9 +39,9 @@ impl ToShoutyKebabCase for str {
 pub struct AsShoutyKebabCase<T: AsRef<str>>(pub T);
 
 impl<T: AsRef<str>> fmt::Display for AsShoutyKebabCase<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        transform(self.0.as_ref(), uppercase, |f| write!(f, "-"), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -46,14 +46,14 @@ pub struct TcpListenerStream {
 
 impl TcpListenerStream {
     /// Create a new `TcpListenerStream`.
-    pub fn new(listener: TcpListener) -> Self {
-        Self { inner: listener }
-    }
+    pub fn new(listener: TcpListener) -> Self { unreachable!() 
+
+}
 
     /// Get back the inner `TcpListener`.
-    pub fn into_inner(self) -> TcpListener {
-        self.inner
-    }
+    pub fn into_inner(self) -> TcpListener { unreachable!() 
+
+}
 }
 
 impl Stream for TcpListenerStream {
@@ -62,23 +62,23 @@ impl Stream for TcpListenerStream {
     fn poll_next(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<io::Result<TcpStream>>> {
-        match self.inner.poll_accept(cx) {
-            Poll::Ready(Ok((stream, _))) => Poll::Ready(Some(Ok(stream))),
-            Poll::Ready(Err(err)) => Poll::Ready(Some(Err(err))),
-            Poll::Pending => Poll::Pending,
-        }
-    }
+    ) -> Poll<Option<io::Result<TcpStream>>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsRef<TcpListener> for TcpListenerStream {
-    fn as_ref(&self) -> &TcpListener {
-        &self.inner
-    }
+    fn as_ref(&self) -> &TcpListener { unreachable!() 
+
+}
 }
 
 impl AsMut<TcpListener> for TcpListenerStream {
-    fn as_mut(&mut self) -> &mut TcpListener {
-        &mut self.inner
-    }
+    fn as_mut(&mut self) -> &mut TcpListener { unreachable!() 
+
+}
 }

@@ -42,12 +42,12 @@ use super::serialize::flagged_int_size;
 pub struct Value(pub Vec<ValueAtom>);
 
 impl Tagged for Value {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        "fab-value[v1]".into()
-    }
-    fn tag_unique_factor() -> String {
-        "vec(vec(u8))".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Value);
 
@@ -66,43 +66,43 @@ impl Index<Range<usize>> for ValueSlice {
 
 impl Index<RangeFrom<usize>> for ValueSlice {
     type Output = ValueSlice;
-    fn index(&self, range: RangeFrom<usize>) -> &Self::Output {
-        ValueSlice::from_prim_slice(&self.0[range])
-    }
+    fn index(&self, range: RangeFrom<usize>) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl Index<RangeFull> for ValueSlice {
     type Output = ValueSlice;
-    fn index(&self, range: RangeFull) -> &Self::Output {
-        ValueSlice::from_prim_slice(&self.0[range])
-    }
+    fn index(&self, range: RangeFull) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl Index<RangeInclusive<usize>> for ValueSlice {
     type Output = ValueSlice;
-    fn index(&self, range: RangeInclusive<usize>) -> &Self::Output {
-        ValueSlice::from_prim_slice(&self.0[range])
-    }
+    fn index(&self, range: RangeInclusive<usize>) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl Index<RangeTo<usize>> for ValueSlice {
     type Output = ValueSlice;
-    fn index(&self, range: RangeTo<usize>) -> &Self::Output {
-        ValueSlice::from_prim_slice(&self.0[range])
-    }
+    fn index(&self, range: RangeTo<usize>) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl Index<RangeToInclusive<usize>> for ValueSlice {
     type Output = ValueSlice;
-    fn index(&self, range: RangeToInclusive<usize>) -> &Self::Output {
-        ValueSlice::from_prim_slice(&self.0[range])
-    }
+    fn index(&self, range: RangeToInclusive<usize>) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl AsRef<Value> for Value {
-    fn as_ref(&self) -> &Value {
-        self
-    }
+    fn as_ref(&self) -> &Value { unreachable!() 
+
+}
 }
 
 impl Deref for Value {
@@ -120,9 +120,9 @@ impl Borrow<ValueSlice> for Value {
 
 impl ToOwned for ValueSlice {
     type Owned = Value;
-    fn to_owned(&self) -> Value {
-        Value::concat([self])
-    }
+    fn to_owned(&self) -> Value { unreachable!() 
+
+}
 }
 
 impl Value {
@@ -172,9 +172,9 @@ impl ValueSlice {
 
     /// Returns is this value is the empty value (not to be confused with an
     /// encoding of zero, which is a non-empty value with a single empty entry).
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Encodes an alignment in the field-aligned binary encoding, as a sequence of
@@ -184,12 +184,12 @@ impl ValueSlice {
 pub struct Alignment(pub Vec<AlignmentSegment>);
 
 impl Tagged for Alignment {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        "fab-alignment[v1]".into()
-    }
-    fn tag_unique_factor() -> String {
-        "vec([[(),(u32),()],vec(fab-alignment[v1])])".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Alignment);
 
@@ -206,58 +206,58 @@ impl Debug for Alignment {
 simple_arbitrary!(Alignment);
 
 impl Distribution<Alignment> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Alignment {
-        let size: usize = rng.gen_range(1..9);
-        let mut segments: Vec<AlignmentSegment> = Vec::new();
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Alignment { unreachable!() 
 
-        for _ in 0..size {
-            segments.push(rng.r#gen());
-        }
 
-        Alignment(segments)
-    }
+
+
+
+
+
+
+}
 }
 
 impl BinaryHashRepr for Alignment {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        (self.0.len() as u32).binary_repr(writer);
-        for segment in self.0.iter() {
-            segment.binary_repr(writer);
-        }
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
 
-    fn binary_len(&self) -> usize {
-        4 + self.0.iter().map(BinaryHashRepr::binary_len).sum::<usize>()
-    }
+
+
+
+}
+
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Alignment {
-    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value {
-        Value(
-            self.0
-                .iter()
-                .flat_map(|a| a.sample_value(rng).0.into_iter())
-                .collect(),
-        )
-    }
+    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a [AlignmentAtom]> for Alignment {
-    fn from(alignment: &'a [AlignmentAtom]) -> Alignment {
-        Alignment(
-            alignment
-                .iter()
-                .copied()
-                .map(AlignmentSegment::Atom)
-                .collect(),
-        )
-    }
+    fn from(alignment: &'a [AlignmentAtom]) -> Alignment { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl AsRef<Alignment> for Alignment {
-    fn as_ref(&self) -> &Alignment {
-        self
-    }
+    fn as_ref(&self) -> &Alignment { unreachable!() 
+
+}
 }
 
 /// An alignment segment in the field-aligned binary encoding. Consists of
@@ -281,62 +281,62 @@ pub enum AlignmentSegment {
 simple_arbitrary!(AlignmentSegment);
 
 impl Distribution<AlignmentSegment> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignmentSegment {
-        let discriminant = rng.gen_range(0..100);
-        match discriminant {
-            0 => {
-                let size = rng.gen_range(1..10);
-                let mut options = Vec::new();
-                for _ in 0..size {
-                    options.push(rng.r#gen())
-                }
-                AlignmentSegment::Option(options)
-            }
-            _ => AlignmentSegment::Atom(rng.r#gen()),
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignmentSegment { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl BinaryHashRepr for AlignmentSegment {
-    fn binary_repr<W: MemWrite<u8>>(&self, mut writer: &mut W) {
-        match self {
-            AlignmentSegment::Atom(atom) => atom.binary_repr(writer),
-            AlignmentSegment::Option(options) => {
-                write_flagged_int(&mut IoWrite(&mut writer), true, false, options.len() as u32)
-                    .expect("Memory write shouldn't fail");
-                for option in options.iter() {
-                    option.binary_repr(writer);
-                }
-            }
-        }
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, mut writer: &mut W) { unreachable!() 
 
-    fn binary_len(&self) -> usize {
-        match self {
-            AlignmentSegment::Atom(atom) => atom.binary_len(),
-            AlignmentSegment::Option(options) => {
-                flagged_int_size(options.len() as u32)
-                    + options
-                        .iter()
-                        .map(BinaryHashRepr::binary_len)
-                        .sum::<usize>()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
+
+    fn binary_len(&self) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AlignmentSegment {
-    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value {
-        match self {
-            Self::Atom(atom) => Value(vec![atom.sample_value_atom(rng)]),
-            Self::Option(options) => {
-                let choice = rng.gen_range(0..options.len());
-                let discriminant = ValueAtom(choice.to_le_bytes().to_vec()).normalize();
-                let remaining = options[choice].sample_value(rng);
-                Value(once(discriminant).chain(remaining.0).collect())
-            }
-        }
-    }
+    fn sample_value<R: Rng + ?Sized>(&self, rng: &mut R) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for AlignmentSegment {
@@ -445,24 +445,24 @@ impl Alignment {
 
     /// Samples a default value for this alignment. Guaranteed to be aligned,
     /// except if the alignment contains an empty disjoint union.
-    pub fn default(&self) -> Value {
-        Value(
-            self.0
-                .iter()
-                .flat_map(
-                    |ts: &AlignmentSegment| -> Box<dyn Iterator<Item = ValueAtom>> {
-                        match ts {
-                            AlignmentSegment::Atom(_) => Box::new(once(Default::default())),
-                            AlignmentSegment::Option(tys) if tys.is_empty() => Box::new(empty()),
-                            AlignmentSegment::Option(tys) => {
-                                Box::new(tys[0].default().0.into_iter())
-                            }
-                        }
-                    },
-                )
-                .collect(),
-        )
-    }
+    pub fn default(&self) -> Value { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize, Deserialize)]
@@ -476,30 +476,30 @@ struct AlignedValueUnchecked {
 
 impl TryFrom<AlignedValueUnchecked> for AlignedValue {
     type Error = String;
-    fn try_from(unchecked: AlignedValueUnchecked) -> Result<AlignedValue, Self::Error> {
-        if !unchecked.alignment.fits(&unchecked.value) {
-            Err(format!(
-                "value deserialized as aligned failed alignment check (value: {:?}; alignment: {:?})",
-                unchecked.value, unchecked.alignment
-            ))
-        } else if !unchecked.value.0.iter().all(ValueAtom::is_in_normal_form) {
-            Err("aligned value is not in normal form (has trailing zero bytes)".into())
-        } else {
-            Ok(AlignedValue {
-                value: unchecked.value,
-                alignment: unchecked.alignment,
-            })
-        }
-    }
+    fn try_from(unchecked: AlignedValueUnchecked) -> Result<AlignedValue, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<AlignedValue> for AlignedValueUnchecked {
-    fn from(checked: AlignedValue) -> AlignedValueUnchecked {
-        AlignedValueUnchecked {
-            value: checked.value,
-            alignment: checked.alignment,
-        }
-    }
+    fn from(checked: AlignedValue) -> AlignedValueUnchecked { unreachable!() 
+
+
+
+
+}
 }
 
 /// A field-aligned binary value, annotated with its instantiated alignment.
@@ -517,12 +517,12 @@ pub struct AlignedValue {
 }
 
 impl Tagged for AlignedValue {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        "fab-aligned-value[v1]".into()
-    }
-    fn tag_unique_factor() -> String {
-        "(fab-value[v1],fab-alignment[v1])".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(AlignedValue);
 
@@ -530,11 +530,11 @@ tag_enforcement_test!(AlignedValue);
 simple_arbitrary!(AlignedValue);
 
 impl Distribution<AlignedValue> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignedValue {
-        let alignment: Alignment = rng.r#gen();
-        let value = alignment.sample_value(rng);
-        AlignedValue { value, alignment }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignedValue { unreachable!() 
+
+
+
+}
 }
 
 impl Debug for AlignedValue {
@@ -554,18 +554,18 @@ impl AlignedValue {
     }
 
     /// Concatenates two aligned values.
-    pub fn concat<'a, I: IntoIterator<Item = &'a AlignedValue>>(iter: I) -> AlignedValue {
-        let mut val = Vec::new();
-        let mut align = Vec::new();
-        for i in iter.into_iter() {
-            val.extend(i.value.0.iter().cloned());
-            align.extend(i.alignment.0.iter().cloned());
-        }
-        AlignedValue {
-            value: Value(val),
-            alignment: Alignment(align),
-        }
-    }
+    pub fn concat<'a, I: IntoIterator<Item = &'a AlignedValue>>(iter: I) -> AlignedValue { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Interprets this aligned value as its borrowed form.
     pub fn as_slice(&self) -> AlignedValueSlice<'_> {
@@ -586,9 +586,9 @@ impl AsRef<Alignment> for AlignedValue {
 }
 
 impl AsRef<Value> for Arc<AlignedValue> {
-    fn as_ref(&self) -> &Value {
-        &self.value
-    }
+    fn as_ref(&self) -> &Value { unreachable!() 
+
+}
 }
 
 /// The borrowed form of [`AlignedValue`].
@@ -597,17 +597,17 @@ impl AsRef<Value> for Arc<AlignedValue> {
 pub struct AlignedValueSlice<'a>(pub(crate) &'a ValueSlice, pub(crate) &'a Alignment);
 
 impl From<AlignedValueSlice<'_>> for Value {
-    fn from(slice: AlignedValueSlice<'_>) -> Value {
-        Value(slice.0.0.to_vec())
-    }
+    fn from(slice: AlignedValueSlice<'_>) -> Value { unreachable!() 
+
+}
 }
 
 impl AlignedValueSlice<'_> {
     /// Clones this borrowed aligned value.
-    pub fn to_owned_aligned(&self) -> AlignedValue {
-        AlignedValue::new(Value(self.0.0.to_vec()), self.1.clone())
-            .expect("Already aligned value should still match")
-    }
+    pub fn to_owned_aligned(&self) -> AlignedValue { unreachable!() 
+
+
+}
 }
 
 impl Deref for AlignedValueSlice<'_> {
@@ -671,34 +671,34 @@ pub enum AlignmentAtom {
 simple_arbitrary!(AlignmentAtom);
 
 impl Distribution<AlignmentAtom> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignmentAtom {
-        let disc = rng.gen_range(0..3);
-        match disc {
-            0 => AlignmentAtom::Compress,
-            1 => AlignmentAtom::Bytes {
-                length: rng.gen_range(0..8),
-            },
-            2 => AlignmentAtom::Field,
-            _ => unreachable!(),
-        }
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> AlignmentAtom { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl AlignmentAtom {
-    fn sample_value_atom<R: Rng + ?Sized>(&self, rng: &mut R) -> ValueAtom {
-        match self {
-            Self::Compress | Self::Field => {
-                let mut bytes: Vec<u8> = vec![0; FIELD_BYTE_LIMIT];
-                rng.fill_bytes(&mut bytes);
-                ValueAtom(bytes).normalize()
-            }
-            Self::Bytes { length } => {
-                let mut bytes: Vec<u8> = vec![0; *length as usize];
-                rng.fill_bytes(&mut bytes);
-                ValueAtom(bytes).normalize()
-            }
-        }
-    }
+    fn sample_value_atom<R: Rng + ?Sized>(&self, rng: &mut R) -> ValueAtom { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for AlignmentAtom {
@@ -712,12 +712,12 @@ impl Debug for AlignmentAtom {
 }
 
 impl BinaryHashRepr for AlignmentAtom {
-    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) {
-        Serializable::serialize(self, &mut IoWrite(writer)).ok();
-    }
-    fn binary_len(&self) -> usize {
-        Serializable::serialized_size(self)
-    }
+    fn binary_repr<W: MemWrite<u8>>(&self, writer: &mut W) { unreachable!() 
+
+}
+    fn binary_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// The number of bytes required to represent a field.

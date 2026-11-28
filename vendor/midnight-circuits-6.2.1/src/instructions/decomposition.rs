@@ -97,11 +97,11 @@ where
         x: &Assigned,
         nb_bits: Option<usize>,
         enforce_canonical: bool,
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        let mut bits = self.assigned_to_le_bits(layouter, x, nb_bits, enforce_canonical)?;
-        bits.reverse();
-        Ok(bits)
-    }
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns a vector of assigned bytes representing the given element
     /// in little-endian.
@@ -197,11 +197,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<Assigned, Error> {
-        let mut bits = bits.to_vec();
-        bits.reverse();
-        self.assigned_from_le_bits(layouter, &bits)
-    }
+    ) -> Result<Assigned, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the element represented by the given vector of assigned bytes,
     /// by interpreting it in little-endian.
@@ -278,10 +278,10 @@ where
     ) -> Result<Vec<AssignedNative<F>>, Error>;
 
     /// Sign function as described in RFC 9380. `sgn0(x) := x mod 2`.
-    fn sgn0(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<AssignedBit<F>, Error> {
-        let bits = self.assigned_to_le_bits(layouter, x, None, true)?;
-        Ok(bits[0].clone())
-    }
+    fn sgn0(&self, layouter: &mut impl Layouter<F>, x: &Assigned) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 /// Pow2Range range-check instructions.

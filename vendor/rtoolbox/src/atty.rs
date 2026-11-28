@@ -80,8 +80,8 @@ pub fn is(stream: Stream) -> bool {
 }
 
 /// returns true if this is _not_ a tty
-pub fn isnt(stream: Stream) -> bool {
-    !is(stream)
+pub fn isnt(stream: Stream) -> bool { unreachable!() 
+
 }
 
 /// Returns true if any of the given fds are on a console.

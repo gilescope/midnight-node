@@ -27,29 +27,29 @@ pub trait WriteTomlKey {
 }
 
 impl WriteTomlKey for str {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
-        crate::TomlKeyBuilder::new(self)
-            .as_default()
-            .write_toml_key(writer)
-    }
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl WriteTomlKey for String {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
-        self.as_str().write_toml_key(writer)
-    }
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl WriteTomlKey for Cow<'_, str> {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
-        self.as_ref().write_toml_key(writer)
-    }
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<V: WriteTomlKey + ?Sized> WriteTomlKey for &V {
-    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result {
-        (*self).write_toml_key(writer)
-    }
+    fn write_toml_key<W: TomlWrite + ?Sized>(&self, writer: &mut W) -> core::fmt::Result { unreachable!() 
+
+}
 }

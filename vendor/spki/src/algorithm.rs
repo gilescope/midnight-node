@@ -37,27 +37,27 @@ where
 {
     type Error = der::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> {
-        Ok(Self {
-            oid: reader.decode()?,
-            parameters: reader.decode()?,
-        })
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> der::Result<Self> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Params> EncodeValue for AlgorithmIdentifier<Params>
 where
     Params: Encode,
 {
-    fn value_len(&self) -> der::Result<Length> {
-        self.oid.encoded_len()? + self.parameters.encoded_len()?
-    }
+    fn value_len(&self) -> der::Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> {
-        self.oid.encode(writer)?;
-        self.parameters.encode(writer)?;
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, Params> Sequence<'a> for AlgorithmIdentifier<Params> where
@@ -71,21 +71,21 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &'a [u8]) -> Result<Self> {
-        Ok(Self::from_der(bytes)?)
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<Params> ValueOrd for AlgorithmIdentifier<Params>
 where
     Params: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> {
-        match self.oid.der_cmp(&other.oid)? {
-            Ordering::Equal => self.parameters.der_cmp(&other.parameters),
-            other => Ok(other),
-        }
-    }
+    fn value_cmp(&self, other: &Self) -> der::Result<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 /// `AlgorithmIdentifier` reference which has `AnyRef` parameters.
@@ -103,13 +103,13 @@ impl<Params> AlgorithmIdentifier<Params> {
     ///
     /// # Errors
     /// Returns [`Error::OidUnknown`] if `self` does not match `expected_oid`.
-    pub fn assert_algorithm_oid(&self, expected_oid: ObjectIdentifier) -> Result<ObjectIdentifier> {
-        if self.oid == expected_oid {
-            Ok(expected_oid)
-        } else {
-            Err(Error::OidUnknown { oid: self.oid })
-        }
-    }
+    pub fn assert_algorithm_oid(&self, expected_oid: ObjectIdentifier) -> Result<ObjectIdentifier> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> AlgorithmIdentifierRef<'a> {
@@ -120,15 +120,15 @@ impl<'a> AlgorithmIdentifierRef<'a> {
     pub fn assert_parameters_oid(
         &self,
         expected_oid: ObjectIdentifier,
-    ) -> Result<ObjectIdentifier> {
-        let actual_oid = self.parameters_oid()?;
+    ) -> Result<ObjectIdentifier> { unreachable!() 
 
-        if actual_oid == expected_oid {
-            Ok(actual_oid)
-        } else {
-            Err(Error::OidUnknown { oid: actual_oid })
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Assert the values of the `algorithm` and `parameters` OIDs.
     ///
@@ -138,28 +138,28 @@ impl<'a> AlgorithmIdentifierRef<'a> {
         &self,
         algorithm: ObjectIdentifier,
         parameters: ObjectIdentifier,
-    ) -> Result<()> {
-        self.assert_algorithm_oid(algorithm)?;
-        self.assert_parameters_oid(parameters)?;
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Get the `parameters` field as an [`AnyRef`].
     ///
     /// # Errors
     /// Returns [`Error::AlgorithmParametersMissing`] error if `self.parameters` are `None`.
-    pub fn parameters_any(&self) -> Result<AnyRef<'a>> {
-        self.parameters.ok_or(Error::AlgorithmParametersMissing)
-    }
+    pub fn parameters_any(&self) -> Result<AnyRef<'a>> { unreachable!() 
+
+}
 
     /// Get the `parameters` field as an [`ObjectIdentifier`].
     ///
     /// # Errors
     /// - Returns [`Error::AlgorithmParametersMissing`] error if `self.parameters` are `None`.
     /// - Returns [`Error::Asn1`] if `self.parameters` is not an OID.
-    pub fn parameters_oid(&self) -> Result<ObjectIdentifier> {
-        Ok(ObjectIdentifier::try_from(self.parameters_any()?)?)
-    }
+    pub fn parameters_oid(&self) -> Result<ObjectIdentifier> { unreachable!() 
+
+}
 
     /// Convert to a pair of [`ObjectIdentifier`]s.
     ///
@@ -169,21 +169,21 @@ impl<'a> AlgorithmIdentifierRef<'a> {
     ///
     /// # Errors
     /// Returns an error if parameters are present but not an OID.
-    pub fn oids(&self) -> der::Result<(ObjectIdentifier, Option<ObjectIdentifier>)> {
-        Ok((
-            self.oid,
-            match self.parameters {
-                None => None,
-                Some(p) => {
-                    if p.is_null() {
-                        None
-                    } else {
-                        Some(p.decode_as::<ObjectIdentifier>()?)
-                    }
-                }
-            },
-        ))
-    }
+    pub fn oids(&self) -> der::Result<(ObjectIdentifier, Option<ObjectIdentifier>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Borrow the owned or ref `AlgorithmIdentifier` as [`AlgorithmIdentifierRef`].
@@ -193,9 +193,9 @@ pub trait AsAlgorithmIdentifierRef {
 }
 
 impl<'a> AsAlgorithmIdentifierRef for AlgorithmIdentifierRef<'a> {
-    fn as_algo_ref(&self) -> AlgorithmIdentifierRef<'a> {
-        *self
-    }
+    fn as_algo_ref(&self) -> AlgorithmIdentifierRef<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -205,48 +205,48 @@ mod allocating {
 
     impl<'a> RefToOwned<'a> for AlgorithmIdentifierRef<'a> {
         type Owned = AlgorithmIdentifierOwned;
-        fn ref_to_owned(&self) -> Self::Owned {
-            AlgorithmIdentifier {
-                oid: self.oid,
-                parameters: self.parameters.ref_to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+
+}
     }
 
     impl OwnedToRef for AlgorithmIdentifierOwned {
         type Borrowed<'a> = AlgorithmIdentifierRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            AlgorithmIdentifier {
-                oid: self.oid,
-                parameters: self.parameters.owned_to_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+
+}
     }
 
     impl AsAlgorithmIdentifierRef for AlgorithmIdentifierOwned {
-        fn as_algo_ref<'a>(&'a self) -> AlgorithmIdentifierRef<'a> {
-            AlgorithmIdentifier {
-                oid: self.oid,
-                parameters: self.parameters.owned_to_ref(),
-            }
-        }
+        fn as_algo_ref<'a>(&'a self) -> AlgorithmIdentifierRef<'a> { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'a> From<AlgorithmIdentifierRef<'a>> for AlgorithmIdentifierOwned {
-        fn from(value: AlgorithmIdentifierRef) -> Self {
-            Self {
-                oid: value.oid,
-                parameters: value.parameters.map(Into::into),
-            }
-        }
+        fn from(value: AlgorithmIdentifierRef) -> Self { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'a> From<&'a AlgorithmIdentifierOwned> for AlgorithmIdentifierRef<'a> {
-        fn from(value: &'a AlgorithmIdentifierOwned) -> Self {
-            Self {
-                oid: value.oid,
-                parameters: value.parameters.as_ref().map(|p| p.to_ref()),
-            }
-        }
+        fn from(value: &'a AlgorithmIdentifierOwned) -> Self { unreachable!() 
+
+
+
+
+}
     }
 }

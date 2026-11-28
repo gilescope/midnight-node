@@ -280,27 +280,27 @@ impl<const N: usize> TinyAsciiStr<N> {
     /// assert_eq!(str_truncated, tinystr!(2, "56"));
     /// assert_eq!(str_saturated, tinystr!(2, "99"));
     /// ```
-    pub fn new_unsigned_decimal(number: u32) -> Result<Self, Self> {
-        let mut bytes = [AsciiByte::B0; N];
-        let mut x = number;
-        let mut i = 0usize;
-        #[expect(clippy::indexing_slicing)] // in-range: i < N
-        while i < N && (x != 0 || i == 0) {
-            bytes[N - i - 1] = AsciiByte::from_decimal_digit((x % 10) as u8);
-            x /= 10;
-            i += 1;
-        }
-        if i < N {
-            bytes.copy_within((N - i)..N, 0);
-            bytes[i..N].fill(AsciiByte::B0);
-        }
-        let s = Self { bytes };
-        if x != 0 {
-            Err(s)
-        } else {
-            Ok(s)
-        }
-    }
+    pub fn new_unsigned_decimal(number: u32) -> Result<Self, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     pub const fn as_str(&self) -> &str {
@@ -826,64 +826,64 @@ impl<const N: usize> TinyAsciiStr<N> {
 }
 
 impl<const N: usize> fmt::Debug for TinyAsciiStr<N> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: usize> fmt::Display for TinyAsciiStr<N> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Deref for TinyAsciiStr<N> {
     type Target = str;
     #[inline]
-    fn deref(&self) -> &str {
-        self.as_str()
-    }
+    fn deref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<const N: usize> Borrow<str> for TinyAsciiStr<N> {
     #[inline]
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<const N: usize> FromStr for TinyAsciiStr<N> {
     type Err = ParseError;
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl<const N: usize> PartialEq<str> for TinyAsciiStr<N> {
-    fn eq(&self, other: &str) -> bool {
-        self.deref() == other
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<const N: usize> PartialEq<&str> for TinyAsciiStr<N> {
-    fn eq(&self, other: &&str) -> bool {
-        self.deref() == *other
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const N: usize> PartialEq<String> for TinyAsciiStr<N> {
-    fn eq(&self, other: &String) -> bool {
-        self.deref() == other.deref()
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<const N: usize> PartialEq<TinyAsciiStr<N>> for String {
-    fn eq(&self, other: &TinyAsciiStr<N>) -> bool {
-        self.deref() == other.deref()
-    }
+    fn eq(&self, other: &TinyAsciiStr<N>) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

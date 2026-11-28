@@ -47,12 +47,12 @@ pub trait ParallelSlice<T: Sync> {
     fn par_split<P>(&self, separator: P) -> Split<'_, T, P>
     where
         P: Fn(&T) -> bool + Sync + Send,
-    {
-        Split {
-            slice: self.as_parallel_slice(),
-            separator,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over subslices separated by elements that
     /// match the separator, including the matched part as a terminator.
@@ -70,12 +70,12 @@ pub trait ParallelSlice<T: Sync> {
     fn par_split_inclusive<P>(&self, separator: P) -> SplitInclusive<'_, T, P>
     where
         P: Fn(&T) -> bool + Sync + Send,
-    {
-        SplitInclusive {
-            slice: self.as_parallel_slice(),
-            separator,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over all contiguous windows of length
     /// `window_size`. The windows overlap.
@@ -87,12 +87,12 @@ pub trait ParallelSlice<T: Sync> {
     /// let windows: Vec<_> = [1, 2, 3].par_windows(2).collect();
     /// assert_eq!(vec![[1, 2], [2, 3]], windows);
     /// ```
-    fn par_windows(&self, window_size: usize) -> Windows<'_, T> {
-        Windows {
-            window_size,
-            slice: self.as_parallel_slice(),
-        }
-    }
+    fn par_windows(&self, window_size: usize) -> Windows<'_, T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over at most `chunk_size` elements of
     /// `self` at a time. The chunks do not overlap.
@@ -109,10 +109,10 @@ pub trait ParallelSlice<T: Sync> {
     /// assert_eq!(chunks, vec![&[1, 2][..], &[3, 4], &[5]]);
     /// ```
     #[track_caller]
-    fn par_chunks(&self, chunk_size: usize) -> Chunks<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        Chunks::new(chunk_size, self.as_parallel_slice())
-    }
+    fn par_chunks(&self, chunk_size: usize) -> Chunks<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over `chunk_size` elements of
     /// `self` at a time. The chunks do not overlap.
@@ -129,10 +129,10 @@ pub trait ParallelSlice<T: Sync> {
     /// assert_eq!(chunks, vec![&[1, 2][..], &[3, 4]]);
     /// ```
     #[track_caller]
-    fn par_chunks_exact(&self, chunk_size: usize) -> ChunksExact<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        ChunksExact::new(chunk_size, self.as_parallel_slice())
-    }
+    fn par_chunks_exact(&self, chunk_size: usize) -> ChunksExact<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over at most `chunk_size` elements of `self` at a time,
     /// starting at the end. The chunks do not overlap.
@@ -149,10 +149,10 @@ pub trait ParallelSlice<T: Sync> {
     /// assert_eq!(chunks, vec![&[4, 5][..], &[2, 3], &[1]]);
     /// ```
     #[track_caller]
-    fn par_rchunks(&self, chunk_size: usize) -> RChunks<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        RChunks::new(chunk_size, self.as_parallel_slice())
-    }
+    fn par_rchunks(&self, chunk_size: usize) -> RChunks<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over `chunk_size` elements of `self` at a time,
     /// starting at the end. The chunks do not overlap.
@@ -169,10 +169,10 @@ pub trait ParallelSlice<T: Sync> {
     /// assert_eq!(chunks, vec![&[4, 5][..], &[2, 3]]);
     /// ```
     #[track_caller]
-    fn par_rchunks_exact(&self, chunk_size: usize) -> RChunksExact<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        RChunksExact::new(chunk_size, self.as_parallel_slice())
-    }
+    fn par_rchunks_exact(&self, chunk_size: usize) -> RChunksExact<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over the slice producing non-overlapping runs
     /// of elements using the predicate to separate them.
@@ -193,16 +193,16 @@ pub trait ParallelSlice<T: Sync> {
     fn par_chunk_by<F>(&self, pred: F) -> ChunkBy<'_, T, F>
     where
         F: Fn(&T, &T) -> bool + Send + Sync,
-    {
-        ChunkBy::new(self.as_parallel_slice(), pred)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Sync> ParallelSlice<T> for [T] {
     #[inline]
-    fn as_parallel_slice(&self) -> &[T] {
-        self
-    }
+    fn as_parallel_slice(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 /// Parallel extensions for mutable slices.
@@ -226,12 +226,12 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_split_mut<P>(&mut self, separator: P) -> SplitMut<'_, T, P>
     where
         P: Fn(&T) -> bool + Sync + Send,
-    {
-        SplitMut {
-            slice: self.as_parallel_slice_mut(),
-            separator,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over mutable subslices separated by elements
     /// that match the separator, including the matched part as a terminator.
@@ -248,12 +248,12 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_split_inclusive_mut<P>(&mut self, separator: P) -> SplitInclusiveMut<'_, T, P>
     where
         P: Fn(&T) -> bool + Sync + Send,
-    {
-        SplitInclusiveMut {
-            slice: self.as_parallel_slice_mut(),
-            separator,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Returns a parallel iterator over at most `chunk_size` elements of
     /// `self` at a time. The chunks are mutable and do not overlap.
@@ -272,10 +272,10 @@ pub trait ParallelSliceMut<T: Send> {
     /// assert_eq!(array, [2, 1, 4, 3, 5]);
     /// ```
     #[track_caller]
-    fn par_chunks_mut(&mut self, chunk_size: usize) -> ChunksMut<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        ChunksMut::new(chunk_size, self.as_parallel_slice_mut())
-    }
+    fn par_chunks_mut(&mut self, chunk_size: usize) -> ChunksMut<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over `chunk_size` elements of
     /// `self` at a time. The chunks are mutable and do not overlap.
@@ -294,10 +294,10 @@ pub trait ParallelSliceMut<T: Send> {
     /// assert_eq!(array, [3, 2, 1, 4, 5]);
     /// ```
     #[track_caller]
-    fn par_chunks_exact_mut(&mut self, chunk_size: usize) -> ChunksExactMut<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        ChunksExactMut::new(chunk_size, self.as_parallel_slice_mut())
-    }
+    fn par_chunks_exact_mut(&mut self, chunk_size: usize) -> ChunksExactMut<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over at most `chunk_size` elements of `self` at a time,
     /// starting at the end. The chunks are mutable and do not overlap.
@@ -316,10 +316,10 @@ pub trait ParallelSliceMut<T: Send> {
     /// assert_eq!(array, [1, 3, 2, 5, 4]);
     /// ```
     #[track_caller]
-    fn par_rchunks_mut(&mut self, chunk_size: usize) -> RChunksMut<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        RChunksMut::new(chunk_size, self.as_parallel_slice_mut())
-    }
+    fn par_rchunks_mut(&mut self, chunk_size: usize) -> RChunksMut<'_, T> { unreachable!() 
+
+
+}
 
     /// Returns a parallel iterator over `chunk_size` elements of `self` at a time,
     /// starting at the end. The chunks are mutable and do not overlap.
@@ -338,10 +338,10 @@ pub trait ParallelSliceMut<T: Send> {
     /// assert_eq!(array, [1, 2, 5, 4, 3]);
     /// ```
     #[track_caller]
-    fn par_rchunks_exact_mut(&mut self, chunk_size: usize) -> RChunksExactMut<'_, T> {
-        assert!(chunk_size != 0, "chunk_size must not be zero");
-        RChunksExactMut::new(chunk_size, self.as_parallel_slice_mut())
-    }
+    fn par_rchunks_exact_mut(&mut self, chunk_size: usize) -> RChunksExactMut<'_, T> { unreachable!() 
+
+
+}
 
     /// Sorts the slice in parallel.
     ///
@@ -379,9 +379,9 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_sort(&mut self)
     where
         T: Ord,
-    {
-        par_mergesort(self.as_parallel_slice_mut(), T::lt);
-    }
+    { unreachable!() 
+
+}
 
     /// Sorts the slice in parallel with a comparator function.
     ///
@@ -440,11 +440,11 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_sort_by<F>(&mut self, compare: F)
     where
         F: Fn(&T, &T) -> Ordering + Sync,
-    {
-        par_mergesort(self.as_parallel_slice_mut(), |a, b| {
-            compare(a, b) == Ordering::Less
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sorts the slice in parallel with a key extraction function.
     ///
@@ -488,9 +488,9 @@ pub trait ParallelSliceMut<T: Send> {
     where
         K: Ord,
         F: Fn(&T) -> K + Sync,
-    {
-        par_mergesort(self.as_parallel_slice_mut(), |a, b| f(a).lt(&f(b)));
-    }
+    { unreachable!() 
+
+}
 
     /// Sorts the slice in parallel with a key extraction function.
     ///
@@ -536,52 +536,52 @@ pub trait ParallelSliceMut<T: Send> {
     where
         F: Fn(&T) -> K + Sync,
         K: Ord + Send,
-    {
-        let slice = self.as_parallel_slice_mut();
-        let len = slice.len();
-        if len < 2 {
-            return;
-        }
+    { unreachable!() 
 
-        // Helper macro for indexing our vector by the smallest possible type, to reduce allocation.
-        macro_rules! sort_by_key {
-            ($t:ty) => {{
-                let mut indices: Vec<_> = slice
-                    .par_iter_mut()
-                    .enumerate()
-                    .map(|(i, x)| (f(&*x), i as $t))
-                    .collect();
-                // The elements of `indices` are unique, as they are indexed, so any sort will be
-                // stable with respect to the original slice. We use `sort_unstable` here because
-                // it requires less memory allocation.
-                indices.par_sort_unstable();
-                for i in 0..len {
-                    let mut index = indices[i].1;
-                    while (index as usize) < i {
-                        index = indices[index as usize].1;
-                    }
-                    indices[i].1 = index;
-                    slice.swap(i, index as usize);
-                }
-            }};
-        }
 
-        let sz_u8 = size_of::<(K, u8)>();
-        let sz_u16 = size_of::<(K, u16)>();
-        let sz_u32 = size_of::<(K, u32)>();
-        let sz_usize = size_of::<(K, usize)>();
 
-        if sz_u8 < sz_u16 && len <= (u8::MAX as usize) {
-            return sort_by_key!(u8);
-        }
-        if sz_u16 < sz_u32 && len <= (u16::MAX as usize) {
-            return sort_by_key!(u16);
-        }
-        if sz_u32 < sz_usize && len <= (u32::MAX as usize) {
-            return sort_by_key!(u32);
-        }
-        sort_by_key!(usize)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Sorts the slice in parallel, but might not preserve the order of equal elements.
     ///
@@ -618,9 +618,9 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_sort_unstable(&mut self)
     where
         T: Ord,
-    {
-        par_quicksort(self.as_parallel_slice_mut(), T::lt);
-    }
+    { unreachable!() 
+
+}
 
     /// Sorts the slice in parallel with a comparator function, but might not preserve the order of
     /// equal elements.
@@ -679,11 +679,11 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_sort_unstable_by<F>(&mut self, compare: F)
     where
         F: Fn(&T, &T) -> Ordering + Sync,
-    {
-        par_quicksort(self.as_parallel_slice_mut(), |a, b| {
-            compare(a, b) == Ordering::Less
-        });
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sorts the slice in parallel with a key extraction function, but might not preserve the order
     /// of equal elements.
@@ -724,9 +724,9 @@ pub trait ParallelSliceMut<T: Send> {
     where
         K: Ord,
         F: Fn(&T) -> K + Sync,
-    {
-        par_quicksort(self.as_parallel_slice_mut(), |a, b| f(a).lt(&f(b)));
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a parallel iterator over the slice producing non-overlapping mutable
     /// runs of elements using the predicate to separate them.
@@ -748,16 +748,16 @@ pub trait ParallelSliceMut<T: Send> {
     fn par_chunk_by_mut<F>(&mut self, pred: F) -> ChunkByMut<'_, T, F>
     where
         F: Fn(&T, &T) -> bool + Send + Sync,
-    {
-        ChunkByMut::new(self.as_parallel_slice_mut(), pred)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: Send> ParallelSliceMut<T> for [T] {
     #[inline]
-    fn as_parallel_slice_mut(&mut self) -> &mut [T] {
-        self
-    }
+    fn as_parallel_slice_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 impl<'data, T: Sync> IntoParallelIterator for &'data [T] {
@@ -773,9 +773,9 @@ impl<'data, T: Sync> IntoParallelIterator for &'data Box<[T]> {
     type Item = &'data T;
     type Iter = Iter<'data, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        Iter { slice: self }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<'data, T: Send> IntoParallelIterator for &'data mut [T] {
@@ -791,9 +791,9 @@ impl<'data, T: Send> IntoParallelIterator for &'data mut Box<[T]> {
     type Item = &'data mut T;
     type Iter = IterMut<'data, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IterMut { slice: self }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 /// Parallel iterator over immutable items in a slice
@@ -803,9 +803,9 @@ pub struct Iter<'data, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter { ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, T: Sync> ParallelIterator for Iter<'data, T> {
@@ -827,9 +827,9 @@ impl<T: Sync> IndexedParallelIterator for Iter<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.slice.len()
@@ -869,9 +869,9 @@ pub struct Windows<'data, T> {
 }
 
 impl<T> Clone for Windows<'_, T> {
-    fn clone(&self) -> Self {
-        Windows { ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, T: Sync> ParallelIterator for Windows<'data, T> {
@@ -880,37 +880,37 @@ impl<'data, T: Sync> ParallelIterator for Windows<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Sync> IndexedParallelIterator for Windows<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        assert!(self.window_size >= 1);
-        self.slice.len().saturating_sub(self.window_size - 1)
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(WindowsProducer {
-            window_size: self.window_size,
-            slice: self.slice,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct WindowsProducer<'data, T: Sync> {
@@ -922,25 +922,25 @@ impl<'data, T: 'data + Sync> Producer for WindowsProducer<'data, T> {
     type Item = &'data [T];
     type IntoIter = ::std::slice::Windows<'data, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.slice.windows(self.window_size)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let left_index = Ord::min(self.slice.len(), index + (self.window_size - 1));
-        let left = &self.slice[..left_index];
-        let right = &self.slice[index..];
-        (
-            WindowsProducer {
-                window_size: self.window_size,
-                slice: left,
-            },
-            WindowsProducer {
-                window_size: self.window_size,
-                slice: right,
-            },
-        )
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parallel iterator over mutable items in a slice
@@ -968,9 +968,9 @@ impl<T: Send> IndexedParallelIterator for IterMut<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.slice.len()
@@ -1012,18 +1012,18 @@ pub struct Split<'data, T, P> {
 }
 
 impl<T, P: Clone> Clone for Split<'_, T, P> {
-    fn clone(&self) -> Self {
-        Split {
-            separator: self.separator.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Debug, P> Debug for Split<'_, T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Split").field("slice", &self.slice).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'data, T, P> ParallelIterator for Split<'data, T, P>
@@ -1036,10 +1036,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitProducer::new(self.slice, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Parallel iterator over slices separated by a predicate,
@@ -1050,20 +1050,20 @@ pub struct SplitInclusive<'data, T, P> {
 }
 
 impl<T, P: Clone> Clone for SplitInclusive<'_, T, P> {
-    fn clone(&self) -> Self {
-        SplitInclusive {
-            separator: self.separator.clone(),
-            ..*self
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Debug, P> Debug for SplitInclusive<'_, T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SplitInclusive")
-            .field("slice", &self.slice)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, T, P> ParallelIterator for SplitInclusive<'data, T, P>
@@ -1076,10 +1076,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitInclusiveProducer::new_incl(self.slice, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Implement support for `SplitProducer`.
@@ -1087,48 +1087,48 @@ impl<T, P> Fissile<P> for &[T]
 where
     P: Fn(&T) -> bool,
 {
-    fn length(&self) -> usize {
-        self.len()
-    }
+    fn length(&self) -> usize { unreachable!() 
 
-    fn midpoint(&self, end: usize) -> usize {
-        end / 2
-    }
+}
 
-    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> {
-        self[start..end].iter().position(separator)
-    }
+    fn midpoint(&self, end: usize) -> usize { unreachable!() 
 
-    fn rfind(&self, separator: &P, end: usize) -> Option<usize> {
-        self[..end].iter().rposition(separator)
-    }
+}
 
-    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) {
-        if INCL {
-            // include the separator in the left side
-            self.split_at(index + 1)
-        } else {
-            let (left, right) = self.split_at(index);
-            (left, &right[1..]) // skip the separator
-        }
-    }
+    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn rfind(&self, separator: &P, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold_splits<F, const INCL: bool>(self, separator: &P, folder: F, skip_last: bool) -> F
     where
         F: Folder<Self>,
         Self: Send,
-    {
-        if INCL {
-            debug_assert!(!skip_last);
-            folder.consume_iter(self.split_inclusive(separator))
-        } else {
-            let mut split = self.split(separator);
-            if skip_last {
-                split.next_back();
-            }
-            folder.consume_iter(split)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parallel iterator over mutable slices separated by a predicate
@@ -1138,11 +1138,11 @@ pub struct SplitMut<'data, T, P> {
 }
 
 impl<T: Debug, P> Debug for SplitMut<'_, T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SplitMut")
-            .field("slice", &self.slice)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, T, P> ParallelIterator for SplitMut<'data, T, P>
@@ -1155,10 +1155,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitProducer::new(self.slice, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Parallel iterator over mutable slices separated by a predicate,
@@ -1169,11 +1169,11 @@ pub struct SplitInclusiveMut<'data, T, P> {
 }
 
 impl<T: Debug, P> Debug for SplitInclusiveMut<'_, T, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("SplitInclusiveMut")
-            .field("slice", &self.slice)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'data, T, P> ParallelIterator for SplitInclusiveMut<'data, T, P>
@@ -1186,10 +1186,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let producer = SplitInclusiveProducer::new_incl(self.slice, &self.separator);
-        bridge_unindexed(producer, consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Implement support for `SplitProducer`.
@@ -1197,46 +1197,46 @@ impl<T, P> Fissile<P> for &mut [T]
 where
     P: Fn(&T) -> bool,
 {
-    fn length(&self) -> usize {
-        self.len()
-    }
+    fn length(&self) -> usize { unreachable!() 
 
-    fn midpoint(&self, end: usize) -> usize {
-        end / 2
-    }
+}
 
-    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> {
-        self[start..end].iter().position(separator)
-    }
+    fn midpoint(&self, end: usize) -> usize { unreachable!() 
 
-    fn rfind(&self, separator: &P, end: usize) -> Option<usize> {
-        self[..end].iter().rposition(separator)
-    }
+}
 
-    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) {
-        if INCL {
-            // include the separator in the left side
-            self.split_at_mut(index + 1)
-        } else {
-            let (left, right) = self.split_at_mut(index);
-            (left, &mut right[1..]) // skip the separator
-        }
-    }
+    fn find(&self, separator: &P, start: usize, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn rfind(&self, separator: &P, end: usize) -> Option<usize> { unreachable!() 
+
+}
+
+    fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn fold_splits<F, const INCL: bool>(self, separator: &P, folder: F, skip_last: bool) -> F
     where
         F: Folder<Self>,
         Self: Send,
-    {
-        if INCL {
-            debug_assert!(!skip_last);
-            folder.consume_iter(self.split_inclusive_mut(separator))
-        } else {
-            let mut split = self.split_mut(separator);
-            if skip_last {
-                split.next_back();
-            }
-            folder.consume_iter(split)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -47,117 +47,117 @@ impl<T> Override<T> {
     /// Converts from `Override<T>` to `Override<&T>`.
     ///
     /// Produces a new `Override`, containing a reference into the original, leaving the original in place.
-    pub fn as_ref(&self) -> Override<&T> {
-        match *self {
-            Inherit => Inherit,
-            Explicit(ref val) => Explicit(val),
-        }
-    }
+    pub fn as_ref(&self) -> Override<&T> { unreachable!() 
+
+
+
+
+}
 
     /// Converts from `Override<T>` to `Override<&mut T>`.
     ///
     /// Produces a new `Override`, containing a mutable reference into the original.
-    pub fn as_mut(&mut self) -> Override<&mut T> {
-        match *self {
-            Inherit => Inherit,
-            Explicit(ref mut val) => Explicit(val),
-        }
-    }
+    pub fn as_mut(&mut self) -> Override<&mut T> { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the override is an `Explicit` value.
-    pub fn is_explicit(&self) -> bool {
-        match *self {
-            Inherit => false,
-            Explicit(_) => true,
-        }
-    }
+    pub fn is_explicit(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Converts from `Override<T>` to `Option<T>`.
-    pub fn explicit(self) -> Option<T> {
-        match self {
-            Inherit => None,
-            Explicit(val) => Some(val),
-        }
-    }
+    pub fn explicit(self) -> Option<T> { unreachable!() 
+
+
+
+
+}
 
     /// Unwraps an override, yielding the content of an `Explicit`. Otherwise, it returns `optb`.
-    pub fn unwrap_or(self, optb: T) -> T {
-        match self {
-            Inherit => optb,
-            Explicit(val) => val,
-        }
-    }
+    pub fn unwrap_or(self, optb: T) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Unwraps an override, yielding the content of an `Explicit`. Otherwise, it calls `op`.
     pub fn unwrap_or_else<F>(self, op: F) -> T
     where
         F: FnOnce() -> T,
-    {
-        match self {
-            Inherit => op(),
-            Explicit(val) => val,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Default> Override<T> {
     /// Returns the contained value or the default value of `T`.
-    pub fn unwrap_or_default(self) -> T {
-        match self {
-            Inherit => Default::default(),
-            Explicit(val) => val,
-        }
-    }
+    pub fn unwrap_or_default(self) -> T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Default for Override<T> {
-    fn default() -> Self {
-        Inherit
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<Option<T>> for Override<T> {
-    fn from(v: Option<T>) -> Self {
-        match v {
-            None => Inherit,
-            Some(val) => Explicit(val),
-        }
-    }
+    fn from(v: Option<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: fmt::Display> fmt::Display for Override<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Inherit => write!(f, "Inherit"),
-            Explicit(ref val) => write!(f, "Explicit `{}`", val),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Parses a `Meta`. A bare word will produce `Override::Inherit`, while
 /// any value will be forwarded to `T::from_meta`.
 impl<T: FromMeta> FromMeta for Override<T> {
-    fn from_word() -> Result<Self> {
-        Ok(Inherit)
-    }
+    fn from_word() -> Result<Self> { unreachable!() 
 
-    fn from_list(items: &[NestedMeta]) -> Result<Self> {
-        Ok(Explicit(FromMeta::from_list(items)?))
-    }
+}
 
-    fn from_value(lit: &Lit) -> Result<Self> {
-        Ok(Explicit(FromMeta::from_value(lit)?))
-    }
+    fn from_list(items: &[NestedMeta]) -> Result<Self> { unreachable!() 
 
-    fn from_char(value: char) -> Result<Self> {
-        Ok(Explicit(FromMeta::from_char(value)?))
-    }
+}
 
-    fn from_string(value: &str) -> Result<Self> {
-        Ok(Explicit(FromMeta::from_string(value)?))
-    }
+    fn from_value(lit: &Lit) -> Result<Self> { unreachable!() 
 
-    fn from_bool(value: bool) -> Result<Self> {
-        Ok(Explicit(FromMeta::from_bool(value)?))
-    }
+}
+
+    fn from_char(value: char) -> Result<Self> { unreachable!() 
+
+}
+
+    fn from_string(value: &str) -> Result<Self> { unreachable!() 
+
+}
+
+    fn from_bool(value: bool) -> Result<Self> { unreachable!() 
+
+}
 }

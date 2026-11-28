@@ -292,9 +292,9 @@ buffer!(TcU32KeyBuffer(TC_U32_KEY_BUF_LEN) {
 });
 
 impl Emitable for TcU32Key {
-    fn buffer_len(&self) -> usize {
-        TC_U32_KEY_BUF_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
     fn emit(&self, buffer: &mut [u8]) {
         let mut packet = TcU32KeyBuffer::new(buffer);
         packet.set_mask(self.mask);

@@ -21,7 +21,7 @@ where
     K: Borrow<Q>,
 {
     #[inline]
-    fn equivalent(&self, key: &K) -> bool {
-        *self == *key.borrow()
-    }
+    fn equivalent(&self, key: &K) -> bool { unreachable!() 
+
+}
 }

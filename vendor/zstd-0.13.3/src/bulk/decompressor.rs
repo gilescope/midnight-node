@@ -15,18 +15,18 @@ pub struct Decompressor<'a> {
 
 impl Decompressor<'static> {
     /// Creates a new zstd decompressor.
-    pub fn new() -> io::Result<Self> {
-        Self::with_dictionary(&[])
-    }
+    pub fn new() -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new zstd decompressor, using the given dictionary.
-    pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> {
-        let mut decompressor = Self::default();
+    pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
 
-        decompressor.set_dictionary(dictionary)?;
 
-        Ok(decompressor)
-    }
+
+
+
+}
 }
 
 impl<'a> Decompressor<'a> {
@@ -39,13 +39,13 @@ impl<'a> Decompressor<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut decompressor = Self::default();
+    { unreachable!() 
 
-        decompressor.set_prepared_dictionary(dictionary)?;
 
-        Ok(decompressor)
-    }
+
+
+
+}
 
     /// Changes the dictionary used by this decompressor.
     ///
@@ -53,13 +53,13 @@ impl<'a> Decompressor<'a> {
     ///
     /// Note that using a dictionary means that compression will need to use
     /// the same dictionary.
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> io::Result<()> {
-        self.context
-            .load_dictionary(dictionary)
-            .map_err(map_error_code)?;
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> io::Result<()> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Changes the dictionary used by this decompressor.
     ///
@@ -71,13 +71,13 @@ impl<'a> Decompressor<'a> {
     ) -> io::Result<()>
     where
         'b: 'a,
-    {
-        self.context
-            .ref_ddict(dictionary.as_ddict())
-            .map_err(map_error_code)?;
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Deompress a single block of data to the given destination buffer.
     ///
@@ -87,11 +87,11 @@ impl<'a> Decompressor<'a> {
         &mut self,
         source: &[u8],
         destination: &mut C,
-    ) -> io::Result<usize> {
-        self.context
-            .decompress(destination, source)
-            .map_err(map_error_code)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     /// Decompress a block of data, and return the result in a `Vec<u8>`.
     ///
@@ -101,24 +101,24 @@ impl<'a> Decompressor<'a> {
         &mut self,
         data: &[u8],
         capacity: usize,
-    ) -> io::Result<Vec<u8>> {
-        let capacity =
-            Self::upper_bound(data).unwrap_or(capacity).min(capacity);
-        let mut buffer = Vec::with_capacity(capacity);
-        self.decompress_to_buffer(data, &mut buffer)?;
-        Ok(buffer)
-    }
+    ) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets a decompression parameter for this decompressor.
     pub fn set_parameter(
         &mut self,
         parameter: zstd_safe::DParameter,
-    ) -> io::Result<()> {
-        self.context
-            .set_parameter(parameter)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     crate::decoder_parameters!();
 
@@ -131,21 +131,21 @@ impl<'a> Decompressor<'a> {
     /// Will return `None` if the upper bound cannot be determined or is larger than `usize::MAX`
     ///
     /// Note that unless the `experimental` feature is enabled, this will always return `None`.
-    pub fn upper_bound(_data: &[u8]) -> Option<usize> {
-        #[cfg(feature = "experimental")]
-        {
-            let bound = zstd_safe::decompress_bound(_data).ok()?;
-            bound.try_into().ok()
-        }
-        #[cfg(not(feature = "experimental"))]
-        {
-            None
-        }
-    }
+    pub fn upper_bound(_data: &[u8]) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn _assert_traits() {
-    fn _assert_send<T: Send>(_: T) {}
+fn _assert_traits() { unreachable!() 
 
-    _assert_send(Decompressor::new());
+
+
 }

@@ -24,12 +24,12 @@ where
 pub fn multipeek<I>(iterable: I) -> MultiPeek<I::IntoIter>
 where
     I: IntoIterator,
-{
-    MultiPeek {
-        iter: iterable.into_iter().fuse(),
-        buf: VecDeque::new(),
-        index: 0,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 impl<I> MultiPeek<I>
@@ -37,9 +37,9 @@ where
     I: Iterator,
 {
     /// Reset the peeking “cursor”
-    pub fn reset_peek(&mut self) {
-        self.index = 0;
-    }
+    pub fn reset_peek(&mut self) { unreachable!() 
+
+}
 }
 
 impl<I: Iterator> MultiPeek<I> {
@@ -47,22 +47,22 @@ impl<I: Iterator> MultiPeek<I> {
     /// advance itself. `.peek()` can be called multiple times, to peek
     /// further ahead.
     /// When `.next()` is called, reset the peeking “cursor”.
-    pub fn peek(&mut self) -> Option<&I::Item> {
-        let ret = if self.index < self.buf.len() {
-            Some(&self.buf[self.index])
-        } else {
-            match self.iter.next() {
-                Some(x) => {
-                    self.buf.push_back(x);
-                    Some(&self.buf[self.index])
-                }
-                None => return None,
-            }
-        };
+    pub fn peek(&mut self) -> Option<&I::Item> { unreachable!() 
 
-        self.index += 1;
-        ret
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> PeekingNext for MultiPeek<I>
@@ -72,20 +72,20 @@ where
     fn peeking_next<F>(&mut self, accept: F) -> Option<Self::Item>
     where
         F: FnOnce(&Self::Item) -> bool,
-    {
-        if self.buf.is_empty() {
-            if let Some(r) = self.peek() {
-                if !accept(r) {
-                    return None;
-                }
-            }
-        } else if let Some(r) = self.buf.front() {
-            if !accept(r) {
-                return None;
-            }
-        }
-        self.next()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I> Iterator for MultiPeek<I>
@@ -94,22 +94,22 @@ where
 {
     type Item = I::Item;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        self.index = 0;
-        self.buf.pop_front().or_else(|| self.iter.next())
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        size_hint::add_scalar(self.iter.size_hint(), self.buf.len())
-    }
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     fn fold<B, F>(self, mut init: B, mut f: F) -> B
     where
         F: FnMut(B, Self::Item) -> B,
-    {
-        init = self.buf.into_iter().fold(init, &mut f);
-        self.iter.fold(init, f)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // Same size

@@ -27,79 +27,79 @@ pub struct SequenceOf<T, const N: usize> {
 impl<T, const N: usize> SequenceOf<T, N> {
     /// Create a new [`SequenceOf`].
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            inner: heapless::Vec::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Add an element to this [`SequenceOf`].
     ///
     /// # Errors
     /// If this sequence is overlength.
-    pub fn add(&mut self, element: T) -> Result<(), Error> {
-        self.inner
-            .push(element)
-            .map_err(|_| ErrorKind::Overlength.into())
-    }
+    pub fn add(&mut self, element: T) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// Borrow the elements of this [`SequenceOf`] as a slice.
-    pub fn as_slice(&self) -> &[T] {
-        self.inner.as_slice()
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// Borrow the elements of this [`SequenceOf`] mutably as a slice.
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        self.inner.as_mut_slice()
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+}
 
     /// Get an element of this [`SequenceOf`].
-    pub fn get(&self, index: usize) -> Option<&T> {
-        self.inner.get(index)
-    }
+    pub fn get(&self, index: usize) -> Option<&T> { unreachable!() 
+
+}
 
     /// Extract the inner `heapless::Vec`.
-    pub fn into_inner(self) -> heapless::Vec<T, N> {
-        self.inner
-    }
+    pub fn into_inner(self) -> heapless::Vec<T, N> { unreachable!() 
+
+}
 
     /// Iterate over the elements in this [`SequenceOf`].
-    pub fn iter(&self) -> SequenceOfIter<'_, T> {
-        SequenceOfIter {
-            inner: self.inner.iter(),
-        }
-    }
+    pub fn iter(&self) -> SequenceOfIter<'_, T> { unreachable!() 
+
+
+
+}
 
     /// Is this [`SequenceOf`] empty?
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Number of elements in this [`SequenceOf`].
-    pub fn len(&self) -> usize {
-        self.inner.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<T, const N: usize> AsRef<[T]> for SequenceOf<T, N> {
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<T, const N: usize> AsMut<[T]> for SequenceOf<T, N> {
-    fn as_mut(&mut self) -> &mut [T] {
-        self.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<T, const N: usize> Default for SequenceOf<T, N> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -109,15 +109,15 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> {
-        let mut sequence_of = Self::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> { unreachable!() 
 
-        while !reader.is_finished() {
-            sequence_of.add(T::decode(reader)?)?;
-        }
 
-        Ok(sequence_of)
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -125,18 +125,18 @@ impl<T, const N: usize> EncodeValue for SequenceOf<T, N>
 where
     T: Encode,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        for elem in self.iter() {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -149,9 +149,9 @@ impl<T, const N: usize> ValueOrd for SequenceOf<T, N>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 /// Iterator over the elements of an [`SequenceOf`].
@@ -166,31 +166,31 @@ pub struct SequenceOfIter<'a, T> {
 impl<'a, T: 'a> Iterator for SequenceOfIter<'a, T> {
     type Item = &'a T;
 
-    fn next(&mut self) -> Option<&'a T> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<&'a T> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<'a, T: 'a> ExactSizeIterator for SequenceOfIter<'a, T> {}
 
 impl<T: Encode> EncodeValue for [T] {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        for elem in self {
-            elem.encode(writer)?;
-        }
 
-        Ok(())
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "heapless")]
@@ -200,27 +200,27 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> {
-        let sequence_of = SequenceOf::<T, N>::decode_value(reader, header)?;
-        sequence_of
-            .inner
-            .into_array()
-            .map_err(|_| reader.error(Self::TAG.length_error()).into())
-    }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> EncodeValue for [T; N]
 where
     T: Encode,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        self.as_slice().encode_value(writer)
-    }
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<T, const N: usize> FixedTag for [T; N] {
@@ -231,9 +231,9 @@ impl<T, const N: usize> ValueOrd for [T; N]
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -243,15 +243,15 @@ where
 {
     type Error = T::Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> {
-        let mut sequence_of = Vec::<T>::new();
+    fn decode_value<R: Reader<'a>>(reader: &mut R, _header: Header) -> Result<Self, Self::Error> { unreachable!() 
 
-        while !reader.is_finished() {
-            sequence_of.push(T::decode(reader)?);
-        }
 
-        Ok(sequence_of)
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -259,14 +259,14 @@ impl<T> EncodeValue for Vec<T>
 where
     T: Encode,
 {
-    fn value_len(&self) -> Result<Length, Error> {
-        self.iter()
-            .try_fold(Length::ZERO, |len, elem| len + elem.encoded_len()?)
-    }
+    fn value_len(&self) -> Result<Length, Error> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> {
-        self.as_slice().encode_value(writer)
-    }
+
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -279,9 +279,9 @@ impl<T> ValueOrd for Vec<T>
 where
     T: DerOrd,
 {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> {
-        iter_cmp(self.iter(), other.iter())
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering, Error> { unreachable!() 
+
+}
 }
 
 #[cfg(all(test, feature = "heapless"))]

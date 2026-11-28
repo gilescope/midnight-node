@@ -201,28 +201,28 @@ pub trait RangeStreamOnce: StreamOnce + ResetStream {
     fn uncons_while1<F>(&mut self, mut f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        let mut committed = false;
-        let mut started_at_eoi = true;
-        let result = self.uncons_while(|c| {
-            let ok = f(c);
-            committed |= ok;
-            started_at_eoi = false;
-            ok
-        });
-        if committed {
-            match result {
-                Ok(x) => CommitOk(x),
-                Err(x) => CommitErr(x),
-            }
-        } else if started_at_eoi {
-            PeekErr(Tracked::from(StreamErrorFor::<Self>::end_of_input()))
-        } else {
-            PeekErr(Tracked::from(
-                StreamErrorFor::<Self>::unexpected_static_message(""),
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the distance between `self` and `end`. The returned `usize` must be so that
     ///
@@ -265,17 +265,17 @@ pub fn uncons_range<Input>(
 ) -> ParseResult<Input::Range, <Input as StreamOnce>::Error>
 where
     Input: ?Sized + RangeStream,
-{
-    match input.uncons_range(size) {
-        Err(err) => wrap_stream_error(input, err),
-        Ok(x) => {
-            if size == 0 {
-                PeekOk(x)
-            } else {
-                CommitOk(x)
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]
@@ -301,24 +301,24 @@ where
     F: FnMut(Input::Token) -> bool,
     Input: ?Sized + RangeStream,
     Input::Range: Range,
-{
-    match input.uncons_while(predicate) {
-        Err(err) => wrap_stream_error(input, err),
-        Ok(x) => {
-            if input.is_partial() && input_at_eof(input) {
-                // Partial inputs which encounter end of file must fail to let more input be
-                // retrieved
-                CommitErr(Input::Error::from_error(
-                    input.position(),
-                    StreamError::end_of_input(),
-                ))
-            } else if x.len() == 0 {
-                PeekOk(x)
-            } else {
-                CommitOk(x)
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[inline]
@@ -335,46 +335,46 @@ pub fn uncons_while1<Input, F>(
 where
     F: FnMut(Input::Token) -> bool,
     Input: ?Sized + RangeStream,
-{
-    match input.uncons_while1(predicate) {
-        CommitOk(x) => {
-            if input.is_partial() && input_at_eof(input) {
-                // Partial inputs which encounter end of file must fail to let more input be
-                // retrieved
-                CommitErr(Input::Error::from_error(
-                    input.position(),
-                    StreamError::end_of_input(),
-                ))
-            } else {
-                CommitOk(x)
-            }
-        }
-        PeekErr(_) => {
-            if input.is_partial() && input_at_eof(input) {
-                // Partial inputs which encounter end of file must fail to let more input be
-                // retrieved
-                CommitErr(Input::Error::from_error(
-                    input.position(),
-                    StreamError::end_of_input(),
-                ))
-            } else {
-                PeekErr(Input::Error::empty(input.position()).into())
-            }
-        }
-        CommitErr(err) => {
-            if input.is_partial() && input_at_eof(input) {
-                // Partial inputs which encounter end of file must fail to let more input be
-                // retrieved
-                CommitErr(Input::Error::from_error(
-                    input.position(),
-                    StreamError::end_of_input(),
-                ))
-            } else {
-                wrap_stream_error(input, err)
-            }
-        }
-        PeekOk(_) => unreachable!(),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Trait representing a range of elements.
@@ -384,9 +384,9 @@ pub trait Range {
     fn len(&self) -> usize;
 
     /// Returns `true` if the range does not contain any elements (`Range::len() == 0`)
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, I> StreamOnce for &'a mut I
@@ -400,9 +400,9 @@ where
     type Position = I::Position;
 
     type Error = I::Error;
-    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> {
-        (**self).uncons()
-    }
+    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     fn is_partial(&self) -> bool {
         (**self).is_partial()
@@ -414,9 +414,9 @@ where
     I: Positioned + ?Sized,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        (**self).position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<'a, I> ResetStream for &'a mut I
@@ -429,9 +429,9 @@ where
         (**self).checkpoint()
     }
 
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> {
-        (**self).reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a, I> RangeStreamOnce for &'a mut I
@@ -442,40 +442,40 @@ where
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        (**self).uncons_while(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        (**self).uncons_while1(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        (**self).uncons_range(size)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        (**self).distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        (**self).range()
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<'a, I> Range for &'a mut I
 where
     I: Range + ?Sized,
 {
-    fn len(&self) -> usize {
-        (**self).len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a> StreamOnce for &'a str {
@@ -485,134 +485,134 @@ impl<'a> StreamOnce for &'a str {
     type Error = StringStreamError;
 
     #[inline]
-    fn uncons(&mut self) -> Result<char, StreamErrorFor<Self>> {
-        let mut chars = self.chars();
-        match chars.next() {
-            Some(c) => {
-                *self = chars.as_str();
-                Ok(c)
-            }
-            None => Err(StringStreamError::Eoi),
-        }
-    }
+    fn uncons(&mut self) -> Result<char, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Positioned for &'a str {
     #[inline]
-    fn position(&self) -> Self::Position {
-        PointerOffset::new(self.as_bytes().position().0)
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 #[allow(clippy::while_let_loop)]
 fn str_uncons_while<'a, F>(slice: &mut &'a str, mut chars: Chars<'a>, mut f: F) -> &'a str
 where
     F: FnMut(char) -> bool,
-{
-    let mut last_char_size = 0;
+{ unreachable!() 
 
-    macro_rules! test_next {
-        () => {
-            match chars.next() {
-                Some(c) => {
-                    if !f(c) {
-                        last_char_size = c.len_utf8();
-                        break;
-                    }
-                }
-                None => break,
-            }
-        };
-    }
-    loop {
-        test_next!();
-        test_next!();
-        test_next!();
-        test_next!();
-        test_next!();
-        test_next!();
-        test_next!();
-        test_next!();
-    }
 
-    let len = slice.len() - chars.as_str().len() - last_char_size;
-    let (result, rest) = slice.split_at(len);
-    *slice = rest;
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a> RangeStreamOnce for &'a str {
     fn uncons_while<F>(&mut self, f: F) -> Result<&'a str, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        Ok(str_uncons_while(self, self.chars(), f))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, mut f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        let mut chars = self.chars();
-        match chars.next() {
-            Some(c) => {
-                if !f(c) {
-                    return PeekErr(Tracked::from(StringStreamError::UnexpectedParse));
-                }
-            }
-            None => return PeekErr(Tracked::from(StringStreamError::Eoi)),
-        }
+    { unreachable!() 
 
-        CommitOk(str_uncons_while(self, chars, f))
-    }
 
-    #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<&'a str, StreamErrorFor<Self>> {
-        fn is_char_boundary(s: &str, index: usize) -> bool {
-            if index == s.len() {
-                return true;
-            }
-            match s.as_bytes().get(index) {
-                None => false,
-                Some(b) => !(128..=192).contains(b),
-            }
-        }
-        if size <= self.len() {
-            if is_char_boundary(self, size) {
-                let (result, remaining) = self.split_at(size);
-                *self = remaining;
-                Ok(result)
-            } else {
-                Err(StringStreamError::CharacterBoundary)
-            }
-        } else {
-            Err(StringStreamError::Eoi)
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self) -> usize {
-        self.position().0 - end.position().0
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<&'a str, StreamErrorFor<Self>> { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn distance(&self, end: &Self) -> usize { unreachable!() 
+
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<'a> Range for &'a str {
     #[inline]
-    fn len(&self) -> usize {
-        str::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, T> Range for &'a [T] {
     #[inline]
-    fn len(&self) -> usize {
-        <[T]>::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[repr(usize)]
@@ -625,47 +625,47 @@ fn slice_uncons_while<'a, T, F>(slice: &mut &'a [T], start: UnconsStart, mut f: 
 where
     F: FnMut(T) -> bool,
     T: Clone,
-{
-    let mut i = start as usize;
-    let len = slice.len();
-    // SAFETY: We only call this function with `One` if the slice has length >= 1
-    debug_assert!(len >= i, "");
-    let mut found = false;
+{ unreachable!() 
 
-    macro_rules! check {
-        () => {
-            if !f(unsafe { slice.get_unchecked(i).clone() }) {
-                found = true;
-                break;
-            }
-            i += 1;
-        };
-    }
 
-    // SAFETY: ensures we can access at least 8 elements starting at i, making get_unchecked sound.
-    while len - i >= 8 {
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-    }
 
-    if !found {
-        while let Some(c) = slice.get(i) {
-            if !f(c.clone()) {
-                break;
-            }
-            i += 1;
-        }
-    }
 
-    let (result, remaining) = slice.split_at(i);
-    *slice = remaining;
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, T> RangeStreamOnce for &'a [T]
@@ -673,51 +673,51 @@ where
     T: Clone + PartialEq,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<&'a [T], StreamErrorFor<Self>> {
-        if size <= self.len() {
-            let (result, remaining) = self.split_at(size);
-            *self = remaining;
-            Ok(result)
-        } else {
-            Err(UnexpectedParse::Eoi)
-        }
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<&'a [T], StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<&'a [T], StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        Ok(slice_uncons_while(self, UnconsStart::Zero, f))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, mut f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        match self.first() {
-            Some(c) => {
-                if !f(c.clone()) {
-                    return PeekErr(Tracked::from(UnexpectedParse::Unexpected));
-                }
-            }
-            None => {
-                return PeekErr(Tracked::from(UnexpectedParse::Eoi));
-            }
-        }
+    { unreachable!() 
 
-        CommitOk(slice_uncons_while(self, UnconsStart::One, f))
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self) -> usize {
-        end.len() - self.len()
-    }
+    fn distance(&self, end: &Self) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 impl<'a, T> Positioned for &'a [T]
@@ -725,9 +725,9 @@ where
     T: Clone + PartialEq,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        PointerOffset::new(self.as_ptr() as usize)
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<'a, T> StreamOnce for &'a [T]
@@ -740,15 +740,15 @@ where
     type Error = UnexpectedParse;
 
     #[inline]
-    fn uncons(&mut self) -> Result<T, StreamErrorFor<Self>> {
-        match self.split_first() {
-            Some((first, rest)) => {
-                *self = rest;
-                Ok(first.clone())
-            }
-            None => Err(UnexpectedParse::Eoi),
-        }
-    }
+    fn uncons(&mut self) -> Result<T, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Stream type which indicates that the stream is partial if end of input is reached
@@ -756,9 +756,9 @@ where
 pub struct PartialStream<S>(pub S);
 
 impl<S> From<S> for PartialStream<S> {
-    fn from(t: S) -> Self {
-        PartialStream(t)
-    }
+    fn from(t: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Positioned for PartialStream<S>
@@ -766,9 +766,9 @@ where
     S: Positioned,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        self.0.position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<S> ResetStream for PartialStream<S>
@@ -778,14 +778,14 @@ where
     type Checkpoint = S::Checkpoint;
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.0.checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> {
-        self.0.reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> { unreachable!() 
+
+}
 }
 
 impl<S> StreamOnce for PartialStream<S>
@@ -798,13 +798,13 @@ where
     type Error = S::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> {
-        self.0.uncons()
-    }
+    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        true
-    }
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S> RangeStreamOnce for PartialStream<S>
@@ -812,34 +812,34 @@ where
     S: RangeStreamOnce,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.0.uncons_range(size)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while(f)
-    }
+    { unreachable!() 
+
+}
 
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while1(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.0.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn range(&self) -> Self::Range {
-        self.0.range()
-    }
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 /// Stream type which indicates that the stream is complete if end of input is reached
@@ -851,16 +851,16 @@ where
 pub struct CompleteStream<S>(pub S);
 
 impl<S> From<S> for CompleteStream<S> {
-    fn from(t: S) -> Self {
-        CompleteStream(t)
-    }
+    fn from(t: S) -> Self { unreachable!() 
+
+}
 }
 
 impl<'s, S> From<&'s mut S> for &'s mut CompleteStream<S> {
-    fn from(t: &'s mut S) -> Self {
-        // SAFETY repr(transparent) is specified on CompleteStream
-        unsafe { &mut *(t as *mut S as *mut CompleteStream<S>) }
-    }
+    fn from(t: &'s mut S) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<S> Positioned for CompleteStream<S>
@@ -868,9 +868,9 @@ where
     S: Positioned,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        self.0.position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<S> ResetStream for CompleteStream<S>
@@ -880,14 +880,14 @@ where
     type Checkpoint = S::Checkpoint;
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.0.checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> {
-        self.0.reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> { unreachable!() 
+
+}
 }
 
 impl<S> StreamOnce for CompleteStream<S>
@@ -900,13 +900,13 @@ where
     type Error = S::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> {
-        self.0.uncons()
-    }
+    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        false
-    }
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S> RangeStreamOnce for CompleteStream<S>
@@ -914,34 +914,34 @@ where
     S: RangeStreamOnce,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.0.uncons_range(size)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while(f)
-    }
+    { unreachable!() 
+
+}
 
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while1(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.0.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn range(&self) -> Self::Range {
-        self.0.range()
-    }
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Debug)]
@@ -952,9 +952,9 @@ where
     S: Positioned,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        self.0.position()
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<S> ResetStream for MaybePartialStream<S>
@@ -964,14 +964,14 @@ where
     type Checkpoint = S::Checkpoint;
 
     #[inline]
-    fn checkpoint(&self) -> Self::Checkpoint {
-        self.0.checkpoint()
-    }
+    fn checkpoint(&self) -> Self::Checkpoint { unreachable!() 
+
+}
 
     #[inline]
-    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> {
-        self.0.reset(checkpoint)
-    }
+    fn reset(&mut self, checkpoint: Self::Checkpoint) -> Result<(), S::Error> { unreachable!() 
+
+}
 }
 
 impl<S> StreamOnce for MaybePartialStream<S>
@@ -984,13 +984,13 @@ where
     type Error = S::Error;
 
     #[inline]
-    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> {
-        self.0.uncons()
-    }
+    fn uncons(&mut self) -> Result<S::Token, StreamErrorFor<Self>> { unreachable!() 
 
-    fn is_partial(&self) -> bool {
-        self.1
-    }
+}
+
+    fn is_partial(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S> RangeStreamOnce for MaybePartialStream<S>
@@ -998,34 +998,34 @@ where
     S: RangeStreamOnce,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> {
-        self.0.uncons_range(size)
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<Self::Range, StreamErrorFor<Self>> { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while(f)
-    }
+    { unreachable!() 
+
+}
 
     fn uncons_while1<F>(&mut self, f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        self.0.uncons_while1(f)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self::Checkpoint) -> usize {
-        self.0.distance(end)
-    }
+    fn distance(&self, end: &Self::Checkpoint) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn range(&self) -> Self::Range {
-        self.0.range()
-    }
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 /// Newtype for constructing a stream from a slice where the items in the slice are not copyable.
@@ -1033,9 +1033,9 @@ where
 pub struct SliceStream<'a, T>(pub &'a [T]);
 
 impl<'a, T> Clone for SliceStream<'a, T> {
-    fn clone(&self) -> SliceStream<'a, T> {
-        SliceStream(self.0)
-    }
+    fn clone(&self) -> SliceStream<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> Positioned for SliceStream<'a, T>
@@ -1043,9 +1043,9 @@ where
     T: PartialEq + 'a,
 {
     #[inline]
-    fn position(&self) -> Self::Position {
-        PointerOffset::new(self.0.as_ptr() as usize)
-    }
+    fn position(&self) -> Self::Position { unreachable!() 
+
+}
 }
 
 impl<'a, T> StreamOnce for SliceStream<'a, T>
@@ -1058,61 +1058,61 @@ where
     type Error = UnexpectedParse;
 
     #[inline]
-    fn uncons(&mut self) -> Result<&'a T, StreamErrorFor<Self>> {
-        match self.0.split_first() {
-            Some((first, rest)) => {
-                self.0 = rest;
-                Ok(first)
-            }
-            None => Err(UnexpectedParse::Eoi),
-        }
-    }
+    fn uncons(&mut self) -> Result<&'a T, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 fn slice_uncons_while_ref<'a, T, F>(slice: &mut &'a [T], start: UnconsStart, mut f: F) -> &'a [T]
 where
     F: FnMut(&'a T) -> bool,
-{
-    let mut i = start as usize;
-    let len = slice.len();
-    // SAFETY: We only call this function with `One` if the slice has length >= 1
-    debug_assert!(len >= i, "");
-    let mut found = false;
+{ unreachable!() 
 
-    macro_rules! check {
-        () => {
-            if !f(unsafe { slice.get_unchecked(i) }) {
-                found = true;
-                break;
-            }
-            i += 1;
-        };
-    }
 
-    // SAFETY: ensures we can access at least 8 elements starting at i, making get_unchecked sound.
-    while len - i >= 8 {
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-        check!();
-    }
 
-    if !found {
-        while let Some(c) = slice.get(i) {
-            if !f(c) {
-                break;
-            }
-            i += 1;
-        }
-    }
 
-    let (result, remaining) = slice.split_at(i);
-    *slice = remaining;
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<'a, T> RangeStreamOnce for SliceStream<'a, T>
@@ -1120,49 +1120,49 @@ where
     T: PartialEq + 'a,
 {
     #[inline]
-    fn uncons_range(&mut self, size: usize) -> Result<&'a [T], StreamErrorFor<Self>> {
-        if size <= self.0.len() {
-            let (range, rest) = self.0.split_at(size);
-            self.0 = rest;
-            Ok(range)
-        } else {
-            Err(UnexpectedParse::Eoi)
-        }
-    }
+    fn uncons_range(&mut self, size: usize) -> Result<&'a [T], StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn uncons_while<F>(&mut self, f: F) -> Result<&'a [T], StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        Ok(slice_uncons_while_ref(&mut self.0, UnconsStart::Zero, f))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn uncons_while1<F>(&mut self, mut f: F) -> ParseResult<Self::Range, StreamErrorFor<Self>>
     where
         F: FnMut(Self::Token) -> bool,
-    {
-        match self.0.first() {
-            Some(c) => {
-                if !f(c) {
-                    return PeekErr(Tracked::from(UnexpectedParse::Unexpected));
-                }
-            }
-            None => return PeekErr(Tracked::from(UnexpectedParse::Eoi)),
-        }
+    { unreachable!() 
 
-        CommitOk(slice_uncons_while_ref(&mut self.0, UnconsStart::One, f))
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn distance(&self, end: &Self) -> usize {
-        end.0.len() - self.0.len()
-    }
+    fn distance(&self, end: &Self) -> usize { unreachable!() 
 
-    fn range(&self) -> Self::Range {
-        self.0
-    }
+}
+
+    fn range(&self) -> Self::Range { unreachable!() 
+
+}
 }
 
 /// Wrapper around iterators which allows them to be treated as a stream.
@@ -1181,9 +1181,9 @@ where
     pub fn new<T>(iter: T) -> IteratorStream<Input>
     where
         T: IntoIterator<IntoIter = Input, Item = Input::Item>,
-    {
-        IteratorStream(iter.into_iter())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<Input> Iterator for IteratorStream<Input>
@@ -1191,9 +1191,9 @@ where
     Input: Iterator,
 {
     type Item = Input::Item;
-    fn next(&mut self) -> Option<Input::Item> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<Input::Item> { unreachable!() 
+
+}
 }
 
 impl<Input: Iterator> StreamOnce for IteratorStream<Input>
@@ -1206,76 +1206,76 @@ where
     type Error = UnexpectedParse;
 
     #[inline]
-    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> {
-        match self.next() {
-            Some(x) => Ok(x),
-            None => Err(UnexpectedParse::Eoi),
-        }
-    }
+    fn uncons(&mut self) -> Result<Self::Token, StreamErrorFor<Self>> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Newtype around a pointer offset into a slice stream (`&[T]`/`&str`).
 pub struct PointerOffset<T: ?Sized>(pub usize, PhantomData<T>);
 
 impl<T: ?Sized> Clone for PointerOffset<T> {
-    fn clone(&self) -> Self {
-        PointerOffset::new(self.0)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Copy for PointerOffset<T> {}
 
 impl<T: ?Sized> Default for PointerOffset<T> {
-    fn default() -> Self {
-        PointerOffset::new(0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> PartialEq for PointerOffset<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.0 == other.0
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Eq for PointerOffset<T> {}
 
 impl<T: ?Sized> PartialOrd for PointerOffset<T> {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.0.partial_cmp(&other.0)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Ord for PointerOffset<T> {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.0.cmp(&other.0)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for PointerOffset<T>
 where
     T: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for PointerOffset<T>
 where
     T: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "PointerOffset({:?})", self.0 as *const ())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> PointerOffset<T>
 where
     T: ?Sized,
 {
-    pub fn new(offset: usize) -> Self {
-        PointerOffset(offset, PhantomData)
-    }
+    pub fn new(offset: usize) -> Self { unreachable!() 
+
+}
 
     /// Converts the pointer-based position into an indexed position.
     ///
@@ -1289,10 +1289,10 @@ where
     /// assert_eq!(err.map_position(|p| p.translate_position(text)).position, 0);
     /// # }
     /// ```
-    pub fn translate_position(mut self, initial_slice: &T) -> usize {
-        self.0 -= initial_slice as *const T as *const () as usize;
-        self.0
-    }
+    pub fn translate_position(mut self, initial_slice: &T) -> usize { unreachable!() 
+
+
+}
 }
 
 /// Decodes `input` using `parser`.
@@ -1311,24 +1311,24 @@ pub fn decode<Input, P>(
 where
     P: Parser<Input>,
     Input: RangeStream,
-{
-    let start = input.checkpoint();
-    match parser.parse_with_state(input, partial_state) {
-        Ok(message) => Ok((Some(message), input.distance(&start))),
-        Err(err) => {
-            if err.is_unexpected_end_of_input() {
-                if input.is_partial() {
-                    // The parser expected more input to parse and input is partial, return `None`
-                    // as we did not finish and also return how much may be removed from the stream
-                    Ok((None, input.distance(&start)))
-                } else {
-                    Err(err)
-                }
-            } else {
-                Err(err)
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decodes `input` using `parser`. Like `decode` but works directly in both
@@ -1350,28 +1350,28 @@ pub fn decode_tokio<Input, P>(
 where
     P: Parser<Input>,
     Input: RangeStream,
-{
-    let start = input.checkpoint();
-    match parser.parse_with_state(input, partial_state) {
-        Ok(message) => Ok((Some(message), input.distance(&start))),
-        Err(err) => {
-            if err.is_unexpected_end_of_input() {
-                if input.is_partial() {
-                    // The parser expected more input to parse and input is partial, return `None`
-                    // as we did not finish and also return how much may be removed from the stream
-                    Ok((None, input.distance(&start)))
-                } else if input_at_eof(input) && input.distance(&start) == 0 {
-                    // We are at eof and the input is empty, return None to indicate that we are
-                    // done
-                    Ok((None, 0))
-                } else {
-                    Err(err)
-                }
-            } else {
-                Err(err)
-            }
-        }
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parses an instance of `std::io::Read` as a `&[u8]` without reading the entire file into
@@ -1850,16 +1850,16 @@ macro_rules! decode_tokio {
 pub fn call_with2<F, A, B, R>(a: A, b: B, f: F) -> R
 where
     F: FnOnce(A, B) -> R,
-{
-    f(a, b)
+{ unreachable!() 
+
 }
 
 #[doc(hidden)]
 pub fn call_with<F, A, R>(a: A, f: F) -> R
 where
     F: FnOnce(A) -> R,
-{
-    f(a)
+{ unreachable!() 
+
 }
 
 #[cfg(test)]

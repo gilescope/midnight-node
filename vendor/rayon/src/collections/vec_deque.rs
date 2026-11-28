@@ -22,11 +22,11 @@ impl<T: Send> IntoParallelIterator for VecDeque<T> {
     type Item = T;
     type Iter = IntoIter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        // NOTE: requires data movement if the deque doesn't start at offset 0.
-        let inner = Vec::from(self).into_par_iter();
-        IntoIter { inner }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -41,23 +41,23 @@ pub struct Iter<'a, T> {
 }
 
 impl<T> Clone for Iter<'_, T> {
-    fn clone(&self) -> Self {
-        Iter {
-            inner: self.inner.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Sync> IntoParallelIterator for &'a VecDeque<T> {
     type Item = &'a T;
     type Iter = Iter<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        let (a, b) = self.as_slices();
-        Iter {
-            inner: a.into_par_iter().chain(b),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -75,12 +75,12 @@ impl<'a, T: Send> IntoParallelIterator for &'a mut VecDeque<T> {
     type Item = &'a mut T;
     type Iter = IterMut<'a, T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        let (a, b) = self.as_mut_slices();
-        IterMut {
-            inner: a.into_par_iter().chain(b),
-        }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+
+
+
+}
 }
 
 delegate_indexed_iterator! {
@@ -101,13 +101,13 @@ impl<'a, T: Send> ParallelDrainRange<usize> for &'a mut VecDeque<T> {
     type Iter = Drain<'a, T>;
     type Item = T;
 
-    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter {
-        Drain {
-            orig_len: self.len(),
-            range: simplify_range(range, self.len()),
-            deque: self,
-        }
-    }
+    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Send> ParallelIterator for Drain<'_, T> {
@@ -116,44 +116,44 @@ impl<T: Send> ParallelIterator for Drain<'_, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for Drain<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.range.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        // NOTE: requires data movement if the deque doesn't start at offset 0.
-        super::DrainGuard::new(self.deque)
-            .par_drain(self.range.clone())
-            .with_producer(callback)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Drop for Drain<'_, T> {
-    fn drop(&mut self) {
-        if self.deque.len() != self.orig_len - self.range.len() {
-            // We must not have produced, so just call a normal drain to remove the items.
-            assert_eq!(self.deque.len(), self.orig_len);
-            self.deque.drain(self.range.clone());
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+}
 }

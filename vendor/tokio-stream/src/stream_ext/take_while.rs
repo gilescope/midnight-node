@@ -20,22 +20,22 @@ impl<St, F> fmt::Debug for TakeWhile<St, F>
 where
     St: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TakeWhile")
-            .field("stream", &self.stream)
-            .field("done", &self.done)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<St, F> TakeWhile<St, F> {
-    pub(super) fn new(stream: St, predicate: F) -> Self {
-        Self {
-            stream,
-            predicate,
-            done: false,
-        }
-    }
+    pub(super) fn new(stream: St, predicate: F) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<St, F> Stream for TakeWhile<St, F>
@@ -45,35 +45,35 @@ where
 {
     type Item = St::Item;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        if !*self.as_mut().project().done {
-            self.as_mut().project().stream.poll_next(cx).map(|ready| {
-                let ready = ready.and_then(|item| {
-                    if !(self.as_mut().project().predicate)(&item) {
-                        None
-                    } else {
-                        Some(item)
-                    }
-                });
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-                if ready.is_none() {
-                    *self.as_mut().project().done = true;
-                }
 
-                ready
-            })
-        } else {
-            Poll::Ready(None)
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.done {
-            return (0, Some(0));
-        }
 
-        let (_, upper) = self.stream.size_hint();
 
-        (0, upper)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }

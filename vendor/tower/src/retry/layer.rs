@@ -20,8 +20,8 @@ where
 {
     type Service = Retry<P, S>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        let policy = self.policy.clone();
-        Retry::new(policy, service)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+
+}
 }

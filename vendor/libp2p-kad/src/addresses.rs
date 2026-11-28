@@ -49,9 +49,9 @@ impl Addresses {
     }
 
     /// Returns the number of addresses in the list.
-    pub fn len(&self) -> usize {
-        self.addrs.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Converts the addresses into a `Vec`.
     pub fn into_vec(self) -> Vec<Multiaddr> {
@@ -110,9 +110,9 @@ impl Addresses {
 }
 
 impl fmt::Debug for Addresses {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self.addrs.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

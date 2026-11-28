@@ -12,52 +12,52 @@ pub(crate) struct Blake2bWord(pub u64);
 impl Blake2bWord {
     /// Creates a new [Blake2bWord] element. When the Blake2bWord is created, it is constrained to be in the
     /// range [0, 2^64 - 1].
-    pub(crate) fn new_from_field<F: PrimeField>(field: F) -> Self {
-        let bi_v = get_word_biguint_from_le_field(field);
-        #[cfg(not(test))]
-        assert!(bi_v <= BigUint::from((1u128 << 64) - 1));
-        let mut bytes = bi_v.to_bytes_le();
-        bytes.resize(8, 0);
-        u64::from_le_bytes(bytes.try_into().unwrap()).into()
-    }
+    pub(crate) fn new_from_field<F: PrimeField>(field: F) -> Self { unreachable!() 
 
-    pub(crate) fn to_le_bytes(self) -> [u8; 8] {
-        self.0.to_le_bytes()
-    }
+
+
+
+
+
+}
+
+    pub(crate) fn to_le_bytes(self) -> [u8; 8] { unreachable!() 
+
+}
 }
 
 impl BitXor for Blake2bWord {
     type Output = Self;
-    fn bitxor(self, rhs: Self) -> Self::Output {
-        Self(self.0 ^ rhs.0)
-    }
+    fn bitxor(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Sub for Blake2bWord {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self::Output {
-        Self(self.0 - rhs.0)
-    }
+    fn sub(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl From<u64> for Blake2bWord {
     /// An u64 has a trivial conversion into a [Blake2bWord]
-    fn from(value: u64) -> Self {
-        Blake2bWord(value)
-    }
+    fn from(value: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl<F: PrimeField> From<AssignedCell<Blake2bWord, F>> for AssignedBlake2bWord<F> {
-    fn from(value: AssignedCell<Blake2bWord, F>) -> Self {
-        Self(value)
-    }
+    fn from(value: AssignedCell<Blake2bWord, F>) -> Self { unreachable!() 
+
+}
 }
 
 /// Allows us to call the .assign_advice() method of the region with an Blake2bWord as its value
 impl<F: PrimeField> From<&Blake2bWord> for Rational<F> {
-    fn from(value: &Blake2bWord) -> Self {
-        Self::Trivial(F::from(value.0))
-    }
+    fn from(value: &Blake2bWord) -> Self { unreachable!() 
+
+}
 }
 
 /// This wrapper type on `AssignedCell<Blake2bWord, F>` is designed to enforce type safety
@@ -75,10 +75,10 @@ impl<F: PrimeField> AssignedBlake2bWord<F> {
         column: Column<Advice>,
         offset: usize,
         annotation: &str,
-    ) -> Result<Self, Error> {
-        let result = self.0.copy_advice(|| annotation, region, column, offset)?;
-        Ok(Self(result))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+}
 
     /// Method that assigns a fixed word in the trace. It's safe to use because it's a constant,
     /// therefore it's constrained to a fixed value known by everyone.
@@ -88,11 +88,11 @@ impl<F: PrimeField> AssignedBlake2bWord<F> {
         column: Column<Advice>,
         offset: usize,
         word_value: Blake2bWord,
-    ) -> Result<Self, Error> {
-        let result =
-            region.assign_advice_from_constant(|| annotation, column, offset, word_value)?;
-        Ok(Self(result))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Given a value that contains a field element, this method converts it into a Blake2bWord and
     /// assigns the value into a cell. The word is range-checked both in circuit-building
@@ -106,12 +106,12 @@ impl<F: PrimeField> AssignedBlake2bWord<F> {
         column: Column<Advice>,
         offset: usize,
         value: Value<F>,
-    ) -> Result<Self, Error> {
-        // Check value is in range
-        let word_value = value.map(|v| Blake2bWord::new_from_field(v));
-        // Create AssignedCell with the same value but different type
-        Self::assign_advice_word(region, annotation, column, offset, word_value)
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Given a value that contains a Blake2bWord, this method assigns the value into a cell
     pub(crate) fn assign_advice_word(
@@ -120,15 +120,15 @@ impl<F: PrimeField> AssignedBlake2bWord<F> {
         column: Column<Advice>,
         offset: usize,
         word_value: Value<Blake2bWord>,
-    ) -> Result<Self, Error> {
-        Ok(Self(region.assign_advice(|| annotation, column, offset, || word_value)?))
-    }
+    ) -> Result<Self, Error> { unreachable!() 
 
-    pub(crate) fn value(&self) -> Value<Blake2bWord> {
-        self.0.value().cloned()
-    }
+}
 
-    pub(crate) fn cell(&self) -> Cell {
-        self.0.cell()
-    }
+    pub(crate) fn value(&self) -> Value<Blake2bWord> { unreachable!() 
+
+}
+
+    pub(crate) fn cell(&self) -> Cell { unreachable!() 
+
+}
 }

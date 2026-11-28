@@ -34,33 +34,33 @@ impl<T> Deref for Sp<T> {
 }
 
 impl<T> DerefMut for Sp<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.val
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl From<Ident> for Sp<String> {
-    fn from(ident: Ident) -> Self {
-        Sp {
-            val: ident.to_string(),
-            span: ident.span(),
-        }
-    }
+    fn from(ident: Ident) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<LitStr> for Sp<String> {
-    fn from(lit: LitStr) -> Self {
-        Sp {
-            val: lit.value(),
-            span: lit.span(),
-        }
-    }
+    fn from(lit: LitStr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> From<Sp<&'a str>> for Sp<String> {
-    fn from(sp: Sp<&'a str>) -> Self {
-        Sp::new(sp.val.into(), sp.span)
-    }
+    fn from(sp: Sp<&'a str>) -> Self { unreachable!() 
+
+}
 }
 
 impl<U, T: PartialEq<U>> PartialEq<U> for Sp<T> {
@@ -70,20 +70,20 @@ impl<U, T: PartialEq<U>> PartialEq<U> for Sp<T> {
 }
 
 impl<T: AsRef<str>> AsRef<str> for Sp<T> {
-    fn as_ref(&self) -> &str {
-        self.val.as_ref()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<T: ToTokens> ToTokens for Sp<T> {
-    fn to_tokens(&self, stream: &mut TokenStream) {
-        // this is the simplest way out of correct ones to change span on
-        // arbitrary token tree I could come up with
-        let tt = self.val.to_token_stream().into_iter().map(|mut tt| {
-            tt.set_span(self.span);
-            tt
-        });
+    fn to_tokens(&self, stream: &mut TokenStream) { unreachable!() 
 
-        stream.extend(tt);
-    }
+
+
+
+
+
+
+
+}
 }

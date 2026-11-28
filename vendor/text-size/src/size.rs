@@ -157,9 +157,9 @@ where
     TextSize: Sub<S, Output = TextSize>,
 {
     #[inline]
-    fn sub_assign(&mut self, rhs: S) {
-        *self = *self - rhs
-    }
+    fn sub_assign(&mut self, rhs: S) { unreachable!() 
+
+}
 }
 
 impl<A> iter::Sum<A> for TextSize
@@ -167,7 +167,7 @@ where
     TextSize: Add<A, Output = TextSize>,
 {
     #[inline]
-    fn sum<I: Iterator<Item = A>>(iter: I) -> TextSize {
-        iter.fold(0.into(), Add::add)
-    }
+    fn sum<I: Iterator<Item = A>>(iter: I) -> TextSize { unreachable!() 
+
+}
 }

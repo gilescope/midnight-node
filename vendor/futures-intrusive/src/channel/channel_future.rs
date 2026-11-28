@@ -18,20 +18,20 @@ pub enum CloseStatus {
 
 impl CloseStatus {
     /// Returns whether the value is the `NewlyClosed` variant.
-    pub fn is_newly_closed(self) -> bool {
-        match self {
-            Self::NewlyClosed => true,
-            _ => false,
-        }
-    }
+    pub fn is_newly_closed(self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns whether the value is the `AlreadyClosed` variant.
-    pub fn is_already_closed(self) -> bool {
-        match self {
-            Self::AlreadyClosed => true,
-            _ => false,
-        }
-    }
+    pub fn is_already_closed(self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 /// Tracks how the future had interacted with the channel
@@ -58,12 +58,12 @@ pub struct RecvWaitQueueEntry {
 
 impl RecvWaitQueueEntry {
     /// Creates a new RecvWaitQueueEntry
-    pub fn new() -> RecvWaitQueueEntry {
-        RecvWaitQueueEntry {
-            task: None,
-            state: RecvPollState::Unregistered,
-        }
-    }
+    pub fn new() -> RecvWaitQueueEntry { unreachable!() 
+
+
+
+
+}
 }
 
 /// Tracks how the future had interacted with the channel
@@ -92,23 +92,23 @@ impl<T> core::fmt::Debug for SendWaitQueueEntry<T> {
     fn fmt(
         &self,
         fmt: &mut core::fmt::Formatter<'_>,
-    ) -> core::result::Result<(), core::fmt::Error> {
-        fmt.debug_struct("SendWaitQueueEntry")
-            .field("task", &self.task)
-            .field("state", &self.state)
-            .finish()
-    }
+    ) -> core::result::Result<(), core::fmt::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> SendWaitQueueEntry<T> {
     /// Creates a new SendWaitQueueEntry
-    pub fn new(value: T) -> SendWaitQueueEntry<T> {
-        SendWaitQueueEntry {
-            task: None,
-            state: SendPollState::Unregistered,
-            value: Some(value),
-        }
-    }
+    pub fn new(value: T) -> SendWaitQueueEntry<T> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Adapter trait that allows Futures to generically interact with Channel
@@ -167,55 +167,55 @@ unsafe impl<'a, MutexType: Sync, T: Send> Send
 impl<'a, MutexType, T> core::fmt::Debug
     for ChannelReceiveFuture<'a, MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ChannelReceiveFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T> Future for ChannelReceiveFuture<'a, MutexType, T> {
     type Output = Option<T>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T>> {
-        // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-        // However this didn't seem to work for some borrow checker reasons
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<T>> { unreachable!() 
 
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside ChannelReceiveFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut ChannelReceiveFuture<MutexType, T> =
-            unsafe { Pin::get_unchecked_mut(self) };
 
-        let channel = mut_self
-            .channel
-            .expect("polled ChannelReceiveFuture after completion");
 
-        let poll_res =
-            unsafe { channel.receive_or_register(&mut mut_self.wait_node, cx) };
 
-        if poll_res.is_ready() {
-            // A value was available
-            mut_self.channel = None;
-        }
 
-        poll_res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType, T> FusedFuture for ChannelReceiveFuture<'a, MutexType, T> {
-    fn is_terminated(&self) -> bool {
-        self.channel.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T> Drop for ChannelReceiveFuture<'a, MutexType, T> {
-    fn drop(&mut self) {
-        // If this ChannelReceiveFuture has been polled and it was added to the
-        // wait queue at the channel, it must be removed before dropping.
-        // Otherwise the channel would access invalid memory.
-        if let Some(channel) = self.channel {
-            channel.remove_receive_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A Future that is returned by the `send` function on a channel.
@@ -244,23 +244,23 @@ unsafe impl<'a, MutexType: Sync, T: Send> Send
 impl<'a, MutexType, T> core::fmt::Debug
     for ChannelSendFuture<'a, MutexType, T>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("ChannelSendFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T> ChannelSendFuture<'a, MutexType, T> {
     /// Tries to cancel the ongoing send operation
-    pub fn cancel(&mut self) -> Option<T> {
-        let channel = self.channel.take();
-        match channel {
-            None => None,
-            Some(channel) => {
-                channel.remove_send_waiter(&mut self.wait_node);
-                self.wait_node.value.take()
-            }
-        }
-    }
+    pub fn cancel(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType, T> Future for ChannelSendFuture<'a, MutexType, T> {
@@ -269,55 +269,55 @@ impl<'a, MutexType, T> Future for ChannelSendFuture<'a, MutexType, T> {
     fn poll(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<Result<(), ChannelSendError<T>>> {
-        // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-        // However this didn't seem to work for some borrow checker reasons
+    ) -> Poll<Result<(), ChannelSendError<T>>> { unreachable!() 
 
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside ChannelSendFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut ChannelSendFuture<MutexType, T> =
-            unsafe { Pin::get_unchecked_mut(self) };
 
-        let channel = mut_self
-            .channel
-            .expect("polled ChannelSendFuture after completion");
 
-        let send_res =
-            unsafe { channel.send_or_register(&mut mut_self.wait_node, cx) };
 
-        match send_res.0 {
-            Poll::Ready(()) => {
-                // Value has been transmitted or channel was closed
-                mut_self.channel = None;
-                match send_res.1 {
-                    Some(v) => {
-                        // Channel must have been closed
-                        Poll::Ready(Err(ChannelSendError(v)))
-                    }
-                    None => Poll::Ready(Ok(())),
-                }
-            }
-            Poll::Pending => Poll::Pending,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType, T> FusedFuture for ChannelSendFuture<'a, MutexType, T> {
-    fn is_terminated(&self) -> bool {
-        self.channel.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType, T> Drop for ChannelSendFuture<'a, MutexType, T> {
-    fn drop(&mut self) {
-        // If this ChannelSendFuture has been polled and it was added to the
-        // wait queue at the channel, it must be removed before dropping.
-        // Otherwise the channel would access invalid memory.
-        if let Some(channel) = self.channel {
-            channel.remove_send_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -352,9 +352,9 @@ mod if_alloc {
         }
 
         impl<MutexType, T> core::fmt::Debug for ChannelReceiveFuture<MutexType, T> {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("ChannelReceiveFuture").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Future for ChannelReceiveFuture<MutexType, T> {
@@ -363,51 +363,51 @@ mod if_alloc {
             fn poll(
                 self: Pin<&mut Self>,
                 cx: &mut Context<'_>,
-            ) -> Poll<Option<T>> {
-                // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-                // However this didn't seem to work for some borrow checker reasons
+            ) -> Poll<Option<T>> { unreachable!() 
 
-                // Safety: The next operations are safe, because Pin promises us that
-                // the address of the wait queue entry inside ChannelReceiveFuture is stable,
-                // and we don't move any fields inside the future until it gets dropped.
-                let mut_self: &mut ChannelReceiveFuture<MutexType, T> =
-                    unsafe { Pin::get_unchecked_mut(self) };
 
-                let channel = mut_self
-                    .channel
-                    .take()
-                    .expect("polled ChannelReceiveFuture after completion");
 
-                let poll_res = unsafe {
-                    channel.receive_or_register(&mut mut_self.wait_node, cx)
-                };
 
-                if poll_res.is_ready() {
-                    // A value was available
-                    mut_self.channel = None;
-                } else {
-                    mut_self.channel = Some(channel)
-                }
 
-                poll_res
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> FusedFuture for ChannelReceiveFuture<MutexType, T> {
-            fn is_terminated(&self) -> bool {
-                self.channel.is_none()
-            }
+            fn is_terminated(&self) -> bool { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Drop for ChannelReceiveFuture<MutexType, T> {
-            fn drop(&mut self) {
-                // If this ChannelReceiveFuture has been polled and it was added to the
-                // wait queue at the channel, it must be removed before dropping.
-                // Otherwise the channel would access invalid memory.
-                if let Some(channel) = &self.channel {
-                    channel.remove_receive_waiter(&mut self.wait_node);
-                }
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
         }
 
         /// A Future that is returned by the `send` function on a channel.
@@ -429,16 +429,16 @@ mod if_alloc {
 
         impl<MutexType, T> ChannelSendFuture<MutexType, T> {
             /// Tries to cancel the ongoing send operation
-            pub fn cancel(&mut self) -> Option<T> {
-                let channel = self.channel.take();
-                match channel {
-                    None => None,
-                    Some(channel) => {
-                        channel.remove_send_waiter(&mut self.wait_node);
-                        self.wait_node.value.take()
-                    }
-                }
-            }
+            pub fn cancel(&mut self) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
 
         // Safety: Channel futures can be sent between threads as long as the underlying
@@ -447,9 +447,9 @@ mod if_alloc {
         unsafe impl<MutexType: Sync, T: Send> Send for ChannelSendFuture<MutexType, T> {}
 
         impl<MutexType, T> core::fmt::Debug for ChannelSendFuture<MutexType, T> {
-            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-                f.debug_struct("ChannelSendFuture").finish()
-            }
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Future for ChannelSendFuture<MutexType, T> {
@@ -458,59 +458,59 @@ mod if_alloc {
             fn poll(
                 self: Pin<&mut Self>,
                 cx: &mut Context<'_>,
-            ) -> Poll<Result<(), ChannelSendError<T>>> {
-                // It might be possible to use Pin::map_unchecked here instead of the two unsafe APIs.
-                // However this didn't seem to work for some borrow checker reasons
+            ) -> Poll<Result<(), ChannelSendError<T>>> { unreachable!() 
 
-                // Safety: The next operations are safe, because Pin promises us that
-                // the address of the wait queue entry inside ChannelSendFuture is stable,
-                // and we don't move any fields inside the future until it gets dropped.
-                let mut_self: &mut ChannelSendFuture<MutexType, T> =
-                    unsafe { Pin::get_unchecked_mut(self) };
 
-                let channel = mut_self
-                    .channel
-                    .take()
-                    .expect("polled ChannelSendFuture after completion");
 
-                let send_res = unsafe {
-                    channel.send_or_register(&mut mut_self.wait_node, cx)
-                };
 
-                match send_res.0 {
-                    Poll::Ready(()) => {
-                        // Value has been transmitted or channel was closed
-                        match send_res.1 {
-                            Some(v) => {
-                                // Channel must have been closed
-                                Poll::Ready(Err(ChannelSendError(v)))
-                            }
-                            None => Poll::Ready(Ok(())),
-                        }
-                    }
-                    Poll::Pending => {
-                        mut_self.channel = Some(channel);
-                        Poll::Pending
-                    }
-                }
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         }
 
         impl<MutexType, T> FusedFuture for ChannelSendFuture<MutexType, T> {
-            fn is_terminated(&self) -> bool {
-                self.channel.is_none()
-            }
+            fn is_terminated(&self) -> bool { unreachable!() 
+
+}
         }
 
         impl<MutexType, T> Drop for ChannelSendFuture<MutexType, T> {
-            fn drop(&mut self) {
-                // If this ChannelSendFuture has been polled and it was added to the
-                // wait queue at the channel, it must be removed before dropping.
-                // Otherwise the channel would access invalid memory.
-                if let Some(channel) = &self.channel {
-                    channel.remove_send_waiter(&mut self.wait_node);
-                }
-            }
+            fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+}
         }
     }
 }

@@ -26,21 +26,21 @@ forward_impl!(Map<String, Value> => BTreeMap<String, Value>);
 impl JsonSchema for Number {
     no_ref_schema!();
 
-    fn schema_name() -> String {
-        "Number".to_owned()
-    }
+    fn schema_name() -> String { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Borrowed("Number")
-    }
+}
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        SchemaObject {
-            instance_type: Some(InstanceType::Number.into()),
-            ..Default::default()
-        }
-        .into()
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "raw_value")]

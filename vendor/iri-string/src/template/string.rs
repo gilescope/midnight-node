@@ -102,9 +102,9 @@ impl UriTemplateStr {
     /// # Ok::<_, Error>(())
     /// ```
     #[inline]
-    pub fn new(s: &str) -> Result<&Self, Error> {
-        TryFrom::try_from(s)
-    }
+    pub fn new(s: &str) -> Result<&Self, Error> { unreachable!() 
+
+}
 
     /// Creates a new string without validation.
     ///
@@ -118,11 +118,11 @@ impl UriTemplateStr {
     /// function itself may result in undefined behavior.
     #[inline]
     #[must_use]
-    pub unsafe fn new_unchecked(s: &str) -> &Self {
-        // SAFETY: `new_unchecked` requires the same precondition
-        // as `new_always_unchecked`.
-        unsafe { Self::new_always_unchecked(s) }
-    }
+    pub unsafe fn new_unchecked(s: &str) -> &Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new string without any validation.
     ///
@@ -135,17 +135,17 @@ impl UriTemplateStr {
     /// The given string must be valid.
     #[inline]
     #[must_use]
-    unsafe fn new_always_unchecked(s: &str) -> &Self {
-        // SAFETY: the cast is safe since `Self` type has `repr(transparent)`
-        // attribute and the content is guaranteed as valid by the
-        // precondition of the function.
-        unsafe { &*(s as *const str as *const Self) }
-    }
+    unsafe fn new_always_unchecked(s: &str) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Checks if the given string content is valid as `Self`.
-    pub(super) fn validate(s: &str) -> Result<(), Error> {
-        validate_template_str(s)
-    }
+    pub(super) fn validate(s: &str) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Returns the template as a plain `&str`.
     ///
@@ -161,9 +161,9 @@ impl UriTemplateStr {
     /// ```
     #[inline]
     #[must_use]
-    pub fn as_str(&self) -> &str {
-        self.as_ref()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the template string length.
     ///
@@ -179,9 +179,9 @@ impl UriTemplateStr {
     /// ```
     #[inline]
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns whether the string is empty.
     ///
@@ -200,9 +200,9 @@ impl UriTemplateStr {
     /// ```
     #[inline]
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.as_str().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl UriTemplateStr {
@@ -262,9 +262,9 @@ impl UriTemplateStr {
     pub fn expand<'a, S: Spec, C: Context>(
         &'a self,
         context: &'a C,
-    ) -> Result<Expanded<'a, S, C>, Error> {
-        Expanded::new(self, context)
-    }
+    ) -> Result<Expanded<'a, S, C>, Error> { unreachable!() 
+
+}
 
     /// Expands the template with the given dynamic context.
     ///
@@ -281,9 +281,9 @@ impl UriTemplateStr {
         &self,
         writer: &mut W,
         context: &mut C,
-    ) -> Result<(), Error> {
-        expand_whole_dynamic::<S, _, _>(self, writer, context)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+}
 
     /// Expands the template into a string, with the given dynamic context.
     ///
@@ -359,11 +359,11 @@ impl UriTemplateStr {
     pub fn expand_dynamic_to_string<S: Spec, C: DynamicContext>(
         &self,
         context: &mut C,
-    ) -> Result<String, Error> {
-        let mut buf = String::new();
-        expand_whole_dynamic::<S, _, _>(self, &mut buf, context)?;
-        Ok(buf)
-    }
+    ) -> Result<String, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns an iterator of variables in the template.
     ///
@@ -383,117 +383,117 @@ impl UriTemplateStr {
     /// ```
     #[inline]
     #[must_use]
-    pub fn variables(&self) -> UriTemplateVariables<'_> {
-        UriTemplateVariables::new(self)
-    }
+    pub fn variables(&self) -> UriTemplateVariables<'_> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for UriTemplateStr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("UriTemplateStr").field(&&self.inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for UriTemplateStr {
     #[inline]
-    fn as_ref(&self) -> &str {
-        &self.inner
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl AsRef<UriTemplateStr> for UriTemplateStr {
     #[inline]
-    fn as_ref(&self) -> &UriTemplateStr {
-        self
-    }
+    fn as_ref(&self) -> &UriTemplateStr { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a> From<&'a UriTemplateStr> for Cow<'a, UriTemplateStr> {
     #[inline]
-    fn from(s: &'a UriTemplateStr) -> Self {
-        Cow::Borrowed(s)
-    }
+    fn from(s: &'a UriTemplateStr) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<&UriTemplateStr> for Arc<UriTemplateStr> {
-    fn from(s: &UriTemplateStr) -> Self {
-        let inner: &str = s.as_str();
-        let buf = Arc::<str>::from(inner);
-        // SAFETY: `UriTemplateStr` has `repr(transparent)` attribute, so
-        // the memory layouts of `Arc<str>` and `Arc<UriTemplateStr>` are
-        // compatible.
-        unsafe {
-            let raw: *const str = Arc::into_raw(buf);
-            Self::from_raw(raw as *const UriTemplateStr)
-        }
-    }
+    fn from(s: &UriTemplateStr) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<&UriTemplateStr> for Box<UriTemplateStr> {
-    fn from(s: &UriTemplateStr) -> Self {
-        let inner: &str = s.as_str();
-        let buf = Box::<str>::from(inner);
-        // SAFETY: `UriTemplateStr` has `repr(transparent)` attribute, so
-        // the memory layouts of `Box<str>` and `Box<UriTemplateStr>` are
-        // compatible.
-        unsafe {
-            let raw: *mut str = Box::into_raw(buf);
-            Self::from_raw(raw as *mut UriTemplateStr)
-        }
-    }
+    fn from(s: &UriTemplateStr) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<&UriTemplateStr> for Rc<UriTemplateStr> {
-    fn from(s: &UriTemplateStr) -> Self {
-        let inner: &str = s.as_str();
-        let buf = Rc::<str>::from(inner);
-        // SAFETY: `UriTemplateStr` has `repr(transparent)` attribute, so
-        // the memory layouts of `Rc<str>` and `Rc<UriTemplateStr>` are
-        // compatible.
-        unsafe {
-            let raw: *const str = Rc::into_raw(buf);
-            Self::from_raw(raw as *const UriTemplateStr)
-        }
-    }
+    fn from(s: &UriTemplateStr) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a UriTemplateStr> for &'a str {
     #[inline]
-    fn from(s: &'a UriTemplateStr) -> &'a str {
-        s.as_ref()
-    }
+    fn from(s: &'a UriTemplateStr) -> &'a str { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for &'a UriTemplateStr {
     type Error = Error;
 
     #[inline]
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        match UriTemplateStr::validate(s) {
-            // SAFETY: just confirmed the string is valid.
-            Ok(()) => Ok(unsafe { UriTemplateStr::new_always_unchecked(s) }),
-            Err(e) => Err(e),
-        }
-    }
+    fn try_from(s: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for &'a UriTemplateStr {
     type Error = Error;
 
     #[inline]
-    fn try_from(bytes: &'a [u8]) -> Result<Self, Self::Error> {
-        let s = core::str::from_utf8(bytes)
-            .map_err(|e| Error::new(ErrorKind::InvalidUtf8, e.valid_up_to()))?;
-        match UriTemplateStr::validate(s) {
-            // SAFETY: just confirmed the string is valid.
-            Ok(()) => Ok(unsafe { UriTemplateStr::new_always_unchecked(s) }),
-            Err(e) => Err(e),
-        }
-    }
+    fn try_from(bytes: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl_cmp!(str, str, UriTemplateStr);
@@ -502,9 +502,9 @@ impl_cmp!(str, str, &UriTemplateStr);
 
 impl fmt::Display for UriTemplateStr {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Serde deserializer implementation.
@@ -527,17 +527,17 @@ mod __serde_slice {
         type Value = &'de UriTemplateStr;
 
         #[inline]
-        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.write_str("URI template string")
-        }
+        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         #[inline]
         fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            <&'de UriTemplateStr as TryFrom<&'de str>>::try_from(v).map_err(E::custom)
-        }
+        { unreachable!() 
+
+}
     }
 
     // About `'de` and `'a`, see
@@ -547,9 +547,9 @@ mod __serde_slice {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_string(CustomStrVisitor)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -566,35 +566,35 @@ impl<'a> UriTemplateVariables<'a> {
     /// Creates a variables iterator from the URI template.
     #[inline]
     #[must_use]
-    fn new(template: &'a UriTemplateStr) -> Self {
-        Self {
-            chunks: Chunks::new(template),
-            vars_in_chunk: None,
-        }
-    }
+    fn new(template: &'a UriTemplateStr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> Iterator for UriTemplateVariables<'a> {
     type Item = VarName<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if let Some(vars) = &mut self.vars_in_chunk {
-                match vars.next() {
-                    Some((_len, spec)) => return Some(spec.name()),
-                    None => self.vars_in_chunk = None,
-                }
-            }
-            let expr = self.chunks.find_map(|chunk| match chunk {
-                Chunk::Literal(_) => None,
-                Chunk::Expr(v) => Some(v),
-            });
-            self.vars_in_chunk = match expr {
-                Some(expr) => Some(expr.decompose().1.into_iter()),
-                None => return None,
-            }
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

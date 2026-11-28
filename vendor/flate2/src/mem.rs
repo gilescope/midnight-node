@@ -128,12 +128,12 @@ impl DecompressError {
     ///
     /// The resulting integer is the Adler-32 checksum of the dictionary
     /// required.
-    pub fn needs_dictionary(&self) -> Option<u32> {
-        match self.0 {
-            DecompressErrorInner::NeedsDictionary(adler) => Some(adler),
-            _ => None,
-        }
-    }
+    pub fn needs_dictionary(&self) -> Option<u32> { unreachable!() 
+
+
+
+
+}
 }
 
 #[inline]
@@ -218,15 +218,15 @@ impl Compress {
         level: Compression,
         zlib_header: bool,
         window_bits: u8,
-    ) -> Compress {
-        assert!(
-            window_bits > 8 && window_bits < 16,
-            "window_bits must be within 9 ..= 15"
-        );
-        Compress {
-            inner: Deflate::make(level, zlib_header, window_bits),
-        }
-    }
+    ) -> Compress { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new object ready for compressing data that it's given.
     ///
@@ -241,15 +241,15 @@ impl Compress {
     /// If `window_bits` does not fall into the range 9 ..= 15,
     /// this function will panic.
     #[cfg(feature = "any_zlib")]
-    pub fn new_gzip(level: Compression, window_bits: u8) -> Compress {
-        assert!(
-            window_bits > 8 && window_bits < 16,
-            "window_bits must be within 9 ..= 15"
-        );
-        Compress {
-            inner: Deflate::make(level, true, window_bits + 16),
-        }
-    }
+    pub fn new_gzip(level: Compression, window_bits: u8) -> Compress { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the total number of input bytes which have been processed by
     /// this compression object.
@@ -267,39 +267,39 @@ impl Compress {
     ///
     /// Returns the Adler-32 checksum of the dictionary.
     #[cfg(feature = "any_c_zlib")]
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, CompressError> {
-        // SAFETY: The field `inner` must always be accessed as a raw pointer,
-        // since it points to a cyclic structure. No copies of `inner` can be
-        // retained for longer than the lifetime of `self.inner.inner.stream_wrapper`.
-        let stream = self.inner.inner.stream_wrapper.inner;
-        let rc = unsafe {
-            (*stream).msg = std::ptr::null_mut();
-            assert!(dictionary.len() < ffi::uInt::MAX as usize);
-            ffi::deflateSetDictionary(stream, dictionary.as_ptr(), dictionary.len() as ffi::uInt)
-        };
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, CompressError> { unreachable!() 
 
-        match rc {
-            ffi::MZ_STREAM_ERROR => compress_failed(self.inner.inner.msg()),
-            #[allow(clippy::unnecessary_cast)]
-            ffi::MZ_OK => Ok(unsafe { (*stream).adler } as u32),
-            c => panic!("unknown return code: {}", c),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Specifies the compression dictionary to use.
     ///
     /// Returns the Adler-32 checksum of the dictionary.
     #[cfg(all(not(feature = "any_c_zlib"), feature = "zlib-rs"))]
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, CompressError> {
-        self.inner.set_dictionary(dictionary)
-    }
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, CompressError> { unreachable!() 
+
+}
 
     /// Quickly resets this compressor without having to reallocate anything.
     ///
     /// This is equivalent to dropping this object and then creating a new one.
-    pub fn reset(&mut self) {
-        self.inner.reset();
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+}
 
     /// Dynamically updates the compression level.
     ///
@@ -312,32 +312,32 @@ impl Compress {
     /// compression level. Flushing the stream before calling this method
     /// ensures that the function will succeed on the first call.
     #[cfg(feature = "any_zlib")]
-    pub fn set_level(&mut self, level: Compression) -> Result<(), CompressError> {
-        #[cfg(all(not(feature = "any_c_zlib"), feature = "zlib-rs"))]
-        {
-            self.inner.set_level(level)
-        }
+    pub fn set_level(&mut self, level: Compression) -> Result<(), CompressError> { unreachable!() 
 
-        #[cfg(feature = "any_c_zlib")]
-        {
-            use std::os::raw::c_int;
-            // SAFETY: The field `inner` must always be accessed as a raw pointer,
-            // since it points to a cyclic structure. No copies of `inner` can be
-            // retained for longer than the lifetime of `self.inner.inner.stream_wrapper`.
-            let stream = self.inner.inner.stream_wrapper.inner;
-            unsafe {
-                (*stream).msg = std::ptr::null_mut();
-            }
-            let rc =
-                unsafe { ffi::deflateParams(stream, level.0 as c_int, ffi::MZ_DEFAULT_STRATEGY) };
 
-            match rc {
-                ffi::MZ_OK => Ok(()),
-                ffi::MZ_BUF_ERROR => compress_failed(self.inner.inner.msg()),
-                c => panic!("unknown return code: {}", c),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Compresses the input data into the output, consuming only as much
     /// input as needed and writing as much output as possible.
@@ -351,9 +351,9 @@ impl Compress {
         input: &[u8],
         output: &mut [u8],
         flush: FlushCompress,
-    ) -> Result<Status, CompressError> {
-        self.inner.compress(input, output, flush)
-    }
+    ) -> Result<Status, CompressError> { unreachable!() 
+
+}
 
     /// Similar to [`Self::compress`] but accepts uninitialized buffer.
     ///
@@ -417,15 +417,15 @@ impl Decompress {
     /// If `window_bits` does not fall into the range 9 ..= 15,
     /// this function will panic.
     #[cfg(feature = "any_zlib")]
-    pub fn new_with_window_bits(zlib_header: bool, window_bits: u8) -> Decompress {
-        assert!(
-            window_bits > 8 && window_bits < 16,
-            "window_bits must be within 9 ..= 15"
-        );
-        Decompress {
-            inner: Inflate::make(zlib_header, window_bits),
-        }
-    }
+    pub fn new_with_window_bits(zlib_header: bool, window_bits: u8) -> Decompress { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new object ready for decompressing data that it's given.
     ///
@@ -437,15 +437,15 @@ impl Decompress {
     /// If `window_bits` does not fall into the range 9 ..= 15,
     /// this function will panic.
     #[cfg(feature = "any_zlib")]
-    pub fn new_gzip(window_bits: u8) -> Decompress {
-        assert!(
-            window_bits > 8 && window_bits < 16,
-            "window_bits must be within 9 ..= 15"
-        );
-        Decompress {
-            inner: Inflate::make(true, window_bits + 16),
-        }
-    }
+    pub fn new_gzip(window_bits: u8) -> Decompress { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns the total number of input bytes which have been processed by
     /// this decompression object.
@@ -500,9 +500,9 @@ impl Decompress {
         input: &[u8],
         output: &mut [MaybeUninit<u8>],
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        self.inner.decompress_uninit(input, output, flush)
-    }
+    ) -> Result<Status, DecompressError> { unreachable!() 
+
+}
 
     /// Decompresses the input data into the extra space in the output vector
     /// specified by `output`.
@@ -523,45 +523,45 @@ impl Decompress {
         input: &[u8],
         output: &mut Vec<u8>,
         flush: FlushDecompress,
-    ) -> Result<Status, DecompressError> {
-        // SAFETY: bytes_written is the number of bytes written into `out`
-        unsafe {
-            write_to_spare_capacity_of_vec(output, |out| {
-                let before = self.total_out();
-                let ret = self.decompress_uninit(input, out, flush);
-                let bytes_written = self.total_out() - before;
-                (bytes_written as usize, ret)
-            })
-        }
-    }
+    ) -> Result<Status, DecompressError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Specifies the decompression dictionary to use.
     #[cfg(feature = "any_c_zlib")]
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, DecompressError> {
-        // SAFETY: The field `inner` must always be accessed as a raw pointer,
-        // since it points to a cyclic structure. No copies of `inner` can be
-        // retained for longer than the lifetime of `self.inner.inner.stream_wrapper`.
-        let stream = self.inner.inner.stream_wrapper.inner;
-        let rc = unsafe {
-            (*stream).msg = std::ptr::null_mut();
-            assert!(dictionary.len() < ffi::uInt::MAX as usize);
-            ffi::inflateSetDictionary(stream, dictionary.as_ptr(), dictionary.len() as ffi::uInt)
-        };
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, DecompressError> { unreachable!() 
 
-        #[allow(clippy::unnecessary_cast)]
-        match rc {
-            ffi::MZ_STREAM_ERROR => decompress_failed(self.inner.inner.msg()),
-            ffi::MZ_DATA_ERROR => decompress_need_dict(unsafe { (*stream).adler } as u32),
-            ffi::MZ_OK => Ok(unsafe { (*stream).adler } as u32),
-            c => panic!("unknown return code: {}", c),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Specifies the decompression dictionary to use.
     #[cfg(all(not(feature = "any_c_zlib"), feature = "zlib-rs"))]
-    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, DecompressError> {
-        self.inner.set_dictionary(dictionary)
-    }
+    pub fn set_dictionary(&mut self, dictionary: &[u8]) -> Result<u32, DecompressError> { unreachable!() 
+
+}
 
     /// Performs the equivalent of replacing this decompression state with a
     /// freshly allocated copy.
@@ -580,40 +580,40 @@ impl Error for DecompressError {}
 
 impl DecompressError {
     /// Retrieve the implementation's message about why the operation failed, if one exists.
-    pub fn message(&self) -> Option<&str> {
-        match &self.0 {
-            DecompressErrorInner::General { msg } => msg.get(),
-            _ => None,
-        }
-    }
+    pub fn message(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<DecompressError> for io::Error {
-    fn from(data: DecompressError) -> io::Error {
-        io::Error::new(io::ErrorKind::Other, data)
-    }
+    fn from(data: DecompressError) -> io::Error { unreachable!() 
+
+}
 }
 
 impl fmt::Display for DecompressError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let msg = match &self.0 {
-            DecompressErrorInner::General { msg } => msg.get(),
-            DecompressErrorInner::NeedsDictionary { .. } => Some("requires a dictionary"),
-        };
-        match msg {
-            Some(msg) => write!(f, "deflate decompression error: {msg}"),
-            None => write!(f, "deflate decompression error"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Error for CompressError {}
 
 impl CompressError {
     /// Retrieve the implementation's message about why the operation failed, if one exists.
-    pub fn message(&self) -> Option<&str> {
-        self.msg.get()
-    }
+    pub fn message(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl From<CompressError> for io::Error {

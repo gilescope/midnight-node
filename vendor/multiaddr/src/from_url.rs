@@ -45,8 +45,8 @@ pub fn from_url(url: &str) -> std::result::Result<Multiaddr, FromUrlErr> {
 /// assert!(multiaddr::from_url_lossy(addr).is_ok());
 /// ```
 ///
-pub fn from_url_lossy(url: &str) -> std::result::Result<Multiaddr, FromUrlErr> {
-    from_url_inner(url, true)
+pub fn from_url_lossy(url: &str) -> std::result::Result<Multiaddr, FromUrlErr> { unreachable!() 
+
 }
 
 /// Underlying implementation of `from_url` and `from_url_lossy`.
@@ -132,13 +132,13 @@ pub enum FromUrlErr {
 }
 
 impl fmt::Display for FromUrlErr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            FromUrlErr::BadUrl => write!(f, "Bad URL"),
-            FromUrlErr::UnsupportedScheme => write!(f, "Unrecognized URL scheme"),
-            FromUrlErr::InformationLoss => write!(f, "Some information in the URL would be lost"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl error::Error for FromUrlErr {}

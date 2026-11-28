@@ -77,9 +77,9 @@ pub struct ResponseFuture {
 
 impl Channel {
     /// Create an [`Endpoint`] builder that can create [`Channel`]s.
-    pub fn builder(uri: Uri) -> Endpoint {
-        Endpoint::from(uri)
-    }
+    pub fn builder(uri: Uri) -> Endpoint { unreachable!() 
+
+}
 
     /// Create an [`Endpoint`] from a static string.
     ///
@@ -87,10 +87,10 @@ impl Channel {
     /// # use tonic::transport::Channel;
     /// Channel::from_static("https://example.com");
     /// ```
-    pub fn from_static(s: &'static str) -> Endpoint {
-        let uri = Uri::from_static(s);
-        Self::builder(uri)
-    }
+    pub fn from_static(s: &'static str) -> Endpoint { unreachable!() 
+
+
+}
 
     /// Create an [`Endpoint`] from shared bytes.
     ///
@@ -98,24 +98,24 @@ impl Channel {
     /// # use tonic::transport::Channel;
     /// Channel::from_shared("https://example.com");
     /// ```
-    pub fn from_shared(s: impl Into<Bytes>) -> Result<Endpoint, InvalidUri> {
-        let uri = Uri::from_maybe_shared(s.into())?;
-        Ok(Self::builder(uri))
-    }
+    pub fn from_shared(s: impl Into<Bytes>) -> Result<Endpoint, InvalidUri> { unreachable!() 
+
+
+}
 
     /// Balance a list of [`Endpoint`]'s.
     ///
     /// This creates a [`Channel`] that will load balance across all the
     /// provided endpoints.
-    pub fn balance_list(list: impl Iterator<Item = Endpoint>) -> Self {
-        let (channel, tx) = Self::balance_channel(DEFAULT_BUFFER_SIZE);
-        list.for_each(|endpoint| {
-            tx.try_send(Change::Insert(endpoint.uri.clone(), endpoint))
-                .unwrap();
-        });
+    pub fn balance_list(list: impl Iterator<Item = Endpoint>) -> Self { unreachable!() 
 
-        channel
-    }
+
+
+
+
+
+
+}
 
     /// Balance a list of [`Endpoint`]'s.
     ///
@@ -123,9 +123,9 @@ impl Channel {
     pub fn balance_channel<K>(capacity: usize) -> (Self, Sender<Change<K, Endpoint>>)
     where
         K: Hash + Eq + Send + Clone + 'static,
-    {
-        Self::balance_channel_with_executor(capacity, SharedExec::tokio())
-    }
+    { unreachable!() 
+
+}
 
     /// Balance a list of [`Endpoint`]'s.
     ///
@@ -139,11 +139,11 @@ impl Channel {
     where
         K: Hash + Eq + Send + Clone + 'static,
         E: Executor<Pin<Box<dyn Future<Output = ()> + Send>>> + Send + Sync + 'static,
-    {
-        let (tx, rx) = channel(capacity);
-        let list = DynamicServiceStream::new(rx);
-        (Self::balance(list, DEFAULT_BUFFER_SIZE, executor), tx)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Create a new [`Channel`] using a custom connector to the provided [Endpoint].
     ///
@@ -154,17 +154,17 @@ impl Channel {
         C::Error: Into<crate::BoxError> + Send,
         C::Future: Send,
         C::Response: rt::Read + rt::Write + Unpin + Send + 'static,
-    {
-        let buffer_size = endpoint.buffer_size.unwrap_or(DEFAULT_BUFFER_SIZE);
-        let executor = endpoint.executor.clone();
+    { unreachable!() 
 
-        let svc = Connection::lazy(connector, endpoint);
-        let (svc, worker) = Buffer::pair(svc, buffer_size);
 
-        executor.execute(worker);
 
-        Channel { svc }
-    }
+
+
+
+
+
+
+}
 
     /// Connect to the provided [`Endpoint`] using the provided connector, and return a new [`Channel`].
     ///
@@ -175,18 +175,18 @@ impl Channel {
         C::Error: Into<crate::BoxError> + Send,
         C::Future: Unpin + Send,
         C::Response: rt::Read + rt::Write + Unpin + Send + 'static,
-    {
-        let buffer_size = endpoint.buffer_size.unwrap_or(DEFAULT_BUFFER_SIZE);
-        let executor = endpoint.executor.clone();
+    { unreachable!() 
 
-        let svc = Connection::connect(connector, endpoint)
-            .await
-            .map_err(super::Error::from_source)?;
-        let (svc, worker) = Buffer::pair(svc, buffer_size);
-        executor.execute(worker);
 
-        Ok(Channel { svc })
-    }
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn balance<D, E>(discover: D, buffer_size: usize, executor: E) -> Self
     where
@@ -194,15 +194,15 @@ impl Channel {
         D::Error: Into<crate::BoxError>,
         D::Key: Hash + Send + Clone,
         E: Executor<BoxFuture<'static, ()>> + Send + Sync + 'static,
-    {
-        let svc = Balance::new(discover);
+    { unreachable!() 
 
-        let svc = BoxService::new(svc);
-        let (svc, worker) = Buffer::pair(svc, buffer_size);
-        executor.execute(Box::pin(worker));
 
-        Channel { svc }
-    }
+
+
+
+
+
+}
 }
 
 impl Service<http::Request<Body>> for Channel {
@@ -210,35 +210,35 @@ impl Service<http::Request<Body>> for Channel {
     type Error = super::Error;
     type Future = ResponseFuture;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Service::poll_ready(&mut self.svc, cx).map_err(super::Error::from_source)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, request: http::Request<Body>) -> Self::Future {
-        let inner = Service::call(&mut self.svc, request);
+}
 
-        ResponseFuture { inner }
-    }
+    fn call(&mut self, request: http::Request<Body>) -> Self::Future { unreachable!() 
+
+
+
+}
 }
 
 impl Future for ResponseFuture {
     type Output = Result<Response<Body>, super::Error>;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        Pin::new(&mut self.inner)
-            .poll(cx)
-            .map_err(super::Error::from_source)
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for Channel {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Channel").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for ResponseFuture {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ResponseFuture").finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

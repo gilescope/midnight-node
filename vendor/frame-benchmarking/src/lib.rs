@@ -421,12 +421,12 @@ pub mod v2 {
 	}
 
 	impl<const A: u32, const B: u32> ParamRange for Linear<A, B> {
-		fn start(&self) -> u32 {
-			A
-		}
+		fn start(&self) -> u32 { unreachable!() 
 
-		fn end(&self) -> u32 {
-			B
-		}
+}
+
+		fn end(&self) -> u32 { unreachable!() 
+
+}
 	}
 }

@@ -73,9 +73,9 @@ impl LocalKeystore {
 	pub fn key_pair<Pair: AppPair>(
 		&self,
 		public: &<Pair as AppCrypto>::Public,
-	) -> Result<Option<Pair>> {
-		self.0.read().key_pair::<Pair>(public)
-	}
+	) -> Result<Option<Pair>> { unreachable!() 
+
+}
 
 	fn public_keys<T: CorePair>(&self, key_type: KeyTypeId) -> Vec<T::Public> {
 		self.0
@@ -643,10 +643,10 @@ impl KeystoreInner {
 	pub fn key_pair<Pair: AppPair>(
 		&self,
 		public: &<Pair as AppCrypto>::Public,
-	) -> Result<Option<Pair>> {
-		self.key_pair_by_type::<Pair::Generic>(IsWrappedBy::from_ref(public), Pair::ID)
-			.map(|v| v.map(Into::into))
-	}
+	) -> Result<Option<Pair>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

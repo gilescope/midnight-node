@@ -32,9 +32,9 @@ impl AllowOrigin {
     /// See [`CorsLayer::allow_origin`] for more details.
     ///
     /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn exact(origin: HeaderValue) -> Self {
-        Self(OriginInner::Const(origin))
-    }
+    pub fn exact(origin: HeaderValue) -> Self { unreachable!() 
+
+}
 
     /// Set multiple allowed origins
     ///
@@ -69,9 +69,9 @@ impl AllowOrigin {
     pub fn predicate<F>(f: F) -> Self
     where
         F: Fn(&HeaderValue, &RequestParts) -> bool + Send + Sync + 'static,
-    {
-        Self(OriginInner::Predicate(Arc::new(f)))
-    }
+    { unreachable!() 
+
+}
 
     /// Allow any origin, by mirroring the request origin
     ///
@@ -81,9 +81,9 @@ impl AllowOrigin {
     /// See [`CorsLayer::allow_origin`] for more details.
     ///
     /// [`CorsLayer::allow_origin`]: super::CorsLayer::allow_origin
-    pub fn mirror_request() -> Self {
-        Self::predicate(|_, _| true)
-    }
+    pub fn mirror_request() -> Self { unreachable!() 
+
+}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {
@@ -106,13 +106,13 @@ impl AllowOrigin {
 }
 
 impl fmt::Debug for AllowOrigin {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            OriginInner::Const(inner) => f.debug_tuple("Const").field(inner).finish(),
-            OriginInner::List(inner) => f.debug_tuple("List").field(inner).finish(),
-            OriginInner::Predicate(_) => f.debug_tuple("Predicate").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Any> for AllowOrigin {
@@ -122,22 +122,22 @@ impl From<Any> for AllowOrigin {
 }
 
 impl From<HeaderValue> for AllowOrigin {
-    fn from(val: HeaderValue) -> Self {
-        Self::exact(val)
-    }
+    fn from(val: HeaderValue) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> From<[HeaderValue; N]> for AllowOrigin {
-    fn from(arr: [HeaderValue; N]) -> Self {
-        #[allow(deprecated)] // Can be changed when MSRV >= 1.53
-        Self::list(array::IntoIter::new(arr))
-    }
+    fn from(arr: [HeaderValue; N]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Vec<HeaderValue>> for AllowOrigin {
-    fn from(vec: Vec<HeaderValue>) -> Self {
-        Self::list(vec)
-    }
+    fn from(vec: Vec<HeaderValue>) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

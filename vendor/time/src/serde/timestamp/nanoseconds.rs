@@ -18,8 +18,8 @@ use crate::error::ComponentRange;
 pub fn serialize<S>(datetime: &OffsetDateTime, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
-{
-    datetime.unix_timestamp_nanos().serialize(serializer)
+{ unreachable!() 
+
 }
 
 /// Deserialize an `OffsetDateTime` from its Unix timestamp with nanoseconds
@@ -27,9 +27,9 @@ where
 pub fn deserialize<'a, D>(deserializer: D) -> Result<OffsetDateTime, D::Error>
 where
     D: Deserializer<'a>,
-{
-    OffsetDateTime::from_unix_timestamp_nanos(<_>::deserialize(deserializer)?)
-        .map_err(ComponentRange::into_de_error)
+{ unreachable!() 
+
+
 }
 
 /// Treat an `Option<OffsetDateTime>` as a [Unix timestamp] with nanoseconds
@@ -53,21 +53,21 @@ pub mod option {
     pub fn serialize<S>(option: &Option<OffsetDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        option
-            .map(OffsetDateTime::unix_timestamp_nanos)
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Deserialize an `Option<OffsetDateTime>` from its Unix timestamp with nanoseconds
     #[inline]
     pub fn deserialize<'a, D>(deserializer: D) -> Result<Option<OffsetDateTime>, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        Option::deserialize(deserializer)?
-            .map(OffsetDateTime::from_unix_timestamp_nanos)
-            .transpose()
-            .map_err(ComponentRange::into_de_error)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

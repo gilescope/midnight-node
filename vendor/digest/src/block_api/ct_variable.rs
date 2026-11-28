@@ -28,12 +28,12 @@ where
     T: VariableOutputCore + Clone,
     OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
 {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-            _out: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, OutSize> HashMarker for CtOutWrapper<T, OutSize>
@@ -136,12 +136,12 @@ where
     OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
 {
     #[inline]
-    fn new_customized(customization: &[u8]) -> Self {
-        Self {
-            inner: T::new_customized(customization, OutSize::USIZE),
-            _out: PhantomData,
-        }
-    }
+    fn new_customized(customization: &[u8]) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, OutSize> Reset for CtOutWrapper<T, OutSize>
@@ -150,9 +150,9 @@ where
     OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
 {
     #[inline]
-    fn reset(&mut self) {
-        *self = Default::default();
-    }
+    fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T, OutSize> AlgorithmName for CtOutWrapper<T, OutSize>
@@ -160,11 +160,11 @@ where
     T: VariableOutputCore + AlgorithmName,
     OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
 {
-    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        T::write_alg_name(f)?;
-        f.write_str("_")?;
-        write!(f, "{}", OutSize::USIZE)
-    }
+    fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "zeroize")]
@@ -180,9 +180,9 @@ where
     T: VariableOutputCore + AlgorithmName,
     OutSize: ArraySize + IsLessOrEqual<T::OutputSize, Output = True>,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Self::write_alg_name(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, OutSize> SerializableState for CtOutWrapper<T, OutSize>
@@ -192,14 +192,14 @@ where
 {
     type SerializedStateSize = <T as SerializableState>::SerializedStateSize;
 
-    fn serialize(&self) -> SerializedState<Self> {
-        self.inner.serialize()
-    }
+    fn serialize(&self) -> SerializedState<Self> { unreachable!() 
+
+}
 
     fn deserialize(
         serialized_state: &SerializedState<Self>,
-    ) -> Result<Self, DeserializeStateError> {
-        let _out = PhantomData;
-        T::deserialize(serialized_state).map(|inner| Self { inner, _out })
-    }
+    ) -> Result<Self, DeserializeStateError> { unreachable!() 
+
+
+}
 }

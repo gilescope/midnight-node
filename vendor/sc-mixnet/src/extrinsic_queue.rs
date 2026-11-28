@@ -33,24 +33,24 @@ struct DelayedExtrinsic<E> {
 }
 
 impl<E> PartialEq for DelayedExtrinsic<E> {
-	fn eq(&self, other: &Self) -> bool {
-		self.deadline == other.deadline
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<E> Eq for DelayedExtrinsic<E> {}
 
 impl<E> PartialOrd for DelayedExtrinsic<E> {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<E> Ord for DelayedExtrinsic<E> {
-	fn cmp(&self, other: &Self) -> Ordering {
-		// Extrinsics with the earliest deadline considered greatest
-		self.deadline.cmp(&other.deadline).reverse()
-	}
+	fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+
+}
 }
 
 pub struct ExtrinsicQueue<E> {
@@ -60,35 +60,35 @@ pub struct ExtrinsicQueue<E> {
 }
 
 impl<E> ExtrinsicQueue<E> {
-	pub fn new(capacity: usize) -> Self {
-		Self { capacity, queue: BinaryHeap::with_capacity(capacity), next_deadline_changed: false }
-	}
+	pub fn new(capacity: usize) -> Self { unreachable!() 
 
-	pub fn next_deadline(&self) -> Option<Instant> {
-		self.queue.peek().map(|extrinsic| extrinsic.deadline)
-	}
+}
 
-	pub fn next_deadline_changed(&mut self) -> bool {
-		let changed = self.next_deadline_changed;
-		self.next_deadline_changed = false;
-		changed
-	}
+	pub fn next_deadline(&self) -> Option<Instant> { unreachable!() 
 
-	pub fn has_space(&self) -> bool {
-		self.queue.len() < self.capacity
-	}
+}
 
-	pub fn insert(&mut self, deadline: Instant, extrinsic: E, reply_context: ReplyContext) {
-		debug_assert!(self.has_space());
-		let prev_deadline = self.next_deadline();
-		self.queue.push(DelayedExtrinsic { deadline, extrinsic, reply_context });
-		if self.next_deadline() != prev_deadline {
-			self.next_deadline_changed = true;
-		}
-	}
+	pub fn next_deadline_changed(&mut self) -> bool { unreachable!() 
 
-	pub fn pop(&mut self) -> Option<(E, ReplyContext)> {
-		self.next_deadline_changed = true;
-		self.queue.pop().map(|extrinsic| (extrinsic.extrinsic, extrinsic.reply_context))
-	}
+
+
+}
+
+	pub fn has_space(&self) -> bool { unreachable!() 
+
+}
+
+	pub fn insert(&mut self, deadline: Instant, extrinsic: E, reply_context: ReplyContext) { unreachable!() 
+
+
+
+
+
+
+}
+
+	pub fn pop(&mut self) -> Option<(E, ReplyContext)> { unreachable!() 
+
+
+}
 }

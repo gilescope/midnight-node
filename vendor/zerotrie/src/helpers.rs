@@ -10,12 +10,12 @@ pub(crate) trait MaybeSplitAt<T> {
 
 impl<T> MaybeSplitAt<T> for [T] {
     #[inline]
-    fn debug_split_at(&self, mid: usize) -> (&Self, &Self) {
-        self.split_at_checked(mid).unwrap_or_else(|| {
-            debug_assert!(false, "debug_split_at: {mid} expected to be in range");
-            (self, &[])
-        })
-    }
+    fn debug_split_at(&self, mid: usize) -> (&Self, &Self) { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) trait DebugUnwrapOr<T> {
@@ -25,15 +25,15 @@ pub(crate) trait DebugUnwrapOr<T> {
 
 impl<T> DebugUnwrapOr<T> for Option<T> {
     #[inline]
-    fn debug_unwrap_or(self, gigo_value: T) -> T {
-        match self {
-            Some(x) => x,
-            None => {
-                debug_assert!(false, "debug_unwrap_or called on a None value");
-                gigo_value
-            }
-        }
-    }
+    fn debug_unwrap_or(self, gigo_value: T) -> T { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! debug_unwrap {

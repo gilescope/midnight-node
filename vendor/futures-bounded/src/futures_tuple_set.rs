@@ -55,13 +55,13 @@ where
         self.inner.len()
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.inner.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> {
-        self.inner.poll_ready_unpin(cx)
-    }
+}
+
+    pub fn poll_ready_unpin(&mut self, cx: &mut Context<'_>) -> Poll<()> { unreachable!() 
+
+}
 
     pub fn poll_unpin(&mut self, cx: &mut Context<'_>) -> Poll<(Result<O, Timeout>, D)> {
         let (id, res) = ready!(self.inner.poll_unpin(cx));

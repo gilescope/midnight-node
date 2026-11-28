@@ -184,9 +184,9 @@ pub struct ParagraphInfo {
 
 impl ParagraphInfo {
     /// Gets the length of the paragraph in the source text.
-    pub fn len(&self) -> usize {
-        self.range.end - self.range.start
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// Initial bidi information of the text.
@@ -217,9 +217,9 @@ impl<'text> InitialInfo<'text> {
     /// The `hardcoded-data` Cargo feature (enabled by default) must be enabled to use this.
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
-    pub fn new(text: &str, default_para_level: Option<Level>) -> InitialInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &str, default_para_level: Option<Level>) -> InitialInfo<'_> { unreachable!() 
+
+}
 
     /// Find the paragraphs and BidiClasses in a string of text, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`InitialInfo::new()`]
@@ -235,9 +235,9 @@ impl<'text> InitialInfo<'text> {
         data_source: &D,
         text: &'a str,
         default_para_level: Option<Level>,
-    ) -> InitialInfo<'a> {
-        InitialInfoExt::new_with_data_source(data_source, text, default_para_level).base
-    }
+    ) -> InitialInfo<'a> { unreachable!() 
+
+}
 }
 
 /// Extended version of InitialInfo (not public API).
@@ -273,25 +273,25 @@ impl<'text> InitialInfoExt<'text> {
         data_source: &D,
         text: &'a str,
         default_para_level: Option<Level>,
-    ) -> InitialInfoExt<'a> {
-        let mut paragraphs = Vec::<ParagraphInfo>::new();
-        let mut flags = Vec::<ParagraphInfoFlags>::new();
-        let (original_classes, _, _, _) = compute_initial_info(
-            data_source,
-            text,
-            default_para_level,
-            Some((&mut paragraphs, &mut flags)),
-        );
+    ) -> InitialInfoExt<'a> { unreachable!() 
 
-        InitialInfoExt {
-            base: InitialInfo {
-                text,
-                original_classes,
-                paragraphs,
-            },
-            flags,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of initial-info computation for both BidiInfo and ParagraphBidiInfo.
@@ -306,142 +306,142 @@ fn compute_initial_info<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
     text: &'a T,
     default_para_level: Option<Level>,
     mut split_paragraphs: Option<(&mut Vec<ParagraphInfo>, &mut Vec<ParagraphInfoFlags>)>,
-) -> (Vec<BidiClass>, Level, bool, bool) {
-    let mut original_classes = Vec::with_capacity(text.len());
+) -> (Vec<BidiClass>, Level, bool, bool) { unreachable!() 
 
-    // The stack contains the starting code unit index for each nested isolate we're inside.
-    #[cfg(feature = "smallvec")]
-    let mut isolate_stack = SmallVec::<[usize; 8]>::new();
-    #[cfg(not(feature = "smallvec"))]
-    let mut isolate_stack = Vec::new();
 
-    debug_assert!(
-        if let Some((ref paragraphs, ref flags)) = split_paragraphs {
-            paragraphs.is_empty() && flags.is_empty()
-        } else {
-            true
-        }
-    );
 
-    let mut para_start = 0;
-    let mut para_level = default_para_level;
 
-    // Per-paragraph flag: can subsequent processing be skipped? Set to false if any
-    // RTL characters or bidi control characters are encountered in the paragraph.
-    let mut is_pure_ltr = true;
-    // Set to true if any bidi isolation controls are present in the paragraph.
-    let mut has_isolate_controls = false;
 
-    #[cfg(feature = "flame_it")]
-    flame::start("compute_initial_info(): iter text.char_indices()");
 
-    for (i, c) in text.char_indices() {
-        let class = data_source.bidi_class(c);
 
-        #[cfg(feature = "flame_it")]
-        flame::start("original_classes.extend()");
 
-        let len = T::char_len(c);
-        original_classes.extend(repeat(class).take(len));
 
-        #[cfg(feature = "flame_it")]
-        flame::end("original_classes.extend()");
 
-        match class {
-            B => {
-                if let Some((ref mut paragraphs, ref mut flags)) = split_paragraphs {
-                    // P1. Split the text into separate paragraphs. The paragraph separator is kept
-                    // with the previous paragraph.
-                    let para_end = i + len;
-                    paragraphs.push(ParagraphInfo {
-                        range: para_start..para_end,
-                        // P3. If no character is found in p2, set the paragraph level to zero.
-                        level: para_level.unwrap_or(LTR_LEVEL),
-                    });
-                    flags.push(ParagraphInfoFlags {
-                        is_pure_ltr,
-                        has_isolate_controls,
-                    });
-                    // Reset state for the start of the next paragraph.
-                    para_start = para_end;
-                    // TODO: Support defaulting to direction of previous paragraph
-                    //
-                    // <http://www.unicode.org/reports/tr9/#HL1>
-                    para_level = default_para_level;
-                    is_pure_ltr = true;
-                    has_isolate_controls = false;
-                    isolate_stack.clear();
-                }
-            }
 
-            L | R | AL => {
-                if class != L {
-                    is_pure_ltr = false;
-                }
-                match isolate_stack.last() {
-                    Some(&start) => {
-                        if original_classes[start] == FSI {
-                            // X5c. If the first strong character between FSI and its matching
-                            // PDI is R or AL, treat it as RLI. Otherwise, treat it as LRI.
-                            for j in 0..T::char_len(chars::FSI) {
-                                original_classes[start + j] = if class == L { LRI } else { RLI };
-                            }
-                        }
-                    }
 
-                    None => {
-                        if para_level.is_none() {
-                            // P2. Find the first character of type L, AL, or R, while skipping
-                            // any characters between an isolate initiator and its matching
-                            // PDI.
-                            para_level = Some(if class != L { RTL_LEVEL } else { LTR_LEVEL });
-                        }
-                    }
-                }
-            }
 
-            AN | LRE | RLE | LRO | RLO => {
-                is_pure_ltr = false;
-            }
 
-            RLI | LRI | FSI => {
-                is_pure_ltr = false;
-                has_isolate_controls = true;
-                isolate_stack.push(i);
-            }
 
-            PDI => {
-                isolate_stack.pop();
-            }
 
-            _ => {}
-        }
-    }
 
-    if let Some((paragraphs, flags)) = split_paragraphs {
-        if para_start < text.len() {
-            paragraphs.push(ParagraphInfo {
-                range: para_start..text.len(),
-                level: para_level.unwrap_or(LTR_LEVEL),
-            });
-            flags.push(ParagraphInfoFlags {
-                is_pure_ltr,
-                has_isolate_controls,
-            });
-        }
-        debug_assert_eq!(paragraphs.len(), flags.len());
-    }
-    debug_assert_eq!(original_classes.len(), text.len());
 
-    #[cfg(feature = "flame_it")]
-    flame::end("compute_initial_info(): iter text.char_indices()");
 
-    (
-        original_classes,
-        para_level.unwrap_or(LTR_LEVEL),
-        is_pure_ltr,
-        has_isolate_controls,
-    )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Bidi information of the text.
@@ -481,9 +481,9 @@ impl<'text> BidiInfo<'text> {
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
     #[inline]
-    pub fn new(text: &str, default_para_level: Option<Level>) -> BidiInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &str, default_para_level: Option<Level>) -> BidiInfo<'_> { unreachable!() 
+
+}
 
     /// Split the text into paragraphs and determine the bidi embedding levels for each paragraph, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
@@ -498,36 +498,36 @@ impl<'text> BidiInfo<'text> {
         data_source: &D,
         text: &'a str,
         default_para_level: Option<Level>,
-    ) -> BidiInfo<'a> {
-        let InitialInfoExt { base, flags, .. } =
-            InitialInfoExt::new_with_data_source(data_source, text, default_para_level);
+    ) -> BidiInfo<'a> { unreachable!() 
 
-        let mut levels = Vec::<Level>::with_capacity(text.len());
-        let mut processing_classes = base.original_classes.clone();
 
-        for (para, flags) in base.paragraphs.iter().zip(flags.iter()) {
-            let text = &text[para.range.clone()];
-            let original_classes = &base.original_classes[para.range.clone()];
 
-            compute_bidi_info_for_para(
-                data_source,
-                para,
-                flags.is_pure_ltr,
-                flags.has_isolate_controls,
-                text,
-                original_classes,
-                &mut processing_classes,
-                &mut levels,
-            );
-        }
 
-        BidiInfo {
-            text,
-            original_classes: base.original_classes,
-            paragraphs: base.paragraphs,
-            levels,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *byte*
     /// in the paragraph. The returned vector includes bytes that are not included
@@ -543,23 +543,23 @@ impl<'text> BidiInfo<'text> {
     /// [Rule L1]: https://www.unicode.org/reports/tr9/#L1
     /// [Rule L2]: https://www.unicode.org/reports/tr9/#L2
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels(&self, para: &ParagraphInfo, line: Range<usize>) -> Vec<Level> {
-        assert!(line.start <= self.levels.len());
-        assert!(line.end <= self.levels.len());
+    pub fn reordered_levels(&self, para: &ParagraphInfo, line: Range<usize>) -> Vec<Level> { unreachable!() 
 
-        let mut levels = self.levels.clone();
-        let line_classes = &self.original_classes[line.clone()];
-        let line_levels = &mut levels[line.clone()];
 
-        reorder_levels(
-            line_classes,
-            line_levels,
-            self.text.subrange(line),
-            para.level,
-        );
 
-        levels
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *character*
     /// in the paragraph. The returned vector includes characters that are not included
@@ -579,10 +579,10 @@ impl<'text> BidiInfo<'text> {
         &self,
         para: &ParagraphInfo,
         line: Range<usize>,
-    ) -> Vec<Level> {
-        let levels = self.reordered_levels(para, line);
-        self.text.char_indices().map(|(i, _)| levels[i]).collect()
-    }
+    ) -> Vec<Level> { unreachable!() 
+
+
+}
 
     /// Re-order a line based on resolved levels and return the line in display order.
     ///
@@ -591,13 +591,13 @@ impl<'text> BidiInfo<'text> {
     /// [Rule L3]: https://www.unicode.org/reports/tr9/#L3
     /// [Rule L4]: https://www.unicode.org/reports/tr9/#L4
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reorder_line(&self, para: &ParagraphInfo, line: Range<usize>) -> Cow<'text, str> {
-        if !level::has_rtl(&self.levels[line.clone()]) {
-            return self.text[line].into();
-        }
-        let (levels, runs) = self.visual_runs(para, line.clone());
-        reorder_line(self.text, line, levels, runs)
-    }
+    pub fn reorder_line(&self, para: &ParagraphInfo, line: Range<usize>) -> Cow<'text, str> { unreachable!() 
+
+
+
+
+
+}
 
     /// Reorders pre-calculated levels of a sequence of characters.
     ///
@@ -636,9 +636,9 @@ impl<'text> BidiInfo<'text> {
     /// ```
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> {
-        reorder_visual(levels)
-    }
+    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> { unreachable!() 
+
+}
 
     /// Find the level runs within a line and return them in visual order.
     ///
@@ -670,18 +670,18 @@ impl<'text> BidiInfo<'text> {
         &self,
         para: &ParagraphInfo,
         line: Range<usize>,
-    ) -> (Vec<Level>, Vec<LevelRun>) {
-        let levels = self.reordered_levels(para, line.clone());
-        visual_runs_for_line(levels, &line)
-    }
+    ) -> (Vec<Level>, Vec<LevelRun>) { unreachable!() 
+
+
+}
 
     /// If processed text has any computed RTL levels
     ///
     /// This information is usually used to skip re-ordering of text when no RTL level is present
     #[inline]
-    pub fn has_rtl(&self) -> bool {
-        level::has_rtl(&self.levels)
-    }
+    pub fn has_rtl(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Bidi information of text treated as a single paragraph.
@@ -720,9 +720,9 @@ impl<'text> ParagraphBidiInfo<'text> {
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
     #[inline]
-    pub fn new(text: &str, default_para_level: Option<Level>) -> ParagraphBidiInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &str, default_para_level: Option<Level>) -> ParagraphBidiInfo<'_> { unreachable!() 
+
+}
 
     /// Determine the bidi embedding level, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
@@ -735,42 +735,42 @@ impl<'text> ParagraphBidiInfo<'text> {
         data_source: &D,
         text: &'a str,
         default_para_level: Option<Level>,
-    ) -> ParagraphBidiInfo<'a> {
-        // Here we could create a ParagraphInitialInfo struct to parallel the one
-        // used by BidiInfo, but there doesn't seem any compelling reason for it.
-        let (original_classes, paragraph_level, is_pure_ltr, has_isolate_controls) =
-            compute_initial_info(data_source, text, default_para_level, None);
+    ) -> ParagraphBidiInfo<'a> { unreachable!() 
 
-        let mut levels = Vec::<Level>::with_capacity(text.len());
-        let mut processing_classes = original_classes.clone();
 
-        let para_info = ParagraphInfo {
-            range: Range {
-                start: 0,
-                end: text.len(),
-            },
-            level: paragraph_level,
-        };
 
-        compute_bidi_info_for_para(
-            data_source,
-            &para_info,
-            is_pure_ltr,
-            has_isolate_controls,
-            text,
-            &original_classes,
-            &mut processing_classes,
-            &mut levels,
-        );
 
-        ParagraphBidiInfo {
-            text,
-            original_classes,
-            levels,
-            paragraph_level,
-            is_pure_ltr,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *byte*
     /// in the paragraph. The returned vector includes bytes that are not included
@@ -780,23 +780,23 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reordered_levels.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels(&self, line: Range<usize>) -> Vec<Level> {
-        assert!(line.start <= self.levels.len());
-        assert!(line.end <= self.levels.len());
+    pub fn reordered_levels(&self, line: Range<usize>) -> Vec<Level> { unreachable!() 
 
-        let mut levels = self.levels.clone();
-        let line_classes = &self.original_classes[line.clone()];
-        let line_levels = &mut levels[line.clone()];
 
-        reorder_levels(
-            line_classes,
-            line_levels,
-            self.text.subrange(line),
-            self.paragraph_level,
-        );
 
-        levels
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *character*
     /// in the paragraph. The returned vector includes characters that are not included
@@ -806,10 +806,10 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reordered_levels_per_char.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels_per_char(&self, line: Range<usize>) -> Vec<Level> {
-        let levels = self.reordered_levels(line);
-        self.text.char_indices().map(|(i, _)| levels[i]).collect()
-    }
+    pub fn reordered_levels_per_char(&self, line: Range<usize>) -> Vec<Level> { unreachable!() 
+
+
+}
 
     /// Re-order a line based on resolved levels and return the line in display order.
     ///
@@ -817,24 +817,24 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reorder_line.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reorder_line(&self, line: Range<usize>) -> Cow<'text, str> {
-        if !level::has_rtl(&self.levels[line.clone()]) {
-            return self.text[line].into();
-        }
+    pub fn reorder_line(&self, line: Range<usize>) -> Cow<'text, str> { unreachable!() 
 
-        let (levels, runs) = self.visual_runs(line.clone());
 
-        reorder_line(self.text, line, levels, runs)
-    }
+
+
+
+
+
+}
 
     /// Reorders pre-calculated levels of a sequence of characters.
     ///
     /// See BidiInfo::reorder_visual for details.
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> {
-        reorder_visual(levels)
-    }
+    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> { unreachable!() 
+
+}
 
     /// Find the level runs within a line and return them in visual order.
     ///
@@ -845,24 +845,24 @@ impl<'text> ParagraphBidiInfo<'text> {
     /// (This should be kept in sync with BidiInfo::visual_runs.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn visual_runs(&self, line: Range<usize>) -> (Vec<Level>, Vec<LevelRun>) {
-        let levels = self.reordered_levels(line.clone());
-        visual_runs_for_line(levels, &line)
-    }
+    pub fn visual_runs(&self, line: Range<usize>) -> (Vec<Level>, Vec<LevelRun>) { unreachable!() 
+
+
+}
 
     /// If processed text has any computed RTL levels
     ///
     /// This information is usually used to skip re-ordering of text when no RTL level is present
     #[inline]
-    pub fn has_rtl(&self) -> bool {
-        !self.is_pure_ltr
-    }
+    pub fn has_rtl(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the paragraph's Direction (Ltr, Rtl, or Mixed) based on its levels.
     #[inline]
-    pub fn direction(&self) -> Direction {
-        para_direction(&self.levels)
-    }
+    pub fn direction(&self) -> Direction { unreachable!() 
+
+}
 }
 
 /// Return a line of the text in display order based on resolved levels.
@@ -886,21 +886,21 @@ fn reorder_line(
     line: Range<usize>,
     levels: Vec<Level>,
     runs: Vec<LevelRun>,
-) -> Cow<'_, str> {
-    // If all isolating run sequences are LTR, no reordering is needed
-    if runs.iter().all(|run| levels[run.start].is_ltr()) {
-        return text[line].into();
-    }
+) -> Cow<'_, str> { unreachable!() 
 
-    let mut result = String::with_capacity(line.len());
-    for run in runs {
-        if levels[run.start].is_rtl() {
-            result.extend(text[run].chars().rev());
-        } else {
-            result.push_str(&text[run]);
-        }
-    }
-    result.into()
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Find the level runs within a line and return them in visual order.
@@ -927,62 +927,62 @@ fn reorder_line(
 /// [Rule L2]: https://www.unicode.org/reports/tr9/#L2
 /// [Rule L3]: https://www.unicode.org/reports/tr9/#L3
 /// [Rule L4]: https://www.unicode.org/reports/tr9/#L4
-fn visual_runs_for_line(levels: Vec<Level>, line: &Range<usize>) -> (Vec<Level>, Vec<LevelRun>) {
-    // Find consecutive level runs.
-    let mut runs = Vec::new();
-    let mut start = line.start;
-    let mut run_level = levels[start];
-    let mut min_level = run_level;
-    let mut max_level = run_level;
+fn visual_runs_for_line(levels: Vec<Level>, line: &Range<usize>) -> (Vec<Level>, Vec<LevelRun>) { unreachable!() 
 
-    for (i, &new_level) in levels.iter().enumerate().take(line.end).skip(start + 1) {
-        if new_level != run_level {
-            // End of the previous run, start of a new one.
-            runs.push(start..i);
-            start = i;
-            run_level = new_level;
-            min_level = cmp::min(run_level, min_level);
-            max_level = cmp::max(run_level, max_level);
-        }
-    }
-    runs.push(start..line.end);
 
-    let run_count = runs.len();
 
-    // Re-order the odd runs.
-    // <http://www.unicode.org/reports/tr9/#L2>
 
-    // Stop at the lowest *odd* level.
-    min_level = min_level.new_lowest_ge_rtl().expect("Level error");
-    // This loop goes through contiguous chunks of level runs that have a level
-    // ≥ max_level and reverses their contents, reducing max_level by 1 each time.
-    while max_level >= min_level {
-        // Look for the start of a sequence of consecutive runs of max_level or higher.
-        let mut seq_start = 0;
-        while seq_start < run_count {
-            if levels[runs[seq_start].start] < max_level {
-                seq_start += 1;
-                continue;
-            }
 
-            // Found the start of a sequence. Now find the end.
-            let mut seq_end = seq_start + 1;
-            while seq_end < run_count {
-                if levels[runs[seq_end].start] < max_level {
-                    break;
-                }
-                seq_end += 1;
-            }
-            // Reverse the runs within this sequence.
-            runs[seq_start..seq_end].reverse();
 
-            seq_start = seq_end;
-        }
-        max_level
-            .lower(1)
-            .expect("Lowering embedding level below zero");
-    }
-    (levels, runs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Reorders pre-calculated levels of a sequence of characters.
@@ -999,84 +999,84 @@ fn visual_runs_for_line(levels: Vec<Level>, line: &Range<usize>) -> (Vec<Level>,
 /// Furthermore, if `levels` is an array that is aligned with code units, bytes within a codepoint may be
 /// reversed. You may need to fix up the map to deal with this. Alternatively, only pass in arrays where each `Level`
 /// is for a single code point.
-fn reorder_visual(levels: &[Level]) -> Vec<usize> {
-    // Gets the next range of characters after start_index with a level greater
-    // than or equal to `max`
-    fn next_range(levels: &[level::Level], mut start_index: usize, max: Level) -> Range<usize> {
-        if levels.is_empty() || start_index >= levels.len() {
-            return start_index..start_index;
-        }
-        while let Some(l) = levels.get(start_index) {
-            if *l >= max {
-                break;
-            }
-            start_index += 1;
-        }
+fn reorder_visual(levels: &[Level]) -> Vec<usize> { unreachable!() 
 
-        if levels.get(start_index).is_none() {
-            // If at the end of the array, adding one will
-            // produce an out-of-range end element
-            return start_index..start_index;
-        }
 
-        let mut end_index = start_index + 1;
-        while let Some(l) = levels.get(end_index) {
-            if *l < max {
-                return start_index..end_index;
-            }
-            end_index += 1;
-        }
 
-        start_index..end_index
-    }
 
-    // This implementation is similar to the L2 implementation in `visual_runs()`
-    // but it cannot benefit from a precalculated LevelRun vector so needs to be different.
 
-    if levels.is_empty() {
-        return vec![];
-    }
 
-    // Get the min and max levels
-    let (mut min, mut max) = levels
-        .iter()
-        .fold((levels[0], levels[0]), |(min, max), &l| {
-            (cmp::min(min, l), cmp::max(max, l))
-        });
 
-    // Initialize an index map
-    let mut result: Vec<usize> = (0..levels.len()).collect();
 
-    if min == max && min.is_ltr() {
-        // Everything is LTR and at the same level, do nothing
-        return result;
-    }
 
-    // Stop at the lowest *odd* level, since everything below that
-    // is LTR and does not need further reordering
-    min = min.new_lowest_ge_rtl().expect("Level error");
 
-    // For each max level, take all contiguous chunks of
-    // levels ≥ max and reverse them
-    //
-    // We can do this check with the original levels instead of checking reorderings because all
-    // prior reorderings will have been for contiguous chunks of levels >> max, which will
-    // be a subset of these chunks anyway.
-    while min <= max {
-        let mut range = 0..0;
-        loop {
-            range = next_range(levels, range.end, max);
-            result[range.clone()].reverse();
 
-            if range.end >= levels.len() {
-                break;
-            }
-        }
 
-        max.lower(1).expect("Level error");
-    }
 
-    result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The core of BidiInfo initialization, factored out into a function that both
@@ -1090,50 +1090,50 @@ fn compute_bidi_info_for_para<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>
     original_classes: &[BidiClass],
     processing_classes: &mut [BidiClass],
     levels: &mut Vec<Level>,
-) {
-    let new_len = levels.len() + para.range.len();
-    levels.resize(new_len, para.level);
-    if para.level == LTR_LEVEL && is_pure_ltr {
-        return;
-    }
+) { unreachable!() 
 
-    let processing_classes = &mut processing_classes[para.range.clone()];
-    let levels = &mut levels[para.range.clone()];
-    let mut level_runs = LevelRunVec::new();
 
-    explicit::compute(
-        text,
-        para.level,
-        original_classes,
-        levels,
-        processing_classes,
-        &mut level_runs,
-    );
 
-    let mut sequences = prepare::IsolatingRunSequenceVec::new();
-    prepare::isolating_run_sequences(
-        para.level,
-        original_classes,
-        levels,
-        level_runs,
-        has_isolate_controls,
-        &mut sequences,
-    );
-    for sequence in &sequences {
-        implicit::resolve_weak(text, sequence, processing_classes);
-        implicit::resolve_neutral(
-            text,
-            data_source,
-            sequence,
-            levels,
-            original_classes,
-            processing_classes,
-        );
-    }
 
-    implicit::resolve_levels(processing_classes, levels);
 
-    assign_levels_to_removed_chars(para.level, original_classes, levels);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Produce the levels for this paragraph as needed for reordering, one level per *code unit*
@@ -1148,57 +1148,57 @@ fn reorder_levels<'a, T: TextSource<'a> + ?Sized>(
     line_levels: &mut [Level],
     line_text: &'a T,
     para_level: Level,
-) {
-    // Reset some whitespace chars to paragraph level.
-    // <http://www.unicode.org/reports/tr9/#L1>
-    let mut reset_from: Option<usize> = Some(0);
-    let mut reset_to: Option<usize> = None;
-    let mut prev_level = para_level;
-    for ((i, c), (_, length)) in line_text.char_indices().zip(line_text.indices_lengths()) {
-        match line_classes[i] {
-            // Segment separator, Paragraph separator
-            B | S => {
-                assert_eq!(reset_to, None);
-                reset_to = Some(i + T::char_len(c));
-                if reset_from.is_none() {
-                    reset_from = Some(i);
-                }
-            }
-            // Whitespace, isolate formatting
-            WS | FSI | LRI | RLI | PDI => {
-                if reset_from.is_none() {
-                    reset_from = Some(i);
-                }
-            }
-            // <https://www.unicode.org/reports/tr9/#Retaining_Explicit_Formatting_Characters>
-            // same as above + set the level
-            RLE | LRE | RLO | LRO | PDF | BN => {
-                if reset_from.is_none() {
-                    reset_from = Some(i);
-                }
-                // also set the level to previous
-                for level in &mut line_levels[i..i + length] {
-                    *level = prev_level;
-                }
-            }
-            _ => {
-                reset_from = None;
-            }
-        }
-        if let (Some(from), Some(to)) = (reset_from, reset_to) {
-            for level in &mut line_levels[from..to] {
-                *level = para_level;
-            }
-            reset_from = None;
-            reset_to = None;
-        }
-        prev_level = line_levels[i];
-    }
-    if let Some(from) = reset_from {
-        for level in &mut line_levels[from..] {
-            *level = para_level;
-        }
-    }
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Contains a reference of `BidiInfo` and one of its `paragraphs`.
@@ -1212,50 +1212,50 @@ pub struct Paragraph<'a, 'text> {
 
 impl<'a, 'text> Paragraph<'a, 'text> {
     #[inline]
-    pub fn new(info: &'a BidiInfo<'text>, para: &'a ParagraphInfo) -> Paragraph<'a, 'text> {
-        Paragraph { info, para }
-    }
+    pub fn new(info: &'a BidiInfo<'text>, para: &'a ParagraphInfo) -> Paragraph<'a, 'text> { unreachable!() 
+
+}
 
     /// Returns if the paragraph is Left direction, right direction or mixed.
     #[inline]
-    pub fn direction(&self) -> Direction {
-        para_direction(&self.info.levels[self.para.range.clone()])
-    }
+    pub fn direction(&self) -> Direction { unreachable!() 
+
+}
 
     /// Returns the `Level` of a certain character in the paragraph.
     #[inline]
-    pub fn level_at(&self, pos: usize) -> Level {
-        let actual_position = self.para.range.start + pos;
-        self.info.levels[actual_position]
-    }
+    pub fn level_at(&self, pos: usize) -> Level { unreachable!() 
+
+
+}
 }
 
 /// Return the directionality of the paragraph (Left, Right or Mixed) from its levels.
 #[cfg_attr(feature = "flame_it", flamer::flame)]
-fn para_direction(levels: &[Level]) -> Direction {
-    let mut ltr = false;
-    let mut rtl = false;
-    for level in levels {
-        if level.is_ltr() {
-            ltr = true;
-            if rtl {
-                return Direction::Mixed;
-            }
-        }
+fn para_direction(levels: &[Level]) -> Direction { unreachable!() 
 
-        if level.is_rtl() {
-            rtl = true;
-            if ltr {
-                return Direction::Mixed;
-            }
-        }
-    }
 
-    if ltr {
-        return Direction::Ltr;
-    }
 
-    Direction::Rtl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Assign levels to characters removed by rule X9.
@@ -1263,12 +1263,12 @@ fn para_direction(levels: &[Level]) -> Direction {
 /// The levels assigned to these characters are not specified by the algorithm.  This function
 /// assigns each one the level of the previous character, to avoid breaking level runs.
 #[cfg_attr(feature = "flame_it", flamer::flame)]
-fn assign_levels_to_removed_chars(para_level: Level, classes: &[BidiClass], levels: &mut [Level]) {
-    for i in 0..levels.len() {
-        if prepare::removed_by_x9(classes[i]) {
-            levels[i] = if i > 0 { levels[i - 1] } else { para_level };
-        }
-    }
+fn assign_levels_to_removed_chars(para_level: Level, classes: &[BidiClass], levels: &mut [Level]) { unreachable!() 
+
+
+
+
+
 }
 
 /// Get the base direction of the text provided according to the Unicode Bidirectional Algorithm.
@@ -1289,8 +1289,8 @@ fn assign_levels_to_removed_chars(para_level: Level, classes: &[BidiClass], leve
 /// If the text contains paragraph separators, this function considers only the first paragraph.
 #[cfg(feature = "hardcoded-data")]
 #[inline]
-pub fn get_base_direction<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> Direction {
-    get_base_direction_with_data_source(&HardcodedBidiData, text)
+pub fn get_base_direction<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> Direction { unreachable!() 
+
 }
 
 /// Get the base direction of the text provided according to the Unicode Bidirectional Algorithm,
@@ -1302,16 +1302,16 @@ pub fn get_base_direction<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> Direct
 /// that is not purely neutral characters.
 #[cfg(feature = "hardcoded-data")]
 #[inline]
-pub fn get_base_direction_full<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> Direction {
-    get_base_direction_full_with_data_source(&HardcodedBidiData, text)
+pub fn get_base_direction_full<'a, T: TextSource<'a> + ?Sized>(text: &'a T) -> Direction { unreachable!() 
+
 }
 
 #[inline]
 pub fn get_base_direction_with_data_source<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
     data_source: &D,
     text: &'a T,
-) -> Direction {
-    get_base_direction_impl(data_source, text, false)
+) -> Direction { unreachable!() 
+
 }
 
 #[inline]
@@ -1322,31 +1322,31 @@ pub fn get_base_direction_full_with_data_source<
 >(
     data_source: &D,
     text: &'a T,
-) -> Direction {
-    get_base_direction_impl(data_source, text, true)
+) -> Direction { unreachable!() 
+
 }
 
 fn get_base_direction_impl<'a, D: BidiDataSource, T: TextSource<'a> + ?Sized>(
     data_source: &D,
     text: &'a T,
     use_full_text: bool,
-) -> Direction {
-    let mut isolate_level = 0;
-    for c in text.chars() {
-        match data_source.bidi_class(c) {
-            LRI | RLI | FSI => isolate_level += 1,
-            PDI if isolate_level > 0 => isolate_level -= 1,
-            L if isolate_level == 0 => return Direction::Ltr,
-            R | AL if isolate_level == 0 => return Direction::Rtl,
-            B if !use_full_text => break,
-            B if use_full_text => isolate_level = 0,
-            _ => (),
-        }
-    }
-    // If no strong char was found, return Mixed. Normally this will be treated as Ltr by callers
-    // (see rule P3), but we don't map this to Ltr here so that a caller that wants to apply other
-    // heuristics to an all-neutral paragraph can tell the difference.
-    Direction::Mixed
+) -> Direction { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Implementation of TextSource for UTF-8 text (a string slice).
@@ -1356,38 +1356,38 @@ impl<'text> TextSource<'text> for str {
     type IndexLenIter = Utf8IndexLenIter<'text>;
 
     #[inline]
-    fn len(&self) -> usize {
-        (self as &str).len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
     #[inline]
-    fn char_at(&self, index: usize) -> Option<(char, usize)> {
-        if let Some(slice) = self.get(index..) {
-            if let Some(ch) = slice.chars().next() {
-                return Some((ch, ch.len_utf8()));
-            }
-        }
-        None
-    }
+    fn char_at(&self, index: usize) -> Option<(char, usize)> { unreachable!() 
+
+
+
+
+
+
+}
     #[inline]
-    fn subrange(&self, range: Range<usize>) -> &Self {
-        &(self as &str)[range]
-    }
+    fn subrange(&self, range: Range<usize>) -> &Self { unreachable!() 
+
+}
     #[inline]
-    fn chars(&'text self) -> Self::CharIter {
-        (self as &str).chars()
-    }
+    fn chars(&'text self) -> Self::CharIter { unreachable!() 
+
+}
     #[inline]
-    fn char_indices(&'text self) -> Self::CharIndexIter {
-        (self as &str).char_indices()
-    }
+    fn char_indices(&'text self) -> Self::CharIndexIter { unreachable!() 
+
+}
     #[inline]
-    fn indices_lengths(&'text self) -> Self::IndexLenIter {
-        Utf8IndexLenIter::new(self)
-    }
+    fn indices_lengths(&'text self) -> Self::IndexLenIter { unreachable!() 
+
+}
     #[inline]
-    fn char_len(ch: char) -> usize {
-        ch.len_utf8()
-    }
+    fn char_len(ch: char) -> usize { unreachable!() 
+
+}
 }
 
 /// Iterator over (UTF-8) string slices returning (index, char_len) tuple.
@@ -1398,23 +1398,23 @@ pub struct Utf8IndexLenIter<'text> {
 
 impl<'text> Utf8IndexLenIter<'text> {
     #[inline]
-    pub fn new(text: &'text str) -> Self {
-        Utf8IndexLenIter {
-            iter: text.char_indices(),
-        }
-    }
+    pub fn new(text: &'text str) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Iterator for Utf8IndexLenIter<'_> {
     type Item = (usize, usize);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some((pos, ch)) = self.iter.next() {
-            return Some((pos, ch.len_utf8()));
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

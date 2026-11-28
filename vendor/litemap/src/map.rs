@@ -71,9 +71,9 @@ impl<K, V> LiteMap<K, V, Vec<(K, V)>> {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
-    pub fn into_tuple_vec(self) -> Vec<(K, V)> {
-        self.values
-    }
+    pub fn into_tuple_vec(self) -> Vec<(K, V)> { unreachable!() 
+
+}
 }
 
 impl<K: ?Sized, V: ?Sized, S> LiteMap<K, V, S>
@@ -95,22 +95,22 @@ where
     S: Store<K, V>,
 {
     /// The number of elements in the [`LiteMap`]
-    pub fn len(&self) -> usize {
-        self.values.lm_len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Whether the [`LiteMap`] is empty
-    pub fn is_empty(&self) -> bool {
-        self.values.lm_is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the key-value pair residing at a particular index
     ///
     /// In most cases, prefer [`LiteMap::get()`] over this method.
     #[inline]
-    pub fn get_indexed(&self, index: usize) -> Option<(&K, &V)> {
-        self.values.lm_get(index)
-    }
+    pub fn get_indexed(&self, index: usize) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Get the lowest-rank key/value pair from the `LiteMap`, if it exists.
     ///
@@ -125,9 +125,9 @@ where
     /// assert_eq!(map.first(), Some((&1, &"uno")));
     /// ```
     #[inline]
-    pub fn first(&self) -> Option<(&K, &V)> {
-        self.values.lm_get(0)
-    }
+    pub fn first(&self) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Get the highest-rank key/value pair from the `LiteMap`, if it exists.
     ///
@@ -142,9 +142,9 @@ where
     /// assert_eq!(map.last(), Some((&3, &"tres")));
     /// ```
     #[inline]
-    pub fn last(&self) -> Option<(&K, &V)> {
-        self.values.lm_last()
-    }
+    pub fn last(&self) -> Option<(&K, &V)> { unreachable!() 
+
+}
 
     /// Returns a new [`LiteMap`] with owned keys and values.
     ///
@@ -173,19 +173,19 @@ where
         V: Borrow<VB>,
         Box<KB>: for<'a> From<&'a KB>,
         Box<VB>: for<'a> From<&'a VB>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(Box::from(k.borrow()), Box::from(v.borrow()))
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`LiteMap`] with owned keys and cloned values.
     ///
@@ -213,19 +213,19 @@ where
         SB: StoreMut<Box<KB>, V>,
         K: Borrow<KB>,
         Box<KB>: for<'a> From<&'a KB>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(Box::from(k.borrow()), v.clone())
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`LiteMap`] with cloned keys and owned values.
     ///
@@ -253,19 +253,19 @@ where
         SB: StoreMut<K, Box<VB>>,
         V: Borrow<VB>,
         Box<VB>: for<'a> From<&'a VB>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(k.clone(), Box::from(v.borrow()))
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K: ?Sized, V: ?Sized, S> LiteMap<K, V, S>
@@ -288,19 +288,19 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + ?Sized,
-    {
-        match self.find_index(key) {
-            #[expect(clippy::unwrap_used)] // find_index returns a valid index
-            Ok(found) => Some(self.values.lm_get(found).unwrap().1),
-            Err(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Binary search the map with `predicate` to find a key, returning the value.
-    pub fn get_by(&self, predicate: impl FnMut(&K) -> Ordering) -> Option<&V> {
-        let index = self.values.lm_binary_search_by(predicate).ok()?;
-        self.values.lm_get(index).map(|(_, v)| v)
-    }
+    pub fn get_by(&self, predicate: impl FnMut(&K) -> Ordering) -> Option<&V> { unreachable!() 
+
+
+}
 
     /// Returns whether `key` is contained in this map
     ///
@@ -317,9 +317,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + ?Sized,
-    {
-        self.find_index(key).is_ok()
-    }
+    { unreachable!() 
+
+}
 
     /// Obtain the index for a given key, or if the key is not found, the index
     /// at which it would be inserted.
@@ -333,9 +333,9 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + ?Sized,
-    {
-        self.values.lm_binary_search_by(|k| k.borrow().cmp(key))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<K: ?Sized, V: ?Sized, S> LiteMap<K, V, S>
@@ -359,14 +359,14 @@ where
     /// assert_eq!(sub_map.get(&2), Some(&"two"));
     /// assert_eq!(sub_map.get(&3), Some(&"three"));
     /// ```
-    pub fn get_indexed_range(&self, range: Range<usize>) -> Option<LiteMap<K, V, &S::Slice>> {
-        let subslice = self.values.lm_get_range(range)?;
-        Some(LiteMap {
-            values: subslice,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        })
-    }
+    pub fn get_indexed_range(&self, range: Range<usize>) -> Option<LiteMap<K, V, &S::Slice>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Borrows this [`LiteMap`] as one of its slice type.
     ///
@@ -386,16 +386,16 @@ where
     /// assert_eq!(borrowed_map.get(&1), Some(&"one"));
     /// assert_eq!(borrowed_map.get(&2), Some(&"two"));
     /// ```
-    pub fn as_sliced(&self) -> LiteMap<K, V, &S::Slice> {
-        // Won't panic: 0..self.len() is within range
-        #[expect(clippy::unwrap_used)]
-        let subslice = self.values.lm_get_range(0..self.len()).unwrap();
-        LiteMap {
-            values: subslice,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    pub fn as_sliced(&self) -> LiteMap<K, V, &S::Slice> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Borrows the backing buffer of this [`LiteMap`] as its slice type.
     ///
@@ -413,11 +413,11 @@ where
     /// let slice = map.as_slice();
     /// assert_eq!(slice, &[(1, "one"), (2, "two")]);
     /// ```
-    pub fn as_slice(&self) -> &S::Slice {
-        // Won't panic: 0..self.len() is within range
-        #[expect(clippy::unwrap_used)]
-        self.values.lm_get_range(0..self.len()).unwrap()
-    }
+    pub fn as_slice(&self) -> &S::Slice { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K: 'a, V: 'a, S> LiteMap<K, V, S>
@@ -446,19 +446,19 @@ where
         K: Borrow<KB>,
         V: Borrow<VB>,
         SB: StoreMut<&'a KB, &'a VB>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(k.borrow(), v.borrow())
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`LiteMap`] with keys borrowed from this one and cloned values.
     ///
@@ -480,19 +480,19 @@ where
         K: Borrow<KB>,
         V: Clone,
         SB: StoreMut<&'a KB, V>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(k.borrow(), v.clone())
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a new [`LiteMap`] with values borrowed from this one and cloned keys.
     ///
@@ -514,19 +514,19 @@ where
         K: Clone,
         V: Borrow<VB>,
         SB: StoreMut<K, &'a VB>,
-    {
-        let mut values = SB::lm_with_capacity(self.len());
-        for i in 0..self.len() {
-            #[expect(clippy::unwrap_used)] // iterating over our own length
-            let (k, v) = self.values.lm_get(i).unwrap();
-            values.lm_push(k.clone(), v.borrow())
-        }
-        LiteMap {
-            values,
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> LiteMap<K, V, S>
@@ -534,18 +534,18 @@ where
     S: StoreMut<K, V>,
 {
     /// Construct a new [`LiteMap`] with a given capacity
-    pub fn with_capacity(capacity: usize) -> Self {
-        Self {
-            values: S::lm_with_capacity(capacity),
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    pub fn with_capacity(capacity: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Remove all elements from the [`LiteMap`]
-    pub fn clear(&mut self) {
-        self.values.lm_clear()
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     /// Reserve capacity for `additional` more elements to be inserted into
     /// the [`LiteMap`] to avoid frequent reallocations.
@@ -553,9 +553,9 @@ where
     /// See [`Vec::reserve()`] for more information.
     ///
     /// [`Vec::reserve()`]: alloc::vec::Vec::reserve
-    pub fn reserve(&mut self, additional: usize) {
-        self.values.lm_reserve(additional)
-    }
+    pub fn reserve(&mut self, additional: usize) { unreachable!() 
+
+}
 }
 
 impl<K, V, S> LiteMap<K, V, S>
@@ -580,13 +580,13 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + ?Sized,
-    {
-        match self.find_index(key) {
-            #[expect(clippy::unwrap_used)] // find_index returns a valid index
-            Ok(found) => Some(self.values.lm_get_mut(found).unwrap().1),
-            Err(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Appends `value` with `key` to the end of the underlying vector, returning
     /// `key` and `value` _if it failed_. Useful for extending with an existing
@@ -617,16 +617,16 @@ where
     /// assert_eq!(map.get(&2), None);
     /// ```
     #[must_use]
-    pub fn try_append(&mut self, key: K, value: V) -> Option<(K, V)> {
-        if let Some(last) = self.values.lm_last() {
-            if last.0 >= &key {
-                return Some((key, value));
-            }
-        }
+    pub fn try_append(&mut self, key: K, value: V) -> Option<(K, V)> { unreachable!() 
 
-        self.values.lm_push(key, value);
-        None
-    }
+
+
+
+
+
+
+
+}
 
     /// Insert `value` with `key`, returning the existing value if it exists.
     ///
@@ -639,24 +639,24 @@ where
     /// assert_eq!(map.get(&1), Some(&"one"));
     /// assert_eq!(map.get(&3), None);
     /// ```
-    pub fn insert(&mut self, key: K, value: V) -> Option<V> {
-        self.insert_save_key(key, value).map(|(_, v)| v)
-    }
+    pub fn insert(&mut self, key: K, value: V) -> Option<V> { unreachable!() 
+
+}
 
     /// Version of [`Self::insert()`] that returns both the key and the old value.
-    fn insert_save_key(&mut self, key: K, value: V) -> Option<(K, V)> {
-        match self.values.lm_binary_search_by(|k| k.cmp(&key)) {
-            #[expect(clippy::unwrap_used)] // Index came from binary_search
-            Ok(found) => Some((
-                key,
-                mem::replace(self.values.lm_get_mut(found).unwrap().1, value),
-            )),
-            Err(ins) => {
-                self.values.lm_insert(ins, key, value);
-                None
-            }
-        }
-    }
+    fn insert_save_key(&mut self, key: K, value: V) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to insert a unique entry into the map.
     ///
@@ -681,15 +681,15 @@ where
     /// assert_eq!(map.try_insert(2, "TWO"), Some((2, "TWO")));
     /// assert_eq!(map.len(), 3);
     /// ```
-    pub fn try_insert(&mut self, key: K, value: V) -> Option<(K, V)> {
-        match self.values.lm_binary_search_by(|k| k.cmp(&key)) {
-            Ok(_) => Some((key, value)),
-            Err(ins) => {
-                self.values.lm_insert(ins, key, value);
-                None
-            }
-        }
-    }
+    pub fn try_insert(&mut self, key: K, value: V) -> Option<(K, V)> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Attempts to insert a unique entry into the map.
     ///
@@ -736,18 +736,18 @@ where
         &mut self,
         key: K,
         value: impl FnOnce(&K) -> Result<V, E>,
-    ) -> Result<(usize, &V), E> {
-        let idx = match self.values.lm_binary_search_by(|k| k.cmp(&key)) {
-            Ok(idx) => idx,
-            Err(idx) => {
-                let value = value(&key)?;
-                self.values.lm_insert(idx, key, value);
-                idx
-            }
-        };
-        #[expect(clippy::unwrap_used)] // item at idx found or inserted above
-        Ok((idx, self.values.lm_get(idx).unwrap().1))
-    }
+    ) -> Result<(usize, &V), E> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Remove the value at `key`, returning it if it exists.
     ///
@@ -764,12 +764,12 @@ where
     where
         K: Borrow<Q>,
         Q: Ord + ?Sized,
-    {
-        match self.values.lm_binary_search_by(|k| k.borrow().cmp(key)) {
-            Ok(found) => Some(self.values.lm_remove(found).1),
-            Err(_) => None,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, S> LiteMap<K, V, S>
@@ -809,54 +809,54 @@ where
     /// assert_eq!(map3.len(), 1);
     /// assert_eq!(map3.get(&2), Some("two").as_ref());
     /// ```
-    pub fn extend_from_litemap(&mut self, other: Self) -> Option<Self> {
-        if self.is_empty() {
-            self.values = other.values;
-            return None;
-        }
-        if other.is_empty() {
-            return None;
-        }
-        if self.last().map(|(k, _)| k) < other.first().map(|(k, _)| k) {
-            // append other to self
-            self.values.lm_extend_end(other.values);
-            None
-        } else if self.first().map(|(k, _)| k) > other.last().map(|(k, _)| k) {
-            // prepend other to self
-            self.values.lm_extend_start(other.values);
-            None
-        } else {
-            // insert every element
-            let leftover_tuples = other
-                .values
-                .lm_into_iter()
-                .filter_map(|(k, v)| self.insert_save_key(k, v))
-                .collect();
-            let ret = LiteMap {
-                values: leftover_tuples,
-                _key_type: PhantomData,
-                _value_type: PhantomData,
-            };
-            if ret.is_empty() {
-                None
-            } else {
-                Some(ret)
-            }
-        }
-    }
+    pub fn extend_from_litemap(&mut self, other: Self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Default for LiteMap<K, V, S>
 where
     S: Store<K, V> + Default,
 {
-    fn default() -> Self {
-        Self {
-            values: S::default(),
-            _key_type: PhantomData,
-            _value_type: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 impl<K, V, S> Index<&'_ K> for LiteMap<K, V, S>
 where
@@ -864,36 +864,36 @@ where
     S: Store<K, V>,
 {
     type Output = V;
-    fn index(&self, key: &K) -> &V {
-        #[expect(clippy::panic)] // documented
-        match self.get(key) {
-            Some(v) => v,
-            None => panic!("no entry found for key"),
-        }
-    }
+    fn index(&self, key: &K) -> &V { unreachable!() 
+
+
+
+
+
+}
 }
 impl<K, V, S> IndexMut<&'_ K> for LiteMap<K, V, S>
 where
     K: Ord,
     S: StoreMut<K, V>,
 {
-    fn index_mut(&mut self, key: &K) -> &mut V {
-        #[expect(clippy::panic)] // documented
-        match self.get_mut(key) {
-            Some(v) => v,
-            None => panic!("no entry found for key"),
-        }
-    }
+    fn index_mut(&mut self, key: &K) -> &mut V { unreachable!() 
+
+
+
+
+
+}
 }
 impl<K, V, S> FromIterator<(K, V)> for LiteMap<K, V, S>
 where
     K: Ord,
     S: StoreFromIterable<K, V>,
 {
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        let values = S::lm_sort_from_iter(iter);
-        Self::from_sorted_store_unchecked(values)
-    }
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, K: 'a, V: 'a, S> LiteMap<K, V, S>
@@ -945,9 +945,9 @@ where
     type Item = (K, V);
     type IntoIter = S::KeyValueIntoIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.values.lm_into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a LiteMap<K, V, S>
@@ -957,9 +957,9 @@ where
     type Item = (&'a K, &'a V);
     type IntoIter = S::KeyValueIter;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.values.lm_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a mut LiteMap<K, V, S>
@@ -969,9 +969,9 @@ where
     type Item = (&'a K, &'a mut V);
     type IntoIter = S::KeyValueIterMut;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.values.lm_iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V, S> LiteMap<K, V, S>
@@ -1002,9 +1002,9 @@ where
     pub fn retain<F>(&mut self, predicate: F)
     where
         F: FnMut(&K, &V) -> bool,
-    {
-        self.values.lm_retain(predicate)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'a, K, V> LiteMap<K, V, &'a [(K, V)]> {
@@ -1225,12 +1225,12 @@ pub enum Entry<'a, K, V, S> {
 }
 
 impl<K, V, S> Debug for Entry<'_, K, V, S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Self::Occupied(arg0) => f.debug_tuple("Occupied").field(arg0).finish(),
-            Self::Vacant(arg0) => f.debug_tuple("Vacant").field(arg0).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// A view into an occupied entry in a `LiteMap`.
@@ -1240,11 +1240,11 @@ pub struct OccupiedEntry<'a, K, V, S> {
 }
 
 impl<K, V, S> Debug for OccupiedEntry<'_, K, V, S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("OccupiedEntry")
-            .field("index", &self.index)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// A view into a vacant entry in a `LiteMap`.
@@ -1255,11 +1255,11 @@ pub struct VacantEntry<'a, K, V, S> {
 }
 
 impl<K, V, S> Debug for VacantEntry<'_, K, V, S> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("VacantEntry")
-            .field("index", &self.index)
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, K, V, S> Entry<'a, K, V, S>
@@ -1269,45 +1269,45 @@ where
 {
     /// Ensures a value is in the entry by inserting the default value if empty,
     /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert(self, default: V) -> &'a mut V {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
     pub fn or_default(self) -> &'a mut V
     where
         V: Default,
-    {
-        self.or_insert(V::default())
-    }
+    { unreachable!() 
+
+}
 
     /// Ensures a value is in the entry by inserting the result of the default function if empty,
     /// and returns a mutable reference to the value in the entry.
-    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default()),
-        }
-    }
+    pub fn or_insert_with<F: FnOnce() -> V>(self, default: F) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Provides in-place mutable access to an occupied entry before any
     /// potential inserts into the map.
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
-    {
-        match self {
-            Entry::Occupied(mut entry) => {
-                f(entry.get_mut());
-                Entry::Occupied(entry)
-            }
-            Entry::Vacant(entry) => Entry::Vacant(entry),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, K, V, S> OccupiedEntry<'a, K, V, S>
@@ -1316,38 +1316,38 @@ where
     S: StoreMut<K, V>,
 {
     /// Gets a reference to the key in the entry.
-    pub fn key(&self) -> &K {
-        #[expect(clippy::unwrap_used)] // index is valid while we have a reference to the map
-        self.map.values.lm_get(self.index).unwrap().0
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+
+}
 
     /// Gets a reference to the value in the entry.
-    pub fn get(&self) -> &V {
-        #[expect(clippy::unwrap_used)] // index is valid while we have a reference to the map
-        self.map.values.lm_get(self.index).unwrap().1
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+
+}
 
     /// Gets a mutable reference to the value in the entry.
-    pub fn get_mut(&mut self) -> &mut V {
-        #[expect(clippy::unwrap_used)] // index is valid while we have a reference to the map
-        self.map.values.lm_get_mut(self.index).unwrap().1
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+
+}
 
     /// Converts the entry into a mutable reference to the value in the entry with a lifetime bound to the map.
-    pub fn into_mut(self) -> &'a mut V {
-        #[expect(clippy::unwrap_used)] // index is valid while we have a reference to the map
-        self.map.values.lm_get_mut(self.index).unwrap().1
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+
+}
 
     /// Sets the value of the entry, and returns the entry's old value.
-    pub fn insert(&mut self, value: V) -> V {
-        mem::replace(self.get_mut(), value)
-    }
+    pub fn insert(&mut self, value: V) -> V { unreachable!() 
+
+}
 
     /// Takes the value out of the entry, and returns it.
-    pub fn remove(self) -> V {
-        self.map.values.lm_remove(self.index).1
-    }
+    pub fn remove(self) -> V { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> VacantEntry<'a, K, V, S>
@@ -1356,18 +1356,18 @@ where
     S: StoreMut<K, V>,
 {
     /// Gets a reference to the key that would be used when inserting a value through the `VacantEntry`.
-    pub fn key(&self) -> &K {
-        &self.key
-    }
+    pub fn key(&self) -> &K { unreachable!() 
+
+}
 
     /// Sets the value of the entry with the `VacantEntry`'s key, and returns a mutable reference to it.
-    pub fn insert(self, value: V) -> &'a mut V {
-        // index is valid insert index that was found via binary search
-        // it's valid while we have a reference to the map
-        self.map.values.lm_insert(self.index, self.key, value);
-        #[expect(clippy::unwrap_used)] // we inserted at self.index above
-        self.map.values.lm_get_mut(self.index).unwrap().1
-    }
+    pub fn insert(self, value: V) -> &'a mut V { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V, S> LiteMap<K, V, S>
@@ -1376,16 +1376,16 @@ where
     S: StoreMut<K, V>,
 {
     /// Gets the entry for the given key in the map for in-place manipulation.
-    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> {
-        match self.values.lm_binary_search_by(|k| k.cmp(&key)) {
-            Ok(index) => Entry::Occupied(OccupiedEntry { map: self, index }),
-            Err(index) => Entry::Vacant(VacantEntry {
-                map: self,
-                key,
-                index,
-            }),
-        }
-    }
+    pub fn entry(&mut self, key: K) -> Entry<'_, K, V, S> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Extend<(K, V)> for LiteMap<K, V, S>
@@ -1393,9 +1393,9 @@ where
     K: Ord,
     S: StoreBulkMut<K, V>,
 {
-    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) {
-        self.values.lm_extend(iter)
-    }
+    fn extend<T: IntoIterator<Item = (K, V)>>(&mut self, iter: T) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

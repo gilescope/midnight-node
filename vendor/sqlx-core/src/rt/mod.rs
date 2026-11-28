@@ -113,25 +113,25 @@ pub async fn yield_now() {
 }
 
 #[track_caller]
-pub fn test_block_on<F: Future>(f: F) -> F::Output {
-    #[cfg(feature = "_rt-tokio")]
-    {
-        return tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            .build()
-            .expect("failed to start Tokio runtime")
-            .block_on(f);
-    }
+pub fn test_block_on<F: Future>(f: F) -> F::Output { unreachable!() 
 
-    #[cfg(all(feature = "_rt-async-std", not(feature = "_rt-tokio")))]
-    {
-        async_std::task::block_on(f)
-    }
 
-    #[cfg(not(any(feature = "_rt-async-std", feature = "_rt-tokio")))]
-    {
-        missing_rt(f)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[track_caller]

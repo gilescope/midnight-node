@@ -152,9 +152,9 @@ impl From<RenderErrorReason> for RenderError {
 
 impl RenderError {
     #[deprecated(since = "5.0.0", note = "Use RenderErrorReason instead")]
-    pub fn new<T: AsRef<str>>(desc: T) -> RenderError {
-        RenderErrorReason::Other(desc.as_ref().to_string()).into()
-    }
+    pub fn new<T: AsRef<str>>(desc: T) -> RenderError { unreachable!() 
+
+}
 
     pub fn strict_error(path: Option<&String>) -> RenderError {
         RenderErrorReason::MissingVariable(path.map(|p| p.to_owned())).into()
@@ -164,9 +164,9 @@ impl RenderError {
     pub fn from_error<E>(_error_info: &str, cause: E) -> RenderError
     where
         E: StdError + Send + Sync + 'static,
-    {
-        RenderErrorReason::NestedError(Box::new(cause)).into()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     pub(crate) fn is_unimplemented(&self) -> bool {
@@ -174,15 +174,15 @@ impl RenderError {
     }
 
     /// Get `RenderErrorReason` for this error
-    pub fn reason(&self) -> &RenderErrorReason {
-        self.reason.as_ref()
-    }
+    pub fn reason(&self) -> &RenderErrorReason { unreachable!() 
+
+}
 }
 
 impl StdError for RenderError {
-    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-        Some(self.reason())
-    }
+    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+
+}
 }
 
 /// Template parsing error
@@ -248,18 +248,18 @@ impl TemplateError {
     }
 
     /// Get the line number and column number of this error
-    pub fn pos(&self) -> Option<(usize, usize)> {
-        match (self.line_no, self.column_no) {
-            (Some(line_no), Some(column_no)) => Some((line_no, column_no)),
-            _ => None,
-        }
-    }
+    pub fn pos(&self) -> Option<(usize, usize)> { unreachable!() 
+
+
+
+
+}
 
     /// Get template name of this error
     /// Returns `None` when the template has no associated name
-    pub fn name(&self) -> Option<&String> {
-        self.template_name.as_ref()
-    }
+    pub fn name(&self) -> Option<&String> { unreachable!() 
+
+}
 }
 
 impl From<(IOError, String)> for TemplateError {
@@ -271,9 +271,9 @@ impl From<(IOError, String)> for TemplateError {
 
 #[cfg(feature = "dir_source")]
 impl From<WalkdirError> for TemplateError {
-    fn from(e: WalkdirError) -> TemplateError {
-        TemplateError::of(TemplateErrorReason::from(e))
-    }
+    fn from(e: WalkdirError) -> TemplateError { unreachable!() 
+
+}
 }
 
 fn template_segment(template_str: &str, line: usize, col: usize) -> String {

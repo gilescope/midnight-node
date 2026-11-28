@@ -24,22 +24,22 @@ pub struct MemoryAllocationTracker {
 }
 
 impl MemoryAllocationTracker {
-	pub fn new() -> Result<Self, tikv_jemalloc_ctl::Error> {
-		Ok(Self {
-			epoch: tikv_jemalloc_ctl::epoch::mib()?,
-			allocated: stats::allocated::mib()?,
-			resident: stats::resident::mib()?,
-		})
-	}
+	pub fn new() -> Result<Self, tikv_jemalloc_ctl::Error> { unreachable!() 
 
-	pub fn snapshot(&self) -> Result<MemoryAllocationSnapshot, tikv_jemalloc_ctl::Error> {
-		// update stats by advancing the allocation epoch
-		self.epoch.advance()?;
 
-		let allocated = self.allocated.read()?;
-		let resident = self.resident.read()?;
-		Ok(MemoryAllocationSnapshot { allocated, resident })
-	}
+
+
+
+}
+
+	pub fn snapshot(&self) -> Result<MemoryAllocationSnapshot, tikv_jemalloc_ctl::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Snapshot of collected memory metrics.

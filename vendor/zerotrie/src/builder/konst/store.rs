@@ -85,9 +85,9 @@ impl<'a, T> ConstSlice<'a, T> {
 }
 
 impl<'a, T> From<&'a [T]> for ConstSlice<'a, T> {
-    fn from(other: &'a [T]) -> Self {
-        Self::from_slice(other)
-    }
+    fn from(other: &'a [T]) -> Self { unreachable!() 
+
+}
 }
 
 /// A const-friendly mutable data structure backed by an array.
@@ -99,9 +99,9 @@ pub(crate) struct ConstArrayBuilder<const N: usize, T> {
 }
 
 impl<const N: usize, T: Default> Default for ConstArrayBuilder<N, T> {
-    fn default() -> Self {
-        Self::new_empty([(); N].map(|_| Default::default()), 0)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize, T> ConstArrayBuilder<N, T> {
@@ -205,9 +205,9 @@ impl<const N: usize> ConstArrayBuilder<N, u8> {
 impl<const N: usize, T: Copy> ConstArrayBuilder<N, T> {
     /// Swaps the elements at positions `i` and `j`.
     #[cfg(feature = "alloc")]
-    pub fn swap_or_panic(&mut self, i: usize, j: usize) {
-        self.full_array.swap(self.start + i, self.start + j);
-    }
+    pub fn swap_or_panic(&mut self, i: usize, j: usize) { unreachable!() 
+
+}
 }
 
 /// Evaluates a block over each element of a const slice. Takes three arguments:
@@ -239,9 +239,9 @@ pub(crate) struct ConstLengthsStack<const K: usize> {
 }
 
 impl<const K: usize> core::fmt::Debug for ConstLengthsStack<K> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.as_slice().fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<const K: usize> ConstLengthsStack<K> {
@@ -315,9 +315,9 @@ impl<const K: usize> ConstLengthsStack<K> {
     }
 
     /// Non-const function that returns the initialized elements as a slice.
-    fn as_slice(&self) -> &[Option<BranchMeta>] {
-        &self.data[0..self.idx]
-    }
+    fn as_slice(&self) -> &[Option<BranchMeta>] { unreachable!() 
+
+}
 }
 
 impl<const K: usize> ConstArrayBuilder<K, BranchMeta> {

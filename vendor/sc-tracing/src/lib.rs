@@ -69,9 +69,9 @@ pub enum TracingReceiver {
 }
 
 impl Default for TracingReceiver {
-	fn default() -> Self {
-		Self::Log
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A handler for tracing `SpanDatum`
@@ -135,9 +135,9 @@ pub struct Values {
 
 impl Values {
 	/// Returns a new instance of Values
-	pub fn new() -> Self {
-		Default::default()
-	}
+	pub fn new() -> Self { unreachable!() 
+
+}
 
 	/// Checks if all individual collections are empty
 	pub fn is_empty(&self) -> bool {
@@ -174,26 +174,26 @@ impl Serialize for Values {
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: Serializer,
-	{
-		let len = self.bool_values.len() +
-			self.i64_values.len() +
-			self.u64_values.len() +
-			self.string_values.len();
-		let mut map = serializer.serialize_map(Some(len))?;
-		for (k, v) in &self.bool_values {
-			map.serialize_entry(k, v)?;
-		}
-		for (k, v) in &self.i64_values {
-			map.serialize_entry(k, v)?;
-		}
-		for (k, v) in &self.u64_values {
-			map.serialize_entry(k, v)?;
-		}
-		for (k, v) in &self.string_values {
-			map.serialize_entry(k, v)?;
-		}
-		map.end()
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Values {

@@ -11,19 +11,19 @@ use crate::{
 pub struct NeighbourHandle(Handle);
 
 impl NeighbourHandle {
-    pub fn new(handle: Handle) -> Self {
-        NeighbourHandle(handle)
-    }
+    pub fn new(handle: Handle) -> Self { unreachable!() 
+
+}
 
     /// List neighbour entries (equivalent to `ip neighbour show`)
-    pub fn get(&self) -> NeighbourGetRequest {
-        NeighbourGetRequest::new(self.0.clone())
-    }
+    pub fn get(&self) -> NeighbourGetRequest { unreachable!() 
+
+}
 
     /// Add a new neighbour entry (equivalent to `ip neighbour add`)
-    pub fn add(&self, index: u32, destination: IpAddr) -> NeighbourAddRequest {
-        NeighbourAddRequest::new(self.0.clone(), index, destination)
-    }
+    pub fn add(&self, index: u32, destination: IpAddr) -> NeighbourAddRequest { unreachable!() 
+
+}
 
     #[cfg(not(target_os = "freebsd"))]
     /// Add a new fdb entry (equivalent to `bridge fdb add`)
@@ -32,7 +32,7 @@ impl NeighbourHandle {
     }
 
     /// Delete a neighbour entry (equivalent to `ip neighbour delete`)
-    pub fn del(&self, message: NeighbourMessage) -> NeighbourDelRequest {
-        NeighbourDelRequest::new(self.0.clone(), message)
-    }
+    pub fn del(&self, message: NeighbourMessage) -> NeighbourDelRequest { unreachable!() 
+
+}
 }

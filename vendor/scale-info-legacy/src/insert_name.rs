@@ -109,48 +109,48 @@ impl core::convert::TryFrom<LookupName> for InsertName {
 
 impl core::convert::TryFrom<&str> for InsertName {
     type Error = ParseError;
-    fn try_from(s: &str) -> Result<Self, Self::Error> {
-        Self::parse(s)
-    }
+    fn try_from(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl core::convert::TryFrom<String> for InsertName {
     type Error = ParseError;
-    fn try_from(s: String) -> Result<Self, Self::Error> {
-        Self::parse(&s)
-    }
+    fn try_from(s: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for InsertName {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{}", self)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for InsertName {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str(&self.name)?;
-        if !self.params.is_empty() {
-            f.write_char('<')?;
-            for (idx, param) in self.params.iter().enumerate() {
-                if idx != 0 {
-                    f.write_str(", ")?;
-                }
-                f.write_str(param)?;
-            }
-            f.write_char('>')?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl serde::Serialize for InsertName {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(&self.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for InsertName {

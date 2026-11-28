@@ -18,47 +18,47 @@ pub enum Version {
 impl Version {
     /// Is this version expected to have a public key?
     #[must_use]
-    pub fn has_public_key(self) -> bool {
-        match self {
-            Version::V1 => false,
-            Version::V2 => true,
-        }
-    }
+    pub fn has_public_key(self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> Decode<'a> for Version {
     type Error = der::Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> der::Result<Self> {
-        Version::try_from(u8::decode(reader)?).map_err(|_| reader.error(Self::TAG.value_error()))
-    }
+    fn decode<R: Reader<'a>>(reader: &mut R) -> der::Result<Self> { unreachable!() 
+
+}
 }
 
 impl Encode for Version {
-    fn encoded_len(&self) -> der::Result<der::Length> {
-        der::Length::from(1u8).for_tlv(self.tag())
-    }
+    fn encoded_len(&self) -> der::Result<der::Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> der::Result<()> {
-        u8::from(*self).encode(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> der::Result<()> { unreachable!() 
+
+}
 }
 
 impl From<Version> for u8 {
-    fn from(version: Version) -> Self {
-        version as u8
-    }
+    fn from(version: Version) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<u8> for Version {
     type Error = Error;
-    fn try_from(byte: u8) -> Result<Version, Error> {
-        match byte {
-            0 => Ok(Version::V1),
-            1 => Ok(Version::V2),
-            _ => Err(Self::TAG.value_error().into()),
-        }
-    }
+    fn try_from(byte: u8) -> Result<Version, Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FixedTag for Version {

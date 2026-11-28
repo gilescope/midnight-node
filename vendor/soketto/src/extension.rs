@@ -69,9 +69,9 @@ pub trait Extension: std::fmt::Debug {
 	fn decode(&mut self, header: &mut Header, data: &mut Vec<u8>) -> Result<(), BoxedError>;
 
 	/// The reserved bits this extension uses.
-	fn reserved_bits(&self) -> (bool, bool, bool) {
-		(false, false, false)
-	}
+	fn reserved_bits(&self) -> (bool, bool, bool) { unreachable!() 
+
+}
 }
 
 impl<E: Extension + ?Sized> Extension for Box<E> {
@@ -112,13 +112,13 @@ pub struct Param<'a> {
 }
 
 impl<'a> fmt::Display for Param<'a> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		if let Some(v) = &self.value {
-			write!(f, "{} = {}", self.name, v)
-		} else {
-			write!(f, "{}", self.name)
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Param<'a> {
@@ -144,7 +144,7 @@ impl<'a> Param<'a> {
 	}
 
 	/// Turn this parameter into one that owns its values.
-	pub fn acquire(self) -> Param<'static> {
-		Param { name: Cow::Owned(self.name.into_owned()), value: self.value.map(|v| Cow::Owned(v.into_owned())) }
-	}
+	pub fn acquire(self) -> Param<'static> { unreachable!() 
+
+}
 }

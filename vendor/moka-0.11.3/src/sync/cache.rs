@@ -832,12 +832,12 @@ impl<K, V, S> Clone for Cache<K, V, S> {
     ///
     /// This operation is cheap as it only creates thread-safe reference counted
     /// pointers to the shared internal data structures.
-    fn clone(&self) -> Self {
-        Self {
-            base: self.base.clone(),
-            value_initializer: Arc::clone(&self.value_initializer),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<K, V, S> fmt::Debug for Cache<K, V, S>
@@ -847,30 +847,30 @@ where
     // TODO: Remove these bounds from S.
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut d_map = f.debug_map();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for (k, v) in self.iter() {
-            d_map.entry(&k, &v);
-        }
 
-        d_map.finish()
-    }
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Cache<K, V, S> {
     /// Returns cache’s name.
-    pub fn name(&self) -> Option<&str> {
-        self.base.name()
-    }
+    pub fn name(&self) -> Option<&str> { unreachable!() 
+
+}
 
     /// Returns a read-only cache policy of this cache.
     ///
     /// At this time, cache policy cannot be modified after cache creation.
     /// A future version may support to modify it.
-    pub fn policy(&self) -> Policy {
-        self.base.policy()
-    }
+    pub fn policy(&self) -> Policy { unreachable!() 
+
+}
 
     /// Returns an approximate number of entries in this cache.
     ///
@@ -917,9 +917,9 @@ impl<K, V, S> Cache<K, V, S> {
     /// concurrent insertions or removals, or if some entries are pending removal due
     /// to expiration. This inaccuracy can be mitigated by performing a `sync()`
     /// first. See [`entry_count`](#method.entry_count) for a sample code.
-    pub fn weighted_size(&self) -> u64 {
-        self.base.weighted_size()
-    }
+    pub fn weighted_size(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<K, V> Cache<K, V, RandomState>
@@ -933,22 +933,22 @@ where
     /// `time_to_live`, use the [`CacheBuilder`][builder-struct].
     ///
     /// [builder-struct]: ./struct.CacheBuilder.html
-    pub fn new(max_capacity: u64) -> Self {
-        let build_hasher = RandomState::default();
-        let housekeeper_conf = housekeeper::Configuration::new_thread_pool(true);
-        Self::with_everything(
-            None,
-            Some(max_capacity),
-            None,
-            build_hasher,
-            None,
-            None,
-            None,
-            Default::default(),
-            false,
-            housekeeper_conf,
-        )
-    }
+    pub fn new(max_capacity: u64) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a [`CacheBuilder`][builder-struct], which can builds a `Cache` or
     /// `SegmentedCache` with various configuration knobs.
@@ -1008,17 +1008,17 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.base.contains_key_with_hash(key, self.base.hash(key))
-    }
+    { unreachable!() 
+
+}
 
     pub(crate) fn contains_key_with_hash<Q>(&self, key: &Q, hash: u64) -> bool
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.base.contains_key_with_hash(key, hash)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key.
     ///
@@ -1044,9 +1044,9 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.base.get_with_hash(key, hash, need_key)
-    }
+    { unreachable!() 
+
+}
 
     /// Takes a key `K` and returns an [`OwnedKeyEntrySelector`] that can be used to
     /// select or insert an entry.
@@ -1074,10 +1074,10 @@ where
     pub fn entry(&self, key: K) -> OwnedKeyEntrySelector<'_, K, V, S>
     where
         K: Hash + Eq,
-    {
-        let hash = self.base.hash(&key);
-        OwnedKeyEntrySelector::new(key, hash, self)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Takes a reference `&Q` of a key and returns an [`RefKeyEntrySelector`] that
     /// can be used to select or insert an entry.
@@ -1106,10 +1106,10 @@ where
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.base.hash(key);
-        RefKeyEntrySelector::new(key, hash, self)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure and inserts the output.
@@ -1184,13 +1184,13 @@ where
     /// thread 0, 2 and 3 above), this method will restart and resolve one of the
     /// remaining `init` closure.
     ///
-    pub fn get_with(&self, key: K, init: impl FnOnce() -> V) -> V {
-        let hash = self.base.hash(&key);
-        let key = Arc::new(key);
-        let replace_if = None as Option<fn(&V) -> bool>;
-        self.get_or_insert_with_hash_and_fun(key, hash, init, replace_if, false)
-            .into_value()
-    }
+    pub fn get_with(&self, key: K, init: impl FnOnce() -> V) -> V { unreachable!() 
+
+
+
+
+
+}
 
     /// Similar to [`get_with`](#method.get_with), but instead of passing an owned
     /// key, you can pass a reference to the key. If the key does not exist in the
@@ -1199,13 +1199,13 @@ where
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.base.hash(key);
-        let replace_if = None as Option<fn(&V) -> bool>;
+    { unreachable!() 
 
-        self.get_or_insert_with_hash_by_ref_and_fun(key, hash, init, replace_if, false)
-            .into_value()
-    }
+
+
+
+
+}
 
     /// Deprecated, replaced with
     /// [`entry()::or_insert_with_if()`](./struct.OwnedKeyEntrySelector.html#method.or_insert_with_if)
@@ -1215,12 +1215,12 @@ where
         key: K,
         init: impl FnOnce() -> V,
         replace_if: impl FnMut(&V) -> bool,
-    ) -> V {
-        let hash = self.base.hash(&key);
-        let key = Arc::new(key);
-        self.get_or_insert_with_hash_and_fun(key, hash, init, Some(replace_if), false)
-            .into_value()
-    }
+    ) -> V { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn get_or_insert_with_hash_and_fun(
         &self,
@@ -1229,11 +1229,11 @@ where
         init: impl FnOnce() -> V,
         mut replace_if: Option<impl FnMut(&V) -> bool>,
         need_key: bool,
-    ) -> Entry<K, V> {
-        self.base
-            .get_with_hash_and_ignore_if(&key, hash, replace_if.as_mut(), need_key)
-            .unwrap_or_else(|| self.insert_with_hash_and_fun(key, hash, init, replace_if, need_key))
-    }
+    ) -> Entry<K, V> { unreachable!() 
+
+
+
+}
 
     // Need to create new function instead of using the existing
     // `get_or_insert_with_hash_and_fun`. The reason is `by_ref` function will
@@ -1251,14 +1251,14 @@ where
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        self.base
-            .get_with_hash_and_ignore_if(key, hash, replace_if.as_mut(), need_key)
-            .unwrap_or_else(|| {
-                let key = Arc::new(key.to_owned());
-                self.insert_with_hash_and_fun(key, hash, init, replace_if, need_key)
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn insert_with_hash_and_fun(
         &self,
@@ -1267,50 +1267,50 @@ where
         init: impl FnOnce() -> V,
         mut replace_if: Option<impl FnMut(&V) -> bool>,
         need_key: bool,
-    ) -> Entry<K, V> {
-        let get = || {
-            self.base
-                .get_with_hash_without_recording(&key, hash, replace_if.as_mut())
-        };
-        let insert = |v| self.insert_with_hash(key.clone(), hash, v);
+    ) -> Entry<K, V> { unreachable!() 
 
-        let k = if need_key {
-            Some(Arc::clone(&key))
-        } else {
-            None
-        };
 
-        let type_id = ValueInitializer::<K, V, S>::type_id_for_get_with();
-        let post_init = ValueInitializer::<K, V, S>::post_init_for_get_with;
 
-        match self
-            .value_initializer
-            .try_init_or_read(&key, type_id, get, init, insert, post_init)
-        {
-            InitResult::Initialized(v) => {
-                crossbeam_epoch::pin().flush();
-                Entry::new(k, v, true)
-            }
-            InitResult::ReadExisting(v) => Entry::new(k, v, false),
-            InitResult::InitErr(_) => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get_or_insert_with_hash(
         &self,
         key: Arc<K>,
         hash: u64,
         init: impl FnOnce() -> V,
-    ) -> Entry<K, V> {
-        match self.base.get_with_hash(&key, hash, true) {
-            Some(entry) => entry,
-            None => {
-                let value = init();
-                self.insert_with_hash(Arc::clone(&key), hash, value.clone());
-                Entry::new(Some(key), value, true)
-            }
-        }
-    }
+    ) -> Entry<K, V> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get_or_insert_with_hash_by_ref<Q>(
         &self,
@@ -1321,17 +1321,17 @@ where
     where
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        match self.base.get_with_hash(key, hash, true) {
-            Some(entry) => entry,
-            None => {
-                let key = Arc::new(key.to_owned());
-                let value = init();
-                self.insert_with_hash(Arc::clone(&key), hash, value.clone());
-                Entry::new(Some(key), value, true)
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure, and inserts the value if
@@ -1420,13 +1420,13 @@ where
     pub fn optionally_get_with<F>(&self, key: K, init: F) -> Option<V>
     where
         F: FnOnce() -> Option<V>,
-    {
-        let hash = self.base.hash(&key);
-        let key = Arc::new(key);
+    { unreachable!() 
 
-        self.get_or_optionally_insert_with_hash_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+
+
+
+
+}
 
     /// Similar to [`optionally_get_with`](#method.optionally_get_with), but instead
     /// of passing an owned key, you can pass a reference to the key. If the key does
@@ -1437,11 +1437,11 @@ where
         F: FnOnce() -> Option<V>,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.base.hash(key);
-        self.get_or_optionally_insert_with_hash_by_ref_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub(super) fn get_or_optionally_insert_with_hash_and_fun<F>(
         &self,
@@ -1452,14 +1452,14 @@ where
     ) -> Option<Entry<K, V>>
     where
         F: FnOnce() -> Option<V>,
-    {
-        let entry = self.get_with_hash(&key, hash, need_key);
-        if entry.is_some() {
-            return entry;
-        }
+    { unreachable!() 
 
-        self.optionally_insert_with_hash_and_fun(key, hash, init, need_key)
-    }
+
+
+
+
+
+}
 
     pub(super) fn get_or_optionally_insert_with_hash_by_ref_and_fun<F, Q>(
         &self,
@@ -1472,15 +1472,15 @@ where
         F: FnOnce() -> Option<V>,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let entry = self.get_with_hash(key, hash, need_key);
-        if entry.is_some() {
-            return entry;
-        }
+    { unreachable!() 
 
-        let key = Arc::new(key.to_owned());
-        self.optionally_insert_with_hash_and_fun(key, hash, init, need_key)
-    }
+
+
+
+
+
+
+}
 
     pub(super) fn optionally_insert_with_hash_and_fun<F>(
         &self,
@@ -1491,38 +1491,38 @@ where
     ) -> Option<Entry<K, V>>
     where
         F: FnOnce() -> Option<V>,
-    {
-        let get = || {
-            let ignore_if = None as Option<&mut fn(&V) -> bool>;
-            self.base
-                .get_with_hash_without_recording(&key, hash, ignore_if)
-        };
-        let insert = |v| self.insert_with_hash(key.clone(), hash, v);
+    { unreachable!() 
 
-        let k = if need_key {
-            Some(Arc::clone(&key))
-        } else {
-            None
-        };
 
-        let type_id = ValueInitializer::<K, V, S>::type_id_for_optionally_get_with();
-        let post_init = ValueInitializer::<K, V, S>::post_init_for_optionally_get_with;
 
-        match self
-            .value_initializer
-            .try_init_or_read(&key, type_id, get, init, insert, post_init)
-        {
-            InitResult::Initialized(v) => {
-                crossbeam_epoch::pin().flush();
-                Some(Entry::new(k, v, true))
-            }
-            InitResult::ReadExisting(v) => Some(Entry::new(k, v, false)),
-            InitResult::InitErr(_) => {
-                crossbeam_epoch::pin().flush();
-                None
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a _clone_ of the value corresponding to the key. If the value does
     /// not exist, evaluates the `init` closure, and inserts the value if `Ok(value)`
@@ -1615,12 +1615,12 @@ where
     where
         F: FnOnce() -> Result<V, E>,
         E: Send + Sync + 'static,
-    {
-        let hash = self.base.hash(&key);
-        let key = Arc::new(key);
-        self.get_or_try_insert_with_hash_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Similar to [`try_get_with`](#method.try_get_with), but instead of passing an
     /// owned key, you can pass a reference to the key. If the key does not exist in
@@ -1631,11 +1631,11 @@ where
         E: Send + Sync + 'static,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        let hash = self.base.hash(key);
-        self.get_or_try_insert_with_hash_by_ref_and_fun(key, hash, init, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub(crate) fn get_or_try_insert_with_hash_and_fun<F, E>(
         &self,
@@ -1647,13 +1647,13 @@ where
     where
         F: FnOnce() -> Result<V, E>,
         E: Send + Sync + 'static,
-    {
-        if let Some(entry) = self.get_with_hash(&key, hash, need_key) {
-            return Ok(entry);
-        }
+    { unreachable!() 
 
-        self.try_insert_with_hash_and_fun(key, hash, init, need_key)
-    }
+
+
+
+
+}
 
     pub(crate) fn get_or_try_insert_with_hash_by_ref_and_fun<F, Q, E>(
         &self,
@@ -1667,14 +1667,14 @@ where
         E: Send + Sync + 'static,
         K: Borrow<Q>,
         Q: ToOwned<Owned = K> + Hash + Eq + ?Sized,
-    {
-        if let Some(entry) = self.get_with_hash(key, hash, false) {
-            return Ok(entry);
-        }
+    { unreachable!() 
 
-        let key = Arc::new(key.to_owned());
-        self.try_insert_with_hash_and_fun(key, hash, init, need_key)
-    }
+
+
+
+
+
+}
 
     pub(crate) fn try_insert_with_hash_and_fun<F, E>(
         &self,
@@ -1686,38 +1686,38 @@ where
     where
         F: FnOnce() -> Result<V, E>,
         E: Send + Sync + 'static,
-    {
-        let get = || {
-            let ignore_if = None as Option<&mut fn(&V) -> bool>;
-            self.base
-                .get_with_hash_without_recording(&key, hash, ignore_if)
-        };
-        let insert = |v| self.insert_with_hash(key.clone(), hash, v);
+    { unreachable!() 
 
-        let k = if need_key {
-            Some(Arc::clone(&key))
-        } else {
-            None
-        };
 
-        let type_id = ValueInitializer::<K, V, S>::type_id_for_try_get_with::<E>();
-        let post_init = ValueInitializer::<K, V, S>::post_init_for_try_get_with;
 
-        match self
-            .value_initializer
-            .try_init_or_read(&key, type_id, get, init, insert, post_init)
-        {
-            InitResult::Initialized(v) => {
-                crossbeam_epoch::pin().flush();
-                Ok(Entry::new(k, v, true))
-            }
-            InitResult::ReadExisting(v) => Ok(Entry::new(k, v, false)),
-            InitResult::InitErr(e) => {
-                crossbeam_epoch::pin().flush();
-                Err(e)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inserts a key-value pair into the cache.
     ///
@@ -1772,10 +1772,10 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.base.hash(key);
-        self.invalidate_with_hash(key, hash, true)
-    }
+    { unreachable!() 
+
+
+}
 
     pub(crate) fn invalidate_with_hash<Q>(&self, key: &Q, hash: u64, need_value: bool) -> Option<V>
     where
@@ -1847,9 +1847,9 @@ where
     /// Like the `invalidate` method, this method does not clear the historic
     /// popularity estimator of keys so that it retains the client activities of
     /// trying to retrieve an item.
-    pub fn invalidate_all(&self) {
-        self.base.invalidate_all();
-    }
+    pub fn invalidate_all(&self) { unreachable!() 
+
+}
 
     /// Discards cached values that satisfy a predicate.
     ///
@@ -1879,9 +1879,9 @@ where
     pub fn invalidate_entries_if<F>(&self, predicate: F) -> Result<PredicateId, PredicateError>
     where
         F: Fn(&K, &V) -> bool + Send + Sync + 'static,
-    {
-        self.base.invalidate_entries_if(Arc::new(predicate))
-    }
+    { unreachable!() 
+
+}
 
     pub(crate) fn invalidate_entries_with_arc_fun<F>(
         &self,
@@ -1889,9 +1889,9 @@ where
     ) -> Result<PredicateId, PredicateError>
     where
         F: Fn(&K, &V) -> bool + Send + Sync + 'static,
-    {
-        self.base.invalidate_entries_if(predicate)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates an iterator visiting all key-value pairs in arbitrary order. The
     /// iterator element type is `(Arc<K>, V)`, where `V` is a clone of a stored
@@ -1940,9 +1940,9 @@ where
     /// assert!(iter.next().is_none());
     /// ```
     ///
-    pub fn iter(&self) -> Iter<'_, K, V> {
-        Iter::with_single_cache_segment(&self.base, self.num_cht_segments())
-    }
+    pub fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K, V, S> IntoIterator for &'a Cache<K, V, S>
@@ -1955,9 +1955,9 @@ where
 
     type IntoIter = Iter<'a, K, V>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<K, V, S> ConcurrentCacheExt<K, V> for Cache<K, V, S>
@@ -1966,9 +1966,9 @@ where
     V: Clone + Send + Sync + 'static,
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn sync(&self) {
-        self.base.inner.sync(MAX_SYNC_REPEATS);
-    }
+    fn sync(&self) { unreachable!() 
+
+}
 }
 
 //
@@ -1980,17 +1980,17 @@ where
     V: Clone + Send + Sync + 'static,
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn num_cht_segments(&self) -> usize {
-        self.base.num_cht_segments()
-    }
+    fn num_cht_segments(&self) -> usize { unreachable!() 
 
-    fn scanning_get(&self, key: &Arc<K>) -> Option<V> {
-        self.base.scanning_get(key)
-    }
+}
 
-    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> {
-        self.base.keys(cht_segment)
-    }
+    fn scanning_get(&self, key: &Arc<K>) -> Option<V> { unreachable!() 
+
+}
+
+    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> { unreachable!() 
+
+}
 }
 
 //

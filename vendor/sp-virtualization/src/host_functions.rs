@@ -51,23 +51,23 @@ pub struct ExecBuffer {
 }
 
 impl AsRef<[u8]> for ExecBuffer {
-	fn as_ref(&self) -> &[u8] {
-		// SAFETY: `ExecBuffer` is `#[repr(C)]` with a well-defined layout of primitive fields
-		// and no implicit padding.
-		unsafe {
-			core::slice::from_raw_parts(self as *const Self as *const u8, mem::size_of::<Self>())
-		}
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsMut<[u8]> for ExecBuffer {
-	fn as_mut(&mut self) -> &mut [u8] {
-		// SAFETY: `ExecBuffer` is `#[repr(C)]` with a well-defined layout of primitive fields
-		// and no implicit padding.
-		unsafe {
-			core::slice::from_raw_parts_mut(self as *mut Self as *mut u8, mem::size_of::<Self>())
-		}
-	}
+	fn as_mut(&mut self) -> &mut [u8] { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Status returned by the `run` host function.
@@ -114,9 +114,9 @@ impl From<u32> for ModuleId {
 }
 
 impl From<ModuleId> for u32 {
-	fn from(id: ModuleId) -> Self {
-		id.0
-	}
+	fn from(id: ModuleId) -> Self { unreachable!() 
+
+}
 }
 
 impl IntoI64 for ModuleId {
@@ -124,16 +124,16 @@ impl IntoI64 for ModuleId {
 }
 
 impl From<ModuleId> for i64 {
-	fn from(id: ModuleId) -> Self {
-		u32::from(id) as i64
-	}
+	fn from(id: ModuleId) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<i64> for ModuleId {
 	type Error = ();
-	fn try_from(value: i64) -> Result<Self, Self::Error> {
-		u32::try_from(value).map(ModuleId::from).map_err(|_| ())
-	}
+	fn try_from(value: i64) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 /// Result of a successful `compile_*` host function call.
@@ -156,19 +156,19 @@ impl IntoI64 for CompiledModule {
 }
 
 impl From<CompiledModule> for i64 {
-	fn from(m: CompiledModule) -> Self {
-		let status = u8::from(m.status) as i64;
-		(status << 32) | (u32::from(m.id) as i64)
-	}
+	fn from(m: CompiledModule) -> Self { unreachable!() 
+
+
+}
 }
 
 impl TryFrom<i64> for CompiledModule {
 	type Error = ();
-	fn try_from(value: i64) -> Result<Self, Self::Error> {
-		let id = ModuleId::from(value as u32);
-		let status = CompileStatus::try_from((value >> 32) as u8).map_err(|_| ())?;
-		Ok(Self { id, status })
-	}
+	fn try_from(value: i64) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl From<u32> for InstanceId {
@@ -178,9 +178,9 @@ impl From<u32> for InstanceId {
 }
 
 impl From<InstanceId> for u32 {
-	fn from(id: InstanceId) -> Self {
-		id.0
-	}
+	fn from(id: InstanceId) -> Self { unreachable!() 
+
+}
 }
 
 impl IntoI64 for InstanceId {
@@ -188,16 +188,16 @@ impl IntoI64 for InstanceId {
 }
 
 impl From<InstanceId> for i64 {
-	fn from(id: InstanceId) -> Self {
-		u32::from(id) as i64
-	}
+	fn from(id: InstanceId) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<i64> for InstanceId {
 	type Error = ();
-	fn try_from(value: i64) -> Result<Self, Self::Error> {
-		u32::try_from(value).map(InstanceId::from).map_err(|_| ())
-	}
+	fn try_from(value: i64) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 // The following code is an excerpt from RFC-145 implementation (still to be adopted)
@@ -217,12 +217,12 @@ where
 	R: From<OR>,
 	E: From<OE>,
 {
-	fn from(result: Result<OR, OE>) -> Self {
-		match result {
-			Ok(value) => Self::Ok(value.into()),
-			Err(error) => Self::Err(error.into()),
-		}
-	}
+	fn from(result: Result<OR, OE>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<R, E, OR, OE> From<RIIntResult<R, E>> for Result<OR, OE>
@@ -230,12 +230,12 @@ where
 	OR: From<R>,
 	OE: From<E>,
 {
-	fn from(result: RIIntResult<R, E>) -> Self {
-		match result {
-			RIIntResult::Ok(value) => Ok(value.into()),
-			RIIntResult::Err(error) => Err(error.into()),
-		}
-	}
+	fn from(result: RIIntResult<R, E>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 trait IntoI64: Into<i64> {
@@ -247,19 +247,19 @@ impl IntoI64 for u32 {
 }
 
 impl<R: Into<i64> + IntoI64, E: Into<i64> + strum::EnumCount> From<RIIntResult<R, E>> for i64 {
-	fn from(result: RIIntResult<R, E>) -> Self {
-		match result {
-			RIIntResult::Ok(value) => value.into(),
-			RIIntResult::Err(e) => {
-				let error_code: i64 = e.into();
-				assert!(
-					error_code < 0 && error_code >= -(E::COUNT as i64),
-					"Error variant index out of bounds"
-				);
-				error_code
-			},
-		}
-	}
+	fn from(result: RIIntResult<R, E>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<R: TryFrom<i64> + IntoI64, E: TryFrom<i64> + strum::EnumCount> TryFrom<i64>
@@ -267,15 +267,15 @@ impl<R: TryFrom<i64> + IntoI64, E: TryFrom<i64> + strum::EnumCount> TryFrom<i64>
 {
 	type Error = ();
 
-	fn try_from(value: i64) -> Result<Self, Self::Error> {
-		if value >= 0 && value <= R::MAX.into() {
-			Ok(RIIntResult::Ok(value.try_into().map_err(|_| ())?))
-		} else if value < 0 && value >= -(E::COUNT as i64) {
-			Ok(RIIntResult::Err(value.try_into().map_err(|_| ())?))
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(value: i64) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct VoidResult;
@@ -285,33 +285,33 @@ impl IntoI64 for VoidResult {
 }
 
 impl From<()> for VoidResult {
-	fn from(_: ()) -> Self {
-		VoidResult
-	}
+	fn from(_: ()) -> Self { unreachable!() 
+
+}
 }
 
 impl From<VoidResult> for () {
-	fn from(_: VoidResult) -> Self {
-		()
-	}
+	fn from(_: VoidResult) -> Self { unreachable!() 
+
+}
 }
 
 impl From<VoidResult> for i64 {
-	fn from(_: VoidResult) -> Self {
-		0
-	}
+	fn from(_: VoidResult) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<i64> for VoidResult {
 	type Error = ();
 
-	fn try_from(value: i64) -> Result<Self, Self::Error> {
-		if value == 0 {
-			Ok(VoidResult)
-		} else {
-			Err(())
-		}
-	}
+	fn try_from(value: i64) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 // ---^^^--- 8< CUT HERE 8< ---^^^---

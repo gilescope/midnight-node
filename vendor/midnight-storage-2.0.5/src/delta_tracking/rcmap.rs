@@ -114,35 +114,35 @@ impl<D: DB> Storable<D> for ChildRef<D> {
 }
 
 impl<D: DB> Serializable for ChildRef<D> {
-    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> {
-        self.child.serialize(writer)
-    }
+    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> { unreachable!() 
 
-    fn serialized_size(&self) -> usize {
-        self.child.serialized_size()
-    }
+}
+
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<D: DB> Deserializable for ChildRef<D> {
-    fn deserialize(reader: &mut impl std::io::Read, recursive_depth: u32) -> std::io::Result<Self> {
-        ArenaKey::<D::Hasher>::deserialize(reader, recursive_depth).map(ChildRef::new)
-    }
+    fn deserialize(reader: &mut impl std::io::Read, recursive_depth: u32) -> std::io::Result<Self> { unreachable!() 
+
+}
 }
 
 impl<D: DB> Distribution<ChildRef<D>> for Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> ChildRef<D> {
-        ChildRef::new(ArenaKey::Ref(rng.r#gen()))
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> ChildRef<D> { unreachable!() 
+
+}
 }
 
 // Manual impl because we don't derive Storable
 impl<D: DB> Tagged for ChildRef<D> {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        "childref[v1]".into()
-    }
-    fn tag_unique_factor() -> String {
-        "children[v1]".into()
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 /// Reference count map for tracking charged keys in write and delete costing.
@@ -320,12 +320,12 @@ where
 }
 
 impl<D: DB> Distribution<RcMap<D>> for Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> RcMap<D> {
-        RcMap {
-            rc_ge_1: rng.r#gen(),
-            rc_0: rng.r#gen(),
-        }
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> RcMap<D> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

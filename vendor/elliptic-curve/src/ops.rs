@@ -26,9 +26,9 @@ pub trait BatchInvert: Field {
     ///
     /// # Panics
     /// If `elements.len() != scratch_space.len()`.
-    fn batch_invert_in_place(elements: &mut [Self], scratch_space: &mut [Self]) -> Self {
-        BatchInverter::invert_with_external_scratch(elements, scratch_space)
-    }
+    fn batch_invert_in_place(elements: &mut [Self], scratch_space: &mut [Self]) -> Self { unreachable!() 
+
+}
 
     /// Variable-time batch inversion.
     ///
@@ -38,10 +38,10 @@ pub trait BatchInvert: Field {
     /// This should NOT be used on secret values!
     ///
     /// </div>
-    fn batch_invert_in_place_vartime(elements: &mut [Self], scratch_space: &mut [Self]) -> Self {
-        // Call the constant-time implementation by default
-        Self::batch_invert_in_place(elements, scratch_space)
-    }
+    fn batch_invert_in_place_vartime(elements: &mut [Self], scratch_space: &mut [Self]) -> Self { unreachable!() 
+
+
+}
 }
 
 /// Perform a doubling (i.e. `self + self`).
@@ -52,9 +52,9 @@ pub trait Double: Sized {
 
     /// Double this value in-place, assigning `self + self` to `self`.
     #[inline]
-    fn double_in_place(&mut self) {
-        *self = self.double();
-    }
+    fn double_in_place(&mut self) { unreachable!() 
+
+}
 }
 
 /// Linear combination.
@@ -68,23 +68,23 @@ where
     PointsAndScalars: AsRef<[(Self, Self::Scalar)]> + ?Sized,
 {
     /// Calculates `x1 * k1 + ... + xn * kn`.
-    fn lincomb(points_and_scalars: &PointsAndScalars) -> Self {
-        points_and_scalars
-            .as_ref()
-            .iter()
-            .copied()
-            .map(|(point, scalar)| point * scalar)
-            .sum()
-    }
+    fn lincomb(points_and_scalars: &PointsAndScalars) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Calculates `x1 * k1 + ... + xn * kn`.
     ///
     /// This is equivalent to [`LinearCombination::lincomb`] except
     /// that it may leak the value of the points and/or scalars due to
     /// variable-time behavior.
-    fn lincomb_vartime(points_and_scalars: &PointsAndScalars) -> Self {
-        Self::lincomb(points_and_scalars)
-    }
+    fn lincomb_vartime(points_and_scalars: &PointsAndScalars) -> Self { unreachable!() 
+
+}
 }
 
 /// Variable-time equivalent of the [`Mul`] trait.
@@ -115,17 +115,17 @@ pub trait MulByGeneratorVartime: Group + for<'a> MulVartime<&'a Self::Scalar> {
     /// Multiply by the generator of the prime-order subgroup.
     ///
     /// Variable-time equivalent of [`Group::mul_by_generator`].
-    fn mul_by_generator_vartime(scalar: &Self::Scalar) -> Self {
-        Self::generator().mul_vartime(scalar)
-    }
+    fn mul_by_generator_vartime(scalar: &Self::Scalar) -> Self { unreachable!() 
+
+}
 
     /// Multiply `a` by the generator of the prime-order subgroup, adding the result to the point
     /// `P` multiplied by the scalar `b`, i.e. compute `aG + bP`.
     ///
     /// This operation is the core of many signature verification algorithms.
-    fn mul_by_generator_and_mul_add_vartime(a: &Self::Scalar, b: &Self::Scalar, p: &Self) -> Self {
-        Self::mul_by_generator_vartime(a) + p.mul_vartime(b)
-    }
+    fn mul_by_generator_and_mul_add_vartime(a: &Self::Scalar, b: &Self::Scalar, p: &Self) -> Self { unreachable!() 
+
+}
 }
 
 /// Modular reduction to a non-zero output.

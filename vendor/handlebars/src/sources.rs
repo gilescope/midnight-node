@@ -14,23 +14,23 @@ pub(crate) struct FileSource {
 }
 
 impl FileSource {
-    pub(crate) fn new(path: PathBuf) -> FileSource {
-        FileSource { path }
-    }
+    pub(crate) fn new(path: PathBuf) -> FileSource { unreachable!() 
+
+}
 }
 
 impl Source for FileSource {
     type Item = String;
     type Error = IOError;
 
-    fn load(&self) -> Result<Self::Item, Self::Error> {
-        let mut reader = BufReader::new(File::open(&self.path)?);
+    fn load(&self) -> Result<Self::Item, Self::Error> { unreachable!() 
 
-        let mut buf = String::new();
-        reader.read_to_string(&mut buf)?;
 
-        Ok(buf)
-    }
+
+
+
+
+}
 }
 
 pub(crate) struct LazySource<F: Fn() -> Option<String>> {
@@ -38,16 +38,16 @@ pub(crate) struct LazySource<F: Fn() -> Option<String>> {
 }
 
 impl<F: Fn() -> Option<String>> LazySource<F> {
-    pub(crate) fn new(loader: F) -> LazySource<F> {
-        LazySource { loader }
-    }
+    pub(crate) fn new(loader: F) -> LazySource<F> { unreachable!() 
+
+}
 }
 
 impl<F: Fn() -> Option<String>> Source for LazySource<F> {
     type Item = String;
     type Error = IOError;
 
-    fn load(&self) -> Result<Self::Item, Self::Error> {
-        (self.loader)().ok_or(IOError::new(ErrorKind::Other, "Source load error"))
-    }
+    fn load(&self) -> Result<Self::Item, Self::Error> { unreachable!() 
+
+}
 }

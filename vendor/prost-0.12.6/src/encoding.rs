@@ -228,9 +228,9 @@ impl DecodeContext {
 
     #[cfg(feature = "no-recursion-limit")]
     #[inline]
-    pub(crate) fn enter_recursion(&self) -> DecodeContext {
-        DecodeContext {}
-    }
+    pub(crate) fn enter_recursion(&self) -> DecodeContext { unreachable!() 
+
+}
 
     /// Checks whether the recursion limit has been reached in the stack of
     /// decodes described by the `DecodeContext` at `self.ctx`.
@@ -250,9 +250,9 @@ impl DecodeContext {
     #[cfg(feature = "no-recursion-limit")]
     #[inline]
     #[allow(clippy::unnecessary_wraps)] // needed in other features
-    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> {
-        Ok(())
-    }
+    pub(crate) fn limit_reached(&self) -> Result<(), DecodeError> { unreachable!() 
+
+}
 }
 
 /// Returns the encoded length of the value in LEB128 variable length format.
@@ -797,11 +797,11 @@ pub mod string {
     pub fn encode<B>(tag: u32, value: &String, buf: &mut B)
     where
         B: BufMut,
-    {
-        encode_key(tag, WireType::LengthDelimited, buf);
-        encode_varint(value.len() as u64, buf);
-        buf.put_slice(value.as_bytes());
-    }
+    { unreachable!() 
+
+
+
+}
     pub fn merge<B>(
         wire_type: WireType,
         value: &mut String,
@@ -891,32 +891,32 @@ mod sealed {
         where
             B: BufMut;
 
-        fn is_empty(&self) -> bool {
-            self.len() == 0
-        }
+        fn is_empty(&self) -> bool { unreachable!() 
+
+}
     }
 }
 
 impl BytesAdapter for Bytes {}
 
 impl sealed::BytesAdapter for Bytes {
-    fn len(&self) -> usize {
-        Buf::remaining(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn replace_with<B>(&mut self, mut buf: B)
     where
         B: Buf,
-    {
-        *self = buf.copy_to_bytes(buf.remaining());
-    }
+    { unreachable!() 
+
+}
 
     fn append_to<B>(&self, buf: &mut B)
     where
         B: BufMut,
-    {
-        buf.put(self.clone())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl BytesAdapter for Vec<u8> {}
@@ -1092,11 +1092,11 @@ pub mod message {
     where
         M: Message,
         B: BufMut,
-    {
-        for msg in messages {
-            encode(tag, msg, buf);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge_repeated<M, B>(
         wire_type: WireType,
@@ -1145,11 +1145,11 @@ pub mod group {
     where
         M: Message,
         B: BufMut,
-    {
-        encode_key(tag, WireType::StartGroup, buf);
-        msg.encode_raw(buf);
-        encode_key(tag, WireType::EndGroup, buf);
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge<M, B>(
         tag: u32,
@@ -1161,32 +1161,32 @@ pub mod group {
     where
         M: Message,
         B: Buf,
-    {
-        check_wire_type(WireType::StartGroup, wire_type)?;
+    { unreachable!() 
 
-        ctx.limit_reached()?;
-        loop {
-            let (field_tag, field_wire_type) = decode_key(buf)?;
-            if field_wire_type == WireType::EndGroup {
-                if field_tag != tag {
-                    return Err(DecodeError::new("unexpected end group tag"));
-                }
-                return Ok(());
-            }
 
-            M::merge_field(msg, field_tag, field_wire_type, buf, ctx.enter_recursion())?;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn encode_repeated<M, B>(tag: u32, messages: &[M], buf: &mut B)
     where
         M: Message,
         B: BufMut,
-    {
-        for msg in messages {
-            encode(tag, msg, buf);
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 
     pub fn merge_repeated<M, B>(
         tag: u32,
@@ -1198,29 +1198,29 @@ pub mod group {
     where
         M: Message + Default,
         B: Buf,
-    {
-        check_wire_type(WireType::StartGroup, wire_type)?;
-        let mut msg = M::default();
-        merge(tag, WireType::StartGroup, &mut msg, buf, ctx)?;
-        messages.push(msg);
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn encoded_len<M>(tag: u32, msg: &M) -> usize
     where
         M: Message,
-    {
-        2 * key_len(tag) + msg.encoded_len()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     pub fn encoded_len_repeated<M>(tag: u32, messages: &[M]) -> usize
     where
         M: Message,
-    {
-        2 * key_len(tag) * messages.len() + messages.iter().map(Message::encoded_len).sum::<usize>()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Rust doesn't have a `Map` trait, so macros are currently the best way to be

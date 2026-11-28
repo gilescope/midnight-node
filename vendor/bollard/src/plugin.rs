@@ -50,18 +50,18 @@ impl Docker {
     pub async fn list_plugins(
         &self,
         options: Option<crate::query_parameters::ListPluginsOptions>,
-    ) -> Result<Vec<Plugin>, Error> {
-        let url = "/plugins";
+    ) -> Result<Vec<Plugin>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -85,18 +85,18 @@ impl Docker {
     ///
     /// docker.inspect_plugin("vieux/sshfs:latest");
     /// ```
-    pub async fn inspect_plugin(&self, plugin_name: &str) -> Result<Plugin, Error> {
-        let url = format!("/plugins/{plugin_name}/json");
+    pub async fn inspect_plugin(&self, plugin_name: &str) -> Result<Plugin, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -130,18 +130,18 @@ impl Docker {
         &self,
         plugin_name: &str,
         options: Option<crate::query_parameters::RemovePluginOptions>,
-    ) -> Result<Plugin, Error> {
-        let url = format!("/plugins/{plugin_name}");
+    ) -> Result<Plugin, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -175,18 +175,18 @@ impl Docker {
         &self,
         plugin_name: &str,
         options: Option<crate::query_parameters::EnablePluginOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/plugins/{plugin_name}/enable");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -220,18 +220,18 @@ impl Docker {
         &self,
         plugin_name: &str,
         options: Option<crate::query_parameters::DisablePluginOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/plugins/{plugin_name}/disable");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -263,18 +263,18 @@ impl Docker {
     pub async fn get_plugin_privileges(
         &self,
         options: crate::query_parameters::GetPluginPrivilegesOptions,
-    ) -> Result<Vec<PluginPrivilege>, Error> {
-        let url = "/plugins/privileges";
+    ) -> Result<Vec<PluginPrivilege>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            Some(options),
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -393,20 +393,20 @@ impl Docker {
         &self,
         options: crate::query_parameters::CreatePluginOptions,
         tar: BodyType,
-    ) -> Result<(), Error> {
-        let url = "/plugins/create";
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new()
-                .method(Method::POST)
-                .header("Content-Type", "application/x-tar"),
-            Some(options),
-            Ok(tar),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -451,19 +451,19 @@ impl Docker {
         options: crate::query_parameters::UpgradePluginOptions,
         privileges: Vec<PluginPrivilege>,
         credentials: Option<DockerCredentials>,
-    ) -> Result<(), Error> {
-        let url = format!("/plugins/{plugin_name}/upgrade");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Docker::serialize_payload(Some(privileges)),
-            DockerCredentialsHeader::Auth(credentials),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -499,19 +499,19 @@ impl Docker {
         &self,
         plugin_name: &str,
         credentials: Option<DockerCredentials>,
-    ) -> Result<(), Error> {
-        let url = format!("/plugins/{plugin_name}/push");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request_with_registry_auth(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-            DockerCredentialsHeader::Auth(credentials),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -545,16 +545,16 @@ impl Docker {
         &self,
         plugin_name: &str,
         config: Vec<String>,
-    ) -> Result<(), Error> {
-        let url = format!("/plugins/{plugin_name}/set");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            None::<String>,
-            Docker::serialize_payload(Some(config)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

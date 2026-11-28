@@ -335,103 +335,103 @@ impl TryFrom<u8> for DefaultFunction {
 impl FromStr for DefaultFunction {
     type Err = String;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        use DefaultFunction::*;
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
 
-        match s {
-            "addInteger" => Ok(AddInteger),
-            "subtractInteger" => Ok(SubtractInteger),
-            "multiplyInteger" => Ok(MultiplyInteger),
-            "divideInteger" => Ok(DivideInteger),
-            "quotientInteger" => Ok(QuotientInteger),
-            "remainderInteger" => Ok(RemainderInteger),
-            "modInteger" => Ok(ModInteger),
-            "equalsInteger" => Ok(EqualsInteger),
-            "lessThanInteger" => Ok(LessThanInteger),
-            "lessThanEqualsInteger" => Ok(LessThanEqualsInteger),
-            "appendByteString" => Ok(AppendByteString),
-            "consByteString" => Ok(ConsByteString),
-            "sliceByteString" => Ok(SliceByteString),
-            "lengthOfByteString" => Ok(LengthOfByteString),
-            "indexByteString" => Ok(IndexByteString),
-            "equalsByteString" => Ok(EqualsByteString),
-            "lessThanByteString" => Ok(LessThanByteString),
-            "lessThanEqualsByteString" => Ok(LessThanEqualsByteString),
-            "sha2_256" => Ok(Sha2_256),
-            "sha3_256" => Ok(Sha3_256),
-            "blake2b_256" => Ok(Blake2b_256),
-            "keccak_256" => Ok(Keccak_256),
-            "blake2b_224" => Ok(Blake2b_224),
-            "verifyEd25519Signature" => Ok(VerifyEd25519Signature),
-            "verifyEcdsaSecp256k1Signature" => Ok(VerifyEcdsaSecp256k1Signature),
-            "verifySchnorrSecp256k1Signature" => Ok(VerifySchnorrSecp256k1Signature),
-            "appendString" => Ok(AppendString),
-            "equalsString" => Ok(EqualsString),
-            "encodeUtf8" => Ok(EncodeUtf8),
-            "decodeUtf8" => Ok(DecodeUtf8),
-            "ifThenElse" => Ok(IfThenElse),
-            "chooseUnit" => Ok(ChooseUnit),
-            "trace" => Ok(Trace),
-            "fstPair" => Ok(FstPair),
-            "sndPair" => Ok(SndPair),
-            "chooseList" => Ok(ChooseList),
-            "mkCons" => Ok(MkCons),
-            "headList" => Ok(HeadList),
-            "tailList" => Ok(TailList),
-            "nullList" => Ok(NullList),
-            "chooseData" => Ok(ChooseData),
-            "constrData" => Ok(ConstrData),
-            "mapData" => Ok(MapData),
-            "listData" => Ok(ListData),
-            "iData" => Ok(IData),
-            "bData" => Ok(BData),
-            "unConstrData" => Ok(UnConstrData),
-            "unMapData" => Ok(UnMapData),
-            "unListData" => Ok(UnListData),
-            "unIData" => Ok(UnIData),
-            "unBData" => Ok(UnBData),
-            "equalsData" => Ok(EqualsData),
-            "serialiseData" => Ok(SerialiseData),
-            "mkPairData" => Ok(MkPairData),
-            "mkNilData" => Ok(MkNilData),
-            "mkNilPairData" => Ok(MkNilPairData),
-            "bls12_381_G1_add" => Ok(Bls12_381_G1_Add),
-            "bls12_381_G1_neg" => Ok(Bls12_381_G1_Neg),
-            "bls12_381_G1_scalarMul" => Ok(Bls12_381_G1_ScalarMul),
-            "bls12_381_G1_equal" => Ok(Bls12_381_G1_Equal),
-            "bls12_381_G1_compress" => Ok(Bls12_381_G1_Compress),
-            "bls12_381_G1_uncompress" => Ok(Bls12_381_G1_Uncompress),
-            "bls12_381_G1_hashToGroup" => Ok(Bls12_381_G1_HashToGroup),
-            "bls12_381_G2_add" => Ok(Bls12_381_G2_Add),
-            "bls12_381_G2_neg" => Ok(Bls12_381_G2_Neg),
-            "bls12_381_G2_scalarMul" => Ok(Bls12_381_G2_ScalarMul),
-            "bls12_381_G2_equal" => Ok(Bls12_381_G2_Equal),
-            "bls12_381_G2_compress" => Ok(Bls12_381_G2_Compress),
-            "bls12_381_G2_uncompress" => Ok(Bls12_381_G2_Uncompress),
-            "bls12_381_G2_hashToGroup" => Ok(Bls12_381_G2_HashToGroup),
-            "bls12_381_millerLoop" => Ok(Bls12_381_MillerLoop),
-            "bls12_381_mulMlResult" => Ok(Bls12_381_MulMlResult),
-            "bls12_381_finalVerify" => Ok(Bls12_381_FinalVerify),
-            "integerToByteString" => Ok(IntegerToByteString),
-            "byteStringToInteger" => Ok(ByteStringToInteger),
-            "andByteString" => Ok(AndByteString),
-            "orByteString" => Ok(OrByteString),
-            "xorByteString" => Ok(XorByteString),
-            "complementByteString" => Ok(ComplementByteString),
-            "readBit" => Ok(ReadBit),
-            "writeBits" => Ok(WriteBits),
-            "replicateByte" => Ok(ReplicateByte),
-            "shiftByteString" => Ok(ShiftByteString),
-            "rotateByteString" => Ok(RotateByteString),
-            "countSetBits" => Ok(CountSetBits),
-            "findFirstSetBit" => Ok(FindFirstSetBit),
-            "ripemd_160" => Ok(Ripemd_160),
-            // "expModInteger" => Ok(ExpModInteger),
-            // "caseList" => Ok(CaseList),
-            // "caseData" => Ok(CaseData),
-            rest => Err(format!("Default Function not found - {rest}")),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for DefaultFunction {
@@ -534,113 +534,113 @@ impl Display for DefaultFunction {
 }
 
 impl DefaultFunction {
-    pub fn aiken_name(&self) -> String {
-        use DefaultFunction::*;
+    pub fn aiken_name(&self) -> String { unreachable!() 
 
-        match self {
-            AddInteger => "add_integer",
-            SubtractInteger => "subtract_integer",
-            MultiplyInteger => "multiply_integer",
-            DivideInteger => "divide_integer",
-            QuotientInteger => "quotient_integer",
-            RemainderInteger => "remainder_integer",
-            ModInteger => "mod_integer",
-            EqualsInteger => "equals_integer",
-            LessThanInteger => "less_than_integer",
-            LessThanEqualsInteger => "less_than_equals_integer",
-            AppendByteString => "append_bytearray",
-            ConsByteString => "cons_bytearray",
-            SliceByteString => "slice_bytearray",
-            LengthOfByteString => "length_of_bytearray",
-            IndexByteString => "index_bytearray",
-            EqualsByteString => "equals_bytearray",
-            LessThanByteString => "less_than_bytearray",
-            LessThanEqualsByteString => "less_than_equals_bytearray",
-            Sha2_256 => "sha2_256",
-            Sha3_256 => "sha3_256",
-            Blake2b_224 => "blake2b_224",
-            Blake2b_256 => "blake2b_256",
-            Keccak_256 => "keccak_256",
-            VerifyEd25519Signature => "verify_ed25519_signature",
-            VerifyEcdsaSecp256k1Signature => "verify_ecdsa_secp256k1_signature",
-            VerifySchnorrSecp256k1Signature => "verify_schnorr_secp256k1_signature",
-            AppendString => "append_string",
-            EqualsString => "equals_string",
-            EncodeUtf8 => "encode_utf8",
-            DecodeUtf8 => "decode_utf8",
-            IfThenElse => "if_then_else",
-            ChooseUnit => "choose_void",
-            Trace => "debug",
-            FstPair => "fst_pair",
-            SndPair => "snd_pair",
-            ChooseList => "choose_list",
-            MkCons => "cons_list",
-            HeadList => "head_list",
-            TailList => "tail_list",
-            NullList => "null_list",
-            ChooseData => "choose_data",
-            ConstrData => "constr_data",
-            MapData => "map_data",
-            ListData => "list_data",
-            IData => "i_data",
-            BData => "b_data",
-            UnConstrData => "un_constr_data",
-            UnMapData => "un_map_data",
-            UnListData => "un_list_data",
-            UnIData => "un_i_data",
-            UnBData => "un_b_data",
-            EqualsData => "equals_data",
-            SerialiseData => "serialise_data",
-            MkPairData => "new_pair",
-            MkNilData => "new_list",
-            MkNilPairData => "new_pairs",
-            Bls12_381_G1_Add => "bls12_381_g1_add",
-            Bls12_381_G1_Neg => "bls12_381_g1_neg",
-            Bls12_381_G1_ScalarMul => "bls12_381_g1_scalar_mul",
-            Bls12_381_G1_Equal => "bls12_381_g1_equal",
-            Bls12_381_G1_Compress => "bls12_381_g1_compress",
-            Bls12_381_G1_Uncompress => "bls12_381_g1_uncompress",
-            Bls12_381_G1_HashToGroup => "bls12_381_g1_hash_to_group",
-            Bls12_381_G2_Add => "bls12_381_g2_add",
-            Bls12_381_G2_Neg => "bls12_381_g2_neg",
-            Bls12_381_G2_ScalarMul => "bls12_381_g2_scalar_mul",
-            Bls12_381_G2_Equal => "bls12_381_g2_equal",
-            Bls12_381_G2_Compress => "bls12_381_g2_compress",
-            Bls12_381_G2_Uncompress => "bls12_381_g2_uncompress",
-            Bls12_381_G2_HashToGroup => "bls12_381_g2_hash_to_group",
-            Bls12_381_MillerLoop => "bls12_381_miller_loop",
-            Bls12_381_MulMlResult => "bls12_381_mul_miller_loop_result",
-            Bls12_381_FinalVerify => "bls12_381_final_verify",
-            IntegerToByteString => "integer_to_bytearray",
-            ByteStringToInteger => "bytearray_to_integer",
-            AndByteString => "and_bytearray",
-            OrByteString => "or_bytearray",
-            XorByteString => "xor_bytearray",
-            ComplementByteString => "complement_bytearray",
-            ReadBit => "read_bit",
-            WriteBits => "write_bits",
-            ReplicateByte => "replicate_byte",
-            ShiftByteString => "shift_bytearray",
-            RotateByteString => "rotate_bytearray",
-            CountSetBits => "count_set_bits",
-            FindFirstSetBit => "find_first_set_bit",
-            Ripemd_160 => "ripemd_160",
-            // ExpModInteger => "exp_mod_integer",
-            // CaseList => "case_list",
-            // CaseData => "case_data",
-        }
-        .to_string()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<DefaultFunction> for Term<T> {
-    fn from(builtin: DefaultFunction) -> Self {
-        Term::Builtin(builtin)
-    }
+    fn from(builtin: DefaultFunction) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<DefaultFunction> for Rc<Term<T>> {
-    fn from(builtin: DefaultFunction) -> Self {
-        Term::Builtin(builtin).into()
-    }
+    fn from(builtin: DefaultFunction) -> Self { unreachable!() 
+
+}
 }

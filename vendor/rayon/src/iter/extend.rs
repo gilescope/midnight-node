@@ -39,46 +39,46 @@ macro_rules! extend_reserved {
 }
 
 /// Computes the total length of a `fast_collect` result.
-fn len<T>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize {
-    match vecs {
-        Either::Left(vec) => vec.len(),
-        Either::Right(list) => list.iter().map(Vec::len).sum(),
-    }
+fn len<T>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
+
+
+
+
 }
 
 /// Computes the total string length of a `fast_collect` result.
-fn string_len<T: AsRef<str>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize {
-    let strs = match vecs {
-        Either::Left(vec) => Either::Left(vec.iter()),
-        Either::Right(list) => Either::Right(list.iter().flatten()),
-    };
-    strs.map(AsRef::as_ref).map(str::len).sum()
+fn string_len<T: AsRef<str>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
+
+
+
+
+
 }
 
 /// Computes the total OS-string length of a `fast_collect` result.
-fn osstring_len<T: AsRef<OsStr>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize {
-    let osstrs = match vecs {
-        Either::Left(vec) => Either::Left(vec.iter()),
-        Either::Right(list) => Either::Right(list.iter().flatten()),
-    };
-    osstrs.map(AsRef::as_ref).map(OsStr::len).sum()
+fn osstring_len<T: AsRef<OsStr>>(vecs: &Either<Vec<T>, LinkedList<Vec<T>>>) -> usize { unreachable!() 
+
+
+
+
+
 }
 
 pub(super) fn fast_collect<I, T>(pi: I) -> Either<Vec<T>, LinkedList<Vec<T>>>
 where
     I: IntoParallelIterator<Item = T>,
     T: Send,
-{
-    let par_iter = pi.into_par_iter();
-    match par_iter.opt_len() {
-        Some(len) => {
-            // Pseudo-specialization. See impl of ParallelExtend for Vec for more details.
-            let mut vec = Vec::new();
-            super::collect::special_extend(par_iter, len, &mut vec);
-            Either::Left(vec)
-        }
-        None => Either::Right(par_iter.drive_unindexed(ListVecConsumer)),
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 struct ListVecConsumer;
@@ -152,9 +152,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a binary heap with copied items from a parallel iterator.
@@ -165,9 +165,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a B-tree map with items from a parallel iterator.
@@ -179,9 +179,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = (K, V)>,
-    {
-        extend!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a B-tree map with copied items from a parallel iterator.
@@ -193,9 +193,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = (&'a K, &'a V)>,
-    {
-        extend!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a B-tree set with items from a parallel iterator.
@@ -206,9 +206,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        extend!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a B-tree set with copied items from a parallel iterator.
@@ -219,9 +219,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        extend!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a hash map with items from a parallel iterator.
@@ -234,10 +234,10 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = (K, V)>,
-    {
-        // See the map_collect benchmarks in rayon-demo for different strategies.
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Extends a hash map with copied items from a parallel iterator.
@@ -250,9 +250,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = (&'a K, &'a V)>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a hash set with items from a parallel iterator.
@@ -264,9 +264,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a hash set with copied items from a parallel iterator.
@@ -278,9 +278,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a linked list with items from a parallel iterator.
@@ -291,10 +291,10 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        let mut list = par_iter.into_par_iter().drive_unindexed(ListConsumer);
-        self.append(&mut list);
-    }
+    { unreachable!() 
+
+
+}
 }
 
 /// Extends a linked list with copied items from a parallel iterator.
@@ -305,9 +305,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        self.par_extend(par_iter.into_par_iter().copied())
-    }
+    { unreachable!() 
+
+}
 }
 
 struct ListConsumer;
@@ -323,54 +323,54 @@ impl<T: Send> Consumer<T> for ListConsumer {
     type Reducer = ListReducer;
     type Result = LinkedList<T>;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) {
-        (Self, Self, ListReducer)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        ListFolder {
-            list: LinkedList::new(),
-        }
-    }
+}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Send> UnindexedConsumer<T> for ListConsumer {
-    fn split_off_left(&self) -> Self {
-        Self
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        ListReducer
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl<T> Folder<T> for ListFolder<T> {
     type Result = LinkedList<T>;
 
-    fn consume(mut self, item: T) -> Self {
-        self.list.push_back(item);
-        self
-    }
+    fn consume(mut self, item: T) -> Self { unreachable!() 
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        self.list.extend(iter);
-        self
-    }
+    { unreachable!() 
 
-    fn complete(self) -> Self::Result {
-        self.list
-    }
 
-    fn full(&self) -> bool {
-        false
-    }
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Reducer<LinkedList<T>> for ListReducer {
@@ -385,9 +385,9 @@ impl<'a> ParallelExtend<&'a OsStr> for OsString {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a OsStr>,
-    {
-        extend_reserved!(self, par_iter, osstring_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends an OS-string with strings from a parallel iterator.
@@ -395,9 +395,9 @@ impl ParallelExtend<OsString> for OsString {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = OsString>,
-    {
-        extend_reserved!(self, par_iter, osstring_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends an OS-string with string slices from a parallel iterator.
@@ -405,9 +405,9 @@ impl<'a> ParallelExtend<Cow<'a, OsStr>> for OsString {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = Cow<'a, OsStr>>,
-    {
-        extend_reserved!(self, par_iter, osstring_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a string with characters from a parallel iterator.
@@ -415,13 +415,13 @@ impl ParallelExtend<char> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = char>,
-    {
-        // This is like `extend`, but `Vec<char>` is less efficient to deal
-        // with than `String`, so instead collect to `LinkedList<String>`.
-        let list = par_iter.into_par_iter().drive_unindexed(ListStringConsumer);
-        self.reserve(list.iter().map(String::len).sum());
-        self.extend(list);
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Extends a string with copied characters from a parallel iterator.
@@ -429,9 +429,9 @@ impl<'a> ParallelExtend<&'a char> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a char>,
-    {
-        self.par_extend(par_iter.into_par_iter().copied())
-    }
+    { unreachable!() 
+
+}
 }
 
 struct ListStringConsumer;
@@ -445,58 +445,58 @@ impl Consumer<char> for ListStringConsumer {
     type Reducer = ListReducer;
     type Result = LinkedList<String>;
 
-    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) {
-        (Self, Self, ListReducer)
-    }
+    fn split_at(self, _index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        ListStringFolder {
-            string: String::new(),
-        }
-    }
+}
 
-    fn full(&self) -> bool {
-        false
-    }
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl UnindexedConsumer<char> for ListStringConsumer {
-    fn split_off_left(&self) -> Self {
-        Self
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        ListReducer
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 impl Folder<char> for ListStringFolder {
     type Result = LinkedList<String>;
 
-    fn consume(mut self, item: char) -> Self {
-        self.string.push(item);
-        self
-    }
+    fn consume(mut self, item: char) -> Self { unreachable!() 
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = char>,
-    {
-        self.string.extend(iter);
-        self
-    }
+    { unreachable!() 
 
-    fn complete(self) -> Self::Result {
-        let mut list = LinkedList::new();
-        if !self.string.is_empty() {
-            list.push_back(self.string);
-        }
-        list
-    }
 
-    fn full(&self) -> bool {
-        false
-    }
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Extends a string with string slices from a parallel iterator.
@@ -504,9 +504,9 @@ impl<'a> ParallelExtend<&'a str> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a str>,
-    {
-        extend_reserved!(self, par_iter, string_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a string with strings from a parallel iterator.
@@ -514,9 +514,9 @@ impl ParallelExtend<String> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = String>,
-    {
-        extend_reserved!(self, par_iter, string_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a string with boxed strings from a parallel iterator.
@@ -524,9 +524,9 @@ impl ParallelExtend<Box<str>> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = Box<str>>,
-    {
-        extend_reserved!(self, par_iter, string_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a string with string slices from a parallel iterator.
@@ -534,9 +534,9 @@ impl<'a> ParallelExtend<Cow<'a, str>> for String {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = Cow<'a, str>>,
-    {
-        extend_reserved!(self, par_iter, string_len);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a deque with items from a parallel iterator.
@@ -547,9 +547,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a deque with copied items from a parallel iterator.
@@ -560,9 +560,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        extend_reserved!(self, par_iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Extends a vector with items from a parallel iterator.
@@ -603,9 +603,9 @@ where
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = &'a T>,
-    {
-        self.par_extend(par_iter.into_par_iter().copied())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Collapses all unit items from a parallel iterator into one.
@@ -613,7 +613,7 @@ impl ParallelExtend<()> for () {
     fn par_extend<I>(&mut self, par_iter: I)
     where
         I: IntoParallelIterator<Item = ()>,
-    {
-        par_iter.into_par_iter().drive_unindexed(NoopConsumer)
-    }
+    { unreachable!() 
+
+}
 }

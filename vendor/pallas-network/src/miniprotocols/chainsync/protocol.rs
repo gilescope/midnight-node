@@ -42,15 +42,15 @@ pub struct BlockContent(pub Vec<u8>);
 impl Deref for BlockContent {
     type Target = [u8];
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl From<BlockContent> for Vec<u8> {
-    fn from(other: BlockContent) -> Self {
-        other.0
-    }
+    fn from(other: BlockContent) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug)]

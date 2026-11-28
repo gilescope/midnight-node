@@ -31,9 +31,9 @@ pub trait TransactAsset {
 	/// Ensure that `check_in` will do as expected.
 	///
 	/// When composed as a tuple, all type-items are called and at least one must result in `Ok`.
-	fn can_check_in(_origin: &Location, _what: &Asset, _context: &XcmContext) -> XcmResult {
-		Err(XcmError::Unimplemented)
-	}
+	fn can_check_in(_origin: &Location, _what: &Asset, _context: &XcmContext) -> XcmResult { unreachable!() 
+
+}
 
 	/// An asset has been teleported in from the given origin. This should do whatever housekeeping
 	/// is needed.
@@ -57,9 +57,9 @@ pub trait TransactAsset {
 	/// Ensure that `check_out` will do as expected.
 	///
 	/// When composed as a tuple, all type-items are called and at least one must result in `Ok`.
-	fn can_check_out(_dest: &Location, _what: &Asset, _context: &XcmContext) -> XcmResult {
-		Err(XcmError::Unimplemented)
-	}
+	fn can_check_out(_dest: &Location, _what: &Asset, _context: &XcmContext) -> XcmResult { unreachable!() 
+
+}
 
 	/// An asset has been teleported out to the given destination. This should do whatever
 	/// housekeeping is needed.
@@ -83,9 +83,9 @@ pub trait TransactAsset {
 		what: AssetsInHolding,
 		_who: &Location,
 		_context: Option<&XcmContext>,
-	) -> Result<(), (AssetsInHolding, XcmError)> {
-		Err((what, XcmError::Unimplemented))
-	}
+	) -> Result<(), (AssetsInHolding, XcmError)> { unreachable!() 
+
+}
 
 	/// Identical to `deposit_asset` but returning the surplus, if any.
 	///
@@ -95,9 +95,9 @@ pub trait TransactAsset {
 		what: AssetsInHolding,
 		who: &Location,
 		context: Option<&XcmContext>,
-	) -> Result<Weight, (AssetsInHolding, XcmError)> {
-		Self::deposit_asset(what, who, context).map(|()| Weight::zero())
-	}
+	) -> Result<Weight, (AssetsInHolding, XcmError)> { unreachable!() 
+
+}
 
 	/// Withdraw the given asset from the consensus system.
 	///
@@ -112,9 +112,9 @@ pub trait TransactAsset {
 		_what: &Asset,
 		_who: &Location,
 		_maybe_context: Option<&XcmContext>,
-	) -> Result<AssetsInHolding, XcmError> {
-		Err(XcmError::Unimplemented)
-	}
+	) -> Result<AssetsInHolding, XcmError> { unreachable!() 
+
+}
 
 	/// Withdraw assets returning surplus.
 	///
@@ -124,9 +124,9 @@ pub trait TransactAsset {
 		what: &Asset,
 		who: &Location,
 		maybe_context: Option<&XcmContext>,
-	) -> Result<(AssetsInHolding, Weight), XcmError> {
-		Self::withdraw_asset(what, who, maybe_context).map(|assets| (assets, Weight::zero()))
-	}
+	) -> Result<(AssetsInHolding, Weight), XcmError> { unreachable!() 
+
+}
 
 	/// Move an `asset` `from` one location in `to` another location.
 	///
@@ -142,9 +142,9 @@ pub trait TransactAsset {
 		_from: &Location,
 		_to: &Location,
 		_context: &XcmContext,
-	) -> Result<Asset, XcmError> {
-		Err(XcmError::Unimplemented)
-	}
+	) -> Result<Asset, XcmError> { unreachable!() 
+
+}
 
 	/// Identical to `internal_transfer_asset` but returning the surplus, if any.
 	///
@@ -156,9 +156,9 @@ pub trait TransactAsset {
 		from: &Location,
 		to: &Location,
 		context: &XcmContext,
-	) -> Result<(Asset, Weight), XcmError> {
-		Self::internal_transfer_asset(asset, from, to, context).map(|asset| (asset, Weight::zero()))
-	}
+	) -> Result<(Asset, Weight), XcmError> { unreachable!() 
+
+}
 
 	/// Move an `asset` `from` one location in `to` another location.
 	///
@@ -169,20 +169,20 @@ pub trait TransactAsset {
 		from: &Location,
 		to: &Location,
 		context: &XcmContext,
-	) -> Result<Asset, XcmError> {
-		match Self::internal_transfer_asset(asset, from, to, context) {
-			Err(XcmError::AssetNotFound | XcmError::Unimplemented) => {
-				let credit = Self::withdraw_asset(asset, from, Some(context))?;
-				Self::deposit_asset(credit, to, Some(context)).map_err(|(unspent, error)| {
-					// best effort try to return the assets to original owner
-					let _ = Self::deposit_asset(unspent, from, Some(context));
-					error
-				})?;
-				Ok(asset.clone())
-			},
-			result => result,
-		}
-	}
+	) -> Result<Asset, XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Identical to `transfer_asset` but returning the surplus, if any.
 	///
@@ -194,31 +194,31 @@ pub trait TransactAsset {
 		from: &Location,
 		to: &Location,
 		context: &XcmContext,
-	) -> Result<(Asset, Weight), XcmError> {
-		match Self::internal_transfer_asset_with_surplus(asset, from, to, context) {
-			Err(XcmError::AssetNotFound | XcmError::Unimplemented) => {
-				let (credit, withdraw_surplus) =
-					Self::withdraw_asset_with_surplus(asset, from, Some(context))?;
-				let deposit_surplus = Self::deposit_asset_with_surplus(credit, to, Some(context))
-					.map_err(|(unspent, error)| {
-					// best effort try to return the assets to original owner
-					let _ = Self::deposit_asset(unspent, from, Some(context));
-					error
-				})?;
-				let total_surplus = withdraw_surplus.saturating_add(deposit_surplus);
-				Ok((asset.clone(), total_surplus))
-			},
-			result => result,
-		}
-	}
+	) -> Result<(Asset, Weight), XcmError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// An asset has been minted and the imbalance returned into holding. This should do whatever
 	/// housekeeping is needed.
 	///
 	/// When composed as a tuple, all type-items are called and at least one must result in `Ok`.
-	fn mint_asset(_what: &Asset, _context: &XcmContext) -> Result<AssetsInHolding, XcmError> {
-		Err(XcmError::Unimplemented)
-	}
+	fn mint_asset(_what: &Asset, _context: &XcmContext) -> Result<AssetsInHolding, XcmError> { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(30)]

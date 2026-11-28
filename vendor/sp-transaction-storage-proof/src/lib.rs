@@ -71,13 +71,13 @@ impl HashingAlgorithm {
 	}
 
 	/// Compute the 32-byte content hash of `data` using this algorithm.
-	pub fn hash(self, data: &[u8]) -> ContentHash {
-		match self {
-			Self::Blake2b256 => sp_crypto_hashing::blake2_256(data),
-			Self::Sha2_256 => sp_crypto_hashing::sha2_256(data),
-			Self::Keccak256 => sp_crypto_hashing::keccak_256(data),
-		}
-	}
+	pub fn hash(self, data: &[u8]) -> ContentHash { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Metadata for a single indexed transaction.
@@ -106,9 +106,9 @@ pub enum InherentError {
 }
 
 impl IsFatalError for InherentError {
-	fn is_fatal_error(&self) -> bool {
-		true
-	}
+	fn is_fatal_error(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Holds a chunk of data retrieved from storage along with
@@ -128,9 +128,9 @@ pub trait TransactionStorageProofInherentData {
 }
 
 impl TransactionStorageProofInherentData for InherentData {
-	fn storage_proof(&self) -> Result<Option<TransactionStorageProof>, Error> {
-		self.get_data(&INHERENT_IDENTIFIER)
-	}
+	fn storage_proof(&self) -> Result<Option<TransactionStorageProof>, Error> { unreachable!() 
+
+}
 }
 
 /// Provider for inherent data.
@@ -141,9 +141,9 @@ pub struct InherentDataProvider {
 
 #[cfg(feature = "std")]
 impl InherentDataProvider {
-	pub fn new(proof: Option<TransactionStorageProof>) -> Self {
-		InherentDataProvider { proof }
-	}
+	pub fn new(proof: Option<TransactionStorageProof>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -177,25 +177,25 @@ impl sp_inherents::InherentDataProvider for InherentDataProvider {
 /// # Panics
 ///
 /// This function panics if `total_chunks` is `0`.
-pub fn random_chunk(random_hash: &[u8], total_chunks: ChunkIndex) -> ChunkIndex {
-	let mut buf = [0u8; 8];
-	buf.copy_from_slice(&random_hash[0..8]);
-	let random_u64 = u64::from_be_bytes(buf);
-	(random_u64 % total_chunks as u64) as u32
+pub fn random_chunk(random_hash: &[u8], total_chunks: ChunkIndex) -> ChunkIndex { unreachable!() 
+
+
+
+
 }
 
 /// A utility function to calculate the number of chunks.
 ///
 /// * `bytes` - number of bytes
-pub fn num_chunks(bytes: u32) -> ChunkIndex {
-	(bytes as u64).div_ceil(CHUNK_SIZE as u64) as u32
+pub fn num_chunks(bytes: u32) -> ChunkIndex { unreachable!() 
+
 }
 
 /// A utility function to encode the transaction index as a trie key.
 ///
 /// * `index` - chunk index.
-pub fn encode_index(index: ChunkIndex) -> Vec<u8> {
-	codec::Encode::encode(&codec::Compact(index))
+pub fn encode_index(index: ChunkIndex) -> Vec<u8> { unreachable!() 
+
 }
 
 /// An interface to request indexed data from the client.
@@ -229,77 +229,77 @@ pub mod registration {
 	where
 		B: BlockT,
 		C: IndexedBody<B>,
-	{
-		let parent_number = client.number(*parent)?.unwrap_or(Zero::zero());
-		let number = parent_number.saturating_add(One::one()).saturating_sub(retention_period);
-		if number.is_zero() {
-			// Too early to collect proofs.
-			return Ok(InherentDataProvider::new(None));
-		}
+	{ unreachable!() 
 
-		let proof = match client.block_indexed_body(number)? {
-			Some(transactions) => build_proof(parent.as_ref(), transactions)?,
-			None => {
-				// Nothing was indexed in that block.
-				None
-			},
-		};
-		Ok(InherentDataProvider::new(proof))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Build a proof for a given source of randomness and indexed transactions.
 	pub fn build_proof(
 		random_hash: &[u8],
 		transactions: Vec<Vec<u8>>,
-	) -> Result<Option<TransactionStorageProof>, Error> {
-		// Get total chunks, we will need it to generate a random chunk index.
-		let total_chunks: ChunkIndex =
-			transactions.iter().map(|t| num_chunks(t.len() as u32)).sum();
-		if total_chunks.is_zero() {
-			return Ok(None);
-		}
-		let selected_chunk_index = random_chunk(random_hash, total_chunks);
+	) -> Result<Option<TransactionStorageProof>, Error> { unreachable!() 
 
-		// Generate tries for each transaction.
-		let mut chunk_index = 0;
-		for transaction in transactions {
-			let mut selected_chunk_and_key = None;
-			let mut db = sp_trie::MemoryDB::<Hasher>::default();
-			let mut transaction_root = sp_trie::empty_trie_root::<TrieLayout>();
-			{
-				let mut trie =
-					sp_trie::TrieDBMutBuilder::<TrieLayout>::new(&mut db, &mut transaction_root)
-						.build();
-				let chunks = transaction.chunks(CHUNK_SIZE).map(|c| c.to_vec());
-				for (index, chunk) in chunks.enumerate() {
-					let index = encode_index(index as u32);
-					trie.insert(&index, &chunk).map_err(|e| Error::Application(Box::new(e)))?;
-					if chunk_index == selected_chunk_index {
-						selected_chunk_and_key = Some((chunk, index));
-					}
-					chunk_index += 1;
-				}
-				trie.commit();
-			}
-			if let Some((target_chunk, target_chunk_key)) = selected_chunk_and_key {
-				let chunk_proof = sp_trie::generate_trie_proof::<TrieLayout, _, _, _>(
-					&db,
-					transaction_root,
-					&[target_chunk_key],
-				)
-				.map_err(|e| Error::Application(Box::new(e)))?;
 
-				// We found the chunk and computed the proof root for the entire transaction,
-				// so there is no need to waste time calculating the subsequent transactions.
-				return Ok(Some(TransactionStorageProof {
-					proof: chunk_proof,
-					chunk: target_chunk,
-				}));
-			}
-		}
 
-		Err(Error::Application(Box::from(format!("No chunk (total_chunks: {total_chunks}) matched the selected_chunk_index: {selected_chunk_index}; logic error!"))))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	#[test]
 	fn build_proof_check() {

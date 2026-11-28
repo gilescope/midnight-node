@@ -59,16 +59,16 @@ where
     T: InitializableFromZeroed,
 {
     #[inline]
-    fn clear(&mut self) {
-        let size = mem::size_of_val(self);
-        unsafe {
-            let ptr = self as *mut Self;
-            ptr::drop_in_place(ptr);
-            ptr::write_bytes(ptr as *mut u8, 0, size);
-            hide_mem_impl::<Self>(ptr);
-            Self::initialize(ptr);
-        }
-    }
+    fn clear(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A type that can be initialized to a valid value, after being set to
@@ -87,9 +87,9 @@ where
     T: Default,
 {
     #[inline]
-    unsafe fn initialize(place: *mut Self) {
-        ptr::write(place, Default::default());
-    }
+    unsafe fn initialize(place: *mut Self) { unreachable!() 
+
+}
 }
 
 impl<T> InitializableFromZeroed for [T]

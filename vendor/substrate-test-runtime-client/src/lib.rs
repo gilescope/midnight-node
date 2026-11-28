@@ -68,9 +68,9 @@ pub struct GenesisParameters {
 
 impl GenesisParameters {
 	/// Set the wasm code that should be used at genesis.
-	pub fn set_wasm_code(&mut self, code: Vec<u8>) {
-		self.wasm_code = Some(code);
-	}
+	pub fn set_wasm_code(&mut self, code: Vec<u8>) { unreachable!() 
+
+}
 
 	/// Access extra genesis storage.
 	pub fn extra_storage(&mut self) -> &mut Storage {
@@ -125,10 +125,10 @@ pub trait TestClientBuilderExt<B>: Sized {
 	fn genesis_init_mut(&mut self) -> &mut GenesisParameters;
 
 	/// Override the default value for Wasm heap pages.
-	fn set_heap_pages(mut self, heap_pages: u64) -> Self {
-		self.genesis_init_mut().heap_pages_override = Some(heap_pages);
-		self
-	}
+	fn set_heap_pages(mut self, heap_pages: u64) -> Self { unreachable!() 
+
+
+}
 
 	/// Add an extra value into the genesis storage.
 	///
@@ -140,35 +140,35 @@ pub trait TestClientBuilderExt<B>: Sized {
 		child_info: &ChildInfo,
 		key: K,
 		value: V,
-	) -> Self {
-		let storage_key = child_info.storage_key().to_vec();
-		let key = key.into();
-		assert!(!storage_key.is_empty());
-		assert!(!key.is_empty());
-		self.genesis_init_mut()
-			.extra_storage
-			.children_default
-			.entry(storage_key)
-			.or_insert_with(|| StorageChild {
-				data: Default::default(),
-				child_info: child_info.clone(),
-			})
-			.data
-			.insert(key, value.into());
-		self
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Add an extra child value into the genesis storage.
 	///
 	/// # Panics
 	///
 	/// Panics if the key is empty.
-	fn add_extra_storage<K: Into<Vec<u8>>, V: Into<Vec<u8>>>(mut self, key: K, value: V) -> Self {
-		let key = key.into();
-		assert!(!key.is_empty());
-		self.genesis_init_mut().extra_storage.top.insert(key, value.into());
-		self
-	}
+	fn add_extra_storage<K: Into<Vec<u8>>, V: Into<Vec<u8>>>(mut self, key: K, value: V) -> Self { unreachable!() 
+
+
+
+
+}
 
 	/// Build the test client.
 	fn build(self) -> Client<B> {
@@ -189,9 +189,9 @@ impl<B> TestClientBuilderExt<B>
 where
 	B: sc_client_api::backend::Backend<substrate_test_runtime::Block> + 'static,
 {
-	fn genesis_init_mut(&mut self) -> &mut GenesisParameters {
-		Self::genesis_init_mut(self)
-	}
+	fn genesis_init_mut(&mut self) -> &mut GenesisParameters { unreachable!() 
+
+}
 
 	fn build_with_longest_chain(
 		self,
@@ -199,10 +199,10 @@ where
 		self.build_with_native_executor(None)
 	}
 
-	fn build_with_backend(self) -> (Client<B>, Arc<B>) {
-		let backend = self.backend();
-		(self.build_with_native_executor(None).0, backend)
-	}
+	fn build_with_backend(self) -> (Client<B>, Arc<B>) { unreachable!() 
+
+
+}
 }
 
 /// Creates new client instance used for tests.

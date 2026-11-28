@@ -124,13 +124,13 @@ pub trait Casing {
 }
 
 impl Casing for str {
-    fn to_case(&self, case: Case) -> String {
-        Words::new(self).into_case(case)
-    }
+    fn to_case(&self, case: Case) -> String { unreachable!() 
 
-    fn from_case(&self, case: Case) -> FromCasing {
-        FromCasing::new(self.to_string(), case)
-    }
+}
+
+    fn from_case(&self, case: Case) -> FromCasing { unreachable!() 
+
+}
 }
 
 impl Casing for String {
@@ -138,9 +138,9 @@ impl Casing for String {
         Words::new(self).into_case(case)
     }
 
-    fn from_case(&self, case: Case) -> FromCasing {
-        FromCasing::new(self.to_string(), case)
-    }
+    fn from_case(&self, case: Case) -> FromCasing { unreachable!() 
+
+}
 }
 
 /// Holds information about parsing before converting into a case.
@@ -165,13 +165,13 @@ impl FromCasing {
 }
 
 impl Casing for FromCasing {
-    fn to_case(&self, case: Case) -> String {
-        Words::from_casing(&self.name, self.case).into_case(case)
-    }
+    fn to_case(&self, case: Case) -> String { unreachable!() 
 
-    fn from_case(&self, case: Case) -> Self {
-        Self::new(self.name.to_string(), case)
-    }
+}
+
+    fn from_case(&self, case: Case) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

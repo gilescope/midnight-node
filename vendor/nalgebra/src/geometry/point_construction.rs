@@ -23,9 +23,9 @@ impl<T: Scalar + Zero, D: DimName> Default for OPoint<T, D>
 where
     DefaultAllocator: Allocator<D>,
 {
-    fn default() -> Self {
-        Self::origin()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// # Other construction methods
@@ -52,9 +52,9 @@ where
     pub fn origin() -> Self
     where
         T: Zero,
-    {
-        Self::from(OVector::from_element(T::zero()))
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new point from a slice.
     ///
@@ -71,9 +71,9 @@ where
     /// assert_eq!(pt, Point3::new(1.0, 2.0, 3.0));
     /// ```
     #[inline]
-    pub fn from_slice(components: &[T]) -> Self {
-        Self::from(OVector::from_row_slice(components))
-    }
+    pub fn from_slice(components: &[T]) -> Self { unreachable!() 
+
+}
 
     /// Creates a new point from its homogeneous vector representation.
     ///
@@ -111,14 +111,14 @@ where
         T: Scalar + Zero + One + ClosedDivAssign,
         D: DimNameAdd<U1>,
         DefaultAllocator: Allocator<DimNameSum<D, U1>>,
-    {
-        if !v[D::dim()].is_zero() {
-            let coords = v.generic_view((0, 0), (D::name(), Const::<1>)) / v[D::dim()].clone();
-            Some(Self::from(coords))
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -133,9 +133,9 @@ where
     where
         OPoint<To, D>: SupersetOf<Self>,
         DefaultAllocator: Allocator<D>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 /*
@@ -148,14 +148,14 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn max_value() -> Self {
-        Self::from(OVector::max_value())
-    }
+    fn max_value() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn min_value() -> Self {
-        Self::from(OVector::min_value())
-    }
+    fn min_value() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -166,9 +166,9 @@ where
 {
     /// Generate a `Point` where each coordinate is an independent variate from `[0, 1)`.
     #[inline]
-    fn sample<'a, G: Rng + ?Sized>(&self, rng: &mut G) -> OPoint<T, D> {
-        OPoint::from(rng.gen::<OVector<T, D>>())
-    }
+    fn sample<'a, G: Rng + ?Sized>(&self, rng: &mut G) -> OPoint<T, D> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -178,9 +178,9 @@ where
     DefaultAllocator: Allocator<D>,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        Self::from(OVector::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+}
 }
 
 /*

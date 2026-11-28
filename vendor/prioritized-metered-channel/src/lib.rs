@@ -62,16 +62,16 @@ pub struct Meter {
 }
 
 impl std::default::Default for Meter {
-	fn default() -> Self {
-		Self {
-			sent: Arc::new(AtomicUsize::new(0)),
-			received: Arc::new(AtomicUsize::new(0)),
-			#[cfg(feature = "async_channel")]
-			channel_len: Arc::new(AtomicUsize::new(0)),
-			blocked: Arc::new(AtomicUsize::new(0)),
-			tof: Arc::new(crossbeam_queue::ArrayQueue::new(TOF_QUEUE_SIZE)),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A readout of sizes from the meter. Note that it is possible, due to asynchrony, for received
@@ -93,63 +93,63 @@ pub struct Readout {
 
 impl Meter {
 	/// Count the number of items queued up inside the channel.
-	pub fn read(&self) -> Readout {
-		// when obtaining we don't care much about off by one
-		// accuracy
-		let sent = self.sent.load(Ordering::Relaxed);
-		let received = self.received.load(Ordering::Relaxed);
+	pub fn read(&self) -> Readout { unreachable!() 
 
-		#[cfg(feature = "async_channel")]
-		let channel_len = self.channel_len.load(Ordering::Relaxed);
-		#[cfg(feature = "futures_channel")]
-		let channel_len = sent.saturating_sub(received);
 
-		Readout {
-			sent,
-			received,
-			channel_len,
-			blocked: self.blocked.load(Ordering::Relaxed),
-			tof: {
-				let mut acc = Vec::with_capacity(self.tof.len());
-				while let Some(value) = self.tof.pop() {
-					acc.push(value)
-				}
-				acc
-			},
-		}
-	}
 
-	fn note_sent(&self) -> usize {
-		self.sent.fetch_add(1, Ordering::Relaxed)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn note_sent(&self) -> usize { unreachable!() 
+
+}
 
 	#[cfg(feature = "async_channel")]
-	fn note_channel_len(&self, len: usize) {
-		self.channel_len.store(len, Ordering::Relaxed)
-	}
+	fn note_channel_len(&self, len: usize) { unreachable!() 
 
-	fn retract_sent(&self) {
-		self.sent.fetch_sub(1, Ordering::Relaxed);
-	}
+}
 
-	fn note_received(&self) {
-		self.received.fetch_add(1, Ordering::Relaxed);
-	}
+	fn retract_sent(&self) { unreachable!() 
 
-	fn note_blocked(&self) {
-		self.blocked.fetch_add(1, Ordering::Relaxed);
-	}
+}
 
-	fn note_time_of_flight(&self, tof: CoarseDuration) {
-		let _ = self.tof.force_push(tof);
-	}
+	fn note_received(&self) { unreachable!() 
+
+}
+
+	fn note_blocked(&self) { unreachable!() 
+
+}
+
+	fn note_time_of_flight(&self, tof: CoarseDuration) { unreachable!() 
+
+}
 
 	#[cfg(feature = "futures_channel")]
-	fn calculate_channel_len(&self) -> usize {
-		let sent = self.sent.load(Ordering::Relaxed);
-		let received = self.received.load(Ordering::Relaxed);
-		sent.saturating_sub(received) as usize
-	}
+	fn calculate_channel_len(&self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 /// Determine if this instance shall be measured
@@ -180,38 +180,38 @@ pub enum MaybeTimeOfFlight<T: Sized> {
 }
 
 impl<T> From<T> for MaybeTimeOfFlight<T> {
-	fn from(value: T) -> Self {
-		Self::Bare(value)
-	}
+	fn from(value: T) -> Self { unreachable!() 
+
+}
 }
 
 // Has some unexplicable conflict with a wildcard impl of std
 impl<T> MaybeTimeOfFlight<T> {
 	/// Extract the inner `T` value.
-	pub fn into(self) -> T {
-		match self {
-			Self::Bare(value) => value,
-			Self::WithTimeOfFlight(value, _tof_start) => value,
-		}
-	}
+	pub fn into(self) -> T { unreachable!() 
+
+
+
+
+}
 }
 
-pub fn prepare_with_tof<T>(meter: &Meter, item: T) -> MaybeTimeOfFlight<T> {
-	let previous = meter.note_sent();
-	let item = if measure_tof_check(previous) {
-		MaybeTimeOfFlight::WithTimeOfFlight(item, CoarseInstant::now())
-	} else {
-		MaybeTimeOfFlight::Bare(item)
-	};
-	item
+pub fn prepare_with_tof<T>(meter: &Meter, item: T) -> MaybeTimeOfFlight<T> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl<T> std::ops::Deref for MaybeTimeOfFlight<T> {
 	type Target = T;
-	fn deref(&self) -> &Self::Target {
-		match self {
-			Self::Bare(ref value) => value,
-			Self::WithTimeOfFlight(ref value, _tof_start) => value,
-		}
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+
+
+
+}
 }

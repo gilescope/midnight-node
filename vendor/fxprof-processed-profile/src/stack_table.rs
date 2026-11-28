@@ -17,35 +17,35 @@ pub struct StackTable {
 }
 
 impl StackTable {
-    pub fn new() -> Self {
-        Default::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     pub fn index_for_stack(
         &mut self,
         prefix: Option<usize>,
         frame: usize,
         category_pair: CategoryPairHandle,
-    ) -> usize {
-        match self.index.get(&(prefix, frame)) {
-            Some(stack) => *stack,
-            None => {
-                let CategoryPairHandle(category, subcategory_index) = category_pair;
-                let subcategory = match subcategory_index {
-                    Some(index) => Subcategory::Normal(index),
-                    None => Subcategory::Other(category),
-                };
+    ) -> usize { unreachable!() 
 
-                let stack = self.stack_prefixes.len();
-                self.stack_prefixes.push(prefix);
-                self.stack_frames.push(frame);
-                self.stack_categories.push(category);
-                self.stack_subcategories.push(subcategory);
-                self.index.insert((prefix, frame), stack);
-                stack
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn serialize_with_categories<'a>(
         &'a self,
@@ -64,17 +64,17 @@ struct SerializableStackTable<'a> {
 }
 
 impl<'a> Serialize for SerializableStackTable<'a> {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let len = self.table.stack_prefixes.len();
-        let mut map = serializer.serialize_map(Some(3))?;
-        map.serialize_entry("length", &len)?;
-        map.serialize_entry("prefix", &self.table.stack_prefixes)?;
-        map.serialize_entry("frame", &self.table.stack_frames)?;
-        map.serialize_entry("category", &self.table.stack_categories)?;
-        map.serialize_entry(
-            "subcategory",
-            &SerializableSubcategoryColumn(&self.table.stack_subcategories, self.categories),
-        )?;
-        map.end()
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

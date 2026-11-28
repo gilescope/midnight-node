@@ -156,15 +156,15 @@ pub unsafe trait BorrowSignalSafe<Borrowed> {
 }
 
 unsafe impl<T> BorrowSignalSafe<T> for Arc<T> {
-    fn borrow_signal_safe(&self) -> &T {
-        self
-    }
+    fn borrow_signal_safe(&self) -> &T { unreachable!() 
+
+}
 }
 
 unsafe impl<T> BorrowSignalSafe<T> for &'static T {
-    fn borrow_signal_safe(&self) -> &T {
-        self
-    }
+    fn borrow_signal_safe(&self) -> &T { unreachable!() 
+
+}
 }
 
 /// Registers an action to set the flag to `true` whenever the given signal arrives.
@@ -175,16 +175,16 @@ unsafe impl<T> BorrowSignalSafe<T> for &'static T {
 pub fn register<T: 'static + Send + Sync + BorrowSignalSafe<AtomicBool>>(
     signal: c_int,
     flag: T,
-) -> Result<SigId, Error> {
-    // We use SeqCst for two reasons:
-    // * Signals should not come very often, so the performance does not really matter.
-    // * We promise the order of actions, but setting different atomics with Relaxed or similar
-    //   would not guarantee the effective order.
-    unsafe {
-        low_level::register(signal, move || {
-            flag.borrow_signal_safe().store(true, Ordering::SeqCst)
-        })
-    }
+) -> Result<SigId, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Registers an action to set the flag to the given value whenever the signal arrives.
@@ -192,12 +192,12 @@ pub fn register_usize<T: 'static + Send + Sync + BorrowSignalSafe<AtomicUsize>>(
     signal: c_int,
     flag: T,
     value: usize,
-) -> Result<SigId, Error> {
-    unsafe {
-        low_level::register(signal, move || {
-            flag.borrow_signal_safe().store(value, Ordering::SeqCst)
-        })
-    }
+) -> Result<SigId, Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Terminate the application on a signal if the given condition is true.
@@ -224,13 +224,13 @@ pub fn register_conditional_shutdown<T: 'static + Send + Sync + BorrowSignalSafe
     signal: c_int,
     status: c_int,
     condition: T,
-) -> Result<SigId, Error> {
-    let action = move || {
-        if condition.borrow_signal_safe().load(Ordering::SeqCst) {
-            low_level::exit(status);
-        }
-    };
-    unsafe { low_level::register(signal, action) }
+) -> Result<SigId, Error> { unreachable!() 
+
+
+
+
+
+
 }
 
 /// Conditionally runs an emulation of the default action on the given signal.
@@ -254,15 +254,15 @@ pub fn register_conditional_shutdown<T: 'static + Send + Sync + BorrowSignalSafe
 pub fn register_conditional_default<T: 'static + Send + Sync + BorrowSignalSafe<AtomicBool>>(
     signal: c_int,
     condition: T,
-) -> Result<SigId, Error> {
-    // Verify we know about this particular signal.
-    low_level::signal_name(signal).ok_or_else(|| Error::from_raw_os_error(EINVAL))?;
-    let action = move || {
-        if condition.borrow_signal_safe().load(Ordering::SeqCst) {
-            let _ = low_level::emulate_default_handler(signal);
-        }
-    };
-    unsafe { low_level::register(signal, action) }
+) -> Result<SigId, Error> { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

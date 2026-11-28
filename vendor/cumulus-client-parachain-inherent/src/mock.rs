@@ -85,11 +85,11 @@ pub trait GenerateRandomness<I> {
 impl GenerateRandomness<u64> for () {
 	/// Default implementation uses relay epoch as randomness value
 	/// A more seemingly random implementation may hash the relay epoch instead
-	fn generate_randomness(&self, input: u64) -> relay_chain::Hash {
-		let mut mock_randomness: [u8; 32] = [0u8; 32];
-		mock_randomness[..8].copy_from_slice(&input.to_be_bytes());
-		mock_randomness.into()
-	}
+	fn generate_randomness(&self, input: u64) -> relay_chain::Hash { unreachable!() 
+
+
+
+}
 }
 
 /// Parameters for how the Mock inherent data provider should inject XCM messages.
@@ -113,9 +113,9 @@ pub struct MockXcmConfig {
 pub struct ParachainSystemName(pub Vec<u8>);
 
 impl Default for ParachainSystemName {
-	fn default() -> Self {
-		Self(b"ParachainSystem".to_vec())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl MockXcmConfig {
@@ -125,39 +125,39 @@ impl MockXcmConfig {
 		client: &C,
 		parent_block: B::Hash,
 		parachain_system_name: ParachainSystemName,
-	) -> Self {
-		let starting_dmq_mqc_head = client
-			.storage(
-				parent_block,
-				&sp_storage::StorageKey(
-					[twox_128(&parachain_system_name.0), twox_128(b"LastDmqMqcHead")]
-						.concat()
-						.to_vec(),
-				),
-			)
-			.expect("We should be able to read storage from the parent block.")
-			.map(|ref mut raw_data| {
-				Decode::decode(&mut &raw_data.0[..]).expect("Stored data should decode correctly")
-			})
-			.unwrap_or_default();
+	) -> Self { unreachable!() 
 
-		let starting_hrmp_mqc_heads = client
-			.storage(
-				parent_block,
-				&sp_storage::StorageKey(
-					[twox_128(&parachain_system_name.0), twox_128(b"LastHrmpMqcHeads")]
-						.concat()
-						.to_vec(),
-				),
-			)
-			.expect("We should be able to read storage from the parent block.")
-			.map(|ref mut raw_data| {
-				Decode::decode(&mut &raw_data.0[..]).expect("Stored data should decode correctly")
-			})
-			.unwrap_or_default();
 
-		Self { starting_dmq_mqc_head, starting_hrmp_mqc_heads }
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[async_trait::async_trait]

@@ -77,9 +77,9 @@ impl<K: Eq + Hash, V> LruCache<K, V> {
 
 impl<K: Eq + Hash, V, S: BuildHasher> LruCache<K, V, S> {
     /// Creates an empty cache that can hold at most `capacity` items with the given hash builder.
-    pub fn with_hasher(capacity: usize, hash_builder: S) -> Self {
-        LruCache { map: LinkedHashMap::with_hasher(hash_builder), max_size: capacity }
-    }
+    pub fn with_hasher(capacity: usize, hash_builder: S) -> Self { unreachable!() 
+
+}
 
     /// Checks if the map contains the given key.
     ///
@@ -96,9 +96,9 @@ impl<K: Eq + Hash, V, S: BuildHasher> LruCache<K, V, S> {
     pub fn contains_key<Q: ?Sized>(&mut self, key: &Q) -> bool
         where K: Borrow<Q>,
               Q: Hash + Eq
-    {
-        self.get_mut(key).is_some()
-    }
+    { unreachable!() 
+
+}
 
     /// Inserts a key-value pair into the cache. If the key already existed, the old value is
     /// returned.
@@ -216,12 +216,12 @@ impl<K: Eq + Hash, V, S: BuildHasher> LruCache<K, V, S> {
     /// assert_eq!(cache.get_mut(&2), None);
     /// assert_eq!(cache.get_mut(&3), Some(&mut "c"));
     /// ```
-    pub fn set_capacity(&mut self, capacity: usize) {
-        for _ in capacity..self.len() {
-            self.remove_lru();
-        }
-        self.max_size = capacity;
-    }
+    pub fn set_capacity(&mut self, capacity: usize) { unreachable!() 
+
+
+
+
+}
 
     /// Removes and returns the least recently used key-value pair as a tuple.
     ///
@@ -305,26 +305,26 @@ impl<K: Eq + Hash, V, S: BuildHasher> LruCache<K, V, S> {
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher> Extend<(K, V)> for LruCache<K, V, S> {
-    fn extend<I: IntoIterator<Item=(K, V)>>(&mut self, iter: I) {
-        for (k, v) in iter {
-            self.insert(k, v);
-        }
-    }
+    fn extend<I: IntoIterator<Item=(K, V)>>(&mut self, iter: I) { unreachable!() 
+
+
+
+}
 }
 
 impl<K: fmt::Debug + Eq + Hash, V: fmt::Debug, S: BuildHasher> fmt::Debug for LruCache<K, V, S> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_map().entries(self.iter().rev()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher> IntoIterator for LruCache<K, V, S> {
     type Item = (K, V);
     type IntoIter = IntoIter<K, V>;
 
-    fn into_iter(self) -> IntoIter<K, V> {
-        IntoIter(self.map.into_iter())
-    }
+    fn into_iter(self) -> IntoIter<K, V> { unreachable!() 
+
+}
 }
 
 impl<'a, K: Eq + Hash, V, S: BuildHasher> IntoIterator for &'a LruCache<K, V, S> {
@@ -368,25 +368,25 @@ pub struct IntoIter<K, V>(linked_hash_map::IntoIter<K, V>);
 impl<K, V> Iterator for IntoIter<K, V> {
     type Item = (K, V);
 
-    fn next(&mut self) -> Option<(K, V)> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<(K, V)> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<K, V> DoubleEndedIterator for IntoIter<K, V> {
-    fn next_back(&mut self) -> Option<(K, V)> {
-        self.0.next_back()
-    }
+    fn next_back(&mut self) -> Option<(K, V)> { unreachable!() 
+
+}
 }
 
 impl<K, V> ExactSizeIterator for IntoIter<K, V> {
-    fn len(&self) -> usize {
-        self.0.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// An iterator over a cache's key-value pairs in least- to most-recently-used order.

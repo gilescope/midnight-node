@@ -73,10 +73,10 @@ impl ConnectorBuilder<WantsTlsConfig> {
         any(feature = "ring", feature = "aws-lc-rs"),
         feature = "rustls-platform-verifier"
     ))]
-    pub fn with_platform_verifier(self) -> ConnectorBuilder<WantsSchemes> {
-        self.try_with_platform_verifier()
-            .expect("failure to initialize platform verifier")
-    }
+    pub fn with_platform_verifier(self) -> ConnectorBuilder<WantsSchemes> { unreachable!() 
+
+
+}
 
     /// Shorthand for using rustls' default crypto provider and other defaults, and
     /// the platform verifier.
@@ -88,13 +88,13 @@ impl ConnectorBuilder<WantsTlsConfig> {
     ))]
     pub fn try_with_platform_verifier(
         self,
-    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> {
-        Ok(self.with_tls_config(
-            ClientConfig::builder()
-                .try_with_platform_verifier()?
-                .with_no_client_auth(),
-        ))
-    }
+    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Shorthand for using a custom [`CryptoProvider`] and the platform verifier.
     ///
@@ -103,15 +103,15 @@ impl ConnectorBuilder<WantsTlsConfig> {
     pub fn with_provider_and_platform_verifier(
         self,
         provider: impl Into<Arc<CryptoProvider>>,
-    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> {
-        Ok(self.with_tls_config(
-            ClientConfig::builder_with_provider(provider.into())
-                .with_safe_default_protocol_versions()
-                .and_then(|builder| builder.try_with_platform_verifier())
-                .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?
-                .with_no_client_auth(),
-        ))
-    }
+    ) -> std::io::Result<ConnectorBuilder<WantsSchemes>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Shorthand for using rustls' default crypto provider and safe defaults, with
     /// native roots.
@@ -121,13 +121,13 @@ impl ConnectorBuilder<WantsTlsConfig> {
         any(feature = "ring", feature = "aws-lc-rs"),
         feature = "rustls-native-certs"
     ))]
-    pub fn with_native_roots(self) -> std::io::Result<ConnectorBuilder<WantsSchemes>> {
-        Ok(self.with_tls_config(
-            ClientConfig::builder()
-                .with_native_roots()?
-                .with_no_client_auth(),
-        ))
-    }
+    pub fn with_native_roots(self) -> std::io::Result<ConnectorBuilder<WantsSchemes>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Shorthand for using a custom [`CryptoProvider`] and native roots
     ///
@@ -151,13 +151,13 @@ impl ConnectorBuilder<WantsTlsConfig> {
     ///
     /// See [`ConfigBuilderExt::with_webpki_roots`]
     #[cfg(all(any(feature = "ring", feature = "aws-lc-rs"), feature = "webpki-roots"))]
-    pub fn with_webpki_roots(self) -> ConnectorBuilder<WantsSchemes> {
-        self.with_tls_config(
-            ClientConfig::builder()
-                .with_webpki_roots()
-                .with_no_client_auth(),
-        )
-    }
+    pub fn with_webpki_roots(self) -> ConnectorBuilder<WantsSchemes> { unreachable!() 
+
+
+
+
+
+}
 
     /// Shorthand for using a custom [`CryptoProvider`], Rustls' safe default
     /// protocol versions and Mozilla roots
@@ -167,20 +167,20 @@ impl ConnectorBuilder<WantsTlsConfig> {
     pub fn with_provider_and_webpki_roots(
         self,
         provider: impl Into<Arc<CryptoProvider>>,
-    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> {
-        Ok(self.with_tls_config(
-            ClientConfig::builder_with_provider(provider.into())
-                .with_safe_default_protocol_versions()?
-                .with_webpki_roots()
-                .with_no_client_auth(),
-        ))
-    }
+    ) -> Result<ConnectorBuilder<WantsSchemes>, rustls::Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Default for ConnectorBuilder<WantsTlsConfig> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// State of a builder that needs schemes (https:// and http://) to be
@@ -193,13 +193,13 @@ impl ConnectorBuilder<WantsSchemes> {
     /// Enforce the use of HTTPS when connecting
     ///
     /// Only URLs using the HTTPS scheme will be connectable.
-    pub fn https_only(self) -> ConnectorBuilder<WantsProtocols1> {
-        ConnectorBuilder(WantsProtocols1 {
-            tls_config: self.0.tls_config,
-            https_only: true,
-            server_name_resolver: None,
-        })
-    }
+    pub fn https_only(self) -> ConnectorBuilder<WantsProtocols1> { unreachable!() 
+
+
+
+
+
+}
 
     /// Allow both HTTPS and HTTP when connecting
     ///
@@ -257,13 +257,13 @@ impl ConnectorBuilder<WantsProtocols1> {
     ///
     /// This needs to be called explicitly, no protocol is enabled by default
     #[cfg(feature = "http2")]
-    pub fn enable_http2(mut self) -> ConnectorBuilder<WantsProtocols3> {
-        self.0.tls_config.alpn_protocols = vec![b"h2".to_vec()];
-        ConnectorBuilder(WantsProtocols3 {
-            inner: self.0,
-            enable_http1: false,
-        })
-    }
+    pub fn enable_http2(mut self) -> ConnectorBuilder<WantsProtocols3> { unreachable!() 
+
+
+
+
+
+}
 
     /// Enable all HTTP versions built into this library (enabled with Cargo features)
     ///
@@ -294,10 +294,10 @@ impl ConnectorBuilder<WantsProtocols1> {
     pub fn with_server_name_resolver(
         mut self,
         resolver: impl ResolveServerName + 'static + Sync + Send,
-    ) -> Self {
-        self.0.server_name_resolver = Some(Arc::new(resolver));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Override server name for the TLS stack
     ///
@@ -312,19 +312,19 @@ impl ConnectorBuilder<WantsProtocols1> {
         since = "0.27.1",
         note = "use Self::with_server_name_resolver with FixedServerNameResolver instead"
     )]
-    pub fn with_server_name(self, mut override_server_name: String) -> Self {
-        // remove square brackets around IPv6 address.
-        if let Some(trimmed) = override_server_name
-            .strip_prefix('[')
-            .and_then(|s| s.strip_suffix(']'))
-        {
-            override_server_name = trimmed.to_string();
-        }
+    pub fn with_server_name(self, mut override_server_name: String) -> Self { unreachable!() 
 
-        self.with_server_name_resolver(move |_: &_| {
-            ServerName::try_from(override_server_name.clone())
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// State of a builder with HTTP1 enabled, that may have some other
@@ -351,18 +351,18 @@ impl ConnectorBuilder<WantsProtocols2> {
     }
 
     /// This builds an [`HttpsConnector`] built on hyper's default [`HttpConnector`]
-    pub fn build(self) -> HttpsConnector<HttpConnector> {
-        self.0.inner.build()
-    }
+    pub fn build(self) -> HttpsConnector<HttpConnector> { unreachable!() 
+
+}
 
     /// This wraps an arbitrary low-level connector into an [`HttpsConnector`]
-    pub fn wrap_connector<H>(self, conn: H) -> HttpsConnector<H> {
-        // HTTP1-only, alpn_protocols stays empty
-        // HttpConnector doesn't have a way to say http1-only;
-        // its connection pool may still support HTTP2
-        // though it won't be used
-        self.0.inner.wrap_connector(conn)
-    }
+    pub fn wrap_connector<H>(self, conn: H) -> HttpsConnector<H> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// State of a builder with HTTP2 (and possibly HTTP1) enabled

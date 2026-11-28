@@ -36,9 +36,9 @@ pub trait DigestLioness : Input+VariableOutput {
 }
 
 impl DigestLioness for VarBlake2b {
-    fn new_digest_lioness(k: &[u8]) -> Self {
-        VarBlake2b::new_keyed(k,DIGEST_RESULT_SIZE)
-    }
+    fn new_digest_lioness(k: &[u8]) -> Self { unreachable!() 
+
+}
 }
 
 
@@ -49,11 +49,11 @@ pub trait StreamCipherLioness : KeyStream {
 }
 
 impl StreamCipherLioness for ChaCha {
-    fn new_streamcipher_lioness(k: &[u8; STREAM_CIPHER_KEY_SIZE]) -> ChaCha {
-        // here we intentionally initialize the ChaCha20 stream cipher with
-        // an 8 byte zero nonce which is sufficient in the context of Lioness
-        ChaCha::new_chacha20(k, &[0u8;CHACHA20_NONCE_SIZE])
-    }
+    fn new_streamcipher_lioness(k: &[u8; STREAM_CIPHER_KEY_SIZE]) -> ChaCha { unreachable!() 
+
+
+
+}
 }
 
 
@@ -119,42 +119,42 @@ where H: DigestLioness+Input+VariableOutput,
     /// cipher.encrypt(&mut block).unwrap();
     /// }
     /// ```
-    pub fn encrypt(&self, block: &mut [u8]) -> Result<(), LionessError> {
-        debug_assert!(DIGEST_RESULT_SIZE == STREAM_CIPHER_KEY_SIZE);
-        // let mut hr = [0u8; DIGEST_RESULT_SIZE];
-        let mut k = [0u8; STREAM_CIPHER_KEY_SIZE];
-        let keylen = std::mem::size_of_val(&k);
-        debug_assert!(keylen == 32);
+    pub fn encrypt(&self, block: &mut [u8]) -> Result<(), LionessError> { unreachable!() 
 
-        let blocklen = block.len();
-        if blocklen <= keylen {
-            return Err(LionessError::BlockSizeError)
-        }
 
-        let (left,right) : (&mut [u8],&mut [u8]) = block.split_at_mut(keylen);
 
-        // R = R ^ S(L ^ K1)
-        xor(left, &self.k1, &mut k);
-        let mut sc = SC::new_streamcipher_lioness(&k);
-        sc.xor_read(right);
 
-        // L = L ^ H(K2, R)
-        let mut h = H::new_digest_lioness(&self.k2);
-        h.input(&mut *right);
-        h.variable_result(|hr| xor_assign(left,&hr));
 
-        // R = R ^ S(L ^ K3)
-        xor(left, &self.k3, &mut k);
-        let mut sc = SC::new_streamcipher_lioness(&k);
-        sc.xor_read(right);
 
-        // L = L ^ H(K4, R)
-        let mut h = H::new_digest_lioness(&self.k4);
-        h.input(&mut *right);
-        h.variable_result(|hr| xor_assign(left,&hr));
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// decrypt a block
     ///
@@ -166,55 +166,55 @@ where H: DigestLioness+Input+VariableOutput,
     ///
     /// * `LionessError::BlockSizeError` - returned if block size is too small
     ///
-    pub fn decrypt(&self, block: &mut [u8]) -> Result<(), LionessError> {
-        debug_assert!(DIGEST_RESULT_SIZE == STREAM_CIPHER_KEY_SIZE);
-        // let mut hr = [0u8; DIGEST_RESULT_SIZE];
-        let mut k = [0u8; STREAM_CIPHER_KEY_SIZE];
-        let keylen = std::mem::size_of_val(&k);
-        debug_assert!(keylen == 32);
+    pub fn decrypt(&self, block: &mut [u8]) -> Result<(), LionessError> { unreachable!() 
 
-        let blocklen = block.len();
-	    if blocklen <= keylen {
-            return Err(LionessError::BlockSizeError)
-        }
 
-        let (left,right) : (&mut [u8],&mut [u8]) = block.split_at_mut(keylen);
 
-        // L = L ^ H(K4, R)
-        let mut h = H::new_digest_lioness(&self.k4);
-        h.input(&mut *right);
-        h.variable_result(|hr| xor_assign(left,&hr));
 
-        // R = R ^ S(L ^ K3)
-        xor(left, &self.k3, &mut k);
-        let mut sc = SC::new_streamcipher_lioness(&k);
-        sc.xor_read(right);
 
-        // L = L ^ H(K2, R)
-        let mut h = H::new_digest_lioness(&self.k2);
-        h.input(&mut *right);
-        h.variable_result(|hr| xor_assign(left,&hr));
 
-        // R = R ^ S(L ^ K1)
-        xor(left, &self.k1, &mut k);
-        let mut sc = SC::new_streamcipher_lioness(&k);
-        sc.xor_read(right);
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a key, create a new Lioness cipher
-    pub fn new_raw(key: &[u8; 2*STREAM_CIPHER_KEY_SIZE + 2*DIGEST_KEY_SIZE]) -> Lioness<H,SC> {
-        let (_k1,_k2,_k3,_k4) = array_refs![key,STREAM_CIPHER_KEY_SIZE,DIGEST_KEY_SIZE,STREAM_CIPHER_KEY_SIZE,DIGEST_KEY_SIZE];
-        Lioness {
-            k1: *_k1,
-            k2: *_k2,
-            k3: *_k3,
-            k4: *_k4,
-            h: std::marker::PhantomData,
-            sc: std::marker::PhantomData,
-        }
-    }
+    pub fn new_raw(key: &[u8; 2*STREAM_CIPHER_KEY_SIZE + 2*DIGEST_KEY_SIZE]) -> Lioness<H,SC> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub type LionessDefault = Lioness<VarBlake2b,ChaCha>;

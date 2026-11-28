@@ -114,17 +114,17 @@ impl LanguageIdentifier {
     /// ```
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        parser::parse_language_identifier(code_units, parser::ParserMode::LanguageIdentifier)
-    }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     #[doc(hidden)] // macro use
     #[expect(clippy::type_complexity)]
@@ -166,9 +166,9 @@ impl LanguageIdentifier {
     /// This method should be used for input that may be a locale identifier.
     /// All extensions will be lost.
     #[cfg(feature = "alloc")]
-    pub fn try_from_locale_bytes(v: &[u8]) -> Result<Self, ParseError> {
-        parser::parse_language_identifier(v, parser::ParserMode::Locale)
-    }
+    pub fn try_from_locale_bytes(v: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// Whether this [`LanguageIdentifier`] equals [`LanguageIdentifier::UNKNOWN`].
     pub const fn is_unknown(&self) -> bool {
@@ -195,10 +195,10 @@ impl LanguageIdentifier {
     /// );
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn normalize_utf8(input: &[u8]) -> Result<Cow<'_, str>, ParseError> {
-        let lang_id = Self::try_from_utf8(input)?;
-        Ok(writeable::to_string_or_borrow(&lang_id, input))
-    }
+    pub fn normalize_utf8(input: &[u8]) -> Result<Cow<'_, str>, ParseError> { unreachable!() 
+
+
+}
 
     /// Normalize the language identifier (operating on strings)
     ///
@@ -217,9 +217,9 @@ impl LanguageIdentifier {
     /// );
     /// ```
     #[cfg(feature = "alloc")]
-    pub fn normalize(input: &str) -> Result<Cow<'_, str>, ParseError> {
-        Self::normalize_utf8(input.as_bytes())
-    }
+    pub fn normalize(input: &str) -> Result<Cow<'_, str>, ParseError> { unreachable!() 
+
+}
 
     /// Compare this [`LanguageIdentifier`] with BCP-47 bytes.
     ///
@@ -273,9 +273,9 @@ impl LanguageIdentifier {
     ///
     /// assert_eq!(expected_ordering, strict_cmp_strings);
     /// ```
-    pub fn strict_cmp(&self, other: &[u8]) -> Ordering {
-        writeable::cmp_utf8(self, other)
-    }
+    pub fn strict_cmp(&self, other: &[u8]) -> Ordering { unreachable!() 
+
+}
 
     pub(crate) fn as_tuple(
         &self,
@@ -284,9 +284,9 @@ impl LanguageIdentifier {
         Option<subtags::Script>,
         Option<subtags::Region>,
         &subtags::Variants,
-    ) {
-        (self.language, self.script, self.region, &self.variants)
-    }
+    ) { unreachable!() 
+
+}
 
     /// Compare this [`LanguageIdentifier`] with another [`LanguageIdentifier`] field-by-field.
     /// The result is a total ordering sufficient for use in a [`BTreeSet`].
@@ -362,9 +362,9 @@ impl LanguageIdentifier {
     /// ```
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     /// Compare this `LanguageIdentifier` with a potentially unnormalized BCP-47 string.
     ///
@@ -389,54 +389,54 @@ impl LanguageIdentifier {
     ///     assert!(a.parse::<LanguageIdentifier>().unwrap().normalizing_eq(a));
     /// }
     /// ```
-    pub fn normalizing_eq(&self, other: &str) -> bool {
-        macro_rules! subtag_matches {
-            ($T:ty, $iter:ident, $expected:expr) => {
-                $iter
-                    .next()
-                    .map(|b| <$T>::try_from_utf8(b) == Ok($expected))
-                    .unwrap_or(false)
-            };
-        }
+    pub fn normalizing_eq(&self, other: &str) -> bool { unreachable!() 
 
-        let mut iter = parser::SubtagIterator::new(other.as_bytes());
-        if !subtag_matches!(subtags::Language, iter, self.language) {
-            return false;
-        }
-        if let Some(ref script) = self.script {
-            if !subtag_matches!(subtags::Script, iter, *script) {
-                return false;
-            }
-        }
-        if let Some(ref region) = self.region {
-            if !subtag_matches!(subtags::Region, iter, *region) {
-                return false;
-            }
-        }
-        for variant in self.variants.iter() {
-            if !subtag_matches!(subtags::Variant, iter, *variant) {
-                return false;
-            }
-        }
-        iter.next().is_none()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        f(self.language.as_str())?;
-        if let Some(ref script) = self.script {
-            f(script.as_str())?;
-        }
-        if let Some(ref region) = self.region {
-            f(region.as_str())?;
-        }
-        for variant in self.variants.iter() {
-            f(variant.as_str())?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Executes `f` on each subtag string of this `LanguageIdentifier`, with every string in
     /// lowercase ascii form.
@@ -459,19 +459,19 @@ impl LanguageIdentifier {
     pub(crate) fn for_each_subtag_str_lowercased<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        f(self.language.as_str())?;
-        if let Some(ref script) = self.script {
-            f(script.to_tinystr().to_ascii_lowercase().as_str())?;
-        }
-        if let Some(ref region) = self.region {
-            f(region.to_tinystr().to_ascii_lowercase().as_str())?;
-        }
-        for variant in self.variants.iter() {
-            f(variant.as_str())?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes this `LanguageIdentifier` to a sink, replacing uppercase ascii chars with
     /// lowercase ascii chars.
@@ -494,23 +494,23 @@ impl LanguageIdentifier {
     pub(crate) fn write_lowercased_to<W: core::fmt::Write + ?Sized>(
         &self,
         sink: &mut W,
-    ) -> core::fmt::Result {
-        let mut initial = true;
-        self.for_each_subtag_str_lowercased(&mut |subtag| {
-            if initial {
-                initial = false;
-            } else {
-                sink.write_char('-')?;
-            }
-            sink.write_str(subtag)
-        })
-    }
+    ) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::fmt::Debug for LanguageIdentifier {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        core::fmt::Display::fmt(&self, f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// ✨ *Enabled with the `alloc` Cargo feature.*
@@ -519,9 +519,9 @@ impl FromStr for LanguageIdentifier {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl_writeable_for_each_subtag_str_no_test!(LanguageIdentifier, selff, selff.script.is_none() && selff.region.is_none() && selff.variants.is_empty() => Some(selff.language.as_str()));
@@ -557,14 +557,14 @@ fn test_writeable() {
 /// assert_eq!(LanguageIdentifier::from(language!("en")), langid!("en"));
 /// ```
 impl From<subtags::Language> for LanguageIdentifier {
-    fn from(language: subtags::Language) -> Self {
-        Self {
-            language,
-            script: None,
-            region: None,
-            variants: subtags::Variants::new(),
-        }
-    }
+    fn from(language: subtags::Language) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// # Examples
@@ -578,14 +578,14 @@ impl From<subtags::Language> for LanguageIdentifier {
 /// );
 /// ```
 impl From<Option<subtags::Script>> for LanguageIdentifier {
-    fn from(script: Option<subtags::Script>) -> Self {
-        Self {
-            language: subtags::Language::UNKNOWN,
-            script,
-            region: None,
-            variants: subtags::Variants::new(),
-        }
-    }
+    fn from(script: Option<subtags::Script>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// # Examples
@@ -599,14 +599,14 @@ impl From<Option<subtags::Script>> for LanguageIdentifier {
 /// );
 /// ```
 impl From<Option<subtags::Region>> for LanguageIdentifier {
-    fn from(region: Option<subtags::Region>) -> Self {
-        Self {
-            language: subtags::Language::UNKNOWN,
-            script: None,
-            region,
-            variants: subtags::Variants::new(),
-        }
-    }
+    fn from(region: Option<subtags::Region>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Convert from an LSR tuple to a [`LanguageIdentifier`].
@@ -641,14 +641,14 @@ impl
             Option<subtags::Script>,
             Option<subtags::Region>,
         ),
-    ) -> Self {
-        Self {
-            language: lsr.0,
-            script: lsr.1,
-            region: lsr.2,
-            variants: subtags::Variants::new(),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Convert from a [`LanguageIdentifier`] to an LSR tuple.
@@ -675,7 +675,7 @@ impl From<&LanguageIdentifier>
         Option<subtags::Region>,
     )
 {
-    fn from(langid: &LanguageIdentifier) -> Self {
-        (langid.language, langid.script, langid.region)
-    }
+    fn from(langid: &LanguageIdentifier) -> Self { unreachable!() 
+
+}
 }

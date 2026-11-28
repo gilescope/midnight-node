@@ -56,13 +56,13 @@ pub trait PoolLocator<AccountId, AssetKind, PoolId> {
 	/// Retrieves the account address associated with a given asset pair.
 	///
 	/// Returns an error if the asset pair isn't supported.
-	fn pool_address(asset1: &AssetKind, asset2: &AssetKind) -> Result<AccountId, ()> {
-		if let Ok(id) = Self::pool_id(asset1, asset2) {
-			Self::address(&id)
-		} else {
-			Err(())
-		}
-	}
+	fn pool_address(asset1: &AssetKind, asset2: &AssetKind) -> Result<AccountId, ()> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Pool locator that mandates the inclusion of the specified `FirstAsset` in every asset pair.
@@ -81,22 +81,22 @@ where
 	FirstAsset: Get<AssetKind>,
 	AccountIdConverter: for<'a> TryConvert<&'a (AssetKind, AssetKind), AccountId>,
 {
-	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> {
-		if asset1 == asset2 {
-			return Err(());
-		}
-		let first = FirstAsset::get();
-		if first == *asset1 {
-			Ok((first, asset2.clone()))
-		} else if first == *asset2 {
-			Ok((first, asset1.clone()))
-		} else {
-			Err(())
-		}
-	}
-	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> {
-		AccountIdConverter::try_convert(id).map_err(|_| ())
-	}
+	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> { unreachable!() 
+
+}
 }
 
 /// Pool locator where the `PoolId` is a tuple of `AssetKind`s arranged in ascending order.
@@ -111,18 +111,18 @@ where
 	AccountId: Decode,
 	AccountIdConverter: for<'a> TryConvert<&'a (AssetKind, AssetKind), AccountId>,
 {
-	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> {
-		if asset1 > asset2 {
-			Ok((asset2.clone(), asset1.clone()))
-		} else if asset1 < asset2 {
-			Ok((asset1.clone(), asset2.clone()))
-		} else {
-			Err(())
-		}
-	}
-	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> {
-		AccountIdConverter::try_convert(id).map_err(|_| ())
-	}
+	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> { unreachable!() 
+
+
+
+
+
+
+
+}
+	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> { unreachable!() 
+
+}
 }
 
 /// Pool locator that chains the `First` and `Second` implementations of [`PoolLocator`].
@@ -135,12 +135,12 @@ where
 	First: PoolLocator<AccountId, AssetKind, (AssetKind, AssetKind)>,
 	Second: PoolLocator<AccountId, AssetKind, (AssetKind, AssetKind)>,
 {
-	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> {
-		First::pool_id(asset1, asset2).or(Second::pool_id(asset1, asset2))
-	}
-	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> {
-		First::address(id).or(Second::address(id))
-	}
+	fn pool_id(asset1: &AssetKind, asset2: &AssetKind) -> Result<(AssetKind, AssetKind), ()> { unreachable!() 
+
+}
+	fn address(id: &(AssetKind, AssetKind)) -> Result<AccountId, ()> { unreachable!() 
+
+}
 }
 
 /// `PoolId` to `AccountId` conversion.
@@ -151,10 +151,10 @@ where
 	AccountId: Decode,
 	Seed: Get<PalletId>,
 {
-	fn try_convert(id: &PoolId) -> Result<AccountId, &PoolId> {
-		sp_io::hashing::blake2_256(&Encode::encode(&(Seed::get(), id))[..])
-			.using_encoded(|e| Decode::decode(&mut TrailingZeroInput::new(e)).map_err(|_| id))
-	}
+	fn try_convert(id: &PoolId) -> Result<AccountId, &PoolId> { unreachable!() 
+
+
+}
 }
 
 /// `PoolId` to `AccountId` conversion without an addition arguments to the seed.
@@ -164,8 +164,8 @@ where
 	PoolId: Encode,
 	AccountId: Decode,
 {
-	fn try_convert(id: &PoolId) -> Result<AccountId, &PoolId> {
-		sp_io::hashing::blake2_256(&Encode::encode(id)[..])
-			.using_encoded(|e| Decode::decode(&mut TrailingZeroInput::new(e)).map_err(|_| id))
-	}
+	fn try_convert(id: &PoolId) -> Result<AccountId, &PoolId> { unreachable!() 
+
+
+}
 }

@@ -45,15 +45,15 @@ pub trait TestSupport: Database {
         -> BoxFuture<'_, Result<FixtureSnapshot<Self>, Error>>;
 
     /// Generate a unique database name for the given test path.
-    fn db_name(args: &TestArgs) -> String {
-        let mut hasher = Sha512::new();
-        hasher.update(args.test_path.as_bytes());
-        let hash = hasher.finalize();
-        let hash = URL_SAFE.encode(&hash[..39]);
-        let db_name = format!("_sqlx_test_{}", hash).replace('-', "_");
-        debug_assert!(db_name.len() == 63);
-        db_name
-    }
+    fn db_name(args: &TestArgs) -> String { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub struct TestFixture {
@@ -93,9 +93,9 @@ where
 {
     type Output = Fut::Output;
 
-    fn run_test(self, args: TestArgs) -> Self::Output {
-        run_test_with_pool(args, self)
-    }
+    fn run_test(self, args: TestArgs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<DB, Fut> TestFn for fn(PoolConnection<DB>) -> Fut
@@ -108,17 +108,17 @@ where
 {
     type Output = Fut::Output;
 
-    fn run_test(self, args: TestArgs) -> Self::Output {
-        run_test_with_pool(args, |pool| async move {
-            let conn = pool
-                .acquire()
-                .await
-                .expect("failed to acquire test pool connection");
-            let res = (self)(conn).await;
-            pool.close().await;
-            res
-        })
-    }
+    fn run_test(self, args: TestArgs) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<DB, Fut> TestFn for fn(PoolOptions<DB>, <DB::Connection as Connection>::Options) -> Fut
@@ -131,9 +131,9 @@ where
 {
     type Output = Fut::Output;
 
-    fn run_test(self, args: TestArgs) -> Self::Output {
-        run_test(args, self)
-    }
+    fn run_test(self, args: TestArgs) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<Fut> TestFn for fn() -> Fut
@@ -142,43 +142,43 @@ where
 {
     type Output = Fut::Output;
 
-    fn run_test(self, args: TestArgs) -> Self::Output {
-        assert!(
-            args.fixtures.is_empty(),
-            "fixtures cannot be applied for a bare function"
-        );
-        crate::rt::test_block_on(self())
-    }
+    fn run_test(self, args: TestArgs) -> Self::Output { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TestArgs {
-    pub fn new(test_path: &'static str) -> Self {
-        TestArgs {
-            test_path,
-            migrator: None,
-            fixtures: &[],
-        }
-    }
+    pub fn new(test_path: &'static str) -> Self { unreachable!() 
 
-    pub fn migrator(&mut self, migrator: &'static Migrator) {
-        self.migrator = Some(migrator);
-    }
 
-    pub fn fixtures(&mut self, fixtures: &'static [TestFixture]) {
-        self.fixtures = fixtures;
-    }
+
+
+
+}
+
+    pub fn migrator(&mut self, migrator: &'static Migrator) { unreachable!() 
+
+}
+
+    pub fn fixtures(&mut self, fixtures: &'static [TestFixture]) { unreachable!() 
+
+}
 }
 
 impl TestTermination for () {
-    fn is_success(&self) -> bool {
-        true
-    }
+    fn is_success(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, E> TestTermination for Result<T, E> {
-    fn is_success(&self) -> bool {
-        self.is_ok()
-    }
+    fn is_success(&self) -> bool { unreachable!() 
+
+}
 }
 
 fn run_test_with_pool<DB, F, Fut>(args: TestArgs, test_fn: F) -> Fut::Output
@@ -189,26 +189,26 @@ where
     F: FnOnce(Pool<DB>) -> Fut,
     Fut: Future,
     Fut::Output: TestTermination,
-{
-    let test_path = args.test_path;
-    run_test::<DB, _, _>(args, |pool_opts, connect_opts| async move {
-        let pool = pool_opts
-            .connect_with(connect_opts)
-            .await
-            .expect("failed to connect test pool");
+{ unreachable!() 
 
-        let res = test_fn(pool.clone()).await;
 
-        let close_timed_out = crate::rt::timeout(Duration::from_secs(10), pool.close())
-            .await
-            .is_err();
 
-        if close_timed_out {
-            eprintln!("test {test_path} held onto Pool after exiting");
-        }
 
-        res
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn run_test<DB, F, Fut>(args: TestArgs, test_fn: F) -> Fut::Output
@@ -219,27 +219,27 @@ where
     F: FnOnce(PoolOptions<DB>, <DB::Connection as Connection>::Options) -> Fut,
     Fut: Future,
     Fut::Output: TestTermination,
-{
-    crate::rt::test_block_on(async move {
-        let test_context = DB::test_context(&args)
-            .await
-            .expect("failed to connect to setup test database");
+{ unreachable!() 
 
-        setup_test_db::<DB>(&test_context.connect_opts, &args).await;
 
-        let res = test_fn(test_context.pool_opts, test_context.connect_opts).await;
 
-        if res.is_success() {
-            if let Err(e) = DB::cleanup_test(&DB::db_name(&args)).await {
-                eprintln!(
-                    "failed to delete database {:?}: {}",
-                    test_context.db_name, e
-                );
-            }
-        }
 
-        res
-    })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 async fn setup_test_db<DB: Database>(
@@ -248,27 +248,27 @@ async fn setup_test_db<DB: Database>(
 ) where
     DB::Connection: Migrate + Sized,
     for<'c> &'c mut DB::Connection: Executor<'c, Database = DB>,
-{
-    let mut conn = copts
-        .connect()
-        .await
-        .expect("failed to connect to test database");
+{ unreachable!() 
 
-    if let Some(migrator) = args.migrator {
-        migrator
-            .run_direct(&mut conn)
-            .await
-            .expect("failed to apply migrations");
-    }
 
-    for fixture in args.fixtures {
-        (&mut conn)
-            .execute(fixture.contents)
-            .await
-            .unwrap_or_else(|e| panic!("failed to apply test fixture {:?}: {:?}", fixture.path, e));
-    }
 
-    conn.close()
-        .await
-        .expect("failed to close setup connection");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

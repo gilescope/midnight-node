@@ -171,12 +171,12 @@ impl Effects {
 
     #[inline]
     #[cfg(feature = "std")]
-    pub(crate) fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> {
-        for index in self.index_iter() {
-            write.write_all(METADATA[index].escape.as_bytes())?;
-        }
-        Ok(())
-    }
+    pub(crate) fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+
+
+
+
+}
 }
 
 /// # Examples
@@ -241,9 +241,9 @@ impl core::ops::Sub for Effects {
     type Output = Self;
 
     #[inline]
-    fn sub(self, other: Self) -> Self {
-        self.remove(other)
-    }
+    fn sub(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 /// # Examples
@@ -255,9 +255,9 @@ impl core::ops::Sub for Effects {
 /// ```
 impl core::ops::SubAssign for Effects {
     #[inline]
-    fn sub_assign(&mut self, other: Self) {
-        *self = self.remove(other);
-    }
+    fn sub_assign(&mut self, other: Self) { unreachable!() 
+
+}
 }
 
 pub(crate) struct Metadata {
@@ -339,19 +339,19 @@ pub struct EffectIter {
 impl Iterator for EffectIter {
     type Item = Effects;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        while self.index < METADATA.len() {
-            let index = self.index;
-            self.index += 1;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            let effect = Effects(1 << index);
-            if self.effects.contains(effect) {
-                return Some(effect);
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

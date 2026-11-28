@@ -139,9 +139,9 @@ impl<I: Image> ContainerRequest<I> {
     }
 
     #[cfg(feature = "host-port-exposure")]
-    pub fn host_port_exposures(&self) -> Option<&[u16]> {
-        self.host_port_exposures.as_deref()
-    }
+    pub fn host_port_exposures(&self) -> Option<&[u16]> { unreachable!() 
+
+}
 
     pub fn privileged(&self) -> bool {
         self.privileged
@@ -203,9 +203,9 @@ impl<I: Image> ContainerRequest<I> {
     pub fn exec_after_start(
         &self,
         cs: ContainerState,
-    ) -> Result<Vec<ExecCommand>, TestcontainersError> {
-        self.image.exec_after_start(cs)
-    }
+    ) -> Result<Vec<ExecCommand>, TestcontainersError> { unreachable!() 
+
+}
 
     /// Returns the startup timeout for the container.
     pub fn startup_timeout(&self) -> Option<Duration> {
@@ -218,9 +218,9 @@ impl<I: Image> ContainerRequest<I> {
 
     /// Indicates that the container will not be stopped when it is dropped
     #[cfg(feature = "reusable-containers")]
-    pub fn reuse(&self) -> crate::ReuseDirective {
-        self.reuse
-    }
+    pub fn reuse(&self) -> crate::ReuseDirective { unreachable!() 
+
+}
 
     /// Returns the configured user that commands are run as inside the container.
     pub fn user(&self) -> Option<&str> {
@@ -249,13 +249,13 @@ impl<I: Image> ContainerRequest<I> {
     }
 
     #[cfg(feature = "device-requests")]
-    pub fn device_requests(&self) -> Option<&[DeviceRequest]> {
-        self.device_requests.as_deref()
-    }
+    pub fn device_requests(&self) -> Option<&[DeviceRequest]> { unreachable!() 
 
-    pub fn open_stdin(&self) -> Option<bool> {
-        self.open_stdin
-    }
+}
+
+    pub fn open_stdin(&self) -> Option<bool> { unreachable!() 
+
+}
 }
 
 impl<I: Image> From<I> for ContainerRequest<I> {
@@ -303,68 +303,68 @@ impl<I: Image> From<I> for ContainerRequest<I> {
 }
 
 impl PortMapping {
-    pub(crate) fn new(local: u16, internal: ContainerPort) -> Self {
-        Self {
-            host_port: local,
-            container_port: internal,
-        }
-    }
+    pub(crate) fn new(local: u16, internal: ContainerPort) -> Self { unreachable!() 
 
-    pub fn host_port(&self) -> u16 {
-        self.host_port
-    }
 
-    pub fn container_port(&self) -> ContainerPort {
-        self.container_port
-    }
+
+
+}
+
+    pub fn host_port(&self) -> u16 { unreachable!() 
+
+}
+
+    pub fn container_port(&self) -> ContainerPort { unreachable!() 
+
+}
 }
 
 impl<I: Image + Debug> Debug for ContainerRequest<I> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let mut repr = f.debug_struct("ContainerRequest");
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
 
-        repr.field("image", &self.image)
-            .field("overridden_cmd", &self.overridden_cmd)
-            .field("image_name", &self.image_name)
-            .field("image_tag", &self.image_tag)
-            .field("container_name", &self.container_name)
-            .field("platform", &self.platform)
-            .field("network", &self.network)
-            .field("hostname", &self.hostname)
-            .field("labels", &self.labels)
-            .field("env_vars", &self.env_vars)
-            .field("hosts", &self.hosts)
-            .field("mounts", &self.mounts)
-            .field("ports", &self.ports);
 
-        #[cfg(feature = "host-port-exposure")]
-        repr.field("host_port_exposures", &self.host_port_exposures);
 
-        repr.field("ulimits", &self.ulimits)
-            .field("privileged", &self.privileged)
-            .field("cap_add", &self.cap_add)
-            .field("cap_drop", &self.cap_drop)
-            .field("shm_size", &self.shm_size)
-            .field("cgroupns_mode", &self.cgroupns_mode)
-            .field("userns_mode", &self.userns_mode)
-            .field("startup_timeout", &self.startup_timeout)
-            .field("working_dir", &self.working_dir)
-            .field("user", &self.user)
-            .field("ready_conditions", &self.ready_conditions)
-            .field("health_check", &self.health_check)
-            .field(
-                "has_host_config_modifier",
-                &self.host_config_modifier.is_some(),
-            );
 
-        #[cfg(feature = "reusable-containers")]
-        repr.field("reusable", &self.reuse);
 
-        #[cfg(feature = "device-requests")]
-        repr.field("device_requests", &self.device_requests);
 
-        repr.field("open_stdin", &self.open_stdin);
 
-        repr.finish()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

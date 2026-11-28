@@ -106,9 +106,9 @@ where
     T: Ord,
 {
     #[must_use]
-    pub fn new_sync() -> RedBlackTreeSetSync<T> {
-        RedBlackTreeSet::new_with_ptr_kind()
-    }
+    pub fn new_sync() -> RedBlackTreeSetSync<T> { unreachable!() 
+
+}
 }
 
 impl<T> RedBlackTreeSet<T>
@@ -116,9 +116,9 @@ where
     T: Ord,
 {
     #[must_use]
-    pub fn new() -> RedBlackTreeSet<T> {
-        RedBlackTreeSet { map: RedBlackTreeMap::new_with_ptr_kind() }
-    }
+    pub fn new() -> RedBlackTreeSet<T> { unreachable!() 
+
+}
 }
 
 impl<T, P> RedBlackTreeSet<T, P>
@@ -127,155 +127,155 @@ where
     P: SharedPointerKind,
 {
     #[must_use]
-    pub fn new_with_ptr_kind() -> RedBlackTreeSet<T, P> {
-        RedBlackTreeSet { map: RedBlackTreeMap::new_with_ptr_kind() }
-    }
+    pub fn new_with_ptr_kind() -> RedBlackTreeSet<T, P> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn insert(&self, v: T) -> RedBlackTreeSet<T, P> {
-        RedBlackTreeSet { map: self.map.insert(v, ()) }
-    }
+    pub fn insert(&self, v: T) -> RedBlackTreeSet<T, P> { unreachable!() 
 
-    pub fn insert_mut(&mut self, v: T) {
-        self.map.insert_mut(v, ());
-    }
+}
+
+    pub fn insert_mut(&mut self, v: T) { unreachable!() 
+
+}
 
     #[must_use]
     pub fn remove<V: ?Sized>(&self, v: &V) -> RedBlackTreeSet<T, P>
     where
         T: Borrow<V>,
         V: Ord,
-    {
-        RedBlackTreeSet { map: self.map.remove(v) }
-    }
+    { unreachable!() 
+
+}
 
     pub fn remove_mut<V: ?Sized>(&mut self, v: &V) -> bool
     where
         T: Borrow<V>,
         V: Ord,
-    {
-        self.map.remove_mut(v)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
     pub fn get<V: ?Sized>(&self, v: &V) -> Option<&T>
     where
         T: Borrow<V>,
         V: Ord,
-    {
-        self.map.get_key_value(v).map(|(k, ())| k)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
     pub fn contains<V: ?Sized>(&self, v: &V) -> bool
     where
         T: Borrow<V>,
         V: Ord,
-    {
-        self.map.contains_key(v)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn first(&self) -> Option<&T> {
-        self.map.first().map(|(k, ())| k)
-    }
+    pub fn first(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[must_use]
-    pub fn last(&self) -> Option<&T> {
-        self.map.last().map(|(k, ())| k)
-    }
+    pub fn last(&self) -> Option<&T> { unreachable!() 
+
+}
 
     #[must_use]
     pub fn is_disjoint<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
     where
         PO: SharedPointerKind,
-    {
-        let mut self_it = self.iter();
-        let mut other_it = other.iter();
+    { unreachable!() 
 
-        let mut v_opt = self_it.next();
-        let mut u_opt = other_it.next();
 
-        while let (Some(v), Some(u)) = (v_opt, u_opt) {
-            match v.cmp(u) {
-                Ordering::Less => v_opt = self_it.next(),
-                Ordering::Equal => return false,
-                Ordering::Greater => u_opt = other_it.next(),
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Test whether the two sets refer to the same content in memory.
     ///
     /// This would return true if you’re comparing a set to itself,
     /// or if you’re comparing a set to a fresh clone of itself.
-    pub fn ptr_eq<PO: SharedPointerKind>(&self, other: &RedBlackTreeSet<T, PO>) -> bool {
-        self.map.ptr_eq(&other.map)
-    }
+    pub fn ptr_eq<PO: SharedPointerKind>(&self, other: &RedBlackTreeSet<T, PO>) -> bool { unreachable!() 
+
+}
 
     #[must_use]
     pub fn is_subset<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
     where
         PO: SharedPointerKind,
-    {
-        if self.ptr_eq(other) {
-            return true;
-        }
-        if self.size() > other.size() {
-            return false;
-        }
-        let mut other_it = other.iter();
+    { unreachable!() 
 
-        for v in self {
-            loop {
-                match other_it.next() {
-                    Some(u) => match u.cmp(v) {
-                        Ordering::Less => (),
-                        Ordering::Equal => break,
-                        Ordering::Greater => return false,
-                    },
-                    None => return false,
-                }
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[must_use]
     pub fn is_superset<PO>(&self, other: &RedBlackTreeSet<T, PO>) -> bool
     where
         PO: SharedPointerKind,
-    {
-        other.is_subset(self)
-    }
+    { unreachable!() 
+
+}
 
     #[must_use]
     #[inline]
-    pub fn size(&self) -> usize {
-        self.map.size()
-    }
+    pub fn size(&self) -> usize { unreachable!() 
+
+}
 
     #[must_use]
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.size() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    pub fn iter(&self) -> Iter<'_, T, P> {
-        self.map.keys()
-    }
+}
+
+    pub fn iter(&self) -> Iter<'_, T, P> { unreachable!() 
+
+}
 
     pub fn range<Q, RB>(&self, range: RB) -> RangeIter<'_, T, RB, Q, P>
     where
         T: Borrow<Q>,
         Q: Ord + ?Sized,
         RB: RangeBounds<Q>,
-    {
-        self.map.range(range).map(|(k, ())| k)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, P> Clone for RedBlackTreeSet<T, P>
@@ -283,9 +283,9 @@ where
     T: Ord,
     P: SharedPointerKind,
 {
-    fn clone(&self) -> RedBlackTreeSet<T, P> {
-        RedBlackTreeSet { map: self.map.clone() }
-    }
+    fn clone(&self) -> RedBlackTreeSet<T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P> Default for RedBlackTreeSet<T, P>
@@ -293,9 +293,9 @@ where
     T: Ord,
     P: SharedPointerKind,
 {
-    fn default() -> RedBlackTreeSet<T, P> {
-        RedBlackTreeSet::new_with_ptr_kind()
-    }
+    fn default() -> RedBlackTreeSet<T, P> { unreachable!() 
+
+}
 }
 
 impl<T, P, PO> PartialEq<RedBlackTreeSet<T, PO>> for RedBlackTreeSet<T, P>
@@ -304,9 +304,9 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn eq(&self, other: &RedBlackTreeSet<T, PO>) -> bool {
-        self.map.eq(&other.map)
-    }
+    fn eq(&self, other: &RedBlackTreeSet<T, PO>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, P> Eq for RedBlackTreeSet<T, P>
@@ -321,34 +321,34 @@ where
     P: SharedPointerKind,
     PO: SharedPointerKind,
 {
-    fn partial_cmp(&self, other: &RedBlackTreeSet<T, PO>) -> Option<Ordering> {
-        self.iter().partial_cmp(other.iter())
-    }
+    fn partial_cmp(&self, other: &RedBlackTreeSet<T, PO>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, P> Ord for RedBlackTreeSet<T, P>
 where
     P: SharedPointerKind,
 {
-    fn cmp(&self, other: &RedBlackTreeSet<T, P>) -> Ordering {
-        self.iter().cmp(other.iter())
-    }
+    fn cmp(&self, other: &RedBlackTreeSet<T, P>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Hash, P: SharedPointerKind> Hash for RedBlackTreeSet<T, P>
 where
     T: Ord,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        // Add the hash of length so that if two collections are added one after the other it
-        // doesn't hash to the same thing as a single collection with the same elements in the same
-        // order.
-        self.size().hash(state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        for e in self {
-            e.hash(state);
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T, P> Display for RedBlackTreeSet<T, P>
@@ -356,21 +356,21 @@ where
     T: Ord + Display,
     P: SharedPointerKind,
 {
-    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let mut first = true;
+    fn fmt(&self, fmt: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
 
-        fmt.write_str("{")?;
 
-        for v in self {
-            if !first {
-                fmt.write_str(", ")?;
-            }
-            v.fmt(fmt)?;
-            first = false;
-        }
 
-        fmt.write_str("}")
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, P> IntoIterator for &'a RedBlackTreeSet<T, P>
@@ -381,9 +381,9 @@ where
     type Item = &'a T;
     type IntoIter = Iter<'a, T, P>;
 
-    fn into_iter(self) -> Iter<'a, T, P> {
-        self.iter()
-    }
+    fn into_iter(self) -> Iter<'a, T, P> { unreachable!() 
+
+}
 }
 
 // TODO This can be improved to create a perfectly balanced tree.
@@ -392,15 +392,15 @@ where
     T: Ord,
     P: SharedPointerKind,
 {
-    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> RedBlackTreeSet<T, P> {
-        let mut set = RedBlackTreeSet::new_with_ptr_kind();
+    fn from_iter<I: IntoIterator<Item = T>>(into_iter: I) -> RedBlackTreeSet<T, P> { unreachable!() 
 
-        for v in into_iter {
-            set.insert_mut(v);
-        }
 
-        set
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -416,9 +416,9 @@ pub mod serde {
         T: Ord + Serialize,
         P: SharedPointerKind,
     {
-        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-            serializer.collect_seq(self)
-        }
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
     }
 
     impl<'de, T, P> Deserialize<'de> for RedBlackTreeSet<T, P>
@@ -428,12 +428,12 @@ pub mod serde {
     {
         fn deserialize<D: Deserializer<'de>>(
             deserializer: D,
-        ) -> Result<RedBlackTreeSet<T, P>, D::Error> {
-            deserializer.deserialize_seq(RedBlackTreeSetVisitor {
-                _phantom_t: PhantomData,
-                _phantom_p: PhantomData,
-            })
-        }
+        ) -> Result<RedBlackTreeSet<T, P>, D::Error> { unreachable!() 
+
+
+
+
+}
     }
 
     struct RedBlackTreeSetVisitor<T, P> {
@@ -448,22 +448,22 @@ pub mod serde {
     {
         type Value = RedBlackTreeSet<T, P>;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-            formatter.write_str("a sequence")
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_seq<A>(self, mut seq: A) -> Result<RedBlackTreeSet<T, P>, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            let mut set = RedBlackTreeSet::new_with_ptr_kind();
+        { unreachable!() 
 
-            while let Some(value) = seq.next_element()? {
-                set.insert_mut(value);
-            }
 
-            Ok(set)
-        }
+
+
+
+
+
+}
     }
 }
 

@@ -50,9 +50,9 @@ where
 	Number: Ord + Copy,
 {
 	/// Create a new value of this type from raw.
-	pub fn from_raw(inner: ForkTree<Hash, Number, PersistedEpoch<E>>) -> Self {
-		Self { inner }
-	}
+	pub fn from_raw(inner: ForkTree<Hash, Number, PersistedEpoch<E>>) -> Self { unreachable!() 
+
+}
 
 	/// Migrate the type into current epoch changes definition.
 	pub fn migrate(self) -> EpochChanges<Hash, Number, E> {

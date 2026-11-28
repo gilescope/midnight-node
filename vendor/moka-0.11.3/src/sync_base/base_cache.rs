@@ -69,14 +69,14 @@ impl<K, V, S> Clone for BaseCache<K, V, S> {
     ///
     /// This operation is cheap as it only creates thread-safe reference counted
     /// pointers to the shared internal data structures.
-    fn clone(&self) -> Self {
-        Self {
-            inner: Arc::clone(&self.inner),
-            read_op_ch: self.read_op_ch.clone(),
-            write_op_ch: self.write_op_ch.clone(),
-            housekeeper: self.housekeeper.as_ref().map(Arc::clone),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V, S> Drop for BaseCache<K, V, S> {
@@ -87,21 +87,21 @@ impl<K, V, S> Drop for BaseCache<K, V, S> {
 }
 
 impl<K, V, S> BaseCache<K, V, S> {
-    pub(crate) fn name(&self) -> Option<&str> {
-        self.inner.name()
-    }
+    pub(crate) fn name(&self) -> Option<&str> { unreachable!() 
 
-    pub(crate) fn policy(&self) -> Policy {
-        self.inner.policy()
-    }
+}
+
+    pub(crate) fn policy(&self) -> Policy { unreachable!() 
+
+}
 
     pub(crate) fn entry_count(&self) -> u64 {
         self.inner.entry_count()
     }
 
-    pub(crate) fn weighted_size(&self) -> u64 {
-        self.inner.weighted_size()
-    }
+    pub(crate) fn weighted_size(&self) -> u64 { unreachable!() 
+
+}
 
     pub(crate) fn is_map_disabled(&self) -> bool {
         self.inner.max_capacity == Some(0)
@@ -132,9 +132,9 @@ impl<K, V, S> BaseCache<K, V, S> {
     }
 
     #[cfg(feature = "unstable-debug-counters")]
-    pub fn debug_stats(&self) -> CacheDebugStats {
-        self.inner.debug_stats()
-    }
+    pub fn debug_stats(&self) -> CacheDebugStats { unreachable!() 
+
+}
 }
 
 impl<K, V, S> BaseCache<K, V, S>
@@ -214,20 +214,20 @@ where
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        self.inner
-            .get_key_value_and(key, hash, |k, entry| {
-                let i = &self.inner;
-                let (ttl, tti, va) = (&i.time_to_live(), &i.time_to_idle(), &i.valid_after());
-                let now = self.current_time_from_expiration_clock();
+    { unreachable!() 
 
-                !is_expired_by_per_entry_ttl(entry.entry_info(), now)
-                    && !is_expired_entry_wo(ttl, va, entry, now)
-                    && !is_expired_entry_ao(tti, va, entry, now)
-                    && !i.is_invalidated_entry(k, entry)
-            })
-            .unwrap_or_default() // `false` is the default for `bool` type.
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn get_with_hash<Q>(&self, key: &Q, hash: u64, need_key: bool) -> Option<Entry<K, V>>
     where
@@ -254,14 +254,14 @@ where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
         I: FnMut(&V) -> bool,
-    {
-        // Define a closure to record a read op.
-        let record = |op, now| {
-            self.record_read_op(op, now)
-                .expect("Failed to record a get op");
-        };
-        self.do_get_with_hash(key, hash, record, ignore_if, need_key)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     pub(crate) fn get_with_hash_without_recording<Q, I>(
         &self,
@@ -273,12 +273,12 @@ where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
         I: FnMut(&V) -> bool,
-    {
-        // Define a closure that skips to record a read op.
-        let record = |_op, _now| {};
-        self.do_get_with_hash(key, hash, record, ignore_if, false)
-            .map(Entry::into_value)
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn do_get_with_hash<Q, R, I>(
         &self,
@@ -422,18 +422,18 @@ where
         }
     }
 
-    pub(crate) fn invalidate_all(&self) {
-        let now = self.current_time_from_expiration_clock();
-        self.inner.set_valid_after(now);
-    }
+    pub(crate) fn invalidate_all(&self) { unreachable!() 
+
+
+}
 
     pub(crate) fn invalidate_entries_if(
         &self,
         predicate: PredicateFun<K, V>,
-    ) -> Result<PredicateId, PredicateError> {
-        let now = self.current_time_from_expiration_clock();
-        self.inner.register_invalidation_predicate(predicate, now)
-    }
+    ) -> Result<PredicateId, PredicateError> { unreachable!() 
+
+
+}
 }
 
 //
@@ -445,34 +445,34 @@ where
     V: Clone + Send + Sync + 'static,
     S: BuildHasher + Clone + Send + Sync + 'static,
 {
-    fn num_cht_segments(&self) -> usize {
-        self.inner.num_cht_segments()
-    }
+    fn num_cht_segments(&self) -> usize { unreachable!() 
 
-    fn scanning_get(&self, key: &Arc<K>) -> Option<V> {
-        let hash = self.hash(key);
-        self.inner.get_key_value_and_then(key, hash, |k, entry| {
-            let i = &self.inner;
-            let (ttl, tti, va) = (&i.time_to_live(), &i.time_to_idle(), &i.valid_after());
-            let now = self.current_time_from_expiration_clock();
+}
 
-            if is_expired_by_per_entry_ttl(entry.entry_info(), now)
-                || is_expired_entry_wo(ttl, va, entry, now)
-                || is_expired_entry_ao(tti, va, entry, now)
-                || i.is_invalidated_entry(k, entry)
-            {
-                // Expired or invalidated entry.
-                None
-            } else {
-                // Valid entry.
-                Some(entry.value.clone())
-            }
-        })
-    }
+    fn scanning_get(&self, key: &Arc<K>) -> Option<V> { unreachable!() 
 
-    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> {
-        self.inner.keys(cht_segment)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> { unreachable!() 
+
+}
 }
 
 //
@@ -987,14 +987,14 @@ pub(crate) struct Inner<K, V, S> {
 //
 
 impl<K, V, S> Inner<K, V, S> {
-    fn name(&self) -> Option<&str> {
-        self.name.as_deref()
-    }
+    fn name(&self) -> Option<&str> { unreachable!() 
 
-    fn policy(&self) -> Policy {
-        let exp = &self.expiration_policy;
-        Policy::new(self.max_capacity, 1, exp.time_to_live(), exp.time_to_idle())
-    }
+}
+
+    fn policy(&self) -> Policy { unreachable!() 
+
+
+}
 
     #[inline]
     fn entry_count(&self) -> u64 {
@@ -1002,9 +1002,9 @@ impl<K, V, S> Inner<K, V, S> {
     }
 
     #[inline]
-    fn weighted_size(&self) -> u64 {
-        self.weighted_size.load()
-    }
+    fn weighted_size(&self) -> u64 { unreachable!() 
+
+}
 
     #[inline]
     fn is_removal_notifier_enabled(&self) -> bool {
@@ -1029,17 +1029,17 @@ impl<K, V, S> Inner<K, V, S> {
     }
 
     #[cfg(feature = "unstable-debug-counters")]
-    pub fn debug_stats(&self) -> CacheDebugStats {
-        let ec = self.entry_count.load();
-        let ws = self.weighted_size.load();
+    pub fn debug_stats(&self) -> CacheDebugStats { unreachable!() 
 
-        CacheDebugStats::new(
-            ec,
-            ws,
-            (self.cache.capacity() * 2) as u64,
-            self.frequency_sketch.read().table_size(),
-        )
-    }
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn current_time_from_expiration_clock(&self) -> Instant {
@@ -1061,9 +1061,9 @@ impl<K, V, S> Inner<K, V, S> {
         &self.clocks
     }
 
-    fn num_cht_segments(&self) -> usize {
-        self.cache.actual_num_segments()
-    }
+    fn num_cht_segments(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
     fn time_to_live(&self) -> Option<Duration> {
@@ -1092,9 +1092,9 @@ impl<K, V, S> Inner<K, V, S> {
     }
 
     #[inline]
-    fn set_valid_after(&self, timestamp: Instant) {
-        self.valid_after.set_instant(timestamp);
-    }
+    fn set_valid_after(&self, timestamp: Instant) { unreachable!() 
+
+}
 
     #[inline]
     fn has_valid_after(&self) -> bool {
@@ -1234,27 +1234,27 @@ where
             .map(|(key, entry)| KvEntry::new(key, entry))
     }
 
-    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> {
-        // Do `Arc::clone` instead of `Arc::downgrade`. Updating existing entry
-        // in the cht with a new value replaces the key in the cht even though the
-        // old and new keys are equal. If we return `Weak<K>`, it will not be
-        // upgraded later to `Arc<K> as the key may have been replaced with a new
-        // key that equals to the old key.
-        self.cache.keys(cht_segment, Arc::clone)
-    }
+    fn keys(&self, cht_segment: usize) -> Option<Vec<Arc<K>>> { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
     fn register_invalidation_predicate(
         &self,
         predicate: PredicateFun<K, V>,
         registered_at: Instant,
-    ) -> Result<PredicateId, PredicateError> {
-        if let Some(inv) = &*self.invalidator.read() {
-            inv.register_predicate(predicate, registered_at)
-        } else {
-            Err(PredicateError::InvalidationClosuresDisabled)
-        }
-    }
+    ) -> Result<PredicateId, PredicateError> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns `true` if the entry is invalidated by `invalidate_entries_if` method.
     #[inline]

@@ -38,21 +38,21 @@ impl<VE: ValueEncoding> MetadataKey<VE> {
     /// Converts a slice of bytes to a `MetadataKey`.
     ///
     /// This function normalizes the input.
-    pub fn from_bytes(src: &[u8]) -> Result<Self, InvalidMetadataKey> {
-        match HeaderName::from_bytes(src) {
-            Ok(name) => {
-                if !VE::is_valid_key(name.as_str()) {
-                    return Err(InvalidMetadataKey::new());
-                }
+    pub fn from_bytes(src: &[u8]) -> Result<Self, InvalidMetadataKey> { unreachable!() 
 
-                Ok(MetadataKey {
-                    inner: name,
-                    phantom: PhantomData,
-                })
-            }
-            Err(_) => Err(InvalidMetadataKey::new()),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts a static string to a `MetadataKey`.
     ///
@@ -99,116 +99,116 @@ impl<VE: ValueEncoding> MetadataKey<VE> {
     /// // Parsing a non-bin metadata key as an Binary key.
     /// let b = BinaryMetadataKey::from_static("hello"); // This line panics!
     /// ```
-    pub fn from_static(src: &'static str) -> Self {
-        let name = HeaderName::from_static(src);
-        if !VE::is_valid_key(name.as_str()) {
-            panic!("invalid metadata key")
-        }
+    pub fn from_static(src: &'static str) -> Self { unreachable!() 
 
-        MetadataKey {
-            inner: name,
-            phantom: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Returns a `str` representation of the metadata key.
     ///
     /// The returned string will always be lower case.
     #[inline]
-    pub fn as_str(&self) -> &str {
-        self.inner.as_str()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Converts a HeaderName reference to a MetadataKey. This method assumes
     /// that the caller has made sure that the header name has the correct
     /// "-bin" or non-"-bin" suffix, it does not validate its input.
     #[inline]
-    pub(crate) fn unchecked_from_header_name_ref(header_name: &HeaderName) -> &Self {
-        unsafe { &*(header_name as *const HeaderName as *const Self) }
-    }
+    pub(crate) fn unchecked_from_header_name_ref(header_name: &HeaderName) -> &Self { unreachable!() 
+
+}
 
     /// Converts a HeaderName reference to a MetadataKey. This method assumes
     /// that the caller has made sure that the header name has the correct
     /// "-bin" or non-"-bin" suffix, it does not validate its input.
     #[inline]
-    pub(crate) fn unchecked_from_header_name(name: HeaderName) -> Self {
-        MetadataKey {
-            inner: name,
-            phantom: PhantomData,
-        }
-    }
+    pub(crate) fn unchecked_from_header_name(name: HeaderName) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<VE: ValueEncoding> FromStr for MetadataKey<VE> {
     type Err = InvalidMetadataKey;
 
-    fn from_str(s: &str) -> Result<Self, InvalidMetadataKey> {
-        MetadataKey::from_bytes(s.as_bytes()).map_err(|_| InvalidMetadataKey::new())
-    }
+    fn from_str(s: &str) -> Result<Self, InvalidMetadataKey> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> AsRef<str> for MetadataKey<VE> {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> AsRef<[u8]> for MetadataKey<VE> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_str().as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> Borrow<str> for MetadataKey<VE> {
-    fn borrow(&self) -> &str {
-        self.as_str()
-    }
+    fn borrow(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> fmt::Debug for MetadataKey<VE> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(self.as_str(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> fmt::Display for MetadataKey<VE> {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Display::fmt(self.as_str(), fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl InvalidMetadataKey {
     #[doc(hidden)]
-    pub fn new() -> InvalidMetadataKey {
-        Self::default()
-    }
+    pub fn new() -> InvalidMetadataKey { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> From<&'a MetadataKey<VE>> for MetadataKey<VE> {
-    fn from(src: &'a MetadataKey<VE>) -> MetadataKey<VE> {
-        src.clone()
-    }
+    fn from(src: &'a MetadataKey<VE>) -> MetadataKey<VE> { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> From<MetadataKey<VE>> for Bytes {
     #[inline]
-    fn from(name: MetadataKey<VE>) -> Bytes {
-        Bytes::copy_from_slice(name.inner.as_ref())
-    }
+    fn from(name: MetadataKey<VE>) -> Bytes { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialEq<&'a MetadataKey<VE>> for MetadataKey<VE> {
     #[inline]
-    fn eq(&self, other: &&'a MetadataKey<VE>) -> bool {
-        *self == **other
-    }
+    fn eq(&self, other: &&'a MetadataKey<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataKey<VE>> for &MetadataKey<VE> {
     #[inline]
-    fn eq(&self, other: &MetadataKey<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataKey<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<str> for MetadataKey<VE> {
@@ -226,9 +226,9 @@ impl<VE: ValueEncoding> PartialEq<str> for MetadataKey<VE> {
     /// assert_ne!(content_length, "content length");
     /// ```
     #[inline]
-    fn eq(&self, other: &str) -> bool {
-        self.inner.eq(other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataKey<VE>> for str {
@@ -246,33 +246,33 @@ impl<VE: ValueEncoding> PartialEq<MetadataKey<VE>> for str {
     /// assert_ne!(content_length, "content length");
     /// ```
     #[inline]
-    fn eq(&self, other: &MetadataKey<VE>) -> bool {
-        other.inner == *self
-    }
+    fn eq(&self, other: &MetadataKey<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, VE: ValueEncoding> PartialEq<&'a str> for MetadataKey<VE> {
     /// Performs a case-insensitive comparison of the string against the header
     /// name
     #[inline]
-    fn eq(&self, other: &&'a str) -> bool {
-        *self == **other
-    }
+    fn eq(&self, other: &&'a str) -> bool { unreachable!() 
+
+}
 }
 
 impl<VE: ValueEncoding> PartialEq<MetadataKey<VE>> for &str {
     /// Performs a case-insensitive comparison of the string against the header
     /// name
     #[inline]
-    fn eq(&self, other: &MetadataKey<VE>) -> bool {
-        *other == *self
-    }
+    fn eq(&self, other: &MetadataKey<VE>) -> bool { unreachable!() 
+
+}
 }
 
 impl fmt::Display for InvalidMetadataKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("invalid gRPC metadata key name")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for InvalidMetadataKey {}

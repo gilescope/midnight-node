@@ -40,9 +40,9 @@ pub enum NumberOrHex {
 }
 
 impl Default for NumberOrHex {
-	fn default() -> Self {
-		Self::Number(Default::default())
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl NumberOrHex {
@@ -56,27 +56,27 @@ impl NumberOrHex {
 }
 
 impl From<u32> for NumberOrHex {
-	fn from(n: u32) -> Self {
-		NumberOrHex::Number(n.into())
-	}
+	fn from(n: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for NumberOrHex {
-	fn from(n: u64) -> Self {
-		NumberOrHex::Number(n)
-	}
+	fn from(n: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for NumberOrHex {
-	fn from(n: u128) -> Self {
-		NumberOrHex::Hex(n.into())
-	}
+	fn from(n: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl From<U256> for NumberOrHex {
-	fn from(n: U256) -> Self {
-		NumberOrHex::Hex(n)
-	}
+	fn from(n: U256) -> Self { unreachable!() 
+
+}
 }
 
 /// An error type that signals an out-of-range conversion attempt.
@@ -91,22 +91,22 @@ impl TryFrom<NumberOrHex> for u32 {
 
 impl TryFrom<NumberOrHex> for u64 {
 	type Error = TryFromIntError;
-	fn try_from(num_or_hex: NumberOrHex) -> Result<u64, Self::Error> {
-		num_or_hex.into_u256().try_into().map_err(|_| TryFromIntError(()))
-	}
+	fn try_from(num_or_hex: NumberOrHex) -> Result<u64, Self::Error> { unreachable!() 
+
+}
 }
 
 impl TryFrom<NumberOrHex> for u128 {
 	type Error = TryFromIntError;
-	fn try_from(num_or_hex: NumberOrHex) -> Result<u128, Self::Error> {
-		num_or_hex.into_u256().try_into().map_err(|_| TryFromIntError(()))
-	}
+	fn try_from(num_or_hex: NumberOrHex) -> Result<u128, Self::Error> { unreachable!() 
+
+}
 }
 
 impl From<NumberOrHex> for U256 {
-	fn from(num_or_hex: NumberOrHex) -> U256 {
-		num_or_hex.into_u256()
-	}
+	fn from(num_or_hex: NumberOrHex) -> U256 { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

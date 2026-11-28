@@ -111,17 +111,17 @@ impl<R: RecordData> Record<R> {
     /// * `name` - name of the resource records
     /// * `rr_type` - the record type
     /// * `ttl` - time-to-live is the amount of time this record should be cached before refreshing
-    pub fn with(name: Name, rr_type: RecordType, ttl: u32) -> Self {
-        Self {
-            name_labels: name,
-            rr_type,
-            dns_class: DNSClass::IN,
-            ttl,
-            rdata: None,
-            #[cfg(feature = "mdns")]
-            mdns_cache_flush: false,
-        }
-    }
+    pub fn with(name: Name, rr_type: RecordType, ttl: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a record with the specified initial values.
     ///
@@ -144,72 +144,72 @@ impl<R: RecordData> Record<R> {
 
     /// Attempts to convert the generic `RData` based Record into this one with the interior `R`
     #[allow(clippy::result_large_err)]
-    pub fn try_from(record: Record<RData>) -> Result<Self, Record<RData>> {
-        let Record {
-            name_labels,
-            rr_type,
-            dns_class,
-            ttl,
-            rdata,
-            #[cfg(feature = "mdns")]
-            mdns_cache_flush,
-        } = record;
+    pub fn try_from(record: Record<RData>) -> Result<Self, Record<RData>> { unreachable!() 
 
-        match rdata.map(R::try_from_rdata) {
-            None => Ok(Self {
-                name_labels,
-                rr_type,
-                dns_class,
-                ttl,
-                rdata: None,
-                #[cfg(feature = "mdns")]
-                mdns_cache_flush,
-            }),
-            Some(Ok(rdata)) => Ok(Self {
-                name_labels,
-                rr_type,
-                dns_class,
-                ttl,
-                rdata: Some(rdata),
-                #[cfg(feature = "mdns")]
-                mdns_cache_flush,
-            }),
-            Some(Err(rdata)) => Err(Record {
-                name_labels,
-                rr_type,
-                dns_class,
-                ttl,
-                rdata: Some(rdata),
-                #[cfg(feature = "mdns")]
-                mdns_cache_flush,
-            }),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Converts this Record into a generic version of RData
-    pub fn into_record_of_rdata(self) -> Record<RData> {
-        let Self {
-            name_labels,
-            rr_type,
-            dns_class,
-            ttl,
-            rdata,
-            #[cfg(feature = "mdns")]
-            mdns_cache_flush,
-        } = self;
+    pub fn into_record_of_rdata(self) -> Record<RData> { unreachable!() 
 
-        let rdata: Option<RData> = rdata.map(RecordData::into_rdata);
 
-        Record {
-            name_labels,
-            rr_type,
-            dns_class,
-            ttl,
-            rdata,
-            #[cfg(feature = "mdns")]
-            mdns_cache_flush,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ```text
     /// NAME            a domain name to which this resource record pertains.
@@ -235,10 +235,10 @@ impl<R: RecordData> Record<R> {
     ///                 field specifies the meaning of the data in the RDATA
     ///                 field.
     /// ```
-    pub fn set_record_type(&mut self, rr_type: RecordType) -> &mut Self {
-        self.rr_type = rr_type;
-        self
-    }
+    pub fn set_record_type(&mut self, rr_type: RecordType) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ```text
     /// CLASS           two octets which specify the class of the data in the
@@ -289,10 +289,10 @@ impl<R: RecordData> Record<R> {
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-10.2)
     #[cfg(feature = "mdns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "mdns")))]
-    pub fn set_mdns_cache_flush(&mut self, flag: bool) -> &mut Self {
-        self.mdns_cache_flush = flag;
-        self
-    }
+    pub fn set_mdns_cache_flush(&mut self, flag: bool) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Returns the name of the record
     #[inline]
@@ -326,9 +326,9 @@ impl<R: RecordData> Record<R> {
 
     /// Returns a mutable reference to the Record Data
     #[inline]
-    pub fn data_mut(&mut self) -> Option<&mut R> {
-        self.rdata.as_mut()
-    }
+    pub fn data_mut(&mut self) -> Option<&mut R> { unreachable!() 
+
+}
 
     /// Returns the RData consuming the Record
     #[inline]
@@ -338,19 +338,19 @@ impl<R: RecordData> Record<R> {
 
     /// Consumes `Record` and returns its components
     #[inline]
-    pub fn into_parts(self) -> RecordParts {
-        let this = self.into_record_of_rdata();
-        this.into()
-    }
+    pub fn into_parts(self) -> RecordParts { unreachable!() 
+
+
+}
 
     /// Returns if the mDNS cache-flush bit is set or not
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-10.2)
     #[cfg(feature = "mdns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "mdns")))]
     #[inline]
-    pub fn mdns_cache_flush(&self) -> bool {
-        self.mdns_cache_flush
-    }
+    pub fn mdns_cache_flush(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Consumes `Record` giving public access to fields of `Record` so they can
@@ -373,45 +373,45 @@ pub struct RecordParts<R: RecordData = RData> {
 }
 
 impl<R: RecordData> From<Record<R>> for RecordParts<R> {
-    fn from(record: Record<R>) -> Self {
-        cfg_if::cfg_if! {
-            if #[cfg(feature = "mdns")] {
-                let Record {
-                    name_labels,
-                    rr_type,
-                    dns_class,
-                    ttl,
-                    rdata,
-                    mdns_cache_flush,
-                } = record;
-            } else {
-                let Record {
-                    name_labels,
-                    rr_type,
-                    dns_class,
-                    ttl,
-                    rdata,
-                } = record;
-            }
-        }
+    fn from(record: Record<R>) -> Self { unreachable!() 
 
-        Self {
-            name_labels,
-            rr_type,
-            dns_class,
-            ttl,
-            rdata,
-            #[cfg(feature = "mdns")]
-            mdns_cache_flush,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[allow(deprecated)]
 impl IntoRecordSet for Record {
-    fn into_record_set(self) -> RecordSet {
-        RecordSet::from(self)
-    }
+    fn into_record_set(self) -> RecordSet { unreachable!() 
+
+}
 }
 
 impl<R: RecordData> BinEncodable for Record<R> {
@@ -630,13 +630,13 @@ impl<R: RecordData> PartialEq for Record<R> {
     ///   1.1.2. The rules for comparison of character strings in names are
     ///   specified in [RFC1035 2.3.3]. i.e. case insensitive
     /// ```
-    fn eq(&self, other: &Self) -> bool {
-        // self == other && // the same pointer
-        self.name_labels == other.name_labels
-            && self.rr_type == other.rr_type
-            && self.dns_class == other.dns_class
-            && self.rdata == other.rdata
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// returns the value of the compare if the items are greater or lesser, but continues on equal
@@ -679,19 +679,19 @@ impl Ord for Record {
     ///        originating authoritative zone or the Original TTL field of the
     ///        covering RRSIG RR.
     /// ```
-    fn cmp(&self, other: &Self) -> Ordering {
-        // TODO: given that the ordering of Resource Records is dependent on it's binary form and this
-        //  method will be used during insertion sort or similar, we should probably do this
-        //  conversion once somehow and store it separately. Or should the internal storage of all
-        //  resource records be maintained in binary?
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
 
-        compare_or_equal!(self, other, name_labels);
-        compare_or_equal!(self, other, rr_type);
-        compare_or_equal!(self, other, dns_class);
-        compare_or_equal!(self, other, ttl);
-        compare_or_equal!(self, other, rdata);
-        Ordering::Equal
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd<Self> for Record {
@@ -724,9 +724,9 @@ impl PartialOrd<Self> for Record {
     ///        originating authoritative zone or the Original TTL field of the
     ///        covering RRSIG RR.
     /// ```
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 /// A Record where the RecordData type is already known
@@ -756,42 +756,42 @@ impl<R: RecordData> RecordRef<'_, R> {
 
     /// Returns the name of the record
     #[inline]
-    pub fn name(&self) -> &Name {
-        self.name_labels
-    }
+    pub fn name(&self) -> &Name { unreachable!() 
+
+}
 
     /// Returns the type of the RecordData in the record
     #[inline]
-    pub fn record_type(&self) -> RecordType {
-        self.rr_type
-    }
+    pub fn record_type(&self) -> RecordType { unreachable!() 
+
+}
 
     /// Returns the DNSClass of the Record, generally IN fro internet
     #[inline]
-    pub fn dns_class(&self) -> DNSClass {
-        self.dns_class
-    }
+    pub fn dns_class(&self) -> DNSClass { unreachable!() 
+
+}
 
     /// Returns the time-to-live of the record, for caching purposes
     #[inline]
-    pub fn ttl(&self) -> u32 {
-        self.ttl
-    }
+    pub fn ttl(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the Record Data, i.e. the record information
     #[inline]
-    pub fn data(&self) -> Option<&R> {
-        self.rdata
-    }
+    pub fn data(&self) -> Option<&R> { unreachable!() 
+
+}
 
     /// Returns if the mDNS cache-flush bit is set or not
     /// See [RFC 6762](https://tools.ietf.org/html/rfc6762#section-10.2)
     #[cfg(feature = "mdns")]
     #[cfg_attr(docsrs, doc(cfg(feature = "mdns")))]
     #[inline]
-    pub fn mdns_cache_flush(&self) -> bool {
-        self.mdns_cache_flush
-    }
+    pub fn mdns_cache_flush(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, R: RecordData> TryFrom<&'a Record> for RecordRef<'a, R> {

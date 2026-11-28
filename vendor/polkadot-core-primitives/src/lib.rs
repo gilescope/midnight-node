@@ -84,22 +84,22 @@ pub struct CandidateHash(pub Hash);
 #[cfg(feature = "std")]
 impl std::ops::Deref for CandidateHash {
 	type Target = Hash;
-	fn deref(&self) -> &Self::Target {
-		&self.0
-	}
+	fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::fmt::Display for CandidateHash {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl core::fmt::Debug for CandidateHash {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		write!(f, "{:?}", self.0)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Index of a transaction in the relay chain. 32-bit should be plenty.

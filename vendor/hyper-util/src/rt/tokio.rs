@@ -137,14 +137,14 @@ impl<T> TokioIo<T> {
     }
 
     /// Mut borrow the inner type.
-    pub fn inner_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    pub fn inner_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 
     /// Consume this wrapper and get the inner type.
-    pub fn into_inner(self) -> T {
-        self.inner
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<T> hyper::rt::Read for TokioIo<T>
@@ -262,9 +262,9 @@ where
         hyper::rt::Write::poll_shutdown(self.project().inner, cx)
     }
 
-    fn is_write_vectored(&self) -> bool {
-        hyper::rt::Write::is_write_vectored(&self.inner)
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+}
 
     fn poll_write_vectored(
         self: Pin<&mut Self>,

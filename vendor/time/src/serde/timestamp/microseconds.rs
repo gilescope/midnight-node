@@ -18,9 +18,9 @@ use crate::error::ComponentRange;
 pub fn serialize<S>(datetime: &OffsetDateTime, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
-{
-    let timestamp = datetime.unix_timestamp_nanos() / 1_000;
-    timestamp.serialize(serializer)
+{ unreachable!() 
+
+
 }
 
 /// Deserialize an `OffsetDateTime` from its Unix timestamp with microseconds
@@ -28,9 +28,9 @@ where
 pub fn deserialize<'a, D>(deserializer: D) -> Result<OffsetDateTime, D::Error>
 where
     D: Deserializer<'a>,
-{
-    let value: i128 = <_>::deserialize(deserializer)?;
-    OffsetDateTime::from_unix_timestamp_nanos(value * 1_000).map_err(ComponentRange::into_de_error)
+{ unreachable!() 
+
+
 }
 
 /// Treat an `Option<OffsetDateTime>` as a [Unix timestamp] with microseconds
@@ -54,21 +54,21 @@ pub mod option {
     pub fn serialize<S>(option: &Option<OffsetDateTime>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        option
-            .map(|timestamp| timestamp.unix_timestamp_nanos() / 1_000)
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Deserialize an `Option<OffsetDateTime>` from its Unix timestamp with microseconds
     #[inline]
     pub fn deserialize<'a, D>(deserializer: D) -> Result<Option<OffsetDateTime>, D::Error>
     where
         D: Deserializer<'a>,
-    {
-        Option::deserialize(deserializer)?
-            .map(|value: i128| OffsetDateTime::from_unix_timestamp_nanos(value * 1_000))
-            .transpose()
-            .map_err(ComponentRange::into_de_error)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }

@@ -66,34 +66,34 @@ pub enum Protocol<'a> {
 }
 
 impl Display for Protocol<'_> {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		let protocol = LibP2pProtocol::from(self.clone());
-		Display::fmt(&protocol, f)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl From<IpAddr> for Protocol<'_> {
 	#[inline]
-	fn from(addr: IpAddr) -> Self {
-		match addr {
-			IpAddr::V4(addr) => Protocol::Ip4(addr),
-			IpAddr::V6(addr) => Protocol::Ip6(addr),
-		}
-	}
+	fn from(addr: IpAddr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Ipv4Addr> for Protocol<'_> {
 	#[inline]
-	fn from(addr: Ipv4Addr) -> Self {
-		Protocol::Ip4(addr)
-	}
+	fn from(addr: Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for Protocol<'_> {
 	#[inline]
-	fn from(addr: Ipv6Addr) -> Self {
-		Protocol::Ip6(addr)
-	}
+	fn from(addr: Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<LibP2pProtocol<'a>> for Protocol<'a> {

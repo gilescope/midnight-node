@@ -34,19 +34,19 @@ impl<E> UpgradeError<E> {
     pub fn map_err<F, T>(self, f: F) -> UpgradeError<T>
     where
         F: FnOnce(E) -> T,
-    {
-        match self {
-            UpgradeError::Select(e) => UpgradeError::Select(e),
-            UpgradeError::Apply(e) => UpgradeError::Apply(f(e)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     pub fn into_err<T>(self) -> UpgradeError<T>
     where
         T: From<E>,
-    {
-        self.map_err(Into::into)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<E> fmt::Display for UpgradeError<E>

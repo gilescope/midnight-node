@@ -38,10 +38,10 @@
 /// ```
 ///
 /// [Collection Control API]: https://www.intel.com/content/www/us/en/develop/documentation/vtune-help/top/api-support/instrumentation-and-tracing-technology-apis/instrumentation-tracing-technology-api-reference/collection-control-api.html
-pub fn pause() {
-    if let Some(pause_fn) = unsafe { ittapi_sys::__itt_pause_ptr__3_0 } {
-        unsafe { (pause_fn)() };
-    }
+pub fn pause() { unreachable!() 
+
+
+
 }
 
 /// Resume data collection.
@@ -55,10 +55,10 @@ pub fn pause() {
 /// See [pause#example].
 ///
 /// [Collection Control API]: https://www.intel.com/content/www/us/en/develop/documentation/vtune-help/top/api-support/instrumentation-and-tracing-technology-apis/instrumentation-tracing-technology-api-reference/collection-control-api.html
-pub fn resume() {
-    if let Some(resume_fn) = unsafe { ittapi_sys::__itt_resume_ptr__3_0 } {
-        unsafe { (resume_fn)() };
-    }
+pub fn resume() { unreachable!() 
+
+
+
 }
 
 /// Detach data collection.
@@ -73,8 +73,8 @@ pub fn resume() {
 /// Detach behaves similarly to [pause#example].
 ///
 /// [Collection Control API]: https://www.intel.com/content/www/us/en/develop/documentation/vtune-help/top/api-support/instrumentation-and-tracing-technology-apis/instrumentation-tracing-technology-api-reference/collection-control-api.html
-pub fn detach() {
-    if let Some(detach_fn) = unsafe { ittapi_sys::__itt_detach_ptr__3_0 } {
-        unsafe { (detach_fn)() };
-    }
+pub fn detach() { unreachable!() 
+
+
+
 }

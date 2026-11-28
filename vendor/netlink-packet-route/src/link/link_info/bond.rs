@@ -206,20 +206,20 @@ impl From<BondMode> for u8 {
 }
 
 impl std::fmt::Display for BondMode {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondMode::BalanceRr => "balance-rr",
-            BondMode::ActiveBackup => "active-backup",
-            BondMode::BalanceXor => "balance-xor",
-            BondMode::Broadcast => "broadcast",
-            BondMode::Ieee8023Ad => "802.3ad",
-            BondMode::BalanceTlb => "balance-tlb",
-            BondMode::BalanceAlb => "balance-alb",
-            BondMode::Other(d) => return write!(f, "unknown-variant ({d})"),
-        };
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
 
-        f.write_str(kernel_name)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Default)]
@@ -267,21 +267,21 @@ impl From<u32> for BondArpValidate {
 }
 
 impl std::fmt::Display for BondArpValidate {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondArpValidate::None => "none",
-            BondArpValidate::Active => "active",
-            BondArpValidate::Backup => "backup",
-            BondArpValidate::All => "all",
-            BondArpValidate::Filter => "filter",
-            BondArpValidate::FilterActive => "filter_active",
-            BondArpValidate::FilterBackup => "filter_backup",
-            BondArpValidate::Other(d) => {
-                return write!(f, "unknown-variant ({d})")
-            }
-        };
-        f.write_str(kernel_name)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Default)]
@@ -317,17 +317,17 @@ impl From<u8> for BondPrimaryReselect {
 }
 
 impl std::fmt::Display for BondPrimaryReselect {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondPrimaryReselect::Always => "always",
-            BondPrimaryReselect::Better => "better",
-            BondPrimaryReselect::Failure => "failure",
-            BondPrimaryReselect::Other(d) => {
-                return write!(f, "unknown-variant ({d})")
-            }
-        };
-        f.write_str(kernel_name)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Default)]
@@ -372,20 +372,20 @@ impl From<u8> for BondXmitHashPolicy {
 }
 
 impl std::fmt::Display for BondXmitHashPolicy {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondXmitHashPolicy::Layer2 => "layer2",
-            BondXmitHashPolicy::Layer34 => "layer34",
-            BondXmitHashPolicy::Layer23 => "layer23",
-            BondXmitHashPolicy::Encap23 => "encap23",
-            BondXmitHashPolicy::Encap34 => "encap34",
-            BondXmitHashPolicy::VlanSrcMac => "vlan-src-mac",
-            BondXmitHashPolicy::Other(d) => {
-                return write!(f, "unknown-variant ({d})")
-            }
-        };
-        f.write_str(kernel_name)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Default)]
@@ -418,16 +418,16 @@ impl From<u32> for BondArpAllTargets {
 }
 
 impl std::fmt::Display for BondArpAllTargets {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondArpAllTargets::Any => "any",
-            BondArpAllTargets::All => "all",
-            BondArpAllTargets::Other(d) => {
-                return write!(f, "unknown-variant ({d})")
-            }
-        };
-        f.write_str(kernel_name)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Default)]
@@ -463,17 +463,17 @@ impl From<u8> for BondFailOverMac {
 }
 
 impl std::fmt::Display for BondFailOverMac {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let kernel_name = match self {
-            BondFailOverMac::None => "none",
-            BondFailOverMac::Active => "active",
-            BondFailOverMac::Follow => "follow",
-            BondFailOverMac::Other(d) => {
-                return write!(f, "unknown-variant ({d})")
-            }
-        };
-        f.write_str(kernel_name)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Some attributes (ARP_IP_TARGET, NS_IP6_TARGET) contain a nested

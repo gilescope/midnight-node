@@ -111,9 +111,9 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Self::Rejection> {
-        Ok(T::from_request_parts(parts, state).await)
-    }
+    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }
 
 impl<S, T> FromRequest<S> for Result<T, T::Rejection>
@@ -123,7 +123,7 @@ where
 {
     type Rejection = Infallible;
 
-    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
-        Ok(T::from_request(req, state).await)
-    }
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> { unreachable!() 
+
+}
 }

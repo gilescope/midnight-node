@@ -68,11 +68,11 @@ pub trait EncodableValues {
     ) -> Result<Vec<u8>, scale_encode::Error>
     where
         Resolver: TypeResolver,
-    {
-        let mut out = Vec::new();
-        self.encode_next_value_to(type_id, types, &mut out)
-            .map(|_| out)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 // References are ok
@@ -96,12 +96,12 @@ impl<K: scale_encode::EncodeAsType> IntoEncodableValues for Vec<K> {
         = core::slice::Iter<'this, K>
     where
         K: 'this;
-    fn num_encodable_values(&self) -> usize {
-        self.len()
-    }
-    fn into_encodable_values(&self) -> Self::Values<'_> {
-        self.iter()
-    }
+    fn num_encodable_values(&self) -> usize { unreachable!() 
+
+}
+    fn into_encodable_values(&self) -> Self::Values<'_> { unreachable!() 
+
+}
 }
 
 impl<'a, K: scale_encode::EncodeAsType> EncodableValues for core::slice::Iter<'a, K> {
@@ -113,14 +113,14 @@ impl<'a, K: scale_encode::EncodeAsType> EncodableValues for core::slice::Iter<'a
     ) -> Result<(), scale_encode::Error>
     where
         Resolver: TypeResolver,
-    {
-        let Some(next_key) = self.next() else {
-            return Err(scale_encode::Error::custom_str(
-                "encode_next_value_to called but no more values to encode",
-            ));
-        };
-        next_key.encode_as_type_to(type_id, types, out)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 // Arrays (uses the same iter as above)
@@ -129,12 +129,12 @@ impl<K: scale_encode::EncodeAsType, const N: usize> IntoEncodableValues for [K; 
         = core::slice::Iter<'this, K>
     where
         K: 'this;
-    fn num_encodable_values(&self) -> usize {
-        N
-    }
-    fn into_encodable_values(&self) -> Self::Values<'_> {
-        self.iter()
-    }
+    fn num_encodable_values(&self) -> usize { unreachable!() 
+
+}
+    fn into_encodable_values(&self) -> Self::Values<'_> { unreachable!() 
+
+}
 }
 
 // Empty tuples can be used as a placeholder for no values.

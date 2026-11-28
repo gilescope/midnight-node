@@ -32,10 +32,10 @@ pub struct MockClock {
 }
 
 impl core::fmt::Debug for MockClock {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        let now = self.now();
-        f.debug_struct("MockClock").field("now", &now).finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl MockClock {
@@ -48,19 +48,19 @@ impl MockClock {
     }
 
     /// Sets the current timestamp inside to [`MockClock`] to the given value
-    pub fn set_time(&self, timestamp: u64) {
-        if timestamp > (core::usize::MAX as u64) {
-            panic!("timestamps bigger than usize::MAX are not supported")
-        }
-        let to_set = timestamp as usize;
-        self.now.store(to_set, Ordering::Release);
-    }
+    pub fn set_time(&self, timestamp: u64) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Clock for MockClock {
-    fn now(&self) -> u64 {
-        self.now.load(Ordering::Relaxed) as u64
-    }
+    fn now(&self) -> u64 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -75,25 +75,25 @@ mod if_std {
     }
 
     impl core::fmt::Debug for StdClock {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("StdClock").finish()
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
     }
 
     impl StdClock {
         /// Creates a new [`StdClock`]
-        pub fn new() -> StdClock {
-            StdClock {
-                start: Instant::now(),
-            }
-        }
+        pub fn new() -> StdClock { unreachable!() 
+
+
+
+}
     }
 
     impl Clock for StdClock {
-        fn now(&self) -> u64 {
-            let elapsed = Instant::now() - self.start;
-            elapsed.as_millis() as u64
-        }
+        fn now(&self) -> u64 { unreachable!() 
+
+
+}
     }
 }
 

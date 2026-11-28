@@ -13,20 +13,20 @@ pub struct RawSection<'a> {
 }
 
 impl Encode for RawSection<'_> {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.data.encode(sink);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for RawSection<'_> {
-    fn id(&self) -> u8 {
-        self.id
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "component-model")]
 impl crate::ComponentSection for RawSection<'_> {
-    fn id(&self) -> u8 {
-        self.id
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

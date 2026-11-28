@@ -22,12 +22,12 @@ use core::usize;
 
 pub use core::alloc::{Layout, LayoutErr};
 
-fn new_layout_err() -> LayoutErr {
-    Layout::from_size_align(1, 3).unwrap_err()
+fn new_layout_err() -> LayoutErr { unreachable!() 
+
 }
 
-pub fn handle_alloc_error(layout: Layout) -> ! {
-    panic!("encountered allocation error: {:?}", layout)
+pub fn handle_alloc_error(layout: Layout) -> ! { unreachable!() 
+
 }
 
 pub trait UnstableLayoutMethods {
@@ -37,55 +37,55 @@ pub trait UnstableLayoutMethods {
 }
 
 impl UnstableLayoutMethods for Layout {
-    fn padding_needed_for(&self, align: usize) -> usize {
-        let len = self.size();
+    fn padding_needed_for(&self, align: usize) -> usize { unreachable!() 
 
-        // Rounded up value is:
-        //   len_rounded_up = (len + align - 1) & !(align - 1);
-        // and then we return the padding difference: `len_rounded_up - len`.
-        //
-        // We use modular arithmetic throughout:
-        //
-        // 1. align is guaranteed to be > 0, so align - 1 is always
-        //    valid.
-        //
-        // 2. `len + align - 1` can overflow by at most `align - 1`,
-        //    so the &-mask with `!(align - 1)` will ensure that in the
-        //    case of overflow, `len_rounded_up` will itself be 0.
-        //    Thus the returned padding, when added to `len`, yields 0,
-        //    which trivially satisfies the alignment `align`.
-        //
-        // (Of course, attempts to allocate blocks of memory whose
-        // size and padding overflow in the above manner should cause
-        // the allocator to yield an error anyway.)
 
-        let len_rounded_up = len.wrapping_add(align).wrapping_sub(1) & !align.wrapping_sub(1);
-        len_rounded_up.wrapping_sub(len)
-    }
 
-    fn repeat(&self, n: usize) -> Result<(Layout, usize), LayoutErr> {
-        let padded_size = self
-            .size()
-            .checked_add(self.padding_needed_for(self.align()))
-            .ok_or_else(new_layout_err)?;
-        let alloc_size = padded_size.checked_mul(n).ok_or_else(new_layout_err)?;
 
-        unsafe {
-            // self.align is already known to be valid and alloc_size has been
-            // padded already.
-            Ok((
-                Layout::from_size_align_unchecked(alloc_size, self.align()),
-                padded_size,
-            ))
-        }
-    }
 
-    fn array<T>(n: usize) -> Result<Layout, LayoutErr> {
-        Layout::new::<T>().repeat(n).map(|(k, offs)| {
-            debug_assert!(offs == mem::size_of::<T>());
-            k
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn repeat(&self, n: usize) -> Result<(Layout, usize), LayoutErr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn array<T>(n: usize) -> Result<Layout, LayoutErr> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Represents the combination of a starting address and
@@ -94,8 +94,8 @@ impl UnstableLayoutMethods for Layout {
 #[derive(Debug)]
 pub struct Excess(pub NonNull<u8>, pub usize);
 
-fn size_align<T>() -> (usize, usize) {
-    (mem::size_of::<T>(), mem::align_of::<T>())
+fn size_align<T>() -> (usize, usize) { unreachable!() 
+
 }
 
 /// The `AllocErr` error indicates an allocation failure
@@ -109,9 +109,9 @@ pub struct AllocErr;
 // (we need this for downstream impl of trait Error)
 // #[unstable(feature = "allocator_api", issue = "32838")]
 impl fmt::Display for AllocErr {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("memory allocation failed")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// The `CannotReallocInPlace` error is used when `grow_in_place` or
@@ -123,17 +123,17 @@ pub struct CannotReallocInPlace;
 
 // #[unstable(feature = "allocator_api", issue = "32838")]
 impl CannotReallocInPlace {
-    pub fn description(&self) -> &str {
-        "cannot reallocate allocator's memory in place"
-    }
+    pub fn description(&self) -> &str { unreachable!() 
+
+}
 }
 
 // (we need this for downstream impl of trait Error)
 // #[unstable(feature = "allocator_api", issue = "32838")]
 impl fmt::Display for CannotReallocInPlace {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An implementation of `Alloc` can allocate, reallocate, and
@@ -312,9 +312,9 @@ pub unsafe trait Alloc {
     /// returned by `alloc_excess` locally, this method is likely to
     /// produce useful results.
     #[inline]
-    fn usable_size(&self, layout: &Layout) -> (usize, usize) {
-        (layout.size(), layout.size())
-    }
+    fn usable_size(&self, layout: &Layout) -> (usize, usize) { unreachable!() 
+
+}
 
     // == METHODS FOR MEMORY REUSE ==
     // realloc. alloc_excess, realloc_excess
@@ -378,28 +378,28 @@ pub unsafe trait Alloc {
         ptr: NonNull<u8>,
         layout: Layout,
         new_size: usize,
-    ) -> Result<NonNull<u8>, AllocErr> {
-        let old_size = layout.size();
+    ) -> Result<NonNull<u8>, AllocErr> { unreachable!() 
 
-        if new_size >= old_size {
-            if let Ok(()) = self.grow_in_place(ptr, layout, new_size) {
-                return Ok(ptr);
-            }
-        } else if new_size < old_size {
-            if let Ok(()) = self.shrink_in_place(ptr, layout, new_size) {
-                return Ok(ptr);
-            }
-        }
 
-        // otherwise, fall back on alloc + copy + dealloc.
-        let new_layout = Layout::from_size_align_unchecked(new_size, layout.align());
-        let result = self.alloc(new_layout);
-        if let Ok(new_ptr) = result {
-            ptr::copy_nonoverlapping(ptr.as_ptr(), new_ptr.as_ptr(), cmp::min(old_size, new_size));
-            self.dealloc(ptr, layout);
-        }
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Behaves like `alloc`, but also ensures that the contents
     /// are set to zero before being returned.
@@ -419,14 +419,14 @@ pub unsafe trait Alloc {
     /// rather than directly invoking `panic!` or similar.
     ///
     /// [`handle_alloc_error`]: ../../alloc/alloc/fn.handle_alloc_error.html
-    unsafe fn alloc_zeroed(&mut self, layout: Layout) -> Result<NonNull<u8>, AllocErr> {
-        let size = layout.size();
-        let p = self.alloc(layout);
-        if let Ok(p) = p {
-            ptr::write_bytes(p.as_ptr(), 0, size);
-        }
-        p
-    }
+    unsafe fn alloc_zeroed(&mut self, layout: Layout) -> Result<NonNull<u8>, AllocErr> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Behaves like `alloc`, but also returns the whole size of
     /// the returned block. For some `layout` inputs, like arrays, this
@@ -447,10 +447,10 @@ pub unsafe trait Alloc {
     /// rather than directly invoking `panic!` or similar.
     ///
     /// [`handle_alloc_error`]: ../../alloc/alloc/fn.handle_alloc_error.html
-    unsafe fn alloc_excess(&mut self, layout: Layout) -> Result<Excess, AllocErr> {
-        let usable_size = self.usable_size(&layout);
-        self.alloc(layout).map(|p| Excess(p, usable_size.1))
-    }
+    unsafe fn alloc_excess(&mut self, layout: Layout) -> Result<Excess, AllocErr> { unreachable!() 
+
+
+}
 
     /// Behaves like `realloc`, but also returns the whole size of
     /// the returned block. For some `layout` inputs, like arrays, this
@@ -476,12 +476,12 @@ pub unsafe trait Alloc {
         ptr: NonNull<u8>,
         layout: Layout,
         new_size: usize,
-    ) -> Result<Excess, AllocErr> {
-        let new_layout = Layout::from_size_align_unchecked(new_size, layout.align());
-        let usable_size = self.usable_size(&new_layout);
-        self.realloc(ptr, layout, new_size)
-            .map(|p| Excess(p, usable_size.1))
-    }
+    ) -> Result<Excess, AllocErr> { unreachable!() 
+
+
+
+
+}
 
     /// Attempts to extend the allocation referenced by `ptr` to fit `new_size`.
     ///
@@ -523,18 +523,18 @@ pub unsafe trait Alloc {
         ptr: NonNull<u8>,
         layout: Layout,
         new_size: usize,
-    ) -> Result<(), CannotReallocInPlace> {
-        let _ = ptr; // this default implementation doesn't care about the actual address.
-        debug_assert!(new_size >= layout.size());
-        let (_l, u) = self.usable_size(&layout);
-        // _l <= layout.size()                       [guaranteed by usable_size()]
-        //       layout.size() <= new_layout.size()  [required by this method]
-        if new_size <= u {
-            Ok(())
-        } else {
-            Err(CannotReallocInPlace)
-        }
-    }
+    ) -> Result<(), CannotReallocInPlace> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to shrink the allocation referenced by `ptr` to fit `new_size`.
     ///
@@ -580,18 +580,18 @@ pub unsafe trait Alloc {
         ptr: NonNull<u8>,
         layout: Layout,
         new_size: usize,
-    ) -> Result<(), CannotReallocInPlace> {
-        let _ = ptr; // this default implementation doesn't care about the actual address.
-        debug_assert!(new_size <= layout.size());
-        let (l, _u) = self.usable_size(&layout);
-        //                      layout.size() <= _u  [guaranteed by usable_size()]
-        // new_layout.size() <= layout.size()        [required by this method]
-        if l <= new_size {
-            Ok(())
-        } else {
-            Err(CannotReallocInPlace)
-        }
-    }
+    ) -> Result<(), CannotReallocInPlace> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     // == COMMON USAGE PATTERNS ==
     // alloc_one, dealloc_one, alloc_array, realloc_array. dealloc_array
@@ -628,14 +628,14 @@ pub unsafe trait Alloc {
     fn alloc_one<T>(&mut self) -> Result<NonNull<T>, AllocErr>
     where
         Self: Sized,
-    {
-        let k = Layout::new::<T>();
-        if k.size() > 0 {
-            unsafe { self.alloc(k).map(|p| p.cast()) }
-        } else {
-            Err(AllocErr)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Deallocates a block suitable for holding an instance of `T`.
     ///
@@ -657,12 +657,12 @@ pub unsafe trait Alloc {
     unsafe fn dealloc_one<T>(&mut self, ptr: NonNull<T>)
     where
         Self: Sized,
-    {
-        let k = Layout::new::<T>();
-        if k.size() > 0 {
-            self.dealloc(ptr.cast(), k);
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Allocates a block suitable for holding `n` instances of `T`.
     ///
@@ -699,12 +699,12 @@ pub unsafe trait Alloc {
     fn alloc_array<T>(&mut self, n: usize) -> Result<NonNull<T>, AllocErr>
     where
         Self: Sized,
-    {
-        match Layout::array::<T>(n) {
-            Ok(layout) if layout.size() > 0 => unsafe { self.alloc(layout).map(|p| p.cast()) },
-            _ => Err(AllocErr),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Reallocates a block previously suitable for holding `n_old`
     /// instances of `T`, returning a block suitable for holding
@@ -748,16 +748,16 @@ pub unsafe trait Alloc {
     ) -> Result<NonNull<T>, AllocErr>
     where
         Self: Sized,
-    {
-        match (Layout::array::<T>(n_old), Layout::array::<T>(n_new)) {
-            (Ok(ref k_old), Ok(ref k_new)) if k_old.size() > 0 && k_new.size() > 0 => {
-                debug_assert!(k_old.align() == k_new.align());
-                self.realloc(ptr.cast(), *k_old, k_new.size())
-                    .map(NonNull::cast)
-            }
-            _ => Err(AllocErr),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Deallocates a block suitable for holding `n` instances of `T`.
     ///
@@ -782,13 +782,13 @@ pub unsafe trait Alloc {
     unsafe fn dealloc_array<T>(&mut self, ptr: NonNull<T>, n: usize) -> Result<(), AllocErr>
     where
         Self: Sized,
-    {
-        match Layout::array::<T>(n) {
-            Ok(k) if k.size() > 0 => {
-                self.dealloc(ptr.cast(), k);
-                Ok(())
-            }
-            _ => Err(AllocErr),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }

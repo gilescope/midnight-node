@@ -119,76 +119,76 @@ where
     }
 
     /// Serialize the derived public key as bytes.
-    pub fn public_key(&self) -> ExtendedPublicKey<K::PublicKey> {
-        self.into()
-    }
+    pub fn public_key(&self) -> ExtendedPublicKey<K::PublicKey> { unreachable!() 
+
+}
 
     /// Get attributes for this key such as depth, parent fingerprint,
     /// child number, and chain code.
-    pub fn attrs(&self) -> &ExtendedKeyAttrs {
-        &self.attrs
-    }
+    pub fn attrs(&self) -> &ExtendedKeyAttrs { unreachable!() 
+
+}
 
     /// Serialize the raw private key as a byte array.
-    pub fn to_bytes(&self) -> PrivateKeyBytes {
-        self.private_key.to_bytes()
-    }
+    pub fn to_bytes(&self) -> PrivateKeyBytes { unreachable!() 
+
+}
 
     /// Serialize this key as an [`ExtendedKey`].
-    pub fn to_extended_key(&self, prefix: Prefix) -> ExtendedKey {
-        // Add leading `0` byte
-        let mut key_bytes = [0u8; KEY_SIZE + 1];
-        key_bytes[1..].copy_from_slice(&self.to_bytes());
+    pub fn to_extended_key(&self, prefix: Prefix) -> ExtendedKey { unreachable!() 
 
-        ExtendedKey {
-            prefix,
-            attrs: self.attrs.clone(),
-            key_bytes,
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Serialize this key as a self-[`Zeroizing`] `String`.
     #[cfg(feature = "alloc")]
-    pub fn to_string(&self, prefix: Prefix) -> Zeroizing<String> {
-        Zeroizing::new(self.to_extended_key(prefix).to_string())
-    }
+    pub fn to_string(&self, prefix: Prefix) -> Zeroizing<String> { unreachable!() 
+
+}
 }
 
 impl<K> ConstantTimeEq for ExtendedPrivateKey<K>
 where
     K: PrivateKey,
 {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        let mut key_a = self.to_bytes();
-        let mut key_b = self.to_bytes();
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
 
-        let result = key_a.ct_eq(&key_b)
-            & self.attrs.depth.ct_eq(&other.attrs.depth)
-            & self
-                .attrs
-                .parent_fingerprint
-                .ct_eq(&other.attrs.parent_fingerprint)
-            & self.attrs.child_number.0.ct_eq(&other.attrs.child_number.0)
-            & self.attrs.chain_code.ct_eq(&other.attrs.chain_code);
 
-        key_a.zeroize();
-        key_b.zeroize();
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K> Debug for ExtendedPrivateKey<K>
 where
     K: PrivateKey,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // TODO(tarcieri): use `finish_non_exhaustive` when stable
-        f.debug_struct("ExtendedPrivateKey")
-            .field("private_key", &"...")
-            .field("attrs", &self.attrs)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// NOTE: uses [`ConstantTimeEq`] internally
@@ -199,9 +199,9 @@ impl<K> PartialEq for ExtendedPrivateKey<K>
 where
     K: PrivateKey,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<K> FromStr for ExtendedPrivateKey<K>
@@ -210,9 +210,9 @@ where
 {
     type Err = Error;
 
-    fn from_str(xprv: &str) -> Result<Self> {
-        ExtendedKey::from_str(xprv)?.try_into()
-    }
+    fn from_str(xprv: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<K> TryFrom<ExtendedKey> for ExtendedPrivateKey<K>
@@ -221,14 +221,14 @@ where
 {
     type Error = Error;
 
-    fn try_from(extended_key: ExtendedKey) -> Result<ExtendedPrivateKey<K>> {
-        if extended_key.prefix.is_private() && extended_key.key_bytes[0] == 0 {
-            Ok(ExtendedPrivateKey {
-                private_key: PrivateKey::from_bytes(extended_key.key_bytes[1..].try_into()?)?,
-                attrs: extended_key.attrs.clone(),
-            })
-        } else {
-            Err(Error::Crypto)
-        }
-    }
+    fn try_from(extended_key: ExtendedKey) -> Result<ExtendedPrivateKey<K>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

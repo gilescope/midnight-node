@@ -44,9 +44,9 @@ pub enum Error {
 }
 
 impl From<sp_npos_elections::Error> for Error {
-	fn from(e: sp_npos_elections::Error) -> Self {
-		Error::NposElections(e)
-	}
+	fn from(e: sp_npos_elections::Error) -> Self { unreachable!() 
+
+}
 }
 
 /// A simple on-chain implementation of the election provider trait.
@@ -108,62 +108,62 @@ impl<T: Config> OnChainExecution<T> {
 		voters: Vec<VoterOf<T::DataProvider>>,
 		targets: Vec<<T::System as frame_system::Config>::AccountId>,
 		desired_targets: u32,
-	) -> Result<BoundedSupportsOf<Self>, Error> {
-		if (desired_targets > T::MaxWinnersPerPage::get()) && !T::Sort::get() {
-			// early exit what will fail in the last line anyways.
-			return Err(Error::FailedToBound);
-		}
+	) -> Result<BoundedSupportsOf<Self>, Error> { unreachable!() 
 
-		let voters_len = voters.len() as u32;
-		let targets_len = targets.len() as u32;
 
-		let stake_map: BTreeMap<_, _> = voters
-			.iter()
-			.map(|(validator, vote_weight, _)| (validator.clone(), *vote_weight))
-			.collect();
 
-		let stake_of = |w: &<T::System as frame_system::Config>::AccountId| -> VoteWeight {
-			stake_map.get(w).cloned().unwrap_or_default()
-		};
 
-		let ElectionResult { winners: _, assignments } =
-			T::Solver::solve(desired_targets as usize, targets, voters).map_err(Error::from)?;
 
-		let staked = assignment_ratio_to_staked_normalized(assignments, &stake_of)?;
 
-		let weight = T::Solver::weight::<T::WeightInfo>(
-			voters_len,
-			targets_len,
-			<T::DataProvider as ElectionDataProvider>::MaxVotesPerVoter::get(),
-		);
-		frame_system::Pallet::<T::System>::register_extra_weight_unchecked(
-			weight,
-			DispatchClass::Mandatory,
-		);
 
-		let unbounded = to_supports(&staked);
-		let bounded = if T::Sort::get() {
-			let (bounded, _winners_removed, _backers_removed) =
-				BoundedSupportsOf::<Self>::sorted_truncate_from(unbounded);
-			bounded
-		} else {
-			unbounded.try_into().map_err(|_| Error::FailedToBound)?
-		};
-		Ok(bounded)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn elect_with(
 		bounds: ElectionBounds,
 		page: PageIndex,
-	) -> Result<BoundedSupportsOf<Self>, Error> {
-		let (voters, targets) = T::DataProvider::electing_voters(bounds.voters, page)
-			.and_then(|voters| {
-				Ok((voters, T::DataProvider::electable_targets(bounds.targets, page)?))
-			})
-			.map_err(Error::DataProvider)?;
-		let desired_targets = T::DataProvider::desired_targets().map_err(Error::DataProvider)?;
-		Self::elect_with_snapshot(voters, targets, desired_targets)
-	}
+	) -> Result<BoundedSupportsOf<Self>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> InstantElectionProvider for OnChainExecution<T> {
@@ -171,13 +171,13 @@ impl<T: Config> InstantElectionProvider for OnChainExecution<T> {
 		voters: Vec<VoterOf<T::DataProvider>>,
 		targets: Vec<<T::System as frame_system::Config>::AccountId>,
 		desired_targets: u32,
-	) -> Result<BoundedSupportsOf<Self>, Self::Error> {
-		Self::elect_with_snapshot(voters, targets, desired_targets)
-	}
+	) -> Result<BoundedSupportsOf<Self>, Self::Error> { unreachable!() 
 
-	fn bother() -> bool {
-		true
-	}
+}
+
+	fn bother() -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> ElectionProvider for OnChainExecution<T> {
@@ -192,23 +192,23 @@ impl<T: Config> ElectionProvider for OnChainExecution<T> {
 	type Pages = sp_core::ConstU32<1>;
 	type DataProvider = T::DataProvider;
 
-	fn elect(page: PageIndex) -> Result<BoundedSupportsOf<Self>, Self::Error> {
-		let election_bounds = ElectionBoundsBuilder::from(T::Bounds::get()).build();
-		Self::elect_with(election_bounds, page)
-	}
+	fn elect(page: PageIndex) -> Result<BoundedSupportsOf<Self>, Self::Error> { unreachable!() 
 
-	fn start() -> Result<(), Self::Error> {
-		// noop, we are always ready!
-		Ok(())
-	}
 
-	fn duration() -> Self::BlockNumber {
-		sp_runtime::traits::Zero::zero()
-	}
+}
 
-	fn status() -> Result<Option<sp_runtime::Weight>, ()> {
-		Ok(Some(Default::default()))
-	}
+	fn start() -> Result<(), Self::Error> { unreachable!() 
+
+
+}
+
+	fn duration() -> Self::BlockNumber { unreachable!() 
+
+}
+
+	fn status() -> Result<Option<sp_runtime::Weight>, ()> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

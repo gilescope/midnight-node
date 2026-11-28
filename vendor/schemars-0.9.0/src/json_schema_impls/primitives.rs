@@ -119,19 +119,19 @@ unsigned_impl!(usize => "integer", "uint");
 impl JsonSchema for char {
     inline_schema!();
 
-    fn schema_name() -> Cow<'static, str> {
-        "Character".into()
-    }
+    fn schema_name() -> Cow<'static, str> { unreachable!() 
 
-    fn schema_id() -> Cow<'static, str> {
-        "char".into()
-    }
+}
 
-    fn json_schema(_: &mut SchemaGenerator) -> Schema {
-        json_schema!({
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 1,
-        })
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema { unreachable!() 
+
+
+
+
+
+}
 }

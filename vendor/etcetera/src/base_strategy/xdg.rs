@@ -181,31 +181,31 @@ impl Xdg {
         })
     }
 
-    fn env_var_or_default(&self, env_var: &str, default: impl AsRef<Path>) -> PathBuf {
-        Self::env_var_or_none(env_var).unwrap_or_else(|| self.home_dir.join(default))
-    }
+    fn env_var_or_default(&self, env_var: &str, default: impl AsRef<Path>) -> PathBuf { unreachable!() 
+
+}
 }
 
 impl super::BaseStrategy for Xdg {
-    fn home_dir(&self) -> &Path {
-        &self.home_dir
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        self.env_var_or_default("XDG_CONFIG_HOME", ".config/")
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        self.env_var_or_default("XDG_DATA_HOME", ".local/share/")
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        self.env_var_or_default("XDG_CACHE_HOME", ".cache/")
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        Some(self.env_var_or_default("XDG_STATE_HOME", ".local/state/"))
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 
     fn runtime_dir(&self) -> Option<PathBuf> {
         Self::env_var_or_none("XDG_RUNTIME_DIR")

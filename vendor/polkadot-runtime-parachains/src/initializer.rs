@@ -74,16 +74,16 @@ impl<N> OnNewSession<N> for () {
 pub type ValidatorSetCount = u32;
 
 impl<BlockNumber: Default + From<u32>> Default for SessionChangeNotification<BlockNumber> {
-	fn default() -> Self {
-		Self {
-			validators: Vec::new(),
-			queued: Vec::new(),
-			prev_config: HostConfiguration::default(),
-			new_config: HostConfiguration::default(),
-			random_seed: Default::default(),
-			session_index: Default::default(),
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Encode, Decode, TypeInfo)]
@@ -98,9 +98,9 @@ pub trait WeightInfo {
 }
 
 impl WeightInfo for () {
-	fn force_approve(_: u32) -> Weight {
-		BlockWeights::default().max_block
-	}
+	fn force_approve(_: u32) -> Weight { unreachable!() 
+
+}
 }
 
 #[frame_support::pallet]
@@ -243,47 +243,47 @@ impl<T: Config> Pallet<T> {
 		session_index: SessionIndex,
 		all_validators: Vec<ValidatorId>,
 		queued: Vec<ValidatorId>,
-	) {
-		let random_seed = {
-			let mut buf = [0u8; 32];
-			// TODO: audit usage of randomness API
-			// https://github.com/paritytech/polkadot/issues/2601
-			let (random_hash, _) = T::Randomness::random(&b"paras"[..]);
-			let len = core::cmp::min(32, random_hash.as_ref().len());
-			buf[..len].copy_from_slice(&random_hash.as_ref()[..len]);
-			buf
-		};
+	) { unreachable!() 
 
-		let configuration::SessionChangeOutcome { prev_config, new_config } =
-			configuration::Pallet::<T>::initializer_on_new_session(&session_index);
-		let new_config = new_config.unwrap_or_else(|| prev_config.clone());
 
-		let validators = shared::Pallet::<T>::initializer_on_new_session(
-			session_index,
-			random_seed,
-			&new_config,
-			all_validators,
-		);
 
-		let notification = SessionChangeNotification {
-			validators,
-			queued,
-			prev_config,
-			new_config,
-			random_seed,
-			session_index,
-		};
 
-		let outgoing_paras = paras::Pallet::<T>::initializer_on_new_session(&notification);
-		scheduler::Pallet::<T>::initializer_on_new_session(&notification);
-		inclusion::Pallet::<T>::initializer_on_new_session(&notification, &outgoing_paras);
-		session_info::Pallet::<T>::initializer_on_new_session(&notification);
-		T::DisputesHandler::initializer_on_new_session(&notification);
-		T::SlashingHandler::initializer_on_new_session(session_index);
-		dmp::Pallet::<T>::initializer_on_new_session(&notification, &outgoing_paras);
-		hrmp::Pallet::<T>::initializer_on_new_session(&notification, &outgoing_paras);
-		T::CoretimeOnNewSession::on_new_session(&notification);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Should be called when a new session occurs. Buffers the session notification to be applied
 	/// at the end of the block. If `queued` is `None`, the `validators` are considered queued.
@@ -294,23 +294,23 @@ impl<T: Config> Pallet<T> {
 		queued: Option<I>,
 	) where
 		I: Iterator<Item = (&'a T::AccountId, ValidatorId)>,
-	{
-		let validators: Vec<_> = validators.map(|(_, v)| v).collect();
-		let queued: Vec<_> = if let Some(queued) = queued {
-			queued.map(|(_, v)| v).collect()
-		} else {
-			validators.clone()
-		};
+	{ unreachable!() 
 
-		if session_index == 0 {
-			// Genesis session should be immediately enacted.
-			Self::apply_new_session(0, validators, queued);
-		} else {
-			BufferedSessionChanges::<T>::mutate(|v| {
-				v.push(BufferedSessionChange { validators, queued, session_index })
-			});
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	// Allow to trigger `on_new_session` in tests, this is needed as long as `pallet_session` is not
 	// implemented in mock.
@@ -327,9 +327,9 @@ impl<T: Config> Pallet<T> {
 	}
 
 	/// Return whether at the end of this block a new session will be initialized.
-	pub(crate) fn upcoming_session_change() -> bool {
-		!BufferedSessionChanges::<T>::get().is_empty()
-	}
+	pub(crate) fn upcoming_session_change() -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Config> sp_runtime::BoundToRuntimeAppPublic for Pallet<T> {
@@ -342,17 +342,17 @@ impl<T: pallet_session::Config + Config> OneSessionHandler<T::AccountId> for Pal
 	fn on_genesis_session<'a, I: 'a>(validators: I)
 	where
 		I: Iterator<Item = (&'a T::AccountId, Self::Key)>,
-	{
-		Pallet::<T>::on_new_session(false, 0, validators, None);
-	}
+	{ unreachable!() 
+
+}
 
 	fn on_new_session<'a, I: 'a>(changed: bool, validators: I, queued: I)
 	where
 		I: Iterator<Item = (&'a T::AccountId, Self::Key)>,
-	{
-		let session_index = pallet_session::Pallet::<T>::current_index();
-		Pallet::<T>::on_new_session(changed, session_index, validators, Some(queued));
-	}
+	{ unreachable!() 
+
+
+}
 
 	fn on_disabled(_i: u32) {}
 }

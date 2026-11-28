@@ -32,15 +32,15 @@ pub trait RecordXcm {
 }
 
 impl RecordXcm for () {
-	fn should_record() -> bool {
-		false
-	}
+	fn should_record() -> bool { unreachable!() 
+
+}
 
 	fn set_record_xcm(_: bool) {}
 
-	fn recorded_xcm() -> Option<Xcm<()>> {
-		None
-	}
+	fn recorded_xcm() -> Option<Xcm<()>> { unreachable!() 
+
+}
 
 	fn record(_: Xcm<()>) {}
 }

@@ -165,23 +165,23 @@ pub struct Derives {
 }
 
 impl FromIterator<syn::Path> for Derives {
-    fn from_iter<T: IntoIterator<Item = syn::Path>>(iter: T) -> Self {
-        let derives = iter.into_iter().collect();
-        Self {
-            derives,
-            attributes: HashSet::new(),
-        }
-    }
+    fn from_iter<T: IntoIterator<Item = syn::Path>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Derives {
     /// Creates an empty instance of `Derives` (with no default derives).
-    pub fn new() -> Self {
-        Self {
-            derives: HashSet::new(),
-            attributes: HashSet::new(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Extend this set of `Derives` from another.
     pub fn extend_from(&mut self, other: Derives) {
@@ -190,11 +190,11 @@ impl Derives {
     }
 
     /// Extend the set of derives by providing an iterator of paths to derive macros.
-    pub fn extend(&mut self, derives: impl Iterator<Item = syn::Path>) {
-        for derive in derives {
-            self.insert_derive(derive)
-        }
-    }
+    pub fn extend(&mut self, derives: impl Iterator<Item = syn::Path>) { unreachable!() 
+
+
+
+}
 
     /// Insert a single derive.
     pub fn insert_derive(&mut self, derive: syn::Path) {
@@ -202,9 +202,9 @@ impl Derives {
     }
 
     /// Insert a single attribute to be applied to types.
-    pub fn insert_attribute(&mut self, attribute: syn::Attribute) {
-        self.attributes.insert(attribute);
-    }
+    pub fn insert_attribute(&mut self, attribute: syn::Attribute) { unreachable!() 
+
+}
 
     /// Getter for the derived traits
     pub fn derives(&self) -> &HashSet<syn::Path> {
@@ -212,9 +212,9 @@ impl Derives {
     }
 
     /// Getter for the added attributes
-    pub fn attributes(&self) -> &HashSet<syn::Attribute> {
-        &self.attributes
-    }
+    pub fn attributes(&self) -> &HashSet<syn::Attribute> { unreachable!() 
+
+}
 }
 
 impl ToTokens for Derives {

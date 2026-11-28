@@ -86,9 +86,9 @@ impl<T: CstNode> SyntaxTree<T> {
         self.token_limit
     }
 
-    pub fn green(&self) -> GreenNode {
-        self.green.clone()
-    }
+    pub fn green(&self) -> GreenNode { unreachable!() 
+
+}
 
     pub(crate) fn syntax_node(&self) -> SyntaxNode {
         rowan::SyntaxNode::new_root(self.green.clone())
@@ -107,77 +107,77 @@ impl SyntaxTree<cst::Document> {
 impl SyntaxTree<cst::SelectionSet> {
     /// Return the root typed `SelectionSet` node. This is used for parsing
     /// selection sets defined by @requires directive.
-    pub fn field_set(&self) -> cst::SelectionSet {
-        cst::SelectionSet {
-            syntax: self.syntax_node(),
-        }
-    }
+    pub fn field_set(&self) -> cst::SelectionSet { unreachable!() 
+
+
+
+}
 }
 
 impl SyntaxTree<cst::Type> {
     /// Return the root typed `SelectionSet` node. This is used for parsing
     /// selection sets defined by @requires directive.
-    pub fn ty(&self) -> cst::Type {
-        match self.syntax_node().kind() {
-            SyntaxKind::NAMED_TYPE => cst::Type::NamedType(cst::NamedType {
-                syntax: self.syntax_node(),
-            }),
-            SyntaxKind::LIST_TYPE => cst::Type::ListType(cst::ListType {
-                syntax: self.syntax_node(),
-            }),
-            SyntaxKind::NON_NULL_TYPE => cst::Type::NonNullType(cst::NonNullType {
-                syntax: self.syntax_node(),
-            }),
-            _ => unreachable!("this should only return Type node"),
-        }
-    }
+    pub fn ty(&self) -> cst::Type { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: CstNode> fmt::Debug for SyntaxTree<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fn print(f: &mut fmt::Formatter<'_>, indent: usize, element: SyntaxElement) -> fmt::Result {
-            let kind: SyntaxKind = element.kind();
-            write!(f, "{:indent$}", "", indent = indent)?;
-            match element {
-                rowan::NodeOrToken::Node(node) => {
-                    writeln!(f, "- {:?}@{:?}", kind, node.text_range())?;
-                    for child in node.children_with_tokens() {
-                        print(f, indent + 4, child)?;
-                    }
-                    Ok(())
-                }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-                rowan::NodeOrToken::Token(token) => {
-                    writeln!(
-                        f,
-                        "- {:?}@{:?} {:?}",
-                        kind,
-                        token.text_range(),
-                        token.text()
-                    )
-                }
-            }
-        }
 
-        fn print_err(f: &mut fmt::Formatter<'_>, errors: Vec<Error>) -> fmt::Result {
-            for err in errors {
-                writeln!(f, "- {err:?}")?;
-            }
 
-            write!(f, "")
-        }
 
-        fn print_recursion_limit(
-            f: &mut fmt::Formatter<'_>,
-            recursion_limit: LimitTracker,
-        ) -> fmt::Result {
-            write!(f, "{recursion_limit:?}")
-        }
 
-        print(f, 0, self.syntax_node().into())?;
-        print_err(f, self.errors.clone())?;
-        print_recursion_limit(f, self.recursion_limit)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -239,34 +239,34 @@ impl SyntaxTreeBuilder {
         errors: Vec<Error>,
         recursion_limit: LimitTracker,
         token_limit: LimitTracker,
-    ) -> SyntaxTreeWrapper {
-        SyntaxTreeWrapper::FieldSet(SyntaxTree {
-            green: self.builder.finish(),
-            // TODO: keep the errors in the builder rather than pass it in here?
-            errors,
-            // TODO: keep the recursion and token limits in the builder rather than pass it in here?
-            recursion_limit,
-            token_limit,
-            _phantom: PhantomData,
-        })
-    }
+    ) -> SyntaxTreeWrapper { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn finish_type(
         self,
         errors: Vec<Error>,
         recursion_limit: LimitTracker,
         token_limit: LimitTracker,
-    ) -> SyntaxTreeWrapper {
-        SyntaxTreeWrapper::Type(SyntaxTree {
-            green: self.builder.finish(),
-            // TODO: keep the errors in the builder rather than pass it in here?
-            errors,
-            // TODO: keep the recursion and token limits in the builder rather than pass it in here?
-            recursion_limit,
-            token_limit,
-            _phantom: PhantomData,
-        })
-    }
+    ) -> SyntaxTreeWrapper { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -26,25 +26,25 @@ pub enum InsertError {
 }
 
 impl fmt::Display for InsertError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Conflict { with } => {
-                write!(
-                    f,
-                    "Insertion failed due to conflict with previously registered route: {}",
-                    with
-                )
-            }
-            Self::InvalidParamSegment => {
-                write!(f, "Only one parameter is allowed per path segment")
-            }
-            Self::InvalidParam => write!(f, "Parameters must be registered with a valid name"),
-            Self::InvalidCatchAll => write!(
-                f,
-                "Catch-all parameters are only allowed at the end of a route"
-            ),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::error::Error for InsertError {}
@@ -57,44 +57,44 @@ impl InsertError {
         route: &UnescapedRoute,
         prefix: UnescapedRef<'_>,
         current: &Node<T>,
-    ) -> Self {
-        let mut route = route.clone();
+    ) -> Self { unreachable!() 
 
-        // The route is conflicting with the current node.
-        if prefix.unescaped() == current.prefix.unescaped() {
-            denormalize_params(&mut route, &current.remapping);
-            return InsertError::Conflict {
-                with: String::from_utf8(route.into_unescaped()).unwrap(),
-            };
-        }
 
-        // Remove the non-matching suffix from the route.
-        route.truncate(route.len() - prefix.len());
 
-        // Add the conflicting prefix.
-        if !route.ends_with(&current.prefix) {
-            route.append(&current.prefix);
-        }
 
-        // Add the prefixes of any conflicting children.
-        let mut child = current.children.first();
-        while let Some(node) = child {
-            route.append(&node.prefix);
-            child = node.children.first();
-        }
 
-        // Denormalize any route parameters.
-        let mut last = current;
-        while let Some(node) = last.children.first() {
-            last = node;
-        }
-        denormalize_params(&mut route, &last.remapping);
 
-        // Return the conflicting route.
-        InsertError::Conflict {
-            with: String::from_utf8(route.into_unescaped()).unwrap(),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A failed match attempt.
@@ -119,9 +119,9 @@ pub enum MatchError {
 }
 
 impl fmt::Display for MatchError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Matching route not found")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for MatchError {}

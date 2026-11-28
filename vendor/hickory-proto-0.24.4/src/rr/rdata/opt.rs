@@ -184,30 +184,30 @@ impl OPT {
 
     #[deprecated(note = "Please use as_ref() or as_mut() for shared/mutable references")]
     /// The entire map of options
-    pub fn options(&self) -> &HashMap<EdnsCode, EdnsOption> {
-        &self.options
-    }
+    pub fn options(&self) -> &HashMap<EdnsCode, EdnsOption> { unreachable!() 
+
+}
 
     /// Get a single option based on the code
-    pub fn get(&self, code: EdnsCode) -> Option<&EdnsOption> {
-        self.options.get(&code)
-    }
+    pub fn get(&self, code: EdnsCode) -> Option<&EdnsOption> { unreachable!() 
+
+}
 
     /// Insert a new option, the key is derived from the `EdnsOption`
-    pub fn insert(&mut self, option: EdnsOption) {
-        self.options.insert((&option).into(), option);
-    }
+    pub fn insert(&mut self, option: EdnsOption) { unreachable!() 
+
+}
 
     /// Remove an option, the key is derived from the `EdnsOption`
-    pub fn remove(&mut self, option: EdnsCode) {
-        self.options.remove(&option);
-    }
+    pub fn remove(&mut self, option: EdnsCode) { unreachable!() 
+
+}
 }
 
 impl AsMut<HashMap<EdnsCode, EdnsOption>> for OPT {
-    fn as_mut(&mut self) -> &mut HashMap<EdnsCode, EdnsOption> {
-        &mut self.options
-    }
+    fn as_mut(&mut self) -> &mut HashMap<EdnsCode, EdnsOption> { unreachable!() 
+
+}
 }
 
 impl AsRef<HashMap<EdnsCode, EdnsOption>> for OPT {
@@ -301,33 +301,33 @@ impl<'r> RecordDataDecodable<'r> for OPT {
 }
 
 impl RecordData for OPT {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::OPT(csync) => Ok(csync),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::OPT(csync) => Some(csync),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::OPT
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::OPT(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl fmt::Display for OPT {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        fmt::Debug::fmt(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -481,16 +481,16 @@ impl EdnsOption {
     }
 
     /// Returns `true` if the length in bytes of the EdnsOption is 0
-    pub fn is_empty(&self) -> bool {
-        match *self {
-            #[cfg(feature = "dnssec")]
-            EdnsOption::DAU(ref algorithms)
-            | EdnsOption::DHU(ref algorithms)
-            | EdnsOption::N3U(ref algorithms) => algorithms.is_empty(),
-            EdnsOption::Subnet(ref subnet) => subnet.is_empty(),
-            EdnsOption::Unknown(_, ref data) => data.is_empty(),
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl BinEncodable for EdnsOption {
@@ -528,31 +528,31 @@ impl<'a> TryFrom<(EdnsCode, &'a [u8])> for EdnsOption {
 impl<'a> TryFrom<&'a EdnsOption> for Vec<u8> {
     type Error = ProtoError;
 
-    fn try_from(value: &'a EdnsOption) -> Result<Self, Self::Error> {
-        Ok(match *value {
-            #[cfg(feature = "dnssec")]
-            EdnsOption::DAU(ref algorithms)
-            | EdnsOption::DHU(ref algorithms)
-            | EdnsOption::N3U(ref algorithms) => algorithms.into(),
-            EdnsOption::Subnet(ref subnet) => subnet.try_into()?,
-            EdnsOption::Unknown(_, ref data) => data.clone(), // gah, clone needed or make a crazy api.
-        })
-    }
+    fn try_from(value: &'a EdnsOption) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> From<&'a EdnsOption> for EdnsCode {
-    fn from(value: &'a EdnsOption) -> Self {
-        match *value {
-            #[cfg(feature = "dnssec")]
-            EdnsOption::DAU(..) => Self::DAU,
-            #[cfg(feature = "dnssec")]
-            EdnsOption::DHU(..) => Self::DHU,
-            #[cfg(feature = "dnssec")]
-            EdnsOption::N3U(..) => Self::N3U,
-            EdnsOption::Subnet(..) => Self::Subnet,
-            EdnsOption::Unknown(code, _) => code.into(),
-        }
-    }
+    fn from(value: &'a EdnsOption) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// [RFC 7871, Client Subnet, Optional](https://tools.ietf.org/html/rfc7871)
@@ -593,13 +593,13 @@ pub struct ClientSubnet {
 
 impl ClientSubnet {
     /// Construct a new EcsOption with the address, source_prefix and scope_prefix.
-    pub fn new(address: IpAddr, source_prefix: u8, scope_prefix: u8) -> Self {
-        Self {
-            address,
-            source_prefix,
-            scope_prefix,
-        }
-    }
+    pub fn new(address: IpAddr, source_prefix: u8, scope_prefix: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the length in bytes of the EdnsOption
     pub fn len(&self) -> u16 {
@@ -612,9 +612,9 @@ impl ClientSubnet {
 
     /// Returns `true` if the length in bytes of the EcsOption is 0
     #[inline]
-    pub fn is_empty(&self) -> bool {
-        false
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     fn addr_len(&self) -> u16 {
         let source_prefix = self.source_prefix as u16;
@@ -718,13 +718,13 @@ impl<'a> BinDecodable<'a> for ClientSubnet {
 impl<'a> TryFrom<&'a ClientSubnet> for Vec<u8> {
     type Error = ProtoError;
 
-    fn try_from(value: &'a ClientSubnet) -> Result<Self, Self::Error> {
-        let mut bytes = Self::with_capacity(value.len() as usize); // today this is less than 8
-        let mut encoder = BinEncoder::new(&mut bytes);
-        value.emit(&mut encoder)?;
-        bytes.shrink_to_fit();
-        Ok(bytes)
-    }
+    fn try_from(value: &'a ClientSubnet) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for ClientSubnet {
@@ -737,21 +737,21 @@ impl<'a> TryFrom<&'a [u8]> for ClientSubnet {
 }
 
 impl From<ipnet::IpNet> for ClientSubnet {
-    fn from(net: ipnet::IpNet) -> Self {
-        Self {
-            address: net.addr(),
-            source_prefix: net.prefix_len(),
-            scope_prefix: Default::default(),
-        }
-    }
+    fn from(net: ipnet::IpNet) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl FromStr for ClientSubnet {
     type Err = ipnet::AddrParseError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        ipnet::IpNet::from_str(s).map(ClientSubnet::from)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

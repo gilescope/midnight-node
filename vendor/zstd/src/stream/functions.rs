@@ -72,10 +72,10 @@ pub fn copy_decode<R, W>(source: R, mut destination: W) -> io::Result<()>
 where
     R: io::Read,
     W: io::Write,
-{
-    let mut decoder = Decoder::new(source)?;
-    io::copy(&mut decoder, &mut destination)?;
-    Ok(())
+{ unreachable!() 
+
+
+
 }
 
 /// Compress all data from the given source as if using an `Encoder`.
@@ -125,10 +125,10 @@ pub fn compress_sized<R: io::Read>(
     source: R,
     level: i32,
     size: u64,
-) -> io::Result<Vec<u8>> {
-    let mut result = Vec::new();
-    compress_sized_into(source, &mut result, level, size)?;
-    Ok(result)
+) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
 }
 
 /// Compress everything from `source`, whose length you already know, into
@@ -163,12 +163,12 @@ pub fn compress_sized_into<R, W>(
 where
     R: io::Read,
     W: io::Write,
-{
-    let mut encoder = Encoder::new(destination, level)?;
-    encoder.set_pledged_src_size(Some(size))?;
-    io::copy(&mut source, &mut encoder)?;
-    encoder.finish()?;
-    Ok(())
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Compress the contents of a file.
@@ -190,10 +190,10 @@ where
 pub fn compress_file<P: AsRef<std::path::Path>>(
     path: P,
     level: i32,
-) -> io::Result<Vec<u8>> {
-    let mut result = Vec::new();
-    compress_file_into(path, &mut result, level)?;
-    Ok(result)
+) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
 }
 
 /// Compress the contents of a file into `destination`.
@@ -218,16 +218,16 @@ pub fn compress_file_into<P, W>(
 where
     P: AsRef<std::path::Path>,
     W: io::Write,
-{
-    let file = std::fs::File::open(path)?;
-    let size = file.metadata()?.len();
+{ unreachable!() 
 
-    // Read in chunks the compressor is happy with, rather than leaving
-    // `io::copy` to pull from the file 8 KiB at a time.
-    let source =
-        io::BufReader::with_capacity(zstd_safe::CCtx::in_size(), file);
 
-    compress_sized_into(source, destination, level, size)
+
+
+
+
+
+
+
 }
 
 /// Compress all data from the given source as if using an `Encoder`.

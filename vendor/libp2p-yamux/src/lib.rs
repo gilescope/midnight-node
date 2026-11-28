@@ -236,13 +236,13 @@ struct Config012 {
 }
 
 impl Default for Config012 {
-    fn default() -> Self {
-        let mut inner = yamux012::Config::default();
-        // For conformity with mplex, read-after-close on a multiplexed
-        // connection is never permitted and not configurable.
-        inner.set_read_after_close(false);
-        Self { inner, mode: None }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// The window update mode determines when window updates are
@@ -263,10 +263,10 @@ impl WindowUpdateMode {
     /// > throughput and level of tolerance for (temporarily)
     /// > slow receivers.
     #[deprecated(note = "Use `WindowUpdateMode::on_read` instead.")]
-    pub fn on_receive() -> Self {
-        #[allow(deprecated)]
-        WindowUpdateMode(yamux012::WindowUpdateMode::OnReceive)
-    }
+    pub fn on_receive() -> Self { unreachable!() 
+
+
+}
 
     /// The window update mode whereby the remote is given new
     /// credit only when the current receive window is exhausted
@@ -282,73 +282,73 @@ impl WindowUpdateMode {
     ///
     /// > **Note**: With this strategy, there is usually no point in the
     /// > receive buffer being larger than the window size.
-    pub fn on_read() -> Self {
-        WindowUpdateMode(yamux012::WindowUpdateMode::OnRead)
-    }
+    pub fn on_read() -> Self { unreachable!() 
+
+}
 }
 
 impl Config {
     /// Creates a new `YamuxConfig` in client mode, regardless of whether
     /// it will be used for an inbound or outbound upgrade.
     #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn client() -> Self {
-        Self(Either::Left(Config012 {
-            mode: Some(yamux012::Mode::Client),
-            ..Default::default()
-        }))
-    }
+    pub fn client() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new `YamuxConfig` in server mode, regardless of whether
     /// it will be used for an inbound or outbound upgrade.
     #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn server() -> Self {
-        Self(Either::Left(Config012 {
-            mode: Some(yamux012::Mode::Server),
-            ..Default::default()
-        }))
-    }
+    pub fn server() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the size (in bytes) of the receive window per substream.
     #[deprecated(
         note = "Will be replaced in the next breaking release with a connection receive window size limit."
     )]
-    pub fn set_receive_window_size(&mut self, num_bytes: u32) -> &mut Self {
-        self.set(|cfg| cfg.set_receive_window(num_bytes))
-    }
+    pub fn set_receive_window_size(&mut self, num_bytes: u32) -> &mut Self { unreachable!() 
+
+}
 
     /// Sets the maximum size (in bytes) of the receive buffer per substream.
     #[deprecated(note = "Will be removed with the next breaking release.")]
-    pub fn set_max_buffer_size(&mut self, num_bytes: usize) -> &mut Self {
-        self.set(|cfg| cfg.set_max_buffer_size(num_bytes))
-    }
+    pub fn set_max_buffer_size(&mut self, num_bytes: usize) -> &mut Self { unreachable!() 
+
+}
 
     /// Sets the maximum number of concurrent substreams.
-    pub fn set_max_num_streams(&mut self, num_streams: usize) -> &mut Self {
-        self.set(|cfg| cfg.set_max_num_streams(num_streams))
-    }
+    pub fn set_max_num_streams(&mut self, num_streams: usize) -> &mut Self { unreachable!() 
+
+}
 
     /// Sets the window update mode that determines when the remote
     /// is given new credit for sending more data.
     #[deprecated(
         note = "`WindowUpdate::OnRead` is the default. `WindowUpdate::OnReceive` breaks backpressure, is thus not recommended, and will be removed in the next breaking release. Thus this method becomes obsolete and will be removed with the next breaking release."
     )]
-    pub fn set_window_update_mode(&mut self, mode: WindowUpdateMode) -> &mut Self {
-        self.set(|cfg| cfg.set_window_update_mode(mode.0))
-    }
+    pub fn set_window_update_mode(&mut self, mode: WindowUpdateMode) -> &mut Self { unreachable!() 
 
-    fn set(&mut self, f: impl FnOnce(&mut yamux012::Config) -> &mut yamux012::Config) -> &mut Self {
-        let cfg012 = match self.0.as_mut() {
-            Either::Left(c) => &mut c.inner,
-            Either::Right(_) => {
-                self.0 = Either::Left(Config012::default());
-                &mut self.0.as_mut().unwrap_left().inner
-            }
-        };
+}
 
-        f(cfg012);
+    fn set(&mut self, f: impl FnOnce(&mut yamux012::Config) -> &mut yamux012::Config) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl UpgradeInfo for Config {
@@ -427,18 +427,18 @@ impl Default for Config013 {
 pub struct Error(Either<yamux012::ConnectionError, yamux013::ConnectionError>);
 
 impl From<Error> for io::Error {
-    fn from(err: Error) -> Self {
-        match err.0 {
-            Either::Left(err) => match err {
-                yamux012::ConnectionError::Io(e) => e,
-                e => io::Error::new(io::ErrorKind::Other, e),
-            },
-            Either::Right(err) => match err {
-                yamux013::ConnectionError::Io(e) => e,
-                e => io::Error::new(io::ErrorKind::Other, e),
-            },
-        }
-    }
+    fn from(err: Error) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

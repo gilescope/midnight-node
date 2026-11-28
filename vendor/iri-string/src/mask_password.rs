@@ -19,22 +19,22 @@ use crate::types::{RiAbsoluteStr, RiReferenceStr, RiRelativeStr, RiStr};
 use crate::types::{RiAbsoluteString, RiReferenceString, RiRelativeString, RiString};
 
 /// Returns the range of the password to hide.
-pub(crate) fn password_range_to_hide<S: Spec>(iri: &RiReferenceStr<S>) -> Option<Range<usize>> {
-    /// Spec-agnostic internal implementation of `password_range_to_hide`.
-    fn inner(iri: &str, userinfo: &str) -> Option<Range<usize>> {
-        // Length (including `//`) before the `authority` compontent.
-        // 2: `"//".len()`.
-        let authority_start = 2 + iri
-            .find("//")
-            .expect("`authority` component must be prefixed with `//`");
-        let end = authority_start + userinfo.len();
-        let start = authority_start + userinfo.find(':').map_or_else(|| userinfo.len(), |v| v + 1);
-        Some(start..end)
-    }
+pub(crate) fn password_range_to_hide<S: Spec>(iri: &RiReferenceStr<S>) -> Option<Range<usize>> { unreachable!() 
 
-    let authority_components = AuthorityComponents::from_iri(iri)?;
-    let userinfo = authority_components.userinfo()?;
-    inner(iri.as_str(), userinfo)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Writes the URI with the password part replaced.
@@ -46,21 +46,21 @@ fn write_with_masked_password<D>(
 ) -> fmt::Result
 where
     D: ?Sized + fmt::Display,
-{
-    debug_assert!(
-        s.len() >= pw_range.end,
-        "password range must be inside the IRI"
-    );
+{ unreachable!() 
 
-    f.write_str(&s[..pw_range.start])?;
-    alt.fmt(f)?;
-    f.write_str(&s[pw_range.end..])?;
-    Ok(())
+
+
+
+
+
+
+
+
 }
 
 /// Writes an IRI with the password part trimmed.
-fn write_trim_password(f: &mut fmt::Formatter<'_>, s: &str, pw_range: Range<usize>) -> fmt::Result {
-    write_with_masked_password(f, s, pw_range, "")
+fn write_trim_password(f: &mut fmt::Formatter<'_>, s: &str, pw_range: Range<usize>) -> fmt::Result { unreachable!() 
+
 }
 
 /// A wrapper of an IRI string that masks the non-empty password when `Display`ed.
@@ -98,9 +98,9 @@ impl<'a, T: ?Sized> PasswordMasked<'a, T> {
     /// Creates a new `PasswordMasked` object.
     #[inline]
     #[must_use]
-    pub(crate) fn new(iri_ref: &'a T) -> Self {
-        Self { iri_ref }
-    }
+    pub(crate) fn new(iri_ref: &'a T) -> Self { unreachable!() 
+
+}
 }
 
 /// Implements traits for `PasswordMasked`.
@@ -265,12 +265,12 @@ where
         S: Spec,
         T: AsRef<RiReferenceStr<S>>,
         F: FnOnce(&str) -> D,
-    {
-        let iri_ref_asref = iri_ref.as_ref();
-        let password = password_range_to_hide(iri_ref_asref)
-            .map(move |pw_range| (pw_range.clone(), replace(&iri_ref_asref.as_str()[pw_range])));
-        Self { iri_ref, password }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Implements traits for `PasswordReplaced`.

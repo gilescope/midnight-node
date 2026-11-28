@@ -186,9 +186,9 @@ pub trait StreamExt: Stream {
     fn try_next<T, E>(&mut self) -> TryNext<'_, Self>
     where
         Self: Stream<Item = Result<T, E>> + Unpin,
-    {
-        TryNext::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this stream's items to a different type, returning a new stream of
     /// the resulting type.
@@ -220,9 +220,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(Self::Item) -> T,
         Self: Sized,
-    {
-        Map::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Map this stream's items to a different type for as long as determined by
     /// the provided closure. A stream of the target type will be returned,
@@ -262,9 +262,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(Self::Item) -> Option<T>,
         Self: Sized,
-    {
-        MapWhile::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Maps this stream's items asynchronously to a different type, returning a
     /// new stream of the resulting type.
@@ -307,9 +307,9 @@ pub trait StreamExt: Stream {
         F: FnMut(Self::Item) -> Fut,
         Fut: Future,
         Self: Sized,
-    {
-        Then::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Combine two streams into one by interleaving the output of both as it
     /// is produced.
@@ -437,9 +437,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(&Self::Item) -> bool,
         Self: Sized,
-    {
-        Filter::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Filters the values produced by this stream while simultaneously mapping
     /// them to a different type according to the provided closure.
@@ -475,9 +475,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(Self::Item) -> Option<T>,
         Self: Sized,
-    {
-        FilterMap::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a stream which ends after the first `None`.
     ///
@@ -543,9 +543,9 @@ pub trait StreamExt: Stream {
     fn fuse(self) -> Fuse<Self>
     where
         Self: Sized,
-    {
-        Fuse::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new stream of at most `n` items of the underlying stream.
     ///
@@ -570,9 +570,9 @@ pub trait StreamExt: Stream {
     fn take(self, n: usize) -> Take<Self>
     where
         Self: Sized,
-    {
-        Take::new(self, n)
-    }
+    { unreachable!() 
+
+}
 
     /// Take elements from this stream while the provided predicate
     /// resolves to `true`.
@@ -600,9 +600,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(&Self::Item) -> bool,
         Self: Sized,
-    {
-        TakeWhile::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new stream that will skip the `n` first items of the
     /// underlying stream.
@@ -625,9 +625,9 @@ pub trait StreamExt: Stream {
     fn skip(self, n: usize) -> Skip<Self>
     where
         Self: Sized,
-    {
-        Skip::new(self, n)
-    }
+    { unreachable!() 
+
+}
 
     /// Skip elements from the underlying stream while the provided predicate
     /// resolves to `true`.
@@ -656,9 +656,9 @@ pub trait StreamExt: Stream {
     where
         F: FnMut(&Self::Item) -> bool,
         Self: Sized,
-    {
-        SkipWhile::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Tests if every element of the stream matches a predicate.
     ///
@@ -717,9 +717,9 @@ pub trait StreamExt: Stream {
     where
         Self: Unpin,
         F: FnMut(Self::Item) -> bool,
-    {
-        AllFuture::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Tests if any element of the stream matches a predicate.
     ///
@@ -776,9 +776,9 @@ pub trait StreamExt: Stream {
     where
         Self: Unpin,
         F: FnMut(Self::Item) -> bool,
-    {
-        AnyFuture::new(self, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Combine two streams into one by first returning all values from the
     /// first stream then all values from the second stream.
@@ -811,9 +811,9 @@ pub trait StreamExt: Stream {
     where
         U: Stream<Item = Self::Item>,
         Self: Sized,
-    {
-        Chain::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// A combinator that applies a function to every element in a stream
     /// producing a single, final value.
@@ -841,9 +841,9 @@ pub trait StreamExt: Stream {
     where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
-    {
-        FoldFuture::new(self, init, f)
-    }
+    { unreachable!() 
+
+}
 
     /// Drain stream pushing all emitted values into a collection.
     ///
@@ -920,9 +920,9 @@ pub trait StreamExt: Stream {
     where
         T: FromStream<Self::Item>,
         Self: Sized,
-    {
-        Collect::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies a per-item timeout to the passed stream.
     ///
@@ -1005,9 +1005,9 @@ pub trait StreamExt: Stream {
     fn timeout(self, duration: Duration) -> Timeout<Self>
     where
         Self: Sized,
-    {
-        Timeout::new(self, duration)
-    }
+    { unreachable!() 
+
+}
 
     /// Applies a per-item timeout to the passed stream.
     ///
@@ -1093,9 +1093,9 @@ pub trait StreamExt: Stream {
     fn timeout_repeating(self, interval: Interval) -> TimeoutRepeating<Self>
     where
         Self: Sized,
-    {
-        TimeoutRepeating::new(self, interval)
-    }
+    { unreachable!() 
+
+}
 
     /// Slows down a stream by enforcing a delay between items.
     ///
@@ -1123,9 +1123,9 @@ pub trait StreamExt: Stream {
     fn throttle(self, duration: Duration) -> Throttle<Self>
     where
         Self: Sized,
-    {
-        throttle(duration, self)
-    }
+    { unreachable!() 
+
+}
 
     /// Batches the items in the given stream using a maximum duration and size for each batch.
     ///
@@ -1179,10 +1179,10 @@ pub trait StreamExt: Stream {
     fn chunks_timeout(self, max_size: usize, duration: Duration) -> ChunksTimeout<Self>
     where
         Self: Sized,
-    {
-        assert!(max_size > 0, "`max_size` must be non-zero.");
-        ChunksTimeout::new(self, max_size, duration)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Turns the stream into a peekable stream, whose next element can be peeked at without being
     /// consumed.
@@ -1205,9 +1205,9 @@ pub trait StreamExt: Stream {
     fn peekable(self) -> Peekable<Self>
     where
         Self: Sized,
-    {
-        Peekable::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<St: ?Sized> StreamExt for St where St: Stream {}

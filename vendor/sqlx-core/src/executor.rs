@@ -119,14 +119,14 @@ pub trait Executor<'c>: Send + Debug + Sized {
     where
         'c: 'e,
         E: 'q + Execute<'q, Self::Database>,
-    {
-        self.fetch_optional(query)
-            .and_then(|row| match row {
-                Some(row) => future::ok(row),
-                None => future::err(Error::RowNotFound),
-            })
-            .boxed()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Execute the query and returns at most one row.
     fn fetch_optional<'e, 'q: 'e, E>(
@@ -152,9 +152,9 @@ pub trait Executor<'c>: Send + Debug + Sized {
     ) -> BoxFuture<'e, Result<<Self::Database as Database>::Statement<'q>, Error>>
     where
         'c: 'e,
-    {
-        self.prepare_with(query, &[])
-    }
+    { unreachable!() 
+
+}
 
     /// Prepare the SQL query, with parameter type information, to inspect the
     /// type information about its parameters and results.
@@ -236,22 +236,22 @@ impl<'q, DB: Database> Execute<'q, DB> for &'q str {
 
 impl<'q, DB: Database> Execute<'q, DB> for (&'q str, Option<<DB as Database>::Arguments<'q>>) {
     #[inline]
-    fn sql(&self) -> &'q str {
-        self.0
-    }
+    fn sql(&self) -> &'q str { unreachable!() 
+
+}
 
     #[inline]
-    fn statement(&self) -> Option<&DB::Statement<'q>> {
-        None
-    }
+    fn statement(&self) -> Option<&DB::Statement<'q>> { unreachable!() 
+
+}
 
     #[inline]
-    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> {
-        Ok(self.1.take())
-    }
+    fn take_arguments(&mut self) -> Result<Option<<DB as Database>::Arguments<'q>>, BoxDynError> { unreachable!() 
+
+}
 
     #[inline]
-    fn persistent(&self) -> bool {
-        true
-    }
+    fn persistent(&self) -> bool { unreachable!() 
+
+}
 }

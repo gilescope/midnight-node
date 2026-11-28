@@ -1,14 +1,14 @@
 use cardano_serialization_lib::{self as csl};
 use whisky_common::*;
 
-pub fn get_native_script_hash(script: &str) -> Result<String, WError> {
-    let script_hash = csl::NativeScript::from_hex(script)
-        .map_err(WError::from_err(
-            "get_native_script_hash - invalid native script hex",
-        ))?
-        .hash()
-        .to_hex();
-    Ok(script_hash)
+pub fn get_native_script_hash(script: &str) -> Result<String, WError> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 pub fn get_script_hash(script: &str, version: LanguageVersion) -> Result<String, WError> {

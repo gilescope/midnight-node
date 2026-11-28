@@ -48,12 +48,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ScaleNotPositive => "scale is not positive and finite in Gumbel distribution",
-            Error::LocationNotFinite => "location is not finite in Gumbel distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -66,15 +66,15 @@ where
     OpenClosed01: Distribution<F>,
 {
     /// Construct a new `Gumbel` distribution with given `location` and `scale`.
-    pub fn new(location: F, scale: F) -> Result<Gumbel<F>, Error> {
-        if scale <= F::zero() || scale.is_infinite() || scale.is_nan() {
-            return Err(Error::ScaleNotPositive);
-        }
-        if location.is_infinite() || location.is_nan() {
-            return Err(Error::LocationNotFinite);
-        }
-        Ok(Gumbel { location, scale })
-    }
+    pub fn new(location: F, scale: F) -> Result<Gumbel<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Gumbel<F>
@@ -82,10 +82,10 @@ where
     F: Float,
     OpenClosed01: Distribution<F>,
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let x: F = rng.sample(OpenClosed01);
-        self.location - self.scale * (-x.ln()).ln()
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

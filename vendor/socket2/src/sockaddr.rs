@@ -36,16 +36,16 @@ pub struct SockAddrStorage {
 impl SockAddrStorage {
     /// Construct a new storage containing all zeros.
     #[inline]
-    pub fn zeroed() -> Self {
-        // SAFETY: All zeros is valid for this type.
-        unsafe { mem::zeroed() }
-    }
+    pub fn zeroed() -> Self { unreachable!() 
+
+
+}
 
     /// Returns the size of this storage.
     #[inline]
-    pub fn size_of(&self) -> socklen_t {
-        size_of::<Self>() as socklen_t
-    }
+    pub fn size_of(&self) -> socklen_t { unreachable!() 
+
+}
 
     /// View this type as another type.
     ///
@@ -70,20 +70,20 @@ impl SockAddrStorage {
     /// # }
     /// ```
     #[inline]
-    pub unsafe fn view_as<T>(&mut self) -> &mut T {
-        assert!(size_of::<T>() <= size_of::<Self>());
-        // SAFETY: This type is repr(transparent) over `sockaddr_storage` and `T` is one of the
-        // `sockaddr_*` types defined by this platform.
-        &mut *(self as *mut Self as *mut T)
-    }
+    pub unsafe fn view_as<T>(&mut self) -> &mut T { unreachable!() 
+
+
+
+
+}
 }
 
 impl std::fmt::Debug for SockAddrStorage {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("sockaddr_storage")
-            .field("ss_family", &self.storage.ss_family)
-            .finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// The address of a socket.
@@ -197,20 +197,20 @@ impl SockAddr {
     pub unsafe fn try_init<F, T>(init: F) -> io::Result<(T, SockAddr)>
     where
         F: FnOnce(*mut SockAddrStorage, *mut socklen_t) -> io::Result<T>,
-    {
-        const STORAGE_SIZE: socklen_t = size_of::<sockaddr_storage>() as socklen_t;
-        // NOTE: `SockAddr::unix` depends on the storage being zeroed before
-        // calling `init`.
-        // NOTE: calling `recvfrom` with an empty buffer also depends on the
-        // storage being zeroed before calling `init` as the OS might not
-        // initialise it.
-        let mut storage = SockAddrStorage::zeroed();
-        let mut len = STORAGE_SIZE;
-        init(&mut storage, &mut len).map(|res| {
-            debug_assert!(len <= STORAGE_SIZE, "overflown address storage");
-            (res, SockAddr::new(storage, len))
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a `SockAddr` with the family `AF_UNIX` and the provided path.
     ///
@@ -229,9 +229,9 @@ impl SockAddr {
     ///
     /// Caller must ensure that the address up to `length` bytes are properly
     /// initialised.
-    pub unsafe fn set_length(&mut self, length: socklen_t) {
-        self.len = length;
-    }
+    pub unsafe fn set_length(&mut self, length: socklen_t) { unreachable!() 
+
+}
 
     /// Returns this address's family.
     pub const fn family(&self) -> sa_family_t {
@@ -280,61 +280,61 @@ impl SockAddr {
 
     /// Returns this address as a `SocketAddr` if it is in the `AF_INET` (IPv4)
     /// or `AF_INET6` (IPv6) family, otherwise returns `None`.
-    pub fn as_socket(&self) -> Option<SocketAddr> {
-        if self.storage.ss_family == AF_INET as sa_family_t {
-            // SAFETY: if the `ss_family` field is `AF_INET` then storage must
-            // be a `sockaddr_in`.
-            let addr = unsafe { &*(ptr::addr_of!(self.storage).cast::<sockaddr_in>()) };
-            let ip = crate::sys::from_in_addr(addr.sin_addr);
-            let port = u16::from_be(addr.sin_port);
-            Some(SocketAddr::V4(SocketAddrV4::new(ip, port)))
-        } else if self.storage.ss_family == AF_INET6 as sa_family_t {
-            // SAFETY: if the `ss_family` field is `AF_INET6` then storage must
-            // be a `sockaddr_in6`.
-            let addr = unsafe { &*(ptr::addr_of!(self.storage).cast::<sockaddr_in6>()) };
-            let ip = crate::sys::from_in6_addr(addr.sin6_addr);
-            let port = u16::from_be(addr.sin6_port);
-            Some(SocketAddr::V6(SocketAddrV6::new(
-                ip,
-                port,
-                addr.sin6_flowinfo,
-                #[cfg(any(unix, all(target_os = "wasi", not(target_env = "p1"))))]
-                addr.sin6_scope_id,
-                #[cfg(windows)]
-                unsafe {
-                    addr.Anonymous.sin6_scope_id
-                },
-            )))
-        } else {
-            None
-        }
-    }
+    pub fn as_socket(&self) -> Option<SocketAddr> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns this address as a [`SocketAddrV4`] if it is in the `AF_INET`
     /// family.
-    pub fn as_socket_ipv4(&self) -> Option<SocketAddrV4> {
-        match self.as_socket() {
-            Some(SocketAddr::V4(addr)) => Some(addr),
-            _ => None,
-        }
-    }
+    pub fn as_socket_ipv4(&self) -> Option<SocketAddrV4> { unreachable!() 
+
+
+
+
+}
 
     /// Returns this address as a [`SocketAddrV6`] if it is in the `AF_INET6`
     /// family.
-    pub fn as_socket_ipv6(&self) -> Option<SocketAddrV6> {
-        match self.as_socket() {
-            Some(SocketAddr::V6(addr)) => Some(addr),
-            _ => None,
-        }
-    }
+    pub fn as_socket_ipv6(&self) -> Option<SocketAddrV6> { unreachable!() 
+
+
+
+
+}
 
     /// Returns the initialised storage bytes.
-    fn as_bytes(&self) -> &[u8] {
-        // SAFETY: `self.storage` is a C struct which can always be treated a
-        // slice of bytes. Furthermore, we ensure we don't read any uninitialised
-        // bytes by using `self.len`.
-        unsafe { std::slice::from_raw_parts(self.as_ptr().cast(), self.len as usize) }
-    }
+    fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<SocketAddr> for SockAddr {
@@ -428,42 +428,42 @@ impl From<SocketAddrV6> for SockAddr {
 }
 
 impl fmt::Debug for SockAddr {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut f = fmt.debug_struct("SockAddr");
-        #[cfg(any(
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "haiku",
-            target_os = "hermit",
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "nto",
-            target_os = "openbsd",
-            target_os = "tvos",
-            target_os = "vxworks",
-            target_os = "watchos",
-        ))]
-        f.field("ss_len", &self.storage.ss_len);
-        f.field("ss_family", &self.storage.ss_family)
-            .field("len", &self.len)
-            .finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq for SockAddr {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl Eq for SockAddr {}
 
 impl Hash for SockAddr {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

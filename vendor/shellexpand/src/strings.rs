@@ -29,13 +29,13 @@ impl WstrExt for str {
     fn wstr_as_str(&self) -> Option<&str> { Some(self) }
     fn wstr_len(&self) -> usize { str::len(self) }
     fn wstr_to_ostring(&self) -> String { self.to_owned() }
-    fn wstr_strip_prefix(&self, c: char) -> Option<&Self> {
-        if self.starts_with(c) {
-            Some(&self[c.len_utf8()..])
-        } else {
-            None
-        }
-    }
+    fn wstr_strip_prefix(&self, c: char) -> Option<&Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'s> WstrRefExt for &'s str {
@@ -61,13 +61,13 @@ impl OStringExt for String {
     fn push_xstr(&mut self, x: &str) { self.push_str(x) }
     fn into_ocow(self) -> Cow<'static, str> { self.into() }
 
-    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl PathBufExt for PathBuf {
-    fn try_into_xstring(self) -> Option<String> {
-        self.into_os_string().into_string().ok()
-    }
+    fn try_into_xstring(self) -> Option<String> { unreachable!() 
+
+}
 }

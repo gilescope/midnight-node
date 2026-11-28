@@ -15,9 +15,9 @@ pub struct Filter<I, P> {
 }
 
 impl<I: Debug, P> Debug for Filter<I, P> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Filter").field("base", &self.base).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, P> Filter<I, P> {
@@ -92,13 +92,13 @@ where
     C: UnindexedConsumer<T>,
     P: Fn(&T) -> bool + Sync,
 {
-    fn split_off_left(&self) -> Self {
-        FilterConsumer::new(self.base.split_off_left(), self.filter_op)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FilterFolder<'p, C, P> {

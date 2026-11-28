@@ -172,16 +172,16 @@ impl<T: sealed::Integer> Truncate for T {
     fn saturating_truncate<U>(self) -> U
     where
         T: TruncateTarget<U>,
-    {
-        sealed::TruncateTargetSealed::saturating_truncate(self)
-    }
+    { unreachable!() 
+
+}
 
     fn checked_truncate<U>(self) -> Option<U>
     where
         T: TruncateTarget<U>,
-    {
-        sealed::TruncateTargetSealed::checked_truncate(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! impl_extend {

@@ -401,9 +401,9 @@ pub struct EraRewardPoints<AccountId: Ord> {
 }
 
 impl<AccountId: Ord> Default for EraRewardPoints<AccountId> {
-	fn default() -> Self {
-		EraRewardPoints { total: Default::default(), individual: BTreeMap::new() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// A destination account for payment.
@@ -543,107 +543,107 @@ enum LedgerIntegrityState {
 impl<T: Config> StakingLedger<T> {
 	/// Remove entries from `unlocking` that are sufficiently old and reduce the
 	/// total by the sum of their balances.
-	fn consolidate_unlocked(self, current_era: EraIndex) -> Self {
-		let mut total = self.total;
-		let unlocking: BoundedVec<_, _> = self
-			.unlocking
-			.into_iter()
-			.filter(|chunk| {
-				if chunk.era > current_era {
-					true
-				} else {
-					total = total.saturating_sub(chunk.value);
-					false
-				}
-			})
-			.collect::<Vec<_>>()
-			.try_into()
-			.expect(
-				"filtering items from a bounded vec always leaves length less than bounds. qed",
-			);
+	fn consolidate_unlocked(self, current_era: EraIndex) -> Self { unreachable!() 
 
-		Self {
-			stash: self.stash,
-			total,
-			active: self.active,
-			unlocking,
-			legacy_claimed_rewards: self.legacy_claimed_rewards,
-			controller: self.controller,
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Sets ledger total to the `new_total`.
 	///
 	/// Removes entries from `unlocking` upto `amount` starting from the oldest first.
-	fn update_total_stake(mut self, new_total: BalanceOf<T>) -> Self {
-		let old_total = self.total;
-		self.total = new_total;
-		debug_assert!(
-			new_total <= old_total,
-			"new_total {:?} must be <= old_total {:?}",
-			new_total,
-			old_total
-		);
+	fn update_total_stake(mut self, new_total: BalanceOf<T>) -> Self { unreachable!() 
 
-		let to_withdraw = old_total.defensive_saturating_sub(new_total);
-		// accumulator to keep track of how much is withdrawn.
-		// First we take out from active.
-		let mut withdrawn = BalanceOf::<T>::zero();
 
-		// first we try to remove stake from active
-		if self.active >= to_withdraw {
-			self.active -= to_withdraw;
-			return self;
-		} else {
-			withdrawn += self.active;
-			self.active = BalanceOf::<T>::zero();
-		}
 
-		// start removing from the oldest chunk.
-		while let Some(last) = self.unlocking.last_mut() {
-			if withdrawn.defensive_saturating_add(last.value) <= to_withdraw {
-				withdrawn += last.value;
-				self.unlocking.pop();
-			} else {
-				let diff = to_withdraw.defensive_saturating_sub(withdrawn);
-				withdrawn += diff;
-				last.value -= diff;
-			}
 
-			if withdrawn >= to_withdraw {
-				break;
-			}
-		}
 
-		self
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Re-bond funds that were scheduled for unlocking.
 	///
 	/// Returns the updated ledger, and the amount actually rebonded.
-	fn rebond(mut self, value: BalanceOf<T>) -> (Self, BalanceOf<T>) {
-		let mut unlocking_balance = BalanceOf::<T>::zero();
+	fn rebond(mut self, value: BalanceOf<T>) -> (Self, BalanceOf<T>) { unreachable!() 
 
-		while let Some(last) = self.unlocking.last_mut() {
-			if unlocking_balance.defensive_saturating_add(last.value) <= value {
-				unlocking_balance += last.value;
-				self.active += last.value;
-				self.unlocking.pop();
-			} else {
-				let diff = value.defensive_saturating_sub(unlocking_balance);
 
-				unlocking_balance += diff;
-				self.active += diff;
-				last.value -= diff;
-			}
 
-			if unlocking_balance >= value {
-				break;
-			}
-		}
 
-		(self, unlocking_balance)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Slash the staker for a given amount of balance.
 	///
@@ -673,125 +673,125 @@ impl<T: Config> StakingLedger<T> {
 		slash_amount: BalanceOf<T>,
 		minimum_balance: BalanceOf<T>,
 		slash_era: EraIndex,
-	) -> BalanceOf<T> {
-		if slash_amount.is_zero() {
-			return Zero::zero();
-		}
+	) -> BalanceOf<T> { unreachable!() 
 
-		use sp_runtime::PerThing as _;
-		let mut remaining_slash = slash_amount;
-		let pre_slash_total = self.total;
 
-		// for a `slash_era = x`, any chunk that is scheduled to be unlocked at era `x + 28`
-		// (assuming 28 is the bonding duration) onwards should be slashed.
-		let slashable_chunks_start = slash_era.saturating_add(T::BondingDuration::get());
 
-		// `Some(ratio)` if this is proportional, with `ratio`, `None` otherwise. In both cases, we
-		// slash first the active chunk, and then `slash_chunks_priority`.
-		let (maybe_proportional, slash_chunks_priority) = {
-			if let Some(first_slashable_index) =
-				self.unlocking.iter().position(|c| c.era >= slashable_chunks_start)
-			{
-				// If there exists a chunk who's after the first_slashable_start, then this is a
-				// proportional slash, because we want to slash active and these chunks
-				// proportionally.
 
-				// The indices of the first chunk after the slash up through the most recent chunk.
-				// (The most recent chunk is at greatest from this era)
-				let affected_indices = first_slashable_index..self.unlocking.len();
-				let unbonding_affected_balance =
-					affected_indices.clone().fold(BalanceOf::<T>::zero(), |sum, i| {
-						if let Some(chunk) = self.unlocking.get(i).defensive() {
-							sum.saturating_add(chunk.value)
-						} else {
-							sum
-						}
-					});
-				let affected_balance = self.active.saturating_add(unbonding_affected_balance);
-				let ratio = Perquintill::from_rational_with_rounding(
-					slash_amount,
-					affected_balance,
-					Rounding::Up,
-				)
-				.unwrap_or_else(|_| Perquintill::one());
-				(
-					Some(ratio),
-					affected_indices.chain((0..first_slashable_index).rev()).collect::<Vec<_>>(),
-				)
-			} else {
-				// We just slash from the last chunk to the most recent one, if need be.
-				(None, (0..self.unlocking.len()).rev().collect::<Vec<_>>())
-			}
-		};
 
-		// Helper to update `target` and the ledgers total after accounting for slashing `target`.
-		log!(
-			debug,
-			"slashing {:?} for era {:?} out of {:?}, priority: {:?}, proportional = {:?}",
-			slash_amount,
-			slash_era,
-			self,
-			slash_chunks_priority,
-			maybe_proportional,
-		);
 
-		let mut slash_out_of = |target: &mut BalanceOf<T>, slash_remaining: &mut BalanceOf<T>| {
-			let mut slash_from_target = if let Some(ratio) = maybe_proportional {
-				ratio.mul_ceil(*target)
-			} else {
-				*slash_remaining
-			}
-			// this is the total that that the slash target has. We can't slash more than
-			// this anyhow!
-			.min(*target)
-			// this is the total amount that we would have wanted to slash
-			// non-proportionally, a proportional slash should never exceed this either!
-			.min(*slash_remaining);
 
-			// slash out from *target exactly `slash_from_target`.
-			*target = *target - slash_from_target;
-			if *target < minimum_balance {
-				// Slash the rest of the target if it's dust. This might cause the last chunk to be
-				// slightly under-slashed, by at most `MaxUnlockingChunks * ED`, which is not a big
-				// deal.
-				slash_from_target =
-					core::mem::replace(target, Zero::zero()).saturating_add(slash_from_target)
-			}
 
-			self.total = self.total.saturating_sub(slash_from_target);
-			*slash_remaining = slash_remaining.saturating_sub(slash_from_target);
-		};
 
-		// If this is *not* a proportional slash, the active will always wiped to 0.
-		slash_out_of(&mut self.active, &mut remaining_slash);
 
-		let mut slashed_unlocking = BTreeMap::<_, _>::new();
-		for i in slash_chunks_priority {
-			if remaining_slash.is_zero() {
-				break;
-			}
 
-			if let Some(chunk) = self.unlocking.get_mut(i).defensive() {
-				slash_out_of(&mut chunk.value, &mut remaining_slash);
-				// write the new slashed value of this chunk to the map.
-				slashed_unlocking.insert(chunk.era, chunk.value);
-			} else {
-				break;
-			}
-		}
 
-		// clean unlocking chunks that are set to zero.
-		self.unlocking.retain(|c| !c.value.is_zero());
 
-		let final_slashed_amount = pre_slash_total.saturating_sub(self.total);
-		T::EventListeners::on_slash(
-			&self.stash,
-			self.active,
-			&slashed_unlocking,
-			final_slashed_amount,
-		);
-		final_slashed_amount
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A record of the nominations made by a specific account.
@@ -836,37 +836,37 @@ impl<AccountId, Balance: HasCompact + Copy + AtLeast32BitUnsigned + codec::MaxEn
 	PagedExposure<AccountId, Balance>
 {
 	/// Create a new instance of `PagedExposure` from legacy clipped exposures.
-	pub fn from_clipped(exposure: Exposure<AccountId, Balance>) -> Self {
-		Self {
-			exposure_metadata: PagedExposureMetadata {
-				total: exposure.total,
-				own: exposure.own,
-				nominator_count: exposure.others.len() as u32,
-				page_count: 1,
-			},
-			exposure_page: ExposurePage { page_total: exposure.total, others: exposure.others },
-		}
-	}
+	pub fn from_clipped(exposure: Exposure<AccountId, Balance>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns total exposure of this validator across pages
-	pub fn total(&self) -> Balance {
-		self.exposure_metadata.total
-	}
+	pub fn total(&self) -> Balance { unreachable!() 
+
+}
 
 	/// Returns total exposure of this validator for the current page
-	pub fn page_total(&self) -> Balance {
-		self.exposure_page.page_total + self.exposure_metadata.own
-	}
+	pub fn page_total(&self) -> Balance { unreachable!() 
+
+}
 
 	/// Returns validator's own stake that is exposed
-	pub fn own(&self) -> Balance {
-		self.exposure_metadata.own
-	}
+	pub fn own(&self) -> Balance { unreachable!() 
+
+}
 
 	/// Returns the portions of nominators stashes that are exposed in this page.
-	pub fn others(&self) -> &Vec<IndividualExposure<AccountId, Balance>> {
-		&self.exposure_page.others
-	}
+	pub fn others(&self) -> &Vec<IndividualExposure<AccountId, Balance>> { unreachable!() 
+
+}
 }
 
 /// A pending slash record. The value of the slash has been computed but not applied yet,
@@ -887,15 +887,15 @@ pub struct UnappliedSlash<AccountId, Balance: HasCompact> {
 
 impl<AccountId, Balance: HasCompact + Zero> UnappliedSlash<AccountId, Balance> {
 	/// Initializes the default object using the given `validator`.
-	pub fn default_from(validator: AccountId) -> Self {
-		Self {
-			validator,
-			own: Zero::zero(),
-			others: vec![],
-			reporters: vec![],
-			payout: Zero::zero(),
-		}
-	}
+	pub fn default_from(validator: AccountId) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Something that defines the maximum number of nominations per nominator based on a curve.
@@ -910,9 +910,9 @@ pub trait NominationsQuota<Balance> {
 
 	/// Returns the voter's nomination quota within reasonable bounds [`min`, `max`], where `min`
 	/// is 1 and `max` is `Self::MaxNominations`.
-	fn get_quota(balance: Balance) -> u32 {
-		Self::curve(balance).clamp(1, Self::MaxNominations::get())
-	}
+	fn get_quota(balance: Balance) -> u32 { unreachable!() 
+
+}
 
 	/// Returns the voter's nomination quota based on its balance and a curve.
 	fn curve(balance: Balance) -> u32;
@@ -923,9 +923,9 @@ pub struct FixedNominationsQuota<const MAX: u32>;
 impl<Balance, const MAX: u32> NominationsQuota<Balance> for FixedNominationsQuota<MAX> {
 	type MaxNominations = ConstU32<MAX>;
 
-	fn curve(_: Balance) -> u32 {
-		MAX
-	}
+	fn curve(_: Balance) -> u32 { unreachable!() 
+
+}
 }
 
 /// Means for interacting with a specialized version of the `session` trait.
@@ -954,29 +954,29 @@ where
 	fn report_offence(
 		validator: <T as frame_system::Config>::AccountId,
 		severity: OffenceSeverity,
-	) {
-		<pallet_session::Pallet<T>>::report_offence(validator, severity)
-	}
+	) { unreachable!() 
 
-	fn validators() -> Vec<<T as frame_system::Config>::AccountId> {
-		<pallet_session::Pallet<T>>::validators()
-	}
+}
 
-	fn prune_historical_up_to(up_to: SessionIndex) {
-		<pallet_session::historical::Pallet<T>>::prune_up_to(up_to);
-	}
+	fn validators() -> Vec<<T as frame_system::Config>::AccountId> { unreachable!() 
+
+}
+
+	fn prune_historical_up_to(up_to: SessionIndex) { unreachable!() 
+
+}
 }
 
 impl<AccountId> SessionInterface<AccountId> for () {
-	fn report_offence(_validator: AccountId, _severity: OffenceSeverity) {
-		()
-	}
-	fn validators() -> Vec<AccountId> {
-		Vec::new()
-	}
-	fn prune_historical_up_to(_: SessionIndex) {
-		()
-	}
+	fn report_offence(_validator: AccountId, _severity: OffenceSeverity) { unreachable!() 
+
+}
+	fn validators() -> Vec<AccountId> { unreachable!() 
+
+}
+	fn prune_historical_up_to(_: SessionIndex) { unreachable!() 
+
+}
 }
 
 /// Adaptor to turn a `PiecewiseLinear` curve definition into an `EraPayout` impl, used for
@@ -991,17 +991,17 @@ where
 		total_staked: Balance,
 		total_issuance: Balance,
 		era_duration_millis: u64,
-	) -> (Balance, Balance) {
-		let (validator_payout, max_payout) = inflation::compute_total_payout(
-			T::get(),
-			total_staked,
-			total_issuance,
-			// Duration of era; more than u64::MAX is rewarded as u64::MAX.
-			era_duration_millis,
-		);
-		let rest = max_payout.saturating_sub(validator_payout);
-		(validator_payout, rest)
-	}
+	) -> (Balance, Balance) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Mode of era-forcing.
@@ -1033,9 +1033,9 @@ pub enum Forcing {
 }
 
 impl Default for Forcing {
-	fn default() -> Self {
-		Forcing::NotForcing
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Identify a current validator with a default [`Exposure`].
@@ -1061,11 +1061,11 @@ pub struct DefaultExposureOf<T>(core::marker::PhantomData<T>);
 impl<T: Config> Convert<T::AccountId, Option<Exposure<T::AccountId, BalanceOf<T>>>>
 	for DefaultExposureOf<T>
 {
-	fn convert(validator: T::AccountId) -> Option<Exposure<T::AccountId, BalanceOf<T>>> {
-		T::SessionInterface::validators()
-			.contains(&validator)
-			.then_some(Default::default())
-	}
+	fn convert(validator: T::AccountId) -> Option<Exposure<T::AccountId, BalanceOf<T>>> { unreachable!() 
+
+
+
+}
 }
 
 /// An identification type that signifies the existence of a validator by returning `Some(())`, and
@@ -1079,9 +1079,9 @@ impl<T: Config> Convert<T::AccountId, Option<Exposure<T::AccountId, BalanceOf<T>
 /// ```
 pub struct UnitIdentificationOf<T>(core::marker::PhantomData<T>);
 impl<T: Config> Convert<T::AccountId, Option<()>> for UnitIdentificationOf<T> {
-	fn convert(validator: T::AccountId) -> Option<()> {
-		DefaultExposureOf::<T>::convert(validator).map(|_default_exposure| ())
-	}
+	fn convert(validator: T::AccountId) -> Option<()> { unreachable!() 
+
+}
 }
 
 /// Filter historical offences out and only allow those from the bonding period.
@@ -1096,24 +1096,24 @@ where
 	R: ReportOffence<Reporter, Offender, O>,
 	O: Offence<Offender>,
 {
-	fn report_offence(reporters: Vec<Reporter>, offence: O) -> Result<(), OffenceError> {
-		// Disallow any slashing from before the current bonding period.
-		let offence_session = offence.session_index();
-		let bonded_eras = BondedEras::<T>::get();
+	fn report_offence(reporters: Vec<Reporter>, offence: O) -> Result<(), OffenceError> { unreachable!() 
 
-		if bonded_eras.first().filter(|(_, start)| offence_session >= *start).is_some() {
-			R::report_offence(reporters, offence)
-		} else {
-			<Pallet<T>>::deposit_event(Event::<T>::OldSlashingReportDiscarded {
-				session_index: offence_session,
-			});
-			Ok(())
-		}
-	}
 
-	fn is_known_offence(offenders: &[Offender], time_slot: &O::Slot) -> bool {
-		R::is_known_offence(offenders, time_slot)
-	}
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn is_known_offence(offenders: &[Offender], time_slot: &O::Slot) -> bool { unreachable!() 
+
+}
 }
 
 /// Wrapper struct for Era-related information. It is not a pure encapsulation as these storage
@@ -1123,29 +1123,29 @@ pub struct EraInfo<T>(core::marker::PhantomData<T>);
 impl<T: Config> EraInfo<T> {
 	/// Returns true if validator has one or more page of era rewards not claimed yet.
 	// Also looks at legacy storage that can be cleaned up after #433.
-	pub fn pending_rewards(era: EraIndex, validator: &T::AccountId) -> bool {
-		let page_count = if let Some(overview) = <ErasStakersOverview<T>>::get(&era, validator) {
-			overview.page_count
-		} else {
-			if <ErasStakers<T>>::contains_key(era, validator) {
-				// this means non paged exposure, and we treat them as single paged.
-				1
-			} else {
-				// if no exposure, then no rewards to claim.
-				return false;
-			}
-		};
+	pub fn pending_rewards(era: EraIndex, validator: &T::AccountId) -> bool { unreachable!() 
 
-		// check if era is marked claimed in legacy storage.
-		if <Ledger<T>>::get(validator)
-			.map(|l| l.legacy_claimed_rewards.contains(&era))
-			.unwrap_or_default()
-		{
-			return false;
-		}
 
-		ClaimedRewards::<T>::get(era, validator).len() < page_count as usize
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Temporary function which looks at both (1) passed param `T::StakingLedger` for legacy
 	/// non-paged rewards, and (2) `T::ClaimedRewards` for paged rewards. This function can be
@@ -1157,19 +1157,19 @@ impl<T: Config> EraInfo<T> {
 		ledger: &StakingLedger<T>,
 		validator: &T::AccountId,
 		page: Page,
-	) -> bool {
-		ledger.legacy_claimed_rewards.binary_search(&era).is_ok() ||
-			Self::is_rewards_claimed(era, validator, page)
-	}
+	) -> bool { unreachable!() 
+
+
+}
 
 	/// Check if the rewards for the given era and page index have been claimed.
 	///
 	/// This is only used for paged rewards. Once older non-paged rewards are no longer
 	/// relevant, `is_rewards_claimed_with_legacy_fallback` can be removed and this function can
 	/// be made public.
-	fn is_rewards_claimed(era: EraIndex, validator: &T::AccountId, page: Page) -> bool {
-		ClaimedRewards::<T>::get(era, validator).contains(&page)
-	}
+	fn is_rewards_claimed(era: EraIndex, validator: &T::AccountId, page: Page) -> bool { unreachable!() 
+
+}
 
 	/// Get exposure for a validator at a given era and page.
 	///
@@ -1179,157 +1179,157 @@ impl<T: Config> EraInfo<T> {
 		era: EraIndex,
 		validator: &T::AccountId,
 		page: Page,
-	) -> Option<PagedExposure<T::AccountId, BalanceOf<T>>> {
-		let overview = <ErasStakersOverview<T>>::get(&era, validator);
+	) -> Option<PagedExposure<T::AccountId, BalanceOf<T>>> { unreachable!() 
 
-		// return clipped exposure if page zero and paged exposure does not exist
-		// exists for backward compatibility and can be removed as part of #13034
-		if overview.is_none() && page == 0 {
-			return Some(PagedExposure::from_clipped(<ErasStakersClipped<T>>::get(era, validator)));
-		}
 
-		// no exposure for this validator
-		if overview.is_none() {
-			return None;
-		}
 
-		let overview = overview.expect("checked above; qed");
 
-		// validator stake is added only in page zero
-		let validator_stake = if page == 0 { overview.own } else { Zero::zero() };
 
-		// since overview is present, paged exposure will always be present except when a
-		// validator only has its own stake and no nominator stake.
-		let exposure_page = <ErasStakersPaged<T>>::get((era, validator, page)).unwrap_or_default();
 
-		// build the exposure
-		Some(PagedExposure {
-			exposure_metadata: PagedExposureMetadata { own: validator_stake, ..overview },
-			exposure_page,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get full exposure of the validator at a given era.
 	pub fn get_full_exposure(
 		era: EraIndex,
 		validator: &T::AccountId,
-	) -> Exposure<T::AccountId, BalanceOf<T>> {
-		let overview = <ErasStakersOverview<T>>::get(&era, validator);
+	) -> Exposure<T::AccountId, BalanceOf<T>> { unreachable!() 
 
-		if overview.is_none() {
-			return ErasStakers::<T>::get(era, validator);
-		}
 
-		let overview = overview.expect("checked above; qed");
 
-		let mut others = Vec::with_capacity(overview.nominator_count as usize);
-		for page in 0..overview.page_count {
-			let nominators = <ErasStakersPaged<T>>::get((era, validator, page));
-			others.append(&mut nominators.map(|n| n.others).defensive_unwrap_or_default());
-		}
 
-		Exposure { total: overview.total, own: overview.own, others }
-	}
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the number of pages of exposure a validator has for the given era.
 	///
 	/// For eras where paged exposure does not exist, this returns 1 to keep backward compatibility.
-	pub(crate) fn get_page_count(era: EraIndex, validator: &T::AccountId) -> Page {
-		<ErasStakersOverview<T>>::get(&era, validator)
-			.map(|overview| {
-				if overview.page_count == 0 && overview.own > Zero::zero() {
-					// Even though there are no nominator pages, there is still validator's own
-					// stake exposed which needs to be paid out in a page.
-					1
-				} else {
-					overview.page_count
-				}
-			})
-			// Always returns 1 page for older non-paged exposure.
-			// FIXME: Can be cleaned up with issue #13034.
-			.unwrap_or(1)
-	}
+	pub(crate) fn get_page_count(era: EraIndex, validator: &T::AccountId) -> Page { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the next page that can be claimed or `None` if nothing to claim.
 	pub(crate) fn get_next_claimable_page(
 		era: EraIndex,
 		validator: &T::AccountId,
 		ledger: &StakingLedger<T>,
-	) -> Option<Page> {
-		if Self::is_non_paged_exposure(era, validator) {
-			return match ledger.legacy_claimed_rewards.binary_search(&era) {
-				// already claimed
-				Ok(_) => None,
-				// Non-paged exposure is considered as a single page
-				Err(_) => Some(0),
-			};
-		}
+	) -> Option<Page> { unreachable!() 
 
-		// Find next claimable page of paged exposure.
-		let page_count = Self::get_page_count(era, validator);
-		let all_claimable_pages: Vec<Page> = (0..page_count).collect();
-		let claimed_pages = ClaimedRewards::<T>::get(era, validator);
 
-		all_claimable_pages.into_iter().find(|p| !claimed_pages.contains(p))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Checks if exposure is paged or not.
-	fn is_non_paged_exposure(era: EraIndex, validator: &T::AccountId) -> bool {
-		<ErasStakersClipped<T>>::contains_key(&era, validator)
-	}
+	fn is_non_paged_exposure(era: EraIndex, validator: &T::AccountId) -> bool { unreachable!() 
+
+}
 
 	/// Returns validator commission for this era and page.
 	pub(crate) fn get_validator_commission(
 		era: EraIndex,
 		validator_stash: &T::AccountId,
-	) -> Perbill {
-		<ErasValidatorPrefs<T>>::get(&era, validator_stash).commission
-	}
+	) -> Perbill { unreachable!() 
+
+}
 
 	/// Creates an entry to track whether validator reward has been claimed for a given era and
 	/// page. Noop if already claimed.
-	pub(crate) fn set_rewards_as_claimed(era: EraIndex, validator: &T::AccountId, page: Page) {
-		let mut claimed_pages = ClaimedRewards::<T>::get(era, validator);
+	pub(crate) fn set_rewards_as_claimed(era: EraIndex, validator: &T::AccountId, page: Page) { unreachable!() 
 
-		// this should never be called if the reward has already been claimed
-		if claimed_pages.contains(&page) {
-			defensive!("Trying to set an already claimed reward");
-			// nevertheless don't do anything since the page already exists in claimed rewards.
-			return;
-		}
 
-		// add page to claimed entries
-		claimed_pages.push(page);
-		ClaimedRewards::<T>::insert(era, validator, claimed_pages);
-	}
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Store exposure for elected validators at start of an era.
 	pub fn set_exposure(
 		era: EraIndex,
 		validator: &T::AccountId,
 		exposure: Exposure<T::AccountId, BalanceOf<T>>,
-	) {
-		let page_size = T::MaxExposurePageSize::get().defensive_max(1);
+	) { unreachable!() 
 
-		let nominator_count = exposure.others.len();
-		// expected page count is the number of nominators divided by the page size, rounded up.
-		let expected_page_count = nominator_count
-			.defensive_saturating_add((page_size as usize).defensive_saturating_sub(1))
-			.saturating_div(page_size as usize);
 
-		let (exposure_metadata, exposure_pages) = exposure.into_pages(page_size);
-		defensive_assert!(exposure_pages.len() == expected_page_count, "unexpected page count");
 
-		<ErasStakersOverview<T>>::insert(era, &validator, &exposure_metadata);
-		exposure_pages.iter().enumerate().for_each(|(page, paged_exposure)| {
-			<ErasStakersPaged<T>>::insert((era, &validator, page as Page), &paged_exposure);
-		});
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Store total exposure for all the elected validators in the era.
-	pub(crate) fn set_total_stake(era: EraIndex, total_stake: BalanceOf<T>) {
-		<ErasTotalStake<T>>::insert(era, total_stake);
-	}
+	pub(crate) fn set_total_stake(era: EraIndex, total_stake: BalanceOf<T>) { unreachable!() 
+
+}
 }
 
 /// A utility struct that provides a way to check if a given account is a staker.
@@ -1345,9 +1345,9 @@ impl<T: Config> Contains<T::AccountId> for AllStakers<T> {
 	/// # Returns
 	/// - `true` if the account has an entry in the staking ledger (indicating it is staking).
 	/// - `false` otherwise.
-	fn contains(account: &T::AccountId) -> bool {
-		Ledger::<T>::contains_key(account)
-	}
+	fn contains(account: &T::AccountId) -> bool { unreachable!() 
+
+}
 }
 
 /// Configurations of the benchmarking of the pallet.

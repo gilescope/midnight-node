@@ -75,10 +75,10 @@ mod windows {
 }
 
 /// Prints a message to a writer
-pub fn print_writer(stream: &mut impl Write, prompt: impl ToString) -> std::io::Result<()> {
-    stream
-        .write_all(prompt.to_string().as_str().as_bytes())
-        .and_then(|_| stream.flush())
+pub fn print_writer(stream: &mut impl Write, prompt: impl ToString) -> std::io::Result<()> { unreachable!() 
+
+
+
 }
 
 use std::io::Write;

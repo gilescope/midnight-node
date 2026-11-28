@@ -30,81 +30,81 @@ pub struct IndexMap<T> {
 impl<T> IndexMap<T> {
 	/// Create an empty `IndexMap`, preallocating enough space to store
 	/// `capacity` entries without needing to reallocate the underlying memory.
-	pub fn with_capacity(capacity: usize) -> IndexMap<T> {
-		IndexMap { len: 0, entries: Vec::with_capacity(capacity) }
-	}
+	pub fn with_capacity(capacity: usize) -> IndexMap<T> { unreachable!() 
+
+}
 
 	/// Clear the map.
-	pub fn clear(&mut self) {
-		self.entries.clear();
-		self.len = 0;
-	}
+	pub fn clear(&mut self) { unreachable!() 
+
+
+}
 
 	/// Return the name for the specified index, if it exists.
-	pub fn get(&self, idx: u32) -> Option<&T> {
-		match self.entries.get(idx as usize) {
-			Some(&Some(ref value)) => Some(value),
-			Some(&None) | None => None,
-		}
-	}
+	pub fn get(&self, idx: u32) -> Option<&T> { unreachable!() 
+
+
+
+
+}
 
 	/// Does the map contain an entry for the specified index?
-	pub fn contains_key(&self, idx: u32) -> bool {
-		match self.entries.get(idx as usize) {
-			Some(&Some(_)) => true,
-			Some(&None) | None => false,
-		}
-	}
+	pub fn contains_key(&self, idx: u32) -> bool { unreachable!() 
+
+
+
+
+}
 
 	/// Insert a name into our map, returning the existing value if present.
 	///
 	/// Note: This API is designed for reasonably dense indices based on valid
 	/// data. Inserting a huge `idx` will use up a lot of RAM, and this function
 	/// will not try to protect you against that.
-	pub fn insert(&mut self, idx: u32, value: T) -> Option<T> {
-		let idx = idx as usize;
-		let result = if idx >= self.entries.len() {
-			// We need to grow the array, and add the new element at the end.
-			for _ in 0..(idx - self.entries.len()) {
-				// We can't use `extend(repeat(None)).take(n)`, because that
-				// would require `T` to implement `Clone`.
-				self.entries.push(None);
-			}
-			self.entries.push(Some(value));
-			debug_assert_eq!(idx + 1, self.entries.len());
-			self.len += 1;
-			None
-		} else {
-			// We're either replacing an existing element, or filling in a
-			// missing one.
-			let existing = self.entries[idx].take();
-			if existing.is_none() {
-				self.len += 1;
-			}
-			self.entries[idx] = Some(value);
-			existing
-		};
-		if mem::size_of::<usize>() > 4 {
-			debug_assert!(self.entries.len() <= (u32::max_value() as usize) + 1);
-		}
-		#[cfg(slow_assertions)]
-		debug_assert_eq!(self.len, self.slow_len());
-		result
-	}
+	pub fn insert(&mut self, idx: u32, value: T) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Remove an item if present and return it.
-	pub fn remove(&mut self, idx: u32) -> Option<T> {
-		let result = match self.entries.get_mut(idx as usize) {
-			Some(value @ &mut Some(_)) => {
-				self.len -= 1;
-				value.take()
-			},
-			Some(&mut None) | None => None,
-		};
-		#[cfg(slow_assertions)]
-		debug_assert_eq!(self.len, self.slow_len());
-		result
-	}
+	pub fn remove(&mut self, idx: u32) -> Option<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// The number of items in this map.
 	pub fn len(&self) -> usize {
@@ -114,9 +114,9 @@ impl<T> IndexMap<T> {
 	}
 
 	/// Is this map empty?
-	pub fn is_empty(&self) -> bool {
-		self.len == 0
-	}
+	pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
 	/// This function is only compiled when `--cfg slow_assertions` is enabled.
 	/// It computes the `len` value using a slow algorithm.
@@ -125,15 +125,15 @@ impl<T> IndexMap<T> {
 	/// We may want to remove it once the code is tested, or to put it behind
 	/// a feature flag named `slow_debug_checks`, or something like that.
 	#[cfg(slow_assertions)]
-	fn slow_len(&self) -> usize {
-		self.entries.iter().filter(|entry| entry.is_some()).count()
-	}
+	fn slow_len(&self) -> usize { unreachable!() 
+
+}
 
 	/// Create a non-consuming iterator over this `IndexMap`'s keys and values.
-	pub fn iter(&self) -> Iter<T> {
-		// Note that this does the right thing because we use `&self`.
-		self.into_iter()
-	}
+	pub fn iter(&self) -> Iter<T> { unreachable!() 
+
+
+}
 
 	/// Custom deserialization routine.
 	///
@@ -152,30 +152,30 @@ impl<T> IndexMap<T> {
 	where
 		R: io::Read,
 		F: Fn(u32, &mut R) -> Result<T, Error>,
-	{
-		let len: u32 = VarUint32::deserialize(rdr)?.into();
-		let mut map = IndexMap::with_capacity(len as usize);
-		let mut prev_idx = None;
-		for _ in 0..len {
-			let idx: u32 = VarUint32::deserialize(rdr)?.into();
-			if idx as usize >= max_entry_space {
-				return Err(Error::Other("index is larger than expected"))
-			}
-			match prev_idx {
-				Some(prev) if prev >= idx => {
-					// Supposedly these names must be "sorted by index", so
-					// let's try enforcing that and seeing what happens.
-					return Err(Error::Other("indices are out of order"))
-				},
-				_ => {
-					prev_idx = Some(idx);
-				},
-			}
-			let val = deserialize_value(idx, rdr)?;
-			map.insert(idx, val);
-		}
-		Ok(map)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Clone> Clone for IndexMap<T> {
@@ -185,17 +185,17 @@ impl<T: Clone> Clone for IndexMap<T> {
 }
 
 impl<T: PartialEq> PartialEq<IndexMap<T>> for IndexMap<T> {
-	fn eq(&self, other: &IndexMap<T>) -> bool {
-		if self.len() != other.len() {
-			// If the number of non-`None` entries is different, we can't match.
-			false
-		} else {
-			// This is tricky, because one `Vec` might have a bunch of empty
-			// entries at the end which we want to ignore.
-			let smallest_len = min(self.entries.len(), other.entries.len());
-			self.entries[0..smallest_len].eq(&other.entries[0..smallest_len])
-		}
-	}
+	fn eq(&self, other: &IndexMap<T>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Eq> Eq for IndexMap<T> {}
@@ -209,15 +209,15 @@ impl<T> FromIterator<(u32, T)> for IndexMap<T> {
 	fn from_iter<I>(iter: I) -> Self
 	where
 		I: IntoIterator<Item = (u32, T)>,
-	{
-		let iter = iter.into_iter();
-		let (lower, upper_opt) = iter.size_hint();
-		let mut map = IndexMap::with_capacity(upper_opt.unwrap_or(lower));
-		for (idx, value) in iter {
-			map.insert(idx, value);
-		}
-		map
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over an `IndexMap` which takes ownership of it.
@@ -230,9 +230,9 @@ pub struct IntoIter<T> {
 impl<T> Iterator for IntoIter<T> {
 	type Item = (u32, T);
 
-	fn size_hint(&self) -> (usize, Option<usize>) {
-		(self.remaining_len, Some(self.remaining_len))
-	}
+	fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
 	fn next(&mut self) -> Option<Self::Item> {
 		// Bail early if we know there are no more items. This also keeps us
@@ -273,37 +273,37 @@ pub struct Iter<'a, T: 'static> {
 impl<'a, T: 'static> Iterator for Iter<'a, T> {
 	type Item = (u32, &'a T);
 
-	fn size_hint(&self) -> (usize, Option<usize>) {
-		(self.remaining_len, Some(self.remaining_len))
-	}
+	fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-	fn next(&mut self) -> Option<Self::Item> {
-		// Bail early if we know there are no more items. This also keeps us
-		// from repeatedly calling `self.iter.next()` once it has been
-		// exhausted, which is not guaranteed to keep returning `None`.
-		if self.remaining_len == 0 {
-			return None
-		}
-		for value_opt in &mut self.iter {
-			let idx = self.next_idx;
-			self.next_idx += 1;
-			if let Some(ref value) = *value_opt {
-				self.remaining_len -= 1;
-				return Some((idx, value))
-			}
-		}
-		debug_assert_eq!(self.remaining_len, 0);
-		None
-	}
+}
+
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T: 'static> IntoIterator for &'a IndexMap<T> {
 	type Item = (u32, &'a T);
 	type IntoIter = Iter<'a, T>;
 
-	fn into_iter(self) -> Iter<'a, T> {
-		Iter { next_idx: 0, remaining_len: self.len, iter: self.entries.iter() }
-	}
+	fn into_iter(self) -> Iter<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T> Serialize for IndexMap<T>
@@ -331,11 +331,11 @@ where
 	/// Deserialize a map containing simple values that support `Deserialize`.
 	/// We will allocate an underlying array no larger than `max_entry_space` to
 	/// hold the data, so the maximum index must be less than `max_entry_space`.
-	pub fn deserialize<R: io::Read>(max_entry_space: usize, rdr: &mut R) -> Result<Self, Error> {
-		let deserialize_value: fn(u32, &mut R) -> Result<T, Error> =
-			|_idx, rdr| T::deserialize(rdr).map_err(Error::from);
-		Self::deserialize_with(max_entry_space, &deserialize_value, rdr)
-	}
+	pub fn deserialize<R: io::Read>(max_entry_space: usize, rdr: &mut R) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

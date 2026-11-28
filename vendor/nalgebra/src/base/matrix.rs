@@ -212,9 +212,9 @@ pub struct Matrix<T, R, C, S> {
 }
 
 impl<T, R: Dim, C: Dim, S: fmt::Debug> fmt::Debug for Matrix<T, R, C, S> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.data.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T, R, C, S> Default for Matrix<T, R, C, S>
@@ -224,12 +224,12 @@ where
     C: Dim,
     S: Default,
 {
-    fn default() -> Self {
-        Matrix {
-            data: Default::default(),
-            _phantoms: PhantomData,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -243,9 +243,9 @@ where
     fn serialize<Ser>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error>
     where
         Ser: Serializer,
-    {
-        self.data.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -259,38 +259,38 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        S::deserialize(deserializer).map(|x| Matrix {
-            data: x,
-            _phantoms: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "compare")]
 impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> matrixcompare_core::Matrix<T>
     for Matrix<T, R, C, S>
 {
-    fn rows(&self) -> usize {
-        self.nrows()
-    }
+    fn rows(&self) -> usize { unreachable!() 
 
-    fn cols(&self) -> usize {
-        self.ncols()
-    }
+}
 
-    fn access(&self) -> matrixcompare_core::Access<'_, T> {
-        matrixcompare_core::Access::Dense(self)
-    }
+    fn cols(&self) -> usize { unreachable!() 
+
+}
+
+    fn access(&self) -> matrixcompare_core::Access<'_, T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "compare")]
 impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> matrixcompare_core::DenseAccess<T>
     for Matrix<T, R, C, S>
 {
-    fn fetch_single(&self, row: usize, col: usize) -> T {
-        self.index((row, col)).clone()
-    }
+    fn fetch_single(&self, row: usize, col: usize) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -517,9 +517,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn as_ptr(&self) -> *const T {
-        self.data.ptr()
-    }
+    pub fn as_ptr(&self) -> *const T { unreachable!() 
+
+}
 
     /// Tests whether `self` and `rhs` are equal up to a given epsilon.
     ///
@@ -539,12 +539,12 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         SB: Storage<T, R2, C2>,
         T::Epsilon: Clone,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        assert!(self.shape() == other.shape());
-        self.iter()
-            .zip(other.iter())
-            .all(|(a, b)| a.relative_eq(b, eps.clone(), max_relative.clone()))
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether `self` and `rhs` are exactly equal.
     #[inline]
@@ -557,10 +557,10 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         SB: RawStorage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        assert!(self.shape() == other.shape());
-        self.iter().zip(other.iter()).all(|(a, b)| *a == *b)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Moves this matrix into one that owns its data.
     #[inline]
@@ -690,9 +690,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         SB: RawStorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, C2> + SameNumberOfColumns<C, R2>,
-    {
-        self.transpose_to_uninit(Init, out)
-    }
+    { unreachable!() 
+
+}
 
     /// Transposes `self`.
     #[inline]
@@ -752,9 +752,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         T: Scalar,
         OMatrix<T2, R, C>: SupersetOf<Self>,
         DefaultAllocator: Allocator<R, C>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Attempts to cast the components of `self` to another type.
     ///
@@ -770,9 +770,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         T: Scalar,
         Self: SupersetOf<OMatrix<T2, R, C>>,
         DefaultAllocator: Allocator<R, C>,
-    {
-        crate::try_convert(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Similar to `self.iter().fold(init, f)` except that `init` is replaced by a closure.
     ///
@@ -837,30 +837,30 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         S2: RawStorage<T2, R, C>,
         F: FnMut(T, T2) -> N3,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let (nrows, ncols) = self.shape_generic();
-        let mut res = Matrix::uninit(nrows, ncols);
+    { unreachable!() 
 
-        assert_eq!(
-            (nrows.value(), ncols.value()),
-            rhs.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
 
-        for j in 0..ncols.value() {
-            for i in 0..nrows.value() {
-                // Safety: all indices are in range.
-                unsafe {
-                    let a = self.data.get_unchecked(i, j).clone();
-                    let b = rhs.data.get_unchecked(i, j).clone();
-                    *res.data.get_unchecked_mut(i, j) = MaybeUninit::new(f(a, b))
-                }
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a matrix containing the result of `f` applied to each entries of `self` and
     /// `b`, and `c`.
@@ -881,36 +881,36 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         S3: RawStorage<N3, R, C>,
         F: FnMut(T, T2, N3) -> N4,
         DefaultAllocator: Allocator<R, C>,
-    {
-        let (nrows, ncols) = self.shape_generic();
-        let mut res = Matrix::uninit(nrows, ncols);
+    { unreachable!() 
 
-        assert_eq!(
-            (nrows.value(), ncols.value()),
-            b.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
-        assert_eq!(
-            (nrows.value(), ncols.value()),
-            c.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
 
-        for j in 0..ncols.value() {
-            for i in 0..nrows.value() {
-                // Safety: all indices are in range.
-                unsafe {
-                    let a = self.data.get_unchecked(i, j).clone();
-                    let b = b.data.get_unchecked(i, j).clone();
-                    let c = c.data.get_unchecked(i, j).clone();
-                    *res.data.get_unchecked_mut(i, j) = MaybeUninit::new(f(a, b, c))
-                }
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Folds a function `f` on each entry of `self`.
     #[inline]
@@ -918,23 +918,23 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn fold<Acc>(&self, init: Acc, mut f: impl FnMut(Acc, T) -> Acc) -> Acc
     where
         T: Scalar,
-    {
-        let (nrows, ncols) = self.shape_generic();
+    { unreachable!() 
 
-        let mut res = init;
 
-        for j in 0..ncols.value() {
-            for i in 0..nrows.value() {
-                // Safety: all indices are in range.
-                unsafe {
-                    let a = self.data.get_unchecked(i, j).clone();
-                    res = f(res, a)
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Folds a function `f` on each pairs of entries from `self` and `rhs`.
     #[inline]
@@ -952,29 +952,29 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         S2: RawStorage<T2, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        let (nrows, ncols) = self.shape_generic();
+    { unreachable!() 
 
-        let mut res = init;
 
-        assert_eq!(
-            (nrows.value(), ncols.value()),
-            rhs.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
 
-        for j in 0..ncols.value() {
-            for i in 0..nrows.value() {
-                unsafe {
-                    let a = self.data.get_unchecked(i, j).clone();
-                    let b = rhs.data.get_unchecked(i, j).clone();
-                    res = f(res, a, b)
-                }
-            }
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Applies a closure `f` to modify each component of `self`.
     #[inline]
@@ -1048,31 +1048,31 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
         S3: RawStorage<N3, R3, C3>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        let (nrows, ncols) = self.shape();
+    { unreachable!() 
 
-        assert_eq!(
-            (nrows, ncols),
-            b.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
-        assert_eq!(
-            (nrows, ncols),
-            c.shape(),
-            "Matrix simultaneous traversal error: dimension mismatch."
-        );
 
-        for j in 0..ncols {
-            for i in 0..nrows {
-                unsafe {
-                    let e = self.data.get_unchecked_mut(i, j);
-                    let b = b.get_unchecked((i, j)).clone();
-                    let c = c.get_unchecked((i, j)).clone();
-                    f(e, b, c)
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// # Iteration on components, rows, and columns
@@ -1126,9 +1126,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     /// }
     /// ```
     #[inline]
-    pub fn column_iter(&self) -> ColumnIter<'_, T, R, C, S> {
-        ColumnIter::new(self)
-    }
+    pub fn column_iter(&self) -> ColumnIter<'_, T, R, C, S> { unreachable!() 
+
+}
 
     /// Mutably iterates through this matrix coordinates.
     #[inline]
@@ -1158,9 +1158,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn row_iter_mut(&mut self) -> RowIterMut<'_, T, R, C, S>
     where
         S: RawStorageMut<T, R, C>,
-    {
-        RowIterMut::new(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Mutably iterates through this matrix columns.
     ///
@@ -1181,9 +1181,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn column_iter_mut(&mut self) -> ColumnIterMut<'_, T, R, C, S>
     where
         S: RawStorageMut<T, R, C>,
-    {
-        ColumnIterMut::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
@@ -1192,9 +1192,9 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     /// If the matrix is not empty, this pointer is guaranteed to be aligned
     /// and non-null.
     #[inline]
-    pub fn as_mut_ptr(&mut self) -> *mut T {
-        self.data.ptr_mut()
-    }
+    pub fn as_mut_ptr(&mut self) -> *mut T { unreachable!() 
+
+}
 
     /// Swaps two entries without bound-checking.
     ///
@@ -1210,18 +1210,18 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
 
     /// Swaps two entries.
     #[inline]
-    pub fn swap(&mut self, row_cols1: (usize, usize), row_cols2: (usize, usize)) {
-        let (nrows, ncols) = self.shape();
-        assert!(
-            row_cols1.0 < nrows && row_cols1.1 < ncols,
-            "Matrix elements swap index out of bounds."
-        );
-        assert!(
-            row_cols2.0 < nrows && row_cols2.1 < ncols,
-            "Matrix elements swap index out of bounds."
-        );
-        unsafe { self.swap_unchecked(row_cols1, row_cols2) }
-    }
+    pub fn swap(&mut self, row_cols1: (usize, usize), row_cols2: (usize, usize)) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fills this matrix with the content of a slice. Both must hold the same number of elements.
     ///
@@ -1230,22 +1230,22 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     pub fn copy_from_slice(&mut self, slice: &[T])
     where
         T: Scalar,
-    {
-        let (nrows, ncols) = self.shape();
+    { unreachable!() 
 
-        assert!(
-            nrows * ncols == slice.len(),
-            "The slice must contain the same number of elements as the matrix."
-        );
 
-        for j in 0..ncols {
-            for i in 0..nrows {
-                unsafe {
-                    *self.get_unchecked_mut((i, j)) = slice.get_unchecked(i + j * nrows).clone();
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fills this matrix with the content of another one. Both must have the same shape.
     #[inline]
@@ -1256,20 +1256,20 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
         C2: Dim,
         SB: RawStorage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        assert!(
-            self.shape() == other.shape(),
-            "Unable to copy from a matrix with a different shape."
-        );
+    { unreachable!() 
 
-        for j in 0..self.ncols() {
-            for i in 0..self.nrows() {
-                unsafe {
-                    *self.get_unchecked_mut((i, j)) = other.get_unchecked((i, j)).clone();
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Fills this matrix with the content of the transpose another one.
     #[inline]
@@ -1299,10 +1299,10 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
     // TODO: rename `apply` to `apply_mut` and `apply_into` to `apply`?
     /// Returns `self` with each of its components replaced by the result of a closure `f` applied on it.
     #[inline]
-    pub fn apply_into<F: FnMut(&mut T)>(mut self, f: F) -> Self {
-        self.apply(f);
-        self
-    }
+    pub fn apply_into<F: FnMut(&mut T)>(mut self, f: F) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<T, D: Dim, S: RawStorage<T, D>> Vector<T, D, S> {
@@ -1344,9 +1344,9 @@ impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C> + IsContiguous> Matrix<T, R, C, S
 impl<T, R: Dim, C: Dim, S: RawStorage<T, R, C> + IsContiguous> AsRef<[T]> for Matrix<T, R, C, S> {
     /// Extracts a slice containing the entire matrix entries ordered column-by-columns.
     #[inline]
-    fn as_ref(&self) -> &[T] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C> + IsContiguous> Matrix<T, R, C, S> {
@@ -1361,20 +1361,20 @@ impl<T, R: Dim, C: Dim, S: RawStorageMut<T, R, C> + IsContiguous> Matrix<T, R, C
 
 impl<T: Scalar, D: Dim, S: RawStorageMut<T, D, D>> Matrix<T, D, D, S> {
     /// Transposes the square matrix `self` in-place.
-    pub fn transpose_mut(&mut self) {
-        assert!(
-            self.is_square(),
-            "Unable to transpose a non-square matrix in-place."
-        );
+    pub fn transpose_mut(&mut self) { unreachable!() 
 
-        let dim = self.shape().0;
 
-        for i in 1..dim {
-            for j in 0..i {
-                unsafe { self.swap_unchecked((i, j), (j, i)) }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
@@ -1419,9 +1419,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
         C2: Dim,
         SB: RawStorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, C2> + SameNumberOfColumns<C, R2>,
-    {
-        self.adjoint_to_uninit(Init, out)
-    }
+    { unreachable!() 
+
+}
 
     /// The adjoint (aka. conjugate-transpose) of `self`.
     #[inline]
@@ -1448,9 +1448,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
         C2: Dim,
         SB: RawStorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, C2> + SameNumberOfColumns<C, R2>,
-    {
-        self.adjoint_to(out)
-    }
+    { unreachable!() 
+
+}
 
     /// The conjugate transposition of `self`.
     #[deprecated(note = "Renamed `self.adjoint()`.")]
@@ -1458,9 +1458,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
     pub fn conjugate_transpose(&self) -> OMatrix<T, C, R>
     where
         DefaultAllocator: Allocator<C, R>,
-    {
-        self.adjoint()
-    }
+    { unreachable!() 
+
+}
 
     /// The conjugate of `self`.
     #[inline]
@@ -1468,9 +1468,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
     pub fn conjugate(&self) -> OMatrix<T, R, C>
     where
         DefaultAllocator: Allocator<R, C>,
-    {
-        self.map(|e| e.simd_conjugate())
-    }
+    { unreachable!() 
+
+}
 
     /// Divides each component of the complex matrix `self` by the given real.
     #[inline]
@@ -1478,9 +1478,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
     pub fn unscale(&self, real: T::SimdRealField) -> OMatrix<T, R, C>
     where
         DefaultAllocator: Allocator<R, C>,
-    {
-        self.map(|e| e.simd_unscale(real.clone()))
-    }
+    { unreachable!() 
+
+}
 
     /// Multiplies each component of the complex matrix `self` by the given real.
     #[inline]
@@ -1488,9 +1488,9 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C
     pub fn scale(&self, real: T::SimdRealField) -> OMatrix<T, R, C>
     where
         DefaultAllocator: Allocator<R, C>,
-    {
-        self.map(|e| e.simd_scale(real.clone()))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R, C, S> {
@@ -1516,37 +1516,37 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> Matrix<T, R
 impl<T: SimdComplexField, D: Dim, S: RawStorageMut<T, D, D>> Matrix<T, D, D, S> {
     /// Sets `self` to its adjoint.
     #[deprecated(note = "Renamed to `self.adjoint_mut()`.")]
-    pub fn conjugate_transform_mut(&mut self) {
-        self.adjoint_mut()
-    }
+    pub fn conjugate_transform_mut(&mut self) { unreachable!() 
+
+}
 
     /// Sets `self` to its adjoint (aka. conjugate-transpose).
-    pub fn adjoint_mut(&mut self) {
-        assert!(
-            self.is_square(),
-            "Unable to transpose a non-square matrix in-place."
-        );
+    pub fn adjoint_mut(&mut self) { unreachable!() 
 
-        let dim = self.shape().0;
 
-        for i in 0..dim {
-            for j in 0..i {
-                unsafe {
-                    let ref_ij = self.get_unchecked((i, j)).clone();
-                    let ref_ji = self.get_unchecked((j, i)).clone();
-                    let conj_ij = ref_ij.simd_conjugate();
-                    let conj_ji = ref_ji.simd_conjugate();
-                    *self.get_unchecked_mut((i, j)) = conj_ji;
-                    *self.get_unchecked_mut((j, i)) = conj_ij;
-                }
-            }
 
-            {
-                let diag = unsafe { self.get_unchecked_mut((i, i)) };
-                *diag = diag.clone().simd_conjugate();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar, D: Dim, S: RawStorage<T, D, D>> SquareMatrix<T, D, S> {
@@ -1556,9 +1556,9 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D, D>> SquareMatrix<T, D, S> {
     pub fn diagonal(&self) -> OVector<T, D>
     where
         DefaultAllocator: Allocator<D>,
-    {
-        self.map_diagonal(|e| e)
-    }
+    { unreachable!() 
+
+}
 
     /// Apply the given function to this matrix's diagonal and returns it.
     ///
@@ -1595,21 +1595,21 @@ impl<T: Scalar, D: Dim, S: RawStorage<T, D, D>> SquareMatrix<T, D, S> {
     pub fn trace(&self) -> T
     where
         T: Scalar + Zero + ClosedAddAssign,
-    {
-        assert!(
-            self.is_square(),
-            "Cannot compute the trace of non-square matrix."
-        );
+    { unreachable!() 
 
-        let dim = self.shape_generic().0;
-        let mut res = T::zero();
 
-        for i in 0..dim.value() {
-            res += unsafe { self.get_unchecked((i, i)).clone() };
-        }
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
@@ -1619,16 +1619,16 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
     pub fn symmetric_part(&self) -> OMatrix<T, D, D>
     where
         DefaultAllocator: Allocator<D, D>,
-    {
-        assert!(
-            self.is_square(),
-            "Cannot compute the symmetric part of a non-square matrix."
-        );
-        let mut tr = self.transpose();
-        tr += self;
-        tr *= crate::convert::<_, T>(0.5);
-        tr
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// The hermitian part of `self`, i.e., `0.5 * (self + self.adjoint())`.
     #[inline]
@@ -1636,17 +1636,17 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
     pub fn hermitian_part(&self) -> OMatrix<T, D, D>
     where
         DefaultAllocator: Allocator<D, D>,
-    {
-        assert!(
-            self.is_square(),
-            "Cannot compute the hermitian part of a non-square matrix."
-        );
+    { unreachable!() 
 
-        let mut tr = self.adjoint();
-        tr += self;
-        tr *= crate::convert::<_, T>(0.5);
-        tr
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + Zero + One, D: DimAdd<U1> + IsNotStaticOne, S: RawStorage<T, D, D>>
@@ -1659,17 +1659,17 @@ impl<T: Scalar + Zero + One, D: DimAdd<U1> + IsNotStaticOne, S: RawStorage<T, D,
     pub fn to_homogeneous(&self) -> OMatrix<T, DimSum<D, U1>, DimSum<D, U1>>
     where
         DefaultAllocator: Allocator<DimSum<D, U1>, DimSum<D, U1>>,
-    {
-        assert!(
-            self.is_square(),
-            "Only square matrices can currently be transformed to homogeneous coordinates."
-        );
-        let dim = DimSum::<D, U1>::from_usize(self.nrows() + 1);
-        let mut res = OMatrix::identity_generic(dim, dim);
-        res.generic_view_mut::<D, D>((0, 0), self.shape_generic())
-            .copy_from(self);
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + Zero, D: DimAdd<U1>, S: RawStorage<T, D>> Vector<T, D, S> {
@@ -1680,9 +1680,9 @@ impl<T: Scalar + Zero, D: DimAdd<U1>, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn to_homogeneous(&self) -> OVector<T, DimSum<D, U1>>
     where
         DefaultAllocator: Allocator<DimSum<D, U1>>,
-    {
-        self.push(T::zero())
-    }
+    { unreachable!() 
+
+}
 
     /// Constructs a vector from coordinates in projective space, i.e., removes a `0` at the end of
     /// `self`. Returns `None` if this last component is not zero.
@@ -1691,14 +1691,14 @@ impl<T: Scalar + Zero, D: DimAdd<U1>, S: RawStorage<T, D>> Vector<T, D, S> {
     where
         SB: RawStorage<T, DimSum<D, U1>>,
         DefaultAllocator: Allocator<D>,
-    {
-        if v[v.len() - 1].is_zero() {
-            let nrows = D::from_usize(v.len() - 1);
-            Some(v.generic_view((0, 0), (nrows, Const::<1>)).into_owned())
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar, D: DimAdd<U1>, S: RawStorage<T, D>> Vector<T, D, S> {
@@ -1708,19 +1708,19 @@ impl<T: Scalar, D: DimAdd<U1>, S: RawStorage<T, D>> Vector<T, D, S> {
     pub fn push(&self, element: T) -> OVector<T, DimSum<D, U1>>
     where
         DefaultAllocator: Allocator<DimSum<D, U1>>,
-    {
-        let len = self.len();
-        let hnrows = DimSum::<D, U1>::from_usize(len + 1);
-        let mut res = Matrix::uninit(hnrows, Const::<1>);
-        // This is basically a copy_from except that we warp the copied
-        // values into MaybeUninit.
-        res.generic_view_mut((0, 0), self.shape_generic())
-            .zip_apply(self, |out, e| *out = MaybeUninit::new(e));
-        res[(len, 0)] = MaybeUninit::new(element);
+    { unreachable!() 
 
-        // Safety: res has been fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> AbsDiffEq for Matrix<T, R, C, S>
@@ -1732,16 +1732,16 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.iter()
-            .zip(other.iter())
-            .all(|(a, b)| a.abs_diff_eq(b, epsilon.clone()))
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> RelativeEq for Matrix<T, R, C, S>
@@ -1751,9 +1751,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -1761,9 +1761,9 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.relative_eq(other, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> UlpsEq for Matrix<T, R, C, S>
@@ -1773,17 +1773,17 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        assert!(self.shape() == other.shape());
-        self.iter()
-            .zip(other.iter())
-            .all(|(a, b)| a.ulps_eq(b, epsilon.clone(), max_ulps))
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> PartialOrd for Matrix<T, R, C, S>
@@ -1792,90 +1792,90 @@ where
     S: RawStorage<T, R, C>,
 {
     #[inline]
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        if self.shape() != other.shape() {
-            return None;
-        }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
 
-        if self.nrows() == 0 || self.ncols() == 0 {
-            return Some(Ordering::Equal);
-        }
 
-        let mut first_ord = unsafe {
-            self.data
-                .get_unchecked_linear(0)
-                .partial_cmp(other.data.get_unchecked_linear(0))
-        };
 
-        if let Some(first_ord) = first_ord.as_mut() {
-            let mut it = self.iter().zip(other.iter());
-            let _ = it.next(); // Drop the first elements (we already tested it).
 
-            for (left, right) in it {
-                if let Some(ord) = left.partial_cmp(right) {
-                    match ord {
-                        Ordering::Equal => { /* Does not change anything. */ }
-                        Ordering::Less => {
-                            if *first_ord == Ordering::Greater {
-                                return None;
-                            }
-                            *first_ord = ord
-                        }
-                        Ordering::Greater => {
-                            if *first_ord == Ordering::Less {
-                                return None;
-                            }
-                            *first_ord = ord
-                        }
-                    }
-                } else {
-                    return None;
-                }
-            }
-        }
 
-        first_ord
-    }
 
-    #[inline]
-    fn lt(&self, right: &Self) -> bool {
-        assert_eq!(
-            self.shape(),
-            right.shape(),
-            "Matrix comparison error: dimensions mismatch."
-        );
-        self.iter().zip(right.iter()).all(|(a, b)| a.lt(b))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn le(&self, right: &Self) -> bool {
-        assert_eq!(
-            self.shape(),
-            right.shape(),
-            "Matrix comparison error: dimensions mismatch."
-        );
-        self.iter().zip(right.iter()).all(|(a, b)| a.le(b))
-    }
+    fn lt(&self, right: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn gt(&self, right: &Self) -> bool {
-        assert_eq!(
-            self.shape(),
-            right.shape(),
-            "Matrix comparison error: dimensions mismatch."
-        );
-        self.iter().zip(right.iter()).all(|(a, b)| a.gt(b))
-    }
+    fn le(&self, right: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     #[inline]
-    fn ge(&self, right: &Self) -> bool {
-        assert_eq!(
-            self.shape(),
-            right.shape(),
-            "Matrix comparison error: dimensions mismatch."
-        );
-        self.iter().zip(right.iter()).all(|(a, b)| a.ge(b))
-    }
+    fn gt(&self, right: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
+
+    #[inline]
+    fn ge(&self, right: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> Eq for Matrix<T, R, C, S>
@@ -1896,9 +1896,9 @@ where
     S2: RawStorage<T, R2, C2>,
 {
     #[inline]
-    fn eq(&self, right: &Matrix<T, R2, C2, S2>) -> bool {
-        self.shape() == right.shape() && self.iter().zip(right.iter()).all(|(l, r)| l == r)
-    }
+    fn eq(&self, right: &Matrix<T, R2, C2, S2>) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! impl_fmt {
@@ -2029,28 +2029,28 @@ impl<
             + SameNumberOfColumns<C, U1>
             + SameNumberOfRows<R2, U2>
             + SameNumberOfColumns<C2, U1>,
-    {
-        let shape = self.shape();
-        assert_eq!(
-            shape,
-            b.shape(),
-            "2D vector perpendicular product dimension mismatch."
-        );
-        assert_eq!(
-            shape,
-            (2, 1),
-            "2D perpendicular product requires (2, 1) vectors {:?}",
-            shape
-        );
+    { unreachable!() 
 
-        // SAFETY: assertion above ensures correct shape
-        let ax = unsafe { self.get_unchecked((0, 0)).clone() };
-        let ay = unsafe { self.get_unchecked((1, 0)).clone() };
-        let bx = unsafe { b.get_unchecked((0, 0)).clone() };
-        let by = unsafe { b.get_unchecked((1, 0)).clone() };
 
-        ax * by - ay * bx
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TODO: use specialization instead of an assertion.
     /// The 3D cross product between two vectors.
@@ -2066,80 +2066,80 @@ impl<
         SB: RawStorage<T, R2, C2>,
         DefaultAllocator: SameShapeAllocator<R, C, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R, R2> + SameNumberOfColumns<C, C2>,
-    {
-        let shape = self.shape();
-        assert_eq!(shape, b.shape(), "Vector cross product dimension mismatch.");
-        assert!(
-            shape == (3, 1) || shape == (1, 3),
-            "Vector cross product dimension mismatch: must be (3, 1) or (1, 3) but found {:?}.",
-            shape
-        );
+    { unreachable!() 
 
-        if shape.0 == 3 {
-            unsafe {
-                let mut res = Matrix::uninit(Dim::from_usize(3), Dim::from_usize(1));
 
-                let ax = self.get_unchecked((0, 0));
-                let ay = self.get_unchecked((1, 0));
-                let az = self.get_unchecked((2, 0));
 
-                let bx = b.get_unchecked((0, 0));
-                let by = b.get_unchecked((1, 0));
-                let bz = b.get_unchecked((2, 0));
 
-                *res.get_unchecked_mut((0, 0)) =
-                    MaybeUninit::new(ay.clone() * bz.clone() - az.clone() * by.clone());
-                *res.get_unchecked_mut((1, 0)) =
-                    MaybeUninit::new(az.clone() * bx.clone() - ax.clone() * bz.clone());
-                *res.get_unchecked_mut((2, 0)) =
-                    MaybeUninit::new(ax.clone() * by.clone() - ay.clone() * bx.clone());
 
-                // Safety: res is now fully initialized.
-                res.assume_init()
-            }
-        } else {
-            unsafe {
-                let mut res = Matrix::uninit(Dim::from_usize(1), Dim::from_usize(3));
 
-                let ax = self.get_unchecked((0, 0));
-                let ay = self.get_unchecked((0, 1));
-                let az = self.get_unchecked((0, 2));
 
-                let bx = b.get_unchecked((0, 0));
-                let by = b.get_unchecked((0, 1));
-                let bz = b.get_unchecked((0, 2));
 
-                *res.get_unchecked_mut((0, 0)) =
-                    MaybeUninit::new(ay.clone() * bz.clone() - az.clone() * by.clone());
-                *res.get_unchecked_mut((0, 1)) =
-                    MaybeUninit::new(az.clone() * bx.clone() - ax.clone() * bz.clone());
-                *res.get_unchecked_mut((0, 2)) =
-                    MaybeUninit::new(ax.clone() * by.clone() - ay.clone() * bx.clone());
 
-                // Safety: res is now fully initialized.
-                res.assume_init()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Scalar + Field, S: RawStorage<T, U3>> Vector<T, U3, S> {
     /// Computes the matrix `M` such that for all vector `v` we have `M * v == self.cross(&v)`.
     #[inline]
     #[must_use]
-    pub fn cross_matrix(&self) -> OMatrix<T, U3, U3> {
-        OMatrix::<T, U3, U3>::new(
-            T::zero(),
-            -self[2].clone(),
-            self[1].clone(),
-            self[2].clone(),
-            T::zero(),
-            -self[0].clone(),
-            -self[1].clone(),
-            self[0].clone(),
-            T::zero(),
-        )
-    }
+    pub fn cross_matrix(&self) -> OMatrix<T, U3, U3> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S> {
@@ -2150,19 +2150,19 @@ impl<T: SimdComplexField, R: Dim, C: Dim, S: Storage<T, R, C>> Matrix<T, R, C, S
     where
         SB: Storage<T, R2, C2>,
         ShapeConstraint: DimEq<R, R2> + DimEq<C, C2>,
-    {
-        let prod = self.dotc(other);
-        let n1 = self.norm();
-        let n2 = other.norm();
+    { unreachable!() 
 
-        if n1.is_zero() || n2.is_zero() {
-            T::SimdRealField::zero()
-        } else {
-            let cang = prod.simd_real() / (n1 * n2);
-            cang.simd_clamp(-T::SimdRealField::one(), T::SimdRealField::one())
-                .simd_acos()
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> AbsDiffEq for Unit<Matrix<T, R, C, S>>
@@ -2174,14 +2174,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.as_ref().abs_diff_eq(other.as_ref(), epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> RelativeEq for Unit<Matrix<T, R, C, S>>
@@ -2191,9 +2191,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -2201,10 +2201,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.as_ref()
-            .relative_eq(other.as_ref(), epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T, R: Dim, C: Dim, S> UlpsEq for Unit<Matrix<T, R, C, S>>
@@ -2214,14 +2214,14 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.as_ref().ulps_eq(other.as_ref(), epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, R, C, S> Hash for Matrix<T, R, C, S>
@@ -2231,18 +2231,18 @@ where
     C: Dim,
     S: RawStorage<T, R, C>,
 {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let (nrows, ncols) = self.shape();
-        (nrows, ncols).hash(state);
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
 
-        for j in 0..ncols {
-            for i in 0..nrows {
-                unsafe {
-                    self.get_unchecked((i, j)).hash(state);
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, D, S> Unit<Vector<T, D, S>>
@@ -2265,9 +2265,9 @@ where
         T: Scalar,
         OVector<T2, D>: SupersetOf<Vector<T, D, S>>,
         DefaultAllocator: Allocator<D, U1>,
-    {
-        Unit::new_unchecked(crate::convert_ref(self.as_ref()))
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, S> Matrix<T, U1, U1, S>
@@ -2291,9 +2291,9 @@ where
     /// let v = Vector3::new(0., 0., 1.);
     /// let inner_product = (v * v.transpose()).item(); // Typo, does not compile.
     ///```
-    pub fn as_scalar(&self) -> &T {
-        &self[(0, 0)]
-    }
+    pub fn as_scalar(&self) -> &T { unreachable!() 
+
+}
     /// Get a mutable reference to the single element in this matrix
     ///
     /// As opposed to indexing, using this provides type-safety
@@ -2316,9 +2316,9 @@ where
     pub fn as_scalar_mut(&mut self) -> &mut T
     where
         S: RawStorageMut<T, U1>,
-    {
-        &mut self[(0, 0)]
-    }
+    { unreachable!() 
+
+}
     /// Convert this 1x1 matrix by reference into a scalar.
     ///
     /// As opposed to indexing, using this provides type-safety
@@ -2339,9 +2339,9 @@ where
     pub fn to_scalar(&self) -> T
     where
         T: Clone,
-    {
-        self.as_scalar().clone()
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T> super::alias::Matrix1<T> {
@@ -2363,8 +2363,8 @@ impl<T> super::alias::Matrix1<T> {
     /// let v = Vector3::new(0., 0., 1.);
     /// let mut inner_product: f32 = (v * v.transpose()).into_scalar();
     ///```
-    pub fn into_scalar(self) -> T {
-        let [[scalar]] = self.data.0;
-        scalar
-    }
+    pub fn into_scalar(self) -> T { unreachable!() 
+
+
+}
 }

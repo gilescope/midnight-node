@@ -220,9 +220,9 @@ impl UnicodeWidthChar for char {
 
     #[cfg(feature = "cjk")]
     #[inline]
-    fn width_cjk(self) -> Option<usize> {
-        tables::single_char_width_cjk(self)
-    }
+    fn width_cjk(self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 /// Methods for determining displayed width of Unicode strings.
@@ -253,7 +253,7 @@ impl UnicodeWidthStr for str {
 
     #[cfg(feature = "cjk")]
     #[inline]
-    fn width_cjk(&self) -> usize {
-        tables::str_width_cjk(self)
-    }
+    fn width_cjk(&self) -> usize { unreachable!() 
+
+}
 }

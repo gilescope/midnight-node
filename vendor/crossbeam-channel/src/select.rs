@@ -43,13 +43,13 @@ impl Operation {
     /// reference should point to a variable that is specific to the thread and the operation,
     /// and is alive for the entire duration of select or blocking operation.
     #[inline]
-    pub fn hook<T>(r: &mut T) -> Operation {
-        let val = r as *mut T as usize;
-        // Make sure that the pointer address doesn't equal the numerical representation of
-        // `Selected::{Waiting, Aborted, Disconnected}`.
-        assert!(val > 2);
-        Operation(val)
-    }
+    pub fn hook<T>(r: &mut T) -> Operation { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Current state of a select or a blocking operation.
@@ -124,37 +124,37 @@ pub trait SelectHandle {
 }
 
 impl<T: SelectHandle> SelectHandle for &T {
-    fn try_select(&self, token: &mut Token) -> bool {
-        (**self).try_select(token)
-    }
+    fn try_select(&self, token: &mut Token) -> bool { unreachable!() 
 
-    fn deadline(&self) -> Option<Instant> {
-        (**self).deadline()
-    }
+}
 
-    fn register(&self, oper: Operation, cx: &Context) -> bool {
-        (**self).register(oper, cx)
-    }
+    fn deadline(&self) -> Option<Instant> { unreachable!() 
 
-    fn unregister(&self, oper: Operation) {
-        (**self).unregister(oper);
-    }
+}
 
-    fn accept(&self, token: &mut Token, cx: &Context) -> bool {
-        (**self).accept(token, cx)
-    }
+    fn register(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
 
-    fn is_ready(&self) -> bool {
-        (**self).is_ready()
-    }
+}
 
-    fn watch(&self, oper: Operation, cx: &Context) -> bool {
-        (**self).watch(oper, cx)
-    }
+    fn unregister(&self, oper: Operation) { unreachable!() 
 
-    fn unwatch(&self, oper: Operation) {
-        (**self).unwatch(oper)
-    }
+}
+
+    fn accept(&self, token: &mut Token, cx: &Context) -> bool { unreachable!() 
+
+}
+
+    fn is_ready(&self) -> bool { unreachable!() 
+
+}
+
+    fn watch(&self, oper: Operation, cx: &Context) -> bool { unreachable!() 
+
+}
+
+    fn unwatch(&self, oper: Operation) { unreachable!() 
+
+}
 }
 
 /// Determines when a select operation should time out.
@@ -178,150 +178,150 @@ fn run_select(
     handles: &mut [(&dyn SelectHandle, usize, *const u8)],
     timeout: Timeout,
     is_biased: bool,
-) -> Option<(Token, usize, *const u8)> {
-    if handles.is_empty() {
-        // Wait until the timeout and return.
-        match timeout {
-            Timeout::Now => return None,
-            Timeout::Never => {
-                utils::sleep_until(None);
-                unreachable!();
-            }
-            Timeout::At(when) => {
-                utils::sleep_until(Some(when));
-                return None;
-            }
-        }
-    }
+) -> Option<(Token, usize, *const u8)> { unreachable!() 
 
-    if !is_biased {
-        // Shuffle the operations for fairness.
-        utils::shuffle(handles);
-    }
 
-    // Create a token, which serves as a temporary variable that gets initialized in this function
-    // and is later used by a call to `channel::read()` or `channel::write()` that completes the
-    // selected operation.
-    let mut token = Token::default();
 
-    // Try selecting one of the operations without blocking.
-    for &(handle, i, ptr) in handles.iter() {
-        if handle.try_select(&mut token) {
-            return Some((token, i, ptr));
-        }
-    }
 
-    loop {
-        // Prepare for blocking.
-        let res = Context::with(|cx| {
-            let mut sel = Selected::Waiting;
-            let mut registered_count = 0;
-            let mut index_ready = None;
 
-            if let Timeout::Now = timeout {
-                cx.try_select(Selected::Aborted).unwrap();
-            }
 
-            // Register all operations.
-            for (handle, i, _) in handles.iter_mut() {
-                registered_count += 1;
 
-                // If registration returns `false`, that means the operation has just become ready.
-                if handle.register(Operation::hook::<&dyn SelectHandle>(handle), cx) {
-                    // Try aborting select.
-                    sel = match cx.try_select(Selected::Aborted) {
-                        Ok(()) => {
-                            index_ready = Some(*i);
-                            Selected::Aborted
-                        }
-                        Err(s) => s,
-                    };
-                    break;
-                }
 
-                // If another thread has already selected one of the operations, stop registration.
-                sel = cx.selected();
-                if sel != Selected::Waiting {
-                    break;
-                }
-            }
 
-            if sel == Selected::Waiting {
-                // Check with each operation for how long we're allowed to block, and compute the
-                // earliest deadline.
-                let mut deadline: Option<Instant> = match timeout {
-                    Timeout::Now => return None,
-                    Timeout::Never => None,
-                    Timeout::At(when) => Some(when),
-                };
-                for &(handle, _, _) in handles.iter() {
-                    if let Some(x) = handle.deadline() {
-                        deadline = deadline.map(|y| x.min(y)).or(Some(x));
-                    }
-                }
 
-                // Block the current thread.
-                sel = cx.wait_until(deadline);
-            }
 
-            // Unregister all registered operations.
-            for (handle, _, _) in handles.iter_mut().take(registered_count) {
-                handle.unregister(Operation::hook::<&dyn SelectHandle>(handle));
-            }
 
-            match sel {
-                Selected::Waiting => unreachable!(),
-                Selected::Aborted => {
-                    // If an operation became ready during registration, try selecting it.
-                    if let Some(index_ready) = index_ready {
-                        for &(handle, i, ptr) in handles.iter() {
-                            if i == index_ready && handle.try_select(&mut token) {
-                                return Some((i, ptr));
-                            }
-                        }
-                    }
-                }
-                Selected::Disconnected => {}
-                Selected::Operation(_) => {
-                    // Find the selected operation.
-                    for (handle, i, ptr) in handles.iter_mut() {
-                        // Is this the selected operation?
-                        if sel == Selected::Operation(Operation::hook::<&dyn SelectHandle>(handle))
-                        {
-                            // Try selecting this operation.
-                            if handle.accept(&mut token, cx) {
-                                return Some((*i, *ptr));
-                            }
-                        }
-                    }
-                }
-            }
 
-            None
-        });
 
-        // Return if an operation was selected.
-        if let Some((i, ptr)) = res {
-            return Some((token, i, ptr));
-        }
 
-        // Try selecting one of the operations without blocking.
-        for &(handle, i, ptr) in handles.iter() {
-            if handle.try_select(&mut token) {
-                return Some((token, i, ptr));
-            }
-        }
 
-        match timeout {
-            Timeout::Now => return None,
-            Timeout::Never => {}
-            Timeout::At(when) => {
-                if Instant::now() >= when {
-                    return None;
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Runs until one of the operations becomes ready, potentially blocking the current thread.
@@ -329,126 +329,126 @@ fn run_ready(
     handles: &mut [(&dyn SelectHandle, usize, *const u8)],
     timeout: Timeout,
     is_biased: bool,
-) -> Option<usize> {
-    if handles.is_empty() {
-        // Wait until the timeout and return.
-        match timeout {
-            Timeout::Now => return None,
-            Timeout::Never => {
-                utils::sleep_until(None);
-                unreachable!();
-            }
-            Timeout::At(when) => {
-                utils::sleep_until(Some(when));
-                return None;
-            }
-        }
-    }
+) -> Option<usize> { unreachable!() 
 
-    if !is_biased {
-        // Shuffle the operations for fairness.
-        utils::shuffle(handles);
-    }
 
-    loop {
-        let backoff = Backoff::new();
-        loop {
-            // Check operations for readiness.
-            for &(handle, i, _) in handles.iter() {
-                if handle.is_ready() {
-                    return Some(i);
-                }
-            }
 
-            if backoff.is_completed() {
-                break;
-            } else {
-                backoff.snooze();
-            }
-        }
 
-        // Check for timeout.
-        match timeout {
-            Timeout::Now => return None,
-            Timeout::Never => {}
-            Timeout::At(when) => {
-                if Instant::now() >= when {
-                    return None;
-                }
-            }
-        }
 
-        // Prepare for blocking.
-        let res = Context::with(|cx| {
-            let mut sel = Selected::Waiting;
-            let mut registered_count = 0;
 
-            // Begin watching all operations.
-            for (handle, _, _) in handles.iter_mut() {
-                registered_count += 1;
-                let oper = Operation::hook::<&dyn SelectHandle>(handle);
 
-                // If registration returns `false`, that means the operation has just become ready.
-                if handle.watch(oper, cx) {
-                    sel = match cx.try_select(Selected::Operation(oper)) {
-                        Ok(()) => Selected::Operation(oper),
-                        Err(s) => s,
-                    };
-                    break;
-                }
 
-                // If another thread has already chosen one of the operations, stop registration.
-                sel = cx.selected();
-                if sel != Selected::Waiting {
-                    break;
-                }
-            }
 
-            if sel == Selected::Waiting {
-                // Check with each operation for how long we're allowed to block, and compute the
-                // earliest deadline.
-                let mut deadline: Option<Instant> = match timeout {
-                    Timeout::Now => unreachable!(),
-                    Timeout::Never => None,
-                    Timeout::At(when) => Some(when),
-                };
-                for &(handle, _, _) in handles.iter() {
-                    if let Some(x) = handle.deadline() {
-                        deadline = deadline.map(|y| x.min(y)).or(Some(x));
-                    }
-                }
 
-                // Block the current thread.
-                sel = cx.wait_until(deadline);
-            }
 
-            // Unwatch all operations.
-            for (handle, _, _) in handles.iter_mut().take(registered_count) {
-                handle.unwatch(Operation::hook::<&dyn SelectHandle>(handle));
-            }
 
-            match sel {
-                Selected::Waiting => unreachable!(),
-                Selected::Aborted => {}
-                Selected::Disconnected => {}
-                Selected::Operation(_) => {
-                    for (handle, i, _) in handles.iter_mut() {
-                        let oper = Operation::hook::<&dyn SelectHandle>(handle);
-                        if sel == Selected::Operation(oper) {
-                            return Some(*i);
-                        }
-                    }
-                }
-            }
 
-            None
-        });
 
-        // Return if an operation became ready.
-        if res.is_some() {
-            return res;
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempts to select one of the operations without blocking.
@@ -457,16 +457,16 @@ fn run_ready(
 pub fn try_select<'a>(
     handles: &mut [(&'a dyn SelectHandle, usize, *const u8)],
     is_biased: bool,
-) -> Result<SelectedOperation<'a>, TrySelectError> {
-    match run_select(handles, Timeout::Now, is_biased) {
-        None => Err(TrySelectError),
-        Some((token, index, ptr)) => Ok(SelectedOperation {
-            token,
-            index,
-            ptr,
-            _marker: PhantomData,
-        }),
-    }
+) -> Result<SelectedOperation<'a>, TrySelectError> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Blocks until one of the operations becomes ready and selects it.
@@ -475,18 +475,18 @@ pub fn try_select<'a>(
 pub fn select<'a>(
     handles: &mut [(&'a dyn SelectHandle, usize, *const u8)],
     is_biased: bool,
-) -> SelectedOperation<'a> {
-    if handles.is_empty() {
-        panic!("no operations have been added to `Select`");
-    }
+) -> SelectedOperation<'a> { unreachable!() 
 
-    let (token, index, ptr) = run_select(handles, Timeout::Never, is_biased).unwrap();
-    SelectedOperation {
-        token,
-        index,
-        ptr,
-        _marker: PhantomData,
-    }
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Blocks for a limited time until one of the operations becomes ready and selects it.
@@ -496,11 +496,11 @@ pub fn select_timeout<'a>(
     handles: &mut [(&'a dyn SelectHandle, usize, *const u8)],
     timeout: Duration,
     is_biased: bool,
-) -> Result<SelectedOperation<'a>, SelectTimeoutError> {
-    match Instant::now().checked_add(timeout) {
-        Some(deadline) => select_deadline(handles, deadline, is_biased),
-        None => Ok(select(handles, is_biased)),
-    }
+) -> Result<SelectedOperation<'a>, SelectTimeoutError> { unreachable!() 
+
+
+
+
 }
 
 /// Blocks until a given deadline, or until one of the operations becomes ready and selects it.
@@ -509,16 +509,16 @@ pub(crate) fn select_deadline<'a>(
     handles: &mut [(&'a dyn SelectHandle, usize, *const u8)],
     deadline: Instant,
     is_biased: bool,
-) -> Result<SelectedOperation<'a>, SelectTimeoutError> {
-    match run_select(handles, Timeout::At(deadline), is_biased) {
-        None => Err(SelectTimeoutError),
-        Some((token, index, ptr)) => Ok(SelectedOperation {
-            token,
-            index,
-            ptr,
-            _marker: PhantomData,
-        }),
-    }
+) -> Result<SelectedOperation<'a>, SelectTimeoutError> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Selects from a set of channel operations.
@@ -632,13 +632,13 @@ impl<'a> Select<'a> {
     /// // The list of operations is empty, which means no operation can be selected.
     /// assert!(sel.try_select().is_err());
     /// ```
-    pub fn new() -> Select<'a> {
-        Select {
-            handles: Vec::with_capacity(4),
-            next_index: 0,
-            biased: false,
-        }
-    }
+    pub fn new() -> Select<'a> { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates an empty list of channel operations with biased selection.
     ///
@@ -654,12 +654,12 @@ impl<'a> Select<'a> {
     /// // The list of operations is empty, which means no operation can be selected.
     /// assert!(sel.try_select().is_err());
     /// ```
-    pub fn new_biased() -> Self {
-        Self {
-            biased: true,
-            ..Default::default()
-        }
-    }
+    pub fn new_biased() -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Adds a send operation.
     ///
@@ -675,13 +675,13 @@ impl<'a> Select<'a> {
     /// let mut sel = Select::new();
     /// let index = sel.send(&s);
     /// ```
-    pub fn send<T>(&mut self, s: &'a Sender<T>) -> usize {
-        let i = self.next_index;
-        let ptr = s as *const Sender<_> as *const u8;
-        self.handles.push((s, i, ptr));
-        self.next_index += 1;
-        i
-    }
+    pub fn send<T>(&mut self, s: &'a Sender<T>) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Adds a receive operation.
     ///
@@ -697,13 +697,13 @@ impl<'a> Select<'a> {
     /// let mut sel = Select::new();
     /// let index = sel.recv(&r);
     /// ```
-    pub fn recv<T>(&mut self, r: &'a Receiver<T>) -> usize {
-        let i = self.next_index;
-        let ptr = r as *const Receiver<_> as *const u8;
-        self.handles.push((r, i, ptr));
-        self.next_index += 1;
-        i
-    }
+    pub fn recv<T>(&mut self, r: &'a Receiver<T>) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Removes a previously added operation.
     ///
@@ -741,24 +741,24 @@ impl<'a> Select<'a> {
     /// assert_eq!(oper.index(), oper1);
     /// assert_eq!(oper.recv(&r1), Ok(10));
     /// ```
-    pub fn remove(&mut self, index: usize) {
-        assert!(
-            index < self.next_index,
-            "index out of bounds; {} >= {}",
-            index,
-            self.next_index,
-        );
+    pub fn remove(&mut self, index: usize) { unreachable!() 
 
-        let i = self
-            .handles
-            .iter()
-            .enumerate()
-            .find(|(_, (_, i, _))| *i == index)
-            .expect("no operation with this index")
-            .0;
 
-        self.handles.swap_remove(i);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to select one of the operations without blocking.
     ///
@@ -798,9 +798,9 @@ impl<'a> Select<'a> {
     ///     }
     /// }
     /// ```
-    pub fn try_select(&mut self) -> Result<SelectedOperation<'a>, TrySelectError> {
-        try_select(&mut self.handles, self.biased)
-    }
+    pub fn try_select(&mut self) -> Result<SelectedOperation<'a>, TrySelectError> { unreachable!() 
+
+}
 
     /// Blocks until one of the operations becomes ready and selects it.
     ///
@@ -845,9 +845,9 @@ impl<'a> Select<'a> {
     ///     _ => unreachable!(),
     /// }
     /// ```
-    pub fn select(&mut self) -> SelectedOperation<'a> {
-        select(&mut self.handles, self.biased)
-    }
+    pub fn select(&mut self) -> SelectedOperation<'a> { unreachable!() 
+
+}
 
     /// Blocks for a limited time until one of the operations becomes ready and selects it.
     ///
@@ -895,9 +895,9 @@ impl<'a> Select<'a> {
     pub fn select_timeout(
         &mut self,
         timeout: Duration,
-    ) -> Result<SelectedOperation<'a>, SelectTimeoutError> {
-        select_timeout(&mut self.handles, timeout, self.biased)
-    }
+    ) -> Result<SelectedOperation<'a>, SelectTimeoutError> { unreachable!() 
+
+}
 
     /// Blocks until a given deadline, or until one of the operations becomes ready and selects it.
     ///
@@ -947,9 +947,9 @@ impl<'a> Select<'a> {
     pub fn select_deadline(
         &mut self,
         deadline: Instant,
-    ) -> Result<SelectedOperation<'a>, SelectTimeoutError> {
-        select_deadline(&mut self.handles, deadline, self.biased)
-    }
+    ) -> Result<SelectedOperation<'a>, SelectTimeoutError> { unreachable!() 
+
+}
 
     /// Attempts to find a ready operation without blocking.
     ///
@@ -986,12 +986,12 @@ impl<'a> Select<'a> {
     ///     Ok(_) => unreachable!(),
     /// }
     /// ```
-    pub fn try_ready(&mut self) -> Result<usize, TryReadyError> {
-        match run_ready(&mut self.handles, Timeout::Now, self.biased) {
-            None => Err(TryReadyError),
-            Some(index) => Ok(index),
-        }
-    }
+    pub fn try_ready(&mut self) -> Result<usize, TryReadyError> { unreachable!() 
+
+
+
+
+}
 
     /// Blocks until one of the operations becomes ready.
     ///
@@ -1035,13 +1035,13 @@ impl<'a> Select<'a> {
     ///     _ => unreachable!(),
     /// }
     /// ```
-    pub fn ready(&mut self) -> usize {
-        if self.handles.is_empty() {
-            panic!("no operations have been added to `Select`");
-        }
+    pub fn ready(&mut self) -> usize { unreachable!() 
 
-        run_ready(&mut self.handles, Timeout::Never, self.biased).unwrap()
-    }
+
+
+
+
+}
 
     /// Blocks for a limited time until one of the operations becomes ready.
     ///
@@ -1083,12 +1083,12 @@ impl<'a> Select<'a> {
     ///     Ok(_) => unreachable!(),
     /// }
     /// ```
-    pub fn ready_timeout(&mut self, timeout: Duration) -> Result<usize, ReadyTimeoutError> {
-        match Instant::now().checked_add(timeout) {
-            Some(deadline) => self.ready_deadline(deadline),
-            None => Ok(self.ready()),
-        }
-    }
+    pub fn ready_timeout(&mut self, timeout: Duration) -> Result<usize, ReadyTimeoutError> { unreachable!() 
+
+
+
+
+}
 
     /// Blocks until a given deadline, or until one of the operations becomes ready.
     ///
@@ -1132,34 +1132,34 @@ impl<'a> Select<'a> {
     ///     Ok(_) => unreachable!(),
     /// }
     /// ```
-    pub fn ready_deadline(&mut self, deadline: Instant) -> Result<usize, ReadyTimeoutError> {
-        match run_ready(&mut self.handles, Timeout::At(deadline), self.biased) {
-            None => Err(ReadyTimeoutError),
-            Some(index) => Ok(index),
-        }
-    }
+    pub fn ready_deadline(&mut self, deadline: Instant) -> Result<usize, ReadyTimeoutError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> Clone for Select<'a> {
-    fn clone(&self) -> Select<'a> {
-        Select {
-            handles: self.handles.clone(),
-            next_index: self.next_index,
-            biased: self.biased,
-        }
-    }
+    fn clone(&self) -> Select<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Default for Select<'a> {
-    fn default() -> Select<'a> {
-        Select::new()
-    }
+    fn default() -> Select<'a> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Select<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("Select { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A selected operation that needs to be completed.
@@ -1213,9 +1213,9 @@ impl SelectedOperation<'_> {
     /// // Complete the operation.
     /// oper.send(&s3, ()).unwrap();
     /// ```
-    pub fn index(&self) -> usize {
-        self.index
-    }
+    pub fn index(&self) -> usize { unreachable!() 
+
+}
 
     /// Completes the send operation.
     ///
@@ -1241,15 +1241,15 @@ impl SelectedOperation<'_> {
     /// assert_eq!(oper.index(), oper1);
     /// assert_eq!(oper.send(&s, 10), Err(SendError(10)));
     /// ```
-    pub fn send<T>(mut self, s: &Sender<T>, msg: T) -> Result<(), SendError<T>> {
-        assert!(
-            s as *const Sender<T> as *const u8 == self.ptr,
-            "passed a sender that wasn't selected",
-        );
-        let res = unsafe { channel::write(s, &mut self.token, msg) };
-        mem::forget(self);
-        res.map_err(SendError)
-    }
+    pub fn send<T>(mut self, s: &Sender<T>, msg: T) -> Result<(), SendError<T>> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Completes the receive operation.
     ///
@@ -1275,25 +1275,25 @@ impl SelectedOperation<'_> {
     /// assert_eq!(oper.index(), oper1);
     /// assert_eq!(oper.recv(&r), Err(RecvError));
     /// ```
-    pub fn recv<T>(mut self, r: &Receiver<T>) -> Result<T, RecvError> {
-        assert!(
-            r as *const Receiver<T> as *const u8 == self.ptr,
-            "passed a receiver that wasn't selected",
-        );
-        let res = unsafe { channel::read(r, &mut self.token) };
-        mem::forget(self);
-        res.map_err(|_| RecvError)
-    }
+    pub fn recv<T>(mut self, r: &Receiver<T>) -> Result<T, RecvError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Debug for SelectedOperation<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad("SelectedOperation { .. }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Drop for SelectedOperation<'_> {
-    fn drop(&mut self) {
-        panic!("dropped `SelectedOperation` without completing the operation");
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }

@@ -33,9 +33,9 @@ pub type SecretKeyBytes = [u8; SECRET_KEY_LENGTH];
 pub struct Signature(pub [u8; 64]);
 
 impl AsRef<[u8]> for Signature {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// The public key for an [`Keypair`] key pair. This is equivalent to a
@@ -43,9 +43,9 @@ impl AsRef<[u8]> for Signature {
 pub struct PublicKey(pub [u8; 32]);
 
 impl AsRef<[u8]> for PublicKey {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// An sr25519 keypair implementation. While the API is slightly different, the logic for
@@ -131,14 +131,14 @@ impl Keypair {
     /// Construct a keypair from a slice of bytes, corresponding to
     /// an Ed25519 expanded secret key.
     #[cfg(feature = "polkadot-js-compat")]
-    pub(crate) fn from_ed25519_bytes(bytes: &[u8]) -> Result<Self, Error> {
-        let secret_key = schnorrkel::SecretKey::from_ed25519_bytes(bytes)?;
+    pub(crate) fn from_ed25519_bytes(bytes: &[u8]) -> Result<Self, Error> { unreachable!() 
 
-        Ok(Keypair(schnorrkel::Keypair {
-            public: secret_key.to_public(),
-            secret: secret_key,
-        }))
-    }
+
+
+
+
+
+}
 
     /// Derive a child key from this one given a series of junctions.
     ///
@@ -196,16 +196,16 @@ impl Keypair {
 /// let public_key = keypair.public_key();
 /// assert!(sr25519::verify(&signature, message, &public_key));
 /// ```
-pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool {
-    let Ok(signature) = schnorrkel::Signature::from_bytes(&sig.0) else {
-        return false;
-    };
-    let Ok(public) = schnorrkel::PublicKey::from_bytes(&pubkey.0) else {
-        return false;
-    };
-    public
-        .verify_simple(SIGNING_CTX, message.as_ref(), &signature)
-        .is_ok()
+pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// An error handed back if creating a keypair fails.
@@ -226,9 +226,9 @@ pub enum Error {
 }
 
 impl From<schnorrkel::SignatureError> for Error {
-    fn from(value: schnorrkel::SignatureError) -> Self {
-        Error::Signature(value)
-    }
+    fn from(value: schnorrkel::SignatureError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<hex::FromHexError> for Error {
@@ -304,9 +304,9 @@ mod subxt_compat {
         }
     }
     impl<T> From<PublicKey> for MultiAddress<AccountId32, T> {
-        fn from(value: PublicKey) -> Self {
-            value.to_address()
-        }
+        fn from(value: PublicKey) -> Self { unreachable!() 
+
+}
     }
 
     impl PublicKey {
@@ -319,9 +319,9 @@ mod subxt_compat {
         /// A shortcut to obtain a [`MultiAddress`] from a [`PublicKey`].
         /// We often want this type, and using this method avoids any
         /// ambiguous type resolution issues.
-        pub fn to_address<T>(self) -> MultiAddress<AccountId32, T> {
-            MultiAddress::Id(self.to_account_id())
-        }
+        pub fn to_address<T>(self) -> MultiAddress<AccountId32, T> { unreachable!() 
+
+}
     }
 
     impl<T: Config> SignerT<T> for Keypair

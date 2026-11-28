@@ -29,9 +29,9 @@ pub struct BuildkitChannel {
 
 impl BuildkitChannel {
     /// Create a [`BuildkitChannel`] driver instance.
-    pub fn new(channel: Channel) -> Self {
-        Self { channel }
-    }
+    pub fn new(channel: Channel) -> Self { unreachable!() 
+
+}
 }
 
 impl super::Driver for BuildkitChannel {
@@ -44,55 +44,55 @@ impl super::Driver for BuildkitChannel {
             tonic::service::interceptor::InterceptedService<Channel, super::DriverInterceptor>,
         >,
         crate::grpc::error::GrpcError,
-    > {
-        let metadata_grpc_method: Vec<String> = services.iter().flat_map(|s| s.names()).collect();
+    > { unreachable!() 
 
-        let interceptor = DriverInterceptor {
-            session_id: String::from(session_id),
-            metadata_grpc_method,
-        };
 
-        let mut control_client = ControlClient::with_interceptor(self.channel, interceptor);
 
-        let (asyncwriter, asyncreader) = tokio::io::duplex(DUPLEX_BUF_SIZE);
-        let streamreader = ReaderStream::new(asyncreader);
-        let stream = control_client.session(streamreader).await?;
-        let stream = stream.into_inner().map_err(std::io::Error::other);
 
-        let asyncreader = IntoAsyncRead::new(stream);
-        let transport = GrpcTransport {
-            read: Box::pin(asyncreader),
-            write: Box::pin(asyncwriter),
-        };
 
-        tokio::spawn(async {
-            let health = HealthServer::new(HealthServerImpl::new());
-            let mut builder = tonic::transport::Server::builder();
-            let mut router = builder.add_service(health);
-            for service in services {
-                router = service.append(router);
-            }
-            trace!("router: {:#?}", router);
-            if let Err(e) = router
-                .serve_with_incoming(futures_util::stream::iter(vec![Ok::<
-                    _,
-                    tonic::transport::Error,
-                >(
-                    transport
-                )]))
-                .await
-            {
-                error!("Failed to serve grpc connection: {}", e)
-            }
-        });
 
-        Ok(control_client)
-    }
 
-    fn get_tear_down_handler(&self) -> Box<dyn super::DriverTearDownHandler> {
-        // Teardown is handled by the caller
-        Box::new(NoOpDriverTearDownHandler)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_tear_down_handler(&self) -> Box<dyn super::DriverTearDownHandler> { unreachable!() 
+
+
+}
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -101,7 +101,7 @@ struct NoOpDriverTearDownHandler;
 impl super::DriverTearDownHandler for NoOpDriverTearDownHandler {
     fn tear_down<'a>(
         &'a self,
-    ) -> Pin<Box<dyn Future<Output = Result<(), crate::grpc::error::GrpcError>> + 'a>> {
-        Box::pin(async { Ok(()) })
-    }
+    ) -> Pin<Box<dyn Future<Output = Result<(), crate::grpc::error::GrpcError>> + 'a>> { unreachable!() 
+
+}
 }

@@ -41,40 +41,40 @@ use core::fmt::Write;
 ///
 /// assert_eq!(s, r#"{ foo: 0x0102030405, bar: (1000, 10) }"#);
 /// ```
-pub fn format_hex<T, W: Write>(value: &Value<T>, writer: W) -> Option<core::fmt::Result> {
-    // Print unnamed sequences of u8s as hex strings; ignore anything else.
-    if let ValueDef::Composite(Composite::Unnamed(vals)) = &value.value {
-        if vals.is_empty() {
-            return None;
-        }
-        for val in vals {
-            if !matches!(val.value, ValueDef::Primitive(Primitive::U128(n)) if n < 256) {
-                return None;
-            }
-        }
-        Some(value_to_hex(vals, writer))
-    } else {
-        None
-    }
+pub fn format_hex<T, W: Write>(value: &Value<T>, writer: W) -> Option<core::fmt::Result> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Just to avoid needing to import the `hex` dependency just for this.
-fn value_to_hex<T, W: core::fmt::Write>(vals: &Vec<Value<T>>, mut writer: W) -> core::fmt::Result {
-    writer.write_str("0x")?;
-    for val in vals {
-        if let ValueDef::Primitive(Primitive::U128(n)) = &val.value {
-            let n = *n as u8;
-            writer.write_char(u4_to_hex(n >> 4))?;
-            writer.write_char(u4_to_hex(n & 0b00001111))?;
-        }
-    }
-    Ok(())
+fn value_to_hex<T, W: core::fmt::Write>(vals: &Vec<Value<T>>, mut writer: W) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn u4_to_hex(n: u8) -> char {
-    static HEX: [char; 16] =
-        ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
-    *HEX.get(n as usize).expect("Expected a u4 (value between 0..=15")
+fn u4_to_hex(n: u8) -> char { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

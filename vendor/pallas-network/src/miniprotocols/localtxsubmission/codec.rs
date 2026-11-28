@@ -12,77 +12,77 @@ where
         &self,
         e: &mut Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), encode::Error<W::Error>> {
-        match self {
-            Message::SubmitTx(tx) => {
-                e.array(2)?.u16(0)?;
-                e.encode(tx)?;
-                Ok(())
-            }
-            Message::AcceptTx => {
-                e.array(1)?.u16(1)?;
-                Ok(())
-            }
-            Message::RejectTx(rejection) => {
-                e.array(2)?.u16(2)?;
-                e.encode(rejection)?;
-                Ok(())
-            }
-            Message::Done => {
-                e.array(1)?.u16(3)?;
-                Ok(())
-            }
-        }
-    }
+    ) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b, Tx: Decode<'b, ()>, Reject: Decode<'b, ()>> Decode<'b, ()> for Message<Tx, Reject> {
-    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> {
-        if d.array().is_err() {
-            // if the first element isn't an array, it's a plutus error
-            // the node sends string data
-            let rejection = d.decode()?;
+    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> { unreachable!() 
 
-            // skip this data via setting the decoder position, because it doesn't recognize
-            // it with rejection decode
-            d.set_position(d.input().len());
 
-            return Ok(Message::RejectTx(rejection));
-        }
 
-        let label = d.u16()?;
 
-        match label {
-            0 => {
-                let tx = d.decode()?;
-                Ok(Message::SubmitTx(tx))
-            }
-            1 => Ok(Message::AcceptTx),
-            2 => {
-                let rejection = d.decode()?;
 
-                // skip this data via setting the decoder position, because it doesn't recognize
-                // it with rejection decode
-                d.set_position(d.input().len());
 
-                Ok(Message::RejectTx(rejection))
-            }
-            3 => Ok(Message::Done),
-            _ => Err(decode::Error::message("can't decode Message")),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'b> Decode<'b, ()> for EraTx {
-    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> {
-        d.array()?;
-        let era = d.u16()?;
-        let tag = d.tag()?;
-        if tag != IanaTag::Cbor.tag() {
-            return Err(decode::Error::message("Expected encoded CBOR data item"));
-        }
-        Ok(EraTx(era, d.bytes()?.to_vec()))
-    }
+    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Encode<()> for EraTx {
@@ -90,20 +90,20 @@ impl Encode<()> for EraTx {
         &self,
         e: &mut Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), encode::Error<W::Error>> {
-        e.array(2)?;
-        e.u16(self.0)?;
-        e.tag(IanaTag::Cbor)?;
-        e.bytes(&self.1)?;
-        Ok(())
-    }
+    ) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'b> Decode<'b, ()> for RejectReason {
-    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> {
-        let remainder = d.input().to_vec();
-        Ok(RejectReason(remainder))
-    }
+    fn decode(d: &mut Decoder<'b>, _ctx: &mut ()) -> Result<Self, decode::Error> { unreachable!() 
+
+
+}
 }
 
 impl Encode<()> for RejectReason {
@@ -111,12 +111,12 @@ impl Encode<()> for RejectReason {
         &self,
         e: &mut Encoder<W>,
         _ctx: &mut (),
-    ) -> Result<(), encode::Error<W::Error>> {
-        e.writer_mut()
-            .write_all(&self.0)
-            .map_err(encode::Error::write)?;
-        Ok(())
-    }
+    ) -> Result<(), encode::Error<W::Error>> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

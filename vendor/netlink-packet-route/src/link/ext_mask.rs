@@ -28,19 +28,19 @@ pub enum LinkExtentMask {
 }
 
 impl From<u32> for LinkExtentMask {
-    fn from(d: u32) -> Self {
-        match d {
-            RTEXT_FILTER_VF => Self::Vf,
-            RTEXT_FILTER_BRVLAN => Self::Brvlan,
-            RTEXT_FILTER_BRVLAN_COMPRESSED => Self::BrvlanCompressed,
-            RTEXT_FILTER_SKIP_STATS => Self::SkipStats,
-            RTEXT_FILTER_MRP => Self::Mrp,
-            RTEXT_FILTER_CFM_CONFIG => Self::CfmConfig,
-            RTEXT_FILTER_CFM_STATUS => Self::CfmStatus,
-            RTEXT_FILTER_MST => Self::Mst,
-            _ => Self::Other(d),
-        }
-    }
+    fn from(d: u32) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<LinkExtentMask> for u32 {

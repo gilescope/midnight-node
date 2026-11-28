@@ -27,7 +27,7 @@ impl ListenOpts {
 }
 
 impl From<Multiaddr> for ListenOpts {
-    fn from(addr: Multiaddr) -> Self {
-        ListenOpts::new(addr)
-    }
+    fn from(addr: Multiaddr) -> Self { unreachable!() 
+
+}
 }

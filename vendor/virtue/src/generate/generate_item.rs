@@ -18,29 +18,29 @@ impl<'a> GenConst<'a> {
         consts: &'a mut Vec<StreamBuilder>,
         name: impl Into<String>,
         ty: impl Into<String>,
-    ) -> Self {
-        Self {
-            consts,
-            attrs: Vec::new(),
-            name: name.into(),
-            ty: ty.into(),
-            vis: Visibility::Default,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Make the const `pub`. By default the const will have no visibility modifier and will only be visible in the current scope.
     #[must_use]
-    pub fn make_pub(mut self) -> Self {
-        self.vis = Visibility::Pub;
-        self
-    }
+    pub fn make_pub(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Add an outer attribute
     #[must_use]
-    pub fn with_attr(mut self, attr: impl Into<String>) -> Self {
-        self.attrs.push(attr.into());
-        self
-    }
+    pub fn with_attr(mut self, attr: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Complete the constant definition. This function takes a callback that will form the value of the constant.
     ///
@@ -66,35 +66,35 @@ impl<'a> GenConst<'a> {
     pub fn with_value<F>(self, f: F) -> Result
     where
         F: FnOnce(&mut StreamBuilder) -> Result,
-    {
-        let mut builder = StreamBuilder::new();
+    { unreachable!() 
 
-        for attr in self.attrs {
-            builder
-                .punct('#')
-                .punct('!')
-                .group(Delimiter::Bracket, |builder| {
-                    builder.push_parsed(attr)?;
-                    Ok(())
-                })?;
-        }
 
-        if self.vis == Visibility::Pub {
-            builder.ident_str("pub");
-        }
 
-        builder
-            .ident_str("const")
-            .push_parsed(self.name)?
-            .punct(':')
-            .push_parsed(self.ty)?
-            .punct('=');
-        f(&mut builder)?;
-        builder.punct(';');
 
-        self.consts.push(builder);
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A builder for functions.
@@ -130,10 +130,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
 
     /// Add an outer attribute
     #[must_use]
-    pub fn with_attr(mut self, attr: impl Into<String>) -> Self {
-        self.attrs.push(attr.into());
-        self
-    }
+    pub fn with_attr(mut self, attr: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Add a lifetime parameter.
     ///
@@ -148,10 +148,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
     /// # generator.assert_eq("impl Foo { fn foo < 'a > () { } }");
     /// ```
     #[must_use]
-    pub fn with_lifetime(mut self, name: impl Into<String>) -> Self {
-        self.lifetimes.push((name.into(), Vec::new()));
-        self
-    }
+    pub fn with_lifetime(mut self, name: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Make the function async
     ///
@@ -166,10 +166,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
     /// # generator.assert_eq("impl Foo { async fn foo () { } }");
     /// ```
     #[must_use]
-    pub fn as_async(mut self) -> Self {
-        self.is_async = true;
-        self
-    }
+    pub fn as_async(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Add a lifetime parameter.
     ///
@@ -195,13 +195,13 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
     where
         ITER: IntoIterator<Item = I>,
         I: Into<String>,
-    {
-        self.lifetimes.push((
-            name.into(),
-            dependencies.into_iter().map(Into::into).collect(),
-        ));
-        self
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Add a generic parameter. Keep in mind that will *not* work for lifetimes.
     ///
@@ -216,10 +216,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
     /// # generator.assert_eq("impl Foo { fn foo < D > () { } }");
     /// ```
     #[must_use]
-    pub fn with_generic(mut self, name: impl Into<String>) -> Self {
-        self.generics.push((name.into(), Vec::new()));
-        self
-    }
+    pub fn with_generic(mut self, name: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Add a generic parameter. Keep in mind that will *not* work for lifetimes.
     ///
@@ -306,10 +306,10 @@ impl<'a, P: FnParent> FnBuilder<'a, P> {
 
     /// Make the function `pub`. If this is not called, the function will have no visibility modifier.
     #[must_use]
-    pub fn make_pub(mut self) -> Self {
-        self.vis = Visibility::Pub;
-        self
-    }
+    pub fn make_pub(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Complete the function definition. This function takes a callback that will form the body of the function.
     ///

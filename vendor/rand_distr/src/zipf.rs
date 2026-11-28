@@ -62,11 +62,11 @@ pub enum ZetaError {
 }
 
 impl fmt::Display for ZetaError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            ZetaError::ATooSmall => "a <= 1 or is NaN in Zeta distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -78,43 +78,43 @@ where F: Float, Standard: Distribution<F>, OpenClosed01: Distribution<F>
 {
     /// Construct a new `Zeta` distribution with given `a` parameter.
     #[inline]
-    pub fn new(a: F) -> Result<Zeta<F>, ZetaError> {
-        if !(a > F::one()) {
-            return Err(ZetaError::ATooSmall);
-        }
-        let a_minus_1 = a - F::one();
-        let two = F::one() + F::one();
-        Ok(Zeta {
-            a_minus_1,
-            b: two.powf(a_minus_1),
-        })
-    }
+    pub fn new(a: F) -> Result<Zeta<F>, ZetaError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Zeta<F>
 where F: Float, Standard: Distribution<F>, OpenClosed01: Distribution<F>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        loop {
-            let u = rng.sample(OpenClosed01);
-            let x = u.powf(-F::one() / self.a_minus_1).floor();
-            debug_assert!(x >= F::one());
-            if x.is_infinite() {
-                // For sufficiently small `a`, `x` will always be infinite,
-                // which is rejected, resulting in an infinite loop. We avoid
-                // this by always returning infinity instead.
-                return x;
-            }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
 
-            let t = (F::one() + F::one() / x).powf(self.a_minus_1);
 
-            let v = rng.sample(Standard);
-            if v * x * (t - F::one()) * self.b <= t * (self.b - F::one()) {
-                return x;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Samples integers according to the Zipf distribution.
@@ -161,12 +161,12 @@ pub enum ZipfError {
 }
 
 impl fmt::Display for ZipfError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            ZipfError::STooSmall => "s < 0 or is NaN in Zipf distribution",
-            ZipfError::NTooSmall => "n < 1 in Zipf distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -180,67 +180,67 @@ where F: Float, Standard: Distribution<F> {
     ///
     /// For large `n`, rounding may occur to fit the number into the float type.
     #[inline]
-    pub fn new(n: u64, s: F) -> Result<Zipf<F>, ZipfError> {
-        if !(s >= F::zero()) {
-            return Err(ZipfError::STooSmall);
-        }
-        if n < 1 {
-            return Err(ZipfError::NTooSmall);
-        }
-        let n = F::from(n).unwrap();  // This does not fail.
-        let q = if s != F::one() {
-            // Make sure to calculate the division only once.
-            F::one() / (F::one() - s)
-        } else {
-            // This value is never used.
-            F::zero()
-        };
-        let t = if s != F::one() {
-            (n.powf(F::one() - s) - s) * q
-        } else {
-            F::one() + n.ln()
-        };
-        debug_assert!(t > F::zero());
-        Ok(Zipf {
-            n, s, t, q
-        })
-    }
+    pub fn new(n: u64, s: F) -> Result<Zipf<F>, ZipfError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Inverse cumulative density function
     #[inline]
-    fn inv_cdf(&self, p: F) -> F {
-        let one = F::one();
-        let pt = p * self.t;
-        if pt <= one {
-            pt
-        } else if self.s != one {
-            (pt * (one - self.s) + self.s).powf(self.q)
-        } else {
-            (pt - one).exp()
-        }
-    }
+    fn inv_cdf(&self, p: F) -> F { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Zipf<F>
 where F: Float, Standard: Distribution<F>
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let one = F::one();
-        loop {
-            let inv_b = self.inv_cdf(rng.sample(Standard));
-            let x = (inv_b + one).floor();
-            let mut ratio = x.powf(-self.s);
-            if x > one {
-                ratio = ratio * inv_b.powf(self.s)
-            };
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
 
-            let y = rng.sample(Standard);
-            if y < ratio {
-                return x;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

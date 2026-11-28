@@ -53,12 +53,12 @@ impl<S, Req> Clone for MakeBalance<S, Req>
 where
     S: Clone,
 {
-    fn clone(&self) -> Self {
-        Self {
-            inner: self.inner.clone(),
-            _marker: PhantomData,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, Target, Req> Service<Target> for MakeBalance<S, Req>
@@ -73,26 +73,26 @@ where
     type Error = S::Error;
     type Future = MakeFuture<S::Future, Req>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, target: Target) -> Self::Future {
-        MakeFuture {
-            inner: self.inner.call(target),
-            _marker: PhantomData,
-        }
-    }
+}
+
+    fn call(&mut self, target: Target) -> Self::Future { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, Req> fmt::Debug for MakeBalance<S, Req>
 where
     S: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let Self { inner, _marker } = self;
-        f.debug_struct("MakeBalance").field("inner", inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<F, T, E, Req> Future for MakeFuture<F, Req>
@@ -105,20 +105,20 @@ where
 {
     type Output = Result<Balance<T, Req>, E>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let this = self.project();
-        let inner = ready!(this.inner.poll(cx))?;
-        let svc = Balance::new(inner);
-        Poll::Ready(Ok(svc))
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F, Req> fmt::Debug for MakeFuture<F, Req>
 where
     F: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let Self { inner, _marker } = self;
-        f.debug_struct("MakeFuture").field("inner", inner).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }

@@ -61,93 +61,93 @@ pub trait RadixType: Copy + Clone + Default + fmt::Debug {
     const RADIX: Self::BaseDouble;
 
     /// Check contents of iterable contains values less than the radix
-    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(i: I) -> bool {
-        i.into_iter().map(|&d| d.into()).all(|d| Self::BaseDouble::zero() <= d && d < Self::RADIX)
-    }
+    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(i: I) -> bool { unreachable!() 
+
+}
 
     /// True if n is the maximum value for this radix (RADIX - 1)
-    fn max() -> Self::Base {
-        (Self::RADIX - One::one()).as_()
-    }
+    fn max() -> Self::Base { unreachable!() 
+
+}
 
     /// True if n is the maximum value for this radix (RADIX - 1)
-    fn is_max(n: Self::Base) -> bool {
-        n == Self::max()
-    }
+    fn is_max(n: Self::Base) -> bool { unreachable!() 
+
+}
 
     /// Split single-width BigDigit base-type value into valid BigDigits for
     /// this Radix
-    fn split_single(n: Self::Base) -> (Self::Base, Self::Base) {
-        let (hi, lo) = num_integer::div_rem(n.as_(), Self::RADIX);
-        return (hi.as_(), lo.as_());
-    }
+    fn split_single(n: Self::Base) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+}
 
     /// Split double-wide value into valid BigDigit and overflow for this Radix
-    fn split_doublewide(n: Self::BaseDouble) -> (Self::BaseDouble, Self::Base) {
-        let (hi, lo) = num_integer::div_rem(n, Self::RADIX);
-        return (hi, lo.as_());
-    }
+    fn split_doublewide(n: Self::BaseDouble) -> (Self::BaseDouble, Self::Base) { unreachable!() 
+
+
+}
 
     /// Split double-wide bigdigit into high and low bigdigits.
     ///
     /// This assumes n will fit in two bigdigits, which is not guaranteed.
     /// Use split_doublewide.
     ///
-    fn split_wide_digit(n: Self::BaseDouble) -> (Self::Base, Self::Base) {
-        let (hi, lo) = num_integer::div_rem(n, Self::RADIX);
-        debug_assert!(hi < Self::RADIX);
-        return (hi.as_(), lo.as_());
-    }
+    fn split_wide_digit(n: Self::BaseDouble) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+
+}
 
     /// Perform n + carry, returning sum and storing overflow back in carry
-    fn add_carry(n: Self::Base, carry: &mut Self::Base) -> Self::Base {
-        let (hi, lo) = Self::expanding_add(n, *carry);
-        *carry = hi;
-        lo
-    }
+    fn add_carry(n: Self::Base, carry: &mut Self::Base) -> Self::Base { unreachable!() 
+
+
+
+}
 
     /// Perform n += carry, returning overflow in carry
-    fn addassign_carry(n: &mut Self::Base, carry: &mut Self::Base) {
-        let (hi, lo) = Self::expanding_add(*n, *carry);
-        *carry = hi;
-        *n = lo;
-    }
+    fn addassign_carry(n: &mut Self::Base, carry: &mut Self::Base) { unreachable!() 
+
+
+
+}
 
     /// Perform n += a + carry, returning overflow in carry
-    fn addassign_with_carry(n: &mut Self::Base, a: Self::Base, carry: &mut Self::Base) {
-        let sum = n.as_() + a.as_() + carry.as_();
-        let (hi, lo) = Self::split_wide_digit(sum);
-        *carry = hi;
-        *n = lo;
-    }
+    fn addassign_with_carry(n: &mut Self::Base, a: Self::Base, carry: &mut Self::Base) { unreachable!() 
+
+
+
+
+}
 
     /// Perform a + b, returning tuple of (high, low) digits
-    fn add_expand_doublewide(a: Self::Base, b: Self::BaseDouble) -> (Self::Base, Self::Base) {
-        let a: Self::BaseDouble = a.into();
-        Self::split_wide_digit(a + b)
-    }
+    fn add_expand_doublewide(a: Self::Base, b: Self::BaseDouble) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+}
 
     /// Perform a + b, returning tuple of (high, low) digits
-    fn expanding_add(a: Self::Base, b: Self::Base) -> (Self::Base, Self::Base) {
-        let a: Self::BaseDouble = a.into();
-        let b: Self::BaseDouble = b.into();
-        Self::split_wide_digit(a + b)
-    }
+    fn expanding_add(a: Self::Base, b: Self::Base) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+
+}
 
     /// Perform a * b, returning tuple of (high, low) digits
-    fn expanding_mul(a: Self::Base, b: Self::Base) -> (Self::Base, Self::Base) {
-        let a: Self::BaseDouble = a.into();
-        let b: Self::BaseDouble = b.into();
-        Self::split_wide_digit(a * b)
-    }
+    fn expanding_mul(a: Self::Base, b: Self::Base) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+
+}
 
     /// Perform a * b + c, returning tuple of (high, low) digits
-    fn fused_mul_add(a: Self::Base, b: Self::Base, c: Self::Base) -> (Self::Base, Self::Base) {
-        let a: Self::BaseDouble = a.into();
-        let b: Self::BaseDouble = b.into();
-        let c: Self::BaseDouble = c.into();
-        Self::split_wide_digit(a * b + c)
-    }
+    fn fused_mul_add(a: Self::Base, b: Self::Base, c: Self::Base) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+
+
+}
 
     /// Perform a * b + c + d, returning tuple of (high, low) digits
     fn carrying_mul_add(
@@ -155,13 +155,13 @@ pub trait RadixType: Copy + Clone + Default + fmt::Debug {
         b: Self::Base,
         c: Self::Base,
         d: Self::Base,
-    ) -> (Self::Base, Self::Base) {
-        let a: Self::BaseDouble = a.into();
-        let b: Self::BaseDouble = b.into();
-        let c: Self::BaseDouble = c.into();
-        let d: Self::BaseDouble = d.into();
-        Self::split_wide_digit(a * b + c + d)
-    }
+    ) -> (Self::Base, Self::Base) { unreachable!() 
+
+
+
+
+
+}
 
     /// Perform c += a * b + carry, returning overflow in carry
     fn carrying_mul_add_inplace(
@@ -169,49 +169,49 @@ pub trait RadixType: Copy + Clone + Default + fmt::Debug {
         b: Self::Base,
         c: &mut Self::Base,
         carry: &mut Self::Base,
-    ) {
-        let a: Self::BaseDouble = a.into();
-        let b: Self::BaseDouble = b.into();
-        let (hi, lo) = Self::split_wide_digit(a * b + (*c).into() + (*carry).into());
-        *c = lo;
-        *carry = hi;
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     /// Add c into little-endian slice of digits, storing overflow in c
     ///
     /// Starts adding at index 0.
     ///
-    fn add_carry_into_slice(dest: &mut [Self::Base], c: &mut Self::Base) {
-        Self::add_carry_into(dest.iter_mut(), c)
-    }
+    fn add_carry_into_slice(dest: &mut [Self::Base], c: &mut Self::Base) { unreachable!() 
+
+}
 
     /// Iterate over digits in 'dest', adding the carry value until it becomes zero.
     ///
     /// If iterator runs out of digits while carry has a value (i.e. the sum overflows),
     /// the carry value will not be zero.
     ///
-    fn add_carry_into<'a, I: Iterator<Item=&'a mut Self::Base>>(dest: I, c: &mut Self::Base) {
-        for d in dest {
-            if c.is_zero() {
-                return;
-            }
+    fn add_carry_into<'a, I: Iterator<Item=&'a mut Self::Base>>(dest: I, c: &mut Self::Base) { unreachable!() 
 
-            let (overflow, sum) = Self::expanding_add(*c, *d);
-            *d = sum;
-            *c = overflow;
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// a = a * b + c, storing
     fn mulassign_add_carry(
         a: &mut Self::Base,
         b: Self::Base,
         carry: &mut Self::Base,
-    ) {
-        let (hi, lo) = Self::expanding_mul(*a, b);
-        *a = Self::add_carry(lo, carry);
-        *carry += hi;
-    }
+    ) { unreachable!() 
+
+
+
+}
 
     /// return value of (lhs - rhs + carry - borrow)
     fn sub_with_carry_borrow(
@@ -219,22 +219,22 @@ pub trait RadixType: Copy + Clone + Default + fmt::Debug {
         rhs: Self::Base,
         carry: &mut Self::Base,
         borrow: &mut Self::Base,
-    ) -> Self::Base {
-        let mut result = Self::BaseDouble::from(lhs);
-        result = result
-                    .wrapping_sub(&Self::BaseDouble::from(rhs))
-                    .wrapping_add(&(*carry).as_())
-                    .wrapping_sub(&(*borrow).as_());
+    ) -> Self::Base { unreachable!() 
 
-        *borrow = Self::Base::from(result >= (Self::RADIX << 1));
-        result = result.wrapping_add(&(borrow.as_() * Self::RADIX));
-        debug_assert!(result < (Self::RADIX << 1));
 
-        *carry = Self::Base::from(result >= Self::RADIX);
-        result = result - carry.as_() * Self::RADIX;
 
-        return result.as_();
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Radix=*10* / storage=*u8*
@@ -266,16 +266,16 @@ pub(crate) trait RadixPowerOfTen: RadixType {
     const DIGITS: usize;
 
     /// convert number of digits to number of big-digits
-    fn divceil_digit_count(digit_count: usize) -> usize {
-        use num_integer::Integer;
-        Integer::div_ceil(&digit_count, &Self::DIGITS)
-    }
+    fn divceil_digit_count(digit_count: usize) -> usize { unreachable!() 
+
+
+}
 
     /// convert number of digits to number of big-digits
-    fn divmod_digit_count(digit_count: usize) -> (usize, usize) {
-        use num_integer::Integer;
-        Integer::div_rem(&digit_count, &Self::DIGITS)
-    }
+    fn divmod_digit_count(digit_count: usize) -> (usize, usize) { unreachable!() 
+
+
+}
 }
 
 impl RadixPowerOfTen for RADIX_10p19_u64 {
@@ -294,15 +294,15 @@ impl RadixPowerOfTen for RADIX_10p4_i16 {
 impl RADIX_10p19_u64 {
     /// Divide double-wide u64 by radix, storing the quotient in the low u64,
     /// and returning the remainder
-    pub(crate) fn rotating_div_u64_radix(hi: u64, lo: &mut u64) -> <Self as RadixType>::Base {
-        use num_integer::div_rem;
-        type BaseDouble = <RADIX_10p19_u64 as RadixType>::BaseDouble;
+    pub(crate) fn rotating_div_u64_radix(hi: u64, lo: &mut u64) -> <Self as RadixType>::Base { unreachable!() 
 
-        let num = BaseDouble::from(*lo) + (BaseDouble::from(hi) << 64);
-        let (q, r) = div_rem(num, Self::RADIX);
-        *lo = q.as_();
-        r.as_()
-    }
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
@@ -339,14 +339,14 @@ impl RadixType for RADIX_u32 {
     const RADIX: Self::BaseDouble = 1u64 << 32;
 
     // all u32 are valid in this radix
-    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(_: I) -> bool {
-        true
-    }
+    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(_: I) -> bool { unreachable!() 
 
-    fn expanding_add(a: u32, b: u32) -> (u32, u32) {
-        let (sum, overflow) = a.overflowing_add(b);
-        (u32::from(overflow), sum)
-    }
+}
+
+    fn expanding_add(a: u32, b: u32) -> (u32, u32) { unreachable!() 
+
+
+}
 }
 
 impl RadixType for RADIX_u64 {
@@ -357,14 +357,14 @@ impl RadixType for RADIX_u64 {
     const RADIX: Self::BaseDouble = 1u128 << 64;
 
     // all u64 are valid in this radix
-    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(_: I) -> bool {
-        true
-    }
+    fn validate_digits<'a, I: IntoIterator<Item = &'a Self::Base>>(_: I) -> bool { unreachable!() 
 
-    fn expanding_add(a: u64, b: u64) -> (u64, u64) {
-        let (sum, overflow) = a.overflowing_add(b);
-        (u64::from(overflow), sum)
-    }
+}
+
+    fn expanding_add(a: u64, b: u64) -> (u64, u64) { unreachable!() 
+
+
+}
 }
 
 impl RadixType for RADIX_10p4_i16 {

@@ -68,7 +68,7 @@ impl<T> fmt::Debug for PrometheusFuture<T>
 where
 	T: fmt::Debug,
 {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		fmt::Debug::fmt(&self.inner, f)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

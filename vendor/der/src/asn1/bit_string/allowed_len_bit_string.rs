@@ -35,17 +35,17 @@ pub trait AllowedLenBitString {
     ///
     /// # Errors
     /// Returns an error if the bitstring is not in expected length range.
-    fn check_bit_len(bit_len: u16) -> Result<(), Error> {
-        let allowed_len_range = Self::ALLOWED_LEN_RANGE;
+    fn check_bit_len(bit_len: u16) -> Result<(), Error> { unreachable!() 
 
-        // forces allowed range to e.g. 3..=4
-        if !allowed_len_range.contains(&bit_len) {
-            Err(ErrorKind::Length {
-                tag: Tag::BitString,
-            }
-            .into())
-        } else {
-            Ok(())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }

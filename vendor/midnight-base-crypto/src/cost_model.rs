@@ -49,9 +49,9 @@ impl Debug for CostDuration {
 }
 
 impl Distribution<CostDuration> for Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> CostDuration {
-        CostDuration(self.sample(rng))
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> CostDuration { unreachable!() 
+
+}
 }
 
 impl Sum for CostDuration {
@@ -99,9 +99,9 @@ impl Mul<CostDuration> for usize {
 
 impl Mul<CostDuration> for u64 {
     type Output = CostDuration;
-    fn mul(self, rhs: CostDuration) -> Self::Output {
-        CostDuration(self.saturating_mul(rhs.0))
-    }
+    fn mul(self, rhs: CostDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<usize> for CostDuration {
@@ -127,9 +127,9 @@ impl Mul<f64> for CostDuration {
 
 impl Mul<CostDuration> for f64 {
     type Output = CostDuration;
-    fn mul(self, rhs: CostDuration) -> Self::Output {
-        CostDuration((self * rhs.0 as f64) as u64)
-    }
+    fn mul(self, rhs: CostDuration) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul<FixedPoint> for CostDuration {
@@ -142,10 +142,10 @@ impl Mul<FixedPoint> for CostDuration {
 
 impl Mul<CostDuration> for FixedPoint {
     type Output = CostDuration;
-    fn mul(self, rhs: CostDuration) -> Self::Output {
-        let rhs = FixedPoint::from_u64_div(rhs.0, 1);
-        CostDuration((self * rhs).into_atomic_units(1).min(u64::MAX as u128) as u64)
-    }
+    fn mul(self, rhs: CostDuration) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl Div for CostDuration {
@@ -200,15 +200,15 @@ pub struct SyntheticCost {
 
 impl Mul<f64> for SyntheticCost {
     type Output = SyntheticCost;
-    fn mul(self, rhs: f64) -> Self::Output {
-        SyntheticCost {
-            compute_time: self.compute_time * rhs,
-            read_time: self.read_time * rhs,
-            block_usage: (self.block_usage as f64 * rhs).ceil() as u64,
-            bytes_written: (self.bytes_written as f64 * rhs).ceil() as u64,
-            bytes_churned: (self.bytes_churned as f64 * rhs).ceil() as u64,
-        }
-    }
+    fn mul(self, rhs: f64) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl Add for SyntheticCost {
@@ -484,14 +484,14 @@ impl RunningCost {
 }
 
 impl Distribution<RunningCost> for Standard {
-    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> RunningCost {
-        RunningCost {
-            read_time: self.sample(rng),
-            compute_time: self.sample(rng),
-            bytes_written: self.sample(rng),
-            bytes_deleted: self.sample(rng),
-        }
-    }
+    fn sample<R: rand::Rng + ?Sized>(&self, rng: &mut R) -> RunningCost { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<RunningCost> for SyntheticCost {
@@ -636,9 +636,9 @@ impl From<f64> for FixedPoint {
 }
 
 impl From<FixedPoint> for i128 {
-    fn from(fp: FixedPoint) -> i128 {
-        fp.0 >> 64
-    }
+    fn from(fp: FixedPoint) -> i128 { unreachable!() 
+
+}
 }
 
 impl From<FixedPoint> for f64 {
@@ -793,9 +793,9 @@ impl Sub for FixedPoint {
 
 impl Neg for FixedPoint {
     type Output = FixedPoint;
-    fn neg(self) -> Self::Output {
-        FixedPoint(self.0.saturating_neg())
-    }
+    fn neg(self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Mul for FixedPoint {

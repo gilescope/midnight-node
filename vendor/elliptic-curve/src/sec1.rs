@@ -49,19 +49,19 @@ where
     /// - if `bytes` does not begin with a valid SEC1 tag
     /// - if `bytes` is not the appropriate length for its SEC1 tag
     /// - if `bytes` does not encode the coordinate(s) of a valid elliptic curve point
-    fn from_sec1_bytes(bytes: &[u8]) -> Result<Self> {
-        let point = Sec1Point::<C>::from_bytes(bytes)?;
-        Self::from_sec1_point(&point).into_option().ok_or(Error)
-    }
+    fn from_sec1_bytes(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+
+}
 
     /// DEPRECATED: legacy name for [`FromSec1Point::from_sec1_point`].
     #[deprecated(
         since = "0.14.0",
         note = "use `FromSec1Point::from_sec1_point` instead"
     )]
-    fn from_encoded_point(point: &Sec1Point<C>) -> CtOption<Self> {
-        Self::from_sec1_point(point)
-    }
+    fn from_encoded_point(point: &Sec1Point<C>) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 /// Encode curve point using the `Elliptic-Curve-Point-to-Octet-String` conversion described in
@@ -82,29 +82,29 @@ where
     fn to_sec1_bytes(&self) -> Box<[u8]>
     where
         C: PointCompression,
-    {
-        self.to_sec1_point(C::COMPRESS_POINTS).to_bytes()
-    }
+    { unreachable!() 
+
+}
 
     /// Serialize curve point as a [`CompressedPoint`].
-    fn to_compressed_point(&self) -> CompressedPoint<C> {
-        let mut ret = CompressedPoint::<C>::default();
-        ret.copy_from_slice(self.to_sec1_point(true).as_bytes());
-        ret
-    }
+    fn to_compressed_point(&self) -> CompressedPoint<C> { unreachable!() 
+
+
+
+}
 
     /// Serialize curve point as a [`CompressedPoint`].
-    fn to_uncompressed_point(&self) -> UncompressedPoint<C> {
-        let mut ret = UncompressedPoint::<C>::default();
-        ret.copy_from_slice(self.to_sec1_point(false).as_bytes());
-        ret
-    }
+    fn to_uncompressed_point(&self) -> UncompressedPoint<C> { unreachable!() 
+
+
+
+}
 
     /// DEPRECATED: legacy name for [`ToSec1Point::to_sec1_point`].
     #[deprecated(since = "0.14.0", note = "use `ToSec1Point::to_sec1_point` instead")]
-    fn to_encoded_point(&self, compress: bool) -> Sec1Point<C> {
-        self.to_sec1_point(compress)
-    }
+    fn to_encoded_point(&self, compress: bool) -> Sec1Point<C> { unreachable!() 
+
+}
 }
 
 /// DEPRECATED: stub trait to help discover the new name for [`FromSec1Point`].
@@ -175,16 +175,16 @@ where
     fn validate_public_key(
         secret_key: &SecretKey<Self>,
         public_key: &Sec1Point<Self>,
-    ) -> Result<()> {
-        // Provide a default "always succeeds" implementation.
-        // This is the intended default for curve implementations which
-        // do not provide an arithmetic implementation, since they have no
-        // way to verify this.
-        //
-        // Implementations with an arithmetic impl will receive a blanket impl
-        // of this trait.
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arithmetic")]
@@ -194,15 +194,15 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: ModulusSize,
 {
-    fn validate_public_key(secret_key: &SecretKey<C>, public_key: &Sec1Point<C>) -> Result<()> {
-        let pk = secret_key
-            .public_key()
-            .to_sec1_point(public_key.is_compressed());
+    fn validate_public_key(secret_key: &SecretKey<C>, public_key: &Sec1Point<C>) -> Result<()> { unreachable!() 
 
-        if public_key == &pk {
-            Ok(())
-        } else {
-            Err(Error)
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }

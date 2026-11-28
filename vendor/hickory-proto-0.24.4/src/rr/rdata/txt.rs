@@ -47,15 +47,15 @@ impl TXT {
     /// # Return value
     ///
     /// The new TXT record data.
-    pub fn new(txt_data: Vec<String>) -> Self {
-        Self {
-            txt_data: txt_data
-                .into_iter()
-                .map(|s| s.into_bytes().into_boxed_slice())
-                .collect::<Vec<_>>()
-                .into_boxed_slice(),
-        }
-    }
+    pub fn new(txt_data: Vec<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new TXT record data from bytes.
     /// Allows creating binary record data.
@@ -67,15 +67,15 @@ impl TXT {
     /// # Return value
     ///
     /// The new TXT record data.
-    pub fn from_bytes(txt_data: Vec<&[u8]>) -> Self {
-        Self {
-            txt_data: txt_data
-                .into_iter()
-                .map(|s| s.to_vec().into_boxed_slice())
-                .collect::<Vec<_>>()
-                .into_boxed_slice(),
-        }
-    }
+    pub fn from_bytes(txt_data: Vec<&[u8]>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// ```text
     /// TXT-DATA        One or more <character-string>s.
@@ -119,27 +119,27 @@ impl RecordDataDecodable<'_> for TXT {
 }
 
 impl RecordData for TXT {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::TXT(data) => Ok(data),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::TXT(data) => Some(data),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::TXT
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::TXT(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl fmt::Display for TXT {

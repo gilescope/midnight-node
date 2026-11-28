@@ -16,12 +16,12 @@ pub struct Iter<B: 'static> {
 }
 
 impl<B: Flags> Iter<B> {
-    pub(crate) fn new(flags: &B) -> Self {
-        Iter {
-            inner: IterNames::new(flags),
-            done: false,
-        }
-    }
+    pub(crate) fn new(flags: &B) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B: 'static> Iter<B> {
@@ -38,24 +38,24 @@ impl<B: 'static> Iter<B> {
 impl<B: Flags> Iterator for Iter<B> {
     type Item = B;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.inner.next() {
-            Some((_, flag)) => Some(flag),
-            None if !self.done => {
-                self.done = true;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // After iterating through valid names, if there are any bits left over
-                // then return one final value that includes them. This makes `into_iter`
-                // and `from_iter` roundtrip
-                if !self.inner.remaining().is_empty() {
-                    Some(B::from_bits_retain(self.inner.remaining.bits()))
-                } else {
-                    None
-                }
-            }
-            None => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /**
@@ -156,27 +156,27 @@ pub struct IterDefinedNames<B: 'static> {
 }
 
 impl<B: Flags> IterDefinedNames<B> {
-    pub(crate) fn new() -> Self {
-        IterDefinedNames {
-            flags: B::FLAGS,
-            idx: 0,
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B: Flags> Iterator for IterDefinedNames<B> {
     type Item = (&'static str, B);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        while let Some(flag) = self.flags.get(self.idx) {
-            self.idx += 1;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-            // Only yield named flags
-            if flag.is_named() {
-                return Some((flag.name(), B::from_bits_retain(flag.value().bits())));
-            }
-        }
 
-        None
-    }
+
+
+
+
+
+
+
+
+}
 }

@@ -32,15 +32,15 @@ macro_rules! read_slice {
 /// Reads unsigned 32 bit integers from `src` into `dst`.
 /// Borrowed from the `byteorder` crate.
 #[inline]
-pub fn read_u32_into(src: &[u8], dst: &mut [u32]) {
-    read_slice!(src, dst, 4, to_le);
+pub fn read_u32_into(src: &[u8], dst: &mut [u32]) { unreachable!() 
+
 }
 
 /// Reads unsigned 64 bit integers from `src` into `dst`.
 /// Borrowed from the `byteorder` crate.
 #[inline]
-pub fn read_u64_into(src: &[u8], dst: &mut [u64]) {
-    read_slice!(src, dst, 8, to_le);
+pub fn read_u64_into(src: &[u8], dst: &mut [u64]) { unreachable!() 
+
 }
 
 #[test]

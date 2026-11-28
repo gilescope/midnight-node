@@ -39,31 +39,31 @@ pub mod error;
 pub fn fetch_latest_metadata_from_code_blob<HF: HostFunctions>(
 	executor: &WasmExecutor<HF>,
 	code_bytes: Cow<[u8]>,
-) -> Result<OpaqueMetadata> {
-	let runtime_caller = RuntimeCaller::new(executor, code_bytes);
-	let version_result = runtime_caller.call("Metadata_metadata_versions", ());
+) -> Result<OpaqueMetadata> { unreachable!() 
 
-	match version_result {
-		Ok(supported_versions) => {
-			let supported_versions = Vec::<u32>::decode(&mut supported_versions.as_slice())?;
-			let latest_stable = supported_versions
-				.into_iter()
-				// TODO: Subxt doesn't support V16 metadata until v0.42.0, so don't try
-				// to fetch it here until we update to that version.
-				.filter(|v| *v != u32::MAX && *v < 16)
-				.max()
-				.ok_or(Error::StableMetadataVersionNotFound)?;
 
-			let encoded = runtime_caller.call("Metadata_metadata_at_version", latest_stable)?;
 
-			Option::<OpaqueMetadata>::decode(&mut encoded.as_slice())?
-				.ok_or(Error::OpaqueMetadataNotFound)
-		},
-		Err(_) => {
-			let encoded = runtime_caller.call("Metadata_metadata", ())?;
-			Decode::decode(&mut encoded.as_slice()).map_err(Into::into)
-		},
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct BasicCodeFetcher<'a> {
@@ -72,23 +72,23 @@ struct BasicCodeFetcher<'a> {
 }
 
 impl<'a> FetchRuntimeCode for BasicCodeFetcher<'a> {
-	fn fetch_runtime_code(&self) -> Option<Cow<'_, [u8]>> {
-		Some(self.code.as_ref().into())
-	}
+	fn fetch_runtime_code(&self) -> Option<Cow<'_, [u8]>> { unreachable!() 
+
+}
 }
 
 impl<'a> BasicCodeFetcher<'a> {
-	fn new(code: Cow<'a, [u8]>) -> Self {
-		Self { hash: sp_crypto_hashing::blake2_256(&code).to_vec(), code }
-	}
+	fn new(code: Cow<'a, [u8]>) -> Self { unreachable!() 
 
-	fn runtime_code(&'a self) -> RuntimeCode<'a> {
-		RuntimeCode {
-			code_fetcher: self as &'a dyn FetchRuntimeCode,
-			heap_pages: None,
-			hash: self.hash.clone(),
-		}
-	}
+}
+
+	fn runtime_code(&'a self) -> RuntimeCode<'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Simple utility that is used to call into the runtime.
@@ -99,25 +99,25 @@ pub struct RuntimeCaller<'a, 'b, HF: HostFunctions> {
 
 impl<'a, 'b, HF: HostFunctions> RuntimeCaller<'a, 'b, HF> {
 	/// Instantiate a new runtime caller.
-	pub fn new(executor: &'b WasmExecutor<HF>, code_bytes: Cow<'a, [u8]>) -> Self {
-		Self { executor, code_fetcher: BasicCodeFetcher::new(code_bytes) }
-	}
+	pub fn new(executor: &'b WasmExecutor<HF>, code_bytes: Cow<'a, [u8]>) -> Self { unreachable!() 
+
+}
 
 	/// Calls a runtime function represented by a `method` name and `parity-scale-codec`
 	/// encodable arguments that will be passed to it.
-	pub fn call(&self, method: &str, data: impl Encode) -> Result<Vec<u8>> {
-		let mut ext = BasicExternalities::default();
-		self.executor
-			.call(
-				&mut ext,
-				&self.code_fetcher.runtime_code(),
-				method,
-				&data.encode(),
-				CallContext::Offchain,
-			)
-			.0
-			.map_err(Into::into)
-	}
+	pub fn call(&self, method: &str, data: impl Encode) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

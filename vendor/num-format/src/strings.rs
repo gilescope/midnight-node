@@ -30,9 +30,9 @@ impl<'a> DecimalStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 8 bytes.
     ///
     /// [`DecimalStr`]: struct.DecimalStr.html
-    pub fn new(s: &'a str) -> Result<DecimalStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<DecimalStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 /// Simple wrapper type for a `&str` to make sure its length is less than the maximum for
@@ -49,9 +49,9 @@ impl<'a> InfinityStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 128 bytes.
     ///
     /// [`InfinityStr`]: struct.InfinityStr.html
-    pub fn new(s: &'a str) -> Result<InfinityStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<InfinityStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 /// Simple wrapper type for a `&str` to make sure its length is less than the maximum for
@@ -68,9 +68,9 @@ impl<'a> MinusSignStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 7 bytes.
     ///
     /// [`MinusSignStr`]: struct.MinusSignStr.html
-    pub fn new(s: &'a str) -> Result<MinusSignStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<MinusSignStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 /// Simple wrapper type for a `&str` to make sure its length is less than the maximum for
@@ -87,9 +87,9 @@ impl<'a> NanStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 64 bytes.
     ///
     /// [`NanStr`]: struct.NanStr.html
-    pub fn new(s: &'a str) -> Result<NanStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<NanStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 /// Simple wrapper type for a `&str` to make sure its length is less than the maximum for
@@ -106,9 +106,9 @@ impl<'a> PlusSignStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 8 bytes.
     ///
     /// [`PlusSignStr`]: struct.PlusSignStr.html
-    pub fn new(s: &'a str) -> Result<PlusSignStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<PlusSignStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 /// Simple wrapper type for a `&str` to make sure its length is less than the maximum for
@@ -125,9 +125,9 @@ impl<'a> SeparatorStr<'a> {
     /// Returns an error if the provided `&str`'s length is more than 8 bytes.
     ///
     /// [`SeparatorStr`]: struct.SeparatorStr.html
-    pub fn new(s: &'a str) -> Result<SeparatorStr<'a>, Error> {
-        Self::_new(s)
-    }
+    pub fn new(s: &'a str) -> Result<SeparatorStr<'a>, Error> { unreachable!() 
+
+}
 }
 
 macro_rules! create_impls {

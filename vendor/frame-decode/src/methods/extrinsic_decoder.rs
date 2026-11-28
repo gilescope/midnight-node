@@ -110,57 +110,57 @@ impl<'info, TypeId> Extrinsic<'info, TypeId> {
     }
 
     /// The extrinsic version.
-    pub fn version(&self) -> u8 {
-        self.version
-    }
+    pub fn version(&self) -> u8 { unreachable!() 
+
+}
 
     /// The type of the extrinsic.
-    pub fn ty(&self) -> ExtrinsicType {
-        self.version_ty
-    }
+    pub fn ty(&self) -> ExtrinsicType { unreachable!() 
+
+}
 
     /// The length of the extrinsic payload, excluding the prefixed compact-encoded length bytes.
     #[allow(clippy::len_without_is_empty)]
-    pub fn len(&self) -> usize {
-        self.byte_len as usize
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// The name of the pallet that this extrinsic is calling into.
-    pub fn pallet_name(&self) -> &str {
-        &self.pallet_name
-    }
+    pub fn pallet_name(&self) -> &str { unreachable!() 
+
+}
 
     /// the index of the pallet that this extrinsic is calling into.
-    pub fn pallet_index(&self) -> u8 {
-        self.pallet_index
-    }
+    pub fn pallet_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// The name of the call that the extrinsic is making.
-    pub fn call_name(&self) -> &str {
-        &self.call_name
-    }
+    pub fn call_name(&self) -> &str { unreachable!() 
+
+}
 
     /// the index of the call that the extrinsic is making.
-    pub fn call_index(&self) -> u8 {
-        self.call_index
-    }
+    pub fn call_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// Does the extrinsic have a signature.
-    pub fn is_signed(&self) -> bool {
-        self.signature.is_some()
-    }
+    pub fn is_signed(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the extrinsic signature payload, if present. This contains the
     /// address and signature information.
-    pub fn signature_payload(&self) -> Option<&ExtrinsicSignature<TypeId>> {
-        self.signature.as_ref()
-    }
+    pub fn signature_payload(&self) -> Option<&ExtrinsicSignature<TypeId>> { unreachable!() 
+
+}
 
     /// Return the transaction extension payload, if present. This contains the
     /// transaction extensions.
-    pub fn transaction_extension_payload(&self) -> Option<&ExtrinsicExtensions<'info, TypeId>> {
-        self.extensions.as_ref()
-    }
+    pub fn transaction_extension_payload(&self) -> Option<&ExtrinsicExtensions<'info, TypeId>> { unreachable!() 
+
+}
 
     /// Iterate over the call data argument names and types.
     pub fn call_data(&self) -> impl ExactSizeIterator<Item = &NamedArg<'info, TypeId>> {
@@ -182,41 +182,41 @@ impl<'info, TypeId> Extrinsic<'info, TypeId> {
 
     /// Return a range denoting the arguments given to the call. This does *not* include
     /// the pallet index and call index bytes.
-    pub fn call_data_args_range(&self) -> Range<usize> {
-        let start = (self.pallet_index_idx + 2) as usize;
-        let end = self
-            .call_data()
-            .map(|a| a.range.end as usize)
-            .max()
-            .unwrap_or(start);
+    pub fn call_data_args_range(&self) -> Range<usize> { unreachable!() 
 
-        Range { start, end }
-    }
+
+
+
+
+
+
+
+}
 
     /// Map the signature type IDs to something else.
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> Extrinsic<'info, NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        Extrinsic {
-            compact_prefix_len: self.compact_prefix_len,
-            version: self.version,
-            version_ty: self.version_ty,
-            byte_len: self.byte_len,
-            signature: self.signature.map(|s| s.map_type_id(&mut f)),
-            extensions: self.extensions.map(|e| e.map_type_id(&mut f)),
-            pallet_name: self.pallet_name,
-            pallet_index: self.pallet_index,
-            pallet_index_idx: self.pallet_index_idx,
-            call_name: self.call_name,
-            call_index: self.call_index,
-            call_data: self
-                .call_data
-                .into_iter()
-                .map(|s| s.map_type_id(&mut f))
-                .collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The type of the extrinsic.
@@ -249,44 +249,44 @@ pub struct ExtrinsicSignature<TypeId> {
 
 impl<TypeId> ExtrinsicSignature<TypeId> {
     /// Return a range denoting the address bytes.
-    pub fn address_range(&self) -> Range<usize> {
-        Range {
-            start: self.address_start_idx as usize,
-            end: self.address_end_idx as usize,
-        }
-    }
+    pub fn address_range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+}
 
     /// The decoded address.
-    pub fn address_type(&self) -> &TypeId {
-        &self.address_ty
-    }
+    pub fn address_type(&self) -> &TypeId { unreachable!() 
+
+}
 
     /// Return a range denoting the signature bytes.
-    pub fn signature_range(&self) -> Range<usize> {
-        Range {
-            start: self.address_end_idx as usize,
-            end: self.signature_end_idx as usize,
-        }
-    }
+    pub fn signature_range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+}
 
     /// The decoded signature.
-    pub fn signature_type(&self) -> &TypeId {
-        &self.signature_ty
-    }
+    pub fn signature_type(&self) -> &TypeId { unreachable!() 
+
+}
 
     /// Map the signature type IDs to something else.
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> ExtrinsicSignature<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        ExtrinsicSignature {
-            address_start_idx: self.address_start_idx,
-            address_end_idx: self.address_end_idx,
-            signature_end_idx: self.signature_end_idx,
-            address_ty: f(self.address_ty),
-            signature_ty: f(self.signature_ty),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Information about the extrinsic signed extensions.
@@ -310,9 +310,9 @@ impl<'info, TypeId> ExtrinsicExtensions<'info, TypeId> {
     }
 
     /// The version of the transaction extensions
-    pub fn version(&self) -> u8 {
-        self.transaction_extensions_version
-    }
+    pub fn version(&self) -> u8 { unreachable!() 
+
+}
 
     /// Iterate over the signed extension argument names and types.
     pub fn iter(&self) -> impl ExactSizeIterator<Item = &NamedArg<'info, TypeId>> {
@@ -321,35 +321,35 @@ impl<'info, TypeId> ExtrinsicExtensions<'info, TypeId> {
 
     /// Return a range denoting the transaction extension bytes. This does
     /// *not* include any version byte.
-    pub fn range(&self) -> Range<usize> {
-        let start = self
-            .iter()
-            .map(|a| a.range.start as usize)
-            .min()
-            .unwrap_or(0);
-        let end = self
-            .iter()
-            .map(|a| a.range.end as usize)
-            .max()
-            .unwrap_or(start);
+    pub fn range(&self) -> Range<usize> { unreachable!() 
 
-        Range { start, end }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Map the extensions type IDs to something else.
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> ExtrinsicExtensions<'info, NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        ExtrinsicExtensions {
-            transaction_extensions_version: self.transaction_extensions_version,
-            transaction_extensions: self
-                .transaction_extensions
-                .into_iter()
-                .map(|s| s.map_type_id(&mut f))
-                .collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A single named argument.
@@ -365,13 +365,13 @@ impl<'info, TypeId> NamedArg<'info, TypeId> {
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> NamedArg<'info, NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        NamedArg {
-            name: self.name,
-            range: self.range,
-            ty: f(self.ty),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<TypeId> NamedArg<'_, TypeId> {
@@ -385,22 +385,22 @@ impl<TypeId> NamedArg<'_, TypeId> {
     }
 
     /// The name of this argument.
-    pub fn name(&self) -> &str {
-        &self.name
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Return a range denoting the bytes associated with this argument value.
-    pub fn range(&self) -> Range<usize> {
-        Range {
-            start: self.range.start as usize,
-            end: self.range.end as usize,
-        }
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+}
 
     /// The type ID associated with this argument value.
-    pub fn ty(&self) -> &TypeId {
-        &self.ty
-    }
+    pub fn ty(&self) -> &TypeId { unreachable!() 
+
+}
 }
 
 /// Decode an extrinsic, returning information about it.

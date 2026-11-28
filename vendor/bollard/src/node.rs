@@ -42,18 +42,18 @@ impl Docker {
     pub async fn list_nodes(
         &self,
         options: Option<crate::query_parameters::ListNodesOptions>,
-    ) -> Result<Vec<Node>, Error> {
-        let url = "/nodes";
+    ) -> Result<Vec<Node>, Error> { unreachable!() 
 
-        let req = self.build_request(
-            url,
-            Builder::new().method(Method::GET),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -75,18 +75,18 @@ impl Docker {
     ///
     /// docker.inspect_node("my_node_name");
     /// ```
-    pub async fn inspect_node(&self, node_name: &str) -> Result<Node, Error> {
-        let url = format!("/nodes/{node_name}");
+    pub async fn inspect_node(&self, node_name: &str) -> Result<Node, Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::GET),
-            None::<String>,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_value(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -120,18 +120,18 @@ impl Docker {
         &self,
         node_name: &str,
         options: Option<crate::query_parameters::DeleteNodeOptions>,
-    ) -> Result<(), Error> {
-        let url = format!("/nodes/{node_name}");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::DELETE),
-            options,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 
     /// ---
     ///
@@ -174,16 +174,16 @@ impl Docker {
         node_id: &str,
         spec: NodeSpec,
         options: crate::query_parameters::UpdateNodeOptions,
-    ) -> Result<(), Error> {
-        let url = format!("/nodes/{node_id}/update");
+    ) -> Result<(), Error> { unreachable!() 
 
-        let req = self.build_request(
-            &url,
-            Builder::new().method(Method::POST),
-            Some(options),
-            Docker::serialize_payload(Some(spec)),
-        );
 
-        self.process_into_unit(req).await
-    }
+
+
+
+
+
+
+
+
+}
 }

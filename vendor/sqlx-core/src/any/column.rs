@@ -17,15 +17,15 @@ pub struct AnyColumn {
 impl Column for AnyColumn {
     type Database = Any;
 
-    fn ordinal(&self) -> usize {
-        self.ordinal
-    }
+    fn ordinal(&self) -> usize { unreachable!() 
 
-    fn name(&self) -> &str {
-        &self.name
-    }
+}
 
-    fn type_info(&self) -> &AnyTypeInfo {
-        &self.type_info
-    }
+    fn name(&self) -> &str { unreachable!() 
+
+}
+
+    fn type_info(&self) -> &AnyTypeInfo { unreachable!() 
+
+}
 }

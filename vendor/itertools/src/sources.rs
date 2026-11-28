@@ -48,11 +48,11 @@ use std::mem;
 pub fn unfold<A, St, F>(initial_state: St, f: F) -> Unfold<St, F>
 where
     F: FnMut(&mut St) -> Option<A>,
-{
-    Unfold {
-        f,
-        state: initial_state,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<St, F> fmt::Debug for Unfold<St, F>
@@ -82,9 +82,9 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        (self.f)(&mut self.state)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// An iterator that infinitely applies function to value and yields results.
@@ -112,15 +112,15 @@ where
     type Item = St;
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        let next_state = (self.f)(&self.state);
-        Some(mem::replace(&mut self.state, next_state))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// Creates a new iterator that infinitely applies function to value and yields results.
@@ -145,9 +145,9 @@ where
 pub fn iterate<St, F>(initial_value: St, f: F) -> Iterate<St, F>
 where
     F: FnMut(&St) -> St,
-{
-    Iterate {
-        state: initial_value,
-        f,
-    }
+{ unreachable!() 
+
+
+
+
 }

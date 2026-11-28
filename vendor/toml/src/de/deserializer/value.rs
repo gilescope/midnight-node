@@ -46,18 +46,18 @@ pub struct ValueDeserializer<'i> {
 
 impl<'i> ValueDeserializer<'i> {
     /// Parse a TOML value
-    pub fn parse(raw: &'i str) -> Result<Self, Error> {
-        let input = DeValue::parse(raw)?;
-        let span = input.span();
-        let input = input.into_inner();
-        Ok(Self::with_parts(input, span))
-    }
+    pub fn parse(raw: &'i str) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Deprecated, replaced with [`ValueDeserializer::parse`]
     #[deprecated(since = "0.9.0", note = "replaced with `ValueDeserializer::parse`")]
-    pub fn new(raw: &'i str) -> Result<Self, Error> {
-        Self::parse(raw)
-    }
+    pub fn new(raw: &'i str) -> Result<Self, Error> { unreachable!() 
+
+}
 
     pub(crate) fn with_parts(input: DeValue<'i>, span: core::ops::Range<usize>) -> Self {
         Self {
@@ -67,18 +67,18 @@ impl<'i> ValueDeserializer<'i> {
         }
     }
 
-    pub(crate) fn with_struct_key_validation(mut self) -> Self {
-        self.validate_struct_keys = true;
-        self
-    }
+    pub(crate) fn with_struct_key_validation(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'i> From<Spanned<DeValue<'i>>> for ValueDeserializer<'i> {
-    fn from(root: Spanned<DeValue<'i>>) -> Self {
-        let span = root.span();
-        let root = root.into_inner();
-        Self::with_parts(root, span)
-    }
+    fn from(root: Spanned<DeValue<'i>>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
@@ -128,31 +128,31 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
     fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        self.deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        self.deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     // `None` is interpreted as a missing field so be sure to implement `Some`
     // as a present field.
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let span = self.span.clone();
-        visitor.visit_some(self).map_err(|mut e: Self::Error| {
-            if e.span().is_none() {
-                e.set_span(Some(span));
-            }
-            e
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -161,17 +161,17 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let span = self.span.clone();
-        visitor
-            .visit_newtype_struct(self)
-            .map_err(|mut e: Self::Error| {
-                if e.span().is_none() {
-                    e.set_span(Some(span));
-                }
-                e
-            })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -227,22 +227,22 @@ impl<'de> serde_core::Deserializer<'de> for ValueDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        let span = self.span.clone();
-        match self.input {
-            DeValue::String(v) => visitor.visit_enum(v.into_deserializer()),
-            DeValue::Table(v) => {
-                TableDeserializer::new(v, span.clone()).deserialize_enum(name, variants, visitor)
-            }
-            _ => Err(Error::custom("wanted string or table", Some(span.clone()))),
-        }
-        .map_err(|mut e: Self::Error| {
-            if e.span().is_none() {
-                e.set_span(Some(span));
-            }
-            e
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     serde_core::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string seq
@@ -262,9 +262,9 @@ impl<'de> serde_core::de::IntoDeserializer<'de, Error> for ValueDeserializer<'de
 impl<'de> serde_core::de::IntoDeserializer<'de, Error> for Spanned<DeValue<'de>> {
     type Deserializer = ValueDeserializer<'de>;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        ValueDeserializer::from(self)
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 pub(crate) fn validate_struct_keys(

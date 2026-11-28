@@ -14,97 +14,97 @@ pub struct Bip32PrivateKey(ed25519_bip32::XPrv);
 impl Bip32PrivateKey {
     const BECH32_HRP: &'static str = "xprv";
 
-    pub fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self {
-        let mut buf = [0u8; XPRV_SIZE];
-        rng.fill_bytes(&mut buf);
-        let xprv = XPrv::normalize_bytes_force3rd(buf);
+    pub fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self { unreachable!() 
 
-        Self(xprv)
-    }
+
+
+
+
+}
 
     pub fn generate_with_mnemonic<T: RngCore + CryptoRng>(
         mut rng: T,
         password: String,
-    ) -> (Self, Mnemonic) {
-        let mut buf = [0u8; 64];
-        rng.fill_bytes(&mut buf);
+    ) -> (Self, Mnemonic) { unreachable!() 
 
-        let bip39 = Mnemonic::generate_in_with(&mut rng, Language::English, 24).unwrap();
 
-        let entropy = bip39.clone().to_entropy();
 
-        let mut pbkdf2_result = [0; XPRV_SIZE];
 
-        const ITER: u32 = 4096; // TODO: BIP39 says 2048, CML uses 4096?
 
-        let mut mac = Hmac::new(Sha512::new(), password.as_bytes());
-        pbkdf2(&mut mac, &entropy, ITER, &mut pbkdf2_result);
 
-        (Self(XPrv::normalize_bytes_force3rd(pbkdf2_result)), bip39)
-    }
 
-    pub fn from_bytes(bytes: [u8; 96]) -> Result<Self, Error> {
-        XPrv::from_bytes_verified(bytes)
-            .map(Self)
-            .map_err(Error::Xprv)
-    }
 
-    pub fn as_bytes(&self) -> Vec<u8> {
-        self.0.as_ref().to_vec()
-    }
 
-    pub fn from_bip39_mnenomic(mnemonic: String, password: String) -> Result<Self, Error> {
-        let bip39 = Mnemonic::parse(mnemonic).map_err(Error::Mnemonic)?;
-        let entropy = bip39.to_entropy();
 
-        let mut pbkdf2_result = [0; XPRV_SIZE];
 
-        const ITER: u32 = 4096; // TODO: BIP39 says 2048, CML uses 4096?
 
-        let mut mac = Hmac::new(Sha512::new(), password.as_bytes());
-        pbkdf2(&mut mac, &entropy, ITER, &mut pbkdf2_result);
 
-        Ok(Self(XPrv::normalize_bytes_force3rd(pbkdf2_result)))
-    }
 
-    pub fn derive(&self, index: u32) -> Self {
-        Self(self.0.derive(ed25519_bip32::DerivationScheme::V2, index))
-    }
 
-    pub fn to_ed25519_private_key(&self) -> PrivateKey {
-        PrivateKey::Extended(unsafe {
-            // The use of unsafe is allowed here. The key is an Extended Secret Key
-            // already because it passed through the ed25519_bip32 crates checks
-            SecretKeyExtended::from_bytes_unchecked(self.0.extended_secret_key())
-        })
-    }
+}
 
-    pub fn to_public(&self) -> Bip32PublicKey {
-        Bip32PublicKey(self.0.public())
-    }
+    pub fn from_bytes(bytes: [u8; 96]) -> Result<Self, Error> { unreachable!() 
 
-    pub fn chain_code(&self) -> [u8; 32] {
-        *self.0.chain_code()
-    }
 
-    pub fn to_bech32(&self) -> String {
-        bech32::encode(
-            Self::BECH32_HRP,
-            self.as_bytes().to_base32(),
-            bech32::Variant::Bech32,
-        )
-        .unwrap()
-    }
 
-    pub fn from_bech32(bech32: String) -> Result<Self, Error> {
-        let (hrp, data, _) = bech32::decode(&bech32).map_err(Error::InvalidBech32)?;
-        if hrp != Self::BECH32_HRP {
-            Err(Error::InvalidBech32Hrp)
-        } else {
-            let data = Vec::<u8>::from_base32(&data).map_err(Error::InvalidBech32)?;
-            Self::from_bytes(data.try_into().map_err(|_| Error::UnexpectedBech32Length)?)
-        }
-    }
+}
+
+    pub fn as_bytes(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+    pub fn from_bip39_mnenomic(mnemonic: String, password: String) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn derive(&self, index: u32) -> Self { unreachable!() 
+
+}
+
+    pub fn to_ed25519_private_key(&self) -> PrivateKey { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn to_public(&self) -> Bip32PublicKey { unreachable!() 
+
+}
+
+    pub fn chain_code(&self) -> [u8; 32] { unreachable!() 
+
+}
+
+    pub fn to_bech32(&self) -> String { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn from_bech32(bech32: String) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Ed25519-BIP32 HD Public Key
@@ -114,49 +114,49 @@ pub struct Bip32PublicKey(ed25519_bip32::XPub);
 impl Bip32PublicKey {
     const BECH32_HRP: &'static str = "xpub";
 
-    pub fn from_bytes(bytes: [u8; 64]) -> Self {
-        Self(XPub::from_bytes(bytes))
-    }
+    pub fn from_bytes(bytes: [u8; 64]) -> Self { unreachable!() 
 
-    pub fn as_bytes(&self) -> Vec<u8> {
-        self.0.as_ref().to_vec()
-    }
+}
 
-    pub fn derive(&self, index: u32) -> Result<Self, Error> {
-        self.0
-            .derive(ed25519_bip32::DerivationScheme::V2, index)
-            .map(Self)
-            .map_err(Error::DerivationError)
-    }
+    pub fn as_bytes(&self) -> Vec<u8> { unreachable!() 
 
-    pub fn to_ed25519_pubkey(&self) -> ed25519::PublicKey {
-        self.0.public_key().into()
-    }
+}
 
-    pub fn chain_code(&self) -> [u8; 32] {
-        *self.0.chain_code()
-    }
+    pub fn derive(&self, index: u32) -> Result<Self, Error> { unreachable!() 
 
-    pub fn to_bech32(&self) -> String {
-        bech32::encode(
-            Self::BECH32_HRP,
-            self.as_bytes().to_base32(),
-            bech32::Variant::Bech32,
-        )
-        .unwrap()
-    }
 
-    pub fn from_bech32(bech32: String) -> Result<Self, Error> {
-        let (hrp, data, _) = bech32::decode(&bech32).map_err(Error::InvalidBech32)?;
-        if hrp != Self::BECH32_HRP {
-            Err(Error::InvalidBech32Hrp)
-        } else {
-            let data = Vec::<u8>::from_base32(&data).map_err(Error::InvalidBech32)?;
-            Ok(Self::from_bytes(
-                data.try_into().map_err(|_| Error::UnexpectedBech32Length)?,
-            ))
-        }
-    }
+
+
+}
+
+    pub fn to_ed25519_pubkey(&self) -> ed25519::PublicKey { unreachable!() 
+
+}
+
+    pub fn chain_code(&self) -> [u8; 32] { unreachable!() 
+
+}
+
+    pub fn to_bech32(&self) -> String { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn from_bech32(bech32: String) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

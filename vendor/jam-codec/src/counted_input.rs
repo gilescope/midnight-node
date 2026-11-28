@@ -24,44 +24,44 @@ pub struct CountedInput<'a, I: crate::Input> {
 
 impl<'a, I: crate::Input> CountedInput<'a, I> {
 	/// Create a new `CountedInput` with the given input.
-	pub fn new(input: &'a mut I) -> Self {
-		Self { input, counter: 0 }
-	}
+	pub fn new(input: &'a mut I) -> Self { unreachable!() 
+
+}
 
 	/// Get the number of bytes successfully read.
-	pub fn count(&self) -> u64 {
-		self.counter
-	}
+	pub fn count(&self) -> u64 { unreachable!() 
+
+}
 }
 
 impl<I: crate::Input> crate::Input for CountedInput<'_, I> {
-	fn remaining_len(&mut self) -> Result<Option<usize>, crate::Error> {
-		self.input.remaining_len()
-	}
+	fn remaining_len(&mut self) -> Result<Option<usize>, crate::Error> { unreachable!() 
 
-	fn read(&mut self, into: &mut [u8]) -> Result<(), crate::Error> {
-		self.input.read(into).inspect(|_r| {
-			self.counter = self.counter.saturating_add(into.len().try_into().unwrap_or(u64::MAX));
-		})
-	}
+}
 
-	fn read_byte(&mut self) -> Result<u8, crate::Error> {
-		self.input.read_byte().inspect(|_r| {
-			self.counter = self.counter.saturating_add(1);
-		})
-	}
+	fn read(&mut self, into: &mut [u8]) -> Result<(), crate::Error> { unreachable!() 
 
-	fn ascend_ref(&mut self) {
-		self.input.ascend_ref()
-	}
 
-	fn descend_ref(&mut self) -> Result<(), crate::Error> {
-		self.input.descend_ref()
-	}
 
-	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), crate::Error> {
-		self.input.on_before_alloc_mem(size)
-	}
+}
+
+	fn read_byte(&mut self) -> Result<u8, crate::Error> { unreachable!() 
+
+
+
+}
+
+	fn ascend_ref(&mut self) { unreachable!() 
+
+}
+
+	fn descend_ref(&mut self) -> Result<(), crate::Error> { unreachable!() 
+
+}
+
+	fn on_before_alloc_mem(&mut self, size: usize) -> Result<(), crate::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

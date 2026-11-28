@@ -27,10 +27,10 @@ where
 
     // SAFETY: this is the reverse transmute between [T; K*N] and [[T; K], M], which is guaranteed
     // to be safe by the Rust memory layout of these types.
-    fn flatten(self) -> Array<T, Self::OutputSize> {
-        let whole = ManuallyDrop::new(self);
-        unsafe { ptr::read(whole.as_ptr().cast()) }
-    }
+    fn flatten(self) -> Array<T, Self::OutputSize> { unreachable!() 
+
+
+}
 }
 
 /// Defines a sequence that can be split into a sequence of smaller sequences of uniform size.
@@ -56,14 +56,14 @@ where
     // SAFETY: this is doing the same thing as what is done in `Array::split`.
     // Basically, this is doing transmute between [T; K*N] and [[T; K], M], which is guaranteed to
     // be safe by the Rust memory layout of these types.
-    fn unflatten(self) -> Array<Self::Part, M> {
-        let part_size = Quot::<N, M>::USIZE;
-        let whole = ManuallyDrop::new(self);
-        Array::from_fn(|i| unsafe {
-            let offset = i.checked_mul(part_size).expect("overflow");
-            ptr::read(whole.as_ptr().add(offset).cast())
-        })
-    }
+    fn unflatten(self) -> Array<Self::Part, M> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, N, M> Unflatten<M> for &'a Array<T, N>
@@ -77,15 +77,15 @@ where
     // SAFETY: this is doing the same thing as what is done in `Array::split`.
     // Basically, this is doing transmute between [T; K*N] and [[T; K], M], which is guaranteed to
     // be safe by the Rust memory layout of these types.
-    fn unflatten(self) -> Array<Self::Part, M> {
-        let part_size = Quot::<N, M>::USIZE;
-        let mut ptr: *const T = self.as_ptr();
-        Array::from_fn(|_i| unsafe {
-            let part = &*(ptr.cast());
-            ptr = ptr.add(part_size);
-            part
-        })
-    }
+    fn unflatten(self) -> Array<Self::Part, M> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

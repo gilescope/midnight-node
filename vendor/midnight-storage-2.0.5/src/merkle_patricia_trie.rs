@@ -49,18 +49,18 @@ impl<V: Storable<D> + Tagged, D: DB, A: Storable<D> + Annotation<V> + Tagged> Ta
     fn tag() -> std::borrow::Cow<'static, str> {
         format!("mpt({},{})", V::tag(), A::tag()).into()
     }
-    fn tag_unique_factor() -> String {
-        <Node<V, D, A>>::tag_unique_factor()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(MerklePatriciaTrie<()>);
 
 impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> Default
     for MerklePatriciaTrie<V, D, A>
 {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V, D, A> {
@@ -200,9 +200,9 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V
     }
 
     /// Whether [`Self::canonicity`] holds.
-    pub fn is_canonical(&self) -> bool {
-        self.canonicity().is_ok()
-    }
+    pub fn is_canonical(&self) -> bool { unreachable!() 
+
+}
 
     /// Insert a value into the trie
     pub fn insert(&self, path: &[u8], value: V) -> Self {
@@ -277,22 +277,22 @@ impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> MerklePatriciaTrie<V
 }
 
 impl<V: Storable<D>, D: DB, A: Storable<D> + Annotation<V>> Hash for MerklePatriciaTrie<V, D, A> {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        <Sp<Node<V, D, A>, D> as Hash>::hash(&self.0, state)
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 
     fn hash_slice<H: std::hash::Hasher>(data: &[Self], state: &mut H)
     where
         Self: Sized,
-    {
-        Sp::<Node<V, D, A>, D>::hash_slice(
-            &data
-                .iter()
-                .map(|d| d.0.clone())
-                .collect::<std::vec::Vec<Sp<Node<V, D, A>, D>>>(),
-            state,
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<V: Storable<D> + Ord, D: DB, A: Storable<D> + Ord + Annotation<V>> Ord
@@ -306,9 +306,9 @@ impl<V: Storable<D> + Ord, D: DB, A: Storable<D> + Ord + Annotation<V>> Ord
 impl<V: Storable<D> + PartialOrd, D: DB, A: Storable<D> + PartialOrd + Annotation<V>> PartialOrd
     for MerklePatriciaTrie<V, D, A>
 {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.0.partial_cmp(&other.0)
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 /// Iterator over (path, value) pairs in `MerklePatriciaTrie`
@@ -394,13 +394,13 @@ impl<T: Storable<D> + Tagged + 'static, D: DB, A: Storable<D> + Annotation<T> + 
     fn tag() -> std::borrow::Cow<'static, str> {
         format!("mpt-node({},{})", T::tag(), A::tag()).into()
     }
-    fn tag_unique_factor() -> String {
-        let a = A::tag();
-        let t = T::tag();
-        format!(
-            "[(),({a},{t}),({a},array(mpt-node({a},{t}),16)),({a},vec(u8),mpt-node({a},{t})),({a},{t},mpt-node({a},{t}))]"
-        )
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+
+
+
+
+}
 }
 tag_enforcement_test!(Node<(), DefaultDB, SizeAnn>);
 
@@ -445,9 +445,9 @@ impl Semigroup for u64 {
 }
 
 impl Monoid for u64 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for u128 {
@@ -457,33 +457,33 @@ impl Semigroup for u128 {
 }
 
 impl Monoid for u128 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for i64 {
-    fn append(&self, other: &Self) -> Self {
-        self.saturating_add(*other)
-    }
+    fn append(&self, other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Monoid for i64 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for i128 {
-    fn append(&self, other: &Self) -> Self {
-        self.saturating_add(*other)
-    }
+    fn append(&self, other: &Self) -> Self { unreachable!() 
+
+}
 }
 
 impl Monoid for i128 {
-    fn empty() -> Self {
-        0
-    }
+    fn empty() -> Self { unreachable!() 
+
+}
 }
 
 fn compress_nibbles(nibbles: &[u8]) -> std::vec::Vec<u8> {
@@ -580,9 +580,9 @@ impl HasSize for SizeAnn {
         self.0
     }
 
-    fn set_size(&self, x: u64) -> Self {
-        SizeAnn(x)
-    }
+    fn set_size(&self, x: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl Semigroup for SizeAnn {

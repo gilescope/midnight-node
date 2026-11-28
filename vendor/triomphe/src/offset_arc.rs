@@ -44,42 +44,42 @@ impl<T: RefUnwindSafe> UnwindSafe for OffsetArc<T> {}
 impl<T> Deref for OffsetArc<T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &Self::Target {
-        unsafe { &*self.ptr.as_ptr() }
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<T> Clone for OffsetArc<T> {
     #[inline]
-    fn clone(&self) -> Self {
-        Arc::into_raw_offset(self.clone_arc())
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Drop for OffsetArc<T> {
-    fn drop(&mut self) {
-        let _ = Arc::from_raw_offset(OffsetArc {
-            ptr: self.ptr,
-            phantom: PhantomData,
-        });
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for OffsetArc<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq for OffsetArc<T> {
-    fn eq(&self, other: &OffsetArc<T>) -> bool {
-        *(*self) == *(*other)
-    }
+    fn eq(&self, other: &OffsetArc<T>) -> bool { unreachable!() 
+
+}
 
     #[allow(clippy::partialeq_ne_impl)]
-    fn ne(&self, other: &OffsetArc<T>) -> bool {
-        *(*self) != *(*other)
-    }
+    fn ne(&self, other: &OffsetArc<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> OffsetArc<T> {
@@ -89,14 +89,14 @@ impl<T> OffsetArc<T> {
     pub fn with_arc<F, U>(&self, f: F) -> U
     where
         F: FnOnce(&Arc<T>) -> U,
-    {
-        // Synthesize transient Arc, which never touches the refcount of the ArcInner.
-        let transient = unsafe { ManuallyDrop::new(Arc::from_raw(self.ptr.as_ptr())) };
+    { unreachable!() 
 
-        // Expose the transient Arc to the callback, which may clone it if it wants
-        // and forward the result to the user
-        f(&transient)
-    }
+
+
+
+
+
+}
 
     /// If uniquely owned, provide a mutable reference
     /// Else create a copy, and mutate that
@@ -106,38 +106,38 @@ impl<T> OffsetArc<T> {
     pub fn make_mut(&mut self) -> &mut T
     where
         T: Clone,
-    {
-        unsafe {
-            // extract the OffsetArc as an owned variable. This does not modify
-            // the refcount and we should be careful to not drop `this`
-            let this = ptr::read(self);
-            // treat it as a real Arc, but wrapped in a ManuallyDrop
-            // in case `Arc::make_mut()` panics in the clone impl
-            let mut arc = ManuallyDrop::new(Arc::from_raw_offset(this));
-            // obtain the mutable reference. Cast away the lifetime since
-            // we have the right lifetime bounds in the parameters.
-            // This may mutate `arc`.
-            let ret = Arc::make_mut(&mut *arc) as *mut _;
-            // Store the possibly-mutated arc back inside, after converting
-            // it to a OffsetArc again. Release the ManuallyDrop.
-            // This also does not modify the refcount or call drop on self
-            ptr::write(self, Arc::into_raw_offset(ManuallyDrop::into_inner(arc)));
-            &mut *ret
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Clone it as an `Arc`
     #[inline]
-    pub fn clone_arc(&self) -> Arc<T> {
-        OffsetArc::with_arc(self, |a| a.clone())
-    }
+    pub fn clone_arc(&self) -> Arc<T> { unreachable!() 
+
+}
 
     /// Produce a pointer to the data that can be converted back
     /// to an `Arc`
     #[inline]
-    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> {
-        ArcBorrow(self.ptr, PhantomData)
-    }
+    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> { unreachable!() 
+
+}
 
     /// The reference count of this `Arc`.
     ///
@@ -148,7 +148,7 @@ impl<T> OffsetArc<T> {
     /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
     /// however `triomphe::Arc` does not support weak references.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        Self::with_arc(this, |arc| Arc::strong_count(arc))
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+}
 }

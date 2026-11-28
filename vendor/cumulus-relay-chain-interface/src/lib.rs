@@ -81,27 +81,27 @@ pub enum RelayChainError {
 }
 
 impl From<RelayChainError> for ApiError {
-	fn from(r: RelayChainError) -> Self {
-		sp_api::ApiError::Application(Box::new(r))
-	}
+	fn from(r: RelayChainError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<CodecError> for RelayChainError {
-	fn from(e: CodecError) -> Self {
-		RelayChainError::DeserializationError(e)
-	}
+	fn from(e: CodecError) -> Self { unreachable!() 
+
+}
 }
 
 impl From<RelayChainError> for sp_blockchain::Error {
-	fn from(r: RelayChainError) -> Self {
-		sp_blockchain::Error::Application(Box::new(r))
-	}
+	fn from(r: RelayChainError) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: std::error::Error + Send + Sync + 'static> From<Box<T>> for RelayChainError {
-	fn from(r: Box<T>) -> Self {
-		RelayChainError::Application(r)
-	}
+	fn from(r: Box<T>) -> Self { unreachable!() 
+
+}
 }
 
 /// Trait that provides all necessary methods for interaction between collator and relay chain.
@@ -473,7 +473,7 @@ pub async fn call_runtime_api<R>(
 ) -> RelayChainResult<R>
 where
 	R: Decode,
-{
-	let res = client.call_runtime_api(method_name, hash, &payload.encode()).await?;
-	Decode::decode(&mut &*res).map_err(Into::into)
+{ unreachable!() 
+
+
 }

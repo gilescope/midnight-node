@@ -37,25 +37,25 @@ impl Error {
         }
     }
 
-    pub unsafe fn emit_error(emitter: *const sys::yaml_emitter_t) -> Self {
-        Error {
-            kind: unsafe { (*emitter).error },
-            problem: match NonNull::new(unsafe { (*emitter).problem as *mut _ }) {
-                Some(problem) => unsafe { CStr::from_ptr(problem) },
-                None => {
-                    CStr::from_bytes_with_nul(b"libyaml emitter failed but there is no error\0")
-                }
-            },
-            problem_offset: 0,
-            problem_mark: Mark {
-                sys: unsafe { MaybeUninit::<sys::yaml_mark_t>::zeroed().assume_init() },
-            },
-            context: None,
-            context_mark: Mark {
-                sys: unsafe { MaybeUninit::<sys::yaml_mark_t>::zeroed().assume_init() },
-            },
-        }
-    }
+    pub unsafe fn emit_error(emitter: *const sys::yaml_emitter_t) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn mark(&self) -> Mark {
         self.problem_mark
@@ -120,9 +120,9 @@ pub(crate) struct Mark {
 }
 
 impl Mark {
-    pub fn index(&self) -> u64 {
-        self.sys.index
-    }
+    pub fn index(&self) -> u64 { unreachable!() 
+
+}
 
     pub fn line(&self) -> u64 {
         self.sys.line

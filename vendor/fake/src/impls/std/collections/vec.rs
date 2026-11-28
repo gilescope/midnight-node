@@ -5,14 +5,14 @@ impl<T> Dummy<Faker> for Vec<T>
 where
     T: Dummy<Faker>,
 {
-    fn dummy_with_rng<R: Rng + ?Sized>(config: &Faker, rng: &mut R) -> Self {
-        let len = super::get_len(config, rng);
-        let mut v = Vec::with_capacity(len);
-        for _ in 0..len {
-            v.push(config.fake_with_rng(rng));
-        }
-        v
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(config: &Faker, rng: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, E, L> Dummy<(E, L)> for Vec<T>
@@ -20,14 +20,14 @@ where
     T: Dummy<E>,
     usize: Dummy<L>,
 {
-    fn dummy_with_rng<R: Rng + ?Sized>(config: &(E, L), rng: &mut R) -> Self {
-        let len: usize = config.1.fake_with_rng(rng);
-        let mut v = Vec::with_capacity(len);
-        for _ in 0..len {
-            v.push(config.0.fake_with_rng(rng));
-        }
-        v
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(config: &(E, L), rng: &mut R) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Creates a vec with fake values.

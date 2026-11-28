@@ -659,30 +659,30 @@ impl<D: DB> StorageBackend<D> {
         key: &ArenaHash<D::Hasher>,
         max_depth: Option<usize>,
         truncate: bool,
-    ) {
-        let max_count = if self.cache_size > 0 {
-            Some(self.cache_size)
-        } else {
-            None
-        };
-        let mut kvs = self.database.bfs_get_nodes(
-            key,
-            |key| {
-                self.peek_from_memory(key)
-                    .and_then(|cv| cv.get_obj().cloned())
-            },
-            truncate,
-            max_depth,
-            max_count,
-        );
-        // The `bfs_get_nodes` to return `kvs` in traversal order. We insert
-        // them here in reverse traversal order, so that the root is lru, and
-        // lru-age increases with depth.
-        kvs.reverse();
-        for (k, v) in kvs {
-            self.cache_insert_new_key(k, CacheValue::Read { obj: v })
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Flush writes implied by `CacheValue` values to DB.
     ///
@@ -827,17 +827,17 @@ impl<D: DB> StorageBackend<D> {
     /// function is to help avoid the write cache becoming too large. But what
     /// we may want is an intermediate version, that flushes all *referenced*
     /// pending writes in the write cache.
-    pub fn flush_cache_evictions_to_db(&mut self) {
-        if self.cache_size == 0 {
-            return;
-        }
-        let mut evictions = HashMap::new();
-        while self.write_cache.len() > self.cache_size {
-            let (k, v) = self.write_cache.pop_lru().unwrap();
-            evictions.insert(k, v);
-        }
-        self.flush_to_db(evictions.into_iter());
-    }
+    pub fn flush_cache_evictions_to_db(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Push all pending writes to the DB.
     pub fn flush_all_changes_to_db(&mut self) {
@@ -858,9 +858,9 @@ impl<D: DB> StorageBackend<D> {
     /// Note that the bound is approximate; garbage collection will attempt to target this time,
     /// but may over- or under-shoot. A return value of `0` does *not* mean no progress is being
     /// made.
-    pub fn gc(&mut self, bound: std::time::Duration) -> usize {
-        self.gc_override_gc_roots(bound, |db| db.get_roots().keys().cloned().collect())
-    }
+    pub fn gc(&mut self, bound: std::time::Duration) -> usize { unreachable!() 
+
+}
 
     #[cfg(feature = "gc-v1")]
     /// Acts a [`gc`], but forcibly overrides the database roots with a specified root set.
@@ -872,26 +872,26 @@ impl<D: DB> StorageBackend<D> {
         &mut self,
         bound: std::time::Duration,
         roots: impl for<'a> FnOnce(&'a mut D) -> Vec<ArenaHash<D::Hasher>>,
-    ) -> usize {
-        let t0 = std::time::Instant::now();
-        let culled = self.gc_state.run(
-            self.live_inserts.iter().cloned(),
-            || bound.saturating_sub(t0.elapsed()),
-            &mut self.database,
-            |key| {
-                self.write_cache
-                    .peek(&key)
-                    .or_else(|| self.read_cache.peek(&key))
-                    .and_then(|v| v.get_obj())
-            },
-            roots,
-        );
-        for hash in culled.iter() {
-            self.write_cache.remove(hash);
-            self.read_cache.remove(hash);
-        }
-        culled.len()
-    }
+    ) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(all(test, feature = "gc-v1"))]
     pub(crate) fn gc_budgeted(
@@ -956,62 +956,62 @@ impl<D: DB> StorageBackend<D> {
     // initial set of `unreachable_keys`, we could just partially process this
     // set, instead of fully processing it as we do now.
     #[cfg(not(feature = "layout-v2"))]
-    pub fn gc(&mut self) {
-        // Compute unreachable keys, taking memory into account.
-        let db_unreachable_keys = self.database.get_unreachable_keys();
-        let mut mem_unreachable_keys = vec![];
-        for (k, v) in self.write_cache.iter() {
-            if v.get_obj().map(|o| o.ref_count) == Some(0) {
-                mem_unreachable_keys.push(k.clone());
-            }
-        }
-        // For the purposes of GC, root keys include live inserts.
-        let root_keys: HashSet<_> = self
-            .get_roots()
-            .into_keys()
-            .chain(self.live_inserts.clone())
-            .collect();
-        let mut unreachable_keys: std::vec::Vec<_> = db_unreachable_keys
-            .into_iter()
-            .chain(mem_unreachable_keys)
-            .filter(|k| !root_keys.contains(k))
-            .collect();
+    pub fn gc(&mut self) { unreachable!() 
 
-        // Mark unreachable keys for deletion, decrementing child ref counts,
-        // and marking children that become unreachable this way.
-        let mut keys_to_delete = vec![];
-        while let Some(key) = unreachable_keys.pop() {
-            // Load node for `key` and all its children.
-            let max_depth = 1;
-            let truncate = false;
-            self.pre_fetch(&key, Some(max_depth), truncate);
-            let node = self.peek_from_memory(&key).unwrap().get_obj().cloned();
 
-            // Decrement child ref counts, and mark unreachable any children
-            // whose ref count goes to zero.
-            if let Some(node) = node {
-                self.update_counts(&node.children, Delta::new_ref_delta(-1));
-                for child_key in node.children.iter().flat_map(ArenaKey::refs) {
-                    // Unless the cache is unreasonably small, all of the children
-                    // will already be in memory from the `pre_fetch` above, so this
-                    // `get` won't trigger any full pre-fetches.
-                    if self.get(child_key).unwrap().ref_count == 0 && !root_keys.contains(child_key)
-                    {
-                        unreachable_keys.push(child_key.clone());
-                    }
-                }
-            }
-            keys_to_delete.push(key);
-        }
 
-        // Delete all unreachable keys from memory and db.
-        for key in &keys_to_delete {
-            self.write_cache.remove(key);
-            self.read_cache.remove(key);
-        }
-        let batch_deletes = keys_to_delete.into_iter().map(|k| (k, Update::DeleteNode));
-        self.database.batch_update(batch_deletes);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempt to get in-memory value, without updating cache ordering.
     fn peek_from_memory(&self, key: &ArenaHash<D::Hasher>) -> Option<&CacheValue<D::Hasher>> {
@@ -1191,12 +1191,12 @@ impl<D: DB> StorageBackend<D> {
     ///
     /// This ignores the write-cache data other than `OnDiskObject`s, which
     /// includes the ref deltas. But that data should be relatively small.
-    pub fn get_write_cache_obj_bytes(&self) -> usize {
-        self.write_cache
-            .iter()
-            .flat_map(|(_, cv)| cv.get_obj().map(|o| o.size()))
-            .sum()
-    }
+    pub fn get_write_cache_obj_bytes(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -1290,44 +1290,44 @@ impl<H: WellBehavedHasher> OnDiskObject<H> {
 // Unsure why this a manual implementation necessary: deriving `PartialEq`
 // compiles, but then usage fails!?
 impl<H: WellBehavedHasher> PartialEq for OnDiskObject<H> {
-    fn eq(&self, other: &Self) -> bool {
-        #[cfg(not(feature = "layout-v2"))]
-        {
-            self.data.eq(&other.data)
-                && self.ref_count.eq(&other.ref_count)
-                && self.children.eq(&other.children)
-        }
-        #[cfg(feature = "layout-v2")]
-        {
-            self.data.eq(&other.data) && self.children.eq(&other.children)
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<H: WellBehavedHasher> Distribution<OnDiskObject<H>> for Standard {
     /// Generate a random `OnDiskObject` with small internal vectors.
-    fn sample<R: rand::prelude::Rng + ?Sized>(&self, rng: &mut R) -> OnDiskObject<H> {
-        // Generate a vector of length at most 10.
-        fn rand_vec<T, R: rand::prelude::Rng + ?Sized>(
-            rng: &mut R,
-            f: impl Fn(&mut R) -> T,
-        ) -> std::vec::Vec<T> {
-            const MAX_LEN: usize = 10;
-            let len = rng.gen_range(0..MAX_LEN);
-            let mut v = std::vec::Vec::with_capacity(len);
-            for _ in 0..len {
-                v.push(f(rng));
-            }
-            v
-        }
-        OnDiskObject {
-            data: rand_vec(rng, |r| r.r#gen()),
-            #[cfg(not(feature = "layout-v2"))]
-            // u64 is too big to fit into i64 (SQLite INTEGER) so we need to slightly adjust it
-            ref_count: rng.gen_range(0..=i64::MAX as u64),
-            children: rand_vec(rng, |r| ArenaKey::Ref(r.r#gen())),
-        }
-    }
+    fn sample<R: rand::prelude::Rng + ?Sized>(&self, rng: &mut R) -> OnDiskObject<H> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Raw DAG nodes for testing.

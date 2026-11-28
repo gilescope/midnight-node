@@ -86,13 +86,13 @@ where
     E: Into<ResolveError> + From<ProtoError> + Error + Clone + Send + Unpin + 'static,
 {
     #[doc(hidden)]
-    pub fn new(max_size: usize, client: C, preserve_intermediates: bool) -> Self {
-        Self::with_cache(
-            DnsLru::new(max_size, TtlConfig::default()),
-            client,
-            preserve_intermediates,
-        )
-    }
+    pub fn new(max_size: usize, client: C, preserve_intermediates: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     pub(crate) fn with_cache(lru: DnsLru, client: C, preserve_intermediates: bool) -> Self {
         let query_depth = Arc::new(AtomicU8::new(0));
@@ -481,9 +481,9 @@ where
     }
 
     /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) {
-        self.lru.clear();
-    }
+    pub fn clear_cache(&self) { unreachable!() 
+
+}
 }
 
 enum Records {

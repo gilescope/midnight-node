@@ -11,18 +11,18 @@ where
     N: ArrayLength<T>,
 {
     #[inline]
-    fn default() -> Self {
-        Self::generate(|_| T::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: Clone, N> Clone for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn clone(&self) -> GenericArray<T, N> {
-        self.map(Clone::clone)
-    }
+    fn clone(&self) -> GenericArray<T, N> { unreachable!() 
+
+}
 }
 
 impl<T: Copy, N> Copy for GenericArray<T, N>
@@ -36,9 +36,9 @@ impl<T: PartialEq, N> PartialEq for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn eq(&self, other: &Self) -> bool {
-        **self == **other
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl<T: Eq, N> Eq for GenericArray<T, N>
 where
@@ -50,27 +50,27 @@ impl<T: PartialOrd, N> PartialOrd for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn partial_cmp(&self, other: &GenericArray<T, N>) -> Option<Ordering> {
-        PartialOrd::partial_cmp(self.as_slice(), other.as_slice())
-    }
+    fn partial_cmp(&self, other: &GenericArray<T, N>) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<T: Ord, N> Ord for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn cmp(&self, other: &GenericArray<T, N>) -> Ordering {
-        Ord::cmp(self.as_slice(), other.as_slice())
-    }
+    fn cmp(&self, other: &GenericArray<T, N>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: Debug, N> Debug for GenericArray<T, N>
 where
     N: ArrayLength<T>,
 {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        self[..].fmt(fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T, N> Borrow<[T]> for GenericArray<T, N>
@@ -120,9 +120,9 @@ where
     fn hash<H>(&self, state: &mut H)
     where
         H: Hasher,
-    {
-        Hash::hash(&self[..], state)
-    }
+    { unreachable!() 
+
+}
 }
 
 macro_rules! impl_from {

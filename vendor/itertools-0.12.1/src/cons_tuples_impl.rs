@@ -61,8 +61,8 @@ where
 pub fn cons_tuples<I, J>(iterable: I) -> ConsTuples<I::IntoIter, J>
 where
     I: IntoIterator<Item = J>,
-{
-    ConsTuples {
-        iter: iterable.into_iter(),
-    }
+{ unreachable!() 
+
+
+
 }

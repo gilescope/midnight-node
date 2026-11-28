@@ -447,55 +447,55 @@ fn parse_discriminant(val_exp: &Expr) -> Result<DiscriminantValue> {
 }
 
 #[cfg(feature = "complex-expressions")]
-fn parse_alternative_values(val_expr: &Expr) -> Result<Vec<DiscriminantValue>> {
-    fn range_expr_value_to_number(
-        parent_range_expr: &Expr,
-        range_bound_value: &Option<Box<Expr>>,
-    ) -> Result<i128> {
-        // Avoid needing to calculate what the lower and upper bound would be - these are type dependent,
-        // and also may not be obvious in context (e.g. an omitted bound could reasonably mean "from the last discriminant" or "from the lower bound of the type").
-        if let Some(range_bound_value) = range_bound_value {
-            let range_bound_value = parse_discriminant(range_bound_value.as_ref())?;
-            // If non-literals are used, we can't expand to the mapped values, so can't write a nice match statement or do exhaustiveness checking.
-            // Require literals instead.
-            if let DiscriminantValue::Literal(value) = range_bound_value {
-                return Ok(value);
-            }
-        }
-        die!(parent_range_expr => "When ranges are used for alternate values, both bounds most be explicitly specified numeric literals")
-    }
+fn parse_alternative_values(val_expr: &Expr) -> Result<Vec<DiscriminantValue>> { unreachable!() 
 
-    if let Expr::Range(syn::ExprRange {
-        start, end, limits, ..
-    }) = val_expr
-    {
-        let lower = range_expr_value_to_number(val_expr, start)?;
-        let upper = range_expr_value_to_number(val_expr, end)?;
-        // While this is technically allowed in Rust, and results in an empty range, it's almost certainly a mistake in this context.
-        if lower > upper {
-            die!(val_expr => "When using ranges for alternate values, upper bound must not be less than lower bound");
-        }
-        let mut values = Vec::with_capacity((upper - lower) as usize);
-        let mut next = lower;
-        loop {
-            match limits {
-                syn::RangeLimits::HalfOpen(..) => {
-                    if next == upper {
-                        break;
-                    }
-                }
-                syn::RangeLimits::Closed(..) => {
-                    if next > upper {
-                        break;
-                    }
-                }
-            }
-            values.push(DiscriminantValue::Literal(next));
-            next += 1;
-        }
-        return Ok(values);
-    }
-    parse_discriminant(val_expr).map(|v| vec![v])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "complex-expressions"))]
@@ -555,8 +555,8 @@ pub(crate) fn get_crate_path(path: Option<syn::Path>) -> syn::Path {
 //
 // See https://github.com/illicitonion/num_enum/issues/18
 #[cfg(not(feature = "proc-macro-crate"))]
-pub(crate) fn get_crate_path(path: Option<syn::Path>) -> syn::Path {
-    path.unwrap_or_else(|| parse_quote!(::num_enum))
+pub(crate) fn get_crate_path(path: Option<syn::Path>) -> syn::Path { unreachable!() 
+
 }
 
 fn crate_path_as_string(path: &syn::Path) -> Result<String> {

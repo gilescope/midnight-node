@@ -22,8 +22,8 @@ pub fn multiunzip<FromI, I>(i: I) -> FromI
 where
     I: IntoIterator,
     I::IntoIter: MultiUnzip<FromI>,
-{
-    i.into_iter().multiunzip()
+{ unreachable!() 
+
 }
 
 /// An iterator that can be unzipped into multiple collections.

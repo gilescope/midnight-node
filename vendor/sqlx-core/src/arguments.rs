@@ -24,9 +24,9 @@ pub trait Arguments<'q>: Send + Sized + Default {
     /// The number of arguments that were already added.
     fn len(&self) -> usize;
 
-    fn format_placeholder<W: Write>(&self, writer: &mut W) -> fmt::Result {
-        writer.write_str("?")
-    }
+    fn format_placeholder<W: Write>(&self, writer: &mut W) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub trait IntoArguments<'q, DB: Database>: Sized + Send {
@@ -54,9 +54,9 @@ macro_rules! impl_into_arguments_for_arguments {
 pub struct ImmutableArguments<'q, DB: Database>(pub <DB as Database>::Arguments<'q>);
 
 impl<'q, DB: Database> IntoArguments<'q, DB> for ImmutableArguments<'q, DB> {
-    fn into_arguments(self) -> <DB as Database>::Arguments<'q> {
-        self.0
-    }
+    fn into_arguments(self) -> <DB as Database>::Arguments<'q> { unreachable!() 
+
+}
 }
 
 // TODO: Impl `IntoArguments` for &[&dyn Encode]

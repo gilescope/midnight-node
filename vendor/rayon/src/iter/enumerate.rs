@@ -29,22 +29,22 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<I> IndexedParallelIterator for Enumerate<I>
 where
     I: IndexedParallelIterator,
 {
-    fn drive<C: Consumer<Self::Item>>(self, consumer: C) -> C::Result {
-        bridge(self, consumer)
-    }
+    fn drive<C: Consumer<Self::Item>>(self, consumer: C) -> C::Result { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.base.len()

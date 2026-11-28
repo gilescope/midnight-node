@@ -100,9 +100,9 @@ impl FnvHasher {
     /// Create an FNV hasher starting with a state corresponding
     /// to the hash `key`.
     #[inline]
-    pub fn with_key(key: u64) -> FnvHasher {
-        FnvHasher(key)
-    }
+    pub fn with_key(key: u64) -> FnvHasher { unreachable!() 
+
+}
 }
 
 impl Hasher for FnvHasher {

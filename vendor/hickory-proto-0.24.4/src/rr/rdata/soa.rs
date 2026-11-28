@@ -98,22 +98,22 @@ impl SOA {
         retry: i32,
         expire: i32,
         minimum: u32,
-    ) -> Self {
-        Self {
-            mname,
-            rname,
-            serial,
-            refresh,
-            retry,
-            expire,
-            minimum,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Increments the serial number by one
-    pub fn increment_serial(&mut self) {
-        self.serial += 1; // TODO: what to do on overflow?
-    }
+    pub fn increment_serial(&mut self) { unreachable!() 
+
+}
 
     /// ```text
     /// MNAME           The <domain-name> of the name server that was the
@@ -124,9 +124,9 @@ impl SOA {
     ///
     /// The `domain-name` of the name server that was the original or primary source of data for
     /// this zone, i.e. the Primary Name Server.
-    pub fn mname(&self) -> &Name {
-        &self.mname
-    }
+    pub fn mname(&self) -> &Name { unreachable!() 
+
+}
 
     /// ```text
     /// RNAME           A <domain-name> which specifies the mailbox of the
@@ -137,9 +137,9 @@ impl SOA {
     ///
     /// A `domain-name` which specifies the mailbox of the person responsible for this zone, i.e.
     /// the responsible name.
-    pub fn rname(&self) -> &Name {
-        &self.rname
-    }
+    pub fn rname(&self) -> &Name { unreachable!() 
+
+}
 
     /// ```text
     /// SERIAL          The unsigned 32 bit version number of the original copy
@@ -152,9 +152,9 @@ impl SOA {
     ///
     /// The unsigned 32 bit version number of the original copy of the zone. Zone transfers
     /// preserve this value. This value wraps and should be compared using sequence space arithmetic.
-    pub fn serial(&self) -> u32 {
-        self.serial
-    }
+    pub fn serial(&self) -> u32 { unreachable!() 
+
+}
 
     /// ```text
     /// REFRESH         A 32 bit time interval before the zone should be
@@ -164,9 +164,9 @@ impl SOA {
     /// # Return value
     ///
     /// A 32 bit time interval before the zone should be refreshed, in seconds.
-    pub fn refresh(&self) -> i32 {
-        self.refresh
-    }
+    pub fn refresh(&self) -> i32 { unreachable!() 
+
+}
 
     /// ```text
     /// RETRY           A 32 bit time interval that should elapse before a
@@ -177,9 +177,9 @@ impl SOA {
     ///
     /// A 32 bit time interval that should elapse before a failed refresh should be retried,
     /// in seconds.
-    pub fn retry(&self) -> i32 {
-        self.retry
-    }
+    pub fn retry(&self) -> i32 { unreachable!() 
+
+}
 
     /// ```text
     /// EXPIRE          A 32 bit time value that specifies the upper limit on
@@ -191,9 +191,9 @@ impl SOA {
     ///
     /// A 32 bit time value that specifies the upper limit on the time interval that can elapse
     /// before the zone is no longer authoritative, in seconds
-    pub fn expire(&self) -> i32 {
-        self.expire
-    }
+    pub fn expire(&self) -> i32 { unreachable!() 
+
+}
 
     /// ```text
     /// MINIMUM         The unsigned 32 bit minimum TTL field that should be
@@ -259,12 +259,12 @@ impl<'r> BinDecodable<'r> for SOA {
 }
 
 impl RecordData for SOA {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::SOA(soa) => Ok(soa),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
+
+
+
+
+}
 
     fn try_borrow(data: &RData) -> Option<&Self> {
         match data {
@@ -273,13 +273,13 @@ impl RecordData for SOA {
         }
     }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::SOA
-    }
+    fn record_type(&self) -> RecordType { unreachable!() 
 
-    fn into_rdata(self) -> RData {
-        RData::SOA(self)
-    }
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 /// [RFC 1033](https://tools.ietf.org/html/rfc1033), DOMAIN OPERATIONS GUIDE, November 1987

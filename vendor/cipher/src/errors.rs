@@ -12,9 +12,9 @@ use core::fmt;
 pub struct StreamCipherError;
 
 impl fmt::Display for StreamCipherError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Loop Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -27,15 +27,15 @@ impl std::error::Error for StreamCipherError {}
 pub struct OverflowError;
 
 impl fmt::Display for OverflowError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Overflow Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl From<OverflowError> for StreamCipherError {
-    fn from(_: OverflowError) -> StreamCipherError {
-        StreamCipherError
-    }
+    fn from(_: OverflowError) -> StreamCipherError { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

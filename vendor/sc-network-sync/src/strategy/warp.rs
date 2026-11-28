@@ -134,19 +134,19 @@ pub enum WarpSyncPhase<Block: BlockT> {
 }
 
 impl<Block: BlockT> fmt::Display for WarpSyncPhase<Block> {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		match self {
-			Self::AwaitingPeers { required_peers } => {
-				write!(f, "Waiting for {required_peers} peers to be connected")
-			},
-			Self::DownloadingWarpProofs => write!(f, "Downloading finality proofs"),
-			Self::DownloadingTargetBlock => write!(f, "Downloading target block"),
-			Self::DownloadingState => write!(f, "Downloading state"),
-			Self::ImportingState => write!(f, "Importing state"),
-			Self::DownloadingBlocks(n) => write!(f, "Downloading block history (#{})", n),
-			Self::Complete => write!(f, "Warp sync is complete"),
-		}
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Reported warp sync progress.
@@ -683,9 +683,9 @@ where
 	}
 
 	/// Get the number of peers known to warp sync.
-	pub fn num_peers(&self) -> usize {
-		self.peers.len()
-	}
+	pub fn num_peers(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the current sync status.
 	pub fn status(&self) -> SyncStatus<B> {

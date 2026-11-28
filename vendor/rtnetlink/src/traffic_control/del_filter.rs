@@ -17,64 +17,64 @@ pub struct TrafficFilterDelRequest {
 }
 
 impl TrafficFilterDelRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self {
-        Self {
-            handle,
-            message: TcMessage::with_index(ifindex),
-            flags: NLM_F_REQUEST | NLM_F_ACK,
-        }
-    }
+    pub(crate) fn new(handle: Handle, ifindex: i32) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Execute the request
-    pub async fn execute(self) -> Result<(), Error> {
-        let Self {
-            mut handle,
-            message,
-            flags,
-        } = self;
+    pub async fn execute(self) -> Result<(), Error> { unreachable!() 
 
-        let mut req = NetlinkMessage::from(
-            RouteNetlinkMessage::DelTrafficFilter(message),
-        );
-        req.header.flags = flags;
 
-        let mut response = handle.request(req)?;
-        if let Some(message) = response.next().await {
-            try_nl!(message);
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Set parent.
     /// Equivalent to `[ root | ingress | egress | parent CLASSID ]`
     /// command args. They are mutually exclusive.
-    pub fn parent(mut self, parent: u32) -> Self {
-        self.message.header.parent = parent.into();
-        self
-    }
+    pub fn parent(mut self, parent: u32) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to root.
-    pub fn root(mut self) -> Self {
-        self.message.header.parent = TcHandle::ROOT;
-        self
-    }
+    pub fn root(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Set parent to ingress.
-    pub fn ingress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_INGRESS,
-        };
-        self
-    }
+    pub fn ingress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set parent to egress.
-    pub fn egress(mut self) -> Self {
-        self.message.header.parent = TcHandle {
-            major: 0xffff,
-            minor: TcHandle::MIN_EGRESS,
-        };
-        self
-    }
+    pub fn egress(mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }

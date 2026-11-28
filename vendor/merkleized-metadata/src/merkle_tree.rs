@@ -42,9 +42,9 @@ impl TypeId {
 }
 
 impl PartialOrd for TypeId {
-	fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-		Some(self.cmp(other))
-	}
+	fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for TypeId {
@@ -69,58 +69,58 @@ struct NodeIndex(usize);
 
 impl NodeIndex {
 	/// Returns if this is the root node index.
-	fn is_root(self) -> bool {
-		self.0 == 0
-	}
+	fn is_root(self) -> bool { unreachable!() 
+
+}
 
 	/// Returns the index of the parent.
-	fn parent(self) -> Self {
-		if self.is_root() {
-			Self(0)
-		} else {
-			Self((self.0 - 1) / 2)
-		}
-	}
+	fn parent(self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns `true` if this this is a left child?
-	fn is_left_child(self) -> bool {
-		self.0 % 2 == 1
-	}
+	fn is_left_child(self) -> bool { unreachable!() 
+
+}
 
 	/// Returns the level of this index.
-	fn level(self) -> usize {
-		(self.0 + 1).ilog2() as _
-	}
+	fn level(self) -> usize { unreachable!() 
+
+}
 
 	//// Return the index of the right child.
-	fn right_child(self) -> Self {
-		Self(self.0 * 2 + 2)
-	}
+	fn right_child(self) -> Self { unreachable!() 
+
+}
 
 	//// Return the index of the left child.
-	fn left_child(self) -> Self {
-		Self(self.0 * 2 + 1)
-	}
+	fn left_child(self) -> Self { unreachable!() 
+
+}
 
 	/// Returns `true` if `other` is a descendent.
-	fn is_descendent(self, other: Self) -> bool {
-		// If the index is `0`, it is the root
-		if self.is_root() {
-			return true;
-		}
+	fn is_descendent(self, other: Self) -> bool { unreachable!() 
 
-		// If the index is greater, it can not be a descendent
-		if self.0 > other.0 {
-			return false;
-		}
 
-		let level0 = self.level();
-		let level1 = other.level();
 
-		// Check if applying X times the parent function leads to
-		// the expected `index`. X is the level difference
-		self.0 + 1 == (other.0 + 1) >> (level1 - level0)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A proof containing all the nodes to decode a specific extrinsic.
@@ -230,60 +230,60 @@ impl MerkleTree {
 	}
 
 	/// Build a proof that includes the given `type_ids`.
-	pub fn build_proof(&self, type_ids: impl IntoIterator<Item = TypeId>) -> Result<Proof, String> {
-		let mut leaf_node_indices = Vec::new();
+	pub fn build_proof(&self, type_ids: impl IntoIterator<Item = TypeId>) -> Result<Proof, String> { unreachable!() 
 
-		for type_id in type_ids.into_iter() {
-			let leaf_index = self
-				.type_id_to_leaf_index
-				.get(&type_id)
-				.ok_or_else(|| format!("Could not find leaf index for type id `{type_id:?}`"))?;
-			// The leaves have the highest node indices. Thus, we just need to
-			// subtract from the last node index the reverse index of the leaf.
-			let node_index =
-				self.nodes.len() - 1 - (self.type_id_to_leaf_index.len() - 1 - leaf_index);
 
-			leaf_node_indices.push(NodeIndex(node_index));
-		}
 
-		// Sort the leave node indices to get the left most leaf first.
-		leaf_node_indices.sort_by(|l, r| r.level().cmp(&l.level()).then_with(|| l.0.cmp(&r.0)));
 
-		let mut node_hashes = Vec::new();
 
-		let mut iter = leaf_node_indices.iter().peekable();
 
-		if let Some(leaf_node_index) = iter.next() {
-			self.collect_node_hashes(NodeIndex(0), *leaf_node_index, &mut iter, &mut node_hashes)?;
-		}
 
-		let leaves = leaf_node_indices
-			.iter()
-			.map(|node_index| {
-				let hash = self
-					.node_index_to_hash
-					.get(node_index)
-					.ok_or_else(|| format!("Could not find hash for {node_index:?}"))?;
-				let node = self.nodes.get(hash).ok_or_else(|| {
-					format!("Could not find node for hash `{}`", hash.hexify_prefixed())
-				})?;
 
-				match node {
-					MerkleTreeNode::Leaf { ty, .. } => Ok(ty.clone()),
-					MerkleTreeNode::Node { .. } => Err(format!(
-						"Expected leaf, found node for hash `{}`",
-						hash.hexify_prefixed(),
-					)),
-				}
-			})
-			.collect::<Result<Vec<_>, String>>()?;
 
-		Ok(Proof {
-			leaves,
-			leaf_indices: leaf_node_indices.into_iter().map(|i| i.0 as _).collect(),
-			nodes: node_hashes,
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Collect all the node hashes required to access the leaves.
 	///
@@ -297,57 +297,57 @@ impl MerkleTree {
 		leaf_node_index: NodeIndex,
 		leaves: &mut Peekable<I>,
 		node_hashes: &mut Vec<Hash>,
-	) -> Result<(), String> {
-		let mut node_index = leaf_node_index;
-		// The position where to insert nodes left in the tree.
-		let left_most_hash_pos = node_hashes.len();
+	) -> Result<(), String> { unreachable!() 
 
-		loop {
-			let parent = node_index.parent();
 
-			if node_index.is_left_child() {
-				let right_child = parent.right_child();
 
-				// If the right child is the next leaf, we can skip it.
-				if leaves.peek().map_or(false, |l| **l == right_child) {
-					// Skip the leaf
-					leaves.next();
-				}
-				// If the next leaf is a descendant of the right child, we need
-				// to go down to collect the required data.
-				else if let Some(next_leaf) =
-					leaves.peek().filter(|l| right_child.is_descendent(***l))
-				{
-					let next_leaf = **next_leaf;
-					// Skip the leaf as we are going to process it below.
-					leaves.next();
 
-					self.collect_node_hashes(right_child, next_leaf, leaves, node_hashes)?;
-				} else {
-					// No need to go down this right child, so we need store the hash.
-					let hash = self.node_index_to_hash.get(&right_child).ok_or_else(|| {
-						format!("Could not find hash for right child `{right_child:?}`.")
-					})?;
-					node_hashes.push(*hash);
-				}
-			} else {
-				// As the leaves are sorted from left to right, the left child wasn't added yet.
-				let left_child = parent.left_child();
-				let hash = self.node_index_to_hash.get(&left_child).ok_or_else(|| {
-					format!("Could not find hash for left child `{left_child:?}`.")
-				})?;
 
-				// The left node should go to the left most position.
-				node_hashes.insert(left_most_hash_pos, *hash);
-			}
 
-			if parent == stop_at_parent {
-				return Ok(());
-			}
 
-			node_index = parent;
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

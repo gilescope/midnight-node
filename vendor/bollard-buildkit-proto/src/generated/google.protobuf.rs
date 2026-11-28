@@ -190,20 +190,20 @@ pub mod extension_range_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Declaration => "DECLARATION",
-                Self::Unverified => "UNVERIFIED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "DECLARATION" => Some(Self::Declaration),
-                "UNVERIFIED" => Some(Self::Unverified),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+}
     }
 }
 /// Describes a field within a message.
@@ -326,52 +326,52 @@ pub mod field_descriptor_proto {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Double => "TYPE_DOUBLE",
-                Self::Float => "TYPE_FLOAT",
-                Self::Int64 => "TYPE_INT64",
-                Self::Uint64 => "TYPE_UINT64",
-                Self::Int32 => "TYPE_INT32",
-                Self::Fixed64 => "TYPE_FIXED64",
-                Self::Fixed32 => "TYPE_FIXED32",
-                Self::Bool => "TYPE_BOOL",
-                Self::String => "TYPE_STRING",
-                Self::Group => "TYPE_GROUP",
-                Self::Message => "TYPE_MESSAGE",
-                Self::Bytes => "TYPE_BYTES",
-                Self::Uint32 => "TYPE_UINT32",
-                Self::Enum => "TYPE_ENUM",
-                Self::Sfixed32 => "TYPE_SFIXED32",
-                Self::Sfixed64 => "TYPE_SFIXED64",
-                Self::Sint32 => "TYPE_SINT32",
-                Self::Sint64 => "TYPE_SINT64",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "TYPE_DOUBLE" => Some(Self::Double),
-                "TYPE_FLOAT" => Some(Self::Float),
-                "TYPE_INT64" => Some(Self::Int64),
-                "TYPE_UINT64" => Some(Self::Uint64),
-                "TYPE_INT32" => Some(Self::Int32),
-                "TYPE_FIXED64" => Some(Self::Fixed64),
-                "TYPE_FIXED32" => Some(Self::Fixed32),
-                "TYPE_BOOL" => Some(Self::Bool),
-                "TYPE_STRING" => Some(Self::String),
-                "TYPE_GROUP" => Some(Self::Group),
-                "TYPE_MESSAGE" => Some(Self::Message),
-                "TYPE_BYTES" => Some(Self::Bytes),
-                "TYPE_UINT32" => Some(Self::Uint32),
-                "TYPE_ENUM" => Some(Self::Enum),
-                "TYPE_SFIXED32" => Some(Self::Sfixed32),
-                "TYPE_SFIXED64" => Some(Self::Sfixed64),
-                "TYPE_SINT32" => Some(Self::Sint32),
-                "TYPE_SINT64" => Some(Self::Sint64),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -399,22 +399,22 @@ pub mod field_descriptor_proto {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Optional => "LABEL_OPTIONAL",
-                Self::Repeated => "LABEL_REPEATED",
-                Self::Required => "LABEL_REQUIRED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "LABEL_OPTIONAL" => Some(Self::Optional),
-                "LABEL_REPEATED" => Some(Self::Repeated),
-                "LABEL_REQUIRED" => Some(Self::Required),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 /// Describes a oneof.
@@ -660,22 +660,22 @@ pub mod file_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Speed => "SPEED",
-                Self::CodeSize => "CODE_SIZE",
-                Self::LiteRuntime => "LITE_RUNTIME",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "SPEED" => Some(Self::Speed),
-                "CODE_SIZE" => Some(Self::CodeSize),
-                "LITE_RUNTIME" => Some(Self::LiteRuntime),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -932,22 +932,22 @@ pub mod field_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::String => "STRING",
-                Self::Cord => "CORD",
-                Self::StringPiece => "STRING_PIECE",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "STRING" => Some(Self::String),
-                "CORD" => Some(Self::Cord),
-                "STRING_PIECE" => Some(Self::StringPiece),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -974,22 +974,22 @@ pub mod field_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::JsNormal => "JS_NORMAL",
-                Self::JsString => "JS_STRING",
-                Self::JsNumber => "JS_NUMBER",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "JS_NORMAL" => Some(Self::JsNormal),
-                "JS_STRING" => Some(Self::JsString),
-                "JS_NUMBER" => Some(Self::JsNumber),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     /// If set to RETENTION_SOURCE, the option will be omitted from the binary.
     #[derive(
@@ -1014,22 +1014,22 @@ pub mod field_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::RetentionUnknown => "RETENTION_UNKNOWN",
-                Self::RetentionRuntime => "RETENTION_RUNTIME",
-                Self::RetentionSource => "RETENTION_SOURCE",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "RETENTION_UNKNOWN" => Some(Self::RetentionUnknown),
-                "RETENTION_RUNTIME" => Some(Self::RetentionRuntime),
-                "RETENTION_SOURCE" => Some(Self::RetentionSource),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     /// This indicates the types of entities that the field may apply to when used
     /// as an option. If it is unset, then the field may be freely used as an
@@ -1063,36 +1063,36 @@ pub mod field_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::TargetTypeUnknown => "TARGET_TYPE_UNKNOWN",
-                Self::TargetTypeFile => "TARGET_TYPE_FILE",
-                Self::TargetTypeExtensionRange => "TARGET_TYPE_EXTENSION_RANGE",
-                Self::TargetTypeMessage => "TARGET_TYPE_MESSAGE",
-                Self::TargetTypeField => "TARGET_TYPE_FIELD",
-                Self::TargetTypeOneof => "TARGET_TYPE_ONEOF",
-                Self::TargetTypeEnum => "TARGET_TYPE_ENUM",
-                Self::TargetTypeEnumEntry => "TARGET_TYPE_ENUM_ENTRY",
-                Self::TargetTypeService => "TARGET_TYPE_SERVICE",
-                Self::TargetTypeMethod => "TARGET_TYPE_METHOD",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "TARGET_TYPE_UNKNOWN" => Some(Self::TargetTypeUnknown),
-                "TARGET_TYPE_FILE" => Some(Self::TargetTypeFile),
-                "TARGET_TYPE_EXTENSION_RANGE" => Some(Self::TargetTypeExtensionRange),
-                "TARGET_TYPE_MESSAGE" => Some(Self::TargetTypeMessage),
-                "TARGET_TYPE_FIELD" => Some(Self::TargetTypeField),
-                "TARGET_TYPE_ONEOF" => Some(Self::TargetTypeOneof),
-                "TARGET_TYPE_ENUM" => Some(Self::TargetTypeEnum),
-                "TARGET_TYPE_ENUM_ENTRY" => Some(Self::TargetTypeEnumEntry),
-                "TARGET_TYPE_SERVICE" => Some(Self::TargetTypeService),
-                "TARGET_TYPE_METHOD" => Some(Self::TargetTypeMethod),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -1236,22 +1236,22 @@ pub mod method_options {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::IdempotencyUnknown => "IDEMPOTENCY_UNKNOWN",
-                Self::NoSideEffects => "NO_SIDE_EFFECTS",
-                Self::Idempotent => "IDEMPOTENT",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "IDEMPOTENCY_UNKNOWN" => Some(Self::IdempotencyUnknown),
-                "NO_SIDE_EFFECTS" => Some(Self::NoSideEffects),
-                "IDEMPOTENT" => Some(Self::Idempotent),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 /// A message representing a option the parser does not recognize. This only
@@ -1359,26 +1359,26 @@ pub mod feature_set {
             ///
             /// The values are not transformed in any way and thus are considered stable
             /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-            pub fn as_str_name(&self) -> &'static str {
-                match self {
-                    Self::Unknown => "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN",
-                    Self::ExportAll => "EXPORT_ALL",
-                    Self::ExportTopLevel => "EXPORT_TOP_LEVEL",
-                    Self::LocalAll => "LOCAL_ALL",
-                    Self::Strict => "STRICT",
-                }
-            }
+            pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
             /// Creates an enum from field names used in the ProtoBuf definition.
-            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-                match value {
-                    "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN" => Some(Self::Unknown),
-                    "EXPORT_ALL" => Some(Self::ExportAll),
-                    "EXPORT_TOP_LEVEL" => Some(Self::ExportTopLevel),
-                    "LOCAL_ALL" => Some(Self::LocalAll),
-                    "STRICT" => Some(Self::Strict),
-                    _ => None,
-                }
-            }
+            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
         }
     }
     #[derive(
@@ -1404,24 +1404,24 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "FIELD_PRESENCE_UNKNOWN",
-                Self::Explicit => "EXPLICIT",
-                Self::Implicit => "IMPLICIT",
-                Self::LegacyRequired => "LEGACY_REQUIRED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "FIELD_PRESENCE_UNKNOWN" => Some(Self::Unknown),
-                "EXPLICIT" => Some(Self::Explicit),
-                "IMPLICIT" => Some(Self::Implicit),
-                "LEGACY_REQUIRED" => Some(Self::LegacyRequired),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1445,22 +1445,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "ENUM_TYPE_UNKNOWN",
-                Self::Open => "OPEN",
-                Self::Closed => "CLOSED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "ENUM_TYPE_UNKNOWN" => Some(Self::Unknown),
-                "OPEN" => Some(Self::Open),
-                "CLOSED" => Some(Self::Closed),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1484,22 +1484,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "REPEATED_FIELD_ENCODING_UNKNOWN",
-                Self::Packed => "PACKED",
-                Self::Expanded => "EXPANDED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "REPEATED_FIELD_ENCODING_UNKNOWN" => Some(Self::Unknown),
-                "PACKED" => Some(Self::Packed),
-                "EXPANDED" => Some(Self::Expanded),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1523,22 +1523,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "UTF8_VALIDATION_UNKNOWN",
-                Self::Verify => "VERIFY",
-                Self::None => "NONE",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "UTF8_VALIDATION_UNKNOWN" => Some(Self::Unknown),
-                "VERIFY" => Some(Self::Verify),
-                "NONE" => Some(Self::None),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1562,22 +1562,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "MESSAGE_ENCODING_UNKNOWN",
-                Self::LengthPrefixed => "LENGTH_PREFIXED",
-                Self::Delimited => "DELIMITED",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "MESSAGE_ENCODING_UNKNOWN" => Some(Self::Unknown),
-                "LENGTH_PREFIXED" => Some(Self::LengthPrefixed),
-                "DELIMITED" => Some(Self::Delimited),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1601,22 +1601,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "JSON_FORMAT_UNKNOWN",
-                Self::Allow => "ALLOW",
-                Self::LegacyBestEffort => "LEGACY_BEST_EFFORT",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "JSON_FORMAT_UNKNOWN" => Some(Self::Unknown),
-                "ALLOW" => Some(Self::Allow),
-                "LEGACY_BEST_EFFORT" => Some(Self::LegacyBestEffort),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
     #[derive(
         Clone,
@@ -1640,22 +1640,22 @@ pub mod feature_set {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::Unknown => "ENFORCE_NAMING_STYLE_UNKNOWN",
-                Self::Style2024 => "STYLE2024",
-                Self::StyleLegacy => "STYLE_LEGACY",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "ENFORCE_NAMING_STYLE_UNKNOWN" => Some(Self::Unknown),
-                "STYLE2024" => Some(Self::Style2024),
-                "STYLE_LEGACY" => Some(Self::StyleLegacy),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 /// A compiled specification for the defaults of a set of features.  These
@@ -1901,22 +1901,22 @@ pub mod generated_code_info {
             ///
             /// The values are not transformed in any way and thus are considered stable
             /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-            pub fn as_str_name(&self) -> &'static str {
-                match self {
-                    Self::None => "NONE",
-                    Self::Set => "SET",
-                    Self::Alias => "ALIAS",
-                }
-            }
+            pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
             /// Creates an enum from field names used in the ProtoBuf definition.
-            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-                match value {
-                    "NONE" => Some(Self::None),
-                    "SET" => Some(Self::Set),
-                    "ALIAS" => Some(Self::Alias),
-                    _ => None,
-                }
-            }
+            pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
         }
     }
 }
@@ -1960,44 +1960,44 @@ impl Edition {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Unknown => "EDITION_UNKNOWN",
-            Self::Legacy => "EDITION_LEGACY",
-            Self::Proto2 => "EDITION_PROTO2",
-            Self::Proto3 => "EDITION_PROTO3",
-            Self::Edition2023 => "EDITION_2023",
-            Self::Edition2024 => "EDITION_2024",
-            Self::Edition2026 => "EDITION_2026",
-            Self::Unstable => "EDITION_UNSTABLE",
-            Self::Edition1TestOnly => "EDITION_1_TEST_ONLY",
-            Self::Edition2TestOnly => "EDITION_2_TEST_ONLY",
-            Self::Edition99997TestOnly => "EDITION_99997_TEST_ONLY",
-            Self::Edition99998TestOnly => "EDITION_99998_TEST_ONLY",
-            Self::Edition99999TestOnly => "EDITION_99999_TEST_ONLY",
-            Self::Max => "EDITION_MAX",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "EDITION_UNKNOWN" => Some(Self::Unknown),
-            "EDITION_LEGACY" => Some(Self::Legacy),
-            "EDITION_PROTO2" => Some(Self::Proto2),
-            "EDITION_PROTO3" => Some(Self::Proto3),
-            "EDITION_2023" => Some(Self::Edition2023),
-            "EDITION_2024" => Some(Self::Edition2024),
-            "EDITION_2026" => Some(Self::Edition2026),
-            "EDITION_UNSTABLE" => Some(Self::Unstable),
-            "EDITION_1_TEST_ONLY" => Some(Self::Edition1TestOnly),
-            "EDITION_2_TEST_ONLY" => Some(Self::Edition2TestOnly),
-            "EDITION_99997_TEST_ONLY" => Some(Self::Edition99997TestOnly),
-            "EDITION_99998_TEST_ONLY" => Some(Self::Edition99998TestOnly),
-            "EDITION_99999_TEST_ONLY" => Some(Self::Edition99999TestOnly),
-            "EDITION_MAX" => Some(Self::Max),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 /// Describes the 'visibility' of a symbol with respect to the proto import
 /// system. Symbols can only be imported when the visibility rules do not prevent
@@ -2016,22 +2016,22 @@ impl SymbolVisibility {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::VisibilityUnset => "VISIBILITY_UNSET",
-            Self::VisibilityLocal => "VISIBILITY_LOCAL",
-            Self::VisibilityExport => "VISIBILITY_EXPORT",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "VISIBILITY_UNSET" => Some(Self::VisibilityUnset),
-            "VISIBILITY_LOCAL" => Some(Self::VisibilityLocal),
-            "VISIBILITY_EXPORT" => Some(Self::VisibilityExport),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 /// `Any` contains an arbitrary serialized protocol buffer message along with a
 /// URL that describes the type of the serialized message.

@@ -18,14 +18,14 @@ impl<'c> Executor<'c> for &'c mut AnyConnection {
     where
         'c: 'e,
         E: 'q + Execute<'q, Any>,
-    {
-        let arguments = match query.take_arguments().map_err(Error::Encode) {
-            Ok(arguments) => arguments,
-            Err(error) => return stream::once(future::ready(Err(error))).boxed(),
-        };
-        self.backend
-            .fetch_many(query.sql(), query.persistent(), arguments)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn fetch_optional<'e, 'q: 'e, E>(
         self,
@@ -34,14 +34,14 @@ impl<'c> Executor<'c> for &'c mut AnyConnection {
     where
         'c: 'e,
         E: 'q + Execute<'q, Self::Database>,
-    {
-        let arguments = match query.take_arguments().map_err(Error::Encode) {
-            Ok(arguments) => arguments,
-            Err(error) => return future::ready(Err(error)).boxed(),
-        };
-        self.backend
-            .fetch_optional(query.sql(), query.persistent(), arguments)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     fn prepare_with<'e, 'q: 'e>(
         self,
@@ -50,9 +50,9 @@ impl<'c> Executor<'c> for &'c mut AnyConnection {
     ) -> BoxFuture<'e, Result<AnyStatement<'q>, Error>>
     where
         'c: 'e,
-    {
-        self.backend.prepare_with(sql, parameters)
-    }
+    { unreachable!() 
+
+}
 
     fn describe<'e, 'q: 'e>(
         self,
@@ -60,7 +60,7 @@ impl<'c> Executor<'c> for &'c mut AnyConnection {
     ) -> BoxFuture<'e, Result<Describe<Self::Database>, Error>>
     where
         'c: 'e,
-    {
-        self.backend.describe(sql)
-    }
+    { unreachable!() 
+
+}
 }

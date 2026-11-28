@@ -54,27 +54,27 @@ impl<'a, T: Clone> Response<'a, T> {
 	}
 
 	/// Create an owned [`Response`].
-	pub fn into_owned(self) -> Response<'static, T> {
-		Response { jsonrpc: self.jsonrpc, payload: self.payload.into_owned(), id: self.id.into_owned() }
-	}
+	pub fn into_owned(self) -> Response<'static, T> { unreachable!() 
+
+}
 }
 
 impl<'a, T> fmt::Display for Response<'a, T>
 where
 	T: Serialize + Clone,
 {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.write_str(&serde_json::to_string(&self).expect("valid JSON; qed"))
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, T> fmt::Debug for Response<'a, T>
 where
 	T: Serialize + Clone,
 {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		f.write_str(&serde_json::to_string(&self).expect("valid JSON; qed"))
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// JSON-RPC response object as defined in the [spec](https://www.jsonrpc.org/specification#response_object)
@@ -156,12 +156,12 @@ impl<'a, T: Clone> ResponsePayload<'a, T> {
 	}
 
 	/// Convert the response payload into owned.
-	pub fn into_owned(self) -> ResponsePayload<'static, T> {
-		match self {
-			Self::Error(e) => ResponsePayload::Error(e.into_owned()),
-			Self::Success(r) => ResponsePayload::Success(StdCow::Owned(r.into_owned())),
-		}
-	}
+	pub fn into_owned(self) -> ResponsePayload<'static, T> { unreachable!() 
+
+
+
+
+}
 
 	/// Create an error response payload.
 	pub fn error(e: impl Into<ErrorObjectOwned>) -> Self {
@@ -175,9 +175,9 @@ impl<'a, T: Clone> ResponsePayload<'a, T> {
 }
 
 impl<'a, T: Clone> From<ErrorCode> for ResponsePayload<'a, T> {
-	fn from(code: ErrorCode) -> ResponsePayload<'a, T> {
-		Self::Error(code.into())
-	}
+	fn from(code: ErrorCode) -> ResponsePayload<'a, T> { unreachable!() 
+
+}
 }
 
 impl<'de, T> Deserialize<'de> for Response<'de, T>

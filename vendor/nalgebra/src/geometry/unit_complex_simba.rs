@@ -15,33 +15,33 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        Unit::new_unchecked(Complex::splat(val.into_inner()))
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        Unit::new_unchecked(self.deref().extract(i))
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        Unit::new_unchecked(self.deref().extract_unchecked(i))
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        self.as_mut_unchecked().replace(i, val.into_inner())
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        self.as_mut_unchecked()
-            .replace_unchecked(i, val.into_inner())
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        Unit::new_unchecked(self.into_inner().select(cond, other.into_inner()))
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+}
 }

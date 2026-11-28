@@ -47,13 +47,13 @@ use core::ops::Deref;
 pub struct PotentialUtf8(pub [u8]);
 
 impl fmt::Debug for PotentialUtf8 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Debug as a string if possible
-        match self.try_as_str() {
-            Ok(s) => fmt::Debug::fmt(s, f),
-            Err(_) => fmt::Debug::fmt(&self.0, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl PotentialUtf8 {
@@ -75,19 +75,19 @@ impl PotentialUtf8 {
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn from_boxed_bytes(other: Box<[u8]>) -> Box<Self> {
-        // Safety: PotentialUtf8 is transparent over [u8]
-        unsafe { core::mem::transmute::<Box<[u8]>, Box<Self>>(other) }
-    }
+    pub fn from_boxed_bytes(other: Box<[u8]>) -> Box<Self> { unreachable!() 
+
+
+}
 
     /// Create a [`PotentialUtf8`] from a boxed `str`.
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[inline]
     #[cfg(feature = "alloc")]
-    pub fn from_boxed_str(other: Box<str>) -> Box<Self> {
-        Self::from_boxed_bytes(other.into_boxed_bytes())
-    }
+    pub fn from_boxed_str(other: Box<str>) -> Box<Self> { unreachable!() 
+
+}
 
     /// Get the bytes from a [`PotentialUtf8`].
     #[inline]
@@ -109,55 +109,55 @@ impl PotentialUtf8 {
     /// ```
     // Note: this is const starting in 1.63
     #[inline]
-    pub fn try_as_str(&self) -> Result<&str, core::str::Utf8Error> {
-        core::str::from_utf8(&self.0)
-    }
+    pub fn try_as_str(&self) -> Result<&str, core::str::Utf8Error> { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for &'a PotentialUtf8 {
     #[inline]
-    fn from(other: &'a str) -> Self {
-        PotentialUtf8::from_str(other)
-    }
+    fn from(other: &'a str) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<str> for PotentialUtf8 {
-    fn eq(&self, other: &str) -> bool {
-        self.eq(Self::from_str(other))
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<str> for PotentialUtf8 {
-    fn partial_cmp(&self, other: &str) -> Option<Ordering> {
-        self.partial_cmp(Self::from_str(other))
-    }
+    fn partial_cmp(&self, other: &str) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl PartialEq<PotentialUtf8> for str {
-    fn eq(&self, other: &PotentialUtf8) -> bool {
-        PotentialUtf8::from_str(self).eq(other)
-    }
+    fn eq(&self, other: &PotentialUtf8) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialOrd<PotentialUtf8> for str {
-    fn partial_cmp(&self, other: &PotentialUtf8) -> Option<Ordering> {
-        PotentialUtf8::from_str(self).partial_cmp(other)
-    }
+    fn partial_cmp(&self, other: &PotentialUtf8) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl From<Box<str>> for Box<PotentialUtf8> {
     #[inline]
-    fn from(other: Box<str>) -> Self {
-        PotentialUtf8::from_boxed_str(other)
-    }
+    fn from(other: Box<str>) -> Self { unreachable!() 
+
+}
 }
 
 impl Deref for PotentialUtf8 {
     type Target = [u8];
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `zerovec` Cargo feature
@@ -181,13 +181,13 @@ impl<'a> zerovec::maps::ZeroMapKV<'a> for PotentialUtf8 {
 #[cfg(feature = "zerovec")]
 unsafe impl zerovec::ule::VarULE for PotentialUtf8 {
     #[inline]
-    fn validate_bytes(_: &[u8]) -> Result<(), zerovec::ule::UleError> {
-        Ok(())
-    }
+    fn validate_bytes(_: &[u8]) -> Result<(), zerovec::ule::UleError> { unreachable!() 
+
+}
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        PotentialUtf8::from_bytes(bytes)
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+}
 }
 
 /// This impl requires enabling the optional `serde` Cargo feature
@@ -196,17 +196,17 @@ impl serde_core::Serialize for PotentialUtf8 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::Serializer,
-    {
-        use serde_core::ser::Error;
-        let s = self
-            .try_as_str()
-            .map_err(|_| S::Error::custom("invalid UTF-8 in PotentialUtf8"))?;
-        if serializer.is_human_readable() {
-            serializer.serialize_str(s)
-        } else {
-            serializer.serialize_bytes(s.as_bytes())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This impl requires enabling the optional `serde` Cargo feature
@@ -215,15 +215,15 @@ impl<'de> serde_core::Deserialize<'de> for Box<PotentialUtf8> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            let boxed_str = Box::<str>::deserialize(deserializer)?;
-            Ok(PotentialUtf8::from_boxed_str(boxed_str))
-        } else {
-            let boxed_bytes = Box::<[u8]>::deserialize(deserializer)?;
-            Ok(PotentialUtf8::from_boxed_bytes(boxed_bytes))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// This impl requires enabling the optional `serde` Cargo feature
@@ -235,15 +235,15 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde_core::Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            let s = <&str>::deserialize(deserializer)?;
-            Ok(PotentialUtf8::from_str(s))
-        } else {
-            let bytes = <&[u8]>::deserialize(deserializer)?;
-            Ok(PotentialUtf8::from_bytes(bytes))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// A `u16` slice that is expected to be a UTF-16 string but does not enforce that invariant.
@@ -255,16 +255,16 @@ where
 pub struct PotentialUtf16(pub [u16]);
 
 impl fmt::Debug for PotentialUtf16 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Debug as a string if possible
-        for c in char::decode_utf16(self.0.iter().copied()) {
-            match c {
-                Ok(c) => write!(f, "{c}")?,
-                Err(e) => write!(f, "\\0x{:x}", e.unpaired_surrogate())?,
-            }
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl PotentialUtf16 {

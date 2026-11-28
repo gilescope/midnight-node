@@ -48,58 +48,58 @@ where
 {
     type Item = C::CItem;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        let Self { iter, last, f } = self;
-        // this fuses the iterator
-        let init = match last {
-            Some(elt) => elt.take(),
-            None => {
-                *last = Some(None);
-                iter.next().map(C::new)
-            }
-        }?;
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-        Some(
-            iter.try_fold(init, |accum, next| match f.coalesce_pair(accum, next) {
-                Ok(joined) => Ok(joined),
-                Err((last_, next_)) => {
-                    *last = Some(Some(next_));
-                    Err(last_)
-                }
-            })
-            .unwrap_or_else(|x| x),
-        )
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (low, hi) = size_hint::add_scalar(
-            self.iter.size_hint(),
-            matches!(self.last, Some(Some(_))) as usize,
-        );
-        ((low > 0) as usize, hi)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 
     fn fold<Acc, FnAcc>(self, acc: Acc, mut fn_acc: FnAcc) -> Acc
     where
         FnAcc: FnMut(Acc, Self::Item) -> Acc,
-    {
-        let Self {
-            mut iter,
-            last,
-            mut f,
-        } = self;
-        if let Some(last) = last.unwrap_or_else(|| iter.next().map(C::new)) {
-            let (last, acc) = iter.fold((last, acc), |(last, acc), elt| {
-                match f.coalesce_pair(last, elt) {
-                    Ok(joined) => (joined, acc),
-                    Err((last_, next_)) => (next_, fn_acc(acc, last_)),
-                }
-            });
-            fn_acc(acc, last)
-        } else {
-            acc
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, F, C> FusedIterator for CoalesceBy<I, F, C>
@@ -144,21 +144,21 @@ impl<F, Item, T> CoalescePredicate<Item, T> for F
 where
     F: FnMut(T, Item) -> Result<T, (T, T)>,
 {
-    fn coalesce_pair(&mut self, t: T, item: Item) -> Result<T, (T, T)> {
-        self(t, item)
-    }
+    fn coalesce_pair(&mut self, t: T, item: Item) -> Result<T, (T, T)> { unreachable!() 
+
+}
 }
 
 /// Create a new `Coalesce`.
 pub fn coalesce<I, F>(iter: I, f: F) -> Coalesce<I, F>
 where
     I: Iterator,
-{
-    Coalesce {
-        last: None,
-        iter,
-        f,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// An iterator adaptor that removes repeated duplicates, determining equality using a comparison function.
@@ -182,40 +182,40 @@ impl<DP, T> CoalescePredicate<T, T> for DedupPred2CoalescePred<DP>
 where
     DP: DedupPredicate<T>,
 {
-    fn coalesce_pair(&mut self, t: T, item: T) -> Result<T, (T, T)> {
-        if self.0.dedup_pair(&t, &item) {
-            Ok(t)
-        } else {
-            Err((t, item))
-        }
-    }
+    fn coalesce_pair(&mut self, t: T, item: T) -> Result<T, (T, T)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug)]
 pub struct DedupEq;
 
 impl<T: PartialEq> DedupPredicate<T> for DedupEq {
-    fn dedup_pair(&mut self, a: &T, b: &T) -> bool {
-        a == b
-    }
+    fn dedup_pair(&mut self, a: &T, b: &T) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, F: FnMut(&T, &T) -> bool> DedupPredicate<T> for F {
-    fn dedup_pair(&mut self, a: &T, b: &T) -> bool {
-        self(a, b)
-    }
+    fn dedup_pair(&mut self, a: &T, b: &T) -> bool { unreachable!() 
+
+}
 }
 
 /// Create a new `DedupBy`.
 pub fn dedup_by<I, Pred>(iter: I, dedup_pred: Pred) -> DedupBy<I, Pred>
 where
     I: Iterator,
-{
-    DedupBy {
-        last: None,
-        iter,
-        f: DedupPred2CoalescePred(dedup_pred),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// An iterator adaptor that removes repeated duplicates.
@@ -227,8 +227,8 @@ pub type Dedup<I> = DedupBy<I, DedupEq>;
 pub fn dedup<I>(iter: I) -> Dedup<I>
 where
     I: Iterator,
-{
-    dedup_by(iter, DedupEq)
+{ unreachable!() 
+
 }
 
 /// An iterator adaptor that removes repeated duplicates, while keeping a count of how many
@@ -250,13 +250,13 @@ where
         &mut self,
         (c, t): (usize, T),
         item: T,
-    ) -> Result<(usize, T), ((usize, T), (usize, T))> {
-        if self.0.dedup_pair(&t, &item) {
-            Ok((c + 1, t))
-        } else {
-            Err(((c, t), (1, item)))
-        }
-    }
+    ) -> Result<(usize, T), ((usize, T), (usize, T))> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// An iterator adaptor that removes repeated duplicates, while keeping a count of how many
@@ -269,18 +269,18 @@ pub type DedupWithCount<I> = DedupByWithCount<I, DedupEq>;
 pub fn dedup_by_with_count<I, Pred>(iter: I, dedup_pred: Pred) -> DedupByWithCount<I, Pred>
 where
     I: Iterator,
-{
-    DedupByWithCount {
-        last: None,
-        iter,
-        f: DedupPredWithCount2CoalescePred(dedup_pred),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// Create a new `DedupWithCount`.
 pub fn dedup_with_count<I>(iter: I) -> DedupWithCount<I>
 where
     I: Iterator,
-{
-    dedup_by_with_count(iter, DedupEq)
+{ unreachable!() 
+
 }

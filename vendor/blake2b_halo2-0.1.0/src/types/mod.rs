@@ -28,15 +28,15 @@ pub mod row;
 /// We assume that the internal representation of the field is in little endian form. If it's
 /// not, the result is undefined and probably incorrect.
 /// Finally, it returns a [BigUint] holding the field element value.
-fn get_word_biguint_from_le_field<F: PrimeField>(fe: F) -> BigUint {
-    let field_internal_representation = fe.to_repr(); // Should be in little-endian
-    let (bytes, zeros) = field_internal_representation.as_ref().split_at(8);
+fn get_word_biguint_from_le_field<F: PrimeField>(fe: F) -> BigUint { unreachable!() 
 
-    let field_is_out_of_range = zeros.iter().any(|&el| el != 0u8);
 
-    if field_is_out_of_range {
-        panic!("Arguments to the function are incorrect")
-    } else {
-        BigUint::from_bytes_le(bytes)
-    }
+
+
+
+
+
+
+
+
 }

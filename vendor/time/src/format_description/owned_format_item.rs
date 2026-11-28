@@ -35,58 +35,58 @@ pub enum OwnedFormatItem {
 
 impl fmt::Debug for OwnedFormatItem {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Literal(literal) => f.write_str(&String::from_utf8_lossy(literal)),
-            Self::Component(component) => component.fmt(f),
-            Self::Compound(compound) => compound.fmt(f),
-            Self::Optional(item) => f.debug_tuple("Optional").field(item).finish(),
-            Self::First(items) => f.debug_tuple("First").field(items).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl From<BorrowedFormatItem<'_>> for OwnedFormatItem {
     #[inline]
-    fn from(item: BorrowedFormatItem<'_>) -> Self {
-        (&item).into()
-    }
+    fn from(item: BorrowedFormatItem<'_>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&BorrowedFormatItem<'_>> for OwnedFormatItem {
     #[inline]
-    fn from(item: &BorrowedFormatItem<'_>) -> Self {
-        match item {
-            BorrowedFormatItem::Literal(literal) => {
-                Self::Literal(literal.to_vec().into_boxed_slice())
-            }
-            BorrowedFormatItem::Component(component) => Self::Component(*component),
-            BorrowedFormatItem::Compound(compound) => Self::Compound(
-                compound
-                    .iter()
-                    .cloned()
-                    .map(Into::into)
-                    .collect::<Vec<_>>()
-                    .into_boxed_slice(),
-            ),
-            BorrowedFormatItem::Optional(item) => Self::Optional(Box::new((*item).into())),
-            BorrowedFormatItem::First(items) => Self::First(
-                items
-                    .iter()
-                    .cloned()
-                    .map(Into::into)
-                    .collect::<Vec<_>>()
-                    .into_boxed_slice(),
-            ),
-        }
-    }
+    fn from(item: &BorrowedFormatItem<'_>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Vec<BorrowedFormatItem<'_>>> for OwnedFormatItem {
     #[inline]
-    fn from(items: Vec<BorrowedFormatItem<'_>>) -> Self {
-        items.as_slice().into()
-    }
+    fn from(items: Vec<BorrowedFormatItem<'_>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T> From<&T> for OwnedFormatItem
@@ -94,81 +94,81 @@ where
     T: AsRef<[BorrowedFormatItem<'a>]> + ?Sized,
 {
     #[inline]
-    fn from(items: &T) -> Self {
-        Self::Compound(
-            items
-                .as_ref()
-                .iter()
-                .cloned()
-                .map(Into::into)
-                .collect::<Vec<_>>()
-                .into_boxed_slice(),
-        )
-    }
+    fn from(items: &T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Component> for OwnedFormatItem {
     #[inline]
-    fn from(component: Component) -> Self {
-        Self::Component(component)
-    }
+    fn from(component: Component) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<OwnedFormatItem> for Component {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(value: OwnedFormatItem) -> Result<Self, Self::Error> {
-        match value {
-            OwnedFormatItem::Component(component) => Ok(component),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(value: OwnedFormatItem) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Vec<Self>> for OwnedFormatItem {
     #[inline]
-    fn from(items: Vec<Self>) -> Self {
-        Self::Compound(items.into_boxed_slice())
-    }
+    fn from(items: Vec<Self>) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<OwnedFormatItem> for Vec<OwnedFormatItem> {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(value: OwnedFormatItem) -> Result<Self, Self::Error> {
-        match value {
-            OwnedFormatItem::Compound(items) => Ok(items.into_vec()),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(value: OwnedFormatItem) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<Component> for OwnedFormatItem {
     #[inline]
-    fn eq(&self, rhs: &Component) -> bool {
-        matches!(self, Self::Component(component) if component == rhs)
-    }
+    fn eq(&self, rhs: &Component) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<OwnedFormatItem> for Component {
     #[inline]
-    fn eq(&self, rhs: &OwnedFormatItem) -> bool {
-        rhs == self
-    }
+    fn eq(&self, rhs: &OwnedFormatItem) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&[Self]> for OwnedFormatItem {
     #[inline]
-    fn eq(&self, rhs: &&[Self]) -> bool {
-        matches!(self, Self::Compound(compound) if &&**compound == rhs)
-    }
+    fn eq(&self, rhs: &&[Self]) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<OwnedFormatItem> for &[OwnedFormatItem] {
     #[inline]
-    fn eq(&self, rhs: &OwnedFormatItem) -> bool {
-        rhs == self
-    }
+    fn eq(&self, rhs: &OwnedFormatItem) -> bool { unreachable!() 
+
+}
 }

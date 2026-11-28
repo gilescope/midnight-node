@@ -89,13 +89,13 @@ impl<'a, DB: Database> Acquire<'a> for &'_ Pool<DB> {
         Box::pin(self.acquire())
     }
 
-    fn begin(self) -> BoxFuture<'static, Result<Transaction<'a, DB>, Error>> {
-        let conn = self.acquire();
+    fn begin(self) -> BoxFuture<'static, Result<Transaction<'a, DB>, Error>> { unreachable!() 
 
-        Box::pin(async move {
-            Transaction::begin(MaybePoolConnection::PoolConnection(conn.await?), None).await
-        })
-    }
+
+
+
+
+}
 }
 
 #[macro_export]

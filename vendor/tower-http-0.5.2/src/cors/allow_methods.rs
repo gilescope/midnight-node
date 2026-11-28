@@ -33,11 +33,11 @@ impl AllowMethods {
     /// See [`CorsLayer::allow_methods`] for more details.
     ///
     /// [`CorsLayer::allow_methods`]: super::CorsLayer::allow_methods
-    pub fn exact(method: Method) -> Self {
-        Self(AllowMethodsInner::Const(Some(
-            HeaderValue::from_str(method.as_str()).unwrap(),
-        )))
-    }
+    pub fn exact(method: Method) -> Self { unreachable!() 
+
+
+
+}
 
     /// Set multiple allowed methods
     ///
@@ -47,13 +47,13 @@ impl AllowMethods {
     pub fn list<I>(methods: I) -> Self
     where
         I: IntoIterator<Item = Method>,
-    {
-        Self(AllowMethodsInner::Const(separated_by_commas(
-            methods
-                .into_iter()
-                .map(|m| HeaderValue::from_str(m.as_str()).unwrap()),
-        )))
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Allow any method, by mirroring the preflight [`Access-Control-Request-Method`][mdn]
     /// header.
@@ -63,9 +63,9 @@ impl AllowMethods {
     /// [`CorsLayer::allow_methods`]: super::CorsLayer::allow_methods
     ///
     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Method
-    pub fn mirror_request() -> Self {
-        Self(AllowMethodsInner::MirrorRequest)
-    }
+    pub fn mirror_request() -> Self { unreachable!() 
+
+}
 
     #[allow(clippy::borrow_interior_mutable_const)]
     pub(super) fn is_wildcard(&self) -> bool {
@@ -86,12 +86,12 @@ impl AllowMethods {
 }
 
 impl fmt::Debug for AllowMethods {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.0 {
-            AllowMethodsInner::Const(inner) => f.debug_tuple("Const").field(inner).finish(),
-            AllowMethodsInner::MirrorRequest => f.debug_tuple("MirrorRequest").finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Any> for AllowMethods {
@@ -101,22 +101,22 @@ impl From<Any> for AllowMethods {
 }
 
 impl From<Method> for AllowMethods {
-    fn from(method: Method) -> Self {
-        Self::exact(method)
-    }
+    fn from(method: Method) -> Self { unreachable!() 
+
+}
 }
 
 impl<const N: usize> From<[Method; N]> for AllowMethods {
-    fn from(arr: [Method; N]) -> Self {
-        #[allow(deprecated)] // Can be changed when MSRV >= 1.53
-        Self::list(array::IntoIter::new(arr))
-    }
+    fn from(arr: [Method; N]) -> Self { unreachable!() 
+
+
+}
 }
 
 impl From<Vec<Method>> for AllowMethods {
-    fn from(vec: Vec<Method>) -> Self {
-        Self::list(vec)
-    }
+    fn from(vec: Vec<Method>) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Clone)]

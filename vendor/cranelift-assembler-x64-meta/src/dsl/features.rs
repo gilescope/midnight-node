@@ -33,9 +33,9 @@ impl Features {
         self.0.iter()
     }
 
-    pub fn contains(&self, feature: Feature) -> bool {
-        self.0.contains(&feature)
-    }
+    pub fn contains(&self, feature: Feature) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn is_sse(&self) -> bool {
         use Feature::*;
@@ -138,9 +138,9 @@ impl From<Feature> for Features {
 }
 
 impl From<Option<Feature>> for Features {
-    fn from(flag: Option<Feature>) -> Self {
-        Features(flag.into_iter().collect())
-    }
+    fn from(flag: Option<Feature>) -> Self { unreachable!() 
+
+}
 }
 
 impl BitOr for Feature {

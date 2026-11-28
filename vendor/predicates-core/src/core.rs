@@ -21,12 +21,12 @@ pub trait Predicate<Item: ?Sized>: reflection::PredicateReflection {
     fn eval(&self, variable: &Item) -> bool;
 
     /// Find a case that proves this predicate as `expected` when run against `variable`.
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        let actual = self.eval(variable);
-        if expected == actual {
-            Some(reflection::Case::new(None, actual))
-        } else {
-            None
-        }
-    }
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+}
 }

@@ -53,31 +53,31 @@ pub(crate) mod asio {
     /// Async Timer
     pub(crate) type AsyncTimer = Timer<AsioTimer>;
     impl Builder for AsyncTimer {
-        fn at(instant: Instant) -> Self {
-            Self {
-                inner: AsioTimer::at(instant),
-            }
-        }
+        fn at(instant: Instant) -> Self { unreachable!() 
 
-        fn interval(duration: Duration) -> Self {
-            Self {
-                inner: AsioTimer::interval(duration),
-            }
-        }
 
-        fn interval_at(start: Instant, duration: Duration) -> Self {
-            Self {
-                inner: AsioTimer::interval_at(start, duration),
-            }
-        }
+
+}
+
+        fn interval(duration: Duration) -> Self { unreachable!() 
+
+
+
+}
+
+        fn interval_at(start: Instant, duration: Duration) -> Self { unreachable!() 
+
+
+
+}
     }
 
     impl Stream for AsyncTimer {
         type Item = Instant;
 
-        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-            Pin::new(&mut self.inner).poll_next(cx)
-        }
+        fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
     }
 }
 
@@ -124,8 +124,8 @@ pub(crate) mod tokio {
             self.inner.poll_tick(cx).map(Some)
         }
 
-        fn size_hint(&self) -> (usize, Option<usize>) {
-            (usize::MAX, None)
-        }
+        fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
     }
 }

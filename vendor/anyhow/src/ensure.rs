@@ -16,9 +16,9 @@ where
     A: Debug,
     B: Debug,
 {
-    fn __dispatch_ensure(self, msg: &'static str) -> Error {
-        render(msg, &self.0, &self.1)
-    }
+    fn __dispatch_ensure(self, msg: &'static str) -> Error { unreachable!() 
+
+}
 }
 
 #[doc(hidden)]
@@ -27,9 +27,9 @@ pub trait NotBothDebug {
 }
 
 impl<A, B> NotBothDebug for &(A, B) {
-    fn __dispatch_ensure(self, msg: &'static str) -> Error {
-        Error::msg(msg)
-    }
+    fn __dispatch_ensure(self, msg: &'static str) -> Error { unreachable!() 
+
+}
 }
 
 struct Buf {
@@ -38,66 +38,66 @@ struct Buf {
 }
 
 impl Buf {
-    fn new() -> Self {
-        Buf {
-            bytes: [MaybeUninit::uninit(); 40],
-            written: 0,
-        }
-    }
+    fn new() -> Self { unreachable!() 
 
-    fn as_str(&self) -> &str {
-        unsafe {
-            str::from_utf8_unchecked(slice::from_raw_parts(
-                self.bytes.as_ptr().cast::<u8>(),
-                self.written,
-            ))
-        }
-    }
+
+
+
+}
+
+    fn as_str(&self) -> &str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Write for Buf {
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        if s.bytes().any(|b| b == b' ' || b == b'\n') {
-            return Err(fmt::Error);
-        }
+    fn write_str(&mut self, s: &str) -> fmt::Result { unreachable!() 
 
-        let remaining = self.bytes.len() - self.written;
-        if s.len() > remaining {
-            return Err(fmt::Error);
-        }
 
-        unsafe {
-            ptr::copy_nonoverlapping(
-                s.as_ptr(),
-                self.bytes.as_mut_ptr().add(self.written).cast::<u8>(),
-                s.len(),
-            );
-        }
-        self.written += s.len();
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error {
-    let mut lhs_buf = Buf::new();
-    if fmt::write(&mut lhs_buf, format_args!("{:?}", lhs)).is_ok() {
-        let mut rhs_buf = Buf::new();
-        if fmt::write(&mut rhs_buf, format_args!("{:?}", rhs)).is_ok() {
-            let lhs_str = lhs_buf.as_str();
-            let rhs_str = rhs_buf.as_str();
-            // "{msg} ({lhs} vs {rhs})"
-            let len = msg.len() + 2 + lhs_str.len() + 4 + rhs_str.len() + 1;
-            let mut string = String::with_capacity(len);
-            string.push_str(msg);
-            string.push_str(" (");
-            string.push_str(lhs_str);
-            string.push_str(" vs ");
-            string.push_str(rhs_str);
-            string.push(')');
-            return Error::msg(string);
-        }
-    }
-    Error::msg(msg)
+fn render(msg: &'static str, lhs: &dyn Debug, rhs: &dyn Debug) -> Error { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]

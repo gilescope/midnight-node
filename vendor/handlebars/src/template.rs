@@ -66,38 +66,38 @@ impl Subexpression {
         }
     }
 
-    pub fn is_helper(&self) -> bool {
-        match *self.as_element() {
-            TemplateElement::Expression(ref ht) => !ht.is_name_only(),
-            _ => false,
-        }
-    }
+    pub fn is_helper(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     pub fn as_element(&self) -> &TemplateElement {
         self.element.as_ref()
     }
 
-    pub fn name(&self) -> &str {
-        match *self.as_element() {
-            // FIXME: avoid unwrap here
-            Expression(ref ht) => ht.name.as_name().unwrap(),
-            _ => unreachable!(),
-        }
-    }
+    pub fn name(&self) -> &str { unreachable!() 
 
-    pub fn params(&self) -> Option<&Vec<Parameter>> {
-        match *self.as_element() {
-            Expression(ref ht) => Some(&ht.params),
-            _ => None,
-        }
-    }
 
-    pub fn hash(&self) -> Option<&HashMap<String, Parameter>> {
-        match *self.as_element() {
-            Expression(ref ht) => Some(&ht.hash),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    pub fn params(&self) -> Option<&Vec<Parameter>> { unreachable!() 
+
+
+
+
+}
+
+    pub fn hash(&self) -> Option<&HashMap<String, Parameter>> { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(PartialEq, Eq, Clone, Debug)]
@@ -166,18 +166,18 @@ impl HelperTemplate {
     }
 
     // test only
-    pub(crate) fn with_path(path: Path) -> HelperTemplate {
-        HelperTemplate {
-            name: Parameter::Path(path),
-            params: Vec::with_capacity(5),
-            hash: HashMap::new(),
-            block_param: None,
-            template: None,
-            inverse: None,
-            block: false,
-            chain: false,
-        }
-    }
+    pub(crate) fn with_path(path: Path) -> HelperTemplate { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn is_name_only(&self) -> bool {
         !self.block && self.params.is_empty() && self.hash.is_empty()
@@ -254,9 +254,9 @@ impl HelperTemplate {
         self.chain = true;
     }
 
-    pub fn is_chained(&self) -> bool {
-        self.chain
-    }
+    pub fn is_chained(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[derive(PartialEq, Eq, Clone, Debug)]
@@ -290,13 +290,13 @@ impl Parameter {
         }
     }
 
-    pub fn parse(s: &str) -> Result<Parameter, TemplateError> {
-        let parser = HandlebarsParser::parse(Rule::parameter, s)
-            .map_err(|_| TemplateError::of(TemplateErrorReason::InvalidParam(s.to_owned())))?;
+    pub fn parse(s: &str) -> Result<Parameter, TemplateError> { unreachable!() 
 
-        let mut it = parser.flatten().peekable();
-        Template::parse_param(s, &mut it, s.len() - 1)
-    }
+
+
+
+
+}
 
     fn debug_name(&self) -> String {
         if let Some(name) = self.as_name() {
@@ -996,22 +996,22 @@ impl Template {
     // Template APIs in case that some developers are using them
     // without registry.
 
-    pub fn compile(source: &str) -> Result<Template, TemplateError> {
-        Self::compile2(source, TemplateOptions::default())
-    }
+    pub fn compile(source: &str) -> Result<Template, TemplateError> { unreachable!() 
+
+}
 
     pub fn compile_with_name<S: AsRef<str>>(
         source: S,
         name: String,
-    ) -> Result<Template, TemplateError> {
-        Self::compile2(
-            source.as_ref(),
-            TemplateOptions {
-                name: Some(name),
-                ..Default::default()
-            },
-        )
-    }
+    ) -> Result<Template, TemplateError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(PartialEq, Eq, Clone, Debug)]

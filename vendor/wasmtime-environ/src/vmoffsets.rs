@@ -217,9 +217,9 @@ pub trait PtrSize {
     }
 
     /// Return the offset of the `stack_chain` field of `VMStoreContext`.
-    fn vmstore_context_stack_chain(&self) -> u8 {
-        self.vmstore_context_last_wasm_entry_fp() + self.size()
-    }
+    fn vmstore_context_stack_chain(&self) -> u8 { unreachable!() 
+
+}
 
     // Offsets within `VMMemoryDefinition`
 
@@ -259,120 +259,120 @@ pub trait PtrSize {
     }
 
     /// Return the size of `VMStackChain`.
-    fn size_of_vmstack_chain(&self) -> u8 {
-        2 * self.size()
-    }
+    fn size_of_vmstack_chain(&self) -> u8 { unreachable!() 
+
+}
 
     // Offsets within `VMStackLimits`
 
     /// Return the offset of `VMStackLimits::stack_limit`.
-    fn vmstack_limits_stack_limit(&self) -> u8 {
-        0
-    }
+    fn vmstack_limits_stack_limit(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMStackLimits::last_wasm_entry_fp`.
-    fn vmstack_limits_last_wasm_entry_fp(&self) -> u8 {
-        self.size()
-    }
+    fn vmstack_limits_last_wasm_entry_fp(&self) -> u8 { unreachable!() 
+
+}
 
     // Offsets within `VMHostArray`
 
     /// Return the offset of `VMHostArray::length`.
-    fn vmhostarray_length(&self) -> u8 {
-        0
-    }
+    fn vmhostarray_length(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMHostArray::capacity`.
-    fn vmhostarray_capacity(&self) -> u8 {
-        4
-    }
+    fn vmhostarray_capacity(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMHostArray::data`.
-    fn vmhostarray_data(&self) -> u8 {
-        8
-    }
+    fn vmhostarray_data(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMHostArray`.
-    fn size_of_vmhostarray(&self) -> u8 {
-        8 + self.size()
-    }
+    fn size_of_vmhostarray(&self) -> u8 { unreachable!() 
+
+}
 
     // Offsets within `VMCommonStackInformation`
 
     /// Return the offset of `VMCommonStackInformation::limits`.
-    fn vmcommon_stack_information_limits(&self) -> u8 {
-        0 * self.size()
-    }
+    fn vmcommon_stack_information_limits(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMCommonStackInformation::state`.
-    fn vmcommon_stack_information_state(&self) -> u8 {
-        2 * self.size()
-    }
+    fn vmcommon_stack_information_state(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMCommonStackInformation::handlers`.
-    fn vmcommon_stack_information_handlers(&self) -> u8 {
-        u8::try_from(align(
-            self.vmcommon_stack_information_state() as u32 + 4,
-            u32::from(self.size()),
-        ))
-        .unwrap()
-    }
+    fn vmcommon_stack_information_handlers(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the offset of `VMCommonStackInformation::first_switch_handler_index`.
-    fn vmcommon_stack_information_first_switch_handler_index(&self) -> u8 {
-        self.vmcommon_stack_information_handlers() + self.size_of_vmhostarray()
-    }
+    fn vmcommon_stack_information_first_switch_handler_index(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMCommonStackInformation`.
-    fn size_of_vmcommon_stack_information(&self) -> u8 {
-        u8::try_from(align(
-            self.vmcommon_stack_information_first_switch_handler_index() as u32 + 4,
-            u32::from(self.size()),
-        ))
-        .unwrap()
-    }
+    fn size_of_vmcommon_stack_information(&self) -> u8 { unreachable!() 
+
+
+
+
+
+}
 
     // Offsets within `VMContRef`
 
     /// Return the offset of `VMContRef::common_stack_information`.
-    fn vmcontref_common_stack_information(&self) -> u8 {
-        0 * self.size()
-    }
+    fn vmcontref_common_stack_information(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMContRef::parent_chain`.
-    fn vmcontref_parent_chain(&self) -> u8 {
-        u8::try_from(align(
-            (self.vmcontref_common_stack_information() + self.size_of_vmcommon_stack_information())
-                as u32,
-            u32::from(self.size()),
-        ))
-        .unwrap()
-    }
+    fn vmcontref_parent_chain(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Return the offset of `VMContRef::last_ancestor`.
-    fn vmcontref_last_ancestor(&self) -> u8 {
-        self.vmcontref_parent_chain() + 2 * self.size()
-    }
+    fn vmcontref_last_ancestor(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMContRef::revision`.
-    fn vmcontref_revision(&self) -> u8 {
-        self.vmcontref_last_ancestor() + self.size()
-    }
+    fn vmcontref_revision(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMContRef::stack`.
-    fn vmcontref_stack(&self) -> u8 {
-        self.vmcontref_revision() + 8
-    }
+    fn vmcontref_stack(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMContRef::args`.
-    fn vmcontref_args(&self) -> u8 {
-        self.vmcontref_stack() + 3 * self.size()
-    }
+    fn vmcontref_args(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset of `VMContRef::values`.
-    fn vmcontref_values(&self) -> u8 {
-        self.vmcontref_args() + self.size_of_vmhostarray()
-    }
+    fn vmcontref_values(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the offset to the `magic` value in this `VMContext`.
     #[inline]
@@ -673,9 +673,9 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// The offset of the `array_call` field.
     #[inline]
-    pub fn vmfunction_import_array_call(&self) -> u8 {
-        1 * self.pointer_size()
-    }
+    pub fn vmfunction_import_array_call(&self) -> u8 { unreachable!() 
+
+}
 
     /// The offset of the `vmctx` field.
     #[inline]
@@ -693,9 +693,9 @@ impl<P: PtrSize> VMOffsets<P> {
 /// Offsets for `*const VMFunctionBody`.
 impl<P: PtrSize> VMOffsets<P> {
     /// The size of the `current_elements` field.
-    pub fn size_of_vmfunction_body_ptr(&self) -> u8 {
-        1 * self.pointer_size()
-    }
+    pub fn size_of_vmfunction_body_ptr(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Offsets for `VMTableImport`.
@@ -807,9 +807,9 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// The offset of the `from` field.
     #[inline]
-    pub fn vmtag_import_from(&self) -> u8 {
-        0 * self.pointer_size()
-    }
+    pub fn vmtag_import_from(&self) -> u8 { unreachable!() 
+
+}
 
     /// Return the size of `VMTagImport`.
     #[inline]
@@ -986,9 +986,9 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// Return the offset to the `array_call` field in `*const VMFunctionBody` index `index`.
     #[inline]
-    pub fn vmctx_vmfunction_import_array_call(&self, index: FuncIndex) -> u32 {
-        self.vmctx_vmfunction_import(index) + u32::from(self.vmfunction_import_array_call())
-    }
+    pub fn vmctx_vmfunction_import_array_call(&self, index: FuncIndex) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset to the `vmctx` field in `*const VMFunctionBody` index `index`.
     #[inline]
@@ -1042,31 +1042,31 @@ impl<P: PtrSize> VMOffsets<P> {
 
     /// Return the offset to the `from` field in `VMTagImport` index `index`.
     #[inline]
-    pub fn vmctx_vmtag_import_from(&self, index: TagIndex) -> u32 {
-        self.vmctx_vmtag_import(index) + u32::from(self.vmtag_import_from())
-    }
+    pub fn vmctx_vmtag_import_from(&self, index: TagIndex) -> u32 { unreachable!() 
+
+}
 }
 
 /// Offsets for `VMGcHeader`.
 impl<P: PtrSize> VMOffsets<P> {
     /// Return the offset for the `VMGcHeader::kind` field.
     #[inline]
-    pub fn vm_gc_header_kind(&self) -> u32 {
-        0
-    }
+    pub fn vm_gc_header_kind(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset for the `VMGcHeader`'s reserved bits.
     #[inline]
-    pub fn vm_gc_header_reserved_bits(&self) -> u32 {
-        // NB: The reserved bits are the unused `VMGcKind` bits.
-        self.vm_gc_header_kind()
-    }
+    pub fn vm_gc_header_reserved_bits(&self) -> u32 { unreachable!() 
+
+
+}
 
     /// Return the offset for the `VMGcHeader::ty` field.
     #[inline]
-    pub fn vm_gc_header_ty(&self) -> u32 {
-        self.vm_gc_header_kind() + 4
-    }
+    pub fn vm_gc_header_ty(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Offsets for `VMDrcHeader`.
@@ -1075,15 +1075,15 @@ impl<P: PtrSize> VMOffsets<P> {
 impl<P: PtrSize> VMOffsets<P> {
     /// Return the offset for `VMDrcHeader::ref_count`.
     #[inline]
-    pub fn vm_drc_header_ref_count(&self) -> u32 {
-        8
-    }
+    pub fn vm_drc_header_ref_count(&self) -> u32 { unreachable!() 
+
+}
 
     /// Return the offset for `VMDrcHeader::next_over_approximated_stack_root`.
     #[inline]
-    pub fn vm_drc_header_next_over_approximated_stack_root(&self) -> u32 {
-        self.vm_drc_header_ref_count() + 8
-    }
+    pub fn vm_drc_header_next_over_approximated_stack_root(&self) -> u32 { unreachable!() 
+
+}
 }
 
 /// Magic value for core Wasm VM contexts.

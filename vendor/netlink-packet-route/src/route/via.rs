@@ -73,22 +73,22 @@ impl Emitable for RouteVia {
 }
 
 impl From<Ipv4Addr> for RouteVia {
-    fn from(v: Ipv4Addr) -> Self {
-        Self::Inet(v)
-    }
+    fn from(v: Ipv4Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for RouteVia {
-    fn from(v: Ipv6Addr) -> Self {
-        Self::Inet6(v)
-    }
+    fn from(v: Ipv6Addr) -> Self { unreachable!() 
+
+}
 }
 
 impl From<IpAddr> for RouteVia {
-    fn from(ip: IpAddr) -> Self {
-        match ip {
-            IpAddr::V4(ipv4) => Self::Inet(ipv4),
-            IpAddr::V6(ipv6) => Self::Inet6(ipv6),
-        }
-    }
+    fn from(ip: IpAddr) -> Self { unreachable!() 
+
+
+
+
+}
 }

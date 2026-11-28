@@ -18,9 +18,9 @@ pub trait MigrateDatabase {
 
     // force drop database in url
     // uses a maintenance database depending on driver
-    fn force_drop_database(_url: &str) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async { Err(MigrateError::ForceNotSupported)? })
-    }
+    fn force_drop_database(_url: &str) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+}
 }
 
 // 'e = Executor

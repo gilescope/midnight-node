@@ -13,43 +13,43 @@ where
     type SimdBool = T::SimdBool;
 
     #[inline]
-    fn splat(val: Self::Element) -> Self {
-        let scaling = T::splat(val.scaling());
-        Similarity::from_isometry(Isometry::splat(val.isometry), scaling)
-    }
+    fn splat(val: Self::Element) -> Self { unreachable!() 
+
+
+}
 
     #[inline]
-    fn extract(&self, i: usize) -> Self::Element {
-        Similarity::from_isometry(self.isometry.extract(i), self.scaling().extract(i))
-    }
+    fn extract(&self, i: usize) -> Self::Element { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element {
-        Similarity::from_isometry(
-            self.isometry.extract_unchecked(i),
-            self.scaling().extract_unchecked(i),
-        )
-    }
+    unsafe fn extract_unchecked(&self, i: usize) -> Self::Element { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn replace(&mut self, i: usize, val: Self::Element) {
-        let mut s = self.scaling();
-        s.replace(i, val.scaling());
-        self.set_scaling(s);
-        self.isometry.replace(i, val.isometry);
-    }
+    fn replace(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) {
-        let mut s = self.scaling();
-        s.replace_unchecked(i, val.scaling());
-        self.set_scaling(s);
-        self.isometry.replace_unchecked(i, val.isometry);
-    }
+    unsafe fn replace_unchecked(&mut self, i: usize, val: Self::Element) { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn select(self, cond: Self::SimdBool, other: Self) -> Self {
-        let scaling = self.scaling().select(cond, other.scaling());
-        Similarity::from_isometry(self.isometry.select(cond, other.isometry), scaling)
-    }
+    fn select(self, cond: Self::SimdBool, other: Self) -> Self { unreachable!() 
+
+
+}
 }

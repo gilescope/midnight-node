@@ -8,12 +8,12 @@ pub fn flatten_ok<I, T, E>(iter: I) -> FlattenOk<I, T, E>
 where
     I: Iterator<Item = Result<T, E>>,
     T: IntoIterator,
-{
-    FlattenOk {
-        iter,
-        inner_front: None,
-        inner_back: None,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 /// An iterator adaptor that flattens `Result::Ok` values and
@@ -38,57 +38,57 @@ where
 {
     type Item = Result<T::Item, E>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            // Handle the front inner iterator.
-            if let Some(inner) = &mut self.inner_front {
-                if let Some(item) = inner.next() {
-                    return Some(Ok(item));
-                }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // This is necessary for the iterator to implement `FusedIterator`
-                // with only the original iterator being fused.
-                self.inner_front = None;
-            }
 
-            match self.iter.next() {
-                Some(Ok(ok)) => self.inner_front = Some(ok.into_iter()),
-                Some(Err(e)) => return Some(Err(e)),
-                None => {
-                    // Handle the back inner iterator.
-                    if let Some(inner) = &mut self.inner_back {
-                        if let Some(item) = inner.next() {
-                            return Some(Ok(item));
-                        }
 
-                        // This is necessary for the iterator to implement `FusedIterator`
-                        // with only the original iterator being fused.
-                        self.inner_back = None;
-                    } else {
-                        return None;
-                    }
-                }
-            }
-        }
-    }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let inner_hint = |inner: &Option<T::IntoIter>| {
-            inner
-                .as_ref()
-                .map(Iterator::size_hint)
-                .unwrap_or((0, Some(0)))
-        };
-        let inner_front = inner_hint(&self.inner_front);
-        let inner_back = inner_hint(&self.inner_back);
-        // The outer iterator `Ok` case could be (0, None) as we don't know its size_hint yet.
-        let outer = match self.iter.size_hint() {
-            (0, Some(0)) => (0, Some(0)),
-            _ => (0, None),
-        };
 
-        size_hint::add(size_hint::add(inner_front, inner_back), outer)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, T, E> DoubleEndedIterator for FlattenOk<I, T, E>
@@ -97,39 +97,39 @@ where
     T: IntoIterator,
     T::IntoIter: DoubleEndedIterator,
 {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        loop {
-            // Handle the back inner iterator.
-            if let Some(inner) = &mut self.inner_back {
-                if let Some(item) = inner.next_back() {
-                    return Some(Ok(item));
-                }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // This is necessary for the iterator to implement `FusedIterator`
-                // with only the original iterator being fused.
-                self.inner_back = None;
-            }
 
-            match self.iter.next_back() {
-                Some(Ok(ok)) => self.inner_back = Some(ok.into_iter()),
-                Some(Err(e)) => return Some(Err(e)),
-                None => {
-                    // Handle the front inner iterator.
-                    if let Some(inner) = &mut self.inner_front {
-                        if let Some(item) = inner.next_back() {
-                            return Some(Ok(item));
-                        }
 
-                        // This is necessary for the iterator to implement `FusedIterator`
-                        // with only the original iterator being fused.
-                        self.inner_front = None;
-                    } else {
-                        return None;
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, T, E> Clone for FlattenOk<I, T, E>

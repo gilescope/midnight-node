@@ -53,14 +53,14 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         byte: &AssignedByte<F>,
-    ) -> Result<AssignedNative<F>, Error> {
-        // Digits in ascii are represented by the values in [48, 57].
-        // So substracting 48 gives the represented value.
-        let val = self.native_gadget.add_constant(layouter, &byte.into(), -F::from(48u64))?;
-        self.native_gadget
-            .assert_lower_than_fixed(layouter, &val, &BigUint::from(10u64))?;
-        Ok(val)
-    }
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Given a string of ASCII digits as assigned bytes, returns the
     /// represented integer as an assigned native.
@@ -79,27 +79,27 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<AssignedNative<F>, Error> {
-        let native = &self.native_gadget;
-        let digit_capacity = (F::CAPACITY as f64 / 10f64.log2()) as usize;
-        let n = input.len();
-        assert!(
-            n < digit_capacity,
-            "Cannot parse intgers with more than {digit_capacity} digits"
-        );
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        let mut terms = Vec::with_capacity(n);
-        let mut base = F::ONE;
-        for byte in input.iter().rev() {
-            let val = self.ascii_to_digit(layouter, byte)?;
-            terms.push((base, val));
-            base *= F::from(10u64);
-        }
 
-        let res = native.linear_combination(layouter, terms.as_slice(), F::ZERO)?;
 
-        Ok(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given an ASCII string of assigned bytes, representing a date in the
     /// specified format, returns  DD + 100 * MM + 10_000 * YYYY as an assigned
@@ -113,50 +113,50 @@ where
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
         format: (DateFormat, Separator),
-    ) -> Result<AssignedNative<F>, Error> {
-        let native = &self.native_gadget;
-        let n = input.len();
+    ) -> Result<AssignedNative<F>, Error> { unreachable!() 
 
-        // Indices for day, month, year bytes in the input.
-        let indices: (_, _, _) = match format {
-            (DateFormat::DDMMYYYY, Separator::NoSep) => {
-                assert_eq!(n, 8, "Date format must be 8 characters long: DDMMYYYY");
-                ((0..2), (2..4), (4..8))
-            }
 
-            (DateFormat::DDMMYYYY, Separator::Sep(sep)) => {
-                assert_eq!(
-                    n, 10,
-                    "Date format must be 10 characters long: DD{sep}MM{sep}YYYY"
-                );
 
-                native.assert_equal_to_fixed(layouter, &input[2], sep as u8)?;
-                native.assert_equal_to_fixed(layouter, &input[5], sep as u8)?;
-                ((0..2), (3..5), (6..10))
-            }
 
-            (DateFormat::YYYYMMDD, Separator::NoSep) => {
-                assert_eq!(n, 8, "Date format must be 8 characters long: YYYYMMDD");
-                ((6..8), (4..6), (0..4))
-            }
 
-            (DateFormat::YYYYMMDD, Separator::Sep(sep)) => {
-                assert_eq!(
-                    n, 10,
-                    "Date format must be 10 characters long: YYYY{sep}MM{sep}DD"
-                );
 
-                native.assert_equal_to_fixed(layouter, &input[4], sep as u8)?;
-                native.assert_equal_to_fixed(layouter, &input[7], sep as u8)?;
 
-                ((8..10), (5..7), (0..4))
-            }
-        };
 
-        let bytes = [&input[indices.2], &input[indices.1], &input[indices.0]].concat();
 
-        self.ascii_to_int(layouter, &bytes)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

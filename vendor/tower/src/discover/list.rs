@@ -31,11 +31,11 @@ where
     pub fn new<Request>(services: T) -> ServiceList<T>
     where
         U: Service<Request>,
-    {
-        ServiceList {
-            inner: services.into_iter().enumerate(),
-        }
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T, U> Stream for ServiceList<T>
@@ -44,12 +44,12 @@ where
 {
     type Item = Result<Change<usize, U>, Infallible>;
 
-    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        match self.project().inner.next() {
-            Some((i, service)) => Poll::Ready(Some(Ok(Change::Insert(i, service)))),
-            None => Poll::Ready(None),
-        }
-    }
+    fn poll_next(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+}
 }
 
 // check that List can be directly over collections

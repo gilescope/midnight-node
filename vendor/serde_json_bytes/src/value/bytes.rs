@@ -6,15 +6,15 @@ use serde_json::Number;
 use std::fmt;
 
 impl Value {
-    pub fn from_bytes(data: Bytes) -> Result<Value, serde_json::Error> {
-        let seed = BytesSeed::new(&data);
-        let mut de = serde_json::Deserializer::from_slice(&data);
-        seed.deserialize(&mut de)
-    }
+    pub fn from_bytes(data: Bytes) -> Result<Value, serde_json::Error> { unreachable!() 
 
-    pub fn to_bytes(&self) -> Bytes {
-        self.to_string().into()
-    }
+
+
+}
+
+    pub fn to_bytes(&self) -> Bytes { unreachable!() 
+
+}
 }
 
 /// The [`DeserializeSeed`] implementation that returns [`Value`].
@@ -37,114 +37,114 @@ impl<'de, 'data> DeserializeSeed<'de> for BytesSeed<'data> {
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_any(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, 'data> Visitor<'de> for BytesSeed<'data> {
     type Value = Value;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("any valid JSON value")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_bool<E>(self, value: bool) -> Result<Value, E> {
-        Ok(Value::Bool(value))
-    }
+    fn visit_bool<E>(self, value: bool) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_i64<E>(self, value: i64) -> Result<Value, E> {
-        Ok(Value::Number(value.into()))
-    }
+    fn visit_i64<E>(self, value: i64) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_u64<E>(self, value: u64) -> Result<Value, E> {
-        Ok(Value::Number(value.into()))
-    }
+    fn visit_u64<E>(self, value: u64) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_f64<E>(self, value: f64) -> Result<Value, E> {
-        Ok(Number::from_f64(value).map_or(Value::Null, Value::Number))
-    }
+    fn visit_f64<E>(self, value: f64) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Value::String(value.into()))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_borrowed_str<E>(self, value: &'de str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Value::String(ByteString::new(self.bytes, value)))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_string<E>(self, value: String) -> Result<Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(Value::String(value.into()))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_none<E>(self) -> Result<Value, E> {
-        Ok(Value::Null)
-    }
+    fn visit_none<E>(self) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
     fn visit_some<D>(self, deserializer: D) -> Result<Value, D::Error>
     where
         D: serde::Deserializer<'de>,
-    {
-        DeserializeSeed::deserialize(self, deserializer)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn visit_unit<E>(self) -> Result<Value, E> {
-        Ok(Value::Null)
-    }
+    fn visit_unit<E>(self) -> Result<Value, E> { unreachable!() 
+
+}
 
     #[inline]
     fn visit_seq<V>(self, mut visitor: V) -> Result<Value, V::Error>
     where
         V: SeqAccess<'de>,
-    {
-        let mut vec = Vec::new();
+    { unreachable!() 
 
-        while let Some(elem) = visitor.next_element_seed(self)? {
-            vec.push(elem);
-        }
 
-        Ok(Value::Array(vec))
-    }
+
+
+
+
+
+}
 
     fn visit_map<V>(self, mut visitor: V) -> Result<Value, V::Error>
     where
         V: MapAccess<'de>,
-    {
-        match visitor.next_key_seed(ByteStringSeed::new(self.bytes))? {
-            Some(first_key) => {
-                let mut values = Map::new();
+    { unreachable!() 
 
-                values.insert(first_key, tri!(visitor.next_value_seed(self)));
-                while let Some((key, value)) =
-                    tri!(visitor.next_entry_seed(ByteStringSeed::new(self.bytes), self))
-                {
-                    values.insert(key, value);
-                }
 
-                Ok(Value::Object(values))
-            }
-            None => Ok(Value::Object(Map::new())),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A [`DeserializeSeed`] implementation that returns [`ByteString`].
@@ -167,39 +167,39 @@ impl<'de, 'data> DeserializeSeed<'de> for ByteStringSeed<'data> {
     fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        deserializer.deserialize_str(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de, 'data> Visitor<'de> for ByteStringSeed<'data> {
     type Value = ByteString;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.write_str("any valid JSON value")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(value.into())
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_borrowed_str<E>(self, value: &'de str) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(ByteString::new(self.bytes, value))
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn visit_string<E>(self, value: String) -> Result<Self::Value, E>
     where
         E: serde::de::Error,
-    {
-        Ok(value.into())
-    }
+    { unreachable!() 
+
+}
 }

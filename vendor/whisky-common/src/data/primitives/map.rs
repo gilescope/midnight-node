@@ -19,21 +19,21 @@ where
     K: Clone + PlutusDataJson,
     V: Clone + PlutusDataJson,
 {
-    pub fn new(map_items: &[(K, V)]) -> Self {
-        Map {
-            map: map_items.to_vec(),
-        }
-    }
+    pub fn new(map_items: &[(K, V)]) -> Self { unreachable!() 
 
-    pub fn from_map(hash_map: HashMap<K, V>) -> Self {
-        Map {
-            map: hash_map.into_iter().collect(),
-        }
-    }
 
-    pub fn insert(&mut self, key: K, value: V) {
-        self.map.push((key, value));
-    }
+
+}
+
+    pub fn from_map(hash_map: HashMap<K, V>) -> Self { unreachable!() 
+
+
+
+}
+
+    pub fn insert(&mut self, key: K, value: V) { unreachable!() 
+
+}
 }
 
 // Implement FromIterator for Map to allow .collect() to work
@@ -42,13 +42,13 @@ where
     K: Clone + PlutusDataJson,
     V: Clone + PlutusDataJson,
 {
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self {
-        let mut map = Map { map: Vec::new() };
-        for (key, value) in iter {
-            map.insert(key, value);
-        }
-        map
-    }
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<K, V> PlutusDataJson for Map<K, V>
@@ -56,24 +56,24 @@ where
     K: Clone + PlutusDataJson,
     V: Clone + PlutusDataJson,
 {
-    fn to_json(&self) -> Value {
-        let map_items_json: Vec<(Value, Value)> = self
-            .map
-            .iter()
-            .map(|(k, v)| (k.clone().to_json(), v.clone().to_json()))
-            .collect();
-        pairs(map_items_json)
-    }
+    fn to_json(&self) -> Value { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-pub fn pairs<K: Into<Value>, V: Into<Value>>(items_map: Vec<(K, V)>) -> Value {
-    let map: Vec<Value> = items_map
-        .into_iter()
-        .map(|(k, v)| json!({"k": k.into(), "v": v.into()}))
-        .collect();
-    json!({ "map": map })
+pub fn pairs<K: Into<Value>, V: Into<Value>>(items_map: Vec<(K, V)>) -> Value { unreachable!() 
+
+
+
+
+
 }
 
-pub fn assoc_map<K: Into<Value>, V: Into<Value>>(items_map: Vec<(K, V)>) -> Value {
-    pairs(items_map)
+pub fn assoc_map<K: Into<Value>, V: Into<Value>>(items_map: Vec<(K, V)>) -> Value { unreachable!() 
+
 }

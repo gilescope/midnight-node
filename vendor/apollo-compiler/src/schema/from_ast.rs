@@ -23,9 +23,9 @@ enum SchemaDefinitionStatus {
 }
 
 impl Default for SchemaBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl SchemaBuilder {
@@ -73,35 +73,35 @@ impl SchemaBuilder {
     /// Configure the builder so that “orphan” schema extensions and type extensions
     /// (without a corresponding definition) are “adopted”:
     /// accepted as if extending an empty definition instead of being rejected as errors.
-    pub fn adopt_orphan_extensions(mut self) -> Self {
-        self.adopt_orphan_extensions = true;
-        self
-    }
+    pub fn adopt_orphan_extensions(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Configure the builder to allow SDL to contain built-in type re-definitions.
     /// Re-definitions are going to be effectively ignored and compiler will continue to use
     /// built-in GraphQL spec definitions.
-    pub fn ignore_builtin_redefinitions(mut self) -> Self {
-        self.ignore_builtin_redefinitions = true;
-        self
-    }
+    pub fn ignore_builtin_redefinitions(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Parse an input file with the default configuration as an additional input for this schema.
     ///
     /// Create a [`Parser`] to use different parser configuration.
-    pub fn parse(mut self, source_text: impl Into<String>, path: impl AsRef<Path>) -> Self {
-        Parser::new().parse_into_schema_builder(source_text, path, &mut self);
-        self
-    }
+    pub fn parse(mut self, source_text: impl Into<String>, path: impl AsRef<Path>) -> Self { unreachable!() 
+
+
+}
 
     /// Add an AST document to the schema being built
     ///
     /// Executable definitions, if any, will be silently ignored.
-    pub fn add_ast(mut self, document: &ast::Document) -> Self {
-        let executable_definitions_are_errors = true;
-        self.add_ast_document(document, executable_definitions_are_errors);
-        self
-    }
+    pub fn add_ast(mut self, document: &ast::Document) -> Self { unreachable!() 
+
+
+
+}
 
     pub(crate) fn add_ast_document(
         &mut self,
@@ -274,10 +274,10 @@ impl SchemaBuilder {
 
     /// Returns the schema built from all added documents
     #[allow(clippy::result_large_err)] // Typically not called very often
-    pub fn build(self) -> Result<Schema, WithErrors<Schema>> {
-        let (schema, errors) = self.build_inner();
-        errors.into_result_with(schema)
-    }
+    pub fn build(self) -> Result<Schema, WithErrors<Schema>> { unreachable!() 
+
+
+}
 
     pub(crate) fn build_inner(self) -> (Schema, DiagnosticList) {
         let SchemaBuilder {

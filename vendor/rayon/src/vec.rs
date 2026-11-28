@@ -52,9 +52,9 @@ impl<T: Send> IntoParallelIterator for Box<[T]> {
     type Item = T;
     type Iter = IntoIter<T>;
 
-    fn into_par_iter(self) -> Self::Iter {
-        IntoIter { vec: self.into() }
-    }
+    fn into_par_iter(self) -> Self::Iter { unreachable!() 
+
+}
 }
 
 impl<T: Send> ParallelIterator for IntoIter<T> {
@@ -76,9 +76,9 @@ impl<T: Send> IndexedParallelIterator for IntoIter<T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.vec.len()
@@ -120,26 +120,26 @@ impl<'data, T: Send> ParallelIterator for Drain<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<'data, T: Send> IndexedParallelIterator for Drain<'data, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.range.len()
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
@@ -261,24 +261,24 @@ impl<'data, T: 'data> Iterator for SliceDrain<'data, T> {
         self.iter.size_hint()
     }
 
-    fn count(self) -> usize {
-        self.iter.len()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'data, T: 'data> DoubleEndedIterator for SliceDrain<'data, T> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        // Coerce the pointer early, so we don't keep the
-        // reference that's about to be invalidated.
-        let ptr: *const T = self.iter.next_back()?;
-        Some(unsafe { ptr::read(ptr) })
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'data, T: 'data> ExactSizeIterator for SliceDrain<'data, T> {
-    fn len(&self) -> usize {
-        self.iter.len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'data, T: 'data> iter::FusedIterator for SliceDrain<'data, T> {}

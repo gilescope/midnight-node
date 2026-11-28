@@ -66,18 +66,18 @@ impl<T: Scalar + Eq> Eq for DualQuaternion<T> {}
 
 impl<T: Scalar> PartialEq for DualQuaternion<T> {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.real == right.real && self.dual == right.dual
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Zero> Default for DualQuaternion<T> {
-    fn default() -> Self {
-        Self {
-            real: Quaternion::default(),
-            dual: Quaternion::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> DualQuaternion<T>
@@ -100,14 +100,14 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use normalize_mut()?"]
-    pub fn normalize(&self) -> Self {
-        let real_norm = self.real.norm();
+    pub fn normalize(&self) -> Self { unreachable!() 
 
-        Self::from_real_and_dual(
-            self.real.clone() / real_norm.clone(),
-            self.dual.clone() / real_norm,
-        )
-    }
+
+
+
+
+
+}
 
     /// Normalizes this quaternion.
     ///
@@ -124,12 +124,12 @@ where
     /// assert_relative_eq!(dq.real.norm(), 1.0);
     /// ```
     #[inline]
-    pub fn normalize_mut(&mut self) -> T {
-        let real_norm = self.real.norm();
-        self.real /= real_norm.clone();
-        self.dual /= real_norm.clone();
-        real_norm
-    }
+    pub fn normalize_mut(&mut self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// The conjugate of this dual quaternion, containing the conjugate of
     /// the real and imaginary parts..
@@ -149,9 +149,9 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use conjugate_mut()?"]
-    pub fn conjugate(&self) -> Self {
-        Self::from_real_and_dual(self.real.conjugate(), self.dual.conjugate())
-    }
+    pub fn conjugate(&self) -> Self { unreachable!() 
+
+}
 
     /// Replaces this quaternion by its conjugate.
     ///
@@ -169,10 +169,10 @@ where
     /// assert!(dq.dual.w == 5.0);
     /// ```
     #[inline]
-    pub fn conjugate_mut(&mut self) {
-        self.real.conjugate_mut();
-        self.dual.conjugate_mut();
-    }
+    pub fn conjugate_mut(&mut self) { unreachable!() 
+
+
+}
 
     /// Inverts this dual quaternion if it is not zero.
     ///
@@ -200,14 +200,14 @@ where
     pub fn try_inverse(&self) -> Option<Self>
     where
         T: RealField,
-    {
-        let mut res = self.clone();
-        if res.try_inverse_mut() {
-            Some(res)
-        } else {
-            None
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Inverts this dual quaternion in-place if it is not zero.
     ///
@@ -232,15 +232,15 @@ where
     pub fn try_inverse_mut(&mut self) -> bool
     where
         T: RealField,
-    {
-        let inverted = self.real.try_inverse_mut();
-        if inverted {
-            self.dual = -self.real.clone() * self.dual.clone() * self.real.clone();
-            true
-        } else {
-            false
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Linear interpolation between two dual quaternions.
     ///
@@ -264,9 +264,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn lerp(&self, other: &Self, t: T) -> Self {
-        self * (T::one() - t.clone()) + other * t
-    }
+    pub fn lerp(&self, other: &Self, t: T) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -293,9 +293,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<<S as Serializer>::Ok, <S as Serializer>::Error>
     where
         S: Serializer,
-    {
-        self.as_ref().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -306,46 +306,46 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        type Dq<T> = [T; 8];
+    { unreachable!() 
 
-        let dq: Dq<T> = Dq::<T>::deserialize(deserializer)?;
 
-        Ok(Self {
-            real: Quaternion::new(dq[3].clone(), dq[0].clone(), dq[1].clone(), dq[2].clone()),
-            dual: Quaternion::new(dq[7].clone(), dq[4].clone(), dq[5].clone(), dq[6].clone()),
-        })
-    }
+
+
+
+
+
+
+}
 }
 
 impl<T: RealField> DualQuaternion<T> {
     #[allow(clippy::wrong_self_convention)]
-    fn to_vector(&self) -> OVector<T, U8> {
-        self.as_ref().clone().into()
-    }
+    fn to_vector(&self) -> OVector<T, U8> { unreachable!() 
+
+}
 }
 
 impl<T: RealField + AbsDiffEq<Epsilon = T>> AbsDiffEq for DualQuaternion<T> {
     type Epsilon = T;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.to_vector().abs_diff_eq(&other.to_vector(), epsilon.clone()) ||
-        // Account for the double-covering of S², i.e. q = -q
-        self.to_vector().iter().zip(other.to_vector().iter()).all(|(a, b)| a.abs_diff_eq(&-b.clone(), epsilon.clone()))
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T: RealField + RelativeEq<Epsilon = T>> RelativeEq for DualQuaternion<T> {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -353,25 +353,25 @@ impl<T: RealField + RelativeEq<Epsilon = T>> RelativeEq for DualQuaternion<T> {
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.to_vector().relative_eq(&other.to_vector(), epsilon.clone(), max_relative.clone()) ||
-        // Account for the double-covering of S², i.e. q = -q
-        self.to_vector().iter().zip(other.to_vector().iter()).all(|(a, b)| a.relative_eq(&-b.clone(), epsilon.clone(), max_relative.clone()))
-    }
+    ) -> bool { unreachable!() 
+
+
+
+}
 }
 
 impl<T: RealField + UlpsEq<Epsilon = T>> UlpsEq for DualQuaternion<T> {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.to_vector().ulps_eq(&other.to_vector(), epsilon.clone(), max_ulps) ||
-        // Account for the double-covering of S², i.e. q = -q.
-        self.to_vector().iter().zip(other.to_vector().iter()).all(|(a, b)| a.ulps_eq(&-b.clone(), epsilon.clone(), max_ulps))
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// A unit dual quaternion. May be used to represent a rotation followed by a
@@ -380,9 +380,9 @@ pub type UnitDualQuaternion<T> = Unit<DualQuaternion<T>>;
 
 impl<T: Scalar + ClosedNeg + PartialEq + SimdRealField> PartialEq for UnitDualQuaternion<T> {
     #[inline]
-    fn eq(&self, rhs: &Self) -> bool {
-        self.as_ref().eq(rhs.as_ref())
-    }
+    fn eq(&self, rhs: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + ClosedNeg + Eq + SimdRealField> Eq for UnitDualQuaternion<T> {}
@@ -391,26 +391,26 @@ impl<T: SimdRealField> Normed for DualQuaternion<T> {
     type Norm = T::SimdRealField;
 
     #[inline]
-    fn norm(&self) -> T::SimdRealField {
-        self.real.norm()
-    }
+    fn norm(&self) -> T::SimdRealField { unreachable!() 
+
+}
 
     #[inline]
-    fn norm_squared(&self) -> T::SimdRealField {
-        self.real.norm_squared()
-    }
+    fn norm_squared(&self) -> T::SimdRealField { unreachable!() 
+
+}
 
     #[inline]
-    fn scale_mut(&mut self, n: Self::Norm) {
-        self.real.scale_mut(n.clone());
-        self.dual.scale_mut(n);
-    }
+    fn scale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+
+}
 
     #[inline]
-    fn unscale_mut(&mut self, n: Self::Norm) {
-        self.real.unscale_mut(n.clone());
-        self.dual.unscale_mut(n);
-    }
+    fn unscale_mut(&mut self, n: Self::Norm) { unreachable!() 
+
+
+}
 }
 
 impl<T: SimdRealField> UnitDualQuaternion<T>
@@ -432,9 +432,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn dual_quaternion(&self) -> &DualQuaternion<T> {
-        self.as_ref()
-    }
+    pub fn dual_quaternion(&self) -> &DualQuaternion<T> { unreachable!() 
+
+}
 
     /// Compute the conjugate of this unit quaternion.
     ///
@@ -452,9 +452,9 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use conjugate_mut()?"]
-    pub fn conjugate(&self) -> Self {
-        Self::new_unchecked(self.as_ref().conjugate())
-    }
+    pub fn conjugate(&self) -> Self { unreachable!() 
+
+}
 
     /// Compute the conjugate of this unit quaternion in-place.
     ///
@@ -472,9 +472,9 @@ where
     /// assert_eq!(conj.as_ref().dual, unit.as_ref().dual.conjugate());
     /// ```
     #[inline]
-    pub fn conjugate_mut(&mut self) {
-        self.as_mut_unchecked().conjugate_mut()
-    }
+    pub fn conjugate_mut(&mut self) { unreachable!() 
+
+}
 
     /// Inverts this dual quaternion if it is not zero.
     ///
@@ -491,13 +491,13 @@ where
     /// ```
     #[inline]
     #[must_use = "Did you mean to use inverse_mut()?"]
-    pub fn inverse(&self) -> Self {
-        let real = Unit::new_unchecked(self.as_ref().real.clone())
-            .inverse()
-            .into_inner();
-        let dual = -real.clone() * self.as_ref().dual.clone() * real.clone();
-        UnitDualQuaternion::new_unchecked(DualQuaternion { real, dual })
-    }
+    pub fn inverse(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Inverts this dual quaternion in place if it is not zero.
     ///
@@ -514,13 +514,13 @@ where
     /// assert_relative_eq!(inv * unit, UnitDualQuaternion::identity(), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn inverse_mut(&mut self) {
-        let quat = self.as_mut_unchecked();
-        quat.real = Unit::new_unchecked(quat.real.clone())
-            .inverse()
-            .into_inner();
-        quat.dual = -quat.real.clone() * quat.dual.clone() * quat.real.clone();
-    }
+    pub fn inverse_mut(&mut self) { unreachable!() 
+
+
+
+
+
+}
 
     /// The unit dual quaternion needed to make `self` and `other` coincide.
     ///
@@ -539,9 +539,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn isometry_to(&self, other: &Self) -> Self {
-        other / self
-    }
+    pub fn isometry_to(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     /// Linear interpolation between two unit dual quaternions.
     ///
@@ -572,9 +572,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn lerp(&self, other: &Self, t: T) -> DualQuaternion<T> {
-        self.as_ref().lerp(other.as_ref(), t)
-    }
+    pub fn lerp(&self, other: &Self, t: T) -> DualQuaternion<T> { unreachable!() 
+
+}
 
     /// Normalized linear interpolation between two unit quaternions.
     ///
@@ -601,12 +601,12 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn nlerp(&self, other: &Self, t: T) -> Self {
-        let mut res = self.lerp(other, t);
-        let _ = res.normalize_mut();
+    pub fn nlerp(&self, other: &Self, t: T) -> Self { unreachable!() 
 
-        Self::new_unchecked(res)
-    }
+
+
+
+}
 
     /// Screw linear interpolation between two unit quaternions. This creates a
     /// smooth arc from one dual-quaternion to another.
@@ -642,10 +642,10 @@ where
     pub fn sclerp(&self, other: &Self, t: T) -> Self
     where
         T: RealField,
-    {
-        self.try_sclerp(other, t, T::default_epsilon())
-            .expect("DualQuaternion sclerp: ambiguous configuration.")
-    }
+    { unreachable!() 
+
+
+}
 
     /// Computes the screw-linear interpolation between two unit quaternions or
     /// returns `None` if both quaternions are approximately 180 degrees
@@ -662,67 +662,67 @@ where
     pub fn try_sclerp(&self, other: &Self, t: T, epsilon: T) -> Option<Self>
     where
         T: RealField,
-    {
-        let two = T::one() + T::one();
-        let half = T::one() / two.clone();
+    { unreachable!() 
 
-        // Invert one of the quaternions if we've got a longest-path
-        // interpolation.
-        let other = {
-            let dot_product = self.as_ref().real.coords.dot(&other.as_ref().real.coords);
-            if relative_eq!(dot_product, T::zero(), epsilon = epsilon.clone()) {
-                return None;
-            }
 
-            if dot_product < T::zero() {
-                -other.clone()
-            } else {
-                other.clone()
-            }
-        };
 
-        let difference = self.as_ref().conjugate() * other.as_ref();
-        let norm_squared = difference.real.vector().norm_squared();
-        if relative_eq!(norm_squared, T::zero(), epsilon = epsilon) {
-            return Some(Self::from_parts(
-                self.translation()
-                    .vector
-                    .lerp(&other.translation().vector, t)
-                    .into(),
-                self.rotation(),
-            ));
-        }
 
-        let scalar: T = difference.real.scalar();
-        let mut angle = two.clone() * scalar.acos();
 
-        let inverse_norm_squared: T = T::one() / norm_squared;
-        let inverse_norm = inverse_norm_squared.sqrt();
 
-        let mut pitch = -two * difference.dual.scalar() * inverse_norm.clone();
-        let direction = difference.real.vector() * inverse_norm.clone();
-        let moment = (difference.dual.vector()
-            - direction.clone() * (pitch.clone() * difference.real.scalar() * half.clone()))
-            * inverse_norm;
 
-        angle *= t.clone();
-        pitch *= t;
 
-        let sin = (half.clone() * angle.clone()).sin();
-        let cos = (half.clone() * angle).cos();
 
-        let real = Quaternion::from_parts(cos.clone(), direction.clone() * sin.clone());
-        let dual = Quaternion::from_parts(
-            -pitch.clone() * half.clone() * sin.clone(),
-            moment * sin + direction * (pitch * half * cos),
-        );
 
-        Some(
-            self * UnitDualQuaternion::new_unchecked(DualQuaternion::from_real_and_dual(
-                real, dual,
-            )),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return the rotation part of this unit dual quaternion.
     ///
@@ -741,9 +741,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn rotation(&self) -> UnitQuaternion<T> {
-        Unit::new_unchecked(self.as_ref().real.clone())
-    }
+    pub fn rotation(&self) -> UnitQuaternion<T> { unreachable!() 
+
+}
 
     /// Return the translation part of this unit dual quaternion.
     ///
@@ -762,14 +762,14 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn translation(&self) -> Translation3<T> {
-        let two = T::one() + T::one();
-        Translation3::from(
-            ((self.as_ref().dual.clone() * self.as_ref().real.clone().conjugate()) * two)
-                .vector()
-                .into_owned(),
-        )
-    }
+    pub fn translation(&self) -> Translation3<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Builds an isometry from this unit dual quaternion.
     ///
@@ -790,9 +790,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_isometry(self) -> Isometry3<T> {
-        Isometry3::from_parts(self.translation(), self.rotation())
-    }
+    pub fn to_isometry(self) -> Isometry3<T> { unreachable!() 
+
+}
 
     /// Rotate and translate a point by this unit dual quaternion interpreted
     /// as an isometry.
@@ -815,9 +815,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point3<T>) -> Point3<T> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point3<T>) -> Point3<T> { unreachable!() 
+
+}
 
     /// Rotate a vector by this unit dual quaternion, ignoring the translational
     /// component.
@@ -840,9 +840,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &Vector3<T>) -> Vector3<T> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &Vector3<T>) -> Vector3<T> { unreachable!() 
+
+}
 
     /// Rotate and translate a point by the inverse of this unit quaternion.
     ///
@@ -865,9 +865,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point3<T>) -> Point3<T> {
-        self.inverse() * pt
-    }
+    pub fn inverse_transform_point(&self, pt: &Point3<T>) -> Point3<T> { unreachable!() 
+
+}
 
     /// Rotate a vector by the inverse of this unit quaternion, ignoring the
     /// translational component.
@@ -891,9 +891,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &Vector3<T>) -> Vector3<T> {
-        self.inverse() * v
-    }
+    pub fn inverse_transform_vector(&self, v: &Vector3<T>) -> Vector3<T> { unreachable!() 
+
+}
 
     /// Rotate a unit vector by the inverse of this unit quaternion, ignoring
     /// the translational component. This may be
@@ -918,9 +918,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_unit_vector(&self, v: &Unit<Vector3<T>>) -> Unit<Vector3<T>> {
-        self.inverse() * v
-    }
+    pub fn inverse_transform_unit_vector(&self, v: &Unit<Vector3<T>>) -> Unit<Vector3<T>> { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField + RealField> UnitDualQuaternion<T>
@@ -947,60 +947,60 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(self) -> Matrix4<T> {
-        self.to_isometry().to_homogeneous()
-    }
+    pub fn to_homogeneous(self) -> Matrix4<T> { unreachable!() 
+
+}
 }
 
 impl<T: RealField> Default for UnitDualQuaternion<T> {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: RealField + fmt::Display> fmt::Display for UnitDualQuaternion<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if let Some(axis) = self.rotation().axis() {
-            let axis = axis.into_inner();
-            write!(
-                f,
-                "UnitDualQuaternion translation: {} − angle: {} − axis: ({}, {}, {})",
-                self.translation().vector,
-                self.rotation().angle(),
-                axis[0],
-                axis[1],
-                axis[2]
-            )
-        } else {
-            write!(
-                f,
-                "UnitDualQuaternion translation: {} − angle: {} − axis: (undefined)",
-                self.translation().vector,
-                self.rotation().angle()
-            )
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: RealField + AbsDiffEq<Epsilon = T>> AbsDiffEq for UnitDualQuaternion<T> {
     type Epsilon = T;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.as_ref().abs_diff_eq(other.as_ref(), epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RealField + RelativeEq<Epsilon = T>> RelativeEq for UnitDualQuaternion<T> {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -1008,20 +1008,20 @@ impl<T: RealField + RelativeEq<Epsilon = T>> RelativeEq for UnitDualQuaternion<T
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.as_ref()
-            .relative_eq(other.as_ref(), epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: RealField + UlpsEq<Epsilon = T>> UlpsEq for UnitDualQuaternion<T> {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.as_ref().ulps_eq(other.as_ref(), epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }

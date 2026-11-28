@@ -96,27 +96,27 @@ where
     C: FnMut(&str) -> Result<Option<CO>, E>,
     P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
-{
-    env_with_context(input, context).map(|r| match r {
-        // variable expansion did not modify the original string, so we can apply tilde expansion
-        // directly
-        Cow::Borrowed(s) => tilde_with_context(s, home_dir),
-        Cow::Owned(s) => {
-            // if the original string does not start with a tilde but the processed one does,
-            // then the tilde is contained in one of variables and should not be expanded
-            // (We must convert the input to WInput here because it might be `AsRef<Path>`.
-            // and `Path`'s `starts_with` checks only whole components;
-            // and `OsStr` doesn't let us test prefixes at all.)
-            if !input.into_winput().starts_with('~') && s.starts_with("~") {
-                // return as is
-                s.into()
-            } else if let Cow::Owned(s) = tilde_with_context(&s, home_dir) {
-                s.into()
-            } else {
-                s.into()
-            }
-        }
-    })
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Same as [`full_with_context()`], but forbids the variable lookup function to return errors.
@@ -176,11 +176,11 @@ where
     C: FnMut(&str) -> Option<CO>,
     P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
-{
-    match full_with_context(input, home_dir, move |s| Ok::<Option<CO>, ()>(context(s))) {
-        Ok(result) => result,
-        Err(_) => unreachable!(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Performs both tilde and environment expansions in the default system context.
@@ -228,21 +228,21 @@ where
 pub fn full<SI: ?Sized>(input: &SI) -> Result<Cow<'_, Xstr>, LookupError<VarError>>
 where
     SI: AsRef<Xstr>,
-{
-    full_with_context(input, home_dir, |s| std::env::var(s).map(Some))
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "tilde")]
-fn home_dir() -> Option<XString> {
-    let hd = dirs::home_dir()?;
+fn home_dir() -> Option<XString> { unreachable!() 
 
-    // If the home directory is not valid Unicode, we might not be able to substitute it.
-    // We don't have an error reporting channel suitable for this (very unusual) situation.
-    // If it happens, we just return `None`, causing `~`-substitution to not occur.
-    //
-    // In `shellexpand` 2.x, we use `Path::display()`, instead, which is lossy - so we would
-    // use a wrong pathname.  That is definitely worse.
-    hd.try_into_xstring()
+
+
+
+
+
+
+
+
 }
 
 /// Represents a variable lookup error.
@@ -260,18 +260,18 @@ pub struct LookupError<E> {
 }
 
 impl<E: fmt::Display> fmt::Display for LookupError<E> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "error looking key '")?;
-        self.var_name.display_possibly_lossy(f)?;
-        write!(f, "' up: {}", self.cause)?;
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<E: Error + 'static> Error for LookupError<E> {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        Some(&self.cause)
-    }
+    fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+}
 }
 
 macro_rules! try_lookup {
@@ -536,11 +536,11 @@ where
     SI: AsRef<Xstr>,
     CO: AsRef<Xstr>,
     C: FnMut(&str) -> Option<CO>,
-{
-    match env_with_context(input, move |s| Ok::<Option<CO>, ()>(context(s))) {
-        Ok(value) => value,
-        Err(_) => unreachable!(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 /// Performs the environment expansion using the default system context.
@@ -624,31 +624,31 @@ where
     SI: AsRef<Xstr>,
     P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
-{
-    let input_str = input.into_winput();
-    if let Some(input_after_tilde) = input_str.wstr_strip_prefix('~') {
-        if input_after_tilde.is_empty()
-            || input_after_tilde.starts_with('/')
-            || (cfg!(windows) && input_after_tilde.starts_with('\\'))
-        {
-            if let Some(hd) = home_dir() {
-                let hd = hd.into_winput();
-                let mut result = OString::with_capacity(hd.wstr_len() + input_after_tilde.wstr_len());
-                result.push_wstr(hd.as_wstr());
-                result.push_wstr(input_after_tilde);
-                result.into_ocow()
-            } else {
-                // home dir is not available
-                input.into_ocow()
-            }
-        } else {
-            // we cannot handle `~otheruser/` paths yet
-            input.into_ocow()
-        }
-    } else {
-        // input doesn't start with tilde
-        input.into_ocow()
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Performs the tilde expansion using the default system context.
@@ -673,6 +673,6 @@ where
 pub fn tilde<SI: ?Sized>(input: &SI) -> Cow<'_, Xstr>
 where
     SI: AsRef<Xstr>,
-{
-    tilde_with_context(input, home_dir)
+{ unreachable!() 
+
 }

@@ -56,30 +56,30 @@ impl TxBuildable for WhiskyCSL {
         self.core.build_tx(true)
     }
 
-    fn unbalanced_serialize_tx_body(&mut self) -> Result<String, WError> {
-        if self.tx_builder_body.change_address.is_empty() {
-            return Err(WError::new(
-                "serialize_tx_body",
-                "change address cannot be empty",
-            ));
-        }
-        self.add_all_inputs()?
-            .add_all_outputs()?
-            .add_all_collaterals()?
-            .add_all_reference_inputs()?
-            .add_all_withdrawals()?
-            .add_all_mints()?
-            .add_all_certificates()?
-            .add_all_votes()?
-            .add_validity_range()?
-            .add_all_required_signature()?
-            .add_all_metadata()?
-            .add_script_hash()?
-            .set_fee_if_needed()?
-            .add_collateral_return()?;
+    fn unbalanced_serialize_tx_body(&mut self) -> Result<String, WError> { unreachable!() 
 
-        self.core.build_tx(false)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///

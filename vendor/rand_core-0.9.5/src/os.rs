@@ -61,9 +61,9 @@ impl core::fmt::Display for OsError {
 #[cfg(feature = "std")]
 impl std::error::Error for OsError {
     #[inline]
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        std::error::Error::source(&self.0)
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+}
 }
 
 impl OsError {
@@ -75,23 +75,23 @@ impl OsError {
     ///
     /// [1]: https://doc.rust-lang.org/std/io/struct.Error.html#method.raw_os_error
     #[inline]
-    pub fn raw_os_error(self) -> Option<i32> {
-        self.0.raw_os_error()
-    }
+    pub fn raw_os_error(self) -> Option<i32> { unreachable!() 
+
+}
 }
 
 impl TryRngCore for OsRng {
     type Error = OsError;
 
     #[inline]
-    fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
-        getrandom::u32().map_err(OsError)
-    }
+    fn try_next_u32(&mut self) -> Result<u32, Self::Error> { unreachable!() 
+
+}
 
     #[inline]
-    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
-        getrandom::u64().map_err(OsError)
-    }
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> { unreachable!() 
+
+}
 
     #[inline]
     fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Self::Error> {

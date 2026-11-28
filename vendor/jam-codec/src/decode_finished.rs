@@ -32,7 +32,7 @@ impl DecodeFinished {
 	/// Should be used in [`Decode::decode_into`] to signify that
 	/// the `MaybeUninit` passed into that function was properly initialized.
 	#[inline]
-	pub unsafe fn assert_decoding_finished() -> DecodeFinished {
-		DecodeFinished(PhantomData)
-	}
+	pub unsafe fn assert_decoding_finished() -> DecodeFinished { unreachable!() 
+
+}
 }

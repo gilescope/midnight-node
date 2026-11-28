@@ -107,37 +107,37 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         y: &AssignedBigUint<F>,
-    ) -> Result<(), Error> {
-        let x_eq_y = self.is_equal(layouter, x, y)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &x_eq_y, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         constant: BigUint,
-    ) -> Result<(), Error> {
-        assert!(x.is_normalized());
+    ) -> Result<(), Error> { unreachable!() 
 
-        let mut constant_limbs = biguint_to_limbs::<F>(&constant, None);
-        if x.limbs.len() < constant_limbs.len() {
-            panic!(
-                "An AssignedBigUint with {} limbs in base 2^{} cannot be equal to {}",
-                x.limbs.len(),
-                LOG2_BASE,
-                constant
-            )
-        }
 
-        constant_limbs.resize(x.limbs.len(), F::ZERO);
 
-        for (i, ci) in constant_limbs.iter().enumerate() {
-            self.native_gadget.assert_equal_to_fixed(layouter, &x.limbs[i], *ci)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
@@ -183,10 +183,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         y: &AssignedBigUint<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal(layouter, x, y)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
@@ -218,10 +218,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         constant: BigUint,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.is_equal_to_fixed(layouter, x, constant)?;
-        self.native_gadget.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<F, N> ZeroInstructions<F, AssignedBigUint<F>> for BigUintGadget<F, N>
@@ -324,18 +324,18 @@ where
         layouter: &mut impl Layouter<F>,
         assigned: &AssignedBigUint<F>,
         nb_bits: u32,
-    ) -> Result<(), Error> {
-        if nb_bits != assigned.nb_bits() {
-            return Err(Error::Synthesis(format!(
-                "constrain_as_public_input: {nb_bits} != {} (the derived `nb_bits` bound)",
-                assigned.nb_bits()
-            )));
-        }
-        self.normalize(layouter, assigned)?
-            .limbs
-            .iter()
-            .try_for_each(|l| self.native_gadget.constrain_as_public_input(layouter, l))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Adds the given assigned big unsinged integers.
     pub fn add(
@@ -384,18 +384,18 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         y: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> {
-        let res_value = (x.value())
-            .zip(y.value())
-            // We avoid a run-time error here by setting res_value = 0 in case x < y. This is not a
-            // soundness problem since, in that case, the resulting circuit would be unsatisfiable,
-            // given that we require x = res + y below.
-            .map(|(x, y)| if x >= y { x - y } else { BigUint::ZERO });
-        let res = self.assign_bounded(layouter, res_value, x.nb_bits())?;
-        let z = self.add(layouter, &res, y)?;
-        self.assert_equal(layouter, x, &z)?;
-        Ok(res)
-    }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Multiplies the given assigned big unsigned integers.
     pub fn mul(
@@ -533,33 +533,33 @@ where
         x: &AssignedBigUint<F>,
         n: u64,
         m: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> {
-        if n == 0 {
-            return self.assign_fixed_biguint(layouter, BigUint::one());
-        }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
 
-        let mut n = n;
-        let mut tmp = x.clone();
-        let mut res = None;
 
-        // This is a simple square-and-multiply.
-        while n > 0 {
-            if n & 1 != 0 {
-                res = match res {
-                    None => Some(tmp.clone()),
-                    Some(acc) => Some(self.mod_mul(layouter, &acc, &tmp, m)?),
-                };
-            }
 
-            n >>= 1;
 
-            if n > 0 {
-                tmp = self.mod_square(layouter, &tmp, m)?;
-            }
-        }
 
-        Ok(res.unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a vector of assigned bits representing the given assigned big
     /// unsigned integer in little-endian order.
@@ -595,11 +595,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
-    ) -> Result<Vec<AssignedBit<F>>, Error> {
-        let mut bits = self.to_le_bits(layouter, x)?;
-        bits.reverse();
-        Ok(bits)
-    }
+    ) -> Result<Vec<AssignedBit<F>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns a vector of assigned bytes representing the given assigned big
     /// unsigned integer in little-endian order.
@@ -634,11 +634,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
-    ) -> Result<Vec<AssignedByte<F>>, Error> {
-        let mut bytes = self.to_le_bytes(layouter, x)?;
-        bytes.reverse();
-        Ok(bytes)
-    }
+    ) -> Result<Vec<AssignedByte<F>>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the assigned big unsigned integer represented by the given
     /// vector of assigned bits, by interpreting it in little-endian order.
@@ -669,11 +669,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bits: &[AssignedBit<F>],
-    ) -> Result<AssignedBigUint<F>, Error> {
-        let mut bits = bits.to_vec();
-        bits.reverse();
-        self.from_le_bits(layouter, &bits)
-    }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns the assigned big unsigned integer represented by the given
     /// vector of assigned bytes, by interpreting it in little-endian order.
@@ -709,11 +709,11 @@ where
         &self,
         layouter: &mut impl Layouter<F>,
         bytes: &[AssignedByte<F>],
-    ) -> Result<AssignedBigUint<F>, Error> {
-        let mut bytes = bytes.to_vec();
-        bytes.reverse();
-        self.from_le_bytes(layouter, &bytes)
-    }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns `1` iff `x < y`.
     pub fn lower_than(
@@ -721,10 +721,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         y: &AssignedBigUint<F>,
-    ) -> Result<AssignedBit<F>, Error> {
-        let geq = self.geq(layouter, x, y)?;
-        self.native_gadget.not(layouter, &geq)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 }
 
 // A block of auxiliary non-exposed functions.
@@ -845,11 +845,11 @@ where
         x: &AssignedBigUint<F>,
         y: &AssignedBigUint<F>,
         m: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> {
-        let p = self.mul(layouter, x, y)?;
-        let (_, r) = self.div_rem(layouter, &p, m)?;
-        Ok(r)
-    }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+
+
+
+}
 
     /// Modular multiplication. Returns `(x * x) % m`.
     fn mod_square(
@@ -857,11 +857,11 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBigUint<F>,
         m: &AssignedBigUint<F>,
-    ) -> Result<AssignedBigUint<F>, Error> {
-        let p = self.square(layouter, x)?;
-        let (_, r) = self.div_rem(layouter, &p, m)?;
-        Ok(r)
-    }
+    ) -> Result<AssignedBigUint<F>, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns `1` iff `x >= y`.
     fn geq(

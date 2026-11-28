@@ -63,25 +63,25 @@ pub mod packet {
         ///
         /// The values are not transformed in any way and thus are considered stable
         /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-        pub fn as_str_name(&self) -> &'static str {
-            match self {
-                Self::PacketStat => "PACKET_STAT",
-                Self::PacketReq => "PACKET_REQ",
-                Self::PacketData => "PACKET_DATA",
-                Self::PacketFin => "PACKET_FIN",
-                Self::PacketErr => "PACKET_ERR",
-            }
-        }
+        pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
         /// Creates an enum from field names used in the ProtoBuf definition.
-        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-            match value {
-                "PACKET_STAT" => Some(Self::PacketStat),
-                "PACKET_REQ" => Some(Self::PacketReq),
-                "PACKET_DATA" => Some(Self::PacketData),
-                "PACKET_FIN" => Some(Self::PacketFin),
-                "PACKET_ERR" => Some(Self::PacketErr),
-                _ => None,
-            }
-        }
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
     }
 }

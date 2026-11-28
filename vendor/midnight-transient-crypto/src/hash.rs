@@ -53,11 +53,11 @@ impl FromFieldRepr for HashOutput {
 
 /// A hash-to-field, transforming arbitrary (binary) data into a single [Fr]
 /// element.
-pub fn hash_to_field(data: &[u8]) -> Fr {
-    let mut preimage = vec![];
-    b"midnight:field_hash".field_repr(&mut preimage);
-    data.field_repr(&mut preimage);
-    transient_hash(&preimage)
+pub fn hash_to_field(data: &[u8]) -> Fr { unreachable!() 
+
+
+
+
 }
 
 /// Transforms the output of a [`transient_hash`] to one of [`base_crypto::hash::persistent_hash`].

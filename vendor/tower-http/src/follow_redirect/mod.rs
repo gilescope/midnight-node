@@ -126,16 +126,16 @@ pub struct FollowRedirectLayer<P = Standard> {
 
 impl FollowRedirectLayer {
     /// Create a new [`FollowRedirectLayer`] with a [`Standard`] redirection policy.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 impl<P> FollowRedirectLayer<P> {
     /// Create a new [`FollowRedirectLayer`] with the given redirection [`Policy`].
-    pub fn with_policy(policy: P) -> Self {
-        FollowRedirectLayer { policy }
-    }
+    pub fn with_policy(policy: P) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, P> Layer<S> for FollowRedirectLayer<P>
@@ -145,9 +145,9 @@ where
 {
     type Service = FollowRedirect<S, P>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        FollowRedirect::with_policy(inner, self.policy.clone())
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 /// Middleware that retries requests with a [`Service`] to follow redirection responses.
@@ -161,16 +161,16 @@ pub struct FollowRedirect<S, P = Standard> {
 
 impl<S> FollowRedirect<S> {
     /// Create a new [`FollowRedirect`] with a [`Standard`] redirection policy.
-    pub fn new(inner: S) -> Self {
-        Self::with_policy(inner, Standard::default())
-    }
+    pub fn new(inner: S) -> Self { unreachable!() 
+
+}
 
     /// Returns a new [`Layer`] that wraps services with a `FollowRedirect` middleware.
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer() -> FollowRedirectLayer {
-        FollowRedirectLayer::new()
-    }
+    pub fn layer() -> FollowRedirectLayer { unreachable!() 
+
+}
 }
 
 impl<S, P> FollowRedirect<S, P>
@@ -186,9 +186,9 @@ where
     /// with the given redirection [`Policy`].
     ///
     /// [`Layer`]: tower_layer::Layer
-    pub fn layer_with_policy(policy: P) -> FollowRedirectLayer<P> {
-        FollowRedirectLayer::with_policy(policy)
-    }
+    pub fn layer_with_policy(policy: P) -> FollowRedirectLayer<P> { unreachable!() 
+
+}
 
     define_inner_service_accessors!();
 }
@@ -203,9 +203,9 @@ where
     type Error = S::Error;
     type Future = ResponseFuture<S, ReqBody, P>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 
     fn call(&mut self, mut req: Request<ReqBody>) -> Self::Future {
         let service = self.inner.clone();

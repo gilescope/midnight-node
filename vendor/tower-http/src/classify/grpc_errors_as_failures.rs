@@ -47,27 +47,27 @@ pub enum GrpcCode {
 }
 
 impl GrpcCode {
-    pub(crate) fn into_bitmask(self) -> GrpcCodeBitmask {
-        match self {
-            Self::Ok => GrpcCodeBitmask::OK,
-            Self::Cancelled => GrpcCodeBitmask::CANCELLED,
-            Self::Unknown => GrpcCodeBitmask::UNKNOWN,
-            Self::InvalidArgument => GrpcCodeBitmask::INVALID_ARGUMENT,
-            Self::DeadlineExceeded => GrpcCodeBitmask::DEADLINE_EXCEEDED,
-            Self::NotFound => GrpcCodeBitmask::NOT_FOUND,
-            Self::AlreadyExists => GrpcCodeBitmask::ALREADY_EXISTS,
-            Self::PermissionDenied => GrpcCodeBitmask::PERMISSION_DENIED,
-            Self::ResourceExhausted => GrpcCodeBitmask::RESOURCE_EXHAUSTED,
-            Self::FailedPrecondition => GrpcCodeBitmask::FAILED_PRECONDITION,
-            Self::Aborted => GrpcCodeBitmask::ABORTED,
-            Self::OutOfRange => GrpcCodeBitmask::OUT_OF_RANGE,
-            Self::Unimplemented => GrpcCodeBitmask::UNIMPLEMENTED,
-            Self::Internal => GrpcCodeBitmask::INTERNAL,
-            Self::Unavailable => GrpcCodeBitmask::UNAVAILABLE,
-            Self::DataLoss => GrpcCodeBitmask::DATA_LOSS,
-            Self::Unauthenticated => GrpcCodeBitmask::UNAUTHENTICATED,
-        }
-    }
+    pub(crate) fn into_bitmask(self) -> GrpcCodeBitmask { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 bitflags! {
@@ -94,28 +94,28 @@ bitflags! {
 }
 
 impl GrpcCodeBitmask {
-    fn try_from_u32(code: u32) -> Option<Self> {
-        match code {
-            0 => Some(Self::OK),
-            1 => Some(Self::CANCELLED),
-            2 => Some(Self::UNKNOWN),
-            3 => Some(Self::INVALID_ARGUMENT),
-            4 => Some(Self::DEADLINE_EXCEEDED),
-            5 => Some(Self::NOT_FOUND),
-            6 => Some(Self::ALREADY_EXISTS),
-            7 => Some(Self::PERMISSION_DENIED),
-            8 => Some(Self::RESOURCE_EXHAUSTED),
-            9 => Some(Self::FAILED_PRECONDITION),
-            10 => Some(Self::ABORTED),
-            11 => Some(Self::OUT_OF_RANGE),
-            12 => Some(Self::UNIMPLEMENTED),
-            13 => Some(Self::INTERNAL),
-            14 => Some(Self::UNAVAILABLE),
-            15 => Some(Self::DATA_LOSS),
-            16 => Some(Self::UNAUTHENTICATED),
-            _ => None,
-        }
-    }
+    fn try_from_u32(code: u32) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Response classifier for gRPC responses.
@@ -137,18 +137,18 @@ pub struct GrpcErrorsAsFailures {
 }
 
 impl Default for GrpcErrorsAsFailures {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl GrpcErrorsAsFailures {
     /// Create a new [`GrpcErrorsAsFailures`].
-    pub fn new() -> Self {
-        Self {
-            success_codes: GrpcCodeBitmask::OK,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Change which gRPC codes are considered success.
     ///
@@ -168,17 +168,17 @@ impl GrpcErrorsAsFailures {
     ///     .with_success(GrpcCode::InvalidArgument)
     ///     .with_success(GrpcCode::NotFound);
     /// ```
-    pub fn with_success(mut self, code: GrpcCode) -> Self {
-        self.success_codes |= code.into_bitmask();
-        self
-    }
+    pub fn with_success(mut self, code: GrpcCode) -> Self { unreachable!() 
+
+
+}
 
     /// Returns a [`MakeClassifier`](super::MakeClassifier) that produces `GrpcErrorsAsFailures`.
     ///
     /// This is a convenience function that simply calls `SharedClassifier::new`.
-    pub fn make_classifier() -> SharedClassifier<Self> {
-        SharedClassifier::new(Self::new())
-    }
+    pub fn make_classifier() -> SharedClassifier<Self> { unreachable!() 
+
+}
 }
 
 impl ClassifyResponse for GrpcErrorsAsFailures {
@@ -188,28 +188,28 @@ impl ClassifyResponse for GrpcErrorsAsFailures {
     fn classify_response<B>(
         self,
         res: &Response<B>,
-    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> {
-        match classify_grpc_metadata(res.headers(), self.success_codes) {
-            ParsedGrpcStatus::Success
-            | ParsedGrpcStatus::HeaderNotString
-            | ParsedGrpcStatus::HeaderNotInt => ClassifiedResponse::Ready(Ok(())),
-            ParsedGrpcStatus::NonSuccess(status) => {
-                ClassifiedResponse::Ready(Err(GrpcFailureClass::Code(status)))
-            }
-            ParsedGrpcStatus::GrpcStatusHeaderMissing => {
-                ClassifiedResponse::RequiresEos(GrpcEosErrorsAsFailures {
-                    success_codes: self.success_codes,
-                })
-            }
-        }
-    }
+    ) -> ClassifiedResponse<Self::FailureClass, Self::ClassifyEos> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: fmt::Display + 'static,
-    {
-        GrpcFailureClass::Error(error.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The [`ClassifyEos`] for [`GrpcErrorsAsFailures`].
@@ -221,26 +221,26 @@ pub struct GrpcEosErrorsAsFailures {
 impl ClassifyEos for GrpcEosErrorsAsFailures {
     type FailureClass = GrpcFailureClass;
 
-    fn classify_eos(self, trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> {
-        if let Some(trailers) = trailers {
-            match classify_grpc_metadata(trailers, self.success_codes) {
-                ParsedGrpcStatus::Success
-                | ParsedGrpcStatus::GrpcStatusHeaderMissing
-                | ParsedGrpcStatus::HeaderNotString
-                | ParsedGrpcStatus::HeaderNotInt => Ok(()),
-                ParsedGrpcStatus::NonSuccess(status) => Err(GrpcFailureClass::Code(status)),
-            }
-        } else {
-            Ok(())
-        }
-    }
+    fn classify_eos(self, trailers: Option<&HeaderMap>) -> Result<(), Self::FailureClass> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn classify_error<E>(self, error: &E) -> Self::FailureClass
     where
         E: fmt::Display + 'static,
-    {
-        GrpcFailureClass::Error(error.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 /// The failure class for [`GrpcErrorsAsFailures`].
@@ -253,40 +253,40 @@ pub enum GrpcFailureClass {
 }
 
 impl fmt::Display for GrpcFailureClass {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            Self::Code(code) => write!(f, "Code: {}", code),
-            Self::Error(error) => write!(f, "Error: {}", error),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) fn classify_grpc_metadata(
     headers: &HeaderMap,
     success_codes: GrpcCodeBitmask,
-) -> ParsedGrpcStatus {
-    macro_rules! or_else {
-        ($expr:expr, $other:ident) => {
-            if let Some(value) = $expr {
-                value
-            } else {
-                return ParsedGrpcStatus::$other;
-            }
-        };
-    }
+) -> ParsedGrpcStatus { unreachable!() 
 
-    let status = or_else!(headers.get("grpc-status"), GrpcStatusHeaderMissing);
-    let status = or_else!(status.to_str().ok(), HeaderNotString);
-    let status = or_else!(status.parse::<i32>().ok(), HeaderNotInt);
 
-    if GrpcCodeBitmask::try_from_u32(status as _)
-        .filter(|code| success_codes.contains(*code))
-        .is_some()
-    {
-        ParsedGrpcStatus::Success
-    } else {
-        ParsedGrpcStatus::NonSuccess(NonZeroI32::new(status).unwrap())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Debug, PartialEq, Eq)]

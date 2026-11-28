@@ -52,22 +52,22 @@ pub trait Span {
     }
 
     /// Returns `true` if this span has length zero.
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Determine whether the span contains the given offset.
-    fn contains(&self, offset: usize) -> bool {
-        (self.start()..self.end()).contains(&offset)
-    }
+    fn contains(&self, offset: usize) -> bool { unreachable!() 
+
+}
 }
 
 impl Span for Range<usize> {
     type SourceId = ();
 
-    fn source(&self) -> &Self::SourceId {
-        &()
-    }
+    fn source(&self) -> &Self::SourceId { unreachable!() 
+
+}
     fn start(&self) -> usize {
         self.start
     }
@@ -93,29 +93,29 @@ impl<Id: fmt::Debug + Hash + PartialEq + Eq + ToOwned> Span for (Id, Range<usize
 impl Span for RangeInclusive<usize> {
     type SourceId = ();
 
-    fn source(&self) -> &Self::SourceId {
-        &()
-    }
-    fn start(&self) -> usize {
-        *self.start()
-    }
-    fn end(&self) -> usize {
-        *self.end() + 1
-    }
+    fn source(&self) -> &Self::SourceId { unreachable!() 
+
+}
+    fn start(&self) -> usize { unreachable!() 
+
+}
+    fn end(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<Id: fmt::Debug + Hash + PartialEq + Eq + ToOwned> Span for (Id, RangeInclusive<usize>) {
     type SourceId = Id;
 
-    fn source(&self) -> &Self::SourceId {
-        &self.0
-    }
-    fn start(&self) -> usize {
-        *self.1.start()
-    }
-    fn end(&self) -> usize {
-        *self.1.end() + 1
-    }
+    fn source(&self) -> &Self::SourceId { unreachable!() 
+
+}
+    fn start(&self) -> usize { unreachable!() 
+
+}
+    fn end(&self) -> usize { unreachable!() 
+
+}
 }
 
 /// A type that represents the way a label should be displayed.
@@ -177,10 +177,10 @@ impl<S: Span> Label<S> {
     /// Label order is respected across files. If labels that appear earlier in a file have an order that requires
     /// them to appear later, the resulting diagnostic may result in multiple instances of the same file being
     /// displayed.
-    pub fn with_order(mut self, order: i32) -> Self {
-        self.display_info.order = order;
-        self
-    }
+    pub fn with_order(mut self, order: i32) -> Self { unreachable!() 
+
+
+}
 
     /// Specify the priority of this label relative to other labels.
     ///
@@ -191,10 +191,10 @@ impl<S: Span> Label<S> {
     /// Label spans can overlap. When this happens, the crate needs to decide which labels to prioritise for various
     /// purposes such as highlighting. By default, spans with a smaller length get a higher priority. You can use this
     /// function to override this behaviour.
-    pub fn with_priority(mut self, priority: i32) -> Self {
-        self.display_info.priority = priority;
-        self
-    }
+    pub fn with_priority(mut self, priority: i32) -> Self { unreachable!() 
+
+
+}
 }
 
 /// A type representing a diagnostic that is ready to be written to output.
@@ -227,30 +227,30 @@ impl<S: Span> Report<'_, S> {
     }
 
     /// Write this diagnostic out to `stderr`.
-    pub fn eprint<C: Cache<S::SourceId>>(&self, cache: C) -> io::Result<()> {
-        self.write(cache, io::stderr())
-    }
+    pub fn eprint<C: Cache<S::SourceId>>(&self, cache: C) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Write this diagnostic out to `stdout`.
     ///
     /// In most cases, [`Report::eprint`] is the
     /// ['more correct'](https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)) function to use.
-    pub fn print<C: Cache<S::SourceId>>(&self, cache: C) -> io::Result<()> {
-        self.write_for_stdout(cache, io::stdout())
-    }
+    pub fn print<C: Cache<S::SourceId>>(&self, cache: C) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 impl<'a, S: Span> fmt::Debug for Report<'a, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Report")
-            .field("kind", &self.kind)
-            .field("code", &self.code)
-            .field("msg", &self.msg)
-            .field("notes", &self.notes)
-            .field("help", &self.help)
-            .field("config", &self.config)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 /// A type that defines the kind of report being produced.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -292,10 +292,10 @@ pub struct ReportBuilder<'a, S: Span> {
 
 impl<'a, S: Span> ReportBuilder<'a, S> {
     /// Give this report a numerical code that may be used to more precisely look up the error in documentation.
-    pub fn with_code<C: fmt::Display>(mut self, code: C) -> Self {
-        self.code = Some(format!("{:02}", code));
-        self
-    }
+    pub fn with_code<C: fmt::Display>(mut self, code: C) -> Self { unreachable!() 
+
+
+}
 
     /// Set the message of this report.
     pub fn set_message<M: ToString>(&mut self, msg: M) {
@@ -303,10 +303,10 @@ impl<'a, S: Span> ReportBuilder<'a, S> {
     }
 
     /// Add a message to this report.
-    pub fn with_message<M: ToString>(mut self, msg: M) -> Self {
-        self.msg = Some(msg.to_string());
-        self
-    }
+    pub fn with_message<M: ToString>(mut self, msg: M) -> Self { unreachable!() 
+
+
+}
 
     /// Set the note of this report.
     pub fn set_note<N: ToString>(&mut self, note: N) {
@@ -314,22 +314,22 @@ impl<'a, S: Span> ReportBuilder<'a, S> {
     }
 
     /// Adds a note to this report.
-    pub fn add_note<N: ToString>(&mut self, note: N) {
-        self.notes.push(note.to_string());
-    }
+    pub fn add_note<N: ToString>(&mut self, note: N) { unreachable!() 
+
+}
 
     /// Removes all notes in this report.
-    pub fn with_notes<N: IntoIterator<Item = impl ToString>>(&mut self, notes: N) {
-        for note in notes {
-            self.add_note(note)
-        }
-    }
+    pub fn with_notes<N: IntoIterator<Item = impl ToString>>(&mut self, notes: N) { unreachable!() 
+
+
+
+}
 
     /// Set the note of this report.
-    pub fn with_note<N: ToString>(mut self, note: N) -> Self {
-        self.add_note(note);
-        self
-    }
+    pub fn with_note<N: ToString>(mut self, note: N) -> Self { unreachable!() 
+
+
+}
 
     /// Set the help message of this report.
     pub fn set_help<N: ToString>(&mut self, note: N) {
@@ -337,22 +337,22 @@ impl<'a, S: Span> ReportBuilder<'a, S> {
     }
 
     /// Add a help message to this report.
-    pub fn add_help<N: ToString>(&mut self, note: N) {
-        self.help.push(note.to_string());
-    }
+    pub fn add_help<N: ToString>(&mut self, note: N) { unreachable!() 
+
+}
 
     /// Set the help messages of this report.
-    pub fn with_helps<N: IntoIterator<Item = impl ToString>>(&mut self, helps: N) {
-        for help in helps {
-            self.add_help(help)
-        }
-    }
+    pub fn with_helps<N: IntoIterator<Item = impl ToString>>(&mut self, helps: N) { unreachable!() 
+
+
+
+}
 
     /// Set the help message of this report.
-    pub fn with_help<N: ToString>(mut self, note: N) -> Self {
-        self.add_help(note);
-        self
-    }
+    pub fn with_help<N: ToString>(mut self, note: N) -> Self { unreachable!() 
+
+
+}
 
     /// Add a label to the report.
     pub fn add_label(&mut self, label: Label<S>) {
@@ -369,16 +369,16 @@ impl<'a, S: Span> ReportBuilder<'a, S> {
     }
 
     /// Add a label to the report.
-    pub fn with_label(mut self, label: Label<S>) -> Self {
-        self.add_label(label);
-        self
-    }
+    pub fn with_label(mut self, label: Label<S>) -> Self { unreachable!() 
+
+
+}
 
     /// Add multiple labels to the report.
-    pub fn with_labels<L: IntoIterator<Item = Label<S>>>(mut self, labels: L) -> Self {
-        self.add_labels(labels);
-        self
-    }
+    pub fn with_labels<L: IntoIterator<Item = Label<S>>>(mut self, labels: L) -> Self { unreachable!() 
+
+
+}
 
     /// Use the given [`Config`] to determine diagnostic attributes.
     pub fn with_config(mut self, config: Config) -> Self {
@@ -402,16 +402,16 @@ impl<'a, S: Span> ReportBuilder<'a, S> {
 }
 
 impl<'a, S: Span> fmt::Debug for ReportBuilder<'a, S> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("ReportBuilder")
-            .field("kind", &self.kind)
-            .field("code", &self.code)
-            .field("msg", &self.msg)
-            .field("notes", &self.notes)
-            .field("help", &self.help)
-            .field("config", &self.config)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// The attachment point of inline label arrows

@@ -28,9 +28,9 @@ pub struct HTTPS(pub SVCB);
 impl Deref for HTTPS {
     type Target = SVCB;
 
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl BinEncodable for HTTPS {
@@ -46,27 +46,27 @@ impl<'r> RecordDataDecodable<'r> for HTTPS {
 }
 
 impl RecordData for HTTPS {
-    fn try_from_rdata(data: RData) -> Result<Self, RData> {
-        match data {
-            RData::HTTPS(https) => Ok(https),
-            _ => Err(data),
-        }
-    }
+    fn try_from_rdata(data: RData) -> Result<Self, RData> { unreachable!() 
 
-    fn try_borrow(data: &RData) -> Option<&Self> {
-        match data {
-            RData::HTTPS(https) => Some(https),
-            _ => None,
-        }
-    }
 
-    fn record_type(&self) -> RecordType {
-        RecordType::HTTPS
-    }
 
-    fn into_rdata(self) -> RData {
-        RData::HTTPS(self)
-    }
+
+}
+
+    fn try_borrow(data: &RData) -> Option<&Self> { unreachable!() 
+
+
+
+
+}
+
+    fn record_type(&self) -> RecordType { unreachable!() 
+
+}
+
+    fn into_rdata(self) -> RData { unreachable!() 
+
+}
 }
 
 impl fmt::Display for HTTPS {

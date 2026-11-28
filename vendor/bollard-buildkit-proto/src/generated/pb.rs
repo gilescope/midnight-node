@@ -611,22 +611,22 @@ impl NetMode {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Unset => "UNSET",
-            Self::Host => "HOST",
-            Self::None => "NONE",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "UNSET" => Some(Self::Unset),
-            "HOST" => Some(Self::Host),
-            "NONE" => Some(Self::None),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -640,20 +640,20 @@ impl SecurityMode {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Sandbox => "SANDBOX",
-            Self::Insecure => "INSECURE",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "SANDBOX" => Some(Self::Sandbox),
-            "INSECURE" => Some(Self::Insecure),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 /// MountType defines a type of a mount from a supported set
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
@@ -670,26 +670,26 @@ impl MountType {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Bind => "BIND",
-            Self::Secret => "SECRET",
-            Self::Ssh => "SSH",
-            Self::Cache => "CACHE",
-            Self::Tmpfs => "TMPFS",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "BIND" => Some(Self::Bind),
-            "SECRET" => Some(Self::Secret),
-            "SSH" => Some(Self::Ssh),
-            "CACHE" => Some(Self::Cache),
-            "TMPFS" => Some(Self::Tmpfs),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 /// MountContentCache ...
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
@@ -704,22 +704,22 @@ impl MountContentCache {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Default => "DEFAULT",
-            Self::On => "ON",
-            Self::Off => "OFF",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "DEFAULT" => Some(Self::Default),
-            "ON" => Some(Self::On),
-            "OFF" => Some(Self::Off),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }
 /// CacheSharingOpt defines different sharing modes for cache mount
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
@@ -737,20 +737,20 @@ impl CacheSharingOpt {
     ///
     /// The values are not transformed in any way and thus are considered stable
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Shared => "SHARED",
-            Self::Private => "PRIVATE",
-            Self::Locked => "LOCKED",
-        }
-    }
+    pub fn as_str_name(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+}
     /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "SHARED" => Some(Self::Shared),
-            "PRIVATE" => Some(Self::Private),
-            "LOCKED" => Some(Self::Locked),
-            _ => None,
-        }
-    }
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> { unreachable!() 
+
+
+
+
+
+
+}
 }

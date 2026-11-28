@@ -150,11 +150,11 @@ impl<'a> ParseBufferExt<'a> for ParseStream<'a> {
 }
 
 impl<'a> ParseBufferExt<'a> for ParseBuffer<'a> {
-    fn parenthesized(self) -> Result<ParseBuffer<'a>> {
-        let content;
-        let _: token::Paren = syn::parenthesized!(content in self);
-        Ok(content)
-    }
+    fn parenthesized(self) -> Result<ParseBuffer<'a>> { unreachable!() 
+
+
+
+}
 }
 
 // -----------------------------------------------------------------------------

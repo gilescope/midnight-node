@@ -234,25 +234,25 @@ impl JitDumpFile {
 
     /// Write DebugInfoRecord to open jit dump file.
     /// Must be written before the corresponding CodeLoadRecord.
-    pub fn write_debug_info_record(&mut self, dir_record: DebugInfoRecord) -> io::Result<()> {
-        self.jitdump_file.write_all(object::bytes_of(&dir_record))?;
-        Ok(())
-    }
+    pub fn write_debug_info_record(&mut self, dir_record: DebugInfoRecord) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Write DebugInfoRecord to open jit dump file.
     /// Must be written before the corresponding CodeLoadRecord.
-    pub fn write_debug_info_entries(&mut self, die_entries: Vec<DebugEntry>) -> io::Result<()> {
-        for entry in die_entries.iter() {
-            self.jitdump_file
-                .write_all(object::bytes_of(&entry.address))?;
-            self.jitdump_file.write_all(object::bytes_of(&entry.line))?;
-            self.jitdump_file
-                .write_all(object::bytes_of(&entry.discriminator))?;
-            self.jitdump_file.write_all(entry.filename.as_bytes())?;
-            self.jitdump_file.write_all(b"\0")?;
-        }
-        Ok(())
-    }
+    pub fn write_debug_info_entries(&mut self, die_entries: Vec<DebugEntry>) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn dump_code_load_record(
         &mut self,

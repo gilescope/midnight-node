@@ -35,18 +35,18 @@ pub trait Operation {
         &mut self,
         input: &[u8],
         output: &mut [u8],
-    ) -> io::Result<Status> {
-        let mut input = InBuffer::around(input);
-        let mut output = OutBuffer::around(output);
+    ) -> io::Result<Status> { unreachable!() 
 
-        let remaining = self.run(&mut input, &mut output)?;
 
-        Ok(Status {
-            remaining,
-            bytes_read: input.pos(),
-            bytes_written: output.pos(),
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Flushes any internal buffer, if any.
     ///
@@ -55,17 +55,17 @@ pub trait Operation {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        let _ = output;
-        Ok(0)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+}
 
     /// Prepares the operation for a new frame.
     ///
     /// This is hopefully cheaper than creating a new operation.
-    fn reinit(&mut self) -> io::Result<()> {
-        Ok(())
-    }
+    fn reinit(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Finishes the operation, writing any footer if necessary.
     ///
@@ -77,11 +77,11 @@ pub trait Operation {
         &mut self,
         output: &mut OutBuffer<'_, C>,
         finished_frame: bool,
-    ) -> io::Result<usize> {
-        let _ = output;
-        let _ = finished_frame;
-        Ok(0)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 }
 
 /// Dummy operation that just copies its input to the output.
@@ -92,26 +92,26 @@ impl Operation for NoOp {
         &mut self,
         input: &mut InBuffer<'_>,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        // Skip the prelude
-        let src = &input.src[input.pos..];
-        // Safe because `output.pos() <= output.capacity()`.
-        let output_pos = output.pos();
-        let dst = unsafe { output.as_mut_ptr().add(output_pos) };
+    ) -> io::Result<usize> { unreachable!() 
 
-        // Ignore anything past the end
-        let len = usize::min(src.len(), output.capacity() - output_pos);
-        let src = &src[..len];
 
-        // Safe because:
-        // * `len` is less than either of the two lengths
-        // * `src` and `dst` do not overlap because we have `&mut` to each.
-        unsafe { std::ptr::copy_nonoverlapping(src.as_ptr(), dst, len) };
-        input.set_pos(input.pos() + len);
-        unsafe { output.set_pos(output_pos + len) };
 
-        Ok(0)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Describes the result of an operation.
@@ -137,9 +137,9 @@ pub struct Decoder<'a> {
 
 impl Decoder<'static> {
     /// Creates a new decoder.
-    pub fn new() -> io::Result<Self> {
-        Self::with_dictionary(&[])
-    }
+    pub fn new() -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new decoder initialized with the given dictionary.
     pub fn with_dictionary(dictionary: &[u8]) -> io::Result<Self> {
@@ -156,11 +156,11 @@ impl Decoder<'static> {
 
 impl<'a> Decoder<'a> {
     /// Creates a new decoder which employs the provided context for deserialization.
-    pub fn with_context(context: &'a mut zstd_safe::DCtx<'static>) -> Self {
-        Self {
-            context: MaybeOwnedDCtx::Borrowed(context),
-        }
-    }
+    pub fn with_context(context: &'a mut zstd_safe::DCtx<'static>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new decoder, using an existing `DecoderDictionary`.
     pub fn with_prepared_dictionary<'b>(
@@ -168,37 +168,37 @@ impl<'a> Decoder<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::DCtx::create();
-        context
-            .ref_ddict(dictionary.as_ddict())
-            .map_err(map_error_code)?;
-        Ok(Decoder {
-            context: MaybeOwnedDCtx::Owned(context),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new decoder, using a ref prefix
     pub fn with_ref_prefix<'b>(ref_prefix: &'b [u8]) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::DCtx::create();
-        context.ref_prefix(ref_prefix).map_err(map_error_code)?;
-        Ok(Decoder {
-            context: MaybeOwnedDCtx::Owned(context),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets a decompression parameter for this decoder.
-    pub fn set_parameter(&mut self, parameter: DParameter) -> io::Result<()> {
-        match &mut self.context {
-            MaybeOwnedDCtx::Owned(x) => x.set_parameter(parameter),
-            MaybeOwnedDCtx::Borrowed(x) => x.set_parameter(parameter),
-        }
-        .map_err(map_error_code)?;
-        Ok(())
-    }
+    pub fn set_parameter(&mut self, parameter: DParameter) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Operation for Decoder<'_> {
@@ -217,19 +217,19 @@ impl Operation for Decoder<'_> {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        // To flush, we just offer no additional input.
-        self.run(&mut InBuffer::around(&[]), output)?;
+    ) -> io::Result<usize> { unreachable!() 
 
-        // We don't _know_ how much (decompressed data) there is still in buffer.
-        if output.pos() < output.capacity() {
-            // We only know when there's none (the output buffer is not full).
-            Ok(0)
-        } else {
-            // Otherwise, pretend there's still "1 byte" remaining.
-            Ok(1)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     fn reinit(&mut self) -> io::Result<()> {
         match &mut self.context {
@@ -267,9 +267,9 @@ pub struct Encoder<'a> {
 
 impl Encoder<'static> {
     /// Creates a new encoder.
-    pub fn new(level: i32) -> io::Result<Self> {
-        Self::with_dictionary(level, &[])
-    }
+    pub fn new(level: i32) -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new encoder initialized with the given dictionary.
     pub fn with_dictionary(level: i32, dictionary: &[u8]) -> io::Result<Self> {
@@ -291,11 +291,11 @@ impl Encoder<'static> {
 
 impl<'a> Encoder<'a> {
     /// Creates a new encoder that uses the provided context for serialization.
-    pub fn with_context(context: &'a mut zstd_safe::CCtx<'static>) -> Self {
-        Self {
-            context: MaybeOwnedCCtx::Borrowed(context),
-        }
-    }
+    pub fn with_context(context: &'a mut zstd_safe::CCtx<'static>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new encoder using an existing `EncoderDictionary`.
     pub fn with_prepared_dictionary<'b>(
@@ -303,15 +303,15 @@ impl<'a> Encoder<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::CCtx::create();
-        context
-            .ref_cdict(dictionary.as_cdict())
-            .map_err(map_error_code)?;
-        Ok(Encoder {
-            context: MaybeOwnedCCtx::Owned(context),
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a new encoder initialized with the given ref prefix.
     pub fn with_ref_prefix<'b>(
@@ -320,29 +320,29 @@ impl<'a> Encoder<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut context = zstd_safe::CCtx::create();
+    { unreachable!() 
 
-        context
-            .set_parameter(CParameter::CompressionLevel(level))
-            .map_err(map_error_code)?;
 
-        context.ref_prefix(ref_prefix).map_err(map_error_code)?;
 
-        Ok(Encoder {
-            context: MaybeOwnedCCtx::Owned(context),
-        })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Sets a compression parameter for this encoder.
-    pub fn set_parameter(&mut self, parameter: CParameter) -> io::Result<()> {
-        match &mut self.context {
-            MaybeOwnedCCtx::Owned(x) => x.set_parameter(parameter),
-            MaybeOwnedCCtx::Borrowed(x) => x.set_parameter(parameter),
-        }
-        .map_err(map_error_code)?;
-        Ok(())
-    }
+    pub fn set_parameter(&mut self, parameter: CParameter) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the size of the input expected by zstd.
     ///
@@ -355,18 +355,18 @@ impl<'a> Encoder<'a> {
     pub fn set_pledged_src_size(
         &mut self,
         pledged_src_size: Option<u64>,
-    ) -> io::Result<()> {
-        match &mut self.context {
-            MaybeOwnedCCtx::Owned(x) => {
-                x.set_pledged_src_size(pledged_src_size)
-            }
-            MaybeOwnedCCtx::Borrowed(x) => {
-                x.set_pledged_src_size(pledged_src_size)
-            }
-        }
-        .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Operation for Encoder<'a> {
@@ -385,13 +385,13 @@ impl<'a> Operation for Encoder<'a> {
     fn flush<C: WriteBuf + ?Sized>(
         &mut self,
         output: &mut OutBuffer<'_, C>,
-    ) -> io::Result<usize> {
-        match &mut self.context {
-            MaybeOwnedCCtx::Owned(x) => x.flush_stream(output),
-            MaybeOwnedCCtx::Borrowed(x) => x.flush_stream(output),
-        }
-        .map_err(map_error_code)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+
+
+}
 
     fn finish<C: WriteBuf + ?Sized>(
         &mut self,

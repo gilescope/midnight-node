@@ -44,14 +44,14 @@ pub struct Toggle<TBehaviour> {
 
 impl<TBehaviour> Toggle<TBehaviour> {
     /// Returns `true` if `Toggle` is enabled and `false` if it's disabled.
-    pub fn is_enabled(&self) -> bool {
-        self.inner.is_some()
-    }
+    pub fn is_enabled(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns a reference to the inner `NetworkBehaviour`.
-    pub fn as_ref(&self) -> Option<&TBehaviour> {
-        self.inner.as_ref()
-    }
+    pub fn as_ref(&self) -> Option<&TBehaviour> { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner `NetworkBehaviour`.
     pub fn as_mut(&mut self) -> Option<&mut TBehaviour> {

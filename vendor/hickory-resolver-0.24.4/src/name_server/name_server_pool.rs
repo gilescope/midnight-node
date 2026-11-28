@@ -114,37 +114,37 @@ where
         name_servers: NameServerConfigGroup,
         options: ResolverOpts,
         conn_provider: P,
-    ) -> Self {
-        let map_config_to_ns =
-            |ns_config| NameServer::new(ns_config, options.clone(), conn_provider.clone());
+    ) -> Self { unreachable!() 
 
-        let (datagram, stream): (Vec<_>, Vec<_>) = name_servers
-            .into_inner()
-            .into_iter()
-            .partition(|ns| ns.protocol.is_datagram());
 
-        let datagram_conns: Vec<_> = datagram.into_iter().map(map_config_to_ns).collect();
-        let stream_conns: Vec<_> = stream.into_iter().map(map_config_to_ns).collect();
 
-        Self {
-            datagram_conns: Arc::from(datagram_conns),
-            stream_conns: Arc::from(stream_conns),
-            options,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     pub fn from_nameservers(
         options: ResolverOpts,
         datagram_conns: Vec<NameServer<P>>,
         stream_conns: Vec<NameServer<P>>,
-    ) -> Self {
-        Self {
-            datagram_conns: Arc::from(datagram_conns),
-            stream_conns: Arc::from(stream_conns),
-            options,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     #[cfg(test)]
     #[allow(dead_code)]
@@ -382,13 +382,13 @@ impl Local {
 impl Stream for Local {
     type Item = Result<DnsResponse, ResolveError>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        match *self {
-            Self::ResolveStream(ref mut ns) => ns.as_mut().poll_next(cx),
-            // TODO: making this a panic for now
-            Self::NotMdns(..) => panic!("Local queries that are not mDNS should not be polled"), //Local::NotMdns(message) => return Err(ResolveErrorKind::Message("not mDNS")),
-        }
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

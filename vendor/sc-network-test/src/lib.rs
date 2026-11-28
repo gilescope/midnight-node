@@ -153,17 +153,17 @@ impl PeersClient {
 		self.client.clone()
 	}
 
-	pub fn as_backend(&self) -> Arc<substrate_test_runtime_client::Backend> {
-		self.backend.clone()
-	}
+	pub fn as_backend(&self) -> Arc<substrate_test_runtime_client::Backend> { unreachable!() 
+
+}
 
 	pub fn as_block_import(&self) -> BlockImportAdapter<Self> {
 		BlockImportAdapter::new(self.clone())
 	}
 
-	pub fn get_aux(&self, key: &[u8]) -> ClientResult<Option<Vec<u8>>> {
-		self.client.get_aux(key)
-	}
+	pub fn get_aux(&self, key: &[u8]) -> ClientResult<Option<Vec<u8>>> { unreachable!() 
+
+}
 
 	pub fn info(&self) -> BlockchainInfo<Block> {
 		self.client.info()
@@ -172,47 +172,47 @@ impl PeersClient {
 	pub fn header(
 		&self,
 		hash: <Block as BlockT>::Hash,
-	) -> ClientResult<Option<<Block as BlockT>::Header>> {
-		self.client.header(hash)
-	}
+	) -> ClientResult<Option<<Block as BlockT>::Header>> { unreachable!() 
 
-	pub fn has_state_at(&self, block: &BlockId<Block>) -> bool {
-		let (number, hash) = match *block {
-			BlockId::Hash(h) => match self.as_client().number(h) {
-				Ok(Some(n)) => (n, h),
-				_ => return false,
-			},
-			BlockId::Number(n) => match self.as_client().hash(n) {
-				Ok(Some(h)) => (n, h),
-				_ => return false,
-			},
-		};
-		self.backend.have_state_at(hash, number)
-	}
+}
+
+	pub fn has_state_at(&self, block: &BlockId<Block>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn justifications(
 		&self,
 		hash: <Block as BlockT>::Hash,
-	) -> ClientResult<Option<Justifications>> {
-		self.client.justifications(hash)
-	}
+	) -> ClientResult<Option<Justifications>> { unreachable!() 
 
-	pub fn finality_notification_stream(&self) -> FinalityNotifications<Block> {
-		self.client.finality_notification_stream()
-	}
+}
 
-	pub fn import_notification_stream(&self) -> ImportNotifications<Block> {
-		self.client.import_notification_stream()
-	}
+	pub fn finality_notification_stream(&self) -> FinalityNotifications<Block> { unreachable!() 
+
+}
+
+	pub fn import_notification_stream(&self) -> ImportNotifications<Block> { unreachable!() 
+
+}
 
 	pub fn finalize_block(
 		&self,
 		hash: <Block as BlockT>::Hash,
 		justification: Option<Justification>,
 		notify: bool,
-	) -> ClientResult<()> {
-		self.client.finalize_block(hash, justification, notify)
-	}
+	) -> ClientResult<()> { unreachable!() 
+
+}
 }
 
 #[async_trait::async_trait]
@@ -263,41 +263,41 @@ where
 	}
 
 	/// Returns true if we're major syncing.
-	pub fn is_major_syncing(&self) -> bool {
-		self.sync_service.is_major_syncing()
-	}
+	pub fn is_major_syncing(&self) -> bool { unreachable!() 
+
+}
 
 	// Returns a clone of the local SelectChain, only available on full nodes
 	pub fn select_chain(
 		&self,
-	) -> Option<LongestChain<substrate_test_runtime_client::Backend, Block>> {
-		self.select_chain.clone()
-	}
+	) -> Option<LongestChain<substrate_test_runtime_client::Backend, Block>> { unreachable!() 
+
+}
 
 	/// Returns the number of peers we're connected to.
-	pub async fn num_peers(&self) -> usize {
-		self.sync_service.num_connected_peers()
-	}
+	pub async fn num_peers(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns the number of downloaded blocks.
-	pub async fn num_downloaded_blocks(&self) -> usize {
-		self.sync_service.num_downloaded_blocks().await.unwrap()
-	}
+	pub async fn num_downloaded_blocks(&self) -> usize { unreachable!() 
+
+}
 
 	/// Returns true if we have no peer.
-	pub fn is_offline(&self) -> bool {
-		self.sync_service.is_offline()
-	}
+	pub fn is_offline(&self) -> bool { unreachable!() 
+
+}
 
 	/// Request a justification for the given block.
-	pub fn request_justification(&self, hash: &<Block as BlockT>::Hash, number: NumberFor<Block>) {
-		self.sync_service.request_justification(hash, number);
-	}
+	pub fn request_justification(&self, hash: &<Block as BlockT>::Hash, number: NumberFor<Block>) { unreachable!() 
+
+}
 
 	/// Announces an important block on the network.
-	pub fn announce_block(&self, hash: <Block as BlockT>::Hash, data: Option<Vec<u8>>) {
-		self.sync_service.announce_block(hash, data);
-	}
+	pub fn announce_block(&self, hash: <Block as BlockT>::Hash, data: Option<Vec<u8>>) { unreachable!() 
+
+}
 
 	/// Request explicit fork sync.
 	pub fn set_sync_fork_request(
@@ -305,13 +305,13 @@ where
 		peers: Vec<PeerId>,
 		hash: <Block as BlockT>::Hash,
 		number: NumberFor<Block>,
-	) {
-		self.sync_service.set_sync_fork_request(
-			peers.into_iter().map(From::from).collect(),
-			hash,
-			number,
-		);
-	}
+	) { unreachable!() 
+
+
+
+
+
+}
 
 	/// Add blocks to the peer -- edit the block before adding
 	pub fn generate_blocks<F>(
@@ -322,19 +322,19 @@ where
 	) -> Vec<H256>
 	where
 		F: FnMut(BlockBuilder<Block, PeersFullClient>) -> Block,
-	{
-		let best_hash = self.client.info().best_hash;
-		self.generate_blocks_at(
-			BlockId::Hash(best_hash),
-			count,
-			origin,
-			edit_block,
-			false,
-			true,
-			true,
-			ForkChoiceStrategy::LongestChain,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Add blocks to the peer -- edit the block before adding and use custom fork choice rule.
 	pub fn generate_blocks_with_fork_choice<F>(
@@ -346,19 +346,19 @@ where
 	) -> Vec<H256>
 	where
 		F: FnMut(BlockBuilder<Block, PeersFullClient>) -> Block,
-	{
-		let best_hash = self.client.info().best_hash;
-		self.generate_blocks_at(
-			BlockId::Hash(best_hash),
-			count,
-			origin,
-			edit_block,
-			false,
-			true,
-			true,
-			fork_choice,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Add blocks to the peer -- edit the block before adding. The chain will
 	/// start at the given block iD.
@@ -375,19 +375,19 @@ where
 	) -> Vec<H256>
 	where
 		F: FnMut(BlockBuilder<Block, PeersFullClient>) -> Block,
-	{
-		self.generate_blocks_at_with_inherent_digests(
-			at,
-			count,
-			origin,
-			edit_block,
-			|_| Digest::default(),
-			headers_only,
-			inform_sync_about_new_best_block,
-			announce_block,
-			fork_choice,
-		)
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	pub fn generate_blocks_at_with_inherent_digests<F, G>(
 		&mut self,
@@ -452,22 +452,22 @@ where
 	}
 
 	/// Push blocks to the peer (simplified: with or without a TX)
-	pub fn push_blocks(&mut self, count: usize, with_tx: bool) -> Vec<H256> {
-		let best_hash = self.client.info().best_hash;
-		self.push_blocks_at(BlockId::Hash(best_hash), count, with_tx)
-	}
+	pub fn push_blocks(&mut self, count: usize, with_tx: bool) -> Vec<H256> { unreachable!() 
+
+
+}
 
 	/// Push blocks to the peer (simplified: with or without a TX)
-	pub fn push_headers(&mut self, count: usize) -> Vec<H256> {
-		let best_hash = self.client.info().best_hash;
-		self.generate_tx_blocks_at(BlockId::Hash(best_hash), count, false, true, true, true)
-	}
+	pub fn push_headers(&mut self, count: usize) -> Vec<H256> { unreachable!() 
+
+
+}
 
 	/// Push blocks to the peer (simplified: with or without a TX) starting from
 	/// given hash.
-	pub fn push_blocks_at(&mut self, at: BlockId<Block>, count: usize, with_tx: bool) -> Vec<H256> {
-		self.generate_tx_blocks_at(at, count, with_tx, false, true, true)
-	}
+	pub fn push_blocks_at(&mut self, at: BlockId<Block>, count: usize, with_tx: bool) -> Vec<H256> { unreachable!() 
+
+}
 
 	/// Push blocks to the peer (simplified: with or without a TX) starting from
 	/// given hash without informing the sync protocol about the new best block.
@@ -477,9 +477,9 @@ where
 		count: usize,
 		with_tx: bool,
 		announce_block: bool,
-	) -> Vec<H256> {
-		self.generate_tx_blocks_at(at, count, with_tx, false, false, announce_block)
-	}
+	) -> Vec<H256> { unreachable!() 
+
+}
 
 	/// Push blocks to the peer (simplified: with or without a TX) starting from
 	/// given hash without announcing the block.
@@ -488,9 +488,9 @@ where
 		at: BlockId<Block>,
 		count: usize,
 		with_tx: bool,
-	) -> Vec<H256> {
-		self.generate_tx_blocks_at(at, count, with_tx, false, true, false)
-	}
+	) -> Vec<H256> { unreachable!() 
+
+}
 
 	/// Push blocks/headers to the peer (simplified: with or without a TX) starting from
 	/// given hash.
@@ -502,47 +502,47 @@ where
 		headers_only: bool,
 		inform_sync_about_new_best_block: bool,
 		announce_block: bool,
-	) -> Vec<H256> {
-		let mut nonce = 0;
-		if with_tx {
-			self.generate_blocks_at(
-				at,
-				count,
-				BlockOrigin::File,
-				|mut builder| {
-					let transfer = Transfer {
-						from: Sr25519Keyring::Alice.into(),
-						to: Sr25519Keyring::Alice.into(),
-						amount: 1,
-						nonce,
-					};
-					builder.push(transfer.into_unchecked_extrinsic()).unwrap();
-					nonce += 1;
-					builder.build().unwrap().block
-				},
-				headers_only,
-				inform_sync_about_new_best_block,
-				announce_block,
-				ForkChoiceStrategy::LongestChain,
-			)
-		} else {
-			self.generate_blocks_at(
-				at,
-				count,
-				BlockOrigin::File,
-				|builder| builder.build().unwrap().block,
-				headers_only,
-				inform_sync_about_new_best_block,
-				announce_block,
-				ForkChoiceStrategy::LongestChain,
-			)
-		}
-	}
+	) -> Vec<H256> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get a reference to the client.
-	pub fn client(&self) -> &PeersClient {
-		&self.client
-	}
+	pub fn client(&self) -> &PeersClient { unreachable!() 
+
+}
 
 	/// Get a reference to the network service.
 	pub fn network_service(&self) -> &Arc<NetworkService<Block, <Block as BlockT>::Hash>> {
@@ -550,50 +550,50 @@ where
 	}
 
 	/// Get `SyncingService`.
-	pub fn sync_service(&self) -> &Arc<SyncingService<Block>> {
-		&self.sync_service
-	}
+	pub fn sync_service(&self) -> &Arc<SyncingService<Block>> { unreachable!() 
+
+}
 
 	/// Take notification handle for enabled protocol.
 	pub fn take_notification_service(
 		&mut self,
 		protocol: &ProtocolName,
-	) -> Option<Box<dyn NotificationService>> {
-		self.notification_services.remove(protocol)
-	}
+	) -> Option<Box<dyn NotificationService>> { unreachable!() 
+
+}
 
 	/// Get a reference to the network worker.
-	pub fn network(&self) -> &NetworkWorker<Block, <Block as BlockT>::Hash> {
-		&self.network
-	}
+	pub fn network(&self) -> &NetworkWorker<Block, <Block as BlockT>::Hash> { unreachable!() 
+
+}
 
 	/// Test helper to compare the blockchain state of multiple (networked)
 	/// clients.
-	pub fn blockchain_canon_equals(&self, other: &Self) -> bool {
-		if let (Some(mine), Some(others)) = (self.backend.clone(), other.backend.clone()) {
-			mine.blockchain().info().best_hash == others.blockchain().info().best_hash
-		} else {
-			false
-		}
-	}
+	pub fn blockchain_canon_equals(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
 	/// Count the total number of imported blocks.
-	pub fn blocks_count(&self) -> u64 {
-		self.backend
-			.as_ref()
-			.map(|backend| backend.blockchain().info().best_number)
-			.unwrap_or(0)
-	}
+	pub fn blocks_count(&self) -> u64 { unreachable!() 
+
+
+
+
+}
 
 	/// Return a collection of block hashes that failed verification
-	pub fn failed_verifications(&self) -> HashMap<<Block as BlockT>::Hash, String> {
-		self.verifier.failed_verifications.lock().clone()
-	}
+	pub fn failed_verifications(&self) -> HashMap<<Block as BlockT>::Hash, String> { unreachable!() 
+
+}
 
 	/// Returns the number of errors while importing blocks.
-	pub fn import_error_count(&self) -> u32 {
-		self.block_import.import_error_count()
-	}
+	pub fn import_error_count(&self) -> u32 { unreachable!() 
+
+}
 
 	pub fn has_block(&self, hash: H256) -> bool {
 		self.backend
@@ -602,12 +602,12 @@ where
 			.unwrap_or(false)
 	}
 
-	pub fn has_body(&self, hash: H256) -> bool {
-		self.backend
-			.as_ref()
-			.map(|backend| backend.blockchain().body(hash).unwrap().is_some())
-			.unwrap_or(false)
-	}
+	pub fn has_body(&self, hash: H256) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 pub trait BlockImportAdapterFull:
@@ -638,9 +638,9 @@ impl<I> BlockImportAdapter<I> {
 	}
 
 	/// Returns the number of errors while importing blocks.
-	pub fn import_error_count(&self) -> u32 {
-		self.import_errors.load(Ordering::Relaxed)
-	}
+	pub fn import_error_count(&self) -> u32 { unreachable!() 
+
+}
 }
 
 #[async_trait::async_trait]
@@ -1265,9 +1265,9 @@ impl TestNetFactory for TestNet {
 	type PeerData = ();
 	type BlockImport = PeersClient;
 
-	fn make_verifier(&self, _client: PeersClient, _peer_data: &()) -> Self::Verifier {
-		PassThroughVerifier::new(false)
-	}
+	fn make_verifier(&self, _client: PeersClient, _peer_data: &()) -> Self::Verifier { unreachable!() 
+
+}
 
 	fn make_block_import(
 		&self,
@@ -1276,25 +1276,25 @@ impl TestNetFactory for TestNet {
 		BlockImportAdapter<Self::BlockImport>,
 		Option<BoxJustificationImport<Block>>,
 		Self::PeerData,
-	) {
-		(client.as_block_import(), None, ())
-	}
+	) { unreachable!() 
 
-	fn peer(&mut self, i: usize) -> &mut Peer<(), Self::BlockImport> {
-		&mut self.peers[i]
-	}
+}
 
-	fn peers(&self) -> &Vec<Peer<(), Self::BlockImport>> {
-		&self.peers
-	}
+	fn peer(&mut self, i: usize) -> &mut Peer<(), Self::BlockImport> { unreachable!() 
 
-	fn peers_mut(&mut self) -> &mut Vec<Peer<(), Self::BlockImport>> {
-		&mut self.peers
-	}
+}
 
-	fn mut_peers<F: FnOnce(&mut Vec<Peer<(), Self::BlockImport>>)>(&mut self, closure: F) {
-		closure(&mut self.peers);
-	}
+	fn peers(&self) -> &Vec<Peer<(), Self::BlockImport>> { unreachable!() 
+
+}
+
+	fn peers_mut(&mut self) -> &mut Vec<Peer<(), Self::BlockImport>> { unreachable!() 
+
+}
+
+	fn mut_peers<F: FnOnce(&mut Vec<Peer<(), Self::BlockImport>>)>(&mut self, closure: F) { unreachable!() 
+
+}
 }
 
 pub struct ForceFinalized(PeersClient);
@@ -1327,28 +1327,28 @@ impl TestNetFactory for JustificationTestNet {
 	type PeerData = ();
 	type BlockImport = PeersClient;
 
-	fn make_verifier(&self, client: PeersClient, peer_data: &()) -> Self::Verifier {
-		self.0.make_verifier(client, peer_data)
-	}
+	fn make_verifier(&self, client: PeersClient, peer_data: &()) -> Self::Verifier { unreachable!() 
 
-	fn peer(&mut self, i: usize) -> &mut Peer<Self::PeerData, Self::BlockImport> {
-		self.0.peer(i)
-	}
+}
 
-	fn peers(&self) -> &Vec<Peer<Self::PeerData, Self::BlockImport>> {
-		self.0.peers()
-	}
+	fn peer(&mut self, i: usize) -> &mut Peer<Self::PeerData, Self::BlockImport> { unreachable!() 
 
-	fn peers_mut(&mut self) -> &mut Vec<Peer<Self::PeerData, Self::BlockImport>> {
-		self.0.peers_mut()
-	}
+}
+
+	fn peers(&self) -> &Vec<Peer<Self::PeerData, Self::BlockImport>> { unreachable!() 
+
+}
+
+	fn peers_mut(&mut self) -> &mut Vec<Peer<Self::PeerData, Self::BlockImport>> { unreachable!() 
+
+}
 
 	fn mut_peers<F: FnOnce(&mut Vec<Peer<Self::PeerData, Self::BlockImport>>)>(
 		&mut self,
 		closure: F,
-	) {
-		self.0.mut_peers(closure)
-	}
+	) { unreachable!() 
+
+}
 
 	fn make_block_import(
 		&self,
@@ -1357,7 +1357,7 @@ impl TestNetFactory for JustificationTestNet {
 		BlockImportAdapter<Self::BlockImport>,
 		Option<BoxJustificationImport<Block>>,
 		Self::PeerData,
-	) {
-		(client.as_block_import(), Some(Box::new(ForceFinalized(client))), Default::default())
-	}
+	) { unreachable!() 
+
+}
 }

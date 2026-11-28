@@ -63,58 +63,58 @@ pub(crate) fn n_to_m_digits<const N: u8, const M: u8, T>(
 ) -> Option<ParsedItem<'_, T>>
 where
     T: Integer,
-{
-    const {
-        assert!(N > 0);
-        assert!(M >= N);
-    }
+{ unreachable!() 
 
-    let mut value = T::ZERO;
 
-    // Mandatory
-    for i in 0..N {
-        let digit;
-        ParsedItem(input, digit) = any_digit(input)?;
 
-        if i != T::MAX_NUM_DIGITS - 1 {
-            value = value.push_digit(digit - b'0');
-        } else {
-            value = value.checked_push_digit(digit - b'0')?;
-        }
-    }
 
-    // Optional
-    for i in N..M {
-        let Some(ParsedItem(new_input, digit)) = any_digit(input) else {
-            break;
-        };
-        input = new_input;
 
-        if i != T::MAX_NUM_DIGITS - 1 {
-            value = value.push_digit(digit - b'0');
-        } else {
-            value = value.checked_push_digit(digit - b'0')?;
-        }
-    }
 
-    Some(ParsedItem(input, value))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Consume one or two digits, returning the numerical value.
 #[inline]
-pub(crate) fn one_or_two_digits(input: &[u8]) -> Option<ParsedItem<'_, u8>> {
-    match input {
-        [a @ b'0'..=b'9', b @ b'0'..=b'9', remaining @ ..] => {
-            let a = *a - b'0';
-            let b = *b - b'0';
-            Some(ParsedItem(remaining, a * 10 + b))
-        }
-        [a @ b'0'..=b'9', remaining @ ..] => {
-            let a = *a - b'0';
-            Some(ParsedItem(remaining, a))
-        }
-        _ => None,
-    }
+pub(crate) fn one_or_two_digits(input: &[u8]) -> Option<ParsedItem<'_, u8>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Parse an exact number of digits without padding.
@@ -189,20 +189,20 @@ impl ExactlyNDigits<4> {
 impl ExactlyNDigits<5> {
     /// Consume exactly five digits.
     #[inline]
-    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> {
-        let [a, b, c, d, e, remaining @ ..] = input else {
-            return None;
-        };
+    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> { unreachable!() 
 
-        let digits = [a, b, c, d, e].map(|d| (*d as u32).wrapping_sub(b'0' as u32));
-        if digits.iter().any(|&digit| digit > 9) {
-            return None;
-        }
 
-        let value =
-            digits[0] * 10_000 + digits[1] * 1_000 + digits[2] * 100 + digits[3] * 10 + digits[4];
-        Some(ParsedItem(remaining, value))
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ExactlyNDigits<6> {
@@ -234,102 +234,102 @@ impl ExactlyNDigits<6> {
 impl ExactlyNDigits<7> {
     /// Consume exactly seven digits.
     #[inline]
-    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> {
-        let [a, b, c, d, e, f, g, remaining @ ..] = input else {
-            return None;
-        };
+    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> { unreachable!() 
 
-        // For whatever reason, the compiler does *not* autovectorize if `.map` is applied directly.
-        let mut digits = [*a, *b, *c, *d, *e, *f, *g];
-        digits = digits.map(|d| d.wrapping_sub(b'0'));
 
-        if digits.iter().any(|&digit| digit > 9) {
-            return None;
-        }
 
-        let value = digits[0] as u32 * 1_000_000
-            + digits[1] as u32 * 100_000
-            + digits[2] as u32 * 10_000
-            + digits[3] as u32 * 1_000
-            + digits[4] as u32 * 100
-            + digits[5] as u32 * 10
-            + digits[6] as u32;
-        Some(ParsedItem(remaining, value))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ExactlyNDigits<8> {
     /// Consume exactly eight digits.
     #[inline]
-    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> {
-        let [a, b, c, d, e, f, g, h, remaining @ ..] = input else {
-            return None;
-        };
+    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> { unreachable!() 
 
-        let mut digits = [*a, *b, *c, *d, *e, *f, *g, *h];
-        digits = [
-            digits[0].wrapping_sub(b'0'),
-            digits[1].wrapping_sub(b'0'),
-            digits[2].wrapping_sub(b'0'),
-            digits[3].wrapping_sub(b'0'),
-            digits[4].wrapping_sub(b'0'),
-            digits[5].wrapping_sub(b'0'),
-            digits[6].wrapping_sub(b'0'),
-            digits[7].wrapping_sub(b'0'),
-        ];
 
-        if digits.iter().any(|&digit| digit > 9) {
-            return None;
-        }
 
-        let value = digits[0] as u32 * 10_000_000
-            + digits[1] as u32 * 1_000_000
-            + digits[2] as u32 * 100_000
-            + digits[3] as u32 * 10_000
-            + digits[4] as u32 * 1_000
-            + digits[5] as u32 * 100
-            + digits[6] as u32 * 10
-            + digits[7] as u32;
-        Some(ParsedItem(remaining, value))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ExactlyNDigits<9> {
     /// Consume exactly nine digits.
     #[inline]
-    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> {
-        let [a, b, c, d, e, f, g, h, i, remaining @ ..] = input else {
-            return None;
-        };
+    pub(crate) fn parse(input: &[u8]) -> Option<ParsedItem<'_, u32>> { unreachable!() 
 
-        let mut digits = [*a, *b, *c, *d, *e, *f, *g, *h];
-        digits = [
-            digits[0] - b'0',
-            digits[1] - b'0',
-            digits[2] - b'0',
-            digits[3] - b'0',
-            digits[4] - b'0',
-            digits[5] - b'0',
-            digits[6] - b'0',
-            digits[7] - b'0',
-        ];
-        let ones_digit = (*i as u32).wrapping_sub(b'0' as u32);
 
-        if digits.iter().any(|&digit| digit > 9) || ones_digit > 9 {
-            return None;
-        }
 
-        let value = digits[0] as u32 * 100_000_000
-            + digits[1] as u32 * 10_000_000
-            + digits[2] as u32 * 1_000_000
-            + digits[3] as u32 * 100_000
-            + digits[4] as u32 * 10_000
-            + digits[5] as u32 * 1_000
-            + digits[6] as u32 * 100
-            + digits[7] as u32 * 10
-            + ones_digit;
-        Some(ParsedItem(remaining, value))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Consume exactly `n` digits, returning the numerical value.

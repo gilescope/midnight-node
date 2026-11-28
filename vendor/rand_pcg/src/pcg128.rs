@@ -56,24 +56,24 @@ impl Lcg128Xsl64 {
     /// Using this function is equivalent to calling `next_64()` `delta`
     /// number of times.
     #[inline]
-    pub fn advance(&mut self, delta: u128) {
-        let mut acc_mult: u128 = 1;
-        let mut acc_plus: u128 = 0;
-        let mut cur_mult = MULTIPLIER;
-        let mut cur_plus = self.increment;
-        let mut mdelta = delta;
+    pub fn advance(&mut self, delta: u128) { unreachable!() 
 
-        while mdelta > 0 {
-            if (mdelta & 1) != 0 {
-                acc_mult = acc_mult.wrapping_mul(cur_mult);
-                acc_plus = acc_plus.wrapping_mul(cur_mult).wrapping_add(cur_plus);
-            }
-            cur_plus = cur_mult.wrapping_add(1).wrapping_mul(cur_plus);
-            cur_mult = cur_mult.wrapping_mul(cur_mult);
-            mdelta /= 2;
-        }
-        self.state = acc_mult.wrapping_mul(self.state).wrapping_add(acc_plus);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct an instance compatible with PCG seed and stream.
     ///
@@ -111,9 +111,9 @@ impl Lcg128Xsl64 {
 
 // Custom Debug implementation that does not expose the internal state
 impl fmt::Debug for Lcg128Xsl64 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Lcg128Xsl64 {{}}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// We use a single 255-bit seed to initialise the state and select a stream.
@@ -191,41 +191,41 @@ impl Mcg128Xsl64 {
     /// Using this function is equivalent to calling `next_64()` `delta`
     /// number of times.
     #[inline]
-    pub fn advance(&mut self, delta: u128) {
-        let mut acc_mult: u128 = 1;
-        let mut acc_plus: u128 = 0;
-        let mut cur_mult = MULTIPLIER;
-        let mut cur_plus: u128 = 0;
-        let mut mdelta = delta;
+    pub fn advance(&mut self, delta: u128) { unreachable!() 
 
-        while mdelta > 0 {
-            if (mdelta & 1) != 0 {
-                acc_mult = acc_mult.wrapping_mul(cur_mult);
-                acc_plus = acc_plus.wrapping_mul(cur_mult).wrapping_add(cur_plus);
-            }
-            cur_plus = cur_mult.wrapping_add(1).wrapping_mul(cur_plus);
-            cur_mult = cur_mult.wrapping_mul(cur_mult);
-            mdelta /= 2;
-        }
-        self.state = acc_mult.wrapping_mul(self.state).wrapping_add(acc_plus);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct an instance compatible with PCG seed.
     ///
     /// Note that PCG specifies a default value for the parameter:
     ///
     /// - `state = 0xcafef00dd15ea5e5`
-    pub fn new(state: u128) -> Self {
-        // Force low bit to 1, as in C version (C++ uses `state | 3` instead).
-        Mcg128Xsl64 { state: state | 1 }
-    }
+    pub fn new(state: u128) -> Self { unreachable!() 
+
+
+}
 }
 
 // Custom Debug implementation that does not expose the internal state
 impl fmt::Debug for Mcg128Xsl64 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "Mcg128Xsl64 {{}}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// We use a single 126-bit seed to initialise the state and select a stream.
@@ -233,38 +233,38 @@ impl fmt::Debug for Mcg128Xsl64 {
 impl SeedableRng for Mcg128Xsl64 {
     type Seed = [u8; 16];
 
-    fn from_seed(seed: Self::Seed) -> Self {
-        // Read as if a little-endian u128 value:
-        let mut seed_u64 = [0u64; 2];
-        le::read_u64_into(&seed, &mut seed_u64);
-        let state = u128::from(seed_u64[0])  |
-                    u128::from(seed_u64[1]) << 64;
-        Mcg128Xsl64::new(state)
-    }
+    fn from_seed(seed: Self::Seed) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl RngCore for Mcg128Xsl64 {
     #[inline]
-    fn next_u32(&mut self) -> u32 {
-        self.next_u64() as u32
-    }
+    fn next_u32(&mut self) -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn next_u64(&mut self) -> u64 {
-        self.state = self.state.wrapping_mul(MULTIPLIER);
-        output_xsl_rr(self.state)
-    }
+    fn next_u64(&mut self) -> u64 { unreachable!() 
+
+
+}
 
     #[inline]
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        fill_bytes_impl(self, dest)
-    }
+    fn fill_bytes(&mut self, dest: &mut [u8]) { unreachable!() 
+
+}
 
     #[inline]
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> {
-        self.fill_bytes(dest);
-        Ok(())
-    }
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 #[inline(always)]

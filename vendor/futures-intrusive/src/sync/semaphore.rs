@@ -40,13 +40,13 @@ struct WaitQueueEntry {
 
 impl WaitQueueEntry {
     /// Creates a new WaitQueueEntry
-    fn new(required_permits: usize) -> WaitQueueEntry {
-        WaitQueueEntry {
-            task: None,
-            state: PollState::New,
-            required_permits,
-        }
-    }
+    fn new(required_permits: usize) -> WaitQueueEntry { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Internal state of the `Semaphore`
@@ -57,96 +57,96 @@ struct SemaphoreState {
 }
 
 impl SemaphoreState {
-    fn new(is_fair: bool, permits: usize) -> Self {
-        SemaphoreState {
-            is_fair,
-            permits,
-            waiters: LinkedList::new(),
-        }
-    }
+    fn new(is_fair: bool, permits: usize) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Wakes up the last waiter and removes it from the wait queue
-    fn wakeup_waiters(&mut self) {
-        // Wake as many tasks as the permits allow
-        let mut available = self.permits;
+    fn wakeup_waiters(&mut self) { unreachable!() 
 
-        loop {
-            match self.waiters.peek_last_mut() {
-                None => return,
-                Some(last_waiter) => {
-                    // Check if enough permits are available for this waiter.
-                    // If not then a wakeup attempt won't be successful.
-                    if available < last_waiter.required_permits {
-                        return;
-                    }
-                    available -= last_waiter.required_permits;
 
-                    // Notify the waiter that it can try to acquire the semaphore again.
-                    // The notification gets tracked inside the waiter.
-                    // If the waiter aborts it's wait (drops the future), another task
-                    // must be woken.
-                    if last_waiter.state != PollState::Notified {
-                        last_waiter.state = PollState::Notified;
 
-                        let task = &last_waiter.task;
-                        if let Some(ref handle) = task {
-                            handle.wake_by_ref();
-                        }
-                    }
 
-                    // In the case of a non-fair semaphore, the waiters are directly
-                    // removed from the semaphores wait queue when woken.
-                    // That avoids having to remove the wait element later.
-                    if !self.is_fair {
-                        self.waiters.remove_last();
-                    } else {
-                        // For a fair Semaphore we never wake more than 1 task.
-                        // That one needs to acquire the Semaphore.
-                        // TODO: We actually should be able to wake more, since
-                        // it's guaranteed that both tasks could make progress.
-                        // However the we currently can't peek iterate in reverse order.
-                        return;
-                    }
-                }
-            }
-        }
-    }
 
-    fn permits(&self) -> usize {
-        self.permits
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn permits(&self) -> usize { unreachable!() 
+
+}
 
     /// Releases a certain amount of permits back to the semaphore
-    fn release(&mut self, permits: usize) {
-        if permits == 0 {
-            return;
-        }
-        // TODO: Overflow check
-        self.permits += permits;
+    fn release(&mut self, permits: usize) { unreachable!() 
 
-        // Wakeup the last waiter
-        self.wakeup_waiters();
-    }
+
+
+
+
+
+
+
+}
 
     /// Tries to acquire the given amount of permits synchronously.
     ///
     /// Returns true if the permits were obtained and false otherwise.
-    fn try_acquire_sync(&mut self, required_permits: usize) -> bool {
-        // Permits can only be obtained synchronously if there are
-        // - enough permits available
-        // - the Semaphore is either not fair, or there are no waiters
-        // - required_permits == 0
-        if (self.permits >= required_permits)
-            && (!self.is_fair
-                || self.waiters.is_empty()
-                || required_permits == 0)
-        {
-            self.permits -= required_permits;
-            true
-        } else {
-            false
-        }
-    }
+    fn try_acquire_sync(&mut self, required_permits: usize) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to acquire the Semaphore from a WaitQueueEntry.
     /// If it isn't available, the WaitQueueEntry gets added to the wait
@@ -157,137 +157,137 @@ impl SemaphoreState {
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
         cx: &mut Context<'_>,
-    ) -> Poll<()> {
-        match wait_node.state {
-            PollState::New => {
-                // The fast path - enough permits are available
-                if self.try_acquire_sync(wait_node.required_permits) {
-                    wait_node.state = PollState::Done;
-                    Poll::Ready(())
-                } else {
-                    // Add the task to the wait queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Waiting;
-                    self.waiters.add_front(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Waiting => {
-                // The SemaphoreAcquireFuture is already in the queue.
-                if self.is_fair {
-                    // The task needs to wait until it gets notified in order to
-                    // maintain the ordering.
-                    // However the caller might have passed a different `Waker`.
-                    // In this case we need to update it.
-                    update_waker_ref(&mut wait_node.task, cx);
-                    Poll::Pending
-                } else {
-                    // For throughput improvement purposes, check immediately
-                    // if enough permits are available
-                    if self.permits >= wait_node.required_permits {
-                        self.permits -= wait_node.required_permits;
-                        wait_node.state = PollState::Done;
-                        // Since this waiter has been registered before, it must
-                        // get removed from the waiter list.
-                        // Safety: Due to the state, we know that the node must be part
-                        // of the waiter list
-                        self.force_remove_waiter(wait_node);
-                        Poll::Ready(())
-                    } else {
-                        // The caller might have passed a different `Waker`.
-                        // In this case we need to update it.
-                        update_waker_ref(&mut wait_node.task, cx);
-                        Poll::Pending
-                    }
-                }
-            }
-            PollState::Notified => {
-                // We had been woken by the semaphore, since the semaphore is available again.
-                // The semaphore thereby removed us from the waiters list.
-                // Just try to lock again. If the semaphore isn't available,
-                // we need to add it to the wait queue again.
-                if self.permits >= wait_node.required_permits {
-                    if self.is_fair {
-                        // In a fair Semaphore, the WaitQueueEntry is kept in the
-                        // linked list and must be removed here
-                        // Safety: Due to the state, we know that the node must be part
-                        // of the waiter list
-                        self.force_remove_waiter(wait_node);
-                    }
-                    self.permits -= wait_node.required_permits;
-                    if self.is_fair {
-                        // There might be another task which is ready to run,
-                        // but couldn't, since it was blocked behind the fair waiter.
-                        self.wakeup_waiters();
-                    }
-                    wait_node.state = PollState::Done;
-                    Poll::Ready(())
-                } else {
-                    // A fair semaphore should never end up in that branch, since
-                    // it's only notified when it's permits are guaranteed to
-                    // be available. assert! in order to find logic bugs
-                    assert!(
-                        !self.is_fair,
-                        "Fair semaphores should always be ready when notified"
-                    );
-                    // Add to queue
-                    wait_node.task = Some(cx.waker().clone());
-                    wait_node.state = PollState::Waiting;
-                    self.waiters.add_front(wait_node);
-                    Poll::Pending
-                }
-            }
-            PollState::Done => {
-                // The future had been polled to completion before
-                panic!("polled Mutex after completion");
-            }
-        }
-    }
+    ) -> Poll<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to remove a waiter from the wait queue, and panics if the
     /// waiter is no longer valid.
     unsafe fn force_remove_waiter(
         &mut self,
         wait_node: &mut ListNode<WaitQueueEntry>,
-    ) {
-        if !self.waiters.remove(wait_node) {
-            // Panic if the address isn't found. This can only happen if the contract was
-            // violated, e.g. the WaitQueueEntry got moved after the initial poll.
-            panic!("Future could not be removed from wait queue");
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+}
 
     /// Removes the waiter from the list.
     /// This function is only safe as long as the reference that is passed here
     /// equals the reference/address under which the waiter was added.
     /// The waiter must not have been moved in between.
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<WaitQueueEntry>) {
-        // SemaphoreAcquireFuture only needs to get removed if it had been added to
-        // the wait queue of the Semaphore. This has happened in the PollState::Waiting case.
-        // If the current waiter was notified, another waiter must get notified now.
-        match wait_node.state {
-            PollState::Notified => {
-                if self.is_fair {
-                    // In a fair Mutex, the WaitQueueEntry is kept in the
-                    // linked list and must be removed here
-                    // Safety: Due to the state, we know that the node must be part
-                    // of the waiter list
-                    unsafe { self.force_remove_waiter(wait_node) };
-                }
-                wait_node.state = PollState::Done;
-                // Wakeup more waiters
-                self.wakeup_waiters();
-            }
-            PollState::Waiting => {
-                // Remove the WaitQueueEntry from the linked list
-                // Safety: Due to the state, we know that the node must be part
-                // of the waiter list
-                unsafe { self.force_remove_waiter(wait_node) };
-                wait_node.state = PollState::Done;
-            }
-            PollState::New | PollState::Done => {}
-        }
-    }
+    fn remove_waiter(&mut self, wait_node: &mut ListNode<WaitQueueEntry>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An RAII guard returned by the `acquire` and `try_acquire` methods.
@@ -305,9 +305,9 @@ pub struct GenericSemaphoreReleaser<'a, MutexType: RawMutex> {
 impl<MutexType: RawMutex> core::fmt::Debug
     for GenericSemaphoreReleaser<'_, MutexType>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericSemaphoreReleaser").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<MutexType: RawMutex> GenericSemaphoreReleaser<'_, MutexType> {
@@ -317,20 +317,20 @@ impl<MutexType: RawMutex> GenericSemaphoreReleaser<'_, MutexType> {
     /// than the one of the SemaphoreReleaser.
     /// If this method is used it is important to release the acquired permits
     /// manually back to the Semaphore.
-    pub fn disarm(&mut self) -> usize {
-        let permits = self.permits;
-        self.permits = 0;
-        permits
-    }
+    pub fn disarm(&mut self) -> usize { unreachable!() 
+
+
+
+}
 }
 
 impl<MutexType: RawMutex> Drop for GenericSemaphoreReleaser<'_, MutexType> {
-    fn drop(&mut self) {
-        // Release the requested amount of permits to the semaphore
-        if self.permits != 0 {
-            self.semaphore.state.lock().release(self.permits);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 /// A future which resolves when the target semaphore has been successfully acquired.
@@ -356,9 +356,9 @@ unsafe impl<'a, MutexType: RawMutex + Sync> Send
 impl<'a, MutexType: RawMutex> core::fmt::Debug
     for GenericSemaphoreAcquireFuture<'a, MutexType>
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GenericSemaphoreAcquireFuture").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex> Future
@@ -366,67 +366,67 @@ impl<'a, MutexType: RawMutex> Future
 {
     type Output = GenericSemaphoreReleaser<'a, MutexType>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        // Safety: The next operations are safe, because Pin promises us that
-        // the address of the wait queue entry inside GenericSemaphoreAcquireFuture is stable,
-        // and we don't move any fields inside the future until it gets dropped.
-        let mut_self: &mut GenericSemaphoreAcquireFuture<MutexType> =
-            unsafe { Pin::get_unchecked_mut(self) };
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        let semaphore = mut_self
-            .semaphore
-            .expect("polled GenericSemaphoreAcquireFuture after completion");
-        let mut semaphore_state = semaphore.state.lock();
 
-        let poll_res =
-            unsafe { semaphore_state.try_acquire(&mut mut_self.wait_node, cx) };
 
-        match poll_res {
-            Poll::Pending => Poll::Pending,
-            Poll::Ready(()) => {
-                // The semaphore was acquired.
-                mut_self.semaphore = None;
-                let to_release = match mut_self.auto_release {
-                    true => mut_self.wait_node.required_permits,
-                    false => 0,
-                };
-                Poll::Ready(GenericSemaphoreReleaser::<'a, MutexType> {
-                    semaphore,
-                    permits: to_release,
-                })
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, MutexType: RawMutex> FusedFuture
     for GenericSemaphoreAcquireFuture<'a, MutexType>
 {
-    fn is_terminated(&self) -> bool {
-        self.semaphore.is_none()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, MutexType: RawMutex> Drop
     for GenericSemaphoreAcquireFuture<'a, MutexType>
 {
-    fn drop(&mut self) {
-        // If this GenericSemaphoreAcquireFuture has been polled and it was added to the
-        // wait queue at the semaphore, it must be removed before dropping.
-        // Otherwise the semaphore would access invalid memory.
-        if let Some(semaphore) = self.semaphore {
-            let mut semaphore_state = semaphore.state.lock();
-            // Analysis: Does the number of permits play a role here?
-            // The future was notified because there was a certain amount of permits
-            // available.
-            // Removing the waiter will wake up as many tasks as there are permits
-            // available inside the Semaphore now. If this is bigger than the
-            // amount of permits required for this task, then additional new
-            // tasks might get woken. However that isn't bad, since
-            // those tasks should get into the wait state anyway.
-            semaphore_state.remove_waiter(&mut self.wait_node);
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A futures-aware semaphore.
@@ -441,11 +441,11 @@ unsafe impl<MutexType: RawMutex + Send> Send for GenericSemaphore<MutexType> {}
 unsafe impl<MutexType: RawMutex + Sync> Sync for GenericSemaphore<MutexType> {}
 
 impl<MutexType: RawMutex> core::fmt::Debug for GenericSemaphore<MutexType> {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Semaphore")
-            .field("permits", &self.permits())
-            .finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<MutexType: RawMutex> GenericSemaphore<MutexType> {
@@ -467,11 +467,11 @@ impl<MutexType: RawMutex> GenericSemaphore<MutexType> {
     ///
     /// `permits` is the amount of permits that a semaphore should hold when
     /// created.
-    pub fn new(is_fair: bool, permits: usize) -> GenericSemaphore<MutexType> {
-        GenericSemaphore::<MutexType> {
-            state: LockApiMutex::new(SemaphoreState::new(is_fair, permits)),
-        }
-    }
+    pub fn new(is_fair: bool, permits: usize) -> GenericSemaphore<MutexType> { unreachable!() 
+
+
+
+}
 
     /// Acquire a certain amount of permits on a semaphore asynchronously.
     ///
@@ -482,13 +482,13 @@ impl<MutexType: RawMutex> GenericSemaphore<MutexType> {
     pub fn acquire(
         &self,
         nr_permits: usize,
-    ) -> GenericSemaphoreAcquireFuture<'_, MutexType> {
-        GenericSemaphoreAcquireFuture::<MutexType> {
-            semaphore: Some(&self),
-            wait_node: ListNode::new(WaitQueueEntry::new(nr_permits)),
-            auto_release: true,
-        }
-    }
+    ) -> GenericSemaphoreAcquireFuture<'_, MutexType> { unreachable!() 
+
+
+
+
+
+}
 
     /// Tries to acquire a certain amount of permits on a semaphore.
     ///
@@ -500,16 +500,16 @@ impl<MutexType: RawMutex> GenericSemaphore<MutexType> {
     pub fn try_acquire(
         &self,
         nr_permits: usize,
-    ) -> Option<GenericSemaphoreReleaser<'_, MutexType>> {
-        if self.state.lock().try_acquire_sync(nr_permits) {
-            Some(GenericSemaphoreReleaser {
-                semaphore: self,
-                permits: nr_permits,
-            })
-        } else {
-            None
-        }
-    }
+    ) -> Option<GenericSemaphoreReleaser<'_, MutexType>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Releases the given amount of permits back to the semaphore.
     ///
@@ -521,14 +521,14 @@ impl<MutexType: RawMutex> GenericSemaphore<MutexType> {
     /// disabled by calling [`GenericSemaphoreReleaser::disarm`],
     /// or when the amount of permits in the Semaphore
     /// should increase from the initial amount.
-    pub fn release(&self, nr_permits: usize) {
-        self.state.lock().release(nr_permits)
-    }
+    pub fn release(&self, nr_permits: usize) { unreachable!() 
+
+}
 
     /// Returns the amount of permits that are available on the semaphore
-    pub fn permits(&self) -> usize {
-        self.state.lock().permits()
-    }
+    pub fn permits(&self) -> usize { unreachable!() 
+
+}
 }
 
 // Export a non thread-safe version using NoopLock
@@ -581,9 +581,9 @@ mod if_alloc {
     impl<MutexType: RawMutex> core::fmt::Debug
         for GenericSharedSemaphoreReleaser<MutexType>
     {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("GenericSharedSemaphoreReleaser").finish()
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+}
     }
 
     impl<MutexType: RawMutex> GenericSharedSemaphoreReleaser<MutexType> {
@@ -595,20 +595,20 @@ mod if_alloc {
         ///
         /// If this method is used it is important to release the acquired permits
         /// manually back to the Semaphore.
-        pub fn disarm(&mut self) -> usize {
-            let permits = self.permits;
-            self.permits = 0;
-            permits
-        }
+        pub fn disarm(&mut self) -> usize { unreachable!() 
+
+
+
+}
     }
 
     impl<MutexType: RawMutex> Drop for GenericSharedSemaphoreReleaser<MutexType> {
-        fn drop(&mut self) {
-            // Release the requested amount of permits to the semaphore
-            if self.permits != 0 {
-                self.semaphore.state.lock().release(self.permits);
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
     }
 
     /// A future which resolves when the target semaphore has been successfully acquired.
@@ -634,10 +634,10 @@ mod if_alloc {
     impl<MutexType: RawMutex> core::fmt::Debug
         for GenericSharedSemaphoreAcquireFuture<MutexType>
     {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("GenericSharedSemaphoreAcquireFuture")
-                .finish()
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+}
     }
 
     impl<MutexType: RawMutex> Future
@@ -648,70 +648,70 @@ mod if_alloc {
         fn poll(
             self: Pin<&mut Self>,
             cx: &mut Context<'_>,
-        ) -> Poll<Self::Output> {
-            // Safety: The next operations are safe, because Pin promises us that
-            // the address of the wait queue entry inside
-            // GenericSharedSemaphoreAcquireFuture is stable,
-            // and we don't move any fields inside the future until it gets dropped.
-            let mut_self: &mut GenericSharedSemaphoreAcquireFuture<MutexType> =
-                unsafe { Pin::get_unchecked_mut(self) };
+        ) -> Poll<Self::Output> { unreachable!() 
 
-            let semaphore = mut_self.semaphore.take().expect(
-                "polled GenericSharedSemaphoreAcquireFuture after completion",
-            );
 
-            let poll_res = unsafe {
-                let mut semaphore_state = semaphore.state.lock();
-                semaphore_state.try_acquire(&mut mut_self.wait_node, cx)
-            };
 
-            match poll_res {
-                Poll::Pending => {
-                    mut_self.semaphore.replace(semaphore);
-                    Poll::Pending
-                }
-                Poll::Ready(()) => {
-                    let to_release = match mut_self.auto_release {
-                        true => mut_self.wait_node.required_permits,
-                        false => 0,
-                    };
-                    Poll::Ready(GenericSharedSemaphoreReleaser::<MutexType> {
-                        semaphore,
-                        permits: to_release,
-                    })
-                }
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     impl<MutexType: RawMutex> FusedFuture
         for GenericSharedSemaphoreAcquireFuture<MutexType>
     {
-        fn is_terminated(&self) -> bool {
-            self.semaphore.is_none()
-        }
+        fn is_terminated(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl<MutexType: RawMutex> Drop
         for GenericSharedSemaphoreAcquireFuture<MutexType>
     {
-        fn drop(&mut self) {
-            // If this GenericSharedSemaphoreAcquireFuture has been polled and it was added to the
-            // wait queue at the semaphore, it must be removed before dropping.
-            // Otherwise the semaphore would access invalid memory.
-            if let Some(semaphore) = self.semaphore.take() {
-                let mut semaphore_state = semaphore.state.lock();
-                // Analysis: Does the number of permits play a role here?
-                // The future was notified because there was a certain amount of permits
-                // available.
-                // Removing the waiter will wake up as many tasks as there are permits
-                // available inside the Semaphore now. If this is bigger than the
-                // amount of permits required for this task, then additional new
-                // tasks might get woken. However that isn't bad, since
-                // those tasks should get into the wait state anyway.
-                semaphore_state.remove_waiter(&mut self.wait_node);
-            }
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     /// A futures-aware shared semaphore.
@@ -720,11 +720,11 @@ mod if_alloc {
     }
 
     impl<MutexType: RawMutex> Clone for GenericSharedSemaphore<MutexType> {
-        fn clone(&self) -> Self {
-            Self {
-                state: self.state.clone(),
-            }
-        }
+        fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
     }
 
     // It is safe to send semaphores between threads, as long as they are not used and
@@ -742,11 +742,11 @@ mod if_alloc {
     impl<MutexType: RawMutex> core::fmt::Debug
         for GenericSharedSemaphore<MutexType>
     {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Semaphore")
-                .field("permits", &self.permits())
-                .finish()
-        }
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result { unreachable!() 
+
+
+
+}
     }
 
     impl<MutexType: RawMutex> GenericSharedSemaphore<MutexType> {
@@ -756,13 +756,13 @@ mod if_alloc {
         pub fn new(
             is_fair: bool,
             permits: usize,
-        ) -> GenericSharedSemaphore<MutexType> {
-            GenericSharedSemaphore::<MutexType> {
-                state: Arc::new(LockApiMutex::new(SemaphoreState::new(
-                    is_fair, permits,
-                ))),
-            }
-        }
+        ) -> GenericSharedSemaphore<MutexType> { unreachable!() 
+
+
+
+
+
+}
 
         /// Acquire a certain amount of permits on a semaphore asynchronously.
         ///
@@ -773,13 +773,13 @@ mod if_alloc {
         pub fn acquire(
             &self,
             nr_permits: usize,
-        ) -> GenericSharedSemaphoreAcquireFuture<MutexType> {
-            GenericSharedSemaphoreAcquireFuture::<MutexType> {
-                semaphore: Some(self.clone()),
-                wait_node: ListNode::new(WaitQueueEntry::new(nr_permits)),
-                auto_release: true,
-            }
-        }
+        ) -> GenericSharedSemaphoreAcquireFuture<MutexType> { unreachable!() 
+
+
+
+
+
+}
 
         /// Tries to acquire a certain amount of permits on a semaphore.
         ///
@@ -791,16 +791,16 @@ mod if_alloc {
         pub fn try_acquire(
             &self,
             nr_permits: usize,
-        ) -> Option<GenericSharedSemaphoreReleaser<MutexType>> {
-            if self.state.lock().try_acquire_sync(nr_permits) {
-                Some(GenericSharedSemaphoreReleaser {
-                    semaphore: self.clone(),
-                    permits: nr_permits,
-                })
-            } else {
-                None
-            }
-        }
+        ) -> Option<GenericSharedSemaphoreReleaser<MutexType>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         /// Releases the given amount of permits back to the semaphore.
         ///
@@ -812,14 +812,14 @@ mod if_alloc {
         /// disabled by calling [`GenericSharedSemaphoreReleaser::disarm`],
         /// or when the amount of permits in the Semaphore
         /// should increase from the initial amount.
-        pub fn release(&self, nr_permits: usize) {
-            self.state.lock().release(nr_permits)
-        }
+        pub fn release(&self, nr_permits: usize) { unreachable!() 
+
+}
 
         /// Returns the amount of permits that are available on the semaphore
-        pub fn permits(&self) -> usize {
-            self.state.lock().permits()
-        }
+        pub fn permits(&self) -> usize { unreachable!() 
+
+}
     }
 
     // Export parking_lot based shared semaphores in std mode

@@ -83,15 +83,15 @@ impl<'a> Iterator for SeparatorIterator<'a> {
         return Some(true);
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.len(), Some(self.len()))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a> ExactSizeIterator for SeparatorIterator<'a> {
-    fn len(&self) -> usize {
-        self.len
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 }
 
 fn ceil_div_mod(n: usize, m: usize) -> (usize, usize) {

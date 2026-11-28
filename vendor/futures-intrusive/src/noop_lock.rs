@@ -19,9 +19,9 @@ unsafe impl RawMutex for NoopLock {
 
     fn lock(&self) {}
 
-    fn try_lock(&self) -> bool {
-        true
-    }
+    fn try_lock(&self) -> bool { unreachable!() 
+
+}
 
     unsafe fn unlock(&self) {}
 }

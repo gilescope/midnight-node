@@ -17,35 +17,35 @@ impl Words {
         Words { words }
     }
 
-    pub fn from_casing(name: &str, case: Case) -> Self {
-        use Case::*;
-        let words = match case {
-            Title | Upper | Lower | Toggle | Alternating => name
-                .split_ascii_whitespace()
-                .map(ToString::to_string)
-                .collect(),
-            Kebab | Cobol | Train => name
-                .split('-')
-                .map(ToString::to_string)
-                .filter(|s| !s.is_empty())
-                .collect(),
-            Snake | UpperSnake | ScreamingSnake => name
-                .split('_')
-                .map(ToString::to_string)
-                .filter(|s| !s.is_empty())
-                .collect(),
-            Pascal | Camel | UpperCamel => Self::split_camel(name),
-            Flat | UpperFlat => vec![name.to_string()],
+    pub fn from_casing(name: &str, case: Case) -> Self { unreachable!() 
 
-            // Same behavior as title, upper, etc.
-            #[cfg(feature = "random")]
-            Random | PseudoRandom => name
-                .split_ascii_whitespace()
-                .map(ToString::to_string)
-                .collect(),
-        };
-        Self { words }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn split_camel(name: &str) -> Vec<String> {
         let left_iter = name.chars();
@@ -178,65 +178,65 @@ impl Words {
 
     // Randomly picks whether to be upper case or lower case
     #[cfg(feature = "random")]
-    fn randomize(&mut self) {
-        let mut rng = rand::thread_rng();
-        self.words = self
-            .words
-            .iter()
-            .map(|word| {
-                word.chars()
-                    .map(|letter| {
-                        if rng.gen::<f32>() > 0.5 {
-                            letter.to_uppercase().to_string()
-                        } else {
-                            letter.to_lowercase().to_string()
-                        }
-                    })
-                    .collect()
-            })
-            .collect();
-    }
+    fn randomize(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // Randomly selects patterns: [upper, lower] or [lower, upper]
     // for a more random feeling pattern.
     #[cfg(feature = "random")]
-    fn pseudo_randomize(&mut self) {
-        let mut rng = rand::thread_rng();
+    fn pseudo_randomize(&mut self) { unreachable!() 
 
-        // Keeps track of when to alternate
-        let mut alt: Option<bool> = None;
-        self.words = self
-            .words
-            .iter()
-            .map(|word| {
-                word.chars()
-                    .map(|letter| {
-                        match alt {
-                            // No existing pattern, start one
-                            None => {
-                                if rng.gen::<f32>() > 0.5 {
-                                    alt = Some(false); // Make the next char lower
-                                    letter.to_uppercase().to_string()
-                                } else {
-                                    alt = Some(true); // Make the next char upper
-                                    letter.to_lowercase().to_string()
-                                }
-                            }
-                            // Existing pattern, do what it says
-                            Some(upper) => {
-                                alt = None;
-                                if upper {
-                                    letter.to_uppercase().to_string()
-                                } else {
-                                    letter.to_lowercase().to_string()
-                                }
-                            }
-                        }
-                    })
-                    .collect()
-            })
-            .collect();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn make_camel_case(&mut self) {
         self.words = self

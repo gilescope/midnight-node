@@ -73,21 +73,21 @@ impl<T> NetworkProvider for T where T: NetworkStateInfo + NetworkPeers {}
 pub enum NoOffchainStorage {}
 
 impl offchain::OffchainStorage for NoOffchainStorage {
-	fn set(&mut self, _: &[u8], _: &[u8], _: &[u8]) {
-		unimplemented!("`NoOffchainStorage` can not be constructed!")
-	}
+	fn set(&mut self, _: &[u8], _: &[u8], _: &[u8]) { unreachable!() 
 
-	fn remove(&mut self, _: &[u8], _: &[u8]) {
-		unimplemented!("`NoOffchainStorage` can not be constructed!")
-	}
+}
 
-	fn get(&self, _: &[u8], _: &[u8]) -> Option<Vec<u8>> {
-		unimplemented!("`NoOffchainStorage` can not be constructed!")
-	}
+	fn remove(&mut self, _: &[u8], _: &[u8]) { unreachable!() 
 
-	fn compare_and_set(&mut self, _: &[u8], _: &[u8], _: Option<&[u8]>, _: &[u8]) -> bool {
-		unimplemented!("`NoOffchainStorage` can not be constructed!")
-	}
+}
+
+	fn get(&self, _: &[u8], _: &[u8]) -> Option<Vec<u8>> { unreachable!() 
+
+}
+
+	fn compare_and_set(&mut self, _: &[u8], _: &[u8], _: Option<&[u8]>, _: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 /// Options for [`OffchainWorkers`]
@@ -175,9 +175,9 @@ impl<RA, Block: traits::Block, Storage> OffchainWorkers<RA, Block, Storage> {
 impl<RA, Block: traits::Block, Storage: offchain::OffchainStorage> fmt::Debug
 	for OffchainWorkers<RA, Block, Storage>
 {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		f.debug_tuple("OffchainWorkers").finish()
-	}
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<RA, Block, Storage> OffchainWorkers<RA, Block, Storage>

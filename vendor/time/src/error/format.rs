@@ -25,88 +25,88 @@ pub enum Format {
 
 impl fmt::Display for Format {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InsufficientTypeInformation => f.write_str(
-                "The type being formatted does not contain sufficient information to format a \
-                 component.",
-            ),
-            Self::InvalidComponent(component) => write!(
-                f,
-                "The {component} component cannot be formatted into the requested format."
-            ),
-            Self::ComponentRange(err) => err.fmt(f),
-            Self::StdIo(err) => err.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<error::ComponentRange> for Format {
     #[inline]
-    fn from(err: error::ComponentRange) -> Self {
-        Self::ComponentRange(Box::new(err))
-    }
+    fn from(err: error::ComponentRange) -> Self { unreachable!() 
+
+}
 }
 
 impl From<io::Error> for Format {
     #[inline]
-    fn from(err: io::Error) -> Self {
-        Self::StdIo(err)
-    }
+    fn from(err: io::Error) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<Format> for error::ComponentRange {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: Format) -> Result<Self, Self::Error> {
-        match err {
-            Format::ComponentRange(err) => Ok(*err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: Format) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl TryFrom<Format> for io::Error {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: Format) -> Result<Self, Self::Error> {
-        match err {
-            Format::StdIo(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: Format) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl core::error::Error for Format {
     #[inline]
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            Self::InsufficientTypeInformation | Self::InvalidComponent(_) => None,
-            Self::ComponentRange(err) => Some(&**err),
-            Self::StdIo(err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Format> for crate::Error {
     #[inline]
-    fn from(original: Format) -> Self {
-        Self::Format(original)
-    }
+    fn from(original: Format) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<crate::Error> for Format {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::Format(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -117,8 +117,8 @@ impl Format {
     pub fn into_invalid_serde_value<S>(self) -> S::Error
     where
         S: serde_core::Serializer,
-    {
-        use serde_core::ser::Error;
-        S::Error::custom(self)
-    }
+    { unreachable!() 
+
+
+}
 }

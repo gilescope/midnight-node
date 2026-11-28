@@ -27,11 +27,11 @@ pub use pallet::*;
 pub fn ensure_parachain<OuterOrigin>(o: OuterOrigin) -> result::Result<ParaId, BadOrigin>
 where
 	OuterOrigin: Into<result::Result<Origin, OuterOrigin>>,
-{
-	match o.into() {
-		Ok(Origin::Parachain(id)) => Ok(id),
-		_ => Err(BadOrigin),
-	}
+{ unreachable!() 
+
+
+
+
 }
 
 /// There is no way to register an origin type in `construct_runtime` without a pallet the origin
@@ -70,7 +70,7 @@ pub mod pallet {
 }
 
 impl From<u32> for Origin {
-	fn from(id: u32) -> Origin {
-		Origin::Parachain(id.into())
-	}
+	fn from(id: u32) -> Origin { unreachable!() 
+
+}
 }

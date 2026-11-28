@@ -143,20 +143,20 @@ impl<'a> Params<'a> {
 	}
 
 	/// Return the length of underlying JSON string in number of bytes.
-	pub fn len_bytes(&self) -> usize {
-		match self.0 {
-			Some(ref cow) => cow.len(),
-			None => 0,
-		}
-	}
+	pub fn len_bytes(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
 	/// Return the underlying JSON string as a `&str`.
-	pub fn as_str(&self) -> Option<&str> {
-		match self.0 {
-			Some(ref cow) => Some(cow.as_ref()),
-			None => None,
-		}
-	}
+	pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 }
 
 /// An `Iterator`-like parser for a sequence of [`Params`].
@@ -270,12 +270,12 @@ pub enum SubscriptionId<'a> {
 }
 
 impl<'a> From<SubscriptionId<'a>> for JsonValue {
-	fn from(sub_id: SubscriptionId) -> Self {
-		match sub_id {
-			SubscriptionId::Num(n) => n.into(),
-			SubscriptionId::Str(s) => s.into_owned().into(),
-		}
-	}
+	fn from(sub_id: SubscriptionId) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a> From<u64> for SubscriptionId<'a> {
@@ -352,28 +352,28 @@ pub enum Id<'a> {
 
 impl<'a> Id<'a> {
 	/// If the Id is a number, returns the associated number. Returns None otherwise.
-	pub fn as_number(&self) -> Option<&u64> {
-		match self {
-			Self::Number(n) => Some(n),
-			_ => None,
-		}
-	}
+	pub fn as_number(&self) -> Option<&u64> { unreachable!() 
+
+
+
+
+}
 
 	/// If the Id is a String, returns the associated str. Returns None otherwise.
-	pub fn as_str(&self) -> Option<&str> {
-		match self {
-			Self::Str(s) => Some(s.as_ref()),
-			_ => None,
-		}
-	}
+	pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
 	/// If the ID is Null, returns (). Returns None otherwise.
-	pub fn as_null(&self) -> Option<()> {
-		match self {
-			Self::Null => Some(()),
-			_ => None,
-		}
-	}
+	pub fn as_null(&self) -> Option<()> { unreachable!() 
+
+
+
+
+}
 
 	/// Convert `Id<'a>` to `Id<'static>` so that it can be moved across threads.
 	///

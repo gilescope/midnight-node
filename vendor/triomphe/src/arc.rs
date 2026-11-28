@@ -49,14 +49,14 @@ impl<T: ?Sized> ArcInner<T> {
     ///   That happens automatically if the pointer comes from `Arc` and type was not changed.
     ///   This is **not** the case, for example, when `Arc` was uninitialized `MaybeUninit<T>`
     ///   and the pointer was cast to `*const T`.
-    unsafe fn offset_of_data(value: *const T) -> usize {
-        // We can use `Layout::for_value_raw` when it is stable.
-        let value = &*value;
+    unsafe fn offset_of_data(value: *const T) -> usize { unreachable!() 
 
-        let layout = Layout::new::<atomic::AtomicUsize>();
-        let (_, offset) = layout.extend(Layout::for_value(value)).unwrap();
-        offset
-    }
+
+
+
+
+
+}
 }
 
 /// An atomically reference counted shared pointer
@@ -111,23 +111,23 @@ impl<T> Arc<T> {
     /// Converts an `Arc` into a `OffsetArc`. This consumes the `Arc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn into_raw_offset(a: Self) -> OffsetArc<T> {
-        unsafe {
-            OffsetArc {
-                ptr: ptr::NonNull::new_unchecked(Arc::into_raw(a) as *mut T),
-                phantom: PhantomData,
-            }
-        }
-    }
+    pub fn into_raw_offset(a: Self) -> OffsetArc<T> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Converts a `OffsetArc` into an `Arc`. This consumes the `OffsetArc`, so the refcount
     /// is not modified.
     #[inline]
-    pub fn from_raw_offset(a: OffsetArc<T>) -> Self {
-        let a = ManuallyDrop::new(a);
-        let ptr = a.ptr.as_ptr();
-        unsafe { Arc::from_raw(ptr) }
-    }
+    pub fn from_raw_offset(a: OffsetArc<T>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the inner value, if the [`Arc`] has exactly one strong reference.
     ///
@@ -146,9 +146,9 @@ impl<T> Arc<T> {
     /// let _y = Arc::clone(&x);
     /// assert_eq!(*Arc::try_unwrap(x).unwrap_err(), 4);
     /// ```
-    pub fn try_unwrap(this: Self) -> Result<T, Self> {
-        Self::try_unique(this).map(UniqueArc::into_inner)
-    }
+    pub fn try_unwrap(this: Self) -> Result<T, Self> { unreachable!() 
+
+}
 
     /// Converts the `Arc` to `UniqueArc` if the `Arc` has exactly one strong reference.
     ///
@@ -185,32 +185,32 @@ impl<T> Arc<T> {
     /// // The result could also be `(None, None)` if the threads called
     /// // `Arc::try_unique(x).ok()` and `Arc::try_unique(y).ok()` instead.
     /// ```
-    pub fn into_unique(this: Self) -> Option<UniqueArc<T>> {
-        // Prevent ourselves from being dropped in avoid clashing with the existing drop logic.
-        let this = ManuallyDrop::new(this);
+    pub fn into_unique(this: Self) -> Option<UniqueArc<T>> { unreachable!() 
 
-        // Update the reference count by decrementing by one, and if we are the last holder of this `Arc` (previous
-        // value was one), then we know we now can reconstitute this `Arc` into a `UniqueArc`. Otherwise, there's
-        // nothing else for us to do and we return `None` to signal that we weren't the last holder.
-        //
-        // Unlike `drop_inner`, we use AcqRel ordering on `fetch_sub` (instead of `fetch_sub(Release)` followed by
-        // `load(Acquire)`) to end up with the same outcome, just with a single atomic operation instead. This _is_
-        // strictly stronger (in terms of synchronization) but is not materially different: we're simply ensuring that
-        // any subsequent mutation of the data through `UniqueArc` cannot be ordered _before_ the reference count is
-        // updated, which could allow for other threads to see the data in an inconsistent state, ultimately leading to
-        // a data race.
-        if this.inner().count.fetch_sub(1, AcqRel) != 1 {
-            return None;
-        }
 
-        // Update the reference count _back_ to one, which upholds the reference count invariant of `UniqueArc`.
-        //
-        // Since we know we are the only thread accessing this `Arc` at this point, we have no special ordering needs.
-        this.inner().count.store(1, Relaxed);
 
-        // SAFETY: The reference count is guaranteed to be one at this point.
-        Some(unsafe { UniqueArc::from_arc(ManuallyDrop::into_inner(this)) })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Arc<[T]> {
@@ -223,9 +223,9 @@ impl<T> Arc<[T]> {
     ///  # Safety
     /// - The given pointer must be a valid pointer to `[T]` that came from [`Arc::into_raw`].
     /// - After `from_raw_slice`, the pointer must not be accessed.
-    pub unsafe fn from_raw_slice(ptr: *const [T]) -> Self {
-        Arc::from_raw(ptr)
-    }
+    pub unsafe fn from_raw_slice(ptr: *const [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Arc<T> {
@@ -235,10 +235,10 @@ impl<T: ?Sized> Arc<T> {
     ///
     /// It is recommended to use OffsetArc for this.
     #[inline]
-    pub fn into_raw(this: Self) -> *const T {
-        let this = ManuallyDrop::new(this);
-        this.as_ptr()
-    }
+    pub fn into_raw(this: Self) -> *const T { unreachable!() 
+
+
+}
 
     /// Reconstruct the `Arc<T>` from a raw pointer obtained from into_raw()
     ///
@@ -251,20 +251,20 @@ impl<T: ?Sized> Arc<T> {
     /// - The given pointer must be a valid pointer to `T` that came from [`Arc::into_raw`].
     /// - After `from_raw`, the pointer must not be accessed.
     #[inline]
-    pub unsafe fn from_raw(ptr: *const T) -> Self {
-        // To find the corresponding pointer to the `ArcInner` we need
-        // to subtract the offset of the `data` field from the pointer.
+    pub unsafe fn from_raw(ptr: *const T) -> Self { unreachable!() 
 
-        // SAFETY: `ptr` comes from `ArcInner.data`, so it must be initialized.
-        let offset_of_data = ArcInner::<T>::offset_of_data(ptr);
 
-        // SAFETY: `from_raw_inner` expects a pointer to the beginning of the allocation,
-        //   not a pointer to data part.
-        //  `ptr` points to `ArcInner.data`, so subtraction results
-        //   in the beginning of the `ArcInner`, which is the beginning of the allocation.
-        let arc_inner_ptr = ptr.byte_sub(offset_of_data);
-        Arc::from_raw_inner(arc_inner_ptr as *mut ArcInner<T>)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the raw pointer.
     ///
@@ -283,15 +283,15 @@ impl<T: ?Sized> Arc<T> {
     /// It has the benefits of an `&T` but also knows about the underlying refcount
     /// and can be converted into more `Arc<T>`s if necessary.
     #[inline]
-    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> {
-        unsafe { ArcBorrow(NonNull::new_unchecked(self.as_ptr() as *mut T), PhantomData) }
-    }
+    pub fn borrow_arc(&self) -> ArcBorrow<'_, T> { unreachable!() 
+
+}
 
     /// Returns the address on the heap of the Arc itself -- not the T within it -- for memory
     /// reporting.
-    pub fn heap_ptr(&self) -> *const c_void {
-        self.p.as_ptr() as *const ArcInner<T> as *const c_void
-    }
+    pub fn heap_ptr(&self) -> *const c_void { unreachable!() 
+
+}
 
     /// The reference count of this `Arc`.
     ///
@@ -302,9 +302,9 @@ impl<T: ?Sized> Arc<T> {
     /// The function is called `strong_count` to mirror `std::sync::Arc::strong_count`,
     /// however `triomphe::Arc` does not support weak references.
     #[inline]
-    pub fn strong_count(this: &Self) -> usize {
-        this.inner().count.load(Relaxed)
-    }
+    pub fn strong_count(this: &Self) -> usize { unreachable!() 
+
+}
 
     #[inline]
     pub(super) fn into_raw_inner(this: Self) -> *mut ArcInner<T> {
@@ -452,9 +452,9 @@ impl<H, T> Arc<HeaderSlice<H, [T]>> {
 
 impl<T> Arc<MaybeUninit<T>> {
     /// Create an Arc contains an `MaybeUninit<T>`.
-    pub fn new_uninit() -> Self {
-        Arc::new(MaybeUninit::<T>::uninit())
-    }
+    pub fn new_uninit() -> Self { unreachable!() 
+
+}
 
     /// Calls `MaybeUninit::write` on the value contained.
     ///
@@ -466,29 +466,29 @@ impl<T> Arc<MaybeUninit<T>> {
         note = "this function previously was UB and now panics for non-unique `Arc`s. Use `UniqueArc::write` instead."
     )]
     #[track_caller]
-    pub fn write(&mut self, val: T) -> &mut T {
-        UniqueArc::write(must_be_unique(self), val)
-    }
+    pub fn write(&mut self, val: T) -> &mut T { unreachable!() 
+
+}
 
     /// Obtain a mutable pointer to the stored `MaybeUninit<T>`.
-    pub fn as_mut_ptr(&mut self) -> *mut MaybeUninit<T> {
-        unsafe { &mut (*self.ptr()).data }
-    }
+    pub fn as_mut_ptr(&mut self) -> *mut MaybeUninit<T> { unreachable!() 
+
+}
 
     /// # Safety
     ///
     /// Must initialize all fields before calling this function.
     #[inline]
-    pub unsafe fn assume_init(self) -> Arc<T> {
-        Arc::from_raw_inner(ManuallyDrop::new(self).ptr().cast())
-    }
+    pub unsafe fn assume_init(self) -> Arc<T> { unreachable!() 
+
+}
 }
 
 impl<T> Arc<[MaybeUninit<T>]> {
     /// Create an Arc contains an array `[MaybeUninit<T>]` of `len`.
-    pub fn new_uninit_slice(len: usize) -> Self {
-        UniqueArc::new_uninit_slice(len).shareable()
-    }
+    pub fn new_uninit_slice(len: usize) -> Self { unreachable!() 
+
+}
 
     /// Obtain a mutable slice to the stored `[MaybeUninit<T>]`.
     #[deprecated(
@@ -496,17 +496,17 @@ impl<T> Arc<[MaybeUninit<T>]> {
         note = "this function previously was UB and now panics for non-unique `Arc`s. Use `UniqueArc` or `get_mut` instead."
     )]
     #[track_caller]
-    pub fn as_mut_slice(&mut self) -> &mut [MaybeUninit<T>] {
-        must_be_unique(self)
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [MaybeUninit<T>] { unreachable!() 
+
+}
 
     /// # Safety
     ///
     /// Must initialize all fields before calling this function.
     #[inline]
-    pub unsafe fn assume_init(self) -> Arc<[T]> {
-        Arc::from_raw_inner(ManuallyDrop::new(self).ptr() as _)
-    }
+    pub unsafe fn assume_init(self) -> Arc<[T]> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Clone for Arc<T> {
@@ -597,44 +597,44 @@ impl<T: Clone> Arc<T> {
     /// This is useful for implementing copy-on-write schemes where you wish to
     /// avoid copying things if your `Arc` is not shared.
     #[inline]
-    pub fn make_unique(this: &mut Self) -> &mut UniqueArc<T> {
-        if !this.is_unique() {
-            // Another pointer exists; clone
-            *this = Arc::new(T::clone(this));
-        }
+    pub fn make_unique(this: &mut Self) -> &mut UniqueArc<T> { unreachable!() 
 
-        unsafe {
-            // Safety: this is either unique or just created (which is also unique)
-            UniqueArc::from_arc_ref(this)
-        }
-    }
+
+
+
+
+
+
+
+
+}
 
     /// If we have the only reference to `T` then unwrap it. Otherwise, clone `T` and return the clone.
     ///
     /// Assuming `arc_t` is of type `Arc<T>`, this function is functionally equivalent to `(*arc_t).clone()`, but will avoid cloning the inner value where possible.
-    pub fn unwrap_or_clone(this: Arc<T>) -> T {
-        Self::try_unwrap(this).unwrap_or_else(|this| T::clone(&this))
-    }
+    pub fn unwrap_or_clone(this: Arc<T>) -> T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> Arc<T> {
     /// Provides mutable access to the contents _if_ the `Arc` is uniquely owned.
     #[inline]
-    pub fn get_mut(this: &mut Self) -> Option<&mut T> {
-        if this.is_unique() {
-            unsafe {
-                // See make_mut() for documentation of the threadsafety here.
-                Some(&mut (*this.ptr()).data)
-            }
-        } else {
-            None
-        }
-    }
+    pub fn get_mut(this: &mut Self) -> Option<&mut T> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Provides unique access to the arc _if_ the `Arc` is uniquely owned.
-    pub fn get_unique(this: &mut Self) -> Option<&mut UniqueArc<T>> {
-        Self::try_as_unique(this).ok()
-    }
+    pub fn get_unique(this: &mut Self) -> Option<&mut UniqueArc<T>> { unreachable!() 
+
+}
 
     /// Whether or not the `Arc` is uniquely owned (is the refcount 1?).
     pub fn is_unique(&self) -> bool {
@@ -669,25 +669,25 @@ impl<T: ?Sized> Arc<T> {
     ///     4,
     /// );
     /// ```
-    pub fn try_unique(this: Self) -> Result<UniqueArc<T>, Self> {
-        if this.is_unique() {
-            // Safety: The current arc is unique and making a `UniqueArc`
-            //         from it is sound
-            unsafe { Ok(UniqueArc::from_arc(this)) }
-        } else {
-            Err(this)
-        }
-    }
+    pub fn try_unique(this: Self) -> Result<UniqueArc<T>, Self> { unreachable!() 
 
-    pub(crate) fn try_as_unique(this: &mut Self) -> Result<&mut UniqueArc<T>, &mut Self> {
-        if this.is_unique() {
-            // Safety: The current arc is unique and making a `UniqueArc`
-            //         from it is sound
-            unsafe { Ok(UniqueArc::from_arc_ref(this)) }
-        } else {
-            Err(this)
-        }
-    }
+
+
+
+
+
+
+}
+
+    pub(crate) fn try_as_unique(this: &mut Self) -> Result<&mut UniqueArc<T>, &mut Self> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn drop_inner(&mut self) {
         // Because `fetch_sub` is already atomic, we do not need to synchronize
@@ -739,109 +739,109 @@ impl<T: ?Sized> Drop for Arc<T> {
 #[cfg(feature = "unstable_dropck_eyepatch")]
 unsafe impl<#[may_dangle] T: ?Sized> Drop for Arc<T> {
     #[inline]
-    fn drop(&mut self) {
-        self.drop_inner();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + PartialEq> PartialEq for Arc<T> {
-    fn eq(&self, other: &Arc<T>) -> bool {
-        // TODO: pointer equality is incorrect if `T` is not `Eq`.
-        Self::ptr_eq(self, other) || *(*self) == *(*other)
-    }
+    fn eq(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+
+}
 
     #[allow(clippy::partialeq_ne_impl)]
-    fn ne(&self, other: &Arc<T>) -> bool {
-        !Self::ptr_eq(self, other) && *(*self) != *(*other)
-    }
+    fn ne(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + PartialOrd> PartialOrd for Arc<T> {
-    fn partial_cmp(&self, other: &Arc<T>) -> Option<Ordering> {
-        (**self).partial_cmp(&**other)
-    }
+    fn partial_cmp(&self, other: &Arc<T>) -> Option<Ordering> { unreachable!() 
 
-    fn lt(&self, other: &Arc<T>) -> bool {
-        *(*self) < *(*other)
-    }
+}
 
-    fn le(&self, other: &Arc<T>) -> bool {
-        *(*self) <= *(*other)
-    }
+    fn lt(&self, other: &Arc<T>) -> bool { unreachable!() 
 
-    fn gt(&self, other: &Arc<T>) -> bool {
-        *(*self) > *(*other)
-    }
+}
 
-    fn ge(&self, other: &Arc<T>) -> bool {
-        *(*self) >= *(*other)
-    }
+    fn le(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
+
+    fn gt(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
+
+    fn ge(&self, other: &Arc<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Ord> Ord for Arc<T> {
-    fn cmp(&self, other: &Arc<T>) -> Ordering {
-        (**self).cmp(&**other)
-    }
+    fn cmp(&self, other: &Arc<T>) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Eq> Eq for Arc<T> {}
 
 impl<T: ?Sized + fmt::Display> fmt::Display for Arc<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + fmt::Debug> fmt::Debug for Arc<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> fmt::Pointer for Arc<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Pointer::fmt(&self.ptr(), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Default> Default for Arc<T> {
     #[inline]
-    fn default() -> Arc<T> {
-        Arc::new(Default::default())
-    }
+    fn default() -> Arc<T> { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized + Hash> Hash for Arc<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        (**self).hash(state)
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for Arc<T> {
     #[inline]
-    fn from(t: T) -> Self {
-        Arc::new(t)
-    }
+    fn from(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<A> FromIterator<A> for Arc<[A]> {
-    fn from_iter<T: IntoIterator<Item = A>>(iter: T) -> Self {
-        UniqueArc::from_iter(iter).shareable()
-    }
+    fn from_iter<T: IntoIterator<Item = A>>(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> borrow::Borrow<T> for Arc<T> {
     #[inline]
-    fn borrow(&self) -> &T {
-        self
-    }
+    fn borrow(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: ?Sized> AsRef<T> for Arc<T> {
     #[inline]
-    fn as_ref(&self) -> &T {
-        self
-    }
+    fn as_ref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "stable_deref_trait")]
@@ -854,9 +854,9 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Arc<T> {
     fn deserialize<D>(deserializer: D) -> Result<Arc<T>, D::Error>
     where
         D: ::serde::de::Deserializer<'de>,
-    {
-        T::deserialize(deserializer).map(Arc::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -864,9 +864,9 @@ impl<T: Serialize> Serialize for Arc<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: ::serde::ser::Serializer,
-    {
-        (**self).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 // Safety:
@@ -881,33 +881,33 @@ unsafe impl<T, U: ?Sized> unsize::CoerciblePtr<U> for Arc<T> {
     type Pointee = T;
     type Output = Arc<U>;
 
-    fn as_sized_ptr(&mut self) -> *mut T {
-        // Returns a pointer to the complete inner. The unsizing itself won't care about the
-        // pointer value and promises not to offset it.
-        self.p.as_ptr() as *mut T
-    }
+    fn as_sized_ptr(&mut self) -> *mut T { unreachable!() 
 
-    unsafe fn replace_ptr(self, new: *mut U) -> Arc<U> {
-        // Fix the provenance by ensuring that of `self` is used.
-        let inner = ManuallyDrop::new(self);
-        let p = inner.p.as_ptr() as *mut T;
-        // Safety: This points to an ArcInner of the previous self and holds shared ownership since
-        // the old pointer never decremented the reference count. The caller upholds that `new` is
-        // an unsized version of the previous ArcInner. This assumes that unsizing to the fat
-        // pointer tag of an `ArcInner<U>` and `U` is isomorphic under a direct pointer cast since
-        // in reality we unsized *mut T to *mut U at the address of the ArcInner. This is the case
-        // for all currently envisioned unsized types where the tag of T and ArcInner<T> are simply
-        // the same.
-        Arc::from_raw_inner(p.replace_ptr(new) as *mut ArcInner<U>)
-    }
+
+
+}
+
+    unsafe fn replace_ptr(self, new: *mut U) -> Arc<U> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[track_caller]
-fn must_be_unique<T: ?Sized>(arc: &mut Arc<T>) -> &mut UniqueArc<T> {
-    match Arc::try_as_unique(arc) {
-        Ok(unique) => unique,
-        Err(this) => panic!("`Arc` must be unique in order for this operation to be safe, there are currently {} copies", Arc::count(this)),
-    }
+fn must_be_unique<T: ?Sized>(arc: &mut Arc<T>) -> &mut UniqueArc<T> { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

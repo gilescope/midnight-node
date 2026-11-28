@@ -29,21 +29,21 @@ use arbitrary::Arbitrary;
 struct ArrayVecWrapper<const N: usize>(ArrayVec<u8, N>);
 
 impl<const N: usize> Output for ArrayVecWrapper<N> {
-	fn write(&mut self, bytes: &[u8]) {
-		let old_len = self.0.len();
-		let new_len = old_len + bytes.len();
+	fn write(&mut self, bytes: &[u8]) { unreachable!() 
 
-		assert!(new_len <= self.0.capacity());
-		unsafe {
-			self.0.set_len(new_len);
-		}
 
-		self.0[old_len..new_len].copy_from_slice(bytes);
-	}
 
-	fn push_byte(&mut self, byte: u8) {
-		self.0.push(byte);
-	}
+
+
+
+
+
+
+}
+
+	fn push_byte(&mut self, byte: u8) { unreachable!() 
+
+}
 }
 
 /// Something that can return the compact encoded length for a given value.
@@ -58,15 +58,15 @@ pub trait CompactLen<T> {
 pub struct Compact<T>(pub T);
 
 impl<T> From<T> for Compact<T> {
-	fn from(x: T) -> Compact<T> {
-		Compact(x)
-	}
+	fn from(x: T) -> Compact<T> { unreachable!() 
+
+}
 }
 
 impl<'a, T: Copy> From<&'a T> for Compact<T> {
-	fn from(x: &'a T) -> Compact<T> {
-		Compact(*x)
-	}
+	fn from(x: &'a T) -> Compact<T> { unreachable!() 
+
+}
 }
 
 /// Allow foreign structs to be wrap in Compact
@@ -87,21 +87,21 @@ impl<T> Encode for Compact<T>
 where
 	for<'a> CompactRef<'a, T>: Encode,
 {
-	fn size_hint(&self) -> usize {
-		CompactRef(&self.0).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		CompactRef(&self.0).encode_to(dest)
-	}
+}
 
-	fn encode(&self) -> Vec<u8> {
-		CompactRef(&self.0).encode()
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		CompactRef(&self.0).using_encoded(f)
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl<T> EncodeLike for CompactRef<'_, T>
@@ -116,21 +116,21 @@ where
 	T: CompactAs,
 	for<'b> CompactRef<'b, T::As>: Encode,
 {
-	fn size_hint(&self) -> usize {
-		CompactRef(self.0.encode_as()).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<Out: Output + ?Sized>(&self, dest: &mut Out) {
-		CompactRef(self.0.encode_as()).encode_to(dest)
-	}
+}
 
-	fn encode(&self) -> Vec<u8> {
-		CompactRef(self.0.encode_as()).encode()
-	}
+	fn encode_to<Out: Output + ?Sized>(&self, dest: &mut Out) { unreachable!() 
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		CompactRef(self.0.encode_as()).using_encoded(f)
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl<T> Decode for Compact<T>
@@ -138,10 +138,10 @@ where
 	T: CompactAs,
 	Compact<T::As>: Decode,
 {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		let as_ = Compact::<T::As>::decode(input)?;
-		Ok(Compact(<T as CompactAs>::decode_from(as_.0)?))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+}
 }
 
 impl<T> DecodeWithMemTracking for Compact<T>
@@ -168,18 +168,18 @@ impl_from_compact! { (), u8, u16, u32, u64, u128 }
 pub struct CompactRef<'a, T>(pub &'a T);
 
 impl<'a, T> From<&'a T> for CompactRef<'a, T> {
-	fn from(x: &'a T) -> Self {
-		CompactRef(x)
-	}
+	fn from(x: &'a T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> core::fmt::Debug for Compact<T>
 where
 	T: core::fmt::Debug,
 {
-	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-		self.0.fmt(f)
-	}
+	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -190,9 +190,9 @@ where
 	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer,
-	{
-		T::serialize(&self.0, serializer)
-	}
+	{ unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -203,9 +203,9 @@ where
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>,
-	{
-		T::deserialize(deserializer).map(Compact)
-	}
+	{ unreachable!() 
+
+}
 }
 
 /// Trait that tells you if a given type can be encoded/decoded in a compact way.
@@ -231,13 +231,13 @@ where
 impl Encode for CompactRef<'_, ()> {
 	fn encode_to<W: Output + ?Sized>(&self, _dest: &mut W) {}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		f(&[])
-	}
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
 
-	fn encode(&self) -> Vec<u8> {
-		Vec::new()
-	}
+}
+
+	fn encode(&self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 struct WrappedPrimitive<T>(T);
@@ -246,216 +246,216 @@ impl<T> CompactLen<T> for WrappedPrimitive<T>
 where
 	T: Copy + Into<u64>,
 {
-	fn compact_len(val: &T) -> usize {
-		let x = (*val).into();
-		1 + if x == 0 {
-			0
-		} else {
-			(0..8)
-				.find(|l| 2_u64.pow(7 * l) <= x && x < 2_u64.pow(7 * (l + 1)))
-				.unwrap_or(8)
-		} as usize
-	}
+	fn compact_len(val: &T) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Encode for WrappedPrimitive<T>
 where
 	T: Copy + Into<u64>,
 {
-	fn size_hint(&self) -> usize {
-		Self::compact_len(&self.0)
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		let x = self.0.into();
-		if x == 0 {
-			dest.push_byte(0);
-		} else if let Some(l) = (0..8).find(|l| 2_u64.pow(7 * l) <= x && x < 2_u64.pow(7 * (l + 1)))
-		{
-			dest.push_byte((2_u64.pow(8) - 2_u64.pow(8 - l) + (x / 2_u64.pow(8 * l))) as u8);
-			dest.write(&(x % 2_u64.pow(8 * l)).to_le_bytes()[..l as usize]);
-		} else {
-			dest.push_byte((2_u64.pow(8) - 1) as u8);
-			dest.write(&x.to_le_bytes());
-		}
-	}
+}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		let mut r = ArrayVecWrapper(ArrayVec::<u8, 9>::new());
-		self.encode_to(&mut r);
-		f(&r.0)
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+
+
+}
 }
 
 impl<T> Decode for WrappedPrimitive<T>
 where
 	T: Copy + TryFrom<u64>,
 {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		const OUT_OF_RANGE: &str = "Out of range";
-		let v = match input.read_byte()? {
-			0 => 0,
-			0xff => u64::decode(input)?,
-			b => {
-				let l = (0..8).find(|&i| (b & (0b1000_0000 >> i)) == 0).unwrap();
-				let mut buf = [0u8; 8];
-				input.read(&mut buf[..l])?;
-				let rem = (b & ((1 << (7 - l)) - 1)) as u64;
-				u64::from_le_bytes(buf) + (rem << (8 * l))
-			},
-		};
-		let v = T::try_from(v).map_err(|_| Error::from(OUT_OF_RANGE))?;
-		Ok(Self(v))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for CompactRef<'_, u8> {
-	fn size_hint(&self) -> usize {
-		WrappedPrimitive(*self.0).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		WrappedPrimitive(*self.0).encode_to(dest)
-	}
+}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		WrappedPrimitive(*self.0).using_encoded(f)
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl CompactLen<u8> for Compact<u8> {
-	fn compact_len(val: &u8) -> usize {
-		WrappedPrimitive::<u8>::compact_len(val)
-	}
+	fn compact_len(val: &u8) -> usize { unreachable!() 
+
+}
 }
 
 impl Encode for CompactRef<'_, u16> {
-	fn size_hint(&self) -> usize {
-		WrappedPrimitive(*self.0).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		WrappedPrimitive(*self.0).encode_to(dest)
-	}
+}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		WrappedPrimitive(*self.0).using_encoded(f)
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl CompactLen<u16> for Compact<u16> {
-	fn compact_len(val: &u16) -> usize {
-		WrappedPrimitive::<u16>::compact_len(val)
-	}
+	fn compact_len(val: &u16) -> usize { unreachable!() 
+
+}
 }
 
 impl Encode for CompactRef<'_, u32> {
-	fn size_hint(&self) -> usize {
-		WrappedPrimitive(*self.0).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		WrappedPrimitive(*self.0).encode_to(dest)
-	}
+}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		WrappedPrimitive(*self.0).using_encoded(f)
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl CompactLen<u32> for Compact<u32> {
-	fn compact_len(val: &u32) -> usize {
-		WrappedPrimitive::<u32>::compact_len(val)
-	}
+	fn compact_len(val: &u32) -> usize { unreachable!() 
+
+}
 }
 
 impl Encode for CompactRef<'_, u64> {
-	fn size_hint(&self) -> usize {
-		WrappedPrimitive(*self.0).size_hint()
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		WrappedPrimitive(*self.0).encode_to(dest)
-	}
+}
 
-	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R {
-		WrappedPrimitive(*self.0).using_encoded(f)
-	}
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+}
+
+	fn using_encoded<R, F: FnOnce(&[u8]) -> R>(&self, f: F) -> R { unreachable!() 
+
+}
 }
 
 impl CompactLen<u64> for Compact<u64> {
-	fn compact_len(val: &u64) -> usize {
-		WrappedPrimitive::<u64>::compact_len(val)
-	}
+	fn compact_len(val: &u64) -> usize { unreachable!() 
+
+}
 }
 
 impl Encode for CompactRef<'_, u128> {
-	fn size_hint(&self) -> usize {
-		Compact::<u128>::compact_len(self.0)
-	}
+	fn size_hint(&self) -> usize { unreachable!() 
 
-	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) {
-		let l = (*self.0 & u64::MAX as u128) as u64;
-		let h = (*self.0 >> 64) as u64;
-		WrappedPrimitive::<u64>::encode_to(&WrappedPrimitive(l), dest);
-		WrappedPrimitive::<u64>::encode_to(&WrappedPrimitive(h), dest);
-	}
+}
+
+	fn encode_to<W: Output + ?Sized>(&self, dest: &mut W) { unreachable!() 
+
+
+
+
+}
 }
 
 impl CompactLen<u128> for Compact<u128> {
-	fn compact_len(val: &u128) -> usize {
-		let l = (*val & u64::MAX as u128) as u64;
-		let h = (*val >> 64) as u64;
-		Compact::compact_len(&l) + Compact::compact_len(&h)
-	}
+	fn compact_len(val: &u128) -> usize { unreachable!() 
+
+
+
+}
 }
 
 impl Decode for Compact<()> {
-	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> {
-		Ok(Compact(()))
-	}
+	fn decode<I: Input>(_input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<()> {}
 
 impl Decode for Compact<u8> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		WrappedPrimitive::<u8>::decode(input).map(|w| Compact(w.0))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<u8> {}
 
 impl Decode for Compact<u16> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		WrappedPrimitive::<u16>::decode(input).map(|w| Compact(w.0))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<u16> {}
 
 impl Decode for Compact<u32> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		WrappedPrimitive::<u32>::decode(input).map(|w| Compact(w.0))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<u32> {}
 
 impl Decode for Compact<u64> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		WrappedPrimitive::<u64>::decode(input).map(|w| Compact(w.0))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<u64> {}
 
 impl Decode for Compact<u128> {
-	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> {
-		let l = WrappedPrimitive::<u64>::decode(input).map(|w| Compact(w.0))?.0;
-		let h = WrappedPrimitive::<u64>::decode(input).map(|w| Compact(w.0))?.0;
-		Ok(Compact((h as u128) << 64 | l as u128))
-	}
+	fn decode<I: Input>(input: &mut I) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 }
 
 impl DecodeWithMemTracking for Compact<u128> {}

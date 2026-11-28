@@ -21,9 +21,9 @@ pub type SecretKeyBytes = [u8; SECRET_KEY_LENGTH];
 pub struct PublicKey(pub [u8; 65]);
 
 impl AsRef<[u8]> for PublicKey {
-    fn as_ref(&self) -> &[u8] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /// An ethereum keypair implementation.
@@ -31,9 +31,9 @@ impl AsRef<[u8]> for PublicKey {
 pub struct Keypair(ecdsa::Keypair);
 
 impl From<ecdsa::Keypair> for Keypair {
-    fn from(kp: ecdsa::Keypair) -> Self {
-        Self(kp)
-    }
+    fn from(kp: ecdsa::Keypair) -> Self { unreachable!() 
+
+}
 }
 
 impl Keypair {
@@ -59,65 +59,65 @@ impl Keypair {
         mnemonic: &bip39::Mnemonic,
         password: Option<&str>,
         derivation_path: DerivationPath,
-    ) -> Result<Self, Error> {
-        // `to_seed` isn't available unless std is enabled in bip39.
-        #[cfg(feature = "std")]
-        let seed = mnemonic.to_seed(password.unwrap_or(""));
-        #[cfg(not(feature = "std"))]
-        let seed = mnemonic.to_seed_normalized(password.unwrap_or(""));
+    ) -> Result<Self, Error> { unreachable!() 
 
-        // TODO: Currently, we use bip32 to derive private keys which under the hood uses
-        // the Rust k256 crate. We _also_ use the secp256k1 crate (which is very similar).
-        // It'd be great if we could 100% use just one of the two crypto libs. bip32 has
-        // a feature flag to use secp256k1, but it's unfortunately a different version (older)
-        // than ours.
-        let private = bip32::XPrv::derive_from_path(seed, &derivation_path.inner)
-            .map_err(|_| Error::DeriveFromPath)?;
 
-        Keypair::from_secret_key(private.to_bytes())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Turn a 16, 32 or 64 byte seed into a keypair.
     ///
     /// # Warning
     ///
     /// This will only be secure if the seed is secure!
-    pub fn from_seed(seed: &[u8]) -> Result<Self, Error> {
-        let private = bip32::XPrv::new(seed).map_err(|_| Error::InvalidSeed)?;
-        Keypair::from_secret_key(private.to_bytes())
-    }
+    pub fn from_seed(seed: &[u8]) -> Result<Self, Error> { unreachable!() 
+
+
+}
 
     /// Turn a 32 byte secret key into a keypair.
     ///
     /// # Warning
     ///
     /// This will only be secure if the secret key is secure!
-    pub fn from_secret_key(secret_key: SecretKeyBytes) -> Result<Self, Error> {
-        ecdsa::Keypair::from_secret_key(secret_key)
-            .map(Self)
-            .map_err(|_| Error::InvalidSeed)
-    }
+    pub fn from_secret_key(secret_key: SecretKeyBytes) -> Result<Self, Error> { unreachable!() 
+
+
+
+}
 
     /// Obtain the [`ecdsa::SecretKeyBytes`] of this keypair.
-    pub fn secret_key(&self) -> SecretKeyBytes {
-        self.0.secret_key()
-    }
+    pub fn secret_key(&self) -> SecretKeyBytes { unreachable!() 
+
+}
 
     /// Obtain the [`eth::PublicKey`] of this keypair.
-    pub fn public_key(&self) -> PublicKey {
-        let uncompressed = self.0.0.public_key().serialize_uncompressed();
-        PublicKey(uncompressed)
-    }
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
+
+
+}
 
     /// Signs an arbitrary message payload.
-    pub fn sign(&self, signer_payload: &[u8]) -> Signature {
-        self.sign_prehashed(&keccak(signer_payload).0)
-    }
+    pub fn sign(&self, signer_payload: &[u8]) -> Signature { unreachable!() 
+
+}
 
     /// Signs a pre-hashed message.
-    pub fn sign_prehashed(&self, message_hash: &[u8; 32]) -> Signature {
-        Signature(self.0.sign_prehashed(message_hash).0)
-    }
+    pub fn sign_prehashed(&self, message_hash: &[u8; 32]) -> Signature { unreachable!() 
+
+}
 }
 /// A derivation path. This can be parsed from a valid derivation path string like
 /// `"m/44'/60'/0'/0/0"`, or we can construct one using the helpers [`DerivationPath::empty()`]
@@ -129,38 +129,38 @@ pub struct DerivationPath {
 
 impl DerivationPath {
     /// An empty derivation path (in other words, just use the master-key as is).
-    pub fn empty() -> Self {
-        let inner = bip32::DerivationPath::from_str("m").unwrap();
-        DerivationPath { inner }
-    }
+    pub fn empty() -> Self { unreachable!() 
+
+
+}
 
     /// A BIP44 Ethereum compatible derivation using the path "m/44'/60'/account'/0/address_index".
     ///
     /// # Panics
     ///
     /// Panics if the `account` or `address_index` provided are >= 2^31.
-    pub fn eth(account: u32, address_index: u32) -> Self {
-        assert!(
-            account < bip32::ChildNumber::HARDENED_FLAG,
-            "account must be less than 2^31"
-        );
-        assert!(
-            address_index < bip32::ChildNumber::HARDENED_FLAG,
-            "address_index must be less than 2^31"
-        );
+    pub fn eth(account: u32, address_index: u32) -> Self { unreachable!() 
 
-        let derivation_string = format!("m/44'/60'/{account}'/0/{address_index}");
-        let inner = bip32::DerivationPath::from_str(&derivation_string).unwrap();
-        DerivationPath { inner }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for DerivationPath {
     type Err = Error;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let inner = bip32::DerivationPath::from_str(s).map_err(|_| Error::DeriveFromPath)?;
-        Ok(DerivationPath { inner })
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+}
 }
 
 /// A signature generated by [`Keypair::sign()`].
@@ -168,9 +168,9 @@ impl FromStr for DerivationPath {
 pub struct Signature(pub [u8; 65]);
 
 impl AsRef<[u8; 65]> for Signature {
-    fn as_ref(&self) -> &[u8; 65] {
-        &self.0
-    }
+    fn as_ref(&self) -> &[u8; 65] { unreachable!() 
+
+}
 }
 
 /// Verify that some signature for a message was created by the owner of the [`PublicKey`].
@@ -185,20 +185,20 @@ impl AsRef<[u8; 65]> for Signature {
 /// let public_key = keypair.public_key();
 /// assert!(eth::verify(&signature, message, &public_key));
 /// ```
-pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool {
-    let message_hash = keccak(message.as_ref());
-    let wrapped =
-        Message::from_digest_slice(message_hash.as_bytes()).expect("Message is 32 bytes; qed");
-    let Ok(signature) = secp256k1::ecdsa::Signature::from_compact(&sig.as_ref()[..64]) else {
-        return false;
-    };
-    let Ok(pk) = secp256k1::PublicKey::from_slice(&pubkey.0) else {
-        return false;
-    };
+pub fn verify<M: AsRef<[u8]>>(sig: &Signature, message: M, pubkey: &PublicKey) -> bool { unreachable!() 
 
-    secp256k1::Secp256k1::verification_only()
-        .verify_ecdsa(&wrapped, &signature, &pk)
-        .is_ok()
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// An error handed back if creating a keypair fails.
@@ -315,15 +315,15 @@ mod subxt_compat {
     use subxt::utils::eth::AccountId20;
 
     impl From<Signature> for subxt::utils::eth::Signature {
-        fn from(value: Signature) -> Self {
-            subxt::utils::eth::Signature(value.0)
-        }
+        fn from(value: Signature) -> Self { unreachable!() 
+
+}
     }
 
     impl From<subxt::utils::eth::Signature> for Signature {
-        fn from(value: subxt::utils::eth::Signature) -> Self {
-            Signature(value.0)
-        }
+        fn from(value: subxt::utils::eth::Signature) -> Self { unreachable!() 
+
+}
     }
 
     impl<T: Config> SignerT<T> for Keypair
@@ -332,42 +332,42 @@ mod subxt_compat {
         T::Address: From<PublicKey>,
         T::Signature: From<Signature>,
     {
-        fn account_id(&self) -> T::AccountId {
-            self.public_key().into()
-        }
+        fn account_id(&self) -> T::AccountId { unreachable!() 
 
-        fn sign(&self, signer_payload: &[u8]) -> T::Signature {
-            self.sign(signer_payload).into()
-        }
+}
+
+        fn sign(&self, signer_payload: &[u8]) -> T::Signature { unreachable!() 
+
+}
     }
 
     impl PublicKey {
         /// Obtains the public address of the account by taking the last 20 bytes
         /// of the Keccak-256 hash of the public key.
-        pub fn to_account_id(&self) -> AccountId20 {
-            let hash = keccak(&self.0[1..]).0;
-            let hash20 = hash[12..].try_into().expect("should be 20 bytes");
-            AccountId20(hash20)
-        }
+        pub fn to_account_id(&self) -> AccountId20 { unreachable!() 
+
+
+
+}
         /// A shortcut to obtain a [`MultiAddress`] from a [`PublicKey`].
         /// We often want this type, and using this method avoids any
         /// ambiguous type resolution issues.
-        pub fn to_address<T>(self) -> MultiAddress<AccountId20, T> {
-            MultiAddress::Address20(self.to_account_id().0)
-        }
+        pub fn to_address<T>(self) -> MultiAddress<AccountId20, T> { unreachable!() 
+
+}
     }
 
     impl From<PublicKey> for AccountId20 {
-        fn from(value: PublicKey) -> Self {
-            value.to_account_id()
-        }
+        fn from(value: PublicKey) -> Self { unreachable!() 
+
+}
     }
 
     impl<T> From<PublicKey> for MultiAddress<AccountId20, T> {
-        fn from(value: PublicKey) -> Self {
-            let address: AccountId20 = value.into();
-            MultiAddress::Address20(address.0)
-        }
+        fn from(value: PublicKey) -> Self { unreachable!() 
+
+
+}
     }
 }
 

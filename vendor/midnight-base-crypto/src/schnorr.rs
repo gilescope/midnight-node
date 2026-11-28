@@ -98,18 +98,18 @@ simple_arbitrary!(VerifyingKey);
 serialize::randomised_serialization_test!(VerifyingKey);
 
 impl Distribution<VerifyingKey> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> VerifyingKey {
-        SigningKey::sample(OsRng).verifying_key()
-    }
+    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> VerifyingKey { unreachable!() 
+
+}
 }
 
 impl Tagged for VerifyingKey {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("signature-verifying-key[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "signature-verifying-key[v1]".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(VerifyingKey);
 
@@ -153,12 +153,12 @@ impl VerifyingKey {
 pub struct SigningKey(schnorr::SigningKey);
 
 impl Tagged for SigningKey {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("signing-key[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "signing-key[v1]".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(SigningKey);
 
@@ -188,9 +188,9 @@ impl SigningKey {
 }
 
 impl Debug for SigningKey {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "<secret key>")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Serializable for SigningKey {
@@ -245,21 +245,21 @@ simple_arbitrary!(Signature);
 serialize::randomised_serialization_test!(Signature);
 
 impl Distribution<Signature> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Signature {
-        let signing_key = SigningKey::sample(OsRng);
-        let mut message = Vec::with_bounded_capacity(32);
-        rng.fill_bytes(&mut message);
-        signing_key.sign(&mut OsRng, &message)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Signature { unreachable!() 
+
+
+
+
+}
 }
 
 impl Tagged for Signature {
     fn tag() -> Cow<'static, str> {
         Cow::Borrowed("signature[v1]")
     }
-    fn tag_unique_factor() -> String {
-        "signature[v1]".into()
-    }
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Signature);
 
@@ -268,9 +268,9 @@ impl Serializable for Signature {
         writer.write_all(&self.0.to_bytes())
     }
 
-    fn serialized_size(&self) -> usize {
-        schnorr::Signature::BYTE_SIZE
-    }
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Deserializable for Signature {

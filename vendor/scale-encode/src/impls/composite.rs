@@ -58,9 +58,9 @@ impl<'a, R> Clone for CompositeField<'a, R> {
     }
 }
 impl<'a, R> core::fmt::Debug for CompositeField<'a, R> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.write_str("CompositeField")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: TypeResolver> CompositeField<'a, R> {
@@ -152,11 +152,11 @@ where
         &self,
         type_id: R::TypeId,
         types: &R,
-    ) -> Result<Vec<u8>, Error> {
-        let mut out = Vec::new();
-        self.encode_composite_as_type_to(type_id, types, &mut out)?;
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Encode this composite value as the provided type to the output bytes.
     pub fn encode_composite_as_type_to(
@@ -242,11 +242,11 @@ where
         &self,
         fields: &mut dyn FieldIter<'_, R::TypeId>,
         types: &R,
-    ) -> Result<Vec<u8>, Error> {
-        let mut out = Vec::new();
-        self.encode_composite_fields_to(fields, types, &mut out)?;
-        Ok(out)
-    }
+    ) -> Result<Vec<u8>, Error> { unreachable!() 
+
+
+
+}
 
     /// Encode the composite fields as the provided field description to the output bytes
     pub fn encode_composite_fields_to(

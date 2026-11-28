@@ -38,21 +38,21 @@ impl ShouldExecute for TakeWeightCredit {
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin,
-			?instructions,
-			?max_weight,
-			?properties,
-			"TakeWeightCredit"
-		);
-		properties.weight_credit = properties
-			.weight_credit
-			.checked_sub(&max_weight)
-			.ok_or(ProcessMessageError::Overweight(max_weight))?;
-		Ok(())
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 const MAX_ASSETS_FOR_BUY_EXECUTION: usize = 2;
@@ -70,57 +70,57 @@ impl<T: Contains<Location>> ShouldExecute for AllowTopLevelPaidExecutionFrom<T> 
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin,
-			?instructions,
-			?max_weight,
-			?properties,
-			"AllowTopLevelPaidExecutionFrom",
-		);
+	) -> Result<(), ProcessMessageError> { unreachable!() 
 
-		ensure!(T::contains(origin), ProcessMessageError::Unsupported);
-		// We will read up to 5 instructions. This allows up to 3 `ClearOrigin` instructions. We
-		// allow for more than one since anything beyond the first is a no-op and it's conceivable
-		// that composition of operations might result in more than one being appended.
-		let end = instructions.len().min(5);
-		instructions[..end]
-			.matcher()
-			.match_next_inst(|inst| match inst {
-				WithdrawAsset(ref assets) |
-				ReceiveTeleportedAsset(ref assets) |
-				ReserveAssetDeposited(ref assets) |
-				ClaimAsset { ref assets, .. } => {
-					if assets.len() <= MAX_ASSETS_FOR_BUY_EXECUTION {
-						Ok(())
-					} else {
-						Err(ProcessMessageError::BadFormat)
-					}
-				},
-				_ => Err(ProcessMessageError::BadFormat),
-			})?
-			.skip_inst_while(|inst| {
-				matches!(inst, ClearOrigin | AliasOrigin(..)) ||
-					matches!(inst, DescendOrigin(child) if child != &Here) ||
-					matches!(inst, SetHints { .. })
-			})?
-			.match_next_inst(|inst| match inst {
-				BuyExecution { weight_limit: Limited(ref mut weight), .. }
-					if weight.all_gte(max_weight) =>
-				{
-					*weight = max_weight;
-					Ok(())
-				},
-				BuyExecution { ref mut weight_limit, .. } if weight_limit == &Unlimited => {
-					*weight_limit = Limited(max_weight);
-					Ok(())
-				},
-				PayFees { .. } => Ok(()),
-				_ => Err(ProcessMessageError::Overweight(max_weight)),
-			})?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A derivative barrier, which scans the first `MaxPrefixes` instructions for origin-alterers and
@@ -179,51 +179,51 @@ impl<InnerBarrier: ShouldExecute, LocalUniversal: Get<InteriorLocation>, MaxPref
 		instructions: &mut [Instruction<Call>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin,
-			?instructions,
-			?max_weight,
-			?properties,
-			"WithComputedOrigin"
-		);
-		let mut actual_origin = origin.clone();
-		let skipped = Cell::new(0usize);
-		// NOTE: We do not check the validity of `UniversalOrigin` here, meaning that a malicious
-		// origin could place a `UniversalOrigin` in order to spoof some location which gets free
-		// execution. This technical could get it past the barrier condition, but the execution
-		// would instantly fail since the first instruction would cause an error with the
-		// invalid UniversalOrigin.
-		instructions.matcher().match_next_inst_while(
-			|_| skipped.get() < MaxPrefixes::get() as usize,
-			|inst| {
-				match inst {
-					UniversalOrigin(new_global) => {
-						// Note the origin is *relative to local consensus*! So we need to escape
-						// local consensus with the `parents` before diving in into the
-						// `universal_location`.
-						actual_origin =
-							Junctions::from([*new_global]).relative_to(&LocalUniversal::get());
-					},
-					DescendOrigin(j) => {
-						let Ok(_) = actual_origin.append_with(j.clone()) else {
-							return Err(ProcessMessageError::Unsupported);
-						};
-					},
-					_ => return Ok(ControlFlow::Break(())),
-				};
-				skipped.set(skipped.get() + 1);
-				Ok(ControlFlow::Continue(()))
-			},
-		)?;
-		InnerBarrier::should_execute(
-			&actual_origin,
-			&mut instructions[skipped.get()..],
-			max_weight,
-			properties,
-		)
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Sets the message ID to `t` using a `SetTopic(t)` in the last position if present.
@@ -239,23 +239,23 @@ impl<InnerBarrier: ShouldExecute> ShouldExecute for TrailingSetTopicAsId<InnerBa
 		instructions: &mut [Instruction<Call>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin,
-			?instructions,
-			?max_weight,
-			?properties,
-			"TrailingSetTopicAsId"
-		);
-		let until = if let Some(SetTopic(t)) = instructions.last() {
-			properties.message_id = Some(*t);
-			instructions.len() - 1
-		} else {
-			instructions.len()
-		};
-		InnerBarrier::should_execute(&origin, &mut instructions[..until], max_weight, properties)
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Barrier condition that allows for a `SuspensionChecker` that controls whether or not the XCM
@@ -271,13 +271,13 @@ where
 		instructions: &mut [Instruction<Call>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		if SuspensionChecker::is_suspended(origin, instructions, max_weight, properties) {
-			Err(ProcessMessageError::Yield)
-		} else {
-			Inner::should_execute(origin, instructions, max_weight, properties)
-		}
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Allows execution from any origin that is contained in `T` (i.e. `T::Contains(origin)`).
@@ -291,15 +291,15 @@ impl<T: Contains<Location>> ShouldExecute for AllowUnpaidExecutionFrom<T> {
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin, ?instructions, ?max_weight, ?properties,
-			"AllowUnpaidExecutionFrom"
-		);
-		ensure!(T::contains(origin), ProcessMessageError::Unsupported);
-		Ok(())
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Allows execution from any origin that is contained in `T` (i.e. `T::Contains(origin)`) if the
@@ -334,90 +334,90 @@ impl<T: Contains<Location>, Aliasers: ContainsPair<Location, Location>> ShouldEx
 		instructions: &mut [Instruction<Call>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin, ?instructions, ?max_weight, ?properties,
-			"AllowExplicitUnpaidExecutionFrom",
-		);
-		// We will read up to 5 instructions before `UnpaidExecution`.
-		// This allows up to 3 asset transfer instructions, thus covering all possible transfer
-		// types, followed by a potential origin altering instruction, and a potential `SetHints`.
-		let mut actual_origin = origin.clone();
-		let processed = Cell::new(0usize);
-		let instructions_to_process = 5;
-		instructions
-			.matcher()
-			// We skip set hints and all types of asset transfer instructions.
-			.match_next_inst_while(
-				|inst| {
-					processed.get() < instructions_to_process &&
-						matches!(
-							inst,
-							ReceiveTeleportedAsset(_) |
-								ReserveAssetDeposited(_) | WithdrawAsset(_) |
-								SetHints { .. }
-						)
-				},
-				|_| {
-					processed.set(processed.get() + 1);
-					Ok(ControlFlow::Continue(()))
-				},
-			)?
-			// Then we go through all origin altering instructions and we
-			// alter the original origin.
-			.match_next_inst_while(
-				|_| processed.get() < instructions_to_process,
-				|inst| {
-					match inst {
-						ClearOrigin => {
-							// We don't support the `ClearOrigin` instruction since we always need
-							// to know the origin to know if it's allowed unpaid execution.
-							return Err(ProcessMessageError::Unsupported);
-						},
-						AliasOrigin(target) => {
-							if Aliasers::contains(&actual_origin, &target) {
-								actual_origin = target.clone();
-							} else {
-								return Err(ProcessMessageError::Unsupported);
-							}
-						},
-						DescendOrigin(child) if child != &Here => {
-							let Ok(_) = actual_origin.append_with(child.clone()) else {
-								return Err(ProcessMessageError::Unsupported);
-							};
-						},
-						_ => return Ok(ControlFlow::Break(())),
-					};
-					processed.set(processed.get() + 1);
-					Ok(ControlFlow::Continue(()))
-				},
-			)?
-			// We finally match on the required `UnpaidExecution` instruction.
-			.match_next_inst(|inst| match inst {
-				UnpaidExecution { weight_limit: Limited(m), .. } if m.all_gte(max_weight) => Ok(()),
-				UnpaidExecution { weight_limit: Unlimited, .. } => Ok(()),
-				_ => Err(ProcessMessageError::Overweight(max_weight)),
-			})?;
+	) -> Result<(), ProcessMessageError> { unreachable!() 
 
-		// After processing all the instructions, `actual_origin` was modified and we
-		// check if it's allowed to have unpaid execution.
-		ensure!(T::contains(&actual_origin), ProcessMessageError::Unsupported);
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Allows a message only if it is from a system-level child parachain.
 pub struct IsChildSystemParachain<ParaId>(PhantomData<ParaId>);
 impl<ParaId: IsSystem + From<u32>> Contains<Location> for IsChildSystemParachain<ParaId> {
-	fn contains(l: &Location) -> bool {
-		matches!(
-			l.interior().as_slice(),
-			[Junction::Parachain(id)]
-				if ParaId::from(*id).is_system() && l.parent_count() == 0,
-		)
-	}
+	fn contains(l: &Location) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Matches if the given location is a system-level sibling parachain.
@@ -425,22 +425,22 @@ pub struct IsSiblingSystemParachain<ParaId, SelfParaId>(PhantomData<(ParaId, Sel
 impl<ParaId: IsSystem + From<u32> + Eq, SelfParaId: Get<ParaId>> Contains<Location>
 	for IsSiblingSystemParachain<ParaId, SelfParaId>
 {
-	fn contains(l: &Location) -> bool {
-		matches!(
-			l.unpack(),
-			(1, [Junction::Parachain(id)])
-				if SelfParaId::get() != ParaId::from(*id) && ParaId::from(*id).is_system(),
-		)
-	}
+	fn contains(l: &Location) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Matches if the given location contains only the specified amount of parents and no interior
 /// junctions.
 pub struct IsParentsOnly<Count>(PhantomData<Count>);
 impl<Count: Get<u8>> Contains<Location> for IsParentsOnly<Count> {
-	fn contains(t: &Location) -> bool {
-		t.contains_parents_only(Count::get())
-	}
+	fn contains(t: &Location) -> bool { unreachable!() 
+
+}
 }
 
 /// Allows only messages if the generic `ResponseHandler` expects them via `expecting_response`.
@@ -451,25 +451,25 @@ impl<ResponseHandler: OnResponse> ShouldExecute for AllowKnownQueryResponses<Res
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin, ?instructions, ?max_weight, ?properties,
-			"AllowKnownQueryResponses"
-		);
-		instructions
-			.matcher()
-			.assert_remaining_insts(1)?
-			.match_next_inst(|inst| match inst {
-				QueryResponse { query_id, querier, .. }
-					if ResponseHandler::expecting_response(origin, *query_id, querier.as_ref()) =>
-				{
-					Ok(())
-				},
-				_ => Err(ProcessMessageError::BadFormat),
-			})?;
-		Ok(())
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Allows execution from `origin` if it is just a straight `SubscribeVersion` or
@@ -481,22 +481,22 @@ impl<T: Contains<Location>> ShouldExecute for AllowSubscriptionsFrom<T> {
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin, ?instructions, ?max_weight, ?properties,
-			"AllowSubscriptionsFrom",
-		);
-		ensure!(T::contains(origin), ProcessMessageError::Unsupported);
-		instructions
-			.matcher()
-			.assert_remaining_insts(1)?
-			.match_next_inst(|inst| match inst {
-				SubscribeVersion { .. } | UnsubscribeVersion => Ok(()),
-				_ => Err(ProcessMessageError::BadFormat),
-			})?;
-		Ok(())
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Allows execution for the Relay Chain origin (represented as `Location::parent()`) if it is just
@@ -512,26 +512,26 @@ impl ShouldExecute for AllowHrmpNotificationsFromRelayChain {
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		tracing::trace!(
-			target: "xcm::barriers",
-			?origin, ?instructions, ?max_weight, ?properties,
-			"AllowHrmpNotificationsFromRelayChain"
-		);
-		// accept only the Relay Chain
-		ensure!(matches!(origin.unpack(), (1, [])), ProcessMessageError::Unsupported);
-		// accept only HRMP notifications and nothing else
-		instructions
-			.matcher()
-			.assert_remaining_insts(1)?
-			.match_next_inst(|inst| match inst {
-				HrmpNewChannelOpenRequest { .. } |
-				HrmpChannelAccepted { .. } |
-				HrmpChannelClosing { .. } => Ok(()),
-				_ => Err(ProcessMessageError::BadFormat),
-			})?;
-		Ok(())
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Deny executing the XCM if it matches any of the Deny filter regardless of anything else.
@@ -551,10 +551,10 @@ where
 		message: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		Deny::deny_execution(origin, message, max_weight, properties)?;
-		Allow::should_execute(origin, message, max_weight, properties)
-	}
+	) -> Result<(), ProcessMessageError> { unreachable!() 
+
+
+}
 }
 
 // See issue <https://github.com/paritytech/polkadot/issues/5233>
@@ -565,36 +565,36 @@ impl DenyExecution for DenyReserveTransferToRelayChain {
 		message: &mut [Instruction<RuntimeCall>],
 		_max_weight: Weight,
 		_properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		message.matcher().match_next_inst_while(
-			|_| true,
-			|inst| match inst {
-				InitiateReserveWithdraw {
-					reserve: Location { parents: 1, interior: Here },
-					..
-				} |
-				DepositReserveAsset { dest: Location { parents: 1, interior: Here }, .. } |
-				TransferReserveAsset { dest: Location { parents: 1, interior: Here }, .. } => {
-					Err(ProcessMessageError::Unsupported) // Deny
-				},
+	) -> Result<(), ProcessMessageError> { unreachable!() 
 
-				// An unexpected reserve transfer has arrived from the Relay Chain. Generally,
-				// `IsReserve` should not allow this, but we just log it here.
-				ReserveAssetDeposited { .. }
-					if matches!(origin, Location { parents: 1, interior: Here }) =>
-				{
-					tracing::debug!(
-						target: "xcm::barriers",
-						"Unexpected ReserveAssetDeposited from the Relay Chain",
-					);
-					Ok(ControlFlow::Continue(()))
-				},
 
-				_ => Ok(ControlFlow::Continue(())),
-			},
-		)?;
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 environmental::environmental!(recursion_count: u8);
@@ -620,36 +620,36 @@ impl<Inner: DenyExecution> DenyRecursively<Inner> {
 		xcm: &mut Xcm<RuntimeCall>,
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<ControlFlow<()>, ProcessMessageError> {
-		// Initialise recursion counter for this execution context.
-		recursion_count::using_once(&mut 1, || {
-			// Prevent stack overflow by enforcing a recursion depth limit.
-			recursion_count::with(|count| {
-				if *count > xcm::RECURSION_LIMIT {
-					tracing::debug!(
-                    	target: "xcm::barriers",
-                    	"Recursion limit exceeded (count: {count}), origin: {:?}, xcm: {:?}, max_weight: {:?}, properties: {:?}",
-                    	origin, xcm, max_weight, properties
-                	);
-					return None;
-				}
-				*count = count.saturating_add(1);
-				Some(())
-			}).flatten().ok_or(ProcessMessageError::StackLimitReached)?;
+	) -> Result<ControlFlow<()>, ProcessMessageError> { unreachable!() 
 
-			// Ensure the counter is decremented even if an early return occurs.
-			sp_core::defer! {
-				recursion_count::with(|count| {
-					*count = count.saturating_sub(1);
-				});
-			}
 
-			// Recursively check the nested XCM instructions.
-			Self::deny_execution(origin, xcm.inner_mut(), max_weight, properties)
-		})?;
 
-		Ok(ControlFlow::Continue(()))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Inner: DenyExecution> DenyExecution for DenyRecursively<Inner> {
@@ -662,30 +662,30 @@ impl<Inner: DenyExecution> DenyExecution for DenyRecursively<Inner> {
 		instructions: &mut [Instruction<RuntimeCall>],
 		max_weight: Weight,
 		properties: &mut Properties,
-	) -> Result<(), ProcessMessageError> {
-		// First, check if the top-level message should be denied.
-		Inner::deny_execution(origin, instructions, max_weight, properties).inspect_err(|e| {
-			tracing::debug!(
-				target: "xcm::barriers",
-				"DenyRecursively::Inner denied execution, origin: {:?}, instructions: {:?}, max_weight: {:?}, properties: {:?}, error: {:?}",
-				origin, instructions, max_weight, properties, e
-			);
-		})?;
+	) -> Result<(), ProcessMessageError> { unreachable!() 
 
-		// If the top-level check passes, check nested instructions recursively.
-		instructions.matcher().match_next_inst_while(
-			|_| true,
-			|inst| match inst {
-				SetAppendix(nested_xcm) |
-				SetErrorHandler(nested_xcm) |
-				ExecuteWithOrigin { xcm: nested_xcm, .. } => Self::deny_recursively::<RuntimeCall>(
-					origin, nested_xcm, max_weight, properties,
-				),
-				_ => Ok(ControlFlow::Continue(())),
-			},
-		)?;
 
-		// Permit everything else
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

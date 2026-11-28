@@ -48,9 +48,9 @@ pin_project! {
 
 impl Full {
     #[allow(dead_code)]
-    pub(crate) fn new(inner: http_body_util::Full<Bytes>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: http_body_util::Full<Bytes>) -> Self { unreachable!() 
+
+}
 }
 
 impl Body for Full {
@@ -69,9 +69,9 @@ pin_project! {
 
 impl<B> Limited<B> {
     #[allow(dead_code)]
-    pub(crate) fn new(inner: http_body_util::Limited<B>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: http_body_util::Limited<B>) -> Self { unreachable!() 
+
+}
 }
 
 impl<B> Body for Limited<B>
@@ -96,18 +96,18 @@ impl<D, E> Default for UnsyncBoxBody<D, E>
 where
     D: Buf + 'static,
 {
-    fn default() -> Self {
-        Self {
-            inner: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<D, E> UnsyncBoxBody<D, E> {
     #[allow(dead_code)]
-    pub(crate) fn new(inner: http_body_util::combinators::UnsyncBoxBody<D, E>) -> Self {
-        Self { inner }
-    }
+    pub(crate) fn new(inner: http_body_util::combinators::UnsyncBoxBody<D, E>) -> Self { unreachable!() 
+
+}
 }
 
 impl<D, E> Body for UnsyncBoxBody<D, E>

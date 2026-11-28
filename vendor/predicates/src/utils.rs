@@ -23,27 +23,27 @@ impl<T> DebugAdapter<T>
 where
     T: fmt::Debug,
 {
-    pub(crate) fn new(debug: T) -> Self {
-        Self { debug }
-    }
+    pub(crate) fn new(debug: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Display for DebugAdapter<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:#?}", self.debug)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for DebugAdapter<T>
 where
     T: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.debug.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 pub(crate) fn default_find_case<'a, P, Item>(
@@ -54,11 +54,11 @@ pub(crate) fn default_find_case<'a, P, Item>(
 where
     P: Predicate<Item>,
     Item: ?Sized,
-{
-    let actual = pred.eval(variable);
-    if expected == actual {
-        Some(reflection::Case::new(Some(pred), actual))
-    } else {
-        None
-    }
+{ unreachable!() 
+
+
+
+
+
+
 }

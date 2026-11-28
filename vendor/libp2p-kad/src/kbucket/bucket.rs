@@ -62,18 +62,18 @@ impl<TKey, TVal> PendingNode<TKey, TVal> {
         &mut self.node.value
     }
 
-    pub(crate) fn is_ready(&self) -> bool {
-        Instant::now() >= self.replace
-    }
+    pub(crate) fn is_ready(&self) -> bool { unreachable!() 
+
+}
 
     #[cfg(test)]
     pub(crate) fn set_ready_at(&mut self, t: Instant) {
         self.replace = t;
     }
 
-    pub(crate) fn into_node(self) -> Node<TKey, TVal> {
-        self.node
-    }
+    pub(crate) fn into_node(self) -> Node<TKey, TVal> { unreachable!() 
+
+}
 }
 
 /// A `Node` in a bucket, representing a peer participating
@@ -159,15 +159,15 @@ pub(crate) struct AppliedPending<TKey, TVal> {
 }
 
 impl<TKey, TVal> Default for KBucket<TKey, TVal> {
-    fn default() -> Self {
-        KBucket {
-            nodes: Vec::with_capacity(K_VALUE.get()),
-            capacity: K_VALUE.get(),
-            first_connected_pos: None,
-            pending: None,
-            pending_timeout: Duration::from_secs(60),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<TKey, TVal> KBucket<TKey, TVal>
@@ -281,9 +281,9 @@ where
     }
 
     /// Removes the pending node from the bucket, if any.
-    pub(crate) fn remove_pending(&mut self) -> Option<PendingNode<TKey, TVal>> {
-        self.pending.take()
-    }
+    pub(crate) fn remove_pending(&mut self) -> Option<PendingNode<TKey, TVal>> { unreachable!() 
+
+}
 
     /// Updates the status of the node referred to by the given key, if it is
     /// in the bucket.

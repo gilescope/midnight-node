@@ -14,22 +14,22 @@ pub enum Error {
 }
 
 impl Error {
-    pub fn not_found(&self) -> bool {
-        if let Error::Io(ref io_error) = *self {
-            return io_error.kind() == io::ErrorKind::NotFound;
-        }
-        false
-    }
+    pub fn not_found(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl error::Error for Error {
-    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
-        match self {
-            Error::Io(err) => Some(err),
-            Error::EnvVar(err) => Some(err),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Error {

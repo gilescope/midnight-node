@@ -89,31 +89,31 @@ impl Files {
         })
     }
 
-    pub fn from_names_and_contents(files: impl IntoIterator<Item = (String, String)>) -> Self {
-        let mut file_names = Vec::new();
-        let mut file_texts = Vec::new();
-        let mut file_line_maps = Vec::new();
+    pub fn from_names_and_contents(files: impl IntoIterator<Item = (String, String)>) -> Self { unreachable!() 
 
-        for (name, contents) in files {
-            file_line_maps.push(LineMap::from_str(&contents));
-            file_names.push(name);
-            file_texts.push(contents);
-        }
 
-        Self {
-            file_names,
-            file_texts,
-            file_line_maps,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub fn file_name(&self, file: usize) -> Option<&str> {
         self.file_names.get(file).map(|x| x.as_str())
     }
 
-    pub fn file_text(&self, file: usize) -> Option<&str> {
-        self.file_texts.get(file).map(|x| x.as_str())
-    }
+    pub fn file_text(&self, file: usize) -> Option<&str> { unreachable!() 
+
+}
 
     pub fn file_line_map(&self, file: usize) -> Option<&LineMap> {
         self.file_line_maps.get(file)

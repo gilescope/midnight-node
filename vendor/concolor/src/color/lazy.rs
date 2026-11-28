@@ -42,7 +42,7 @@ impl Lazy {
 }
 
 impl Default for Lazy {
-    fn default() -> Self {
-        Lazy::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

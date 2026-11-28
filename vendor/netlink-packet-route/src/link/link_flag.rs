@@ -52,7 +52,7 @@ bitflags! {
 }
 
 impl fmt::Display for LinkFlags {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        bitflags::parser::to_writer(self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

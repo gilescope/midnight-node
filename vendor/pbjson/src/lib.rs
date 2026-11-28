@@ -50,13 +50,13 @@ pub mod private {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::Deserializer<'de>,
-        {
-            let content = Content::deserialize(deserializer)?;
-            Ok(Self(match content {
-                Content::Str(v) => v.parse().map_err(serde::de::Error::custom)?,
-                Content::Number(v) => v,
-            }))
-        }
+        { unreachable!() 
+
+
+
+
+
+}
     }
 
     struct Base64Visitor;
@@ -64,38 +64,38 @@ pub mod private {
     impl<'de> Visitor<'de> for Base64Visitor {
         type Value = Vec<u8>;
 
-        fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            formatter.write_str("a base64 string")
-        }
+        fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, s: &str) -> Result<Self::Value, E>
         where
             E: serde::de::Error,
-        {
-            const INDIFFERENT_PAD: GeneralPurposeConfig = GeneralPurposeConfig::new()
-                .with_decode_padding_mode(DecodePaddingMode::Indifferent);
-            const STANDARD_INDIFFERENT_PAD: GeneralPurpose =
-                GeneralPurpose::new(&base64::alphabet::STANDARD, INDIFFERENT_PAD);
-            const URL_SAFE_INDIFFERENT_PAD: GeneralPurpose =
-                GeneralPurpose::new(&base64::alphabet::URL_SAFE, INDIFFERENT_PAD);
+        { unreachable!() 
 
-            let decoded = STANDARD_INDIFFERENT_PAD
-                .decode(s)
-                .or_else(|e| match e {
-                    // Either standard or URL-safe base64 encoding are accepted
-                    //
-                    // The difference being URL-safe uses `-` and `_` instead of `+` and `/`
-                    //
-                    // Therefore if we error out on those characters, try again with
-                    // the URL-safe character set
-                    base64::DecodeError::InvalidByte(_, c) if c == b'-' || c == b'_' => {
-                        URL_SAFE_INDIFFERENT_PAD.decode(s)
-                    }
-                    _ => Err(e),
-                })
-                .map_err(serde::de::Error::custom)?;
-            Ok(decoded)
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     #[derive(Debug, Copy, Clone, PartialOrd, PartialEq, Hash, Ord, Eq)]
@@ -108,9 +108,9 @@ pub mod private {
         fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
         where
             D: serde::Deserializer<'de>,
-        {
-            Ok(Self(deserializer.deserialize_str(Base64Visitor)?.into()))
-        }
+        { unreachable!() 
+
+}
     }
 
     #[cfg(test)]

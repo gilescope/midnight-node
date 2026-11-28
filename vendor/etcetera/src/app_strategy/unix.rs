@@ -52,36 +52,36 @@ pub struct Unix {
 
 impl Unix {
     /// Create a new Unix AppStrategy
-    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> {
-        Ok(Self {
-            home_dir: crate::home_dir()?,
-            unixy_name: format!(".{}", args.unixy_name()),
-        })
-    }
+    pub fn new(args: super::AppStrategyArgs) -> Result<Self, HomeDirError> { unreachable!() 
+
+
+
+
+}
 }
 
 impl super::AppStrategy for Unix {
-    fn home_dir(&self) -> &Path {
-        &self.home_dir
-    }
+    fn home_dir(&self) -> &Path { unreachable!() 
 
-    fn config_dir(&self) -> PathBuf {
-        self.home_dir.join(&self.unixy_name)
-    }
+}
 
-    fn data_dir(&self) -> PathBuf {
-        self.home_dir.join(&self.unixy_name).join("data/")
-    }
+    fn config_dir(&self) -> PathBuf { unreachable!() 
 
-    fn cache_dir(&self) -> PathBuf {
-        self.home_dir.join(&self.unixy_name).join("cache/")
-    }
+}
 
-    fn state_dir(&self) -> Option<PathBuf> {
-        Some(self.home_dir.join(&self.unixy_name).join("state/"))
-    }
+    fn data_dir(&self) -> PathBuf { unreachable!() 
 
-    fn runtime_dir(&self) -> Option<PathBuf> {
-        Some(self.home_dir.join(&self.unixy_name).join("runtime/"))
-    }
+}
+
+    fn cache_dir(&self) -> PathBuf { unreachable!() 
+
+}
+
+    fn state_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
+
+    fn runtime_dir(&self) -> Option<PathBuf> { unreachable!() 
+
+}
 }

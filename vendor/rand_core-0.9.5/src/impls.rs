@@ -65,9 +65,9 @@ impl Observable for u32 {
 impl Observable for u64 {
     type Bytes = [u8; 8];
 
-    fn to_le_bytes(self) -> Self::Bytes {
-        Self::to_le_bytes(self)
-    }
+    fn to_le_bytes(self) -> Self::Bytes { unreachable!() 
+
+}
 }
 
 /// Fill dest from src
@@ -134,8 +134,8 @@ pub(crate) fn fill_via_chunks<T: Observable>(src: &[T], dest: &mut [u8]) -> (usi
 /// }
 /// ```
 #[deprecated(since = "0.9.3", note = "use BlockRng instead")]
-pub fn fill_via_u32_chunks(src: &mut [u32], dest: &mut [u8]) -> (usize, usize) {
-    fill_via_chunks(src, dest)
+pub fn fill_via_u32_chunks(src: &mut [u32], dest: &mut [u8]) -> (usize, usize) { unreachable!() 
+
 }
 
 /// Implement `fill_bytes` by reading chunks from the output buffer of a block
@@ -153,22 +153,22 @@ pub fn fill_via_u32_chunks(src: &mut [u32], dest: &mut [u8]) -> (usize, usize) {
 ///
 /// See `fill_via_u32_chunks` for an example.
 #[deprecated(since = "0.9.3", note = "use BlockRng64 instead")]
-pub fn fill_via_u64_chunks(src: &mut [u64], dest: &mut [u8]) -> (usize, usize) {
-    fill_via_chunks(src, dest)
+pub fn fill_via_u64_chunks(src: &mut [u64], dest: &mut [u8]) -> (usize, usize) { unreachable!() 
+
 }
 
 /// Implement `next_u32` via `fill_bytes`, little-endian order.
-pub fn next_u32_via_fill<R: RngCore + ?Sized>(rng: &mut R) -> u32 {
-    let mut buf = [0; 4];
-    rng.fill_bytes(&mut buf);
-    u32::from_le_bytes(buf)
+pub fn next_u32_via_fill<R: RngCore + ?Sized>(rng: &mut R) -> u32 { unreachable!() 
+
+
+
 }
 
 /// Implement `next_u64` via `fill_bytes`, little-endian order.
-pub fn next_u64_via_fill<R: RngCore + ?Sized>(rng: &mut R) -> u64 {
-    let mut buf = [0; 8];
-    rng.fill_bytes(&mut buf);
-    u64::from_le_bytes(buf)
+pub fn next_u64_via_fill<R: RngCore + ?Sized>(rng: &mut R) -> u64 { unreachable!() 
+
+
+
 }
 
 #[cfg(test)]

@@ -82,9 +82,9 @@ pub struct Error;
 pub type Result<T> = core::result::Result<T, Error>;
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("aead::Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -151,11 +151,11 @@ pub trait AeadCore {
     fn generate_nonce(mut rng: impl CryptoRng + RngCore) -> Nonce<Self>
     where
         Nonce<Self>: Default,
-    {
-        let mut nonce = Nonce::<Self>::default();
-        rng.fill_bytes(&mut nonce);
-        nonce
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// Authenticated Encryption with Associated Data (AEAD) algorithm.
@@ -282,11 +282,11 @@ pub trait AeadInPlace: AeadCore {
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut dyn Buffer,
-    ) -> Result<()> {
-        let tag = self.encrypt_in_place_detached(nonce, associated_data, buffer.as_mut())?;
-        buffer.extend_from_slice(tag.as_slice())?;
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Encrypt the data in-place, returning the authentication tag
     fn encrypt_in_place_detached(
@@ -306,9 +306,9 @@ pub trait AeadInPlace: AeadCore {
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut dyn Buffer,
-    ) -> Result<()> {
-        impl_decrypt_in_place!(self, nonce, associated_data, buffer)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     /// Decrypt the message in-place, returning an error in the event the provided
     /// authentication tag does not match the given ciphertext (i.e. ciphertext
@@ -340,11 +340,11 @@ pub trait AeadMutInPlace: AeadCore {
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut impl Buffer,
-    ) -> Result<()> {
-        let tag = self.encrypt_in_place_detached(nonce, associated_data, buffer.as_mut())?;
-        buffer.extend_from_slice(tag.as_slice())?;
-        Ok(())
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Encrypt the data in-place, returning the authentication tag
     fn encrypt_in_place_detached(
@@ -364,9 +364,9 @@ pub trait AeadMutInPlace: AeadCore {
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut impl Buffer,
-    ) -> Result<()> {
-        impl_decrypt_in_place!(self, nonce, associated_data, buffer)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     /// Decrypt the data in-place, returning an error in the event the provided
     /// authentication tag does not match the given ciphertext (i.e. ciphertext
@@ -386,24 +386,24 @@ impl<Alg: AeadInPlace> Aead for Alg {
         &self,
         nonce: &Nonce<Self>,
         plaintext: impl Into<Payload<'msg, 'aad>>,
-    ) -> Result<Vec<u8>> {
-        let payload = plaintext.into();
-        let mut buffer = Vec::with_capacity(payload.msg.len() + Self::TagSize::to_usize());
-        buffer.extend_from_slice(payload.msg);
-        self.encrypt_in_place(nonce, payload.aad, &mut buffer)?;
-        Ok(buffer)
-    }
+    ) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+}
 
     fn decrypt<'msg, 'aad>(
         &self,
         nonce: &Nonce<Self>,
         ciphertext: impl Into<Payload<'msg, 'aad>>,
-    ) -> Result<Vec<u8>> {
-        let payload = ciphertext.into();
-        let mut buffer = Vec::from(payload.msg);
-        self.decrypt_in_place(nonce, payload.aad, &mut buffer)?;
-        Ok(buffer)
-    }
+    ) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -412,24 +412,24 @@ impl<Alg: AeadMutInPlace> AeadMut for Alg {
         &mut self,
         nonce: &Nonce<Self>,
         plaintext: impl Into<Payload<'msg, 'aad>>,
-    ) -> Result<Vec<u8>> {
-        let payload = plaintext.into();
-        let mut buffer = Vec::with_capacity(payload.msg.len() + Self::TagSize::to_usize());
-        buffer.extend_from_slice(payload.msg);
-        self.encrypt_in_place(nonce, payload.aad, &mut buffer)?;
-        Ok(buffer)
-    }
+    ) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+}
 
     fn decrypt<'msg, 'aad>(
         &mut self,
         nonce: &Nonce<Self>,
         ciphertext: impl Into<Payload<'msg, 'aad>>,
-    ) -> Result<Vec<u8>> {
-        let payload = ciphertext.into();
-        let mut buffer = Vec::from(payload.msg);
-        self.decrypt_in_place(nonce, payload.aad, &mut buffer)?;
-        Ok(buffer)
-    }
+    ) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Alg: AeadInPlace> AeadMutInPlace for Alg {
@@ -438,27 +438,27 @@ impl<Alg: AeadInPlace> AeadMutInPlace for Alg {
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut impl Buffer,
-    ) -> Result<()> {
-        <Self as AeadInPlace>::encrypt_in_place(self, nonce, associated_data, buffer)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     fn encrypt_in_place_detached(
         &mut self,
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut [u8],
-    ) -> Result<Tag<Self>> {
-        <Self as AeadInPlace>::encrypt_in_place_detached(self, nonce, associated_data, buffer)
-    }
+    ) -> Result<Tag<Self>> { unreachable!() 
+
+}
 
     fn decrypt_in_place(
         &mut self,
         nonce: &Nonce<Self>,
         associated_data: &[u8],
         buffer: &mut impl Buffer,
-    ) -> Result<()> {
-        <Self as AeadInPlace>::decrypt_in_place(self, nonce, associated_data, buffer)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 
     fn decrypt_in_place_detached(
         &mut self,
@@ -466,9 +466,9 @@ impl<Alg: AeadInPlace> AeadMutInPlace for Alg {
         associated_data: &[u8],
         buffer: &mut [u8],
         tag: &Tag<Self>,
-    ) -> Result<()> {
-        <Self as AeadInPlace>::decrypt_in_place_detached(self, nonce, associated_data, buffer, tag)
-    }
+    ) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// AEAD payloads (message + AAD).
@@ -494,9 +494,9 @@ pub struct Payload<'msg, 'aad> {
 
 #[cfg(feature = "alloc")]
 impl<'msg, 'aad> From<&'msg [u8]> for Payload<'msg, 'aad> {
-    fn from(msg: &'msg [u8]) -> Self {
-        Self { msg, aad: b"" }
-    }
+    fn from(msg: &'msg [u8]) -> Self { unreachable!() 
+
+}
 }
 
 /// In-place encryption/decryption byte buffers.
@@ -505,14 +505,14 @@ impl<'msg, 'aad> From<&'msg [u8]> for Payload<'msg, 'aad> {
 /// on a `Vec`-like data type.
 pub trait Buffer: AsRef<[u8]> + AsMut<[u8]> {
     /// Get the length of the buffer
-    fn len(&self) -> usize {
-        self.as_ref().len()
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Is the buffer empty?
-    fn is_empty(&self) -> bool {
-        self.as_ref().is_empty()
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Extend this buffer from the given slice
     fn extend_from_slice(&mut self, other: &[u8]) -> Result<()>;
@@ -523,56 +523,56 @@ pub trait Buffer: AsRef<[u8]> + AsMut<[u8]> {
 
 #[cfg(feature = "alloc")]
 impl Buffer for Vec<u8> {
-    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> {
-        Vec::extend_from_slice(self, other);
-        Ok(())
-    }
+    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> { unreachable!() 
 
-    fn truncate(&mut self, len: usize) {
-        Vec::truncate(self, len);
-    }
+
+}
+
+    fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytes")]
 impl Buffer for BytesMut {
-    fn len(&self) -> usize {
-        BytesMut::len(self)
-    }
+    fn len(&self) -> usize { unreachable!() 
 
-    fn is_empty(&self) -> bool {
-        BytesMut::is_empty(self)
-    }
+}
 
-    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> {
-        BytesMut::extend_from_slice(self, other);
-        Ok(())
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
 
-    fn truncate(&mut self, len: usize) {
-        BytesMut::truncate(self, len);
-    }
+}
+
+    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> { unreachable!() 
+
+
+}
+
+    fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arrayvec")]
 impl<const N: usize> Buffer for arrayvec::ArrayVec<u8, N> {
-    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> {
-        arrayvec::ArrayVec::try_extend_from_slice(self, other).map_err(|_| Error)
-    }
+    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> { unreachable!() 
 
-    fn truncate(&mut self, len: usize) {
-        arrayvec::ArrayVec::truncate(self, len);
-    }
+}
+
+    fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "heapless")]
 impl<const N: usize> Buffer for heapless::Vec<u8, N> {
-    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> {
-        heapless::Vec::extend_from_slice(self, other).map_err(|_| Error)
-    }
+    fn extend_from_slice(&mut self, other: &[u8]) -> Result<()> { unreachable!() 
 
-    fn truncate(&mut self, len: usize) {
-        heapless::Vec::truncate(self, len);
-    }
+}
+
+    fn truncate(&mut self, len: usize) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

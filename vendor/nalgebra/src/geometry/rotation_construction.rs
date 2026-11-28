@@ -10,9 +10,9 @@ impl<T, const D: usize> Default for Rotation<T, D>
 where
     T: Scalar + Zero + One,
 {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// # Identity
@@ -39,9 +39,9 @@ where
     /// assert_eq!(rot2 * rot1, rot2);
     /// ```
     #[inline]
-    pub fn identity() -> Rotation<T, D> {
-        Self::from_matrix_unchecked(SMatrix::<T, D, D>::identity())
-    }
+    pub fn identity() -> Rotation<T, D> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar, const D: usize> Rotation<T, D> {
@@ -57,9 +57,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     pub fn cast<To: Scalar>(self) -> Rotation<To, D>
     where
         Rotation<To, D>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, const D: usize> One for Rotation<T, D>
@@ -67,7 +67,7 @@ where
     T: Scalar + Zero + One + ClosedAddAssign + ClosedMulAssign,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }

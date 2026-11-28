@@ -22,15 +22,15 @@ pub(crate) struct DateState {
 }
 
 impl Default for DateState {
-    fn default() -> Self {
-        Self {
-            day: Default::default(),
-            month: Default::default(),
-            iso_week: Default::default(),
-            iso_year_is_initialized: Default::default(),
-            iso_year: MaybeUninit::uninit(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! unimplemented_methods {
@@ -150,33 +150,33 @@ impl ComponentProvider for Time {
     const SUPPLIES_TIME: bool = true;
 
     #[inline]
-    fn hour(&self, _: &mut Self::State) -> u8 {
-        (*self).hour()
-    }
+    fn hour(&self, _: &mut Self::State) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn minute(&self, _: &mut Self::State) -> u8 {
-        (*self).minute()
-    }
+    fn minute(&self, _: &mut Self::State) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn period(&self, _: &mut Self::State) -> Period {
-        if (*self).hour() < 12 {
-            Period::Am
-        } else {
-            Period::Pm
-        }
-    }
+    fn period(&self, _: &mut Self::State) -> Period { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    fn second(&self, _: &mut Self::State) -> u8 {
-        (*self).second()
-    }
+    fn second(&self, _: &mut Self::State) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn nanosecond(&self, _: &mut Self::State) -> u32 {
-        (*self).nanosecond()
-    }
+    fn nanosecond(&self, _: &mut Self::State) -> u32 { unreachable!() 
+
+}
 }
 
 impl ComponentProvider for Date {
@@ -185,76 +185,76 @@ impl ComponentProvider for Date {
     const SUPPLIES_DATE: bool = true;
 
     #[inline]
-    fn day(&self, state: &mut Self::State) -> u8 {
-        if let Some(day) = state.day {
-            return day.get();
-        }
+    fn day(&self, state: &mut Self::State) -> u8 { unreachable!() 
 
-        let (_, month, day) = (*self).to_calendar_date();
-        state.month = Some(month);
-        // Safety: `day` is guaranteed to be non-zero.
-        state.day = Some(unsafe { NonZero::new_unchecked(day) });
-        day
-    }
 
-    #[inline]
-    fn month(&self, state: &mut Self::State) -> Month {
-        *state.month.get_or_insert_with(|| (*self).month())
-    }
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn ordinal(&self, _: &mut Self::State) -> u16 {
-        (*self).ordinal()
-    }
+    fn month(&self, state: &mut Self::State) -> Month { unreachable!() 
+
+}
 
     #[inline]
-    fn weekday(&self, _: &mut Self::State) -> Weekday {
-        (*self).weekday()
-    }
+    fn ordinal(&self, _: &mut Self::State) -> u16 { unreachable!() 
+
+}
 
     #[inline]
-    fn iso_week_number(&self, state: &mut Self::State) -> u8 {
-        if let Some(week) = state.iso_week {
-            return week.get();
-        }
+    fn weekday(&self, _: &mut Self::State) -> Weekday { unreachable!() 
 
-        let (iso_year, iso_week) = (*self).iso_year_week();
-        state.iso_year = MaybeUninit::new(iso_year);
-        state.iso_year_is_initialized = true;
-        // Safety: `iso_week` is guaranteed to be non-zero.
-        state.iso_week = Some(unsafe { NonZero::new_unchecked(iso_week) });
-        iso_week
-    }
+}
 
     #[inline]
-    fn monday_based_week(&self, _: &mut Self::State) -> u8 {
-        (*self).monday_based_week()
-    }
+    fn iso_week_number(&self, state: &mut Self::State) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn sunday_based_week(&self, _: &mut Self::State) -> u8 {
-        (*self).sunday_based_week()
-    }
+    fn monday_based_week(&self, _: &mut Self::State) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn calendar_year(&self, _: &mut Self::State) -> i32 {
-        (*self).year()
-    }
+    fn sunday_based_week(&self, _: &mut Self::State) -> u8 { unreachable!() 
+
+}
 
     #[inline]
-    fn iso_year(&self, state: &mut Self::State) -> i32 {
-        if state.iso_year_is_initialized {
-            // Safety: `iso_year` was declared to be initialized.
-            return unsafe { state.iso_year.assume_init() };
-        }
+    fn calendar_year(&self, _: &mut Self::State) -> i32 { unreachable!() 
 
-        let (iso_year, iso_week) = (*self).iso_year_week();
-        state.iso_year = MaybeUninit::new(iso_year);
-        state.iso_year_is_initialized = true;
-        // Safety: `iso_week` is guaranteed to be non-zero.
-        state.iso_week = Some(unsafe { NonZero::new_unchecked(iso_week) });
-        iso_year
-    }
+}
+
+    #[inline]
+    fn iso_year(&self, state: &mut Self::State) -> i32 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl ComponentProvider for PrimitiveDateTime {
@@ -289,29 +289,29 @@ impl ComponentProvider for UtcOffset {
     const SUPPLIES_OFFSET: bool = true;
 
     #[inline]
-    fn offset_is_negative(&self, _: &mut Self::State) -> bool {
-        (*self).is_negative()
-    }
+    fn offset_is_negative(&self, _: &mut Self::State) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_is_utc(&self, _state: &mut Self::State) -> bool {
-        (*self).is_utc()
-    }
+    fn offset_is_utc(&self, _state: &mut Self::State) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_hour(&self, _: &mut Self::State) -> i8 {
-        (*self).whole_hours()
-    }
+    fn offset_hour(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_minute(&self, _: &mut Self::State) -> i8 {
-        (*self).minutes_past_hour()
-    }
+    fn offset_minute(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_second(&self, _: &mut Self::State) -> i8 {
-        (*self).seconds_past_minute()
-    }
+    fn offset_second(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 }
 
 impl ComponentProvider for UtcDateTime {
@@ -342,49 +342,49 @@ impl ComponentProvider for UtcDateTime {
     });
 
     #[inline]
-    fn offset_is_negative(&self, _: &mut Self::State) -> bool {
-        false
-    }
+    fn offset_is_negative(&self, _: &mut Self::State) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_is_utc(&self, _state: &mut Self::State) -> bool {
-        true
-    }
+    fn offset_is_utc(&self, _state: &mut Self::State) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_hour(&self, _: &mut Self::State) -> i8 {
-        0
-    }
+    fn offset_hour(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_minute(&self, _: &mut Self::State) -> i8 {
-        0
-    }
+    fn offset_minute(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    fn offset_second(&self, _: &mut Self::State) -> i8 {
-        0
-    }
+    fn offset_second(&self, _: &mut Self::State) -> i8 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_seconds(&self, _: &mut Self::State) -> i64 {
-        (*self).unix_timestamp()
-    }
+    fn unix_timestamp_seconds(&self, _: &mut Self::State) -> i64 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_milliseconds(&self, state: &mut Self::State) -> i64 {
-        (ComponentProvider::unix_timestamp_nanoseconds(self, state) / 1_000_000).truncate()
-    }
+    fn unix_timestamp_milliseconds(&self, state: &mut Self::State) -> i64 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_microseconds(&self, state: &mut Self::State) -> i128 {
-        ComponentProvider::unix_timestamp_nanoseconds(self, state) / 1_000
-    }
+    fn unix_timestamp_microseconds(&self, state: &mut Self::State) -> i128 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_nanoseconds(&self, _: &mut Self::State) -> i128 {
-        (*self).unix_timestamp_nanos()
-    }
+    fn unix_timestamp_nanoseconds(&self, _: &mut Self::State) -> i128 { unreachable!() 
+
+}
 }
 
 impl ComponentProvider for OffsetDateTime {
@@ -422,22 +422,22 @@ impl ComponentProvider for OffsetDateTime {
     });
 
     #[inline]
-    fn unix_timestamp_seconds(&self, _: &mut Self::State) -> i64 {
-        (*self).unix_timestamp()
-    }
+    fn unix_timestamp_seconds(&self, _: &mut Self::State) -> i64 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_milliseconds(&self, _: &mut Self::State) -> i64 {
-        ((*self).unix_timestamp_nanos() / 1_000_000) as i64
-    }
+    fn unix_timestamp_milliseconds(&self, _: &mut Self::State) -> i64 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_microseconds(&self, _: &mut Self::State) -> i128 {
-        (*self).unix_timestamp_nanos() / 1_000
-    }
+    fn unix_timestamp_microseconds(&self, _: &mut Self::State) -> i128 { unreachable!() 
+
+}
 
     #[inline]
-    fn unix_timestamp_nanoseconds(&self, _: &mut Self::State) -> i128 {
-        (*self).unix_timestamp_nanos()
-    }
+    fn unix_timestamp_nanoseconds(&self, _: &mut Self::State) -> i128 { unreachable!() 
+
+}
 }

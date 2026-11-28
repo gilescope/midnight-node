@@ -18,16 +18,16 @@ pub struct Inspect<I, F> {
 }
 
 impl<I: Debug, F> Debug for Inspect<I, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Inspect").field("base", &self.base).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, F> Inspect<I, F> {
     /// Creates a new `Inspect` iterator.
-    pub(super) fn new(base: I, inspect_op: F) -> Self {
-        Inspect { base, inspect_op }
-    }
+    pub(super) fn new(base: I, inspect_op: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, F> ParallelIterator for Inspect<I, F>
@@ -40,14 +40,14 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer1 = InspectConsumer::new(consumer, &self.inspect_op);
-        self.base.drive_unindexed(consumer1)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        self.base.opt_len()
-    }
+
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<I, F> IndexedParallelIterator for Inspect<I, F>
@@ -58,48 +58,48 @@ where
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        let consumer1 = InspectConsumer::new(consumer, &self.inspect_op);
-        self.base.drive(consumer1)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.base.len()
-    }
+
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        return self.base.with_producer(Callback {
-            callback,
-            inspect_op: self.inspect_op,
-        });
+    { unreachable!() 
 
-        struct Callback<CB, F> {
-            callback: CB,
-            inspect_op: F,
-        }
 
-        impl<T, F, CB> ProducerCallback<T> for Callback<CB, F>
-        where
-            CB: ProducerCallback<T>,
-            F: Fn(&T) + Sync,
-        {
-            type Output = CB::Output;
 
-            fn callback<P>(self, base: P) -> CB::Output
-            where
-                P: Producer<Item = T>,
-            {
-                let producer = InspectProducer {
-                    base,
-                    inspect_op: &self.inspect_op,
-                };
-                self.callback.callback(producer)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -117,42 +117,42 @@ where
     type Item = P::Item;
     type IntoIter = iter::Inspect<P::IntoIter, &'f F>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.base.into_iter().inspect(self.inspect_op)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn min_len(&self) -> usize {
-        self.base.min_len()
-    }
+}
 
-    fn max_len(&self) -> usize {
-        self.base.max_len()
-    }
+    fn min_len(&self) -> usize { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let (left, right) = self.base.split_at(index);
-        (
-            InspectProducer {
-                base: left,
-                inspect_op: self.inspect_op,
-            },
-            InspectProducer {
-                base: right,
-                inspect_op: self.inspect_op,
-            },
-        )
-    }
+}
+
+    fn max_len(&self) -> usize { unreachable!() 
+
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn fold_with<G>(self, folder: G) -> G
     where
         G: Folder<Self::Item>,
-    {
-        let folder1 = InspectFolder {
-            base: folder,
-            inspect_op: self.inspect_op,
-        };
-        self.base.fold_with(folder1).base
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -164,9 +164,9 @@ struct InspectConsumer<'f, C, F> {
 }
 
 impl<'f, C, F> InspectConsumer<'f, C, F> {
-    fn new(base: C, inspect_op: &'f F) -> Self {
-        InspectConsumer { base, inspect_op }
-    }
+    fn new(base: C, inspect_op: &'f F) -> Self { unreachable!() 
+
+}
 }
 
 impl<'f, T, C, F> Consumer<T> for InspectConsumer<'f, C, F>
@@ -178,25 +178,25 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            InspectConsumer::new(left, self.inspect_op),
-            InspectConsumer::new(right, self.inspect_op),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, Self::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        InspectFolder {
-            base: self.base.into_folder(),
-            inspect_op: self.inspect_op,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'f, T, C, F> UnindexedConsumer<T> for InspectConsumer<'f, C, F>
@@ -204,13 +204,13 @@ where
     C: UnindexedConsumer<T>,
     F: Fn(&T) + Sync,
 {
-    fn split_off_left(&self) -> Self {
-        InspectConsumer::new(self.base.split_off_left(), self.inspect_op)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct InspectFolder<'f, C, F> {
@@ -225,29 +225,29 @@ where
 {
     type Result = C::Result;
 
-    fn consume(self, item: T) -> Self {
-        (self.inspect_op)(&item);
-        InspectFolder {
-            base: self.base.consume(item),
-            inspect_op: self.inspect_op,
-        }
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn consume_iter<I>(mut self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        self.base = self
-            .base
-            .consume_iter(iter.into_iter().inspect(self.inspect_op));
-        self
-    }
+    { unreachable!() 
 
-    fn complete(self) -> C::Result {
-        self.base.complete()
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+}
+
+    fn complete(self) -> C::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

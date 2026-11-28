@@ -51,7 +51,7 @@ impl ProcessTransaction for () {
 	fn process<F>(f: F) -> Result<(), XcmError>
 	where
 		F: FnOnce() -> Result<(), XcmError>,
-	{
-		f()
-	}
+	{ unreachable!() 
+
+}
 }

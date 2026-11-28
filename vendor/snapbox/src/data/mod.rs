@@ -37,9 +37,9 @@ pub trait ToDebug {
 }
 
 impl<D: std::fmt::Debug> ToDebug for D {
-    fn to_debug(&self) -> Data {
-        Data::text(format!("{self:#?}\n"))
-    }
+    fn to_debug(&self) -> Data { unreachable!() 
+
+}
 }
 
 /// Capture the serde representation of a value
@@ -65,21 +65,21 @@ pub trait IntoJson {
 
 #[cfg(feature = "json")]
 impl<S: serde::Serialize> IntoJson for S {
-    fn into_json(self) -> Data {
-        match serde_json::to_value(self) {
-            Ok(value) => Data::json(value),
-            Err(err) => Data::error(err.to_string(), DataFormat::Json),
-        }
-    }
+    fn into_json(self) -> Data { unreachable!() 
+
+
+
+
+}
 }
 
 /// Convert to [`Data`] with modifiers for `expected` data
 #[allow(clippy::wrong_self_convention)]
 pub trait IntoData: Sized {
     /// Remove default [`filters`][crate::filter] from this `expected` result
-    fn raw(self) -> Data {
-        self.into_data().raw()
-    }
+    fn raw(self) -> Data { unreachable!() 
+
+}
 
     /// Treat lines and json arrays as unordered
     ///
@@ -100,9 +100,9 @@ pub trait IntoData: Sized {
     /// assert_data_eq!(actual, expected);
     /// # }
     /// ```
-    fn unordered(self) -> Data {
-        self.into_data().unordered()
-    }
+    fn unordered(self) -> Data { unreachable!() 
+
+}
 
     /// Initialize as [`format`][DataFormat] or [`Error`][DataFormat::Error]
     ///
@@ -120,9 +120,9 @@ pub trait IntoData: Sized {
     /// assert_eq!(expected.format(), snapbox::data::DataFormat::Json);
     /// # }
     /// ```
-    fn is(self, format: DataFormat) -> Data {
-        self.into_data().is(format)
-    }
+    fn is(self, format: DataFormat) -> Data { unreachable!() 
+
+}
 
     /// Initialize as json or [`Error`][DataFormat::Error]
     ///
@@ -141,15 +141,15 @@ pub trait IntoData: Sized {
     /// # }
     /// ```
     #[cfg(feature = "json")]
-    fn is_json(self) -> Data {
-        self.is(DataFormat::Json)
-    }
+    fn is_json(self) -> Data { unreachable!() 
+
+}
 
     #[cfg(feature = "json")]
     #[deprecated(since = "0.6.13", note = "Replaced with `IntoData::is_json`")]
-    fn json(self) -> Data {
-        self.is_json()
-    }
+    fn json(self) -> Data { unreachable!() 
+
+}
 
     /// Initialize as json lines or [`Error`][DataFormat::Error]
     ///
@@ -168,29 +168,29 @@ pub trait IntoData: Sized {
     /// # }
     /// ```
     #[cfg(feature = "json")]
-    fn is_jsonlines(self) -> Data {
-        self.is(DataFormat::JsonLines)
-    }
+    fn is_jsonlines(self) -> Data { unreachable!() 
+
+}
 
     #[cfg(feature = "json")]
     #[deprecated(since = "0.6.13", note = "Replaced with `IntoData::is_jsonlines`")]
-    fn json_lines(self) -> Data {
-        self.is_jsonlines()
-    }
+    fn json_lines(self) -> Data { unreachable!() 
+
+}
 
     /// Initialize as Term SVG
     ///
     /// This is generally used for `expected` data
     #[cfg(feature = "term-svg")]
-    fn is_termsvg(self) -> Data {
-        self.is(DataFormat::TermSvg)
-    }
+    fn is_termsvg(self) -> Data { unreachable!() 
+
+}
 
     #[cfg(feature = "term-svg")]
     #[deprecated(since = "0.6.13", note = "Replaced with `IntoData::is_termsvg`")]
-    fn term_svg(self) -> Data {
-        self.is_termsvg()
-    }
+    fn term_svg(self) -> Data { unreachable!() 
+
+}
 
     /// Override the type this snapshot will be compared against
     ///
@@ -209,9 +209,9 @@ pub trait IntoData: Sized {
     ///     .against(snapbox::data::DataFormat::JsonLines);
     /// # }
     /// ```
-    fn against(self, format: DataFormat) -> Data {
-        self.into_data().against(format)
-    }
+    fn against(self, format: DataFormat) -> Data { unreachable!() 
+
+}
 
     /// Initialize as json or [`Error`][DataFormat::Error]
     ///
@@ -229,9 +229,9 @@ pub trait IntoData: Sized {
     /// # }
     /// ```
     #[cfg(feature = "json")]
-    fn against_json(self) -> Data {
-        self.against(DataFormat::Json)
-    }
+    fn against_json(self) -> Data { unreachable!() 
+
+}
 
     /// Initialize as json lines or [`Error`][DataFormat::Error]
     ///
@@ -249,18 +249,18 @@ pub trait IntoData: Sized {
     /// # }
     /// ```
     #[cfg(feature = "json")]
-    fn against_jsonlines(self) -> Data {
-        self.against(DataFormat::JsonLines)
-    }
+    fn against_jsonlines(self) -> Data { unreachable!() 
+
+}
 
     /// Convert to [`Data`], applying defaults
     fn into_data(self) -> Data;
 }
 
 impl IntoData for Data {
-    fn into_data(self) -> Data {
-        self
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+}
 }
 
 impl IntoData for &'_ Data {
@@ -276,34 +276,34 @@ impl IntoData for Vec<u8> {
 }
 
 impl IntoData for &'_ [u8] {
-    fn into_data(self) -> Data {
-        self.to_owned().into_data()
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+}
 }
 
 impl IntoData for String {
-    fn into_data(self) -> Data {
-        Data::text(self)
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+}
 }
 
 impl IntoData for &'_ String {
-    fn into_data(self) -> Data {
-        self.to_owned().into_data()
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+}
 }
 
 impl IntoData for &'_ str {
-    fn into_data(self) -> Data {
-        self.to_owned().into_data()
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+}
 }
 
 impl IntoData for Inline {
-    fn into_data(self) -> Data {
-        let trimmed = self.trimmed();
-        Data::text(trimmed).with_source(self)
-    }
+    fn into_data(self) -> Data { unreachable!() 
+
+
+}
 }
 
 /// Declare an expected value for an assert from a file
@@ -424,14 +424,14 @@ impl Data {
     }
 
     #[cfg(feature = "json")]
-    pub fn json(raw: impl Into<serde_json::Value>) -> Self {
-        Self::with_value(DataValue::Json(raw.into()))
-    }
+    pub fn json(raw: impl Into<serde_json::Value>) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "json")]
-    pub fn jsonlines(raw: impl Into<Vec<serde_json::Value>>) -> Self {
-        Self::with_value(DataValue::JsonLines(serde_json::Value::Array(raw.into())))
-    }
+    pub fn jsonlines(raw: impl Into<Vec<serde_json::Value>>) -> Self { unreachable!() 
+
+}
 
     fn error(raw: impl Into<crate::assert::Error>, intended: DataFormat) -> Self {
         Self::with_value(DataValue::Error(DataError {
@@ -455,16 +455,16 @@ impl Data {
     }
 
     /// Remove default [`filters`][crate::filter] from this `expected` result
-    pub fn raw(mut self) -> Self {
-        self.inner.filters = FilterSet::empty().newlines();
-        self
-    }
+    pub fn raw(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Treat lines and json arrays as unordered
-    pub fn unordered(mut self) -> Self {
-        self.inner.filters = self.inner.filters.unordered();
-        self
-    }
+    pub fn unordered(mut self) -> Self { unreachable!() 
+
+
+}
 }
 
 /// # Assertion frameworks operations
@@ -667,10 +667,10 @@ impl Data {
     ///     .against(snapbox::data::DataFormat::JsonLines);
     /// # }
     /// ```
-    fn against(mut self, format: DataFormat) -> Data {
-        self.inner.filters = self.inner.filters.against(format);
-        self
-    }
+    fn against(mut self, format: DataFormat) -> Data { unreachable!() 
+
+
+}
 
     /// Convert `Self` to [`format`][DataFormat] if possible
     ///
@@ -806,12 +806,12 @@ impl Data {
         }
     }
 
-    pub(crate) fn against_format(&self) -> DataFormat {
-        self.inner
-            .filters
-            .get_against()
-            .unwrap_or_else(|| self.intended_format())
-    }
+    pub(crate) fn against_format(&self) -> DataFormat { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn relevant(&self) -> Option<&str> {
         match &self.inner.value {
@@ -885,95 +885,95 @@ impl std::fmt::Display for DataError {
 }
 
 #[cfg(feature = "json")]
-fn parse_jsonlines(text: &str) -> Result<Vec<serde_json::Value>, serde_json::Error> {
-    let mut lines = Vec::new();
-    for line in text.lines() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        let json = serde_json::from_str::<serde_json::Value>(line)?;
-        lines.push(json);
-    }
-    Ok(lines)
+fn parse_jsonlines(text: &str) -> Result<Vec<serde_json::Value>, serde_json::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "term-svg")]
-fn term_svg_body(svg: &str) -> Option<&str> {
-    let (_header, body, _footer) = split_term_svg(svg)?;
-    Some(body)
+fn term_svg_body(svg: &str) -> Option<&str> { unreachable!() 
+
+
 }
 
 #[cfg(feature = "term-svg")]
-pub(crate) fn split_term_svg(svg: &str) -> Option<(&str, &str, &str)> {
-    let open_elem_start_idx = svg.find("<text")?;
-    _ = svg[open_elem_start_idx..].find('>')?;
-    let open_elem_line_start_idx = svg[..open_elem_start_idx]
-        .rfind('\n')
-        .map(|idx| idx + 1)
-        .unwrap_or(svg.len());
+pub(crate) fn split_term_svg(svg: &str) -> Option<(&str, &str, &str)> { unreachable!() 
 
-    let close_elem = "</text>";
-    let close_elem_start_idx = svg.rfind(close_elem).unwrap_or(svg.len());
-    let close_elem_line_end_idx = svg[close_elem_start_idx..]
-        .find('\n')
-        .map(|idx| idx + close_elem_start_idx + 1)
-        .unwrap_or(svg.len());
 
-    let header = &svg[..open_elem_line_start_idx];
-    let body = &svg[open_elem_line_start_idx..close_elem_line_end_idx];
-    let footer = &svg[close_elem_line_end_idx..];
-    Some((header, body, footer))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Eq for Data {}
 
 impl Default for Data {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'d> From<&'d Data> for Data {
-    fn from(other: &'d Data) -> Self {
-        other.into_data()
-    }
+    fn from(other: &'d Data) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Data {
-    fn from(other: Vec<u8>) -> Self {
-        other.into_data()
-    }
+    fn from(other: Vec<u8>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'b> From<&'b [u8]> for Data {
-    fn from(other: &'b [u8]) -> Self {
-        other.into_data()
-    }
+    fn from(other: &'b [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Data {
-    fn from(other: String) -> Self {
-        other.into_data()
-    }
+    fn from(other: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'s> From<&'s String> for Data {
-    fn from(other: &'s String) -> Self {
-        other.into_data()
-    }
+    fn from(other: &'s String) -> Self { unreachable!() 
+
+}
 }
 
 impl<'s> From<&'s str> for Data {
-    fn from(other: &'s str) -> Self {
-        other.into_data()
-    }
+    fn from(other: &'s str) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Inline> for Data {
-    fn from(other: Inline) -> Self {
-        other.into_data()
-    }
+    fn from(other: Inline) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "detect-encoding")]
@@ -995,23 +995,23 @@ fn is_binary(data: &[u8]) -> bool {
 }
 
 #[cfg(not(feature = "detect-encoding"))]
-fn is_binary(_data: &[u8]) -> bool {
-    false
+fn is_binary(_data: &[u8]) -> bool { unreachable!() 
+
 }
 
 #[doc(hidden)]
-pub fn generate_snapshot_path(fn_path: &str, format: Option<DataFormat>) -> std::path::PathBuf {
-    use std::fmt::Write as _;
+pub fn generate_snapshot_path(fn_path: &str, format: Option<DataFormat>) -> std::path::PathBuf { unreachable!() 
 
-    let fn_path_normalized = fn_path.replace("::", "__");
-    let mut path = format!("tests/snapshots/{fn_path_normalized}");
-    let count = runtime::get().count(&path);
-    if 0 < count {
-        write!(&mut path, "@{count}").unwrap();
-    }
-    path.push('.');
-    path.push_str(format.unwrap_or(DataFormat::Text).ext());
-    path.into()
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

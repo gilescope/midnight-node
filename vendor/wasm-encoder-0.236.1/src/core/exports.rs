@@ -21,9 +21,9 @@ pub enum ExportKind {
 }
 
 impl Encode for ExportKind {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(*self as u8);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 /// An encoder for the export section of WebAssembly module.
@@ -49,38 +49,38 @@ pub struct ExportSection {
 
 impl ExportSection {
     /// Create a new export section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of exports in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an export in the export section.
-    pub fn export(&mut self, name: &str, kind: ExportKind, index: u32) -> &mut Self {
-        name.encode(&mut self.bytes);
-        kind.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn export(&mut self, name: &str, kind: ExportKind, index: u32) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for ExportSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for ExportSection {
-    fn id(&self) -> u8 {
-        SectionId::Export.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

@@ -14,9 +14,9 @@ impl<'a, Input: Stream, O> Parser<Input>
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> {
-        self(input).into()
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> { unreachable!() 
+
+}
 }
 
 #[derive(Copy, Clone)]
@@ -88,9 +88,9 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> {
-        self(input).into()
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> { unreachable!() 
+
+}
 }
 
 #[derive(Copy)]
@@ -107,12 +107,12 @@ where
     Input: Stream,
     E: Clone,
 {
-    fn clone(&self) -> Self {
-        EnvParser {
-            env: self.env.clone(),
-            parser: self.parser,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Input, E, O> Parser<Input> for EnvParser<E, Input, O>
@@ -124,9 +124,9 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> {
-        (self.parser)(self.env.clone(), input).into()
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, Input::Error> { unreachable!() 
+
+}
 }
 
 /// Constructs a parser out of an environment and a function which needs the given environment to
@@ -173,6 +173,6 @@ pub fn env_parser<E, Input, O>(
 where
     E: Clone,
     Input: Stream,
-{
-    EnvParser { env, parser }
+{ unreachable!() 
+
 }

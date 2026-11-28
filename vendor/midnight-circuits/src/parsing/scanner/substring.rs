@@ -201,33 +201,33 @@ where
         sequence: &[AssignedNative<F>],
         idx: &AssignedNative<F>,
         sub: &[AssignedNative<F>],
-    ) -> Result<(), Error> {
-        if sub.is_empty() {
-            // The circuit logic will assume `sub` is not empty for padding purposes, hence
-            // handling it separately.
-            return Ok(());
-        }
-        // Range-check idx to ensure packing injectivity.
-        self.native_gadget.assert_lower_than_fixed(
-            layouter,
-            idx,
-            &(BigUint::from(1u8) << PARSING_MAX_LEN_BITS),
-        )?;
+    ) -> Result<(), Error> { unreachable!() 
 
-        self.sequence_cache
-            .borrow_mut()
-            .entry(sequence.to_vec())
-            .and_modify(|(calls, len)| {
-                *len += sub.len();
-                calls.push((idx.clone(), vec![], sub.to_vec(), None))
-            })
-            .or_insert_with(|| {
-                let sub_entry = (idx.clone(), vec![], sub.to_vec(), None);
-                (vec![sub_entry], sub.len())
-            });
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Asserts that `sub` is a contiguous subsequence of `sequence` starting at
     /// index `idx` (0-indexed). This function defers the actual circuit work:
@@ -253,11 +253,11 @@ where
         sequence: &[AssignedByte<F>],
         idx: &AssignedNative<F>,
         sub: &[AssignedByte<F>],
-    ) -> Result<(), Error> {
-        let sequence: Sequence<F> = sequence.iter().map(AssignedNative::from).collect();
-        let sub: Sequence<F> = sub.iter().map(AssignedNative::from).collect();
-        self.check_subsequence(layouter, &sequence, idx, &sub)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     /// More permissive version of [`Self::check_bytes`] that allows both
     /// `sequence` and `sub` to include the value 256. This function
@@ -274,12 +274,12 @@ where
         sequence: &[AssignedNative<F>],
         idx: &AssignedNative<F>,
         sub: &[AssignedNative<F>],
-    ) -> Result<(), Error> {
-        for x in sequence.iter().chain(sub) {
-            self.native_gadget.assert_lower_than_fixed(layouter, x, &257u16.into())?;
-        }
-        self.check_subsequence(layouter, sequence, idx, sub)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     /// Asserts that two byte slices of fixed length are element-wise equal.
     /// Proceeds by iterating and asserting equality over cells.
@@ -288,13 +288,13 @@ where
         layouter: &mut impl Layouter<F>,
         v1: &[AssignedByte<F>],
         v2: &[AssignedByte<F>],
-    ) -> Result<(), Error> {
-        assert_eq!(v1.len(), v2.len(), "byte slices must have equal length");
-        for (x, y) in v1.iter().zip(v2.iter()) {
-            self.native_gadget.assert_equal(layouter, x, y)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<F> ScannerChip<F>

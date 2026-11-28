@@ -87,39 +87,39 @@ pub mod pallet {
 impl<T: Config> Pallet<T> {
 	/// Retrieve authority identifiers of the current and next authority set
 	/// sorted and deduplicated.
-	pub fn authorities() -> Vec<AuthorityId> {
-		let mut keys = Keys::<T>::get().to_vec();
-		let next = NextKeys::<T>::get().to_vec();
+	pub fn authorities() -> Vec<AuthorityId> { unreachable!() 
 
-		keys.extend(next);
-		keys.sort();
-		keys.dedup();
 
-		keys.to_vec()
-	}
+
+
+
+
+
+
+}
 
 	/// Retrieve authority identifiers of the current authority set in the original order.
-	pub fn current_authorities() -> WeakBoundedVec<AuthorityId, T::MaxAuthorities> {
-		Keys::<T>::get()
-	}
+	pub fn current_authorities() -> WeakBoundedVec<AuthorityId, T::MaxAuthorities> { unreachable!() 
+
+}
 
 	/// Retrieve authority identifiers of the next authority set in the original order.
-	pub fn next_authorities() -> WeakBoundedVec<AuthorityId, T::MaxAuthorities> {
-		NextKeys::<T>::get()
-	}
+	pub fn next_authorities() -> WeakBoundedVec<AuthorityId, T::MaxAuthorities> { unreachable!() 
 
-	fn initialize_keys(keys: &Vec<AuthorityId>) {
-		if !keys.is_empty() {
-			assert!(Keys::<T>::get().is_empty(), "Keys are already initialized!");
+}
 
-			let bounded_keys =
-				WeakBoundedVec::<AuthorityId, T::MaxAuthorities>::try_from((*keys).clone())
-					.expect("Keys vec too big");
+	fn initialize_keys(keys: &Vec<AuthorityId>) { unreachable!() 
 
-			Keys::<T>::put(&bounded_keys);
-			NextKeys::<T>::put(&bounded_keys);
-		}
-	}
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Config> sp_runtime::BoundToRuntimeAppPublic for Pallet<T> {
@@ -132,47 +132,47 @@ impl<T: Config> OneSessionHandler<T::AccountId> for Pallet<T> {
 	fn on_genesis_session<'a, I: 'a>(authorities: I)
 	where
 		I: Iterator<Item = (&'a T::AccountId, Self::Key)>,
-	{
-		Self::initialize_keys(&authorities.map(|x| x.1).collect::<Vec<_>>());
-	}
+	{ unreachable!() 
+
+}
 
 	fn on_new_session<'a, I: 'a>(changed: bool, validators: I, queued_validators: I)
 	where
 		I: Iterator<Item = (&'a T::AccountId, Self::Key)>,
-	{
-		// Remember who the authorities are for the new and next session.
-		if changed {
-			let keys = validators.map(|x| x.1).collect::<Vec<_>>();
+	{ unreachable!() 
 
-			let bounded_keys = WeakBoundedVec::<_, T::MaxAuthorities>::force_from(
-				keys,
-				Some(
-					"Warning: The session has more validators than expected. \
-				A runtime configuration adjustment may be needed.",
-				),
-			);
 
-			Keys::<T>::put(bounded_keys);
-		}
 
-		// `changed` represents if queued_validators changed in the previous session not in the
-		// current one.
-		let next_keys = queued_validators.map(|x| x.1).collect::<Vec<_>>();
 
-		let next_bounded_keys = WeakBoundedVec::<_, T::MaxAuthorities>::force_from(
-			next_keys,
-			Some(
-				"Warning: The session has more queued validators than expected. \
-			A runtime configuration adjustment may be needed.",
-			),
-		);
 
-		NextKeys::<T>::put(next_bounded_keys);
-	}
 
-	fn on_disabled(_i: u32) {
-		// ignore
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn on_disabled(_i: u32) { unreachable!() 
+
+}
 }
 
 #[cfg(any(feature = "try-runtime", test))]

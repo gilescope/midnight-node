@@ -34,66 +34,66 @@ pub struct SchnorrSignature {
 ///
 /// The hash is computed using Poseidon over the outer curve scalar field (Fr),
 /// then reduced modulo the embedded curve scalar field order.
-fn compute_challenge(ann_x: Fr, ann_y: Fr, pk_x: Fr, pk_y: Fr, msg: &[Fr]) -> EmbeddedFr {
-    let mut hash_input = vec![ann_x, ann_y, pk_x, pk_y];
-    hash_input.extend_from_slice(msg);
-    let hash = transient_hash(&hash_input);
-    fr_to_embedded_fr(hash)
+fn compute_challenge(ann_x: Fr, ann_y: Fr, pk_x: Fr, pk_y: Fr, msg: &[Fr]) -> EmbeddedFr { unreachable!() 
+
+
+
+
 }
 
 /// Converts a BLS12-381 scalar field element to a Jubjub scalar field element
 /// by reducing modulo the Jubjub scalar field order.
-fn fr_to_embedded_fr(fr: Fr) -> EmbeddedFr {
-    let mut wide = [0u8; 64];
-    wide[..32].copy_from_slice(&fr.0.to_bytes_le());
-    EmbeddedFr(embedded::Scalar::from_bytes_wide(&wide))
+fn fr_to_embedded_fr(fr: Fr) -> EmbeddedFr { unreachable!() 
+
+
+
 }
 
 /// Produces a Schnorr signature over the Jubjub curve.
-pub fn sign<R: Rng + CryptoRng>(rng: &mut R, sk: EmbeddedFr, msg: &[Fr]) -> SchnorrSignature {
-    let pk = EmbeddedGroupAffine::generator() * sk;
-    // Unwraps cannot fail as the inner curve is an edwards curve, and the
-    // identity is part of the curve (i.e., identity also has coordinates).
-    let pk_x = pk.x().unwrap();
-    let pk_y = pk.y().unwrap();
+pub fn sign<R: Rng + CryptoRng>(rng: &mut R, sk: EmbeddedFr, msg: &[Fr]) -> SchnorrSignature { unreachable!() 
 
-    let nonce: EmbeddedFr = rng.r#gen();
-    let announcement = EmbeddedGroupAffine::generator() * nonce;
-    let ann_x = announcement.x().unwrap();
-    let ann_y = announcement.y().unwrap();
 
-    let challenge = compute_challenge(ann_x, ann_y, pk_x, pk_y, msg);
-    let response = nonce + challenge * sk;
 
-    SchnorrSignature {
-        announcement,
-        response,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Verifies a Schnorr signature over the Jubjub curve.
-pub fn verify(pk: EmbeddedGroupAffine, msg: &[Fr], sig: &SchnorrSignature) -> bool {
-    // A valid public key and announcement must not be the identity element.
-    if pk.is_identity() || sig.announcement.is_identity() {
-        return false;
-    }
-    let pk_x = pk.x().unwrap();
-    let pk_y = pk.y().unwrap();
+pub fn verify(pk: EmbeddedGroupAffine, msg: &[Fr], sig: &SchnorrSignature) -> bool { unreachable!() 
 
-    let ann_x = sig.announcement.x().unwrap();
-    let ann_y = sig.announcement.y().unwrap();
 
-    let challenge = compute_challenge(ann_x, ann_y, pk_x, pk_y, msg);
 
-    let lhs = EmbeddedGroupAffine::generator() * sig.response;
-    let rhs = sig.announcement + pk * challenge;
 
-    lhs == rhs
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Computes the verifying key from a secret key.
-pub fn vk(sk: EmbeddedFr) -> EmbeddedGroupAffine {
-    EmbeddedGroupAffine::generator() * sk
+pub fn vk(sk: EmbeddedFr) -> EmbeddedGroupAffine { unreachable!() 
+
 }
 
 #[cfg(test)]

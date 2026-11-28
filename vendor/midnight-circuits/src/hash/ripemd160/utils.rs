@@ -16,84 +16,84 @@ pub(super) const NUM_LIMBS: usize = ((WORD - 1) / MAX_LIMB + 2) as usize; // 4
 /// # Panics
 ///
 /// If `rot` is not in the range (0, 16).
-pub(super) fn limb_lengths(rot: u8) -> ([u8; NUM_LIMBS], usize) {
-    /*
-     Given the word size |W| = [`WORD`] and the maximum lookup bit
-     size: [`MAX_LIMB`], the following two equalities hold:
+pub(super) fn limb_lengths(rot: u8) -> ([u8; NUM_LIMBS], usize) { unreachable!() 
 
-     [`WORD`] = n * [`MAX_LIMB`] + [`LAST_LIMB`]
-     rot      = k * [`MAX_LIMB`] + a
 
-     As 0 < rot < 16 in our use case, we have that rot < n * [`MAX_LIMB`].
-     Therefore, by splitting the (k+1)-th limb into two parts of sizes
-     a and b = [`MAX_LIMB`] - a, we can represent the rot bits in the first
-     k+1 limbs:
-     w   = | F0 | F1 | .. |    Fk   | .. | Fn | L |
-         = |<--      rot    -->| S2 | .. | Fn | L |
-    */
-    assert!(rot > 0 && rot < 16);
-    let mut lengths = [MAX_LIMB; NUM_LIMBS];
-    lengths[NUM_LIMBS - 1] = LAST_LIMB;
-    let a = rot % MAX_LIMB;
-    let b = MAX_LIMB - a;
-    // When a == 0, the limb Fk will be split into | 0 | MAX_LIMB |,
-    // thus the value of k should always be incremented by 1.
-    let k = (rot / MAX_LIMB + 1) as usize;
-    lengths[k - 1] = a;
-    lengths[k] = b;
-    (lengths, k)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Given the left rotation offset `rot`, computes the two sets of
 /// coefficients for reconstructing the original word and the left-rotated
 /// word from the limb values.
-pub(super) fn limb_coeffs(rot: u8) -> ([u32; NUM_LIMBS], [u32; NUM_LIMBS]) {
-    /*
-    Based on the limb lengths and k for the rotation offset:
-      w = | F0 | F1 | .. |    Fk   | .. | Fn | L |
-    computes the coefficients [c0, c1, .., c_n+1] such that:
-      w = c0*F0 + c1*F1 + .. + c_n+1*L
-    and the coefficients [c0', c1', .., c_n+1'] such that:
-      rot_w = c0'*F0 + c1'*F1 + .. + c_n+1'*L
-    where rot_w is w left-rotated by `rot` bits.
-    */
-    let compute_coeffs = |lengths: &[u8; NUM_LIMBS]| {
-        let mut acc = 1u32;
-        let mut res = [0u32; NUM_LIMBS];
-        for (i, &len) in lengths.iter().rev().enumerate() {
-            res[i] = acc;
-            acc = acc.wrapping_shl(len as u32);
-        }
-        res.reverse();
-        res
-    };
+pub(super) fn limb_coeffs(rot: u8) -> ([u32; NUM_LIMBS], [u32; NUM_LIMBS]) { unreachable!() 
 
-    let (mut limb_lengths, k) = limb_lengths(rot);
-    let coeffs = compute_coeffs(&limb_lengths);
-    limb_lengths.rotate_left(k);
-    let mut coeffs_rot = compute_coeffs(&limb_lengths);
-    coeffs_rot.rotate_right(k);
-    (coeffs, coeffs_rot)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decomposes a 32-bit word into its limb values based on the provided limb
 /// lengths in big-endian order. It is slightly different from
 /// [`u32_in_be_limbs`], especially when some limb lengths are zero.
-pub(super) fn limb_values(value: u32, rot: u8) -> [u32; NUM_LIMBS] {
-    let (limb_lengths, _) = limb_lengths(rot);
+pub(super) fn limb_values(value: u32, rot: u8) -> [u32; NUM_LIMBS] { unreachable!() 
 
-    let mut result = [0u32; NUM_LIMBS];
-    let mut shift = WORD;
 
-    for (i, &len) in limb_lengths.iter().enumerate() {
-        if len == 0 {
-            result[i] = 0;
-        } else {
-            shift -= len;
-            result[i] = (value >> shift) & ((1 << len) - 1);
-        }
-    }
-    result
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Generates the plain-spreaded lookup table. The limb lengths to be looked up

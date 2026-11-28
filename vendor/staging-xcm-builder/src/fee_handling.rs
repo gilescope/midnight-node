@@ -37,9 +37,9 @@ pub trait HandleFee {
 
 // Default `HandleFee` implementation that just burns the fee.
 impl HandleFee for () {
-	fn handle_fee(_: AssetsInHolding, _: Option<&XcmContext>, _: FeeReason) -> AssetsInHolding {
-		AssetsInHolding::new()
-	}
+	fn handle_fee(_: AssetsInHolding, _: Option<&XcmContext>, _: FeeReason) -> AssetsInHolding { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(1, 30)]
@@ -69,14 +69,14 @@ pub struct XcmFeeManagerFromComponents<WaivedLocations, HandleFee>(
 impl<WaivedLocations: Contains<Location>, FeeHandler: HandleFee> FeeManager
 	for XcmFeeManagerFromComponents<WaivedLocations, FeeHandler>
 {
-	fn is_waived(origin: Option<&Location>, _: FeeReason) -> bool {
-		let Some(loc) = origin else { return false };
-		WaivedLocations::contains(loc)
-	}
+	fn is_waived(origin: Option<&Location>, _: FeeReason) -> bool { unreachable!() 
 
-	fn handle_fee(fee: AssetsInHolding, context: Option<&XcmContext>, reason: FeeReason) {
-		FeeHandler::handle_fee(fee, context, reason);
-	}
+
+}
+
+	fn handle_fee(fee: AssetsInHolding, context: Option<&XcmContext>, reason: FeeReason) { unreachable!() 
+
+}
 }
 
 /// A `HandleFee` implementation that simply deposits the fees into a specific on-chain
@@ -98,10 +98,10 @@ impl<AssetTransactor: TransactAsset, ReceiverAccount: Get<Location>> HandleFee
 		fee: AssetsInHolding,
 		context: Option<&XcmContext>,
 		_reason: FeeReason,
-	) -> AssetsInHolding {
-		deposit_or_burn_fee::<AssetTransactor>(fee, context, ReceiverAccount::get());
-		AssetsInHolding::new()
-	}
+	) -> AssetsInHolding { unreachable!() 
+
+
+}
 }
 
 /// Try to deposit the given fee in the specified account.
@@ -110,17 +110,17 @@ pub fn deposit_or_burn_fee<AssetTransactor: TransactAsset>(
 	fee: AssetsInHolding,
 	context: Option<&XcmContext>,
 	dest: Location,
-) {
-	// If `fee` contains multiple assets, we need to process one fungible asset at a time.
-	// Non-fungibles are ignored.
-	for (asset_id, credit) in fee.fungible.into_iter() {
-		let fee_asset = AssetsInHolding::new_from_fungible_credit(asset_id, credit);
-		if let Err((unspent, e)) = AssetTransactor::deposit_asset(fee_asset, &dest, context) {
-			tracing::trace!(
-				target: "xcm::fees",
-				"`AssetTransactor::deposit_asset` returned error: {e:?}. \
-				Dropping fee: {unspent:?} (might be burned).",
-			);
-		}
-	}
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }

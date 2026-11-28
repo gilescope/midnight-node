@@ -41,30 +41,30 @@ pub struct VerifyingKey(ecdsa::VerifyingKey);
 // ecdsa::VerifyingKey does not carry serde impls (unlike schnorr::VerifyingKey),
 // so we implement them manually via the 33-byte SEC1 compressed encoding.
 impl Serialize for VerifyingKey {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_bytes(self.0.to_sec1_point(true).as_bytes())
-    }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for VerifyingKey {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let buf = serde_bytes::ByteBuf::deserialize(deserializer)?;
-        ecdsa::VerifyingKey::from_sec1_bytes(buf.as_ref())
-            .map(VerifyingKey)
-            .map_err(serde::de::Error::custom)
-    }
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Hash for VerifyingKey {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        state.write(self.0.to_sec1_point(true).as_bytes());
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialOrd for VerifyingKey {
-    fn partial_cmp(&self, other: &VerifyingKey) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &VerifyingKey) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for VerifyingKey {
@@ -76,16 +76,16 @@ impl Ord for VerifyingKey {
 }
 
 impl Default for VerifyingKey {
-    fn default() -> Self {
-        // Generator point.
-        VerifyingKey(
-            ecdsa::VerifyingKey::from_sec1_bytes(&[
-                2, 121, 190, 102, 126, 249, 220, 187, 172, 85, 160, 98, 149, 206, 135, 11, 7, 2,
-                155, 252, 219, 45, 206, 40, 217, 89, 242, 129, 91, 22, 248, 23, 152,
-            ])
-            .expect("static verifying key should be valid"),
-        )
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Debug for VerifyingKey {
@@ -99,10 +99,10 @@ impl BinaryHashRepr for VerifyingKey {
         writer.write(self.0.to_sec1_point(true).as_bytes());
     }
 
-    fn binary_len(&self) -> usize {
-        // Compressed SEC1.
-        33
-    }
+    fn binary_len(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -111,18 +111,18 @@ simple_arbitrary!(VerifyingKey);
 serialize::randomised_serialization_test!(VerifyingKey);
 
 impl Distribution<VerifyingKey> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> VerifyingKey {
-        SigningKey::sample(OsRng).verifying_key()
-    }
+    fn sample<R: Rng + ?Sized>(&self, _rng: &mut R) -> VerifyingKey { unreachable!() 
+
+}
 }
 
 impl Tagged for VerifyingKey {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("ecdsa-verifying-key[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "ecdsa-verifying-key[v1]".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(VerifyingKey);
 
@@ -161,22 +161,22 @@ impl VerifyingKey {
 pub struct SigningKey(ecdsa::SigningKey);
 
 impl Tagged for SigningKey {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("ecdsa-signing-key[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "ecdsa-signing-key[v1]".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(SigningKey);
 
 impl SigningKey {
     /// Samples a new secret key from secure randomness.
-    pub fn sample<R: Rng + CryptoRng>(mut rng: R) -> Self {
-        SigningKey(ecdsa::SigningKey::generate_from_rng(&mut RngCompat(
-            &mut rng,
-        )))
-    }
+    pub fn sample<R: Rng + CryptoRng>(mut rng: R) -> Self { unreachable!() 
+
+
+
+}
 
     /// Returns the corresponding verifying public key.
     pub fn verifying_key(&self) -> VerifyingKey {
@@ -196,9 +196,9 @@ impl SigningKey {
 }
 
 impl Debug for SigningKey {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "<secret key>")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Serializable for SigningKey {
@@ -227,15 +227,15 @@ impl Deserializable for SigningKey {
 pub struct Signature(ecdsa::Signature);
 
 impl Hash for Signature {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        state.write(&self.0.to_bytes()[..]);
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 impl PartialOrd for Signature {
-    fn partial_cmp(&self, other: &Signature) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Signature) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Signature {
@@ -247,17 +247,17 @@ impl Ord for Signature {
 }
 
 impl Default for Signature {
-    fn default() -> Signature {
-        // (1, 1)
-        Signature(
-            ecdsa::Signature::from_slice(&[
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                0, 0, 0, 0, 0, 0, 0, 1,
-            ])
-            .expect("static signature should be valid"),
-        )
-    }
+    fn default() -> Signature { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "proptest")]
@@ -266,21 +266,21 @@ simple_arbitrary!(Signature);
 serialize::randomised_serialization_test!(Signature);
 
 impl Distribution<Signature> for Standard {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Signature {
-        let signing_key = SigningKey::sample(OsRng);
-        let mut message = Vec::with_bounded_capacity(32);
-        rng.fill_bytes(&mut message);
-        signing_key.sign(&message)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Signature { unreachable!() 
+
+
+
+
+}
 }
 
 impl Tagged for Signature {
-    fn tag() -> Cow<'static, str> {
-        Cow::Borrowed("ecdsa-signature[v1]")
-    }
-    fn tag_unique_factor() -> String {
-        "ecdsa-signature[v1]".into()
-    }
+    fn tag() -> Cow<'static, str> { unreachable!() 
+
+}
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 tag_enforcement_test!(Signature);
 
@@ -289,10 +289,10 @@ impl Serializable for Signature {
         writer.write_all(&self.0.to_bytes())
     }
 
-    fn serialized_size(&self) -> usize {
-        // 32-byte r + 32-byte s.
-        64
-    }
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+}
 }
 
 impl Deserializable for Signature {

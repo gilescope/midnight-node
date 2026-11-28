@@ -34,40 +34,40 @@ pub enum Encoding {
 }
 
 impl Default for Encoding {
-    fn default() -> Self {
-        Self::B64
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Encoding {
     /// Decode a Base64 string into the provided destination buffer.
-    pub fn decode(self, src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], B64Error> {
-        match self {
-            Self::B64 => B64::decode(src, dst),
-            Self::Bcrypt => Base64Bcrypt::decode(src, dst),
-            Self::Crypt => Base64Crypt::decode(src, dst),
-        }
-    }
+    pub fn decode(self, src: impl AsRef<[u8]>, dst: &mut [u8]) -> Result<&[u8], B64Error> { unreachable!() 
+
+
+
+
+
+}
 
     /// Encode the input byte slice as Base64.
     ///
     /// Writes the result into the provided destination slice, returning an
     /// ASCII-encoded Base64 string value.
-    pub fn encode<'a>(self, src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, B64Error> {
-        match self {
-            Self::B64 => B64::encode(src, dst),
-            Self::Bcrypt => Base64Bcrypt::encode(src, dst),
-            Self::Crypt => Base64Crypt::encode(src, dst),
-        }
-        .map_err(Into::into)
-    }
+    pub fn encode<'a>(self, src: &[u8], dst: &'a mut [u8]) -> Result<&'a str, B64Error> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Get the length of Base64 produced by encoding the given bytes.
-    pub fn encoded_len(self, bytes: &[u8]) -> usize {
-        match self {
-            Self::B64 => B64::encoded_len(bytes),
-            Self::Bcrypt => Base64Bcrypt::encoded_len(bytes),
-            Self::Crypt => Base64Crypt::encoded_len(bytes),
-        }
-    }
+    pub fn encoded_len(self, bytes: &[u8]) -> usize { unreachable!() 
+
+
+
+
+
+}
 }

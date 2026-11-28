@@ -25,41 +25,41 @@ pub struct ChunkedEncoder {
 }
 
 impl ChunkedEncoder {
-    pub fn new(config: Config) -> ChunkedEncoder {
-        ChunkedEncoder {
-            config,
-            max_input_chunk_len: max_input_length(BUF_SIZE, config),
-        }
-    }
+    pub fn new(config: Config) -> ChunkedEncoder { unreachable!() 
 
-    pub fn encode<S: Sink>(&self, bytes: &[u8], sink: &mut S) -> Result<(), S::Error> {
-        let mut encode_buf: [u8; BUF_SIZE] = [0; BUF_SIZE];
-        let encode_table = self.config.char_set.encode_table();
 
-        let mut input_index = 0;
 
-        while input_index < bytes.len() {
-            // either the full input chunk size, or it's the last iteration
-            let input_chunk_len = cmp::min(self.max_input_chunk_len, bytes.len() - input_index);
 
-            let chunk = &bytes[input_index..(input_index + input_chunk_len)];
+}
 
-            let mut b64_bytes_written = encode_to_slice(chunk, &mut encode_buf, encode_table);
+    pub fn encode<S: Sink>(&self, bytes: &[u8], sink: &mut S) -> Result<(), S::Error> { unreachable!() 
 
-            input_index += input_chunk_len;
-            let more_input_left = input_index < bytes.len();
 
-            if self.config.pad && !more_input_left {
-                // no more input, add padding if needed. Buffer will have room because
-                // max_input_length leaves room for it.
-                b64_bytes_written += add_padding(bytes.len(), &mut encode_buf[b64_bytes_written..]);
-            }
 
-            sink.write_encoded_bytes(&encode_buf[0..b64_bytes_written])?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Calculate the longest input that can be encoded for the given output buffer size.
@@ -69,18 +69,18 @@ impl ChunkedEncoder {
 ///
 /// The input length will always be a multiple of 3 so that no encoding state has to be carried over
 /// between chunks.
-fn max_input_length(encoded_buf_len: usize, config: Config) -> usize {
-    let effective_buf_len = if config.pad {
-        // make room for padding
-        encoded_buf_len
-            .checked_sub(2)
-            .expect("Don't use a tiny buffer")
-    } else {
-        encoded_buf_len
-    };
+fn max_input_length(encoded_buf_len: usize, config: Config) -> usize { unreachable!() 
 
-    // No padding, so just normal base64 expansion.
-    (effective_buf_len / 4) * 3
+
+
+
+
+
+
+
+
+
+
 }
 
 // A really simple sink that just appends to a string

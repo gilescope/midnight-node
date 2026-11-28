@@ -24,9 +24,9 @@ where
         other: &Rhs,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        !Self::relative_eq(self, other, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -89,21 +89,21 @@ impl_relative_eq!(f64, i64);
 
 impl<'a, T: RelativeEq + ?Sized> RelativeEq for &'a T {
     #[inline]
-    fn default_max_relative() -> T::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn relative_eq(&self, other: &&'a T, epsilon: T::Epsilon, max_relative: T::Epsilon) -> bool {
-        T::relative_eq(*self, *other, epsilon, max_relative)
-    }
+    fn relative_eq(&self, other: &&'a T, epsilon: T::Epsilon, max_relative: T::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: RelativeEq + ?Sized> RelativeEq for &'a mut T {
     #[inline]
-    fn default_max_relative() -> T::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -111,16 +111,16 @@ impl<'a, T: RelativeEq + ?Sized> RelativeEq for &'a mut T {
         other: &&'a mut T,
         epsilon: T::Epsilon,
         max_relative: T::Epsilon,
-    ) -> bool {
-        T::relative_eq(*self, *other, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RelativeEq + Copy> RelativeEq for cell::Cell<T> {
     #[inline]
-    fn default_max_relative() -> T::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -128,16 +128,16 @@ impl<T: RelativeEq + Copy> RelativeEq for cell::Cell<T> {
         other: &cell::Cell<T>,
         epsilon: T::Epsilon,
         max_relative: T::Epsilon,
-    ) -> bool {
-        T::relative_eq(&self.get(), &other.get(), epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: RelativeEq + ?Sized> RelativeEq for cell::RefCell<T> {
     #[inline]
-    fn default_max_relative() -> T::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -145,9 +145,9 @@ impl<T: RelativeEq + ?Sized> RelativeEq for cell::RefCell<T> {
         other: &cell::RefCell<T>,
         epsilon: T::Epsilon,
         max_relative: T::Epsilon,
-    ) -> bool {
-        T::relative_eq(&self.borrow(), &other.borrow(), epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+}
 }
 
 impl<A, B> RelativeEq<[B]> for [A]
@@ -156,16 +156,16 @@ where
     A::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> A::Epsilon {
-        A::default_max_relative()
-    }
+    fn default_max_relative() -> A::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn relative_eq(&self, other: &[B], epsilon: A::Epsilon, max_relative: A::Epsilon) -> bool {
-        self.len() == other.len()
-            && Iterator::zip(self.iter(), other)
-                .all(|(x, y)| A::relative_eq(x, y, epsilon.clone(), max_relative.clone()))
-    }
+    fn relative_eq(&self, other: &[B], epsilon: A::Epsilon, max_relative: A::Epsilon) -> bool { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "num-complex")]
@@ -174,9 +174,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> T::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -184,8 +184,8 @@ where
         other: &Complex<T>,
         epsilon: T::Epsilon,
         max_relative: T::Epsilon,
-    ) -> bool {
-        T::relative_eq(&self.re, &other.re, epsilon.clone(), max_relative.clone())
-            && T::relative_eq(&self.im, &other.im, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }

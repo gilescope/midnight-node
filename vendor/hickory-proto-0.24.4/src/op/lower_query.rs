@@ -22,12 +22,12 @@ pub struct LowerQuery {
 
 impl LowerQuery {
     /// Create a new query from name and type, class defaults to IN
-    pub fn query(query: Query) -> Self {
-        Self {
-            name: LowerName::new(query.name()),
-            original: query,
-        }
-    }
+    pub fn query(query: Query) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// ```text
     /// QNAME           a domain name represented as a sequence of labels, where
@@ -37,14 +37,14 @@ impl LowerQuery {
     ///                 that this field may be an odd number of octets; no
     ///                 padding is used.
     /// ```
-    pub fn name(&self) -> &LowerName {
-        &self.name
-    }
+    pub fn name(&self) -> &LowerName { unreachable!() 
+
+}
 
     /// Returns the original with the `Name`s case preserved
-    pub fn original(&self) -> &Query {
-        &self.original
-    }
+    pub fn original(&self) -> &Query { unreachable!() 
+
+}
 
     /// ```text
     /// QTYPE           a two octet code which specifies the type of the query.
@@ -52,46 +52,46 @@ impl LowerQuery {
     ///                 TYPE field, together with some more general codes which
     ///                 can match more than one type of RR.
     /// ```
-    pub fn query_type(&self) -> RecordType {
-        self.original.query_type()
-    }
+    pub fn query_type(&self) -> RecordType { unreachable!() 
+
+}
 
     /// ```text
     /// QCLASS          a two octet code that specifies the class of the query.
     ///                 For example, the QCLASS field is IN for the Internet.
     /// ```
-    pub fn query_class(&self) -> DNSClass {
-        self.original.query_class()
-    }
+    pub fn query_class(&self) -> DNSClass { unreachable!() 
+
+}
 }
 
 impl From<Query> for LowerQuery {
-    fn from(query: Query) -> Self {
-        Self::query(query)
-    }
+    fn from(query: Query) -> Self { unreachable!() 
+
+}
 }
 
 impl BinEncodable for LowerQuery {
-    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> {
-        self.original.emit(encoder)
-    }
+    fn emit(&self, encoder: &mut BinEncoder<'_>) -> ProtoResult<()> { unreachable!() 
+
+}
 }
 
 impl<'r> BinDecodable<'r> for LowerQuery {
-    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> {
-        let original = Query::read(decoder)?;
-        Ok(Self::query(original))
-    }
+    fn read(decoder: &mut BinDecoder<'r>) -> ProtoResult<Self> { unreachable!() 
+
+
+}
 }
 
 impl Display for LowerQuery {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(
-            f,
-            "name: {} type: {} class: {}",
-            self.name,
-            self.original.query_type(),
-            self.original.query_class()
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

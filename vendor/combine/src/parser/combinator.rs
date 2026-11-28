@@ -38,15 +38,15 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let checkpoint = input.checkpoint();
-        let result = self.0.parse_mode(mode, input, state);
-        ctry!(input.reset(checkpoint).committed());
-        match result {
-            CommitOk(_) | PeekOk(_) => PeekErr(Input::Error::empty(input.position()).into()),
-            CommitErr(_) | PeekErr(_) => PeekOk(()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
     fn add_error(&mut self, _errors: &mut Tracked<<Input as StreamOnce>::Error>) {}
@@ -78,8 +78,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     P::Output: Into<Info<<Input as StreamOnce>::Token, <Input as StreamOnce>::Range, &'static str>>,
-{
-    NotFollowedBy(parser)
+{ unreachable!() 
+
 }
 
 /*
@@ -97,9 +97,9 @@ where
     type PartialState = P::PartialState;
 
     #[inline]
-    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        self.parse_lazy(input)
-    }
+    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -111,9 +111,9 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        self.parse_mode(mode, input, state)
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn parse_mode_impl<M>(
@@ -124,18 +124,18 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        match self.0.parse_committed_mode(mode, input, state) {
-            v @ CommitOk(_) | v @ PeekOk(_) | v @ PeekErr(_) => v,
-            CommitErr(err) => {
-                if input.is_partial() && err.is_unexpected_end_of_input() {
-                    CommitErr(err)
-                } else {
-                    PeekErr(err.into())
-                }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -160,8 +160,8 @@ pub fn attempt<Input, P>(p: P) -> Try<P>
 where
     Input: Stream,
     P: Parser<Input>,
-{
-    Try(p)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -176,13 +176,13 @@ where
     type PartialState = ();
 
     #[inline]
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        let before = input.checkpoint();
-        let result = self.0.parse_lazy(input);
-        ctry!(input.reset(before).committed());
-        let (o, _input) = ctry!(result);
-        PeekOk(o)
-    }
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -207,8 +207,8 @@ pub fn look_ahead<Input, P>(p: P) -> LookAhead<P>
 where
     Input: Stream,
     P: Parser<Input>,
-{
-    LookAhead(p)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -277,14 +277,14 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        match self.0.parse_mode(mode, input, state) {
-            CommitOk(x) => CommitOk((self.1)(x, input)),
-            PeekOk(x) => PeekOk((self.1)(x, input)),
-            CommitErr(err) => CommitErr(err),
-            PeekErr(err) => PeekErr(err),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -297,8 +297,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     F: FnMut(P::Output, &mut Input) -> B,
-{
-    MapInput(p, f)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -438,62 +438,62 @@ impl<F, P> Recognize<F, P> {
         P: Parser<Input>,
         Input: Stream,
         F: Default + Extend<Input::Token>,
-    {
-        match result {
-            PeekOk(_) => {
-                let last_position = input.position();
-                ctry!(input.reset(before).committed());
+    { unreachable!() 
 
-                while input.position() != last_position {
-                    match input.uncons() {
-                        Ok(elem) => elements.extend(Some(elem)),
-                        Err(err) => {
-                            return PeekErr(
-                                <Input as StreamOnce>::Error::from_error(input.position(), err)
-                                    .into(),
-                            );
-                        }
-                    }
-                }
-                PeekOk(mem::take(elements))
-            }
-            CommitOk(_) => {
-                let last_position = input.position();
-                ctry!(input.reset(before).committed());
 
-                while input.position() != last_position {
-                    match input.uncons() {
-                        Ok(elem) => elements.extend(Some(elem)),
-                        Err(err) => {
-                            return CommitErr(<Input as StreamOnce>::Error::from_error(
-                                input.position(),
-                                err,
-                            ));
-                        }
-                    }
-                }
-                CommitOk(mem::take(elements))
-            }
-            CommitErr(err) => {
-                let last_position = input.position();
-                ctry!(input.reset(before).committed());
 
-                while input.position() != last_position {
-                    match input.uncons() {
-                        Ok(elem) => elements.extend(Some(elem)),
-                        Err(err) => {
-                            return CommitErr(<Input as StreamOnce>::Error::from_error(
-                                input.position(),
-                                err,
-                            ));
-                        }
-                    }
-                }
-                CommitErr(err)
-            }
-            PeekErr(err) => PeekErr(err),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Input, P, F> Parser<Input> for Recognize<F, P>
@@ -514,18 +514,18 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let (ref mut elements, ref mut child_state) = *state;
+    { unreachable!() 
 
-        let before = input.checkpoint();
-        let result = self.0.parse_mode(mode, input, child_state);
-        Self::recognize_result(elements, before, input, result)
-    }
+
+
+
+
+}
 
     #[inline]
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        self.0.add_error(errors)
-    }
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Constructs a parser which returns the tokens parsed by `parser` accumulated in
@@ -544,8 +544,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     F: Default + Extend<<Input as StreamOnce>::Token>,
-{
-    Recognize(parser, PhantomData)
+{ unreachable!() 
+
 }
 
 pub enum Either<L, R> {
@@ -566,12 +566,12 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        match *self {
-            Either::Left(ref mut x) => x.parse_lazy(input),
-            Either::Right(ref mut x) => x.parse_lazy(input),
-        }
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -583,50 +583,50 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        match *self {
-            Either::Left(ref mut x) => {
-                match *state {
-                    None | Some(Either::Right(_)) => {
-                        *state = Some(Either::Left(L::PartialState::default()))
-                    }
-                    Some(Either::Left(_)) => (),
-                }
-                x.parse_mode(
-                    mode,
-                    input,
-                    match state {
-                        Some(Either::Left(state)) => state,
-                        _ => unreachable!(),
-                    },
-                )
-            }
-            Either::Right(ref mut x) => {
-                match *state {
-                    None | Some(Either::Left(_)) => {
-                        *state = Some(Either::Right(R::PartialState::default()))
-                    }
-                    Some(Either::Right(_)) => (),
-                }
-                x.parse_mode(
-                    mode,
-                    input,
-                    match state {
-                        Some(Either::Right(state)) => state,
-                        _ => unreachable!(),
-                    },
-                )
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn add_error(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) {
-        match *self {
-            Either::Left(ref mut x) => x.add_error(error),
-            Either::Right(ref mut x) => x.add_error(error),
-        }
-    }
+    fn add_error(&mut self, error: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+
+}
 }
 
 pub struct NoPartial<P>(P);
@@ -643,9 +643,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -657,9 +657,9 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        self.0.parse_lazy(input)
-    }
+    { unreachable!() 
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -668,8 +668,8 @@ pub fn no_partial<Input, P>(p: P) -> NoPartial<P>
 where
     Input: Stream,
     P: Parser<Input>,
-{
-    NoPartial(p)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -686,9 +686,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input).map(|_| ())
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -739,9 +739,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -753,29 +753,29 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let mut new_child_state;
-        let result = {
-            let child_state = if state.0.is_none() {
-                new_child_state = Some(Default::default());
-                new_child_state.as_mut().unwrap()
-            } else {
-                new_child_state = None;
-                state.0.as_mut().unwrap().downcast_mut().unwrap()
-            };
+    { unreachable!() 
 
-            self.0.parse_mode(mode, input, child_state)
-        };
 
-        if let CommitErr(_) = result {
-            if state.0.is_none() {
-                // FIXME Make None unreachable for LLVM
-                state.0 = Some(Box::new(new_child_state.unwrap()));
-            }
-        }
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -815,8 +815,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     P::PartialState: 'static,
-{
-    AnyPartialStateParser(p)
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]
@@ -842,9 +842,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -856,29 +856,29 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let mut new_child_state;
-        let result = {
-            let child_state = if state.0.is_none() {
-                new_child_state = Some(Default::default());
-                new_child_state.as_mut().unwrap()
-            } else {
-                new_child_state = None;
-                state.0.as_mut().unwrap().downcast_mut().unwrap()
-            };
+    { unreachable!() 
 
-            self.0.parse_mode(mode, input, child_state)
-        };
 
-        if let CommitErr(_) = result {
-            if state.0.is_none() {
-                // FIXME Make None unreachable for LLVM
-                state.0 = Some(Box::new(new_child_state.unwrap()));
-            }
-        }
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -918,8 +918,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     P::PartialState: Send + 'static,
-{
-    AnySendPartialStateParser(p)
+{ unreachable!() 
+
 }
 
 #[cfg(feature = "alloc")]
@@ -945,9 +945,9 @@ where
     fn parse_lazy(
         &mut self,
         input: &mut Input,
-    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> {
-        self.0.parse_lazy(input)
-    }
+    ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
     #[inline]
@@ -959,29 +959,29 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let mut new_child_state;
-        let result = {
-            let child_state = if state.0.is_none() {
-                new_child_state = Some(Default::default());
-                new_child_state.as_mut().unwrap()
-            } else {
-                new_child_state = None;
-                state.0.as_mut().unwrap().downcast_mut().unwrap()
-            };
+    { unreachable!() 
 
-            self.0.parse_mode(mode, input, child_state)
-        };
 
-        if let CommitErr(_) = result {
-            if state.0.is_none() {
-                // FIXME Make None unreachable for LLVM
-                state.0 = Some(Box::new(new_child_state.unwrap()));
-            }
-        }
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error add_committed_expected_error parser_count, 0);
 }
@@ -1019,8 +1019,8 @@ where
     Input: Stream,
     P: Parser<Input>,
     P::PartialState: Send + Sync + 'static,
-{
-    AnySendSyncPartialStateParser(p)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -1034,13 +1034,13 @@ where
     type Output = O;
     type PartialState = R::PartialState;
 
-    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        (self.0)().parse_stream(input)
-    }
+    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
 
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        (self.0)().parse_lazy(input)
-    }
+}
+
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
+
+}
 
     parse_mode!(Input);
 
@@ -1052,9 +1052,9 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        (self.0)().parse_mode(mode, input, state)
-    }
+    { unreachable!() 
+
+}
 
     fn parse_mode_impl<M>(
         &mut self,
@@ -1064,17 +1064,17 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        (self.0)().parse_mode_impl(mode, input, state)
-    }
+    { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        (self.0)().add_error(errors);
-    }
+}
 
-    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        (self.0)().add_committed_expected_error(errors);
-    }
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
+
+    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Constructs the parser lazily on each `parse_*` call. Can be used to effectively reduce the
@@ -1090,8 +1090,8 @@ where
     Input: Stream,
     P: FnMut() -> R,
     R: Parser<Input>,
-{
-    Lazy(p)
+{ unreachable!() 
+
 }
 
 #[derive(Copy, Clone)]
@@ -1101,13 +1101,13 @@ impl<P, R> Factory<P, R> {
     fn parser<Input>(&mut self, input: &mut Input) -> &mut R
     where
         P: FnMut(&mut Input) -> R,
-    {
-        if let Some(ref mut r) = self.1 {
-            return r;
-        }
-        self.1 = Some((self.0)(input));
-        self.1.as_mut().unwrap()
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<Input, O, P, R> Parser<Input> for Factory<P, R>
@@ -1129,26 +1129,26 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        // Always ask for a new parser except if we are in a partial call being resumed as we want
-        // to resume the same parser then
-        if mode.is_first() {
-            self.1 = None;
-        }
-        self.parser(input).parse_mode_impl(mode, input, state)
-    }
+    { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        if let Some(parser) = &mut self.1 {
-            parser.add_error(errors);
-        }
-    }
 
-    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        if let Some(parser) = &mut self.1 {
-            parser.add_committed_expected_error(errors);
-        }
-    }
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+}
+
+    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+
+
+}
 }
 
 /// Constructs the parser lazily on each `parse_*` call. This is similar to [`lazy`][] but it
@@ -1172,8 +1172,8 @@ where
     Input: Stream,
     P: FnMut(&mut Input) -> R,
     R: Parser<Input>,
-{
-    Factory(p, None)
+{ unreachable!() 
+
 }
 
 mod internal {
@@ -1190,46 +1190,46 @@ pub trait StrLike: Sealed {
 impl Sealed for String {}
 #[cfg(feature = "alloc")]
 impl StrLike for String {
-    fn from_utf8(&self) -> Option<&str> {
-        Some(self)
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl<'a> Sealed for &'a str {}
 impl<'a> StrLike for &'a str {
-    fn from_utf8(&self) -> Option<&str> {
-        Some(*self)
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl Sealed for str {}
 impl StrLike for str {
-    fn from_utf8(&self) -> Option<&str> {
-        Some(self)
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Sealed for Vec<u8> {}
 #[cfg(feature = "alloc")]
 impl StrLike for Vec<u8> {
-    fn from_utf8(&self) -> Option<&str> {
-        (**self).from_utf8()
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl<'a> Sealed for &'a [u8] {}
 impl<'a> StrLike for &'a [u8] {
-    fn from_utf8(&self) -> Option<&str> {
-        (**self).from_utf8()
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl Sealed for [u8] {}
 impl StrLike for [u8] {
-    fn from_utf8(&self) -> Option<&str> {
-        str::from_utf8(self).ok()
-    }
+    fn from_utf8(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 parser! {
@@ -1296,17 +1296,17 @@ where
     type Output = O;
     type PartialState = S;
 
-    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        let mut x = None;
-        (self.0)(&mut |parser| x = Some(parser.parse_stream(input)));
-        x.expect("Parser")
-    }
+    fn parse_stream(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
 
-    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> {
-        let mut x = None;
-        (self.0)(&mut |parser| x = Some(parser.parse_lazy(input)));
-        x.expect("Parser")
-    }
+
+
+}
+
+    fn parse_lazy(&mut self, input: &mut Input) -> ParseResult<O, <Input as StreamOnce>::Error> { unreachable!() 
+
+
+
+}
 
     parse_mode!(Input);
 
@@ -1318,25 +1318,25 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let mut x = None;
-        (self.0)(&mut |parser| {
-            x = Some(if mode.is_first() {
-                parser.parse_first(input, state)
-            } else {
-                parser.parse_partial(input, state)
-            })
-        });
-        x.expect("Parser")
-    }
+    { unreachable!() 
 
-    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        (self.0)(&mut |parser| parser.add_error(errors));
-    }
 
-    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) {
-        (self.0)(&mut |parser| parser.add_committed_expected_error(errors));
-    }
+
+
+
+
+
+
+
+}
+
+    fn add_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
+
+    fn add_committed_expected_error(&mut self, errors: &mut Tracked<<Input as StreamOnce>::Error>) { unreachable!() 
+
+}
 }
 
 /// Alias over `Opaque` where the function can be a plain function pointer (does not need to
@@ -1400,8 +1400,8 @@ where
     Input: Stream,
     S: Default,
     F: FnMut(&mut dyn FnMut(&mut dyn Parser<Input, Output = O, PartialState = S>)),
-{
-    Opaque(f, PhantomData)
+{ unreachable!() 
+
 }
 
 /// Convenience macro over [`opaque`][].
@@ -1449,15 +1449,15 @@ where
     ) -> ParseResult<Self::Output, Input::Error>
     where
         M: ParseMode,
-    {
-        let mut input_inner = match self.converter.convert(input) {
-            Ok(x) => x,
-            Err(err) => return PeekErr(err.into()),
-        };
-        self.parser
-            .parse_mode(mode, &mut input_inner, state)
-            .map_err(|err| self.converter.convert_error(input, err))
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 pub trait Converter<'a, Input>
@@ -1483,12 +1483,12 @@ where
     InputInner: Stream + 'a,
 {
     type InputInner = InputInner;
-    fn convert(&mut self, input: &'a mut Input) -> Result<InputInner, Input::Error> {
-        (self.0)(input)
-    }
-    fn convert_error(&mut self, input: &'a mut Input, error: InputInner::Error) -> Input::Error {
-        (self.1)(input, error)
-    }
+    fn convert(&mut self, input: &'a mut Input) -> Result<InputInner, Input::Error> { unreachable!() 
+
+}
+    fn convert_error(&mut self, input: &'a mut Input, error: InputInner::Error) -> Input::Error { unreachable!() 
+
+}
 }
 
 pub fn input_converter<Input, InputInner, P, C>(
@@ -1500,12 +1500,12 @@ where
     InputInner: Stream,
     P: Parser<InputInner>,
     for<'c> C: Converter<'c, Input, InputInner = InputInner>,
-{
-    InputConverter {
-        parser,
-        converter,
-        _marker: PhantomData,
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[derive(Clone)]
@@ -1529,19 +1529,19 @@ where
     ) -> ParseResult<Self::Output, <Input as StreamOnce>::Error>
     where
         M: ParseMode,
-    {
-        let start = input.position().start;
-        self.0.parse_mode(mode, input, state).map_err(|mut err| {
-            let error_span = err.position();
-            // If an inner `spanned` combinator has already attached its span that will be more
-            // specific so only set a span if the current error has a position, not a span
-            if error_span.start == error_span.end {
-                let end = input.position().end;
-                err.set_position(Span { start, end });
-            }
-            err
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     forward_parser!(Input, add_error, add_committed_expected_error, 0);
 }
@@ -1553,6 +1553,6 @@ pub fn spanned<Input, P>(p: P) -> Spanned<P>
 where
     P: Parser<Input>,
     Input: Stream,
-{
-    Spanned(p)
+{ unreachable!() 
+
 }

@@ -40,14 +40,14 @@ impl DeInteger<'_> {
     /// Requires [`DeInteger::radix`] to interpret
     ///
     /// See [`Display`][std::fmt::Display] for a representation that includes the radix
-    pub fn as_str(&self) -> &str {
-        self.inner.as_ref()
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Numeric base of [`DeInteger::as_str`]
-    pub fn radix(&self) -> u32 {
-        self.radix
-    }
+    pub fn radix(&self) -> u32 { unreachable!() 
+
+}
 }
 
 impl Default for DeInteger<'_> {
@@ -60,22 +60,22 @@ impl Default for DeInteger<'_> {
 }
 
 impl core::fmt::Display for DeInteger<'_> {
-    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self.radix {
-            2 => "0b".fmt(formatter)?,
-            8 => "0o".fmt(formatter)?,
-            10 => {}
-            16 => "0x".fmt(formatter)?,
-            _ => {
-                unreachable!(
-                    "we should only ever have 2, 8, 10, and 16 radix, not {}",
-                    self.radix
-                )
-            }
-        }
-        self.as_str().fmt(formatter)?;
-        Ok(())
-    }
+    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a TOML integer
@@ -101,18 +101,18 @@ impl DeFloat<'_> {
 }
 
 impl Default for DeFloat<'_> {
-    fn default() -> Self {
-        Self {
-            inner: DeString::Borrowed("0.0"),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl core::fmt::Display for DeFloat<'_> {
-    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.as_str().fmt(formatter)?;
-        Ok(())
-    }
+    fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// Representation of a TOML value.
@@ -136,44 +136,44 @@ pub enum DeValue<'i> {
 
 impl<'i> DeValue<'i> {
     /// Parse a TOML value
-    pub fn parse(input: &'i str) -> Result<Spanned<Self>, crate::de::Error> {
-        let source = toml_parser::Source::new(input);
-        let mut errors = crate::de::error::TomlSink::<Option<_>>::new(source);
-        let value = crate::de::parser::parse_value(source, &mut errors);
-        if let Some(err) = errors.into_inner() {
-            Err(err)
-        } else {
-            Ok(value)
-        }
-    }
+    pub fn parse(input: &'i str) -> Result<Spanned<Self>, crate::de::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Parse a TOML value, with best effort recovery on error
-    pub fn parse_recoverable(input: &'i str) -> (Spanned<Self>, Vec<crate::de::Error>) {
-        let source = toml_parser::Source::new(input);
-        let mut errors = crate::de::error::TomlSink::<Vec<_>>::new(source);
-        let value = crate::de::parser::parse_value(source, &mut errors);
-        (value, errors.into_inner())
-    }
+    pub fn parse_recoverable(input: &'i str) -> (Spanned<Self>, Vec<crate::de::Error>) { unreachable!() 
+
+
+
+
+}
 
     /// Ensure no data is borrowed
-    pub fn make_owned(&mut self) {
-        match self {
-            DeValue::String(v) => {
-                let owned = core::mem::take(v);
-                *v = Cow::Owned(owned.into_owned());
-            }
-            DeValue::Integer(..)
-            | DeValue::Float(..)
-            | DeValue::Boolean(..)
-            | DeValue::Datetime(..) => {}
-            DeValue::Array(v) => {
-                for e in v.iter_mut() {
-                    e.get_mut().make_owned();
-                }
-            }
-            DeValue::Table(v) => v.make_owned(),
-        }
-    }
+    pub fn make_owned(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Index into a TOML array or map. A string index can be used to access a
     /// value in a map, and a usize index can be used to access an element of an
@@ -183,61 +183,61 @@ impl<'i> DeValue<'i> {
     /// index, for example if the index is a string and `self` is an array or a
     /// number. Also returns `None` if the given key does not exist in the map
     /// or the given index is not within the bounds of the array.
-    pub fn get<I: Index>(&self, index: I) -> Option<&Spanned<Self>> {
-        index.index(self)
-    }
+    pub fn get<I: Index>(&self, index: I) -> Option<&Spanned<Self>> { unreachable!() 
+
+}
 
     /// Extracts the integer value if it is an integer.
-    pub fn as_integer(&self) -> Option<&DeInteger<'i>> {
-        match self {
-            DeValue::Integer(i) => Some(i),
-            _ => None,
-        }
-    }
+    pub fn as_integer(&self) -> Option<&DeInteger<'i>> { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether this value is an integer.
-    pub fn is_integer(&self) -> bool {
-        self.as_integer().is_some()
-    }
+    pub fn is_integer(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the float value if it is a float.
-    pub fn as_float(&self) -> Option<&DeFloat<'i>> {
-        match self {
-            DeValue::Float(f) => Some(f),
-            _ => None,
-        }
-    }
+    pub fn as_float(&self) -> Option<&DeFloat<'i>> { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether this value is a float.
-    pub fn is_float(&self) -> bool {
-        self.as_float().is_some()
-    }
+    pub fn is_float(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the boolean value if it is a boolean.
-    pub fn as_bool(&self) -> Option<bool> {
-        match *self {
-            DeValue::Boolean(b) => Some(b),
-            _ => None,
-        }
-    }
+    pub fn as_bool(&self) -> Option<bool> { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether this value is a boolean.
-    pub fn is_bool(&self) -> bool {
-        self.as_bool().is_some()
-    }
+    pub fn is_bool(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the string of this value if it is a string.
-    pub fn as_str(&self) -> Option<&str> {
-        match *self {
-            DeValue::String(ref s) => Some(&**s),
-            _ => None,
-        }
-    }
+    pub fn as_str(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// Tests if this value is a string.
-    pub fn is_str(&self) -> bool {
-        self.as_str().is_some()
-    }
+    pub fn is_str(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the datetime value if it is a datetime.
     ///
@@ -247,25 +247,25 @@ impl<'i> DeValue<'i> {
     /// ```notrust
     /// 1979-05-27T07:32:00Z
     /// ```
-    pub fn as_datetime(&self) -> Option<&Datetime> {
-        match *self {
-            DeValue::Datetime(ref s) => Some(s),
-            _ => None,
-        }
-    }
+    pub fn as_datetime(&self) -> Option<&Datetime> { unreachable!() 
+
+
+
+
+}
 
     /// Tests whether this value is a datetime.
-    pub fn is_datetime(&self) -> bool {
-        self.as_datetime().is_some()
-    }
+    pub fn is_datetime(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the array value if it is an array.
-    pub fn as_array(&self) -> Option<&DeArray<'i>> {
-        match *self {
-            DeValue::Array(ref s) => Some(s),
-            _ => None,
-        }
-    }
+    pub fn as_array(&self) -> Option<&DeArray<'i>> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn as_array_mut(&mut self) -> Option<&mut DeArray<'i>> {
         match self {
@@ -275,17 +275,17 @@ impl<'i> DeValue<'i> {
     }
 
     /// Tests whether this value is an array.
-    pub fn is_array(&self) -> bool {
-        self.as_array().is_some()
-    }
+    pub fn is_array(&self) -> bool { unreachable!() 
+
+}
 
     /// Extracts the table value if it is a table.
-    pub fn as_table(&self) -> Option<&DeTable<'i>> {
-        match *self {
-            DeValue::Table(ref s) => Some(s),
-            _ => None,
-        }
-    }
+    pub fn as_table(&self) -> Option<&DeTable<'i>> { unreachable!() 
+
+
+
+
+}
 
     pub(crate) fn as_table_mut(&mut self) -> Option<&mut DeTable<'i>> {
         match self {
@@ -295,14 +295,14 @@ impl<'i> DeValue<'i> {
     }
 
     /// Tests whether this value is a table.
-    pub fn is_table(&self) -> bool {
-        self.as_table().is_some()
-    }
+    pub fn is_table(&self) -> bool { unreachable!() 
+
+}
 
     /// Tests whether this and another value have the same type.
-    pub fn same_type(&self, other: &DeValue<'_>) -> bool {
-        discriminant(self) == discriminant(other)
-    }
+    pub fn same_type(&self, other: &DeValue<'_>) -> bool { unreachable!() 
+
+}
 
     /// Returns a human-readable representation of the type of this value.
     pub fn type_str(&self) -> &'static str {
@@ -324,9 +324,9 @@ where
 {
     type Output = Spanned<Self>;
 
-    fn index(&self, index: I) -> &Spanned<Self> {
-        self.get(index).expect("index not found")
-    }
+    fn index(&self, index: I) -> &Spanned<Self> { unreachable!() 
+
+}
 }
 
 /// Types that can be used to index a `toml::Value`
@@ -351,34 +351,34 @@ impl Sealed for String {}
 impl<T: Sealed + ?Sized> Sealed for &T {}
 
 impl Index for usize {
-    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> {
-        match *val {
-            DeValue::Array(ref a) => a.get(*self),
-            _ => None,
-        }
-    }
+    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Index for str {
-    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> {
-        match *val {
-            DeValue::Table(ref a) => a.get(self),
-            _ => None,
-        }
-    }
+    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Index for String {
-    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> {
-        self[..].index(val)
-    }
+    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> { unreachable!() 
+
+}
 }
 
 impl<T> Index for &T
 where
     T: Index + ?Sized,
 {
-    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> {
-        (**self).index(val)
-    }
+    fn index<'r, 'i>(&self, val: &'r DeValue<'i>) -> Option<&'r Spanned<DeValue<'i>>> { unreachable!() 
+
+}
 }

@@ -86,13 +86,13 @@ where
 {
     type Error = T::Error;
 
-    fn into_response_parts(self, res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        if let Some(inner) = self {
-            inner.into_response_parts(res)
-        } else {
-            Ok(res)
-        }
-    }
+    fn into_response_parts(self, res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Parts of a response.
@@ -106,36 +106,36 @@ pub struct ResponseParts {
 impl ResponseParts {
     /// Gets a reference to the response headers.
     #[must_use]
-    pub fn headers(&self) -> &HeaderMap {
-        self.res.headers()
-    }
+    pub fn headers(&self) -> &HeaderMap { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the response headers.
     #[must_use]
-    pub fn headers_mut(&mut self) -> &mut HeaderMap {
-        self.res.headers_mut()
-    }
+    pub fn headers_mut(&mut self) -> &mut HeaderMap { unreachable!() 
+
+}
 
     /// Gets a reference to the response extensions.
     #[must_use]
-    pub fn extensions(&self) -> &Extensions {
-        self.res.extensions()
-    }
+    pub fn extensions(&self) -> &Extensions { unreachable!() 
+
+}
 
     /// Gets a mutable reference to the response extensions.
     #[must_use]
-    pub fn extensions_mut(&mut self) -> &mut Extensions {
-        self.res.extensions_mut()
-    }
+    pub fn extensions_mut(&mut self) -> &mut Extensions { unreachable!() 
+
+}
 }
 
 impl IntoResponseParts for HeaderMap {
     type Error = Infallible;
 
-    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        res.headers_mut().extend(self);
-        Ok(res)
-    }
+    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl<K, V, const N: usize> IntoResponseParts for [(K, V); N]
@@ -147,15 +147,15 @@ where
 {
     type Error = TryIntoHeaderError<K::Error, V::Error>;
 
-    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        for (key, value) in self {
-            let key = key.try_into().map_err(TryIntoHeaderError::key)?;
-            let value = value.try_into().map_err(TryIntoHeaderError::value)?;
-            res.headers_mut().insert(key, value);
-        }
+    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
 
-        Ok(res)
-    }
+
+
+
+
+
+
+}
 }
 
 /// Error returned if converting a value to a header fails.
@@ -165,17 +165,17 @@ pub struct TryIntoHeaderError<K, V> {
 }
 
 impl<K, V> TryIntoHeaderError<K, V> {
-    pub(super) fn key(err: K) -> Self {
-        Self {
-            kind: TryIntoHeaderErrorKind::Key(err),
-        }
-    }
+    pub(super) fn key(err: K) -> Self { unreachable!() 
 
-    pub(super) fn value(err: V) -> Self {
-        Self {
-            kind: TryIntoHeaderErrorKind::Value(err),
-        }
-    }
+
+
+}
+
+    pub(super) fn value(err: V) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -189,27 +189,27 @@ where
     K: fmt::Display,
     V: fmt::Display,
 {
-    fn into_response(self) -> Response {
-        match self.kind {
-            TryIntoHeaderErrorKind::Key(inner) => {
-                (StatusCode::INTERNAL_SERVER_ERROR, inner.to_string()).into_response()
-            }
-            TryIntoHeaderErrorKind::Value(inner) => {
-                (StatusCode::INTERNAL_SERVER_ERROR, inner.to_string()).into_response()
-            }
-        }
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> fmt::Display for TryIntoHeaderError<K, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self.kind {
-            TryIntoHeaderErrorKind::Key(_) => write!(f, "failed to convert key to a header name"),
-            TryIntoHeaderErrorKind::Value(_) => {
-                write!(f, "failed to convert value to a header value")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<K, V> std::error::Error for TryIntoHeaderError<K, V>
@@ -217,12 +217,12 @@ where
     K: std::error::Error + 'static,
     V: std::error::Error + 'static,
 {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        match &self.kind {
-            TryIntoHeaderErrorKind::Key(inner) => Some(inner),
-            TryIntoHeaderErrorKind::Value(inner) => Some(inner),
-        }
-    }
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! impl_into_response_parts {
@@ -257,16 +257,16 @@ all_the_tuples_no_last_special_case!(impl_into_response_parts);
 impl IntoResponseParts for Extensions {
     type Error = Infallible;
 
-    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        res.extensions_mut().extend(self);
-        Ok(res)
-    }
+    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
+
+
+}
 }
 
 impl IntoResponseParts for () {
     type Error = Infallible;
 
-    fn into_response_parts(self, res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        Ok(res)
-    }
+    fn into_response_parts(self, res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
+
+}
 }

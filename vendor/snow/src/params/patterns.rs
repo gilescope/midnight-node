@@ -99,12 +99,12 @@ pub(crate) enum Token {
 
 #[cfg(feature = "hfs")]
 impl Token {
-    fn is_dh(&self) -> bool {
-        match *self {
-            Dh(_) => true,
-            _ => false,
-        }
-    }
+    fn is_dh(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 // See the documentation in the macro above.
@@ -238,15 +238,15 @@ impl HandshakeChoice {
     }
 
     /// Whether the handshake choice includes the fallback modifier.
-    pub fn is_fallback(&self) -> bool {
-        self.modifiers.list.contains(&HandshakeModifier::Fallback)
-    }
+    pub fn is_fallback(&self) -> bool { unreachable!() 
+
+}
 
     /// Whether the handshake choice includes the hfs modifier.
     #[cfg(feature = "hfs")]
-    pub fn is_hfs(&self) -> bool {
-        self.modifiers.list.contains(&HandshakeModifier::Hfs)
-    }
+    pub fn is_hfs(&self) -> bool { unreachable!() 
+
+}
 
     /// Parse and split a base HandshakePattern from its optional modifiers
     fn parse_pattern_and_modifier(s: &str) -> Result<(HandshakePattern, &str), Error> {
@@ -515,12 +515,12 @@ impl<'a> TryFrom<&'a HandshakeChoice> for HandshakeTokens {
 ///
 /// Usage of HFS in conjuction with a oneway pattern is invalid. This function returns an error
 /// if `handshake` is invalid because of this. Otherwise it will return `()`.
-fn check_hfs_and_oneway_conflict(handshake: &HandshakeChoice) -> Result<(), Error> {
-    if handshake.is_hfs() && handshake.pattern.is_oneway() {
-        return Err(PatternProblem::UnsupportedModifier.into());
-    } else {
-        Ok(())
-    }
+fn check_hfs_and_oneway_conflict(handshake: &HandshakeChoice) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
 }
 
 /// Given our PSK modifier, we inject the token at the appropriate place.
@@ -538,49 +538,49 @@ fn apply_psk_modifier(patterns: &mut Patterns, n: u8) -> Result<(), Error> {
 }
 
 #[cfg(feature = "hfs")]
-fn apply_hfs_modifier(patterns: &mut Patterns) {
-    // From the HFS spec, Section 5:
-    //
-    //     Add an "e1" token directly following the first occurence of "e",
-    //     unless there is a DH operation in this same message, in which case
-    //     the "hfs" [should be "e1"?] token is placed directly after this DH
-    //     (so that the public key will be encrypted).
-    //
-    //     The "hfs" modifier also adds an "ekem1" token directly following the
-    //     first occurrence of "ee".
+fn apply_hfs_modifier(patterns: &mut Patterns) { unreachable!() 
 
-    // Add the e1 token
-    let mut e1_insert_idx = None;
-    for msg in patterns.2.iter_mut() {
-        if let Some(e_idx) = msg.iter().position(|x| *x == Token::E) {
-            if let Some(dh_idx) = msg.iter().position(|x| x.is_dh()) {
-                e1_insert_idx = Some(dh_idx + 1);
-            } else {
-                e1_insert_idx = Some(e_idx + 1);
-            }
-        }
-        if let Some(idx) = e1_insert_idx {
-            msg.insert(idx, Token::E1);
-            break;
-        }
-    }
 
-    // Add the ekem1 token
-    let mut ee_insert_idx = None;
-    for msg in patterns.2.iter_mut() {
-        if let Some(ee_idx) = msg.iter().position(|x| *x == Token::Dh(Ee)) {
-            ee_insert_idx = Some(ee_idx + 1)
-        }
-        if let Some(idx) = ee_insert_idx {
-            msg.insert(idx, Token::Ekem1);
-            break;
-        }
-    }
 
-    // This should not be possible, because the caller verified that the
-    // HandshakePattern is not one-way.
-    assert!(
-        !(e1_insert_idx.is_some() ^ ee_insert_idx.is_some()),
-        "handshake messages contain one of the ['e1', 'ekem1'] tokens, but not the other",
-    );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

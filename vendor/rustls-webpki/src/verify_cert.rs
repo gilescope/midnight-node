@@ -212,21 +212,21 @@ impl<'p> VerifiedPath<'p> {
     }
 
     /// Yields a (double-ended) iterator over the intermediate certificates in this path.
-    pub fn intermediate_certificates(&'p self) -> IntermediateIterator<'p> {
-        IntermediateIterator {
-            intermediates: self.intermediates.as_ref(),
-        }
-    }
+    pub fn intermediate_certificates(&'p self) -> IntermediateIterator<'p> { unreachable!() 
+
+
+
+}
 
     /// Yields the end-entity certificate for this path.
-    pub fn end_entity(&self) -> &'p EndEntityCert<'p> {
-        self.end_entity
-    }
+    pub fn end_entity(&self) -> &'p EndEntityCert<'p> { unreachable!() 
+
+}
 
     /// Yields the trust anchor for this path.
-    pub fn anchor(&self) -> &'p TrustAnchor<'p> {
-        self.anchor
-    }
+    pub fn anchor(&self) -> &'p TrustAnchor<'p> { unreachable!() 
+
+}
 }
 
 /// Iterator over a path's intermediate certificates.
@@ -240,27 +240,27 @@ pub struct IntermediateIterator<'a> {
 impl<'a> Iterator for IntermediateIterator<'a> {
     type Item = &'a Cert<'a>;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.intermediates.split_first() {
-            Some((head, tail)) => {
-                self.intermediates = tail;
-                Some(head.as_ref().unwrap())
-            }
-            None => None,
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for IntermediateIterator<'_> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        match self.intermediates.split_last() {
-            Some((head, tail)) => {
-                self.intermediates = tail;
-                Some(head.as_ref().unwrap())
-            }
-            None => None,
-        }
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[allow(clippy::large_enum_variant)]
@@ -273,12 +273,12 @@ enum Intermediates<'a> {
 }
 
 impl<'a> AsRef<[Option<Cert<'a>>]> for Intermediates<'a> {
-    fn as_ref(&self) -> &[Option<Cert<'a>>] {
-        match self {
-            Intermediates::Owned { certs, used } => &certs[..*used],
-            Intermediates::Borrowed(certs) => certs,
-        }
-    }
+    fn as_ref(&self) -> &[Option<Cert<'a>>] { unreachable!() 
+
+
+
+
+}
 }
 
 fn check_signed_chain_name_constraints(
@@ -603,9 +603,9 @@ impl ExtendedKeyUsageValidator for KeyUsage {
 }
 
 impl<V: ExtendedKeyUsageValidator> ExtendedKeyUsageValidator for &V {
-    fn validate(&self, iter: KeyPurposeIdIter<'_, '_>) -> Result<(), Error> {
-        (*self).validate(iter)
-    }
+    fn validate(&self, iter: KeyPurposeIdIter<'_, '_>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 /// A trait for validating the Extended Key Usage (EKU) extensions of a certificate.

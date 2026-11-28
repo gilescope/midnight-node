@@ -238,9 +238,9 @@ pub trait BlockImportOperation<Block: BlockT> {
 	fn update_offchain_storage(
 		&mut self,
 		_offchain_update: OffchainChangesCollection,
-	) -> sp_blockchain::Result<()> {
-		Ok(())
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 
 	/// Insert auxiliary keys.
 	///
@@ -648,9 +648,9 @@ pub trait Backend<Block: BlockT>: AuxStore + Send + Sync {
 	fn unpin_block(&self, hash: Block::Hash);
 
 	/// Returns true if state for given block is available.
-	fn have_state_at(&self, hash: Block::Hash, _number: NumberFor<Block>) -> bool {
-		self.state_at(hash, TrieCacheContext::Untrusted).is_ok()
-	}
+	fn have_state_at(&self, hash: Block::Hash, _number: NumberFor<Block>) -> bool { unreachable!() 
+
+}
 
 	/// Returns state backend with post-state of given block.
 	fn state_at(
@@ -686,13 +686,13 @@ pub trait Backend<Block: BlockT>: AuxStore + Send + Sync {
 		&self,
 		insert: I,
 		delete: D,
-	) -> sp_blockchain::Result<()> {
-		AuxStore::insert_aux(self, insert, delete)
-	}
+	) -> sp_blockchain::Result<()> { unreachable!() 
+
+}
 	/// Query auxiliary data from key-value store.
-	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> {
-		AuxStore::get_aux(self, key)
-	}
+	fn get_aux(&self, key: &[u8]) -> sp_blockchain::Result<Option<Vec<u8>>> { unreachable!() 
+
+}
 
 	/// Gain access to the import lock around this backend.
 	///

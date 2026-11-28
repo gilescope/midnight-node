@@ -5,9 +5,9 @@ use std::fmt::{self, Display};
 pub struct Ident(String);
 
 impl Ident {
-    pub fn new<T: Into<Ident>>(t: T) -> Self {
-        t.into()
-    }
+    pub fn new<T: Into<Ident>>(t: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a str> for Ident {
@@ -17,9 +17,9 @@ impl<'a> From<&'a str> for Ident {
 }
 
 impl<'a> From<Cow<'a, str>> for Ident {
-    fn from(s: Cow<'a, str>) -> Self {
-        Ident(s.into_owned())
-    }
+    fn from(s: Cow<'a, str>) -> Self { unreachable!() 
+
+}
 }
 
 impl From<String> for Ident {
@@ -29,9 +29,9 @@ impl From<String> for Ident {
 }
 
 impl From<usize> for Ident {
-    fn from(u: usize) -> Self {
-        Ident(u.to_string())
-    }
+    fn from(u: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for Ident {
@@ -99,21 +99,21 @@ pub mod parsing {
     }
 
     #[cfg(feature = "full")]
-    pub fn wordlike(mut input: &str) -> IResult<&str, Ident> {
-        input = skip_whitespace(input);
+    pub fn wordlike(mut input: &str) -> IResult<&str, Ident> { unreachable!() 
 
-        for (i, ch) in input.char_indices() {
-            if !UnicodeXID::is_xid_start(ch) && !UnicodeXID::is_xid_continue(ch) {
-                return if i == 0 {
-                           IResult::Error
-                       } else {
-                           IResult::Done(&input[i..], input[..i].into())
-                       };
-            }
-        }
 
-        IResult::Done("", input.into())
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "printing")]

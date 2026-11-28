@@ -80,12 +80,12 @@ where
     pub fn r(&self) -> OMatrix<T, DimMinimum<R, C>, C>
     where
         DefaultAllocator: Allocator<DimMinimum<R, C>, C>,
-    {
-        let (nrows, ncols) = self.qr.shape_generic();
-        let mut res = self.qr.rows_generic(0, nrows.min(ncols)).upper_triangle();
-        res.set_partial_diagonal(self.diag.iter().map(|e| T::from_real(e.clone().modulus())));
-        res
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Retrieves the upper trapezoidal submatrix `R` of this decomposition.
     ///
@@ -94,13 +94,13 @@ where
     pub fn unpack_r(self) -> OMatrix<T, DimMinimum<R, C>, C>
     where
         DefaultAllocator: Reallocator<T, R, C, DimMinimum<R, C>, C>,
-    {
-        let (nrows, ncols) = self.qr.shape_generic();
-        let mut res = self.qr.resize_generic(nrows.min(ncols), ncols, T::zero());
-        res.fill_lower_triangle(T::zero(), 1);
-        res.set_partial_diagonal(self.diag.iter().map(|e| T::from_real(e.clone().modulus())));
-        res
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Computes the orthogonal matrix `Q` of this decomposition.
     #[must_use]
@@ -138,14 +138,14 @@ where
         DimMinimum<R, C>: DimMin<C, Output = DimMinimum<R, C>>,
         DefaultAllocator:
             Allocator<R, DimMinimum<R, C>> + Reallocator<T, R, C, DimMinimum<R, C>, C>,
-    {
-        (self.q(), self.unpack_r())
-    }
+    { unreachable!() 
+
+}
 
     #[doc(hidden)]
-    pub fn qr_internal(&self) -> &OMatrix<T, R, C> {
-        &self.qr
-    }
+    pub fn qr_internal(&self) -> &OMatrix<T, R, C> { unreachable!() 
+
+}
 
     #[must_use]
     pub(crate) fn diag_internal(&self) -> &OVector<T, DimMinimum<R, C>> {
@@ -157,17 +157,17 @@ where
     // TODO: do we need a static constraint on the number of rows of rhs?
     where
         S2: StorageMut<T, R2, C2>,
-    {
-        let dim = self.diag.len();
+    { unreachable!() 
 
-        for i in 0..dim {
-            let axis = self.qr.view_range(i.., i);
-            let refl = Reflection::new(Unit::new_unchecked(axis), T::zero());
 
-            let mut rhs_rows = rhs.rows_range_mut(i..);
-            refl.reflect_with_sign(&mut rhs_rows, self.diag[i].clone().signum().conjugate());
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ComplexField, D: DimMin<D, Output = D>> QR<T, D, D>
@@ -186,15 +186,15 @@ where
         S2: Storage<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R2, D>,
         DefaultAllocator: Allocator<R2, C2>,
-    {
-        let mut res = b.clone_owned();
+    { unreachable!() 
 
-        if self.solve_mut(&mut res) {
-            Some(res)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+}
 
     /// Solves the linear system `self * x = b`, where `x` is the unknown to be determined.
     ///
@@ -204,20 +204,20 @@ where
     where
         S2: StorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        assert_eq!(
-            self.qr.nrows(),
-            b.nrows(),
-            "QR solve matrix dimension mismatch."
-        );
-        assert!(
-            self.qr.is_square(),
-            "QR solve: unable to solve a non-square system."
-        );
+    { unreachable!() 
 
-        self.q_tr_mul(b);
-        self.solve_upper_triangular_mut(b)
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     // TODO: duplicate code from the `solve` module.
     fn solve_upper_triangular_mut<R2: Dim, C2: Dim, S2>(
@@ -227,70 +227,70 @@ where
     where
         S2: StorageMut<T, R2, C2>,
         ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        let dim = self.qr.nrows();
+    { unreachable!() 
 
-        for k in 0..b.ncols() {
-            let mut b = b.column_mut(k);
-            for i in (0..dim).rev() {
-                let coeff;
 
-                unsafe {
-                    let diag = self.diag.vget_unchecked(i).clone().modulus();
 
-                    if diag.is_zero() {
-                        return false;
-                    }
 
-                    coeff = b.vget_unchecked(i).clone().unscale(diag);
-                    *b.vget_unchecked_mut(i) = coeff.clone();
-                }
 
-                b.rows_range_mut(..i)
-                    .axpy(-coeff, &self.qr.view_range(..i, i), T::one());
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the inverse of the decomposed matrix.
     ///
     /// Returns `None` if the decomposed matrix is not invertible.
     #[must_use]
-    pub fn try_inverse(&self) -> Option<OMatrix<T, D, D>> {
-        assert!(
-            self.qr.is_square(),
-            "QR inverse: unable to compute the inverse of a non-square matrix."
-        );
+    pub fn try_inverse(&self) -> Option<OMatrix<T, D, D>> { unreachable!() 
 
-        // TODO: is there a less naive method ?
-        let (nrows, ncols) = self.qr.shape_generic();
-        let mut res = OMatrix::identity_generic(nrows, ncols);
 
-        if self.solve_mut(&mut res) {
-            Some(res)
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Indicates if the decomposed matrix is invertible.
     #[must_use]
-    pub fn is_invertible(&self) -> bool {
-        assert!(
-            self.qr.is_square(),
-            "QR: unable to test the invertibility of a non-square matrix."
-        );
+    pub fn is_invertible(&self) -> bool { unreachable!() 
 
-        for i in 0..self.diag.len() {
-            if self.diag[i].is_zero() {
-                return false;
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     // /// Computes the determinant of the decomposed matrix.
     // pub fn determinant(&self) -> T {

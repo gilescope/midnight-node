@@ -153,10 +153,10 @@ where
     fn validate_composited_enumerate(
         &self,
         limit: &[&'static str],
-    ) -> Result<(), crate::validation::Composited<EnumerateError>> {
-        self.validate_enumerate(limit)
-            .map_err(crate::validation::Composited::Single)
-    }
+    ) -> Result<(), crate::validation::Composited<EnumerateError>> { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

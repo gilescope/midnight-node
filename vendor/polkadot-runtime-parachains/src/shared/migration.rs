@@ -58,19 +58,19 @@ pub mod v1 {
 			&self,
 			now: BlockNumber,
 			max_ancestry_len: u32,
-		) -> BlockNumber {
-			let allowed_ancestry_len = max_ancestry_len.min(self.buffer.len() as u32);
+		) -> BlockNumber { unreachable!() 
 
-			now - allowed_ancestry_len.into()
-		}
 
-		pub(crate) fn get_number(&self, relay_parent: Hash) -> Option<BlockNumber> {
-			let pos = self.buffer.iter().position(|info| info.relay_parent == relay_parent)?;
-			let age = (self.buffer.len() - 1) - pos;
-			let number = self.latest_number - BlockNumber::from(age as u32);
 
-			Some(number)
-		}
+}
+
+		pub(crate) fn get_number(&self, relay_parent: Hash) -> Option<BlockNumber> { unreachable!() 
+
+
+
+
+
+}
 	}
 }
 
@@ -87,140 +87,140 @@ mod v2 {
 
 	impl<T: Config> UncheckedOnRuntimeUpgrade for VersionUncheckedMigrateToV2<T> {
 		#[cfg(feature = "try-runtime")]
-		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> {
-			log::trace!(target: LOG_TARGET, "Running pre_upgrade() for shared MigrateToV2");
+		fn pre_upgrade() -> Result<Vec<u8>, sp_runtime::TryRuntimeError> { unreachable!() 
 
-			let old_tracker = v1::AllowedRelayParents::<T>::get();
-			let buf_len = old_tracker.buffer.len() as u32;
-			log::trace!(
-				target: LOG_TARGET,
-				"Old AllowedRelayParents tracker has {} entries",
-				buf_len
-			);
 
-			Ok(buf_len.to_ne_bytes().to_vec())
-		}
 
-		fn on_runtime_upgrade() -> Weight {
-			let mut weight: Weight = Weight::zero();
 
-			// Remove the old AllowedRelayParents StorageValue (v1 format).
-			let old_tracker = v1::AllowedRelayParents::<T>::take();
-			weight = weight.saturating_add(T::DbWeight::get().reads_writes(1, 1));
 
-			let latest_number = old_tracker.latest_number;
-			let buf_len = old_tracker.buffer.len();
 
-			// Convert v1 AllowedRelayParentsTracker to new AllowedSchedulingParentsTracker.
-			// The scheduling tracker keeps: scheduling_parent (was relay_parent), claim_queue.
-			// It drops: state_root (now stored in the relay parent DoubleMap).
-			let mut new_buffer: VecDeque<SchedulingParentInfo<T::Hash>> =
-				VecDeque::with_capacity(buf_len);
 
-			// Populate the new AllowedRelayParents DoubleMap from the old tracker entries.
-			// All existing entries are from the current session (the old tracker was cleared
-			// on session changes). Block numbers are derived from buffer position and
-			// latest_number.
-			let current_session = CurrentSessionIndex::<T>::get();
-			weight = weight.saturating_add(T::DbWeight::get().reads(1));
 
-			for (idx, info) in old_tracker.buffer.into_iter().enumerate() {
-				// Compute block number from position in the buffer.
-				let age = (buf_len - 1) - idx;
-				let block_number = latest_number - BlockNumberFor::<T>::from(age as u32);
 
-				// Insert into the new AllowedRelayParents DoubleMap.
-				AllowedRelayParents::<T>::insert(
-					current_session,
-					info.relay_parent,
-					RelayParentInfo { number: block_number, state_root: info.state_root },
-				);
 
-				// Build the scheduling parents buffer entry.
-				new_buffer.push_back(SchedulingParentInfo {
-					scheduling_parent: info.relay_parent,
-					claim_queue: info.claim_queue,
-				});
-			}
-			weight = weight.saturating_add(T::DbWeight::get().writes(buf_len as u64));
 
-			AllowedSchedulingParents::<T>::set(AllowedSchedulingParentsTracker {
-				buffer: new_buffer,
-				latest_number,
-			});
-			weight = weight.saturating_add(T::DbWeight::get().writes(1));
+}
 
-			OldestRelayParentSession::<T>::set(current_session);
-			weight = weight.saturating_add(T::DbWeight::get().writes(1));
+		fn on_runtime_upgrade() -> Weight { unreachable!() 
 
-			// Initialize MinimumRelayParentNumber for the current session.
-			// The oldest entry in the buffer has the smallest block number.
-			if buf_len > 0 {
-				let min_block_number =
-					latest_number - BlockNumberFor::<T>::from((buf_len - 1) as u32);
-				MinimumRelayParentNumber::<T>::insert(current_session, min_block_number);
-			} else {
-				MinimumRelayParentNumber::<T>::insert(current_session, latest_number);
-			}
 
-			weight = weight.saturating_add(T::DbWeight::get().writes(1));
 
-			weight
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 		#[cfg(feature = "try-runtime")]
-		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> {
-			log::trace!(target: LOG_TARGET, "Running post_upgrade() for shared MigrateToV2");
+		fn post_upgrade(state: Vec<u8>) -> Result<(), sp_runtime::TryRuntimeError> { unreachable!() 
 
-			ensure!(
-				Pallet::<T>::on_chain_storage_version() >= StorageVersion::new(2),
-				"Storage version should be >= 2 after the migration"
-			);
 
-			let old_buf_len = u32::from_ne_bytes(
-				state
-					.try_into()
-					.expect("u32::from_ne_bytes(to_ne_bytes(u32)) always works; qed"),
-			);
 
-			// The scheduling parents tracker should have the same number of entries.
-			let new_tracker = AllowedSchedulingParents::<T>::get();
-			ensure!(
-				old_buf_len as usize == new_tracker.buffer.len(),
-				"AllowedSchedulingParents buffer length should match the old tracker"
-			);
 
-			// The old AllowedRelayParents StorageValue should be gone (taken).
-			ensure!(
-				v1::AllowedRelayParents::<T>::get().buffer.is_empty(),
-				"Old AllowedRelayParents StorageValue should be empty after migration"
-			);
 
-			// OldestRelayParentSession should be set.
-			let oldest = OldestRelayParentSession::<T>::get();
-			let current = CurrentSessionIndex::<T>::get();
-			ensure!(
-				oldest == current,
-				"OldestRelayParentSession should equal current session after migration"
-			);
 
-			// The AllowedRelayParents DoubleMap should have the same number of entries.
-			let double_map_count = AllowedRelayParents::<T>::iter_prefix(current).count();
-			ensure!(
-				old_buf_len as usize == double_map_count,
-				"AllowedRelayParents DoubleMap should have the same number of entries as the old tracker"
-			);
 
-			// MinimumRelayParentNumber should be set if the buffer was non-empty.
-			if old_buf_len > 0 {
-				ensure!(
-					MinimumRelayParentNumber::<T>::contains_key(current),
-					"MinimumRelayParentNumber should be set for current session after migration"
-				);
-			}
 
-			Ok(())
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 	}
 }
 

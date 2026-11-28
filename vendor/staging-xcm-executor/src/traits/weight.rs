@@ -56,9 +56,9 @@ pub trait WeightTrader: Sized {
 	/// was purchased using `buy_weight`.
 	///
 	/// Default implementation refunds nothing.
-	fn refund_weight(&mut self, _weight: Weight, _context: &XcmContext) -> Option<AssetsInHolding> {
-		None
-	}
+	fn refund_weight(&mut self, _weight: Weight, _context: &XcmContext) -> Option<AssetsInHolding> { unreachable!() 
+
+}
 
 	/// Quote `weight` price in `given` asset id. Returns the full `Asset` that would be charged for
 	/// given `weight`.
@@ -67,9 +67,9 @@ pub trait WeightTrader: Sized {
 		_weight: Weight,
 		_given: AssetId,
 		_context: &XcmContext,
-	) -> Result<Asset, XcmError> {
-		Err(XcmError::TooExpensive)
-	}
+	) -> Result<Asset, XcmError> { unreachable!() 
+
+}
 }
 
 #[impl_trait_for_tuples::impl_for_tuples(30)]

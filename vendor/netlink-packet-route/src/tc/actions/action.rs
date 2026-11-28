@@ -31,12 +31,12 @@ pub struct TcAction {
 }
 
 impl Default for TcAction {
-    fn default() -> Self {
-        Self {
-            tab: TCA_ACT_TAB,
-            attributes: Vec::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Nla for TcAction {
@@ -431,9 +431,9 @@ buffer!(TcActionGenericBuffer(TcActionGeneric::BUF_LEN) {
 });
 
 impl Emitable for TcActionGeneric {
-    fn buffer_len(&self) -> usize {
-        Self::BUF_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut packet = TcActionGenericBuffer::new(buffer);
@@ -586,9 +586,9 @@ impl<T: AsRef<[u8]> + ?Sized> Parseable<TcfBuffer<&T>> for Tcf {
 }
 
 impl Emitable for Tcf {
-    fn buffer_len(&self) -> usize {
-        TC_TCF_BUF_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut packet = TcfBuffer::new(buffer);

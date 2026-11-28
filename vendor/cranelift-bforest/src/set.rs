@@ -86,17 +86,17 @@ where
     }
 
     /// Is this an empty set?
-    pub fn is_empty(&self) -> bool {
-        self.root.is_none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Does the set contain `key`?.
-    pub fn contains<C: Comparator<K>>(&self, key: K, forest: &SetForest<K>, comp: &C) -> bool {
-        self.root
-            .expand()
-            .and_then(|root| Path::default().find(key, root, &forest.nodes, comp))
-            .is_some()
-    }
+    pub fn contains<C: Comparator<K>>(&self, key: K, forest: &SetForest<K>, comp: &C) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Try to insert `key` into the set.
     ///
@@ -120,15 +120,15 @@ where
         key: K,
         forest: &mut SetForest<K>,
         comp: &C,
-    ) -> bool {
-        let mut c = self.cursor(forest, comp);
-        if c.goto(key) {
-            c.remove();
-            true
-        } else {
-            false
-        }
-    }
+    ) -> bool { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Remove all entries.
     pub fn clear(&mut self, forest: &mut SetForest<K>) {
@@ -143,19 +143,19 @@ where
     pub fn retain<F>(&mut self, forest: &mut SetForest<K>, mut predicate: F)
     where
         F: FnMut(K) -> bool,
-    {
-        let mut path = Path::default();
-        if let Some(root) = self.root.expand() {
-            path.first(root, &forest.nodes);
-        }
-        while let Some((node, entry)) = path.leaf_pos() {
-            if predicate(forest.nodes[node].unwrap_leaf().0[entry]) {
-                path.next(&forest.nodes);
-            } else {
-                self.root = path.remove(&mut forest.nodes).into();
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a cursor for navigating this set. The cursor is initially positioned off the end of
     /// the set.
@@ -217,33 +217,33 @@ where
     }
 
     /// Is this cursor pointing to an empty set?
-    pub fn is_empty(&self) -> bool {
-        self.root.is_none()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Move cursor to the next element and return it.
     ///
     /// If the cursor reaches the end, return `None` and leave the cursor at the off-the-end
     /// position.
-    pub fn next(&mut self) -> Option<K> {
-        self.path.next(self.pool).map(|(k, _)| k)
-    }
+    pub fn next(&mut self) -> Option<K> { unreachable!() 
+
+}
 
     /// Move cursor to the previous element and return it.
     ///
     /// If the cursor is already pointing at the first element, leave it there and return `None`.
-    pub fn prev(&mut self) -> Option<K> {
-        self.root
-            .expand()
-            .and_then(|root| self.path.prev(root, self.pool).map(|(k, _)| k))
-    }
+    pub fn prev(&mut self) -> Option<K> { unreachable!() 
+
+
+
+}
 
     /// Get the current element, or `None` if the cursor is at the end.
-    pub fn elem(&self) -> Option<K> {
-        self.path
-            .leaf_pos()
-            .and_then(|(node, entry)| self.pool[node].unwrap_leaf().0.get(entry).cloned())
-    }
+    pub fn elem(&self) -> Option<K> { unreachable!() 
+
+
+
+}
 
     /// Move this cursor to `elem`.
     ///
@@ -251,24 +251,24 @@ where
     ///
     /// If `elem` is not in the set, place the cursor at the next larger element (or the end) and
     /// return false.
-    pub fn goto(&mut self, elem: K) -> bool {
-        match self.root.expand() {
-            None => false,
-            Some(root) => {
-                if self.path.find(elem, root, self.pool, self.comp).is_some() {
-                    true
-                } else {
-                    self.path.normalize(self.pool);
-                    false
-                }
-            }
-        }
-    }
+    pub fn goto(&mut self, elem: K) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Move this cursor to the first element.
-    pub fn goto_first(&mut self) -> Option<K> {
-        self.root.map(|root| self.path.first(root, self.pool).0)
-    }
+    pub fn goto_first(&mut self) -> Option<K> { unreachable!() 
+
+}
 
     /// Try to insert `elem` into the set and leave the cursor at the inserted element.
     ///
@@ -298,13 +298,13 @@ where
 
     /// Remove the current element (if any) and return it.
     /// This advances the cursor to the next element after the removed one.
-    pub fn remove(&mut self) -> Option<K> {
-        let elem = self.elem();
-        if elem.is_some() {
-            *self.root = self.path.remove(self.pool).into();
-        }
-        elem
-    }
+    pub fn remove(&mut self) -> Option<K> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

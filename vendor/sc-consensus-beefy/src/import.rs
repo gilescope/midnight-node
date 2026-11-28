@@ -56,15 +56,15 @@ pub struct BeefyBlockImport<Block: BlockT, Backend, RuntimeApi, I, AuthorityId: 
 impl<Block: BlockT, BE, Runtime, I: Clone, AuthorityId: AuthorityIdBound> Clone
 	for BeefyBlockImport<Block, BE, Runtime, I, AuthorityId>
 {
-	fn clone(&self) -> Self {
-		BeefyBlockImport {
-			backend: self.backend.clone(),
-			runtime: self.runtime.clone(),
-			inner: self.inner.clone(),
-			justification_sender: self.justification_sender.clone(),
-			metrics: self.metrics.clone(),
-		}
-	}
+	fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<Block: BlockT, BE, Runtime, I, AuthorityId: AuthorityIdBound>
@@ -95,27 +95,27 @@ where
 		encoded: &EncodedJustification,
 		number: NumberFor<Block>,
 		hash: <Block as BlockT>::Hash,
-	) -> Result<BeefyVersionedFinalityProof<Block, AuthorityId>, ConsensusError> {
-		use ConsensusError::ClientImport as ImportError;
-		let beefy_genesis = self
-			.runtime
-			.runtime_api()
-			.beefy_genesis(hash)
-			.map_err(|e| ImportError(e.to_string()))?
-			.ok_or_else(|| ImportError("Unknown BEEFY genesis".to_string()))?;
-		if number < beefy_genesis {
-			return Err(ImportError("BEEFY genesis is set for future block".to_string()));
-		}
-		let validator_set = self
-			.runtime
-			.runtime_api()
-			.validator_set(hash)
-			.map_err(|e| ImportError(e.to_string()))?
-			.ok_or_else(|| ImportError("Unknown validator set".to_string()))?;
+	) -> Result<BeefyVersionedFinalityProof<Block, AuthorityId>, ConsensusError> { unreachable!() 
 
-		decode_and_verify_finality_proof::<Block, AuthorityId>(&encoded[..], number, &validator_set)
-			.map_err(|(err, _)| err)
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[async_trait::async_trait]

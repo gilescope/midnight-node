@@ -20,11 +20,11 @@ impl Rate {
         Rate { num, per }
     }
 
-    pub(crate) fn num(&self) -> u64 {
-        self.num
-    }
+    pub(crate) fn num(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn per(&self) -> Duration {
-        self.per
-    }
+}
+
+    pub(crate) fn per(&self) -> Duration { unreachable!() 
+
+}
 }

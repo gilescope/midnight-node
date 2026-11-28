@@ -86,17 +86,17 @@ impl AsciiSet {
 impl ops::Add for AsciiSet {
     type Output = Self;
 
-    fn add(self, other: Self) -> Self {
-        self.union(other)
-    }
+    fn add(self, other: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl ops::Not for AsciiSet {
     type Output = Self;
 
-    fn not(self) -> Self {
-        self.complement()
-    }
+    fn not(self) -> Self { unreachable!() 
+
+}
 }
 
 /// The set of 0x00 to 0x1F (C0 controls), and 0x7F (DEL).

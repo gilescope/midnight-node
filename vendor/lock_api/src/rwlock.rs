@@ -74,28 +74,28 @@ pub unsafe trait RawRwLock {
 
     /// Checks if this `RwLock` is currently locked in any way.
     #[inline]
-    fn is_locked(&self) -> bool {
-        let acquired_lock = self.try_lock_exclusive();
-        if acquired_lock {
-            // Safety: A lock was successfully acquired above.
-            unsafe {
-                self.unlock_exclusive();
-            }
-        }
-        !acquired_lock
-    }
+    fn is_locked(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Check if this `RwLock` is currently exclusively locked.
-    fn is_locked_exclusive(&self) -> bool {
-        let acquired_lock = self.try_lock_shared();
-        if acquired_lock {
-            // Safety: A shared lock was successfully acquired above.
-            unsafe {
-                self.unlock_shared();
-            }
-        }
-        !acquired_lock
-    }
+    fn is_locked_exclusive(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// Additional methods for `RwLock`s which support fair unlocking.
@@ -128,10 +128,10 @@ pub unsafe trait RawRwLockFair: RawRwLock {
     /// # Safety
     ///
     /// This method may only be called if a shared lock is held in the current context.
-    unsafe fn bump_shared(&self) {
-        self.unlock_shared_fair();
-        self.lock_shared();
-    }
+    unsafe fn bump_shared(&self) { unreachable!() 
+
+
+}
 
     /// Temporarily yields an exclusive lock to a waiting thread if there is one.
     ///
@@ -142,10 +142,10 @@ pub unsafe trait RawRwLockFair: RawRwLock {
     /// # Safety
     ///
     /// This method may only be called if an exclusive lock is held in the current context.
-    unsafe fn bump_exclusive(&self) {
-        self.unlock_exclusive_fair();
-        self.lock_exclusive();
-    }
+    unsafe fn bump_exclusive(&self) { unreachable!() 
+
+
+}
 }
 
 /// Additional methods for `RwLock`s which support atomically downgrading an
@@ -265,10 +265,10 @@ pub unsafe trait RawRwLockUpgradeFair: RawRwLockUpgrade + RawRwLockFair {
     /// # Safety
     ///
     /// This method may only be called if an upgradable lock is held in the current context.
-    unsafe fn bump_upgradable(&self) {
-        self.unlock_upgradable_fair();
-        self.lock_upgradable();
-    }
+    unsafe fn bump_upgradable(&self) { unreachable!() 
+
+
+}
 }
 
 /// Additional methods for `RwLock`s which support upgradable locks and lock
@@ -342,9 +342,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.read().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -356,9 +356,9 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        Deserialize::deserialize(deserializer).map(RwLock::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 unsafe impl<R: RawRwLock + Send, T: ?Sized + Send> Send for RwLock<R, T> {}
@@ -377,9 +377,9 @@ impl<R: RawRwLock, T> RwLock<R, T> {
     /// Consumes this `RwLock`, returning the underlying data.
     #[inline]
     #[allow(unused_unsafe)]
-    pub fn into_inner(self) -> T {
-        unsafe { self.data.into_inner() }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 impl<R, T> RwLock<R, T> {
@@ -503,14 +503,14 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// This function does not block.
     #[inline]
     #[track_caller]
-    pub fn try_write(&self) -> Option<RwLockWriteGuard<'_, R, T>> {
-        if self.raw.try_lock_exclusive() {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_write_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_write(&self) -> Option<RwLockWriteGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns a mutable reference to the underlying data.
     ///
@@ -531,9 +531,9 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// Check if this `RwLock` is currently exclusively locked.
     #[inline]
     #[track_caller]
-    pub fn is_locked_exclusive(&self) -> bool {
-        self.raw.is_locked_exclusive()
-    }
+    pub fn is_locked_exclusive(&self) -> bool { unreachable!() 
+
+}
 
     /// Forcibly unlocks a read lock.
     ///
@@ -548,9 +548,9 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// Behavior is undefined if a rwlock is read-unlocked when not read-locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_read(&self) {
-        self.raw.unlock_shared();
-    }
+    pub unsafe fn force_unlock_read(&self) { unreachable!() 
+
+}
 
     /// Forcibly unlocks a write lock.
     ///
@@ -565,9 +565,9 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// Behavior is undefined if a rwlock is write-unlocked when not write-locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_write(&self) {
-        self.raw.unlock_exclusive();
-    }
+    pub unsafe fn force_unlock_write(&self) { unreachable!() 
+
+}
 
     /// Returns the underlying raw reader-writer lock object.
     ///
@@ -579,9 +579,9 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     ///
     /// This method is unsafe because it allows unlocking a mutex while
     /// still holding a reference to a lock guard.
-    pub unsafe fn raw(&self) -> &R {
-        &self.raw
-    }
+    pub unsafe fn raw(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns a raw pointer to the underlying data.
     ///
@@ -596,9 +596,9 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// `RwLockReadGuard` or `RwLockWriteGuard` but that guard has been discarded
     /// using `mem::forget`.
     #[inline]
-    pub fn data_ptr(&self) -> *mut T {
-        self.data.get()
-    }
+    pub fn data_ptr(&self) -> *mut T { unreachable!() 
+
+}
 
     /// Creates a new `RwLockReadGuard` without checking if the lock is held.
     ///
@@ -611,12 +611,12 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// with `mem::forget`.`
     #[cfg(feature = "arc_lock")]
     #[inline]
-    pub unsafe fn make_arc_read_guard_unchecked(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> {
-        ArcRwLockReadGuard {
-            rwlock: self.clone(),
-            marker: PhantomData,
-        }
-    }
+    pub unsafe fn make_arc_read_guard_unchecked(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new `RwLockWriteGuard` without checking if the lock is held.
     ///
@@ -628,12 +628,12 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     /// the guard was forgotten with `mem::forget`.
     #[cfg(feature = "arc_lock")]
     #[inline]
-    pub unsafe fn make_arc_write_guard_unchecked(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> {
-        ArcRwLockWriteGuard {
-            rwlock: self.clone(),
-            marker: PhantomData,
-        }
-    }
+    pub unsafe fn make_arc_write_guard_unchecked(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> { unreachable!() 
+
+
+
+
+}
 
     /// Locks this `RwLock` with read access, through an `Arc`.
     ///
@@ -642,11 +642,11 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn read_arc(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> {
-        self.raw.lock_shared();
-        // SAFETY: locking guarantee is upheld
-        unsafe { self.make_arc_read_guard_unchecked() }
-    }
+    pub fn read_arc(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with read access, through an `Arc`.
     ///
@@ -655,14 +655,14 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_read_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_read_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Locks this `RwLock` with write access, through an `Arc`.
     ///
@@ -671,11 +671,11 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn write_arc(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> {
-        self.raw.lock_exclusive();
-        // SAFETY: locking guarantee is upheld
-        unsafe { self.make_arc_write_guard_unchecked() }
-    }
+    pub fn write_arc(self: &Arc<Self>) -> ArcRwLockWriteGuard<R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with writ access, through an `Arc`.
     ///
@@ -684,14 +684,14 @@ impl<R: RawRwLock, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_write_arc(self: &Arc<Self>) -> Option<ArcRwLockWriteGuard<R, T>> {
-        if self.raw.try_lock_exclusive() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_write_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_write_arc(self: &Arc<Self>) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLockFair, T: ?Sized> RwLock<R, T> {
@@ -708,9 +708,9 @@ impl<R: RawRwLockFair, T: ?Sized> RwLock<R, T> {
     /// Behavior is undefined if a rwlock is read-unlocked when not read-locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_read_fair(&self) {
-        self.raw.unlock_shared_fair();
-    }
+    pub unsafe fn force_unlock_read_fair(&self) { unreachable!() 
+
+}
 
     /// Forcibly unlocks a write lock using a fair unlock protocol.
     ///
@@ -725,9 +725,9 @@ impl<R: RawRwLockFair, T: ?Sized> RwLock<R, T> {
     /// Behavior is undefined if a rwlock is write-unlocked when not write-locked.
     #[inline]
     #[track_caller]
-    pub unsafe fn force_unlock_write_fair(&self) {
-        self.raw.unlock_exclusive_fair();
-    }
+    pub unsafe fn force_unlock_write_fair(&self) { unreachable!() 
+
+}
 }
 
 impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
@@ -739,14 +739,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     /// release the shared access when it is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_read_for(&self, timeout: R::Duration) -> Option<RwLockReadGuard<'_, R, T>> {
-        if self.raw.try_lock_shared_for(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_read_for(&self, timeout: R::Duration) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with shared read access until a timeout
     /// is reached.
@@ -756,14 +756,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     /// release the shared access when it is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_read_until(&self, timeout: R::Instant) -> Option<RwLockReadGuard<'_, R, T>> {
-        if self.raw.try_lock_shared_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_read_until(&self, timeout: R::Instant) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with exclusive write access until a
     /// timeout is reached.
@@ -790,14 +790,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     /// release the exclusive access when it is dropped.
     #[inline]
     #[track_caller]
-    pub fn try_write_until(&self, timeout: R::Instant) -> Option<RwLockWriteGuard<'_, R, T>> {
-        if self.raw.try_lock_exclusive_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_write_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_write_until(&self, timeout: R::Instant) -> Option<RwLockWriteGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -809,14 +809,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_arc_for(
         self: &Arc<Self>,
         timeout: R::Duration,
-    ) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -828,14 +828,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_arc_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with write access until a timeout is reached, through an `Arc`.
     ///
@@ -847,14 +847,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_write_arc_for(
         self: &Arc<Self>,
         timeout: R::Duration,
-    ) -> Option<ArcRwLockWriteGuard<R, T>> {
-        if self.raw.try_lock_exclusive_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_write_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -866,14 +866,14 @@ impl<R: RawRwLockTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_write_arc_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcRwLockWriteGuard<R, T>> {
-        if self.raw.try_lock_exclusive_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_write_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockWriteGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
@@ -894,11 +894,11 @@ impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
     /// once it is dropped.
     #[inline]
     #[track_caller]
-    pub fn read_recursive(&self) -> RwLockReadGuard<'_, R, T> {
-        self.raw.lock_shared_recursive();
-        // SAFETY: The lock is held, as required.
-        unsafe { self.make_read_guard_unchecked() }
-    }
+    pub fn read_recursive(&self) -> RwLockReadGuard<'_, R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with shared read access.
     ///
@@ -912,14 +912,14 @@ impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
     /// This function does not block.
     #[inline]
     #[track_caller]
-    pub fn try_read_recursive(&self) -> Option<RwLockReadGuard<'_, R, T>> {
-        if self.raw.try_lock_shared_recursive() {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_read_recursive(&self) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Locks this `RwLock` with shared read access, through an `Arc`.
     ///
@@ -928,11 +928,11 @@ impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn read_arc_recursive(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> {
-        self.raw.lock_shared_recursive();
-        // SAFETY: locking guarantee is upheld
-        unsafe { self.make_arc_read_guard_unchecked() }
-    }
+    pub fn read_arc_recursive(self: &Arc<Self>) -> ArcRwLockReadGuard<R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with shared read access, through an `Arc`.
     ///
@@ -941,14 +941,14 @@ impl<R: RawRwLockRecursive, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_read_recursive_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared_recursive() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_read_recursive_arc(self: &Arc<Self>) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
@@ -967,14 +967,14 @@ impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_recursive_for(
         &self,
         timeout: R::Duration,
-    ) -> Option<RwLockReadGuard<'_, R, T>> {
-        if self.raw.try_lock_shared_recursive_for(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with shared read access until a timeout
     /// is reached.
@@ -987,14 +987,14 @@ impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_recursive_until(
         &self,
         timeout: R::Instant,
-    ) -> Option<RwLockReadGuard<'_, R, T>> {
-        if self.raw.try_lock_shared_recursive_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<RwLockReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -1006,14 +1006,14 @@ impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_arc_recursive_for(
         self: &Arc<Self>,
         timeout: R::Duration,
-    ) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared_recursive_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with read access until a timeout is reached, through an `Arc`.
     ///
@@ -1025,14 +1025,14 @@ impl<R: RawRwLockRecursiveTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_read_arc_recursive_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcRwLockReadGuard<R, T>> {
-        if self.raw.try_lock_shared_recursive_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_arc_read_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
@@ -1079,14 +1079,14 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
     /// This function does not block.
     #[inline]
     #[track_caller]
-    pub fn try_upgradable_read(&self) -> Option<RwLockUpgradableReadGuard<'_, R, T>> {
-        if self.raw.try_lock_upgradable() {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_upgradable_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_upgradable_read(&self) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Creates a new `ArcRwLockUpgradableReadGuard` without checking if the lock is held.
     ///
@@ -1101,12 +1101,12 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
     #[inline]
     pub unsafe fn make_upgradable_arc_guard_unchecked(
         self: &Arc<Self>,
-    ) -> ArcRwLockUpgradableReadGuard<R, T> {
-        ArcRwLockUpgradableReadGuard {
-            rwlock: self.clone(),
-            marker: PhantomData,
-        }
-    }
+    ) -> ArcRwLockUpgradableReadGuard<R, T> { unreachable!() 
+
+
+
+
+}
 
     /// Locks this `RwLock` with upgradable read access, through an `Arc`.
     ///
@@ -1115,11 +1115,11 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn upgradable_read_arc(self: &Arc<Self>) -> ArcRwLockUpgradableReadGuard<R, T> {
-        self.raw.lock_upgradable();
-        // SAFETY: locking guarantee is upheld
-        unsafe { self.make_upgradable_arc_guard_unchecked() }
-    }
+    pub fn upgradable_read_arc(self: &Arc<Self>) -> ArcRwLockUpgradableReadGuard<R, T> { unreachable!() 
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with upgradable read access, through an `Arc`.
     ///
@@ -1128,14 +1128,14 @@ impl<R: RawRwLockUpgrade, T: ?Sized> RwLock<R, T> {
     #[cfg(feature = "arc_lock")]
     #[inline]
     #[track_caller]
-    pub fn try_upgradable_read_arc(self: &Arc<Self>) -> Option<ArcRwLockUpgradableReadGuard<R, T>> {
-        if self.raw.try_lock_upgradable() {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_upgradable_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    pub fn try_upgradable_read_arc(self: &Arc<Self>) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
@@ -1150,14 +1150,14 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_upgradable_read_for(
         &self,
         timeout: R::Duration,
-    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> {
-        if self.raw.try_lock_upgradable_for(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_upgradable_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to acquire this `RwLock` with upgradable read access until a timeout
     /// is reached.
@@ -1170,14 +1170,14 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_upgradable_read_until(
         &self,
         timeout: R::Instant,
-    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> {
-        if self.raw.try_lock_upgradable_until(timeout) {
-            // SAFETY: The lock is held, as required.
-            Some(unsafe { self.make_upgradable_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<RwLockUpgradableReadGuard<'_, R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with upgradable access until a timeout is reached, through an `Arc`.
     ///
@@ -1189,14 +1189,14 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_upgradable_read_arc_for(
         self: &Arc<Self>,
         timeout: R::Duration,
-    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> {
-        if self.raw.try_lock_upgradable_for(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_upgradable_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Attempts to lock this `RwLock` with upgradable access until a timeout is reached, through an `Arc`.
     ///
@@ -1208,14 +1208,14 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> RwLock<R, T> {
     pub fn try_upgradable_read_arc_until(
         self: &Arc<Self>,
         timeout: R::Instant,
-    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> {
-        if self.raw.try_lock_upgradable_until(timeout) {
-            // SAFETY: locking guarantee is upheld
-            Some(unsafe { self.make_upgradable_arc_guard_unchecked() })
-        } else {
-            None
-        }
-    }
+    ) -> Option<ArcRwLockUpgradableReadGuard<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<R: RawRwLock, T: ?Sized + Default> Default for RwLock<R, T> {
@@ -1259,9 +1259,9 @@ unsafe impl<R: RawRwLock + Sync, T: Sync + ?Sized> Sync for RwLockReadGuard<'_, 
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> {
-        s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
+
+}
 
     /// Make a new `MappedRwLockReadGuard` for a component of the locked data.
     ///
@@ -1330,19 +1330,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     ) -> Result<MappedRwLockReadGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&T) -> Result<&U, E>,
-    {
-        let raw = &s.rwlock.raw;
-        let data = match f(unsafe { &*s.rwlock.data.get() }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockReadGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1353,14 +1353,14 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_shared();
-        }
-        defer!(s.rwlock.raw.lock_shared());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
@@ -1378,13 +1378,13 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     /// using this method instead of dropping the `RwLockReadGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_shared_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1397,14 +1397,14 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_shared_fair();
-        }
-        defer!(s.rwlock.raw.lock_shared());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -1413,12 +1413,12 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockReadGuard<'a, R, T> {
     /// are no waiting threads.
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.bump_shared();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for RwLockReadGuard<'a, R, T> {
@@ -1440,17 +1440,17 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Drop for RwLockReadGuard<'a, R, T> {
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug for RwLockReadGuard<'a, R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for RwLockReadGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]
@@ -1471,20 +1471,20 @@ pub struct ArcRwLockReadGuard<R: RawRwLock, T: ?Sized> {
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> ArcRwLockReadGuard<R, T> {
     /// Returns a reference to the rwlock, contained in its `Arc`.
-    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> {
-        &s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` and returns the `Arc` that was held by the [`ArcRwLockReadGuard`].
     #[inline]
-    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_shared();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1494,14 +1494,14 @@ impl<R: RawRwLock, T: ?Sized> ArcRwLockReadGuard<R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_shared();
-        }
-        defer!(s.rwlock.raw.lock_shared());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -1511,20 +1511,20 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockReadGuard<R, T> {
     /// This is functionally identical to the `unlock_fair` method on [`RwLockReadGuard`].
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        drop(Self::into_arc_fair(s));
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockReadGuard`].
     #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_shared_fair();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1534,60 +1534,60 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockReadGuard<R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_shared_fair();
-        }
-        defer!(s.rwlock.raw.lock_shared());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
     /// This is functionally identical to the `bump` method on [`RwLockReadGuard`].
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.bump_shared();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> Deref for ArcRwLockReadGuard<R, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.rwlock.data.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> Drop for ArcRwLockReadGuard<R, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            self.rwlock.raw.unlock_shared();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: fmt::Debug + ?Sized> fmt::Debug for ArcRwLockReadGuard<R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: fmt::Display + ?Sized> fmt::Display for ArcRwLockReadGuard<R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// RAII structure used to release the exclusive write access of a lock when
@@ -1603,9 +1603,9 @@ unsafe impl<R: RawRwLock + Sync, T: Sync + ?Sized> Sync for RwLockWriteGuard<'_,
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> {
-        s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
+
+}
 
     /// Make a new `MappedRwLockWriteGuard` for a component of the locked data.
     ///
@@ -1619,16 +1619,16 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedRwLockWriteGuard<'a, R, U>
     where
         F: FnOnce(&mut T) -> &mut U,
-    {
-        let raw = &s.rwlock.raw;
-        let data = f(unsafe { &mut *s.rwlock.data.get() });
-        mem::forget(s);
-        MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
     /// locked data. The original guard is return if the closure returns `None`.
@@ -1643,19 +1643,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockWriteGuard<'a, R, U>, Self>
     where
         F: FnOnce(&mut T) -> Option<&mut U>,
-    {
-        let raw = &s.rwlock.raw;
-        let data = match f(unsafe { &mut *s.rwlock.data.get() }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -1674,19 +1674,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     ) -> Result<MappedRwLockWriteGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&mut T) -> Result<&mut U, E>,
-    {
-        let raw = &s.rwlock.raw;
-        let data = match f(unsafe { &mut *s.rwlock.data.get() }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1697,14 +1697,14 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_exclusive();
-        }
-        defer!(s.rwlock.raw.lock_exclusive());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockDowngrade + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
@@ -1766,13 +1766,13 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     /// using this method instead of dropping the `RwLockWriteGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.unlock_exclusive_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1785,14 +1785,14 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> RwLockWriteGuard<'a, R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.unlock_exclusive_fair();
-        }
-        defer!(s.rwlock.raw.lock_exclusive());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -1835,17 +1835,17 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Drop for RwLockWriteGuard<'a, R, T> 
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug for RwLockWriteGuard<'a, R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for RwLockWriteGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]
@@ -1865,20 +1865,20 @@ pub struct ArcRwLockWriteGuard<R: RawRwLock, T: ?Sized> {
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     /// Returns a reference to the rwlock, contained in its `Arc`.
-    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> {
-        &s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` and returns the `Arc` that was held by the [`ArcRwLockWriteGuard`].
     #[inline]
-    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_exclusive();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1888,14 +1888,14 @@ impl<R: RawRwLock, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockWriteGuard always holds a shared lock.
-        unsafe {
-            s.rwlock.raw.unlock_exclusive();
-        }
-        defer!(s.rwlock.raw.lock_exclusive());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -1905,21 +1905,21 @@ impl<R: RawRwLockDowngrade, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     ///
     /// This is functionally equivalent to the `downgrade` method on [`RwLockWriteGuard`].
     #[track_caller]
-    pub fn downgrade(s: Self) -> ArcRwLockReadGuard<R, T> {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.downgrade();
-        }
+    pub fn downgrade(s: Self) -> ArcRwLockReadGuard<R, T> { unreachable!() 
 
-        // SAFETY: prevent the arc's refcount from changing using ManuallyDrop and ptr::read
-        let s = ManuallyDrop::new(s);
-        let rwlock = unsafe { ptr::read(&s.rwlock) };
 
-        ArcRwLockReadGuard {
-            rwlock,
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -1929,21 +1929,21 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     ///
     /// This is functionally identical to the `downgrade_to_upgradable` method on [`RwLockWriteGuard`].
     #[track_caller]
-    pub fn downgrade_to_upgradable(s: Self) -> ArcRwLockUpgradableReadGuard<R, T> {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.downgrade_to_upgradable();
-        }
+    pub fn downgrade_to_upgradable(s: Self) -> ArcRwLockUpgradableReadGuard<R, T> { unreachable!() 
 
-        // SAFETY: same as above
-        let s = ManuallyDrop::new(s);
-        let rwlock = unsafe { ptr::read(&s.rwlock) };
 
-        ArcRwLockUpgradableReadGuard {
-            rwlock,
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -1953,20 +1953,20 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     /// This is functionally equivalent to the `unlock_fair` method on [`RwLockWriteGuard`].
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        drop(Self::into_arc_fair(s));
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockWriteGuard`].
     #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_exclusive_fair();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -1976,68 +1976,68 @@ impl<R: RawRwLockFair, T: ?Sized> ArcRwLockWriteGuard<R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.unlock_exclusive_fair();
-        }
-        defer!(s.rwlock.raw.lock_exclusive());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
     /// This method is functionally equivalent to the `bump` method on [`RwLockWriteGuard`].
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.rwlock.raw.bump_exclusive();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> Deref for ArcRwLockWriteGuard<R, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.rwlock.data.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> DerefMut for ArcRwLockWriteGuard<R, T> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.rwlock.data.get() }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: ?Sized> Drop for ArcRwLockWriteGuard<R, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: An RwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            self.rwlock.raw.unlock_exclusive();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: fmt::Debug + ?Sized> fmt::Debug for ArcRwLockWriteGuard<R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLock, T: fmt::Display + ?Sized> fmt::Display for ArcRwLockWriteGuard<R, T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// RAII structure used to release the upgradable read access of a lock when
@@ -2056,9 +2056,9 @@ unsafe impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + Sync + 'a> Sync
 
 impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
     /// Returns a reference to the original reader-writer lock object.
-    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> {
-        s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &'a RwLock<R, T> { unreachable!() 
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -2069,14 +2069,14 @@ impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a,
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.unlock_upgradable();
-        }
-        defer!(s.rwlock.raw.lock_upgradable());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Atomically upgrades an upgradable read lock lock into an exclusive write lock,
     /// blocking the current thread until it can be acquired.
@@ -2098,19 +2098,19 @@ impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a,
     ///
     /// If the access could not be granted at this time, then the current guard is returned.
     #[track_caller]
-    pub fn try_upgrade(s: Self) -> Result<RwLockWriteGuard<'a, R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade() } {
-            let rwlock = s.rwlock;
-            mem::forget(s);
-            Ok(RwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+    pub fn try_upgrade(s: Self) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockUpgradeFair + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
@@ -2128,13 +2128,13 @@ impl<'a, R: RawRwLockUpgradeFair + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard
     /// using this method instead of dropping the `RwLockUpgradableReadGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.unlock_upgradable_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -2147,14 +2147,14 @@ impl<'a, R: RawRwLockUpgradeFair + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.unlock_upgradable_fair();
-        }
-        defer!(s.rwlock.raw.lock_upgradable());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
@@ -2163,12 +2163,12 @@ impl<'a, R: RawRwLockUpgradeFair + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard
     /// are no waiting threads.
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.bump_upgradable();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
@@ -2180,18 +2180,18 @@ impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockUpgradableRead
     /// then other readers may not be able to acquire the lock even if it was
     /// downgraded.
     #[track_caller]
-    pub fn downgrade(s: Self) -> RwLockReadGuard<'a, R, T> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.downgrade_upgradable();
-        }
-        let rwlock = s.rwlock;
-        mem::forget(s);
-        RwLockReadGuard {
-            rwlock,
-            marker: PhantomData,
-        }
-    }
+    pub fn downgrade(s: Self) -> RwLockReadGuard<'a, R, T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// First, atomically upgrades an upgradable read lock lock into an exclusive write lock,
     /// blocking the current thread until it can be acquired.
@@ -2204,20 +2204,20 @@ impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockUpgradableRead
     /// This function only requires a mutable reference to the guard, unlike
     /// `upgrade` which takes the guard by value.
     #[track_caller]
-    pub fn with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Ret {
-        unsafe {
-            self.rwlock.raw.upgrade();
-        }
+    pub fn with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Ret { unreachable!() 
 
-        // Safety: We just upgraded the lock, so we have mutable access to the data.
-        // This will restore the state the lock was in at the start of the function.
-        defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
 
-        // Safety: We upgraded the lock, so we have mutable access to the data.
-        // When this function returns, whether by drop or panic,
-        // the drop guard will downgrade it back to an upgradeable lock.
-        f(unsafe { &mut *self.rwlock.data.get() })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
     ///
@@ -2230,20 +2230,20 @@ impl<'a, R: RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a> RwLockUpgradableRead
     /// This function only requires a mutable reference to the guard, unlike
     /// `try_upgrade` which takes the guard by value.
     #[track_caller]
-    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade() } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockUpgradeTimed + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuard<'a, R, T> {
@@ -2256,19 +2256,19 @@ impl<'a, R: RawRwLockUpgradeTimed + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuar
     pub fn try_upgrade_for(
         s: Self,
         timeout: R::Duration,
-    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade_for(timeout) } {
-            let rwlock = s.rwlock;
-            mem::forget(s);
-            Ok(RwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to atomically upgrade an upgradable read lock into an exclusive
     /// write lock, until a timeout is reached.
@@ -2280,19 +2280,19 @@ impl<'a, R: RawRwLockUpgradeTimed + 'a, T: ?Sized + 'a> RwLockUpgradableReadGuar
     pub fn try_upgrade_until(
         s: Self,
         timeout: R::Instant,
-    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade_until(timeout) } {
-            let rwlock = s.rwlock;
-            mem::forget(s);
-            Ok(RwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+    ) -> Result<RwLockWriteGuard<'a, R, T>, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 'a>
@@ -2315,20 +2315,20 @@ impl<'a, R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 
         &mut self,
         timeout: R::Duration,
         f: F,
-    ) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade_for(timeout) } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    ) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to atomically upgrade an upgradable read lock into an exclusive
     /// write lock, until a timeout is reached.
@@ -2347,20 +2347,20 @@ impl<'a, R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade + 'a, T: ?Sized + 
         &mut self,
         timeout: R::Instant,
         f: F,
-    ) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade_until(timeout) } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    ) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> Deref for RwLockUpgradableReadGuard<'a, R, T> {
@@ -2384,17 +2384,17 @@ impl<'a, R: RawRwLockUpgrade + 'a, T: ?Sized + 'a> Drop for RwLockUpgradableRead
 impl<'a, R: RawRwLockUpgrade + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug
     for RwLockUpgradableReadGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLockUpgrade + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for RwLockUpgradableReadGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]
@@ -2418,20 +2418,20 @@ pub struct ArcRwLockUpgradableReadGuard<R: RawRwLockUpgrade, T: ?Sized> {
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLockUpgrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     /// Returns a reference to the rwlock, contained in its original `Arc`.
-    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> {
-        &s.rwlock
-    }
+    pub fn rwlock(s: &Self) -> &Arc<RwLock<R, T>> { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` and returns the `Arc` that was held by the [`ArcRwLockUpgradableReadGuard`].
     #[inline]
-    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_upgradable();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -2441,54 +2441,54 @@ impl<R: RawRwLockUpgrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     pub fn unlocked<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.unlock_upgradable();
-        }
-        defer!(s.rwlock.raw.lock_upgradable());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Atomically upgrades an upgradable read lock lock into an exclusive write lock,
     /// blocking the current thread until it can be acquired.
     #[track_caller]
-    pub fn upgrade(s: Self) -> ArcRwLockWriteGuard<R, T> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.upgrade();
-        }
+    pub fn upgrade(s: Self) -> ArcRwLockWriteGuard<R, T> { unreachable!() 
 
-        // SAFETY: avoid incrementing or decrementing the refcount using ManuallyDrop and reading the Arc out
-        //         of the struct
-        let s = ManuallyDrop::new(s);
-        let rwlock = unsafe { ptr::read(&s.rwlock) };
 
-        ArcRwLockWriteGuard {
-            rwlock,
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to atomically upgrade an upgradable read lock into an exclusive write lock.
     ///
     /// If the access could not be granted at this time, then the current guard is returned.
     #[track_caller]
-    pub fn try_upgrade(s: Self) -> Result<ArcRwLockWriteGuard<R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade() } {
-            // SAFETY: same as above
-            let s = ManuallyDrop::new(s);
-            let rwlock = unsafe { ptr::read(&s.rwlock) };
+    pub fn try_upgrade(s: Self) -> Result<ArcRwLockWriteGuard<R, T>, Self> { unreachable!() 
 
-            Ok(ArcRwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -2498,20 +2498,20 @@ impl<R: RawRwLockUpgradeFair, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     /// This is functionally identical to the `unlock_fair` method on [`RwLockUpgradableReadGuard`].
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        drop(Self::into_arc_fair(s));
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+}
 
     /// Unlocks the `RwLock` using a fair unlock protocol and returns the `Arc` that was held by the [`ArcRwLockUpgradableReadGuard`].
     #[inline]
-    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> {
-        // SAFETY: Skip our Drop impl and manually unlock the rwlock.
-        let s = ManuallyDrop::new(s);
-        unsafe {
-            s.rwlock.raw.unlock_upgradable_fair();
-            ptr::read(&s.rwlock)
-        }
-    }
+    pub fn into_arc_fair(s: Self) -> Arc<RwLock<R, T>> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily unlocks the `RwLock` to execute the given function.
     ///
@@ -2521,26 +2521,26 @@ impl<R: RawRwLockUpgradeFair, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     pub fn unlocked_fair<F, U>(s: &mut Self, f: F) -> U
     where
         F: FnOnce() -> U,
-    {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.unlock_upgradable_fair();
-        }
-        defer!(s.rwlock.raw.lock_upgradable());
-        f()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Temporarily yields the `RwLock` to a waiting thread if there is one.
     ///
     /// This method is functionally equivalent to calling `bump` on [`RwLockUpgradableReadGuard`].
     #[inline]
     #[track_caller]
-    pub fn bump(s: &mut Self) {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.bump_upgradable();
-        }
-    }
+    pub fn bump(s: &mut Self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -2553,21 +2553,21 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T>
     /// then other readers may not be able to acquire the lock even if it was
     /// downgraded.
     #[track_caller]
-    pub fn downgrade(s: Self) -> ArcRwLockReadGuard<R, T> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            s.rwlock.raw.downgrade_upgradable();
-        }
+    pub fn downgrade(s: Self) -> ArcRwLockReadGuard<R, T> { unreachable!() 
 
-        // SAFETY: use ManuallyDrop and ptr::read to ensure the refcount is not changed
-        let s = ManuallyDrop::new(s);
-        let rwlock = unsafe { ptr::read(&s.rwlock) };
 
-        ArcRwLockReadGuard {
-            rwlock,
-            marker: PhantomData,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// First, atomically upgrades an upgradable read lock lock into an exclusive write lock,
     /// blocking the current thread until it can be acquired.
@@ -2580,20 +2580,20 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T>
     /// This function only requires a mutable reference to the guard, unlike
     /// `upgrade` which takes the guard by value.
     #[track_caller]
-    pub fn with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Ret {
-        unsafe {
-            self.rwlock.raw.upgrade();
-        }
+    pub fn with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Ret { unreachable!() 
 
-        // Safety: We just upgraded the lock, so we have mutable access to the data.
-        // This will restore the state the lock was in at the start of the function.
-        defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
 
-        // Safety: We upgraded the lock, so we have mutable access to the data.
-        // When this function returns, whether by drop or panic,
-        // the drop guard will downgrade it back to an upgradeable lock.
-        f(unsafe { &mut *self.rwlock.data.get() })
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
     ///
@@ -2606,20 +2606,20 @@ impl<R: RawRwLockUpgradeDowngrade, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T>
     /// This function only requires a mutable reference to the guard, unlike
     /// `try_upgrade` which takes the guard by value.
     #[track_caller]
-    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade() } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    pub fn try_with_upgraded<Ret, F: FnOnce(&mut T) -> Ret>(&mut self, f: F) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -2633,21 +2633,21 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     pub fn try_upgrade_for(
         s: Self,
         timeout: R::Duration,
-    ) -> Result<ArcRwLockWriteGuard<R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade_for(timeout) } {
-            // SAFETY: same as above
-            let s = ManuallyDrop::new(s);
-            let rwlock = unsafe { ptr::read(&s.rwlock) };
+    ) -> Result<ArcRwLockWriteGuard<R, T>, Self> { unreachable!() 
 
-            Ok(ArcRwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to atomically upgrade an upgradable read lock into an exclusive
     /// write lock, until a timeout is reached.
@@ -2659,21 +2659,21 @@ impl<R: RawRwLockUpgradeTimed, T: ?Sized> ArcRwLockUpgradableReadGuard<R, T> {
     pub fn try_upgrade_until(
         s: Self,
         timeout: R::Instant,
-    ) -> Result<ArcRwLockWriteGuard<R, T>, Self> {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        if unsafe { s.rwlock.raw.try_upgrade_until(timeout) } {
-            // SAFETY: same as above
-            let s = ManuallyDrop::new(s);
-            let rwlock = unsafe { ptr::read(&s.rwlock) };
+    ) -> Result<ArcRwLockWriteGuard<R, T>, Self> { unreachable!() 
 
-            Ok(ArcRwLockWriteGuard {
-                rwlock,
-                marker: PhantomData,
-            })
-        } else {
-            Err(s)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
@@ -2697,20 +2697,20 @@ impl<R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade, T: ?Sized>
         &mut self,
         timeout: R::Duration,
         f: F,
-    ) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade_for(timeout) } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    ) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Tries to atomically upgrade an upgradable read lock into an exclusive
     /// write lock, until a timeout is reached.
@@ -2729,58 +2729,58 @@ impl<R: RawRwLockUpgradeTimed + RawRwLockUpgradeDowngrade, T: ?Sized>
         &mut self,
         timeout: R::Instant,
         f: F,
-    ) -> Option<Ret> {
-        if unsafe { self.rwlock.raw.try_upgrade_until(timeout) } {
-            // Safety: We just upgraded the lock, so we have mutable access to the data.
-            // This will restore the state the lock was in at the start of the function.
-            defer!(unsafe { self.rwlock.raw.downgrade_to_upgradable() });
+    ) -> Option<Ret> { unreachable!() 
 
-            // Safety: We upgraded the lock, so we have mutable access to the data.
-            // When this function returns, whether by drop or panic,
-            // the drop guard will downgrade it back to an upgradeable lock.
-            Some(f(unsafe { &mut *self.rwlock.data.get() }))
-        } else {
-            None
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLockUpgrade, T: ?Sized> Deref for ArcRwLockUpgradableReadGuard<R, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.rwlock.data.get() }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLockUpgrade, T: ?Sized> Drop for ArcRwLockUpgradableReadGuard<R, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: An RwLockUpgradableReadGuard always holds an upgradable lock.
-        unsafe {
-            self.rwlock.raw.unlock_upgradable();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLockUpgrade, T: fmt::Debug + ?Sized> fmt::Debug
     for ArcRwLockUpgradableReadGuard<R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arc_lock")]
 impl<R: RawRwLockUpgrade, T: fmt::Display + ?Sized> fmt::Display
     for ArcRwLockUpgradableReadGuard<R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An RAII read lock guard returned by `RwLockReadGuard::map`, which can point to a
@@ -2817,16 +2817,16 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedRwLockReadGuard<'a, R, U>
     where
         F: FnOnce(&T) -> &U,
-    {
-        let raw = s.raw;
-        let data = f(unsafe { &*s.data });
-        mem::forget(s);
-        MappedRwLockReadGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockReadGuard` for a component of the
     /// locked data. The original guard is return if the closure returns `None`.
@@ -2841,19 +2841,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
     pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockReadGuard<'a, R, U>, Self>
     where
         F: FnOnce(&T) -> Option<&U>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &*s.data }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockReadGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockReadGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -2872,19 +2872,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
     ) -> Result<MappedRwLockReadGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&T) -> Result<&U, E>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &*s.data }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockReadGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> {
@@ -2902,13 +2902,13 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockReadGuard<'a, R, T> 
     /// using this method instead of dropping the `MappedRwLockReadGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A MappedRwLockReadGuard always holds a shared lock.
-        unsafe {
-            s.raw.unlock_shared_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for MappedRwLockReadGuard<'a, R, T> {
@@ -2932,17 +2932,17 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Drop for MappedRwLockReadGuard<'a, R
 impl<'a, R: RawRwLock + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug
     for MappedRwLockReadGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for MappedRwLockReadGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]
@@ -2988,16 +2988,16 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
     pub fn map<U: ?Sized, F>(s: Self, f: F) -> MappedRwLockWriteGuard<'a, R, U>
     where
         F: FnOnce(&mut T) -> &mut U,
-    {
-        let raw = s.raw;
-        let data = f(unsafe { &mut *s.data });
-        mem::forget(s);
-        MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
     /// locked data. The original guard is return if the closure returns `None`.
@@ -3012,19 +3012,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
     pub fn try_map<U: ?Sized, F>(s: Self, f: F) -> Result<MappedRwLockWriteGuard<'a, R, U>, Self>
     where
         F: FnOnce(&mut T) -> Option<&mut U>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &mut *s.data }) {
-            Some(data) => data,
-            None => return Err(s),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempts to make  a new `MappedRwLockWriteGuard` for a component of the
     /// locked data. The original guard is returned alongside arbitrary user data
@@ -3043,19 +3043,19 @@ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
     ) -> Result<MappedRwLockWriteGuard<'a, R, U>, (Self, E)>
     where
         F: FnOnce(&mut T) -> Result<&mut U, E>,
-    {
-        let raw = s.raw;
-        let data = match f(unsafe { &mut *s.data }) {
-            Ok(data) => data,
-            Err(e) => return Err((s, e)),
-        };
-        mem::forget(s);
-        Ok(MappedRwLockWriteGuard {
-            raw,
-            data,
-            marker: PhantomData,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T> {
@@ -3073,54 +3073,54 @@ impl<'a, R: RawRwLockFair + 'a, T: ?Sized + 'a> MappedRwLockWriteGuard<'a, R, T>
     /// using this method instead of dropping the `MappedRwLockWriteGuard` normally.
     #[inline]
     #[track_caller]
-    pub fn unlock_fair(s: Self) {
-        // Safety: A MappedRwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            s.raw.unlock_exclusive_fair();
-        }
-        mem::forget(s);
-    }
+    pub fn unlock_fair(s: Self) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Deref for MappedRwLockWriteGuard<'a, R, T> {
     type Target = T;
     #[inline]
-    fn deref(&self) -> &T {
-        unsafe { &*self.data }
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> DerefMut for MappedRwLockWriteGuard<'a, R, T> {
     #[inline]
-    fn deref_mut(&mut self) -> &mut T {
-        unsafe { &mut *self.data }
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> Drop for MappedRwLockWriteGuard<'a, R, T> {
     #[inline]
-    fn drop(&mut self) {
-        // Safety: A MappedRwLockWriteGuard always holds an exclusive lock.
-        unsafe {
-            self.raw.unlock_exclusive();
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Debug + ?Sized + 'a> fmt::Debug
     for MappedRwLockWriteGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&**self, f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a, R: RawRwLock + 'a, T: fmt::Display + ?Sized + 'a> fmt::Display
     for MappedRwLockWriteGuard<'a, R, T>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        (**self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "owning_ref")]

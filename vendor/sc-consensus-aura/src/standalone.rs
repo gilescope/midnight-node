@@ -204,35 +204,35 @@ where
 	B: BlockT,
 	C: ProvideRuntimeApi<B>,
 	C::Api: AuraApi<B, A>,
-{
-	let mut runtime_api = client.runtime_api();
+{ unreachable!() 
 
-	match compatibility_mode {
-		CompatibilityMode::None => {},
-		// Use `initialize_block` until we hit the block that should disable the mode.
-		CompatibilityMode::UseInitializeBlock { until } => {
-			if *until > context_block_number {
-				runtime_api
-					.initialize_block(
-						parent_hash,
-						&B::Header::new(
-							context_block_number,
-							Default::default(),
-							Default::default(),
-							parent_hash,
-							Default::default(),
-						),
-					)
-					.map_err(|_| ConsensusError::InvalidAuthoritiesSet)?;
-			}
-		},
-	}
 
-	runtime_api.set_call_context(sp_core::traits::CallContext::Onchain { import: false });
-	runtime_api
-		.authorities(parent_hash)
-		.ok()
-		.ok_or(ConsensusError::InvalidAuthoritiesSet)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Load the current set of authorities from a runtime at a specific block.
@@ -245,13 +245,13 @@ where
 	B: BlockT,
 	C: ProvideRuntimeApi<B>,
 	C::Api: AuraApi<B, A>,
-{
-	let mut runtime_api = client.runtime_api();
-	runtime_api.set_call_context(sp_core::traits::CallContext::Onchain { import: false });
-	runtime_api
-		.authorities(parent_hash)
-		.ok()
-		.ok_or(ConsensusError::InvalidAuthoritiesSet)
+{ unreachable!() 
+
+
+
+
+
+
 }
 
 /// Errors in slot and seal verification.

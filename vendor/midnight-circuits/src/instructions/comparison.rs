@@ -79,10 +79,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         bound: Assigned::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.leq_fixed(layouter, x, bound)?;
-        self.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     /// Returns `true1` iff the given assigned element is lower than or equal to
     /// the given bound.
@@ -91,9 +91,9 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         bound: Assigned::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        self.lower_than_fixed(layouter, x, bound + Assigned::Element::from(1))
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+}
 
     /// Returns `true` iff the given assigned element is greater than or equal
     /// to the given bound.
@@ -102,10 +102,10 @@ where
         layouter: &mut impl Layouter<F>,
         x: &AssignedBounded<F>,
         bound: Assigned::Element,
-    ) -> Result<AssignedBit<F>, Error> {
-        let b = self.lower_than_fixed(layouter, x, bound)?;
-        self.not(layouter, &b)
-    }
+    ) -> Result<AssignedBit<F>, Error> { unreachable!() 
+
+
+}
 
     /// Returns `true` iff `x < y`.
     ///

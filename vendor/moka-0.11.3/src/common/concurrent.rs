@@ -55,12 +55,12 @@ impl<K> KeyHash<K> {
 }
 
 impl<K> Clone for KeyHash<K> {
-    fn clone(&self) -> Self {
-        Self {
-            key: Arc::clone(&self.key),
-            hash: self.hash,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 pub(crate) struct KeyHashDate<K> {
@@ -113,9 +113,9 @@ impl<K> AccessTime for DeqNode<KeyHashDate<K>> {
     }
 
     #[inline]
-    fn set_last_accessed(&self, timestamp: Instant) {
-        self.element.entry_info.set_last_accessed(timestamp);
-    }
+    fn set_last_accessed(&self, timestamp: Instant) { unreachable!() 
+
+}
 
     #[inline]
     fn last_modified(&self) -> Option<Instant> {
@@ -123,9 +123,9 @@ impl<K> AccessTime for DeqNode<KeyHashDate<K>> {
     }
 
     #[inline]
-    fn set_last_modified(&self, timestamp: Instant) {
-        self.element.entry_info.set_last_modified(timestamp);
-    }
+    fn set_last_modified(&self, timestamp: Instant) { unreachable!() 
+
+}
 }
 
 // DeqNode for an access order queue.
@@ -264,9 +264,9 @@ impl<K, V> ValueEntry<K, V> {
 
 #[cfg(feature = "unstable-debug-counters")]
 impl<K, V> Drop for ValueEntry<K, V> {
-    fn drop(&mut self) {
-        self::debug_counters::InternalGlobalDebugCounters::value_entry_dropped();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl<K, V> AccessTime for TrioArc<ValueEntry<K, V>> {
@@ -286,9 +286,9 @@ impl<K, V> AccessTime for TrioArc<ValueEntry<K, V>> {
     }
 
     #[inline]
-    fn set_last_modified(&self, timestamp: Instant) {
-        self.info.set_last_modified(timestamp);
-    }
+    fn set_last_modified(&self, timestamp: Instant) { unreachable!() 
+
+}
 }
 
 pub(crate) enum ReadOp<K, V> {

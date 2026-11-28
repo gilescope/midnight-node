@@ -17,36 +17,36 @@ use core::fmt;
 pub struct UnvalidatedTinyAsciiStr<const N: usize>(pub(crate) [u8; N]);
 
 impl<const N: usize> fmt::Debug for UnvalidatedTinyAsciiStr<N> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Debug as a string if possible
-        match self.try_into_tinystr() {
-            Ok(s) => fmt::Debug::fmt(&s, f),
-            Err(_) => fmt::Debug::fmt(&self.0, f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<const N: usize> UnvalidatedTinyAsciiStr<N> {
     #[inline]
     /// Converts into a [`TinyAsciiStr`]. Fails if the bytes are not valid ASCII.
-    pub fn try_into_tinystr(self) -> Result<TinyAsciiStr<N>, ParseError> {
-        TinyAsciiStr::try_from_raw(self.0)
-    }
+    pub fn try_into_tinystr(self) -> Result<TinyAsciiStr<N>, ParseError> { unreachable!() 
+
+}
 
     #[inline]
     /// Creates one of these from a byte slice. Fails if the bytes are too long, but
     /// does not check whether the bytes are a valid ASCII string.
-    pub fn try_from_utf8(bytes: &[u8]) -> Result<Self, ParseError> {
-        if bytes.len() > N {
-            return Err(ParseError::TooLong {
-                max: N,
-                len: bytes.len(),
-            });
-        }
-        let mut target = [0u8; N];
-        target[0..bytes.len()].copy_from_slice(bytes);
-        Ok(Self(target))
-    }
+    pub fn try_from_utf8(bytes: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     /// Creates one of these from a raw byte array.
@@ -64,9 +64,9 @@ impl<const N: usize> TinyAsciiStr<N> {
 }
 
 impl<const N: usize> From<TinyAsciiStr<N>> for UnvalidatedTinyAsciiStr<N> {
-    fn from(other: TinyAsciiStr<N>) -> Self {
-        other.to_unvalidated()
-    }
+    fn from(other: TinyAsciiStr<N>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -74,12 +74,12 @@ impl<const N: usize> serde_core::Serialize for UnvalidatedTinyAsciiStr<N> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde_core::Serializer,
-    {
-        use serde_core::ser::Error;
-        self.try_into_tinystr()
-            .map_err(|_| S::Error::custom("invalid ascii in UnvalidatedTinyAsciiStr"))?
-            .serialize(serializer)
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 macro_rules! deserialize {

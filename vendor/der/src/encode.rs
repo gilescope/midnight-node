@@ -119,14 +119,14 @@ impl<T> Encode for T
 where
     T: EncodeValue + Tagged + ?Sized,
 {
-    fn encoded_len(&self) -> Result<Length> {
-        self.value_len().and_then(|len| len.for_tlv(self.tag()))
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        self.header()?.encode(writer)?;
-        self.encode_value(writer)
-    }
+}
+
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 /// Dummy implementation for [`PhantomData`] which allows deriving
@@ -135,13 +135,13 @@ impl<T> Encode for PhantomData<T>
 where
     T: ?Sized,
 {
-    fn encoded_len(&self) -> Result<Length> {
-        Ok(Length::ZERO)
-    }
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode(&self, _writer: &mut impl Writer) -> Result<()> {
-        Ok(())
-    }
+}
+
+    fn encode(&self, _writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// PEM encoding trait.
@@ -165,18 +165,18 @@ impl<T> EncodePem for T
 where
     T: Encode + PemLabel + ?Sized,
 {
-    fn to_pem(&self, line_ending: LineEnding) -> Result<String> {
-        let der_len = usize::try_from(self.encoded_len()?)?;
-        let pem_len = pem::encapsulated_len(Self::PEM_LABEL, line_ending, der_len)?;
+    fn to_pem(&self, line_ending: LineEnding) -> Result<String> { unreachable!() 
 
-        let mut buf = vec![0u8; pem_len];
-        let mut writer = PemWriter::new(Self::PEM_LABEL, line_ending, &mut buf)?;
-        self.encode(&mut writer)?;
 
-        let actual_len = writer.finish()?;
-        buf.truncate(actual_len);
-        Ok(String::from_utf8(buf)?)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// Encode the value part of a Tag-Length-Value encoded field, sans the [`Tag`]
@@ -225,9 +225,9 @@ pub trait EncodeValue {
     fn header(&self) -> Result<Header>
     where
         Self: Tagged,
-    {
-        Ok(Header::new(self.tag(), self.value_len()?))
-    }
+    { unreachable!() 
+
+}
 
     /// Compute the length of this value (sans [`Tag`]+[`Length`] header) when
     /// encoded as ASN.1 DER.
@@ -249,12 +249,12 @@ impl<T> EncodeValue for Box<T>
 where
     T: EncodeValue,
 {
-    fn value_len(&self) -> Result<Length> {
-        T::value_len(self)
-    }
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        T::encode_value(self, writer)
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
+
+}
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -263,21 +263,21 @@ where
     T: ToOwned + ?Sized,
     for<'a> &'a T: EncodeValue,
 {
-    fn value_len(&self) -> Result<Length> {
-        self.as_ref().value_len()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        self.as_ref().encode_value(writer)
-    }
+}
+
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// Encodes value only (without tag + length) to a slice.
 pub(crate) fn encode_value_to_slice<'a, T>(buf: &'a mut [u8], value: &T) -> Result<&'a [u8]>
 where
     T: EncodeValue,
-{
-    let mut writer = SliceWriter::new(buf);
-    value.encode_value(&mut writer)?;
-    writer.finish()
+{ unreachable!() 
+
+
+
 }

@@ -57,15 +57,15 @@ pub struct StreamMockBuilder<T: Unpin> {
 
 impl<T: Unpin> StreamMockBuilder<T> {
     /// Create a new empty [`StreamMockBuilder`]
-    pub fn new() -> Self {
-        StreamMockBuilder::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Queue an item to be returned by the stream
-    pub fn next(mut self, value: T) -> Self {
-        self.actions.push_back(Action::Next(value));
-        self
-    }
+    pub fn next(mut self, value: T) -> Self { unreachable!() 
+
+
+}
 
     // Queue an item to be consumed by the sink,
     // commented out until Sink is implemented.
@@ -76,26 +76,26 @@ impl<T: Unpin> StreamMockBuilder<T> {
     // }
 
     /// Queue the stream to wait for a duration
-    pub fn wait(mut self, duration: Duration) -> Self {
-        self.actions.push_back(Action::Wait(duration));
-        self
-    }
+    pub fn wait(mut self, duration: Duration) -> Self { unreachable!() 
+
+
+}
 
     /// Build the [`StreamMock`]
-    pub fn build(self) -> StreamMock<T> {
-        StreamMock {
-            actions: self.actions,
-            sleep: None,
-        }
-    }
+    pub fn build(self) -> StreamMock<T> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Unpin> Default for StreamMockBuilder<T> {
-    fn default() -> Self {
-        StreamMockBuilder {
-            actions: VecDeque::new(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// A mock stream implementing [`Stream`]
@@ -108,9 +108,9 @@ pub struct StreamMock<T: Unpin> {
 }
 
 impl<T: Unpin> StreamMock<T> {
-    fn next_action(&mut self) -> Option<Action<T>> {
-        self.actions.pop_front()
-    }
+    fn next_action(&mut self) -> Option<Action<T>> { unreachable!() 
+
+}
 }
 
 impl<T: Unpin> Stream for StreamMock<T> {
@@ -119,49 +119,49 @@ impl<T: Unpin> Stream for StreamMock<T> {
     fn poll_next(
         mut self: std::pin::Pin<&mut Self>,
         cx: &mut std::task::Context<'_>,
-    ) -> std::task::Poll<Option<Self::Item>> {
-        // Try polling the sleep future first
-        if let Some(ref mut sleep) = self.sleep {
-            ready!(Pin::new(sleep).poll(cx));
-            // Since we're ready, discard the sleep future
-            self.sleep.take();
-        }
+    ) -> std::task::Poll<Option<Self::Item>> { unreachable!() 
 
-        match self.next_action() {
-            Some(action) => match action {
-                Action::Next(item) => Poll::Ready(Some(item)),
-                Action::Wait(duration) => {
-                    // Set up a sleep future and schedule this future to be polled again for it.
-                    self.sleep = Some(Box::pin(sleep_until(Instant::now() + duration)));
-                    cx.waker().wake_by_ref();
 
-                    Poll::Pending
-                }
-            },
-            None => Poll::Ready(None),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Unpin> Drop for StreamMock<T> {
-    fn drop(&mut self) {
-        // Avoid double panicking to make debugging easier.
-        if std::thread::panicking() {
-            return;
-        }
+    fn drop(&mut self) { unreachable!() 
 
-        let undropped_count = self
-            .actions
-            .iter()
-            .filter(|action| match action {
-                Action::Next(_) => true,
-                Action::Wait(_) => false,
-            })
-            .count();
 
-        assert!(
-            undropped_count == 0,
-            "StreamMock was dropped before all actions were consumed, {undropped_count} actions were not consumed"
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

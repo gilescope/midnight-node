@@ -35,29 +35,29 @@ pub struct FrameSocket<Stream> {
 
 impl<Stream> FrameSocket<Stream> {
     /// Create a new frame socket.
-    pub fn new(stream: Stream) -> Self {
-        FrameSocket { stream, codec: FrameCodec::new(READ_BUF_LEN) }
-    }
+    pub fn new(stream: Stream) -> Self { unreachable!() 
+
+}
 
     /// Create a new frame socket from partially read data.
-    pub fn from_partially_read(stream: Stream, part: Vec<u8>) -> Self {
-        FrameSocket { stream, codec: FrameCodec::from_partially_read(part, READ_BUF_LEN) }
-    }
+    pub fn from_partially_read(stream: Stream, part: Vec<u8>) -> Self { unreachable!() 
+
+}
 
     /// Extract a stream from the socket.
-    pub fn into_inner(self) -> (Stream, BytesMut) {
-        (self.stream, self.codec.in_buffer)
-    }
+    pub fn into_inner(self) -> (Stream, BytesMut) { unreachable!() 
+
+}
 
     /// Returns a shared reference to the inner stream.
-    pub fn get_ref(&self) -> &Stream {
-        &self.stream
-    }
+    pub fn get_ref(&self) -> &Stream { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the inner stream.
-    pub fn get_mut(&mut self) -> &mut Stream {
-        &mut self.stream
-    }
+    pub fn get_mut(&mut self) -> &mut Stream { unreachable!() 
+
+}
 }
 
 impl<Stream> FrameSocket<Stream>
@@ -65,9 +65,9 @@ where
     Stream: Read,
 {
     /// Read a frame from stream.
-    pub fn read(&mut self, max_size: Option<usize>) -> Result<Option<Frame>> {
-        self.codec.read_frame(&mut self.stream, max_size, false, true)
-    }
+    pub fn read(&mut self, max_size: Option<usize>) -> Result<Option<Frame>> { unreachable!() 
+
+}
 }
 
 impl<Stream> FrameSocket<Stream>
@@ -76,10 +76,10 @@ where
 {
     /// Writes and immediately flushes a frame.
     /// Equivalent to calling [`write`](Self::write) then [`flush`](Self::flush).
-    pub fn send(&mut self, frame: Frame) -> Result<()> {
-        self.write(frame)?;
-        self.flush()
-    }
+    pub fn send(&mut self, frame: Frame) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Write a frame to stream.
     ///
@@ -88,15 +88,15 @@ where
     /// This function guarantees that the frame is queued unless [`Error::WriteBufferFull`]
     /// is returned.
     /// In order to handle WouldBlock or Incomplete, call [`flush`](Self::flush) afterwards.
-    pub fn write(&mut self, frame: Frame) -> Result<()> {
-        self.codec.buffer_frame(&mut self.stream, frame)
-    }
+    pub fn write(&mut self, frame: Frame) -> Result<()> { unreachable!() 
+
+}
 
     /// Flush writes.
-    pub fn flush(&mut self) -> Result<()> {
-        self.codec.write_out_buffer(&mut self.stream)?;
-        Ok(self.stream.flush()?)
-    }
+    pub fn flush(&mut self) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 /// A codec for WebSocket frames.
@@ -121,16 +121,16 @@ pub(super) struct FrameCodec {
 
 impl FrameCodec {
     /// Create a new frame codec.
-    pub(super) fn new(in_buf_len: usize) -> Self {
-        Self {
-            in_buffer: BytesMut::with_capacity(in_buf_len),
-            in_buf_max_read: in_buf_len.max(FrameHeader::MAX_SIZE),
-            out_buffer: <_>::default(),
-            max_out_buffer_len: usize::MAX,
-            out_buffer_write_len: 0,
-            header: None,
-        }
-    }
+    pub(super) fn new(in_buf_len: usize) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Create a new frame codec from partially read data.
     pub(super) fn from_partially_read(part: Vec<u8>, min_in_buf_len: usize) -> Self {

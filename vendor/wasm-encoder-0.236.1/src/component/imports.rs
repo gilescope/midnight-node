@@ -14,15 +14,15 @@ pub enum TypeBounds {
 }
 
 impl Encode for TypeBounds {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Self::Eq(i) => {
-                sink.push(0x00);
-                i.encode(sink);
-            }
-            Self::SubResource => sink.push(0x01),
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// Represents a reference to a type.
@@ -52,30 +52,30 @@ pub enum ComponentTypeRef {
 
 impl ComponentTypeRef {
     /// Gets the export kind of the reference.
-    pub fn kind(&self) -> ComponentExportKind {
-        match self {
-            Self::Module(_) => ComponentExportKind::Module,
-            Self::Func(_) => ComponentExportKind::Func,
-            Self::Value(_) => ComponentExportKind::Value,
-            Self::Type(..) => ComponentExportKind::Type,
-            Self::Instance(_) => ComponentExportKind::Instance,
-            Self::Component(_) => ComponentExportKind::Component,
-        }
-    }
+    pub fn kind(&self) -> ComponentExportKind { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for ComponentTypeRef {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        self.kind().encode(sink);
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
 
-        match self {
-            Self::Module(idx) | Self::Func(idx) | Self::Instance(idx) | Self::Component(idx) => {
-                idx.encode(sink);
-            }
-            Self::Value(ty) => ty.encode(sink),
-            Self::Type(bounds) => bounds.encode(sink),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 /// An encoder for the import section of WebAssembly components.
@@ -116,39 +116,39 @@ pub struct ComponentImportSection {
 
 impl ComponentImportSection {
     /// Create a new component import section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of imports in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an import in the component import section.
-    pub fn import(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self {
-        encode_component_import_name(&mut self.bytes, name);
-        ty.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn import(&mut self, name: &str, ty: ComponentTypeRef) -> &mut Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl Encode for ComponentImportSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ComponentImportSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Import.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Prior to WebAssembly/component-model#263 import and export names were
@@ -164,7 +164,7 @@ impl ComponentSection for ComponentImportSection {
 ///
 /// This function corresponds with the `importname'` production in the
 /// specification.
-pub(crate) fn encode_component_import_name(bytes: &mut Vec<u8>, name: &str) {
-    bytes.push(0x00);
-    name.encode(bytes);
+pub(crate) fn encode_component_import_name(bytes: &mut Vec<u8>, name: &str) { unreachable!() 
+
+
 }

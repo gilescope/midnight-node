@@ -37,38 +37,38 @@ impl Error {
         Error { context: Context::new(), kind }
     }
     /// Construct a new, custom error.
-    pub fn custom(error: impl core::error::Error + Send + Sync + 'static) -> Error {
-        Error::new(ErrorKind::Custom(Box::new(error)))
-    }
+    pub fn custom(error: impl core::error::Error + Send + Sync + 'static) -> Error { unreachable!() 
+
+}
     /// Construct a custom error from a static string.
-    pub fn custom_str(error: &'static str) -> Error {
-        #[derive(Debug, thiserror::Error)]
-        #[error("{0}")]
-        pub struct StrError(pub &'static str);
+    pub fn custom_str(error: &'static str) -> Error { unreachable!() 
 
-        Error::new(ErrorKind::Custom(Box::new(StrError(error))))
-    }
+
+
+
+
+}
     /// Construct a custom error from an owned string.
-    pub fn custom_string(error: String) -> Error {
-        #[derive(Debug, thiserror::Error)]
-        #[error("{0}")]
-        pub struct StringError(String);
+    pub fn custom_string(error: String) -> Error { unreachable!() 
 
-        Error::new(ErrorKind::Custom(Box::new(StringError(error))))
-    }
+
+
+
+
+}
     /// Retrieve more information about what went wrong.
-    pub fn kind(&self) -> &ErrorKind {
-        &self.kind
-    }
+    pub fn kind(&self) -> &ErrorKind { unreachable!() 
+
+}
     /// Retrieve details about where the error occurred.
-    pub fn context(&self) -> &Context {
-        &self.context
-    }
+    pub fn context(&self) -> &Context { unreachable!() 
+
+}
     /// Give some context to the error.
-    pub fn at(mut self, loc: Location) -> Self {
-        self.context.push(loc);
-        Error { context: self.context, kind: self.kind }
-    }
+    pub fn at(mut self, loc: Location) -> Self { unreachable!() 
+
+
+}
     /// Note which sequence index the error occurred in.
     pub fn at_idx(mut self, idx: usize) -> Self {
         self.context.push(Location::idx(idx));
@@ -101,10 +101,10 @@ impl From<DecodeError> for Error {
 }
 
 impl From<codec::Error> for Error {
-    fn from(err: codec::Error) -> Error {
-        let err: DecodeError = err.into();
-        Error::new(err.into())
-    }
+    fn from(err: codec::Error) -> Error { unreachable!() 
+
+
+}
 }
 
 /// The underlying nature of the error.

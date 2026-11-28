@@ -71,14 +71,14 @@ impl VfVlanInfo {
         vlan_id: u32,
         qos: u32,
         protocol: VlanProtocol,
-    ) -> Self {
-        Self {
-            vf_id,
-            vlan_id,
-            qos,
-            protocol,
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 buffer!(VfVlanInfoBuffer(VF_VLAN_INFO_LEN) {

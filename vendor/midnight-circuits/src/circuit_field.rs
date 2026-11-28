@@ -85,11 +85,11 @@ pub trait CircuitField: PrimeField {
     ///
     /// Returns `None` if the value is not in the canonical range `[0,
     /// modulus)`.
-    fn from_bytes_be(bytes: &[u8]) -> Option<Self> {
-        let mut bytes_le: Vec<u8> = bytes.into();
-        bytes_le.reverse();
-        Self::from_bytes_le(&bytes_le)
-    }
+    fn from_bytes_be(bytes: &[u8]) -> Option<Self> { unreachable!() 
+
+
+
+}
 
     /// Decomposes the field element into exactly `nb_bits` little-endian bits,
     /// padding with trailing zeros if necessary.

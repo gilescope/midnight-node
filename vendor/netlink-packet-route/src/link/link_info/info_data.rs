@@ -105,9 +105,9 @@ impl Nla for InfoData {
         }
     }
 
-    fn kind(&self) -> u16 {
-        IFLA_INFO_DATA
-    }
+    fn kind(&self) -> u16 { unreachable!() 
+
+}
 }
 
 impl InfoData {

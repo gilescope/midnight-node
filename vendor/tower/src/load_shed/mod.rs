@@ -40,37 +40,37 @@ where
     type Error = crate::BoxError;
     type Future = ResponseFuture<S::Future>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        // We check for readiness here, so that we can know in `call` if
-        // the inner service is overloaded or not.
-        self.is_ready = match self.inner.poll_ready(cx) {
-            Poll::Ready(Err(e)) => return Poll::Ready(Err(e.into())),
-            r => r.is_ready(),
-        };
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        // But we always report Ready, so that layers above don't wait until
-        // the inner service is ready (the entire point of this layer!)
-        Poll::Ready(Ok(()))
-    }
 
-    fn call(&mut self, req: Req) -> Self::Future {
-        if self.is_ready {
-            // readiness only counts once, you need to check again!
-            self.is_ready = false;
-            ResponseFuture::called(self.inner.call(req))
-        } else {
-            ResponseFuture::overloaded()
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn call(&mut self, req: Req) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<S: Clone> Clone for LoadShed<S> {
-    fn clone(&self) -> Self {
-        LoadShed {
-            inner: self.inner.clone(),
-            // new clones shouldn't carry the readiness state, as a cloneable
-            // inner service likely tracks readiness per clone.
-            is_ready: false,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }

@@ -31,16 +31,16 @@ impl<T> HttpsConnector<T> {
     /// Creates a [`crate::HttpsConnectorBuilder`] to configure a `HttpsConnector`.
     ///
     /// This is the same as [`crate::HttpsConnectorBuilder::new()`].
-    pub fn builder() -> builder::ConnectorBuilder<builder::WantsTlsConfig> {
-        builder::ConnectorBuilder::new()
-    }
+    pub fn builder() -> builder::ConnectorBuilder<builder::WantsTlsConfig> { unreachable!() 
+
+}
 
     /// Force the use of HTTPS when connecting.
     ///
     /// If a URL is not `https` when connecting, an error is returned.
-    pub fn enforce_https(&mut self) {
-        self.force_https = true;
-    }
+    pub fn enforce_https(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T> Service<Uri> for HttpsConnector<T>
@@ -127,11 +127,11 @@ where
 }
 
 impl<T> fmt::Debug for HttpsConnector<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("HttpsConnector")
-            .field("force_https", &self.force_https)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// The default server name resolver, which uses the hostname in the URI.
@@ -164,18 +164,18 @@ pub struct FixedServerNameResolver {
 
 impl FixedServerNameResolver {
     /// Creates a new resolver returning the specified name.
-    pub fn new(name: ServerName<'static>) -> Self {
-        Self { name }
-    }
+    pub fn new(name: ServerName<'static>) -> Self { unreachable!() 
+
+}
 }
 
 impl ResolveServerName for FixedServerNameResolver {
     fn resolve(
         &self,
         _: &Uri,
-    ) -> Result<ServerName<'static>, Box<dyn std::error::Error + Sync + Send>> {
-        Ok(self.name.clone())
-    }
+    ) -> Result<ServerName<'static>, Box<dyn std::error::Error + Sync + Send>> { unreachable!() 
+
+}
 }
 
 impl<F, E> ResolveServerName for F
@@ -186,9 +186,9 @@ where
     fn resolve(
         &self,
         uri: &Uri,
-    ) -> Result<ServerName<'static>, Box<dyn std::error::Error + Sync + Send>> {
-        self(uri).map_err(Into::into)
-    }
+    ) -> Result<ServerName<'static>, Box<dyn std::error::Error + Sync + Send>> { unreachable!() 
+
+}
 }
 
 /// A trait implemented by types that can resolve a [`ServerName`] for a request.

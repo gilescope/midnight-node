@@ -33,25 +33,25 @@ impl<T> SemiSticky<T> {
     /// only the original thread can interact with the value.  In case the
     /// value does not have `Drop` it will be stored in the [`Fragile`]
     /// instead.
-    pub fn new(value: T) -> Self {
-        SemiSticky {
-            inner: if mem::needs_drop::<T>() {
-                SemiStickyImpl::Sticky(Sticky::new(value))
-            } else {
-                SemiStickyImpl::Fragile(Box::new(Fragile::new(value)))
-            },
-        }
-    }
+    pub fn new(value: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Returns `true` if the access is valid.
     ///
     /// This will be `false` if the value was sent to another thread.
-    pub fn is_valid(&self) -> bool {
-        match self.inner {
-            SemiStickyImpl::Fragile(ref inner) => inner.is_valid(),
-            SemiStickyImpl::Sticky(ref inner) => inner.is_valid(),
-        }
-    }
+    pub fn is_valid(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Consumes the [`SemiSticky`], returning the wrapped value.
     ///
@@ -60,28 +60,28 @@ impl<T> SemiSticky<T> {
     /// Panics if called from a different thread than the one where the
     /// original value was created.
     #[track_caller]
-    pub fn into_inner(self) -> T {
-        match self.inner {
-            SemiStickyImpl::Fragile(inner) => inner.into_inner(),
-            SemiStickyImpl::Sticky(inner) => inner.into_inner(),
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Consumes the [`SemiSticky`], returning the wrapped value if successful.
     ///
     /// The wrapped value is returned if this is called from the same thread
     /// as the one where the original value was created, otherwise the
     /// [`SemiSticky`] is returned as `Err(self)`.
-    pub fn try_into_inner(self) -> Result<T, Self> {
-        match self.inner {
-            SemiStickyImpl::Fragile(inner) => inner.try_into_inner().map_err(|inner| SemiSticky {
-                inner: SemiStickyImpl::Fragile(Box::new(inner)),
-            }),
-            SemiStickyImpl::Sticky(inner) => inner.try_into_inner().map_err(|inner| SemiSticky {
-                inner: SemiStickyImpl::Sticky(inner),
-            }),
-        }
-    }
+    pub fn try_into_inner(self) -> Result<T, Self> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Immutably borrows the wrapped value.
     ///
@@ -90,12 +90,12 @@ impl<T> SemiSticky<T> {
     /// Panics if the calling thread is not the one that wrapped the value.
     /// For a non-panicking variant, use [`try_get`](Self::try_get).
     #[track_caller]
-    pub fn get<'stack>(&'stack self, _proof: &'stack StackToken) -> &'stack T {
-        match self.inner {
-            SemiStickyImpl::Fragile(ref inner) => inner.get(),
-            SemiStickyImpl::Sticky(ref inner) => inner.get(_proof),
-        }
-    }
+    pub fn get<'stack>(&'stack self, _proof: &'stack StackToken) -> &'stack T { unreachable!() 
+
+
+
+
+}
 
     /// Mutably borrows the wrapped value.
     ///
@@ -104,12 +104,12 @@ impl<T> SemiSticky<T> {
     /// Panics if the calling thread is not the one that wrapped the value.
     /// For a non-panicking variant, use [`try_get_mut`](Self::try_get_mut).
     #[track_caller]
-    pub fn get_mut<'stack>(&'stack mut self, _proof: &'stack StackToken) -> &'stack mut T {
-        match self.inner {
-            SemiStickyImpl::Fragile(ref mut inner) => inner.get_mut(),
-            SemiStickyImpl::Sticky(ref mut inner) => inner.get_mut(_proof),
-        }
-    }
+    pub fn get_mut<'stack>(&'stack mut self, _proof: &'stack StackToken) -> &'stack mut T { unreachable!() 
+
+
+
+
+}
 
     /// Tries to immutably borrow the wrapped value.
     ///
@@ -117,12 +117,12 @@ impl<T> SemiSticky<T> {
     pub fn try_get<'stack>(
         &'stack self,
         _proof: &'stack StackToken,
-    ) -> Result<&'stack T, InvalidThreadAccess> {
-        match self.inner {
-            SemiStickyImpl::Fragile(ref inner) => inner.try_get(),
-            SemiStickyImpl::Sticky(ref inner) => inner.try_get(_proof),
-        }
-    }
+    ) -> Result<&'stack T, InvalidThreadAccess> { unreachable!() 
+
+
+
+
+}
 
     /// Tries to mutably borrow the wrapped value.
     ///
@@ -130,44 +130,44 @@ impl<T> SemiSticky<T> {
     pub fn try_get_mut<'stack>(
         &'stack mut self,
         _proof: &'stack StackToken,
-    ) -> Result<&'stack mut T, InvalidThreadAccess> {
-        match self.inner {
-            SemiStickyImpl::Fragile(ref mut inner) => inner.try_get_mut(),
-            SemiStickyImpl::Sticky(ref mut inner) => inner.try_get_mut(_proof),
-        }
-    }
+    ) -> Result<&'stack mut T, InvalidThreadAccess> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<T> for SemiSticky<T> {
     #[inline]
-    fn from(t: T) -> SemiSticky<T> {
-        SemiSticky::new(t)
-    }
+    fn from(t: T) -> SemiSticky<T> { unreachable!() 
+
+}
 }
 
 impl<T: Clone> Clone for SemiSticky<T> {
     #[inline]
     #[track_caller]
-    fn clone(&self) -> SemiSticky<T> {
-        crate::stack_token!(tok);
-        SemiSticky::new(self.get(tok).clone())
-    }
+    fn clone(&self) -> SemiSticky<T> { unreachable!() 
+
+
+}
 }
 
 impl<T: Default> Default for SemiSticky<T> {
     #[inline]
-    fn default() -> SemiSticky<T> {
-        SemiSticky::new(T::default())
-    }
+    fn default() -> SemiSticky<T> { unreachable!() 
+
+}
 }
 
 impl<T: PartialEq> PartialEq for SemiSticky<T> {
     #[inline]
     #[track_caller]
-    fn eq(&self, other: &SemiSticky<T>) -> bool {
-        crate::stack_token!(tok);
-        *self.get(tok) == *other.get(tok)
-    }
+    fn eq(&self, other: &SemiSticky<T>) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: Eq> Eq for SemiSticky<T> {}
@@ -175,76 +175,76 @@ impl<T: Eq> Eq for SemiSticky<T> {}
 impl<T: PartialOrd> PartialOrd for SemiSticky<T> {
     #[inline]
     #[track_caller]
-    fn partial_cmp(&self, other: &SemiSticky<T>) -> Option<cmp::Ordering> {
-        crate::stack_token!(tok);
-        self.get(tok).partial_cmp(other.get(tok))
-    }
+    fn partial_cmp(&self, other: &SemiSticky<T>) -> Option<cmp::Ordering> { unreachable!() 
+
+
+}
 
     #[inline]
     #[track_caller]
-    fn lt(&self, other: &SemiSticky<T>) -> bool {
-        crate::stack_token!(tok);
-        *self.get(tok) < *other.get(tok)
-    }
+    fn lt(&self, other: &SemiSticky<T>) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     #[track_caller]
-    fn le(&self, other: &SemiSticky<T>) -> bool {
-        crate::stack_token!(tok);
-        *self.get(tok) <= *other.get(tok)
-    }
+    fn le(&self, other: &SemiSticky<T>) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     #[track_caller]
-    fn gt(&self, other: &SemiSticky<T>) -> bool {
-        crate::stack_token!(tok);
-        *self.get(tok) > *other.get(tok)
-    }
+    fn gt(&self, other: &SemiSticky<T>) -> bool { unreachable!() 
+
+
+}
 
     #[inline]
     #[track_caller]
-    fn ge(&self, other: &SemiSticky<T>) -> bool {
-        crate::stack_token!(tok);
-        *self.get(tok) >= *other.get(tok)
-    }
+    fn ge(&self, other: &SemiSticky<T>) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T: Ord> Ord for SemiSticky<T> {
     #[inline]
     #[track_caller]
-    fn cmp(&self, other: &SemiSticky<T>) -> cmp::Ordering {
-        crate::stack_token!(tok);
-        self.get(tok).cmp(other.get(tok))
-    }
+    fn cmp(&self, other: &SemiSticky<T>) -> cmp::Ordering { unreachable!() 
+
+
+}
 }
 
 impl<T: fmt::Display> fmt::Display for SemiSticky<T> {
     #[track_caller]
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        crate::stack_token!(tok);
-        fmt::Display::fmt(self.get(tok), f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
+
+
+}
 }
 
 impl<T: fmt::Debug> fmt::Debug for SemiSticky<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> {
-        crate::stack_token!(tok);
-        match self.try_get(tok) {
-            Ok(value) => f.debug_struct("SemiSticky").field("value", value).finish(),
-            Err(..) => {
-                struct InvalidPlaceholder;
-                impl fmt::Debug for InvalidPlaceholder {
-                    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                        f.write_str("<invalid thread>")
-                    }
-                }
+    fn fmt(&self, f: &mut fmt::Formatter) -> Result<(), fmt::Error> { unreachable!() 
 
-                f.debug_struct("SemiSticky")
-                    .field("value", &InvalidPlaceholder)
-                    .finish()
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[test]

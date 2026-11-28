@@ -261,9 +261,9 @@ pub struct Invoke<F>(PhantomData<fn() -> F>);
 impl<F> Copy for Invoke<F> {}
 
 impl<F> Clone for Invoke<F> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<F> Invoke<F> {

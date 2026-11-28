@@ -40,16 +40,16 @@ pub struct Orthographic3<T> {
 }
 
 impl<T: RealField> fmt::Debug for Orthographic3<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.matrix.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: RealField> PartialEq for Orthographic3<T> {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.matrix == right.matrix
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -73,9 +73,9 @@ impl<T: RealField + Serialize> Serialize for Orthographic3<T> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.matrix.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -83,11 +83,11 @@ impl<'a, T: RealField + Deserialize<'a>> Deserialize<'a> for Orthographic3<T> {
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let matrix = Matrix4::<T>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(Self::from_matrix_unchecked(matrix))
-    }
+
+
+}
 }
 
 impl<T> Orthographic3<T> {
@@ -158,42 +158,42 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.project_point(&p8), Point3::new(-1.0, -1.0, -1.0));
     /// ```
     #[inline]
-    pub fn new(left: T, right: T, bottom: T, top: T, znear: T, zfar: T) -> Self {
-        let matrix = Matrix4::<T>::identity();
-        let mut res = Self::from_matrix_unchecked(matrix);
+    pub fn new(left: T, right: T, bottom: T, top: T, znear: T, zfar: T) -> Self { unreachable!() 
 
-        res.set_left_and_right(left, right);
-        res.set_bottom_and_top(bottom, top);
-        res.set_znear_and_zfar(znear, zfar);
 
-        res
-    }
+
+
+
+
+
+
+}
 
     /// Creates a new orthographic projection matrix from an aspect ratio and the vertical field of view.
     #[inline]
-    pub fn from_fov(aspect: T, vfov: T, znear: T, zfar: T) -> Self {
-        assert!(
-            znear != zfar,
-            "The far plane must not be equal to the near plane."
-        );
-        assert!(
-            !relative_eq!(aspect, T::zero()),
-            "The aspect ratio must not be zero."
-        );
+    pub fn from_fov(aspect: T, vfov: T, znear: T, zfar: T) -> Self { unreachable!() 
 
-        let half: T = crate::convert(0.5);
-        let width = zfar.clone() * (vfov * half.clone()).tan();
-        let height = width.clone() / aspect;
 
-        Self::new(
-            -width.clone() * half.clone(),
-            width * half.clone(),
-            -height.clone() * half.clone(),
-            height * half,
-            znear,
-            zfar,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Retrieves the inverse of the underlying homogeneous matrix.
     ///
@@ -214,23 +214,23 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse(&self) -> Matrix4<T> {
-        let mut res = self.clone().to_homogeneous();
+    pub fn inverse(&self) -> Matrix4<T> { unreachable!() 
 
-        let inv_m11 = T::one() / self.matrix[(0, 0)].clone();
-        let inv_m22 = T::one() / self.matrix[(1, 1)].clone();
-        let inv_m33 = T::one() / self.matrix[(2, 2)].clone();
 
-        res[(0, 0)] = inv_m11.clone();
-        res[(1, 1)] = inv_m22.clone();
-        res[(2, 2)] = inv_m33.clone();
 
-        res[(0, 3)] = -self.matrix[(0, 3)].clone() * inv_m11;
-        res[(1, 3)] = -self.matrix[(1, 3)].clone() * inv_m22;
-        res[(2, 3)] = -self.matrix[(2, 3)].clone() * inv_m33;
 
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the corresponding homogeneous matrix.
     ///
@@ -248,9 +248,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(self) -> Matrix4<T> {
-        self.matrix
-    }
+    pub fn to_homogeneous(self) -> Matrix4<T> { unreachable!() 
+
+}
 
     /// A reference to the underlying homogeneous transformation matrix.
     ///
@@ -268,9 +268,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn as_matrix(&self) -> &Matrix4<T> {
-        &self.matrix
-    }
+    pub fn as_matrix(&self) -> &Matrix4<T> { unreachable!() 
+
+}
 
     /// A reference to this transformation seen as a `Projective3`.
     ///
@@ -282,9 +282,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn as_projective(&self) -> &Projective3<T> {
-        unsafe { &*(self as *const Orthographic3<T> as *const Projective3<T>) }
-    }
+    pub fn as_projective(&self) -> &Projective3<T> { unreachable!() 
+
+}
 
     /// This transformation seen as a `Projective3`.
     ///
@@ -296,9 +296,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn to_projective(self) -> Projective3<T> {
-        Projective3::from_matrix_unchecked(self.matrix)
-    }
+    pub fn to_projective(self) -> Projective3<T> { unreachable!() 
+
+}
 
     /// Retrieves the underlying homogeneous matrix.
     ///
@@ -316,17 +316,17 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_eq!(proj.into_inner(), expected);
     /// ```
     #[inline]
-    pub fn into_inner(self) -> Matrix4<T> {
-        self.matrix
-    }
+    pub fn into_inner(self) -> Matrix4<T> { unreachable!() 
+
+}
 
     /// Retrieves the underlying homogeneous matrix.
     /// Deprecated: Use [`Orthographic3::into_inner`] instead.
     #[deprecated(note = "use `.into_inner()` instead")]
     #[inline]
-    pub fn unwrap(self) -> Matrix4<T> {
-        self.matrix
-    }
+    pub fn unwrap(self) -> Matrix4<T> { unreachable!() 
+
+}
 
     /// The left offset of the view cuboid.
     ///
@@ -342,9 +342,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn left(&self) -> T {
-        (-T::one() - self.matrix[(0, 3)].clone()) / self.matrix[(0, 0)].clone()
-    }
+    pub fn left(&self) -> T { unreachable!() 
+
+}
 
     /// The right offset of the view cuboid.
     ///
@@ -360,9 +360,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn right(&self) -> T {
-        (T::one() - self.matrix[(0, 3)].clone()) / self.matrix[(0, 0)].clone()
-    }
+    pub fn right(&self) -> T { unreachable!() 
+
+}
 
     /// The bottom offset of the view cuboid.
     ///
@@ -378,9 +378,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn bottom(&self) -> T {
-        (-T::one() - self.matrix[(1, 3)].clone()) / self.matrix[(1, 1)].clone()
-    }
+    pub fn bottom(&self) -> T { unreachable!() 
+
+}
 
     /// The top offset of the view cuboid.
     ///
@@ -396,9 +396,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn top(&self) -> T {
-        (T::one() - self.matrix[(1, 3)].clone()) / self.matrix[(1, 1)].clone()
-    }
+    pub fn top(&self) -> T { unreachable!() 
+
+}
 
     /// The near plane offset of the view cuboid.
     ///
@@ -414,9 +414,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn znear(&self) -> T {
-        (T::one() + self.matrix[(2, 3)].clone()) / self.matrix[(2, 2)].clone()
-    }
+    pub fn znear(&self) -> T { unreachable!() 
+
+}
 
     /// The far plane offset of the view cuboid.
     ///
@@ -432,9 +432,9 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn zfar(&self) -> T {
-        (-T::one() + self.matrix[(2, 3)].clone()) / self.matrix[(2, 2)].clone()
-    }
+    pub fn zfar(&self) -> T { unreachable!() 
+
+}
 
     // TODO: when we get specialization, specialize the Mul impl instead.
     /// Projects a point. Faster than matrix multiplication.
@@ -465,13 +465,13 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn project_point(&self, p: &Point3<T>) -> Point3<T> {
-        Point3::new(
-            self.matrix[(0, 0)].clone() * p[0].clone() + self.matrix[(0, 3)].clone(),
-            self.matrix[(1, 1)].clone() * p[1].clone() + self.matrix[(1, 3)].clone(),
-            self.matrix[(2, 2)].clone() * p[2].clone() + self.matrix[(2, 3)].clone(),
-        )
-    }
+    pub fn project_point(&self, p: &Point3<T>) -> Point3<T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Un-projects a point. Faster than multiplication by the underlying matrix inverse.
     ///
@@ -501,13 +501,13 @@ impl<T: RealField> Orthographic3<T> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn unproject_point(&self, p: &Point3<T>) -> Point3<T> {
-        Point3::new(
-            (p[0].clone() - self.matrix[(0, 3)].clone()) / self.matrix[(0, 0)].clone(),
-            (p[1].clone() - self.matrix[(1, 3)].clone()) / self.matrix[(1, 1)].clone(),
-            (p[2].clone() - self.matrix[(2, 3)].clone()) / self.matrix[(2, 2)].clone(),
-        )
-    }
+    pub fn unproject_point(&self, p: &Point3<T>) -> Point3<T> { unreachable!() 
+
+
+
+
+
+}
 
     // TODO: when we get specialization, specialize the Mul impl instead.
     /// Projects a vector. Faster than matrix multiplication.
@@ -533,13 +533,13 @@ impl<T: RealField> Orthographic3<T> {
     pub fn project_vector<SB>(&self, p: &Vector<T, U3, SB>) -> Vector3<T>
     where
         SB: Storage<T, U3>,
-    {
-        Vector3::new(
-            self.matrix[(0, 0)].clone() * p[0].clone(),
-            self.matrix[(1, 1)].clone() * p[1].clone(),
-            self.matrix[(2, 2)].clone() * p[2].clone(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Sets the left offset of the view cuboid.
     ///
@@ -556,10 +556,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.left(), 20.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_left(&mut self, left: T) {
-        let right = self.right();
-        self.set_left_and_right(left, right);
-    }
+    pub fn set_left(&mut self, left: T) { unreachable!() 
+
+
+}
 
     /// Sets the right offset of the view cuboid.
     ///
@@ -576,10 +576,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.right(), -3.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_right(&mut self, right: T) {
-        let left = self.left();
-        self.set_left_and_right(left, right);
-    }
+    pub fn set_right(&mut self, right: T) { unreachable!() 
+
+
+}
 
     /// Sets the bottom offset of the view cuboid.
     ///
@@ -596,10 +596,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.bottom(), 50.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_bottom(&mut self, bottom: T) {
-        let top = self.top();
-        self.set_bottom_and_top(bottom, top);
-    }
+    pub fn set_bottom(&mut self, bottom: T) { unreachable!() 
+
+
+}
 
     /// Sets the top offset of the view cuboid.
     ///
@@ -616,10 +616,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.top(), -3.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_top(&mut self, top: T) {
-        let bottom = self.bottom();
-        self.set_bottom_and_top(bottom, top);
-    }
+    pub fn set_top(&mut self, top: T) { unreachable!() 
+
+
+}
 
     /// Sets the near plane offset of the view cuboid.
     ///
@@ -636,10 +636,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.znear(), 5000.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_znear(&mut self, znear: T) {
-        let zfar = self.zfar();
-        self.set_znear_and_zfar(znear, zfar);
-    }
+    pub fn set_znear(&mut self, znear: T) { unreachable!() 
+
+
+}
 
     /// Sets the far plane offset of the view cuboid.
     ///
@@ -656,10 +656,10 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.zfar(), -3.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_zfar(&mut self, zfar: T) {
-        let znear = self.znear();
-        self.set_znear_and_zfar(znear, zfar);
-    }
+    pub fn set_zfar(&mut self, zfar: T) { unreachable!() 
+
+
+}
 
     /// Sets the view cuboid offsets along the `x` axis.
     ///
@@ -678,14 +678,14 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.right(), 7.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_left_and_right(&mut self, left: T, right: T) {
-        assert!(
-            left != right,
-            "The left corner must not be equal to the right corner."
-        );
-        self.matrix[(0, 0)] = crate::convert::<_, T>(2.0) / (right.clone() - left.clone());
-        self.matrix[(0, 3)] = -(right.clone() + left.clone()) / (right - left);
-    }
+    pub fn set_left_and_right(&mut self, left: T, right: T) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the view cuboid offsets along the `y` axis.
     ///
@@ -704,14 +704,14 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.top(), 7.0, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_bottom_and_top(&mut self, bottom: T, top: T) {
-        assert_ne!(
-            bottom, top,
-            "The top corner must not be equal to the bottom corner."
-        );
-        self.matrix[(1, 1)] = crate::convert::<_, T>(2.0) / (top.clone() - bottom.clone());
-        self.matrix[(1, 3)] = -(top.clone() + bottom.clone()) / (top - bottom);
-    }
+    pub fn set_bottom_and_top(&mut self, bottom: T, top: T) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Sets the near and far plane offsets of the view cuboid.
     ///
@@ -730,14 +730,14 @@ impl<T: RealField> Orthographic3<T> {
     /// assert_relative_eq!(proj.zfar(), 0.5, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn set_znear_and_zfar(&mut self, znear: T, zfar: T) {
-        assert!(
-            zfar != znear,
-            "The near-plane and far-plane must not be superimposed."
-        );
-        self.matrix[(2, 2)] = -crate::convert::<_, T>(2.0) / (zfar.clone() - znear.clone());
-        self.matrix[(2, 3)] = -(zfar.clone() + znear.clone()) / (zfar - znear);
-    }
+    pub fn set_znear_and_zfar(&mut self, znear: T, zfar: T) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -746,17 +746,17 @@ where
     Standard: Distribution<T>,
 {
     /// Generate an arbitrary random variate for testing purposes.
-    fn sample<R: Rng + ?Sized>(&self, r: &mut R) -> Orthographic3<T> {
-        use crate::base::helper;
-        let left = r.gen();
-        let right = helper::reject_rand(r, |x: &T| *x > left);
-        let bottom = r.gen();
-        let top = helper::reject_rand(r, |x: &T| *x > bottom);
-        let znear = r.gen();
-        let zfar = helper::reject_rand(r, |x: &T| *x > znear);
+    fn sample<R: Rng + ?Sized>(&self, r: &mut R) -> Orthographic3<T> { unreachable!() 
 
-        Orthographic3::new(left, right, bottom, top, znear, zfar)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -764,22 +764,22 @@ impl<T: RealField + Arbitrary> Arbitrary for Orthographic3<T>
 where
     Matrix4<T>: Send,
 {
-    fn arbitrary(g: &mut Gen) -> Self {
-        use crate::base::helper;
-        let left = Arbitrary::arbitrary(g);
-        let right = helper::reject(g, |x: &T| *x > left);
-        let bottom = Arbitrary::arbitrary(g);
-        let top = helper::reject(g, |x: &T| *x > bottom);
-        let znear = Arbitrary::arbitrary(g);
-        let zfar = helper::reject(g, |x: &T| *x > znear);
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-        Self::new(left, right, bottom, top, znear, zfar)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: RealField> From<Orthographic3<T>> for Matrix4<T> {
     #[inline]
-    fn from(orth: Orthographic3<T>) -> Self {
-        orth.into_inner()
-    }
+    fn from(orth: Orthographic3<T>) -> Self { unreachable!() 
+
+}
 }

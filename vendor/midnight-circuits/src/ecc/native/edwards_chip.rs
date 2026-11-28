@@ -105,13 +105,13 @@ impl<C: CircuitCurve> Instantiable<C::Base> for AssignedNativePoint<C> {
 }
 
 impl<C: EdwardsCurve> InnerConstants for AssignedNativePoint<C> {
-    fn inner_zero() -> C::CryptographicGroup {
-        C::CryptographicGroup::identity()
-    }
+    fn inner_zero() -> C::CryptographicGroup { unreachable!() 
 
-    fn inner_one() -> Self::Element {
-        C::CryptographicGroup::generator()
-    }
+}
+
+    fn inner_one() -> Self::Element { unreachable!() 
+
+}
 }
 
 /// Scalars are represented as a vector of assigned bits in little endian.
@@ -169,12 +169,12 @@ impl<C: EdwardsCurve> Instantiable<C::Base> for AssignedScalarOfNativeCurve<C> {
 }
 
 impl<C: EdwardsCurve> InnerConstants for AssignedScalarOfNativeCurve<C> {
-    fn inner_zero() -> C::ScalarField {
-        C::ScalarField::ZERO
-    }
-    fn inner_one() -> C::ScalarField {
-        C::ScalarField::ONE
-    }
+    fn inner_zero() -> C::ScalarField { unreachable!() 
+
+}
+    fn inner_one() -> C::ScalarField { unreachable!() 
+
+}
 }
 
 #[cfg(any(test, feature = "testing"))]
@@ -439,9 +439,9 @@ impl<C: EdwardsCurve> Chip<C::Base> for EccChip<C> {
         &self.config
     }
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<C: EdwardsCurve> ComposableChip<C::Base> for EccChip<C> {
@@ -485,9 +485,9 @@ impl<C: EdwardsCurve> ComposableChip<C::Base> for EccChip<C> {
         config
     }
 
-    fn load(&self, _layouter: &mut impl Layouter<C::Base>) -> Result<(), Error> {
-        Ok(())
-    }
+    fn load(&self, _layouter: &mut impl Layouter<C::Base>) -> Result<(), Error> { unreachable!() 
+
+}
 }
 
 impl<C: EdwardsCurve> EccChip<C> {
@@ -732,9 +732,9 @@ impl<C: EdwardsCurve> EccInstructions<C::Base, C> for EccChip<C> {
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &Self::Point,
-    ) -> Result<Self::Point, Error> {
-        EccInstructions::add(self, layouter, p, p)
-    }
+    ) -> Result<Self::Point, Error> { unreachable!() 
+
+}
 
     fn negate(
         &self,
@@ -932,31 +932,31 @@ impl<C: EdwardsCurve> AssertionInstructions<C::Base, AssignedNativePoint<C>> for
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         q: &AssignedNativePoint<C>,
-    ) -> Result<(), Error> {
-        let is_eq = self.is_equal(layouter, p, q)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &is_eq, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        let (cx, cy) = constant.into().coordinates().unwrap();
-        self.native_gadget.assert_equal_to_fixed(layouter, &p.x, cx)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &p.y, cy)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         constant: C::CryptographicGroup,
-    ) -> Result<(), Error> {
-        let is_eq = self.is_equal_to_fixed(layouter, p, constant)?;
-        self.native_gadget.assert_equal_to_fixed(layouter, &is_eq, false)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 }
 
 impl<C: EdwardsCurve> AssertionInstructions<C::Base, AssignedScalarOfNativeCurve<C>>
@@ -978,32 +978,32 @@ impl<C: EdwardsCurve> AssertionInstructions<C::Base, AssignedScalarOfNativeCurve
         layouter: &mut impl Layouter<C::Base>,
         r: &AssignedScalarOfNativeCurve<C>,
         s: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<(), Error> {
-        let r = r.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget.assert_not_equal(layouter, &r, &s)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 
     fn assert_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         s: &AssignedScalarOfNativeCurve<C>,
         constant: C::ScalarField,
-    ) -> Result<(), Error> {
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget.assert_equal_to_fixed(layouter, &s, constant.to_biguint())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+}
 
     fn assert_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         s: &AssignedScalarOfNativeCurve<C>,
         constant: C::ScalarField,
-    ) -> Result<(), Error> {
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget
-            .assert_not_equal_to_fixed(layouter, &s, constant.to_biguint())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
@@ -1019,11 +1019,11 @@ impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedNativePoint<C>> f
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
-    ) -> Result<(), Error> {
-        self.as_public_input(layouter, p)?
-            .iter()
-            .try_for_each(|c| self.native_gadget.constrain_as_public_input(layouter, c))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedScalarOfNativeCurve<C>>
@@ -1058,11 +1058,11 @@ impl<C: EdwardsCurve> PublicInputInstructions<C::Base, AssignedScalarOfNativeCur
         &self,
         layouter: &mut impl Layouter<C::Base>,
         assigned: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<(), Error> {
-        self.as_public_input(layouter, assigned)?
-            .iter()
-            .try_for_each(|c| self.native_gadget.constrain_as_public_input(layouter, c))
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {
@@ -1082,35 +1082,35 @@ impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedNativePoint<C>> for 
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         q: &AssignedNativePoint<C>,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let not_eq_x = self.native_gadget.is_not_equal(layouter, &p.x, &q.x)?;
-        let not_eq_y = self.native_gadget.is_not_equal(layouter, &p.y, &q.y)?;
-        self.native_gadget.or(layouter, &[not_eq_x, not_eq_y])
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let (cx, cy) = constant.into().coordinates().unwrap();
-        let eq_x = self.native_gadget.is_equal_to_fixed(layouter, &p.x, cx)?;
-        let eq_y = self.native_gadget.is_equal_to_fixed(layouter, &p.y, cy)?;
-        self.native_gadget.and(layouter, &[eq_x, eq_y])
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         p: &AssignedNativePoint<C>,
         constant: C::CryptographicGroup,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let (cx, cy) = constant.into().coordinates().unwrap();
-        let not_eq_x = self.native_gadget.is_not_equal_to_fixed(layouter, &p.x, cx)?;
-        let not_eq_y = self.native_gadget.is_not_equal_to_fixed(layouter, &p.y, cy)?;
-        self.native_gadget.or(layouter, &[not_eq_x, not_eq_y])
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedScalarOfNativeCurve<C>> for EccChip<C> {
@@ -1130,31 +1130,31 @@ impl<C: EdwardsCurve> EqualityInstructions<C::Base, AssignedScalarOfNativeCurve<
         layouter: &mut impl Layouter<C::Base>,
         r: &AssignedScalarOfNativeCurve<C>,
         s: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let r = r.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget.is_not_equal(layouter, &s, &r)
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+
+}
 
     fn is_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         s: &AssignedScalarOfNativeCurve<C>,
         constant: C::ScalarField,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget.is_equal_to_fixed(layouter, &s, constant.to_biguint())
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+}
 
     fn is_not_equal_to_fixed(
         &self,
         layouter: &mut impl Layouter<C::Base>,
         s: &AssignedScalarOfNativeCurve<C>,
         constant: C::ScalarField,
-    ) -> Result<AssignedBit<C::Base>, Error> {
-        let s = s.to_canonical_biguint(layouter, &self.biguint_gadget)?;
-        self.biguint_gadget.is_not_equal_to_fixed(layouter, &s, constant.to_biguint())
-    }
+    ) -> Result<AssignedBit<C::Base>, Error> { unreachable!() 
+
+
+}
 }
 
 impl<C: EdwardsCurve> ArithInstructions<C::Base, AssignedScalarOfNativeCurve<C>> for EccChip<C> {
@@ -1250,14 +1250,14 @@ impl<C: EdwardsCurve> ArithInstructions<C::Base, AssignedScalarOfNativeCurve<C>>
         &self,
         layouter: &mut impl Layouter<C::Base>,
         x: &AssignedScalarOfNativeCurve<C>,
-    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> {
-        let is_zero = self.is_zero(layouter, x)?;
-        let zero = self.assign_fixed(layouter, C::ScalarField::ZERO)?;
-        let one = self.assign_fixed(layouter, C::ScalarField::ONE)?;
-        let invertible = self.select(layouter, &is_zero, &one, x)?;
-        let inverse = self.inv(layouter, &invertible)?;
-        self.select(layouter, &is_zero, &zero, &inverse)
-    }
+    ) -> Result<AssignedScalarOfNativeCurve<C>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<C: EdwardsCurve> ZeroInstructions<C::Base, AssignedNativePoint<C>> for EccChip<C> {}
@@ -1387,9 +1387,9 @@ impl<C: EdwardsCurve>
     ConversionInstructions<C::Base, AssignedNative<C::Base>, AssignedScalarOfNativeCurve<C>>
     for EccChip<C>
 {
-    fn convert_value(&self, _x: &C::Base) -> Option<C::ScalarField> {
-        unimplemented!("The caller should decide how to convert the value off-circuit, i.e., what to do with overflows.");
-    }
+    fn convert_value(&self, _x: &C::Base) -> Option<C::ScalarField> { unreachable!() 
+
+}
 
     fn convert(
         &self,

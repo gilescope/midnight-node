@@ -119,9 +119,9 @@ pub trait Flavor {
     /// multiple bytes at once, such as copying a slice to the output,
     /// rather than iterating over one byte at a time.
     #[inline]
-    fn try_extend(&mut self, data: &[u8]) -> Result<()> {
-        data.iter().try_for_each(|d| self.try_push(*d))
-    }
+    fn try_extend(&mut self, data: &[u8]) -> Result<()> { unreachable!() 
+
+}
 
     /// Push a single byte to be modified and/or stored.
     fn try_push(&mut self, data: u8) -> Result<()>;
@@ -145,15 +145,15 @@ pub struct Slice<'a> {
 
 impl<'a> Slice<'a> {
     /// Create a new `Slice` flavor from a given backing buffer
-    pub fn new(buf: &'a mut [u8]) -> Self {
-        let ptr = buf.as_mut_ptr_range();
-        Slice {
-            start: ptr.start,
-            cursor: ptr.start,
-            end: ptr.end,
-            _pl: PhantomData,
-        }
-    }
+    pub fn new(buf: &'a mut [u8]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> Flavor for Slice<'a> {
@@ -191,32 +191,32 @@ impl<'a> Flavor for Slice<'a> {
         }
     }
 
-    fn finalize(self) -> Result<Self::Output> {
-        let used = (self.cursor as usize) - (self.start as usize);
-        // SAFETY: `self.cursor` is in-bounds for `used` elements
-        let sli = unsafe { core::slice::from_raw_parts_mut(self.start, used) };
-        Ok(sli)
-    }
+    fn finalize(self) -> Result<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 impl Index<usize> for Slice<'_> {
     type Output = u8;
 
-    fn index(&self, idx: usize) -> &u8 {
-        let len = (self.end as usize) - (self.start as usize);
-        assert!(idx < len);
-        // SAFETY: `self.start` is in-bounds at `idx`
-        unsafe { &*self.start.add(idx) }
-    }
+    fn index(&self, idx: usize) -> &u8 { unreachable!() 
+
+
+
+
+}
 }
 
 impl IndexMut<usize> for Slice<'_> {
-    fn index_mut(&mut self, idx: usize) -> &mut u8 {
-        let len = (self.end as usize) - (self.start as usize);
-        assert!(idx < len);
-        // SAFETY: `self.start` is in-bounds at `idx`
-        unsafe { &mut *self.start.add(idx) }
-    }
+    fn index_mut(&mut self, idx: usize) -> &mut u8 { unreachable!() 
+
+
+
+
+}
 }
 
 /// Wrapper over a [`core::iter::Extend<u8>`] that implements the flavor trait
@@ -229,9 +229,9 @@ where
     T: core::iter::Extend<u8>,
 {
     /// Create a new [`Self`] flavor from a given [`core::iter::Extend<u8>`]
-    pub fn new(iter: T) -> Self {
-        Self { iter }
-    }
+    pub fn new(iter: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Flavor for ExtendFlavor<T>
@@ -252,9 +252,9 @@ where
         Ok(())
     }
 
-    fn finalize(self) -> Result<Self::Output> {
-        Ok(self.iter)
-    }
+    fn finalize(self) -> Result<Self::Output> { unreachable!() 
+
+}
 }
 
 /// Support for the [`embedded-io`](crate::eio::embedded_io) traits
@@ -274,9 +274,9 @@ pub mod eio {
         T: crate::eio::Write,
     {
         /// Create a new [`Self`] flavor from a given [`embedded_io Write`](crate::eio::Write)
-        pub fn new(writer: T) -> Self {
-            Self { writer }
-        }
+        pub fn new(writer: T) -> Self { unreachable!() 
+
+}
     }
 
     impl<T> Flavor for WriteFlavor<T>
@@ -301,12 +301,12 @@ pub mod eio {
             Ok(())
         }
 
-        fn finalize(mut self) -> Result<Self::Output> {
-            self.writer
-                .flush()
-                .map_err(|_| Error::SerializeBufferFull)?;
-            Ok(self.writer)
-        }
+        fn finalize(mut self) -> Result<Self::Output> { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -327,9 +327,9 @@ pub mod io {
         T: std::io::Write,
     {
         /// Create a new [`Self`] flavor from a given [`std::io::Write`]
-        pub fn new(writer: T) -> Self {
-            Self { writer }
-        }
+        pub fn new(writer: T) -> Self { unreachable!() 
+
+}
     }
 
     impl<T> Flavor for WriteFlavor<T>
@@ -354,12 +354,12 @@ pub mod io {
             Ok(())
         }
 
-        fn finalize(mut self) -> Result<Self::Output> {
-            self.writer
-                .flush()
-                .map_err(|_| Error::SerializeBufferFull)?;
-            Ok(self.writer)
-        }
+        fn finalize(mut self) -> Result<Self::Output> { unreachable!() 
+
+
+
+
+}
     }
 }
 
@@ -386,9 +386,9 @@ mod heapless_vec {
     impl<const B: usize> HVec<B> {
         /// Create a new, currently empty, [`heapless::Vec`] to be used for storing serialized
         /// output data.
-        pub fn new() -> Self {
-            Self::default()
-        }
+        pub fn new() -> Self { unreachable!() 
+
+}
     }
 
     impl<const B: usize> Flavor for HVec<B> {
@@ -406,23 +406,23 @@ mod heapless_vec {
             self.vec.push(data).map_err(|_| Error::SerializeBufferFull)
         }
 
-        fn finalize(self) -> Result<Vec<u8, B>> {
-            Ok(self.vec)
-        }
+        fn finalize(self) -> Result<Vec<u8, B>> { unreachable!() 
+
+}
     }
 
     impl<const B: usize> Index<usize> for HVec<B> {
         type Output = u8;
 
-        fn index(&self, idx: usize) -> &u8 {
-            &self.vec[idx]
-        }
+        fn index(&self, idx: usize) -> &u8 { unreachable!() 
+
+}
     }
 
     impl<const B: usize> IndexMut<usize> for HVec<B> {
-        fn index_mut(&mut self, idx: usize) -> &mut u8 {
-            &mut self.vec[idx]
-        }
+        fn index_mut(&mut self, idx: usize) -> &mut u8 { unreachable!() 
+
+}
     }
 }
 
@@ -484,16 +484,16 @@ mod alloc_vec {
         type Output = u8;
 
         #[inline]
-        fn index(&self, idx: usize) -> &u8 {
-            &self.vec[idx]
-        }
+        fn index(&self, idx: usize) -> &u8 { unreachable!() 
+
+}
     }
 
     impl IndexMut<usize> for AllocVec {
         #[inline]
-        fn index_mut(&mut self, idx: usize) -> &mut u8 {
-            &mut self.vec[idx]
-        }
+        fn index_mut(&mut self, idx: usize) -> &mut u8 { unreachable!() 
+
+}
     }
 }
 
@@ -526,13 +526,13 @@ where
 {
     /// Create a new Cobs modifier Flavor. If there is insufficient space
     /// to push the leading header byte, the method will return an Error
-    pub fn try_new(mut bee: B) -> Result<Self> {
-        bee.try_push(0).map_err(|_| Error::SerializeBufferFull)?;
-        Ok(Self {
-            flav: bee,
-            cobs: EncoderState::default(),
-        })
-    }
+    pub fn try_new(mut bee: B) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<B> Flavor for Cobs<B>
@@ -558,12 +558,12 @@ where
         }
     }
 
-    fn finalize(mut self) -> Result<Self::Output> {
-        let (idx, mval) = self.cobs.finalize();
-        self.flav[idx] = mval;
-        self.flav.try_push(0)?;
-        self.flav.finalize()
-    }
+    fn finalize(mut self) -> Result<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 ////////////////////////////////////////
@@ -609,9 +609,9 @@ pub mod crc {
         W: Width,
     {
         /// Create a new CRC modifier Flavor.
-        pub fn new(bee: B, digest: Digest<'a, W>) -> Self {
-            Self { flav: bee, digest }
-        }
+        pub fn new(bee: B, digest: Digest<'a, W>) -> Self { unreachable!() 
+
+}
     }
 
     macro_rules! impl_flavor {
@@ -723,7 +723,7 @@ impl Flavor for Size {
         Ok(())
     }
 
-    fn finalize(self) -> Result<Self::Output> {
-        Ok(self.size)
-    }
+    fn finalize(self) -> Result<Self::Output> { unreachable!() 
+
+}
 }

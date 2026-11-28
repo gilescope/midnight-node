@@ -15,16 +15,16 @@ use std::slice;
 /// Introspect the state of a `Predicate`.
 pub trait PredicateReflection: fmt::Display {
     /// Parameters of the current `Predicate`.
-    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = Parameter<'a>> + 'a> {
-        let params = vec![];
-        Box::new(params.into_iter())
-    }
+    fn parameters<'a>(&'a self) -> Box<dyn Iterator<Item = Parameter<'a>> + 'a> { unreachable!() 
+
+
+}
 
     /// Nested `Predicate`s of the current `Predicate`.
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = Child<'a>> + 'a> {
-        let params = vec![];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = Child<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 /// A view of a `Predicate` parameter, provided by reflection.
@@ -39,31 +39,31 @@ pub struct Parameter<'a>(&'a str, &'a dyn fmt::Display);
 
 impl<'a> Parameter<'a> {
     /// Create a new `Parameter`.
-    pub fn new(key: &'a str, value: &'a dyn fmt::Display) -> Self {
-        Self(key, value)
-    }
+    pub fn new(key: &'a str, value: &'a dyn fmt::Display) -> Self { unreachable!() 
+
+}
 
     /// Access the `Parameter` name.
-    pub fn name(&self) -> &str {
-        self.0
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Access the `Parameter` value.
-    pub fn value(&self) -> &dyn fmt::Display {
-        self.1
-    }
+    pub fn value(&self) -> &dyn fmt::Display { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Parameter<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}: {}", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Parameter<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({:?}, {})", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A view of a `Predicate` child, provided by reflection.
@@ -71,31 +71,31 @@ pub struct Child<'a>(&'a str, &'a dyn PredicateReflection);
 
 impl<'a> Child<'a> {
     /// Create a new `Predicate` child.
-    pub fn new(key: &'a str, value: &'a dyn PredicateReflection) -> Self {
-        Self(key, value)
-    }
+    pub fn new(key: &'a str, value: &'a dyn PredicateReflection) -> Self { unreachable!() 
+
+}
 
     /// Access the `Child`'s name.
-    pub fn name(&self) -> &str {
-        self.0
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Access the `Child` `Predicate`.
-    pub fn value(&self) -> &dyn PredicateReflection {
-        self.1
-    }
+    pub fn value(&self) -> &dyn PredicateReflection { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Child<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}: {}", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Child<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({:?}, {})", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A descriptive explanation for why a predicate failed.
@@ -108,62 +108,62 @@ pub struct Case<'a> {
 
 impl<'a> Case<'a> {
     /// Create a new `Case` describing the result of a `Predicate`.
-    pub fn new(predicate: Option<&'a dyn PredicateReflection>, result: bool) -> Self {
-        Self {
-            predicate,
-            result,
-            products: Default::default(),
-            children: Default::default(),
-        }
-    }
+    pub fn new(predicate: Option<&'a dyn PredicateReflection>, result: bool) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Add an additional by product to a `Case`.
-    pub fn add_product(mut self, product: Product) -> Self {
-        self.products.push(product);
-        self
-    }
+    pub fn add_product(mut self, product: Product) -> Self { unreachable!() 
+
+
+}
 
     /// Add an additional by product to a `Case`.
-    pub fn add_child(mut self, child: Case<'a>) -> Self {
-        self.children.push(child);
-        self
-    }
+    pub fn add_child(mut self, child: Case<'a>) -> Self { unreachable!() 
+
+
+}
 
     /// The `Predicate` that produced this case.
-    pub fn predicate(&self) -> Option<&dyn PredicateReflection> {
-        self.predicate
-    }
+    pub fn predicate(&self) -> Option<&dyn PredicateReflection> { unreachable!() 
+
+}
 
     /// The result of this case.
-    pub fn result(&self) -> bool {
-        self.result
-    }
+    pub fn result(&self) -> bool { unreachable!() 
+
+}
 
     /// Access the by-products from determining this case.
-    pub fn products(&self) -> CaseProducts<'_> {
-        CaseProducts(self.products.iter())
-    }
+    pub fn products(&self) -> CaseProducts<'_> { unreachable!() 
+
+}
 
     /// Access the sub-cases.
-    pub fn children(&self) -> CaseChildren<'_> {
-        CaseChildren(self.children.iter())
-    }
+    pub fn children(&self) -> CaseChildren<'_> { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Case<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let predicate = if let Some(ref predicate) = self.predicate {
-            format!("Some({predicate})")
-        } else {
-            "None".to_owned()
-        };
-        f.debug_struct("Case")
-            .field("predicate", &predicate)
-            .field("result", &self.result)
-            .field("products", &self.products)
-            .field("children", &self.children)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Iterator over a `Case`s by-products.
@@ -173,17 +173,17 @@ pub struct CaseProducts<'a>(slice::Iter<'a, Product>);
 impl<'a> Iterator for CaseProducts<'a> {
     type Item = &'a Product;
 
-    fn next(&mut self) -> Option<&'a Product> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<&'a Product> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
 
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 /// Iterator over a `Case`s sub-cases.
@@ -193,17 +193,17 @@ pub struct CaseChildren<'a>(slice::Iter<'a, Case<'a>>);
 impl<'a> Iterator for CaseChildren<'a> {
     type Item = &'a Case<'a>;
 
-    fn next(&mut self) -> Option<&'a Case<'a>> {
-        self.0.next()
-    }
+    fn next(&mut self) -> Option<&'a Case<'a>> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+}
 
-    fn count(self) -> usize {
-        self.0.count()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
+
+    fn count(self) -> usize { unreachable!() 
+
+}
 }
 
 /// A by-product of a predicate evaluation.
@@ -224,29 +224,29 @@ impl Product {
     where
         S: Into<borrow::Cow<'static, str>>,
         D: fmt::Display + 'static,
-    {
-        Self(key.into(), Box::new(value))
-    }
+    { unreachable!() 
+
+}
 
     /// Access the `Product` name.
-    pub fn name(&self) -> &str {
-        self.0.as_ref()
-    }
+    pub fn name(&self) -> &str { unreachable!() 
+
+}
 
     /// Access the `Product` value.
-    pub fn value(&self) -> &dyn fmt::Display {
-        &self.1
-    }
+    pub fn value(&self) -> &dyn fmt::Display { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Product {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}: {}", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Product {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({:?}, {})", self.0, self.1)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }

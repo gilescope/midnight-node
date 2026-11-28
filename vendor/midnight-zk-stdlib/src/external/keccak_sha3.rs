@@ -51,12 +51,12 @@ pub struct KeccakSha3Wrapper<F: CircuitField> {
 impl<F: CircuitField> Chip<F> for KeccakSha3Wrapper<F> {
     type Config = PackedConfig;
     type Loaded = ();
-    fn config(&self) -> &Self::Config {
-        self.keccak_chip.config()
-    }
-    fn loaded(&self) -> &Self::Loaded {
-        self.keccak_chip.loaded()
-    }
+    fn config(&self) -> &Self::Config { unreachable!() 
+
+}
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 impl<F: CircuitField> ComposableChip<F> for KeccakSha3Wrapper<F> {
     type SharedResources = (
@@ -79,14 +79,14 @@ impl<F: CircuitField> ComposableChip<F> for KeccakSha3Wrapper<F> {
     fn configure(
         meta: &mut ConstraintSystem<F>,
         shared_resources: &Self::SharedResources,
-    ) -> Self::Config {
-        keccak_sha3::packed_chip::PackedChip::configure(
-            meta,
-            shared_resources.0,
-            shared_resources.1,
-            shared_resources.2,
-        )
-    }
+    ) -> Self::Config { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F: CircuitField> KeccakSha3Wrapper<F> {
@@ -140,9 +140,9 @@ impl<F: CircuitField> KeccakSha3Wrapper<F> {
         &self,
         layouter: &mut impl Layouter<F>,
         input: &[AssignedByte<F>],
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        self.digest(false, layouter, input)
-    }
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

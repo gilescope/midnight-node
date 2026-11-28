@@ -119,13 +119,13 @@ impl<
         }
     }
 
-    fn split(&mut self) -> Self {
-        Self {
-            rng: self.rng.split(),
-            resolver: self.resolver,
-            params: self.params,
-        }
-    }
+    fn split(&mut self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     fn resolver(&self) -> &impl transient_crypto::proofs::Resolver {
         self.resolver

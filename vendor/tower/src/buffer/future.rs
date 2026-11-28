@@ -38,17 +38,17 @@ pin_project! {
 }
 
 impl<T> ResponseFuture<T> {
-    pub(crate) fn new(rx: message::Rx<T>) -> Self {
-        ResponseFuture {
-            state: ResponseState::Rx { rx },
-        }
-    }
+    pub(crate) fn new(rx: message::Rx<T>) -> Self { unreachable!() 
 
-    pub(crate) fn failed(err: crate::BoxError) -> Self {
-        ResponseFuture {
-            state: ResponseState::Failed { error: Some(err) },
-        }
-    }
+
+
+}
+
+    pub(crate) fn failed(err: crate::BoxError) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F, T, E> Future for ResponseFuture<F>
@@ -58,21 +58,21 @@ where
 {
     type Output = Result<T, crate::BoxError>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let mut this = self.project();
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-        loop {
-            match this.state.as_mut().project() {
-                ResponseStateProj::Failed { error } => {
-                    return Poll::Ready(Err(error.take().expect("polled after error")));
-                }
-                ResponseStateProj::Rx { rx } => match ready!(rx.poll(cx)) {
-                    Ok(Ok(fut)) => this.state.set(ResponseState::Poll { fut }),
-                    Ok(Err(e)) => return Poll::Ready(Err(e.into())),
-                    Err(_) => return Poll::Ready(Err(Closed::new().into())),
-                },
-                ResponseStateProj::Poll { fut } => return fut.poll(cx).map_err(Into::into),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

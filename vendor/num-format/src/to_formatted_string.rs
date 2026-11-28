@@ -29,11 +29,11 @@ pub trait ToFormattedString: Sealed + Sized {
     fn to_formatted_string<F>(&self, format: &F) -> String
     where
         F: Format,
-    {
-        let mut s = String::with_capacity(MAX_BUF_LEN);
-        let _ = self.read_to_fmt_writer(&mut s, format).unwrap();
-        s
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<T> ToFormattedString for T

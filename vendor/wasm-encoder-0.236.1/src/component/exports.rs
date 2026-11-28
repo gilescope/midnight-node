@@ -23,29 +23,29 @@ pub enum ComponentExportKind {
 }
 
 impl Encode for ComponentExportKind {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Self::Module => {
-                sink.push(CORE_SORT);
-                sink.push(CORE_MODULE_SORT);
-            }
-            Self::Func => {
-                sink.push(FUNCTION_SORT);
-            }
-            Self::Value => {
-                sink.push(VALUE_SORT);
-            }
-            Self::Type => {
-                sink.push(TYPE_SORT);
-            }
-            Self::Instance => {
-                sink.push(INSTANCE_SORT);
-            }
-            Self::Component => {
-                sink.push(COMPONENT_SORT);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An encoder for the export section of WebAssembly component.
@@ -72,19 +72,19 @@ pub struct ComponentExportSection {
 
 impl ComponentExportSection {
     /// Create a new component export section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of exports in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an export in the export section.
     pub fn export(
@@ -93,38 +93,38 @@ impl ComponentExportSection {
         kind: ComponentExportKind,
         index: u32,
         ty: Option<ComponentTypeRef>,
-    ) -> &mut Self {
-        crate::encode_component_export_name(&mut self.bytes, name);
-        kind.encode(&mut self.bytes);
-        index.encode(&mut self.bytes);
-        match ty {
-            Some(ty) => {
-                self.bytes.push(0x01);
-                ty.encode(&mut self.bytes);
-            }
-            None => {
-                self.bytes.push(0x00);
-            }
-        }
-        self.num_added += 1;
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Encode for ComponentExportSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl ComponentSection for ComponentExportSection {
-    fn id(&self) -> u8 {
-        ComponentSectionId::Export.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// For more information on this see `encode_component_import_name`.
-pub(crate) fn encode_component_export_name(bytes: &mut Vec<u8>, name: &str) {
-    bytes.push(0x00);
-    name.encode(bytes);
+pub(crate) fn encode_component_export_name(bytes: &mut Vec<u8>, name: &str) { unreachable!() 
+
+
 }

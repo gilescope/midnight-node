@@ -21,9 +21,9 @@ impl<T: SimdRealField> Default for UnitComplex<T>
 where
     T::Element: SimdRealField,
 {
-    fn default() -> Self {
-        Self::identity()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// # Identity
@@ -43,9 +43,9 @@ where
     /// assert_eq!(rot2 * rot1, rot2);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::new_unchecked(Complex::new(T::one(), T::zero()))
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 }
 
 /// # Construction from a 2D rotation angle
@@ -66,10 +66,10 @@ where
     /// assert_relative_eq!(rot * Point2::new(3.0, 4.0), Point2::new(-4.0, 3.0));
     /// ```
     #[inline]
-    pub fn new(angle: T) -> Self {
-        let (sin, cos) = angle.simd_sin_cos();
-        Self::from_cos_sin_unchecked(cos, sin)
-    }
+    pub fn new(angle: T) -> Self { unreachable!() 
+
+
+}
 
     /// Builds the unit complex number corresponding to the rotation with the angle.
     ///
@@ -87,9 +87,9 @@ where
     /// ```
     // TODO: deprecate this.
     #[inline]
-    pub fn from_angle(angle: T) -> Self {
-        Self::new(angle)
-    }
+    pub fn from_angle(angle: T) -> Self { unreachable!() 
+
+}
 
     /// Builds the unit complex number from the sinus and cosinus of the rotation angle.
     ///
@@ -108,18 +108,18 @@ where
     /// assert_relative_eq!(rot * Point2::new(3.0, 4.0), Point2::new(-4.0, 3.0));
     /// ```
     #[inline]
-    pub fn from_cos_sin_unchecked(cos: T, sin: T) -> Self {
-        Self::new_unchecked(Complex::new(cos, sin))
-    }
+    pub fn from_cos_sin_unchecked(cos: T, sin: T) -> Self { unreachable!() 
+
+}
 
     /// Builds a unit complex rotation from an angle in radian wrapped in a 1-dimensional vector.
     ///
     /// This is generally used in the context of generic programming. Using
     /// the `::new(angle)` method instead is more common.
     #[inline]
-    pub fn from_scaled_axis<SB: Storage<T, U1>>(axisangle: Vector<T, U1, SB>) -> Self {
-        Self::from_angle(axisangle[0].clone())
-    }
+    pub fn from_scaled_axis<SB: Storage<T, U1>>(axisangle: Vector<T, U1, SB>) -> Self { unreachable!() 
+
+}
 }
 
 /// # Construction from an existing 2D matrix or complex number
@@ -140,9 +140,9 @@ where
     pub fn cast<To: Scalar>(self) -> UnitComplex<To>
     where
         UnitComplex<To>: SupersetOf<Self>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 
     /// The underlying complex number.
     ///
@@ -159,26 +159,26 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn complex(&self) -> &Complex<T> {
-        self.as_ref()
-    }
+    pub fn complex(&self) -> &Complex<T> { unreachable!() 
+
+}
 
     /// Creates a new unit complex number from a complex number.
     ///
     /// The input complex number will be normalized.
     #[inline]
-    pub fn from_complex(q: Complex<T>) -> Self {
-        Self::from_complex_and_get(q).0
-    }
+    pub fn from_complex(q: Complex<T>) -> Self { unreachable!() 
+
+}
 
     /// Creates a new unit complex number from a complex number.
     ///
     /// The input complex number will be normalized. Returns the norm of the complex number as well.
     #[inline]
-    pub fn from_complex_and_get(q: Complex<T>) -> (Self, T) {
-        let norm = (q.im.clone() * q.im.clone() + q.re.clone() * q.re.clone()).simd_sqrt();
-        (Self::new_unchecked(q / norm.clone()), norm)
-    }
+    pub fn from_complex_and_get(q: Complex<T>) -> (Self, T) { unreachable!() 
+
+
+}
 
     /// Builds the unit complex number from the corresponding 2D rotation matrix.
     ///
@@ -191,9 +191,9 @@ where
     /// ```
     // TODO: add UnitComplex::from(...) instead?
     #[inline]
-    pub fn from_rotation_matrix(rotmat: &Rotation2<T>) -> Self {
-        Self::new_unchecked(Complex::new(rotmat[(0, 0)].clone(), rotmat[(1, 0)].clone()))
-    }
+    pub fn from_rotation_matrix(rotmat: &Rotation2<T>) -> Self { unreachable!() 
+
+}
 
     /// Builds a rotation from a basis assumed to be orthonormal.
     ///
@@ -201,11 +201,11 @@ where
     /// orthonormal basis, i.e., all vectors are normalized, and the are
     /// all orthogonal to each other. These invariants are not checked
     /// by this method.
-    pub fn from_basis_unchecked(basis: &[Vector2<T>; 2]) -> Self {
-        let mat = Matrix2::from_columns(&basis[..]);
-        let rot = Rotation2::from_matrix_unchecked(mat);
-        Self::from_rotation_matrix(&rot)
-    }
+    pub fn from_basis_unchecked(basis: &[Vector2<T>; 2]) -> Self { unreachable!() 
+
+
+
+}
 
     /// Builds an unit complex by extracting the rotation part of the given transformation `m`.
     ///
@@ -215,9 +215,9 @@ where
     pub fn from_matrix(m: &Matrix2<T>) -> Self
     where
         T: RealField,
-    {
-        Rotation2::from_matrix(m).into()
-    }
+    { unreachable!() 
+
+}
 
     /// Builds an unit complex by extracting the rotation part of the given transformation `m`.
     ///
@@ -234,10 +234,10 @@ where
     pub fn from_matrix_eps(m: &Matrix2<T>, eps: T, max_iter: usize, guess: Self) -> Self
     where
         T: RealField,
-    {
-        let guess = Rotation2::from(guess);
-        Rotation2::from_matrix_eps(m, eps, max_iter, guess).into()
-    }
+    { unreachable!() 
+
+
+}
 
     /// The unit complex number needed to make `self` and `other` coincide.
     ///
@@ -256,9 +256,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn rotation_to(&self, other: &Self) -> Self {
-        other / self
-    }
+    pub fn rotation_to(&self, other: &Self) -> Self { unreachable!() 
+
+}
 
     /// Raise this unit complex number to a given floating power.
     ///
@@ -275,9 +275,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn powf(&self, n: T) -> Self {
-        Self::from_angle(self.angle() * n)
-    }
+    pub fn powf(&self, n: T) -> Self { unreachable!() 
+
+}
 }
 
 /// # Construction from two vectors
@@ -304,9 +304,9 @@ where
         T: RealField,
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        Self::scaled_rotation_between(a, b, T::one())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -332,17 +332,17 @@ where
         T: RealField,
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        // TODO: code duplication with Rotation.
-        if let (Some(na), Some(nb)) = (
-            Unit::try_new(a.clone_owned(), T::zero()),
-            Unit::try_new(b.clone_owned(), T::zero()),
-        ) {
-            Self::scaled_rotation_between_axis(&na, &nb, s)
-        } else {
-            Self::identity()
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// The unit complex needed to make `a` and `b` be collinear and point toward the same
     /// direction.
@@ -365,9 +365,9 @@ where
     where
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        Self::scaled_rotation_between_axis(a, b, T::one())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -392,12 +392,12 @@ where
     where
         SB: Storage<T, U2>,
         SC: Storage<T, U2>,
-    {
-        let sang = na.perp(nb);
-        let cang = na.dot(nb);
+    { unreachable!() 
 
-        Self::from_angle(sang.simd_atan2(cang) * s)
-    }
+
+
+
+}
 }
 
 impl<T: SimdRealField> One for UnitComplex<T>
@@ -405,9 +405,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand")]
@@ -418,10 +418,10 @@ where
 {
     /// Generate a uniformly distributed random `UnitComplex`.
     #[inline]
-    fn sample<'a, R: Rng + ?Sized>(&self, rng: &mut R) -> UnitComplex<T> {
-        let x = rng.sample(rand_distr::UnitCircle);
-        UnitComplex::new_unchecked(Complex::new(x[0].clone(), x[1].clone()))
-    }
+    fn sample<'a, R: Rng + ?Sized>(&self, rng: &mut R) -> UnitComplex<T> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -430,7 +430,7 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        UnitComplex::from_angle(T::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+}
 }

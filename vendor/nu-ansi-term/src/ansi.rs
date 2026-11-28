@@ -219,9 +219,9 @@ impl Style {
     /// assert_eq!("",
     ///            style.infix(style).to_string());
     /// ```
-    pub fn infix(self, next: Style) -> Infix {
-        Infix(self, next)
-    }
+    pub fn infix(self, next: Style) -> Infix { unreachable!() 
+
+}
 
     /// The suffix for this style. These are the bytes that tell the terminal
     /// to reset back to its normal color and font style.
@@ -262,9 +262,9 @@ impl Color {
     /// assert_eq!("\x1b[0m",
     ///            Green.suffix().to_string());
     /// ```
-    pub fn prefix(self) -> Prefix {
-        Prefix(self.normal())
-    }
+    pub fn prefix(self) -> Prefix { unreachable!() 
+
+}
 
     /// The infix bytes between this color and `next` color. These are the bytes
     /// that tell the terminal to use the `next` color, or to do nothing if
@@ -280,9 +280,9 @@ impl Color {
     /// assert_eq!("\x1b[33m",
     ///            Red.infix(Yellow).to_string());
     /// ```
-    pub fn infix(self, next: Color) -> Infix {
-        Infix(self.normal(), next.normal())
-    }
+    pub fn infix(self, next: Color) -> Infix { unreachable!() 
+
+}
 
     /// The suffix for this color as a `Style`. These are the bytes that
     /// tell the terminal to reset back to its normal color and font style.
@@ -297,9 +297,9 @@ impl Color {
     /// assert_eq!("\x1b[0m",
     ///            Purple.suffix().to_string());
     /// ```
-    pub fn suffix(self) -> Suffix {
-        Suffix(self.normal())
-    }
+    pub fn suffix(self) -> Suffix { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Prefix {
@@ -310,23 +310,23 @@ impl fmt::Display for Prefix {
 }
 
 impl fmt::Display for Infix {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        use crate::difference::Difference;
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        match Difference::between(&self.0, &self.1) {
-            Difference::ExtraStyles(style) => {
-                let f: &mut dyn fmt::Write = f;
-                style.write_prefix(f)
-            }
-            Difference::Reset => {
-                let f: &mut dyn fmt::Write = f;
-                write!(f, "{}{}", RESET, self.1.prefix())
-            }
-            Difference::Empty => {
-                Ok(()) // nothing to write
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Suffix {

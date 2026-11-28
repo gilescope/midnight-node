@@ -29,21 +29,21 @@ impl<L: ?Sized, R: ?Sized, W> MetaBaseTypeWit<L, R, W> {
 impl<L: ?Sized, R: ?Sized, W> Copy for  MetaBaseTypeWit<L, R, W> {}
 
 impl<L: ?Sized, R: ?Sized, W> Clone for  MetaBaseTypeWit<L, R, W> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<L: ?Sized, R: ?Sized, W> Debug for MetaBaseTypeWit<L, R, W> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let isa = match self {
-            Self::Eq{..} => "TypeEq",
-            Self::Ne{..} => "TypeNe",
-            Self::Cmp{..} => "TypeCmp",
-        };
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        f.write_str(isa)
-    }
+
+
+
+
+
+
+}
 }
 
 

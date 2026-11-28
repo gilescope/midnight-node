@@ -41,12 +41,12 @@ where
         id: ConnectionId,
         local_addr: &Multiaddr,
         remote_addr: &Multiaddr,
-    ) -> Result<(), ConnectionDenied> {
-        match self {
-            Either::Left(a) => a.handle_pending_inbound_connection(id, local_addr, remote_addr),
-            Either::Right(b) => b.handle_pending_inbound_connection(id, local_addr, remote_addr),
-        }
-    }
+    ) -> Result<(), ConnectionDenied> { unreachable!() 
+
+
+
+
+}
 
     fn handle_established_inbound_connection(
         &mut self,
@@ -54,24 +54,24 @@ where
         peer: PeerId,
         local_addr: &Multiaddr,
         remote_addr: &Multiaddr,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        let handler = match self {
-            Either::Left(inner) => Either::Left(inner.handle_established_inbound_connection(
-                connection_id,
-                peer,
-                local_addr,
-                remote_addr,
-            )?),
-            Either::Right(inner) => Either::Right(inner.handle_established_inbound_connection(
-                connection_id,
-                peer,
-                local_addr,
-                remote_addr,
-            )?),
-        };
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
 
-        Ok(handler)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn handle_pending_outbound_connection(
         &mut self,
@@ -79,24 +79,24 @@ where
         maybe_peer: Option<PeerId>,
         addresses: &[Multiaddr],
         effective_role: Endpoint,
-    ) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-        let addresses = match self {
-            Either::Left(inner) => inner.handle_pending_outbound_connection(
-                connection_id,
-                maybe_peer,
-                addresses,
-                effective_role,
-            )?,
-            Either::Right(inner) => inner.handle_pending_outbound_connection(
-                connection_id,
-                maybe_peer,
-                addresses,
-                effective_role,
-            )?,
-        };
+    ) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
 
-        Ok(addresses)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn handle_established_outbound_connection(
         &mut self,
@@ -105,64 +105,64 @@ where
         addr: &Multiaddr,
         role_override: Endpoint,
         port_use: PortUse,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        let handler = match self {
-            Either::Left(inner) => Either::Left(inner.handle_established_outbound_connection(
-                connection_id,
-                peer,
-                addr,
-                role_override,
-                port_use,
-            )?),
-            Either::Right(inner) => Either::Right(inner.handle_established_outbound_connection(
-                connection_id,
-                peer,
-                addr,
-                role_override,
-                port_use,
-            )?),
-        };
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
 
-        Ok(handler)
-    }
 
-    fn on_swarm_event(&mut self, event: behaviour::FromSwarm) {
-        match self {
-            Either::Left(b) => b.on_swarm_event(event),
-            Either::Right(b) => b.on_swarm_event(event),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn on_swarm_event(&mut self, event: behaviour::FromSwarm) { unreachable!() 
+
+
+
+
+}
 
     fn on_connection_handler_event(
         &mut self,
         peer_id: PeerId,
         connection_id: ConnectionId,
         event: THandlerOutEvent<Self>,
-    ) {
-        match (self, event) {
-            (Either::Left(left), Either::Left(event)) => {
-                left.on_connection_handler_event(peer_id, connection_id, event);
-            }
-            (Either::Right(right), Either::Right(event)) => {
-                right.on_connection_handler_event(peer_id, connection_id, event);
-            }
-            _ => unreachable!(),
-        }
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     fn poll(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> {
-        let event = match self {
-            Either::Left(behaviour) => futures::ready!(behaviour.poll(cx))
-                .map_out(Either::Left)
-                .map_in(Either::Left),
-            Either::Right(behaviour) => futures::ready!(behaviour.poll(cx))
-                .map_out(Either::Right)
-                .map_in(Either::Right),
-        };
+    ) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> { unreachable!() 
 
-        Poll::Ready(event)
-    }
+
+
+
+
+
+
+
+
+
+}
 }

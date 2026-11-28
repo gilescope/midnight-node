@@ -46,9 +46,9 @@ pub struct RecordStatsState<S, B: BlockT> {
 }
 
 impl<S, B: BlockT> std::fmt::Debug for RecordStatsState<S, B> {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		write!(f, "Block {:?}", self.block_hash)
-	}
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<S, B: BlockT> Drop for RecordStatsState<S, B> {
@@ -101,9 +101,9 @@ where
 		self.inner.next_pair(&backend.state)
 	}
 
-	fn was_complete(&self) -> bool {
-		self.inner.was_complete()
-	}
+	fn was_complete(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<S: StateBackend<HashingFor<B>>, B: BlockT> StateBackend<HashingFor<B>>

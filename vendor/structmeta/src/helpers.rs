@@ -219,36 +219,36 @@ fn distance(s0: &[char], s1: &[char]) -> Option<usize> {
     None
 }
 
-pub fn is_snake_case(s: &str) -> bool {
-    s.chars()
-        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+pub fn is_snake_case(s: &str) -> bool { unreachable!() 
+
+
 }
 
 pub fn surround_macro_delimiter<F>(this: &MacroDelimiter, tokens: &mut TokenStream, f: F)
 where
     F: FnOnce(&mut TokenStream),
-{
-    match this {
-        MacroDelimiter::Paren(p) => p.surround(tokens, f),
-        MacroDelimiter::Bracket(b) => b.surround(tokens, f),
-        MacroDelimiter::Brace(b) => b.surround(tokens, f),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 pub fn parse_macro_delimiter<'a>(
     input: &ParseBuffer<'a>,
-) -> Result<(MacroDelimiter, ParseBuffer<'a>)> {
-    let content;
-    let token = if input.peek(token::Paren) {
-        MacroDelimiter::Paren(parenthesized!(content in input))
-    } else if input.peek(token::Bracket) {
-        MacroDelimiter::Bracket(bracketed!(content in input))
-    } else if input.peek(token::Brace) {
-        MacroDelimiter::Brace(braced!(content in input))
-    } else {
-        return Err(input.error("expected `(`, `[` or `{`"));
-    };
-    Ok((token, content))
+) -> Result<(MacroDelimiter, ParseBuffer<'a>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[doc(hidden)]

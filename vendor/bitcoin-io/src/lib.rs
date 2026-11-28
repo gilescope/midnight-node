@@ -45,17 +45,17 @@ pub trait Read {
 
     /// Reads bytes from source until `buf` is full.
     #[inline]
-    fn read_exact(&mut self, mut buf: &mut [u8]) -> Result<()> {
-        while !buf.is_empty() {
-            match self.read(buf) {
-                Ok(0) => return Err(ErrorKind::UnexpectedEof.into()),
-                Ok(len) => buf = &mut buf[len..],
-                Err(e) if e.kind() == ErrorKind::Interrupted => {}
-                Err(e) => return Err(e),
-            }
-        }
-        Ok(())
-    }
+    fn read_exact(&mut self, mut buf: &mut [u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an adapter which will read at most `limit` bytes.
     #[inline]
@@ -70,9 +70,9 @@ pub trait Read {
     #[doc(alias = "read_to_end")]
     #[cfg(feature = "alloc")]
     #[inline]
-    fn read_to_limit(&mut self, buf: &mut Vec<u8>, limit: u64) -> Result<usize> {
-        self.take(limit).read_to_end(buf)
-    }
+    fn read_to_limit(&mut self, buf: &mut Vec<u8>, limit: u64) -> Result<usize> { unreachable!() 
+
+}
 }
 
 /// A trait describing an input stream that uses an internal buffer when reading.
@@ -100,66 +100,66 @@ impl<'a, R: Read + ?Sized> Take<'a, R> {
     /// Reads all bytes until EOF from the underlying reader into `buf`.
     #[cfg(feature = "alloc")]
     #[inline]
-    pub fn read_to_end(&mut self, buf: &mut Vec<u8>) -> Result<usize> {
-        let mut read: usize = 0;
-        let mut chunk = [0u8; 64];
-        loop {
-            match self.read(&mut chunk) {
-                Ok(0) => break,
-                Ok(n) => {
-                    buf.extend_from_slice(&chunk[0..n]);
-                    read += n;
-                }
-                Err(ref e) if e.kind() == ErrorKind::Interrupted => {}
-                Err(e) => return Err(e),
-            };
-        }
-        Ok(read)
-    }
+    pub fn read_to_end(&mut self, buf: &mut Vec<u8>) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, R: Read + ?Sized> Read for Take<'a, R> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        let len = cmp::min(buf.len(), self.remaining.try_into().unwrap_or(buf.len()));
-        let read = self.reader.read(&mut buf[..len])?;
-        self.remaining -= read.try_into().unwrap_or(self.remaining);
-        Ok(read)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 // Impl copied from Rust stdlib.
 impl<'a, R: BufRead + ?Sized> BufRead for Take<'a, R> {
     #[inline]
-    fn fill_buf(&mut self) -> Result<&[u8]> {
-        // Don't call into inner reader at all at EOF because it may still block
-        if self.remaining == 0 {
-            return Ok(&[]);
-        }
+    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
 
-        let buf = self.reader.fill_buf()?;
-        // Cast length to a u64 instead of casting `remaining` to a `usize`
-        // (in case `remaining > u32::MAX` and we are on a 32 bit machine).
-        let cap = cmp::min(buf.len() as u64, self.remaining) as usize;
-        Ok(&buf[..cap])
-    }
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn consume(&mut self, amount: usize) {
-        assert!(amount as u64 <= self.remaining);
-        self.remaining -= amount as u64;
-        self.reader.consume(amount);
-    }
+    fn consume(&mut self, amount: usize) { unreachable!() 
+
+
+
+}
 }
 
 impl Read for &[u8] {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        let cnt = cmp::min(self.len(), buf.len());
-        buf[..cnt].copy_from_slice(&self[..cnt]);
-        *self = &self[cnt..];
-        Ok(cnt)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize> { unreachable!() 
+
+
+
+
+}
 }
 
 impl BufRead for &[u8] {
@@ -193,9 +193,9 @@ impl<T: AsRef<[u8]>> Cursor<T> {
     /// Note that setting a position that is larger than the buffer length will cause reads to
     /// return no bytes (EOF).
     #[inline]
-    pub fn set_position(&mut self, position: u64) {
-        self.pos = position;
-    }
+    pub fn set_position(&mut self, position: u64) { unreachable!() 
+
+}
 
     /// Returns the inner buffer.
     ///
@@ -212,29 +212,29 @@ impl<T: AsRef<[u8]>> Cursor<T> {
 
 impl<T: AsRef<[u8]>> Read for Cursor<T> {
     #[inline]
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        let inner: &[u8] = self.inner.as_ref();
-        let start_pos = self.pos.try_into().unwrap_or(inner.len());
-        let read = core::cmp::min(inner.len().saturating_sub(start_pos), buf.len());
-        buf[..read].copy_from_slice(&inner[start_pos..start_pos + read]);
-        self.pos =
-            self.pos.saturating_add(read.try_into().unwrap_or(u64::MAX /* unreachable */));
-        Ok(read)
-    }
+    fn read(&mut self, buf: &mut [u8]) -> Result<usize> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<T: AsRef<[u8]>> BufRead for Cursor<T> {
     #[inline]
-    fn fill_buf(&mut self) -> Result<&[u8]> {
-        let inner: &[u8] = self.inner.as_ref();
-        Ok(&inner[self.pos as usize..])
-    }
+    fn fill_buf(&mut self) -> Result<&[u8]> { unreachable!() 
+
+
+}
 
     #[inline]
-    fn consume(&mut self, amount: usize) {
-        assert!(amount <= self.inner.as_ref().len());
-        self.pos += amount as u64;
-    }
+    fn consume(&mut self, amount: usize) { unreachable!() 
+
+
+}
 }
 
 /// A generic trait describing an output stream. See [`std::io::Write`] for more info.
@@ -248,26 +248,26 @@ pub trait Write {
 
     /// Attempts to write an entire buffer into this writer.
     #[inline]
-    fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
-        while !buf.is_empty() {
-            match self.write(buf) {
-                Ok(0) => return Err(ErrorKind::UnexpectedEof.into()),
-                Ok(len) => buf = &buf[len..],
-                Err(e) if e.kind() == ErrorKind::Interrupted => {}
-                Err(e) => return Err(e),
-            }
-        }
-        Ok(())
-    }
+    fn write_all(&mut self, mut buf: &[u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Write for alloc::vec::Vec<u8> {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        self.extend_from_slice(buf);
-        Ok(buf.len())
-    }
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
+
+
+}
 
     #[inline]
     fn flush(&mut self) -> Result<()> { Ok(()) }
@@ -275,12 +275,12 @@ impl Write for alloc::vec::Vec<u8> {
 
 impl Write for &'_ mut [u8] {
     #[inline]
-    fn write(&mut self, buf: &[u8]) -> Result<usize> {
-        let cnt = core::cmp::min(self.len(), buf.len());
-        self[..cnt].copy_from_slice(&buf[..cnt]);
-        *self = &mut core::mem::take(self)[cnt..];
-        Ok(cnt)
-    }
+    fn write(&mut self, buf: &[u8]) -> Result<usize> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn flush(&mut self) -> Result<()> { Ok(()) }
@@ -320,8 +320,8 @@ pub const fn from_std<T>(std_io: T) -> FromStd<T> {
 /// All methods are passed through converting the errors.
 #[cfg(feature = "std")]
 #[inline]
-pub fn from_std_mut<T>(std_io: &mut T) -> &mut FromStd<T> {
-    FromStd::new_mut(std_io)
+pub fn from_std_mut<T>(std_io: &mut T) -> &mut FromStd<T> { unreachable!() 
+
 }
 
 #[cfg(test)]

@@ -40,74 +40,74 @@ impl ExtendedKey {
     ///
     /// Note that this type also impls [`Display`] and therefore you can
     /// obtain an owned string by calling `to_string()`.
-    pub fn write_base58<'a>(&self, buffer: &'a mut [u8; Self::MAX_BASE58_SIZE]) -> Result<&'a str> {
-        let mut bytes = [0u8; Self::BYTE_SIZE]; // with 4-byte checksum
-        bytes[..4].copy_from_slice(&self.prefix.to_bytes());
-        bytes[4] = self.attrs.depth;
-        bytes[5..9].copy_from_slice(&self.attrs.parent_fingerprint);
-        bytes[9..13].copy_from_slice(&self.attrs.child_number.to_bytes());
-        bytes[13..45].copy_from_slice(&self.attrs.chain_code);
-        bytes[45..78].copy_from_slice(&self.key_bytes);
+    pub fn write_base58<'a>(&self, buffer: &'a mut [u8; Self::MAX_BASE58_SIZE]) -> Result<&'a str> { unreachable!() 
 
-        let base58_len = bs58::encode(&bytes).with_check().onto(buffer.as_mut())?;
-        bytes.zeroize();
 
-        str::from_utf8(&buffer[..base58_len]).map_err(|_| Error::Base58)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Display for ExtendedKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut buf = [0u8; Self::MAX_BASE58_SIZE];
-        self.write_base58(&mut buf)
-            .map_err(|_| fmt::Error)
-            .and_then(|base58| f.write_str(base58))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for ExtendedKey {
     type Err = Error;
 
-    fn from_str(base58: &str) -> Result<Self> {
-        let mut bytes = [0u8; Self::BYTE_SIZE + 4]; // with 4-byte checksum
-        let decoded_len = bs58::decode(base58).with_check(None).onto(&mut bytes)?;
+    fn from_str(base58: &str) -> Result<Self> { unreachable!() 
 
-        if decoded_len != Self::BYTE_SIZE {
-            return Err(Error::Decode);
-        }
 
-        let prefix = base58.get(..4).ok_or(Error::Decode).and_then(|chars| {
-            Prefix::validate_str(chars)?;
-            let version = Version::from_be_bytes(bytes[..4].try_into()?);
-            Ok(Prefix::from_parts_unchecked(chars, version))
-        })?;
 
-        let depth = bytes[4];
-        let parent_fingerprint = bytes[5..9].try_into()?;
-        let child_number = ChildNumber::from_bytes(bytes[9..13].try_into()?);
-        let chain_code = bytes[13..45].try_into()?;
-        let key_bytes = bytes[45..78].try_into()?;
-        bytes.zeroize();
 
-        let attrs = ExtendedKeyAttrs {
-            depth,
-            parent_fingerprint,
-            child_number,
-            chain_code,
-        };
 
-        Ok(ExtendedKey {
-            prefix,
-            attrs,
-            key_bytes,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Drop for ExtendedKey {
-    fn drop(&mut self) {
-        self.key_bytes.zeroize();
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 // TODO(tarcieri): consolidate test vectors

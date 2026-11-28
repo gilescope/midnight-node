@@ -181,10 +181,10 @@ pub mod legacy_types {
     type GenericError = Box<dyn core::error::Error + Send + Sync + 'static>;
 
     /// Deserialize bytes into a [`scale_info_legacy::ChainTypeRegistry`].
-    pub fn from_bytes(bytes: &[u8]) -> Result<scale_info_legacy::ChainTypeRegistry, GenericError> {
-        let types = serde_yaml::from_slice(bytes)?;
-        Ok(types)
-    }
+    pub fn from_bytes(bytes: &[u8]) -> Result<scale_info_legacy::ChainTypeRegistry, GenericError> { unreachable!() 
+
+
+}
 
     pub mod polkadot {
         //! Legacy types for Polkadot chains.
@@ -202,20 +202,20 @@ pub mod legacy_types {
         //! Legacy types for Kusama chains.
 
         /// Legacy types for the Kusama Relay Chain.
-        pub fn relay_chain() -> scale_info_legacy::ChainTypeRegistry {
-            // This is a convenience function to load the Polkadot relay chain types.
-            // It is used in the examples in this crate.
-            let bytes = include_bytes!("../types/kusama_relay_types.yaml");
-            serde_yaml::from_slice(bytes).expect("Kusama RC types are valid YAML")
-        }
+        pub fn relay_chain() -> scale_info_legacy::ChainTypeRegistry { unreachable!() 
+
+
+
+
+}
 
         /// Legacy types for the Kusama Asset Hub.
-        pub fn asset_hub() -> scale_info_legacy::ChainTypeRegistry {
-            // This is a convenience function to load the Polkadot relay chain types.
-            // It is used in the examples in this crate.
-            let bytes = include_bytes!("../types/kusama_assethub_types.yaml");
-            serde_yaml::from_slice(bytes).expect("Kusama AssetHub types are valid YAML")
-        }
+        pub fn asset_hub() -> scale_info_legacy::ChainTypeRegistry { unreachable!() 
+
+
+
+
+}
     }
 }
 

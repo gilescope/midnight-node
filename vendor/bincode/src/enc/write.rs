@@ -14,9 +14,9 @@ pub trait Writer {
 
 impl<T: Writer> Writer for &mut T {
     #[inline]
-    fn write(&mut self, bytes: &[u8]) -> Result<(), EncodeError> {
-        (**self).write(bytes)
-    }
+    fn write(&mut self, bytes: &[u8]) -> Result<(), EncodeError> { unreachable!() 
+
+}
 }
 
 /// A helper struct that implements `Writer` for a `&[u8]` slice.
@@ -38,18 +38,18 @@ pub struct SliceWriter<'storage> {
 
 impl<'storage> SliceWriter<'storage> {
     /// Create a new instance of `SliceWriter` with the given byte array.
-    pub fn new(bytes: &'storage mut [u8]) -> SliceWriter<'storage> {
-        let original = bytes.len();
-        SliceWriter {
-            slice: bytes,
-            original_length: original,
-        }
-    }
+    pub fn new(bytes: &'storage mut [u8]) -> SliceWriter<'storage> { unreachable!() 
+
+
+
+
+
+}
 
     /// Return the amount of bytes written so far.
-    pub fn bytes_written(&self) -> usize {
-        self.original_length - self.slice.len()
-    }
+    pub fn bytes_written(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Writer for SliceWriter<'_> {

@@ -14,23 +14,23 @@ impl TransactionManager for AnyTransactionManager {
     fn begin<'conn>(
         conn: &'conn mut AnyConnection,
         statement: Option<Cow<'static, str>>,
-    ) -> BoxFuture<'conn, Result<(), Error>> {
-        conn.backend.begin(statement)
-    }
+    ) -> BoxFuture<'conn, Result<(), Error>> { unreachable!() 
 
-    fn commit(conn: &mut AnyConnection) -> BoxFuture<'_, Result<(), Error>> {
-        conn.backend.commit()
-    }
+}
 
-    fn rollback(conn: &mut AnyConnection) -> BoxFuture<'_, Result<(), Error>> {
-        conn.backend.rollback()
-    }
+    fn commit(conn: &mut AnyConnection) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
 
-    fn start_rollback(conn: &mut AnyConnection) {
-        conn.backend.start_rollback()
-    }
+}
 
-    fn get_transaction_depth(conn: &<Self::Database as Database>::Connection) -> usize {
-        conn.backend.get_transaction_depth()
-    }
+    fn rollback(conn: &mut AnyConnection) -> BoxFuture<'_, Result<(), Error>> { unreachable!() 
+
+}
+
+    fn start_rollback(conn: &mut AnyConnection) { unreachable!() 
+
+}
+
+    fn get_transaction_depth(conn: &<Self::Database as Database>::Connection) -> usize { unreachable!() 
+
+}
 }

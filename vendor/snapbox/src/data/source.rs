@@ -17,33 +17,33 @@ impl DataSource {
         }
     }
 
-    pub fn is_path(&self) -> bool {
-        self.as_path().is_some()
-    }
+    pub fn is_path(&self) -> bool { unreachable!() 
 
-    pub fn as_path(&self) -> Option<&std::path::Path> {
-        match &self.inner {
-            DataSourceInner::Path(value) => Some(value.as_ref()),
-            _ => None,
-        }
-    }
+}
 
-    pub fn is_inline(&self) -> bool {
-        self.as_inline().is_some()
-    }
+    pub fn as_path(&self) -> Option<&std::path::Path> { unreachable!() 
 
-    pub fn as_inline(&self) -> Option<&Inline> {
-        match &self.inner {
-            DataSourceInner::Inline(value) => Some(value),
-            _ => None,
-        }
-    }
+
+
+
+}
+
+    pub fn is_inline(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn as_inline(&self) -> Option<&Inline> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<&'_ std::path::Path> for DataSource {
-    fn from(value: &'_ std::path::Path) -> Self {
-        Self::path(value)
-    }
+    fn from(value: &'_ std::path::Path) -> Self { unreachable!() 
+
+}
 }
 
 impl From<std::path::PathBuf> for DataSource {
@@ -53,20 +53,20 @@ impl From<std::path::PathBuf> for DataSource {
 }
 
 impl From<Inline> for DataSource {
-    fn from(inline: Inline) -> Self {
-        Self {
-            inner: DataSourceInner::Inline(inline),
-        }
-    }
+    fn from(inline: Inline) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl std::fmt::Display for DataSource {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match &self.inner {
-            DataSourceInner::Path(value) => crate::dir::display_relpath(value).fmt(f),
-            DataSourceInner::Inline(value) => value.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// Output of [`str!`][crate::str!]
@@ -79,20 +79,20 @@ pub struct Inline {
 }
 
 impl Inline {
-    pub(crate) fn trimmed(&self) -> String {
-        let mut data = self.data;
-        if data.contains('\n') {
-            data = data.strip_prefix('\n').unwrap_or(data);
-            data = data.strip_suffix('\n').unwrap_or(data);
-        }
-        data.to_owned()
-    }
+    pub(crate) fn trimmed(&self) -> String { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::fmt::Display for Inline {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.position.fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 /// Position within Rust source code, see [`Inline`]
@@ -108,13 +108,13 @@ pub struct Position {
 }
 
 impl std::fmt::Display for Position {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}:{}:{}",
-            crate::dir::display_relpath(&self.file),
-            self.line,
-            self.column
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }

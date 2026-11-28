@@ -52,24 +52,24 @@ impl<TypeId> StorageKeyDecodeError<TypeId> {
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> StorageKeyDecodeError<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        match self {
-            StorageKeyDecodeError::CannotGetInfo(e) => StorageKeyDecodeError::CannotGetInfo(e),
-            StorageKeyDecodeError::PrefixMismatch => StorageKeyDecodeError::PrefixMismatch,
-            StorageKeyDecodeError::NotEnoughBytes { needed, have } => {
-                StorageKeyDecodeError::NotEnoughBytes { needed, have }
-            }
-            StorageKeyDecodeError::CannotDecodeKey {
-                ty,
-                reason,
-                decoded_so_far,
-            } => StorageKeyDecodeError::CannotDecodeKey {
-                ty: f(ty),
-                reason,
-                decoded_so_far: decoded_so_far.map_type_id(f),
-            },
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An error returned trying to decode the values in storage keys
@@ -126,14 +126,14 @@ impl<TypeId> StorageValueDecodeError<TypeId> {
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> StorageValueDecodeError<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        match self {
-            StorageValueDecodeError::CannotGetInfo(e) => StorageValueDecodeError::CannotGetInfo(e),
-            StorageValueDecodeError::CannotDecodeValue { ty, reason } => {
-                StorageValueDecodeError::CannotDecodeValue { ty: f(ty), reason }
-            }
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Details about a storage key.
@@ -177,9 +177,9 @@ impl<TypeId: core::fmt::Debug> core::fmt::Display for StorageKey<TypeId> {
 
 impl<TypeId> core::ops::Index<usize> for StorageKey<TypeId> {
     type Output = StorageKeyPart<TypeId>;
-    fn index(&self, index: usize) -> &Self::Output {
-        &self.parts[index]
-    }
+    fn index(&self, index: usize) -> &Self::Output { unreachable!() 
+
+}
 }
 
 impl<TypeId> StorageKey<TypeId> {
@@ -192,15 +192,15 @@ impl<TypeId> StorageKey<TypeId> {
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> StorageKey<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        StorageKey {
-            parts: self
-                .parts
-                .into_iter()
-                .map(|p| p.map_type_id(&mut f))
-                .collect(),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /// The decoded representation of a storage key.
@@ -213,35 +213,35 @@ pub struct StorageKeyPart<TypeId> {
 
 impl<TypeId> StorageKeyPart<TypeId> {
     /// The byte range of the hash for this storage key part.
-    pub fn hash_range(&self) -> Range<usize> {
-        Range {
-            start: self.hash_range.start as usize,
-            end: self.hash_range.end as usize,
-        }
-    }
+    pub fn hash_range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+}
 
     /// The hasher used for this storage key part.
-    pub fn hasher(&self) -> StorageHasher {
-        self.hasher
-    }
+    pub fn hasher(&self) -> StorageHasher { unreachable!() 
+
+}
 
     /// If applicable (ie this part uses a concat or ident hasher), return information
     /// about the value encoded into this hash.
-    pub fn value(&self) -> Option<&StorageKeyPartValue<TypeId>> {
-        self.value.as_ref()
-    }
+    pub fn value(&self) -> Option<&StorageKeyPartValue<TypeId>> { unreachable!() 
+
+}
 
     /// Map the storage part type ID to something else.
     pub fn map_type_id<NewTypeId, F>(self, f: F) -> StorageKeyPart<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        StorageKeyPart {
-            hash_range: self.hash_range,
-            value: self.value.map(|v| v.map_type_id(f)),
-            hasher: self.hasher,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Information about the value contained within a storage key part hash.
@@ -253,28 +253,28 @@ pub struct StorageKeyPartValue<TypeId> {
 
 impl<TypeId> StorageKeyPartValue<TypeId> {
     /// The byte range for this value in the storage key.
-    pub fn range(&self) -> Range<usize> {
-        Range {
-            start: self.range.start as usize,
-            end: self.range.end as usize,
-        }
-    }
+    pub fn range(&self) -> Range<usize> { unreachable!() 
+
+
+
+
+}
 
     /// The type ID for this value.
-    pub fn ty(&self) -> &TypeId {
-        &self.ty
-    }
+    pub fn ty(&self) -> &TypeId { unreachable!() 
+
+}
 
     /// Map the storage part type ID to something else.
     pub fn map_type_id<NewTypeId, F>(self, mut f: F) -> StorageKeyPartValue<NewTypeId>
     where
         F: FnMut(TypeId) -> NewTypeId,
-    {
-        StorageKeyPartValue {
-            range: self.range,
-            ty: f(self.ty),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Decode a storage key, returning information about it.
@@ -340,18 +340,18 @@ where
     Info: StorageTypeInfo,
     Info::TypeId: Clone + core::fmt::Debug,
     Resolver: TypeResolver<TypeId = Info::TypeId>,
-{
-    let storage_info = info
-        .storage_info(pallet_name, storage_entry)
-        .map_err(|e| StorageKeyDecodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    // Sanity check that the storage key prefix is what we expect:
-    let expected_prefix = encode_storage_key_prefix(pallet_name, storage_entry);
-    if cursor[..32] != expected_prefix {
-        return Err(StorageKeyDecodeError::PrefixMismatch);
-    }
 
-    decode_storage_key_with_info(cursor, &storage_info, type_resolver)
+
+
+
+
+
+
+
+
+
 }
 
 /// Decode a storage key, returning information about it.
@@ -375,140 +375,140 @@ pub fn decode_storage_key_with_info<Resolver>(
 where
     Resolver: TypeResolver,
     <Resolver as TypeResolver>::TypeId: Clone + core::fmt::Debug,
-{
-    let bytes = *cursor;
-    let curr_idx = |cursor: &mut &[u8]| (bytes.len() - cursor.len()) as u32;
+{ unreachable!() 
 
-    let _prefix = strip_bytes(cursor, 32)?;
 
-    let mut parts = vec![];
-    for key in &*storage_info.keys {
-        let hasher = if storage_info.use_old_v9_storage_hashers {
-            map_to_old_v9_storage_hashers(key.hasher)
-        } else {
-            key.hasher
-        };
 
-        let start_idx = curr_idx(cursor);
-        let part = match &hasher {
-            StorageHasher::Blake2_128 | StorageHasher::Twox128 => {
-                strip_bytes(cursor, 16)?;
-                StorageKeyPart {
-                    hash_range: Range {
-                        start: start_idx,
-                        end: curr_idx(cursor),
-                    },
-                    value: None,
-                    hasher,
-                }
-            }
-            StorageHasher::Blake2_256 | StorageHasher::Twox256 => {
-                strip_bytes(cursor, 32)?;
-                StorageKeyPart {
-                    hash_range: Range {
-                        start: start_idx,
-                        end: curr_idx(cursor),
-                    },
-                    value: None,
-                    hasher,
-                }
-            }
-            StorageHasher::Blake2_128Concat => {
-                strip_bytes(cursor, 16)?;
-                let hash_end_idx = curr_idx(cursor);
-                decode_with_error_tracing(
-                    cursor,
-                    key.key_id.clone(),
-                    type_resolver,
-                    scale_decode::visitor::IgnoreVisitor::new(),
-                )
-                .map_err(|e| StorageKeyDecodeError::CannotDecodeKey {
-                    ty: key.key_id.clone(),
-                    reason: e,
-                    decoded_so_far: StorageKey {
-                        parts: parts.clone(),
-                    },
-                })?;
-                StorageKeyPart {
-                    hash_range: Range {
-                        start: start_idx,
-                        end: hash_end_idx,
-                    },
-                    value: Some(StorageKeyPartValue {
-                        range: Range {
-                            start: hash_end_idx,
-                            end: curr_idx(cursor),
-                        },
-                        ty: key.key_id.clone(),
-                    }),
-                    hasher,
-                }
-            }
-            StorageHasher::Twox64Concat => {
-                strip_bytes(cursor, 8)?;
-                let hash_end_idx = curr_idx(cursor);
-                decode_with_error_tracing(
-                    cursor,
-                    key.key_id.clone(),
-                    type_resolver,
-                    scale_decode::visitor::IgnoreVisitor::new(),
-                )
-                .map_err(|e| StorageKeyDecodeError::CannotDecodeKey {
-                    ty: key.key_id.clone(),
-                    reason: e,
-                    decoded_so_far: StorageKey {
-                        parts: parts.clone(),
-                    },
-                })?;
-                StorageKeyPart {
-                    hash_range: Range {
-                        start: start_idx,
-                        end: hash_end_idx,
-                    },
-                    value: Some(StorageKeyPartValue {
-                        range: Range {
-                            start: hash_end_idx,
-                            end: curr_idx(cursor),
-                        },
-                        ty: key.key_id.clone(),
-                    }),
-                    hasher,
-                }
-            }
-            StorageHasher::Identity => {
-                decode_with_error_tracing(
-                    cursor,
-                    key.key_id.clone(),
-                    type_resolver,
-                    scale_decode::visitor::IgnoreVisitor::new(),
-                )
-                .map_err(|e| StorageKeyDecodeError::CannotDecodeKey {
-                    ty: key.key_id.clone(),
-                    reason: e,
-                    decoded_so_far: StorageKey {
-                        parts: parts.clone(),
-                    },
-                })?;
-                StorageKeyPart {
-                    hash_range: Range {
-                        start: start_idx,
-                        end: start_idx,
-                    },
-                    value: Some(StorageKeyPartValue {
-                        range: Range {
-                            start: start_idx,
-                            end: curr_idx(cursor),
-                        },
-                        ty: key.key_id.clone(),
-                    }),
-                    hasher,
-                }
-            }
-        };
-        parts.push(part)
-    }
 
-    Ok(StorageKey { parts })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Attempt to decode the values attached to parts of a storage key into the provided output type.
@@ -580,52 +580,52 @@ pub fn decode_storage_key_values<Values, Resolver>(
 where
     Values: IntoDecodableValues,
     Resolver: TypeResolver,
-{
-    let num_values = decoded_key
-        .parts()
-        .filter(|part| part.value.is_some())
-        .count();
+{ unreachable!() 
 
-    let needed_values = Values::num_decodable_values();
 
-    // If a specific number of values are needed, ensure that we have enough available.
-    if let Some(needed_values) = needed_values
-        && num_values < needed_values
-    {
-        return Err(StorageKeyValueDecodeError::WrongNumberOfValues {
-            have: num_values,
-            need: needed_values,
-        });
-    }
 
-    let mut decode_target = Values::into_decodable_values();
 
-    // Iterate over **at most** needed_values, or all of the available values if no limit.
-    let value_info_iter =
-        (0..needed_values.unwrap_or(usize::MAX)).zip(decoded_key.parts().filter_map(|p| p.value()));
 
-    for (idx, value_info) in value_info_iter {
-        // This will panic if the key bytes provided don't line up with the information.
-        let value_bytes = &mut key_bytes
-            .get(value_info.range())
-            .ok_or(StorageKeyValueDecodeError::InvalidRange)?;
-        let value_ty = value_info.ty().clone();
 
-        decode_target
-            .decode_next_value(value_bytes, value_ty, types)
-            .map_err(|e| StorageKeyValueDecodeError::DecodeError {
-                index: idx,
-                error: e,
-            })?;
 
-        if !value_bytes.is_empty() {
-            return Err(StorageKeyValueDecodeError::LeftoverBytes {
-                bytes: value_bytes.to_vec(),
-            });
-        }
-    }
 
-    Ok(decode_target.decoded_target())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Decode a storage value.
@@ -675,12 +675,12 @@ where
     Resolver: TypeResolver<TypeId = Info::TypeId>,
     V: scale_decode::Visitor<TypeResolver = Resolver>,
     V::Error: core::fmt::Debug,
-{
-    let storage_info = info
-        .storage_info(pallet_name, storage_entry)
-        .map_err(|e| StorageValueDecodeError::CannotGetInfo(e.into_owned()))?;
+{ unreachable!() 
 
-    decode_storage_value_with_info(cursor, &storage_info, type_resolver, visitor)
+
+
+
+
 }
 
 /// Decode a storage value.
@@ -700,15 +700,15 @@ pub fn decode_storage_value_with_info<'scale, 'resolver, V>(
 where
     V: scale_decode::Visitor,
     V::Error: core::fmt::Debug,
-{
-    let value_id = storage_info.value_id.clone();
+{ unreachable!() 
 
-    decode_with_error_tracing(cursor, value_id.clone(), type_resolver, visitor).map_err(|e| {
-        StorageValueDecodeError::CannotDecodeValue {
-            ty: value_id,
-            reason: e,
-        }
-    })
+
+
+
+
+
+
+
 }
 
 /// Decode the default storage value given some [`StorageInfo`].
@@ -726,56 +726,56 @@ pub fn decode_default_storage_value_with_info<'info, 'resolver, V>(
 where
     V: scale_decode::Visitor,
     V::Error: core::fmt::Debug,
-{
-    let value_id = storage_info.value_id.clone();
+{ unreachable!() 
 
-    let Some(default_bytes) = &storage_info.default_value else {
-        return Ok(None);
-    };
-    let value = decode_with_error_tracing(
-        &mut &**default_bytes,
-        value_id.clone(),
-        type_resolver,
-        visitor,
-    )
-    .map_err(|e| StorageValueDecodeError::CannotDecodeValue {
-        ty: value_id,
-        reason: e,
-    })?;
 
-    Ok(Some(value))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn strip_bytes<'a, T>(
     cursor: &mut &'a [u8],
     num: usize,
-) -> Result<&'a [u8], StorageKeyDecodeError<T>> {
-    let bytes = cursor
-        .get(..num)
-        .ok_or_else(|| StorageKeyDecodeError::NotEnoughBytes {
-            needed: num,
-            have: cursor.len(),
-        })?;
+) -> Result<&'a [u8], StorageKeyDecodeError<T>> { unreachable!() 
 
-    *cursor = &cursor[num..];
-    Ok(bytes)
+
+
+
+
+
+
+
+
 }
 
-fn map_to_old_v9_storage_hashers(hasher: StorageHasher) -> StorageHasher {
-    match hasher {
-        // See https://github.com/paritytech/substrate/commit/bbb363f4320b4a72e059c0fca96af42296d5a6bf#diff-aa7bc120d701816def0f2a5eb469212d2b7021d2fc9d3b284f843f3f8089e91a.
-        // We SCALE decode into the "new" variants seen there, but need to translate back to the old ones, which
-        // is what was actually encoded from the runtime.
-        StorageHasher::Blake2_128 => StorageHasher::Blake2_128,
-        StorageHasher::Blake2_256 => StorageHasher::Blake2_256,
-        StorageHasher::Blake2_128Concat => StorageHasher::Twox128,
-        StorageHasher::Twox128 => StorageHasher::Twox256,
-        StorageHasher::Twox256 => StorageHasher::Twox64Concat,
+fn map_to_old_v9_storage_hashers(hasher: StorageHasher) -> StorageHasher { unreachable!() 
 
-        // These types didn't exist prior to the change, so just leave them alone:
-        StorageHasher::Twox64Concat => StorageHasher::Twox64Concat,
-        StorageHasher::Identity => StorageHasher::Identity,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

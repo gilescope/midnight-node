@@ -43,29 +43,29 @@ impl<R, D> Reader<R, D> {
     }
 
     /// Sets `self` to stop after the first decoded frame.
-    pub fn set_single_frame(&mut self) {
-        self.single_frame = true;
-    }
+    pub fn set_single_frame(&mut self) { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying operation.
-    pub fn operation_mut(&mut self) -> &mut D {
-        &mut self.operation
-    }
+    pub fn operation_mut(&mut self) -> &mut D { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying reader.
-    pub fn reader_mut(&mut self) -> &mut R {
-        &mut self.reader
-    }
+    pub fn reader_mut(&mut self) -> &mut R { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying reader.
-    pub fn reader(&self) -> &R {
-        &self.reader
-    }
+    pub fn reader(&self) -> &R { unreachable!() 
+
+}
 
     /// Returns the inner reader.
-    pub fn into_inner(self) -> R {
-        self.reader
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
     /// Flush any internal buffer.
     ///
@@ -73,9 +73,9 @@ impl<R, D> Reader<R, D> {
     pub fn flush(&mut self, output: &mut [u8]) -> io::Result<usize>
     where
         D: Operation,
-    {
-        self.operation.flush(&mut OutBuffer::around(output))
-    }
+    { unreachable!() 
+
+}
 }
 // Read and retry on Interrupted errors.
 fn fill_buf<R>(reader: &mut R) -> io::Result<&[u8]>

@@ -21,9 +21,9 @@ where
     fn abs_diff_eq(&self, other: &Rhs, epsilon: Self::Epsilon) -> bool;
 
     /// The inverse of [`AbsDiffEq::abs_diff_eq`].
-    fn abs_diff_ne(&self, other: &Rhs, epsilon: Self::Epsilon) -> bool {
-        !Self::abs_diff_eq(self, other, epsilon)
-    }
+    fn abs_diff_ne(&self, other: &Rhs, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -94,56 +94,56 @@ impl<'a, T: AbsDiffEq + ?Sized> AbsDiffEq for &'a T {
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> T::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &&'a T, epsilon: T::Epsilon) -> bool {
-        T::abs_diff_eq(*self, *other, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &&'a T, epsilon: T::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, T: AbsDiffEq + ?Sized> AbsDiffEq for &'a mut T {
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> T::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &&'a mut T, epsilon: T::Epsilon) -> bool {
-        T::abs_diff_eq(*self, *other, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &&'a mut T, epsilon: T::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: AbsDiffEq + Copy> AbsDiffEq for cell::Cell<T> {
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> T::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &cell::Cell<T>, epsilon: T::Epsilon) -> bool {
-        T::abs_diff_eq(&self.get(), &other.get(), epsilon)
-    }
+    fn abs_diff_eq(&self, other: &cell::Cell<T>, epsilon: T::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: AbsDiffEq + ?Sized> AbsDiffEq for cell::RefCell<T> {
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> T::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &cell::RefCell<T>, epsilon: T::Epsilon) -> bool {
-        T::abs_diff_eq(&self.borrow(), &other.borrow(), epsilon)
-    }
+    fn abs_diff_eq(&self, other: &cell::RefCell<T>, epsilon: T::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<A, B> AbsDiffEq<[B]> for [A]
@@ -154,15 +154,15 @@ where
     type Epsilon = A::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> A::Epsilon {
-        A::default_epsilon()
-    }
+    fn default_epsilon() -> A::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &[B], epsilon: A::Epsilon) -> bool {
-        self.len() == other.len()
-            && Iterator::zip(self.iter(), other).all(|(x, y)| A::abs_diff_eq(x, y, epsilon.clone()))
-    }
+    fn abs_diff_eq(&self, other: &[B], epsilon: A::Epsilon) -> bool { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "num-complex")]
@@ -173,13 +173,13 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> T::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> T::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Complex<T>, epsilon: T::Epsilon) -> bool {
-        T::abs_diff_eq(&self.re, &other.re, epsilon.clone())
-            && T::abs_diff_eq(&self.im, &other.im, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Complex<T>, epsilon: T::Epsilon) -> bool { unreachable!() 
+
+
+}
 }

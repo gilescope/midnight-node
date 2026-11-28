@@ -140,13 +140,13 @@ pub struct TryIntoArrayError {
 }
 
 impl Display for TryIntoArrayError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "could not convert slice of length `{}` to array of length `{}`",
-            self.slice_len, self.array_len,
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }
 
 const _: () = {

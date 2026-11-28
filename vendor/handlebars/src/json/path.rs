@@ -32,15 +32,15 @@ impl Path {
         }
     }
 
-    pub fn parse(raw: &str) -> Result<Path, RenderError> {
-        HandlebarsParser::parse(Rule::path, raw)
-            .map(|p| {
-                let parsed = p.flatten();
-                let segs = parse_json_path_from_iter(&mut parsed.peekable(), raw.len());
-                Ok(Path::new(raw, segs))
-            })
-            .map_err(|_| RenderErrorReason::InvalidJsonPath(raw.to_owned()))?
-    }
+    pub fn parse(raw: &str) -> Result<Path, RenderError> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub(crate) fn raw(&self) -> &str {
         match self {
@@ -54,21 +54,21 @@ impl Path {
     }
 
     // for test only
-    pub(crate) fn with_named_paths(name_segs: &[&str]) -> Path {
-        let segs = name_segs
-            .iter()
-            .map(|n| PathSeg::Named((*n).to_string()))
-            .collect();
-        Path::Relative((segs, name_segs.join("/")))
-    }
+    pub(crate) fn with_named_paths(name_segs: &[&str]) -> Path { unreachable!() 
+
+
+
+
+
+}
 
     // for test only
-    pub(crate) fn segs(&self) -> Option<&[PathSeg]> {
-        match self {
-            Path::Relative((segs, _)) => Some(segs),
-            _ => None,
-        }
-    }
+    pub(crate) fn segs(&self) -> Option<&[PathSeg]> { unreachable!() 
+
+
+
+
+}
 }
 
 fn get_local_path_and_level(paths: &[PathSeg]) -> Option<(usize, String)> {

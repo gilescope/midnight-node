@@ -20,23 +20,23 @@ pub struct AdditionalUtxo {
 }
 
 impl AdditionalUtxo {
-    pub fn to_ogmios(&self) -> serde_json::Value {
-        let mut value: HashMap<String, u64> = HashMap::new();
-        self.value.iter().for_each(|asset| {
-            value.insert(asset.unit().clone(), asset.quantity_i128() as u64);
-        });
+    pub fn to_ogmios(&self) -> serde_json::Value { unreachable!() 
 
-        serde_json::json!([
-            {
-                "transaction": {"id": self.tx_hash},
-                "output": {"index": self.index},
-            },
-            {
-                "address": self.address,
-                "value": value
-            }
-        ])
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Serialize)]

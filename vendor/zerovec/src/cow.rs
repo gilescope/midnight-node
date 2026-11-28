@@ -61,16 +61,16 @@ struct RawVarZeroCow {
 
 #[cfg(feature = "alloc")]
 impl Drop for RawVarZeroCow {
-    fn drop(&mut self) {
-        // Note: this drop impl NEVER observes borrowed data (which may have already been cleaned up by the time the impl is called)
-        if self.owned {
-            unsafe {
-                // Safety: (Invariant 2 on buf)
-                // since owned is true, this is a valid Box<[u8]> and can be cleaned up
-                let _ = Box::<[u8]>::from_raw(self.buf.as_ptr());
-            }
-        }
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // This is mostly just a `Cow<[u8]>`, safe to implement Send and Sync on
@@ -78,71 +78,71 @@ unsafe impl Send for RawVarZeroCow {}
 unsafe impl Sync for RawVarZeroCow {}
 
 impl Clone for RawVarZeroCow {
-    fn clone(&self) -> Self {
-        #[cfg(feature = "alloc")]
-        if self.is_owned() {
-            // This clones the box
-            let b: Box<[u8]> = self.as_bytes().into();
-            let b = ManuallyDrop::new(b);
-            let buf: NonNull<[u8]> = (&**b).into();
-            return Self {
-                // Invariants upheld:
-                // 1 & 3: The bytes came from `self` so they're a valid value and byte slice
-                // 2: This is owned (we cloned it), so we set owned to true.
-                buf,
-                owned: true,
-            };
-        }
-        // Unfortunately we can't just use `new_borrowed(self.deref())` since the lifetime is shorter
-        Self {
-            // Invariants upheld:
-            // 1 & 3: The bytes came from `self` so they're a valid value and byte slice
-            // 2: This is borrowed (we're sharing a borrow), so we set owned to false.
-            buf: self.buf,
-            #[cfg(feature = "alloc")]
-            owned: false,
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, V: ?Sized> Clone for VarZeroCow<'a, V> {
-    fn clone(&self) -> Self {
-        let raw = self.raw.clone();
-        // Invariant upheld: raw came from a valid VarZeroCow, so it
-        // is a valid V
-        unsafe { Self::from_raw(raw) }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized> VarZeroCow<'a, V> {
     /// Construct from a slice. Errors if the slice doesn't represent a valid `V`
-    pub fn parse_bytes(bytes: &'a [u8]) -> Result<Self, UleError> {
-        let val = V::parse_bytes(bytes)?;
-        Ok(Self::new_borrowed(val))
-    }
+    pub fn parse_bytes(bytes: &'a [u8]) -> Result<Self, UleError> { unreachable!() 
+
+
+}
 
     /// Construct from an owned slice. Errors if the slice doesn't represent a valid `V`
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn parse_owned_bytes(bytes: Box<[u8]>) -> Result<Self, UleError> {
-        V::validate_bytes(&bytes)?;
-        let bytes = ManuallyDrop::new(bytes);
-        let buf: NonNull<[u8]> = (&**bytes).into();
-        let raw = RawVarZeroCow {
-            // Invariants upheld:
-            // 1 & 3: The bytes came from `val` so they're a valid value and byte slice
-            // 2: This is owned, so we set owned to true.
-            buf,
-            owned: true,
-        };
-        Ok(Self {
-            raw,
-            marker1: PhantomData,
-            #[cfg(feature = "alloc")]
-            marker2: PhantomData,
-        })
-    }
+    pub fn parse_owned_bytes(bytes: Box<[u8]>) -> Result<Self, UleError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Construct from a slice that is known to represent a valid `V`
     ///
@@ -173,53 +173,53 @@ impl<'a, V: VarULE + ?Sized> VarZeroCow<'a, V> {
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn from_encodeable<E: EncodeAsVarULE<V>>(encodeable: &E) -> Self {
-        let b = crate::ule::encode_varule_to_box(encodeable);
-        Self::new_owned(b)
-    }
+    pub fn from_encodeable<E: EncodeAsVarULE<V>>(encodeable: &E) -> Self { unreachable!() 
+
+
+}
 
     /// Construct a new borrowed version of this
-    pub fn new_borrowed(val: &'a V) -> Self {
-        unsafe {
-            // Safety: val is a valid V, by type
-            Self::from_bytes_unchecked(val.as_bytes())
-        }
-    }
+    pub fn new_borrowed(val: &'a V) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Construct a new borrowed version of this
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
     #[cfg(feature = "alloc")]
-    pub fn new_owned(val: Box<V>) -> Self {
-        let val = ManuallyDrop::new(val);
-        let buf: NonNull<[u8]> = val.as_bytes().into();
-        let raw = RawVarZeroCow {
-            // Invariants upheld:
-            // 1 & 3: The bytes came from `val` so they're a valid value and byte slice
-            // 2: This is owned, so we set owned to true.
-            buf,
-            #[cfg(feature = "alloc")]
-            owned: true,
-        };
-        // The bytes came from `val`, so it's a valid value
-        unsafe { Self::from_raw(raw) }
-    }
+    pub fn new_owned(val: Box<V>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, V: ?Sized> VarZeroCow<'a, V> {
     /// Whether or not this is owned
-    pub fn is_owned(&self) -> bool {
-        self.raw.is_owned()
-    }
+    pub fn is_owned(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the byte representation of this type
     ///
     /// Is also always a valid `V` and can be passed to
     /// `V::from_bytes_unchecked()`
-    pub fn as_bytes(&self) -> &[u8] {
-        // The valid V invariant comes from Invariant 2
-        self.raw.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+}
 
     /// Invariant: `raw` must wrap a valid V, either owned or borrowed for 'a
     const unsafe fn from_raw(raw: RawVarZeroCow) -> Self {
@@ -236,67 +236,67 @@ impl<'a, V: ?Sized> VarZeroCow<'a, V> {
 impl RawVarZeroCow {
     /// Whether or not this is owned
     #[inline]
-    pub fn is_owned(&self) -> bool {
-        #[cfg(feature = "alloc")]
-        return self.owned;
-        #[cfg(not(feature = "alloc"))]
-        return false;
-    }
+    pub fn is_owned(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Get the byte representation of this type
     #[inline]
-    pub fn as_bytes(&self) -> &[u8] {
-        // Safety: Invariant 1 on self.buf
-        unsafe { self.buf.as_ref() }
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized> Deref for VarZeroCow<'a, V> {
     type Target = V;
-    fn deref(&self) -> &V {
-        // Safety: From invariant 2 on self.buf
-        unsafe { V::from_bytes_unchecked(self.as_bytes()) }
-    }
+    fn deref(&self) -> &V { unreachable!() 
+
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized> From<&'a V> for VarZeroCow<'a, V> {
-    fn from(other: &'a V) -> Self {
-        Self::new_borrowed(other)
-    }
+    fn from(other: &'a V) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl<'a, V: VarULE + ?Sized> From<Box<V>> for VarZeroCow<'a, V> {
-    fn from(other: Box<V>) -> Self {
-        Self::new_owned(other)
-    }
+    fn from(other: Box<V>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized + fmt::Debug> fmt::Debug for VarZeroCow<'a, V> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.deref().fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 // We need manual impls since `#[derive()]` is disallowed on packed types
 impl<'a, V: VarULE + ?Sized + PartialEq> PartialEq for VarZeroCow<'a, V> {
-    fn eq(&self, other: &Self) -> bool {
-        self.deref().eq(other.deref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized + Eq> Eq for VarZeroCow<'a, V> {}
 
 impl<'a, V: VarULE + ?Sized + PartialOrd> PartialOrd for VarZeroCow<'a, V> {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        self.deref().partial_cmp(other.deref())
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized + Ord> Ord for VarZeroCow<'a, V> {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        self.deref().cmp(other.deref())
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+}
 }
 
 // # Safety
@@ -305,20 +305,20 @@ impl<'a, V: VarULE + ?Sized + Ord> Ord for VarZeroCow<'a, V> {
 //
 // encode_var_ule_write: Writes the contained bytes, which are known to be a valid V by invariant
 unsafe impl<'a, V: VarULE + ?Sized> EncodeAsVarULE<V> for VarZeroCow<'a, V> {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.as_bytes().len()
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, dst: &mut [u8]) {
-        dst.copy_from_slice(self.as_bytes())
-    }
+    fn encode_var_ule_write(&self, dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -326,13 +326,13 @@ impl<'a, V: VarULE + ?Sized + serde::Serialize> serde::Serialize for VarZeroCow<
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        if serializer.is_human_readable() {
-            <V as serde::Serialize>::serialize(self.deref(), serializer)
-        } else {
-            serializer.serialize_bytes(self.as_bytes())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(all(feature = "serde", feature = "alloc"))]
@@ -343,50 +343,50 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: serde::Deserializer<'de>,
-    {
-        if deserializer.is_human_readable() {
-            let b = Box::<V>::deserialize(deserializer)?;
-            Ok(Self::new_owned(b))
-        } else {
-            let bytes = <&[u8]>::deserialize(deserializer)?;
-            Self::parse_bytes(bytes).map_err(serde::de::Error::custom)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl<'a, V: VarULE + ?Sized> databake::Bake for VarZeroCow<'a, V> {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        env.insert("zerovec");
-        let bytes = self.as_bytes().bake(env);
-        databake::quote! {
-            // Safety: Known to come from a valid V since self.as_bytes() is always a valid V
-            unsafe {
-                zerovec::VarZeroCow::from_bytes_unchecked(#bytes)
-            }
-        }
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
 impl<'a, V: VarULE + ?Sized> databake::BakeSize for VarZeroCow<'a, V> {
-    fn borrows_size(&self) -> usize {
-        self.as_bytes().len()
-    }
+    fn borrows_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl<'a, V: VarULE + ?Sized> ZeroFrom<'a, V> for VarZeroCow<'a, V> {
     #[inline]
-    fn zero_from(other: &'a V) -> Self {
-        Self::new_borrowed(other)
-    }
+    fn zero_from(other: &'a V) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, 'b, V: VarULE + ?Sized> ZeroFrom<'a, VarZeroCow<'b, V>> for VarZeroCow<'a, V> {
     #[inline]
-    fn zero_from(other: &'a VarZeroCow<'b, V>) -> Self {
-        Self::new_borrowed(other)
-    }
+    fn zero_from(other: &'a VarZeroCow<'b, V>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

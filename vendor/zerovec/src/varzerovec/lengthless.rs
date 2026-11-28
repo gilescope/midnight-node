@@ -27,24 +27,24 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroLengthlessSlice<T, F> {
     ///
     /// Safety: `len` must be the length associated with this value
     #[inline]
-    pub(crate) unsafe fn as_components<'a>(&'a self, len: u32) -> VarZeroVecComponents<'a, T, F> {
-        unsafe {
-            // safety: VarZeroSlice is guaranteed to parse here
-            VarZeroVecComponents::from_bytes_unchecked_with_length(len, &self.entire_slice)
-        }
-    }
+    pub(crate) unsafe fn as_components<'a>(&'a self, len: u32) -> VarZeroVecComponents<'a, T, F> { unreachable!() 
+
+
+
+
+}
 
     /// Parse a [`VarZeroLengthlessSlice`] from a slice of the appropriate format
     ///
     /// Slices of the right format can be obtained via [`VarZeroSlice::as_bytes()`]
-    pub fn parse_bytes<'a>(len: u32, slice: &'a [u8]) -> Result<&'a Self, UleError> {
-        let _ = VarZeroVecComponents::<T, F>::parse_bytes_with_length(len, slice)
-            .map_err(|_| UleError::parse::<Self>())?;
-        unsafe {
-            // Safety: We just verified that it is of the correct format.
-            Ok(Self::from_bytes_unchecked(slice))
-        }
-    }
+    pub fn parse_bytes<'a>(len: u32, slice: &'a [u8]) -> Result<&'a Self, UleError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Uses a `&[u8]` buffer as a `VarZeroLengthlessSlice<T>` without any verification.
     ///
@@ -67,10 +67,10 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroLengthlessSlice<T, F> {
     /// be valid to be passed to `from_bytes_unchecked_with_length`
     ///
     /// The length associated with this value will be the length associated with the original slice.
-    pub(crate) unsafe fn from_bytes_unchecked_mut(bytes: &mut [u8]) -> &mut Self {
-        // self is really just a wrapper around a byte slice
-        &mut *(bytes as *mut [u8] as *mut VarZeroLengthlessSlice<T, F>)
-    }
+    pub(crate) unsafe fn from_bytes_unchecked_mut(bytes: &mut [u8]) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Get one of this slice's elements
     ///
@@ -78,9 +78,9 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroLengthlessSlice<T, F> {
     ///
     /// `index` must be in range, and `len` must be the length associated with this
     /// instance of [`VarZeroLengthlessSlice`].
-    pub(crate) unsafe fn get_unchecked(&self, len: u32, idx: usize) -> &T {
-        self.as_components(len).get_unchecked(idx)
-    }
+    pub(crate) unsafe fn get_unchecked(&self, len: u32, idx: usize) -> &T { unreachable!() 
+
+}
 
     /// Get a reference to the entire encoded backing buffer of this slice
     ///
@@ -102,14 +102,14 @@ impl<T: VarULE + ?Sized, F: VarZeroVecFormat> VarZeroLengthlessSlice<T, F> {
     /// # Panics
     ///
     ///  Panics when idx is not in bounds for this slice
-    pub(crate) unsafe fn get_bytes_at_mut(&mut self, len: u32, idx: usize) -> &mut [u8] {
-        let components = self.as_components(len);
-        let range = components.get_things_range(idx);
-        let offset = components.get_indices_size();
+    pub(crate) unsafe fn get_bytes_at_mut(&mut self, len: u32, idx: usize) -> &mut [u8] { unreachable!() 
 
-        // get_indices_size() returns the start of the things slice, and get_things_range()
-        // returns a range in-bounds of the things slice
-        #[expect(clippy::indexing_slicing)]
-        &mut self.entire_slice[offset..][range]
-    }
+
+
+
+
+
+
+
+}
 }

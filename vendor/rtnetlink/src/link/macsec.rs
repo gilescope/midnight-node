@@ -39,89 +39,89 @@ pub struct LinkMacSec;
 
 impl LinkMacSec {
     /// Wrapper of `LinkMessageBuilder::<LinkMacSec>::new().link().mode()`
-    pub fn new(name: &str, base_iface_index: u32) -> LinkMessageBuilder<Self> {
-        LinkMessageBuilder::<LinkMacSec>::new(name).link(base_iface_index)
-    }
+    pub fn new(name: &str, base_iface_index: u32) -> LinkMessageBuilder<Self> { unreachable!() 
+
+}
 }
 
 impl LinkMessageBuilder<LinkMacSec> {
     /// Create [LinkMessageBuilder] for MACSEC
-    pub fn new(name: &str) -> Self {
-        LinkMessageBuilder::<LinkMacSec>::new_with_info_kind(InfoKind::MacSec)
-            .name(name.to_string())
-    }
+    pub fn new(name: &str) -> Self { unreachable!() 
 
-    pub fn append_info_data(mut self, info: InfoMacSec) -> Self {
-        if let InfoData::MacSec(infos) = self
-            .info_data
-            .get_or_insert_with(|| InfoData::MacSec(Vec::new()))
-        {
-            infos.push(info);
-        }
-        self
-    }
 
-    pub fn sci(self, sci: u64) -> Self {
-        self.append_info_data(InfoMacSec::Sci(sci))
-    }
+}
 
-    pub fn port(self, port: u16) -> Self {
-        self.append_info_data(InfoMacSec::Port(port))
-    }
+    pub fn append_info_data(mut self, info: InfoMacSec) -> Self { unreachable!() 
 
-    pub fn icv_len(self, icv_len: u8) -> Self {
-        self.append_info_data(InfoMacSec::IcvLen(icv_len))
-    }
 
-    pub fn cipher_suite(self, cipher_suite: MacSecCipherId) -> Self {
-        self.append_info_data(InfoMacSec::CipherSuite(cipher_suite))
-    }
 
-    pub fn window(self, window: u32) -> Self {
-        self.append_info_data(InfoMacSec::Window(window))
-    }
 
-    pub fn encoding_sa(self, encoding_sa: u8) -> Self {
-        self.append_info_data(InfoMacSec::EncodingSa(encoding_sa))
-    }
 
-    pub fn encrypt(self, encrypt: bool) -> Self {
-        self.append_info_data(InfoMacSec::Encrypt(if encrypt { 1 } else { 0 }))
-    }
 
-    pub fn protect(self, protect: bool) -> Self {
-        self.append_info_data(InfoMacSec::Protect(if protect { 1 } else { 0 }))
-    }
 
-    pub fn inc_sci(self, inc_sci: bool) -> Self {
-        self.append_info_data(InfoMacSec::IncSci(if inc_sci { 1 } else { 0 }))
-    }
+}
 
-    pub fn es(self, es: bool) -> Self {
-        self.append_info_data(InfoMacSec::Es(if es { 1 } else { 0 }))
-    }
+    pub fn sci(self, sci: u64) -> Self { unreachable!() 
 
-    pub fn scb(self, scb: bool) -> Self {
-        self.append_info_data(InfoMacSec::Scb(if scb { 1 } else { 0 }))
-    }
+}
 
-    pub fn replay_protect(self, replay_protect: bool) -> Self {
-        self.append_info_data(InfoMacSec::ReplayProtect(if replay_protect {
-            1
-        } else {
-            0
-        }))
-    }
+    pub fn port(self, port: u16) -> Self { unreachable!() 
 
-    pub fn validation(self, validation: MacSecValidate) -> Self {
-        self.append_info_data(InfoMacSec::Validation(validation))
-    }
+}
 
-    pub fn offload(self, offload: MacSecOffload) -> Self {
-        self.append_info_data(InfoMacSec::Offload(offload))
-    }
+    pub fn icv_len(self, icv_len: u8) -> Self { unreachable!() 
 
-    pub fn other(self, other: DefaultNla) -> Self {
-        self.append_info_data(InfoMacSec::Other(other))
-    }
+}
+
+    pub fn cipher_suite(self, cipher_suite: MacSecCipherId) -> Self { unreachable!() 
+
+}
+
+    pub fn window(self, window: u32) -> Self { unreachable!() 
+
+}
+
+    pub fn encoding_sa(self, encoding_sa: u8) -> Self { unreachable!() 
+
+}
+
+    pub fn encrypt(self, encrypt: bool) -> Self { unreachable!() 
+
+}
+
+    pub fn protect(self, protect: bool) -> Self { unreachable!() 
+
+}
+
+    pub fn inc_sci(self, inc_sci: bool) -> Self { unreachable!() 
+
+}
+
+    pub fn es(self, es: bool) -> Self { unreachable!() 
+
+}
+
+    pub fn scb(self, scb: bool) -> Self { unreachable!() 
+
+}
+
+    pub fn replay_protect(self, replay_protect: bool) -> Self { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn validation(self, validation: MacSecValidate) -> Self { unreachable!() 
+
+}
+
+    pub fn offload(self, offload: MacSecOffload) -> Self { unreachable!() 
+
+}
+
+    pub fn other(self, other: DefaultNla) -> Self { unreachable!() 
+
+}
 }

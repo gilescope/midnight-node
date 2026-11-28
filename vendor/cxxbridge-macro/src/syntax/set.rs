@@ -46,9 +46,9 @@ mod ordered {
     impl<'s, 'a, T> IntoIterator for &'s OrderedSet<&'a T> {
         type Item = &'a T;
         type IntoIter = Iter<'s, 'a, T>;
-        fn into_iter(self) -> Self::IntoIter {
-            self.iter()
-        }
+        fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
     }
 
     impl<'a, T> IntoIterator for OrderedSet<&'a T> {
@@ -94,9 +94,9 @@ mod unordered {
         where
             T: Borrow<Q>,
             Q: ?Sized + Hash + Eq,
-        {
-            self.0.get(value)
-        }
+        { unreachable!() 
+
+}
 
         pub(crate) fn retain(&mut self, f: impl FnMut(&T) -> bool) {
             self.0.retain(f);
@@ -120,16 +120,16 @@ impl<'s, 'a, T> Iterator for Iter<'s, 'a, T> {
         self.0.next().copied()
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.0.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T> Debug for OrderedSet<&T>
 where
     T: Debug,
 {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        formatter.debug_set().entries(self).finish()
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

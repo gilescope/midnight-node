@@ -51,14 +51,14 @@ pub(crate) struct Evaluated<S: SelfEmulation> {
 pub(crate) fn read_permuted_commitments<S: SelfEmulation>(
     layouter: &mut impl Layouter<S::F>,
     transcript_gadget: &mut TranscriptGadget<S>,
-) -> Result<PermutationCommitments<S>, Error> {
-    let permuted_input_commitment = transcript_gadget.read_point(layouter)?;
-    let permuted_table_commitment = transcript_gadget.read_point(layouter)?;
+) -> Result<PermutationCommitments<S>, Error> { unreachable!() 
 
-    Ok(PermutationCommitments {
-        permuted_input_commitment,
-        permuted_table_commitment,
-    })
+
+
+
+
+
+
 }
 
 impl<S: SelfEmulation> PermutationCommitments<S> {
@@ -66,14 +66,14 @@ impl<S: SelfEmulation> PermutationCommitments<S> {
         self,
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Committed<S>, Error> {
-        let product_commitment = transcript_gadget.read_point(layouter)?;
+    ) -> Result<Committed<S>, Error> { unreachable!() 
 
-        Ok(Committed {
-            permuted: self,
-            product_commitment,
-        })
-    }
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> Committed<S> {
@@ -81,22 +81,22 @@ impl<S: SelfEmulation> Committed<S> {
         self,
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Evaluated<S>, Error> {
-        let product_eval = transcript_gadget.read_scalar(layouter)?;
-        let product_next_eval = transcript_gadget.read_scalar(layouter)?;
-        let permuted_input_eval = transcript_gadget.read_scalar(layouter)?;
-        let permuted_input_inv_eval = transcript_gadget.read_scalar(layouter)?;
-        let permuted_table_eval = transcript_gadget.read_scalar(layouter)?;
+    ) -> Result<Evaluated<S>, Error> { unreachable!() 
 
-        Ok(Evaluated {
-            committed: self,
-            product_eval,
-            product_next_eval,
-            permuted_input_eval,
-            permuted_input_inv_eval,
-            permuted_table_eval,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // "expressions" is implemented in `expressions/lookup.rs`
@@ -108,38 +108,38 @@ impl<S: SelfEmulation> Evaluated<S> {
         x: &AssignedNative<S::F>,          // evaluation point x
         x_next: &AssignedNative<S::F>,     // x * \omega
         x_prev: &AssignedNative<S::F>,     // x * \omega^(-1)
-    ) -> Vec<VerifierQuery<S>> {
-        vec![
-            VerifierQuery::new(
-                one,
-                x,
-                &self.committed.product_commitment,
-                &self.product_eval,
-            ),
-            VerifierQuery::new(
-                one,
-                x,
-                &self.committed.permuted.permuted_input_commitment,
-                &self.permuted_input_eval,
-            ),
-            VerifierQuery::new(
-                one,
-                x,
-                &self.committed.permuted.permuted_table_commitment,
-                &self.permuted_table_eval,
-            ),
-            VerifierQuery::new(
-                one,
-                x_prev,
-                &self.committed.permuted.permuted_input_commitment,
-                &self.permuted_input_inv_eval,
-            ),
-            VerifierQuery::new(
-                one,
-                x_next,
-                &self.committed.product_commitment,
-                &self.product_next_eval,
-            ),
-        ]
-    }
+    ) -> Vec<VerifierQuery<S>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

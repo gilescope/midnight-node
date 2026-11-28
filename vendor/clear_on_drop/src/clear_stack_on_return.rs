@@ -24,10 +24,10 @@ use crate::hide::{hide_mem, hide_ptr};
 pub fn clear_stack_on_return<F, R>(pages: usize, mut f: F) -> R
 where
     F: FnMut() -> R,
-{
-    let _clear = ClearStackOnDrop { pages };
-    // Do not inline f to make sure clear_stack uses the same stack space.
-    hide_ptr::<&mut dyn FnMut() -> R>(&mut f)()
+{ unreachable!() 
+
+
+
 }
 
 /// Calls a closure and overwrites its stack on return.
@@ -47,9 +47,9 @@ where
 pub fn clear_stack_on_return_fnonce<F, R>(pages: usize, f: F) -> R
 where
     F: FnOnce() -> R,
-{
-    let mut f = FnOption::new(f);
-    clear_stack_on_return(pages, || f.call_mut()).unwrap()
+{ unreachable!() 
+
+
 }
 
 struct ClearStackOnDrop {
@@ -58,21 +58,21 @@ struct ClearStackOnDrop {
 
 impl Drop for ClearStackOnDrop {
     #[inline]
-    fn drop(&mut self) {
-        // Do not inline clear_stack.
-        hide_ptr::<fn(usize)>(clear_stack)(self.pages);
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }
 
 /// Overwrites a few pages of stack.
 ///
 /// This function will overwrite `pages` 4096-byte blocks of the stack
 /// with zeros.
-pub fn clear_stack(pages: usize) {
-    if pages > 0 {
-        let mut buf = [0u8; 4096];
-        hide_mem(&mut buf); // prevent moving after recursive call
-        clear_stack(pages - 1);
-        hide_mem(&mut buf); // prevent reuse of stack space for call
-    }
+pub fn clear_stack(pages: usize) { unreachable!() 
+
+
+
+
+
+
 }

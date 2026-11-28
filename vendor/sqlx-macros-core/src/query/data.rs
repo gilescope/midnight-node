@@ -45,15 +45,15 @@ impl<DB> Default for SerializeDbName<DB> {
 }
 
 impl<DB: Database> Debug for SerializeDbName<DB> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("SerializeDbName").field(&DB::NAME).finish()
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<DB: Database> Display for SerializeDbName<DB> {
-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.pad(DB::NAME)
-    }
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<DB: Database> Serialize for SerializeDbName<DB> {

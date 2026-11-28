@@ -160,9 +160,9 @@ impl<
         ctx: &'rc Context,
         rc: &mut RenderContext<'reg, 'rc>,
         out: &mut dyn Output,
-    ) -> HelperResult {
-        (*self)(h, r, ctx, rc, out)
-    }
+    ) -> HelperResult { unreachable!() 
+
+}
 }
 
 mod block_util;

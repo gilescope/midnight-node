@@ -22,14 +22,14 @@ pin_project! {
 }
 
 impl<St, B, F> FoldFuture<St, B, F> {
-    pub(super) fn new(stream: St, init: B, f: F) -> Self {
-        Self {
-            stream,
-            acc: Some(init),
-            f,
-            _pin: PhantomPinned,
-        }
-    }
+    pub(super) fn new(stream: St, init: B, f: F) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<St, B, F> Future for FoldFuture<St, B, F>
@@ -39,19 +39,19 @@ where
 {
     type Output = B;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        let mut me = self.project();
-        loop {
-            let next = ready!(me.stream.as_mut().poll_next(cx));
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
 
-            match next {
-                Some(v) => {
-                    let old = me.acc.take().unwrap();
-                    let new = (me.f)(old, v);
-                    *me.acc = Some(new);
-                }
-                None => return Poll::Ready(me.acc.take().unwrap()),
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

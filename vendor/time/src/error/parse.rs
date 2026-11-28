@@ -40,14 +40,14 @@ impl fmt::Display for Parse {
 
 impl core::error::Error for Parse {
     #[inline]
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            Self::TryFromParsed(err) => Some(err),
-            Self::ParseFromDescription(err) => Some(err),
-            #[allow(deprecated)]
-            Self::UnexpectedTrailingCharacters { never } => match *never {},
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<TryFromParsed> for Parse {
@@ -61,12 +61,12 @@ impl TryFrom<Parse> for TryFromParsed {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: Parse) -> Result<Self, Self::Error> {
-        match err {
-            Parse::TryFromParsed(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: Parse) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<ParseFromDescription> for Parse {
@@ -80,37 +80,37 @@ impl TryFrom<Parse> for ParseFromDescription {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: Parse) -> Result<Self, Self::Error> {
-        match err {
-            Parse::ParseFromDescription(err) => Ok(err),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: Parse) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Parse> for crate::Error {
     #[inline]
-    fn from(err: Parse) -> Self {
-        match err {
-            Parse::TryFromParsed(err) => Self::TryFromParsed(err),
-            Parse::ParseFromDescription(err) => Self::ParseFromDescription(err),
-            #[allow(deprecated)]
-            Parse::UnexpectedTrailingCharacters { never } => match never {},
-        }
-    }
+    fn from(err: Parse) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl TryFrom<crate::Error> for Parse {
     type Error = error::DifferentVariant;
 
     #[inline]
-    fn try_from(err: crate::Error) -> Result<Self, Self::Error> {
-        match err {
-            crate::Error::ParseFromDescription(err) => Ok(Self::ParseFromDescription(err)),
-            #[allow(deprecated)]
-            crate::Error::UnexpectedTrailingCharacters { never } => match never {},
-            crate::Error::TryFromParsed(err) => Ok(Self::TryFromParsed(err)),
-            _ => Err(error::DifferentVariant),
-        }
-    }
+    fn try_from(err: crate::Error) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }

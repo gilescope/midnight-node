@@ -12,13 +12,13 @@ impl<K: Eq, V> VecMap<K, V> {
         VecMap(Vec::new())
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    pub fn clear(&mut self) {
-        self.0.clear();
-    }
+}
+
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 
     fn find(&self, key: &K) -> Option<usize> {
         for (i, (k, _)) in self.0.iter().enumerate() {

@@ -171,11 +171,11 @@ impl<St: BuilderState> ConfigBuilder<St> {
     where
         S: AsRef<str>,
         T: Into<Value>,
-    {
-        self.overrides
-            .insert(Expression::from_str(key.as_ref())?, value.into());
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Sets an override if value is Some(_)
     ///
@@ -189,13 +189,13 @@ impl<St: BuilderState> ConfigBuilder<St> {
     where
         S: AsRef<str>,
         T: Into<Value>,
-    {
-        if let Some(value) = value {
-            self.overrides
-                .insert(Expression::from_str(key.as_ref())?, value.into());
-        }
-        Ok(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl ConfigBuilder<DefaultState> {
@@ -219,22 +219,22 @@ impl ConfigBuilder<DefaultState> {
     pub fn add_async_source<T>(self, source: T) -> ConfigBuilder<AsyncState>
     where
         T: AsyncSource + Send + Sync + 'static,
-    {
-        let async_state = ConfigBuilder {
-            state: AsyncState {
-                sources: self
-                    .state
-                    .sources
-                    .into_iter()
-                    .map(SourceType::Sync)
-                    .collect(),
-            },
-            defaults: self.defaults,
-            overrides: self.overrides,
-        };
+    { unreachable!() 
 
-        async_state.add_async_source(source)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Reads all registered [`Source`]s.
     ///
@@ -256,13 +256,13 @@ impl ConfigBuilder<DefaultState> {
     /// # Errors
     /// If source collection fails, be it technical reasons or related to inability to read data as `Config` for different reasons,
     /// this method returns error.
-    pub fn build_cloned(&self) -> Result<Config> {
-        Self::build_internal(
-            self.defaults.clone(),
-            self.overrides.clone(),
-            &self.state.sources,
-        )
-    }
+    pub fn build_cloned(&self) -> Result<Config> { unreachable!() 
+
+
+
+
+
+}
 
     fn build_internal(
         defaults: Map<Expression, Value>,
@@ -297,10 +297,10 @@ impl ConfigBuilder<AsyncState> {
     pub fn add_source<T>(mut self, source: T) -> Self
     where
         T: Source + Send + Sync + 'static,
-    {
-        self.state.sources.push(SourceType::Sync(Box::new(source)));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Registers new [`AsyncSource`] in this builder.
     ///
@@ -309,10 +309,10 @@ impl ConfigBuilder<AsyncState> {
     pub fn add_async_source<T>(mut self, source: T) -> Self
     where
         T: AsyncSource + Send + Sync + 'static,
-    {
-        self.state.sources.push(SourceType::Async(Box::new(source)));
-        self
-    }
+    { unreachable!() 
+
+
+}
 
     /// Reads all registered defaults, [`Source`]s, [`AsyncSource`]s and overrides.
     ///
@@ -322,9 +322,9 @@ impl ConfigBuilder<AsyncState> {
     /// # Errors
     /// If source collection fails, be it technical reasons or related to inability to read data as `Config` for different reasons,
     /// this method returns error.
-    pub async fn build(self) -> Result<Config> {
-        Self::build_internal(self.defaults, self.overrides, &self.state.sources).await
-    }
+    pub async fn build(self) -> Result<Config> { unreachable!() 
+
+}
 
     /// Reads all registered defaults, [`Source`]s, [`AsyncSource`]s and overrides.
     ///
@@ -334,40 +334,40 @@ impl ConfigBuilder<AsyncState> {
     /// # Errors
     /// If source collection fails, be it technical reasons or related to inability to read data as `Config` for different reasons,
     /// this method returns error.
-    pub async fn build_cloned(&self) -> Result<Config> {
-        Self::build_internal(
-            self.defaults.clone(),
-            self.overrides.clone(),
-            &self.state.sources,
-        )
-        .await
-    }
+    pub async fn build_cloned(&self) -> Result<Config> { unreachable!() 
+
+
+
+
+
+
+}
 
     async fn build_internal(
         defaults: Map<Expression, Value>,
         overrides: Map<Expression, Value>,
         sources: &[SourceType],
-    ) -> Result<Config> {
-        let mut cache: Value = Map::<String, Value>::new().into();
+    ) -> Result<Config> { unreachable!() 
 
-        // Add defaults
-        for (key, val) in defaults {
-            key.set(&mut cache, val);
-        }
 
-        for source in sources.iter() {
-            match source {
-                SourceType::Sync(source) => source.collect_to(&mut cache)?,
-                #[cfg(feature = "async")]
-                SourceType::Async(source) => source.collect_to(&mut cache).await?,
-            }
-        }
 
-        // Add overrides
-        for (key, val) in overrides {
-            key.set(&mut cache, val);
-        }
 
-        Ok(Config::new(cache))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

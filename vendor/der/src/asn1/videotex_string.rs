@@ -31,19 +31,19 @@ impl<'a> VideotexStringRef<'a> {
     pub fn new<T>(input: &'a T) -> Result<Self>
     where
         T: AsRef<[u8]> + ?Sized,
-    {
-        let input = input.as_ref();
+    { unreachable!() 
 
-        // Validate all characters are within VideotexString's allowed set
-        // FIXME: treat as if it were IA5String
-        if input.iter().any(|&c| c > 0x7F) {
-            return Err(Self::TAG.value_error().into());
-        }
 
-        StringRef::from_bytes(input)
-            .map(|inner| Self { inner })
-            .map_err(|_| Self::TAG.value_error().into())
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_string_type!(VideotexStringRef<'a>, 'a);
@@ -51,9 +51,9 @@ impl_string_type!(VideotexStringRef<'a>, 'a);
 impl<'a> Deref for VideotexStringRef<'a> {
     type Target = StringRef;
 
-    fn deref(&self) -> &Self::Target {
-        self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl FixedTag for VideotexStringRef<'_> {
@@ -61,27 +61,27 @@ impl FixedTag for VideotexStringRef<'_> {
 }
 
 impl<'a> From<&VideotexStringRef<'a>> for VideotexStringRef<'a> {
-    fn from(value: &VideotexStringRef<'a>) -> VideotexStringRef<'a> {
-        *value
-    }
+    fn from(value: &VideotexStringRef<'a>) -> VideotexStringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<VideotexStringRef<'a>> for AnyRef<'a> {
-    fn from(videotex_string: VideotexStringRef<'a>) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::VideotexString, videotex_string.inner.as_ref())
-    }
+    fn from(videotex_string: VideotexStringRef<'a>) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<VideotexStringRef<'a>> for &'a [u8] {
-    fn from(videotex_string: VideotexStringRef<'a>) -> &'a [u8] {
-        videotex_string.inner.as_bytes()
-    }
+    fn from(videotex_string: VideotexStringRef<'a>) -> &'a [u8] { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for VideotexStringRef<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "VideotexString({:?})", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -31,17 +31,17 @@ pin_project! {
 }
 
 impl<F> ResponseFuture<F> {
-    pub(crate) fn called(fut: F) -> Self {
-        ResponseFuture {
-            state: ResponseState::Called { fut },
-        }
-    }
+    pub(crate) fn called(fut: F) -> Self { unreachable!() 
 
-    pub(crate) fn overloaded() -> Self {
-        ResponseFuture {
-            state: ResponseState::Overloaded,
-        }
-    }
+
+
+}
+
+    pub(crate) fn overloaded() -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<F, T, E> Future for ResponseFuture<F>
@@ -51,12 +51,12 @@ where
 {
     type Output = Result<T, crate::BoxError>;
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        match self.project().state.project() {
-            ResponseStateProj::Called { fut } => fut.poll(cx).map_err(Into::into),
-            ResponseStateProj::Overloaded => Poll::Ready(Err(Overloaded::new().into())),
-        }
-    }
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<F> fmt::Debug for ResponseFuture<F>
@@ -64,7 +64,7 @@ where
     // bounds for future-proofing...
     F: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("ResponseFuture")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

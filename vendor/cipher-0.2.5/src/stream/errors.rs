@@ -5,9 +5,9 @@ use core::fmt;
 pub struct LoopError;
 
 impl fmt::Display for LoopError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Loop Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -19,9 +19,9 @@ impl std::error::Error for LoopError {}
 pub struct InvalidKeyNonceLength;
 
 impl fmt::Display for InvalidKeyNonceLength {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Loop Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -33,15 +33,15 @@ impl std::error::Error for InvalidKeyNonceLength {}
 pub struct OverflowError;
 
 impl fmt::Display for OverflowError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        f.write_str("Overflow Error")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl From<OverflowError> for LoopError {
-    fn from(_: OverflowError) -> LoopError {
-        LoopError
-    }
+    fn from(_: OverflowError) -> LoopError { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]

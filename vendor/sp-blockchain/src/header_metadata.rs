@@ -156,9 +156,9 @@ pub struct HashAndNumber<Block: BlockT> {
 impl<Block: BlockT> Eq for HashAndNumber<Block> {}
 
 impl<Block: BlockT> PartialEq for HashAndNumber<Block> {
-	fn eq(&self, other: &Self) -> bool {
-		self.number.eq(&other.number) && self.hash.eq(&other.hash)
-	}
+	fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> Ord for HashAndNumber<Block> {
@@ -226,10 +226,10 @@ impl<Block: BlockT> TreeRoute<Block> {
 	}
 
 	/// Convert into all retracted blocks in reverse order (towards common ancestor).
-	pub fn into_retracted(mut self) -> Vec<HashAndNumber<Block>> {
-		self.route.truncate(self.pivot);
-		self.route
-	}
+	pub fn into_retracted(mut self) -> Vec<HashAndNumber<Block>> { unreachable!() 
+
+
+}
 
 	/// Get the common ancestor block. This might be one of the two blocks of the
 	/// route.

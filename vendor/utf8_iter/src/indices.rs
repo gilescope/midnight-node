@@ -32,44 +32,44 @@ impl<'a> Iterator for Utf8CharIndices<'a> {
     type Item = (usize, char);
 
     #[inline]
-    fn next(&mut self) -> Option<(usize, char)> {
-        let pre_len = self.as_slice().len();
-        match self.iter.next() {
-            None => None,
-            Some(ch) => {
-                let index = self.front_offset;
-                let len = self.as_slice().len();
-                self.front_offset += pre_len - len;
-                Some((index, ch))
-            }
-        }
-    }
+    fn next(&mut self) -> Option<(usize, char)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn count(self) -> usize {
-        self.iter.count()
-    }
+    fn count(self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.iter.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 
     #[inline]
-    fn last(mut self) -> Option<(usize, char)> {
-        // No need to go through the entire string.
-        self.next_back()
-    }
+    fn last(mut self) -> Option<(usize, char)> { unreachable!() 
+
+
+}
 }
 
 impl<'a> DoubleEndedIterator for Utf8CharIndices<'a> {
     #[inline]
-    fn next_back(&mut self) -> Option<(usize, char)> {
-        self.iter.next_back().map(|ch| {
-            let index = self.front_offset + self.as_slice().len();
-            (index, ch)
-        })
-    }
+    fn next_back(&mut self) -> Option<(usize, char)> { unreachable!() 
+
+
+
+
+}
 }
 
 impl FusedIterator for Utf8CharIndices<'_> {}
@@ -90,9 +90,9 @@ impl<'a> Utf8CharIndices<'a> {
     /// iterator can continue to be used while this exists.
     #[must_use]
     #[inline]
-    pub fn as_slice(&self) -> &'a [u8] {
-        self.iter.as_slice()
-    }
+    pub fn as_slice(&self) -> &'a [u8] { unreachable!() 
+
+}
 
     /// Returns the byte position of the next character, or the length
     /// of the underlying string if there are no more characters.
@@ -114,7 +114,7 @@ impl<'a> Utf8CharIndices<'a> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn offset(&self) -> usize {
-        self.front_offset
-    }
+    pub fn offset(&self) -> usize { unreachable!() 
+
+}
 }

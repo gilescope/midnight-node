@@ -153,9 +153,9 @@ pub trait JsonSchema {
     /// but two types that produce identical schemas should *ideally* have the same `schema_id()`.
     ///
     /// The default implementation returns the same value as `schema_name()`.
-    fn schema_id() -> Cow<'static, str> {
-        Cow::Owned(Self::schema_name())
-    }
+    fn schema_id() -> Cow<'static, str> { unreachable!() 
+
+}
 
     /// Generates a JSON Schema for this type.
     ///
@@ -167,9 +167,9 @@ pub trait JsonSchema {
 
     // TODO document and bring into public API?
     #[doc(hidden)]
-    fn _schemars_private_non_optional_json_schema(generator: &mut r#gen::SchemaGenerator) -> Schema {
-        Self::json_schema(generator)
-    }
+    fn _schemars_private_non_optional_json_schema(generator: &mut r#gen::SchemaGenerator) -> Schema { unreachable!() 
+
+}
 
     // TODO document and bring into public API?
     #[doc(hidden)]

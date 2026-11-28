@@ -56,88 +56,88 @@ impl TcpIncoming {
     ///    .serve_with_incoming(tinc);
     /// # Ok(())
     /// # }
-    pub fn bind(addr: SocketAddr) -> std::io::Result<Self> {
-        let std_listener = StdTcpListener::bind(addr)?;
-        std_listener.set_nonblocking(true)?;
+    pub fn bind(addr: SocketAddr) -> std::io::Result<Self> { unreachable!() 
 
-        Ok(TcpListener::from_std(std_listener)?.into())
-    }
+
+
+
+}
 
     /// Sets the `TCP_NODELAY` option on the accepted connection.
-    pub fn with_nodelay(self, nodelay: Option<bool>) -> Self {
-        Self { nodelay, ..self }
-    }
+    pub fn with_nodelay(self, nodelay: Option<bool>) -> Self { unreachable!() 
+
+}
 
     /// Sets the `TCP_KEEPALIVE` option on the accepted connection.
-    pub fn with_keepalive(self, keepalive_time: Option<Duration>) -> Self {
-        Self {
-            keepalive_time,
-            keepalive: make_keepalive(
-                keepalive_time,
-                self.keepalive_interval,
-                self.keepalive_retries,
-            ),
-            ..self
-        }
-    }
+    pub fn with_keepalive(self, keepalive_time: Option<Duration>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the `TCP_KEEPINTVL` option on the accepted connection.
-    pub fn with_keepalive_interval(self, keepalive_interval: Option<Duration>) -> Self {
-        Self {
-            keepalive_interval,
-            keepalive: make_keepalive(
-                self.keepalive_time,
-                keepalive_interval,
-                self.keepalive_retries,
-            ),
-            ..self
-        }
-    }
+    pub fn with_keepalive_interval(self, keepalive_interval: Option<Duration>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Sets the `TCP_KEEPCNT` option on the accepted connection.
-    pub fn with_keepalive_retries(self, keepalive_retries: Option<u32>) -> Self {
-        Self {
-            keepalive_retries,
-            keepalive: make_keepalive(
-                self.keepalive_time,
-                self.keepalive_interval,
-                keepalive_retries,
-            ),
-            ..self
-        }
-    }
+    pub fn with_keepalive_retries(self, keepalive_retries: Option<u32>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns the local address that this tcp incoming is bound to.
-    pub fn local_addr(&self) -> std::io::Result<SocketAddr> {
-        self.inner.as_ref().local_addr()
-    }
+    pub fn local_addr(&self) -> std::io::Result<SocketAddr> { unreachable!() 
+
+}
 }
 
 impl From<TcpListener> for TcpIncoming {
-    fn from(listener: TcpListener) -> Self {
-        Self {
-            inner: TcpListenerStream::new(listener),
-            nodelay: None,
-            keepalive: None,
-            keepalive_time: None,
-            keepalive_interval: None,
-            keepalive_retries: None,
-        }
-    }
+    fn from(listener: TcpListener) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Stream for TcpIncoming {
     type Item = std::io::Result<TcpStream>;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let polled = Pin::new(&mut self.inner).poll_next(cx);
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        if let Poll::Ready(Some(Ok(stream))) = &polled {
-            set_accepted_socket_options(stream, self.nodelay, &self.keepalive);
-        }
 
-        polled
-    }
+
+
+
+
+
+}
 }
 
 // Consistent with hyper-0.14, this function does not return an error.
@@ -145,83 +145,83 @@ fn set_accepted_socket_options(
     stream: &TcpStream,
     nodelay: Option<bool>,
     keepalive: &Option<TcpKeepalive>,
-) {
-    if let Some(nodelay) = nodelay {
-        if let Err(e) = stream.set_nodelay(nodelay) {
-            warn!("error trying to set TCP_NODELAY: {e}");
-        }
-    }
+) { unreachable!() 
 
-    if let Some(keepalive) = keepalive {
-        let sock_ref = socket2::SockRef::from(&stream);
-        if let Err(e) = sock_ref.set_tcp_keepalive(keepalive) {
-            warn!("error trying to set TCP_KEEPALIVE: {e}");
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn make_keepalive(
     keepalive_time: Option<Duration>,
     keepalive_interval: Option<Duration>,
     keepalive_retries: Option<u32>,
-) -> Option<TcpKeepalive> {
-    let mut dirty = false;
-    let mut keepalive = TcpKeepalive::new();
-    if let Some(t) = keepalive_time {
-        keepalive = keepalive.with_time(t);
-        dirty = true;
-    }
+) -> Option<TcpKeepalive> { unreachable!() 
 
-    #[cfg(
-        // See https://docs.rs/socket2/0.5.8/src/socket2/lib.rs.html#511-525
-        any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "tvos",
-            target_os = "watchos",
-            target_os = "windows",
-        )
-    )]
-    if let Some(t) = keepalive_interval {
-        keepalive = keepalive.with_interval(t);
-        dirty = true;
-    }
 
-    #[cfg(
-        // See https://docs.rs/socket2/0.5.8/src/socket2/lib.rs.html#557-570
-        any(
-            target_os = "android",
-            target_os = "dragonfly",
-            target_os = "freebsd",
-            target_os = "fuchsia",
-            target_os = "illumos",
-            target_os = "ios",
-            target_os = "visionos",
-            target_os = "linux",
-            target_os = "macos",
-            target_os = "netbsd",
-            target_os = "tvos",
-            target_os = "watchos",
-        )
-    )]
-    if let Some(r) = keepalive_retries {
-        keepalive = keepalive.with_retries(r);
-        dirty = true;
-    }
 
-    // avoid clippy errors for targets that do not use these fields.
-    let _ = keepalive_retries;
-    let _ = keepalive_interval;
 
-    dirty.then_some(keepalive)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

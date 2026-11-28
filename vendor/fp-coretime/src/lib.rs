@@ -66,14 +66,14 @@ pub struct RegionId {
 	pub mask: CoreMask,
 }
 impl From<u128> for RegionId {
-	fn from(x: u128) -> Self {
-		Self { begin: (x >> 96) as u32, core: (x >> 80) as u16, mask: x.into() }
-	}
+	fn from(x: u128) -> Self { unreachable!() 
+
+}
 }
 impl From<RegionId> for u128 {
-	fn from(x: RegionId) -> Self {
-		((x.begin as u128) << 96) | ((x.core as u128) << 80) | u128::from(x.mask)
-	}
+	fn from(x: RegionId) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

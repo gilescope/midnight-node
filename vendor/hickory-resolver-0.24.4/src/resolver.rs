@@ -75,19 +75,19 @@ impl Resolver {
     /// # Returns
     ///
     /// A new `Resolver` or an error if there was an error with the configuration.
-    pub fn new(config: ResolverConfig, options: ResolverOpts) -> io::Result<Self> {
-        let mut builder = runtime::Builder::new_current_thread();
-        builder.enable_all();
+    pub fn new(config: ResolverConfig, options: ResolverOpts) -> io::Result<Self> { unreachable!() 
 
-        let runtime = builder.build()?;
-        let async_resolver =
-            AsyncResolver::new(config, options, TokioConnectionProvider::default());
 
-        Ok(Self {
-            runtime: Mutex::new(runtime),
-            async_resolver,
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a new Resolver with default config and default options.
     ///
@@ -97,9 +97,9 @@ impl Resolver {
     ///
     /// A new `Resolver` or an error if there was an error with the configuration.
     #[allow(clippy::should_implement_trait)]
-    pub fn default() -> io::Result<Self> {
-        Self::new(ResolverConfig::default(), ResolverOpts::default())
-    }
+    pub fn default() -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Constructs a new Resolver with the system configuration.
     ///
@@ -116,9 +116,9 @@ impl Resolver {
     }
 
     /// Flushes/Removes all entries from the cache
-    pub fn clear_cache(&self) {
-        self.async_resolver.clear_cache();
-    }
+    pub fn clear_cache(&self) { unreachable!() 
+
+}
 
     /// Generic lookup for any RecordType
     ///
@@ -128,10 +128,10 @@ impl Resolver {
     ///
     /// * `name` - name of the record to lookup, if name is not a valid domain name, an error will be returned
     /// * `record_type` - type of record to lookup
-    pub fn lookup<N: IntoName>(&self, name: N, record_type: RecordType) -> ResolveResult<Lookup> {
-        let lookup = self.async_resolver.lookup(name, record_type);
-        self.runtime.lock()?.block_on(lookup)
-    }
+    pub fn lookup<N: IntoName>(&self, name: N, record_type: RecordType) -> ResolveResult<Lookup> { unreachable!() 
+
+
+}
 
     /// Performs a dual-stack DNS lookup for the IP for the given hostname.
     ///
@@ -140,10 +140,10 @@ impl Resolver {
     /// # Arguments
     ///
     /// * `host` - string hostname, if this is an invalid hostname, an error will be returned.
-    pub fn lookup_ip<N: IntoName + TryParseIp>(&self, host: N) -> ResolveResult<LookupIp> {
-        let lookup = self.async_resolver.lookup_ip(host);
-        self.runtime.lock()?.block_on(lookup)
-    }
+    pub fn lookup_ip<N: IntoName + TryParseIp>(&self, host: N) -> ResolveResult<LookupIp> { unreachable!() 
+
+
+}
 
     lookup_fn!(reverse_lookup, lookup::ReverseLookup, IpAddr);
     lookup_fn!(ipv4_lookup, lookup::Ipv4Lookup);

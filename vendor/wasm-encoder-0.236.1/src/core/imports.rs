@@ -24,54 +24,54 @@ pub enum EntityType {
 }
 
 impl Encode for EntityType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        match self {
-            Self::Function(i) => {
-                sink.push(CORE_FUNCTION_SORT);
-                i.encode(sink);
-            }
-            Self::Table(t) => {
-                sink.push(CORE_TABLE_SORT);
-                t.encode(sink);
-            }
-            Self::Memory(t) => {
-                sink.push(CORE_MEMORY_SORT);
-                t.encode(sink);
-            }
-            Self::Global(t) => {
-                sink.push(CORE_GLOBAL_SORT);
-                t.encode(sink);
-            }
-            Self::Tag(t) => {
-                sink.push(CORE_TAG_SORT);
-                t.encode(sink);
-            }
-        }
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<TableType> for EntityType {
-    fn from(t: TableType) -> Self {
-        Self::Table(t)
-    }
+    fn from(t: TableType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<MemoryType> for EntityType {
-    fn from(t: MemoryType) -> Self {
-        Self::Memory(t)
-    }
+    fn from(t: MemoryType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<GlobalType> for EntityType {
-    fn from(t: GlobalType) -> Self {
-        Self::Global(t)
-    }
+    fn from(t: GlobalType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<TagType> for EntityType {
-    fn from(t: TagType) -> Self {
-        Self::Tag(t)
-    }
+    fn from(t: TagType) -> Self { unreachable!() 
+
+}
 }
 
 /// An encoder for the import section of WebAssembly modules.
@@ -107,38 +107,38 @@ pub struct ImportSection {
 
 impl ImportSection {
     /// Create a new import section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of imports in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define an import in the import section.
-    pub fn import(&mut self, module: &str, field: &str, ty: impl Into<EntityType>) -> &mut Self {
-        module.encode(&mut self.bytes);
-        field.encode(&mut self.bytes);
-        ty.into().encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn import(&mut self, module: &str, field: &str, ty: impl Into<EntityType>) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for ImportSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for ImportSection {
-    fn id(&self) -> u8 {
-        SectionId::Import.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }

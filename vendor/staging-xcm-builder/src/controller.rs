@@ -141,16 +141,16 @@ impl<Origin, RuntimeCall> ExecuteController<Origin, RuntimeCall> for () {
 		_origin: Origin,
 		_message: Box<VersionedXcm<RuntimeCall>>,
 		_max_weight: Weight,
-	) -> Result<Weight, DispatchErrorWithPostInfo> {
-		Err(DispatchError::Other("ExecuteController::execute not implemented")
-			.with_weight(Weight::zero()))
-	}
+	) -> Result<Weight, DispatchErrorWithPostInfo> { unreachable!() 
+
+
+}
 }
 
 impl ExecuteControllerWeightInfo for () {
-	fn execute() -> Weight {
-		Weight::zero()
-	}
+	fn execute() -> Weight { unreachable!() 
+
+}
 }
 
 impl<Origin> SendController<Origin> for () {
@@ -159,24 +159,24 @@ impl<Origin> SendController<Origin> for () {
 		_origin: Origin,
 		_dest: Box<VersionedLocation>,
 		_message: Box<VersionedXcm<()>>,
-	) -> Result<XcmHash, DispatchError> {
-		Ok(Default::default())
-	}
+	) -> Result<XcmHash, DispatchError> { unreachable!() 
+
+}
 }
 
 impl SendControllerWeightInfo for () {
-	fn send() -> Weight {
-		Weight::zero()
-	}
+	fn send() -> Weight { unreachable!() 
+
+}
 }
 
 impl QueryControllerWeightInfo for () {
-	fn query() -> Weight {
-		Weight::zero()
-	}
-	fn take_response() -> Weight {
-		Weight::zero()
-	}
+	fn query() -> Weight { unreachable!() 
+
+}
+	fn take_response() -> Weight { unreachable!() 
+
+}
 }
 
 impl<Origin, Timeout> QueryController<Origin, Timeout> for () {
@@ -186,7 +186,7 @@ impl<Origin, Timeout> QueryController<Origin, Timeout> for () {
 		_origin: Origin,
 		_timeout: Timeout,
 		_match_querier: VersionedLocation,
-	) -> Result<QueryId, DispatchError> {
-		Ok(Default::default())
-	}
+	) -> Result<QueryId, DispatchError> { unreachable!() 
+
+}
 }

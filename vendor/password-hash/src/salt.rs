@@ -102,91 +102,91 @@ impl<'a> Salt<'a> {
 
     /// Create a [`Salt`] from the given B64-encoded input string, validating
     /// [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
-    pub fn from_b64(input: &'a str) -> Result<Self> {
-        let length = input.as_bytes().len();
+    pub fn from_b64(input: &'a str) -> Result<Self> { unreachable!() 
 
-        if length < Self::MIN_LENGTH {
-            return Err(Error::SaltInvalid(InvalidValue::TooShort));
-        }
 
-        if length > Self::MAX_LENGTH {
-            return Err(Error::SaltInvalid(InvalidValue::TooLong));
-        }
 
-        // TODO(tarcieri): full B64 decoding check?
-        for char in input.chars() {
-            // From the PHC string format spec:
-            //
-            // > The salt consists in a sequence of characters in: `[a-zA-Z0-9/+.-]`
-            // > (lowercase letters, uppercase letters, digits, /, +, . and -).
-            if !matches!(char, 'a'..='z' | 'A'..='Z' | '0'..='9' | '/' | '+' | '.' | '-') {
-                return Err(Error::SaltInvalid(InvalidValue::InvalidChar(char)));
-            }
-        }
 
-        input.try_into().map(Self).map_err(|e| match e {
-            Error::ParamValueInvalid(value_err) => Error::SaltInvalid(value_err),
-            err => err,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Attempt to decode a B64-encoded [`Salt`] into bytes, writing the
     /// decoded output into the provided buffer, and returning a slice of the
     /// portion of the buffer containing the decoded result on success.
-    pub fn decode_b64<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> {
-        self.0.b64_decode(buf)
-    }
+    pub fn decode_b64<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
+
+}
 
     /// Borrow this value as a `str`.
-    pub fn as_str(&self) -> &'a str {
-        self.0.as_str()
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 
     /// Get the length of this value in ASCII characters.
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Create a [`Salt`] from the given B64-encoded input string, validating
     /// [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
     #[deprecated(since = "0.5.0", note = "use `from_b64` instead")]
-    pub fn new(input: &'a str) -> Result<Self> {
-        Self::from_b64(input)
-    }
+    pub fn new(input: &'a str) -> Result<Self> { unreachable!() 
+
+}
 
     /// Attempt to decode a B64-encoded [`Salt`] into bytes, writing the
     /// decoded output into the provided buffer, and returning a slice of the
     /// portion of the buffer containing the decoded result on success.
     #[deprecated(since = "0.5.0", note = "use `decode_b64` instead")]
-    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> {
-        self.decode_b64(buf)
-    }
+    pub fn b64_decode<'b>(&self, buf: &'b mut [u8]) -> Result<&'b [u8]> { unreachable!() 
+
+}
 }
 
 impl<'a> AsRef<str> for Salt<'a> {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Salt<'a> {
     type Error = Error;
 
-    fn try_from(input: &'a str) -> Result<Self> {
-        Self::from_b64(input)
-    }
+    fn try_from(input: &'a str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Display for Salt<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<'a> fmt::Debug for Salt<'a> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Salt({:?})", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// Owned stack-allocated equivalent of [`Salt`].
@@ -203,112 +203,112 @@ pub struct SaltString {
 impl SaltString {
     /// Generate a random B64-encoded [`SaltString`].
     #[cfg(feature = "rand_core")]
-    pub fn generate(mut rng: impl CryptoRngCore) -> Self {
-        let mut bytes = [0u8; Salt::RECOMMENDED_LENGTH];
-        rng.fill_bytes(&mut bytes);
-        Self::encode_b64(&bytes).expect(INVARIANT_VIOLATED_MSG)
-    }
+    pub fn generate(mut rng: impl CryptoRngCore) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new [`SaltString`] from the given B64-encoded input string,
     /// validating [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
-    pub fn from_b64(s: &str) -> Result<Self> {
-        // Assert `s` parses successfully as a `Salt`
-        Salt::from_b64(s)?;
+    pub fn from_b64(s: &str) -> Result<Self> { unreachable!() 
 
-        let len = s.as_bytes().len();
 
-        let mut bytes = [0u8; Salt::MAX_LENGTH];
-        bytes[..len].copy_from_slice(s.as_bytes());
 
-        Ok(SaltString {
-            chars: bytes,
-            length: len as u8, // `Salt::from_b64` check prevents overflow
-        })
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// Decode this [`SaltString`] from B64 into the provided output buffer.
-    pub fn decode_b64<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> {
-        self.as_salt().decode_b64(buf)
-    }
+    pub fn decode_b64<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> { unreachable!() 
+
+}
 
     /// Encode the given byte slice as B64 into a new [`SaltString`].
     ///
     /// Returns `Error` if the slice is too long.
-    pub fn encode_b64(input: &[u8]) -> Result<Self> {
-        let mut bytes = [0u8; Salt::MAX_LENGTH];
-        let length = Encoding::B64.encode(input, &mut bytes)?.len() as u8;
-        Ok(Self {
-            chars: bytes,
-            length,
-        })
-    }
+    pub fn encode_b64(input: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Borrow the contents of a [`SaltString`] as a [`Salt`].
-    pub fn as_salt(&self) -> Salt<'_> {
-        Salt::from_b64(self.as_str()).expect(INVARIANT_VIOLATED_MSG)
-    }
+    pub fn as_salt(&self) -> Salt<'_> { unreachable!() 
+
+}
 
     /// Borrow the contents of a [`SaltString`] as a `str`.
-    pub fn as_str(&self) -> &str {
-        str::from_utf8(&self.chars[..(self.length as usize)]).expect(INVARIANT_VIOLATED_MSG)
-    }
+    pub fn as_str(&self) -> &str { unreachable!() 
+
+}
 
     /// Get the length of this value in ASCII characters.
-    pub fn len(&self) -> usize {
-        self.as_str().len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Create a new [`SaltString`] from the given B64-encoded input string,
     /// validating [`Salt::MIN_LENGTH`] and [`Salt::MAX_LENGTH`] restrictions.
     #[deprecated(since = "0.5.0", note = "use `from_b64` instead")]
-    pub fn new(s: &str) -> Result<Self> {
-        Self::from_b64(s)
-    }
+    pub fn new(s: &str) -> Result<Self> { unreachable!() 
+
+}
 
     /// Decode this [`SaltString`] from B64 into the provided output buffer.
     #[deprecated(since = "0.5.0", note = "use `decode_b64` instead")]
-    pub fn b64_decode<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> {
-        self.decode_b64(buf)
-    }
+    pub fn b64_decode<'a>(&self, buf: &'a mut [u8]) -> Result<&'a [u8]> { unreachable!() 
+
+}
 
     /// Encode the given byte slice as B64 into a new [`SaltString`].
     ///
     /// Returns `Error` if the slice is too long.
     #[deprecated(since = "0.5.0", note = "use `encode_b64` instead")]
-    pub fn b64_encode(input: &[u8]) -> Result<Self> {
-        Self::encode_b64(input)
-    }
+    pub fn b64_encode(input: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for SaltString {
-    fn as_ref(&self) -> &str {
-        self.as_str()
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl PartialEq for SaltString {
-    fn eq(&self, other: &Self) -> bool {
-        // Ensure comparisons always honor the initialized portion of the buffer
-        self.as_ref().eq(other.as_ref())
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<'a> From<&'a SaltString> for Salt<'a> {
-    fn from(salt_string: &'a SaltString) -> Salt<'a> {
-        salt_string.as_salt()
-    }
+    fn from(salt_string: &'a SaltString) -> Salt<'a> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for SaltString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for SaltString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "SaltString({:?})", self.as_str())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -170,40 +170,40 @@ impl Lines {
         &self,
         probe_low: u64,
         probe_high: u64,
-    ) -> Result<LineLocationRangeIter<'_>, Error> {
-        // Find index for probe_low.
-        let seq_idx = self.sequences.binary_search_by(|sequence| {
-            if probe_low < sequence.start {
-                Ordering::Greater
-            } else if probe_low >= sequence.end {
-                Ordering::Less
-            } else {
-                Ordering::Equal
-            }
-        });
-        let seq_idx = match seq_idx {
-            Ok(x) => x,
-            Err(x) => x, // probe below sequence, but range could overlap
-        };
+    ) -> Result<LineLocationRangeIter<'_>, Error> { unreachable!() 
 
-        let row_idx = if let Some(seq) = self.sequences.get(seq_idx) {
-            let idx = seq.rows.binary_search_by(|row| row.address.cmp(&probe_low));
-            match idx {
-                Ok(x) => x,
-                Err(0) => 0, // probe below sequence, but range could overlap
-                Err(x) => x - 1,
-            }
-        } else {
-            0
-        };
 
-        Ok(LineLocationRangeIter {
-            lines: self,
-            seq_idx,
-            row_idx,
-            probe_high,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) struct LineLocationRangeIter<'ctx> {
@@ -216,41 +216,41 @@ pub(crate) struct LineLocationRangeIter<'ctx> {
 impl<'ctx> Iterator for LineLocationRangeIter<'ctx> {
     type Item = (u64, u64, Location<'ctx>);
 
-    fn next(&mut self) -> Option<(u64, u64, Location<'ctx>)> {
-        while let Some(seq) = self.lines.sequences.get(self.seq_idx) {
-            if seq.start >= self.probe_high {
-                break;
-            }
+    fn next(&mut self) -> Option<(u64, u64, Location<'ctx>)> { unreachable!() 
 
-            match seq.rows.get(self.row_idx) {
-                Some(row) => {
-                    if row.address >= self.probe_high {
-                        break;
-                    }
 
-                    let nextaddr = seq
-                        .rows
-                        .get(self.row_idx + 1)
-                        .map(|row| row.address)
-                        .unwrap_or(seq.end);
 
-                    let item = (
-                        row.address,
-                        nextaddr - row.address,
-                        self.lines.row_location(row),
-                    );
-                    self.row_idx += 1;
 
-                    return Some(item);
-                }
-                None => {
-                    self.seq_idx += 1;
-                    self.row_idx = 0;
-                }
-            }
-        }
-        None
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn render_file<R: gimli::Reader>(

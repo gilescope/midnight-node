@@ -103,8 +103,8 @@ pub fn tempdir() -> io::Result<TempDir> {
 ///
 /// [`TempDir`]: struct.TempDir.html
 /// [resource-leaking]: struct.TempDir.html#resource-leaking
-pub fn tempdir_in<P: AsRef<Path>>(dir: P) -> io::Result<TempDir> {
-    TempDir::new_in(dir)
+pub fn tempdir_in<P: AsRef<Path>>(dir: P) -> io::Result<TempDir> { unreachable!() 
+
 }
 
 /// A directory in the filesystem that is automatically deleted when
@@ -241,9 +241,9 @@ impl TempDir {
     /// writeln!(tmp_file, "Brian was here. Briefly.")?;
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn new_in<P: AsRef<Path>>(dir: P) -> io::Result<TempDir> {
-        Builder::new().tempdir_in(dir)
-    }
+    pub fn new_in<P: AsRef<Path>>(dir: P) -> io::Result<TempDir> { unreachable!() 
+
+}
 
     /// Attempts to make a temporary directory with the specified prefix inside of
     /// `env::temp_dir()`. The directory and everything inside it will be automatically
@@ -266,9 +266,9 @@ impl TempDir {
     /// assert!(tmp_name.starts_with("foo-"));
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn with_prefix<S: AsRef<OsStr>>(prefix: S) -> io::Result<TempDir> {
-        Builder::new().prefix(&prefix).tempdir()
-    }
+    pub fn with_prefix<S: AsRef<OsStr>>(prefix: S) -> io::Result<TempDir> { unreachable!() 
+
+}
 
     /// Attempts to make a temporary directory with the specified suffix inside of
     /// `env::temp_dir()`. The directory and everything inside it will be automatically
@@ -291,9 +291,9 @@ impl TempDir {
     /// assert!(tmp_name.ends_with("-foo"));
     /// # Ok::<(), std::io::Error>(())
     /// ```
-    pub fn with_suffix<S: AsRef<OsStr>>(suffix: S) -> io::Result<TempDir> {
-        Builder::new().suffix(&suffix).tempdir()
-    }
+    pub fn with_suffix<S: AsRef<OsStr>>(suffix: S) -> io::Result<TempDir> { unreachable!() 
+
+}
     /// Attempts to make a temporary directory with the specified prefix inside
     /// the specified directory. The directory and everything inside it will be
     /// automatically deleted once the returned `TempDir` is destroyed.
@@ -318,9 +318,9 @@ impl TempDir {
     pub fn with_suffix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
         suffix: S,
         dir: P,
-    ) -> io::Result<TempDir> {
-        Builder::new().suffix(&suffix).tempdir_in(dir)
-    }
+    ) -> io::Result<TempDir> { unreachable!() 
+
+}
 
     /// Attempts to make a temporary directory with the specified prefix inside
     /// the specified directory. The directory and everything inside it will be
@@ -346,9 +346,9 @@ impl TempDir {
     pub fn with_prefix_in<S: AsRef<OsStr>, P: AsRef<Path>>(
         prefix: S,
         dir: P,
-    ) -> io::Result<TempDir> {
-        Builder::new().prefix(&prefix).tempdir_in(dir)
-    }
+    ) -> io::Result<TempDir> { unreachable!() 
+
+}
 
     /// Accesses the [`Path`] to the temporary directory.
     ///
@@ -383,9 +383,9 @@ impl TempDir {
     /// Deprecated alias for [`TempDir::keep`].
     #[must_use]
     #[deprecated = "use TempDir::keep()"]
-    pub fn into_path(self) -> PathBuf {
-        self.keep()
-    }
+    pub fn into_path(self) -> PathBuf { unreachable!() 
+
+}
 
     /// Persist the temporary directory to disk, returning the [`PathBuf`] where it is located.
     ///
@@ -488,11 +488,11 @@ impl AsRef<Path> for TempDir {
 }
 
 impl fmt::Debug for TempDir {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("TempDir")
-            .field("path", &self.path())
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl Drop for TempDir {

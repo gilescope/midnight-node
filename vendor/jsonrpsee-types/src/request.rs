@@ -58,14 +58,14 @@ pub struct Request<'a> {
 
 impl<'a> Request<'a> {
 	/// Create a new [`Request`].
-	pub fn new(method: Cow<'a, str>, params: Option<&'a RawValue>, id: Id<'a>) -> Self {
-		Self { jsonrpc: TwoPointZero, id, method, params: params.map(Cow::Borrowed), extensions: Extensions::new() }
-	}
+	pub fn new(method: Cow<'a, str>, params: Option<&'a RawValue>, id: Id<'a>) -> Self { unreachable!() 
+
+}
 
 	/// Get the ID of the request.
-	pub fn id(&self) -> Id<'a> {
-		self.id.clone()
-	}
+	pub fn id(&self) -> Id<'a> { unreachable!() 
+
+}
 
 	/// Get the method name of the request.
 	pub fn method_name(&self) -> &str {
@@ -78,9 +78,9 @@ impl<'a> Request<'a> {
 	}
 
 	/// Returns a reference to the associated extensions.
-	pub fn extensions(&self) -> &Extensions {
-		&self.extensions
-	}
+	pub fn extensions(&self) -> &Extensions { unreachable!() 
+
+}
 
 	/// Returns a reference to the associated extensions.
 	pub fn extensions_mut(&mut self) -> &mut Extensions {
@@ -163,14 +163,14 @@ pub struct NotificationSer<'a> {
 
 impl<'a> NotificationSer<'a> {
 	/// Create a borrowed serializable JSON-RPC notification.
-	pub fn borrowed(method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self {
-		Self { jsonrpc: TwoPointZero, method: method.as_ref().into(), params: params.map(Cow::Borrowed) }
-	}
+	pub fn borrowed(method: &'a impl AsRef<str>, params: Option<&'a RawValue>) -> Self { unreachable!() 
+
+}
 
 	/// Create an owned serializable JSON-RPC notification.
-	pub fn owned(method: impl Into<String>, params: Option<Box<RawValue>>) -> Self {
-		Self { jsonrpc: TwoPointZero, method: method.into().into(), params: params.map(Cow::Owned) }
-	}
+	pub fn owned(method: impl Into<String>, params: Option<Box<RawValue>>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

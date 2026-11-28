@@ -52,11 +52,11 @@ where
         F: Send,
         S::Error: Into<crate::BoxError> + Send + Sync,
         Req: Send + 'static,
-    {
-        let (service, worker) = Self::pair(service, bound);
-        tokio::spawn(worker);
-        service
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a new [`Buffer`] wrapping `service`, but returns the background worker.
     ///
@@ -69,19 +69,19 @@ where
         F: Send,
         S::Error: Into<crate::BoxError> + Send + Sync,
         Req: Send + 'static,
-    {
-        let (tx, rx) = mpsc::channel(bound);
-        let (handle, worker) = Worker::new(service, rx);
-        let buffer = Self {
-            tx: PollSender::new(tx),
-            handle,
-        };
-        (buffer, worker)
-    }
+    { unreachable!() 
 
-    fn get_worker_error(&self) -> crate::BoxError {
-        self.handle.get_error_on_closed()
-    }
+
+
+
+
+
+
+}
+
+    fn get_worker_error(&self) -> crate::BoxError { unreachable!() 
+
+}
 }
 
 impl<Req, Rsp, F, E> Service<Req> for Buffer<Req, F>
@@ -94,40 +94,40 @@ where
     type Error = crate::BoxError;
     type Future = ResponseFuture<F>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        // First, check if the worker is still alive.
-        if self.tx.is_closed() {
-            // If the inner service has errored, then we error here.
-            return Poll::Ready(Err(self.get_worker_error()));
-        }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-        // Poll the sender to acquire a permit.
-        self.tx
-            .poll_reserve(cx)
-            .map_err(|_| self.get_worker_error())
-    }
 
-    fn call(&mut self, request: Req) -> Self::Future {
-        tracing::trace!("sending request to buffer worker");
 
-        // get the current Span so that we can explicitly propagate it to the worker
-        // if we didn't do this, events on the worker related to this span wouldn't be counted
-        // towards that span since the worker would have no way of entering it.
-        let span = tracing::Span::current();
 
-        // If we've made it here, then a channel permit has already been
-        // acquired, so we can freely allocate a oneshot.
-        let (tx, rx) = oneshot::channel();
 
-        match self.tx.send_item(Message { request, span, tx }) {
-            Ok(_) => ResponseFuture::new(rx),
-            // If the channel is closed, propagate the error from the worker.
-            Err(_) => {
-                tracing::trace!("buffer channel closed");
-                ResponseFuture::failed(self.get_worker_error())
-            }
-        }
-    }
+
+
+
+
+
+}
+
+    fn call(&mut self, request: Req) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<Req, F> Clone for Buffer<Req, F>
@@ -135,10 +135,10 @@ where
     Req: Send + 'static,
     F: Send + 'static,
 {
-    fn clone(&self) -> Self {
-        Self {
-            handle: self.handle.clone(),
-            tx: self.tx.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+}
 }

@@ -138,14 +138,14 @@ pub fn is_valid_ident(name: &str) -> bool {
 
 /// Converts a string to a valid JavaScript identifier by replacing invalid
 /// characters with underscores.
-pub fn to_valid_ident(name: &str) -> String {
-    let result: String = maybe_valid_chars(name)
-        .map(|opt| opt.unwrap_or('_'))
-        .collect();
+pub fn to_valid_ident(name: &str) -> String { unreachable!() 
 
-    if is_js_keyword(&result) || is_non_value_js_keyword(&result) {
-        alloc::format!("_{result}")
-    } else {
-        result
-    }
+
+
+
+
+
+
+
+
 }

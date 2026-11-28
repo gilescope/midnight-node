@@ -398,9 +398,9 @@ impl Schema {
     /// It starts with built-in directives, built-in scalars, and introspection types.
     /// It can then be filled programatically.
     #[allow(clippy::new_without_default)] // not a great implicit default in generic contexts
-    pub fn new() -> Self {
-        SchemaBuilder::new().build().unwrap()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Parse a single source file into a schema, with the default parser configuration.
     ///
@@ -410,9 +410,9 @@ impl Schema {
     pub fn parse(
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Self, WithErrors<Self>> {
-        Parser::default().parse_schema(source_text, path)
-    }
+    ) -> Result<Self, WithErrors<Self>> { unreachable!() 
+
+}
 
     /// [`parse`][Self::parse] then [`validate`][Self::validate],
     /// to get a `Valid<Schema>` when mutating it isn’t needed.
@@ -441,29 +441,29 @@ impl Schema {
     }
 
     #[allow(clippy::result_large_err)] // Typically not called very often
-    pub fn validate(mut self) -> Result<Valid<Self>, WithErrors<Self>> {
-        let mut errors = DiagnosticList::new(self.sources.clone());
-        validation::validate_schema(&mut errors, &mut self);
-        errors.into_valid_result(self)
-    }
+    pub fn validate(mut self) -> Result<Valid<Self>, WithErrors<Self>> { unreachable!() 
+
+
+
+}
 
     /// Returns the type with the given name, if it is a scalar type
-    pub fn get_scalar(&self, name: &str) -> Option<&Node<ScalarType>> {
-        if let Some(ExtendedType::Scalar(ty)) = self.types.get(name) {
-            Some(ty)
-        } else {
-            None
-        }
-    }
+    pub fn get_scalar(&self, name: &str) -> Option<&Node<ScalarType>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the type with the given name, if it is a object type
-    pub fn get_object(&self, name: &str) -> Option<&Node<ObjectType>> {
-        if let Some(ExtendedType::Object(ty)) = self.types.get(name) {
-            Some(ty)
-        } else {
-            None
-        }
-    }
+    pub fn get_object(&self, name: &str) -> Option<&Node<ObjectType>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the type with the given name, if it is a interface type
     pub fn get_interface(&self, name: &str) -> Option<&Node<InterfaceType>> {
@@ -475,22 +475,22 @@ impl Schema {
     }
 
     /// Returns the type with the given name, if it is a union type
-    pub fn get_union(&self, name: &str) -> Option<&Node<UnionType>> {
-        if let Some(ExtendedType::Union(ty)) = self.types.get(name) {
-            Some(ty)
-        } else {
-            None
-        }
-    }
+    pub fn get_union(&self, name: &str) -> Option<&Node<UnionType>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the type with the given name, if it is a enum type
-    pub fn get_enum(&self, name: &str) -> Option<&Node<EnumType>> {
-        if let Some(ExtendedType::Enum(ty)) = self.types.get(name) {
-            Some(ty)
-        } else {
-            None
-        }
-    }
+    pub fn get_enum(&self, name: &str) -> Option<&Node<EnumType>> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the type with the given name, if it is a input object type
     pub fn get_input_object(&self, name: &str) -> Option<&Node<InputObjectType>> {
@@ -616,31 +616,31 @@ impl Schema {
     /// Returns whether the type `ty` is defined as is an input type
     ///
     /// <https://spec.graphql.org/October2021/#sec-Input-and-Output-Types>
-    pub fn is_input_type(&self, ty: &Type) -> bool {
-        match self.types.get(ty.inner_named_type()) {
-            Some(ExtendedType::Scalar(_))
-            | Some(ExtendedType::Enum(_))
-            | Some(ExtendedType::InputObject(_)) => true,
-            Some(ExtendedType::Object(_))
-            | Some(ExtendedType::Interface(_))
-            | Some(ExtendedType::Union(_))
-            | None => false,
-        }
-    }
+    pub fn is_input_type(&self, ty: &Type) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns whether the type `ty` is defined as is an output type
     ///
     /// <https://spec.graphql.org/October2021/#sec-Input-and-Output-Types>
-    pub fn is_output_type(&self, ty: &Type) -> bool {
-        match self.types.get(ty.inner_named_type()) {
-            Some(ExtendedType::Scalar(_))
-            | Some(ExtendedType::Object(_))
-            | Some(ExtendedType::Interface(_))
-            | Some(ExtendedType::Union(_))
-            | Some(ExtendedType::Enum(_)) => true,
-            Some(ExtendedType::InputObject(_)) | None => false,
-        }
-    }
+    pub fn is_output_type(&self, ty: &Type) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     serialize_method!();
 }
@@ -675,11 +675,11 @@ impl SchemaDefinition {
     ///
     /// The order of the returned set is unspecified but deterministic
     /// for a given apollo-compiler version.
-    pub fn extensions(&self) -> IndexSet<&ExtensionId> {
-        self.iter_origins()
-            .filter_map(|origin| origin.extension_id())
-            .collect()
-    }
+    pub fn extensions(&self) -> IndexSet<&ExtensionId> { unreachable!() 
+
+
+
+}
 }
 
 impl ExtendedType {
@@ -719,85 +719,85 @@ impl ExtendedType {
         }
     }
 
-    pub fn is_scalar(&self) -> bool {
-        matches!(self, Self::Scalar(_))
-    }
+    pub fn is_scalar(&self) -> bool { unreachable!() 
+
+}
 
     pub fn is_object(&self) -> bool {
         matches!(self, Self::Object(_))
     }
 
-    pub fn is_interface(&self) -> bool {
-        matches!(self, Self::Interface(_))
-    }
+    pub fn is_interface(&self) -> bool { unreachable!() 
 
-    pub fn is_union(&self) -> bool {
-        matches!(self, Self::Union(_))
-    }
+}
 
-    pub fn is_enum(&self) -> bool {
-        matches!(self, Self::Enum(_))
-    }
+    pub fn is_union(&self) -> bool { unreachable!() 
 
-    pub fn is_input_object(&self) -> bool {
-        matches!(self, Self::InputObject(_))
-    }
+}
 
-    pub fn as_scalar(&self) -> Option<&ScalarType> {
-        if let Self::Scalar(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+    pub fn is_enum(&self) -> bool { unreachable!() 
 
-    pub fn as_object(&self) -> Option<&ObjectType> {
-        if let Self::Object(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+}
 
-    pub fn as_interface(&self) -> Option<&InterfaceType> {
-        if let Self::Interface(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+    pub fn is_input_object(&self) -> bool { unreachable!() 
 
-    pub fn as_union(&self) -> Option<&UnionType> {
-        if let Self::Union(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+}
 
-    pub fn as_enum(&self) -> Option<&EnumType> {
-        if let Self::Enum(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+    pub fn as_scalar(&self) -> Option<&ScalarType> { unreachable!() 
 
-    pub fn as_input_object(&self) -> Option<&InputObjectType> {
-        if let Self::InputObject(def) = self {
-            Some(def)
-        } else {
-            None
-        }
-    }
+
+
+
+
+}
+
+    pub fn as_object(&self) -> Option<&ObjectType> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_interface(&self) -> Option<&InterfaceType> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_union(&self) -> Option<&UnionType> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_enum(&self) -> Option<&EnumType> { unreachable!() 
+
+
+
+
+
+}
+
+    pub fn as_input_object(&self) -> Option<&InputObjectType> { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns wether this type is a leaf type: scalar or enum.
     ///
     /// Field selections must have sub-selections if and only if
     /// their inner named type is *not* a leaf field.
-    pub fn is_leaf(&self) -> bool {
-        matches!(self, Self::Scalar(_) | Self::Enum(_))
-    }
+    pub fn is_leaf(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns true if a value of this type can be used as an input value.
     ///
@@ -832,27 +832,27 @@ impl ExtendedType {
         }
     }
 
-    pub fn directives(&self) -> &DirectiveList {
-        match self {
-            Self::Scalar(ty) => &ty.directives,
-            Self::Object(ty) => &ty.directives,
-            Self::Interface(ty) => &ty.directives,
-            Self::Union(ty) => &ty.directives,
-            Self::Enum(ty) => &ty.directives,
-            Self::InputObject(ty) => &ty.directives,
-        }
-    }
+    pub fn directives(&self) -> &DirectiveList { unreachable!() 
 
-    pub fn description(&self) -> Option<&Node<str>> {
-        match self {
-            Self::Scalar(ty) => ty.description.as_ref(),
-            Self::Object(ty) => ty.description.as_ref(),
-            Self::Interface(ty) => ty.description.as_ref(),
-            Self::Union(ty) => ty.description.as_ref(),
-            Self::Enum(ty) => ty.description.as_ref(),
-            Self::InputObject(ty) => ty.description.as_ref(),
-        }
-    }
+
+
+
+
+
+
+
+}
+
+    pub fn description(&self) -> Option<&Node<str>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Iterate over the `origins` of all components
     ///
@@ -873,11 +873,11 @@ impl ExtendedType {
     ///
     /// The order of the returned set is unspecified but deterministic
     /// for a given apollo-compiler version.
-    pub fn extensions(&self) -> IndexSet<&ExtensionId> {
-        self.iter_origins()
-            .filter_map(|origin| origin.extension_id())
-            .collect()
-    }
+    pub fn extensions(&self) -> IndexSet<&ExtensionId> { unreachable!() 
+
+
+
+}
 
     serialize_method!();
 }
@@ -895,11 +895,11 @@ impl ScalarType {
     ///
     /// The order of the returned set is unspecified but deterministic
     /// for a given apollo-compiler version.
-    pub fn extensions(&self) -> IndexSet<&ExtensionId> {
-        self.iter_origins()
-            .filter_map(|origin| origin.extension_id())
-            .collect()
-    }
+    pub fn extensions(&self) -> IndexSet<&ExtensionId> { unreachable!() 
+
+
+
+}
 
     serialize_method!();
 }
@@ -1059,31 +1059,31 @@ impl DirectiveList {
     ///
     /// This method is best for non-repeatable directives.
     /// See also [`get_all`][Self::get_all] for repeatable directives.
-    pub fn get(&self, name: &str) -> Option<&Component<Directive>> {
-        self.get_all(name).next()
-    }
+    pub fn get(&self, name: &str) -> Option<&Component<Directive>> { unreachable!() 
+
+}
 
     /// Returns whether there is a directive with the given name
-    pub fn has(&self, name: &str) -> bool {
-        self.get(name).is_some()
-    }
+    pub fn has(&self, name: &str) -> bool { unreachable!() 
+
+}
 
     pub(crate) fn iter_ast(&self) -> impl Iterator<Item = &Node<ast::Directive>> {
         self.0.iter().map(|component| &component.node)
     }
 
     /// Accepts either [`Component<Directive>`], [`Node<Directive>`], or [`Directive`].
-    pub fn push(&mut self, directive: impl Into<Component<Directive>>) {
-        self.0.push(directive.into());
-    }
+    pub fn push(&mut self, directive: impl Into<Component<Directive>>) { unreachable!() 
+
+}
 
     serialize_method!();
 }
 
 impl std::fmt::Debug for DirectiveList {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.0.fmt(f)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::ops::Deref for DirectiveList {
@@ -1105,9 +1105,9 @@ impl IntoIterator for DirectiveList {
 
     type IntoIter = std::vec::IntoIter<Component<Directive>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a DirectiveList {
@@ -1115,9 +1115,9 @@ impl<'a> IntoIterator for &'a DirectiveList {
 
     type IntoIter = std::slice::Iter<'a, Component<Directive>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<'a> IntoIterator for &'a mut DirectiveList {
@@ -1125,9 +1125,9 @@ impl<'a> IntoIterator for &'a mut DirectiveList {
 
     type IntoIter = std::slice::IterMut<'a, Component<Directive>>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.0.iter_mut()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<D> FromIterator<D> for DirectiveList
@@ -1142,17 +1142,17 @@ where
 impl Eq for Schema {}
 
 impl PartialEq for Schema {
-    fn eq(&self, other: &Self) -> bool {
-        let Self {
-            sources: _, // ignored
-            schema_definition,
-            directive_definitions,
-            types,
-        } = self;
-        *schema_definition == other.schema_definition
-            && *directive_definitions == other.directive_definitions
-            && *types == other.types
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Implementers {
@@ -1201,59 +1201,59 @@ impl From<Node<InputObjectType>> for ExtendedType {
 }
 
 impl From<ScalarType> for ExtendedType {
-    fn from(ty: ScalarType) -> Self {
-        Self::Scalar(ty.into())
-    }
+    fn from(ty: ScalarType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<ObjectType> for ExtendedType {
-    fn from(ty: ObjectType) -> Self {
-        Self::Object(ty.into())
-    }
+    fn from(ty: ObjectType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InterfaceType> for ExtendedType {
-    fn from(ty: InterfaceType) -> Self {
-        Self::Interface(ty.into())
-    }
+    fn from(ty: InterfaceType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<UnionType> for ExtendedType {
-    fn from(ty: UnionType) -> Self {
-        Self::Union(ty.into())
-    }
+    fn from(ty: UnionType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<EnumType> for ExtendedType {
-    fn from(ty: EnumType) -> Self {
-        Self::Enum(ty.into())
-    }
+    fn from(ty: EnumType) -> Self { unreachable!() 
+
+}
 }
 
 impl From<InputObjectType> for ExtendedType {
-    fn from(ty: InputObjectType) -> Self {
-        Self::InputObject(ty.into())
-    }
+    fn from(ty: InputObjectType) -> Self { unreachable!() 
+
+}
 }
 
 impl std::fmt::Debug for Schema {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let Self {
-            sources,
-            schema_definition,
-            directive_definitions,
-            types,
-        } = self;
-        f.debug_struct("Schema")
-            .field("sources", sources)
-            .field("schema_definition", schema_definition)
-            .field(
-                "directive_definitions",
-                &DebugDirectiveDefinitions(directive_definitions),
-            )
-            .field("types", &DebugTypes(types))
-            .finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct DebugDirectiveDefinitions<'a>(&'a IndexMap<Name, Node<DirectiveDefinition>>);
@@ -1261,31 +1261,31 @@ struct DebugDirectiveDefinitions<'a>(&'a IndexMap<Name, Node<DirectiveDefinition
 struct DebugTypes<'a>(&'a IndexMap<Name, ExtendedType>);
 
 impl std::fmt::Debug for DebugDirectiveDefinitions<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut map = f.debug_map();
-        for (name, def) in self.0 {
-            if !def.is_built_in() {
-                map.entry(name, def);
-            } else {
-                map.entry(name, &format_args!("built_in_directive!({name:?})"));
-            }
-        }
-        map.finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::fmt::Debug for DebugTypes<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut map = f.debug_map();
-        for (name, def) in self.0 {
-            if !def.is_built_in() {
-                map.entry(name, def);
-            } else {
-                map.entry(name, &format_args!("built_in_type!({name:?})"));
-            }
-        }
-        map.finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct MetaFieldDefinitions {

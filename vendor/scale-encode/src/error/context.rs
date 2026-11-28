@@ -46,9 +46,9 @@ pub struct Path<'a>(Cow<'a, [Location]>);
 
 impl<'a> Path<'a> {
     /// Cheaply convert the path to an owned version.
-    pub fn into_owned(self) -> Path<'static> {
-        Path(Cow::Owned(self.0.into_owned()))
-    }
+    pub fn into_owned(self) -> Path<'static> { unreachable!() 
+
+}
     /// Return each location visited, oldest first
     pub fn locations(&self) -> impl Iterator<Item = &Location> {
         self.0.iter()
@@ -92,11 +92,11 @@ impl Location {
         }
     }
     /// This represents some variant name.
-    pub fn variant(name: impl Into<Cow<'static, str>>) -> Self {
-        Location {
-            inner: Loc::Variant(name.into()),
-        }
-    }
+    pub fn variant(name: impl Into<Cow<'static, str>>) -> Self { unreachable!() 
+
+
+
+}
     /// This represents a tuple or array index.
     pub fn idx(i: usize) -> Self {
         Location {

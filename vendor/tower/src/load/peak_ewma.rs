@@ -90,23 +90,23 @@ const NANOS_PER_MILLI: f64 = 1_000_000.0;
 
 impl<S, C> PeakEwma<S, C> {
     /// Wraps an `S`-typed service so that its load is tracked by the EWMA of its peak latency.
-    pub fn new(service: S, default_rtt: Duration, decay_ns: f64, completion: C) -> Self {
-        debug_assert!(decay_ns > 0.0, "decay_ns must be positive");
-        Self {
-            service,
-            decay_ns,
-            rtt_estimate: Arc::new(Mutex::new(RttEstimate::new(nanos(default_rtt)))),
-            completion,
-        }
-    }
+    pub fn new(service: S, default_rtt: Duration, decay_ns: f64, completion: C) -> Self { unreachable!() 
 
-    fn handle(&self) -> Handle {
-        Handle {
-            decay_ns: self.decay_ns,
-            sent_at: Instant::now(),
-            rtt_estimate: self.rtt_estimate.clone(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn handle(&self) -> Handle { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, C, Request> Service<Request> for PeakEwma<S, C>
@@ -118,45 +118,45 @@ where
     type Error = S::Error;
     type Future = TrackCompletionFuture<S::Future, C, Handle>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.service.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, req: Request) -> Self::Future {
-        TrackCompletionFuture::new(
-            self.completion.clone(),
-            self.handle(),
-            self.service.call(req),
-        )
-    }
+}
+
+    fn call(&mut self, req: Request) -> Self::Future { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<S, C> Load for PeakEwma<S, C> {
     type Metric = Cost;
 
-    fn load(&self) -> Self::Metric {
-        let pending = Arc::strong_count(&self.rtt_estimate) as u32 - 1;
+    fn load(&self) -> Self::Metric { unreachable!() 
 
-        // Update the RTT estimate to account for decay since the last update.
-        // If an estimate has not been established, a default is provided
-        let estimate = self.update_estimate();
 
-        let cost = Cost(estimate * f64::from(pending + 1));
-        trace!(
-            "load estimate={:.0}ms pending={} cost={:?}",
-            estimate / NANOS_PER_MILLI,
-            pending,
-            cost,
-        );
-        cost
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S, C> PeakEwma<S, C> {
-    fn update_estimate(&self) -> f64 {
-        let mut rtt = self.rtt_estimate.lock().expect("peak ewma prior_estimate");
-        rtt.decay(self.decay_ns)
-    }
+    fn update_estimate(&self) -> f64 { unreachable!() 
+
+
+}
 }
 
 // ===== impl PeakEwmaDiscover =====
@@ -175,14 +175,14 @@ impl<D, C> PeakEwmaDiscover<D, C> {
         D: Discover,
         D::Service: Service<Request>,
         C: TrackCompletion<Handle, <D::Service as Service<Request>>::Response>,
-    {
-        PeakEwmaDiscover {
-            discover,
-            decay_ns: nanos(decay),
-            default_rtt,
-            completion,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "discover")]
@@ -193,105 +193,105 @@ where
 {
     type Item = Result<Change<D::Key, PeakEwma<D::Service, C>>, D::Error>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let this = self.project();
-        let change = match ready!(this.discover.poll_discover(cx)).transpose()? {
-            None => return Poll::Ready(None),
-            Some(Change::Remove(k)) => Change::Remove(k),
-            Some(Change::Insert(k, svc)) => {
-                let peak_ewma = PeakEwma::new(
-                    svc,
-                    *this.default_rtt,
-                    *this.decay_ns,
-                    this.completion.clone(),
-                );
-                Change::Insert(k, peak_ewma)
-            }
-        };
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-        Poll::Ready(Some(Ok(change)))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl RttEstimate =====
 
 impl RttEstimate {
-    fn new(rtt_ns: f64) -> Self {
-        debug_assert!(0.0 < rtt_ns, "rtt must be positive");
-        Self {
-            rtt_ns,
-            update_at: Instant::now(),
-        }
-    }
+    fn new(rtt_ns: f64) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Decays the RTT estimate with a decay period of `decay_ns`.
-    fn decay(&mut self, decay_ns: f64) -> f64 {
-        // Updates with a 0 duration so that the estimate decays towards 0.
-        let now = Instant::now();
-        self.update(now, now, decay_ns)
-    }
+    fn decay(&mut self, decay_ns: f64) -> f64 { unreachable!() 
+
+
+
+}
 
     /// Updates the Peak-EWMA RTT estimate.
     ///
     /// The elapsed time from `sent_at` to `recv_at` is added
-    fn update(&mut self, sent_at: Instant, recv_at: Instant, decay_ns: f64) -> f64 {
-        debug_assert!(
-            sent_at <= recv_at,
-            "recv_at={:?} after sent_at={:?}",
-            recv_at,
-            sent_at
-        );
-        let rtt = nanos(recv_at.saturating_duration_since(sent_at));
+    fn update(&mut self, sent_at: Instant, recv_at: Instant, decay_ns: f64) -> f64 { unreachable!() 
 
-        let now = Instant::now();
-        debug_assert!(
-            self.update_at <= now,
-            "update_at={:?} in the future",
-            self.update_at
-        );
 
-        self.rtt_ns = if self.rtt_ns < rtt {
-            // For Peak-EWMA, always use the worst-case (peak) value as the estimate for
-            // subsequent requests.
-            trace!(
-                "update peak rtt={}ms prior={}ms",
-                rtt / NANOS_PER_MILLI,
-                self.rtt_ns / NANOS_PER_MILLI,
-            );
-            rtt
-        } else {
-            // When an RTT is observed that is less than the estimated RTT, we decay the
-            // prior estimate according to how much time has elapsed since the last
-            // update. The inverse of the decay is used to scale the estimate towards the
-            // observed RTT value.
-            let elapsed = nanos(now.saturating_duration_since(self.update_at));
-            let decay = (-elapsed / decay_ns).exp();
-            let recency = 1.0 - decay;
-            let next_estimate = (self.rtt_ns * decay) + (rtt * recency);
-            trace!(
-                "update rtt={:03.0}ms decay={:06.0}ns; next={:03.0}ms",
-                rtt / NANOS_PER_MILLI,
-                self.rtt_ns - next_estimate,
-                next_estimate / NANOS_PER_MILLI,
-            );
-            next_estimate
-        };
-        self.update_at = now;
 
-        self.rtt_ns
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // ===== impl Handle =====
 
 impl Drop for Handle {
-    fn drop(&mut self) {
-        let recv_at = Instant::now();
+    fn drop(&mut self) { unreachable!() 
 
-        if let Ok(mut rtt) = self.rtt_estimate.lock() {
-            rtt.update(self.sent_at, recv_at, self.decay_ns);
-        }
-    }
+
+
+
+
+}
 }
 
 // ===== impl Cost =====
@@ -300,11 +300,11 @@ impl Drop for Handle {
 //
 // Due to a lossy transformation, the maximum value that can be represented is ~585 years,
 // which, I hope, is more than enough to represent request latencies.
-fn nanos(d: Duration) -> f64 {
-    const NANOS_PER_SEC: u64 = 1_000_000_000;
-    let n = f64::from(d.subsec_nanos());
-    let s = d.as_secs().saturating_mul(NANOS_PER_SEC) as f64;
-    n + s
+fn nanos(d: Duration) -> f64 { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

@@ -26,74 +26,74 @@ pub(crate) struct SshAgentPacketDecoder {
 
 impl SshAgentPacketDecoder {
     #[inline]
-    pub(crate) fn new() -> SshAgentPacketDecoder {
-        Self {
-            state: SshAgentPacketDecoderState::WaitingHeader,
-        }
-    }
+    pub(crate) fn new() -> SshAgentPacketDecoder { unreachable!() 
+
+
+
+}
 }
 
 impl Decoder for SshAgentPacketDecoder {
     type Item = Bytes;
     type Error = GrpcSshError;
 
-    fn decode(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
-        loop {
-            match self.state {
-                SshAgentPacketDecoderState::WaitingHeader => {
-                    if src.len() < 5 {
-                        return Ok(None);
-                    }
+    fn decode(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> { unreachable!() 
 
-                    let mut header = &src[0..5];
-                    let len = header.get_u32(); // big-endian
 
-                    if len > MAX_MESSAGE_SIZE {
-                        return Err(GrpcSshError::InvalidMessage(format!(
-                            "Refusing to read message with size larger than {}",
-                            MAX_MESSAGE_SIZE,
-                        )));
-                    }
-                    let message_type = header.get_u8();
-                    self.state = SshAgentPacketDecoderState::WaitingPayload(message_type, len);
-                }
-                SshAgentPacketDecoderState::WaitingPayload(message_type, length) => {
-                    log::trace!("payload: {}, {}", message_type, length);
-                    if u32::try_from(src.len())? < length {
-                        return Ok(None);
-                    } else {
-                        let message = src.split_to(src.len()).freeze();
 
-                        match message_type {
-                            SSH_AGENTC_REQUEST_IDENTITIES | SSH_AGENTC_SIGN_RESPONSE => {
-                                self.state = SshAgentPacketDecoderState::WaitingHeader;
-                                return Ok(Some(message));
-                            }
 
-                            SSH_AGENTC_EXTENSION => {
-                                // no-op the ssh agent extension message type
 
-                                log::warn!("sshforward extension not supported");
-                                src.advance(src.len());
-                                self.state = SshAgentPacketDecoderState::WaitingHeader;
 
-                                return Ok(Some(Bytes::from_static(b"\0\0\0\x01\x06")));
-                            }
 
-                            e => {
-                                log::error!(
-                                    "sshforward unsupported message type: {}",
-                                    &message_type
-                                );
-                                self.state = SshAgentPacketDecoderState::WaitingHeader;
-                                return Err(GrpcSshError::InvalidMessageType(e));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

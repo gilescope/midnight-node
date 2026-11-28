@@ -46,17 +46,17 @@ pub enum AllocOrInitError<E> {
     Init(E),
 }
 impl<E> From<AllocErr> for AllocOrInitError<E> {
-    fn from(e: AllocErr) -> Self {
-        Self::Alloc(e)
-    }
+    fn from(e: AllocErr) -> Self { unreachable!() 
+
+}
 }
 impl<E: Display> Display for AllocOrInitError<E> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            AllocOrInitError::Alloc(err) => err.fmt(f),
-            AllocOrInitError::Init(err) => write!(f, "initialization failed: {}", err),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// An arena to bump allocate into.
@@ -362,14 +362,14 @@ impl EmptyChunkFooter {
 impl ChunkFooter {
     // Returns the start and length of the currently allocated region of this
     // chunk.
-    fn as_raw_parts(&self) -> (*const u8, usize) {
-        let data = self.data.as_ptr() as *const u8;
-        let ptr = self.ptr.get().as_ptr() as *const u8;
-        debug_assert!(data <= ptr);
-        debug_assert!(ptr <= self as *const ChunkFooter as *const u8);
-        let len = unsafe { (self as *const ChunkFooter as *const u8).offset_from(ptr) as usize };
-        (ptr, len)
-    }
+    fn as_raw_parts(&self) -> (*const u8, usize) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Is this chunk the last empty chunk?
     fn is_empty(&self) -> bool {
@@ -552,9 +552,9 @@ impl Bump<1> {
     /// let bump = bumpalo::Bump::try_new();
     /// # let _ = bump.unwrap();
     /// ```
-    pub fn try_new() -> Result<Self, AllocErr> {
-        Bump::try_with_capacity(0)
-    }
+    pub fn try_new() -> Result<Self, AllocErr> { unreachable!() 
+
+}
 
     /// Construct a new arena with the specified byte capacity to bump allocate
     /// into.
@@ -668,9 +668,9 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// Panics on invalid minimum alignments.
     ///
     /// Panics if allocating the initial capacity fails.
-    pub fn with_min_align_and_capacity(capacity: usize) -> Self {
-        Self::try_with_min_align_and_capacity(capacity).unwrap_or_else(|_| oom())
-    }
+    pub fn with_min_align_and_capacity(capacity: usize) -> Self { unreachable!() 
+
+}
 
     /// Create a new `Bump` that enforces a minimum alignment and starts with
     /// room for at least `capacity` bytes.
@@ -753,9 +753,9 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// assert_eq!(bump4.min_align(), 4);
     /// ```
     #[inline]
-    pub fn min_align(&self) -> usize {
-        MIN_ALIGN
-    }
+    pub fn min_align(&self) -> usize { unreachable!() 
+
+}
 
     /// The allocation limit for this arena in bytes.
     ///
@@ -793,9 +793,9 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     ///
     /// assert!(bump.try_alloc(5).is_err());
     /// ```
-    pub fn set_allocation_limit(&self, limit: Option<usize>) {
-        self.allocation_limit.set(limit);
-    }
+    pub fn set_allocation_limit(&self, limit: Option<usize>) { unreachable!() 
+
+}
 
     /// How much headroom an arena has before it hits its allocation
     /// limit.
@@ -1992,12 +1992,12 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     /// let capacity = bump.chunk_capacity();
     /// assert!(capacity >= 100);
     /// ```
-    pub fn chunk_capacity(&self) -> usize {
-        let current_footer = self.current_chunk_footer.get();
-        let current_footer = unsafe { current_footer.as_ref() };
+    pub fn chunk_capacity(&self) -> usize { unreachable!() 
 
-        current_footer.ptr.get().as_ptr() as usize - current_footer.data.as_ptr() as usize
-    }
+
+
+
+}
 
     /// Slow path allocation for when we need to allocate a new chunk from the
     /// parent bump set because there isn't enough room in our current chunk.
@@ -2146,14 +2146,14 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     ///     assert_eq!(chunk[2].assume_init(), b'a');
     /// }
     /// ```
-    pub fn iter_allocated_chunks(&mut self) -> ChunkIter<'_, MIN_ALIGN> {
-        // Safety: Ensured by mutable borrow of `self`.
-        let raw = unsafe { self.iter_allocated_chunks_raw() };
-        ChunkIter {
-            raw,
-            bump: PhantomData,
-        }
-    }
+    pub fn iter_allocated_chunks(&mut self) -> ChunkIter<'_, MIN_ALIGN> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns an iterator over raw pointers to chunks of allocated memory that
     /// this arena has bump allocated into.
@@ -2172,12 +2172,12 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     ///
     /// In addition, all of the caveats when reading the chunk data from
     /// [`iter_allocated_chunks()`](Bump::iter_allocated_chunks) still apply.
-    pub unsafe fn iter_allocated_chunks_raw(&self) -> ChunkRawIter<'_, MIN_ALIGN> {
-        ChunkRawIter {
-            footer: self.current_chunk_footer.get(),
-            bump: PhantomData,
-        }
-    }
+    pub unsafe fn iter_allocated_chunks_raw(&self) -> ChunkRawIter<'_, MIN_ALIGN> { unreachable!() 
+
+
+
+
+}
 
     /// Calculates the number of bytes currently allocated across all chunks in
     /// this bump arena.
@@ -2211,11 +2211,11 @@ impl<const MIN_ALIGN: usize> Bump<MIN_ALIGN> {
     ///
     /// This number is equal to the [`allocated_bytes()`](Self::allocated_bytes) plus
     /// the size of the bump metadata.
-    pub fn allocated_bytes_including_metadata(&self) -> usize {
-        let metadata_size =
-            unsafe { self.iter_allocated_chunks_raw().count() * mem::size_of::<ChunkFooter>() };
-        self.allocated_bytes() + metadata_size
-    }
+    pub fn allocated_bytes_including_metadata(&self) -> usize { unreachable!() 
+
+
+
+}
 
     #[inline]
     unsafe fn is_last_allocation(&self, ptr: NonNull<u8>) -> bool {
@@ -2394,13 +2394,13 @@ pub struct ChunkIter<'a, const MIN_ALIGN: usize = 1> {
 impl<'a, const MIN_ALIGN: usize> Iterator for ChunkIter<'a, MIN_ALIGN> {
     type Item = &'a [mem::MaybeUninit<u8>];
 
-    fn next(&mut self) -> Option<Self::Item> {
-        unsafe {
-            let (ptr, len) = self.raw.next()?;
-            let slice = slice::from_raw_parts(ptr as *const mem::MaybeUninit<u8>, len);
-            Some(slice)
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a, const MIN_ALIGN: usize> iter::FusedIterator for ChunkIter<'a, MIN_ALIGN> {}
@@ -2424,17 +2424,17 @@ pub struct ChunkRawIter<'a, const MIN_ALIGN: usize = 1> {
 
 impl<const MIN_ALIGN: usize> Iterator for ChunkRawIter<'_, MIN_ALIGN> {
     type Item = (*mut u8, usize);
-    fn next(&mut self) -> Option<(*mut u8, usize)> {
-        unsafe {
-            let foot = self.footer.as_ref();
-            if foot.is_empty() {
-                return None;
-            }
-            let (ptr, len) = foot.as_raw_parts();
-            self.footer = foot.prev.get();
-            Some((ptr as *mut u8, len))
-        }
-    }
+    fn next(&mut self) -> Option<(*mut u8, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const MIN_ALIGN: usize> iter::FusedIterator for ChunkRawIter<'_, MIN_ALIGN> {}
@@ -2452,9 +2452,9 @@ unsafe impl<'a, const MIN_ALIGN: usize> alloc::Alloc for &'a Bump<MIN_ALIGN> {
     }
 
     #[inline]
-    unsafe fn dealloc(&mut self, ptr: NonNull<u8>, layout: Layout) {
-        Bump::<MIN_ALIGN>::dealloc(self, ptr, layout);
-    }
+    unsafe fn dealloc(&mut self, ptr: NonNull<u8>, layout: Layout) { unreachable!() 
+
+}
 
     #[inline]
     unsafe fn realloc(
@@ -2462,20 +2462,20 @@ unsafe impl<'a, const MIN_ALIGN: usize> alloc::Alloc for &'a Bump<MIN_ALIGN> {
         ptr: NonNull<u8>,
         layout: Layout,
         new_size: usize,
-    ) -> Result<NonNull<u8>, AllocErr> {
-        let old_size = layout.size();
+    ) -> Result<NonNull<u8>, AllocErr> { unreachable!() 
 
-        if old_size == 0 {
-            return self.try_alloc_layout(layout);
-        }
 
-        let new_layout = layout_from_size_align(new_size, layout.align())?;
-        if new_size <= old_size {
-            Bump::shrink(self, ptr, layout, new_layout)
-        } else {
-            Bump::grow(self, ptr, layout, new_layout)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// This function tests that Bump isn't Sync.
@@ -2539,11 +2539,11 @@ unsafe impl<'a, const MIN_ALIGN: usize> Allocator for &'a Bump<MIN_ALIGN> {
         ptr: NonNull<u8>,
         old_layout: Layout,
         new_layout: Layout,
-    ) -> Result<NonNull<[u8]>, AllocError> {
-        let mut ptr = self.grow(ptr, old_layout, new_layout)?;
-        ptr.as_mut()[old_layout.size()..].fill(0);
-        Ok(ptr)
-    }
+    ) -> Result<NonNull<[u8]>, AllocError> { unreachable!() 
+
+
+
+}
 }
 
 // NB: Only tests which require private types, fields, or methods should be in

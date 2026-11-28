@@ -166,64 +166,64 @@ where
         StructVariantSerializer<'input, 'output, Target>;
 
     /// Returns an error.
-    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_bool(self, _v: bool) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_i8(self, _v: i8) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_i16(self, _v: i16) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_i32(self, _v: i32) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_i64(self, _v: i64) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_u8(self, _v: u8) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_u16(self, _v: u16) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_u32(self, _v: u32) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_u64(self, _v: u64) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_f32(self, _v: f32) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_f64(self, _v: f64) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
-    fn serialize_char(self, _v: char) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_char(self, _v: char) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_str(self, _value: &str) -> Result<Self::Ok, Error> {
@@ -231,22 +231,22 @@ where
     }
 
     /// Returns an error.
-    fn serialize_bytes(self, _value: &[u8]) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    fn serialize_bytes(self, _value: &[u8]) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns `Ok`.
-    fn serialize_unit(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+    fn serialize_unit(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns `Ok`.
     fn serialize_unit_struct(
         self,
         _name: &'static str,
-    ) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_unit_variant(
@@ -254,18 +254,18 @@ where
         _name: &'static str,
         _variant_index: u32,
         _variant: &'static str,
-    ) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Serializes the inner value, ignoring the newtype name.
     fn serialize_newtype_struct<T: ?Sized + ser::Serialize>(
         self,
         _name: &'static str,
         value: &T,
-    ) -> Result<Self::Ok, Error> {
-        value.serialize(self)
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_newtype_variant<T: ?Sized + ser::Serialize>(
@@ -274,51 +274,51 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _value: &T,
-    ) -> Result<Self::Ok, Error> {
-        Err(Error::top_level())
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Returns `Ok`.
-    fn serialize_none(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+    fn serialize_none(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Serializes the given value.
     fn serialize_some<T: ?Sized + ser::Serialize>(
         self,
         value: &T,
-    ) -> Result<Self::Ok, Error> {
-        value.serialize(self)
-    }
+    ) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 
     /// Serialize a sequence, given length (if any) is ignored.
     fn serialize_seq(
         self,
         _len: Option<usize>,
-    ) -> Result<Self::SerializeSeq, Error> {
-        Ok(SeqSerializer {
-            urlencoder: self.urlencoder,
-        })
-    }
+    ) -> Result<Self::SerializeSeq, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns an error.
     fn serialize_tuple(
         self,
         _len: usize,
-    ) -> Result<Self::SerializeTuple, Error> {
-        Ok(TupleSerializer {
-            urlencoder: self.urlencoder,
-        })
-    }
+    ) -> Result<Self::SerializeTuple, Error> { unreachable!() 
+
+
+
+}
 
     /// Returns an error.
     fn serialize_tuple_struct(
         self,
         _name: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleStruct, Error> {
-        Err(Error::top_level())
-    }
+    ) -> Result<Self::SerializeTupleStruct, Error> { unreachable!() 
+
+}
 
     /// Returns an error.
     fn serialize_tuple_variant(
@@ -327,20 +327,20 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeTupleVariant, Error> {
-        Err(Error::top_level())
-    }
+    ) -> Result<Self::SerializeTupleVariant, Error> { unreachable!() 
+
+}
 
     /// Serializes a map, given length is ignored.
     fn serialize_map(
         self,
         _len: Option<usize>,
-    ) -> Result<Self::SerializeMap, Error> {
-        Ok(MapSerializer {
-            urlencoder: self.urlencoder,
-            key: None,
-        })
-    }
+    ) -> Result<Self::SerializeMap, Error> { unreachable!() 
+
+
+
+
+}
 
     /// Serializes a struct, given length is ignored.
     fn serialize_struct(
@@ -360,9 +360,9 @@ where
         _variant_index: u32,
         _variant: &'static str,
         _len: usize,
-    ) -> Result<Self::SerializeStructVariant, Error> {
-        Err(Error::top_level())
-    }
+    ) -> Result<Self::SerializeStructVariant, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeSeq
@@ -376,13 +376,13 @@ where
     fn serialize_element<T: ?Sized + ser::Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<(), Error> {
-        value.serialize(pair::PairSerializer::new(self.urlencoder))
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeTuple
@@ -396,13 +396,13 @@ where
     fn serialize_element<T: ?Sized + ser::Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<(), Error> {
-        value.serialize(pair::PairSerializer::new(self.urlencoder))
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeTupleStruct
@@ -416,13 +416,13 @@ where
     fn serialize_field<T: ?Sized + ser::Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<(), Error> {
-        self.inner.serialize_field(value)
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        self.inner.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeTupleVariant
@@ -436,13 +436,13 @@ where
     fn serialize_field<T: ?Sized + ser::Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<(), Error> {
-        self.inner.serialize_field(value)
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        self.inner.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeMap
@@ -460,43 +460,43 @@ where
         &mut self,
         key: &K,
         value: &V,
-    ) -> Result<(), Error> {
-        let key_sink = key::KeySink::new(|key| {
-            let value_sink = value::ValueSink::new(self.urlencoder, &key);
-            value.serialize(part::PartSerializer::new(value_sink))?;
-            self.key = None;
-            Ok(())
-        });
-        let entry_serializer = part::PartSerializer::new(key_sink);
-        key.serialize(entry_serializer)
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     fn serialize_key<T: ?Sized + ser::Serialize>(
         &mut self,
         key: &T,
-    ) -> Result<(), Error> {
-        let key_sink = key::KeySink::new(|key| Ok(key.into()));
-        let key_serializer = part::PartSerializer::new(key_sink);
-        self.key = Some(key.serialize(key_serializer)?);
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+}
 
     fn serialize_value<T: ?Sized + ser::Serialize>(
         &mut self,
         value: &T,
-    ) -> Result<(), Error> {
-        {
-            let key = self.key.as_ref().ok_or_else(Error::no_key)?;
-            let value_sink = value::ValueSink::new(self.urlencoder, &key);
-            value.serialize(part::PartSerializer::new(value_sink))?;
-        }
-        self.key = None;
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        Ok(self.urlencoder)
-    }
+
+
+
+
+
+
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl<'input, 'output, Target> ser::SerializeStruct
@@ -533,13 +533,13 @@ where
         &mut self,
         key: &'static str,
         value: &T,
-    ) -> Result<(), Error> {
-        self.inner.serialize_field(key, value)
-    }
+    ) -> Result<(), Error> { unreachable!() 
 
-    fn end(self) -> Result<Self::Ok, Error> {
-        self.inner.end()
-    }
+}
+
+    fn end(self) -> Result<Self::Ok, Error> { unreachable!() 
+
+}
 }
 
 impl Error {
@@ -548,8 +548,8 @@ impl Error {
         Error::Custom(msg.into())
     }
 
-    fn no_key() -> Self {
-        let msg = "tried to serialize a value before serializing key";
-        Error::Custom(msg.into())
-    }
+    fn no_key() -> Self { unreachable!() 
+
+
+}
 }

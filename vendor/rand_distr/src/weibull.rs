@@ -42,12 +42,12 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::ScaleTooSmall => "scale is not positive in Weibull distribution",
-            Error::ShapeTooSmall => "shape is not positive in Weibull distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -58,27 +58,27 @@ impl<F> Weibull<F>
 where F: Float, OpenClosed01: Distribution<F>
 {
     /// Construct a new `Weibull` distribution with given `scale` and `shape`.
-    pub fn new(scale: F, shape: F) -> Result<Weibull<F>, Error> {
-        if !(scale > F::zero()) {
-            return Err(Error::ScaleTooSmall);
-        }
-        if !(shape > F::zero()) {
-            return Err(Error::ShapeTooSmall);
-        }
-        Ok(Weibull {
-            inv_shape: F::from(1.).unwrap() / shape,
-            scale,
-        })
-    }
+    pub fn new(scale: F, shape: F) -> Result<Weibull<F>, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Weibull<F>
 where F: Float, OpenClosed01: Distribution<F>
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        let x: F = rng.sample(OpenClosed01);
-        self.scale * (-x.ln()).powf(self.inv_shape)
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

@@ -89,28 +89,28 @@ pub struct Config {
 }
 
 impl Default for Config {
-    fn default() -> Self {
-        Self::new(5, true)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Config {
     /// Create a new `Config` with the specified `max_depth` and `strict` mode.
-    pub fn new(max_depth: usize, strict: bool) -> Self {
-        Self { max_depth, strict }
-    }
+    pub fn new(max_depth: usize, strict: bool) -> Self { unreachable!() 
+
+}
 
     /// Get maximum depth parameter.
-    fn max_depth(&self) -> usize {
-        self.max_depth
-    }
+    fn max_depth(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl Config {
     /// Deserializes a querystring from a `&[u8]` using this `Config`.
-    pub fn deserialize_bytes<'de, T: de::Deserialize<'de>>(&self, input: &'de [u8]) -> Result<T> {
-        T::deserialize(QsDeserializer::with_config(self, input)?)
-    }
+    pub fn deserialize_bytes<'de, T: de::Deserialize<'de>>(&self, input: &'de [u8]) -> Result<T> { unreachable!() 
+
+}
 
     // pub fn deserialize_bytes_sloppy<T: de::DeserializeOwned>(&self, input: &[u8])
     //     -> Result<T>
@@ -122,9 +122,9 @@ impl Config {
     // }
 
     /// Deserializes a querystring from a `&str` using this `Config`.
-    pub fn deserialize_str<'de, T: de::Deserialize<'de>>(&self, input: &'de str) -> Result<T> {
-        self.deserialize_bytes(input.as_bytes())
-    }
+    pub fn deserialize_str<'de, T: de::Deserialize<'de>>(&self, input: &'de str) -> Result<T> { unreachable!() 
+
+}
 }
 
 /// Deserializes a querystring from a `&[u8]`.
@@ -153,8 +153,8 @@ impl Config {
 ///     ).unwrap(), q);
 /// # }
 /// ```
-pub fn from_bytes<'de, T: de::Deserialize<'de>>(input: &'de [u8]) -> Result<T> {
-    Config::default().deserialize_bytes(input)
+pub fn from_bytes<'de, T: de::Deserialize<'de>>(input: &'de [u8]) -> Result<T> { unreachable!() 
+
 }
 
 /// Deserializes a querystring from a `&str`.
@@ -182,8 +182,8 @@ pub fn from_bytes<'de, T: de::Deserialize<'de>>(input: &'de [u8]) -> Result<T> {
 ///     q);
 /// # }
 /// ```
-pub fn from_str<'de, T: de::Deserialize<'de>>(input: &'de str) -> Result<T> {
-    from_bytes(input.as_bytes())
+pub fn from_str<'de, T: de::Deserialize<'de>>(input: &'de str) -> Result<T> { unreachable!() 
+
 }
 
 /// A deserializer for the querystring format.
@@ -205,17 +205,17 @@ enum Level<'a> {
 }
 
 impl<'a> QsDeserializer<'a> {
-    fn with_map(map: BTreeMap<Cow<'a, str>, Level<'a>>) -> Self {
-        QsDeserializer {
-            iter: map.into_iter(),
-            value: None,
-        }
-    }
+    fn with_map(map: BTreeMap<Cow<'a, str>, Level<'a>>) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Returns a new `QsDeserializer<'a>`.
-    fn with_config(config: &Config, input: &'a [u8]) -> Result<Self> {
-        parse::Parser::new(input, config.max_depth(), config.strict).as_deserializer()
-    }
+    fn with_config(config: &Config, input: &'a [u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
@@ -224,20 +224,20 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     fn deserialize_any<V>(mut self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        if self.iter.next().is_none() {
-            return visitor.visit_unit();
-        }
+    { unreachable!() 
 
-        Err(Error::top_level("primitive"))
-    }
+
+
+
+
+}
 
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_map(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -247,9 +247,9 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     /// Throws an error.
     ///
@@ -257,16 +257,16 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     fn deserialize_seq<V>(self, _visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        Err(Error::top_level("sequence"))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.deserialize_map(visitor)
-    }
+    { unreachable!() 
+
+}
 
     /// Throws an error.
     ///
@@ -274,9 +274,9 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     fn deserialize_tuple<V>(self, _len: usize, _visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        Err(Error::top_level("tuple"))
-    }
+    { unreachable!() 
+
+}
 
     /// Throws an error.
     ///
@@ -289,9 +289,9 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        Err(Error::top_level("tuple struct"))
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -301,9 +301,9 @@ impl<'de> de::Deserializer<'de> for QsDeserializer<'de> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(self)
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         bool
@@ -336,38 +336,38 @@ impl<'de> de::MapAccess<'de> for QsDeserializer<'de> {
     fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>>
     where
         K: de::DeserializeSeed<'de>,
-    {
-        if let Some((key, value)) = self.iter.next() {
-            self.value = Some(value);
-            let has_bracket = key.contains('[');
-            seed.deserialize(ParsableStringDeserializer(key))
-                .map(Some)
-                .map_err(|e| {
-                    if has_bracket {
-                        de::Error::custom(
-                            format!("{}\nInvalid field contains an encoded bracket -- did you mean to use non-strict mode?\n  https://docs.rs/serde_qs/latest/serde_qs/#strict-vs-non-strict-modes", e,)
-                        )
-                    } else {
-                        e
-                    }
-                })
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        if let Some(v) = self.value.take() {
-            seed.deserialize(LevelDeserializer(v))
-        } else {
-            Err(de::Error::custom(
-                "Somehow the map was empty after a non-empty key was returned",
-            ))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::EnumAccess<'de> for QsDeserializer<'de> {
@@ -377,52 +377,52 @@ impl<'de> de::EnumAccess<'de> for QsDeserializer<'de> {
     fn variant_seed<V>(mut self, seed: V) -> Result<(V::Value, Self::Variant)>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        if let Some((key, value)) = self.iter.next() {
-            self.value = Some(value);
-            Ok((seed.deserialize(ParsableStringDeserializer(key))?, self))
-        } else {
-            Err(de::Error::custom("No more values"))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::VariantAccess<'de> for QsDeserializer<'de> {
     type Error = Error;
-    fn unit_variant(self) -> Result<()> {
-        Ok(())
-    }
+    fn unit_variant(self) -> Result<()> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        if let Some(value) = self.value {
-            seed.deserialize(LevelDeserializer(value))
-        } else {
-            Err(de::Error::custom("no value to deserialize"))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        if let Some(value) = self.value {
-            de::Deserializer::deserialize_seq(LevelDeserializer(value), visitor)
-        } else {
-            Err(de::Error::custom("no value to deserialize"))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
     fn struct_variant<V>(self, _fields: &'static [&'static str], visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        if let Some(value) = self.value {
-            de::Deserializer::deserialize_map(LevelDeserializer(value), visitor)
-        } else {
-            Err(de::Error::custom("no value to deserialize"))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'de> de::EnumAccess<'de> for LevelDeserializer<'de> {
@@ -432,49 +432,49 @@ impl<'de> de::EnumAccess<'de> for LevelDeserializer<'de> {
     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant)>
     where
         V: de::DeserializeSeed<'de>,
-    {
-        match self.0 {
-            Level::Flat(x) => Ok((
-                seed.deserialize(ParsableStringDeserializer(x))?,
-                LevelDeserializer(Level::Invalid(
-                    "this value can only \
-                     deserialize to a \
-                     UnitVariant"
-                        .to_string(),
-                )),
-            )),
-            _ => Err(de::Error::custom(
-                "this value can only deserialize to a \
-                 UnitVariant",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::VariantAccess<'de> for LevelDeserializer<'de> {
     type Error = Error;
-    fn unit_variant(self) -> Result<()> {
-        Ok(())
-    }
+    fn unit_variant(self) -> Result<()> { unreachable!() 
+
+}
 
     fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        seed.deserialize(self)
-    }
+    { unreachable!() 
+
+}
     fn tuple_variant<V>(self, _len: usize, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        de::Deserializer::deserialize_seq(self, visitor)
-    }
+    { unreachable!() 
+
+}
     fn struct_variant<V>(self, _fields: &'static [&'static str], visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        de::Deserializer::deserialize_map(self, visitor)
-    }
+    { unreachable!() 
+
+}
 }
 
 struct LevelSeq<'a, I: Iterator<Item = Level<'a>>>(I);
@@ -484,13 +484,13 @@ impl<'de, I: Iterator<Item = Level<'de>>> de::SeqAccess<'de> for LevelSeq<'de, I
     fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>>
     where
         T: de::DeserializeSeed<'de>,
-    {
-        if let Some(v) = self.0.next() {
-            seed.deserialize(LevelDeserializer(v)).map(Some)
-        } else {
-            Ok(None)
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 struct LevelDeserializer<'a>(Level<'a>);
@@ -525,22 +525,22 @@ macro_rules! deserialize_primitive {
 }
 
 impl<'a> LevelDeserializer<'a> {
-    fn into_deserializer(self) -> Result<QsDeserializer<'a>> {
-        match self.0 {
-            Level::Nested(map) => Ok(QsDeserializer::with_map(map)),
-            Level::OrderedSeq(map) => Ok(QsDeserializer::with_map(
-                map.into_iter()
-                    .map(|(k, v)| (Cow::Owned(k.to_string()), v))
-                    .collect(),
-            )),
-            Level::Invalid(e) => Err(de::Error::custom(e)),
-            l => Err(de::Error::custom(format!(
-                "could not convert {:?} to \
-                 QsDeserializer<'a>",
-                l
-            ))),
-        }
-    }
+    fn into_deserializer(self) -> Result<QsDeserializer<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de> de::Deserializer<'de> for LevelDeserializer<'de> {
@@ -549,42 +549,42 @@ impl<'de> de::Deserializer<'de> for LevelDeserializer<'de> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::Nested(_) => self.into_deserializer()?.deserialize_map(visitor),
-            Level::OrderedSeq(map) => visitor.visit_seq(LevelSeq(map.into_values())),
-            Level::Sequence(seq) => visitor.visit_seq(LevelSeq(seq.into_iter())),
-            Level::Flat(x) => match x {
-                Cow::Owned(s) => visitor.visit_string(s),
-                Cow::Borrowed(s) => visitor.visit_borrowed_str(s),
-            },
-            Level::Invalid(e) => Err(de::Error::custom(e)),
-            Level::Uninitialised => Err(de::Error::custom(
-                "attempted to deserialize unitialised \
-                 value",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::Flat(ref x) if x == "" => visitor.visit_none(),
-            _ => visitor.visit_some(self),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::Flat(ref x) if x == "" => visitor.visit_unit(),
-            _ => Err(de::Error::custom("expected unit".to_owned())),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -594,40 +594,40 @@ impl<'de> de::Deserializer<'de> for LevelDeserializer<'de> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::Nested(map) => {
-                QsDeserializer::with_map(map).deserialize_enum(name, variants, visitor)
-            }
-            Level::Flat(_) => visitor.visit_enum(self),
-            x => Err(de::Error::custom(format!(
-                "{:?} does not appear to be \
-                 an enum",
-                x
-            ))),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn deserialize_newtype_struct<V>(self, _name: &'static str, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::Nested(_) => self.into_deserializer()?.deserialize_map(visitor),
-            Level::OrderedSeq(map) => visitor.visit_seq(LevelSeq(map.into_values())),
-            Level::Sequence(seq) => visitor.visit_seq(LevelSeq(seq.into_iter())),
-            Level::Flat(_) => {
-                // For a newtype_struct, attempt to deserialize a flat value as a
-                // single element sequence.
-                visitor.visit_seq(LevelSeq(vec![self.0].into_iter()))
-            }
-            Level::Invalid(e) => Err(de::Error::custom(e)),
-            Level::Uninitialised => Err(de::Error::custom(
-                "attempted to deserialize unitialised \
-                 value",
-            )),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// given the hint that this is a map, will first
     /// attempt to deserialize ordered sequences into a map
@@ -635,12 +635,12 @@ impl<'de> de::Deserializer<'de> for LevelDeserializer<'de> {
     fn deserialize_map<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        match self.0 {
-            Level::OrderedSeq(_) => self.into_deserializer()?.deserialize_map(visitor),
-            _ => self.deserialize_any(visitor),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     deserialize_primitive!(bool, deserialize_bool, visit_bool);
     deserialize_primitive!(i8, deserialize_i8, visit_i8);
@@ -693,9 +693,9 @@ impl<'de> de::Deserializer<'de> for ParsableStringDeserializer<'de> {
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        self.0.into_deserializer().deserialize_any(visitor)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_enum<V>(
         self,
@@ -705,9 +705,9 @@ impl<'de> de::Deserializer<'de> for ParsableStringDeserializer<'de> {
     ) -> Result<V::Value>
     where
         V: de::Visitor<'de>,
-    {
-        visitor.visit_enum(LevelDeserializer(Level::Flat(self.0)))
-    }
+    { unreachable!() 
+
+}
 
     forward_to_deserialize_any! {
         map

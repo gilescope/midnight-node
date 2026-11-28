@@ -36,17 +36,17 @@ struct Value {
 pub struct Entry<'a>(linked_hash_map::OccupiedEntry<'a, SurbId, Value>);
 
 impl<'a> Entry<'a> {
-	pub fn keys(&self) -> &SurbPayloadEncryptionKeys {
-		&self.0.get().keys
-	}
+	pub fn keys(&self) -> &SurbPayloadEncryptionKeys { unreachable!() 
 
-	pub fn message_id(&self) -> &MessageId {
-		&self.0.get().message_id
-	}
+}
 
-	pub fn remove(self) {
-		self.0.remove();
-	}
+	pub fn message_id(&self) -> &MessageId { unreachable!() 
+
+}
+
+	pub fn remove(self) { unreachable!() 
+
+}
 }
 
 pub struct SurbKeystore {
@@ -57,10 +57,10 @@ pub struct SurbKeystore {
 }
 
 impl SurbKeystore {
-	pub fn new(capacity: usize) -> Self {
-		debug_assert_ne!(capacity, 0);
-		Self { capacity, surbs: LinkedHashMap::with_capacity(capacity) }
-	}
+	pub fn new(capacity: usize) -> Self { unreachable!() 
+
+
+}
 
 	/// Create an entry for a new SURB. Returns the randomly generated ID and a mutable reference
 	/// to the keys, which should be filled in by the caller.
@@ -69,35 +69,35 @@ impl SurbKeystore {
 		rng: &mut (impl Rng + CryptoRng),
 		message_id: &MessageId,
 		log_target: &str,
-	) -> (SurbId, &mut SurbPayloadEncryptionKeys) {
-		// Discard the oldest SURB if we're already at capacity
-		debug_assert!(self.surbs.len() <= self.capacity);
-		if self.surbs.len() == self.capacity {
-			debug!(target: log_target, "Too many entries in SURB keystore; evicting oldest");
-			self.surbs.pop_front();
-		}
+	) -> (SurbId, &mut SurbPayloadEncryptionKeys) { unreachable!() 
 
-		let mut id = [0; SURB_ID_SIZE];
-		rng.fill_bytes(&mut id);
-		match self.surbs.entry(id) {
-			linked_hash_map::Entry::Occupied(_) => panic!(
-				"Randomly generated SURB ID matches an existing SURB ID; something wrong with RNG?"
-			),
-			linked_hash_map::Entry::Vacant(entry) => {
-				let value = entry.insert(Value {
-					keys: SurbPayloadEncryptionKeys::new(),
-					message_id: *message_id,
-				});
-				(id, &mut value.keys)
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Returns the entry for a SURB, or [`None`] if the ID is not recognised.
-	pub fn entry(&mut self, id: &SurbId) -> Option<Entry> {
-		match self.surbs.entry(*id) {
-			linked_hash_map::Entry::Occupied(entry) => Some(Entry(entry)),
-			linked_hash_map::Entry::Vacant(_) => None,
-		}
-	}
+	pub fn entry(&mut self, id: &SurbId) -> Option<Entry> { unreachable!() 
+
+
+
+
+}
 }

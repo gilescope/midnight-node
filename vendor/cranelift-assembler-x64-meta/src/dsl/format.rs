@@ -175,9 +175,9 @@ impl Format {
     }
 
     /// Return true if an instruction uses EFLAGS.
-    pub fn uses_eflags(&self) -> bool {
-        self.eflags != Eflags::None
-    }
+    pub fn uses_eflags(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Format {

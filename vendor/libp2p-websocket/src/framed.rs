@@ -71,32 +71,32 @@ where
     }
 
     /// Return the configured maximum number of redirects.
-    pub fn max_redirects(&self) -> u8 {
-        self.max_redirects
-    }
+    pub fn max_redirects(&self) -> u8 { unreachable!() 
+
+}
 
     /// Set max. number of redirects to follow.
-    pub fn set_max_redirects(&mut self, max: u8) -> &mut Self {
-        self.max_redirects = max;
-        self
-    }
+    pub fn set_max_redirects(&mut self, max: u8) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Get the max. frame data size we support.
-    pub fn max_data_size(&self) -> usize {
-        self.max_data_size
-    }
+    pub fn max_data_size(&self) -> usize { unreachable!() 
+
+}
 
     /// Set the max. frame data size we support.
-    pub fn set_max_data_size(&mut self, size: usize) -> &mut Self {
-        self.max_data_size = size;
-        self
-    }
+    pub fn set_max_data_size(&mut self, size: usize) -> &mut Self { unreachable!() 
+
+
+}
 
     /// Set the TLS configuration if TLS support is desired.
-    pub fn set_tls_config(&mut self, c: tls::Config) -> &mut Self {
-        self.tls_config = c;
-        self
-    }
+    pub fn set_tls_config(&mut self, c: tls::Config) -> &mut Self { unreachable!() 
+
+
+}
 }
 
 type TlsOrPlain<T> = future::Either<future::Either<client::TlsStream<T>, server::TlsStream<T>>, T>;
@@ -645,34 +645,34 @@ impl Data {
 }
 
 impl AsRef<[u8]> for Data {
-    fn as_ref(&self) -> &[u8] {
-        match self {
-            Data::Text(d) => d,
-            Data::Binary(d) => d,
-        }
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+
+
+
+}
 }
 
 impl Incoming {
-    pub fn is_data(&self) -> bool {
-        self.is_binary() || self.is_text()
-    }
+    pub fn is_data(&self) -> bool { unreachable!() 
 
-    pub fn is_binary(&self) -> bool {
-        matches!(self, Incoming::Data(Data::Binary(_)))
-    }
+}
 
-    pub fn is_text(&self) -> bool {
-        matches!(self, Incoming::Data(Data::Text(_)))
-    }
+    pub fn is_binary(&self) -> bool { unreachable!() 
 
-    pub fn is_pong(&self) -> bool {
-        matches!(self, Incoming::Pong(_))
-    }
+}
 
-    pub fn is_close(&self) -> bool {
-        matches!(self, Incoming::Closed(_))
-    }
+    pub fn is_text(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_pong(&self) -> bool { unreachable!() 
+
+}
+
+    pub fn is_close(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Data sent over the websocket connection.
@@ -688,9 +688,9 @@ pub enum OutgoingData {
 }
 
 impl<T> fmt::Debug for Connection<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Connection")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Connection<T>
@@ -749,19 +749,19 @@ where
     }
 
     /// Send binary application data to the remote.
-    pub fn send_data(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> {
-        self.send(OutgoingData::Binary(data))
-    }
+    pub fn send_data(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> { unreachable!() 
+
+}
 
     /// Send a PING to the remote.
-    pub fn send_ping(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> {
-        self.send(OutgoingData::Ping(data))
-    }
+    pub fn send_ping(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> { unreachable!() 
+
+}
 
     /// Send an unsolicited PONG to the remote.
-    pub fn send_pong(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> {
-        self.send(OutgoingData::Pong(data))
-    }
+    pub fn send_pong(&mut self, data: Vec<u8>) -> sink::Send<'_, Self, OutgoingData> { unreachable!() 
+
+}
 }
 
 impl<T> Stream for Connection<T>

@@ -48,9 +48,9 @@ impl<'scale, 'resolver, R: TypeResolver> Sequence<'scale, 'resolver, R> {
         Ok(Sequence { path, bytes, values: Array::new(item_bytes, type_id, len, types) })
     }
     /// Return the name of the sequence type, if one was given.
-    pub fn name(&self) -> Option<&'resolver str> {
-        self.path.iter().last().copied()
-    }
+    pub fn name(&self) -> Option<&'resolver str> { unreachable!() 
+
+}
     /// Return the full path to the sequence type (including the name) if one was given.
     pub fn path(&self) -> impl Iterator<Item = &'resolver str> + '_ {
         self.path.iter().copied()
@@ -61,9 +61,9 @@ impl<'scale, 'resolver, R: TypeResolver> Sequence<'scale, 'resolver, R> {
         self.values.skip_decoding()
     }
     /// The bytes representing this sequence and anything following it.
-    pub fn bytes_from_start(&self) -> &'scale [u8] {
-        self.bytes
-    }
+    pub fn bytes_from_start(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The bytes that have not yet been decoded in this sequence (this never includes the
     /// compact length preceeding the sequence items) and anything following it.
     pub fn bytes_from_undecoded(&self) -> &'scale [u8] {
@@ -85,9 +85,9 @@ impl<'scale, 'resolver, R: TypeResolver> Sequence<'scale, 'resolver, R> {
 // Iterating returns a representation of each field in the tuple type.
 impl<'scale, 'resolver, R: TypeResolver> Iterator for Sequence<'scale, 'resolver, R> {
     type Item = Result<SequenceItem<'scale, 'resolver, R>, DecodeError>;
-    fn next(&mut self) -> Option<Self::Item> {
-        Some(self.values.next()?.map(|item| SequenceItem { item }))
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// A single item in the Sequence.
@@ -103,31 +103,31 @@ where
 {
 }
 impl<'scale, 'resolver, R: TypeResolver> Clone for SequenceItem<'scale, 'resolver, R> {
-    fn clone(&self) -> Self {
-        SequenceItem { item: self.item.clone() }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'scale, 'resolver, R: TypeResolver> SequenceItem<'scale, 'resolver, R> {
     /// The bytes associated with this item.
-    pub fn bytes(&self) -> &'scale [u8] {
-        self.item.bytes()
-    }
+    pub fn bytes(&self) -> &'scale [u8] { unreachable!() 
+
+}
     /// The type ID associated with this item.
-    pub fn type_id(&self) -> &R::TypeId {
-        self.item.type_id()
-    }
+    pub fn type_id(&self) -> &R::TypeId { unreachable!() 
+
+}
     /// Decode this item using a visitor.
     pub fn decode_with_visitor<V: Visitor<TypeResolver = R>>(
         &self,
         visitor: V,
-    ) -> Result<V::Value<'scale, 'resolver>, V::Error> {
-        self.item.decode_with_visitor(visitor)
-    }
+    ) -> Result<V::Value<'scale, 'resolver>, V::Error> { unreachable!() 
+
+}
     /// Decode this item into a specific type via [`DecodeAsType`].
-    pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> {
-        self.item.decode_as_type()
-    }
+    pub fn decode_as_type<T: DecodeAsType>(&self) -> Result<T, crate::Error> { unreachable!() 
+
+}
 }
 
 impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'scale, 'resolver, R>
@@ -146,7 +146,7 @@ impl<'scale, 'resolver, R: TypeResolver> crate::visitor::DecodeItemIterator<'sca
     fn decode_item<V: Visitor<TypeResolver = R>>(
         &mut self,
         visitor: V,
-    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> {
-        (*self).decode_item(visitor)
-    }
+    ) -> Option<Result<V::Value<'scale, 'resolver>, V::Error>> { unreachable!() 
+
+}
 }

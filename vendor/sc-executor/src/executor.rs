@@ -127,10 +127,10 @@ impl<H> WasmExecutorBuilder<H> {
 	/// Create the wasm executor and follow/ignore onchain heap pages value.
 	///
 	/// By default this the onchain heap pages value is followed.
-	pub fn with_ignore_onchain_heap_pages(mut self, ignore_onchain_heap_pages: bool) -> Self {
-		self.ignore_onchain_heap_pages = ignore_onchain_heap_pages;
-		self
-	}
+	pub fn with_ignore_onchain_heap_pages(mut self, ignore_onchain_heap_pages: bool) -> Self { unreachable!() 
+
+
+}
 
 	/// Create the wasm executor with the given maximum number of `instances`.
 	///
@@ -150,10 +150,10 @@ impl<H> WasmExecutorBuilder<H> {
 	/// with the compiled execution method is used.
 	///
 	/// By default there is no `cache_path` given.
-	pub fn with_cache_path(mut self, cache_path: impl Into<PathBuf>) -> Self {
-		self.cache_path = Some(cache_path.into());
-		self
-	}
+	pub fn with_cache_path(mut self, cache_path: impl Into<PathBuf>) -> Self { unreachable!() 
+
+
+}
 
 	/// Create the wasm executor and allow/forbid missing host functions.
 	///
@@ -238,9 +238,9 @@ impl<H> Clone for WasmExecutor<H> {
 }
 
 impl Default for WasmExecutor<sp_io::SubstrateHostFunctions> {
-	fn default() -> Self {
-		WasmExecutorBuilder::new().build()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<H> WasmExecutor<H> {
@@ -269,26 +269,26 @@ impl<H> WasmExecutor<H> {
 		max_runtime_instances: usize,
 		cache_path: Option<PathBuf>,
 		runtime_cache_size: u8,
-	) -> Self {
-		WasmExecutor {
-			method,
-			default_onchain_heap_alloc_strategy: unwrap_heap_pages(
-				default_heap_pages.map(|h| HeapAllocStrategy::Static { extra_pages: h as _ }),
-			),
-			default_offchain_heap_alloc_strategy: unwrap_heap_pages(
-				default_heap_pages.map(|h| HeapAllocStrategy::Static { extra_pages: h as _ }),
-			),
-			ignore_onchain_heap_pages: false,
-			cache: Arc::new(RuntimeCache::new(
-				max_runtime_instances,
-				cache_path.clone(),
-				runtime_cache_size,
-			)),
-			cache_path,
-			allow_missing_host_functions: false,
-			phantom: PhantomData,
-		}
-	}
+	) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Instantiate a builder for creating an instance of `Self`.
 	pub fn builder() -> WasmExecutorBuilder<H> {
@@ -297,9 +297,9 @@ impl<H> WasmExecutor<H> {
 
 	/// Ignore missing function imports if set true.
 	#[deprecated(note = "use `Self::builder` method instead of it")]
-	pub fn allow_missing_host_functions(&mut self, allow_missing_host_functions: bool) {
-		self.allow_missing_host_functions = allow_missing_host_functions
-	}
+	pub fn allow_missing_host_functions(&mut self, allow_missing_host_functions: bool) { unreachable!() 
+
+}
 }
 
 impl<H> WasmExecutor<H>
@@ -387,18 +387,18 @@ where
 		allow_missing_host_functions: bool,
 		export_name: &str,
 		call_data: &[u8],
-	) -> (std::result::Result<Vec<u8>, Error>, Option<AllocationStats>) {
-		let mut allocation_stats = None;
-		let result = self.uncached_call_impl(
-			runtime_blob,
-			ext,
-			allow_missing_host_functions,
-			export_name,
-			call_data,
-			&mut allocation_stats,
-		);
-		(result, allocation_stats)
-	}
+	) -> (std::result::Result<Vec<u8>, Error>, Option<AllocationStats>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn uncached_call_impl(
 		&self,

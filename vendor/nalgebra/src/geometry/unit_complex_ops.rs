@@ -47,9 +47,9 @@ impl<T: SimdRealField> Mul<Self> for UnitComplex<T> {
     type Output = Self;
 
     #[inline]
-    fn mul(self, rhs: Self) -> Self {
-        Unit::new_unchecked(self.into_inner() * rhs.into_inner())
-    }
+    fn mul(self, rhs: Self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, T: SimdRealField> Mul<UnitComplex<T>> for &'a UnitComplex<T>
@@ -59,9 +59,9 @@ where
     type Output = UnitComplex<T>;
 
     #[inline]
-    fn mul(self, rhs: UnitComplex<T>) -> Self::Output {
-        Unit::new_unchecked(self.complex() * rhs.into_inner())
-    }
+    fn mul(self, rhs: UnitComplex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> Mul<&'b UnitComplex<T>> for UnitComplex<T>
@@ -71,9 +71,9 @@ where
     type Output = Self;
 
     #[inline]
-    fn mul(self, rhs: &'b UnitComplex<T>) -> Self::Output {
-        Unit::new_unchecked(self.into_inner() * rhs.as_ref())
-    }
+    fn mul(self, rhs: &'b UnitComplex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<'a, 'b, T: SimdRealField> Mul<&'b UnitComplex<T>> for &'a UnitComplex<T>
@@ -83,9 +83,9 @@ where
     type Output = UnitComplex<T>;
 
     #[inline]
-    fn mul(self, rhs: &'b UnitComplex<T>) -> Self::Output {
-        Unit::new_unchecked(self.complex() * rhs.as_ref())
-    }
+    fn mul(self, rhs: &'b UnitComplex<T>) -> Self::Output { unreachable!() 
+
+}
 }
 
 // UnitComplex ÷ UnitComplex
@@ -96,10 +96,10 @@ where
     type Output = Self;
 
     #[inline]
-    fn div(self, rhs: Self) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        Unit::new_unchecked(self.into_inner() * rhs.conjugate().into_inner())
-    }
+    fn div(self, rhs: Self) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: SimdRealField> Div<UnitComplex<T>> for &'a UnitComplex<T>
@@ -109,10 +109,10 @@ where
     type Output = UnitComplex<T>;
 
     #[inline]
-    fn div(self, rhs: UnitComplex<T>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        Unit::new_unchecked(self.complex() * rhs.conjugate().into_inner())
-    }
+    fn div(self, rhs: UnitComplex<T>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<'b, T: SimdRealField> Div<&'b UnitComplex<T>> for UnitComplex<T>
@@ -122,10 +122,10 @@ where
     type Output = Self;
 
     #[inline]
-    fn div(self, rhs: &'b UnitComplex<T>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        Unit::new_unchecked(self.into_inner() * rhs.conjugate().into_inner())
-    }
+    fn div(self, rhs: &'b UnitComplex<T>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 impl<'a, 'b, T: SimdRealField> Div<&'b UnitComplex<T>> for &'a UnitComplex<T>
@@ -135,10 +135,10 @@ where
     type Output = UnitComplex<T>;
 
     #[inline]
-    fn div(self, rhs: &'b UnitComplex<T>) -> Self::Output {
-        #[allow(clippy::suspicious_arithmetic_impl)]
-        Unit::new_unchecked(self.complex() * rhs.conjugate().into_inner())
-    }
+    fn div(self, rhs: &'b UnitComplex<T>) -> Self::Output { unreachable!() 
+
+
+}
 }
 
 macro_rules! complex_op_impl(
@@ -329,9 +329,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: UnitComplex<T>) {
-        *self = self.clone() * rhs
-    }
+    fn mul_assign(&mut self, rhs: UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> MulAssign<&'b UnitComplex<T>> for UnitComplex<T>
@@ -339,9 +339,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &'b UnitComplex<T>) {
-        *self = self.clone() * rhs
-    }
+    fn mul_assign(&mut self, rhs: &'b UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 // UnitComplex /= UnitComplex
@@ -350,9 +350,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: UnitComplex<T>) {
-        *self = self.clone() / rhs
-    }
+    fn div_assign(&mut self, rhs: UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> DivAssign<&'b UnitComplex<T>> for UnitComplex<T>
@@ -360,9 +360,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: &'b UnitComplex<T>) {
-        *self = self.clone() / rhs
-    }
+    fn div_assign(&mut self, rhs: &'b UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 // UnitComplex ×= Rotation
@@ -371,9 +371,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: Rotation<T, 2>) {
-        *self = self.clone() * rhs
-    }
+    fn mul_assign(&mut self, rhs: Rotation<T, 2>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> MulAssign<&'b Rotation<T, 2>> for UnitComplex<T>
@@ -381,9 +381,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &'b Rotation<T, 2>) {
-        *self = self.clone() * rhs
-    }
+    fn mul_assign(&mut self, rhs: &'b Rotation<T, 2>) { unreachable!() 
+
+}
 }
 
 // UnitComplex ÷= Rotation
@@ -392,9 +392,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: Rotation<T, 2>) {
-        *self = self.clone() / rhs
-    }
+    fn div_assign(&mut self, rhs: Rotation<T, 2>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> DivAssign<&'b Rotation<T, 2>> for UnitComplex<T>
@@ -402,9 +402,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: &'b Rotation<T, 2>) {
-        *self = self.clone() / rhs
-    }
+    fn div_assign(&mut self, rhs: &'b Rotation<T, 2>) { unreachable!() 
+
+}
 }
 
 // Rotation ×= UnitComplex
@@ -413,9 +413,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: UnitComplex<T>) {
-        self.mul_assign(rhs.to_rotation_matrix())
-    }
+    fn mul_assign(&mut self, rhs: UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> MulAssign<&'b UnitComplex<T>> for Rotation<T, 2>
@@ -423,9 +423,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn mul_assign(&mut self, rhs: &'b UnitComplex<T>) {
-        self.mul_assign(rhs.clone().to_rotation_matrix())
-    }
+    fn mul_assign(&mut self, rhs: &'b UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 // Rotation ÷= UnitComplex
@@ -434,9 +434,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: UnitComplex<T>) {
-        self.div_assign(rhs.to_rotation_matrix())
-    }
+    fn div_assign(&mut self, rhs: UnitComplex<T>) { unreachable!() 
+
+}
 }
 
 impl<'b, T: SimdRealField> DivAssign<&'b UnitComplex<T>> for Rotation<T, 2>
@@ -444,7 +444,7 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn div_assign(&mut self, rhs: &'b UnitComplex<T>) {
-        self.div_assign(rhs.clone().to_rotation_matrix())
-    }
+    fn div_assign(&mut self, rhs: &'b UnitComplex<T>) { unreachable!() 
+
+}
 }

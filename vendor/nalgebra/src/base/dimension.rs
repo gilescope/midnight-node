@@ -42,9 +42,9 @@ impl Serialize for Dyn {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.0.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -52,9 +52,9 @@ impl<'de> Deserialize<'de> for Dyn {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        usize::deserialize(deserializer).map(|x| Dyn(x))
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Trait implemented by `Dyn`.
@@ -92,9 +92,9 @@ pub unsafe trait Dim: Any + Debug + Copy + PartialEq + Send + Sync {
 
 unsafe impl Dim for Dyn {
     #[inline]
-    fn try_to_usize() -> Option<usize> {
-        None
-    }
+    fn try_to_usize() -> Option<usize> { unreachable!() 
+
+}
 
     #[inline]
     fn from_usize(dim: usize) -> Self {
@@ -111,18 +111,18 @@ impl Add<usize> for Dyn {
     type Output = Dyn;
 
     #[inline]
-    fn add(self, rhs: usize) -> Self {
-        Self(self.0 + rhs)
-    }
+    fn add(self, rhs: usize) -> Self { unreachable!() 
+
+}
 }
 
 impl Sub<usize> for Dyn {
     type Output = Dyn;
 
     #[inline]
-    fn sub(self, rhs: usize) -> Self {
-        Self(self.0 - rhs)
-    }
+    fn sub(self, rhs: usize) -> Self { unreachable!() 
+
+}
 }
 
 /*
@@ -238,9 +238,9 @@ impl<const D: usize> Serialize for Const<D> {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        ().serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -248,9 +248,9 @@ impl<'de, const D: usize> Deserialize<'de> for Const<D> {
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'de>,
-    {
-        <()>::deserialize(deserializer).map(|_| Const::<D>)
-    }
+    { unreachable!() 
+
+}
 }
 
 pub trait ToConst {
@@ -263,9 +263,9 @@ pub trait ToTypenum {
 
 unsafe impl<const T: usize> Dim for Const<T> {
     #[inline]
-    fn try_to_usize() -> Option<usize> {
-        Some(T)
-    }
+    fn try_to_usize() -> Option<usize> { unreachable!() 
+
+}
 
     #[inline]
     fn value(&self) -> usize {
@@ -273,10 +273,10 @@ unsafe impl<const T: usize> Dim for Const<T> {
     }
 
     #[inline]
-    fn from_usize(dim: usize) -> Self {
-        assert_eq!(dim, T);
-        Self
-    }
+    fn from_usize(dim: usize) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<const T: usize> DimName for Const<T> {
@@ -288,9 +288,9 @@ impl<const T: usize> DimName for Const<T> {
     }
 
     #[inline]
-    fn dim() -> usize {
-        T
-    }
+    fn dim() -> usize { unreachable!() 
+
+}
 }
 
 pub type U1 = Const<1>;

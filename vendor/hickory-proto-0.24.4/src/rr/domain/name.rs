@@ -281,13 +281,13 @@ impl Name {
     /// assert_eq!(Name::from_str("com.").unwrap().base_name(), Name::root());
     /// assert_eq!(Name::root().base_name(), Name::root());
     /// ```
-    pub fn base_name(&self) -> Self {
-        let length = self.label_ends.len();
-        if length > 0 {
-            return self.trim_to(length - 1);
-        }
-        self.clone()
-    }
+    pub fn base_name(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Trims to the number of labels specified
     ///
@@ -417,9 +417,9 @@ impl Name {
 
     /// Returns whether the length of the labels, in bytes is 0. In practice, since '.' counts as
     /// 1, this is never the case so the method returns false.
-    pub fn is_empty(&self) -> bool {
-        false
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// attempts to parse a name such as `"example.com."` or `"subdomain.example.com."`
     ///
@@ -701,25 +701,25 @@ impl Name {
     }
 
     /// Case sensitive comparison
-    pub fn cmp_case(&self, other: &Self) -> Ordering {
-        self.cmp_with_f::<CaseSensitive>(other)
-    }
+    pub fn cmp_case(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     /// Compares the Names, in a case sensitive manner
-    pub fn eq_case(&self, other: &Self) -> bool {
-        self.cmp_with_f::<CaseSensitive>(other) == Ordering::Equal
-    }
+    pub fn eq_case(&self, other: &Self) -> bool { unreachable!() 
+
+}
 
     /// Converts this name into an ascii safe string.
     ///
     /// If the name is an IDNA name, then the name labels will be returned with the `xn--` prefix.
     ///  see `to_utf8` or the `Display` impl for methods which convert labels to utf8.
-    pub fn to_ascii(&self) -> String {
-        let mut s = String::with_capacity(self.len());
-        self.write_labels::<String, LabelEncAscii>(&mut s)
-            .expect("string conversion of name should not fail");
-        s
-    }
+    pub fn to_ascii(&self) -> String { unreachable!() 
+
+
+
+
+}
 
     /// Converts the Name labels to the utf8 String form.
     ///
@@ -731,64 +731,64 @@ impl Name {
     }
 
     /// Converts a *.arpa Name in a PTR record back into an IpNet if possible.
-    pub fn parse_arpa_name(&self) -> Result<IpNet, ProtoError> {
-        if !self.is_fqdn() {
-            return Err("PQDN cannot be valid arpa name".into());
-        }
-        let mut iter = self.iter().rev();
-        let first = iter
-            .next()
-            .ok_or_else(|| ProtoError::from("not an arpa address"))?;
-        if !"arpa".eq_ignore_ascii_case(std::str::from_utf8(first)?) {
-            return Err("not an arpa address".into());
-        }
-        let second = iter
-            .next()
-            .ok_or_else(|| ProtoError::from("invalid arpa address"))?;
-        let mut prefix_len: u8 = 0;
-        match &std::str::from_utf8(second)?.to_ascii_lowercase()[..] {
-            "in-addr" => {
-                let mut octets: [u8; 4] = [0; 4];
-                for octet in octets.iter_mut() {
-                    match iter.next() {
-                        Some(label) => *octet = std::str::from_utf8(label)?.parse()?,
-                        None => break,
-                    }
-                    prefix_len += 8;
-                }
-                if iter.next().is_some() {
-                    return Err("unrecognized in-addr.arpa.".into());
-                }
-                Ok(IpNet::V4(
-                    Ipv4Net::new(octets.into(), prefix_len).expect("Ipv4Net::new"),
-                ))
-            }
-            "ip6" => {
-                let mut address: u128 = 0;
-                while prefix_len < 128 {
-                    match iter.next() {
-                        Some(label) => {
-                            if label.len() == 1 {
-                                prefix_len += 4;
-                                let hex = u8::from_str_radix(std::str::from_utf8(label)?, 16)?;
-                                address |= u128::from(hex) << (128 - prefix_len);
-                            } else {
-                                return Err("invalid label length for ip6.arpa".into());
-                            }
-                        }
-                        None => break,
-                    }
-                }
-                if iter.next().is_some() {
-                    return Err("unrecognized ip6.arpa.".into());
-                }
-                Ok(IpNet::V6(
-                    Ipv6Net::new(address.into(), prefix_len).expect("Ipv6Net::new"),
-                ))
-            }
-            _ => Err("unrecognized arpa address".into()),
-        }
-    }
+    pub fn parse_arpa_name(&self) -> Result<IpNet, ProtoError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn write_labels<W: Write, E: LabelEnc>(&self, f: &mut W) -> Result<(), fmt::Error> {
         let mut iter = self.iter().map(|b| Label::from_raw_bytes(b).unwrap());
@@ -846,9 +846,9 @@ impl Name {
     /// let name = Name::root();
     /// assert!(!name.is_wildcard());
     /// ```
-    pub fn is_wildcard(&self) -> bool {
-        self.iter().next().is_some_and(|l| l == b"*")
-    }
+    pub fn is_wildcard(&self) -> bool { unreachable!() 
+
+}
 
     /// Converts a name to a wildcard, by replacing the first label with `*`
     ///
@@ -865,26 +865,26 @@ impl Name {
     /// let name = Name::root().into_wildcard();
     /// assert_eq!(name, Name::root());
     /// ```
-    pub fn into_wildcard(self) -> Self {
-        if self.label_ends.is_empty() {
-            return Self::root();
-        }
-        let mut label_data = TinyVec::new();
-        label_data.push(b'*');
-        let mut label_ends = TinyVec::new();
-        label_ends.push(1);
+    pub fn into_wildcard(self) -> Self { unreachable!() 
 
-        // this is not using the Name::extend_name function as it should always be shorter than the original name, so length check is unnecessary
-        for label in self.iter().skip(1) {
-            label_data.extend_from_slice(label);
-            label_ends.push(label_data.len() as u8);
-        }
-        Self {
-            label_data,
-            label_ends,
-            is_fqdn: self.is_fqdn,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::fmt::Debug for Name {
@@ -908,9 +908,9 @@ impl LabelEnc for LabelEncAscii {
         Label::from_ascii(name)
     }
 
-    fn write_label<W: Write>(f: &mut W, label: &Label) -> Result<(), fmt::Error> {
-        label.write_ascii(f)
-    }
+    fn write_label<W: Write>(f: &mut W, label: &Label) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 struct LabelEncUtf8;
@@ -949,10 +949,10 @@ impl<'a> Iterator for LabelIter<'a> {
         Some(&self.name.label_data[start as usize..end as usize])
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let len = self.end.saturating_sub(self.start) as usize;
-        (len, Some(len))
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+}
 }
 
 impl ExactSizeIterator for LabelIter<'_> {}
@@ -979,89 +979,89 @@ impl<'a> IntoIterator for &'a Name {
     type Item = &'a [u8];
     type IntoIter = LabelIter<'a>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl From<IpAddr> for Name {
-    fn from(addr: IpAddr) -> Self {
-        match addr {
-            IpAddr::V4(ip) => ip.into(),
-            IpAddr::V6(ip) => ip.into(),
-        }
-    }
+    fn from(addr: IpAddr) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Ipv4Addr> for Name {
-    fn from(addr: Ipv4Addr) -> Self {
-        let octets = addr.octets();
+    fn from(addr: Ipv4Addr) -> Self { unreachable!() 
 
-        let mut labels =
-            octets
-                .iter()
-                .rev()
-                .fold(Vec::<Label>::with_capacity(6), |mut labels, o| {
-                    let label: Label = format!("{o}")
-                        .as_bytes()
-                        .into_label()
-                        .expect("IP octet to label should never fail");
-                    labels.push(label);
-                    labels
-                });
 
-        labels.push(
-            b"in-addr"
-                .into_label()
-                .expect("simple name should never fail"),
-        );
-        labels.push(b"arpa".into_label().expect("simple name should never fail"));
 
-        Self::from_labels(labels).expect("a translation of Ipv4Addr should never fail")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Ipv6Addr> for Name {
-    fn from(addr: Ipv6Addr) -> Self {
-        let segments = addr.segments();
+    fn from(addr: Ipv6Addr) -> Self { unreachable!() 
 
-        let mut labels =
-            segments
-                .iter()
-                .rev()
-                .fold(Vec::<Label>::with_capacity(34), |mut labels, o| {
-                    labels.push(
-                        format!("{:x}", (*o & 0x000F) as u8)
-                            .as_bytes()
-                            .into_label()
-                            .expect("IP octet to label should never fail"),
-                    );
-                    labels.push(
-                        format!("{:x}", (*o >> 4 & 0x000F) as u8)
-                            .as_bytes()
-                            .into_label()
-                            .expect("IP octet to label should never fail"),
-                    );
-                    labels.push(
-                        format!("{:x}", (*o >> 8 & 0x000F) as u8)
-                            .as_bytes()
-                            .into_label()
-                            .expect("IP octet to label should never fail"),
-                    );
-                    labels.push(
-                        format!("{:x}", (*o >> 12 & 0x000F) as u8)
-                            .as_bytes()
-                            .into_label()
-                            .expect("IP octet to label should never fail"),
-                    );
-                    labels
-                });
 
-        labels.push(b"ip6".into_label().expect("simple name should never fail"));
-        labels.push(b"arpa".into_label().expect("simple name should never fail"));
 
-        Self::from_labels(labels).expect("a translation of Ipv6Addr should never fail")
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialEq<Self> for Name {
@@ -1229,9 +1229,9 @@ impl fmt::Display for Name {
 }
 
 impl PartialOrd<Self> for Name {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for Name {
@@ -1270,9 +1270,9 @@ impl Ord for Name {
     ///            *.z.example
     ///            \200.z.example
     /// ```
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.cmp_with_f::<CaseInsensitive>(other)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 /// This is the list of states for the label parsing state machine
@@ -1300,9 +1300,9 @@ pub trait IntoName: Sized {
 
 impl IntoName for &str {
     /// Performs a utf8, IDNA or punycode, translation of the `str` into `Name`
-    fn into_name(self) -> ProtoResult<Name> {
-        Name::from_utf8(self)
-    }
+    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
+
+}
 }
 
 impl IntoName for String {
@@ -1314,18 +1314,18 @@ impl IntoName for String {
 
 impl IntoName for &String {
     /// Performs a utf8, IDNA or punycode, translation of the `&String` into `Name`
-    fn into_name(self) -> ProtoResult<Name> {
-        Name::from_utf8(self)
-    }
+    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
+
+}
 }
 
 impl<T> IntoName for T
 where
     T: Into<Name>,
 {
-    fn into_name(self) -> ProtoResult<Name> {
-        Ok(self.into())
-    }
+    fn into_name(self) -> ProtoResult<Name> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-config")]
@@ -1333,9 +1333,9 @@ impl Serialize for Name {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        serializer.serialize_str(&self.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-config")]
@@ -1343,10 +1343,10 @@ impl<'de> Deserialize<'de> for Name {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let s = String::deserialize(deserializer)?;
-        FromStr::from_str(&s).map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

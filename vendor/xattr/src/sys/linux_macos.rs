@@ -26,25 +26,25 @@ pub struct XAttrs {
 // Furthermore, borrowing makes the API messy.
 impl Iterator for XAttrs {
     type Item = OsString;
-    fn next(&mut self) -> Option<OsString> {
-        let data = &self.data[self.offset..];
-        if data.is_empty() {
-            None
-        } else {
-            // always null terminated (unless empty).
-            let end = data.iter().position(|&b| b == 0u8).unwrap();
-            self.offset += end + 1;
-            Some(OsStr::from_bytes(&data[..end]).to_owned())
-        }
-    }
+    fn next(&mut self) -> Option<OsString> { unreachable!() 
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        if self.data.len() == self.offset {
-            (0, Some(0))
-        } else {
-            (1, None)
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A macro to abstract away some of the boilerplate when calling `allocate_loop` with rustix
@@ -62,59 +62,59 @@ macro_rules! allocate_loop {
     };
 }
 
-pub fn get_fd(fd: BorrowedFd<'_>, name: &OsStr) -> io::Result<Vec<u8>> {
-    allocate_loop!(|buf| rfs::fgetxattr(fd, name, buf))
+pub fn get_fd(fd: BorrowedFd<'_>, name: &OsStr) -> io::Result<Vec<u8>> { unreachable!() 
+
 }
 
-pub fn set_fd(fd: BorrowedFd<'_>, name: &OsStr, value: &[u8]) -> io::Result<()> {
-    rfs::fsetxattr(fd, name, value, rfs::XattrFlags::empty())?;
-    Ok(())
+pub fn set_fd(fd: BorrowedFd<'_>, name: &OsStr, value: &[u8]) -> io::Result<()> { unreachable!() 
+
+
 }
 
-pub fn remove_fd(fd: BorrowedFd<'_>, name: &OsStr) -> io::Result<()> {
-    rfs::fremovexattr(fd, name)?;
-    Ok(())
+pub fn remove_fd(fd: BorrowedFd<'_>, name: &OsStr) -> io::Result<()> { unreachable!() 
+
+
 }
 
-pub fn list_fd(fd: BorrowedFd<'_>) -> io::Result<XAttrs> {
-    let vec = allocate_loop!(|buf| rfs::flistxattr(fd, buf))?;
-    Ok(XAttrs {
-        data: vec.into_boxed_slice(),
-        offset: 0,
-    })
+pub fn list_fd(fd: BorrowedFd<'_>) -> io::Result<XAttrs> { unreachable!() 
+
+
+
+
+
 }
 
-pub fn get_path(path: &Path, name: &OsStr, deref: bool) -> io::Result<Vec<u8>> {
-    if deref {
-        allocate_loop!(|buf| rfs::getxattr(path, name, buf))
-    } else {
-        allocate_loop!(|buf| rfs::lgetxattr(path, name, buf))
-    }
+pub fn get_path(path: &Path, name: &OsStr, deref: bool) -> io::Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
 }
 
-pub fn set_path(path: &Path, name: &OsStr, value: &[u8], deref: bool) -> io::Result<()> {
-    let setxattr_func = if deref { rfs::setxattr } else { rfs::lsetxattr };
-    setxattr_func(path, name, value, rfs::XattrFlags::empty())?;
-    Ok(())
+pub fn set_path(path: &Path, name: &OsStr, value: &[u8], deref: bool) -> io::Result<()> { unreachable!() 
+
+
+
 }
 
-pub fn remove_path(path: &Path, name: &OsStr, deref: bool) -> io::Result<()> {
-    if deref {
-        rfs::removexattr(path, name)
-    } else {
-        rfs::lremovexattr(path, name)
-    }?;
-    Ok(())
+pub fn remove_path(path: &Path, name: &OsStr, deref: bool) -> io::Result<()> { unreachable!() 
+
+
+
+
+
+
 }
 
-pub fn list_path(path: &Path, deref: bool) -> io::Result<XAttrs> {
-    let vec = if deref {
-        allocate_loop!(|buf| rfs::listxattr(path, buf))
-    } else {
-        allocate_loop!(|buf| rfs::llistxattr(path, buf))
-    }?;
-    Ok(XAttrs {
-        data: vec.into_boxed_slice(),
-        offset: 0,
-    })
+pub fn list_path(path: &Path, deref: bool) -> io::Result<XAttrs> { unreachable!() 
+
+
+
+
+
+
+
+
+
 }

@@ -41,9 +41,9 @@ pub struct Signed<Payload, RealPayload = Payload>(UncheckedSigned<Payload, RealP
 
 impl<Payload, RealPayload> Signed<Payload, RealPayload> {
 	/// Convert back to an unchecked type.
-	pub fn into_unchecked(self) -> UncheckedSigned<Payload, RealPayload> {
-		self.0
-	}
+	pub fn into_unchecked(self) -> UncheckedSigned<Payload, RealPayload> { unreachable!() 
+
+}
 }
 
 /// Unchecked signed data, can be converted to `Signed` by checking the signature.
@@ -71,18 +71,18 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> Signed<Payload, RealPa
 		signature: ValidatorSignature,
 		context: &SigningContext<H>,
 		key: &ValidatorId,
-	) -> Option<Self> {
-		let s = UncheckedSigned {
-			payload,
-			validator_index,
-			signature,
-			real_payload: std::marker::PhantomData,
-		};
+	) -> Option<Self> { unreachable!() 
 
-		s.check_signature(context, key).ok()?;
 
-		Some(Self(s))
-	}
+
+
+
+
+
+
+
+
+}
 
 	/// Create a new `Signed` by signing data.
 	#[cfg(feature = "std")]
@@ -92,60 +92,60 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> Signed<Payload, RealPa
 		context: &SigningContext<H>,
 		validator_index: ValidatorIndex,
 		key: &ValidatorId,
-	) -> Result<Option<Self>, KeystoreError> {
-		let r = UncheckedSigned::sign(keystore, payload, context, validator_index, key)?;
-		Ok(r.map(Self))
-	}
+	) -> Result<Option<Self>, KeystoreError> { unreachable!() 
+
+
+}
 
 	/// Try to convert from `UncheckedSigned` by checking the signature.
 	pub fn try_from_unchecked<H: Encode>(
 		unchecked: UncheckedSigned<Payload, RealPayload>,
 		context: &SigningContext<H>,
 		key: &ValidatorId,
-	) -> Result<Self, UncheckedSigned<Payload, RealPayload>> {
-		if unchecked.check_signature(context, key).is_ok() {
-			Ok(Self(unchecked))
-		} else {
-			Err(unchecked)
-		}
-	}
+	) -> Result<Self, UncheckedSigned<Payload, RealPayload>> { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get a reference to data as unchecked.
-	pub fn as_unchecked(&self) -> &UncheckedSigned<Payload, RealPayload> {
-		&self.0
-	}
+	pub fn as_unchecked(&self) -> &UncheckedSigned<Payload, RealPayload> { unreachable!() 
+
+}
 
 	/// Immutably access the payload.
 	#[inline]
-	pub fn payload(&self) -> &Payload {
-		&self.0.payload
-	}
+	pub fn payload(&self) -> &Payload { unreachable!() 
+
+}
 
 	/// Immutably access the validator index.
 	#[inline]
-	pub fn validator_index(&self) -> ValidatorIndex {
-		self.0.validator_index
-	}
+	pub fn validator_index(&self) -> ValidatorIndex { unreachable!() 
+
+}
 
 	/// Immutably access the signature.
 	#[inline]
-	pub fn signature(&self) -> &ValidatorSignature {
-		&self.0.signature
-	}
+	pub fn signature(&self) -> &ValidatorSignature { unreachable!() 
+
+}
 
 	/// Discard signing data, get the payload
 	#[inline]
-	pub fn into_payload(self) -> Payload {
-		self.0.payload
-	}
+	pub fn into_payload(self) -> Payload { unreachable!() 
+
+}
 
 	/// Convert `Payload` into `RealPayload`.
 	pub fn convert_payload(&self) -> Signed<RealPayload>
 	where
 		for<'a> &'a Payload: Into<RealPayload>,
-	{
-		Signed(self.0.unchecked_convert_payload())
-	}
+	{ unreachable!() 
+
+}
 
 	/// Convert `Payload` into some claimed `SuperPayload` if the encoding matches.
 	///
@@ -157,18 +157,18 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> Signed<Payload, RealPa
 	) -> Result<Signed<SuperPayload, RealPayload>, (Self, SuperPayload)>
 	where
 		SuperPayload: EncodeAs<RealPayload>,
-	{
-		if claimed.encode_as() == self.0.payload.encode_as() {
-			Ok(Signed(UncheckedSigned {
-				payload: claimed,
-				validator_index: self.0.validator_index,
-				signature: self.0.signature,
-				real_payload: core::marker::PhantomData,
-			}))
-		} else {
-			Err((self, claimed))
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Convert `Payload` into some converted `SuperPayload` if the encoding matches.
 	///
@@ -183,20 +183,20 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> Signed<Payload, RealPa
 	where
 		F: FnOnce(Payload) -> SuperPayload,
 		SuperPayload: EncodeAs<RealPayload>,
-	{
-		let expected_encode_as = self.0.payload.encode_as();
-		let converted = convert(self.0.payload);
-		if converted.encode_as() == expected_encode_as {
-			Ok(Signed(UncheckedSigned {
-				payload: converted,
-				validator_index: self.0.validator_index,
-				signature: self.0.signature,
-				real_payload: core::marker::PhantomData,
-			}))
-		} else {
-			Err(converted)
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // We can't bound this on `Payload: Into<RealPayload>` because that conversion consumes
@@ -212,62 +212,62 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 		payload: Payload,
 		validator_index: ValidatorIndex,
 		signature: ValidatorSignature,
-	) -> Self {
-		Self { payload, validator_index, signature, real_payload: std::marker::PhantomData }
-	}
+	) -> Self { unreachable!() 
+
+}
 
 	/// Check signature and convert to `Signed` if successful.
 	pub fn try_into_checked<H: Encode>(
 		self,
 		context: &SigningContext<H>,
 		key: &ValidatorId,
-	) -> Result<Signed<Payload, RealPayload>, Self> {
-		Signed::try_from_unchecked(self, context, key)
-	}
+	) -> Result<Signed<Payload, RealPayload>, Self> { unreachable!() 
+
+}
 
 	/// Immutably access the payload.
 	#[inline]
-	pub fn unchecked_payload(&self) -> &Payload {
-		&self.payload
-	}
+	pub fn unchecked_payload(&self) -> &Payload { unreachable!() 
+
+}
 
 	/// Immutably access the validator index.
 	#[inline]
-	pub fn unchecked_validator_index(&self) -> ValidatorIndex {
-		self.validator_index
-	}
+	pub fn unchecked_validator_index(&self) -> ValidatorIndex { unreachable!() 
+
+}
 
 	/// Immutably access the signature.
 	#[inline]
-	pub fn unchecked_signature(&self) -> &ValidatorSignature {
-		&self.signature
-	}
+	pub fn unchecked_signature(&self) -> &ValidatorSignature { unreachable!() 
+
+}
 
 	/// Discard signing data, get the payload
 	#[inline]
-	pub fn unchecked_into_payload(self) -> Payload {
-		self.payload
-	}
+	pub fn unchecked_into_payload(self) -> Payload { unreachable!() 
+
+}
 
 	/// Convert `Payload` into `RealPayload`.
 	pub fn unchecked_convert_payload(&self) -> UncheckedSigned<RealPayload>
 	where
 		for<'a> &'a Payload: Into<RealPayload>,
-	{
-		UncheckedSigned {
-			signature: self.signature.clone(),
-			validator_index: self.validator_index,
-			payload: (&self.payload).into(),
-			real_payload: core::marker::PhantomData,
-		}
-	}
+	{ unreachable!() 
 
-	fn payload_data<H: Encode>(payload: &Payload, context: &SigningContext<H>) -> Vec<u8> {
-		// equivalent to (`real_payload`, context).encode()
-		let mut out = payload.encode_as();
-		out.extend(context.encode());
-		out
-	}
+
+
+
+
+
+}
+
+	fn payload_data<H: Encode>(payload: &Payload, context: &SigningContext<H>) -> Vec<u8> { unreachable!() 
+
+
+
+
+}
 
 	/// Sign this payload with the given context and key, storing the validator index.
 	#[cfg(feature = "std")]
@@ -277,17 +277,17 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 		context: &SigningContext<H>,
 		validator_index: ValidatorIndex,
 		key: &ValidatorId,
-	) -> Result<Option<Self>, KeystoreError> {
-		let data = Self::payload_data(&payload, context);
-		let signature =
-			keystore.sr25519_sign(ValidatorId::ID, key.as_ref(), &data)?.map(|sig| Self {
-				payload,
-				validator_index,
-				signature: sig.into(),
-				real_payload: std::marker::PhantomData,
-			});
-		Ok(signature)
-	}
+	) -> Result<Option<Self>, KeystoreError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
 	/// Validate the payload given the context and public key
 	/// without creating a `Signed` type.
@@ -295,14 +295,14 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 		&self,
 		context: &SigningContext<H>,
 		key: &ValidatorId,
-	) -> Result<(), ()> {
-		let data = Self::payload_data(&self.payload, context);
-		if self.signature.verify(data.as_slice(), key) {
-			Ok(())
-		} else {
-			Err(())
-		}
-	}
+	) -> Result<(), ()> { unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Sign this payload with the given context and pair.
 	#[cfg(any(feature = "runtime-benchmarks", feature = "std"))]
@@ -311,33 +311,33 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 		payload: Payload,
 		context: &SigningContext<H>,
 		validator_index: ValidatorIndex,
-	) -> Self {
-		use sp_application_crypto::RuntimeAppPublic;
-		let data = Self::payload_data(&payload, context);
-		let signature = public.sign(&data).unwrap();
+	) -> Self { unreachable!() 
 
-		Self { payload, validator_index, signature, real_payload: core::marker::PhantomData }
-	}
+
+
+
+
+}
 
 	/// Immutably access the signature.
 	#[cfg(any(feature = "runtime-benchmarks", feature = "std"))]
-	pub fn benchmark_signature(&self) -> ValidatorSignature {
-		self.signature.clone()
-	}
+	pub fn benchmark_signature(&self) -> ValidatorSignature { unreachable!() 
+
+}
 
 	/// Set the signature. Only should be used for creating testing mocks.
 	#[cfg(feature = "std")]
-	pub fn set_signature(&mut self, signature: ValidatorSignature) {
-		self.signature = signature
-	}
+	pub fn set_signature(&mut self, signature: ValidatorSignature) { unreachable!() 
+
+}
 }
 
 impl<Payload, RealPayload> From<Signed<Payload, RealPayload>>
 	for UncheckedSigned<Payload, RealPayload>
 {
-	fn from(signed: Signed<Payload, RealPayload>) -> Self {
-		signed.0
-	}
+	fn from(signed: Signed<Payload, RealPayload>) -> Self { unreachable!() 
+
+}
 }
 
 /// This helper trait ensures that we can encode `Statement` as `CompactStatement`,
@@ -361,7 +361,7 @@ pub trait EncodeAs<T> {
 }
 
 impl<T: Encode> EncodeAs<T> for T {
-	fn encode_as(&self) -> Vec<u8> {
-		self.encode()
-	}
+	fn encode_as(&self) -> Vec<u8> { unreachable!() 
+
+}
 }

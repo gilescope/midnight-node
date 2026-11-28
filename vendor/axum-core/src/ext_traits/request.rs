@@ -293,43 +293,43 @@ impl RequestExt for Request {
     where
         E: FromRequestParts<S> + 'static,
         S: Send + Sync,
-    {
-        let mut req = Request::new(());
-        *req.version_mut() = self.version();
-        *req.method_mut() = self.method().clone();
-        *req.uri_mut() = self.uri().clone();
-        *req.headers_mut() = std::mem::take(self.headers_mut());
-        *req.extensions_mut() = std::mem::take(self.extensions_mut());
-        let (mut parts, ()) = req.into_parts();
+    { unreachable!() 
 
-        let result = E::from_request_parts(&mut parts, state).await;
 
-        *self.version_mut() = parts.version;
-        *self.method_mut() = parts.method.clone();
-        *self.uri_mut() = parts.uri.clone();
-        *self.headers_mut() = std::mem::take(&mut parts.headers);
-        *self.extensions_mut() = std::mem::take(&mut parts.extensions);
 
-        result
-    }
 
-    fn with_limited_body(self) -> Request {
-        // update docs in `axum-core/src/extract/default_body_limit.rs` and
-        // `axum/src/docs/extract.md` if this changes
-        const DEFAULT_LIMIT: usize = 2_097_152; // 2 mb
 
-        match self.extensions().get::<DefaultBodyLimitKind>().copied() {
-            Some(DefaultBodyLimitKind::Disable) => self,
-            Some(DefaultBodyLimitKind::Limit(limit)) => {
-                self.map(|b| Body::new(http_body_util::Limited::new(b, limit)))
-            }
-            None => self.map(|b| Body::new(http_body_util::Limited::new(b, DEFAULT_LIMIT))),
-        }
-    }
 
-    fn into_limited_body(self) -> Body {
-        self.with_limited_body().into_body()
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn with_limited_body(self) -> Request { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn into_limited_body(self) -> Body { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

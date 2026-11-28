@@ -205,11 +205,11 @@ impl Client {
     ///
     /// Returns an error if any I/O error happens when attempting to create the
     /// jobserver client.
-    pub fn new(limit: usize) -> io::Result<Client> {
-        Ok(Client {
-            inner: Arc::new(imp::Client::new(limit)?),
-        })
-    }
+    pub fn new(limit: usize) -> io::Result<Client> { unreachable!() 
+
+
+
+}
 
     /// Attempts to connect to the jobserver specified in this process's
     /// environment.
@@ -315,14 +315,14 @@ impl Client {
     /// If an I/O error happens while acquiring a token then this function will
     /// return immediately with the error. If an error is returned then a token
     /// was not acquired.
-    pub fn acquire(&self) -> io::Result<Acquired> {
-        let data = self.inner.acquire()?;
-        Ok(Acquired {
-            client: self.inner.clone(),
-            data,
-            disabled: false,
-        })
-    }
+    pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Acquires a token from this jobserver client in a non-blocking way.
     ///
@@ -359,9 +359,9 @@ impl Client {
     /// # Errors
     ///
     /// Underlying errors from the ioctl will be passed up.
-    pub fn available(&self) -> io::Result<usize> {
-        self.inner.available()
-    }
+    pub fn available(&self) -> io::Result<usize> { unreachable!() 
+
+}
 
     /// Configures a child process to have access to this client's jobserver as
     /// well.
@@ -403,13 +403,13 @@ impl Client {
     /// this client to be inherited to the child.
     ///
     /// On platforms other than Unix and Windows this panics.
-    pub fn configure_make(&self, cmd: &mut Command) {
-        let value = self.mflags_env();
-        cmd.env("CARGO_MAKEFLAGS", &value);
-        cmd.env("MAKEFLAGS", &value);
-        cmd.env("MFLAGS", &value);
-        self.inner.configure(cmd);
-    }
+    pub fn configure_make(&self, cmd: &mut Command) { unreachable!() 
+
+
+
+
+
+}
 
     fn mflags_env(&self) -> String {
         let arg = self.inner.string_arg();
@@ -512,10 +512,10 @@ impl Client {
     /// This is the same as [`Client::acquire`], except that it doesn't return
     /// an RAII helper. If successful the process will need to guarantee that
     /// [`Client::release_raw`] is called in the future.
-    pub fn acquire_raw(&self) -> io::Result<()> {
-        self.inner.acquire()?;
-        Ok(())
-    }
+    pub fn acquire_raw(&self) -> io::Result<()> { unreachable!() 
+
+
+}
 
     /// Releases a jobserver token back to the original jobserver.
     ///

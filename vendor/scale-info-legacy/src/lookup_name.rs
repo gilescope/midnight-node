@@ -55,26 +55,26 @@ pub struct LookupName {
 }
 
 impl Hash for LookupName {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        LookupNameInner::hash(self.idx, &self.registry, state)
-    }
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 // We only implement this because `scale_type_resolver::TypeResolver` requires
 // type IDs to impl Default.
 impl Default for LookupName {
-    fn default() -> Self {
-        // Various methods expect the registry to have at least one type in it,
-        // so we set the type to be the empty unit type.
-        let unit_type = LookupNameInner::Unnamed { params: Params::new() };
-        Self { registry: Registry::from_iter([unit_type]), idx: 0, pallet: None }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd for LookupName {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl Ord for LookupName {
@@ -93,18 +93,18 @@ impl Ord for LookupName {
 }
 
 impl PartialEq for LookupName {
-    fn eq(&self, other: &Self) -> bool {
-        if self.pallet != other.pallet {
-            return false;
-        }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
 
-        let a_idx = self.idx;
-        let a_registry = &self.registry;
-        let b_idx = other.idx;
-        let b_registry = &other.registry;
 
-        LookupNameInner::eq(a_idx, a_registry, b_idx, b_registry)
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl Eq for LookupName {}
@@ -123,49 +123,49 @@ impl core::fmt::Display for LookupName {
 
 impl core::str::FromStr for LookupName {
     type Err = ParseError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::parse(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 impl core::convert::From<crate::InsertName> for LookupName {
-    fn from(value: crate::InsertName) -> Self {
-        let param_ids = value.params.iter().enumerate().map(|(idx, _)| idx + 1).collect();
+    fn from(value: crate::InsertName) -> Self { unreachable!() 
 
-        let params_iter = value.params.into_iter().map(|param_name| LookupNameInner::Named {
-            name: param_name.into(),
-            params: Default::default(),
-        });
 
-        let registry_iter =
-            core::iter::once(LookupNameInner::Named { name: value.name.into(), params: param_ids })
-                .chain(params_iter);
 
-        LookupName { registry: SmallVec::from_iter(registry_iter), idx: 0, pallet: value.pallet }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::convert::TryFrom<&str> for LookupName {
     type Error = ParseError;
-    fn try_from(s: &str) -> Result<Self, Self::Error> {
-        Self::parse(s)
-    }
+    fn try_from(s: &str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl core::convert::TryFrom<String> for LookupName {
     type Error = ParseError;
-    fn try_from(s: String) -> Result<Self, Self::Error> {
-        Self::parse(&s)
-    }
+    fn try_from(s: String) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl serde::Serialize for LookupName {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
-    {
-        serializer.serialize_str(&self.to_string())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<'de> serde::Deserialize<'de> for LookupName {
@@ -199,39 +199,39 @@ impl LookupName {
     }
 
     /// Create a [`LookupName`] representing a tuple of the provided type names.
-    pub fn unnamed<'a>(input: impl IntoIterator<Item = &'a LookupName>) -> LookupName {
-        let mut name = LookupName {
-            registry: SmallVec::from_iter([
-                // This is just a placeholder; we'll replace it at the bottom.
-                LookupNameInner::Unnamed { params: SmallVec::new() },
-            ]),
-            idx: 0,
-            pallet: None,
-        };
+    pub fn unnamed<'a>(input: impl IntoIterator<Item = &'a LookupName>) -> LookupName { unreachable!() 
 
-        // Put the content of each of the given names into our new registry
-        let ids = input.into_iter().map(|id| name.insert_def(id.def(), &[])).collect();
 
-        // Overwrite our "entry point" to point to each of these inserted Ids.
-        name.registry[0] = LookupNameInner::Unnamed { params: ids };
-        name
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a [`LookupName`] representing an array of the provided lookup name with the given length.
-    pub fn array(inner: &LookupName, len: usize) -> LookupName {
-        let mut name = LookupName {
-            registry: SmallVec::from_iter([
-                // This is just a placeholder; we'll replace it at the bottom.
-                LookupNameInner::Array { param: 0, length: 0 },
-            ]),
-            idx: 0,
-            pallet: None,
-        };
+    pub fn array(inner: &LookupName, len: usize) -> LookupName { unreachable!() 
 
-        let inner_idx = name.insert_def(inner.def(), &[]);
-        name.registry[0] = LookupNameInner::Array { param: inner_idx, length: len };
-        name
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// This will scope the lookup such that it can make use of types within the given pallet.
     pub fn in_pallet(mut self, pallet_name: impl Into<String>) -> LookupName {
@@ -241,12 +241,12 @@ impl LookupName {
 
     /// Return the name of this type, if there is one (ie it is not an unnamed type like a tuple or array).
     /// The name of a type includes its path, if it has one.
-    pub fn name(&self) -> Option<&str> {
-        match self.def() {
-            LookupNameDef::Named(named) => Some(named.name),
-            _ => None,
-        }
-    }
+    pub fn name(&self) -> Option<&str> { unreachable!() 
+
+
+
+
+}
 
     /// The pallet that we should perform this type lookup in.
     pub(crate) fn pallet(&self) -> Option<&str> {
@@ -667,33 +667,33 @@ impl LookupNameInner {
         Ordering::Equal
     }
 
-    fn eq(a_idx: usize, a_registry: &Registry, b_idx: usize, b_registry: &Registry) -> bool {
-        LookupNameInner::cmp(a_idx, a_registry, b_idx, b_registry).is_eq()
-    }
+    fn eq(a_idx: usize, a_registry: &Registry, b_idx: usize, b_registry: &Registry) -> bool { unreachable!() 
 
-    fn hash<H: core::hash::Hasher>(idx: usize, registry: &Registry, state: &mut H) {
-        let inner = &registry[idx];
-        match inner {
-            LookupNameInner::Array { param, length } => {
-                0u8.hash(state);
-                LookupNameInner::hash(*param, registry, state);
-                length.hash(state);
-            }
-            LookupNameInner::Named { name, params } => {
-                1u8.hash(state);
-                name.hash(state);
-                for param in params {
-                    LookupNameInner::hash(*param, registry, state);
-                }
-            }
-            LookupNameInner::Unnamed { params } => {
-                2u8.hash(state);
-                for param in params {
-                    LookupNameInner::hash(*param, registry, state);
-                }
-            }
-        }
-    }
+}
+
+    fn hash<H: core::hash::Hasher>(idx: usize, registry: &Registry, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // Logic for parsing strings into type names.

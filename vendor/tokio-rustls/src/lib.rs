@@ -78,45 +78,45 @@ pub enum TlsStream<T> {
 }
 
 impl<T> TlsStream<T> {
-    pub fn get_ref(&self) -> (&T, &CommonState) {
-        use TlsStream::*;
-        match self {
-            Client(io) => {
-                let (io, session) = io.get_ref();
-                (io, session)
-            }
-            Server(io) => {
-                let (io, session) = io.get_ref();
-                (io, session)
-            }
-        }
-    }
+    pub fn get_ref(&self) -> (&T, &CommonState) { unreachable!() 
 
-    pub fn get_mut(&mut self) -> (&mut T, &mut CommonState) {
-        use TlsStream::*;
-        match self {
-            Client(io) => {
-                let (io, session) = io.get_mut();
-                (io, &mut *session)
-            }
-            Server(io) => {
-                let (io, session) = io.get_mut();
-                (io, &mut *session)
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn get_mut(&mut self) -> (&mut T, &mut CommonState) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> From<client::TlsStream<T>> for TlsStream<T> {
-    fn from(s: client::TlsStream<T>) -> Self {
-        Self::Client(s)
-    }
+    fn from(s: client::TlsStream<T>) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> From<server::TlsStream<T>> for TlsStream<T> {
-    fn from(s: server::TlsStream<T>) -> Self {
-        Self::Server(s)
-    }
+    fn from(s: server::TlsStream<T>) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(unix)]
@@ -148,12 +148,12 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_read(cx, buf),
-            Self::Server(x) => Pin::new(x).poll_read(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> AsyncBufRead for TlsStream<T>
@@ -161,20 +161,20 @@ where
     T: AsyncRead + AsyncWrite + Unpin,
 {
     #[inline]
-    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_fill_buf(cx),
-            Self::Server(x) => Pin::new(x).poll_fill_buf(cx),
-        }
-    }
+    fn poll_fill_buf(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<&[u8]>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn consume(self: Pin<&mut Self>, amt: usize) {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).consume(amt),
-            Self::Server(x) => Pin::new(x).consume(amt),
-        }
-    }
+    fn consume(self: Pin<&mut Self>, amt: usize) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> AsyncWrite for TlsStream<T>
@@ -186,46 +186,46 @@ where
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_write(cx, buf),
-            Self::Server(x) => Pin::new(x).poll_write(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
     fn poll_write_vectored(
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[io::IoSlice<'_>],
-    ) -> Poll<io::Result<usize>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_write_vectored(cx, bufs),
-            Self::Server(x) => Pin::new(x).poll_write_vectored(cx, bufs),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn is_write_vectored(&self) -> bool {
-        match self {
-            Self::Client(x) => x.is_write_vectored(),
-            Self::Server(x) => x.is_write_vectored(),
-        }
-    }
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_flush(cx),
-            Self::Server(x) => Pin::new(x).poll_flush(cx),
-        }
-    }
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match self.get_mut() {
-            Self::Client(x) => Pin::new(x).poll_shutdown(cx),
-            Self::Server(x) => Pin::new(x).poll_shutdown(cx),
-        }
-    }
+    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+}
 }

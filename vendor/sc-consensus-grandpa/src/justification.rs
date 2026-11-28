@@ -56,9 +56,9 @@ impl<Block: BlockT> From<sp_consensus_grandpa::GrandpaJustification<Block::Heade
 impl<Block: BlockT> Into<sp_consensus_grandpa::GrandpaJustification<Block::Header>>
 	for GrandpaJustification<Block>
 {
-	fn into(self) -> sp_consensus_grandpa::GrandpaJustification<Block::Header> {
-		self.justification
-	}
+	fn into(self) -> sp_consensus_grandpa::GrandpaJustification<Block::Header> { unreachable!() 
+
+}
 }
 
 impl<Block: BlockT> GrandpaJustification<Block> {
@@ -162,11 +162,11 @@ impl<Block: BlockT> GrandpaJustification<Block> {
 	) -> Result<Self, ClientError>
 	where
 		NumberFor<Block>: finality_grandpa::BlockNumberOps,
-	{
-		let justification = Self::decode(encoded)?;
-		justification.verify_finalizes(finalized_target, set_id, voters)?;
-		Ok(justification)
-	}
+	{ unreachable!() 
+
+
+
+}
 
 	/// Validate the commit and the votes' ancestry proofs.
 	pub fn verify(&self, set_id: u64, authorities: &AuthorityList) -> Result<(), ClientError>

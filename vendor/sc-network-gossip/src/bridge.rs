@@ -128,9 +128,9 @@ impl<B: BlockT> GossipEngine<B> {
 	}
 
 	/// Broadcast all messages with given topic.
-	pub fn broadcast_topic(&mut self, topic: B::Hash, force: bool) {
-		self.state_machine.broadcast_topic(&mut self.notification_service, topic, force);
-	}
+	pub fn broadcast_topic(&mut self, topic: B::Hash, force: bool) { unreachable!() 
+
+}
 
 	/// Get data of valid, incoming messages for a topic (but might have expired meanwhile).
 	pub fn messages_for(&mut self, topic: B::Hash) -> Receiver<TopicNotification> {
@@ -153,9 +153,9 @@ impl<B: BlockT> GossipEngine<B> {
 	}
 
 	/// Send all messages with given topic to a peer.
-	pub fn send_topic(&mut self, who: &PeerId, topic: B::Hash, force: bool) {
-		self.state_machine.send_topic(&mut self.notification_service, who, topic, force)
-	}
+	pub fn send_topic(&mut self, who: &PeerId, topic: B::Hash, force: bool) { unreachable!() 
+
+}
 
 	/// Multicast a message to all peers.
 	pub fn gossip_message(&mut self, topic: B::Hash, message: Vec<u8>, force: bool) {
@@ -181,9 +181,9 @@ impl<B: BlockT> GossipEngine<B> {
 	}
 
 	/// Consume [`GossipEngine`] and return the notification service.
-	pub fn take_notification_service(self) -> Box<dyn NotificationService> {
-		self.notification_service
-	}
+	pub fn take_notification_service(self) -> Box<dyn NotificationService> { unreachable!() 
+
+}
 }
 
 impl<B: BlockT> Future for GossipEngine<B> {

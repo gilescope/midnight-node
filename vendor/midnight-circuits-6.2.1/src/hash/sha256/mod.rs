@@ -36,10 +36,10 @@ use crate::{
 };
 
 impl<F: PrimeField> HashCPU<u8, [u8; 32]> for Sha256Chip<F> {
-    fn hash(inputs: &[u8]) -> [u8; 32] {
-        let output = sha2::Sha256::digest(inputs);
-        output.into_iter().collect::<Vec<_>>().try_into().unwrap()
-    }
+    fn hash(inputs: &[u8]) -> [u8; 32] { unreachable!() 
+
+
+}
 }
 
 impl<F: PrimeField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 32]> for Sha256Chip<F> {
@@ -61,10 +61,10 @@ impl<F: PrimeField> HashInstructions<F, AssignedByte<F>, [AssignedByte<F>; 32]> 
 }
 
 impl<F: PrimeField> HashCPU<u8, [u8; 32]> for VarLenSha256Gadget<F> {
-    fn hash(inputs: &[u8]) -> [u8; 32] {
-        let output = sha2::Sha256::digest(inputs);
-        output.into_iter().collect::<Vec<_>>().try_into().unwrap()
-    }
+    fn hash(inputs: &[u8]) -> [u8; 32] { unreachable!() 
+
+
+}
 }
 
 impl<F: PrimeField, const MAX_LEN: usize>
@@ -75,19 +75,19 @@ impl<F: PrimeField, const MAX_LEN: usize>
         &self,
         layouter: &mut impl Layouter<F>,
         inputs: &AssignedVector<F, AssignedByte<F>, MAX_LEN, 64>,
-    ) -> Result<[AssignedByte<F>; 32], Error> {
-        let mut output_bytes = Vec::with_capacity(32);
+    ) -> Result<[AssignedByte<F>; 32], Error> { unreachable!() 
 
-        // We convert each `AssignedPlain<32>` returned by `self.sha256_varlen` into 4
-        // bytes.
-        for word in self.sha256_varlen(layouter, inputs)? {
-            let bytes =
-                self.sha256chip.native_gadget.assigned_to_be_bytes(layouter, &word.0, Some(4))?;
-            output_bytes.extend(bytes)
-        }
 
-        Ok(output_bytes.try_into().unwrap())
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

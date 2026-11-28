@@ -44,9 +44,9 @@ impl<TProto1, TProto2> ConnectionHandlerSelect<TProto1, TProto2> {
         ConnectionHandlerSelect { proto1, proto2 }
     }
 
-    pub fn into_inner(self) -> (TProto1, TProto2) {
-        (self.proto1, self.proto2)
-    }
+    pub fn into_inner(self) -> (TProto1, TProto2) { unreachable!() 
+
+}
 }
 
 impl<S1OOI, S2OOI, S1OP, S2OP>

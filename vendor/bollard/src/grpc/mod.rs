@@ -94,23 +94,23 @@ type GrpcDateTime = time::OffsetDateTime;
 type GrpcDateTime = chrono::DateTime<chrono::Utc>;
 
 #[cfg(feature = "time")]
-fn grpc_now() -> GrpcDateTime {
-    time::OffsetDateTime::now_utc()
+fn grpc_now() -> GrpcDateTime { unreachable!() 
+
 }
 
 #[cfg(all(feature = "chrono", not(feature = "time")))]
-fn grpc_now() -> GrpcDateTime {
-    chrono::Utc::now()
+fn grpc_now() -> GrpcDateTime { unreachable!() 
+
 }
 
 #[cfg(feature = "time")]
-fn grpc_timestamp(dt: &GrpcDateTime) -> i64 {
-    dt.unix_timestamp()
+fn grpc_timestamp(dt: &GrpcDateTime) -> i64 { unreachable!() 
+
 }
 
 #[cfg(all(feature = "chrono", not(feature = "time")))]
-fn grpc_timestamp(dt: &GrpcDateTime) -> i64 {
-    dt.timestamp()
+fn grpc_timestamp(dt: &GrpcDateTime) -> i64 { unreachable!() 
+
 }
 
 const MAX_SECRET_SIZE: u64 = 500 * 1024; // 500KB
@@ -129,57 +129,57 @@ impl GrpcServer {
     pub(crate) fn append(
         self,
         builder: tonic::transport::server::Router,
-    ) -> tonic::transport::server::Router {
-        match self {
-            GrpcServer::Auth(auth_server) => builder.add_service(auth_server),
-            GrpcServer::Upload(upload_server) => builder.add_service(upload_server),
-            GrpcServer::FileSend(file_send_server) => builder.add_service(file_send_server),
-            GrpcServer::FileSendPacket(file_send_packet_server) => {
-                builder.add_service(file_send_packet_server)
-            }
-            GrpcServer::Secrets(secret_server) => builder.add_service(secret_server),
-            GrpcServer::Ssh(ssh_server) => builder.add_service(ssh_server),
-        }
-    }
+    ) -> tonic::transport::server::Router { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Internal name published as part of the GRPC communication
-    pub fn names(&self) -> Vec<String> {
-        match self {
-            GrpcServer::Auth(_auth_server) => {
-                vec![
-                    format!("/{}/credentials", AuthServer::<AuthProvider>::NAME),
-                    format!("/{}/fetch_token", AuthServer::<AuthProvider>::NAME),
-                ]
-            }
-            GrpcServer::Upload(_upload_server) => {
-                vec![format!("/{}/pull", UploadServer::<UploadProvider>::NAME)]
-            }
-            GrpcServer::FileSend(_file_send_server) => {
-                vec![format!(
-                    "/{}/diffcopy",
-                    FileSendServer::<FileSendImpl>::NAME
-                )]
-            }
-            GrpcServer::FileSendPacket(_file_send_packet_server) => {
-                vec![format!(
-                    "/{}/diffcopy",
-                    FileSendPacketServer::<FileSendPacketImpl>::NAME
-                )]
-            }
-            GrpcServer::Secrets(_secret_server) => {
-                vec![format!(
-                    "/{}/GetSecret",
-                    SecretsServer::<SecretProvider>::NAME
-                )]
-            }
-            GrpcServer::Ssh(_ssh_server) => {
-                vec![
-                    format!("/{}/CheckAgent", SshServer::<SshProvider>::NAME),
-                    format!("/{}/ForwardAgent", SshServer::<SshProvider>::NAME),
-                ]
-            }
-        }
-    }
+    pub fn names(&self) -> Vec<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug)]
@@ -189,21 +189,21 @@ pub(crate) struct HealthServerImpl {
 }
 
 impl HealthServerImpl {
-    pub fn new() -> Self {
-        let mut service_map = HashMap::new();
-        service_map.insert(String::from(""), ServingStatus::Serving);
-        Self {
-            service_map,
-            shutdown: false,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
 
-    pub fn shutdown(mut self) {
-        self.shutdown = true;
-        for (_, val) in self.service_map.iter_mut() {
-            *val = ServingStatus::NotServing;
-        }
-    }
+
+
+
+
+
+}
+
+    pub fn shutdown(mut self) { unreachable!() 
+
+
+
+
+}
 }
 
 #[tonic::async_trait]
@@ -245,11 +245,11 @@ pub(crate) struct FileSendImpl {
 }
 
 impl FileSendImpl {
-    pub fn new(dest: &Path) -> Self {
-        Self {
-            dest: dest.to_owned(),
-        }
-    }
+    pub fn new(dest: &Path) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[tonic::async_trait]
@@ -286,11 +286,11 @@ pub(crate) struct FileSendPacketImpl {
 }
 
 impl FileSendPacketImpl {
-    pub fn new(dest: &Path) -> Self {
-        Self {
-            dest: dest.to_owned(),
-        }
-    }
+    pub fn new(dest: &Path) -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[tonic::async_trait]
@@ -380,19 +380,19 @@ pub(crate) struct UploadProvider {
 }
 
 impl UploadProvider {
-    pub(crate) fn new() -> Self {
-        Self {
-            store: HashMap::new(),
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
 
-    pub(crate) fn add(&mut self, reader: Vec<u8>) -> String {
-        let id = new_id();
-        let key = format!("http://buildkit-session/{}", id);
 
-        self.store.insert(format!("/{}", id), reader);
-        key
-    }
+
+}
+
+    pub(crate) fn add(&mut self, reader: Vec<u8>) -> String { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Chunk size for streaming the build context to buildkit. Kept well below
@@ -466,167 +466,167 @@ struct OAuthTokenResponse {
 }
 
 impl AuthProvider {
-    pub(crate) fn new() -> Self {
-        Self {
-            ..Default::default()
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+}
 
     pub(crate) fn set_docker_credentials(
         &mut self,
         host: &str,
         docker_credentials: DockerCredentials,
-    ) {
-        self.auth_config_cache
-            .insert(String::from(host), docker_credentials);
-    }
+    ) { unreachable!() 
 
-    fn get_auth_config(&self, mut host: &str) -> Option<DockerCredentials> {
-        if host == DOCKER_HUB_REGISTRY_HOST {
-            host = DOCKER_HUB_CONFIG_FILE_KEY;
-        }
 
-        self.auth_config_cache
-            .get(host)
-            .map(DockerCredentials::to_owned)
-    }
+}
+
+    fn get_auth_config(&self, mut host: &str) -> Option<DockerCredentials> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     fn to_token_response(
         &self,
         token: &str,
         issued_at: GrpcDateTime,
         expires: TokenExpiry,
-    ) -> FetchTokenResponse {
-        let expires = match expires {
-            TokenExpiry::DEFAULT => DEFAULT_TOKEN_EXPIRATION,
-            TokenExpiry::EXPIRES(expiry) => expiry,
-        };
+    ) -> FetchTokenResponse { unreachable!() 
 
-        FetchTokenResponse {
-            token: String::from(token),
-            expires_in: expires,
-            issued_at: grpc_timestamp(&issued_at),
-        }
-    }
 
-    fn get_credentials(&self, host: &str) -> Result<CredentialsResponse, Status> {
-        if let Some(ac) = self.get_auth_config(host) {
-            match ac {
-                DockerCredentials {
-                    identitytoken: Some(identitytoken),
-                    ..
-                } => Ok(CredentialsResponse {
-                    username: String::new(),
-                    secret: identitytoken,
-                }),
-                DockerCredentials {
-                    username: Some(username),
-                    password: Some(password),
-                    ..
-                } => Ok(CredentialsResponse {
-                    username,
-                    secret: password,
-                }),
-                DockerCredentials { .. } => {
-                    Err(Status::unknown("Invalid DockerCredentials provided"))
-                }
-            }
-        } else {
-            Ok(CredentialsResponse {
-                ..Default::default()
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+}
+
+    fn get_credentials(&self, host: &str) -> Result<CredentialsResponse, Status> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn ssl_client(
-    ) -> Result<Client<hyper_rustls::HttpsConnector<HttpConnector>, BodyType>, GrpcAuthError> {
-        let mut root_store = rustls::RootCertStore::empty();
+    ) -> Result<Client<hyper_rustls::HttpsConnector<HttpConnector>, BodyType>, GrpcAuthError> { unreachable!() 
 
-        #[cfg(not(any(feature = "test_ssl", feature = "webpki")))]
-        let native_certs = rustls_native_certs::load_native_certs();
 
-        #[cfg(not(any(feature = "test_ssl", feature = "webpki")))]
-        if native_certs.errors.is_empty() {
-            for cert in native_certs.certs {
-                root_store
-                    .add(cert)
-                    .map_err(|err| GrpcAuthError::RustTlsError { err })?
-            }
-        } else {
-            return Err(GrpcAuthError::RustlsNativeCertsErrors {
-                errors: native_certs.errors,
-            });
-        }
-        #[cfg(any(feature = "test_ssl", feature = "webpki"))]
-        root_store.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
 
-        let config = rustls::ClientConfig::builder_with_protocol_versions(ALL_VERSIONS)
-            .with_root_certificates(root_store)
-            .with_no_client_auth();
 
-        let mut http_connector = HttpConnector::new();
-        http_connector.enforce_http(false);
 
-        let https_connector = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_tls_config(config)
-            .https_or_http()
-            .enable_http1()
-            .build();
 
-        let client_builder = Client::builder(TokioExecutor::new());
-        let client = client_builder.build(https_connector);
 
-        Ok(client)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     async fn fetch_token_with_oauth(
         &self,
         opts: &TokenOptions,
-    ) -> Result<OAuthTokenResponse, GrpcAuthError> {
-        let mut form = vec![];
-        form.push(("client_id", "bollard-client"));
-        let scopes = opts.scopes.join(" ");
-        if !opts.scopes.is_empty() {
-            form.push(("scope", &scopes));
-        }
-        form.push(("service", &opts.service));
-        if opts.username.is_empty() {
-            form.push(("grant_type", "refresh_token"));
-            form.push(("refresh_token", &opts.secret));
-        } else {
-            form.push(("grant_type", "password"));
-            form.push(("username", &opts.username));
-            form.push(("password", &opts.secret));
-        }
-        if opts.fetch_refresh_token {
-            form.push(("access_type", "offline"));
-        }
+    ) -> Result<OAuthTokenResponse, GrpcAuthError> { unreachable!() 
 
-        let params = serde_urlencoded::to_string(form)?;
 
-        let client = Self::ssl_client()?;
 
-        let full_uri = format!("{}?{}", opts.realm, &params);
-        let request_uri: hyper::Uri = full_uri.try_into()?;
-        let request =
-            hyper::Request::post(request_uri).body(BodyType::Left(Full::new(Bytes::new())))?;
 
-        let response = client.request(request).await?;
 
-        let status = response.status().as_u16();
-        if !(200..400).contains(&status) {
-            // return custom error
-            return Err(GrpcAuthError::BadRegistryResponse {
-                status_code: status,
-            });
-        }
 
-        let bytes = response.into_body().collect().await.unwrap().to_bytes();
 
-        let oauth_token = serde_json::from_slice::<OAuthTokenResponse>(&bytes)?;
 
-        Ok(oauth_token)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[tonic::async_trait]
@@ -705,9 +705,9 @@ pub(crate) struct SecretProvider {
 }
 
 impl SecretProvider {
-    pub(crate) fn new(store: HashMap<String, build::SecretSource>) -> Self {
-        Self { store }
-    }
+    pub(crate) fn new(store: HashMap<String, build::SecretSource>) -> Self { unreachable!() 
+
+}
 }
 
 #[tonic::async_trait]
@@ -768,11 +768,11 @@ struct SshSource {
 }
 
 impl SshProvider {
-    pub(crate) fn new() -> Self {
-        Self {
-            ..Default::default()
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+}
 }
 
 #[tonic::async_trait]
@@ -903,39 +903,39 @@ impl Service<tonic::transport::Uri> for GrpcClient {
     type Error = error::GrpcError;
     type Future = Pin<Box<dyn Future<Output = Result<Self::Response, Self::Error>> + Send>>;
 
-    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
+    fn poll_ready(&mut self, _cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, _req: tonic::transport::Uri) -> Self::Future {
-        // create the body
-        let opt: Option<serde_json::Value> = None;
-        let url = "/grpc";
-        let client = self.client.clone();
-        let req = client.build_request(
-            url,
-            Builder::new()
-                .method(Method::POST)
-                .header("Connection", "Upgrade")
-                .header("Upgrade", "h2c")
-                .header("X-Docker-Expose-Session-Uuid", &self.session_id),
-            opt,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
-        let fut = async move {
-            client.process_upgraded(req).await.map(|(read, write)| {
-                let output = Box::pin(read);
-                let input = Box::pin(write);
-                GrpcTransport {
-                    read: output,
-                    write: input,
-                }
-            })
-        };
+}
 
-        // Return the response as an immediate future
-        Box::pin(fut.map_err(From::from))
-    }
+    fn call(&mut self, _req: tonic::transport::Uri) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, Hash, PartialEq, Eq)]
@@ -946,36 +946,36 @@ impl Service<tonic::transport::Uri> for GrpcClient {
 pub struct BuildRef(String);
 
 impl From<BuildRef> for String {
-    fn from(value: BuildRef) -> Self {
-        value.0
-    }
+    fn from(value: BuildRef) -> Self { unreachable!() 
+
+}
 }
 
 impl AsRef<str> for BuildRef {
-    fn as_ref(&self) -> &str {
-        &self.0
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }
 
 impl Default for BuildRef {
-    fn default() -> Self {
-        Self::random()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl BuildRef {
     /// Generate a new, random BuildRef
-    pub fn random() -> Self {
-        Self(new_id())
-    }
+    pub fn random() -> Self { unreachable!() 
+
+}
 }
 
 // Reference: https://github.com/moby/buildkit/blob/master/identity/randomid.go
-pub(crate) fn new_id() -> String {
-    let mut p: [u8; 17] = Default::default();
-    rand::fill(&mut p);
-    p[0] |= 0x80; // set high bit to avoid the need for padding
-    num::BigInt::from_bytes_be(num::bigint::Sign::Plus, &p[..]).to_str_radix(36)[1..26].to_string()
+pub(crate) fn new_id() -> String { unreachable!() 
+
+
+
+
 }
 
 #[cfg(test)]

@@ -128,23 +128,23 @@ pub trait CstNode {
 
     fn syntax(&self) -> &SyntaxNode;
 
-    fn source_string(&self) -> String {
-        self.syntax().to_string()
-    }
+    fn source_string(&self) -> String { unreachable!() 
+
+}
 
     fn clone_for_update(&self) -> Self
     where
         Self: Sized,
-    {
-        Self::cast(self.syntax().clone_for_update()).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     fn clone_subtree(&self) -> Self
     where
         Self: Sized,
-    {
-        Self::cast(self.syntax().clone_subtree()).unwrap()
-    }
+    { unreachable!() 
+
+}
 }
 
 /// Like `CstNode`, but wraps tokens rather than interior nodes.
@@ -159,9 +159,9 @@ pub trait CstToken {
 
     fn syntax(&self) -> &SyntaxToken;
 
-    fn text(&self) -> &str {
-        self.syntax().text()
-    }
+    fn text(&self) -> &str { unreachable!() 
+
+}
 }
 
 /// An iterator over `SyntaxNode` children of a particular CST type.

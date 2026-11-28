@@ -150,9 +150,9 @@ where
 
     const NB_LIMBS: u32 = MultiEmulationParams::NB_LIMBS;
 
-    fn moduli() -> Vec<BigInt> {
-        MultiEmulationParams::moduli()
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
 
     const RC_LIMB_SIZE: u32 = MultiEmulationParams::RC_LIMB_SIZE;
 }
@@ -172,9 +172,9 @@ Native fields supported:
 impl FieldEmulationParams<bn256::Fr, secp256k1::Fp> for MultiEmulationParams {
     const LOG2_BASE: u32 = 64;
     const NB_LIMBS: u32 = 4;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(128)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 16;
 }
 
@@ -182,9 +182,9 @@ impl FieldEmulationParams<bn256::Fr, secp256k1::Fp> for MultiEmulationParams {
 impl FieldEmulationParams<bls12_381::Fp, secp256k1::Fp> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(156)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 16;
 }
 
@@ -213,9 +213,9 @@ Native fields supported:
 impl FieldEmulationParams<bn256::Fr, secp256k1::Fq> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(141)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 14;
 }
 
@@ -223,9 +223,9 @@ impl FieldEmulationParams<bn256::Fr, secp256k1::Fq> for MultiEmulationParams {
 impl FieldEmulationParams<bls12_381::Fp, secp256k1::Fq> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(142)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 14;
 }
 
@@ -255,12 +255,12 @@ Native fields supported:
 impl FieldEmulationParams<bls12_381::Fp, bls12_381::Fp> for MultiEmulationParams {
     const LOG2_BASE: u32 = 56;
     const NB_LIMBS: u32 = 7;
-    fn moduli() -> Vec<BigInt> {
-        vec![
-            BigInt::from(2).pow(136),
-            BigInt::from(2).pow(136) - BigInt::from(2),
-        ]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+
+
+
+}
     const RC_LIMB_SIZE: u32 = 17;
 }
 
@@ -292,9 +292,9 @@ Native fields supported:
 impl FieldEmulationParams<bls12_381::Fp, bn256::Fq> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(142)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 14;
 }
 
@@ -303,9 +303,9 @@ impl FieldEmulationParams<bls12_381::Fp, bn256::Fq> for MultiEmulationParams {
 impl FieldEmulationParams<midnight_curves::Fq, bn256::Fq> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(142)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 14;
 }
 
@@ -314,8 +314,8 @@ impl FieldEmulationParams<midnight_curves::Fq, bn256::Fq> for MultiEmulationPara
 impl FieldEmulationParams<bn256::Fr, bn256::Fq> for MultiEmulationParams {
     const LOG2_BASE: u32 = 52;
     const NB_LIMBS: u32 = 5;
-    fn moduli() -> Vec<BigInt> {
-        vec![BigInt::from(2).pow(141)]
-    }
+    fn moduli() -> Vec<BigInt> { unreachable!() 
+
+}
     const RC_LIMB_SIZE: u32 = 14;
 }

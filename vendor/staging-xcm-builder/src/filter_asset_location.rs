@@ -25,20 +25,20 @@ use xcm::latest::{Asset, AssetFilter, AssetId, Location, WildAsset};
 /// Accepts an asset iff it is a native asset.
 pub struct NativeAsset;
 impl ContainsPair<Asset, Location> for NativeAsset {
-	fn contains(asset: &Asset, origin: &Location) -> bool {
-		tracing::trace!(target: "xcm::contains", ?asset, ?origin, "NativeAsset");
-		matches!(asset.id, AssetId(ref id) if id == origin)
-	}
+	fn contains(asset: &Asset, origin: &Location) -> bool { unreachable!() 
+
+
+}
 }
 
 /// Accepts an asset if it is contained in the given `T`'s `Get` implementation.
 pub struct Case<T>(PhantomData<T>);
 impl<T: Get<(AssetFilter, Location)>> ContainsPair<Asset, Location> for Case<T> {
-	fn contains(asset: &Asset, origin: &Location) -> bool {
-		tracing::trace!(target: "xcm::contains", ?asset, ?origin, "Case asset");
-		let (a, o) = T::get();
-		a.matches(asset) && &o == origin
-	}
+	fn contains(asset: &Asset, origin: &Location) -> bool { unreachable!() 
+
+
+
+}
 }
 
 /// Accepts a tuple `(location, assets)` if the `location` is contained in the `Contains`
@@ -50,34 +50,34 @@ pub struct LocationWithAssetFilters<LocationFilter, AssetFilters>(
 impl<LocationFilter: Contains<Location>, AssetFilters: Get<Vec<AssetFilter>>>
 	Contains<(Location, Vec<Asset>)> for LocationWithAssetFilters<LocationFilter, AssetFilters>
 {
-	fn contains((location, assets): &(Location, Vec<Asset>)) -> bool {
-		tracing::trace!(target: "xcm::contains", ?location, ?assets, "LocationWithAssetFilters");
+	fn contains((location, assets): &(Location, Vec<Asset>)) -> bool { unreachable!() 
 
-		// `location` must match the `Location` filter.
-		if !LocationFilter::contains(location) {
-			return false;
-		}
 
-		// All `assets` must match at least one of the `AssetFilters`.
-		let filters = AssetFilters::get();
-		assets.iter().all(|asset| {
-			for filter in &filters {
-				if filter.matches(asset) {
-					return true;
-				}
-			}
-			false
-		})
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Implementation of `Get<Vec<AssetFilter>>` which accepts every asset.
 /// (For example, it can be used with `LocationWithAssetFilters`).
 pub struct AllAssets;
 impl Get<Vec<AssetFilter>> for AllAssets {
-	fn get() -> Vec<AssetFilter> {
-		alloc::vec![AssetFilter::Wild(WildAsset::All)]
-	}
+	fn get() -> Vec<AssetFilter> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

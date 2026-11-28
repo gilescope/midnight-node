@@ -35,30 +35,30 @@ impl TagNumber {
 
     /// Create an `APPLICATION` tag with this tag number.
     #[must_use]
-    pub fn application(self, constructed: bool) -> Tag {
-        Tag::Application {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn application(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Create a `CONTEXT-SPECIFIC` tag with this tag number.
     #[must_use]
-    pub fn context_specific(self, constructed: bool) -> Tag {
-        Tag::ContextSpecific {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn context_specific(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Create a `PRIVATE` tag with this tag number.
     #[must_use]
-    pub fn private(self, constructed: bool) -> Tag {
-        Tag::Private {
-            constructed,
-            number: self,
-        }
-    }
+    pub fn private(self, constructed: bool) -> Tag { unreachable!() 
+
+
+
+
+}
 
     /// Get the inner value.
     #[must_use]
@@ -68,15 +68,15 @@ impl TagNumber {
 }
 
 impl From<u32> for TagNumber {
-    fn from(value: u32) -> TagNumber {
-        TagNumber(value)
-    }
+    fn from(value: u32) -> TagNumber { unreachable!() 
+
+}
 }
 
 impl From<TagNumber> for u32 {
-    fn from(number: TagNumber) -> u32 {
-        number.0
-    }
+    fn from(number: TagNumber) -> u32 { unreachable!() 
+
+}
 }
 
 impl fmt::Display for TagNumber {
@@ -89,11 +89,11 @@ impl fmt::Display for TagNumber {
 // Use the constructor to create a valid value.
 #[cfg(feature = "arbitrary")]
 impl<'a> arbitrary::Arbitrary<'a> for TagNumber {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        Ok(Self(u.int_in_range(0..=30)?))
-    }
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        u8::size_hint(depth)
-    }
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }

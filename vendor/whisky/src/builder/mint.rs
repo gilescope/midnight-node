@@ -14,13 +14,13 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn mint_plutus_script(&mut self, language_version: &LanguageVersion) -> &mut Self {
-        match language_version {
-            LanguageVersion::V1 => self.mint_plutus_script_v1(),
-            LanguageVersion::V2 => self.mint_plutus_script_v2(),
-            LanguageVersion::V3 => self.mint_plutus_script_v3(),
-        }
-    }
+    pub fn mint_plutus_script(&mut self, language_version: &LanguageVersion) -> &mut Self { unreachable!() 
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -29,10 +29,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn mint_plutus_script_v1(&mut self) -> &mut Self {
-        self.adding_plutus_mint = Some(LanguageVersion::V1);
-        self
-    }
+    pub fn mint_plutus_script_v1(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -41,10 +41,10 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn mint_plutus_script_v2(&mut self) -> &mut Self {
-        self.adding_plutus_mint = Some(LanguageVersion::V2);
-        self
-    }
+    pub fn mint_plutus_script_v2(&mut self) -> &mut Self { unreachable!() 
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -165,49 +165,49 @@ impl TxBuilder {
         tx_index: u32,
         script_hash: &str,
         script_size: usize,
-    ) -> &mut Self {
-        let mint_item = self.mint_item.take();
-        if mint_item.is_none() {
-            panic!("Undefined mint");
-        }
-        let mint_item = mint_item.unwrap();
-        match mint_item {
-            MintItem::ScriptMint(mut script_mint) => {
-                script_mint.script_source =
-                    Some(ScriptSource::InlineScriptSource(InlineScriptSource {
-                        ref_tx_in: RefTxIn {
-                            tx_hash: tx_hash.to_string(),
-                            tx_index,
-                            // Script size is already accounted for in script source
-                            script_size: None,
-                        },
-                        script_hash: script_hash.to_string(),
-                        language_version: self
-                            .adding_plutus_mint
-                            .clone()
-                            .expect("Plutus mints must have version specified"),
-                        script_size,
-                    }));
-                self.mint_item = Some(MintItem::ScriptMint(script_mint));
-            }
-            MintItem::SimpleScriptMint(mut simple_script_mint) => {
-                simple_script_mint.script_source = Some(
-                    SimpleScriptSource::InlineSimpleScriptSource(InlineSimpleScriptSource {
-                        ref_tx_in: RefTxIn {
-                            tx_hash: tx_hash.to_string(),
-                            tx_index,
-                            // Script size is already accounted for in script source
-                            script_size: None,
-                        },
-                        simple_script_hash: script_hash.to_string(),
-                        script_size,
-                    }),
-                );
-                self.mint_item = Some(MintItem::SimpleScriptMint(simple_script_mint));
-            }
-        }
-        self
-    }
+    ) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// ## Transaction building method
     ///
@@ -258,7 +258,7 @@ impl TxBuilder {
     /// ### Returns
     ///
     /// * `Self` - The TxBuilder instance
-    pub fn mint_reference_tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self {
-        self.mint_redeemer_value(redeemer)
-    }
+    pub fn mint_reference_tx_in_redeemer_value(&mut self, redeemer: &WRedeemer) -> &mut Self { unreachable!() 
+
+}
 }

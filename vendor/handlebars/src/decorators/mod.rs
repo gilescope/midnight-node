@@ -82,9 +82,9 @@ impl<
         reg: &'reg Registry<'reg>,
         ctx: &'rc Context,
         rc: &mut RenderContext<'reg, 'rc>,
-    ) -> DecoratorResult {
-        (*self)(d, reg, ctx, rc)
-    }
+    ) -> DecoratorResult { unreachable!() 
+
+}
 }
 
 mod inline;

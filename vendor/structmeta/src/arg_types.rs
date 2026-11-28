@@ -13,16 +13,16 @@ impl Flag {
     }
 }
 impl PartialEq for Flag {
-    fn eq(&self, other: &Self) -> bool {
-        self.value() == other.value()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 impl From<bool> for Flag {
-    fn from(value: bool) -> Self {
-        Self {
-            span: if value { Some(Span::call_site()) } else { None },
-        }
-    }
+    fn from(value: bool) -> Self { unreachable!() 
+
+
+
+}
 }
 
 /// `name = value` style attribute argument.
@@ -34,9 +34,9 @@ pub struct NameValue<T> {
     pub value: T,
 }
 impl<T: PartialEq> PartialEq for NameValue<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.value == other.value
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 /// `name(value)` style attribute argument.
@@ -48,7 +48,7 @@ pub struct NameArgs<T> {
     pub args: T,
 }
 impl<T: PartialEq> PartialEq for NameArgs<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.args == other.args
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }

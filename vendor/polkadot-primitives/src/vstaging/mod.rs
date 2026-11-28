@@ -99,17 +99,17 @@ pub struct SchedulerParams<BlockNumber> {
 
 impl<BlockNumber: Default + From<u32>> Default for SchedulerParams<BlockNumber> {
 	#[allow(deprecated)]
-	fn default() -> Self {
-		Self {
-			group_rotation_frequency: 1u32.into(),
-			paras_availability_period: 1u32.into(),
-			max_validators_per_core: Default::default(),
-			lookahead: 1,
-			num_cores: Default::default(),
-			on_demand_queue_max_size: ON_DEMAND_DEFAULT_QUEUE_MAX_SIZE,
-			on_demand_target_queue_utilization: Perbill::from_percent(25),
-			on_demand_fee_variability: Perbill::from_percent(3),
-			on_demand_base_fee: 10_000_000u128,
-		}
-	}
+	fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }

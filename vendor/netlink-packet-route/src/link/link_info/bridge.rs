@@ -578,9 +578,9 @@ impl<T: AsRef<[u8]> + ?Sized> Parseable<BridgeIdBuffer<&T>> for BridgeId {
 }
 
 impl Emitable for BridgeId {
-    fn buffer_len(&self) -> usize {
-        BRIDGE_ID_LEN
-    }
+    fn buffer_len(&self) -> usize { unreachable!() 
+
+}
 
     fn emit(&self, buffer: &mut [u8]) {
         let mut buffer = BridgeIdBuffer::new(buffer);

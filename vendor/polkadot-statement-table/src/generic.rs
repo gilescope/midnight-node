@@ -107,13 +107,13 @@ impl<Candidate, Digest, Signature> ValidityDoubleVote<Candidate, Digest, Signatu
 		Candidate: Debug + Ord + Eq + Clone,
 		Digest: Debug + Hash + Eq + Clone,
 		Signature: Debug + Eq + Clone,
-	{
-		match self {
-			Self::IssuedAndValidity((c, s1), (d, s2)) => {
-				((Statement::Seconded(c), s1), (Statement::Valid(d), s2))
-			},
-		}
-	}
+	{ unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Misbehavior: multiple signatures on same statement.
@@ -128,12 +128,12 @@ pub enum DoubleSign<Candidate, Digest, Signature> {
 impl<Candidate, Digest, Signature> DoubleSign<Candidate, Digest, Signature> {
 	/// Deconstruct this misbehavior into a statement with two signatures, erasing the information
 	/// about precisely where in the process the issue was detected.
-	pub fn deconstruct(self) -> (Statement<Candidate, Digest>, Signature, Signature) {
-		match self {
-			Self::Seconded(candidate, a, b) => (Statement::Seconded(candidate), a, b),
-			Self::Validity(digest, a, b) => (Statement::Valid(digest), a, b),
-		}
-	}
+	pub fn deconstruct(self) -> (Statement<Candidate, Digest>, Signature, Signature) { unreachable!() 
+
+
+
+
+}
 }
 
 /// Misbehavior: submitted statement for wrong group.
@@ -195,12 +195,12 @@ pub enum ValidityAttestation<Signature> {
 }
 
 impl Into<PrimitiveValidityAttestation> for ValidityAttestation<ValidatorSignature> {
-	fn into(self) -> PrimitiveValidityAttestation {
-		match self {
-			Self::Implicit(s) => PrimitiveValidityAttestation::Implicit(s),
-			Self::Explicit(s) => PrimitiveValidityAttestation::Explicit(s),
-		}
-	}
+	fn into(self) -> PrimitiveValidityAttestation { unreachable!() 
+
+
+
+
+}
 }
 
 /// An attested-to candidate.
@@ -228,37 +228,37 @@ impl<Ctx: Context> CandidateData<Ctx> {
 		&self,
 		validity_threshold: usize,
 	) -> Option<AttestedCandidate<Ctx::GroupId, Ctx::Candidate, Ctx::AuthorityId, Ctx::Signature>>
-	{
-		let valid_votes = self.validity_votes.len();
-		if valid_votes < validity_threshold {
-			return None;
-		}
+	{ unreachable!() 
 
-		let validity_votes = self
-			.validity_votes
-			.iter()
-			.map(|(a, v)| match *v {
-				ValidityVote::Valid(ref s) => (a.clone(), ValidityAttestation::Explicit(s.clone())),
-				ValidityVote::Issued(ref s) => {
-					(a.clone(), ValidityAttestation::Implicit(s.clone()))
-				},
-			})
-			.collect();
 
-		Some(AttestedCandidate {
-			group_id: self.group_id.clone(),
-			candidate: self.candidate.clone(),
-			validity_votes,
-		})
-	}
 
-	fn summary(&self, digest: Ctx::Digest) -> Summary<Ctx::Digest, Ctx::GroupId> {
-		Summary {
-			candidate: digest,
-			group_id: self.group_id.clone(),
-			validity_votes: self.validity_votes.len(),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+	fn summary(&self, digest: Ctx::Digest) -> Summary<Ctx::Digest, Ctx::GroupId> { unreachable!() 
+
+
+
+
+
+}
 }
 
 // authority metadata
@@ -267,9 +267,9 @@ struct AuthorityData<Ctx: Context> {
 }
 
 impl<Ctx: Context> Default for AuthorityData<Ctx> {
-	fn default() -> Self {
-		AuthorityData { proposals: Vec::new() }
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 /// Type alias for the result of a statement import.
@@ -286,13 +286,13 @@ pub struct Table<Ctx: Context> {
 }
 
 impl<Ctx: Context> Table<Ctx> {
-	pub fn new() -> Self {
-		Table {
-			authority_data: HashMap::default(),
-			detected_misbehavior: HashMap::default(),
-			candidate_votes: HashMap::default(),
-		}
-	}
+	pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Get the attested candidate for `digest`.
 	///
@@ -303,14 +303,14 @@ impl<Ctx: Context> Table<Ctx> {
 		context: &Ctx,
 		minimum_backing_votes: u32,
 	) -> Option<AttestedCandidate<Ctx::GroupId, Ctx::Candidate, Ctx::AuthorityId, Ctx::Signature>>
-	{
-		self.candidate_votes.get(digest).and_then(|data| {
-			let v_threshold = context.get_group_size(&data.group_id).map_or(usize::MAX, |len| {
-				effective_minimum_backing_votes(len, minimum_backing_votes)
-			});
-			data.attested(v_threshold)
-		})
-	}
+	{ unreachable!() 
+
+
+
+
+
+
+}
 
 	/// Import a signed statement. Signatures should be checked for validity, and the
 	/// sender should be checked to actually be an authority.
@@ -324,44 +324,44 @@ impl<Ctx: Context> Table<Ctx> {
 		context: &Ctx,
 		group_id: Ctx::GroupId,
 		statement: SignedStatement<Ctx::Candidate, Ctx::Digest, Ctx::AuthorityId, Ctx::Signature>,
-	) -> Option<Summary<Ctx::Digest, Ctx::GroupId>> {
-		let SignedStatement { statement, signature, sender: signer } = statement;
-		let res = match statement {
-			Statement::Seconded(candidate) => {
-				self.import_candidate(context, signer.clone(), candidate, signature, group_id)
-			},
-			Statement::Valid(digest) => {
-				self.validity_vote(context, signer.clone(), digest, ValidityVote::Valid(signature))
-			},
-		};
+	) -> Option<Summary<Ctx::Digest, Ctx::GroupId>> { unreachable!() 
 
-		match res {
-			Ok(maybe_summary) => maybe_summary,
-			Err(misbehavior) => {
-				// all misbehavior in agreement is provable and actively malicious.
-				// punishments may be cumulative.
-				self.detected_misbehavior.entry(signer).or_default().push(misbehavior);
-				None
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Get a candidate by digest.
-	pub fn get_candidate(&self, digest: &Ctx::Digest) -> Option<&Ctx::Candidate> {
-		self.candidate_votes.get(digest).map(|d| &d.candidate)
-	}
+	pub fn get_candidate(&self, digest: &Ctx::Digest) -> Option<&Ctx::Candidate> { unreachable!() 
+
+}
 
 	/// Access all witnessed misbehavior.
-	pub fn get_misbehavior(&self) -> &HashMap<Ctx::AuthorityId, Vec<MisbehaviorFor<Ctx>>> {
-		&self.detected_misbehavior
-	}
+	pub fn get_misbehavior(&self) -> &HashMap<Ctx::AuthorityId, Vec<MisbehaviorFor<Ctx>>> { unreachable!() 
+
+}
 
 	/// Create a draining iterator of misbehaviors.
 	///
 	/// This consumes all detected misbehaviors, even if the iterator is not completely consumed.
-	pub fn drain_misbehaviors(&mut self) -> DrainMisbehaviors<'_, Ctx> {
-		self.detected_misbehavior.drain().into()
-	}
+	pub fn drain_misbehaviors(&mut self) -> DrainMisbehaviors<'_, Ctx> { unreachable!() 
+
+}
 
 	fn import_candidate(
 		&mut self,
@@ -370,54 +370,54 @@ impl<Ctx: Context> Table<Ctx> {
 		candidate: Ctx::Candidate,
 		signature: Ctx::Signature,
 		group: Ctx::GroupId,
-	) -> ImportResult<Ctx> {
-		if !context.is_member_of(&authority, &group) {
-			gum::debug!(target: LOG_TARGET,  authority = ?authority, group = ?group, "New `Misbehavior::UnauthorizedStatement`, candidate backed by validator that doesn't belong to expected group" );
-			return Err(Misbehavior::UnauthorizedStatement(UnauthorizedStatement {
-				statement: SignedStatement {
-					signature,
-					statement: Statement::Seconded(candidate),
-					sender: authority,
-				},
-			}));
-		}
+	) -> ImportResult<Ctx> { unreachable!() 
 
-		// check that authority hasn't already specified another candidate.
-		let digest = Ctx::candidate_digest(&candidate);
 
-		let new_proposal = match self.authority_data.entry(authority.clone()) {
-			Entry::Occupied(mut occ) => {
-				// if digest is different, fetch candidate and
-				// note misbehavior.
-				let existing = occ.get_mut();
-				if existing.proposals.iter().any(|(ref od, _)| od == &digest) {
-					false
-				} else {
-					existing.proposals.push((digest.clone(), signature.clone()));
-					true
-				}
-			},
-			Entry::Vacant(vacant) => {
-				vacant
-					.insert(AuthorityData { proposals: vec![(digest.clone(), signature.clone())] });
-				true
-			},
-		};
 
-		// NOTE: altering this code may affect the existence proof above. ensure it remains
-		// valid.
-		if new_proposal {
-			self.candidate_votes
-				.entry(digest.clone())
-				.or_insert_with(move || CandidateData {
-					group_id: group,
-					candidate,
-					validity_votes: HashMap::new(),
-				});
-		}
 
-		self.validity_vote(context, authority, digest, ValidityVote::Issued(signature))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 	fn validity_vote(
 		&mut self,
@@ -425,65 +425,65 @@ impl<Ctx: Context> Table<Ctx> {
 		from: Ctx::AuthorityId,
 		digest: Ctx::Digest,
 		vote: ValidityVote<Ctx::Signature>,
-	) -> ImportResult<Ctx> {
-		let votes = match self.candidate_votes.get_mut(&digest) {
-			None => return Ok(None),
-			Some(votes) => votes,
-		};
+	) -> ImportResult<Ctx> { unreachable!() 
 
-		// check that this authority actually can vote in this group.
-		if !context.is_member_of(&from, &votes.group_id) {
-			let sig = match vote {
-				ValidityVote::Valid(s) => s,
-				ValidityVote::Issued(s) => s,
-			};
 
-			return Err(Misbehavior::UnauthorizedStatement(UnauthorizedStatement {
-				statement: SignedStatement {
-					signature: sig,
-					sender: from,
-					statement: Statement::Valid(digest),
-				},
-			}));
-		}
 
-		// check for double votes.
-		match votes.validity_votes.entry(from.clone()) {
-			Entry::Occupied(occ) => {
-				let make_vdv = |v| Misbehavior::ValidityDoubleVote(v);
-				let make_ds = |ds| Misbehavior::DoubleSign(ds);
-				return if occ.get() != &vote {
-					Err(match (occ.get().clone(), vote) {
-						// valid vote conflicting with candidate statement
-						(ValidityVote::Issued(iss), ValidityVote::Valid(good)) |
-						(ValidityVote::Valid(good), ValidityVote::Issued(iss)) => {
-							make_vdv(ValidityDoubleVote::IssuedAndValidity(
-								(votes.candidate.clone(), iss),
-								(digest, good),
-							))
-						},
 
-						// two signatures on same candidate
-						(ValidityVote::Issued(a), ValidityVote::Issued(b)) => {
-							make_ds(DoubleSign::Seconded(votes.candidate.clone(), a, b))
-						},
 
-						// two signatures on same validity vote
-						(ValidityVote::Valid(a), ValidityVote::Valid(b)) => {
-							make_ds(DoubleSign::Validity(digest, a, b))
-						},
-					})
-				} else {
-					Ok(None)
-				};
-			},
-			Entry::Vacant(vacant) => {
-				vacant.insert(vote);
-			},
-		}
 
-		Ok(Some(votes.summary(digest)))
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 type Drain<'a, Ctx> = hash_map::Drain<'a, <Ctx as Context>::AuthorityId, Vec<MisbehaviorFor<Ctx>>>;
@@ -496,20 +496,20 @@ struct MisbehaviorForAuthority<Ctx: Context> {
 impl<Ctx: Context> From<(Ctx::AuthorityId, Vec<MisbehaviorFor<Ctx>>)>
 	for MisbehaviorForAuthority<Ctx>
 {
-	fn from((id, mut misbehaviors): (Ctx::AuthorityId, Vec<MisbehaviorFor<Ctx>>)) -> Self {
-		// we're going to be popping items off this list in the iterator, so reverse it now to
-		// preserve the original ordering.
-		misbehaviors.reverse();
-		Self { id, misbehaviors }
-	}
+	fn from((id, mut misbehaviors): (Ctx::AuthorityId, Vec<MisbehaviorFor<Ctx>>)) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Ctx: Context> Iterator for MisbehaviorForAuthority<Ctx> {
 	type Item = (Ctx::AuthorityId, MisbehaviorFor<Ctx>);
 
-	fn next(&mut self) -> Option<Self::Item> {
-		self.misbehaviors.pop().map(|misbehavior| (self.id.clone(), misbehavior))
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 pub struct DrainMisbehaviors<'a, Ctx: Context> {
@@ -518,31 +518,31 @@ pub struct DrainMisbehaviors<'a, Ctx: Context> {
 }
 
 impl<'a, Ctx: Context> From<Drain<'a, Ctx>> for DrainMisbehaviors<'a, Ctx> {
-	fn from(drain: Drain<'a, Ctx>) -> Self {
-		Self { drain, in_progress: None }
-	}
+	fn from(drain: Drain<'a, Ctx>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a, Ctx: Context> DrainMisbehaviors<'a, Ctx> {
-	fn maybe_item(&mut self) -> Option<(Ctx::AuthorityId, MisbehaviorFor<Ctx>)> {
-		self.in_progress.as_mut().and_then(Iterator::next)
-	}
+	fn maybe_item(&mut self) -> Option<(Ctx::AuthorityId, MisbehaviorFor<Ctx>)> { unreachable!() 
+
+}
 }
 
 impl<'a, Ctx: Context> Iterator for DrainMisbehaviors<'a, Ctx> {
 	type Item = (Ctx::AuthorityId, MisbehaviorFor<Ctx>);
 
-	fn next(&mut self) -> Option<Self::Item> {
-		// Note: this implementation will prematurely return `None` if `self.drain.next()` ever
-		// returns a tuple whose vector is empty. That will never currently happen, as the only
-		// modification to the backing map is currently via `drain` and
-		// `entry(...).or_default().push(...)`. However, future code changes might change that
-		// property.
-		self.maybe_item().or_else(|| {
-			self.in_progress = self.drain.next().map(Into::into);
-			self.maybe_item()
-		})
-	}
+	fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

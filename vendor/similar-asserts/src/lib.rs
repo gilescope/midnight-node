@@ -93,29 +93,29 @@ pub mod serde_impl;
 pub mod print;
 
 /// The maximum number of characters a string can be long before truncating.
-fn get_max_string_length() -> usize {
-    static TRUNCATE: AtomicUsize = AtomicUsize::new(!0);
-    get_usize_from_env(&TRUNCATE, "SIMILAR_ASSERTS_MAX_STRING_LENGTH", 200)
+fn get_max_string_length() -> usize { unreachable!() 
+
+
 }
 
 /// The context size for diff groups.
-fn get_context_size() -> usize {
-    static CONTEXT_SIZE: AtomicUsize = AtomicUsize::new(!0);
-    get_usize_from_env(&CONTEXT_SIZE, "SIMILAR_ASSERTS_CONTEXT_SIZE", 4)
+fn get_context_size() -> usize { unreachable!() 
+
+
 }
 
 /// Parse a `usize` value from an environment variable, cached in a static atomic.
-fn get_usize_from_env(value: &'static AtomicUsize, var: &str, default: usize) -> usize {
-    let rv = value.load(Ordering::Relaxed);
-    if rv != !0 {
-        return rv;
-    }
-    let rv: usize = std::env::var(var)
-        .ok()
-        .and_then(|x| x.parse().ok())
-        .unwrap_or(default);
-    value.store(rv, Ordering::Relaxed);
-    rv
+fn get_usize_from_env(value: &'static AtomicUsize, var: &str, default: usize) -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A console printable diff.
@@ -145,16 +145,16 @@ impl<'a> SimpleDiff<'a> {
         right: &'a str,
         left_label: &'a str,
         right_label: &'a str,
-    ) -> SimpleDiff<'a> {
-        SimpleDiff {
-            left_short: left.into(),
-            right_short: right.into(),
-            left_expanded: None,
-            right_expanded: None,
-            left_label,
-            right_label,
-        }
-    }
+    ) -> SimpleDiff<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     #[doc(hidden)]
     pub fn __from_macro(
@@ -164,215 +164,215 @@ impl<'a> SimpleDiff<'a> {
         right_expanded: Option<Cow<'a, str>>,
         left_label: &'a str,
         right_label: &'a str,
-    ) -> SimpleDiff<'a> {
-        SimpleDiff {
-            left_short: left_short.unwrap_or_else(|| "<unprintable object>".into()),
-            right_short: right_short.unwrap_or_else(|| "<unprintable object>".into()),
-            left_expanded,
-            right_expanded,
-            left_label,
-            right_label,
-        }
-    }
+    ) -> SimpleDiff<'a> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Returns the left side as string.
-    fn left(&self) -> &str {
-        self.left_expanded.as_deref().unwrap_or(&self.left_short)
-    }
+    fn left(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the right side as string.
-    fn right(&self) -> &str {
-        self.right_expanded.as_deref().unwrap_or(&self.right_short)
-    }
+    fn right(&self) -> &str { unreachable!() 
+
+}
 
     /// Returns the label padding
-    fn label_padding(&self) -> usize {
-        self.left_label
-            .chars()
-            .count()
-            .max(self.right_label.chars().count())
-    }
+    fn label_padding(&self) -> usize { unreachable!() 
+
+
+
+
+}
 
     #[doc(hidden)]
     #[track_caller]
-    pub fn fail_assertion(&self, hint: &dyn Display) {
-        // prefer the shortened version here.
-        let len = get_max_string_length();
-        let (left, left_truncated) = truncate_str(&self.left_short, len);
-        let (right, right_truncated) = truncate_str(&self.right_short, len);
+    pub fn fail_assertion(&self, hint: &dyn Display) { unreachable!() 
 
-        panic!(
-            "assertion failed: `({} == {})`{}'\
-               \n {:>label_padding$}: `{:?}`{}\
-               \n {:>label_padding$}: `{:?}`{}\
-               \n\n{}\n",
-            self.left_label,
-            self.right_label,
-            hint,
-            self.left_label,
-            DebugStrTruncated(left, left_truncated),
-            if left_truncated { " (truncated)" } else { "" },
-            self.right_label,
-            DebugStrTruncated(right, right_truncated),
-            if right_truncated { " (truncated)" } else { "" },
-            &self,
-            label_padding = self.label_padding(),
-        );
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
-fn truncate_str(s: &str, chars: usize) -> (&str, bool) {
-    if chars == 0 {
-        return (s, false);
-    }
-    s.char_indices()
-        .enumerate()
-        .find_map(|(idx, (offset, _))| {
-            if idx == chars {
-                Some((&s[..offset], true))
-            } else {
-                None
-            }
-        })
-        .unwrap_or((s, false))
+fn truncate_str(s: &str, chars: usize) -> (&str, bool) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 struct DebugStrTruncated<'s>(&'s str, bool);
 
 impl fmt::Debug for DebugStrTruncated<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.1 {
-            let s = format!("{}...", self.0);
-            fmt::Debug::fmt(&s, f)
-        } else {
-            fmt::Debug::fmt(&self.0, f)
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
-fn trailing_newline(s: &str) -> &str {
-    if s.ends_with("\r\n") {
-        "\r\n"
-    } else if s.ends_with("\r") {
-        "\r"
-    } else if s.ends_with("\n") {
-        "\n"
-    } else {
-        ""
-    }
+fn trailing_newline(s: &str) -> &str { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
-fn detect_newlines(s: &str) -> (bool, bool, bool) {
-    let mut last_char = None;
-    let mut detected_crlf = false;
-    let mut detected_cr = false;
-    let mut detected_lf = false;
+fn detect_newlines(s: &str) -> (bool, bool, bool) { unreachable!() 
 
-    for c in s.chars() {
-        if c == '\n' {
-            if last_char.take() == Some('\r') {
-                detected_crlf = true;
-            } else {
-                detected_lf = true;
-            }
-        }
-        if last_char == Some('\r') {
-            detected_cr = true;
-        }
-        last_char = Some(c);
-    }
-    if last_char == Some('\r') {
-        detected_cr = true;
-    }
 
-    (detected_cr, detected_crlf, detected_lf)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[allow(clippy::match_like_matches_macro)]
-fn newlines_matter(left: &str, right: &str) -> bool {
-    if trailing_newline(left) != trailing_newline(right) {
-        return true;
-    }
+fn newlines_matter(left: &str, right: &str) -> bool { unreachable!() 
 
-    let (cr1, crlf1, lf1) = detect_newlines(left);
-    let (cr2, crlf2, lf2) = detect_newlines(right);
 
-    match (cr1 || cr2, crlf1 || crlf2, lf1 || lf2) {
-        (false, false, false) => false,
-        (true, false, false) => false,
-        (false, true, false) => false,
-        (false, false, true) => false,
-        _ => true,
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl fmt::Display for SimpleDiff<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let left = self.left();
-        let right = self.right();
-        let newlines_matter = newlines_matter(left, right);
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-        if left == right {
-            writeln!(
-                f,
-                "{}: the two values are the same in string form.",
-                style("Invisible differences").bold(),
-            )?;
-            return Ok(());
-        }
 
-        let diff = TextDiff::configure()
-            .timeout(Duration::from_millis(200))
-            .algorithm(Algorithm::Patience)
-            .diff_lines(left, right);
 
-        writeln!(
-            f,
-            "{} ({}{}|{}{}):",
-            style("Differences").bold(),
-            style("-").red().dim(),
-            style(self.left_label).red(),
-            style("+").green().dim(),
-            style(self.right_label).green(),
-        )?;
-        for (idx, group) in diff.grouped_ops(get_context_size()).into_iter().enumerate() {
-            if idx > 0 {
-                writeln!(f, "@ {}", style("~~~").dim())?;
-            }
-            for op in group {
-                for change in diff.iter_inline_changes(&op) {
-                    let (marker, style) = match change.tag() {
-                        ChangeTag::Delete => ('-', Style::new().red()),
-                        ChangeTag::Insert => ('+', Style::new().green()),
-                        ChangeTag::Equal => (' ', Style::new().dim()),
-                    };
-                    write!(f, "{}", style.apply_to(marker).dim().bold())?;
-                    for &(emphasized, value) in change.values() {
-                        let value = if newlines_matter {
-                            Cow::Owned(
-                                value
-                                    .replace("\r", "␍\r")
-                                    .replace("\n", "␊\n")
-                                    .replace("␍\r␊\n", "␍␊\r\n"),
-                            )
-                        } else {
-                            Cow::Borrowed(value)
-                        };
-                        if emphasized {
-                            write!(f, "{}", style.clone().underlined().bold().apply_to(value))?;
-                        } else {
-                            write!(f, "{}", style.apply_to(value))?;
-                        }
-                    }
-                    if change.missing_newline() {
-                        writeln!(f)?;
-                    }
-                }
-            }
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[doc(hidden)]

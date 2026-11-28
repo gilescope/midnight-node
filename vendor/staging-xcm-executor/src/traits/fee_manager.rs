@@ -55,9 +55,9 @@ pub enum FeeReason {
 }
 
 impl FeeManager for () {
-	fn is_waived(_: Option<&Location>, _: FeeReason) -> bool {
-		false
-	}
+	fn is_waived(_: Option<&Location>, _: FeeReason) -> bool { unreachable!() 
+
+}
 
 	fn handle_fee(_: AssetsInHolding, _: Option<&XcmContext>, _: FeeReason) {}
 }
@@ -65,9 +65,9 @@ impl FeeManager for () {
 pub struct WaiveDeliveryFees;
 
 impl FeeManager for WaiveDeliveryFees {
-	fn is_waived(_: Option<&Location>, _: FeeReason) -> bool {
-		true
-	}
+	fn is_waived(_: Option<&Location>, _: FeeReason) -> bool { unreachable!() 
+
+}
 
 	fn handle_fee(_: AssetsInHolding, _: Option<&XcmContext>, _: FeeReason) {}
 }

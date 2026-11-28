@@ -26,20 +26,20 @@ use crate::{
 pub struct Fr(pub(crate) [u64; 4]);
 
 impl fmt::Debug for Fr {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let tmp = self.to_bytes();
-        write!(f, "0x")?;
-        for &b in tmp.iter().rev() {
-            write!(f, "{:02x}", b)?;
-        }
-        Ok(())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Fr {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<u64> for Fr {
@@ -368,37 +368,37 @@ impl Fr {
     }
 
     /// Computes the square root of this element, if it exists.
-    pub fn sqrt(&self) -> CtOption<Self> {
-        // Because r = 3 (mod 4)
-        // sqrt can be done with only one exponentiation,
-        // via the computation of  self^((r + 1) // 4) (mod r)
-        let sqrt = self.pow_vartime(&[
-            0xb425_c397_b5bd_cb2e,
-            0x299a_0824_f332_0420,
-            0x4199_cec0_404d_0ec0,
-            0x039f_6d3a_994c_ebea,
-        ]);
+    pub fn sqrt(&self) -> CtOption<Self> { unreachable!() 
 
-        CtOption::new(
-            sqrt,
-            (sqrt * sqrt).ct_eq(self), // Only return Some if it's the square root.
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Exponentiates `self` by `by`, where `by` is a
     /// little-endian order integer exponent.
-    pub fn pow(&self, by: &[u64; 4]) -> Self {
-        let mut res = Self::one();
-        for e in by.iter().rev() {
-            for i in (0..64).rev() {
-                res = res.square();
-                let mut tmp = res;
-                tmp.mul_assign(self);
-                res.conditional_assign(&tmp, (((*e >> i) & 0x1) as u8).into());
-            }
-        }
-        res
-    }
+    pub fn pow(&self, by: &[u64; 4]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Exponentiates `self` by `by`, where `by` is a
     /// little-endian order integer exponent.
@@ -406,19 +406,19 @@ impl Fr {
     /// **This operation is variable time with respect
     /// to the exponent.** If the exponent is fixed,
     /// this operation is effectively constant time.
-    pub fn pow_vartime(&self, by: &[u64; 4]) -> Self {
-        let mut res = Self::one();
-        for e in by.iter().rev() {
-            for i in (0..64).rev() {
-                res = res.square();
+    pub fn pow_vartime(&self, by: &[u64; 4]) -> Self { unreachable!() 
 
-                if ((*e >> i) & 1) == 1 {
-                    res.mul_assign(self);
-                }
-            }
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Computes the multiplicative inverse of this element,
     /// failing if the element is zero.
@@ -664,15 +664,15 @@ impl Fr {
 }
 
 impl From<Fr> for [u8; 32] {
-    fn from(value: Fr) -> [u8; 32] {
-        value.to_bytes()
-    }
+    fn from(value: Fr) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 impl<'a> From<&'a Fr> for [u8; 32] {
-    fn from(value: &'a Fr) -> [u8; 32] {
-        value.to_bytes()
-    }
+    fn from(value: &'a Fr) -> [u8; 32] { unreachable!() 
+
+}
 }
 
 impl Field for Fr {
@@ -685,9 +685,9 @@ impl Field for Fr {
         Self::from_bytes_wide(&buf)
     }
 
-    fn square(&self) -> Self {
-        self.square()
-    }
+    fn square(&self) -> Self { unreachable!() 
+
+}
 
     fn double(&self) -> Self {
         self.double()
@@ -697,13 +697,13 @@ impl Field for Fr {
         self.invert()
     }
 
-    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) {
-        ff::helpers::sqrt_ratio_generic(num, div)
-    }
+    fn sqrt_ratio(num: &Self, div: &Self) -> (Choice, Self) { unreachable!() 
 
-    fn sqrt(&self) -> CtOption<Self> {
-        self.sqrt()
-    }
+}
+
+    fn sqrt(&self) -> CtOption<Self> { unreachable!() 
+
+}
 }
 
 impl PrimeField for Fr {
@@ -717,9 +717,9 @@ impl PrimeField for Fr {
         self.to_bytes()
     }
 
-    fn is_odd(&self) -> Choice {
-        Choice::from(self.to_bytes()[0] & 1)
-    }
+    fn is_odd(&self) -> Choice { unreachable!() 
+
+}
 
     const MODULUS: &'static str =
         "0x0e7db4ea6533afa906673b0101343b00a6682093ccc81082d0970e5ed6f72cb7";
@@ -734,24 +734,24 @@ impl PrimeField for Fr {
 }
 
 impl Ord for Fr {
-    fn cmp(&self, other: &Self) -> core::cmp::Ordering {
-        let left = self.to_repr();
-        let right = other.to_repr();
-        left.iter()
-            .zip(right.iter())
-            .rev()
-            .find_map(|(left_byte, right_byte)| match left_byte.cmp(right_byte) {
-                core::cmp::Ordering::Equal => None,
-                res => Some(res),
-            })
-            .unwrap_or(core::cmp::Ordering::Equal)
-    }
+    fn cmp(&self, other: &Self) -> core::cmp::Ordering { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl PartialOrd for Fr {
-    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> { unreachable!() 
+
+}
 }
 
 impl PrimeFieldBits for Fr {
@@ -760,38 +760,38 @@ impl PrimeFieldBits for Fr {
     #[cfg(not(target_pointer_width = "64"))]
     type ReprBits = [u32; 2 * NUM_LIMBS];
 
-    fn to_le_bits(&self) -> ff::FieldBits<Self::ReprBits> {
-        let bytes: [u8; 32] = self.to_repr();
+    fn to_le_bits(&self) -> ff::FieldBits<Self::ReprBits> { unreachable!() 
 
-        #[cfg(target_pointer_width = "64")]
-        const STEP: usize = 8;
-        #[cfg(not(target_pointer_width = "64"))]
-        const STEP: usize = 4;
 
-        let limbs = (0..NUM_LIMBS * 8 / STEP)
-            .map(|off| {
-                #[cfg(target_pointer_width = "64")]
-                let limb =
-                    u64::from_le_bytes(bytes[off * STEP..(off + 1) * STEP].try_into().unwrap());
-                #[cfg(not(target_pointer_width = "64"))]
-                let limb =
-                    u32::from_le_bytes(bytes[off * STEP..(off + 1) * STEP].try_into().unwrap());
 
-                limb
-            })
-            .collect::<Vec<_>>();
 
-        ff::FieldBits::new(limbs.try_into().unwrap())
-    }
 
-    fn char_le_bits() -> ff::FieldBits<Self::ReprBits> {
-        #[cfg(target_pointer_width = "64")]
-        let bits = ff::FieldBits::new(MODULUS_LIMBS);
-        #[cfg(not(target_pointer_width = "64"))]
-        let bits = ff::FieldBits::new(MODULUS_LIMBS_32);
 
-        bits
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn char_le_bits() -> ff::FieldBits<Self::ReprBits> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

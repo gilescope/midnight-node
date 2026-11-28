@@ -93,36 +93,36 @@ impl<In, T, U, E> BoxCloneServiceLayer<In, T, U, E> {
         L: Layer<In> + Send + Sync + 'static,
         L::Service: Service<T, Response = U, Error = E> + Send + Clone + 'static,
         <L::Service as Service<T>>::Future: Send + 'static,
-    {
-        let layer = layer_fn(move |inner: In| {
-            let out = inner_layer.layer(inner);
-            BoxCloneService::new(out)
-        });
+    { unreachable!() 
 
-        Self {
-            boxed: Arc::new(layer),
-        }
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<In, T, U, E> Layer<In> for BoxCloneServiceLayer<In, T, U, E> {
     type Service = BoxCloneService<T, U, E>;
 
-    fn layer(&self, inner: In) -> Self::Service {
-        self.boxed.layer(inner)
-    }
+    fn layer(&self, inner: In) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<In, T, U, E> Clone for BoxCloneServiceLayer<In, T, U, E> {
-    fn clone(&self) -> Self {
-        Self {
-            boxed: Arc::clone(&self.boxed),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<In, T, U, E> fmt::Debug for BoxCloneServiceLayer<In, T, U, E> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("BoxCloneServiceLayer").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }

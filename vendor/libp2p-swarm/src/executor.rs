@@ -16,15 +16,15 @@ pub trait Executor {
 }
 
 impl<F: Fn(Pin<Box<dyn Future<Output = ()> + Send>>)> Executor for F {
-    fn exec(&self, f: Pin<Box<dyn Future<Output = ()> + Send>>) {
-        self(f)
-    }
+    fn exec(&self, f: Pin<Box<dyn Future<Output = ()> + Send>>) { unreachable!() 
+
+}
 }
 
 impl Executor for ThreadPool {
-    fn exec(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) {
-        self.spawn_ok(future)
-    }
+    fn exec(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) { unreachable!() 
+
+}
 }
 
 #[cfg(all(
@@ -64,7 +64,7 @@ impl Executor for AsyncStdExecutor {
 pub(crate) struct WasmBindgenExecutor;
 #[cfg(feature = "wasm-bindgen")]
 impl Executor for WasmBindgenExecutor {
-    fn exec(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) {
-        wasm_bindgen_futures::spawn_local(future)
-    }
+    fn exec(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) { unreachable!() 
+
+}
 }

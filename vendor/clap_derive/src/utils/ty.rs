@@ -149,14 +149,14 @@ where
 }
 
 #[cfg(feature = "unstable-v5")]
-fn get_vec_ty(ty: &Type, vec_ty: Ty, vecvec_ty: Ty) -> Option<Ty> {
-    subty_if_name(ty, "Vec").map(|subty| {
-        if is_generic_ty(subty, "Vec") {
-            vecvec_ty
-        } else {
-            vec_ty
-        }
-    })
+fn get_vec_ty(ty: &Type, vec_ty: Ty, vecvec_ty: Ty) -> Option<Ty> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 #[cfg(not(feature = "unstable-v5"))]

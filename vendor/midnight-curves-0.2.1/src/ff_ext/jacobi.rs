@@ -109,9 +109,9 @@ impl<const L: usize> Add for &LInt<L> {
 
 impl<const L: usize> Add<&LInt<L>> for LInt<L> {
     type Output = LInt<L>;
-    fn add(self, other: &Self) -> Self::Output {
-        &self + other
-    }
+    fn add(self, other: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Add for LInt<L> {
@@ -123,34 +123,34 @@ impl<const L: usize> Add for LInt<L> {
 
 impl<const L: usize> Sub for &LInt<L> {
     type Output = LInt<L>;
-    fn sub(self, other: Self) -> Self::Output {
-        // For the two's complement code the additive negation is the result of
-        // adding 1 to the bitwise inverted argument's representation. Thus, for
-        // any encoded integers x and y we have x - y = x + !y + 1, where "!" is
-        // the bitwise inversion and addition is done according to the rules of
-        // the code. The algorithm below uses this formula and is the modified
-        // addition algorithm, where the carry flag is initialized with "true"
-        // and the chunks of the second argument are bitwise inverted
-        let (mut data, mut carry) = ([0; L], true);
-        for (i, d) in data.iter_mut().enumerate().take(L) {
-            (*d, carry) = Self::Output::sum(self.0[i], !other.0[i], carry);
-        }
-        LInt::<L>(data)
-    }
+    fn sub(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const L: usize> Sub<&LInt<L>> for LInt<L> {
     type Output = LInt<L>;
-    fn sub(self, other: &Self) -> Self::Output {
-        &self - other
-    }
+    fn sub(self, other: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Sub for LInt<L> {
     type Output = LInt<L>;
-    fn sub(self, other: Self) -> Self::Output {
-        &self - &other
-    }
+    fn sub(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Neg for &LInt<L> {
@@ -175,31 +175,31 @@ impl<const L: usize> Neg for LInt<L> {
 
 impl<const L: usize> Mul for &LInt<L> {
     type Output = LInt<L>;
-    fn mul(self, other: Self) -> Self::Output {
-        let mut data = [0; L];
-        for i in 0..L {
-            let mut carry = 0;
-            for k in 0..(L - i) {
-                (data[i + k], carry) =
-                    Self::Output::prodsum(self.0[i], other.0[k], data[i + k], carry);
-            }
-        }
-        LInt::<L>(data)
-    }
+    fn mul(self, other: Self) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<const L: usize> Mul<&LInt<L>> for LInt<L> {
     type Output = LInt<L>;
-    fn mul(self, other: &Self) -> Self::Output {
-        &self * other
-    }
+    fn mul(self, other: &Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Mul for LInt<L> {
     type Output = LInt<L>;
-    fn mul(self, other: Self) -> Self::Output {
-        &self * &other
-    }
+    fn mul(self, other: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Mul<i64> for &LInt<L> {
@@ -232,23 +232,23 @@ impl<const L: usize> Mul<i64> for &LInt<L> {
 
 impl<const L: usize> Mul<i64> for LInt<L> {
     type Output = LInt<L>;
-    fn mul(self, other: i64) -> Self::Output {
-        &self * other
-    }
+    fn mul(self, other: i64) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Mul<&LInt<L>> for i64 {
     type Output = LInt<L>;
-    fn mul(self, other: &LInt<L>) -> Self::Output {
-        other * self
-    }
+    fn mul(self, other: &LInt<L>) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl<const L: usize> Mul<LInt<L>> for i64 {
     type Output = LInt<L>;
-    fn mul(self, other: LInt<L>) -> Self::Output {
-        other * self
-    }
+    fn mul(self, other: LInt<L>) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Returns the "approximations" of the arguments and the flag indicating

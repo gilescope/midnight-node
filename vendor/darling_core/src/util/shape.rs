@@ -9,52 +9,52 @@ pub trait AsShape {
 }
 
 impl<T> AsShape for ast::Fields<T> {
-    fn as_shape(&self) -> Shape {
-        match self.style {
-            ast::Style::Tuple if self.fields.len() == 1 => Shape::Newtype,
-            ast::Style::Tuple => Shape::Tuple,
-            ast::Style::Struct => Shape::Named,
-            ast::Style::Unit => Shape::Unit,
-        }
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl AsShape for syn::Fields {
-    fn as_shape(&self) -> Shape {
-        match self {
-            syn::Fields::Named(fields) => fields.as_shape(),
-            syn::Fields::Unnamed(fields) => fields.as_shape(),
-            syn::Fields::Unit => Shape::Unit,
-        }
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsShape for syn::FieldsNamed {
-    fn as_shape(&self) -> Shape {
-        Shape::Named
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+}
 }
 
 impl AsShape for syn::FieldsUnnamed {
-    fn as_shape(&self) -> Shape {
-        if self.unnamed.len() == 1 {
-            Shape::Newtype
-        } else {
-            Shape::Tuple
-        }
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl AsShape for syn::DataStruct {
-    fn as_shape(&self) -> Shape {
-        self.fields.as_shape()
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+}
 }
 
 impl AsShape for syn::Variant {
-    fn as_shape(&self) -> Shape {
-        self.fields.as_shape()
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+}
 }
 
 /// Description of how fields in a struct or variant are syntactically laid out.
@@ -71,26 +71,26 @@ pub enum Shape {
 }
 
 impl Shape {
-    pub fn description(&self) -> &'static str {
-        match self {
-            Shape::Named => "named fields",
-            Shape::Tuple => "unnamed fields",
-            Shape::Unit => "no fields",
-            Shape::Newtype => "one unnamed field",
-        }
-    }
+    pub fn description(&self) -> &'static str { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Shape {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.description())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl AsShape for Shape {
-    fn as_shape(&self) -> Shape {
-        *self
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+}
 }
 
 /// A set of [`Shape`] values, which correctly handles the relationship between
@@ -121,9 +121,9 @@ impl ShapeSet {
     /// let shape_set = ShapeSet::new(vec![Shape::Named, Shape::Newtype]);
     /// assert!(shape_set.contains(&Shape::Newtype));
     /// ```
-    pub fn new(items: impl IntoIterator<Item = Shape>) -> Self {
-        items.into_iter().collect()
-    }
+    pub fn new(items: impl IntoIterator<Item = Shape>) -> Self { unreachable!() 
+
+}
 
     /// Insert all possible shapes into the set.
     ///
@@ -136,103 +136,103 @@ impl ShapeSet {
     /// shape_set.insert_all();
     /// assert!(shape_set.contains(&Shape::Named));
     /// ```
-    pub fn insert_all(&mut self) {
-        self.insert(Shape::Named);
-        self.insert(Shape::Newtype);
-        self.insert(Shape::Tuple);
-        self.insert(Shape::Unit);
-    }
+    pub fn insert_all(&mut self) { unreachable!() 
+
+
+
+
+}
 
     /// Insert a shape into the set, so that the set will match that shape
-    pub fn insert(&mut self, shape: Shape) {
-        match shape {
-            Shape::Named => self.named = true,
-            Shape::Tuple => self.tuple = true,
-            Shape::Unit => self.unit = true,
-            Shape::Newtype => self.newtype = true,
-        }
-    }
+    pub fn insert(&mut self, shape: Shape) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Whether this set is empty.
-    pub fn is_empty(&self) -> bool {
-        !self.named && !self.newtype && !self.tuple && !self.unit
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
 
-    fn contains_shape(&self, shape: Shape) -> bool {
-        match shape {
-            Shape::Named => self.named,
-            Shape::Tuple => self.tuple,
-            Shape::Unit => self.unit,
-            Shape::Newtype => self.newtype || self.tuple,
-        }
-    }
+}
+
+    fn contains_shape(&self, shape: Shape) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Check if a fields container's shape is in this set.
-    pub fn contains(&self, fields: &impl AsShape) -> bool {
-        self.contains_shape(fields.as_shape())
-    }
+    pub fn contains(&self, fields: &impl AsShape) -> bool { unreachable!() 
+
+}
 
     /// Check if a field container's shape is in this set of shapes, and produce
     /// an [`Error`](crate::Error) if it does not.
-    pub fn check(&self, fields: &impl AsShape) -> crate::Result<()> {
-        let shape = fields.as_shape();
+    pub fn check(&self, fields: &impl AsShape) -> crate::Result<()> { unreachable!() 
 
-        if self.contains_shape(shape) {
-            Ok(())
-        } else {
-            Err(crate::Error::unsupported_shape_with_expected(
-                shape.description(),
-                self,
-            ))
-        }
-    }
 
-    fn to_vec(&self) -> Vec<Shape> {
-        let mut shapes = Vec::with_capacity(3);
 
-        if self.named {
-            shapes.push(Shape::Named);
-        }
 
-        if self.tuple || self.newtype {
-            shapes.push(if self.tuple {
-                Shape::Tuple
-            } else {
-                Shape::Newtype
-            });
-        }
 
-        if self.unit {
-            shapes.push(Shape::Unit)
-        }
 
-        shapes
-    }
+
+
+
+
+}
+
+    fn to_vec(&self) -> Vec<Shape> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for ShapeSet {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let shapes = self.to_vec();
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        match shapes.len() {
-            0 => write!(f, "nothing"),
-            1 => write!(f, "{}", shapes[0]),
-            2 => write!(f, "{} or {}", shapes[0], shapes[1]),
-            3 => write!(f, "{}, {}, or {}", shapes[0], shapes[1], shapes[2]),
-            _ => unreachable!(),
-        }
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromIterator<Shape> for ShapeSet {
-    fn from_iter<T: IntoIterator<Item = Shape>>(iter: T) -> Self {
-        let mut output = ShapeSet::default();
-        for shape in iter.into_iter() {
-            output.insert(shape);
-        }
+    fn from_iter<T: IntoIterator<Item = Shape>>(iter: T) -> Self { unreachable!() 
 
-        output
-    }
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

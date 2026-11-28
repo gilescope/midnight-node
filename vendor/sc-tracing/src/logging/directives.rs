@@ -50,8 +50,8 @@ pub fn add_directives(directives: &str) {
 }
 
 /// Returns the current directives.
-pub fn get_directives() -> Vec<String> {
-	CURRENT_DIRECTIVES.get_or_init(|| Mutex::new(Vec::new())).lock().clone()
+pub fn get_directives() -> Vec<String> { unreachable!() 
+
 }
 
 /// Parse `Directive` and add to default directives if successful.

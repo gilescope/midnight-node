@@ -21,13 +21,13 @@ pub(crate) struct Connector<C> {
 }
 
 impl<C> Connector<C> {
-    pub(crate) fn new(inner: C, #[cfg(feature = "_tls-any")] tls: Option<TlsConnector>) -> Self {
-        Self {
-            inner,
-            #[cfg(feature = "_tls-any")]
-            tls,
-        }
-    }
+    pub(crate) fn new(inner: C, #[cfg(feature = "_tls-any")] tls: Option<TlsConnector>) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<C> Service<Uri> for Connector<C>
@@ -41,40 +41,40 @@ where
     type Error = ConnectError;
     type Future = BoxFuture<'static, Result<Self::Response, Self::Error>>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner
-            .poll_ready(cx)
-            .map_err(|err| ConnectError(From::from(err)))
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, uri: Uri) -> Self::Future {
-        #[cfg(feature = "_tls-any")]
-        let tls = self.tls.clone();
 
-        #[cfg(feature = "_tls-any")]
-        let is_https = uri.scheme_str() == Some("https");
-        let connect = self.inner.call(uri);
 
-        Box::pin(async move {
-            async {
-                let io = connect.await?;
+}
 
-                #[cfg(feature = "_tls-any")]
-                if is_https {
-                    return if let Some(tls) = tls {
-                        let io = tls.connect(TokioIo::new(io)).await?;
-                        Ok(io)
-                    } else {
-                        Err(HttpsUriWithoutTlsSupport(()).into())
-                    };
-                }
+    fn call(&mut self, uri: Uri) -> Self::Future { unreachable!() 
 
-                Ok::<_, crate::BoxError>(BoxedIo::new(io))
-            }
-            .await
-            .map_err(ConnectError)
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Error returned when trying to connect to an HTTPS endpoint without TLS enabled.
@@ -84,9 +84,9 @@ pub(crate) struct HttpsUriWithoutTlsSupport(());
 
 #[cfg(feature = "_tls-any")]
 impl fmt::Display for HttpsUriWithoutTlsSupport {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Connecting to HTTPS without TLS enabled")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 // std::error::Error only requires a type to impl Debug and Display

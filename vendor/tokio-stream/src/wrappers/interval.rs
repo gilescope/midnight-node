@@ -40,9 +40,9 @@ impl IntervalStream {
     }
 
     /// Get back the inner `Interval`.
-    pub fn into_inner(self) -> Interval {
-        self.inner
-    }
+    pub fn into_inner(self) -> Interval { unreachable!() 
+
+}
 }
 
 impl Stream for IntervalStream {
@@ -52,19 +52,19 @@ impl Stream for IntervalStream {
         self.inner.poll_tick(cx).map(Some)
     }
 
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl AsRef<Interval> for IntervalStream {
-    fn as_ref(&self) -> &Interval {
-        &self.inner
-    }
+    fn as_ref(&self) -> &Interval { unreachable!() 
+
+}
 }
 
 impl AsMut<Interval> for IntervalStream {
-    fn as_mut(&mut self) -> &mut Interval {
-        &mut self.inner
-    }
+    fn as_mut(&mut self) -> &mut Interval { unreachable!() 
+
+}
 }

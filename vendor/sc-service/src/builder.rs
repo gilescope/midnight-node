@@ -139,9 +139,9 @@ impl KeystoreContainer {
 	}
 
 	/// Returns a shared reference to the local keystore .
-	pub fn local_keystore(&self) -> Arc<LocalKeystore> {
-		self.0.clone()
-	}
+	pub fn local_keystore(&self) -> Arc<LocalKeystore> { unreachable!() 
+
+}
 }
 
 /// Creates a new full client for the given config.
@@ -154,8 +154,8 @@ pub fn new_full_client<TBl, TRtApi, TExec>(
 where
 	TBl: BlockT,
 	TExec: CodeExecutor + RuntimeVersionOf + Clone,
-{
-	new_full_parts(config, telemetry, executor, pruning_filters).map(|parts| parts.0)
+{ unreachable!() 
+
 }
 
 /// Create the initial parts of a full node with the default genesis block builder.
@@ -172,26 +172,26 @@ pub fn new_full_parts_record_import<TBl, TRtApi, TExec>(
 where
 	TBl: BlockT,
 	TExec: CodeExecutor + RuntimeVersionOf + Clone,
-{
-	let mut db_config = config.db_config();
-	db_config.pruning_filters = pruning_filters;
-	let backend = new_db_backend(db_config)?;
+{ unreachable!() 
 
-	let genesis_block_builder = GenesisBlockBuilder::new(
-		config.chain_spec.as_storage_builder(),
-		!config.no_genesis(),
-		backend.clone(),
-		executor.clone(),
-	)?;
 
-	new_full_parts_with_genesis_builder(
-		config,
-		telemetry,
-		executor,
-		backend,
-		genesis_block_builder,
-		enable_import_proof_recording,
-	)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Create the initial parts of a full node with the default genesis block builder.
@@ -207,8 +207,8 @@ pub fn new_full_parts<TBl, TRtApi, TExec>(
 where
 	TBl: BlockT,
 	TExec: CodeExecutor + RuntimeVersionOf + Clone,
-{
-	new_full_parts_record_import(config, telemetry, executor, false, pruning_filters)
+{ unreachable!() 
+
 }
 
 /// Create the initial parts of a full node.
@@ -1410,66 +1410,66 @@ where
 		+ Sync
 		+ 'static,
 	Net: NetworkBackend<Block, <Block as BlockT>::Hash>,
-{
-	let DefaultSyncingEngineConfig {
-		role,
-		protocol_id,
-		fork_id,
-		net_config,
-		block_announce_validator,
-		network_service_handle,
-		warp_sync_config,
-		client,
-		import_queue_service,
-		num_peers_hint,
-		spawn_handle,
-		spawn_essential_handle,
-		metrics_registry,
-		metrics,
-		gap_sync_body_policy,
-	} = config;
+{ unreachable!() 
 
-	let block_downloader = build_default_block_downloader(
-		&protocol_id,
-		fork_id,
-		net_config,
-		network_service_handle.clone(),
-		client.clone(),
-		num_peers_hint,
-		spawn_handle,
-	);
-	let syncing_strategy = build_polkadot_syncing_strategy(
-		protocol_id.clone(),
-		fork_id,
-		net_config,
-		warp_sync_config,
-		block_downloader,
-		client.clone(),
-		spawn_handle,
-		metrics_registry,
-		gap_sync_body_policy,
-	)?;
 
-	let (syncing_engine, sync_service, block_announce_config) = SyncingEngine::new(
-		Roles::from(&role),
-		client,
-		metrics_registry,
-		metrics,
-		&net_config,
-		protocol_id,
-		fork_id,
-		block_announce_validator,
-		syncing_strategy,
-		network_service_handle,
-		import_queue_service,
-		net_config.peer_store_handle(),
-	)?;
 
-	// The syncing engine is spawned as an essential task: a node that can no longer
-	// sync is better shut down than kept running.
-	spawn_essential_handle.spawn_blocking("syncing", None, syncing_engine.run());
 
-	Ok((sync_service, block_announce_config))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Build default block downloader

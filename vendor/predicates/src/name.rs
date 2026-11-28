@@ -47,15 +47,15 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn eval(&self, item: &Item) -> bool {
-        self.inner.eval(item)
-    }
+    fn eval(&self, item: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        self.inner
-            .find_case(expected, variable)
-            .map(|child_case| reflection::Case::new(Some(self), expected).add_child(child_case))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+}
 }
 
 impl<M, Item> reflection::PredicateReflection for NamePredicate<M, Item>
@@ -63,10 +63,10 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        let params = vec![reflection::Child::new(self.name, &self.inner)];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl<M, Item> fmt::Display for NamePredicate<M, Item>
@@ -74,10 +74,10 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let palette = crate::Palette::new(f.alternate());
-        write!(f, "{}", palette.description(self.name))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// `Predicate` extension that adds naming predicate expressions.
@@ -98,13 +98,13 @@ where
     fn name(self, name: &'static str) -> NamePredicate<Self, Item>
     where
         Self: Sized,
-    {
-        NamePredicate {
-            inner: self,
-            name,
-            _phantom: PhantomData,
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<P, Item> PredicateNameExt<Item> for P

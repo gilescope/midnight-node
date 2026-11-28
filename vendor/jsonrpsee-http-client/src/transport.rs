@@ -106,84 +106,84 @@ pub struct HttpTransportClientBuilder<L> {
 }
 
 impl Default for HttpTransportClientBuilder<Identity> {
-	fn default() -> Self {
-		Self::new()
-	}
+	fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl HttpTransportClientBuilder<Identity> {
 	/// Create a new [`HttpTransportClientBuilder`].
-	pub fn new() -> Self {
-		Self {
-			#[cfg(feature = "tls")]
-			certificate_store: CertificateStore::Native,
-			max_request_size: TEN_MB_SIZE_BYTES,
-			max_response_size: TEN_MB_SIZE_BYTES,
-			max_log_length: 1024,
-			headers: HeaderMap::new(),
-			service_builder: tower::ServiceBuilder::new(),
-			tcp_no_delay: true,
-		}
-	}
+	pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<L> HttpTransportClientBuilder<L> {
 	/// See docs [`crate::HttpClientBuilder::with_custom_cert_store`] for more information.
 	#[cfg(feature = "tls")]
-	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self {
-		self.certificate_store = CertificateStore::Custom(cfg);
-		self
-	}
+	pub fn with_custom_cert_store(mut self, cfg: CustomCertStore) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum size of a request body in bytes. Default is 10 MiB.
-	pub fn max_request_size(mut self, size: u32) -> Self {
-		self.max_request_size = size;
-		self
-	}
+	pub fn max_request_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the maximum size of a response in bytes. Default is 10 MiB.
-	pub fn max_response_size(mut self, size: u32) -> Self {
-		self.max_response_size = size;
-		self
-	}
+	pub fn max_response_size(mut self, size: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Set a custom header passed to the server with every request (default is none).
 	///
 	/// The caller is responsible for checking that the headers do not conflict or are duplicated.
-	pub fn set_headers(mut self, headers: HeaderMap) -> Self {
-		self.headers = headers;
-		self
-	}
+	pub fn set_headers(mut self, headers: HeaderMap) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure `TCP_NODELAY` on the socket to the supplied value `nodelay`.
 	///
 	/// Default is `true`.
-	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self {
-		self.tcp_no_delay = no_delay;
-		self
-	}
+	pub fn set_tcp_no_delay(mut self, no_delay: bool) -> Self { unreachable!() 
+
+
+}
 
 	/// Max length for logging for requests and responses in number characters.
 	///
 	/// Logs bigger than this limit will be truncated.
-	pub fn set_max_logging_length(mut self, max: u32) -> Self {
-		self.max_log_length = max;
-		self
-	}
+	pub fn set_max_logging_length(mut self, max: u32) -> Self { unreachable!() 
+
+
+}
 
 	/// Configure a tower service.
-	pub fn set_service<T>(self, service: tower::ServiceBuilder<T>) -> HttpTransportClientBuilder<T> {
-		HttpTransportClientBuilder {
-			#[cfg(feature = "tls")]
-			certificate_store: self.certificate_store,
-			headers: self.headers,
-			max_log_length: self.max_log_length,
-			max_request_size: self.max_request_size,
-			max_response_size: self.max_response_size,
-			service_builder: service,
-			tcp_no_delay: self.tcp_no_delay,
-		}
-	}
+	pub fn set_service<T>(self, service: tower::ServiceBuilder<T>) -> HttpTransportClientBuilder<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
 	/// Build a [`HttpTransportClient`].
 	pub fn build<S, B>(self, target: impl AsRef<str>) -> Result<HttpTransportClient<S>, Error>
@@ -353,11 +353,11 @@ where
 	}
 
 	/// Send serialized message without reading the HTTP message body.
-	pub(crate) async fn send(&self, body: String) -> Result<(), Error> {
-		let _ = self.inner_send(body).await?;
+	pub(crate) async fn send(&self, body: String) -> Result<(), Error> { unreachable!() 
 
-		Ok(())
-	}
+
+
+}
 }
 
 /// Error that can happen during a request.

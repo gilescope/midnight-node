@@ -19,10 +19,10 @@ impl Parse for TestCaseComment {
 }
 
 impl ToTokens for TestCaseComment {
-    fn to_tokens(&self, tokens: &mut TokenStream2) {
-        self._semicolon.to_tokens(tokens);
-        self.comment.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream2) { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

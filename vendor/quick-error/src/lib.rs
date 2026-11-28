@@ -984,9 +984,9 @@ pub trait ResultExt<T, E> {
 }
 
 impl<T, E> ResultExt<T, E> for Result<T, E> {
-    fn context<X>(self, x: X) -> Result<T, Context<X, E>> {
-        self.map_err(|e| Context(x, e))
-    }
+    fn context<X>(self, x: X) -> Result<T, Context<X, E>> { unreachable!() 
+
+}
 }
 
 

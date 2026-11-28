@@ -19,21 +19,21 @@ pub struct Compressor<'a> {
 
 impl Compressor<'static> {
     /// Creates a new zstd compressor
-    pub fn new(level: i32) -> io::Result<Self> {
-        Self::with_dictionary(level, &[])
-    }
+    pub fn new(level: i32) -> io::Result<Self> { unreachable!() 
+
+}
 
     /// Creates a new zstd compressor, using the given dictionary.
     ///
     /// Note that using a dictionary means that decompression will need to use
     /// the same dictionary.
-    pub fn with_dictionary(level: i32, dictionary: &[u8]) -> io::Result<Self> {
-        let mut compressor = Self::default();
+    pub fn with_dictionary(level: i32, dictionary: &[u8]) -> io::Result<Self> { unreachable!() 
 
-        compressor.set_dictionary(level, dictionary)?;
 
-        Ok(compressor)
-    }
+
+
+
+}
 }
 
 impl<'a> Compressor<'a> {
@@ -48,13 +48,13 @@ impl<'a> Compressor<'a> {
     ) -> io::Result<Self>
     where
         'b: 'a,
-    {
-        let mut compressor = Self::default();
+    { unreachable!() 
 
-        compressor.set_prepared_dictionary(dictionary)?;
 
-        Ok(compressor)
-    }
+
+
+
+}
 
     /// Changes the compression level used by this compressor.
     ///
@@ -62,9 +62,9 @@ impl<'a> Compressor<'a> {
     ///
     /// If you want to keep the existing dictionary, you will need to pass it again to
     /// `Self::set_dictionary` instead of using this method.
-    pub fn set_compression_level(&mut self, level: i32) -> io::Result<()> {
-        self.set_dictionary(level, &[])
-    }
+    pub fn set_compression_level(&mut self, level: i32) -> io::Result<()> { unreachable!() 
+
+}
 
     /// Changes the dictionary and compression level used by this compressor.
     ///
@@ -76,17 +76,17 @@ impl<'a> Compressor<'a> {
         &mut self,
         level: i32,
         dictionary: &[u8],
-    ) -> io::Result<()> {
-        self.context
-            .set_parameter(zstd_safe::CParameter::CompressionLevel(level))
-            .map_err(map_error_code)?;
+    ) -> io::Result<()> { unreachable!() 
 
-        self.context
-            .load_dictionary(dictionary)
-            .map_err(map_error_code)?;
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+}
 
     /// Changes the dictionary used by this compressor.
     ///
@@ -100,13 +100,13 @@ impl<'a> Compressor<'a> {
     ) -> io::Result<()>
     where
         'b: 'a,
-    {
-        self.context
-            .ref_cdict(dictionary.as_cdict())
-            .map_err(map_error_code)?;
+    { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 
     /// Compress a single block of data to the given destination buffer.
     ///
@@ -122,41 +122,41 @@ impl<'a> Compressor<'a> {
         &mut self,
         source: &[u8],
         destination: &mut C,
-    ) -> io::Result<usize> {
-        self.context
-            .compress2(destination, source)
-            .map_err(map_error_code)
-    }
+    ) -> io::Result<usize> { unreachable!() 
+
+
+
+}
 
     /// Compresses a block of data and returns the compressed result.
     ///
     /// A level of `0` uses zstd's default (currently `3`).
-    pub fn compress(&mut self, data: &[u8]) -> io::Result<Vec<u8>> {
-        // We allocate a big buffer, slightly larger than the input data.
-        let buffer_len = zstd_safe::compress_bound(data.len());
-        let mut buffer = Vec::with_capacity(buffer_len);
+    pub fn compress(&mut self, data: &[u8]) -> io::Result<Vec<u8>> { unreachable!() 
 
-        self.compress_to_buffer(data, &mut buffer)?;
 
-        // Should we shrink the vec? Meh, let the user do it if he wants.
-        Ok(buffer)
-    }
+
+
+
+
+
+
+}
 
     /// Gives mutable access to the internal context.
-    pub fn context_mut(&mut self) -> &mut zstd_safe::CCtx<'a> {
-        &mut self.context
-    }
+    pub fn context_mut(&mut self) -> &mut zstd_safe::CCtx<'a> { unreachable!() 
+
+}
 
     /// Sets a compression parameter for this compressor.
     pub fn set_parameter(
         &mut self,
         parameter: zstd_safe::CParameter,
-    ) -> io::Result<()> {
-        self.context
-            .set_parameter(parameter)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     /// Sets the expected size of the input.
     ///
@@ -169,18 +169,18 @@ impl<'a> Compressor<'a> {
     pub fn set_pledged_src_size(
         &mut self,
         size: Option<u64>,
-    ) -> io::Result<()> {
-        self.context
-            .set_pledged_src_size(size)
-            .map_err(map_error_code)?;
-        Ok(())
-    }
+    ) -> io::Result<()> { unreachable!() 
+
+
+
+
+}
 
     crate::encoder_parameters!();
 }
 
-fn _assert_traits() {
-    fn _assert_send<T: Send>(_: T) {}
+fn _assert_traits() { unreachable!() 
 
-    _assert_send(Compressor::new(0));
+
+
 }

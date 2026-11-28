@@ -187,12 +187,12 @@ impl Extensions {
     ///
     /// assert!(!loc.extensions.is_empty());
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.unicode.is_empty()
-            && self.transform.is_empty()
-            && self.private.is_empty()
-            && self.other.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     #[expect(clippy::type_complexity)]
     #[cfg_attr(not(feature = "alloc"), expect(clippy::needless_borrow))]
@@ -211,14 +211,14 @@ impl Extensions {
         ),
         &Private,
         &[Other],
-    ) {
-        (
-            self.unicode.as_tuple(),
-            self.transform.as_tuple(),
-            &self.private,
-            &self.other,
-        )
-    }
+    ) { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Returns an ordering suitable for use in [`BTreeSet`].
     ///
@@ -226,9 +226,9 @@ impl Extensions {
     /// may or may not be stable across ICU4X releases.
     ///
     /// [`BTreeSet`]: alloc::collections::BTreeSet
-    pub fn total_cmp(&self, other: &Self) -> Ordering {
-        self.as_tuple().cmp(&other.as_tuple())
-    }
+    pub fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 
     /// Retains the specified extension types, clearing all others.
     ///
@@ -259,109 +259,109 @@ impl Extensions {
     pub fn retain_by_type<F>(&mut self, mut predicate: F)
     where
         F: FnMut(ExtensionType) -> bool,
-    {
-        if !predicate(ExtensionType::Unicode) {
-            self.unicode.clear();
-        }
-        if !predicate(ExtensionType::Transform) {
-            self.transform.clear();
-        }
-        if !predicate(ExtensionType::Private) {
-            self.private.clear();
-        }
-        #[cfg(feature = "alloc")]
-        self.other
-            .retain(|o| predicate(ExtensionType::Other(o.get_ext_byte())));
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(feature = "alloc")]
-    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> {
-        let mut unicode = None;
-        let mut transform = None;
-        let mut private = None;
-        let mut other = Vec::new();
+    pub(crate) fn try_from_iter(iter: &mut SubtagIterator) -> Result<Self, ParseError> { unreachable!() 
 
-        while let Some(subtag) = iter.next() {
-            if subtag.is_empty() {
-                return Err(ParseError::InvalidExtension);
-            }
 
-            let &[subtag] = subtag else {
-                return Err(ParseError::InvalidExtension);
-            };
 
-            match ExtensionType::try_from_byte(subtag) {
-                Ok(ExtensionType::Unicode) => {
-                    if unicode.is_some() {
-                        return Err(ParseError::DuplicatedExtension);
-                    }
-                    unicode = Some(Unicode::try_from_iter(iter)?);
-                }
-                Ok(ExtensionType::Transform) => {
-                    if transform.is_some() {
-                        return Err(ParseError::DuplicatedExtension);
-                    }
-                    transform = Some(Transform::try_from_iter(iter)?);
-                }
-                Ok(ExtensionType::Private) => {
-                    if private.is_some() {
-                        return Err(ParseError::DuplicatedExtension);
-                    }
-                    private = Some(Private::try_from_iter(iter)?);
-                }
-                Ok(ExtensionType::Other(ext)) => {
-                    if other.iter().any(|o: &Other| o.get_ext_byte() == ext) {
-                        return Err(ParseError::DuplicatedExtension);
-                    }
-                    let parsed = Other::try_from_iter(ext, iter)?;
-                    if let Err(idx) = other.binary_search(&parsed) {
-                        other.insert(idx, parsed);
-                    } else {
-                        return Err(ParseError::InvalidExtension);
-                    }
-                }
-                _ => return Err(ParseError::InvalidExtension),
-            }
-        }
 
-        Ok(Self {
-            unicode: unicode.unwrap_or_default(),
-            transform: transform.unwrap_or_default(),
-            private: private.unwrap_or_default(),
-            other,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     pub(crate) fn for_each_subtag_str<E, F>(&self, f: &mut F) -> Result<(), E>
     where
         F: FnMut(&str) -> Result<(), E>,
-    {
-        let mut wrote_tu = false;
-        // Alphabetic by singleton
-        self.other.iter().try_for_each(|other| {
-            if other.get_ext() > TRANSFORM_EXT_CHAR && !wrote_tu {
-                // Since 't' and 'u' are next to each other in alphabetical
-                // order, write both now.
-                self.transform.for_each_subtag_str(f, true)?;
-                self.unicode.for_each_subtag_str(f, true)?;
-                wrote_tu = true;
-            }
-            other.for_each_subtag_str(f, true)?;
-            Ok(())
-        })?;
+    { unreachable!() 
 
-        if !wrote_tu {
-            self.transform.for_each_subtag_str(f, true)?;
-            self.unicode.for_each_subtag_str(f, true)?;
-        }
 
-        // Private must be written last, since it allows single character
-        // keys. Extensions must also be written in alphabetical order,
-        // which would seem to imply that other extensions `y` and `z` are
-        // invalid, but this is not specified.
-        self.private.for_each_subtag_str(f, true)?;
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl_writeable_for_each_subtag_str_no_test!(Extensions);

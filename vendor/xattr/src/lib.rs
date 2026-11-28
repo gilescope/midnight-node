@@ -44,8 +44,8 @@ pub fn get<N, P>(path: P, name: N) -> io::Result<Option<Vec<u8>>>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    util::extract_noattr(sys::get_path(path.as_ref(), name.as_ref(), false))
+{ unreachable!() 
+
 }
 
 /// Get an extended attribute for the specified file (dereference symlinks).
@@ -53,8 +53,8 @@ pub fn get_deref<N, P>(path: P, name: N) -> io::Result<Option<Vec<u8>>>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    util::extract_noattr(sys::get_path(path.as_ref(), name.as_ref(), true))
+{ unreachable!() 
+
 }
 
 /// Set an extended attribute on the specified file.
@@ -62,8 +62,8 @@ pub fn set<N, P>(path: P, name: N, value: &[u8]) -> io::Result<()>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    sys::set_path(path.as_ref(), name.as_ref(), value, false)
+{ unreachable!() 
+
 }
 
 /// Set an extended attribute on the specified file (dereference symlinks).
@@ -71,8 +71,8 @@ pub fn set_deref<N, P>(path: P, name: N, value: &[u8]) -> io::Result<()>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    sys::set_path(path.as_ref(), name.as_ref(), value, true)
+{ unreachable!() 
+
 }
 
 /// Remove an extended attribute from the specified file.
@@ -80,8 +80,8 @@ pub fn remove<N, P>(path: P, name: N) -> io::Result<()>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    sys::remove_path(path.as_ref(), name.as_ref(), false)
+{ unreachable!() 
+
 }
 
 /// Remove an extended attribute from the specified file (dereference symlinks).
@@ -89,8 +89,8 @@ pub fn remove_deref<N, P>(path: P, name: N) -> io::Result<()>
 where
     P: AsRef<Path>,
     N: AsRef<OsStr>,
-{
-    sys::remove_path(path.as_ref(), name.as_ref(), true)
+{ unreachable!() 
+
 }
 
 /// List extended attributes attached to the specified file.
@@ -100,16 +100,16 @@ where
 pub fn list<P>(path: P) -> io::Result<XAttrs>
 where
     P: AsRef<Path>,
-{
-    sys::list_path(path.as_ref(), false)
+{ unreachable!() 
+
 }
 
 /// List extended attributes attached to the specified file (dereference symlinks).
 pub fn list_deref<P>(path: P) -> io::Result<XAttrs>
 where
     P: AsRef<Path>,
-{
-    sys::list_path(path.as_ref(), true)
+{ unreachable!() 
+
 }
 
 /// Extension trait to manipulate extended attributes on `File`-like objects.
@@ -118,51 +118,51 @@ pub trait FileExt: AsRawFd {
     fn get_xattr<N>(&self, name: N) -> io::Result<Option<Vec<u8>>>
     where
         N: AsRef<OsStr>,
-    {
-        // SAFETY: Implement I/O safety later.
-        let fd = unsafe { BorrowedFd::borrow_raw(self.as_raw_fd()) };
-        util::extract_noattr(sys::get_fd(fd, name.as_ref()))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Set an extended attribute on the specified file.
     fn set_xattr<N>(&self, name: N, value: &[u8]) -> io::Result<()>
     where
         N: AsRef<OsStr>,
-    {
-        let fd = unsafe { BorrowedFd::borrow_raw(self.as_raw_fd()) };
-        sys::set_fd(fd, name.as_ref(), value)
-    }
+    { unreachable!() 
+
+
+}
 
     /// Remove an extended attribute from the specified file.
     fn remove_xattr<N>(&self, name: N) -> io::Result<()>
     where
         N: AsRef<OsStr>,
-    {
-        let fd = unsafe { BorrowedFd::borrow_raw(self.as_raw_fd()) };
-        sys::remove_fd(fd, name.as_ref())
-    }
+    { unreachable!() 
+
+
+}
 
     /// List extended attributes attached to the specified file.
     ///
     /// Note: this may not list *all* attributes. Speficially, it definitely won't list any trusted
     /// attributes unless you are root and it may not list system attributes.
-    fn list_xattr(&self) -> io::Result<XAttrs> {
-        let fd = unsafe { BorrowedFd::borrow_raw(self.as_raw_fd()) };
-        sys::list_fd(fd)
-    }
+    fn list_xattr(&self) -> io::Result<XAttrs> { unreachable!() 
+
+
+}
 }
 
 impl FileExt for File {}
 
 impl fmt::Debug for XAttrs {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Waiting on https://github.com/rust-lang/rust/issues/117729 to stabilize...
-        struct AsList<'a>(&'a XAttrs);
-        impl<'a> fmt::Debug for AsList<'a> {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.debug_list().entries(self.0.clone()).finish()
-            }
-        }
-        f.debug_tuple("XAttrs").field(&AsList(self)).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }

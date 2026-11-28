@@ -13,92 +13,92 @@ pub struct ReadOnlyView<K, V, S = RandomState> {
 }
 
 impl<K: Eq + Hash + Clone, V: Clone, S: Clone> Clone for ReadOnlyView<K, V, S> {
-    fn clone(&self) -> Self {
-        Self {
-            map: self.map.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<K: Eq + Hash + fmt::Debug, V: fmt::Debug, S: BuildHasher + Clone> fmt::Debug
     for ReadOnlyView<K, V, S>
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.map.fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<K, V, S> ReadOnlyView<K, V, S> {
-    pub(crate) fn new(map: DashMap<K, V, S>) -> Self {
-        Self { map }
-    }
+    pub(crate) fn new(map: DashMap<K, V, S>) -> Self { unreachable!() 
+
+}
 
     /// Consumes this `ReadOnlyView`, returning the underlying `DashMap`.
-    pub fn into_inner(self) -> DashMap<K, V, S> {
-        self.map
-    }
+    pub fn into_inner(self) -> DashMap<K, V, S> { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a + Eq + Hash, V: 'a, S: BuildHasher + Clone> ReadOnlyView<K, V, S> {
     /// Returns the number of elements in the map.
-    pub fn len(&self) -> usize {
-        self.map.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the map contains no elements.
-    pub fn is_empty(&self) -> bool {
-        self.map.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of elements the map can hold without reallocating.
-    pub fn capacity(&self) -> usize {
-        self.map.capacity()
-    }
+    pub fn capacity(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns `true` if the map contains a value for the specified key.
     pub fn contains_key<Q>(&'a self, key: &Q) -> bool
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.map.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.map.determine_shard(hash);
 
-        let shard = unsafe { self.map._get_read_shard(idx) };
 
-        shard.contains_key(key)
-    }
+
+
+
+
+}
 
     /// Returns a reference to the value corresponding to the key.
     pub fn get<Q>(&'a self, key: &Q) -> Option<&'a V>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.map.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.map.determine_shard(hash);
 
-        let shard = unsafe { self.map._get_read_shard(idx) };
 
-        shard.get(key).map(|v| v.get())
-    }
+
+
+
+
+}
 
     /// Returns the key-value pair corresponding to the supplied key.
     pub fn get_key_value<Q>(&'a self, key: &Q) -> Option<(&'a K, &'a V)>
     where
         K: Borrow<Q>,
         Q: Hash + Eq + ?Sized,
-    {
-        let hash = self.map.hash_usize(&key);
+    { unreachable!() 
 
-        let idx = self.map.determine_shard(hash);
 
-        let shard = unsafe { self.map._get_read_shard(idx) };
 
-        shard.get_key_value(key).map(|(k, v)| (k, v.get()))
-    }
+
+
+
+
+}
 
     fn shard_read_iter(&'a self) -> impl Iterator<Item = &'a HashMap<K, V, S>> + 'a {
         (0..self.map._shard_count())

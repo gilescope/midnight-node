@@ -3,8 +3,8 @@
 pub fn wrap_closure_validation<T: ?Sized, M: IntoVecErrors>(
     data: &T,
     f: impl FnOnce(&T) -> Result<(), M>,
-) -> Result<(), Vec<crate::validation::Error>> {
-    f(data).map_err(|e| e.into_vec_errors())
+) -> Result<(), Vec<crate::validation::Error>> { unreachable!() 
+
 }
 
 #[inline]
@@ -19,9 +19,9 @@ pub trait IntoVecErrors {
 }
 
 impl IntoVecErrors for Vec<crate::validation::Error> {
-    fn into_vec_errors(self) -> Vec<crate::validation::Error> {
-        self
-    }
+    fn into_vec_errors(self) -> Vec<crate::validation::Error> { unreachable!() 
+
+}
 }
 
 impl IntoVecErrors for crate::validation::Error {

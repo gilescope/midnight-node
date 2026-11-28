@@ -88,11 +88,11 @@ impl SecretKey {
     pub fn new<Rng>(mut rng: Rng) -> Self
     where
         Rng: RngCore + CryptoRng,
-    {
-        let mut s = Self::zero();
-        rng.fill_bytes(&mut s.0);
-        s
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// get the [`PublicKey`] associated to this key
     ///
@@ -100,16 +100,16 @@ impl SecretKey {
     /// publicly shared. The key can then be used to verify any
     /// [`Signature`] generated with this [`SecretKey`] and the original
     /// message.
-    pub fn public_key(&self) -> PublicKey {
-        let (mut sk, pk) = ed25519::keypair(&self.0);
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
 
-        // the `sk` is a private component, scrubbing it reduce the
-        // risk of an adversary accessing the memory remains of this
-        // value
-        sk.scrub();
 
-        PublicKey(pk)
-    }
+
+
+
+
+
+
+}
 
     /// create a [`Signature`] for the given message with this [`SecretKey`].
     ///
@@ -118,17 +118,17 @@ impl SecretKey {
     pub fn sign<T>(&self, msg: T) -> Signature
     where
         T: AsRef<[u8]>,
-    {
-        let (mut sk, _) = ed25519::keypair(&self.0);
+    { unreachable!() 
 
-        let signature = ed25519::signature(msg.as_ref(), &sk);
 
-        // we don't need this signature component, make sure to scrub the
-        // content before releasing the results
-        sk.scrub();
 
-        Signature(signature)
-    }
+
+
+
+
+
+
+}
 
     /// convert the [`SecretKey`] into its compressed byte composition
     ///
@@ -161,9 +161,9 @@ impl SecretKey {
     /// ```
     ///
     #[inline]
-    pub unsafe fn leak_into_bytes(Self(bytes): Self) -> [u8; Self::SIZE] {
-        bytes
-    }
+    pub unsafe fn leak_into_bytes(Self(bytes): Self) -> [u8; Self::SIZE] { unreachable!() 
+
+}
 }
 
 impl SecretKeyExtended {
@@ -172,29 +172,29 @@ impl SecretKeyExtended {
     pub fn new<Rng>(mut rng: Rng) -> Self
     where
         Rng: RngCore + CryptoRng,
-    {
-        let mut s = Self::zero();
-        rng.fill_bytes(&mut s.0);
+    { unreachable!() 
 
-        s.0[0] &= 0b1111_1000;
-        s.0[31] &= 0b0011_1111;
-        s.0[31] |= 0b0100_0000;
 
-        debug_assert!(
-            s.check_structure(),
-            "checking we properly set the bit tweaks for the extended Ed25519"
-        );
 
-        s
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
     #[allow(clippy::verbose_bit_mask)]
-    fn check_structure(&self) -> bool {
-        (self.0[0] & 0b0000_0111) == 0
-            && (self.0[31] & 0b0100_0000) == 0b0100_0000
-            && (self.0[31] & 0b1000_0000) == 0
-    }
+    fn check_structure(&self) -> bool { unreachable!() 
+
+
+
+}
 
     /// Retrieve a [`SecretKeyExtended`] from the given `bytes`` array.
     ///
@@ -217,14 +217,14 @@ impl SecretKeyExtended {
     /// # assert!(matches!(test(), Err(TryFromSecretKeyExtendedError::InvalidBitTweaks)));
     /// ```
     ///
-    pub fn from_bytes(bytes: [u8; Self::SIZE]) -> Result<Self, TryFromSecretKeyExtendedError> {
-        let candidate = Self(bytes);
-        if candidate.check_structure() {
-            Ok(candidate)
-        } else {
-            Err(TryFromSecretKeyExtendedError::InvalidBitTweaks)
-        }
-    }
+    pub fn from_bytes(bytes: [u8; Self::SIZE]) -> Result<Self, TryFromSecretKeyExtendedError> { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Retrieve a [`SecretKeyExtended`] from the given bytes
     ///
@@ -252,9 +252,9 @@ impl SecretKeyExtended {
     /// # let _ = key;
     /// ```
     ///
-    pub unsafe fn from_bytes_unchecked(bytes: [u8; Self::SIZE]) -> Self {
-        Self(bytes)
-    }
+    pub unsafe fn from_bytes_unchecked(bytes: [u8; Self::SIZE]) -> Self { unreachable!() 
+
+}
 
     /// get the [`PublicKey`] associated to this key
     ///
@@ -262,21 +262,21 @@ impl SecretKeyExtended {
     /// publicly shared. The key can then be used to verify any
     /// [`Signature`] generated with this [`SecretKeyExtended`] and the original
     /// message.
-    pub fn public_key(&self) -> PublicKey {
-        let pk = ed25519::extended_to_public(&self.0);
+    pub fn public_key(&self) -> PublicKey { unreachable!() 
 
-        PublicKey::from(pk)
-    }
+
+
+}
 
     /// create a `Signature` for the given message with this `SecretKey`.
     ///
     /// The `Signature` can then be verified against the associated `PublicKey`
     /// and the original message.
-    pub fn sign<T: AsRef<[u8]>>(&self, msg: T) -> Signature {
-        let signature = ed25519::signature_extended(msg.as_ref(), &self.0);
+    pub fn sign<T: AsRef<[u8]>>(&self, msg: T) -> Signature { unreachable!() 
 
-        Signature::from(signature)
-    }
+
+
+}
 
     /// convert the [`SecretKeyExtended`] into its compressed byte composition
     ///
@@ -309,9 +309,9 @@ impl SecretKeyExtended {
     /// ```
     ///
     #[inline]
-    pub unsafe fn leak_into_bytes(Self(bytes): Self) -> [u8; Self::SIZE] {
-        bytes
-    }
+    pub unsafe fn leak_into_bytes(Self(bytes): Self) -> [u8; Self::SIZE] { unreachable!() 
+
+}
 }
 
 impl PublicKey {
@@ -321,53 +321,53 @@ impl PublicKey {
     pub fn verify<T>(&self, message: T, signature: &Signature) -> bool
     where
         T: AsRef<[u8]>,
-    {
-        ed25519::verify(message.as_ref(), &self.0, &signature.0)
-    }
+    { unreachable!() 
+
+}
 }
 
 /* Drop ******************************************************************** */
 
 impl Drop for SecretKey {
-    fn drop(&mut self) {
-        self.0.scrub()
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 impl Drop for SecretKeyExtended {
-    fn drop(&mut self) {
-        self.0.scrub()
-    }
+    fn drop(&mut self) { unreachable!() 
+
+}
 }
 
 /* Format ****************************************************************** */
 
 impl fmt::Display for Signature {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&hex::encode(self.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for PublicKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&hex::encode(self.as_ref()))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Signature {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Signature<Ed25519>")
-            .field(&hex::encode(self.as_ref()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl fmt::Debug for PublicKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("PublicKey<Ed25519>")
-            .field(&hex::encode(self.as_ref()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! impl_secret_fmt {
@@ -407,111 +407,111 @@ impl_secret_fmt!(SecretKeyExtended);
 /* AsRef ******************************************************************* */
 
 impl AsRef<[u8]> for PublicKey {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Signature {
-    fn as_ref(&self) -> &[u8] {
-        self.0.as_ref()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 /* Conversion ************************************************************** */
 
 impl<'a> From<&'a Signature> for String {
-    fn from(s: &'a Signature) -> Self {
-        s.to_string()
-    }
+    fn from(s: &'a Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Signature> for String {
-    fn from(s: Signature) -> Self {
-        s.to_string()
-    }
+    fn from(s: Signature) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; Self::SIZE]> for PublicKey {
-    fn from(bytes: [u8; Self::SIZE]) -> Self {
-        Self(bytes)
-    }
+    fn from(bytes: [u8; Self::SIZE]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<PublicKey> for [u8; PublicKey::SIZE] {
-    fn from(pk: PublicKey) -> Self {
-        pk.0
-    }
+    fn from(pk: PublicKey) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; Self::SIZE]> for Signature {
-    fn from(bytes: [u8; Self::SIZE]) -> Self {
-        Self(bytes)
-    }
+    fn from(bytes: [u8; Self::SIZE]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; Self::SIZE]> for SecretKey {
-    fn from(bytes: [u8; Self::SIZE]) -> Self {
-        Self(bytes)
-    }
+    fn from(bytes: [u8; Self::SIZE]) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<[u8; Self::SIZE]> for SecretKeyExtended {
     type Error = TryFromSecretKeyExtendedError;
-    fn try_from(bytes: [u8; Self::SIZE]) -> Result<Self, Self::Error> {
-        Self::from_bytes(bytes)
-    }
+    fn try_from(bytes: [u8; Self::SIZE]) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for PublicKey {
     type Error = TryFromPublicKeyError;
-    fn try_from(value: &'a [u8]) -> Result<Self, Self::Error> {
-        if value.len() != Self::SIZE {
-            Err(Self::Error::InvalidSize)
-        } else {
-            let mut s = Self::zero();
-            s.0.copy_from_slice(value);
-            Ok(s)
-        }
-    }
+    fn try_from(value: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a [u8]> for Signature {
     type Error = TryFromSignatureError;
-    fn try_from(value: &'a [u8]) -> Result<Self, Self::Error> {
-        if value.len() != Self::SIZE {
-            Err(Self::Error::InvalidSize)
-        } else {
-            let mut s = Self::zero();
-            s.0.copy_from_slice(value);
-            Ok(s)
-        }
-    }
+    fn try_from(value: &'a [u8]) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for PublicKey {
     type Err = hex::FromHexError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut r = Self::zero();
-        hex::decode_to_slice(s, &mut r.0)?;
-        Ok(r)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl FromStr for Signature {
     type Err = hex::FromHexError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut r = Self::zero();
-        hex::decode_to_slice(s, &mut r.0)?;
-        Ok(r)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Signature {
     type Error = <Self as FromStr>::Err;
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        s.parse()
-    }
+    fn try_from(s: &'a str) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

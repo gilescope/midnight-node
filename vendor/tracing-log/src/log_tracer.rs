@@ -95,11 +95,11 @@ impl LogTracer {
     ///
     /// [`init`]: LogTracer::init()
     /// [`init_with_filter`]: .#method.init_with_filter
-    pub fn new() -> Self {
-        Self {
-            ignore_crates: Vec::new().into_boxed_slice(),
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+}
 
     /// Sets up `LogTracer` as global logger for the `log` crate,
     /// with the given level as max level filter.
@@ -112,9 +112,9 @@ impl LogTracer {
     /// [`builder`]: LogTracer::builder()
     #[cfg(feature = "std")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
-    pub fn init_with_filter(level: log::LevelFilter) -> Result<(), SetLoggerError> {
-        Self::builder().with_max_level(level).init()
-    }
+    pub fn init_with_filter(level: log::LevelFilter) -> Result<(), SetLoggerError> { unreachable!() 
+
+}
 
     /// Sets a `LogTracer` as the global logger for the `log` crate.
     ///
@@ -147,15 +147,15 @@ impl LogTracer {
     /// [`builder`]: LogTracer::builder()
     #[cfg(feature = "std")]
     #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
-    pub fn init() -> Result<(), SetLoggerError> {
-        Self::builder().init()
-    }
+    pub fn init() -> Result<(), SetLoggerError> { unreachable!() 
+
+}
 }
 
 impl Default for LogTracer {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "interest-cache", feature = "std"))]
@@ -208,9 +208,9 @@ impl log::Log for LogTracer {
 impl Builder {
     /// Returns a new `Builder` to construct a [`LogTracer`].
     ///
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Sets a global maximum level for `log` records.
     ///
@@ -229,10 +229,10 @@ impl Builder {
     /// This should be used when a crate enables the `tracing/log` feature to
     /// emit log records for tracing events. Otherwise, those events will be
     /// recorded twice.
-    pub fn ignore_crate(mut self, name: impl Into<String>) -> Self {
-        self.ignore_crates.push(name.into());
-        self
-    }
+    pub fn ignore_crate(mut self, name: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Configures the `LogTracer` to ignore all log records whose target
     /// starts with any of the given the given strings.
@@ -243,9 +243,9 @@ impl Builder {
     pub fn ignore_all<I>(self, crates: impl IntoIterator<Item = I>) -> Self
     where
         I: Into<String>,
-    {
-        crates.into_iter().fold(self, Self::ignore_crate)
-    }
+    { unreachable!() 
+
+}
 
     /// Configures the `LogTracer` to either disable or enable the interest cache.
     ///

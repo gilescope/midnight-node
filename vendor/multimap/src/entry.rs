@@ -36,26 +36,26 @@ impl<'a, K: 'a, V: 'a> OccupiedEntry<'a, K, V> {
     /// # Panics
     ///
     /// This method will panic if the key has zero values.
-    pub fn get(&self) -> &V {
-        self.inner.get().first().expect("no values in entry")
-    }
+    pub fn get(&self) -> &V { unreachable!() 
+
+}
 
     /// Gets a reference to the values (vector) corresponding to entry.
-    pub fn get_vec(&self) -> &Vec<V> {
-        self.inner.get()
-    }
+    pub fn get_vec(&self) -> &Vec<V> { unreachable!() 
+
+}
 
     /// Gets a mut reference to the first item in value in the vector corresponding to entry.
     ///
     /// # Panics
     ///
     /// This method will panic if the key has zero values.
-    pub fn get_mut(&mut self) -> &mut V {
-        self.inner
-            .get_mut()
-            .first_mut()
-            .expect("no values in entry")
-    }
+    pub fn get_mut(&mut self) -> &mut V { unreachable!() 
+
+
+
+
+}
 
     /// Gets a mut reference to the values (vector) corresponding to entry.
     pub fn get_vec_mut(&mut self) -> &mut Vec<V> {
@@ -64,38 +64,38 @@ impl<'a, K: 'a, V: 'a> OccupiedEntry<'a, K, V> {
 
     /// Converts the OccupiedEntry into a mutable reference to the first item in value in the entry
     /// with a lifetime bound to the map itself
-    pub fn into_mut(self) -> &'a mut V {
-        &mut self.inner.into_mut()[0]
-    }
+    pub fn into_mut(self) -> &'a mut V { unreachable!() 
+
+}
 
     /// Converts the OccupiedEntry into a mutable reference to the values (vector) in the entry
     /// with a lifetime bound to the map itself
-    pub fn into_vec_mut(self) -> &'a mut Vec<V> {
-        self.inner.into_mut()
-    }
+    pub fn into_vec_mut(self) -> &'a mut Vec<V> { unreachable!() 
+
+}
 
     /// Inserts a new value onto the vector of the entry.
-    pub fn insert(&mut self, value: V) {
-        self.get_vec_mut().push(value);
-    }
+    pub fn insert(&mut self, value: V) { unreachable!() 
+
+}
 
     /// Extends the existing vector with the specified values.
-    pub fn insert_vec(&mut self, values: Vec<V>) {
-        self.get_vec_mut().extend(values);
-    }
+    pub fn insert_vec(&mut self, values: Vec<V>) { unreachable!() 
+
+}
 
     /// Takes the values (vector) out of the entry, and returns it
-    pub fn remove(self) -> Vec<V> {
-        self.inner.remove()
-    }
+    pub fn remove(self) -> Vec<V> { unreachable!() 
+
+}
 }
 
 impl<'a, K: 'a, V: 'a> VacantEntry<'a, K, V> {
     /// Sets the first value in the vector of the entry with the VacantEntry's key,
     /// and returns a mutable reference to it.
-    pub fn insert(self, value: V) -> &'a mut V {
-        &mut self.inner.insert(vec![value])[0]
-    }
+    pub fn insert(self, value: V) -> &'a mut V { unreachable!() 
+
+}
 
     /// Sets values in the entry with the VacantEntry's key,
     /// and returns a mutable reference to it.
@@ -108,20 +108,20 @@ impl<'a, K: 'a, V: 'a> Entry<'a, K, V> {
     /// Ensures a value is in the entry by inserting the default if empty, and returns
     /// a mutable reference to the value in the entry. This will return a mutable reference to the
     /// first value in the vector corresponding to the specified key.
-    pub fn or_insert(self, default: V) -> &'a mut V {
-        match self {
-            Entry::Occupied(entry) => entry.into_mut(),
-            Entry::Vacant(entry) => entry.insert(default),
-        }
-    }
+    pub fn or_insert(self, default: V) -> &'a mut V { unreachable!() 
+
+
+
+
+}
 
     /// Ensures a value is in the entry by inserting the default values if empty, and returns
     /// a mutable reference to the values (the corresponding vector to the specified key) in
     /// the entry.
-    pub fn or_insert_vec(self, defaults: Vec<V>) -> &'a mut Vec<V> {
-        match self {
-            Entry::Occupied(entry) => entry.into_vec_mut(),
-            Entry::Vacant(entry) => entry.insert_vec(defaults),
-        }
-    }
+    pub fn or_insert_vec(self, defaults: Vec<V>) -> &'a mut Vec<V> { unreachable!() 
+
+
+
+
+}
 }

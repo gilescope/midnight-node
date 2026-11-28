@@ -32,18 +32,18 @@ where
         bridge(self, consumer)
     }
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<I> IndexedParallelIterator for Rev<I>
 where
     I: IndexedParallelIterator,
 {
-    fn drive<C: Consumer<Self::Item>>(self, consumer: C) -> C::Result {
-        bridge(self, consumer)
-    }
+    fn drive<C: Consumer<Self::Item>>(self, consumer: C) -> C::Result { unreachable!() 
+
+}
 
     fn len(&self) -> usize {
         self.base.len()

@@ -44,35 +44,35 @@ pub struct Exp1;
 
 impl Distribution<f32> for Exp1 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f32 {
-        // TODO: use optimal 32-bit implementation
-        let x: f64 = self.sample(rng);
-        x as f32
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f32 { unreachable!() 
+
+
+
+}
 }
 
 // This could be done via `-rng.gen::<f64>().ln()` but that is slower.
 impl Distribution<f64> for Exp1 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f64 {
-        #[inline]
-        fn pdf(x: f64) -> f64 {
-            (-x).exp()
-        }
-        #[inline]
-        fn zero_case<R: Rng + ?Sized>(rng: &mut R, _u: f64) -> f64 {
-            ziggurat_tables::ZIG_EXP_R - rng.gen::<f64>().ln()
-        }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> f64 { unreachable!() 
 
-        ziggurat(
-            rng,
-            false,
-            &ziggurat_tables::ZIG_EXP_X,
-            &ziggurat_tables::ZIG_EXP_F,
-            pdf,
-            zero_case,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The exponential distribution `Exp(lambda)`.
@@ -108,11 +108,11 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Error::LambdaTooSmall => "lambda is negative or NaN in exponential distribution",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -132,22 +132,22 @@ where F: Float, Exp1: Distribution<F>
     /// to a sample from an `Exp1` multiplied by `1 / 0`. Primitive types 
     /// yield infinity, since `1 / 0 = infinity`.
     #[inline]
-    pub fn new(lambda: F) -> Result<Exp<F>, Error> {
-        if !(lambda >= F::zero()) {
-            return Err(Error::LambdaTooSmall);
-        }
-        Ok(Exp {
-            lambda_inverse: F::one() / lambda,
-        })
-    }
+    pub fn new(lambda: F) -> Result<Exp<F>, Error> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<F> Distribution<F> for Exp<F>
 where F: Float, Exp1: Distribution<F>
 {
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F {
-        rng.sample(Exp1) * self.lambda_inverse
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> F { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -57,141 +57,141 @@ pub type DRepVotingThresholds = conway::DRepVotingThresholds;
 use crate::{Era, MultiEraUpdate};
 
 impl<'b> MultiEraUpdate<'b> {
-    pub fn decode_for_era(era: Era, cbor: &[u8]) -> Result<Self, minicbor::decode::Error> {
-        match era {
-            Era::Byron => {
-                let (epoch, up) = minicbor::decode(cbor)?;
-                let up = Box::new(Cow::Owned(up));
-                Ok(MultiEraUpdate::Byron(epoch, up))
-            }
-            Era::Shelley | Era::Allegra | Era::Mary | Era::Alonzo => {
-                let up = minicbor::decode(cbor)?;
-                let up = Box::new(Cow::Owned(up));
-                Ok(MultiEraUpdate::AlonzoCompatible(up))
-            }
-            Era::Babbage => {
-                let up = minicbor::decode(cbor)?;
-                let up = Box::new(Cow::Owned(up));
-                Ok(MultiEraUpdate::Babbage(up))
-            }
-            Era::Conway => {
-                let up = minicbor::decode(cbor)?;
-                let up = Box::new(Cow::Owned(up));
-                Ok(MultiEraUpdate::Conway(up))
-            }
-        }
-    }
+    pub fn decode_for_era(era: Era, cbor: &[u8]) -> Result<Self, minicbor::decode::Error> { unreachable!() 
 
-    pub fn encode(&self) -> Vec<u8> {
-        // to_vec is infallible
-        match self {
-            MultiEraUpdate::Conway(x) => minicbor::to_vec(x).unwrap(),
-            MultiEraUpdate::AlonzoCompatible(x) => minicbor::to_vec(x).unwrap(),
-            MultiEraUpdate::Babbage(x) => minicbor::to_vec(x).unwrap(),
-            MultiEraUpdate::Byron(a, b) => minicbor::to_vec((a, b)).unwrap(),
-        }
-    }
 
-    pub fn from_byron(epoch: u64, update: &'b byron::UpProp) -> Self {
-        Self::Byron(epoch, Box::new(Cow::Borrowed(update)))
-    }
 
-    pub fn from_alonzo_compatible(update: &'b alonzo::Update) -> Self {
-        Self::AlonzoCompatible(Box::new(Cow::Borrowed(update)))
-    }
 
-    pub fn from_babbage(update: &'b babbage::Update) -> Self {
-        Self::Babbage(Box::new(Cow::Borrowed(update)))
-    }
 
-    pub fn as_byron(&self) -> Option<&byron::UpProp> {
-        match self {
-            Self::Byron(_, x) => Some(x),
-            _ => None,
-        }
-    }
 
-    pub fn as_alonzo(&self) -> Option<&alonzo::Update> {
-        match self {
-            Self::AlonzoCompatible(x) => Some(x),
-            _ => None,
-        }
-    }
 
-    pub fn as_babbage(&self) -> Option<&babbage::Update> {
-        match self {
-            Self::Babbage(x) => Some(x),
-            _ => None,
-        }
-    }
 
-    pub fn epoch(&self) -> u64 {
-        match self {
-            MultiEraUpdate::Byron(x, _) => *x,
-            MultiEraUpdate::AlonzoCompatible(x) => x.epoch,
-            MultiEraUpdate::Babbage(x) => x.epoch,
-            MultiEraUpdate::Conway(x) => x.epoch,
-        }
-    }
 
-    pub fn byron_proposed_fee_policy(&self) -> Option<byron::TxFeePol> {
-        match self {
-            MultiEraUpdate::Byron(_, x) => {
-                x.block_version_mod.as_ref()?.tx_fee_policy.deref().clone()
-            }
-            _ => None,
-        }
-    }
 
-    pub fn byron_proposed_max_tx_size(&self) -> Option<u64> {
-        match self {
-            MultiEraUpdate::Byron(_, x) => *x.block_version_mod.as_ref()?.max_tx_size.deref(),
-            _ => None,
-        }
-    }
 
-    pub fn byron_proposed_block_version(&self) -> Option<(u16, u16, u8)> {
-        match self {
-            MultiEraUpdate::Byron(_, x) => x.block_version,
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn encode(&self) -> Vec<u8> { unreachable!() 
+
+
+
+
+
+
+
+}
+
+    pub fn from_byron(epoch: u64, update: &'b byron::UpProp) -> Self { unreachable!() 
+
+}
+
+    pub fn from_alonzo_compatible(update: &'b alonzo::Update) -> Self { unreachable!() 
+
+}
+
+    pub fn from_babbage(update: &'b babbage::Update) -> Self { unreachable!() 
+
+}
+
+    pub fn as_byron(&self) -> Option<&byron::UpProp> { unreachable!() 
+
+
+
+
+}
+
+    pub fn as_alonzo(&self) -> Option<&alonzo::Update> { unreachable!() 
+
+
+
+
+}
+
+    pub fn as_babbage(&self) -> Option<&babbage::Update> { unreachable!() 
+
+
+
+
+}
+
+    pub fn epoch(&self) -> u64 { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn byron_proposed_fee_policy(&self) -> Option<byron::TxFeePol> { unreachable!() 
+
+
+
+
+
+
+}
+
+    pub fn byron_proposed_max_tx_size(&self) -> Option<u64> { unreachable!() 
+
+
+
+
+}
+
+    pub fn byron_proposed_block_version(&self) -> Option<(u16, u16, u8)> { unreachable!() 
+
+
+
+
+}
 
     pub fn alonzo_first_proposed_cost_models_for_script_languages(
         &self,
-    ) -> Option<AlonzoCostModels> {
-        match self {
-            MultiEraUpdate::AlonzoCompatible(x) => x
-                .proposed_protocol_parameter_updates
-                .first()
-                .and_then(|x| x.1.cost_models_for_script_languages.clone()),
-            _ => None,
-        }
-    }
+    ) -> Option<AlonzoCostModels> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn babbage_first_proposed_cost_models_for_script_languages(
         &self,
-    ) -> Option<BabbageCostModels> {
-        match self {
-            MultiEraUpdate::Babbage(x) => x
-                .proposed_protocol_parameter_updates
-                .first()
-                .and_then(|x| x.1.cost_models_for_script_languages.clone()),
-            _ => None,
-        }
-    }
+    ) -> Option<BabbageCostModels> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn conway_first_proposed_cost_models_for_script_languages(
         &self,
-    ) -> Option<ConwayCostModels> {
-        match self {
-            MultiEraUpdate::Conway(x) => x
-                .proposed_protocol_parameter_updates
-                .first()
-                .and_then(|x| x.1.cost_models_for_script_languages.clone()),
-            _ => None,
-        }
-    }
+    ) -> Option<ConwayCostModels> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     // remaining params are mostly boilerplate code, so we can just generate them
 

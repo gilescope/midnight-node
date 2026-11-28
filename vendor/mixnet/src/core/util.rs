@@ -20,6 +20,6 @@
 
 //! Misc utilities.
 
-pub fn default_boxed_array<T: Default + Clone, const N: usize>() -> Box<[T; N]> {
-	vec![Default::default(); N].try_into().ok().expect("Vec is the right size")
+pub fn default_boxed_array<T: Default + Clone, const N: usize>() -> Box<[T; N]> { unreachable!() 
+
 }

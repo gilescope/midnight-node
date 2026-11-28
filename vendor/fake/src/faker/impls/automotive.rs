@@ -18,22 +18,22 @@ const LICENSE_CHARS: [char; 23] = [
 ];
 
 #[inline]
-fn numerify_licence_plate<R: Rng + ?Sized>(string: &str, rng: &mut R) -> String {
-    string
-        .chars()
-        .map(|x| match x {
-            '$' => *LICENSE_CHARS.choose(rng).unwrap(),
-            '#' => char::from_digit((0..10).fake_with_rng::<u32, _>(rng), 10).unwrap(),
-            other => other,
-        })
-        .collect()
+fn numerify_licence_plate<R: Rng + ?Sized>(string: &str, rng: &mut R) -> String { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 const LICENSE_PLATE: &[&str] = &["$$-###-$$"];
 
 impl Dummy<LicencePlate<FR_FR>> for String {
-    fn dummy_with_rng<R: Rng + ?Sized>(_: &LicencePlate<FR_FR>, rng: &mut R) -> Self {
-        let fmt = LICENSE_PLATE.choose(rng).unwrap();
-        numerify_licence_plate(fmt, rng)
-    }
+    fn dummy_with_rng<R: Rng + ?Sized>(_: &LicencePlate<FR_FR>, rng: &mut R) -> Self { unreachable!() 
+
+
+}
 }

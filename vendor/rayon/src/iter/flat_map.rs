@@ -15,9 +15,9 @@ pub struct FlatMap<I, F> {
 }
 
 impl<I: Debug, F> Debug for FlatMap<I, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FlatMap").field("base", &self.base).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<I, F> FlatMap<I, F> {
@@ -96,13 +96,13 @@ where
     F: Fn(T) -> U + Sync,
     U: IntoParallelIterator,
 {
-    fn split_off_left(&self) -> Self {
-        FlatMapConsumer::new(self.base.split_off_left(), self.map_op)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FlatMapFolder<'f, C, F, R> {

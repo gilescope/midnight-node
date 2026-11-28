@@ -19,22 +19,22 @@ impl TripleExt for Triple {
         }
     }
 
-    fn pulley_host() -> Self {
-        if cfg!(target_endian = "little") {
-            if cfg!(target_pointer_width = "32") {
-                return "pulley32".parse().unwrap();
-            } else if cfg!(target_pointer_width = "64") {
-                return "pulley64".parse().unwrap();
-            }
-        }
-        if cfg!(target_endian = "big") {
-            if cfg!(target_pointer_width = "32") {
-                return "pulley32be".parse().unwrap();
-            } else if cfg!(target_pointer_width = "64") {
-                return "pulley64be".parse().unwrap();
-            }
-        }
+    fn pulley_host() -> Self { unreachable!() 
 
-        unreachable!()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

@@ -70,18 +70,18 @@ pub struct Rotation<T, const D: usize> {
 }
 
 impl<T: fmt::Debug, const D: usize> fmt::Debug for Rotation<T, D> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        self.matrix.fmt(formatter)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + hash::Hash, const D: usize> hash::Hash for Rotation<T, D>
 where
     <DefaultAllocator as Allocator<Const<D>, Const<D>>>::Buffer<T>: hash::Hash,
 {
-    fn hash<H: hash::Hasher>(&self, state: &mut H) {
-        self.matrix.hash(state)
-    }
+    fn hash<H: hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "bytemuck")]
@@ -108,9 +108,9 @@ where
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
-    {
-        self.matrix.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize-no-std")]
@@ -121,11 +121,11 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let matrix = SMatrix::<T, D, D>::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(Self::from_matrix_unchecked(matrix))
-    }
+
+
+}
 }
 
 impl<T, const D: usize> Rotation<T, D> {
@@ -179,9 +179,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// ```
     #[inline]
     #[must_use]
-    pub fn matrix(&self) -> &SMatrix<T, D, D> {
-        &self.matrix
-    }
+    pub fn matrix(&self) -> &SMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// A mutable reference to the underlying matrix representation of this rotation.
     ///
@@ -190,9 +190,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// Invariants of the rotation matrix should not be violated.
     #[inline]
     #[deprecated(note = "Use `.matrix_mut_unchecked()` instead.")]
-    pub unsafe fn matrix_mut(&mut self) -> &mut SMatrix<T, D, D> {
-        &mut self.matrix
-    }
+    pub unsafe fn matrix_mut(&mut self) -> &mut SMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// A mutable reference to the underlying matrix representation of this rotation.
     ///
@@ -200,9 +200,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// matrix by another one that is non-inversible or non-orthonormal. If one of
     /// those properties is broken, subsequent method calls may return bogus results.
     #[inline]
-    pub fn matrix_mut_unchecked(&mut self) -> &mut SMatrix<T, D, D> {
-        &mut self.matrix
-    }
+    pub fn matrix_mut_unchecked(&mut self) -> &mut SMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// Unwraps the underlying matrix.
     ///
@@ -225,17 +225,17 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// assert_eq!(mat, expected);
     /// ```
     #[inline]
-    pub fn into_inner(self) -> SMatrix<T, D, D> {
-        self.matrix
-    }
+    pub fn into_inner(self) -> SMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// Unwraps the underlying matrix.
     /// Deprecated: Use [`Rotation::into_inner`] instead.
     #[deprecated(note = "use `.into_inner()` instead")]
     #[inline]
-    pub fn unwrap(self) -> SMatrix<T, D, D> {
-        self.matrix
-    }
+    pub fn unwrap(self) -> SMatrix<T, D, D> { unreachable!() 
+
+}
 
     /// Converts this rotation into its equivalent homogeneous transformation matrix.
     ///
@@ -266,15 +266,15 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
         T: Zero + One,
         Const<D>: DimNameAdd<U1>,
         DefaultAllocator: Allocator<DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>,
-    {
-        // We could use `SMatrix::to_homogeneous()` here, but that would imply
-        // adding the additional traits `DimAdd` and `IsNotStaticOne`. Maybe
-        // these things will get nicer once specialization lands in Rust.
-        let mut res = OMatrix::<T, DimNameSum<Const<D>, U1>, DimNameSum<Const<D>, U1>>::identity();
-        res.fixed_view_mut::<D, D>(0, 0).copy_from(&self.matrix);
+    { unreachable!() 
 
-        res
-    }
+
+
+
+
+
+
+}
 }
 
 /// # Transposition and inversion
@@ -299,9 +299,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// ```
     #[inline]
     #[must_use = "Did you mean to use transpose_mut()?"]
-    pub fn transpose(&self) -> Self {
-        Self::from_matrix_unchecked(self.matrix.transpose())
-    }
+    pub fn transpose(&self) -> Self { unreachable!() 
+
+}
 
     /// Inverts `self`.
     ///
@@ -323,9 +323,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// ```
     #[inline]
     #[must_use = "Did you mean to use inverse_mut()?"]
-    pub fn inverse(&self) -> Self {
-        self.transpose()
-    }
+    pub fn inverse(&self) -> Self { unreachable!() 
+
+}
 
     /// Transposes `self` in-place.
     ///
@@ -350,9 +350,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// assert_relative_eq!(tr_rot * rot, Rotation2::identity(), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn transpose_mut(&mut self) {
-        self.matrix.transpose_mut()
-    }
+    pub fn transpose_mut(&mut self) { unreachable!() 
+
+}
 
     /// Inverts `self` in-place.
     ///
@@ -377,9 +377,9 @@ impl<T: Scalar, const D: usize> Rotation<T, D> {
     /// assert_relative_eq!(inv * rot, Rotation2::identity(), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn inverse_mut(&mut self) {
-        self.transpose_mut()
-    }
+    pub fn inverse_mut(&mut self) { unreachable!() 
+
+}
 }
 
 /// # Transformation of a vector or a point
@@ -403,9 +403,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        self * pt
-    }
+    pub fn transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Rotate the given vector.
     ///
@@ -423,9 +423,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self * v
-    }
+    pub fn transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     /// Rotate the given point by the inverse of this rotation. This may be
     /// cheaper than inverting the rotation and then transforming the given
@@ -443,9 +443,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> {
-        Point::from(self.inverse_transform_vector(&pt.coords))
-    }
+    pub fn inverse_transform_point(&self, pt: &Point<T, D>) -> Point<T, D> { unreachable!() 
+
+}
 
     /// Rotate the given vector by the inverse of this rotation. This may be
     /// cheaper than inverting the rotation and then transforming the given
@@ -463,9 +463,9 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> {
-        self.matrix().tr_mul(v)
-    }
+    pub fn inverse_transform_vector(&self, v: &SVector<T, D>) -> SVector<T, D> { unreachable!() 
+
+}
 
     /// Rotate the given vector by the inverse of this rotation. This may be
     /// cheaper than inverting the rotation and then transforming the given
@@ -483,18 +483,18 @@ where
     /// ```
     #[inline]
     #[must_use]
-    pub fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> {
-        Unit::new_unchecked(self.inverse_transform_vector(&**v))
-    }
+    pub fn inverse_transform_unit_vector(&self, v: &Unit<SVector<T, D>>) -> Unit<SVector<T, D>> { unreachable!() 
+
+}
 }
 
 impl<T: Scalar + Eq, const D: usize> Eq for Rotation<T, D> {}
 
 impl<T: Scalar + PartialEq, const D: usize> PartialEq for Rotation<T, D> {
     #[inline]
-    fn eq(&self, right: &Self) -> bool {
-        self.matrix == right.matrix
-    }
+    fn eq(&self, right: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, const D: usize> AbsDiffEq for Rotation<T, D>
@@ -505,14 +505,14 @@ where
     type Epsilon = T::Epsilon;
 
     #[inline]
-    fn default_epsilon() -> Self::Epsilon {
-        T::default_epsilon()
-    }
+    fn default_epsilon() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.matrix.abs_diff_eq(&other.matrix, epsilon)
-    }
+    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool { unreachable!() 
+
+}
 }
 
 impl<T, const D: usize> RelativeEq for Rotation<T, D>
@@ -521,9 +521,9 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_relative() -> Self::Epsilon {
-        T::default_max_relative()
-    }
+    fn default_max_relative() -> Self::Epsilon { unreachable!() 
+
+}
 
     #[inline]
     fn relative_eq(
@@ -531,10 +531,10 @@ where
         other: &Self,
         epsilon: Self::Epsilon,
         max_relative: Self::Epsilon,
-    ) -> bool {
-        self.matrix
-            .relative_eq(&other.matrix, epsilon, max_relative)
-    }
+    ) -> bool { unreachable!() 
+
+
+}
 }
 
 impl<T, const D: usize> UlpsEq for Rotation<T, D>
@@ -543,14 +543,14 @@ where
     T::Epsilon: Clone,
 {
     #[inline]
-    fn default_max_ulps() -> u32 {
-        T::default_max_ulps()
-    }
+    fn default_max_ulps() -> u32 { unreachable!() 
+
+}
 
     #[inline]
-    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
-        self.matrix.ulps_eq(&other.matrix, epsilon, max_ulps)
-    }
+    fn ulps_eq(&self, other: &Self, epsilon: Self::Epsilon, max_ulps: u32) -> bool { unreachable!() 
+
+}
 }
 
 /*
@@ -562,13 +562,13 @@ impl<T, const D: usize> fmt::Display for Rotation<T, D>
 where
     T: RealField + fmt::Display,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let precision = f.precision().unwrap_or(3);
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        writeln!(f, "Rotation matrix {{")?;
-        write!(f, "{:.*}", precision, self.matrix)?;
-        writeln!(f, "}}")
-    }
+
+
+
+
+}
 }
 
 //          //         /*

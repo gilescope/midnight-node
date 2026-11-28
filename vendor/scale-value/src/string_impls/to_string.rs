@@ -32,15 +32,15 @@ type CustomFormatter<T, W> = Box<dyn Fn(&Value<T>, &mut W) -> Option<core::fmt::
 type ContextPrinter<T, W> = Box<dyn Fn(&T, &mut W) -> core::fmt::Result + 'static>;
 
 impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
-    pub(crate) fn new() -> Self {
-        ToWriterBuilder {
-            style: FormatStyle::Normal,
-            custom_formatters: Vec::new(),
-            indent_by: "  ".to_owned(),
-            leading_indent: String::new(),
-            print_context: None,
-        }
-    }
+    pub(crate) fn new() -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Write the [`crate::Value`] to a compact string, omitting spaces.
     ///
@@ -64,10 +64,10 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     ///
     /// assert_eq!(s, r#"{foo:(1,2,3,4,5),bar:true}"#);
     /// ```
-    pub fn compact(mut self) -> Self {
-        self.style = FormatStyle::Compact;
-        self
-    }
+    pub fn compact(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Write the [`crate::Value`] to a pretty spaced/indented string.
     ///
@@ -100,10 +100,10 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     ///   bar: true
     /// }"#);
     /// ```
-    pub fn pretty(mut self) -> Self {
-        self.style = FormatStyle::Pretty(0);
-        self
-    }
+    pub fn pretty(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Write the [`crate::Value`] to a pretty spaced string, indenting
     /// each new line by applying [`Self::indent_by()`] the number of
@@ -139,10 +139,10 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     /// ****  bar: true
     /// ****}"#);
     /// ```
-    pub fn leading_indent(mut self, s: impl Into<String>) -> Self {
-        self.leading_indent = s.into();
-        self
-    }
+    pub fn leading_indent(mut self, s: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// When using [`Self::pretty()`], this defines the characters used
     /// to add each step of indentation to newlines. Defaults to
@@ -178,10 +178,10 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     /// **bar: true
     /// }"#);
     /// ```
-    pub fn indent_by(mut self, s: impl Into<String>) -> Self {
-        self.indent_by = s.into();
-        self
-    }
+    pub fn indent_by(mut self, s: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Write the context contained in each value out, too. This is prepended to
     /// each value within angle brackets (`<` and `>`).
@@ -216,10 +216,10 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     pub fn format_context<F: Fn(&T, &mut W) -> core::fmt::Result + 'static>(
         mut self,
         f: F,
-    ) -> Self {
-        self.print_context = Some(Box::new(f));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Add a custom formatter (for example, [`crate::stringify::custom_formatters::format_hex`]).
     /// Custom formatters have the opportunity to read the value at each stage, and:
@@ -235,27 +235,27 @@ impl<T, W: core::fmt::Write> ToWriterBuilder<T, W> {
     pub fn add_custom_formatter<F: Fn(&Value<T>, &mut W) -> Option<core::fmt::Result> + 'static>(
         mut self,
         f: F,
-    ) -> Self {
-        self.custom_formatters.push(Box::new(f));
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 
     /// Write some value to the provided writer, using the currently configured options.
-    pub fn write(&self, value: &Value<T>, writer: W) -> core::fmt::Result {
-        let mut formatter = self.as_formatter(writer);
-        fmt_value(value, &mut formatter)
-    }
+    pub fn write(&self, value: &Value<T>, writer: W) -> core::fmt::Result { unreachable!() 
 
-    fn as_formatter(&self, writer: W) -> Formatter<'_, T, W> {
-        Formatter {
-            writer,
-            style: self.style,
-            custom_formatters: &self.custom_formatters,
-            indent_by: &self.indent_by,
-            leading_indent: &self.leading_indent,
-            print_context: &self.print_context,
-        }
-    }
+
+}
+
+    fn as_formatter(&self, writer: W) -> Formatter<'_, T, W> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 struct Formatter<'a, T, W> {
@@ -268,70 +268,70 @@ struct Formatter<'a, T, W> {
 }
 
 impl<'a, T, W: core::fmt::Write> Formatter<'a, T, W> {
-    fn indent_step(&mut self) {
-        self.style = match &self.style {
-            FormatStyle::Compact => FormatStyle::Compact,
-            FormatStyle::Normal => FormatStyle::Normal,
-            FormatStyle::Pretty(n) => FormatStyle::Pretty(n + 1),
-        };
-    }
-    fn unindent_step(&mut self) {
-        self.style = match &self.style {
-            FormatStyle::Compact => FormatStyle::Compact,
-            FormatStyle::Normal => FormatStyle::Normal,
-            FormatStyle::Pretty(n) => FormatStyle::Pretty(n.saturating_sub(1)),
-        };
-    }
-    fn space(&mut self) -> core::fmt::Result {
-        match self.style {
-            FormatStyle::Compact => Ok(()),
-            FormatStyle::Normal | FormatStyle::Pretty(_) => self.writer.write_char(' '),
-        }
-    }
-    fn newline(&mut self) -> core::fmt::Result {
-        match self.style {
-            FormatStyle::Compact | FormatStyle::Normal => Ok(()),
-            FormatStyle::Pretty(n) => {
-                write_newline(&mut self.writer, self.leading_indent, self.indent_by, n)
-            }
-        }
-    }
-    fn item_separator(&mut self) -> core::fmt::Result {
-        match self.style {
-            FormatStyle::Compact => Ok(()),
-            FormatStyle::Normal => self.writer.write_char(' '),
-            FormatStyle::Pretty(n) => {
-                write_newline(&mut self.writer, self.leading_indent, self.indent_by, n)
-            }
-        }
-    }
-    fn should_print_context(&self) -> bool {
-        self.print_context.is_some()
-    }
-    fn print_context(&mut self, ctx: &T) -> core::fmt::Result {
-        if let Some(f) = &self.print_context {
-            f(ctx, &mut self.writer)
-        } else {
-            Ok(())
-        }
-    }
-    fn print_custom_format(&mut self, value: &Value<T>) -> Option<core::fmt::Result> {
-        for formatter in self.custom_formatters {
-            // Try each formatter until one "accepts" the value, and then return the result from that.
-            if let Some(res) = formatter(value, &mut self.writer) {
-                return Some(res);
-            }
-        }
-        None
-    }
+    fn indent_step(&mut self) { unreachable!() 
+
+
+
+
+
+}
+    fn unindent_step(&mut self) { unreachable!() 
+
+
+
+
+
+}
+    fn space(&mut self) -> core::fmt::Result { unreachable!() 
+
+
+
+
+}
+    fn newline(&mut self) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+}
+    fn item_separator(&mut self) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
+    fn should_print_context(&self) -> bool { unreachable!() 
+
+}
+    fn print_context(&mut self, ctx: &T) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+}
+    fn print_custom_format(&mut self, value: &Value<T>) -> Option<core::fmt::Result> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, T, W: core::fmt::Write> core::fmt::Write for Formatter<'a, T, W> {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        // For now, we don't apply any formatting to this, and expect
-        // things to manually call `newline` etc to have formatting.
-        self.writer.write_str(s)
-    }
+    fn write_str(&mut self, s: &str) -> core::fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 fn write_newline(
@@ -339,13 +339,13 @@ fn write_newline(
     leading_indent: &str,
     indent_str: &str,
     indent: usize,
-) -> core::fmt::Result {
-    writer.write_char('\n')?;
-    writer.write_str(leading_indent)?;
-    for _ in 0..indent {
-        writer.write_str(indent_str)?;
-    }
-    Ok(())
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
 }
 
 /// this defines whether the above [`ToWriterBuilder`] will write output in a
@@ -362,217 +362,217 @@ enum FormatStyle {
 }
 
 // Make a default formatter to use in the Display impls.
-fn default_builder<T, W: core::fmt::Write>(alternate: bool) -> ToWriterBuilder<T, W> {
-    let mut builder = ToWriterBuilder::new();
-    if alternate {
-        builder = builder.pretty();
-    }
-    builder
+fn default_builder<T, W: core::fmt::Write>(alternate: bool) -> ToWriterBuilder<T, W> { unreachable!() 
+
+
+
+
+
 }
 
 impl<T> Display for Value<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.value.fmt(f)
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Display for ValueDef<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let builder = default_builder(f.alternate());
-        fmt_valuedef(self, &mut builder.as_formatter(f))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T> Display for Composite<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let builder = default_builder(f.alternate());
-        fmt_composite(self, &mut builder.as_formatter(f))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl<T> Display for Variant<T> {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let builder = default_builder(f.alternate());
-        fmt_variant(self, &mut builder.as_formatter(f))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
 impl Display for Primitive {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let builder = default_builder::<(), _>(f.alternate());
-        fmt_primitive(self, &mut builder.as_formatter(f))
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+}
 }
 
-fn fmt_value<T, W: core::fmt::Write>(v: &Value<T>, f: &mut Formatter<T, W>) -> core::fmt::Result {
-    if f.should_print_context() {
-        f.write_char('<')?;
-        f.print_context(&v.context)?;
-        f.write_str("> ")?;
-    }
+fn fmt_value<T, W: core::fmt::Write>(v: &Value<T>, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
 
-    // Print custom output if there is some, else fall back to the normal logic.
-    f.print_custom_format(v).unwrap_or_else(|| fmt_valuedef(&v.value, f))
+
+
+
+
+
+
+
 }
 
 fn fmt_valuedef<T, W: core::fmt::Write>(
     v: &ValueDef<T>,
     f: &mut Formatter<T, W>,
-) -> core::fmt::Result {
-    match v {
-        ValueDef::Composite(c) => fmt_composite(c, f),
-        ValueDef::Variant(v) => fmt_variant(v, f),
-        ValueDef::BitSequence(b) => fmt_bitsequence(b, f),
-        ValueDef::Primitive(p) => fmt_primitive(p, f),
-    }
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
 }
 
 fn fmt_variant<T, W: core::fmt::Write>(
     v: &Variant<T>,
     f: &mut Formatter<T, W>,
-) -> core::fmt::Result {
-    if is_ident(&v.name) {
-        f.write_str(&v.name)?;
-    } else {
-        // If the variant name isn't a valid ident, we parse it into
-        // a special "v" prefixed string to allow arbitrary content while
-        // keeping it easy to parse variant names with minimal lookahead.
-        // Most use cases should never see or care about this.
-        f.write_char('v')?;
-        fmt_string(&v.name, f)?;
-    }
-    f.space()?;
-    fmt_composite(&v.values, f)
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn fmt_composite<T, W: core::fmt::Write>(
     v: &Composite<T>,
     f: &mut Formatter<T, W>,
-) -> core::fmt::Result {
-    match v {
-        Composite::Named(vals) => {
-            if vals.is_empty() {
-                f.write_str("{}")?;
-            } else {
-                f.write_str("{")?;
-                f.indent_step();
-                f.item_separator()?;
-                for (idx, (name, val)) in vals.iter().enumerate() {
-                    if idx != 0 {
-                        f.write_str(",")?;
-                        f.item_separator()?;
-                    }
-                    if is_ident(name) {
-                        f.write_str(name)?;
-                    } else {
-                        fmt_string(name, f)?;
-                    }
-                    f.write_char(':')?;
-                    f.space()?;
-                    fmt_value(val, f)?;
-                }
-                f.unindent_step();
-                f.item_separator()?;
-                f.write_str("}")?;
-            }
-        }
-        Composite::Unnamed(vals) => {
-            if vals.is_empty() {
-                f.write_str("()")?;
-            } else {
-                f.write_char('(')?;
-                f.indent_step();
-                f.newline()?;
-                for (idx, val) in vals.iter().enumerate() {
-                    if idx != 0 {
-                        f.write_str(",")?;
-                        f.item_separator()?;
-                    }
-                    fmt_value(val, f)?;
-                }
-                f.unindent_step();
-                f.newline()?;
-                f.write_char(')')?;
-            }
-        }
-    }
-    Ok(())
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn fmt_primitive<T, W: core::fmt::Write>(
     p: &Primitive,
     f: &mut Formatter<T, W>,
-) -> core::fmt::Result {
-    match p {
-        Primitive::Bool(true) => f.write_str("true"),
-        Primitive::Bool(false) => f.write_str("false"),
-        Primitive::Char(c) => fmt_char(*c, f),
-        Primitive::I128(n) => write!(f, "{n}"),
-        Primitive::U128(n) => write!(f, "{n}"),
-        Primitive::String(s) => fmt_string(s, f),
-        // We don't currently have a sane way to parse into these or
-        // format out of them:
-        Primitive::U256(_) | Primitive::I256(_) => Err(core::fmt::Error),
-    }
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn fmt_string<T, W: core::fmt::Write>(s: &str, f: &mut Formatter<T, W>) -> core::fmt::Result {
-    f.write_char('"')?;
-    for char in s.chars() {
-        match string_helpers::to_escape_code(char) {
-            Some(escaped) => {
-                f.write_char('\\')?;
-                f.write_char(escaped)?
-            }
-            None => f.write_char(char)?,
-        }
-    }
-    f.write_char('"')
+fn fmt_string<T, W: core::fmt::Write>(s: &str, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn fmt_char<T, W: core::fmt::Write>(c: char, f: &mut Formatter<T, W>) -> core::fmt::Result {
-    f.write_char('\'')?;
-    match string_helpers::to_escape_code(c) {
-        Some(escaped) => {
-            f.write_char('\\')?;
-            f.write_char(escaped)?
-        }
-        None => f.write_char(c)?,
-    }
-    f.write_char('\'')
+fn fmt_char<T, W: core::fmt::Write>(c: char, f: &mut Formatter<T, W>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 fn fmt_bitsequence<T, W: core::fmt::Write>(
     b: &BitSequence,
     f: &mut Formatter<T, W>,
-) -> core::fmt::Result {
-    f.write_char('<')?;
-    for bit in b.iter() {
-        match bit {
-            true => f.write_char('1')?,
-            false => f.write_char('0')?,
-        }
-    }
-    f.write_char('>')
+) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 /// Is the string provided a valid ident (as per from_string::parse_ident).
-fn is_ident(s: &str) -> bool {
-    let mut chars = s.chars();
+fn is_ident(s: &str) -> bool { unreachable!() 
 
-    // First char must be a letter (false if no chars)
-    let Some(fst) = chars.next() else { return false };
-    if !fst.is_alphabetic() {
-        return false;
-    }
 
-    // Other chars must be letter, number or underscore
-    for c in chars {
-        if !c.is_alphanumeric() && c != '_' {
-            return false;
-        }
-    }
-    true
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

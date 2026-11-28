@@ -168,32 +168,32 @@ impl Case {
     // final library.  A test confirms that all cases are listed here.
     /// Returns a vector with all case enum variants.  This was
     /// created for use in the `ccase` binary.
-    pub fn all_cases() -> Vec<Case> {
-        use Case::*;
-        vec![
-            Upper,
-            Lower,
-            Title,
-            Toggle,
-            Camel,
-            Pascal,
-            UpperCamel,
-            Snake,
-            UpperSnake,
-            ScreamingSnake,
-            Kebab,
-            Cobol,
-            Train,
-            Flat,
-            UpperFlat,
-            Alternating,
+    pub fn all_cases() -> Vec<Case> { unreachable!() 
 
-            #[cfg(feature = "random")]
-            Random,
-            #[cfg(feature = "random")]
-            PseudoRandom,
-        ]
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

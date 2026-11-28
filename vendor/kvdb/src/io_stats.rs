@@ -56,64 +56,64 @@ impl IoStats {
 	}
 
 	/// Average batch (transaction) size (writes per transaction)
-	pub fn avg_batch_size(&self) -> f64 {
-		if self.writes == 0 {
-			return 0.0
-		}
-		self.transactions as f64 / self.writes as f64
-	}
+	pub fn avg_batch_size(&self) -> f64 { unreachable!() 
+
+
+
+
+}
 
 	/// Read operations per second.
-	pub fn reads_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
+	pub fn reads_per_sec(&self) -> f64 { unreachable!() 
 
-		self.reads as f64 / self.span.as_secs_f64()
-	}
 
-	pub fn byte_reads_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
 
-		self.bytes_read as f64 / self.span.as_secs_f64()
-	}
+
+
+}
+
+	pub fn byte_reads_per_sec(&self) -> f64 { unreachable!() 
+
+
+
+
+
+}
 
 	/// Write operations per second.
-	pub fn writes_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
+	pub fn writes_per_sec(&self) -> f64 { unreachable!() 
 
-		self.writes as f64 / self.span.as_secs_f64()
-	}
 
-	pub fn byte_writes_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
 
-		self.bytes_written as f64 / self.span.as_secs_f64()
-	}
+
+
+}
+
+	pub fn byte_writes_per_sec(&self) -> f64 { unreachable!() 
+
+
+
+
+
+}
 
 	/// Total number of operations per second.
-	pub fn ops_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
+	pub fn ops_per_sec(&self) -> f64 { unreachable!() 
 
-		(self.writes as f64 + self.reads as f64) / self.span.as_secs_f64()
-	}
+
+
+
+
+}
 
 	/// Transactions per second.
-	pub fn transactions_per_sec(&self) -> f64 {
-		if self.span.as_secs_f64() == 0.0 {
-			return 0.0
-		}
+	pub fn transactions_per_sec(&self) -> f64 { unreachable!() 
 
-		(self.transactions as f64) / self.span.as_secs_f64()
-	}
+
+
+
+
+}
 
 	pub fn avg_transaction_size(&self) -> f64 {
 		if self.transactions == 0 {
@@ -123,11 +123,11 @@ impl IoStats {
 		self.bytes_written as f64 / self.transactions as f64
 	}
 
-	pub fn cache_hit_ratio(&self) -> f64 {
-		if self.reads == 0 {
-			return 0.0
-		}
+	pub fn cache_hit_ratio(&self) -> f64 { unreachable!() 
 
-		self.cache_reads as f64 / self.reads as f64
-	}
+
+
+
+
+}
 }

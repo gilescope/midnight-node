@@ -29,26 +29,26 @@ use crate::_alloc_prelude::*;
 // IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 // DEALINGS IN THE SOFTWARE.
 
-pub fn escape(text: &str) -> String {
-    let mut quoted = String::new();
-    escape_into(text, &mut quoted);
-    quoted
+pub fn escape(text: &str) -> String { unreachable!() 
+
+
+
 }
 
-fn escape_into(text: &str, buf: &mut String) {
-    buf.reserve(text.len());
-    for c in text.chars() {
-        if is_meta_character(c) {
-            buf.push('\\');
-        }
-        buf.push(c);
-    }
+fn escape_into(text: &str, buf: &mut String) { unreachable!() 
+
+
+
+
+
+
+
 }
 
-fn is_meta_character(c: char) -> bool {
-    match c {
-        '\\' | '.' | '+' | '*' | '?' | '(' | ')' | '|' | '[' | ']' | '{' | '}' | '^' | '$'
-        | '#' | '&' | '-' | '~' => true,
-        _ => false,
-    }
+fn is_meta_character(c: char) -> bool { unreachable!() 
+
+
+
+
+
 }

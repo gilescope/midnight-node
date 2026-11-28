@@ -44,11 +44,11 @@ where
     E: Encoder,
 {
     /// Creates a new `FramedWrite` transport with the given `Encoder`.
-    pub fn new(inner: T, encoder: E) -> Self {
-        Self {
-            inner: framed_write_2(Fuse::new(inner, encoder), None),
-        }
-    }
+    pub fn new(inner: T, encoder: E) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new `FramedWrite` from [`FramedWriteParts`].
     ///
@@ -60,11 +60,11 @@ where
             buffer,
             ..
         }: FramedWriteParts<T, E>,
-    ) -> Self {
-        Self {
-            inner: framed_write_2(Fuse::new(io, encoder), Some(buffer)),
-        }
-    }
+    ) -> Self { unreachable!() 
+
+
+
+}
 
     /// High-water mark for writes, in bytes
     ///
@@ -77,9 +77,9 @@ where
     /// buffer growth.
     ///
     /// See [`set_send_high_water_mark()`](#method.set_send_high_water_mark).
-    pub fn send_high_water_mark(&self) -> usize {
-        self.inner.high_water_mark
-    }
+    pub fn send_high_water_mark(&self) -> usize { unreachable!() 
+
+}
 
     /// Sets high-water mark for writes, in bytes
     ///
@@ -96,48 +96,48 @@ where
     /// There is little point to increasing this value beyond
     /// your socket's `SO_SNDBUF` size. On linux, this defaults
     /// to 212992 bytes but is user-adjustable.
-    pub fn set_send_high_water_mark(&mut self, hwm: usize) {
-        self.inner.high_water_mark = hwm;
-    }
+    pub fn set_send_high_water_mark(&mut self, hwm: usize) { unreachable!() 
+
+}
 
     /// Consumes the `FramedWrite`, returning its parts such that
     /// a new `FramedWrite` may be constructed, possibly with a different encoder.
     ///
     /// See also [`FramedWrite::from_parts`].
-    pub fn into_parts(self) -> FramedWriteParts<T, E> {
-        let (fuse, buffer) = self.inner.into_parts();
-        FramedWriteParts {
-            io: fuse.t,
-            encoder: fuse.u,
-            buffer,
-            _priv: (),
-        }
-    }
+    pub fn into_parts(self) -> FramedWriteParts<T, E> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Consumes the `FramedWrite`, returning its underlying I/O stream.
     ///
     /// Note that data that has already been written but not yet flushed
     /// is dropped. To retain any such potentially buffered data, use
     /// [`FramedWrite::into_parts()`].
-    pub fn into_inner(self) -> T {
-        self.into_parts().io
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 
     /// Returns a reference to the underlying encoder.
     ///
     /// Note that care should be taken to not tamper with the underlying encoder
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn encoder(&self) -> &E {
-        &self.inner.u
-    }
+    pub fn encoder(&self) -> &E { unreachable!() 
+
+}
 
     /// Returns a mutable reference to the underlying encoder.
     ///
     /// Note that care should be taken to not tamper with the underlying encoder
     /// as it may corrupt the stream of frames otherwise being worked with.
-    pub fn encoder_mut(&mut self) -> &mut E {
-        &mut self.inner.u
-    }
+    pub fn encoder_mut(&mut self) -> &mut E { unreachable!() 
+
+}
 }
 
 impl<T, E> Sink<E::Item> for FramedWrite<T, E>
@@ -147,32 +147,32 @@ where
 {
     type Error = E::Error;
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_ready(cx)
-    }
-    fn start_send(self: Pin<&mut Self>, item: E::Item) -> Result<(), Self::Error> {
-        self.project().inner.start_send(item)
-    }
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_flush(cx)
-    }
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> {
-        self.project().inner.poll_close(cx)
-    }
+    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+    fn start_send(self: Pin<&mut Self>, item: E::Item) -> Result<(), Self::Error> { unreachable!() 
+
+}
+    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
+    fn poll_close(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), Self::Error>> { unreachable!() 
+
+}
 }
 
 impl<T, E> Deref for FramedWrite<T, E> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T, E> DerefMut for FramedWrite<T, E> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 pin_project! {
@@ -188,15 +188,15 @@ pin_project! {
 impl<T> Deref for FramedWrite2<T> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        &self.inner
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T> DerefMut for FramedWrite2<T> {
-    fn deref_mut(&mut self) -> &mut T {
-        &mut self.inner
-    }
+    fn deref_mut(&mut self) -> &mut T { unreachable!() 
+
+}
 }
 
 // 2^17 bytes, which is slightly over 60% of the default
@@ -267,9 +267,9 @@ where
 }
 
 impl<T> FramedWrite2<T> {
-    pub fn into_parts(self) -> (T, BytesMut) {
-        (self.inner, self.buffer)
-    }
+    pub fn into_parts(self) -> (T, BytesMut) { unreachable!() 
+
+}
 }
 
 fn err_eof() -> Error {
@@ -294,12 +294,12 @@ impl<T, E> FramedWriteParts<T, E> {
     where
         G: Encoder,
         F: FnOnce(E) -> G,
-    {
-        FramedWriteParts {
-            io: self.io,
-            encoder: f(self.encoder),
-            buffer: self.buffer,
-            _priv: (),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 }

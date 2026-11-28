@@ -33,11 +33,11 @@ pub struct Moby {
 
 impl Moby {
     /// Create a [`Moby`] driver instance.
-    pub fn new(docker: &Docker) -> Self {
-        Self {
-            docker: Docker::clone(docker),
-        }
-    }
+    pub fn new(docker: &Docker) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl Driver for Moby {
@@ -45,89 +45,89 @@ impl Driver for Moby {
         self,
         session_id: &str,
         services: Vec<GrpcServer>,
-    ) -> Result<ControlClient<InterceptedService<Channel, DriverInterceptor>>, GrpcError> {
-        let grpc_client = GrpcClient {
-            client: self.docker.clone(),
-            session_id: String::from(session_id),
-        };
+    ) -> Result<ControlClient<InterceptedService<Channel, DriverInterceptor>>, GrpcError> { unreachable!() 
 
-        let channel = Endpoint::try_from("http://[::]:50051")?
-            .connect_with_connector(grpc_client)
-            .await?;
 
-        let metadata_grpc_method: Vec<String> = services.iter().flat_map(|s| s.names()).collect();
 
-        let interceptor = DriverInterceptor {
-            session_id: String::from(session_id),
-            metadata_grpc_method: metadata_grpc_method.clone(),
-        };
-        let control_client = ControlClient::with_interceptor(channel, interceptor);
 
-        let url = "/session";
 
-        let opt: Option<serde_json::Value> = None;
 
-        let mut builder = Builder::new()
-            .method(Method::POST)
-            .header("Connection", "Upgrade")
-            .header("Upgrade", "h2c")
-            .header("X-Docker-Expose-Session-Uuid", session_id);
 
-        for method in metadata_grpc_method {
-            builder = builder.header("X-Docker-Expose-Session-Grpc-Method", method)
-        }
 
-        let req = self.docker.build_request(
-            url,
-            builder,
-            opt,
-            Ok(BodyType::Left(Full::new(Bytes::new()))),
-        );
 
-        let (read, write) = self.docker.process_upgraded(req).await?;
 
-        let output = Box::pin(read);
-        let input = Box::pin(write);
-        let transport = GrpcTransport {
-            read: output,
-            write: input,
-        };
 
-        tokio::spawn(async {
-            let health = health::health_server::HealthServer::new(HealthServerImpl::new());
-            let mut builder = tonic::transport::Server::builder();
-            let mut router = builder.add_service(health);
-            for service in services {
-                router = service.append(router);
-            }
-            trace!("router: {:#?}", router);
-            if let Err(e) = router
-                .serve_with_incoming(futures_util::stream::iter(vec![Ok::<
-                    _,
-                    tonic::transport::Error,
-                >(
-                    transport
-                )]))
-                .await
-            {
-                error!("Failed to serve grpc connection: {}", e)
-            }
-        });
 
-        Ok(control_client)
-    }
 
-    fn get_tear_down_handler(&self) -> Box<dyn super::DriverTearDownHandler> {
-        Box::new(MobyTearDownHandler {})
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_tear_down_handler(&self) -> Box<dyn super::DriverTearDownHandler> { unreachable!() 
+
+}
 }
 
 struct MobyTearDownHandler {}
 
 impl super::DriverTearDownHandler for MobyTearDownHandler {
-    fn tear_down(&self) -> Pin<Box<dyn futures_core::Future<Output = Result<(), GrpcError>>>> {
-        Box::pin(futures_util::future::ok(()))
-    }
+    fn tear_down(&self) -> Pin<Box<dyn futures_core::Future<Output = Result<(), GrpcError>>>> { unreachable!() 
+
+}
 }
 
 impl super::Build for Moby {
@@ -138,20 +138,20 @@ impl super::Build for Moby {
         load_input: ImageBuildLoadInput,
         credentials: Option<HashMap<&str, DockerCredentials>>,
         build_ref: Option<BuildRef>,
-    ) -> Result<(), GrpcError> {
-        let mut exporter_attrs = HashMap::new();
-        exporter_attrs.insert(String::from("type"), String::from("docker"));
-        exporter_attrs.insert(String::from("name"), String::from(name));
-        super::solve(
-            self,
-            "moby",
-            exporter_attrs,
-            None,
-            frontend_opts,
-            load_input,
-            credentials,
-            build_ref,
-        )
-        .await
-    }
+    ) -> Result<(), GrpcError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

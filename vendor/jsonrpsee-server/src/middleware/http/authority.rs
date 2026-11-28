@@ -137,9 +137,9 @@ impl TryFrom<String> for Authority {
 impl TryFrom<std::net::SocketAddr> for Authority {
 	type Error = AuthorityError;
 
-	fn try_from(sockaddr: std::net::SocketAddr) -> Result<Self, Self::Error> {
-		Self::inner_from_str(&sockaddr.to_string())
-	}
+	fn try_from(sockaddr: std::net::SocketAddr) -> Result<Self, Self::Error> { unreachable!() 
+
+}
 }
 
 impl From<u16> for Port {

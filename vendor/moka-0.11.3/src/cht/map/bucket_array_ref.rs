@@ -264,33 +264,33 @@ where
         result
     }
 
-    pub(crate) fn keys<T>(&self, mut with_key: impl FnMut(&K) -> T) -> Vec<T> {
-        let guard = &crossbeam_epoch::pin();
-        let current_ref = self.get(guard);
-        let mut bucket_array_ref = current_ref;
+    pub(crate) fn keys<T>(&self, mut with_key: impl FnMut(&K) -> T) -> Vec<T> { unreachable!() 
 
-        let result;
 
-        loop {
-            match bucket_array_ref.keys(guard, &mut with_key) {
-                Ok(keys) => {
-                    result = keys;
-                    break;
-                }
-                Err(_) => {
-                    if let Some(r) =
-                        bucket_array_ref.rehash(guard, self.build_hasher, RehashOp::Expand)
-                    {
-                        bucket_array_ref = r;
-                    }
-                }
-            }
-        }
 
-        self.swing(guard, current_ref, bucket_array_ref);
 
-        result
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'a, 'g, K, V, S> BucketArrayRef<'a, K, V, S> {

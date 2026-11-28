@@ -7,9 +7,9 @@ use rust_decimal::prelude::FromPrimitive;
 fn deserialize_decimal_from_f64<'de, D>(deserializer: D) -> Result<Decimal, D::Error>
 where
     D: Deserializer<'de>,
-{
-    let float = f64::deserialize(deserializer)?;
-    Decimal::from_f64(float).ok_or_else(|| de::Error::custom("Failed to convert float to Decimal"))
+{ unreachable!() 
+
+
 }
 
 #[derive(Clone, Debug, Deserialize)]

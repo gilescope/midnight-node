@@ -102,14 +102,14 @@ fn home_dir_inner() -> Option<PathBuf> {
 ///     Err(err) => eprintln!("Cannot get your cargo home dir: {:?}", err),
 /// }
 /// ```
-pub fn cargo_home() -> io::Result<PathBuf> {
-    env::cargo_home_with_env(&env::OS_ENV)
+pub fn cargo_home() -> io::Result<PathBuf> { unreachable!() 
+
 }
 
 /// Returns the storage directory used by Cargo within `cwd`.
 /// For more details, see [`cargo_home`](fn.cargo_home.html).
-pub fn cargo_home_with_cwd(cwd: &Path) -> io::Result<PathBuf> {
-    env::cargo_home_with_cwd_env(&env::OS_ENV, cwd)
+pub fn cargo_home_with_cwd(cwd: &Path) -> io::Result<PathBuf> { unreachable!() 
+
 }
 
 /// Returns the storage directory used by rustup, often known as
@@ -139,12 +139,12 @@ pub fn cargo_home_with_cwd(cwd: &Path) -> io::Result<PathBuf> {
 ///     Err(err) => eprintln!("Cannot get your rustup home dir: {:?}", err),
 /// }
 /// ```
-pub fn rustup_home() -> io::Result<PathBuf> {
-    env::rustup_home_with_env(&env::OS_ENV)
+pub fn rustup_home() -> io::Result<PathBuf> { unreachable!() 
+
 }
 
 /// Returns the storage directory used by rustup within `cwd`.
 /// For more details, see [`rustup_home`](fn.rustup_home.html).
-pub fn rustup_home_with_cwd(cwd: &Path) -> io::Result<PathBuf> {
-    env::rustup_home_with_cwd_env(&env::OS_ENV, cwd)
+pub fn rustup_home_with_cwd(cwd: &Path) -> io::Result<PathBuf> { unreachable!() 
+
 }

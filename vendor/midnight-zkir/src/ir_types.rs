@@ -146,123 +146,123 @@ impl IrType {
     }
 
     /// Canonical string representation used in the serde (JSON) encoding.
-    fn to_type_string(&self) -> String {
-        match self {
-            IrType::Native => "Scalar<BLS12-381>".to_string(),
-            IrType::Bool => "Bool".to_string(),
-            IrType::Byte => "Byte".to_string(),
-            IrType::Bytes(n) => format!("Bytes<{n}>"),
-            IrType::JubjubPoint => "Point<Jubjub>".to_string(),
-            IrType::JubjubScalar => "Scalar<Jubjub>".to_string(),
-            IrType::Secp256k1Point => "Point<Secp256k1>".to_string(),
-            IrType::Secp256k1Base => "Base<Secp256k1>".to_string(),
-            IrType::Secp256k1Scalar => "Scalar<Secp256k1>".to_string(),
-            IrType::Secp256r1Point => "Point<Secp256r1>".to_string(),
-            IrType::Secp256r1Base => "Base<Secp256r1>".to_string(),
-            IrType::Secp256r1Scalar => "Scalar<Secp256r1>".to_string(),
-            IrType::Curve25519Point => "Point<Curve25519>".to_string(),
-            IrType::Curve25519Base => "Base<Curve25519>".to_string(),
-            IrType::Curve25519Scalar => "Scalar<Curve25519>".to_string(),
-        }
-    }
+    fn to_type_string(&self) -> String { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parses the canonical string representation. Returns `None` for unknown
     /// or non-canonical strings, including `Bytes<0>`, non-canonical integer
     /// forms (e.g. leading zeros), and lengths outside `1..=`[`MAX_BYTES_LEN`].
-    fn from_type_string(s: &str) -> Option<Self> {
-        Some(match s {
-            "Scalar<BLS12-381>" => IrType::Native,
-            "Bool" => IrType::Bool,
-            "Byte" => IrType::Byte,
-            "Point<Jubjub>" => IrType::JubjubPoint,
-            "Scalar<Jubjub>" => IrType::JubjubScalar,
-            "Point<Secp256k1>" => IrType::Secp256k1Point,
-            "Base<Secp256k1>" => IrType::Secp256k1Base,
-            "Scalar<Secp256k1>" => IrType::Secp256k1Scalar,
-            "Point<Secp256r1>" => IrType::Secp256r1Point,
-            "Base<Secp256r1>" => IrType::Secp256r1Base,
-            "Scalar<Secp256r1>" => IrType::Secp256r1Scalar,
-            "Point<Curve25519>" => IrType::Curve25519Point,
-            "Base<Curve25519>" => IrType::Curve25519Base,
-            "Scalar<Curve25519>" => IrType::Curve25519Scalar,
-            other => {
-                let inner = other.strip_prefix("Bytes<")?.strip_suffix('>')?;
-                // Reject non-canonical integers: empty, non-digits, or a
-                // leading zero (which also rules out "0" itself).
-                let canonical = !inner.is_empty()
-                    && inner.bytes().all(|b| b.is_ascii_digit())
-                    && !inner.starts_with('0');
-                if !canonical {
-                    return None;
-                }
-                let n: u32 = inner.parse().ok()?;
-                if n > MAX_BYTES_LEN {
-                    return None;
-                }
-                IrType::Bytes(n)
-            }
-        })
-    }
+    fn from_type_string(s: &str) -> Option<Self> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for IrType {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(&self.to_type_string())
-    }
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { unreachable!() 
+
+}
 }
 
 impl<'de> Deserialize<'de> for IrType {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let s = <String as Deserialize>::deserialize(deserializer)?;
-        IrType::from_type_string(&s)
-            .ok_or_else(|| de::Error::custom(format!("invalid IR type: {s:?}")))
-    }
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> { unreachable!() 
+
+
+
+}
 }
 
 impl IrType {
     /// Binary discriminant. `0..=12` is the ZKIR 3.0 layout, where `1` was
     /// `Bytes32` (now `Bytes(32)`, still without payload). Newer types are
     /// appended; `15` is `Bytes(n)` for `n != 32`, followed by `n`.
-    fn discriminant(&self) -> u8 {
-        match self {
-            IrType::Native => 0,
-            IrType::Bytes(32) => 1,
-            IrType::JubjubPoint => 2,
-            IrType::JubjubScalar => 3,
-            IrType::Secp256k1Point => 4,
-            IrType::Secp256k1Base => 5,
-            IrType::Secp256k1Scalar => 6,
-            IrType::Secp256r1Point => 7,
-            IrType::Secp256r1Base => 8,
-            IrType::Secp256r1Scalar => 9,
-            IrType::Curve25519Point => 10,
-            IrType::Curve25519Base => 11,
-            IrType::Curve25519Scalar => 12,
-            // ===== END OF ZKIR 3.0 TYPES =====
-            // These discriminants define the binary layout: new types must be
-            // appended at the end, and existing ones must not be renumbered.
-            IrType::Bool => 13,
-            IrType::Byte => 14,
-            IrType::Bytes(_) => 15,
-        }
-    }
+    fn discriminant(&self) -> u8 { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serializable for IrType {
-    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> {
-        Serializable::serialize(&self.discriminant(), writer)?;
-        match self {
-            IrType::Bytes(n) if *n != 32 => Serializable::serialize(n, writer),
-            _ => Ok(()),
-        }
-    }
+    fn serialize(&self, writer: &mut impl std::io::Write) -> std::io::Result<()> { unreachable!() 
 
-    fn serialized_size(&self) -> usize {
-        1 + match self {
-            IrType::Bytes(n) if *n != 32 => n.serialized_size(),
-            _ => 0,
-        }
-    }
+
+
+
+
+}
+
+    fn serialized_size(&self) -> usize { unreachable!() 
+
+
+
+
+}
 }
 
 impl Deserializable for IrType {
@@ -301,13 +301,13 @@ impl Deserializable for IrType {
 }
 
 impl Tagged for IrType {
-    fn tag() -> std::borrow::Cow<'static, str> {
-        std::borrow::Cow::Borrowed("ir-type[v1]")
-    }
+    fn tag() -> std::borrow::Cow<'static, str> { unreachable!() 
 
-    fn tag_unique_factor() -> String {
-        format!("[{}(),(),({})]", "(),".repeat(13), u32::tag())
-    }
+}
+
+    fn tag_unique_factor() -> String { unreachable!() 
+
+}
 }
 
 /// Written by hand rather than derived because [`IrType::Bytes`] carries an

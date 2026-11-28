@@ -55,46 +55,46 @@ mod tests;
 async fn send_in_chunks(
 	existing_statements: Vec<Vec<u8>>,
 	subscription_sender: async_channel::Sender<StatementEvent>,
-) {
-	let mut iter = existing_statements.into_iter().peekable();
-	loop {
-		let mut chunk = Vec::<Bytes>::new();
-		let mut chunk_json_size = 0usize;
-		while let Some(statement) = iter.peek() {
-			// Each SCALE-encoded byte becomes 2 hex chars in the JSON response
-			let json_size_estimate = statement.len() * 2;
-			// If a single statement exceeds the max chunk size, skip it but continue sending the
-			// rest of the statements. This would never happen in practice because the statement
-			// store should reject statements that are too large, but we add this check to be safe.
-			if json_size_estimate > MAX_CHUNK_BYTES_LIMIT {
-				iter.next();
-				continue;
-			}
-			if chunk_json_size + json_size_estimate > MAX_CHUNK_BYTES_LIMIT {
-				break;
-			}
-			let Some(statement) = iter.next() else { break };
-			chunk_json_size += json_size_estimate;
-			chunk.push(statement.into());
-		}
-		if chunk.is_empty() {
-			break;
-		}
-		let remaining = iter.len();
-		if let Err(e) = subscription_sender
-			.send(StatementEvent::NewStatements {
-				statements: chunk,
-				remaining: Some(remaining as u32),
-			})
-			.await
-		{
-			log::warn!(
-				target: LOG_TARGET,
-				"Failed to send existing statement in subscription: {:?}", e
-			);
-			break;
-		}
-	}
+) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Trait alias for statement store API required by the RPC.
@@ -114,9 +114,9 @@ pub struct StatementStore {
 
 impl StatementStore {
 	/// Create new instance of Offchain API.
-	pub fn new(store: Arc<dyn StatementStoreApi>, executor: SubscriptionTaskExecutor) -> Self {
-		StatementStore { store, executor }
-	}
+	pub fn new(store: Arc<dyn StatementStoreApi>, executor: SubscriptionTaskExecutor) -> Self { unreachable!() 
+
+}
 }
 
 #[async_trait]

@@ -264,9 +264,9 @@ mod ipv6_global {
 }
 
 impl<T> Transport<T> {
-    pub fn new(transport: T) -> Self {
-        Transport { inner: transport }
-    }
+    pub fn new(transport: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: crate::Transport + Unpin> crate::Transport for Transport<T> {
@@ -279,45 +279,45 @@ impl<T: crate::Transport + Unpin> crate::Transport for Transport<T> {
         &mut self,
         id: ListenerId,
         addr: Multiaddr,
-    ) -> Result<(), TransportError<Self::Error>> {
-        self.inner.listen_on(id, addr)
-    }
+    ) -> Result<(), TransportError<Self::Error>> { unreachable!() 
 
-    fn remove_listener(&mut self, id: ListenerId) -> bool {
-        self.inner.remove_listener(id)
-    }
+}
+
+    fn remove_listener(&mut self, id: ListenerId) -> bool { unreachable!() 
+
+}
 
     fn dial(
         &mut self,
         addr: Multiaddr,
         opts: DialOpts,
-    ) -> Result<Self::Dial, TransportError<Self::Error>> {
-        match addr.iter().next() {
-            Some(Protocol::Ip4(a)) => {
-                if !ipv4_global::is_global(a) {
-                    tracing::debug!(ip=%a, "Not dialing non global IP address");
-                    return Err(TransportError::MultiaddrNotSupported(addr));
-                }
-                self.inner.dial(addr, opts)
-            }
-            Some(Protocol::Ip6(a)) => {
-                if !ipv6_global::is_global(a) {
-                    tracing::debug!(ip=%a, "Not dialing non global IP address");
-                    return Err(TransportError::MultiaddrNotSupported(addr));
-                }
-                self.inner.dial(addr, opts)
-            }
-            _ => {
-                tracing::debug!(address=%addr, "Not dialing unsupported Multiaddress");
-                Err(TransportError::MultiaddrNotSupported(addr))
-            }
-        }
-    }
+    ) -> Result<Self::Dial, TransportError<Self::Error>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn poll(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
-    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> {
-        Pin::new(&mut self.inner).poll(cx)
-    }
+    ) -> Poll<TransportEvent<Self::ListenerUpgrade, Self::Error>> { unreachable!() 
+
+}
 }

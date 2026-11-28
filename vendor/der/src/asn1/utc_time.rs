@@ -42,52 +42,52 @@ impl UtcTime {
     ///
     /// # Errors
     /// Returns [`Error`] in the event `datetime` has a year that exceeds [`UtcTime::MAX_YEAR`].
-    pub fn from_date_time(datetime: DateTime) -> Result<Self> {
-        if datetime.year() <= UtcTime::MAX_YEAR {
-            Ok(Self(datetime))
-        } else {
-            Err(Self::TAG.value_error().into())
-        }
-    }
+    pub fn from_date_time(datetime: DateTime) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Convert this [`UtcTime`] into a [`DateTime`].
     #[must_use]
-    pub fn to_date_time(&self) -> DateTime {
-        self.0
-    }
+    pub fn to_date_time(&self) -> DateTime { unreachable!() 
+
+}
 
     /// Create a new [`UtcTime`] given a [`Duration`] since `UNIX_EPOCH`
     /// (a.k.a. "Unix time")
     ///
     /// # Errors
     /// If [`DateTime`] couldn't be created from `unix_duration` successfully.
-    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> {
-        DateTime::from_unix_duration(unix_duration)?.try_into()
-    }
+    pub fn from_unix_duration(unix_duration: Duration) -> Result<Self> { unreachable!() 
+
+}
 
     /// Get the duration of this timestamp since `UNIX_EPOCH`.
     #[must_use]
-    pub fn to_unix_duration(&self) -> Duration {
-        self.0.unix_duration()
-    }
+    pub fn to_unix_duration(&self) -> Duration { unreachable!() 
+
+}
 
     /// Instantiate from [`SystemTime`].
     ///
     /// # Errors
     /// If a time conversion error occurred.
     #[cfg(feature = "std")]
-    pub fn from_system_time(time: SystemTime) -> Result<Self> {
-        DateTime::try_from(time)
-            .map_err(|_| Self::TAG.value_error())?
-            .try_into()
-    }
+    pub fn from_system_time(time: SystemTime) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Convert to [`SystemTime`].
     #[cfg(feature = "std")]
     #[must_use]
-    pub fn to_system_time(&self) -> SystemTime {
-        self.0.to_system_time()
-    }
+    pub fn to_system_time(&self) -> SystemTime { unreachable!() 
+
+}
 }
 
 impl_any_conversions!(UtcTime);
@@ -95,77 +95,77 @@ impl_any_conversions!(UtcTime);
 impl<'a> DecodeValue<'a> for UtcTime {
     type Error = Error;
 
-    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> {
-        if Self::LENGTH != usize::try_from(header.length())? {
-            return Err(reader.error(Self::TAG.value_error()));
-        }
+    fn decode_value<R: Reader<'a>>(reader: &mut R, header: Header) -> Result<Self> { unreachable!() 
 
-        let mut bytes = [0u8; Self::LENGTH];
-        reader.read_into(&mut bytes)?;
 
-        match bytes {
-            // RFC 5280 requires mandatory seconds and Z-normalized time zone
-            [
-                year1,
-                year2,
-                mon1,
-                mon2,
-                day1,
-                day2,
-                hour1,
-                hour2,
-                min1,
-                min2,
-                sec1,
-                sec2,
-                b'Z',
-            ] => {
-                let year = u16::from(datetime::decode_decimal(Self::TAG, year1, year2)?);
-                let month = datetime::decode_decimal(Self::TAG, mon1, mon2)?;
-                let day = datetime::decode_decimal(Self::TAG, day1, day2)?;
-                let hour = datetime::decode_decimal(Self::TAG, hour1, hour2)?;
-                let minute = datetime::decode_decimal(Self::TAG, min1, min2)?;
-                let second = datetime::decode_decimal(Self::TAG, sec1, sec2)?;
 
-                // RFC 5280 rules for interpreting the year
-                let year = if year >= 50 {
-                    year.checked_add(1900)
-                } else {
-                    year.checked_add(2000)
-                }
-                .ok_or(ErrorKind::DateTime)?;
 
-                DateTime::new(year, month, day, hour, minute, second)
-                    .map_err(|_| reader.error(Self::TAG.value_error()))
-                    .and_then(|dt| Self::from_unix_duration(dt.unix_duration()))
-            }
-            _ => Err(reader.error(Self::TAG.value_error())),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl EncodeValue for UtcTime {
-    fn value_len(&self) -> Result<Length> {
-        Self::LENGTH.try_into()
-    }
+    fn value_len(&self) -> Result<Length> { unreachable!() 
 
-    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> {
-        let year = match self.0.year() {
-            y @ 1950..=1999 => y.checked_sub(1900),
-            y @ 2000..=2049 => y.checked_sub(2000),
-            _ => return Err(Self::TAG.value_error().into()),
-        }
-        .and_then(|y| u8::try_from(y).ok())
-        .ok_or(ErrorKind::DateTime)?;
+}
 
-        datetime::encode_decimal(writer, Self::TAG, year)?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.month())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.day())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.hour())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.minutes())?;
-        datetime::encode_decimal(writer, Self::TAG, self.0.seconds())?;
-        writer.write_byte(b'Z')
-    }
+    fn encode_value(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FixedTag for UtcTime {
@@ -176,63 +176,63 @@ impl FixedTag for UtcTime {
 /// encodings), which differs from [`Ord`] (chronological) across 2000: `000101000000Z`
 /// (2000) sorts before `991231235959Z` (1999).
 impl ValueOrd for UtcTime {
-    fn value_cmp(&self, other: &Self) -> Result<Ordering> {
-        // Every field is encoded as two decimal digits, so comparing the fields in order is
-        // comparing the encodings.
-        let fields = |t: &Self| {
-            let dt = &t.0;
-            (
-                dt.year() % 100,
-                dt.month(),
-                dt.day(),
-                dt.hour(),
-                dt.minutes(),
-                dt.seconds(),
-            )
-        };
-        Ok(fields(self).cmp(&fields(other)))
-    }
+    fn value_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<&UtcTime> for UtcTime {
-    fn from(value: &UtcTime) -> UtcTime {
-        *value
-    }
+    fn from(value: &UtcTime) -> UtcTime { unreachable!() 
+
+}
 }
 
 impl From<UtcTime> for DateTime {
-    fn from(utc_time: UtcTime) -> DateTime {
-        utc_time.0
-    }
+    fn from(utc_time: UtcTime) -> DateTime { unreachable!() 
+
+}
 }
 
 impl From<&UtcTime> for DateTime {
-    fn from(utc_time: &UtcTime) -> DateTime {
-        utc_time.0
-    }
+    fn from(utc_time: &UtcTime) -> DateTime { unreachable!() 
+
+}
 }
 
 impl TryFrom<DateTime> for UtcTime {
     type Error = Error;
 
-    fn try_from(datetime: DateTime) -> Result<Self> {
-        Self::from_date_time(datetime)
-    }
+    fn try_from(datetime: DateTime) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl TryFrom<&DateTime> for UtcTime {
     type Error = Error;
 
-    fn try_from(datetime: &DateTime) -> Result<Self> {
-        Self::from_date_time(*datetime)
-    }
+    fn try_from(datetime: &DateTime) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<UtcTime> for SystemTime {
-    fn from(utc_time: UtcTime) -> SystemTime {
-        utc_time.to_system_time()
-    }
+    fn from(utc_time: UtcTime) -> SystemTime { unreachable!() 
+
+}
 }
 
 // Implement by hand because the derive would create invalid values.
@@ -242,32 +242,32 @@ impl From<UtcTime> for SystemTime {
 #[cfg(feature = "arbitrary")]
 #[allow(clippy::unwrap_in_result)]
 impl<'a> arbitrary::Arbitrary<'a> for UtcTime {
-    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> {
-        const MIN_YEAR: u16 = 1970;
-        const VALID_YEAR_COUNT: u16 = UtcTime::MAX_YEAR - MIN_YEAR + 1;
-        const AVERAGE_SECONDS_IN_YEAR: u64 = 31_556_952;
+    fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> arbitrary::Result<Self> { unreachable!() 
 
-        let datetime = DateTime::arbitrary(u)?;
-        let year = datetime.year();
-        let duration = datetime.unix_duration();
 
-        // Clamp the year into a valid range to not throw away too much input
-        let valid_year = (year.saturating_sub(MIN_YEAR))
-            .rem_euclid(VALID_YEAR_COUNT)
-            .saturating_add(MIN_YEAR);
-        let year_to_remove = year.saturating_sub(valid_year);
-        let valid_duration = duration
-            - Duration::from_secs(
-                u64::from(year_to_remove).saturating_mul(AVERAGE_SECONDS_IN_YEAR),
-            );
 
-        Self::from_date_time(DateTime::from_unix_duration(valid_duration).expect("supported range"))
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
 
-    fn size_hint(depth: usize) -> (usize, Option<usize>) {
-        DateTime::size_hint(depth)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn size_hint(depth: usize) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -40,12 +40,12 @@ impl Value {
         self
     }
 
-    pub fn add_assets(&mut self, assets: &[Asset]) -> &mut Self {
-        for asset in assets {
-            self.add_asset(&asset.unit(), asset.quantity().parse::<u64>().unwrap());
-        }
-        self
-    }
+    pub fn add_assets(&mut self, assets: &[Asset]) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     pub fn merge(&mut self, other: &Value) -> &mut Self {
         for (key, value) in other.0.clone() {
@@ -65,12 +65,12 @@ impl Value {
         self
     }
 
-    pub fn negate_assets(&mut self, other: &[Asset]) -> &mut Self {
-        for asset in other {
-            self.negate_asset(&asset.unit(), asset.quantity().parse::<u64>().unwrap());
-        }
-        self
-    }
+    pub fn negate_assets(&mut self, other: &[Asset]) -> &mut Self { unreachable!() 
+
+
+
+
+}
 
     pub fn negate_value(&mut self, other: &Value) -> &mut Self {
         for (key, value) in other.0.clone() {
@@ -85,13 +85,13 @@ impl Value {
         self
     }
 
-    pub fn to_asset_vec(&self) -> Vec<Asset> {
-        let mut assets = vec![];
-        for (unit, quantity) in &self.0 {
-            assets.push(Asset::new(Value::sanitize_unit(unit), quantity.to_string()));
-        }
-        assets
-    }
+    pub fn to_asset_vec(&self) -> Vec<Asset> { unreachable!() 
+
+
+
+
+
+}
 
     // Accessor
     pub fn get(&self, key: &str) -> u64 {
@@ -102,54 +102,54 @@ impl Value {
         }
     }
 
-    pub fn get_policy_assets(&self, policy_id: &str) -> Vec<Asset> {
-        let mut assets = vec![];
-        for (unit, quantity) in &self.0 {
-            if unit.starts_with(policy_id) {
-                assets.push(Asset::new(unit.clone(), quantity.to_string()));
-            }
-        }
-        assets
-    }
+    pub fn get_policy_assets(&self, policy_id: &str) -> Vec<Asset> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     pub fn keys(&self) -> Vec<String> {
         self.0.keys().cloned().collect()
     }
 
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     // Comparison function
-    pub fn geq(&self, other: &Value) -> bool {
-        for (key, value) in &other.0 {
-            if self
-                .0
-                .get(&Value::sanitize_unit(key))
-                .is_some_and(|v| v < value)
-            {
-                return false;
-            }
-        }
-        true
-    }
+    pub fn geq(&self, other: &Value) -> bool { unreachable!() 
 
-    pub fn leq(&self, other: &Value) -> bool {
-        for (key, value) in &other.0 {
-            if self
-                .0
-                .get(&Value::sanitize_unit(key))
-                .is_some_and(|v| v > value)
-            {
-                return false;
-            }
-        }
-        true
-    }
 
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
+
+
+
+
+
+
+
+
+}
+
+    pub fn leq(&self, other: &Value) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     pub fn sanitize_unit(unit: &str) -> String {
         if unit.is_empty() {
@@ -161,42 +161,42 @@ impl Value {
 }
 
 impl PlutusDataJson for Value {
-    fn to_json(&self) -> serde_json::Value {
-        let mut value_map: BTreeMap<String, BTreeMap<String, u64>> = BTreeMap::new();
+    fn to_json(&self) -> serde_json::Value { unreachable!() 
 
-        self.0.iter().for_each(|(unit, quantity)| {
-            let sanitized_name = unit.replace("lovelace", "");
-            let policy = &sanitized_name[..56.min(sanitized_name.len())];
-            let token = &sanitized_name[56.min(sanitized_name.len())..];
 
-            value_map
-                .entry(policy.to_string())
-                .or_insert_with(BTreeMap::new)
-                .entry(token.to_string())
-                .and_modify(|q| *q += quantity)
-                .or_insert(*quantity);
-        });
 
-        let json_map = value_map
-            .into_iter() // Keys will already be sorted
-            .map(|(policy, tokens)| {
-                (
-                    ByteString::new(&policy),
-                    tokens
-                        .into_iter() // Token keys will already be sorted
-                        .map(|(token, quantity)| {
-                            (ByteString::new(&token), Int::new(quantity as i128))
-                        })
-                        .collect(),
-                )
-            })
-            .collect::<Map<ByteString, Map<ByteString, Int>>>();
-        json_map.to_json()
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Value {
-    fn default() -> Self {
-        Value::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

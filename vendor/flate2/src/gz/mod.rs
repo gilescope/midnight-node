@@ -34,27 +34,27 @@ pub struct GzHeader {
 
 impl GzHeader {
     /// Returns the `filename` field of this gzip stream's header, if present.
-    pub fn filename(&self) -> Option<&[u8]> {
-        self.filename.as_ref().map(|s| &s[..])
-    }
+    pub fn filename(&self) -> Option<&[u8]> { unreachable!() 
+
+}
 
     /// Returns the `extra` field of this gzip stream's header, if present.
-    pub fn extra(&self) -> Option<&[u8]> {
-        self.extra.as_ref().map(|s| &s[..])
-    }
+    pub fn extra(&self) -> Option<&[u8]> { unreachable!() 
+
+}
 
     /// Returns the `comment` field of this gzip stream's header, if present.
-    pub fn comment(&self) -> Option<&[u8]> {
-        self.comment.as_ref().map(|s| &s[..])
-    }
+    pub fn comment(&self) -> Option<&[u8]> { unreachable!() 
+
+}
 
     /// Returns the `operating_system` field of this gzip stream's header.
     ///
     /// There are predefined values for various operating systems.
     /// 255 means that the value is unknown.
-    pub fn operating_system(&self) -> u8 {
-        self.operating_system
-    }
+    pub fn operating_system(&self) -> u8 { unreachable!() 
+
+}
 
     /// This gives the most recent modification time of the original file being compressed.
     ///
@@ -65,9 +65,9 @@ impl GzHeader {
     /// `mtime` = 0 means no time stamp is available.
     ///
     /// The usage of `mtime` is discouraged because of Year 2038 problem.
-    pub fn mtime(&self) -> u32 {
-        self.mtime
-    }
+    pub fn mtime(&self) -> u32 { unreachable!() 
+
+}
 
     /// Returns the most recent modification time represented by a date-time type.
     /// Returns `None` if the value of the underlying counter is 0,
@@ -76,15 +76,15 @@ impl GzHeader {
     ///
     /// The time is measured as seconds since 00:00:00 GMT, Jan. 1 1970.
     /// See [`mtime`](#method.mtime) for more detail.
-    pub fn mtime_as_datetime(&self) -> Option<time::SystemTime> {
-        if self.mtime == 0 {
-            None
-        } else {
-            let duration = time::Duration::new(u64::from(self.mtime), 0);
-            let datetime = time::UNIX_EPOCH + duration;
-            Some(datetime)
-        }
-    }
+    pub fn mtime_as_datetime(&self) -> Option<time::SystemTime> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[derive(Debug, Default)]
@@ -219,12 +219,12 @@ impl GzHeaderParser {
         }
     }
 
-    fn header(&self) -> Option<&GzHeader> {
-        match self.state {
-            GzHeaderState::Complete => Some(&self.header),
-            _ => None,
-        }
-    }
+    fn header(&self) -> Option<&GzHeader> { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<GzHeaderParser> for GzHeader {
@@ -326,42 +326,42 @@ impl GzBuilder {
     }
 
     /// Configure the `mtime` field in the gzip header.
-    pub fn mtime(mut self, mtime: u32) -> GzBuilder {
-        self.mtime = mtime;
-        self
-    }
+    pub fn mtime(mut self, mtime: u32) -> GzBuilder { unreachable!() 
+
+
+}
 
     /// Configure the `operating_system` field in the gzip header.
-    pub fn operating_system(mut self, os: u8) -> GzBuilder {
-        self.operating_system = Some(os);
-        self
-    }
+    pub fn operating_system(mut self, os: u8) -> GzBuilder { unreachable!() 
+
+
+}
 
     /// Configure the `extra` field in the gzip header.
-    pub fn extra<T: Into<Vec<u8>>>(mut self, extra: T) -> GzBuilder {
-        self.extra = Some(extra.into());
-        self
-    }
+    pub fn extra<T: Into<Vec<u8>>>(mut self, extra: T) -> GzBuilder { unreachable!() 
+
+
+}
 
     /// Configure the `filename` field in the gzip header.
     ///
     /// # Panics
     ///
     /// Panics if the `filename` slice contains a zero.
-    pub fn filename<T: Into<Vec<u8>>>(mut self, filename: T) -> GzBuilder {
-        self.filename = Some(CString::new(filename.into()).unwrap());
-        self
-    }
+    pub fn filename<T: Into<Vec<u8>>>(mut self, filename: T) -> GzBuilder { unreachable!() 
+
+
+}
 
     /// Configure the `comment` field in the gzip header.
     ///
     /// # Panics
     ///
     /// Panics if the `comment` slice contains a zero.
-    pub fn comment<T: Into<Vec<u8>>>(mut self, comment: T) -> GzBuilder {
-        self.comment = Some(CString::new(comment.into()).unwrap());
-        self
-    }
+    pub fn comment<T: Into<Vec<u8>>>(mut self, comment: T) -> GzBuilder { unreachable!() 
+
+
+}
 
     /// Consume this builder, creating a writer encoder in the process.
     ///
@@ -375,9 +375,9 @@ impl GzBuilder {
     ///
     /// Data read from the returned encoder will be the compressed version of
     /// the data read from the given reader.
-    pub fn read<R: Read>(self, r: R, lvl: Compression) -> read::GzEncoder<R> {
-        read::gz_encoder(self.buf_read(BufReader::new(r), lvl))
-    }
+    pub fn read<R: Read>(self, r: R, lvl: Compression) -> read::GzEncoder<R> { unreachable!() 
+
+}
 
     /// Consume this builder, creating a reader encoder in the process.
     ///
@@ -386,9 +386,9 @@ impl GzBuilder {
     pub fn buf_read<R>(self, r: R, lvl: Compression) -> bufread::GzEncoder<R>
     where
         R: BufRead,
-    {
-        bufread::gz_encoder(self.into_header(lvl), r, lvl)
-    }
+    { unreachable!() 
+
+}
 
     fn into_header(self, lvl: Compression) -> Vec<u8> {
         let GzBuilder {

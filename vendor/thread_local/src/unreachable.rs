@@ -26,18 +26,18 @@ pub trait UncheckedResultExt<T, E> {
 }
 
 impl<T> UncheckedOptionExt<T> for Option<T> {
-    unsafe fn unchecked_unwrap(self) -> T {
-        match self {
-            Some(x) => x,
-            None => unreachable_unchecked(),
-        }
-    }
+    unsafe fn unchecked_unwrap(self) -> T { unreachable!() 
 
-    unsafe fn unchecked_unwrap_none(self) {
-        if self.is_some() {
-            unreachable_unchecked()
-        }
-    }
+
+
+
+}
+
+    unsafe fn unchecked_unwrap_none(self) { unreachable!() 
+
+
+
+}
 }
 
 impl<T, E> UncheckedResultExt<T, E> for Result<T, E> {
@@ -48,10 +48,10 @@ impl<T, E> UncheckedResultExt<T, E> for Result<T, E> {
         }
     }
 
-    unsafe fn unchecked_unwrap_err(self) -> E {
-        match self {
-            Ok(_) => unreachable_unchecked(),
-            Err(e) => e,
-        }
-    }
+    unsafe fn unchecked_unwrap_err(self) -> E { unreachable!() 
+
+
+
+
+}
 }

@@ -64,8 +64,8 @@ use std::fmt;
 ///
 /// [`Service`]: https://docs.rs/tower-service/latest/tower_service/trait.Service.html
 /// [`Layer::layer`]: crate::Layer::layer
-pub fn layer_fn<T>(f: T) -> LayerFn<T> {
-    LayerFn { f }
+pub fn layer_fn<T>(f: T) -> LayerFn<T> { unreachable!() 
+
 }
 
 /// A `Layer` implemented by a closure. See the docs for [`layer_fn`] for more details.
@@ -80,17 +80,17 @@ where
 {
     type Service = Out;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        (self.f)(inner)
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 impl<F> fmt::Debug for LayerFn<F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("LayerFn")
-            .field("f", &format_args!("{}", std::any::type_name::<F>()))
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(test)]

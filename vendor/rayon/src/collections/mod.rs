@@ -53,20 +53,20 @@ mod drain_guard {
         C: Default + From<Vec<T>>,
         Vec<T>: From<C>,
     {
-        pub(super) fn new(collection: &'a mut C) -> Self {
-            Self {
-                // Temporarily steal the inner `Vec` so we can drain in place.
-                vec: Vec::from(mem::take(collection)),
-                collection,
-            }
-        }
+        pub(super) fn new(collection: &'a mut C) -> Self { unreachable!() 
+
+
+
+
+
+}
     }
 
     impl<'a, T, C: From<Vec<T>>> Drop for DrainGuard<'a, T, C> {
-        fn drop(&mut self) {
-            // Restore the collection from the `Vec` with its original capacity.
-            *self.collection = C::from(mem::take(&mut self.vec));
-        }
+        fn drop(&mut self) { unreachable!() 
+
+
+}
     }
 
     impl<'a, T, C> ParallelDrainRange<usize> for &'a mut DrainGuard<'_, T, C>
@@ -77,8 +77,8 @@ mod drain_guard {
         type Iter = crate::vec::Drain<'a, T>;
         type Item = T;
 
-        fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter {
-            self.vec.par_drain(range)
-        }
+        fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
+
+}
     }
 }

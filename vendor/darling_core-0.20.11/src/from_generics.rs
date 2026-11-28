@@ -9,9 +9,9 @@ pub trait FromGenerics: Sized {
 }
 
 impl FromGenerics for () {
-    fn from_generics(_generics: &Generics) -> Result<Self> {
-        Ok(())
-    }
+    fn from_generics(_generics: &Generics) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl FromGenerics for Generics {
@@ -21,7 +21,7 @@ impl FromGenerics for Generics {
 }
 
 impl<T: FromGenerics> FromGenerics for Result<T> {
-    fn from_generics(generics: &Generics) -> Result<Self> {
-        Ok(FromGenerics::from_generics(generics))
-    }
+    fn from_generics(generics: &Generics) -> Result<Self> { unreachable!() 
+
+}
 }

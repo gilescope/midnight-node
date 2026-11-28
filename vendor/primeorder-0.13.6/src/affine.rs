@@ -87,9 +87,9 @@ where
         self.x.to_repr()
     }
 
-    fn y_is_odd(&self) -> Choice {
-        self.y.is_odd()
-    }
+    fn y_is_odd(&self) -> Choice { unreachable!() 
+
+}
 }
 
 impl<C> ConditionallySelectable for AffinePoint<C>
@@ -198,36 +198,36 @@ impl<C> From<ProjectivePoint<C>> for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(p: ProjectivePoint<C>) -> AffinePoint<C> {
-        p.to_affine()
-    }
+    fn from(p: ProjectivePoint<C>) -> AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&ProjectivePoint<C>> for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(p: &ProjectivePoint<C>) -> AffinePoint<C> {
-        p.to_affine()
-    }
+    fn from(p: &ProjectivePoint<C>) -> AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<PublicKey<C>> for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(public_key: PublicKey<C>) -> AffinePoint<C> {
-        *public_key.as_affine()
-    }
+    fn from(public_key: PublicKey<C>) -> AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&PublicKey<C>> for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn from(public_key: &PublicKey<C>) -> AffinePoint<C> {
-        AffinePoint::from(*public_key)
-    }
+    fn from(public_key: &PublicKey<C>) -> AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<AffinePoint<C>> for EncodedPoint<C>
@@ -237,9 +237,9 @@ where
     CompressedPoint<C>: Copy,
     <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
 {
-    fn from(affine: AffinePoint<C>) -> EncodedPoint<C> {
-        affine.to_encoded_point(false)
-    }
+    fn from(affine: AffinePoint<C>) -> EncodedPoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> GroupEncoding for AffinePoint<C>
@@ -265,10 +265,10 @@ where
             .and_then(|point| Self::from_encoded_point(&point))
     }
 
-    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> {
-        // No unchecked conversion possible for compressed points
-        Self::from_bytes(bytes)
-    }
+    fn from_bytes_unchecked(bytes: &Self::Repr) -> CtOption<Self> { unreachable!() 
+
+
+}
 
     fn to_bytes(&self) -> Self::Repr {
         let encoded = self.to_encoded_point(true);
@@ -282,9 +282,9 @@ impl<C> PartialEq for AffinePoint<C>
 where
     C: PrimeCurveParams,
 {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<C> PrimeCurveAffine for AffinePoint<C>
@@ -299,21 +299,21 @@ where
     type Curve = ProjectivePoint<C>;
     type Scalar = Scalar<C>;
 
-    fn identity() -> AffinePoint<C> {
-        Self::IDENTITY
-    }
+    fn identity() -> AffinePoint<C> { unreachable!() 
 
-    fn generator() -> AffinePoint<C> {
-        Self::GENERATOR
-    }
+}
 
-    fn is_identity(&self) -> Choice {
-        self.is_identity()
-    }
+    fn generator() -> AffinePoint<C> { unreachable!() 
 
-    fn to_curve(&self) -> ProjectivePoint<C> {
-        ProjectivePoint::from(*self)
-    }
+}
+
+    fn is_identity(&self) -> Choice { unreachable!() 
+
+}
+
+    fn to_curve(&self) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> ToCompactEncodedPoint<C> for AffinePoint<C>
@@ -324,17 +324,17 @@ where
     <UncompressedPointSize<C> as ArrayLength<u8>>::ArrayType: Copy,
 {
     /// Serialize this value as a  SEC1 compact [`EncodedPoint`]
-    fn to_compact_encoded_point(&self) -> CtOption<EncodedPoint<C>> {
-        let point = self.to_compact();
+    fn to_compact_encoded_point(&self) -> CtOption<EncodedPoint<C>> { unreachable!() 
 
-        let mut bytes = CompressedPoint::<C>::default();
-        bytes[0] = sec1::Tag::Compact.into();
-        bytes[1..].copy_from_slice(&point.x.to_repr());
 
-        let encoded = EncodedPoint::<C>::from_bytes(bytes);
-        let is_some = point.y.ct_eq(&self.y);
-        CtOption::new(encoded.unwrap_or_default(), is_some)
-    }
+
+
+
+
+
+
+
+}
 }
 
 impl<C> ToEncodedPoint<C> for AffinePoint<C>
@@ -366,9 +366,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: EncodedPoint<C>) -> Result<AffinePoint<C>> {
-        AffinePoint::try_from(&point)
-    }
+    fn try_from(point: EncodedPoint<C>) -> Result<AffinePoint<C>> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&EncodedPoint<C>> for AffinePoint<C>
@@ -380,9 +380,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(point: &EncodedPoint<C>) -> Result<AffinePoint<C>> {
-        Option::from(AffinePoint::<C>::from_encoded_point(point)).ok_or(Error)
-    }
+    fn try_from(point: &EncodedPoint<C>) -> Result<AffinePoint<C>> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<AffinePoint<C>> for PublicKey<C>
@@ -391,9 +391,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(affine_point: AffinePoint<C>) -> Result<PublicKey<C>> {
-        PublicKey::from_affine(affine_point)
-    }
+    fn try_from(affine_point: AffinePoint<C>) -> Result<PublicKey<C>> { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&AffinePoint<C>> for PublicKey<C>
@@ -402,9 +402,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(affine_point: &AffinePoint<C>) -> Result<PublicKey<C>> {
-        PublicKey::<C>::try_from(*affine_point)
-    }
+    fn try_from(affine_point: &AffinePoint<C>) -> Result<PublicKey<C>> { unreachable!() 
+
+}
 }
 
 //
@@ -419,9 +419,9 @@ where
 {
     type Output = ProjectivePoint<C>;
 
-    fn mul(self, scalar: S) -> ProjectivePoint<C> {
-        ProjectivePoint::<C>::from(self) * scalar
-    }
+    fn mul(self, scalar: S) -> ProjectivePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Neg for AffinePoint<C>
@@ -445,9 +445,9 @@ where
 {
     type Output = AffinePoint<C>;
 
-    fn neg(self) -> AffinePoint<C> {
-        -(*self)
-    }
+    fn neg(self) -> AffinePoint<C> { unreachable!() 
+
+}
 }
 
 //
@@ -465,9 +465,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.to_encoded_point(true).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -481,9 +481,9 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        EncodedPoint::<C>::deserialize(deserializer)?
-            .try_into()
-            .map_err(de::Error::custom)
-    }
+    { unreachable!() 
+
+
+
+}
 }

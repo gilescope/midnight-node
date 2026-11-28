@@ -27,9 +27,9 @@ pub struct Key(Bytes);
 
 impl Key {
 	/// Creates a new key from the bytes of the input.
-	pub fn new<K: AsRef<[u8]>>(key: &K) -> Self {
-		Key(Bytes::copy_from_slice(key.as_ref()))
-	}
+	pub fn new<K: AsRef<[u8]>>(key: &K) -> Self { unreachable!() 
+
+}
 
 	/// Copies the bytes of the key into a new vector.
 	pub fn to_vec(&self) -> Vec<u8> {
@@ -38,9 +38,9 @@ impl Key {
 }
 
 impl AsRef<[u8]> for Key {
-	fn as_ref(&self) -> &[u8] {
-		&self.0[..]
-	}
+	fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl From<Vec<u8>> for Key {
@@ -50,9 +50,9 @@ impl From<Vec<u8>> for Key {
 }
 
 impl From<Multihash> for Key {
-	fn from(m: Multihash) -> Key {
-		Key::from(m.to_bytes())
-	}
+	fn from(m: Multihash) -> Key { unreachable!() 
+
+}
 }
 
 
@@ -84,14 +84,14 @@ pub struct Record {
 
 impl Record {
 	/// Creates a new record for insertion into the DHT.
-	pub fn new(key: Key, value: Vec<u8>) -> Self {
-		Record { key, value, publisher: None, expires: None }
-	}
+	pub fn new(key: Key, value: Vec<u8>) -> Self { unreachable!() 
+
+}
 
 	/// Checks whether the record is expired w.r.t. the given `Instant`.
-	pub fn is_expired(&self, now: Instant) -> bool {
-		self.expires.is_some_and(|t| now >= t)
-	}
+	pub fn is_expired(&self, now: Instant) -> bool { unreachable!() 
+
+}
 }
 
 impl From<libp2p_kad::Record> for Record {
@@ -144,23 +144,23 @@ pub struct SigningError {
 /// An error during encoding of key material.
 #[allow(dead_code)]
 impl SigningError {
-	pub(crate) fn new<S: ToString>(msg: S) -> Self {
-		Self { msg: msg.to_string(), source: None }
-	}
+	pub(crate) fn new<S: ToString>(msg: S) -> Self { unreachable!() 
 
-	pub(crate) fn source(self, source: impl Error + Send + Sync + 'static) -> Self {
-		Self { source: Some(Box::new(source)), ..self }
-	}
+}
+
+	pub(crate) fn source(self, source: impl Error + Send + Sync + 'static) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for SigningError {
-	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-		write!(f, "Key signing error: {}", self.msg)
-	}
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for SigningError {
-	fn source(&self) -> Option<&(dyn Error + 'static)> {
-		self.source.as_ref().map(|s| &**s as &dyn Error)
-	}
+	fn source(&self) -> Option<&(dyn Error + 'static)> { unreachable!() 
+
+}
 }

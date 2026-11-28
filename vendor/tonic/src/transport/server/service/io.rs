@@ -15,9 +15,9 @@ pub(crate) struct ConnectInfoLayer<T> {
 }
 
 impl<T> ConnectInfoLayer<T> {
-    pub(crate) fn new(connect_info: T) -> Self {
-        Self { connect_info }
-    }
+    pub(crate) fn new(connect_info: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<S, T> Layer<S> for ConnectInfoLayer<T>
@@ -26,9 +26,9 @@ where
 {
     type Service = ConnectInfo<S, T>;
 
-    fn layer(&self, inner: S) -> Self::Service {
-        ConnectInfo::new(inner, self.connect_info.clone())
-    }
+    fn layer(&self, inner: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -38,12 +38,12 @@ pub(crate) struct ConnectInfo<S, T> {
 }
 
 impl<S, T> ConnectInfo<S, T> {
-    fn new(inner: S, connect_info: T) -> Self {
-        Self {
-            inner,
-            connect_info,
-        }
-    }
+    fn new(inner: S, connect_info: T) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<S, IO, ReqBody> Service<http::Request<ReqBody>> for ConnectInfo<S, ServerIoConnectInfo<IO>>
@@ -55,23 +55,23 @@ where
     type Error = S::Error;
     type Future = S::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, mut req: http::Request<ReqBody>) -> Self::Future {
-        match self.connect_info.clone() {
-            ServerIoConnectInfo::Io(inner) => {
-                req.extensions_mut().insert(inner);
-            }
-            #[cfg(feature = "_tls-any")]
-            ServerIoConnectInfo::TlsIo(inner) => {
-                req.extensions_mut().insert(inner.get_ref().clone());
-                req.extensions_mut().insert(inner);
-            }
-        }
-        self.inner.call(req)
-    }
+}
+
+    fn call(&mut self, mut req: http::Request<ReqBody>) -> Self::Future { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 pub(crate) enum ServerIo<IO> {
@@ -87,35 +87,35 @@ pub(crate) enum ServerIoConnectInfo<IO: Connected> {
 }
 
 impl<IO: Connected> Clone for ServerIoConnectInfo<IO> {
-    fn clone(&self) -> Self {
-        match self {
-            Self::Io(io) => Self::Io(io.clone()),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Self::TlsIo(io.clone()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<IO> ServerIo<IO> {
-    pub(in crate::transport) fn new_io(io: IO) -> Self {
-        Self::Io(io)
-    }
+    pub(in crate::transport) fn new_io(io: IO) -> Self { unreachable!() 
+
+}
 
     #[cfg(feature = "_tls-any")]
-    pub(in crate::transport) fn new_tls_io(io: TlsStream<IO>) -> Self {
-        Self::TlsIo(Box::new(io))
-    }
+    pub(in crate::transport) fn new_tls_io(io: TlsStream<IO>) -> Self { unreachable!() 
+
+}
 
     pub(in crate::transport) fn connect_info(&self) -> ServerIoConnectInfo<IO>
     where
         IO: Connected,
-    {
-        match self {
-            Self::Io(io) => ServerIoConnectInfo::Io(io.connect_info()),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => ServerIoConnectInfo::TlsIo(io.connect_info()),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<IO> AsyncRead for ServerIo<IO>
@@ -126,13 +126,13 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        match &mut *self {
-            Self::Io(io) => Pin::new(io).poll_read(cx, buf),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Pin::new(io).poll_read(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<IO> AsyncWrite for ServerIo<IO>
@@ -143,47 +143,47 @@ where
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         buf: &[u8],
-    ) -> Poll<io::Result<usize>> {
-        match &mut *self {
-            Self::Io(io) => Pin::new(io).poll_write(cx, buf),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Pin::new(io).poll_write(cx, buf),
-        }
-    }
+    ) -> Poll<io::Result<usize>> { unreachable!() 
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match &mut *self {
-            Self::Io(io) => Pin::new(io).poll_flush(cx),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Pin::new(io).poll_flush(cx),
-        }
-    }
 
-    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        match &mut *self {
-            Self::Io(io) => Pin::new(io).poll_shutdown(cx),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Pin::new(io).poll_shutdown(cx),
-        }
-    }
+
+
+
+}
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+}
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> { unreachable!() 
+
+
+
+
+
+}
 
     fn poll_write_vectored(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bufs: &[IoSlice<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        match &mut *self {
-            Self::Io(io) => Pin::new(io).poll_write_vectored(cx, bufs),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => Pin::new(io).poll_write_vectored(cx, bufs),
-        }
-    }
+    ) -> Poll<Result<usize, io::Error>> { unreachable!() 
 
-    fn is_write_vectored(&self) -> bool {
-        match self {
-            Self::Io(io) => io.is_write_vectored(),
-            #[cfg(feature = "_tls-any")]
-            Self::TlsIo(io) => io.is_write_vectored(),
-        }
-    }
+
+
+
+
+}
+
+    fn is_write_vectored(&self) -> bool { unreachable!() 
+
+
+
+
+
+}
 }

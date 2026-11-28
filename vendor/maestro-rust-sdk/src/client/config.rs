@@ -11,11 +11,11 @@ pub struct Config {
 }
 
 impl Config {
-    pub fn get_config() -> Config {
-        Config {
-            client: ClientConfig {
-                version: "v1".to_string(),
-            },
-        }
-    }
+    pub fn get_config() -> Config { unreachable!() 
+
+
+
+
+
+}
 }

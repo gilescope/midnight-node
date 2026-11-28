@@ -97,85 +97,85 @@ impl_write_num!(usize, isize, test_usize);
 
 impl Writeable for str {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        sink.write_str(self)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        LengthHint::exact(self.len())
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_borrow(&self) -> Option<&str> {
-        Some(self)
-    }
+    fn writeable_borrow(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
 impl Writeable for String {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        sink.write_str(self)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        LengthHint::exact(self.len())
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_borrow(&self) -> Option<&str> {
-        Some(self)
-    }
+    fn writeable_borrow(&self) -> Option<&str> { unreachable!() 
+
+}
 }
 
 impl Writeable for char {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        sink.write_char(*self)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        LengthHint::exact(self.len_utf8())
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn write_to_string(&self) -> Cow<'_, str> {
-        let mut s = String::with_capacity(self.len_utf8());
-        s.push(*self);
-        Cow::Owned(s)
-    }
+    fn write_to_string(&self) -> Cow<'_, str> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Writeable + ?Sized> Writeable for &T {
     #[inline]
-    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        (*self).write_to(sink)
-    }
+    fn write_to<W: fmt::Write + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn write_to_parts<W: PartsWrite + ?Sized>(&self, sink: &mut W) -> fmt::Result {
-        (*self).write_to_parts(sink)
-    }
+    fn write_to_parts<W: PartsWrite + ?Sized>(&self, sink: &mut W) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> LengthHint {
-        (*self).writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> LengthHint { unreachable!() 
+
+}
 
     #[inline]
-    fn writeable_borrow(&self) -> Option<&str> {
-        (*self).writeable_borrow()
-    }
+    fn writeable_borrow(&self) -> Option<&str> { unreachable!() 
+
+}
 
     #[inline]
     #[cfg(feature = "alloc")]
-    fn write_to_string(&self) -> Cow<'_, str> {
-        (*self).write_to_string()
-    }
+    fn write_to_string(&self) -> Cow<'_, str> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]

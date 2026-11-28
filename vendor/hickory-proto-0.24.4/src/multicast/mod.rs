@@ -46,27 +46,27 @@ pub enum MdnsQueryType {
 
 impl MdnsQueryType {
     /// This will be sending packets, i.e. a standard UDP socket will be created
-    pub fn sender(self) -> bool {
-        match self {
-            Self::Passive => false,
-            Self::OneShot | Self::OneShotJoin => true,
-            Self::Continuous => true,
-        }
-    }
+    pub fn sender(self) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns true if this process can bind to *:5353
-    pub fn bind_on_5353(self) -> bool {
-        match self {
-            Self::OneShot | Self::OneShotJoin | Self::Passive => false,
-            Self::Continuous => true,
-        }
-    }
+    pub fn bind_on_5353(self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns true if this mDNS client should join, listen, on the multicast address
-    pub fn join_multicast(self) -> bool {
-        match self {
-            Self::OneShot => false,
-            Self::Continuous | Self::OneShotJoin | Self::Passive => true,
-        }
-    }
+    pub fn join_multicast(self) -> bool { unreachable!() 
+
+
+
+
+}
 }

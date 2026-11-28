@@ -37,29 +37,29 @@ pub trait CodeSink {
 
 /// Provide a convenient implementation for testing.
 impl CodeSink for Vec<u8> {
-    fn put1(&mut self, v: u8) {
-        self.extend_from_slice(&[v]);
-    }
+    fn put1(&mut self, v: u8) { unreachable!() 
 
-    fn put2(&mut self, v: u16) {
-        self.extend_from_slice(&v.to_le_bytes());
-    }
+}
 
-    fn put4(&mut self, v: u32) {
-        self.extend_from_slice(&v.to_le_bytes());
-    }
+    fn put2(&mut self, v: u16) { unreachable!() 
 
-    fn put8(&mut self, v: u64) {
-        self.extend_from_slice(&v.to_le_bytes());
-    }
+}
+
+    fn put4(&mut self, v: u32) { unreachable!() 
+
+}
+
+    fn put8(&mut self, v: u64) { unreachable!() 
+
+}
 
     fn add_trap(&mut self, _: TrapCode) {}
 
     fn use_target(&mut self, _: DeferredTarget) {}
 
-    fn known_offset(&self, offset: KnownOffset) -> i32 {
-        panic!("unknown offset {offset:?}")
-    }
+    fn known_offset(&self, offset: KnownOffset) -> i32 { unreachable!() 
+
+}
 }
 
 /// Wrap [`CodeSink`]-specific labels.
@@ -124,22 +124,22 @@ pub trait AsReg: Copy + Clone + std::fmt::Debug + PartialEq {
     fn enc(&self) -> u8;
 
     /// Return the register name.
-    fn to_string(&self, size: Option<gpr::Size>) -> String {
-        match size {
-            Some(size) => gpr::enc::to_string(self.enc(), size).into(),
-            None => xmm::enc::to_string(self.enc()).into(),
-        }
-    }
+    fn to_string(&self, size: Option<gpr::Size>) -> String { unreachable!() 
+
+
+
+
+}
 }
 
 /// Provide a convenient implementation for testing.
 impl AsReg for u8 {
-    fn new(enc: u8) -> Self {
-        enc
-    }
-    fn enc(&self) -> u8 {
-        *self
-    }
+    fn new(enc: u8) -> Self { unreachable!() 
+
+}
+    fn enc(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// Describe a visitor for the register operands of an instruction.

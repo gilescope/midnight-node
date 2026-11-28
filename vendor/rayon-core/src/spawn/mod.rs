@@ -58,9 +58,9 @@ use std::sync::Arc;
 pub fn spawn<F>(func: F)
 where
     F: FnOnce() + Send + 'static,
-{
-    // We assert that current registry has not terminated.
-    unsafe { spawn_in(func, &Registry::current()) }
+{ unreachable!() 
+
+
 }
 
 /// Spawns an asynchronous job in `registry.`
@@ -69,34 +69,34 @@ where
 pub(super) unsafe fn spawn_in<F>(func: F, registry: &Arc<Registry>)
 where
     F: FnOnce() + Send + 'static,
-{
-    // We assert that this does not hold any references (we know
-    // this because of the `'static` bound in the interface);
-    // moreover, we assert that the code below is not supposed to
-    // be able to panic, and hence the data won't leak but will be
-    // enqueued into some deque for later execution.
-    let abort_guard = unwind::AbortIfPanic; // just in case we are wrong, and code CAN panic
-    let job_ref = spawn_job(func, registry);
-    registry.inject_or_push(job_ref);
-    mem::forget(abort_guard);
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 unsafe fn spawn_job<F>(func: F, registry: &Arc<Registry>) -> JobRef
 where
     F: FnOnce() + Send + 'static,
-{
-    // Ensure that registry cannot terminate until this job has
-    // executed. This ref is decremented at the (*) below.
-    registry.increment_terminate_count();
+{ unreachable!() 
 
-    HeapJob::new({
-        let registry = Arc::clone(registry);
-        move || {
-            registry.catch_unwind(func);
-            registry.terminate(); // (*) permit registry to terminate now
-        }
-    })
-    .into_static_job_ref()
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Fires off a task into the Rayon thread pool in the "static" or
@@ -130,9 +130,9 @@ where
 pub fn spawn_fifo<F>(func: F)
 where
     F: FnOnce() + Send + 'static,
-{
-    // We assert that current registry has not terminated.
-    unsafe { spawn_fifo_in(func, &Registry::current()) }
+{ unreachable!() 
+
+
 }
 
 /// Spawns an asynchronous FIFO job in `registry.`
@@ -141,22 +141,22 @@ where
 pub(super) unsafe fn spawn_fifo_in<F>(func: F, registry: &Arc<Registry>)
 where
     F: FnOnce() + Send + 'static,
-{
-    // We assert that this does not hold any references (we know
-    // this because of the `'static` bound in the interface);
-    // moreover, we assert that the code below is not supposed to
-    // be able to panic, and hence the data won't leak but will be
-    // enqueued into some deque for later execution.
-    let abort_guard = unwind::AbortIfPanic; // just in case we are wrong, and code CAN panic
-    let job_ref = spawn_job(func, registry);
+{ unreachable!() 
 
-    // If we're in the pool, use our thread's private fifo for this thread to execute
-    // in a locally-FIFO order.  Otherwise, just use the pool's global injector.
-    match registry.current_thread() {
-        Some(worker) => worker.push_fifo(job_ref),
-        None => registry.inject(job_ref),
-    }
-    mem::forget(abort_guard);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

@@ -88,9 +88,9 @@ impl<'a> Input<'a> {
 
 impl<'a> From<&'a [u8]> for Input<'a> {
     #[inline]
-    fn from(value: &'a [u8]) -> Self {
-        no_panic::Slice::new(value).into()
-    }
+    fn from(value: &'a [u8]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<no_panic::Slice<'a>> for Input<'a> {

@@ -577,31 +577,31 @@ async fn answer_requests<B: BlockT, C>(
 	epoch_changes: SharedEpochChanges<B, Epoch>,
 ) where
 	C: HeaderBackend<B> + HeaderMetadata<B, Error = ClientError>,
-{
-	while let Some(request) = request_rx.next().await {
-		match request {
-			BabeRequest::EpochData(response) => {
-				let _ = response.send(epoch_changes.shared_data().clone());
-			},
-			BabeRequest::EpochDataForChildOf(parent_hash, parent_number, slot, response) => {
-				let lookup = || {
-					let epoch_changes = epoch_changes.shared_data();
-					epoch_changes
-						.epoch_data_for_child_of(
-							descendent_query(&*client),
-							&parent_hash,
-							parent_number,
-							slot,
-							|slot| Epoch::genesis(&config, slot),
-						)
-						.map_err(|e| Error::<B>::ForkTree(Box::new(e)))?
-						.ok_or(Error::<B>::FetchEpoch(parent_hash))
-				};
+{ unreachable!() 
 
-				let _ = response.send(lookup());
-			},
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Requests to the BABE service.
@@ -619,26 +619,26 @@ enum BabeRequest<B: BlockT> {
 pub struct BabeWorkerHandle<B: BlockT>(Sender<BabeRequest<B>>);
 
 impl<B: BlockT> BabeWorkerHandle<B> {
-	async fn send_request(&self, request: BabeRequest<B>) -> Result<(), Error<B>> {
-		match self.0.clone().send(request).await {
-			Err(err) if err.is_disconnected() => return Err(Error::BackgroundWorkerTerminated),
-			Err(err) => warn!(
-				target: LOG_TARGET,
-				"Unhandled error when sending request to worker: {:?}", err
-			),
-			_ => {},
-		}
+	async fn send_request(&self, request: BabeRequest<B>) -> Result<(), Error<B>> { unreachable!() 
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+}
 
 	/// Fetch all available epoch data.
-	pub async fn epoch_data(&self) -> Result<EpochChangesFor<B, Epoch>, Error<B>> {
-		let (tx, rx) = oneshot::channel();
-		self.send_request(BabeRequest::EpochData(tx)).await?;
+	pub async fn epoch_data(&self) -> Result<EpochChangesFor<B, Epoch>, Error<B>> { unreachable!() 
 
-		rx.await.or(Err(Error::BackgroundWorkerTerminated))
-	}
+
+
+
+}
 
 	/// Fetch the epoch that a child of the given block, with the given slot number would have.
 	///
@@ -648,13 +648,13 @@ impl<B: BlockT> BabeWorkerHandle<B> {
 		parent_hash: B::Hash,
 		parent_number: NumberFor<B>,
 		slot: Slot,
-	) -> Result<Epoch, Error<B>> {
-		let (tx, rx) = oneshot::channel();
-		self.send_request(BabeRequest::EpochDataForChildOf(parent_hash, parent_number, slot, tx))
-			.await?;
+	) -> Result<Epoch, Error<B>> { unreachable!() 
 
-		rx.await.or(Err(Error::BackgroundWorkerTerminated))?
-	}
+
+
+
+
+}
 }
 
 /// Worker for Babe which implements `Future<Output=()>`. This must be polled.
@@ -669,13 +669,13 @@ impl<B: BlockT> BabeWorker<B> {
 	/// epoch descriptor.
 	pub fn slot_notification_stream(
 		&self,
-	) -> Receiver<(Slot, ViableEpochDescriptor<B::Hash, NumberFor<B>, Epoch>)> {
-		const CHANNEL_BUFFER_SIZE: usize = 1024;
+	) -> Receiver<(Slot, ViableEpochDescriptor<B::Hash, NumberFor<B>, Epoch>)> { unreachable!() 
 
-		let (sink, stream) = channel(CHANNEL_BUFFER_SIZE);
-		self.slot_notification_sinks.lock().push(sink);
-		stream
-	}
+
+
+
+
+}
 }
 
 impl<B: BlockT> Future for BabeWorker<B> {
@@ -916,8 +916,8 @@ pub fn find_pre_digest<B: BlockT>(header: &B::Header) -> Result<PreDigest, Error
 }
 
 /// Check whether the given header contains a BABE epoch change digest.
-pub fn contains_epoch_change<B: BlockT>(header: &B::Header) -> bool {
-	find_next_epoch_digest::<B>(header).ok().flatten().is_some()
+pub fn contains_epoch_change<B: BlockT>(header: &B::Header) -> bool { unreachable!() 
+
 }
 
 /// Extract the BABE epoch change digest from the given header, if it exists.
@@ -1932,28 +1932,28 @@ where
 		+ 'static,
 	Client::Api: BlockBuilderApi<Block> + BabeApi<Block> + ApiExt<Block>,
 	Spawn: SpawnEssentialNamed,
-{
-	const HANDLE_BUFFER_SIZE: usize = 1024;
+{ unreachable!() 
 
-	let verifier = build_verifier(BuildVerifierParams {
-		client: client.clone(),
-		slot_duration,
-		config: babe_link.config.clone(),
-		epoch_changes: babe_link.epoch_changes.clone(),
-		telemetry,
-	});
 
-	let (worker_tx, worker_rx) = channel(HANDLE_BUFFER_SIZE);
 
-	let answer_requests =
-		answer_requests(worker_rx, babe_link.config, client, babe_link.epoch_changes);
 
-	spawner.spawn_essential("babe-worker", Some("babe"), answer_requests.boxed());
 
-	Ok((
-		BasicQueue::new(verifier, Box::new(block_import), justification_import, spawner, registry),
-		BabeWorkerHandle(worker_tx),
-	))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Reverts protocol aux data to at most the last finalized block.
@@ -1973,64 +1973,64 @@ where
 		+ UsageProvider<Block>,
 	Client::Api: BabeApi<Block>,
 	Backend: BackendT<Block>,
-{
-	let best_number = client.info().best_number;
-	let finalized = client.info().finalized_number;
+{ unreachable!() 
 
-	let revertible = blocks.min(best_number - finalized);
-	if revertible == Zero::zero() {
-		return Ok(());
-	}
 
-	let revert_up_to_number = best_number - revertible;
-	let revert_up_to_hash = client.hash(revert_up_to_number)?.ok_or(ClientError::Backend(
-		format!("Unexpected hash lookup failure for block number: {}", revert_up_to_number),
-	))?;
 
-	// Revert epoch changes tree.
 
-	// This config is only used on-genesis.
-	let config = configuration(&*client)?;
-	let epoch_changes = aux_schema::load_epoch_changes::<Block, Client>(&*client, &config)?;
-	let mut epoch_changes = epoch_changes.shared_data();
 
-	if revert_up_to_number == Zero::zero() {
-		// Special case, no epoch changes data were present on genesis.
-		*epoch_changes = EpochChangesFor::<Block, Epoch>::default();
-	} else {
-		epoch_changes.revert(descendent_query(&*client), revert_up_to_hash, revert_up_to_number);
-	}
 
-	// Remove block weights added after the revert point.
 
-	let mut weight_keys = HashSet::with_capacity(revertible.saturated_into());
 
-	let leaves = backend.blockchain().leaves()?.into_iter().filter(|&leaf| {
-		sp_blockchain::tree_route(&*client, revert_up_to_hash, leaf)
-			.map(|route| route.retracted().is_empty())
-			.unwrap_or_default()
-	});
 
-	for leaf in leaves {
-		let mut hash = leaf;
-		loop {
-			let meta = client.header_metadata(hash)?;
-			if meta.number <= revert_up_to_number ||
-				!weight_keys.insert(aux_schema::block_weight_key(hash))
-			{
-				// We've reached the revert point or an already processed branch, stop here.
-				break;
-			}
-			hash = meta.parent;
-		}
-	}
 
-	let weight_keys: Vec<_> = weight_keys.iter().map(|val| val.as_slice()).collect();
 
-	// Write epoch changes and remove weights in one shot.
-	aux_schema::write_epoch_changes::<Block, _, _>(&epoch_changes, |values| {
-		client.insert_aux(values, weight_keys.iter())
-	})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn query_epoch_changes<Block, Client>(

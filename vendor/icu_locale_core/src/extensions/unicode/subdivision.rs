@@ -49,9 +49,9 @@ impl_tinystr_subtag!(
 impl SubdivisionSuffix {
     pub(crate) const UNKNOWN: Self = subdivision_suffix!("zzzz");
 
-    pub(crate) fn is_unknown(self) -> bool {
-        self == Self::UNKNOWN
-    }
+    pub(crate) fn is_unknown(self) -> bool { unreachable!() 
+
+}
 }
 
 /// A Subivision Id as defined in [`Unicode Locale Identifier`].
@@ -158,29 +158,29 @@ impl SubdivisionId {
     /// ));
     /// ```
     #[inline]
-    pub fn try_from_str(s: &str) -> Result<Self, ParseError> {
-        Self::try_from_utf8(s.as_bytes())
-    }
+    pub fn try_from_str(s: &str) -> Result<Self, ParseError> { unreachable!() 
+
+}
 
     /// See [`Self::try_from_str`]
-    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> {
-        let is_alpha = code_units
-            .first()
-            .and_then(|b| {
-                b.is_ascii_alphabetic()
-                    .then_some(true)
-                    .or_else(|| b.is_ascii_digit().then_some(false))
-            })
-            .ok_or(ParseError::InvalidExtension)?;
-        let region_len = if is_alpha { 2 } else { 3 };
-        let (region_code_units, suffix_code_units) = code_units
-            .split_at_checked(region_len)
-            .ok_or(ParseError::InvalidExtension)?;
-        let region =
-            Region::try_from_utf8(region_code_units).map_err(|_| ParseError::InvalidExtension)?;
-        let suffix = SubdivisionSuffix::try_from_utf8(suffix_code_units)?;
-        Ok(Self { region, suffix })
-    }
+    pub fn try_from_utf8(code_units: &[u8]) -> Result<Self, ParseError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Convert to [`Subtag`]
     pub const fn into_subtag(self) -> Subtag {
@@ -195,15 +195,15 @@ impl SubdivisionId {
 
 impl writeable::Writeable for SubdivisionId {
     #[inline]
-    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result {
-        sink.write_str(self.region.to_tinystr().to_ascii_lowercase().as_str())?;
-        sink.write_str(self.suffix.as_str())
-    }
+    fn write_to<W: core::fmt::Write + ?Sized>(&self, sink: &mut W) -> core::fmt::Result { unreachable!() 
+
+
+}
 
     #[inline]
-    fn writeable_length_hint(&self) -> writeable::LengthHint {
-        self.region.writeable_length_hint() + self.suffix.writeable_length_hint()
-    }
+    fn writeable_length_hint(&self) -> writeable::LengthHint { unreachable!() 
+
+}
 }
 
 writeable::impl_display_with_writeable!(SubdivisionId, #[cfg(feature = "alloc")]);
@@ -212,9 +212,9 @@ impl FromStr for SubdivisionId {
     type Err = ParseError;
 
     #[inline]
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::try_from_str(s)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

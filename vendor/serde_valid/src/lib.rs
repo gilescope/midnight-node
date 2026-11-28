@@ -609,46 +609,46 @@ impl<T> Validate for Vec<T>
 where
     T: Validate,
 {
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> {
-        let mut items = IndexMap::new();
+    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
 
-        for (index, item) in self.iter().enumerate() {
-            if let Err(errors) = item.validate() {
-                items.insert(index, errors);
-            }
-        }
 
-        if items.is_empty() {
-            Ok(())
-        } else {
-            Err(self::validation::Errors::Array(
-                validation::error::ArrayErrors::new(vec![], items),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T, const N: usize> Validate for [T; N]
 where
     T: Validate,
 {
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> {
-        let mut items = IndexMap::new();
+    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
 
-        for (index, item) in self.iter().enumerate() {
-            if let Err(errors) = item.validate() {
-                items.insert(index, errors);
-            }
-        }
 
-        if items.is_empty() {
-            Ok(())
-        } else {
-            Err(self::validation::Errors::Array(
-                validation::error::ArrayErrors::new(vec![], items),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Validate for HashMap<K, V>
@@ -656,23 +656,23 @@ where
     V: Validate,
     for<'a> &'a K: Into<String>,
 {
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> {
-        let mut items = IndexMap::new();
+    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
 
-        for (key, value) in self.iter() {
-            if let Err(errors) = value.validate() {
-                items.insert(Cow::from(key.into()), errors);
-            }
-        }
 
-        if items.is_empty() {
-            Ok(())
-        } else {
-            Err(self::validation::Errors::Object(
-                validation::error::ObjectErrors::new(vec![], items),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<K, V> Validate for IndexMap<K, V>
@@ -680,35 +680,35 @@ where
     V: Validate,
     for<'a> &'a K: Into<String>,
 {
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> {
-        let mut items = IndexMap::new();
+    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
 
-        for (key, value) in self.iter() {
-            if let Err(errors) = value.validate() {
-                items.insert(Cow::from(key.into()), errors);
-            }
-        }
 
-        if items.is_empty() {
-            Ok(())
-        } else {
-            Err(self::validation::Errors::Object(
-                validation::ObjectErrors::new(vec![], items),
-            ))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Validate for Option<T>
 where
     T: Validate,
 {
-    fn validate(&self) -> std::result::Result<(), self::validation::Errors> {
-        match self {
-            Some(value) => value.validate(),
-            None => Ok(()),
-        }
-    }
+    fn validate(&self) -> std::result::Result<(), self::validation::Errors> { unreachable!() 
+
+
+
+
+}
 }
 
 pub use serde_valid_derive::Validate;

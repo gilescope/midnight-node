@@ -11,12 +11,12 @@ impl<'a> ParallelDrainRange<usize> for &'a mut String {
     type Iter = Drain<'a>;
     type Item = char;
 
-    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter {
-        Drain {
-            range: simplify_range(range, self.len()),
-            string: self,
-        }
-    }
+    fn par_drain<R: RangeBounds<usize>>(self, range: R) -> Self::Iter { unreachable!() 
+
+
+
+
+}
 }
 
 /// Draining parallel iterator that moves a range of characters out of a string,
@@ -33,16 +33,16 @@ impl<'a> ParallelIterator for Drain<'a> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        self.string[self.range.clone()]
-            .par_chars()
-            .drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> Drop for Drain<'a> {
-    fn drop(&mut self) {
-        // Remove the drained range.
-        self.string.drain(self.range.clone());
-    }
+    fn drop(&mut self) { unreachable!() 
+
+
+}
 }

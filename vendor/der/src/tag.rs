@@ -69,9 +69,9 @@ pub trait Tagged {
 
 /// Types which are [`FixedTag`] always have a known [`Tag`] type.
 impl<T: FixedTag + ?Sized> Tagged for T {
-    fn tag(&self) -> Tag {
-        T::TAG
-    }
+    fn tag(&self) -> Tag { unreachable!() 
+
+}
 }
 
 /// Types which have a constant ASN.1 constructed bit.
@@ -269,66 +269,66 @@ impl Tag {
     /// Decode a [`Tag`] in addition to returning the value of the constructed bit.
     pub(crate) fn decode_with_constructed_bit<'a>(
         reader: &mut impl Reader<'a>,
-    ) -> Result<(Self, bool)> {
-        let first_byte = reader.read_byte()?;
-        let is_constructed = first_byte & CONSTRUCTED_FLAG != 0;
+    ) -> Result<(Self, bool)> { unreachable!() 
 
-        let tag = match first_byte {
-            0x01 => Tag::Boolean,
-            0x02 => Tag::Integer,
-            0x03 => Tag::BitString,
-            0x04 => Tag::OctetString,
-            0x05 => Tag::Null,
-            0x06 => Tag::ObjectIdentifier,
-            0x09 => Tag::Real,
-            0x0A => Tag::Enumerated,
-            0x0C => Tag::Utf8String,
-            0x0D => Tag::RelativeOid,
-            0x12 => Tag::NumericString,
-            0x13 => Tag::PrintableString,
-            0x14 => Tag::TeletexString,
-            0x15 => Tag::VideotexString,
-            0x16 => Tag::Ia5String,
-            0x17 => Tag::UtcTime,
-            0x18 => Tag::GeneralizedTime,
-            0x1A => Tag::VisibleString,
-            0x1B => Tag::GeneralString,
-            0x1E => Tag::BmpString,
-            #[cfg(feature = "ber")]
-            0x24 if reader.encoding_rules().is_ber() => Tag::OctetString,
-            0x30 => Tag::Sequence, // constructed
-            0x31 => Tag::Set,      // constructed
-            0x40..=0x7F => {
-                let (constructed, number) = parse_parts(first_byte, reader)?;
 
-                Tag::Application {
-                    constructed,
-                    number,
-                }
-            }
-            0x80..=0xBF => {
-                let (constructed, number) = parse_parts(first_byte, reader)?;
 
-                Tag::ContextSpecific {
-                    constructed,
-                    number,
-                }
-            }
-            0xC0..=0xFF => {
-                let (constructed, number) = parse_parts(first_byte, reader)?;
 
-                Tag::Private {
-                    constructed,
-                    number,
-                }
-            }
-            // universal tag in long form
-            0x1F => return Err(reader.error(ErrorKind::TagNumberInvalid)),
-            byte => return Err(reader.error(ErrorKind::TagUnknown { byte })),
-        };
 
-        Ok((tag, is_constructed))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Peek at the next byte in the reader and attempt to decode it as a [`Tag`] value.
     ///
@@ -336,35 +336,35 @@ impl Tag {
     ///
     /// # Errors
     /// If a decoding error occurred.
-    pub fn peek<'a>(reader: &impl Reader<'a>) -> Result<Self> {
-        Self::decode(&mut reader.clone())
-    }
+    pub fn peek<'a>(reader: &impl Reader<'a>) -> Result<Self> { unreachable!() 
+
+}
 
     /// Returns true if given context-specific (or any given class) tag number matches the peeked tag.
     pub(crate) fn peek_matches<'a, R: Reader<'a>>(
         reader: &mut R,
         expected_class: Class,
         expected_tag_number: TagNumber,
-    ) -> Result<bool> {
-        if reader.is_finished() {
-            return Ok(false);
-        }
+    ) -> Result<bool> { unreachable!() 
 
-        let tag = Self::peek(reader)?;
-        Ok(tag.class() == expected_class && tag.number() == expected_tag_number)
-    }
+
+
+
+
+
+}
 
     /// Assert that this [`Tag`] matches the provided expected tag.
     ///
     /// # Errors
     /// Returns an [`Error`] with [`ErrorKind::TagUnexpected`] on mismatch.
-    pub fn assert_eq(self, expected: Tag) -> Result<Tag> {
-        if self == expected {
-            Ok(self)
-        } else {
-            Err(self.unexpected_error(Some(expected)).into())
-        }
-    }
+    pub fn assert_eq(self, expected: Tag) -> Result<Tag> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get the [`Class`] that corresponds to this [`Tag`].
     #[must_use]
@@ -447,133 +447,133 @@ impl Tag {
 
     /// Create an [`Error`] for an invalid [`Length`].
     #[must_use]
-    pub fn length_error(self) -> ErrorKind {
-        ErrorKind::Length { tag: self }
-    }
+    pub fn length_error(self) -> ErrorKind { unreachable!() 
+
+}
 
     /// Create an [`Error`] for an non-canonical value with the ASN.1 type
     /// identified by this tag.
     #[must_use]
-    pub fn non_canonical_error(self) -> ErrorKind {
-        ErrorKind::Noncanonical { tag: self }
-    }
+    pub fn non_canonical_error(self) -> ErrorKind { unreachable!() 
+
+}
 
     /// Create an [`Error`] because the current tag was unexpected, with an
     /// optional expected tag.
     #[must_use]
-    pub fn unexpected_error(self, expected: Option<Self>) -> ErrorKind {
-        ErrorKind::TagUnexpected {
-            expected,
-            actual: self,
-        }
-    }
+    pub fn unexpected_error(self, expected: Option<Self>) -> ErrorKind { unreachable!() 
+
+
+
+
+}
 
     /// Create an [`Error`] for an invalid value with the ASN.1 type identified
     /// by this tag.
     #[must_use]
-    pub fn value_error(self) -> ErrorKind {
-        ErrorKind::Value { tag: self }
-    }
+    pub fn value_error(self) -> ErrorKind { unreachable!() 
+
+}
 }
 
 impl<'a> Decode<'a> for Tag {
     type Error = Error;
 
-    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self> {
-        Self::decode_with_constructed_bit(reader).map(|(tag, _)| tag)
-    }
+    fn decode<R: Reader<'a>>(reader: &mut R) -> Result<Self> { unreachable!() 
+
+}
 }
 
-fn parse_parts<'a, R: Reader<'a>>(first_byte: u8, reader: &mut R) -> Result<(bool, TagNumber)> {
-    let constructed = first_byte & CONSTRUCTED_FLAG != 0;
-    let first_number_part = first_byte & TagNumber::MASK;
+fn parse_parts<'a, R: Reader<'a>>(first_byte: u8, reader: &mut R) -> Result<(bool, TagNumber)> { unreachable!() 
 
-    if first_number_part != TagNumber::MASK {
-        return Ok((constructed, TagNumber(first_number_part.into())));
-    }
 
-    let mut multi_byte_tag_number = 0;
 
-    for i in 0..Tag::MAX_SIZE - 1 {
-        let byte = reader.read_byte()?;
-        multi_byte_tag_number |= u32::from(byte & 0x7F);
 
-        if byte & 0x80 == 0 {
-            if multi_byte_tag_number < u32::from(TagNumber::MASK) {
-                return Err(reader.error(ErrorKind::TagNumberInvalid));
-            }
 
-            return Ok((constructed, TagNumber(multi_byte_tag_number)));
-        } else if i == 0 && multi_byte_tag_number == 0 {
-            // 8.1.2.4.2c says "bits 7 to 1 of the first subsequent octet shall not all be zero"
-            return Err(reader.error(ErrorKind::TagNumberInvalid));
-        }
 
-        if multi_byte_tag_number.leading_zeros() < 7 {
-            return Err(reader.error(ErrorKind::TagNumberInvalid));
-        }
 
-        multi_byte_tag_number <<= 7;
-    }
 
-    // missing terminator byte
-    Err(reader.error(ErrorKind::TagNumberInvalid))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Encode for Tag {
     #[allow(clippy::cast_possible_truncation)]
-    fn encoded_len(&self) -> Result<Length> {
-        let number = self.number().value();
+    fn encoded_len(&self) -> Result<Length> { unreachable!() 
 
-        let length = if number <= 30 {
-            Length::ONE
-        } else {
-            Length::new(number.ilog2() / 7 + 2)
-        };
 
-        Ok(length)
-    }
 
-    fn encode(&self, writer: &mut impl Writer) -> Result<()> {
-        let mut first_byte = (self.class() as u8) | (u8::from(self.is_constructed()) << 5);
 
-        let number = self.number().value();
 
-        if number < u32::from(TagNumber::MASK) {
-            first_byte |= (number & 0x1F) as u8;
-            writer.write_byte(first_byte)?;
-        } else {
-            first_byte |= TagNumber::MASK;
-            writer.write_byte(first_byte)?;
 
-            let extra_bytes = number.ilog2() / 7 + 1;
 
-            for shift in (0..extra_bytes).rev() {
-                let mut byte = ((number >> (shift * 7)) & 0x7f) as u8;
 
-                if shift != 0 {
-                    byte |= 0x80;
-                }
 
-                writer.write_byte(byte)?;
-            }
-        }
+}
 
-        Ok(())
-    }
+    fn encode(&self, writer: &mut impl Writer) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl DerOrd for Tag {
     /// Compare the identifier octets as octet strings (X.690 11.6: `SET OF` components are
     /// ordered by their encodings). The constructed bit is part of the first octet, so it
     /// orders before the tag number within a class.
-    fn der_cmp(&self, other: &Self) -> Result<Ordering> {
-        let mut buf1 = [0u8; Tag::MAX_SIZE];
-        let mut buf2 = [0u8; Tag::MAX_SIZE];
-        let a = self.encode_to_slice(&mut buf1)?;
-        let b = other.encode_to_slice(&mut buf2)?;
-        Ok(a.cmp(b))
-    }
+    fn der_cmp(&self, other: &Self) -> Result<Ordering> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl fmt::Display for Tag {

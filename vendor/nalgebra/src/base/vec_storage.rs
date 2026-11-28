@@ -32,43 +32,43 @@ pub struct VecStorage<T, R: Dim, C: Dim> {
 }
 
 impl<T> Default for VecStorage<T, Dyn, Dyn> {
-    fn default() -> Self {
-        Self {
-            data: Vec::new(),
-            nrows: Dyn::from_usize(0),
-            ncols: Dyn::from_usize(0),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, R: DimName> Default for VecStorage<T, R, Dyn> {
-    fn default() -> Self {
-        Self {
-            data: Vec::new(),
-            nrows: R::name(),
-            ncols: Dyn::from_usize(0),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T, C: DimName> Default for VecStorage<T, Dyn, C> {
-    fn default() -> Self {
-        Self {
-            data: Vec::new(),
-            nrows: Dyn::from_usize(0),
-            ncols: C::name(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Default, R: DimName, C: DimName> Default for VecStorage<T, R, C> {
-    fn default() -> Self {
-        let nrows = R::name();
-        let ncols = C::name();
-        let mut data = Vec::new();
-        data.resize_with(nrows.value() * ncols.value(), Default::default);
-        Self { data, nrows, ncols }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "serde-serialize")]
@@ -81,9 +81,9 @@ where
     fn serialize<Ser>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error>
     where
         Ser: Serializer,
-    {
-        (&self.data, &self.nrows, &self.ncols).serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde-serialize")]
@@ -96,21 +96,21 @@ where
     fn deserialize<Des>(deserializer: Des) -> Result<Self, Des::Error>
     where
         Des: Deserializer<'a>,
-    {
-        let (data, nrows, ncols): (Vec<T>, R, C) = Deserialize::deserialize(deserializer)?;
+    { unreachable!() 
 
-        // SAFETY: make sure the data we deserialize have the
-        //         correct number of elements.
-        if nrows.value() * ncols.value() != data.len() {
-            return Err(Des::Error::custom(format!(
-                "Expected {} components, found {}",
-                nrows.value() * ncols.value(),
-                data.len()
-            )));
-        }
 
-        Ok(Self { data, nrows, ncols })
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[deprecated(note = "renamed to `VecStorage`")]
@@ -131,9 +131,9 @@ impl<T, R: Dim, C: Dim> VecStorage<T, R, C> {
     /// The underlying data storage.
     #[inline]
     #[must_use]
-    pub fn as_vec(&self) -> &Vec<T> {
-        &self.data
-    }
+    pub fn as_vec(&self) -> &Vec<T> { unreachable!() 
+
+}
 
     /// The underlying mutable data storage.
     ///
@@ -141,9 +141,9 @@ impl<T, R: Dim, C: Dim> VecStorage<T, R, C> {
     /// This is unsafe because this may cause UB if the size of the vector is changed
     /// by the user.
     #[inline]
-    pub unsafe fn as_vec_mut(&mut self) -> &mut Vec<T> {
-        &mut self.data
-    }
+    pub unsafe fn as_vec_mut(&mut self) -> &mut Vec<T> { unreachable!() 
+
+}
 
     /// Resizes the underlying mutable data storage and unwraps it.
     ///
@@ -152,72 +152,72 @@ impl<T, R: Dim, C: Dim> VecStorage<T, R, C> {
     /// - If `sz` is smaller than the current size, additional elements are truncated but **not** dropped.
     ///   It is the responsibility of the caller of this method to drop these elements.
     #[inline]
-    pub unsafe fn resize(mut self, sz: usize) -> Vec<MaybeUninit<T>> {
-        let len = self.len();
+    pub unsafe fn resize(mut self, sz: usize) -> Vec<MaybeUninit<T>> { unreachable!() 
 
-        let new_data = if sz < len {
-            // Use `set_len` instead of `truncate` because we don’t want to
-            // drop the removed elements (it’s the caller’s responsibility).
-            self.data.set_len(sz);
-            self.data.shrink_to_fit();
 
-            // Safety:
-            // - MaybeUninit<T> has the same alignment and layout as T.
-            // - The length and capacity come from a valid vector.
-            Vec::from_raw_parts(
-                self.data.as_mut_ptr() as *mut MaybeUninit<T>,
-                self.data.len(),
-                self.data.capacity(),
-            )
-        } else {
-            self.data.reserve_exact(sz - len);
 
-            // Safety:
-            // - MaybeUninit<T> has the same alignment and layout as T.
-            // - The length and capacity come from a valid vector.
-            let mut new_data = Vec::from_raw_parts(
-                self.data.as_mut_ptr() as *mut MaybeUninit<T>,
-                self.data.len(),
-                self.data.capacity(),
-            );
 
-            // Safety: we can set the length here because MaybeUninit is always assumed
-            //         to be initialized.
-            new_data.set_len(sz);
-            new_data
-        };
 
-        // Avoid double-free by forgetting `self` because its data buffer has
-        // been transferred to `new_data`.
-        std::mem::forget(self);
-        new_data
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The number of elements on the underlying vector.
     #[inline]
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.data.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns true if the underlying vector contains no elements.
     #[inline]
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// A slice containing all the components stored in this storage in column-major order.
     #[inline]
-    pub fn as_slice(&self) -> &[T] {
-        &self.data[..]
-    }
+    pub fn as_slice(&self) -> &[T] { unreachable!() 
+
+}
 
     /// A mutable slice containing all the components stored in this storage in column-major order.
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        &mut self.data[..]
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 impl<T, R: Dim, C: Dim> From<VecStorage<T, R, C>> for Vec<T> {
@@ -283,15 +283,15 @@ where
     }
 
     #[inline]
-    fn forget_elements(mut self) {
-        // SAFETY: setting the length to zero is always sound, as it does not
-        // cause any memory to be deemed initialized. If the previous length was
-        // non-zero, it is equivalent to using mem::forget to leak each element.
-        // Then, when this function returns, self.data is dropped, freeing the
-        // allocated memory, but the elements are not dropped because they are
-        // now considered uninitialized.
-        unsafe { self.data.set_len(0) };
-    }
+    fn forget_elements(mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T, R: DimName> RawStorage<T, R, Dyn> for VecStorage<T, R, Dyn> {
@@ -299,29 +299,29 @@ unsafe impl<T, R: DimName> RawStorage<T, R, Dyn> for VecStorage<T, R, Dyn> {
     type CStride = R;
 
     #[inline]
-    fn ptr(&self) -> *const T {
-        self.data.as_ptr()
-    }
+    fn ptr(&self) -> *const T { unreachable!() 
+
+}
 
     #[inline]
-    fn shape(&self) -> (R, Dyn) {
-        (self.nrows, self.ncols)
-    }
+    fn shape(&self) -> (R, Dyn) { unreachable!() 
+
+}
 
     #[inline]
-    fn strides(&self) -> (Self::RStride, Self::CStride) {
-        (Self::RStride::name(), self.nrows)
-    }
+    fn strides(&self) -> (Self::RStride, Self::CStride) { unreachable!() 
+
+}
 
     #[inline]
-    fn is_contiguous(&self) -> bool {
-        true
-    }
+    fn is_contiguous(&self) -> bool { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn as_slice_unchecked(&self) -> &[T] {
-        &self.data
-    }
+    unsafe fn as_slice_unchecked(&self) -> &[T] { unreachable!() 
+
+}
 }
 
 unsafe impl<T: Scalar, R: DimName> Storage<T, R, Dyn> for VecStorage<T, R, Dyn>
@@ -332,28 +332,28 @@ where
     fn into_owned(self) -> Owned<T, R, Dyn>
     where
         DefaultAllocator: Allocator<R, Dyn>,
-    {
-        self
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
     fn clone_owned(&self) -> Owned<T, R, Dyn>
     where
         DefaultAllocator: Allocator<R, Dyn>,
-    {
-        self.clone()
-    }
+    { unreachable!() 
+
+}
 
     #[inline]
-    fn forget_elements(mut self) {
-        // SAFETY: setting the length to zero is always sound, as it does not
-        // cause any memory to be deemed initialized. If the previous length was
-        // non-zero, it is equivalent to using mem::forget to leak each element.
-        // Then, when this function returns, self.data is dropped, freeing the
-        // allocated memory, but the elements are not dropped because they are
-        // now considered uninitialized.
-        unsafe { self.data.set_len(0) };
-    }
+    fn forget_elements(mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 /*
@@ -383,14 +383,14 @@ where
 {
     type Output = VecStorage<T, Dyn, C2>;
 
-    fn reshape_generic(self, nrows: Dyn, ncols: C2) -> Self::Output {
-        assert_eq!(nrows.value() * ncols.value(), self.data.len());
-        VecStorage {
-            data: self.data,
-            nrows,
-            ncols,
-        }
-    }
+    fn reshape_generic(self, nrows: Dyn, ncols: C2) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, C1, R2> ReshapableStorage<T, Dyn, C1, R2, Dyn> for VecStorage<T, Dyn, C1>
@@ -401,26 +401,26 @@ where
 {
     type Output = VecStorage<T, R2, Dyn>;
 
-    fn reshape_generic(self, nrows: R2, ncols: Dyn) -> Self::Output {
-        assert_eq!(nrows.value() * ncols.value(), self.data.len());
-        VecStorage {
-            data: self.data,
-            nrows,
-            ncols,
-        }
-    }
+    fn reshape_generic(self, nrows: R2, ncols: Dyn) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 unsafe impl<T, R: DimName> RawStorageMut<T, R, Dyn> for VecStorage<T, R, Dyn> {
     #[inline]
-    fn ptr_mut(&mut self) -> *mut T {
-        self.data.as_mut_ptr()
-    }
+    fn ptr_mut(&mut self) -> *mut T { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn as_mut_slice_unchecked(&mut self) -> &mut [T] {
-        &mut self.data[..]
-    }
+    unsafe fn as_mut_slice_unchecked(&mut self) -> &mut [T] { unreachable!() 
+
+}
 }
 
 impl<T, R1, C2> ReshapableStorage<T, R1, Dyn, Dyn, C2> for VecStorage<T, R1, Dyn>
@@ -431,14 +431,14 @@ where
 {
     type Output = VecStorage<T, Dyn, C2>;
 
-    fn reshape_generic(self, nrows: Dyn, ncols: C2) -> Self::Output {
-        assert_eq!(nrows.value() * ncols.value(), self.data.len());
-        VecStorage {
-            data: self.data,
-            nrows,
-            ncols,
-        }
-    }
+    fn reshape_generic(self, nrows: Dyn, ncols: C2) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, R1, R2> ReshapableStorage<T, R1, Dyn, R2, Dyn> for VecStorage<T, R1, Dyn>
@@ -449,14 +449,14 @@ where
 {
     type Output = VecStorage<T, R2, Dyn>;
 
-    fn reshape_generic(self, nrows: R2, ncols: Dyn) -> Self::Output {
-        assert_eq!(nrows.value() * ncols.value(), self.data.len());
-        VecStorage {
-            data: self.data,
-            nrows,
-            ncols,
-        }
-    }
+    fn reshape_generic(self, nrows: R2, ncols: Dyn) -> Self::Output { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T, R: Dim> Extend<T> for VecStorage<T, R, Dyn> {
@@ -467,12 +467,12 @@ impl<T, R: Dim> Extend<T> for VecStorage<T, R, Dyn> {
     /// This function panics if the number of elements yielded by the
     /// given iterator is not a multiple of the number of rows of the
     /// `VecStorage`.
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        self.data.extend(iter);
-        self.ncols = Dyn(self.data.len() / self.nrows.value());
-        assert!(self.data.len() % self.nrows.value() == 0,
-          "The number of elements produced by the given iterator was not a multiple of the number of rows.");
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<'a, T: 'a + Copy, R: Dim> Extend<&'a T> for VecStorage<T, R, Dyn> {
@@ -483,9 +483,9 @@ impl<'a, T: 'a + Copy, R: Dim> Extend<&'a T> for VecStorage<T, R, Dyn> {
     /// This function panics if the number of elements yielded by the
     /// given iterator is not a multiple of the number of rows of the
     /// `VecStorage`.
-    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) {
-        self.extend(iter.into_iter().copied())
-    }
+    fn extend<I: IntoIterator<Item = &'a T>>(&mut self, iter: I) { unreachable!() 
+
+}
 }
 
 impl<T, R, RV, SV> Extend<Vector<T, RV, SV>> for VecStorage<T, R, Dyn>
@@ -503,24 +503,24 @@ where
     /// This function panics if the number of rows of each `Vector`
     /// yielded by the iterator is not equal to the number of rows
     /// of this `VecStorage`.
-    fn extend<I: IntoIterator<Item = Vector<T, RV, SV>>>(&mut self, iter: I) {
-        let nrows = self.nrows.value();
-        let iter = iter.into_iter();
-        let (lower, _upper) = iter.size_hint();
-        self.data.reserve(nrows * lower);
-        for vector in iter {
-            assert_eq!(nrows, vector.shape().0);
-            self.data.extend(vector.iter().cloned());
-        }
-        self.ncols = Dyn(self.data.len() / nrows);
-    }
+    fn extend<I: IntoIterator<Item = Vector<T, RV, SV>>>(&mut self, iter: I) { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Extend<T> for VecStorage<T, Dyn, U1> {
     /// Extends the number of rows of the `VecStorage` with elements
     /// from the given iterator.
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
-        self.data.extend(iter);
-        self.nrows = Dyn(self.data.len());
-    }
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) { unreachable!() 
+
+
+}
 }

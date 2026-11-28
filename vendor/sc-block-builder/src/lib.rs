@@ -150,10 +150,10 @@ impl<'a, B: BlockT, C> BlockBuilderBuilderStage2<'a, B, C> {
 	}
 
 	/// Enable proof recording.
-	pub fn enable_proof_recording(mut self) -> Self {
-		self.proof_recorder = Some(Default::default());
-		self
-	}
+	pub fn enable_proof_recording(mut self) -> Self { unreachable!() 
+
+
+}
 
 	/// Build the block with the given inherent digests.
 	pub fn with_inherent_digests(mut self, inherent_digests: Digest) -> Self {
@@ -372,9 +372,9 @@ where
 	}
 
 	/// Returns the [`ProofRecorder`] used by the block builder.
-	pub fn proof_recorder(&self) -> Option<ProofRecorder<Block>> {
-		self.api.proof_recorder()
-	}
+	pub fn proof_recorder(&self) -> Option<ProofRecorder<Block>> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

@@ -84,9 +84,9 @@ impl<const LEN: usize> TailShortString<LEN> {
 pub(crate) struct Packed<T>(pub(crate) T);
 
 impl<T: Copy> Clone for Packed<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 ////////////////////////////////////////////////////////

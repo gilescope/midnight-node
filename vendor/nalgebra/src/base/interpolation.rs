@@ -27,11 +27,11 @@ impl<
     pub fn lerp<S2: Storage<T, D>>(&self, rhs: &Vector<T, D, S2>, t: T) -> OVector<T, D>
     where
         DefaultAllocator: Allocator<D>,
-    {
-        let mut res = self.clone_owned();
-        res.axpy(t.clone(), rhs, T::one() - t);
-        res
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Computes the spherical linear interpolation between two non-zero vectors.
     ///
@@ -54,11 +54,11 @@ impl<
     where
         T: RealField,
         DefaultAllocator: Allocator<D>,
-    {
-        let me = Unit::new_normalize(self.clone_owned());
-        let rhs = Unit::new_normalize(rhs.clone_owned());
-        me.slerp(&rhs, t).into_inner()
-    }
+    { unreachable!() 
+
+
+
+}
 }
 
 /// # Interpolation between two unit vectors
@@ -85,11 +85,11 @@ impl<T: RealField, D: Dim, S: Storage<T, D>> Unit<Vector<T, D, S>> {
     ) -> Unit<OVector<T, D>>
     where
         DefaultAllocator: Allocator<D>,
-    {
-        // TODO: the result is wrong when self and rhs are collinear with opposite direction.
-        self.try_slerp(rhs, t, T::default_epsilon())
-            .unwrap_or_else(|| Unit::new_unchecked(self.clone_owned()))
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Computes the spherical linear interpolation between two unit vectors.
     ///
@@ -104,27 +104,27 @@ impl<T: RealField, D: Dim, S: Storage<T, D>> Unit<Vector<T, D, S>> {
     ) -> Option<Unit<OVector<T, D>>>
     where
         DefaultAllocator: Allocator<D>,
-    {
-        let c_hang = self.dot(rhs);
+    { unreachable!() 
 
-        // self == other
-        if c_hang >= T::one() {
-            return Some(Unit::new_unchecked(self.clone_owned()));
-        }
 
-        let hang = c_hang.clone().acos();
-        let s_hang = (T::one() - c_hang.clone() * c_hang).sqrt();
 
-        // TODO: what if s_hang is 0.0 ? The result is not well-defined.
-        if relative_eq!(s_hang, T::zero(), epsilon = epsilon) {
-            None
-        } else {
-            let ta = ((T::one() - t.clone()) * hang.clone()).sin() / s_hang.clone();
-            let tb = (t * hang).sin() / s_hang;
-            let mut res = self.scale(ta);
-            res.axpy(tb, &**rhs, T::one());
 
-            Some(Unit::new_unchecked(res))
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

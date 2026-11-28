@@ -1,60 +1,60 @@
 use super::Value;
 use crate::lib::*;
 
-fn eq_i64(value: &Value, other: i64) -> bool {
-    value.as_i64() == Some(other)
+fn eq_i64(value: &Value, other: i64) -> bool { unreachable!() 
+
 }
 
-fn eq_u64(value: &Value, other: u64) -> bool {
-    value.as_u64() == Some(other)
+fn eq_u64(value: &Value, other: u64) -> bool { unreachable!() 
+
 }
 
-fn eq_f64(value: &Value, other: f64) -> bool {
-    value.as_f64() == Some(other)
+fn eq_f64(value: &Value, other: f64) -> bool { unreachable!() 
+
 }
 
-fn eq_bool(value: &Value, other: bool) -> bool {
-    value.as_bool() == Some(other)
+fn eq_bool(value: &Value, other: bool) -> bool { unreachable!() 
+
 }
 
-fn eq_str(value: &Value, other: &str) -> bool {
-    value.as_str() == Some(other)
+fn eq_str(value: &Value, other: &str) -> bool { unreachable!() 
+
 }
 
 impl PartialEq<str> for Value {
-    fn eq(&self, other: &str) -> bool {
-        eq_str(self, other)
-    }
+    fn eq(&self, other: &str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<&str> for Value {
-    fn eq(&self, other: &&str) -> bool {
-        eq_str(self, other)
-    }
+    fn eq(&self, other: &&str) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Value> for str {
-    fn eq(&self, other: &Value) -> bool {
-        eq_str(other, self)
-    }
+    fn eq(&self, other: &Value) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Value> for &str {
-    fn eq(&self, other: &Value) -> bool {
-        eq_str(other, self)
-    }
+    fn eq(&self, other: &Value) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<String> for Value {
-    fn eq(&self, other: &String) -> bool {
-        eq_str(self, other.as_str())
-    }
+    fn eq(&self, other: &String) -> bool { unreachable!() 
+
+}
 }
 
 impl PartialEq<Value> for String {
-    fn eq(&self, other: &Value) -> bool {
-        eq_str(other, self.as_str())
-    }
+    fn eq(&self, other: &Value) -> bool { unreachable!() 
+
+}
 }
 
 macro_rules! partialeq_numeric {

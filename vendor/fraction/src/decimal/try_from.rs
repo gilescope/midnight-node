@@ -51,9 +51,9 @@ pub mod with_bigint {
     {
         type Error = ();
 
-        fn try_from(value: GenericDecimal<T, P>) -> Result<Self, Self::Error> {
-            Self::try_from(value.0)
-        }
+        fn try_from(value: GenericDecimal<T, P>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
     }
 
     impl<T, P> TryFrom<GenericDecimal<T, P>> for BigInt
@@ -63,9 +63,9 @@ pub mod with_bigint {
     {
         type Error = ();
 
-        fn try_from(value: GenericDecimal<T, P>) -> Result<Self, Self::Error> {
-            Self::try_from(value.0)
-        }
+        fn try_from(value: GenericDecimal<T, P>) -> Result<Self, Self::Error> { unreachable!() 
+
+}
     }
 }
 

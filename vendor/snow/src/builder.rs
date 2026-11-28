@@ -22,12 +22,12 @@ pub struct Keypair {
 }
 
 impl PartialEq for Keypair {
-    fn eq(&self, other: &Keypair) -> bool {
-        let priv_eq = self.private.ct_eq(&other.private);
-        let pub_eq = self.public.ct_eq(&other.public);
+    fn eq(&self, other: &Keypair) -> bool { unreachable!() 
 
-        (priv_eq & pub_eq).into()
-    }
+
+
+
+}
 }
 
 /// Generates a [`HandshakeState`] and also validates that all the prerequisites for
@@ -63,33 +63,33 @@ impl<'builder> Builder<'builder> {
         feature = "default-resolver",
         not(any(feature = "ring-accelerated", feature = "libsodium-accelerated"))
     ))]
-    pub fn new(params: NoiseParams) -> Self {
-        use crate::resolvers::DefaultResolver;
+    pub fn new(params: NoiseParams) -> Self { unreachable!() 
 
-        Self::with_resolver(params, Box::new(DefaultResolver::default()))
-    }
+
+
+}
 
     /// Create a Builder with the ring resolver and default resolver as a fallback.
     #[cfg(all(not(feature = "libsodium-accelerated"), feature = "ring-accelerated"))]
-    pub fn new(params: NoiseParams) -> Self {
-        use crate::resolvers::{DefaultResolver, FallbackResolver, RingResolver};
+    pub fn new(params: NoiseParams) -> Self { unreachable!() 
 
-        Self::with_resolver(
-            params,
-            Box::new(FallbackResolver::new(Box::new(RingResolver), Box::new(DefaultResolver))),
-        )
-    }
+
+
+
+
+
+}
 
     /// Create a Builder with the ring resolver and default resolver as a fallback.
     #[cfg(all(not(feature = "ring-accelerated"), feature = "libsodium-accelerated"))]
-    pub fn new(params: NoiseParams) -> Self {
-        use crate::resolvers::{DefaultResolver, FallbackResolver, SodiumResolver};
+    pub fn new(params: NoiseParams) -> Self { unreachable!() 
 
-        Self::with_resolver(
-            params,
-            Box::new(FallbackResolver::new(Box::new(SodiumResolver), Box::new(DefaultResolver))),
-        )
-    }
+
+
+
+
+
+}
 
     /// Create a Builder with a custom crypto resolver.
     pub fn with_resolver(params: NoiseParams, resolver: BoxedCryptoResolver) -> Self {
@@ -102,10 +102,10 @@ impl<'builder> Builder<'builder> {
     /// This will overwrite the value provided in any previous call to this method. Please take care
     /// to ensure this is not a security risk. In future versions, multiple calls to the same
     /// builder method will be explicitly prohibited.
-    pub fn psk(mut self, location: u8, key: &'builder [u8]) -> Self {
-        self.psks[location as usize] = Some(key);
-        self
-    }
+    pub fn psk(mut self, location: u8, key: &'builder [u8]) -> Self { unreachable!() 
+
+
+}
 
     /// Your static private key (can be generated with [`generate_keypair()`]).
     ///
@@ -121,10 +121,10 @@ impl<'builder> Builder<'builder> {
     }
 
     #[doc(hidden)]
-    pub fn fixed_ephemeral_key_for_testing_only(mut self, key: &'builder [u8]) -> Self {
-        self.e_fixed = Some(key);
-        self
-    }
+    pub fn fixed_ephemeral_key_for_testing_only(mut self, key: &'builder [u8]) -> Self { unreachable!() 
+
+
+}
 
     /// Arbitrary data to be hashed in to the handshake hash value.
     ///
@@ -150,18 +150,18 @@ impl<'builder> Builder<'builder> {
 
     // TODO: performance issue w/ creating a new RNG and DH instance per call.
     /// Generate a new asymmetric keypair (for use as a static key).
-    pub fn generate_keypair(&self) -> Result<Keypair, Error> {
-        let mut rng = self.resolver.resolve_rng().ok_or(InitStage::GetRngImpl)?;
-        let mut dh = self.resolver.resolve_dh(&self.params.dh).ok_or(InitStage::GetDhImpl)?;
-        let mut private = vec![0u8; dh.priv_len()];
-        let mut public = vec![0u8; dh.pub_len()];
-        dh.generate(&mut *rng);
+    pub fn generate_keypair(&self) -> Result<Keypair, Error> { unreachable!() 
 
-        private.copy_from_slice(dh.privkey());
-        public.copy_from_slice(dh.pubkey());
 
-        Ok(Keypair { private, public })
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Build a [`HandshakeState`] for the side who will initiate the handshake (send the first message)
     pub fn build_initiator(self) -> Result<HandshakeState, Error> {
@@ -260,17 +260,17 @@ impl<'builder> Builder<'builder> {
     fn resolve_kem(
         resolver: Box<dyn CryptoResolver>,
         hs: &mut HandshakeState,
-    ) -> Result<(), Error> {
-        if hs.params.handshake.modifiers.list.contains(&HandshakeModifier::Hfs) {
-            if let Some(kem_choice) = hs.params.kem {
-                let kem = resolver.resolve_kem(&kem_choice).ok_or(InitStage::GetKemImpl)?;
-                hs.set_kem(kem);
-            } else {
-                return Err(InitStage::GetKemImpl.into());
-            }
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

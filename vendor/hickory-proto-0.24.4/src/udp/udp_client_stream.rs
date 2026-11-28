@@ -53,9 +53,9 @@ impl<S: UdpSocket + Send + 'static> UdpClientStream<S, NoopMessageFinalizer> {
     /// a tuple of a Future Stream which will handle sending and receiving messages, and a
     ///  handle which can be used to send messages into the stream.
     #[allow(clippy::new_ret_no_self)]
-    pub fn new(name_server: SocketAddr) -> UdpClientConnect<S, NoopMessageFinalizer> {
-        Self::with_timeout(name_server, Duration::from_secs(5))
-    }
+    pub fn new(name_server: SocketAddr) -> UdpClientConnect<S, NoopMessageFinalizer> { unreachable!() 
+
+}
 
     /// Constructs a new UdpStream for a client to the specified SocketAddr.
     ///
@@ -66,9 +66,9 @@ impl<S: UdpSocket + Send + 'static> UdpClientStream<S, NoopMessageFinalizer> {
     pub fn with_timeout(
         name_server: SocketAddr,
         timeout: Duration,
-    ) -> UdpClientConnect<S, NoopMessageFinalizer> {
-        Self::with_bind_addr_and_timeout(name_server, None, timeout)
-    }
+    ) -> UdpClientConnect<S, NoopMessageFinalizer> { unreachable!() 
+
+}
 
     /// Constructs a new UdpStream for a client to the specified SocketAddr.
     ///
@@ -81,9 +81,9 @@ impl<S: UdpSocket + Send + 'static> UdpClientStream<S, NoopMessageFinalizer> {
         name_server: SocketAddr,
         bind_addr: Option<SocketAddr>,
         timeout: Duration,
-    ) -> UdpClientConnect<S, NoopMessageFinalizer> {
-        Self::with_timeout_and_signer_and_bind_addr(name_server, timeout, None, bind_addr)
-    }
+    ) -> UdpClientConnect<S, NoopMessageFinalizer> { unreachable!() 
+
+}
 }
 
 impl<S: UdpSocket + Send + 'static, MF: MessageFinalizer> UdpClientStream<S, MF> {
@@ -97,20 +97,20 @@ impl<S: UdpSocket + Send + 'static, MF: MessageFinalizer> UdpClientStream<S, MF>
         name_server: SocketAddr,
         timeout: Duration,
         signer: Option<Arc<MF>>,
-    ) -> UdpClientConnect<S, MF> {
-        UdpClientConnect {
-            name_server,
-            timeout,
-            signer,
-            creator: Arc::new(|local_addr: _, server_addr: _| {
-                Box::pin(NextRandomUdpSocket::<S>::new(
-                    &server_addr,
-                    &Some(local_addr),
-                ))
-            }),
-            marker: PhantomData::<S>,
-        }
-    }
+    ) -> UdpClientConnect<S, MF> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Constructs a new UdpStream for a client to the specified SocketAddr.
     ///
@@ -124,20 +124,20 @@ impl<S: UdpSocket + Send + 'static, MF: MessageFinalizer> UdpClientStream<S, MF>
         timeout: Duration,
         signer: Option<Arc<MF>>,
         bind_addr: Option<SocketAddr>,
-    ) -> UdpClientConnect<S, MF> {
-        UdpClientConnect {
-            name_server,
-            timeout,
-            signer,
-            creator: Arc::new(move |local_addr: _, server_addr: _| {
-                Box::pin(NextRandomUdpSocket::<S>::new(
-                    &server_addr,
-                    &Some(bind_addr.unwrap_or(local_addr)),
-                ))
-            }),
-            marker: PhantomData::<S>,
-        }
-    }
+    ) -> UdpClientConnect<S, MF> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: DnsUdpSocket + Send, MF: MessageFinalizer> UdpClientStream<S, MF> {
@@ -166,9 +166,9 @@ impl<S: DnsUdpSocket + Send, MF: MessageFinalizer> UdpClientStream<S, MF> {
 }
 
 impl<S: Send, MF: MessageFinalizer> Display for UdpClientStream<S, MF> {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(formatter, "UDP({})", self.name_server)
-    }
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> { unreachable!() 
+
+}
 }
 
 /// creates random query_id, each socket is unique, no need for global uniqueness

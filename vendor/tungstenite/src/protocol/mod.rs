@@ -107,40 +107,40 @@ impl Default for WebSocketConfig {
 
 impl WebSocketConfig {
     /// Set [`Self::read_buffer_size`].
-    pub fn read_buffer_size(mut self, read_buffer_size: usize) -> Self {
-        self.read_buffer_size = read_buffer_size;
-        self
-    }
+    pub fn read_buffer_size(mut self, read_buffer_size: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Set [`Self::write_buffer_size`].
-    pub fn write_buffer_size(mut self, write_buffer_size: usize) -> Self {
-        self.write_buffer_size = write_buffer_size;
-        self
-    }
+    pub fn write_buffer_size(mut self, write_buffer_size: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Set [`Self::max_write_buffer_size`].
-    pub fn max_write_buffer_size(mut self, max_write_buffer_size: usize) -> Self {
-        self.max_write_buffer_size = max_write_buffer_size;
-        self
-    }
+    pub fn max_write_buffer_size(mut self, max_write_buffer_size: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Set [`Self::max_message_size`].
-    pub fn max_message_size(mut self, max_message_size: Option<usize>) -> Self {
-        self.max_message_size = max_message_size;
-        self
-    }
+    pub fn max_message_size(mut self, max_message_size: Option<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// Set [`Self::max_frame_size`].
-    pub fn max_frame_size(mut self, max_frame_size: Option<usize>) -> Self {
-        self.max_frame_size = max_frame_size;
-        self
-    }
+    pub fn max_frame_size(mut self, max_frame_size: Option<usize>) -> Self { unreachable!() 
+
+
+}
 
     /// Set [`Self::accept_unmasked_frames`].
-    pub fn accept_unmasked_frames(mut self, accept_unmasked_frames: bool) -> Self {
-        self.accept_unmasked_frames = accept_unmasked_frames;
-        self
-    }
+    pub fn accept_unmasked_frames(mut self, accept_unmasked_frames: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Panic if values are invalid.
     pub(crate) fn assert_valid(&self) {
@@ -175,9 +175,9 @@ impl<Stream> WebSocket<Stream> {
     ///
     /// # Panics
     /// Panics if config is invalid e.g. `max_write_buffer_size <= write_buffer_size`.
-    pub fn from_raw_socket(stream: Stream, role: Role, config: Option<WebSocketConfig>) -> Self {
-        WebSocket { socket: stream, context: WebSocketContext::new(role, config) }
-    }
+    pub fn from_raw_socket(stream: Stream, role: Role, config: Option<WebSocketConfig>) -> Self { unreachable!() 
+
+}
 
     /// Convert a raw socket into a WebSocket without performing a handshake.
     ///
@@ -200,14 +200,14 @@ impl<Stream> WebSocket<Stream> {
     }
 
     /// Consumes the `WebSocket` and returns the underlying stream.
-    pub fn into_inner(self) -> Stream {
-        self.socket
-    }
+    pub fn into_inner(self) -> Stream { unreachable!() 
+
+}
 
     /// Returns a shared reference to the inner stream.
-    pub fn get_ref(&self) -> &Stream {
-        &self.socket
-    }
+    pub fn get_ref(&self) -> &Stream { unreachable!() 
+
+}
     /// Returns a mutable reference to the inner stream.
     pub fn get_mut(&mut self) -> &mut Stream {
         &mut self.socket
@@ -217,29 +217,29 @@ impl<Stream> WebSocket<Stream> {
     ///
     /// # Panics
     /// Panics if config is invalid e.g. `max_write_buffer_size <= write_buffer_size`.
-    pub fn set_config(&mut self, set_func: impl FnOnce(&mut WebSocketConfig)) {
-        self.context.set_config(set_func);
-    }
+    pub fn set_config(&mut self, set_func: impl FnOnce(&mut WebSocketConfig)) { unreachable!() 
+
+}
 
     /// Read the configuration.
-    pub fn get_config(&self) -> &WebSocketConfig {
-        self.context.get_config()
-    }
+    pub fn get_config(&self) -> &WebSocketConfig { unreachable!() 
+
+}
 
     /// Check if it is possible to read messages.
     ///
     /// Reading is impossible after receiving `Message::Close`. It is still possible after
     /// sending close frame since the peer still may send some data before confirming close.
-    pub fn can_read(&self) -> bool {
-        self.context.can_read()
-    }
+    pub fn can_read(&self) -> bool { unreachable!() 
+
+}
 
     /// Check if it is possible to write messages.
     ///
     /// Writing gets impossible immediately after sending or receiving `Message::Close`.
-    pub fn can_write(&self) -> bool {
-        self.context.can_write()
-    }
+    pub fn can_write(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<Stream: Read + Write> WebSocket<Stream> {
@@ -262,10 +262,10 @@ impl<Stream: Read + Write> WebSocket<Stream> {
 
     /// Writes and immediately flushes a message.
     /// Equivalent to calling [`write`](Self::write) then [`flush`](Self::flush).
-    pub fn send(&mut self, message: Message) -> Result<()> {
-        self.write(message)?;
-        self.flush()
-    }
+    pub fn send(&mut self, message: Message) -> Result<()> { unreachable!() 
+
+
+}
 
     /// Write a message to the provided stream, if possible.
     ///
@@ -334,27 +334,27 @@ impl<Stream: Read + Write> WebSocket<Stream> {
     ///
     /// It is thus safe to drop the underlying connection as soon as [Error::ConnectionClosed]
     /// is returned from [`read`](Self::read) or [`flush`](Self::flush).
-    pub fn close(&mut self, code: Option<CloseFrame>) -> Result<()> {
-        self.context.close(&mut self.socket, code)
-    }
+    pub fn close(&mut self, code: Option<CloseFrame>) -> Result<()> { unreachable!() 
+
+}
 
     /// Old name for [`read`](Self::read).
     #[deprecated(note = "Use `read`")]
-    pub fn read_message(&mut self) -> Result<Message> {
-        self.read()
-    }
+    pub fn read_message(&mut self) -> Result<Message> { unreachable!() 
+
+}
 
     /// Old name for [`send`](Self::send).
     #[deprecated(note = "Use `send`")]
-    pub fn write_message(&mut self, message: Message) -> Result<()> {
-        self.send(message)
-    }
+    pub fn write_message(&mut self, message: Message) -> Result<()> { unreachable!() 
+
+}
 
     /// Old name for [`flush`](Self::flush).
     #[deprecated(note = "Use `flush`")]
-    pub fn write_pending(&mut self) -> Result<()> {
-        self.flush()
-    }
+    pub fn write_pending(&mut self) -> Result<()> { unreachable!() 
+
+}
 }
 
 /// A context for managing WebSocket stream.
@@ -382,10 +382,10 @@ impl WebSocketContext {
     ///
     /// # Panics
     /// Panics if config is invalid e.g. `max_write_buffer_size <= write_buffer_size`.
-    pub fn new(role: Role, config: Option<WebSocketConfig>) -> Self {
-        let conf = config.unwrap_or_default();
-        Self::_new(role, FrameCodec::new(conf.read_buffer_size), conf)
-    }
+    pub fn new(role: Role, config: Option<WebSocketConfig>) -> Self { unreachable!() 
+
+
+}
 
     /// Create a WebSocket context that manages a post-handshake stream.
     ///
@@ -415,32 +415,32 @@ impl WebSocketContext {
     ///
     /// # Panics
     /// Panics if config is invalid e.g. `max_write_buffer_size <= write_buffer_size`.
-    pub fn set_config(&mut self, set_func: impl FnOnce(&mut WebSocketConfig)) {
-        set_func(&mut self.config);
-        self.config.assert_valid();
-        self.frame.set_max_out_buffer_len(self.config.max_write_buffer_size);
-        self.frame.set_out_buffer_write_len(self.config.write_buffer_size);
-    }
+    pub fn set_config(&mut self, set_func: impl FnOnce(&mut WebSocketConfig)) { unreachable!() 
+
+
+
+
+}
 
     /// Read the configuration.
-    pub fn get_config(&self) -> &WebSocketConfig {
-        &self.config
-    }
+    pub fn get_config(&self) -> &WebSocketConfig { unreachable!() 
+
+}
 
     /// Check if it is possible to read messages.
     ///
     /// Reading is impossible after receiving `Message::Close`. It is still possible after
     /// sending close frame since the peer still may send some data before confirming close.
-    pub fn can_read(&self) -> bool {
-        self.state.can_read()
-    }
+    pub fn can_read(&self) -> bool { unreachable!() 
+
+}
 
     /// Check if it is possible to write messages.
     ///
     /// Writing gets impossible immediately after sending or receiving `Message::Close`.
-    pub fn can_write(&self) -> bool {
-        self.state.is_active()
-    }
+    pub fn can_write(&self) -> bool { unreachable!() 
+
+}
 
     /// Read a message from the provided stream, if possible.
     ///

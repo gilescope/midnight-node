@@ -32,50 +32,50 @@ pub struct TableSection {
 
 impl TableSection {
     /// Construct a new table section encoder.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// The number of tables in the section.
-    pub fn len(&self) -> u32 {
-        self.num_added
-    }
+    pub fn len(&self) -> u32 { unreachable!() 
+
+}
 
     /// Determines if the section is empty.
-    pub fn is_empty(&self) -> bool {
-        self.num_added == 0
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Define a table.
-    pub fn table(&mut self, table_type: TableType) -> &mut Self {
-        table_type.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn table(&mut self, table_type: TableType) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Define a table with an explicit initialization expression.
     ///
     /// Note that this is part of the function-references proposal.
-    pub fn table_with_init(&mut self, table_type: TableType, init: &ConstExpr) -> &mut Self {
-        self.bytes.push(0x40);
-        self.bytes.push(0x00);
-        table_type.encode(&mut self.bytes);
-        init.encode(&mut self.bytes);
-        self.num_added += 1;
-        self
-    }
+    pub fn table_with_init(&mut self, table_type: TableType, init: &ConstExpr) -> &mut Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Encode for TableSection {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        encode_section(sink, self.num_added, &self.bytes);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 impl Section for TableSection {
-    fn id(&self) -> u8 {
-        SectionId::Table.into()
-    }
+    fn id(&self) -> u8 { unreachable!() 
+
+}
 }
 
 /// A table's type.
@@ -97,34 +97,34 @@ pub struct TableType {
 
 impl TableType {
     /// Returns the type used to index this table.
-    pub fn index_type(&self) -> ValType {
-        if self.table64 {
-            ValType::I64
-        } else {
-            ValType::I32
-        }
-    }
+    pub fn index_type(&self) -> ValType { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Encode for TableType {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        let mut flags = 0;
-        if self.maximum.is_some() {
-            flags |= 0b001;
-        }
-        if self.shared {
-            flags |= 0b010;
-        }
-        if self.table64 {
-            flags |= 0b100;
-        }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
 
-        self.element_type.encode(sink);
-        sink.push(flags);
-        self.minimum.encode(sink);
 
-        if let Some(max) = self.maximum {
-            max.encode(sink);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

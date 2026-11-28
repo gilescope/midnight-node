@@ -20,15 +20,15 @@ pub trait Name: Message {
     /// e.g. `google.rpc.BadRequest.FieldViolation`.
     /// By default, this is the package name followed by the message name.
     /// Fully-qualified names must be unique within a domain of Type URLs.
-    fn full_name() -> String {
-        format!("{}.{}", Self::PACKAGE, Self::NAME)
-    }
+    fn full_name() -> String { unreachable!() 
+
+}
 
     /// Type URL for this [`Message`], which by default is the full name with a
     /// leading slash, but may also include a leading domain name, e.g.
     /// `type.googleapis.com/google.profile.Person`.
     /// This can be used when serializing with the [`Any`] type.
-    fn type_url() -> String {
-        format!("/{}", Self::full_name())
-    }
+    fn type_url() -> String { unreachable!() 
+
+}
 }

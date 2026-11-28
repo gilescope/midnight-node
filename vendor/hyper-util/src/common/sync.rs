@@ -57,9 +57,9 @@ impl<T> SyncWrapper<T> {
     /// assert_eq!(wrapped.into_inner(), 42);
     /// ```
     #[allow(dead_code)]
-    pub(crate) fn into_inner(self) -> T {
-        self.0
-    }
+    pub(crate) fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 // this is safe because the only operations permitted on this data structure require exclusive

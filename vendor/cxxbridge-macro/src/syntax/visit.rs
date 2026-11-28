@@ -1,9 +1,9 @@
 use crate::syntax::Type;
 
 pub(crate) trait Visit<'a> {
-    fn visit_type(&mut self, ty: &'a Type) {
-        visit_type(self, ty);
-    }
+    fn visit_type(&mut self, ty: &'a Type) { unreachable!() 
+
+}
 }
 
 pub(crate) fn visit_type<'a, V>(visitor: &mut V, ty: &'a Type)

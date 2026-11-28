@@ -90,9 +90,9 @@ pub struct LineColumn {
 }
 
 impl std::fmt::Debug for LineColumn {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}:{}", self.line, self.column)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+}
 }
 
 impl Parser {
@@ -109,18 +109,18 @@ impl Parser {
     /// The exact meaning is unspecified,
     /// but for GraphQL constructs like selection sets whose syntax can be nested,
     /// the nesting level encountered during parsing counts towards this limit.
-    pub fn recursion_limit(mut self, value: usize) -> Self {
-        self.recursion_limit = Some(value);
-        self
-    }
+    pub fn recursion_limit(mut self, value: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Configure the limit on the number of tokens to parse.
     /// If an input document is too big, parsing will be aborted.
     /// By default, there is no limit.
-    pub fn token_limit(mut self, value: usize) -> Self {
-        self.token_limit = Some(value);
-        self
-    }
+    pub fn token_limit(mut self, value: usize) -> Self { unreachable!() 
+
+
+}
 
     /// Parse the given source text into an AST document.
     ///
@@ -130,11 +130,11 @@ impl Parser {
         &mut self,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Document, WithErrors<Document>> {
-        let mut errors = DiagnosticList::new(Default::default());
-        let ast = self.parse_ast_inner(source_text, path, FileId::new(), &mut errors);
-        errors.into_result_with(ast)
-    }
+    ) -> Result<Document, WithErrors<Document>> { unreachable!() 
+
+
+
+}
 
     pub(crate) fn parse_ast_inner(
         &mut self,
@@ -218,11 +218,11 @@ impl Parser {
         &mut self,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<Schema, WithErrors<Schema>> {
-        let mut builder = Schema::builder();
-        self.parse_into_schema_builder(source_text, path, &mut builder);
-        builder.build()
-    }
+    ) -> Result<Schema, WithErrors<Schema>> { unreachable!() 
+
+
+
+}
 
     /// Parse the given source text as an additional input to a schema builder.
     ///
@@ -253,10 +253,10 @@ impl Parser {
         schema: &Valid<Schema>,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<ExecutableDocument, WithErrors<ExecutableDocument>> {
-        let (document, errors) = self.parse_executable_inner(schema, source_text, path);
-        errors.into_result_with(document)
-    }
+    ) -> Result<ExecutableDocument, WithErrors<ExecutableDocument>> { unreachable!() 
+
+
+}
 
     /// Parse the given source text as an additional input to an executable document builder.
     ///
@@ -271,11 +271,11 @@ impl Parser {
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
         builder: &mut executable::ExecutableDocumentBuilder,
-    ) {
-        let ast = self.parse_ast_inner(source_text, path, FileId::new(), builder.errors);
-        let type_system_definitions_are_errors = true;
-        builder.add_ast_document(&ast, type_system_definitions_are_errors);
-    }
+    ) { unreachable!() 
+
+
+
+}
 
     pub(crate) fn parse_executable_inner(
         &mut self,
@@ -300,29 +300,29 @@ impl Parser {
         &mut self,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<(Valid<Schema>, Valid<ExecutableDocument>), DiagnosticList> {
-        let mut builder = SchemaBuilder::new();
-        let ast = self.parse_ast_inner(source_text, path, FileId::new(), &mut builder.errors);
-        let executable_definitions_are_errors = false;
-        let type_system_definitions_are_errors = false;
-        builder.add_ast_document_not_adding_sources(&ast, executable_definitions_are_errors);
-        let (mut schema, mut errors) = builder.build_inner();
-        let executable = crate::executable::from_ast::document_from_ast(
-            Some(&schema),
-            &ast,
-            &mut errors,
-            type_system_definitions_are_errors,
-        );
-        crate::schema::validation::validate_schema(&mut errors, &mut schema);
-        crate::executable::validation::validate_executable_document(
-            &mut errors,
-            &schema,
-            &executable,
-        );
-        errors
-            .into_result()
-            .map(|()| (Valid(schema), Valid(executable)))
-    }
+    ) -> Result<(Valid<Schema>, Valid<ExecutableDocument>), DiagnosticList> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse the given source text (e.g. `field_1 field_2 { field_2_1 }`
     /// as a selection set with optional outer brackets.
@@ -337,10 +337,10 @@ impl Parser {
         type_name: ast::NamedType,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<executable::FieldSet, WithErrors<executable::FieldSet>> {
-        let (field_set, errors) = self.parse_field_set_inner(schema, type_name, source_text, path);
-        errors.into_result_with(field_set)
-    }
+    ) -> Result<executable::FieldSet, WithErrors<executable::FieldSet>> { unreachable!() 
+
+
+}
 
     pub(crate) fn parse_field_set_inner(
         &mut self,
@@ -348,35 +348,35 @@ impl Parser {
         type_name: ast::NamedType,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> (executable::FieldSet, DiagnosticList) {
-        let file_id = FileId::new();
-        let mut errors = DiagnosticList::new(Default::default());
-        let tree = self.parse_common(
-            source_text.into(),
-            path.as_ref().to_owned(),
-            file_id,
-            &mut errors,
-            |parser| parser.parse_selection_set(),
-        );
-        let ast = ast::from_cst::convert_selection_set(&tree.field_set(), file_id);
-        let mut selection_set = executable::SelectionSet::new(type_name);
-        let mut build_errors = executable::from_ast::BuildErrors {
-            errors: &mut errors,
-            path: executable::SelectionPath {
-                nested_fields: Vec::new(),
-                // 🤷
-                root: executable::ExecutableDefinitionName::AnonymousOperation(
-                    ast::OperationType::Query,
-                ),
-            },
-        };
-        selection_set.extend_from_ast(Some(schema), &mut build_errors, &ast);
-        let field_set = executable::FieldSet {
-            sources: errors.sources.clone(),
-            selection_set,
-        };
-        (field_set, errors)
-    }
+    ) -> (executable::FieldSet, DiagnosticList) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Parse the given source text (e.g. `[Foo!]!`) as a reference to a GraphQL type.
     ///
@@ -386,38 +386,38 @@ impl Parser {
         &mut self,
         source_text: impl Into<String>,
         path: impl AsRef<Path>,
-    ) -> Result<ast::Type, DiagnosticList> {
-        let mut errors = DiagnosticList::new(Default::default());
-        let file_id = FileId::new();
-        let tree = self.parse_common(
-            source_text.into(),
-            path.as_ref().to_owned(),
-            file_id,
-            &mut errors,
-            |parser| parser.parse_type(),
-        );
-        errors.into_result().map(|()| {
-            tree.ty()
-                .convert(file_id)
-                .expect("conversion should be infallible if there were no syntax errors")
-        })
-    }
+    ) -> Result<ast::Type, DiagnosticList> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// What level of recursion was reached during the last call to a `parse_*` method.
     ///
     /// Collecting this on a corpus of documents can help decide
     /// how to set [`recursion_limit`][Self::recursion_limit].
-    pub fn recursion_reached(&self) -> usize {
-        self.recursion_reached
-    }
+    pub fn recursion_reached(&self) -> usize { unreachable!() 
+
+}
 
     /// How many tokens were created during the last call to a `parse_*` method.
     ///
     /// Collecting this on a corpus of documents can help decide
     /// how to set [`token_limit`][Self::token_limit].
-    pub fn tokens_reached(&self) -> usize {
-        self.tokens_reached
-    }
+    pub fn tokens_reached(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl SourceFile {
@@ -427,9 +427,9 @@ impl SourceFile {
         &self.path
     }
 
-    pub fn source_text(&self) -> &str {
-        &self.source_text
-    }
+    pub fn source_text(&self) -> &str { unreachable!() 
+
+}
 
     pub(crate) fn ariadne(&self) -> &ariadne::Source {
         self.source.get_or_init(|| {
@@ -442,43 +442,43 @@ impl SourceFile {
     /// Get [`LineColumn`] for the given 0-indexed UTF-8 byte `offset` from the start of the file.
     ///
     /// Returns None if the offset is out of bounds.
-    pub fn get_line_column(&self, offset: usize) -> Option<LineColumn> {
-        let (_, zero_indexed_line, zero_indexed_column) = self.ariadne().get_byte_line(offset)?;
-        Some(LineColumn {
-            line: zero_indexed_line + 1,
-            column: zero_indexed_column + 1,
-        })
-    }
+    pub fn get_line_column(&self, offset: usize) -> Option<LineColumn> { unreachable!() 
+
+
+
+
+
+}
 
     /// Get starting and ending [`LineColumn`]s for the given `range` 0-indexed UTF-8 byte offsets.
     ///
     /// Returns `None` if either offset is out of bounds.
-    pub fn get_line_column_range(&self, range: Range<usize>) -> Option<Range<LineColumn>> {
-        let start = self.get_line_column(range.start)?;
-        let end = self.get_line_column(range.end)?;
-        Some(start..end)
-    }
+    pub fn get_line_column_range(&self, range: Range<usize>) -> Option<Range<LineColumn>> { unreachable!() 
+
+
+
+}
 }
 
 impl std::fmt::Debug for SourceFile {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let Self {
-            path,
-            source_text,
-            source: _, // Skipped: it’s a cache and would make debugging other things noisy
-        } = self;
-        let mut debug_struct = f.debug_struct("SourceFile");
-        debug_struct.field("path", path);
-        if path != std::path::Path::new("built_in.graphql") {
-            debug_struct.field("source_text", source_text);
-        } else {
-            debug_struct.field(
-                "source_text",
-                &format_args!("include_str!(\"built_in.graphql\")"),
-            );
-        }
-        debug_struct.finish()
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::fmt::Debug for FileId {
@@ -597,9 +597,9 @@ impl SourceSpan {
     }
 
     /// Returns the length of the range, in UTF-8 bytes
-    pub fn node_len(&self) -> usize {
-        self.text_range.len().into()
-    }
+    pub fn node_len(&self) -> usize { unreachable!() 
+
+}
 
     /// Best effort at making a location with the given start and end
     pub fn recompose(start_of: Option<Self>, end_of: Option<Self>) -> Option<Self> {
@@ -620,27 +620,27 @@ impl SourceSpan {
     }
 
     /// The line and column numbers of [`Self::offset`]
-    pub fn line_column(&self, sources: &SourceMap) -> Option<LineColumn> {
-        let source = sources.get(&self.file_id)?;
-        source.get_line_column(self.offset())
-    }
+    pub fn line_column(&self, sources: &SourceMap) -> Option<LineColumn> { unreachable!() 
+
+
+}
 
     /// The line and column numbers of the range from [`Self::offset`] to [`Self::end_offset`]
     /// inclusive.
-    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> {
-        let source = sources.get(&self.file_id)?;
-        source.get_line_column_range(self.offset()..self.end_offset())
-    }
+    pub fn line_column_range(&self, sources: &SourceMap) -> Option<Range<LineColumn>> { unreachable!() 
+
+
+}
 }
 
 impl std::fmt::Debug for SourceSpan {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "{}..{} @{:?}",
-            self.offset(),
-            self.end_offset(),
-            self.file_id,
-        )
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+}
 }

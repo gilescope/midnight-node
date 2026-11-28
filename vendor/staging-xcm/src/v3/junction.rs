@@ -78,28 +78,28 @@ pub enum NetworkId {
 }
 
 impl From<NewNetworkId> for Option<NetworkId> {
-	fn from(new: NewNetworkId) -> Self {
-		Some(NetworkId::from(new))
-	}
+	fn from(new: NewNetworkId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<NewNetworkId> for NetworkId {
-	fn from(new: NewNetworkId) -> Self {
-		use NewNetworkId::*;
-		match new {
-			ByGenesis(hash) => Self::ByGenesis(hash),
-			ByFork { block_number, block_hash } => Self::ByFork { block_number, block_hash },
-			Polkadot => Self::Polkadot,
-			Kusama => Self::Kusama,
-			Westend => Self::Westend,
-			Rococo => Self::Rococo,
-			Wococo => Self::Wococo,
-			Ethereum { chain_id } => Self::Ethereum { chain_id },
-			BitcoinCore => Self::BitcoinCore,
-			BitcoinCash => Self::BitcoinCash,
-			PolkadotBulletin => Self::PolkadotBulletin,
-		}
-	}
+	fn from(new: NewNetworkId) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An identifier of a pluralistic body.
@@ -201,14 +201,14 @@ pub enum BodyPart {
 
 impl BodyPart {
 	/// Returns `true` if the part represents a strict majority (> 50%) of the body in question.
-	pub fn is_majority(&self) -> bool {
-		match self {
-			BodyPart::Fraction { nom, denom } if *nom * 2 > *denom => true,
-			BodyPart::AtLeastProportion { nom, denom } if *nom * 2 > *denom => true,
-			BodyPart::MoreThanProportion { nom, denom } if *nom * 2 >= *denom => true,
-			_ => false,
-		}
-	}
+	pub fn is_majority(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A single item in a path to describe the relative location of a consensus system.
@@ -291,85 +291,85 @@ pub enum Junction {
 }
 
 impl From<NetworkId> for Junction {
-	fn from(n: NetworkId) -> Self {
-		Self::GlobalConsensus(n)
-	}
+	fn from(n: NetworkId) -> Self { unreachable!() 
+
+}
 }
 
 impl From<[u8; 32]> for Junction {
-	fn from(id: [u8; 32]) -> Self {
-		Self::AccountId32 { network: None, id }
-	}
+	fn from(id: [u8; 32]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<BoundedVec<u8, ConstU32<32>>> for Junction {
-	fn from(key: BoundedVec<u8, ConstU32<32>>) -> Self {
-		key.as_bounded_slice().into()
-	}
+	fn from(key: BoundedVec<u8, ConstU32<32>>) -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> From<BoundedSlice<'a, u8, ConstU32<32>>> for Junction {
-	fn from(key: BoundedSlice<'a, u8, ConstU32<32>>) -> Self {
-		let mut data = [0u8; 32];
-		data[..key.len()].copy_from_slice(&key[..]);
-		Self::GeneralKey { length: key.len() as u8, data }
-	}
+	fn from(key: BoundedSlice<'a, u8, ConstU32<32>>) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<'a> TryFrom<&'a Junction> for BoundedSlice<'a, u8, ConstU32<32>> {
 	type Error = ();
-	fn try_from(key: &'a Junction) -> Result<Self, ()> {
-		match key {
-			Junction::GeneralKey { length, data } => {
-				BoundedSlice::try_from(&data[..data.len().min(*length as usize)]).map_err(|_| ())
-			},
-			_ => Err(()),
-		}
-	}
+	fn try_from(key: &'a Junction) -> Result<Self, ()> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<[u8; 20]> for Junction {
-	fn from(key: [u8; 20]) -> Self {
-		Self::AccountKey20 { network: None, key }
-	}
+	fn from(key: [u8; 20]) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u64> for Junction {
-	fn from(index: u64) -> Self {
-		Self::AccountIndex64 { network: None, index }
-	}
+	fn from(index: u64) -> Self { unreachable!() 
+
+}
 }
 
 impl From<u128> for Junction {
-	fn from(id: u128) -> Self {
-		Self::GeneralIndex(id)
-	}
+	fn from(id: u128) -> Self { unreachable!() 
+
+}
 }
 
 impl TryFrom<NewJunction> for Junction {
 	type Error = ();
 
-	fn try_from(value: NewJunction) -> Result<Self, Self::Error> {
-		use NewJunction::*;
-		Ok(match value {
-			Parachain(id) => Self::Parachain(id),
-			AccountId32 { network: maybe_network, id } => {
-				Self::AccountId32 { network: maybe_network.map(|network| network.into()), id }
-			},
-			AccountIndex64 { network: maybe_network, index } => {
-				Self::AccountIndex64 { network: maybe_network.map(|network| network.into()), index }
-			},
-			AccountKey20 { network: maybe_network, key } => {
-				Self::AccountKey20 { network: maybe_network.map(|network| network.into()), key }
-			},
-			PalletInstance(index) => Self::PalletInstance(index),
-			GeneralIndex(id) => Self::GeneralIndex(id),
-			GeneralKey { length, data } => Self::GeneralKey { length, data },
-			OnlyChild => Self::OnlyChild,
-			Plurality { id, part } => Self::Plurality { id, part },
-			GlobalConsensus(network) => Self::GlobalConsensus(network.into()),
-		})
-	}
+	fn try_from(value: NewJunction) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Junction {
@@ -396,13 +396,13 @@ impl Junction {
 	}
 
 	/// Remove the `NetworkId` value.
-	pub fn remove_network_id(&mut self) {
-		use Junction::*;
-		match self {
-			AccountId32 { ref mut network, .. } |
-			AccountIndex64 { ref mut network, .. } |
-			AccountKey20 { ref mut network, .. } => *network = None,
-			_ => {},
-		}
-	}
+	pub fn remove_network_id(&mut self) { unreachable!() 
+
+
+
+
+
+
+
+}
 }

@@ -56,19 +56,19 @@ pub(crate) fn read_product_commitments<S: SelfEmulation>(
     layouter: &mut impl Layouter<S::F>,
     transcript_gadget: &mut TranscriptGadget<S>,
     cs: &ConstraintSystem<S::F>,
-) -> Result<Committed<S>, Error> {
-    let chunk_len = cs.degree() - 2;
+) -> Result<Committed<S>, Error> { unreachable!() 
 
-    let permutation_product_commitments = cs
-        .permutation()
-        .get_columns()
-        .chunks(chunk_len)
-        .map(|_| transcript_gadget.read_point(layouter))
-        .collect::<Result<Vec<_>, _>>()?;
 
-    Ok(Committed {
-        permutation_product_commitments,
-    })
+
+
+
+
+
+
+
+
+
+
 }
 
 /// This is the in-circuit analog of `evaluate` implemented for `VerifyingKey`
@@ -80,12 +80,12 @@ pub(crate) fn evaluate_permutation_common<S: SelfEmulation>(
     layouter: &mut impl Layouter<S::F>,
     transcript_gadget: &mut TranscriptGadget<S>,
     nb_perm_commitments: usize,
-) -> Result<CommonEvaluated<S>, Error> {
-    let permutation_evals = (0..nb_perm_commitments)
-        .map(|_| transcript_gadget.read_scalar(layouter))
-        .collect::<Result<Vec<_>, _>>()?;
+) -> Result<CommonEvaluated<S>, Error> { unreachable!() 
 
-    Ok(CommonEvaluated { permutation_evals })
+
+
+
+
 }
 
 impl<S: SelfEmulation> Committed<S> {
@@ -93,30 +93,30 @@ impl<S: SelfEmulation> Committed<S> {
         self,
         layouter: &mut impl Layouter<S::F>,
         transcript_gadget: &mut TranscriptGadget<S>,
-    ) -> Result<Evaluated<S>, Error> {
-        let mut sets = vec![];
+    ) -> Result<Evaluated<S>, Error> { unreachable!() 
 
-        let mut iter = self.permutation_product_commitments.into_iter();
 
-        while let Some(permutation_product_commitment) = iter.next() {
-            let permutation_product_eval = transcript_gadget.read_scalar(layouter)?;
-            let permutation_product_next_eval = transcript_gadget.read_scalar(layouter)?;
-            let permutation_product_last_eval = if iter.len() > 0 {
-                Some(transcript_gadget.read_scalar(layouter)?)
-            } else {
-                None
-            };
 
-            sets.push(EvaluatedSet {
-                permutation_product_commitment,
-                permutation_product_eval,
-                permutation_product_next_eval,
-                permutation_product_last_eval,
-            });
-        }
 
-        Ok(Evaluated { sets })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 // "expressions" is implemented in `expressions/permutation.rs`
@@ -128,37 +128,37 @@ impl<S: SelfEmulation> Evaluated<S> {
         x: &AssignedNative<S::F>,          // evaluation point x
         x_next: &AssignedNative<S::F>,     // x * \omega
         x_last: &AssignedNative<S::F>,     // x * \omega^(-blinding_factors + 1)
-    ) -> Vec<VerifierQuery<S>> {
-        let mut queries = vec![];
-        for set in self.sets.iter() {
-            // Open permutation product commitments at x and \omega^{-1} x
-            // Open permutation product commitments at x and \omega x
-            queries.push(VerifierQuery::new(
-                one,
-                x,
-                &set.permutation_product_commitment,
-                &set.permutation_product_eval,
-            ));
-            queries.push(VerifierQuery::new(
-                one,
-                x_next,
-                &set.permutation_product_commitment,
-                &set.permutation_product_next_eval,
-            ));
-        }
+    ) -> Vec<VerifierQuery<S>> { unreachable!() 
 
-        // Open it at \omega^{last} x for all but the last set
-        for set in self.sets.iter().rev().skip(1) {
-            queries.push(VerifierQuery::new(
-                one,
-                x_last,
-                &set.permutation_product_commitment,
-                &set.clone().permutation_product_last_eval.unwrap(),
-            ));
-        }
 
-        queries
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<S: SelfEmulation> CommonEvaluated<S> {
@@ -170,13 +170,13 @@ impl<S: SelfEmulation> CommonEvaluated<S> {
         commitment_names: &[String],
         one: &AssignedBoundedScalar<S::F>, // 1
         x: &AssignedNative<S::F>,          // evaluation point x
-    ) -> Vec<VerifierQuery<S>> {
-        assert_eq!(commitment_names.len(), self.permutation_evals.len());
+    ) -> Vec<VerifierQuery<S>> { unreachable!() 
 
-        commitment_names
-            .iter()
-            .zip(self.permutation_evals.iter())
-            .map(|(com_name, eval)| VerifierQuery::new_fixed(one, x, com_name, eval))
-            .collect()
-    }
+
+
+
+
+
+
+}
 }

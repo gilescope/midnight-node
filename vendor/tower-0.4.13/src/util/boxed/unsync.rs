@@ -30,10 +30,10 @@ impl<T, U, E> UnsyncBoxService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + 'static,
         S::Future: 'static,
-    {
-        let inner = Box::new(UnsyncBoxed { inner });
-        UnsyncBoxService { inner }
-    }
+    { unreachable!() 
+
+
+}
 
     /// Returns a [`Layer`] for wrapping a [`Service`] in an [`UnsyncBoxService`] middleware.
     ///
@@ -42,9 +42,9 @@ impl<T, U, E> UnsyncBoxService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + 'static,
         S::Future: 'static,
-    {
-        layer_fn(Self::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U, E> Service<T> for UnsyncBoxService<T, U, E> {
@@ -52,19 +52,19 @@ impl<T, U, E> Service<T> for UnsyncBoxService<T, U, E> {
     type Error = E;
     type Future = UnsyncBoxFuture<U, E>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> { unreachable!() 
 
-    fn call(&mut self, request: T) -> UnsyncBoxFuture<U, E> {
-        self.inner.call(request)
-    }
+}
+
+    fn call(&mut self, request: T) -> UnsyncBoxFuture<U, E> { unreachable!() 
+
+}
 }
 
 impl<T, U, E> fmt::Debug for UnsyncBoxService<T, U, E> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("UnsyncBoxService").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<S, Request> Service<Request> for UnsyncBoxed<S>
@@ -76,11 +76,11 @@ where
     type Error = S::Error;
     type Future = Pin<Box<dyn Future<Output = Result<S::Response, S::Error>>>>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.inner.poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, request: Request) -> Self::Future {
-        Box::pin(self.inner.call(request))
-    }
+}
+
+    fn call(&mut self, request: Request) -> Self::Future { unreachable!() 
+
+}
 }

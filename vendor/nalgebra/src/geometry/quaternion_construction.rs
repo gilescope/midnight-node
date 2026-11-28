@@ -63,17 +63,17 @@ impl<T> Quaternion<T> {
     where
         T: Scalar,
         To: SupersetOf<T>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Quaternion<T> {
     /// Constructs a pure quaternion.
     #[inline]
-    pub fn from_imag(vector: Vector3<T>) -> Self {
-        Self::from_parts(T::zero(), vector)
-    }
+    pub fn from_imag(vector: Vector3<T>) -> Self { unreachable!() 
+
+}
 
     /// Creates a new quaternion from its scalar and vector parts. Note that the arguments order does
     /// **not** follow the storage order.
@@ -94,20 +94,20 @@ impl<T: SimdRealField> Quaternion<T> {
     pub fn from_parts<SB>(scalar: T, vector: Vector<T, U3, SB>) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        Self::new(
-            scalar,
-            vector[0].clone(),
-            vector[1].clone(),
-            vector[2].clone(),
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Constructs a real quaternion.
     #[inline]
-    pub fn from_real(r: T) -> Self {
-        Self::from_parts(r, Vector3::zero())
-    }
+    pub fn from_real(r: T) -> Self { unreachable!() 
+
+}
 
     /// The quaternion multiplicative identity.
     ///
@@ -121,9 +121,9 @@ impl<T: SimdRealField> Quaternion<T> {
     /// assert_eq!(q2 * q, q2);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::from_real(T::one())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 }
 
 // TODO: merge with the previous block.
@@ -138,11 +138,11 @@ where
     pub fn from_polar_decomposition<SB>(scale: T, theta: T, axis: Unit<Vector<T, U3, SB>>) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        let rot = UnitQuaternion::<T>::from_axis_angle(&axis, theta * crate::convert(2.0f64));
+    { unreachable!() 
 
-        rot.into_inner() * scale
-    }
+
+
+}
 }
 
 impl<T: SimdRealField> One for Quaternion<T>
@@ -150,9 +150,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 impl<T: SimdRealField> Zero for Quaternion<T>
@@ -160,14 +160,14 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn zero() -> Self {
-        Self::from(Vector4::zero())
-    }
+    fn zero() -> Self { unreachable!() 
+
+}
 
     #[inline]
-    fn is_zero(&self) -> bool {
-        self.coords.is_zero()
-    }
+    fn is_zero(&self) -> bool { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -176,9 +176,9 @@ where
     Standard: Distribution<T>,
 {
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Quaternion<T> {
-        Quaternion::new(rng.gen(), rng.gen(), rng.gen(), rng.gen())
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> Quaternion<T> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -187,14 +187,14 @@ where
     Owned<T, U4>: Send,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        Self::new(
-            T::arbitrary(g),
-            T::arbitrary(g),
-            T::arbitrary(g),
-            T::arbitrary(g),
-        )
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> UnitQuaternion<T>
@@ -217,9 +217,9 @@ where
     /// assert_eq!(q * p, p);
     /// ```
     #[inline]
-    pub fn identity() -> Self {
-        Self::new_unchecked(Quaternion::identity())
-    }
+    pub fn identity() -> Self { unreachable!() 
+
+}
 
     /// Cast the components of `self` to another type.
     ///
@@ -234,9 +234,9 @@ where
     pub fn cast<To: Scalar>(self) -> UnitQuaternion<To>
     where
         To: SupersetOf<T>,
-    {
-        crate::convert(self)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new quaternion from a unit vector (the rotation axis) and an angle
     /// (the rotation angle).
@@ -265,20 +265,20 @@ where
     pub fn from_axis_angle<SB>(axis: &Unit<Vector<T, U3, SB>>, angle: T) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        let (sang, cang) = (angle / crate::convert(2.0f64)).simd_sin_cos();
+    { unreachable!() 
 
-        let q = Quaternion::from_parts(cang, axis.as_ref() * sang);
-        Self::new_unchecked(q)
-    }
+
+
+
+}
 
     /// Creates a new unit quaternion from a quaternion.
     ///
     /// The input quaternion will be normalized.
     #[inline]
-    pub fn from_quaternion(q: Quaternion<T>) -> Self {
-        Self::new_normalize(q)
-    }
+    pub fn from_quaternion(q: Quaternion<T>) -> Self { unreachable!() 
+
+}
 
     /// Creates a new unit quaternion from Euler angles.
     ///
@@ -295,20 +295,20 @@ where
     /// assert_relative_eq!(euler.2, 0.3, epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn from_euler_angles(roll: T, pitch: T, yaw: T) -> Self {
-        let (sr, cr) = (roll * crate::convert(0.5f64)).simd_sin_cos();
-        let (sp, cp) = (pitch * crate::convert(0.5f64)).simd_sin_cos();
-        let (sy, cy) = (yaw * crate::convert(0.5f64)).simd_sin_cos();
+    pub fn from_euler_angles(roll: T, pitch: T, yaw: T) -> Self { unreachable!() 
 
-        let q = Quaternion::new(
-            cr.clone() * cp.clone() * cy.clone() + sr.clone() * sp.clone() * sy.clone(),
-            sr.clone() * cp.clone() * cy.clone() - cr.clone() * sp.clone() * sy.clone(),
-            cr.clone() * sp.clone() * cy.clone() + sr.clone() * cp.clone() * sy.clone(),
-            cr * cp * sy - sr * sp * cy,
-        );
 
-        Self::new_unchecked(q)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds an unit quaternion from a basis assumed to be orthonormal.
     ///
@@ -316,10 +316,10 @@ where
     /// orthonormal basis, i.e., all vectors are normalized, and the are
     /// all orthogonal to each other. These invariants are not checked
     /// by this method.
-    pub fn from_basis_unchecked(basis: &[Vector3<T>; 3]) -> Self {
-        let rot = Rotation3::from_basis_unchecked(basis);
-        Self::from_rotation_matrix(&rot)
-    }
+    pub fn from_basis_unchecked(basis: &[Vector3<T>; 3]) -> Self { unreachable!() 
+
+
+}
 
     /// Builds an unit quaternion from a rotation matrix.
     ///
@@ -336,74 +336,74 @@ where
     /// assert_relative_eq!(q.angle(), rot.angle(), epsilon = 1.0e-6);
     /// ```
     #[inline]
-    pub fn from_rotation_matrix(rotmat: &Rotation3<T>) -> Self {
-        // Robust matrix to quaternion transformation.
-        // See https://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToQuaternion
-        let tr = rotmat[(0, 0)].clone() + rotmat[(1, 1)].clone() + rotmat[(2, 2)].clone();
-        let quarter: T = crate::convert(0.25);
+    pub fn from_rotation_matrix(rotmat: &Rotation3<T>) -> Self { unreachable!() 
 
-        let res = tr.clone().simd_gt(T::zero()).if_else3(
-            || {
-                let denom = (tr.clone() + T::one()).simd_sqrt() * crate::convert(2.0);
-                Quaternion::new(
-                    quarter.clone() * denom.clone(),
-                    (rotmat[(2, 1)].clone() - rotmat[(1, 2)].clone()) / denom.clone(),
-                    (rotmat[(0, 2)].clone() - rotmat[(2, 0)].clone()) / denom.clone(),
-                    (rotmat[(1, 0)].clone() - rotmat[(0, 1)].clone()) / denom,
-                )
-            },
-            (
-                || {
-                    rotmat[(0, 0)].clone().simd_gt(rotmat[(1, 1)].clone())
-                        & rotmat[(0, 0)].clone().simd_gt(rotmat[(2, 2)].clone())
-                },
-                || {
-                    let denom = (T::one() + rotmat[(0, 0)].clone()
-                        - rotmat[(1, 1)].clone()
-                        - rotmat[(2, 2)].clone())
-                    .simd_sqrt()
-                        * crate::convert(2.0);
-                    Quaternion::new(
-                        (rotmat[(2, 1)].clone() - rotmat[(1, 2)].clone()) / denom.clone(),
-                        quarter.clone() * denom.clone(),
-                        (rotmat[(0, 1)].clone() + rotmat[(1, 0)].clone()) / denom.clone(),
-                        (rotmat[(0, 2)].clone() + rotmat[(2, 0)].clone()) / denom,
-                    )
-                },
-            ),
-            (
-                || rotmat[(1, 1)].clone().simd_gt(rotmat[(2, 2)].clone()),
-                || {
-                    let denom = (T::one() + rotmat[(1, 1)].clone()
-                        - rotmat[(0, 0)].clone()
-                        - rotmat[(2, 2)].clone())
-                    .simd_sqrt()
-                        * crate::convert(2.0);
-                    Quaternion::new(
-                        (rotmat[(0, 2)].clone() - rotmat[(2, 0)].clone()) / denom.clone(),
-                        (rotmat[(0, 1)].clone() + rotmat[(1, 0)].clone()) / denom.clone(),
-                        quarter.clone() * denom.clone(),
-                        (rotmat[(1, 2)].clone() + rotmat[(2, 1)].clone()) / denom,
-                    )
-                },
-            ),
-            || {
-                let denom = (T::one() + rotmat[(2, 2)].clone()
-                    - rotmat[(0, 0)].clone()
-                    - rotmat[(1, 1)].clone())
-                .simd_sqrt()
-                    * crate::convert(2.0);
-                Quaternion::new(
-                    (rotmat[(1, 0)].clone() - rotmat[(0, 1)].clone()) / denom.clone(),
-                    (rotmat[(0, 2)].clone() + rotmat[(2, 0)].clone()) / denom.clone(),
-                    (rotmat[(1, 2)].clone() + rotmat[(2, 1)].clone()) / denom.clone(),
-                    quarter.clone() * denom,
-                )
-            },
-        );
 
-        Self::new_unchecked(res)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Builds an unit quaternion by extracting the rotation part of the given transformation `m`.
     ///
@@ -413,9 +413,9 @@ where
     pub fn from_matrix(m: &Matrix3<T>) -> Self
     where
         T: RealField,
-    {
-        Rotation3::from_matrix(m).into()
-    }
+    { unreachable!() 
+
+}
 
     /// Builds an unit quaternion by extracting the rotation part of the given transformation `m`.
     ///
@@ -432,10 +432,10 @@ where
     pub fn from_matrix_eps(m: &Matrix3<T>, eps: T, max_iter: usize, guess: Self) -> Self
     where
         T: RealField,
-    {
-        let guess = Rotation3::from(guess);
-        Rotation3::from_matrix_eps(m, eps, max_iter, guess).into()
-    }
+    { unreachable!() 
+
+
+}
 
     /// The unit quaternion needed to make `a` and `b` be collinear and point toward the same
     /// direction. Returns `None` if both `a` and `b` are collinear and point to opposite directions, as then the
@@ -457,9 +457,9 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::scaled_rotation_between(a, b, T::one())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -485,17 +485,17 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        // TODO: code duplication with Rotation.
-        if let (Some(na), Some(nb)) = (
-            Unit::try_new(a.clone_owned(), T::zero()),
-            Unit::try_new(b.clone_owned(), T::zero()),
-        ) {
-            Self::scaled_rotation_between_axis(&na, &nb, s)
-        } else {
-            Some(Self::identity())
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// The unit quaternion needed to make `a` and `b` be collinear and point toward the same
     /// direction.
@@ -519,9 +519,9 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::scaled_rotation_between_axis(a, b, T::one())
-    }
+    { unreachable!() 
+
+}
 
     /// The smallest rotation needed to make `a` and `b` collinear and point toward the same
     /// direction, raised to the power `s`.
@@ -547,32 +547,32 @@ where
         T: RealField,
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        // TODO: code duplication with Rotation.
-        let c = na.cross(nb);
+    { unreachable!() 
 
-        if let Some(axis) = Unit::try_new(c, T::default_epsilon()) {
-            let cos = na.dot(nb);
 
-            // The cosinus may be out of [-1, 1] because of inaccuracies.
-            if cos <= -T::one() {
-                None
-            } else if cos >= T::one() {
-                Some(Self::identity())
-            } else {
-                Some(Self::from_axis_angle(&axis, cos.acos() * s))
-            }
-        } else if na.dot(nb) < T::zero() {
-            // PI
-            //
-            // The rotation axis is undefined but the angle not zero. This is not a
-            // simple rotation.
-            None
-        } else {
-            // Zero
-            Some(Self::identity())
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Creates an unit quaternion that corresponds to the local frame of an observer standing at the
     /// origin and looking toward `dir`.
@@ -601,9 +601,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::from_rotation_matrix(&Rotation3::face_towards(dir, up))
-    }
+    { unreachable!() 
+
+}
 
     /// Deprecated: Use [`UnitQuaternion::face_towards`] instead.
     #[deprecated(note = "renamed to `face_towards`")]
@@ -611,9 +611,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(dir, up)
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a right-handed look-at view matrix without translation.
     ///
@@ -642,9 +642,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(&-dir, up).inverse()
-    }
+    { unreachable!() 
+
+}
 
     /// Builds a left-handed look-at view matrix without translation.
     ///
@@ -673,9 +673,9 @@ where
     where
         SB: Storage<T, U3>,
         SC: Storage<T, U3>,
-    {
-        Self::face_towards(dir, up).inverse()
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new unit quaternion rotation from a rotation axis scaled by the rotation angle.
     ///
@@ -702,11 +702,11 @@ where
     pub fn new<SB>(axisangle: Vector<T, U3, SB>) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        let two: T = crate::convert(2.0f64);
-        let q = Quaternion::<T>::from_imag(axisangle / two).exp();
-        Self::new_unchecked(q)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a new unit quaternion rotation from a rotation axis scaled by the rotation angle.
     ///
@@ -733,11 +733,11 @@ where
     pub fn new_eps<SB>(axisangle: Vector<T, U3, SB>, eps: T) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        let two: T = crate::convert(2.0f64);
-        let q = Quaternion::<T>::from_imag(axisangle / two).exp_eps(eps);
-        Self::new_unchecked(q)
-    }
+    { unreachable!() 
+
+
+
+}
 
     /// Creates a new unit quaternion rotation from a rotation axis scaled by the rotation angle.
     ///
@@ -765,9 +765,9 @@ where
     pub fn from_scaled_axis<SB>(axisangle: Vector<T, U3, SB>) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        Self::new(axisangle)
-    }
+    { unreachable!() 
+
+}
 
     /// Creates a new unit quaternion rotation from a rotation axis scaled by the rotation angle.
     ///
@@ -795,9 +795,9 @@ where
     pub fn from_scaled_axis_eps<SB>(axisangle: Vector<T, U3, SB>, eps: T) -> Self
     where
         SB: Storage<T, U3>,
-    {
-        Self::new_eps(axisangle, eps)
-    }
+    { unreachable!() 
+
+}
 
     /// Create the mean unit quaternion from a data structure implementing `IntoIterator`
     /// returning unit quaternions.
@@ -827,32 +827,32 @@ where
     pub fn mean_of(unit_quaternions: impl IntoIterator<Item = Self>) -> Self
     where
         T: RealField,
-    {
-        let quaternions_matrix: Matrix4<T> = unit_quaternions
-            .into_iter()
-            .map(|q| q.as_vector() * q.as_vector().transpose())
-            .sum();
+    { unreachable!() 
 
-        assert!(!quaternions_matrix.is_zero());
 
-        let eigen_matrix = quaternions_matrix
-            .try_symmetric_eigen(T::RealField::default_epsilon(), 10)
-            .expect("Quaternions matrix could not be diagonalized. This behavior should not be possible.");
 
-        let max_eigenvalue_index = eigen_matrix
-            .eigenvalues
-            .iter()
-            .position(|v| *v == eigen_matrix.eigenvalues.max())
-            .unwrap();
 
-        let max_eigenvector = eigen_matrix.eigenvectors.column(max_eigenvalue_index);
-        UnitQuaternion::from_quaternion(Quaternion::new(
-            max_eigenvector[0].clone(),
-            max_eigenvector[1].clone(),
-            max_eigenvector[2].clone(),
-            max_eigenvector[3].clone(),
-        ))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: SimdRealField> One for UnitQuaternion<T>
@@ -860,9 +860,9 @@ where
     T::Element: SimdRealField,
 {
     #[inline]
-    fn one() -> Self {
-        Self::identity()
-    }
+    fn one() -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "rand-no-std")]
@@ -874,27 +874,27 @@ where
 {
     /// Generate a uniformly distributed random rotation quaternion.
     #[inline]
-    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> UnitQuaternion<T> {
-        // Ken Shoemake's Subgroup Algorithm
-        // Uniform random rotations.
-        // In D. Kirk, editor, Graphics Gems III, pages 124-132. Academic, New York, 1992.
-        let x0 = rng.sample(OpenClosed01);
-        let twopi = Uniform::new(T::zero(), T::simd_two_pi());
-        let theta1 = rng.sample(&twopi);
-        let theta2 = rng.sample(&twopi);
-        let s1 = theta1.clone().simd_sin();
-        let c1 = theta1.simd_cos();
-        let s2 = theta2.clone().simd_sin();
-        let c2 = theta2.simd_cos();
-        let r1 = (T::one() - x0.clone()).simd_sqrt();
-        let r2 = x0.simd_sqrt();
-        Unit::new_unchecked(Quaternion::new(
-            s1 * r1.clone(),
-            c1 * r1,
-            s2 * r2.clone(),
-            c2 * r2,
-        ))
-    }
+    fn sample<R: Rng + ?Sized>(&self, rng: &mut R) -> UnitQuaternion<T> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "arbitrary")]
@@ -904,10 +904,10 @@ where
     Owned<T, U3>: Send,
 {
     #[inline]
-    fn arbitrary(g: &mut Gen) -> Self {
-        let axisangle = Vector3::arbitrary(g);
-        Self::from_scaled_axis(axisangle)
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
+
+
+}
 }
 
 #[cfg(test)]

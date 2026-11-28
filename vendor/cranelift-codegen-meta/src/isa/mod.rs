@@ -21,12 +21,12 @@ pub enum Isa {
 
 impl Isa {
     /// Creates isa target using name.
-    pub fn from_name(name: &str) -> Option<Self> {
-        Isa::all()
-            .iter()
-            .cloned()
-            .find(|isa| isa.to_string() == name)
-    }
+    pub fn from_name(name: &str) -> Option<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Creates isa target from arch.
     pub fn from_arch(arch: &str) -> Option<Self> {

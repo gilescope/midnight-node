@@ -95,44 +95,44 @@ pub struct BlockedPeers {
 
 impl Behaviour<AllowedPeers> {
     /// Allow connections to the given peer.
-    pub fn allow_peer(&mut self, peer: PeerId) {
-        self.state.peers.insert(peer);
-        if let Some(waker) = self.waker.take() {
-            waker.wake()
-        }
-    }
+    pub fn allow_peer(&mut self, peer: PeerId) { unreachable!() 
+
+
+
+
+}
 
     /// Disallow connections to the given peer.
     ///
     /// All active connections to this peer will be closed immediately.
-    pub fn disallow_peer(&mut self, peer: PeerId) {
-        self.state.peers.remove(&peer);
-        self.close_connections.push_back(peer);
-        if let Some(waker) = self.waker.take() {
-            waker.wake()
-        }
-    }
+    pub fn disallow_peer(&mut self, peer: PeerId) { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Behaviour<BlockedPeers> {
     /// Block connections to a given peer.
     ///
     /// All active connections to this peer will be closed immediately.
-    pub fn block_peer(&mut self, peer: PeerId) {
-        self.state.peers.insert(peer);
-        self.close_connections.push_back(peer);
-        if let Some(waker) = self.waker.take() {
-            waker.wake()
-        }
-    }
+    pub fn block_peer(&mut self, peer: PeerId) { unreachable!() 
+
+
+
+
+
+}
 
     /// Unblock connections to a given peer.
-    pub fn unblock_peer(&mut self, peer: PeerId) {
-        self.state.peers.remove(&peer);
-        if let Some(waker) = self.waker.take() {
-            waker.wake()
-        }
-    }
+    pub fn unblock_peer(&mut self, peer: PeerId) { unreachable!() 
+
+
+
+
+}
 }
 
 /// A connection to this peer is not explicitly allowed and was thus [`denied`](ConnectionDenied).
@@ -142,9 +142,9 @@ pub struct NotAllowed {
 }
 
 impl fmt::Display for NotAllowed {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "peer {} is not in the allow list", self.peer)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for NotAllowed {}
@@ -156,9 +156,9 @@ pub struct Blocked {
 }
 
 impl fmt::Display for Blocked {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "peer {} is in the block list", self.peer)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl std::error::Error for Blocked {}
@@ -168,23 +168,23 @@ trait Enforce: 'static {
 }
 
 impl Enforce for AllowedPeers {
-    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> {
-        if !self.peers.contains(peer) {
-            return Err(ConnectionDenied::new(NotAllowed { peer: *peer }));
-        }
+    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 impl Enforce for BlockedPeers {
-    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> {
-        if self.peers.contains(peer) {
-            return Err(ConnectionDenied::new(Blocked { peer: *peer }));
-        }
+    fn enforce(&self, peer: &PeerId) -> Result<(), ConnectionDenied> { unreachable!() 
 
-        Ok(())
-    }
+
+
+
+
+}
 }
 
 impl<S> NetworkBehaviour for Behaviour<S>
@@ -200,11 +200,11 @@ where
         peer: PeerId,
         _: &Multiaddr,
         _: &Multiaddr,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        self.state.enforce(&peer)?;
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
 
-        Ok(dummy::ConnectionHandler)
-    }
+
+
+}
 
     fn handle_pending_outbound_connection(
         &mut self,
@@ -212,13 +212,13 @@ where
         peer: Option<PeerId>,
         _: &[Multiaddr],
         _: Endpoint,
-    ) -> Result<Vec<Multiaddr>, ConnectionDenied> {
-        if let Some(peer) = peer {
-            self.state.enforce(&peer)?;
-        }
+    ) -> Result<Vec<Multiaddr>, ConnectionDenied> { unreachable!() 
 
-        Ok(vec![])
-    }
+
+
+
+
+}
 
     fn handle_established_outbound_connection(
         &mut self,
@@ -227,11 +227,11 @@ where
         _: &Multiaddr,
         _: Endpoint,
         _: PortUse,
-    ) -> Result<THandler<Self>, ConnectionDenied> {
-        self.state.enforce(&peer)?;
+    ) -> Result<THandler<Self>, ConnectionDenied> { unreachable!() 
 
-        Ok(dummy::ConnectionHandler)
-    }
+
+
+}
 
     fn on_swarm_event(&mut self, _event: FromSwarm) {}
 
@@ -240,24 +240,24 @@ where
         _id: PeerId,
         _: ConnectionId,
         event: THandlerOutEvent<Self>,
-    ) {
-        void::unreachable(event)
-    }
+    ) { unreachable!() 
+
+}
 
     fn poll(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> {
-        if let Some(peer) = self.close_connections.pop_front() {
-            return Poll::Ready(ToSwarm::CloseConnection {
-                peer_id: peer,
-                connection: CloseConnection::All,
-            });
-        }
+    ) -> Poll<ToSwarm<Self::ToSwarm, THandlerInEvent<Self>>> { unreachable!() 
 
-        self.waker = Some(cx.waker().clone());
-        Poll::Pending
-    }
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

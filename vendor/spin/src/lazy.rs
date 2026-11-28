@@ -44,12 +44,12 @@ pub struct Lazy<T, F = fn() -> T, R = Spin> {
 }
 
 impl<T: fmt::Debug, F, R> fmt::Debug for Lazy<T, F, R> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Lazy")
-            .field("cell", &self.cell)
-            .field("init", &"..")
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 // We never create a `&F` from a `&Lazy<T, F>` so it is fine
@@ -74,9 +74,9 @@ impl<T, F, R> Lazy<T, F, R> {
     /// This is especially useful when interfacing with low level code or FFI where the caller
     /// explicitly knows that it has exclusive access to the inner data. Note that reading from
     /// this pointer is UB until initialized or directly written to.
-    pub fn as_mut_ptr(&self) -> *mut T {
-        self.cell.as_mut_ptr()
-    }
+    pub fn as_mut_ptr(&self) -> *mut T { unreachable!() 
+
+}
 }
 
 impl<T, F: FnOnce() -> T, R: RelaxStrategy> Lazy<T, F, R> {
@@ -94,25 +94,25 @@ impl<T, F: FnOnce() -> T, R: RelaxStrategy> Lazy<T, F, R> {
     /// assert_eq!(Lazy::force(&lazy), &92);
     /// assert_eq!(&*lazy, &92);
     /// ```
-    pub fn force(this: &Self) -> &T {
-        this.cell.call_once(|| match this.init.take() {
-            Some(f) => f(),
-            None => panic!("Lazy instance has previously been poisoned"),
-        })
-    }
+    pub fn force(this: &Self) -> &T { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T, F: FnOnce() -> T, R: RelaxStrategy> Deref for Lazy<T, F, R> {
     type Target = T;
 
-    fn deref(&self) -> &T {
-        Self::force(self)
-    }
+    fn deref(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Default, R> Default for Lazy<T, fn() -> T, R> {
     /// Creates a new lazy value using `Default` as the initializing function.
-    fn default() -> Self {
-        Self::new(T::default)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

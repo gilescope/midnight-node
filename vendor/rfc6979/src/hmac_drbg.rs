@@ -83,9 +83,9 @@ impl<D> Debug for HmacDrbg<D>
 where
     D: OutputSizeUser,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("HmacDrbg").finish_non_exhaustive()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

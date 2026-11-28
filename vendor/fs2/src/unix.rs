@@ -11,28 +11,28 @@ use std::path::Path;
 
 use FsStats;
 
-pub fn duplicate(file: &File) -> Result<File> {
-    unsafe {
-        let fd = libc::dup(file.as_raw_fd());
+pub fn duplicate(file: &File) -> Result<File> { unreachable!() 
 
-        if fd < 0 {
-            Err(Error::last_os_error())
-        } else {
-            Ok(File::from_raw_fd(fd))
-        }
-    }
+
+
+
+
+
+
+
+
 }
 
-pub fn lock_shared(file: &File) -> Result<()> {
-    flock(file, libc::LOCK_SH)
+pub fn lock_shared(file: &File) -> Result<()> { unreachable!() 
+
 }
 
-pub fn lock_exclusive(file: &File) -> Result<()> {
-    flock(file, libc::LOCK_EX)
+pub fn lock_exclusive(file: &File) -> Result<()> { unreachable!() 
+
 }
 
-pub fn try_lock_shared(file: &File) -> Result<()> {
-    flock(file, libc::LOCK_SH | libc::LOCK_NB)
+pub fn try_lock_shared(file: &File) -> Result<()> { unreachable!() 
+
 }
 
 pub fn try_lock_exclusive(file: &File) -> Result<()> {
@@ -43,8 +43,8 @@ pub fn unlock(file: &File) -> Result<()> {
     flock(file, libc::LOCK_UN)
 }
 
-pub fn lock_error() -> Error {
-    Error::from_raw_os_error(libc::EWOULDBLOCK)
+pub fn lock_error() -> Error { unreachable!() 
+
 }
 
 #[cfg(not(target_os = "solaris"))]
@@ -91,8 +91,8 @@ fn flock(file: &File, flag: libc::c_int) -> Result<()> {
     }
 }
 
-pub fn allocated_size(file: &File) -> Result<u64> {
-    file.metadata().map(|m| m.blocks() as u64 * 512)
+pub fn allocated_size(file: &File) -> Result<u64> { unreachable!() 
+
 }
 
 #[cfg(any(target_os = "linux",
@@ -149,26 +149,26 @@ pub fn allocate(file: &File, len: u64) -> Result<()> {
     }
 }
 
-pub fn statvfs(path: &Path) -> Result<FsStats> {
-    let cstr = match CString::new(path.as_os_str().as_bytes()) {
-        Ok(cstr) => cstr,
-        Err(..) => return Err(Error::new(ErrorKind::InvalidInput, "path contained a null")),
-    };
+pub fn statvfs(path: &Path) -> Result<FsStats> { unreachable!() 
 
-    unsafe {
-        let mut stat: libc::statvfs = mem::zeroed();
-        // danburkert/fs2-rs#1: cast is necessary for platforms where c_char != u8.
-        if libc::statvfs(cstr.as_ptr() as *const _, &mut stat) != 0 {
-            Err(Error::last_os_error())
-        } else {
-            Ok(FsStats {
-                free_space: stat.f_frsize as u64 * stat.f_bfree as u64,
-                available_space: stat.f_frsize as u64 * stat.f_bavail as u64,
-                total_space: stat.f_frsize as u64 * stat.f_blocks as u64,
-                allocation_granularity: stat.f_frsize as u64,
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

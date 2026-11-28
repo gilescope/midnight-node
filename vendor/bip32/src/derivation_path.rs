@@ -23,57 +23,57 @@ impl DerivationPath {
     }
 
     /// Is this derivation path empty? (i.e. the root)
-    pub fn is_empty(&self) -> bool {
-        self.path.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Get the count of [`ChildNumber`] values in this derivation path.
-    pub fn len(&self) -> usize {
-        self.path.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Get the parent [`DerivationPath`] for the current one.
     ///
     /// Returns `None` if this is already the root path.
-    pub fn parent(&self) -> Option<Self> {
-        self.path.len().checked_sub(1).map(|n| {
-            let mut parent = self.clone();
-            parent.path.truncate(n);
-            parent
-        })
-    }
+    pub fn parent(&self) -> Option<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Push a [`ChildNumber`] onto an existing derivation path.
-    pub fn push(&mut self, child_number: ChildNumber) {
-        self.path.push(child_number)
-    }
+    pub fn push(&mut self, child_number: ChildNumber) { unreachable!() 
+
+}
 }
 
 impl AsRef<[ChildNumber]> for DerivationPath {
-    fn as_ref(&self) -> &[ChildNumber] {
-        &self.path
-    }
+    fn as_ref(&self) -> &[ChildNumber] { unreachable!() 
+
+}
 }
 
 impl Display for DerivationPath {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(PREFIX)?;
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
 
-        for child_number in self.iter() {
-            write!(f, "/{}", child_number)?;
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+}
 }
 
 impl Extend<ChildNumber> for DerivationPath {
     fn extend<T>(&mut self, iter: T)
     where
         T: IntoIterator<Item = ChildNumber>,
-    {
-        self.path.extend(iter);
-    }
+    { unreachable!() 
+
+}
 }
 
 impl FromStr for DerivationPath {
@@ -96,9 +96,9 @@ impl IntoIterator for DerivationPath {
     type Item = ChildNumber;
     type IntoIter = vec::IntoIter<ChildNumber>;
 
-    fn into_iter(self) -> vec::IntoIter<ChildNumber> {
-        self.path.into_iter()
-    }
+    fn into_iter(self) -> vec::IntoIter<ChildNumber> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

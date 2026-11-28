@@ -34,28 +34,28 @@ pub struct TraceDecodingVisitor<Resolver> {
 }
 
 impl<Resolver> TraceDecodingVisitor<Resolver> {
-    fn at_path(&self, path: Path) -> Self {
-        TraceDecodingVisitor { path, marker: PhantomData }
-    }
-    fn at_idx(&self, idx: usize) -> Self {
-        self.at_path(self.path.at_idx(idx))
-    }
-    fn at_field(&self, field: String) -> Self {
-        self.at_path(self.path.at_field(field))
-    }
+    fn at_path(&self, path: Path) -> Self { unreachable!() 
+
+}
+    fn at_idx(&self, idx: usize) -> Self { unreachable!() 
+
+}
+    fn at_field(&self, field: String) -> Self { unreachable!() 
+
+}
 }
 
 impl<Resolver> Default for TraceDecodingVisitor<Resolver> {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<Resolver> TraceDecodingVisitor<Resolver> {
     /// Construct a new [`TraceDecodingVisitor`].
-    pub fn new() -> Self {
-        TraceDecodingVisitor { path: Path::new(), marker: PhantomData }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! to_unnamed_composite {
@@ -124,208 +124,208 @@ where
         self,
         value: bool,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::Bool(value)), type_id))
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_char<'scale, 'resolver>(
         self,
         value: char,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::Char(value)), type_id))
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u8<'scale, 'resolver>(
         self,
         value: u8,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_u128(value as u128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u16<'scale, 'resolver>(
         self,
         value: u16,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_u128(value as u128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u32<'scale, 'resolver>(
         self,
         value: u32,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_u128(value as u128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u64<'scale, 'resolver>(
         self,
         value: u64,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_u128(value as u128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u128<'scale, 'resolver>(
         self,
         value: u128,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::U128(value)), type_id))
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_u256<'info>(
         self,
         value: &[u8; 32],
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'_, 'info>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::U256(*value)), type_id))
-    }
+    ) -> Result<Self::Value<'_, 'info>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i8<'scale, 'resolver>(
         self,
         value: i8,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_i128(value as i128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i16<'scale, 'resolver>(
         self,
         value: i16,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_i128(value as i128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i32<'scale, 'resolver>(
         self,
         value: i32,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_i128(value as i128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i64<'scale, 'resolver>(
         self,
         value: i64,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        self.visit_i128(value as i128, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i128<'scale, 'resolver>(
         self,
         value: i128,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::I128(value)), type_id))
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_i256<'info>(
         self,
         value: &[u8; 32],
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'_, 'info>, Self::Error> {
-        Ok(Value::with_context(ValueDef::Primitive(Primitive::I256(*value)), type_id))
-    }
+    ) -> Result<Self::Value<'_, 'info>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_bitsequence<'scale, 'info>(
         self,
         value: &mut scale_decode::visitor::types::BitSequence<'scale>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'info>, Self::Error> {
-        let bits: Result<_, _> = value.decode()?.collect();
-        Ok(Value::with_context(ValueDef::BitSequence(bits?), type_id))
-    }
+    ) -> Result<Self::Value<'scale, 'info>, Self::Error> { unreachable!() 
+
+
+}
 
     fn visit_str<'scale, 'info>(
         self,
         value: &mut scale_decode::visitor::types::Str<'scale>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'info>, Self::Error> {
-        Ok(Value::with_context(
-            ValueDef::Primitive(Primitive::String(value.as_str()?.to_owned())),
-            type_id,
-        ))
-    }
+    ) -> Result<Self::Value<'scale, 'info>, Self::Error> { unreachable!() 
+
+
+
+
+}
 
     fn visit_sequence<'scale, 'resolver>(
         self,
         value: &mut scale_decode::visitor::types::Sequence<'scale, 'resolver, Self::TypeResolver>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        to_unnamed_composite_value!(self, value, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_array<'scale, 'resolver>(
         self,
         value: &mut scale_decode::visitor::types::Array<'scale, 'resolver, Self::TypeResolver>,
         type_id: scale_decode::visitor::TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        to_unnamed_composite_value!(self, value, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_tuple<'scale, 'resolver>(
         self,
         value: &mut scale_decode::visitor::types::Tuple<'scale, 'resolver, Self::TypeResolver>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        to_unnamed_composite_value!(self, value, type_id)
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+}
 
     fn visit_variant<'scale, 'resolver>(
         self,
         value: &mut scale_decode::visitor::types::Variant<'scale, 'resolver, Self::TypeResolver>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        let variant_name = value.name();
-        let path = self.path.at_variant(variant_name.to_owned());
-        let values = visit_composite(&self, value.fields());
-        match values {
-            Err(e) => {
-                let merged_error = e.with_outer_context(
-                    || path.clone(),
-                    || Value {
-                        value: ValueDef::Variant(Variant {
-                            name: variant_name.to_owned(),
-                            values: Composite::Unnamed(vec![]),
-                        }),
-                        context: type_id.clone(),
-                    },
-                    |inner_value| Value {
-                        value: ValueDef::Variant(Variant {
-                            name: variant_name.to_owned(),
-                            values: inner_value,
-                        }),
-                        context: type_id.clone(),
-                    },
-                );
-                Err(merged_error)
-            }
-            Ok(values) => Ok(Value {
-                value: ValueDef::Variant(Variant { name: variant_name.to_owned(), values }),
-                context: type_id,
-            }),
-        }
-    }
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn visit_composite<'scale, 'resolver>(
         self,
         value: &mut scale_decode::visitor::types::Composite<'scale, 'resolver, Self::TypeResolver>,
         type_id: TypeIdFor<Self>,
-    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> {
-        let composite_vals = visit_composite(&self, value).map_err(|e| {
-            e.map_decoded_so_far(|c| Value {
-                value: ValueDef::Composite(c),
-                context: type_id.clone(),
-            })
-        })?;
+    ) -> Result<Self::Value<'scale, 'resolver>, Self::Error> { unreachable!() 
 
-        Ok(Value { value: ValueDef::Composite(composite_vals), context: type_id })
-    }
+
+
+
+
+
+
+
+}
 }
 
 fn visit_composite<R>(
@@ -334,42 +334,42 @@ fn visit_composite<R>(
 ) -> Result<Composite<R::TypeId>, TraceDecodingError<Composite<R::TypeId>>>
 where
     R: TypeResolver,
-{
-    let len = value.remaining();
+{ unreachable!() 
 
-    // if no fields, we'll always assume unnamed.
-    let named = len > 0 && !value.has_unnamed_fields();
 
-    // if unnamed, treat like array/tuple/sequence.
-    if !named {
-        return to_unnamed_composite!(this, value);
-    }
 
-    // otherwise, treat as a named struct.
-    let mut vals = Vec::with_capacity(len);
-    let mut name = value.peek_name().unwrap_or("<unnamed>");
 
-    while let Some(val) = value.decode_item(this.at_field(name.to_owned())) {
-        match val {
-            Err(e) => {
-                let merged_error = e.with_outer_context(
-                    || this.path.at_field(name.to_owned()),
-                    || Composite::Named(vals.clone()),
-                    |inner_value| {
-                        let mut vals = vals.clone();
-                        vals.push((name.to_owned(), inner_value));
-                        Composite::Named(vals)
-                    },
-                );
-                return Err(merged_error);
-            }
-            Ok(v) => {
-                vals.push((name.to_owned(), v));
-            }
-        }
 
-        name = value.peek_name().unwrap_or("<unnamed>");
-    }
 
-    Ok(Composite::Named(vals))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

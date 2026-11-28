@@ -47,30 +47,30 @@ pub struct Range<A> {
 pub fn range<A>(start: A, stop: A) -> Range<A>
 where
     A: Add<A, Output = A> + PartialOrd + Clone + One,
-{
-    Range {
-        state: start,
-        stop,
-        one: One::one(),
-    }
+{ unreachable!() 
+
+
+
+
+
 }
 
 #[inline]
-fn unsigned<T: ToPrimitive>(x: &T) -> Option<u128> {
-    match x.to_u128() {
-        Some(u) => Some(u),
-        None => Some(x.to_i128()? as u128),
-    }
+fn unsigned<T: ToPrimitive>(x: &T) -> Option<u128> { unreachable!() 
+
+
+
+
 }
 
 impl<A> RangeBounds<A> for Range<A> {
-    fn start_bound(&self) -> Bound<&A> {
-        Bound::Included(&self.state)
-    }
+    fn start_bound(&self) -> Bound<&A> { unreachable!() 
 
-    fn end_bound(&self) -> Bound<&A> {
-        Bound::Excluded(&self.stop)
-    }
+}
+
+    fn end_bound(&self) -> Bound<&A> { unreachable!() 
+
+}
 }
 
 // FIXME: rust-lang/rust#10414: Unfortunate type bound
@@ -81,39 +81,39 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        if self.state < self.stop {
-            let result = self.state.clone();
-            self.state = self.state.clone() + self.one.clone();
-            Some(result)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // Check for empty ranges first.
-        if self.state >= self.stop {
-            return (0, Some(0));
-        }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
 
-        // Try to cast both ends to the largest unsigned primitive.
-        // Note that negative values will wrap to a large positive.
-        if let Some(a) = unsigned(&self.state) {
-            if let Some(b) = unsigned(&self.stop) {
-                // We've lost signs, but we already know state < stop, so
-                // a `wrapping_sub` will give the correct unsigned delta.
-                return match b.wrapping_sub(a).to_usize() {
-                    Some(len) => (len, Some(len)),
-                    None => (usize::MAX, None),
-                };
-            }
-        }
 
-        // Standard fallback for unbounded/unrepresentable bounds
-        (0, None)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// `Integer` is required to ensure the range will be the same regardless of
@@ -123,14 +123,14 @@ where
     A: Integer + Clone + ToPrimitive,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<A> {
-        if self.stop > self.state {
-            self.stop.dec();
-            Some(self.stop.clone())
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// An iterator over the range [start, stop]
@@ -145,21 +145,21 @@ pub struct RangeInclusive<A> {
 pub fn range_inclusive<A>(start: A, stop: A) -> RangeInclusive<A>
 where
     A: Add<A, Output = A> + PartialOrd + Clone + One,
-{
-    RangeInclusive {
-        range: range(start, stop),
-        done: false,
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<A> RangeBounds<A> for RangeInclusive<A> {
-    fn start_bound(&self) -> Bound<&A> {
-        Bound::Included(&self.range.state)
-    }
+    fn start_bound(&self) -> Bound<&A> { unreachable!() 
 
-    fn end_bound(&self) -> Bound<&A> {
-        Bound::Included(&self.range.stop)
-    }
+}
+
+    fn end_bound(&self) -> Bound<&A> { unreachable!() 
+
+}
 }
 
 impl<A> Iterator for RangeInclusive<A>
@@ -169,34 +169,34 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        match self.range.next() {
-            Some(x) => Some(x),
-            None => {
-                if !self.done && self.range.state == self.range.stop {
-                    self.done = true;
-                    Some(self.range.stop.clone())
-                } else {
-                    None
-                }
-            }
-        }
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        let (lo, hi) = self.range.size_hint();
-        if self.done {
-            (lo, hi)
-        } else {
-            let lo = lo.saturating_add(1);
-            let hi = match hi {
-                Some(x) => x.checked_add(1),
-                None => None,
-            };
-            (lo, hi)
-        }
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A> DoubleEndedIterator for RangeInclusive<A>
@@ -204,18 +204,18 @@ where
     A: Sub<A, Output = A> + Integer + Clone + ToPrimitive,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<A> {
-        if self.range.stop > self.range.state {
-            let result = self.range.stop.clone();
-            self.range.stop.dec();
-            Some(result)
-        } else if !self.done && self.range.state == self.range.stop {
-            self.done = true;
-            Some(self.range.stop.clone())
-        } else {
-            None
-        }
-    }
+    fn next_back(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over the range [start, stop) by `step`. It handles overflow by stopping.
@@ -232,14 +232,14 @@ pub struct RangeStep<A> {
 pub fn range_step<A>(start: A, stop: A, step: A) -> RangeStep<A>
 where
     A: CheckedAdd + PartialOrd + Clone + Zero,
-{
-    let rev = step < Zero::zero();
-    RangeStep {
-        state: start,
-        stop,
-        step,
-        rev,
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
 }
 
 impl<A> Iterator for RangeStep<A>
@@ -249,18 +249,18 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        if (self.rev && self.state > self.stop) || (!self.rev && self.state < self.stop) {
-            let result = self.state.clone();
-            match self.state.checked_add(&self.step) {
-                Some(x) => self.state = x,
-                None => self.state = self.stop.clone(),
-            }
-            Some(result)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over the range [start, stop] by `step`. It handles overflow by stopping.
@@ -278,15 +278,15 @@ pub struct RangeStepInclusive<A> {
 pub fn range_step_inclusive<A>(start: A, stop: A, step: A) -> RangeStepInclusive<A>
 where
     A: CheckedAdd + PartialOrd + Clone + Zero,
-{
-    let rev = step < Zero::zero();
-    RangeStepInclusive {
-        state: start,
-        stop,
-        step,
-        rev,
-        done: false,
-    }
+{ unreachable!() 
+
+
+
+
+
+
+
+
 }
 
 impl<A> Iterator for RangeStepInclusive<A>
@@ -296,20 +296,20 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        if !self.done
-            && ((self.rev && self.state >= self.stop) || (!self.rev && self.state <= self.stop))
-        {
-            let result = self.state.clone();
-            match self.state.checked_add(&self.step) {
-                Some(x) => self.state = x,
-                None => self.done = true,
-            }
-            Some(result)
-        } else {
-            None
-        }
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// An iterator over the infinite range starting at `start`
@@ -329,21 +329,21 @@ pub struct RangeFrom<A> {
 pub fn range_from<A>(start: A) -> RangeFrom<A>
 where
     A: Add<A, Output = A> + Clone + One,
-{
-    RangeFrom {
-        state: start,
-        one: One::one(),
-    }
+{ unreachable!() 
+
+
+
+
 }
 
 impl<A> RangeBounds<A> for RangeFrom<A> {
-    fn start_bound(&self) -> Bound<&A> {
-        Bound::Included(&self.state)
-    }
+    fn start_bound(&self) -> Bound<&A> { unreachable!() 
 
-    fn end_bound(&self) -> Bound<&A> {
-        Bound::Unbounded
-    }
+}
+
+    fn end_bound(&self) -> Bound<&A> { unreachable!() 
+
+}
 }
 
 impl<A> Iterator for RangeFrom<A>
@@ -353,16 +353,16 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        let result = self.state.clone();
-        self.state = self.state.clone() + self.one.clone();
-        Some(result)
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 /// An iterator over the infinite range starting at `start` by `step`
@@ -382,8 +382,8 @@ pub struct RangeStepFrom<A> {
 pub fn range_step_from<A>(start: A, step: A) -> RangeStepFrom<A>
 where
     A: Add<A, Output = A> + Clone,
-{
-    RangeStepFrom { state: start, step }
+{ unreachable!() 
+
 }
 
 impl<A> Iterator for RangeStepFrom<A>
@@ -393,16 +393,16 @@ where
     type Item = A;
 
     #[inline]
-    fn next(&mut self) -> Option<A> {
-        let result = self.state.clone();
-        self.state = self.state.clone() + self.step.clone();
-        Some(result)
-    }
+    fn next(&mut self) -> Option<A> { unreachable!() 
+
+
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        (usize::MAX, None)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

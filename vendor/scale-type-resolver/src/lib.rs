@@ -203,12 +203,12 @@ impl<'resolver, TypeId> Field<'resolver, TypeId> {
         Field { name: None, id }
     }
     /// Create a new named field.
-    pub fn named(id: TypeId, name: &'resolver str) -> Self {
-        Field {
-            name: Some(name),
-            id,
-        }
-    }
+    pub fn named(id: TypeId, name: &'resolver str) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 /// Information about a specific variant type.

@@ -56,11 +56,11 @@ impl Column {
     ///
     /// Padding is provided in the form of (left, right).\
     /// Default is `(1, 1)`.
-    pub fn set_padding(&mut self, padding: (u16, u16)) -> &mut Self {
-        self.padding = padding;
+    pub fn set_padding(&mut self, padding: (u16, u16)) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Convenience helper that returns the total width of the combined padding.
     pub fn padding_width(&self) -> u16 {
@@ -72,31 +72,31 @@ impl Column {
     /// A custom delimiter on a cell in will overwrite the column's delimiter.
     /// Normal text uses spaces (` `) as delimiters. This is necessary to help comfy-table
     /// understand the concept of _words_.
-    pub fn set_delimiter(&mut self, delimiter: char) -> &mut Self {
-        self.delimiter = Some(delimiter);
+    pub fn set_delimiter(&mut self, delimiter: char) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Constraints allow to influence the auto-adjustment behavior of columns.\
     /// This can be useful to counter undesired auto-adjustment of content in tables.
-    pub fn set_constraint(&mut self, constraint: ColumnConstraint) -> &mut Self {
-        self.constraint = Some(constraint);
+    pub fn set_constraint(&mut self, constraint: ColumnConstraint) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Get the constraint that is used for this column.
-    pub fn constraint(&self) -> Option<&ColumnConstraint> {
-        self.constraint.as_ref()
-    }
+    pub fn constraint(&self) -> Option<&ColumnConstraint> { unreachable!() 
+
+}
 
     /// Remove any constraint on this column
-    pub fn remove_constraint(&mut self) -> &mut Self {
-        self.constraint = None;
+    pub fn remove_constraint(&mut self) -> &mut Self { unreachable!() 
 
-        self
-    }
+
+
+}
 
     /// Returns weather the columns is hidden via [ColumnConstraint::Hidden].
     pub fn is_hidden(&self) -> bool {
@@ -105,9 +105,9 @@ impl Column {
 
     /// Set the alignment for content inside of cells for this column.\
     /// **Note:** Alignment on a cell will always overwrite the column's setting.
-    pub fn set_cell_alignment(&mut self, alignment: CellAlignment) {
-        self.cell_alignment = Some(alignment);
-    }
+    pub fn set_cell_alignment(&mut self, alignment: CellAlignment) { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

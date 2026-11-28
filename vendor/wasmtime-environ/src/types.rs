@@ -225,23 +225,23 @@ impl WasmValType {
     /// Attempt to build a `WasmValType` with the passed number of bits.
     ///
     /// Panics if the number of bits doesn't map to a WASM int type.
-    pub fn int_from_bits(bits: u8) -> Self {
-        match bits {
-            32 => Self::I32,
-            64 => Self::I64,
-            size => panic!("invalid int bits for WasmValType: {size}"),
-        }
-    }
+    pub fn int_from_bits(bits: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the contained reference type.
     ///
     /// Panics if the value type is not a vmgcref
-    pub fn unwrap_ref_type(&self) -> WasmRefType {
-        match self {
-            WasmValType::Ref(ref_type) => *ref_type,
-            _ => panic!("Called WasmValType::unwrap_ref_type on non-reference type"),
-        }
-    }
+    pub fn unwrap_ref_type(&self) -> WasmRefType { unreachable!() 
+
+
+
+
+}
 }
 
 /// WebAssembly reference type -- equivalent of `wasmparser`'s RefType
@@ -350,9 +350,9 @@ impl From<VMSharedTypeIndex> for EngineOrModuleTypeIndex {
 
 impl From<RecGroupRelativeTypeIndex> for EngineOrModuleTypeIndex {
     #[inline]
-    fn from(i: RecGroupRelativeTypeIndex) -> Self {
-        Self::RecGroup(i)
-    }
+    fn from(i: RecGroupRelativeTypeIndex) -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Display for EngineOrModuleTypeIndex {
@@ -367,9 +367,9 @@ impl fmt::Display for EngineOrModuleTypeIndex {
 
 impl EngineOrModuleTypeIndex {
     /// Is this an engine-level type index?
-    pub fn is_engine_type_index(self) -> bool {
-        matches!(self, Self::Engine(_))
-    }
+    pub fn is_engine_type_index(self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying engine-level type index, if any.
     pub fn as_engine_type_index(self) -> Option<VMSharedTypeIndex> {
@@ -389,9 +389,9 @@ impl EngineOrModuleTypeIndex {
     }
 
     /// Is this an module-level type index?
-    pub fn is_module_type_index(self) -> bool {
-        matches!(self, Self::Module(_))
-    }
+    pub fn is_module_type_index(self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying module-level type index, if any.
     pub fn as_module_type_index(self) -> Option<ModuleInternedTypeIndex> {
@@ -411,26 +411,26 @@ impl EngineOrModuleTypeIndex {
     }
 
     /// Is this an recgroup-level type index?
-    pub fn is_rec_group_type_index(self) -> bool {
-        matches!(self, Self::RecGroup(_))
-    }
+    pub fn is_rec_group_type_index(self) -> bool { unreachable!() 
+
+}
 
     /// Get the underlying recgroup-level type index, if any.
-    pub fn as_rec_group_type_index(self) -> Option<RecGroupRelativeTypeIndex> {
-        match self {
-            Self::RecGroup(r) => Some(r),
-            Self::Module(_) | Self::Engine(_) => None,
-        }
-    }
+    pub fn as_rec_group_type_index(self) -> Option<RecGroupRelativeTypeIndex> { unreachable!() 
+
+
+
+
+}
 
     /// Get the underlying module-level type index, or panic.
     #[track_caller]
-    pub fn unwrap_rec_group_type_index(self) -> RecGroupRelativeTypeIndex {
-        match self.as_rec_group_type_index() {
-            Some(x) => x,
-            None => panic!("`unwrap_rec_group_type_index` on {self:?}"),
-        }
-    }
+    pub fn unwrap_rec_group_type_index(self) -> RecGroupRelativeTypeIndex { unreachable!() 
+
+
+
+
+}
 }
 
 /// WebAssembly heap type -- equivalent of `wasmparser`'s HeapType
@@ -760,9 +760,9 @@ impl WasmFuncType {
 
     /// How many `externref`s are in this function's params?
     #[inline]
-    pub fn non_i31_gc_ref_params_count(&self) -> usize {
-        self.non_i31_gc_ref_params_count
-    }
+    pub fn non_i31_gc_ref_params_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns params types.
     #[inline]
@@ -772,9 +772,9 @@ impl WasmFuncType {
 
     /// How many `externref`s are in this function's returns?
     #[inline]
-    pub fn non_i31_gc_ref_returns_count(&self) -> usize {
-        self.non_i31_gc_ref_returns_count
-    }
+    pub fn non_i31_gc_ref_returns_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Is this function type compatible with trampoline usage in Wasmtime?
     pub fn is_trampoline_type(&self) -> bool {
@@ -836,13 +836,13 @@ impl WasmContType {
     }
 
     /// Returns the (module interned) index to the underlying function type.
-    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex {
-        match self.0 {
-            EngineOrModuleTypeIndex::Engine(_) => panic!("not module interned"),
-            EngineOrModuleTypeIndex::Module(idx) => idx,
-            EngineOrModuleTypeIndex::RecGroup(_) => todo!(),
-        }
-    }
+    pub fn unwrap_module_type_index(self) -> ModuleInternedTypeIndex { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl TypeTrace for WasmContType {
@@ -1200,17 +1200,17 @@ impl WasmCompositeInnerType {
     }
 
     #[inline]
-    pub fn as_cont(&self) -> Option<&WasmContType> {
-        match self {
-            Self::Cont(f) => Some(f),
-            _ => None,
-        }
-    }
+    pub fn as_cont(&self) -> Option<&WasmContType> { unreachable!() 
+
+
+
+
+}
 
     #[inline]
-    pub fn unwrap_cont(&self) -> &WasmContType {
-        self.as_cont().unwrap()
-    }
+    pub fn unwrap_cont(&self) -> &WasmContType { unreachable!() 
+
+}
 
     #[inline]
     pub fn is_exn(&self) -> bool {
@@ -1321,13 +1321,13 @@ impl WasmSubType {
     }
 
     #[inline]
-    pub fn as_array(&self) -> Option<&WasmArrayType> {
-        if self.composite_type.shared {
-            None
-        } else {
-            self.composite_type.inner.as_array()
-        }
-    }
+    pub fn as_array(&self) -> Option<&WasmArrayType> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn unwrap_array(&self) -> &WasmArrayType {
@@ -1341,13 +1341,13 @@ impl WasmSubType {
     }
 
     #[inline]
-    pub fn as_struct(&self) -> Option<&WasmStructType> {
-        if self.composite_type.shared {
-            None
-        } else {
-            self.composite_type.inner.as_struct()
-        }
-    }
+    pub fn as_struct(&self) -> Option<&WasmStructType> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn unwrap_struct(&self) -> &WasmStructType {
@@ -1361,19 +1361,19 @@ impl WasmSubType {
     }
 
     #[inline]
-    pub fn as_cont(&self) -> Option<&WasmContType> {
-        if self.composite_type.shared {
-            None
-        } else {
-            self.composite_type.inner.as_cont()
-        }
-    }
+    pub fn as_cont(&self) -> Option<&WasmContType> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
-    pub fn unwrap_cont(&self) -> &WasmContType {
-        assert!(!self.composite_type.shared);
-        self.composite_type.inner.unwrap_cont()
-    }
+    pub fn unwrap_cont(&self) -> &WasmContType { unreachable!() 
+
+
+}
 
     #[inline]
     pub fn is_exn(&self) -> bool {
@@ -1381,13 +1381,13 @@ impl WasmSubType {
     }
 
     #[inline]
-    pub fn as_exn(&self) -> Option<&WasmExnType> {
-        if self.composite_type.shared {
-            None
-        } else {
-            self.composite_type.inner.as_exn()
-        }
-    }
+    pub fn as_exn(&self) -> Option<&WasmExnType> { unreachable!() 
+
+
+
+
+
+}
 
     #[inline]
     pub fn unwrap_exn(&self) -> &WasmExnType {
@@ -1448,12 +1448,12 @@ impl TypeTrace for WasmRecGroup {
     fn trace_mut<F, E>(&mut self, func: &mut F) -> Result<(), E>
     where
         F: FnMut(&mut EngineOrModuleTypeIndex) -> Result<(), E>,
-    {
-        for ty in self.types.iter_mut() {
-            ty.trace_mut(func)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 /// Index type of a function (imported or defined) inside the WebAssembly module.
@@ -1620,33 +1620,33 @@ pub enum EntityIndex {
 }
 
 impl From<FuncIndex> for EntityIndex {
-    fn from(idx: FuncIndex) -> EntityIndex {
-        EntityIndex::Function(idx)
-    }
+    fn from(idx: FuncIndex) -> EntityIndex { unreachable!() 
+
+}
 }
 
 impl From<TableIndex> for EntityIndex {
-    fn from(idx: TableIndex) -> EntityIndex {
-        EntityIndex::Table(idx)
-    }
+    fn from(idx: TableIndex) -> EntityIndex { unreachable!() 
+
+}
 }
 
 impl From<MemoryIndex> for EntityIndex {
-    fn from(idx: MemoryIndex) -> EntityIndex {
-        EntityIndex::Memory(idx)
-    }
+    fn from(idx: MemoryIndex) -> EntityIndex { unreachable!() 
+
+}
 }
 
 impl From<GlobalIndex> for EntityIndex {
-    fn from(idx: GlobalIndex) -> EntityIndex {
-        EntityIndex::Global(idx)
-    }
+    fn from(idx: GlobalIndex) -> EntityIndex { unreachable!() 
+
+}
 }
 
 impl From<TagIndex> for EntityIndex {
-    fn from(idx: TagIndex) -> EntityIndex {
-        EntityIndex::Tag(idx)
-    }
+    fn from(idx: TagIndex) -> EntityIndex { unreachable!() 
+
+}
 }
 
 /// A type of an item in a wasm module where an item is typically something that
@@ -1683,57 +1683,57 @@ impl TypeTrace for EntityType {
     fn trace_mut<F, E>(&mut self, func: &mut F) -> Result<(), E>
     where
         F: FnMut(&mut EngineOrModuleTypeIndex) -> Result<(), E>,
-    {
-        match self {
-            Self::Global(g) => g.trace_mut(func),
-            Self::Table(t) => t.trace_mut(func),
-            Self::Function(idx) => func(idx),
-            Self::Memory(_) => Ok(()),
-            Self::Tag(t) => t.trace_mut(func),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl EntityType {
     /// Assert that this entity is a global
-    pub fn unwrap_global(&self) -> &Global {
-        match self {
-            EntityType::Global(g) => g,
-            _ => panic!("not a global"),
-        }
-    }
+    pub fn unwrap_global(&self) -> &Global { unreachable!() 
+
+
+
+
+}
 
     /// Assert that this entity is a memory
-    pub fn unwrap_memory(&self) -> &Memory {
-        match self {
-            EntityType::Memory(g) => g,
-            _ => panic!("not a memory"),
-        }
-    }
+    pub fn unwrap_memory(&self) -> &Memory { unreachable!() 
+
+
+
+
+}
 
     /// Assert that this entity is a tag
-    pub fn unwrap_tag(&self) -> &Tag {
-        match self {
-            EntityType::Tag(g) => g,
-            _ => panic!("not a tag"),
-        }
-    }
+    pub fn unwrap_tag(&self) -> &Tag { unreachable!() 
+
+
+
+
+}
 
     /// Assert that this entity is a table
-    pub fn unwrap_table(&self) -> &Table {
-        match self {
-            EntityType::Table(g) => g,
-            _ => panic!("not a table"),
-        }
-    }
+    pub fn unwrap_table(&self) -> &Table { unreachable!() 
+
+
+
+
+}
 
     /// Assert that this entity is a function
-    pub fn unwrap_func(&self) -> EngineOrModuleTypeIndex {
-        match self {
-            EntityType::Function(g) => *g,
-            _ => panic!("not a func"),
-        }
-    }
+    pub fn unwrap_func(&self) -> EngineOrModuleTypeIndex { unreachable!() 
+
+
+
+
+}
 }
 
 /// A WebAssembly global.
@@ -1789,11 +1789,11 @@ impl ConstExpr {
     /// Does not do any validation that the const expression is well-typed.
     ///
     /// Panics if given zero opcodes.
-    pub fn new(ops: impl IntoIterator<Item = ConstOp>) -> Self {
-        let ops = ops.into_iter().collect::<SmallVec<[ConstOp; 2]>>();
-        assert!(!ops.is_empty());
-        ConstExpr { ops }
-    }
+    pub fn new(ops: impl IntoIterator<Item = ConstOp>) -> Self { unreachable!() 
+
+
+
+}
 
     /// Create a new const expression from a `wasmparser` const expression.
     ///
@@ -1844,24 +1844,24 @@ impl ConstExpr {
     ///
     /// We use this for certain table optimizations that rely on
     /// knowing for sure that index 0 is not referenced.
-    pub fn provably_nonzero_i32(&self) -> bool {
-        assert!(self.ops.len() > 0);
-        if self.ops.len() > 1 {
-            // Compound expressions not yet supported: conservatively
-            // return `false` (we can't prove nonzero).
-            return false;
-        }
-        // Exactly one op at this point.
-        match self.ops[0] {
-            // An actual zero value -- definitely not nonzero!
-            ConstOp::I32Const(0) => false,
-            // Any other constant value -- provably nonzero, if above
-            // did not match.
-            ConstOp::I32Const(_) => true,
-            // Anything else: we can't prove anything.
-            _ => false,
-        }
-    }
+    pub fn provably_nonzero_i32(&self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The subset of Wasm opcodes that are constant.

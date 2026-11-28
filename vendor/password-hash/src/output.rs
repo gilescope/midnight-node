@@ -126,21 +126,21 @@ impl Output {
 
     /// Create a [`Output`] from the given byte slice, validating it according
     /// to [`Output::MIN_LENGTH`] and [`Output::MAX_LENGTH`] restrictions.
-    pub fn new(input: &[u8]) -> Result<Self> {
-        Self::init_with(input.len(), |bytes| {
-            bytes.copy_from_slice(input);
-            Ok(())
-        })
-    }
+    pub fn new(input: &[u8]) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Create a [`Output`] from the given byte slice and [`Encoding`],
     /// validating it according to [`Output::MIN_LENGTH`] and
     /// [`Output::MAX_LENGTH`] restrictions.
-    pub fn new_with_encoding(input: &[u8], encoding: Encoding) -> Result<Self> {
-        let mut result = Self::new(input)?;
-        result.encoding = encoding;
-        Ok(result)
-    }
+    pub fn new_with_encoding(input: &[u8], encoding: Encoding) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Initialize an [`Output`] using the provided method, which is given
     /// a mutable byte slice into which it should write the output.
@@ -151,127 +151,127 @@ impl Output {
     pub fn init_with<F>(output_size: usize, f: F) -> Result<Self>
     where
         F: FnOnce(&mut [u8]) -> Result<()>,
-    {
-        if output_size < Self::MIN_LENGTH {
-            return Err(Error::OutputSize {
-                provided: Ordering::Less,
-                expected: Self::MIN_LENGTH,
-            });
-        }
+    { unreachable!() 
 
-        if output_size > Self::MAX_LENGTH {
-            return Err(Error::OutputSize {
-                provided: Ordering::Greater,
-                expected: Self::MAX_LENGTH,
-            });
-        }
 
-        let mut bytes = [0u8; Self::MAX_LENGTH];
-        f(&mut bytes[..output_size])?;
 
-        Ok(Self {
-            bytes,
-            length: output_size as u8,
-            encoding: Encoding::default(),
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Borrow the output value as a byte slice.
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes[..self.len()]
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Get the [`Encoding`] that this [`Output`] is serialized with.
-    pub fn encoding(&self) -> Encoding {
-        self.encoding
-    }
+    pub fn encoding(&self) -> Encoding { unreachable!() 
+
+}
 
     /// Get the length of the output value as a byte slice.
-    pub fn len(&self) -> usize {
-        usize::from(self.length)
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Parse B64-encoded [`Output`], i.e. using the PHC string
     /// specification's restricted interpretation of Base64.
-    pub fn b64_decode(input: &str) -> Result<Self> {
-        Self::decode(input, Encoding::B64)
-    }
+    pub fn b64_decode(input: &str) -> Result<Self> { unreachable!() 
+
+}
 
     /// Write B64-encoded [`Output`] to the provided buffer, returning
     /// a sub-slice containing the encoded data.
     ///
     /// Returns an error if the buffer is too short to contain the output.
-    pub fn b64_encode<'a>(&self, out: &'a mut [u8]) -> Result<&'a str> {
-        self.encode(out, Encoding::B64)
-    }
+    pub fn b64_encode<'a>(&self, out: &'a mut [u8]) -> Result<&'a str> { unreachable!() 
+
+}
 
     /// Decode the given input string using the specified [`Encoding`].
-    pub fn decode(input: &str, encoding: Encoding) -> Result<Self> {
-        let mut bytes = [0u8; Self::MAX_LENGTH];
-        encoding
-            .decode(input, &mut bytes)
-            .map_err(Into::into)
-            .and_then(|decoded| Self::new_with_encoding(decoded, encoding))
-    }
+    pub fn decode(input: &str, encoding: Encoding) -> Result<Self> { unreachable!() 
+
+
+
+
+
+}
 
     /// Encode this [`Output`] using the specified [`Encoding`].
-    pub fn encode<'a>(&self, out: &'a mut [u8], encoding: Encoding) -> Result<&'a str> {
-        Ok(encoding.encode(self.as_ref(), out)?)
-    }
+    pub fn encode<'a>(&self, out: &'a mut [u8], encoding: Encoding) -> Result<&'a str> { unreachable!() 
+
+}
 
     /// Get the length of this [`Output`] when encoded as B64.
-    pub fn b64_len(&self) -> usize {
-        Encoding::B64.encoded_len(self.as_ref())
-    }
+    pub fn b64_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 impl AsRef<[u8]> for Output {
-    fn as_ref(&self) -> &[u8] {
-        self.as_bytes()
-    }
+    fn as_ref(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl ConstantTimeEq for Output {
-    fn ct_eq(&self, other: &Self) -> Choice {
-        self.as_ref().ct_eq(other.as_ref())
-    }
+    fn ct_eq(&self, other: &Self) -> Choice { unreachable!() 
+
+}
 }
 
 impl FromStr for Output {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::b64_decode(s)
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 impl PartialEq for Output {
-    fn eq(&self, other: &Self) -> bool {
-        self.ct_eq(other).into()
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl TryFrom<&[u8]> for Output {
     type Error = Error;
 
-    fn try_from(input: &[u8]) -> Result<Output> {
-        Self::new(input)
-    }
+    fn try_from(input: &[u8]) -> Result<Output> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Output {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut buffer = [0u8; Self::B64_MAX_LENGTH];
-        self.encode(&mut buffer, self.encoding)
-            .map_err(|_| fmt::Error)
-            .and_then(|encoded| f.write_str(encoded))
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for Output {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Output(\"{}\")", self)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

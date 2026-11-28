@@ -36,18 +36,18 @@ impl<T> WithWarnings<T> {
 }
 
 impl<T> From<WithWarnings<T>> for WithWarnings<Vec<T>> {
-    fn from(with_warnings: WithWarnings<T>) -> Self {
-        WithWarnings {
-            data: vec![with_warnings.data],
-            warnings: with_warnings.warnings,
-        }
-    }
+    fn from(with_warnings: WithWarnings<T>) -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> From<T> for WithWarnings<T> {
-    fn from(data: T) -> Self {
-        Self::new(data)
-    }
+    fn from(data: T) -> Self { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone)]
@@ -60,33 +60,33 @@ pub enum Warning {
 }
 
 impl Hash for Warning {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        match self {
-            Self::Deprecated { ident, note, .. } => {
-                ident.hash(state);
-                note.hash(state);
-            }
-        }
-    }
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl std::cmp::PartialEq for Warning {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (
-                Self::Deprecated {
-                    ident: ident1,
-                    note: note1,
-                    ..
-                },
-                Self::Deprecated {
-                    ident: ident2,
-                    note: note2,
-                    ..
-                },
-            ) => ident1 == ident2 && note1 == note2,
-        }
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl std::cmp::Eq for Warning {}

@@ -123,9 +123,9 @@ pub struct Ipv6Net {
 pub struct PrefixLenError;
 
 impl fmt::Display for PrefixLenError {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.write_str("invalid IP prefix length")
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Error for PrefixLenError {}
@@ -146,12 +146,12 @@ impl IpNet {
     /// let bad_prefix_len = IpNet::new(Ipv6Addr::LOCALHOST.into(), 129);
     /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
     /// ```
-    pub fn new(ip: IpAddr, prefix_len: u8) -> Result<IpNet, PrefixLenError> {
-        Ok(match ip {
-            IpAddr::V4(a) => Ipv4Net::new(a, prefix_len)?.into(),
-            IpAddr::V6(a) => Ipv6Net::new(a, prefix_len)?.into(),
-        })
-    }
+    pub fn new(ip: IpAddr, prefix_len: u8) -> Result<IpNet, PrefixLenError> { unreachable!() 
+
+
+
+
+}
 
     /// Creates a new IP network address from an `IpAddr` and prefix
     /// length. If called from a const context it will verify prefix length
@@ -199,10 +199,10 @@ impl IpNet {
     /// let bad_prefix_len = IpNet::with_netmask(Ipv6Addr::LOCALHOST.into(), Ipv6Addr::from(0xffff_ffff_ffff_0000_0001_0000_0000_0000).into());
     /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
     /// ```
-    pub fn with_netmask(ip: IpAddr, netmask: IpAddr) -> Result<IpNet, PrefixLenError> {
-        let prefix = ip_mask_to_prefix(netmask)?;
-        Self::new(ip, prefix)
-    }
+    pub fn with_netmask(ip: IpAddr, netmask: IpAddr) -> Result<IpNet, PrefixLenError> { unreachable!() 
+
+
+}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -222,12 +222,12 @@ impl IpNet {
     ///     "fd00::/16".parse().unwrap()
     /// );
     /// ```
-    pub fn trunc(&self) -> IpNet {
-        match *self {
-            IpNet::V4(ref a) => IpNet::V4(a.trunc()),
-            IpNet::V6(ref a) => IpNet::V6(a.trunc()),
-        }
-    }
+    pub fn trunc(&self) -> IpNet { unreachable!() 
+
+
+
+
+}
 
     /// Returns the address.
     pub fn addr(&self) -> IpAddr {
@@ -238,20 +238,20 @@ impl IpNet {
     }
 
     /// Returns the prefix length.
-    pub fn prefix_len(&self) -> u8 {
-        match *self {
-            IpNet::V4(ref a) => a.prefix_len(),
-            IpNet::V6(ref a) => a.prefix_len(),
-        }
-    }
+    pub fn prefix_len(&self) -> u8 { unreachable!() 
+
+
+
+
+}
 
     /// Returns the maximum valid prefix length.
-    pub fn max_prefix_len(&self) -> u8 {
-        match *self {
-            IpNet::V4(ref a) => a.max_prefix_len(),
-            IpNet::V6(ref a) => a.max_prefix_len(),
-        }
-    }
+    pub fn max_prefix_len(&self) -> u8 { unreachable!() 
+
+
+
+
+}
 
     /// Returns the network mask.
     ///
@@ -267,12 +267,12 @@ impl IpNet {
     /// let net: IpNet = "fd00::/24".parse().unwrap();
     /// assert_eq!(Ok(net.netmask()), "ffff:ff00::".parse());
     /// ```
-    pub fn netmask(&self) -> IpAddr {
-        match *self {
-            IpNet::V4(ref a) => IpAddr::V4(a.netmask()),
-            IpNet::V6(ref a) => IpAddr::V6(a.netmask()),
-        }
-    }
+    pub fn netmask(&self) -> IpAddr { unreachable!() 
+
+
+
+
+}
 
     /// Returns the host mask.
     ///
@@ -288,12 +288,12 @@ impl IpNet {
     /// let net: IpNet = "fd00::/24".parse().unwrap();
     /// assert_eq!(Ok(net.hostmask()), "::ff:ffff:ffff:ffff:ffff:ffff:ffff".parse());
     /// ```
-    pub fn hostmask(&self) -> IpAddr {
-        match *self {
-            IpNet::V4(ref a) => IpAddr::V4(a.hostmask()),
-            IpNet::V6(ref a) => IpAddr::V6(a.hostmask()),
-        }
-    }
+    pub fn hostmask(&self) -> IpAddr { unreachable!() 
+
+
+
+
+}
     
     /// Returns the network address.
     ///
@@ -309,12 +309,12 @@ impl IpNet {
     /// let net: IpNet = "fd00:1234:5678::/24".parse().unwrap();
     /// assert_eq!(Ok(net.network()), "fd00:1200::".parse());
     /// ```
-    pub fn network(&self) -> IpAddr {
-        match *self {
-            IpNet::V4(ref a) => IpAddr::V4(a.network()),
-            IpNet::V6(ref a) => IpAddr::V6(a.network()),
-        }
-    }    
+    pub fn network(&self) -> IpAddr { unreachable!() 
+
+
+
+
+}    
     
     /// Returns the broadcast address.
     ///
@@ -330,12 +330,12 @@ impl IpNet {
     /// let net: IpNet = "fd00:1234:5678::/24".parse().unwrap();
     /// assert_eq!(Ok(net.broadcast()), "fd00:12ff:ffff:ffff:ffff:ffff:ffff:ffff".parse());
     /// ```
-    pub fn broadcast(&self) -> IpAddr {
-        match *self {
-            IpNet::V4(ref a) => IpAddr::V4(a.broadcast()),
-            IpNet::V6(ref a) => IpAddr::V6(a.broadcast()),
-        }
-    }
+    pub fn broadcast(&self) -> IpAddr { unreachable!() 
+
+
+
+
+}
     
     /// Returns the `IpNet` that contains this one.
     ///
@@ -358,12 +358,12 @@ impl IpNet {
     /// assert_eq!(n1.supernet().unwrap(), n2);
     /// assert_eq!(n3.supernet(), None);
     /// ```
-    pub fn supernet(&self) -> Option<IpNet> {
-        match *self {
-            IpNet::V4(ref a) => a.supernet().map(IpNet::V4),
-            IpNet::V6(ref a) => a.supernet().map(IpNet::V6),
-        }
-    }
+    pub fn supernet(&self) -> Option<IpNet> { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this network and the given network are 
     /// children of the same supernet.
@@ -386,13 +386,13 @@ impl IpNet {
     /// assert!(!n6_2.is_sibling(&n6_3));
     /// assert!(!n4_1.is_sibling(&n6_2));
     /// ```
-    pub fn is_sibling(&self, other: &IpNet) -> bool {
-        match (*self, *other) {
-            (IpNet::V4(ref a), IpNet::V4(ref b)) => a.is_sibling(b),
-            (IpNet::V6(ref a), IpNet::V6(ref b)) => a.is_sibling(b),
-            _ => false,
-        }
-    }
+    pub fn is_sibling(&self, other: &IpNet) -> bool { unreachable!() 
+
+
+
+
+
+}
 
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -422,12 +422,12 @@ impl IpNet {
     ///     "fd00::3".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn hosts(&self) -> IpAddrRange {
-        match *self {
-            IpNet::V4(ref a) => IpAddrRange::V4(a.hosts()),
-            IpNet::V6(ref a) => IpAddrRange::V6(a.hosts()),
-        }
-    }
+    pub fn hosts(&self) -> IpAddrRange { unreachable!() 
+
+
+
+
+}
     
     /// Returns an `Iterator` over the subnets of this network with the
     /// given prefix length.
@@ -465,12 +465,12 @@ impl IpNet {
     /// let net: IpNet = "fd00::/16".parse().unwrap();
     /// assert_eq!(net.subnets(129), Err(PrefixLenError));
     /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<IpSubnets, PrefixLenError> {
-        match *self {
-            IpNet::V4(ref a) => a.subnets(new_prefix_len).map(IpSubnets::V4),
-            IpNet::V6(ref a) => a.subnets(new_prefix_len).map(IpSubnets::V6),
-        }
-    }
+    pub fn subnets(&self, new_prefix_len: u8) -> Result<IpSubnets, PrefixLenError> { unreachable!() 
+
+
+
+
+}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -539,69 +539,69 @@ impl IpNet {
     ///     "fd00:8000::/18".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn aggregate(networks: &Vec<IpNet>) -> Vec<IpNet> {
-        // It's 2.5x faster to split the input up and run them using the
-        // specific IPv4 and IPV6 implementations. merge_intervals() and
-        // the comparisons are much faster running over integers.
-        let mut ipv4nets: Vec<Ipv4Net> = Vec::new();
-        let mut ipv6nets: Vec<Ipv6Net> = Vec::new();
+    pub fn aggregate(networks: &Vec<IpNet>) -> Vec<IpNet> { unreachable!() 
 
-        for n in networks {
-            match *n {
-                IpNet::V4(x) => ipv4nets.push(x),
-                IpNet::V6(x) => ipv6nets.push(x),
-            }
-        }
 
-        let mut res: Vec<IpNet> = Vec::new();
-        let ipv4aggs = Ipv4Net::aggregate(&ipv4nets);
-        let ipv6aggs = Ipv6Net::aggregate(&ipv6nets);
-        res.extend::<Vec<IpNet>>(ipv4aggs.into_iter().map(IpNet::V4).collect::<Vec<IpNet>>());
-        res.extend::<Vec<IpNet>>(ipv6aggs.into_iter().map(IpNet::V6).collect::<Vec<IpNet>>());
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for IpNet {
-    fn default() -> Self {
-        Self::V4(Ipv4Net::default())
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for IpNet {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for IpNet {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            IpNet::V4(ref a) => a.fmt(fmt),
-            IpNet::V6(ref a) => a.fmt(fmt),
-        }
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Ipv4Net> for IpNet {
-    fn from(net: Ipv4Net) -> IpNet {
-        IpNet::V4(net)
-    }
+    fn from(net: Ipv4Net) -> IpNet { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Net> for IpNet {
-    fn from(net: Ipv6Net) -> IpNet {
-        IpNet::V6(net)
-    }
+    fn from(net: Ipv6Net) -> IpNet { unreachable!() 
+
+}
 }
 
 impl From<IpAddr> for IpNet {
-    fn from(addr: IpAddr) -> IpNet {
-        match addr {
-            IpAddr::V4(a) => IpNet::V4(a.into()),
-            IpAddr::V6(a) => IpNet::V6(a.into()),
-        }
-    }
+    fn from(addr: IpAddr) -> IpNet { unreachable!() 
+
+
+
+
+}
 }
 
 impl Ipv4Net {
@@ -673,10 +673,10 @@ impl Ipv4Net {
     /// let bad_prefix_len = Ipv4Net::with_netmask(Ipv4Addr::new(10, 1, 1, 0), Ipv4Addr::new(255, 255, 0, 1));
     /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
     /// ```
-    pub fn with_netmask(ip: Ipv4Addr, netmask: Ipv4Addr) -> Result<Ipv4Net, PrefixLenError> {
-        let prefix = ipv4_mask_to_prefix(netmask)?;
-        Self::new(ip, prefix)
-    }
+    pub fn with_netmask(ip: Ipv4Addr, netmask: Ipv4Addr) -> Result<Ipv4Net, PrefixLenError> { unreachable!() 
+
+
+}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -691,9 +691,9 @@ impl Ipv4Net {
     ///     "192.168.0.0/16".parse().unwrap()
     /// );
     /// ```
-    pub fn trunc(&self) -> Ipv4Net {
-        Ipv4Net::new(self.network(), self.prefix_len).unwrap()
-    }
+    pub fn trunc(&self) -> Ipv4Net { unreachable!() 
+
+}
 
     /// Returns the address.
     #[inline]
@@ -724,9 +724,9 @@ impl Ipv4Net {
     /// let net: Ipv4Net = "10.1.0.0/20".parse().unwrap();
     /// assert_eq!(Ok(net.netmask()), "255.255.240.0".parse());
     /// ```
-    pub fn netmask(&self) -> Ipv4Addr {
-        Ipv4Addr::from(self.netmask_u32())
-    }
+    pub fn netmask(&self) -> Ipv4Addr { unreachable!() 
+
+}
 
     fn netmask_u32(&self) -> u32 {
         u32::max_value().checked_shl(32 - self.prefix_len as u32).unwrap_or(0)
@@ -743,9 +743,9 @@ impl Ipv4Net {
     /// let net: Ipv4Net = "10.1.0.0/20".parse().unwrap();
     /// assert_eq!(Ok(net.hostmask()), "0.0.15.255".parse());
     /// ```
-    pub fn hostmask(&self) -> Ipv4Addr {
-        Ipv4Addr::from(self.hostmask_u32())
-    }
+    pub fn hostmask(&self) -> Ipv4Addr { unreachable!() 
+
+}
 
     fn hostmask_u32(&self) -> u32 {
         u32::max_value().checked_shr(self.prefix_len as u32).unwrap_or(0)
@@ -795,9 +795,9 @@ impl Ipv4Net {
     /// assert_eq!(n1.supernet().unwrap(), n2);
     /// assert_eq!(n3.supernet(), None);
     /// ```
-    pub fn supernet(&self) -> Option<Ipv4Net> {
-        Ipv4Net::new(self.addr, self.prefix_len.wrapping_sub(1)).map(|n| n.trunc()).ok()
-    }
+    pub fn supernet(&self) -> Option<Ipv4Net> { unreachable!() 
+
+}
 
     /// Returns `true` if this network and the given network are 
     /// children of the same supernet.
@@ -814,11 +814,11 @@ impl Ipv4Net {
     /// assert!(n1.is_sibling(&n2));
     /// assert!(!n2.is_sibling(&n3));
     /// ```
-    pub fn is_sibling(&self, other: &Ipv4Net) -> bool {
-        self.prefix_len > 0 &&
-        self.prefix_len == other.prefix_len &&
-        self.supernet().unwrap().contains(other)
-    }
+    pub fn is_sibling(&self, other: &Ipv4Net) -> bool { unreachable!() 
+
+
+
+}
     
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -844,17 +844,17 @@ impl Ipv4Net {
     ///     "10.0.0.1".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn hosts(&self) -> Ipv4AddrRange {
-        let mut start = self.network();
-        let mut end = self.broadcast();
-        
-        if self.prefix_len < 31 {
-            start = start.saturating_add(1);
-            end = end.saturating_sub(1);
-        }
-        
-        Ipv4AddrRange::new(start, end)
-    }
+    pub fn hosts(&self) -> Ipv4AddrRange { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns an `Iterator` over the subnets of this network with the
     /// given prefix length.
@@ -886,17 +886,17 @@ impl Ipv4Net {
     /// let net: Ipv4Net = "10.0.0.0/24".parse().unwrap();
     /// assert_eq!(net.subnets(33), Err(PrefixLenError));
     /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv4Subnets, PrefixLenError> {
-        if self.prefix_len > new_prefix_len || new_prefix_len > 32 {
-            return Err(PrefixLenError);
-        }
-        
-        Ok(Ipv4Subnets::new(
-            self.network(),
-            self.broadcast(),
-            new_prefix_len,
-        ))
-    }
+    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv4Subnets, PrefixLenError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -924,12 +924,12 @@ impl Ipv4Net {
     }
 
     // It is significantly faster to work on u32 than Ipv4Addr.
-    fn interval(&self) -> (u32, u32) {
-        (
-            u32::from(self.network()),
-            u32::from(self.broadcast()).saturating_add(1),
-        )
-    }
+    fn interval(&self) -> (u32, u32) { unreachable!() 
+
+
+
+
+}
 
     /// Aggregate a `Vec` of `Ipv4Net`s and return the result as a new
     /// `Vec`.
@@ -949,47 +949,47 @@ impl Ipv4Net {
     ///     "10.0.0.0/23".parse::<Ipv4Net>().unwrap(),
     ///     "10.0.2.0/24".parse().unwrap(),
     /// ]);
-    pub fn aggregate(networks: &Vec<Ipv4Net>) -> Vec<Ipv4Net> {
-        let mut intervals: Vec<(_, _)> = networks.iter().map(|n| n.interval()).collect();
-        intervals = merge_intervals(intervals);
-        let mut res: Vec<Ipv4Net> = Vec::new();
-        
-        for (start, mut end) in intervals {
-            if end != core::u32::MAX {
-                end = end.saturating_sub(1)
-            }
-            let iter = Ipv4Subnets::new(start.into(), end.into(), 0);
-            res.extend(iter);
-        }
-        res
-    }
+    pub fn aggregate(networks: &Vec<Ipv4Net>) -> Vec<Ipv4Net> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Ipv4Net {
-    fn default() -> Self {
-        Self {
-            addr: Ipv4Addr::from(0),
-            prefix_len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for Ipv4Net {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Ipv4Net {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "{}/{}", self.addr, self.prefix_len)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<Ipv4Addr> for Ipv4Net {
-    fn from(addr: Ipv4Addr) -> Ipv4Net {
-        Ipv4Net { addr, prefix_len: 32 }
-    }
+    fn from(addr: Ipv4Addr) -> Ipv4Net { unreachable!() 
+
+}
 }
 
 impl Ipv6Net {    
@@ -1061,10 +1061,10 @@ impl Ipv6Net {
     /// let bad_prefix_len = Ipv6Net::with_netmask(Ipv6Addr::new(0xfd, 0, 0, 0, 0, 0, 0, 0), Ipv6Addr::from(0xffff_ff00_0000_0000_0001_0000_0000_0000));
     /// assert_eq!(bad_prefix_len, Err(PrefixLenError));
     /// ```
-    pub fn with_netmask(ip: Ipv6Addr, netmask: Ipv6Addr) -> Result<Ipv6Net, PrefixLenError> {
-        let prefix = ipv6_mask_to_prefix(netmask)?;
-        Self::new(ip, prefix)
-    }
+    pub fn with_netmask(ip: Ipv6Addr, netmask: Ipv6Addr) -> Result<Ipv6Net, PrefixLenError> { unreachable!() 
+
+
+}
 
     /// Returns a copy of the network with the address truncated to the
     /// prefix length.
@@ -1079,9 +1079,9 @@ impl Ipv6Net {
     ///     "fd00::/16".parse().unwrap()
     /// );
     /// ```
-    pub fn trunc(&self) -> Ipv6Net {
-        Ipv6Net::new(self.network(), self.prefix_len).unwrap()
-    }
+    pub fn trunc(&self) -> Ipv6Net { unreachable!() 
+
+}
     
     /// Returns the address.
     #[inline]
@@ -1112,9 +1112,9 @@ impl Ipv6Net {
     /// let net: Ipv6Net = "fd00::/24".parse().unwrap();
     /// assert_eq!(Ok(net.netmask()), "ffff:ff00::".parse());
     /// ```
-    pub fn netmask(&self) -> Ipv6Addr {
-        self.netmask_u128().into()
-    }
+    pub fn netmask(&self) -> Ipv6Addr { unreachable!() 
+
+}
 
     fn netmask_u128(&self) -> u128 {
         u128::max_value().checked_shl((128 - self.prefix_len) as u32).unwrap_or(u128::min_value())
@@ -1131,9 +1131,9 @@ impl Ipv6Net {
     /// let net: Ipv6Net = "fd00::/24".parse().unwrap();
     /// assert_eq!(Ok(net.hostmask()), "::ff:ffff:ffff:ffff:ffff:ffff:ffff".parse());
     /// ```
-    pub fn hostmask(&self) -> Ipv6Addr {
-        self.hostmask_u128().into()
-    }
+    pub fn hostmask(&self) -> Ipv6Addr { unreachable!() 
+
+}
 
     fn hostmask_u128(&self) -> u128 {
         u128::max_value().checked_shr(self.prefix_len as u32).unwrap_or(u128::min_value())
@@ -1187,9 +1187,9 @@ impl Ipv6Net {
     /// assert_eq!(n1.supernet().unwrap(), n2);
     /// assert_eq!(n3.supernet(), None);
     /// ```
-    pub fn supernet(&self) -> Option<Ipv6Net> {
-        Ipv6Net::new(self.addr, self.prefix_len.wrapping_sub(1)).map(|n| n.trunc()).ok()
-    }
+    pub fn supernet(&self) -> Option<Ipv6Net> { unreachable!() 
+
+}
 
     /// Returns `true` if this network and the given network are 
     /// children of the same supernet.
@@ -1206,11 +1206,11 @@ impl Ipv6Net {
     /// assert!(n1.is_sibling(&n2));
     /// assert!(!n2.is_sibling(&n3));
     /// ```
-    pub fn is_sibling(&self, other: &Ipv6Net) -> bool {
-        self.prefix_len > 0 &&
-        self.prefix_len == other.prefix_len &&
-        self.supernet().unwrap().contains(other)
-    }
+    pub fn is_sibling(&self, other: &Ipv6Net) -> bool { unreachable!() 
+
+
+
+}
     
     /// Return an `Iterator` over the host addresses in this network.
     ///
@@ -1228,9 +1228,9 @@ impl Ipv6Net {
     ///     "fd00::3".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn hosts(&self) -> Ipv6AddrRange {
-        Ipv6AddrRange::new(self.network(), self.broadcast())
-    }
+    pub fn hosts(&self) -> Ipv6AddrRange { unreachable!() 
+
+}
 
     /// Returns an `Iterator` over the subnets of this network with the
     /// given prefix length.
@@ -1262,17 +1262,17 @@ impl Ipv6Net {
     /// let net: Ipv6Net = "fd00::/16".parse().unwrap();
     /// assert_eq!(net.subnets(129), Err(PrefixLenError));
     /// ```
-    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv6Subnets, PrefixLenError> {
-        if self.prefix_len > new_prefix_len || new_prefix_len > 128 {
-            return Err(PrefixLenError);
-        }
-        
-        Ok(Ipv6Subnets::new(
-            self.network(),
-            self.broadcast(),
-            new_prefix_len,
-        ))
-    }
+    pub fn subnets(&self, new_prefix_len: u8) -> Result<Ipv6Subnets, PrefixLenError> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Test if a network address contains either another network
     /// address or an IP address.
@@ -1300,12 +1300,12 @@ impl Ipv6Net {
     }
 
     // It is significantly faster to work on u128 that Ipv6Addr.
-    fn interval(&self) -> (u128, u128) {
-        (
-            u128::from(self.network()),
-            u128::from(self.broadcast()).saturating_add(1),
-        )
-    }
+    fn interval(&self) -> (u128, u128) { unreachable!() 
+
+
+
+
+}
 
     /// Aggregate a `Vec` of `Ipv6Net`s and return the result as a new
     /// `Vec`.
@@ -1325,47 +1325,47 @@ impl Ipv6Net {
     ///     "fd00:8000::/18".parse().unwrap(),
     /// ]);
     /// ```
-    pub fn aggregate(networks: &Vec<Ipv6Net>) -> Vec<Ipv6Net> {
-        let mut intervals: Vec<(_, _)> = networks.iter().map(|n| n.interval()).collect();
-        intervals = merge_intervals(intervals);
-        let mut res: Vec<Ipv6Net> = Vec::new();
+    pub fn aggregate(networks: &Vec<Ipv6Net>) -> Vec<Ipv6Net> { unreachable!() 
 
-        for (start, mut end) in intervals {
-            if end != core::u128::MAX {
-                end = end.saturating_sub(1)
-            }
-            let iter = Ipv6Subnets::new(start.into(), end.into(), 0);
-            res.extend(iter);
-        }
-        res
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Default for Ipv6Net {
-    fn default() -> Self {
-        Self {
-            addr: Ipv6Addr::from(0),
-            prefix_len: 0,
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl fmt::Debug for Ipv6Net {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt::Display::fmt(self, fmt)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Ipv6Net {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        write!(fmt, "{}/{}", self.addr, self.prefix_len)
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for Ipv6Net {
-    fn from(addr: Ipv6Addr) -> Ipv6Net {
-        Ipv6Net { addr, prefix_len: 128 }
-    }
+    fn from(addr: Ipv6Addr) -> Ipv6Net { unreachable!() 
+
+}
 }
 
 /// Provides a method to test if a network address contains either
@@ -1407,13 +1407,13 @@ pub trait Contains<T> {
 }
 
 impl<'a> Contains<&'a IpNet> for IpNet {
-    fn contains(&self, other: &IpNet) -> bool {
-        match (*self, *other) {
-            (IpNet::V4(ref a), IpNet::V4(ref b)) => a.contains(b),
-            (IpNet::V6(ref a), IpNet::V6(ref b)) => a.contains(b),
-            _ => false,
-        }
-    }
+    fn contains(&self, other: &IpNet) -> bool { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<'a> Contains<&'a IpAddr> for IpNet {
@@ -1427,9 +1427,9 @@ impl<'a> Contains<&'a IpAddr> for IpNet {
 }
 
 impl<'a> Contains<&'a Ipv4Net> for Ipv4Net {
-    fn contains(&self, other: &'a Ipv4Net) -> bool {
-        self.network() <= other.network() && other.broadcast() <= self.broadcast()
-    }
+    fn contains(&self, other: &'a Ipv4Net) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> Contains<&'a Ipv4Addr> for Ipv4Net {
@@ -1439,9 +1439,9 @@ impl<'a> Contains<&'a Ipv4Addr> for Ipv4Net {
 }
 
 impl<'a> Contains<&'a Ipv6Net> for Ipv6Net {
-    fn contains(&self, other: &'a Ipv6Net) -> bool {
-        self.network() <= other.network() && other.broadcast() <= self.broadcast()
-    }
+    fn contains(&self, other: &'a Ipv6Net) -> bool { unreachable!() 
+
+}
 }
 
 impl<'a> Contains<&'a Ipv6Addr> for Ipv6Net {
@@ -1567,133 +1567,133 @@ pub struct Ipv6Subnets {
 }
 
 impl Ipv4Subnets {
-    pub fn new(start: Ipv4Addr, end: Ipv4Addr, min_prefix_len: u8) -> Self {
-        Ipv4Subnets {
-            start: start,
-            end: end,
-            min_prefix_len: min_prefix_len,
-        }
-    }
+    pub fn new(start: Ipv4Addr, end: Ipv4Addr, min_prefix_len: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Ipv6Subnets {
-    pub fn new(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Self {
-        Ipv6Subnets {
-            start: start,
-            end: end,
-            min_prefix_len: min_prefix_len,
-        }
-    }
+    pub fn new(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl From<Ipv4Subnets> for IpSubnets {
-    fn from(i: Ipv4Subnets) -> IpSubnets {
-        IpSubnets::V4(i)
-    }
+    fn from(i: Ipv4Subnets) -> IpSubnets { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Subnets> for IpSubnets {
-    fn from(i: Ipv6Subnets) -> IpSubnets {
-        IpSubnets::V6(i)
-    }
+    fn from(i: Ipv6Subnets) -> IpSubnets { unreachable!() 
+
+}
 }
 
 impl Iterator for IpSubnets {
     type Item = IpNet;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match *self {
-            IpSubnets::V4(ref mut a) => a.next().map(IpNet::V4),
-            IpSubnets::V6(ref mut a) => a.next().map(IpNet::V6),
-        }
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+}
 }
 
-fn next_ipv4_subnet(start: Ipv4Addr, end: Ipv4Addr, min_prefix_len: u8) -> Ipv4Net {
-    let range = end.saturating_sub(start).saturating_add(1);
-    if range == core::u32::MAX && min_prefix_len == 0 {
-        Ipv4Net::new(start, min_prefix_len).unwrap()
-    }
-    else {
-        let range_bits = 32u32.saturating_sub(range.leading_zeros()).saturating_sub(1);
-        let start_tz = u32::from(start).trailing_zeros();
-        let new_prefix_len = 32 - min(range_bits, start_tz);
-        let next_prefix_len = max(new_prefix_len as u8, min_prefix_len);
-        Ipv4Net::new(start, next_prefix_len).unwrap()
-    }
+fn next_ipv4_subnet(start: Ipv4Addr, end: Ipv4Addr, min_prefix_len: u8) -> Ipv4Net { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
 }
 
-fn next_ipv6_subnet(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Ipv6Net {
-    let range = end.saturating_sub(start).saturating_add(1);
-    if range == core::u128::MAX && min_prefix_len == 0 {
-        Ipv6Net::new(start, min_prefix_len).unwrap()
-    }
-    else {
-        let range = end.saturating_sub(start).saturating_add(1);
-        let range_bits = 128u32.saturating_sub(range.leading_zeros()).saturating_sub(1);
-        let start_tz = u128::from(start).trailing_zeros();
-        let new_prefix_len = 128 - min(range_bits, start_tz);
-        let next_prefix_len = max(new_prefix_len as u8, min_prefix_len);
-        Ipv6Net::new(start, next_prefix_len).unwrap()
-    }
+fn next_ipv6_subnet(start: Ipv6Addr, end: Ipv6Addr, min_prefix_len: u8) -> Ipv6Net { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Iterator for Ipv4Subnets {
     type Item = Ipv4Net;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next = next_ipv4_subnet(self.start, self.end, self.min_prefix_len);
-                self.start = next.broadcast().saturating_add(1);
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // Stop the iterator if we saturated self.start. This
-                // check worsens performance slightly but overall this
-                // approach of operating on Ipv4Addr types is faster
-                // than what we were doing before using Ipv4Net.
-                if self.start == next.broadcast() {
-                    self.end.replace_zero();
-                }
-                Some(next)
-            },
-            Some(Equal) => {
-                let next = next_ipv4_subnet(self.start, self.end, self.min_prefix_len);
-                self.start = next.broadcast().saturating_add(1);
-                self.end.replace_zero();
-                Some(next)
-            },
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Iterator for Ipv6Subnets {
     type Item = Ipv6Net;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        match self.start.partial_cmp(&self.end) {
-            Some(Less) => {
-                let next = next_ipv6_subnet(self.start, self.end, self.min_prefix_len);
-                self.start = next.broadcast().saturating_add(1);
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
 
-                // Stop the iterator if we saturated self.start. This
-                // check worsens performance slightly but overall this
-                // approach of operating on Ipv6Addr types is faster
-                // than what we were doing before using Ipv6Net.
-                if self.start == next.broadcast() {
-                    self.end.replace_zero();
-                }
-                Some(next)
-            },
-            Some(Equal) => {
-                let next = next_ipv6_subnet(self.start, self.end, self.min_prefix_len);
-                self.start = next.broadcast().saturating_add(1);
-                self.end.replace_zero();
-                Some(next)
-            },
-            _ => None,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FusedIterator for IpSubnets {}
@@ -1701,33 +1701,33 @@ impl FusedIterator for Ipv4Subnets {}
 impl FusedIterator for Ipv6Subnets {}
 
 // Generic function for merging a vector of intervals.
-fn merge_intervals<T: Copy + Ord>(mut intervals: Vec<(T, T)>) -> Vec<(T, T)> {
-    if intervals.len() == 0 {
-        return intervals;
-    }
+fn merge_intervals<T: Copy + Ord>(mut intervals: Vec<(T, T)>) -> Vec<(T, T)> { unreachable!() 
 
-    intervals.sort();
-    let mut res: Vec<(T, T)> = Vec::new();
-    let (mut start, mut end) = intervals[0];
-    
-    let mut i = 1;
-    let len = intervals.len();
-    while i < len {
-        let (next_start, next_end) = intervals[i];
-        if end >= next_start {
-            start = min(start, next_start);
-            end = max(end, next_end);
-        }
-        else {
-            res.push((start, end));
-            start = next_start;
-            end = next_end;
-        }
-        i += 1;
-    }
 
-    res.push((start, end));
-    res
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

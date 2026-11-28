@@ -53,9 +53,9 @@ impl<'text> InitialInfo<'text> {
     /// The `hardcoded-data` Cargo feature (enabled by default) must be enabled to use this.
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
-    pub fn new(text: &[u16], default_para_level: Option<Level>) -> InitialInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &[u16], default_para_level: Option<Level>) -> InitialInfo<'_> { unreachable!() 
+
+}
 
     /// Find the paragraphs and BidiClasses in a string of text, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`InitialInfo::new()`]
@@ -71,9 +71,9 @@ impl<'text> InitialInfo<'text> {
         data_source: &D,
         text: &'a [u16],
         default_para_level: Option<Level>,
-    ) -> InitialInfo<'a> {
-        InitialInfoExt::new_with_data_source(data_source, text, default_para_level).base
-    }
+    ) -> InitialInfo<'a> { unreachable!() 
+
+}
 }
 
 /// Extended version of InitialInfo (not public API).
@@ -103,25 +103,25 @@ impl<'text> InitialInfoExt<'text> {
         data_source: &D,
         text: &'a [u16],
         default_para_level: Option<Level>,
-    ) -> InitialInfoExt<'a> {
-        let mut paragraphs = Vec::<ParagraphInfo>::new();
-        let mut flags = Vec::<ParagraphInfoFlags>::new();
-        let (original_classes, _, _, _) = compute_initial_info(
-            data_source,
-            text,
-            default_para_level,
-            Some((&mut paragraphs, &mut flags)),
-        );
+    ) -> InitialInfoExt<'a> { unreachable!() 
 
-        InitialInfoExt {
-            base: InitialInfo {
-                text,
-                original_classes,
-                paragraphs,
-            },
-            flags,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Bidi information of the text (UTF-16 version).
@@ -161,9 +161,9 @@ impl<'text> BidiInfo<'text> {
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
     #[inline]
-    pub fn new(text: &[u16], default_para_level: Option<Level>) -> BidiInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &[u16], default_para_level: Option<Level>) -> BidiInfo<'_> { unreachable!() 
+
+}
 
     /// Split the text into paragraphs and determine the bidi embedding levels for each paragraph, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
@@ -178,36 +178,36 @@ impl<'text> BidiInfo<'text> {
         data_source: &D,
         text: &'a [u16],
         default_para_level: Option<Level>,
-    ) -> BidiInfo<'a> {
-        let InitialInfoExt { base, flags, .. } =
-            InitialInfoExt::new_with_data_source(data_source, text, default_para_level);
+    ) -> BidiInfo<'a> { unreachable!() 
 
-        let mut levels = Vec::<Level>::with_capacity(text.len());
-        let mut processing_classes = base.original_classes.clone();
 
-        for (para, flags) in base.paragraphs.iter().zip(flags.iter()) {
-            let text = &text[para.range.clone()];
-            let original_classes = &base.original_classes[para.range.clone()];
 
-            compute_bidi_info_for_para(
-                data_source,
-                para,
-                flags.is_pure_ltr,
-                flags.has_isolate_controls,
-                text,
-                original_classes,
-                &mut processing_classes,
-                &mut levels,
-            );
-        }
 
-        BidiInfo {
-            text,
-            original_classes: base.original_classes,
-            paragraphs: base.paragraphs,
-            levels,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *byte*
     /// in the paragraph. The returned vector includes bytes that are not included
@@ -223,19 +223,19 @@ impl<'text> BidiInfo<'text> {
     /// [Rule L1]: https://www.unicode.org/reports/tr9/#L1
     /// [Rule L2]: https://www.unicode.org/reports/tr9/#L2
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels(&self, para: &ParagraphInfo, line: Range<usize>) -> Vec<Level> {
-        assert!(line.start <= self.levels.len());
-        assert!(line.end <= self.levels.len());
+    pub fn reordered_levels(&self, para: &ParagraphInfo, line: Range<usize>) -> Vec<Level> { unreachable!() 
 
-        let mut levels = self.levels.clone();
-        let line_classes = &self.original_classes[line.clone()];
-        let line_levels = &mut levels[line.clone()];
-        let line_str: &[u16] = &self.text[line.clone()];
 
-        reorder_levels(line_classes, line_levels, line_str, para.level);
 
-        levels
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *character*
     /// in the paragraph. The returned vector includes characters that are not included
@@ -255,10 +255,10 @@ impl<'text> BidiInfo<'text> {
         &self,
         para: &ParagraphInfo,
         line: Range<usize>,
-    ) -> Vec<Level> {
-        let levels = self.reordered_levels(para, line);
-        self.text.char_indices().map(|(i, _)| levels[i]).collect()
-    }
+    ) -> Vec<Level> { unreachable!() 
+
+
+}
 
     /// Re-order a line based on resolved levels and return the line in display order.
     ///
@@ -267,13 +267,13 @@ impl<'text> BidiInfo<'text> {
     /// [Rule L3]: https://www.unicode.org/reports/tr9/#L3
     /// [Rule L4]: https://www.unicode.org/reports/tr9/#L4
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reorder_line(&self, para: &ParagraphInfo, line: Range<usize>) -> Cow<'text, [u16]> {
-        if !level::has_rtl(&self.levels[line.clone()]) {
-            return self.text[line].into();
-        }
-        let (levels, runs) = self.visual_runs(para, line.clone());
-        reorder_line(self.text, line, levels, runs)
-    }
+    pub fn reorder_line(&self, para: &ParagraphInfo, line: Range<usize>) -> Cow<'text, [u16]> { unreachable!() 
+
+
+
+
+
+}
 
     /// Reorders pre-calculated levels of a sequence of characters.
     ///
@@ -312,9 +312,9 @@ impl<'text> BidiInfo<'text> {
     /// ```
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> {
-        reorder_visual(levels)
-    }
+    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> { unreachable!() 
+
+}
 
     /// Find the level runs within a line and return them in visual order.
     ///
@@ -346,18 +346,18 @@ impl<'text> BidiInfo<'text> {
         &self,
         para: &ParagraphInfo,
         line: Range<usize>,
-    ) -> (Vec<Level>, Vec<LevelRun>) {
-        let levels = self.reordered_levels(para, line.clone());
-        visual_runs_for_line(levels, &line)
-    }
+    ) -> (Vec<Level>, Vec<LevelRun>) { unreachable!() 
+
+
+}
 
     /// If processed text has any computed RTL levels
     ///
     /// This information is usually used to skip re-ordering of text when no RTL level is present
     #[inline]
-    pub fn has_rtl(&self) -> bool {
-        level::has_rtl(&self.levels)
-    }
+    pub fn has_rtl(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// Bidi information of text treated as a single paragraph.
@@ -396,9 +396,9 @@ impl<'text> ParagraphBidiInfo<'text> {
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[cfg(feature = "hardcoded-data")]
     #[inline]
-    pub fn new(text: &[u16], default_para_level: Option<Level>) -> ParagraphBidiInfo<'_> {
-        Self::new_with_data_source(&HardcodedBidiData, text, default_para_level)
-    }
+    pub fn new(text: &[u16], default_para_level: Option<Level>) -> ParagraphBidiInfo<'_> { unreachable!() 
+
+}
 
     /// Determine the bidi embedding level, with a custom [`BidiDataSource`]
     /// for Bidi data. If you just wish to use the hardcoded Bidi data, please use [`BidiInfo::new()`]
@@ -411,42 +411,42 @@ impl<'text> ParagraphBidiInfo<'text> {
         data_source: &D,
         text: &'a [u16],
         default_para_level: Option<Level>,
-    ) -> ParagraphBidiInfo<'a> {
-        // Here we could create a ParagraphInitialInfo struct to parallel the one
-        // used by BidiInfo, but there doesn't seem any compelling reason for it.
-        let (original_classes, paragraph_level, is_pure_ltr, has_isolate_controls) =
-            compute_initial_info(data_source, text, default_para_level, None);
+    ) -> ParagraphBidiInfo<'a> { unreachable!() 
 
-        let mut levels = Vec::<Level>::with_capacity(text.len());
-        let mut processing_classes = original_classes.clone();
 
-        let para_info = ParagraphInfo {
-            range: Range {
-                start: 0,
-                end: text.len(),
-            },
-            level: paragraph_level,
-        };
 
-        compute_bidi_info_for_para(
-            data_source,
-            &para_info,
-            is_pure_ltr,
-            has_isolate_controls,
-            text,
-            &original_classes,
-            &mut processing_classes,
-            &mut levels,
-        );
 
-        ParagraphBidiInfo {
-            text,
-            original_classes,
-            levels,
-            paragraph_level,
-            is_pure_ltr,
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *code unit*
     /// in the paragraph. The returned vector includes code units that are not included
@@ -456,23 +456,23 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reordered_levels.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels(&self, line: Range<usize>) -> Vec<Level> {
-        assert!(line.start <= self.levels.len());
-        assert!(line.end <= self.levels.len());
+    pub fn reordered_levels(&self, line: Range<usize>) -> Vec<Level> { unreachable!() 
 
-        let mut levels = self.levels.clone();
-        let line_classes = &self.original_classes[line.clone()];
-        let line_levels = &mut levels[line.clone()];
 
-        reorder_levels(
-            line_classes,
-            line_levels,
-            self.text.subrange(line),
-            self.paragraph_level,
-        );
 
-        levels
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Produce the levels for this paragraph as needed for reordering, one level per *character*
     /// in the paragraph. The returned vector includes characters that are not included
@@ -482,10 +482,10 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reordered_levels_per_char.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reordered_levels_per_char(&self, line: Range<usize>) -> Vec<Level> {
-        let levels = self.reordered_levels(line);
-        self.text.char_indices().map(|(i, _)| levels[i]).collect()
-    }
+    pub fn reordered_levels_per_char(&self, line: Range<usize>) -> Vec<Level> { unreachable!() 
+
+
+}
 
     /// Re-order a line based on resolved levels and return the line in display order.
     ///
@@ -493,22 +493,22 @@ impl<'text> ParagraphBidiInfo<'text> {
     ///
     /// (This should be kept in sync with BidiInfo::reorder_line.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
-    pub fn reorder_line(&self, line: Range<usize>) -> Cow<'text, [u16]> {
-        if !level::has_rtl(&self.levels[line.clone()]) {
-            return self.text[line].into();
-        }
-        let (levels, runs) = self.visual_runs(line.clone());
-        reorder_line(self.text, line, levels, runs)
-    }
+    pub fn reorder_line(&self, line: Range<usize>) -> Cow<'text, [u16]> { unreachable!() 
+
+
+
+
+
+}
 
     /// Reorders pre-calculated levels of a sequence of characters.
     ///
     /// See BidiInfo::reorder_visual for details.
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> {
-        reorder_visual(levels)
-    }
+    pub fn reorder_visual(levels: &[Level]) -> Vec<usize> { unreachable!() 
+
+}
 
     /// Find the level runs within a line and return them in visual order.
     ///
@@ -519,24 +519,24 @@ impl<'text> ParagraphBidiInfo<'text> {
     /// (This should be kept in sync with BidiInfo::visual_runs.)
     #[cfg_attr(feature = "flame_it", flamer::flame)]
     #[inline]
-    pub fn visual_runs(&self, line: Range<usize>) -> (Vec<Level>, Vec<LevelRun>) {
-        let levels = self.reordered_levels(line.clone());
-        visual_runs_for_line(levels, &line)
-    }
+    pub fn visual_runs(&self, line: Range<usize>) -> (Vec<Level>, Vec<LevelRun>) { unreachable!() 
+
+
+}
 
     /// If processed text has any computed RTL levels
     ///
     /// This information is usually used to skip re-ordering of text when no RTL level is present
     #[inline]
-    pub fn has_rtl(&self) -> bool {
-        !self.is_pure_ltr
-    }
+    pub fn has_rtl(&self) -> bool { unreachable!() 
+
+}
 
     /// Return the paragraph's Direction (Ltr, Rtl, or Mixed) based on its levels.
     #[inline]
-    pub fn direction(&self) -> Direction {
-        para_direction(&self.levels)
-    }
+    pub fn direction(&self) -> Direction { unreachable!() 
+
+}
 }
 
 /// Return a line of the text in display order based on resolved levels.
@@ -560,24 +560,24 @@ fn reorder_line(
     line: Range<usize>,
     levels: Vec<Level>,
     runs: Vec<LevelRun>,
-) -> Cow<'_, [u16]> {
-    // If all isolating run sequences are LTR, no reordering is needed
-    if runs.iter().all(|run| levels[run.start].is_ltr()) {
-        return text[line].into();
-    }
+) -> Cow<'_, [u16]> { unreachable!() 
 
-    let mut result = Vec::<u16>::with_capacity(line.len());
-    for run in runs {
-        if levels[run.start].is_rtl() {
-            let mut buf = [0; 2];
-            for c in text[run].chars().rev() {
-                result.extend(c.encode_utf16(&mut buf).iter());
-            }
-        } else {
-            result.extend(text[run].iter());
-        }
-    }
-    result.into()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Contains a reference of `BidiInfo` and one of its `paragraphs`.
@@ -591,22 +591,22 @@ pub struct Paragraph<'a, 'text> {
 
 impl<'a, 'text> Paragraph<'a, 'text> {
     #[inline]
-    pub fn new(info: &'a BidiInfo<'text>, para: &'a ParagraphInfo) -> Paragraph<'a, 'text> {
-        Paragraph { info, para }
-    }
+    pub fn new(info: &'a BidiInfo<'text>, para: &'a ParagraphInfo) -> Paragraph<'a, 'text> { unreachable!() 
+
+}
 
     /// Returns if the paragraph is Left direction, right direction or mixed.
     #[inline]
-    pub fn direction(&self) -> Direction {
-        para_direction(&self.info.levels[self.para.range.clone()])
-    }
+    pub fn direction(&self) -> Direction { unreachable!() 
+
+}
 
     /// Returns the `Level` of a certain character in the paragraph.
     #[inline]
-    pub fn level_at(&self, pos: usize) -> Level {
-        let actual_position = self.para.range.start + pos;
-        self.info.levels[actual_position]
-    }
+    pub fn level_at(&self, pos: usize) -> Level { unreachable!() 
+
+
+}
 }
 
 /// Implementation of TextSource for UTF-16 text in a [u16] array.
@@ -614,12 +614,12 @@ impl<'a, 'text> Paragraph<'a, 'text> {
 
 // Convenience functions to check whether a UTF16 code unit is a surrogate.
 #[inline]
-fn is_high_surrogate(code: u16) -> bool {
-    (code & 0xFC00) == 0xD800
+fn is_high_surrogate(code: u16) -> bool { unreachable!() 
+
 }
 #[inline]
-fn is_low_surrogate(code: u16) -> bool {
-    (code & 0xFC00) == 0xDC00
+fn is_low_surrogate(code: u16) -> bool { unreachable!() 
+
 }
 
 impl<'text> TextSource<'text> for [u16] {
@@ -628,64 +628,64 @@ impl<'text> TextSource<'text> for [u16] {
     type IndexLenIter = Utf16IndexLenIter<'text>;
 
     #[inline]
-    fn len(&self) -> usize {
-        (self as &[u16]).len()
-    }
-    fn char_at(&self, index: usize) -> Option<(char, usize)> {
-        if index >= self.len() {
-            return None;
-        }
-        // Get the indicated code unit and try simply converting it to a char;
-        // this will fail if it is half of a surrogate pair.
-        let c = self[index];
-        if let Some(ch) = char::from_u32(c.into()) {
-            return Some((ch, 1));
-        }
-        // If it's a low surrogate, and was immediately preceded by a high surrogate,
-        // then we're in the middle of a (valid) character, and should return None.
-        if is_low_surrogate(c) && index > 0 && is_high_surrogate(self[index - 1]) {
-            return None;
-        }
-        // Otherwise, try to decode, returning REPLACEMENT_CHARACTER for errors.
-        if let Some(ch) = char::decode_utf16(self[index..].iter().cloned()).next() {
-            if let Ok(ch) = ch {
-                // This must be a surrogate pair, otherwise char::from_u32() above should
-                // have succeeded!
-                debug_assert!(ch.len_utf16() == 2, "BMP should have already been handled");
-                return Some((ch, ch.len_utf16()));
-            }
-        } else {
-            debug_assert!(
-                false,
-                "Why did decode_utf16 return None when we're not at the end?"
-            );
-            return None;
-        }
-        // Failed to decode UTF-16: we must have encountered an unpaired surrogate.
-        // Return REPLACEMENT_CHARACTER (not None), to continue processing the following text
-        // and keep indexing correct.
-        Some((char::REPLACEMENT_CHARACTER, 1))
-    }
+    fn len(&self) -> usize { unreachable!() 
+
+}
+    fn char_at(&self, index: usize) -> Option<(char, usize)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
     #[inline]
-    fn subrange(&self, range: Range<usize>) -> &Self {
-        &(self as &[u16])[range]
-    }
+    fn subrange(&self, range: Range<usize>) -> &Self { unreachable!() 
+
+}
     #[inline]
-    fn chars(&'text self) -> Self::CharIter {
-        Utf16CharIter::new(self)
-    }
+    fn chars(&'text self) -> Self::CharIter { unreachable!() 
+
+}
     #[inline]
-    fn char_indices(&'text self) -> Self::CharIndexIter {
-        Utf16CharIndexIter::new(self)
-    }
+    fn char_indices(&'text self) -> Self::CharIndexIter { unreachable!() 
+
+}
     #[inline]
-    fn indices_lengths(&'text self) -> Self::IndexLenIter {
-        Utf16IndexLenIter::new(self)
-    }
+    fn indices_lengths(&'text self) -> Self::IndexLenIter { unreachable!() 
+
+}
     #[inline]
-    fn char_len(ch: char) -> usize {
-        ch.len_utf16()
-    }
+    fn char_len(ch: char) -> usize { unreachable!() 
+
+}
 }
 
 /// Iterator over UTF-16 text in a [u16] slice, returning (index, char_len) tuple.
@@ -697,23 +697,23 @@ pub struct Utf16IndexLenIter<'text> {
 
 impl<'text> Utf16IndexLenIter<'text> {
     #[inline]
-    pub fn new(text: &'text [u16]) -> Self {
-        Utf16IndexLenIter { text, cur_pos: 0 }
-    }
+    pub fn new(text: &'text [u16]) -> Self { unreachable!() 
+
+}
 }
 
 impl Iterator for Utf16IndexLenIter<'_> {
     type Item = (usize, usize);
 
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some((_, char_len)) = self.text.char_at(self.cur_pos) {
-            let result = (self.cur_pos, char_len);
-            self.cur_pos += char_len;
-            return Some(result);
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Iterator over UTF-16 text in a [u16] slice, returning (index, char) tuple.
@@ -724,22 +724,22 @@ pub struct Utf16CharIndexIter<'text> {
 }
 
 impl<'text> Utf16CharIndexIter<'text> {
-    pub fn new(text: &'text [u16]) -> Self {
-        Utf16CharIndexIter { text, cur_pos: 0 }
-    }
+    pub fn new(text: &'text [u16]) -> Self { unreachable!() 
+
+}
 }
 
 impl Iterator for Utf16CharIndexIter<'_> {
     type Item = (usize, char);
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some((ch, char_len)) = self.text.char_at(self.cur_pos) {
-            let result = (self.cur_pos, ch);
-            self.cur_pos += char_len;
-            return Some(result);
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Iterator over UTF-16 text in a [u16] slice, returning Unicode chars.
@@ -752,44 +752,44 @@ pub struct Utf16CharIter<'text> {
 }
 
 impl<'text> Utf16CharIter<'text> {
-    pub fn new(text: &'text [u16]) -> Self {
-        Utf16CharIter {
-            text,
-            cur_pos: 0,
-            end_pos: text.len(),
-        }
-    }
+    pub fn new(text: &'text [u16]) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl Iterator for Utf16CharIter<'_> {
     type Item = char;
 
-    fn next(&mut self) -> Option<Self::Item> {
-        if let Some((ch, char_len)) = self.text.char_at(self.cur_pos) {
-            self.cur_pos += char_len;
-            return Some(ch);
-        }
-        None
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl DoubleEndedIterator for Utf16CharIter<'_> {
-    fn next_back(&mut self) -> Option<Self::Item> {
-        if self.end_pos <= self.cur_pos {
-            return None;
-        }
-        self.end_pos -= 1;
-        if let Some(ch) = char::from_u32(self.text[self.end_pos] as u32) {
-            return Some(ch);
-        }
-        if self.end_pos > self.cur_pos {
-            if let Some((ch, char_len)) = self.text.char_at(self.end_pos - 1) {
-                if char_len == 2 {
-                    self.end_pos -= 1;
-                    return Some(ch);
-                }
-            }
-        }
-        Some(char::REPLACEMENT_CHARACTER)
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

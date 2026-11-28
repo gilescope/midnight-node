@@ -186,9 +186,9 @@ where
     /// Store two values to be compared in future.
     ///
     /// Expensive diffing is deferred until calling `Debug::fmt`.
-    pub fn new(left: &'a TLeft, right: &'a TRight) -> StrComparison<'a, TLeft, TRight> {
-        StrComparison { left, right }
-    }
+    pub fn new(left: &'a TLeft, right: &'a TRight) -> StrComparison<'a, TLeft, TRight> { unreachable!() 
+
+}
 }
 
 impl<'a, TLeft, TRight> Display for StrComparison<'a, TLeft, TRight>
@@ -196,10 +196,10 @@ where
     TLeft: AsRef<str> + ?Sized,
     TRight: AsRef<str> + ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        printer::write_header(f)?;
-        printer::write_lines(f, self.left.as_ref(), self.right.as_ref())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+}
 }
 
 /// Asserts that two expressions are equal to each other (using [`PartialEq`]).
@@ -451,8 +451,8 @@ pub mod private {
         U: CompareAsStrByDefault + ?Sized,
     {
         type Comparison = crate::StrComparison<'a, T, U>;
-        fn create_comparison(self) -> Self::Comparison {
-            crate::StrComparison::new(self.0, self.1)
-        }
+        fn create_comparison(self) -> Self::Comparison { unreachable!() 
+
+}
     }
 }

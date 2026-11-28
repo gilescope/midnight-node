@@ -52,10 +52,10 @@ mod impl_crc32fast {
         }
 
         /// Combine the CRC with the CRC for the subsequent block of bytes.
-        pub fn combine(&mut self, additional_crc: &Self) {
-            self.amt = self.amt.wrapping_add(additional_crc.amt);
-            self.hasher.combine(&additional_crc.hasher);
-        }
+        pub fn combine(&mut self, additional_crc: &Self) { unreachable!() 
+
+
+}
     }
 }
 
@@ -72,42 +72,42 @@ mod impl_zlib_rs {
 
     impl Crc {
         /// Create a new CRC.
-        pub fn new() -> Self {
-            Self::default()
-        }
+        pub fn new() -> Self { unreachable!() 
+
+}
 
         /// Returns the current crc32 checksum.
-        pub fn sum(&self) -> u32 {
-            self.state
-        }
+        pub fn sum(&self) -> u32 { unreachable!() 
+
+}
 
         /// The number of bytes that have been used to calculate the CRC.
         /// This value is only accurate if the amount is lower than 2<sup>32</sup>.
-        pub fn amount(&self) -> u32 {
-            self.consumed as u32
-        }
+        pub fn amount(&self) -> u32 { unreachable!() 
+
+}
 
         /// Update the CRC with the bytes in `data`.
-        pub fn update(&mut self, data: &[u8]) {
-            self.consumed = self.consumed.wrapping_add(data.len() as u64);
-            self.state = zlib_rs::crc32::crc32(self.state, data);
-        }
+        pub fn update(&mut self, data: &[u8]) { unreachable!() 
+
+
+}
 
         /// Reset the CRC.
-        pub fn reset(&mut self) {
-            self.consumed = 0;
-            self.state = 0
-        }
+        pub fn reset(&mut self) { unreachable!() 
+
+
+}
 
         /// Combine the CRC with the CRC for the subsequent block of bytes.
-        pub fn combine(&mut self, additional_crc: &Self) {
-            self.consumed = self.consumed.wrapping_add(additional_crc.consumed);
-            self.state = zlib_rs::crc32::crc32_combine(
-                self.state,
-                additional_crc.state,
-                additional_crc.consumed,
-            );
-        }
+        pub fn combine(&mut self, additional_crc: &Self) { unreachable!() 
+
+
+
+
+
+
+}
     }
 }
 
@@ -137,14 +137,14 @@ impl<R> CrcReader<R> {
     }
 
     /// Get the reader that is wrapped by this `CrcReader`.
-    pub fn into_inner(self) -> R {
-        self.inner
-    }
+    pub fn into_inner(self) -> R { unreachable!() 
+
+}
 
     /// Get the reader that is wrapped by this `CrcReader` by reference.
-    pub fn get_ref(&self) -> &R {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &R { unreachable!() 
+
+}
 
     /// Get a mutable reference to the reader that is wrapped by this `CrcReader`.
     pub fn get_mut(&mut self) -> &mut R {
@@ -166,15 +166,15 @@ impl<R: Read> Read for CrcReader<R> {
 }
 
 impl<R: BufRead> BufRead for CrcReader<R> {
-    fn fill_buf(&mut self) -> io::Result<&[u8]> {
-        self.inner.fill_buf()
-    }
-    fn consume(&mut self, amt: usize) {
-        if let Ok(data) = self.inner.fill_buf() {
-            self.crc.update(&data[..amt]);
-        }
-        self.inner.consume(amt);
-    }
+    fn fill_buf(&mut self) -> io::Result<&[u8]> { unreachable!() 
+
+}
+    fn consume(&mut self, amt: usize) { unreachable!() 
+
+
+
+
+}
 }
 
 /// A wrapper around a [`Write`] that calculates the CRC.
@@ -188,51 +188,51 @@ pub struct CrcWriter<W> {
 
 impl<W> CrcWriter<W> {
     /// Get the Crc for this `CrcWriter`.
-    pub fn crc(&self) -> &Crc {
-        &self.crc
-    }
+    pub fn crc(&self) -> &Crc { unreachable!() 
+
+}
 
     /// Get the writer that is wrapped by this `CrcWriter`.
-    pub fn into_inner(self) -> W {
-        self.inner
-    }
+    pub fn into_inner(self) -> W { unreachable!() 
+
+}
 
     /// Get the writer that is wrapped by this `CrcWriter` by reference.
-    pub fn get_ref(&self) -> &W {
-        &self.inner
-    }
+    pub fn get_ref(&self) -> &W { unreachable!() 
+
+}
 
     /// Get a mutable reference to the writer that is wrapped by this `CrcWriter`.
-    pub fn get_mut(&mut self) -> &mut W {
-        &mut self.inner
-    }
+    pub fn get_mut(&mut self) -> &mut W { unreachable!() 
+
+}
 
     /// Reset the Crc in this `CrcWriter`.
-    pub fn reset(&mut self) {
-        self.crc.reset();
-    }
+    pub fn reset(&mut self) { unreachable!() 
+
+}
 }
 
 impl<W: Write> CrcWriter<W> {
     /// Create a new `CrcWriter`.
-    pub fn new(w: W) -> CrcWriter<W> {
-        CrcWriter {
-            inner: w,
-            crc: Crc::new(),
-        }
-    }
+    pub fn new(w: W) -> CrcWriter<W> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<W: Write> Write for CrcWriter<W> {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        let amt = self.inner.write(buf)?;
-        self.crc.update(&buf[..amt]);
-        Ok(amt)
-    }
+    fn write(&mut self, buf: &[u8]) -> io::Result<usize> { unreachable!() 
 
-    fn flush(&mut self) -> io::Result<()> {
-        self.inner.flush()
-    }
+
+
+}
+
+    fn flush(&mut self) -> io::Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

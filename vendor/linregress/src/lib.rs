@@ -113,26 +113,26 @@ macro_rules! assert_slices_almost_eq {
 
 /// Only exposed for use in doc comments. This function is not considered part of this crate's stable API.
 #[doc(hidden)]
-pub fn almost_equal(a: f64, b: f64, precision: f64) -> bool {
-    if a.is_infinite() || b.is_infinite() || a.is_nan() || b.is_nan() {
-        false
-    } else {
-        (a - b).abs() <= precision
-    }
+pub fn almost_equal(a: f64, b: f64, precision: f64) -> bool { unreachable!() 
+
+
+
+
+
 }
 
 /// Only exposed for use in doc comments. This function is not considered part of this crate's stable API.
 #[doc(hidden)]
-pub fn slices_almost_equal(a: &[f64], b: &[f64], precision: f64) -> bool {
-    if a.len() != b.len() {
-        return false;
-    }
-    for (&x, &y) in a.iter().zip(b.iter()) {
-        if !almost_equal(x, y, precision) {
-            return false;
-        }
-    }
-    true
+pub fn slices_almost_equal(a: &[f64], b: &[f64], precision: f64) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
 }
 
 /// Compares `a` and `b` approximately.
@@ -194,20 +194,20 @@ pub struct FormulaRegressionBuilder<'a> {
 }
 
 impl<'a> Default for FormulaRegressionBuilder<'a> {
-    fn default() -> Self {
-        FormulaRegressionBuilder::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl<'a> FormulaRegressionBuilder<'a> {
     /// Create as new FormulaRegressionBuilder with no data or formula set.
-    pub fn new() -> Self {
-        FormulaRegressionBuilder {
-            data: None,
-            formula: None,
-            columns: None,
-        }
-    }
+    pub fn new() -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Set the data to be used for the regression.
     ///
@@ -216,10 +216,10 @@ impl<'a> FormulaRegressionBuilder<'a> {
     ///
     /// [`RegressionData`]: struct.RegressionData.html
     /// [`RegressionDataBuilder`]: struct.RegressionDataBuilder.html
-    pub fn data(mut self, data: &'a RegressionData<'a>) -> Self {
-        self.data = Some(data);
-        self
-    }
+    pub fn data(mut self, data: &'a RegressionData<'a>) -> Self { unreachable!() 
+
+
+}
 
     /// Set the formula to use for the regression.
     ///
@@ -233,10 +233,10 @@ impl<'a> FormulaRegressionBuilder<'a> {
     /// or values that are not `0` and `1` you will need to perform "dummy coding" yourself.
     ///
     /// Alternatively you can use [`data_columns`][Self::data_columns].
-    pub fn formula<T: Into<Cow<'a, str>>>(mut self, formula: T) -> Self {
-        self.formula = Some(formula.into());
-        self
-    }
+    pub fn formula<T: Into<Cow<'a, str>>>(mut self, formula: T) -> Self { unreachable!() 
+
+
+}
 
     /// Set the columns to be used as regressand and regressors for the regression.
     ///
@@ -250,12 +250,12 @@ impl<'a> FormulaRegressionBuilder<'a> {
         I: IntoIterator<Item = S2>,
         S1: Into<Cow<'a, str>>,
         S2: Into<Cow<'a, str>>,
-    {
-        let regressand = regressand.into();
-        let regressors: Vec<_> = regressors.into_iter().map(|i| i.into()).collect();
-        self.columns = Some((regressand, regressors));
-        self
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Fits the model and returns a [`RegressionModel`] if successful.
     /// You need to set the data with [`data`] and a formula with [`formula`]
@@ -264,11 +264,11 @@ impl<'a> FormulaRegressionBuilder<'a> {
     /// [`RegressionModel`]: struct.RegressionModel.html
     /// [`data`]: struct.FormulaRegressionBuilder.html#method.data
     /// [`formula`]: struct.FormulaRegressionBuilder.html#method.formula
-    pub fn fit(self) -> Result<RegressionModel, Error> {
-        let FittingData(input_vector, output_matrix, outputs) =
-            Self::get_matrices_and_regressor_names(self)?;
-        RegressionModel::try_from_matrices_and_regressor_names(input_vector, output_matrix, outputs)
-    }
+    pub fn fit(self) -> Result<RegressionModel, Error> { unreachable!() 
+
+
+
+}
 
     /// Like [`fit`] but does not perfom any statistics on the resulting model.
     /// Returns a [`Vec`] containing the model parameters
@@ -279,64 +279,64 @@ impl<'a> FormulaRegressionBuilder<'a> {
     /// statistics.
     ///
     /// [`fit`]: struct.FormulaRegressionBuilder.html#method.fit
-    pub fn fit_without_statistics(self) -> Result<Vec<f64>, Error> {
-        let FittingData(input_vector, output_matrix, _output_names) =
-            Self::get_matrices_and_regressor_names(self)?;
-        let low_level_result = fit_ols_pinv(input_vector, output_matrix)?;
-        let parameters = low_level_result.params;
-        Ok(parameters.iter().copied().collect())
-    }
+    pub fn fit_without_statistics(self) -> Result<Vec<f64>, Error> { unreachable!() 
 
-    fn get_matrices_and_regressor_names(self) -> Result<FittingData, Error> {
-        let (input, outputs) = self.get_data_columns()?;
-        let data = &self.data.ok_or(Error::NoData)?.data;
-        let input_vector: Vec<f64> = data
-            .get(&input)
-            .cloned()
-            .ok_or_else(|| Error::ColumnNotInData(input.into()))?;
-        let mut output_matrix = Vec::new();
-        // Add column of all ones as the first column of the matrix
-        output_matrix.resize(input_vector.len(), 1.);
-        // Add each input as a new column of the matrix
-        for output in &outputs {
-            let output_vec = data
-                .get(output.as_ref())
-                .ok_or_else(|| Error::ColumnNotInData(output.to_string()))?;
-            ensure!(
-                output_vec.len() == input_vector.len(),
-                Error::RegressorRegressandDimensionMismatch(output.to_string())
-            );
-            output_matrix.extend_from_slice(output_vec);
-        }
-        let output_matrix = DMatrix::from_vec(input_vector.len(), outputs.len() + 1, output_matrix);
-        let outputs: Vec<_> = outputs.iter().map(|x| x.to_string()).collect();
-        Ok(FittingData(input_vector, output_matrix, outputs))
-    }
 
-    fn get_data_columns(&self) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> {
-        match (self.formula.as_ref(), self.columns.as_ref()) {
-            (Some(..), Some(..)) => Err(Error::BothFormulaAndDataColumnsGiven),
-            (Some(formula), None) => Self::parse_formula(formula),
-            (None, Some((regressand, regressors))) => {
-                ensure!(!regressors.is_empty(), Error::InvalidDataColumns);
-                Ok((regressand.clone(), regressors.clone()))
-            }
-            (None, None) => Err(Error::NoFormula),
-        }
-    }
 
-    fn parse_formula(formula: &str) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> {
-        let (input, outputs) = formula.split_once('~').ok_or(Error::InvalidFormula)?;
-        let input = input.trim();
-        let outputs: Vec<_> = outputs
-            .split('+')
-            .map(str::trim)
-            .filter(|x| !x.is_empty())
-            .map(|i| i.into())
-            .collect();
-        ensure!(!outputs.is_empty(), Error::InvalidFormula);
-        Ok((input.into(), outputs))
-    }
+
+
+}
+
+    fn get_matrices_and_regressor_names(self) -> Result<FittingData, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn get_data_columns(&self) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
+
+    fn parse_formula(formula: &str) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A simple tuple struct to reduce the type complxity of the
@@ -368,112 +368,112 @@ impl<'a> RegressionData<'a> {
     where
         I: IntoIterator<Item = (S, Vec<f64>)>,
         S: Into<Cow<'a, str>>,
-    {
-        let temp: HashMap<_, _> = data
-            .into_iter()
-            .map(|(key, value)| (key.into(), value))
-            .collect();
-        ensure!(
-            !temp.is_empty(),
-            Error::RegressionDataError("The data contains no columns.".into())
-        );
-        let mut len: Option<usize> = None;
-        for (key, val) in temp.iter() {
-            let this_len = val.len();
-            if len.is_none() {
-                len = Some(this_len);
-            }
-            ensure!(
-                this_len > 0,
-                Error::RegressionDataError("The data contains an empty column.".into())
-            );
-            ensure!(
-                Some(this_len) == len,
-                Error::RegressionDataError(
-                    "The lengths of the columns in the given data are inconsistent.".into()
-                )
-            );
-            ensure!(
-                !key.contains('~') && !key.contains('+'),
-                Error::RegressionDataError(
-                    "The column names may not contain `~` or `+`, because they are used \
-                             as separators in the formula."
-                        .into()
-                )
-            );
-        }
-        if Self::check_if_all_columns_are_equal(&temp) {
-            return Err(Error::RegressionDataError(
-                "All input columns contain only equal values. Fitting this model would lead \
-                     to invalid statistics."
-                    .into(),
-            ));
-        }
-        if Self::check_if_data_is_valid(&temp) {
-            return Ok(Self { data: temp });
-        }
-        match invalid_value_handling {
-            InvalidValueHandling::ReturnError => Err(Error::RegressionDataError(
-                "The data contains a non real value (NaN or infinity or negative infinity). \
-                 If you would like to silently drop these values configure the builder with \
-                 InvalidValueHandling::DropInvalid."
-                    .into(),
-            )),
-            InvalidValueHandling::DropInvalid => {
-                let temp = Self::drop_invalid_values(temp);
-                let first_key = temp.keys().next().expect("Cleaned data has no columns.");
-                let first_len = temp[first_key].len();
-                ensure!(
-                    first_len > 0,
-                    Error::RegressionDataError("The cleaned data is empty.".into())
-                );
-                Ok(Self { data: temp })
-            }
-        }
-    }
+    { unreachable!() 
 
-    fn check_if_all_columns_are_equal(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool {
-        for column in data.values() {
-            if column.is_empty() {
-                return false;
-            }
-            let first_iter = iter::repeat(&column[0]).take(column.len());
-            if !first_iter.eq(column.iter()) {
-                return false;
-            }
-        }
-        true
-    }
 
-    fn check_if_data_is_valid(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool {
-        for column in data.values() {
-            if column.iter().any(|x| !x.is_finite()) {
-                return false;
-            }
-        }
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn check_if_all_columns_are_equal(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn check_if_data_is_valid(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool { unreachable!() 
+
+
+
+
+
+
+}
 
     fn drop_invalid_values(
         data: HashMap<Cow<'a, str>, Vec<f64>>,
-    ) -> HashMap<Cow<'a, str>, Vec<f64>> {
-        let mut invalid_rows: BTreeSet<usize> = BTreeSet::new();
-        for column in data.values() {
-            for (index, value) in column.iter().enumerate() {
-                if !value.is_finite() {
-                    invalid_rows.insert(index);
-                }
-            }
-        }
-        let mut cleaned_data = HashMap::new();
-        for (key, mut column) in data {
-            for index in invalid_rows.iter().rev() {
-                column.remove(*index);
-            }
-            cleaned_data.insert(key, column);
-        }
-        cleaned_data
-    }
+    ) -> HashMap<Cow<'a, str>, Vec<f64>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A builder to create a RegressionData struct for use with a [`FormulaRegressionBuilder`].
@@ -488,9 +488,9 @@ impl RegressionDataBuilder {
     /// Create a new [`RegressionDataBuilder`].
     ///
     /// [`RegressionDataBuilder`]: struct.RegressionDataBuilder.html
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Configure how to handle non real `f64` values (NaN or infinity or negative infinity) using
     /// a variant of the [`InvalidValueHandling`] enum.
@@ -511,10 +511,10 @@ impl RegressionDataBuilder {
     ///
     /// [`InvalidValueHandling`]: enum.InvalidValueHandling.html
     /// [`ReturnError`]: enum.InvalidValueHandling.html#variant.ReturnError
-    pub fn invalid_value_handling(mut self, setting: InvalidValueHandling) -> Self {
-        self.handle_invalid_values = setting;
-        self
-    }
+    pub fn invalid_value_handling(mut self, setting: InvalidValueHandling) -> Self { unreachable!() 
+
+
+}
 
     /// Build a [`RegressionData`] struct from the given data.
     ///
@@ -562,9 +562,9 @@ impl RegressionDataBuilder {
     where
         I: IntoIterator<Item = (S, Vec<f64>)>,
         S: Into<Cow<'a, str>>,
-    {
-        RegressionData::new(data, self.handle_invalid_values)
-    }
+    { unreachable!() 
+
+}
 }
 
 /// How to proceed if given non real `f64` values (NaN or infinity or negative infinity).
@@ -599,15 +599,15 @@ pub struct RegressionModel {
 impl RegressionModel {
     /// The names of the regressor columns
     #[inline]
-    pub fn regressor_names(&self) -> &[String] {
-        &self.regressor_names
-    }
+    pub fn regressor_names(&self) -> &[String] { unreachable!() 
+
+}
 
     /// The two-tailed p-values for the t-statistics of the parameters
     #[inline]
-    pub fn p_values(&self) -> &[f64] {
-        self.model.p_values()
-    }
+    pub fn p_values(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// Iterates over pairs of regressor columns and their associated p-values
     ///
@@ -644,15 +644,15 @@ impl RegressionModel {
 
     /// The residuals of the model
     #[inline]
-    pub fn residuals(&self) -> &[f64] {
-        self.model.residuals()
-    }
+    pub fn residuals(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// The model's intercept and slopes (also known as betas)
     #[inline]
-    pub fn parameters(&self) -> &[f64] {
-        self.model.parameters()
-    }
+    pub fn parameters(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// Iterates over pairs of regressor columns and their associated slope values
     ///
@@ -689,9 +689,9 @@ impl RegressionModel {
 
     /// The standard errors of the parameter estimates
     #[inline]
-    pub fn se(&self) -> &[f64] {
-        self.model.se()
-    }
+    pub fn se(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// Iterates over pairs of regressor columns and their associated standard errors
     ///
@@ -728,30 +728,30 @@ impl RegressionModel {
 
     /// Sum of squared residuals
     #[inline]
-    pub fn ssr(&self) -> f64 {
-        self.model.ssr()
-    }
+    pub fn ssr(&self) -> f64 { unreachable!() 
+
+}
 
     /// R-squared of the model
     #[inline]
-    pub fn rsquared(&self) -> f64 {
-        self.model.rsquared()
-    }
+    pub fn rsquared(&self) -> f64 { unreachable!() 
+
+}
 
     /// Adjusted R-squared of the model
     #[inline]
-    pub fn rsquared_adj(&self) -> f64 {
-        self.model.rsquared_adj()
-    }
+    pub fn rsquared_adj(&self) -> f64 { unreachable!() 
+
+}
 
     /// A scale factor for the covariance matrix
     ///
     /// Note that the square root of `scale` is often
     /// called the standard error of the regression.
     #[inline]
-    pub fn scale(&self) -> f64 {
-        self.model.scale()
-    }
+    pub fn scale(&self) -> f64 { unreachable!() 
+
+}
     /// Evaluates the model on given new input data and returns the predicted values.
     ///
     /// The new data is expected to have the same columns as the original data.
@@ -795,73 +795,73 @@ impl RegressionModel {
     where
         I: IntoIterator<Item = (S, Vec<f64>)>,
         S: Into<Cow<'a, str>>,
-    {
-        let new_data: HashMap<Cow<'_, _>, Vec<f64>> = new_data
-            .into_iter()
-            .map(|(key, value)| (key.into(), value))
-            .collect();
-        self.check_variables(&new_data)?;
-        let input_len = new_data.values().next().unwrap().len();
-        let mut new_data_values: Vec<f64> = vec![];
-        for key in &self.regressor_names {
-            new_data_values.extend_from_slice(new_data[&Cow::from(key)].as_slice());
-        }
+    { unreachable!() 
 
-        let num_regressors = self.model.parameters.len() - 1;
-        let new_data_matrix = DMatrix::from_vec(input_len, num_regressors, new_data_values);
-        let param_matrix = DMatrix::from_iterator(
-            num_regressors,
-            1,
-            self.model.parameters.iter().skip(1).copied(),
-        );
-        let intercept = self.model.parameters[0];
-        let intercept_matrix =
-            DMatrix::from_iterator(input_len, 1, std::iter::repeat(intercept).take(input_len));
-        let predictions = (new_data_matrix * param_matrix) + intercept_matrix;
-        let predictions: Vec<f64> = predictions.into_iter().copied().collect();
-        Ok(predictions)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn check_variables(
         &self,
         given_parameters: &HashMap<Cow<'_, str>, Vec<f64>>,
-    ) -> Result<(), Error> {
-        ensure!(!given_parameters.is_empty(), Error::NoData);
-        let first_len = given_parameters.values().next().unwrap().len();
-        ensure!(first_len > 0, Error::NoData);
-        let model_parameters: HashSet<_> = self.regressor_names.iter().map(Cow::from).collect();
-        for param in &model_parameters {
-            if !given_parameters.contains_key(param) {
-                return Err(Error::ColumnNotInData(param.to_string()));
-            }
-        }
-        for (param, values) in given_parameters {
-            ensure!(values.len() == first_len, Error::InconsistentVectors);
-            if !model_parameters.contains(param) {
-                return Err(Error::ModelColumnNotInData(param.to_string()));
-            }
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     fn try_from_matrices_and_regressor_names<I: IntoIterator<Item = String>>(
         inputs: Vec<f64>,
         outputs: DMatrix<f64>,
         output_names: I,
-    ) -> Result<Self, Error> {
-        let low_level_result = fit_ols_pinv(inputs, outputs)?;
-        let model = LowLevelRegressionModel::from_low_level_regression(low_level_result)?;
-        let regressor_names: Vec<String> = output_names.into_iter().collect();
-        let num_slopes = model.parameters.len() - 1;
-        ensure!(
-            regressor_names.len() == num_slopes,
-            Error::InconsistentSlopes(InconsistentSlopes::new(regressor_names.len(), num_slopes))
-        );
-        Ok(Self {
-            regressor_names,
-            model,
-        })
-    }
+    ) -> Result<Self, Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A fitted regression model
@@ -949,15 +949,15 @@ impl LowLevelRegressionModel {
 
     /// The two-tailed p-values for the t-statistics of the parameters
     #[inline]
-    pub fn p_values(&self) -> &[f64] {
-        &self.pvalues
-    }
+    pub fn p_values(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// The residuals of the model
     #[inline]
-    pub fn residuals(&self) -> &[f64] {
-        &self.residuals
-    }
+    pub fn residuals(&self) -> &[f64] { unreachable!() 
+
+}
 
     /// The model's intercept and slopes (also known as betas)
     #[inline]
@@ -973,30 +973,30 @@ impl LowLevelRegressionModel {
 
     /// Sum of squared residuals
     #[inline]
-    pub fn ssr(&self) -> f64 {
-        self.ssr
-    }
+    pub fn ssr(&self) -> f64 { unreachable!() 
+
+}
 
     /// R-squared of the model
     #[inline]
-    pub fn rsquared(&self) -> f64 {
-        self.rsquared
-    }
+    pub fn rsquared(&self) -> f64 { unreachable!() 
+
+}
 
     /// Adjusted R-squared of the model
     #[inline]
-    pub fn rsquared_adj(&self) -> f64 {
-        self.rsquared_adj
-    }
+    pub fn rsquared_adj(&self) -> f64 { unreachable!() 
+
+}
 
     /// A scale factor for the covariance matrix
     ///
     /// Note that the square root of `scale` is often
     /// called the standard error of the regression.
     #[inline]
-    pub fn scale(&self) -> f64 {
-        self.scale
-    }
+    pub fn scale(&self) -> f64 { unreachable!() 
+
+}
 }
 
 /// Fit a regression model directly on a matrix of input data
@@ -1056,9 +1056,9 @@ pub fn fit_low_level_regression_model_without_statistics(
     data_row_major: &[f64],
     num_rows: usize,
     num_columns: usize,
-) -> Result<Vec<f64>, Error> {
-    let regression = get_low_level_regression(data_row_major, num_rows, num_columns)?;
-    Ok(regression.params.iter().copied().collect())
+) -> Result<Vec<f64>, Error> { unreachable!() 
+
+
 }
 
 fn get_low_level_regression(

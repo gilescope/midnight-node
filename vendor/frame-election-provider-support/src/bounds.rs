@@ -69,25 +69,25 @@ use sp_runtime::traits::Zero;
 pub struct CountBound(pub u32);
 
 impl From<u32> for CountBound {
-	fn from(value: u32) -> Self {
-		CountBound(value)
-	}
+	fn from(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl Add for CountBound {
 	type Output = Self;
-	fn add(self, rhs: Self) -> Self::Output {
-		CountBound(self.0.saturating_add(rhs.0))
-	}
+	fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 impl Zero for CountBound {
-	fn is_zero(&self) -> bool {
-		self.0 == 0u32
-	}
-	fn zero() -> Self {
-		CountBound(0)
-	}
+	fn is_zero(&self) -> bool { unreachable!() 
+
+}
+	fn zero() -> Self { unreachable!() 
+
+}
 }
 
 /// Size type for data provider bounds.
@@ -103,25 +103,25 @@ impl Zero for CountBound {
 pub struct SizeBound(pub u32);
 
 impl From<u32> for SizeBound {
-	fn from(value: u32) -> Self {
-		SizeBound(value)
-	}
+	fn from(value: u32) -> Self { unreachable!() 
+
+}
 }
 
 impl Zero for SizeBound {
-	fn is_zero(&self) -> bool {
-		self.0 == 0u32
-	}
-	fn zero() -> Self {
-		SizeBound(0)
-	}
+	fn is_zero(&self) -> bool { unreachable!() 
+
+}
+	fn zero() -> Self { unreachable!() 
+
+}
 }
 
 impl Add for SizeBound {
 	type Output = Self;
-	fn add(self, rhs: Self) -> Self::Output {
-		SizeBound(self.0.saturating_add(rhs.0))
-	}
+	fn add(self, rhs: Self) -> Self::Output { unreachable!() 
+
+}
 }
 
 /// Data bounds for election data.
@@ -139,49 +139,49 @@ pub struct DataProviderBounds {
 
 impl DataProviderBounds {
 	///  Returns true if `given_count` exhausts `self.count`.
-	pub fn count_exhausted(self, given_count: CountBound) -> bool {
-		self.count.map_or(false, |count| given_count > count)
-	}
+	pub fn count_exhausted(self, given_count: CountBound) -> bool { unreachable!() 
+
+}
 
 	///  Returns true if `given_size` exhausts `self.size`.
-	pub fn size_exhausted(self, given_size: SizeBound) -> bool {
-		self.size.map_or(false, |size| given_size > size)
-	}
+	pub fn size_exhausted(self, given_size: SizeBound) -> bool { unreachable!() 
+
+}
 
 	/// Returns true if `given_size` or `given_count` exhausts `self.size` or `self_count`,
 	/// respectively.
-	pub fn exhausted(self, given_size: Option<SizeBound>, given_count: Option<CountBound>) -> bool {
-		self.count_exhausted(given_count.unwrap_or(CountBound::zero())) ||
-			self.size_exhausted(given_size.unwrap_or(SizeBound::zero()))
-	}
+	pub fn exhausted(self, given_size: Option<SizeBound>, given_count: Option<CountBound>) -> bool { unreachable!() 
+
+
+}
 
 	/// Ensures the given encode-able slice meets both the length and count bounds.
 	///
 	/// Same as `exhausted` but a better syntax.
-	pub fn slice_exhausted<T: Encode>(self, input: &[T]) -> bool {
-		let size = Some((input.encoded_size() as u32).into());
-		let count = Some((input.len() as u32).into());
-		self.exhausted(size, count)
-	}
+	pub fn slice_exhausted<T: Encode>(self, input: &[T]) -> bool { unreachable!() 
+
+
+
+}
 
 	/// Returns an instance of `Self` that is constructed by capping both the `count` and `size`
 	/// fields. If `self` is None, overwrite it with the provided bounds.
-	pub fn max(self, bounds: DataProviderBounds) -> Self {
-		DataProviderBounds {
-			count: self
-				.count
-				.map(|c| {
-					c.clamp(CountBound::zero(), bounds.count.unwrap_or(CountBound(u32::MAX))).into()
-				})
-				.or(bounds.count),
-			size: self
-				.size
-				.map(|c| {
-					c.clamp(SizeBound::zero(), bounds.size.unwrap_or(SizeBound(u32::MAX))).into()
-				})
-				.or(bounds.size),
-		}
-	}
+	pub fn max(self, bounds: DataProviderBounds) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// The voter and target bounds of an election.
@@ -201,12 +201,12 @@ impl ElectionBounds {
 		self,
 		count: CountBound,
 		size: SizeBound,
-	) -> Result<(), &'static str> {
-		match self.voters.exhausted(Some(size), Some(count)) {
-			true => Err("Ensure voters bounds: bounds exceeded."),
-			false => Ok(()),
-		}
-	}
+	) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+}
 
 	/// Returns an error if the provided `count` and `size` do not fit in the target's election
 	/// bounds.
@@ -214,12 +214,12 @@ impl ElectionBounds {
 		self,
 		count: CountBound,
 		size: SizeBound,
-	) -> Result<(), &'static str> {
-		match self.targets.exhausted(Some(size), Some(count).into()) {
-			true => Err("Ensure targets bounds: bounds exceeded."),
-			false => Ok(()),
-		}
-	}
+	) -> Result<(), &'static str> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Utility builder for [`ElectionBounds`].
@@ -230,101 +230,101 @@ pub struct ElectionBoundsBuilder {
 }
 
 impl From<ElectionBounds> for ElectionBoundsBuilder {
-	fn from(bounds: ElectionBounds) -> Self {
-		ElectionBoundsBuilder { voters: Some(bounds.voters), targets: Some(bounds.targets) }
-	}
+	fn from(bounds: ElectionBounds) -> Self { unreachable!() 
+
+}
 }
 
 impl ElectionBoundsBuilder {
 	/// Sets the voters count bounds.
-	pub fn voters_count(mut self, count: CountBound) -> Self {
-		self.voters = self.voters.map_or(
-			Some(DataProviderBounds { count: Some(count), size: None }),
-			|mut bounds| {
-				bounds.count = Some(count);
-				Some(bounds)
-			},
-		);
-		self
-	}
+	pub fn voters_count(mut self, count: CountBound) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Sets the voters size bounds.
-	pub fn voters_size(mut self, size: SizeBound) -> Self {
-		self.voters = self.voters.map_or(
-			Some(DataProviderBounds { count: None, size: Some(size) }),
-			|mut bounds| {
-				bounds.size = Some(size);
-				Some(bounds)
-			},
-		);
-		self
-	}
+	pub fn voters_size(mut self, size: SizeBound) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Sets the targets count bounds.
-	pub fn targets_count(mut self, count: CountBound) -> Self {
-		self.targets = self.targets.map_or(
-			Some(DataProviderBounds { count: Some(count), size: None }),
-			|mut bounds| {
-				bounds.count = Some(count);
-				Some(bounds)
-			},
-		);
-		self
-	}
+	pub fn targets_count(mut self, count: CountBound) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Sets the targets size bounds.
-	pub fn targets_size(mut self, size: SizeBound) -> Self {
-		self.targets = self.targets.map_or(
-			Some(DataProviderBounds { count: None, size: Some(size) }),
-			|mut bounds| {
-				bounds.size = Some(size);
-				Some(bounds)
-			},
-		);
-		self
-	}
+	pub fn targets_size(mut self, size: SizeBound) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
 	/// Set the voters bounds.
-	pub fn voters(mut self, bounds: Option<DataProviderBounds>) -> Self {
-		self.voters = bounds;
-		self
-	}
+	pub fn voters(mut self, bounds: Option<DataProviderBounds>) -> Self { unreachable!() 
+
+
+}
 
 	/// Set the targets bounds.
-	pub fn targets(mut self, bounds: Option<DataProviderBounds>) -> Self {
-		self.targets = bounds;
-		self
-	}
+	pub fn targets(mut self, bounds: Option<DataProviderBounds>) -> Self { unreachable!() 
+
+
+}
 
 	/// Caps the number of the voters bounds in self to `voters` bounds. If `voters` bounds are
 	/// higher than the self bounds, keeps it. Note that `None` bounds are equivalent to maximum
 	/// and should be treated as such.
-	pub fn voters_or_lower(mut self, voters: DataProviderBounds) -> Self {
-		self.voters = match self.voters {
-			None => Some(voters),
-			Some(v) => Some(v.max(voters)),
-		};
-		self
-	}
+	pub fn voters_or_lower(mut self, voters: DataProviderBounds) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Caps the number of the target bounds in self to `voters` bounds. If `voters` bounds are
 	/// higher than the self bounds, keeps it. Note that `None` bounds are equivalent to maximum
 	/// and should be treated as such.
-	pub fn targets_or_lower(mut self, targets: DataProviderBounds) -> Self {
-		self.targets = match self.targets {
-			None => Some(targets),
-			Some(t) => Some(t.max(targets)),
-		};
-		self
-	}
+	pub fn targets_or_lower(mut self, targets: DataProviderBounds) -> Self { unreachable!() 
+
+
+
+
+
+}
 
 	/// Returns an instance of `ElectionBounds` from the current state.
-	pub fn build(self) -> ElectionBounds {
-		ElectionBounds {
-			voters: self.voters.unwrap_or_default(),
-			targets: self.targets.unwrap_or_default(),
-		}
-	}
+	pub fn build(self) -> ElectionBounds { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

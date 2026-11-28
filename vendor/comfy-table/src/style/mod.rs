@@ -41,13 +41,13 @@ mod styling_enums {
 
     /// Convenience function to have the same mapping code for reexported types.
     #[inline]
-    pub(crate) fn map_attribute(attribute: Attribute) -> Attribute {
-        attribute
-    }
+    pub(crate) fn map_attribute(attribute: Attribute) -> Attribute { unreachable!() 
+
+}
 
     /// Convenience function to have the same mapping code for reexported types.
     #[inline]
-    pub(crate) fn map_color(color: Color) -> Color {
-        color
-    }
+    pub(crate) fn map_color(color: Color) -> Color { unreachable!() 
+
+}
 }

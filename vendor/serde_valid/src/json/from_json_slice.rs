@@ -26,9 +26,9 @@ impl<'de, T> FromJsonSlice<'de> for T
 where
     T: serde::de::Deserialize<'de> + crate::Validate,
 {
-    fn from_json_slice(slice: &'de [u8]) -> Result<Self, crate::Error<serde_json::Error>> {
-        let model: T = serde_json::from_slice(slice)?;
-        model.validate().map_err(crate::Error::ValidationError)?;
-        Ok(model)
-    }
+    fn from_json_slice(slice: &'de [u8]) -> Result<Self, crate::Error<serde_json::Error>> { unreachable!() 
+
+
+
+}
 }

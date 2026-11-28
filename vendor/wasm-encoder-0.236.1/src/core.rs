@@ -57,10 +57,10 @@ pub trait Section: Encode {
     fn id(&self) -> u8;
 
     /// Appends this section to the specified destination list of bytes.
-    fn append_to(&self, dst: &mut Vec<u8>) {
-        dst.push(self.id());
-        self.encode(dst);
-    }
+    fn append_to(&self, dst: &mut Vec<u8>) { unreachable!() 
+
+
+}
 }
 
 /// Known section identifiers of WebAssembly modules.
@@ -101,15 +101,15 @@ pub enum SectionId {
 
 impl From<SectionId> for u8 {
     #[inline]
-    fn from(id: SectionId) -> u8 {
-        id as u8
-    }
+    fn from(id: SectionId) -> u8 { unreachable!() 
+
+}
 }
 
 impl Encode for SectionId {
-    fn encode(&self, sink: &mut Vec<u8>) {
-        sink.push(*self as u8);
-    }
+    fn encode(&self, sink: &mut Vec<u8>) { unreachable!() 
+
+}
 }
 
 /// Represents a WebAssembly component that is being encoded.
@@ -148,31 +148,31 @@ impl Module {
     /// only defined once. While this is a potential footgun, it also allows you
     /// to use this crate to easily construct test cases for bad Wasm module
     /// encodings.
-    pub fn section(&mut self, section: &impl Section) -> &mut Self {
-        self.bytes.push(section.id());
-        section.encode(&mut self.bytes);
-        self
-    }
+    pub fn section(&mut self, section: &impl Section) -> &mut Self { unreachable!() 
+
+
+
+}
 
     /// Get the encoded Wasm module as a slice.
-    pub fn as_slice(&self) -> &[u8] {
-        &self.bytes
-    }
+    pub fn as_slice(&self) -> &[u8] { unreachable!() 
+
+}
 
     /// Give the current size of the module in bytes.
-    pub fn len(&self) -> usize {
-        self.bytes.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Finish writing this Wasm module and extract ownership of the encoded
     /// bytes.
-    pub fn finish(self) -> Vec<u8> {
-        self.bytes
-    }
+    pub fn finish(self) -> Vec<u8> { unreachable!() 
+
+}
 }
 
 impl Default for Module {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

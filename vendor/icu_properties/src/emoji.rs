@@ -31,10 +31,10 @@ impl EmojiSetData {
     #[doc = icu_provider::gen_buffer_unstable_docs!(BUFFER, Self::new)]
     pub fn try_new_with_buffer_provider<P: EmojiSet>(
         provider: &(impl BufferProvider + ?Sized),
-    ) -> Result<EmojiSetData, DataError> {
-        use icu_provider::buf::AsDeserializingBufferProvider;
-        Self::try_new_unstable::<P>(&provider.as_deserializing())
-    }
+    ) -> Result<EmojiSetData, DataError> { unreachable!() 
+
+
+}
 
     /// A version of `new()` that uses custom data provided by a [`DataProvider`].
     ///
@@ -42,22 +42,22 @@ impl EmojiSetData {
     /// the borrowed version, accessible through [`EmojiSetData::as_borrowed`].
     pub fn try_new_unstable<P: EmojiSet>(
         provider: &(impl DataProvider<P::DataMarker> + ?Sized),
-    ) -> Result<EmojiSetData, DataError> {
-        Ok(EmojiSetData::from_data(
-            provider.load(Default::default())?.payload,
-        ))
-    }
+    ) -> Result<EmojiSetData, DataError> { unreachable!() 
+
+
+
+}
 
     /// Construct a borrowed version of this type that can be queried.
     ///
     /// This avoids a potential small underlying cost per API call (ex: `contains()`) by consolidating it
     /// up front.
     #[inline]
-    pub fn as_borrowed(&self) -> EmojiSetDataBorrowed<'_> {
-        EmojiSetDataBorrowed {
-            set: self.data.get(),
-        }
-    }
+    pub fn as_borrowed(&self) -> EmojiSetDataBorrowed<'_> { unreachable!() 
+
+
+
+}
 
     /// Construct a new one from loaded data
     ///
@@ -65,19 +65,19 @@ impl EmojiSetData {
     pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
     where
         M: DynamicDataMarker<DataStruct = PropertyUnicodeSet<'static>>,
-    {
-        Self { data: data.cast() }
-    }
+    { unreachable!() 
+
+}
 
     /// Construct a new owned [`CodePointInversionListAndStringList`]
     pub fn from_code_point_inversion_list_string_list(
         set: CodePointInversionListAndStringList<'static>,
-    ) -> Self {
-        let set = PropertyUnicodeSet::from_code_point_inversion_list_string_list(set);
-        EmojiSetData::from_data(
-            DataPayload::<ErasedMarker<PropertyUnicodeSet<'static>>>::from_owned(set),
-        )
-    }
+    ) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Convert this type to a [`CodePointInversionListAndStringList`] as a borrowed value.
     ///
@@ -90,9 +90,9 @@ impl EmojiSetData {
     /// constraint.
     pub fn as_code_point_inversion_list_string_list(
         &self,
-    ) -> Option<&CodePointInversionListAndStringList<'_>> {
-        self.data.get().as_code_point_inversion_list_string_list()
-    }
+    ) -> Option<&CodePointInversionListAndStringList<'_>> { unreachable!() 
+
+}
 
     /// Convert this type to a [`CodePointInversionListAndStringList`], borrowing if possible,
     /// otherwise allocating a new [`CodePointInversionListAndStringList`].
@@ -105,9 +105,9 @@ impl EmojiSetData {
     /// depending on the data structure that is backing `self`.
     pub fn to_code_point_inversion_list_string_list(
         &self,
-    ) -> CodePointInversionListAndStringList<'_> {
-        self.data.get().to_code_point_inversion_list_string_list()
-    }
+    ) -> CodePointInversionListAndStringList<'_> { unreachable!() 
+
+}
 }
 
 /// A borrowed wrapper around code point set data, returned by
@@ -123,27 +123,27 @@ impl EmojiSetDataBorrowed<'_> {
     ///
     /// This matches ICU behavior for ICU's `UnicodeSet`.
     #[inline]
-    pub fn contains_str(self, s: &str) -> bool {
-        self.set.contains_str(s)
-    }
+    pub fn contains_str(self, s: &str) -> bool { unreachable!() 
+
+}
 
     /// See [`Self::contains_str`].
     #[inline]
-    pub fn contains_utf8(self, s: &[u8]) -> bool {
-        self.set.contains_utf8(s)
-    }
+    pub fn contains_utf8(self, s: &[u8]) -> bool { unreachable!() 
+
+}
 
     /// Check if the set contains the code point.
     #[inline]
-    pub fn contains(self, ch: char) -> bool {
-        self.set.contains(ch)
-    }
+    pub fn contains(self, ch: char) -> bool { unreachable!() 
+
+}
 
     /// See [`Self::contains`].
     #[inline]
-    pub fn contains32(self, cp: u32) -> bool {
-        self.set.contains32(cp)
-    }
+    pub fn contains32(self, cp: u32) -> bool { unreachable!() 
+
+}
 }
 
 impl EmojiSetDataBorrowed<'static> {
@@ -192,15 +192,15 @@ pub trait EmojiSet: crate::private::Sealed + Sized {
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn for_char(ch: char) -> bool {
-        EmojiSetData::new::<Self>().contains(ch)
-    }
+    fn for_char(ch: char) -> bool { unreachable!() 
+
+}
 
     /// Convenience method for `EmojiSetData::new().contains_str(s)`
     ///
     /// ✨ *Enabled with the `compiled_data` Cargo feature.*
     #[cfg(feature = "compiled_data")]
-    fn for_str(s: &str) -> bool {
-        EmojiSetData::new::<Self>().contains_str(s)
-    }
+    fn for_str(s: &str) -> bool { unreachable!() 
+
+}
 }

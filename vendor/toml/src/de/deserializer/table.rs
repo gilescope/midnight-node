@@ -33,9 +33,9 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
     fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        visitor.visit_some(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_newtype_struct<V>(
         self,
@@ -44,9 +44,9 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        visitor.visit_newtype_struct(self)
-    }
+    { unreachable!() 
+
+}
 
     fn deserialize_struct<V>(
         self,
@@ -56,14 +56,14 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        if serde_spanned::de::is_spanned(name) {
-            let span = self.span.clone();
-            return visitor.visit_map(super::SpannedDeserializer::new(self, span));
-        }
+    { unreachable!() 
 
-        self.deserialize_any(visitor)
-    }
+
+
+
+
+
+}
 
     // Called when the type to deserialize is an enum, as opposed to a field in the type.
     fn deserialize_enum<V>(
@@ -74,21 +74,21 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
     ) -> Result<V::Value, Error>
     where
         V: serde_core::de::Visitor<'de>,
-    {
-        if self.items.is_empty() {
-            Err(Error::custom(
-                "wanted exactly 1 element, found 0 elements",
-                Some(self.span),
-            ))
-        } else if self.items.len() != 1 {
-            Err(Error::custom(
-                "wanted exactly 1 element, more than 1 element",
-                Some(self.span),
-            ))
-        } else {
-            visitor.visit_enum(TableMapAccess::new(self))
-        }
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     serde_core::forward_to_deserialize_any! {
         bool u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 char str string seq
@@ -100,9 +100,9 @@ impl<'de> serde_core::Deserializer<'de> for TableDeserializer<'de> {
 impl<'de> IntoDeserializer<'de, Error> for TableDeserializer<'de> {
     type Deserializer = Self;
 
-    fn into_deserializer(self) -> Self::Deserializer {
-        self
-    }
+    fn into_deserializer(self) -> Self::Deserializer { unreachable!() 
+
+}
 }
 
 pub(crate) struct TableMapAccess<'i> {
@@ -183,34 +183,34 @@ impl<'de> serde_core::de::EnumAccess<'de> for TableMapAccess<'de> {
     fn variant_seed<V>(mut self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
     where
         V: serde_core::de::DeserializeSeed<'de>,
-    {
-        let (key, value) = match self.iter.next() {
-            Some(pair) => pair,
-            None => {
-                return Err(Error::custom(
-                    "expected table with exactly 1 entry, found empty table",
-                    Some(self.span),
-                ));
-            }
-        };
+    { unreachable!() 
 
-        let key_span = key.span();
-        let val = seed
-            .deserialize(super::KeyDeserializer::new(
-                key.into_inner(),
-                Some(key_span.clone()),
-            ))
-            .map_err(|mut e: Self::Error| {
-                if e.span().is_none() {
-                    e.set_span(Some(key_span));
-                }
-                e
-            })?;
 
-        let value_span = value.span();
-        let value = value.into_inner();
-        let variant = super::TableEnumDeserializer::new(value, value_span);
 
-        Ok((val, variant))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

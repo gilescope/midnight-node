@@ -35,18 +35,18 @@ where
     PutBack<I>: fmt::Debug,
     PutBack<J>: fmt::Debug,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::FirstMismatch(idx, i, j) => f
-                .debug_tuple("FirstMismatch")
-                .field(idx)
-                .field(i)
-                .field(j)
-                .finish(),
-            Self::Shorter(idx, i) => f.debug_tuple("Shorter").field(idx).field(i).finish(),
-            Self::Longer(idx, j) => f.debug_tuple("Longer").field(idx).field(j).finish(),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<I, J> Clone for Diff<I, J>
@@ -56,13 +56,13 @@ where
     PutBack<I>: Clone,
     PutBack<J>: Clone,
 {
-    fn clone(&self) -> Self {
-        match self {
-            Self::FirstMismatch(idx, i, j) => Self::FirstMismatch(*idx, i.clone(), j.clone()),
-            Self::Shorter(idx, i) => Self::Shorter(*idx, i.clone()),
-            Self::Longer(idx, j) => Self::Longer(*idx, j.clone()),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Compares every element yielded by both `i` and `j` with the given function in lock-step and
@@ -82,23 +82,23 @@ where
     I: IntoIterator,
     J: IntoIterator,
     F: FnMut(&I::Item, &J::Item) -> bool,
-{
-    let mut i = i.into_iter();
-    let mut j = j.into_iter();
-    let mut idx = 0;
-    while let Some(i_elem) = i.next() {
-        match j.next() {
-            None => return Some(Diff::Shorter(idx, put_back(i).with_value(i_elem))),
-            Some(j_elem) => {
-                if !is_equal(&i_elem, &j_elem) {
-                    let remaining_i = put_back(i).with_value(i_elem);
-                    let remaining_j = put_back(j).with_value(j_elem);
-                    return Some(Diff::FirstMismatch(idx, remaining_i, remaining_j));
-                }
-            }
-        }
-        idx += 1;
-    }
-    j.next()
-        .map(|j_elem| Diff::Longer(idx, put_back(j).with_value(j_elem)))
+{ unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

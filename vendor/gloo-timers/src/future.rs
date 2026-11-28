@@ -65,14 +65,14 @@ impl TimeoutFuture {
     ///     // Do stuff after one second...
     /// });
     /// ```
-    pub fn new(millis: u32) -> TimeoutFuture {
-        let (tx, rx) = oneshot::channel();
-        let inner = Timeout::new(millis, move || {
-            // if the receiver was dropped we do nothing.
-            tx.send(()).unwrap_throw();
-        });
-        TimeoutFuture { _inner: inner, rx }
-    }
+    pub fn new(millis: u32) -> TimeoutFuture { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// Waits until the specified duration has elapsed.
@@ -90,19 +90,19 @@ impl TimeoutFuture {
 ///
 /// sleep(Duration::from_secs(1)).await;
 /// ```
-pub fn sleep(dur: Duration) -> TimeoutFuture {
-    let millis = u32::try_from(dur.as_millis())
-        .expect_throw("failed to cast the duration into a u32 with Duration::as_millis.");
+pub fn sleep(dur: Duration) -> TimeoutFuture { unreachable!() 
 
-    TimeoutFuture::new(millis)
+
+
+
 }
 
 impl Future for TimeoutFuture {
     type Output = ();
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
-        Future::poll(Pin::new(&mut self.rx), cx).map(|t| t.unwrap_throw())
-    }
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> { unreachable!() 
+
+}
 }
 /// A scheduled interval as a `Stream`.
 ///
@@ -139,24 +139,24 @@ impl IntervalStream {
     ///     }).await;
     /// });
     /// ```
-    pub fn new(millis: u32) -> IntervalStream {
-        let (sender, receiver) = mpsc::unbounded();
-        let inner = Interval::new(millis, move || {
-            // if the receiver was dropped we do nothing.
-            sender.unbounded_send(()).unwrap_throw();
-        });
+    pub fn new(millis: u32) -> IntervalStream { unreachable!() 
 
-        IntervalStream {
-            receiver,
-            _inner: inner,
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Stream for IntervalStream {
     type Item = ();
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> {
-        Stream::poll_next(Pin::new(&mut self.receiver), cx)
-    }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }

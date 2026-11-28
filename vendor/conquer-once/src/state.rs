@@ -158,13 +158,13 @@ impl TryFrom<usize> for OnceState {
 
 impl From<OnceState> for usize {
     #[inline]
-    fn from(state: OnceState) -> Self {
-        match state {
-            OnceState::Ready => READY,
-            OnceState::Uninit => UNINIT,
-            OnceState::WouldBlock(BlockedState(state)) => state,
-        }
-    }
+    fn from(state: OnceState) -> Self { unreachable!() 
+
+
+
+
+
+}
 }
 
 pub(crate) enum TryBlockError {

@@ -41,9 +41,9 @@ where
     V: TryInto<HeaderValue>,
     V::Error: fmt::Display,
 {
-    fn into_response(self) -> Response {
-        (self, ()).into_response()
-    }
+    fn into_response(self) -> Response { unreachable!() 
+
+}
 }
 
 impl<I, K, V> IntoResponseParts for AppendHeaders<I>
@@ -56,13 +56,13 @@ where
 {
     type Error = TryIntoHeaderError<K::Error, V::Error>;
 
-    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> {
-        for (key, value) in self.0 {
-            let key = key.try_into().map_err(TryIntoHeaderError::key)?;
-            let value = value.try_into().map_err(TryIntoHeaderError::value)?;
-            res.headers_mut().append(key, value);
-        }
+    fn into_response_parts(self, mut res: ResponseParts) -> Result<ResponseParts, Self::Error> { unreachable!() 
 
-        Ok(res)
-    }
+
+
+
+
+
+
+}
 }

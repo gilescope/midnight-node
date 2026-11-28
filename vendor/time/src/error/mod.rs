@@ -83,50 +83,50 @@ pub enum Error {
 
 impl fmt::Display for Error {
     #[inline]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::ConversionRange(e) => e.fmt(f),
-            Self::ComponentRange(e) => e.fmt(f),
-            #[cfg(feature = "local-offset")]
-            Self::IndeterminateOffset(e) => e.fmt(f),
-            #[cfg(feature = "formatting")]
-            Self::Format(e) => e.fmt(f),
-            #[cfg(feature = "parsing")]
-            Self::ParseFromDescription(e) => e.fmt(f),
-            #[cfg(feature = "parsing")]
-            #[allow(deprecated)]
-            Self::UnexpectedTrailingCharacters { never } => match *never {},
-            #[cfg(feature = "parsing")]
-            Self::TryFromParsed(e) => e.fmt(f),
-            #[cfg(all(any(feature = "formatting", feature = "parsing"), feature = "alloc"))]
-            Self::InvalidFormatDescription(e) => e.fmt(f),
-            Self::DifferentVariant(e) => e.fmt(f),
-            Self::InvalidVariant(e) => e.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for Error {
     #[inline]
-    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
-        match self {
-            Self::ConversionRange(err) => Some(err),
-            Self::ComponentRange(err) => Some(err),
-            #[cfg(feature = "local-offset")]
-            Self::IndeterminateOffset(err) => Some(err),
-            #[cfg(feature = "formatting")]
-            Self::Format(err) => Some(err),
-            #[cfg(feature = "parsing")]
-            Self::ParseFromDescription(err) => Some(err),
-            #[cfg(feature = "parsing")]
-            #[allow(deprecated)]
-            Self::UnexpectedTrailingCharacters { never } => match *never {},
-            #[cfg(feature = "parsing")]
-            Self::TryFromParsed(err) => Some(err),
-            #[cfg(all(any(feature = "formatting", feature = "parsing"), feature = "alloc"))]
-            Self::InvalidFormatDescription(err) => Some(err),
-            Self::DifferentVariant(err) => Some(err),
-            Self::InvalidVariant(err) => Some(err),
-        }
-    }
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

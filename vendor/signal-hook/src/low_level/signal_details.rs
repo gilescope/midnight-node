@@ -107,8 +107,8 @@ const DETAILS: &[Details] = &[
 /// # }
 /// assert!(signal_name(142).is_none());
 /// ```
-pub fn signal_name(signal: c_int) -> Option<&'static str> {
-    DETAILS.iter().find(|d| d.signal == signal).map(|d| d.name)
+pub fn signal_name(signal: c_int) -> Option<&'static str> { unreachable!() 
+
 }
 
 #[cfg(not(windows))]

@@ -18,9 +18,9 @@ impl Kind {
     }
 
     #[cfg(not(all(feature = "colors", not(nightly_diagnostics))))]
-    fn split(self) -> (Cow<'static, str>, Cow<'static, str>) {
-        self.raw_split()
-    }
+    fn split(self) -> (Cow<'static, str>, Cow<'static, str>) { unreachable!() 
+
+}
 
     #[cfg(all(feature = "colors", not(nightly_diagnostics)))]
     fn split(self) -> (Cow<'static, str>, Cow<'static, str>) {
@@ -90,8 +90,8 @@ impl fmt::Display for Line<'_> {
     }
 
     #[cfg(not(all(feature = "colors", not(nightly_diagnostics))))]
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let (prefix, suffix) = self.kind.split();
-        write!(f, "{}{}{}{}", prefix, self.level, suffix, self.msg)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+}
 }

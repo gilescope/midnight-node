@@ -287,13 +287,13 @@ impl<T> Sender<T> {
     /// s.closed().await;
     /// # });
     /// ```
-    pub fn closed(&self) -> Closed<'_, T> {
-        Closed::_new(ClosedInner {
-            sender: self,
-            listener: None,
-            _pin: PhantomPinned,
-        })
-    }
+    pub fn closed(&self) -> Closed<'_, T> { unreachable!() 
+
+
+
+
+
+}
 
     /// Sends a message into this channel using the blocking strategy.
     ///
@@ -349,22 +349,22 @@ impl<T> Sender<T> {
     /// assert_eq!(r.recv().await, Ok(4));
     /// # });
     /// ```
-    pub fn force_send(&self, msg: T) -> Result<Option<T>, SendError<T>> {
-        match self.channel.queue.force_push(msg) {
-            Ok(backlog) => {
-                // Notify a blocked receive operation. If the notified operation gets canceled,
-                // it will notify another blocked receive operation.
-                self.channel.recv_ops.notify_additional(1);
+    pub fn force_send(&self, msg: T) -> Result<Option<T>, SendError<T>> { unreachable!() 
 
-                // Notify all blocked streams.
-                self.channel.stream_ops.notify(usize::MAX);
 
-                Ok(backlog)
-            }
 
-            Err(ForcePushError(reject)) => Err(SendError(reject)),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Closes the channel.
     ///
@@ -386,9 +386,9 @@ impl<T> Sender<T> {
     /// assert_eq!(r.recv().await, Err(RecvError));
     /// # });
     /// ```
-    pub fn close(&self) -> bool {
-        self.channel.close()
-    }
+    pub fn close(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is closed.
     ///
@@ -405,9 +405,9 @@ impl<T> Sender<T> {
     /// assert!(s.is_closed());
     /// # });
     /// ```
-    pub fn is_closed(&self) -> bool {
-        self.channel.queue.is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -424,9 +424,9 @@ impl<T> Sender<T> {
     /// assert!(!s.is_empty());
     /// # });
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.channel.queue.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -445,9 +445,9 @@ impl<T> Sender<T> {
     /// assert!(s.is_full());
     /// # });
     /// ```
-    pub fn is_full(&self) -> bool {
-        self.channel.queue.is_full()
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -465,9 +465,9 @@ impl<T> Sender<T> {
     /// assert_eq!(s.len(), 2);
     /// # });
     /// ```
-    pub fn len(&self) -> usize {
-        self.channel.queue.len()
-    }
+    pub fn len(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the channel capacity if it's bounded.
     ///
@@ -482,9 +482,9 @@ impl<T> Sender<T> {
     /// let (s, r) = unbounded::<i32>();
     /// assert_eq!(s.capacity(), None);
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        self.channel.queue.capacity()
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the number of receivers for the channel.
     ///
@@ -501,9 +501,9 @@ impl<T> Sender<T> {
     /// assert_eq!(s.receiver_count(), 2);
     /// # });
     /// ```
-    pub fn receiver_count(&self) -> usize {
-        self.channel.receiver_count.load(Ordering::SeqCst)
-    }
+    pub fn receiver_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of senders for the channel.
     ///
@@ -520,16 +520,16 @@ impl<T> Sender<T> {
     /// assert_eq!(s.sender_count(), 2);
     /// # });
     /// ```
-    pub fn sender_count(&self) -> usize {
-        self.channel.sender_count.load(Ordering::SeqCst)
-    }
+    pub fn sender_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Downgrade the sender to a weak reference.
-    pub fn downgrade(&self) -> WeakSender<T> {
-        WeakSender {
-            channel: self.channel.clone(),
-        }
-    }
+    pub fn downgrade(&self) -> WeakSender<T> { unreachable!() 
+
+
+
+}
 
     /// Returns whether the senders belong to the same channel.
     ///
@@ -545,9 +545,9 @@ impl<T> Sender<T> {
     /// assert!(s.same_channel(&s2));
     /// # });
     /// ```
-    pub fn same_channel(&self, other: &Sender<T>) -> bool {
-        Arc::ptr_eq(&self.channel, &other.channel)
-    }
+    pub fn same_channel(&self, other: &Sender<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> Drop for Sender<T> {
@@ -560,9 +560,9 @@ impl<T> Drop for Sender<T> {
 }
 
 impl<T> fmt::Debug for Sender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Sender {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Sender<T> {
@@ -750,9 +750,9 @@ impl<T> Receiver<T> {
     /// assert!(r.is_closed());
     /// # });
     /// ```
-    pub fn is_closed(&self) -> bool {
-        self.channel.queue.is_closed()
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is empty.
     ///
@@ -769,9 +769,9 @@ impl<T> Receiver<T> {
     /// assert!(!s.is_empty());
     /// # });
     /// ```
-    pub fn is_empty(&self) -> bool {
-        self.channel.queue.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if the channel is full.
     ///
@@ -790,9 +790,9 @@ impl<T> Receiver<T> {
     /// assert!(r.is_full());
     /// # });
     /// ```
-    pub fn is_full(&self) -> bool {
-        self.channel.queue.is_full()
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of messages in the channel.
     ///
@@ -827,9 +827,9 @@ impl<T> Receiver<T> {
     /// let (s, r) = unbounded::<i32>();
     /// assert_eq!(r.capacity(), None);
     /// ```
-    pub fn capacity(&self) -> Option<usize> {
-        self.channel.queue.capacity()
-    }
+    pub fn capacity(&self) -> Option<usize> { unreachable!() 
+
+}
 
     /// Returns the number of receivers for the channel.
     ///
@@ -846,9 +846,9 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.receiver_count(), 2);
     /// # });
     /// ```
-    pub fn receiver_count(&self) -> usize {
-        self.channel.receiver_count.load(Ordering::SeqCst)
-    }
+    pub fn receiver_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Returns the number of senders for the channel.
     ///
@@ -865,16 +865,16 @@ impl<T> Receiver<T> {
     /// assert_eq!(r.sender_count(), 2);
     /// # });
     /// ```
-    pub fn sender_count(&self) -> usize {
-        self.channel.sender_count.load(Ordering::SeqCst)
-    }
+    pub fn sender_count(&self) -> usize { unreachable!() 
+
+}
 
     /// Downgrade the receiver to a weak reference.
-    pub fn downgrade(&self) -> WeakReceiver<T> {
-        WeakReceiver {
-            channel: self.channel.clone(),
-        }
-    }
+    pub fn downgrade(&self) -> WeakReceiver<T> { unreachable!() 
+
+
+
+}
 
     /// Returns whether the receivers belong to the same channel.
     ///
@@ -890,15 +890,15 @@ impl<T> Receiver<T> {
     /// assert!(r.same_channel(&r2));
     /// # });
     /// ```
-    pub fn same_channel(&self, other: &Receiver<T>) -> bool {
-        Arc::ptr_eq(&self.channel, &other.channel)
-    }
+    pub fn same_channel(&self, other: &Receiver<T>) -> bool { unreachable!() 
+
+}
 }
 
 impl<T> fmt::Debug for Receiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Receiver {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Receiver<T> {
@@ -921,52 +921,52 @@ impl<T> Clone for Receiver<T> {
 impl<T> Stream for Receiver<T> {
     type Item = T;
 
-    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        loop {
-            // If this stream is listening for events, first wait for a notification.
-            {
-                let this = self.as_mut().project();
-                if let Some(listener) = this.listener.as_mut() {
-                    ready!(Pin::new(listener).poll(cx));
-                    *this.listener = None;
-                }
-            }
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
 
-            loop {
-                // Attempt to receive a message.
-                match self.try_recv() {
-                    Ok(msg) => {
-                        // The stream is not blocked on an event - drop the listener.
-                        let this = self.as_mut().project();
-                        *this.listener = None;
-                        return Poll::Ready(Some(msg));
-                    }
-                    Err(TryRecvError::Closed) => {
-                        // The stream is not blocked on an event - drop the listener.
-                        let this = self.as_mut().project();
-                        *this.listener = None;
-                        return Poll::Ready(None);
-                    }
-                    Err(TryRecvError::Empty) => {}
-                }
 
-                // Receiving failed - now start listening for notifications or wait for one.
-                let this = self.as_mut().project();
-                if this.listener.is_some() {
-                    // Go back to the outer loop to wait for a notification.
-                    break;
-                } else {
-                    *this.listener = Some(this.channel.stream_ops.listen());
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> futures_core::stream::FusedStream for Receiver<T> {
-    fn is_terminated(&self) -> bool {
-        self.channel.queue.is_closed() && self.channel.queue.is_empty()
-    }
+    fn is_terminated(&self) -> bool { unreachable!() 
+
+}
 }
 
 /// A [`Sender`] that does not prevent the channel from being closed.
@@ -979,40 +979,40 @@ pub struct WeakSender<T> {
 
 impl<T> WeakSender<T> {
     /// Upgrade the [`WeakSender`] into a [`Sender`].
-    pub fn upgrade(&self) -> Option<Sender<T>> {
-        if self.channel.queue.is_closed() {
-            None
-        } else {
-            match self.channel.sender_count.fetch_update(
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-                |count| if count == 0 { None } else { Some(count + 1) },
-            ) {
-                Err(_) => None,
-                Ok(new_value) if new_value > usize::MAX / 2 => {
-                    // Make sure the count never overflows, even if lots of sender clones are leaked.
-                    abort();
-                }
-                Ok(_) => Some(Sender {
-                    channel: self.channel.clone(),
-                }),
-            }
-        }
-    }
+    pub fn upgrade(&self) -> Option<Sender<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for WeakSender<T> {
-    fn clone(&self) -> Self {
-        WeakSender {
-            channel: self.channel.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for WeakSender<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "WeakSender {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// A [`Receiver`] that does not prevent the channel from being closed.
@@ -1025,42 +1025,42 @@ pub struct WeakReceiver<T> {
 
 impl<T> WeakReceiver<T> {
     /// Upgrade the [`WeakReceiver`] into a [`Receiver`].
-    pub fn upgrade(&self) -> Option<Receiver<T>> {
-        if self.channel.queue.is_closed() {
-            None
-        } else {
-            match self.channel.receiver_count.fetch_update(
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-                |count| if count == 0 { None } else { Some(count + 1) },
-            ) {
-                Err(_) => None,
-                Ok(new_value) if new_value > usize::MAX / 2 => {
-                    // Make sure the count never overflows, even if lots of receiver clones are leaked.
-                    abort();
-                }
-                Ok(_) => Some(Receiver {
-                    channel: self.channel.clone(),
-                    listener: None,
-                    _pin: PhantomPinned,
-                }),
-            }
-        }
-    }
+    pub fn upgrade(&self) -> Option<Receiver<T>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T> Clone for WeakReceiver<T> {
-    fn clone(&self) -> Self {
-        WeakReceiver {
-            channel: self.channel.clone(),
-        }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+
+}
 }
 
 impl<T> fmt::Debug for WeakReceiver<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "WeakReceiver {{ .. }}")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Sender::send()`].
@@ -1071,9 +1071,9 @@ pub struct SendError<T>(pub T);
 
 impl<T> SendError<T> {
     /// Unwraps the message that couldn't be sent.
-    pub fn into_inner(self) -> T {
-        self.0
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -1086,9 +1086,9 @@ impl<T> fmt::Debug for SendError<T> {
 }
 
 impl<T> fmt::Display for SendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "sending into a closed channel")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Sender::try_send()`].
@@ -1103,49 +1103,49 @@ pub enum TrySendError<T> {
 
 impl<T> TrySendError<T> {
     /// Unwraps the message that couldn't be sent.
-    pub fn into_inner(self) -> T {
-        match self {
-            TrySendError::Full(t) => t,
-            TrySendError::Closed(t) => t,
-        }
-    }
+    pub fn into_inner(self) -> T { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is full but not closed.
-    pub fn is_full(&self) -> bool {
-        match self {
-            TrySendError::Full(_) => true,
-            TrySendError::Closed(_) => false,
-        }
-    }
+    pub fn is_full(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            TrySendError::Full(_) => false,
-            TrySendError::Closed(_) => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl<T> std::error::Error for TrySendError<T> {}
 
 impl<T> fmt::Debug for TrySendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TrySendError::Full(..) => write!(f, "Full(..)"),
-            TrySendError::Closed(..) => write!(f, "Closed(..)"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> fmt::Display for TrySendError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TrySendError::Full(..) => write!(f, "sending into a full channel"),
-            TrySendError::Closed(..) => write!(f, "sending into a closed channel"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 /// An error returned from [`Receiver::recv()`].
@@ -1158,9 +1158,9 @@ pub struct RecvError;
 impl std::error::Error for RecvError {}
 
 impl fmt::Display for RecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "receiving from an empty and closed channel")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// An error returned from [`Receiver::try_recv()`].
@@ -1175,32 +1175,32 @@ pub enum TryRecvError {
 
 impl TryRecvError {
     /// Returns `true` if the channel is empty but not closed.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            TryRecvError::Empty => true,
-            TryRecvError::Closed => false,
-        }
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the channel is empty and closed.
-    pub fn is_closed(&self) -> bool {
-        match self {
-            TryRecvError::Empty => false,
-            TryRecvError::Closed => true,
-        }
-    }
+    pub fn is_closed(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 impl std::error::Error for TryRecvError {}
 
 impl fmt::Display for TryRecvError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            TryRecvError::Empty => write!(f, "receiving from an empty channel"),
-            TryRecvError::Closed => write!(f, "receiving from an empty and closed channel"),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 easy_wrapper! {
@@ -1350,39 +1350,39 @@ impl<'a, T> EventListenerFuture for ClosedInner<'a, T> {
         self: Pin<&mut Self>,
         strategy: &mut S,
         cx: &mut S::Context,
-    ) -> Poll<()> {
-        let this = self.project();
+    ) -> Poll<()> { unreachable!() 
 
-        loop {
-            // Check if the channel is closed.
-            if this.sender.is_closed() {
-                return Poll::Ready(());
-            }
 
-            // Not closed - now start listening for notifications or wait for one.
-            if this.listener.is_some() {
-                // Poll using the given strategy
-                ready!(S::poll(strategy, &mut *this.listener, cx));
-            } else {
-                *this.listener = Some(this.sender.channel.closed_ops.listen());
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
 use std::process::abort;
 
 #[cfg(not(feature = "std"))]
-fn abort() -> ! {
-    struct PanicOnDrop;
+fn abort() -> ! { unreachable!() 
 
-    impl Drop for PanicOnDrop {
-        fn drop(&mut self) {
-            panic!("Panic while panicking to abort");
-        }
-    }
 
-    let _bomb = PanicOnDrop;
-    panic!("Panic while panicking to abort")
+
+
+
+
+
+
+
+
 }

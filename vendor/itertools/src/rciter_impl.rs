@@ -47,10 +47,10 @@ pub struct RcIter<I> {
 pub fn rciter<I>(iterable: I) -> RcIter<I::IntoIter>
 where
     I: IntoIterator,
-{
-    RcIter {
-        rciter: Rc::new(RefCell::new(iterable.into_iter())),
-    }
+{ unreachable!() 
+
+
+
 }
 
 impl<I> Clone for RcIter<I> {
@@ -63,17 +63,17 @@ where
 {
     type Item = A;
     #[inline]
-    fn next(&mut self) -> Option<Self::Item> {
-        self.rciter.borrow_mut().next()
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        // To work sanely with other API that assume they own an iterator,
-        // so it can't change in other places, we can't guarantee as much
-        // in our size_hint. Other clones may drain values under our feet.
-        (0, self.rciter.borrow().size_hint().1)
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<I> DoubleEndedIterator for RcIter<I>
@@ -81,9 +81,9 @@ where
     I: DoubleEndedIterator,
 {
     #[inline]
-    fn next_back(&mut self) -> Option<Self::Item> {
-        self.rciter.borrow_mut().next_back()
-    }
+    fn next_back(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 /// Return an iterator from `&RcIter<I>` (by simply cloning it).
@@ -94,9 +94,9 @@ where
     type Item = I::Item;
     type IntoIter = RcIter<I>;
 
-    fn into_iter(self) -> RcIter<I> {
-        self.clone()
-    }
+    fn into_iter(self) -> RcIter<I> { unreachable!() 
+
+}
 }
 
 impl<A, I> FusedIterator for RcIter<I> where I: FusedIterator<Item = A> {}

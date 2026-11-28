@@ -12,9 +12,9 @@ pub struct WithOriginal<T, O> {
 }
 
 impl<T, O> WithOriginal<T, O> {
-    pub fn new(parsed: T, original: O) -> Self {
-        WithOriginal { parsed, original }
-    }
+    pub fn new(parsed: T, original: O) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! with_original {
@@ -41,9 +41,9 @@ impl<P: UsesLifetimes, O> UsesLifetimes for WithOriginal<P, O> {
         &self,
         options: &crate::usage::Options,
         lifetimes: &'a crate::usage::LifetimeSet,
-    ) -> crate::usage::LifetimeRefSet<'a> {
-        self.parsed.uses_lifetimes(options, lifetimes)
-    }
+    ) -> crate::usage::LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 /// Get the type param usage of `parsed`.
@@ -52,7 +52,7 @@ impl<P: UsesTypeParams, O> UsesTypeParams for WithOriginal<P, O> {
         &self,
         options: &crate::usage::Options,
         type_set: &'a crate::usage::IdentSet,
-    ) -> crate::usage::IdentRefSet<'a> {
-        self.parsed.uses_type_params(options, type_set)
-    }
+    ) -> crate::usage::IdentRefSet<'a> { unreachable!() 
+
+}
 }

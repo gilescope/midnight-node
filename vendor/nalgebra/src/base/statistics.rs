@@ -17,21 +17,21 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     ) -> RowOVector<T, C>
     where
         DefaultAllocator: Allocator<U1, C>,
-    {
-        let ncols = self.shape_generic().1;
-        let mut res = Matrix::uninit(Const::<1>, ncols);
+    { unreachable!() 
 
-        for i in 0..ncols.value() {
-            // TODO: avoid bound checking of column.
-            // Safety: all indices are in range.
-            unsafe {
-                *res.get_unchecked_mut((0, i)) = MaybeUninit::new(f(self.column(i)));
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a column vector where each element is the result of the application of `f` on the
     /// corresponding column of the original matrix.
@@ -45,21 +45,21 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     ) -> OVector<T, C>
     where
         DefaultAllocator: Allocator<C>,
-    {
-        let ncols = self.shape_generic().1;
-        let mut res = Matrix::uninit(ncols, Const::<1>);
+    { unreachable!() 
 
-        for i in 0..ncols.value() {
-            // TODO: avoid bound checking of column.
-            // Safety: all indices are in range.
-            unsafe {
-                *res.vget_unchecked_mut(i) = MaybeUninit::new(f(self.column(i)));
-            }
-        }
 
-        // Safety: res is now fully initialized.
-        unsafe { res.assume_init() }
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Returns a column vector resulting from the folding of `f` on each column of this matrix.
     #[inline]
@@ -71,15 +71,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     ) -> OVector<T, R>
     where
         DefaultAllocator: Allocator<R>,
-    {
-        let mut res = init;
+    { unreachable!() 
 
-        for i in 0..self.ncols() {
-            f(&mut res, self.column(i))
-        }
 
-        res
-    }
+
+
+
+
+
+}
 }
 
 /// # Common statistics operations
@@ -134,9 +134,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedAddAssign + Zero,
         DefaultAllocator: Allocator<U1, C>,
-    {
-        self.compress_rows(|col| col.sum())
-    }
+    { unreachable!() 
+
+}
 
     /// The sum of all the rows of this matrix. The result is transposed and returned as a column vector.
     ///
@@ -161,9 +161,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedAddAssign + Zero,
         DefaultAllocator: Allocator<C>,
-    {
-        self.compress_rows_tr(|col| col.sum())
-    }
+    { unreachable!() 
+
+}
 
     /// The sum of all the columns of this matrix.
     ///
@@ -188,12 +188,12 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedAddAssign + Zero,
         DefaultAllocator: Allocator<R>,
-    {
-        let nrows = self.shape_generic().0;
-        self.compress_columns(OVector::zeros_generic(nrows, Const::<1>), |out, col| {
-            *out += col;
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /*
      *
@@ -216,9 +216,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn product(&self) -> T
     where
         T: ClosedMulAssign + One,
-    {
-        self.iter().cloned().fold(T::one(), |a, b| a * b)
-    }
+    { unreachable!() 
+
+}
 
     /// The product of all the rows of this matrix.
     ///
@@ -245,9 +245,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedMulAssign + One,
         DefaultAllocator: Allocator<U1, C>,
-    {
-        self.compress_rows(|col| col.product())
-    }
+    { unreachable!() 
+
+}
 
     /// The product of all the rows of this matrix. The result is transposed and returned as a column vector.
     ///
@@ -272,9 +272,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedMulAssign + One,
         DefaultAllocator: Allocator<C>,
-    {
-        self.compress_rows_tr(|col| col.product())
-    }
+    { unreachable!() 
+
+}
 
     /// The product of all the columns of this matrix.
     ///
@@ -299,15 +299,15 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: ClosedMulAssign + One,
         DefaultAllocator: Allocator<R>,
-    {
-        let nrows = self.shape_generic().0;
-        self.compress_columns(
-            OVector::repeat_generic(nrows, Const::<1>, T::one()),
-            |out, col| {
-                out.component_mul_assign(&col);
-            },
-        )
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /*
      *
@@ -331,18 +331,18 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     pub fn variance(&self) -> T
     where
         T: Field + SupersetOf<f64>,
-    {
-        if self.is_empty() {
-            T::zero()
-        } else {
-            let n_elements: T = crate::convert(self.len() as f64);
-            let mean = self.mean();
+    { unreachable!() 
 
-            self.iter().cloned().fold(T::zero(), |acc, x| {
-                acc + (x.clone() - mean.clone()) * (x - mean.clone())
-            }) / n_elements
-        }
-    }
+
+
+
+
+
+
+
+
+
+}
 
     /// The variance of all the rows of this matrix.
     ///
@@ -362,9 +362,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<U1, C>,
-    {
-        self.compress_rows(|col| col.variance())
-    }
+    { unreachable!() 
+
+}
 
     /// The variance of all the rows of this matrix. The result is transposed and returned as a column vector.
     ///
@@ -383,9 +383,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<C>,
-    {
-        self.compress_rows_tr(|col| col.variance())
-    }
+    { unreachable!() 
+
+}
 
     /// The variance of all the columns of this matrix.
     ///
@@ -405,22 +405,22 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<R>,
-    {
-        let (nrows, ncols) = self.shape_generic();
+    { unreachable!() 
 
-        let mut mean = self.column_mean();
-        mean.apply(|e| *e = -(e.clone() * e.clone()));
 
-        let denom = T::one() / crate::convert::<_, T>(ncols.value() as f64);
-        self.compress_columns(mean, |out, col| {
-            for i in 0..nrows.value() {
-                unsafe {
-                    let val = col.vget_unchecked(i);
-                    *out.vget_unchecked_mut(i) += denom.clone() * val.clone() * val.clone()
-                }
-            }
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /*
      *
@@ -470,9 +470,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<U1, C>,
-    {
-        self.compress_rows(|col| col.mean())
-    }
+    { unreachable!() 
+
+}
 
     /// The mean of all the rows of this matrix. The result is transposed and returned as a column vector.
     ///
@@ -491,9 +491,9 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<C>,
-    {
-        self.compress_rows_tr(|col| col.mean())
-    }
+    { unreachable!() 
+
+}
 
     /// The mean of all the columns of this matrix.
     ///
@@ -512,11 +512,11 @@ impl<T: Scalar, R: Dim, C: Dim, S: RawStorage<T, R, C>> Matrix<T, R, C, S> {
     where
         T: Field + SupersetOf<f64>,
         DefaultAllocator: Allocator<R>,
-    {
-        let (nrows, ncols) = self.shape_generic();
-        let denom = T::one() / crate::convert::<_, T>(ncols.value() as f64);
-        self.compress_columns(OVector::zeros_generic(nrows, Const::<1>), |out, col| {
-            out.axpy(denom.clone(), &col, T::one())
-        })
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }

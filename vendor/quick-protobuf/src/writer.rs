@@ -62,9 +62,9 @@ impl<W: WriterBackend> Writer<W> {
     }
 
     /// Writes a byte which is NOT internally coded as a `varint`
-    pub fn write_u8(&mut self, byte: u8) -> Result<()> {
-        self.inner.pb_write_u8(byte)
-    }
+    pub fn write_u8(&mut self, byte: u8) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `varint` (compacted `u64`)
     pub fn write_varint(&mut self, mut v: u64) -> Result<()> {
@@ -89,9 +89,9 @@ impl<W: WriterBackend> Writer<W> {
 
     /// Writes a `int64` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
-    pub fn write_int64(&mut self, v: i64) -> Result<()> {
-        self.write_varint(v as u64)
-    }
+    pub fn write_int64(&mut self, v: i64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `uint32` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
@@ -101,63 +101,63 @@ impl<W: WriterBackend> Writer<W> {
 
     /// Writes a `uint64` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
-    pub fn write_uint64(&mut self, v: u64) -> Result<()> {
-        self.write_varint(v)
-    }
+    pub fn write_uint64(&mut self, v: u64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `sint32` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
-    pub fn write_sint32(&mut self, v: i32) -> Result<()> {
-        self.write_varint(((v << 1) ^ (v >> 31)) as u64)
-    }
+    pub fn write_sint32(&mut self, v: i32) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `sint64` which is internally coded as a `varint`
     #[cfg_attr(std, inline(always))]
-    pub fn write_sint64(&mut self, v: i64) -> Result<()> {
-        self.write_varint(((v << 1) ^ (v >> 63)) as u64)
-    }
+    pub fn write_sint64(&mut self, v: i64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `fixed64` which is little endian coded `u64`
     #[cfg_attr(std, inline(always))]
-    pub fn write_fixed64(&mut self, v: u64) -> Result<()> {
-        self.inner.pb_write_u64(v)
-    }
+    pub fn write_fixed64(&mut self, v: u64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `fixed32` which is little endian coded `u32`
     #[cfg_attr(std, inline(always))]
-    pub fn write_fixed32(&mut self, v: u32) -> Result<()> {
-        self.inner.pb_write_u32(v)
-    }
+    pub fn write_fixed32(&mut self, v: u32) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `sfixed64` which is little endian coded `i64`
     #[cfg_attr(std, inline(always))]
-    pub fn write_sfixed64(&mut self, v: i64) -> Result<()> {
-        self.inner.pb_write_i64(v)
-    }
+    pub fn write_sfixed64(&mut self, v: i64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `sfixed32` which is little endian coded `i32`
     #[cfg_attr(std, inline(always))]
-    pub fn write_sfixed32(&mut self, v: i32) -> Result<()> {
-        self.inner.pb_write_i32(v)
-    }
+    pub fn write_sfixed32(&mut self, v: i32) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `float`
     #[cfg_attr(std, inline(always))]
-    pub fn write_float(&mut self, v: f32) -> Result<()> {
-        self.inner.pb_write_f32(v)
-    }
+    pub fn write_float(&mut self, v: f32) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `double`
     #[cfg_attr(std, inline(always))]
-    pub fn write_double(&mut self, v: f64) -> Result<()> {
-        self.inner.pb_write_f64(v)
-    }
+    pub fn write_double(&mut self, v: f64) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes a `bool` 1 = true, 0 = false
     #[cfg_attr(std, inline(always))]
-    pub fn write_bool(&mut self, v: bool) -> Result<()> {
-        self.inner.pb_write_u8(if v { 1 } else { 0 })
-    }
+    pub fn write_bool(&mut self, v: bool) -> Result<()> { unreachable!() 
+
+}
 
     /// Writes an `enum` converting it to a `i32` first
     #[cfg_attr(std, inline(always))]
@@ -183,17 +183,17 @@ impl<W: WriterBackend> Writer<W> {
     where
         F: FnMut(&mut Self, &M) -> Result<()>,
         S: Fn(&M) -> usize,
-    {
-        if v.is_empty() {
-            return Ok(());
-        }
-        let len: usize = v.iter().map(|m| size(m)).sum();
-        self.write_varint(len as u64)?;
-        for m in v {
-            write(self, m)?;
-        }
-        Ok(())
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes packed repeated field when we know the size of items
     ///
@@ -201,11 +201,11 @@ impl<W: WriterBackend> Writer<W> {
     /// As the length is fixed (and the same as rust internal representation, we can directly dump
     /// all data at once
     #[cfg_attr(std, inline)]
-    pub fn write_packed_fixed<M>(&mut self, v: &[M]) -> Result<()> {
-        let len = v.len() * ::core::mem::size_of::<M>();
-        let bytes = unsafe { ::core::slice::from_raw_parts(v.as_ptr() as *const u8, len) };
-        self.write_bytes(bytes)
-    }
+    pub fn write_packed_fixed<M>(&mut self, v: &[M]) -> Result<()> { unreachable!() 
+
+
+
+}
 
     /// Writes a message which implements `MessageWrite`
     #[cfg_attr(std, inline)]
@@ -238,33 +238,33 @@ impl<W: WriterBackend> Writer<W> {
     where
         F: FnMut(&mut Self, &M) -> Result<()>,
         S: Fn(&M) -> usize,
-    {
-        if v.is_empty() {
-            return Ok(());
-        }
+    { unreachable!() 
 
-        self.write_tag(tag)?;
-        let len: usize = v.iter().map(|m| size(m)).sum();
-        self.write_varint(len as u64)?;
-        for m in v {
-            write(self, m)?;
-        }
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Writes tag then repeated field
     ///
     /// If array is empty, then do nothing (do not even write the tag)
-    pub fn write_packed_fixed_with_tag<M>(&mut self, tag: u32, v: &[M]) -> Result<()> {
-        if v.is_empty() {
-            return Ok(());
-        }
+    pub fn write_packed_fixed_with_tag<M>(&mut self, tag: u32, v: &[M]) -> Result<()> { unreachable!() 
 
-        self.write_tag(tag)?;
-        let len = ::core::mem::size_of::<M>() * v.len();
-        let bytes = unsafe { ::core::slice::from_raw_parts(v.as_ptr() as *const u8, len) };
-        self.write_bytes(bytes)
-    }
+
+
+
+
+
+
+
+}
 
     /// Writes tag then repeated field with fixed length item size
     ///
@@ -274,16 +274,16 @@ impl<W: WriterBackend> Writer<W> {
         tag: u32,
         v: &[M],
         item_size: usize,
-    ) -> Result<()> {
-        if v.is_empty() {
-            return Ok(());
-        }
-        self.write_tag(tag)?;
-        let len = v.len() * item_size;
-        let bytes =
-            unsafe { ::core::slice::from_raw_parts(v as *const [M] as *const M as *const u8, len) };
-        self.write_bytes(bytes)
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Write entire map
     pub fn write_map<FK, FV>(
@@ -297,39 +297,39 @@ impl<W: WriterBackend> Writer<W> {
     where
         FK: FnMut(&mut Self) -> Result<()>,
         FV: FnMut(&mut Self) -> Result<()>,
-    {
-        self.write_varint(size as u64)?;
-        self.write_tag(tag_key)?;
-        write_key(self)?;
-        self.write_tag(tag_val)?;
-        write_val(self)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// Serialize a `MessageWrite` into a `Vec`
 #[cfg(feature = "std")]
-pub fn serialize_into_vec<M: MessageWrite>(message: &M) -> Result<Vec<u8>> {
-    let len = message.get_size();
-    let mut v = Vec::with_capacity(crate::sizeofs::sizeof_len(len));
-    {
-        let mut writer = Writer::new(&mut v);
-        writer.write_message(message)?;
-    }
-    Ok(v)
+pub fn serialize_into_vec<M: MessageWrite>(message: &M) -> Result<Vec<u8>> { unreachable!() 
+
+
+
+
+
+
+
 }
 
 /// Serialize a `MessageWrite` into a byte slice
-pub fn serialize_into_slice<M: MessageWrite>(message: &M, out: &mut [u8]) -> Result<()> {
-    let len = message.get_size();
-    if out.len() < crate::sizeofs::sizeof_len(len) {
-        return Err(Error::OutputBufferTooSmall);
-    }
-    {
-        let mut writer = Writer::new(BytesWriter::new(out));
-        writer.write_message(message)?;
-    }
+pub fn serialize_into_slice<M: MessageWrite>(message: &M, out: &mut [u8]) -> Result<()> { unreachable!() 
 
-    Ok(())
+
+
+
+
+
+
+
+
+
 }
 
 /// Writer backend abstraction
@@ -367,99 +367,99 @@ pub struct BytesWriter<'a> {
 
 impl<'a> BytesWriter<'a> {
     /// Create a new BytesWriter to write into `buf`
-    pub fn new(buf: &'a mut [u8]) -> BytesWriter<'a> {
-        BytesWriter { buf, cursor: 0 }
-    }
+    pub fn new(buf: &'a mut [u8]) -> BytesWriter<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> WriterBackend for BytesWriter<'a> {
     #[cfg_attr(std, inline(always))]
-    fn pb_write_u8(&mut self, x: u8) -> Result<()> {
-        if self.buf.len() - self.cursor < 1 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            self.buf[self.cursor] = x;
-            self.cursor += 1;
-            Ok(())
-        }
-    }
+    fn pb_write_u8(&mut self, x: u8) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_u32(&mut self, x: u32) -> Result<()> {
-        if self.buf.len() - self.cursor < 4 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_u32(&mut self.buf[self.cursor..], x);
-            self.cursor += 4;
-            Ok(())
-        }
-    }
+    fn pb_write_u32(&mut self, x: u32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_i32(&mut self, x: i32) -> Result<()> {
-        if self.buf.len() - self.cursor < 4 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_i32(&mut self.buf[self.cursor..], x);
-            self.cursor += 4;
-            Ok(())
-        }
-    }
+    fn pb_write_i32(&mut self, x: i32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_f32(&mut self, x: f32) -> Result<()> {
-        if self.buf.len() - self.cursor < 4 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_f32(&mut self.buf[self.cursor..], x);
-            self.cursor += 4;
-            Ok(())
-        }
-    }
+    fn pb_write_f32(&mut self, x: f32) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_u64(&mut self, x: u64) -> Result<()> {
-        if self.buf.len() - self.cursor < 8 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_u64(&mut self.buf[self.cursor..], x);
-            self.cursor += 8;
-            Ok(())
-        }
-    }
+    fn pb_write_u64(&mut self, x: u64) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_i64(&mut self, x: i64) -> Result<()> {
-        if self.buf.len() - self.cursor < 8 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_i64(&mut self.buf[self.cursor..], x);
-            self.cursor += 8;
-            Ok(())
-        }
-    }
+    fn pb_write_i64(&mut self, x: i64) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_f64(&mut self, x: f64) -> Result<()> {
-        if self.buf.len() - self.cursor < 8 {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            LE::write_f64(&mut self.buf[self.cursor..], x);
-            self.cursor += 8;
-            Ok(())
-        }
-    }
+    fn pb_write_f64(&mut self, x: f64) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 
     #[cfg_attr(std, inline(always))]
-    fn pb_write_all(&mut self, buf: &[u8]) -> Result<()> {
-        if self.buf.len() - self.cursor < buf.len() {
-            Err(Error::UnexpectedEndOfBuffer)
-        } else {
-            self.buf[self.cursor..(self.cursor + buf.len())].copy_from_slice(buf);
-            self.cursor += buf.len();
-            Ok(())
-        }
-    }
+    fn pb_write_all(&mut self, buf: &[u8]) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]

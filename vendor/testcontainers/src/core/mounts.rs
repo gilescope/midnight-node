@@ -39,30 +39,30 @@ impl Mount {
     /// Can be used to mount a file or directory on the host system into a container.
     ///
     /// See [bind-mounts documentation](https://docs.docker.com/storage/bind-mounts/) for more information.
-    pub fn bind_mount(host_path: impl Into<String>, container_path: impl Into<String>) -> Self {
-        Self {
-            access_mode: AccessMode::ReadWrite,
-            mount_type: MountType::Bind,
-            source: Some(host_path.into()),
-            target: Some(container_path.into()),
-            tmpfs_options: None,
-        }
-    }
+    pub fn bind_mount(host_path: impl Into<String>, container_path: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a named `volume`.
     /// Can be used to share data between containers or persist data on the host system.
     /// The volume isn't removed when the container is removed.
     ///
     /// See [volumes documentation](https://docs.docker.com/storage/volumes/) for more information.
-    pub fn volume_mount(name: impl Into<String>, container_path: impl Into<String>) -> Self {
-        Self {
-            access_mode: AccessMode::ReadWrite,
-            mount_type: MountType::Volume,
-            source: Some(name.into()),
-            target: Some(container_path.into()),
-            tmpfs_options: None,
-        }
-    }
+    pub fn volume_mount(name: impl Into<String>, container_path: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 
     /// Creates a `tmpfs` mount.
     /// Can be used to mount a temporary filesystem in the container's memory.
@@ -81,10 +81,10 @@ impl Mount {
 
     /// Sets the access mode for the mount.
     /// Default is `AccessMode::ReadWrite`.
-    pub fn with_access_mode(mut self, access_mode: AccessMode) -> Self {
-        self.access_mode = access_mode;
-        self
-    }
+    pub fn with_access_mode(mut self, access_mode: AccessMode) -> Self { unreachable!() 
+
+
+}
 
     /// Docker mount access mode.
     pub fn access_mode(&self) -> AccessMode {
@@ -116,13 +116,13 @@ impl Mount {
     /// let mount = Mount::tmpfs_mount("/tmp")
     ///     .with_size_bytes(20_000_000_000); // 20GB
     /// ```
-    pub fn with_size_bytes(mut self, size: i64) -> Self {
-        let opts = self
-            .tmpfs_options
-            .get_or_insert_with(MountTmpfsOptions::default);
-        opts.size_bytes = Some(size);
-        self
-    }
+    pub fn with_size_bytes(mut self, size: i64) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Configures the size of a tmpfs mount using human-readable format.
     ///
@@ -142,10 +142,10 @@ impl Mount {
     ///
     /// # Panics
     /// Panics if the size string cannot be parsed or contains invalid values.
-    pub fn with_size(self, size: &str) -> Self {
-        let bytes = parse_size(size).expect("Invalid size format");
-        self.with_size_bytes(bytes)
-    }
+    pub fn with_size(self, size: &str) -> Self { unreachable!() 
+
+
+}
 
     /// Configures the permission mode for a tmpfs mount.
     ///
@@ -157,13 +157,13 @@ impl Mount {
     /// let mount = Mount::tmpfs_mount("/tmp")
     ///     .with_mode(0o1777); // sticky bit + rwxrwxrwx
     /// ```
-    pub fn with_mode(mut self, mode: i64) -> Self {
-        let opts = self
-            .tmpfs_options
-            .get_or_insert_with(MountTmpfsOptions::default);
-        opts.mode = Some(mode);
-        self
-    }
+    pub fn with_mode(mut self, mode: i64) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns the tmpfs options if configured.
     pub fn tmpfs_options(&self) -> Option<&MountTmpfsOptions> {
@@ -174,35 +174,35 @@ impl Mount {
 /// Parses a human-readable size string into bytes.
 ///
 /// Supports: k/K (kilobytes), m/M (megabytes), g/G (gigabytes)
-fn parse_size(size: &str) -> Result<i64, String> {
-    let size = size.trim();
-    if size.is_empty() {
-        return Err("Size string is empty".to_string());
-    }
+fn parse_size(size: &str) -> Result<i64, String> { unreachable!() 
 
-    let (number_part, unit) = if let Some(stripped) = size.strip_suffix(['k', 'K']) {
-        (stripped, 1_000)
-    } else if let Some(stripped) = size.strip_suffix(['m', 'M']) {
-        (stripped, 1_000_000)
-    } else if let Some(stripped) = size.strip_suffix(['g', 'G']) {
-        (stripped, 1_000_000_000)
-    } else {
-        // No unit specified, treat as bytes
-        (size, 1)
-    };
 
-    let number: i64 = number_part
-        .trim()
-        .parse()
-        .map_err(|e| format!("Failed to parse number '{}': {}", number_part, e))?;
 
-    if number < 0 {
-        return Err("Size cannot be negative".to_string());
-    }
 
-    number
-        .checked_mul(unit)
-        .ok_or_else(|| "Size value overflows i64".to_string())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

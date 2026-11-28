@@ -26,19 +26,19 @@ use frame_support::weights::Weight;
 pub struct UnincludedSegmentCapacity(UnincludedSegmentCapacityInner);
 
 impl UnincludedSegmentCapacity {
-	pub(crate) fn get(&self) -> u32 {
-		match self.0 {
-			UnincludedSegmentCapacityInner::ExpectParentIncluded => 1,
-			UnincludedSegmentCapacityInner::Value(v) => v.get(),
-		}
-	}
+	pub(crate) fn get(&self) -> u32 { unreachable!() 
 
-	pub(crate) fn is_expecting_included_parent(&self) -> bool {
-		match self.0 {
-			UnincludedSegmentCapacityInner::ExpectParentIncluded => true,
-			UnincludedSegmentCapacityInner::Value(_) => false,
-		}
-	}
+
+
+
+}
+
+	pub(crate) fn is_expecting_included_parent(&self) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -48,9 +48,9 @@ pub(crate) enum UnincludedSegmentCapacityInner {
 }
 
 impl From<NonZeroU32> for UnincludedSegmentCapacity {
-	fn from(value: NonZeroU32) -> Self {
-		UnincludedSegmentCapacity(UnincludedSegmentCapacityInner::Value(value))
-	}
+	fn from(value: NonZeroU32) -> Self { unreachable!() 
+
+}
 }
 
 /// The consensus hook for dealing with the unincluded segment.
@@ -76,12 +76,12 @@ pub trait ConsensusHook {
 pub struct ExpectParentIncluded;
 
 impl ConsensusHook for ExpectParentIncluded {
-	fn on_state_proof(_state_proof: &RelayChainStateProof) -> (Weight, UnincludedSegmentCapacity) {
-		(
-			Weight::zero(),
-			UnincludedSegmentCapacity(UnincludedSegmentCapacityInner::ExpectParentIncluded),
-		)
-	}
+	fn on_state_proof(_state_proof: &RelayChainStateProof) -> (Weight, UnincludedSegmentCapacity) { unreachable!() 
+
+
+
+
+}
 }
 
 /// A consensus hook for a fixed unincluded segment length. This hook does nothing but
@@ -92,14 +92,14 @@ impl ConsensusHook for ExpectParentIncluded {
 pub struct FixedCapacityUnincludedSegment<const N: u32>;
 
 impl<const N: u32> ConsensusHook for FixedCapacityUnincludedSegment<N> {
-	fn on_state_proof(_state_proof: &RelayChainStateProof) -> (Weight, UnincludedSegmentCapacity) {
-		(
-			Weight::zero(),
-			NonZeroU32::new(core::cmp::max(N, 1))
-				.expect("1 is the minimum value and non-zero; qed")
-				.into(),
-		)
-	}
+	fn on_state_proof(_state_proof: &RelayChainStateProof) -> (Weight, UnincludedSegmentCapacity) { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 /// A fixed-capacity unincluded segment hook, which requires that the parent block is

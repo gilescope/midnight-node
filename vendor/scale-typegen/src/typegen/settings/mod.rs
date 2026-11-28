@@ -67,78 +67,78 @@ impl ToTokens for AllocCratePath {
 }
 
 impl Default for TypeGeneratorSettings {
-    fn default() -> Self {
-        Self {
-            types_mod_ident: parse_quote!(types),
-            should_gen_docs: true,
-            substitutes: TypeSubstitutes::new(),
-            derives: DerivesRegistry::new(),
-            decoded_bits_type_path: None,
-            compact_as_type_path: None,
-            compact_type_path: None,
-            insert_codec_attributes: false,
-            alloc_crate_path: Default::default(),
-        }
-    }
+    fn default() -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl TypeGeneratorSettings {
     /// Creates a new `TypeGeneratorSettings`.
-    pub fn new() -> Self {
-        Self::default()
-    }
+    pub fn new() -> Self { unreachable!() 
+
+}
 
     /// Sets the `type_mod_name` field.
-    pub fn type_mod_name(mut self, type_mod_name: &str) -> Self {
-        self.types_mod_ident =
-            syn::parse_str(type_mod_name).expect("The provided type_mod_name is not a valid ident");
-        self
-    }
+    pub fn type_mod_name(mut self, type_mod_name: &str) -> Self { unreachable!() 
+
+
+
+}
 
     /// Adds a rule, that a type with path `from` should be replaced with the path `to`.
-    pub fn substitute(mut self, from: syn::Path, to: syn::Path) -> Self {
-        self.substitutes
-            .insert(from, absolute_path(to).unwrap())
-            .unwrap();
-        self
-    }
+    pub fn substitute(mut self, from: syn::Path, to: syn::Path) -> Self { unreachable!() 
+
+
+
+
+}
 
     /// Sets the `compact_as_type_path` field.
-    pub fn compact_as_type_path(mut self, path: syn::Path) -> Self {
-        self.compact_as_type_path = Some(path);
-        self
-    }
+    pub fn compact_as_type_path(mut self, path: syn::Path) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the `compact_type_path` field.
-    pub fn compact_type_path(mut self, path: syn::Path) -> Self {
-        self.compact_type_path = Some(path);
-        self
-    }
+    pub fn compact_type_path(mut self, path: syn::Path) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the `decoded_bits_type_path` field.
-    pub fn decoded_bits_type_path(mut self, path: syn::Path) -> Self {
-        self.decoded_bits_type_path = Some(path);
-        self
-    }
+    pub fn decoded_bits_type_path(mut self, path: syn::Path) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the `should_gen_docs` field.
-    pub fn should_gen_docs(mut self, should_gen_docs: bool) -> Self {
-        self.should_gen_docs = should_gen_docs;
-        self
-    }
+    pub fn should_gen_docs(mut self, should_gen_docs: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the `insert_codec_attributes` field.
-    pub fn insert_codec_attributes(mut self) -> Self {
-        self.insert_codec_attributes = true;
-        self
-    }
+    pub fn insert_codec_attributes(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// Adds some derives for all types.
     pub fn add_derives_for_all(
         mut self,
         derive_paths: impl IntoIterator<Item = syn::Path>,
-    ) -> Self {
-        self.derives.add_derives_for_all(derive_paths);
-        self
-    }
+    ) -> Self { unreachable!() 
+
+
+}
 }

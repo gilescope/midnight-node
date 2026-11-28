@@ -101,21 +101,21 @@ pub const fn read_varint_meta3(start: u8, remainder: &[u8]) -> (usize, &[u8]) {
 pub(crate) fn try_read_varint_meta3_from_tstore<S: TrieBuilderStore>(
     start: u8,
     remainder: &mut S,
-) -> Option<usize> {
-    let mut value = (start & 0b00001111) as usize;
-    if (start & 0b00010000) != 0 {
-        loop {
-            let next = remainder.atbs_pop_front()?;
-            // Note: value << 7 could drop high bits. The first addition can't overflow.
-            // The second addition could overflow; in such a case we just inform the
-            // developer via the debug assertion.
-            value = (value << 7) + ((next & 0b01111111) as usize) + 16;
-            if (next & 0b10000000) == 0 {
-                break;
-            }
-        }
-    }
-    Some(value)
+) -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

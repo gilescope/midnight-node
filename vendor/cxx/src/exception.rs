@@ -22,7 +22,7 @@ impl StdError for Exception {}
 
 impl Exception {
     #[allow(missing_docs)]
-    pub fn what(&self) -> &str {
-        &self.what
-    }
+    pub fn what(&self) -> &str { unreachable!() 
+
+}
 }

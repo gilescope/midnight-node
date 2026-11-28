@@ -147,11 +147,11 @@ impl From<HsrProtocol> for u8 {
 }
 
 impl std::fmt::Display for HsrProtocol {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Hsr => write!(f, "hsr"),
-            Self::Prp => write!(f, "prp"),
-            Self::Other(d) => write!(f, "{d}"),
-        }
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { unreachable!() 
+
+
+
+
+
+}
 }

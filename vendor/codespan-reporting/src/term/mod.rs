@@ -23,10 +23,10 @@ pub fn emit_into_string<'files, F: Files<'files> + ?Sized>(
     config: &Config,
     files: &'files F,
     diagnostic: &Diagnostic<F::FileId>,
-) -> Result<String, super::files::Error> {
-    let mut writer = String::new();
-    emit_to_string(&mut writer, config, files, diagnostic)?;
-    Ok(writer)
+) -> Result<String, super::files::Error> { unreachable!() 
+
+
+
 }
 
 pub fn emit_to_string<'files, F: Files<'files> + ?Sized>(
@@ -34,32 +34,32 @@ pub fn emit_to_string<'files, F: Files<'files> + ?Sized>(
     config: &Config,
     files: &'files F,
     diagnostic: &Diagnostic<F::FileId>,
-) -> Result<(), super::files::Error> {
-    // std::io::Write used under `feature = "std"`
-    #[cfg(feature = "std")]
-    {
-        let mut buffer = Vec::new();
-        emit_with_style(
-            renderer::PlainWriter::new(&mut buffer),
-            config,
-            files,
-            diagnostic,
-        )?;
-        let buffer_str: &str = core::str::from_utf8(&buffer).expect("buffer not utf8");
-        writer.push_str(buffer_str);
-        Ok(())
-    }
+) -> Result<(), super::files::Error> { unreachable!() 
 
-    // core::fmt::Write used not `not(feature = "std")`
-    #[cfg(not(feature = "std"))]
-    {
-        emit_with_style(
-            renderer::PlainWriter::new(writer),
-            config,
-            files,
-            diagnostic,
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -68,13 +68,13 @@ pub fn emit_to_io_write<'files, F: Files<'files> + ?Sized, W: std::io::Write + ?
     config: &Config,
     files: &'files F,
     diagnostic: &Diagnostic<F::FileId>,
-) -> Result<(), super::files::Error> {
-    emit_with_style(
-        renderer::PlainWriter::new(writer),
-        config,
-        files,
-        diagnostic,
-    )
+) -> Result<(), super::files::Error> { unreachable!() 
+
+
+
+
+
+
 }
 
 pub fn emit_to_write_style<'files, F: Files<'files> + ?Sized, W: WriteStyle + ?Sized>(
@@ -106,13 +106,13 @@ pub fn emit<'files, F: Files<'files> + ?Sized, W: renderer::GeneralWrite + ?Size
     config: &Config,
     files: &'files F,
     diagnostic: &Diagnostic<F::FileId>,
-) -> Result<(), super::files::Error> {
-    emit_with_style(
-        renderer::PlainWriter::new(writer),
-        config,
-        files,
-        diagnostic,
-    )
+) -> Result<(), super::files::Error> { unreachable!() 
+
+
+
+
+
+
 }
 
 fn emit_with_style<'files, F: Files<'files> + ?Sized, W: WriteStyle>(

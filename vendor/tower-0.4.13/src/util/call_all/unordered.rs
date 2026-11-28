@@ -41,11 +41,11 @@ where
     /// Create new [`CallAllUnordered`] combinator.
     ///
     /// [`Stream`]: https://docs.rs/futures/latest/futures/stream/trait.Stream.html
-    pub fn new(service: Svc, stream: S) -> CallAllUnordered<Svc, S> {
-        CallAllUnordered {
-            inner: common::CallAll::new(service, stream, FuturesUnordered::new()),
-        }
-    }
+    pub fn new(service: Svc, stream: S) -> CallAllUnordered<Svc, S> { unreachable!() 
+
+
+
+}
 
     /// Extract the wrapped [`Service`].
     ///
@@ -54,9 +54,9 @@ where
     /// Panics if [`take_service`] was already called.
     ///
     /// [`take_service`]: crate::util::CallAllUnordered::take_service
-    pub fn into_inner(self) -> Svc {
-        self.inner.into_inner()
-    }
+    pub fn into_inner(self) -> Svc { unreachable!() 
+
+}
 
     /// Extract the wrapped `Service`.
     ///
@@ -67,9 +67,9 @@ where
     /// Panics if [`take_service`] was already called.
     ///
     /// [`take_service`]: crate::util::CallAllUnordered::take_service
-    pub fn take_service(self: Pin<&mut Self>) -> Svc {
-        self.project().inner.take_service()
-    }
+    pub fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
+
+}
 }
 
 impl<Svc, S> Stream for CallAllUnordered<Svc, S>
@@ -80,21 +80,21 @@ where
 {
     type Item = Result<Svc::Response, crate::BoxError>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.project().inner.poll_next(cx)
-    }
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> { unreachable!() 
+
+}
 }
 
 impl<F: Future> common::Drive<F> for FuturesUnordered<F> {
-    fn is_empty(&self) -> bool {
-        FuturesUnordered::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
 
-    fn push(&mut self, future: F) {
-        FuturesUnordered::push(self, future)
-    }
+}
 
-    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Option<F::Output>> {
-        Stream::poll_next(Pin::new(self), cx)
-    }
+    fn push(&mut self, future: F) { unreachable!() 
+
+}
+
+    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Option<F::Output>> { unreachable!() 
+
+}
 }

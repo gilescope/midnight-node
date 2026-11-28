@@ -211,9 +211,9 @@ impl Multiaddr {
     /// Returns &str identifiers for the protocol names themselves.
     /// This omits specific info like addresses, ports, peer IDs, and the like.
     /// Example: `"/ip4/127.0.0.1/tcp/5001"` would return `["ip4", "tcp"]`  
-    pub fn protocol_stack(&self) -> ProtoStackIter {
-        ProtoStackIter { parts: self.iter() }
-    }
+    pub fn protocol_stack(&self) -> ProtoStackIter { unreachable!() 
+
+}
 }
 
 impl fmt::Debug for Multiaddr {
@@ -252,9 +252,9 @@ impl<'a> IntoIterator for &'a Multiaddr {
     type Item = Protocol<'a>;
     type IntoIter = Iter<'a>;
 
-    fn into_iter(self) -> Iter<'a> {
-        Iter(&self.bytes)
-    }
+    fn into_iter(self) -> Iter<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> FromIterator<Protocol<'a>> for Multiaddr {
@@ -323,9 +323,9 @@ pub struct ProtoStackIter<'a> {
 
 impl<'a> Iterator for ProtoStackIter<'a> {
     type Item = &'static str;
-    fn next(&mut self) -> Option<Self::Item> {
-        self.parts.next().as_ref().map(Protocol::tag)
-    }
+    fn next(&mut self) -> Option<Self::Item> { unreachable!() 
+
+}
 }
 
 impl<'a> From<Protocol<'a>> for Multiaddr {
@@ -338,24 +338,24 @@ impl<'a> From<Protocol<'a>> for Multiaddr {
 }
 
 impl From<IpAddr> for Multiaddr {
-    fn from(v: IpAddr) -> Multiaddr {
-        match v {
-            IpAddr::V4(a) => a.into(),
-            IpAddr::V6(a) => a.into(),
-        }
-    }
+    fn from(v: IpAddr) -> Multiaddr { unreachable!() 
+
+
+
+
+}
 }
 
 impl From<Ipv4Addr> for Multiaddr {
-    fn from(v: Ipv4Addr) -> Multiaddr {
-        Protocol::Ip4(v).into()
-    }
+    fn from(v: Ipv4Addr) -> Multiaddr { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Addr> for Multiaddr {
-    fn from(v: Ipv6Addr) -> Multiaddr {
-        Protocol::Ip6(v).into()
-    }
+    fn from(v: Ipv6Addr) -> Multiaddr { unreachable!() 
+
+}
 }
 
 impl TryFrom<Vec<u8>> for Multiaddr {
@@ -375,9 +375,9 @@ impl TryFrom<Vec<u8>> for Multiaddr {
 impl TryFrom<String> for Multiaddr {
     type Error = Error;
 
-    fn try_from(s: String) -> Result<Multiaddr> {
-        s.parse()
-    }
+    fn try_from(s: String) -> Result<Multiaddr> { unreachable!() 
+
+}
 }
 
 impl<'a> TryFrom<&'a str> for Multiaddr {
@@ -405,63 +405,63 @@ impl<'de> Deserialize<'de> for Multiaddr {
     fn deserialize<D>(deserializer: D) -> StdResult<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct Visitor {
-            is_human_readable: bool,
-        }
+    { unreachable!() 
 
-        impl<'de> de::Visitor<'de> for Visitor {
-            type Value = Multiaddr;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("multiaddress")
-            }
-            fn visit_seq<A: de::SeqAccess<'de>>(
-                self,
-                mut seq: A,
-            ) -> StdResult<Self::Value, A::Error> {
-                let mut buf: Vec<u8> =
-                    Vec::with_capacity(std::cmp::min(seq.size_hint().unwrap_or(0), 4096));
-                while let Some(e) = seq.next_element()? {
-                    buf.push(e);
-                }
-                if self.is_human_readable {
-                    let s = String::from_utf8(buf).map_err(DeserializerError::custom)?;
-                    s.parse().map_err(DeserializerError::custom)
-                } else {
-                    Multiaddr::try_from(buf).map_err(DeserializerError::custom)
-                }
-            }
-            fn visit_str<E: de::Error>(self, v: &str) -> StdResult<Self::Value, E> {
-                v.parse().map_err(DeserializerError::custom)
-            }
-            fn visit_borrowed_str<E: de::Error>(self, v: &'de str) -> StdResult<Self::Value, E> {
-                self.visit_str(v)
-            }
-            fn visit_string<E: de::Error>(self, v: String) -> StdResult<Self::Value, E> {
-                self.visit_str(&v)
-            }
-            fn visit_bytes<E: de::Error>(self, v: &[u8]) -> StdResult<Self::Value, E> {
-                self.visit_byte_buf(v.into())
-            }
-            fn visit_borrowed_bytes<E: de::Error>(self, v: &'de [u8]) -> StdResult<Self::Value, E> {
-                self.visit_byte_buf(v.into())
-            }
-            fn visit_byte_buf<E: de::Error>(self, v: Vec<u8>) -> StdResult<Self::Value, E> {
-                Multiaddr::try_from(v).map_err(DeserializerError::custom)
-            }
-        }
 
-        if deserializer.is_human_readable() {
-            deserializer.deserialize_str(Visitor {
-                is_human_readable: true,
-            })
-        } else {
-            deserializer.deserialize_bytes(Visitor {
-                is_human_readable: false,
-            })
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Easy way for a user to create a `Multiaddr`.

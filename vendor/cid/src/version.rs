@@ -22,9 +22,9 @@ impl Version {
     }
 
     /// Check if the version of `data` bytes is CIDv0.
-    pub fn is_v0_binary(data: &[u8]) -> bool {
-        data.len() == 34 && data.starts_with(&[0x12, 0x20])
-    }
+    pub fn is_v0_binary(data: &[u8]) -> bool { unreachable!() 
+
+}
 }
 
 /// Convert a number to the matching version, or `Error` if no valid version is matching.
@@ -41,10 +41,10 @@ impl TryFrom<u64> for Version {
 }
 
 impl From<Version> for u64 {
-    fn from(ver: Version) -> u64 {
-        match ver {
-            Version::V0 => 0,
-            Version::V1 => 1,
-        }
-    }
+    fn from(ver: Version) -> u64 { unreachable!() 
+
+
+
+
+}
 }

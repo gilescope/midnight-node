@@ -33,19 +33,19 @@ unsafe fn getrlimit() -> Option<libc::rlimit> {
     }
 }
 
-pub(crate) fn get_max_nb_fds() -> usize {
-    unsafe {
-        let mut limits = libc::rlimit {
-            rlim_cur: 0,
-            rlim_max: 0,
-        };
-        if libc::getrlimit(libc::RLIMIT_NOFILE, &mut limits) != 0 {
-            // Most Linux system now defaults to 1024.
-            1024 / 2
-        } else {
-            limits.rlim_max as usize / 2
-        }
-    }
+pub(crate) fn get_max_nb_fds() -> usize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // This whole thing is to prevent having too many files open at once. It could be problematic
@@ -267,9 +267,9 @@ impl SystemInner {
         }
     }
 
-    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> {
-        crate::sys::cgroup::limits_for_system()
-    }
+    pub(crate) fn cgroup_limits(&self) -> Option<crate::CGroupLimits> { unreachable!() 
+
+}
 
     pub(crate) fn refresh_cpu_specifics(&mut self, refresh_kind: CpuRefreshKind) {
         self.refresh_cpus(false, refresh_kind);
@@ -297,54 +297,54 @@ impl SystemInner {
     //
     // Need to be moved into a "common" file to avoid duplication.
 
-    pub(crate) fn processes(&self) -> &HashMap<Pid, Process> {
-        &self.process_list
-    }
+    pub(crate) fn processes(&self) -> &HashMap<Pid, Process> { unreachable!() 
+
+}
 
     pub(crate) fn processes_mut(&mut self) -> &mut HashMap<Pid, Process> {
         &mut self.process_list
     }
 
-    pub(crate) fn process(&self, pid: Pid) -> Option<&Process> {
-        self.process_list.get(&pid)
-    }
+    pub(crate) fn process(&self, pid: Pid) -> Option<&Process> { unreachable!() 
 
-    pub(crate) fn global_cpu_usage(&self) -> f32 {
-        self.cpus.global_cpu.usage()
-    }
+}
 
-    pub(crate) fn cpus(&self) -> &[Cpu] {
-        &self.cpus.cpus
-    }
+    pub(crate) fn global_cpu_usage(&self) -> f32 { unreachable!() 
+
+}
+
+    pub(crate) fn cpus(&self) -> &[Cpu] { unreachable!() 
+
+}
 
     pub(crate) fn total_memory(&self) -> u64 {
         self.mem_total
     }
 
-    pub(crate) fn free_memory(&self) -> u64 {
-        self.mem_free
-    }
+    pub(crate) fn free_memory(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn available_memory(&self) -> u64 {
-        self.mem_available
-    }
+}
+
+    pub(crate) fn available_memory(&self) -> u64 { unreachable!() 
+
+}
 
     pub(crate) fn used_memory(&self) -> u64 {
         self.mem_total - self.mem_available
     }
 
-    pub(crate) fn total_swap(&self) -> u64 {
-        self.swap_total
-    }
+    pub(crate) fn total_swap(&self) -> u64 { unreachable!() 
 
-    pub(crate) fn free_swap(&self) -> u64 {
-        self.swap_free
-    }
+}
+
+    pub(crate) fn free_swap(&self) -> u64 { unreachable!() 
+
+}
 
     // need to be checked
-    pub(crate) fn used_swap(&self) -> u64 {
-        self.swap_total - self.swap_free
-    }
+    pub(crate) fn used_swap(&self) -> u64 { unreachable!() 
+
+}
 
     pub(crate) fn uptime() -> u64 {
         if cfg!(not(target_os = "android"))
@@ -367,43 +367,43 @@ impl SystemInner {
         }
     }
 
-    pub(crate) fn boot_time() -> u64 {
-        boot_time()
-    }
+    pub(crate) fn boot_time() -> u64 { unreachable!() 
 
-    pub(crate) fn load_average() -> LoadAvg {
-        let mut s = String::new();
-        if File::open("/proc/loadavg")
-            .and_then(|mut f| f.read_to_string(&mut s))
-            .is_err()
-        {
-            return LoadAvg::default();
-        }
-        let loads = s
-            .trim()
-            .split(' ')
-            .take(3)
-            .filter_map(|val| val.parse::<f64>().ok())
-            .collect::<Vec<f64>>();
-        match *loads.as_slice() {
-            [one, five, fifteen, ..] => LoadAvg { one, five, fifteen },
-            [one, five] => LoadAvg {
-                one,
-                five,
-                fifteen: 0.,
-            },
-            [one] => LoadAvg {
-                one,
-                five: 0.,
-                fifteen: 0.,
-            },
-            [] => LoadAvg {
-                one: 0.,
-                five: 0.,
-                fifteen: 0.,
-            },
-        }
-    }
+}
+
+    pub(crate) fn load_average() -> LoadAvg { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(target_os = "android"))]
     pub(crate) fn name() -> Option<String> {
@@ -462,43 +462,43 @@ impl SystemInner {
         Some(long_name)
     }
 
-    pub(crate) fn host_name() -> Option<String> {
-        unsafe {
-            let hostname_max = sysconf(_SC_HOST_NAME_MAX);
-            let mut buffer = vec![0_u8; hostname_max as usize];
-            if libc::gethostname(buffer.as_mut_ptr() as *mut c_char, buffer.len()) == 0 {
-                if let Some(pos) = buffer.iter().position(|x| *x == 0) {
-                    // Shrink buffer to terminate the null bytes
-                    buffer.resize(pos, 0);
-                }
-                String::from_utf8(buffer).ok()
-            } else {
-                sysinfo_debug!("gethostname failed: hostname cannot be retrieved...");
-                None
-            }
-        }
-    }
+    pub(crate) fn host_name() -> Option<String> { unreachable!() 
 
-    pub(crate) fn kernel_version() -> Option<String> {
-        let mut raw = MaybeUninit::<libc::utsname>::zeroed();
 
-        unsafe {
-            if libc::uname(raw.as_mut_ptr()) == 0 {
-                let info = raw.assume_init();
 
-                let release = info
-                    .release
-                    .iter()
-                    .filter(|c| **c != 0)
-                    .map(|c| *c as u8 as char)
-                    .collect::<String>();
 
-                Some(release)
-            } else {
-                None
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn kernel_version() -> Option<String> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     #[cfg(not(target_os = "android"))]
     pub(crate) fn os_version() -> Option<String> {
@@ -560,47 +560,47 @@ impl SystemInner {
         Some("Android kernel")
     }
 
-    pub(crate) fn cpu_arch() -> Option<String> {
-        let mut raw = MaybeUninit::<libc::utsname>::uninit();
+    pub(crate) fn cpu_arch() -> Option<String> { unreachable!() 
 
-        unsafe {
-            if libc::uname(raw.as_mut_ptr()) != 0 {
-                return None;
-            }
-            let info = raw.assume_init();
-            // Converting `&[i8]` to `&[u8]`.
-            let machine: &[u8] =
-                std::slice::from_raw_parts(info.machine.as_ptr() as *const _, info.machine.len());
 
-            CStr::from_bytes_until_nul(machine)
-                .ok()
-                .and_then(|res| match res.to_str() {
-                    Ok(arch) => Some(arch.to_string()),
-                    Err(_) => None,
-                })
-        }
-    }
 
-    pub(crate) fn physical_core_count() -> Option<usize> {
-        get_physical_core_count()
-    }
 
-    pub(crate) fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) {
-        self.cpus = CpusWrapper::new();
-        self.refresh_cpu_specifics(refresh_kind);
-    }
 
-    pub(crate) fn open_files_limit() -> Option<usize> {
-        unsafe {
-            match getrlimit() {
-                Some(limits) => Some(limits.rlim_cur as _),
-                None => {
-                    sysinfo_debug!("getrlimit failed");
-                    None
-                }
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    pub(crate) fn physical_core_count() -> Option<usize> { unreachable!() 
+
+}
+
+    pub(crate) fn refresh_cpu_list(&mut self, refresh_kind: CpuRefreshKind) { unreachable!() 
+
+
+}
+
+    pub(crate) fn open_files_limit() -> Option<usize> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 fn read_table<F>(filename: &str, colsep: char, mut f: F)
@@ -692,12 +692,12 @@ fn get_system_info_linux(info: InfoType, path: &Path, fallback_path: &Path) -> O
 
 /// Returns a system info value as a list of strings.
 /// Absence of a value is treated as an empty list.
-fn system_info_as_list(sysinfo: Option<String>) -> Vec<String> {
-    match sysinfo {
-        Some(value) => value.split_ascii_whitespace().map(String::from).collect(),
-        // For list fields absence of a field is equivalent to an empty list.
-        None => Vec::new(),
-    }
+fn system_info_as_list(sysinfo: Option<String>) -> Vec<String> { unreachable!() 
+
+
+
+
+
 }
 
 #[cfg(target_os = "android")]

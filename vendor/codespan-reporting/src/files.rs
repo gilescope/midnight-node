@@ -56,30 +56,30 @@ impl From<std::io::Error> for Error {
 }
 
 impl From<core::fmt::Error> for Error {
-    fn from(_err: core::fmt::Error) -> Error {
-        Error::FormatError
-    }
+    fn from(_err: core::fmt::Error) -> Error { unreachable!() 
+
+}
 }
 
 impl core::fmt::Display for Error {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            Error::FileMissing => write!(f, "file missing"),
-            Error::IndexTooLarge { given, max } => {
-                write!(f, "invalid index {}, maximum index is {}", given, max)
-            }
-            Error::LineTooLarge { given, max } => {
-                write!(f, "invalid line {}, maximum line is {}", given, max)
-            }
-            Error::ColumnTooLarge { given, max } => {
-                write!(f, "invalid column {}, maximum column {}", given, max)
-            }
-            Error::InvalidCharBoundary { .. } => write!(f, "index is not a code point boundary"),
-            #[cfg(feature = "std")]
-            Error::Io(err) => write!(f, "{}", err),
-            Error::FormatError => write!(f, "formatting error"),
-        }
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "std")]
@@ -89,13 +89,13 @@ use std::error::Error as RustError;
 use core::error::Error as RustError;
 
 impl RustError for Error {
-    fn source(&self) -> Option<&(dyn RustError + 'static)> {
-        match &self {
-            #[cfg(feature = "std")]
-            Error::Io(err) => Some(err),
-            _ => None,
-        }
-    }
+    fn source(&self) -> Option<&(dyn RustError + 'static)> { unreachable!() 
+
+
+
+
+
+}
 }
 
 /// A minimal interface for accessing source files when rendering diagnostics.
@@ -345,13 +345,13 @@ where
     type Name = Name;
     type Source = &'a str;
 
-    fn name(&self, (): ()) -> Result<Name, Error> {
-        Ok(self.name.clone())
-    }
+    fn name(&self, (): ()) -> Result<Name, Error> { unreachable!() 
 
-    fn source(&self, (): ()) -> Result<&str, Error> {
-        Ok(self.source.as_ref())
-    }
+}
+
+    fn source(&self, (): ()) -> Result<&str, Error> { unreachable!() 
+
+}
 
     fn line_index(&self, (): (), byte_index: usize) -> Result<usize, Error> {
         Ok(self

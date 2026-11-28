@@ -143,9 +143,9 @@ impl<F: CircuitField> Chip<F> for Sha256Chip<F> {
         &self.config
     }
 
-    fn loaded(&self) -> &Self::Loaded {
-        &()
-    }
+    fn loaded(&self) -> &Self::Loaded { unreachable!() 
+
+}
 }
 
 impl<F: CircuitField> ComposableChip<F> for Sha256Chip<F> {

@@ -76,14 +76,14 @@ impl InitExpr {
 	}
 
 	/// List of instructions used in the expression.
-	pub fn code(&self) -> &[Instruction] {
-		&self.0
-	}
+	pub fn code(&self) -> &[Instruction] { unreachable!() 
+
+}
 
 	/// List of instructions used in the expression.
-	pub fn code_mut(&mut self) -> &mut Vec<Instruction> {
-		&mut self.0
-	}
+	pub fn code_mut(&mut self) -> &mut Vec<Instruction> { unreachable!() 
+
+}
 }
 
 impl Deserialize for InitExpr {
@@ -1393,315 +1393,315 @@ impl Deserialize for Instruction {
 }
 
 #[cfg(feature = "atomics")]
-fn deserialize_atomic<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> {
-	use self::{opcodes::atomics::*, AtomicsInstruction::*};
+fn deserialize_atomic<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> { unreachable!() 
 
-	let val: u8 = Uint8::deserialize(reader)?.into();
-	let mem = MemArg::deserialize(reader)?;
-	Ok(Instruction::Atomics(match val {
-		ATOMIC_WAKE => AtomicWake(mem),
-		I32_ATOMIC_WAIT => I32AtomicWait(mem),
-		I64_ATOMIC_WAIT => I64AtomicWait(mem),
 
-		I32_ATOMIC_LOAD => I32AtomicLoad(mem),
-		I64_ATOMIC_LOAD => I64AtomicLoad(mem),
-		I32_ATOMIC_LOAD8U => I32AtomicLoad8u(mem),
-		I32_ATOMIC_LOAD16U => I32AtomicLoad16u(mem),
-		I64_ATOMIC_LOAD8U => I64AtomicLoad8u(mem),
-		I64_ATOMIC_LOAD16U => I64AtomicLoad16u(mem),
-		I64_ATOMIC_LOAD32U => I64AtomicLoad32u(mem),
-		I32_ATOMIC_STORE => I32AtomicStore(mem),
-		I64_ATOMIC_STORE => I64AtomicStore(mem),
-		I32_ATOMIC_STORE8U => I32AtomicStore8u(mem),
-		I32_ATOMIC_STORE16U => I32AtomicStore16u(mem),
-		I64_ATOMIC_STORE8U => I64AtomicStore8u(mem),
-		I64_ATOMIC_STORE16U => I64AtomicStore16u(mem),
-		I64_ATOMIC_STORE32U => I64AtomicStore32u(mem),
 
-		I32_ATOMIC_RMW_ADD => I32AtomicRmwAdd(mem),
-		I64_ATOMIC_RMW_ADD => I64AtomicRmwAdd(mem),
-		I32_ATOMIC_RMW_ADD8U => I32AtomicRmwAdd8u(mem),
-		I32_ATOMIC_RMW_ADD16U => I32AtomicRmwAdd16u(mem),
-		I64_ATOMIC_RMW_ADD8U => I64AtomicRmwAdd8u(mem),
-		I64_ATOMIC_RMW_ADD16U => I64AtomicRmwAdd16u(mem),
-		I64_ATOMIC_RMW_ADD32U => I64AtomicRmwAdd32u(mem),
 
-		I32_ATOMIC_RMW_SUB => I32AtomicRmwSub(mem),
-		I64_ATOMIC_RMW_SUB => I64AtomicRmwSub(mem),
-		I32_ATOMIC_RMW_SUB8U => I32AtomicRmwSub8u(mem),
-		I32_ATOMIC_RMW_SUB16U => I32AtomicRmwSub16u(mem),
-		I64_ATOMIC_RMW_SUB8U => I64AtomicRmwSub8u(mem),
-		I64_ATOMIC_RMW_SUB16U => I64AtomicRmwSub16u(mem),
-		I64_ATOMIC_RMW_SUB32U => I64AtomicRmwSub32u(mem),
 
-		I32_ATOMIC_RMW_AND => I32AtomicRmwAnd(mem),
-		I64_ATOMIC_RMW_AND => I64AtomicRmwAnd(mem),
-		I32_ATOMIC_RMW_AND8U => I32AtomicRmwAnd8u(mem),
-		I32_ATOMIC_RMW_AND16U => I32AtomicRmwAnd16u(mem),
-		I64_ATOMIC_RMW_AND8U => I64AtomicRmwAnd8u(mem),
-		I64_ATOMIC_RMW_AND16U => I64AtomicRmwAnd16u(mem),
-		I64_ATOMIC_RMW_AND32U => I64AtomicRmwAnd32u(mem),
 
-		I32_ATOMIC_RMW_OR => I32AtomicRmwOr(mem),
-		I64_ATOMIC_RMW_OR => I64AtomicRmwOr(mem),
-		I32_ATOMIC_RMW_OR8U => I32AtomicRmwOr8u(mem),
-		I32_ATOMIC_RMW_OR16U => I32AtomicRmwOr16u(mem),
-		I64_ATOMIC_RMW_OR8U => I64AtomicRmwOr8u(mem),
-		I64_ATOMIC_RMW_OR16U => I64AtomicRmwOr16u(mem),
-		I64_ATOMIC_RMW_OR32U => I64AtomicRmwOr32u(mem),
 
-		I32_ATOMIC_RMW_XOR => I32AtomicRmwXor(mem),
-		I64_ATOMIC_RMW_XOR => I64AtomicRmwXor(mem),
-		I32_ATOMIC_RMW_XOR8U => I32AtomicRmwXor8u(mem),
-		I32_ATOMIC_RMW_XOR16U => I32AtomicRmwXor16u(mem),
-		I64_ATOMIC_RMW_XOR8U => I64AtomicRmwXor8u(mem),
-		I64_ATOMIC_RMW_XOR16U => I64AtomicRmwXor16u(mem),
-		I64_ATOMIC_RMW_XOR32U => I64AtomicRmwXor32u(mem),
 
-		I32_ATOMIC_RMW_XCHG => I32AtomicRmwXchg(mem),
-		I64_ATOMIC_RMW_XCHG => I64AtomicRmwXchg(mem),
-		I32_ATOMIC_RMW_XCHG8U => I32AtomicRmwXchg8u(mem),
-		I32_ATOMIC_RMW_XCHG16U => I32AtomicRmwXchg16u(mem),
-		I64_ATOMIC_RMW_XCHG8U => I64AtomicRmwXchg8u(mem),
-		I64_ATOMIC_RMW_XCHG16U => I64AtomicRmwXchg16u(mem),
-		I64_ATOMIC_RMW_XCHG32U => I64AtomicRmwXchg32u(mem),
 
-		I32_ATOMIC_RMW_CMPXCHG => I32AtomicRmwCmpxchg(mem),
-		I64_ATOMIC_RMW_CMPXCHG => I64AtomicRmwCmpxchg(mem),
-		I32_ATOMIC_RMW_CMPXCHG8U => I32AtomicRmwCmpxchg8u(mem),
-		I32_ATOMIC_RMW_CMPXCHG16U => I32AtomicRmwCmpxchg16u(mem),
-		I64_ATOMIC_RMW_CMPXCHG8U => I64AtomicRmwCmpxchg8u(mem),
-		I64_ATOMIC_RMW_CMPXCHG16U => I64AtomicRmwCmpxchg16u(mem),
-		I64_ATOMIC_RMW_CMPXCHG32U => I64AtomicRmwCmpxchg32u(mem),
 
-		_ => return Err(Error::UnknownOpcode(val)),
-	}))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "simd")]
-fn deserialize_simd<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> {
-	use self::{opcodes::simd::*, SimdInstruction::*};
+fn deserialize_simd<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> { unreachable!() 
 
-	let val = VarUint32::deserialize(reader)?.into();
-	Ok(Instruction::Simd(match val {
-		V128_CONST => {
-			let mut buf = [0; 16];
-			reader.read(&mut buf)?;
-			V128Const(Box::new(buf))
-		},
-		V128_LOAD => V128Load(MemArg::deserialize(reader)?),
-		V128_STORE => V128Store(MemArg::deserialize(reader)?),
-		I8X16_SPLAT => I8x16Splat,
-		I16X8_SPLAT => I16x8Splat,
-		I32X4_SPLAT => I32x4Splat,
-		I64X2_SPLAT => I64x2Splat,
-		F32X4_SPLAT => F32x4Splat,
-		F64X2_SPLAT => F64x2Splat,
-		I8X16_EXTRACT_LANE_S => I8x16ExtractLaneS(Uint8::deserialize(reader)?.into()),
-		I8X16_EXTRACT_LANE_U => I8x16ExtractLaneU(Uint8::deserialize(reader)?.into()),
-		I16X8_EXTRACT_LANE_S => I16x8ExtractLaneS(Uint8::deserialize(reader)?.into()),
-		I16X8_EXTRACT_LANE_U => I16x8ExtractLaneU(Uint8::deserialize(reader)?.into()),
-		I32X4_EXTRACT_LANE => I32x4ExtractLane(Uint8::deserialize(reader)?.into()),
-		I64X2_EXTRACT_LANE => I64x2ExtractLane(Uint8::deserialize(reader)?.into()),
-		F32X4_EXTRACT_LANE => F32x4ExtractLane(Uint8::deserialize(reader)?.into()),
-		F64X2_EXTRACT_LANE => F64x2ExtractLane(Uint8::deserialize(reader)?.into()),
-		I8X16_REPLACE_LANE => I8x16ReplaceLane(Uint8::deserialize(reader)?.into()),
-		I16X8_REPLACE_LANE => I16x8ReplaceLane(Uint8::deserialize(reader)?.into()),
-		I32X4_REPLACE_LANE => I32x4ReplaceLane(Uint8::deserialize(reader)?.into()),
-		I64X2_REPLACE_LANE => I64x2ReplaceLane(Uint8::deserialize(reader)?.into()),
-		F32X4_REPLACE_LANE => F32x4ReplaceLane(Uint8::deserialize(reader)?.into()),
-		F64X2_REPLACE_LANE => F64x2ReplaceLane(Uint8::deserialize(reader)?.into()),
-		V8X16_SHUFFLE => {
-			let mut buf = [0; 16];
-			reader.read(&mut buf)?;
-			V8x16Shuffle(Box::new(buf))
-		},
-		I8X16_ADD => I8x16Add,
-		I16X8_ADD => I16x8Add,
-		I32X4_ADD => I32x4Add,
-		I64X2_ADD => I64x2Add,
-		I8X16_SUB => I8x16Sub,
-		I16X8_SUB => I16x8Sub,
-		I32X4_SUB => I32x4Sub,
-		I64X2_SUB => I64x2Sub,
-		I8X16_MUL => I8x16Mul,
-		I16X8_MUL => I16x8Mul,
-		I32X4_MUL => I32x4Mul,
-		// I64X2_MUL => I64x2Mul,
-		I8X16_NEG => I8x16Neg,
-		I16X8_NEG => I16x8Neg,
-		I32X4_NEG => I32x4Neg,
-		I64X2_NEG => I64x2Neg,
 
-		I8X16_ADD_SATURATE_S => I8x16AddSaturateS,
-		I8X16_ADD_SATURATE_U => I8x16AddSaturateU,
-		I16X8_ADD_SATURATE_S => I16x8AddSaturateS,
-		I16X8_ADD_SATURATE_U => I16x8AddSaturateU,
-		I8X16_SUB_SATURATE_S => I8x16SubSaturateS,
-		I8X16_SUB_SATURATE_U => I8x16SubSaturateU,
-		I16X8_SUB_SATURATE_S => I16x8SubSaturateS,
-		I16X8_SUB_SATURATE_U => I16x8SubSaturateU,
-		I8X16_SHL => I8x16Shl,
-		I16X8_SHL => I16x8Shl,
-		I32X4_SHL => I32x4Shl,
-		I64X2_SHL => I64x2Shl,
-		I8X16_SHR_S => I8x16ShrS,
-		I8X16_SHR_U => I8x16ShrU,
-		I16X8_SHR_S => I16x8ShrS,
-		I16X8_SHR_U => I16x8ShrU,
-		I32X4_SHR_S => I32x4ShrS,
-		I32X4_SHR_U => I32x4ShrU,
-		I64X2_SHR_S => I64x2ShrS,
-		I64X2_SHR_U => I64x2ShrU,
-		V128_AND => V128And,
-		V128_OR => V128Or,
-		V128_XOR => V128Xor,
-		V128_NOT => V128Not,
-		V128_BITSELECT => V128Bitselect,
-		I8X16_ANY_TRUE => I8x16AnyTrue,
-		I16X8_ANY_TRUE => I16x8AnyTrue,
-		I32X4_ANY_TRUE => I32x4AnyTrue,
-		I64X2_ANY_TRUE => I64x2AnyTrue,
-		I8X16_ALL_TRUE => I8x16AllTrue,
-		I16X8_ALL_TRUE => I16x8AllTrue,
-		I32X4_ALL_TRUE => I32x4AllTrue,
-		I64X2_ALL_TRUE => I64x2AllTrue,
-		I8X16_EQ => I8x16Eq,
-		I16X8_EQ => I16x8Eq,
-		I32X4_EQ => I32x4Eq,
-		// I64X2_EQ => I64x2Eq,
-		F32X4_EQ => F32x4Eq,
-		F64X2_EQ => F64x2Eq,
-		I8X16_NE => I8x16Ne,
-		I16X8_NE => I16x8Ne,
-		I32X4_NE => I32x4Ne,
-		// I64X2_NE => I64x2Ne,
-		F32X4_NE => F32x4Ne,
-		F64X2_NE => F64x2Ne,
-		I8X16_LT_S => I8x16LtS,
-		I8X16_LT_U => I8x16LtU,
-		I16X8_LT_S => I16x8LtS,
-		I16X8_LT_U => I16x8LtU,
-		I32X4_LT_S => I32x4LtS,
-		I32X4_LT_U => I32x4LtU,
-		// I64X2_LT_S => I64x2LtS,
-		// I64X2_LT_U => I64x2LtU,
-		F32X4_LT => F32x4Lt,
-		F64X2_LT => F64x2Lt,
-		I8X16_LE_S => I8x16LeS,
-		I8X16_LE_U => I8x16LeU,
-		I16X8_LE_S => I16x8LeS,
-		I16X8_LE_U => I16x8LeU,
-		I32X4_LE_S => I32x4LeS,
-		I32X4_LE_U => I32x4LeU,
-		// I64X2_LE_S => I64x2LeS,
-		// I64X2_LE_U => I64x2LeU,
-		F32X4_LE => F32x4Le,
-		F64X2_LE => F64x2Le,
-		I8X16_GT_S => I8x16GtS,
-		I8X16_GT_U => I8x16GtU,
-		I16X8_GT_S => I16x8GtS,
-		I16X8_GT_U => I16x8GtU,
-		I32X4_GT_S => I32x4GtS,
-		I32X4_GT_U => I32x4GtU,
-		// I64X2_GT_S => I64x2GtS,
-		// I64X2_GT_U => I64x2GtU,
-		F32X4_GT => F32x4Gt,
-		F64X2_GT => F64x2Gt,
-		I8X16_GE_S => I8x16GeS,
-		I8X16_GE_U => I8x16GeU,
-		I16X8_GE_S => I16x8GeS,
-		I16X8_GE_U => I16x8GeU,
-		I32X4_GE_S => I32x4GeS,
-		I32X4_GE_U => I32x4GeU,
-		// I64X2_GE_S => I64x2GeS,
-		// I64X2_GE_U => I64x2GeU,
-		F32X4_GE => F32x4Ge,
-		F64X2_GE => F64x2Ge,
-		F32X4_NEG => F32x4Neg,
-		F64X2_NEG => F64x2Neg,
-		F32X4_ABS => F32x4Abs,
-		F64X2_ABS => F64x2Abs,
-		F32X4_MIN => F32x4Min,
-		F64X2_MIN => F64x2Min,
-		F32X4_MAX => F32x4Max,
-		F64X2_MAX => F64x2Max,
-		F32X4_ADD => F32x4Add,
-		F64X2_ADD => F64x2Add,
-		F32X4_SUB => F32x4Sub,
-		F64X2_SUB => F64x2Sub,
-		F32X4_DIV => F32x4Div,
-		F64X2_DIV => F64x2Div,
-		F32X4_MUL => F32x4Mul,
-		F64X2_MUL => F64x2Mul,
-		F32X4_SQRT => F32x4Sqrt,
-		F64X2_SQRT => F64x2Sqrt,
-		F32X4_CONVERT_S_I32X4 => F32x4ConvertSI32x4,
-		F32X4_CONVERT_U_I32X4 => F32x4ConvertUI32x4,
-		F64X2_CONVERT_S_I64X2 => F64x2ConvertSI64x2,
-		F64X2_CONVERT_U_I64X2 => F64x2ConvertUI64x2,
-		I32X4_TRUNC_S_F32X4_SAT => I32x4TruncSF32x4Sat,
-		I32X4_TRUNC_U_F32X4_SAT => I32x4TruncUF32x4Sat,
-		I64X2_TRUNC_S_F64X2_SAT => I64x2TruncSF64x2Sat,
-		I64X2_TRUNC_U_F64X2_SAT => I64x2TruncUF64x2Sat,
 
-		_ => return Err(Error::UnknownSimdOpcode(val)),
-	}))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "bulk")]
-fn deserialize_bulk<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> {
-	use self::{opcodes::bulk::*, BulkInstruction::*};
+fn deserialize_bulk<R: io::Read>(reader: &mut R) -> Result<Instruction, Error> { unreachable!() 
 
-	let val: u8 = Uint8::deserialize(reader)?.into();
-	Ok(Instruction::Bulk(match val {
-		MEMORY_INIT => {
-			if u8::from(Uint8::deserialize(reader)?) != 0 {
-				return Err(Error::UnknownOpcode(val))
-			}
-			MemoryInit(VarUint32::deserialize(reader)?.into())
-		},
-		MEMORY_DROP => MemoryDrop(VarUint32::deserialize(reader)?.into()),
-		MEMORY_FILL => {
-			if u8::from(Uint8::deserialize(reader)?) != 0 {
-				return Err(Error::UnknownOpcode(val))
-			}
-			MemoryFill
-		},
-		MEMORY_COPY => {
-			if u8::from(Uint8::deserialize(reader)?) != 0 {
-				return Err(Error::UnknownOpcode(val))
-			}
-			MemoryCopy
-		},
 
-		TABLE_INIT => {
-			if u8::from(Uint8::deserialize(reader)?) != 0 {
-				return Err(Error::UnknownOpcode(val))
-			}
-			TableInit(VarUint32::deserialize(reader)?.into())
-		},
-		TABLE_DROP => TableDrop(VarUint32::deserialize(reader)?.into()),
-		TABLE_COPY => {
-			if u8::from(Uint8::deserialize(reader)?) != 0 {
-				return Err(Error::UnknownOpcode(val))
-			}
-			TableCopy
-		},
 
-		_ => return Err(Error::UnknownOpcode(val)),
-	}))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(any(feature = "simd", feature = "atomics"))]
 impl Deserialize for MemArg {
 	type Error = Error;
 
-	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> {
-		let align = Uint8::deserialize(reader)?;
-		let offset = VarUint32::deserialize(reader)?;
-		Ok(MemArg { align: align.into(), offset: offset.into() })
-	}
+	fn deserialize<R: io::Read>(reader: &mut R) -> Result<Self, Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! op {
@@ -2070,291 +2070,291 @@ impl Serialize for Instruction {
 impl Serialize for AtomicsInstruction {
 	type Error = Error;
 
-	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> {
-		use self::{opcodes::atomics::*, AtomicsInstruction::*};
+	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> { unreachable!() 
 
-		match self {
-			AtomicWake(m) => atomic!(writer, ATOMIC_WAKE, m),
-			I32AtomicWait(m) => atomic!(writer, I32_ATOMIC_WAIT, m),
-			I64AtomicWait(m) => atomic!(writer, I64_ATOMIC_WAIT, m),
 
-			I32AtomicLoad(m) => atomic!(writer, I32_ATOMIC_LOAD, m),
-			I64AtomicLoad(m) => atomic!(writer, I64_ATOMIC_LOAD, m),
-			I32AtomicLoad8u(m) => atomic!(writer, I32_ATOMIC_LOAD8U, m),
-			I32AtomicLoad16u(m) => atomic!(writer, I32_ATOMIC_LOAD16U, m),
-			I64AtomicLoad8u(m) => atomic!(writer, I64_ATOMIC_LOAD8U, m),
-			I64AtomicLoad16u(m) => atomic!(writer, I64_ATOMIC_LOAD16U, m),
-			I64AtomicLoad32u(m) => atomic!(writer, I64_ATOMIC_LOAD32U, m),
-			I32AtomicStore(m) => atomic!(writer, I32_ATOMIC_STORE, m),
-			I64AtomicStore(m) => atomic!(writer, I64_ATOMIC_STORE, m),
-			I32AtomicStore8u(m) => atomic!(writer, I32_ATOMIC_STORE8U, m),
-			I32AtomicStore16u(m) => atomic!(writer, I32_ATOMIC_STORE16U, m),
-			I64AtomicStore8u(m) => atomic!(writer, I64_ATOMIC_STORE8U, m),
-			I64AtomicStore16u(m) => atomic!(writer, I64_ATOMIC_STORE16U, m),
-			I64AtomicStore32u(m) => atomic!(writer, I64_ATOMIC_STORE32U, m),
 
-			I32AtomicRmwAdd(m) => atomic!(writer, I32_ATOMIC_RMW_ADD, m),
-			I64AtomicRmwAdd(m) => atomic!(writer, I64_ATOMIC_RMW_ADD, m),
-			I32AtomicRmwAdd8u(m) => atomic!(writer, I32_ATOMIC_RMW_ADD8U, m),
-			I32AtomicRmwAdd16u(m) => atomic!(writer, I32_ATOMIC_RMW_ADD16U, m),
-			I64AtomicRmwAdd8u(m) => atomic!(writer, I64_ATOMIC_RMW_ADD8U, m),
-			I64AtomicRmwAdd16u(m) => atomic!(writer, I64_ATOMIC_RMW_ADD16U, m),
-			I64AtomicRmwAdd32u(m) => atomic!(writer, I64_ATOMIC_RMW_ADD32U, m),
 
-			I32AtomicRmwSub(m) => atomic!(writer, I32_ATOMIC_RMW_SUB, m),
-			I64AtomicRmwSub(m) => atomic!(writer, I64_ATOMIC_RMW_SUB, m),
-			I32AtomicRmwSub8u(m) => atomic!(writer, I32_ATOMIC_RMW_SUB8U, m),
-			I32AtomicRmwSub16u(m) => atomic!(writer, I32_ATOMIC_RMW_SUB16U, m),
-			I64AtomicRmwSub8u(m) => atomic!(writer, I64_ATOMIC_RMW_SUB8U, m),
-			I64AtomicRmwSub16u(m) => atomic!(writer, I64_ATOMIC_RMW_SUB16U, m),
-			I64AtomicRmwSub32u(m) => atomic!(writer, I64_ATOMIC_RMW_SUB32U, m),
 
-			I32AtomicRmwAnd(m) => atomic!(writer, I32_ATOMIC_RMW_AND, m),
-			I64AtomicRmwAnd(m) => atomic!(writer, I64_ATOMIC_RMW_AND, m),
-			I32AtomicRmwAnd8u(m) => atomic!(writer, I32_ATOMIC_RMW_AND8U, m),
-			I32AtomicRmwAnd16u(m) => atomic!(writer, I32_ATOMIC_RMW_AND16U, m),
-			I64AtomicRmwAnd8u(m) => atomic!(writer, I64_ATOMIC_RMW_AND8U, m),
-			I64AtomicRmwAnd16u(m) => atomic!(writer, I64_ATOMIC_RMW_AND16U, m),
-			I64AtomicRmwAnd32u(m) => atomic!(writer, I64_ATOMIC_RMW_AND32U, m),
 
-			I32AtomicRmwOr(m) => atomic!(writer, I32_ATOMIC_RMW_OR, m),
-			I64AtomicRmwOr(m) => atomic!(writer, I64_ATOMIC_RMW_OR, m),
-			I32AtomicRmwOr8u(m) => atomic!(writer, I32_ATOMIC_RMW_OR8U, m),
-			I32AtomicRmwOr16u(m) => atomic!(writer, I32_ATOMIC_RMW_OR16U, m),
-			I64AtomicRmwOr8u(m) => atomic!(writer, I64_ATOMIC_RMW_OR8U, m),
-			I64AtomicRmwOr16u(m) => atomic!(writer, I64_ATOMIC_RMW_OR16U, m),
-			I64AtomicRmwOr32u(m) => atomic!(writer, I64_ATOMIC_RMW_OR32U, m),
 
-			I32AtomicRmwXor(m) => atomic!(writer, I32_ATOMIC_RMW_XOR, m),
-			I64AtomicRmwXor(m) => atomic!(writer, I64_ATOMIC_RMW_XOR, m),
-			I32AtomicRmwXor8u(m) => atomic!(writer, I32_ATOMIC_RMW_XOR8U, m),
-			I32AtomicRmwXor16u(m) => atomic!(writer, I32_ATOMIC_RMW_XOR16U, m),
-			I64AtomicRmwXor8u(m) => atomic!(writer, I64_ATOMIC_RMW_XOR8U, m),
-			I64AtomicRmwXor16u(m) => atomic!(writer, I64_ATOMIC_RMW_XOR16U, m),
-			I64AtomicRmwXor32u(m) => atomic!(writer, I64_ATOMIC_RMW_XOR32U, m),
 
-			I32AtomicRmwXchg(m) => atomic!(writer, I32_ATOMIC_RMW_XCHG, m),
-			I64AtomicRmwXchg(m) => atomic!(writer, I64_ATOMIC_RMW_XCHG, m),
-			I32AtomicRmwXchg8u(m) => atomic!(writer, I32_ATOMIC_RMW_XCHG8U, m),
-			I32AtomicRmwXchg16u(m) => atomic!(writer, I32_ATOMIC_RMW_XCHG16U, m),
-			I64AtomicRmwXchg8u(m) => atomic!(writer, I64_ATOMIC_RMW_XCHG8U, m),
-			I64AtomicRmwXchg16u(m) => atomic!(writer, I64_ATOMIC_RMW_XCHG16U, m),
-			I64AtomicRmwXchg32u(m) => atomic!(writer, I64_ATOMIC_RMW_XCHG32U, m),
 
-			I32AtomicRmwCmpxchg(m) => atomic!(writer, I32_ATOMIC_RMW_CMPXCHG, m),
-			I64AtomicRmwCmpxchg(m) => atomic!(writer, I64_ATOMIC_RMW_CMPXCHG, m),
-			I32AtomicRmwCmpxchg8u(m) => atomic!(writer, I32_ATOMIC_RMW_CMPXCHG8U, m),
-			I32AtomicRmwCmpxchg16u(m) => atomic!(writer, I32_ATOMIC_RMW_CMPXCHG16U, m),
-			I64AtomicRmwCmpxchg8u(m) => atomic!(writer, I64_ATOMIC_RMW_CMPXCHG8U, m),
-			I64AtomicRmwCmpxchg16u(m) => atomic!(writer, I64_ATOMIC_RMW_CMPXCHG16U, m),
-			I64AtomicRmwCmpxchg32u(m) => atomic!(writer, I64_ATOMIC_RMW_CMPXCHG32U, m),
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "simd")]
 impl Serialize for SimdInstruction {
 	type Error = Error;
 
-	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> {
-		use self::{opcodes::simd::*, SimdInstruction::*};
+	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> { unreachable!() 
 
-		match self {
-			V128Const(ref c) => simd!(writer, V128_CONST, writer.write(&c[..])?),
-			V128Load(m) => simd!(writer, V128_LOAD, MemArg::serialize(m, writer)?),
-			V128Store(m) => simd!(writer, V128_STORE, MemArg::serialize(m, writer)?),
-			I8x16Splat => simd!(writer, I8X16_SPLAT, {}),
-			I16x8Splat => simd!(writer, I16X8_SPLAT, {}),
-			I32x4Splat => simd!(writer, I32X4_SPLAT, {}),
-			I64x2Splat => simd!(writer, I64X2_SPLAT, {}),
-			F32x4Splat => simd!(writer, F32X4_SPLAT, {}),
-			F64x2Splat => simd!(writer, F64X2_SPLAT, {}),
-			I8x16ExtractLaneS(i) => simd!(writer, I8X16_EXTRACT_LANE_S, writer.write(&[i])?),
-			I8x16ExtractLaneU(i) => simd!(writer, I8X16_EXTRACT_LANE_U, writer.write(&[i])?),
-			I16x8ExtractLaneS(i) => simd!(writer, I16X8_EXTRACT_LANE_S, writer.write(&[i])?),
-			I16x8ExtractLaneU(i) => simd!(writer, I16X8_EXTRACT_LANE_U, writer.write(&[i])?),
-			I32x4ExtractLane(i) => simd!(writer, I32X4_EXTRACT_LANE, writer.write(&[i])?),
-			I64x2ExtractLane(i) => simd!(writer, I64X2_EXTRACT_LANE, writer.write(&[i])?),
-			F32x4ExtractLane(i) => simd!(writer, F32X4_EXTRACT_LANE, writer.write(&[i])?),
-			F64x2ExtractLane(i) => simd!(writer, F64X2_EXTRACT_LANE, writer.write(&[i])?),
-			I8x16ReplaceLane(i) => simd!(writer, I8X16_REPLACE_LANE, writer.write(&[i])?),
-			I16x8ReplaceLane(i) => simd!(writer, I16X8_REPLACE_LANE, writer.write(&[i])?),
-			I32x4ReplaceLane(i) => simd!(writer, I32X4_REPLACE_LANE, writer.write(&[i])?),
-			I64x2ReplaceLane(i) => simd!(writer, I64X2_REPLACE_LANE, writer.write(&[i])?),
-			F32x4ReplaceLane(i) => simd!(writer, F32X4_REPLACE_LANE, writer.write(&[i])?),
-			F64x2ReplaceLane(i) => simd!(writer, F64X2_REPLACE_LANE, writer.write(&[i])?),
-			V8x16Shuffle(ref i) => simd!(writer, V8X16_SHUFFLE, writer.write(&i[..])?),
-			I8x16Add => simd!(writer, I8X16_ADD, {}),
-			I16x8Add => simd!(writer, I16X8_ADD, {}),
-			I32x4Add => simd!(writer, I32X4_ADD, {}),
-			I64x2Add => simd!(writer, I64X2_ADD, {}),
-			I8x16Sub => simd!(writer, I8X16_SUB, {}),
-			I16x8Sub => simd!(writer, I16X8_SUB, {}),
-			I32x4Sub => simd!(writer, I32X4_SUB, {}),
-			I64x2Sub => simd!(writer, I64X2_SUB, {}),
-			I8x16Mul => simd!(writer, I8X16_MUL, {}),
-			I16x8Mul => simd!(writer, I16X8_MUL, {}),
-			I32x4Mul => simd!(writer, I32X4_MUL, {}),
-			// I64x2Mul => simd!(writer, I64X2_MUL, {}),
-			I8x16Neg => simd!(writer, I8X16_NEG, {}),
-			I16x8Neg => simd!(writer, I16X8_NEG, {}),
-			I32x4Neg => simd!(writer, I32X4_NEG, {}),
-			I64x2Neg => simd!(writer, I64X2_NEG, {}),
-			I8x16AddSaturateS => simd!(writer, I8X16_ADD_SATURATE_S, {}),
-			I8x16AddSaturateU => simd!(writer, I8X16_ADD_SATURATE_U, {}),
-			I16x8AddSaturateS => simd!(writer, I16X8_ADD_SATURATE_S, {}),
-			I16x8AddSaturateU => simd!(writer, I16X8_ADD_SATURATE_U, {}),
-			I8x16SubSaturateS => simd!(writer, I8X16_SUB_SATURATE_S, {}),
-			I8x16SubSaturateU => simd!(writer, I8X16_SUB_SATURATE_U, {}),
-			I16x8SubSaturateS => simd!(writer, I16X8_SUB_SATURATE_S, {}),
-			I16x8SubSaturateU => simd!(writer, I16X8_SUB_SATURATE_U, {}),
-			I8x16Shl => simd!(writer, I8X16_SHL, {}),
-			I16x8Shl => simd!(writer, I16X8_SHL, {}),
-			I32x4Shl => simd!(writer, I32X4_SHL, {}),
-			I64x2Shl => simd!(writer, I64X2_SHL, {}),
-			I8x16ShrS => simd!(writer, I8X16_SHR_S, {}),
-			I8x16ShrU => simd!(writer, I8X16_SHR_U, {}),
-			I16x8ShrS => simd!(writer, I16X8_SHR_S, {}),
-			I16x8ShrU => simd!(writer, I16X8_SHR_U, {}),
-			I32x4ShrU => simd!(writer, I32X4_SHR_U, {}),
-			I32x4ShrS => simd!(writer, I32X4_SHR_S, {}),
-			I64x2ShrU => simd!(writer, I64X2_SHR_U, {}),
-			I64x2ShrS => simd!(writer, I64X2_SHR_S, {}),
-			V128And => simd!(writer, V128_AND, {}),
-			V128Or => simd!(writer, V128_OR, {}),
-			V128Xor => simd!(writer, V128_XOR, {}),
-			V128Not => simd!(writer, V128_NOT, {}),
-			V128Bitselect => simd!(writer, V128_BITSELECT, {}),
-			I8x16AnyTrue => simd!(writer, I8X16_ANY_TRUE, {}),
-			I16x8AnyTrue => simd!(writer, I16X8_ANY_TRUE, {}),
-			I32x4AnyTrue => simd!(writer, I32X4_ANY_TRUE, {}),
-			I64x2AnyTrue => simd!(writer, I64X2_ANY_TRUE, {}),
-			I8x16AllTrue => simd!(writer, I8X16_ALL_TRUE, {}),
-			I16x8AllTrue => simd!(writer, I16X8_ALL_TRUE, {}),
-			I32x4AllTrue => simd!(writer, I32X4_ALL_TRUE, {}),
-			I64x2AllTrue => simd!(writer, I64X2_ALL_TRUE, {}),
-			I8x16Eq => simd!(writer, I8X16_EQ, {}),
-			I16x8Eq => simd!(writer, I16X8_EQ, {}),
-			I32x4Eq => simd!(writer, I32X4_EQ, {}),
-			// I64x2Eq => simd!(writer, I64X2_EQ, {}),
-			F32x4Eq => simd!(writer, F32X4_EQ, {}),
-			F64x2Eq => simd!(writer, F64X2_EQ, {}),
-			I8x16Ne => simd!(writer, I8X16_NE, {}),
-			I16x8Ne => simd!(writer, I16X8_NE, {}),
-			I32x4Ne => simd!(writer, I32X4_NE, {}),
-			// I64x2Ne => simd!(writer, I64X2_NE, {}),
-			F32x4Ne => simd!(writer, F32X4_NE, {}),
-			F64x2Ne => simd!(writer, F64X2_NE, {}),
-			I8x16LtS => simd!(writer, I8X16_LT_S, {}),
-			I8x16LtU => simd!(writer, I8X16_LT_U, {}),
-			I16x8LtS => simd!(writer, I16X8_LT_S, {}),
-			I16x8LtU => simd!(writer, I16X8_LT_U, {}),
-			I32x4LtS => simd!(writer, I32X4_LT_S, {}),
-			I32x4LtU => simd!(writer, I32X4_LT_U, {}),
-			// I64x2LtS => simd!(writer, I64X2_LT_S, {}),
-			// I64x2LtU => simd!(writer, I64X2_LT_U, {}),
-			F32x4Lt => simd!(writer, F32X4_LT, {}),
-			F64x2Lt => simd!(writer, F64X2_LT, {}),
-			I8x16LeS => simd!(writer, I8X16_LE_S, {}),
-			I8x16LeU => simd!(writer, I8X16_LE_U, {}),
-			I16x8LeS => simd!(writer, I16X8_LE_S, {}),
-			I16x8LeU => simd!(writer, I16X8_LE_U, {}),
-			I32x4LeS => simd!(writer, I32X4_LE_S, {}),
-			I32x4LeU => simd!(writer, I32X4_LE_U, {}),
-			// I64x2LeS => simd!(writer, I64X2_LE_S, {}),
-			// I64x2LeU => simd!(writer, I64X2_LE_U, {}),
-			F32x4Le => simd!(writer, F32X4_LE, {}),
-			F64x2Le => simd!(writer, F64X2_LE, {}),
-			I8x16GtS => simd!(writer, I8X16_GT_S, {}),
-			I8x16GtU => simd!(writer, I8X16_GT_U, {}),
-			I16x8GtS => simd!(writer, I16X8_GT_S, {}),
-			I16x8GtU => simd!(writer, I16X8_GT_U, {}),
-			I32x4GtS => simd!(writer, I32X4_GT_S, {}),
-			I32x4GtU => simd!(writer, I32X4_GT_U, {}),
-			// I64x2GtS => simd!(writer, I64X2_GT_S, {}),
-			// I64x2GtU => simd!(writer, I64X2_GT_U, {}),
-			F32x4Gt => simd!(writer, F32X4_GT, {}),
-			F64x2Gt => simd!(writer, F64X2_GT, {}),
-			I8x16GeS => simd!(writer, I8X16_GE_S, {}),
-			I8x16GeU => simd!(writer, I8X16_GE_U, {}),
-			I16x8GeS => simd!(writer, I16X8_GE_S, {}),
-			I16x8GeU => simd!(writer, I16X8_GE_U, {}),
-			I32x4GeS => simd!(writer, I32X4_GE_S, {}),
-			I32x4GeU => simd!(writer, I32X4_GE_U, {}),
-			// I64x2GeS => simd!(writer, I64X2_GE_S, {}),
-			// I64x2GeU => simd!(writer, I64X2_GE_U, {}),
-			F32x4Ge => simd!(writer, F32X4_GE, {}),
-			F64x2Ge => simd!(writer, F64X2_GE, {}),
-			F32x4Neg => simd!(writer, F32X4_NEG, {}),
-			F64x2Neg => simd!(writer, F64X2_NEG, {}),
-			F32x4Abs => simd!(writer, F32X4_ABS, {}),
-			F64x2Abs => simd!(writer, F64X2_ABS, {}),
-			F32x4Min => simd!(writer, F32X4_MIN, {}),
-			F64x2Min => simd!(writer, F64X2_MIN, {}),
-			F32x4Max => simd!(writer, F32X4_MAX, {}),
-			F64x2Max => simd!(writer, F64X2_MAX, {}),
-			F32x4Add => simd!(writer, F32X4_ADD, {}),
-			F64x2Add => simd!(writer, F64X2_ADD, {}),
-			F32x4Sub => simd!(writer, F32X4_SUB, {}),
-			F64x2Sub => simd!(writer, F64X2_SUB, {}),
-			F32x4Div => simd!(writer, F32X4_DIV, {}),
-			F64x2Div => simd!(writer, F64X2_DIV, {}),
-			F32x4Mul => simd!(writer, F32X4_MUL, {}),
-			F64x2Mul => simd!(writer, F64X2_MUL, {}),
-			F32x4Sqrt => simd!(writer, F32X4_SQRT, {}),
-			F64x2Sqrt => simd!(writer, F64X2_SQRT, {}),
-			F32x4ConvertSI32x4 => simd!(writer, F32X4_CONVERT_S_I32X4, {}),
-			F32x4ConvertUI32x4 => simd!(writer, F32X4_CONVERT_U_I32X4, {}),
-			F64x2ConvertSI64x2 => simd!(writer, F64X2_CONVERT_S_I64X2, {}),
-			F64x2ConvertUI64x2 => simd!(writer, F64X2_CONVERT_U_I64X2, {}),
-			I32x4TruncSF32x4Sat => simd!(writer, I32X4_TRUNC_S_F32X4_SAT, {}),
-			I32x4TruncUF32x4Sat => simd!(writer, I32X4_TRUNC_U_F32X4_SAT, {}),
-			I64x2TruncSF64x2Sat => simd!(writer, I64X2_TRUNC_S_F64X2_SAT, {}),
-			I64x2TruncUF64x2Sat => simd!(writer, I64X2_TRUNC_U_F64X2_SAT, {}),
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "bulk")]
 impl Serialize for BulkInstruction {
 	type Error = Error;
 
-	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> {
-		use self::{opcodes::bulk::*, BulkInstruction::*};
+	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> { unreachable!() 
 
-		match self {
-			MemoryInit(seg) => bulk!(writer, MEMORY_INIT, {
-				Uint8::from(0).serialize(writer)?;
-				VarUint32::from(seg).serialize(writer)?;
-			}),
-			MemoryDrop(seg) => bulk!(writer, MEMORY_DROP, VarUint32::from(seg).serialize(writer)?),
-			MemoryFill => bulk!(writer, MEMORY_FILL, Uint8::from(0).serialize(writer)?),
-			MemoryCopy => bulk!(writer, MEMORY_COPY, Uint8::from(0).serialize(writer)?),
-			TableInit(seg) => bulk!(writer, TABLE_INIT, {
-				Uint8::from(0).serialize(writer)?;
-				VarUint32::from(seg).serialize(writer)?;
-			}),
-			TableDrop(seg) => bulk!(writer, TABLE_DROP, VarUint32::from(seg).serialize(writer)?),
-			TableCopy => bulk!(writer, TABLE_COPY, Uint8::from(0).serialize(writer)?),
-		}
 
-		Ok(())
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(any(feature = "simd", feature = "atomics"))]
 impl Serialize for MemArg {
 	type Error = Error;
 
-	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> {
-		Uint8::from(self.align).serialize(writer)?;
-		VarUint32::from(self.offset).serialize(writer)?;
-		Ok(())
-	}
+	fn serialize<W: io::Write>(self, writer: &mut W) -> Result<(), Self::Error> { unreachable!() 
+
+
+
+}
 }
 
 macro_rules! fmt_op {
@@ -2370,535 +2370,535 @@ macro_rules! fmt_op {
 }
 
 impl fmt::Display for Instruction {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		use self::Instruction::*;
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-		match *self {
-			Unreachable => fmt_op!(f, "unreachable"),
-			Nop => fmt_op!(f, "nop"),
-			Block(BlockType::NoResult) => fmt_op!(f, "block"),
-			Block(BlockType::Value(value_type)) => fmt_op!(f, "block", value_type),
-			#[cfg(feature = "multi_value")]
-			Block(BlockType::TypeIndex(idx)) => write!(f, "block type_idx={}", idx),
-			Loop(BlockType::NoResult) => fmt_op!(f, "loop"),
-			Loop(BlockType::Value(value_type)) => fmt_op!(f, "loop", value_type),
-			#[cfg(feature = "multi_value")]
-			Loop(BlockType::TypeIndex(idx)) => write!(f, "loop type_idx={}", idx),
-			If(BlockType::NoResult) => fmt_op!(f, "if"),
-			If(BlockType::Value(value_type)) => fmt_op!(f, "if", value_type),
-			#[cfg(feature = "multi_value")]
-			If(BlockType::TypeIndex(idx)) => write!(f, "if type_idx={}", idx),
-			Else => fmt_op!(f, "else"),
-			End => fmt_op!(f, "end"),
-			Br(idx) => fmt_op!(f, "br", idx),
-			BrIf(idx) => fmt_op!(f, "br_if", idx),
-			BrTable(ref table) => fmt_op!(f, "br_table", table.default),
-			Return => fmt_op!(f, "return"),
-			Call(index) => fmt_op!(f, "call", index),
-			CallIndirect(index, _) => fmt_op!(f, "call_indirect", index),
-			Drop => fmt_op!(f, "drop"),
-			Select => fmt_op!(f, "select"),
-			GetLocal(index) => fmt_op!(f, "get_local", index),
-			SetLocal(index) => fmt_op!(f, "set_local", index),
-			TeeLocal(index) => fmt_op!(f, "tee_local", index),
-			GetGlobal(index) => fmt_op!(f, "get_global", index),
-			SetGlobal(index) => fmt_op!(f, "set_global", index),
 
-			I32Load(_, 0) => write!(f, "i32.load"),
-			I32Load(_, offset) => write!(f, "i32.load offset={}", offset),
 
-			I64Load(_, 0) => write!(f, "i64.load"),
-			I64Load(_, offset) => write!(f, "i64.load offset={}", offset),
 
-			F32Load(_, 0) => write!(f, "f32.load"),
-			F32Load(_, offset) => write!(f, "f32.load offset={}", offset),
 
-			F64Load(_, 0) => write!(f, "f64.load"),
-			F64Load(_, offset) => write!(f, "f64.load offset={}", offset),
 
-			I32Load8S(_, 0) => write!(f, "i32.load8_s"),
-			I32Load8S(_, offset) => write!(f, "i32.load8_s offset={}", offset),
 
-			I32Load8U(_, 0) => write!(f, "i32.load8_u"),
-			I32Load8U(_, offset) => write!(f, "i32.load8_u offset={}", offset),
 
-			I32Load16S(_, 0) => write!(f, "i32.load16_s"),
-			I32Load16S(_, offset) => write!(f, "i32.load16_s offset={}", offset),
 
-			I32Load16U(_, 0) => write!(f, "i32.load16_u"),
-			I32Load16U(_, offset) => write!(f, "i32.load16_u offset={}", offset),
 
-			I64Load8S(_, 0) => write!(f, "i64.load8_s"),
-			I64Load8S(_, offset) => write!(f, "i64.load8_s offset={}", offset),
 
-			I64Load8U(_, 0) => write!(f, "i64.load8_u"),
-			I64Load8U(_, offset) => write!(f, "i64.load8_u offset={}", offset),
 
-			I64Load16S(_, 0) => write!(f, "i64.load16_s"),
-			I64Load16S(_, offset) => write!(f, "i64.load16_s offset={}", offset),
 
-			I64Load16U(_, 0) => write!(f, "i64.load16_u"),
-			I64Load16U(_, offset) => write!(f, "i64.load16_u offset={}", offset),
 
-			I64Load32S(_, 0) => write!(f, "i64.load32_s"),
-			I64Load32S(_, offset) => write!(f, "i64.load32_s offset={}", offset),
 
-			I64Load32U(_, 0) => write!(f, "i64.load32_u"),
-			I64Load32U(_, offset) => write!(f, "i64.load32_u offset={}", offset),
 
-			I32Store(_, 0) => write!(f, "i32.store"),
-			I32Store(_, offset) => write!(f, "i32.store offset={}", offset),
 
-			I64Store(_, 0) => write!(f, "i64.store"),
-			I64Store(_, offset) => write!(f, "i64.store offset={}", offset),
 
-			F32Store(_, 0) => write!(f, "f32.store"),
-			F32Store(_, offset) => write!(f, "f32.store offset={}", offset),
 
-			F64Store(_, 0) => write!(f, "f64.store"),
-			F64Store(_, offset) => write!(f, "f64.store offset={}", offset),
 
-			I32Store8(_, 0) => write!(f, "i32.store8"),
-			I32Store8(_, offset) => write!(f, "i32.store8 offset={}", offset),
 
-			I32Store16(_, 0) => write!(f, "i32.store16"),
-			I32Store16(_, offset) => write!(f, "i32.store16 offset={}", offset),
 
-			I64Store8(_, 0) => write!(f, "i64.store8"),
-			I64Store8(_, offset) => write!(f, "i64.store8 offset={}", offset),
 
-			I64Store16(_, 0) => write!(f, "i64.store16"),
-			I64Store16(_, offset) => write!(f, "i64.store16 offset={}", offset),
 
-			I64Store32(_, 0) => write!(f, "i64.store32"),
-			I64Store32(_, offset) => write!(f, "i64.store32 offset={}", offset),
 
-			CurrentMemory(_) => fmt_op!(f, "current_memory"),
-			GrowMemory(_) => fmt_op!(f, "grow_memory"),
 
-			I32Const(def) => fmt_op!(f, "i32.const", def),
-			I64Const(def) => fmt_op!(f, "i64.const", def),
-			F32Const(def) => fmt_op!(f, "f32.const", def),
-			F64Const(def) => fmt_op!(f, "f64.const", def),
 
-			I32Eq => write!(f, "i32.eq"),
-			I32Eqz => write!(f, "i32.eqz"),
-			I32Ne => write!(f, "i32.ne"),
-			I32LtS => write!(f, "i32.lt_s"),
-			I32LtU => write!(f, "i32.lt_u"),
-			I32GtS => write!(f, "i32.gt_s"),
-			I32GtU => write!(f, "i32.gt_u"),
-			I32LeS => write!(f, "i32.le_s"),
-			I32LeU => write!(f, "i32.le_u"),
-			I32GeS => write!(f, "i32.ge_s"),
-			I32GeU => write!(f, "i32.ge_u"),
 
-			I64Eq => write!(f, "i64.eq"),
-			I64Eqz => write!(f, "i64.eqz"),
-			I64Ne => write!(f, "i64.ne"),
-			I64LtS => write!(f, "i64.lt_s"),
-			I64LtU => write!(f, "i64.lt_u"),
-			I64GtS => write!(f, "i64.gt_s"),
-			I64GtU => write!(f, "i64.gt_u"),
-			I64LeS => write!(f, "i64.le_s"),
-			I64LeU => write!(f, "i64.le_u"),
-			I64GeS => write!(f, "i64.ge_s"),
-			I64GeU => write!(f, "i64.ge_u"),
 
-			F32Eq => write!(f, "f32.eq"),
-			F32Ne => write!(f, "f32.ne"),
-			F32Lt => write!(f, "f32.lt"),
-			F32Gt => write!(f, "f32.gt"),
-			F32Le => write!(f, "f32.le"),
-			F32Ge => write!(f, "f32.ge"),
 
-			F64Eq => write!(f, "f64.eq"),
-			F64Ne => write!(f, "f64.ne"),
-			F64Lt => write!(f, "f64.lt"),
-			F64Gt => write!(f, "f64.gt"),
-			F64Le => write!(f, "f64.le"),
-			F64Ge => write!(f, "f64.ge"),
 
-			I32Clz => write!(f, "i32.clz"),
-			I32Ctz => write!(f, "i32.ctz"),
-			I32Popcnt => write!(f, "i32.popcnt"),
-			I32Add => write!(f, "i32.add"),
-			I32Sub => write!(f, "i32.sub"),
-			I32Mul => write!(f, "i32.mul"),
-			I32DivS => write!(f, "i32.div_s"),
-			I32DivU => write!(f, "i32.div_u"),
-			I32RemS => write!(f, "i32.rem_s"),
-			I32RemU => write!(f, "i32.rem_u"),
-			I32And => write!(f, "i32.and"),
-			I32Or => write!(f, "i32.or"),
-			I32Xor => write!(f, "i32.xor"),
-			I32Shl => write!(f, "i32.shl"),
-			I32ShrS => write!(f, "i32.shr_s"),
-			I32ShrU => write!(f, "i32.shr_u"),
-			I32Rotl => write!(f, "i32.rotl"),
-			I32Rotr => write!(f, "i32.rotr"),
 
-			I64Clz => write!(f, "i64.clz"),
-			I64Ctz => write!(f, "i64.ctz"),
-			I64Popcnt => write!(f, "i64.popcnt"),
-			I64Add => write!(f, "i64.add"),
-			I64Sub => write!(f, "i64.sub"),
-			I64Mul => write!(f, "i64.mul"),
-			I64DivS => write!(f, "i64.div_s"),
-			I64DivU => write!(f, "i64.div_u"),
-			I64RemS => write!(f, "i64.rem_s"),
-			I64RemU => write!(f, "i64.rem_u"),
-			I64And => write!(f, "i64.and"),
-			I64Or => write!(f, "i64.or"),
-			I64Xor => write!(f, "i64.xor"),
-			I64Shl => write!(f, "i64.shl"),
-			I64ShrS => write!(f, "i64.shr_s"),
-			I64ShrU => write!(f, "i64.shr_u"),
-			I64Rotl => write!(f, "i64.rotl"),
-			I64Rotr => write!(f, "i64.rotr"),
 
-			F32Abs => write!(f, "f32.abs"),
-			F32Neg => write!(f, "f32.neg"),
-			F32Ceil => write!(f, "f32.ceil"),
-			F32Floor => write!(f, "f32.floor"),
-			F32Trunc => write!(f, "f32.trunc"),
-			F32Nearest => write!(f, "f32.nearest"),
-			F32Sqrt => write!(f, "f32.sqrt"),
-			F32Add => write!(f, "f32.add"),
-			F32Sub => write!(f, "f32.sub"),
-			F32Mul => write!(f, "f32.mul"),
-			F32Div => write!(f, "f32.div"),
-			F32Min => write!(f, "f32.min"),
-			F32Max => write!(f, "f32.max"),
-			F32Copysign => write!(f, "f32.copysign"),
 
-			F64Abs => write!(f, "f64.abs"),
-			F64Neg => write!(f, "f64.neg"),
-			F64Ceil => write!(f, "f64.ceil"),
-			F64Floor => write!(f, "f64.floor"),
-			F64Trunc => write!(f, "f64.trunc"),
-			F64Nearest => write!(f, "f64.nearest"),
-			F64Sqrt => write!(f, "f64.sqrt"),
-			F64Add => write!(f, "f64.add"),
-			F64Sub => write!(f, "f64.sub"),
-			F64Mul => write!(f, "f64.mul"),
-			F64Div => write!(f, "f64.div"),
-			F64Min => write!(f, "f64.min"),
-			F64Max => write!(f, "f64.max"),
-			F64Copysign => write!(f, "f64.copysign"),
 
-			I32WrapI64 => write!(f, "i32.wrap/i64"),
-			I32TruncSF32 => write!(f, "i32.trunc_s/f32"),
-			I32TruncUF32 => write!(f, "i32.trunc_u/f32"),
-			I32TruncSF64 => write!(f, "i32.trunc_s/f64"),
-			I32TruncUF64 => write!(f, "i32.trunc_u/f64"),
 
-			I64ExtendSI32 => write!(f, "i64.extend_s/i32"),
-			I64ExtendUI32 => write!(f, "i64.extend_u/i32"),
 
-			I64TruncSF32 => write!(f, "i64.trunc_s/f32"),
-			I64TruncUF32 => write!(f, "i64.trunc_u/f32"),
-			I64TruncSF64 => write!(f, "i64.trunc_s/f64"),
-			I64TruncUF64 => write!(f, "i64.trunc_u/f64"),
 
-			F32ConvertSI32 => write!(f, "f32.convert_s/i32"),
-			F32ConvertUI32 => write!(f, "f32.convert_u/i32"),
-			F32ConvertSI64 => write!(f, "f32.convert_s/i64"),
-			F32ConvertUI64 => write!(f, "f32.convert_u/i64"),
-			F32DemoteF64 => write!(f, "f32.demote/f64"),
 
-			F64ConvertSI32 => write!(f, "f64.convert_s/i32"),
-			F64ConvertUI32 => write!(f, "f64.convert_u/i32"),
-			F64ConvertSI64 => write!(f, "f64.convert_s/i64"),
-			F64ConvertUI64 => write!(f, "f64.convert_u/i64"),
-			F64PromoteF32 => write!(f, "f64.promote/f32"),
 
-			I32ReinterpretF32 => write!(f, "i32.reinterpret/f32"),
-			I64ReinterpretF64 => write!(f, "i64.reinterpret/f64"),
-			F32ReinterpretI32 => write!(f, "f32.reinterpret/i32"),
-			F64ReinterpretI64 => write!(f, "f64.reinterpret/i64"),
 
-			#[cfg(feature = "sign_ext")]
-			SignExt(ref i) => match i {
-				SignExtInstruction::I32Extend8S => write!(f, "i32.extend8_s"),
-				SignExtInstruction::I32Extend16S => write!(f, "i32.extend16_s"),
-				SignExtInstruction::I64Extend8S => write!(f, "i64.extend8_s"),
-				SignExtInstruction::I64Extend16S => write!(f, "i64.extend16_s"),
-				SignExtInstruction::I64Extend32S => write!(f, "i64.extend32_s"),
-			},
 
-			#[cfg(feature = "atomics")]
-			Atomics(ref i) => i.fmt(f),
 
-			#[cfg(feature = "simd")]
-			Simd(ref i) => i.fmt(f),
 
-			#[cfg(feature = "bulk")]
-			Bulk(ref i) => i.fmt(f),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "atomics")]
 impl fmt::Display for AtomicsInstruction {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		use self::AtomicsInstruction::*;
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-		match *self {
-			AtomicWake(_) => write!(f, "atomic.wake"),
-			I32AtomicWait(_) => write!(f, "i32.atomic.wait"),
-			I64AtomicWait(_) => write!(f, "i64.atomic.wait"),
 
-			I32AtomicLoad(_) => write!(f, "i32.atomic.load"),
-			I64AtomicLoad(_) => write!(f, "i64.atomic.load"),
-			I32AtomicLoad8u(_) => write!(f, "i32.atomic.load8_u"),
-			I32AtomicLoad16u(_) => write!(f, "i32.atomic.load16_u"),
-			I64AtomicLoad8u(_) => write!(f, "i64.atomic.load8_u"),
-			I64AtomicLoad16u(_) => write!(f, "i64.atomic.load16_u"),
-			I64AtomicLoad32u(_) => write!(f, "i64.atomic.load32_u"),
-			I32AtomicStore(_) => write!(f, "i32.atomic.store"),
-			I64AtomicStore(_) => write!(f, "i64.atomic.store"),
-			I32AtomicStore8u(_) => write!(f, "i32.atomic.store8_u"),
-			I32AtomicStore16u(_) => write!(f, "i32.atomic.store16_u"),
-			I64AtomicStore8u(_) => write!(f, "i64.atomic.store8_u"),
-			I64AtomicStore16u(_) => write!(f, "i64.atomic.store16_u"),
-			I64AtomicStore32u(_) => write!(f, "i64.atomic.store32_u"),
 
-			I32AtomicRmwAdd(_) => write!(f, "i32.atomic.rmw.add"),
-			I64AtomicRmwAdd(_) => write!(f, "i64.atomic.rmw.add"),
-			I32AtomicRmwAdd8u(_) => write!(f, "i32.atomic.rmw8_u.add"),
-			I32AtomicRmwAdd16u(_) => write!(f, "i32.atomic.rmw16_u.add"),
-			I64AtomicRmwAdd8u(_) => write!(f, "i64.atomic.rmw8_u.add"),
-			I64AtomicRmwAdd16u(_) => write!(f, "i64.atomic.rmw16_u.add"),
-			I64AtomicRmwAdd32u(_) => write!(f, "i64.atomic.rmw32_u.add"),
 
-			I32AtomicRmwSub(_) => write!(f, "i32.atomic.rmw.sub"),
-			I64AtomicRmwSub(_) => write!(f, "i64.atomic.rmw.sub"),
-			I32AtomicRmwSub8u(_) => write!(f, "i32.atomic.rmw8_u.sub"),
-			I32AtomicRmwSub16u(_) => write!(f, "i32.atomic.rmw16_u.sub"),
-			I64AtomicRmwSub8u(_) => write!(f, "i64.atomic.rmw8_u.sub"),
-			I64AtomicRmwSub16u(_) => write!(f, "i64.atomic.rmw16_u.sub"),
-			I64AtomicRmwSub32u(_) => write!(f, "i64.atomic.rmw32_u.sub"),
 
-			I32AtomicRmwAnd(_) => write!(f, "i32.atomic.rmw.and"),
-			I64AtomicRmwAnd(_) => write!(f, "i64.atomic.rmw.and"),
-			I32AtomicRmwAnd8u(_) => write!(f, "i32.atomic.rmw8_u.and"),
-			I32AtomicRmwAnd16u(_) => write!(f, "i32.atomic.rmw16_u.and"),
-			I64AtomicRmwAnd8u(_) => write!(f, "i64.atomic.rmw8_u.and"),
-			I64AtomicRmwAnd16u(_) => write!(f, "i64.atomic.rmw16_u.and"),
-			I64AtomicRmwAnd32u(_) => write!(f, "i64.atomic.rmw32_u.and"),
 
-			I32AtomicRmwOr(_) => write!(f, "i32.atomic.rmw.or"),
-			I64AtomicRmwOr(_) => write!(f, "i64.atomic.rmw.or"),
-			I32AtomicRmwOr8u(_) => write!(f, "i32.atomic.rmw8_u.or"),
-			I32AtomicRmwOr16u(_) => write!(f, "i32.atomic.rmw16_u.or"),
-			I64AtomicRmwOr8u(_) => write!(f, "i64.atomic.rmw8_u.or"),
-			I64AtomicRmwOr16u(_) => write!(f, "i64.atomic.rmw16_u.or"),
-			I64AtomicRmwOr32u(_) => write!(f, "i64.atomic.rmw32_u.or"),
 
-			I32AtomicRmwXor(_) => write!(f, "i32.atomic.rmw.xor"),
-			I64AtomicRmwXor(_) => write!(f, "i64.atomic.rmw.xor"),
-			I32AtomicRmwXor8u(_) => write!(f, "i32.atomic.rmw8_u.xor"),
-			I32AtomicRmwXor16u(_) => write!(f, "i32.atomic.rmw16_u.xor"),
-			I64AtomicRmwXor8u(_) => write!(f, "i64.atomic.rmw8_u.xor"),
-			I64AtomicRmwXor16u(_) => write!(f, "i64.atomic.rmw16_u.xor"),
-			I64AtomicRmwXor32u(_) => write!(f, "i64.atomic.rmw32_u.xor"),
 
-			I32AtomicRmwXchg(_) => write!(f, "i32.atomic.rmw.xchg"),
-			I64AtomicRmwXchg(_) => write!(f, "i64.atomic.rmw.xchg"),
-			I32AtomicRmwXchg8u(_) => write!(f, "i32.atomic.rmw8_u.xchg"),
-			I32AtomicRmwXchg16u(_) => write!(f, "i32.atomic.rmw16_u.xchg"),
-			I64AtomicRmwXchg8u(_) => write!(f, "i64.atomic.rmw8_u.xchg"),
-			I64AtomicRmwXchg16u(_) => write!(f, "i64.atomic.rmw16_u.xchg"),
-			I64AtomicRmwXchg32u(_) => write!(f, "i64.atomic.rmw32_u.xchg"),
 
-			I32AtomicRmwCmpxchg(_) => write!(f, "i32.atomic.rmw.cmpxchg"),
-			I64AtomicRmwCmpxchg(_) => write!(f, "i64.atomic.rmw.cmpxchg"),
-			I32AtomicRmwCmpxchg8u(_) => write!(f, "i32.atomic.rmw8_u.cmpxchg"),
-			I32AtomicRmwCmpxchg16u(_) => write!(f, "i32.atomic.rmw16_u.cmpxchg"),
-			I64AtomicRmwCmpxchg8u(_) => write!(f, "i64.atomic.rmw8_u.cmpxchg"),
-			I64AtomicRmwCmpxchg16u(_) => write!(f, "i64.atomic.rmw16_u.cmpxchg"),
-			I64AtomicRmwCmpxchg32u(_) => write!(f, "i64.atomic.rmw32_u.cmpxchg"),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "simd")]
 impl fmt::Display for SimdInstruction {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		use self::SimdInstruction::*;
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-		match *self {
-			V128Const(_) => write!(f, "v128.const"),
-			V128Load(_) => write!(f, "v128.load"),
-			V128Store(_) => write!(f, "v128.store"),
-			I8x16Splat => write!(f, "i8x16.splat"),
-			I16x8Splat => write!(f, "i16x8.splat"),
-			I32x4Splat => write!(f, "i32x4.splat"),
-			I64x2Splat => write!(f, "i64x2.splat"),
-			F32x4Splat => write!(f, "f32x4.splat"),
-			F64x2Splat => write!(f, "f64x2.splat"),
-			I8x16ExtractLaneS(_) => write!(f, "i8x16.extract_lane_s"),
-			I8x16ExtractLaneU(_) => write!(f, "i8x16.extract_lane_u"),
-			I16x8ExtractLaneS(_) => write!(f, "i16x8.extract_lane_s"),
-			I16x8ExtractLaneU(_) => write!(f, "i16x8.extract_lane_u"),
-			I32x4ExtractLane(_) => write!(f, "i32x4.extract_lane"),
-			I64x2ExtractLane(_) => write!(f, "i64x2.extract_lane"),
-			F32x4ExtractLane(_) => write!(f, "f32x4.extract_lane"),
-			F64x2ExtractLane(_) => write!(f, "f64x2.extract_lane"),
-			I8x16ReplaceLane(_) => write!(f, "i8x16.replace_lane"),
-			I16x8ReplaceLane(_) => write!(f, "i16x8.replace_lane"),
-			I32x4ReplaceLane(_) => write!(f, "i32x4.replace_lane"),
-			I64x2ReplaceLane(_) => write!(f, "i64x2.replace_lane"),
-			F32x4ReplaceLane(_) => write!(f, "f32x4.replace_lane"),
-			F64x2ReplaceLane(_) => write!(f, "f64x2.replace_lane"),
-			V8x16Shuffle(_) => write!(f, "v8x16.shuffle"),
-			I8x16Add => write!(f, "i8x16.add"),
-			I16x8Add => write!(f, "i16x8.add"),
-			I32x4Add => write!(f, "i32x4.add"),
-			I64x2Add => write!(f, "i64x2.add"),
-			I8x16Sub => write!(f, "i8x16.sub"),
-			I16x8Sub => write!(f, "i16x8.sub"),
-			I32x4Sub => write!(f, "i32x4.sub"),
-			I64x2Sub => write!(f, "i64x2.sub"),
-			I8x16Mul => write!(f, "i8x16.mul"),
-			I16x8Mul => write!(f, "i16x8.mul"),
-			I32x4Mul => write!(f, "i32x4.mul"),
-			// I64x2Mul => write!(f, "i64x2.mul"),
-			I8x16Neg => write!(f, "i8x16.neg"),
-			I16x8Neg => write!(f, "i16x8.neg"),
-			I32x4Neg => write!(f, "i32x4.neg"),
-			I64x2Neg => write!(f, "i64x2.neg"),
-			I8x16AddSaturateS => write!(f, "i8x16.add_saturate_s"),
-			I8x16AddSaturateU => write!(f, "i8x16.add_saturate_u"),
-			I16x8AddSaturateS => write!(f, "i16x8.add_saturate_S"),
-			I16x8AddSaturateU => write!(f, "i16x8.add_saturate_u"),
-			I8x16SubSaturateS => write!(f, "i8x16.sub_saturate_S"),
-			I8x16SubSaturateU => write!(f, "i8x16.sub_saturate_u"),
-			I16x8SubSaturateS => write!(f, "i16x8.sub_saturate_S"),
-			I16x8SubSaturateU => write!(f, "i16x8.sub_saturate_u"),
-			I8x16Shl => write!(f, "i8x16.shl"),
-			I16x8Shl => write!(f, "i16x8.shl"),
-			I32x4Shl => write!(f, "i32x4.shl"),
-			I64x2Shl => write!(f, "i64x2.shl"),
-			I8x16ShrS => write!(f, "i8x16.shr_s"),
-			I8x16ShrU => write!(f, "i8x16.shr_u"),
-			I16x8ShrS => write!(f, "i16x8.shr_s"),
-			I16x8ShrU => write!(f, "i16x8.shr_u"),
-			I32x4ShrS => write!(f, "i32x4.shr_s"),
-			I32x4ShrU => write!(f, "i32x4.shr_u"),
-			I64x2ShrS => write!(f, "i64x2.shr_s"),
-			I64x2ShrU => write!(f, "i64x2.shr_u"),
-			V128And => write!(f, "v128.and"),
-			V128Or => write!(f, "v128.or"),
-			V128Xor => write!(f, "v128.xor"),
-			V128Not => write!(f, "v128.not"),
-			V128Bitselect => write!(f, "v128.bitselect"),
-			I8x16AnyTrue => write!(f, "i8x16.any_true"),
-			I16x8AnyTrue => write!(f, "i16x8.any_true"),
-			I32x4AnyTrue => write!(f, "i32x4.any_true"),
-			I64x2AnyTrue => write!(f, "i64x2.any_true"),
-			I8x16AllTrue => write!(f, "i8x16.all_true"),
-			I16x8AllTrue => write!(f, "i16x8.all_true"),
-			I32x4AllTrue => write!(f, "i32x4.all_true"),
-			I64x2AllTrue => write!(f, "i64x2.all_true"),
-			I8x16Eq => write!(f, "i8x16.eq"),
-			I16x8Eq => write!(f, "i16x8.eq"),
-			I32x4Eq => write!(f, "i32x4.eq"),
-			// I64x2Eq => write!(f, "i64x2.eq"),
-			F32x4Eq => write!(f, "f32x4.eq"),
-			F64x2Eq => write!(f, "f64x2.eq"),
-			I8x16Ne => write!(f, "i8x16.ne"),
-			I16x8Ne => write!(f, "i16x8.ne"),
-			I32x4Ne => write!(f, "i32x4.ne"),
-			// I64x2Ne => write!(f, "i64x2.ne"),
-			F32x4Ne => write!(f, "f32x4.ne"),
-			F64x2Ne => write!(f, "f64x2.ne"),
-			I8x16LtS => write!(f, "i8x16.lt_s"),
-			I8x16LtU => write!(f, "i8x16.lt_u"),
-			I16x8LtS => write!(f, "i16x8.lt_s"),
-			I16x8LtU => write!(f, "i16x8.lt_u"),
-			I32x4LtS => write!(f, "i32x4.lt_s"),
-			I32x4LtU => write!(f, "i32x4.lt_u"),
-			// I64x2LtS => write!(f, "// I64x2.lt_s"),
-			// I64x2LtU => write!(f, "// I64x2.lt_u"),
-			F32x4Lt => write!(f, "f32x4.lt"),
-			F64x2Lt => write!(f, "f64x2.lt"),
-			I8x16LeS => write!(f, "i8x16.le_s"),
-			I8x16LeU => write!(f, "i8x16.le_u"),
-			I16x8LeS => write!(f, "i16x8.le_s"),
-			I16x8LeU => write!(f, "i16x8.le_u"),
-			I32x4LeS => write!(f, "i32x4.le_s"),
-			I32x4LeU => write!(f, "i32x4.le_u"),
-			// I64x2LeS => write!(f, "// I64x2.le_s"),
-			// I64x2LeU => write!(f, "// I64x2.le_u"),
-			F32x4Le => write!(f, "f32x4.le"),
-			F64x2Le => write!(f, "f64x2.le"),
-			I8x16GtS => write!(f, "i8x16.gt_s"),
-			I8x16GtU => write!(f, "i8x16.gt_u"),
-			I16x8GtS => write!(f, "i16x8.gt_s"),
-			I16x8GtU => write!(f, "i16x8.gt_u"),
-			I32x4GtS => write!(f, "i32x4.gt_s"),
-			I32x4GtU => write!(f, "i32x4.gt_u"),
-			// I64x2GtS => write!(f, "// I64x2.gt_s"),
-			// I64x2GtU => write!(f, "// I64x2.gt_u"),
-			F32x4Gt => write!(f, "f32x4.gt"),
-			F64x2Gt => write!(f, "f64x2.gt"),
-			I8x16GeS => write!(f, "i8x16.ge_s"),
-			I8x16GeU => write!(f, "i8x16.ge_u"),
-			I16x8GeS => write!(f, "i16x8.ge_s"),
-			I16x8GeU => write!(f, "i16x8.ge_u"),
-			I32x4GeS => write!(f, "i32x4.ge_s"),
-			I32x4GeU => write!(f, "i32x4.ge_u"),
-			// I64x2GeS => write!(f, "// I64x2.ge_s"),
-			// I64x2GeU => write!(f, "// I64x2.ge_u"),
-			F32x4Ge => write!(f, "f32x4.ge"),
-			F64x2Ge => write!(f, "f64x2.ge"),
-			F32x4Neg => write!(f, "f32x4.neg"),
-			F64x2Neg => write!(f, "f64x2.neg"),
-			F32x4Abs => write!(f, "f32x4.abs"),
-			F64x2Abs => write!(f, "f64x2.abs"),
-			F32x4Min => write!(f, "f32x4.min"),
-			F64x2Min => write!(f, "f64x2.min"),
-			F32x4Max => write!(f, "f32x4.max"),
-			F64x2Max => write!(f, "f64x2.max"),
-			F32x4Add => write!(f, "f32x4.add"),
-			F64x2Add => write!(f, "f64x2.add"),
-			F32x4Sub => write!(f, "f32x4.sub"),
-			F64x2Sub => write!(f, "f64x2.sub"),
-			F32x4Div => write!(f, "f32x4.div"),
-			F64x2Div => write!(f, "f64x2.div"),
-			F32x4Mul => write!(f, "f32x4.mul"),
-			F64x2Mul => write!(f, "f64x2.mul"),
-			F32x4Sqrt => write!(f, "f32x4.sqrt"),
-			F64x2Sqrt => write!(f, "f64x2.sqrt"),
-			F32x4ConvertSI32x4 => write!(f, "f32x4.convert_s/i32x4"),
-			F32x4ConvertUI32x4 => write!(f, "f32x4.convert_u/i32x4"),
-			F64x2ConvertSI64x2 => write!(f, "f64x2.convert_s/i64x2"),
-			F64x2ConvertUI64x2 => write!(f, "f64x2.convert_u/i64x2"),
-			I32x4TruncSF32x4Sat => write!(f, "i32x4.trunc_s/f32x4:sat"),
-			I32x4TruncUF32x4Sat => write!(f, "i32x4.trunc_u/f32x4:sat"),
-			I64x2TruncSF64x2Sat => write!(f, "i64x2.trunc_s/f64x2:sat"),
-			I64x2TruncUF64x2Sat => write!(f, "i64x2.trunc_u/f64x2:sat"),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "bulk")]
 impl fmt::Display for BulkInstruction {
-	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-		use self::BulkInstruction::*;
+	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
 
-		match *self {
-			MemoryInit(_) => write!(f, "memory.init"),
-			MemoryDrop(_) => write!(f, "memory.drop"),
-			MemoryFill => write!(f, "memory.fill"),
-			MemoryCopy => write!(f, "memory.copy"),
-			TableInit(_) => write!(f, "table.init"),
-			TableDrop(_) => write!(f, "table.drop"),
-			TableCopy => write!(f, "table.copy"),
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Serialize for Instructions {

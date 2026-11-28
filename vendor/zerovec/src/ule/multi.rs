@@ -27,35 +27,35 @@ impl<const LEN: usize, Format: VarZeroVecFormat> MultiFieldsULE<LEN, Format> {
     /// Compute the amount of bytes needed to support elements with lengths `lengths`
     #[inline]
     #[expect(clippy::expect_used)] // See #1410
-    pub fn compute_encoded_len_for(lengths: [usize; LEN]) -> usize {
-        let lengths = lengths.map(BlankSliceEncoder);
-        crate::varzerovec::components::compute_serializable_len_without_length::<_, _, Format>(
-            &lengths,
-        )
-        .expect("Too many bytes to encode") as usize
-    }
+    pub fn compute_encoded_len_for(lengths: [usize; LEN]) -> usize { unreachable!() 
+
+
+
+
+
+}
 
     /// Construct a partially initialized `MultiFieldsULE` backed by a mutable byte buffer
     pub fn new_from_lengths_partially_initialized<'a>(
         lengths: [usize; LEN],
         output: &'a mut [u8],
-    ) -> &'a mut Self {
-        let lengths = lengths.map(BlankSliceEncoder);
-        crate::varzerovec::components::write_serializable_bytes_without_length::<_, _, Format>(
-            &lengths, output,
-        );
-        debug_assert!(
-            <VarZeroLengthlessSlice<[u8], Format>>::parse_bytes(LEN as u32, output).is_ok(),
-            "Encoded slice must be valid VarZeroSlice"
-        );
-        unsafe {
-            // Safe since write_serializable_bytes produces a valid VarZeroLengthlessSlice buffer with the right format
-            let slice = VarZeroLengthlessSlice::<[u8], Format>::from_bytes_unchecked_mut(output);
-            // safe since `Self` is transparent over VarZeroLengthlessSlice<[u8], Format>
-            &mut *(slice as *mut VarZeroLengthlessSlice<[u8], Format>
-                as *mut MultiFieldsULE<LEN, Format>)
-        }
-    }
+    ) -> &'a mut Self { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Given a buffer of size obtained by [`Self::compute_encoded_len_for()`], write element A to index idx
     ///
@@ -67,9 +67,9 @@ impl<const LEN: usize, Format: VarZeroVecFormat> MultiFieldsULE<LEN, Format> {
         &mut self,
         idx: usize,
         value: &A,
-    ) {
-        value.encode_var_ule_write(self.0.get_bytes_at_mut(LEN as u32, idx))
-    }
+    ) { unreachable!() 
+
+}
 
     /// Validate field at `index` to see if it is a valid `T` [`VarULE`] type
     ///
@@ -77,9 +77,9 @@ impl<const LEN: usize, Format: VarZeroVecFormat> MultiFieldsULE<LEN, Format> {
     ///
     /// - `index` must be in range
     #[inline]
-    pub unsafe fn validate_field<T: VarULE + ?Sized>(&self, index: usize) -> Result<(), UleError> {
-        T::validate_bytes(self.0.get_unchecked(LEN as u32, index))
-    }
+    pub unsafe fn validate_field<T: VarULE + ?Sized>(&self, index: usize) -> Result<(), UleError> { unreachable!() 
+
+}
 
     /// Get field at `index` as a value of type T
     ///
@@ -88,32 +88,32 @@ impl<const LEN: usize, Format: VarZeroVecFormat> MultiFieldsULE<LEN, Format> {
     /// - `index` must be in range
     /// - Element at `index` must have been created with the [`VarULE`] type T
     #[inline]
-    pub unsafe fn get_field<T: VarULE + ?Sized>(&self, index: usize) -> &T {
-        T::from_bytes_unchecked(self.0.get_unchecked(LEN as u32, index))
-    }
+    pub unsafe fn get_field<T: VarULE + ?Sized>(&self, index: usize) -> &T { unreachable!() 
+
+}
 
     /// Construct from a byte slice
     ///
     /// # Safety
     /// - byte slice must be a valid `VarZeroLengthlessSlice<[u8], Format>` with length `LEN`
     #[inline]
-    pub unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        // &Self is transparent over &VZS<..> with the right format
-        let slice = VarZeroLengthlessSlice::<[u8], Format>::from_bytes_unchecked(bytes);
-        &*(slice as *const VarZeroLengthlessSlice<[u8], Format>
-            as *const MultiFieldsULE<LEN, Format>)
-    }
+    pub unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+
+
+}
 
     /// Get the bytes behind this value
-    pub fn as_bytes(&self) -> &[u8] {
-        self.0.as_bytes()
-    }
+    pub fn as_bytes(&self) -> &[u8] { unreachable!() 
+
+}
 }
 
 impl<const LEN: usize, Format: VarZeroVecFormat> fmt::Debug for MultiFieldsULE<LEN, Format> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MultiFieldsULE<{LEN}>({:?})", self.0.as_bytes())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 /// This lets us conveniently use the `EncodeAsVarULE` functionality to create
 /// `VarZeroVec<[u8]>`s that have the right amount of space for elements
@@ -122,20 +122,20 @@ impl<const LEN: usize, Format: VarZeroVecFormat> fmt::Debug for MultiFieldsULE<L
 struct BlankSliceEncoder(usize);
 
 unsafe impl EncodeAsVarULE<[u8]> for BlankSliceEncoder {
-    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R {
-        // unnecessary if the other two are implemented
-        unreachable!()
-    }
+    fn encode_var_ule_as_slices<R>(&self, _: impl FnOnce(&[&[u8]]) -> R) -> R { unreachable!() 
+
+
+}
 
     #[inline]
-    fn encode_var_ule_len(&self) -> usize {
-        self.0
-    }
+    fn encode_var_ule_len(&self) -> usize { unreachable!() 
+
+}
 
     #[inline]
-    fn encode_var_ule_write(&self, _dst: &mut [u8]) {
-        // do nothing
-    }
+    fn encode_var_ule_write(&self, _dst: &mut [u8]) { unreachable!() 
+
+}
 }
 
 // Safety (based on the safety checklist on the VarULE trait):
@@ -152,15 +152,15 @@ unsafe impl<const LEN: usize, Format: VarZeroVecFormat> VarULE for MultiFieldsUL
     ///
     /// This impl exists so that `EncodeAsVarULE` can work.
     #[inline]
-    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> {
-        VarZeroLengthlessSlice::<[u8], Format>::parse_bytes(LEN as u32, slice).map(|_| ())
-    }
+    fn validate_bytes(slice: &[u8]) -> Result<(), UleError> { unreachable!() 
+
+}
 
     #[inline]
-    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self {
-        // &Self is transparent over &VZS<..>
-        let slice = VarZeroLengthlessSlice::<[u8], Format>::from_bytes_unchecked(bytes);
-        &*(slice as *const VarZeroLengthlessSlice<[u8], Format>
-            as *const MultiFieldsULE<LEN, Format>)
-    }
+    unsafe fn from_bytes_unchecked(bytes: &[u8]) -> &Self { unreachable!() 
+
+
+
+
+}
 }

@@ -129,9 +129,9 @@ pub struct BenchmarkResult {
 }
 
 impl BenchmarkResult {
-	pub fn from_weight(w: Weight) -> Self {
-		Self { extrinsic_time: (w.ref_time() / 1_000) as u128, ..Default::default() }
-	}
+	pub fn from_weight(w: Weight) -> Self { unreachable!() 
+
+}
 }
 
 /// Helper module to make serde serialize `Vec<u8>` as strings.
@@ -173,14 +173,14 @@ pub enum BenchmarkError {
 }
 
 impl From<BenchmarkError> for &'static str {
-	fn from(e: BenchmarkError) -> Self {
-		match e {
-			BenchmarkError::Stop(s) => s,
-			BenchmarkError::Override(_) => "benchmark override",
-			BenchmarkError::Skip => "benchmark skip",
-			BenchmarkError::Weightless => "benchmark weightless",
-		}
-	}
+	fn from(e: BenchmarkError) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl From<&'static str> for BenchmarkError {
@@ -202,9 +202,9 @@ impl From<DispatchError> for BenchmarkError {
 }
 
 impl From<TransactionValidityError> for BenchmarkError {
-	fn from(e: TransactionValidityError) -> Self {
-		Self::Stop(e.into())
-	}
+	fn from(e: TransactionValidityError) -> Self { unreachable!() 
+
+}
 }
 
 /// Configuration used to setup and run runtime benchmarks.
@@ -486,9 +486,9 @@ pub trait BenchmarkingSetup<T, I = ()> {
 	fn unit_test_instance(
 		&self,
 		components: &[(BenchmarkParameter, u32)],
-	) -> Result<(), BenchmarkError> {
-		return self.instance(&mut NoopRecording {}, components, true);
-	}
+	) -> Result<(), BenchmarkError> { unreachable!() 
+
+}
 }
 
 /// Grab an account, seeded by a name and index.
@@ -513,8 +513,8 @@ macro_rules! whitelist_account {
 }
 
 /// Helper function to whitelist a child trie storage key.
-pub fn add_to_whitelist_child(child_trie_key: Vec<u8>, key: Vec<u8>) {
-	let mut tracked_key = sp_storage::TrackedStorageKey::new_child(child_trie_key, key);
-	tracked_key.whitelist();
-	self::benchmarking::add_to_whitelist(tracked_key);
+pub fn add_to_whitelist_child(child_trie_key: Vec<u8>, key: Vec<u8>) { unreachable!() 
+
+
+
 }

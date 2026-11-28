@@ -40,11 +40,11 @@ where
     type Error = T::Error;
     type Future = T::Future;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Service::poll_ready(self, cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> { unreachable!() 
 
-    fn call(&mut self, request: http::Request<ReqBody>) -> Self::Future {
-        Service::call(self, request)
-    }
+}
+
+    fn call(&mut self, request: http::Request<ReqBody>) -> Self::Future { unreachable!() 
+
+}
 }

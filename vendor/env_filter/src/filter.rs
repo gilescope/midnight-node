@@ -48,15 +48,15 @@ impl Builder {
     }
 
     /// Initializes the filter builder from an environment.
-    pub fn from_env(env: &str) -> Builder {
-        let mut builder = Builder::new();
+    pub fn from_env(env: &str) -> Builder { unreachable!() 
 
-        if let Ok(s) = env::var(env) {
-            builder.parse(&s);
-        }
 
-        builder
-    }
+
+
+
+
+
+}
 
     /// Insert the directive replacing any directive with the same name.
     fn insert_directive(&mut self, mut directive: Directive) {
@@ -72,9 +72,9 @@ impl Builder {
     }
 
     /// Adds a directive to the filter for a specific module.
-    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self {
-        self.filter(Some(module), level)
-    }
+    pub fn filter_module(&mut self, module: &str, level: LevelFilter) -> &mut Self { unreachable!() 
+
+}
 
     /// Adds a directive to the filter for all modules.
     pub fn filter_level(&mut self, level: LevelFilter) -> &mut Self {
@@ -124,16 +124,16 @@ impl Builder {
     /// See the [Enabling Logging] section for more details.
     ///
     /// [Enabling Logging]: ../index.html#enabling-logging
-    pub fn try_parse(&mut self, filters: &str) -> Result<&mut Self, ParseError> {
-        let (directives, filter) = parse_spec(filters).ok()?;
+    pub fn try_parse(&mut self, filters: &str) -> Result<&mut Self, ParseError> { unreachable!() 
 
-        self.filter = filter;
 
-        for directive in directives {
-            self.insert_directive(directive);
-        }
-        Ok(self)
-    }
+
+
+
+
+
+
+}
 
     /// Build a log filter.
     pub fn build(&mut self) -> Filter {
@@ -173,16 +173,16 @@ impl Default for Builder {
 }
 
 impl fmt::Debug for Builder {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.built {
-            f.debug_struct("Filter").field("built", &true).finish()
-        } else {
-            f.debug_struct("Filter")
-                .field("filter", &self.filter)
-                .field("directives", &self.directives)
-                .finish()
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 /// A log filter.
@@ -248,12 +248,12 @@ impl Filter {
 }
 
 impl fmt::Debug for Filter {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Filter")
-            .field("filter", &self.filter)
-            .field("directives", &self.directives)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

@@ -155,10 +155,10 @@ where
 	) -> Result<
 		<Call as Dispatchable>::PostInfo,
 		DispatchErrorWithPostInfo<<Call as Dispatchable>::PostInfo>,
-	> {
-		origin.add_filter(Filter::contains);
-		call.dispatch(origin)
-	}
+	> { unreachable!() 
+
+
+}
 }
 
 // We implement it for every calls so they can dispatch themselves
@@ -167,7 +167,7 @@ impl<Call: Dispatchable> CallDispatcher<Call> for Call {
 	fn dispatch(
 		call: Call,
 		origin: Call::RuntimeOrigin,
-	) -> Result<Call::PostInfo, DispatchErrorWithPostInfo<Call::PostInfo>> {
-		call.dispatch(origin)
-	}
+	) -> Result<Call::PostInfo, DispatchErrorWithPostInfo<Call::PostInfo>> { unreachable!() 
+
+}
 }

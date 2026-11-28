@@ -117,20 +117,20 @@ impl Tokens {
     pub fn append_terminated<T, I, S: AsRef<str>>(&mut self, iter: I, term: S)
         where T: ToTokens,
               I: IntoIterator<Item = T>
-    {
-        for token in iter {
-            token.to_tokens(self);
-            self.append(term.as_ref());
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     pub fn as_str(&self) -> &str {
         &self.0
     }
 
-    pub fn into_string(self) -> String {
-        self.0
-    }
+    pub fn into_string(self) -> String { unreachable!() 
+
+}
 
     pub fn parse<T: FromStr>(&self) -> Result<T, T::Err> {
         FromStr::from_str(&self.0)
@@ -138,9 +138,9 @@ impl Tokens {
 }
 
 impl Default for Tokens {
-    fn default() -> Self {
-        Tokens::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl Display for Tokens {
@@ -150,7 +150,7 @@ impl Display for Tokens {
 }
 
 impl AsRef<str> for Tokens {
-    fn as_ref(&self) -> &str {
-        &self.0
-    }
+    fn as_ref(&self) -> &str { unreachable!() 
+
+}
 }

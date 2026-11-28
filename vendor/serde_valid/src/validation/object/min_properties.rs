@@ -53,13 +53,13 @@ impl<T> ValidateMinProperties for T
 where
     T: Size,
 {
-    fn validate_min_properties(&self, min_properties: usize) -> Result<(), MinPropertiesError> {
-        if min_properties <= self.size() {
-            Ok(())
-        } else {
-            Err(MinPropertiesError::new(min_properties))
-        }
-    }
+    fn validate_min_properties(&self, min_properties: usize) -> Result<(), MinPropertiesError> { unreachable!() 
+
+
+
+
+
+}
 }
 
 #[cfg(test)]

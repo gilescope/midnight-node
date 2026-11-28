@@ -114,41 +114,41 @@ impl_for_iri!(RiQueryStr, RiQueryString);
 impl_for_iri!(RiFragmentStr, RiFragmentString);
 
 /// Percent-encodes and writes the IRI string using the given buffer.
-fn write_percent_encoded(f: &mut fmt::Formatter<'_>, mut s: &str) -> fmt::Result {
-    while !s.is_empty() {
-        // Skip ASCII characters.
-        let non_ascii_pos = s.bytes().position(|b| !b.is_ascii()).unwrap_or(s.len());
-        let (ascii, rest) = s.split_at(non_ascii_pos);
-        if !ascii.is_empty() {
-            f.write_str(ascii)?;
-            s = rest;
-        }
+fn write_percent_encoded(f: &mut fmt::Formatter<'_>, mut s: &str) -> fmt::Result { unreachable!() 
 
-        if s.is_empty() {
-            return Ok(());
-        }
 
-        // Search for the next ASCII character.
-        let nonascii_end = s.bytes().position(|b| b.is_ascii()).unwrap_or(s.len());
-        let (nonasciis, rest) = s.split_at(nonascii_end);
-        debug_assert!(
-            !nonasciis.is_empty(),
-            "string without non-ASCII characters should have caused early return"
-        );
-        s = rest;
 
-        // Escape non-ASCII characters as percent-encoded bytes.
-        //
-        // RFC 3987 (section 3.1 step 2) says "for each character in
-        // 'ucschar' or 'iprivate'", but this simply means "for each
-        // non-ASCII characters" since any non-ASCII characters that can
-        // appear in an IRI match `ucschar` or `iprivate`.
-        /// Number of source bytes to encode at once.
-        const NUM_BYTES_AT_ONCE: usize = 21;
-        percent_encode_bytes(f, nonasciis, &mut [0_u8; NUM_BYTES_AT_ONCE * 3])?;
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Percent-encode the string and pass the encoded chunks to the given function.
@@ -159,128 +159,128 @@ fn write_percent_encoded(f: &mut fmt::Formatter<'_>, mut s: &str) -> fmt::Result
 /// # Precondition
 ///
 /// The length of `buf` must be 3 bytes or more.
-fn percent_encode_bytes(f: &mut fmt::Formatter<'_>, s: &str, buf: &mut [u8]) -> fmt::Result {
-    /// Fill the buffer by percent-encoded bytes.
-    ///
-    /// Note that this function applies percent-encoding to every characters,
-    /// even if it is ASCII alphabet.
-    ///
-    /// # Precondition
-    ///
-    /// * The length of `buf` must be 3 bytes or more.
-    /// * All of the `buf[i * 3]` elements should already be set to `b'%'`.
-    // This function have many preconditions and I don't want checks for them
-    // to be mandatory, so make this nested inner function.
-    fn fill_by_percent_encoded<'a>(buf: &'a mut [u8], bytes: &mut core::str::Bytes<'_>) -> &'a str {
-        let src_len = bytes.len();
-        // `<[u8; N]>::array_chunks_mut` is unstable as of Rust 1.58.1.
-        for (dest, byte) in buf.chunks_exact_mut(3).zip(bytes.by_ref()) {
-            debug_assert_eq!(
-                dest.len(),
-                3,
-                "`chunks_exact()` must return a slice with the exact length"
-            );
-            debug_assert_eq!(
-                dest[0], b'%',
-                "[precondition] the buffer must be properly initialized"
-            );
+fn percent_encode_bytes(f: &mut fmt::Formatter<'_>, s: &str, buf: &mut [u8]) -> fmt::Result { unreachable!() 
 
-            let upper = byte >> 4;
-            let lower = byte & 0b1111;
-            dest[1] = HEXDIGITS[usize::from(upper)];
-            dest[2] = HEXDIGITS[usize::from(lower)];
-        }
-        let num_dest_written = (src_len - bytes.len()) * 3;
-        let buf_filled = &buf[..num_dest_written];
-        // SAFETY: `b'%'` and `HEXDIGITS[_]` are all ASCII characters, so
-        // `buf_filled` is filled with ASCII characters and is valid UTF-8 bytes.
-        unsafe {
-            debug_assert!(core::str::from_utf8(buf_filled).is_ok());
-            core::str::from_utf8_unchecked(buf_filled)
-        }
-    }
 
-    assert!(
-        buf.len() >= 3,
-        "[precondition] length of `buf` must be 3 bytes or more"
-    );
 
-    // Drop the elements that will never be used.
-    // The length to be used is always a multiple of three.
-    let buf_len = buf.len() / 3 * 3;
-    let buf = &mut buf[..buf_len];
 
-    // Fill some bytes with `%`.
-    // This will be vectorized by optimization (especially for long buffers),
-    // so no need to selectively set `buf[i * 3]`.
-    buf.fill(b'%');
 
-    let mut bytes = s.bytes();
-    // `<core::str::Bytes as ExactSizeIterator>::is_empty` is unstable as of Rust 1.58.1.
-    while bytes.len() != 0 {
-        let encoded = fill_by_percent_encoded(buf, &mut bytes);
-        f.write_str(encoded)?;
-    }
 
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Percent-encodes the given IRI using the given buffer.
 #[cfg(feature = "alloc")]
 pub(crate) fn try_percent_encode_iri_inline(
     iri: &mut String,
-) -> Result<(), alloc::collections::TryReserveError> {
-    // Calculate the result length and extend the buffer.
-    let num_nonascii = count_nonascii(iri);
-    if num_nonascii == 0 {
-        // No need to escape.
-        return Ok(());
-    }
-    let additional = num_nonascii * 2;
-    iri.try_reserve(additional)?;
-    let src_len = iri.len();
+) -> Result<(), alloc::collections::TryReserveError> { unreachable!() 
 
-    // Temporarily take the ownership of the internal buffer.
-    let mut buf = core::mem::take(iri).into_bytes();
-    // `b'\0'` cannot appear in a valid IRI, so this default value would be
-    // useful in case of debugging.
-    buf.extend(core::iter::repeat(b'\0').take(additional));
 
-    // Fill the buffer from the tail to the head.
-    let mut dest_end = buf.len();
-    let mut src_end = src_len;
-    let mut rest_nonascii = num_nonascii;
-    while rest_nonascii > 0 {
-        debug_assert!(src_end > 0, "the source position should not overrun");
-        debug_assert!(dest_end > 0, "the destination position should not overrun");
-        src_end -= 1;
-        dest_end -= 1;
-        let byte = buf[src_end];
-        if byte.is_ascii() {
-            buf[dest_end] = byte;
-            // Use the ASCII character directly.
-        } else {
-            // Percent-encode the byte.
-            dest_end -= 2;
-            buf[dest_end] = b'%';
-            let upper = byte >> 4;
-            let lower = byte & 0b1111;
-            buf[dest_end + 1] = HEXDIGITS[usize::from(upper)];
-            buf[dest_end + 2] = HEXDIGITS[usize::from(lower)];
-            rest_nonascii -= 1;
-        }
-    }
 
-    // Move the result from the temporary buffer to the destination.
-    let s = String::from_utf8(buf).expect("the encoding result is an ASCII string");
-    *iri = s;
-    Ok(())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Returns the number of non-ASCII characters.
 #[cfg(feature = "alloc")]
 #[inline]
 #[must_use]
-fn count_nonascii(s: &str) -> usize {
-    s.bytes().filter(|b| !b.is_ascii()).count()
+fn count_nonascii(s: &str) -> usize { unreachable!() 
+
 }

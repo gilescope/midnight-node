@@ -9,14 +9,14 @@ pub trait AsShape {
 }
 
 impl<T> AsShape for ast::Fields<T> {
-    fn as_shape(&self) -> Shape {
-        match self.style {
-            ast::Style::Tuple if self.fields.len() == 1 => Shape::Newtype,
-            ast::Style::Tuple => Shape::Tuple,
-            ast::Style::Struct => Shape::Named,
-            ast::Style::Unit => Shape::Unit,
-        }
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl AsShape for syn::Fields {
@@ -88,9 +88,9 @@ impl fmt::Display for Shape {
 }
 
 impl AsShape for Shape {
-    fn as_shape(&self) -> Shape {
-        *self
-    }
+    fn as_shape(&self) -> Shape { unreachable!() 
+
+}
 }
 
 /// A set of [`Shape`] values, which correctly handles the relationship between
@@ -136,12 +136,12 @@ impl ShapeSet {
     /// shape_set.insert_all();
     /// assert!(shape_set.contains(&Shape::Named));
     /// ```
-    pub fn insert_all(&mut self) {
-        self.insert(Shape::Named);
-        self.insert(Shape::Newtype);
-        self.insert(Shape::Tuple);
-        self.insert(Shape::Unit);
-    }
+    pub fn insert_all(&mut self) { unreachable!() 
+
+
+
+
+}
 
     /// Insert a shape into the set, so that the set will match that shape
     pub fn insert(&mut self, shape: Shape) {
@@ -168,9 +168,9 @@ impl ShapeSet {
     }
 
     /// Check if a fields container's shape is in this set.
-    pub fn contains(&self, fields: &impl AsShape) -> bool {
-        self.contains_shape(fields.as_shape())
-    }
+    pub fn contains(&self, fields: &impl AsShape) -> bool { unreachable!() 
+
+}
 
     /// Check if a field container's shape is in this set of shapes, and produce
     /// an [`Error`](crate::Error) if it does not.

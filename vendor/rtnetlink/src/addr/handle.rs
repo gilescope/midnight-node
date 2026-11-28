@@ -25,12 +25,12 @@ impl AddressHandle {
         index: u32,
         address: IpAddr,
         prefix_len: u8,
-    ) -> AddressAddRequest {
-        AddressAddRequest::new(self.0.clone(), index, address, prefix_len)
-    }
+    ) -> AddressAddRequest { unreachable!() 
+
+}
 
     /// Delete the given address
-    pub fn del(&self, address: AddressMessage) -> AddressDelRequest {
-        AddressDelRequest::new(self.0.clone(), address)
-    }
+    pub fn del(&self, address: AddressMessage) -> AddressDelRequest { unreachable!() 
+
+}
 }

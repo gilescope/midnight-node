@@ -88,22 +88,22 @@ pub mod singleton_map {
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(SingletonMap {
-            delegate: serializer,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[allow(missing_docs)]
     pub fn deserialize<'de, T, D>(deserializer: D) -> Result<T, D::Error>
     where
         T: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        T::deserialize(SingletonMap {
-            delegate: deserializer,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     struct SingletonMap<D> {
         delegate: D,
@@ -116,11 +116,11 @@ pub mod singleton_map {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: Serializer,
-        {
-            self.delegate.serialize(SingletonMap {
-                delegate: serializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
     }
 
     impl<D> Serializer for SingletonMap<D>
@@ -138,87 +138,87 @@ pub mod singleton_map {
         type SerializeStruct = D::SerializeStruct;
         type SerializeStructVariant = SerializeStructVariantAsSingletonMap<D::SerializeMap>;
 
-        fn serialize_bool(self, v: bool) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_bool(v)
-        }
+        fn serialize_bool(self, v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i8(self, v: i8) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i8(v)
-        }
+}
 
-        fn serialize_i16(self, v: i16) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i16(v)
-        }
+        fn serialize_i8(self, v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i32(self, v: i32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i32(v)
-        }
+}
 
-        fn serialize_i64(self, v: i64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i64(v)
-        }
+        fn serialize_i16(self, v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i128(v)
-        }
+}
 
-        fn serialize_u8(self, v: u8) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u8(v)
-        }
+        fn serialize_i32(self, v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_u16(self, v: u16) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u16(v)
-        }
+}
 
-        fn serialize_u32(self, v: u32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u32(v)
-        }
+        fn serialize_i64(self, v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_u64(self, v: u64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u64(v)
-        }
+}
 
-        fn serialize_u128(self, v: u128) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u128(v)
-        }
+        fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_f32(self, v: f32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_f32(v)
-        }
+}
 
-        fn serialize_f64(self, v: f64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_f64(v)
-        }
+        fn serialize_u8(self, v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_char(self, v: char) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_char(v)
-        }
+}
 
-        fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_str(v)
-        }
+        fn serialize_u16(self, v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_bytes(v)
-        }
+}
 
-        fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_unit()
-        }
+        fn serialize_u32(self, v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_unit_struct(name)
-        }
+}
+
+        fn serialize_u64(self, v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_u128(self, v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_f32(self, v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_f64(self, v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_char(self, v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_unit_variant(
             self,
             name: &'static str,
             variant_index: u32,
             variant: &'static str,
-        ) -> Result<Self::Ok, Self::Error> {
-            self.delegate
-                .serialize_unit_variant(name, variant_index, variant)
-        }
+        ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
 
         fn serialize_newtype_struct<T>(
             self,
@@ -227,9 +227,9 @@ pub mod singleton_map {
         ) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            self.delegate.serialize_newtype_struct(name, value)
-        }
+        { unreachable!() 
+
+}
 
         fn serialize_newtype_variant<T>(
             self,
@@ -240,39 +240,39 @@ pub mod singleton_map {
         ) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_entry(variant, value)?;
-            map.end()
-        }
+        { unreachable!() 
 
-        fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_none()
-        }
+
+
+}
+
+        fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_some<V>(self, value: &V) -> Result<Self::Ok, Self::Error>
         where
             V: ?Sized + Serialize,
-        {
-            self.delegate
-                .serialize_some(&SingletonMap { delegate: value })
-        }
+        { unreachable!() 
 
-        fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-            self.delegate.serialize_seq(len)
-        }
 
-        fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-            self.delegate.serialize_tuple(len)
-        }
+}
+
+        fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_tuple_struct(
             self,
             name: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-            self.delegate.serialize_tuple_struct(name, len)
-        }
+        ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_tuple_variant(
             self,
@@ -280,24 +280,24 @@ pub mod singleton_map {
             _variant_index: u32,
             variant: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_key(variant)?;
-            let sequence = Sequence::with_capacity(len);
-            Ok(SerializeTupleVariantAsSingletonMap { map, sequence })
-        }
+        ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-        fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-            self.delegate.serialize_map(len)
-        }
+
+
+
+}
+
+        fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_struct(
             self,
             name: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeStruct, Self::Error> {
-            self.delegate.serialize_struct(name, len)
-        }
+        ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_struct_variant(
             self,
@@ -305,23 +305,23 @@ pub mod singleton_map {
             _variant_index: u32,
             variant: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeStructVariant, Self::Error> {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_key(variant)?;
-            let mapping = Mapping::with_capacity(len);
-            Ok(SerializeStructVariantAsSingletonMap { map, mapping })
-        }
+        ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+
+
+
+}
 
         fn collect_str<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Display,
-        {
-            self.delegate.collect_str(value)
-        }
+        { unreachable!() 
 
-        fn is_human_readable(&self) -> bool {
-            self.delegate.is_human_readable()
-        }
+}
+
+        fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
     }
 
     struct SerializeTupleVariantAsSingletonMap<M> {
@@ -339,18 +339,18 @@ pub mod singleton_map {
         fn serialize_field<T>(&mut self, field: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let value = field
-                .serialize(crate::value::Serializer)
-                .map_err(ser::Error::custom)?;
-            self.sequence.push(value);
-            Ok(())
-        }
+        { unreachable!() 
 
-        fn end(mut self) -> Result<Self::Ok, Self::Error> {
-            self.map.serialize_value(&self.sequence)?;
-            self.map.end()
-        }
+
+
+
+
+}
+
+        fn end(mut self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
     }
 
     struct SerializeStructVariantAsSingletonMap<M> {
@@ -368,18 +368,18 @@ pub mod singleton_map {
         fn serialize_field<T>(&mut self, name: &'static str, field: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let value = field
-                .serialize(crate::value::Serializer)
-                .map_err(ser::Error::custom)?;
-            self.mapping.insert(Value::String(name.to_owned()), value);
-            Ok(())
-        }
+        { unreachable!() 
 
-        fn end(mut self) -> Result<Self::Ok, Self::Error> {
-            self.map.serialize_value(&self.mapping)?;
-            self.map.end()
-        }
+
+
+
+
+}
+
+        fn end(mut self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
     }
 
     impl<'de, D> Deserializer<'de> for SingletonMap<D>
@@ -391,152 +391,152 @@ pub mod singleton_map {
         fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_any(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_bool(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_i8(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_i16(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_i32(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_i64(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_i128(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_u8(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_u16(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_u32(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_u64(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_u128(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_f32(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_f64(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_char(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_str(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_string(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_bytes(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_byte_buf(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_option(SingletonMapAsEnum {
-                name: "",
-                delegate: visitor,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_unit(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_unit_struct<V>(
             self,
@@ -545,9 +545,9 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_unit_struct(name, visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_newtype_struct<V>(
             self,
@@ -556,23 +556,23 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_newtype_struct(name, visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_seq(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_tuple(len, visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_tuple_struct<V>(
             self,
@@ -582,16 +582,16 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_tuple_struct(name, len, visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_map(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_struct<V>(
             self,
@@ -601,9 +601,9 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_struct(name, fields, visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_enum<V>(
             self,
@@ -613,30 +613,30 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_any(SingletonMapAsEnum {
-                name,
-                delegate: visitor,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_identifier(visitor)
-        }
+        { unreachable!() 
+
+}
 
         fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_ignored_any(visitor)
-        }
+        { unreachable!() 
 
-        fn is_human_readable(&self) -> bool {
-            self.delegate.is_human_readable()
-        }
+}
+
+        fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
     }
 
     struct SingletonMapAsEnum<D> {
@@ -650,65 +650,65 @@ pub mod singleton_map {
     {
         type Value = V::Value;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            self.delegate.expecting(formatter)
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_enum(de::value::StrDeserializer::new(v))
-        }
+        { unreachable!() 
+
+}
 
         fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate
-                .visit_enum(de::value::BorrowedStrDeserializer::new(v))
-        }
+        { unreachable!() 
+
+
+}
 
         fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate
-                .visit_enum(de::value::StringDeserializer::new(v))
-        }
+        { unreachable!() 
+
+
+}
 
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_none()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            self.delegate.visit_some(SingletonMap {
-                delegate: deserializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_unit()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            self.delegate.visit_enum(SingletonMapAsEnum {
-                name: self.name,
-                delegate: map,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'de, D> EnumAccess<'de> for SingletonMapAsEnum<D>
@@ -721,15 +721,15 @@ pub mod singleton_map {
         fn variant_seed<V>(mut self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
         where
             V: DeserializeSeed<'de>,
-        {
-            match self.delegate.next_key_seed(seed)? {
-                Some(value) => Ok((value, self)),
-                None => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl<'de, D> VariantAccess<'de> for SingletonMapAsEnum<D>
@@ -738,39 +738,39 @@ pub mod singleton_map {
     {
         type Error = D::Error;
 
-        fn unit_variant(self) -> Result<(), Self::Error> {
-            Err(de::Error::invalid_type(Unexpected::Map, &"unit variant"))
-        }
+        fn unit_variant(self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
         fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Self::Error>
         where
             T: DeserializeSeed<'de>,
-        {
-            let value = self.delegate.next_value_seed(seed)?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
         fn tuple_variant<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            let value = self
-                .delegate
-                .next_value_seed(TupleVariantSeed { len, visitor })?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
         fn struct_variant<V>(
             mut self,
@@ -779,20 +779,20 @@ pub mod singleton_map {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            let value = self.delegate.next_value_seed(StructVariantSeed {
-                name: self.name,
-                fields,
-                visitor,
-            })?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     struct TupleVariantSeed<V> {
@@ -809,9 +809,9 @@ pub mod singleton_map {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_tuple(self.len, self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 
     struct StructVariantSeed<V> {
@@ -829,9 +829,9 @@ pub mod singleton_map {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_struct(self.name, self.fields, self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 }
 
@@ -949,22 +949,22 @@ pub mod singleton_map_recursive {
     where
         T: Serialize,
         S: Serializer,
-    {
-        value.serialize(SingletonMapRecursive {
-            delegate: serializer,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     #[allow(missing_docs)]
     pub fn deserialize<'de, T, D>(deserializer: D) -> Result<T, D::Error>
     where
         T: Deserialize<'de>,
         D: Deserializer<'de>,
-    {
-        T::deserialize(SingletonMapRecursive {
-            delegate: deserializer,
-        })
-    }
+    { unreachable!() 
+
+
+
+}
 
     struct SingletonMapRecursive<D> {
         delegate: D,
@@ -977,11 +977,11 @@ pub mod singleton_map_recursive {
         fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
         where
             S: Serializer,
-        {
-            self.delegate.serialize(SingletonMapRecursive {
-                delegate: serializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
     }
 
     impl<D> Serializer for SingletonMapRecursive<D>
@@ -1000,87 +1000,87 @@ pub mod singleton_map_recursive {
         type SerializeStructVariant =
             SerializeStructVariantAsSingletonMapRecursive<D::SerializeMap>;
 
-        fn serialize_bool(self, v: bool) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_bool(v)
-        }
+        fn serialize_bool(self, v: bool) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i8(self, v: i8) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i8(v)
-        }
+}
 
-        fn serialize_i16(self, v: i16) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i16(v)
-        }
+        fn serialize_i8(self, v: i8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i32(self, v: i32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i32(v)
-        }
+}
 
-        fn serialize_i64(self, v: i64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i64(v)
-        }
+        fn serialize_i16(self, v: i16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_i128(v)
-        }
+}
 
-        fn serialize_u8(self, v: u8) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u8(v)
-        }
+        fn serialize_i32(self, v: i32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_u16(self, v: u16) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u16(v)
-        }
+}
 
-        fn serialize_u32(self, v: u32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u32(v)
-        }
+        fn serialize_i64(self, v: i64) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_u64(self, v: u64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u64(v)
-        }
+}
 
-        fn serialize_u128(self, v: u128) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_u128(v)
-        }
+        fn serialize_i128(self, v: i128) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_f32(self, v: f32) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_f32(v)
-        }
+}
 
-        fn serialize_f64(self, v: f64) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_f64(v)
-        }
+        fn serialize_u8(self, v: u8) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_char(self, v: char) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_char(v)
-        }
+}
 
-        fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_str(v)
-        }
+        fn serialize_u16(self, v: u16) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_bytes(v)
-        }
+}
 
-        fn serialize_unit(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_unit()
-        }
+        fn serialize_u32(self, v: u32) -> Result<Self::Ok, Self::Error> { unreachable!() 
 
-        fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_unit_struct(name)
-        }
+}
+
+        fn serialize_u64(self, v: u64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_u128(self, v: u128) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_f32(self, v: f32) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_f64(self, v: f64) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_char(self, v: char) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_str(self, v: &str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_bytes(self, v: &[u8]) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_unit(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
+
+        fn serialize_unit_struct(self, name: &'static str) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_unit_variant(
             self,
             name: &'static str,
             variant_index: u32,
             variant: &'static str,
-        ) -> Result<Self::Ok, Self::Error> {
-            self.delegate
-                .serialize_unit_variant(name, variant_index, variant)
-        }
+        ) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
 
         fn serialize_newtype_struct<T>(
             self,
@@ -1089,10 +1089,10 @@ pub mod singleton_map_recursive {
         ) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            self.delegate
-                .serialize_newtype_struct(name, &SingletonMapRecursive { delegate: value })
-        }
+        { unreachable!() 
+
+
+}
 
         fn serialize_newtype_variant<T>(
             self,
@@ -1103,45 +1103,45 @@ pub mod singleton_map_recursive {
         ) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_entry(variant, &SingletonMapRecursive { delegate: value })?;
-            map.end()
-        }
+        { unreachable!() 
 
-        fn serialize_none(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.serialize_none()
-        }
+
+
+}
+
+        fn serialize_none(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
 
         fn serialize_some<V>(self, value: &V) -> Result<Self::Ok, Self::Error>
         where
             V: ?Sized + Serialize,
-        {
-            self.delegate
-                .serialize_some(&SingletonMapRecursive { delegate: value })
-        }
+        { unreachable!() 
 
-        fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> {
-            Ok(SingletonMapRecursive {
-                delegate: self.delegate.serialize_seq(len)?,
-            })
-        }
 
-        fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> {
-            Ok(SingletonMapRecursive {
-                delegate: self.delegate.serialize_tuple(len)?,
-            })
-        }
+}
+
+        fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, Self::Error> { unreachable!() 
+
+
+
+}
+
+        fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, Self::Error> { unreachable!() 
+
+
+
+}
 
         fn serialize_tuple_struct(
             self,
             name: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeTupleStruct, Self::Error> {
-            Ok(SingletonMapRecursive {
-                delegate: self.delegate.serialize_tuple_struct(name, len)?,
-            })
-        }
+        ) -> Result<Self::SerializeTupleStruct, Self::Error> { unreachable!() 
+
+
+
+}
 
         fn serialize_tuple_variant(
             self,
@@ -1149,28 +1149,28 @@ pub mod singleton_map_recursive {
             _variant_index: u32,
             variant: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeTupleVariant, Self::Error> {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_key(variant)?;
-            let sequence = Sequence::with_capacity(len);
-            Ok(SerializeTupleVariantAsSingletonMapRecursive { map, sequence })
-        }
+        ) -> Result<Self::SerializeTupleVariant, Self::Error> { unreachable!() 
 
-        fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
-            Ok(SingletonMapRecursive {
-                delegate: self.delegate.serialize_map(len)?,
-            })
-        }
+
+
+
+}
+
+        fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> { unreachable!() 
+
+
+
+}
 
         fn serialize_struct(
             self,
             name: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeStruct, Self::Error> {
-            Ok(SingletonMapRecursive {
-                delegate: self.delegate.serialize_struct(name, len)?,
-            })
-        }
+        ) -> Result<Self::SerializeStruct, Self::Error> { unreachable!() 
+
+
+
+}
 
         fn serialize_struct_variant(
             self,
@@ -1178,23 +1178,23 @@ pub mod singleton_map_recursive {
             _variant_index: u32,
             variant: &'static str,
             len: usize,
-        ) -> Result<Self::SerializeStructVariant, Self::Error> {
-            let mut map = self.delegate.serialize_map(Some(1))?;
-            map.serialize_key(variant)?;
-            let mapping = Mapping::with_capacity(len);
-            Ok(SerializeStructVariantAsSingletonMapRecursive { map, mapping })
-        }
+        ) -> Result<Self::SerializeStructVariant, Self::Error> { unreachable!() 
+
+
+
+
+}
 
         fn collect_str<T>(self, value: &T) -> Result<Self::Ok, Self::Error>
         where
             T: ?Sized + Display,
-        {
-            self.delegate.collect_str(value)
-        }
+        { unreachable!() 
 
-        fn is_human_readable(&self) -> bool {
-            self.delegate.is_human_readable()
-        }
+}
+
+        fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl<D> SerializeSeq for SingletonMapRecursive<D>
@@ -1207,14 +1207,14 @@ pub mod singleton_map_recursive {
         fn serialize_element<T>(&mut self, elem: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_element(&SingletonMapRecursive { delegate: elem })
-        }
+        { unreachable!() 
 
-        fn end(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.end()
-        }
+
+}
+
+        fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
     }
 
     impl<D> SerializeTuple for SingletonMapRecursive<D>
@@ -1227,14 +1227,14 @@ pub mod singleton_map_recursive {
         fn serialize_element<T>(&mut self, elem: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_element(&SingletonMapRecursive { delegate: elem })
-        }
+        { unreachable!() 
 
-        fn end(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.end()
-        }
+
+}
+
+        fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
     }
 
     impl<D> SerializeTupleStruct for SingletonMapRecursive<D>
@@ -1247,14 +1247,14 @@ pub mod singleton_map_recursive {
         fn serialize_field<V>(&mut self, value: &V) -> Result<(), Self::Error>
         where
             V: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_field(&SingletonMapRecursive { delegate: value })
-        }
+        { unreachable!() 
 
-        fn end(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.end()
-        }
+
+}
+
+        fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
     }
 
     struct SerializeTupleVariantAsSingletonMapRecursive<M> {
@@ -1272,20 +1272,20 @@ pub mod singleton_map_recursive {
         fn serialize_field<T>(&mut self, field: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let value = field
-                .serialize(SingletonMapRecursive {
-                    delegate: crate::value::Serializer,
-                })
-                .map_err(ser::Error::custom)?;
-            self.sequence.push(value);
-            Ok(())
-        }
+        { unreachable!() 
 
-        fn end(mut self) -> Result<Self::Ok, Self::Error> {
-            self.map.serialize_value(&self.sequence)?;
-            self.map.end()
-        }
+
+
+
+
+
+
+}
+
+        fn end(mut self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
     }
 
     impl<D> SerializeMap for SingletonMapRecursive<D>
@@ -1298,33 +1298,33 @@ pub mod singleton_map_recursive {
         fn serialize_key<T>(&mut self, key: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_key(&SingletonMapRecursive { delegate: key })
-        }
+        { unreachable!() 
+
+
+}
 
         fn serialize_value<T>(&mut self, value: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_value(&SingletonMapRecursive { delegate: value })
-        }
+        { unreachable!() 
+
+
+}
 
         fn serialize_entry<K, V>(&mut self, key: &K, value: &V) -> Result<(), Self::Error>
         where
             K: ?Sized + ser::Serialize,
             V: ?Sized + ser::Serialize,
-        {
-            self.delegate.serialize_entry(
-                &SingletonMapRecursive { delegate: key },
-                &SingletonMapRecursive { delegate: value },
-            )
-        }
+        { unreachable!() 
 
-        fn end(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.end()
-        }
+
+
+
+}
+
+        fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
     }
 
     impl<D> SerializeStruct for SingletonMapRecursive<D>
@@ -1337,14 +1337,14 @@ pub mod singleton_map_recursive {
         fn serialize_field<V>(&mut self, key: &'static str, value: &V) -> Result<(), Self::Error>
         where
             V: ?Sized + ser::Serialize,
-        {
-            self.delegate
-                .serialize_field(key, &SingletonMapRecursive { delegate: value })
-        }
+        { unreachable!() 
 
-        fn end(self) -> Result<Self::Ok, Self::Error> {
-            self.delegate.end()
-        }
+
+}
+
+        fn end(self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+}
     }
 
     struct SerializeStructVariantAsSingletonMapRecursive<M> {
@@ -1362,20 +1362,20 @@ pub mod singleton_map_recursive {
         fn serialize_field<T>(&mut self, name: &'static str, field: &T) -> Result<(), Self::Error>
         where
             T: ?Sized + Serialize,
-        {
-            let value = field
-                .serialize(SingletonMapRecursive {
-                    delegate: crate::value::Serializer,
-                })
-                .map_err(ser::Error::custom)?;
-            self.mapping.insert(Value::String(name.to_owned()), value);
-            Ok(())
-        }
+        { unreachable!() 
 
-        fn end(mut self) -> Result<Self::Ok, Self::Error> {
-            self.map.serialize_value(&self.mapping)?;
-            self.map.end()
-        }
+
+
+
+
+
+
+}
+
+        fn end(mut self) -> Result<Self::Ok, Self::Error> { unreachable!() 
+
+
+}
     }
 
     impl<'de, D> Deserializer<'de> for SingletonMapRecursive<D>
@@ -1387,173 +1387,173 @@ pub mod singleton_map_recursive {
         fn deserialize_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_any(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_bool<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_bool(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_i8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_i8(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_i16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_i16(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_i32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_i32(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_i64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_i64(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_i128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_i128(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_u8<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_u8(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_u16<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_u16(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_u32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_u32(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_u64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_u64(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_u128<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_u128(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_f32<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_f32(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_f64<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_f64(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_char<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_char(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_str<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_str(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_string<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_string(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_bytes<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_bytes(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_byte_buf<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_byte_buf(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_option<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_option(SingletonMapRecursiveAsEnum {
-                    name: "",
-                    delegate: visitor,
-                })
-        }
+        { unreachable!() 
+
+
+
+
+
+}
 
         fn deserialize_unit<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_unit(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_unit_struct<V>(
             self,
@@ -1562,10 +1562,10 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_unit_struct(name, SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_newtype_struct<V>(
             self,
@@ -1574,26 +1574,26 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_newtype_struct(name, SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_seq<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_seq(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_tuple<V>(self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_tuple(len, SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_tuple_struct<V>(
             self,
@@ -1603,21 +1603,21 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_tuple_struct(
-                name,
-                len,
-                SingletonMapRecursive { delegate: visitor },
-            )
-        }
+        { unreachable!() 
+
+
+
+
+
+}
 
         fn deserialize_map<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_map(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_struct<V>(
             self,
@@ -1627,13 +1627,13 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_struct(
-                name,
-                fields,
-                SingletonMapRecursive { delegate: visitor },
-            )
-        }
+        { unreachable!() 
+
+
+
+
+
+}
 
         fn deserialize_enum<V>(
             self,
@@ -1643,32 +1643,32 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate.deserialize_any(SingletonMapRecursiveAsEnum {
-                name,
-                delegate: visitor,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
 
         fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_identifier(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
+
+
+}
 
         fn deserialize_ignored_any<V>(self, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            self.delegate
-                .deserialize_ignored_any(SingletonMapRecursive { delegate: visitor })
-        }
+        { unreachable!() 
 
-        fn is_human_readable(&self) -> bool {
-            self.delegate.is_human_readable()
-        }
+
+}
+
+        fn is_human_readable(&self) -> bool { unreachable!() 
+
+}
     }
 
     impl<'de, V> Visitor<'de> for SingletonMapRecursive<V>
@@ -1677,197 +1677,197 @@ pub mod singleton_map_recursive {
     {
         type Value = V::Value;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            self.delegate.expecting(formatter)
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_bool<E>(self, v: bool) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_bool(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_i8<E>(self, v: i8) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_i8(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_i16<E>(self, v: i16) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_i16(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_i32<E>(self, v: i32) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_i32(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_i64<E>(self, v: i64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_i64(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_i128<E>(self, v: i128) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_i128(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_u8<E>(self, v: u8) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_u8(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_u16<E>(self, v: u16) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_u16(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_u32<E>(self, v: u32) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_u32(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_u64<E>(self, v: u64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_u64(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_u128<E>(self, v: u128) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_u128(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_f32<E>(self, v: f32) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_f32(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_f64<E>(self, v: f64) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_f64(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_char<E>(self, v: char) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_char(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_str(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_borrowed_str(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_string(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_bytes<E>(self, v: &[u8]) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_bytes(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_borrowed_bytes<E>(self, v: &'de [u8]) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_borrowed_bytes(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_byte_buf<E>(self, v: Vec<u8>) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_byte_buf(v)
-        }
+        { unreachable!() 
+
+}
 
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_none()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            self.delegate.visit_some(SingletonMapRecursive {
-                delegate: deserializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_unit()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_newtype_struct<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            self.delegate.visit_newtype_struct(SingletonMapRecursive {
-                delegate: deserializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_seq<A>(self, seq: A) -> Result<Self::Value, A::Error>
         where
             A: SeqAccess<'de>,
-        {
-            self.delegate
-                .visit_seq(SingletonMapRecursive { delegate: seq })
-        }
+        { unreachable!() 
+
+
+}
 
         fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            self.delegate
-                .visit_map(SingletonMapRecursive { delegate: map })
-        }
+        { unreachable!() 
+
+
+}
     }
 
     impl<'de, T> DeserializeSeed<'de> for SingletonMapRecursive<T>
@@ -1879,11 +1879,11 @@ pub mod singleton_map_recursive {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            self.delegate.deserialize(SingletonMapRecursive {
-                delegate: deserializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
     }
 
     impl<'de, S> SeqAccess<'de> for SingletonMapRecursive<S>
@@ -1895,10 +1895,10 @@ pub mod singleton_map_recursive {
         fn next_element_seed<T>(&mut self, seed: T) -> Result<Option<T::Value>, Self::Error>
         where
             T: DeserializeSeed<'de>,
-        {
-            self.delegate
-                .next_element_seed(SingletonMapRecursive { delegate: seed })
-        }
+        { unreachable!() 
+
+
+}
     }
 
     impl<'de, M> MapAccess<'de> for SingletonMapRecursive<M>
@@ -1910,18 +1910,18 @@ pub mod singleton_map_recursive {
         fn next_key_seed<K>(&mut self, seed: K) -> Result<Option<K::Value>, Self::Error>
         where
             K: DeserializeSeed<'de>,
-        {
-            self.delegate
-                .next_key_seed(SingletonMapRecursive { delegate: seed })
-        }
+        { unreachable!() 
+
+
+}
 
         fn next_value_seed<V>(&mut self, seed: V) -> Result<V::Value, Self::Error>
         where
             V: DeserializeSeed<'de>,
-        {
-            self.delegate
-                .next_value_seed(SingletonMapRecursive { delegate: seed })
-        }
+        { unreachable!() 
+
+
+}
     }
 
     struct SingletonMapRecursiveAsEnum<D> {
@@ -1935,65 +1935,65 @@ pub mod singleton_map_recursive {
     {
         type Value = V::Value;
 
-        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            self.delegate.expecting(formatter)
-        }
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 
         fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_enum(de::value::StrDeserializer::new(v))
-        }
+        { unreachable!() 
+
+}
 
         fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate
-                .visit_enum(de::value::BorrowedStrDeserializer::new(v))
-        }
+        { unreachable!() 
+
+
+}
 
         fn visit_string<E>(self, v: String) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate
-                .visit_enum(de::value::StringDeserializer::new(v))
-        }
+        { unreachable!() 
+
+
+}
 
         fn visit_none<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_none()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            self.delegate.visit_some(SingletonMapRecursive {
-                delegate: deserializer,
-            })
-        }
+        { unreachable!() 
+
+
+
+}
 
         fn visit_unit<E>(self) -> Result<Self::Value, E>
         where
             E: de::Error,
-        {
-            self.delegate.visit_unit()
-        }
+        { unreachable!() 
+
+}
 
         fn visit_map<A>(self, map: A) -> Result<Self::Value, A::Error>
         where
             A: MapAccess<'de>,
-        {
-            self.delegate.visit_enum(SingletonMapRecursiveAsEnum {
-                name: self.name,
-                delegate: map,
-            })
-        }
+        { unreachable!() 
+
+
+
+
+}
     }
 
     impl<'de, D> EnumAccess<'de> for SingletonMapRecursiveAsEnum<D>
@@ -2006,15 +2006,15 @@ pub mod singleton_map_recursive {
         fn variant_seed<V>(mut self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
         where
             V: DeserializeSeed<'de>,
-        {
-            match self.delegate.next_key_seed(seed)? {
-                Some(value) => Ok((value, self)),
-                None => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+}
     }
 
     impl<'de, D> VariantAccess<'de> for SingletonMapRecursiveAsEnum<D>
@@ -2023,42 +2023,42 @@ pub mod singleton_map_recursive {
     {
         type Error = D::Error;
 
-        fn unit_variant(self) -> Result<(), Self::Error> {
-            Err(de::Error::invalid_type(Unexpected::Map, &"unit variant"))
-        }
+        fn unit_variant(self) -> Result<(), Self::Error> { unreachable!() 
+
+}
 
         fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Self::Error>
         where
             T: DeserializeSeed<'de>,
-        {
-            let value = self
-                .delegate
-                .next_value_seed(SingletonMapRecursive { delegate: seed })?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
         fn tuple_variant<V>(mut self, len: usize, visitor: V) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            let value = self.delegate.next_value_seed(TupleVariantSeed {
-                len,
-                visitor: SingletonMapRecursive { delegate: visitor },
-            })?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 
         fn struct_variant<V>(
             mut self,
@@ -2067,20 +2067,20 @@ pub mod singleton_map_recursive {
         ) -> Result<V::Value, Self::Error>
         where
             V: Visitor<'de>,
-        {
-            let value = self.delegate.next_value_seed(StructVariantSeed {
-                name: self.name,
-                fields,
-                visitor: SingletonMapRecursive { delegate: visitor },
-            })?;
-            match self.delegate.next_key()? {
-                None => Ok(value),
-                Some(IgnoredAny) => Err(de::Error::invalid_value(
-                    Unexpected::Map,
-                    &"map with a single key",
-                )),
-            }
-        }
+        { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
     }
 
     struct TupleVariantSeed<V> {
@@ -2097,9 +2097,9 @@ pub mod singleton_map_recursive {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_tuple(self.len, self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 
     struct StructVariantSeed<V> {
@@ -2117,8 +2117,8 @@ pub mod singleton_map_recursive {
         fn deserialize<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
         where
             D: Deserializer<'de>,
-        {
-            deserializer.deserialize_struct(self.name, self.fields, self.visitor)
-        }
+        { unreachable!() 
+
+}
     }
 }

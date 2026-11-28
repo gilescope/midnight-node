@@ -11,9 +11,9 @@ pub struct WithOriginal<T, O> {
 }
 
 impl<T, O> WithOriginal<T, O> {
-    pub fn new(parsed: T, original: O) -> Self {
-        WithOriginal { parsed, original }
-    }
+    pub fn new(parsed: T, original: O) -> Self { unreachable!() 
+
+}
 }
 
 macro_rules! with_original {

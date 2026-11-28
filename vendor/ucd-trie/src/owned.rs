@@ -77,25 +77,25 @@ pub enum Error {
 impl error::Error for Error {}
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match *self {
-            Error::InvalidCodepoint(cp) => write!(
-                f,
-                "could not construct trie set containing an \
-                 invalid Unicode codepoint: 0x{:X}",
-                cp
-            ),
-            Error::GaveUp => {
-                write!(f, "could not compress codepoint set into a trie")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl From<Error> for io::Error {
-    fn from(err: Error) -> io::Error {
-        io::Error::new(io::ErrorKind::Other, err)
-    }
+    fn from(err: Error) -> io::Error { unreachable!() 
+
+}
 }
 
 /// An owned trie set.
@@ -110,55 +110,55 @@ pub struct TrieSetOwned {
 }
 
 impl fmt::Debug for TrieSetOwned {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "TrieSetOwned(...)")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl TrieSetOwned {
-    fn new(all: &[bool]) -> Result<TrieSetOwned> {
-        let mut bitvectors = Vec::with_capacity(CHUNKS);
-        for i in 0..CHUNKS {
-            let mut bitvector = 0u64;
-            for j in 0..CHUNK_SIZE {
-                if all[i * CHUNK_SIZE + j] {
-                    bitvector |= 1 << j;
-                }
-            }
-            bitvectors.push(bitvector);
-        }
+    fn new(all: &[bool]) -> Result<TrieSetOwned> { unreachable!() 
 
-        let tree1_level1 =
-            bitvectors.iter().cloned().take(0x800 / CHUNK_SIZE).collect();
 
-        let (mut tree2_level1, mut tree2_level2) = compress_postfix_leaves(
-            &bitvectors[0x800 / CHUNK_SIZE..0x10000 / CHUNK_SIZE],
-        )?;
-        if tree2_level2.len() == 1 && tree2_level2[0] == 0 {
-            tree2_level1.clear();
-            tree2_level2.clear();
-        }
 
-        let (mid, mut tree3_level3) = compress_postfix_leaves(
-            &bitvectors[0x10000 / CHUNK_SIZE..0x110000 / CHUNK_SIZE],
-        )?;
-        let (mut tree3_level1, mut tree3_level2) =
-            compress_postfix_mid(&mid, 64)?;
-        if tree3_level3.len() == 1 && tree3_level3[0] == 0 {
-            tree3_level1.clear();
-            tree3_level2.clear();
-            tree3_level3.clear();
-        }
 
-        Ok(TrieSetOwned {
-            tree1_level1,
-            tree2_level1,
-            tree2_level2,
-            tree3_level1,
-            tree3_level2,
-            tree3_level3,
-        })
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Create a new trie set from a set of Unicode scalar values.
     ///
@@ -168,13 +168,13 @@ impl TrieSetOwned {
     where
         I: IntoIterator<Item = C>,
         C: Borrow<char>,
-    {
-        let mut all = vec![false; 0x110000];
-        for s in scalars {
-            all[*s.borrow() as usize] = true;
-        }
-        TrieSetOwned::new(&all)
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Create a new trie set from a set of Unicode scalar values.
     ///
@@ -185,17 +185,17 @@ impl TrieSetOwned {
     where
         I: IntoIterator<Item = C>,
         C: Borrow<u32>,
-    {
-        let mut all = vec![false; 0x110000];
-        for cp in codepoints {
-            let cp = *cp.borrow();
-            if cp > 0x10FFFF {
-                return Err(Error::InvalidCodepoint(cp));
-            }
-            all[cp as usize] = true;
-        }
-        TrieSetOwned::new(&all)
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 
     /// Return this set as a slice.
     #[inline(always)]
@@ -212,57 +212,57 @@ impl TrieSetOwned {
 
     /// Returns true if and only if the given Unicode scalar value is in this
     /// set.
-    pub fn contains_char(&self, c: char) -> bool {
-        self.as_slice().contains_char(c)
-    }
+    pub fn contains_char(&self, c: char) -> bool { unreachable!() 
+
+}
 
     /// Returns true if and only if the given codepoint is in this set.
     ///
     /// If the given value exceeds the codepoint range (i.e., it's greater
     /// than `0x10FFFF`), then this returns false.
-    pub fn contains_u32(&self, cp: u32) -> bool {
-        self.as_slice().contains_u32(cp)
-    }
+    pub fn contains_u32(&self, cp: u32) -> bool { unreachable!() 
+
+}
 }
 
-fn compress_postfix_leaves(chunks: &[u64]) -> Result<(Vec<u8>, Vec<u64>)> {
-    let mut root = vec![];
-    let mut children = vec![];
-    let mut bychild = HashMap::new();
-    for &chunk in chunks {
-        if !bychild.contains_key(&chunk) {
-            let start = bychild.len();
-            if start > ::std::u8::MAX as usize {
-                return Err(Error::GaveUp);
-            }
-            bychild.insert(chunk, start as u8);
-            children.push(chunk);
-        }
-        root.push(bychild[&chunk]);
-    }
-    Ok((root, children))
+fn compress_postfix_leaves(chunks: &[u64]) -> Result<(Vec<u8>, Vec<u64>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 fn compress_postfix_mid(
     chunks: &[u8],
     chunk_size: usize,
-) -> Result<(Vec<u8>, Vec<u8>)> {
-    let mut root = vec![];
-    let mut children = vec![];
-    let mut bychild = HashMap::new();
-    for i in 0..(chunks.len() / chunk_size) {
-        let chunk = &chunks[i * chunk_size..(i + 1) * chunk_size];
-        if !bychild.contains_key(chunk) {
-            let start = bychild.len();
-            if start > ::std::u8::MAX as usize {
-                return Err(Error::GaveUp);
-            }
-            bychild.insert(chunk, start as u8);
-            children.extend(chunk);
-        }
-        root.push(bychild[chunk]);
-    }
-    Ok((root, children))
+) -> Result<(Vec<u8>, Vec<u8>)> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

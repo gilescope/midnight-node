@@ -70,9 +70,9 @@ impl ModuleTypesBuilder {
     }
 
     /// Get the id of the validator that this builder is configured for.
-    pub fn validator_id(&self) -> ValidatorId {
-        self.validator_id
-    }
+    pub fn validator_id(&self) -> ValidatorId { unreachable!() 
+
+}
 
     /// Intern a recursion group and all of its types into this builder.
     ///
@@ -258,27 +258,27 @@ impl ModuleTypesBuilder {
         &mut self,
         validator_types: wasmparser::types::TypesRef<'_>,
         id: wasmparser::types::CoreTypeId,
-    ) -> WasmResult<ModuleInternedTypeIndex> {
-        assert!(self.defining_rec_group.is_none());
-        assert_eq!(validator_types.id(), self.validator_id);
+    ) -> WasmResult<ModuleInternedTypeIndex> { unreachable!() 
 
-        let rec_group_id = validator_types.rec_group_id_of(id);
-        debug_assert!(
-            validator_types
-                .rec_group_elements(rec_group_id)
-                .any(|e| e == id)
-        );
 
-        let interned_rec_group = self.intern_rec_group(validator_types, rec_group_id)?;
 
-        let interned_type = self.wasmparser_to_wasmtime[&id];
-        debug_assert!(
-            self.rec_group_elements(interned_rec_group)
-                .any(|e| e == interned_type)
-        );
 
-        Ok(interned_type)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Define a new Wasm type while we are defining a rec group.
     fn wasm_sub_type_in_rec_group(

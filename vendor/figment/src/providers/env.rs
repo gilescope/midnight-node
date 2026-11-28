@@ -114,9 +114,9 @@ pub struct Env {
 }
 
 impl fmt::Debug for Env {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_set().entries(self.iter()).finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl Env {
@@ -231,9 +231,9 @@ impl Env {
     /// ```
     pub fn filter<F: Clone + 'static>(self, filter: F) -> Self
         where F: Fn(&UncasedStr) -> bool
-    {
-        self.chain(move |prev| prev.filter(|v| filter(&v)))
-    }
+    { unreachable!() 
+
+}
 
     /// Applys an additional mapping to the keys of environment variables being
     /// considered.
@@ -268,9 +268,9 @@ impl Env {
     /// ```
     pub fn map<F: Clone + 'static>(self, mapper: F) -> Self
         where F: Fn(&UncasedStr) -> Uncased<'_>
-    {
-        self.chain(move |prev| prev.map(|v| mapper(&v).into_owned()))
-    }
+    { unreachable!() 
+
+}
 
     /// Simultanously filters and maps the keys of environment variables being
     /// considered.
@@ -348,10 +348,10 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn lowercase(mut self, lowercase: bool) -> Self {
-        self.lowercase = lowercase;
-        self
-    }
+    pub fn lowercase(mut self, lowercase: bool) -> Self { unreachable!() 
+
+
+}
 
     /// Splits each environment variable key at `pattern`, creating nested
     /// dictionaries for each split. Specifically, nested dictionaries are
@@ -406,10 +406,10 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn split<P: Into<String>>(self, pattern: P) -> Self {
-        let pattern = pattern.into();
-        self.map(move |key| key.as_str().replace(&pattern, ".").into())
-    }
+    pub fn split<P: Into<String>>(self, pattern: P) -> Self { unreachable!() 
+
+
+}
 
     /// Filters out all environment variable keys contained in `keys`.
     ///
@@ -431,10 +431,10 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn ignore(self, keys: &[&str]) -> Self {
-        let keys: Vec<String> = keys.iter().map(|s| s.to_string()).collect();
-        self.filter(move |key| !keys.iter().any(|k| k.as_str() == key))
-    }
+    pub fn ignore(self, keys: &[&str]) -> Self { unreachable!() 
+
+
+}
 
     /// Filters out all environment variables keys _not_ contained in `keys`.
     ///
@@ -460,10 +460,10 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn only(self, keys: &[&str]) -> Self {
-        let keys: Vec<String> = keys.iter().map(|s| s.to_string()).collect();
-        self.filter(move |key| keys.iter().any(|k| k.as_str() == key))
-    }
+    pub fn only(self, keys: &[&str]) -> Self { unreachable!() 
+
+
+}
 
     /// Returns an iterator over all of the environment variable `(key, value)`
     /// pairs that will be considered by `self`. The order is not specified.
@@ -530,10 +530,10 @@ impl Env {
     /// let env = env.profile("debug");
     /// assert_eq!(env.profile, Profile::from("debug"));
     /// ```
-    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self {
-        self.profile = profile.into();
-        self
-    }
+    pub fn profile<P: Into<Profile>>(mut self, profile: P) -> Self { unreachable!() 
+
+
+}
 
     /// Sets the profile config data will be emitted to to `global`.
     ///
@@ -546,10 +546,10 @@ impl Env {
     /// let env = env.global();
     /// assert_eq!(env.profile, Profile::Global);
     /// ```
-    pub fn global(mut self) -> Self {
-        self.profile = Profile::Global;
-        self
-    }
+    pub fn global(mut self) -> Self { unreachable!() 
+
+
+}
 
     /// A convenience method to retrieve the value for an environment variable
     /// with name `name`. Retrieval is case-insensitive.
@@ -563,16 +563,16 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn var(name: &str) -> Option<String> {
-        for (env_key, val) in std::env::vars_os() {
-            let env_key = env_key.to_string_lossy();
-            if uncased::eq(env_key.trim(), name) {
-                return Some(val.to_string_lossy().trim().into());
-            }
-        }
+    pub fn var(name: &str) -> Option<String> { unreachable!() 
 
-        None
-    }
+
+
+
+
+
+
+
+}
 
     /// A convenience method to retrieve the value for an environment variable
     /// with name `name` or a default `default` if one is not set. Retrieval
@@ -588,9 +588,9 @@ impl Env {
     ///     Ok(())
     /// });
     /// ```
-    pub fn var_or<S: Into<String>>(name: &str, default: S) -> String {
-        Self::var(name).unwrap_or_else(|| default.into())
-    }
+    pub fn var_or<S: Into<String>>(name: &str, default: S) -> String { unreachable!() 
+
+}
 }
 
 impl Provider for Env {

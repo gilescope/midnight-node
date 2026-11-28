@@ -48,24 +48,24 @@ impl<'a> Ia5StringRef<'a> {
     pub fn new<T>(input: &'a T) -> Result<Self>
     where
         T: AsRef<[u8]> + ?Sized,
-    {
-        let input = input.as_ref();
+    { unreachable!() 
 
-        // Validate all characters are within IA5String's allowed set
-        if input.iter().any(|&c| c > 0x7F) {
-            return Err(Self::TAG.value_error().into());
-        }
 
-        StringRef::from_bytes(input)
-            .map(|inner| Self { inner })
-            .map_err(|_| Self::TAG.value_error().into())
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Borrow the inner `str`.
     #[must_use]
-    pub fn as_str(&self) -> &'a str {
-        self.inner.as_str()
-    }
+    pub fn as_str(&self) -> &'a str { unreachable!() 
+
+}
 }
 
 impl_ia5_string!(Ia5StringRef<'a>, 'a);
@@ -73,21 +73,21 @@ impl_ia5_string!(Ia5StringRef<'a>, 'a);
 impl<'a> Deref for Ia5StringRef<'a> {
     type Target = StringRef;
 
-    fn deref(&self) -> &Self::Target {
-        self.inner
-    }
+    fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
 }
 
 impl<'a> From<&Ia5StringRef<'a>> for Ia5StringRef<'a> {
-    fn from(value: &Ia5StringRef<'a>) -> Ia5StringRef<'a> {
-        *value
-    }
+    fn from(value: &Ia5StringRef<'a>) -> Ia5StringRef<'a> { unreachable!() 
+
+}
 }
 
 impl<'a> From<Ia5StringRef<'a>> for AnyRef<'a> {
-    fn from(internationalized_string: Ia5StringRef<'a>) -> AnyRef<'a> {
-        AnyRef::from_tag_and_value(Tag::Ia5String, internationalized_string.inner.as_ref())
-    }
+    fn from(internationalized_string: Ia5StringRef<'a>) -> AnyRef<'a> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -128,14 +128,14 @@ mod allocation {
         pub fn new<T>(input: &T) -> Result<Self>
         where
             T: AsRef<[u8]> + ?Sized,
-        {
-            let input = input.as_ref();
-            Ia5StringRef::new(input)?;
+        { unreachable!() 
 
-            StringOwned::from_bytes(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error().into())
-        }
+
+
+
+
+
+}
     }
 
     impl_ia5_string!(Ia5String);
@@ -143,59 +143,59 @@ mod allocation {
     impl Deref for Ia5String {
         type Target = StringOwned;
 
-        fn deref(&self) -> &Self::Target {
-            &self.inner
-        }
+        fn deref(&self) -> &Self::Target { unreachable!() 
+
+}
     }
 
     impl<'a> From<Ia5StringRef<'a>> for Ia5String {
-        fn from(ia5_string: Ia5StringRef<'a>) -> Ia5String {
-            Self {
-                inner: ia5_string.inner.to_owned(),
-            }
-        }
+        fn from(ia5_string: Ia5StringRef<'a>) -> Ia5String { unreachable!() 
+
+
+
+}
     }
 
     impl<'a> From<&'a Ia5String> for AnyRef<'a> {
-        fn from(ia5_string: &'a Ia5String) -> AnyRef<'a> {
-            AnyRef::from_tag_and_value(Tag::Ia5String, ia5_string.inner.as_ref())
-        }
+        fn from(ia5_string: &'a Ia5String) -> AnyRef<'a> { unreachable!() 
+
+}
     }
 
     impl<'a> From<&'a Ia5String> for Ia5StringRef<'a> {
-        fn from(ia5_string: &'a Ia5String) -> Ia5StringRef<'a> {
-            ia5_string.owned_to_ref()
-        }
+        fn from(ia5_string: &'a Ia5String) -> Ia5StringRef<'a> { unreachable!() 
+
+}
     }
 
     impl<'a> RefToOwned<'a> for Ia5StringRef<'a> {
         type Owned = Ia5String;
-        fn ref_to_owned(&self) -> Self::Owned {
-            Ia5String {
-                inner: self.inner.to_owned(),
-            }
-        }
+        fn ref_to_owned(&self) -> Self::Owned { unreachable!() 
+
+
+
+}
     }
 
     impl OwnedToRef for Ia5String {
         type Borrowed<'a> = Ia5StringRef<'a>;
-        fn owned_to_ref(&self) -> Self::Borrowed<'_> {
-            Ia5StringRef {
-                inner: self.inner.as_ref(),
-            }
-        }
+        fn owned_to_ref(&self) -> Self::Borrowed<'_> { unreachable!() 
+
+
+
+}
     }
 
     impl TryFrom<String> for Ia5String {
         type Error = Error;
 
-        fn try_from(input: String) -> Result<Self> {
-            Ia5StringRef::new(&input)?;
+        fn try_from(input: String) -> Result<Self> { unreachable!() 
 
-            StringOwned::new(input)
-                .map(|inner| Self { inner })
-                .map_err(|_| Self::TAG.value_error().into())
-        }
+
+
+
+
+}
     }
 }
 

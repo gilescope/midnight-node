@@ -14,12 +14,12 @@ pub use value::*;
 
 pub trait PlutusDataJson: Clone + Debug {
     fn to_json(&self) -> serde_json::Value;
-    fn to_json_string(&self) -> String {
-        self.to_json().to_string()
-    }
-    fn to_constr_field(&self) -> Vec<serde_json::Value> {
-        vec![self.to_json()]
-    }
+    fn to_json_string(&self) -> String { unreachable!() 
+
+}
+    fn to_constr_field(&self) -> Vec<serde_json::Value> { unreachable!() 
+
+}
 }
 
 #[derive(Clone, Debug)]
@@ -33,61 +33,61 @@ pub enum PlutusData {
 }
 
 impl PlutusDataJson for PlutusData {
-    fn to_json(&self) -> serde_json::Value {
-        match self {
-            PlutusData::Integer(int) => int.to_json(),
-            PlutusData::ByteString(bytes) => bytes.to_json(),
-            PlutusData::List(list) => list.to_json(),
-            PlutusData::Map(map) => map.to_json(),
-            PlutusData::Bool(bool) => bool.to_json(),
-            PlutusData::Constr(constr) => constr.to_json(),
-        }
-    }
+    fn to_json(&self) -> serde_json::Value { unreachable!() 
 
-    fn to_json_string(&self) -> String {
-        self.to_json().to_string()
-    }
 
-    fn to_constr_field(&self) -> Vec<serde_json::Value> {
-        match self {
-            PlutusData::Integer(int) => vec![int.to_json()],
-            PlutusData::ByteString(bytes) => vec![bytes.to_json()],
-            PlutusData::List(list) => vec![list.to_json()],
-            PlutusData::Map(map) => vec![map.to_json()],
-            PlutusData::Bool(bool) => vec![bool.to_json()],
-            PlutusData::Constr(constr) => constr.fields.to_constr_field(),
-        }
-    }
+
+
+
+
+
+
+}
+
+    fn to_json_string(&self) -> String { unreachable!() 
+
+}
+
+    fn to_constr_field(&self) -> Vec<serde_json::Value> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 // Implementation for Box<PlutusData>
 impl PlutusDataJson for Box<PlutusData> {
-    fn to_json(&self) -> serde_json::Value {
-        self.as_ref().to_json()
-    }
+    fn to_json(&self) -> serde_json::Value { unreachable!() 
 
-    fn to_json_string(&self) -> String {
-        self.to_json().to_string()
-    }
+}
 
-    fn to_constr_field(&self) -> Vec<serde_json::Value> {
-        self.as_ref().to_constr_field()
-    }
+    fn to_json_string(&self) -> String { unreachable!() 
+
+}
+
+    fn to_constr_field(&self) -> Vec<serde_json::Value> { unreachable!() 
+
+}
 }
 
 // Implementation for Box<List<T>>
 impl<T: PlutusDataJson + Clone> PlutusDataJson for Box<List<T>> {
-    fn to_json(&self) -> serde_json::Value {
-        self.as_ref().to_json()
-    }
+    fn to_json(&self) -> serde_json::Value { unreachable!() 
 
-    fn to_json_string(&self) -> String {
-        self.to_json().to_string()
-    }
+}
 
-    fn to_constr_field(&self) -> Vec<serde_json::Value> {
-        vec![self.to_json()]
-    }
+    fn to_json_string(&self) -> String { unreachable!() 
+
+}
+
+    fn to_constr_field(&self) -> Vec<serde_json::Value> { unreachable!() 
+
+}
 }
 
 // Macro to implement PlutusDataJson for Box<SingleType>

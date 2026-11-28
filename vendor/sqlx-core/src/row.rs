@@ -16,9 +16,9 @@ pub trait Row: Unpin + Send + Sync + 'static {
 
     /// Returns `true` if this row has no columns.
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    fn is_empty(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns the number of columns in this row.
     #[inline]
@@ -38,17 +38,17 @@ pub trait Row: Unpin + Send + Sync + 'static {
     fn column<I>(&self, index: I) -> &<Self::Database as Database>::Column
     where
         I: ColumnIndex<Self>,
-    {
-        self.try_column(index).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Gets the column information at `index` or a `ColumnIndexOutOfBounds` error if out of bounds.
     fn try_column<I>(&self, index: I) -> Result<&<Self::Database as Database>::Column, Error>
     where
         I: ColumnIndex<Self>,
-    {
-        Ok(&self.columns()[index.index(self)?])
-    }
+    { unreachable!() 
+
+}
 
     /// Gets all columns in this statement.
     fn columns(&self) -> &[<Self::Database as Database>::Column];
@@ -89,9 +89,9 @@ pub trait Row: Unpin + Send + Sync + 'static {
     where
         I: ColumnIndex<Self>,
         T: Decode<'r, Self::Database>,
-    {
-        self.try_get_unchecked::<T, I>(index).unwrap()
-    }
+    { unreachable!() 
+
+}
 
     /// Index into the database row and decode a single value.
     ///

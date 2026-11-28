@@ -26,9 +26,9 @@ impl<T> Deref for UnSyncPhaseGuard<'_, T> {
 }
 
 impl<T> Phased for UnSyncPhaseGuard<'_, T> {
-    fn phase(this: &Self) -> Phase {
-        this.2
-    }
+    fn phase(this: &Self) -> Phase { unreachable!() 
+
+}
 }
 
 impl<'a, T: ?Sized> UnSyncPhaseGuard<'a, T> {
@@ -107,15 +107,15 @@ impl<T> Deref for UnSyncReadPhaseGuard<'_, T> {
 }
 
 impl<T> Phased for UnSyncReadPhaseGuard<'_, T> {
-    fn phase(this: &Self) -> Phase {
-        this.phase()
-    }
+    fn phase(this: &Self) -> Phase { unreachable!() 
+
+}
 }
 impl<T> Clone for UnSyncReadPhaseGuard<'_, T> {
-    fn clone(&self) -> Self {
-        self.1.set(self.1.get().checked_add(READER_UNITY).unwrap());
-        Self(self.0, self.1)
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+
+}
 }
 
 impl<'a, T: ?Sized> UnSyncReadPhaseGuard<'a, T> {
@@ -208,9 +208,9 @@ unsafe impl<'a, T: 'a> PhaseLocker<'a, T> for UnSyncPhaseLocker {
 }
 
 impl Phased for UnSyncPhaseLocker {
-    fn phase(this: &Self) -> Phase {
-        this.phase()
-    }
+    fn phase(this: &Self) -> Phase { unreachable!() 
+
+}
 }
 
 impl UnSyncPhaseLocker {

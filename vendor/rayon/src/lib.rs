@@ -140,16 +140,16 @@ unsafe impl<T: Send> Sync for SendPtr<T> {}
 
 impl<T> SendPtr<T> {
     // Helper to avoid disjoint captures of `send_ptr.0`
-    fn get(self) -> *mut T {
-        self.0
-    }
+    fn get(self) -> *mut T { unreachable!() 
+
+}
 }
 
 // Implement Clone without the T: Clone bound from the derive
 impl<T> Clone for SendPtr<T> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 // Implement Copy without the T: Copy bound from the derive

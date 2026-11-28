@@ -12,9 +12,9 @@ pub struct VfInfoTxRate {
 }
 
 impl VfInfoTxRate {
-    pub fn new(vf_id: u32, rate: u32) -> Self {
-        Self { vf_id, rate }
-    }
+    pub fn new(vf_id: u32, rate: u32) -> Self { unreachable!() 
+
+}
 }
 
 buffer!(VfInfoTxRateBuffer(VF_INFO_TX_RATE_LEN) {

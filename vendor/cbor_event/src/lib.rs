@@ -91,13 +91,13 @@ const CBOR_PAYLOAD_LENGTH_U64: u8 = 27;
 /// [`Serialize`](./se/trait.Serialize.html) and
 /// [`Deserialize`](./de/trait.Deserialize.html).
 ///
-pub fn test_encode_decode<V: Sized + PartialEq + Serialize + Deserialize>(v: &V) -> Result<bool> {
-    let mut se = se::Serializer::new_vec();
-    v.serialize(&mut se)?;
-    let bytes = se.finalize();
+pub fn test_encode_decode<V: Sized + PartialEq + Serialize + Deserialize>(v: &V) -> Result<bool> { unreachable!() 
 
-    let mut raw = de::Deserializer::from(std::io::Cursor::new(bytes));
-    let v_ = Deserialize::deserialize(&mut raw)?;
 
-    Ok(v == &v_)
+
+
+
+
+
+
 }

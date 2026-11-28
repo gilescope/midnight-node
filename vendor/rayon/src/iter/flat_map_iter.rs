@@ -15,18 +15,18 @@ pub struct FlatMapIter<I, F> {
 }
 
 impl<I: Debug, F> Debug for FlatMapIter<I, F> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("FlatMapIter")
-            .field("base", &self.base)
-            .finish()
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 impl<I, F> FlatMapIter<I, F> {
     /// Creates a new `FlatMapIter` iterator.
-    pub(super) fn new(base: I, map_op: F) -> Self {
-        FlatMapIter { base, map_op }
-    }
+    pub(super) fn new(base: I, map_op: F) -> Self { unreachable!() 
+
+}
 }
 
 impl<I, F, SI> ParallelIterator for FlatMapIter<I, F>
@@ -40,10 +40,10 @@ where
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        let consumer = FlatMapIterConsumer::new(consumer, &self.map_op);
-        self.base.drive_unindexed(consumer)
-    }
+    { unreachable!() 
+
+
+}
 }
 
 // ////////////////////////////////////////////////////////////////////////
@@ -55,9 +55,9 @@ struct FlatMapIterConsumer<'f, C, F> {
 }
 
 impl<'f, C, F> FlatMapIterConsumer<'f, C, F> {
-    fn new(base: C, map_op: &'f F) -> Self {
-        FlatMapIterConsumer { base, map_op }
-    }
+    fn new(base: C, map_op: &'f F) -> Self { unreachable!() 
+
+}
 }
 
 impl<'f, T, U, C, F> Consumer<T> for FlatMapIterConsumer<'f, C, F>
@@ -70,25 +70,25 @@ where
     type Reducer = C::Reducer;
     type Result = C::Result;
 
-    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) {
-        let (left, right, reducer) = self.base.split_at(index);
-        (
-            FlatMapIterConsumer::new(left, self.map_op),
-            FlatMapIterConsumer::new(right, self.map_op),
-            reducer,
-        )
-    }
+    fn split_at(self, index: usize) -> (Self, Self, C::Reducer) { unreachable!() 
 
-    fn into_folder(self) -> Self::Folder {
-        FlatMapIterFolder {
-            base: self.base.into_folder(),
-            map_op: self.map_op,
-        }
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+
+
+}
+
+    fn into_folder(self) -> Self::Folder { unreachable!() 
+
+
+
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<'f, T, U, C, F> UnindexedConsumer<T> for FlatMapIterConsumer<'f, C, F>
@@ -97,13 +97,13 @@ where
     F: Fn(T) -> U + Sync,
     U: IntoIterator,
 {
-    fn split_off_left(&self) -> Self {
-        FlatMapIterConsumer::new(self.base.split_off_left(), self.map_op)
-    }
+    fn split_off_left(&self) -> Self { unreachable!() 
 
-    fn to_reducer(&self) -> Self::Reducer {
-        self.base.to_reducer()
-    }
+}
+
+    fn to_reducer(&self) -> Self::Reducer { unreachable!() 
+
+}
 }
 
 struct FlatMapIterFolder<'f, C, F> {
@@ -119,27 +119,27 @@ where
 {
     type Result = C::Result;
 
-    fn consume(self, item: T) -> Self {
-        let map_op = self.map_op;
-        let base = self.base.consume_iter(map_op(item));
-        FlatMapIterFolder { base, map_op }
-    }
+    fn consume(self, item: T) -> Self { unreachable!() 
+
+
+
+}
 
     fn consume_iter<I>(self, iter: I) -> Self
     where
         I: IntoIterator<Item = T>,
-    {
-        let map_op = self.map_op;
-        let iter = iter.into_iter().flat_map(map_op);
-        let base = self.base.consume_iter(iter);
-        FlatMapIterFolder { base, map_op }
-    }
+    { unreachable!() 
 
-    fn complete(self) -> Self::Result {
-        self.base.complete()
-    }
 
-    fn full(&self) -> bool {
-        self.base.full()
-    }
+
+
+}
+
+    fn complete(self) -> Self::Result { unreachable!() 
+
+}
+
+    fn full(&self) -> bool { unreachable!() 
+
+}
 }

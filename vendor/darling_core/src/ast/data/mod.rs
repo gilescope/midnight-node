@@ -27,13 +27,13 @@ impl<V, F> Data<V, F> {
     ///
     /// # Panics
     /// This function will panic if passed `syn::Data::Union`.
-    pub fn empty_from(src: &syn::Data) -> Self {
-        match *src {
-            syn::Data::Enum(_) => Data::Enum(vec![]),
-            syn::Data::Struct(ref vd) => Data::Struct(Fields::empty_from(&vd.fields)),
-            syn::Data::Union(_) => panic!("Unions are not supported"),
-        }
-    }
+    pub fn empty_from(src: &syn::Data) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Creates an empty body of the same shape as the passed-in body.
     ///
@@ -83,64 +83,64 @@ impl<V, F> Data<V, F> {
     pub fn map_struct<T, U>(self, mut map: T) -> Data<V, U>
     where
         T: FnMut(Fields<F>) -> Fields<U>,
-    {
-        match self {
-            Data::Enum(v) => Data::Enum(v),
-            Data::Struct(f) => Data::Struct(map(f)),
-        }
-    }
+    { unreachable!() 
+
+
+
+
+}
 
     /// Consumes the `Data`, returning `Fields<F>` if it was a struct.
-    pub fn take_struct(self) -> Option<Fields<F>> {
-        match self {
-            Data::Enum(_) => None,
-            Data::Struct(f) => Some(f),
-        }
-    }
+    pub fn take_struct(self) -> Option<Fields<F>> { unreachable!() 
+
+
+
+
+}
 
     /// Consumes the `Data`, returning `Vec<V>` if it was an enum.
-    pub fn take_enum(self) -> Option<Vec<V>> {
-        match self {
-            Data::Enum(v) => Some(v),
-            Data::Struct(_) => None,
-        }
-    }
+    pub fn take_enum(self) -> Option<Vec<V>> { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this instance is `Data::Enum`.
-    pub fn is_enum(&self) -> bool {
-        match *self {
-            Data::Enum(_) => true,
-            Data::Struct(_) => false,
-        }
-    }
+    pub fn is_enum(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this instance is `Data::Struct`.
-    pub fn is_struct(&self) -> bool {
-        !self.is_enum()
-    }
+    pub fn is_struct(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<V: FromVariant, F: FromField> Data<V, F> {
     /// Attempt to convert from a `syn::Data` instance.
-    pub fn try_from(body: &syn::Data) -> Result<Self> {
-        match *body {
-            syn::Data::Enum(ref data) => {
-                let mut errors = Error::accumulator();
-                let items = data
-                    .variants
-                    .iter()
-                    .filter_map(|v| errors.handle(FromVariant::from_variant(v)))
-                    .collect();
+    pub fn try_from(body: &syn::Data) -> Result<Self> { unreachable!() 
 
-                errors.finish_with(Data::Enum(items))
-            }
-            syn::Data::Struct(ref data) => Ok(Data::Struct(Fields::try_from(&data.fields)?)),
-            // This deliberately doesn't set a span on the error message, as the error is most useful if
-            // applied to the call site of the offending macro. Given that the message is very generic,
-            // putting it on the union keyword ends up being confusing.
-            syn::Data::Union(_) => Err(Error::custom("Unions are not supported")),
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<V: UsesTypeParams, F: UsesTypeParams> UsesTypeParams for Data<V, F> {
@@ -148,12 +148,12 @@ impl<V: UsesTypeParams, F: UsesTypeParams> UsesTypeParams for Data<V, F> {
         &self,
         options: &usage::Options,
         type_set: &'a IdentSet,
-    ) -> IdentRefSet<'a> {
-        match *self {
-            Data::Struct(ref v) => v.uses_type_params(options, type_set),
-            Data::Enum(ref v) => v.uses_type_params(options, type_set),
-        }
-    }
+    ) -> IdentRefSet<'a> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<V: UsesLifetimes, F: UsesLifetimes> UsesLifetimes for Data<V, F> {
@@ -161,12 +161,12 @@ impl<V: UsesLifetimes, F: UsesLifetimes> UsesLifetimes for Data<V, F> {
         &self,
         options: &usage::Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        match *self {
-            Data::Struct(ref v) => v.uses_lifetimes(options, lifetimes),
-            Data::Enum(ref v) => v.uses_lifetimes(options, lifetimes),
-        }
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+
+
+
+}
 }
 
 /// Equivalent to `syn::Fields`, but replaces the AST element with a generic.
@@ -190,12 +190,12 @@ impl<T> Fields<T> {
     }
 
     /// Adds a [`Span`] to [`Fields`].
-    pub fn with_span(mut self, span: Span) -> Self {
-        if self.span.is_none() {
-            self.span = Some(span);
-        }
-        self
-    }
+    pub fn with_span(mut self, span: Span) -> Self { unreachable!() 
+
+
+
+
+}
 
     pub fn empty_from(vd: &syn::Fields) -> Self {
         Self::new(vd.into(), Vec::new())
@@ -203,9 +203,9 @@ impl<T> Fields<T> {
 
     /// Splits the `Fields` into its style and fields for further processing.
     /// Returns an empty `Vec` for `Unit` data.
-    pub fn split(self) -> (Style, Vec<T>) {
-        (self.style, self.fields)
-    }
+    pub fn split(self) -> (Style, Vec<T>) { unreachable!() 
+
+}
 
     /// Returns true if this variant's data makes it a newtype.
     pub fn is_newtype(&self) -> bool {
@@ -216,9 +216,9 @@ impl<T> Fields<T> {
         self.style.is_unit()
     }
 
-    pub fn is_tuple(&self) -> bool {
-        self.style.is_tuple()
-    }
+    pub fn is_tuple(&self) -> bool { unreachable!() 
+
+}
 
     pub fn is_struct(&self) -> bool {
         self.style.is_struct()
@@ -255,78 +255,78 @@ impl<T> Fields<T> {
     }
 
     /// Returns `true` if the `Fields` contains no fields.
-    pub fn is_empty(&self) -> bool {
-        self.fields.is_empty()
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
 }
 
 impl<F: FromField> Fields<F> {
-    pub fn try_from(fields: &syn::Fields) -> Result<Self> {
-        let mut errors = Error::accumulator();
-        let items = {
-            match &fields {
-                syn::Fields::Named(fields) => fields
-                    .named
-                    .iter()
-                    .filter_map(|field| {
-                        errors.handle(FromField::from_field(field).map_err(|err| {
-                            // There should always be an ident here, since this is a collection
-                            // of named fields, but `syn` doesn't prevent someone from manually
-                            // constructing an invalid collection so a guard is still warranted.
-                            if let Some(ident) = &field.ident {
-                                err.at(ident)
-                            } else {
-                                err
-                            }
-                        }))
-                    })
-                    .collect(),
-                syn::Fields::Unnamed(fields) => fields
-                    .unnamed
-                    .iter()
-                    .filter_map(|field| errors.handle(FromField::from_field(field)))
-                    .collect(),
-                syn::Fields::Unit => vec![],
-            }
-        };
+    pub fn try_from(fields: &syn::Fields) -> Result<Self> { unreachable!() 
 
-        errors.finish()?;
 
-        Ok(Self::new(fields.into(), items).with_span(fields.span()))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: ToTokens> ToTokens for Fields<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        let fields = &self.fields;
-        // An unknown Span should be `Span::call_site()`;
-        // https://docs.rs/syn/1.0.12/syn/spanned/trait.Spanned.html#tymethod.span
-        let span = self.span.unwrap_or_else(Span::call_site);
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
 
-        match self.style {
-            Style::Struct => {
-                let trailing_comma = {
-                    if fields.is_empty() {
-                        quote!()
-                    } else {
-                        quote!(,)
-                    }
-                };
 
-                tokens.extend(quote_spanned![span => { #(#fields),* #trailing_comma }]);
-            }
-            Style::Tuple => {
-                tokens.extend(quote_spanned![span => ( #(#fields),* )]);
-            }
-            Style::Unit => {}
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: PartialEq> PartialEq for Fields<T> {
-    fn eq(&self, other: &Self) -> bool {
-        self.style == other.style && self.fields == other.fields
-    }
+    fn eq(&self, other: &Self) -> bool { unreachable!() 
+
+}
 }
 
 impl<T: Eq> Eq for Fields<T> {}
@@ -335,21 +335,21 @@ impl<T> IntoIterator for Fields<T> {
     type Item = T;
     type IntoIter = vec::IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.fields.into_iter()
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
+
+}
 }
 
 impl<T> From<Style> for Fields<T> {
-    fn from(style: Style) -> Self {
-        Self::new(style, Vec::new())
-    }
+    fn from(style: Style) -> Self { unreachable!() 
+
+}
 }
 
 impl<T, U: Into<Vec<T>>> From<(Style, U)> for Fields<T> {
-    fn from((style, fields): (Style, U)) -> Self {
-        style.with_fields(fields)
-    }
+    fn from((style, fields): (Style, U)) -> Self { unreachable!() 
+
+}
 }
 
 impl<T: UsesTypeParams> UsesTypeParams for Fields<T> {
@@ -357,9 +357,9 @@ impl<T: UsesTypeParams> UsesTypeParams for Fields<T> {
         &self,
         options: &usage::Options,
         type_set: &'a IdentSet,
-    ) -> IdentRefSet<'a> {
-        self.fields.uses_type_params(options, type_set)
-    }
+    ) -> IdentRefSet<'a> { unreachable!() 
+
+}
 }
 
 impl<T: UsesLifetimes> UsesLifetimes for Fields<T> {
@@ -367,9 +367,9 @@ impl<T: UsesLifetimes> UsesLifetimes for Fields<T> {
         &self,
         options: &usage::Options,
         lifetimes: &'a LifetimeSet,
-    ) -> LifetimeRefSet<'a> {
-        self.fields.uses_lifetimes(options, lifetimes)
-    }
+    ) -> LifetimeRefSet<'a> { unreachable!() 
+
+}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -384,24 +384,24 @@ impl Style {
         self == Style::Unit
     }
 
-    pub fn is_tuple(self) -> bool {
-        self == Style::Tuple
-    }
+    pub fn is_tuple(self) -> bool { unreachable!() 
+
+}
 
     pub fn is_struct(self) -> bool {
         self == Style::Struct
     }
 
     /// Creates a new `Fields` of the specified style with the passed-in fields.
-    fn with_fields<T, U: Into<Vec<T>>>(self, fields: U) -> Fields<T> {
-        Fields::new(self, fields.into())
-    }
+    fn with_fields<T, U: Into<Vec<T>>>(self, fields: U) -> Fields<T> { unreachable!() 
+
+}
 }
 
 impl From<syn::Fields> for Style {
-    fn from(vd: syn::Fields) -> Self {
-        (&vd).into()
-    }
+    fn from(vd: syn::Fields) -> Self { unreachable!() 
+
+}
 }
 
 impl From<&syn::Fields> for Style {

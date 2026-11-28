@@ -6,42 +6,42 @@ impl Timestamp {
     /// Based on [`google::protobuf::util::CreateNormalized`][1].
     ///
     /// [1]: https://github.com/google/protobuf/blob/v3.3.2/src/google/protobuf/util/time_util.cc#L59-L77
-    pub fn normalize(&mut self) {
-        // Make sure nanos is in the range.
-        if self.nanos <= -NANOS_PER_SECOND || self.nanos >= NANOS_PER_SECOND {
-            if let Some(seconds) = self
-                .seconds
-                .checked_add((self.nanos / NANOS_PER_SECOND) as i64)
-            {
-                self.seconds = seconds;
-                self.nanos %= NANOS_PER_SECOND;
-            } else if self.nanos < 0 {
-                // Negative overflow! Set to the earliest normal value.
-                self.seconds = i64::MIN;
-                self.nanos = 0;
-            } else {
-                // Positive overflow! Set to the latest normal value.
-                self.seconds = i64::MAX;
-                self.nanos = 999_999_999;
-            }
-        }
+    pub fn normalize(&mut self) { unreachable!() 
 
-        // For Timestamp nanos should be in the range [0, 999999999].
-        if self.nanos < 0 {
-            if let Some(seconds) = self.seconds.checked_sub(1) {
-                self.seconds = seconds;
-                self.nanos += NANOS_PER_SECOND;
-            } else {
-                // Negative overflow! Set to the earliest normal value.
-                debug_assert_eq!(self.seconds, i64::MIN);
-                self.nanos = 0;
-            }
-        }
 
-        // TODO: should this be checked?
-        // debug_assert!(self.seconds >= -62_135_596_800 && self.seconds <= 253_402_300_799,
-        //               "invalid timestamp: {:?}", self);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Normalizes the timestamp to a canonical format, returning the original value if it cannot be
     /// normalized.
@@ -49,34 +49,34 @@ impl Timestamp {
     /// Normalization is based on [`google::protobuf::util::CreateNormalized`][1].
     ///
     /// [1]: https://github.com/google/protobuf/blob/v3.3.2/src/google/protobuf/util/time_util.cc#L59-L77
-    pub fn try_normalize(mut self) -> Result<Timestamp, Timestamp> {
-        let before = self;
-        self.normalize();
-        // If the seconds value has changed, and is either i64::MIN or i64::MAX, then the timestamp
-        // normalization overflowed.
-        if (self.seconds == i64::MAX || self.seconds == i64::MIN) && self.seconds != before.seconds
-        {
-            Err(before)
-        } else {
-            Ok(self)
-        }
-    }
+    pub fn try_normalize(mut self) -> Result<Timestamp, Timestamp> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Return a normalized copy of the timestamp to a canonical format.
     ///
     /// Based on [`google::protobuf::util::CreateNormalized`][1].
     ///
     /// [1]: https://github.com/google/protobuf/blob/v3.3.2/src/google/protobuf/util/time_util.cc#L59-L77
-    pub fn normalized(&self) -> Self {
-        let mut result = *self;
-        result.normalize();
-        result
-    }
+    pub fn normalized(&self) -> Self { unreachable!() 
+
+
+
+}
 
     /// Creates a new `Timestamp` at the start of the provided UTC date.
-    pub fn date(year: i64, month: u8, day: u8) -> Result<Timestamp, TimestampError> {
-        Timestamp::date_time_nanos(year, month, day, 0, 0, 0, 0)
-    }
+    pub fn date(year: i64, month: u8, day: u8) -> Result<Timestamp, TimestampError> { unreachable!() 
+
+}
 
     /// Creates a new `Timestamp` instance with the provided UTC date and time.
     pub fn date_time(
@@ -86,9 +86,9 @@ impl Timestamp {
         hour: u8,
         minute: u8,
         second: u8,
-    ) -> Result<Timestamp, TimestampError> {
-        Timestamp::date_time_nanos(year, month, day, hour, minute, second, 0)
-    }
+    ) -> Result<Timestamp, TimestampError> { unreachable!() 
+
+}
 
     /// Creates a new `Timestamp` instance with the provided UTC date and time.
     pub fn date_time_nanos(
@@ -99,51 +99,51 @@ impl Timestamp {
         minute: u8,
         second: u8,
         nanos: u32,
-    ) -> Result<Timestamp, TimestampError> {
-        let date_time = datetime::DateTime {
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second,
-            nanos,
-        };
+    ) -> Result<Timestamp, TimestampError> { unreachable!() 
 
-        Timestamp::try_from(date_time)
-    }
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Name for Timestamp {
     const PACKAGE: &'static str = PACKAGE;
     const NAME: &'static str = "Timestamp";
 
-    fn type_url() -> String {
-        type_url_for::<Self>()
-    }
+    fn type_url() -> String { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "std")]
 impl From<std::time::SystemTime> for Timestamp {
-    fn from(system_time: std::time::SystemTime) -> Timestamp {
-        let (seconds, nanos) = match system_time.duration_since(std::time::UNIX_EPOCH) {
-            Ok(duration) => {
-                let seconds = i64::try_from(duration.as_secs()).unwrap();
-                (seconds, duration.subsec_nanos() as i32)
-            }
-            Err(error) => {
-                let duration = error.duration();
-                let seconds = i64::try_from(duration.as_secs()).unwrap();
-                let nanos = duration.subsec_nanos() as i32;
-                if nanos == 0 {
-                    (-seconds, 0)
-                } else {
-                    (-seconds - 1, 1_000_000_000 - nanos)
-                }
-            }
-        };
-        Timestamp { seconds, nanos }
-    }
+    fn from(system_time: std::time::SystemTime) -> Timestamp { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// A timestamp handling error.
@@ -167,22 +167,22 @@ pub enum TimestampError {
 }
 
 impl fmt::Display for TimestampError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            TimestampError::OutOfSystemRange(timestamp) => {
-                write!(
-                    f,
-                    "{timestamp} is not representable as a `SystemTime` because it is out of range",
-                )
-            }
-            TimestampError::ParseFailure => {
-                write!(f, "failed to parse RFC-3339 formatted timestamp")
-            }
-            TimestampError::InvalidDateTime => {
-                write!(f, "invalid date or time")
-            }
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl core::error::Error for TimestampError {}
@@ -191,41 +191,41 @@ impl core::error::Error for TimestampError {}
 impl TryFrom<Timestamp> for std::time::SystemTime {
     type Error = TimestampError;
 
-    fn try_from(mut timestamp: Timestamp) -> Result<std::time::SystemTime, Self::Error> {
-        let orig_timestamp = timestamp;
-        timestamp.normalize();
+    fn try_from(mut timestamp: Timestamp) -> Result<std::time::SystemTime, Self::Error> { unreachable!() 
 
-        let system_time = if timestamp.seconds >= 0 {
-            std::time::UNIX_EPOCH.checked_add(time::Duration::from_secs(timestamp.seconds as u64))
-        } else {
-            std::time::UNIX_EPOCH.checked_sub(time::Duration::from_secs(
-                timestamp
-                    .seconds
-                    .checked_neg()
-                    .ok_or(TimestampError::OutOfSystemRange(timestamp))? as u64,
-            ))
-        };
 
-        let system_time = system_time.and_then(|system_time| {
-            system_time.checked_add(time::Duration::from_nanos(timestamp.nanos as u64))
-        });
 
-        system_time.ok_or(TimestampError::OutOfSystemRange(orig_timestamp))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl FromStr for Timestamp {
     type Err = TimestampError;
 
-    fn from_str(s: &str) -> Result<Timestamp, TimestampError> {
-        datetime::parse_timestamp(s).ok_or(TimestampError::ParseFailure)
-    }
+    fn from_str(s: &str) -> Result<Timestamp, TimestampError> { unreachable!() 
+
+}
 }
 
 impl fmt::Display for Timestamp {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        datetime::DateTime::from(*self).fmt(f)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(kani)]

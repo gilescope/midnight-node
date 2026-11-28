@@ -147,27 +147,27 @@ where
     I: HmacImpl<H>,
 {
     /// Initiates the HKDF-Extract context with the given optional salt
-    pub fn new(salt: Option<&[u8]>) -> Self {
-        let default_salt = Output::<H>::default();
-        let salt = salt.unwrap_or(&default_salt);
-        Self {
-            hmac: I::new_from_slice(salt),
-            _pd: PhantomData,
-        }
-    }
+    pub fn new(salt: Option<&[u8]>) -> Self { unreachable!() 
+
+
+
+
+
+
+}
 
     /// Feeds in additional input key material to the HKDF-Extract context
-    pub fn input_ikm(&mut self, ikm: &[u8]) {
-        self.hmac.update(ikm);
-    }
+    pub fn input_ikm(&mut self, ikm: &[u8]) { unreachable!() 
+
+}
 
     /// Completes the HKDF-Extract operation, returning both the generated pseudorandom key and
     /// `Hkdf` struct for expanding.
-    pub fn finalize(self) -> (Output<H>, Hkdf<H, I>) {
-        let prk = self.hmac.finalize();
-        let hkdf = Hkdf::from_prk(&prk).expect("PRK size is correct");
-        (prk, hkdf)
-    }
+    pub fn finalize(self) -> (Output<H>, Hkdf<H, I>) { unreachable!() 
+
+
+
+}
 }
 
 impl<H, I> fmt::Debug for HkdfExtract<H, I>
@@ -176,11 +176,11 @@ where
     I: HmacImpl<H>,
     I::Core: AlgorithmName,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("HkdfExtract<")?;
-        <I::Core as AlgorithmName>::write_alg_name(f)?;
-        f.write_str("> { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Structure representing the HKDF, capable of HKDF-Expand and HKDF-Extract operations.
@@ -196,31 +196,31 @@ impl<H: OutputSizeUser, I: HmacImpl<H>> Hkdf<H, I> {
     /// Convenience method for [`extract`][Hkdf::extract] when the generated
     /// pseudorandom key can be ignored and only HKDF-Expand operation is needed. This is the most
     /// common constructor.
-    pub fn new(salt: Option<&[u8]>, ikm: &[u8]) -> Self {
-        let (_, hkdf) = Self::extract(salt, ikm);
-        hkdf
-    }
+    pub fn new(salt: Option<&[u8]>, ikm: &[u8]) -> Self { unreachable!() 
+
+
+}
 
     /// Create `Hkdf` from an already cryptographically strong pseudorandom key
     /// as per section 3.3 from RFC5869.
-    pub fn from_prk(prk: &[u8]) -> Result<Self, InvalidPrkLength> {
-        // section 2.3 specifies that prk must be "at least HashLen octets"
-        if prk.len() < <H as OutputSizeUser>::OutputSize::to_usize() {
-            return Err(InvalidPrkLength);
-        }
-        Ok(Self {
-            hmac: I::new_core(prk),
-            _pd: PhantomData,
-        })
-    }
+    pub fn from_prk(prk: &[u8]) -> Result<Self, InvalidPrkLength> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// The RFC5869 HKDF-Extract operation returning both the generated
     /// pseudorandom key and `Hkdf` struct for expanding.
-    pub fn extract(salt: Option<&[u8]>, ikm: &[u8]) -> (Output<H>, Self) {
-        let mut extract_ctx = HkdfExtract::new(salt);
-        extract_ctx.input_ikm(ikm);
-        extract_ctx.finalize()
-    }
+    pub fn extract(salt: Option<&[u8]>, ikm: &[u8]) -> (Output<H>, Self) { unreachable!() 
+
+
+
+}
 
     /// The RFC5869 HKDF-Expand operation. This is equivalent to calling
     /// [`expand`][Hkdf::extract] with the `info` argument set equal to the
@@ -229,46 +229,46 @@ impl<H: OutputSizeUser, I: HmacImpl<H>> Hkdf<H, I> {
         &self,
         info_components: &[&[u8]],
         okm: &mut [u8],
-    ) -> Result<(), InvalidLength> {
-        let mut prev: Option<Output<H>> = None;
+    ) -> Result<(), InvalidLength> { unreachable!() 
 
-        let chunk_len = <H as OutputSizeUser>::OutputSize::USIZE;
-        if okm.len() > chunk_len * 255 {
-            return Err(InvalidLength);
-        }
 
-        for (block_n, block) in okm.chunks_mut(chunk_len).enumerate() {
-            let mut hmac = I::from_core(&self.hmac);
 
-            if let Some(ref prev) = prev {
-                hmac.update(prev)
-            };
 
-            // Feed in the info components in sequence. This is equivalent to feeding in the
-            // concatenation of all the info components
-            for info in info_components {
-                hmac.update(info);
-            }
 
-            hmac.update(&[block_n as u8 + 1]);
 
-            let output = hmac.finalize();
 
-            let block_len = block.len();
-            block.copy_from_slice(&output[..block_len]);
 
-            prev = Some(output);
-        }
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// The RFC5869 HKDF-Expand operation
     ///
     /// If you don't have any `info` to pass, use an empty slice.
-    pub fn expand(&self, info: &[u8], okm: &mut [u8]) -> Result<(), InvalidLength> {
-        self.expand_multi_info(&[info], okm)
-    }
+    pub fn expand(&self, info: &[u8], okm: &mut [u8]) -> Result<(), InvalidLength> { unreachable!() 
+
+}
 }
 
 impl<H, I> fmt::Debug for Hkdf<H, I>
@@ -277,11 +277,11 @@ where
     I: HmacImpl<H>,
     I::Core: AlgorithmName,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Hkdf<")?;
-        <I::Core as AlgorithmName>::write_alg_name(f)?;
-        f.write_str("> { ... }")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+
+
+}
 }
 
 /// Sealed trait implemented for [`Hmac`] and [`SimpleHmac`].

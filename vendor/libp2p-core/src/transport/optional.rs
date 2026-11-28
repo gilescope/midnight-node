@@ -40,15 +40,15 @@ impl<T> OptionalTransport<T> {
     }
 
     /// Builds a disabled `OptionalTransport`.
-    pub fn none() -> OptionalTransport<T> {
-        OptionalTransport(None)
-    }
+    pub fn none() -> OptionalTransport<T> { unreachable!() 
+
+}
 }
 
 impl<T> From<T> for OptionalTransport<T> {
-    fn from(inner: T) -> Self {
-        OptionalTransport(Some(inner))
-    }
+    fn from(inner: T) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Transport for OptionalTransport<T>

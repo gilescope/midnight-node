@@ -9,15 +9,15 @@ pub struct Chunks<'data, T> {
 }
 
 impl<'data, T> Chunks<'data, T> {
-    pub(super) fn new(chunk_size: usize, slice: &'data [T]) -> Self {
-        Self { chunk_size, slice }
-    }
+    pub(super) fn new(chunk_size: usize, slice: &'data [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<T> Clone for Chunks<'_, T> {
-    fn clone(&self) -> Self {
-        Chunks { ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, T: Sync> ParallelIterator for Chunks<'data, T> {
@@ -26,36 +26,36 @@ impl<'data, T: Sync> ParallelIterator for Chunks<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Sync> IndexedParallelIterator for Chunks<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.slice.len().div_ceil(self.chunk_size)
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(ChunksProducer {
-            chunk_size: self.chunk_size,
-            slice: self.slice,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct ChunksProducer<'data, T: Sync> {
@@ -67,24 +67,24 @@ impl<'data, T: 'data + Sync> Producer for ChunksProducer<'data, T> {
     type Item = &'data [T];
     type IntoIter = ::std::slice::Chunks<'data, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.slice.chunks(self.chunk_size)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let elem_index = Ord::min(index * self.chunk_size, self.slice.len());
-        let (left, right) = self.slice.split_at(elem_index);
-        (
-            ChunksProducer {
-                chunk_size: self.chunk_size,
-                slice: left,
-            },
-            ChunksProducer {
-                chunk_size: self.chunk_size,
-                slice: right,
-            },
-        )
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parallel iterator over immutable non-overlapping chunks of a slice
@@ -96,29 +96,29 @@ pub struct ChunksExact<'data, T> {
 }
 
 impl<'data, T> ChunksExact<'data, T> {
-    pub(super) fn new(chunk_size: usize, slice: &'data [T]) -> Self {
-        let rem_len = slice.len() % chunk_size;
-        let len = slice.len() - rem_len;
-        let (slice, rem) = slice.split_at(len);
-        Self {
-            chunk_size,
-            slice,
-            rem,
-        }
-    }
+    pub(super) fn new(chunk_size: usize, slice: &'data [T]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the remainder of the original slice that is not going to be
     /// returned by the iterator. The returned slice has at most `chunk_size-1`
     /// elements.
-    pub fn remainder(&self) -> &'data [T] {
-        self.rem
-    }
+    pub fn remainder(&self) -> &'data [T] { unreachable!() 
+
+}
 }
 
 impl<T> Clone for ChunksExact<'_, T> {
-    fn clone(&self) -> Self {
-        ChunksExact { ..*self }
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, T: Sync> ParallelIterator for ChunksExact<'data, T> {
@@ -127,36 +127,36 @@ impl<'data, T: Sync> ParallelIterator for ChunksExact<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Sync> IndexedParallelIterator for ChunksExact<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.slice.len() / self.chunk_size
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(ChunksExactProducer {
-            chunk_size: self.chunk_size,
-            slice: self.slice,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct ChunksExactProducer<'data, T: Sync> {
@@ -168,24 +168,24 @@ impl<'data, T: 'data + Sync> Producer for ChunksExactProducer<'data, T> {
     type Item = &'data [T];
     type IntoIter = ::std::slice::ChunksExact<'data, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.slice.chunks_exact(self.chunk_size)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let elem_index = index * self.chunk_size;
-        let (left, right) = self.slice.split_at(elem_index);
-        (
-            ChunksExactProducer {
-                chunk_size: self.chunk_size,
-                slice: left,
-            },
-            ChunksExactProducer {
-                chunk_size: self.chunk_size,
-                slice: right,
-            },
-        )
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parallel iterator over mutable non-overlapping chunks of a slice
@@ -196,9 +196,9 @@ pub struct ChunksMut<'data, T> {
 }
 
 impl<'data, T> ChunksMut<'data, T> {
-    pub(super) fn new(chunk_size: usize, slice: &'data mut [T]) -> Self {
-        Self { chunk_size, slice }
-    }
+    pub(super) fn new(chunk_size: usize, slice: &'data mut [T]) -> Self { unreachable!() 
+
+}
 }
 
 impl<'data, T: Send> ParallelIterator for ChunksMut<'data, T> {
@@ -207,36 +207,36 @@ impl<'data, T: Send> ParallelIterator for ChunksMut<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for ChunksMut<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.slice.len().div_ceil(self.chunk_size)
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(ChunksMutProducer {
-            chunk_size: self.chunk_size,
-            slice: self.slice,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct ChunksMutProducer<'data, T: Send> {
@@ -248,24 +248,24 @@ impl<'data, T: 'data + Send> Producer for ChunksMutProducer<'data, T> {
     type Item = &'data mut [T];
     type IntoIter = ::std::slice::ChunksMut<'data, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.slice.chunks_mut(self.chunk_size)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let elem_index = Ord::min(index * self.chunk_size, self.slice.len());
-        let (left, right) = self.slice.split_at_mut(elem_index);
-        (
-            ChunksMutProducer {
-                chunk_size: self.chunk_size,
-                slice: left,
-            },
-            ChunksMutProducer {
-                chunk_size: self.chunk_size,
-                slice: right,
-            },
-        )
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Parallel iterator over mutable non-overlapping chunks of a slice
@@ -277,16 +277,16 @@ pub struct ChunksExactMut<'data, T> {
 }
 
 impl<'data, T> ChunksExactMut<'data, T> {
-    pub(super) fn new(chunk_size: usize, slice: &'data mut [T]) -> Self {
-        let rem_len = slice.len() % chunk_size;
-        let len = slice.len() - rem_len;
-        let (slice, rem) = slice.split_at_mut(len);
-        Self {
-            chunk_size,
-            slice,
-            rem,
-        }
-    }
+    pub(super) fn new(chunk_size: usize, slice: &'data mut [T]) -> Self { unreachable!() 
+
+
+
+
+
+
+
+
+}
 
     /// Return the remainder of the original slice that is not going to be
     /// returned by the iterator. The returned slice has at most `chunk_size-1`
@@ -297,9 +297,9 @@ impl<'data, T> ChunksExactMut<'data, T> {
     /// iterator since that also consumes. This method is provided for parity
     /// with `std::iter::ChunksExactMut`, but consider calling `remainder()` or
     /// `take_remainder()` as alternatives.
-    pub fn into_remainder(self) -> &'data mut [T] {
-        self.rem
-    }
+    pub fn into_remainder(self) -> &'data mut [T] { unreachable!() 
+
+}
 
     /// Return the remainder of the original slice that is not going to be
     /// returned by the iterator. The returned slice has at most `chunk_size-1`
@@ -307,16 +307,16 @@ impl<'data, T> ChunksExactMut<'data, T> {
     ///
     /// Consider `take_remainder()` if you need access to the data with its
     /// original lifetime, rather than borrowing through `&mut self` here.
-    pub fn remainder(&mut self) -> &mut [T] {
-        self.rem
-    }
+    pub fn remainder(&mut self) -> &mut [T] { unreachable!() 
+
+}
 
     /// Return the remainder of the original slice that is not going to be
     /// returned by the iterator. The returned slice has at most `chunk_size-1`
     /// elements. Subsequent calls will return an empty slice.
-    pub fn take_remainder(&mut self) -> &'data mut [T] {
-        std::mem::take(&mut self.rem)
-    }
+    pub fn take_remainder(&mut self) -> &'data mut [T] { unreachable!() 
+
+}
 }
 
 impl<'data, T: Send> ParallelIterator for ChunksExactMut<'data, T> {
@@ -325,36 +325,36 @@ impl<'data, T: Send> ParallelIterator for ChunksExactMut<'data, T> {
     fn drive_unindexed<C>(self, consumer: C) -> C::Result
     where
         C: UnindexedConsumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn opt_len(&self) -> Option<usize> {
-        Some(self.len())
-    }
+}
+
+    fn opt_len(&self) -> Option<usize> { unreachable!() 
+
+}
 }
 
 impl<T: Send> IndexedParallelIterator for ChunksExactMut<'_, T> {
     fn drive<C>(self, consumer: C) -> C::Result
     where
         C: Consumer<Self::Item>,
-    {
-        bridge(self, consumer)
-    }
+    { unreachable!() 
 
-    fn len(&self) -> usize {
-        self.slice.len() / self.chunk_size
-    }
+}
+
+    fn len(&self) -> usize { unreachable!() 
+
+}
 
     fn with_producer<CB>(self, callback: CB) -> CB::Output
     where
         CB: ProducerCallback<Self::Item>,
-    {
-        callback.callback(ChunksExactMutProducer {
-            chunk_size: self.chunk_size,
-            slice: self.slice,
-        })
-    }
+    { unreachable!() 
+
+
+
+
+}
 }
 
 struct ChunksExactMutProducer<'data, T: Send> {
@@ -366,22 +366,22 @@ impl<'data, T: 'data + Send> Producer for ChunksExactMutProducer<'data, T> {
     type Item = &'data mut [T];
     type IntoIter = ::std::slice::ChunksExactMut<'data, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
-        self.slice.chunks_exact_mut(self.chunk_size)
-    }
+    fn into_iter(self) -> Self::IntoIter { unreachable!() 
 
-    fn split_at(self, index: usize) -> (Self, Self) {
-        let elem_index = index * self.chunk_size;
-        let (left, right) = self.slice.split_at_mut(elem_index);
-        (
-            ChunksExactMutProducer {
-                chunk_size: self.chunk_size,
-                slice: left,
-            },
-            ChunksExactMutProducer {
-                chunk_size: self.chunk_size,
-                slice: right,
-            },
-        )
-    }
+}
+
+    fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

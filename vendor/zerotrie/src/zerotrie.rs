@@ -122,12 +122,12 @@ pub struct ZeroTrieSimpleAscii<Store: ?Sized> {
 
 impl<Store: ?Sized> ZeroTrieSimpleAscii<Store> {
     #[allow(unsafe_code)] // transparent newtype casts are documented
-    fn transparent_ref_from_store(s: &Store) -> &Self {
-        unsafe {
-            // Safety: Self is transparent over Store
-            &*(s as *const Store as *const Self)
-        }
-    }
+    fn transparent_ref_from_store(s: &Store) -> &Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Store> ZeroTrieSimpleAscii<Store> {
@@ -190,12 +190,12 @@ pub struct ZeroAsciiIgnoreCaseTrie<Store: ?Sized> {
 
 impl<Store: ?Sized> ZeroAsciiIgnoreCaseTrie<Store> {
     #[allow(unsafe_code)] // transparent newtype casts are documented
-    fn transparent_ref_from_store(s: &Store) -> &Self {
-        unsafe {
-            // Safety: Self is transparent over Store
-            &*(s as *const Store as *const Self)
-        }
-    }
+    fn transparent_ref_from_store(s: &Store) -> &Self { unreachable!() 
+
+
+
+
+}
 }
 
 // Note: ZeroAsciiIgnoreCaseTrie is not a variant of ZeroTrie so there is no `into_zerotrie`
@@ -236,12 +236,12 @@ pub struct ZeroTriePerfectHash<Store: ?Sized> {
 
 impl<Store: ?Sized> ZeroTriePerfectHash<Store> {
     #[allow(unsafe_code)] // transparent newtype casts are documented
-    fn transparent_ref_from_store(s: &Store) -> &Self {
-        unsafe {
-            // Safety: Self is transparent over Store
-            &*(s as *const Store as *const Self)
-        }
-    }
+    fn transparent_ref_from_store(s: &Store) -> &Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Store> ZeroTriePerfectHash<Store> {
@@ -267,12 +267,12 @@ pub struct ZeroTrieExtendedCapacity<Store: ?Sized> {
 
 impl<Store: ?Sized> ZeroTrieExtendedCapacity<Store> {
     #[allow(unsafe_code)] // transparent newtype casts are documented
-    fn transparent_ref_from_store(s: &Store) -> &Self {
-        unsafe {
-            // Safety: Self is transparent over Store
-            &*(s as *const Store as *const Self)
-        }
-    }
+    fn transparent_ref_from_store(s: &Store) -> &Self { unreachable!() 
+
+
+
+
+}
 }
 
 impl<Store> ZeroTrieExtendedCapacity<Store> {
@@ -697,8 +697,8 @@ macro_rules! impl_zerotrie_subtype {
 }
 
 #[cfg(feature = "alloc")]
-fn string_to_box_u8(input: String) -> Box<[u8]> {
-    input.into_boxed_str().into_boxed_bytes()
+fn string_to_box_u8(input: String) -> Box<[u8]> { unreachable!() 
+
 }
 
 #[doc(hidden)] // subject to change
@@ -782,18 +782,18 @@ macro_rules! impl_dispatch {
 
 impl<Store> ZeroTrie<Store> {
     /// Takes the byte store from this trie.
-    pub fn into_store(self) -> Store {
-        impl_dispatch!(self, into_store())
-    }
+    pub fn into_store(self) -> Store { unreachable!() 
+
+}
     /// Converts this trie's store to a different store implementing the `From` trait.
     ///
     /// For example, use this to change `ZeroTrie<Vec<u8>>` to `ZeroTrie<Cow<[u8]>>`.
     pub fn convert_store<NewStore>(self) -> ZeroTrie<NewStore>
     where
         NewStore: From<Store>,
-    {
-        impl_dispatch!(self, convert_store().into_zerotrie())
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<Store> ZeroTrie<Store>
@@ -804,19 +804,19 @@ where
     pub fn get<K>(&self, key: K) -> Option<usize>
     where
         K: AsRef<[u8]>,
-    {
-        impl_dispatch!(&self, get(key))
-    }
+    { unreachable!() 
+
+}
     /// Returns `true` if the trie is empty.
-    pub fn is_empty(&self) -> bool {
-        impl_dispatch!(&self, is_empty())
-    }
+    pub fn is_empty(&self) -> bool { unreachable!() 
+
+}
     /// Returns the size of the trie in number of bytes.
     ///
     /// To get the number of keys in the trie, use `.iter().count()`.
-    pub fn byte_len(&self) -> usize {
-        impl_dispatch!(&self, byte_len())
-    }
+    pub fn byte_len(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -827,9 +827,9 @@ where
     /// Exports the data from this [`ZeroTrie`] into a [`BTreeMap`].
     ///
     /// ✨ *Enabled with the `alloc` Cargo feature.*
-    pub fn to_btreemap(&self) -> BTreeMap<Box<[u8]>, usize> {
-        impl_dispatch!(&self, to_btreemap_bytes())
-    }
+    pub fn to_btreemap(&self) -> BTreeMap<Box<[u8]>, usize> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "litemap")]
@@ -839,28 +839,28 @@ where
 {
     /// Exports the data from this [`ZeroTrie`] into a `LiteMap`.
     #[cfg(feature = "serde")]
-    pub fn to_litemap(&self) -> LiteMap<Box<[u8]>, usize> {
-        impl_dispatch!(&self, to_litemap_bytes())
-    }
+    pub fn to_litemap(&self) -> LiteMap<Box<[u8]>, usize> { unreachable!() 
+
+}
 
     /// Exports the data from this [`ZeroTrie`] into a `LiteMap` for Serde.
     #[cfg(feature = "serde")]
-    pub(crate) fn to_litemap_serde(&self) -> LiteMap<crate::serde::SerdeByteStrOwned, usize> {
-        impl_dispatch!(&self, to_litemap_serde())
-    }
+    pub(crate) fn to_litemap_serde(&self) -> LiteMap<crate::serde::SerdeByteStrOwned, usize> { unreachable!() 
+
+}
 }
 #[cfg(feature = "alloc")]
 impl ZeroTrie<Vec<u8>> {
     pub(crate) fn try_from_tuple_slice(
         items: ByteSliceWithIndices,
-    ) -> Result<Self, ZeroTrieBuildError> {
-        let is_all_ascii = items.is_all_ascii();
-        if is_all_ascii && items.len() < 512 {
-            ZeroTrieSimpleAscii::try_from_tuple_slice(items).map(|x| x.into_zerotrie())
-        } else {
-            ZeroTriePerfectHash::try_from_tuple_slice(items).map(|x| x.into_zerotrie())
-        }
-    }
+    ) -> Result<Self, ZeroTrieBuildError> { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]
@@ -868,15 +868,15 @@ impl<K> FromIterator<(K, usize)> for ZeroTrie<Vec<u8>>
 where
     K: AsRef<[u8]>,
 {
-    fn from_iter<T: IntoIterator<Item = (K, usize)>>(iter: T) -> Self {
-        // We need two Vecs because the first one anchors the `K`s that the second one borrows.
-        let items = Vec::from_iter(iter);
-        let mut items: Vec<(&[u8], usize)> = items.iter().map(|(k, v)| (k.as_ref(), *v)).collect();
-        items.sort();
-        let byte_str_slice = ByteSliceWithIndices::from_byte_slice(&items);
-        #[expect(clippy::unwrap_used)] // FromIterator is panicky
-        Self::try_from_tuple_slice(byte_str_slice).unwrap()
-    }
+    fn from_iter<T: IntoIterator<Item = (K, usize)>>(iter: T) -> Self { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
@@ -884,11 +884,11 @@ impl<Store> databake::Bake for ZeroTrie<Store>
 where
     Store: databake::Bake,
 {
-    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream {
-        use databake::*;
-        let inner = impl_dispatch!(&self, bake(env));
-        quote! { #inner.into_zerotrie() }
-    }
+    fn bake(&self, env: &databake::CrateEnv) -> databake::TokenStream { unreachable!() 
+
+
+
+}
 }
 
 #[cfg(feature = "databake")]
@@ -896,9 +896,9 @@ impl<Store> databake::BakeSize for ZeroTrie<Store>
 where
     Store: databake::BakeSize,
 {
-    fn borrows_size(&self) -> usize {
-        impl_dispatch!(&self, borrows_size())
-    }
+    fn borrows_size(&self) -> usize { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "zerofrom")]
@@ -906,8 +906,8 @@ impl<'zf, Store1, Store2> zerofrom::ZeroFrom<'zf, ZeroTrie<Store1>> for ZeroTrie
 where
     Store2: zerofrom::ZeroFrom<'zf, Store1>,
 {
-    fn zero_from(other: &'zf ZeroTrie<Store1>) -> Self {
-        use zerofrom::ZeroFrom;
-        impl_dispatch!(&other, ZeroFrom::zero_from())
-    }
+    fn zero_from(other: &'zf ZeroTrie<Store1>) -> Self { unreachable!() 
+
+
+}
 }

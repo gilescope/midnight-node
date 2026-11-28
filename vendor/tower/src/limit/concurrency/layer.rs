@@ -21,9 +21,9 @@ impl ConcurrencyLimitLayer {
 impl<S> Layer<S> for ConcurrencyLimitLayer {
     type Service = ConcurrencyLimit<S>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        ConcurrencyLimit::new(service, self.max)
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }
 
 /// Enforces a limit on the concurrent number of requests the underlying
@@ -41,20 +41,20 @@ pub struct GlobalConcurrencyLimitLayer {
 
 impl GlobalConcurrencyLimitLayer {
     /// Create a new `GlobalConcurrencyLimitLayer`.
-    pub fn new(max: usize) -> Self {
-        Self::with_semaphore(Arc::new(Semaphore::new(max)))
-    }
+    pub fn new(max: usize) -> Self { unreachable!() 
+
+}
 
     /// Create a new `GlobalConcurrencyLimitLayer` from a `Arc<Semaphore>`
-    pub fn with_semaphore(semaphore: Arc<Semaphore>) -> Self {
-        GlobalConcurrencyLimitLayer { semaphore }
-    }
+    pub fn with_semaphore(semaphore: Arc<Semaphore>) -> Self { unreachable!() 
+
+}
 }
 
 impl<S> Layer<S> for GlobalConcurrencyLimitLayer {
     type Service = ConcurrencyLimit<S>;
 
-    fn layer(&self, service: S) -> Self::Service {
-        ConcurrencyLimit::with_semaphore(service, self.semaphore.clone())
-    }
+    fn layer(&self, service: S) -> Self::Service { unreachable!() 
+
+}
 }

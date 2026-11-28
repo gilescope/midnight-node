@@ -57,7 +57,7 @@ impl TxBuilderBody {
 }
 
 impl Default for TxBuilderBody {
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }

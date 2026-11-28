@@ -52,13 +52,13 @@ where
     Item: ?Sized,
 {
     /// Create a new `AndPredicate` over predicates `a` and `b`.
-    pub fn new(a: M1, b: M2) -> AndPredicate<M1, M2, Item> {
-        AndPredicate {
-            a,
-            b,
-            _phantom: PhantomData,
-        }
-    }
+    pub fn new(a: M1, b: M2) -> AndPredicate<M1, M2, Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> Predicate<Item> for AndPredicate<M1, M2, Item>
@@ -67,28 +67,28 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn eval(&self, item: &Item) -> bool {
-        self.a.eval(item) && self.b.eval(item)
-    }
+    fn eval(&self, item: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        let child_a = self.a.find_case(expected, variable);
-        match (expected, child_a) {
-            (true, Some(child_a)) => self.b.find_case(expected, variable).map(|child_b| {
-                reflection::Case::new(Some(self), expected)
-                    .add_child(child_a)
-                    .add_child(child_b)
-            }),
-            (true, None) => None,
-            (false, Some(child_a)) => {
-                Some(reflection::Case::new(Some(self), expected).add_child(child_a))
-            }
-            (false, None) => self
-                .b
-                .find_case(expected, variable)
-                .map(|child_b| reflection::Case::new(Some(self), expected).add_child(child_b)),
-        }
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> reflection::PredicateReflection for AndPredicate<M1, M2, Item>
@@ -97,13 +97,13 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        let params = vec![
-            reflection::Child::new("left", &self.a),
-            reflection::Child::new("right", &self.b),
-        ];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> fmt::Display for AndPredicate<M1, M2, Item>
@@ -112,9 +112,9 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({} && {})", self.a, self.b)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -224,13 +224,13 @@ where
     Item: ?Sized,
 {
     /// Create a new `OrPredicate` over predicates `a` and `b`.
-    pub fn new(a: M1, b: M2) -> OrPredicate<M1, M2, Item> {
-        OrPredicate {
-            a,
-            b,
-            _phantom: PhantomData,
-        }
-    }
+    pub fn new(a: M1, b: M2) -> OrPredicate<M1, M2, Item> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> Predicate<Item> for OrPredicate<M1, M2, Item>
@@ -239,28 +239,28 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn eval(&self, item: &Item) -> bool {
-        self.a.eval(item) || self.b.eval(item)
-    }
+    fn eval(&self, item: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        let child_a = self.a.find_case(expected, variable);
-        match (expected, child_a) {
-            (true, Some(child_a)) => {
-                Some(reflection::Case::new(Some(self), expected).add_child(child_a))
-            }
-            (true, None) => self
-                .b
-                .find_case(expected, variable)
-                .map(|child_b| reflection::Case::new(Some(self), expected).add_child(child_b)),
-            (false, Some(child_a)) => self.b.find_case(expected, variable).map(|child_b| {
-                reflection::Case::new(Some(self), expected)
-                    .add_child(child_a)
-                    .add_child(child_b)
-            }),
-            (false, None) => None,
-        }
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> reflection::PredicateReflection for OrPredicate<M1, M2, Item>
@@ -269,13 +269,13 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        let params = vec![
-            reflection::Child::new("left", &self.a),
-            reflection::Child::new("right", &self.b),
-        ];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<M1, M2, Item> fmt::Display for OrPredicate<M1, M2, Item>
@@ -284,9 +284,9 @@ where
     M2: Predicate<Item>,
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "({} || {})", self.a, self.b)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[cfg(test)]
@@ -391,12 +391,12 @@ where
     Item: ?Sized,
 {
     /// Create a new `NotPredicate` over predicate `inner`.
-    pub fn new(inner: M) -> NotPredicate<M, Item> {
-        NotPredicate {
-            inner,
-            _phantom: PhantomData,
-        }
-    }
+    pub fn new(inner: M) -> NotPredicate<M, Item> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<M, Item> Predicate<Item> for NotPredicate<M, Item>
@@ -404,15 +404,15 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn eval(&self, item: &Item) -> bool {
-        !self.inner.eval(item)
-    }
+    fn eval(&self, item: &Item) -> bool { unreachable!() 
 
-    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> {
-        self.inner
-            .find_case(!expected, variable)
-            .map(|child| reflection::Case::new(Some(self), expected).add_child(child))
-    }
+}
+
+    fn find_case<'a>(&'a self, expected: bool, variable: &Item) -> Option<reflection::Case<'a>> { unreachable!() 
+
+
+
+}
 }
 
 impl<M, Item> reflection::PredicateReflection for NotPredicate<M, Item>
@@ -420,10 +420,10 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> {
-        let params = vec![reflection::Child::new("predicate", &self.inner)];
-        Box::new(params.into_iter())
-    }
+    fn children<'a>(&'a self) -> Box<dyn Iterator<Item = reflection::Child<'a>> + 'a> { unreachable!() 
+
+
+}
 }
 
 impl<M, Item> fmt::Display for NotPredicate<M, Item>
@@ -431,9 +431,9 @@ where
     M: Predicate<Item>,
     Item: ?Sized,
 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "(! {})", self.inner)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 }
 
 /// `Predicate` extension that adds boolean logic.
@@ -456,9 +456,9 @@ where
     where
         B: Predicate<Item>,
         Self: Sized,
-    {
-        AndPredicate::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Compute the logical OR of two `Predicate` results, returning the result.
     ///
@@ -477,9 +477,9 @@ where
     where
         B: Predicate<Item>,
         Self: Sized,
-    {
-        OrPredicate::new(self, other)
-    }
+    { unreachable!() 
+
+}
 
     /// Compute the logical NOT of a `Predicate`, returning the result.
     ///
@@ -495,9 +495,9 @@ where
     fn not(self) -> NotPredicate<Self, Item>
     where
         Self: Sized,
-    {
-        NotPredicate::new(self)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<P, Item> PredicateBooleanExt<Item> for P

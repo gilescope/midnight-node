@@ -361,18 +361,18 @@ impl<B> BoolWitG<B> {
 impl<B> Copy for BoolWitG<B> {}
 
 impl<B> Clone for BoolWitG<B> {
-    fn clone(&self) -> Self {
-        *self
-    }
+    fn clone(&self) -> Self { unreachable!() 
+
+}
 }
 
 impl<B> Debug for BoolWitG<B> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(match self {
-            Self::True{..} => "True",
-            Self::False{..} => "False",
-        })
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl<B> TypeWitnessTypeArg for BoolWitG<B> {

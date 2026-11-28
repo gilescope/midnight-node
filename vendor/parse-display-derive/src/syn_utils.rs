@@ -100,12 +100,12 @@ impl<T: Parse> Parse for Quotable<T> {
     }
 }
 impl<T: ToTokens> ToTokens for Quotable<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        match self {
-            Self::Direct(value) => value.to_tokens(tokens),
-            Self::Quoted { s, .. } => s.to_tokens(tokens),
-        }
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T> Quotable<T> {
@@ -126,9 +126,9 @@ impl<T: Parse> Parse for ArgsOf<T> {
     }
 }
 impl<T: ToTokens> ToTokens for ArgsOf<T> {
-    fn to_tokens(&self, tokens: &mut TokenStream) {
-        self.0.to_tokens(tokens);
-    }
+    fn to_tokens(&self, tokens: &mut TokenStream) { unreachable!() 
+
+}
 }
 
 impl<T> ArgsOf<T> {

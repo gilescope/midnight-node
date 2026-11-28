@@ -27,9 +27,9 @@ impl<Stream> HandshakeMachine<Stream> {
         HandshakeMachine { stream, state: HandshakeState::Writing(Cursor::new(data.into())) }
     }
     /// Returns a shared reference to the inner stream.
-    pub fn get_ref(&self) -> &Stream {
-        &self.stream
-    }
+    pub fn get_ref(&self) -> &Stream { unreachable!() 
+
+}
     /// Returns a mutable reference to the inner stream.
     pub fn get_mut(&mut self) -> &mut Stream {
         &mut self.stream

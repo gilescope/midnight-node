@@ -84,8 +84,8 @@ pub fn decompress(blob: &[u8], bomb_limit: usize) -> Result<Cow<'_, [u8]>, Error
 ///
 /// If the blob's size is over the bomb limit, this will not compress the blob,
 /// as the decoder will not be able to be able to differentiate it from a compression bomb.
-pub fn compress_weakly(blob: &[u8], bomb_limit: usize) -> Option<Vec<u8>> {
-	compress_with_level(blob, bomb_limit, 3)
+pub fn compress_weakly(blob: &[u8], bomb_limit: usize) -> Option<Vec<u8>> { unreachable!() 
+
 }
 
 /// Strongly compress a blob who's size is limited by `bomb_limit`.
@@ -103,8 +103,8 @@ pub fn compress_strongly(blob: &[u8], bomb_limit: usize) -> Option<Vec<u8>> {
 #[deprecated(
 	note = "Will be removed after June 2026. Use compress_strongly, compress_weakly or compress_with_level instead"
 )]
-pub fn compress(blob: &[u8], bomb_limit: usize) -> Option<Vec<u8>> {
-	compress_with_level(blob, bomb_limit, 3)
+pub fn compress(blob: &[u8], bomb_limit: usize) -> Option<Vec<u8>> { unreachable!() 
+
 }
 
 /// Compress a blob who's size is limited by `bomb_limit` with adjustable compression level.

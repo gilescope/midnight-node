@@ -62,13 +62,13 @@ impl<T, U, E> BoxService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + Send + 'static,
         S::Future: Send + 'static,
-    {
-        // rust can't infer the type
-        let inner: Box<dyn Service<T, Response = U, Error = E, Future = BoxFuture<U, E>> + Send> =
-            Box::new(inner.map_future(|f: S::Future| Box::pin(f) as _));
-        let inner = SyncWrapper::new(inner);
-        BoxService { inner }
-    }
+    { unreachable!() 
+
+
+
+
+
+}
 
     /// Returns a [`Layer`] for wrapping a [`Service`] in a [`BoxService`]
     /// middleware.
@@ -78,9 +78,9 @@ impl<T, U, E> BoxService<T, U, E> {
     where
         S: Service<T, Response = U, Error = E> + Send + 'static,
         S::Future: Send + 'static,
-    {
-        layer_fn(Self::new)
-    }
+    { unreachable!() 
+
+}
 }
 
 impl<T, U, E> Service<T> for BoxService<T, U, E> {
@@ -88,19 +88,19 @@ impl<T, U, E> Service<T> for BoxService<T, U, E> {
     type Error = E;
     type Future = BoxFuture<U, E>;
 
-    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> {
-        self.inner.get_mut().poll_ready(cx)
-    }
+    fn poll_ready(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> { unreachable!() 
 
-    fn call(&mut self, request: T) -> BoxFuture<U, E> {
-        self.inner.get_mut().call(request)
-    }
+}
+
+    fn call(&mut self, request: T) -> BoxFuture<U, E> { unreachable!() 
+
+}
 }
 
 impl<T, U, E> fmt::Debug for BoxService<T, U, E> {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        fmt.debug_struct("BoxService").finish()
-    }
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 #[test]

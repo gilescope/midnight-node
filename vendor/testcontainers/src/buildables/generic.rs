@@ -75,23 +75,23 @@ impl GenericBuildableImage {
     ///
     /// * `name` - The name for the Docker image (e.g., "my-app", "registry.com/service")
     /// * `tag` - The tag for the image (e.g., "latest", "1.0", "dev")
-    pub fn new(name: impl Into<String>, tag: impl Into<String>) -> Self {
-        Self {
-            name: name.into(),
-            tag: tag.into(),
-            build_context_builder: BuildContextBuilder::default(),
-        }
-    }
+    pub fn new(name: impl Into<String>, tag: impl Into<String>) -> Self { unreachable!() 
+
+
+
+
+
+}
 
     /// Adds a Dockerfile from the filesystem to the build context.
     ///
     /// # Arguments
     ///
     /// * `source` - Path to the Dockerfile on the local filesystem
-    pub fn with_dockerfile(mut self, source: impl Into<PathBuf>) -> Self {
-        self.build_context_builder = self.build_context_builder.with_dockerfile(source);
-        self
-    }
+    pub fn with_dockerfile(mut self, source: impl Into<PathBuf>) -> Self { unreachable!() 
+
+
+}
 
     /// Adds a Dockerfile from a string to the build context.
     ///
@@ -101,10 +101,10 @@ impl GenericBuildableImage {
     /// # Arguments
     ///
     /// * `content` - The complete Dockerfile content as a string
-    pub fn with_dockerfile_string(mut self, content: impl Into<String>) -> Self {
-        self.build_context_builder = self.build_context_builder.with_dockerfile_string(content);
-        self
-    }
+    pub fn with_dockerfile_string(mut self, content: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Adds a file or directory from the filesystem to the build context.
     ///
@@ -116,10 +116,10 @@ impl GenericBuildableImage {
     ///
     /// * `source` - Path to the file or directory on the local filesystem
     /// * `target` - Path where the file should be placed in the build context
-    pub fn with_file(mut self, source: impl Into<PathBuf>, target: impl Into<String>) -> Self {
-        self.build_context_builder = self.build_context_builder.with_file(source, target);
-        self
-    }
+    pub fn with_file(mut self, source: impl Into<PathBuf>, target: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 
     /// Adds data directly to the build context as a file.
     ///
@@ -131,24 +131,24 @@ impl GenericBuildableImage {
     ///
     /// * `data` - The file content as bytes
     /// * `target` - Path where the file should be placed in the build context
-    pub fn with_data(mut self, data: impl Into<Vec<u8>>, target: impl Into<String>) -> Self {
-        self.build_context_builder = self.build_context_builder.with_data(data, target);
-        self
-    }
+    pub fn with_data(mut self, data: impl Into<Vec<u8>>, target: impl Into<String>) -> Self { unreachable!() 
+
+
+}
 }
 
 impl BuildableImage for GenericBuildableImage {
     type Built = GenericImage;
 
-    fn build_context(&self) -> CopyToContainerCollection {
-        self.build_context_builder.as_copy_to_container_collection()
-    }
+    fn build_context(&self) -> CopyToContainerCollection { unreachable!() 
 
-    fn descriptor(&self) -> String {
-        format!("{}:{}", self.name, self.tag)
-    }
+}
 
-    fn into_image(self) -> Self::Built {
-        GenericImage::new(&self.name, &self.tag)
-    }
+    fn descriptor(&self) -> String { unreachable!() 
+
+}
+
+    fn into_image(self) -> Self::Built { unreachable!() 
+
+}
 }

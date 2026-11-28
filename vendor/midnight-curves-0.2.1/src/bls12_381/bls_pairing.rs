@@ -7,14 +7,14 @@ use subtle::{Choice, ConditionallySelectable};
 use super::{fp12::Fp12, G1Affine, G2Affine, Gt};
 
 /// Execute a complete pairing operation `(p, q)`.
-pub fn pairing(p: &G1Affine, q: &G2Affine) -> Gt {
-    let mut tmp = blst_fp12::default();
-    unsafe { blst_miller_loop(&mut tmp, &q.0, &p.0) };
+pub fn pairing(p: &G1Affine, q: &G2Affine) -> Gt { unreachable!() 
 
-    let mut out = blst_fp12::default();
-    unsafe { blst_final_exp(&mut out, &tmp) };
 
-    Gt(Fp12(out))
+
+
+
+
+
 }
 
 macro_rules! impl_pairing {
@@ -124,27 +124,27 @@ impl_pairing!(
 
 /// Returns true if all provided messages are distinctly unique, false
 /// otherwise.
-pub fn unique_messages(msgs: &[&[u8]]) -> bool {
-    let n_elems = msgs.len();
+pub fn unique_messages(msgs: &[&[u8]]) -> bool { unreachable!() 
 
-    if n_elems == 1 {
-        return true;
-    } else if n_elems == 2 {
-        return msgs[0] != msgs[1];
-    }
 
-    let mut v: Vec<u64> = vec![0; unsafe { blst_uniq_sizeof(n_elems) } / 8];
-    let ctx = v.as_mut_ptr() as *mut blst_uniq;
 
-    unsafe { blst_uniq_init(ctx) };
 
-    for msg in msgs.iter() {
-        if !unsafe { blst_uniq_test(ctx, msg.as_ptr(), msg.len()) } {
-            return false;
-        }
-    }
 
-    true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Represents results of a Miller loop, one of the most expensive portions
@@ -155,15 +155,15 @@ pub fn unique_messages(msgs: &[&[u8]]) -> bool {
 pub struct MillerLoopResult(pub(crate) Fp12);
 
 impl ConditionallySelectable for MillerLoopResult {
-    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self {
-        MillerLoopResult(Fp12::conditional_select(&a.0, &b.0, choice))
-    }
+    fn conditional_select(a: &Self, b: &Self, choice: Choice) -> Self { unreachable!() 
+
+}
 }
 
 impl Default for MillerLoopResult {
-    fn default() -> Self {
-        MillerLoopResult(Fp12::ONE)
-    }
+    fn default() -> Self { unreachable!() 
+
+}
 }
 
 impl pairing::MillerLoopResult for MillerLoopResult {
@@ -181,9 +181,9 @@ impl<'b> Add<&'b MillerLoopResult> for &MillerLoopResult {
 
     #[inline]
     #[allow(clippy::suspicious_arithmetic_impl)]
-    fn add(self, rhs: &'b MillerLoopResult) -> MillerLoopResult {
-        MillerLoopResult(self.0 * rhs.0)
-    }
+    fn add(self, rhs: &'b MillerLoopResult) -> MillerLoopResult { unreachable!() 
+
+}
 }
 
 impl_add!(MillerLoopResult);
@@ -191,15 +191,15 @@ impl_add!(MillerLoopResult);
 impl AddAssign<MillerLoopResult> for MillerLoopResult {
     #[inline]
     #[allow(clippy::suspicious_op_assign_impl)]
-    fn add_assign(&mut self, rhs: MillerLoopResult) {
-        self.0 *= &rhs.0;
-    }
+    fn add_assign(&mut self, rhs: MillerLoopResult) { unreachable!() 
+
+}
 }
 
 impl<'b> AddAssign<&'b MillerLoopResult> for MillerLoopResult {
     #[inline]
     #[allow(clippy::op_ref)]
-    fn add_assign(&mut self, rhs: &'b MillerLoopResult) {
-        *self = &*self + rhs;
-    }
+    fn add_assign(&mut self, rhs: &'b MillerLoopResult) { unreachable!() 
+
+}
 }

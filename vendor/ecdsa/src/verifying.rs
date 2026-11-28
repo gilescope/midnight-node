@@ -91,22 +91,22 @@ where
     ///
     /// # Errors
     /// Returns [`Error`] if the `affine` point is the additive identity (a.k.a. point at infinity).
-    pub fn from_affine(affine: AffinePoint<C>) -> Result<Self> {
-        Ok(Self {
-            inner: PublicKey::from_affine(affine).map_err(|_| Error::new())?,
-        })
-    }
+    pub fn from_affine(affine: AffinePoint<C>) -> Result<Self> { unreachable!() 
+
+
+
+}
 
     /// Initialize [`VerifyingKey`] from an [`Sec1Point`].
     ///
     /// # Errors
     /// Returns [`Error`] if `public_key` does not represent a valid elliptic curve point for `C`.
-    pub fn from_sec1_point(public_key: &Sec1Point<C>) -> Result<Self> {
-        PublicKey::<C>::from_sec1_point(public_key)
-            .into_option()
-            .map(|public_key| Self { inner: public_key })
-            .ok_or_else(Error::new)
-    }
+    pub fn from_sec1_point(public_key: &Sec1Point<C>) -> Result<Self> { unreachable!() 
+
+
+
+
+}
 
     /// Serialize this [`VerifyingKey`] as a SEC1 [`Sec1Point`], optionally
     /// applying point compression.
@@ -124,14 +124,14 @@ where
     pub fn to_sec1_bytes(&self) -> Box<[u8]>
     where
         C: PointCompression,
-    {
-        self.inner.to_sec1_bytes()
-    }
+    { unreachable!() 
+
+}
 
     /// Borrow the inner [`AffinePoint`] for this public key.
-    pub fn as_affine(&self) -> &AffinePoint<C> {
-        self.inner.as_affine()
-    }
+    pub fn as_affine(&self) -> &AffinePoint<C> { unreachable!() 
+
+}
 }
 
 //
@@ -192,9 +192,9 @@ impl<C> Verifier<SignatureWithOid<C>> for VerifyingKey<C>
 where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
 {
-    fn verify(&self, msg: &[u8], sig: &SignatureWithOid<C>) -> Result<()> {
-        self.multipart_verify(&[msg], sig)
-    }
+    fn verify(&self, msg: &[u8], sig: &SignatureWithOid<C>) -> Result<()> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "sha2")]
@@ -202,35 +202,35 @@ impl<C> MultipartVerifier<SignatureWithOid<C>> for VerifyingKey<C>
 where
     C: EcdsaCurve + CurveArithmetic + DigestAlgorithm,
 {
-    fn multipart_verify(&self, msg: &[&[u8]], sig: &SignatureWithOid<C>) -> Result<()> {
-        match sig.oid() {
-            ECDSA_SHA224_OID => {
-                let mut digest = Sha224::default();
-                msg.iter()
-                    .for_each(|slice| Update::update(&mut digest, slice));
-                self.verify_prehash(&digest.finalize(), sig.signature())
-            }
-            ECDSA_SHA256_OID => {
-                let mut digest = Sha256::default();
-                msg.iter()
-                    .for_each(|slice| Update::update(&mut digest, slice));
-                self.verify_prehash(&digest.finalize(), sig.signature())
-            }
-            ECDSA_SHA384_OID => {
-                let mut digest = Sha384::default();
-                msg.iter()
-                    .for_each(|slice| Update::update(&mut digest, slice));
-                self.verify_prehash(&digest.finalize(), sig.signature())
-            }
-            ECDSA_SHA512_OID => {
-                let mut digest = Sha512::default();
-                msg.iter()
-                    .for_each(|slice| Update::update(&mut digest, slice));
-                self.verify_prehash(&digest.finalize(), sig.signature())
-            }
-            _ => Err(Error::new()),
-        }
-    }
+    fn multipart_verify(&self, msg: &[&[u8]], sig: &SignatureWithOid<C>) -> Result<()> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -245,10 +245,10 @@ where
         &self,
         f: F,
         signature: &der::Signature<C>,
-    ) -> Result<()> {
-        let signature = Signature::<C>::try_from(signature.clone())?;
-        DigestVerifier::<D, Signature<C>>::verify_digest(self, f, &signature)
-    }
+    ) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -258,10 +258,10 @@ where
     der::MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArraySize,
 {
-    fn verify_prehash(&self, prehash: &[u8], signature: &der::Signature<C>) -> Result<()> {
-        let signature = Signature::<C>::try_from(signature.clone())?;
-        PrehashVerifier::<Signature<C>>::verify_prehash(self, prehash, &signature)
-    }
+    fn verify_prehash(&self, prehash: &[u8], signature: &der::Signature<C>) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -271,10 +271,10 @@ where
     der::MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArraySize,
 {
-    fn verify(&self, msg: &[u8], signature: &der::Signature<C>) -> Result<()> {
-        let signature = Signature::<C>::try_from(signature.clone())?;
-        Verifier::<Signature<C>>::verify(self, msg, &signature)
-    }
+    fn verify(&self, msg: &[u8], signature: &der::Signature<C>) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 #[cfg(feature = "der")]
@@ -284,10 +284,10 @@ where
     der::MaxSize<C>: ArraySize,
     <FieldBytesSize<C> as Add>::Output: Add<der::MaxOverhead> + ArraySize,
 {
-    fn multipart_verify(&self, msg: &[&[u8]], signature: &der::Signature<C>) -> Result<()> {
-        let signature = Signature::<C>::try_from(signature.clone())?;
-        MultipartVerifier::<Signature<C>>::multipart_verify(self, msg, &signature)
-    }
+    fn multipart_verify(&self, msg: &[&[u8]], signature: &der::Signature<C>) -> Result<()> { unreachable!() 
+
+
+}
 }
 
 //
@@ -300,9 +300,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn as_ref(&self) -> &AffinePoint<C> {
-        self.as_affine()
-    }
+    fn as_ref(&self) -> &AffinePoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> Copy for VerifyingKey<C> where C: EcdsaCurve + CurveArithmetic {}
@@ -313,9 +313,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn from(verifying_key: VerifyingKey<C>) -> CompressedPoint<C> {
-        verifying_key.inner.into()
-    }
+    fn from(verifying_key: VerifyingKey<C>) -> CompressedPoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&VerifyingKey<C>> for CompressedPoint<C>
@@ -324,9 +324,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn from(verifying_key: &VerifyingKey<C>) -> CompressedPoint<C> {
-        verifying_key.inner.into()
-    }
+    fn from(verifying_key: &VerifyingKey<C>) -> CompressedPoint<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<VerifyingKey<C>> for Sec1Point<C>
@@ -335,9 +335,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn from(verifying_key: VerifyingKey<C>) -> Sec1Point<C> {
-        verifying_key.inner.into()
-    }
+    fn from(verifying_key: VerifyingKey<C>) -> Sec1Point<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&VerifyingKey<C>> for Sec1Point<C>
@@ -346,9 +346,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn from(verifying_key: &VerifyingKey<C>) -> Sec1Point<C> {
-        verifying_key.inner.into()
-    }
+    fn from(verifying_key: &VerifyingKey<C>) -> Sec1Point<C> { unreachable!() 
+
+}
 }
 
 impl<C> Eq for VerifyingKey<C> where C: EcdsaCurve + CurveArithmetic {}
@@ -375,27 +375,27 @@ impl<C> From<&PublicKey<C>> for VerifyingKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(public_key: &PublicKey<C>) -> VerifyingKey<C> {
-        (*public_key).into()
-    }
+    fn from(public_key: &PublicKey<C>) -> VerifyingKey<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<VerifyingKey<C>> for PublicKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(verifying_key: VerifyingKey<C>) -> PublicKey<C> {
-        verifying_key.inner
-    }
+    fn from(verifying_key: VerifyingKey<C>) -> PublicKey<C> { unreachable!() 
+
+}
 }
 
 impl<C> From<&VerifyingKey<C>> for PublicKey<C>
 where
     C: EcdsaCurve + CurveArithmetic,
 {
-    fn from(verifying_key: &VerifyingKey<C>) -> PublicKey<C> {
-        (*verifying_key).into()
-    }
+    fn from(verifying_key: &VerifyingKey<C>) -> PublicKey<C> { unreachable!() 
+
+}
 }
 
 impl<C> PartialOrd for VerifyingKey<C>
@@ -404,9 +404,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> { unreachable!() 
+
+}
 }
 
 impl<C> Ord for VerifyingKey<C>
@@ -415,9 +415,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.inner.cmp(&other.inner)
-    }
+    fn cmp(&self, other: &Self) -> Ordering { unreachable!() 
+
+}
 }
 
 impl<C> TryFrom<&[u8]> for VerifyingKey<C>
@@ -428,9 +428,9 @@ where
 {
     type Error = Error;
 
-    fn try_from(bytes: &[u8]) -> Result<Self> {
-        Self::from_sec1_bytes(bytes)
-    }
+    fn try_from(bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pkcs8")]
@@ -469,9 +469,9 @@ where
 {
     type Error = spki::Error;
 
-    fn try_from(spki: pkcs8::SubjectPublicKeyInfoRef<'_>) -> spki::Result<Self> {
-        PublicKey::try_from(spki).map(|inner| Self { inner })
-    }
+    fn try_from(spki: pkcs8::SubjectPublicKeyInfoRef<'_>) -> spki::Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(all(feature = "alloc", feature = "pkcs8"))]
@@ -481,9 +481,9 @@ where
     AffinePoint<C>: FromSec1Point<C> + ToSec1Point<C>,
     FieldBytesSize<C>: sec1::ModulusSize,
 {
-    fn to_public_key_der(&self) -> spki::Result<pkcs8::Document> {
-        self.inner.to_public_key_der()
-    }
+    fn to_public_key_der(&self) -> spki::Result<pkcs8::Document> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "pem")]
@@ -495,9 +495,9 @@ where
 {
     type Err = Error;
 
-    fn from_str(s: &str) -> Result<Self> {
-        Self::from_public_key_pem(s).map_err(|_| Error::new())
-    }
+    fn from_str(s: &str) -> Result<Self> { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -510,9 +510,9 @@ where
     fn serialize<S>(&self, serializer: S) -> core::result::Result<S::Ok, S::Error>
     where
         S: ser::Serializer,
-    {
-        self.inner.serialize(serializer)
-    }
+    { unreachable!() 
+
+}
 }
 
 #[cfg(feature = "serde")]
@@ -525,7 +525,7 @@ where
     fn deserialize<D>(deserializer: D) -> core::result::Result<Self, D::Error>
     where
         D: de::Deserializer<'de>,
-    {
-        PublicKey::<C>::deserialize(deserializer).map(Into::into)
-    }
+    { unreachable!() 
+
+}
 }

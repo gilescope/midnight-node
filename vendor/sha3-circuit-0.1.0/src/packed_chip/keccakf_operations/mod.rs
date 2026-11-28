@@ -58,23 +58,23 @@ impl<F: PrimeField> PackedChip<F> {
         round: usize,
         state: &AssignedKeccakState<F>,
         ms: Option<&[AssignedSpreadBits<F>; KECCAK_ABSORB_LANES]>,
-    ) -> Result<AssignedKeccakState<F>, Error> {
-        // apply the theta and rho steps and also the iota step of the previous round if
-        // it is not the first round
-        let state = self.compute_theta_rho(region, round, state)?;
+    ) -> Result<AssignedKeccakState<F>, Error> { unreachable!() 
 
-        // apply the pi round which permutes the lanes. This performs no operation in
-        // circuit.
-        let state = state.compute_pi();
 
-        // apply the chi step (with no absorbtion)
-        let state = self.compute_chi(region, round, &state, ms)?;
 
-        // if it is the last round, also compute the final iota step
-        if round == KECCAK_NUM_ROUNDS - 1 {
-            self.compute_last_iota(region, &state)
-        } else {
-            Ok(state)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }

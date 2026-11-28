@@ -87,15 +87,15 @@ impl<const N: usize> Aligned for [u8; N] {
 }
 
 impl Aligned for &[u8] {
-    fn alignment() -> Alignment {
-        Alignment::singleton(AlignmentAtom::Compress)
-    }
+    fn alignment() -> Alignment { unreachable!() 
+
+}
 }
 
 impl Aligned for Vec<u8> {
-    fn alignment() -> Alignment {
-        Alignment::singleton(AlignmentAtom::Compress)
-    }
+    fn alignment() -> Alignment { unreachable!() 
+
+}
 }
 
 impl<T: Aligned> Aligned for Option<T> {
@@ -107,19 +107,19 @@ impl<T: Aligned> Aligned for Option<T> {
 impl Alignment {
     /// The alignment of `Option<T>` for this `T`. Useful if an `Alignment` is
     /// known, but a corresponding rust type *isn't*.
-    pub fn option_of(&self) -> Alignment {
-        Alignment::concat([&bool::alignment(), self])
-    }
+    pub fn option_of(&self) -> Alignment { unreachable!() 
+
+}
 }
 
 impl DynAligned for AlignedValue {
-    fn dyn_alignment(&self) -> Alignment {
-        self.alignment.clone()
-    }
+    fn dyn_alignment(&self) -> Alignment { unreachable!() 
+
+}
 }
 
 impl DynAligned for AlignedValueSlice<'_> {
-    fn dyn_alignment(&self) -> Alignment {
-        self.1.clone()
-    }
+    fn dyn_alignment(&self) -> Alignment { unreachable!() 
+
+}
 }

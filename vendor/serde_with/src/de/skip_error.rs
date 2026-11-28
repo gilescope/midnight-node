@@ -27,23 +27,23 @@ where
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        let is_hr = deserializer.is_human_readable();
-        let content: content::de::Content<'de> = Deserialize::deserialize(deserializer)?;
+    { unreachable!() 
 
-        Ok(
-            match <DeserializeAsWrap<T, TAs>>::deserialize(content::de::ContentDeserializer::<
-                D::Error,
-            >::new(content, is_hr))
-            {
-                Ok(elem) => GoodOrError::Good(elem.into_inner()),
-                Err(e) => {
-                    I::inspect_error(e);
-                    GoodOrError::Error(PhantomData)
-                }
-            },
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<'de, T, U, I> DeserializeAs<'de, Vec<T>> for VecSkipError<U, I>
@@ -54,37 +54,37 @@ where
     fn deserialize_as<D>(deserializer: D) -> Result<Vec<T>, D::Error>
     where
         D: Deserializer<'de>,
-    {
-        struct SeqVisitor<T, U, I>(PhantomData<(T, U, I)>);
+    { unreachable!() 
 
-        impl<'de, T, TAs, I> Visitor<'de> for SeqVisitor<T, TAs, I>
-        where
-            I: InspectError,
-            TAs: DeserializeAs<'de, T>,
-        {
-            type Value = Vec<T>;
 
-            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-                formatter.write_str("a sequence")
-            }
 
-            fn visit_seq<A>(self, seq: A) -> Result<Self::Value, A::Error>
-            where
-                A: SeqAccess<'de>,
-            {
-                utils::SeqIter::new(seq)
-                    .filter_map(|res: Result<GoodOrError<T, TAs, I>, A::Error>| match res {
-                        Ok(GoodOrError::Good(value)) => Some(Ok(value)),
-                        Ok(GoodOrError::Error(_)) => None,
-                        Err(err) => Some(Err(err)),
-                    })
-                    .collect()
-            }
-        }
 
-        let visitor = SeqVisitor::<T, U, I>(PhantomData);
-        deserializer.deserialize_seq(visitor)
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 struct MapSkipErrorVisitor<MAP, K, KAs, V, VAs, I>(PhantomData<(MAP, K, KAs, V, VAs, I)>);
@@ -98,28 +98,28 @@ where
 {
     type Value = MAP;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str("a map")
-    }
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
+
+}
 
     #[inline]
     fn visit_map<A>(self, access: A) -> Result<Self::Value, A::Error>
     where
         A: MapAccess<'de>,
-    {
-        type KVPair<K, KAs, V, VAs, I> = (GoodOrError<K, KAs, I>, GoodOrError<V, VAs, I>);
-        utils::MapIter::new(access)
-            .filter_map(
-                |res: Result<KVPair<K, KAs, V, VAs, I>, A::Error>| match res {
-                    Ok((GoodOrError::Good(key), GoodOrError::Good(value))) => {
-                        Some(Ok((key, value)))
-                    }
-                    Ok(_) => None,
-                    Err(err) => Some(Err(err)),
-                },
-            )
-            .collect()
-    }
+    { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(feature = "alloc")]

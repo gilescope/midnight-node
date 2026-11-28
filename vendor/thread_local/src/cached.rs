@@ -15,25 +15,25 @@ pub struct CachedThreadLocal<T: Send> {
 }
 
 impl<T: Send> Default for CachedThreadLocal<T> {
-    fn default() -> CachedThreadLocal<T> {
-        CachedThreadLocal::new()
-    }
+    fn default() -> CachedThreadLocal<T> { unreachable!() 
+
+}
 }
 
 impl<T: Send> CachedThreadLocal<T> {
     /// Creates a new empty `CachedThreadLocal`.
     #[inline]
-    pub fn new() -> CachedThreadLocal<T> {
-        CachedThreadLocal {
-            inner: ThreadLocal::new(),
-        }
-    }
+    pub fn new() -> CachedThreadLocal<T> { unreachable!() 
+
+
+
+}
 
     /// Returns the element for the current thread, if it exists.
     #[inline]
-    pub fn get(&self) -> Option<&T> {
-        self.inner.get()
-    }
+    pub fn get(&self) -> Option<&T> { unreachable!() 
+
+}
 
     /// Returns the element for the current thread, or creates it if it doesn't
     /// exist.
@@ -41,9 +41,9 @@ impl<T: Send> CachedThreadLocal<T> {
     pub fn get_or<F>(&self, create: F) -> &T
     where
         F: FnOnce() -> T,
-    {
-        self.inner.get_or(create)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns the element for the current thread, or creates it if it doesn't
     /// exist. If `create` fails, that error is returned and no element is
@@ -52,9 +52,9 @@ impl<T: Send> CachedThreadLocal<T> {
     pub fn get_or_try<F, E>(&self, create: F) -> Result<&T, E>
     where
         F: FnOnce() -> Result<T, E>,
-    {
-        self.inner.get_or_try(create)
-    }
+    { unreachable!() 
+
+}
 
     /// Returns a mutable iterator over the local values of all threads.
     ///
@@ -62,11 +62,11 @@ impl<T: Send> CachedThreadLocal<T> {
     /// be done safely---the mutable borrow statically guarantees no other
     /// threads are currently accessing their associated values.
     #[inline]
-    pub fn iter_mut(&mut self) -> CachedIterMut<T> {
-        CachedIterMut {
-            inner: self.inner.iter_mut(),
-        }
-    }
+    pub fn iter_mut(&mut self) -> CachedIterMut<T> { unreachable!() 
+
+
+
+}
 
     /// Removes all thread-specific values from the `ThreadLocal`, effectively
     /// reseting it to its original state.
@@ -75,43 +75,43 @@ impl<T: Send> CachedThreadLocal<T> {
     /// be done safely---the mutable borrow statically guarantees no other
     /// threads are currently accessing their associated values.
     #[inline]
-    pub fn clear(&mut self) {
-        self.inner.clear();
-    }
+    pub fn clear(&mut self) { unreachable!() 
+
+}
 }
 
 impl<T: Send> IntoIterator for CachedThreadLocal<T> {
     type Item = T;
     type IntoIter = CachedIntoIter<T>;
 
-    fn into_iter(self) -> CachedIntoIter<T> {
-        CachedIntoIter {
-            inner: self.inner.into_iter(),
-        }
-    }
+    fn into_iter(self) -> CachedIntoIter<T> { unreachable!() 
+
+
+
+}
 }
 
 impl<'a, T: Send + 'a> IntoIterator for &'a mut CachedThreadLocal<T> {
     type Item = &'a mut T;
     type IntoIter = CachedIterMut<'a, T>;
 
-    fn into_iter(self) -> CachedIterMut<'a, T> {
-        self.iter_mut()
-    }
+    fn into_iter(self) -> CachedIterMut<'a, T> { unreachable!() 
+
+}
 }
 
 impl<T: Send + Default> CachedThreadLocal<T> {
     /// Returns the element for the current thread, or creates a default one if
     /// it doesn't exist.
-    pub fn get_or_default(&self) -> &T {
-        self.get_or(T::default)
-    }
+    pub fn get_or_default(&self) -> &T { unreachable!() 
+
+}
 }
 
 impl<T: Send + fmt::Debug> fmt::Debug for CachedThreadLocal<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ThreadLocal {{ local_data: {:?} }}", self.get())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+}
 }
 
 impl<T: Send + UnwindSafe> UnwindSafe for CachedThreadLocal<T> {}
@@ -126,14 +126,14 @@ impl<'a, T: Send + 'a> Iterator for CachedIterMut<'a, T> {
     type Item = &'a mut T;
 
     #[inline]
-    fn next(&mut self) -> Option<&'a mut T> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<&'a mut T> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<'a, T: Send + 'a> ExactSizeIterator for CachedIterMut<'a, T> {}
@@ -148,14 +148,14 @@ impl<T: Send> Iterator for CachedIntoIter<T> {
     type Item = T;
 
     #[inline]
-    fn next(&mut self) -> Option<T> {
-        self.inner.next()
-    }
+    fn next(&mut self) -> Option<T> { unreachable!() 
+
+}
 
     #[inline]
-    fn size_hint(&self) -> (usize, Option<usize>) {
-        self.inner.size_hint()
-    }
+    fn size_hint(&self) -> (usize, Option<usize>) { unreachable!() 
+
+}
 }
 
 impl<T: Send> ExactSizeIterator for CachedIntoIter<T> {}

@@ -87,7 +87,7 @@ where
 pub fn from_slice<'de, T>(s: &'de [u8]) -> Result<T, Error>
 where
     T: serde_core::de::Deserialize<'de>,
-{
-    let s = core::str::from_utf8(s).map_err(|e| Error::custom(e.to_string(), None))?;
-    from_str(s)
+{ unreachable!() 
+
+
 }

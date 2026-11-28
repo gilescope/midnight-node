@@ -61,12 +61,12 @@ impl IpNetwork {
     pub fn new_truncate<I: Into<IpAddr>>(
         network_address: I,
         netmask: u8,
-    ) -> Result<Self, IpNetworkError> {
-        Ok(match network_address.into() {
-            IpAddr::V4(ip) => IpNetwork::V4(Ipv4Network::new_truncate(ip, netmask)?),
-            IpAddr::V6(ip) => IpNetwork::V6(Ipv6Network::new_truncate(ip, netmask)?),
-        })
-    }
+    ) -> Result<Self, IpNetworkError> { unreachable!() 
+
+
+
+
+}
 
     /// Returns network IP address.
     ///
@@ -80,12 +80,12 @@ impl IpNetwork {
     /// assert_eq!(ip_network.network_address(), IpAddr::V4(Ipv4Addr::new(192, 168, 1, 0)));
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn network_address(&self) -> IpAddr {
-        match self {
-            IpNetwork::V4(ip_network) => IpAddr::V4(ip_network.network_address()),
-            IpNetwork::V6(ip_network) => IpAddr::V6(ip_network.network_address()),
-        }
-    }
+    pub fn network_address(&self) -> IpAddr { unreachable!() 
+
+
+
+
+}
 
     /// Returns network mask as integer.
     ///
@@ -99,25 +99,25 @@ impl IpNetwork {
     /// assert_eq!(ip_network.netmask(), 24);
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    pub fn netmask(&self) -> u8 {
-        match self {
-            IpNetwork::V4(ip_network) => ip_network.netmask(),
-            IpNetwork::V6(ip_network) => ip_network.netmask(),
-        }
-    }
+    pub fn netmask(&self) -> u8 { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if `IpNetwork` contains `Ipv4Network` struct.
-    pub fn is_ipv4(&self) -> bool {
-        match self {
-            IpNetwork::V4(_) => true,
-            IpNetwork::V6(_) => false,
-        }
-    }
+    pub fn is_ipv4(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if `IpNetwork` contains `Ipv6Network` struct.
-    pub fn is_ipv6(&self) -> bool {
-        !self.is_ipv4()
-    }
+    pub fn is_ipv6(&self) -> bool { unreachable!() 
+
+}
 
     /// Returns `true` if `IpNetwork` contains `IpAddr`. For different network type
     /// (for example IpNetwork is IPv6 and IpAddr is IPv4) always returns `false`.
@@ -142,36 +142,36 @@ impl IpNetwork {
     }
 
     /// Returns `true` if the network is default route, that contains all IP addresses.
-    pub fn is_default_route(&self) -> bool {
-        match self {
-            IpNetwork::V4(ip_network) => ip_network.is_default_route(),
-            IpNetwork::V6(ip_network) => ip_network.is_default_route(),
-        }
-    }
+    pub fn is_default_route(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the network is part of multicast network range.
-    pub fn is_multicast(&self) -> bool {
-        match self {
-            IpNetwork::V4(ip_network) => ip_network.is_multicast(),
-            IpNetwork::V6(ip_network) => ip_network.is_multicast(),
-        }
-    }
+    pub fn is_multicast(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this is a part of network reserved for documentation.
-    pub fn is_documentation(&self) -> bool {
-        match self {
-            IpNetwork::V4(ip_network) => ip_network.is_documentation(),
-            IpNetwork::V6(ip_network) => ip_network.is_documentation(),
-        }
-    }
+    pub fn is_documentation(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if this network is inside loopback address range.
-    pub fn is_loopback(&self) -> bool {
-        match self {
-            IpNetwork::V4(ip_network) => ip_network.is_loopback(),
-            IpNetwork::V6(ip_network) => ip_network.is_loopback(),
-        }
-    }
+    pub fn is_loopback(&self) -> bool { unreachable!() 
+
+
+
+
+}
 
     /// Returns `true` if the network appears to be globally routable.
     pub fn is_global(&self) -> bool {
@@ -192,41 +192,41 @@ impl IpNetwork {
     /// let ip_network = IpNetwork::from_str_truncate("192.168.1.1/24").unwrap();
     /// assert_eq!(ip_network, IpNetwork::V4(Ipv4Network::new(Ipv4Addr::new(192, 168, 1, 0), 24).unwrap()));
     /// ```
-    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> {
-        let (ip, netmask) =
-            helpers::split_ip_netmask(s).ok_or(IpNetworkParseError::InvalidFormatError)?;
+    pub fn from_str_truncate(s: &str) -> Result<Self, IpNetworkParseError> { unreachable!() 
 
-        let network_address =
-            IpAddr::from_str(ip).map_err(|_| IpNetworkParseError::AddrParseError)?;
-        let netmask =
-            u8::from_str(netmask).map_err(|_| IpNetworkParseError::InvalidNetmaskFormat)?;
 
-        IpNetwork::new_truncate(network_address, netmask)
-            .map_err(IpNetworkParseError::IpNetworkError)
-    }
+
+
+
+
+
+
+
+
+}
 
     /// Return an iterator of the collapsed IpNetworks.
-    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> {
-        let mut ipv4_networks = vec![];
-        let mut ipv6_networks = vec![];
-        for address in addresses {
-            match address {
-                IpNetwork::V4(ip_network) => ipv4_networks.push(*ip_network),
-                IpNetwork::V6(ip_network) => ipv6_networks.push(*ip_network),
-            }
-        }
+    pub fn collapse_addresses(addresses: &[Self]) -> Vec<Self> { unreachable!() 
 
-        let mut collapsed = Ipv4Network::collapse_addresses(&ipv4_networks)
-            .into_iter()
-            .map(IpNetwork::from)
-            .collect::<Vec<_>>();
-        collapsed.extend(
-            Ipv6Network::collapse_addresses(&ipv6_networks)
-                .into_iter()
-                .map(IpNetwork::from),
-        );
-        collapsed
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl fmt::Display for IpNetwork {
@@ -242,12 +242,12 @@ impl fmt::Display for IpNetwork {
     /// assert_eq!(ip_network.to_string(), "192.168.1.0/24");
     /// # Ok::<(), ip_network::IpNetworkError>(())
     /// ```
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            IpNetwork::V4(ref network) => network.fmt(f),
-            IpNetwork::V6(ref network) => network.fmt(f),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+
+
+
+
+}
 }
 
 impl FromStr for IpNetwork {
@@ -306,88 +306,88 @@ impl From<IpAddr> for IpNetwork {
 
 impl From<Ipv4Network> for IpNetwork {
     #[inline]
-    fn from(network: Ipv4Network) -> Self {
-        IpNetwork::V4(network)
-    }
+    fn from(network: Ipv4Network) -> Self { unreachable!() 
+
+}
 }
 
 impl From<Ipv6Network> for IpNetwork {
     #[inline]
-    fn from(network: Ipv6Network) -> Self {
-        IpNetwork::V6(network)
-    }
+    fn from(network: Ipv6Network) -> Self { unreachable!() 
+
+}
 }
 
 impl PartialEq<Ipv4Network> for IpNetwork {
-    fn eq(&self, other: &Ipv4Network) -> bool {
-        match self {
-            IpNetwork::V4(v4) => v4 == other,
-            IpNetwork::V6(_) => false,
-        }
-    }
+    fn eq(&self, other: &Ipv4Network) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<Ipv6Network> for IpNetwork {
-    fn eq(&self, other: &Ipv6Network) -> bool {
-        match self {
-            IpNetwork::V4(_) => false,
-            IpNetwork::V6(v6) => v6 == other,
-        }
-    }
+    fn eq(&self, other: &Ipv6Network) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<IpNetwork> for Ipv4Network {
-    fn eq(&self, other: &IpNetwork) -> bool {
-        match other {
-            IpNetwork::V4(v4) => self == v4,
-            IpNetwork::V6(_) => false,
-        }
-    }
+    fn eq(&self, other: &IpNetwork) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialEq<IpNetwork> for Ipv6Network {
-    fn eq(&self, other: &IpNetwork) -> bool {
-        match other {
-            IpNetwork::V4(_) => false,
-            IpNetwork::V6(v6) => self == v6,
-        }
-    }
+    fn eq(&self, other: &IpNetwork) -> bool { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd<Ipv4Network> for IpNetwork {
-    fn partial_cmp(&self, other: &Ipv4Network) -> Option<Ordering> {
-        match self {
-            IpNetwork::V4(v4) => v4.partial_cmp(other),
-            IpNetwork::V6(_) => Some(Ordering::Greater),
-        }
-    }
+    fn partial_cmp(&self, other: &Ipv4Network) -> Option<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd<IpNetwork> for Ipv4Network {
-    fn partial_cmp(&self, other: &IpNetwork) -> Option<Ordering> {
-        match other {
-            IpNetwork::V4(v4) => self.partial_cmp(v4),
-            IpNetwork::V6(_) => Some(Ordering::Less),
-        }
-    }
+    fn partial_cmp(&self, other: &IpNetwork) -> Option<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd<Ipv6Network> for IpNetwork {
-    fn partial_cmp(&self, other: &Ipv6Network) -> Option<Ordering> {
-        match self {
-            IpNetwork::V4(_) => Some(Ordering::Less),
-            IpNetwork::V6(v6) => v6.partial_cmp(other),
-        }
-    }
+    fn partial_cmp(&self, other: &Ipv6Network) -> Option<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 impl PartialOrd<IpNetwork> for Ipv6Network {
-    fn partial_cmp(&self, other: &IpNetwork) -> Option<Ordering> {
-        match other {
-            IpNetwork::V4(_) => Some(Ordering::Greater),
-            IpNetwork::V6(v6) => self.partial_cmp(v6),
-        }
-    }
+    fn partial_cmp(&self, other: &IpNetwork) -> Option<Ordering> { unreachable!() 
+
+
+
+
+}
 }
 
 #[cfg(test)]

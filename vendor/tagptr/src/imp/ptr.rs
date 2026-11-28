@@ -166,9 +166,9 @@ impl<T, const N: usize> TagPtr<T, N> {
     /// assert!(ptr.is_null());
     /// ```
     #[inline]
-    pub fn is_null(self) -> bool {
-        self.decompose_ptr().is_null()
-    }
+    pub fn is_null(self) -> bool { unreachable!() 
+
+}
 
     doc_comment! {
         doc_clear_tag!(),
@@ -373,9 +373,9 @@ impl<T, const N: usize> TagPtr<T, N> {
     /// }
     /// ```
     #[inline]
-    pub unsafe fn decompose_ref<'a>(self) -> (Option<&'a T>, usize) {
-        (self.as_ref(), self.decompose_tag())
-    }
+    pub unsafe fn decompose_ref<'a>(self) -> (Option<&'a T>, usize) { unreachable!() 
+
+}
 
     /// Decomposes the marked pointer, returning an optional *mutable* reference
     /// and the separated tag.
@@ -397,9 +397,9 @@ impl<T, const N: usize> TagPtr<T, N> {
     /// }
     /// ```
     #[inline]
-    pub unsafe fn decompose_mut<'a>(self) -> (Option<&'a mut T>, usize) {
-        (self.as_mut(), self.decompose_tag())
-    }
+    pub unsafe fn decompose_mut<'a>(self) -> (Option<&'a mut T>, usize) { unreachable!() 
+
+}
 }
 
 /********** impl Debug ****************************************************************************/
@@ -418,72 +418,72 @@ impl<T, const N: usize> Default for TagPtr<T, N> {
 
 impl<T, const N: usize> From<*mut T> for TagPtr<T, N> {
     #[inline]
-    fn from(ptr: *mut T) -> Self {
-        Self::new(ptr)
-    }
+    fn from(ptr: *mut T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (*const T) ******************************************************************/
 
 impl<T, const N: usize> From<*const T> for TagPtr<T, N> {
     #[inline]
-    fn from(ptr: *const T) -> Self {
-        Self::new(ptr as _)
-    }
+    fn from(ptr: *const T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (&T) ************************************************************************/
 
 impl<T, const N: usize> From<&T> for TagPtr<T, N> {
     #[inline]
-    fn from(reference: &T) -> Self {
-        Self::from(reference as *const _)
-    }
+    fn from(reference: &T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From ((&T, usize)) ***************************************************************/
 
 impl<T, const N: usize> From<(&T, usize)> for TagPtr<T, N> {
     #[inline]
-    fn from((reference, tag): (&T, usize)) -> Self {
-        Self::compose(reference as *const T as *mut T, tag)
-    }
+    fn from((reference, tag): (&T, usize)) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (&mut T) ********************************************************************/
 
 impl<T, const N: usize> From<&mut T> for TagPtr<T, N> {
     #[inline]
-    fn from(reference: &mut T) -> Self {
-        Self::from(reference as *const _)
-    }
+    fn from(reference: &mut T) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From ((&mut T, usize)) ***********************************************************/
 
 impl<T, const N: usize> From<(&mut T, usize)> for TagPtr<T, N> {
     #[inline]
-    fn from((reference, tag): (&mut T, usize)) -> Self {
-        Self::compose(reference, tag)
-    }
+    fn from((reference, tag): (&mut T, usize)) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (NonNull) *******************************************************************/
 
 impl<T, const N: usize> From<NonNull<T>> for TagPtr<T, N> {
     #[inline]
-    fn from(ptr: NonNull<T>) -> Self {
-        Self::new(ptr.as_ptr())
-    }
+    fn from(ptr: NonNull<T>) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl From (TagNonNull) *************************************************************/
 
 impl<T, const N: usize> From<TagNonNull<T, N>> for TagPtr<T, N> {
     #[inline]
-    fn from(ptr: TagNonNull<T, N>) -> Self {
-        ptr.into_marked_ptr()
-    }
+    fn from(ptr: TagNonNull<T, N>) -> Self { unreachable!() 
+
+}
 }
 
 /********** impl PartialEq ************************************************************************/

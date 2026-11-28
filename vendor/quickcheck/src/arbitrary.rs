@@ -59,9 +59,9 @@ impl Gen {
     /// vector, but is and should not be used to control the range of a
     /// randomly generated number. (Unless that number is used to control the
     /// size of a data structure.)
-    pub fn from_size_and_seed(size: usize, seed: u64) -> Gen {
-        Gen { rng: rand::rngs::SmallRng::seed_from_u64(seed), size }
-    }
+    pub fn from_size_and_seed(size: usize, seed: u64) -> Gen { unreachable!() 
+
+}
 
     /// Returns the size configured with this generator.
     pub fn size(&self) -> usize {
@@ -97,8 +97,8 @@ pub fn empty_shrinker<A: 'static>() -> Box<dyn Iterator<Item = A>> {
 }
 
 /// Creates a shrinker with a single element.
-pub fn single_shrinker<A: 'static>(value: A) -> Box<dyn Iterator<Item = A>> {
-    Box::new(once(value))
+pub fn single_shrinker<A: 'static>(value: A) -> Box<dyn Iterator<Item = A>> { unreachable!() 
+
 }
 
 /// `Arbitrary` describes types whose values can be randomly generated and
@@ -148,62 +148,62 @@ impl Arbitrary for () {
 }
 
 impl Arbitrary for bool {
-    fn arbitrary(g: &mut Gen) -> bool {
-        g.random()
-    }
+    fn arbitrary(g: &mut Gen) -> bool { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = bool>> {
-        if *self {
-            single_shrinker(false)
-        } else {
-            empty_shrinker()
-        }
-    }
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = bool>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Arbitrary> Arbitrary for Option<A> {
-    fn arbitrary(g: &mut Gen) -> Option<A> {
-        if g.random() {
-            None
-        } else {
-            Some(Arbitrary::arbitrary(g))
-        }
-    }
+    fn arbitrary(g: &mut Gen) -> Option<A> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Option<A>>> {
-        match *self {
-            None => empty_shrinker(),
-            Some(ref x) => {
-                let chain = single_shrinker(None).chain(x.shrink().map(Some));
-                Box::new(chain)
-            }
-        }
-    }
+
+
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Option<A>>> { unreachable!() 
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Arbitrary, B: Arbitrary> Arbitrary for Result<A, B> {
-    fn arbitrary(g: &mut Gen) -> Result<A, B> {
-        if g.random() {
-            Ok(Arbitrary::arbitrary(g))
-        } else {
-            Err(Arbitrary::arbitrary(g))
-        }
-    }
+    fn arbitrary(g: &mut Gen) -> Result<A, B> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Result<A, B>>> {
-        match *self {
-            Ok(ref x) => {
-                let xs = x.shrink();
-                let tagged = xs.map(Ok);
-                Box::new(tagged)
-            }
-            Err(ref x) => {
-                let xs = x.shrink();
-                let tagged = xs.map(Err);
-                Box::new(tagged)
-            }
-        }
-    }
+
+
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Result<A, B>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 macro_rules! impl_arb_for_single_tuple {
@@ -260,23 +260,23 @@ impl_arb_for_tuples! {
 }
 
 impl<const N: usize, A: Arbitrary> Arbitrary for [A; N] {
-    fn arbitrary(g: &mut Gen) -> Self {
-        std::array::from_fn(|_ix| A::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = [A; N]>> {
-        let cloned = self.clone();
-        let iter = (0..N).flat_map(move |n| {
-            let cloned = cloned.clone();
-            cloned[n].shrink().map(move |shr_value| {
-                let mut result = cloned.clone();
-                result[n] = shr_value;
-                result
-            })
-        });
+}
 
-        Box::new(iter)
-    }
+    fn shrink(&self) -> Box<dyn Iterator<Item = [A; N]>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<A: Arbitrary> Arbitrary for Vec<A> {
@@ -395,17 +395,17 @@ where
 }
 
 impl<K: Arbitrary + Ord, V: Arbitrary> Arbitrary for BTreeMap<K, V> {
-    fn arbitrary(g: &mut Gen) -> BTreeMap<K, V> {
-        let vec: Vec<(K, V)> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> BTreeMap<K, V> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = BTreeMap<K, V>>> {
-        let vec: Vec<(K, V)> = self.clone().into_iter().collect();
-        Box::new(
-            vec.shrink().map(|v| v.into_iter().collect::<BTreeMap<K, V>>()),
-        )
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = BTreeMap<K, V>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<
@@ -414,199 +414,199 @@ impl<
         S: BuildHasher + Default + Clone + 'static,
     > Arbitrary for HashMap<K, V, S>
 {
-    fn arbitrary(g: &mut Gen) -> Self {
-        let vec: Vec<(K, V)> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-        let vec: Vec<(K, V)> = self.clone().into_iter().collect();
-        Box::new(vec.shrink().map(|v| v.into_iter().collect::<Self>()))
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+}
 }
 
 impl<T: Arbitrary + Ord> Arbitrary for BTreeSet<T> {
-    fn arbitrary(g: &mut Gen) -> BTreeSet<T> {
-        let vec: Vec<T> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> BTreeSet<T> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = BTreeSet<T>>> {
-        let vec: Vec<T> = self.clone().into_iter().collect();
-        Box::new(vec.shrink().map(|v| v.into_iter().collect::<BTreeSet<T>>()))
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = BTreeSet<T>>> { unreachable!() 
+
+
+}
 }
 
 impl<T: Arbitrary + Ord> Arbitrary for BinaryHeap<T> {
-    fn arbitrary(g: &mut Gen) -> BinaryHeap<T> {
-        let vec: Vec<T> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> BinaryHeap<T> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = BinaryHeap<T>>> {
-        let vec: Vec<T> = self.clone().into_iter().collect();
-        Box::new(
-            vec.shrink().map(|v| v.into_iter().collect::<BinaryHeap<T>>()),
-        )
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = BinaryHeap<T>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Arbitrary + Eq + Hash, S: BuildHasher + Default + Clone + 'static>
     Arbitrary for HashSet<T, S>
 {
-    fn arbitrary(g: &mut Gen) -> Self {
-        let vec: Vec<T> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-        let vec: Vec<T> = self.clone().into_iter().collect();
-        Box::new(vec.shrink().map(|v| v.into_iter().collect::<Self>()))
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+}
 }
 
 impl<T: Arbitrary> Arbitrary for LinkedList<T> {
-    fn arbitrary(g: &mut Gen) -> LinkedList<T> {
-        let vec: Vec<T> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> LinkedList<T> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = LinkedList<T>>> {
-        let vec: Vec<T> = self.clone().into_iter().collect();
-        Box::new(
-            vec.shrink().map(|v| v.into_iter().collect::<LinkedList<T>>()),
-        )
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = LinkedList<T>>> { unreachable!() 
+
+
+
+
+}
 }
 
 impl<T: Arbitrary> Arbitrary for VecDeque<T> {
-    fn arbitrary(g: &mut Gen) -> VecDeque<T> {
-        let vec: Vec<T> = Arbitrary::arbitrary(g);
-        vec.into_iter().collect()
-    }
+    fn arbitrary(g: &mut Gen) -> VecDeque<T> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = VecDeque<T>>> {
-        let vec: Vec<T> = self.clone().into_iter().collect();
-        Box::new(vec.shrink().map(|v| v.into_iter().collect::<VecDeque<T>>()))
-    }
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = VecDeque<T>>> { unreachable!() 
+
+
+}
 }
 
 impl Arbitrary for IpAddr {
-    fn arbitrary(g: &mut Gen) -> IpAddr {
-        let ipv4: bool = g.random();
-        if ipv4 {
-            IpAddr::V4(Arbitrary::arbitrary(g))
-        } else {
-            IpAddr::V6(Arbitrary::arbitrary(g))
-        }
-    }
+    fn arbitrary(g: &mut Gen) -> IpAddr { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Arbitrary for Ipv4Addr {
-    fn arbitrary(g: &mut Gen) -> Ipv4Addr {
-        Ipv4Addr::new(g.random(), g.random(), g.random(), g.random())
-    }
+    fn arbitrary(g: &mut Gen) -> Ipv4Addr { unreachable!() 
+
+}
 }
 
 impl Arbitrary for Ipv6Addr {
-    fn arbitrary(g: &mut Gen) -> Ipv6Addr {
-        Ipv6Addr::new(
-            g.random(),
-            g.random(),
-            g.random(),
-            g.random(),
-            g.random(),
-            g.random(),
-            g.random(),
-            g.random(),
-        )
-    }
+    fn arbitrary(g: &mut Gen) -> Ipv6Addr { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Arbitrary for SocketAddr {
-    fn arbitrary(g: &mut Gen) -> SocketAddr {
-        SocketAddr::new(Arbitrary::arbitrary(g), g.random())
-    }
+    fn arbitrary(g: &mut Gen) -> SocketAddr { unreachable!() 
+
+}
 }
 
 impl Arbitrary for SocketAddrV4 {
-    fn arbitrary(g: &mut Gen) -> SocketAddrV4 {
-        SocketAddrV4::new(Arbitrary::arbitrary(g), g.random())
-    }
+    fn arbitrary(g: &mut Gen) -> SocketAddrV4 { unreachable!() 
+
+}
 }
 
 impl Arbitrary for SocketAddrV6 {
-    fn arbitrary(g: &mut Gen) -> SocketAddrV6 {
-        SocketAddrV6::new(
-            Arbitrary::arbitrary(g),
-            g.random(),
-            g.random(),
-            g.random(),
-        )
-    }
+    fn arbitrary(g: &mut Gen) -> SocketAddrV6 { unreachable!() 
+
+
+
+
+
+
+}
 }
 
 impl Arbitrary for PathBuf {
-    fn arbitrary(g: &mut Gen) -> PathBuf {
-        // use some real directories as guesses, so we may end up with
-        // actual working directories in case that is relevant.
-        let here = env::current_dir()
-            .unwrap_or_else(|_| PathBuf::from("/test/directory"));
-        let temp = env::temp_dir();
-        #[allow(deprecated)]
-        let home =
-            env::home_dir().unwrap_or_else(|| PathBuf::from("/home/user"));
-        let mut p = g
-            .choose(&[
-                here,
-                temp,
-                home,
-                PathBuf::from("."),
-                PathBuf::from(".."),
-                PathBuf::from("../../.."),
-                PathBuf::new(),
-            ])
-            .unwrap()
-            .to_owned();
-        p.extend(Vec::<OsString>::arbitrary(g).iter());
-        p
-    }
+    fn arbitrary(g: &mut Gen) -> PathBuf { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = PathBuf>> {
-        let mut shrunk = vec![];
-        let mut popped = self.clone();
-        if popped.pop() {
-            shrunk.push(popped);
-        }
 
-        // Iterating over a Path performs a small amount of normalization.
-        let normalized = self.iter().collect::<PathBuf>();
-        if normalized.as_os_str() != self.as_os_str() {
-            shrunk.push(normalized);
-        }
 
-        // Add the canonicalized variant only if canonicalizing the path
-        // actually does something, making it (hopefully) smaller. Also, ignore
-        // canonicalization if canonicalization errors.
-        if let Ok(canonicalized) = self.canonicalize() {
-            if canonicalized.as_os_str() != self.as_os_str() {
-                shrunk.push(canonicalized);
-            }
-        }
 
-        Box::new(shrunk.into_iter())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = PathBuf>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl Arbitrary for OsString {
-    fn arbitrary(g: &mut Gen) -> OsString {
-        OsString::from(String::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> OsString { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = OsString>> {
-        let mystring: String = self.clone().into_string().unwrap();
-        Box::new(mystring.shrink().map(OsString::from))
-    }
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = OsString>> { unreachable!() 
+
+
+}
 }
 
 impl Arbitrary for String {
@@ -626,43 +626,43 @@ impl Arbitrary for String {
 }
 
 impl Arbitrary for CString {
-    fn arbitrary(g: &mut Gen) -> Self {
-        let size = {
-            let s = g.size();
-            g.random_range(0..s)
-        };
-        // Use either random bytes or random UTF-8 encoded codepoints.
-        let utf8: bool = g.random();
-        if utf8 {
-            CString::new(
-                (0..)
-                    .map(|_| char::arbitrary(g))
-                    .filter(|&c| c != '\0')
-                    .take(size)
-                    .collect::<String>(),
-            )
-        } else {
-            CString::new(
-                (0..)
-                    .map(|_| u8::arbitrary(g))
-                    .filter(|&c| c != b'\0')
-                    .take(size)
-                    .collect::<Vec<u8>>(),
-            )
-        }
-        .expect("null characters should have been filtered out")
-    }
+    fn arbitrary(g: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = CString>> {
-        // Use the implementation for a vec here, but make sure null characters
-        // are filtered out.
-        Box::new(VecShrinker::new(self.as_bytes().to_vec()).map(|bytes| {
-            CString::new(
-                bytes.into_iter().filter(|&c| c != 0).collect::<Vec<u8>>(),
-            )
-            .expect("null characters should have been filtered out")
-        }))
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = CString>> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 impl Arbitrary for char {
@@ -932,29 +932,29 @@ signed_arbitrary! {
 }
 
 impl Arbitrary for isize {
-    fn arbitrary(g: &mut Gen) -> isize {
-        match g.random_range(0..10) {
-            0 => *g.choose(signed_problem_values!(isize)).unwrap(),
-            _ => {
-                #[cfg(target_pointer_width = "16")]
-                {
-                    g.random::<i16>() as isize
-                }
-                #[cfg(target_pointer_width = "32")]
-                {
-                    g.random::<i32>() as isize
-                }
-                #[cfg(target_pointer_width = "64")]
-                {
-                    g.random::<i64>() as isize
-                }
-            }
-        }
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = isize>> {
-        signed_shrinker!(isize);
-        shrinker::SignedShrinker::new(*self)
-    }
+    fn arbitrary(g: &mut Gen) -> isize { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = isize>> { unreachable!() 
+
+
+}
 }
 
 macro_rules! float_problem_values {
@@ -1072,155 +1072,155 @@ unsigned_non_zero_arbitrary! {
 }
 
 impl<T: Arbitrary> Arbitrary for Wrapping<T> {
-    fn arbitrary(g: &mut Gen) -> Wrapping<T> {
-        Wrapping(T::arbitrary(g))
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = Wrapping<T>>> {
-        Box::new(self.0.shrink().map(Wrapping))
-    }
+    fn arbitrary(g: &mut Gen) -> Wrapping<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = Wrapping<T>>> { unreachable!() 
+
+}
 }
 
 impl<T: Arbitrary> Arbitrary for Bound<T> {
-    fn arbitrary(g: &mut Gen) -> Bound<T> {
-        match g.random_range(0..3) {
-            0 => Bound::Included(T::arbitrary(g)),
-            1 => Bound::Excluded(T::arbitrary(g)),
-            _ => Bound::Unbounded,
-        }
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = Bound<T>>> {
-        match *self {
-            Bound::Included(ref x) => {
-                Box::new(x.shrink().map(Bound::Included))
-            }
-            Bound::Excluded(ref x) => {
-                Box::new(x.shrink().map(Bound::Excluded))
-            }
-            Bound::Unbounded => empty_shrinker(),
-        }
-    }
+    fn arbitrary(g: &mut Gen) -> Bound<T> { unreachable!() 
+
+
+
+
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = Bound<T>>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 impl<T: Arbitrary + Clone + PartialOrd> Arbitrary for Range<T> {
-    fn arbitrary(g: &mut Gen) -> Range<T> {
-        Arbitrary::arbitrary(g)..Arbitrary::arbitrary(g)
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = Range<T>>> {
-        Box::new(
-            (self.start.clone(), self.end.clone()).shrink().map(|(s, e)| s..e),
-        )
-    }
+    fn arbitrary(g: &mut Gen) -> Range<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = Range<T>>> { unreachable!() 
+
+
+
+}
 }
 
 impl<T: Arbitrary + Clone + PartialOrd> Arbitrary for RangeInclusive<T> {
-    fn arbitrary(g: &mut Gen) -> RangeInclusive<T> {
-        Arbitrary::arbitrary(g)..=Arbitrary::arbitrary(g)
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = RangeInclusive<T>>> {
-        Box::new(
-            (self.start().clone(), self.end().clone())
-                .shrink()
-                .map(|(s, e)| s..=e),
-        )
-    }
+    fn arbitrary(g: &mut Gen) -> RangeInclusive<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = RangeInclusive<T>>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<T: Arbitrary + Clone + PartialOrd> Arbitrary for RangeFrom<T> {
-    fn arbitrary(g: &mut Gen) -> RangeFrom<T> {
-        Arbitrary::arbitrary(g)..
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = RangeFrom<T>>> {
-        Box::new(self.start.clone().shrink().map(|start| start..))
-    }
+    fn arbitrary(g: &mut Gen) -> RangeFrom<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = RangeFrom<T>>> { unreachable!() 
+
+}
 }
 
 impl<T: Arbitrary + Clone + PartialOrd> Arbitrary for RangeTo<T> {
-    fn arbitrary(g: &mut Gen) -> RangeTo<T> {
-        ..Arbitrary::arbitrary(g)
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = RangeTo<T>>> {
-        Box::new(self.end.clone().shrink().map(|end| ..end))
-    }
+    fn arbitrary(g: &mut Gen) -> RangeTo<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = RangeTo<T>>> { unreachable!() 
+
+}
 }
 
 impl<T: Arbitrary + Clone + PartialOrd> Arbitrary for RangeToInclusive<T> {
-    fn arbitrary(g: &mut Gen) -> RangeToInclusive<T> {
-        ..=Arbitrary::arbitrary(g)
-    }
-    fn shrink(&self) -> Box<dyn Iterator<Item = RangeToInclusive<T>>> {
-        Box::new(self.end.clone().shrink().map(|end| ..=end))
-    }
+    fn arbitrary(g: &mut Gen) -> RangeToInclusive<T> { unreachable!() 
+
+}
+    fn shrink(&self) -> Box<dyn Iterator<Item = RangeToInclusive<T>>> { unreachable!() 
+
+}
 }
 
 impl Arbitrary for RangeFull {
-    fn arbitrary(_: &mut Gen) -> RangeFull {
-        ..
-    }
+    fn arbitrary(_: &mut Gen) -> RangeFull { unreachable!() 
+
+}
 }
 
 impl Arbitrary for Duration {
-    fn arbitrary(rng: &mut Gen) -> Self {
-        let seconds = rng.random_range(0..rng.size() as u64);
-        let nanoseconds = rng.random_range(0..1_000_000);
-        Duration::new(seconds, nanoseconds)
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-        Box::new(
-            (self.as_secs(), self.subsec_nanos())
-                .shrink()
-                .map(|(secs, nanos)| Duration::new(secs, nanos % 1_000_000)),
-        )
-    }
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+
+
+
+}
 }
 
 impl<A: Arbitrary> Arbitrary for Box<A> {
-    fn arbitrary(g: &mut Gen) -> Box<A> {
-        Box::new(A::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Box<A> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Box<A>>> {
-        Box::new((**self).shrink().map(Box::new))
-    }
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Box<A>>> { unreachable!() 
+
+}
 }
 
 impl<A: Arbitrary + Sync> Arbitrary for Arc<A> {
-    fn arbitrary(g: &mut Gen) -> Arc<A> {
-        Arc::new(A::arbitrary(g))
-    }
+    fn arbitrary(g: &mut Gen) -> Arc<A> { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Arc<A>>> {
-        Box::new((**self).shrink().map(Arc::new))
-    }
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Arc<A>>> { unreachable!() 
+
+}
 }
 
 impl Arbitrary for SystemTime {
-    fn arbitrary(rng: &mut Gen) -> Self {
-        let after_epoch = bool::arbitrary(rng);
-        let duration = Duration::arbitrary(rng);
-        successors(Some(duration), |d| Some(*d / 2))
-            .take_while(|d| !d.is_zero())
-            .find_map(|d| {
-                if after_epoch {
-                    UNIX_EPOCH.checked_add(d)
-                } else {
-                    UNIX_EPOCH.checked_sub(d)
-                }
-            })
-            .unwrap_or(UNIX_EPOCH)
-    }
+    fn arbitrary(rng: &mut Gen) -> Self { unreachable!() 
 
-    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> {
-        let duration = match self.duration_since(UNIX_EPOCH) {
-            Ok(duration) => duration,
-            Err(e) => e.duration(),
-        };
-        Box::new(
-            duration
-                .shrink()
-                .flat_map(|d| vec![UNIX_EPOCH + d, UNIX_EPOCH - d]),
-        )
-    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+    fn shrink(&self) -> Box<dyn Iterator<Item = Self>> { unreachable!() 
+
+
+
+
+
+
+
+
+
+}
 }
 
 /// Wrapper for disabling shrinking for an Arbitrary
@@ -1249,20 +1249,20 @@ pub struct NoShrink<A: Arbitrary> {
 
 impl<A: Arbitrary> NoShrink<A> {
     /// Unwrap the inner value
-    pub fn into_inner(self) -> A {
-        self.inner
-    }
+    pub fn into_inner(self) -> A { unreachable!() 
+
+}
 
     /// Returns a borrow of the inner value.
-    pub fn inner(&self) -> &A {
-        &self.inner
-    }
+    pub fn inner(&self) -> &A { unreachable!() 
+
+}
 }
 
 impl<A: Arbitrary> Arbitrary for NoShrink<A> {
-    fn arbitrary(rnd: &mut Gen) -> Self {
-        Self { inner: Arbitrary::arbitrary(rnd) }
-    }
+    fn arbitrary(rnd: &mut Gen) -> Self { unreachable!() 
+
+}
 }
 
 #[cfg(test)]

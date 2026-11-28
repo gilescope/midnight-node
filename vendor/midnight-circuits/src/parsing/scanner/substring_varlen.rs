@@ -44,34 +44,34 @@ where
         sequence: &ScannerVec<F, M_SEQ, A_SEQ>,
         idx: &AssignedNative<F>,
         sub: &ScannerVec<F, M_SUB, A_SUB>,
-    ) -> Result<(), Error> {
-        let ng = &self.native_gadget;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Range-check idx to ensure packing injectivity.
-        ng.assert_lower_than_fixed(layouter, idx, &(BigUint::from(1u8) << PARSING_MAX_LEN_BITS))?;
 
-        // Index offsets: +seq_start and -sub_start, folded into packing LCs.
-        let idx_offsets = vec![
-            (F::ONE, sequence.limits.0.clone()),
-            (-F::ONE, sub.limits.0.clone()),
-        ];
 
-        let seq_native = sequence.buffer.to_vec();
-        let sub_native = sub.buffer.to_vec();
-        let flags = sub.padding_flags.to_vec();
-        let sub_entry = (idx.clone(), idx_offsets, sub_native, Some(flags));
 
-        self.sequence_cache
-            .borrow_mut()
-            .entry(seq_native)
-            .and_modify(|(calls, len)| {
-                *len += M_SUB;
-                calls.push(sub_entry.clone())
-            })
-            .or_insert_with(|| (vec![sub_entry], M_SUB));
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Similar to [`check_bytes`](`ScannerChip::check_bytes`), but the sequence
     /// is variable-length while `sub` is fixed-length. More efficient than
@@ -82,35 +82,35 @@ where
         sequence: &ScannerVec<F, M, A>,
         idx: &AssignedNative<F>,
         sub: &[AssignedByte<F>],
-    ) -> Result<(), Error> {
-        if sub.is_empty() {
-            return Ok(());
-        }
-        let ng = &self.native_gadget;
+    ) -> Result<(), Error> { unreachable!() 
 
-        // Range-check idx to ensure packing injectivity.
-        ng.assert_lower_than_fixed(layouter, idx, &(BigUint::from(1u8) << PARSING_MAX_LEN_BITS))?;
 
-        // Index offset: +seq_start, folded into packing LCs.
-        let idx_offsets = vec![(F::ONE, sequence.limits.0.clone())];
 
-        let seq_native = sequence.buffer.to_vec();
-        let sub_native: Vec<AssignedNative<F>> = sub.iter().map(AssignedNative::from).collect();
 
-        self.sequence_cache
-            .borrow_mut()
-            .entry(seq_native)
-            .and_modify(|(calls, len)| {
-                *len += sub_native.len();
-                calls.push((idx.clone(), idx_offsets.clone(), sub_native.clone(), None))
-            })
-            .or_insert_with(|| {
-                let sub_entry = (idx.clone(), idx_offsets, sub_native, None);
-                (vec![sub_entry], sub.len())
-            });
 
-        Ok(())
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Asserts that two byte slices of variable length are element-wise equal.
     /// Proceeds by testing equality of the lengths, and checks that `v2` is a
@@ -127,18 +127,18 @@ where
         layouter: &mut impl Layouter<F>,
         v1: &ScannerVec<F, M1, A1>,
         v2: &ScannerVec<F, M2, A2>,
-    ) -> Result<(), Error> {
-        self.native_gadget.assert_equal(layouter, v1.len(), v2.len())?;
-        if M1 == M2 && A1 == A2 {
-            for (x, y) in v1.buffer.iter().zip(v2.buffer.iter()) {
-                self.native_gadget.assert_equal(layouter, x, y)?;
-            }
-            Ok(())
-        } else {
-            let zero: AssignedNative<F> = self.native_gadget.assign_fixed(layouter, F::ZERO)?;
-            self.check_bytes_varlen(layouter, v1, &zero, v2)
-        }
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+
+
+}
 
     /// Asserts that two byte slices of variable and fixed length, respectively,
     /// are element-wise equal. Proceeds by testing equality of the lengths,
@@ -148,16 +148,16 @@ where
         layouter: &mut impl Layouter<F>,
         v1: &ScannerVec<F, M, A>,
         v2: &[AssignedByte<F>],
-    ) -> Result<(), Error> {
-        self.native_gadget
-            .assert_equal_to_fixed(layouter, v1.len(), F::from(v2.len() as u64))?;
-        let l1 = v1.buffer[get_lims::<M, A>(v2.len())].iter();
-        let l2 = v2.iter().map(AssignedNative::from);
-        for (x, y) in l1.zip(l2) {
-            self.native_gadget.assert_equal(layouter, x, &y)?;
-        }
-        Ok(())
-    }
+    ) -> Result<(), Error> { unreachable!() 
+
+
+
+
+
+
+
+
+}
 }
 
 #[cfg(test)]
